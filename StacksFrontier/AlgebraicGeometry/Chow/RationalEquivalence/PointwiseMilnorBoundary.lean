@@ -202,7 +202,7 @@ theorem pointClosureMilnorBoundary_eq_zero_of_stalkMilnorBoundary_eq_zero (x : X
 /-- **Stacks 0GU9.** The group of locally finite families of degree-two Milnor K-classes at the
 points of relative dimension `k + 2`: the source of the first differential. -/
 abbrev PointwiseKTwoGroup (k : ℤ) : Type u :=
-  ↥(locallyFiniteDirectSum X (pointsOfDimension C p (k + 2))
+  ↥(AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p (k + 2))
     fun x ↦ MilnorKTheory (X.residueField x.val) 2)
 
 omit [LocallyOfFiniteType p] in
@@ -211,7 +211,7 @@ every point of `X` has an affine, hence quasi-compact, open neighbourhood contai
 finitely many of those points, and the closure of a point meets an open set only if the point
 itself does. Neither the relative dimension nor the degree plays any role. -/
 theorem locallyFinite_closure_milnorChainSupport (m : ℤ) (n : ℕ)
-    (ξ : ↥(locallyFiniteDirectSum X (pointsOfDimension C p m)
+    (ξ : ↥(AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p m)
       fun x ↦ MilnorKTheory (X.residueField x.val) n)) :
     LocallyFinite fun j : {x : pointsOfDimension C p m // ξ.val x ≠ 0} ↦
       closure ({j.val.val} : Set X) := by

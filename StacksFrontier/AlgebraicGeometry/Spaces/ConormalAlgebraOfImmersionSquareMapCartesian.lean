@@ -77,60 +77,60 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- Precomposing a homomorphism of sheaves of graded algebras which is an epimorphism in degree
 `n` with an isomorphism gives an epimorphism in degree `n`. -/
-theorem epi_comp_app_of_isIso {A D E : GradedAlgebra.{t, a} R} (φ : A ⟶ D) (hφ : IsIso φ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.epi_comp_app_of_isIso {A D E : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (φ : A ⟶ D) (hφ : IsIso φ)
     (ψ : D ⟶ E) (n : ℤ) (hψ : Epi (ψ.app n)) : Epi ((φ ≫ ψ).app n) := by
-  rw [categoryStruct_comp_app]
-  have := isIso_app_of_isIso φ hφ n
+  rw [Stacks.SheafOfModules.GradedAlgebra.categoryStruct_comp_app]
+  have := Stacks.SheafOfModules.GradedAlgebra.isIso_app_of_isIso φ hφ n
   exact epi_comp _ _
 
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- `AlgebraicGeometry.Space.epi_conormalAlgebraSquareMap_app_of_isPullback` for the canonical
 map of Stacks 09RS built on any proof `hsq` of commutativity of the cartesian square, rather than
 on the commutativity `sq.w` carried by the pullback square.  The two maps agree by proof
 irrelevance; stating the epimorphism for an arbitrary `hsq` lets it be applied to a map whose
 commutativity proof is not `sq.w` without the kernel unfolding the map to compare the two. -/
-theorem epi_conormalAlgebraSquareMap_app_of_isPullback_of_comm
-    {Z X Z' X' : AlgebraicSpaces B S hS} {i : Z ⟶ X} {i' : Z' ⟶ X'} {f : Z ⟶ Z'} {g : X ⟶ X'}
-    (sq : IsPullback i f g i') (hsq : i ≫ g = f ≫ i') (hi' : IsImmersion B S hS i'.hom)
-    (n : ℤ) : Epi ((conormalAlgebraSquareMap B S hS i i' f g hsq).app n) := by
-  have e : conormalAlgebraSquareMap B S hS i i' f g hsq =
-      conormalAlgebraSquareMap B S hS i i' f g sq.w := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_conormalAlgebraSquareMap_app_of_isPullback_of_comm
+    {Z X Z' X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : Z ⟶ X} {i' : Z' ⟶ X'} {f : Z ⟶ Z'} {g : X ⟶ X'}
+    (sq : IsPullback i f g i') (hsq : i ≫ g = f ≫ i') (hi' : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i'.hom)
+    (n : ℤ) : Epi ((Stacks.AlgebraicGeometry.Space.conormalAlgebraSquareMap B S hS i i' f g hsq).app n) := by
+  have e : Stacks.AlgebraicGeometry.Space.conormalAlgebraSquareMap B S hS i i' f g hsq =
+      Stacks.AlgebraicGeometry.Space.conormalAlgebraSquareMap B S hS i i' f g sq.w := rfl
   rw [e]
-  exact epi_conormalAlgebraSquareMap_app_of_isPullback B S hS sq hi' n
+  exact Stacks.AlgebraicGeometry.Space.epi_conormalAlgebraSquareMap_app_of_isPullback B S hS sq hi' n
 
 section Immersion
 
-variable {Z₀ X₀ Z₀' X₀' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  (hZ : IsAlgebraicSpace B S hS Z₀) (hX : IsAlgebraicSpace B S hS X₀)
-  (hZ' : IsAlgebraicSpace B S hS Z₀') (hX' : IsAlgebraicSpace B S hS X₀')
+variable {Z₀ X₀ Z₀' X₀' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+  (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z₀) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X₀)
+  (hZ' : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z₀') (hX' : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X₀')
 
 /-- The algebraic space `Z = (Z₀, hZ)`. -/
 local notation "𝒵" => (ObjectProperty.FullSubcategory.mk
-  (P := fun F => IsAlgebraicSpace B S hS F) Z₀ hZ : AlgebraicSpaces B S hS)
+  (P := fun F => Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) Z₀ hZ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 /-- The algebraic space `X = (X₀, hX)`. -/
 local notation "𝒳" => (ObjectProperty.FullSubcategory.mk
-  (P := fun F => IsAlgebraicSpace B S hS F) X₀ hX : AlgebraicSpaces B S hS)
+  (P := fun F => Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) X₀ hX : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 /-- The algebraic space `Z' = (Z₀', hZ')`. -/
 local notation "𝒵'" => (ObjectProperty.FullSubcategory.mk
-  (P := fun F => IsAlgebraicSpace B S hS F) Z₀' hZ' : AlgebraicSpaces B S hS)
+  (P := fun F => Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) Z₀' hZ' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 /-- The algebraic space `X' = (X₀', hX')`. -/
 local notation "𝒳'" => (ObjectProperty.FullSubcategory.mk
-  (P := fun F => IsAlgebraicSpace B S hS F) X₀' hX' : AlgebraicSpaces B S hS)
+  (P := fun F => Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) X₀' hX' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **The square of the closed factorisation of an immersion over a cartesian square is
 cartesian.**  If `Z = X ×_{X'} Z'` with `i` an immersion, then `Z = (X ∖ ∂Z) ×_{X'} Z'` along
 the closed factorisation `i₀ : Z ⟶ X ∖ ∂Z` and `f`: paste the cartesian square
 `AlgebraicGeometry.Space.isPullback_immersionClosedFactorization` on top of the given one. -/
-theorem isPullback_immersionClosedFactorization_comp {i : 𝒵 ⟶ 𝒳} {i' : 𝒵' ⟶ 𝒳'}
-    {f : 𝒵 ⟶ 𝒵'} {g : 𝒳 ⟶ 𝒳'} (sq : IsPullback i f g i') (hi : IsImmersion B S hS i.hom) :
-    IsPullback (immersionClosedFactorization B S hS hX hZ i.hom hi) f
-      (immersionAmbientι B S hS i hi ≫ g) i' := by
-  have h := (isPullback_immersionClosedFactorization B S hS hZ hX i hi).paste_vert sq
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_immersionClosedFactorization_comp {i : 𝒵 ⟶ 𝒳} {i' : 𝒵' ⟶ 𝒳'}
+    {f : 𝒵 ⟶ 𝒵'} {g : 𝒳 ⟶ 𝒳'} (sq : IsPullback i f g i') (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i.hom) :
+    IsPullback (Stacks.AlgebraicGeometry.Space.immersionClosedFactorization B S hS hX hZ i.hom hi) f
+      (Stacks.AlgebraicGeometry.Space.immersionAmbientι B S hS i hi ≫ g) i' := by
+  have h := (Stacks.AlgebraicGeometry.Space.isPullback_immersionClosedFactorization B S hS hZ hX i hi).paste_vert sq
   rwa [Category.id_comp] at h
 
 /-- **[Stacks Project, Tag 09RT], surjectivity, on the conormal algebras of immersions.**  Let
@@ -156,21 +156,21 @@ factorisation of `i`, which is cartesian
 @[stacks 09RT "surjectivity: for a cartesian square with i, i' immersions, the canonical map \
 f^*𝒞_{Z'/X',*} ⟶ 𝒞_{Z/X,*} of Tag 09RS on the conormal algebras of immersions of Tag 09RN is \
 surjective in every degree"]
-theorem epi_conormalAlgebraOfImmersionSquareMap_app_of_isPullback {i : 𝒵 ⟶ 𝒳} {i' : 𝒵' ⟶ 𝒳'}
-    {f : 𝒵 ⟶ 𝒵'} {g : 𝒳 ⟶ 𝒳'} (sq : IsPullback i f g i') (hi : IsImmersion B S hS i.hom)
-    (hi' : IsImmersion B S hS i'.hom) (n : ℤ) :
-    Epi ((conormalAlgebraOfImmersionSquareMap B S hS hZ hX hZ' hX' i i' f g sq.w hi hi').app
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_conormalAlgebraOfImmersionSquareMap_app_of_isPullback {i : 𝒵 ⟶ 𝒳} {i' : 𝒵' ⟶ 𝒳'}
+    {f : 𝒵 ⟶ 𝒵'} {g : 𝒳 ⟶ 𝒳'} (sq : IsPullback i f g i') (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i.hom)
+    (hi' : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i'.hom) (n : ℤ) :
+    Epi ((Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionSquareMap B S hS hZ hX hZ' hX' i i' f g sq.w hi hi').app
       n) := by
-  rw [conormalAlgebraOfImmersionSquareMap_eq]
-  refine SheafOfModules.GradedAlgebra.epi_comp_app_of_isIso _
-    ((gradedPull (X := smallEtaleRingedTopos B S hS 𝒵) (Y := smallEtaleRingedTopos B S hS 𝒵')
-      (smallEtaleRingedToposHom B S hS f)).mapIso
-      (conormalAlgebraOfImmersionIso B S hS hZ' hX' i' hi').symm).isIso_hom _ n ?_
-  refine SheafOfModules.GradedAlgebra.epi_comp_app_of_isIso _
-    ((gradedAlgebraPullbackCompIsoOfEq B S hS f (𝟙 𝒵') f (Category.comp_id f).symm).app
-      (conormalAlgebra B S hS i')).symm.isIso_hom _ n ?_
-  refine epi_conormalAlgebraSquareMap_app_of_isPullback_of_comm B S hS ?_ _ hi' n
-  exact isPullback_immersionClosedFactorization_comp B S hS hZ hX hZ' hX' sq hi
+  rw [Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionSquareMap_eq]
+  refine Stacks.SheafOfModules.GradedAlgebra.epi_comp_app_of_isIso _
+    ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS 𝒵) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS 𝒵')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapIso
+      (Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionIso B S hS hZ' hX' i' hi').symm).isIso_hom _ n ?_
+  refine Stacks.SheafOfModules.GradedAlgebra.epi_comp_app_of_isIso _
+    ((Stacks.AlgebraicGeometry.Space.gradedAlgebraPullbackCompIsoOfEq B S hS f (𝟙 𝒵') f (Category.comp_id f).symm).app
+      (Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS i')).symm.isIso_hom _ n ?_
+  refine Stacks.AlgebraicGeometry.Space.epi_conormalAlgebraSquareMap_app_of_isPullback_of_comm B S hS ?_ _ hi' n
+  exact Stacks.AlgebraicGeometry.Space.isPullback_immersionClosedFactorization_comp B S hS hZ hX hZ' hX' sq hi
 
 /-- **[Stacks Project, Tag 09RT], the flat case, on the conormal algebras of immersions.**  Let
 
@@ -196,20 +196,20 @@ factorisation of `i`, which is cartesian
 @[stacks 09RT "flat case: for a cartesian square with i, i' immersions and g flat, the \
 canonical map f^*𝒞_{Z'/X',*} ⟶ 𝒞_{Z/X,*} of Tag 09RS on the conormal algebras of immersions of \
 Tag 09RN is an isomorphism of graded algebras"]
-theorem isIso_conormalAlgebraOfImmersionSquareMap_of_isPullback_of_isFlat {i : 𝒵 ⟶ 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_conormalAlgebraOfImmersionSquareMap_of_isPullback_of_isFlat {i : 𝒵 ⟶ 𝒳}
     {i' : 𝒵' ⟶ 𝒳'} {f : 𝒵 ⟶ 𝒵'} {g : 𝒳 ⟶ 𝒳'} (sq : IsPullback i f g i')
-    (hi : IsImmersion B S hS i.hom) (hi' : IsImmersion B S hS i'.hom)
-    (hg : IsFlat B S hS g.hom) :
-    IsIso (conormalAlgebraOfImmersionSquareMap B S hS hZ hX hZ' hX' i i' f g sq.w hi hi') := by
-  have hflat : IsFlat B S hS (immersionAmbientι B S hS i hi ≫ g).hom :=
-    isFlat_comp B S hS (immersionAmbient B S hS hX hZ i.hom hi).property hX hX' _ _
-      (isFlat_of_isEtale B S hS (isEtale_immersionAmbientι B S hS i hi)) hg
-  have h₃ := isIso_conormalAlgebraSquareMap_of_isPullback_of_isFlat B S hS
-    (isPullback_immersionClosedFactorization_comp B S hS hZ hX hZ' hX' sq hi) hi' hflat
-  have h₁ := ((gradedPull (X := smallEtaleRingedTopos B S hS 𝒵)
-    (Y := smallEtaleRingedTopos B S hS 𝒵') (smallEtaleRingedToposHom B S hS f)).mapIso
-      (conormalAlgebraOfImmersionIso B S hS hZ' hX' i' hi').symm).isIso_hom
-  rw [conormalAlgebraOfImmersionSquareMap_eq]
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i.hom) (hi' : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i'.hom)
+    (hg : Stacks.AlgebraicGeometry.Space.IsFlat B S hS g.hom) :
+    IsIso (Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionSquareMap B S hS hZ hX hZ' hX' i i' f g sq.w hi hi') := by
+  have hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbientι B S hS i hi ≫ g).hom :=
+    Stacks.AlgebraicGeometry.Space.isFlat_comp B S hS (Stacks.AlgebraicGeometry.Space.immersionAmbient B S hS hX hZ i.hom hi).property hX hX' _ _
+      (Stacks.AlgebraicGeometry.Space.isFlat_of_isEtale B S hS (Stacks.AlgebraicGeometry.Space.isEtale_immersionAmbientι B S hS i hi)) hg
+  have h₃ := Stacks.AlgebraicGeometry.Space.isIso_conormalAlgebraSquareMap_of_isPullback_of_isFlat B S hS
+    (Stacks.AlgebraicGeometry.Space.isPullback_immersionClosedFactorization_comp B S hS hZ hX hZ' hX' sq hi) hi' hflat
+  have h₁ := ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS 𝒵)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS 𝒵') (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapIso
+      (Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionIso B S hS hZ' hX' i' hi').symm).isIso_hom
+  rw [Stacks.AlgebraicGeometry.Space.conormalAlgebraOfImmersionSquareMap_eq]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ (@IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance h₃)
 
 end Immersion

@@ -148,11 +148,11 @@ universe u
 `S` is a local complete intersection morphism: the composite `X ⟶ Y ⟶ S` is smooth, hence
 syntomic, hence a local complete intersection morphism, and Stacks 069M descends this to `f`
 along the smooth morphism `Y ⟶ S`. -/
-theorem AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth
     {X Y S : Scheme.{u}} (f : X ⟶ Y) (sY : Y ⟶ S) [Smooth sY] (sX : X ⟶ S) [Smooth sX]
-    (hf : f ≫ sY = sX) : IsLocalCompleteIntersectionMorphism f :=
-  isLocalCompleteIntersectionMorphism_of_comp_of_smooth f sY
-    (hf ▸ isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_smooth sX))
+    (hf : f ≫ sY = sX) : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f :=
+  Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_comp_of_smooth f sY
+    (hf ▸ Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (Stacks.AlgebraicGeometry.syntomic_of_smooth sX))
 
 namespace Stacks.Chow
 
@@ -167,7 +167,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 /-- The degree `q` part `f^! ∈ A^q(X ⟶ Y)` of the Gysin map `f^! ∈ A^*(X ⟶ Y)^∧` of Stacks 0FF3
 of a local complete intersection morphism for which the Gysin map exists: its image under the
 embedding `A^*(X ⟶ Y)^∧ ⟶ ∏_q A^q(X ⟶ Y)` of Stacks 0FE0, at the coordinate `q`. -/
-abbrev lciGysinMapComponent (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+abbrev lciGysinMapComponent (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
     (q : ℤ) : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf q :=
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
@@ -176,7 +176,7 @@ abbrev lciGysinMapComponent (hlci : IsLocalCompleteIntersectionMorphism f) (h : 
 /-- The Gysin map `f^! : CH_n(Y) ⟶ CH_{n-q}(X)` in degree `q` of a local complete intersection
 morphism for which the Gysin map exists: cap product of `Stacks.Chow.lciGysinMapComponent` with a
 class on its own target, read on `X`. -/
-abbrev lciGysinChow (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+abbrev lciGysinChow (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
     (q n : ℤ) : chowGroup C sY n →+ chowGroup C sX (n - q) :=
   (lciGysinMapComponent C sX sY hf hlci h q).capTargetHom C (gysinSystemOfInvertible C) sX sY f hf
     q n
@@ -203,14 +203,14 @@ base: `Stacks.Chow.lciGysinMapComponent`, with `f` a local complete intersection
 existing by `Stacks.Chow.GysinMapExists.of_smooth_source`. -/
 abbrev smoothGysinClass (q : ℤ) : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf q :=
   lciGysinMapComponent C sX sY hf
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
     (GysinMapExists.of_smooth_source f sY sX hf) q
 
 /-- The Gysin map `f^! : CH_n(Y) ⟶ CH_{n-q}(X)` in degree `q` of a morphism of schemes smooth over
 the base: `Stacks.Chow.lciGysinChow`, with both of its side conditions discharged as in
 `Stacks.Chow.smoothGysinClass`. -/
 abbrev smoothGysinChow (q n : ℤ) : chowGroup C sY n →+ chowGroup C sX (n - q) :=
-  lciGysinChow C sX sY hf (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+  lciGysinChow C sX sY hf (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
     (GysinMapExists.of_smooth_source f sY sX hf) q n
 
 end Smooth
@@ -567,7 +567,7 @@ private theorem capTargetHom_chowCohomologyCapFundamentalClass
 
 /-- The intersection product on `X` respects heterogeneous equality of its arguments. -/
 private theorem selfIntersectionProduct_heq_congr (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) {X : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (d : ℤ)
     (DX : BivariantClass C (gysinSystemOfInvertible C) sX (selfProductStructure C sX)
@@ -586,7 +586,7 @@ private theorem selfIntersectionProduct_heq_congr (C : ChowSituation.{u}) [Subsi
 
 section Product
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Smooth sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [Smooth sY] {f : X ⟶ Y} [LocallyOfFiniteType f]
@@ -737,7 +737,7 @@ theorem BivariantClass.properChowPushforward_selfIntersectionProduct_capTargetHo
     h0FC0Y_comm]
   exact (chowGroupDegreeEquiv_heq _ _ _ _).trans (chowGroupDegreeEquiv_heq _ _ _ _)
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] in
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] in
 /-- **Stacks 0FF6 for a morphism of smooth schemes**, in the form the arguments of Stacks 0FFB and
 Stacks 0FFC consume: every degree of the Gysin map `f^!` commutes with every `c ∈ A^p(Y)`. The
 Gysin map commutes with every class after every base change
@@ -752,7 +752,7 @@ theorem smoothGysinClass_bivariantCommute (q p : ℤ)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   (completedCommutesAfterBaseChange_lciGysinMap C sX sY hf
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
     (GysinMapExists.of_smooth_source f sY sX hf) q).commutesWithEveryClass (𝟙 Y) p _
 
 /-- **Stacks 0FFB, the equidimensional case: `f^!(α · β) = f^!α · f^!β`.** Let `f : X ⟶ Y` be a

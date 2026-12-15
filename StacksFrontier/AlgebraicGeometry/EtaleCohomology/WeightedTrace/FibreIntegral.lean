@@ -109,6 +109,7 @@ proved one level set at a time, each of which *is* finite over `V`, in
 * [Stacks Project, Tag 0F39](https://stacks.math.columbia.edu/tag/0F39)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -116,6 +117,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Descent
 
@@ -126,26 +128,26 @@ finite type is finite.
 The point is that `U` may be a thickening of `T`, so `U → V` does not factor through `T`; what
 survives is that `U → V` is universally closed and separated because `T → V` is, and a proper
 locally quasi-finite morphism is finite. -/
-public theorem isFinite_of_isClosedImmersion_surjective {T U V : Scheme.{u}}
-    (q : T ⟶ U) (π : U ⟶ V) [IsClosedImmersion q] [Surjective q]
-    [IsFinite (q ≫ π)] [LocallyOfFiniteType π] [LocallyQuasiFinite π] :
-    IsFinite π := by
-  have hsep : IsSeparated π := by
+public theorem isFinite_of_isClosedImmersion_surjective {T U V : AlgebraicGeometry.Scheme.{u}}
+    (q : T ⟶ U) (π : U ⟶ V) [AlgebraicGeometry.IsClosedImmersion q] [AlgebraicGeometry.Surjective q]
+    [AlgebraicGeometry.IsFinite (q ≫ π)] [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] :
+    AlgebraicGeometry.IsFinite π := by
+  have hsep : AlgebraicGeometry.IsSeparated π := by
     let e : (Over.mk (q ≫ π) : Over V) ⟶ Over.mk π := Over.homMk q rfl
-    have : Surjective e.left := show Surjective q from inferInstance
-    have : UniversallyClosed e.left := show UniversallyClosed q from inferInstance
-    have : IsSeparated (Over.mk (q ≫ π) : Over V).hom :=
-      show IsSeparated (q ≫ π) from inferInstance
+    have : AlgebraicGeometry.Surjective e.left := show AlgebraicGeometry.Surjective q from inferInstance
+    have : AlgebraicGeometry.UniversallyClosed e.left := show AlgebraicGeometry.UniversallyClosed q from inferInstance
+    have : AlgebraicGeometry.IsSeparated (Over.mk (q ≫ π) : Over V).hom :=
+      show AlgebraicGeometry.IsSeparated (q ≫ π) from inferInstance
     exact isSeparated_of_surjective_universallyClosed e
-  have : IsProper π := (isProper_iff π).2
-    ⟨hsep, UniversallyClosed.of_comp_surjective q π, inferInstance⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite π
+  have : AlgebraicGeometry.IsProper π := (AlgebraicGeometry.isProper_iff π).2
+    ⟨hsep, AlgebraicGeometry.UniversallyClosed.of_comp_surjective q π, inferInstance⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite π
 
 end Descent
 
 section LevelOpens
 
-variable {U : Scheme.{u}} {s : U → ℤ}
+variable {U : AlgebraicGeometry.Scheme.{u}} {s : U → ℤ}
 
 /-- The locus where a locally constant integer-valued function on a scheme takes the value `n`,
 as an open subscheme. It is also closed, by `AlgebraicGeometry.isClosed_levelOpens`. -/
@@ -166,14 +168,14 @@ end LevelOpens
 section Vanishing
 
 /-- The weighted fibre sum vanishes at a point of the target which is not in the image. -/
-public theorem separableDegreeWeightedFiberSum_eq_zero_of_notMem_range {U V : Scheme.{u}}
+public theorem separableDegreeWeightedFiberSum_eq_zero_of_notMem_range {U V : AlgebraicGeometry.Scheme.{u}}
     (π : U ⟶ V) (w : U → ℤ) (v : V) (hv : ∀ u : U, π u ≠ v) :
     separableDegreeWeightedFiberSum π w v = 0 := by
   classical
   simp [separableDegreeWeightedFiberSum, hv, finsum_zero]
 
 /-- The term of a weighted fibre sum is linear in the weight. -/
-public theorem separableDegreeWeightedFiberTerm_const_mul {P U : Scheme.{u}} (g : P ⟶ U)
+public theorem separableDegreeWeightedFiberTerm_const_mul {P U : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ U)
     (c : ℤ) (w : P → ℤ) (u : U) (x : P) :
     separableDegreeWeightedFiberTerm g (fun y => c * w y) u x =
       c * separableDegreeWeightedFiberTerm g w u x := by
@@ -184,7 +186,7 @@ public theorem separableDegreeWeightedFiberTerm_const_mul {P U : Scheme.{u}} (g 
       separableDegreeWeightedFiberTerm_of_notMem_fiber g w hx, mul_zero]
 
 /-- The term of a weighted fibre sum is additive in the weight. -/
-public theorem separableDegreeWeightedFiberTerm_add {P U : Scheme.{u}} (g : P ⟶ U)
+public theorem separableDegreeWeightedFiberTerm_add {P U : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ U)
     (w₁ w₂ : P → ℤ) (u : U) (x : P) :
     separableDegreeWeightedFiberTerm g (fun y => w₁ y + w₂ y) u x =
       separableDegreeWeightedFiberTerm g w₁ u x +
@@ -198,7 +200,7 @@ public theorem separableDegreeWeightedFiberTerm_add {P U : Scheme.{u}} (g : P �
       separableDegreeWeightedFiberTerm_of_notMem_fiber g w₂ hx, add_zero]
 
 /-- Scaling the weight scales the weighted fibre sum. -/
-public theorem separableDegreeWeightedFiberSum_const_mul {P U : Scheme.{u}} (g : P ⟶ U)
+public theorem separableDegreeWeightedFiberSum_const_mul {P U : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ U)
     (c : ℤ) (w : P → ℤ) (u : U) :
     separableDegreeWeightedFiberSum g (fun y => c * w y) u =
       c * separableDegreeWeightedFiberSum g w u := by
@@ -208,7 +210,7 @@ public theorem separableDegreeWeightedFiberSum_const_mul {P U : Scheme.{u}} (g :
   exact finsum_congr fun x => separableDegreeWeightedFiberTerm_const_mul g c w u x
 
 /-- The weighted fibre sum is additive in the weight, when both sums are finite ones. -/
-public theorem separableDegreeWeightedFiberSum_add {P U : Scheme.{u}} (g : P ⟶ U)
+public theorem separableDegreeWeightedFiberSum_add {P U : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ U)
     (w₁ w₂ : P → ℤ) (u : U)
     (hfin₁ : Function.HasFiniteSupport (separableDegreeWeightedFiberTerm g w₁ u))
     (hfin₂ : Function.HasFiniteSupport (separableDegreeWeightedFiberTerm g w₂ u)) :
@@ -223,7 +225,7 @@ end Vanishing
 
 section FibreIntegral
 
-variable {X Y U V : Scheme.{u}}
+variable {X Y U V : AlgebraicGeometry.Scheme.{u}}
 
 /-- The summand of the fibre integral indexed by `n`: the weighted fibre integral of `w` over
 the level set `U_n = {s = n}`, multiplied by `n`. -/
@@ -245,31 +247,31 @@ public theorem fibreIntegralTerm_zero (h : U ⟶ X) (π : U ⟶ V) (w : X → �
     (hs : IsLocallyConstant s) (v : V) : fibreIntegralTerm h π w hs 0 v = 0 := by
   simp [fibreIntegralTerm]
 
-variable {f : X ⟶ Y} {w : X → ℤ} {Z : Scheme.{u}}
+variable {f : X ⟶ Y} {w : X → ℤ} {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The level sets of a section supported on a finite part are finite over the base.** For
 `n ≠ 0` the level set `U_n = {s = n}` lies inside `Z`, is open and closed in `U`, and is
 therefore finite over `V`. This is the hypothesis the defining property of a weighting needs. -/
-public theorem isFinite_levelOpens_comp {π : U ⟶ V} [LocallyOfFiniteType π]
-    [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s) (i : Z ⟶ U)
-    [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+public theorem isFinite_levelOpens_comp {π : U ⟶ V} [AlgebraicGeometry.LocallyOfFiniteType π]
+    [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s) (i : Z ⟶ U)
+    [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) {n : ℤ} (hn : n ≠ 0) :
-    IsFinite ((levelOpens hs n).ι ≫ π) := by
-  have hZ' : IsFinite (i ≫ π) := hZ
+    AlgebraicGeometry.IsFinite ((levelOpens hs n).ι ≫ π) := by
+  have hZ' : AlgebraicGeometry.IsFinite (i ≫ π) := hZ
   -- the part of `Z` lying over the level set, an open and closed subscheme of `Z`
-  have hTι : IsClosedImmersion (i ⁻¹ᵁ levelOpens hs n : Z.Opens).ι :=
-    IsClosedImmersion.of_isPreimmersion _ (by
-      rw [Scheme.Opens.range_ι]
+  have hTι : AlgebraicGeometry.IsClosedImmersion (i ⁻¹ᵁ levelOpens hs n : Z.Opens).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact (isClosed_levelOpens hs n).preimage i.continuous)
   have hcomp : (i ∣_ levelOpens hs n) ≫ ((levelOpens hs n).ι ≫ π) =
       (i ⁻¹ᵁ levelOpens hs n : Z.Opens).ι ≫ (i ≫ π) := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
-  have hqsurj : Surjective (i ∣_ levelOpens hs n) := by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
+  have hqsurj : AlgebraicGeometry.Surjective (i ∣_ levelOpens hs n) := by
     refine ⟨fun y => ?_⟩
     have hy2 : s ((levelOpens hs n).ι y) = n := y.property
     obtain ⟨z, hz⟩ := hsupp _ (hy2 ▸ hn)
     have hzT : z ∈ Set.range (i ⁻¹ᵁ levelOpens hs n : Z.Opens).ι.base := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       change i.base z ∈ (levelOpens hs n : Set U)
       rw [hz]
       exact hy2
@@ -277,11 +279,11 @@ public theorem isFinite_levelOpens_comp {π : U ⟶ V} [LocallyOfFiniteType π]
     refine ⟨z', ?_⟩
     have hmr : ((i ∣_ levelOpens hs n) ≫ (levelOpens hs n).ι).base z' =
         ((i ⁻¹ᵁ levelOpens hs n : Z.Opens).ι ≫ i).base z' := by
-      rw [morphismRestrict_ι]
-    simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at hmr
+      rw [AlgebraicGeometry.morphismRestrict_ι]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at hmr
     refine (levelOpens hs n).ι.isOpenEmbedding.injective ?_
     rw [hmr, hz', hz]
-  have hfin : IsFinite ((i ∣_ levelOpens hs n) ≫ ((levelOpens hs n).ι ≫ π)) := by
+  have hfin : AlgebraicGeometry.IsFinite ((i ∣_ levelOpens hs n) ≫ ((levelOpens hs n).ι ≫ π)) := by
     rw [hcomp]
     exact inferInstance
   exact isFinite_of_isClosedImmersion_surjective (i ∣_ levelOpens hs n) ((levelOpens hs n).ι ≫ π)
@@ -290,10 +292,10 @@ public theorem isFinite_levelOpens_comp {π : U ⟶ V} [LocallyOfFiniteType π]
 property of a weighting, applied to the level set `U_n`, which is an open subscheme of `X_V`
 finite over `V`. For `n = 0` the summand is zero. -/
 public theorem isLocallyConstant_fibreIntegralTerm (hw : IsWeighting f w)
-    {h : U ⟶ X} {π : U ⟶ V} {g : V ⟶ Y} (comm : h ≫ f = π ≫ g) (hg : Etale g)
-    (hU : IsOpenImmersion (pullback.lift h π comm))
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (i : Z ⟶ U) [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+    {h : U ⟶ X} {π : U ⟶ V} {g : V ⟶ Y} (comm : h ≫ f = π ≫ g) (hg : AlgebraicGeometry.Etale g)
+    (hU : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm))
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) (n : ℤ) :
     IsLocallyConstant (fibreIntegralTerm h π w hs n) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -302,14 +304,14 @@ public theorem isLocallyConstant_fibreIntegralTerm (hw : IsWeighting f w)
     exact IsLocallyConstant.const 0
   have hcomm : ((levelOpens hs n).ι ≫ h) ≫ f = ((levelOpens hs n).ι ≫ π) ≫ g := by
     rw [Category.assoc, Category.assoc, comm]
-  have hopen : IsOpenImmersion
+  have hopen : AlgebraicGeometry.IsOpenImmersion
       (pullback.lift ((levelOpens hs n).ι ≫ h) ((levelOpens hs n).ι ≫ π) hcomm) := by
     have heq : pullback.lift ((levelOpens hs n).ι ≫ h) ((levelOpens hs n).ι ≫ π) hcomm =
         (levelOpens hs n).ι ≫ pullback.lift h π comm := by
       refine pullback.hom_ext ?_ ?_ <;>
         simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd]
     rw [heq]
-    have : IsOpenImmersion (pullback.lift h π comm) := hU
+    have : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm) := hU
     infer_instance
   exact (hw ((levelOpens hs n).ι ≫ h) ((levelOpens hs n).ι ≫ π) g hcomm hg hopen
     (isFinite_levelOpens_comp hs i hZ hsupp hn)).comp fun z => n * z
@@ -341,13 +343,13 @@ private theorem fibreIntegral_eq_sum_of_forall {h : U ⟶ X} {π : U ⟶ V} {s :
 the values that the section takes on the fibre there. This is the local finiteness that makes
 the defining sum meaningful. -/
 public theorem exists_isOpen_fibreIntegral_eq_finsetSum {h : U ⟶ X} {π : U ⟶ V}
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (i : Z ⟶ U) [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) (v₀ : V) :
     ∃ (W : Set V) (S : Finset ℤ), IsOpen W ∧ v₀ ∈ W ∧
       ∀ v ∈ W, fibreIntegral h π w hs v = ∑ n ∈ S, fibreIntegralTerm h π w hs n v := by
   classical
-  have hZ' : IsFinite (i ≫ π) := hZ
+  have hZ' : AlgebraicGeometry.IsFinite (i ≫ π) := hZ
   set t : Z → ℤ := fun z => s (i.base z)
   have htlc : IsLocallyConstant t := hs.comp_continuous i.continuous
   set S : Set ℤ := t '' (((i ≫ π).base) ⁻¹' {v₀})
@@ -355,7 +357,7 @@ public theorem exists_isOpen_fibreIntegral_eq_finsetSum {h : U ⟶ X} {π : U �
   set Zbad : Set Z := (t ⁻¹' S)ᶜ with hZbad
   have hZbadClosed : IsClosed Zbad := (htlc S).isClosed_compl
   have himg : IsClosed ((i ≫ π).base '' Zbad) :=
-    (Scheme.Hom.isClosedMap (i ≫ π)) Zbad hZbadClosed
+    (AlgebraicGeometry.Scheme.Hom.isClosedMap (i ≫ π)) Zbad hZbadClosed
   refine ⟨((i ≫ π).base '' Zbad)ᶜ, hSfin.toFinset, himg.isOpen_compl, ?_, ?_⟩
   · rintro ⟨z, hz, hzv⟩
     exact hz ⟨z, hzv, rfl⟩
@@ -374,11 +376,11 @@ public theorem exists_isOpen_fibreIntegral_eq_finsetSum {h : U ⟶ X} {π : U �
 /-- The terms of the weighted fibre sum of `s · w` have finite support, because `s` vanishes
 off a part finite over the base. -/
 public theorem hasFiniteSupport_term_smul_weight {h : U ⟶ X} {π : U ⟶ V} {s : U → ℤ}
-    (i : Z ⟶ U) (hZ : IsFinite (i ≫ π))
+    (i : Z ⟶ U) (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) (v : V) :
     Function.HasFiniteSupport
       (separableDegreeWeightedFiberTerm π (fun x => s x * w (h x)) v) := by
-  have hZ' : IsFinite (i ≫ π) := hZ
+  have hZ' : AlgebraicGeometry.IsFinite (i ≫ π) := hZ
   refine Set.Finite.subset (((i ≫ π).finite_preimage_singleton v).image i.base) fun x hx => ?_
   have hterm : separableDegreeWeightedFiberTerm π (fun x => s x * w (h x)) v x ≠ 0 := hx
   have hπx : π.base x = v := by
@@ -398,12 +400,12 @@ weight `s(x) · w(x)` and the multiplicity its separable residue degree.
 This is the formula the source's level-set description computes, and it is what makes the
 fibre integral additive in `s`. -/
 public theorem fibreIntegral_eq_separableDegreeWeightedFiberSum {h : U ⟶ X} {π : U ⟶ V}
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (i : Z ⟶ U) [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) :
     fibreIntegral h π w hs = separableDegreeWeightedFiberSum π (fun x => s x * w (h x)) := by
   classical
-  have hZ' : IsFinite (i ≫ π) := hZ
+  have hZ' : AlgebraicGeometry.IsFinite (i ≫ π) := hZ
   funext v
   -- the finite set of nonzero values that `s` takes on the fibre over `v`
   have hFfin : (i.base '' (((i ≫ π).base) ⁻¹' {v})).Finite :=
@@ -481,16 +483,16 @@ public theorem fibreIntegral_eq_separableDegreeWeightedFiberSum {h : U ⟶ X} {�
       fun y => a.val * (w ∘ ⇑((levelOpens hs a.val).ι ≫ h)) y := by
     funext y
     have hy : s ((levelOpens hs a.val).ι y) = a.val := y.property
-    simp only [Function.comp_apply, Scheme.Hom.comp_apply, hy]
+    simp only [Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
   rw [hfun, separableDegreeWeightedFiberSum_const_mul]
   rfl
 
 /-- **The fibre integral is additive in the section.** -/
 public theorem fibreIntegral_add {h : U ⟶ X} {π : U ⟶ V}
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s₁ s₂ : U → ℤ}
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s₁ s₂ : U → ℤ}
     (hs₁ : IsLocallyConstant s₁) (hs₂ : IsLocallyConstant s₂)
     (hs : IsLocallyConstant (fun x => s₁ x + s₂ x))
-    (i : Z ⟶ U) [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+    (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp₁ : ∀ x : U, s₁ x ≠ 0 → x ∈ Set.range i.base)
     (hsupp₂ : ∀ x : U, s₂ x ≠ 0 → x ∈ Set.range i.base) :
     fibreIntegral h π w hs =
@@ -530,10 +532,10 @@ level of a single section supported on a part of `X_V` finite over `V`: the sum 
 locally finite, and its value is a locally constant function on `V`, that is, a section of the
 constant sheaf `ℤ` over `V`. -/
 public theorem isLocallyConstant_fibreIntegral (hw : IsWeighting f w)
-    {h : U ⟶ X} {π : U ⟶ V} {g : V ⟶ Y} (comm : h ≫ f = π ≫ g) (hg : Etale g)
-    (hU : IsOpenImmersion (pullback.lift h π comm))
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (i : Z ⟶ U) [IsClosedImmersion i] (hZ : IsFinite (i ≫ π))
+    {h : U ⟶ X} {π : U ⟶ V} {g : V ⟶ Y} (comm : h ≫ f = π ≫ g) (hg : AlgebraicGeometry.Etale g)
+    (hU : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm))
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (hZ : AlgebraicGeometry.IsFinite (i ≫ π))
     (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) :
     IsLocallyConstant (fibreIntegral h π w hs) := by
   classical
@@ -553,3 +555,4 @@ end FibreIntegral
 end AlgebraicGeometry
 
 end
+end Stacks

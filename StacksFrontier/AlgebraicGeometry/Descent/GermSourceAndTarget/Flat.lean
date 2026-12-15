@@ -60,11 +60,13 @@ module over it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace MorphismOfGerms
 
@@ -174,7 +176,7 @@ private noncomputable def unitStalkLinearEquiv {X : TopCat.{u}}
 
 /-- Flatness of a morphism of ringed spaces at a point is flatness over the target of the
 structure sheaf, regarded as a module over itself, at that point. -/
-private lemma isFlatAt_iff_isFlatOverAt_unit {T U : RingedSpace.{u}} (f : T ⟶ U) (x : T) :
+private lemma isFlatAt_iff_isFlatOverAt_unit {T U : AlgebraicGeometry.RingedSpace.{u}} (f : T ⟶ U) (x : T) :
     IsFlatAt f x ↔ IsFlatOverAt f (SheafOfModules.unit (structureSheafRing T)) x := by
   let M : PresheafOfModules.{u} (T.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
     (SheafOfModules.unit (structureSheafRing T)).val
@@ -201,7 +203,7 @@ private lemma isFlatAt_iff_isFlatOverAt_unit {T U : RingedSpace.{u}} (f : T ⟶ 
 
 /-- Flatness of the stalk map of a morphism of schemes at a point is flatness over the target
 of the structure sheaf, regarded as a module over itself, at that point. -/
-public lemma flat_stalkMap_iff_isFlatOverAt_unit {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+public lemma flat_stalkMap_iff_isFlatOverAt_unit {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     (f.stalkMap x).hom.Flat ↔
       IsFlatOverAt f.toLRSHom.toShHom (SheafOfModules.unit X.ringCatSheaf) x := by
   change IsFlatAt f.toLRSHom.toShHom x ↔ _
@@ -213,14 +215,14 @@ private abbrev RepresentativeFlat {X Y : GermOfScheme.{u}} (f : Representative X
   (f.hom.stalkMap ⟨X.point, f.mem_source⟩).hom.Flat
 
 /-- Flatness of a stalk map only depends on the point through its identity. -/
-private lemma flat_stalkMap_congr_point {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma flat_stalkMap_congr_point {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x x' : X) (h : x = x') :
     (f.stalkMap x).hom.Flat ↔ (f.stalkMap x').hom.Flat := by
   cases h
   rfl
 
 /-- Flatness of a stalk map only depends on the morphism through its identity. -/
-private lemma flat_stalkMap_congr_hom {X Y : Scheme.{u}}
+private lemma flat_stalkMap_congr_hom {X Y : AlgebraicGeometry.Scheme.{u}}
     (f g : X ⟶ Y) (h : f = g) (x : X) :
     (f.stalkMap x).hom.Flat ↔ (g.stalkMap x).hom.Flat := by
   cases h
@@ -236,15 +238,15 @@ private lemma representativeFlat_restrictRepresentative {X Y : GermOfScheme.{u}}
   let xU : U.toScheme := ⟨X.point, hxU⟩
   have hcomp : (restrictRepresentative f U hxU hU).hom.stalkMap xU =
       f.hom.stalkMap (i xU) ≫ i.stalkMap xU :=
-    Scheme.Hom.stalkMap_comp i f.hom xU
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp i f.hom xU
   have hbij : Function.Bijective (i.stalkMap xU).hom :=
     (ConcreteCategory.isIso_iff_bijective _).mp
-      ((IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 xU)
+      ((AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 xU)
   change ((restrictRepresentative f U hxU hU).hom.stalkMap xU).hom.Flat ↔
     (f.hom.stalkMap ⟨X.point, f.mem_source⟩).hom.Flat
   rw [hcomp]
   exact (RingHom.Flat.comp_iff_of_bijective_left (f := (f.hom.stalkMap (i xU)).hom) hbij).trans
-    (flat_stalkMap_congr_point f.hom (i xU) _ (Scheme.homOfLE_apply' hU X.point hxU))
+    (flat_stalkMap_congr_point f.hom (i xU) _ (AlgebraicGeometry.Scheme.homOfLE_apply' hU X.point hxU))
 
 /-- Representatives agreeing near the distinguished point are simultaneously flat there. -/
 private lemma representativeFlat_congr_agreeNear {X Y : GermOfScheme.{u}}
@@ -258,7 +260,7 @@ private lemma representativeFlat_congr_agreeNear {X Y : GermOfScheme.{u}}
 
 /-- Along a flat morphism of schemes, the pullback of the structure sheaf of the target is the
 structure sheaf of the source. -/
-private noncomputable def pullbackUnitIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] :
+private noncomputable def pullbackUnitIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] :
     (modulePullback f.toLRSHom.toShHom).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf := by
   let f' : X.toRingedSpace ⟶ Y.toRingedSpace := f.toLRSHom.toShHom
@@ -271,7 +273,7 @@ private noncomputable def pullbackUnitIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat
 
 /-- Flatness over the target at a point transfers along an isomorphism of modules on a ringed
 space. -/
-private lemma isFlatOverAt_of_iso {Y S : RingedSpace.{u, u}}
+private lemma isFlatOverAt_of_iso {Y S : AlgebraicGeometry.RingedSpace.{u, u}}
     (p : Y ⟶ S) {G G' : SheafOfModules.{u} (structureSheafRing Y)}
     (e : G ≅ G') (y : Y) (hG : IsFlatOverAt p G y) : IsFlatOverAt p G' y := by
   let M : PresheafOfModules.{u}
@@ -312,15 +314,15 @@ private lemma isFlatOverAt_of_iso {Y S : RingedSpace.{u, u}}
 
 /-- Flatness over the target at a point is invariant under an isomorphism of modules on a
 ringed space. -/
-private lemma isFlatOverAt_iff_of_iso {Y S : RingedSpace.{u, u}}
+private lemma isFlatOverAt_iff_of_iso {Y S : AlgebraicGeometry.RingedSpace.{u, u}}
     (p : Y ⟶ S) {G G' : SheafOfModules.{u} (structureSheafRing Y)}
     (e : G ≅ G') (y : Y) : IsFlatOverAt p G y ↔ IsFlatOverAt p G' y :=
   ⟨isFlatOverAt_of_iso p e y, isFlatOverAt_of_iso p e.symm y⟩
 
 /-- Flatness of a stalk map is unchanged when the target is replaced by an étale intermediate
 scheme. -/
-private lemma flat_stalkMap_comp_right_iff {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Etale g] (x : X) :
+private lemma flat_stalkMap_comp_right_iff {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.Etale g] (x : X) :
     ((f ≫ g).stalkMap x).hom.Flat ↔ (f.stalkMap x).hom.Flat := by
   let : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
@@ -328,22 +330,22 @@ private lemma flat_stalkMap_comp_right_iff {X Y Z : Scheme.{u}}
   exact isFlatOverAt_comp_iff_of_etale f g (SheafOfModules.unit X.ringCatSheaf) x
 
 /-- Flatness of a stalk map is unchanged when the source is replaced by an étale cover of it. -/
-private lemma flat_stalkMap_comp_left_iff {X Y Z : Scheme.{u}}
-    (a : X ⟶ Y) (f : Y ⟶ Z) [Etale a] (x : X) :
+private lemma flat_stalkMap_comp_left_iff {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (a : X ⟶ Y) (f : Y ⟶ Z) [AlgebraicGeometry.Etale a] (x : X) :
     ((a ≫ f).stalkMap x).hom.Flat ↔ (f.stalkMap (a x)).hom.Flat := by
   let G := SheafOfModules.unit Y.ringCatSheaf
   let : G.IsQuasicoherent := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Y
   exact (flat_stalkMap_iff_isFlatOverAt_unit (a ≫ f) x).trans <|
     (isFlatOverAt_iff_of_iso _ (pullbackUnitIso a) x).symm.trans <|
-      (isFlatOverAt_iff_modulePullback_isFlatOverAt a f G x (Flat.stalkMap a x)).symm.trans
+      (isFlatOverAt_iff_modulePullback_isFlatOverAt a f G x (AlgebraicGeometry.Flat.stalkMap a x)).symm.trans
         (flat_stalkMap_iff_isFlatOverAt_unit f (a x)).symm
 
 /-- In a commutative square of schemes with étale vertical arrows, the horizontal arrows have
 simultaneously flat stalk maps at corresponding points. -/
 private lemma flat_stalkMap_iff_of_etale_square
-    {U' U V' V : Scheme.{u}}
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}}
     (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V)
-    [Etale a] [Etale b] (hsq : a ≫ h = h' ≫ b) (x : U') :
+    [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b] (hsq : a ≫ h = h' ≫ b) (x : U') :
     (h.stalkMap (a x)).hom.Flat ↔ (h'.stalkMap x).hom.Flat := by
   calc
     (h.stalkMap (a x)).hom.Flat ↔ ((a ≫ h).stalkMap x).hom.Flat :=
@@ -356,7 +358,7 @@ private lemma flat_stalkMap_iff_of_etale_square
 distinguished point. -/
 private lemma representativeFlat_compRepresentative_left
     {X Y Z : GermOfScheme.{u}}
-    (a : Representative X Y) (r : Representative Y Z) [Etale a.hom] :
+    (a : Representative X Y) (r : Representative Y Z) [AlgebraicGeometry.Etale a.hom] :
     RepresentativeFlat (compRepresentative a r) ↔ RepresentativeFlat r := by
   let c := compRepresentative a r
   let k := (a.source.ι.isoImage (a.hom ⁻¹ᵁ r.source)).inv ≫ (a.hom ∣_ r.source)
@@ -367,13 +369,13 @@ private lemma representativeFlat_compRepresentative_left
     apply Subtype.ext
     change r.source.ι ((a.hom ∣_ r.source)
       ((a.source.ι.isoImage (a.hom ⁻¹ᵁ r.source)).inv ⟨X.point, _⟩)) = Y.point
-    rw [← a.map_point, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← a.map_point, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
     change (((a.source.ι.isoImage _).inv ≫ (a.hom ⁻¹ᵁ r.source).ι ≫ a.hom)
       ⟨X.point, c.mem_source⟩) = a.hom ⟨X.point, a.mem_source⟩
-    rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     change a.hom (X.scheme.homOfLE _ ⟨X.point, c.mem_source⟩) = _
-    exact congrArg a.hom (Subtype.ext (Scheme.homOfLE_apply _ ⟨X.point, c.mem_source⟩))
-  have : Etale k := by dsimp [k]; infer_instance
+    exact congrArg a.hom (Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply _ ⟨X.point, c.mem_source⟩))
+  have : AlgebraicGeometry.Etale k := by dsimp [k]; infer_instance
   let x : c.source.toScheme := ⟨X.point, c.mem_source⟩
   change (c.hom.stalkMap x).hom.Flat ↔ (r.hom.stalkMap ⟨Y.point, r.mem_source⟩).hom.Flat
   rw [← hp]
@@ -384,7 +386,7 @@ private lemma representativeFlat_compRepresentative_left
 the distinguished point. -/
 private lemma representativeFlat_compRepresentative_right
     {X Y Z : GermOfScheme.{u}}
-    (r : Representative X Y) (b : Representative Y Z) [Etale b.hom] :
+    (r : Representative X Y) (b : Representative Y Z) [AlgebraicGeometry.Etale b.hom] :
     RepresentativeFlat (compRepresentative r b) ↔ RepresentativeFlat r := by
   let c := compRepresentative r b
   let W := r.hom ⁻¹ᵁ b.source
@@ -395,7 +397,7 @@ private lemma representativeFlat_compRepresentative_right
       i ≫ r.hom = (r.source.ι.isoImage W).inv ≫ W.ι ≫ r.hom := by
         simp [i]
       _ = (r.source.ι.isoImage W).inv ≫ ((r.hom ∣_ b.source) ≫ b.source.ι) := by
-        rw [morphismRestrict_ι]
+        rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = j ≫ b.source.ι := by simp [j, Category.assoc]
   have hcomp : j ≫ b.hom = c.hom := by
     dsimp [j, c, W, compRepresentative]
@@ -403,14 +405,14 @@ private lemma representativeFlat_compRepresentative_right
   let x : c.source.toScheme := ⟨X.point, c.mem_source⟩
   have hinc : i ≫ r.source.ι = c.source.ι := by
     dsimp [i, c, W, compRepresentative]
-    rw [Scheme.Opens.isoImage_ι_inv_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     simp
   have hi : i x = ⟨X.point, r.mem_source⟩ := by
     apply Subtype.ext
     change r.source.ι (i x) = X.point
-    exact (Scheme.Hom.comp_apply i r.source.ι x).symm.trans
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply i r.source.ι x).symm.trans
       (congrArg (fun m : c.source.toScheme ⟶ X.scheme => m x) hinc)
-  have : Etale i := by dsimp [i]; infer_instance
+  have : AlgebraicGeometry.Etale i := by dsimp [i]; infer_instance
   change (c.hom.stalkMap x).hom.Flat ↔ (r.hom.stalkMap ⟨X.point, r.mem_source⟩).hom.Flat
   rw [← hi]
   exact (flat_stalkMap_congr_hom (j ≫ b.hom) c.hom hcomp.symm x).trans
@@ -437,7 +439,7 @@ private lemma isFlat_comp_left_iff
   obtain ⟨r, hr⟩ := exists_rep h
   let c := compRepresentative aR r
   have hc : mk c = comp a h := by rw [← haR, ← hr, comp_mk]
-  let : Etale aR.hom := haEtale
+  let : AlgebraicGeometry.Etale aR.hom := haEtale
   rw [isFlat_iff_representativeFlat (comp a h) c hc,
     isFlat_iff_representativeFlat h r hr, representativeFlat_compRepresentative_left aR r]
 
@@ -449,7 +451,7 @@ private lemma isFlat_comp_right_iff
   obtain ⟨r, hr⟩ := exists_rep h
   let c := compRepresentative r bR
   have hc : mk c = comp h b := by rw [← hr, ← hbR, comp_mk]
-  let : Etale bR.hom := hbEtale
+  let : AlgebraicGeometry.Etale bR.hom := hbEtale
   rw [isFlat_iff_representativeFlat (comp h b) c hc,
     isFlat_iff_representativeFlat h r hr, representativeFlat_compRepresentative_right r bR]
 
@@ -466,3 +468,4 @@ theorem isEtaleLocalOnSourceAndTarget_isFlat :
 end MorphismOfGerms
 
 end AlgebraicGeometry
+end Stacks

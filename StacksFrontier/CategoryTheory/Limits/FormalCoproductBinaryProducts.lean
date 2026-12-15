@@ -38,6 +38,7 @@ The index universe `w` of the formal coproducts stays independent of the univers
 * [Stacks Project, Tag 01G2](https://stacks.math.columbia.edu/tag/01G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -45,6 +46,7 @@ universe w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.FormalCoproduct
+open scoped _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable (C : Type u) [Category.{v} C] [HasBinaryProducts C]
 
@@ -60,13 +62,13 @@ instance instHasBinaryProducts : HasBinaryProducts (FormalCoproduct.{w} C) := by
     let s : BinaryFan X Y := BinaryFan.mk p₁ p₂
     exact HasLimit.mk ⟨s, BinaryFan.IsLimit.mk s
       (fun {_} f g ↦ ⟨fun i ↦ (f.f i, g.f i), fun i ↦ prod.lift (f.φ i) (g.φ i)⟩)
-      (fun {_} _ _ ↦ hom_ext rfl fun i ↦ by simp [s, p₁])
-      (fun {_} _ _ ↦ hom_ext rfl fun i ↦ by simp [s, p₂])
+      (fun {_} _ _ ↦ FormalCoproduct.hom_ext rfl fun i ↦ by simp [s, p₁])
+      (fun {_} _ _ ↦ FormalCoproduct.hom_ext rfl fun i ↦ by simp [s, p₂])
       (fun {_} f g m h₁ h₂ ↦ by
         subst h₁
         subst h₂
-        refine hom_ext (funext fun _ ↦ rfl) fun i ↦ ?_
-        simp only [s, p₁, p₂, BinaryFan.mk_fst, BinaryFan.mk_snd, category_comp_φ, eqToHom_refl,
+        refine FormalCoproduct.hom_ext (funext fun _ ↦ rfl) fun i ↦ ?_
+        simp only [s, p₁, p₂, BinaryFan.mk_fst, BinaryFan.mk_snd, FormalCoproduct.category_comp_φ, eqToHom_refl,
           Category.comp_id]
         exact (prod.hom_ext (by simp) (by simp)).symm)⟩
   exact hasBinaryProducts_of_hasLimit_pair (FormalCoproduct.{w} C)
@@ -74,3 +76,4 @@ instance instHasBinaryProducts : HasBinaryProducts (FormalCoproduct.{w} C) := by
 end CategoryTheory.Limits.FormalCoproduct
 
 end
+end Stacks

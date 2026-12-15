@@ -57,13 +57,15 @@ of its own.
 * [Stacks Project, Tag 0E9A](https://stacks.math.columbia.edu/tag/0E9A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -78,8 +80,8 @@ over `Spec(ℤ)`: its structure morphism is the unique morphism to the terminal 
 theorem schemeOverIntegers_obj_left (T : BigFppfOver B integerBase hZ) :
     (schemeOverIntegers B).obj T.left = T := by
   obtain ⟨l, ⟨⟨⟩⟩, h⟩ := T
-  obtain rfl : h = ObjectProperty.homMk (specULiftZIsTerminal.from _) :=
-    ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _)
+  obtain rfl : h = ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from _) :=
+    ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   rfl
 
 /-- The identification `AlgebraicGeometry.schemeOverIntegersLeftIso` is the transport along the
@@ -100,7 +102,7 @@ theorem schemeOverIntegersLeftIso_inv_naturality {T T' : BigFppfOver B integerBa
 
 /-- An isomorphism of finitely presented, flat and proper families of algebraic spaces is an
 isomorphism of the underlying families: every isomorphism is strongly cartesian. -/
-def cartesianProperFlatIsoMk {S : Scheme.{u}} {hS : B.Contains S}
+def cartesianProperFlatIsoMk {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : CartesianProperFlatSpaces B S hS} (e : X.obj.obj ≅ Y.obj.obj) : X ≅ Y where
   hom := ⟨ObjectProperty.homMk e.hom, by
     change (spacesProjection B S hS).IsStronglyCartesian ((spacesProjection B S hS).map e.hom) e.hom
@@ -363,3 +365,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_modules
 end AlgebraicGeometry
 
 end
+end Stacks

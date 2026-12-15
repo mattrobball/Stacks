@@ -68,11 +68,12 @@ underlying additive equivalence is shared and only the `map_smul'` field is rebu
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -134,3 +135,4 @@ theorem exists_elementaryEtaleNeighborhood_projective_structureSheafSections_alo
 end AlgebraicGeometry
 
 end
+end Stacks

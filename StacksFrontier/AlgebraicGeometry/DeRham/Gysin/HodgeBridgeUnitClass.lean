@@ -167,15 +167,15 @@ theorem homologyForgetIso_unitClass
     (mapHomotopyCategoryCompIso_sectionsForgetIso_inv_app X N)).trans (DerivedCategory.Qh.map_id _))
   have hnat : HD.map (Φ.mapDerivedCategory.map
         ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpenUnit X ⊤).app K)) ≫
-        (Φ.mapDerivedCategoryHomologyIso 0).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ 0)).hom.app
           ((baseSections X).obj (DerivedCategory.Qh.obj K)) =
-      (Φ.mapDerivedCategoryHomologyIso 0).hom.app (DerivedCategory.Qh.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ 0)).hom.app (DerivedCategory.Qh.obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M)) ≫
         Φ.map ((DerivedCategory.homologyFunctor _ 0).map
           ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpenUnit X ⊤).app K)) :=
-    (Φ.mapDerivedCategoryHomologyIso 0).hom.naturality
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ 0)).hom.naturality
       ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpenUnit X ⊤).app K)
-  have hform := Φ.mapDerivedCategoryHomologyIso_hom_app_Qh_quotient 0 M
+  have hform := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Qh_quotient Φ 0 M)
   rw [Stacks.DerivedIndexing.mapHomotopyCategoryHomologyIso_hom_app_quotient] at hform
   have hg := map_liftCycles_homologyπ Φ M z hz
   exact unitClass_chase _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hαν hnat hform

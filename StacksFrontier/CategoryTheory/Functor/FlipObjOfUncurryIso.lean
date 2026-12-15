@@ -10,11 +10,13 @@ and a bifunctor `T'` preceded by `F` in both variables gives, for every `P`, an 
 `T(-, P) ⋙ G ≅ F ⋙ T'(-, F P)` of functors of the first variable.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An isomorphism `uncurry T ⋙ G ≅ (F × F) ⋙ uncurry T'`, evaluated with a fixed second
 argument `P`: `T(-, P) ⋙ G ≅ F ⋙ T'(-, F P)`. -/
@@ -36,3 +38,4 @@ theorem flipObjIsoOfUncurryIso_app {C E C' E' : Type*} [Category C] [Category E]
 end CategoryTheory.Functor
 
 end
+end Stacks

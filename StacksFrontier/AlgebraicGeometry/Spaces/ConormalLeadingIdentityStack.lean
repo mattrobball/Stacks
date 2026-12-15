@@ -93,11 +93,12 @@ Three things here are forced by elaboration cost and none is stylistic.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,14 +124,14 @@ theorem representedAssociatedModulePullbackIso_comp_id_left
             (relativelyRepresentable_yoneda_map B S hS (𝟙 T₁))
             ((Scheme.Modules.pullback (B.inclusion.map q.left)).obj 𝓕)).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS T₁).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T₁) T₁.left.property).map
               ((Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T₁)))
                   (B.inclusion.map q.left)).hom.app 𝓕)) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS (𝟙 T₁))
             (representedSpaceMap B S hS q)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T₂).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T₂) T₂.left.property).obj 𝓕)) ≫
         (representedAssociatedModulePullbackIso B S hS q
           (relativelyRepresentable_yoneda_map B S hS q) 𝓕).hom :=
@@ -203,7 +204,7 @@ theorem k1move (hsq : j ≫ a = b ≫ j') :
             representedSpaceMap B S hS (𝟙 R) ≫
               𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ :
                 AlgebraicSpaces B S hS) from (Category.comp_id _).symm)
-        _ _ _ 1 rfl).trans (eqToHom_comp_of_refl _ _)
+        _ _ _ 1 rfl).trans (CategoryTheory.eqToHom_comp_of_refl _ _)
 
 /-- **The transported naturality square of the rectangle `S₁` over `S₃`, with the canonical map
 of [Stacks Project, Tag 04CP] read at the left-hand vertical
@@ -225,7 +226,7 @@ theorem conormalCoborderRectangle_square_rsm_id (hsq : j ≫ a = b ≫ j') :
             (Stacks.ClosedImmersion.conormalSheaf
               ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               ((Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 R)))
                     (B.inclusion.map (Over.Hom.left (𝟙 R)))).inv.app
@@ -278,7 +279,7 @@ theorem k1move2 (hsq : j ≫ a = b ≫ j') :
             𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ : AlgebraicSpaces B S hS) ≫
               𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ :
                 AlgebraicSpaces B S hS) by rw [representedSpaceMap_id, Category.id_comp])
-        _ _ _ 1 rfl).trans (eqToHom_comp_of_refl _ _)
+        _ _ _ 1 rfl).trans (CategoryTheory.eqToHom_comp_of_refl _ _)
 
 /-- **The canonical map of the rectangle `S₁` over `S₃` is an isomorphism, at the left-hand
 vertical `AlgebraicGeometry.Space.representedSpaceMap (𝟙 R)`.** -/
@@ -366,7 +367,7 @@ theorem k2move (hsq : j ≫ a = b ≫ j') :
         (coborderSquareMap_comp_comm_representedSpaceMap_id B S hS j j' b a hsq) 1 :=
   (kernelIdealZPowSquareMap_eq_of_eq_left B S hS _ _
         (coborderOuterRectangle_left_rsm_id B S hS b) _ _ _ 1 (by rfl)).trans
-    ((eqToHom_comp_of_refl _ _).trans
+    ((CategoryTheory.eqToHom_comp_of_refl _ _).trans
       (kernelIdealZPowSquareMap_congr_right B S hS _ _ _
         (coborderOuterRectangle_right_rsm_id B S hS j j' b a hsq)
         (coborderOuterRectangle_comm_mixed B S hS j j' b a hsq) _ 1))
@@ -395,7 +396,7 @@ theorem conormalCoborderOuterRectangle_square_rsm_id (hsq : j ≫ a = b ≫ j') 
             (Stacks.ClosedImmersion.conormalSheaf
               ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               ((Scheme.Modules.pullbackComp (B.inclusion.map b.left)
                     (B.inclusion.map (Over.Hom.left (𝟙 R')))).inv.app
@@ -589,7 +590,7 @@ theorem conormalMapOfImmersions_naturality_of_immersions (hsq : j ≫ a = b ≫ 
               (Stacks.ClosedImmersion.conormalSheaf
                 ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
                 (Stacks.ClosedImmersion.conormalSheafMap
                   (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
@@ -606,7 +607,7 @@ theorem conormalMapOfImmersions_naturality_of_immersions (hsq : j ≫ a = b ≫ 
       (representedSpaceMap B S hS (𝟙 R)) (representedSpaceMap B S hS b)) _)
     (hgpc := Stacks.CategoryTheory.map_map_comp_eq_id_of
       (representedSmallEtaleModuleEquivalence B S hS R).functor
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj R) R.left.property) _ _
       (Iso.hom_inv_id_app (Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 R)))
         (B.inclusion.map b.left)) _))
@@ -631,7 +632,7 @@ theorem conormalMapOfImmersions_naturality_of_immersions (hsq : j ≫ a = b ≫ 
     (hTcomp := representedAssociatedModulePullbackIso_comp_id_left B S hS b _)
     (ha := Stacks.CategoryTheory.map_map_eq_comp₃_of
       (representedSmallEtaleModuleEquivalence B S hS R).functor
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj R) R.left.property)
       _ _ _ (ha_zariski B S hS j j' b a hsq))
     (hc2 := Iso.hom_inv_id_app (modulePullbackCompIso B S hS
@@ -669,7 +670,7 @@ theorem conormalModuleOfImmersionRepresentedIso_naturality (hsq : j ≫ a = b �
               (Stacks.Conormal.conormalSheaf
                 ((BigFppfOver.toScheme B S hS).map j'))).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               (Stacks.Immersion.immersionConormalSheafMap
                 ((BigFppfOver.toScheme B S hS).map j)
@@ -685,3 +686,4 @@ end Backward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

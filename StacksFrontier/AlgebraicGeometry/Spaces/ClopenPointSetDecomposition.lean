@@ -84,17 +84,19 @@ conclusions are phrased with, not the construction of that set.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### An open immersion with closed point set is a closed immersion -/
 
@@ -149,7 +151,7 @@ theorem isClosedImmersion_of_isOpenImmersion_of_isClosed_range_pointsMap (f : F 
     (hclosed : IsClosed (Set.range (pointsMap B S hS F f))) :
     IsClosedImmersion B S hS f := by
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists fun {A} q => ?_
@@ -157,7 +159,7 @@ theorem isClosedImmersion_of_isOpenImmersion_of_isClosed_range_pointsMap (f : F 
   have hoi : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hopen.rep.snd q)) := hopen.property_snd q
   change _root_.AlgebraicGeometry.IsClosedImmersion _
-  refine IsClosedImmersion.of_isPreimmersion _ ?_
+  refine AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ ?_
   rw [range_snd_eq_image_preimage_range_pointsMap B S hS f hopen q]
   exact (isClosed_pointTopology_yoneda_iff_isClosed_image B S hS A _).mp
     (hclosed.preimage (continuous_pointsMap B S hS q))
@@ -329,3 +331,4 @@ theorem exists_clopen_subspace_decomposition_of_isClopen (hF : IsAlgebraicSpace 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

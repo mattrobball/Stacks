@@ -139,13 +139,15 @@ and nothing the source says is narrowed.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace CategoryTheory.Sheaf
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
@@ -162,7 +164,7 @@ theorem isIso_stalkFunctor_map_sheafifyUnit
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf _).map
         (PresheafOfModules.sheafifyUnit
-          (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M))) :=
+          (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M))) :=
   PresheafOfModules.isIso_stalkFunctor_map_toSheafify x M.presheaf
 
 /-- **Sheafification does not change stalks**, as a linear isomorphism over the stalk of the
@@ -176,7 +178,7 @@ noncomputable def sheafifyStalkLinearEquiv
         (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)).obj M).val.presheaf x) :=
   PresheafOfModules.stalkLinearEquiv x
     (PresheafOfModules.sheafifyUnit
-      (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M)
+      (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M)
     (isIso_stalkFunctor_map_sheafifyUnit M x)
 
 /-- `sheafifyStalkLinearEquiv` sends the germ of a local section `y` of `M` to the germ of its
@@ -188,12 +190,12 @@ theorem sheafifyStalkLinearEquiv_germ
       TopCat.Presheaf.germ ((PresheafOfModules.moduleSheafification
           (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)).obj M).val.presheaf U x hx
         (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M) (op U) y) :=
+          (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) M) (op U) y) :=
   PresheafOfModules.stalkMapL_germ x _ U hx y
 
 /-! ### Transport along an isomorphism of sheaves of modules -/
 
-variable {N₁ N₂ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {N₁ N₂ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- An isomorphism of sheaves of modules, read as an isomorphism of the underlying presheaves of
 modules over the presheaf of rings `O♯.obj`. -/
@@ -201,8 +203,8 @@ noncomputable def valPresheafMapIso (e : N₁ ≅ N₂) :
     valPresheaf (Opens.grothendieckTopology ↥X) N₁ ≅
       valPresheaf (Opens.grothendieckTopology ↥X) N₂ :=
   (PresheafOfModules.restrictScalars
-      (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).mapIso
-    ((SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).mapIso e)
+      (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).mapIso
+    ((SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).mapIso e)
 
 /-- The morphism of presheaves of abelian groups underlying `valPresheafMapIso e` induces an
 isomorphism on the stalk at every point. -/
@@ -241,7 +243,7 @@ change stalks (`sheafifyStalkLinearEquiv`), and the stalk of the presheaf of sec
 powers is the symmetric power of the stalk (`PresheafOfModules.symPowStalkEquiv`). -/
 noncomputable def symPowStalkEquivOfIso
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.symPow n F))
     (x : ↥X) :
@@ -255,7 +257,7 @@ noncomputable def symPowStalkEquivOfIso
 of `sheafifyStalkLinearEquiv`, and `PresheafOfModules.symPowStalkEquiv`. -/
 theorem symPowStalkEquivOfIso_apply
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.symPow n F))
     (x : ↥X) (t : ↑(TopCat.Presheaf.stalk N.val.presheaf x)) :
@@ -270,14 +272,14 @@ followed by `e.inv` — goes to the base change of `y` along the germ maps. Sinc
 the sheafified presheaf are locally of this form, this determines the comparison. -/
 theorem symPowStalkEquivOfIso_germ
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.symPow n F))
     (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (y : (PresheafOfModules.symPow n F).obj (op U)) :
     symPowStalkEquivOfIso n e x (TopCat.Presheaf.germ N.val.presheaf U x hx
         (PresheafOfModules.Hom.app e.inv.val (op U)
           (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-            (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+            (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
             (PresheafOfModules.symPow n F)) (op U) y))) =
       PresheafOfModules.symPowStalkEquiv F x n
         (TopCat.Presheaf.germ (PresheafOfModules.symPow n F).presheaf U x hx y) := by
@@ -289,14 +291,14 @@ theorem symPowStalkEquivOfIso_germ
 of the image of `s₀ ⋯ sₙ₋₁` goes to the product of the germs of the `sᵢ`. -/
 theorem symPowStalkEquivOfIso_germ_prod_ι
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.symPow n F))
     (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (s : Fin n → F.obj (op U)) :
     (symPowStalkEquivOfIso n e x (TopCat.Presheaf.germ N.val.presheaf U x hx
           (PresheafOfModules.Hom.app e.inv.val (op U)
             (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-                (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+                (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
                 (PresheafOfModules.symPow n F)) (op U)
               ⟨∏ i : Fin n, SymmetricAlgebra.ι
                   ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U))
@@ -312,8 +314,8 @@ theorem symPowStalkEquivOfIso_germ_prod_ι
 
 /-! ### Tag 01CH for the symmetric powers of a sheaf of modules -/
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hgen : GradedAlgebra.PairwiseCommutes gen)
   (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
 
@@ -347,7 +349,7 @@ theorem symmetricPowerStalkEquiv_germ_prod_ι (n : ℕ) (x : ↥X) (U : Opens �
     (symmetricPowerStalkEquiv A gen hA n x
           (TopCat.Presheaf.germ (A.piece (n : ℤ)).val.presheaf U x hx
             (PresheafOfModules.Hom.app
-              (A.symPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+              (A.symPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
                 gen hgen n) (op U)
               ⟨∏ i : Fin n, SymmetricAlgebra.ι
                   ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U))
@@ -450,9 +452,10 @@ end SheafOfModules
 /-! ### The comparison for a package of the three algebras, and on a ringed space -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **Tag 01CH, symmetric clause, for a package of the three algebras of Section 17.21.** The
 stalk of the degree-`n` symmetric power `Symⁿ G` supplied by the package is `Symⁿ` of the stalk
@@ -469,8 +472,9 @@ noncomputable def symmetricPowerStalkEquiv
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 -- `structureSheafRing` reduces to `Y.presheaf ⋙ forget₂ _ _`, while the stalk instances
 -- below are stated at `Y.sheaf.obj`; unfolding `SheafedSpace.sheaf` for instance search is what
@@ -481,7 +485,7 @@ open AlgebraicGeometry RingedSpaceModuleAdjunction
 degree-`n` symmetric power of a sheaf of modules on a ringed space is `Symⁿ` of the stalk. This is
 the form Section 17.21 states its lemmas in. -/
 noncomputable def ringedSpaceSymmetricPowerStalkEquiv (Y : RingedSpace.{u, u})
-    (G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
+    (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
     (n : ℕ) (x : ↥Y.carrier) :
     ↑(TopCat.Presheaf.stalk ((ringedSpaceAlgebras Y G).symmetricPower n).val.presheaf x)
         ≃ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
@@ -492,3 +496,4 @@ noncomputable def ringedSpaceSymmetricPowerStalkEquiv (Y : RingedSpace.{u, u})
 end SheafOfModules
 
 end
+end Stacks

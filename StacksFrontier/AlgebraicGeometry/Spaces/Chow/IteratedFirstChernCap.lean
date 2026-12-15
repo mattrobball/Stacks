@@ -80,13 +80,15 @@ component statement at an integral closed subspace directly and then sums the co
 coefficientwise formula `firstChernCapCycleMap_comm_sub_apply` below, so it does not pass through
 the packaged reductions at the end of this file. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -448,3 +450,4 @@ end Commutativity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

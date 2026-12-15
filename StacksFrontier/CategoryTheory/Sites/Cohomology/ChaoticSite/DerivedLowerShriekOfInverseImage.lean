@@ -99,7 +99,7 @@ section Connected
 variable (C : Type u) [Category.{v} C]
 
 private lemma isConnected_of_hasInitial_or_hasTerminal (hC : HasInitial C ∨ HasTerminal C) :
-    IsConnected C :=
+    CategoryTheory.IsConnected C :=
   hC.elim (fun h => have := h; isConnected_of_hasInitial C)
     (fun h => have := h; isConnected_of_hasTerminal C)
 
@@ -302,7 +302,7 @@ private def derivedCompositeOfExactLeftAdjoint
       ((Functor.isoWhiskerLeft DerivedCategory.Qh comparison) ≪≫
         F.mapDerivedCategoryFactorsh) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (asIso (adj.mapHomotopyCategory (ComplexShape.up ℤ)).counit)
+    Functor.isoWhiskerRight (asIso ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).counit)
       DerivedCategory.Qh ≪≫
     Functor.leftUnitor _ ≪≫ (Functor.rightUnitor _).symm
   exact (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Qh
@@ -326,19 +326,19 @@ def derivedCompositeOfExactRightAdjoint
       DerivedCategory.Qh G := ⟨e.symm⟩
   have : CatCommSq (E.mapHomotopyCategory (.up ℤ)) DerivedCategory.Qh
       DerivedCategory.Qh E.mapDerivedCategory := ⟨E.mapDerivedCategoryFactorsh.symm⟩
-  let derivedAdj := (adjR.mapHomotopyCategory (ComplexShape.up ℤ)).localization DerivedCategory.Qh
+  let derivedAdj := ((CategoryTheory.Adjunction.mapHomotopyCategory adjR (ComplexShape.up ℤ))).localization DerivedCategory.Qh
     (HomotopyCategory.quasiIso B (.up ℤ)) DerivedCategory.Qh
     (HomotopyCategory.quasiIso A (.up ℤ)) G E.mapDerivedCategory
   have : L.IsRightKanExtension α := Functor.IsLeftDerivedFunctor.isRightKanExtension
     L α (HomotopyCategory.quasiIso A (.up ℤ))
-  let δ := precompKanHomEquiv (adjR.mapHomotopyCategory (ComplexShape.up ℤ)) derivedAdj
+  let δ := precompKanHomEquiv ((CategoryTheory.Adjunction.mapHomotopyCategory adjR (ComplexShape.up ℤ))) derivedAdj
     E.mapDerivedCategoryFactorsh.symm α (G ⋙ L) (𝟙 _)
   have : (G ⋙ L).IsRightKanExtension δ := rightKanPrecompOfAdjunction
-    (adjR.mapHomotopyCategory (ComplexShape.up ℤ)) derivedAdj E.mapDerivedCategoryFactorsh.symm α
+    ((CategoryTheory.Adjunction.mapHomotopyCategory adjR (ComplexShape.up ℤ))) derivedAdj E.mapDerivedCategoryFactorsh.symm α
   let counit : H.mapHomotopyCategory (.up ℤ) ⋙
       (F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) ≅ DerivedCategory.Qh :=
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (asIso (adj.mapHomotopyCategory (ComplexShape.up ℤ)).counit)
+    Functor.isoWhiskerRight (asIso ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).counit)
       DerivedCategory.Qh ≪≫
     Functor.leftUnitor _
   have : (𝟭 (DerivedCategory B)).IsLeftDerivedFunctor
@@ -393,7 +393,7 @@ private def derivedCompositeOfConstant {C : Type*} [Category* C]
     (G : DerivedCategory B ⥤ DerivedCategory A)
     (e : DerivedCategory.Qh ⋙ G ≅ H.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) :
     G ⋙ L ≅ 𝟭 _ := by
-  have : IsConnected C := isConnected_of_hasInitial_or_hasTerminal C hC
+  have : CategoryTheory.IsConnected C := isConnected_of_hasInitial_or_hasTerminal C hC
   let ff := (Functor.FullyFaithful.comp point.fullyFaithfulFunctor
     (Functor.FullyFaithful.ofFullyFaithful (Functor.const Cᵒᵖ : D ⥤ _))).ofIso iso.symm
   have : (H ⋙ source.functor).Full := ff.full

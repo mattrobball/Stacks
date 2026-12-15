@@ -66,9 +66,10 @@ ring of that counterexample is one whose formal spectrum is not an affine formal
 * [Stacks Project, Tag 0AKN](https://stacks.math.columbia.edu/tag/0AKN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -106,17 +107,17 @@ theorem transition_comp_stageToAffineLine (E : QuotientSystem B S hS C) (c : C)
 /-- An element `c` of `C` as a morphism from `Spf C` to the affine line over `S`: the colimit of
 the functions `c` on the stages. -/
 def formalSpectrumToAffineLine (E : QuotientSystem B S hS C) (c : C) :
-    formalSpectrum E ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    formalSpectrum E ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       (Space.affineLineBigFppfOver B S hS) :=
   colimit.desc (formalSpectrumDiagram E)
-    { pt := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    { pt := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         (Space.affineLineBigFppfOver B S hS)
       ι :=
-        { app := fun K => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        { app := fun K => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (stageToAffineLine B S hS E c (OrderDual.ofDual K))
           naturality := fun K L f => by
             refine Eq.trans ?_ (Category.comp_id _).symm
-            exact ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
+            exact ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
               (congrArg _ (transition_comp_stageToAffineLine B S hS E c
                 (J := OrderDual.ofDual L) (L := OrderDual.ofDual K) (leOfHom f))) } }
 
@@ -125,7 +126,7 @@ the function `c` on that stage. -/
 theorem formalSpectrumInclusion_comp_formalSpectrumToAffineLine (E : QuotientSystem B S hS C)
     (c : C) (K : OrderDual { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K }) :
     formalSpectrumInclusion E K ≫ formalSpectrumToAffineLine B S hS E c =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (stageToAffineLine B S hS E c (OrderDual.ofDual K)) :=
   colimit.ι_desc _ _
 
@@ -180,7 +181,7 @@ theorem mk_lt_cutoff_of_satisfiesSetTheoreticCondition_formalSpectrum
   let J := BigFppfOver.topology B S hS
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let L := Space.affineLineBigFppfOver B S hS
-  let Ψ := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let Ψ := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   let eU' : hU ≅ J.uliftYoneda.{u + 1}.obj U :=
     (fullyFaithfulSheafToPresheaf J _).preimageIso eU
   let F : C → Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) := fun c =>
@@ -193,7 +194,7 @@ theorem mk_lt_cutoff_of_satisfiesSetTheoreticCondition_formalSpectrum
       (ULift.ext ((Space.affineLineChartPoints B S hS U).symm.injective h))
     simpa only [cancel_epi, cancel_mono] using h1
   calc #C ≤ #Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) := mk_le_of_injective hF
-    _ ≤ 2 ^ ((BigFppfOver.toScheme B S hS).obj U).size :=
+    _ ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) :=
         Scheme.mk_sections_le_two_pow_size _ ⊤
     _ < B.cutoff := B.cutoff_isStrongPrelimit U.left.property
 
@@ -276,7 +277,7 @@ theorem formalSpectrumMap_tfae_of_isAffineFormalAlgebraicSpace
     (hE : IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E)) (f : ContinuousHom D E) :
     List.TFAE
       [Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (formalSpectrumMap hA f).hom,
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
           (formalSpectrumMap hA f),
         RingHom.IsTaut f.toRingHom] :=
   formalSpectrumMap_tfae_of_imp_relativelyRepresentable B S hS hA hC D E f fun hf =>
@@ -311,3 +312,4 @@ theorem exists_not_isAffineFormalAlgebraicSpace_formalSpectrum_of_cof_lt
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

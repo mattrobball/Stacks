@@ -44,7 +44,8 @@ stalk exists, the two vanish together.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v
 
@@ -141,3 +142,4 @@ public theorem mem_supportSheaf_iff (p : GeometricPoint S) (x : S)
     (p := q) (q := p) (hq.trans hp.symm)).mp hq_nonzero
 
 end AlgebraicGeometry
+end Stacks

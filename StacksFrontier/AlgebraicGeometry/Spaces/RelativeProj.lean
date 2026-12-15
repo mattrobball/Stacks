@@ -164,11 +164,13 @@ the twists `𝒪_P(n)`, are proved on the constructed relative Proj in
 * [Stacks Project, Tag 085D](https://stacks.math.columbia.edu/tag/085D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u m
 
@@ -180,7 +182,7 @@ structure RelativeProjSituation where
   /-- The ambient big fppf site. -/
   site : BigFppfSite.{u}
   /-- The base scheme. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the ambient big fppf site. -/
   containsBase : site.Contains base
   /-- The algebraic space over the base. -/
@@ -195,7 +197,7 @@ structure RelativeProjSituation where
   /-- The homogeneous pieces of negative degree vanish. -/
   negative_isZero (n : ℤ) (hn : n < 0) : Limits.IsZero (algebra.piece n)
   /-- Each homogeneous piece is quasi-coherent. -/
-  isQuasicoherent (n : ℤ) : (algebra.piece n).IsQuasicoherentOnSite
+  isQuasicoherent (n : ℤ) : (SheafOfModules.IsQuasicoherentOnSite (algebra.piece n))
   /-- The homogeneous sections are bounded by the size cutoff of the chosen big fppf site: the
   standing set-theoretic convention of Stacks 025T and 000H, made explicit.
 
@@ -214,7 +216,7 @@ attribute [instance] RelativeProjSituation.isQuasicoherent
 
 section ChartData
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative Proj of an algebraic space, presented on a surjective étale scheme chart.**
 
@@ -237,11 +239,11 @@ structure RelativeProjChart {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : 
   chartHom : yoneda.obj chart ⟶ X
   /-- The chart is étale over the target. -/
   chartHom_etale : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chartHom
   /-- The chart is surjective onto the target. -/
   chartHom_surjective : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chartHom
   /-- The scheme underlying the chart is the base of the relative Proj situation. -/
   baseIso : (BigFppfOver.toScheme B S hS).obj chart ≅ t.base
@@ -263,7 +265,7 @@ end ChartData
 
 namespace RelativeProjChart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
     {t : Stacks.RelativeProj.Situation.{u}} (d : RelativeProjChart B S hS π t)
 
@@ -277,7 +279,7 @@ theorem map_projHom_eq :
 /-- A property of scheme morphisms which is invariant under isomorphism and holds for the
 structure morphism of the relative Proj holds for the structure morphism of the chart of the
 source. -/
-theorem map_projHom_property (Q : MorphismProperty Scheme.{u}) (hQiso : Q.RespectsIso)
+theorem map_projHom_property (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQiso : Q.RespectsIso)
     (hQ : Q t.relativeProjToBase) : Q ((BigFppfOver.toScheme B S hS).map d.projHom) := by
   have := hQiso
   rw [d.map_projHom_eq]
@@ -287,7 +289,7 @@ theorem map_projHom_property (Q : MorphismProperty Scheme.{u}) (hQiso : Q.Respec
 /-- The chart of the source is étale over the source: it is the base change of the chart of
 the target along `π`. -/
 theorem projToSpace_etale : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf d.projToSpace :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback d.isPullback.flip
     d.chartHom_etale
@@ -295,7 +297,7 @@ theorem projToSpace_etale : (MorphismProperty.inverseImage
 /-- The chart of the source is surjective onto the source: it is the base change of the chart
 of the target along `π`. -/
 theorem projToSpace_surjective : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf d.projToSpace :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback d.isPullback.flip
     d.chartHom_surjective
@@ -304,7 +306,7 @@ include d in
 /-- The chart square of a relative Proj presentation is a surjective étale chart in the sense
 of Stacks 03MJ, condition (2), for any property of scheme morphisms, invariant under
 isomorphism, that the structure morphism of the relative Proj has. -/
-theorem holdsOnSurjectiveEtaleChart (Q : MorphismProperty Scheme.{u}) (hQiso : Q.RespectsIso)
+theorem holdsOnSurjectiveEtaleChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQiso : Q.RespectsIso)
     (hQ : Q t.relativeProjToBase) : HoldsOnSurjectiveEtaleChart B S hS Q π :=
   ⟨d.proj, d.chart, d.projToSpace, d.chartHom, d.projHom, d.projToSpace_etale,
     d.chartHom_etale, d.projToSpace_surjective, d.isPullback.w.symm,
@@ -350,7 +352,7 @@ theorem isSeparated_pullback_snd
     (hQ : _root_.AlgebraicGeometry.IsSeparated t.relativeProjToBase) :
     IsSeparated B S hS (pullback.snd π d.chartHom) := by
   have hstable : ((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hmap : _root_.AlgebraicGeometry.IsSeparated
@@ -360,14 +362,14 @@ theorem isSeparated_pullback_snd
     (isSeparated_yoneda_map_iff B S hS d.projHom).2 hmap
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.diagonal) d.isPullback_pullback_snd hyon
 
 end RelativeProjChart
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 084E.** In the relative Proj situation of Stacks 0849, the structure morphism
 `π : Proj_X(𝒜) ⟶ X` is separated.
@@ -426,7 +428,7 @@ end Main
 
 section NonVacuity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (t : Stacks.RelativeProj.Situation.{u}) (hbase : B.Contains t.base)
     (hproj : B.Contains t.relativeProj) (p : t.base ⟶ S)
 
@@ -562,7 +564,7 @@ section DegreeOne
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.ProjRepresentsF1
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Morphisms over `r` in the big fppf category over `S` are morphisms over the underlying
 morphism of schemes.** A morphism `T' ⟶ Z` of the site is a morphism of the underlying schemes
@@ -800,3 +802,4 @@ end DegreeOne
 end AlgebraicGeometry.Space
 
 end
+end Stacks

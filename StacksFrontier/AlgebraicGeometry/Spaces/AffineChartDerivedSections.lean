@@ -36,20 +36,22 @@ affine étale charts of `X`.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
@@ -59,9 +61,9 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 chart, in the derived-category indexing of the right derived functors. -/
 theorem isZero_rightDerivedPlus_sectionsFunctor_of_isAffineChart
     (U : SmallEtale B S hS X) (hU : IsAffineChart B S hS X U)
-    (M : Modules.{u, u} B S hS X hX) (hM : M.IsQuasicoherentOnSite) (p : ℤ) (hp : 1 ≤ p) :
-    IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
-      (smallEtaleRingedSite B S hS X hX) U).rightDerivedPlus p).obj M) := by
+    (M : Modules.{u, u} B S hS X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℤ) (hp : 1 ≤ p) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
+      (smallEtaleRingedSite B S hS X hX) U) p)).obj M) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = n := ⟨p.toNat, by omega⟩
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n M).1
     (isZero_rightDerived_sectionsFunctor_of_isAffineChart B S hS X hX M hM U hU n (by omega))
@@ -80,8 +82,8 @@ include hU α in
 `U`. -/
 theorem isLE_rightDerived_sectionsFunctor_obj_of_isAffineChart
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)))
     (c : ℤ) (hE : E.IsLE c) : (RF.obj E).IsLE c := by
   simpa using isLE_rightDerived_obj_of_isLE B S hS X hX
     (Stacks.Cohomology.SiteInverseLimits.sectionsFunctor (smallEtaleRingedSite B S hS X hX) U)
@@ -124,7 +126,7 @@ include hU in
 with quasi-coherent cohomology vanishing above `c` is exact above `c`. -/
 theorem exactAt_sections_of_isKInjective_of_isAffineChart
     (I : CochainComplex (Modules.{u, u} B S hS X hX) ℤ) (hI : I.IsKInjective)
-    (hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q)))
     (c : ℤ) (hc : ∀ q : ℤ, c < q → IsZero (I.homology q)) (j : ℤ) (hj : c < j) :
     (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
         (smallEtaleRingedSite B S hS X hX) U).mapHomologicalComplex
@@ -132,7 +134,7 @@ theorem exactAt_sections_of_isKInjective_of_isAffineChart
   set Fs := Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
     (smallEtaleRingedSite B S hS X hX) U
   obtain ⟨hpw, hiso⟩ :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (Fs.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_modules B S hS X hX)
@@ -148,8 +150,8 @@ theorem exactAt_sections_of_isKInjective_of_isAffineChart
   have hα := hiso DerivedCategory.Qh RF α I hI
   let E := DerivedCategory.Q.obj I
   have e (q : ℤ) := (DerivedCategory.homologyFunctorFactors (Modules.{u, u} B S hS X hX) q).app I
-  have hEqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) q).obj E).IsQuasicoherentOnSite := fun q =>
+  have hEqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) q).obj E)) := fun q =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso (e q).symm (hqc q)
   have hEc : E.IsLE c := by
     rw [DerivedCategory.isLE_iff]
@@ -174,3 +176,4 @@ theorem exactAt_sections_of_isKInjective_of_isAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,7 +33,8 @@ immersion being local, and that image is the germ of its reduction
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -396,3 +397,4 @@ theorem nonempty_iso_localRingDeformationFunctor (X : Over (Spec (.of k))) {U : 
     exact RingHom.congr_fun hφψ z
 
 end Deformation.Examples
+end Stacks

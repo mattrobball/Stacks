@@ -30,6 +30,7 @@ side, the opposite map is a bijection.
   bottom row is a map between singletons, the top map is bijective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -39,6 +40,7 @@ universe w v u
 namespace CategoryTheory
 
 namespace regularTopology
+open scoped _root_.CategoryTheory.regularTopology
 
 variable {C : Type u} [Category.{v} C] (F : Cᵒᵖ ⥤ Type w)
 
@@ -85,12 +87,12 @@ public theorem bijective_mapToEqualizer_of_bijective {U V W U' V' W' : C}
     (hf : f' ≫ u = v ≫ f) (h₁ : p₁' ≫ v = q ≫ p₁) (h₂ : p₂' ≫ v = q ≫ p₂)
     (hu : Function.Bijective (F.map u.op)) (hv : Function.Bijective (F.map v.op))
     (hq : Function.Bijective (F.map q.op))
-    (h : Function.Bijective (mapToEqualizer F f' p₁' p₂' hp')) :
-    Function.Bijective (mapToEqualizer F f p₁ p₂ hp) := by
+    (h : Function.Bijective (regularTopology.mapToEqualizer F f' p₁' p₂' hp')) :
+    Function.Bijective (regularTopology.mapToEqualizer F f p₁ p₂ hp) := by
   have hres := bijective_restrict_mapsTo_equalizer F p₁ p₂ p₁' p₂' v q h₁ h₂ hv hq.1
   refine (hres.of_comp_iff' _).1 ?_
   have hsq : (mapsTo_equalizer F p₁ p₂ p₁' p₂' v q h₁ h₂).restrict _ _ _ ∘
-      mapToEqualizer F f p₁ p₂ hp = mapToEqualizer F f' p₁' p₂' hp' ∘ F.map u.op := by
+      regularTopology.mapToEqualizer F f p₁ p₂ hp = regularTopology.mapToEqualizer F f' p₁' p₂' hp' ∘ F.map u.op := by
     funext t
     refine Subtype.ext ?_
     change F.map v.op (F.map f.op t) = F.map f'.op (F.map u.op t)
@@ -101,6 +103,7 @@ public theorem bijective_mapToEqualizer_of_bijective {U V W U' V' W' : C}
 end regularTopology
 
 namespace IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- In a cartesian square of types
 ```
@@ -122,3 +125,4 @@ end IsPullback
 end CategoryTheory
 
 end
+end Stacks

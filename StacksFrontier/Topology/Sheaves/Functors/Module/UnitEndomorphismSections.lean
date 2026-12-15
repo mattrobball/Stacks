@@ -59,11 +59,11 @@ composite has value `r ^ n` at `1`. -/
 theorem unitAut_autPow_val_app_one
     (a : _root_.SheafOfModules.unit S ≅ _root_.SheafOfModules.unit S) (X : Cᵒᵖ)
     (r : S.obj.obj X) (ha : a.hom.val.app X (1 : S.obj.obj X) = r) (n : ℕ) :
-    (a.autPow n).hom.val.app X (1 : S.obj.obj X) = r ^ n := by
+    ((CategoryTheory.Iso.autPow a n)).hom.val.app X (1 : S.obj.obj X) = r ^ n := by
   induction n with
-  | zero => rw [Iso.autPow_zero, pow_zero]; rfl
+  | zero => rw [CategoryTheory.Iso.autPow_zero, pow_zero]; rfl
   | succ n ih =>
-      rw [Iso.autPow_succ, pow_succ]
+      rw [CategoryTheory.Iso.autPow_succ, pow_succ]
       exact (unitHom_val_app_apply a.hom X _).trans (congrArg₂ (· • ·) ih ha)
 
 /-- Equal automorphisms of the free sheaf of rank one have equal values at `1`. -/
@@ -97,7 +97,7 @@ theorem unitAutValue_val (a : _root_.SheafOfModules.unit S ≅ _root_.SheafOfMod
 `n`-th power of its unit. -/
 theorem unitAutValue_autPow
     (a : _root_.SheafOfModules.unit S ≅ _root_.SheafOfModules.unit S) (X : Cᵒᵖ) (n : ℕ) :
-    unitAutValue (a.autPow n) X = unitAutValue a X ^ n :=
+    unitAutValue ((CategoryTheory.Iso.autPow a n)) X = unitAutValue a X ^ n :=
   Units.ext ((unitAut_autPow_val_app_one a X _ rfl n).trans
     (Units.val_pow_eq_pow_val (unitAutValue a X) n).symm)
 
@@ -152,16 +152,16 @@ open AlgebraicGeometry TopologicalSpace
 
 /-- The pullback along `f` of an automorphism `a` of the structure sheaf of `Y` is `b` if and
 only if, on every open, `f^♯` carries the value of `a` at `1` to the value of `b` at `1`. -/
-theorem pullbackUnitAut_eq_iff_val_app_one {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
-    (a : SheafOfModules.unit (structureSheafRing Y) ≅ SheafOfModules.unit (structureSheafRing Y))
-    (b : SheafOfModules.unit (structureSheafRing X) ≅ SheafOfModules.unit (structureSheafRing X)) :
-    pullbackUnitAut f a = b ↔
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.pullbackUnitAut_eq_iff_val_app_one {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    (a : SheafOfModules.unit (Stacks.structureSheafRing Y) ≅ SheafOfModules.unit (Stacks.structureSheafRing Y))
+    (b : SheafOfModules.unit (Stacks.structureSheafRing X) ≅ SheafOfModules.unit (Stacks.structureSheafRing X)) :
+    Stacks.RingedSpaceModuleAdjunction.pullbackUnitAut f a = b ↔
       ∀ U : (Opens Y.carrier)ᵒᵖ,
-        (structureSheafHom f).hom.app U
-            (a.hom.val.app U (1 : (structureSheafRing Y).obj.obj U)) =
-          b.hom.val.app ((opensMap f).op.obj U)
-            (1 : (structureSheafRing X).obj.obj ((opensMap f).op.obj U)) :=
-  (pullbackUnitAut_eq_iff f a b).trans
+        (Stacks.RingedSpaceModuleAdjunction.structureSheafHom f).hom.app U
+            (a.hom.val.app U (1 : (Stacks.structureSheafRing Y).obj.obj U)) =
+          b.hom.val.app ((Stacks.RingedSpaceModuleAdjunction.opensMap f).op.obj U)
+            (1 : (Stacks.structureSheafRing X).obj.obj ((Stacks.RingedSpaceModuleAdjunction.opensMap f).op.obj U)) :=
+  (Stacks.RingedSpaceModuleAdjunction.pullbackUnitAut_eq_iff f a b).trans
     (Stacks.SheafOfModules.comm_unitToPushforwardObjUnit_iff _ a.hom b.hom)
 
 end RingedSpaceModuleAdjunction

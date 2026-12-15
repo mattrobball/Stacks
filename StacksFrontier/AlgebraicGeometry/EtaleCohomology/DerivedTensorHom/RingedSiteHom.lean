@@ -56,7 +56,7 @@ theorem constantRingedSiteRingMap_app_apply (U : Cᵒᵖ) (a : Λ) :
     (Functor.constComp Cᵒᵖ (CommRingCat.of Λ) (forget₂ CommRingCat.{w} RingCat.{w})).hom
   have h₃ : (Functor.whiskerRight (toSheafify J ((Functor.const Cᵒᵖ).obj (CommRingCat.of Λ)))
       (forget₂ CommRingCat.{w} RingCat.{w})) ≫
-        ((RingedSite.constantRingSheafIso_general J Λ).hom).hom =
+        ((AlgebraicGeometry.RingedSite.constantRingSheafIso_general J Λ).hom).hom =
       (Functor.constComp Cᵒᵖ (CommRingCat.of Λ) (forget₂ CommRingCat.{w} RingCat.{w})).hom ≫
         Stacks.ConstantRingModules.constantRingMap Λ J := by
     change _ ≫ ((sheafifyComposeIso J (forget₂ CommRingCat.{w} RingCat.{w})
@@ -64,14 +64,14 @@ theorem constantRingedSiteRingMap_app_apply (U : Cᵒᵖ) (a : Λ) :
         (Functor.constComp Cᵒᵖ (CommRingCat.of Λ) (forget₂ CommRingCat.{w} RingCat.{w})).hom) = _
     rw [reassoc_of% h₁, ← h₂]
     rfl
-  have he : ((RingedSite.constantRingSheafIso_general J Λ).hom).hom ≫
-      ((RingedSite.constantRingSheafIso_general J Λ).inv).hom = 𝟙 _ :=
-    congrArg (fun φ => φ.hom) (RingedSite.constantRingSheafIso_general J Λ).hom_inv_id
+  have he : ((AlgebraicGeometry.RingedSite.constantRingSheafIso_general J Λ).hom).hom ≫
+      ((AlgebraicGeometry.RingedSite.constantRingSheafIso_general J Λ).inv).hom = 𝟙 _ :=
+    congrArg (fun φ => φ.hom) (AlgebraicGeometry.RingedSite.constantRingSheafIso_general J Λ).hom_inv_id
   have h₅ := congrArg (fun φ => (φ.app U).hom a) h₃
   have h₆ := congrArg (fun φ => (φ.app U).hom
     (((toSheafify J ((Functor.const Cᵒᵖ).obj (CommRingCat.of Λ))).app U).hom a)) he
   refine Eq.trans ?_ h₆
-  exact (congrArg (fun x => (((RingedSite.constantRingSheafIso_general J Λ).inv.hom).app U).hom x)
+  exact (congrArg (fun x => (((AlgebraicGeometry.RingedSite.constantRingSheafIso_general J Λ).inv.hom).app U).hom x)
     h₅).symm
 
 end ConstantRingMap
@@ -104,9 +104,9 @@ instance etaleSmallModelBaseChange_isContinuous :
 
 /-- **Base change is a morphism of small étale sites** (on the small models). -/
 theorem etaleSmallModelBaseChange_isMorphismOfSites :
-    (etaleSmallModelBaseChange.{u, r} f).IsMorphismOfSites (etaleSmallModelTopology.{u, r} Y)
-      (etaleSmallModelTopology.{u, r} X) := by
-  rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
+    (CategoryTheory.Functor.IsMorphismOfSites (etaleSmallModelBaseChange.{u, r} f) (etaleSmallModelTopology.{u, r} Y)
+      (etaleSmallModelTopology.{u, r} X)) := by
+  rw [CategoryTheory.Functor.isMorphismOfSites_iff_preservesFiniteLimits]
   exact Functor.SmallCategories.instPreservesFiniteLimitsSheafSheafPullbackOfRepresentablyFlat
     _ _ _ _
 
@@ -143,7 +143,7 @@ theorem etaleRingedSiteFSharp_toSheafify :
   toSheafify_sheafifyLift _ _ _
 
 /-- **The morphism of ringed sites `(X_étale, Λ̲) ⟶ (Y_étale, Λ̲)` induced by `f : X ⟶ Y`.** -/
-def etaleRingedSiteHom : RingedSite.Hom (etaleRingedSite.{u, r} Λ X) (etaleRingedSite.{u, r} Λ Y)
+def etaleRingedSiteHom : AlgebraicGeometry.RingedSite.Hom (etaleRingedSite.{u, r} Λ X) (etaleRingedSite.{u, r} Λ Y)
     where
   u := etaleSmallModelBaseChange.{u, r} f
   isMorphismOfSites := etaleSmallModelBaseChange_isMorphismOfSites.{u, r} f

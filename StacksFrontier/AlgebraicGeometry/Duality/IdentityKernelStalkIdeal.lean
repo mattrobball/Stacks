@@ -66,8 +66,8 @@ already pins the residue map.  See
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -150,9 +150,9 @@ theorem stalkMapMaximalIdeal_comp_fst_eq_of_representsIdentityOnPerfect
     (x : X) (hx : IsClosed ({x} : Set X)) :
     AlgebraicGeometry.stalkMapMaximalIdeal (s ≫ Limits.pullback.fst f f) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have hgx : (s ≫ Limits.pullback.fst f f).base x = x :=
     AlgebraicGeometry.base_comp_fst_eq_self_of_representsIdentityOnPerfect f K hΦ s hsnd eK x
   refine (nonempty_natIso_pullback_coherentObjects_of_representsIdentityOnPerfect

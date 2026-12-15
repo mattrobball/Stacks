@@ -38,11 +38,13 @@ they are supplied, not assumed, so the statement is exactly the tag's.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Let `f : X ⟶ Y` be flat and locally of finite type and let `g : Y' ⟶ Y` be an arbitrary
 morphism of schemes. Then the set of points of `X ×_Y Y'` at which the base change of `f` along
@@ -53,16 +55,17 @@ theorems here, so nothing is assumed beyond flatness of `f` and its being locall
 type. -/
 @[stacks 0E0Q]
 public theorem setOf_isGorensteinAt_pullback_eq_preimage_of_locallyOfFiniteType
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [Flat f] [LocallyOfFiniteType f] :
-    {x' : (pullback f g : Scheme.{u}) |
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    {x' : (pullback f g : AlgebraicGeometry.Scheme.{u}) |
         IsGorensteinAt (pullback.snd f g)
-          (fun y' => LocallyOfFiniteType.isLocallyNoetherian
+          (fun y' => AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
             ((pullback.snd f g).fiberToSpecResidueField y')) x'} =
       (pullback.fst f g).base ⁻¹'
         {x : X |
           IsGorensteinAt f
-            (fun y => LocallyOfFiniteType.isLocallyNoetherian
+            (fun y => AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
               (f.fiberToSpecResidueField y)) x} :=
   setOf_isGorensteinAt_pullback_eq_preimage f g _ _
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

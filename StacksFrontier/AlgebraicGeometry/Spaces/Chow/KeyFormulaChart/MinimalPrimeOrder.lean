@@ -47,14 +47,16 @@ nonzerodivisor in any ring. The maps arising in practice are flat local homomorp
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-! ### Fractions of nonzerodivisors -/
 
@@ -262,3 +264,4 @@ end MinimalPrimes
 end Ring
 
 end
+end Stacks

@@ -85,17 +85,19 @@ point of `U` through the open subspace once its class lies in the point set.
 * [Stacks Project, Tag 04JZ](https://stacks.math.columbia.edu/tag/04JZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 namespace SpacesEtale
@@ -248,7 +250,7 @@ theorem eq_zero_of_imageInOpen_zeroImages
   classical
   let I := Σ Z : SpacesEtale B S hS X, {g : Z ⟶ U // F.obj.map g.op σ = 0}
   let E : PreZeroHypercover.{u + 1} V :=
-    ⟨I, fun i ↦ pullback f i.2.val, fun i ↦ pullback.fst f i.2.val⟩
+    ⟨I, fun i ↦ Limits.pullback f i.2.val, fun i ↦ pullback.fst f i.2.val⟩
   have hcov : IsCovering B S hS X ⟨V, E⟩ := by
     intro y
     obtain ⟨Z, g, hg, z, hzy⟩ := himage y
@@ -473,3 +475,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

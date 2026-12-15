@@ -65,7 +65,7 @@ structure map is then an isomorphism too, because on underlying sheaves of sets 
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
-attribute [local instance] CategoryTheory.hasInitialSheafOfTypes
+attribute [local instance] Stacks.CategoryTheory.hasInitialSheafOfTypes
 
 /-! ### Nonvanishing of a pair of global sections, under a left exact left adjoint -/
 
@@ -188,54 +188,54 @@ universe w v u w' v' u'
 
 section Sections
 
-variable (X : RingedSite.{u, v, w}) [X.J.HasSheafCompose (forget RingCat.{w})]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 
 /-- The zero of the structure sheaf, as a morphism out of the chosen terminal sheaf of sets.
 Its result type is the underlying sheaf of sets of the structure sheaf, which is the underlying
 sheaf of sets of the underlying sheaf of rings on the nose. -/
-noncomputable def structureZeroHom :
-    ⊤_ (Sheaf X.J (Type w)) ⟶ underlyingStructureSheaf X :=
-  Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.structureZeroHom :
+    ⊤_ (Sheaf X.J (Type w)) ⟶ Stacks.AlgebraicGeometry.RingedSite.underlyingStructureSheaf X :=
+  Stacks.CategoryTheory.Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
 
 /-- The unit of the structure sheaf, as a morphism out of the chosen terminal sheaf of sets. -/
-noncomputable def structureOneHom :
-    ⊤_ (Sheaf X.J (Type w)) ⟶ underlyingStructureSheaf X :=
-  Sheaf.ringOneHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.structureOneHom :
+    ⊤_ (Sheaf X.J (Type w)) ⟶ Stacks.AlgebraicGeometry.RingedSite.underlyingStructureSheaf X :=
+  Stacks.CategoryTheory.Sheaf.ringOneHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- On sections over `Z`, `structureZeroHom X` sends each section of the terminal sheaf to the
 zero of the ring of sections of the structure sheaf over `Z`. -/
 @[simp]
-lemma sectionsFunctor_map_structureZeroHom (Z : X.Cᵒᵖ)
-    (p : (Sheaf.sectionsFunctor X.J Z).obj (⊤_ (Sheaf X.J (Type w)))) :
-    (Sheaf.sectionsFunctor X.J Z).map (structureZeroHom X) p =
-      Sheaf.ringZeroObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
-        (Sheaf.sectionsFunctor X.J Z) := rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsFunctor_map_structureZeroHom (Z : X.Cᵒᵖ)
+    (p : (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z).obj (⊤_ (Sheaf X.J (Type w)))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z).map (Stacks.AlgebraicGeometry.RingedSite.structureZeroHom X) p =
+      Stacks.CategoryTheory.Sheaf.ringZeroObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+        (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z) := rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- On sections over `Z`, `structureOneHom X` sends each section of the terminal sheaf to the
 unit of the ring of sections of the structure sheaf over `Z`. -/
 @[simp]
-lemma sectionsFunctor_map_structureOneHom (Z : X.Cᵒᵖ)
-    (p : (Sheaf.sectionsFunctor X.J Z).obj (⊤_ (Sheaf X.J (Type w)))) :
-    (Sheaf.sectionsFunctor X.J Z).map (structureOneHom X) p =
-      Sheaf.ringOneObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
-        (Sheaf.sectionsFunctor X.J Z) := rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsFunctor_map_structureOneHom (Z : X.Cᵒᵖ)
+    (p : (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z).obj (⊤_ (Sheaf X.J (Type w)))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z).map (Stacks.AlgebraicGeometry.RingedSite.structureOneHom X) p =
+      Stacks.CategoryTheory.Sheaf.ringOneObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+        (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J Z) := rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The zero section of the structure sheaf is the zero of its underlying sheaf of rings. -/
-lemma zeroSection_eq :
-    zeroSection X =
-      terminal.from (Sheaf.terminal X.J Types.isTerminalPUnit.{w}) ≫ structureZeroHom X :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.zeroSection_eq :
+    Stacks.AlgebraicGeometry.RingedSite.zeroSection X =
+      terminal.from (Sheaf.terminal X.J Types.isTerminalPUnit.{w}) ≫ Stacks.AlgebraicGeometry.RingedSite.structureZeroHom X :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The one section of the structure sheaf is the unit of its underlying sheaf of rings. -/
-lemma oneSection_eq :
-    oneSection X =
-      terminal.from (Sheaf.terminal X.J Types.isTerminalPUnit.{w}) ≫ structureOneHom X :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.oneSection_eq :
+    Stacks.AlgebraicGeometry.RingedSite.oneSection X =
+      terminal.from (Sheaf.terminal X.J Types.isTerminalPUnit.{w}) ≫ Stacks.AlgebraicGeometry.RingedSite.structureOneHom X :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Sections
 
@@ -248,7 +248,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 include e in
 /-- The local-unit condition transfers along an isomorphism of structure sheaves. -/
-lemma locallyEitherUnit_of_iso (h : LocallyEitherUnit O) : LocallyEitherUnit P := by
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.locallyEitherUnit_of_iso (h : Stacks.AlgebraicGeometry.RingedSite.LocallyEitherUnit O) : Stacks.AlgebraicGeometry.RingedSite.LocallyEitherUnit P := by
   intro U g
   obtain ⟨S, hS, hP⟩ := h U ((e.inv.hom.app (op U)) g)
   refine ⟨S, hS, fun V k hk ↦ ?_⟩
@@ -272,26 +272,26 @@ lemma locallyEitherUnit_of_iso (h : LocallyEitherUnit O) : LocallyEitherUnit P :
 
 include e in
 /-- Nonvanishing of `1` transfers along an isomorphism of structure sheaves. -/
-lemma isIso_oneIsNeverZero_of_iso
-    (h : IsIso (oneIsNeverZero ({ C := C, J := J, O := O } : RingedSite.{u, u, u}))) :
-    IsIso (oneIsNeverZero ({ C := C, J := J, O := P } : RingedSite.{u, u, u})) := by
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_of_iso
+    (h : IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero ({ C := C, J := J, O := O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}))) :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero ({ C := C, J := J, O := P } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})) := by
   have := (Adjunction.id (C := Sheaf J (Type u))).isLeftAdjoint
   refine Stacks.Sheaves.LocalRingedness.isIso_initialTo_equalizer_map
     (𝟭 (Sheaf J (Type u))) (Iso.refl _)
     ((sheafCompose J (forget CommRingCat.{u})).mapIso e) ?_ ?_ h
-  · refine Sheaf.hom_ext_sections fun Y s ↦ ?_
+  · refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun Y s ↦ ?_
     rw [Functor.map_comp_apply]
     exact map_zero (e.hom.hom.app Y).hom
-  · refine Sheaf.hom_ext_sections fun Y s ↦ ?_
+  · refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun Y s ↦ ?_
     rw [Functor.map_comp_apply]
     exact map_one (e.hom.hom.app Y).hom
 
 include e in
 /-- **Local ringedness is invariant under an isomorphism of structure sheaves.** -/
-lemma isLocallyRinged_of_iso
-    (h : IsLocallyRinged ({ C := C, J := J, O := O } : RingedSite.{u, u, u})) :
-    IsLocallyRinged ({ C := C, J := J, O := P } : RingedSite.{u, u, u}) :=
-  ⟨isIso_oneIsNeverZero_of_iso e h.1, locallyEitherUnit_of_iso e h.2⟩
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_of_iso
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged ({ C := C, J := J, O := O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})) :
+    Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged ({ C := C, J := J, O := P } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) :=
+  ⟨Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_of_iso e h.1, Stacks.AlgebraicGeometry.RingedSite.locallyEitherUnit_of_iso e h.2⟩
 
 end Iso
 
@@ -300,12 +300,12 @@ end Iso
 section InverseImage
 
 variable (C : Type u) [Category.{u} C] (J : GrothendieckTopology C)
-  (Y : RingedSite.{v, v, v})
-  (f : MorphismOfTopoi (Sheaf J (Type u)) (Sheaf Y.J (Type v)))
+  (Y : Stacks.AlgebraicGeometry.RingedSite.{v, v, v})
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type u)) (Sheaf Y.J (Type v)))
 
 /-- The inverse image of the terminal sheaf of sets is terminal, the inverse image of a
 morphism of topoi being left exact. -/
-private noncomputable def inverseImageTerminalIso :
+private noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.inverseImageTerminalIso :
     f.inverseImage.obj (Sheaf.terminal Y.J Types.isTerminalPUnit.{v}) ≅
       Sheaf.terminal J Types.isTerminalPUnit.{u} :=
   have := f.preservesFiniteLimits
@@ -315,108 +315,108 @@ private noncomputable def inverseImageTerminalIso :
 
 /-- The underlying sheaf of sets of an inverse-image structure sheaf is the inverse image of the
 underlying sheaf of sets, on the nose. -/
-private noncomputable def inverseImageStructureIso :
-    f.inverseImage.obj (underlyingStructureSheaf Y) ≅
-      underlyingStructureSheaf
+private noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso :
+    f.inverseImage.obj (Stacks.AlgebraicGeometry.RingedSite.underlyingStructureSheaf Y) ≅
+      Stacks.AlgebraicGeometry.RingedSite.underlyingStructureSheaf
         ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-          RingedSite.{u, u, u}) :=
+          Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) :=
   Iso.refl _
 
-private lemma structureZeroHom_inverseImage :
-    f.inverseImage.map (structureZeroHom Y) ≫ (inverseImageStructureIso C J Y f).hom =
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.structureZeroHom_inverseImage :
+    f.inverseImage.map (Stacks.AlgebraicGeometry.RingedSite.structureZeroHom Y) ≫ (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f).hom =
       terminal.from (f.inverseImage.obj (⊤_ (Sheaf Y.J (Type v)))) ≫
-        structureZeroHom
+        Stacks.AlgebraicGeometry.RingedSite.structureZeroHom
           ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-            RingedSite.{u, u, u}) := by
+            Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) := by
   have := f.preservesFiniteLimits
-  refine Sheaf.hom_ext_sections fun Z t ↦ ?_
-  rw [Functor.map_comp_apply, Functor.map_comp_apply, Functor.map_terminalFrom_apply]
-  exact congrArg ((f.inverseImage ⋙ Sheaf.sectionsFunctor J Z).map
-      (Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
-    (Subsingleton.elim (α := (f.inverseImage ⋙ Sheaf.sectionsFunctor J Z).obj
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun Z t ↦ ?_
+  rw [Functor.map_comp_apply, Functor.map_comp_apply, Stacks.CategoryTheory.Functor.map_terminalFrom_apply]
+  exact congrArg ((f.inverseImage ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor J Z).map
+      (Stacks.CategoryTheory.Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
+    (Subsingleton.elim (α := (f.inverseImage ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor J Z).obj
       (⊤_ (Sheaf Y.J (Type v)))) t default)
 
-private lemma structureOneHom_inverseImage :
-    f.inverseImage.map (structureOneHom Y) ≫ (inverseImageStructureIso C J Y f).hom =
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.structureOneHom_inverseImage :
+    f.inverseImage.map (Stacks.AlgebraicGeometry.RingedSite.structureOneHom Y) ≫ (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f).hom =
       terminal.from (f.inverseImage.obj (⊤_ (Sheaf Y.J (Type v)))) ≫
-        structureOneHom
+        Stacks.AlgebraicGeometry.RingedSite.structureOneHom
           ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-            RingedSite.{u, u, u}) := by
+            Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) := by
   have := f.preservesFiniteLimits
-  refine Sheaf.hom_ext_sections fun Z t ↦ ?_
-  rw [Functor.map_comp_apply, Functor.map_comp_apply, Functor.map_terminalFrom_apply]
-  exact congrArg ((f.inverseImage ⋙ Sheaf.sectionsFunctor J Z).map
-      (Sheaf.ringOneHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
-    (Subsingleton.elim (α := (f.inverseImage ⋙ Sheaf.sectionsFunctor J Z).obj
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun Z t ↦ ?_
+  rw [Functor.map_comp_apply, Functor.map_comp_apply, Stacks.CategoryTheory.Functor.map_terminalFrom_apply]
+  exact congrArg ((f.inverseImage ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor J Z).map
+      (Stacks.CategoryTheory.Sheaf.ringOneHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
+    (Subsingleton.elim (α := (f.inverseImage ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor J Z).obj
       (⊤_ (Sheaf Y.J (Type v)))) t default)
 
-private lemma zeroSection_square :
-    f.inverseImage.map (zeroSection Y) ≫ (inverseImageStructureIso C J Y f).hom =
-      (inverseImageTerminalIso C J Y f).hom ≫
-        zeroSection ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-          RingedSite.{u, u, u}) := by
-  rw [zeroSection_eq Y, zeroSection_eq
-      ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : RingedSite.{u, u, u}),
-    Functor.map_comp, Category.assoc, structureZeroHom_inverseImage, ← Category.assoc,
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.zeroSection_square :
+    f.inverseImage.map (Stacks.AlgebraicGeometry.RingedSite.zeroSection Y) ≫ (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.inverseImageTerminalIso C J Y f).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.zeroSection ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
+          Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.zeroSection_eq Y, Stacks.AlgebraicGeometry.RingedSite.zeroSection_eq
+      ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}),
+    Functor.map_comp, Category.assoc, Stacks.AlgebraicGeometry.RingedSite.structureZeroHom_inverseImage, ← Category.assoc,
     ← Category.assoc]
-  exact congrArg (fun m ↦ m ≫ structureZeroHom
-    ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : RingedSite.{u, u, u}))
+  exact congrArg (fun m ↦ m ≫ Stacks.AlgebraicGeometry.RingedSite.structureZeroHom
+    ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}))
     (terminalIsTerminal.hom_ext _ _)
 
-private lemma oneSection_square :
-    f.inverseImage.map (oneSection Y) ≫ (inverseImageStructureIso C J Y f).hom =
-      (inverseImageTerminalIso C J Y f).hom ≫
-        oneSection ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-          RingedSite.{u, u, u}) := by
-  rw [oneSection_eq Y, oneSection_eq
-      ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : RingedSite.{u, u, u}),
-    Functor.map_comp, Category.assoc, structureOneHom_inverseImage, ← Category.assoc,
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.oneSection_square :
+    f.inverseImage.map (Stacks.AlgebraicGeometry.RingedSite.oneSection Y) ≫ (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.inverseImageTerminalIso C J Y f).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.oneSection ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
+          Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.oneSection_eq Y, Stacks.AlgebraicGeometry.RingedSite.oneSection_eq
+      ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}),
+    Functor.map_comp, Category.assoc, Stacks.AlgebraicGeometry.RingedSite.structureOneHom_inverseImage, ← Category.assoc,
     ← Category.assoc]
-  exact congrArg (fun m ↦ m ≫ structureOneHom
-    ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : RingedSite.{u, u, u}))
+  exact congrArg (fun m ↦ m ≫ Stacks.AlgebraicGeometry.RingedSite.structureOneHom
+    ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}))
     (terminalIsTerminal.hom_ext _ _)
 
 /-- Nonvanishing of `1` passes to an inverse image: the inverse image preserves the initial
 sheaf and the equalizer of the zero and one sections, and carries one to the other. -/
-lemma isIso_oneIsNeverZero_inverseImage (h : IsIso (oneIsNeverZero Y)) :
-    IsIso (oneIsNeverZero
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_inverseImage (h : IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero Y)) :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero
       ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-        RingedSite.{u, u, u})) :=
+        Stacks.AlgebraicGeometry.RingedSite.{u, u, u})) :=
   have := f.preservesFiniteLimits
   have := f.adj.isLeftAdjoint
   Stacks.Sheaves.LocalRingedness.isIso_initialTo_equalizer_map f.inverseImage
-    (inverseImageTerminalIso C J Y f) (inverseImageStructureIso C J Y f)
-    (zeroSection_square C J Y f) (oneSection_square C J Y f) h
+    (Stacks.AlgebraicGeometry.RingedSite.inverseImageTerminalIso C J Y f) (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f)
+    (Stacks.AlgebraicGeometry.RingedSite.zeroSection_square C J Y f) (Stacks.AlgebraicGeometry.RingedSite.oneSection_square C J Y f) h
 
 /-- **Stacks Project, Tag 04H7, part (1).** The inverse image of a locally ringed site by a
 morphism of topoi is locally ringed. -/
 @[stacks 04H7 "part (1)"]
-theorem isLocallyRinged_inverseImage (hY : IsLocallyRinged Y) :
-    IsLocallyRinged
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_inverseImage (hY : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged Y) :
+    Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged
       ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-        RingedSite.{u, u, u}) :=
-  ⟨isIso_oneIsNeverZero_inverseImage C J Y f hY.1,
+        Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) :=
+  ⟨Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_inverseImage C J Y f hY.1,
     Stacks.Sheaves.LocalRingedness.locallyEitherUnit_inverseImage f Y.O hY.2⟩
 
 /-- Nonvanishing of `1` is reflected by an inverse image which is an equivalence. -/
-lemma isIso_oneIsNeverZero_of_inverseImage [f.inverseImage.IsEquivalence]
-    (h : IsIso (oneIsNeverZero
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_of_inverseImage [f.inverseImage.IsEquivalence]
+    (h : IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero
       ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-        RingedSite.{u, u, u}))) :
-    IsIso (oneIsNeverZero Y) :=
+        Stacks.AlgebraicGeometry.RingedSite.{u, u, u}))) :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.oneIsNeverZero Y) :=
   have := f.preservesFiniteLimits
   have := f.adj.isLeftAdjoint
   Stacks.Sheaves.LocalRingedness.isIso_initialTo_equalizer_of_map f.inverseImage
-    (inverseImageTerminalIso C J Y f) (inverseImageStructureIso C J Y f)
-    (zeroSection_square C J Y f) (oneSection_square C J Y f) h
+    (Stacks.AlgebraicGeometry.RingedSite.inverseImageTerminalIso C J Y f) (Stacks.AlgebraicGeometry.RingedSite.inverseImageStructureIso C J Y f)
+    (Stacks.AlgebraicGeometry.RingedSite.zeroSection_square C J Y f) (Stacks.AlgebraicGeometry.RingedSite.oneSection_square C J Y f) h
 
 /-- Local ringedness is reflected by an inverse image which is an equivalence. -/
-lemma isLocallyRinged_of_inverseImage [f.inverseImage.IsEquivalence]
-    (h : IsLocallyRinged
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_of_inverseImage [f.inverseImage.IsEquivalence]
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged
       ({ C := C, J := J, O := (inverseImageCommRingFunctor f).obj Y.O } :
-        RingedSite.{u, u, u})) :
-    IsLocallyRinged Y :=
-  ⟨isIso_oneIsNeverZero_of_inverseImage C J Y f h.1,
+        Stacks.AlgebraicGeometry.RingedSite.{u, u, u})) :
+    Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged Y :=
+  ⟨Stacks.AlgebraicGeometry.RingedSite.isIso_oneIsNeverZero_of_inverseImage C J Y f h.1,
     Stacks.Sheaves.LocalRingedness.locallyEitherUnit_of_inverseImage f Y.O h.2⟩
 
 end InverseImage
@@ -429,25 +429,25 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe w v u w' v' u'
 
-variable (X : RingedSite.{u, u, u}) (Y : RingedSite.{v, v, v})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (Y : Stacks.AlgebraicGeometry.RingedSite.{v, v, v})
 
 /-- **Stacks Project, Tag 04H7, part (2).** An equivalence of ringed topoi preserves and
 reflects local ringedness. -/
 @[stacks 04H7 "part (2)"]
-theorem isLocallyRinged_iff_of_ringedToposEquivalence (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isLocallyRinged_iff_of_ringedToposEquivalence (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.inverseImage.IsEquivalence] [IsIso f.fSharp] :
-    RingedSite.IsLocallyRinged Y ↔ RingedSite.IsLocallyRinged X := by
+    Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged Y ↔ Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged X := by
   have := f.toToposHom.adj.isEquivalence_right_of_isEquivalence_left
   have hforget : IsIso (X.forgetRing.map f.fSharpInverseImage) := by
-    rw [fSharpInverseImage_forget f]
+    rw [Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget f]
     exact IsIso.comp_isIso'
       (inferInstance : IsIso (f.toToposHom.inverseImage.map (Y.forgetRing.map f.fSharp)))
       (inferInstance : IsIso (f.toToposHom.adj.counit.app (X.forgetRing.obj X.O)))
   have : IsIso f.fSharpInverseImage := isIso_of_reflects_iso _ X.forgetRing
-  exact ⟨fun hY ↦ RingedSite.isLocallyRinged_of_iso (asIso f.fSharpInverseImage)
-      (RingedSite.isLocallyRinged_inverseImage X.C X.J Y f.toToposHom hY),
-    fun hX ↦ RingedSite.isLocallyRinged_of_inverseImage X.C X.J Y f.toToposHom
-      (RingedSite.isLocallyRinged_of_iso (asIso f.fSharpInverseImage).symm hX)⟩
+  exact ⟨fun hY ↦ Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_of_iso (asIso f.fSharpInverseImage)
+      (Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_inverseImage X.C X.J Y f.toToposHom hY),
+    fun hX ↦ Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_of_inverseImage X.C X.J Y f.toToposHom
+      (Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_of_iso (asIso f.fSharpInverseImage).symm hX)⟩
 
 end AlgebraicGeometry.RingedToposHom
 

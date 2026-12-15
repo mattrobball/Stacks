@@ -27,21 +27,23 @@ relative to the morphism.
 * [Stacks Project, Tag 01VH](https://stacks.math.columbia.edu/tag/01VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsQuasiProjective
 
 /-- Let `f : X ⟶ Y` and `g : Y ⟶ S` be morphisms of schemes. If `f ≫ g` is quasi-projective and
 `f` is quasi-compact, then `f` is quasi-projective. -/
 @[stacks 0C4N]
-public theorem of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    (hfg : IsQuasiProjective (f ≫ g)) (hf : QuasiCompact f) : IsQuasiProjective f := by
+public theorem of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    (hfg : IsQuasiProjective (f ≫ g)) (hf : AlgebraicGeometry.QuasiCompact f) : IsQuasiProjective f := by
   obtain ⟨L, hL, hLA⟩ := hfg.exists_isRelativelyAmple
   have hLi : Stacks.Ample.IsInvertibleModule X L := hL
   refine ⟨⟨LocallyOfFiniteType.of_comp hfg.locallyOfFiniteType, hf⟩, L, hL, ?_⟩
@@ -54,3 +56,4 @@ end IsQuasiProjective
 end AlgebraicGeometry
 
 end
+end Stacks

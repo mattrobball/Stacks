@@ -47,13 +47,15 @@ No `@[stacks]` attribute is placed; see the implementation notes of
 * [Stacks Project, Tag 01E3](https://stacks.math.columbia.edu/tag/01E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] HasExt.standard
@@ -62,8 +64,8 @@ attribute [local instance] HasExt.standard
 For a scheme `X` and a sheaf of `𝒪_X`-modules `ℱ`, the group of morphisms `𝒪_X ⟶ ℱ[i]` in the
 derived category of `𝒪_X`-modules is canonically `H^i(X, ℱ)`, the `i`-th right derived functor
 of global sections. -/
-public def derivedHomStructureSheafEquivCohomology (X : Scheme.{u}) (F : X.Modules) (i : ℕ) :
-    Abelian.zExt (SheafOfModules.unit X.ringCatSheaf) F (i : ℤ) ≃+
+public def derivedHomStructureSheafEquivCohomology (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) (i : ℕ) :
+    CategoryTheory.Abelian.zExt (SheafOfModules.unit X.ringCatSheaf) F (i : ℤ) ≃+
       ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived i).obj F :=
   Stacks.Cohomology.SpaceModules.derivedHomEquivModuleCohomology X.ringCatSheaf F i
 
@@ -75,11 +77,12 @@ For a scheme `X` over a field `k` and a sheaf of `𝒪_X`-modules `ℱ`, the gro
 Restricting scalars along the structure morphism changes the scalars and not the group, so this
 is `derivedHomStructureSheafEquivCohomology`. -/
 public def derivedHomStructureSheafEquivCohomologyOverField (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules) (i : ℕ) :
-    Abelian.zExt (SheafOfModules.unit X.ringCatSheaf) F (i : ℤ) ≃+
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (i : ℕ) :
+    CategoryTheory.Abelian.zExt (SheafOfModules.unit X.ringCatSheaf) F (i : ℤ) ≃+
       cohomologyOverField k f F i :=
   derivedHomStructureSheafEquivCohomology X F i
 
 end AlgebraicGeometry
 
 end
+end Stacks

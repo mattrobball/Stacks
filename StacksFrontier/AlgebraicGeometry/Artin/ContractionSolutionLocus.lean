@@ -57,17 +57,19 @@ matching `ξ`, and `T` is the unique subset of `|X|` with this property.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A set of points of the spectrum of a field, viewed as a representable presheaf on the
@@ -98,7 +100,7 @@ theorem FieldValuedPoint.pointsMap_yoneda_map_eq_class {V : BigFppfOver B S hS}
 the spectrum of a field. -/
 noncomputable def FieldValuedPoint.locallyNoetherianObject (p : FieldValuedPoint B S hS Y) :
     LocallyNoetherianOver B S hS :=
-  ⟨p.siteObject, inferInstanceAs (IsLocallyNoetherian (Spec (CommRingCat.of p.carrier)))⟩
+  ⟨p.siteObject, inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))⟩
 
 /-- The set of points of the spectrum of the field of `p` is everything exactly when it contains
 the class of the tautological field-valued point. -/
@@ -116,15 +118,15 @@ attribute [local instance] Space.pointTopology
 /-- The functor `V ↦ Mor_S(V, X)` on the locally Noetherian schemes over `S` of Stacks 0GE4,
 for an algebraic space `X` over `S` presented as a presheaf on the big fppf site of `S`, with
 values lifted to `Type (u + 1)`. -/
-noncomputable abbrev morOnLocallyNoetherian (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable abbrev morOnLocallyNoetherian (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
   (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X ⋙ uliftFunctor.{u + 1}
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X ⋙ uliftFunctor.{u + 1}
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)
@@ -279,3 +281,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

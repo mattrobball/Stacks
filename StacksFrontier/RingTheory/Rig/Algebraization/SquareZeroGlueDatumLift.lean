@@ -23,6 +23,7 @@ square-zero lifting step `Rig.exists_squareZeroLift` of Stacks 0AKA.
 * `Rig.SquareZeroLift.GlueDatum.exists_lift`: the square-zero lifting step for a glueing datum.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
@@ -96,3 +97,4 @@ theorem exists_lift
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

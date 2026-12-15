@@ -40,6 +40,7 @@ images of the transcendental generators.
 * [Stacks Project, Tag 0F0X](https://stacks.math.columbia.edu/tag/0F0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Polynomial
@@ -275,3 +276,4 @@ theorem isIntegral_residueFieldMap_levelAlg
 end AlgebraicGeometry
 
 end
+end Stacks

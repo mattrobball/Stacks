@@ -28,12 +28,13 @@ the untwisted half of (★) and invertibility of the single-ring tensor--Hom dia
 * `Dualizing.epi_homologyFunctor_map_unit_diagonalDerivedExtension` -- the unit input, discharged.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -131,3 +132,4 @@ end
 end Dualizing
 
 end
+end Stacks

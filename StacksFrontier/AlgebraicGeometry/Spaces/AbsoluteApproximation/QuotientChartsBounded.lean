@@ -44,17 +44,19 @@ So the size of `W` is bounded by `2 ^ 2 ^ size(P)` (Stacks 000R), uniformly in `
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 namespace EtaleRelationSystem
@@ -72,7 +74,7 @@ theorem exists_isPullback_quotient_baseChange {i j : J} (g : j ⟶ i)
     (hsqP : IsPullback (yoneda.map b) (yoneda.map a) (E.toQuotient.app i) q₀)
     (toStage : yoneda.obj W ⟶ E.quotient.obj j) (w : W ⟶ U₀)
     (h : IsPullback toStage (yoneda.map w) (E.quotient.map g) q₀) :
-    ∃ α : pullback (E.obj.map g) b ⟶ W,
+    ∃ α : Limits.pullback (E.obj.map g) b ⟶ W,
       IsPullback α (pullback.snd (E.obj.map g) b) w a ∧
       yoneda.map α ≫ toStage = yoneda.map (pullback.fst (E.obj.map g) b) ≫ E.toQuotient.app j := by
   have hγβ := IsPullback.of_hasPullback (E.obj.map g) b
@@ -81,7 +83,7 @@ theorem exists_isPullback_quotient_baseChange {i j : J} (g : j ⟶ i)
     rw [Category.assoc, ← E.toQuotient.naturality g, Functor.comp_map, ← Category.assoc,
       ← Functor.map_comp, hγβ.w, Functor.map_comp, Category.assoc, hsqP.w, Functor.map_comp,
       Category.assoc]
-  let α : pullback (E.obj.map g) b ⟶ W := yoneda.preimage (h.lift _ _ hw)
+  let α : Limits.pullback (E.obj.map g) b ⟶ W := yoneda.preimage (h.lift _ _ hw)
   have hα₁ : yoneda.map α ≫ toStage =
       yoneda.map (pullback.fst (E.obj.map g) b) ≫ E.toQuotient.app j := by simp [α]
   have hα₂ : α ≫ w = pullback.snd (E.obj.map g) b ≫ a := yoneda.map_injective (by simp [α])
@@ -98,9 +100,9 @@ theorem chartsBounded {I : Type u} [Preorder I] (E : EtaleRelationSystem B S hS 
     (hI : #I < B.cutoff)
     (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (E.obj.map g)))
-    {T : Scheme.{u}} (τ : ∀ j, (BigFppfOver.toScheme B S hS).obj (E.obj.obj j) ⟶ T)
+    {T : AlgebraicGeometry.Scheme.{u}} (τ : ∀ j, (BigFppfOver.toScheme B S hS).obj (E.obj.obj j) ⟶ T)
     (hτ : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), (BigFppfOver.toScheme B S hS).map (E.obj.map g) ≫ τ j = τ i)
-    (hlft : ∀ j, LocallyOfFiniteType (τ j)) :
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType (τ j)) :
     ChartsBounded B S hS E.quotient := by
   have hIop : #Iᵒᵖ < B.cutoff := by
     rwa [Cardinal.mk_congr (show Iᵒᵖ ≃ I from ⟨unop, op, fun _ ↦ rfl, fun _ ↦ rfl⟩)]
@@ -120,12 +122,12 @@ theorem chartsBounded {I : Type u} [Preorder I] (E : EtaleRelationSystem B S hS 
   have hsqP : IsPullback (yoneda.map b) (yoneda.map a) (E.toQuotient.app i₀) q₀ := by
     rw [hb]
     exact hrep.isPullback q₀
-  have hsurj : Surjective (Tf.map a) :=
+  have hsurj : AlgebraicGeometry.Surjective (Tf.map a) :=
     (quotientMap_surjective_unconditional B S hS (E.s.app i₀) (E.t.app i₀)).property q₀ _ a hsqP
-  have : Etale (Tf.map a) :=
+  have : AlgebraicGeometry.Etale (Tf.map a) :=
     (quotientMap_etale_unconditional B S hS (E.s.app i₀) (E.t.app i₀)).property q₀ _ a hsqP
   have hstrong := B.cutoff_isStrongPrelimit
-  refine ⟨2 ^ 2 ^ (Tf.obj P).size, hstrong (hstrong P.left.property), ?_⟩
+  refine ⟨2 ^ 2 ^ (AlgebraicGeometry.Scheme.size (Tf.obj P)), hstrong (hstrong P.left.property), ?_⟩
   intro j g W e
   have h : IsPullback (e.hom ≫ pullback.fst (E.quotient.map g) q₀)
       (yoneda.map (yoneda.preimage (e.hom ≫ pullback.snd (E.quotient.map g) q₀)))
@@ -134,15 +136,15 @@ theorem chartsBounded {I : Type u} [Preorder I] (E : EtaleRelationSystem B S hS 
     rw [Functor.map_preimage, Category.assoc, Category.assoc, pullback.condition]
   obtain ⟨α, hα, -⟩ := E.exists_isPullback_quotient_baseChange g q₀ a b hsqP _ _ h
   have hαT := hα.map Tf
-  have : Surjective (Tf.map α) := MorphismProperty.of_isPullback hαT.flip hsurj
-  have : Flat (Tf.map α) := MorphismProperty.of_isPullback hαT.flip inferInstance
+  have : AlgebraicGeometry.Surjective (Tf.map α) := MorphismProperty.of_isPullback hαT.flip hsurj
+  have : AlgebraicGeometry.Flat (Tf.map α) := MorphismProperty.of_isPullback hαT.flip inferInstance
   have hβ := (IsPullback.of_hasPullback (E.obj.map g) b).map Tf
-  have : LocallyOfFiniteType (Tf.map (E.obj.map g)) :=
-    have : LocallyOfFiniteType (Tf.map (E.obj.map g) ≫ τ i₀) := by rw [hτ]; exact hlft j
+  have : AlgebraicGeometry.LocallyOfFiniteType (Tf.map (E.obj.map g)) :=
+    have : AlgebraicGeometry.LocallyOfFiniteType (Tf.map (E.obj.map g) ≫ τ i₀) := by rw [hτ]; exact hlft j
     LocallyOfFiniteType.of_comp (f := Tf.map (E.obj.map g)) (g := τ i₀) this
-  have : LocallyOfFiniteType (Tf.map (pullback.snd (E.obj.map g) b)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (Tf.map (pullback.snd (E.obj.map g) b)) :=
     MorphismProperty.of_isPullback hβ inferInstance
-  have : QuasiCompact (Tf.map (pullback.snd (E.obj.map g) b)) :=
+  have : AlgebraicGeometry.QuasiCompact (Tf.map (pullback.snd (E.obj.map g) b)) :=
     MorphismProperty.of_isPullback hβ inferInstance
   refine (Scheme.size_le_two_pow_two_pow_size_of_flat_of_surjective (Tf.map α)).trans ?_
   refine Cardinal.power_le_power_left two_ne_zero (Cardinal.power_le_power_left two_ne_zero ?_)
@@ -172,7 +174,7 @@ theorem exists_small_reindex {I : Type u} [Preorder I] [Nonempty I] [IsDirected 
     (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (E.obj.map g)))
     (hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (E.obj.obj j)))
-    (hlft : ∀ j, LocallyOfFiniteType
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
       (terminal.from ((BigFppfOver.toScheme B S hS).obj (E.obj.obj j))))
     (hrel : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (E.rel.obj j)))
     (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV))
@@ -188,26 +190,26 @@ theorem exists_small_reindex {I : Type u} [Preorder I] [Nonempty I] [IsDirected 
   have hrelaff : ∀ {i j : Iᵒᵖ} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom (Tf.map (E.rel.map g)) := fun g =>
     MorphismProperty.of_isPullback (E.isPullback_s g).flip (hobj g)
-  have hrellft : ∀ j, LocallyOfFiniteType (terminal.from (Tf.obj (E.rel.obj j))) := fun j => by
+  have hrellft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Tf.obj (E.rel.obj j))) := fun j => by
     have := hlft j
-    have : Etale (Tf.map (E.s.app j)) := by
+    have : AlgebraicGeometry.Etale (Tf.map (E.s.app j)) := by
       have h := (E.isEtaleEquivalenceRelation j).etale_source
       rwa [relation_source] at h
     rw [← terminal.comp_from (Tf.map (E.s.app j))]
     infer_instance
-  let D : Bool → Iᵒᵖ ⥤ Scheme.{u} := fun b => Bool.rec (E.rel ⋙ Tf) (E.obj ⋙ Tf) b
+  let D : Bool → Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := fun b => Bool.rec (E.rel ⋙ Tf) (E.obj ⋙ Tf) b
   let c : ∀ b, Cone (D b) := fun b =>
     Bool.rec (motive := fun b => Cone (D b)) (Tf.mapCone cR) (Tf.mapCone cV) b
   have hc : ∀ b, IsLimit (c b) := fun b => by cases b <;> assumption
   have hDaff : ∀ b {i j : Iᵒᵖ} (f : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom ((D b).map f) :=
     fun b => by cases b <;> assumption
   have hDc : ∀ b i, CompactSpace ((D b).obj i) := fun b => by cases b <;> assumption
-  have hlftD : ∀ b i, LocallyOfFiniteType (terminal.from ((D b).obj i)) := fun b => by
+  have hlftD : ∀ b i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((D b).obj i)) := fun b => by
     cases b <;> assumption
   have hDqs : ∀ b i, QuasiSeparatedSpace ((D b).obj i) := fun b i => by
     have := hlftD b i
     exact quasiSeparatedSpace_of_locallyOfFiniteType_terminal _
-  have hsizeD : ∀ b, (c b).pt.size < B.cutoff := fun b => by
+  have hsizeD : ∀ b, (AlgebraicGeometry.Scheme.size (c b).pt) < B.cutoff := fun b => by
     cases b
     exacts [cR.pt.left.property, cV.pt.left.property]
   obtain ⟨J, hJ, hne, hd, e, hJκ, he⟩ :=
@@ -216,7 +218,7 @@ theorem exists_small_reindex {I : Type u} [Preorder I] [Nonempty I] [IsDirected 
         have := hlftD b i
         exact countable_Γ_of_isOpenImmersion_of_locallyOfFiniteType f)
       _ B.aleph0_lt_cutoff
-      (fun b Y _ f _ => ((Scheme.mk_sections_le_size Y ⟨⊤, isAffineOpen_top Y⟩).trans
+      (fun b Y _ f _ => ((Scheme.mk_sections_le_size Y ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩).trans
         (Scheme.size_le_of_isOpenImmersion f)).trans_lt (hsizeD b))
   exact ⟨J, hJ, hne, hd, e, hJκ, he true, he false⟩
 
@@ -226,32 +228,32 @@ of a small system of quotients with bounded charts.** Under the hypotheses of
 system can be restricted to a directed subset of the index smaller than the size cutoff of the
 site, so that the system of quotients has bounded charts
 (`AlgebraicGeometry.Space.ChartsBounded`) and the sheaf is still its limit. -/
-theorem exists_chartsBounded_reindex (hZ : B.Contains (⊤_ Scheme.{u}))
-    [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+theorem exists_chartsBounded_reindex (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (E : EtaleRelationSystem B (⊤_ Scheme.{u}) hZ Iᵒᵖ)
+    (E : EtaleRelationSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ)
     (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E.obj.map g)))
-    (hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j)))
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    (hrel : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.rel.obj j)))
-    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV))
-    (cR : Cone E.rel) (hR : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cR))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E.obj.map g)))
+    (hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j)))
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    (hrel : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.rel.obj j)))
+    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV))
+    (cR : Cone E.rel) (hR : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cR))
     (sL tL : cR.pt ⟶ cV.pt) (hs : ∀ j, sL ≫ cV.π.app j = cR.π.app j ≫ E.s.app j)
     (ht : ∀ j, tL ≫ cV.π.app j = cR.π.app j ≫ E.t.app j)
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) X)
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) X)
     (f : yoneda.obj cV.pt ⟶ X) (hf : IsPullback (yoneda.map tL) (yoneda.map sL) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f) :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·)) (e : J →o I),
       #J < B.cutoff ∧
-      ChartsBounded B (⊤_ Scheme.{u}) hZ (E.reindex e.monotone.functor.op).quotient ∧
+      ChartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (E.reindex e.monotone.functor.op).quotient ∧
       ∃ iso : X ≅ limit (E.reindex e.monotone.functor.op).quotient,
         f ≫ iso.hom = (E.reindex e.monotone.functor.op).limitToQuotient
           (cV.whisker e.monotone.functor.op) := by
@@ -263,14 +265,14 @@ theorem exists_chartsBounded_reindex (hZ : B.Contains (⊤_ Scheme.{u}))
   let F := e.monotone.functor.op
   let E' := E.reindex F
   have hobj' : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E'.obj.map g)) := fun g => hobj (F.map g)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E'.obj.map g)) := fun g => hobj (F.map g)
   refine ⟨J, hJ, hne, hd, e, hJκ,
     E'.chartsBounded hJκ hobj' (fun _ => terminal.from _) (fun _ => terminal.comp_from _)
       (fun j => hlft (F.obj j)), ?_⟩
-  have : IsConnected Jᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Jᵒᵖ := IsCofiltered.isConnected _
   exact E'.exists_iso_limit_quotient (cV.whisker F)
-    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ Scheme.{u}) hZ hV') (cR.whisker F)
-    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ Scheme.{u}) hZ hR') sL tL
+    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hV') (cR.whisker F)
+    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hR') sL tL
     (fun j => hs (F.obj j)) (fun j => ht (F.obj j)) hX f hf hsurj hetale
 
 end EtaleRelationSystem
@@ -278,3 +280,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

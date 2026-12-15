@@ -36,16 +36,18 @@ category is cofiltered. Both factors are:
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
@@ -85,19 +87,20 @@ lemma isEquivalence_colimitSplitFiberTwoFibreProductComparison (E : I ⥤ BigFpp
   let := hasColimitsOfSize_sSet_fiberDiagram.{u, v, w}
   have : Functor.IsEquivalence
       (colimMap (splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E)).toFunctor :=
-    Cat.isEquivalence_colimMap.{max (u + 1) v w, v, w} _ fun j =>
+    CategoryTheory.Cat.isEquivalence_colimMap.{max (u + 1) v w, v, w} _ fun j =>
       isEquivalence_splitFiberTwoFibreProductComparison_app B S hS 𝒳 𝒴 𝒵 p q E j
         (isEquivalence_splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q _)
-  have : (Cat.colimitTwoFibreProductComparison
+  have : (CategoryTheory.Cat.colimitTwoFibreProductComparison
       (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
       (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E)).IsEquivalence :=
-    Cat.isEquivalence_colimitTwoFibreProductComparison.{max (u + 1) v w, v, w} _ _
+    CategoryTheory.Cat.isEquivalence_colimitTwoFibreProductComparison.{max (u + 1) v w, v, w} _ _
   exact inferInstanceAs (((colimMap
     (splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E)).toFunctor ⋙
-      Cat.colimitTwoFibreProductComparison
+      CategoryTheory.Cat.colimitTwoFibreProductComparison
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E)).IsEquivalence)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

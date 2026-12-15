@@ -30,14 +30,16 @@ presentation; the five identities expressing that the four maps form a biproduct
 the pure differentials `1 ⊗ d z`, which generate.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
 
@@ -422,3 +424,4 @@ end Tensor
 end CommAlgCat
 
 end
+end Stacks

@@ -80,27 +80,29 @@ copy of `Spec k'` for each element of the Galois group, by the normal basis theo
 * [Stacks Project, Tag 0B86](https://stacks.math.columbia.edu/tag/0B86)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k']
     (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (.of k))) (hk' : B.Contains (Spec (.of k')))
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
 
 /-! ### `Spec k'` over `Spec k` and its automorphisms -/
 
 /-- The morphism `Spec k' ⟶ Spec k` of a big fppf site containing both. -/
 def specExtensionHom : B.obj hk' ⟶ B.obj hk :=
-  ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k k')))
+  ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
 
 /-- `Spec k'`, viewed as an object of the big fppf site of `Spec k`. -/
-def specExtension : BigFppfOver B (Spec (.of k)) hk :=
+def specExtension : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   Over.mk (specExtensionHom k k' B hk hk')
 
 /-- The automorphism `Spec (g⁻¹)` of `Spec k'` over `Spec k` attached to a `k`-automorphism
@@ -109,13 +111,13 @@ is a left action. -/
 def specExtensionAut (g : k' ≃ₐ[k] k') :
     specExtension k k' B hk hk' ⟶ specExtension k k' B hk hk' :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom)))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap k k')) =
-        Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      rw [← Spec.map_comp]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       exact CommRingCat.hom_ext (RingHom.ext fun x => (g⁻¹ : k' ≃ₐ[k] k').commutes x))
 
@@ -124,10 +126,10 @@ def specExtensionAut (g : k' ≃ₐ[k] k') :
 theorem specExtensionAut_one : specExtensionAut k k' B hk hk' 1 = 𝟙 _ := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom ((1 : k' ≃ₐ[k] k')⁻¹).toAlgHom.toRingHom) = _
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((1 : k' ≃ₐ[k] k')⁻¹).toAlgHom.toRingHom) = _
   rw [inv_one]
-  change Spec.map (CommRingCat.ofHom (RingHom.id k')) = _
-  rw [CommRingCat.ofHom_id, Spec.map_id]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id k')) = _
+  rw [CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- The automorphisms of `Spec k'` attached to a product, in the order of a left action. -/
@@ -137,36 +139,36 @@ theorem specExtensionAut_mul (g h : k' ≃ₐ[k] k') :
       specExtensionAut k k' B hk hk' h ≫ specExtensionAut k k' B hk hk' g := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom ((g * h)⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) =
-    Spec.map (CommRingCat.ofHom (h⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom)
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((g * h)⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (h⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom)
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- The automorphism of `Spec k'` attached to `g` is `Spec (g⁻¹)` on underlying schemes. -/
 @[simp]
 theorem specExtensionAut_left_hom (g : k' ≃ₐ[k] k') :
     (specExtensionAut k k' B hk hk' g).left.hom =
-      Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹ : k' ≃ₐ[k] k').toAlgHom.toRingHom) :=
   rfl
 
 /-! ### The base change and its action -/
 
-variable (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+variable (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
 /-- `X_{k'} = X ×_{Spec k} Spec k'`, viewed as a presheaf on the big fppf site of `Spec k`. -/
-abbrev extensionBaseChange : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u :=
+abbrev extensionBaseChange : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u :=
   yoneda.obj (specExtension k k' B hk hk') ⨯ X
 
 /-- **Stacks 0B86**, the algebraicity of the base change: the base change of an algebraic space
 over `k` along a field extension `k'/k` is, viewed over `k`, an algebraic space. -/
 @[stacks 0B86 "the base change is an algebraic space"]
 theorem isAlgebraicSpace_extensionBaseChange
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
-    IsAlgebraicSpace B (Spec (.of k)) hk (extensionBaseChange k k' B hk hk' X) :=
-  (isAlgebraicSpace_restrict_iff_product B (Spec (.of k')) (Spec (.of k)) hk' hk
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (extensionBaseChange k k' B hk hk' X) :=
+  (isAlgebraicSpace_restrict_iff_product B (AlgebraicGeometry.Spec (.of k')) (AlgebraicGeometry.Spec (.of k)) hk' hk
       (specExtensionHom k k' B hk hk') X).1
-    (isAlgebraicSpace_relocalizeRestrict B (Spec (.of k')) (Spec (.of k)) hk' hk
+    (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of k')) (AlgebraicGeometry.Spec (.of k)) hk' hk
       (specExtensionHom k k' B hk hk') X hX)
 
 /-- The automorphism of `X_{k'}` given by a `k`-automorphism of `k'` acting on the factor
@@ -190,7 +192,7 @@ theorem extensionBaseChangeAut_mul (g h : k' ≃ₐ[k] k') :
 /-- The action of the `k`-automorphisms of `k'` on the points of `X_{k'}` over a test
 object. -/
 @[sga "7 XIII 1.1.1" "partial"]
-instance mulAction_extensionBaseChange (T : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ) :
+instance mulAction_extensionBaseChange (T : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ) :
     MulAction (k' ≃ₐ[k] k') ((extensionBaseChange k k' B hk hk' X).obj T) where
   smul g x := (extensionBaseChangeAut k k' B hk hk' X g).app T x
   one_smul x := by
@@ -206,7 +208,7 @@ instance mulAction_extensionBaseChange (T : (BigFppfOver B (Spec (.of k)) hk)ᵒ
 
 /-- The action on `X_{k'}` is natural in the test object. -/
 theorem isNaturalAction_extensionBaseChange :
-    IsNaturalAction B (Spec (.of k)) hk (k' ≃ₐ[k] k')
+    IsNaturalAction B (AlgebraicGeometry.Spec (.of k)) hk (k' ≃ₐ[k] k')
       (extensionBaseChange k k' B hk hk' X) := fun f g x =>
   (NatTrans.naturality_apply (extensionBaseChangeAut k k' B hk hk' X g) f x).symm
 
@@ -215,7 +217,7 @@ def extensionBaseChangeProj : extensionBaseChange k k' B hk hk' X ⟶ X := prod.
 
 /-- The projection `X_{k'} ⟶ X` is invariant under the action. -/
 theorem extensionBaseChangeProj_smul
-    (T : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ) (g : k' ≃ₐ[k] k')
+    (T : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ) (g : k' ≃ₐ[k] k')
     (x : (extensionBaseChange k k' B hk hk' X).obj T) :
     (extensionBaseChangeProj k k' B hk hk' X).app T (g • x) =
       (extensionBaseChangeProj k k' B hk hk' X).app T x := by
@@ -225,7 +227,7 @@ theorem extensionBaseChangeProj_smul
   exact congrArg (fun α : extensionBaseChange k k' B hk hk' X ⟶ X => α.app T x) h
 
 private lemma extensionBaseChange_fst_smul
-    (T : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ)
+    (T : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ)
     (g : k' ≃ₐ[k] k') (x : (extensionBaseChange k k' B hk hk' X).obj T) :
     (prod.fst : extensionBaseChange k k' B hk hk' X ⟶
       yoneda.obj (specExtension k k' B hk hk')).app T (g • x) =
@@ -241,24 +243,24 @@ private lemma extensionBaseChange_fst_smul
 /-- Two `k`-automorphisms of `k'` whose spectra agree after composition with a morphism from a
 nonempty scheme to `Spec k'` are equal: such a morphism is a ring map from `k'` to a nonzero
 ring, hence injective. -/
-private lemma algEquiv_eq_of_spec_comp_eq {Y : Scheme.{u}} (hY : Nonempty Y)
-    (f : Y ⟶ Spec (.of k')) (a b : k' ≃ₐ[k] k')
-    (h : f ≫ Spec.map (CommRingCat.ofHom a.toAlgHom.toRingHom)
-        = f ≫ Spec.map (CommRingCat.ofHom b.toAlgHom.toRingHom)) : a = b := by
+private lemma algEquiv_eq_of_spec_comp_eq {Y : AlgebraicGeometry.Scheme.{u}} (hY : Nonempty Y)
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of k')) (a b : k' ≃ₐ[k] k')
+    (h : f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a.toAlgHom.toRingHom)
+        = f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom b.toAlgHom.toRingHom)) : a = b := by
   have hnt : Nontrivial Γ(Y, ⊤) := by
     obtain ⟨t⟩ := hY
     exact PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨Y.toSpecΓ.base t⟩
-  set α : CommRingCat.of k' ⟶ Γ(Y, ⊤) := (Scheme.ΓSpecIso (.of k')).inv ≫ f.appTop with hα
+  set α : CommRingCat.of k' ⟶ Γ(Y, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ f.appTop with hα
   have key (φ : k' →+* k') :
-      (Scheme.ΓSpecIso (.of k')).inv ≫ (Spec.map (CommRingCat.ofHom φ)).appTop
-        = CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso (.of k')).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc,
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop
+        = CommRingCat.ofHom φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv := by
+    rw [Iso.inv_comp_eq, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   have h2 : CommRingCat.ofHom a.toAlgHom.toRingHom ≫ α =
       CommRingCat.ofHom b.toAlgHom.toRingHom ≫ α := by
-    have h1 := congrArg Scheme.Hom.appTop h
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h1
-    have h3 := congrArg (fun z => (Scheme.ΓSpecIso (.of k')).inv ≫ z) h1
+    have h1 := congrArg AlgebraicGeometry.Scheme.Hom.appTop h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h1
+    have h3 := congrArg (fun z => (AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ z) h1
     simp only [← Category.assoc, key] at h3
     simpa [hα, Category.assoc] using h3
   exact AlgEquiv.ext fun x => α.hom.injective
@@ -269,7 +271,7 @@ on `X_{k'}`.  For a finite Galois extension this is the first half of the tag; f
 needs no assumption on the extension. -/
 @[stacks 0B86 "the Galois group acts freely on the base change"]
 theorem isFreeOnNonemptyPoints_extensionBaseChange :
-    IsFreeOnNonemptyPoints B (Spec (.of k)) hk (k' ≃ₐ[k] k')
+    IsFreeOnNonemptyPoints B (AlgebraicGeometry.Spec (.of k)) hk (k' ≃ₐ[k] k')
       (extensionBaseChange k k' B hk hk' X) := by
   intro T hT
   refine ⟨fun a b x hab => ?_⟩
@@ -367,13 +369,13 @@ private theorem galoisTensorPi_tmul [FiniteDimensional k k'] [IsGalois k k']
 /-- For a finite Galois extension `k'/k` the self-product `Spec k' ×_{Spec k} Spec k'` is the
 disjoint union of one copy of `Spec k'` for each element of the Galois group. -/
 private def specGaloisCechIso [FiniteDimensional k k'] [IsGalois k k'] :
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap k k')))
-        (Spec.map (CommRingCat.ofHom (algebraMap k k'))) ≅
-      ∐ fun _ : Gal(k'/k) => Spec (.of k') := by
+    pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) ≅
+      ∐ fun _ : Gal(k'/k) => AlgebraicGeometry.Spec (.of k') := by
   classical
   let e : CommRingCat.of (k' ⊗[k] k') ≅ CommRingCat.of (Gal(k'/k) → k') :=
     (galoisTensorPi k k').toRingEquiv.toCommRingCatIso
-  exact AlgebraicGeometry.pullbackSpecIso k k' k' ≪≫ Scheme.Spec.mapIso e.symm.op ≪≫
+  exact AlgebraicGeometry.pullbackSpecIso k k' k' ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso e.symm.op ≪≫
     (asIso (AlgebraicGeometry.sigmaSpec (fun _ : Gal(k'/k) => CommRingCat.of k'))).symm
 
 /-- The inclusion of the `g`-th copy of `Spec k'` into the Čech cover, followed by the inverse of
@@ -381,9 +383,9 @@ private def specGaloisCechIso [FiniteDimensional k k'] [IsGalois k k'] :
 `k' ⊗[k] k' ≅ (G → k')`, followed by the identification of the pullback with `Spec (k' ⊗[k] k')`. -/
 private theorem ι_specGaloisCechIso_inv [FiniteDimensional k k'] [IsGalois k k']
     (g : Gal(k'/k)) :
-    Sigma.ι (fun _ : Gal(k'/k) => Spec (.of k')) g ≫ (specGaloisCechIso k k').inv =
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : Gal(k'/k) => k') g)) ≫
-        Spec.map (CommRingCat.ofHom (galoisTensorPi k k').toRingEquiv.toRingHom) ≫
+    Sigma.ι (fun _ : Gal(k'/k) => AlgebraicGeometry.Spec (.of k')) g ≫ (specGaloisCechIso k k').inv =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : Gal(k'/k) => k') g)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (galoisTensorPi k k').toRingEquiv.toRingHom) ≫
         (AlgebraicGeometry.pullbackSpecIso k k' k').inv := by
   classical
   simp only [specGaloisCechIso, Iso.trans_inv, Iso.symm_inv, Iso.op_inv,
@@ -394,9 +396,9 @@ private theorem ι_specGaloisCechIso_inv [FiniteDimensional k k'] [IsGalois k k'
 
 private theorem specGaloisCechIso_inv_fst [FiniteDimensional k k'] [IsGalois k k']
     (g : Gal(k'/k)) :
-    Sigma.ι (fun _ : Gal(k'/k) => Spec (.of k')) g ≫ (specGaloisCechIso k k').inv ≫
-        pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k k')))
-          (Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _ := by
+    Sigma.ι (fun _ : Gal(k'/k) => AlgebraicGeometry.Spec (.of k')) g ≫ (specGaloisCechIso k k').inv ≫
+        pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _ := by
   classical
   have hcomp :
       ((Pi.evalRingHom (fun _ : Gal(k'/k) => k') g).comp
@@ -407,17 +409,17 @@ private theorem specGaloisCechIso_inv_fst [FiniteDimensional k k'] [IsGalois k k
     rw [galoisTensorPi_tmul]
     simp
   rw [← Category.assoc, ι_specGaloisCechIso_inv]
-  simp only [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst', ← Spec.map_comp]
-  rw [← Spec.map_id]
+  simp only [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst', ← AlgebraicGeometry.Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_id]
   congr 1
   exact CommRingCat.hom_ext (by simpa [RingHom.comp_assoc] using hcomp)
 
 private theorem specGaloisCechIso_inv_snd [FiniteDimensional k k'] [IsGalois k k']
     (g : Gal(k'/k)) :
-    Sigma.ι (fun _ : Gal(k'/k) => Spec (.of k')) g ≫ (specGaloisCechIso k k').inv ≫
-        pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k k')))
-          (Spec.map (CommRingCat.ofHom (algebraMap k k'))) =
-      Spec.map (CommRingCat.ofHom g.toAlgHom.toRingHom) := by
+    Sigma.ι (fun _ : Gal(k'/k) => AlgebraicGeometry.Spec (.of k')) g ≫ (specGaloisCechIso k k').inv ≫
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toAlgHom.toRingHom) := by
   classical
   have hcomp :
       ((Pi.evalRingHom (fun _ : Gal(k'/k) => k') g).comp
@@ -429,7 +431,7 @@ private theorem specGaloisCechIso_inv_snd [FiniteDimensional k k'] [IsGalois k k
     rw [galoisTensorPi_tmul]
     simp
   rw [← Category.assoc, ι_specGaloisCechIso_inv]
-  simp only [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← Spec.map_comp]
+  simp only [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   exact CommRingCat.hom_ext hcomp
 
@@ -441,25 +443,25 @@ covering sieve: the two morphisms jointly define a morphism to
 `Spec k' ×_{Spec k} Spec k'`, which is covered by the copies of `Spec k'` indexed by the
 group. -/
 private lemma orbitSieve_mem_of_galois [FiniteDimensional k k'] [IsGalois k k']
-    (T : BigFppfOver B (Spec (.of k)) hk)
+    (T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
     (a b : T ⟶ specExtension k k' B hk hk') (R : Sieve T)
-    (hR : ∀ (U : BigFppfOver B (Spec (.of k)) hk) (f : U ⟶ T) (g : Gal(k'/k)),
+    (hR : ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (f : U ⟶ T) (g : Gal(k'/k)),
       f ≫ a ≫ specExtensionAut k k' B hk hk' g = f ≫ b → R f) :
-    R ∈ BigFppfOver.topology B (Spec (.of k)) hk T := by
+    R ∈ BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk T := by
   classical
-  let s := Spec.map (CommRingCat.ofHom (algebraMap k k'))
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
   have hab : a.left.hom ≫ s = b.left.hom ≫ s :=
     (congrArg (fun f => f.hom) a.w).trans (congrArg (fun f => f.hom) b.w).symm
   let l : T.left.obj ⟶ pullback s s := pullback.lift a.left.hom b.left.hom hab
-  let C := (AlgebraicGeometry.sigmaOpenCover (fun _ : Gal(k'/k) => Spec (.of k'))).pushforwardIso
+  let C := (AlgebraicGeometry.sigmaOpenCover (fun _ : Gal(k'/k) => AlgebraicGeometry.Spec (.of k'))).pushforwardIso
     (specGaloisCechIso k k').inv
   let D := C.pullback₁ l
   have hsize (i : D.I₀) : B.Contains (D.X i) :=
     Scheme.size_lt_of_isOpenImmersion (D.f i) T.left.property
-  let U (i : D.I₀) : BigFppfOver B (Spec (.of k)) hk :=
+  let U (i : D.I₀) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk (D.f i ≫ T.hom.hom) : B.obj (hsize i) ⟶ B.obj hk)
   let f (i : D.I₀) : U i ⟶ T := Over.homMk (ObjectProperty.homMk (D.f i))
-  apply (BigFppfOver.topology B (Spec (.of k)) hk).superset_covering
+  apply (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk).superset_covering
     ((Sieve.generate_le_iff _ _).mpr ?_)
     (BigFppfOver.sieve_generate_ofArrows_mem_topology U f ?_)
   · rintro _ _ ⟨i⟩
@@ -469,11 +471,11 @@ private lemma orbitSieve_mem_of_galois [FiniteDimensional k k'] [IsGalois k k']
     apply ObjectProperty.hom_ext
     have hcf : C.f i ≫ pullback.fst s s = 𝟙 _ := specGaloisCechIso_inv_fst k k' g₀
     have hcs : C.f i ≫ pullback.snd s s =
-        Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom) :=
       specGaloisCechIso_inv_snd k k' g₀
     have hlf : l ≫ pullback.fst s s = a.left.hom := pullback.lift_fst _ _ _
     have hls : l ≫ pullback.snd s s = b.left.hom := pullback.lift_snd _ _ _
-    have hproj {Z : Scheme.{u}} (π : pullback s s ⟶ Z) :
+    have hproj {Z : AlgebraicGeometry.Scheme.{u}} (π : pullback s s ⟶ Z) :
         D.f i ≫ l ≫ π = C.pullbackHom l i ≫ C.f i ≫ π := by
       simp only [← Category.assoc]
       exact congrArg (· ≫ π) (C.pullbackHom_map l i).symm
@@ -482,13 +484,13 @@ private lemma orbitSieve_mem_of_galois [FiniteDimensional k k'] [IsGalois k k']
     have hsnd := hproj (pullback.snd s s)
     rw [hls, hcs] at hsnd
     have key : D.f i ≫ a.left.hom ≫
-        Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom) = D.f i ≫ b.left.hom :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom) = D.f i ≫ b.left.hom :=
       (Category.assoc (D.f i) a.left.hom _).symm.trans
-        ((congrArg (· ≫ Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom))
+        ((congrArg (· ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₀.toAlgHom.toRingHom))
           (hfst.trans (Category.comp_id _))).trans hsnd.symm)
     exact (congrArg (fun g : Gal(k'/k) => D.f i ≫ a.left.hom ≫
-      Spec.map (CommRingCat.ofHom g.toAlgHom.toRingHom)) (inv_inv g₀)).trans key
-  · exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ D.mem₀
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toAlgHom.toRingHom)) (inv_inv g₀)).trans key
+  · exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ D.mem₀
 
 /-- Two sections of a binary product of presheaves of types over the same test object agree as
 soon as their two projections agree. -/
@@ -502,8 +504,8 @@ private lemma prod_presheaf_section_ext {C : Type*} [Category.{u} C]
   · simpa only [yonedaEquiv_comp, Equiv.apply_symm_apply] using hh
 
 private lemma isLocallyInjective_orbitLift [FiniteDimensional k k'] [IsGalois k k'] :
-    Presheaf.IsLocallyInjective (BigFppfOver.topology B (Spec (.of k)) hk)
-      (orbitLift B (Spec (.of k)) hk (Gal(k'/k)) (extensionBaseChange k k' B hk hk' X)
+    Presheaf.IsLocallyInjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+      (orbitLift B (AlgebraicGeometry.Spec (.of k)) hk (Gal(k'/k)) (extensionBaseChange k k' B hk hk' X)
         (isNaturalAction_extensionBaseChange k k' B hk hk' X)
         (extensionBaseChangeProj k k' B hk hk' X)
         (extensionBaseChangeProj_smul k k' B hk hk' X)) := by
@@ -538,41 +540,41 @@ private lemma isLocallyInjective_orbitLift [FiniteDimensional k k'] [IsGalois k 
         exact congrArg (X.map f.op) hxy
 
 private lemma isLocallySurjective_orbitLift [FiniteDimensional k k'] :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of k)) hk)
-      (orbitLift B (Spec (.of k)) hk (Gal(k'/k)) (extensionBaseChange k k' B hk hk' X)
+    Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+      (orbitLift B (AlgebraicGeometry.Spec (.of k)) hk (Gal(k'/k)) (extensionBaseChange k k' B hk hk' X)
         (isNaturalAction_extensionBaseChange k k' B hk hk' X)
         (extensionBaseChangeProj k k' B hk hk' X)
         (extensionBaseChangeProj_smul k k' B hk hk' X)) := by
-  let J := BigFppfOver.topology B (Spec (.of k)) hk
-  let s := Spec.map (CommRingCat.ofHom (algebraMap k k'))
-  have hflat : Flat s := Flat.SpecMap_iff.mpr ((RingHom.flat_algebraMap_iff).mpr inferInstance)
-  have hsurj : Surjective s := ⟨fun y => ⟨default, Subsingleton.elim _ _⟩⟩
-  have hs : LocallyOfFinitePresentation s :=
-    (LocallyOfFinitePresentation.SpecMap_iff _).mpr
+  let J := BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+  have hflat : AlgebraicGeometry.Flat s := AlgebraicGeometry.Flat.SpecMap_iff.mpr ((RingHom.flat_algebraMap_iff).mpr inferInstance)
+  have hsurj : AlgebraicGeometry.Surjective s := ⟨fun y => ⟨default, Subsingleton.elim _ _⟩⟩
+  have hs : AlgebraicGeometry.LocallyOfFinitePresentation s :=
+    (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff _).mpr
       ((RingHom.finitePresentation_algebraMap).mpr
         (Algebra.FinitePresentation.of_finiteType.mp (inferInstance : Algebra.FiniteType k k')))
   constructor
   intro T x
   let P := pullback T.hom.hom s
   have hP : B.Contains P := Scheme.size_pullback_lt _ _ T.left.property hk'
-  let U : BigFppfOver B (Spec (.of k)) hk :=
+  let U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk (pullback.fst T.hom.hom s ≫ T.hom.hom) :
       B.obj hP ⟶ B.obj hk)
   let f : U ⟶ T := Over.homMk (ObjectProperty.homMk (pullback.fst T.hom.hom s))
   let a : U ⟶ specExtension k k' B hk hk' :=
     Over.homMk (ObjectProperty.homMk (pullback.snd T.hom.hom s))
       (by apply ObjectProperty.hom_ext; exact pullback.condition.symm)
-  have : Flat ((BigFppfOver.toScheme B (Spec (.of k)) hk).map f) :=
-    inferInstanceAs (Flat (pullback.fst T.hom.hom s))
-  have : Surjective ((BigFppfOver.toScheme B (Spec (.of k)) hk).map f) :=
-    inferInstanceAs (Surjective (pullback.fst T.hom.hom s))
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B (Spec (.of k)) hk).map f) :=
-    inferInstanceAs (LocallyOfFinitePresentation (pullback.fst T.hom.hom s))
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map f) :=
+    inferInstanceAs (AlgebraicGeometry.Flat (pullback.fst T.hom.hom s))
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map f) :=
+    inferInstanceAs (AlgebraicGeometry.Surjective (pullback.fst T.hom.hom s))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map f) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst T.hom.hom s))
   have hf : Sieve.generate
       (Presieve.ofArrows (fun _ : PUnit.{u + 1} => U) (fun _ => f)) ∈ J T := by
     refine BigFppfOver.sieve_generate_ofArrows_mem_topology _ _ ?_
     rw [Presieve.ofArrows_pUnit]
-    exact ((BigFppfOver.toScheme B (Spec (.of k)) hk).map f).singleton_mem_fppfPrecoverage
+    exact ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map f).singleton_mem_fppfPrecoverage
   apply J.superset_covering ((Sieve.generate_le_iff _ _).mpr ?_) hf
   rintro _ _ ⟨⟩
   let z : (extensionBaseChange k k' B hk hk' X).obj (Opposite.op U) :=
@@ -589,31 +591,31 @@ private lemma isIso_sheafifyLift_of_isLocallyBijective {C : Type v} [Category.{w
     {P Q : Cᵒᵖ ⥤ Type u} (φ : P ⟶ Q) (hQ : Presheaf.IsSheaf J Q)
     [Presheaf.IsLocallyInjective J φ] [Presheaf.IsLocallySurjective J φ] :
     IsIso (sheafifyLift J φ hQ) := by
-  obtain ⟨i, hi, -⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J φ
+  obtain ⟨i, hi, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J φ
     (toSheafify J P) ((presheafToSheaf J (Type u)).obj P).property
   refine ⟨⟨i, ?_, ?_⟩⟩
   · apply sheafify_hom_ext J _ _ ((presheafToSheaf J (Type u)).obj P).property
     rw [← Category.assoc, toSheafify_sheafifyLift, hi, Category.comp_id]
-  · obtain ⟨_, -, huniq⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J φ φ hQ
+  · obtain ⟨_, -, huniq⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J φ φ hQ
     exact (huniq _ (by
       dsimp only
       rw [← Category.assoc, hi, toSheafify_sheafifyLift])).trans
       (huniq _ (Category.comp_id φ)).symm
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The quotient of `X_{k'}` by the `k`-automorphisms of `k'`. -/
 def extensionBaseChangeQuotient :
-    Sheaf (BigFppfOver.topology B (Spec (.of k)) hk) (Type u) :=
-  orbitQuotientSheaf B (Spec (.of k)) hk (k' ≃ₐ[k] k')
+    Sheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u) :=
+  orbitQuotientSheaf B (AlgebraicGeometry.Spec (.of k)) hk (k' ≃ₐ[k] k')
     (extensionBaseChange k k' B hk hk' X)
     (isNaturalAction_extensionBaseChange k k' B hk hk' X)
 
 /-- The canonical map `X_{k'}/G ⟶ X` induced by the projection. -/
 def extensionBaseChangeQuotientLift
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (Spec (.of k)) hk) X) :
+    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) X) :
     (extensionBaseChangeQuotient k k' B hk hk' X).obj ⟶ X :=
-  orbitQuotientLift B (Spec (.of k)) hk (k' ≃ₐ[k] k')
+  orbitQuotientLift B (AlgebraicGeometry.Spec (.of k)) hk (k' ≃ₐ[k] k')
     (extensionBaseChange k k' B hk hk' X)
     (isNaturalAction_extensionBaseChange k k' B hk hk' X)
     (extensionBaseChangeProj k k' B hk hk' X)
@@ -623,7 +625,7 @@ def extensionBaseChangeQuotientLift
 site of `Spec k` is the quotient `X_{k'}/G`. -/
 theorem isIso_extensionBaseChangeQuotientLift_of_isSheaf
     [FiniteDimensional k k'] [IsGalois k k']
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (Spec (.of k)) hk) X) :
+    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) X) :
     IsIso (extensionBaseChangeQuotientLift k k' B hk hk' X hX) := by
   have := isLocallyInjective_orbitLift k k' B hk hk' X
   have := isLocallySurjective_orbitLift k k' B hk hk' X
@@ -633,10 +635,11 @@ theorem isIso_extensionBaseChangeQuotientLift_of_isSheaf
 group `G`, an algebraic space `X` over `k` is the quotient `X_{k'}/G`. -/
 @[stacks 0B86 "X = X_{k'}/G"]
 theorem isIso_extensionBaseChangeQuotientLift [FiniteDimensional k k'] [IsGalois k k']
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsIso (extensionBaseChangeQuotientLift k k' B hk hk' X hX.isSheaf) :=
   isIso_extensionBaseChangeQuotientLift_of_isSheaf k k' B hk hk' X hX.isSheaf
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

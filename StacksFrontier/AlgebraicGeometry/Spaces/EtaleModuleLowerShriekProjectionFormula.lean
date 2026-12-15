@@ -43,10 +43,10 @@ hence the projection map an isomorphism.
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -56,7 +56,7 @@ open Stacks.SheafOfModules
 open Stacks.PresheafOfModules.InternalHom
 
 /-- Equality of two terms that are heterogeneously equal to the two sides of an equality. -/
-private theorem eq_of_heq_of_eq_of_heq {α β : Sort _} {x y : α} {a b : β} (h₁ : HEq x a)
+private theorem _root_.Stacks.eq_of_heq_of_eq_of_heq {α β : Sort _} {x y : α} {a b : β} (h₁ : HEq x a)
     (h : a = b) (h₂ : HEq b y) : x = y :=
   eq_of_heq (h₁.trans ((heq_of_eq h).trans h₂))
 
@@ -66,7 +66,7 @@ universe c u
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
-variable {X Y : RingedSite.{c, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{c, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -103,7 +103,7 @@ theorem pullbackTensorIsoOfIso_inv_val_app_toSheafify_pushforward
           f.toRingedToposModulesHom).unit.app
           ((inverseImageModules f.toRingedToposModulesHom.toToposHom
             ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj G)).val.app U m) =
-        (ε.hom.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)).hom.app
+        (ε.hom.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)).hom.app
           U m)
     (A M : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) (U : X.Cᵒᵖ)
     (x : ((_root_.SheafOfModules.pushforward.{u} φ).obj A).val.obj U)
@@ -144,7 +144,7 @@ theorem pushforwardTensorCompat_pullbackTensorIsoOfIso
           f.toRingedToposModulesHom).unit.app
           ((inverseImageModules f.toRingedToposModulesHom.toToposHom
             ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj G)).val.app U m) =
-        (ε.hom.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)).hom.app
+        (ε.hom.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)).hom.app
           U m) :
     AlgebraicGeometry.RingedSite.PushforwardTensorCompat (X := X)
       (Y := Y) (u := F) φ (pullbackTensorIsoOfIso f (e₁ ≪≫ e)) :=
@@ -159,154 +159,154 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X X' : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
-attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 /-- `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app` with the composite
 read on sections. -/
-private theorem modulePullbackIsoEtaleModulePullback_unit_app_val_app (a : X' ⟶ X)
-    (ha : IsEtale B S hS a.hom)
-    (G : Modules.{u, u} B S hS X.obj X.property) (U : (SmallEtale B S hS X'.obj)ᵒᵖ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app_val_app (a : X' ⟶ X)
+    (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)ᵒᵖ)
     (m : ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-      (smallEtaleRingedToposHom B S hS a).toToposHom
-      (structureRingSheaf B S hS X)).obj G).val.obj U) :
-    ((modulePullbackIsoEtaleModulePullback B S hS a ha).hom.app G).val.app U
-        (((extendScalarsFSharpAdjunction B S hS a).unit.app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).toToposHom
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj G).val.obj U) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha).hom.app G).val.app U
+        (((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS a).unit.app
           ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS a).toToposHom
-            (structureRingSheaf B S hS X)).obj G)).val.app U m) =
-      ((etaleModuleInverseImageIsoRestrictionTransport B S hS a ha).hom.app G).val.app U m :=
-  modulePullbackIsoEtaleModulePullback_unit_app B S hS a ha G U m
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj G)).val.app U m) =
+      ((Stacks.AlgebraicGeometry.Space.etaleModuleInverseImageIsoRestrictionTransport B S hS a ha).hom.app G).val.app U m :=
+  Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app B S hS a ha G U m
 
 /-- **Stacks 03LW, canonicity, at the unit of Tag 03CZ of the morphism of ringed topoi**: the
 comparison of the pullback of modules with étale restriction sends the unit of a section `m` of
 the inverse image to the comparison of Stacks 03LQ applied to `m`. -/
-theorem modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit (a : X' ⟶ X)
-    (ha : IsEtale B S hS a.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit (a : X' ⟶ X)
+    (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
     (G : SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)))
-    (U : (SmallEtale B S hS X'.obj)ᵒᵖ)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)))
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)ᵒᵖ)
     (m : ((inverseImageModules
-      (smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom.toToposHom
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom.toToposHom
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))).obj
         G).val.obj U) :
-    ((modulePullbackIsoEtaleModulePullback B S hS a ha).hom.app G).val.app U
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha).hom.app G).val.app U
       (((Stacks.SheafOfModules.RingedToposPullback.structureAdjunction
-          (smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom).unit.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom).unit.app
           ((inverseImageModules
-            (smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom.toToposHom
-            ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))).obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).toRingedToposModulesHom.toToposHom
+            ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))).obj
               G)).val.app U m) =
-      ((smallToposMorphismTypeU_inverseImageIso B S hS a ha).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1}
-          ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)) G)).hom.app
+      ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS a ha).hom.app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)) G)).hom.app
           U m :=
-  modulePullbackIsoEtaleModulePullback_unit_app_val_app a ha G U m
+  Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app_val_app a ha G U m
 
 /-- **The comparison of Stacks 03EL along an étale morphism, transported to étale restriction,
 on local sections**: its inverse sends the sheafified pure tensor `s ⊗ t` of two sections of
 `A|_{X'}` and `M|_{X'}` over a chart `V` of `X'` to the sheafified pure tensor `s ⊗ t` over the
 composite chart of `X`. -/
-theorem pullbackTensorIsoOfIso_inv_val_app_toSheafify_etale (a : X' ⟶ X) (ha : IsEtale B S hS a.hom)
-    (A M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (V : (SmallEtale B S hS X'.obj)ᵒᵖ)
-    (s : ((etaleModulePullback B S hS a ha).obj A).val.obj V)
-    (t : ((etaleModulePullback B S hS a ha).obj M).val.obj V) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTensorIsoOfIso_inv_val_app_toSheafify_etale (a : X' ⟶ X) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (A M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)ᵒᵖ)
+    (s : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj A).val.obj V)
+    (t : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj M).val.obj V) :
     -- The equation is stated at the sections of `A ⊗ M` over the composite chart. With `=`, the
     -- types of the two sides would be unified with each other directly, crossing the étale
     -- restriction and the sealed sheafification in one step; that unification alone costs more
     -- than half of the default heartbeat budget, against a few thousand for the two steps here.
-    Eq (α := ((((Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedTopos B S hS X).O).obj
-        A).obj M).val.obj ((smallEtalePostcomp B S hS a ha).op.obj V)))
+    Eq (α := ((((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj
+        A).obj M).val.obj ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha).op.obj V)))
       (((Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackTensorIsoOfIso
-        (smallEtaleRingedToposHom B S hS a)
-        (pullbackModulesIsoModulePullback B S hS a ≪≫
-          modulePullbackIsoEtaleModulePullback B S hS a ha)).inv.app (A, M)).val.app V
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+        (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS a ≪≫
+          Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha)).inv.app (A, M)).val.app V
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-          (smallEtaleRingedTopos B S hS X').O).unit.app
-          (((etaleModulePullback B S hS a ha).obj A).val ⊗
-            ((etaleModulePullback B S hS a ha).obj M).val)).app V (s ⊗ₜ t)))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).unit.app
+          (((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj A).val ⊗
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj M).val)).app V (s ⊗ₜ t)))
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-          (smallEtaleRingedTopos B S hS X).O).unit.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).unit.app
           (A.val ⊗ M.val)).app
-        ((smallEtalePostcomp B S hS a ha).op.obj V) (s ⊗ₜ t)) := by
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha).op.obj V) (s ⊗ₜ t)) := by
   have key :=
     open Stacks.Cohomology in
     DerivedPullbackOfToposHom.pullbackTensorIsoOfIso_inv_val_app_toSheafify_pushforward
-    (smallEtaleRingedToposHom B S hS a)
-    (smallEtalePostcomp B S hS a ha) (smallToposMorphismTypeU_inverseImageIso B S hS a ha) _
-    _ (pullbackModulesIsoModulePullback_eq_eqToIso a)
-    (modulePullbackIsoEtaleModulePullback B S hS a ha)
-    (modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit a ha) A M V s t
-  exact eq_of_heq_of_eq_of_heq (by heq_congr) key (by heq_congr)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha) (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS a ha) _
+    _ (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback_eq_eqToIso a)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit a ha) A M V s t
+  exact Stacks.eq_of_heq_of_eq_of_heq (by heq_congr) key (by heq_congr)
 
 /-- **Stacks 04M0 on morphisms of restricted modules.** For an étale `a : X' ⟶ X` and a chart `U`
 of `X'`, every morphism `(a^*M)|_U ⟶ (a^*K)|_U` of restricted modules is, section by section, a
 unique morphism `M|_{aU} ⟶ K|_{aU}` over the slice at the composite chart. -/
-theorem etaleModulePullback_restrFun_hom_existsUnique (a : X' ⟶ X) (ha : IsEtale B S hS a.hom)
-    (U : (smallEtaleRingedSite B S hS X'.obj X'.property).C) (M K : Modules.{u, u} B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullback_restrFun_hom_existsUnique (a : X' ⟶ X) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).C) (M K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
         X.property)
-    (ψ : (restrFun (smallEtaleRingedSite B S hS X'.obj X'.property).O.obj U).obj
-        (RingedSite.valOf (smallEtaleRingedSite B S hS X'.obj X'.property)
-          ((etaleModulePullback B S hS a ha).obj M)) ⟶
-      (restrFun (smallEtaleRingedSite B S hS X'.obj X'.property).O.obj U).obj
-        (RingedSite.valOf (smallEtaleRingedSite B S hS X'.obj X'.property)
-          ((etaleModulePullback B S hS a ha).obj K))) :
-    ∃! α : (restrFun (smallEtaleRingedSite B S hS X.obj X.property).O.obj
-          ((ringedSitePostcomp B S hS a ha).obj U)).obj
-          (RingedSite.valOf (smallEtaleRingedSite B S hS X.obj X.property) M) ⟶
-        (restrFun (smallEtaleRingedSite B S hS X.obj X.property).O.obj
-          ((ringedSitePostcomp B S hS a ha).obj U)).obj
-          (RingedSite.valOf (smallEtaleRingedSite B S hS X.obj X.property) K),
-      ∀ {T : (smallEtaleRingedSite B S hS X'.obj X'.property).C} (q : T ⟶ U)
-        (y : (RingedSite.valOf (smallEtaleRingedSite B S hS X'.obj X'.property)
-          ((etaleModulePullback B S hS a ha).obj M)).obj (op T)),
-        AnyUniverse.sectionOfRestr (smallEtaleRingedSite B S hS X'.obj X'.property).O.obj
-            (RingedSite.valOf (smallEtaleRingedSite B S hS X'.obj X'.property)
-              ((etaleModulePullback B S hS a ha).obj K)) U q
+    (ψ : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O.obj U).obj
+        (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj M)) ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O.obj U).obj
+        (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj K))) :
+    ∃! α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj
+          ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)).obj
+          (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) M) ⟶
+        (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj
+          ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)).obj
+          (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) K),
+      ∀ {T : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).C} (q : T ⟶ U)
+        (y : (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj M)).obj (op T)),
+        AnyUniverse.sectionOfRestr (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O.obj
+            (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj K)) U q
             ((ψ.app (op (Over.mk q))).hom
-              (AnyUniverse.restrSection (smallEtaleRingedSite B S hS X'.obj X'.property).O.obj
-                (RingedSite.valOf (smallEtaleRingedSite B S hS X'.obj X'.property)
-                  ((etaleModulePullback B S hS a ha).obj M))
+              (AnyUniverse.restrSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O.obj
+                (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS a ha).obj M))
                 U q y)) =
-          AnyUniverse.sectionOfRestr (smallEtaleRingedSite B S hS X.obj X.property).O.obj
-            (RingedSite.valOf (smallEtaleRingedSite B S hS X.obj X.property) K)
-            ((ringedSitePostcomp B S hS a ha).obj U) ((ringedSitePostcomp B S hS a ha).map q)
-            ((α.app (op (Over.mk ((ringedSitePostcomp B S hS a ha).map q)))).hom
-              (AnyUniverse.restrSection (smallEtaleRingedSite B S hS X.obj X.property).O.obj
-                (RingedSite.valOf (smallEtaleRingedSite B S hS X.obj X.property) M)
-                ((ringedSitePostcomp B S hS a ha).obj U) ((ringedSitePostcomp B S hS a ha).map q)
+          AnyUniverse.sectionOfRestr (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj
+            (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) K)
+            ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).map q)
+            ((α.app (op (Over.mk ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).map q)))).hom
+              (AnyUniverse.restrSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj
+                (Stacks.AlgebraicGeometry.RingedSite.valOf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) M)
+                ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).map q)
                 y)) := by
-  let E : Over U ≌ Over ((ringedSitePostcomp B S hS a ha).obj U) :=
-    SmallEtale.postcompOverEquivalence B S hS a ha U
-  have hc1 : E.functor.IsContinuous ((smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)
-      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
-          ((ringedSitePostcomp B S hS a ha).obj U)) :=
-    SmallEtale.isContinuous_overPostcomp B S hS a ha U
+  let E : Over U ≌ Over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale.postcompOverEquivalence B S hS a ha U
+  have hc1 : E.functor.IsContinuous ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over
+          ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale.isContinuous_overPostcomp B S hS a ha U
   have hc2 : E.inverse.IsContinuous
-      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
-          ((ringedSitePostcomp B S hS a ha).obj U))
-      ((smallEtaleRingedSite B S hS X'.obj X'.property).J.over U) :=
-    SmallEtale.isContinuous_postcompOverInverse B S hS a ha U
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over
+          ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U))
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).J.over U) :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale.isContinuous_postcompOverInverse B S hS a ha U
   let RY := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X'.obj X'.property).O)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O)
   let RX := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)
   let φ : RY.over U ⟶ (E.functor.sheafPushforwardContinuous RingCat.{u}
-      ((smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)
-      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
-          ((ringedSitePostcomp B S hS a ha).obj U))).obj
-      (RX.over ((ringedSitePostcomp B S hS a ha).obj U)) := 𝟙 _
-  let ψ' : RX.over ((ringedSitePostcomp B S hS a ha).obj U) ⟶
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over
+          ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U))).obj
+      (RX.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) := 𝟙 _
+  let ψ' : RX.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) ⟶
       (E.inverse.sheafPushforwardContinuous RingCat.{u}
-        ((smallEtaleRingedSite B S hS X.obj X.property).J.over
-            ((ringedSitePostcomp B S hS a ha).obj U))
-        ((smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)).obj (RY.over U) := 𝟙 _
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over
+            ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).J.over U)).obj (RY.over U) := 𝟙 _
   have H₁ : Functor.whiskerRight (NatTrans.op E.counit)
-      (RX.over ((ringedSitePostcomp B S hS a ha).obj U)).obj =
+      (RX.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)).obj =
       ψ'.hom ≫ E.inverse.op.whiskerLeft φ.hom := by
     ext : 2
     exact rfl
@@ -316,16 +316,16 @@ theorem etaleModulePullback_restrFun_hom_existsUnique (a : X' ⟶ X) (ha : IsEta
     exact rfl
   let e₀ := SheafOfModules.pushforwardPushforwardEquivalence.{u} E φ ψ' H₁ H₂
   let hff := e₀.fullyFaithfulFunctor
-  let ψs : e₀.functor.obj (M.over ((ringedSitePostcomp B S hS a ha).obj U)) ⟶
-      e₀.functor.obj (K.over ((ringedSitePostcomp B S hS a ha).obj U)) := ⟨ψ⟩
+  let ψs : e₀.functor.obj (M.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) ⟶
+      e₀.functor.obj (K.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) := ⟨ψ⟩
   let β := hff.preimage ψs
   have hβ : e₀.functor.map β = ψs := hff.map_preimage ψs
   refine ⟨β.val, fun {T} q y ↦ ?_, fun α' hα' ↦ ?_⟩
-  · exact (congrArg (fun f : e₀.functor.obj (M.over ((ringedSitePostcomp B S hS a ha).obj U)) ⟶
-      e₀.functor.obj (K.over ((ringedSitePostcomp B S hS a ha).obj U)) ↦
+  · exact (congrArg (fun f : e₀.functor.obj (M.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) ⟶
+      e₀.functor.obj (K.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U)) ↦
         (f.val.app (op (Over.mk q))).hom y) hβ).symm
-  · let β' : M.over ((ringedSitePostcomp B S hS a ha).obj U) ⟶
-        K.over ((ringedSitePostcomp B S hS a ha).obj U) := ⟨α'⟩
+  · let β' : M.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) ⟶
+        K.over ((Stacks.AlgebraicGeometry.Space.ringedSitePostcomp B S hS a ha).obj U) := ⟨α'⟩
     have h : e₀.functor.map β' = e₀.functor.map β := by
       rw [hβ]
       apply SheafOfModules.hom_ext
@@ -341,67 +341,67 @@ theorem etaleModulePullback_restrFun_hom_existsUnique (a : X' ⟶ X) (ha : IsEta
 /-- **The tensor hypothesis of the map of Stacks 08JF for étale restriction**: the comparison of
 Stacks 03EL, transported to `a^*M = M|_{X'}` along Stacks 03LW, is the identity on sheafified
 local pure tensors. -/
-theorem pushforwardTensorCompat_etaleModulePullback (a : X' ⟶ X) (ha : IsEtale B S hS a.hom) :
-    @RingedSite.PushforwardTensorCompat (smallEtaleRingedSite B S hS X'.obj X'.property)
-      (smallEtaleRingedSite B S hS X.obj X.property) _ _ _ _ (smallEtalePostcomp B S hS a ha)
-      (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardTensorCompat_etaleModulePullback (a : X' ⟶ X) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom) :
+    @Stacks.AlgebraicGeometry.RingedSite.PushforwardTensorCompat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) _ _ _ _ (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.obj X'.property).O)))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O)))
       (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackTensorIsoOfIso
-        (smallEtaleRingedToposHom B S hS a)
-        (pullbackModulesIsoModulePullback B S hS a ≪≫
-          modulePullbackIsoEtaleModulePullback B S hS a ha)) :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+        (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS a ≪≫
+          Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.pushforwardTensorCompat_pullbackTensorIsoOfIso
-    (smallEtaleRingedToposHom B S hS a)
-    (smallEtalePostcomp B S hS a ha) (smallToposMorphismTypeU_inverseImageIso B S hS a ha) _
-    _ (pullbackModulesIsoModulePullback_eq_eqToIso a)
-    (modulePullbackIsoEtaleModulePullback B S hS a ha)
-    (modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit a ha)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha) (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS a ha) _
+    _ (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback_eq_eqToIso a)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_structureAdjunction_unit a ha)
 
 /-- **The slice hypothesis of the map of Stacks 08JF for étale restriction** (Stacks 04M0):
 morphisms of restricted modules over a slice of `X'` come from unique morphisms over the slice of
 `X` at the composite chart. -/
-theorem pushforwardSliceUnique_etaleModulePullback (a : X' ⟶ X) (ha : IsEtale B S hS a.hom) :
-    @RingedSite.PushforwardSliceUnique (smallEtaleRingedSite B S hS X'.obj X'.property)
-      (smallEtaleRingedSite B S hS X.obj X.property) (smallEtalePostcomp B S hS a ha)
-      (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardSliceUnique_etaleModulePullback (a : X' ⟶ X) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom) :
+    @Stacks.AlgebraicGeometry.RingedSite.PushforwardSliceUnique (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.obj X'.property).O))) := by
-  refine @RingedSite.PushforwardSliceUnique.mk _ _ _
-    (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha) _ (fun U M K ψ ↦ ?_)
-  obtain ⟨α, hα, huniq⟩ := etaleModulePullback_restrFun_hom_existsUnique a ha U M K ψ
-  exact ⟨α, fun q y ↦ eq_of_heq_of_eq_of_heq (by heq_congr) (hα q y) (by heq_congr),
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O))) := by
+  refine @Stacks.AlgebraicGeometry.RingedSite.PushforwardSliceUnique.mk _ _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha) _ (fun U M K ψ ↦ ?_)
+  obtain ⟨α, hα, huniq⟩ := Stacks.AlgebraicGeometry.Space.etaleModulePullback_restrFun_hom_existsUnique a ha U M K ψ
+  exact ⟨α, fun q y ↦ Stacks.eq_of_heq_of_eq_of_heq (by heq_congr) (hα q y) (by heq_congr),
     fun α' h' ↦ huniq α' fun q y ↦
-      eq_of_heq_of_eq_of_heq (by heq_congr) (h' q y) (by heq_congr)⟩
+      Stacks.eq_of_heq_of_eq_of_heq (by heq_congr) (h' q y) (by heq_congr)⟩
 
 /-- **The projection formula for extension by zero along an étale morphism.** For an étale
 `a : X' ⟶ X` of algebraic spaces, the projection map `a_!(A ⊗ a^*M) ⟶ a_!A ⊗ M` is an
 isomorphism: its transpose is the map `a^*H(M, K) ⟶ H(a^*M, a^*K)` of Stacks 08JF, which is
 invertible on sections over every chart. -/
-theorem isIso_etaleModuleLowerShriekProjectionMap (a : X' ⟶ X) (ha : IsEtale B S hS a.hom)
-    (A : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))
-    (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :
-    IsIso (etaleModuleLowerShriekProjectionMap a ha A M) := by
-  have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS X.obj X.property).C := by
-    change EssentiallySmall.{u} (SmallEtale B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_etaleModuleLowerShriekProjectionMap (a : X' ⟶ X) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (A : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.etaleModuleLowerShriekProjectionMap a ha A M) := by
+  have : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C := by
+    change EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
     infer_instance
-  have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS X'.obj X'.property).C := by
-    change EssentiallySmall.{u} (SmallEtale B S hS X'.obj)
+  have : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).C := by
+    change EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)
     infer_instance
-  exact PullbackInternalHom.isIso_leftAdjointProjectionMap_of_isIso_pullbackHomMap
-    (etaleModuleLowerShriekAdjunction B S hS a ha) _ _ _
-    (RingedSite.internalHomSheafSmallBifunctor (smallEtaleRingedSite B S hS X.obj X.property))
-    (RingedSite.internalHomSheafSmallBifunctor (smallEtaleRingedSite B S hS X'.obj X'.property))
-    (fun P ↦ RingedSite.internalHomSheafSmallAdjunction _ P)
-    (fun P ↦ RingedSite.internalHomSheafSmallAdjunction _ P) A M
-    (@RingedSite.isIso_pullbackHomMap_internalHomSheafSmall
-        (smallEtaleRingedSite B S hS X'.obj X'.property)
-      (smallEtaleRingedSite B S hS X.obj X.property) _ _ _ _ _ _ (smallEtalePostcomp B S hS a ha)
-      (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
+  exact Stacks.CategoryTheory.PullbackInternalHom.isIso_leftAdjointProjectionMap_of_isIso_pullbackHomMap
+    (Stacks.AlgebraicGeometry.Space.etaleModuleLowerShriekAdjunction B S hS a ha) _ _ _
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallBifunctor (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property))
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallBifunctor (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property))
+    (fun P ↦ Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallAdjunction _ P)
+    (fun P ↦ Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallAdjunction _ P) A M
+    (@Stacks.AlgebraicGeometry.RingedSite.isIso_pullbackHomMap_internalHomSheafSmall
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS a ha)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS a ha)
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.obj X'.property).O))) _
-      (pushforwardTensorCompat_etaleModulePullback a ha)
-      (pushforwardSliceUnique_etaleModulePullback a ha) M)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O))) _
+      (Stacks.AlgebraicGeometry.Space.pushforwardTensorCompat_etaleModulePullback a ha)
+      (Stacks.AlgebraicGeometry.Space.pushforwardSliceUnique_etaleModulePullback a ha) M)
 
 end AlgebraicGeometry.Space
 

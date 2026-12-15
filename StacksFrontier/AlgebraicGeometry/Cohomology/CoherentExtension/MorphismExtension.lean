@@ -66,9 +66,10 @@ categorical kernel, which is where its quasi-coherence comes from.
 * [Stacks Project, Tag 0FD0](https://stacks.math.columbia.edu/tag/0FD0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Algebraization (kernelSubmodule kernelSubmodule_toSubmodule_obj
   kernelSubmodule_obj_affine kernelSubmoduleIso idealKernel_isQuasicoherent
   mem_submodule_of_affine)
@@ -79,10 +80,11 @@ open Stacks.AlgebraicGeometry.Tag01YEIntegralReduction (isIso_restrictFunctor_ma
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Monomorphisms detected on sections -/
 
@@ -99,21 +101,21 @@ lemma mono_of_val_app_injective {M N : X.Modules} (f : M ⟶ N)
 restriction of `F ⊞ G`. -/
 noncomputable def graphHom (F G : X.Modules) (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
-    (Scheme.Modules.restrictFunctor U.ι).obj F ⟶
-      (Scheme.Modules.restrictFunctor U.ι).obj (F ⊞ G) :=
-  (Scheme.Modules.restrictFunctor U.ι).map biprod.inl +
-    φ ≫ (Scheme.Modules.restrictFunctor U.ι).map biprod.inr
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F ⟶
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (F ⊞ G) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.inl +
+    φ ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.inr
 
 /-- The graph of `φ` followed by the first projection is the identity. -/
 lemma graphHom_comp_fst (F G : X.Modules) (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
-    graphHom F G U φ ≫ (Scheme.Modules.restrictFunctor U.ι).map biprod.fst = 𝟙 _ := by
+    graphHom F G U φ ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst = 𝟙 _ := by
   simp [graphHom, Preadditive.add_comp, Category.assoc, ← Functor.map_comp]
 
 /-- The graph of `φ` followed by the second projection is `φ`. -/
 lemma graphHom_comp_snd (F G : X.Modules) (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
-    graphHom F G U φ ≫ (Scheme.Modules.restrictFunctor U.ι).map biprod.snd = φ := by
+    graphHom F G U φ ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.snd = φ := by
   simp [graphHom, Preadditive.add_comp, Category.assoc, ← Functor.map_comp]
 
 /-- The graph of `φ` is a monomorphism, being split by the first projection. -/
@@ -125,7 +127,7 @@ instance mono_graphHom (F G : X.Modules) (U : X.Opens)
 lemma isIso_graphSubobject_arrow_comp_fst (F G : X.Modules) (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
     IsIso ((Subobject.mk (graphHom F G U φ)).arrow ≫
-      (Scheme.Modules.restrictFunctor U.ι).map biprod.fst) := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst) := by
   rw [← Subobject.underlyingIso_hom_comp_eq_mk (graphHom F G U φ)]
   simp only [Category.assoc, graphHom_comp_fst, Category.comp_id]
   infer_instance
@@ -134,11 +136,11 @@ lemma isIso_graphSubobject_arrow_comp_fst (F G : X.Modules) (U : X.Opens)
 lemma graphSubobject_arrow_comp_snd (F G : X.Modules) (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
     (Subobject.mk (graphHom F G U φ)).arrow ≫
-        (Scheme.Modules.restrictFunctor U.ι).map biprod.fst ≫ φ =
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst ≫ φ =
       (Subobject.mk (graphHom F G U φ)).arrow ≫
-        (Scheme.Modules.restrictFunctor U.ι).map biprod.snd := by
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.snd := by
   have h1 : graphHom F G U φ ≫
-      (Scheme.Modules.restrictFunctor U.ι).map biprod.fst ≫ φ = φ := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst ≫ φ = φ := by
     rw [← Category.assoc, graphHom_comp_fst, Category.id_comp]
   rw [← Subobject.underlyingIso_hom_comp_eq_mk (graphHom F G U φ)]
   simp only [Category.assoc]
@@ -151,7 +153,7 @@ private lemma ideal_eq_top_of_notMem_support (J : X.IdealSheafData) (W : X.affin
     (hW : ∀ x ∈ (W.val : Set X), x ∉ (J.support : Set X)) : J.ideal W = ⊤ := by
   apply PrimeSpectrum.zeroLocus_empty_iff_eq_top.mp
   have hempty : X.zeroLocus (U := W.val) (J.ideal W) ∩ (W.val : Set X) = ∅ := by
-    rw [← Scheme.IdealSheafData.coe_support_inter]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.coe_support_inter]
     ext x
     simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]
     exact fun hx hxW => hW x hxW hx
@@ -165,7 +167,7 @@ lemma closedIdeal_compl_ideal_eq_top (U : X.Opens) (W : X.affineOpens)
     (hWU : W.val ≤ U) :
     (closedIdeal ⟨(U : Set X)ᶜ, isClosed_compl_iff.mpr U.is_open'⟩).ideal W = ⊤ := by
   refine ideal_eq_top_of_notMem_support _ W fun x hxW hx => ?_
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal] at hx
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hx
   exact hx (hWU hxW)
 
 /-! ### Sections of a submodule which exhaust the ambient module -/
@@ -174,7 +176,7 @@ lemma closedIdeal_compl_ideal_eq_top (U : X.Opens) (W : X.affineOpens)
 invertible inclusion after restriction to `U`. -/
 lemma isIso_restrictFunctor_map_submodule_ι {K : X.Modules} (P : K.Submodule)
     (U : X.Opens) (hP : ∀ W : X.Opens, W ≤ U → P.toSubmodule.obj (op W) = ⊤) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map P.ι) :=
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map P.ι) :=
   isIso_restrictFunctor_map_of_forall_app P.ι U fun W hW =>
     (ConcreteCategory.isIso_iff_bijective _).2
       ⟨fun _ _ hab => Subtype.ext hab,
@@ -196,11 +198,11 @@ scheme which restricts to an isomorphism over an open `U`. Then `K` has a cohere
 `P` is an ideal power `ℐ ^ m K` for `ℐ` the ideal sheaf of the closed complement of `U`: the
 sectionwise kernel of `p` is supported in that closed set, so a power of `ℐ` annihilates it,
 and Artin–Rees then separates it from a sufficiently high power of `ℐ` acting on `K`. -/
-theorem exists_coherent_submodule_of_isIso_restrict [IsNoetherian X] (F K : X.Modules)
-    [F.IsCoherent] [K.IsCoherent] (U : X.Opens) (p : K ⟶ F)
-    (hp : IsIso ((Scheme.Modules.restrictFunctor U.ι).map p)) :
-    ∃ P : K.Submodule, P.toSheafOfModules.IsCoherent ∧
-      IsIso ((Scheme.Modules.restrictFunctor U.ι).map P.ι) ∧ Mono (P.ι ≫ p) := by
+theorem exists_coherent_submodule_of_isIso_restrict [AlgebraicGeometry.IsNoetherian X] (F K : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent K)] (U : X.Opens) (p : K ⟶ F)
+    (hp : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map p)) :
+    ∃ P : K.Submodule, (Root.SheafOfModules.IsCoherent P.toSheafOfModules) ∧
+      IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map P.ι) ∧ Mono (P.ι ≫ p) := by
   classical
   set J := closedIdeal ⟨(U : Set X)ᶜ, isClosed_compl_iff.mpr U.is_open'⟩ with hJ
   have hKqc : K.IsQuasicoherent := isQuasicoherent_of_isCoherent K
@@ -214,13 +216,13 @@ theorem exists_coherent_submodule_of_isIso_restrict [IsNoetherian X] (F K : X.Mo
   have hLqc : (kernelSubmodule p).toSheafOfModules.IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (kernelSubmoduleIso p).symm inferInstance
-  have hLcoh : (kernelSubmodule p).toSheafOfModules.IsCoherent :=
+  have hLcoh : (Root.SheafOfModules.IsCoherent (kernelSubmodule p).toSheafOfModules) :=
     isCoherent_of_isQuasicoherent_submodule K _ hLqc
   -- so it is supported in the closed complement of `U`
   have hsupp : SheafOfModules.supp (kernelSubmodule p).toSheafOfModules ⊆
       (J.support : Set X) := by
     intro x hx
-    rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     intro hxU
     obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hxU U.is_open'
@@ -285,26 +287,26 @@ and a morphism `F' ⟶ G` whose restriction to `U` is `φ` under that agreement.
 The submodule is presented as a monomorphism `i : F' ⟶ F` whose restriction to `U` is an
 isomorphism `e`; the two equations say that `e` is that restriction and that `φ` is the
 restriction of `φ'` read through `e`. -/
-theorem exists_coherent_submodule_extension_of_isNoetherian [IsNoetherian X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsQuasicoherent] (U : X.Opens)
+theorem exists_coherent_submodule_extension_of_isNoetherian [AlgebraicGeometry.IsNoetherian X]
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [G.IsQuasicoherent] (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
-    ∃ (F' : X.Modules) (_ : F'.IsCoherent) (i : F' ⟶ F) (_ : Mono i)
+    ∃ (F' : X.Modules) (_ : (Root.SheafOfModules.IsCoherent F')) (i : F' ⟶ F) (_ : Mono i)
       (φ' : F' ⟶ G) (e : F'.restrict U.ι ≅ F.restrict U.ι),
-      (Scheme.Modules.restrictFunctor U.ι).map i = e.hom ∧
-        e.hom ≫ φ = (Scheme.Modules.restrictFunctor U.ι).map φ' := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map i = e.hom ∧
+        e.hom ≫ φ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map φ' := by
   classical
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hqs : QuasiSeparatedSpace X := ⟨fun _ _ _ _ _ _ => NoetherianSpace.isCompact _⟩
   -- the graph of `φ` is a finite-type quasi-coherent subobject of `(F ⊞ G)|_U`
-  have hRF : ((Scheme.Modules.restrictFunctor U.ι).obj F).IsCoherent :=
+  have hRF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)) :=
     AlgebraicGeometry.Modules.isCoherent_restrict F U
   have hgIso := isIso_graphSubobject_arrow_comp_fst F G U φ
   have hgqc : ((Subobject.mk (graphHom F G U φ) :
       Subobject ((F ⊞ G).restrict U.ι)) : U.toScheme.Modules).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).prop_of_iso
       (Subobject.underlyingIso (graphHom F G U φ)).symm (isQuasicoherent_of_isCoherent _)
-  have hRFft : ((Scheme.Modules.restrictFunctor U.ι).obj F).IsFiniteType :=
-    SheafOfModules.IsCoherent.isFiniteType
+  have hRFft : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F).IsFiniteType :=
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have hgft : ((Subobject.mk (graphHom F G U φ) :
       Subobject ((F ⊞ G).restrict U.ι)) : U.toScheme.Modules).IsFiniteType :=
     isFiniteType_of_iso_modules (Subobject.underlyingIso (graphHom F G U φ)) hRFft
@@ -314,39 +316,40 @@ theorem exists_coherent_submodule_extension_of_isNoetherian [IsNoetherian X]
       (NoetherianSpace.isCompact _) (Subobject.mk (graphHom F G U φ))
   have hQqc' : (Q : X.Modules).IsQuasicoherent := hQqc
   have hQft' : (Q : X.Modules).IsFiniteType := hQft
-  have hQcoh : (Q : X.Modules).IsCoherent :=
+  have hQcoh : (Root.SheafOfModules.IsCoherent (Q : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType
       (F := (Q : X.Modules))
   -- the first projection is an isomorphism over `U`
   set f : (Q : X.Modules) ⟶ F := Q.arrow ≫ biprod.fst with hf
   set g : (Q : X.Modules) ⟶ G := Q.arrow ≫ biprod.snd with hg
-  have hfst : (Scheme.Modules.restrictFunctor U.ι).map f =
+  have hfst : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map f =
       eQ.hom ≫ (Subobject.mk (graphHom F G U φ)).arrow ≫
-        (Scheme.Modules.restrictFunctor U.ι).map biprod.fst := by
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst := by
     rw [hf, Functor.map_comp, heQ, Category.assoc]
-  have hp : IsIso ((Scheme.Modules.restrictFunctor U.ι).map f) := by
+  have hp : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map f) := by
     rw [hfst]
     exact IsIso.comp_isIso' inferInstance hgIso
   -- the two projections agree on the graph
-  have hkey : (Scheme.Modules.restrictFunctor U.ι).map f ≫ φ =
-      (Scheme.Modules.restrictFunctor U.ι).map g := by
+  have hkey : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map f ≫ φ =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map g := by
     rw [hfst, hg, Functor.map_comp, heQ]
     simp only [Category.assoc]
     rw [graphSubobject_arrow_comp_snd]
   -- separate the kernel away
   obtain ⟨P, hPcoh, hPiso, hPmono⟩ :=
     exists_coherent_submodule_of_isIso_restrict F (Q : X.Modules) U f hp
-  have hmapf := Functor.map_comp (Scheme.Modules.restrictFunctor U.ι) P.ι f
-  have hiIso : IsIso ((Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f)) := by
+  have hmapf := Functor.map_comp (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) P.ι f
+  have hiIso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f)) := by
     rw [hmapf]
     exact IsIso.comp_isIso' hPiso hp
   refine ⟨P.toSheafOfModules, hPcoh, P.ι ≫ f, hPmono, P.ι ≫ g,
-    asIso ((Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f)), rfl, ?_⟩
-  change (Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f) ≫ φ =
-    (Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ g)
-  rw [hmapf, Functor.map_comp (Scheme.Modules.restrictFunctor U.ι) P.ι g, Category.assoc,
+    asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f)), rfl, ?_⟩
+  change (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ f) ≫ φ =
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (P.ι ≫ g)
+  rw [hmapf, Functor.map_comp (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) P.ι g, Category.assoc,
     hkey]
 
 end AlgebraicGeometry
 
 end
+end Stacks

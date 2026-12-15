@@ -39,6 +39,7 @@ arbitrary index type.
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -46,6 +47,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- The quotient of a multivariate polynomial ring over a field by an irreducible polynomial is
 a domain. -/
@@ -64,7 +66,7 @@ variable (R : Type u) [CommRing R] (K : Type v) [CommRing K] [Algebra R K] (ι :
 public noncomputable def tensorEquivOfBaseChange :
     MvPolynomial ι R ⊗[R] K ≃ₐ[R] MvPolynomial ι K :=
   (Algebra.TensorProduct.comm R (MvPolynomial ι R) K).trans
-    ((algebraTensorAlgEquiv R K).restrictScalars R)
+    ((_root_.MvPolynomial.algebraTensorAlgEquiv R K).restrictScalars R)
 
 /-- `MvPolynomial.tensorEquivOfBaseChange` sends `p ⊗ₜ x` to `x` times the coefficientwise image
 of `p` in `K[xᵢ]`. -/
@@ -105,3 +107,4 @@ public theorem isDomain_quotientSpan_tensor {K : Type v} [Field K] [Algebra R K]
 end MvPolynomial
 
 end
+end Stacks

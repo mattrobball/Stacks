@@ -41,6 +41,7 @@ choices along `q` is again such a situation on `X'`: `V' = V ×_X X'` is affine 
 * [Stacks Project, Tag 0GV2](https://stacks.math.columbia.edu/tag/0GV2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -48,13 +49,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -83,7 +85,7 @@ theorem preimage_range_pointsMap_of_isPullback' {P X Y Z : AlgebraicSpaces B S h
 
 namespace ResolutionPropertyDescentSituation
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -145,7 +147,7 @@ theorem exists_baseChange {X X' : AlgebraicSpaces B S hS}
       π := π'.hom
       isOpenImmersion_j := (MorphismProperty.relative_isStableUnderBaseChange
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))).of_isPullback sqJ sit.isOpenImmersion_j
       isFinite_π := isFinite_of_isPullback B S hS sqYh.flip sit.isFinite_π
       comp_eq := hj'π
@@ -237,13 +239,13 @@ noncomputable def isLimitKernelForkQuotientDirectImageMap :
   exact KernelFork.mapIsLimit _ hk (modulePushforward B S hS (πHom B S hS hZ sit))
 
 /-- `𝒪_Y` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_unitModule : (unitModule hZ sit).IsQuasicoherentOnSite :=
-  SheafOfModules.isQuasicoherentOnSite_unit _
+theorem isQuasicoherentOnSite_unitModule : (SheafOfModules.IsQuasicoherentOnSite (unitModule hZ sit)) :=
+  Root.SheafOfModules.isQuasicoherentOnSite_unit _
 
 /-- `𝒪_Y/ℐ` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_cokernel_idealIncl :
-    (cokernel (idealIncl hZ sit)).IsQuasicoherentOnSite := by
-  have : (idealModule hZ sit).IsQuasicoherentOnSite := sit.isFiniteTypeQuasicoherent_I.1
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel (idealIncl hZ sit))) := by
+  have : (SheafOfModules.IsQuasicoherentOnSite (idealModule hZ sit)) := sit.isFiniteTypeQuasicoherent_I.1
   have := isQuasicoherentOnSite_unitModule hZ sit
   exact isQuasicoherentOnSite_cokernel_unconditional B S hS _ _ (idealIncl hZ sit)
 
@@ -351,9 +353,9 @@ theorem exists_epi_idealDirectImage_of_exact {A N : Modules.{u, u} B S hS X.obj 
 
 /-- **`π_*(𝒪_Y/ℐ)` is of finite presentation when `π_*𝒪_Y` is.** -/
 theorem isFinitePresentationOnSite_quotientDirectImage
-    (hfp : (pushforwardStructureModule B S hS (πHom B S hS hZ sit)).IsFinitePresentationOnSite) :
-    ((modulePushforward B S hS (πHom B S hS hZ sit)).obj
-      (cokernel (idealIncl hZ sit))).IsFinitePresentationOnSite := by
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS (πHom B S hS hZ sit)))) :
+    (SheafOfModules.IsFinitePresentationOnSite ((modulePushforward B S hS (πHom B S hS hZ sit)).obj
+      (cokernel (idealIncl hZ sit)))) := by
   have hft : SheafOfModules.IsFiniteTypeOnSite
       ((modulePushforward B S hS (πHom B S hS hZ sit)).obj (idealModule hZ sit)) :=
     Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso (idealDirectImageIso hZ sit)
@@ -407,9 +409,9 @@ and the inverse image along `q` of `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)` is identifi
 theorem exists_baseChange_arrowIso {X' : AlgebraicSpaces B S hS} (q : X' ⟶ X)
     (hq : IsAffineHom B S hS q.hom)
     (hqc' : IsQuasiCompactSpace B S hS X'.obj) (hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.obj)
-    (hfp : (pushforwardStructureModule B S hS (πHom B S hS hZ sit)).IsFinitePresentationOnSite) :
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS (πHom B S hS hZ sit)))) :
     ∃ sit' : ResolutionPropertyDescentSituation B S hS hZ X' hqc' hqs',
-      (pushforwardStructureModule B S hS (πHom B S hS hZ sit')).IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS (πHom B S hS hZ sit'))) ∧
       Nonempty (Arrow.mk ((modulePullback B S hS q).map (quotientDirectImageMap hZ sit)) ≅
         Arrow.mk (quotientDirectImageMap hZ sit')) := by
   obtain ⟨sit', q', sq, hI'⟩ := exists_baseChange hZ sit q hq hqc' hqs'
@@ -455,3 +457,4 @@ end ResolutionPropertyDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

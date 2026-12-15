@@ -48,6 +48,7 @@ let `D_P` be the `p`-adic completion of `D_{P, γ}(ker f)`.
 * [Stacks Project, Tag 07K4](https://stacks.math.columbia.edu/tag/07K4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,13 +58,14 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry DividedPowers
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.DividedPowers
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline
+open Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -220,8 +222,9 @@ theorem crystalDualRetractPairFunctor_isEquivalence :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline
+open Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
@@ -335,3 +338,4 @@ theorem exists_presentation_retract_crystalPairEquivalence_of_hasStrongLiftingPr
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

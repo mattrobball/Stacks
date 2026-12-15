@@ -44,9 +44,10 @@ Three identifications compose, and each is natural in `Y`.
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -196,3 +197,4 @@ theorem homologyDerivedHomInjectiveEquiv_comp
 end Dualizing
 
 end
+end Stacks

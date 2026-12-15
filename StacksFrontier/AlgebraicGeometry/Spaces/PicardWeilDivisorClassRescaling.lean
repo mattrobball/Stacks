@@ -68,17 +68,19 @@ adds is that the resulting meromorphic function, pulled back to `Spec(𝒪_{U, u
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -141,7 +143,7 @@ theorem isRegularMeromorphicSection_units_smul
   exact (Units.mul_left_inj v).1 (hs V hr')
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
 include hInt hN in
@@ -258,3 +260,4 @@ theorem exists_meromorphicSection_canonicalLocalRatio_eq_emb_mul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

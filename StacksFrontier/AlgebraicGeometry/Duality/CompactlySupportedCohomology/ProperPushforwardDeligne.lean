@@ -40,43 +40,45 @@ modules, which is [Stacks, Tag 02OA] (5).
 * [Stacks Project, Tag 08FE](https://stacks.math.columbia.edu/tag/08FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- Over an affine base `Y`, the extension `I · 𝒪_X` of the ideal `I = J(Y)` of global sections of
 a quasi-coherent ideal sheaf `J` cuts out the preimage of the support of `J`. -/
-public lemma coe_support_baseIdealSheaf_isoSpec [IsAffine Y] (J : Y.IdealSheafData) :
-    ((Stacks.Cohomology.FormalFunctions.baseIdealSheaf Γ(Y, ⊤) (J.ideal ⟨⊤, isAffineOpen_top Y⟩)
+public lemma coe_support_baseIdealSheaf_isoSpec [AlgebraicGeometry.IsAffine Y] (J : Y.IdealSheafData) :
+    ((Stacks.Cohomology.FormalFunctions.baseIdealSheaf Γ(Y, ⊤) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩)
       (f ≫ Y.isoSpec.hom)).support : Set X) = f.base ⁻¹' (J.support : Set Y) := by
   have hJ : ∀ y : Y, y ∈ J.support ↔
-      (J.ideal ⟨⊤, isAffineOpen_top Y⟩ : Set Γ(Y, ⊤)) ⊆ (Y.isoSpec.hom.base y).asIdeal := by
+      (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩ : Set Γ(Y, ⊤)) ⊆ (Y.isoSpec.hom.base y).asIdeal := by
     intro y
-    rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, isAffineOpen_top Y⟩) trivial,
-      ← Scheme.toSpecΓ_preimage_zeroLocus]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩) trivial,
+      ← AlgebraicGeometry.Scheme.toSpecΓ_preimage_zeroLocus]
     rfl
   ext x
   exact ⟨fun hx => (hJ _).mpr (Stacks.Algebraization.support_baseIdealSheaf_le
-      (J.ideal ⟨⊤, isAffineOpen_top Y⟩) (f ≫ Y.isoSpec.hom) hx),
-    fun hx => Stacks.Algebraization.mem_support_baseIdealSheaf (J.ideal ⟨⊤, isAffineOpen_top Y⟩)
+      (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩) (f ≫ Y.isoSpec.hom) hx),
+    fun hx => Stacks.Algebraization.mem_support_baseIdealSheaf (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩)
       (f ≫ Y.isoSpec.hom) ((hJ _).mp hx)⟩
 
 /-- Two inverse systems all of whose terms are zero have isomorphic pro-objects. -/
 public def ProSeq.isoOfIsZero {C : Type*} [Category C] [HasZeroMorphisms C] {F G : ℕᵒᵖ ⥤ C}
-    (hF : ∀ n, IsZero (F.obj n)) (hG : ∀ n, IsZero (G.obj n)) : ProSeq.of F ≅ ProSeq.of G :=
-  ProSeq.isoOfProIso (Pro.proIsoOfNatIso
+    (hF : ∀ n, IsZero (F.obj n)) (hG : ∀ n, IsZero (G.obj n)) : CategoryTheory.ProSeq.of F ≅ CategoryTheory.ProSeq.of G :=
+  CategoryTheory.ProSeq.isoOfProIso (CategoryTheory.Pro.proIsoOfNatIso
     (NatIso.ofComponents (fun n => (hF n).iso (hG n)) (fun _ => (hF _).eq_of_src _ _)))
 
 /-- The ideal-power submodules of a zero module are zero. -/
-public lemma isZero_idealPowerSystem_obj {Z : Scheme.{u}} (J : Z.IdealSheafData) {M : Z.Modules}
+public lemma isZero_idealPowerSystem_obj {Z : AlgebraicGeometry.Scheme.{u}} (J : Z.IdealSheafData) {M : Z.Modules}
     (hM : IsZero M) (n : ℕᵒᵖ) : IsZero ((Stacks.Duality.idealPowerSystem J M).obj n) :=
   @IsZero.of_mono _ _ _ _ _ (Stacks.Algebraization.idealPowerMultiple J n.unop M).ι
     (Scheme.Modules.mono_submodule_ι _) hM
@@ -89,20 +91,20 @@ of the Deligne system `(𝓘^n𝓕[-p])` is pro-isomorphic to a Deligne system a
 By [Stacks, Tag 0G4S] it suffices that the cohomology systems `(R^{q-p}f_*(𝓘^n𝓕))_n` are
 pro-isomorphic to ideal-power systems of coherent modules, which is [Stacks, Tag 02OA] (5)
 through `AlgebraicGeometry.nonempty_proIso_rightDerivedPlus_idealPowerSystem`. -/
-public theorem proIsoDeligneSystem_properPushforward_single_affine [IsNoetherian X] [IsAffine Y]
-    [IsNoetherian Y] [IsProper f] (V : Y.Opens) (F : X.Modules) [F.IsCoherent] (p : ℤ) :
+public theorem proIsoDeligneSystem_properPushforward_single_affine [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsProper f] (V : Y.Opens) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) :
     ∃ (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range (f ⁻¹ᵁ V).ι.base)ᶜ),
       ProIsoDeligneSystem V.ι ((singleDeligneSystem (f ⁻¹ᵁ V) I hI F p).system ⋙
         properPushforwardBoundedCoherent f) := by
   let Z : TopologicalSpace.Closeds Y := ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩
-  let J := Scheme.IdealSheafData.vanishingIdeal Z
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   have hJ : (J.support : Set Y) = (Set.range V.ι.base)ᶜ := by
-    rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   let I := Stacks.Cohomology.FormalFunctions.baseIdealSheaf Γ(Y, ⊤)
-    (J.ideal ⟨⊤, isAffineOpen_top Y⟩) (f ≫ Y.isoSpec.hom)
+    (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩) (f ≫ Y.isoSpec.hom)
   have hI : (I.support : Set X) = (Set.range (f ⁻¹ᵁ V).ι.base)ᶜ := by
-    rw [coe_support_baseIdealSheaf_isoSpec, hJ, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+    rw [coe_support_baseIdealSheaf_isoSpec, hJ, AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   refine ⟨I, hI, ?_⟩
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -118,7 +120,7 @@ public theorem proIsoDeligneSystem_properPushforward_single_affine [IsNoetherian
   let e₂ (q : ℤ) :
       (K ⋙ (boundedCoherentDerived Y).ι) ⋙ DerivedCategory.homologyFunctor Y.Modules q ≅
         Stacks.Duality.idealPowerSystem I F ⋙
-          (Scheme.Modules.pushforward f).rightDerivedPlus (q - p) :=
+          (CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q - p)) :=
     Functor.isoWhiskerRight e₁ _ ≪≫ Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ (Functor.associator _ _ _ ≪≫
         homologyDerivedPushforwardSingleIso f p q)
@@ -127,7 +129,7 @@ public theorem proIsoDeligneSystem_properPushforward_single_affine [IsNoetherian
   have hab : p ≤ p + max N 0 := by omega
   refine DeligneSystem.proIsoDeligneSystem_of_homology J hJ hab K (fun n i hi => ?_) (fun q => ?_)
   · refine IsZero.of_iso ?_ ((e₂ i).app (op n))
-    change IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (i - p)).obj
+    change IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (i - p))).obj
       (Stacks.Algebraization.idealPowerMultiple I n F).toSheafOfModules)
     rcases hi with hi | hi
     · exact Stacks.AlgebraicGeometry.HigherDirectImage.isZero_higherDirectImage_of_neg f _ _
@@ -142,7 +144,7 @@ public theorem proIsoDeligneSystem_properPushforward_single_affine [IsNoetherian
         ((e₂ q).app n)
     · obtain ⟨i, hi⟩ : ∃ i : ℕ, q - p = (i : ℤ) := ⟨(q - p).toNat, (Int.toNat_of_nonneg hq).symm⟩
       obtain ⟨e₃⟩ := nonempty_proIso_rightDerivedPlus_idealPowerSystem f J F i
-      exact ⟨ProSeq.isoOfProIso (Pro.proIsoOfNatIso (e₂ q ≪≫ eqToIso (by rw [hi]))) ≪≫ e₃ ≪≫
+      exact ⟨CategoryTheory.ProSeq.isoOfProIso (CategoryTheory.Pro.proIsoOfNatIso (e₂ q ≪≫ eqToIso (by rw [hi]))) ≪≫ e₃ ≪≫
         eqToIso (by rw [hi])⟩
 
 section Global
@@ -151,28 +153,28 @@ section Global
 `(𝓘_1^n𝓕_1^•)`, `(𝓘_2^n𝓕_2^•)` along `j` built from isomorphic complexes (the ideals being
 arbitrary), the image of one under a functor `R` is pro-isomorphic to a Deligne system along `j'`
 if and only if that of the other is: both have the same value on `U`. -/
-public lemma proIsoDeligneSystem_deligneSystemOfComplex_comp_iff {U X Y V : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X] {j' : V ⟶ Y} [IsOpenImmersion j']
-    [IsNoetherian Y] (R : BoundedCoherentDerived X ⥤ BoundedCoherentDerived Y)
+public lemma proIsoDeligneSystem_deligneSystemOfComplex_comp_iff {U X Y V : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] {j' : V ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j']
+    [AlgebraicGeometry.IsNoetherian Y] (R : BoundedCoherentDerived X ⥤ BoundedCoherentDerived Y)
     (I₁ I₂ : X.IdealSheafData) (hI₁ : (I₁.support : Set X) = (Set.range j.base)ᶜ)
     (hI₂ : (I₂.support : Set X) = (Set.range j.base)ᶜ)
     (C₁ C₂ : CochainComplex X.Modules ℤ) (h₁ : ∃ a : ℤ, C₁.IsStrictlyGE a)
-    (h₁' : ∃ b : ℤ, C₁.IsStrictlyLE b) (h₁c : ∀ i : ℤ, (C₁.X i).IsCoherent)
+    (h₁' : ∃ b : ℤ, C₁.IsStrictlyLE b) (h₁c : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (C₁.X i)))
     (h₂ : ∃ a : ℤ, C₂.IsStrictlyGE a) (h₂' : ∃ b : ℤ, C₂.IsStrictlyLE b)
-    (h₂c : ∀ i : ℤ, (C₂.X i).IsCoherent) (ψ : C₁ ≅ C₂) :
+    (h₂c : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (C₂.X i))) (ψ : C₁ ≅ C₂) :
     ProIsoDeligneSystem j'
         ((DeligneTriangle.deligneSystemOfComplex j I₁ hI₁ C₁ h₁ h₁' h₁c).system ⋙ R) ↔
       ProIsoDeligneSystem j'
         ((DeligneTriangle.deligneSystemOfComplex j I₂ hI₂ C₂ h₂ h₂' h₂c).system ⋙ R) := by
   let D₂ := DeligneTriangle.deligneSystemOfComplex j I₂ hI₂ C₂ h₂ h₂' h₂c
   let W₁ := DeligneSystem.ofComplexValue I₁ hI₁ C₁ h₁ h₁' h₁c D₂.value
-    ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso
       (DerivedCategory.Q.mapIso ψ))
   let W₂ := DeligneSystem.ofComplexValue I₂ hI₂ C₂ h₂ h₂' h₂c D₂.value (Iso.refl _)
   exact (proIsoDeligneSystem_values_comp_iff R _ W₁).symm.trans
     (proIsoDeligneSystem_values_comp_iff R _ W₂)
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The coherent case of the first proof of [Stacks, Tag 0G4W].** Let `f : X ⟶ Y` be a proper
 morphism of Noetherian schemes, `V ⊆ Y` open, `𝓙` the ideal of the reduced complement of `V`, `𝓕`
@@ -182,13 +184,13 @@ a coherent `𝒪_X`-module and `p ∈ ℤ`. The image under `Rf_*` of the Delign
 By [Stacks, Tag 0G4T] the question is local on `Y`, and over an affine open it is
 `AlgebraicGeometry.proIsoDeligneSystem_properPushforward_single_affine` after base change to the
 open by [Stacks, Tag 08FE]. -/
-public theorem proIsoDeligneSystem_properPushforward_single [IsNoetherian X] [IsNoetherian Y]
-    [IsProper f] (V : Y.Opens) (F : X.Modules) [F.IsCoherent] (p : ℤ)
-    (hI : (((Scheme.IdealSheafData.vanishingIdeal
+public theorem proIsoDeligneSystem_properPushforward_single [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsProper f] (V : Y.Opens) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ)
+    (hI : (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f).support : Set X) =
         (Set.range (f ⁻¹ᵁ V).ι.base)ᶜ) :
     ProIsoDeligneSystem V.ι ((singleDeligneSystem (f ⁻¹ᵁ V)
-      ((Scheme.IdealSheafData.vanishingIdeal ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f)
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f)
         hI F p).system ⋙ properPushforwardBoundedCoherent f) := by
   obtain ⟨ι, hι, W, hWa, hWc⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_finite_affineOpen_cover Y
@@ -196,25 +198,25 @@ public theorem proIsoDeligneSystem_properPushforward_single [IsNoetherian X] [Is
     eq_top_iff.mpr fun y _ => TopologicalSpace.Opens.mem_iSup.mpr (hWc y)
   rw [proIsoDeligneSystem_iff_forall_restrict V.ι _ W hW]
   intro i
-  have : IsAffine (W i) := hWa i
+  have : AlgebraicGeometry.IsAffine (W i) := hWa i
   set D := singleDeligneSystem (f ⁻¹ᵁ V)
-    ((Scheme.IdealSheafData.vanishingIdeal ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f) hI F p
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f) hI F p
   set fi := f ∣_ W i
   set Vi : (W i).toScheme.Opens := (W i).ι ⁻¹ᵁ V
   set Ui : (f ⁻¹ᵁ W i).toScheme.Opens := fi ⁻¹ᵁ Vi
   have hj : Set.range Ui.ι.base = (f ⁻¹ᵁ W i).ι.base ⁻¹' Set.range (f ⁻¹ᵁ V).ι.base := by
-    rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Opens.range_ι]
     ext x
     change (W i).ι.base (fi.base x) ∈ V ↔ f.base ((f ⁻¹ᵁ W i).ι.base x) ∈ V
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
   have hr : Set.range (V.ι ∣_ W i).base = Set.range Vi.ι.base := by
-    rw [range_morphismRestrict, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+    rw [range_morphismRestrict, AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   rw [ProIsoDeligneSystem.congr_range hr]
-  have : (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι |>.obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι |>.obj F)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion _ F
   obtain ⟨Ia, hIa, ha⟩ := proIsoDeligneSystem_properPushforward_single_affine fi Vi
-    ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι).obj F) p
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι).obj F) p
   have e : (D.system ⋙ properPushforwardBoundedCoherent f) ⋙
         restrictBoundedCoherentLift (W i).ι ≅
       (D.restrict (f ⁻¹ᵁ W i).ι Ui.ι hj).system ⋙ properPushforwardBoundedCoherent fi :=
@@ -225,7 +227,7 @@ public theorem proIsoDeligneSystem_properPushforward_single [IsNoetherian X] [Is
   refine (proIsoDeligneSystem_deligneSystemOfComplex_comp_iff Ui.ι _ _ _ _ _ _ _ _ _ _ _ _ _
     ?_).mpr ha
   exact (HomologicalComplex.singleMapHomologicalComplex
-    (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι) (ComplexShape.up ℤ) p).app F
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W i).ι) (ComplexShape.up ℤ) p).app F
 
 /-- **The main step of the first proof of [Stacks, Tag 0G4W].** Let `f : X ⟶ Y` be a proper
 morphism of Noetherian schemes, `V ⊆ Y` open and `U = f⁻¹(V)`. For every `K` in
@@ -235,15 +237,15 @@ Deligne system along `V ⟶ Y`.
 Two out of three ([Stacks, Tag 0G4M], [Stacks, Tag 0G4Q]) and the truncation triangles reduce to
 a coherent module in one degree, which is
 `AlgebraicGeometry.proIsoDeligneSystem_properPushforward_single`. -/
-public theorem proIsoDeligneSystem_properPushforward [IsNoetherian X] [IsNoetherian Y]
-    [IsProper f] (V : Y.Opens) (K : BoundedCoherentDerived (f ⁻¹ᵁ V)) :
+public theorem proIsoDeligneSystem_properPushforward [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsProper f] (V : Y.Opens) (K : BoundedCoherentDerived (f ⁻¹ᵁ V)) :
     ProIsoDeligneSystem V.ι
       ((DeligneSystem.values (f ⁻¹ᵁ V).ι).system K ⋙ properPushforwardBoundedCoherent f) := by
-  have hI : (((Scheme.IdealSheafData.vanishingIdeal
+  have hI : (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨(V : Set Y)ᶜ, V.isOpen.isClosed_compl⟩).comap f).support : Set X) =
         (Set.range (f ⁻¹ᵁ V).ι.base)ᶜ := by
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   exact proIsoDeligneSystem_values_comp_of_truncGELE _
     (proIsoDeligneSystem_values_comp_of_single (f ⁻¹ᵁ V) _ _ hI
@@ -254,3 +256,4 @@ end Global
 end AlgebraicGeometry
 
 end
+end Stacks

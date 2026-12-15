@@ -90,9 +90,10 @@ embedding into some `κ(x)` is isomorphic to a subfield of it.
 * [Stacks Project, Tag 030W](https://stacks.math.columbia.edu/tag/030W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IntermediateField TopologicalSpace
+open _root_.CategoryTheory _root_.IntermediateField _root_.TopologicalSpace
 
 universe u
 
@@ -137,6 +138,7 @@ theorem isAlgClosedIn_of_separableClosure_eq_bot (k K : Type*) [Field k] [Field 
   exact le_antisymm hle bot_le
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04L8, condition (2) implies condition (1).** Let `k` be a field and let
 `X` be an integral scheme over `k`.  If `k` is algebraically closed in the function field of `X`,
@@ -147,22 +149,22 @@ integral scheme, so this is the field-theoretic statement
 `integralClosure_eq_bot_of_isAlgClosedIn_of_injective`. -/
 @[stacks 04L8 "condition (2) implies condition (1); the source omits this verification"]
 theorem integralClosure_globalSections_eq_bot_of_isAlgClosedIn_functionField
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsIntegral X] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     letI : Algebra k X.functionField :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
     IsAlgClosedIn k X.functionField → integralClosure k Γ(X, ⊤) = ⊥ := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let : Algebra k X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
   intro h
   let γ : Γ(X, ⊤) →ₐ[k] X.functionField :=
     { toRingHom := (X.presheaf.germ ⊤ (genericPoint X) trivial).hom
       commutes' := fun a => rfl }
   exact integralClosure_eq_bot_of_isAlgClosedIn_of_injective h γ
-    (germ_injective_of_isIntegral X (U := ⊤) (genericPoint X) trivial)
+    (AlgebraicGeometry.germ_injective_of_isIntegral X (U := ⊤) (genericPoint X) trivial)
 
 /-- **Stacks Project, Tag 04L8, condition (4) implies condition (1).** Let `k` be a field and let
 `X` be a connected reduced scheme over `k`.  Suppose that every field extension `L` of `k` which
@@ -174,15 +176,15 @@ from it to the residue field there which is compatible with the maps out of `k`.
 hypothesis applies to it and makes it `k`. -/
 @[stacks 04L8 "condition (4) implies condition (1); the source omits this verification"]
 theorem integralClosure_globalSections_eq_bot_of_closedPoints
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [ConnectedSpace X] [IsReduced X] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     (∀ (L : Type u) [Field L] [Algebra k L],
       (∀ x ∈ closedPoints X, ∃ ι : L →+* X.residueField x,
         ∀ a : k, ι (algebraMap k L a) = X.Γevaluation x (algebraMap k Γ(X, ⊤) a)) →
       Function.Surjective (algebraMap k L)) →
     integralClosure k Γ(X, ⊤) = ⊥ := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   intro hL
   let A := integralClosure k Γ(X, ⊤)
   let : Field A := (integralClosure_globalSections_isField k X f).toField
@@ -200,20 +202,20 @@ The stalk at the generic point is already a field, so the residue map out of it 
 `AlgebraicGeometry.genericResidueEquiv` is that isomorphism, and it is a `k`-algebra map because
 evaluation at a point is the germ followed by the residue. -/
 private theorem separableClosure_functionField_eq_bot_of_residueField
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsIntegral X]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X]
     (h : letI : Algebra k (X.residueField (genericPoint X)) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
           X.Γevaluation (genericPoint X)).hom.toAlgebra
       separableClosure k (X.residueField (genericPoint X)) = ⊥) :
     letI : Algebra k X.functionField :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
     separableClosure k X.functionField = ⊥ := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let : Algebra k X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
   let e : X.functionField ≃ₐ[k] X.residueField (genericPoint X) :=
     AlgEquiv.ofCommutes (genericResidueEquiv X) (fun a => rfl)
@@ -229,22 +231,22 @@ separably closed in the residue field at the generic point (Tag 054Q), which is 
 so `k` is algebraically closed in the function field, which is condition (2). -/
 @[stacks 04L8 "condition (3) implies condition (1); the source omits this verification"]
 theorem integralClosure_globalSections_eq_bot_of_geometricallyIntegral
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsIntegral X]
-    (hgi : GeometricallyIntegral f) :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X]
+    (hgi : AlgebraicGeometry.GeometricallyIntegral f) :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     integralClosure k Γ(X, ⊤) = ⊥ := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let : Algebra k X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
   have hsep : Algebra.IsTranscendentalSeparable k X.functionField :=
     (geometricallyReduced_iff_isTranscendentalSeparable_functionField f).mp inferInstance
   have hirr : separableClosure k (X.residueField (genericPoint X)) = ⊥ :=
     ((geometricallyIrreducible_tfae_functionField k X f (genericPoint X)
-      (genericPoint_spec X)).out 1 3).mp (show GeometricallyIrreducible f from inferInstance)
+      (genericPoint_spec X)).out 1 3).mp (show AlgebraicGeometry.GeometricallyIrreducible f from inferInstance)
   exact integralClosure_globalSections_eq_bot_of_isAlgClosedIn_functionField k X f
     (isAlgClosedIn_of_separableClosure_eq_bot k X.functionField
       (separableClosure_functionField_eq_bot_of_residueField k X f hirr))
@@ -253,12 +255,12 @@ theorem integralClosure_globalSections_eq_bot_of_geometricallyIntegral
 tag consumes: if the integral closure of `k` in `Γ(X, 𝒪_X)` is the bottom `k`-subalgebra, then
 every global section integral over the structure map lies in its range. -/
 private theorem mem_range_of_isIntegralElem_of_integralClosure_eq_bot
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (h : letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
       integralClosure k Γ(X, ⊤) = ⊥) :
-    ∀ a : Γ(X, ⊤), (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a →
-      a ∈ Set.range ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    ∀ a : Γ(X, ⊤), (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).IsIntegralElem a →
+      a ∈ Set.range ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   intro a ha
   have hmem : a ∈ integralClosure k Γ(X, ⊤) := ha
   rw [h] at hmem
@@ -277,21 +279,21 @@ structure morphism is locally of finite type, so Proposition 04L7 under its cond
 conditions is turned into condition (1) by the three lemmas above. -/
 @[stacks 04L8]
 theorem fg_units_quotient_of_isVariety_of_field_conditions
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     (integralClosure k Γ(X, ⊤) = ⊥ ∨
       (letI : Algebra k X.functionField :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
           X.presheaf.germ ⊤ (genericPoint X) trivial).hom.toAlgebra
        IsAlgClosedIn k X.functionField) ∨
-      GeometricallyIntegral f ∨
+      AlgebraicGeometry.GeometricallyIntegral f ∨
       (∀ (L : Type u) [Field L] [Algebra k L],
         (∀ x ∈ closedPoints X, ∃ ι : L →+* X.residueField x,
           ∀ a : k, ι (algebraMap k L a) = X.Γevaluation x (algebraMap k Γ(X, ⊤) a)) →
         Function.Surjective (algebraMap k L))) →
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   intro h
   have hfin : (irreducibleComponents (X : Type u)).Finite := by
     simpa only [irreducibleComponents_eq_singleton] using Set.finite_singleton _
@@ -307,3 +309,4 @@ theorem fg_units_quotient_of_isVariety_of_field_conditions
 end AlgebraicGeometry
 
 end
+end Stacks

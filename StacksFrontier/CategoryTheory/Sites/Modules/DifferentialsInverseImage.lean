@@ -90,14 +90,14 @@ theorem isSheaf_sqZeroExtPresheaf (O : Sheaf K CommRingCat.{u})
       ← Presheaf.isSheaf_iff_isSheaf_forget K _ (forget AddCommGrpCat.{u})]
     exact N.isSheaf
   intro X S hS x hx
-  obtain ⟨t₁, ht₁, ht₁'⟩ := hO S hS (fun _ f h => sqZeroExtFst (M := N.val) (x f h))
-    (fun _ _ _ g₁ g₂ f₁ f₂ h₁ h₂ hg => congrArg (sqZeroExtFst (M := N.val)) (hx g₁ g₂ h₁ h₂ hg))
-  obtain ⟨t₂, ht₂, ht₂'⟩ := hN S hS (fun _ f h => sqZeroExtSnd (M := N.val) (x f h))
-    (fun _ _ _ g₁ g₂ f₁ f₂ h₁ h₂ hg => congrArg (sqZeroExtSnd (M := N.val)) (hx g₁ g₂ h₁ h₂ hg))
-  refine ⟨sqZeroExtMk t₁ t₂, fun Y f h => ?_, fun y hy => ?_⟩
-  · exact sqZeroExt_ext (ht₁ f h) (ht₂ f h)
-  · exact sqZeroExt_ext (ht₁' _ fun _ f h => congrArg (sqZeroExtFst (M := N.val)) (hy f h))
-      (ht₂' _ fun _ f h => congrArg (sqZeroExtSnd (M := N.val)) (hy f h))
+  obtain ⟨t₁, ht₁, ht₁'⟩ := hO S hS (fun _ f h => PresheafOfModules.sqZeroExtFst (M := N.val) (x f h))
+    (fun _ _ _ g₁ g₂ f₁ f₂ h₁ h₂ hg => congrArg (PresheafOfModules.sqZeroExtFst (M := N.val)) (hx g₁ g₂ h₁ h₂ hg))
+  obtain ⟨t₂, ht₂, ht₂'⟩ := hN S hS (fun _ f h => PresheafOfModules.sqZeroExtSnd (M := N.val) (x f h))
+    (fun _ _ _ g₁ g₂ f₁ f₂ h₁ h₂ hg => congrArg (PresheafOfModules.sqZeroExtSnd (M := N.val)) (hx g₁ g₂ h₁ h₂ hg))
+  refine ⟨PresheafOfModules.sqZeroExtMk t₁ t₂, fun Y f h => ?_, fun y hy => ?_⟩
+  · exact PresheafOfModules.sqZeroExt_ext (ht₁ f h) (ht₂ f h)
+  · exact PresheafOfModules.sqZeroExt_ext (ht₁' _ fun _ f h => congrArg (PresheafOfModules.sqZeroExtFst (M := N.val)) (hy f h))
+      (ht₂' _ fun _ f h => congrArg (PresheafOfModules.sqZeroExtSnd (M := N.val)) (hy f h))
 
 /-- The square-zero extension of a sheaf of commutative rings by a sheaf of modules. -/
 noncomputable def sqZeroExtSheaf (O : Sheaf K CommRingCat.{u})
@@ -307,7 +307,7 @@ noncomputable def pushforwardSqZeroHom
   ObjectProperty.homMk
     { app := pushforwardSqZeroApp J K F φ N D
       naturality := fun U U' h ↦ CommRingCat.hom_ext (RingHom.ext fun b ↦ by
-        refine sqZeroExt_ext ?_ ?_
+        refine PresheafOfModules.sqZeroExt_ext ?_ ?_
         · change (unitCommApp J K F U').hom ((O₂.obj.map h).hom b)
             = ((inverseImageRing J K F O₂).obj.map (F.op.map h)).hom
                 ((unitCommApp J K F U).hom b)
@@ -386,7 +386,7 @@ theorem sqZeroSection_triv
   change (pushforwardSqZeroApp J K F φ N D U).hom ((φ.hom.app U).hom x)
       = ((sqZeroExtSheafInl (inverseImageRing J K F O₂) N).hom.app (F.op.obj U)).hom
           ((unitCommApp J K F U).hom ((φ.hom.app U).hom x))
-  exact sqZeroExt_ext rfl (D.d_app x)
+  exact PresheafOfModules.sqZeroExt_ext rfl (D.d_app x)
 
 /-- The relative derivation for the inverse-image morphism of rings determined by a relative
 derivation with values in the direct image. -/
@@ -408,7 +408,7 @@ theorem pushforwardInverseImageDerivation_ofDirectImage
     pushforwardInverseImageDerivation J K F φ N
         (inverseImageDerivationOfDirectImage J K F φ N D) = D :=
   PresheafOfModules.derivation_ext _ fun U b ↦
-    congrArg (sqZeroExtSnd (M := N.val)) (sqZeroSection_apply J K F φ N D U b)
+    congrArg (PresheafOfModules.sqZeroExtSnd (M := N.val)) (sqZeroSection_apply J K F φ N D U b)
 
 /-- A relative derivation for the inverse-image morphism of rings is determined by its values
 on inverse-image sections. -/
@@ -421,7 +421,7 @@ theorem pushforwardInverseImageDerivation_injective :
           (sqZeroExtSheaf (inverseImageRing J K F O₂) N)
           (sqZeroExtSheafOfDerivation ((F.sheafPullback CommRingCat.{u} J K).map φ) δ)).hom.app
             U).hom b
-        = sqZeroExtMk (M := N.val) ((unitCommApp J K F U).hom b)
+        = PresheafOfModules.sqZeroExtMk (M := N.val) ((unitCommApp J K F U).hom b)
             (δ.d (((inverseImageRingHom J K F O₂).hom.app U).hom b)) := fun δ U b ↦
     (sheafAdjunction_homEquiv_app_apply J K F _
       (sqZeroExtSheafOfDerivation ((F.sheafPullback CommRingCat.{u} J K).map φ) δ) U b).trans rfl
@@ -431,12 +431,12 @@ theorem pushforwardInverseImageDerivation_injective :
       (sheaf_hom_ext_apply fun U b ↦ ?_)
     refine (hcomp δ₁ U b).trans (Eq.trans ?_ (hcomp δ₂ U b).symm)
     refine congrArg (fun z : ↥(N.val.obj (F.op.obj U)) ↦
-      sqZeroExtMk (M := N.val) ((unitCommApp J K F U).hom b) z) ?_
+      PresheafOfModules.sqZeroExtMk (M := N.val) ((unitCommApp J K F U).hom b) z) ?_
     exact congrArg (fun m : SheafDerivation O₁ O₂ φ
         ((SheafOfModules.pushforward.{u} (inverseImageRingHom J K F O₂)).obj N) ↦ m.d b) hδ
   refine PresheafOfModules.derivation_ext N.val fun V x ↦ ?_
   exact congrArg (fun m : inverseImageRing J K F O₂ ⟶ sqZeroExtSheaf
-    (inverseImageRing J K F O₂) N ↦ sqZeroExtSnd (M := N.val) ((m.hom.app V).hom x)) hsec
+    (inverseImageRing J K F O₂) N ↦ PresheafOfModules.sqZeroExtSnd (M := N.val) ((m.hom.app V).hom x)) hsec
 
 /-- Reading a relative derivation for the inverse-image morphism of rings along the unit
 `O₂ ⟶ f_* f⁻¹O₂` is a bijection onto the relative derivations of `φ` with values in the

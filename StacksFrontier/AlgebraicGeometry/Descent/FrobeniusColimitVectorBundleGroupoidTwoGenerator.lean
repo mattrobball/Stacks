@@ -46,26 +46,28 @@ This file carries the second to the first:
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 omit [Fact (Nat.Prime p)] in
 /-- A ring whose spectrum is in characteristic `p` has `p = 0`. -/
 lemma natCast_eq_zero_of_isInCharacteristic_spec (A : Type u) [CommRing A]
-    (h : IsInCharacteristic (Spec (.of A)) p) : (p : A) = 0 := by
-  have h' : (p : Γ(Spec (.of A), ⊤)) = 0 := h
-  have h2 := congrArg (Scheme.ΓSpecIso (.of A)).hom.hom h'
+    (h : IsInCharacteristic (AlgebraicGeometry.Spec (.of A)) p) : (p : A) = 0 := by
+  have h' : (p : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = 0 := h
+  have h2 := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom h'
   rwa [map_natCast, map_zero] at h2
 
 /-- **Condition (3) of Stacks 0EX9 for the shape of Example 0EVH, for the category fibred in
@@ -123,8 +125,8 @@ theorem isStackInGroupoids_frobeniusVectorBundleGroupoidFibration_of_conditions
       (frobeniusVectorBundleGroupoidFibration B S hS p hpS))
     (hmodel : ∀ (A : Type u) [CommRing A] (f₁ f₂ : A) (hpA : (p : A) = 0),
       (twoGeneratorFrobeniusColimitComparison A f₁ f₂ p hpA).IsEquivalence) :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsStackInGroupoids.{u + 1}
-      (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (frobeniusVectorBundleGroupoidFibration B S hS p hpS)
+      (BigHOver.topology B S hS)) :=
   isStackInGroupoids_frobeniusVectorBundleGroupoidFibration_of_generatorSquares B S hS p hpS
     h1 h2 h3
     (isTwoGeneratorAlmostBlowUpStack_frobeniusVectorBundleGroupoidFibration_of_model B S hS p hpS
@@ -133,3 +135,4 @@ theorem isStackInGroupoids_frobeniusVectorBundleGroupoidFibration_of_conditions
 end AlgebraicGeometry
 
 end
+end Stacks

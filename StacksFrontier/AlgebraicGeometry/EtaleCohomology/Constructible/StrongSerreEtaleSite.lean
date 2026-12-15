@@ -56,13 +56,15 @@ is here is the same proposition read through the comparison of sites, not a seco
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -87,7 +89,7 @@ sheaf of abelian groups on Mathlib's small étale site of a Noetherian scheme is
 
 Restriction to the small étale site of Stacks 021B is an equivalence, hence preserves
 monomorphisms, and `AlgebraicGeometry.isConstructibleAbelianSheaf_of_mono` applies there. -/
-public theorem isConstructibleEtaleSiteAbelianSheaf_of_mono [IsNoetherian X.obj]
+public theorem isConstructibleEtaleSiteAbelianSheaf_of_mono [AlgebraicGeometry.IsNoetherian X.obj]
     {F G : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}} (i : G ⟶ F) [Mono i]
     (hF : IsConstructibleEtaleSiteAbelianSheaf B X F) :
     IsConstructibleEtaleSiteAbelianSheaf B X G :=
@@ -100,7 +102,7 @@ sheaf of abelian groups on Mathlib's small étale site of a Noetherian scheme is
 
 Restriction to the small étale site of Stacks 021B is an equivalence, hence preserves
 epimorphisms, and `AlgebraicGeometry.isConstructibleAbelianSheaf_of_epi` applies there. -/
-public theorem isConstructibleEtaleSiteAbelianSheaf_of_epi [IsNoetherian X.obj]
+public theorem isConstructibleEtaleSiteAbelianSheaf_of_epi [AlgebraicGeometry.IsNoetherian X.obj]
     {F Q : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}} (p : F ⟶ Q) [Epi p]
     (hF : IsConstructibleEtaleSiteAbelianSheaf B X F) :
     IsConstructibleEtaleSiteAbelianSheaf B X Q :=
@@ -117,3 +119,4 @@ public theorem isConstructibleEtaleSiteAbelianSheaf_of_epi [IsNoetherian X.obj]
 end AlgebraicGeometry
 
 end
+end Stacks

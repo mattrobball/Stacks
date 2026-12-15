@@ -33,15 +33,17 @@ the cutoff is a strong limit; so `R` is itself an object of the smaller site.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **An algebraic space with a small surjective étale atlas descends to the smaller site.**
@@ -52,22 +54,22 @@ theorem mem_essentialImage_changeBigSite_of_etale_surjective
     (X' : AlgebraicSpaces B' S (largerContains h hS)) (U : BigFppfOver B S hS)
     (f : yoneda.obj ((inclusionOver h S hS).obj U) ⟶ X'.obj)
     (hfs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))) f)
     (hfe : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))) f) :
     ∃ X : AlgebraicSpaces B S hS, Nonempty ((changeBigSite B B' h S hS).obj X ≅ X') := by
   let hS' : B'.Contains S := largerContains h hS
   let U' : BigFppfOver B' S hS' := (inclusionOver h S hS).obj U
-  have hUsize : ((BigFppfOver.toScheme B' S hS').obj U').size < B.cutoff := U.left.property
+  have hUsize : (Scheme.size ((BigFppfOver.toScheme B' S hS').obj U')) < B.cutoff := U.left.property
   -- the kernel pair of the atlas is a subobject of the square of the atlas
   let K := hfe.rep.pullback f
-  have hprod : ((BigFppfOver.toScheme B' S hS').obj (U' ⨯ U')).size < B.cutoff :=
+  have hprod : (Scheme.size ((BigFppfOver.toScheme B' S hS').obj (U' ⨯ U'))) < B.cutoff :=
     (Scheme.size_congr ((Over.isPullback_of_binaryFan_isLimit _
       (prodIsProd U' U')).map B'.inclusion).isoPullback).trans_lt
       (Scheme.size_pullback_lt _ _ hUsize hUsize)
-  have hKsize : ((BigFppfOver.toScheme B' S hS').obj K).size < B.cutoff :=
+  have hKsize : (Scheme.size ((BigFppfOver.toScheme B' S hS').obj K)) < B.cutoff :=
     (@Scheme.size_le_of_mono _ _ ((BigFppfOver.toScheme B' S hS').map
       (kernelPairToProd B' S hS' hfe.rep))
       (locallyOfFiniteType_and_mono_toScheme_kernelPairToProd B' S hS' f hfe).2).trans_lt
@@ -83,3 +85,4 @@ theorem mem_essentialImage_changeBigSite_of_etale_surjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

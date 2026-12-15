@@ -37,19 +37,21 @@ The forward implication holds without the hypothesis on irreducible components.
 * [Stacks Project, Tag 0GJ7](https://stacks.math.columbia.edu/tag/0GJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At every geometric point of `S`, a finite locally constant sheaf of sets on the small étale
 site is comparable, over some étale neighbourhood of the point, to a finite constant presheaf by
 a locally bijective map. -/
 public theorem exists_locallyBijective_constantHom_of_isFiniteLocallyConstant
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     [hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS) F]
     (s : GeometricPoint S) :
@@ -75,7 +77,7 @@ public theorem exists_locallyBijective_constantHom_of_isFiniteLocallyConstant
 at all geometric points, and all its specialization maps between stalks are bijective. -/
 @[sga "4 IX 2.13" "(i)"]
 public theorem finite_etaleStalk_and_bijective_specializationMapOnStalks_of_isFiniteLocallyConstant
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS) F] :
     (∀ s : GeometricPoint S, Finite (etaleStalk B S hS s F.obj)) ∧
@@ -91,7 +93,7 @@ public theorem finite_etaleStalk_and_bijective_specializationMapOnStalks_of_isFi
 
 /-! ### The converse -/
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The germ of a restricted section at `w` is the germ of the section at its image `v`. -/
 private theorem toPresheafFiber_map_of_hom {C : Type*} [Category C] {J : GrothendieckTopology C}
@@ -159,7 +161,7 @@ public theorem isFiniteLocallyConstant_of_finite_etaleStalk_of_bijective_special
         α := by
       intro α
       exact (toPresheafFiber_map_of_hom _ b.hom b.map_val (z₀ α)).trans (hz₀ α)
-    have hetale : Etale (B.inclusion.map Z.obj.obj.hom) := Z.obj.property
+    have hetale : AlgebraicGeometry.Etale (B.inclusion.map Z.obj.obj.hom) := Z.obj.property
     obtain ⟨E, hE⟩ := exists_opens_of_geometricPoint_specialization_invariant
       (finiteIrreducibleComponents_of_etale (B.inclusion.map Z.obj.obj.hom) hScomp)
       (fun r : GeometricPoint Z.obj.obj.left.obj => Function.Bijective fun α =>
@@ -175,26 +177,26 @@ public theorem isFiniteLocallyConstant_of_finite_etaleStalk_of_bijective_special
       exact Function.bijective_id
     have hrange : Set.range Z.val.val.base ⊆ Set.range E.ι.base := by
       rintro _ ⟨d, rfl⟩
-      rw [Scheme.Opens.range_ι, Subsingleton.elim d default]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, Subsingleton.elim d default]
       exact hwE
-    have hp : IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι = Z.val.val :=
-      IsOpenImmersion.lift_fac E.ι Z.val.val hrange
+    have hp : AlgebraicGeometry.IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι = Z.val.val :=
+      AlgebraicGeometry.IsOpenImmersion.lift_fac E.ι Z.val.val hrange
     have hsize : B.Contains E.toScheme :=
       Scheme.size_lt_of_isOpenImmersion E.ι Z.obj.obj.left.property
     let V : SmallEtale B S hS :=
       ⟨Over.mk (Y := B.obj E.toScheme hsize)
         (ObjectProperty.homMk (E.ι ≫ B.inclusion.map Z.obj.obj.hom)), by
-        change Etale (E.ι ≫ B.inclusion.map Z.obj.obj.hom)
+        change AlgebraicGeometry.Etale (E.ι ≫ B.inclusion.map Z.obj.obj.hom)
         infer_instance⟩
     let ιE : V ⟶ Z.obj := ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk E.ι) rfl)
-    refine ⟨V, ιE ≫ a.hom, ⟨IsOpenImmersion.lift E.ι Z.val.val hrange, ?_⟩, ?_,
+    refine ⟨V, ιE ≫ a.hom, ⟨AlgebraicGeometry.IsOpenImmersion.lift E.ι Z.val.val hrange, ?_⟩, ?_,
       etaleStalk B S hS s F.obj, hsfin, ?_⟩
-    · change IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι ≫ B.inclusion.map Z.obj.obj.hom = s.hom
+    · change AlgebraicGeometry.IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι ≫ B.inclusion.map Z.obj.obj.hom = s.hom
       rw [← Category.assoc, hp]
       exact Z.val.property
     · have hy : (geometricPointFiber B S hS s).map ιE
-          ⟨IsOpenImmersion.lift E.ι Z.val.val hrange, by
-            change IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι ≫
+          ⟨AlgebraicGeometry.IsOpenImmersion.lift E.ι Z.val.val hrange, by
+            change AlgebraicGeometry.IsOpenImmersion.lift E.ι Z.val.val hrange ≫ E.ι ≫
               B.inclusion.map Z.obj.obj.hom = s.hom
             rw [← Category.assoc, hp]
             exact Z.val.property⟩ = Z.val := Subtype.ext hp
@@ -205,7 +207,7 @@ public theorem isFiniteLocallyConstant_of_finite_etaleStalk_of_bijective_special
       intro r w
       have hw : ((geometricPointFiber B S hS r).map ιE w).val default ∈ E := by
         change (w.val ≫ E.ι) default ∈ E
-        rw [Scheme.Hom.comp_apply]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact (w.val default).property
       have h1 := (hE ⟨r.residueField, ((geometricPointFiber B S hS r).map ιE w).val⟩).mp hw
       have h2 := (bijective_germ_lift_iff B S hS Z.obj F.obj z r
@@ -249,3 +251,4 @@ public theorem isFiniteLocallyConstant_iff_finite_etaleStalk_and_bijective_speci
 end AlgebraicGeometry
 
 end
+end Stacks

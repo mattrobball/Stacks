@@ -28,16 +28,18 @@ of `V ×_Y X`.  These are isomorphisms on the sections over every affine open.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section TensorCongr
 
@@ -49,7 +51,7 @@ variable {R R' S S' M M' : Type*} [CommRing R] [CommRing R']
 
 /-- The additive map `S ⊗[R] M → S' ⊗[R'] M'`, `s ⊗ m ↦ eS s ⊗ u m`, of compatible additive maps
 along a ring isomorphism. -/
-def _root_.TensorProduct.mapOfRingEquiv : TensorProduct R S M →+ TensorProduct R' S' M' :=
+def _root_.Stacks.TensorProduct.mapOfRingEquiv : TensorProduct R S M →+ TensorProduct R' S' M' :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun s => AddMonoidHom.mk' (fun m => eS s ⊗ₜ[R'] u m)
       (fun a b => by rw [map_add, TensorProduct.tmul_add]))
@@ -59,7 +61,7 @@ def _root_.TensorProduct.mapOfRingEquiv : TensorProduct R S M →+ TensorProduct
       simp only [AddMonoidHom.mk'_apply, hS, hu, TensorProduct.smul_tmul])
 
 /-- `TensorProduct.mapOfRingEquiv` on a pure tensor. -/
-theorem _root_.TensorProduct.mapOfRingEquiv_tmul (s : S) (m : M) :
+theorem _root_.Stacks.TensorProduct.mapOfRingEquiv_tmul (s : S) (m : M) :
     TensorProduct.mapOfRingEquiv eR eS u hS hu (s ⊗ₜ m) = eS s ⊗ₜ u m := rfl
 
 /-- Additive maps out of a tensor product agreeing on pure tensors agree. -/
@@ -73,7 +75,7 @@ private theorem tensor_addMonoidHom_ext {P : Type*} [AddCommGroup P]
     exact (map_add f a b).trans ((congrArg₂ (· + ·) ha hb).trans (map_add g a b).symm)
 
 /-- `TensorProduct.mapOfRingEquiv` along the inverse isomorphisms undoes it. -/
-theorem _root_.TensorProduct.mapOfRingEquiv_symm_comp (w : TensorProduct R S M) :
+theorem _root_.Stacks.TensorProduct.mapOfRingEquiv_symm_comp (w : TensorProduct R S M) :
     TensorProduct.mapOfRingEquiv eR.symm eS.symm u.symm
       (fun r s => by
         obtain ⟨r, rfl⟩ := eR.surjective r
@@ -91,7 +93,7 @@ theorem _root_.TensorProduct.mapOfRingEquiv_symm_comp (w : TensorProduct R S M) 
         congrArg₂ (fun a b => a ⊗ₜ[R] b) (eS.symm_apply_apply s) (u.symm_apply_apply m)) w
 
 /-- Additive maps out of an extension of scalars agreeing on pure tensors agree. -/
-theorem _root_.ModuleCat.ExtendScalars.addMonoidHom_ext {R S : CommRingCat.{u}} (φ : R ⟶ S)
+theorem _root_.Stacks.ModuleCat.ExtendScalars.addMonoidHom_ext {R S : CommRingCat.{u}} (φ : R ⟶ S)
     {M : ModuleCat.{u} R} {P : Type*} [AddCommGroup P]
     (f g : (ModuleCat.extendScalars φ.hom).obj M →+ P)
     (h : ∀ (s : S) (m : M), f (s ⊗ₜ[R,φ.hom] m) = g (s ⊗ₜ[R,φ.hom] m)) : f = g :=
@@ -100,7 +102,7 @@ theorem _root_.ModuleCat.ExtendScalars.addMonoidHom_ext {R S : CommRingCat.{u}} 
 /-- **Base change along compatible ring isomorphisms.**  An isomorphism `R ≃ R'` of the rings and
 additive isomorphisms `S ≃ S'`, `M ≃ M'`, compatible with the scalar actions, give an additive
 isomorphism `S ⊗[R] M ≃ S' ⊗[R'] M'`. -/
-def _root_.TensorProduct.congrOfRingEquiv : TensorProduct R S M ≃+ TensorProduct R' S' M' :=
+def _root_.Stacks.TensorProduct.congrOfRingEquiv : TensorProduct R S M ≃+ TensorProduct R' S' M' :=
   have hS' : ∀ (r : R') (s : S'), eS.symm (r • s) = eR.symm r • eS.symm s := fun r s => by
     obtain ⟨r, rfl⟩ := eR.surjective r
     obtain ⟨s, rfl⟩ := eS.surjective s
@@ -115,18 +117,18 @@ def _root_.TensorProduct.congrOfRingEquiv : TensorProduct R S M ≃+ TensorProdu
     right_inv := TensorProduct.mapOfRingEquiv_symm_comp eR.symm eS.symm u.symm hS' hu' }
 
 /-- `TensorProduct.congrOfRingEquiv` on a pure tensor. -/
-theorem _root_.TensorProduct.congrOfRingEquiv_tmul (s : S) (m : M) :
+theorem _root_.Stacks.TensorProduct.congrOfRingEquiv_tmul (s : S) (m : M) :
     TensorProduct.congrOfRingEquiv eR eS u hS hu (s ⊗ₜ m) = eS s ⊗ₜ u m := rfl
 
 end TensorCongr
 
 /-- A linear map carries `t • w` to `t • z` when it carries `w` to `z`. -/
-theorem _root_.LinearMap.map_smul_of_eq {R M N : Type*} [Semiring R] [AddCommMonoid M]
+theorem _root_.Stacks.LinearMap.map_smul_of_eq {R M N : Type*} [Semiring R] [AddCommMonoid M]
     [AddCommMonoid N] [Module R M] [Module R N] (φ : M →ₗ[R] N) (t : R) {w : M} {z : N}
     (h : φ w = z) : φ (t • w) = t • z :=
   (φ.map_smul t w).trans (congrArg _ h)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restricting to an open the global section of the chart restriction attached to a section over
 the chart is the section restricted to the chart the open cuts out. -/
@@ -148,7 +150,7 @@ theorem chartRestrictionSheaf_map_topEquiv (Z : AlgebraicSpaces B S hS)
   exact h1.symm.trans (PresheafOfModules.congr_map_apply M.val h2 y)
 
 /-- A morphism of modules on a scheme commutes with restricting global sections to an open. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.hom_app_top_restrict {T : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hom_app_top_restrict {T : AlgebraicGeometry.Scheme.{u}}
     {M N : T.Modules}
     (φ : M ⟶ N) (O : T.Opens) (z : Γ(M, ⊤)) :
     N.val.map (homOfLE (le_top : O ≤ ⊤)).op (φ.val.app (op ⊤) z) =
@@ -164,9 +166,9 @@ theorem val_map_hom_val_app {Z : AlgebraicSpaces B S hS}
 
 /-- The restriction to an open `O` of a section of a direct image over the whole target is the
 restriction of the same section, read over the whole source. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.map_homOfLE_preimage_top {T T' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.map_homOfLE_preimage_top {T T' : AlgebraicGeometry.Scheme.{u}}
     (g : T' ⟶ T) (N : T'.Modules) (O : T'.Opens) (h : O ≤ g ⁻¹ᵁ ⊤)
-    (z : ((Scheme.Modules.pushforward g).obj N).val.obj (op ⊤)) :
+    (z : ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj N).val.obj (op ⊤)) :
     N.val.map (homOfLE h).op z = N.val.map (homOfLE (le_top : O ≤ ⊤)).op (show Γ(N, ⊤) from z) :=
   rfl
 
@@ -230,14 +232,14 @@ variable (J : (SheafOfModules.unit.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
     (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
-    (V : SmallEtale B S hS Y.obj) [hV : IsAffine (chartScheme V)]
+    (V : SmallEtale B S hS Y.obj) [hV : AlgebraicGeometry.IsAffine (chartScheme V)]
     (G : CoherentAdicSystems B S hS Y.obj Y.property J)
     (hIcart : IsCartesianOnAffineCharts (hF := X.property)
       (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules)
     [hXloc : Fact
-        (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hIq : (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules.IsQuasicoherentOnSite)
-    [hWN : IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+        (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules))
+    [hWN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (β : G.obj ⋙ modulePullback B S hS f ≅
       ((completionFunctor B S hS X.obj X.property (pullbackIdealSubsheaf B S hS f hf J) hIq).obj
@@ -314,8 +316,8 @@ theorem chartBetaSystem_pullbackSection (n : ℕ)
     (((affineTildeChartGlobalSectionsAdjunction B S hS V).unit.app
             ((chartSectionsSystem B S hS Y.obj Y.property G.obj V).obj (op n))) x)
   have h2 := congrArg (fun φ => φ x) (congrArg (fun ψ => ψ.hom)
-    ((affineTildeChartGlobalSectionsAdjunction B S hS V).unit_comp_map_homEquiv_symm
-      ((chartGammaTower B S hS J hJ V G f hf hIcart hIq F hF β).app (op n))))
+    ((CategoryTheory.Adjunction.unit_comp_map_homEquiv_symm (affineTildeChartGlobalSectionsAdjunction B S hS V)
+      ((chartGammaTower B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)))))
   refine h1.trans ?_
   refine (congrArg _ h2).trans ?_
   refine (Scheme.Modules.map_homOfLE_preimage_top _ _ O h _).trans ?_
@@ -390,9 +392,9 @@ theorem bijective_chartTildeAdjunction_unit_app (n : ℕ) :
     Function.Bijective ((affineTildeChartGlobalSectionsAdjunction B S hS V).unit.app
       ((chartSectionsSystem B S hS Y.obj Y.property G.obj V).obj (op n))).hom := by
   have hfull : (Stacks.Coherent.affineTilde (chartScheme V)).Full := inferInstanceAs
-    (tilde.functor _ ⋙ (Stacks.Coherent.affineRestrictionEquivalence (chartScheme V)).functor).Full
+    (AlgebraicGeometry.tilde.functor _ ⋙ (Stacks.Coherent.affineRestrictionEquivalence (chartScheme V)).functor).Full
   have hfaith : (Stacks.Coherent.affineTilde (chartScheme V)).Faithful := inferInstanceAs
-    (tilde.functor _ ⋙
+    (AlgebraicGeometry.tilde.functor _ ⋙
       (Stacks.Coherent.affineRestrictionEquivalence (chartScheme V)).functor).Faithful
   exact (ConcreteCategory.isIso_iff_bijective _).mp
     (NatIso.isIso_app_of_isIso (affineTildeChartGlobalSectionsAdjunction B S hS V).unit _)
@@ -449,7 +451,7 @@ theorem chartBetaSystem_baseChangeIso_tmul (n : ℕ)
       Stacks.Coherent.affineTilde_quasicoherent (chartScheme V) _
     ((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app (op O.val)
         ((affinePullbackSectionsBaseChangeIso (chartBaseChangeMorphism B S hS f hf V)
-          ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (isAffineOpen_top (chartScheme V))
+          ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (AlgebraicGeometry.isAffineOpen_top (chartScheme V))
           O.property h).hom
           (t ⊗ₜ[Γ(chartScheme V, ⊤), ((chartBaseChangeMorphism B S hS f hf V).appLE ⊤ O.val h).hom]
             a)) =
@@ -458,10 +460,10 @@ theorem chartBetaSystem_baseChangeIso_tmul (n : ℕ)
           (t ⊗ₜ[Γ(chartScheme V, ⊤), ((chartBaseChangeMorphism B S hS f hf V).appLE ⊤ O.val h).hom]
             a)) := by
   have h1 := affinePullbackSectionsBaseChangeIso_tmul (chartBaseChangeMorphism B S hS f hf V)
-    ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (isAffineOpen_top
+    ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (AlgebraicGeometry.isAffineOpen_top
         (chartScheme V)) O.property h t a
   have h2 := affinePullbackSectionsBaseChangeIso_one_tmul (chartBaseChangeMorphism B S hS f hf V)
-    ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (isAffineOpen_top
+    ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (AlgebraicGeometry.isAffineOpen_top
         (chartScheme V)) O.property h a
   have hx : chartTildeUnitAddEquiv B S hS J hJ V G n
       ((chartTildeUnitAddEquiv B S hS J hJ V G n).symm a)
@@ -474,8 +476,8 @@ theorem chartBetaSystem_baseChangeIso_tmul (n : ℕ)
       ((chartTildeUnitAddEquiv B S hS J hJ V G n).symm a))
   refine (congrArg (((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app
     (op O.val)).hom (h1.trans (congrArg (t • ·) h2))).trans ?_
-  refine ((((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app
-    (op O.val)).hom.map_smul_of_eq t h3).trans ?_
+  refine ((LinearMap.map_smul_of_eq (((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app
+    (op O.val)).hom t h3)).trans ?_
   let : Module Γ(chartScheme V, ⊤) Γ(chartScheme ((smallBaseChange B S hS f hf).obj V), O.val) :=
     Module.compHom _ ((chartBaseChangeMorphism B S hS f hf V).appLE ⊤ O.val h).hom
   let := chartDiagramAlgebra B S hS f (baseChangeOpenChartDiagram B S hS f hf V O.val)
@@ -485,8 +487,8 @@ theorem chartBetaSystem_baseChangeIso_tmul (n : ℕ)
         (chartTildeUnitAddEquiv B S hS J hJ V G n).symm a := rfl
   refine Eq.trans ?_ (congrArg (chartBetaTargetMap B S hS f hf J hJ V G hIcart hIq F hF β n O.val)
     hE).symm
-  refine (((chartBaseChangeCompletionIso B S hS f hf J hJ hIcart V F hF n).hom.val.app
-    (op O.val)).hom.map_smul_of_eq t rfl).symm.trans ?_
+  refine ((LinearMap.map_smul_of_eq ((chartBaseChangeCompletionIso B S hS f hf J hJ hIcart V F hF n).hom.val.app
+    (op O.val)).hom t rfl)).symm.trans ?_
   refine (congrArg ((chartBaseChangeCompletionIso B S hS f hf J hJ hIcart V F hF n).hom.val.app
     (op O.val))
       (chartRestrictionSheaf_smul_up_chartRestrictionRingHom B S hS X _ _ O.val t _)).trans ?_
@@ -511,20 +513,20 @@ theorem bijective_chartBetaSystem_app (n : ℕ)
     ((((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app
       (op O.val)).hom.toAddMonoidHom.comp
       (affinePullbackSectionsBaseChangeIso (chartBaseChangeMorphism B S hS f hf V)
-          ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (isAffineOpen_top (chartScheme V))
+          ((chartTildeSystem B S hS J hJ V G).obj.obj (op n)) (AlgebraicGeometry.isAffineOpen_top (chartScheme V))
           O.property h).hom.hom.toAddMonoidHom)
     ((chartBetaTargetMap B S hS f hf J hJ V G hIcart hIq F hF β n O.val).comp
       (chartBetaSourceEquiv B S hS f hf J hJ V G n O.val h).toAddMonoidHom)
     (fun t a => chartBetaSystem_baseChangeIso_tmul B S hS f hf J hJ V G hIcart hIq F hF β n O h t a)
   have hLb : Function.Bijective (affinePullbackSectionsBaseChangeIso
       (chartBaseChangeMorphism B S hS f hf V) ((chartTildeSystem B S hS J hJ V G).obj.obj (op n))
-      (isAffineOpen_top (chartScheme V)) O.property h).hom.hom :=
+      (AlgebraicGeometry.isAffineOpen_top (chartScheme V)) O.property h).hom.hom :=
     (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
   refine (Function.Bijective.of_comp_iff _ hLb).mp ?_
   have hc : (((chartBetaSystem B S hS J hJ V G f hf hIcart hIq F hF β).app (op n)).val.app
       (op O.val)).hom ∘ (affinePullbackSectionsBaseChangeIso
       (chartBaseChangeMorphism B S hS f hf V) ((chartTildeSystem B S hS J hJ V G).obj.obj (op n))
-      (isAffineOpen_top (chartScheme V)) O.property h).hom.hom =
+      (AlgebraicGeometry.isAffineOpen_top (chartScheme V)) O.property h).hom.hom =
       chartBetaTargetMap B S hS f hf J hJ V G hIcart hIq F hF β n O.val ∘
         chartBetaSourceEquiv B S hS f hf J hJ V G n O.val h :=
     funext fun w => DFunLike.congr_fun hf1 w
@@ -535,3 +537,5 @@ theorem bijective_chartBetaSystem_app (n : ℕ)
 end ChartBeta
 
 end AlgebraicGeometry.Space
+end
+end Stacks

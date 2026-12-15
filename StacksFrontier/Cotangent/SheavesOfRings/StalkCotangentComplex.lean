@@ -49,15 +49,17 @@ the point's universe of sets is `max u v w` as well.
 * [Stacks Project, Tag 08SV](https://stacks.math.columbia.edu/tag/08SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedPoint (PointSite pointSiteSheafEquiv)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Sheaves.RingedToposModules (inverseImageModuleSheafIso)
 open Stacks.Sheaves.ToposPushforward (inverseImageRingSheaf)
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -151,3 +153,4 @@ noncomputable def stalkCotangentComplexIso :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

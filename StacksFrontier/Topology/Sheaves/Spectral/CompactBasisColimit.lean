@@ -119,7 +119,7 @@ def QuasiCompactObjectsSituation.HasEnoughObjects {C : Type u} [Category.{v} C]
 is quasi-compact. -/
 def QuasiCompactObjectsSituation.ObjectsAreQuasiCompact {C : Type u} [Category.{v} C]
     (S : QuasiCompactObjectsSituation C) : Prop :=
-  ∀ U : C, U ∈ S.objects → S.topology.IsQuasiCompactObject U
+  ∀ U : C, U ∈ S.objects → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology U)
 
 /-- A strengthening of condition (3) of Stacks Project, Tag 0937: for every family whose
 generated sieve is covering, whose source objects and target belong to the distinguished
@@ -138,7 +138,7 @@ def QuasiCompactObjectsSituation.CoverPullbacksAreQuasiCompact {C : Type u} [Cat
       ∀ i j,
         HasPullback (𝒰.f i) (𝒰.f j) ∧
           ∀ [HasPullback (𝒰.f i) (𝒰.f j)],
-            S.topology.IsQuasiCompactObject (pullback (𝒰.f i) (𝒰.f j))
+            (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology (pullback (𝒰.f i) (𝒰.f j)))
 
 /-- **Stacks Project, Tag 093B (1).** Every sheaf of sets is covered by a coproduct of sheafified
 representables from the distinguished collection: it is the target of a surjective map whose
@@ -152,14 +152,14 @@ theorem exists_epi_coproduct_sheafifiedYoneda
         (Sheaf S.topology (Type max u v)) := CategoryTheory.Sheaf.instHasColimitsOfSize
     ∃ (I : Type max u v) (U : I → C),
       (∀ i, U i ∈ S.objects) ∧
-        ∃ (f : (∐ fun i ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) ⟶ F),
+        ∃ (f : (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) ⟶ F),
           Epi f := by
   let : HasColimitsOfSize.{max u v, max u v}
       (Sheaf S.topology (Type max u v)) := CategoryTheory.Sheaf.instHasColimitsOfSize
   let I : Type max u v := Σ U : {X : C // X ∈ S.objects}, F.obj.obj (op U.val)
   let U : I → C := fun i => i.1.val
-  let f : (∐ fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) ⟶ F :=
-    Sigma.desc fun i => (Sheaf.sectionEquiv S.topology).symm i.2
+  let f : (∐ fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) ⟶ F :=
+    Sigma.desc fun i => (CategoryTheory.Sheaf.sectionEquiv S.topology).symm i.2
   refine ⟨I, U, fun i => i.1.property, f, ?_⟩
   apply (Sheaf.isLocallySurjective_iff_epi f).mp
   refine ⟨?_⟩
@@ -173,28 +173,28 @@ theorem exists_epi_coproduct_sheafifiedYoneda
   obtain ⟨i, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hk
   let j : I := ⟨⟨V i, h𝒱 i⟩, F.obj.map (g i).op s⟩
   refine (Presheaf.imageSieve f.hom s).downward_closed ?_ a
-  refine ⟨(Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
-    (op (V i)) (Sheaf.tautologicalSection S.topology (V i)), ?_⟩
+  refine ⟨(Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
+    (op (V i)) (CategoryTheory.Sheaf.tautologicalSection S.topology (V i)), ?_⟩
   have hcomp :
-      Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j ≫ f =
-        (Sheaf.sectionEquiv S.topology).symm (F.obj.map (g i).op s) := by
+      Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j ≫ f =
+        (CategoryTheory.Sheaf.sectionEquiv S.topology).symm (F.obj.map (g i).op s) := by
     rw [Sigma.ι_comp_desc]
-  have hι : Sheaf.sectionEquiv S.topology
-      (Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j) =
-      (Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
-        (op (V i)) (Sheaf.tautologicalSection S.topology (V i)) := by
+  have hι : CategoryTheory.Sheaf.sectionEquiv S.topology
+      (Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j) =
+      (Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
+        (op (V i)) (CategoryTheory.Sheaf.tautologicalSection S.topology (V i)) := by
     rw [← Category.id_comp
-      (Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j)]
-    exact Sheaf.sectionEquiv_comp S.topology (𝟙 _) _
+      (Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j)]
+    exact CategoryTheory.Sheaf.sectionEquiv_comp S.topology (𝟙 _) _
   have hval : f.hom.app (op (V i))
-      ((Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
-        (op (V i)) (Sheaf.tautologicalSection S.topology (V i))) =
+      ((Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j).hom.app
+        (op (V i)) (CategoryTheory.Sheaf.tautologicalSection S.topology (V i))) =
       F.obj.map (g i).op s := by
     calc
-      _ = Sheaf.sectionEquiv S.topology
-          (Sigma.ι (fun i : I ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i)) j ≫ f) := by
+      _ = CategoryTheory.Sheaf.sectionEquiv S.topology
+          (Sigma.ι (fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)) j ≫ f) := by
             rw [← hι]
-            exact (Sheaf.sectionEquiv_comp S.topology _ f).symm
+            exact (CategoryTheory.Sheaf.sectionEquiv_comp S.topology _ f).symm
       _ = F.obj.map (g i).op s := by
             rw [hcomp, Equiv.apply_symm_apply]
   rw [hval]
@@ -219,8 +219,8 @@ def HasFiniteRepresentableCoequalizerPresentation
     CategoryTheory.Sheaf.instHasFiniteColimits
   ∃ (n m : ℕ) (U : Fin n → C) (V : Fin m → C),
     (∀ i, U i ∈ S.objects) ∧ (∀ j, V j ∈ S.objects) ∧
-      ∃ (f g : (∐ fun j ↦ (Sheaf.sheafifiedYoneda S.topology).obj (V j)) ⟶
-          (∐ fun i ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i))),
+      ∃ (f g : (∐ fun j ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (V j)) ⟶
+          (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i))),
         Nonempty (coequalizer f g ≅ G)
 
 open Stacks.Sites.SurjectionCoequalizer in
@@ -231,15 +231,15 @@ private theorem exists_coproduct_coequalizer_presentation
         (Sheaf S.topology (Type max u v)) := CategoryTheory.Sheaf.instHasColimitsOfSize
     ∃ (I J : Type max u v) (U : I → C) (V : J → C),
       (∀ i, U i ∈ S.objects) ∧ (∀ j, V j ∈ S.objects) ∧
-      ∃ (f g : (∐ fun j ↦ (Sheaf.sheafifiedYoneda S.topology).obj (V j)) ⟶
-          (∐ fun i ↦ (Sheaf.sheafifiedYoneda S.topology).obj (U i))),
+      ∃ (f g : (∐ fun j ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (V j)) ⟶
+          (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i))),
         Nonempty (coequalizer f g ≅ F) := by
   classical
   let : HasColimitsOfSize.{max u v, max u v} (Sheaf S.topology (Type max u v)) :=
     CategoryTheory.Sheaf.instHasColimitsOfSize
   obtain ⟨I, U, hU, ⟨p, hp⟩⟩ :=
     exists_epi_coproduct_sheafifiedYoneda S hEnough F
-  let G := ∐ fun i : I => (Sheaf.sheafifiedYoneda S.topology).obj (U i)
+  let G := ∐ fun i : I => (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)
   let hsurj : IsSurjectiveSheafType S.topology p := by
     intro X s
     let q := (sheafToPresheaf S.topology (Type max u v)).map p
@@ -432,7 +432,7 @@ private def FactorsThroughFiniteSubcoproduct {J : GrothendieckTopology C}
 private theorem exists_factor_through_finite_subcoproduct {J : GrothendieckTopology C}
     {α : Type max u v} {X : Sheaf J (Type max u v)} {G : α → Sheaf J (Type max u v)}
     [HasColimitsOfShape (Discrete α) (Sheaf J (Type max u v))]
-    (hX : Sheaf.IsQuasiCompact X) (f : X ⟶ ∐ G) :
+    (hX : CategoryTheory.Sheaf.IsQuasiCompact X) (f : X ⟶ ∐ G) :
     FactorsThroughFiniteSubcoproduct f := by
   classical
   let : HasColimitsOfSize.{max u v, max u v} (Sheaf J (Type max u v)) :=
@@ -789,7 +789,7 @@ private theorem finite_factor
     [HasColimitsOfSize.{max u v, max u v} (Sheaf J (Type max u v))]
     [HasFiniteColimits (Sheaf J (Type max u v))]
     (A : I → Sheaf J (Type max u v)) {X : Sheaf J (Type max u v)}
-    (hX : Sheaf.IsQuasiCompact X) (f : X ⟶ ∐ A) :
+    (hX : CategoryTheory.Sheaf.IsQuasiCompact X) (f : X ⟶ ∐ A) :
     ∃ t : Finset I, ∃ a : X ⟶ FiniteSupport.sumObj A t,
       a ≫ FiniteSupport.sumι A t = f := by
   classical
@@ -819,10 +819,10 @@ theorem isFilteredColimit_of_hasEnoughQuasiCompactObjects
     CategoryTheory.Sheaf.instHasFiniteColimits
   obtain ⟨I₀, J₀, U, V, hU, hV, f, g, ⟨e⟩⟩ :=
     exists_coproduct_coequalizer_presentation S hEnough F
-  let A := fun i => (Sheaf.sheafifiedYoneda S.topology).obj (U i)
-  let B := fun j => (Sheaf.sheafifiedYoneda S.topology).obj (V j)
-  have hc (j) : Sheaf.IsQuasiCompact (B j) :=
-    (GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda
+  let A := fun i => (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (U i)
+  let B := fun j => (CategoryTheory.Sheaf.sheafifiedYoneda S.topology).obj (V j)
+  have hc (j) : CategoryTheory.Sheaf.IsQuasiCompact (B j) :=
+    (CategoryTheory.GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda
       S.topology (V j)).mp (hqc _ (hV j))
   have hf (r) : ∃ t, FiniteSupport.Supported A B f g t r :=
     FiniteSupport.supported_of_finite_factors A B f g
@@ -862,7 +862,7 @@ variable {X : Type u} [TopologicalSpace X]
 
 private lemma opensSite_isQuasiCompactObject_of_isCompact (U : Opens X)
     (hU : IsCompact (U : Set X)) :
-    (Opens.grothendieckTopology (TopCat.of X)).IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology (TopCat.of X)) U) := by
   intro 𝒰 h𝒰
   obtain ⟨F, hF⟩ := hU.elim_finite_subcover (fun i => (𝒰.X i : Set X))
     (fun i => (𝒰.X i).isOpen) (by

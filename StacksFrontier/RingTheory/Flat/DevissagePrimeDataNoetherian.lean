@@ -48,13 +48,15 @@ No hypothesis relates `q` to the maximal ideal of `R`: it follows from the prime
 * [Stacks Project, Tag 05I3](https://stacks.math.columbia.edu/tag/05I3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v w
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
@@ -127,3 +129,4 @@ public theorem free_of_primeData_of_isNoetherianRing [IsNoetherianRing R]
 end Module.CompleteDevissage
 
 end
+end Stacks

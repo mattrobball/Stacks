@@ -43,7 +43,7 @@ The fourth equality of that proof, `c(𝒪) = ⋀^d 𝒩_Δ[-d]`, is [Stacks, Ta
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ theorem isKoszulRegularImmersion_diagonal_of_smooth [Smooth f] :
   Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_of_isRegularImmersion _
     (Stacks.Chow.isRegularImmersion_diagonal_of_smooth f)
 
-variable [IsNoetherian Y] [IsProper f] [Smooth f]
+variable [AlgebraicGeometry.IsNoetherian Y] [IsProper f] [Smooth f]
 
 /-- **`ω_{X/Y}^• ⊗ᴸ c(𝒪_{X ×_Y X}) ≅ 𝒪_X`** for a smooth proper morphism `f : X ⟶ Y` to a
 Noetherian scheme, `c` the twisted inverse image along the diagonal: the first three equalities of
@@ -79,17 +79,17 @@ theorem nonempty_tensor_twistedInverseImage_diagonal_iso :
           (DerivedPushforward.derivedStructureSheaf Y))).obj
         ((twistedInverseImage (pullback.diagonal f)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).obj
-          (DerivedPushforward.derivedStructureSheaf (pullback f f))) ≅
+          (DerivedPushforward.derivedStructureSheaf (Limits.pullback f f))) ≅
       DerivedPushforward.derivedStructureSheaf X) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have := QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
   have := quasiSeparatedSpace_of_quasiSeparated (pullback.snd f f)
-  have : IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
-  have : IsNoetherian (Limits.pullback f f : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback f f : Scheme.{u}) :=
     { __ := LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f f) }
   have : AlgebraicGeometry.Perfect (pullback.diagonal f) :=
-    perfect_of_isKoszulRegularImmersion _ (isKoszulRegularImmersion_diagonal_of_smooth f)
+    AlgebraicGeometry.perfect_of_isKoszulRegularImmersion _ (isKoszulRegularImmersion_diagonal_of_smooth f)
   obtain ⟨e⟩ := nonempty_twistedInverseImage_diagonal_fst_iso f
     (DerivedPushforward.derivedStructureSheaf Y)
   refine ⟨((quasiCoherentDerivedTensor X).mapIso ?_).app _ ≪≫

@@ -37,15 +37,17 @@ determined by its direct image (Stacks 081V over `B'`).
 * [Stacks Project, Tag 03FO](https://stacks.math.columbia.edu/tag/03FO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The direct image of the bounded relative spectrum, read in the enlarged site, is the algebra
 whose relative spectrum `AlgebraicGeometry.Space.relativeSpectrum` is. -/
@@ -80,3 +82,4 @@ theorem nonempty_iso_changeBigSite_boundedRelativeSpec (A : QuasicoherentAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

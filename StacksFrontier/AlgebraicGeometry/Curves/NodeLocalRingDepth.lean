@@ -73,7 +73,7 @@ theorem ringKrullDim_stalk_eq_one_and_depth_eq_one_of_isNode
       hnode
   let : _root_.IsReduced (X.presheaf.stalk x) := hred
   have hNag : IsNagataRing (X.presheaf.stalk x) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k)) x
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k)) x
   let : IsNoetherianRing (X.presheaf.stalk x) := hNag.isNoetherianRing
   have hdimle : ringKrullDim (X.presheaf.stalk x) ≤ (1 : WithBot ℕ∞) :=
     hX ▸ AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x

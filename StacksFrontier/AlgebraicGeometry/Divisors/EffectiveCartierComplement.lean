@@ -195,9 +195,9 @@ Cartier divisor is scheme-theoretically dense in the ambient scheme. -/
 @[stacks 07ZU "scheme-theoretic density"]
 theorem isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
     (hI : IsEffectiveCartierDivisor I) :
-    Scheme.Opens.IsSchemeTheoreticallyDense I.support.compl := by
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense I.support.compl := by
   simpa only [Scheme.Opens.opensRange_ι] using
-    (isSchemeTheoreticallyDense_opensRange_iff_mono (Scheme.Opens.ι I.support.compl)).2
+    (AlgebraicGeometry.isSchemeTheoreticallyDense_opensRange_iff_mono (Scheme.Opens.ι I.support.compl)).2
       (mono_c_of_forall_app_injective _ (injective_app_compl_support I hI))
 
 end Stacks.Divisors

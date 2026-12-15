@@ -30,14 +30,16 @@ directly.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The subgroup of pointwise families whose support meets every quasi-compact open subset of
 the scheme in a finite set. -/
 @[stacks 0GU2 "locally_finite_direct_sum"]
-def locallyFiniteDirectSum (X : Scheme.{u}) (T : Set X) (G : T → Type v)
+def locallyFiniteDirectSum (X : AlgebraicGeometry.Scheme.{u}) (T : Set X) (G : T → Type v)
     [∀ x, AddCommGroup (G x)] : AddSubgroup (∀ x, G x) where
   carrier := {a | ∀ (U : X.Opens), IsCompact (U : Set X) →
     {x : T | (x : X) ∈ (U : Set X) ∧ a x ≠ 0}.Finite}
@@ -53,3 +55,4 @@ def locallyFiniteDirectSum (X : Scheme.{u}) (T : Set X) (G : T → Type v)
     simpa using ha U hU
 
 end AlgebraicGeometry
+end Stacks

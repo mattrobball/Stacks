@@ -40,7 +40,7 @@ universe u
 `cl' ∘ u' = 0`, and `R, R'` (restriction) compatible with an injective `t`, with `R' ∘ u' = 0`.
 If `d` with `cl d = 0`, `R d = 0` is some `u a`, and the kernels of `u`, `u'` consist of `ℓ`-th
 multiples, then `r` is injective and surjective modulo `ℓ`. -/
-theorem AddMonoidHom.nsmul_comparison_of_divisor {A A' D D' C C' E E' : Type*} [AddCommGroup A]
+theorem _root_.Stacks.AddMonoidHom.nsmul_comparison_of_divisor {A A' D D' C C' E E' : Type*} [AddCommGroup A]
     [AddCommGroup A'] [AddCommGroup D] [AddCommGroup D'] [AddCommGroup C] [AddCommGroup C']
     [AddCommGroup E] [AddCommGroup E'] (ℓ : ℕ) (r : A →+ A') (u : A →+ D) (u' : A' →+ D')
     (s : D →+ D') (cl : D →+ C) (cl' : D' →+ C') (φ : C →+ C') (R : D →+ E) (R' : D' →+ E')
@@ -70,7 +70,7 @@ namespace Stacks.EtaleCohomology
 
 section UnitsDivisor
 
-variable {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] [IsIntegral X] [IsIntegral Y]
+variable {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
   [IsDominant j]
 
 /-- **An invertible function on a dense open `X ⊆ Y`, as a rational function on `Y`.** -/
@@ -80,7 +80,7 @@ def unitsToFunctionField : (Γ(X, ⊤))ˣ →* (Y.functionField)ˣ :=
 
 /-- Restricted to `X`, the rational function of `f` is the germ of `f`. -/
 theorem dominantFunctionFieldMap_unitsToFunctionField (a : (Γ(X, ⊤))ˣ) :
-    dominantFunctionFieldMap j (unitsToFunctionField j a : Y.functionField) =
+    AlgebraicGeometry.dominantFunctionFieldMap j (unitsToFunctionField j a : Y.functionField) =
       X.germToFunctionField ⊤ (a : Γ(X, ⊤)) :=
   (Stacks.Chow.functionFieldEquiv_openImmersion j).apply_symm_apply _
 
@@ -106,7 +106,7 @@ theorem unitsDivisor_eq_zero_of_mem_range [IsLocallyNoetherian X] (a : Additive 
     (y : closedPoints Y) (hy : y.val ∈ Set.range j.base) : unitsDivisor j a y = 0 := by
   obtain ⟨x, hx⟩ := hy
   rw [unitsDivisor_apply, ← hx, ← Stacks.Chow.ord_functionFieldEquiv_openImmersion]
-  change X.ord (dominantFunctionFieldMap j _) x = 0
+  change X.ord (AlgebraicGeometry.dominantFunctionFieldMap j _) x = 0
   rw [dominantFunctionFieldMap_unitsToFunctionField]
   exact Scheme.ord_of_isUnit (Additive.toMul a).isUnit trivial
 
@@ -117,11 +117,11 @@ end UnitsDivisor
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-  (j : X ⟶ Y) [IsOpenImmersion j] [IsCurve k q] [Smooth q] [IsCurve k (j ≫ q)] [Smooth (j ≫ q)]
+  (j : X ⟶ Y) [IsOpenImmersion j] [AlgebraicGeometry.IsCurve k q] [Smooth q] [AlgebraicGeometry.IsCurve k (j ≫ q)] [Smooth (j ≫ q)]
   [IsDominant j] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [NoetherianSpace X]
-  [NoetherianSpace Y] [IsNormal X] [IsNormal Y]
+  [NoetherianSpace Y] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y]
 
-omit [IsAlgClosed k] [Smooth q] [IsLocallyNoetherian Y] [NoetherianSpace Y] [IsNormal Y] in
+omit [IsAlgClosed k] [Smooth q] [IsLocallyNoetherian Y] [NoetherianSpace Y] [AlgebraicGeometry.IsNormal Y] in
 include q in
 /-- A point of coheight one of a curve is not its generic point. -/
 theorem ne_genericPoint_of_coheight_eq_one {y : Y} (hy : coheight y = 1) :
@@ -131,7 +131,7 @@ theorem ne_genericPoint_of_coheight_eq_one {y : Y} (hy : coheight y = 1) :
   rw [Order.coheight_eq_zero.mpr hmax] at hy
   exact zero_ne_one hy
 
-omit [IsAlgClosed k] [Smooth q] [Smooth (j ≫ q)] [NoetherianSpace X] [IsNormal Y] in
+omit [IsAlgClosed k] [Smooth q] [Smooth (j ≫ q)] [NoetherianSpace X] [AlgebraicGeometry.IsNormal Y] in
 include q in
 /-- **A divisor at infinity with trivial class is the divisor of an invertible function on `X`**:
 it is `div F` for a rational function `F`, which has no zero or pole on `X`, so is an invertible
@@ -163,7 +163,7 @@ theorem exists_unitsDivisor_eq (d : closedPoints Y →₀ ℤ)
   rw [hs]
   exact (Stacks.Chow.functionFieldEquiv_openImmersion j).symm_apply_apply _
 
-omit [Smooth q] [Smooth (j ≫ q)] [IsLocallyNoetherian X] [NoetherianSpace X] [IsNormal X] in
+omit [Smooth q] [Smooth (j ≫ q)] [IsLocallyNoetherian X] [NoetherianSpace X] [AlgebraicGeometry.IsNormal X] in
 include q in
 /-- **On a proper curve an invertible function on `X` without zeros and poles is an `ℓ`-th
 power**: it extends to a global unit of `Y`, a constant, and `k` is algebraically closed. -/
@@ -190,7 +190,7 @@ theorem exists_nsmul_eq_of_unitsDivisor_eq_zero [IsProper q] {ℓ : ℕ} (hℓ :
   refine ⟨Additive.ofMul w, ?_⟩
   rw [← ofMul_pow]
   refine congrArg Additive.ofMul (injective_unitsToFunctionField j (Units.ext ?_))
-  refine (dominantFunctionFieldMap j).injective ?_
+  refine (AlgebraicGeometry.dominantFunctionFieldMap j).injective ?_
   rw [dominantFunctionFieldMap_unitsToFunctionField, dominantFunctionFieldMap_unitsToFunctionField]
   have hw : ((w ^ ℓ : (Γ(X, ⊤))ˣ) : Γ(X, ⊤)) = j.appTop (s : Γ(Y, ⊤)) := by
     change j.appTop (ψ t) ^ ℓ = _
@@ -198,7 +198,7 @@ theorem exists_nsmul_eq_of_unitsDivisor_eq_zero [IsProper q] {ℓ : ℕ} (hℓ :
     exact congrArg j.appTop (ψ.apply_symm_apply _)
   rw [hw, ← Stacks.Chow.dominantFunctionFieldMap_germToFunctionField,
     ← dominantFunctionFieldMap_unitsToFunctionField j a]
-  exact congrArg (dominantFunctionFieldMap j) hs
+  exact congrArg (AlgebraicGeometry.dominantFunctionFieldMap j) hs
 
 variable (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
@@ -207,7 +207,7 @@ instance isDominant_scalarExtensionMap : IsDominant (scalarExtensionMap q j k') 
   isDominant_of_isOpenImmersion_of_isCurve (scalarExtensionMap q j k')
 
 omit [IsDominant j] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [NoetherianSpace X]
-  [NoetherianSpace Y] [IsNormal X] [IsNormal Y] [Smooth (j ≫ q)] in
+  [NoetherianSpace Y] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y] [Smooth (j ≫ q)] in
 /-- **The divisor of an invertible function on `X_{k'}` is carried by the points over the points at
 infinity of `Y`.** -/
 theorem exists_unitsDivisor_scalarExtension_eq_mapDomain
@@ -224,7 +224,7 @@ theorem exists_unitsDivisor_scalarExtension_eq_mapDomain
   exact ⟨_, (Finsupp.mapDomain_comapDomain _ (injective_scalarExtensionClosedPoint q k') _
     hsupp).symm⟩
 
-omit [Smooth (j ≫ q)] [IsLocallyNoetherian X] [NoetherianSpace X] [IsNormal X] [IsNormal Y] in
+omit [Smooth (j ≫ q)] [IsLocallyNoetherian X] [NoetherianSpace X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y] in
 /-- **The divisor of the pullback of an invertible function to `X_{k'}` is `σ_*` of its
 divisor**: at the closed point over a closed point `y` of `Y` the order of vanishing is
 unchanged (`Stacks.Chow.ord_dominantFunctionFieldMap_of_flat`), and at a closed point of
@@ -237,16 +237,16 @@ theorem unitsDivisor_scalarExtension (a : Additive (Γ(X, ⊤))ˣ) :
   have := surjective_scalarExtensionFst q k'
   have := surjective_scalarExtensionFst (j ≫ q) k'
   set F := (unitsToFunctionField j (Additive.toMul a) : Y.functionField)
-  have hcongr : ∀ {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B] (f g : A ⟶ B) (_ : f = g)
-      [IsDominant f] [IsDominant g], dominantFunctionFieldMap f = dominantFunctionFieldMap g := by
+  have hcongr : ∀ {A B : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B] (f g : A ⟶ B) (_ : f = g)
+      [IsDominant f] [IsDominant g], AlgebraicGeometry.dominantFunctionFieldMap f = AlgebraicGeometry.dominantFunctionFieldMap g := by
     intro A B _ _ f g h _ _
     subst h
     rfl
   have key : (unitsToFunctionField (scalarExtensionMap q j k')
       (Units.map (scalarExtensionFst k k' (j ≫ q)).appTop.hom.toMonoidHom (Additive.toMul a)) :
         (scalarExtension k k' q).functionField) =
-      dominantFunctionFieldMap (scalarExtensionFst k k' q) F := by
-    refine (dominantFunctionFieldMap (scalarExtensionMap q j k')).injective ?_
+      AlgebraicGeometry.dominantFunctionFieldMap (scalarExtensionFst k k' q) F := by
+    refine (AlgebraicGeometry.dominantFunctionFieldMap (scalarExtensionMap q j k')).injective ?_
     rw [dominantFunctionFieldMap_unitsToFunctionField, ← RingHom.comp_apply,
       ← Stacks.Chow.dominantFunctionFieldMap_comp,
       hcongr _ _ (scalarExtensionMap_fst q j k'), Stacks.Chow.dominantFunctionFieldMap_comp,
@@ -266,8 +266,8 @@ theorem unitsDivisor_scalarExtension (a : Additive (Γ(X, ⊤))ˣ) :
     have hcoh :
         coheight ((scalarExtensionFst k k' q).base (scalarExtensionClosedPoint q k' y).val) =
           coheight (scalarExtensionClosedPoint q k' y).val := by
-      rw [coheight_eq_one_of_isCurve k q hy1,
-        coheight_eq_one_of_isCurve k' (scalarExtensionSnd k k' q)
+      rw [AlgebraicGeometry.coheight_eq_one_of_isCurve k q hy1,
+        AlgebraicGeometry.coheight_eq_one_of_isCurve k' (scalarExtensionSnd k k' q)
           (scalarExtensionClosedPoint q k' y).property]
     refine (Stacks.Chow.ord_dominantFunctionFieldMap_of_flat (scalarExtensionFst k k' q) _
       (map_maximalIdeal_stalk_scalarExtension q k' _ hy1) hcoh F).trans ?_
@@ -277,7 +277,7 @@ theorem unitsDivisor_scalarExtension (a : Additive (Γ(X, ⊤))ˣ) :
       by_contra h
       exact hy ⟨⟨_,
         Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint
-          Y (IsCurve.topologicalKrullDim_eq_one q) h⟩,
+          Y (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one q) h⟩,
         (Subtype.ext (eq_scalarExtensionClosedPoint q k' _ rfl)).symm⟩
     exact Stacks.Chow.ord_dominantFunctionFieldMap_eq_zero_of_maximalIdeal_eq_bot _ y'.val
       (by rw [hη]; exact IsLocalRing.maximalIdeal_eq_bot) F
@@ -293,7 +293,7 @@ theorem unitsScalarExtension_nsmul_comparison [IsProper q] {ℓ : ℕ} (hℓ : �
     (∀ a' : Additive (Γ(scalarExtension k k' (j ≫ q), ⊤))ˣ, ∃ a z',
       a' = (Units.map (scalarExtensionFst k k' (j ≫ q)).appTop.hom.toMonoidHom).toAdditive a +
         ℓ • z') := by
-  have : IsCurve k' (scalarExtensionMap q j k' ≫ scalarExtensionSnd k k' q) := by
+  have : AlgebraicGeometry.IsCurve k' (scalarExtensionMap q j k' ≫ scalarExtensionSnd k k' q) := by
     rw [scalarExtensionMap_snd]
     infer_instance
   have : Smooth (scalarExtensionMap q j k' ≫ scalarExtensionSnd k k' q) := by

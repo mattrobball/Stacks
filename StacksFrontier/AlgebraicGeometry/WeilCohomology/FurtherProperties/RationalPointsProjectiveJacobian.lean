@@ -50,13 +50,13 @@ namespace Stacks.WeilCohomology
 projective smooth geometrically irreducible `k`-scheme of dimension one. -/
 def HasProjectiveJacobianParametrizations (k : Type u) [Field k] (n : ℤ) : Prop :=
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f], IsProjectiveMorphism f →
+    [AlgebraicGeometry.GeometricallyIrreducible f], AlgebraicGeometry.IsProjectiveMorphism f →
     ∀ (hdim : topologicalKrullDim X = (1 : WithBot ℕ∞)), JacobianParametrization k n f hdim.le
 
 /-- A section `x` of `f` lifts along `g` to a section of the base change `pullback.snd f g`. -/
 private theorem exists_section_pullback_snd {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (x : S ⟶ X) (hx : x ≫ f = 𝟙 S) :
-    ∃ y : T ⟶ pullback f g, y ≫ pullback.snd f g = 𝟙 T ∧ y ≫ pullback.fst f g = g ≫ x :=
+    ∃ y : T ⟶ Limits.pullback f g, y ≫ pullback.snd f g = 𝟙 T ∧ y ≫ pullback.fst f g = g ≫ x :=
   ⟨pullback.lift (g ≫ x) (𝟙 _) (by rw [Category.assoc, hx, Category.comp_id, Category.id_comp]),
     pullback.lift_snd _ _ _, pullback.lift_fst _ _ _⟩
 
@@ -68,7 +68,7 @@ theorem exists_rationalPointChowClass_sub_eq_zsmul_curve (K : Type u) [Field K] 
       [AlgebraicGeometry.IsAbelianVariety K A], Surjective ((𝟙 A : A ⟶ A) ^ n).left)
     (hJac : HasProjectiveJacobianParametrizations K n)
     {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation K).S) [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (hdim : topologicalKrullDim X = (1 : WithBot ℕ∞))
     (x x' : (fieldChowSituation K).S ⟶ X)
     (hx : x ≫ f = 𝟙 (fieldChowSituation K).S) (hx' : x' ≫ f = 𝟙 (fieldChowSituation K).S) :
@@ -78,7 +78,7 @@ theorem exists_rationalPointChowClass_sub_eq_zsmul_curve (K : Type u) [Field K] 
   have : SmoothOfRelativeDimension 1 f :=
     Stacks.Curves.smoothOfRelativeDimension_one_of_topologicalKrullDim_eq_one K f
       (by exact_mod_cast hdim)
-  obtain ⟨c, hdeg, hc⟩ := exists_curvePicardToChowZero_eq_rationalPointChowClass_sub K f hdimle
+  obtain ⟨c, hdeg, hc⟩ := AlgebraicGeometry.exists_curvePicardToChowZero_eq_rationalPointChowClass_sub K f hdimle
     (curveHasOneDimensionalSections K f) x x' hx hx'
   obtain ⟨A, hAV, φ, hφsurj, hcompat⟩ := hJac f hproj hdim
   have := hAV
@@ -87,7 +87,7 @@ theorem exists_rationalPointChowClass_sub_eq_zsmul_curve (K : Type u) [Field K] 
   obtain ⟨g', hg'sec, hg'eq⟩ :=
     Stacks.Groupoids.exists_comp_zpow_id_left_eq_of_surjective_of_isAlgClosed A.X n
       (hsurj A.X) g hg
-  exact ⟨curvePicardToChowZero K f (φ g'), by
+  exact ⟨AlgebraicGeometry.curvePicardToChowZero K f (φ g'), by
     rw [← hc, ← hφg, hcompat g g' hg hg'sec hg'eq, map_zsmul]⟩
 
 /-- **The divisibility of [Stacks, Tag 0FH7] over an algebraically closed field, from the
@@ -97,21 +97,21 @@ theorem exists_rationalPointChowClass_sub_eq_zsmul_of_isAlgClosed_of_projectiveJ
     (hsurj : ∀ (A : Over (Spec (.of K))) [CategoryTheory.GrpObj A]
       [AlgebraicGeometry.IsAbelianVariety K A], Surjective ((𝟙 A : A ⟶ A) ^ n).left)
     (hJac : HasProjectiveJacobianParametrizations K n)
-    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation K).S) [Smooth f] [GeometricallyIrreducible f]
-    (hproj : IsProjectiveMorphism f)
+    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation K).S) [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (x x' : (fieldChowSituation K).S ⟶ X)
     (hx : x ≫ f = 𝟙 (fieldChowSituation K).S) (hx' : x' ≫ f = 𝟙 (fieldChowSituation K).S) :
     ∃ c : chowGroup (fieldChowSituation K) f 0,
       rationalPointChowClass K f x hx - rationalPointChowClass K f x' hx' = n • c := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
-  obtain ⟨d, hdim⟩ := exists_topologicalKrullDim_eq_natCast_of_isProper K f
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
+  obtain ⟨d, hdim⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isProper K f
     (Nonempty.map (fun p ↦ x.base p) inferInstance)
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · exact rationalPointDifferenceDivisible_zero K n f hdim x x' hx hx'
   obtain ⟨C, ιC, hιC, hsm, hgi, hprojC, hdimC, xC, xC', hfac, hfac'⟩ :=
     Stacks.SectionsVanishingOnSubscheme.exists_projective_smooth_geometricallyIrreducible_curve_pair
       K d hd f hproj hdim x x' hx hx'
-  have : IsProper (ιC ≫ f) := isProper_of_isProjectiveMorphism _ hprojC
+  have : IsProper (ιC ≫ f) := AlgebraicGeometry.isProper_of_isProjectiveMorphism _ hprojC
   have hxC : xC ≫ ιC ≫ f = 𝟙 (fieldChowSituation K).S := by
     rw [← Category.assoc, hfac]; exact hx
   have hxC' : xC' ≫ ιC ≫ f = 𝟙 (fieldChowSituation K).S := by
@@ -131,13 +131,13 @@ theorem exists_rationalPointChowClass_sub_eq_zsmul_of_isSepClosed_of_projectiveJ
       [AlgebraicGeometry.IsAbelianVariety (AlgebraicClosure F) A],
       Surjective ((𝟙 A : A ⟶ A) ^ n).left)
     (hJac : HasProjectiveJacobianParametrizations (AlgebraicClosure F) n)
-    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation F).S) [Smooth f] [GeometricallyIrreducible f]
-    (hproj : IsProjectiveMorphism f)
+    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation F).S) [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (x x' : (fieldChowSituation F).S ⟶ X)
     (hx : x ≫ f = 𝟙 (fieldChowSituation F).S) (hx' : x' ≫ f = 𝟙 (fieldChowSituation F).S) :
     ∃ c : chowGroup (fieldChowSituation F) f 0,
       rationalPointChowClass F f x hx - rationalPointChowClass F f x' hx' = n • c := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
   set K := AlgebraicClosure F
   set g := (fieldExtensionBaseChangeSituation F K).g
   obtain ⟨y, hy, hxy⟩ := exists_section_pullback_snd f g x hx
@@ -166,7 +166,7 @@ closure of the separable closure of `k`. -/
 theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul_of_projectiveJacobian
     (k : Type u)
     [Field k] {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [Smooth f]
-    [GeometricallyIrreducible f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (n : ℤ) (hn : IsUnit ((n : ℤ) : k))
     (hsurj : ∀ (A : Over (Spec (.of (AlgebraicClosure (SeparableClosure k)))))
       [CategoryTheory.GrpObj A]
@@ -183,7 +183,7 @@ theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul_of_projective
       baseChangeChowPullbackOfIsPullback (fieldExtensionBaseChangeSituation k K) rfl f
           (IsPullback.of_hasPullback f (fieldExtensionBaseChangeSituation k K).g) 0
           (rationalPointChowClass k f x hx - rationalPointChowClass k f x' hx') = n • δ := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
   set F := SeparableClosure k
   set g := (fieldExtensionBaseChangeSituation k F).g
   have hnF : IsUnit ((n : ℤ) : F) := by

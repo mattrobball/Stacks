@@ -228,7 +228,7 @@ public noncomputable def completionIsoOfProjections (X : Scheme.{u}) [IsLocallyN
 /-! ### Affine sections of the projections -/
 
 /-- A coherent module is quasi-coherent. -/
-private lemma isQuasicoherent_of_isCoherent {X : Scheme.{u}} (M : X.Modules) [M.IsCoherent] :
+private lemma isQuasicoherent_of_isCoherent {X : Scheme.{u}} (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     M.IsQuasicoherent :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
 
@@ -244,7 +244,7 @@ public theorem completionProjection_app_ker (X : Scheme.{u}) [IsLocallyNoetheria
     (U : X.affineOpens) :
     LinearMap.ker ((completionProjection X I F n).val.app (op U.val)).hom =
       I.ideal U ^ (n + 1) • (⊤ : Submodule Γ(X, U) Γ(F.obj, U)) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have := isQuasicoherent_of_isCoherent F.obj
   ext s
   change (completionProjection X I F n).val.app (op U.val) s = 0 ↔ _
@@ -264,9 +264,9 @@ public theorem completionProjection_app_surjective (X : Scheme.{u}) [IsLocallyNo
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ)
     (U : X.affineOpens) :
     Function.Surjective ((completionProjection X I F n).val.app (op U.val)) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have := isQuasicoherent_of_isCoherent F.obj
-  have : (((completionFunctor X I).obj F).obj.obj (op n)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (((completionFunctor X I).obj F).obj.obj (op n))) :=
     ((completionFunctor X I).obj F).property.1 n
   have := isQuasicoherent_of_isCoherent (((completionFunctor X I).obj F).obj.obj (op n))
   have := epi_completionProjection X I F n

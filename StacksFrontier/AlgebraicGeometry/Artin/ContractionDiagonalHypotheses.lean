@@ -43,17 +43,19 @@ proves, over `S`, the three inputs that Stacks 0GHE needs and that come from the
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
@@ -88,7 +90,7 @@ theorem isAlgebraicSpace_offCenter : IsAlgebraicSpace B S hS d.offCenter.toFunct
 
 /-- The fibre product `E' ×_V (V ∖ Z)` is an algebraic space over `S`. -/
 theorem isAlgebraicSpace_pullback_offCenter :
-    IsAlgebraicSpace B S hS (pullback d.toBase d.offCenter.ι) :=
+    IsAlgebraicSpace B S hS (Limits.pullback d.toBase d.offCenter.ι) :=
   isAlgebraicSpace_pullback B S hS _ _ d.isAlgebraicSpace_eqz d.isAlgebraicSpace_offCenter
     (isAlgebraicSpace_yoneda B S hS V)
 
@@ -142,3 +144,4 @@ theorem isClosedImmersion_ι_EW (hW : FormalSpace.IsSeparatedMorphism B S hS (te
     (isPullback_equalizer_prod d.xhat₁ d.xhat₂).flip hdiag
 
 end AlgebraicGeometry.Artin.ContractionEqualizer
+end Stacks

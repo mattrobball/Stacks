@@ -93,15 +93,17 @@ assertion of 07AT is registered, because the comparison it instantiates is downs
 * [Stacks Project, Tag 07AU](https://stacks.math.columbia.edu/tag/07AU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- Restriction of presheaves of sets along the underlying functor of a 1-morphism of algebraic
@@ -261,3 +263,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

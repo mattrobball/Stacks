@@ -99,7 +99,7 @@ end General
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 

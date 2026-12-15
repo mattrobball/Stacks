@@ -27,18 +27,20 @@ inclusion. The restriction of the morphism is the composite of that inclusion wi
 * [Stacks Project, Tag 04RH](https://stacks.math.columbia.edu/tag/04RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of algebraic spaces is étale at a point if it is étale on an open subspace
 containing that point. -/
 @[stacks 04RH]
-abbrev IsEtaleAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsEtaleAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (x : points B S hS X) : Prop :=
   ∃ (U : Subfunctor X), IsOpenSubspace B S hS U ∧
@@ -48,3 +50,4 @@ abbrev IsEtaleAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

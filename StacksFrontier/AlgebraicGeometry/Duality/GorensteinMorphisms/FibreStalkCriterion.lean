@@ -51,7 +51,7 @@ through that point is Gorenstein. -/
 @[stacks 0C08 "proof chain (1) ↔ (2); (2)↔…↔(6) needs 0A9Y, 0BZZ, 0BFQ invertibility"]
 theorem isGorensteinAt_iff_isGorensteinFiberStalkAt (f : X ⟶ Y)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) [Flat f] (x : X) :
-    f.IsGorensteinAt hf x ↔ IsGorensteinFiberStalkAt f hf x :=
+    (AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f hf x) ↔ IsGorensteinFiberStalkAt f hf x :=
   ⟨fun h => h.2, fun h => ⟨AlgebraicGeometry.Flat.stalkMap f x, h⟩⟩
 
 end Stacks.Duality

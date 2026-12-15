@@ -47,9 +47,11 @@ Stacks 00Y6 its composite with the Yoneda embedding is `u`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.WeakPullbacksNotPoint
+open scoped _root_.CategoryTheory
 
-open Limits Opposite PresheafPushforwardStalkAdjunction
+open _root_.CategoryTheory.Limits Opposite PresheafPushforwardStalkAdjunction
 
 universe w
 
@@ -100,7 +102,7 @@ lemma pullbackMk_snd {X Y Z : Type w} (f : X ⟶ Z) (g : Y ⟶ Z) (x : X) (y : Y
 lemma pullback_ext {X Y Z : Type w} (f : X ⟶ Z) (g : Y ⟶ Z) {a b : pullback f g}
     (h₁ : pullback.fst f g a = pullback.fst f g b)
     (h₂ : pullback.snd f g a = pullback.snd f g b) : a = b := by
-  apply (mono_iff_injective (Types.pullbackIsoPullback f g).hom).1 inferInstance
+  apply (CategoryTheory.mono_iff_injective (Types.pullbackIsoPullback f g).hom).1 inferInstance
   apply Subtype.ext
   apply Prod.ext
   · rw [Types.pullbackIsoPullback_hom_fst, Types.pullbackIsoPullback_hom_fst, h₁]
@@ -115,25 +117,25 @@ lemma nonemptySubsets_pullbackComparison_eq_iff {X Y Z : Type w} (f : X ⟶ Z) (
         pullback.snd f g '' C.val = pullback.snd f g '' C'.val := by
   constructor
   · intro h
-    have e₁ := ConcreteCategory.congr_arg (pullback.fst (nonemptySubsets.map f)
+    have e₁ := CategoryTheory.ConcreteCategory.congr_arg (pullback.fst (nonemptySubsets.map f)
       (nonemptySubsets.map g)) h
-    have e₂ := ConcreteCategory.congr_arg (pullback.snd (nonemptySubsets.map f)
+    have e₂ := CategoryTheory.ConcreteCategory.congr_arg (pullback.snd (nonemptySubsets.map f)
       (nonemptySubsets.map g)) h
-    rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
-      ← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
+    rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
+      ← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
       pullbackComparison_comp_fst] at e₁
-    rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
-      ← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
+    rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
+      ← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
       pullbackComparison_comp_snd] at e₂
     exact ⟨congrArg Subtype.val e₁, congrArg Subtype.val e₂⟩
   · rintro ⟨h₁, h₂⟩
     apply pullback_ext
-    · rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
-        ← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
+    · rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
+        ← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
         pullbackComparison_comp_fst]
       exact Subtype.ext h₁
-    · rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
-        ← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
+    · rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
+        ← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
         pullbackComparison_comp_snd]
       exact Subtype.ext h₂
 
@@ -147,7 +149,7 @@ theorem nonemptySubsets_pullbackComparison_surjective {X Y Z : Type w} (f : X �
   set B : NonemptySubsets Y := pullback.snd (nonemptySubsets.map f) (nonemptySubsets.map g) q
   have hAB : f '' A.val = g '' B.val := by
     simpa using congrArg Subtype.val
-      (ConcreteCategory.congr_hom (pullback.condition (f := nonemptySubsets.map f)
+      (CategoryTheory.ConcreteCategory.congr_hom (pullback.condition (f := nonemptySubsets.map f)
         (g := nonemptySubsets.map g)) q)
   -- every `a ∈ A` has a partner `b ∈ B` over the same point of `Z`, and conversely
   have hA : ∀ a ∈ A.val, ∃ b ∈ B.val, f a = g b := fun a ha => by
@@ -162,14 +164,14 @@ theorem nonemptySubsets_pullbackComparison_surjective {X Y Z : Type w} (f : X �
   have hS : S.Nonempty := ⟨pullbackMk f g a₀ b₀ e₀, by simpa [S] using ⟨ha₀, hb₀⟩⟩
   refine ⟨(⟨S, hS⟩ : NonemptySubsets (pullback f g)), ?_⟩
   apply pullback_ext
-  · rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
+  · rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.fst _ _),
       pullbackComparison_comp_fst]
     refine Subtype.ext (Set.Subset.antisymm ?_ fun a ha => ?_)
     · rintro _ ⟨p, hp, rfl⟩
       exact hp.1
     · obtain ⟨b, hb, e⟩ := hA a ha
       exact ⟨pullbackMk f g a b e, by simpa [S] using ⟨ha, hb⟩, by simp⟩
-  · rw [← types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
+  · rw [← CategoryTheory.types_comp_apply (pullbackComparison nonemptySubsets f g) (pullback.snd _ _),
       pullbackComparison_comp_snd]
     refine Subtype.ext (Set.Subset.antisymm ?_ fun b hb => ?_)
     · rintro _ ⟨p, hp, rfl⟩
@@ -222,10 +224,10 @@ category whose objects are the natural numbers. -/
 abbrev Site : Type := FintypeCat.Skeleton.{0}
 
 instance : HasTerminal Site :=
-  Adjunction.hasLimitsOfShape_of_equivalence FintypeCat.Skeleton.equivalence.functor
+  CategoryTheory.Adjunction.hasLimitsOfShape_of_equivalence FintypeCat.Skeleton.equivalence.functor
 
 instance : HasPullbacks Site :=
-  Adjunction.hasLimitsOfShape_of_equivalence FintypeCat.Skeleton.equivalence.functor
+  CategoryTheory.Adjunction.hasLimitsOfShape_of_equivalence FintypeCat.Skeleton.equivalence.functor
 
 /-- The forgetful functor of the site to sets, `n ↦ {0, …, n - 1}`. It commutes with finite
 limits. -/
@@ -242,7 +244,7 @@ lemma u_pullbackComparison {U V W : Site} (f : U ⟶ W) (g : V ⟶ W) :
 
 lemma forget_pullbackComparison_bijective {U V W : Site} (f : U ⟶ W) (g : V ⟶ W) :
     Function.Bijective (nonemptySubsets.map (pullbackComparison forget f g)) :=
-  (isIso_iff_bijective _).mp inferInstance
+  (CategoryTheory.isIso_iff_bijective _).mp inferInstance
 
 /-- Condition (2) for `u`. -/
 theorem u_pullbackComparison_surjective {U V W : Site} (f : U ⟶ W) (g : V ⟶ W) :
@@ -268,7 +270,7 @@ theorem u_not_preservesLimit :
     ¬ PreservesLimit (cospan (terminal.from two) (terminal.from two)) u := by
   intro h
   have hinj : Function.Injective (pullbackComparison u (terminal.from two) (terminal.from two)) :=
-    ((isIso_iff_bijective _).mp inferInstance).1
+    ((CategoryTheory.isIso_iff_bijective _).mp inferInstance).1
   rw [u_pullbackComparison] at hinj
   have : Unique (forget.obj (⊤_ Site)) :=
     Types.isTerminalEquivUnique _ (terminalIsTerminal.isTerminalObj forget)
@@ -283,29 +285,29 @@ theorem u_not_preservesLimit :
 /-- No point of the site with the trivial topology has fiber functor `u`: the fiber functor of
 a point commutes with finite limits. -/
 theorem not_exists_point_fiber_iso_u :
-    ¬ ∃ Φ : (⊥ : GrothendieckTopology Site).Point.{0}, Nonempty (Φ.fiber ≅ u) := by
+    ¬ ∃ Φ : (⊥ : CategoryTheory.GrothendieckTopology Site).Point.{0}, Nonempty (Φ.fiber ≅ u) := by
   rintro ⟨Φ, ⟨e⟩⟩
   exact u_not_preservesLimit (preservesLimit_of_natIso _ e)
 
 /-- By Stacks 00Y6, the composite of the Yoneda embedding with the stalk functor of `u` is `u`. -/
-noncomputable def thetaIso : u ≅ yoneda ⋙ presheafStalk u :=
-  NatIso.ofComponents (fun U => (Equiv.ofBijective _ (Phi_bijective u U)).toIso)
+noncomputable def thetaIso : u ≅ CategoryTheory.yoneda ⋙ presheafStalk u :=
+  CategoryTheory.NatIso.ofComponents (fun U => (Equiv.ofBijective _ (Phi_bijective u U)).toIso)
     (fun g => by ext x; exact Phi_naturality u g x)
 
 /-- The stalk functor `Sh(C) ⥤ Set`, `F ↦ F_p`, of `u` on the site with the trivial topology is
 not left exact. -/
 theorem stalk_not_leftExact :
-    ¬ PreservesFiniteLimits (sheafToPresheaf (⊥ : GrothendieckTopology Site) Type ⋙
+    ¬ PreservesFiniteLimits (CategoryTheory.sheafToPresheaf (⊥ : CategoryTheory.GrothendieckTopology Site) Type ⋙
       presheafStalk u) := by
   intro h
   -- every presheaf is a sheaf for `⊥`, so the Yoneda embedding lands in sheaves
-  let Y : Site ⥤ Sheaf (⊥ : GrothendieckTopology Site) Type :=
-    yoneda ⋙ (sheafBotEquivalence Type).inverse
+  let Y : Site ⥤ CategoryTheory.Sheaf (⊥ : CategoryTheory.GrothendieckTopology Site) Type :=
+    CategoryTheory.yoneda ⋙ (CategoryTheory.sheafBotEquivalence Type).inverse
   have : PreservesLimit (cospan (terminal.from two) (terminal.from two))
-      (Y ⋙ sheafToPresheaf ⊥ Type ⋙ presheafStalk u) := inferInstance
+      (Y ⋙ CategoryTheory.sheafToPresheaf ⊥ Type ⋙ presheafStalk u) := inferInstance
   exact u_not_preservesLimit (@preservesLimit_of_natIso _ _ _ _ _ _ _
-    (Y ⋙ sheafToPresheaf ⊥ Type ⋙ presheafStalk u) u
-    (Functor.isoWhiskerRight (Functor.isoWhiskerLeft yoneda (sheafBotEquivalence Type).counitIso)
+    (Y ⋙ CategoryTheory.sheafToPresheaf ⊥ Type ⋙ presheafStalk u) u
+    (CategoryTheory.Functor.isoWhiskerRight (CategoryTheory.Functor.isoWhiskerLeft CategoryTheory.yoneda (CategoryTheory.sheafBotEquivalence Type).counitIso)
       (presheafStalk u) ≪≫ thetaIso.symm) this)
 
 /-- **Stacks 00YD.** There is a site `C` with a final object and fibre products, and a functor
@@ -324,19 +326,20 @@ nonempty-subsets functor; the example given in the source fails (2). -/
   elements) fails (2) at `U ×_X U = U`; corrected example: finite sets with the trivial topology and
   `u` the nonempty-subsets functor"]
 theorem exists_site_weakly_left_exact_not_point :
-    ∃ (C : Type) (_ : SmallCategory C) (J : GrothendieckTopology C) (_ : HasTerminal C)
+    ∃ (C : Type) (_ : CategoryTheory.SmallCategory C) (J : CategoryTheory.GrothendieckTopology C) (_ : HasTerminal C)
       (_ : HasPullbacks C) (u : C ⥤ Type),
       Nonempty (Unique (u.obj (⊤_ C))) ∧
       (∀ {U V W : C} (f : U ⟶ W) (g : V ⟶ W), Function.Surjective (pullbackComparison u f g)) ∧
-      (∀ {I : Type} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U), Sieve.ofArrows Ui f ∈ J U →
+      (∀ {I : Type} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U), CategoryTheory.Sieve.ofArrows Ui f ∈ J U →
         ∀ x : u.obj U, ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x) ∧
       (¬ ∃ Φ : J.Point.{0}, Nonempty (Φ.fiber ≅ u)) ∧
-      ¬ PreservesFiniteLimits (sheafToPresheaf J Type ⋙ presheafStalk u) := by
+      ¬ PreservesFiniteLimits (CategoryTheory.sheafToPresheaf J Type ⋙ presheafStalk u) := by
   refine ⟨Site, inferInstance, ⊥, inferInstance, inferInstance, u, ⟨uniqueUTerminal⟩,
     u_pullbackComparison_surjective, fun f hf x => ?_, not_exists_point_fiber_iso_u,
     stalk_not_leftExact⟩
   refine Functor.CoveringJointlySurjective.ofArrows (J := ⊥) (fun U R hR x => ?_) f hf x
-  rw [GrothendieckTopology.bot_covering] at hR
-  exact ⟨U, 𝟙 U, hR ▸ trivial, x, Functor.map_id_apply u U x⟩
+  rw [CategoryTheory.GrothendieckTopology.bot_covering] at hR
+  exact ⟨U, 𝟙 U, hR ▸ trivial, x, CategoryTheory.Functor.map_id_apply u U x⟩
 
 end CategoryTheory.WeakPullbacksNotPoint
+end Stacks

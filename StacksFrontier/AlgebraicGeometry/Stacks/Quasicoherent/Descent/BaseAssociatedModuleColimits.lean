@@ -88,15 +88,17 @@ construction; at `τ = étale` clauses (2) and (3) for it are
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK vK u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion `QCoh(𝒪_S) ⥤ Mod(𝒪_S)` is right exact: quasi-coherent modules on a scheme are
 a weak Serre subcategory, and the inclusion of such a subcategory preserves finite colimits.
@@ -106,7 +108,7 @@ This is the half of Stacks 06VE (4) that concerns the source category, and like
 the topology. -/
 public theorem preservesFiniteColimits_isQuasicoherent_ι :
     PreservesFiniteColimits (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 
 variable (τ : SiteKind)
@@ -175,3 +177,4 @@ public theorem preservesColimitsOfSize_of_isoBaseAssociatedModule
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

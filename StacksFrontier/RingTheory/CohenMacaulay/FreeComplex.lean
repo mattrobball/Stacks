@@ -476,15 +476,15 @@ object `S.left`. -/
 `ComposableArrows (ModuleCat R) (d - e + 1)` whose rightmost object is `M`, its interior exactness
 being `Exact` and the outer two conditions `Mono` and `Epi` as in `ShortComplex.ShortExact`. See
 the module docstring."]
-public theorem exists_composableArrows_exact_free_and_isMaximalCohenMacaulay_left {R : Type u}
-    [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (hR : Module.IsMaximalCohenMacaulay R R)
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.exists_composableArrows_exact_free_and_isMaximalCohenMacaulay_left {R : Type u}
+    [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (hR : Stacks.Module.IsMaximalCohenMacaulay R R)
     (M : ModuleCat.{u} R) [Module.Finite R M] {d e : ℕ} (hd : ringKrullDim R = d)
-    (he : Module.depth R (maximalIdeal R) M = e) :
+    (he : Stacks.Module.depth R (maximalIdeal R) M = e) :
     ∃ S : ComposableArrows (ModuleCat.{u} R) (d - e + 1),
       S.right = M ∧ S.Exact ∧ Mono (S.map' 0 1) ∧ Epi (S.map' (d - e) (d - e + 1)) ∧
         (∀ i, Module.Finite R (S.obj i)) ∧
         (∀ (i : ℕ) (hi : i < d - e), Module.Free R (S.obj' (i + 1))) ∧
-        Module.IsMaximalCohenMacaulay R S.left := by exact
-          Stacks.CohenMacaulay.SyzygyComplex.solution hR M hd he
+        Stacks.Module.IsMaximalCohenMacaulay R S.left := by exact
+                 Stacks.CohenMacaulay.SyzygyComplex.solution hR M hd he
 
 end Module.IsMaximalCohenMacaulay

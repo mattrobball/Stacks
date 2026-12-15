@@ -60,67 +60,69 @@ pushout of rings into the cartesian square of schemes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism to the terminal scheme of the spectrum of a finite type `ℤ`-algebra
 is locally of finite type. -/
 private theorem locallyOfFiniteType_terminal_from_spec {R : Type u} [CommRing R]
-    (h : Algebra.FiniteType ℤ R) : LocallyOfFiniteType (terminal.from (Spec (.of R))) := by
+    (h : Algebra.FiniteType ℤ R) : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (AlgebraicGeometry.Spec (.of R))) := by
   let zMap : ULift.{u} ℤ →+* R := (algebraMap ℤ R).comp ULift.ringEquiv.toRingHom
-  let g₀ : Spec (.of R) ⟶ Spec (.of (ULift.{u} ℤ)) := Spec.map (CommRingCat.ofHom zMap)
-  let e : Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
-    specULiftZIsTerminal.uniqueUpToIso (terminalIsTerminal)
-  have : LocallyOfFiniteType g₀ :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+  let g₀ : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom zMap)
+  let e : AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso (terminalIsTerminal)
+  have : AlgebraicGeometry.LocallyOfFiniteType g₀ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       ((RingHom.finiteType_algebraMap.mpr h).comp
         (RingHom.FiniteType.of_surjective _ ULift.down_surjective))
-  have : LocallyOfFiniteType e.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType e.hom := inferInstance
   simpa only [Subsingleton.elim (g₀ ≫ e.hom) (terminal.from _)] using
-    (inferInstance : LocallyOfFiniteType (g₀ ≫ e.hom))
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (g₀ ≫ e.hom))
 
 /-- A pushout square of rings under `Γ(X, ⊤) ← Γ(S, ⊤)` gives a pullback square of schemes
 for affine `X` and `S`. -/
-private theorem isPullback_isoSpec_hom_comp_spec_map {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+private theorem isPullback_isoSpec_hom_comp_spec_map {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) {A₀ B₀ : CommRingCat.{u}} (a : A₀ ⟶ B₀) (b : A₀ ⟶ Γ(S, ⊤))
     (c : B₀ ⟶ Γ(X, ⊤)) (h : IsPushout a b c f.appTop) :
-    IsPullback (X.isoSpec.hom ≫ Spec.map c) f (Spec.map a) (S.isoSpec.hom ≫ Spec.map b) := by
-  apply (isPullback_SpecMap_of_isPushout a b c f.appTop h).of_iso X.isoSpec.symm (Iso.refl _)
+    IsPullback (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map c) f (AlgebraicGeometry.Spec.map a) (S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map b) := by
+  apply (AlgebraicGeometry.isPullback_SpecMap_of_isPushout a b c f.appTop h).of_iso X.isoSpec.symm (Iso.refl _)
     S.isoSpec.symm (Iso.refl _)
-  all_goals simp [Scheme.isoSpec_inv_naturality]
+  all_goals simp [AlgebraicGeometry.Scheme.isoSpec_inv_naturality]
 
 /-- **Stacks Project, Tag 05FB.** An affine morphism of finite presentation between affine
 schemes admits an affine finite-type model over a base of finite type over `ℤ`. -/
 @[stacks 05FB]
-theorem exists_finiteTypeAffineModel {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+theorem exists_finiteTypeAffineModel {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (hf : FinitePresentation f) :
     Nonempty (FiniteTypeAffineModel ⊤ f) := by
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
   let A := Γ(S, ⊤)
   let B := Γ(X, ⊤)
   let : Algebra A B := f.appTop.hom.toAlgebra
   have : Algebra.FinitePresentation A B := f.finitePresentation_appTop
   obtain ⟨A₀, B₀, M₀, _, _, _, _, _, _, _, _, φ, hA₀, hB₀, _, hpush, _⟩ :=
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := A) (S := B) B
-  let X₀ : Scheme.{u} := Spec (.of B₀)
-  let S₀ : Scheme.{u} := Spec (.of A₀)
-  let f₀ : X₀ ⟶ S₀ := Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
+  let X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of B₀)
+  let S₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of A₀)
+  let f₀ : X₀ ⟶ S₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
   let toSource : X ⟶ X₀ := X.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (algebraMap B₀ B))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B))
   let toBase : S ⟶ S₀ := S.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom A₀.subtype)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype)
   have hp : IsPullback toSource f f₀ toBase := by
     have hsring' : IsPushout (CommRingCat.ofHom (algebraMap A₀ B₀))
         (CommRingCat.ofHom A₀.subtype) (CommRingCat.ofHom (algebraMap B₀ B)) f.appTop := by
       convert CommRingCat.isPushout_iff_isPushout.mpr hpush.symm using 1 <;> ext <;> rfl
     exact isPullback_isoSpec_hom_comp_spec_map f _ _ _ hsring'
-  have hf₀ : LocallyOfFiniteType f₀ :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+  have hf₀ : AlgebraicGeometry.LocallyOfFiniteType f₀ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       (RingHom.finiteType_algebraMap.mpr hB₀)
   have hbase := locallyOfFiniteType_terminal_from_spec hA₀
   exact ⟨⟨X₀, S₀, f₀, toSource, toBase, hp, inferInstance, inferInstance,
@@ -129,7 +131,7 @@ theorem exists_finiteTypeAffineModel {X S : Scheme.{u}} [IsAffine X] [IsAffine S
 /-- A chosen affine finite-type model over a base of finite type over `ℤ` for an affine
 morphism of finite presentation. Its fields give the comparison morphisms, the pullback
 square, and the affine and finite-type specifications. -/
-noncomputable def finiteTypeAffineModel {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+noncomputable def finiteTypeAffineModel {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     (f : X ⟶ S) (hf : FinitePresentation f) :
     FiniteTypeAffineModel ⊤ f :=
   Classical.choice (exists_finiteTypeAffineModel f hf)
@@ -157,14 +159,14 @@ private noncomputable def tensorRightUnitLinearEquiv
 schemes admits an affine finite-type model whose modeled morphism is flat. -/
 @[stacks 05FE]
 theorem exists_flat_finiteTypeAffineModel
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    (hf : FinitePresentation f) [Flat f] :
-    Nonempty (FiniteTypeAffineModel @Flat f) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (hf : FinitePresentation f) [AlgebraicGeometry.Flat f] :
+    Nonempty (FiniteTypeAffineModel @AlgebraicGeometry.Flat f) := by
   let A := Γ(S, ⊤)
   let B := Γ(X, ⊤)
   let : Algebra A B := f.appTop.hom.toAlgebra
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
   have : Algebra.FinitePresentation A B := f.finitePresentation_appTop
   have : Module.Flat A B := RingHom.flat_algebraMap_iff.mpr f.flat_appTop
   obtain ⟨R₀, S₀, M₀, _, _, _, _, _, _, _, _, φ, hR₀, hS₀, _, hpush, _⟩ :=
@@ -188,13 +190,13 @@ theorem exists_flat_finiteTypeAffineModel
     have : Module.Flat A₀ (B₀ ⊗[S₀] S₀) := hflatStage
     exact Module.Flat.of_linearEquiv
       (tensorRightUnitLinearEquiv (R := S₀) (A := A₀) (M := B₀)).symm
-  let X₀ : Scheme.{u} := Spec (.of B₀)
-  let S₁ : Scheme.{u} := Spec (.of A₀)
-  let f₀ : X₀ ⟶ S₁ := Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
+  let X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of B₀)
+  let S₁ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of A₀)
+  let f₀ : X₀ ⟶ S₁ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
   let toSource : X ⟶ X₀ := X.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (algebraMap B₀ B))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B))
   let toBase : S ⟶ S₁ := S.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (algebraMap A₀ A))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A))
   have : Algebra.IsPushout R₀ A S₀ B := hpush
   have hringPushout : IsPushout (CommRingCat.ofHom (algebraMap A₀ B₀))
       (CommRingCat.ofHom (algebraMap A₀ A)) (CommRingCat.ofHom (algebraMap B₀ B)) f.appTop :=
@@ -202,10 +204,10 @@ theorem exists_flat_finiteTypeAffineModel
       (Algebra.FiniteTypeSystem.ringToRing_isPushout R₀ S₀ i).symm
   have hp : IsPullback toSource f f₀ toBase :=
     isPullback_isoSpec_hom_comp_spec_map f _ _ _ hringPushout
-  have hf₀ : Flat f₀ :=
-    (HasRingHomProperty.Spec_iff (P := @Flat)).mpr (RingHom.flat_algebraMap_iff.mpr hflatB₀)
-  have hf₀lt : LocallyOfFiniteType f₀ :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+  have hf₀ : AlgebraicGeometry.Flat f₀ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr (RingHom.flat_algebraMap_iff.mpr hflatB₀)
+  have hf₀lt : AlgebraicGeometry.LocallyOfFiniteType f₀ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       (RingHom.finiteType_algebraMap.mpr (show Algebra.FiniteType A₀ B₀ from inferInstance))
   have hbase := locallyOfFiniteType_terminal_from_spec (R := A₀) inferInstance
   exact ⟨⟨X₀, S₁, f₀, toSource, toBase, hp, inferInstance, inferInstance,
@@ -219,16 +221,16 @@ section Smooth
 admits an affine finite-type model whose modeled morphism is smooth. -/
 @[stacks 05FF]
 theorem exists_smooth_finiteTypeAffineModel
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [Smooth f] :
-    Nonempty (FiniteTypeAffineModel @Smooth f) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.Smooth f] :
+    Nonempty (FiniteTypeAffineModel @AlgebraicGeometry.Smooth f) := by
   classical
   let A : Type u := Γ(S, ⊤)
   let B : Type u := Γ(X, ⊤)
   let : Algebra A B := f.appTop.hom.toAlgebra
   have htop : f.appTop.hom.Smooth := by
-    have hlocal := f.smooth_appLE (isAffineOpen_top S) (isAffineOpen_top X) (by simp)
+    have hlocal := f.smooth_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) (by simp)
     have hmap : f.appLE ⊤ ⊤ (by simp) = f.appTop := by
-      simpa [Scheme.Hom.appLE, Scheme.Hom.appTop] using
+      simpa [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop] using
         (Category.comp_id (f.app ⊤))
     rwa [hmap] at hlocal
   have : Algebra.Smooth A B := htop.toAlgebra
@@ -236,9 +238,9 @@ theorem exists_smooth_finiteTypeAffineModel
     Algebra.Smooth.exists_subalgebra_fg (R := ℤ) A B
   let : CommRing B₀ := inferInstance
   let : Algebra A₀ B₀ := inferInstance
-  let X₀ : Scheme.{u} := Spec (.of B₀)
-  let S₀ : Scheme.{u} := Spec (.of A₀)
-  let f₀ : X₀ ⟶ S₀ := Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
+  let X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of B₀)
+  let S₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of A₀)
+  let f₀ : X₀ ⟶ S₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
   let e : B ≃ₐ[A] (A ⊗[A₀] B₀) := Classical.choice he
   let φRing : B₀ →+* B := e.symm.toRingEquiv.toRingHom.comp
     ((Algebra.TensorProduct.includeRight (R := A₀) (A := A) (B := B₀)).toRingHom)
@@ -260,8 +262,8 @@ theorem exists_smooth_finiteTypeAffineModel
     toRingHom := φRing
     commutes' := fun a => (DFunLike.congr_fun hmapA₀ a).symm
   }
-  let toSource : X ⟶ X₀ := X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ.toRingHom)
-  let toBase : S ⟶ S₀ := S.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom A₀.subtype)
+  let toSource : X ⟶ X₀ := X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom)
+  let toBase : S ⟶ S₀ := S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype)
   have hpushAlg : @Algebra.IsPushout A₀ A _ _ _ B₀ B _ _ _ _ _ _ hscalar hAB := by
     let := Algebra.TensorProduct.rightAlgebra (R := A₀) (A := A) (B := B₀)
     let : IsScalarTower A₀ B₀ (A ⊗[A₀] B₀) := by
@@ -307,8 +309,8 @@ theorem exists_smooth_finiteTypeAffineModel
   have hp : IsPullback toSource f f₀ toBase :=
     isPullback_isoSpec_hom_comp_spec_map f _ _ _ hpush
   have : Algebra.Smooth A₀ B₀ := hB₀
-  have hf₀ : Smooth f₀ :=
-    (HasRingHomProperty.Spec_iff (P := @Smooth)).mpr
+  have hf₀ : AlgebraicGeometry.Smooth f₀ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).mpr
       ((RingHom.smooth_algebraMap).mpr hB₀)
   have hbase := locallyOfFiniteType_terminal_from_spec ((Subalgebra.fg_iff_finiteType A₀).mp hA₀)
   exact ⟨⟨X₀, S₀, f₀, toSource, toBase, hp, inferInstance, inferInstance,
@@ -326,20 +328,20 @@ private lemma isStandardSyntomic_specMap_algebraMap
     {R₀ T : Type u} [CommRing R₀] [CommRing T] [Algebra R₀ T]
     [Algebra.IsRelativeGlobalCompleteIntersection R₀ T] :
     IsStandardSyntomic
-      (Spec.map (CommRingCat.ofHom (algebraMap R₀ T)) :
-        Spec (.of T) ⟶ Spec (.of R₀)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ T)) :
+        AlgebraicGeometry.Spec (.of T) ⟶ AlgebraicGeometry.Spec (.of R₀)) := by
   set α₀T : CommRingCat.of R₀ ⟶ CommRingCat.of T :=
     CommRingCat.ofHom (algebraMap R₀ T) with hα₀T
-  set X₀ : Scheme.{u} := Spec (.of T) with hX₀
-  set S₀ : Scheme.{u} := Spec (.of R₀) with hS₀
-  set f₀' : X₀ ⟶ S₀ := Spec.map α₀T with hf₀'
+  set X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of T) with hX₀
+  set S₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of R₀) with hS₀
+  set f₀' : X₀ ⟶ S₀ := AlgebraicGeometry.Spec.map α₀T with hf₀'
   let eR : Γ(S₀, ⊤) ≃+* R₀ :=
-    (Scheme.ΓSpecIso (.of R₀)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R₀)).commRingCatIsoToRingEquiv
   let eT : Γ(X₀, ⊤) ≃+* T :=
-    (Scheme.ΓSpecIso (.of T)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of T)).commRingCatIsoToRingEquiv
   have hcomp : α₀T.hom.comp eR.toRingHom =
       eT.toRingHom.comp f₀'.appTop.hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality α₀T).symm
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality α₀T).symm
   let : Algebra Γ(S₀, ⊤) Γ(X₀, ⊤) := f₀'.appTop.hom.toAlgebra
   change Algebra.IsRelativeGlobalCompleteIntersection Γ(S₀, ⊤) Γ(X₀, ⊤)
   let : Algebra R₀ Γ(S₀, ⊤) := eR.symm.toRingHom.toAlgebra
@@ -368,11 +370,11 @@ private lemma isStandardSyntomic_specMap_algebraMap
 admits an affine finite-type model whose modeled morphism is standard syntomic. -/
 @[stacks 05FK]
 theorem exists_finiteTypeAffineModel_standardSyntomic
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
     (hf : IsStandardSyntomic f) :
     Nonempty {m : FiniteTypeAffineModel ⊤ f //
-      letI : IsAffine m.X₀ := m.source_affine
-      letI : IsAffine m.S₀ := m.base_affine
+      letI : AlgebraicGeometry.IsAffine m.X₀ := m.source_affine
+      letI : AlgebraicGeometry.IsAffine m.S₀ := m.base_affine
       IsStandardSyntomic m.f₀} := by
   classical
   let R := Γ(S, ⊤)
@@ -403,17 +405,17 @@ theorem exists_finiteTypeAffineModel_standardSyntomic
     IsScalarTower.of_algebraMap_eq (R := R₀) (S := T) (A := A) fun x =>
       (MvPolynomial.eval₂_C (algebraMap R₀ A) P.val x).symm
   have hPush : Algebra.IsPushout R₀ R T A :=
-    P.isPushout_quotient_of_map_eq f₀ hf₀ fun i => by
+    (Stacks.Algebra.Presentation.isPushout_quotient_of_map_eq P f₀ hf₀) fun i => by
       change φ (Ideal.Quotient.mk _ (MvPolynomial.X i)) = P.val i
       simp [φ, T, Ideal.Quotient.lift_mk]
-  let X₀ : Scheme.{u} := Spec (.of T)
-  let S₀ : Scheme.{u} := Spec (.of R₀)
+  let X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of T)
+  let S₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of R₀)
   let α₀T : CommRingCat.of R₀ ⟶ CommRingCat.of T :=
     CommRingCat.ofHom (algebraMap R₀ T)
-  let f₀' : X₀ ⟶ S₀ := Spec.map α₀T
+  let f₀' : X₀ ⟶ S₀ := AlgebraicGeometry.Spec.map α₀T
   let toSource : X ⟶ X₀ := X.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (algebraMap T A))
-  let toBase : S ⟶ S₀ := S.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom R₀.subtype)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T A))
+  let toBase : S ⟶ S₀ := S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom R₀.subtype)
   have hPull : IsPullback toSource f f₀' toBase := by
     have hRing : IsPushout α₀T
         (CommRingCat.ofHom R₀.subtype) (CommRingCat.ofHom (algebraMap T A)) f.appTop := by
@@ -421,12 +423,12 @@ theorem exists_finiteTypeAffineModel_standardSyntomic
         (R := R₀) (S := R) (R' := T) (S' := A)).mpr hPush.symm
       convert h using 1 <;> ext <;> rfl
     exact isPullback_isoSpec_hom_comp_spec_map f _ _ _ hRing
-  have hf₀' : LocallyOfFiniteType f₀' :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+  have hf₀' : AlgebraicGeometry.LocallyOfFiniteType f₀' :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       (RingHom.finiteType_algebraMap.mpr inferInstance)
   have hbase := locallyOfFiniteType_terminal_from_spec ((Subalgebra.fg_iff_finiteType R₀).mp hR₀)
   have hStd : IsStandardSyntomic f₀' := by
-    have : P₀.IsRelativeGlobalCompleteIntersection := hP₀
+    have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P₀) := hP₀
     have : Algebra.IsRelativeGlobalCompleteIntersection ↥R₀ T :=
       Algebra.IsRelativeGlobalCompleteIntersection.of_presentation P₀
     exact isStandardSyntomic_specMap_algebraMap (R₀ := ↥R₀) (T := T)
@@ -436,3 +438,4 @@ theorem exists_finiteTypeAffineModel_standardSyntomic
 end StandardSyntomic
 
 end AlgebraicGeometry
+end Stacks

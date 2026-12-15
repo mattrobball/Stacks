@@ -60,7 +60,7 @@ variable {C : Type (u + 1)} [Category.{u} C] (J : GrothendieckTopology C) (R : T
 /-- The bilinear components of the evaluation are the pairing. -/
 theorem tensorBilinear_moduleSheafHomEvaluation (F G : Sheaf J (ModuleCat.{u + 1} R)) (U : Cᵒᵖ)
     (α : (moduleSheafHom J R F G).obj.obj U) (x : F.obj.obj U) :
-    Sheaf.tensorBilinear (moduleSheafHomEvaluation J R F G) U α x =
+    CategoryTheory.Sheaf.tensorBilinear (moduleSheafHomEvaluation J R F G) U α x =
       moduleSheafHomPairing J R F G U α x :=
   sheafTensorBilinear_tensorDesc _ _ U α x
 
@@ -137,7 +137,7 @@ so it carries the internal hom `𝓗om(M, H)` to an internal hom from `f⁻¹M` 
 theorem isIso_etaleModuleInverseImageModuleSheafHomComparison (M M' : EtaleModules.{u, 0} Λ Y)
     [ExactPairing M M'] (H : EtaleModules.{u, 0} Λ Y) :
     IsIso (etaleModuleInverseImageModuleSheafHomComparison f M H) :=
-  isIso_of_tensorHomBijective_map (etaleModuleInverseImage.{u, 0} Λ f) M M'
+  CategoryTheory.MonoidalCategory.isIso_of_tensorHomBijective_map (etaleModuleInverseImage.{u, 0} Λ f) M M'
     (tensorHomBijective_moduleSheafHomEvaluation Y.smallEtaleTopology Λ M H)
     (tensorHomBijective_moduleSheafHomEvaluation X.smallEtaleTopology Λ _ _) _
     (etaleModuleInverseImageModuleSheafHomComparison_spec f M H)

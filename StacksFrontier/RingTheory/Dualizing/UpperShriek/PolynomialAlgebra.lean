@@ -25,9 +25,10 @@ tautological presentation of `P` (the identity of `P`, in `n` variables) is `P[n
 * [Stacks Project, Tag 0BV8](https://stacks.math.columbia.edu/tag/0BV8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -68,3 +69,4 @@ def mvPolynomialUpperShriekUnitIso :
 end Dualizing.PolynomialPresentation
 
 end
+end Stacks

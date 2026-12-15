@@ -62,7 +62,7 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-- **The comparison `H^p(X, ℱ) = H^p(X', ℱ')` of [Stacks, Tag 0897]'s proof.** Let `X` be a
 quasi-compact quasi-separated scheme, `π : X' ⟶ X` an affine morphism, `ℱ` a graded
@@ -78,7 +78,7 @@ def gradedCohomologyIsoPushforward
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
     {X' : Scheme.{u}} (π : X' ⟶ X) [_root_.AlgebraicGeometry.IsAffineHom π]
     (F' : X'.Modules) [F'.IsQuasicoherent]
-    (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ)
+    (F : SheafOfModules.GradedModule 𝓑) (p : ℕ)
     (hπ : (AlgebraicGeometry.Scheme.Modules.pushforward π).obj F' ≅ totalModule F) :
     ↥((ModuleCat.restrictScalars π.appTop.hom).obj (cohomologyOf X' p F')) ≃ₗ[Γ(X, ⊤)]
       gradedCohomologySum F p :=
@@ -94,7 +94,7 @@ def gradedCohomologyIsoPushforwardOfIsProper {A : Type u} [CommRing A]
     (f : X ⟶ Spec (.of A)) [IsProper f]
     {X' : Scheme.{u}} (π : X' ⟶ X) [_root_.AlgebraicGeometry.IsAffineHom π]
     (F' : X'.Modules) [F'.IsQuasicoherent]
-    (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ)
+    (F : SheafOfModules.GradedModule 𝓑) (p : ℕ)
     (hπ : (AlgebraicGeometry.Scheme.Modules.pushforward π).obj F' ≅ totalModule F) :
     ↥((ModuleCat.restrictScalars π.appTop.hom).obj (cohomologyOf X' p F')) ≃ₗ[Γ(X, ⊤)]
       gradedCohomologySum F p :=

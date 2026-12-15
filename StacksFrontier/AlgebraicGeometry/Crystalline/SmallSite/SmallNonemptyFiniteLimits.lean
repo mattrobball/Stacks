@@ -57,6 +57,7 @@ the limits of `CRIS(X/S)` are supplied.
 * [Stacks Project, Tag 07HQ](https://stacks.math.columbia.edu/tag/07HQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -92,7 +93,7 @@ all finite nonempty limits.  They are created by the inclusion from the finite n
 `CRIS(X/S)`, which exist by clause (1) of [Stacks, Tag 07I9]. -/
 @[stacks 07IJ "nonempty finite limits in Cris(X/S)"]
 theorem hasNonemptyFiniteLimits (S : GlobalCrystallineSituation.{u}) :
-    _root_.HasNonemptyFiniteLimits (CrystallineThickening S) := by
+    HasNonemptyFiniteLimits (CrystallineThickening S) := by
   refine ⟨fun J _ _ _ ↦ ?_⟩
   have := (hasNonemptyFiniteLimits_thickening S).out J
   infer_instance
@@ -112,3 +113,4 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

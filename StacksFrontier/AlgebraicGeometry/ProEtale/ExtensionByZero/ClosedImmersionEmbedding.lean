@@ -78,9 +78,10 @@ sets, as in the source.
 * [Stacks Project, Tag 04D6](https://stacks.math.columbia.edu/tag/04D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -116,6 +117,7 @@ theorem isIso_map_lift_mapCone {A : Type u₁} [Category.{v₁} A] {D : Type u�
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 
@@ -127,40 +129,40 @@ It is also a left adjoint, by
 `AlgebraicGeometry.ProEtale.smallProetaleRestrict_adj`; that is a different statement and gives
 colimits, not limits. -/
 theorem preservesLimits_smallProetaleRestrict {W T : B.Scheme} (j : W ⟶ T)
-    (hj : WeaklyEtale (B.inclusion.map j)) :
+    (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j)) :
     PreservesLimits (smallProetaleRestrict B j hj) :=
   (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (smallProetaleCompose B j hj)
     (Type (u + 1)) (SmallProetale.topology B W.obj W.property)
     (SmallProetale.topology B T.obj T.property)).rightAdjoint_preservesLimits
 
-variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+variable {Z X : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The base change of a closed immersion of a chosen big pro-étale site along an arbitrary
 morphism is a closed immersion: the fibre product of the big site is the fibre product of
 schemes, and closed immersions are stable under base change. -/
 theorem isClosedImmersion_inclusion_map_pullback_fst {W : B.Scheme} (a : W ⟶ X) :
-    IsClosedImmersion (B.inclusion.map (pullback.fst a i)) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (pullback.fst a i)) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     ((IsPullback.of_hasPullback a i).flip.map B.inclusion) ‹_›
 
 /-- The base change of a closed immersion of a chosen big pro-étale site along a morphism with
 affine source has affine source: it is a closed immersion, hence an affine morphism, into an
 affine scheme. -/
-theorem isAffine_pullback_obj_of_isClosedImmersion {W : B.Scheme} (a : W ⟶ X) [IsAffine W.obj] :
-    IsAffine (pullback a i).obj := by
+theorem isAffine_pullback_obj_of_isClosedImmersion {W : B.Scheme} (a : W ⟶ X) [AlgebraicGeometry.IsAffine W.obj] :
+    AlgebraicGeometry.IsAffine (pullback a i).obj := by
   have := isClosedImmersion_inclusion_map_pullback_fst B i a
-  have : IsAffine (B.inclusion.obj W) := ‹IsAffine W.obj›
-  exact isAffine_of_isAffineHom (f := B.inclusion.map (pullback.fst a i))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj W) := ‹AlgebraicGeometry.IsAffine W.obj›
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (f := B.inclusion.map (pullback.fst a i))
 
 /-- The base change of a closed immersion along a morphism with affine source is a closed
 immersion of affine objects. -/
 private theorem isClosedImmersion_and_isAffine_pullback {W : B.Scheme} (a : W ⟶ X)
-    [IsAffine W.obj] :
-    IsClosedImmersion (B.inclusion.map (pullback.fst a i)) ∧ IsAffine (pullback a i).obj :=
+    [AlgebraicGeometry.IsAffine W.obj] :
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (pullback.fst a i)) ∧ AlgebraicGeometry.IsAffine (pullback a i).obj :=
   ⟨isClosedImmersion_inclusion_map_pullback_fst B i a,
     isAffine_pullback_obj_of_isClosedImmersion B i a⟩
 
-omit [IsClosedImmersion (B.inclusion.map i)] in
+omit [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] in
 /-- **Stacks 09AA (3).** For a closed immersion `i : Z ⟶ X` of objects of a chosen big pro-étale
 site, the counit `i⁻¹ i_* ⟶ id` of the direct-image adjunction on small pro-étale sheaves of sets
 is an isomorphism.
@@ -172,10 +174,10 @@ to the affine objects of the small pro-étale site of `X`; over such an object t
 @[stacks 09AA "(3), the counit i^{-1} i_* -> id of the morphism of topoi of a closed immersion \
 of objects of a chosen big pro-etale site is an isomorphism"]
 theorem smallProetaleMorphism_counit_isIso_of_isClosedImmersion
-    [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     IsIso (smallProetaleMorphism B Z X i).adj.counit := by
   refine smallProetaleMorphism_counit_isIso_of_affineCounit B Z X i fun Y hY => ?_
-  have : IsAffine (Y.obj.left).obj := hY
+  have : AlgebraicGeometry.IsAffine (Y.obj.left).obj := hY
   obtain ⟨_, _⟩ := isClosedImmersion_and_isAffine_pullback B i Y.obj.hom
   exact smallProetaleMorphism_counit_isIso_of_isAffine B (pullback.fst Y.obj.hom i)
 
@@ -218,7 +220,7 @@ theorem smallProetaleMorphism_inverseImage_preservesLimits_of_isClosedImmersion 
     refine isIso_of_bijective_of_coversTop hU _ fun Y W q => ?_
     refine bijective_app_of_isIso_smallProetaleRestrict B Z
       ((smallProetaleBaseChange B Z X i).obj Y.val) _ ?_ q
-    have : IsAffine (Y.val.obj.left).obj := Y.property
+    have : AlgebraicGeometry.IsAffine (Y.val.obj.left).obj := Y.property
     obtain ⟨_, _⟩ := isClosedImmersion_and_isAffine_pullback B i Y.val.obj.hom
     have := preservesLimits_smallProetaleRestrict B Y.val.obj.hom Y.val.property
     have := preservesLimits_smallProetaleRestrict B
@@ -234,10 +236,11 @@ theorem smallProetaleMorphism_inverseImage_preservesLimits_of_isClosedImmersion 
         Y.val.obj.left (pullback.fst Y.val.obj.hom i)).inverseImage.IsRightAdjoint :=
       isRightAdjoint_smallProetaleMorphism_inverseImage B (pullback.fst Y.val.obj.hom i)
     have := preservesLimitsOfShape_of_natIso (J := J) (asIso m)
-    exact isIso_map_lift_mapCone _ _ hc
+    exact CategoryTheory.Limits.isIso_map_lift_mapCone _ _ hc
   exact ⟨IsLimit.ofPointIso
     (limit.isLimit (K ⋙ (smallProetaleMorphism B Z X i).inverseImage))⟩
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

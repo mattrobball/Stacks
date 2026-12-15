@@ -55,7 +55,7 @@ universe x u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Affine objects and their standard affine coverings -/
 
@@ -72,7 +72,7 @@ applied in the source's proof of [Stacks, Tag 06VM] (3). -/
 public def BigSite.standardAffineCov (B : BigSite τ S) (U : B.category) :
     Set { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ B.topology U } :=
   { E | ∃ h : IsAffine U.left.obj,
-      @IsStandardCovering τ U.left.obj h E.val.I₀ (fun i ↦ (E.val.X i).left.obj)
+      @AlgebraicGeometry.IsStandardCovering τ U.left.obj h E.val.I₀ (fun i ↦ (E.val.X i).left.obj)
         (fun i ↦ (E.val.f i).left.hom) }
 
 /-- An object carrying a standard affine covering is itself an affine object. -/

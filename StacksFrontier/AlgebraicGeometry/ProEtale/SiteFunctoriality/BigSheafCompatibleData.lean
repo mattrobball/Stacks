@@ -58,15 +58,17 @@ because the big-site sheaves of interest live in that larger universe.
 * [Stacks Project, Tag 098V](https://stacks.math.columbia.edu/tag/098V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Inverse image `f_small⁻¹` of small pro-étale sheaves along `f`, the left adjoint of the
 direct image induced by small-site base change. -/
@@ -144,7 +146,7 @@ public structure BigProetaleSheafData where
         pullback (g ≫ f)
   /-- The transition map along a weakly étale morphism is an isomorphism. -/
   isIso_pullback {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-      [WeaklyEtale (B.inclusion.map f.left)] : IsIso (pullback f)
+      [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)] : IsIso (pullback f)
 
 /-- A morphism of compatible families of small pro-étale sheaves: a morphism on each small
 site, commuting with the transition maps. -/
@@ -501,8 +503,8 @@ private theorem systemRestrictionAtIdentity_id
     (D : BigProetaleSheafData.{u, v} B S hS)
     (T : BigProetaleOver B S hS) :
     systemRestrictionAtIdentity B S hS D (𝟙 T) = 𝟙 _ := by
-  have hw : WeaklyEtale (B.inclusion.map (𝟙 T : T ⟶ T).left) := by
-    change WeaklyEtale (B.inclusion.map (𝟙 T.left))
+  have hw : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (𝟙 T : T ⟶ T).left) := by
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (𝟙 T.left))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
   have hp := D.isIso_pullback (𝟙 T)
@@ -582,7 +584,7 @@ private theorem restrictionTransitionAdjoint_naturality
   exact (φ.hom.naturality (smallProetaleBaseChangeProjection B S hS f U.unop).op).symm
 
 private noncomputable def smallProetaleInverseImageRestrictionIso {T T' : B.Scheme} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)] :
     smallProetaleInverseImage.{u, v} B f ≅
       letI := smallProetaleMap_isContinuous B f
       (smallProetaleMap B f).sheafPushforwardContinuous (Type (max (u + 1) v))
@@ -623,7 +625,7 @@ private theorem systemTransport_comp
 
 private def systemSmallRestriction (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)] :
     letI := smallProetaleMap_isContinuous B f.left
     ((smallProetaleMap B f.left).sheafPushforwardContinuous
       (Type (max (u + 1) v)) (SmallProetale.topology B T'.left.obj T'.left.property)
@@ -632,7 +634,7 @@ private def systemSmallRestriction (D : BigProetaleSheafData.{u, v} B S hS)
 
 private theorem systemSmallRestriction_isIso (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)] : IsIso (systemSmallRestriction B S hS D f) := by
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)] : IsIso (systemSmallRestriction B S hS D f) := by
   have := D.isIso_pullback f
   unfold systemSmallRestriction
   infer_instance
@@ -640,7 +642,7 @@ private theorem systemSmallRestriction_isIso (D : BigProetaleSheafData.{u, v} B 
 private theorem systemSmallRestriction_eq_adjoint
     (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)] :
     letI := smallProetaleMap_isContinuous B f.left
     systemSmallRestriction B S hS D f =
       (((smallProetaleMapPullbackAdjunction B f.left).sheafPushforwardContinuous
@@ -668,7 +670,7 @@ private theorem systemSmallRestriction_eq_adjoint
 private theorem systemSmallRestriction_app
     (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)]
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)]
     (V : SmallProetale B T'.left.obj T'.left.property) :
     (systemSmallRestriction B S hS D f).hom.app (op V) =
       systemTransport B S hS D f ((smallProetaleMap B f.left).obj V) V (𝟙 V.obj.left)
@@ -689,7 +691,7 @@ private theorem systemSmallRestriction_app
   rfl
 
 private def smallProetaleMapHom {T T' : B.Scheme} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f)]
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)]
     (U : SmallProetale B T.obj T.property) (V : SmallProetale B T'.obj T'.property)
     (k : V.obj.left ⟶ U.obj.left) (hk : k ≫ U.obj.hom = V.obj.hom ≫ f) :
     (smallProetaleMap B f).obj V ⟶ U :=
@@ -698,7 +700,7 @@ private def smallProetaleMapHom {T T' : B.Scheme} (f : T' ⟶ T)
 private theorem systemTransport_eq_restriction
     (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)]
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)]
     (U : SmallProetale B T.left.obj T.left.property)
     (V : SmallProetale B T'.left.obj T'.left.property)
     (k : V.obj.left ⟶ U.obj.left) (hk : k ≫ U.obj.hom = V.obj.hom ≫ f.left) :
@@ -728,7 +730,7 @@ private theorem systemTransport_eq_restriction
 private theorem systemTransport_isIso
     (D : BigProetaleSheafData.{u, v} B S hS)
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)]
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)]
     (U : SmallProetale B T.left.obj T.left.property)
     (V : SmallProetale B T'.left.obj T'.left.property)
     (k : V.obj.left ⟶ U.obj.left) [IsIso k]
@@ -749,8 +751,8 @@ private theorem systemTransport_id
     (T : BigProetaleOver B S hS)
     (U : SmallProetale B T.left.obj T.left.property) :
     systemTransport B S hS D (𝟙 T) U U (𝟙 U.obj.left) (by simp) = 𝟙 _ := by
-  have hw : WeaklyEtale (B.inclusion.map (𝟙 T : T ⟶ T).left) := by
-    change WeaklyEtale (B.inclusion.map (𝟙 T.left))
+  have hw : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (𝟙 T : T ⟶ T).left) := by
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (𝟙 T.left))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
   have := systemTransport_isIso B S hS D (𝟙 T) U U (𝟙 U.obj.left) (by simp)
@@ -804,7 +806,7 @@ private def systemComparisonApp (D : BigProetaleSheafData.{u, v} B S hS)
 private theorem systemComparisonApp_isIso (D : BigProetaleSheafData.{u, v} B S hS)
     (T : BigProetaleOver B S hS) (U : SmallProetale B T.left.obj T.left.property) :
     IsIso (systemComparisonApp B S hS D T U) := by
-  have hw : WeaklyEtale (B.inclusion.map (smallObjectStructure B S hS T U).left) := U.property
+  have hw : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (smallObjectStructure B S hS T U).left) := U.property
   have hi : IsIso (C := B.Scheme) (𝟙 U.obj.left) := inferInstance
   exact systemTransport_isIso B S hS D (smallObjectStructure B S hS T U) U
     (smallProetaleIdentity B U.obj.left) (𝟙 U.obj.left) _
@@ -959,7 +961,7 @@ private theorem restrictionTransition_comp
 private theorem restrictionTransition_isIso
     (F : Sheaf (BigProetaleOver.topology B S hS) (Type (max (u + 1) v)))
     {T T' : BigProetaleOver B S hS} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f.left)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f.left)] :
     IsIso (restrictionTransition B S hS F f) := by
   have := smallProetaleMap_isContinuous B f.left
   let adj := smallProetalePullbackAdjunction.{u, v} B f.left
@@ -1227,3 +1229,4 @@ public theorem characterizeSheafBigProetale :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -166,25 +166,25 @@ at `σ = 1` then makes the comparison invertible, and
 `Stacks.Algebraization.isInfinitesimalSectionsComplete_of_isIso_comparison` reads that as
 completeness of the sections. -/
 public theorem isInfinitesimalSectionsComplete_tensorPowerModules_zeroScheme_of_depthAddDim
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) (m : ℕ) :
-    Stacks.Algebraization.IsInfinitesimalSectionsComplete (zeroScheme X L s).subschemeι
-      (Scheme.Modules.tensorPowerModules L (m : ℤ)) := by
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) (m : ℕ) :
+    Stacks.Algebraization.IsInfinitesimalSectionsComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι
+      (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := Stacks.Algebraization.isCoherent_tensorPowerModules X L (m : ℤ)
-  have : (Scheme.Modules.tensorPowerModules L (m : ℤ)).IsQuasicoherent :=
+  have : (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have hd := fun x => @Stacks.Algebraization.depth_stalk_le_sheafDepthAt X _
-    (Scheme.Modules.tensorPowerModules L (m : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ))
     (Stacks.Algebraization.isFiniteLocallyFree_tensorPowerModules X L m) x
-  have hdep : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+  have hdep : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       Stacks.Algebraization.enatToEInt
           (Stacks.Algebraization.sheafDepthAt
-            (Scheme.Modules.tensorPowerModules L (m : ℤ)) x) +
+            (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)) x) +
         Stacks.Algebraization.krullDimToEInt (Stacks.Algebraization.dimClosureAt X x) >
           ((1 : ℤ) : EInt) :=
     fun x hx => one_lt_enatToEInt_add_of_le (hd x) (hdepth x hx)
   exact Stacks.Algebraization.isInfinitesimalSectionsComplete_of_isIso_comparison _ _
-    (zeroScheme X L s) (Stacks.Algebraization.zeroSchemeTowerIdeal_succ_le X L s)
+    (AlgebraicGeometry.zeroScheme X L s) (Stacks.Algebraization.zeroSchemeTowerIdeal_succ_le X L s)
     (Scheme.IdealSheafData.ker_subschemeι _).symm
     (Stacks.Algebraization.isIso_zeroSchemeComparison_of_isProper k f L hL s _ 1 hdep 0
       (by norm_num))
@@ -195,8 +195,8 @@ module is `L` itself, and every one of its powers has complete sections by
 `isInfinitesimalSectionsComplete_tensorPowerModules_zeroScheme_of_depthAddDim` above, so the
 bound `N` may be taken to be `0`. -/
 public theorem sectionsCompleteAmplePowers_zeroScheme_of_depthAddDim
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
-    SectionsCompleteAmplePowers (zeroScheme X L s).subschemeι :=
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    SectionsCompleteAmplePowers (AlgebraicGeometry.zeroScheme X L s).subschemeι :=
   ⟨L, inferInstance, (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr hL, 0,
     fun m _ =>
       isInfinitesimalSectionsComplete_tensorPowerModules_zeroScheme_of_depthAddDim
@@ -214,10 +214,10 @@ other hypotheses by `Stacks.FundamentalGroup.isNoetherian_of_isProper_of_isAmple
 theorem shows. -/
 @[sga "2 X 2.2" "Example 2.2(i)"]
 public theorem completionFullyFaithfulOnFiniteLocallyFree_zeroScheme_of_depthAddDim
-    [IsNoetherian X] (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
+    [AlgebraicGeometry.IsNoetherian X] (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
     Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X
-      (zeroScheme X L s).subschemeι.ker := by
-  have hchain := Stacks.Algebraization.sectionsComplete_chain (zeroScheme X L s).subschemeι
+      (AlgebraicGeometry.zeroScheme X L s).subschemeι.ker := by
+  have hchain := Stacks.Algebraization.sectionsComplete_chain (AlgebraicGeometry.zeroScheme X L s).subschemeι
   exact hchain.2.2.1
     (hchain.2.1 (sectionsCompleteAmplePowers_zeroScheme_of_depthAddDim k f L hL s hdepth))
 
@@ -225,7 +225,7 @@ public theorem completionFullyFaithfulOnFiniteLocallyFree_zeroScheme_of_depthAdd
 `Stacks.Ample.IsAmple` is Noetherian. -/
 private theorem isNoetherian_of_isProper_of_isAmple' (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f] (L : X.Modules)
-    [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) : IsNoetherian X :=
+    [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) : AlgebraicGeometry.IsNoetherian X :=
   isNoetherian_of_isProper_of_isAmple k f L
     ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr hL)
 
@@ -252,8 +252,8 @@ ample invertible module is fully faithful. Nothing is carried: Stacks 0EL1 is \
 isIso_zeroSchemeComparison_of_isProper, and the passage from it to full faithfulness is the \
 formalized Stacks 0EKP chain followed by Stacks 0EL8", sga "1 X 2.13" "partial"]
 public theorem fullyFaithful_finiteEtaleBaseChange_zeroScheme_of_depthAddDim
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
-    Nonempty (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).FullyFaithful := by
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).FullyFaithful := by
   have := isNoetherian_of_isProper_of_isAmple' k f L hL
   exact fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithfulOnFiniteLocallyFree _
     (completionFullyFaithfulOnFiniteLocallyFree_zeroScheme_of_depthAddDim k f L hL s hdepth)
@@ -267,9 +267,9 @@ The closure of a point outside an open `V ⊇ Y` misses `Y`, hence lies in the n
 affine is finite over `k`, hence discrete. This is the footnote of [Stacks, Tag 0ELE], proved as
 `Stacks.Algebraization.closure_singleton_eq_of_notMem_of_support_zeroScheme_subset`. -/
 public theorem hasPurity_of_notMem_opens_of_hasPurity_of_isClosed
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    {V : X.Opens} (hV : ((zeroScheme X L s).support : Set X) ⊆ (V : Set X)) {x : X}
+    {V : X.Opens} (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ (V : Set X)) {x : X}
     (hx : x ∉ (V : Set X)) :
     AlgebraicGeometry.HasPurity (X.presheaf.stalk x) :=
   hpurity x (fun hY => hx (hV hY))
@@ -283,10 +283,10 @@ point outside the neighbourhood is a closed point off `Y`, so purity holds there
 `Stacks.FundamentalGroup.hasPurity_of_notMem_opens_of_hasPurity_of_isClosed`, and
 [Stacks, Tag 0EY7] extends the cover. -/
 public theorem essSurj_finiteEtaleBaseChange_opens_of_hasPurity
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    (V : X.Opens) (hV : ((zeroScheme X L s).support : Set X) ⊆ (V : Set X)) :
-    (finiteEtaleBaseChange V.ι).EssSurj := by
+    (V : X.Opens) (hV : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ (V : Set X)) :
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).EssSurj := by
   have := isNoetherian_of_isProper_of_isAmple' k f L hL
   refine AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_hasPurity V.ι fun x hx => ?_
   rw [Scheme.Opens.opensRange_ι] at hx
@@ -300,28 +300,28 @@ include f hL in
 that cover extends to `X` by the purity step; the extension restricts to the given cover because
 restriction to `Y` factors through restriction to `V`. -/
 public theorem essSurj_finiteEtaleBaseChange_zeroScheme_of_hasPurity
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    (halgebraize : ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-      ∃ (W : Neighborhood X (zeroScheme X L s))
-        (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-        Nonempty ((finiteEtaleBaseChange
-          (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A)) :
-    (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).EssSurj := by
+    (halgebraize : ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+        (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+          (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A)) :
+    (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).EssSurj := by
   apply Functor.EssSurj.mk
   intro A
   obtain ⟨W, U, ⟨e⟩⟩ := halgebraize A
   have hess := essSurj_finiteEtaleBaseChange_opens_of_hasPurity k f L hL s hpurity
-    (Neighborhood.open X (zeroScheme X L s) W)
-    (Neighborhood.support_subset_open X (zeroScheme X L s) W)
+    (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W)
+    (Neighborhood.support_subset_open X (AlgebraicGeometry.zeroScheme X L s) W)
   obtain ⟨U', hU'⟩ := hess.mem_essImage U
   obtain ⟨e'⟩ := hU'
   refine ⟨U', ⟨?_⟩⟩
-  exact (finiteEtaleBaseChangeComp (Neighborhood.toSchemeHom X (zeroScheme X L s) W)
-      (Neighborhood.open X (zeroScheme X L s) W).ι (zeroScheme X L s).subschemeι
-      (Neighborhood.toSchemeHom_fac X (zeroScheme X L s) W).symm).app U' ≪≫
-    (finiteEtaleBaseChange
-      (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).mapIso e' ≪≫ e
+  exact (AlgebraicGeometry.finiteEtaleBaseChangeComp (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)
+      (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).ι (AlgebraicGeometry.zeroScheme X L s).subschemeι
+      (Neighborhood.toSchemeHom_fac X (AlgebraicGeometry.zeroScheme X L s) W).symm).app U' ≪≫
+    (AlgebraicGeometry.finiteEtaleBaseChange
+      (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).mapIso e' ≪≫ e
 
 include f hL in
 /-- **[Stacks, Tag 0ELE], the first conclusion, granted the essential image over a
@@ -338,20 +338,20 @@ documentation. For the same conclusion with `halgebraize` discharged from the de
 see `Stacks.FundamentalGroup.isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity_of_depth`
 below. -/
 public theorem isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       ((2 : ℕ) : WithBot ℕ∞) < Stacks.Algebraization.localDepthAddDimClosure X x)
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    (halgebraize : ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-      ∃ (W : Neighborhood X (zeroScheme X L s))
-        (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-        Nonempty ((finiteEtaleBaseChange
-          (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A)) :
-    (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).IsEquivalence := by
+    (halgebraize : ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+        (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+          (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A)) :
+    (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).IsEquivalence := by
   obtain ⟨hff⟩ := fullyFaithful_finiteEtaleBaseChange_zeroScheme_of_depthAddDim k f L hL s
     (depthAddDimGtOneOutsideSupport_of_two_lt_localDepthAddDimClosure hdepth)
-  let _ : (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).Faithful := hff.faithful
-  let _ : (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).Full := hff.full
+  let _ : (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).Faithful := hff.faithful
+  let _ : (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).Full := hff.full
   exact ⟨inferInstance, inferInstance,
     essSurj_finiteEtaleBaseChange_zeroScheme_of_hasPurity k f L hL s hpurity halgebraize⟩
 
@@ -361,24 +361,24 @@ include f hL in
 scheme is connected exactly when `X` is, by [Stacks, Tag 0BQA] part (2). `X` is quasi-compact and
 quasi-separated because it is Noetherian, and so is `Y`, which is proper over `k` as well. -/
 public theorem connectedSpace_zeroScheme_iff_of_hasPurity
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       ((2 : ℕ) : WithBot ℕ∞) < Stacks.Algebraization.localDepthAddDimClosure X x)
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    (halgebraize : ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-      ∃ (W : Neighborhood X (zeroScheme X L s))
-        (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-        Nonempty ((finiteEtaleBaseChange
-          (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A)) :
-    ConnectedSpace (zeroScheme X L s).subscheme ↔ ConnectedSpace X := by
+    (halgebraize : ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+        (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+          (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A)) :
+    ConnectedSpace (AlgebraicGeometry.zeroScheme X L s).subscheme ↔ ConnectedSpace X := by
   have := isNoetherian_of_isProper_of_isAmple' k f L hL
-  have : CompactSpace (zeroScheme X L s).subscheme :=
-    AlgebraicGeometry.compactSpace_of_universallyClosed ((zeroScheme X L s).subschemeι ≫ f)
-  have : IsLocallyNoetherian (zeroScheme X L s).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian ((zeroScheme X L s).subschemeι ≫ f)
-  have : IsNoetherian (zeroScheme X L s).subscheme := ⟨⟩
+  have : CompactSpace (AlgebraicGeometry.zeroScheme X L s).subscheme :=
+    AlgebraicGeometry.compactSpace_of_universallyClosed ((AlgebraicGeometry.zeroScheme X L s).subschemeι ≫ f)
+  have : IsLocallyNoetherian (AlgebraicGeometry.zeroScheme X L s).subscheme :=
+    LocallyOfFiniteType.isLocallyNoetherian ((AlgebraicGeometry.zeroScheme X L s).subschemeι ≫ f)
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.zeroScheme X L s).subscheme := ⟨⟩
   exact AlgebraicGeometry.connectedSpace_iff_of_finiteEtaleBaseChange
-    (zeroScheme X L s).subschemeι
+    (AlgebraicGeometry.zeroScheme X L s).subschemeι
     (isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity k f L hL s hdepth hpurity
       halgebraize)
 
@@ -390,24 +390,24 @@ and `Y = Z(s)` connected, restriction induces an isomorphism of topological grou
 canonical induced map `AlgebraicGeometry.etaleFundamentalGroupMap`. This is [Stacks, Tag 0BQA]
 part (2), the lemma the source's proof quotes for the `π₁` statement. -/
 public theorem fundamentalGroupEquiv_zeroScheme_of_hasPurity
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       ((2 : ℕ) : WithBot ℕ∞) < Stacks.Algebraization.localDepthAddDimClosure X x)
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    (halgebraize : ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-      ∃ (W : Neighborhood X (zeroScheme X L s))
-        (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-        Nonempty ((finiteEtaleBaseChange
-          (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A))
-    [ConnectedSpace (zeroScheme X L s).subscheme] [ConnectedSpace X]
-    (y : AlgebraicGeometry.GeometricPoint (zeroScheme X L s).subscheme) :
-    ∃ e : AlgebraicGeometry.EtaleFundamentalGroup (zeroScheme X L s).subscheme y ≃ₜ*
-        AlgebraicGeometry.EtaleFundamentalGroup X (y.map (zeroScheme X L s).subschemeι),
-      ∀ σ : AlgebraicGeometry.EtaleFundamentalGroup (zeroScheme X L s).subscheme y,
+    (halgebraize : ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+        (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+          (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A))
+    [ConnectedSpace (AlgebraicGeometry.zeroScheme X L s).subscheme] [ConnectedSpace X]
+    (y : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.zeroScheme X L s).subscheme) :
+    ∃ e : AlgebraicGeometry.EtaleFundamentalGroup (AlgebraicGeometry.zeroScheme X L s).subscheme y ≃ₜ*
+        AlgebraicGeometry.EtaleFundamentalGroup X (y.map (AlgebraicGeometry.zeroScheme X L s).subschemeι),
+      ∀ σ : AlgebraicGeometry.EtaleFundamentalGroup (AlgebraicGeometry.zeroScheme X L s).subscheme y,
         e σ = AlgebraicGeometry.etaleFundamentalGroupMap
-          (zeroScheme X L s).subschemeι y σ :=
+          (AlgebraicGeometry.zeroScheme X L s).subschemeι y σ :=
   ⟨_, (AlgebraicGeometry.fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange
-      (zeroScheme X L s).subschemeι
+      (AlgebraicGeometry.zeroScheme X L s).subschemeι
       (isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity k f L hL s hdepth hpurity
         halgebraize) y).property⟩
 
@@ -420,12 +420,12 @@ second half of `Stacks.FundamentalGroup.finiteEtaleColimitEquivalence_zeroScheme
 the input the source's proof of [Stacks, Tag 0ELE] takes from Tag 0ELD, and it holds at the bound
 `depth(𝒪_{X, x}) + dim({x}‾) > 2` that Tag 0ELE assumes. -/
 public theorem exists_finiteEtale_neighbourhood_zeroScheme_of_depth
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s))
-    (A : FiniteEtaleOver (zeroScheme X L s).subscheme) :
-    ∃ (W : Neighborhood X (zeroScheme X L s))
-      (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-      Nonempty ((finiteEtaleBaseChange
-        (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A) :=
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s))
+    (A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme) :
+    ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+      (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+        (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A) :=
   (finiteEtaleColimitEquivalence_zeroScheme_of_depth k f L
     ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr hL) s hdepth).2 A
 
@@ -451,10 +451,10 @@ ample invertible module is an equivalence",
   sga "1 X 2.13" "more general",
   sga "2 XII 3.5" "special case"]
 public theorem isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity_of_depth
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s))
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s))
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x)) :
-    (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).IsEquivalence :=
+    (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity k f L hL s
     (two_lt_localDepthAddDimClosure_of_depthAddDimGtTwoOutsideSupport hdepth) hpurity
     (exists_finiteEtale_neighbourhood_zeroScheme_of_depth k f L hL s hdepth)
@@ -466,10 +466,10 @@ zero scheme `Y = Z(s)` is connected exactly when `X` is. This is [Stacks, Tag 0B
 applied to the equivalence `FÉt_X ⟶ FÉt_Y`. -/
 @[stacks 0ELE "the \"or equivalently\": X is connected if and only if its zero scheme Y = Z(s) is"]
 public theorem connectedSpace_zeroScheme_iff_of_hasPurity_of_depth
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s))
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s))
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x)) :
-    ConnectedSpace (zeroScheme X L s).subscheme ↔ ConnectedSpace X :=
+    ConnectedSpace (AlgebraicGeometry.zeroScheme X L s).subscheme ↔ ConnectedSpace X :=
   connectedSpace_zeroScheme_iff_of_hasPurity k f L hL s
     (two_lt_localDepthAddDimClosure_of_depthAddDimGtTwoOutsideSupport hdepth) hpurity
     (exists_finiteEtale_neighbourhood_zeroScheme_of_depth k f L hL s hdepth)
@@ -487,16 +487,16 @@ produced is the canonical induced map `AlgebraicGeometry.etaleFundamentalGroupMa
   sga "2 X 3.10" "special case",
   sga "2 XII 4.9" "4.9 a), special case"]
 public theorem fundamentalGroupEquiv_zeroScheme_of_hasPurity_of_depth
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s))
-    (hpurity : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s))
+    (hpurity : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) → IsClosed ({x} : Set X) →
       AlgebraicGeometry.HasPurity (X.presheaf.stalk x))
-    [ConnectedSpace (zeroScheme X L s).subscheme] [ConnectedSpace X]
-    (y : AlgebraicGeometry.GeometricPoint (zeroScheme X L s).subscheme) :
-    ∃ e : AlgebraicGeometry.EtaleFundamentalGroup (zeroScheme X L s).subscheme y ≃ₜ*
-        AlgebraicGeometry.EtaleFundamentalGroup X (y.map (zeroScheme X L s).subschemeι),
-      ∀ σ : AlgebraicGeometry.EtaleFundamentalGroup (zeroScheme X L s).subscheme y,
+    [ConnectedSpace (AlgebraicGeometry.zeroScheme X L s).subscheme] [ConnectedSpace X]
+    (y : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.zeroScheme X L s).subscheme) :
+    ∃ e : AlgebraicGeometry.EtaleFundamentalGroup (AlgebraicGeometry.zeroScheme X L s).subscheme y ≃ₜ*
+        AlgebraicGeometry.EtaleFundamentalGroup X (y.map (AlgebraicGeometry.zeroScheme X L s).subschemeι),
+      ∀ σ : AlgebraicGeometry.EtaleFundamentalGroup (AlgebraicGeometry.zeroScheme X L s).subscheme y,
         e σ = AlgebraicGeometry.etaleFundamentalGroupMap
-          (zeroScheme X L s).subschemeι y σ :=
+          (AlgebraicGeometry.zeroScheme X L s).subschemeι y σ :=
   fundamentalGroupEquiv_zeroScheme_of_hasPurity k f L hL s
     (two_lt_localDepthAddDimClosure_of_depthAddDimGtTwoOutsideSupport hdepth) hpurity
     (exists_finiteEtale_neighbourhood_zeroScheme_of_depth k f L hL s hdepth) y

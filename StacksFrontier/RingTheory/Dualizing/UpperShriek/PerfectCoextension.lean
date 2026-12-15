@@ -42,7 +42,8 @@ universe. The rings share the universe required by that functor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace Dualizing
 
@@ -141,7 +142,7 @@ private lemma derivedTensorProduct_iso_derivedHomData_tensor
     (K L : DerivedCategory (ModuleCat.{u} R))
     (P Q : CochainComplex (ModuleCat.{u} R) ℤ)
     (eP : K ≅ DerivedCategory.Q.obj P) (eQ : L ≅ DerivedCategory.Q.obj Q)
-    (hQ : Q.KFlat) :
+    (hQ : (Stacks.CochainComplex.KFlat Q)) :
     Nonempty ((CochainComplex.DerivedTensor.derivedTensorProduct L).obj K ≅
       d.tensor.obj (K, L)) := by
   have eQ' : DerivedCategory.Qh.obj
@@ -165,7 +166,7 @@ coming from cochain complexes with the second one K-flat. -/
 private lemma derivedHomData_tensor_map_smul_right_Q_obj
     {R : Type u} [CommRing R] [HasDerivedCategory.{u + 1} (ModuleCat.{u} R)]
     (d : StacksDraft.DerivedHom.DerivedHomData R)
-    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hQ : Q.KFlat) (r : R) :
+    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hQ : (Stacks.CochainComplex.KFlat Q)) (r : R) :
     d.tensor.map (𝟙 (DerivedCategory.Q.obj P), r • (𝟙 (DerivedCategory.Q.obj Q))) =
       r • 𝟙 (d.tensor.obj (DerivedCategory.Q.obj P, DerivedCategory.Q.obj Q)) := by
   have h := d.tensorIso_naturality (𝟙 P) (r • (𝟙 Q)) hQ hQ
@@ -432,7 +433,7 @@ private lemma derivedCoextendScalars_bounds_and_finiteCohomology
   have : Fd.Full := inferInstance
   have : Fd.Faithful := inferInstance
   have hExtZero (i : ℤ) (hi : a + b < i) :
-      Subsingleton (DerivedCategory.Ext X K i) := by
+      Subsingleton (CategoryTheory.DerivedCategory.Ext X K i) := by
     let Y := Fd.obj (K⟦i⟧)
     have hYle : Y.IsLE (b - i) := by
       have hKi : (K⟦i⟧).IsLE (b - i) :=
@@ -478,7 +479,7 @@ private lemma derivedCoextendScalars_bounds_and_finiteCohomology
       exact Module.Finite.equiv (CategoryTheory.Iso.toLinearEquiv eH).symm
     have hKshiftPC : StacksDraft.PseudoCoherence.IsPseudoCoherent (K⟦i⟧) :=
       isPseudoCoherent_of_minus_finiteCohomology (K⟦i⟧) hminusShift hcohShift
-    have hExtFinite : Module.Finite P (DerivedCategory.Ext X K i) :=
+    have hExtFinite : Module.Finite P (CategoryTheory.DerivedCategory.Ext X K i) :=
       finite_hom_of_perfect_pseudoCoherent X (K⟦i⟧) hperfectX hKshiftPC
     let e := hComparison.linearEquiv K i
     let H := (DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj (RF.obj K)
@@ -522,3 +523,4 @@ theorem derivedCoextendScalars_finiteCohomology
 end
 
 end Dualizing
+end Stacks

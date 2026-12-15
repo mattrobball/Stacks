@@ -111,20 +111,20 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] modulesMonoidalCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **Stacks 01CE on the scheme underlying `U`**: the tensor product of two quasi-coherent modules,
 as a quasi-coherent module. -/
-abbrev quasicoherentTensorObj
+abbrev _root_.Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj
     (M N : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory :=
   ⟨((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj M.obj).obj N.obj,
-    _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_tensorSheaf_of_isQuasicoherent _ _ _
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj M.obj).obj N.obj,
+    Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_tensorSheaf_of_isQuasicoherent _ _ _
       M.property N.property⟩
 
 /-- **The module attached to a tensor product of quasi-coherent modules is the tensor product of
@@ -142,28 +142,28 @@ through `Stacks.SheafOfModules.pullbackModulesReindexIso` (the composite
 product is read as the tensor product sheaf by `AlgebraicGeometry.Space.modulesTensorObjIso`.
 Both factors are formed with `Stacks.SheafOfModules.pullbackTensorIsoTransport`, whose
 naturality is `Stacks.SheafOfModules.pullbackTensorIsoTransport_hom_naturality`. -/
-def representedQuasicoherentSchemeTensorIso
+def _root_.Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso
     (M N : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
-        (quasicoherentTensorObj B S hS U M N)).obj ≅
-      MonoidalCategoryStruct.tensorObj (C := Modules.{u, u} B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj :=
-  (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
+        (Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U M N)).obj ≅
+      MonoidalCategoryStruct.tensorObj (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj :=
+  (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
       (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
-          (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj U) U.left.property) M.obj N.obj) ≪≫
+        (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) M.obj N.obj) ≪≫
     Stacks.SheafOfModules.pullbackTensorIsoTransport _
-      (Stacks.SheafOfModules.pullbackModulesReindexIso (SmallEtale.topology B S hS (yoneda.obj U))
-        (representedSmallEtaleEquivalence B S hS U)
-        (representedSchemeCommRingStructureSheaf B S hS U)) _ _ ≪≫
-    (modulesTensorObjIso B S hS (yoneda.obj U) (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
-      ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
-      ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj).symm
+      (Stacks.SheafOfModules.pullbackModulesReindexIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+        (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)) _ _ ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS (yoneda.obj U) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj).symm
 
 end AlgebraicGeometry.Space
 

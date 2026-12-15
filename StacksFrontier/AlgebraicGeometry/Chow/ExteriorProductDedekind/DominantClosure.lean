@@ -79,7 +79,7 @@ namespace AlgebraicGeometry
 
 /-- An integral scheme over a base covered by spectra of Dedekind domains, whose generic point
 maps to a generic point of the base, is flat over the base. -/
-theorem flat_of_mem_genericPoints_of_isDedekindDomain {X S : Scheme.{u}} [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.flat_of_mem_genericPoints_of_isDedekindDomain {X S : Scheme.{u}} [IsIntegral X]
     (f : X ⟶ S)
     (hS : ∀ s : S, ∃ U : S.Opens,
       s ∈ (U : Set S) ∧ IsAffineOpen U ∧ IsDedekindDomain (S.presheaf.obj (op U)))
@@ -96,8 +96,8 @@ theorem flat_of_mem_genericPoints_of_isDedekindDomain {X S : Scheme.{u}} [IsInte
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
   have hbot : (hU.primeIdealOf ⟨f (genericPoint X), hVU hξV⟩).asIdeal = ⊥ := by
     rw [← Ideal.height_eq_zero_iff_eq_bot]
-    have h := ringKrullDim_stalk_eq_zero_of_mem_genericPoints S _ hf
-    rw [hU.ringKrullDim_stalk_eq_height _ (hVU hξV)] at h
+    have h := Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints S _ hf
+    rw [(Stacks.AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_eq_height hU _ (hVU hξV))] at h
     exact_mod_cast h
   have hinj : Function.Injective (f.appLE U V hVU).hom := by
     rw [injective_iff_map_eq_zero]
@@ -119,12 +119,12 @@ theorem flat_of_mem_genericPoints_of_isDedekindDomain {X S : Scheme.{u}} [IsInte
 
 /-- The local rings of a scheme covered by spectra of Dedekind domains have dimension at most
 one. -/
-theorem ringKrullDim_stalk_le_one_of_isDedekindDomain {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_le_one_of_isDedekindDomain {S : Scheme.{u}}
     (hS : ∀ s : S, ∃ U : S.Opens,
       s ∈ (U : Set S) ∧ IsAffineOpen U ∧ IsDedekindDomain (S.presheaf.obj (op U)))
     (s : S) : ringKrullDim (S.presheaf.stalk s) ≤ 1 := by
   obtain ⟨U, hsU, hU, hD⟩ := hS s
-  rw [hU.ringKrullDim_stalk_eq_height s hsU]
+  rw [(Stacks.AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_eq_height hU s hsU)]
   calc ((hU.primeIdealOf ⟨s, hsU⟩).asIdeal.height : WithBot ℕ∞)
       ≤ ringKrullDim Γ(S, U) :=
         Ideal.height_le_ringKrullDim_of_ne_top (hU.primeIdealOf ⟨s, hsU⟩).isPrime.ne_top
@@ -138,12 +138,12 @@ point of `S`. Then the fibre through any point of `X` has local dimension
   ega "IV 13.1.1" "special case",
   ega "IV 9.5.6" "special case",
   sga "6 X 7.4" "partial"]
-theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Scheme.{u}}
     [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [IrreducibleSpace X]
     (hS : ∀ s : S, ringKrullDim (S.presheaf.stalk s) ≤ 1)
     (hf : f (genericPoint X) ∈ genericPoints S) (x : X) :
     letI := (f.residueFieldMap (genericPoint X)).hom.toAlgebra
-    topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
+    Stacks.topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (Cardinal.toENat (Algebra.trdeg (S.residueField (f (genericPoint X)))
         (X.residueField (genericPoint X))) : WithBot ℕ∞) := by
   let := (f.residueFieldMap (genericPoint X)).hom.toAlgebra
@@ -154,7 +154,7 @@ theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Schem
         (f.residueFieldMap v).hom.toAlgebra) ≤ T₀ := by
     intro v
     let := (f.residueFieldMap v).hom.toAlgebra
-    have H := ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints f v T₀
+    have H := Stacks.AlgebraicGeometry.ringKrullDim_stalk_add_trdeg_le_of_forall_genericPoints f v T₀
       (fun η hη _ ↦ by
         have hηu : closure ({η} : Set X) = Set.univ := by
           have h : closure ({η} : Set X) ∈ irreducibleComponents X := hη
@@ -166,14 +166,14 @@ theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Schem
     by_cases hv : f v = f (genericPoint X)
     · have h0 : ringKrullDim (S.presheaf.stalk (f v)) = 0 := by
         rw [hv]
-        exact ringKrullDim_stalk_eq_zero_of_mem_genericPoints S _ hf
+        exact Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints S _ hf
       have hnn : (0 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk v) :=
         ringKrullDim_nonneg_of_nontrivial
       rw [h0, zero_add] at H
       exact_mod_cast le_trans (le_add_of_nonneg_left hnn) H
     · have hvξ : v ≠ genericPoint X := fun h ↦ hv (h ▸ rfl)
       have h1 : (1 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk v) :=
-        one_le_ringKrullDim_stalk hvξ
+        Stacks.AlgebraicGeometry.one_le_ringKrullDim_stalk hvξ
       have H' : ((1 + Cardinal.toENat (Algebra.trdeg (S.residueField (f v))
           (X.residueField v)) : ℕ∞) : WithBot ℕ∞) ≤ ((1 + T₀ : ℕ∞) : WithBot ℕ∞) := by
         push_cast
@@ -185,12 +185,12 @@ theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Schem
     intro s v hv
     subst hv
     change topologicalKrullDim (closure ({f.asFiber v} : Set (f.fiber (f v)))) ≤ _
-    rw [topologicalKrullDim_closure_singleton_eq_trdeg (S.residueField (f v)) (f.fiber (f v))
-      (f.fiberToSpecResidueField (f v)) (f.asFiber v), trdeg_residueField_asFiber f v]
+    rw [Stacks.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg (S.residueField (f v)) (f.fiber (f v))
+      (f.fiberToSpecResidueField (f v)) (f.asFiber v), Stacks.AlgebraicGeometry.trdeg_residueField_asFiber f v]
     exact_mod_cast key v
   apply le_antisymm
   · obtain ⟨Z, hZ, -, hZd⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
+      Stacks.AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
         (S.residueField (f x)) (f.fiber (f x)) (f.fiberToSpecResidueField (f x)) (f.asFiber x)
     rw [← hZd]
     have hw : closure ({hZ.1.genericPoint} : Set (f.fiber (f x))) = Z :=
@@ -202,20 +202,20 @@ theorem topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one {X S : Schem
       ((f.fiberHomeo (f x)).symm_apply_apply _).symm
     rw [← hw, hwv]
     exact hclosure _ _ hv
-  · refine le_trans ?_ (fiberDimensionAt_le_of_specializes f (genericPoint_specializes x))
-    rw [topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f (genericPoint X)]
+  · refine le_trans ?_ (Stacks.AlgebraicGeometry.fiberDimensionAt_le_of_specializes f (genericPoint_specializes x))
+    rw [Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f (genericPoint X)]
     exact le_add_of_nonneg_left ringKrullDim_nonneg_of_nontrivial
 
 /-- Let `f : X ⟶ S` be locally of finite type, with `X` irreducible, `S` locally Noetherian with
 local rings of dimension at most one, and the generic point `ξ` of `X` lying over a generic
 point of `S`. Then `f` has relative dimension `trdeg_{κ(f ξ)} κ(ξ)`: every nonempty fibre is
 equidimensional of that dimension. -/
-theorem relativeDimension_of_ringKrullDim_stalk_le_one {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_ringKrullDim_stalk_le_one {X S : Scheme.{u}}
     [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [IrreducibleSpace X]
     (hS : ∀ s : S, ringKrullDim (S.presheaf.stalk s) ≤ 1)
     (hf : f (genericPoint X) ∈ genericPoints S) :
     letI := (f.residueFieldMap (genericPoint X)).hom.toAlgebra
-    RelativeDimension f (Cardinal.toNat (Algebra.trdeg (S.residueField (f (genericPoint X)))
+    Stacks.AlgebraicGeometry.RelativeDimension f (Cardinal.toNat (Algebra.trdeg (S.residueField (f (genericPoint X)))
       (X.residueField (genericPoint X)))) := by
   let := (f.residueFieldMap (genericPoint X)).hom.toAlgebra
   let _ : Algebra.EssFiniteType (S.residueField (f (genericPoint X)))
@@ -231,16 +231,16 @@ theorem relativeDimension_of_ringKrullDim_stalk_le_one {X S : Scheme.{u}}
     congrArg (fun n : ℕ∞ ↦ (n : WithBot ℕ∞))
       (by rw [hd, ← Cardinal.toNat_toENat, ENat.natCast_toNat (Cardinal.toENat_lt_top.mpr ht).ne])
   intro s hs
-  have hlocal : ∀ w : f.fiber s, topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
+  have hlocal : ∀ w : f.fiber s, Stacks.topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
     intro w
-    rw [← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w,
-      topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one f hS hf]
+    rw [← Stacks.AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w,
+      Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_ringKrullDim_stalk_le_one f hS hf]
     exact hdcast.symm
-  refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
+  refine ⟨Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) hlocal, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc : ∀ w : f.fiber s, localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]; exact hlocal w
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc : ∀ w : f.fiber s, Stacks.TopologicalSpace.localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
+    rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]; exact hlocal w
   simp_rw [hloc]
   have : Nonempty (f.fiber s) := hs
   exact iSup_const
@@ -253,7 +253,7 @@ namespace Stacks.Chow
 
 /-- The generic point of the reduced closure of `x` maps to `x`. -/
 private theorem subschemeι_genericPoint_closure {X : Scheme.{u}} (x : X)
-    [IsIntegral (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme] :
+    [AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme] :
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subschemeι.base
       (genericPoint (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme) = x :=
@@ -267,7 +267,7 @@ theorem flat_pointClosure_of_dominatesBaseComponent (C : ChowSituation.{u})
     (hx : DominatesBaseComponent C p x) :
     Flat ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι ≫ p) := by
-  have _ : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have _ : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme := isIntegral_integralComponentAt x
   refine AlgebraicGeometry.flat_of_mem_genericPoints_of_isDedekindDomain _ hC.1 ?_
   rwa [Scheme.Hom.comp_apply, subschemeι_genericPoint_closure]
@@ -286,7 +286,7 @@ theorem pointClosure_relativeDimension_of_dominatesBaseComponent (C : ChowSituat
           (Closeds.closure ({x} : Set X))).subschemeι ≫ p)
         (d - C.dimensionFunction (p.base x)).toNat := by
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  have _ : IsIntegral I.subscheme := isIntegral_integralComponentAt x
+  have _ : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_integralComponentAt x
   have hbase : (I.subschemeι ≫ p) (genericPoint I.subscheme) = p x := by
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_closure]
   have hrel : relativeDimension C.dimensionFunction (I.subschemeι ≫ p)

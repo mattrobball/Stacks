@@ -32,17 +32,19 @@ smoothness descends to the image of the resulting open of `V'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Completions along a commutative square of presheaves compose to the same morphism, up to
 the identification of the two inverse images of the set of points. -/
@@ -70,7 +72,7 @@ theorem exists_iso_completionSheafMap_comp {X₁ X₂ X₂' X₃ : (BigFppfOver 
 /-- The affine target case `exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine`, for a set
 of points given as a zero locus through an equation. -/
 theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_of_eq {R : Type u} [CommRing R]
-    [IsNoetherianRing R] (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+    [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     [AlgebraicGeometry.LocallyOfFiniteType s] {C₀ : Type u} [CommRing C₀] [TopologicalSpace C₀]
     [IsTopologicalRing C₀] [IsLinearTopology C₀ C₀] [IsNoetherianRing C₀]
     (hC₀ : TopologicalRing.IsAdic C₀) (E : QuotientSystem B S hS C₀)
@@ -81,7 +83,7 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_of_eq {R : Type u} [C
     (v : PrimeSpectrum R)
     (hlift : LiftsAtCompletion B S hS (affineOver B S hS hR s) Z (formalSpectrum E) G v) :
     ∃ (U : BigFppfOver B S hS) (j : U ⟶ affineOver B S hS hR s),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map j) ∧
       ∃ hrep, Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ a ↦ Space.IsSmoothULift.{u + 1} B S hS a.hom)
@@ -95,7 +97,7 @@ subobject of its target followed by the open immersion of that subobject. -/
 theorem exists_isOpenImmersion_etale_surjective_comp_eq {X Y : BigFppfOver B S hS} (k : X ⟶ Y)
     [hk : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k)] :
     ∃ (U : BigFppfOver B S hS) (i : U ⟶ Y) (h : X ⟶ U),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) ∧
       AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h) ∧ h ≫ i = k := by
   let Sch := BigFppfOver.toScheme B S hS
@@ -103,14 +105,14 @@ theorem exists_isOpenImmersion_etale_surjective_comp_eq {X Y : BigFppfOver B S h
   have : AlgebraicGeometry.Etale φ := hk
   let O : Y.left.obj.Opens := ⟨Set.range φ, φ.isOpenMap.isOpen_range⟩
   let i : BigFppfOver.openSubObj B S hS Y O ⟶ Y := BigFppfOver.openSubHom B S hS Y O
-  let h₀ : Sch.obj X ⟶ O.toScheme := IsOpenImmersion.lift O.ι φ (Scheme.Opens.range_ι O).ge
-  have hh₀ : h₀ ≫ O.ι = φ := IsOpenImmersion.lift_fac _ _ _
+  let h₀ : Sch.obj X ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι φ (AlgebraicGeometry.Scheme.Opens.range_ι O).ge
+  have hh₀ : h₀ ≫ O.ι = φ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   obtain ⟨h, hh⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X := X)
       (Y := BigFppfOver.openSubObj B S hS Y O) h₀ (by
     change h₀ ≫ O.ι ≫ B.inclusion.map Y.hom = B.inclusion.map X.hom
     rw [← Category.assoc, hh₀]
     exact congrArg B.inclusion.map (Over.w k))
-  refine ⟨_, i, h, inferInstanceAs (IsOpenImmersion O.ι), ?_, ?_, ?_⟩
+  refine ⟨_, i, h, inferInstanceAs (AlgebraicGeometry.IsOpenImmersion O.ι), ?_, ?_, ?_⟩
   · rw [hh]
     exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale)
       (W' := @AlgebraicGeometry.Etale) h₀ O.ι inferInstance (by rwa [hh₀])
@@ -118,8 +120,8 @@ theorem exists_isOpenImmersion_etale_surjective_comp_eq {X Y : BigFppfOver B S h
     refine ⟨fun x => ?_⟩
     obtain ⟨y, hy⟩ := x.property
     refine ⟨y, O.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hh₀]
-    exact hy.trans (Scheme.Opens.ι_apply O x).symm
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hh₀]
+    exact hy.trans (AlgebraicGeometry.Scheme.Opens.ι_apply O x).symm
   · apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     change Sch.map h ≫ O.ι = φ
@@ -131,7 +133,7 @@ Noetherian formal algebraic space and `g : V_{/T} ⟶ W` representable by algebr
 the lifting property at a point `q ∈ T`. Then `g` restricted to the completion of some open
 neighbourhood of `q` is smooth. -/
 theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_of_isLocallyNoetherian {R : Type u}
-    [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+    [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     [AlgebraicGeometry.LocallyOfFiniteType s]
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s))))
     (hT : @IsClosed _ (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS hR s))) T)
@@ -142,7 +144,7 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_of_isLocallyNoetheria
     (hlift : LiftsAtCompletion B S hS (affineOver B S hS hR s) T W g
       (Space.pointsToScheme B S hS _ q)) :
     ∃ (U : BigFppfOver B S hS) (i : U ⟶ affineOver B S hS hR s),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
       Space.pointsToScheme B S hS _ q ∈ Set.range ((BigFppfOver.toScheme B S hS).map i) ∧
       ∃ hrep, Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ a ↦ Space.IsSmoothULift.{u + 1} B S hS a.hom)
@@ -181,7 +183,8 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_of_isLocallyNoetheria
       rw [← Category.assoc (Space.completionSheafMap B S hS (yoneda.map h) _), he]
       simp only [Category.assoc, hG'])
   refine ⟨U, i, hi, ⟨(BigFppfOver.toScheme B S hS).map h u', ?_⟩, hrep, hsm⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hhi, ← hv', ← hu']
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hhi, ← hv', ← hu']
   rfl
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

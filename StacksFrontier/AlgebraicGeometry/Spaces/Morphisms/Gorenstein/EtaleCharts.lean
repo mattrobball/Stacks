@@ -64,17 +64,19 @@ along with the fibre condition.
 * [Stacks Project, Tag 034C](https://stacks.math.columbia.edu/tag/034C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -92,9 +94,9 @@ local instance (priority := high) hasPullback_presheaf_GorensteinEtaleCharts
 `g : h_V ⟶ Y` are Gorenstein algebraic spaces. -/
 abbrev HasGorensteinFibersOnChart (f : X ⟶ Y) (V : BigFppfOver B S hS)
     (g : yoneda.obj V ⟶ Y) : Prop :=
-  ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
+  ∀ (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))),
     FiberHasEtaleLocalProperty B S hS f
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsGorenstein T)
       (chartResidueFieldPoint B S hS V g v hv)
 
 /-! ### Charts of a morphism of algebraic spaces -/
@@ -103,14 +105,14 @@ abbrev HasGorensteinFibersOnChart (f : X ⟶ Y) (V : BigFppfOver B S hS)
 the morphism of charts in a commuting square of étale charts over it. -/
 theorem isGorensteinAt_chart_iff (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b)
     (hc : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
-    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : Spec (.of p.carrier)) :
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
+    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : AlgebraicGeometry.Spec (.of p.carrier)) :
     IsGorensteinAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
       IsGorensteinAt B S hS f
         (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) := by
@@ -127,7 +129,7 @@ point of the source is Gorensteinness of the underlying morphism of schemes at t
 scheme point. -/
 theorem isGorensteinAt_yoneda_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
     (hf : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsGorensteinAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
       Scheme.Hom.IsGorensteinAt ((BigFppfOver.toScheme B S hS).map h) hf
@@ -140,11 +142,11 @@ flatness of the underlying morphism of schemes together with Gorensteinness of a
 scheme-theoretic fibres. -/
 theorem isGorenstein_yoneda_map_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
     (hf : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y)) :
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y)) :
     IsGorenstein B S hS (yoneda.map h) ↔
-      Flat ((BigFppfOver.toScheme B S hS).map h) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) ∧
         ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-          _root_.AlgebraicGeometry.IsGorenstein
+          AlgebraicGeometry.IsGorenstein
             (((BigFppfOver.toScheme B S hS).map h).fiber y) := by
   have key (x : (BigFppfOver.toScheme B S hS).obj U) :
       IsGorensteinAt B S hS (yoneda.map h)
@@ -174,29 +176,29 @@ scheme-theoretic fibres are Gorenstein exactly when the fibres of `f` over `g` a
 private theorem exists_chart_hasGorensteinFibersOnChart_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : HasLocallyNoetherianFibers B S hS f)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
-    ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V),
+    ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g) (h : U ⟶ V),
       a ≫ pullback.snd f g = yoneda.map h ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (∀ v : (BigFppfOver.toScheme B S hS).obj V,
-        IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) ∧
+        AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) ∧
       (HasGorensteinFibersOnChart B S hS f V g ↔
         ∀ v : (BigFppfOver.toScheme B S hS).obj V,
-          _root_.AlgebraicGeometry.IsGorenstein
+          AlgebraicGeometry.IsGorenstein
             (((BigFppfOver.toScheme B S hS).map h).fiber v)) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (a ≫ pullback.fst f g) ∧
       (a ≫ pullback.fst f g) ≫ f = yoneda.map h ≫ g := by
   obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
     exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
-  have key (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
+  have key (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
       (v : (BigFppfOver.toScheme B S hS).obj V)
-      (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :=
+      (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :=
     hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale P v hv
   refine ⟨U, a, h, comm, haSurjective, haEtale, fun v => ?_, ?_, ?_, ?_⟩
   · exact (key _ v (B.residueField_spec_contains V.left.property v)).mp
@@ -204,7 +206,7 @@ private theorem exists_chart_hasGorensteinFibersOnChart_iff (hX : IsAlgebraicSpa
   · exact ⟨fun hchart v => (key _ v (B.residueField_spec_contains V.left.property v)).mp
       (hchart v (B.residueField_spec_contains V.left.property v)),
       fun hscheme v hv => (key _ v hv).mpr (hscheme v)⟩
-  · exact chartSource_property B S hS (@Etale.{u}) Etale.etale_isStableUnderBaseChange.{u}
+  · exact chartSource_property B S hS (@AlgebraicGeometry.Etale.{u}) AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u}
       etale_isStableUnderComposition.{u} f V g ((isEtale_iff_presheaf_of_yoneda B S hS g).mp hg)
       U a haEtale
   · rw [Category.assoc, pullback.condition, ← Category.assoc, comm]
@@ -221,7 +223,7 @@ theorem isGorenstein_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
       IsFlat B S hS f ∧
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) g ∧
           IsEtale B S hS g ∧ HasGorensteinFibersOnChart B S hS f V g,
       IsFlat B S hS f ∧
@@ -247,9 +249,9 @@ theorem isGorenstein_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
     obtain ⟨U, a, h, comm, haSurjective, haEtale, hfib, hequiv, hpEtale, hpcomm⟩ :=
       exists_chart_hasGorensteinFibersOnChart_iff B S hS hX hY f hf V g hg
     have hgEtale := (isEtale_iff_presheaf_of_yoneda B S hS g).mp hg
-    have hpSurjective := chartSource_property B S hS (@Surjective.{u}) inferInstance
+    have hpSurjective := chartSource_property B S hS (@AlgebraicGeometry.Surjective.{u}) inferInstance
       surjective_isStableUnderComposition.{u} f V g hgSurjective U a haSurjective
-    have hflatChart : Flat ((BigFppfOver.toScheme B S hS).map h) :=
+    have hflatChart : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
       flat_chart_of_isFlat B S hS f hflat U V (a ≫ pullback.fst f g) g h hpEtale hgEtale
         hpcomm.symm
     have hgorChart : IsGorenstein B S hS (yoneda.map h) :=
@@ -268,3 +270,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,13 +56,15 @@ sense, of global sections of the underlying abelian sheaf,
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -197,10 +199,11 @@ def rightDerivedModuleGlobalSectionsPullbackIsoOfIsEquivalence
   haveI : f.toModulesHom.pullbackModules.asEquivalence.functor.Additive :=
     (pullbackAdjPushforwardModules f).left_adjoint_additive
   ModuleSheafCohomology.rightDerivedIso (moduleGlobalSectionsPullbackIsoOfIsEquivalence f) n ≪≫
-    f.toModulesHom.pullbackModules.asEquivalence.compRightDerivedIso X.moduleGlobalSections n
+    (CategoryTheory.Equivalence.compRightDerivedIso f.toModulesHom.pullbackModules.asEquivalence X.moduleGlobalSections n)
 
 end Equivalence
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

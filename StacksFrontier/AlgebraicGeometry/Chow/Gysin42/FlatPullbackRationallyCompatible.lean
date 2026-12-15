@@ -489,7 +489,7 @@ private theorem totalize_integralComponentAt_eq_zero_of_ne {C : ChowSituation.{u
     (hdim : relativeDimension C.dimensionFunction q y ≠ j + 1) :
     R.totalize (integralComponentAt y) = 0 := by
   classical
-  have hcond : ¬ (IsIntegral (integralComponentAt y).subscheme ∧
+  have hcond : ¬ (AlgebraicGeometry.IsIntegral (integralComponentAt y).subscheme ∧
       schemeDeltaDimension C ((integralComponentAt y).subschemeι ≫ q) = ((j + 1 : ℤ) : EInt)) := by
     rintro ⟨-, h2⟩
     rw [schemeDeltaDimension_integralComponentAt C q y] at h2
@@ -541,7 +541,7 @@ private theorem properPushforward_gysinComponentCycleAt_eq_firstChernComponentCy
         (gysinComponentCycleAt C q j M t (firstChernComponentClass C q j M) y) =
       firstChernComponentCycleAt C q j (gysinOutComponentCycleRule C q j M) y := by
   by_cases hdim : relativeDimension C.dimensionFunction q y = j + 1
-  · have hW : IsIntegral (integralComponentAt y).subscheme := isIntegral_integralComponentAt y
+  · have hW : AlgebraicGeometry.IsIntegral (integralComponentAt y).subscheme := isIntegral_integralComponentAt y
     have hDim : schemeDeltaDimension C ((integralComponentAt y).subschemeι ≫ q)
         = ((j + 1 : ℤ) : EInt) := schemeDeltaDimension_integralComponentAt_of_eq C q hdim
     have hincl : Scheme.IdealSheafData.inclusion hy ≫
@@ -728,7 +728,7 @@ private theorem gysinComponentDifference_eq_zero_of_not_le
         (zeroSchemePullbackHom_comp f L s C p (f ≫ p) rfl) r
         (relativeDimension_zeroSchemePullbackHom f L s r hf) k
         (gysinComponentCycleAt C p k L s (firstChernComponentClass C p k L) x)).val y' := by
-  have hWint : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hWint : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hWdim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p)
       = ((k + 1 : ℤ) : EInt) := schemeDeltaDimension_integralComponentAt_of_eq C p hx
   have hWle : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p)
@@ -979,7 +979,7 @@ private theorem gysinComponentDifference_rationallyEquivalentToZeroWithin_of_le
     rw [h]
     ring
   have hgpint : ∀ V : irreducibleComponents ((integralComponentAt x).comap f).subscheme,
-      IsIntegral (integralComponentAt
+      AlgebraicGeometry.IsIntegral (integralComponentAt
         (((integralComponentAt x).comap f).subschemeι.base V.property.1.genericPoint)).subscheme :=
     fun V ↦ isIntegral_integralComponentAt _
   have hgpsdim : ∀ V : irreducibleComponents ((integralComponentAt x).comap f).subscheme,

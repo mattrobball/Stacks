@@ -15,6 +15,7 @@ objects of the big sites of `Y` by Stacks 0DGQ.
 * `AlgebraicGeometry.BigFppfSpaceSite.locallyGood_of_kFlatModel`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -26,7 +27,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -64,11 +65,11 @@ theorem locallyGood_of_kFlatModel
       ∀ K : DerivedCategory (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O)),
-      (∀ q, ((DerivedCategory.homologyFunctor _ q).obj K).IsQuasicoherentOnSite) →
+      (∀ q, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj K))) →
       ∃ C : CochainComplex (SheafOfModules.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O)) ℤ,
-        (∀ n, (C.X n).IsQuasicoherentOnSite) ∧
+        (∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))) ∧
         (letI := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u + 1, u + 1, u + 1, u + 1,
             u + 1} (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O;
           @CochainComplex.KFlatBifunctor.KFlat
@@ -97,7 +98,7 @@ theorem locallyGood_of_kFlatModel
       Nonempty ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ Y))
     (KY : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h Y)).O)))
-    (hKY : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj KY).IsQuasicoherentOnSite) (q : ℤ) :
+    (hKY : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj KY))) (q : ℤ) :
     LocallyGood T E h Y ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
         (E.bigEtaleRingedSite (etaleSpace T E h Y))).O)) q).obj
@@ -118,3 +119,4 @@ theorem locallyGood_of_kFlatModel
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

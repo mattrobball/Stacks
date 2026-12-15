@@ -84,9 +84,10 @@ of the structure map: the maximal ideal lands in the zero ideal of the field.
 * [Stacks Project, Tag 06QV](https://stacks.math.columbia.edu/tag/06QV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -110,6 +111,7 @@ theorem RingHom.Flat.isField_of_isField {A C : Type u} [CommRing A] [CommRing C]
   rwa [IsLocalRing.isField_iff_maximalIdeal_eq.mp hC, Ideal.mem_bot] at hmem
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-level flatness criteria -/
 
@@ -119,40 +121,40 @@ flat and `g` is weakly étale, then `f` is flat.
 This is `CategoryTheory.MorphismProperty.of_postcomp` for the pair `(Flat, WeaklyEtale)`; the
 hypothesis it needs — that a weakly étale morphism has flat diagonal — is the second field of
 `AlgebraicGeometry.WeaklyEtale`. -/
-theorem flat_of_comp_of_weaklyEtale {X Y W : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W)
-    (hfg : Flat (f ≫ g)) (hg : WeaklyEtale g) : Flat f :=
+theorem flat_of_comp_of_weaklyEtale {X Y W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W)
+    (hfg : AlgebraicGeometry.Flat (f ≫ g)) (hg : AlgebraicGeometry.WeaklyEtale g) : AlgebraicGeometry.Flat f :=
   (MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     (fun _ _ _ hf ↦ hf.flat_diagonal)).of_postcomp f g hg hfg
 
 /-- A morphism of schemes is flat as soon as the local ring of its target is a field at every
 point of the image. Any module over a field is flat, so every stalk map is flat. -/
-theorem flat_of_isField_stalk {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (h : ∀ x : X, IsField (Y.presheaf.stalk (f.base x))) : Flat f :=
-  Flat.of_stalkMap f fun x ↦ RingHom.Flat.of_isField (h x) _
+theorem flat_of_isField_stalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (h : ∀ x : X, IsField (Y.presheaf.stalk (f.base x))) : AlgebraicGeometry.Flat f :=
+  AlgebraicGeometry.Flat.of_stalkMap f fun x ↦ RingHom.Flat.of_isField (h x) _
 
 /-- The local rings of the spectrum of a field are fields: the spectrum of a field is an
 integral scheme with one point, so its ring of global sections is a field, and the stalk is a
 localization of that ring at a prime, hence the ring itself. -/
-theorem isField_stalk_Spec_field (K : Type u) [Field K] (x : Spec (CommRingCat.of K)) :
-    IsField ((Spec (CommRingCat.of K)).presheaf.stalk x) := by
-  have hfield : IsField Γ(Spec (CommRingCat.of K), ⊤) :=
-    isField_of_isIntegral_of_subsingleton (Spec (CommRingCat.of K))
-  let _ : Field Γ(Spec (CommRingCat.of K), ⊤) := hfield.toField
-  let _ := (Spec (CommRingCat.of K)).presheaf.algebra_section_stalk
-    (U := (⊤ : (Spec (CommRingCat.of K)).Opens)) ⟨x, trivial⟩
-  have hloc := (isAffineOpen_top (Spec (CommRingCat.of K))).isLocalization_stalk ⟨x, trivial⟩
+theorem isField_stalk_Spec_field (K : Type u) [Field K] (x : AlgebraicGeometry.Spec (CommRingCat.of K)) :
+    IsField ((AlgebraicGeometry.Spec (CommRingCat.of K)).presheaf.stalk x) := by
+  have hfield : IsField Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) :=
+    AlgebraicGeometry.isField_of_isIntegral_of_subsingleton (AlgebraicGeometry.Spec (CommRingCat.of K))
+  let _ : Field Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) := hfield.toField
+  let _ := (AlgebraicGeometry.Spec (CommRingCat.of K)).presheaf.algebra_section_stalk
+    (U := (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of K)).Opens)) ⟨x, trivial⟩
+  have hloc := (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of K))).isLocalization_stalk ⟨x, trivial⟩
   have hbij : Function.Bijective
-      (algebraMap Γ(Spec (CommRingCat.of K), ⊤)
-        ((Spec (CommRingCat.of K)).presheaf.stalk x)) :=
+      (algebraMap Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤)
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).presheaf.stalk x)) :=
     IsField.localization_map_bijective
-      (M := Ideal.primeCompl ((isAffineOpen_top (Spec (CommRingCat.of K))).primeIdealOf
+      (M := Ideal.primeCompl ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of K))).primeIdealOf
         ⟨x, trivial⟩).asIdeal)
       (fun h ↦ h (Ideal.zero_mem _)) hfield
   exact MulEquiv.isField hfield (RingEquiv.ofBijective _ hbij).symm.toMulEquiv
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Field-valued points of a scheme in the site -/
 
@@ -162,15 +164,15 @@ spectrum of a field which is again an object of the site.
 The field is the residue field at the point, whose spectrum satisfies the site's size cutoff
 by Stacks 000R (9): the residue field is a quotient of the stalk, which is a localization of
 the sections over an affine neighbourhood. -/
-theorem exists_fieldSpec_at_point {X : Scheme.{u}} (hX : B.Contains X) (x : X) :
-    ∃ (K : Type u) (_ : Field K), ∃ _ : B.Contains (Spec (.of K)),
-      ∃ ρ : Spec (.of K) ⟶ X, ∀ y, ρ.base y = x := by
+theorem exists_fieldSpec_at_point {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : X) :
+    ∃ (K : Type u) (_ : Field K), ∃ _ : B.Contains (AlgebraicGeometry.Spec (.of K)),
+      ∃ ρ : AlgebraicGeometry.Spec (.of K) ⟶ X, ∀ y, ρ.base y = x := by
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
-  have hR : (Spec (CommRingCat.of ↥Γ(X, W))).size < B.cutoff := by
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
+  have hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of ↥Γ(X, W)))) < B.cutoff := by
     refine lt_of_le_of_lt ?_ hX
     rw [Scheme.size_Spec]
-    exact max_le X.aleph0_le_size (X.mk_sections_le_size ⟨W, hW⟩)
+    exact max_le (AlgebraicGeometry.Scheme.aleph0_le_size X) ((AlgebraicGeometry.Scheme.mk_sections_le_size X ⟨W, hW⟩))
   let _ := X.presheaf.algebra_section_stalk (U := W) ⟨x, hxW⟩
   have hloc := hW.isLocalization_stalk ⟨x, hxW⟩
   have hstalk : #↥(X.presheaf.stalk x) ≤ max ℵ₀ #↥Γ(X, W) :=
@@ -191,7 +193,7 @@ base-change stable property `P` satisfies the relatively representable property
 The site has fibre products and its functor to schemes preserves them, so the inverse image
 of `P` is again stable under base change and `CategoryTheory.MorphismProperty.relative_map`
 applies. -/
-theorem presheaf_yoneda_map_of_inverseImage {P : MorphismProperty Scheme.{u}}
+theorem presheaf_yoneda_map_of_inverseImage {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P.IsStableUnderBaseChange) {U V : BigFppfOver B S hS} (φ : U ⟶ V)
     (hφ : P ((BigFppfOver.toScheme B S hS).map φ)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map φ) := by
@@ -206,7 +208,7 @@ most one point: two field-valued representatives are two morphisms of field spec
 into it, and the amalgamation `AlgebraicGeometry.Space.exists_fieldSpec_common` provides a
 common extension inside the site. -/
 theorem subsingleton_points_yoneda_fieldSpec (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S) :
     Subsingleton (points B S hS (yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))) := by
   refine ⟨fun x y ↦ ?_⟩
   induction x using Quot.ind with | _ p => ?_
@@ -240,12 +242,12 @@ the target to be a singleton, and the point set of a field spectrum is nonempty.
 @[stacks 06QV "surjectivity"]
 theorem isSurjective_of_fieldCover
     (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (f : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Z)
     (hsurj : IsSurjective B S hS f)
-    (k' : Type u) [Field k'] (hk' : B.Contains (Spec (.of k')))
-    (b' : Spec (.of k') ⟶ S)
+    (k' : Type u) [Field k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
+    (b' : AlgebraicGeometry.Spec (.of k') ⟶ S)
     (g : yoneda.obj (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS)) ⟶ Z) :
     IsSurjective B S hS g := by
   have hsrc := subsingleton_points_yoneda_fieldSpec B S hS k hk b
@@ -267,23 +269,23 @@ a hypothesis of the chart condition itself. -/
 theorem isFlat_of_fieldCover
     (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hZ : IsAlgebraicSpace B S hS Z)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (f : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Z)
     (hsurj : IsSurjective B S hS f)
     (hflat : IsFlat B S hS f)
-    (k' : Type u) [Field k'] (hk' : B.Contains (Spec (.of k')))
-    (b' : Spec (.of k') ⟶ S)
+    (k' : Type u) [Field k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
+    (b' : AlgebraicGeometry.Spec (.of k') ⟶ S)
     (g : yoneda.obj (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS)) ⟶ Z) :
     IsFlat B S hS g := by
   intro U₀ V₀ a₀ b₀ h₀ ha₀ hb₀ hsq
   -- Base change the chart `b₀` of `Z` along the cover `f`; the result is étale over `Spec k`
   -- and flat over the chart `V₀`.
-  have hTetale : Etale ((BigFppfOver.toScheme B S hS).map (hb₀.rep.snd f)) :=
+  have hTetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hb₀.rep.snd f)) :=
     hb₀.property_snd f
-  have hπ : Flat ((BigFppfOver.toScheme B S hS).map (hb₀.rep.fst' f)) :=
+  have hπ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (hb₀.rep.fst' f)) :=
     hflat _ V₀ (yoneda.map (hb₀.rep.snd f)) b₀ (hb₀.rep.fst' f)
-      (presheaf_yoneda_map_of_inverseImage B S hS Etale.etale_isStableUnderBaseChange _ hTetale)
+      (presheaf_yoneda_map_of_inverseImage B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange _ hTetale)
       hb₀ (hb₀.rep.isPullback' f).w
   refine flat_of_isField_stalk _ fun u ↦ ?_
   -- A field-valued point of the chart `U₀` at `u`.
@@ -317,24 +319,24 @@ theorem isFlat_of_fieldCover
   have hwfst := hb₀.rep.lift'_fst (β ≫ σ ≫ h₀) (α ≫ q.value) hi
   -- The factorization is flat, because its composite to `Spec k` is and `T ⟶ Spec k` is
   -- weakly étale.
-  have hwflat : Flat ((BigFppfOver.toScheme B S hS).map
+  have hwflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       (hb₀.rep.lift' (β ≫ σ ≫ h₀) (α ≫ q.value) hi)) := by
     have h1 : Subsingleton ((BigFppfOver.toScheme B S hS).obj
         (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))) :=
-      inferInstanceAs (Subsingleton (Spec (CommRingCat.of k)))
-    have h2 : IsIntegral ((BigFppfOver.toScheme B S hS).obj
+      inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    have h2 : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj
         (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))) :=
-      inferInstanceAs (IsIntegral (Spec (CommRingCat.of k)))
+      inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (CommRingCat.of k)))
     refine flat_of_comp_of_weaklyEtale _ ((BigFppfOver.toScheme B S hS).map (hb₀.rep.snd f))
-      ?_ (etale_le_weaklyEtale _ _ _ hTetale)
+      ?_ (AlgebraicGeometry.etale_le_weaklyEtale _ _ _ hTetale)
     rw [← Functor.map_comp]
     infer_instance
-  have hmflat : Flat ((BigFppfOver.toScheme B S hS).map (β ≫ σ ≫ h₀)) := by
+  have hmflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (β ≫ σ ≫ h₀)) := by
     rw [← hwfst, Functor.map_comp]
     infer_instance
   -- Its image is the point of `V₀` under the chart, whose local ring is therefore a field.
   let pt : (BigFppfOver.toScheme B S hS).obj r.siteObject :=
-    Classical.arbitrary (Spec (CommRingCat.of r.carrier))
+    Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of r.carrier))
   have hbase : ((BigFppfOver.toScheme B S hS).map (β ≫ σ ≫ h₀)).base pt
       = ((BigFppfOver.toScheme B S hS).map h₀).base u := by
     rw [Functor.map_comp, Functor.map_comp]
@@ -343,7 +345,7 @@ theorem isFlat_of_fieldCover
     rw [hρ]
   rw [← hbase]
   exact RingHom.Flat.isField_of_isField
-    (Flat.stalkMap ((BigFppfOver.toScheme B S hS).map (β ≫ σ ≫ h₀)) pt) inferInstance
+    (AlgebraicGeometry.Flat.stalkMap ((BigFppfOver.toScheme B S hS).map (β ≫ σ ≫ h₀)) pt) inferInstance
     (isField_stalk_Spec_field r.carrier pt)
 
 end Space
@@ -351,3 +353,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

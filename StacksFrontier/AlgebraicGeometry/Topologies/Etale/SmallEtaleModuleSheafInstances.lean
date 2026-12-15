@@ -58,7 +58,8 @@ for `w = max u w'` through `UnivLE.self` and `univLE_of_max`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w r v u v' u'
 
@@ -97,6 +98,7 @@ public theorem isRightAdjoint_sheafPushforwardContinuous_moduleCat_of_essentiall
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
@@ -113,7 +115,7 @@ sections in any universe containing that of the schemes. -/
 public instance SmallEtale.hasSheafify_moduleCat_of_univLE [UnivLE.{u, w}] (S : B.Scheme) :
     HasSheafify (SmallEtale.topology B S.obj S.property) (ModuleCat.{w} Λ) :=
   have := SmallEtale.essentiallySmall_of_univLE.{w} B S
-  hasSheafify_moduleCat_of_essentiallySmall.{w} _ Λ
+  CategoryTheory.hasSheafify_moduleCat_of_essentiallySmall.{w} _ Λ
 
 /-- Presheaves of `Λ`-modules on the slice of the small étale site of `S` over an étale
 `S`-scheme `V`, with the localized topology, admit a sheafification, for module sections in any
@@ -123,7 +125,7 @@ public instance SmallEtale.hasSheafify_over_moduleCat_of_univLE [UnivLE.{u, w}] 
     HasSheafify ((SmallEtale.topology B S.obj S.property).over V) (ModuleCat.{w} Λ) :=
   have := SmallEtale.essentiallySmall_of_univLE.{w} B S
   have := Stacks.essentiallySmall_over.{w} V
-  hasSheafify_moduleCat_of_essentiallySmall.{w} _ Λ
+  CategoryTheory.hasSheafify_moduleCat_of_essentiallySmall.{w} _ Λ
 
 /-- For a morphism `f : T ⟶ S` of the big étale site, the direct image of sheaves of
 `Λ`-modules along small étale base change `S_ét → T_ét` is a right adjoint: the inverse image
@@ -135,6 +137,7 @@ public instance smallEtaleBaseChange_isRightAdjoint_sheafPushforward_moduleCat [
       (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
   have := SmallEtale.essentiallySmall_of_univLE.{w} B S
   have := SmallEtale.essentiallySmall_of_univLE.{w} B T
-  isRightAdjoint_sheafPushforwardContinuous_moduleCat_of_essentiallySmall.{w} _ _ _ Λ
+  CategoryTheory.isRightAdjoint_sheafPushforwardContinuous_moduleCat_of_essentiallySmall.{w} _ _ _ Λ
 
 end AlgebraicGeometry
+end Stacks

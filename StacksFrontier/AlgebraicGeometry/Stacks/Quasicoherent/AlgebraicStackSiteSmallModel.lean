@@ -38,17 +38,19 @@ by `Stacks.SheafOfModules.SmallModelSite.ringedSite`, and records that the trans
 * [Stacks Project, Tag 07B8](https://stacks.math.columbia.edu/tag/07B8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The topology induced along an equivalence is monotone in the topology it is induced from.**
 Along an equivalence, membership in the induced topology is membership of the pushed forward
@@ -63,10 +65,11 @@ theorem inducedTopology_mono_of_isEquivalence {C D : Type*} [Category C] [Catego
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.SmallModelSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The small model of the fppf site of an algebraic stack**: a ringed site whose objects,
@@ -86,7 +89,7 @@ abbrev etaleSmallModelTopology : GrothendieckTopology (fppfSmallModel B S hS �
 /-- The étale topology of the small model is coarser than its fppf topology. -/
 theorem etaleSmallModelTopology_le :
     etaleSmallModelTopology B S hS 𝒳 ≤ (fppfSmallModel B S hS 𝒳).J :=
-  Functor.inducedTopology_mono_of_isEquivalence _ (etaleTopologyLeFppf B S hS 𝒳)
+  CategoryTheory.Functor.inducedTopology_mono_of_isEquivalence _ (etaleTopologyLeFppf B S hS 𝒳)
 
 /-- The modules of the fppf site of the small model. -/
 abbrev fppfSmallModelModules :=
@@ -94,8 +97,8 @@ abbrev fppfSmallModelModules :=
 
 /-- The modules of the étale site of the small model. -/
 abbrev etaleSmallModelModules :=
-  SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O).ofLE
-    (etaleSmallModelTopology_le B S hS 𝒳))
+  SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O))
+    (etaleSmallModelTopology_le B S hS 𝒳)))
 
 /-- **`Mod(𝒪_𝒳)` is the module category of the fppf site of the small model.** -/
 def fppfModulesSmallModelEquivalence :
@@ -133,8 +136,8 @@ def etaleModulesSmallModelEquivalence :
   Stacks.SheafOfModules.reindexEquivalence
     (J' := topology.{u} (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale))
     (equivalence.{u} (C := 𝒳.val.val.obj))
-    ((FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).ofLE
-      (etaleTopologyLeFppf B S hS 𝒳))
+    ((CategoryTheory.Sheaf.ofLE (F := (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf))
+      (etaleTopologyLeFppf B S hS 𝒳)))
 
 /-- The inverse of `fppfModulesSmallModelEquivalence` is additive. -/
 theorem additive_fppfModulesSmallModelEquivalence_2 :
@@ -190,8 +193,8 @@ def smallModelPushforwardSquareObjIso (M : fppfModules B S hS 𝒳) :
           (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O)).obj
           ((fppfModulesSmallModelEquivalence B S hS 𝒳).functor.obj M) :=
   (SheafOfModules.fullyFaithfulForget
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O).ofLE
-      (etaleSmallModelTopology_le B S hS 𝒳))).preimageIso
+    ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O))
+      (etaleSmallModelTopology_le B S hS 𝒳)))).preimageIso
     (smallModelPushforwardSquareValIso B S hS 𝒳 M)
 
 /-- The isomorphisms `smallModelPushforwardSquareObjIso` are natural in the module. -/
@@ -270,3 +273,4 @@ def smallModelPullbackSquareIso :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -57,14 +57,14 @@ theorem plusQCohDerived_biprod (S : Scheme.{u}) (N N' : DStd S) (hN : plusQCohDe
 
 variable {U S : Scheme.{u}} {g : U ⟶ S} {G : CochainComplex (TModules U.toRingedSpace) ℤ}
   {E : DStd U} {L : DStd S} (hG : IsBoundedFlatOver g.toLRSHom.toShHom G)
-  (θ : ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L E
+  (θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L E
     (plusQCohDerived S))
 
 /-- **`Ext^i_{𝒪_S}(L, ℱ) ≃+ Ext^i_{𝒪_U}(E, 𝒢 ⊗ g^*ℱ)`** for quasi-coherent `ℱ`, from a natural
 identification on `D^+_{QCoh}(𝒪_S)`. -/
 def extIsoOfIdentification (i : ℤ) (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace))
     (hF : F.IsQuasicoherent) : baseExtGroup L F i ≃+ relativeExtGroup g G E F i :=
-  (@ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
+  (@CategoryTheory.ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
     (pullbackTensorDerivedFunctor_commShift hG) _ _ _ θ (plusQCohDerived_shift S) _
     (plusQCohDerived_single S F hF) i).trans
     (relativeExtTargetShiftIso hG F i)
@@ -75,7 +75,7 @@ theorem extIsoOfIdentification_naturality (i : ℤ)
     (hF' : F'.IsQuasicoherent) (v : F ⟶ F') (z : baseExtGroup L F i) :
     extIsoOfIdentification hG θ i F' hF' (baseExtMap L i v z) =
       relativeExtMap g G E i v (extIsoOfIdentification hG θ i F hF z) := by
-  have h1 := @ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
+  have h1 := @CategoryTheory.ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
     (pullbackTensorDerivedFunctor_commShift hG) _ _ _ θ (plusQCohDerived_shift S) _ _
     (plusQCohDerived_single S F hF) (plusQCohDerived_single S F' hF')
     ((DerivedCategory.singleFunctor _ 0).map v) i z
@@ -96,17 +96,17 @@ identification `θ : Hom(a₁, N) ≃+ Hom(a₂, F N)` on a shift-stable class, 
 reading it in `Z₁` is reading the transport of `x` in `Z₃` and composing with `δ'`. -/
 theorem transport_comp_conj {C : Type*} {D : Type*} [Category C] [Category D] [HasShift C ℤ]
     [HasShift D ℤ] [Preadditive C] [Preadditive D] {F : C ⥤ D} [hF : F.CommShift ℤ] {a₁ : C}
-    {a₂ : D} {P : ObjectProperty C} (θ : ShiftedHom.NaturalHomIdentification (𝟭 C) F a₁ a₂ P)
+    {a₂ : D} {P : ObjectProperty C} (θ : CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 C) F a₁ a₂ P)
     (hP : ∀ (N : C) (n : ℤ), P N → P (N⟦n⟧)) {N₃ N₁ : C} (h₃ : P N₃) (h₁ : P N₁)
     (δ : ShiftedHom N₃ N₁ (1 : ℤ)) {Z₃ Z₁ : D} (δ' : ShiftedHom Z₃ Z₁ (1 : ℤ))
     (e₃ : F.obj N₃ ≅ Z₃) (e₁ : F.obj N₁ ≅ Z₁) (hδ : δ.map F ≫ e₁.hom⟦(1 : ℤ)⟧' = e₃.hom ≫ δ')
     (n m : ℤ) (h : 1 + n = m) (x : ShiftedHom a₁ N₃ n) :
-    ShiftedHom.transport θ hP N₁ h₁ m (x.comp δ h) ≫ e₁.hom⟦m⟧' =
-      ShiftedHom.comp (ShiftedHom.transport θ hP N₃ h₃ n x ≫ e₃.hom⟦n⟧') δ' h := by
-  have h1 := ShiftedHom.transport_comp_map θ hP h₃ h₁ δ n m h x
+    CategoryTheory.ShiftedHom.transport θ hP N₁ h₁ m (x.comp δ h) ≫ e₁.hom⟦m⟧' =
+      ShiftedHom.comp (CategoryTheory.ShiftedHom.transport θ hP N₃ h₃ n x ≫ e₃.hom⟦n⟧') δ' h := by
+  have h1 := CategoryTheory.ShiftedHom.transport_comp_map θ hP h₃ h₁ δ n m h x
   rw [ShiftedHom.id_map] at h1
   rw [h1]
-  exact ShiftedHom.comp_conj' _ _ δ' e₃ e₁ (ShiftedHom.conj_iso_symm _ _ _ _ hδ) h
+  exact CategoryTheory.ShiftedHom.comp_conj' _ _ δ' e₃ e₁ (CategoryTheory.ShiftedHom.conj_iso_symm _ _ _ _ hδ) h
 
 /-- **The isomorphisms are compatible with the boundary maps** of a short exact sequence
 `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0` of quasi-coherent `𝒪_S`-modules. -/
@@ -132,9 +132,9 @@ carries the induced `Ext`-isomorphisms of `L'` to those of `L`. -/
 theorem extIsoOfIdentification_comp_of_iso {U S : Scheme.{u}} {g : U ⟶ S}
     {G : CochainComplex (TModules U.toRingedSpace) ℤ} {E : DStd U} {L L' : DStd S}
     (hG : IsBoundedFlatOver g.toLRSHom.toShHom G)
-    (θ : ShiftedHom.NaturalHomEquiv (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L E
+    (θ : CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L E
       (plusQCohDerived S))
-    (θ' : ShiftedHom.NaturalHomEquiv (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L' E
+    (θ' : CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S)) (pullbackTensorDerivedFunctor hG) L' E
       (plusQCohDerived S))
     (φ : L' ≅ L) (hφ : ∀ N (hN : plusQCohDerived S N) (x : L ⟶ N),
       θ'.equiv N hN (φ.hom ≫ x) = θ.equiv N hN x)

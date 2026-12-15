@@ -48,6 +48,7 @@ Noetherian rings, which is adopted directly rather than specialized to this situ
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
@@ -167,3 +168,4 @@ theorem flat_of_isNoetherianRing
     (LinearMap.exact_map_mkQ_range S.u) (Submodule.mkQ_surjective _)
 
 end AlgebraicGeometry
+end Stacks

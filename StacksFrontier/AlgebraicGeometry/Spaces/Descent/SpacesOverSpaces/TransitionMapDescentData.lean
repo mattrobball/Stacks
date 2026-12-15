@@ -29,15 +29,17 @@ two laws follow from the uniqueness of morphisms out of the target of a contract
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type v} {U : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (f : ∀ i, U i ⟶ T) {Y : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : ∀ i, Y i ⟶ U i)
   (Ψ : ∀ i j, pullback (g i ≫ f i) (f j) ⟶ Y j)
@@ -98,7 +100,7 @@ def transitionTransport
       transitionMove f g Ψ (transitionMove f g Ψ a b hab) c
           (by rw [transitionMove_comp_assoc hΨ, ← hab, hac]) =
         transitionMove f g Ψ a c hac) :
-    FamilyTransport (fun i => (Over.map (f i)).obj (Over.mk (g i))) (fun i => Over.mk (f i))
+    CategoryTheory.FamilyTransport (fun i => (Over.map (f i)).obj (Over.mk (g i))) (fun i => Over.mk (f i))
       (fun i => structureMap (f i) (Over.mk (g i))) where
   move {i j Z} v y := Over.homMk (transitionMove f g Ψ v.left y.left (by
       have hv := Over.w v
@@ -137,3 +139,4 @@ def transitionDescentData (hT : IsAlgebraicSpace B S hS T) (hU : ∀ i, IsAlgebr
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

@@ -58,7 +58,7 @@ attribute [local instance] AlgebraicGeometry.preservesFilteredColimitsOfSize_for
 variable {X U : Scheme.{u}} (g : X ⟶ U) (q : ℕ) (N : ℕ) [NeZero N]
   (s : ToType ((((smallEtalePushforwardAb g).rightDerived q).obj
     ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
-      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((opensToEtale U).obj ⊤))))
+      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))))
   (Φ : Point.{u} U.smallEtaleTopology) {V : U.Etale} (v : Φ.fiber.obj V) {K : Type u} [Field K]
   (κ : K →+* Γ(V.left, ⊤)) {ζ : K} (hζ : IsPrimitiveRoot ζ N)
 
@@ -67,7 +67,7 @@ abbrev classMap (G : Sheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N))) :
     smallEtaleModuleSheafForgetAb (ZMod N) (twistNegOneModule.{u, 0} U N G) ⟶
       ((smallEtalePushforwardAb g).rightDerived q).obj
         ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N) G)) :=
-  higherDirectImageClassMap g q (isTerminal_opensToEtale_top U) s
+  higherDirectImageClassMap g q (AlgebraicGeometry.isTerminal_opensToEtale_top U) s
 
 /-- The primitive root `ζ` as a section of `μ_N` over `V`. -/
 abbrev rootSectionOver : ToType ((rootsOfUnityModule.{u, 0} U N).obj.obj (op V)) :=
@@ -83,7 +83,7 @@ theorem classMap_hom_app_apply {W : U.Etale}
       higherDirectImageInverseImageSectionMap g q W (moduleSheafHomForgetSliceHom W α)
         ((((smallEtalePushforwardAb g).rightDerived q).obj ((smallEtalePullbackAb g).obj
           (smallEtaleModuleSheafForgetAb (ZMod N) (rootsOfUnityModule.{u, 0} U N)))).obj.map
-            ((isTerminal_opensToEtale_top U).from W).op s) := rfl
+            ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from W).op s) := rfl
 
 /-- **Evaluation at `ζ`** of a section of `𝓗om(μ_N, G)` over a refinement `W` of `V`. -/
 def rootEvalHom {W : U.Etale} (a : W ⟶ V) :
@@ -310,7 +310,7 @@ theorem classMapLocalHom_map {W : U.Etale} (a : W ⟶ V)
         (classMapLocalHom g q N s κ hζ G a z) := by
   rw [classMapLocalHom_apply, classMapLocalHom_apply, rootEvalEquiv_symm_twistNegOneModuleMap]
   exact ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg (fun φ => φ.hom)
-    (moduleSheafHomMap_comp_higherDirectImageClassMap g q (isTerminal_opensToEtale_top U) s t))
+    (moduleSheafHomMap_comp_higherDirectImageClassMap g q (AlgebraicGeometry.isTerminal_opensToEtale_top U) s t))
       (op W)) ((rootEvalEquiv N κ hζ G a).symm z)
 
 /-- **`classMapGermMap` is natural in the coefficients.** -/

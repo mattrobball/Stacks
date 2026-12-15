@@ -22,15 +22,17 @@ morphism `H ⟶ G` over `Y` extends uniquely to a morphism `F ⟶ G` over `Y`.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -55,7 +57,7 @@ theorem exists_isIso_comp_preimage_ι {X Y : AlgebraicSpaces B S hS} (f : X ⟶ 
   have hiso : IsPullback (inv (Subfunctor.toRange f.hom)) (Subfunctor.range f.hom).ι f.hom
       (𝟙 Y.obj) :=
     IsPullback.of_horiz_isIso ⟨by rwa [Category.comp_id]⟩
-  have hpaste := (Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
+  have hpaste := (CategoryTheory.Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
   rw [Category.comp_id] at hpaste
   exact ⟨(hpb.isoIsPullback _ _ hpaste.flip).hom, inferInstance,
     IsPullback.isoIsPullback_hom_fst _ _ hpb hpaste.flip⟩
@@ -79,16 +81,16 @@ theorem existsUnique_hom_presheaf_of_isThickening
       ((Subfunctor.range f.hom).preimage v) :=
     isThickening_preimage B S hS (Subfunctor.range f.hom)
       (ObjectProperty.homMk v : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ Y) hT
-  have hP : IsAlgebraicSpace B S hS (pullback v w) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback v w) :=
     isAlgebraicSpace_pullback B S hS v w hF hG Y.property
   have hPpb : IsPullback (pullback.fst v w) (pullback.snd v w) v w :=
     IsPullback.of_hasPullback v w
   have hp₁E : IsEtale B S hS (pullback.fst v w) := by
     have hsq : IsPullback
         (ObjectProperty.homMk (pullback.snd v w) :
-          (⟨pullback v w, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
+          (⟨Limits.pullback v w, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
         (ObjectProperty.homMk (pullback.fst v w) :
-          (⟨pullback v w, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨F, hF⟩)
+          (⟨Limits.pullback v w, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨F, hF⟩)
         (ObjectProperty.homMk w : (⟨G, hG⟩ : AlgebraicSpaces B S hS) ⟶ Y)
         (ObjectProperty.homMk v : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ Y) :=
       IsPullback.of_map_of_faithful (ObjectProperty.ι _) hPpb.flip
@@ -134,3 +136,4 @@ theorem hom_ext_presheaf_of_isThickening_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

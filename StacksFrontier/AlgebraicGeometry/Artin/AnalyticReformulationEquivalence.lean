@@ -73,17 +73,19 @@ restriction conditions.
 * [Stacks Project, Tag 0GID](https://stacks.math.columbia.edu/tag/0GID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {An : Type v}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {An : Type v}
   [Category.{w} An]
 
 /-- Pullbacks of fppf sheaves, created by the forgetful functor to presheaves. -/
@@ -173,7 +175,7 @@ AlgebraicGeometry.Artin.ContractionSituation.isIso_rigFunctor_map_g_and_range_po
 together these cover the whole remark"]
 theorem analyticSquareCommutes_iff_nonempty_compatibilityWitness
     {d : Analytification B S hS An} (hd : d.FaithfulnessHypotheses) {V : BigFppfOver B S hS}
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (u : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor ⟶ c.U'.toFunctor)
     (xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
@@ -213,7 +215,7 @@ theorem analyticSquareCommutes_iff_nonempty_compatibilityWitness
         Space.completionSheafInclusion B S hS V₃ Z₃ ≫ Space.sheafifiedULiftMap B S hS p := by
       rw [hpZ]
       exact Space.completionSheafRestrict_comp_inclusion B S hS p Z₃ Z _
-    let eL : Space.completionSheaf B S hS V₃ Z₃ ≅ pullback c.g xhat := (Over.forget _).mapIso e
+    let eL : Space.completionSheaf B S hS V₃ Z₃ ≅ Limits.pullback c.g xhat := (Over.forget _).mapIso e
     have hcompl_p : eL.hom ≫ pullback.snd c.g xhat =
         Space.completionSheafRestrict B S hS p Z₃ Z (fun _ hz => hz) :=
       (Over.w e.hom).trans (Space.completionSheafRestrict_self B S hS p Z _).symm
@@ -346,3 +348,4 @@ end ContractionSituation
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

@@ -37,14 +37,15 @@ one in `X`. This is the hypothesis of
 
 @[expose] public section
 
-open CategoryTheory Order
+namespace Stacks
+open _root_.CategoryTheory _root_.Order
 
 universe u
 
 /-- A prime of a Dedekind domain other than the zero ideal has height one: it is not a minimal
 prime, and the Krull dimension of a Dedekind domain is at most one. -/
 theorem Ideal.height_eq_one_of_isDedekindDomain {A : Type u} [CommRing A] [IsDedekindDomain A]
-    {p : Ideal A} [p.IsPrime] (hp : p ≠ ⊥) : p.height = 1 := by
+    {p : _root_.Ideal A} [p.IsPrime] (hp : p ≠ ⊥) : p.height = 1 := by
   have hle : (p.height : WithBot ℕ∞) ≤ (1 : ℕ) :=
     (ringKrullDim_le_iff_height_le (R := A) (1 : ℕ)).mp
       (Ring.krullDimLE_iff.mp inferInstance) ‹p.IsPrime›
@@ -52,10 +53,11 @@ theorem Ideal.height_eq_one_of_isDedekindDomain {A : Type u} [CommRing A] [IsDed
   exact le_antisymm (by exact_mod_cast hle) (Order.one_le_iff_ne_zero.mpr hne)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of a scheme-theoretic fibre which is a generic point of an irreducible component of
 that fibre is the canonical point of the fibre through its image in the ambient scheme. -/
-private lemma asFiber_mem_genericPoints {X S : Scheme.{u}} (f : X ⟶ S) {s : S} {y : f.fiber s}
+private lemma asFiber_mem_genericPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S} {y : f.fiber s}
     (hy : y ∈ genericPoints ↥(f.fiber s)) {x : X} (hxy : f.fiberι s y = x)
     (hb : f.base x = s) : f.asFiber x ∈ genericPoints ↥(f.fiber (f.base x)) := by
   subst hb
@@ -66,20 +68,20 @@ private lemma asFiber_mem_genericPoints {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
 /-- **The coheight of a generic point of a fibre of a flat morphism.** If `f : X ⟶ S` is flat
 between locally Noetherian schemes and `x` is a generic point of an irreducible component of the
 fibre of `f` through `x`, then `x` and `f x` have the same coheight. -/
-theorem coheight_eq_coheight_base_of_asFiber_mem_genericPoints {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [IsLocallyNoetherian X] [IsLocallyNoetherian S] {x : X}
+theorem coheight_eq_coheight_base_of_asFiber_mem_genericPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S] {x : X}
     (hx : f.asFiber x ∈ genericPoints ↥(f.fiber (f.base x))) :
     coheight x = coheight (f.base x) := by
   have hzero : ringKrullDim ((f.fiber (f.base x)).presheaf.stalk (f.asFiber x)) = 0 :=
     Stacks.Chow.ringKrullDim_stalk_eq_zero_of_mem_genericPoints ⟨f.asFiber x, hx⟩
   have key := ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat f x
-  rw [hzero, add_zero, ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight] at key
+  rw [hzero, add_zero, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at key
   exact_mod_cast key
 
 /-- **The coheight of a generic point of a fibre of a flat morphism**, phrased for a point of the
 scheme-theoretic fibre over a given base point. -/
-theorem coheight_fiberι_eq_coheight_of_mem_genericPoints {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S] {s : S} {y : f.fiber s}
+theorem coheight_fiberι_eq_coheight_of_mem_genericPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S] {s : S} {y : f.fiber s}
     (hy : y ∈ genericPoints ↥(f.fiber s)) : coheight (f.fiberι s y) = coheight s := by
   have hb : f.base (f.fiberι s y) = s := by
     have hmem : f.fiberι s y ∈ f.base ⁻¹' {s} := f.range_fiberι s ▸ Set.mem_range_self y
@@ -91,15 +93,16 @@ theorem coheight_fiberι_eq_coheight_of_mem_genericPoints {X S : Scheme.{u}} (f 
 has coheight one.** The base point is required to be other than the generic point of `Spec A`,
 which for a Dedekind domain is the same as requiring it to be a closed point. -/
 theorem coheight_fiberι_eq_one_of_isDedekindDomain {A : Type u} [CommRing A] [IsDedekindDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f]
-    {s : Spec (.of A)} (hs : s.asIdeal ≠ ⊥) {y : f.fiber s}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    {s : AlgebraicGeometry.Spec (.of A)} (hs : s.asIdeal ≠ ⊥) {y : f.fiber s}
     (hy : y ∈ genericPoints ↥(f.fiber s)) : coheight (f.fiberι s y) = 1 := by
   have : IsNoetherianRing (CommRingCat.of A) := inferInstanceAs (IsNoetherianRing A)
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsDedekindDomain ↥(CommRingCat.of A) := inferInstanceAs (IsDedekindDomain A)
   have : s.asIdeal.IsPrime := s.isPrime
   rw [coheight_fiberι_eq_coheight_of_mem_genericPoints f hy,
-    ← idealHeight_eq_coheight (.of A) s]
+    ← AlgebraicGeometry.idealHeight_eq_coheight (.of A) s]
   exact Ideal.height_eq_one_of_isDedekindDomain hs
 
 end AlgebraicGeometry
+end Stacks

@@ -70,10 +70,10 @@ application has to be checked at a transparency that unfolds them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
-open CochainComplex.ExtendScalars
+open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.ExtendScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -129,14 +129,14 @@ public theorem exists_eq_comparison_app_comp_Q_map
     isIso_comparison_app_of_kFlat.{uR, uA, uM} f F comparison K hK
   obtain ⟨m, hm⟩ := StacksDraft.DerivedHom.Construction.Q_map_surjective_of_isKInjective
     (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj K) Y (inv (comparison.app K) ≫ u)
+      (ComplexShape.up ℤ)).obj K) Y (CategoryTheory.inv (comparison.app K) ≫ u)
   exact ⟨m, by rw [hm, IsIso.hom_inv_id_assoc]⟩
 
 end Stacks.DerivedHom.BaseChange
 
 namespace Dualizing
 
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
   (F : DerivedCategory (ModuleCat.{max uR uA uM} R) ⥤
@@ -155,7 +155,7 @@ chain map `w` existentially quantified: for every pair of K-flat complexes and e
 K-injective resolutions `J` and `I`, there is a chain map from the scalar lift of `K` to the
 restriction of `Hom_{A'}(A' ⊗ L', J)` whose localization, after the scalar-lift presentation of
 `K`, is the [stacks 068I] prefix. -/
-theorem exists_prefix_chain_map
+theorem _root_.Stacks.Dualizing.exists_prefix_chain_map
     (D : TotalDerivedExtensionScalars.{uR, max uR uA uM, uA, max uR uA uM + 1,
       max uR uA uM + 1} f)
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
@@ -181,10 +181,10 @@ theorem exists_prefix_chain_map
       max uR uA uM} A
     let U := (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory
     let V := (ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategory
-    let T := CochainComplex.DerivedTensor.canonicalDerivedTensorChangeOfRings f'
+    let T := canonicalDerivedTensorChangeOfRings f'
       (HomologicalComplex.zero : CochainComplex (ModuleCat.{max uR uA uM}
         (ULift.{max uR uA uM} A)) ℤ)
-    let adj' := @CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction
+    let adj' := @derivedExtensionScalarsAdjunction
       _ _ _ _ f' _ _ T.B T.alphaB T.isLeftDerivedB
     let δ : S.inverse ⋙ U ≅ V ⋙ E.inverse :=
       _root_.Stacks.DerivedHom.BaseChange.scalarRestrictionIso.{uR, uA, uM} f
@@ -209,7 +209,7 @@ theorem exists_prefix_chain_map
     ∀ (J : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} A)) ℤ)
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
-      (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
+      (q : (Stacks.CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
         f').obj J ⟶ I) [QuasiIso q]
       (n : X₃ ⟶ J) [QuasiIso n],
     letI : IsIso (T.alphaB.app K₀) :=
@@ -222,14 +222,14 @@ theorem exists_prefix_chain_map
     ∃ (w : ((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K ⟶
-        (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj
-          (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-            ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+        (Stacks.CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj
+          (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+            ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
               max uR uA uM} f').obj K₀) J)),
       E.functor.map (adj.unit.app (DerivedCategory.Q.obj K) ≫
                 U.map ((dA.homEquiv (F.obj (DerivedCategory.Q.obj K))
                     (F.obj (DerivedCategory.Q.obj L)) M).symm
-                  (tensorBaseChangeMor.{uR, uA, uM} f F comparison D
+                  (Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D
                     (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)))) ≫
               (E.functor.map (δ.hom.app (HA.obj
                       (Opposite.op (S.functor.obj (F.obj (DerivedCategory.Q.obj L))),
@@ -242,13 +242,13 @@ theorem exists_prefix_chain_map
                   (_root_.Stacks.DerivedHom.BaseChange.homRestrictTarget f' T.B).map
                       (CategoryTheory.Prod.mkHom eX.inv.op eY.hom) ≫
                     V.map (_root_.Stacks.DerivedHom.BaseChange.homModelIso
-                        ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+                        ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                           max uR uA uM} f').obj K₀) J (asIso (T.alphaB.app K₀))
                         (Iso.refl (DerivedCategory.Q.obj J))).hom ≫
                       ((ModuleCat.restrictScalars.{max uR uA uM}
                             f').mapDerivedCategoryFactors.app
-                        (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-                          ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+                        (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+                          ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                             max uR uA uM} f').obj K₀) J)).hom =
           (_root_.Stacks.DerivedHom.BaseChange.scalarLiftQObjIso.{uR, max uR uA uM} R K).hom ≫
             DerivedCategory.Q.map w
@@ -259,52 +259,52 @@ theorem exists_prefix_chain_map
     _root_.Stacks.DerivedHom.BaseChange.isIso_extendScalarsCounit_app_of_kFlat f'
       T.B T.alphaB K₀ hL'
   have hK' := (isKFlat_iff_kFlat.{uR, max uR uA uM} K).mp hK
-  have hZ : (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-      ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+  have hZ : (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+      ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
         max uR uA uM} f').obj K₀) J).IsKInjective :=
     homComplex_isKInjective_of_kFlat _ _
-      (CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{max uR uA uM, max uR uA uM,
+      (Stacks.CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{max uR uA uM, max uR uA uM,
         max uR uA uM} f' K₀ hL')
   obtain ⟨m, hm⟩ := _root_.Stacks.DerivedHom.BaseChange.exists_eq_comparison_app_comp_Q_map.{uR,
       uA, uM} f F comparison K hK' _
     (_root_.Stacks.DerivedHom.BaseChange.isKInjective_restrictScalars_ringEquiv
       (ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A).symm _)
     ((dA.homEquiv (F.obj (DerivedCategory.Q.obj K)) (F.obj (DerivedCategory.Q.obj L)) M).symm
-        (tensorBaseChangeMor.{uR, uA, uM} f F comparison D (DerivedCategory.Q.obj K)
+        (Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj L)) ≫
       S.inverse.map (HA.map (CategoryTheory.Prod.mkHom
               (eF.hom.app (DerivedCategory.Q.obj L)).op (𝟙 (S.functor.obj M))) ≫
             HA.map (CategoryTheory.Prod.mkHom (T.B.map eX.inv).op eY.hom) ≫
           (_root_.Stacks.DerivedHom.BaseChange.homModelIso
-            ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+            ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
               max uR uA uM} f').obj K₀) J (asIso (T.alphaB.app K₀))
             (Iso.refl (DerivedCategory.Q.obj J))).hom) ≫
         (_root_.Stacks.DerivedHom.BaseChange.scalarEquivalenceInverseFactors.{uA,
-          max uR uA uM} A).hom.app (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-            ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+          max uR uA uM} A).hom.app (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+            ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
               max uR uA uM} f').obj K₀) J))
   have hp : V.map (HA.map (CategoryTheory.Prod.mkHom
             (eF.hom.app (DerivedCategory.Q.obj L)).op (𝟙 (S.functor.obj M)))) ≫
         (_root_.Stacks.DerivedHom.BaseChange.homRestrictTarget f' T.B).map
             (CategoryTheory.Prod.mkHom eX.inv.op eY.hom) ≫
           V.map (_root_.Stacks.DerivedHom.BaseChange.homModelIso
-              ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+              ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                 max uR uA uM} f').obj K₀) J (asIso (T.alphaB.app K₀))
               (Iso.refl (DerivedCategory.Q.obj J))).hom ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.hom.app
-              (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-                ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+              (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+                ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                   max uR uA uM} f').obj K₀) J) =
       V.map (HA.map (CategoryTheory.Prod.mkHom
                 (eF.hom.app (DerivedCategory.Q.obj L)).op (𝟙 (S.functor.obj M))) ≫
               HA.map (CategoryTheory.Prod.mkHom (T.B.map eX.inv).op eY.hom) ≫
             (_root_.Stacks.DerivedHom.BaseChange.homModelIso
-              ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+              ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                 max uR uA uM} f').obj K₀) J (asIso (T.alphaB.app K₀))
               (Iso.refl (DerivedCategory.Q.obj J))).hom) ≫
         (ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.hom.app
-          (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-            ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+          (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+            ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
               max uR uA uM} f').obj K₀) J) := by
     rw [show (_root_.Stacks.DerivedHom.BaseChange.homRestrictTarget f' T.B).map
           (CategoryTheory.Prod.mkHom eX.inv.op eY.hom) =
@@ -332,7 +332,7 @@ This is the whole of what the [stacks 068I] identification at a K-flat pair stil
 -- through `Dualizing.tensorBaseChangeMor_eq_of_kFlat` and
 `Dualizing.tensorComparisonCompatibility_of_tensorBaseChangeMor` -- the whole of what the first of
 the chapter's two keystone hypotheses still needs. -/
-theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
+theorem _root_.Stacks.Dualizing.tensorBaseChangeMor_eq_of_uncurried_tensor_side
     (D : TotalDerivedExtensionScalars.{uR, max uR uA uM, uA, max uR uA uM + 1,
       max uR uA uM + 1} f)
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
@@ -358,10 +358,10 @@ theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
       max uR uA uM} A
     let U := (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory
     let V := (ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategory
-    let T := CochainComplex.DerivedTensor.canonicalDerivedTensorChangeOfRings f'
+    let T := canonicalDerivedTensorChangeOfRings f'
       (HomologicalComplex.zero : CochainComplex (ModuleCat.{max uR uA uM}
         (ULift.{max uR uA uM} A)) ℤ)
-    let adj' := @CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction
+    let adj' := @derivedExtensionScalarsAdjunction
       _ _ _ _ f' _ _ T.B T.alphaB T.isLeftDerivedB
     let δ : S.inverse ⋙ U ≅ V ⋙ E.inverse :=
       _root_.Stacks.DerivedHom.BaseChange.scalarRestrictionIso.{uR, uA, uM} f
@@ -386,7 +386,7 @@ theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
     ∀ (J : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} A)) ℤ)
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
-      (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
+      (q : (Stacks.CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
         f').obj J ⟶ I) [QuasiIso q]
       (n : X₃ ⟶ J) [QuasiIso n],
     letI : IsIso (T.alphaB.app K₀) :=
@@ -399,14 +399,14 @@ theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
     (∀ (w : ((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K ⟶
-        (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj
-          (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-            ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+        (Stacks.CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj
+          (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+            ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
               max uR uA uM} f').obj K₀) J))
       (_ha : E.functor.map (adj.unit.app (DerivedCategory.Q.obj K) ≫
                 U.map ((dA.homEquiv (F.obj (DerivedCategory.Q.obj K))
                     (F.obj (DerivedCategory.Q.obj L)) M).symm
-                  (tensorBaseChangeMor.{uR, uA, uM} f F comparison D
+                  (Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D
                     (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)))) ≫
               (E.functor.map (δ.hom.app (HA.obj
                       (Opposite.op (S.functor.obj (F.obj (DerivedCategory.Q.obj L))),
@@ -419,13 +419,13 @@ theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
                   (_root_.Stacks.DerivedHom.BaseChange.homRestrictTarget f' T.B).map
                       (CategoryTheory.Prod.mkHom eX.inv.op eY.hom) ≫
                     V.map (_root_.Stacks.DerivedHom.BaseChange.homModelIso
-                        ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+                        ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                           max uR uA uM} f').obj K₀) J (asIso (T.alphaB.app K₀))
                         (Iso.refl (DerivedCategory.Q.obj J))).hom ≫
                       ((ModuleCat.restrictScalars.{max uR uA uM}
                             f').mapDerivedCategoryFactors.app
-                        (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
-                          ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
+                        (Stacks.CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
+                          ((Stacks.CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
                             max uR uA uM} f').obj K₀) J)).hom =
           (_root_.Stacks.DerivedHom.BaseChange.scalarLiftQObjIso.{uR, max uR uA uM} R K).hom ≫
             DerivedCategory.Q.map w),
@@ -460,13 +460,13 @@ theorem tensorBaseChangeMor_eq_of_uncurried_tensor_side
                             ((DerivedCategory.isIso_Q_map_iff_quasiIso _ q).2
                               inferInstance)).inv ≫
                     V.map eY.inv ≫ τ.inv.app M)) →
-    tensorBaseChangeMor.{uR, uA, uM} f F comparison D (DerivedCategory.Q.obj K)
+    Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj L) =
-      derivedTensorBaseChange.{uR, uA, uM} f F comparison (DerivedCategory.Q.obj K)
+      Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj L) := by
   intro f' adj E S U V T adj' δ τ eF HA dA W M K₀ X₃ J I hJ hI q hq n hn eX eY hrhs
-  obtain ⟨w, ha⟩ := exists_prefix_chain_map.{uR, uA, uM} f F comparison D K L hK hL J I q n
-  exact tensorBaseChangeMor_eq_of_prefix_chain_map.{uR, uA, uM} f F comparison D K L hK hL
+  obtain ⟨w, ha⟩ := Stacks.Dualizing.exists_prefix_chain_map.{uR, uA, uM} f F comparison D K L hK hL J I q n
+  exact Stacks.Dualizing.tensorBaseChangeMor_eq_of_prefix_chain_map.{uR, uA, uM} f F comparison D K L hK hL
     J I q n w ha (hrhs w ha)
 
 end Dualizing

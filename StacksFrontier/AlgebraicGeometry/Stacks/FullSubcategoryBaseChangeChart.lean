@@ -97,11 +97,13 @@ construction of Stacks 06M3 and not the whole content of any tag.
 * [Stacks Project, Tag 06M3](https://stacks.math.columbia.edu/tag/06M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.IsHomLift
+open scoped _root_.CategoryTheory.IsHomLift
 
 universe v₁ v₂ u₁ u₂
 
@@ -116,10 +118,11 @@ theorem of_map_eq {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [
 end CategoryTheory.IsHomLift
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {P : ObjectProperty 𝒳.val.val.obj}
   {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -171,7 +174,7 @@ variable (𝒳 P) in
 /-- The 2-fibre product of a chart `El U ⟶ 𝒳` of an algebraic stack with the inclusion of the
 full subcategory cut out by a property of its objects, as a category. -/
 abbrev chartBaseChange (c : (fibredCategory B S hS U).val ⥤ᵇ 𝒳.val.val) :=
-  TwoFibreProductOver (fibredCategory B S hS U).val.p (fullSubcategoryBased 𝒳 P).p
+  CategoryTheory.TwoFibreProductOver (fibredCategory B S hS U).val.p (fullSubcategoryBased 𝒳 P).p
     𝒳.val.val.p c.toFunctor (fullSubcategoryBasedInclusion 𝒳 P).toFunctor
 
 variable (𝒳 P) in
@@ -179,7 +182,7 @@ variable (𝒳 P) in
 `AlgebraicGeometry.Stack.chartBaseChange`. -/
 abbrev chartBaseChangeProjection (c : (fibredCategory B S hS U).val ⥤ᵇ 𝒳.val.val) :
     chartBaseChange 𝒳 P c ⥤ BigFppfOver B S hS :=
-  TwoFibreProductOver.structureFunctor (fibredCategory B S hS U).val.p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (fibredCategory B S hS U).val.p
     (fullSubcategoryBased 𝒳 P).p 𝒳.val.val.p c.toFunctor
     (fullSubcategoryBasedInclusion 𝒳 P).toFunctor
 
@@ -212,11 +215,11 @@ abbrev chartLocusMap {z z' : (fibredCategory B S hS V.toFunctor).val.obj} (v : z
   hbase := v.base
   a := (chartSubfunctorMap V).map v
   b := ObjectProperty.homMk (c.toFunctor.map ((chartSubfunctorMap V).map v))
-  ha := IsHomLift.of_map_eq (fibredCategory B S hS U).val.p ((chartSubfunctorMap V).map v)
+  ha := CategoryTheory.IsHomLift.of_map_eq (fibredCategory B S hS U).val.p ((chartSubfunctorMap V).map v)
     v.base rfl
   hb :=
     haveI h1 : (fibredCategory B S hS U).val.p.IsHomLift v.base ((chartSubfunctorMap V).map v) :=
-      IsHomLift.of_map_eq (fibredCategory B S hS U).val.p ((chartSubfunctorMap V).map v)
+      CategoryTheory.IsHomLift.of_map_eq (fibredCategory B S hS U).val.p ((chartSubfunctorMap V).map v)
         v.base rfl
     isHomLift_fullSubcategoryBased v.base _
       (BasedFunctor.preserves_isHomLift c v.base ((chartSubfunctorMap V).map v))
@@ -233,13 +236,13 @@ def chartLocusFunctor :
   obj z := chartLocusObj hV z
   map v := chartLocusMap hV v
   map_id z := by
-    refine TwoFibreProductOver.Hom.ext' ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · exact (chartSubfunctorMap V).map_id z
     · refine ObjectProperty.hom_ext (P := P) ?_
       change c.toFunctor.map ((chartSubfunctorMap V).map (𝟙 z)) = 𝟙 _
       rw [(chartSubfunctorMap V).map_id, c.toFunctor.map_id]
   map_comp v v' := by
-    refine TwoFibreProductOver.Hom.ext' ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · exact (chartSubfunctorMap V).map_comp v v'
     · refine ObjectProperty.hom_ext (P := P) ?_
       change c.toFunctor.map ((chartSubfunctorMap V).map (v ≫ v')) =
@@ -268,7 +271,7 @@ theorem chartLocusFunctor_comp :
 morphism of the site it lies over, and the comparison functor preserves that morphism. -/
 instance faithful_chartLocusFunctor : (chartLocusFunctor hV).Faithful where
   map_injective {z z'} f g h := by
-    have hb : f.base = g.base := congrArg TwoFibreProductOver.Hom.hbase h
+    have hb : f.base = g.base := congrArg CategoryTheory.TwoFibreProductOver.Hom.hbase h
     exact Pseudofunctor.CoGrothendieck.Hom.ext _ _ hb (by apply Discrete.hom_eq)
 
 /-- The comparison functor is full: a morphism of the base change has a first component in
@@ -281,7 +284,7 @@ instance full_chartLocusFunctor : (chartLocusFunctor hV).Full where
     have heq : z.fiber.as = V.toFunctor.map Ψ.a.base.op z'.fiber.as :=
       Subtype.ext (Discrete.eq_of_hom Ψ.a.fiber)
     refine ⟨⟨Ψ.a.base, Discrete.eqToHom heq⟩, ?_⟩
-    refine TwoFibreProductOver.hom_ext_of_faithful ?_
+    refine CategoryTheory.TwoFibreProductOver.hom_ext_of_faithful ?_
     exact Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl (by apply Discrete.hom_eq)
 
 variable (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a)
@@ -321,17 +324,17 @@ theorem essSurj_chartLocusFunctor (T : chartBaseChange 𝒳 P c) :
           w := (congrArg (fun m => m ≫ 𝟙 (c.toFunctor.obj ⟨xb, Discrete.mk sx⟩))
             (c.toFunctor.map_id _)).trans ((Category.id_comp _).trans iso.hom_inv_id.symm) }
       hom_inv_id := by
-        refine TwoFibreProductOver.Hom.ext' ?_ ?_
+        refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
         · exact Category.id_comp _
         · refine ObjectProperty.hom_ext (P := P) ?_
           exact iso.hom_inv_id
       inv_hom_id := by
-        refine TwoFibreProductOver.Hom.ext' ?_ ?_
+        refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
         · exact Category.id_comp _
         · refine ObjectProperty.hom_ext (P := P) ?_
           exact iso.inv_hom_id },
     ?_⟩
-  exact IsHomLift.of_map_eq _ _ _ rfl
+  exact CategoryTheory.IsHomLift.of_map_eq _ _ _ rfl
 
 /-- **The base change of a full-subcategory inclusion along a chart by a presheaf is the category
 of elements of the subfunctor cutting out the locus.**
@@ -348,11 +351,11 @@ isomorphisms; `CategoryTheory.Functor.isFibredEquivalenceOver_of_fullyFaithful` 
 an equivalence in the 2-category of categories over the site. -/
 theorem nonempty_equivalenceOver_chartBaseChange :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (chartBaseChangeProjection 𝒳 P c)
-      (presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
-  have h : Functor.IsFibredEquivalenceOver (fibredCategory B S hS V.toFunctor).val.p
+      (CategoryTheory.presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
+  have h : CategoryTheory.Functor.IsFibredEquivalenceOver (fibredCategory B S hS V.toFunctor).val.p
       (chartBaseChangeProjection 𝒳 P c) (chartLocusFunctor hV) :=
     chartLocusFunctor_comp hV ▸
-      Functor.isFibredEquivalenceOver_of_fullyFaithful (chartLocusFunctor hV)
+      CategoryTheory.Functor.isFibredEquivalenceOver_of_fullyFaithful (chartLocusFunctor hV)
         (essSurj_chartLocusFunctor hV hP)
   exact ⟨(equivalenceOver_of_isFibredEquivalenceOver h).symm⟩
 
@@ -365,8 +368,8 @@ variable (𝒳) in
 along morphisms, as an object of the 2-category of categories fibred in groupoids over the big
 fppf site of `S`. -/
 abbrev fullSubcategoryFibered (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
     (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP)
 
 variable (𝒳) in
@@ -379,14 +382,14 @@ abbrev fullSubcategoryFiberedInclusion (hP : ∀ {a b : 𝒳.val.val.obj}, (a �
 /-- Two 2-fibre products of one cospan of categories fibred in groupoids over the big fppf site
 are equivalent over the site. -/
 private theorem nonempty_equivalenceOver_of_isTwoFibreProduct_of_isTwoFibreProduct
-    {𝒳' 𝒴' 𝒵' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳' ⟶ 𝒵'} {g : 𝒴' ⟶ 𝒵'} (Q R : Bicategory.TwoCommSq f g)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (hR : Bicategory.IsTwoFibreProduct R) :
+    {𝒳' 𝒴' 𝒵' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳' ⟶ 𝒵'} {g : 𝒴' ⟶ 𝒵'} (Q R : CategoryTheory.Bicategory.TwoCommSq f g)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver Q.pt.val.p R.pt.val.p) :=
   StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     Q.pt.isFiberedInGroupoids R.pt.isFiberedInGroupoids
     (Quotient.out (hR.from Q)).hom.hom.toFunctor (Quotient.out (hR.from Q)).hom.hom.w
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hR (Quotient.out (hR.from Q)))
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hR (Quotient.out (hR.from Q)))
 
 /-- **The base change of a full-subcategory inclusion along a chart, at an arbitrary 2-fibre
 product square.** In the situation of
@@ -406,13 +409,13 @@ theorem nonempty_equivalenceOver_chartBaseChange_of_isTwoFibreProduct
     (cm : fibredCategory B S hS U ⟶ 𝒳.val) {V : Subfunctor U}
     (hV : ∀ (A : BigFppfOver B S hS) (s : U.obj (Opposite.op A)),
       s ∈ V.obj (Opposite.op A) ↔ P (cm.hom.toFunctor.obj ⟨A, Discrete.mk s⟩))
-    (Q : Bicategory.TwoCommSq cm (fullSubcategoryFiberedInclusion 𝒳 hP))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq cm (fullSubcategoryFiberedInclusion 𝒳 hP))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
   obtain ⟨e0⟩ := nonempty_equivalenceOver_chartBaseChange hV hP
   obtain ⟨e1⟩ := nonempty_equivalenceOver_of_isTwoFibreProduct_of_isTwoFibreProduct Q _ hQ
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cm
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cm
       (fullSubcategoryFiberedInclusion 𝒳 hP))
   exact ⟨e1.trans e0⟩
 
@@ -434,22 +437,22 @@ iterated one, and
 the iterated apex with `El V`. -/
 theorem nonempty_equivalenceOver_chartBaseChange_comp_of_isTwoFibreProduct
     (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a)
-    {𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳.val ⟶ 𝒴) (b : 𝒵 ⟶ 𝒴) (q : fibredCategory B S hS U ⟶ 𝒵)
     (cm : fibredCategory B S hS U ⟶ 𝒳.val) (ι : q ≫ b ≅ cm ≫ f)
-    (hD : Bicategory.IsTwoFibreProduct
-      (⟨fibredCategory B S hS U, q, cm, ι⟩ : Bicategory.TwoCommSq b f))
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (⟨fibredCategory B S hS U, q, cm, ι⟩ : CategoryTheory.Bicategory.TwoCommSq b f))
     {V : Subfunctor U}
     (hV : ∀ (A : BigFppfOver B S hS) (s : U.obj (Opposite.op A)),
       s ∈ V.obj (Opposite.op A) ↔ P (cm.hom.toFunctor.obj ⟨A, Discrete.mk s⟩))
-    (Q : Bicategory.TwoCommSq b (fullSubcategoryFiberedInclusion 𝒳 hP ≫ f))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq b (fullSubcategoryFiberedInclusion 𝒳 hP ≫ f))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (V.toFunctor ⋙ typeToCat)).p) := by
   obtain ⟨e0⟩ := nonempty_equivalenceOver_chartBaseChange hV hP
   obtain ⟨e1⟩ := nonempty_equivalenceOver_of_isTwoFibreProduct_of_isTwoFibreProduct Q _ hQ
-    (Bicategory.isTwoFibreProduct_pasteSnd _ hD _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cm
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd _ hD _
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cm
         (fullSubcategoryFiberedInclusion 𝒳 hP)))
   exact ⟨e1.trans e0⟩
 
@@ -478,11 +481,11 @@ The identification of the locus on the chart is
 theorem nonempty_equivalenceOver_chartBaseChange_pointsWithin
     (Ω : Set (points B S hS 𝒳.val.val 𝒳.val.property))
     (cm : fibredCategory B S hS U ⟶ 𝒳.val)
-    (Q : Bicategory.TwoCommSq cm
+    (Q : CategoryTheory.Bicategory.TwoCommSq cm
       (fullSubcategoryFiberedInclusion 𝒳 (fun f => pointsWithin_of_hom 𝒳 Ω f)))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories ((Space.openSubspaceOfPoints B S hS U
+      (CategoryTheory.presheafOfCategories ((Space.openSubspaceOfPoints B S hS U
         (spacePointMap B S hS U 𝒳.val cm.hom ⁻¹' Ω)).toFunctor ⋙ typeToCat)).p) :=
   nonempty_equivalenceOver_chartBaseChange_of_isTwoFibreProduct
     (fun f => pointsWithin_of_hom 𝒳 Ω f) cm
@@ -503,16 +506,16 @@ with `Ω` open and `U` an algebraic space the subfunctor is an open subspace of 
 square is the open immersion of that open subspace into `U`. -/
 theorem nonempty_equivalenceOver_chartBaseChange_comp_pointsWithin
     (Ω : Set (points B S hS 𝒳.val.val 𝒳.val.property))
-    {𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (fm : 𝒳.val ⟶ 𝒴) (b : 𝒵 ⟶ 𝒴) (q : fibredCategory B S hS U ⟶ 𝒵)
     (cm : fibredCategory B S hS U ⟶ 𝒳.val) (ι : q ≫ b ≅ cm ≫ fm)
-    (hD : Bicategory.IsTwoFibreProduct
-      (⟨fibredCategory B S hS U, q, cm, ι⟩ : Bicategory.TwoCommSq b fm))
-    (Q : Bicategory.TwoCommSq b
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (⟨fibredCategory B S hS U, q, cm, ι⟩ : CategoryTheory.Bicategory.TwoCommSq b fm))
+    (Q : CategoryTheory.Bicategory.TwoCommSq b
       (fullSubcategoryFiberedInclusion 𝒳 (fun f => pointsWithin_of_hom 𝒳 Ω f) ≫ fm))
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories ((Space.openSubspaceOfPoints B S hS U
+      (CategoryTheory.presheafOfCategories ((Space.openSubspaceOfPoints B S hS U
         (spacePointMap B S hS U 𝒳.val cm.hom ⁻¹' Ω)).toFunctor ⋙ typeToCat)).p) :=
   nonempty_equivalenceOver_chartBaseChange_comp_of_isTwoFibreProduct
     (fun f => pointsWithin_of_hom 𝒳 Ω f) fm b q cm ι hD
@@ -521,3 +524,4 @@ theorem nonempty_equivalenceOver_chartBaseChange_comp_pointsWithin
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -79,18 +79,18 @@ theorem pderiv_mem_coordinateRingIdeal_of_mem_sq (j : Fin n) {p : MvPolynomial (
 /-- **The last coordinates are linearly independent modulo the square of the coordinate ideal:**
 if `Σ cₖ yₖ ∈ I²` then every `cⱼ ∈ I`. -/
 theorem mem_coordinateRingIdeal_of_sum_mem_sq (c : Fin n → MvPolynomial (Fin m ⊕ Fin n) R)
-    (h : (∑ k, c k * X (Sum.inr k)) ∈ Stacks.MoreMorphisms.coordinateRingIdeal R m n ^ 2)
+    (h : (∑ k, c k * MvPolynomial.X (Sum.inr k)) ∈ Stacks.MoreMorphisms.coordinateRingIdeal R m n ^ 2)
     (j : Fin n) : c j ∈ Stacks.MoreMorphisms.coordinateRingIdeal R m n := by
   classical
   have hd := pderiv_mem_coordinateRingIdeal_of_mem_sq R m n j h
   rw [map_sum] at hd
-  have hsplit : ∑ k, pderiv (Sum.inr j) (c k * X (Sum.inr k)) =
-      (∑ k, pderiv (Sum.inr j) (c k) * X (Sum.inr k)) + c j := by
+  have hsplit : ∑ k, pderiv (Sum.inr j) (c k * MvPolynomial.X (Sum.inr k)) =
+      (∑ k, pderiv (Sum.inr j) (c k) * MvPolynomial.X (Sum.inr k)) + c j := by
     simp only [pderiv_mul, pderiv_X, Finset.sum_add_distrib]
     congr 1
     simp [Pi.single_apply, Sum.inr.injEq]
   rw [hsplit] at hd
-  have hmem : (∑ k, pderiv (Sum.inr j) (c k) * X (Sum.inr k)) ∈
+  have hmem : (∑ k, pderiv (Sum.inr j) (c k) * MvPolynomial.X (Sum.inr k)) ∈
       Stacks.MoreMorphisms.coordinateRingIdeal R m n :=
     Ideal.sum_mem _ fun k _ => Ideal.mul_mem_left _ _
       (Stacks.MoreMorphisms.X_inr_mem_coordinateRingIdeal R m n k)
@@ -157,7 +157,7 @@ theorem mem_chartIdeal_of_sum_mem_sq
   rw [← Ideal.map_pow] at h
   have h' := (Ideal.mem_map_of_equiv (gammaEquiv R m n) _).1 h
   obtain ⟨p, hp, hpe⟩ := h'
-  have hpsum : p = ∑ k, (gammaEquiv R m n).symm (c k) * X (Sum.inr k) := by
+  have hpsum : p = ∑ k, (gammaEquiv R m n).symm (c k) * MvPolynomial.X (Sum.inr k) := by
     apply (gammaEquiv R m n).injective
     rw [hpe, map_sum]
     simp [coordinateSection]
@@ -170,7 +170,7 @@ theorem mem_chartIdeal_of_sum_mem_sq
 /-- **The conormal sheaf of the coordinate centre is free of rank `n`**, with basis the classes of
 the last `n` coordinates. -/
 def coordinateConormalFreeIso :
-    Scheme.Modules.free (coordinateIdeal R m n).subscheme (ULift.{u} (Fin n)) ≅
+    AlgebraicGeometry.Scheme.Modules.free (coordinateIdeal R m n).subscheme (ULift.{u} (Fin n)) ≅
       Stacks.Conormal.conormalModule (coordinateSubschemeι R m n) :=
   haveI := Stacks.Conormal.isIso_conormalFreeHom (coordinateSubschemeι R m n)
     (coordinateChartIdealSection R m n) (chartIdeal_le_span_coordinateChartIdealSection R m n)
@@ -237,7 +237,7 @@ followed by [Stacks, Tag 01OE]. -/
 def bundleFreeIsoProjectiveSpace :
     Stacks.RelativeProj.projectiveBundle (coordinateIdeal R m (k + 1)).subscheme
         (Stacks.SymGraded.freeModule (Stacks.SymGraded.coordIndex.{u} k)) ≅
-      projectiveSpaceOver k (coordinateIdeal R m (k + 1)).subscheme :=
+      AlgebraicGeometry.projectiveSpaceOver k (coordinateIdeal R m (k + 1)).subscheme :=
   (Stacks.RelativeProj.bundlePresentationIso _).symm ≪≫
     Stacks.SymGraded.projectiveBundleIsoProjectiveSpace k
 
@@ -252,8 +252,8 @@ theorem bundleFreeIsoProjectiveSpace_hom_fst :
 
 /-- Projective space over the centre subscheme is projective space over the centre. -/
 def projectiveSpaceSubschemeIso :
-    projectiveSpaceOver k (coordinateIdeal R m (k + 1)).subscheme ≅
-      projectiveSpaceOver k (coordinateBlowupCentre R m) :=
+    AlgebraicGeometry.projectiveSpaceOver k (coordinateIdeal R m (k + 1)).subscheme ≅
+      AlgebraicGeometry.projectiveSpaceOver k (coordinateBlowupCentre R m) :=
   have : IsIso (centreFromSubscheme R m (k + 1)) := isIso_centreFromSubscheme R m (k + 1)
   have := (Stacks.AlgebraicGeometry.ProjectiveSpaceBaseChange.isPullback_map k
     (centreFromSubscheme R m (k + 1))).isIso_snd_of_isIso
@@ -287,7 +287,7 @@ theorem coordinateExceptionalIsoBundle_hom_toCentre (k : ℕ) :
       Stacks.RelativeProj.projectiveBundleToBase _ _ := by
     rw [Iso.inv_comp_eq, bundleFreeIsoConormal_hom_toBase]
   change (coordinateExceptionalIsoBundle R m k).hom ≫ pullback.fst (terminal.from _)
-    (terminal.from (projectiveSpaceAtUniverse.{u} k)) = _
+    (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} k)) = _
   rw [coordinateExceptionalIsoBundle, Iso.trans_hom, Iso.trans_hom, Iso.trans_hom,
     Iso.symm_hom, Category.assoc, Category.assoc, Category.assoc,
     projectiveSpaceSubschemeIso_hom_fst, bundleFreeIsoProjectiveSpace_hom_fst_assoc,

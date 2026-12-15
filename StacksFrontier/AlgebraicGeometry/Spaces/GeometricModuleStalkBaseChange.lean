@@ -44,9 +44,10 @@ isomorphism of functors `ModuleCat.extendScalarsComp`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.StalkPullback
 
 noncomputable section
@@ -54,8 +55,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
 /-- The comparisons of Stacks 05VQ carry the homomorphism of stalk rings of Stacks 05V5 to the
@@ -128,3 +130,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

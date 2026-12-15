@@ -55,17 +55,19 @@ hypercovering conditions of Stacks 09X8 are stated with.
 * [Stacks Project, Tag 09X9](https://stacks.math.columbia.edu/tag/09X9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Whether a single morphism `f`, regarded as a one-member family, is a ph covering does not
 depend on the universe of the one-point index type. -/
@@ -81,7 +83,7 @@ end Space
 
 namespace BigPHSpaceSite
 
-variable {S : Scheme.{u}} (T : BigPHSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigPHSpaceSite S)
 
 /-- A morphism `f : X ⟶ Y` of algebraic spaces over `S` is a *ph covering morphism* when the
 one-member family `{f : X ⟶ Y}` is a ph covering in the sense of Stacks 0DFG. -/
@@ -110,7 +112,7 @@ theorem singleton_mem_toPretopology {X Y : T.Spaces} {f : X ⟶ Y}
   exact (GrothendieckTopology.mem_toPretopology _ T.topology (Presieve.singleton f)).2
     (Precoverage.generate_mem_toGrothendieck (T.mem_precoverage_iff.2 ⟨E', by
       rw [← PreZeroHypercover.presieve₀_singleton,
-        PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc], hE'⟩))
+        CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc], hE'⟩))
 
 variable {T} in
 /-- **A ph hypercovering is a hypercovering in the big ph site.** An augmented simplicial
@@ -119,7 +121,7 @@ matching morphisms are ph covering morphisms is a hypercovering of `X` in `(Spac
 sense of Stacks 09X8. -/
 theorem isHypercoveringAugmentation_of_isHypercovering
     {A : SimplicialObject.Augmented T.Spaces}
-    (hA : MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A) :
+    (hA : CategoryTheory.MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A) :
     IsHypercoveringAugmentation T.topology.toPretopology A.left A.hom :=
   ⟨singleton_mem_toPretopology hA.map_zero, singleton_mem_toPretopology hA.map_one,
     fun n hn ↦ singleton_mem_toPretopology (hA.matching n hn)⟩
@@ -136,7 +138,7 @@ the total ph site `(Spaces/U)_{ph,total}` at `a⁻¹𝒢`. -/
 abbrev phHypercoveringSpectralSequence (A : SimplicialObject.Augmented T.Spaces) :
     Sheaf (T.phTopologyOver A.right) AddCommGrpCat.{u + 1} ⥤
       CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1 :=
-  SimplicialSemiRepresentable.hypercoveringSpectralSequence T.topology.toPretopology A.left A.hom
+  CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence T.topology.toPretopology A.left A.hom
 
 /-- **`E₁^{p,q} = H^q((Spaces/U_p)_ph, a_p⁻¹𝒢)`**, naturally in `𝒢`. -/
 def phHypercoveringSpectralSequence_pageOneIso (A : SimplicialObject.Augmented T.Spaces)
@@ -144,21 +146,21 @@ def phHypercoveringSpectralSequence_pageOneIso (A : SimplicialObject.Augmented T
     T.phHypercoveringSpectralSequence A ⋙
         CategoryTheory.SpectralSequence.pageFunctor AddCommGrpCat.{u + 1} _ 1 1 le_rfl ⋙
           HomologicalComplex.eval AddCommGrpCat.{u + 1} _ ((p : ℤ), (q : ℤ)) ≅
-      SimplicialSemiRepresentable.hypercoveringComponentInverseImage
+      CategoryTheory.SimplicialSemiRepresentable.hypercoveringComponentInverseImage
           T.topology.toPretopology A.left A.hom p ⋙
-        (Sheaf.Γ ((SimplicialSemiRepresentable.totalSituation T.topology.toPretopology A.left
+        (Sheaf.Γ ((CategoryTheory.SimplicialSemiRepresentable.totalSituation T.topology.toPretopology A.left
           A.hom).componentTopology (SimplexCategory.mk p)) AddCommGrpCat.{u + 1}).rightDerived q :=
-  SimplicialSemiRepresentable.hypercoveringSpectralSequence_pageOneIso _ _ _ p q
+  CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence_pageOneIso _ _ _ p q
 
 /-- **The ph cohomology spectral sequence of a ph hypercovering abuts to
 `H^{p+q}((Spaces/X)_ph, 𝒢)`.** This is ph descent for the hypercovering: Stacks 09X9 in the big
 ph site, applied through `isHypercoveringAugmentation_of_isHypercovering`. -/
 theorem phHypercoveringSpectralSequence_abutsTo {A : SimplicialObject.Augmented T.Spaces}
-    (hA : MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A)
+    (hA : CategoryTheory.MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A)
     (G : Sheaf (T.phTopologyOver A.right) AddCommGrpCat.{u + 1}) :
     CategoryTheory.SpectralSequence.AbutsTo ((T.phHypercoveringSpectralSequence A).obj G)
-      (SimplicialSemiRepresentable.baseCohomology T.topology.toPretopology G) :=
-  SimplicialSemiRepresentable.hypercoveringSpectralSequence_abutsTo _ _ _
+      (CategoryTheory.SimplicialSemiRepresentable.baseCohomology T.topology.toPretopology G) :=
+  CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence_abutsTo _ _ _
     (isHypercoveringAugmentation_of_isHypercovering hA) G
 
 end BigPHSpaceSite
@@ -166,3 +168,4 @@ end BigPHSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

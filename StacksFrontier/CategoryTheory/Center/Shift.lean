@@ -69,40 +69,43 @@ of the regular module.
 * S. König and A. Zimmermann, *Derived equivalences for group rings*, Proposition 6.3.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 universe t w v₁ v₂ u₁ u₂
 
 namespace CatCenter
+open scoped _root_.CategoryTheory.CatCenter
 
 section Basic
 
-variable {C : Type u₁} [Category.{v₁} C] {A : Type w} [AddMonoid A] [HasShift C A]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {A : Type w} [AddMonoid A] [CategoryTheory.HasShift C A]
 
 /-- Compatibility of a central element with the shift, in the sense of
 `CategoryTheory.NatTrans.CommShift`, says that applying it to a shifted object is the shift of
 applying it. -/
-lemma commShift_iff_app (z : CatCenter C) :
-    NatTrans.CommShift z.asHom A ↔ ∀ (a : A) (X : C), (z.app X)⟦a⟧' = z.app (X⟦a⟧) := by
-  refine ⟨fun _ a X => by simpa using NatTrans.shift_app_comm z.asHom a X, fun h => ?_⟩
+lemma commShift_iff_app (z : CategoryTheory.CatCenter C) :
+    CategoryTheory.NatTrans.CommShift z.asHom A ↔ ∀ (a : A) (X : C), (z.app X)⟦a⟧' = z.app (X⟦a⟧) := by
+  refine ⟨fun _ a X => by simpa using CategoryTheory.NatTrans.shift_app_comm z.asHom a X, fun h => ?_⟩
   exact ⟨fun a => by ext X; simpa using h a X⟩
 
 /-- Shift-compatibility of a central element at a single object only depends on the isomorphism
 class of that object. -/
-lemma shift_app_of_iso (z : CatCenter C) {X Y : C} (e : X ≅ Y) (a : A)
+lemma shift_app_of_iso (z : CategoryTheory.CatCenter C) {X Y : C} (e : X ≅ Y) (a : A)
     (h : (z.app X)⟦a⟧' = z.app (X⟦a⟧)) : (z.app Y)⟦a⟧' = z.app (Y⟦a⟧) := by
-  rw [← cancel_epi ((shiftFunctor C a).map e.hom), ← Functor.map_comp,
-    CatCenter.naturality z e.hom, Functor.map_comp, h, CatCenter.naturality]
+  rw [← CategoryTheory.cancel_epi ((CategoryTheory.shiftFunctor C a).map e.hom), ← CategoryTheory.Functor.map_comp,
+    CategoryTheory.CatCenter.naturality z e.hom, CategoryTheory.Functor.map_comp, h, CategoryTheory.CatCenter.naturality]
 
 /-- A central element is shift-compatible as soon as it is shift-compatible on the image of a
 functor which is essentially surjective on objects. -/
-lemma commShift_of_essSurj {D : Type u₂} [Category.{v₂} D] (F : D ⥤ C) [F.EssSurj]
-    (z : CatCenter C) (h : ∀ (a : A) (X : D), (z.app (F.obj X))⟦a⟧' = z.app ((F.obj X)⟦a⟧)) :
-    NatTrans.CommShift z.asHom A :=
+lemma commShift_of_essSurj {D : Type u₂} [CategoryTheory.Category.{v₂} D] (F : D ⥤ C) [F.EssSurj]
+    (z : CategoryTheory.CatCenter C) (h : ∀ (a : A) (X : D), (z.app (F.obj X))⟦a⟧' = z.app ((F.obj X)⟦a⟧)) :
+    CategoryTheory.NatTrans.CommShift z.asHom A :=
   (commShift_iff_app z).2 fun a Y =>
     shift_app_of_iso z (F.objObjPreimageIso Y) a (h a _)
 
@@ -110,13 +113,13 @@ end Basic
 
 section Image
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {A : Type w} [AddMonoid A] [HasShift C A] [HasShift D A]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {A : Type w} [AddMonoid A] [CategoryTheory.HasShift C A] [CategoryTheory.HasShift D A]
 
 /-- Let `F : C ⥤ D` commute with the shift and let `w : CatCenter D` have components
 `w.app (F.obj X) = F.map (z.app X)` along `F`. Then `w` is shift-compatible at `F.obj X`
 precisely when `F` identifies `(z.app X)⟦a⟧'` with `z.app (X⟦a⟧)`. -/
-lemma shift_app_image_iff (F : C ⥤ D) [F.CommShift A] {z : CatCenter C} {w : CatCenter D}
+lemma shift_app_image_iff (F : C ⥤ D) [F.CommShift A] {z : CategoryTheory.CatCenter C} {w : CategoryTheory.CatCenter D}
     (hw : ∀ X : C, w.app (F.obj X) = F.map (z.app X)) (a : A) (X : C) :
     (w.app (F.obj X))⟦a⟧' = w.app ((F.obj X)⟦a⟧) ↔
       F.map ((z.app X)⟦a⟧') = F.map (z.app (X⟦a⟧)) := by
@@ -126,55 +129,55 @@ lemma shift_app_image_iff (F : C ⥤ D) [F.CommShift A] {z : CatCenter C} {w : C
   have h₂ : (F.commShiftIso a).hom.app X ≫ w.app ((F.obj X)⟦a⟧) =
       F.map (z.app (X⟦a⟧)) ≫ (F.commShiftIso a).hom.app X := by
     rw [← hw]; exact w.naturality _
-  rw [← cancel_epi ((F.commShiftIso a).hom.app X), h₁, h₂, cancel_mono]
+  rw [← CategoryTheory.cancel_epi ((F.commShiftIso a).hom.app X), h₁, h₂, CategoryTheory.cancel_mono]
 
 /-- Two central elements of `C` with the same image under a faithful functor, in the sense that
 both compute the components of one central element of `D`, are equal. -/
-lemma ext_of_faithful (F : C ⥤ D) [F.Faithful] {z z' : CatCenter C} {w : CatCenter D}
+lemma ext_of_faithful (F : C ⥤ D) [F.Faithful] {z z' : CategoryTheory.CatCenter C} {w : CategoryTheory.CatCenter D}
     (hw : ∀ X : C, w.app (F.obj X) = F.map (z.app X))
     (hw' : ∀ X : C, w.app (F.obj X) = F.map (z'.app X)) : z = z' :=
-  CatCenter.ext _ _ fun X => F.map_injective ((hw X).symm.trans (hw' X))
+  CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective ((hw X).symm.trans (hw' X))
 
 end Image
 
 section Subalgebra
 
-variable (R : Type t) [CommRing R] (C : Type u₁) [Category.{v₁} C] [Preadditive C] [Linear R C]
-  (A : Type w) [AddMonoid A] [HasShift C A] [∀ a : A, (shiftFunctor C a).Additive]
-  [∀ a : A, (shiftFunctor C a).Linear R]
+variable (R : Type t) [CommRing R] (C : Type u₁) [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
+  (A : Type w) [AddMonoid A] [CategoryTheory.HasShift C A] [∀ a : A, (CategoryTheory.shiftFunctor C a).Additive]
+  [∀ a : A, (CategoryTheory.shiftFunctor C a).Linear R]
 
 /-- **The shift-compatible centre of a category.** The central elements commuting with the shift
 by `A` form an `R`-subalgebra of `CatCenter C`. -/
-def shiftSubalgebra : Subalgebra R (CatCenter C) where
+def shiftSubalgebra : Subalgebra R (CategoryTheory.CatCenter C) where
   carrier := {z | ∀ (a : A) (X : C), (z.app X)⟦a⟧' = z.app (X⟦a⟧)}
   mul_mem' hx hy := by
     intro a X
-    rw [mul_app, Functor.map_comp, hx, hy, mul_app]
+    rw [CategoryTheory.CatCenter.mul_app, CategoryTheory.Functor.map_comp, hx, hy, CategoryTheory.CatCenter.mul_app]
   one_mem' := by
     intro a X
     simp
   add_mem' hx hy := by
     intro a X
-    rw [app_add, Functor.map_add, hx, hy, app_add]
+    rw [CategoryTheory.CatCenter.app_add, CategoryTheory.Functor.map_add, hx, hy, CategoryTheory.CatCenter.app_add]
   zero_mem' := by
     intro a X
     simp
   algebraMap_mem' r := by
     intro a X
-    rw [algebraMap_app, algebraMap_app, Functor.map_smul, Functor.map_id]
+    rw [algebraMap_app, algebraMap_app, CategoryTheory.Functor.map_smul, CategoryTheory.Functor.map_id]
 
 variable {R C A}
 
 /-- A central element lies in `CategoryTheory.CatCenter.shiftSubalgebra R C A` exactly when, for
 every `a` and every `X`, shifting its component at `X` by `a` gives its component at `X⟦a⟧`. -/
 @[simp]
-lemma mem_shiftSubalgebra (z : CatCenter C) :
+lemma mem_shiftSubalgebra (z : CategoryTheory.CatCenter C) :
     z ∈ shiftSubalgebra R C A ↔ ∀ (a : A) (X : C), (z.app X)⟦a⟧' = z.app (X⟦a⟧) := Iff.rfl
 
 /-- Membership in the shift-compatible centre is Mathlib's compatibility of a natural
 transformation with the shift. -/
-lemma mem_shiftSubalgebra_iff_commShift (z : CatCenter C) :
-    z ∈ shiftSubalgebra R C A ↔ NatTrans.CommShift z.asHom A :=
+lemma mem_shiftSubalgebra_iff_commShift (z : CategoryTheory.CatCenter C) :
+    z ∈ shiftSubalgebra R C A ↔ CategoryTheory.NatTrans.CommShift z.asHom A :=
   (commShift_iff_app z).symm
 
 variable (R C A)
@@ -189,13 +192,13 @@ end Subalgebra
 
 section Transport
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {A : Type w} [AddMonoid A] [HasShift C A] [HasShift D A]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {A : Type w} [AddMonoid A] [CategoryTheory.HasShift C A] [CategoryTheory.HasShift D A]
   (E : C ≌ D) [E.functor.CommShift A]
 
 /-- Conjugation by an equivalence preserves and reflects compatibility with the shift. -/
-lemma commShift_transport_iff (z : CatCenter C) :
-    NatTrans.CommShift (transport E z).asHom A ↔ NatTrans.CommShift z.asHom A := by
+lemma commShift_transport_iff (z : CategoryTheory.CatCenter C) :
+    CategoryTheory.NatTrans.CommShift (transport E z).asHom A ↔ CategoryTheory.NatTrans.CommShift z.asHom A := by
   have hw := transport_app_functor E z
   rw [commShift_iff_app, commShift_iff_app]
   refine ⟨fun h a X =>
@@ -203,13 +206,13 @@ lemma commShift_transport_iff (z : CatCenter C) :
   exact (commShift_iff_app _).1 (commShift_of_essSurj E.functor _ fun a X =>
     (shift_app_image_iff E.functor hw a X).2 (by rw [h]))
 
-variable (R : Type t) [CommRing R] [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
-  [∀ a : A, (shiftFunctor C a).Additive] [∀ a : A, (shiftFunctor C a).Linear R]
-  [∀ a : A, (shiftFunctor D a).Additive] [∀ a : A, (shiftFunctor D a).Linear R]
+variable (R : Type t) [CommRing R] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
+  [∀ a : A, (CategoryTheory.shiftFunctor C a).Additive] [∀ a : A, (CategoryTheory.shiftFunctor C a).Linear R]
+  [∀ a : A, (CategoryTheory.shiftFunctor D a).Additive] [∀ a : A, (CategoryTheory.shiftFunctor D a).Linear R]
 
 /-- Transporting a central element along an equivalence compatible with the shift preserves and
 reflects membership in the shift-compatible centre. -/
-lemma transport_mem_shiftSubalgebra_iff (z : CatCenter C) :
+lemma transport_mem_shiftSubalgebra_iff (z : CategoryTheory.CatCenter C) :
     transport E z ∈ shiftSubalgebra R D A ↔ z ∈ shiftSubalgebra R C A := by
   rw [mem_shiftSubalgebra_iff_commShift, mem_shiftSubalgebra_iff_commShift]
   exact commShift_transport_iff E z
@@ -236,40 +239,40 @@ def transportShiftAlgEquiv : shiftSubalgebra R C A ≃ₐ[R] shiftSubalgebra R D
 `CategoryTheory.CatCenter.transportShiftAlgEquiv E R` is the transport of `z` along `E`. -/
 @[simp]
 lemma transportShiftAlgEquiv_coe (z : shiftSubalgebra R C A) :
-    (transportShiftAlgEquiv E R z : CatCenter D) = transport E z.val := rfl
+    (transportShiftAlgEquiv E R z : CategoryTheory.CatCenter D) = transport E z.val := rfl
 
 end Transport
 
 section HomologicalComplex
 
-variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] {ι : Type*} (c : ComplexShape ι)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C] {ι : Type*} (c : ComplexShape ι)
 
 /-- A central element of `C` acts degreewise on homological complexes, giving a central element
 of `HomologicalComplex C c`. -/
-def homologicalComplex (z : CatCenter C) : CatCenter (HomologicalComplex C c) :=
-  End.of
+def homologicalComplex (z : CategoryTheory.CatCenter C) : CategoryTheory.CatCenter (HomologicalComplex C c) :=
+  CategoryTheory.End.of
     { app K :=
         { f i := z.app (K.X i)
-          comm' _ _ _ := (CatCenter.naturality z _).symm }
-      naturality _ _ φ := by ext i; exact CatCenter.naturality z (φ.f i) }
+          comm' _ _ _ := (CategoryTheory.CatCenter.naturality z _).symm }
+      naturality _ _ φ := by ext i; exact CategoryTheory.CatCenter.naturality z (φ.f i) }
 
 /-- The degree `i` component of `CategoryTheory.CatCenter.homologicalComplex c z` at a complex `K`
 is the component of `z` at `K.X i`. -/
 @[simp]
-lemma homologicalComplex_app_f (z : CatCenter C) (K : HomologicalComplex C c) (i : ι) :
-    ((z.homologicalComplex c).app K).f i = z.app (K.X i) := rfl
+lemma homologicalComplex_app_f (z : CategoryTheory.CatCenter C) (K : HomologicalComplex C c) (i : ι) :
+    (((CategoryTheory.CatCenter.homologicalComplex (z := z) c)).app K).f i = z.app (K.X i) := rfl
 
-variable (R : Type t) [CommRing R] [Linear R C]
+variable (R : Type t) [CommRing R] [CategoryTheory.Linear R C]
 
 /-- **The centre of a category acts on its complexes.** The degreewise action of the centre of
 an `R`-linear category `C` on `HomologicalComplex C c` is a morphism of `R`-algebras. -/
-def homologicalComplexAlgHom : CatCenter C →ₐ[R] CatCenter (HomologicalComplex C c) where
-  toFun z := z.homologicalComplex c
-  map_one' := CatCenter.ext _ _ fun K => by ext i; simp
-  map_mul' x y := CatCenter.ext _ _ fun K => by ext i; simp [mul_app]
-  map_zero' := CatCenter.ext _ _ fun K => by ext i; simp
-  map_add' x y := CatCenter.ext _ _ fun K => by ext i; simp [app_add]
-  commutes' r := CatCenter.ext _ _ fun K => by
+def homologicalComplexAlgHom : CategoryTheory.CatCenter C →ₐ[R] CategoryTheory.CatCenter (HomologicalComplex C c) where
+  toFun z := (CategoryTheory.CatCenter.homologicalComplex (z := z) c)
+  map_one' := CategoryTheory.CatCenter.ext _ _ fun K => by ext i; simp
+  map_mul' x y := CategoryTheory.CatCenter.ext _ _ fun K => by ext i; simp [CategoryTheory.CatCenter.mul_app]
+  map_zero' := CategoryTheory.CatCenter.ext _ _ fun K => by ext i; simp
+  map_add' x y := CategoryTheory.CatCenter.ext _ _ fun K => by ext i; simp [CategoryTheory.CatCenter.app_add]
+  commutes' r := CategoryTheory.CatCenter.ext _ _ fun K => by
     ext i
     rw [algebraMap_app, homologicalComplex_app_f, algebraMap_app,
       HomologicalComplex.smul_f_apply, HomologicalComplex.id_f]
@@ -277,73 +280,73 @@ def homologicalComplexAlgHom : CatCenter C →ₐ[R] CatCenter (HomologicalCompl
 /-- The underlying function of `CategoryTheory.CatCenter.homologicalComplexAlgHom c R` is
 `CategoryTheory.CatCenter.homologicalComplex c`. -/
 @[simp]
-lemma homologicalComplexAlgHom_apply (z : CatCenter C) :
-    homologicalComplexAlgHom c R z = z.homologicalComplex c := rfl
+lemma homologicalComplexAlgHom_apply (z : CategoryTheory.CatCenter C) :
+    homologicalComplexAlgHom c R z = (CategoryTheory.CatCenter.homologicalComplex (z := z) c) := rfl
 
 variable [DecidableEq ι] [HasZeroObject C]
 
 /-- On a complex concentrated in a single degree, the degreewise action of a central element is
 the single-degree complex of its action. -/
-lemma homologicalComplex_app_single (z : CatCenter C) (j : ι) (M : C) :
-    (z.homologicalComplex c).app ((HomologicalComplex.single C c j).obj M) =
+lemma homologicalComplex_app_single (z : CategoryTheory.CatCenter C) (j : ι) (M : C) :
+    ((CategoryTheory.CatCenter.homologicalComplex (z := z) c)).app ((HomologicalComplex.single C c j).obj M) =
       (HomologicalComplex.single C c j).map (z.app M) := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   by_cases hij : i = j
   · subst hij
-    have h := CatCenter.naturality z (HomologicalComplex.singleObjXSelf c i M).hom
+    have h := CategoryTheory.CatCenter.naturality z (HomologicalComplex.singleObjXSelf c i M).hom
     rw [HomologicalComplex.single_map_f_self, homologicalComplex_app_f, ← assoc, h, assoc,
-      Iso.hom_inv_id, comp_id]
+      CategoryTheory.Iso.hom_inv_id, comp_id]
   · exact (HomologicalComplex.isZero_single_obj_X c j M i hij).eq_of_src _ _
 
 end HomologicalComplex
 
 section CochainComplex
 
-variable {C : Type u₁} [Category.{v₁} C] [Preadditive C]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C]
 
 /-- The degreewise action of a central element on cochain complexes commutes with the shift:
 both sides have component `z.app (K.X (p + n))` in degree `p`. -/
-lemma commShift_homologicalComplex_up (z : CatCenter C) :
-    NatTrans.CommShift (z.homologicalComplex (ComplexShape.up ℤ)).asHom ℤ :=
+lemma commShift_homologicalComplex_up (z : CategoryTheory.CatCenter C) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.CatCenter.homologicalComplex (z := z) (ComplexShape.up ℤ))).asHom ℤ :=
   (commShift_iff_app _).2 fun n K => by ext p; rfl
 
 end CochainComplex
 
 section Localization
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
 
-variable {A : Type w} [AddMonoid A] [HasShift C A] [HasShift D A] [L.CommShift A] [L.EssSurj] in
+variable {A : Type w} [AddMonoid A] [CategoryTheory.HasShift C A] [CategoryTheory.HasShift D A] [L.CommShift A] [L.EssSurj] in
 /-- The localization of a shift-compatible central element is shift-compatible. -/
-lemma commShift_localization (z : CatCenter C) (hz : NatTrans.CommShift z.asHom A) :
-    NatTrans.CommShift (z.localization L W).asHom A :=
+lemma commShift_localization (z : CategoryTheory.CatCenter C) (hz : CategoryTheory.NatTrans.CommShift z.asHom A) :
+    CategoryTheory.NatTrans.CommShift (z.localization L W).asHom A :=
   commShift_of_essSurj L _ fun a X =>
-    (shift_app_image_iff L (fun X => localization_app z L W X) a X).2
+    (shift_app_image_iff L (fun X => CategoryTheory.CatCenter.localization_app z L W X) a X).2
       (congrArg L.map ((commShift_iff_app z).1 hz a X))
 
-variable (R : Type t) [CommRing R] [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
+variable (R : Type t) [CommRing R] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
   [L.Linear R]
 
 /-- The localization of the central element given by the action of `r : R` is the central
 element given by the action of `r` on the localized category. -/
 lemma localization_algebraMap (r : R) :
-    (algebraMap R (CatCenter C) r).localization L W = algebraMap R (CatCenter D) r :=
-  ext_of_localization L W _ _ fun X => by
-    rw [localization_app, algebraMap_app, algebraMap_app, L.map_smul, L.map_id]
+    (algebraMap R (CategoryTheory.CatCenter C) r).localization L W = algebraMap R (CategoryTheory.CatCenter D) r :=
+  CategoryTheory.CatCenter.ext_of_localization L W _ _ fun X => by
+    rw [CategoryTheory.CatCenter.localization_app, algebraMap_app, algebraMap_app, L.map_smul, L.map_id]
 
 variable [L.Additive]
 
 /-- `CatCenter.localizationRingHom` for an `R`-linear localization functor, as a morphism of
 `R`-algebras. -/
-noncomputable def localizationAlgHom : CatCenter C →ₐ[R] CatCenter D where
-  __ := localizationRingHom L W
+noncomputable def localizationAlgHom : CategoryTheory.CatCenter C →ₐ[R] CategoryTheory.CatCenter D where
+  __ := CategoryTheory.CatCenter.localizationRingHom L W
   commutes' := localization_algebraMap L W R
 
 /-- The underlying function of `CategoryTheory.CatCenter.localizationAlgHom L W R` is
 `CategoryTheory.CatCenter.localization L W`. -/
 @[simp]
-lemma localizationAlgHom_apply (z : CatCenter C) :
+lemma localizationAlgHom_apply (z : CategoryTheory.CatCenter C) :
     localizationAlgHom L W R z = z.localization L W := rfl
 
 end Localization
@@ -353,8 +356,9 @@ end CatCenter
 end CategoryTheory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 open scoped ModuleCat.Algebra
 
@@ -380,8 +384,8 @@ lemma centerToCatCenterDerived_app_single (a : Subalgebra.center R A) (n : ℤ)
     (centerToCatCenterDerived R A a).app ((DerivedCategory.singleFunctor _ n).obj M) =
       (DerivedCategory.singleFunctor _ n).map
         ((ModuleCat.centerToCatCenter R A a).app M) := by
-  change (((ModuleCat.centerToCatCenter R A a).homologicalComplex
-        (ComplexShape.up ℤ)).localization _ _).app
+  change (((CategoryTheory.CatCenter.homologicalComplex (z := (ModuleCat.centerToCatCenter R A a))
+        (ComplexShape.up ℤ))).localization _ _).app
       (DerivedCategory.Q.obj ((HomologicalComplex.single (ModuleCat.{u} A)
         (ComplexShape.up ℤ) n).obj M)) =
     DerivedCategory.Q.map ((HomologicalComplex.single (ModuleCat.{u} A)
@@ -424,3 +428,4 @@ lemma centerToShiftCenterDerived_injective :
 end ModuleCat
 
 end
+end Stacks

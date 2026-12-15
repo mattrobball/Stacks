@@ -42,14 +42,16 @@ isomorphism, and at unequal universes they do not.
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 
 universe u
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
@@ -150,7 +152,7 @@ theorem tensorHom_unit_comp_restrictScalarsLaxTensor :
             ((CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj L) P).inv ≫
         ((extendRestrictScalarsComplexAdj φ).counit.app L ⊗ₘ
           𝟙 ((mapCochainComplex φ).obj P))) := by
-  have h := Adjunction.homEquiv_tensorHom_unit (extendRestrictScalarsComplexAdj φ)
+  have h := CategoryTheory.Adjunction.homEquiv_tensorHom_unit (extendRestrictScalarsComplexAdj φ)
     (extendScalarsMonoidalIso φ
       ((CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj L) P).inv
     (extendScalarsMonoidalIso φ
@@ -253,3 +255,4 @@ end
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

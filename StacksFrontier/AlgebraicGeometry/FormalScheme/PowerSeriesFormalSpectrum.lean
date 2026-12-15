@@ -64,12 +64,14 @@ propagates it to all opens.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite TopologicalRing
 open PowerSeries (X C constantCoeff coeff HasSubst substAlgHom)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Functoriality of `Spf` for mutually inverse endomorphisms -/
 
@@ -461,7 +463,7 @@ variable (R) in
 /-- The point `Spec (R⟦X⟧/(X)) → Spf R⟦X⟧` of the formal spectrum at the ideal of definition
 `(X)`, a morphism of locally topologically ringed spaces. -/
 noncomputable def pointX :
-    schemeToLTRSObj (Spec (spfQuotient (ring R).α (idealX R))) ⟶
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient (ring R).α (idealX R))) ⟶
       spfLTRS (ring R).α (isPreAdmissible R) :=
   spfQuotientPoint (ring R).α (isPreAdmissible R) (idealX R)
 
@@ -519,3 +521,4 @@ theorem pointX_c_app_spfBasicOpen_res_X_sub_C_pow_ne_zero (f ε : R) (M : ℕ)
 end PowerSeriesFormalSpectrum
 
 end AlgebraicGeometry
+end Stacks

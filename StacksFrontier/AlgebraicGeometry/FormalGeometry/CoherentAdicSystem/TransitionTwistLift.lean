@@ -247,7 +247,7 @@ public theorem exists_compatible_sections_tensorRight_transition_tensorPowModule
 
 section Monoidal
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.SheafInternalHom (isSheaf_structureRingPresheaf)
 
 attribute [local instance] Stacks.SheafInternalHom.sheafifyMonoidal

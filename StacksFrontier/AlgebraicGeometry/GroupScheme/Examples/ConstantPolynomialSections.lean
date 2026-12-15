@@ -38,20 +38,22 @@ the sections. We apply this to `S = Spec k[x]` for a field `k`, read in a big fp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Scheme
 
-variable (H : Type v) [Small.{u} H] [Group H] (S : Scheme.{u})
+variable (H : Type v) [Small.{u} H] [Group H] (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The section of the constant group scheme `G_S ⟶ S` which is the inclusion of the copy of
 `S` indexed by `h`. -/
 def constantSection (h : H) : S ⟶ (constantGroupScheme.{u} H S).X.left :=
-  pullback.lift (terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) h) (𝟙 S)
+  pullback.lift (terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) h) (𝟙 S)
     (terminal.hom_ext _ _)
 
 /-- `constantSection H S h` is a section of the structure morphism of `G_S`. -/
@@ -66,17 +68,17 @@ component indexed by `h`. -/
 lemma constantSection_fst (h : H) :
     constantSection H S h ≫
         pullback.fst (terminal.from (constantSchemeOverIntegers.{u} H)) (terminal.from S) =
-      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) h :=
+      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) h :=
   pullback.lift_fst _ _ _
 
 /-- The locally constant map attached to a morphism through the component indexed by `h` is
 constant with value `h`. -/
 lemma indexMap_terminal_from_comp (h : H) (x : S) :
-    indexMap H (terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) h) x = h :=
+    indexMap H (terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) h) x = h :=
   indexMap_component H h _
 
 /-- Two morphisms into `∐_H Spec ℤ` with the same locally constant index map agree. -/
-lemma eq_of_indexMap_eq {T : Scheme.{u}} (A B : T ⟶ constantSchemeOverIntegers.{u} H)
+lemma eq_of_indexMap_eq {T : AlgebraicGeometry.Scheme.{u}} (A B : T ⟶ constantSchemeOverIntegers.{u} H)
     (e : indexMap H A = indexMap H B) : A = B :=
   calc A = ofIndexMap H (indexMap H A) := (ofIndexMap_indexMap H A).symm
     _ = ofIndexMap H (indexMap H B) := by rw [e]
@@ -86,8 +88,8 @@ lemma eq_of_indexMap_eq {T : Scheme.{u}} (A B : T ⟶ constantSchemeOverIntegers
 lemma constantSection_injective [Nonempty S] : Function.Injective (constantSection H S) := by
   intro h h' e
   obtain ⟨x⟩ : Nonempty S := inferInstance
-  have key : terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) h =
-      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) h' :=
+  have key : terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) h =
+      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) h' :=
     (constantSection_fst H S h).symm.trans
       ((congrArg (· ≫ pullback.fst _ _) e).trans (constantSection_fst H S h'))
   have := congrArg (fun m ↦ indexMap H m x) key
@@ -102,7 +104,7 @@ lemma exists_eq_constantSection [PreconnectedSpace S] [Nonempty S]
   obtain ⟨x⟩ : Nonempty S := inferInstance
   have hF : s ≫ pullback.fst (terminal.from (constantSchemeOverIntegers.{u} H))
         (terminal.from S) =
-      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ Scheme.{u}) (indexMap H (s ≫
+      terminal.from S ≫ Sigma.ι (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) (indexMap H (s ≫
         pullback.fst (terminal.from (constantSchemeOverIntegers.{u} H)) (terminal.from S)) x) :=
     eq_of_indexMap_eq H _ _ (LocallyConstant.ext fun y ↦ by
       rw [indexMap_terminal_from_comp]
@@ -116,8 +118,8 @@ def isColimitCofanConstantSection [Finite H] :
     IsColimit (Cofan.mk (constantGroupScheme.{u} H S).X.left (constantSection H S)) :=
   Nonempty.some <|
     (FinitaryPreExtensive.isUniversal_finiteCoproducts
-        (coproductIsCoproduct (fun _ : H ↦ ⊤_ Scheme.{u}))).nonempty_isColimit_of_isPullback_left
-      (fun _ ↦ 𝟙 (⊤_ Scheme.{u})) (terminal.from _) (terminal.from S)
+        (coproductIsCoproduct (fun _ : H ↦ ⊤_ AlgebraicGeometry.Scheme.{u}))).nonempty_isColimit_of_isPullback_left
+      (fun _ ↦ 𝟙 (⊤_ AlgebraicGeometry.Scheme.{u})) (terminal.from _) (terminal.from S)
       (fun _ ↦ 𝟙 S) (fun _ ↦ terminal.from S)
       (fun _ ↦ IsPullback.of_horiz_isIso ⟨by simp⟩)
       (IsPullback.of_hasPullback (terminal.from (constantSchemeOverIntegers.{u} H))
@@ -132,14 +134,14 @@ def isColimitCofanConstantSection [Finite H] :
 its pullbacks along the sections `constantSection H S h`. -/
 theorem bijective_Γ_map_constantSection [Finite H] :
     Function.Bijective (fun (s : Γ((constantGroupScheme.{u} H S).X.left, ⊤)) (h : H) ↦
-      Scheme.Γ.map (constantSection H S h).op s) := by
+      AlgebraicGeometry.Scheme.Γ.map (constantSection H S h).op s) := by
   have hd := isColimitCofanConstantSection H S
-  let e {X : Scheme.{u}} := AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} (X := X)
-  have comp {X Y : Scheme.{u}} (f : X ⟶ Y)
-      (m : Y ⟶ Spec (.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))) :
-      e (f ≫ m) PUnit.unit = Scheme.Γ.map f.op (e m PUnit.unit) := by
-    rw [Scheme.Γ_map]
-    exact AffineSpace.toSpecMvPolyIntEquiv_comp _ f m _
+  let e {X : AlgebraicGeometry.Scheme.{u}} := AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} (X := X)
+  have comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+      (m : Y ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))) :
+      e (f ≫ m) PUnit.unit = AlgebraicGeometry.Scheme.Γ.map f.op (e m PUnit.unit) := by
+    rw [AlgebraicGeometry.Scheme.Γ_map]
+    exact AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv_comp _ f m _
   refine ⟨fun s t hst ↦ ?_, fun g ↦ ?_⟩
   · have key : e.symm (fun _ ↦ s) = e.symm (fun _ ↦ t) :=
       Cofan.IsColimit.hom_ext hd _ _ fun h ↦ e.injective (funext fun _ ↦ by
@@ -155,9 +157,9 @@ theorem bijective_Γ_map_constantSection [Finite H] :
     exact congrFun (e.apply_symm_apply _) PUnit.unit
 
 /-- For `H` finite and `S` affine, the constant group scheme `G_S` is affine. -/
-theorem isAffine_constantGroupScheme [Finite H] [IsAffine S] :
-    IsAffine (constantGroupScheme.{u} H S).X.left :=
-  IsAffine.of_isIso (Y := ∐ fun _ : H ↦ S)
+theorem isAffine_constantGroupScheme [Finite H] [AlgebraicGeometry.IsAffine S] :
+    AlgebraicGeometry.IsAffine (constantGroupScheme.{u} H S).X.left :=
+  AlgebraicGeometry.IsAffine.of_isIso (Y := ∐ fun _ : H ↦ S)
     ((isColimitCofanConstantSection H S).coconePointUniqueUpToIso
       (coproductIsCoproduct (fun _ : H ↦ S))).hom
 
@@ -166,9 +168,9 @@ end Scheme
 namespace Space
 
 variable {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
-  (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
+  (hS : 𝒞.Contains (AlgebraicGeometry.Spec (.of (Polynomial k))))
   (H : Type v) [Small.{u} H] [Group H] [Finite H]
-  (hH : 𝒞.Contains (constantGroupScheme.{u} H (Spec (.of (Polynomial k)))).X.left)
+  (hH : 𝒞.Contains (constantGroupScheme.{u} H (AlgebraicGeometry.Spec (.of (Polynomial k)))).X.left)
 
 /-- The point of `G_S` over `S` given by an element of `H`, read in the big fppf site. -/
 def constantGroupSitePoint (h : H) :
@@ -181,10 +183,10 @@ omit [Finite H] in
 /-- The points of `G_S` over `S` are exactly the elements of `H`. -/
 lemma bijective_constantGroupSitePoint :
     Function.Bijective (constantGroupSitePoint 𝒞 hS H hH) := by
-  refine ⟨fun h h' e ↦ constantSection_injective H (Spec (.of (Polynomial k))) ?_, fun b ↦ ?_⟩
+  refine ⟨fun h h' e ↦ constantSection_injective H (AlgebraicGeometry.Spec (.of (Polynomial k))) ?_, fun b ↦ ?_⟩
   · exact congrArg (fun b : baseTerminal 𝒞 _ hS ⟶ constantGroupSiteObject 𝒞 _ hS H hH ↦
       b.left.hom) e
-  · obtain ⟨h, hh⟩ := exists_eq_constantSection H (Spec (.of (Polynomial k))) b.left.hom
+  · obtain ⟨h, hh⟩ := exists_eq_constantSection H (AlgebraicGeometry.Spec (.of (Polynomial k))) b.left.hom
       (congrArg (fun f ↦ f.hom) (Over.w b))
     refine ⟨h, ?_⟩
     ext1
@@ -208,8 +210,8 @@ theorem bijective_structureSheaf_map_constantGroupSiteObject :
       (b : baseTerminal 𝒞 _ hS ⟶ constantGroupSiteObject 𝒞 _ hS H hH) =>
         (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s) =
       (Equiv.arrowCongr e (Equiv.refl _)) ∘
-        (fun (s : Γ((constantGroupScheme.{u} H (Spec (.of (Polynomial k)))).X.left, ⊤))
-          (h : H) ↦ Scheme.Γ.map (constantSection H _ h).op s) := by
+        (fun (s : Γ((constantGroupScheme.{u} H (AlgebraicGeometry.Spec (.of (Polynomial k)))).X.left, ⊤))
+          (h : H) ↦ AlgebraicGeometry.Scheme.Γ.map (constantSection H _ h).op s) := by
     funext s b
     conv_lhs => rw [← e.apply_symm_apply b]
     rfl
@@ -218,7 +220,7 @@ theorem bijective_structureSheaf_map_constantGroupSiteObject :
 
 /-- The constant group scheme `G_S` over `S = Spec k[x]` is affine. -/
 theorem isAffine_constantGroupSiteObject :
-    IsAffine ((BigFppfOver.toScheme 𝒞 _ hS).obj (constantGroupSiteObject 𝒞 _ hS H hH)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝒞 _ hS).obj (constantGroupSiteObject 𝒞 _ hS H hH)) :=
   isAffine_constantGroupScheme H _
 
 omit [Finite H] in
@@ -231,3 +233,4 @@ theorem natCard_baseTerminal_hom_constantGroupSiteObject :
 end Space
 
 end AlgebraicGeometry
+end Stacks

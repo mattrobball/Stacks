@@ -71,7 +71,7 @@ applicable to `α`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -91,11 +91,11 @@ the composite of the two identifications, and introduces nothing. It is what let
 in the *source* variable — a resolution substituted for `i_* 𝒪_Z`, as in [Stacks, Tag 08I0] or
 the representation theorem of [Stacks, Tag 08JH] — reach a statement about the right derived
 functor. -/
-def derivedHomSheafFromPushforwardStructureSheafIsoDerivedSheafHom :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedHomSheafFromPushforwardStructureSheafIsoDerivedSheafHom :
     S.derivedHomSheafFromPushforwardStructureSheaf ≅
       (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
   S.derivedModulePushforwardDerivedSheafHomExactSupportIso.symm ≪≫
     S.derivedSheafHomExactSupportPushforwardNatIso
 
@@ -111,7 +111,7 @@ bifunctor of [Stacks, Tag 08DH] at the derived pushforward of the structure shea
 abbrev derivedSheafHomPushforwardStructureSheaf : DerivedCategory X.Modules :=
   ((Stacks.SheafOfModules.derivedSheafHom (closedQuotient D).X.sheaf).obj
     (op ((modulePushforward (closedQuotient D).i).mapDerivedCategory.obj
-      (RingedSite.derivedStructureSheaf
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf
         (Stacks.SheafOfModules.ringedSite (closedQuotient D).Z.sheaf))))).obj
     ((DerivedCategory.singleFunctor X.Modules 0).obj (structureModule X))
 

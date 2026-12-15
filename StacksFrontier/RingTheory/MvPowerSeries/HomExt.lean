@@ -27,6 +27,7 @@ not determined by the constants and the variables alone.
 
 @[expose] public section
 
+namespace Stacks
 /-- Maps out of a power series ring into a separated ring are determined by the constants
 and variable, provided the variable maps into the ideal of separation. -/
 theorem powerSeries_hom_ext {R S : Type*} [CommRing R] [CommRing S]
@@ -84,3 +85,4 @@ theorem mvPowerSeries_hom_ext {R S : Type*} [CommRing R] [CommRing S]
       · simpa [e, ← MvPowerSeries.finSuccEquiv_X_succ] using hfX i.succ
     · simpa [e, ← MvPowerSeries.finSuccEquiv_X_zero] using hX 0
     · simpa [e, ← MvPowerSeries.finSuccEquiv_X_zero] using hfX 0
+end Stacks

@@ -16,9 +16,10 @@ and it is essentially surjective.
 * `Deformation.isSmooth_baseProjection_iff_of_equivalenceOver`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF uG vG
 
@@ -56,3 +57,4 @@ theorem isSmooth_baseProjection_iff_of_equivalenceOver
 end Deformation
 
 end
+end Stacks

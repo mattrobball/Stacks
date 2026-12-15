@@ -43,13 +43,13 @@ canonical map is multiplicative by the complex-level statement of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage AlgebraicGeometry.ProperSmoothDeRham
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens CategoryTheory.Prod
   Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans totalComplexPair)
@@ -61,8 +61,8 @@ open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cupPairing cupProductOnSpace cohomologyModule)
 open scoped TensorProduct
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u
 
@@ -121,10 +121,10 @@ theorem deRhamComparisonQ_multiplicative :
 the cup product of Cohomology, Section 0FKU followed by `RΓ` of the canonical map to the total
 tensor complex and of the wedge product. -/
 theorem deRhamCohomologyCup_eq_cupPairing (i j : ℤ)
-    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) i)
-    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) j) :
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) i)
+    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) j) :
     AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j ξ η =
       ((cupPairing (cupProductOnSpace (inverseImageBase f))
           (DerivedCategory.Q.obj (deRhamComplexModules f))
@@ -139,11 +139,11 @@ theorem deRhamCohomologyCup_eq_cupPairing (i j : ℤ)
           ((baseSections (inverseImageBase f)).map
             (DerivedCategory.Q.map (deRhamWedge f)))).hom (ξ ⊗ₜ η) := by
   have e := AlgebraicGeometry.SheafOfModules.canonicalPairingModule_eq
-    (AlgebraicGeometry.SheafOfModules.wedgeProduct (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))) i j
+    (AlgebraicGeometry.SheafOfModules.wedgeProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))) i j
   have e2 := AlgebraicGeometry.SheafOfModules.dgAction_regular_deRham
-    (Scheme.Hom.deRhamAlgebras f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
   exact congrArg (fun φ => φ.hom (ξ ⊗ₜ η)) (e.trans (congrArg
     (fun m => _ ≫ AlgebraicGeometry.SheafOfModules.cohomologyModuleMap (i + j) m) e2.symm))
 
@@ -152,25 +152,25 @@ theorem deRhamCohomologyCup_eq_cupPairing (i j : ℤ)
 modules, in which the cup product of Section 50.4 lives: the pullback of the abelian realization
 read through the comparison of the two realizations ([Stacks, Tag 01F1]). -/
 def deRhamPullbackSquare (m : ℤ) :
-    AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m →+
-      AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) m :=
+    AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m →+
+      AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) m :=
   ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m).inv ≫
-    Scheme.Hom.deRhamCohomologyPullback g' f f' g w m ≫
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m).inv ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m ≫
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f')
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
         m).hom).hom
 
 /-- **The pullback is the canonical map followed by the Leray identification**: on `H^m`, the
 canonical map `Ω^•_{X/S} ⟶ Rg₀_*Ω^•_{X'/S'}` followed by `H^m(X, Rg₀_* -) = H^m(X', -)`. This is
 the edge identity of the library. -/
 theorem deRhamPullbackSquare_eq_lerayMap (m : ℤ)
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare g' f' f g w m z =
       Stacks.Cohomology.LerayCupPairing.lerayMap (inverseImageBaseMap g' f' f g w)
         (DerivedCategory.Q.obj (deRhamComplexModules f')) m
@@ -178,8 +178,8 @@ theorem deRhamPullbackSquare_eq_lerayMap (m : ℤ)
           ((baseSections (inverseImageBase f)).map (deRhamComparisonQ g' f' f g w))).hom z) := by
   have h := deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback g' f' f g w m
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
         m).inv.hom z)
   rw [Iso.inv_hom_id_apply] at h
   exact h
@@ -237,10 +237,10 @@ theorem homologyMap_deRhamComparisonQ_multiplicative (n : ℤ)
 
 /-- The pullback of a cup product, through the canonical map and the relative cup product. -/
 theorem deRhamPullbackSquare_cup_eq (i j : ℤ)
-    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) i)
-    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) j) :
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) i)
+    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) j) :
     deRhamPullbackSquare g' f' f g w (i + j)
         (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j ξ η) =
       Stacks.Cohomology.LerayCupPairing.lerayMap (inverseImageBaseMap g' f' f g w)
@@ -285,10 +285,10 @@ theorem homologyMap_baseSections_comp_apply (Z : RingedSpace.{u, u}) (n : ℤ)
 
 /-- The cup product of two pulled-back classes, through the Leray identification. -/
 theorem deRhamCohomologyCup_deRhamPullbackSquare (i j : ℤ)
-    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) i)
-    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) j) :
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) i)
+    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) j) :
     AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j
         (deRhamPullbackSquare g' f' f g w i ξ) (deRhamPullbackSquare g' f' f g w j η) =
       ((DerivedCategory.homologyFunctor
@@ -324,10 +324,10 @@ The proof is the source's: the canonical map `Ω^•_{X/S} ⟶ Rg₀_*Ω^•_{X'
 pullback of differential forms and Tag 0FP3), and the relative cup product induces the cup
 product on cohomology through the Leray identification. -/
 theorem deRhamPullbackSquare_cup (i j : ℤ)
-    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) i)
-    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) j) :
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) i)
+    (η : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) j) :
     deRhamPullbackSquare g' f' f g w (i + j)
         (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j ξ η) =
       AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j

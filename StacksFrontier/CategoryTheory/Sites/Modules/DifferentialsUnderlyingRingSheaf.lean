@@ -30,7 +30,8 @@ forgetful functor from commutative rings to rings.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v v₁ u u₁ w₀
 
@@ -55,3 +56,4 @@ private abbrev explicitUnderlyingRingSheaf {C : Type u₁} [Category.{v₁} C]
 universe w
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

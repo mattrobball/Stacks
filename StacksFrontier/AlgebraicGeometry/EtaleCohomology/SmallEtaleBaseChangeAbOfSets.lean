@@ -302,7 +302,7 @@ as soon as the set-valued one is, by \
 `isIso_smallEtaleBaseChangeAb_of_isIso_smallEtaleSetBaseChange`."]
 public theorem isIso_smallEtaleBaseChangeAb_of_flat_geometricallyReduced (f : X ⟶ S)
     (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S) (sq : IsPullback h e f g)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f] :
+    [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f] :
     IsIso (smallEtaleBaseChangeAb f g h e sq.w) :=
   isIso_smallEtaleBaseChangeAb_of_isIso_smallEtaleSetBaseChange f g h e sq.w fun F ↦
     isIso_smallEtaleSetBaseChange_of_flat_geometricallyReduced.{u, 0} f h e g sq F

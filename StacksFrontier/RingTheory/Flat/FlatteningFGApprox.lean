@@ -40,13 +40,15 @@ finitely generated flattening ideal, which is `Module.FlatAtPointSituation.Flatt
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w x y
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type u} [CommRing A]
 
@@ -135,6 +137,7 @@ theorem map_factor_map_quotient_mk {K L : Ideal A} (h : K ≤ L) (I₀ : Ideal A
 end Ideal
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05LT for a quotient of the base.** Let `R → S` be essentially of finite
 presentation and let `M` be a finitely presented `S`-module. If the flatness condition of
@@ -143,7 +146,7 @@ over `R ⧸ K` for some finitely generated `K ⊆ I`. -/
 theorem exists_fg_isFlatAtPrimesOver {R : Type u} {Sr : Type v} {M : Type w} [CommRing R]
     [CommRing Sr] [Algebra R Sr] [AddCommGroup M] [Module R M] [Module Sr M]
     [IsScalarTower R Sr M] [Module.FinitePresentation Sr M] (J : Ideal Sr)
-    (hS : (algebraMap R Sr).EssentiallyOfFinitePresentation) (I₀ I : Ideal R)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R Sr))) (I₀ I : Ideal R)
     (hflat : Module.IsFlatAtPrimesOver (R := R) (S := Sr) (M := M) J (R ⧸ I)
       (I₀.map (Ideal.Quotient.mk I))) :
     ∃ K ≤ I, K.FG ∧ Module.IsFlatAtPrimesOver (R := R) (S := Sr) (M := M) J (R ⧸ K)
@@ -180,7 +183,7 @@ namespace FlatAtPointSituation
 presentation and `M` is a finitely presented `B`-module, every flattening ideal contains a
 finitely generated flattening ideal. -/
 theorem flattensFGApprox (S : FlatAtPointSituation.{u, v, w})
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] : S.FlattensFGApprox :=
   fun I hI ↦ Module.exists_fg_isFlatAtPrimesOver (maximalIdeal S.B) hS (maximalIdeal S.A) I hI
 
@@ -190,7 +193,7 @@ generated ideal `I ⊆ A` such that a local `A`-algebra `R` satisfies the condit
 `I R = 0`. -/
 theorem exists_fg_ideal_conditionOn_iff_map_eq_bot_of_essFP (S : FlatAtPointSituation.{u, v, w})
     (h₁ : S.FlattensSInf) (h₂ : S.FlattensKer.{u, v, w, x})
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] :
     ∃ I : Ideal S.A, I.FG ∧ ∀ R : LocalAlgCat.{u, x} S.A,
       S.Condition R ↔ Ideal.map (algebraMap S.A R) I = ⊥ :=
@@ -201,3 +204,4 @@ end FlatAtPointSituation
 end Module
 
 end
+end Stacks

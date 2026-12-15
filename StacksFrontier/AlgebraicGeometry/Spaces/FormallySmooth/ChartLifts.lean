@@ -44,16 +44,18 @@ between them.
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.SquareZeroLift
+open _root_.CategoryTheory Opposite Stacks.SquareZeroLift
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A' : Type u} [CommRing A'] {s₀ : Spec (.of A') ⟶ S} {hA' : B.Contains (Spec (.of A'))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A' : Type u} [CommRing A'] {s₀ : AlgebraicGeometry.Spec (.of A') ⟶ S} {hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : X ⟶ yoneda.obj (specOver B S hS s₀ A' hA')}
   {C : Type u} [CommRing C] [Algebra A' C] [InSite B C]
 
@@ -510,3 +512,4 @@ theorem transitionDiff_naturality (hφ : ChartUniqueLifts φ) [Algebra.FormallyS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

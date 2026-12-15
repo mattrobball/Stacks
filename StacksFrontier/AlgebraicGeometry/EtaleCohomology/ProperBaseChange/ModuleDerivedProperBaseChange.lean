@@ -59,8 +59,8 @@ and the base change maps and the comparisons of the forgetful functors are turne
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -234,13 +234,13 @@ theorem quasiIso_etaleAbelianBaseChange_comp_etaleModuleForget_of_isIso
   have hKU' : CochainComplex.plus _
       (((etaleModuleForgetAb.{u, w} Λ X').mapHomologicalComplex (ComplexShape.up ℤ)).obj L.obj) :=
     ⟨n₀', isStrictlyGE_forget_obj Λ _ n₀' hn₀'⟩
-  have hac : ∀ m : ℤ, (etaleAbelianDirectImage.{u, w} f).rightAcyclic
+  have hac : ∀ m : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, w} f)
       ((((etaleModuleForgetAb.{u, w} Λ X).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        I.obj).X m) := fun m =>
+        I.obj).X m)) := fun m =>
     rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj.{u, w} Λ f (I.obj.X m)
-  have hac' : ∀ m : ℤ, (etaleAbelianDirectImage.{u, w} f').rightAcyclic
+  have hac' : ∀ m : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, w} f')
       ((((etaleModuleForgetAb.{u, w} Λ X').mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        L.obj).X m) := fun m =>
+        L.obj).X m)) := fun m =>
     rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj.{u, w} Λ f' (L.obj.X m)
   have hq : QuasiIso ((NatIso.mapHomologicalComplex
       (etaleModuleForgetInverseImageIso.{u, w} Λ g') (ComplexShape.up ℤ)).hom.app I.obj ≫

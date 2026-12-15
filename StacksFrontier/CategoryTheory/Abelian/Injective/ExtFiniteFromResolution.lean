@@ -25,6 +25,7 @@ groups `Hom(𝒪, F[n])` of the derived category, as needed in the proof of Stac
 * `CategoryTheory.InjectiveResolution.moduleFinite_ext_of_moduleFinite_homology`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Abelian Opposite
@@ -32,6 +33,7 @@ open CategoryTheory CategoryTheory.Limits Abelian Opposite
 universe w v u
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {A : Type*} [CommRing A] {C : Type u} [Category.{v} C] [Abelian C] [Linear A C]
   [HasExt.{w} C] {X Y : C} (R : InjectiveResolution Y)
@@ -76,3 +78,4 @@ theorem moduleFinite_ext_of_moduleFinite_homology (n : ℕ)
 end CategoryTheory.InjectiveResolution
 
 end
+end Stacks

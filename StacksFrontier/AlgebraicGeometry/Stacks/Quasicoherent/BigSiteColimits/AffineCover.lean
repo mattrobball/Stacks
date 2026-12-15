@@ -75,15 +75,17 @@ any site.
 * [Stacks Project, Tag 003V](https://stacks.math.columbia.edu/tag/003V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The affine objects of a category over the big fppf category of schemes over `S`: those
@@ -96,13 +98,13 @@ abbrev affineObj : AffineObjects B S hS p → 𝒳 := Subtype.val
 
 /-- An affine object has affine underlying scheme. -/
 theorem isAffine_affineObj (i : AffineObjects B S hS p) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (affineObj B S hS p i))) := i.property
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (affineObj B S hS p i))) := i.property
 
 /-- **The affine objects cover the final object.**  For an object `x` of a category fibred in
 groupoids over the big fppf category of schemes over `S`, an affine open cover of the scheme
 underlying `p x` is an fppf covering family of the big site, and its members lift along `p` to
 a covering family of `x` for the inherited topology whose members are affine. -/
-theorem coversTop_affineObj (hp : p.IsFiberedInGroupoids) :
+theorem coversTop_affineObj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (BigFppfOver.associatedTopology B S hS p .fppf).CoversTop (affineObj B S hS p) := by
   classical
   intro W
@@ -110,16 +112,16 @@ theorem coversTop_affineObj (hp : p.IsFiberedInGroupoids) :
   obtain ⟨V, hV, hVU⟩ := exists_isCovering_tautologicallyEquivalent_openCover B
     (p.obj W).left (B.inclusion.obj (p.obj W).left).affineOpenCover.openCover
   obtain ⟨-, β, hβ⟩ := hVU
-  have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := by
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := by
     intro j
     obtain ⟨e, -⟩ := hβ j
-    have : IsAffine
+    have : AlgebraicGeometry.IsAffine
         ((B.inclusion.obj (p.obj W).left).affineOpenCover.openCover.X (β j)) := by
-      change IsAffine
-        (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X (β j)))
-      exact isAffine_Spec _
+      change AlgebraicGeometry.IsAffine
+        (AlgebraicGeometry.Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X (β j)))
+      exact AlgebraicGeometry.isAffine_Spec _
     have hIso : IsIso e.hom := e.isIso_hom
-    exact @IsAffine.of_isIso _ _ e.hom hIso inferInstance
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom hIso inferInstance
   -- The corresponding covering family of `p W` in the big fppf category over `S`.
   let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
@@ -147,7 +149,7 @@ theorem coversTop_affineObj (hp : p.IsFiberedInGroupoids) :
   have hfib : p.IsFibered := hp.isFibered
   have hcov : Sieve.ofArrows y φ ∈
       BigFppfOver.associatedTopology B S hS p .fppf W := by
-    refine (Functor.isInheritedTopology_inheritedTopology p
+    refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       (BigFppfOver.baseOverTopology B S hS .fppf) y φ hcart).2 ?_
     refine (BigFppfOver.baseOverTopology B S hS .fppf).superset_covering ?_ hBcover
     intro Z g hg
@@ -159,7 +161,7 @@ theorem coversTop_affineObj (hp : p.IsFiberedInGroupoids) :
   have hrange : Set.range y ⊆ Set.range (affineObj B S hS p) := by
     rintro x ⟨j, rfl⟩
     refine ⟨⟨y j, ?_⟩, rfl⟩
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
     rw [hdom j]
     exact hVaff j
   exact (BigFppfOver.associatedTopology B S hS p .fppf).superset_covering
@@ -169,7 +171,7 @@ theorem coversTop_affineObj (hp : p.IsFiberedInGroupoids) :
 localization equivalence of Stacks 06W0 the slice of `𝒳` at `x` is equivalent to the slice of
 the chosen category of schemes at the scheme underlying `p x`, and the chosen category of
 schemes is essentially small because of its size cutoff. -/
-theorem essentiallySmall_over (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem essentiallySmall_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
     EssentiallySmall.{u} (Over x) := by
   have := Stack.isEquivalence_overPost B S hS p hp x
   exact (essentiallySmall_congr
@@ -178,7 +180,7 @@ theorem essentiallySmall_over (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
 /-- Sheafification into abelian groups exists on the slice at any object of the associated site
 of a category fibred in groupoids over the big fppf category of schemes over `S`, because that
 slice is essentially small. -/
-theorem hasWeakSheafify_over (hp : p.IsFiberedInGroupoids) (τ : SiteKind) (x : 𝒳) :
+theorem hasWeakSheafify_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) (x : 𝒳) :
     HasWeakSheafify ((BigFppfOver.associatedTopology B S hS p τ).over x) AddCommGrpCat.{u} := by
   have := essentiallySmall_over B S hS p hp x
   let _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p τ).over x) AddCommGrpCat.{u} :=
@@ -188,7 +190,7 @@ theorem hasWeakSheafify_over (hp : p.IsFiberedInGroupoids) (τ : SiteKind) (x : 
 /-- Weak equivalences of abelian presheaves on the slice at any object of the associated site of
 a category fibred in groupoids over the big fppf category of schemes over `S` are the locally
 bijective maps, because that slice is essentially small. -/
-theorem wEqualsLocallyBijective_over (hp : p.IsFiberedInGroupoids) (τ : SiteKind) (x : 𝒳) :
+theorem wEqualsLocallyBijective_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) (x : 𝒳) :
     ((BigFppfOver.associatedTopology B S hS p τ).over x).WEqualsLocallyBijective
       AddCommGrpCat.{u} := by
   have := essentiallySmall_over B S hS p hp x
@@ -199,15 +201,15 @@ globally presented on the slice site at an affine object and that global present
 closed under colimits of shape `K`, the affine objects of a category fibred in groupoids over
 the big fppf category of schemes over `S` form a
 `Stacks.SheafOfModules.PresentingCover` for the structure sheaf of its associated fppf site. -/
-def presentingCoverOfAffine (hp : p.IsFiberedInGroupoids) (K : Type u) [Category.{u} K]
+def presentingCoverOfAffine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (K : Type u) [Category.{u} K]
     (hpres : ∀ M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf),
-      M.IsQuasicoherentOnSite →
-        ∀ i : AffineObjects B S hS p, (M.over (affineObj B S hS p i)).HasGlobalPresentation)
+      (SheafOfModules.IsQuasicoherentOnSite M) →
+        ∀ i : AffineObjects B S hS p, (SheafOfModules.HasGlobalPresentation (M.over (affineObj B S hS p i))))
     (hcolim : ∀ (i : AffineObjects B S hS p)
       (D : K ⥤ SheafOfModules.{u}
         ((ringStructureSheafCore B S hS p hp .fppf).over (affineObj B S hS p i)))
-      (c : Cocone D), IsColimit c → (∀ k, (D.obj k).HasGlobalPresentation) →
-        c.pt.HasGlobalPresentation) :
+      (c : Cocone D), IsColimit c → (∀ k, (SheafOfModules.HasGlobalPresentation (D.obj k))) →
+        (SheafOfModules.HasGlobalPresentation c.pt)) :
     Stacks.SheafOfModules.PresentingCover
       (ringStructureSheafCore B S hS p hp .fppf) K where
   I := AffineObjects B S hS p
@@ -221,3 +223,4 @@ def presentingCoverOfAffine (hp : p.IsFiberedInGroupoids) (K : Type u) [Category
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

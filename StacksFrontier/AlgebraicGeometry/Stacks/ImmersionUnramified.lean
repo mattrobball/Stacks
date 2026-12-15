@@ -41,15 +41,17 @@ unramifiedness is stable under composition by Stacks 03ZI.
 * [Stacks Project, Tag 0CIX](https://stacks.math.columbia.edu/tag/0CIX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0CIX.** An immersion of algebraic stacks over `S`, in the sense of Stacks 04YL,
@@ -69,42 +71,42 @@ theorem isUnramified_of_isImmersion (j : 𝒵 ⟶ 𝒳) (hj : IsImmersion B S hS
   refine ⟨isDM_of_isImmersion B S hS j hj, ?_⟩
   intro U V hU hV a b h η _hbsm hcompar
   -- the canonical 2-fibre product of the diagram's cospan, and the comparison to it
-  have hQ : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       b.hom j.hom
   have hket := hcompar
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) hQ
-    (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) hQ
+    (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
       (diagramCone B S hS j.hom a.hom b.hom h η))
   -- the apex of that product is representable by an algebraic space, by Stacks 0300
   obtain ⟨T, hT, ⟨eT₀⟩⟩ := Stack.isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒳.val
     (fibredCategory B S hS V) 𝒵.val b.hom.hom j.hom.hom hj.1
     (Stack.isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV)
   let eT : StacksRepresentableCFG.EquivalenceOver
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt.val.p
-    (presheafOfCategories (T ⋙ typeToCat)).p := eT₀
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt.val.p
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p := eT₀
   -- the first projection is a base change of the immersion along an algebraic space
   have hfst : Space.IsUnramified B S hS
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt
         (fibredCategory B S hS V) T V eT (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).fst) :=
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).fst) :=
     Stack.prop_representingMap_of_hasRelativeProperty B S hS P j.hom hj.1 hrel
       (fibredCategory B S hS V) b.hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) hQ
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom) hQ
       T V hT hV eT (StacksRepresentableCFG.EquivalenceOver.refl _)
   -- the comparison is étale, hence unramified
   have hkrep : IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
+      (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
         (diagramCone B S hS j.hom a.hom b.hom h η)).hom.hom :=
     Stack.isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS _
       (Stack.isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU) ⟨T, hT, ⟨eT⟩⟩
   have hcmp : Space.IsUnramified B S hS
       (representingMap B S hS (fibredCategory B S hS U)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt U T
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom j.hom).pt U T
         (StacksRepresentableCFG.EquivalenceOver.refl _) eT
-        (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
+        (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom j.hom
           (diagramCone B S hS j.hom a.hom b.hom h η)).hom) :=
     Space.isUnramified_of_isEtale B S hS
       (Stack.isEtale_representingMap_of_isRelativelyEtale B S hS _ hkrep U T hU hT
@@ -116,3 +118,4 @@ theorem isUnramified_of_isImmersion (j : 𝒵 ⟶ 𝒳) (hj : IsImmersion B S hS
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -35,13 +35,14 @@ field is finite. Only finite generation of the kernel of
 
 public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Binary coproducts of complete local algebras -/
 
 section
-open CategoryTheory Limits
-open scoped TensorProduct
+open _root_.CategoryTheory Limits
+open scoped _root_.TensorProduct
 universe u v w
 
 private noncomputable def extendAlgHom
@@ -566,3 +567,4 @@ instance instHasBinaryCoproducts {Λ : Type u} {k : Type w}
 end
 
 end Deformation
+end Stacks

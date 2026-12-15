@@ -44,7 +44,7 @@ The elided prefix is `Stacks.Blowup`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite Polynomial
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection degreeSection_eq_zero_iff)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection degreeSection_eq_zero_iff)
 open Stacks.LocalCohomology.UniformityIII (ambientSections)
 
 universe u

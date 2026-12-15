@@ -79,9 +79,10 @@ check actually consumes, and they avoid that comparison entirely: invertibility 
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
 
@@ -113,7 +114,7 @@ theorem derivedAssociatedModuleAdjunction_unit_app_quotient
       DerivedCategory.Qh.map
           ((HomotopyCategory.quotient (SheafOfModules.{u} S.ringCatSheaf)
             (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
               (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M)) ≫
         (derivedRestrictModuleUnit.{w, w} B S hS).app
@@ -140,10 +141,10 @@ theorem isIso_derivedAssociatedModuleAdjunction_unit_app_degreewise
           (ComplexShape.up ℤ)).obj M)))) :
     IsIso ((derivedAssociatedModuleAdjunction.{w, w} B S hS).unit.app
       (DerivedCategory.Q.obj M)) := by
-  have hu : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+  have hu : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
       (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M) := by
-    have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+    have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
         (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M).f n) := hM
     exact HomologicalComplex.Hom.isIso_of_components _
@@ -154,7 +155,7 @@ theorem isIso_derivedAssociatedModuleAdjunction_unit_app_degreewise
     have := hu
     have hq : IsIso ((HomotopyCategory.quotient (SheafOfModules.{u} S.ringCatSheaf)
         (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
             (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M)) :=
       Functor.map_isIso _ _
@@ -162,7 +163,7 @@ theorem isIso_derivedAssociatedModuleAdjunction_unit_app_degreewise
     have hqq : IsIso (DerivedCategory.Qh.map
         ((HomotopyCategory.quotient (SheafOfModules.{u} S.ringCatSheaf)
           (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
               (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).unit.app M))) :=
       Functor.map_isIso _ _
@@ -252,7 +253,7 @@ theorem derivedAssociatedModuleAdjunction_counit_app_quotient
         DerivedCategory.Qh.map
           ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheaf B S hS))
             (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
               (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app E)) :=
   derivedAssociatedModuleAdjunction_counit_app.{w} B S hS _
@@ -274,10 +275,10 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app_degreewise
         (ComplexShape.up ℤ)).obj E))) :
     IsIso ((derivedAssociatedModuleAdjunction.{w, w} B S hS).counit.app
       (DerivedCategory.Q.obj E)) := by
-  have hc : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+  have hc : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
       (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app E) := by
-    have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+    have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
         (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app E).f n) := hE
     exact HomologicalComplex.Hom.isIso_of_components _
@@ -294,7 +295,7 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app_degreewise
       Functor.map_isIso _ _
     have hq : IsIso ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheaf B S hS))
         (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
             (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app E)) :=
       Functor.map_isIso _ _
@@ -302,7 +303,7 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app_degreewise
     have hqq : IsIso (DerivedCategory.Qh.map
         ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheaf B S hS))
           (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               (F := restrictModuleOfSheaf B S hS) (G := associatedModuleOfSheaf B S hS)
               (associatedModuleAdjunction B S hS) (ComplexShape.up ℤ)).counit.app E))) :=
       Functor.map_isIso _ _
@@ -336,7 +337,7 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app_degreewise
 discharged by `AlgebraicGeometry.SmallEtale.isIso_counit'`. -/
 theorem isIso_derivedAssociatedModuleAdjunction_counit_app_of_isQuasicoherentOnSite
     (E : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (hE : ∀ n : ℤ, (E.X n).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.X n)))
     (hcomp : IsIso ((derivedRestrictModuleUnit.{w, w} B S hS).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheaf B S hS))
         (ComplexShape.up ℤ)).obj E))) :
@@ -354,7 +355,7 @@ second assertion of Stacks 07A5 at `ε`,
 Nothing is assumed beyond the two `CategoryTheory.HasDerivedCategory` instances. -/
 theorem isIso_derivedAssociatedModuleAdjunction_counit_app_of_isKInjective
     (E : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (hE : ∀ n : ℤ, (E.X n).IsQuasicoherentOnSite) (hK : E.IsKInjective) :
+    (hE : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.X n))) (hK : E.IsKInjective) :
     IsIso ((derivedAssociatedModuleAdjunction.{w, w} B S hS).counit.app
       (DerivedCategory.Q.obj E)) :=
   isIso_derivedAssociatedModuleAdjunction_counit_app_of_isQuasicoherentOnSite.{w} B S hS E hE
@@ -363,3 +364,4 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app_of_isKInjective
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

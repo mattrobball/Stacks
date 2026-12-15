@@ -90,7 +90,7 @@ theorem weaklyAssociatedPoints_tensorPullback_eq
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (hF : IsFlatOver f.toLRSHom.toShHom F) :
+    (hF : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     weaklyAssociatedPoints
         (((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(X.toLocallyRingedSpace.toRingedSpace).presheaf,

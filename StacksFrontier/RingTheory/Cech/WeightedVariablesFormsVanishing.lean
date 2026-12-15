@@ -44,9 +44,10 @@ statement is `Cech.WeightedVariables.exists_eq_cechD_of_neg_lt` for the weights
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial KaehlerDifferential
+open _root_.MvPolynomial _root_.KaehlerDifferential
 
 attribute [local instance] instVAddNatIntGradedLocalizedModule
 
@@ -70,11 +71,11 @@ instance : Module R (Forms R m n a) := inferInstance
 
 /-- The grading of `Ω^a_{A/R}` by weight, `dyⱼ` having weight one ([Stacks, Tag 0FU9]). -/
 abbrev formsGrading (e : ℤ) : Submodule R (Forms R m n a) :=
-  gradedDifferentialFormComponent (intGrading R m n) a e
+  KaehlerDifferential.gradedDifferentialFormComponent (intGrading R m n) a e
 
 /-- `Ω^a_{A/R}` is the internal direct sum of its weight components. -/
 theorem isInternal_formsGrading : DirectSum.IsInternal (formsGrading R m n a) :=
-  isInternal_gradedDifferentialFormComponent (intGrading R m n)
+  KaehlerDifferential.isInternal_gradedDifferentialFormComponent (intGrading R m n)
     (DirectSum.Decomposition.isInternal _) a
 
 /-- The decomposition of `Ω^a_{A/R}` into its weight components. -/
@@ -91,10 +92,10 @@ theorem smul_mem_formsGrading {i j : ℤ} {c : Ring R m n} (hc : c ∈ intGradin
   have hle : formsGrading R m n a j ≤
       (formsGrading R m n a (i + j)).comap
         ((LinearMap.lsmul (Ring R m n) (Forms R m n a) c).restrictScalars R) := by
-    rw [formsGrading, gradedDifferentialFormComponent_le_iff]
+    rw [formsGrading, KaehlerDifferential.gradedDifferentialFormComponent_le_iff]
     intro degree b hsum
     rw [Submodule.mem_comap, LinearMap.restrictScalars_apply, LinearMap.lsmul_apply, smul_smul]
-    have h := smul_ιMulti_D_mem_gradedDifferentialFormComponent (intGrading R m n)
+    have h := KaehlerDifferential.smul_ιMulti_D_mem_gradedDifferentialFormComponent (intGrading R m n)
       (Fin.cons (i + degree 0) fun k => degree k.succ)
       (Fin.cons (c * (b 0 : Ring R m n)) fun k => (b k.succ : Ring R m n))
       (fun k => by
@@ -154,7 +155,7 @@ theorem formsBasis_mem (s : Set.powersetCard (Fin m ⊕ Fin n) a) :
   let := varOrder m n
   rw [formsBasis_apply, ← one_smul (Ring R m n) (exteriorPower.ιMulti _ _ _)]
   let v := Finset.orderEmbOfFin (s : Finset (Fin m ⊕ Fin n)) s.property
-  have h := smul_ιMulti_D_mem_gradedDifferentialFormComponent (intGrading R m n)
+  have h := KaehlerDifferential.smul_ιMulti_D_mem_gradedDifferentialFormComponent (intGrading R m n)
     (Fin.cons 0 fun k => (Sum.elim (0 : Fin m → ℤ) 1 (v k) : ℤ))
     (Fin.cons 1 fun k => (X (v k) : Ring R m n))
     (fun k => by
@@ -249,7 +250,7 @@ variable {S : Type u} [CommRing S] {r : ℕ} (f : Fin r → S) {M N : Type u} [A
   [Module S M] [AddCommGroup N] [Module S N]
 
 /-- The component of the induced map on a Čech term is the induced map on the component. -/
-theorem cechTermMap_apply (g : M →ₗ[S] N) (p : ℕ) (z : cechTerm f M p)
+theorem cechTermMap_apply (g : M →ₗ[S] N) (p : ℕ) (z : Root.Cech.cechTerm f M p)
     (s : {s : Finset (Fin r) // s.card = p}) :
     cechTermMap f g p z s = cechModMap f g s.val (z s) := by
   classical
@@ -285,7 +286,7 @@ omit [AddSubgroupClass υ N] [SetLike.GradedSMul 𝒜 𝒩] in
 /-- A linear map raising weights by `δ` raises the weights of Čech cochains by `δ`. -/
 theorem cechTermMap_mem_gradedCechTerm (g : M →ₗ[S] N) (δ : ℤ)
     (hg : ∀ j x, x ∈ ℳ j → g x ∈ 𝒩 (j + δ)) {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) {e : ℤ}
-    {p : ℕ} {z : cechTerm f M p} (hz : z ∈ gradedCechTerm 𝒜 ℳ f e p) :
+    {p : ℕ} {z : Root.Cech.cechTerm f M p} (hz : z ∈ gradedCechTerm 𝒜 ℳ f e p) :
     cechTermMap f g p z ∈ gradedCechTerm 𝒜 𝒩 f (e + δ) p := fun s => by
   rw [cechTermMap_apply]
   exact cechModMap_mem_gradedPiece f g δ hg s.val (SetLike.prod_mem_graded 𝒜 c f fun i _ => hc i)
@@ -309,7 +310,7 @@ variable {R : Type u} [CommRing R] {m n a : ℕ}
 /-- **In the Čech complex of the forms, a cocycle of positive weight is a coboundary of the same
 weight.** -/
 theorem forms_exists_eq_cechD (w : ℤ) (hw : 1 ≤ w) (p : ℕ)
-    {z : cechTerm (yVar R m n) (Forms R m n a) (p + 1)}
+    {z : Root.Cech.cechTerm (yVar R m n) (Forms R m n a) (p + 1)}
     (hz : z ∈ gradedCechTerm (natGrading R m n) (formsGrading R m n a) (yVar R m n) w (p + 1))
     (hdz : cechD (yVar R m n) (Forms R m n a) (p + 1) z = 0) :
     ∃ β ∈ gradedCechTerm (natGrading R m n) (formsGrading R m n a) (yVar R m n) w p,
@@ -406,9 +407,9 @@ theorem decompose_eq_zero_of_mem_posPart {t : Finset (Fin n)}
 /-- **In the Čech complex of the forms, a cocycle whose components lie in the positive part is the
 coboundary of a cochain whose components lie in the positive part.** -/
 theorem forms_exists_eq_cechD_of_posPart (q : ℕ)
-    (z : cechTerm (yVar R m n) (Forms R m n a) (q + 2)) (hz : ∀ s, z s ∈ posPart R m n a s.val)
+    (z : Root.Cech.cechTerm (yVar R m n) (Forms R m n a) (q + 2)) (hz : ∀ s, z s ∈ posPart R m n a s.val)
     (hdz : cechD (yVar R m n) (Forms R m n a) (q + 2) z = 0) :
-    ∃ w : cechTerm (yVar R m n) (Forms R m n a) (q + 1),
+    ∃ w : Root.Cech.cechTerm (yVar R m n) (Forms R m n a) (q + 1),
       (∀ s, w s ∈ posPart R m n a s.val) ∧ cechD (yVar R m n) (Forms R m n a) (q + 1) w = z := by
   classical
   obtain ⟨T, y, hy, hyz, hsum⟩ := exists_sum_mem_gradedCechTerm (natGrading R m n)
@@ -435,7 +436,7 @@ theorem forms_exists_eq_cechD_of_posPart (q : ℕ)
       (yVar R m n) (c := fun _ => 1) (yVar_mem R m n) (q + 2 + 1) T _
       (fun d hd => cechD_mem_gradedCechTerm (natGrading R m n) (formsGrading R m n a)
         (yVar R m n) (c := fun _ => 1) (yVar_mem R m n) d (q + 2) (hy d)) hdz he
-  have hex : ∀ e ∈ T.filter (1 ≤ ·), ∃ β : cechTerm (yVar R m n) (Forms R m n a) (q + 1),
+  have hex : ∀ e ∈ T.filter (1 ≤ ·), ∃ β : Root.Cech.cechTerm (yVar R m n) (Forms R m n a) (q + 1),
       (∀ s, β s ∈ posPart R m n a s.val) ∧ cechD (yVar R m n) (Forms R m n a) (q + 1) β = y e := by
     intro e he
     obtain ⟨he, hpos⟩ := Finset.mem_filter.1 he
@@ -459,3 +460,4 @@ theorem forms_exists_eq_cechD_of_posPart (q : ℕ)
 end Cech.WeightedVariables
 
 end
+end Stacks

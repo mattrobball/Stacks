@@ -32,6 +32,7 @@ of them meet.
 * [Stacks Project, Tag 02ND](https://stacks.math.columbia.edu/tag/02ND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -39,8 +40,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- An affine open carrying a nonzero section of `I` is nonempty. -/
 theorem nonempty_of_ne_zero_ideal_section (U : X.affineOpens) (a : I.ideal U)
@@ -60,7 +62,7 @@ theorem exists_ne_zero_mem_range_blowUpAffineChart (x : blowUp I) :
   refine ⟨U, a, fun hzero ↦ ?_, z, hz⟩
   exact (isEmpty_spec_blowUpAffineChartRing_of_eq_zero I U a hzero).elim z
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- On an affine open carrying a nonzero section of `I`, the affine blowup algebra is a domain:
 the section is a nonzerodivisor, so the localization at it is a domain, and the blowup algebra
@@ -69,7 +71,7 @@ theorem isDomain_blowUpAffineChartRing (U : X.affineOpens) (a : I.ideal U)
     (ha : (a : X.presheaf.obj (.op U.val)) ≠ 0) :
     IsDomain (blowUpAffineChartRing I U a) := by
   have : Nonempty U.val := nonempty_of_ne_zero_ideal_section I U a ha
-  have : IsDomain (X.presheaf.obj (.op U.val)) := IsIntegral.component_integral U.val
+  have : IsDomain (X.presheaf.obj (.op U.val)) := AlgebraicGeometry.IsIntegral.component_integral U.val
   have : IsDomain (Localization.Away (a : X.presheaf.obj (.op U.val))) :=
     Localization.Away.isDomain ha
   infer_instance
@@ -77,10 +79,10 @@ theorem isDomain_blowUpAffineChartRing (U : X.affineOpens) (a : I.ideal U)
 /-- A standard affine chart at a nonzero section of the centre is integral. -/
 theorem isIntegral_spec_blowUpAffineChartRing (U : X.affineOpens) (a : I.ideal U)
     (ha : (a : X.presheaf.obj (.op U.val)) ≠ 0) :
-    IsIntegral (Spec (.of (blowUpAffineChartRing I U a))) :=
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of (blowUpAffineChartRing I U a))) :=
   have := nonempty_of_ne_zero_ideal_section I U a ha
   have := isDomain_blowUpAffineChartRing I U a ha
-  (affine_isIntegral_iff (.of (blowUpAffineChartRing I U a))).2 inferInstance
+  (AlgebraicGeometry.affine_isIntegral_iff (.of (blowUpAffineChartRing I U a))).2 inferInstance
 
 /-- The generic point of a standard affine chart at a nonzero section of the centre maps to the
 generic point of `X`: the canonical map `Γ(X, U) → Γ(X, U)[I(U)/a]` is injective, so it pulls
@@ -89,41 +91,41 @@ theorem blowUpToBase_genericPoint_blowUpAffineChart (U : X.affineOpens) (a : I.i
     (ha : (a : X.presheaf.obj (.op U.val)) ≠ 0) :
     haveI := isIntegral_spec_blowUpAffineChartRing I U a ha
     blowUpToBase I (blowUpAffineChart I U a
-      (genericPoint (Spec (.of (blowUpAffineChartRing I U a))))) = genericPoint X := by
+      (genericPoint (AlgebraicGeometry.Spec (.of (blowUpAffineChartRing I U a))))) = genericPoint X := by
   have := isIntegral_spec_blowUpAffineChartRing I U a ha
   have : Nonempty U.val := nonempty_of_ne_zero_ideal_section I U a ha
-  have hR : IsDomain (X.presheaf.obj (.op U.val)) := IsIntegral.component_integral U.val
+  have hR : IsDomain (X.presheaf.obj (.op U.val)) := AlgebraicGeometry.IsIntegral.component_integral U.val
   have hB : IsDomain (blowUpAffineChartRing I U a) := isDomain_blowUpAffineChartRing I U a ha
   have hmap : Function.Injective
       (algebraMap (X.presheaf.obj (.op U.val)) (blowUpAffineChartRing I U a)) := fun p q hpq ↦
     IsLocalization.injective (Localization.Away (a : X.presheaf.obj (.op U.val)))
       (Submonoid.powers_le.mpr (mem_nonZeroDivisors_of_ne_zero ha)) (congrArg Subtype.val hpq)
-  have hspec : Spec.map (CommRingCat.ofHom
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (X.presheaf.obj (.op U.val)) (blowUpAffineChartRing I U a)))
-      (genericPoint (Spec (.of (blowUpAffineChartRing I U a)))) =
-      genericPoint (Spec (.of (X.presheaf.obj (.op U.val)))) := by
+      (genericPoint (AlgebraicGeometry.Spec (.of (blowUpAffineChartRing I U a)))) =
+      genericPoint (AlgebraicGeometry.Spec (.of (X.presheaf.obj (.op U.val)))) := by
     change PrimeSpectrum.comap _ _ = _
-    rw [genericPoint_eq_bot_of_affine (CommRingCat.of (blowUpAffineChartRing I U a)),
-      genericPoint_eq_bot_of_affine (CommRingCat.of (X.presheaf.obj (.op U.val)))]
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of (blowUpAffineChartRing I U a)),
+      AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of (X.presheaf.obj (.op U.val)))]
     refine PrimeSpectrum.ext (Ideal.ext fun p ↦ ?_)
     change (algebraMap (X.presheaf.obj (.op U.val)) (blowUpAffineChartRing I U a) p = 0) ↔ p = 0
     exact ⟨fun hp ↦ hmap (hp.trans (map_zero _).symm), fun hp ↦ hp ▸ map_zero _⟩
   have hcomp := congrArg (fun f ↦ f (genericPoint
-    (Spec (.of (blowUpAffineChartRing I U a))))) (blowUpAffineChart_comp_blowUpToBase I U a)
-  simp only [Scheme.Hom.comp_apply] at hcomp
+    (AlgebraicGeometry.Spec (.of (blowUpAffineChartRing I U a))))) (blowUpAffineChart_comp_blowUpToBase I U a)
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hcomp
   rw [hcomp, hspec]
-  exact genericPoint_eq_of_isOpenImmersion (U.property.isoSpec.inv ≫ U.val.ι)
+  exact AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion (U.property.isoSpec.inv ≫ U.val.ι)
 
 /-- The generic point of `X` lies outside the centre, as soon as the centre is nonzero. -/
 theorem genericPoint_notMem_supportSet (hI : I ≠ ⊥) : genericPoint X ∉ I.supportSet := by
   intro hη
-  refine hI (Scheme.IdealSheafData.support_eq_top_iff.mp (TopologicalSpace.Closeds.ext ?_))
+  refine hI (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff.mp (TopologicalSpace.Closeds.ext ?_))
   refine Set.eq_univ_of_univ_subset ?_
   rw [← genericPoint_closure X]
   exact closure_minimal (Set.singleton_subset_iff.mpr hη) I.support.isClosed
 
 /-- The range of a morphism from a preirreducible scheme is preirreducible. -/
-private theorem isPreirreducible_range_of_preirreducibleSpace {Y Z : Scheme.{u}}
+private theorem isPreirreducible_range_of_preirreducibleSpace {Y Z : AlgebraicGeometry.Scheme.{u}}
     [PreirreducibleSpace Y] (f : Y ⟶ Z) : IsPreirreducible (Set.range f) := by
   simpa only [Set.image_univ] using (PreirreducibleSpace.isPreirreducible_univ (X := Y)).image f
     (continuousOn_univ.mpr f.continuous)
@@ -131,17 +133,17 @@ private theorem isPreirreducible_range_of_preirreducibleSpace {Y Z : Scheme.{u}}
 /-- **Stacks Project, Tag 02ND.** The blowup of an integral scheme in a nonzero quasi-coherent
 ideal is integral. -/
 @[stacks 02ND, ega "II 8.1.4" "(i) integrality, blowup"]
-theorem isIntegral_blowUp (hI : I ≠ ⊥) : IsIntegral (blowUp I) := by
+theorem isIntegral_blowUp (hI : I ≠ ⊥) : AlgebraicGeometry.IsIntegral (blowUp I) := by
   classical
   set U : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ with hUdef
   set V : (blowUp I).Opens := blowUpToBase I ⁻¹ᵁ U with hVdef
   have hηU : genericPoint X ∈ U := genericPoint_notMem_supportSet I hI
   have : Nonempty U.toScheme := ⟨⟨genericPoint X, hηU⟩⟩
-  have : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral U.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion U.ι
   have hiso : IsIso (blowUpToBase I ∣_ U) := isIso_blowUp_restrict_compl_support I
-  have hVint : IsIntegral V.toScheme := IsIntegral.of_isIso (asIso (blowUpToBase I ∣_ U)).inv
+  have hVint : AlgebraicGeometry.IsIntegral V.toScheme := AlgebraicGeometry.IsIntegral.of_isIso (asIso (blowUpToBase I ∣_ U)).inv
   have hVirr : IsPreirreducible (V : Set (blowUp I)) := by
-    simpa only [Scheme.Opens.range_ι] using isPreirreducible_range_of_preirreducibleSpace V.ι
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using isPreirreducible_range_of_preirreducibleSpace V.ι
   -- Every nonempty open of the blowup meets the inverse image of the complement of the centre:
   -- it meets some chart at a nonzero section, and so does that inverse image.
   have hmeetV : ∀ O : Set (blowUp I), IsOpen O → O.Nonempty → (V ∩ O : Set (blowUp I)).Nonempty
@@ -152,7 +154,7 @@ theorem isIntegral_blowUp (hI : I ≠ ⊥) : IsIntegral (blowUp I) := by
     have hRirr := isPreirreducible_range_of_preirreducibleSpace (blowUpAffineChart I W a)
     have hRV : (Set.range (blowUpAffineChart I W a) ∩ (V : Set (blowUp I))).Nonempty := by
       refine ⟨blowUpAffineChart I W a
-        (genericPoint (Spec (.of (blowUpAffineChartRing I W a)))), ⟨_, rfl⟩, ?_⟩
+        (genericPoint (AlgebraicGeometry.Spec (.of (blowUpAffineChartRing I W a)))), ⟨_, rfl⟩, ?_⟩
       change blowUpToBase I (blowUpAffineChart I W a _) ∈ U
       rw [blowUpToBase_genericPoint_blowUpAffineChart I W a ha]
       exact hηU
@@ -169,9 +171,10 @@ theorem isIntegral_blowUp (hI : I ≠ ⊥) : IsIntegral (blowUp I) := by
   have hirr : IrreducibleSpace (blowUp I) := by
     rw [irreducibleSpace_def]
     exact ⟨Set.univ_nonempty, hpre.isPreirreducible_univ⟩
-  exact (isIntegral_iff_irreducibleSpace_and_isReduced (blowUp I)).2
+  exact (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced (blowUp I)).2
     ⟨hirr, isReduced_blowUp I⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

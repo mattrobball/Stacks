@@ -124,13 +124,15 @@ On faithfulness:
 * [Stacks 09YL](https://stacks.math.columbia.edu/tag/09YL)
 -/
 
+namespace Stacks
 namespace CategoryTheory.Sites.InverseSystem
+open scoped _root_.CategoryTheory
 
 section
 
 universe w' w v u u₁ u₂ u₃
-open CategoryTheory
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory
+open CategoryTheory _root_.CategoryTheory Limits
 
 namespace Stacks.Sites.ColimitSite
 
@@ -1049,3 +1051,4 @@ end
 end
 
 end CategoryTheory.Sites.InverseSystem
+end Stacks

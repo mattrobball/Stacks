@@ -170,9 +170,9 @@ beyond what is already available: the degree `i` term of a mapping cone is
 `K^{i+1} ⊞ L^i`. -/
 theorem isFlat_biprod (M N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u}
   R))
-    (hM : SheafOfModules.IsFlat.{u, u, u, u} (O := R) M)
-    (hN : SheafOfModules.IsFlat.{u, u, u, u} (O := R) N) :
-    SheafOfModules.IsFlat.{u, u, u, u} (O := R) (M ⊞ N) := by
+    (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) M)
+    (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) N) :
+    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) (M ⊞ N) := by
   let g : ULift.{u, 0} WalkingPair →
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R) :=
     fun i ↦ WalkingPair.casesOn i.down M N
@@ -180,7 +180,7 @@ theorem isFlat_biprod (M N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ri
     (by rintro ⟨⟨⟩⟩ <;> assumption)
   have := Stacks.SheafOfModules.FlatCoproduct.hasColimitsOfShape_discrete.{u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf R) (ULift.{u, 0} WalkingPair)
-  exact SheafOfModules.IsFlat.of_iso R ((HasColimit.isoOfEquivalence (F := Discrete.functor g)
+  exact AlgebraicGeometry.SheafOfModules.IsFlat.of_iso R ((HasColimit.isoOfEquivalence (F := Discrete.functor g)
     (G := pair M N) (Discrete.equivalence Equiv.ulift) (Iso.refl _)) ≪≫
       (biprod.isoCoprod M N).symm) hcop
 
@@ -196,7 +196,7 @@ section MappingCone
 
 universe v₁ u₁ w₁
 
-variable {Y : RingedSite.{u₁, v₁, w₁}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [HasSheafify Y.J AddCommGrpCat.{w₁}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w₁}]
@@ -249,14 +249,14 @@ theorem isKFlat_mappingCone
 
 end MappingCone
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)]
     [Y.J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -292,7 +292,7 @@ noncomputable instance derivedPullback_commShift :
 instance derivedPullbackComparisonCommShift :
     NatTrans.CommShift
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullbackComparison f) ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift
+  CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullback f)
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullbackComparison f)
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -324,11 +324,11 @@ theorem isIso_derivedPullbackComparison_app_of_kFlat_of_flat
         (Stacks.SheafOfModules.Tensor.sheafTensor_additive.{w, w, w, w, w} Y.O)
         (Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{w, w, w, w, w} Y.O)
         inferInstance K)
-    (hflat : ∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) :
+    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) :
     IsIso ((Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullbackComparison f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
   let := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{w, w, w, w, w} Y.O
-  LeftDerivedByResolutions.isIso_app_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat (Y := Y))
@@ -348,7 +348,7 @@ degreewise pullback. -/
 theorem isIso_derivedPullbackComparison_app_of_boundedAbove_of_flat
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hbound : ∃ n : ℤ, K.IsStrictlyLE n)
-    (hflat : ∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) :
+    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) :
     IsIso ((Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullbackComparison f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
   let := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{w, w, w, w, w} Y.O
@@ -369,16 +369,16 @@ theorem derivedPullback_isTriangulated :
   let P : ObjectProperty (HomotopyCategory
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ)) :=
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat (Y := Y)
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, hK, s, hs⟩ :=
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat (Y := Y) M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ DerivedCategory.Qh) (W.inverseImage P.ι)
   have hiso : ∀ M, P M → IsIso

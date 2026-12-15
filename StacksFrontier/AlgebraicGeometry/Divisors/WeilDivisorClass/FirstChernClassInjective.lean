@@ -89,7 +89,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ReflexiveModules
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X : _root_.AlgebraicGeometry.Scheme.{u}}
 
@@ -146,22 +146,22 @@ end Stacks.AlgebraicGeometry.ReflexiveModules
 
 namespace AlgebraicGeometry
 
-attribute [local instance] schemePicardGroupAddCommGroup
+attribute [local instance] Stacks.AlgebraicGeometry.schemePicardGroupAddCommGroup
 
 variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
 
 /-- The structure sheaf is invertible as a module over itself, in the spelling the Weil divisor
 class of Tag 0BE6 is stated at; the mathematics is `Stacks.SheafOfModules.isInvertible_unit`,
 crossed by the existing comparison of the two spellings of invertibility. -/
-instance isInvertible_structureModule :
-    SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
+instance _root_.Stacks.AlgebraicGeometry.isInvertible_structureModule :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (Stacks.Divisors.structureModule X) :=
   (Stacks.SheafOfModules.isInvertible_unit _ _).toAlgebraicGeometry _ _ _
 
 omit [IsLocallyNoetherian X] in
 /-- The canonical map from the local ring at a point to the function field is the specialization
 map of the structure sheaf towards the generic point. -/
-theorem algebraMap_functionField_eq_stalkSpecializes (x : X) (r : X.presheaf.stalk x) :
+theorem _root_.Stacks.AlgebraicGeometry.algebraMap_functionField_eq_stalkSpecializes (x : X) (r : X.presheaf.stalk x) :
     algebraMap (X.presheaf.stalk x) X.functionField r =
       X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes (Set.mem_univ x)) r :=
   rfl
@@ -170,7 +170,7 @@ theorem algebraMap_functionField_eq_stalkSpecializes (x : X) (r : X.presheaf.sta
 `Stacks.AlgebraicGeometry.ReflexiveModules.structStalkLinearEquiv` at the generic point, read at
 the module structure of the generic stalk of an `𝒪_X`-module, which is the one the extension
 criterion of Tag 0AY7 is stated at. -/
-def genericStructStalkEquiv :
+def _root_.Stacks.AlgebraicGeometry.genericStructStalkEquiv :
     (Stacks.Divisors.structureModule X).presheaf.stalk (genericPoint X) ≃ₗ[X.functionField]
       X.functionField :=
   structStalkLinearEquiv X (genericPoint X)
@@ -178,9 +178,9 @@ def genericStructStalkEquiv :
 omit [IsLocallyNoetherian X] in
 /-- The identification of the generic stalk of the structure sheaf with the function field
 commutes with specialization from the generic point. -/
-theorem genericStructStalkEquiv_stalkSpecializes {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.genericStructStalkEquiv_stalkSpecializes {x : X}
     (m : (Stacks.Divisors.structureModule X).presheaf.stalk x) :
-    genericStructStalkEquiv X
+    Stacks.AlgebraicGeometry.genericStructStalkEquiv X
         ((Stacks.Divisors.structureModule X).presheaf.stalkSpecializes
           ((genericPoint_spec X).specializes (Set.mem_univ x)) m)
       = X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes (Set.mem_univ x))
@@ -192,11 +192,11 @@ theorem genericStructStalkEquiv_stalkSpecializes {x : X}
 /-- **An invertible `𝒪_X`-module on an integral locally Noetherian scheme is reflexive.** Its
 stalks are free of rank one, by `Stacks.Divisors.isTrivializedNear_of_isInvertible`, hence
 reflexive as modules over the local rings; that is condition (2) of Tag 0AY5. -/
-theorem isReflexive_of_isInvertible (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] : IsReflexive L := by
-  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := ‹_›
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
-  refine (isReflexive_iff_stalk_isReflexive_or_depth_two X L).2 fun x => Or.inl ?_
+theorem _root_.Stacks.AlgebraicGeometry.isReflexive_of_isInvertible (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] : IsReflexive L := by
+  have hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := ‹_›
+  have : (Stacks.Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
+  refine (Stacks.AlgebraicGeometry.isReflexive_iff_stalk_isReflexive_or_depth_two X L).2 fun x => Or.inl ?_
   obtain ⟨W, hxW, e, hb⟩ := Stacks.Divisors.isTrivializedNear_of_isInvertible L x
   exact Module.equiv (LinearEquiv.ofBijective
     (LinearMap.toSpanSingleton (X.presheaf.stalk x) (L.presheaf.stalk x)
@@ -212,8 +212,8 @@ image of `F_x` at every point `x` whose local ring has dimension one.
 The extension criterion `AlgebraicGeometry.exists_lift_toReflexiveHull_iff_codimension_one`
 produces a map into the reflexive hull of `F`, and reflexivity of `F` makes the canonical map
 `F ⟶ F^∨∨` an isomorphism. -/
-theorem exists_hom_of_mapsTo_stalkSpecializes [IsNormal X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] (hF : IsReflexive F)
+theorem _root_.Stacks.AlgebraicGeometry.exists_hom_of_mapsTo_stalkSpecializes [Stacks.AlgebraicGeometry.IsNormal X] (F G : X.Modules)
+    [Stacks.Root.SheafOfModules.IsCoherent F] [Stacks.Root.SheafOfModules.IsCoherent G] (hF : IsReflexive F)
     (T : G.presheaf.stalk (genericPoint X) →ₗ[X.functionField]
       F.presheaf.stalk (genericPoint X))
     (hT : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
@@ -223,7 +223,7 @@ theorem exists_hom_of_mapsTo_stalkSpecializes [IsNormal X] (F G : X.Modules)
         (Set.range (F.presheaf.stalkSpecializes
           ((genericPoint_spec X).specializes (Set.mem_univ x))))) :
     ∃ f : G ⟶ F, ∀ m, stalkMapOfHom f (genericPoint X) m = T m := by
-  obtain ⟨e, he⟩ := (exists_lift_toReflexiveHull_iff_codimension_one X F G T).2 hT
+  obtain ⟨e, he⟩ := (Stacks.AlgebraicGeometry.exists_lift_toReflexiveHull_iff_codimension_one X F G T).2 hT
   have hiso : IsIso (toReflexiveHull F).val := hF
   refine ⟨e ≫ inv (toReflexiveHull F).val, fun m => ?_⟩
   have step1 : stalkMapOfHom (e ≫ inv (toReflexiveHull F).val) (genericPoint X) m
@@ -251,12 +251,12 @@ theorem exists_hom_of_mapsTo_stalkSpecializes [IsNormal X] (F G : X.Modules)
 invertible module is reflexive, hence torsion free by Tag 0AY2, and a local section of a torsion
 free module whose germ at the generic point vanishes is zero — that is the equivalence of Tag
 0AXR. -/
-theorem hom_ext_of_genericStalk {F G : X.Modules}
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property G] (f g : F ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.hom_ext_of_genericStalk {F G : X.Modules}
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property G] (f g : F ⟶ G)
     (h : ∀ m, stalkMapOfHom f (genericPoint X) m = stalkMapOfHom g (genericPoint X) m) :
     f = g := by
-  have hqc : G.IsQuasicoherent := isQuasicoherent_of_isInvertible G
-  have hG : IsTorsionFree G := isTorsionFree_of_isReflexive G (isReflexive_of_isInvertible X G)
+  have hqc : G.IsQuasicoherent := Stacks.AlgebraicGeometry.isQuasicoherent_of_isInvertible G
+  have hG : IsTorsionFree G := isTorsionFree_of_isReflexive G (Stacks.AlgebraicGeometry.isReflexive_of_isInvertible X G)
   refine Scheme.Modules.hom_ext f g fun U => ConcreteCategory.hom_ext _ _ fun s => ?_
   refine sub_eq_zero.mp (hG U (Scheme.Modules.Hom.app f U s - Scheme.Modules.Hom.app g U s) ?_)
   by_cases hU : Nonempty U
@@ -271,26 +271,26 @@ theorem hom_ext_of_genericStalk {F G : X.Modules}
     have hgen : G.presheaf.germ U (genericPoint X) hη
         (Scheme.Modules.Hom.app f U s - Scheme.Modules.Hom.app g U s) = 0 := by
       rw [map_sub, hgerm f, hgerm g, h, sub_self]
-    exact ((torsion_section_tfae X G U
+    exact ((Stacks.AlgebraicGeometry.torsion_section_tfae X G U
       (Scheme.Modules.Hom.app f U s - Scheme.Modules.Hom.app g U s)).out 3 2).mp hgen
   · exact fun x hx => absurd (⟨⟨x, hx⟩⟩ : Nonempty U) hU
 
 /-! ### The normalized generic vector at a codimension-one point -/
 
-variable (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+variable (L : X.Modules) [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 -- An invertible module is quasi-coherent; registered locally as an instance so that the generic
 -- value of a meromorphic section, which is read through the comparison isomorphism of Tag 01X5
 -- part (2) and therefore needs quasi-coherence, is available from invertibility alone.
-attribute [local instance] isQuasicoherent_of_isInvertible
+attribute [local instance] Stacks.AlgebraicGeometry.isQuasicoherent_of_isInvertible
 
 omit [IsLocallyNoetherian X] in
 /-- **A nonzero element of the generic stalk of an invertible module is a stalk basis.** The
 generic stalk is free of rank one over the function field, so any nonzero element generates
 it. -/
-theorem isStalkBasis_genericPoint_of_ne_zero {v : L.presheaf.stalk (genericPoint X)}
+theorem _root_.Stacks.AlgebraicGeometry.isStalkBasis_genericPoint_of_ne_zero {v : L.presheaf.stalk (genericPoint X)}
     (hv : v ≠ 0) : Stacks.Divisors.IsStalkBasis L (genericPoint X) v := by
-  obtain ⟨e, hbe⟩ := exists_isStalkBasis_genericPoint X L
+  obtain ⟨e, hbe⟩ := Stacks.AlgebraicGeometry.exists_isStalkBasis_genericPoint X L
   obtain ⟨b, hb⟩ := hbe.surjective v
   replace hb : b • e = v := hb
   have hb0 : b ≠ 0 := fun h0 => hv (by rw [← hb, h0, zero_smul])
@@ -307,26 +307,26 @@ The coordinate `a` of `s` against a generator `m` of `L_ξ` has `ord_ξ(a)` equa
 vanishing of `s`, by Tag 02SF, so `c⁻¹ a` has order of vanishing zero at `ξ` and is therefore
 the image of a unit, by
 `Stacks.AlgebraicGeometry.UnitsNormalProper.exists_isUnit_of_ord_eq_zero`. -/
-theorem exists_isUnit_smul_stalkSpecializes_eq [IsNormal X] (s : MeromorphicSection X.sheaf L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) (c : X.functionField) (hc : c ≠ 0)
-    (Z : PrimeDivisor X)
-    (hord : orderOfVanishingMeromorphic X L s hs Z = X.ord c Z.genericPoint) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isUnit_smul_stalkSpecializes_eq [Stacks.AlgebraicGeometry.IsNormal X] (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) (c : X.functionField) (hc : c ≠ 0)
+    (Z : Stacks.AlgebraicGeometry.PrimeDivisor X)
+    (hord : Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic X L s hs Z = X.ord c Z.genericPoint) :
     ∃ m : L.presheaf.stalk Z.genericPoint,
       Submodule.span (X.presheaf.stalk Z.genericPoint) {m} = ⊤ ∧
         ∃ u : X.presheaf.stalk Z.genericPoint, IsUnit u ∧
-          c⁻¹ • meromorphicGenericValue X L s =
+          c⁻¹ • Stacks.AlgebraicGeometry.meromorphicGenericValue X L s =
             algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField u •
               L.presheaf.stalkSpecializes
                 ((genericPoint_spec X).specializes (Set.mem_univ Z.genericPoint)) m := by
-  obtain ⟨m, hm, a, ha⟩ := (orderOfVanishingMeromorphicData X L s hs Z).property.1
-  have hval : meromorphicGenericValue X L s =
+  obtain ⟨m, hm, a, ha⟩ := (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X L s hs Z).property.1
+  have hval : Stacks.AlgebraicGeometry.meromorphicGenericValue X L s =
       a • L.presheaf.stalkSpecializes
         ((genericPoint_spec X).specializes (Set.mem_univ Z.genericPoint)) m :=
-    meromorphicGenericValue_eq X L s _ ha
+    Stacks.AlgebraicGeometry.meromorphicGenericValue_eq X L s _ ha
   have ha0 : a ≠ 0 := fun h0 =>
-    meromorphicGenericValue_ne_zero X L s hs (by rw [hval, h0, zero_smul])
-  have horda : orderOfVanishingMeromorphic X L s hs Z = X.ord a Z.genericPoint :=
-    (orderOfVanishingMeromorphicData X L s hs Z).property.2 m hm a ha
+    Stacks.AlgebraicGeometry.meromorphicGenericValue_ne_zero X L s hs (by rw [hval, h0, zero_smul])
+  have horda : Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic X L s hs Z = X.ord a Z.genericPoint :=
+    (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X L s hs Z).property.2 m hm a ha
   have hinv0 : c⁻¹ * a ≠ 0 := mul_ne_zero (inv_ne_zero hc) ha0
   have hsum : X.ord c Z.genericPoint + X.ord (c⁻¹ * a) Z.genericPoint =
       X.ord a Z.genericPoint := by
@@ -352,32 +352,32 @@ vector `v = f⁻¹ · s_η` is a stalk basis of `L_η`, and
 `v` respect the codimension-one lattices in both directions, and
 `AlgebraicGeometry.exists_hom_of_mapsTo_stalkSpecializes` turns them into morphisms of
 `𝒪_X`-modules, mutually inverse because they are so on generic stalks. -/
-theorem nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero [IsNormal X]
-    (h : weilDivisorClassOfInvertibleSheaf X L = 0) :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero [Stacks.AlgebraicGeometry.IsNormal X]
+    (h : Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf X L = 0) :
     Nonempty (L ≅ Stacks.Divisors.structureModule X) := by
-  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := ‹_›
-  have hLcoh : L.IsCoherent :=
+  have hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := ‹_›
+  have hLcoh : (Stacks.Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
-  have hOcoh : (Stacks.Divisors.structureModule X).IsCoherent :=
+  have hOcoh : (Stacks.Root.SheafOfModules.IsCoherent (Stacks.Divisors.structureModule X)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
-  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral X L
-  obtain ⟨f, hf⟩ := (mk_eq_zero_iff X (weilDivisorOfMeromorphicSection X L s hs)).1
-    ((weilDivisorClassOfInvertibleSheaf_eq X L s hs).symm.trans h)
+  obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.exists_isRegularMeromorphicSection_of_isIntegral X L
+  obtain ⟨f, hf⟩ := (Stacks.AlgebraicGeometry.mk_eq_zero_iff X (Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection X L s hs)).1
+    ((Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf_eq X L s hs).symm.trans h)
   set c : X.functionField := (Stacks.Chow.rationalFunctionsEquivFunctionField X).val
     (f : Stacks.Chow.rationalFunctions X) with hcdef
   have hc : c ≠ 0 :=
     (f.isUnit.map (Stacks.Chow.rationalFunctionsEquivFunctionField X).val.toRingHom).ne_zero
-  have hordZ : ∀ Z : PrimeDivisor X,
-      orderOfVanishingMeromorphic X L s hs Z = X.ord c Z.genericPoint := fun Z => by
-    rw [← weilDivisorOfMeromorphicSection_apply X L s hs Z, ← hf, principalDivisor_apply]
+  have hordZ : ∀ Z : Stacks.AlgebraicGeometry.PrimeDivisor X,
+      Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic X L s hs Z = X.ord c Z.genericPoint := fun Z => by
+    rw [← Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection_apply X L s hs Z, ← hf, Stacks.AlgebraicGeometry.principalDivisor_apply]
   -- the normalized generic vector, and the stalk basis of the generic stalk it provides
-  set v : L.presheaf.stalk (genericPoint X) := c⁻¹ • meromorphicGenericValue X L s with hvdef
-  have hv : v ≠ 0 := fun h0 => meromorphicGenericValue_ne_zero X L s hs
+  set v : L.presheaf.stalk (genericPoint X) := c⁻¹ • Stacks.AlgebraicGeometry.meromorphicGenericValue X L s with hvdef
+  have hv : v ≠ 0 := fun h0 => Stacks.AlgebraicGeometry.meromorphicGenericValue_ne_zero X L s hs
     ((smul_eq_zero.mp h0).resolve_left (inv_ne_zero hc))
   set E : X.functionField ≃ₗ[X.functionField] L.presheaf.stalk (genericPoint X) :=
     LinearEquiv.ofBijective
       (LinearMap.toSpanSingleton X.functionField (L.presheaf.stalk (genericPoint X)) v)
-      (isStalkBasis_genericPoint_of_ne_zero X L hv) with hEdef
+      (Stacks.AlgebraicGeometry.isStalkBasis_genericPoint_of_ne_zero X L hv) with hEdef
   have hE (z : X.functionField) : E z = z • v := rfl
   -- at a codimension-one point the normalized vector is a unit multiple of a generator
   have hgen : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
@@ -390,9 +390,9 @@ theorem nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero [IsNormal
     have hx : coheight x = 1 := by
       rw [ringKrullDim_stalk_eq_coheight] at hdim
       exact WithBot.coe_injective hdim
-    obtain ⟨Z, rfl⟩ : ∃ Z : PrimeDivisor X, Z.genericPoint = x :=
-      ⟨PrimeDivisor.ofCoheightOne x hx, PrimeDivisor.genericPoint_ofCoheightOne x hx⟩
-    exact exists_isUnit_smul_stalkSpecializes_eq X L s hs c hc Z (hordZ Z)
+    obtain ⟨Z, rfl⟩ : ∃ Z : Stacks.AlgebraicGeometry.PrimeDivisor X, Z.genericPoint = x :=
+      ⟨Stacks.AlgebraicGeometry.PrimeDivisor.ofCoheightOne x hx, Stacks.AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x hx⟩
+    exact Stacks.AlgebraicGeometry.exists_isUnit_smul_stalkSpecializes_eq X L s hs c hc Z (hordZ Z)
   -- multiplication by `v` carries the local ring at a codimension-one point into the stalk
   have hSrange : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
       ∀ r : X.presheaf.stalk x,
@@ -404,8 +404,8 @@ theorem nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero [IsNormal
     obtain ⟨m, -, u, -, hvu⟩ := hgen x hdim
     refine ⟨(r * u) • m, ?_⟩
     rw [Stacks.ModuleStalkSpecialization.stalkSpecializes_smul, hvu,
-      ← algebraMap_functionField_eq_stalkSpecializes,
-      ← algebraMap_functionField_eq_stalkSpecializes, map_mul, smul_smul]
+      ← Stacks.AlgebraicGeometry.algebraMap_functionField_eq_stalkSpecializes,
+      ← Stacks.AlgebraicGeometry.algebraMap_functionField_eq_stalkSpecializes, map_mul, smul_smul]
   -- the coordinate against `v` carries the stalk into the local ring
   have hTrange : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
       ∀ n : L.presheaf.stalk x,
@@ -419,37 +419,37 @@ theorem nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero [IsNormal
     obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (hm ▸ Submodule.mem_top (x := n))
     refine ⟨r * w, ?_⟩
     refine (E.symm_apply_eq.mpr ?_).symm
-    rw [← algebraMap_functionField_eq_stalkSpecializes, hE, hvu, smul_smul, ← map_mul, mul_assoc,
-      mul_comm w u, hw, mul_one, algebraMap_functionField_eq_stalkSpecializes,
+    rw [← Stacks.AlgebraicGeometry.algebraMap_functionField_eq_stalkSpecializes, hE, hvu, smul_smul, ← map_mul, mul_assoc,
+      mul_comm w u, hw, mul_one, Stacks.AlgebraicGeometry.algebraMap_functionField_eq_stalkSpecializes,
       ← Stacks.ModuleStalkSpecialization.stalkSpecializes_smul, hr]
   -- the two morphisms of modules, and the two composites
-  obtain ⟨p, hp⟩ := exists_hom_of_mapsTo_stalkSpecializes X (Stacks.Divisors.structureModule X) L
-    (isReflexive_of_isInvertible X (Stacks.Divisors.structureModule X))
-    ((genericStructStalkEquiv X).symm.toLinearMap.comp E.symm.toLinearMap) (by
+  obtain ⟨p, hp⟩ := Stacks.AlgebraicGeometry.exists_hom_of_mapsTo_stalkSpecializes X (Stacks.Divisors.structureModule X) L
+    (Stacks.AlgebraicGeometry.isReflexive_of_isInvertible X (Stacks.Divisors.structureModule X))
+    ((Stacks.AlgebraicGeometry.genericStructStalkEquiv X).symm.toLinearMap.comp E.symm.toLinearMap) (by
       rintro x hdim - ⟨n, rfl⟩
       obtain ⟨t, ht⟩ := hTrange x hdim n
-      refine ⟨(structStalkLinearEquiv X x).symm t, (genericStructStalkEquiv X).injective ?_⟩
-      refine (genericStructStalkEquiv_stalkSpecializes X _).trans ?_
+      refine ⟨(structStalkLinearEquiv X x).symm t, (Stacks.AlgebraicGeometry.genericStructStalkEquiv X).injective ?_⟩
+      refine (Stacks.AlgebraicGeometry.genericStructStalkEquiv_stalkSpecializes X _).trans ?_
       rw [LinearEquiv.apply_symm_apply]
-      exact ht.trans ((genericStructStalkEquiv X).apply_symm_apply _).symm)
-  obtain ⟨q, hq⟩ := exists_hom_of_mapsTo_stalkSpecializes X L (Stacks.Divisors.structureModule X)
-    (isReflexive_of_isInvertible X L)
-    (E.toLinearMap.comp (genericStructStalkEquiv X).toLinearMap) (by
+      exact ht.trans ((Stacks.AlgebraicGeometry.genericStructStalkEquiv X).apply_symm_apply _).symm)
+  obtain ⟨q, hq⟩ := Stacks.AlgebraicGeometry.exists_hom_of_mapsTo_stalkSpecializes X L (Stacks.Divisors.structureModule X)
+    (Stacks.AlgebraicGeometry.isReflexive_of_isInvertible X L)
+    (E.toLinearMap.comp (Stacks.AlgebraicGeometry.genericStructStalkEquiv X).toLinearMap) (by
       rintro x hdim - ⟨n, rfl⟩
-      have hcompat : (E.toLinearMap.comp (genericStructStalkEquiv X).toLinearMap)
+      have hcompat : (E.toLinearMap.comp (Stacks.AlgebraicGeometry.genericStructStalkEquiv X).toLinearMap)
             ((Stacks.Divisors.structureModule X).presheaf.stalkSpecializes
               ((genericPoint_spec X).specializes (Set.mem_univ x)) n)
           = X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes (Set.mem_univ x))
               (structStalkLinearEquiv X x n) • v :=
-        (congrArg E (genericStructStalkEquiv_stalkSpecializes X n)).trans (hE _)
+        (congrArg E (Stacks.AlgebraicGeometry.genericStructStalkEquiv_stalkSpecializes X n)).trans (hE _)
       exact Set.mem_of_eq_of_mem hcompat (hSrange x hdim (structStalkLinearEquiv X x n)))
-  refine ⟨⟨p, q, hom_ext_of_genericStalk X _ _ fun m => ?_,
-    hom_ext_of_genericStalk X _ _ fun m => ?_⟩⟩
+  refine ⟨⟨p, q, Stacks.AlgebraicGeometry.hom_ext_of_genericStalk X _ _ fun m => ?_,
+    Stacks.AlgebraicGeometry.hom_ext_of_genericStalk X _ _ fun m => ?_⟩⟩
   · rw [stalkMapOfHom_comp_apply, hp, hq, stalkMapOfHom_id_apply]
-    change E (genericStructStalkEquiv X ((genericStructStalkEquiv X).symm (E.symm m))) = m
+    change E (Stacks.AlgebraicGeometry.genericStructStalkEquiv X ((Stacks.AlgebraicGeometry.genericStructStalkEquiv X).symm (E.symm m))) = m
     rw [LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
   · rw [stalkMapOfHom_comp_apply, hq, hp, stalkMapOfHom_id_apply]
-    change (genericStructStalkEquiv X).symm (E.symm (E (genericStructStalkEquiv X m))) = m
+    change (Stacks.AlgebraicGeometry.genericStructStalkEquiv X).symm (E.symm (E (Stacks.AlgebraicGeometry.genericStructStalkEquiv X m))) = m
     rw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
 /-! ### Injectivity of the first Chern class -/
@@ -463,22 +463,22 @@ class of `L`, and
 `AlgebraicGeometry.nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero` then makes
 `L` isomorphic to `𝒪_X`, which is triviality of the Picard class. -/
 @[stacks 0BE8, ega "IV 21.6.10" "(i), integral case", sga "2 XI 3.8" "partial"]
-theorem picardToWeilDivisorClassGroup_injective [IsNormal X] :
-    Function.Injective (picardToWeilDivisorClassGroup X) := by
+theorem _root_.Stacks.AlgebraicGeometry.picardToWeilDivisorClassGroup_injective [Stacks.AlgebraicGeometry.IsNormal X] :
+    Function.Injective (Stacks.AlgebraicGeometry.picardToWeilDivisorClassGroup X) := by
   intro cx cy hxy
   refine sub_eq_zero.mp ?_
   obtain ⟨L, hL, hLc⟩ := Stacks.SheafOfModules.exists_picardClass_eq X.sheaf.obj
     X.ringCatSheaf.property (cx - cy)
-  have hLinv : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
+  have hLinv : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry _ _ _
-  have hzero : picardToWeilDivisorClassGroup X (cx - cy) = 0 := by
+  have hzero : Stacks.AlgebraicGeometry.picardToWeilDivisorClassGroup X (cx - cy) = 0 := by
     rw [map_sub, hxy, sub_self]
-  have hker : weilDivisorClassOfInvertibleSheaf X L = 0 := by
-    rw [← weilDivisorClassOfPicardClass_picardClass X L, hLc]
+  have hker : Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf X L = 0 := by
+    rw [← Stacks.AlgebraicGeometry.weilDivisorClassOfPicardClass_picardClass X L, hLc]
     exact hzero
   rw [← hLc]
   exact (Stacks.SheafOfModules.picardClass_eq_zero_iff X.sheaf.obj X.ringCatSheaf.property L
-    hL).mpr (nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero X L hker)
+    hL).mpr (Stacks.AlgebraicGeometry.nonempty_iso_unit_of_weilDivisorClassOfInvertibleSheaf_eq_zero X L hker)
 
 end AlgebraicGeometry
 

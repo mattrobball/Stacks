@@ -40,6 +40,7 @@ degree `-∞` handles the zero module, whose computing polynomial is zero.
 
 @[expose] public section
 
+namespace Stacks
 open Filter Polynomial
 
 /-- The Hilbert–Samuel multiplicity `e_I(M, d)`: `d !` times the coefficient of degree `d`
@@ -68,3 +69,4 @@ multiplicity is zero. -/
 public noncomputable abbrev Ideal.hilbertSamuelMultiplicityOfModule {R : Type*} [CommRing R]
     [IsLocalRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] : ℚ :=
   Ideal.hilbertSamuelMultiplicity I M ((Module.hilbertSamuelDegree R M).unbotD 0)
+end Stacks

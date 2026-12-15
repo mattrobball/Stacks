@@ -89,19 +89,21 @@ chart ring.
 * [Stacks Project, Tag 083U](https://stacks.math.columbia.edu/tag/083U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A cartesian square of algebraic spaces is detected on the underlying presheaves: the
 inclusion of the algebraic spaces into the presheaves on the big fppf site is fully faithful,
@@ -233,9 +235,9 @@ by the image of a generator of its defining ideal on a chart of `A'` below it. -
 private theorem definingIdealAt_preimage_eq_span_map (f : X ⟶ A) (b : A' ⟶ A)
     (Z : ClosedSubspaces B S hS A'.obj)
     (W : SmallEtale B S hS (strictTransformPullback B S hS f b).obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (V : SmallEtale B S hS A'.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (q : W.obj.left ⟶ V.obj.left)
     (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ (strictTransformPullbackToBlowUp B S hS f b).hom)
     (a : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
@@ -260,9 +262,9 @@ The inverse image of a closed subspace is cut out on a chart by the extension of
 theorem definingIdealAt_preimage_iterSum_eq_span (f : X ⟶ A) (b : A' ⟶ A)
     (E : ClosedSubspaces B S hS A'.obj) (n : ℕ)
     (W : SmallEtale B S hS (strictTransformPullback B S hS f b).obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (V : SmallEtale B S hS A'.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (q : W.obj.left ⟶ V.obj.left)
     (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ (strictTransformPullbackToBlowUp B S hS f b).hom)
     (m : V ⟶ (⟨CostructuredArrow.mk (atlasHom B S hS A'), atlasHom_etale B S hS A'⟩ :
@@ -283,9 +285,9 @@ the exponent. -/
 theorem definingIdealAt_preimage_eq_span (f : X ⟶ A) (b : A' ⟶ A)
     (E : ClosedSubspaces B S hS A'.obj)
     (W : SmallEtale B S hS (strictTransformPullback B S hS f b).obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (V : SmallEtale B S hS A'.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (q : W.obj.left ⟶ V.obj.left)
     (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ (strictTransformPullbackToBlowUp B S hS f b).hom)
     (a : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
@@ -333,14 +335,14 @@ theorem surjective_supportedSectionsMap_val_app_of_span (f : X ⟶ A) (b : A' �
     (C : ShortComplex (Modules.{u, u} B S hS X.obj X.property))
     (hC : ∀ (Y P : AlgebraicSpaces B S hS) (t : Y ⟶ A) (pX : P ⟶ X) (pY : P ⟶ Y),
       IsPullback pX pY f t → (C.map (modulePullback B S hS pX)).ShortExact)
-    (hq1 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₁).IsQuasicoherentOnSite)
-    (hq2 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₂).IsQuasicoherentOnSite)
-    (hq3 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₃).IsQuasicoherentOnSite)
+    (hq1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₁)))
+    (hq2 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₂)))
+    (hq3 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₃)))
     (W : SmallEtale B S hS (strictTransformPullback B S hS f b).obj)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (aW : chartRing B S hS (strictTransformPullback B S hS f b).obj
       (strictTransformPullback B S hS f b).property W)
     (hzl : chartPointsMap W ⁻¹' exceptionalPreimageSet B S hS f b E.val =
@@ -429,12 +431,12 @@ theorem surjective_supportedSectionsMap_val_app (f : X ⟶ A) (b : A' ⟶ A)
     (C : ShortComplex (Modules.{u, u} B S hS X.obj X.property))
     (hC : ∀ (Y P : AlgebraicSpaces B S hS) (t : Y ⟶ A) (pX : P ⟶ X) (pY : P ⟶ Y),
       IsPullback pX pY f t → (C.map (modulePullback B S hS pX)).ShortExact)
-    (hq1 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₁).IsQuasicoherentOnSite)
-    (hq2 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₂).IsQuasicoherentOnSite)
-    (hq3 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₃).IsQuasicoherentOnSite)
+    (hq1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₁)))
+    (hq2 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₂)))
+    (hq3 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₃)))
     (W : SmallEtale B S hS (strictTransformPullback B S hS f b).obj)
     (hW : HasPrincipalChartDiagram B S hS (strictTransformPullbackToBlowUp B S hS f b) E W) :
     Function.Surjective ((supportedSectionsMap (exceptionalPreimageSet B S hS f b E.val)
@@ -468,12 +470,12 @@ theorem isLocallySurjective_supportedSectionsMap (f : X ⟶ A) (b : A' ⟶ A)
     (C : ShortComplex (Modules.{u, u} B S hS X.obj X.property))
     (hC : ∀ (Y P : AlgebraicSpaces B S hS) (t : Y ⟶ A) (pX : P ⟶ X) (pY : P ⟶ Y),
       IsPullback pX pY f t → (C.map (modulePullback B S hS pX)).ShortExact)
-    (hq1 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₁).IsQuasicoherentOnSite)
-    (hq2 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₂).IsQuasicoherentOnSite)
-    (hq3 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₃).IsQuasicoherentOnSite) :
+    (hq1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₁)))
+    (hq2 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₂)))
+    (hq3 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₃))) :
     Presheaf.IsLocallySurjective
       (SmallEtale.topology B S hS (strictTransformPullback B S hS f b).obj)
       ((PresheafOfModules.toPresheaf
@@ -496,12 +498,12 @@ theorem epi_supportedSectionsMap (f : X ⟶ A) (b : A' ⟶ A)
     (C : ShortComplex (Modules.{u, u} B S hS X.obj X.property))
     (hC : ∀ (Y P : AlgebraicSpaces B S hS) (t : Y ⟶ A) (pX : P ⟶ X) (pY : P ⟶ Y),
       IsPullback pX pY f t → (C.map (modulePullback B S hS pX)).ShortExact)
-    (hq1 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₁).IsQuasicoherentOnSite)
-    (hq2 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₂).IsQuasicoherentOnSite)
-    (hq3 : ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
-      C.X₃).IsQuasicoherentOnSite) :
+    (hq1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₁)))
+    (hq2 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₂)))
+    (hq3 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
+      C.X₃))) :
     Epi (supportedSectionsMap (exceptionalPreimageSet B S hS f b E.val)
       ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).map C.g)) :=
   Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _
@@ -512,3 +514,4 @@ end Epi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

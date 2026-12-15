@@ -50,15 +50,17 @@ quasi-compact quasi-separated case of part (1) of [Stacks, Tag 08D5] — give th
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
-open AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
+open _root_.Stacks.AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,8 +72,8 @@ functor `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` that the right edge of the sq
 It exists because `Rf_*` carries quasi-coherent cohomology to quasi-coherent cohomology, which is
 part (1) of [Stacks, Tag 08D5],
 `AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs`. -/
-public def qcqsDerivedQuasicoherentPushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] :
+public def qcqsDerivedQuasicoherentPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y] :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB
@@ -85,8 +87,8 @@ public def qcqsDerivedQuasicoherentPushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- **The defining property of the restriction**: forgetting quasi-coherence after
 `AlgebraicGeometry.qcqsDerivedQuasicoherentPushforward` gives the inclusion followed by the
 unbounded derived direct image. -/
-public def qcqsDerivedQuasicoherentPushforwardCompιIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] :
+public def qcqsDerivedQuasicoherentPushforwardCompιIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y] :
     qcqsDerivedQuasicoherentPushforward f ⋙
         (DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent Y.ringCatSheaf)).ι ≅
@@ -104,10 +106,10 @@ quasi-compact; so `f` is quasi-compact and quasi-separated and
 `AlgebraicGeometry.qcqsDerivedQuasicoherentPushforward` applies. It is the right edge of the
 square of [Stacks, Tag 0CRX],
 `AlgebraicGeometry.derivedQuasicoherentComparisonSquareOfAffineDiagonal`. -/
-public def affineDiagonalDerivedQuasicoherentPushforward {X Y : Scheme.{u}}
+public def affineDiagonalDerivedQuasicoherentPushforward {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [CompactSpace Y]
-    [IsAffineHom (pullback.diagonal (terminal.from X))]
-    [IsAffineHom (pullback.diagonal (terminal.from Y))] (f : X ⟶ Y) :
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from Y))] (f : X ⟶ Y) :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB
@@ -121,10 +123,11 @@ factorisation of the unbounded derived direct image through the complexes with q
 cohomology; they differ only in the witness of part (1) of [Stacks, Tag 08D5] used to build it,
 and that witness is a `Prop`. -/
 public theorem qcqsDerivedQuasicoherentPushforward_eq_derivedQuasicoherentPushforward
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] [CompactSpace Y] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] [CompactSpace Y] :
     qcqsDerivedQuasicoherentPushforward f = derivedQuasicoherentPushforward f :=
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

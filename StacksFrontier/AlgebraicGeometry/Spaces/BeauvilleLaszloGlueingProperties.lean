@@ -59,10 +59,11 @@ pair, but are stated for a glueing pair as in the source.
 * [Stacks Project, Tag 0F9R](https://stacks.math.columbia.edu/tag/0F9R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -334,3 +335,4 @@ theorem etale_iff_baseChange (f : R) (hglue : IsGlueingPair (algebraMap R R') f)
 end BeauvilleLaszlo
 
 end
+end Stacks

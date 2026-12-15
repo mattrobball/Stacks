@@ -39,9 +39,10 @@ spelling of the component structure sheaf by `isRightAdjointPushforwardComponent
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u
 
@@ -99,3 +100,4 @@ noncomputable def componentModuleLowerShriekIsoSheafification :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

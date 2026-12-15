@@ -106,8 +106,8 @@ theorem comapOpenImmersionMap_comp_subschemeι :
 /-- The comparison morphism of an integral closed subscheme with integral inverse image is
 dominant: it is an open immersion with nonempty source into an irreducible scheme, so its image is
 a nonempty open subset, hence dense. -/
-theorem isDominant_comapOpenImmersionMap (hW : IsIntegral W.subscheme)
-    (hW' : IsIntegral (W.comap j).subscheme) : IsDominant (comapOpenImmersionMap j W) := by
+theorem isDominant_comapOpenImmersionMap (hW : AlgebraicGeometry.IsIntegral W.subscheme)
+    (hW' : AlgebraicGeometry.IsIntegral (W.comap j).subscheme) : IsDominant (comapOpenImmersionMap j W) := by
   have := hW
   have := hW'
   rw [isDominant_iff]
@@ -117,8 +117,8 @@ theorem isDominant_comapOpenImmersionMap (hW : IsIntegral W.subscheme)
 closed subscheme `W ⊆ X`, along an open immersion `j : U ⟶ X` for which that inverse image is
 again integral. It is the restriction of rational functions of Stacks 01RU along the comparison
 morphism, which is a dominant open immersion of integral schemes. -/
-def comapRationalFunctionUnit (hW : IsIntegral W.subscheme)
-    (hW' : IsIntegral (W.comap j).subscheme) (g : (rationalFunctions W.subscheme)ˣ) :
+def comapRationalFunctionUnit (hW : AlgebraicGeometry.IsIntegral W.subscheme)
+    (hW' : AlgebraicGeometry.IsIntegral (W.comap j).subscheme) (g : (rationalFunctions W.subscheme)ˣ) :
     (rationalFunctions (W.comap j).subscheme)ˣ :=
   letI := hW
   letI := hW'
@@ -147,7 +147,7 @@ the support of `W`. At such a point the two orders of vanishing agree, which is
 morphism. -/
 theorem principalDivisorPushforward_comap_opensι (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (V : X.Opens) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) (hW' : IsIntegral (W.comap V.ι).subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) (hW' : AlgebraicGeometry.IsIntegral (W.comap V.ι).subscheme)
     (g : (rationalFunctions W.subscheme)ˣ) (y : (V : Scheme.{u})) :
     principalDivisorPushforward C (V.ι ≫ f) (W.comap V.ι) hW'
         (comapRationalFunctionUnit V.ι W hW hW' g) y =
@@ -211,7 +211,7 @@ theorem flatPullbackFactorsThroughRationalEquivalence_of_opensι (C : ChowSituat
     exact hx ▸ hxV
   -- The surviving inverse images are integral closed subschemes of `V`.
   have hW' : ∀ jj : {j : J // genericPointOf (W j) (hW j) ∈ V},
-      IsIntegral ((W jj.val).comap V.ι).subscheme := by
+      AlgebraicGeometry.IsIntegral ((W jj.val).comap V.ι).subscheme := by
     intro jj
     have hmem : genericPointOf (W jj.val) (hW jj.val) ∈ Set.range V.ι.base := by
       rw [Scheme.Opens.range_ι]

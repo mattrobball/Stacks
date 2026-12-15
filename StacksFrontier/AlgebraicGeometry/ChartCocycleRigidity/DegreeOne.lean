@@ -185,18 +185,18 @@ the image of the smaller chart.** Its declared type is the domain of Tag 01NO's 
 comparison read over the whole smaller chart. -/
 public def resDegreeSection (k : ℕ) (c : (A.grading U) k) :
     ((Scheme.Modules.restrictFunctor (projInclusionMap A W U h hW hU)).obj
-      (twistingSheaf (A.grading U) (k : ℤ))).val.obj (op ⊤) :=
-  (twistingSheaf (A.grading U) (k : ℤ) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))).val.obj (op ⊤) :=
+  (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ) :
       (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map (homOfLE le_top).op
-    (degreeSection (A.grading U) k c)
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)
 
 /-- Its defining equation: it is the restriction of the homogeneous global section to the image of
 the whole smaller chart. -/
 public theorem resDegreeSection_eq (k : ℕ) (c : (A.grading U) k) :
     resDegreeSection A W U h hW hU k c =
-      (twistingSheaf (A.grading U) (k : ℤ) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ) :
           (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map (homOfLE le_top).op
-        (degreeSection (A.grading U) k c) :=
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c) :=
   rfl
 
 /-- The defining equation of `resDegreeSection`, with the inclusion of opens a free argument: the
@@ -206,9 +206,9 @@ public theorem resDegreeSection_eq_map (k : ℕ) (c : (A.grading U) k)
     (j : projInclusionMap A W U h hW hU ''ᵁ
       (⊤ : (AlgebraicGeometry.Proj (A.grading W)).Opens) ⟶ ⊤) :
     resDegreeSection A W U h hW hU k c =
-      (twistingSheaf (A.grading U) (k : ℤ) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ) :
           (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map j.op
-        (degreeSection (A.grading U) k c) :=
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c) :=
   rfl
 
 /-- **One leg of the chain.** Tag 01NO's chart-level comparison for an inclusion `W ⊆ U` of affine
@@ -222,7 +222,7 @@ never compares two spellings of the section underneath the comparison. -/
 public theorem restrictTwistIso_resDegreeSection (k : ℕ) (c : (A.grading U) k) :
     (restrictTwistIso A W U h hW hU (k : ℤ)).hom.val.app (op ⊤)
         (resDegreeSection A W U h hW hU k c) =
-      degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
   (congrArg (fun x ↦ (restrictTwistIso A W U h hW hU (k : ℤ)).hom.val.app (op ⊤) x)
     (resDegreeSection_eq_map A W U h hW hU k c (homOfLE le_top))).trans
     (restrictTwistIso_degreeSection A W U h hW hU k c (homOfLE le_top))
@@ -240,10 +240,10 @@ variable {S : Scheme.{u}} (A : SheafGradedAlgebra S) (W W' U : S.Opens) (hWW' : 
 /-- **Restriction of homogeneous elements along a chain of affine opens composes**, read on the
 homogeneous global sections it determines. -/
 public theorem degreeSection_res_res (k : ℕ) (c : (A.grading U) k) :
-    degreeSection (A.grading W) k
+    ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
         ⟨A.res hWW' (A.res hW'U c), (A.res hWW').map_mem ((A.res hW'U).map_mem c.property)⟩ =
-      degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩ :=
-  congrArg (degreeSection (A.grading W) k) (res_res_subtype A W W' U hWW' hW'U hWU k c)
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩ :=
+  congrArg (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k) (res_res_subtype A W W' U hWW' hW'U hWU k c)
 
 include hWW' hW'U hWU hW hW' hU
 
@@ -257,8 +257,8 @@ public theorem legEndoChart_val_app_top (k : ℕ) (c : (A.grading U) k) :
           (restrictTwistIso A W' U hW'U hW' hU (k : ℤ))
           (restrictTwistIso A W W' hWW' hW hW' (k : ℤ))
           (restrictTwistIso A W U hWU hW hU (k : ℤ))).val.app (op ⊤)
-        (degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩) =
-      degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩ :=
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩ :=
   legEndo_val_app_top_of_res_of_eq (projInclusionMap A W W' hWW' hW hW')
     (projInclusionMap A W' U hW'U hW' hU) (projInclusionMap A W U hWU hW hU)
     (RelativeProjTwistGlue.projInclusionMap_comp A W W' U hWW' hW'U hW hW' hU)
@@ -269,8 +269,8 @@ public theorem legEndoChart_val_app_top (k : ℕ) (c : (A.grading U) k) :
     (resDegreeSection A W' U hW'U hW' hU k c)
     (resDegreeSection A W W' hWW' hW hW' k ⟨A.res hW'U c, (A.res hW'U).map_mem c.property⟩)
     (resDegreeSection A W U hWU hW hU k c)
-    (degreeSection (A.grading W') k ⟨A.res hW'U c, (A.res hW'U).map_mem c.property⟩)
-    (degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩)
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading W') k ⟨A.res hW'U c, (A.res hW'U).map_mem c.property⟩)
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res hWU c, (A.res hWU).map_mem c.property⟩)
     (restrictTwistIso_resDegreeSection A W' U hW'U hW' hU k c)
     ((restrictTwistIso_resDegreeSection A W W' hWW' hW hW' k
         ⟨A.res hW'U c, (A.res hW'U).map_mem c.property⟩).trans

@@ -31,6 +31,7 @@ commuting up to a natural isomorphism, with `Φ` an equivalence and `Ψ` fully f
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -38,6 +39,7 @@ namespace CategoryTheory
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝓡 : Type u₁} [Category.{v₁} 𝓡] {𝒪 : Type u₂} [Category.{v₂} 𝒪]
   {L : 𝓡 ⥤ 𝒪} {R : 𝒪 ⥤ 𝓡} (adj : L ⊣ R)
@@ -123,3 +125,4 @@ theorem bijective_comp_map_of_transport {I₀ : 𝓡₀} {N₀ : 𝒪₀} (d₀ 
 end Transport
 
 end CategoryTheory
+end Stacks

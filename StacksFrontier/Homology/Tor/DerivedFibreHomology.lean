@@ -20,15 +20,17 @@ In the namespace `CochainComplex.DerivedExtensionScalars`:
 * `isZero_homology_totalDerivedExtensionScalars_iff_of_isPushout`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -118,3 +120,4 @@ theorem isZero_homology_totalDerivedExtensionScalars_iff_of_isPushout {A R' A' :
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

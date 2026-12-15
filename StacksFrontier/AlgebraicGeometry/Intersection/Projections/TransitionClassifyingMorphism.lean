@@ -79,9 +79,10 @@ the `baseRingHom`/`scalarTop` mismatch.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections (globalSectionsModule
   morphismOfGeneratingSections morphismOfGeneratingSections_base_eq)
 open Stacks.AlgebraicGeometry.GeneratingSectionsRestrict (pullbackSectionsₗ
@@ -287,3 +288,4 @@ public theorem irreducibleSpace_transitionClassifyingOpen [IsAlgClosed k]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

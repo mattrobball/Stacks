@@ -42,12 +42,14 @@ with the derived external products through which the integral transforms of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -66,53 +68,53 @@ variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules R) ℤ),
+  [∀ (K L : CochainComplex (DerivedTensor.RingedSite.Modules R) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor R)
       (ComplexShape.up ℤ)]
 
 /-- The canonical map `A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is natural in `A`. -/
-theorem tensorSingleToSingle_naturality_left {A A' : Modules R} (a : A ⟶ A') (N : Modules R) :
+theorem tensorSingleToSingle_naturality_left {A A' : DerivedTensor.RingedSite.Modules R} (a : A ⟶ A') (N : DerivedTensor.RingedSite.Modules R) :
     ((derivedTensorProductFunctor R).map
-        (DerivedCategory.Q.map ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map
+        (DerivedCategory.Q.map ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map
           a))).app (DerivedCategory.Q.obj (sg R N)) ≫ tensorSingleToSingle R A' N =
     tensorSingleToSingle R A N ≫
-      DerivedCategory.Q.map ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map
+      DerivedCategory.Q.map ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor R).map a).app N)) := by
   have h1 := (canonicalDerivedTensorProduct R).toTensor_naturality
-    ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map a) (𝟙 (sg R N))
+    ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map a) (𝟙 (sg R N))
   simp only [CategoryTheory.Functor.map_id, Category.id_comp] at h1
-  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := Modules R)) _ _ _ _
+  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := DerivedTensor.RingedSite.Modules R)) _ _ _ _
     (totSingleIsoSingle_hom_naturality R N a)
   exact Stacks.DegreeZeroTensor.two_sq _ _ _ _ _ _ _ h1 h2
 
 /-- The canonical map `A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is natural in `N`. -/
-theorem tensorSingleToSingle_naturality_right (A : Modules R) {N N' : Modules R} (b : N ⟶ N') :
+theorem tensorSingleToSingle_naturality_right (A : DerivedTensor.RingedSite.Modules R) {N N' : DerivedTensor.RingedSite.Modules R} (b : N ⟶ N') :
     ((derivedTensorProductFunctor R).obj (DerivedCategory.Q.obj (sg R A))).map
-        (DerivedCategory.Q.map ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map
+        (DerivedCategory.Q.map ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map
           b)) ≫ tensorSingleToSingle R A N' =
     tensorSingleToSingle R A N ≫
-      DerivedCategory.Q.map ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map
+      DerivedCategory.Q.map ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).map b)) := by
   have h1 := (canonicalDerivedTensorProduct R).toTensor_naturality
-    (𝟙 (sg R A)) ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map b)
+    (𝟙 (sg R A)) ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map b)
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp] at h1
-  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := Modules R)) _ _ _ _
+  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := DerivedTensor.RingedSite.Modules R)) _ _ _ _
     (totSingleIsoSingle_hom_naturality_second R A b)
   exact Stacks.DegreeZeroTensor.two_sq _ _ _ _ _ _ _ h1 h2
 
 /-- Tensoring with a flat module in degree zero kills the degrees in which the complex has no
 cohomology. -/
-theorem isZero_homology_tensor_single_of_isFlat (L : CochainComplex (Modules R) ℤ)
-    (N : Modules R) (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) N)
+theorem isZero_homology_tensor_single_of_isFlat (L : CochainComplex (DerivedTensor.RingedSite.Modules R) ℤ)
+    (N : DerivedTensor.RingedSite.Modules R) (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) N)
     (i : ℤ) (hL : IsZero (L.homology i)) :
-    IsZero ((DerivedCategory.homologyFunctor (Modules R) i).obj
+    IsZero ((DerivedCategory.homologyFunctor (DerivedTensor.RingedSite.Modules R) i).obj
       (((derivedTensorProductFunctor R).obj (DerivedCategory.Q.obj L)).obj
         (DerivedCategory.Q.obj (sg R N)))) :=
   IsZero.of_iso (Functor.map_isZero ((Stacks.SheafOfModules.Tensor.sheafTensor R).flip.obj N) hL)
     (homologyTensorFlatIso R N hN L i)
 
 /-- **For a flat `N`, the canonical map `A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is an isomorphism.** -/
-theorem isIso_tensorSingleToSingle (A N : Modules R)
+theorem isIso_tensorSingleToSingle (A N : DerivedTensor.RingedSite.Modules R)
     (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) N) :
     IsIso (tensorSingleToSingle R A N) := by
   rw [DerivedCategory.isIso_iff]
@@ -120,24 +122,24 @@ theorem isIso_tensorSingleToSingle (A N : Modules R)
   by_cases hi : i = 0
   · subst hi
     have := isIso_degreeZeroTensorMap R N A
-    have h' : (DerivedCategory.homologyFunctor (Modules R) 0).map (tensorSingleToSingle R A N) =
+    have h' : (DerivedCategory.homologyFunctor (DerivedTensor.RingedSite.Modules R) 0).map (tensorSingleToSingle R A N) =
         degreeZeroTensorMap R N A ≫
-          ((DerivedCategory.singleFunctorCompHomologyFunctorIso (Modules R) 0).app
+          ((DerivedCategory.singleFunctorCompHomologyFunctorIso (DerivedTensor.RingedSite.Modules R) 0).app
             (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).obj N)).inv := by
       rw [← homologyMap_tensorSingleToSingle R A N, Category.assoc, Iso.hom_inv_id,
         Category.comp_id]
     rw [h']
     infer_instance
-  · have hs : IsZero ((DerivedCategory.homologyFunctor (Modules R) i).obj
+  · have hs : IsZero ((DerivedCategory.homologyFunctor (DerivedTensor.RingedSite.Modules R) i).obj
         (((derivedTensorProductFunctor R).obj (DerivedCategory.Q.obj (sg R A))).obj
           (DerivedCategory.Q.obj (sg R N)))) :=
       isZero_homology_tensor_single_of_isFlat R (sg R A) N hN i
         (HomologicalComplex.isZero_single_obj_homology _ _ _ _ hi)
-    have ht : IsZero ((DerivedCategory.homologyFunctor (Modules R) i).obj
+    have ht : IsZero ((DerivedCategory.homologyFunctor (DerivedTensor.RingedSite.Modules R) i).obj
         (DerivedCategory.Q.obj (sg R
           (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).obj N)))) :=
       (HomologicalComplex.isZero_single_obj_homology _ _ _ _ hi).of_iso
-        ((DerivedCategory.homologyFunctorFactors (Modules R) i).app _)
+        ((DerivedCategory.homologyFunctorFactors (DerivedTensor.RingedSite.Modules R) i).app _)
     exact ⟨⟨0, hs.eq_of_src _ _, ht.eq_of_src _ _⟩⟩
 
 /-- Pasting four commuting squares. -/
@@ -151,21 +153,21 @@ theorem four_sq {D : Type*} [Category D] {X₀ X₁ X₂ X₃ X₄ Y₀ Y₁ Y�
   rw [reassoc_of% h₁, reassoc_of% h₂, reassoc_of% h₃, h₄]
 
 /-- The canonical map `A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` in the spelling of `singleFunctor`. -/
-def tensorSingleHom (A N : Modules R) :
+def tensorSingleHom (A N : DerivedTensor.RingedSite.Modules R) :
     ((derivedTensorProductFunctor R).obj
-        ((DerivedCategory.singleFunctor (Modules R) 0).obj A)).obj
-        ((DerivedCategory.singleFunctor (Modules R) 0).obj N) ⟶
-      (DerivedCategory.singleFunctor (Modules R) 0).obj
+        ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).obj A)).obj
+        ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).obj N) ⟶
+      (DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).obj A).obj N) :=
   ((derivedTensorProductFunctor R).map
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.app A)).app _ ≫
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.app A)).app _ ≫
     ((derivedTensorProductFunctor R).obj _).map
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.app N) ≫
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.app N) ≫
     tensorSingleToSingle R A N ≫
-    (DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).inv.app _
+    (DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).inv.app _
 
 /-- For a flat `N`, the canonical map `A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is an isomorphism. -/
-theorem isIso_tensorSingleHom (A N : Modules R)
+theorem isIso_tensorSingleHom (A N : DerivedTensor.RingedSite.Modules R)
     (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) N) :
     IsIso (tensorSingleHom R A N) := by
   have := isIso_tensorSingleToSingle R A N hN
@@ -173,36 +175,36 @@ theorem isIso_tensorSingleHom (A N : Modules R)
   infer_instance
 
 /-- The map `tensorSingleHom R A N : A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is natural in `A`. -/
-theorem tensorSingleHom_naturality_left {A A' : Modules R} (a : A ⟶ A') (N : Modules R) :
+theorem tensorSingleHom_naturality_left {A A' : DerivedTensor.RingedSite.Modules R} (a : A ⟶ A') (N : DerivedTensor.RingedSite.Modules R) :
     ((derivedTensorProductFunctor R).map
-        ((DerivedCategory.singleFunctor (Modules R) 0).map a)).app _ ≫ tensorSingleHom R A' N =
-    tensorSingleHom R A N ≫ (DerivedCategory.singleFunctor (Modules R) 0).map
+        ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).map a)).app _ ≫ tensorSingleHom R A' N =
+    tensorSingleHom R A N ≫ (DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).map a).app N) :=
   four_sq _ _ _ _ _ _ _ _ _ _ _ _ _
     (Stacks.DegreeZeroTensor.map_sq (derivedTensorProductFunctor R ⋙
-      (evaluation _ _).obj ((DerivedCategory.singleFunctor (Modules R) 0).obj N)) _ _ _ _
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.naturality a))
+      (evaluation _ _).obj ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).obj N)) _ _ _ _
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.naturality a))
     ((((derivedTensorProductFunctor R).map (DerivedCategory.Q.map
-      ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map a))).naturality
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.app N)).symm)
+      ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map a))).naturality
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.app N)).symm)
     (tensorSingleToSingle_naturality_left R a N)
-    ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).inv.naturality
+    ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).inv.naturality
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).map a).app N))
 
 /-- The map `tensorSingleHom R A N : A[0] ⊗^𝐋 N[0] ⟶ (A ⊗ N)[0]` is natural in `N`. -/
-theorem tensorSingleHom_naturality_right (A : Modules R) {N N' : Modules R} (b : N ⟶ N') :
+theorem tensorSingleHom_naturality_right (A : DerivedTensor.RingedSite.Modules R) {N N' : DerivedTensor.RingedSite.Modules R} (b : N ⟶ N') :
     ((derivedTensorProductFunctor R).obj _).map
-        ((DerivedCategory.singleFunctor (Modules R) 0).map b) ≫ tensorSingleHom R A N' =
-    tensorSingleHom R A N ≫ (DerivedCategory.singleFunctor (Modules R) 0).map
+        ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).map b) ≫ tensorSingleHom R A N' =
+    tensorSingleHom R A N ≫ (DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).obj A).map b) :=
   four_sq _ _ _ _ _ _ _ _ _ _ _ _ _
     (((derivedTensorProductFunctor R).map
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.app A)).naturality
-      ((DerivedCategory.singleFunctor (Modules R) 0).map b))
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.app A)).naturality
+      ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) 0).map b))
     (Stacks.DegreeZeroTensor.map_sq ((derivedTensorProductFunctor R).obj _) _ _ _ _
-      ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).hom.naturality b))
+      ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).hom.naturality b))
     (tensorSingleToSingle_naturality_right R A b)
-    ((DerivedCategory.singleFunctorIsoCompQ (Modules R) 0).inv.naturality
+    ((DerivedCategory.singleFunctorIsoCompQ (DerivedTensor.RingedSite.Modules R) 0).inv.naturality
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} R).obj A).map b))
 
 end Tensor
@@ -211,16 +213,16 @@ end Tensor
 
 section Box
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [Flat (pullback.fst f g)]
-  [Flat (pullback.snd f g)]
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.Flat (pullback.fst f g)]
+  [AlgebraicGeometry.Flat (pullback.snd f g)]
 
-omit [Flat (pullback.fst f g)] [Flat (pullback.snd f g)] in
+omit [AlgebraicGeometry.Flat (pullback.fst f g)] [AlgebraicGeometry.Flat (pullback.snd f g)] in
 /-- The pullback of a finite locally free module along the second projection is flat. -/
 theorem isFlat_pullback_snd (G : Y.Modules)
     (hG : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (pullback f g).toRingedSpace.sheaf)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj G) :=
+      (O := (Limits.pullback f g).toRingedSpace.sheaf)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G) :=
   AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme _ G hG)
 
@@ -229,15 +231,15 @@ def boxSingleHom (E : X.Modules) (G : Y.Modules) :
     derivedBox f g ((DerivedCategory.singleFunctor X.Modules 0).obj E)
         ((DerivedCategory.singleFunctor Y.Modules 0).obj G) ⟶
       (DerivedCategory.singleFunctor _ 0).obj (externalTensorProduct f g E G) :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
       ((dpullSingleIsoOfIsFlat (pullback.fst f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.app E)).app _ ≫
-    ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj _).map
+    ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj _).map
       ((dpullSingleIsoOfIsFlat (pullback.snd f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.app G) ≫
-    tensorSingleHom (pullback f g).toRingedSpace.sheaf
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj G)
+    tensorSingleHom (Limits.pullback f g).toRingedSpace.sheaf
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)
 
 /-- **`ℰ[0] ⊠ 𝒢[0] ≅ (ℰ ⊠ 𝒢)[0]`**, with forward map `boxSingleHom`, for `𝒢` finite locally
 free. -/
@@ -246,18 +248,18 @@ def boxSingleIso (E : X.Modules) (G : Y.Modules)
     derivedBox f g ((DerivedCategory.singleFunctor X.Modules 0).obj E)
         ((DerivedCategory.singleFunctor Y.Modules 0).obj G) ≅
       (DerivedCategory.singleFunctor _ 0).obj (externalTensorProduct f g E G) :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).mapIso
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).mapIso
       ((dpullSingleIsoOfIsFlat (pullback.fst f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).app E)).app _ ≪≫
-    ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj _).mapIso
+    ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj _).mapIso
       ((dpullSingleIsoOfIsFlat (pullback.snd f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).app G) ≪≫
-    @asIso _ _ _ _ (tensorSingleHom (pullback f g).toRingedSpace.sheaf
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj G))
-      (isIso_tensorSingleHom (pullback f g).toRingedSpace.sheaf
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
-        ((Scheme.Modules.pullback (pullback.snd f g)).obj G) (isFlat_pullback_snd f g G hG))
+    @asIso _ _ _ _ (tensorSingleHom (Limits.pullback f g).toRingedSpace.sheaf
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G))
+      (isIso_tensorSingleHom (Limits.pullback f g).toRingedSpace.sheaf
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G) (isFlat_pullback_snd f g G hG))
 
 /-- The forward map of `boxSingleIso` is `boxSingleHom`. -/
 theorem boxSingleIso_hom (E : X.Modules) (G : Y.Modules)
@@ -278,23 +280,23 @@ theorem boxSingleHom_naturality_left {E E' : X.Modules} (a : E ⟶ E') (G : Y.Mo
       boxSingleHom f g E' G =
     boxSingleHom f g E G ≫ (DerivedCategory.singleFunctor _ 0).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
-        (pullback f g).toRingedSpace.sheaf).map
-        ((Scheme.Modules.pullback (pullback.fst f g)).map a)).app
-        ((Scheme.Modules.pullback (pullback.snd f g)).obj G)) :=
+        (Limits.pullback f g).toRingedSpace.sheaf).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map a)).app
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)) :=
   Stacks.DegreeZeroTensor.three_sq _ _ _ _ _ _ _ _ _ _
     (Stacks.DegreeZeroTensor.map_sq (derivedTensorProductFunctor _ ⋙
       (evaluation _ _).obj ((dpull (pullback.snd f g)).obj
         ((DerivedCategory.singleFunctor Y.Modules 0).obj G))) _ _ _ _
       ((dpullSingleIsoOfIsFlat (pullback.fst f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.naturality a))
-    ((((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+    ((((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
       ((DerivedCategory.singleFunctor _ 0).map
-        ((Scheme.Modules.pullback (pullback.fst f g)).map a))).naturality
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map a))).naturality
       ((dpullSingleIsoOfIsFlat (pullback.snd f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.app G)).symm)
-    (tensorSingleHom_naturality_left (pullback f g).toRingedSpace.sheaf
-      ((Scheme.Modules.pullback (pullback.fst f g)).map a)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj G))
+    (tensorSingleHom_naturality_left (Limits.pullback f g).toRingedSpace.sheaf
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map a)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G))
 
 /-- The map `boxSingleHom f g ℰ 𝒢 : ℰ[0] ⊠ 𝒢[0] ⟶ (ℰ ⊠ 𝒢)[0]` is natural in `𝒢`. -/
 theorem boxSingleHom_naturality_right (E : X.Modules) {G G' : Y.Modules} (b : G ⟶ G') :
@@ -302,20 +304,20 @@ theorem boxSingleHom_naturality_right (E : X.Modules) {G G' : Y.Modules} (b : G 
       boxSingleHom f g E G' =
     boxSingleHom f g E G ≫ (DerivedCategory.singleFunctor _ 0).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
-        (pullback f g).toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj E)).map
-        ((Scheme.Modules.pullback (pullback.snd f g)).map b)) :=
+        (Limits.pullback f g).toRingedSpace.sheaf).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).map b)) :=
   Stacks.DegreeZeroTensor.three_sq _ _ _ _ _ _ _ _ _ _
-    (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+    (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
       ((dpullSingleIsoOfIsFlat (pullback.fst f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.app E)).naturality
       ((dpull (pullback.snd f g)).map ((DerivedCategory.singleFunctor Y.Modules 0).map b)))
     (Stacks.DegreeZeroTensor.map_sq ((derivedTensorProductFunctor _).obj _) _ _ _ _
       ((dpullSingleIsoOfIsFlat (pullback.snd f g)
         (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)).hom.naturality b))
-    (tensorSingleHom_naturality_right (pullback f g).toRingedSpace.sheaf
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
-      ((Scheme.Modules.pullback (pullback.snd f g)).map b))
+    (tensorSingleHom_naturality_right (Limits.pullback f g).toRingedSpace.sheaf
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).map b))
 
 /-- **Naturality of `ℰ[0] ⊠ 𝒢[0] ⟶ (ℰ ⊠ 𝒢)[0]` in both factors.** -/
 theorem boxSingleHom_naturality {E E' : X.Modules} {G G' : Y.Modules} (a : E ⟶ E')
@@ -336,3 +338,4 @@ theorem boxSingleHom_naturality {E E' : X.Modules} {G G' : Y.Modules} (a : E ⟶
 end Box
 
 end AlgebraicGeometry
+end Stacks

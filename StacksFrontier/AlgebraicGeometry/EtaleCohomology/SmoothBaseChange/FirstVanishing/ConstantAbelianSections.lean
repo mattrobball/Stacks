@@ -23,8 +23,8 @@ final object a section is locally a constant, these constants agreeing on common
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -118,19 +118,19 @@ variable {X : Scheme.{u}}
 
 /-- **The constants are exactly the sections of a constant abelian sheaf over an irreducible
 object of Mathlib's small étale site.** -/
-theorem bijective_toSheafify_const_app_of_irreducibleSpace_addCommGrpCat
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace_addCommGrpCat
     (M : AddCommGrpCat.{u + 1}) (U : X.Etale) [IrreducibleSpace U.left] :
     Function.Bijective ((toSheafify X.smallEtaleTopology
       ((Functor.const (X.Etale)ᵒᵖ).obj M)).app (op U)) := by
   have hbot : (⊥ : Sieve (Over.mk (𝟙 U))) ∉ (X.smallEtaleTopology.over U) (Over.mk (𝟙 U)) := by
     rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
-    exact bot_not_mem_smallEtaleTopology (‹IrreducibleSpace U.left›.toNonempty.some)
+    exact Stacks.AlgebraicGeometry.Scheme.bot_not_mem_smallEtaleTopology (‹IrreducibleSpace U.left›.toNonempty.some)
   have hbij : Function.Bijective ((toSheafify (X.smallEtaleTopology.over U)
       ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U)))) :=
     ⟨injective_toSheafify_const_app_of_bot_not_mem_addCommGrpCat _ M _ hbot,
       surjective_toSheafify_const_app_of_forall_exists_refinement_addCommGrpCat _ M
         (Over.mkIdTerminal (X := U)) hbot
-        (fun P Q hP hQ ↦ exists_refinement_over_bot_not_mem_of_irreducibleSpace U P Q hP hQ)⟩
+        (fun P Q hP hQ ↦ Stacks.AlgebraicGeometry.Scheme.exists_refinement_over_bot_not_mem_of_irreducibleSpace U P Q hP hQ)⟩
   have hcomp : (toSheafify (X.smallEtaleTopology.over U)
         ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U))) ≫
         ((overPullbackConstantSheafIso X.smallEtaleTopology

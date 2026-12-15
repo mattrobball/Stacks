@@ -42,38 +42,40 @@ defined for an arbitrary morphism and carries the finite-type condition pointwis
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting a morphism to a pair of opens does not change where it is quasi-finite, in
 Mathlib's stalkwise sense: both sides compare the same stalk map. -/
-private lemma resLE_quasiFiniteAt_iff {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+private lemma resLE_quasiFiniteAt_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (z : V.toScheme) :
     (f.resLE U V hVU).QuasiFiniteAt z ↔ f.QuasiFiniteAt (V.ι z) := by
-  rw [← Scheme.Hom.quasiFiniteAt_comp_iff (g := U.ι),
-    Scheme.Hom.resLE_comp_ι, Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
+  rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff (g := U.ι),
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
 
 /-- The open locus on which a morphism of schemes is quasi-finite. -/
-public def quasiFiniteLocus {X S : Scheme.{u}} (f : X ⟶ S) : X.Opens :=
+public def quasiFiniteLocus {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : X.Opens :=
   ⟨interior {x | quasiFiniteAt f x}, isOpen_interior⟩
 
 /-- A point belongs to the locally quasi-finite locus exactly when the morphism is quasi-finite
 at that point. In particular, the set of such points is open. -/
 @[simp, stacks 01TI "openness of the quasi-finite locus"]
-public theorem mem_quasiFiniteLocus_iff {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+public theorem mem_quasiFiniteLocus_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     x ∈ quasiFiniteLocus f ↔ quasiFiniteAt f x := by
   have hopen : IsOpen {x | quasiFiniteAt f x} := by
     rw [isOpen_iff_forall_mem_open]
     intro x hx
     obtain ⟨U, V, hxV, hVU, hft, hqf⟩ :=
       (quasiFiniteAt_iff_exists_affineOpens f x).mp hx
-    have hgft : LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
-      (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+    have hgft : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
         ((RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-          (arrowResLEAppIso f U.val V.val hVU)).mpr hft)
+          (AlgebraicGeometry.arrowResLEAppIso f U.val V.val hVU)).mpr hft)
     have hgopen : IsOpen {z | (f.resLE U.val V.val hVU).QuasiFiniteAt z} :=
       (f.resLE U.val V.val hVU).isOpen_quasiFiniteAt
     refine ⟨(fun z : V.val.toScheme ↦ V.val.ι z) ''
@@ -89,9 +91,9 @@ public theorem mem_quasiFiniteLocus_iff {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- The restriction to the quasi-finite locus is locally of finite type. -/
 @[stacks 01TI "the induced morphism, local finite type"]
-public instance locallyOfFiniteType_quasiFiniteLocus {X S : Scheme.{u}} (f : X ⟶ S) :
-    LocallyOfFiniteType ((quasiFiniteLocus f).ι ≫ f) := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+public instance locallyOfFiniteType_quasiFiniteLocus {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.LocallyOfFiniteType ((quasiFiniteLocus f).ι ≫ f) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
     (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finiteType_holdsForLocalizationAway).left]
   intro x
@@ -102,34 +104,35 @@ public instance locallyOfFiniteType_quasiFiniteLocus {X S : Scheme.{u}} (f : X �
     (quasiFiniteLocus f).toScheme.isBasis_affineOpens.exists_subset_of_mem_open
       (show (quasiFiniteLocus f).ι x ∈ V.val from hxV)
       (((quasiFiniteLocus f).ι ⁻¹ᵁ V.val).is_open')
-  have hgft : LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
       ((RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-        (arrowResLEAppIso f U.val V.val hVU)).mpr hft)
+        (AlgebraicGeometry.arrowResLEAppIso f U.val V.val hVU)).mpr hft)
   have hWU : W ≤ ((quasiFiniteLocus f).ι ≫ f) ⁻¹ᵁ U.val := fun y hy => hVU (hWV hy)
   refine ⟨U, ⟨W, hW⟩, hxW, hWU, ?_⟩
-  let _ : IsAffine (↑W) := hW
-  have hjft : LocallyOfFiniteType ((quasiFiniteLocus f).ι.resLE V.val W hWV) :=
-    instLocallyOfFiniteTypeResLE (quasiFiniteLocus f).ι W V.val hWV
+  let _ : AlgebraicGeometry.IsAffine (↑W) := hW
+  have hjft : AlgebraicGeometry.LocallyOfFiniteType ((quasiFiniteLocus f).ι.resLE V.val W hWV) :=
+    AlgebraicGeometry.instLocallyOfFiniteTypeResLE (quasiFiniteLocus f).ι W V.val hWV
   exact (RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso ((quasiFiniteLocus f).ι ≫ f) U.val W hWU)).mp
+    (AlgebraicGeometry.arrowResLEAppIso ((quasiFiniteLocus f).ι ≫ f) U.val W hWU)).mp
       (by
-        rw [← HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType),
-          ← Scheme.Hom.resLE_comp_resLE (quasiFiniteLocus f).ι hWV f hVU]
+        rw [← AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType),
+          ← AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE (quasiFiniteLocus f).ι hWV f hVU]
         exact MorphismProperty.comp_mem _ _ _ hjft hgft)
 
 /-- The restriction to the quasi-finite locus is locally quasi-finite in Mathlib's
 fiber-isolation sense. -/
 @[stacks 01TI "the induced morphism, fiber isolation"]
-public instance locallyQuasiFinite_quasiFiniteLocus {X S : Scheme.{u}} (f : X ⟶ S) :
-    LocallyQuasiFinite ((quasiFiniteLocus f).ι ≫ f) := by
-  rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+public instance locallyQuasiFinite_quasiFiniteLocus {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.LocallyQuasiFinite ((quasiFiniteLocus f).ι ≫ f) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff]
   ext x
   constructor
   · intro; trivial
   · intro
     change ((quasiFiniteLocus f).ι ≫ f).QuasiFiniteAt x
-    rw [Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
+    rw [AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion]
     exact ((mem_quasiFiniteLocus_iff f _).mp x.property).2
 
 end AlgebraicGeometry
+end Stacks

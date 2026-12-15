@@ -485,8 +485,8 @@ theorem virtualNormalGysinCap_fundamentalChowClass_excess
       (bundleFlatPullback C sZ sN i q hq m P.flat P.relativeDimension hdesc) P c)
     {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] (n : ℤ) (r : ℕ)
     (hdim : schemeDeltaDimension C (pullback.fst i g ≫ sZ) ≤ ((n - (r : ℤ) : ℤ) : EInt))
-    {CN : Scheme.{u}} (ιC : CN ⟶ pullback (q ≫ i) g) [IsClosedImmersion ιC]
-    (pC : CN ⟶ pullback i g) [LocallyOfFiniteType pC] [AlgebraicGeometry.Flat pC]
+    {CN : Scheme.{u}} (ιC : CN ⟶ Limits.pullback (q ≫ i) g) [IsClosedImmersion ιC]
+    (pC : CN ⟶ Limits.pullback i g) [LocallyOfFiniteType pC] [AlgebraicGeometry.Flat pC]
     (hpC : AlgebraicGeometry.RelativeDimension pC r)
     (hCN : ιC ≫ bundleTestBaseChange i q g = pC)
     (cTop : chowGroup C (pullback.fst i g ≫ sZ) (n - (r : ℤ)) →+

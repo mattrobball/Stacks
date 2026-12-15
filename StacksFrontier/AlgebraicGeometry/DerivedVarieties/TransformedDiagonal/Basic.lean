@@ -72,16 +72,18 @@ transported differentials into a complex.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The derived external tensor product -/
 
@@ -89,28 +91,28 @@ namespace AlgebraicGeometry
 `D(𝒪_Y)`, for `X` and `Y` schemes over `S`: the derived tensor product on `X ×_S Y` of the
 derived pullbacks of `K` and `L` along the two projections. -/
 @[sga "6 III 1.6"]
-def derivedExternalTensor {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+def derivedExternalTensor {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (K : DerivedCategory X.Modules) (L : DerivedCategory Y.Modules) :
-    DerivedCategory (pullback f g).Modules :=
-  ((Stacks.Duality.derivedTensor (pullback f g)).obj
+    DerivedCategory (Limits.pullback f g).Modules :=
+  ((Stacks.Duality.derivedTensor (Limits.pullback f g)).obj
       ((Stacks.Duality.derivedPullback (pullback.fst f g)).obj K)).obj
     ((Stacks.Duality.derivedPullback (pullback.snd f g)).obj L)
 
 /-- `D_perf(𝒪_X)`, the strictly full subcategory of the derived category of `𝒪_X`-modules whose
 objects are the perfect ones. -/
-abbrev perfectDerived (X : Scheme.{u}) :=
+abbrev perfectDerived (X : AlgebraicGeometry.Scheme.{u}) :=
   ObjectProperty.FullSubcategory
     (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K)
 
 namespace DiagonalResolution
 
-variable {A : Type u} [CommRing A] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of A)}
+variable {A : Type u} [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
 
 /-! ### The external tensor products of a resolution of the diagonal -/
 
 /-- The external tensor product `ℰᵢ ⊠ 𝒢ᵢ` of the two `i`-th factors of a resolution of the
 diagonal, a module on `X ×_A X`. -/
-abbrev boxTerm (R : DiagonalResolution f) (i : ℕ) : (pullback f f).Modules :=
+abbrev boxTerm (R : DiagonalResolution f) (i : ℕ) : (Limits.pullback f f).Modules :=
   externalTensorProduct f f (R.left i) (R.right i)
 
 /-- The differential `ℰᵢ₊₁ ⊠ 𝒢ᵢ₊₁ ⟶ ℰᵢ ⊠ 𝒢ᵢ` of a resolution of the diagonal, read through the
@@ -126,7 +128,7 @@ theorem boxDifferential_comp (R : DiagonalResolution f) (i : ℕ) :
 
 /-! ### The transformed complex -/
 
-variable (R : DiagonalResolution f) (g : Y ⟶ Spec (.of A))
+variable (R : DiagonalResolution f) (g : Y ⟶ AlgebraicGeometry.Spec (.of A))
   (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- The term `ℰᵢ ⊠ F(𝒢ᵢ)`: the derived external tensor product, on `X ×_A Y`, of the `i`-th first
@@ -134,7 +136,7 @@ factor of a resolution of the diagonal with the value of `F` at the `i`-th secon
 @[stacks 0G0A "the terms of the complex"]
 def transformedTerm (hG : ∀ i, IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj (R.right i))) (i : ℕ) :
-    DerivedCategory (pullback f g).Modules :=
+    DerivedCategory (Limits.pullback f g).Modules :=
   derivedExternalTensor f g ((DerivedCategory.singleFunctor X.Modules 0).obj (R.left i))
     (F.obj ⟨(DerivedCategory.singleFunctor X.Modules 0).obj (R.right i), hG i⟩).obj
 
@@ -163,7 +165,7 @@ resolution of the diagonal of `X` by transforming its second factors by `F`. Its
 are those of the resolution, transported along the given identification of Hom groups. -/
 @[stacks 0G0A "the complex"]
 def complex (T : HomTransport R g F hG) :
-    ChainComplex (DerivedCategory (pullback f g).Modules) ℕ :=
+    ChainComplex (DerivedCategory (Limits.pullback f g).Modules) ℕ :=
   ChainComplex.of (R.transformedTerm g F hG) (fun i => T.hom (i + 1) i (R.boxDifferential i))
     fun i => by rw [← T.hom_comp, R.boxDifferential_comp, map_zero]
 
@@ -188,3 +190,4 @@ end DiagonalResolution
 end AlgebraicGeometry
 
 end
+end Stacks

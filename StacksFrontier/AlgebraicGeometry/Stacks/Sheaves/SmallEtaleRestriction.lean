@@ -73,13 +73,15 @@ module of the library yet collects them.
 * [Stacks Project, Tag 06W3](https://stacks.math.columbia.edu/tag/06W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t s
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe u₁ v₁ u₂ v₂
 
@@ -135,7 +137,7 @@ The direct image on small étale sites is precomposition with base change, so th
 spelled as such. -/
 @[stacks 06W2 "the comparison with the direct image"]
 noncomputable def restrictionPushforwardComparison {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     {A : Type t} [Category.{s} A] (F : 𝒳ᵒᵖ ⥤ A) :
     restrictToSmallEtale B E h S hS p hp y F ⟶
       (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).op ⋙
@@ -163,7 +165,7 @@ noncomputable def restrictionPushforwardComparison {𝒳 : Type v} [Category.{w}
   letI : HasPullbacksAlong f := by
     intro W g
     infer_instance
-  let hcomm := Over.mapCompPostIso q φ
+  let hcomm := CategoryTheory.Over.mapCompPostIso q φ
   letI : HasPullbacksAlong a := by
     intro W g
     infer_instance
@@ -186,7 +188,7 @@ noncomputable def restrictionPushforwardComparison {𝒳 : Type v} [Category.{w}
             (Over.pullback a) (Over.post I) ≪≫
             Functor.isoWhiskerLeft
               (SmallEtale.inclusion E (p.obj y).left.obj (contains_base B E h S hS p y))
-              (Over.pullbackCompPostIso I a) ≪≫
+              (CategoryTheory.Over.pullbackCompPostIso I a) ≪≫
             (Functor.associator
               (SmallEtale.inclusion E (p.obj y).left.obj (contains_base B E h S hS p y))
               (Over.post I) (Over.pullback (I.map a))).symm
@@ -238,7 +240,7 @@ change, characterized by lying over the projection of the base-change square.
 This specifies the comparison map, rather than merely producing one. -/
 @[stacks 06W2 "the component formula"]
 theorem restrictionPushforwardComparison_app {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     {A : Type t} [Category.{s} A] (F : 𝒳ᵒᵖ ⥤ A)
     (W : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)) :
     letI : (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
@@ -290,7 +292,7 @@ theorem restrictionPushforwardComparison_app {𝒳 : Type v} [Category.{w} 𝒳]
   let : HasPullbacksAlong fpb := by
     intro Z g
     infer_instance
-  let hcomm := Over.mapCompPostIso q φ
+  let hcomm := CategoryTheory.Over.mapCompPostIso q φ
   have hcommLeft :
       (Over.Hom.left (hcomm.hom.app (qx.inv.obj (jx.obj (bc.obj W))))).hom = 𝟙 _ := rfl
   have hcommObjEq :
@@ -317,7 +319,7 @@ theorem restrictionPushforwardComparison_app {𝒳 : Type v} [Category.{w} 𝒳]
         rfl
       _ = (_ ⋙ Over.pullback a) ⋙ Over.post I := by rw [smallEtaleBaseChange_comp_inclusion]
       _ ≅ _ ⋙ Over.post I ⋙ Over.pullback (I.map a) :=
-          Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Over.pullbackCompPostIso I a) ≪≫
+          Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (CategoryTheory.Over.pullbackCompPostIso I a) ≪≫
             (Functor.associator _ _ _).symm
       _ = jy ⋙ Over.pullback fpb := rfl
   have hpb := congrArg B.inclusion.map (PreservesPullback.iso_hom_fst I
@@ -498,7 +500,7 @@ theorem restrictionPushforwardComparison_app {𝒳 : Type v} [Category.{w} 𝒳]
 /-- **Stacks 06W2.** The comparison with the direct image is natural in the presheaf. -/
 @[stacks 06W2 "functoriality in the presheaf"]
 theorem restrictionPushforwardComparison_naturality {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     {A : Type t} [Category.{s} A] {F G : 𝒳ᵒᵖ ⥤ A} (η : F ⟶ G)
     (W : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)) :
     letI : (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
@@ -586,7 +588,7 @@ private theorem isContinuous_overPost_cutoff (U : Scheme.{u}) (hU : E.Contains U
   let : G.IsEquivalence := by infer_instance
   let : PreservesLimitsOfShape WalkingCospan G := by infer_instance
   have hcp : CoverPreserving P.toGrothendieck K G := by
-    apply coverPreserving_toGrothendieck_of_generators G P K
+    apply CategoryTheory.coverPreserving_toGrothendieck_of_generators G P K
     intro X R hR
     obtain ⟨C, rfl, hC⟩ := (BigEtaleOver.mem_precoverage_iff E U hU).1 hR
     let C₀ : Covering E.Scheme := ⟨X.left, C.map (Over.forget (E.obj U hU))⟩
@@ -608,7 +610,7 @@ private theorem isContinuous_overPost_cutoff (U : Scheme.{u}) (hU : E.Contains U
     have htarget : I.obj X.left = Wtarget := hComb.1
     cases htarget
     have hPres : (C₀.2.map I).presieve₀ = Wfam.presieve₀ :=
-      PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb.2
+      CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb.2
     have hbase : Sieve.generate Wfam.presieve₀ ∈ etaleTopology B (I.obj X.left) := by
       rw [etaleTopology]
       exact Precoverage.generate_mem_toGrothendieck ⟨Wfam, rfl, hW'⟩
@@ -637,7 +639,7 @@ small étale site of the scheme an object lies over is a sheaf, not merely a pre
 sheafification is of interest. -/
 @[stacks 06W3 "the restriction is a sheaf"]
 theorem restrictToSmallEtale_isSheaf {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     Presheaf.IsSheaf
       (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
@@ -709,7 +711,7 @@ theorem restrictToSmallEtale_isSheaf {𝒳 : Type v} [Category.{w} 𝒳]
 category fibred in groupoids to the small étale site of the scheme an object lies over, as a
 sheaf on that site. -/
 noncomputable def restrictToSmallEtaleSheaf {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     Sheaf (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
       (Type (max (u + 1) t)) :=
@@ -722,7 +724,7 @@ its source, the mate of the direct-image comparison of Stacks 06W2 under the
 pullback–pushforward adjunction on small étale sheaves. -/
 @[stacks 06W3 "the comparison with the inverse image"]
 noncomputable def restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).sheafPullback
         (Type (max (u + 1) t))
@@ -743,3 +745,4 @@ noncomputable def restrictionInverseImageComparison {𝒳 : Type v} [Category.{w
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

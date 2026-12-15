@@ -76,13 +76,15 @@ cofinality is `AlgebraicGeometry.covering_has_representative`; both are general 
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The covering predicates of a cutoff category, as membership in a precoverage -/
 
@@ -91,7 +93,7 @@ in schemes lies in the Zariski precoverage. -/
 theorem isZariskiCovering_iff_mem_precoverage {κ : Cardinal.{u}}
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) :
     IsZariskiCovering E ↔ (E.2.map (schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((schemeBelowInclusion κ).obj E.1) :=
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((schemeBelowInclusion κ).obj E.1) :=
   Iff.rfl
 
 /-- A family in a size-bounded category of schemes is a smooth covering exactly when its image
@@ -99,7 +101,7 @@ in schemes lies in the precoverage of jointly surjective families of smooth morp
 theorem smoothCovering_iff_mem_precoverage (κ : Cardinal.{u})
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) :
     SmoothCovering κ E ↔ (E.2.map (schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
         ((schemeBelowInclusion κ).obj E.1) :=
   Iff.rfl
 
@@ -109,7 +111,7 @@ morphisms. -/
 theorem syntomicCovering_iff_mem_precoverage (κ : Cardinal.{u})
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) :
     SyntomicCovering κ E ↔ (E.2.map (schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.precoverage (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
         ((schemeBelowInclusion κ).obj E.1) :=
   isSyntomicCovering_iff_mem_precoverage
 
@@ -117,11 +119,11 @@ theorem syntomicCovering_iff_mem_precoverage (κ : Cardinal.{u})
 
 /-- A covering family of the underlying category of a big fppf site whose image in schemes lies
 in a precoverage below the fppf precoverage is an fppf covering family. -/
-theorem isFppfCovering_of_mem_precoverage (B : BigFppfSite.{u}) (Q : Precoverage Scheme.{u})
-    (hQ : Q ≤ Scheme.fppfPrecoverage) {E : Covering B.Schemes}
+theorem isFppfCovering_of_mem_precoverage (B : BigFppfSite.{u}) (Q : Precoverage AlgebraicGeometry.Scheme.{u})
+    (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) {E : Covering B.Schemes}
     (hE : (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1)) :
     IsFppfCovering E := by
-  change E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion E.1
+  change E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion E.1
   rw [Precoverage.mem_comap_iff]
   simpa [PreZeroHypercover.map] using hQ _ hE
 
@@ -129,8 +131,8 @@ theorem isFppfCovering_of_mem_precoverage (B : BigFppfSite.{u}) (Q : Precoverage
 category which lie in it and whose index type meets the site's covering bound are
 exactly the families chosen by the site which lie in it: being fppf is implied, so only the
 bound survives. -/
-theorem covBounded_iff_chosenCovering (B : BigFppfSite.{u}) (Q : Precoverage Scheme.{u})
-    (hQ : Q ≤ Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
+theorem covBounded_iff_chosenCovering (B : BigFppfSite.{u}) (Q : Precoverage AlgebraicGeometry.Scheme.{u})
+    (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
     (hP : ∀ E, P E ↔ (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1))
     (E : Covering B.Schemes) :
     CovBounded P B.coveringBound E ↔ B.IsCovering E ∧ P E := by
@@ -140,8 +142,8 @@ theorem covBounded_iff_chosenCovering (B : BigFppfSite.{u}) (Q : Precoverage Sch
 /-- The equality of classes of covering families underlying
 `AlgebraicGeometry.covBounded_iff_chosenCovering`, in the shape in which the site conditions
 are transported. -/
-theorem chosenCovering_eq_covBounded (B : BigFppfSite.{u}) (Q : Precoverage Scheme.{u})
-    (hQ : Q ≤ Scheme.fppfPrecoverage) :
+theorem chosenCovering_eq_covBounded (B : BigFppfSite.{u}) (Q : Precoverage AlgebraicGeometry.Scheme.{u})
+    (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) :
     (fun E : Covering B.Schemes => B.IsCovering E ∧
         (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1)) =
       CovBounded (fun E : Covering B.Schemes =>
@@ -151,9 +153,9 @@ theorem chosenCovering_eq_covBounded (B : BigFppfSite.{u}) (Q : Precoverage Sche
 /-- For a precoverage of schemes below the fppf precoverage which has isomorphisms and is
 stable under composition and base change, the families of a big fppf site's category which lie
 in it and whose index type meets the site's covering bound satisfy the site axioms. -/
-theorem isSite_covBounded_of_le_fppfPrecoverage (B : BigFppfSite.{u}) (Q : Precoverage Scheme.{u})
+theorem isSite_covBounded_of_le_fppfPrecoverage (B : BigFppfSite.{u}) (Q : Precoverage AlgebraicGeometry.Scheme.{u})
     [Precoverage.HasIsos Q] [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange]
-    (hQ : Q ≤ Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
+    (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
     (hP : ∀ E, P E ↔ (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1)) :
     IsSite (CovBounded P B.coveringBound) := by
   obtain rfl : P = fun E : Covering B.Schemes =>
@@ -166,7 +168,7 @@ theorem isSite_covBounded_of_le_fppfPrecoverage (B : BigFppfSite.{u}) (Q : Preco
 site's category which lies in it is combinatorially equivalent to one chosen by the
 site, hence to one whose index type meets the site's covering bound. -/
 theorem exists_covBounded_combEquiv_of_le_fppfPrecoverage (B : BigFppfSite.{u})
-    (Q : Precoverage Scheme.{u}) (hQ : Q ≤ Scheme.fppfPrecoverage)
+    (Q : Precoverage AlgebraicGeometry.Scheme.{u}) (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage)
     (P : Covering B.Schemes → Prop)
     (hP : ∀ E, P E ↔ (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1))
     (E : Covering B.Schemes) (hE : P E) :
@@ -177,11 +179,11 @@ theorem exists_covBounded_combEquiv_of_le_fppfPrecoverage (B : BigFppfSite.{u})
 /-- The site axioms for the families of a big fppf site's category whose image lies in the
 precoverage of jointly surjective families of a morphism property `P` below the fppf one. -/
 private theorem isSite_covBounded_precoverage (B : BigFppfSite.{u})
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
-    (hP : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f], P f)
-    (hQ : Scheme.precoverage P ≤ Scheme.fppfPrecoverage) (R : Covering B.Schemes → Prop)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f], P f)
+    (hQ : AlgebraicGeometry.Scheme.precoverage P ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) (R : Covering B.Schemes → Prop)
     (hR : ∀ E, R E ↔ (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage P (B.inclusion.obj E.1)) :
+      AlgebraicGeometry.Scheme.precoverage P (B.inclusion.obj E.1)) :
     IsSite (CovBounded R B.coveringBound) := by
   have := schemePrecoverage_hasIsos P hP
   have := schemePrecoverage_stableUnderComposition P
@@ -199,15 +201,15 @@ bound satisfy the site axioms. -/
 @[stacks 03FF "Zariski site axioms"]
 theorem isSite_covBounded_isZariskiCovering :
     IsSite (CovBounded (IsZariskiCovering (κ := B.cutoff)) B.coveringBound) :=
-  isSite_covBounded_of_le_fppfPrecoverage B Scheme.zariskiPrecoverage
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage
+  isSite_covBounded_of_le_fppfPrecoverage B AlgebraicGeometry.Scheme.zariskiPrecoverage
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage
 
 /-- The étale coverings of a big fppf site's category whose index type meets its covering
 bound satisfy the site axioms. -/
 @[stacks 03FF "étale site axioms"]
 theorem isSite_covBounded_isEtaleCovering :
     IsSite (CovBounded (IsEtaleCovering (κ := B.cutoff)) B.coveringBound) := by
-  rw [← chosenCovering_eq_covBounded B Scheme.etalePrecoverage
+  rw [← chosenCovering_eq_covBounded B AlgebraicGeometry.Scheme.etalePrecoverage
     Scheme.etalePrecoverage_le_fppfPrecoverage]
   exact etaleCovering_isSite B
 
@@ -216,7 +218,7 @@ bound satisfy the site axioms. -/
 @[stacks 03FF "smooth site axioms"]
 theorem isSite_covBounded_smoothCovering :
     IsSite (CovBounded (SmoothCovering B.cutoff) B.coveringBound) := by
-  exact isSite_covBounded_precoverage B (@Smooth : MorphismProperty Scheme.{u})
+  exact isSite_covBounded_precoverage B (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ _ => inferInstance) Scheme.smoothPrecoverage_le_fppfPrecoverage _
     (smoothCovering_iff_mem_precoverage B.cutoff)
 
@@ -225,7 +227,7 @@ bound satisfy the site axioms. -/
 @[stacks 03FF "syntomic site axioms"]
 theorem isSite_covBounded_syntomicCovering :
     IsSite (CovBounded (SyntomicCovering B.cutoff) B.coveringBound) := by
-  exact isSite_covBounded_precoverage B (@Syntomic : MorphismProperty Scheme.{u})
+  exact isSite_covBounded_precoverage B (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f _ => syntomic_of_isOpenImmersion f) Scheme.syntomicPrecoverage_le_fppfPrecoverage _
     (syntomicCovering_iff_mem_precoverage B.cutoff)
 
@@ -259,8 +261,8 @@ def toBigZariskiSite : BigZariskiSite.{u} where
     ⟨hE.2, B.card_le_of_isCovering (B.initialCoverings_mem E hE.1)⟩
   coverings_isSite := B.isSite_covBounded_isZariskiCovering
   covering_representative :=
-    exists_covBounded_combEquiv_of_le_fppfPrecoverage B Scheme.zariskiPrecoverage
-      Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage
+    exists_covBounded_combEquiv_of_le_fppfPrecoverage B AlgebraicGeometry.Scheme.zariskiPrecoverage
+      AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage
 
 /-- The big étale site carried by a chosen big fppf site: the same size-bounded category of
 schemes, with the chosen fppf covering families which are étale coverings. -/
@@ -286,7 +288,7 @@ def toBigEtaleSite : BigEtaleSite.{u} where
     ⟨hE.2, B.card_le_of_isCovering (B.initialCoverings_mem E hE.1)⟩
   coverings_isSite := B.isSite_covBounded_isEtaleCovering
   exists_covering_rep :=
-    exists_covBounded_combEquiv_of_le_fppfPrecoverage B Scheme.etalePrecoverage
+    exists_covBounded_combEquiv_of_le_fppfPrecoverage B AlgebraicGeometry.Scheme.etalePrecoverage
       Scheme.etalePrecoverage_le_fppfPrecoverage _ fun _ => Iff.rfl
 
 /-- The big smooth site carried by a chosen big fppf site: the same size-bounded category of
@@ -314,7 +316,7 @@ def toBigSmoothSite : BigSmoothSite.{u} where
   covering_isSite := B.isSite_covBounded_smoothCovering
   has_coveringRepresentative :=
     exists_covBounded_combEquiv_of_le_fppfPrecoverage B
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       Scheme.smoothPrecoverage_le_fppfPrecoverage _
       (smoothCovering_iff_mem_precoverage B.cutoff)
 
@@ -343,7 +345,7 @@ def toBigSyntomicSite : BigSyntomicSite.{u} where
   covering_isSite := B.isSite_covBounded_syntomicCovering
   has_coveringRepresentative :=
     exists_covBounded_combEquiv_of_le_fppfPrecoverage B
-      (Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u}))
+      (AlgebraicGeometry.Scheme.precoverage (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       Scheme.syntomicPrecoverage_le_fppfPrecoverage _
       (syntomicCovering_iff_mem_precoverage B.cutoff)
 
@@ -388,36 +390,36 @@ theorem toBigSyntomicSite_coveringBound :
 
 /-- A scheme is contained in the big Zariski site of a big fppf site exactly when it is
 contained in the big fppf site. -/
-theorem toBigZariskiSite_contains_iff (X : Scheme.{u}) :
+theorem toBigZariskiSite_contains_iff (X : AlgebraicGeometry.Scheme.{u}) :
     B.toBigZariskiSite.Contains X ↔ B.Contains X := Iff.rfl
 
 /-- A scheme is contained in the big étale site of a big fppf site exactly when it is contained
 in the big fppf site. -/
-theorem toBigEtaleSite_contains_iff (X : Scheme.{u}) :
+theorem toBigEtaleSite_contains_iff (X : AlgebraicGeometry.Scheme.{u}) :
     B.toBigEtaleSite.Contains X ↔ B.Contains X := Iff.rfl
 
 /-- A scheme lies below the cutoff of the big smooth site of a big fppf site exactly when it is
 contained in the big fppf site. -/
-theorem toBigSmoothSite_size_lt_cutoff_iff (X : Scheme.{u}) :
-    X.size < B.toBigSmoothSite.cutoff ↔ B.Contains X := Iff.rfl
+theorem toBigSmoothSite_size_lt_cutoff_iff (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.size X) < B.toBigSmoothSite.cutoff ↔ B.Contains X := Iff.rfl
 
 /-- A scheme is contained in the big syntomic site of a big fppf site exactly when it is
 contained in the big fppf site. -/
-theorem toBigSyntomicSite_contains_iff (X : Scheme.{u}) :
+theorem toBigSyntomicSite_contains_iff (X : AlgebraicGeometry.Scheme.{u}) :
     B.toBigSyntomicSite.Contains X ↔ B.Contains X := Iff.rfl
 
 /-- The covering families of the big Zariski site carried by a big fppf site are the chosen
 Zariski covering families of Stacks 03FF. -/
 theorem toBigZariskiSite_isCovering_iff (E : Covering B.Schemes) :
     B.toBigZariskiSite.IsCovering E ↔ B.zariskiCovering E :=
-  covBounded_iff_chosenCovering B Scheme.zariskiPrecoverage
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage E
+  covBounded_iff_chosenCovering B AlgebraicGeometry.Scheme.zariskiPrecoverage
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage E
 
 /-- The covering families of the big étale site carried by a big fppf site are the chosen étale
 covering families of Stacks 03FF. -/
 theorem toBigEtaleSite_isCovering_iff (E : Covering B.Schemes) :
     B.toBigEtaleSite.IsCovering E ↔ B.etaleCovering E :=
-  covBounded_iff_chosenCovering B Scheme.etalePrecoverage
+  covBounded_iff_chosenCovering B AlgebraicGeometry.Scheme.etalePrecoverage
     Scheme.etalePrecoverage_le_fppfPrecoverage _ (fun _ => Iff.rfl) E
 
 /-- The covering families of the big smooth site carried by a big fppf site are the chosen
@@ -425,7 +427,7 @@ smooth covering families of Stacks 03FF. -/
 theorem toBigSmoothSite_isCovering_iff (E : Covering B.Schemes) :
     B.toBigSmoothSite.IsCovering E ↔ B.smoothCovering E :=
   covBounded_iff_chosenCovering B
-    (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))
+    (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     Scheme.smoothPrecoverage_le_fppfPrecoverage _
     (smoothCovering_iff_mem_precoverage B.cutoff) E
 
@@ -434,7 +436,7 @@ syntomic covering families of Stacks 03FF. -/
 theorem toBigSyntomicSite_isCovering_iff (E : Covering B.Schemes) :
     B.toBigSyntomicSite.IsCovering E ↔ B.syntomicCovering E :=
   covBounded_iff_chosenCovering B
-    (Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u}))
+    (AlgebraicGeometry.Scheme.precoverage (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     Scheme.syntomicPrecoverage_le_fppfPrecoverage _
     (syntomicCovering_iff_mem_precoverage B.cutoff) E
 
@@ -443,3 +445,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -11,9 +11,11 @@ the proof of `Module.FiniteLength.finrank_determinant_eq_one`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w
 
 private noncomputable def quotientSymbolRaw
@@ -167,3 +169,4 @@ public theorem finrank_determinant_eq_one {R : Type u} {M : Type v} [CommRing R]
 end Module.FiniteLength
 
 end
+end Stacks

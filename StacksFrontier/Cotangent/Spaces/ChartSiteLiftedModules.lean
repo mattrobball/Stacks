@@ -46,38 +46,40 @@ together with the section rings.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-- The sectionwise `ULift` of a presheaf of `𝒪_X`-modules on `X_étale`, over the lifted
 structure sheaf. -/
 def liftStructurePresheafModulesObj
     (M : PresheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) :
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) :
     PresheafOfModules.{u + 1}
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj where
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj where
   obj V := ModuleCat.of (ULift.{u + 1}
-      ((ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj V))
+      ((ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj V))
     (ULift.{u + 1} (M.obj V))
   map {V W} f := ModuleCat.ofHom
     (Y := (ModuleCat.restrictScalars
       (R := ULift.{u + 1}
-        ((ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj V))
+        ((ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj V))
       (S := ULift.{u + 1}
-        ((ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj W))
-      ((ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        ((ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj W))
+      ((ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩)).obj.map f).hom).obj
       (ModuleCat.of (ULift.{u + 1}
-        ((ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj W))
+        ((ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj.obj W))
         (ULift.{u + 1} (M.obj W))))
     { toFun x := ULift.up (M.map f x.down)
       map_add' x y := congrArg ULift.up (map_add (M.map f).hom x.down y.down)
@@ -94,9 +96,9 @@ def liftStructurePresheafModulesObj
 sectionwise `ULift` of the sections, over the sectionwise `ULift` of `𝒪_X`. -/
 def liftStructurePresheafModules :
     PresheafOfModules.{u}
-        (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj ⥤
+        (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj ⥤
       PresheafOfModules.{u + 1}
-        (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj where
   obj M := liftStructurePresheafModulesObj Λ B hS X hX M
   map {M N} φ :=
@@ -127,9 +129,9 @@ instance additive_liftStructurePresheafModules :
 sheaf. -/
 def liftStructureModulesObj
     (M : SheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)) :
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)) :
     SheafOfModules.{u + 1}
-      (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)) where
+      (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)) where
   val := (liftStructurePresheafModules Λ B hS X hX).obj M.val
   isSheaf := Presheaf.isSheaf_comp_of_isSheaf _ M.val.presheaf
     AddCommGrpCat.uliftFunctor M.isSheaf
@@ -138,9 +140,9 @@ def liftStructureModulesObj
 sectionwise `ULift` of the sections, over the sectionwise `ULift` of `𝒪_X`. -/
 def liftStructureModules :
     SheafOfModules.{u}
-        (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O) ⥤
+        (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O) ⥤
       SheafOfModules.{u + 1}
-        (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)) where
+        (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)) where
   obj M := liftStructureModulesObj Λ B hS X hX M
   map {M N} φ := { val := (liftStructurePresheafModules Λ B hS X hX).map φ.val }
   map_id M := by ext V x; rfl
@@ -163,11 +165,11 @@ underlying presheaves of abelian groups, where the lift is postcomposition with
 theorem preservesFiniteLimits_liftStructureModules :
     PreservesFiniteLimits (liftStructureModules Λ B hS X hX) := by
   let G := SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)).obj
   have : PreservesFiniteLimits (liftStructureModules Λ B hS X hX ⋙ G) := by
     change PreservesFiniteLimits
       ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf
-          (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) ⋙
+          (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) ⋙
         (Functor.whiskeringRight _ AddCommGrpCat.{u} AddCommGrpCat.{u + 1}).obj
           AddCommGrpCat.uliftFunctor.{u + 1, u})
     infer_instance
@@ -180,12 +182,12 @@ theorem preservesFiniteColimits_liftStructureModules :
     PreservesFiniteColimits (liftStructureModules Λ B hS X hX) := by
   let F := liftStructureModules Λ B hS X hX
   let G := SheafOfModules.toSheaf
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
   have : PreservesFiniteColimits (F ⋙ G) := by
     rw [liftStructureModules_comp_toSheaf]
     have := Stacks.SheafOfModules.toSheaf_preservesFiniteColimits.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
-    let L := sheafCompose (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
+    let L := sheafCompose (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
       AddCommGrpCat.uliftFunctor.{u + 1, u}
     have : PreservesColimitsOfSize.{u, u} L :=
       Stacks.Sheaves.UniverseLift.sheafCompose_uliftFunctor_preservesColimits.{u + 1, u, u,
@@ -193,14 +195,14 @@ theorem preservesFiniteColimits_liftStructureModules :
     have : PreservesColimitsOfSize.{0, 0} L := preservesSmallestColimits_of_preservesColimits _
     infer_instance
   have := Stacks.SheafOfModules.toSheaf_reflectsFiniteColimits.{u + 1}
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
   exact preservesFiniteColimits_of_reflects_of_preserves F G
 
 /-- The lift of sheaves of `𝒪_X`-modules carries quasi-isomorphisms of complexes to
 quasi-isomorphisms, being exact. -/
 theorem quasiIso_liftStructureModules_map
     {K L : CochainComplex (SheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)) ℤ}
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)) ℤ}
     (φ : K ⟶ L) [_root_.QuasiIso φ] :
     _root_.QuasiIso
       (((liftStructureModules Λ B hS X hX).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
@@ -213,36 +215,36 @@ theorem quasiIso_liftStructureModules_map
 is locally bijective, raising the universe of sections changing no image or equalizer sieve. -/
 def sheafificationLiftIso
     (P : PresheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) :
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) :
     (PresheafOfModules.sheafification.{u + 1}
-      (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+      (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩)).obj)).obj ((liftStructurePresheafModules Λ B hS X hX).obj P) ≅
       (liftStructureModules Λ B hS X hX).obj
         ((PresheafOfModules.sheafification.{u}
-          (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+          (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
             ⟨X, hX⟩).O).obj)).obj P) :=
   let η := PresheafOfModules.sheafificationHomEquiv.{u}
-    (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj)
+    (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj)
     (𝟙 ((PresheafOfModules.sheafification.{u}
-      (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+      (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩).O).obj)).obj P))
   let ηu : (liftStructurePresheafModules Λ B hS X hX).obj P ⟶
       (SheafOfModules.forget _ ⋙ PresheafOfModules.restrictScalars
-        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj)).obj
         ((liftStructureModules Λ B hS X hX).obj
           ((PresheafOfModules.sheafification.{u}
-            (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+            (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
               ⟨X, hX⟩).O).obj)).obj P)) :=
     PresheafOfModules.homMk
       (Functor.whiskerRight ((PresheafOfModules.toPresheaf _).map η)
         AddCommGrpCat.uliftFunctor.{u + 1, u})
       (fun V r m => congrArg ULift.up ((η.app V).hom.map_smul r.down m.down))
-  have hη : (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X).W
+  have hη : (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).W
       ((PresheafOfModules.toPresheaf _).map η) := by
     rw [PresheafOfModules.toPresheaf_map_sheafificationHomEquiv_def]
     exact MorphismProperty.comp_mem _ _ _
-      ((SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X).W_toSheafify _)
+      ((SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).W_toSheafify _)
       (ObjectProperty.isLocal_of_isIso _ (𝟙 _))
   have := hη.isLocallyInjective
   have := hη.isLocallySurjective
@@ -258,18 +260,18 @@ def sheafificationLiftIso
 /-- `sheafificationLiftIso` is natural in the presheaf of modules. -/
 theorem sheafificationLiftIso_hom_naturality
     {P P' : PresheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj}
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj}
     (g : P ⟶ P') :
     (PresheafOfModules.sheafification.{u + 1}
-        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj)).map ((liftStructurePresheafModules Λ B hS X hX).map g) ≫
         (sheafificationLiftIso Λ B hS X hX P').hom =
       (sheafificationLiftIso Λ B hS X hX P).hom ≫ (liftStructureModules Λ B hS X hX).map
         ((PresheafOfModules.sheafification.{u}
-          (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+          (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
             ⟨X, hX⟩).O).obj)).map g) := by
   apply ((PresheafOfModules.sheafificationAdjunction.{u + 1}
-    (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+    (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
       ⟨X, hX⟩)).obj)).homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right,
     PresheafOfModules.sheafificationAdjunction_homEquiv_apply,
@@ -281,14 +283,14 @@ theorem sheafificationLiftIso_hom_naturality
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   ext V x
   have h := (PresheafOfModules.sheafificationAdjunction.{u}
-    (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+    (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
       ⟨X, hX⟩).O).obj)).unit.naturality g
   exact congrArg ULift.up (ConcreteCategory.congr_hom (congrArg (fun φ => φ.app V) h) x.down)
 
 /-- Sheafification of presheaves of `𝒪_X`-modules on `X_étale` preserves zero morphisms. -/
 theorem preservesZeroMorphisms_sheafification_structureSheaf :
     (PresheafOfModules.sheafification.{u}
-      (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+      (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩).O).obj)).PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_isLeftAdjoint _
 
@@ -299,7 +301,7 @@ attribute [local instance]
 morphisms. -/
 theorem preservesZeroMorphisms_sheafification_structureSheafULift :
     (PresheafOfModules.sheafification.{u + 1}
-      (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+      (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
         ⟨X, hX⟩)).obj)).PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_isLeftAdjoint _
 
@@ -310,17 +312,18 @@ attribute [local instance]
 `𝒪_X`-modules on `X_étale`. -/
 def sheafificationLiftComplexIso
     (K : CochainComplex (PresheafOfModules.{u}
-      (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) ℤ) :
+      (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O).obj) ℤ) :
     ((PresheafOfModules.sheafification.{u + 1}
-        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS
+        (𝟙 (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
           ⟨X, hX⟩)).obj)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((liftStructurePresheafModules Λ B hS X hX).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) ≅
       ((liftStructureModules Λ B hS X hX).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((PresheafOfModules.sheafification.{u}
-          (𝟙 (ringSheaf (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS
+          (𝟙 (ringSheaf (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
             ⟨X, hX⟩).O).obj)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
   HomologicalComplex.Hom.isoOfComponents (fun j => sheafificationLiftIso Λ B hS X hX (K.X j))
     (fun i j _ => (sheafificationLiftIso_hom_naturality Λ B hS X hX (K.d i j)).symm)
 
 end AlgebraicGeometry.Space.PolynomialChart
+end Stacks

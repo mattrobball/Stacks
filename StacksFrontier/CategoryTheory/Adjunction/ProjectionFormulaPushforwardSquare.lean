@@ -125,13 +125,13 @@ map of the transposed square, the projection formula of `Li' ⊣ Ri'` and the id
 change map `Li Rj E ⟶ Rjn Li' E` and the projection formula of `Ljn ⊣ Rjn`. -/
 theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
     (hsq : TensorComparisonCompatible e₁ e₂ TX TN TU TM μj μjn μi μi' (Rj.obj E) (Ri.obj G)) :
-    adjunctionTensorMap aj TX TU μj E (Ri.obj G) ≫
+    CategoryTheory.adjunctionTensorMap aj TX TU μj E (Ri.obj G) ≫
         Rj.map (TU.map (𝟙 E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G) ≫
           Stacks.ProjectionFormula.adjunctionTensorMapSnd ai' TU TM μi' E (Ljn.obj G)) ≫
         (pushforwardSquareIso aj ai ajn ai' e₁ e₂).hom.app (TM.obj (Li'.obj E, Ljn.obj G)) =
       Stacks.ProjectionFormula.adjunctionTensorMapSnd ai TX TN μi (Rj.obj E) G ≫
         Ri.map (TN.map (Stacks.CategoryTheory.BaseChange.map aj ajn e₁ e₂ E ×ₘ 𝟙 G) ≫
-          adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G) := by
+          CategoryTheory.adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G) := by
   rw [TensorComparisonCompatible] at hsq
   have hconj : ∀ {X : CX} {Y : CM} (f : X ⟶ Rj.obj (Ri'.obj Y)),
       ((ai.comp ajn).homEquiv X Y).symm
@@ -142,7 +142,7 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
   rw [← Category.assoc, hconj]
   simp only [Adjunction.homEquiv_counit, Functor.comp_map, Functor.map_comp, Category.assoc,
     Adjunction.comp_counit_app, Functor.comp_obj]
-  have k1 : Lj.map (adjunctionTensorMap aj TX TU μj E (Ri.obj G)) ≫
+  have k1 : Lj.map (CategoryTheory.adjunctionTensorMap aj TX TU μj E (Ri.obj G)) ≫
       Lj.map (Rj.map (TU.map (𝟙 E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G))) ≫
       Lj.map (Rj.map (Stacks.ProjectionFormula.adjunctionTensorMapSnd ai' TU TM μi' E
         (Ljn.obj G))) ≫
@@ -150,7 +150,7 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
       μj.app (Rj.obj E, Ri.obj G) ≫ TU.map (aj.counit.app E ×ₘ 𝟙 (Lj.obj (Ri.obj G))) ≫
         TU.map (𝟙 E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G) ≫
         Stacks.ProjectionFormula.adjunctionTensorMapSnd ai' TU TM μi' E (Ljn.obj G) := by
-    rw [map_comp_map_map_counit, map_adjunctionTensorMap_comp_counit_assoc]
+    rw [map_comp_map_map_counit, CategoryTheory.map_adjunctionTensorMap_comp_counit_assoc]
   have m1 : TU.map (aj.counit.app E ×ₘ 𝟙 (Lj.obj (Ri.obj G))) ≫
       TU.map (𝟙 E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G) =
       TU.map (aj.counit.app E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G) := by
@@ -160,7 +160,7 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
     (Y := ((E, Ri'.obj (Ljn.obj G)) : CU × CU))
     (aj.counit.app E ×ₘ Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G)
   simp only [Functor.comp_map, Functor.prod_map] at h2
-  have hL : Li'.map (Lj.map (adjunctionTensorMap aj TX TU μj E (Ri.obj G))) ≫
+  have hL : Li'.map (Lj.map (CategoryTheory.adjunctionTensorMap aj TX TU μj E (Ri.obj G))) ≫
       Li'.map (Lj.map (Rj.map (TU.map (𝟙 E ×ₘ
         Stacks.CategoryTheory.BaseChange.map ai ai' e₂ e₁ G)))) ≫
       Li'.map (Lj.map (Rj.map (Stacks.ProjectionFormula.adjunctionTensorMapSnd ai' TU TM μi' E
@@ -177,11 +177,11 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
       map_prod_comp_map_id_prod, map_baseChangeMap_comp_counit]
   have k2 : Li.map (Stacks.ProjectionFormula.adjunctionTensorMapSnd ai TX TN μi (Rj.obj E) G) ≫
       Li.map (Ri.map (TN.map (Stacks.CategoryTheory.BaseChange.map aj ajn e₁ e₂ E ×ₘ 𝟙 G))) ≫
-      Li.map (Ri.map (adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G)) ≫
+      Li.map (Ri.map (CategoryTheory.adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G)) ≫
       ai.counit.app (Rjn.obj (TM.obj (Li'.obj E, Ljn.obj G))) =
       μi.app (Rj.obj E, Ri.obj G) ≫ TN.map (𝟙 (Li.obj (Rj.obj E)) ×ₘ ai.counit.app G) ≫
         TN.map (Stacks.CategoryTheory.BaseChange.map aj ajn e₁ e₂ E ×ₘ 𝟙 G) ≫
-        adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G := by
+        CategoryTheory.adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G := by
     rw [map_comp_map_map_counit,
       reassoc_of% (map_adjunctionTensorMapSnd_comp_counit' ai TX TN μi (Rj.obj E) G)]
   have m2 : TN.map (𝟙 (Li.obj (Rj.obj E)) ×ₘ ai.counit.app G) ≫
@@ -197,7 +197,7 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
         G)) ≫
       Ljn.map (Li.map (Ri.map (TN.map (Stacks.CategoryTheory.BaseChange.map aj ajn e₁ e₂ E ×ₘ
         𝟙 G)))) ≫
-      Ljn.map (Li.map (Ri.map (adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G))) ≫
+      Ljn.map (Li.map (Ri.map (CategoryTheory.adjunctionTensorMap ajn TN TM μjn (Li'.obj E) G))) ≫
       Ljn.map (ai.counit.app (Rjn.obj (TM.obj (Li'.obj E, Ljn.obj G)))) ≫
       ajn.counit.app (TM.obj (Li'.obj E, Ljn.obj G)) =
       Ljn.map (μi.app (Rj.obj E, Ri.obj G)) ≫ μjn.app (Li.obj (Rj.obj E), Li.obj (Ri.obj G)) ≫
@@ -206,7 +206,7 @@ theorem adjunctionTensorMap_pushforward_square (E : CU) (G : CN)
     simp only [← Ljn.map_comp_assoc]
     rw [k2, reassoc_of% m2,
       Ljn.map_comp, Ljn.map_comp, Category.assoc, Category.assoc,
-      map_adjunctionTensorMap_comp_counit, reassoc_of% h2',
+      CategoryTheory.map_adjunctionTensorMap_comp_counit, reassoc_of% h2',
       map_prod_comp_map_prod_id, map_baseChangeMap_comp_counit]
   rw [hL, hR]
   have hsplit : TM.map (((squareCompositeIso e₁ e₂).hom.app (Rj.obj E) ≫

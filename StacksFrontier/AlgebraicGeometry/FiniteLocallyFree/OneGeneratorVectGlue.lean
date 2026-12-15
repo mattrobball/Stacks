@@ -89,13 +89,15 @@ against an anonymous constructor.
 * [Stacks Project, Tag 0D2J](https://stacks.math.columbia.edu/tag/0D2J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open MilnorPatching.OneGeneratorFrobenius
 
@@ -145,16 +147,16 @@ the same as restricting to the centre along the reduction and then along `Spec` 
 theorem specMap_betaHom_centre_square (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
     (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (N : ℕ) (hN : n + 1 ≤ p ^ N) :
-    Spec.map (toCtr A f) ≫
-        Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (toCtr A f) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN)) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ Ideal.span {f}) p
             (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
           (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f}))) := by
   have h : toCtr A f = CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f})) := rfl
-  rw [h, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+  rw [h, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     mk_comp_betaHom_centre A f J n hann p hp N hN]
 
 /-- **The modification square.** `Spec` of
@@ -165,16 +167,16 @@ modification is the same as restricting to the modification along the reduction 
 theorem specMap_betaHom_modification_square (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (n : ℕ) (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (N : ℕ) (hN : n + 1 ≤ p ^ N) :
-    Spec.map (toMod A J) ≫
-        Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (toMod A J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN)) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ J) p
             (natCast_quotient_eq_zero A p hp J) N)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
           (inf_le_left : J ⊓ Ideal.span {f} ≤ J))) := by
   have h : toMod A J = CommRingCat.ofHom (Ideal.Quotient.mk J) := rfl
-  rw [h, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+  rw [h, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     mk_comp_betaHom_modification A f J n hann p hp N hN]
 
 end OneGeneratorSquare
@@ -192,19 +194,19 @@ No compatibility of the two isomorphisms with `u` over the exceptional corner is
 theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
     (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (N : ℕ) (hN : n + 1 ≤ p ^ N)
-    (E₁ : (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect)
-    (E₂ : (Spec (CommRingCat.of (A ⧸ J))).Vect)
-    (u : (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.ctrToExc A f J))).obj E₁ ≅
-      (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.modToExc A f J))).obj E₂) :
-    ∃ (E : (Spec (CommRingCat.of A)).Vect),
-      Nonempty ((Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.toCtr A f))).obj E ≅
-        (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (E₁ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))))
+    (E₂ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))))
+    (u : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J))).obj E₁ ≅
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))).obj E₂) :
+    ∃ (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))),
+      Nonempty ((Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f))).obj E ≅
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow
             (A ⧸ Ideal.span {f}) p
             (OneGeneratorSquare.natCast_quotient_eq_zero A p hp (Ideal.span {f}))
             N)))).obj E₁) ∧
-      Nonempty ((Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.toMod A J))).obj E ≅
-        (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      Nonempty ((Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))).obj E ≅
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ J) p
             (OneGeneratorSquare.natCast_quotient_eq_zero A p hp J) N)))).obj E₂) := by
   have := tildeVect_essSurj (CommRingCat.of (A ⧸ Ideal.span {f}))
@@ -212,8 +214,8 @@ theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Id
   have := tildeVect_full (CommRingCat.of (A ⧸ (J ⊔ Ideal.span {f})))
   have := tildeVect_faithful (CommRingCat.of (A ⧸ (J ⊔ Ideal.span {f})))
   -- Read the hypothesis with the two surjections onto the exceptional corner spelled out.
-  have u' : (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (surjection f J)))).obj E₁ ≅
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (toBase f J)))).obj E₂ := u
+  have u' : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (surjection f J)))).obj E₁ ≅
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toBase f J)))).obj E₂ := u
   -- Transport the two vector bundles to finite projective modules.
   obtain ⟨L₁, ⟨e₁⟩⟩ := Functor.EssSurj.mem_essImage (tildeVect _) E₁
   obtain ⟨L₂, ⟨e₂⟩⟩ := Functor.EssSurj.mem_essImage (tildeVect _) E₂
@@ -223,9 +225,9 @@ theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Id
     (tildeVect (CommRingCat.of (A ⧸ (J ⊔ Ideal.span {f})))).preimageIso
       (((tildeVectPullbackIso (CommRingCat.ofHom (toBase f J))).app L₂).symm ≪≫
         (Scheme.Vect.pullback
-            (Spec.map (CommRingCat.ofHom (toBase f J)))).mapIso e₂ ≪≫ u'.symm ≪≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toBase f J)))).mapIso e₂ ≪≫ u'.symm ≪≫
         (Scheme.Vect.pullback
-            (Spec.map (CommRingCat.ofHom (surjection f J)))).mapIso e₁.symm ≪≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (surjection f J)))).mapIso e₁.symm ≪≫
         (tildeVectPullbackIso (CommRingCat.ofHom (surjection f J))).app L₁)
   -- Package the pair as an object of the categorical pullback, with its two components named.
   obtain ⟨Y, hY₁, hY₂⟩ : ∃ Y : CategoricalPullback
@@ -248,13 +250,13 @@ theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Id
     · exact (i₂.app (q.inverse.obj Y)).symm ≪≫
         (CategoricalPullback.π₂ _ _).mapIso (q.counitIso.app Y) ≪≫ eqToIso hY₂
   -- The patched module, restricted along the Frobenius factorisation.
-  refine ⟨(Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+  refine ⟨(Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN)))).obj
         ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L), ⟨?_⟩, ⟨?_⟩⟩
   · exact (vectPullbackSquareIso (OneGeneratorSquare.specMap_betaHom_centre_square
           A f J n hann p hp N hN)).app
         ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≪≫
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ Ideal.span {f}) p
             (OneGeneratorSquare.natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)))).mapIso
         ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -263,7 +265,7 @@ theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Id
   · exact (vectPullbackSquareIso (OneGeneratorSquare.specMap_betaHom_modification_square
           A f J n hann p hp N hN)).app
         ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≪≫
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ J) p
             (OneGeneratorSquare.natCast_quotient_eq_zero A p hp J) N)))).mapIso
         ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -273,3 +275,4 @@ theorem exists_vect_of_compatible_pair (A : Type u) [CommRing A] (f : A) (J : Id
 end AlgebraicGeometry
 
 end
+end Stacks

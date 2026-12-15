@@ -61,18 +61,20 @@ source assumes this of `a` and `b`.
 * [Stacks Project, Tag 089E](https://stacks.math.columbia.edu/tag/089E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
 
 namespace SystemMorphism
@@ -143,7 +145,7 @@ theorem isFiniteType_cartesianModelMap_of_algebraicLimit (alg₄ : IsAlgebraicSp
   constructor
   · exact isLocallyOfFiniteType_comp B S hS algT alg₂ algB _ _
       (isLocallyOfFiniteType_pullback_fst' B S hS alg₃ alg₄k alg₂ _ _ lftA) (lft _ _ G₂ k _)
-  · have qcT : IsQuasiCompactSpace B S hS (pullback (Fb.app k h₆) (Fa.app k h₅)) :=
+  · have qcT : IsQuasiCompactSpace B S hS (Limits.pullback (Fb.app k h₆) (Fa.app k h₅)) :=
       isQuasiCompactSpace_pullback B S hS hZ _ _ alg₂ alg₄k
         (imageSystem_isQuasiCompactSpace G₂ _) (imageSystem_isQuasiCompactSpace G₃ _)
         (imageSystem_isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_algebraicLimit G₄ alg₄
@@ -242,8 +244,8 @@ theorem exists_isClosedImmersion_cartesianDiagram_of_algebraicLimit
         Category.assoc, Category.assoc, pullback.condition]
   refine ⟨Q, P, comm, fun i h => ?_⟩
   -- the comparison of `X²_i ×_{X⁴_i} X³_i` with the base change of the model
-  let κ : pullback (Fb.app i (h₆.trans h)) (Fa.app i (h₅.trans h)) ⟶
-      pullback (D.system.map (Over.mk (homOfLE (le_refl k |>.trans h)).op).hom) G.modelMap :=
+  let κ : Limits.pullback (Fb.app i (h₆.trans h)) (Fa.app i (h₅.trans h)) ⟶
+      Limits.pullback (D.system.map (Over.mk (homOfLE (le_refl k |>.trans h)).op).hom) G.modelMap :=
     pullback.lift
       (pullback.fst _ _ ≫ (stageImage G₂ (Over.mk (homOfLE ((h₂₆.trans h₆).trans h)).op)).ι ≫
         pullback.fst _ _)
@@ -383,7 +385,7 @@ theorem isIso_lift_of_isFlat_of_algebraicLimit (alg₂ : IsAlgebraicSpace B S hS
   have alg₄i := imageSystem_isAlgebraicSpace G₄ (Over.mk (homOfLE (h₄₅.trans h₅)).op)
   have algT := isAlgebraicSpace_pullback B S hS (Fb.app i h₆) (Fa.app i h₅) alg₂i alg₃i alg₄i
   -- the composite `X¹ ⟶ X²_i ×_{X⁴_i} X³_i`
-  let χ : X₁ ⟶ pullback (Fb.app i h₆) (Fa.app i h₅) := stageπ G₁ i (h₁₈.trans h₈) ≫ φ
+  let χ : X₁ ⟶ Limits.pullback (Fb.app i h₆) (Fa.app i h₅) := stageπ G₁ i (h₁₈.trans h₈) ≫ φ
   have χ_fst : χ ≫ pullback.fst _ _ = q ≫ stageπ G₂ i (h₂₆.trans h₆) := by
     rw [Category.assoc, pullback.lift_fst, Fq.stageπ_app]
   have χ_snd : χ ≫ pullback.snd _ _ = p ≫ stageπ G₃ i (h₃₅.trans h₅) := by
@@ -471,3 +473,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

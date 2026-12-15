@@ -49,12 +49,12 @@ written out, and the tensor data are passed to the transport lemma by name.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped CategoryTheory.Prod
 
 universe u
@@ -139,7 +139,7 @@ theorem commShift_derivedPullbackCanonicalMonoidalδLeft
   let := derivedTensorCommShift₂Int Y
   let := derivedTensorCommShift₂Int X
   have := StacksDraft.DerivedModel.derivedPullbackModelIso_hom_commShift f
-  exact Functor.commShift_of_eq_transportBifunctorComparisonInt
+  exact CategoryTheory.Functor.commShift_of_eq_transportBifunctorComparisonInt
     (Stacks.Injectives.grothendieckModelEquiv (SheafOfModules.{u} (structureSheafRing Y))).functor
     (Stacks.Injectives.grothendieckModelEquiv (SheafOfModules.{u} (structureSheafRing X))).functor
     (StacksDraft.DerivedModel.derivedPullbackModelIso f)

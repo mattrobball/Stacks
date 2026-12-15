@@ -44,15 +44,17 @@ the scheme `P_U` the two conditions agree
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section Reading
 
@@ -108,7 +110,7 @@ end Reading
 
 /-- A morphism conjugated by two isomorphisms is carried to zero by a functor preserving zero
 morphisms exactly when the morphism itself is. -/
-theorem _root_.CategoryTheory.Functor.map_iso_comp_comp_iso_eq_zero_iff {C₀ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.map_iso_comp_comp_iso_eq_zero_iff {C₀ D₀ : Type*}
     [Category C₀] [Category D₀] [Limits.HasZeroMorphisms C₀] [Limits.HasZeroMorphisms D₀]
     (F : C₀ ⥤ D₀) [F.PreservesZeroMorphisms] {a b c d : C₀} (A : a ≅ b) (g : b ⟶ c)
     (C : c ≅ d) : F.map (A.hom ≫ g ≫ C.hom) = 0 ↔ F.map g = 0 := by
@@ -121,17 +123,17 @@ theorem _root_.CategoryTheory.Functor.map_iso_comp_comp_iso_eq_zero_iff {C₀ D�
 
 /-- `CategoryTheory.Functor.map_iso_comp_comp_iso_eq_zero_iff` for the inverse image of modules
 along a morphism of schemes. -/
-theorem pullback_map_iso_comp_comp_iso_eq_zero_iff {T Y : Scheme.{u}} (g : T ⟶ Y)
+theorem pullback_map_iso_comp_comp_iso_eq_zero_iff {T Y : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ Y)
     {a b c c' d : Y.Modules} (A : a ≅ b) (φ₁ : b ⟶ c') (φ₂ : c' ⟶ c) (C : c ≅ d) :
-    (Scheme.Modules.pullback g).map (A.hom ≫ φ₁ ≫ φ₂ ≫ C.hom) = 0 ↔
-      (Scheme.Modules.pullback g).map (φ₁ ≫ φ₂) = 0 := by
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (A.hom ≫ φ₁ ≫ φ₂ ≫ C.hom) = 0 ↔
+      (AlgebraicGeometry.Scheme.Modules.pullback g).map (φ₁ ≫ φ₂) = 0 := by
   rw [← Category.assoc φ₁ φ₂ C.hom]
-  exact Functor.map_iso_comp_comp_iso_eq_zero_iff _ A (φ₁ ≫ φ₂) C
+  exact CategoryTheory.Functor.map_iso_comp_comp_iso_eq_zero_iff _ A (φ₁ ≫ φ₂) C
 
 section Main
 
-variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
+variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite E')
   (σ₀ : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -163,10 +165,10 @@ theorem unitHomEquiv_symm_projectiveBundleSection :
 
 /-- **The hyperplane section of the chart bundle `𝐏(ℰ|_V)` pulls back to zero along `g`**: the
 inverse image along `g` of `ρ^*σ₀` followed by the tautological quotient vanishes. -/
-def ChartSectionPullbackVanishes (V : SmallEtale B S hS X.obj) {T : Scheme.{u}}
+def ChartSectionPullbackVanishes (V : SmallEtale B S hS X.obj) {T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ chartBundle E V) : Prop :=
-  (Scheme.Modules.pullback g).map
-    ((Scheme.Modules.pullback (chartBundleToChart E V)).map
+  (AlgebraicGeometry.Scheme.Modules.pullback g).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E V)).map
       (schemeReadingMap (chartToSpace B S hS X V) σ₀) ≫ chartBundleTautological E V) = 0
 
 include hsplit hσ₀u in
@@ -238,18 +240,18 @@ theorem projectiveBundleChart_app_mem_zeroScheme_iff {b : BigFppfOver B S hS}
     unitHomEquiv_symm_projectiveBundleSection, hx, modulePullback_comp_map_eq_zero_iff,
     modulePullback_representedSpaceMap_map_eq_zero_iff B S hS y
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (projectiveBundleTwist E hfree).property)]
   obtain ⟨A, C, hAC⟩ := exists_representedZariski_map_projectiveBundleAtlas_sectionHom E hfree σ₀
   rw [projectiveBundleSectionHom, hAC]
   refine (pullback_map_iso_comp_comp_iso_eq_zero_iff
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) y.left) A
-    ((Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
+    (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) y.left) A
+    ((AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
       (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) σ₀))
     (chartBundleTautological E (bundleBaseChart X)) C).trans ?_
   change ChartSectionPullbackVanishes E σ₀ (bundleBaseChart X)
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) y.left) ↔ _
+    (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) y.left) ↔ _
   exact Iff.rfl
 
 include hsplit hσ₀u in
@@ -261,9 +263,9 @@ theorem range_projectiveBundleMapOfSplitEpi_eq_zeroScheme :
         (projectiveBundleSection E hfree σ₀)).val := by
   have := mono_of_isClosedImmersion B S hS _
     (isClosedImmersion_projectiveBundleMapOfSplitEpi E E' u σ hσ hfree hfree')
-  refine Subfunctor.eq_of_preimage_eq_of_isLocallySurjective (BigFppfOver.topology B S hS)
+  refine CategoryTheory.Subfunctor.eq_of_preimage_eq_of_isLocallySurjective (BigFppfOver.topology B S hS)
     ((isSheaf_iff_isSheaf_of_type _ _).1 (projectiveBundle E hfree).property.isSheaf)
-    (Subfunctor.isSheaf_range_of_mono _
+    (CategoryTheory.Subfunctor.isSheaf_range_of_mono _
       ((isSheaf_iff_isSheaf_of_type _ _).1 (projectiveBundle E' hfree').property.isSheaf))
     ((isSheaf_iff_isSheaf_of_type _ _).1
       (zeroScheme B S hS (projectiveBundle E hfree) (projectiveBundleTwist E hfree).obj
@@ -282,3 +284,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

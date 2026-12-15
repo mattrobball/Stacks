@@ -78,7 +78,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 def restrictCompIso {X X' Y : Scheme.{u}} (g' : Y ⟶ X') (h : X' ⟶ X) (g : Y ⟶ X)
     [IsOpenImmersion g'] [IsOpenImmersion h] [IsOpenImmersion g] (hfac : g' ≫ h = g) :
     derivedRestrict h ⋙ derivedRestrict g' ≅ derivedRestrict g :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     ((Scheme.Modules.restrictFunctorComp g' h).symm ≪≫ Scheme.Modules.restrictFunctorCongr hfac)
 
 /-- **The preimage of a set under an open immersion is quasi-compact as soon as the part of the
@@ -96,11 +96,11 @@ theorem exists_isPerfect_lift_of_range_eq_univ {X Y : Scheme.{u}} (g : Y ⟶ X)
     (E : DerivedCategory X.Modules)
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := X.ringCatSheaf) E)
     (P : DerivedCategory Y.Modules) (hP : IsPerfect (X := ringedSpace Y) P)
-    (hPT : CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict g).obj E) :
     ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
       IsPerfect (X := ringedSpace X) R ∧
-      CohomologySupportedOn X.ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
       ∃ (i : P ⟶ (derivedRestrict g).obj R) (p : (derivedRestrict g).obj R ⟶ P),
         i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict g).map β = α := by
   have hbot : IsAffineOpen (⊥ : X.Opens) := isAffineOpen_bot X
@@ -175,12 +175,12 @@ private theorem exists_isPerfect_lift_sup {X Y : Scheme.{u}} [QuasiSeparatedSpac
     (hTV : IsCompact ((V : Set X) ∩ Tᶜ)) (g₀ : Y ⟶ (g.opensRange ⊔ V : X.Opens).toScheme)
     [IsOpenImmersion g₀] (hg₀ : g₀ ≫ (g.opensRange ⊔ V : X.Opens).ι = g)
     (P : DerivedCategory Y.Modules) (hP : IsPerfect (X := ringedSpace Y) P)
-    (hPT : CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict g₀).obj ((derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).obj E)) :
     ∃ (R₁ : DerivedCategory (g.opensRange ⊔ V : X.Opens).toScheme.Modules)
       (β₁ : R₁ ⟶ (derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).obj E),
       IsPerfect (X := ringedSpace (g.opensRange ⊔ V : X.Opens).toScheme) R₁ ∧
-      CohomologySupportedOn (g.opensRange ⊔ V : X.Opens).toScheme.ringCatSheaf
+      AlgebraicGeometry.CohomologySupportedOn (g.opensRange ⊔ V : X.Opens).toScheme.ringCatSheaf
         (⇑(g.opensRange ⊔ V : X.Opens).ι.base ⁻¹' T) R₁ ∧
       ∃ (i : P ⟶ (derivedRestrict g₀).obj R₁) (p : (derivedRestrict g₀).obj R₁ ⟶ P),
         i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict g₀).map β₁ = α := by
@@ -243,22 +243,22 @@ theorem exists_isPerfect_lift_step {X Y : Scheme.{u}} [QuasiSeparatedSpace X] (T
     (hgc : IsCompact (Set.range ⇑g.base)) (V : X.Opens) (hV : IsAffineOpen V)
     (hTV : IsCompact ((V : Set X) ∩ Tᶜ)) (P : DerivedCategory Y.Modules)
     (hP : IsPerfect (X := ringedSpace Y) P)
-    (hPT : CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict g).obj E)
     (IH : ∀ (R₁ : DerivedCategory (g.opensRange ⊔ V : X.Opens).toScheme.Modules),
       IsPerfect (X := ringedSpace (g.opensRange ⊔ V : X.Opens).toScheme) R₁ →
-      CohomologySupportedOn (g.opensRange ⊔ V : X.Opens).toScheme.ringCatSheaf
+      AlgebraicGeometry.CohomologySupportedOn (g.opensRange ⊔ V : X.Opens).toScheme.ringCatSheaf
         (⇑(g.opensRange ⊔ V : X.Opens).ι.base ⁻¹' T) R₁ →
       ∀ β₁ : R₁ ⟶ (derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).obj E,
       ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
-        IsPerfect (X := ringedSpace X) R ∧ CohomologySupportedOn X.ringCatSheaf T R ∧
+        IsPerfect (X := ringedSpace X) R ∧ AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
         ∃ (i : R₁ ⟶ (derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).obj R)
           (p : (derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).obj R ⟶ R₁),
           i ≫ p = 𝟙 R₁ ∧
           i ≫ (derivedRestrict (g.opensRange ⊔ V : X.Opens).ι).map β = β₁) :
     ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
       IsPerfect (X := ringedSpace X) R ∧
-      CohomologySupportedOn X.ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
       ∃ (i : P ⟶ (derivedRestrict g).obj R) (p : (derivedRestrict g).obj R ⟶ P),
         i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict g).map β = α := by
   have hgsub : Set.range ⇑g.base ⊆ Set.range ⇑(g.opensRange ⊔ V : X.Opens).ι.base := by
@@ -291,11 +291,11 @@ theorem exists_isPerfect_lift_of_list {X : Scheme.{u}} [QuasiSeparatedSpace X] (
       IsCompact (Set.range ⇑g.base) →
       (∀ x : X, x ∈ Set.range ⇑g.base ∨ ∃ V ∈ s, x ∈ ((V : X.Opens) : Set X)) →
       ∀ (P : DerivedCategory Y.Modules), IsPerfect (X := ringedSpace Y) P →
-        CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P →
+        AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P →
         ∀ α : P ⟶ (derivedRestrict g).obj E,
         ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
           IsPerfect (X := ringedSpace X) R ∧
-          CohomologySupportedOn X.ringCatSheaf T R ∧
+          AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
           ∃ (i : P ⟶ (derivedRestrict g).obj R) (p : (derivedRestrict g).obj R ⟶ P),
             i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict g).map β = α := by
   intro s
@@ -344,11 +344,11 @@ theorem exists_isPerfect_lift {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedS
     (E : DerivedCategory X.Modules)
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := X.ringCatSheaf) E)
     (P : DerivedCategory U.toScheme.Modules) (hP : IsPerfect (X := ringedSpace U.toScheme) P)
-    (hPT : CohomologySupportedOn U.toScheme.ringCatSheaf (⇑U.ι.base ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (⇑U.ι.base ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict U.ι).obj E) :
     ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
       IsPerfect (X := ringedSpace X) R ∧
-      CohomologySupportedOn X.ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
       ∃ (i : P ⟶ (derivedRestrict U.ι).obj R) (p : (derivedRestrict U.ι).obj R ⟶ P),
         i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict U.ι).map β = α := by
   classical

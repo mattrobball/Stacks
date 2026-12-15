@@ -77,16 +77,18 @@ pullbacks.
 * [Stacks Project, Tag 03AH](https://stacks.math.columbia.edu/tag/03AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-- The base change `U ×_{b, ℬ} 𝒢` of a group object `𝒢` over a presheaf `ℬ` along a section
@@ -357,30 +359,30 @@ private instance : IsIso (Hom.map φ) := (Hom.isPullback φ).isIso_fst_of_isIso
 
 private theorem homInv_actionBaseChange_comp :
     actionBaseChange (inv (Hom.base φ))
-        (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
-        ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) ≫
+        (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
+        ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) ≫
       actionBaseChange (Hom.base φ) (Hom.comp_sec φ) (Hom.map φ)
         (Hom.isPullback φ).w.symm = 𝟙 _ :=
-  actionBaseChange_comp_eq_id (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ))
-    ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) (Hom.comp_sec φ)
+  actionBaseChange_comp_eq_id (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ))
+    ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) (Hom.comp_sec φ)
     (Hom.isPullback φ).w.symm (IsIso.inv_hom_id (Hom.base φ)) (IsIso.inv_hom_id (Hom.map φ))
 
 private theorem homInv_smul_comp :
     (γ[T'.group, T'.total]).left ≫ inv (Hom.map φ) =
       actionBaseChange (inv (Hom.base φ))
-          (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
-          ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) ≫
+          (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
+          ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) ≫
         (γ[T.group, T.total]).left :=
-  comp_eq_of_comp_eq (homInv_actionBaseChange_comp φ) (IsIso.hom_inv_id (Hom.map φ))
+  CategoryTheory.comp_eq_of_comp_eq (homInv_actionBaseChange_comp φ) (IsIso.hom_inv_id (Hom.map φ))
     (Hom.smul_comp φ)
 
 /-- The morphism of `𝒢/ℬ-Torsors` inverse to a morphism whose morphism `f` of the site is an
 isomorphism. -/
 private def homInv : T' ⟶ T where
   base := inv (Hom.base φ)
-  comp_sec := map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)
+  comp_sec := CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)
   map := inv (Hom.map φ)
-  isPullback := (Hom.isPullback φ).inv_fst yoneda (Hom.base φ)
+  isPullback := (CategoryTheory.IsPullback.inv_fst (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))
   smul_comp := homInv_smul_comp φ
 
 /-- **Stacks 04UL.** A morphism of `𝒢/ℬ-Torsors` whose morphism `f` of the big fppf site is an
@@ -400,3 +402,4 @@ end SheafTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

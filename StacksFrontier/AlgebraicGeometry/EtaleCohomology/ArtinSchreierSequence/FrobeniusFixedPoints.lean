@@ -39,6 +39,7 @@ normalised to have a coefficient `1`, and applying `F` shows the coefficients sa
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 variable (p : ℕ) [Fact p.Prime]
@@ -171,3 +172,4 @@ theorem finrank_fixedPoints_le_of_frobenius_semilinear
   exact (Module.finrank_eq_card_basis (Module.Basis.ofVectorSpace (ZMod p) K)).trans_le
     (fixedPoints_basis_linearIndependent p k V F hF).fintype_card_le_finrank
 
+end Stacks

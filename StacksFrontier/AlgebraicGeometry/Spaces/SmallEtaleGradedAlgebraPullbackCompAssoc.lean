@@ -35,13 +35,15 @@ algebraic spaces are pasted.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj
   gradedPullbackCompIso)
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
   {F₀₁ : C₀ ⥤ C₁} {F₁₂ : C₁ ⥤ C₂} {F₂₃ : C₂ ⥤ C₃} {F₀₂ : C₀ ⥤ C₂} {F₁₃ : C₁ ⥤ C₃} {F₀₃ : C₀ ⥤ C₃}
@@ -58,23 +60,24 @@ theorem leftAdjointCompIso_assoc_of_eq (adj₀₁ : F₀₁ ⊣ G₁₀) (adj₁
       (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight e₁₂₃ _ ≪≫ e₀₁₃)
     (P₀₁₂ : F₀₂ ≅ F₀₁ ⋙ F₁₂) (P₁₂₃ : F₁₃ ≅ F₁₂ ⋙ F₂₃) (P₀₁₃ : F₀₃ ≅ F₀₁ ⋙ F₁₃)
     (P₀₂₃ : F₀₃ ≅ F₀₂ ⋙ F₂₃)
-    (h₀₁₂ : P₀₁₂ = (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂).symm)
-    (h₁₂₃ : P₁₂₃ = (leftAdjointCompIso adj₁₂ adj₂₃ adj₁₃ e₁₂₃).symm)
-    (h₀₁₃ : P₀₁₃ = (leftAdjointCompIso adj₀₁ adj₁₃ adj₀₃ e₀₁₃).symm)
-    (h₀₂₃ : P₀₂₃ = (leftAdjointCompIso adj₀₂ adj₂₃ adj₀₃ e₀₂₃).symm) :
+    (h₀₁₂ : P₀₁₂ = (Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂).symm)
+    (h₁₂₃ : P₁₂₃ = (Adjunction.leftAdjointCompIso adj₁₂ adj₂₃ adj₁₃ e₁₂₃).symm)
+    (h₀₁₃ : P₀₁₃ = (Adjunction.leftAdjointCompIso adj₀₁ adj₁₃ adj₀₃ e₀₁₃).symm)
+    (h₀₂₃ : P₀₂₃ = (Adjunction.leftAdjointCompIso adj₀₂ adj₂₃ adj₀₃ e₀₂₃).symm) :
     isoWhiskerLeft F₀₁ P₁₂₃.symm ≪≫ P₀₁₃.symm =
       (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight P₀₁₂.symm F₂₃ ≪≫ P₀₂₃.symm := by
   subst h₀₁₂ h₁₂₃ h₀₁₃ h₀₂₃
   simp only [Iso.symm_symm_eq]
-  exact leftAdjointCompIso_assoc adj₀₁ adj₁₂ adj₂₃ adj₀₂ adj₁₃ adj₀₃ e₀₁₂ e₁₂₃ e₀₁₃ e₀₂₃ h
+  exact Adjunction.leftAdjointCompIso_assoc adj₀₁ adj₁₂ adj₂₃ adj₀₂ adj₁₃ adj₀₃ e₀₁₂ e₁₂₃ e₀₁₃ e₀₂₃ h
 
 end CategoryTheory.Adjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The pullback comparison built from an isomorphism of direct images is the comparison of left
@@ -136,7 +139,7 @@ theorem gradedAlgebraPullbackCompIso_assoc (f : W ⟶ X) (g : X ⟶ Y) (h : Y �
         (gradedPull (X := smallEtaleRingedTopos B S hS W) (Y := smallEtaleRingedTopos B S hS X)
           (smallEtaleRingedToposHom B S hS f)) ≪≫
       (gradedAlgebraPullbackCompIso B S hS f (g ≫ h)).symm :=
-  Adjunction.leftAdjointCompIso_assoc_of_eq _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.Adjunction.leftAdjointCompIso_assoc_of_eq _ _ _ _ _ _ _ _ _ _
     (gradedAlgebraPushforwardCompIso_assoc B S hS f g h) _ _ _ _
     (gradedAlgebraPullbackCompIso_eq_leftAdjointCompIso B S hS g h)
     (gradedAlgebraPullbackCompIso_eq_leftAdjointCompIso B S hS f g)
@@ -218,7 +221,7 @@ theorem gradedAlgebraPullbackCompIsoOfEq_assoc (a : W ⟶ X) (b : X ⟶ Y) (c : 
         (gradedPull (X := smallEtaleRingedTopos B S hS W) (Y := smallEtaleRingedTopos B S hS X)
           (smallEtaleRingedToposHom B S hS a)) ≪≫
       (gradedAlgebraPullbackCompIsoOfEq B S hS a bc t h₁).symm :=
-  Adjunction.leftAdjointCompIso_assoc_of_eq _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.Adjunction.leftAdjointCompIso_assoc_of_eq _ _ _ _ _ _ _ _ _ _
     (gradedAlgebraPushforwardCompIsoOfEq_assoc B S hS a b c ab bc t hab hbc h₁ h₂) _ _ _ _
     (gradedAlgebraPullbackCompIsoOfEq_eq_leftAdjointCompIso B S hS b c bc hbc)
     (gradedAlgebraPullbackCompIsoOfEq_eq_leftAdjointCompIso B S hS a b ab hab)
@@ -241,3 +244,4 @@ theorem isAssoc_gradedAlgebraPullbackCompIsoOfEq :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

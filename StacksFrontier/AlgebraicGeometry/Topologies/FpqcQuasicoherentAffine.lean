@@ -264,13 +264,13 @@ on sections.**  Both are the unit of the pullback-pushforward adjunction on glob
 this is the compatibility of that unit with composition. -/
 lemma pullbackSectionsMap_sectionsPullbackMap {S : Scheme.{u}} (F : S.Modules) {A B : Over S}
     (g : A ⟶ B) (m : ToType Γ(F, ⊤)) :
-    pullbackSectionsMap F g (sectionsPullbackMap B.hom F m) = sectionsPullbackMap A.hom F m := by
+    AlgebraicGeometry.pullbackSectionsMap F g (sectionsPullbackMap B.hom F m) = sectionsPullbackMap A.hom F m := by
   have hb : (pullbackComp g.left B.hom).inv.app F ≫
       (pullback g.left).map (𝟙 ((pullback B.hom).obj F)) ≫
         (pullbackCompIso F g.left B.hom A.hom (Over.w g)).hom =
       (pullbackCongr (Over.w g)).hom.app F := by
     simp [pullbackCompIso_hom]
-  calc pullbackSectionsMap F g (sectionsPullbackMap B.hom F m)
+  calc AlgebraicGeometry.pullbackSectionsMap F g (sectionsPullbackMap B.hom F m)
       = topUnitMap g.left (pullbackCompIso F g.left B.hom A.hom (Over.w g)).hom
           (topUnitMap B.hom (𝟙 ((pullback B.hom).obj F)) m) :=
         ConcreteCategory.congr_hom (pullbackSectionsMap_eq_topUnitMap F g) _

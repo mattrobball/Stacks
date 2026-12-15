@@ -75,15 +75,17 @@ representable presheaves, which is legitimate for a property of the form
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Conditions (1) and (2) of Stacks 04YU after base change to a scheme-valued point -/
 
@@ -95,9 +97,9 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (U : Bi
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include hF e in
 /-- **The two conditions of Stacks 04YU agree after base change to a scheme-valued point.** Let
@@ -136,7 +138,7 @@ theorem isImmersion_relativeDiagonal_baseChange_iff_isLocallySeparated :
   set g : 𝒴' ⟶ 𝒴 := schemeSliceStackMap.{u, w} B S hS U y hy
   set Q := twoFibreProductAlgebraicStack B S hS f g
   set f' := (twoFibreProductSquareAlgebraicStacks B S hS f g).snd
-  set A := (OverShriek.relocalizePresheafFunctor U.hom).obj F
+  set A := (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F
   have hA : IsAlgebraicSpace B S hS A :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
   set eP := relocalizeFibreEquivalence B S hS U f.hom y F e
@@ -153,7 +155,7 @@ theorem isImmersion_relativeDiagonal_baseChange_iff_isLocallySeparated :
       hQrep (relativeDiagonal.{u, u, u + 1} B S hS Q.val 𝒴'.val f'.hom)
   let _hfib : (twoFibreProductStructureFunctor B S hS Q.val Q.val 𝒴'.val
       f'.hom f'.hom).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       f'.hom f'.hom).pt.property.isFibered
   refine Iff.trans (isImmersion_relativeDiagonal_iff_isLocallySeparated_representingMap B S hS
     Q.val 𝒴'.val f'.hom A (yoneda.obj U) eQ (schemeSliceEquivalenceOver B S hS U) hA
@@ -196,12 +198,12 @@ theorem isLocallySeparated_iff_isImmersion_relativeDiagonal :
       IsImmersion B S hS (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom) := by
   constructor
   · rintro h W z hz G hG ⟨eG⟩
-    have hy : (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    have hy : (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor f.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor) ⋙ 𝒴.val.val.p =
         Over.map W.hom :=
-      (congrArg (fun k => (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      (congrArg (fun k => (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
           f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ k) f.hom.hom.w).trans
-        ((congrArg (fun k => z ⋙ k) TwoFibreProductOver.fst_comp_eq).trans hz)
+        ((congrArg (fun k => z ⋙ k) CategoryTheory.TwoFibreProductOver.fst_comp_eq).trans hz)
     obtain ⟨F₀, hF₀, ⟨e₀⟩⟩ := hf W _ hy
     have hbr := (isImmersion_relativeDiagonal_baseChange_iff_isLocallySeparated B S hS f W _ hy
       F₀ hF₀ e₀).mpr (h W _ hy F₀ hF₀ ⟨e₀⟩)
@@ -243,3 +245,4 @@ end Equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

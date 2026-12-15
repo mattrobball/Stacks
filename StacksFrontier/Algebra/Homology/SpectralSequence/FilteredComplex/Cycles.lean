@@ -17,6 +17,7 @@ numerator of the kernel of the differential `d_r`.
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -47,47 +48,48 @@ relevant preimage the whole object. The filtered-complex notions live in the nam
 universe v u
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Subobject
 
-open Limits ZeroObject
+open _root_.CategoryTheory.Limits ZeroObject
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
 
 section GaloisConnection
 
 variable {X Y Z : C}
 
 /-- The preimage of any subobject along a zero morphism is everything. -/
-lemma pullback_zero_obj (Q : Subobject Y) : (Subobject.pullback (0 : X ⟶ Y)).obj Q = ⊤ := by
-  have hsub : ∀ P : Subobject (0 : C), P = ⊤ := fun P =>
-    top_le_iff.1 (Subobject.le_of_factors ((Subobject.factors_iff _ _).2
+lemma pullback_zero_obj (Q : CategoryTheory.Subobject Y) : (CategoryTheory.Subobject.pullback (0 : X ⟶ Y)).obj Q = ⊤ := by
+  have hsub : ∀ P : CategoryTheory.Subobject (0 : C), P = ⊤ := fun P =>
+    top_le_iff.1 (CategoryTheory.Subobject.le_of_factors ((CategoryTheory.Subobject.factors_iff _ _).2
       ⟨0, (isZero_zero C).eq_of_tgt _ _⟩))
   have h : (0 : X ⟶ Y) = (0 : X ⟶ (0 : C)) ≫ (0 : (0 : C) ⟶ Y) := by simp
-  rw [h, Subobject.pullback_comp, hsub ((Subobject.pullback (0 : (0 : C) ⟶ Y)).obj Q),
-    Subobject.pullback_top]
+  rw [h, CategoryTheory.Subobject.pullback_comp, hsub ((CategoryTheory.Subobject.pullback (0 : (0 : C) ⟶ Y)).obj Q),
+    CategoryTheory.Subobject.pullback_top]
 
 /-- A subobject lies in the preimage of `Q` along `f` exactly when its arrow followed by `f`
 factors through `Q`. -/
-lemma le_pullback_iff (f : X ⟶ Y) (P : Subobject X) (Q : Subobject Y) :
-    P ≤ (Subobject.pullback f).obj Q ↔ Q.Factors (P.arrow ≫ f) :=
+lemma le_pullback_iff (f : X ⟶ Y) (P : CategoryTheory.Subobject X) (Q : CategoryTheory.Subobject Y) :
+    P ≤ (CategoryTheory.Subobject.pullback f).obj Q ↔ Q.Factors (P.arrow ≫ f) :=
   ⟨fun h => (pullback_factors_iff f Q _).mp
-      (Subobject.factors_of_le _ h (Subobject.factors_self P)),
-   fun h => Subobject.le_of_factors ((pullback_factors_iff f Q _).mpr h)⟩
+      (CategoryTheory.Subobject.factors_of_le _ h (CategoryTheory.Subobject.factors_self P)),
+   fun h => CategoryTheory.Subobject.le_of_factors ((pullback_factors_iff f Q _).mpr h)⟩
 
 /-- If the image of `P` along `f` lies in `Q`, then `Q` factors `P.arrow ≫ f`. -/
-lemma factors_arrow_comp_of_exists_le (f : X ⟶ Y) {P : Subobject X} {Q : Subobject Y}
-    (h : (Subobject.exists f).obj P ≤ Q) : Q.Factors (P.arrow ≫ f) :=
+lemma factors_arrow_comp_of_exists_le (f : X ⟶ Y) {P : CategoryTheory.Subobject X} {Q : CategoryTheory.Subobject Y}
+    (h : (CategoryTheory.Subobject.«exists» f).obj P ≤ Q) : Q.Factors (P.arrow ≫ f) :=
   (le_pullback_iff f P Q).1 ((Subobject.exists_le_iff_le_pullback f P Q).1 h)
 
 /-- The image of `P` along `f` factors `P.arrow ≫ f`. -/
-lemma factors_arrow_comp (f : X ⟶ Y) (P : Subobject X) :
-    ((Subobject.exists f).obj P).Factors (P.arrow ≫ f) :=
+lemma factors_arrow_comp (f : X ⟶ Y) (P : CategoryTheory.Subobject X) :
+    ((CategoryTheory.Subobject.«exists» f).obj P).Factors (P.arrow ≫ f) :=
   factors_arrow_comp_of_exists_le f le_rfl
 
 /-- If `f ≫ g = 0` then the image along `f` lands in the preimage along `g` of anything. -/
 lemma exists_le_pullback_of_comp_eq_zero {f : X ⟶ Y} {g : Y ⟶ Z} (h : f ≫ g = 0)
-    (P : Subobject X) (Q : Subobject Z) :
-    (Subobject.exists f).obj P ≤ (Subobject.pullback g).obj Q := by
-  rw [Subobject.exists_le_iff_le_pullback, ← Subobject.pullback_comp, h, pullback_zero_obj]
+    (P : CategoryTheory.Subobject X) (Q : CategoryTheory.Subobject Z) :
+    (CategoryTheory.Subobject.«exists» f).obj P ≤ (CategoryTheory.Subobject.pullback g).obj Q := by
+  rw [Subobject.exists_le_iff_le_pullback, ← CategoryTheory.Subobject.pullback_comp, h, pullback_zero_obj]
   exact le_top
 
 end GaloisConnection
@@ -96,7 +98,7 @@ end CategoryTheory.Subobject
 
 namespace FilteredComplexSpectralSequence
 
-open CategoryTheory Limits Subobject
+open CategoryTheory _root_.CategoryTheory Limits Subobject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -190,116 +192,117 @@ because `z ∈ Z_{r+1}` has `dz ∈ F^{p+r+1}` by definition and `d(dz) = 0`.
 universe v u
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Subobject
 
-open Limits Preadditive
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 
-variable {A : Type u} [Category.{v} A] [Abelian A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- **Preimage recovery.** A morphism factoring through the image of `P` along `f` is, up to a
 refinement, a morphism through `P` followed by `f`. This is what lets a decomposition obtained from
 `exists_refinement_of_factors_sup` be turned back into an actual element of `P`. -/
-theorem exists_factors_iff {X Y T : A} (f : X ⟶ Y) (P : Subobject X) (g : T ⟶ Y) :
-    ((Subobject.exists f).obj P).Factors g ↔
-      ∃ (T' : A) (z : T' ⟶ T) (_ : Epi z) (b : T' ⟶ (P : A)), z ≫ g = b ≫ (P.arrow ≫ f) := by
-  rw [Subobject.exists_eq_imageSubobject]
+theorem exists_factors_iff {X Y T : A} (f : X ⟶ Y) (P : CategoryTheory.Subobject X) (g : T ⟶ Y) :
+    ((CategoryTheory.Subobject.«exists» f).obj P).Factors g ↔
+      ∃ (T' : A) (z : T' ⟶ T) (_ : CategoryTheory.Epi z) (b : T' ⟶ (P : A)), z ≫ g = b ≫ (P.arrow ≫ f) := by
+  rw [CategoryTheory.Subobject.exists_eq_imageSubobject]
   exact imageSubobject_factors_iff (P.arrow ≫ f) g
 
 /-- An image under `f` is killed by any `g` with `f ≫ g = 0`. In particular a boundary is a
 cycle: `d (Z)` composed with the next differential is zero. -/
 theorem exists_arrow_comp_eq_zero {X Y Z : A} {f : X ⟶ Y} {g : Y ⟶ Z} (h : f ≫ g = 0)
-    (P : Subobject X) : ((Subobject.exists f).obj P).arrow ≫ g = 0 :=
-  (Subobject.bot_factors_iff_zero _).1
+    (P : CategoryTheory.Subobject X) : ((CategoryTheory.Subobject.«exists» f).obj P).arrow ≫ g = 0 :=
+  (CategoryTheory.Subobject.bot_factors_iff_zero _).1
     ((le_pullback_iff g _ _).1 (exists_le_pullback_of_comp_eq_zero h P ⊥))
 
 /-- Any morphism through an image under `f` is killed by a `g` with `f ≫ g = 0`. -/
 theorem comp_eq_zero_of_factors_exists {X Y Z T : A} {f : X ⟶ Y} {g : Y ⟶ Z} (h : f ≫ g = 0)
-    (P : Subobject X) (u : T ⟶ (((Subobject.exists f).obj P : Subobject Y) : A)) :
-    u ≫ ((Subobject.exists f).obj P).arrow ≫ g = 0 := by
+    (P : CategoryTheory.Subobject X) (u : T ⟶ (((CategoryTheory.Subobject.«exists» f).obj P : CategoryTheory.Subobject Y) : A)) :
+    u ≫ ((CategoryTheory.Subobject.«exists» f).obj P).arrow ≫ g = 0 := by
   rw [exists_arrow_comp_eq_zero h, comp_zero]
 
 /-- A morphism through `P` followed by `P.arrow` factors through any larger subobject `Q`. -/
-private theorem factors_comp_arrow_of_le {D : Type*} [Category D] {X T : D} {P Q : Subobject X}
+private theorem factors_comp_arrow_of_le {D : Type*} [CategoryTheory.Category D] {X T : D} {P Q : CategoryTheory.Subobject X}
     (h : P ≤ Q) (b : T ⟶ P) : Q.Factors (b ≫ P.arrow) :=
-  Subobject.factors_of_le _ h (Subobject.factors_comp_arrow b)
+  CategoryTheory.Subobject.factors_of_le _ h (CategoryTheory.Subobject.factors_comp_arrow b)
 
 /-- For `W ≤ N ≤ Z`, the composite `W ⟶ N ⟶ Z ⟶ Z / W` is zero. -/
-theorem quotientMap_wellDef {X : A} {W N Z : Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
-    Subobject.ofLE W N hWN ≫ Subobject.ofLE N Z hNZ
-        ≫ cokernel.π (Subobject.ofLE W Z (hWN.trans hNZ)) = 0 := by
-  rw [← Category.assoc, Subobject.ofLE_comp_ofLE, cokernel.condition]
+theorem quotientMap_wellDef {X : A} {W N Z : CategoryTheory.Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
+    CategoryTheory.Subobject.ofLE W N hWN ≫ CategoryTheory.Subobject.ofLE N Z hNZ
+        ≫ cokernel.π (CategoryTheory.Subobject.ofLE W Z (hWN.trans hNZ)) = 0 := by
+  rw [← CategoryTheory.Category.assoc, CategoryTheory.Subobject.ofLE_comp_ofLE, cokernel.condition]
 
 /-- The map `N / W ⟶ Z / W` between quotients by a common denominator, induced by `N ≤ Z`. -/
-noncomputable def quotientMap {X : A} {W N Z : Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
-    cokernel (Subobject.ofLE W N hWN) ⟶ cokernel (Subobject.ofLE W Z (hWN.trans hNZ)) :=
-  cokernel.desc _ (Subobject.ofLE N Z hNZ ≫ cokernel.π _) (quotientMap_wellDef hWN hNZ)
+noncomputable def quotientMap {X : A} {W N Z : CategoryTheory.Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
+    cokernel (CategoryTheory.Subobject.ofLE W N hWN) ⟶ cokernel (CategoryTheory.Subobject.ofLE W Z (hWN.trans hNZ)) :=
+  cokernel.desc _ (CategoryTheory.Subobject.ofLE N Z hNZ ≫ cokernel.π _) (quotientMap_wellDef hWN hNZ)
 
 /-- The projection onto `N / W` followed by `quotientMap` is the inclusion `N ≤ Z` followed by the
 projection onto `Z / W`. -/
 @[reassoc (attr := simp)]
-theorem π_quotientMap {X : A} {W N Z : Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
-    cokernel.π (Subobject.ofLE W N hWN) ≫ quotientMap hWN hNZ =
-      Subobject.ofLE N Z hNZ ≫ cokernel.π (Subobject.ofLE W Z (hWN.trans hNZ)) := by
+theorem π_quotientMap {X : A} {W N Z : CategoryTheory.Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
+    cokernel.π (CategoryTheory.Subobject.ofLE W N hWN) ≫ quotientMap hWN hNZ =
+      CategoryTheory.Subobject.ofLE N Z hNZ ≫ cokernel.π (CategoryTheory.Subobject.ofLE W Z (hWN.trans hNZ)) := by
   rw [quotientMap, cokernel.π_desc]
 
 /-- The map between quotients by a common denominator induced by nested numerators is mono. -/
-instance mono_quotientMap {X : A} {W N Z : Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
-    Mono (quotientMap hWN hNZ) := by
-  rw [Preadditive.mono_iff_cancel_zero]
+instance mono_quotientMap {X : A} {W N Z : CategoryTheory.Subobject X} (hWN : W ≤ N) (hNZ : N ≤ Z) :
+    CategoryTheory.Mono (quotientMap hWN hNZ) := by
+  rw [mono_iff_cancel_zero]
   intro R g hg
-  obtain ⟨R', w, hw, t, fac⟩ := surjective_up_to_refinements_of_epi
-    (cokernel.π (Subobject.ofLE W N hWN)) g
+  obtain ⟨R', w, hw, t, fac⟩ := CategoryTheory.surjective_up_to_refinements_of_epi
+    (cokernel.π (CategoryTheory.Subobject.ofLE W N hWN)) g
   refine zero_of_epi_comp w ?_
   rw [fac]
-  refine (comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow hWN) t).2 ?_
-  have h2 : (t ≫ Subobject.ofLE N Z hNZ)
-      ≫ cokernel.π (Subobject.ofLE W Z (hWN.trans hNZ)) = 0 := by
-    rw [Category.assoc, ← π_quotientMap hWN hNZ, ← Category.assoc, ← fac, Category.assoc, hg,
+  refine (comp_cokernel_π_eq_zero_iff _ (CategoryTheory.Subobject.ofLE_arrow hWN) t).2 ?_
+  have h2 : (t ≫ CategoryTheory.Subobject.ofLE N Z hNZ)
+      ≫ cokernel.π (CategoryTheory.Subobject.ofLE W Z (hWN.trans hNZ)) = 0 := by
+    rw [CategoryTheory.Category.assoc, ← π_quotientMap hWN hNZ, ← CategoryTheory.Category.assoc, ← fac, CategoryTheory.Category.assoc, hg,
       comp_zero]
-  have h3 := (comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow (hWN.trans hNZ)) _).1 h2
-  rwa [Category.assoc, Subobject.ofLE_arrow] at h3
+  have h3 := (comp_cokernel_π_eq_zero_iff _ (CategoryTheory.Subobject.ofLE_arrow (hWN.trans hNZ)) _).1 h2
+  rwa [CategoryTheory.Category.assoc, CategoryTheory.Subobject.ofLE_arrow] at h3
 
 /-- For `W ≤ W' ≤ N`, the composite `W ⟶ N ⟶ N / W'` is zero. -/
-theorem enlargeDen_wellDef {X : A} {W W' N : Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
-    Subobject.ofLE W N (hWW'.trans hW'N) ≫ cokernel.π (Subobject.ofLE W' N hW'N) = 0 := by
-  rw [← Subobject.ofLE_comp_ofLE _ _ _ hWW' hW'N, Category.assoc, cokernel.condition, comp_zero]
+theorem enlargeDen_wellDef {X : A} {W W' N : CategoryTheory.Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
+    CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N) ≫ cokernel.π (CategoryTheory.Subobject.ofLE W' N hW'N) = 0 := by
+  rw [← CategoryTheory.Subobject.ofLE_comp_ofLE _ _ _ hWW' hW'N, CategoryTheory.Category.assoc, cokernel.condition, comp_zero]
 
 /-- The induced map `N / W ⟶ N / W'` for `W ≤ W'`. -/
-noncomputable def enlargeDen {X : A} {W W' N : Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
-    cokernel (Subobject.ofLE W N (hWW'.trans hW'N)) ⟶ cokernel (Subobject.ofLE W' N hW'N) :=
-  cokernel.desc _ (cokernel.π (Subobject.ofLE W' N hW'N)) (enlargeDen_wellDef hWW' hW'N)
+noncomputable def enlargeDen {X : A} {W W' N : CategoryTheory.Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
+    cokernel (CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N)) ⟶ cokernel (CategoryTheory.Subobject.ofLE W' N hW'N) :=
+  cokernel.desc _ (cokernel.π (CategoryTheory.Subobject.ofLE W' N hW'N)) (enlargeDen_wellDef hWW' hW'N)
 
 /-- The projection onto `N / W` followed by `enlargeDen` is the projection onto `N / W'`. -/
 @[reassoc (attr := simp)]
-theorem π_enlargeDen {X : A} {W W' N : Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
-    cokernel.π (Subobject.ofLE W N (hWW'.trans hW'N)) ≫ enlargeDen hWW' hW'N =
-      cokernel.π (Subobject.ofLE W' N hW'N) := by
+theorem π_enlargeDen {X : A} {W W' N : CategoryTheory.Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
+    cokernel.π (CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N)) ≫ enlargeDen hWW' hW'N =
+      cokernel.π (CategoryTheory.Subobject.ofLE W' N hW'N) := by
   rw [enlargeDen, cokernel.π_desc]
 
 /-- The map `enlargeDen` is an epimorphism. -/
-instance epi_enlargeDen {X : A} {W W' N : Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
-    Epi (enlargeDen hWW' hW'N) :=
-  epi_of_epi_fac (π_enlargeDen hWW' hW'N)
+instance epi_enlargeDen {X : A} {W W' N : CategoryTheory.Subobject X} (hWW' : W ≤ W') (hW'N : W' ≤ N) :
+    CategoryTheory.Epi (enlargeDen hWW' hW'N) :=
+  CategoryTheory.epi_of_epi_fac (π_enlargeDen hWW' hW'N)
 
 /-- A morphism into `N / W` dies in `N / W'` exactly when each of its refinement-lifts to `N`
 factors through `W'`. -/
-theorem comp_enlargeDen_eq_zero_of_factors {X : A} {W W' N : Subobject X}
+theorem comp_enlargeDen_eq_zero_of_factors {X : A} {W W' N : CategoryTheory.Subobject X}
     (hWW' : W ≤ W') (hW'N : W' ≤ N) {T : A}
-    (y : T ⟶ cokernel (Subobject.ofLE W N (hWW'.trans hW'N)))
-    (h : ∀ {T' : A} (t : T' ⟶ (N : A)) (w : T' ⟶ T), Epi w →
-      w ≫ y = t ≫ cokernel.π (Subobject.ofLE W N (hWW'.trans hW'N)) →
+    (y : T ⟶ cokernel (CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N)))
+    (h : ∀ {T' : A} (t : T' ⟶ (N : A)) (w : T' ⟶ T), CategoryTheory.Epi w →
+      w ≫ y = t ≫ cokernel.π (CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N)) →
       W'.Factors (t ≫ N.arrow)) :
     y ≫ enlargeDen hWW' hW'N = 0 := by
-  obtain ⟨T', w, hw, t, fac⟩ := surjective_up_to_refinements_of_epi
-    (cokernel.π (Subobject.ofLE W N (hWW'.trans hW'N))) y
+  obtain ⟨T', w, hw, t, fac⟩ := CategoryTheory.surjective_up_to_refinements_of_epi
+    (cokernel.π (CategoryTheory.Subobject.ofLE W N (hWW'.trans hW'N))) y
   refine zero_of_epi_comp w ?_
-  rw [← Category.assoc, fac, Category.assoc, π_enlargeDen]
-  exact (comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow hW'N) t).2 (h t w hw fac)
+  rw [← CategoryTheory.Category.assoc, fac, CategoryTheory.Category.assoc, π_enlargeDen]
+  exact (comp_cokernel_π_eq_zero_iff _ (CategoryTheory.Subobject.ofLE_arrow hW'N) t).2 (h t w hw fac)
 
 end CategoryTheory.Subobject
 
 namespace FilteredComplexSpectralSequence
 
-open CategoryTheory Limits Preadditive Subobject
+open CategoryTheory _root_.CategoryTheory Limits Preadditive Subobject
 
 variable {A : Type u} [Category.{v} A] [Abelian A] (K : CochainComplex A ℤ)
   (F : ∀ (_p n : ℤ), Subobject (K.X n))
@@ -597,3 +600,4 @@ theorem cycles_succ_sup_eq_kernelNumerator (hanti : ∀ p p' m : ℤ, p ≤ p' �
 end FilteredComplexSpectralSequence
 
 end
+end Stacks

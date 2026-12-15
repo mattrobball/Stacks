@@ -159,7 +159,7 @@ What is left is an identity between honest morphisms of cochain complexes, and t
 
 section ExtOnResolutions
 
-open CategoryTheory.Abelian CochainComplex CochainComplex.HomComplex Localization
+open CategoryTheory.Abelian _root_.CochainComplex CochainComplex.HomComplex Localization
 
 universe w w' v v' u'
 
@@ -1261,7 +1261,7 @@ theorem sectionsDerivedComparison_fac :
 underlying abelian sheaf of an injective sheaf of modules is right acyclic for sections over `U`
 (`rightAcyclic_toSheaf_obj_of_injective`, the acyclicity input of Tag 03FD). -/
 instance isIso_sectionsDerivedComparison : IsIso (sectionsDerivedComparison R U) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective (SheafOfModules.toSheaf R) (sectionsOver U)
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective (SheafOfModules.toSheaf R) (sectionsOver U)
       (sectionsDerivedComparison R U) (sectionsDerivedComparison_fac R U)).2
     fun I hI => rightAcyclic_toSheaf_obj_of_injective (Opens.grothendieckTopology X) U R I hI
 

@@ -79,7 +79,7 @@ theorem finite_openSections_of_finite_openCohomology_zero (K : S.U.toScheme.Modu
 cohomology**, when `A` has a dualizing complex. -/
 theorem hasFiniteTorsionCohomology_of_depthThree
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hdepth : ∀ (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
       3 ≤ depthOfStalkOnOpen S G y + S.distanceToZ z) :
     HasFiniteTorsionCohomology S G := by
@@ -103,7 +103,7 @@ theorem canonicallyExtends_of_cd_one_of_proIso_depthThree
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
     (hcd : Stacks.LocalCohomology.cohomologicalDimension S.A S.I
       (IsNoetherian.noetherian S.I) = 1)
-    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (G.obj n).IsCoherent]
+    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (G.obj n))]
     (e : InverseSequence.ProIso F.obj G)
     (hdepth : ∀ n : ℕ, ∀ (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
       3 ≤ depthOfStalkOnOpen S (G.obj (op n)) y + S.distanceToZ z) :

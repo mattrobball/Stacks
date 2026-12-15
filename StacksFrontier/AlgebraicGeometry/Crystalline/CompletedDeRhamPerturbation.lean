@@ -158,6 +158,7 @@ a quasi-isomorphism.
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -167,8 +168,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v₁ v₂ v' w
 
@@ -252,12 +253,12 @@ tensor up with `M` while the total differential does not: a `D`-linear map of th
 map of the tensor product over `D`, and an additive one, obeying the Leibniz rule, does not. -/
 public def completedLTensor (f : X →ₗ[D] Y) :
     CompletedTensor p D X M →+ CompletedTensor p D Y M :=
-  (AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M f)).toAddMonoidHom
+  (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M f)).toAddMonoidHom
 
 /-- The value of `1_M ⊗ f` at the level `pᵏ`. -/
 public theorem completedLTensor_val (f : X →ₗ[D] Y) (k : ℕ) (x : CompletedTensor p D X M) :
     (completedLTensor p D M f x).val k =
-      (LinearMap.lTensor M f).reduceModIdeal ((pAdicIdeal (A := D) p) ^ k) (x.val k) :=
+      (LinearMap.lTensor M f).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ k) (x.val k) :=
   rfl
 
 /-- The level-`k` value of `1_M ⊗ f` on `x` is `1_M ⊗ f` of any representative of `x.val k`. -/
@@ -272,15 +273,15 @@ public theorem completedLTensor_comp (f : X →ₗ[D] Y) (g : Y →ₗ[D] Z)
     (x : CompletedTensor p D X M) :
     completedLTensor p D M g (completedLTensor p D M f x) =
       completedLTensor p D M (g ∘ₗ f) x := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M g)
-    (AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M f) x) = _
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M g)
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M f) x) = _
   rw [AdicCompletion.map_comp_apply, ← LinearMap.lTensor_comp]
   rfl
 
 /-- `1_M ⊗ id = id`. -/
 public theorem completedLTensor_id (x : CompletedTensor p D X M) :
     completedLTensor p D M (LinearMap.id : X →ₗ[D] X) x = x := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M LinearMap.id) x = x
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M LinearMap.id) x = x
   simp
 
 /-- **`1_M ⊗ f` is linear over `D`**, not merely additive: it is `AdicCompletion.map` of a
@@ -288,21 +289,21 @@ public theorem completedLTensor_id (x : CompletedTensor p D X M) :
 `D`-linearity. -/
 public theorem completedLTensor_smul (f : X →ₗ[D] Y) (c : D) (x : CompletedTensor p D X M) :
     completedLTensor p D M f (c • x) = c • completedLTensor p D M f x :=
-  ((AdicCompletion.map (pAdicIdeal (A := D) p)
+  ((AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
     (LinearMap.lTensor M f)).restrictScalars D).map_smul c x
 
 /-- **`1_M ⊗ f` on the image of a pure tensor.** -/
 public theorem completedLTensor_toCompletedTensor_tmul (f : X →ₗ[D] Y) (m : M) (omega : X) :
     completedLTensor p D M f (toCompletedTensor p D X M (m ⊗ₜ[D] omega)) =
       toCompletedTensor p D Y M (m ⊗ₜ[D] f omega) := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M f)
-      (AdicCompletion.of (pAdicIdeal (A := D) p) (M ⊗[D] X) (m ⊗ₜ[D] omega)) = _
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M f)
+      (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] X) (m ⊗ₜ[D] omega)) = _
   rw [AdicCompletion.map_of, LinearMap.lTensor_tmul]
 
 /-- `1_M ⊗ 0 = 0`. -/
 public theorem completedLTensor_zero (x : CompletedTensor p D X M) :
     completedLTensor p D M (0 : X →ₗ[D] Y) x = 0 := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M 0) x = 0
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M 0) x = 0
   rw [LinearMap.lTensor_zero, AdicCompletion.map_zero]
   rfl
 
@@ -310,7 +311,7 @@ public theorem completedLTensor_zero (x : CompletedTensor p D X M) :
 public theorem completedLTensor_add (f g : X →ₗ[D] Y) (x : CompletedTensor p D X M) :
     completedLTensor p D M (f + g) x =
       completedLTensor p D M f x + completedLTensor p D M g x := by
-  change AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (f + g)) x = _
+  change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (f + g)) x = _
   rw [LinearMap.lTensor_add, map_add]
   rfl
 
@@ -451,17 +452,17 @@ public theorem completedLTensor_differential_completedLTensor_eq_zero
           (completedLTensor p D M (proj n i) x)) = 0 := by
   refine AdicCompletion.ext fun k ↦ ?_
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om n)) (x.val k)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om n)) (x.val k)
   have hstep := completedLTensor_rawDifferential_eq_zero p D Om wedge dbase M nabla hleibBase
     proj hnabla hprojwedge hprojbase n l i hli y
   have hval := completedLTensor_val_mk p D M (proj n i) x k y hy
   calc (completedLTensor p D M (proj (n + 1) l)
         (differential p D Om wedge dbase M nabla hleibBase n
           (completedLTensor p D M (proj n i) x))).val k
-      = (LinearMap.lTensor M (proj (n + 1) l)).reduceModIdeal ((pAdicIdeal (A := D) p) ^ k)
+      = (LinearMap.lTensor M (proj (n + 1) l)).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ k)
           (levelDifferential p D Om wedge dbase M nabla hleibBase n k
             ((completedLTensor p D M (proj n i) x).val k)) := rfl
-    _ = (LinearMap.lTensor M (proj (n + 1) l)).reduceModIdeal ((pAdicIdeal (A := D) p) ^ k)
+    _ = (LinearMap.lTensor M (proj (n + 1) l)).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ k)
           ((rawDifferential p D Om wedge dbase M nabla hleibBase n
             (LinearMap.lTensor M (proj n i) y)).val k) := by
         rw [hval, levelDifferential_mk]
@@ -575,7 +576,7 @@ public theorem differential_completedLTensor (i : ℕ) (x : CompletedTensor p D 
         (differential p D Om wedge deRham M nabla hleib i x) := by
   refine AdicCompletion.ext fun k ↦ ?_
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val k)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val k)
   have hval := completedLTensor_val_mk p D M (psi i) x k y hy
   have hraw := rawDifferential_lTensor p D Om Om' wedge wedge' deRham deRham' M nabla hleib
     hleib' psi hpsi1 hpsi_wedge hpsi_deRham i y
@@ -593,9 +594,9 @@ public theorem differential_completedLTensor (i : ℕ) (x : CompletedTensor p D 
           (rawDifferential p D Om wedge deRham M nabla hleib i y)).val k := by rw [hraw]
     _ = (completedLTensor p D M (psi (i + 1))
           (differential p D Om wedge deRham M nabla hleib i x)).val k := by
-        change (LinearMap.lTensor M (psi (i + 1))).reduceModIdeal ((pAdicIdeal (A := D) p) ^ k)
+        change (LinearMap.lTensor M (psi (i + 1))).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ k)
             ((rawDifferential p D Om wedge deRham M nabla hleib i y).val k) =
-          (LinearMap.lTensor M (psi (i + 1))).reduceModIdeal ((pAdicIdeal (A := D) p) ^ k)
+          (LinearMap.lTensor M (psi (i + 1))).reduceModIdeal ((DividedPowers.pAdicIdeal (A := D) p) ^ k)
             (levelDifferential p D Om wedge deRham M nabla hleib i k (x.val k))
         rw [← hy, levelDifferential_mk]
 
@@ -1020,3 +1021,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

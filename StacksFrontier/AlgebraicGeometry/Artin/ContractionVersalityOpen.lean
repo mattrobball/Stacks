@@ -37,17 +37,19 @@ whose closed point lands outside `Z` lives entirely in `V°`, where triples are 
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the site whose image lies in the image of a morphism `ι` whose underlying
 morphism of schemes is an open immersion factors through `ι`. -/
@@ -56,10 +58,10 @@ private theorem exists_comp_eq_of_isOpenImmersion_aux {T V V₀ : BigFppfOver B 
     (φ : T ⟶ V) (h : Set.range ((BigFppfOver.toScheme B S hS).map φ) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map ι)) :
     ∃ φ' : T ⟶ V₀, φ' ≫ ι = φ := by
-  let l := IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map ι)
+  let l := AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map ι)
     ((BigFppfOver.toScheme B S hS).map φ) h
   have hl : l ≫ (BigFppfOver.toScheme B S hS).map ι = (BigFppfOver.toScheme B S hS).map φ :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   refine ⟨Over.homMk (ObjectProperty.homMk (X := T.left) (Y := V₀.left) l) ?_, ?_⟩
   · apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom]
@@ -80,7 +82,7 @@ theorem exists_comp_openSubHom_eq {T V : BigFppfOver B S hS} (O : V.left.obj.Ope
     ∃ φ' : T ⟶ openSubObj B S hS V O, φ' ≫ openSubHom B S hS V O = φ :=
   exists_comp_eq_of_isOpenImmersion_aux (openSubHom B S hS V O)
     (inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion O.ι)) φ
-    (h.trans (Scheme.Opens.range_ι O).ge)
+    (h.trans (AlgebraicGeometry.Scheme.Opens.range_ι O).ge)
 
 /-- A morphism of the site whose image lies in the image of a morphism `ι` whose underlying
 morphism of schemes is an open immersion factors through `ι`. -/
@@ -105,7 +107,7 @@ end BigFppfOver
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A section of a presheaf over a one-point object of the site lies in the open subspace cut out
 by `W` as soon as its restriction to a nonempty object does. -/
@@ -131,7 +133,7 @@ end Space
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- A morphism `φ : T ⟶ V` avoids the closed subset of a triple exactly when the transported
@@ -190,7 +192,7 @@ theorem Triple.openHom_mem {V : BigFppfOver B S hS} (t : Triple c V) :
     t.openHom ∈ (Space.openSubspaceOfPoints B S hS (yoneda.obj V) t.Zᶜ).obj (op t.openObj) := by
   refine t.mem_openSubspaceOfPoints_of_range _ ?_
   rintro _ ⟨w, rfl⟩
-  have hr := Scheme.Opens.range_ι t.openPart
+  have hr := AlgebraicGeometry.Scheme.Opens.range_ι t.openPart
   rw [← hr]
   exact ⟨w, rfl⟩
 
@@ -234,7 +236,7 @@ private theorem uPoint_mapTriple_eq_map_openPoint {T V : BigFppfOver B S hS} (t 
 
 /-- A morphism `φ` of the site out of a one-point object sends its point to `g y` when `ρ`
 followed by `φ` is `g`. -/
-theorem exists_map_eq_of_comp_eq {T V : BigFppfOver B S hS} {X Y : Scheme.{u}}
+theorem exists_map_eq_of_comp_eq {T V : BigFppfOver B S hS} {X Y : AlgebraicGeometry.Scheme.{u}}
     (e : X = (BigFppfOver.toScheme B S hS).obj T) (ρ : Y ⟶ X) (φ : T ⟶ V)
     (g : Y ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (h : ρ ≫ eqToHom e ≫ ((Over.post B.inclusion).map φ).left = g) (y : Y) :
@@ -245,8 +247,8 @@ theorem exists_map_eq_of_comp_eq {T V : BigFppfOver B S hS} {X Y : Scheme.{u}}
 `Spec Λ ⟶ S`, the lifting property of `s°` at a residue point `κ` of `V°` is the lifting
 property of `ξ` at `κ` followed by the inclusion `V° ⟶ V`. -/
 theorem liftsAtResiduePoint_openObject_iff {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (x : (contractionFunctor c).Elementsᵒᵖ)
-    (κ : Spec (.of k) ⟶
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x : (contractionFunctor c).Elementsᵒᵖ)
+    (κ : AlgebraicGeometry.Spec (.of k) ⟶
       ((Over.post B.inclusion).obj (x.unop.val : Triple c x.unop.obj.unop.obj).openObj).left) :
     Deformation.Artin.LiftsAtResiduePoint iΛ
         ((Stack.fibredCategory B S hS c.X').val.p ⋙ Over.post B.inclusion)
@@ -263,7 +265,7 @@ theorem liftsAtResiduePoint_openObject_iff {Λ k : Type u} [CommRing Λ] [Field 
   have : Mono j := inferInstanceAs (Mono t.openPart.ι)
   have hjrange : ∀ w, j w ∈ (t.openPart : Set x.unop.obj.unop.obj.left.obj) := by
     intro w
-    have hr := Scheme.Opens.range_ι t.openPart
+    have hr := AlgebraicGeometry.Scheme.Opens.range_ι t.openPart
     rw [← hr]
     exact ⟨w, rfl⟩
   constructor
@@ -312,16 +314,16 @@ theorem liftsAtResiduePoint_openObject_iff {Λ k : Type u} [CommRing Λ] [Field 
     let i𝒳 : y𝒳 ⟶ z𝒳 := { base := ι, fiber := Discrete.eqToHom hfib }
     let a𝒳 : y𝒳 ⟶ t.openObject := { base := φ₀, fiber := Discrete.eqToHom rfl }
     have hy𝒳 : ((Stack.fibredCategory B S hS c.X').val.p ⋙ Over.post B.inclusion).obj y𝒳 =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := hy
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := hy
     have hz𝒳 : ((Stack.fibredCategory B S hS c.X').val.p ⋙ Over.post B.inclusion).obj z𝒳 =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) := hz
-    have ha𝒳 : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) := hz
+    have ha𝒳 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
         Deformation.Artin.schemeMap
           ((Stack.fibredCategory B S hS c.X').val.p ⋙ Over.post B.inclusion) hy𝒳 rfl a𝒳 = κ := by
-      have key : (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+      have key : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
           Deformation.Artin.schemeMap
             ((Stack.fibredCategory B S hS c.X').val.p ⋙ Over.post B.inclusion) hy𝒳 rfl a𝒳 :
-            Spec (.of k) ⟶ ((Over.post B.inclusion).obj t.openObj).left) ≫ j = κ ≫ j := by
+            AlgebraicGeometry.Spec (.of k) ⟶ ((Over.post B.inclusion).obj t.openObj).left) ≫ j = κ ≫ j := by
         refine Eq.trans ?_ ha'
         simp only [Deformation.Artin.schemeMap, Category.assoc]
         congr 2
@@ -388,10 +390,10 @@ theorem liftsAtResiduePoint_openObject_iff {Λ k : Type u} [CommRing Λ] [Field 
     let aF : yF ⟶ x :=
       Quiver.Hom.op ⟨(ObjectProperty.homMk φ : TN ⟶ x.unop.obj.unop).op, rfl⟩
     have hyF : (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj yF =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := hy
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := hy
     have hzF : (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj zF =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) := hz
-    have haF : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) := hz
+    have haF : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
         Deformation.Artin.schemeMap
           (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) hyF rfl aF =
         κ ≫ j := by
@@ -459,24 +461,24 @@ theorem isVersalAt_openObject_iff (x : (contractionFunctor c).Elementsᵒᵖ)
   -- an affine open `Spec Λ ⊆ S` through which the residue point of `j u'` factors
   let i := S.affineOpenCover.idx (Deformation.Artin.basePoint U (j u'))
   let Λ := (S.affineOpenCover.X i : Type u)
-  let iΛ : Spec (.of Λ) ⟶ S := S.affineOpenCover.f i
+  let iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S := S.affineOpenCover.f i
   have hcov : Deformation.Artin.basePoint U (j u') ∈ Set.range iΛ.base :=
     S.affineOpenCover.covers _
-  have hres : Spec.map (j.residueFieldMap u') ≫ U.left.fromSpecResidueField (j u') =
+  have hres : AlgebraicGeometry.Spec.map (j.residueFieldMap u') ≫ U.left.fromSpecResidueField (j u') =
       U'.left.fromSpecResidueField u' ≫ j :=
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j u'
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j u'
   have hcomp : U'.left.fromSpecResidueField u' ≫ U'.hom =
-      Spec.map (j.residueFieldMap u') ≫ (U.left.fromSpecResidueField (j u') ≫ U.hom) := by
+      AlgebraicGeometry.Spec.map (j.residueFieldMap u') ≫ (U.left.fromSpecResidueField (j u') ≫ U.hom) := by
     rw [← hjU, ← Category.assoc, ← hres, Category.assoc]
   have H : Set.range (U.left.fromSpecResidueField (j u') ≫ U.hom).base ⊆
       Set.range iΛ.base := by
     rintro _ ⟨s, rfl⟩
     have hs : s = IsLocalRing.closedPoint (U.left.residueField (j u')) :=
-      Subsingleton.elim (α := Spec (U.left.residueField (j u'))) _ _
+      Subsingleton.elim (α := AlgebraicGeometry.Spec (U.left.residueField (j u'))) _ _
     rw [hs]
     exact hcov
   have H' : Set.range (U'.left.fromSpecResidueField u' ≫ U'.hom).base ⊆ Set.range iΛ.base := by
-    rw [hcomp, Scheme.Hom.comp_base, TopCat.coe_comp]
+    rw [hcomp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
     exact (Set.range_comp_subset_range _ _).trans H
   let algU : Algebra Λ (U.left.residueField (j u')) :=
     Deformation.Artin.chartResidueAlgebra iΛ U (j u') H
@@ -495,14 +497,14 @@ theorem isVersalAt_openObject_iff (x : (contractionFunctor c).Elementsᵒᵖ)
           (algebraMap Λ (U.left.residueField (j u') : Type u))) =
           CommRingCat.ofHom (algebraMap Λ (U.left.residueField (j u') : Type u)) ≫
             j.residueFieldMap u' := rfl
-      rw [h₁, Spec.map_comp, Category.assoc, hcU, ← Category.assoc, hres, Category.assoc, hjU,
+      rw [h₁, AlgebraicGeometry.Spec.map_comp, Category.assoc, hcU, ← Category.assoc, hres, Category.assoc, hjU,
         hcU']
     exact fun l => RingHom.congr_fun h l
   let e : (U.left.residueField (j u') : Type u) ≃ₐ[Λ] (U'.left.residueField u' : Type u) :=
     AlgEquiv.ofCommutes (asIso (j.residueFieldMap u')).commRingCatIsoToRingEquiv hlin
   have hespec : CommRingCat.ofHom e.toAlgHom.toRingHom = j.residueFieldMap u' := rfl
   have heq : U'.left.fromSpecResidueField u' ≫ j =
-      Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
         U.left.fromSpecResidueField (j u') := by
     rw [hespec]
     exact hres.symm
@@ -521,3 +523,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

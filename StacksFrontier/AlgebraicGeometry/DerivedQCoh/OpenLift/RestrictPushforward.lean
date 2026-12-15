@@ -41,9 +41,10 @@ and a functor whose structure map inverts the quasi-isomorphisms is a right deri
 * [Stacks Project, Tag 08FE](https://stacks.math.columbia.edu/tag/08FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedPushforwardUnit)
@@ -53,6 +54,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Degreewise pullback of modules along an open immersion of schemes is left exact: it is
 isomorphic to restriction, which is computed on sections.
@@ -60,17 +62,17 @@ isomorphic to restriction, which is computed on sections.
 The statement is in the ringed-space spelling of pullback that the derived machinery consumes;
 the proof is carried out in the scheme spelling, where the exactness of restriction is already
 an instance. -/
-theorem preservesFiniteLimits_modulePullback_of_isOpenImmersion {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem preservesFiniteLimits_modulePullback_of_isOpenImmersion {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     PreservesFiniteLimits (modulePullback j.toLRSHom.toShHom) := by
-  have h : PreservesFiniteLimits (Scheme.Modules.pullback j) :=
-    preservesFiniteLimits_of_natIso (Scheme.Modules.restrictFunctorIsoPullback j)
+  have h : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j) :=
+    preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)
   exact h
 
 /-- Degreewise pullback of modules along an open immersion of schemes is right exact, being a
 left adjoint. -/
-theorem preservesFiniteColimits_modulePullback_of_isOpenImmersion {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem preservesFiniteColimits_modulePullback_of_isOpenImmersion {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     PreservesFiniteColimits (modulePullback j.toLRSHom.toShHom) :=
   let : (modulePullback j.toLRSHom.toShHom).IsLeftAdjoint :=
     (modulePullbackPushforwardAdjunction j.toLRSHom.toShHom).isLeftAdjoint
@@ -83,7 +85,7 @@ is that object again.
 The square with `𝟙 U` on top and bottom and `j` on both sides is Cartesian with open immersions
 on the vertical sides, so this is the base-change isomorphism of [Stacks, Tag 08FE] at that
 square. -/
-def openDerivedPushforwardRestrictionIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
+def openDerivedPushforwardRestrictionIso {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (E : DerivedCategory U.Modules) :
     (derivedPullback j.toLRSHom.toShHom).obj
       ((derivedPushforward j.toLRSHom.toShHom).obj E) ≅ E := by
@@ -100,11 +102,11 @@ def openDerivedPushforwardRestrictionIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOpe
   let RId := 𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing Ur)))
   let eF : (modulePullback iR).mapHomotopyCategory (ComplexShape.up ℤ) ≅ 𝟭 _ :=
     Stacks.Homology.mapHomotopyCategoryIso
-      ((Scheme.Modules.restrictFunctorIsoPullback (𝟙 U)).symm ≪≫ Scheme.Modules.restrictFunctorId)
-      (ComplexShape.up ℤ) ≪≫ Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (𝟙 U)).symm ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorId)
+      (ComplexShape.up ℤ) ≪≫ CategoryTheory.Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
   let eG : (modulePushforward iR).mapHomotopyCategory (ComplexShape.up ℤ) ≅ 𝟭 _ :=
-    Stacks.Homology.mapHomotopyCategoryIso (Scheme.Modules.pushforwardId U)
-      (ComplexShape.up ℤ) ≪≫ Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
+    Stacks.Homology.mapHomotopyCategoryIso (AlgebraicGeometry.Scheme.Modules.pushforwardId U)
+      (ComplexShape.up ℤ) ≪≫ CategoryTheory.Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
   let eFD : DerivedCategory.Qh ⋙ RId ≅
       (modulePullback iR).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh :=
     Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm ≪≫
@@ -130,3 +132,4 @@ def openDerivedPushforwardRestrictionIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOpe
 end AlgebraicGeometry
 
 end
+end Stacks

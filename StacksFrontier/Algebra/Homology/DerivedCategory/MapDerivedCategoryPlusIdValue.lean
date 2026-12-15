@@ -63,11 +63,11 @@ lemma _root_.Stacks.Homology.mapDerivedCategoryIdIso_hom_app_Qh_quotient
 
 /-- **`mapDerivedCategoryPlusIdIso` at the image of a bounded below complex** is the
 factorization of `(𝟭 A).mapDerivedCategoryPlus` through the localization. -/
-lemma mapDerivedCategoryPlusIdIso_hom_app_Qh (N : HomotopyCategory.Plus A) :
-    (mapDerivedCategoryPlusIdIso (A := A)).hom.app (DerivedCategory.Plus.Qh.obj N) =
-      (𝟭 A).mapDerivedCategoryPlusFactorsh.hom.app N := by
+lemma _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusIdIso_hom_app_Qh (N : HomotopyCategory.Plus A) :
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusIdIso (A := A)).hom.app (DerivedCategory.Plus.Qh.obj N) =
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (𝟭 A)).hom.app N := by
   apply DerivedCategory.Plus.ι.map_injective
-  have h : Functor.whiskerRight (mapDerivedCategoryPlusIdIso (A := A)).hom DerivedCategory.Plus.ι =
+  have h : Functor.whiskerRight (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusIdIso (A := A)).hom DerivedCategory.Plus.ι =
       (Functor.isoWhiskerLeft DerivedCategory.Plus.ι
           (Stacks.Homology.mapDerivedCategoryIdIso (C₁ := A)) ≪≫
         Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm).hom :=

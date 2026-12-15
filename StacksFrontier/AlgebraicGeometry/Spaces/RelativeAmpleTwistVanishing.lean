@@ -41,18 +41,20 @@ site.
 * [Stacks Project, Tag 0B5T](https://stacks.math.columbia.edu/tag/0B5T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D38.**  Let `R` be a Noetherian ring — here an affine object `V` of the site with
 `Γ(V, 𝒪_V) = R` Noetherian — let `X` be an algebraic space over `R` whose structure morphism
@@ -61,7 +63,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `H ᵖ(X, 𝓕 ⊗ 𝓛^{⊗ n}) = 0` for all `n ≥ n₀` and all `p > 0`. -/
 @[stacks 0D38]
 theorem isRelativelyAmple_iff_forall_isCoherent_exists_isZero_rightDerived
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
     (L : Modules.{u, u} B S hS X.obj X.property)
@@ -80,8 +82,8 @@ theorem isRelativelyAmple_iff_forall_isCoherent_exists_isZero_rightDerived
   rw [isRelativelyAmple_iff_exists_isAmple_of_isAffine V f L hL]
   refine ⟨fun ⟨U, eX, _, hamp⟩ F hF =>
     exists_isZero_rightDerived_twistStep_of_isAmple V f hf L U eX hamp F hF, fun h => ?_⟩
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   refine exists_isAmple_of_forall_isCoherent_isZero_rightDerived_one_twistStep
     B.contains_terminal X (isNoetherian_of_isProper_toAffine B S hS V inferInstance f hf) L
     fun F hF => ?_
@@ -91,3 +93,4 @@ theorem isRelativelyAmple_iff_forall_isCoherent_exists_isZero_rightDerived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

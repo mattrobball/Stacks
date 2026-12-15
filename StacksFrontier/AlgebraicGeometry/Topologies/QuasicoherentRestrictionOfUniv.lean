@@ -52,8 +52,8 @@ theorem hasGlobalPresentation_pushforward_ofUniv.{a, b, a', b', r, m}
     (hcol : PreservesColimitsOfSize.{max a a' b b' r m, max a a' b b' r m}
       (SheafOfModules.pushforward.{max a a' b b' r m} φ))
     (M : SheafOfModules.{max a a' b b' r m} R)
-    (h : M.HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M)) := by
   have _ := hφ
   have _ := hcol
   have hunit : IsIso (SheafOfModules.unitToPushforwardObjUnit φ) := by
@@ -103,17 +103,17 @@ theorem hasGlobalPresentation_over_pushforward.{a, b, a', b', r, m}
     [∀ X : D, (Over.post (X := X) G).IsContinuous (K.over X) (J.over (G.obj X))]
     (φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{r} K J).obj R) (hφ : IsIso φ)
     (M : SheafOfModules.{max a a' b b' r m} R) (Y : D)
-    (h : (M.over (G.obj Y)).HasGlobalPresentation) :
-    (((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).over Y).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (G.obj Y)))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).over Y)) := by
   have _ := hφ
   have _ : HasSheafify (J.over (G.obj Y)) AddCommGrpCat.{max a a' b b' r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max a a' b b' r m, b, max a b}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max a a' b b' r m, b, max a b}
       (J.over (G.obj Y))
   have _ : (J.over (G.obj Y)).WEqualsLocallyBijective AddCommGrpCat.{max a a' b b' r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{
       max a a' b b' r m, max a b, b} (J.over (G.obj Y))
   have _ : HasSheafify (K.over Y) AddCommGrpCat.{max a a' b b' r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max a a' b b' r m, b', max a' b'} (K.over Y)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max a a' b b' r m, b', max a' b'} (K.over Y)
   have _ : (K.over Y).WEqualsLocallyBijective AddCommGrpCat.{max a a' b b' r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{
       max a a' b b' r m, max a' b', b'} (K.over Y)
@@ -138,11 +138,11 @@ theorem isQuasicoherentOnSite_pushforward_ofUniv.{a, b, a', b', r, m}
     (G : D ⥤ C) [G.IsContinuous K J] [G.IsCocontinuous K J]
     [∀ X : D, (Over.post (X := X) G).IsContinuous (K.over X) (J.over (G.obj X))]
     (φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{r} K J).obj R) (hφ : IsIso φ)
-    (M : SheafOfModules.{max a a' b b' r m} R) (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{max a a' b b' r m} R) (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation _
-    (I := {Y : D // (((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).over
-      Y).HasGlobalPresentation})
+    (I := {Y : D // (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).over
+      Y))})
     (W := fun i => i.val) (fun X => ?_) (fun i => i.property)
   obtain ⟨I, V, f, hcover, hV⟩ := hM.locally_hasGlobalPresentation (G.obj X)
   refine K.superset_covering (fun Y g hg => ?_) (G.cover_lift K J hcover)

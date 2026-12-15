@@ -28,17 +28,19 @@ the fibres, where additivity of the degree of a sum of divisors gives `d₁ + de
 * [Stacks Project, Tag 0B9F](https://stacks.math.columbia.edu/tag/0B9F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite locally free morphism is finite and flat. -/
-private theorem isFinite_and_flat_of_isFiniteLocallyFree {X S : Scheme.{u}} (g : X ⟶ S)
-    [Stacks.Morphisms.IsFiniteLocallyFree g] : IsFinite g ∧ Flat g :=
+private theorem isFinite_and_flat_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
+    [Stacks.Morphisms.IsFiniteLocallyFree g] : AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Flat g :=
   let ⟨h₁, h₂, _⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).1
       inferInstance
@@ -47,7 +49,7 @@ private theorem isFinite_and_flat_of_isFiniteLocallyFree {X S : Scheme.{u}} (g :
 /-- The degree of a divisor and of the divisor it is subtracted from add up to the degree of the
 sum, checked at a single point of the base by passing to the fibre there. -/
 private theorem finrank_add_eq_of_mul_eq
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (D₁ D₂ E : X.IdealSheafData) (d₁ d₂ : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D₁.subschemeι ≫ f) d₁]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D₂.subschemeι ≫ f) d₂]
@@ -65,37 +67,37 @@ private theorem finrank_add_eq_of_mul_eq
   obtain ⟨a₁, hp₁⟩ := exists_isPullback_subschemeι_baseChange sq D₁
   obtain ⟨a₂, hp₂⟩ := exists_isPullback_subschemeι_baseChange sq D₂
   obtain ⟨aE, hpE⟩ := exists_isPullback_subschemeι_baseChange sq E
-  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
-    smoothOfRelativeDimension_isStableUnderBaseChange 1
-  have hsm : SmoothOfRelativeDimension 1 f' :=
+  have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.SmoothOfRelativeDimension 1) :=
+    AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have hsm : AlgebraicGeometry.SmoothOfRelativeDimension 1 f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq
-      (inferInstance : SmoothOfRelativeDimension 1 f)
+      (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension 1 f)
   have h₁ : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((D₁.comap g').subschemeι ≫ f') d₁ :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback hp₁
   have h₂ : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((D₂.comap g').subschemeι ≫ f') d₂ :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback hp₂
-  have hfinE' : IsFinite ((E.comap g').subschemeι ≫ f') :=
+  have hfinE' : AlgebraicGeometry.IsFinite ((E.comap g').subschemeι ≫ f') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpE hfinE
-  have hflatE' : Flat ((E.comap g').subschemeι ≫ f') :=
+  have hflatE' : AlgebraicGeometry.Flat ((E.comap g').subschemeι ≫ f') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpE hflatE
-  have hfin₂' : IsFinite ((D₂.comap g').subschemeι ≫ f') :=
+  have hfin₂' : AlgebraicGeometry.IsFinite ((D₂.comap g').subschemeι ≫ f') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hp₂ hfin₂
-  have hflat₂' : Flat ((D₂.comap g').subschemeι ≫ f') :=
+  have hflat₂' : AlgebraicGeometry.Flat ((D₂.comap g').subschemeι ≫ f') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hp₂ hflat₂
   have hE' : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((E.comap g').subschemeι ≫ f')
       ((E.subschemeι ≫ f).finrank s) := by
     refine (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq _ _).2 fun y => ?_
-    rw [Scheme.Hom.finrank_of_isPullback aE ((E.comap g').subschemeι ≫ f')
+    rw [AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback aE ((E.comap g').subschemeι ≫ f')
       (E.subschemeι ≫ f) (S.fromSpecResidueField s) hpE y,
-      Scheme.fromSpecResidueField_apply]
+      AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
   have hprod : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((D₂.comap g').subschemeι ≫ f') (d₁ + (E.subschemeι ≫ f).finrank s) := by
     have h := isFiniteLocallyFreeOfRank_mul f' (D₁.comap g') (E.comap g') d₁
       ((E.subschemeι ≫ f).finrank s)
     rwa [← AlgebraicGeometry.comap_mul, ← hmul] at h
-  let y : Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
+  let y : AlgebraicGeometry.Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
   have hy₁ := (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq
     ((D₂.comap g').subschemeι ≫ f') (d₁ + (E.subschemeι ≫ f).finrank s)).1 hprod y
   have hy₂ := (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq
@@ -110,7 +112,7 @@ that of `D₂`, that is `D₂ ≤ D₁`, then there is a quasi-coherent sheaf of
 `S` of degree `d₂ - d₁`. -/
 @[stacks 0B9F]
 theorem exists_isFiniteLocallyFreeOfRank_sub_mul_eq_of_le
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (D₁ D₂ : X.IdealSheafData) (d₁ d₂ : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D₁.subschemeι ≫ f) d₁]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D₂.subschemeι ≫ f) d₂]
@@ -134,24 +136,24 @@ theorem exists_isFiniteLocallyFreeOfRank_sub_mul_eq_of_le
   -- `E` is a closed subscheme of `D₂`, hence finite over `S`.
   have hsub : D₂ ≤ E.map (𝟙 X) := by
     intro U
-    simp only [Scheme.IdealSheafData.map_id]
+    simp only [AlgebraicGeometry.Scheme.IdealSheafData.map_id]
     rw [hmul]
-    simp only [Scheme.IdealSheafData.ideal_mul]
+    simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul]
     exact Ideal.mul_le_right
   let iE : E.subscheme ⟶ D₂.subscheme := E.subschemeMap D₂ (𝟙 X) hsub
   have hiE : iE ≫ D₂.subschemeι = E.subschemeι := by
     simp [iE]
-  have : IsClosedImmersion (iE ≫ D₂.subschemeι) := by
+  have : AlgebraicGeometry.IsClosedImmersion (iE ≫ D₂.subschemeι) := by
     rw [hiE]; infer_instance
-  have : IsClosedImmersion iE := IsClosedImmersion.of_comp_isClosedImmersion iE D₂.subschemeι
+  have : AlgebraicGeometry.IsClosedImmersion iE := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion iE D₂.subschemeι
   have := (isFinite_and_flat_of_isFiniteLocallyFree (D₂.subschemeι ≫ f)).1
-  have hfinE : IsFinite (E.subschemeι ≫ f) := by
+  have hfinE : AlgebraicGeometry.IsFinite (E.subschemeι ≫ f) := by
     rw [← hiE, Category.assoc]
     infer_instance
   have hflE : Stacks.Morphisms.IsFiniteLocallyFree (E.subschemeι ≫ f) :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (E.subschemeι ≫ f)).2 ⟨hfinE, hflat, hlfp⟩
-  have : Flat (E.subschemeι ≫ f) := hflat
+  have : AlgebraicGeometry.Flat (E.subschemeι ≫ f) := hflat
   refine ⟨E, hmul, ?_⟩
   refine (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq _ (d₂ - d₁)).2
     fun s => ?_
@@ -161,3 +163,4 @@ theorem exists_isFiniteLocallyFreeOfRank_sub_mul_eq_of_le
 end AlgebraicGeometry
 
 end
+end Stacks

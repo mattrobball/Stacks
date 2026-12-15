@@ -33,9 +33,10 @@ properties of Stacks 003S.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -58,8 +59,8 @@ object of `𝒳`, `ta = (y₀, α : a y₀ ⟶ x)` terminal in `CostructuredArro
 `tb = (z₁, β : b z₁ ⟶ a y₀)` terminal in `CostructuredArrow b (a y₀)`. Then there is an object
 `P` of the 2-fibre product with second component `z₁` and a morphism `k : P.x ⟶ y₀` with
 `P.iso ≫ β = a k`, such that `(P, a k ≫ α)` is terminal in `CostructuredArrow (pr₁ ⋙ a) x`. -/
-theorem exists_isTerminal_fst_comp (hp𝒴 : p𝒴.IsFiberedInGroupoids)
-    (hp𝒳 : p𝒳.IsFiberedInGroupoids) (ha : a ⋙ p𝒳 = p𝒴) (hb : b ⋙ p𝒳 = p𝒵) {x : 𝒳}
+theorem exists_isTerminal_fst_comp (hp𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (hp𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (ha : a ⋙ p𝒳 = p𝒴) (hb : b ⋙ p𝒳 = p𝒵) {x : 𝒳}
     {ta : CostructuredArrow a x} (hta : IsTerminal ta)
     {tb : CostructuredArrow b (a.obj ta.left)} (htb : IsTerminal tb) :
     ∃ (P : TwoFibreProductOver p𝒴 p𝒵 p𝒳 a b) (k : P.x ⟶ ta.left) (hPy : P.y = tb.left),
@@ -159,3 +160,4 @@ theorem exists_isTerminal_fst_comp (hp𝒴 : p𝒴.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

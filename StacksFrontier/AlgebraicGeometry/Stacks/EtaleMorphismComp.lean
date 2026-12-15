@@ -45,15 +45,17 @@ result here.
 * [Stacks Project, Tag 0CIM](https://stacks.math.columbia.edu/tag/0CIM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIM.** The composite of two étale 1-morphisms of algebraic stacks over `S` is
 étale, in the sense of **Stacks 0CIL**: it is Deligne–Mumford and passes the universal
@@ -74,3 +76,4 @@ theorem isEtale_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

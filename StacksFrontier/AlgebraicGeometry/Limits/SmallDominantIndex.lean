@@ -73,11 +73,13 @@ that the subsystem maps to both.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- A slice of a thin category is thin. -/
 instance isThin {C : Type*} [Category C] [Quiver.IsThin C] (X : C) :
@@ -95,6 +97,7 @@ instance initial_map {C : Type*} [Category C] [Quiver.IsThin C] [IsCofiltered C]
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Limits of schemes affine over a base -/
 
@@ -102,7 +105,7 @@ section AffineOverBase
 
 /-- Base change along `g` of a morphism of `Over S` is a pullback square of the underlying
 morphisms. -/
-lemma overPullback_map_isPullback {S T : Scheme.{u}} (g : T ⟶ S)
+lemma overPullback_map_isPullback {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
     {X Y : Over S} (f : X ⟶ Y) :
     IsPullback (pullback.fst X.hom g) ((Over.pullback g).map f).left
       f.left (pullback.fst Y.hom g) := by
@@ -114,12 +117,12 @@ lemma overPullback_map_isPullback {S T : Scheme.{u}} (g : T ⟶ S)
 
 /-- The base changes along an open cover of the base jointly reflect isomorphisms of schemes over
 the base. -/
-lemma jointlyReflectIsomorphisms_overPullback {S : Scheme.{u}} (U : S.OpenCover) :
+lemma jointlyReflectIsomorphisms_overPullback {S : AlgebraicGeometry.Scheme.{u}} (U : S.OpenCover) :
     JointlyReflectIsomorphisms (fun i => Over.pullback (U.f i)) := by
   constructor
   intro X Y f hf
   have : IsIso f.left := by
-    apply IsZariskiLocalAtTarget.of_openCover (P := MorphismProperty.isomorphisms Scheme)
+    apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
       (U.pullback₁ Y.hom)
     intro i
     have _ : IsIso ((Over.pullback (U.f i)).map f) := hf i
@@ -139,7 +142,7 @@ attribute [local instance] IsCofiltered.isConnected in
 /-- A cone over a cofiltered diagram of schemes over `S` is a limit cone as soon as its base
 change along every member of an open cover of `S` is. -/
 noncomputable def isLimit_of_isLimit_overPullback
-    {J : Type*} [Category* J] [IsCofiltered J] {S : Scheme.{u}}
+    {J : Type*} [Category* J] [IsCofiltered J] {S : AlgebraicGeometry.Scheme.{u}}
     (D : J ⥤ Over S) (c : Cone D) (U : S.OpenCover) [HasLimit D]
     (hc : ∀ i, IsLimit ((Over.pullback (U.f i)).mapCone c)) : IsLimit c :=
   (jointlyReflectIsomorphisms_overPullback U).jointlyReflectsLimit hc
@@ -147,21 +150,21 @@ noncomputable def isLimit_of_isLimit_overPullback
 /-- A cone over a diagram of affine schemes with affine vertex is a limit cone as soon as global
 sections take it to a colimit cocone of rings. -/
 noncomputable def isLimit_of_isLimit_globalSections
-    {J : Type*} [Category* J] (D : J ⥤ Scheme.{u}) (c : Cone D)
-    [∀ j, IsAffine (D.obj j)] [IsAffine c.pt]
-    (hc : IsLimit (Scheme.Γ.rightOp.mapCone c)) : IsLimit c := by
-  let α : D ⟶ (D ⋙ Scheme.Γ.rightOp) ⋙ Scheme.Spec :=
-    D.whiskerLeft ΓSpec.adjunction.unit
-  have (j : J) : IsIso (α.app j) := IsAffine.affine
+    {J : Type*} [Category* J] (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    [∀ j, AlgebraicGeometry.IsAffine (D.obj j)] [AlgebraicGeometry.IsAffine c.pt]
+    (hc : IsLimit (AlgebraicGeometry.Scheme.Γ.rightOp.mapCone c)) : IsLimit c := by
+  let α : D ⟶ (D ⋙ AlgebraicGeometry.Scheme.Γ.rightOp) ⋙ AlgebraicGeometry.Scheme.Spec :=
+    D.whiskerLeft AlgebraicGeometry.ΓSpec.adjunction.unit
+  have (j : J) : IsIso (α.app j) := AlgebraicGeometry.IsAffine.affine
   have : IsIso α := NatIso.isIso_of_isIso_app α
   apply (IsLimit.postcomposeHomEquiv (asIso α) c).toFun
-  apply (isLimitOfPreserves Scheme.Spec hc).ofIsoLimit
+  apply (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec hc).ofIsoLimit
   refine Cone.ext (asIso c.pt.toSpecΓ).symm ?_
   intro j
   symm
   change inv c.pt.toSpecΓ ≫ (c.π.app j ≫ (D.obj j).toSpecΓ) =
-    Scheme.Spec.map (Scheme.Γ.rightOp.map (c.π.app j))
-  rw [Scheme.toSpecΓ_naturality, IsIso.inv_hom_id_assoc]
+    AlgebraicGeometry.Scheme.Spec.map (AlgebraicGeometry.Scheme.Γ.rightOp.map (c.π.app j))
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality, IsIso.inv_hom_id_assoc]
   rfl
 
 end AffineOverBase
@@ -275,10 +278,10 @@ affine open of `S` the stages inject into the limit, so the ring colimit is the 
 images and a `u`-small family of stages exhausts it. -/
 lemma exists_small_isLimit_whisker_of_isSchemeTheoreticallyDominant
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left] :
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left] :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (e : J →o I), Nonempty (IsLimit (c.whisker e.monotone.functor.op)) := by
   classical
@@ -286,37 +289,37 @@ lemma exists_small_isLimit_whisker_of_isSchemeTheoreticallyDominant
   let B (k : U.I₀) := Over.pullback (U.f k) ⋙ Over.forget _
   let cU (k : U.I₀) := (B k).mapCone c
   have hU (k : U.I₀) : IsLimit (cU k) := isLimitOfPreserves (B k) hc
-  have _ (k : U.I₀) (i : Iᵒᵖ) : IsAffine ((D ⋙ B k).obj i) := by
-    change IsAffine (pullback (D.obj i).hom (U.f k))
+  have _ (k : U.I₀) (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine ((D ⋙ B k).obj i) := by
+    change AlgebraicGeometry.IsAffine (pullback (D.obj i).hom (U.f k))
     infer_instance
-  have _ (k : U.I₀) : IsAffine (cU k).pt := by
-    change IsAffine (pullback c.pt.hom (U.f k))
+  have _ (k : U.I₀) : AlgebraicGeometry.IsAffine (cU k).pt := by
+    change AlgebraicGeometry.IsAffine (pullback c.pt.hom (U.f k))
     infer_instance
   let A (k : U.I₀) := (opOpEquivalence I).inverse ⋙
-    ((D ⋙ B k) ⋙ Scheme.Γ.rightOp).leftOp
+    ((D ⋙ B k) ⋙ AlgebraicGeometry.Scheme.Γ.rightOp).leftOp
   let r (k : U.I₀) : Cocone (A k) :=
-    (coconeLeftOpOfCone (Scheme.Γ.rightOp.mapCone (cU k))).whisker
+    (coconeLeftOpOfCone (AlgebraicGeometry.Scheme.Γ.rightOp.mapCone (cU k))).whisker
       (opOpEquivalence I).inverse
   have hr (k : U.I₀) : IsColimit (r k) :=
     (Functor.Final.isColimitWhiskerEquiv _ _).symm
-      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves Scheme.Γ.rightOp (hU k)))
+      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves AlgebraicGeometry.Scheme.Γ.rightOp (hU k)))
   have hi (k : U.I₀) (i : I) : Function.Injective ((r k).ι.app i).hom := by
     let q := ((Over.pullback (U.f k)).map (c.π.app (op i))).left
-    have : IsSchemeTheoreticallyDominant q :=
-      IsSchemeTheoreticallyDominant.of_isPullback
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant q :=
+      AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback
         (overPullback_map_isPullback (U.f k) (c.π.app (op i)))
-    have _ : QuasiCompact q := MorphismProperty.overPullbackMap
-      (P := @QuasiCompact) (U.f k) (c.π.app (op i)) inferInstance
+    have _ : AlgebraicGeometry.QuasiCompact q := MorphismProperty.overPullbackMap
+      (P := @AlgebraicGeometry.QuasiCompact) (U.f k) (c.π.app (op i)) inferInstance
     exact q.app_injective ⊤
   obtain ⟨J, _, _, _, e, he⟩ := exists_small_isColimit_whisker_of_injective r hr hi
   let E := e.monotone.functor.op
   have _ (i : Jᵒᵖ) (j : Jᵒᵖ) (a : i ⟶ j) :
-      IsAffineHom (((E ⋙ D) ⋙ Over.forget S).map a) := by
-    change IsAffineHom ((D.map (E.map a)).left)
-    have : IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj j)).hom) := by
+      AlgebraicGeometry.IsAffineHom (((E ⋙ D) ⋙ Over.forget S).map a) := by
+    change AlgebraicGeometry.IsAffineHom ((D.map (E.map a)).left)
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj j)).hom) := by
       rw [(D.map (E.map a)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj j)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj j)).hom
   have _ : HasLimit ((E ⋙ D) ⋙ Over.forget S) :=
     hasLimit_of_isCofiltered_of_isAffineHom _
   have _ : HasLimit (E ⋙ D) := hasLimit_of_created _ (Over.forget S)
@@ -324,13 +327,13 @@ lemma exists_small_isLimit_whisker_of_isSchemeTheoreticallyDominant
   apply isLimit_of_isLimit_overPullback (E ⋙ D) (c.whisker E) U
   intro k
   apply isLimitOfReflects (Over.forget _)
-  have _ : IsAffine ((Over.forget (U.X k)).mapCone
+  have _ : AlgebraicGeometry.IsAffine ((Over.forget (U.X k)).mapCone
       ((Over.pullback (U.f k)).mapCone (c.whisker E))).pt := by
-    change IsAffine (pullback c.pt.hom (U.f k))
+    change AlgebraicGeometry.IsAffine (pullback c.pt.hom (U.f k))
     infer_instance
   have _ (j : Jᵒᵖ) :
-      IsAffine ((((E ⋙ D) ⋙ Over.pullback (U.f k)) ⋙ Over.forget (U.X k)).obj j) := by
-    change IsAffine (pullback (D.obj (E.obj j)).hom (U.f k))
+      AlgebraicGeometry.IsAffine ((((E ⋙ D) ⋙ Over.pullback (U.f k)) ⋙ Over.forget (U.X k)).obj j) := by
+    change AlgebraicGeometry.IsAffine (pullback (D.obj (E.obj j)).hom (U.f k))
     infer_instance
   apply isLimit_of_isLimit_globalSections
   apply isLimitOfCoconeLeftOpOfCone
@@ -380,10 +383,10 @@ section Dominant
 preorder mapping monotonically into the tail above `i₀`. -/
 private lemma exists_small_isLimit_whisker_tail
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i)] (i₀ : I) :
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i)] (i₀ : I) :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (e : J →o I), (∀ j, i₀ ≤ e j) ∧ Nonempty (IsLimit (c.whisker e.monotone.functor.op)) := by
   have _ : Nonempty (Set.Ici i₀) := ⟨⟨i₀, le_rfl⟩⟩
@@ -394,15 +397,15 @@ private lemma exists_small_isLimit_whisker_tail
   let cP : Cone P := ((Over.conePost D (op i₀)).obj c).whisker E
   have hcP : IsLimit cP := (Functor.Initial.isLimitWhiskerEquiv E _).symm
     (Over.isLimitConePost (op i₀) hc)
-  have _ (j : (Set.Ici i₀)ᵒᵖ) : IsAffineHom (P.obj j).hom :=
-    inferInstanceAs (IsAffineHom (D.map (E.obj j).hom))
-  have _ : IsAffineHom cP.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i₀)
-  have _ (j : (Set.Ici i₀)ᵒᵖ) : QuasiCompact (cP.π.app j).left := by
-    change QuasiCompact (c.π.app (E.obj j).left)
+  have _ (j : (Set.Ici i₀)ᵒᵖ) : AlgebraicGeometry.IsAffineHom (P.obj j).hom :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map (E.obj j).hom))
+  have _ : AlgebraicGeometry.IsAffineHom cP.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i₀)
+  have _ (j : (Set.Ici i₀)ᵒᵖ) : AlgebraicGeometry.QuasiCompact (cP.π.app j).left := by
+    change AlgebraicGeometry.QuasiCompact (c.π.app (E.obj j).left)
     have _ := EventualLimit.isAffineHom_π_app D c hc (E.obj j).left
     infer_instance
-  have _ (j : (Set.Ici i₀)ᵒᵖ) : IsSchemeTheoreticallyDominant (cP.π.app j).left :=
-    inferInstanceAs (IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
+  have _ (j : (Set.Ici i₀)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (cP.π.app j).left :=
+    inferInstanceAs (AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
   obtain ⟨J, _, _, _, e, ⟨he⟩⟩ :=
     exists_small_isLimit_whisker_of_isSchemeTheoreticallyDominant P cP hcP
   exact ⟨J, inferInstance, inferInstance, inferInstance,
@@ -420,24 +423,24 @@ index universe independent of the scheme universe, and
 with dominance of the projections in place of `CategoryTheory.InitiallySmall`. -/
 theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S X : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S X : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (τ : D ⟶ (Functor.const Iᵒᵖ).obj S) (f : X ⟶ S)
-    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i)]
-    [LocallyOfFinitePresentation f]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (a : c.pt ⟶ X) (ha : c.π ≫ τ = (Functor.const Iᵒᵖ).map (a ≫ f)) :
     ∃ (i : Iᵒᵖ) (g : D.obj i ⟶ X), c.π.app i ≫ g = a ∧ g ≫ f = τ.app i := by
   classical
   obtain ⟨J, _, _, _, e, he, ⟨hlim⟩⟩ :=
     exists_small_isLimit_whisker_tail D c hc (Classical.arbitrary I)
   let F : Jᵒᵖ ⥤ Iᵒᵖ := e.monotone.functor.op
-  let _ {x y : Jᵒᵖ} (g : x ⟶ y) : IsAffineHom ((F ⋙ D).map g) := by
+  let _ {x y : Jᵒᵖ} (g : x ⟶ y) : AlgebraicGeometry.IsAffineHom ((F ⋙ D).map g) := by
     dsimp; infer_instance
   have _ (x : Jᵒᵖ) : CompactSpace ((F ⋙ D).obj x) := by dsimp; infer_instance
   have _ (x : Jᵒᵖ) : QuasiSeparatedSpace ((F ⋙ D).obj x) := by dsimp; infer_instance
   obtain ⟨j, g, hg₁, hg₂⟩ :=
-    Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation (F ⋙ D)
+    AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation (F ⋙ D)
       ({ app x := τ.app (F.obj x), naturality := fun x y g ↦ τ.naturality (F.map g) })
       f (c.whisker F) hlim a (by ext x; exact NatTrans.congr_app ha (F.obj x))
   exact ⟨F.obj j, g, hg₁, hg₂⟩
@@ -457,12 +460,12 @@ not claimed to be cofinal; see
 for the form with two stages. -/
 theorem Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S X : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S X : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (τ : D ⟶ (Functor.const Iᵒᵖ).obj S) (f : X ⟶ S)
-    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i)]
-    [LocallyOfFiniteType f]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i)]
+    [AlgebraicGeometry.LocallyOfFiniteType f]
     (i₀ : I)
     (a b : D.obj (op i₀) ⟶ X) (ha : τ.app (op i₀) = a ≫ f) (hb : τ.app (op i₀) = b ≫ f)
     (hab : c.π.app (op i₀) ≫ a = c.π.app (op i₀) ≫ b) :
@@ -471,12 +474,12 @@ theorem Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant
   classical
   obtain ⟨J, _, _, _, e, he, ⟨hlim⟩⟩ := exists_small_isLimit_whisker_tail D c hc i₀
   let F : Jᵒᵖ ⥤ Iᵒᵖ := e.monotone.functor.op
-  let _ {x y : Jᵒᵖ} (g : x ⟶ y) : IsAffineHom ((F ⋙ D).map g) := by dsimp; infer_instance
+  let _ {x y : Jᵒᵖ} (g : x ⟶ y) : AlgebraicGeometry.IsAffineHom ((F ⋙ D).map g) := by dsimp; infer_instance
   have _ (x : Jᵒᵖ) : CompactSpace ((F ⋙ D).obj x) := by dsimp; infer_instance
   let j₀ : Jᵒᵖ := op (Classical.arbitrary J)
   let d : F.obj j₀ ⟶ op i₀ := (homOfLE (he (unop j₀))).op
   obtain ⟨k, hik, hjk, hk⟩ :=
-    Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType (F ⋙ D)
+    AlgebraicGeometry.Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType (F ⋙ D)
       ({ app x := τ.app (F.obj x), naturality := fun x y g ↦ τ.naturality (F.map g) })
       f (c.whisker F) hlim
       (i := j₀) (D.map d ≫ a) (by
@@ -501,13 +504,13 @@ attribute [local instance] IsCofiltered.isConnected in
 opposite preorder over `op i₀`. -/
 theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant_slice
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] {i₀ : I}
-    {S X : Scheme.{u}} (A : Over (op i₀) ⥤ Scheme.{u})
+    {S X : AlgebraicGeometry.Scheme.{u}} (A : Over (op i₀) ⥤ AlgebraicGeometry.Scheme.{u})
     (τ : A ⟶ (Functor.const (Over (op i₀))).obj S) (f : X ⟶ S)
     (c : Cone A) (hc : IsLimit c)
-    [∀ {j k : Over (op i₀)} (g : j ⟶ k), IsAffineHom (A.map g)]
+    [∀ {j k : Over (op i₀)} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (A.map g)]
     [∀ j, CompactSpace (A.obj j)] [∀ j, QuasiSeparatedSpace (A.obj j)]
-    [∀ j, IsSchemeTheoreticallyDominant (c.π.app j)]
-    [LocallyOfFinitePresentation f]
+    [∀ j, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app j)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (a : c.pt ⟶ X) (ha : c.π ≫ τ = (Functor.const _).map (a ≫ f)) :
     ∃ (j : Over (op i₀)) (g : A.obj j ⟶ X), c.π.app j ≫ g = a ∧ g ≫ f = τ.app j := by
   have _ : Nonempty (Set.Ici i₀) := ⟨⟨i₀, le_rfl⟩⟩
@@ -515,12 +518,12 @@ theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant_
   have _ := initial_tailToOver i₀
   let E := tailToOver i₀
   have hc' : IsLimit (c.whisker E) := (Functor.Initial.isLimitWhiskerEquiv E c).symm hc
-  let _ {x y : (Set.Ici i₀)ᵒᵖ} (g : x ⟶ y) : IsAffineHom ((E ⋙ A).map g) := by
+  let _ {x y : (Set.Ici i₀)ᵒᵖ} (g : x ⟶ y) : AlgebraicGeometry.IsAffineHom ((E ⋙ A).map g) := by
     dsimp; infer_instance
   have _ (x : (Set.Ici i₀)ᵒᵖ) : CompactSpace ((E ⋙ A).obj x) := by dsimp; infer_instance
   have _ (x : (Set.Ici i₀)ᵒᵖ) : QuasiSeparatedSpace ((E ⋙ A).obj x) := by dsimp; infer_instance
-  have _ (x : (Set.Ici i₀)ᵒᵖ) : IsSchemeTheoreticallyDominant ((c.whisker E).π.app x) :=
-    inferInstanceAs (IsSchemeTheoreticallyDominant (c.π.app (E.obj x)))
+  have _ (x : (Set.Ici i₀)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((c.whisker E).π.app x) :=
+    inferInstanceAs (AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app (E.obj x)))
   obtain ⟨x, g, h₁, h₂⟩ :=
     Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant (E ⋙ A)
       (c.whisker E) hc'
@@ -534,13 +537,13 @@ opposite preorder over `op i₀`, with the two morphisms taken at two arbitrary 
 slice. -/
 theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant_slice
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] {i₀ : I}
-    {S X : Scheme.{u}} (A : Over (op i₀) ⥤ Scheme.{u})
+    {S X : AlgebraicGeometry.Scheme.{u}} (A : Over (op i₀) ⥤ AlgebraicGeometry.Scheme.{u})
     (τ : A ⟶ (Functor.const (Over (op i₀))).obj S) (f : X ⟶ S)
     (c : Cone A) (hc : IsLimit c)
-    [∀ {j k : Over (op i₀)} (g : j ⟶ k), IsAffineHom (A.map g)]
+    [∀ {j k : Over (op i₀)} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (A.map g)]
     [∀ j, CompactSpace (A.obj j)]
-    [∀ j, IsSchemeTheoreticallyDominant (c.π.app j)]
-    [LocallyOfFiniteType f]
+    [∀ j, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app j)]
+    [AlgebraicGeometry.LocallyOfFiniteType f]
     {i : Over (op i₀)} (a : A.obj i ⟶ X) (ha : τ.app i = a ≫ f)
     {j : Over (op i₀)} (b : A.obj j ⟶ X) (hb : τ.app j = b ≫ f)
     (hab : c.π.app i ≫ a = c.π.app j ≫ b) :
@@ -554,11 +557,11 @@ theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant_sl
   let G : (Set.Ici m)ᵒᵖ ⥤ Over (op i₀) := tailToOver m ⋙ Over.map ((homOfLE hm).op)
   have hG : G.Initial := inferInstance
   have hc' : IsLimit (c.whisker G) := (Functor.Initial.isLimitWhiskerEquiv G c).symm hc
-  let _ {x y : (Set.Ici m)ᵒᵖ} (g : x ⟶ y) : IsAffineHom ((G ⋙ A).map g) := by
+  let _ {x y : (Set.Ici m)ᵒᵖ} (g : x ⟶ y) : AlgebraicGeometry.IsAffineHom ((G ⋙ A).map g) := by
     dsimp; infer_instance
   have _ (x : (Set.Ici m)ᵒᵖ) : CompactSpace ((G ⋙ A).obj x) := by dsimp; infer_instance
-  have _ (x : (Set.Ici m)ᵒᵖ) : IsSchemeTheoreticallyDominant ((c.whisker G).π.app x) :=
-    inferInstanceAs (IsSchemeTheoreticallyDominant (c.π.app (G.obj x)))
+  have _ (x : (Set.Ici m)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((c.whisker G).π.app x) :=
+    inferInstanceAs (AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app (G.obj x)))
   let di : G.obj (op ⟨m, le_rfl⟩) ⟶ i := Over.homMk ((homOfLE hmi).op) (Subsingleton.elim _ _)
   let dj : G.obj (op ⟨m, le_rfl⟩) ⟶ j := Over.homMk ((homOfLE hmj).op) (Subsingleton.elim _ _)
   have hτ {x : Over (op i₀)} (d : G.obj (op ⟨m, le_rfl⟩) ⟶ x) :
@@ -581,3 +584,4 @@ theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant_sl
 end Dominant
 
 end AlgebraicGeometry
+end Stacks

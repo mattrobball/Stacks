@@ -24,7 +24,7 @@ shift of the canonical map is the canonical map at `(K, L[m])` followed by `Q` o
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
@@ -45,15 +45,15 @@ search for `(G.obj X₁).CommShift _` through `commShiftObj` leaves the setup of
 when `G` is a restriction `G' ⋙ (whiskeringLeft _ _ _).obj F` or `F ⋙ G'`, the instances
 `CommShift₂.precomp₂` and `precomp₁` then search `AddCommMonoid _` at an unknown monoid, a search
 that does not terminate. -/
-abbrev CommShift₂.commShiftObjInt (G : C₁ ⥤ C₂ ⥤ D) [hG : G.CommShift₂Int] (X₁ : C₁) :
+abbrev _root_.Stacks.CategoryTheory.Functor.CommShift₂.commShiftObjInt (G : C₁ ⥤ C₂ ⥤ D) [hG : G.CommShift₂Int] (X₁ : C₁) :
     (G.obj X₁).CommShift ℤ :=
   hG.commShiftObj X₁
 
-attribute [local instance] CommShift₂.commShiftObjInt
+attribute [local instance] Stacks.CategoryTheory.Functor.CommShift₂.commShiftObjInt
 
 /-- The commutation with the shift in the second variable of a bifunctor restricted along
 `F : C₂' ⥤ C₂` in its second variable. -/
-theorem commShiftIso_precomp₂_obj_hom_app (F : C₂' ⥤ C₂) [F.CommShift ℤ] (G : C₁ ⥤ C₂ ⥤ D)
+theorem _root_.Stacks.CategoryTheory.Functor.commShiftIso_precomp₂_obj_hom_app (F : C₂' ⥤ C₂) [F.CommShift ℤ] (G : C₁ ⥤ C₂ ⥤ D)
     [G.CommShift₂Int] (K : C₁) (L : C₂') (m : ℤ) :
     (((G ⋙ (whiskeringLeft C₂' C₂ D).obj F).obj K).commShiftIso m).hom.app L =
       (G.obj K).map ((F.commShiftIso m).hom.app L) ≫
@@ -62,7 +62,7 @@ theorem commShiftIso_precomp₂_obj_hom_app (F : C₂' ⥤ C₂) [F.CommShift �
 
 /-- The commutation with the shift in the second variable of a bifunctor restricted along
 `F : C₁' ⥤ C₁` in its first variable. -/
-theorem commShiftIso_precomp₁_obj_hom_app (F : C₁' ⥤ C₁) [F.CommShift ℤ] (G : C₁ ⥤ C₂ ⥤ D)
+theorem _root_.Stacks.CategoryTheory.Functor.commShiftIso_precomp₁_obj_hom_app (F : C₁' ⥤ C₁) [F.CommShift ℤ] (G : C₁ ⥤ C₂ ⥤ D)
     [G.CommShift₂Int] (K : C₁') (L : C₂) (m : ℤ) :
     (((F ⋙ G).obj K).commShiftIso m).hom.app L = ((G.obj (F.obj K)).commShiftIso m).hom.app L :=
   rfl
@@ -70,7 +70,7 @@ theorem commShiftIso_precomp₁_obj_hom_app (F : C₁' ⥤ C₁) [F.CommShift �
 end Int
 
 /-- The commutation with the shift in the second variable of a bifunctor postcomposed with `H`. -/
-theorem commShiftIso_postcompInt_obj_hom_app (G : C₁ ⥤ C₂ ⥤ D) [G.CommShift₂Int] (H : D ⥤ D')
+theorem _root_.Stacks.CategoryTheory.Functor.commShiftIso_postcompInt_obj_hom_app (G : C₁ ⥤ C₂ ⥤ D) [G.CommShift₂Int] (H : D ⥤ D')
     [H.CommShift ℤ] [H.Additive] (K : C₁) (L : C₂) (m : ℤ) :
     (((G ⋙ (whiskeringRight C₂ D D').obj H).obj K).commShiftIso m).hom.app L =
       H.map (((G.obj K).commShiftIso m).hom.app L) ≫
@@ -79,7 +79,7 @@ theorem commShiftIso_postcompInt_obj_hom_app (G : C₁ ⥤ C₂ ⥤ D) [G.CommSh
 
 /-- A transformation of bifunctors compatible with the shifts commutes with the shift in the
 second variable. -/
-theorem commShiftIso_obj_natTrans {G₁ G₂ : C₁ ⥤ C₂ ⥤ D} [G₁.CommShift₂Int] [G₂.CommShift₂Int]
+theorem _root_.Stacks.CategoryTheory.Functor.commShiftIso_obj_natTrans {G₁ G₂ : C₁ ⥤ C₂ ⥤ D} [G₁.CommShift₂Int] [G₂.CommShift₂Int]
     (τ : G₁ ⟶ G₂) [NatTrans.CommShift₂Int τ] (K : C₁) (L : C₂) (m : ℤ) :
     ((G₁.obj K).commShiftIso m).hom.app L ≫ ((τ.app K).app L)⟦m⟧' =
       (τ.app K).app (L⟦m⟧) ≫ ((G₂.obj K).commShiftIso m).hom.app L :=
@@ -109,15 +109,15 @@ theorem curryComplexesDerivedTensor_commShiftIso_hom_app (K L : CochainComplex (
           m).hom.app (DerivedCategory.Q.obj L) := by
   let := curriedComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesDerivedTensor_commShift₂Int Z
-  have := Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)
-  have e := Functor.commShiftIso_obj_natTrans (curryComplexesDerivedTensorIso Z).hom K L m
+  have := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)
+  have e := CategoryTheory.Functor.commShiftIso_obj_natTrans (curryComplexesDerivedTensorIso Z).hom K L m
   have e₁ : (shiftFunctor _ m).map (((curryComplexesDerivedTensorIso Z).hom.app K).app L) =
       𝟙 _ := (shiftFunctor _ m).map_id _
   have e₂ : ((curryComplexesDerivedTensorIso Z).hom.app K).app (L⟦m⟧) = 𝟙 _ := rfl
   rw [e₁, e₂] at e
   refine ((Category.comp_id _).symm.trans (e.trans (Category.id_comp _))).symm.trans ?_
   let := derivedTensorCommShift₂Int Z
-  exact Functor.commShiftIso_precomp₂_obj_hom_app DerivedCategory.Q
+  exact CategoryTheory.Functor.commShiftIso_precomp₂_obj_hom_app DerivedCategory.Q
     (derivedTensorProductFunctor Z.sheaf) (DerivedCategory.Q.obj K) L m
 
 /-- The commutation of the curried `Q(Tot(- ⊗ -))` with the shift in the second variable. -/
@@ -132,17 +132,17 @@ theorem curryComplexesTotal_commShiftIso_hom_app (K L : CochainComplex (ModulesO
           (((tensorComplexBifunctorOn Z).obj K).obj L) := by
   let := curriedComplexesTotal_commShift₂Int Z
   let := curryComplexesTotal_commShift₂Int Z
-  have := Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)
-  have e := Functor.commShiftIso_obj_natTrans (curryComplexesTotalIso Z).hom K L m
+  have := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)
+  have e := CategoryTheory.Functor.commShiftIso_obj_natTrans (curryComplexesTotalIso Z).hom K L m
   have e₁ : (shiftFunctor _ m).map (((curryComplexesTotalIso Z).hom.app K).app L) = 𝟙 _ := by
     rw [show ((curryComplexesTotalIso Z).hom.app K).app L = 𝟙 _ from
-      Functor.curryObjUncurryObjCompIso_hom_app_app _ _ _ _]
+      CategoryTheory.Functor.curryObjUncurryObjCompIso_hom_app_app _ _ _ _]
     exact (shiftFunctor _ m).map_id _
   have e₂ : ((curryComplexesTotalIso Z).hom.app K).app (L⟦m⟧) = 𝟙 _ :=
-    Functor.curryObjUncurryObjCompIso_hom_app_app _ _ _ _
+    CategoryTheory.Functor.curryObjUncurryObjCompIso_hom_app_app _ _ _ _
   rw [e₁, e₂] at e
   refine ((Category.comp_id _).symm.trans (e.trans (Category.id_comp _))).symm.trans ?_
-  exact Functor.commShiftIso_postcompInt_obj_hom_app (tensorComplexBifunctorOn Z)
+  exact CategoryTheory.Functor.commShiftIso_postcompInt_obj_hom_app (tensorComplexBifunctorOn Z)
     DerivedCategory.Q K L m
 
 /-- **The canonical map to the total tensor complex commutes with the shift in the second
@@ -174,7 +174,7 @@ theorem toTensor_shift_right (K L : CochainComplex (ModulesOn Z) ℤ) (m : ℤ) 
     let := curryComplexesTotal_commShift₂Int Z
     have : NatTrans.CommShift₂Int (Functor.curry.map (derivedToTensorNatTrans Z)) :=
       derivedToTensorCommShift₂ Z
-    have h := Functor.commShiftIso_obj_natTrans (Functor.curry.map (derivedToTensorNatTrans Z))
+    have h := CategoryTheory.Functor.commShiftIso_obj_natTrans (Functor.curry.map (derivedToTensorNatTrans Z))
       K L m
     rw [curryComplexesDerivedTensor_commShiftIso_hom_app,
       curryComplexesTotal_commShiftIso_hom_app] at h

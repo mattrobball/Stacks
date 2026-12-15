@@ -65,9 +65,9 @@ universe u
 /-! ### Cases (2) and (3) -/
 
 add_to_stacks 0B9B "case (2), the morphism is quasi-affine"
-  AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiAffineHom
+  Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiAffineHom
 add_to_stacks 0B9B "case (3), the morphism is quasi-projective"
-  AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiProjective
+  Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiProjective
 
 namespace Stacks.HilbertFibreAffineOpen
 
@@ -79,7 +79,7 @@ variable {X S : Scheme.{u}}
 `s ∈ S` and every `d`-tuple of points of the fibre `X_s` there is an affine open of `X`
 containing all `d` of them. -/
 theorem exists_isAffineOpen_forall_mem_of_hasAffineFinitePointsInFibres {f : X ⟶ S}
-    (hf : HasAffineFinitePointsInFibres f) (d : ℕ) (s : S) (x : Fin d → X)
+    (hf : AlgebraicGeometry.HasAffineFinitePointsInFibres f) (d : ℕ) (s : S) (x : Fin d → X)
     (hx : ∀ i, f.base (x i) = s) :
     ∃ U : X.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U := by
   obtain ⟨U, hU, hxU⟩ := hf s (Set.range x) (Set.finite_range x)
@@ -93,8 +93,8 @@ theorem exists_isAffineOpen_forall_mem_of_hasAffineFinitePointsInFibres {f : X �
 `f` does. -/
 theorem hasAffineFinitePointsInFibres_of_iSup_eq_top {ι : Type*} (f : X ⟶ S) (V : ι → S.Opens)
     (hV : (⨆ i, V i) = ⊤)
-    (h : ∀ i, HasAffineFinitePointsInFibres (f ∣_ V i)) :
-    HasAffineFinitePointsInFibres f := by
+    (h : ∀ i, AlgebraicGeometry.HasAffineFinitePointsInFibres (f ∣_ V i)) :
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   intro s E hE hEs
   have hs : s ∈ (⨆ i, V i) := by rw [hV]; trivial
   obtain ⟨i, hsi⟩ := Opens.mem_iSup.mp hs
@@ -115,9 +115,9 @@ theorem hasAffineFinitePointsInFibres_of_isImmersion_projectiveBundle {f : X ⟶
     (hqc : Stacks.SymGraded.IsQuasicoherentPieces E)
     (i : X ⟶ (Stacks.SymGraded.schemeProjectiveBundle E hqc).scheme) (him : IsImmersion i)
     (hfi : i ≫ Stacks.SymGraded.schemeProjectiveBundleToBase E hqc = f) :
-    HasAffineFinitePointsInFibres f := by
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   have := him
-  refine hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E' hE' => ?_
+  refine AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E' hE' => ?_
   have hpb := Stacks.SymGraded.schemeProjectiveBundle_isPullback E hqc V hV
   have hw : ((f ⁻¹ᵁ V).ι ≫ i) ≫ Stacks.SymGraded.schemeProjectiveBundleToBase E hqc =
       (f ∣_ V) ≫ V.ι := by
@@ -139,7 +139,7 @@ theorem hasAffineFinitePointsInFibres_of_isImmersion_projectiveBundle {f : X ⟶
 affine open of `X`. -/
 @[stacks 0B9B "case (1), the source is quasi-affine"]
 theorem hasAffineFinitePointsInFibres_of_isQuasiAffine [Scheme.IsQuasiAffine X] (f : X ⟶ S) :
-    HasAffineFinitePointsInFibres f := fun _ _ hE _ =>
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f := fun _ _ hE _ =>
   Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_isQuasiAffine hE
 
 /-! ### Case (4): the morphism is locally projective -/
@@ -147,10 +147,10 @@ theorem hasAffineFinitePointsInFibres_of_isQuasiAffine [Scheme.IsQuasiAffine X] 
 /-- A locally projective morphism satisfies the fibrewise affineness condition. -/
 @[stacks 0B9B "case (4), the morphism is locally projective"]
 theorem hasAffineFinitePointsInFibres_of_isLocallyProjective {f : X ⟶ S}
-    (hf : IsLocallyProjective f) : HasAffineFinitePointsInFibres f := by
+    (hf : AlgebraicGeometry.IsLocallyProjective f) : AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨ι, V, hV, hproj⟩ := hf
   exact hasAffineFinitePointsInFibres_of_iSup_eq_top f V hV
-    fun i => hasAffineFinitePointsInFibres_of_isProjective _ (hproj i)
+    fun i => AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isProjective _ (hproj i)
 
 /-! ### Case (5): an ample invertible sheaf on the source -/
 
@@ -159,7 +159,7 @@ theorem hasAffineFinitePointsInFibres_of_isLocallyProjective {f : X ⟶ S}
 @[stacks 0B9B "case (5), an ample invertible sheaf on the source"]
 theorem hasAffineFinitePointsInFibres_of_isAmple (f : X ⟶ S) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) :
-    HasAffineFinitePointsInFibres f := fun _ _ hE _ =>
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f := fun _ _ hE _ =>
   Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_of_ample L hL hE
 
 /-- If `X` carries an invertible sheaf that is ample in the sense of
@@ -170,7 +170,7 @@ theorem hasAffineFinitePointsInFibres_of_isAmple (f : X ⟶ S) (L : X.Modules)
 theorem hasAffineFinitePointsInFibres_of_modulesIsAmple (f : X ⟶ S) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) :
-    HasAffineFinitePointsInFibres f :=
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f :=
   hasAffineFinitePointsInFibres_of_isAmple f L
     (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple X L hL)
 
@@ -182,8 +182,8 @@ condition. -/
 theorem hasAffineFinitePointsInFibres_of_isRelativelyAmple {f : X ⟶ S} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
-    HasAffineFinitePointsInFibres f :=
-  hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV _E hE =>
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f :=
+  AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV _E hE =>
     Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_of_ample _
       (Stacks.RelativeAmple.IsRelativelyAmple.isAmple_preimage f L hL V hV) hE
 
@@ -195,7 +195,7 @@ condition. -/
 theorem hasAffineFinitePointsInFibres_of_modulesIsRelativelyAmple {f : X ⟶ S} (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
-    HasAffineFinitePointsInFibres f :=
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f :=
   hasAffineFinitePointsInFibres_of_isRelativelyAmple L hL
 
 /-! ### Case (7): an `f`-very ample invertible sheaf -/
@@ -207,7 +207,7 @@ condition. -/
 theorem hasAffineFinitePointsInFibres_of_isRelativelyVeryAmple {f : X ⟶ S} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Tag01VMRelativeVeryAmple.IsRelativelyVeryAmple f L) :
-    HasAffineFinitePointsInFibres f := by
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨E, hE, M, hM, -, i, himm, hover, -⟩ := hL
   have := hE
   exact hasAffineFinitePointsInFibres_of_isImmersion_projectiveBundle E
@@ -220,7 +220,7 @@ fibrewise affineness condition. -/
 theorem hasAffineFinitePointsInFibres_of_isRelativelyVeryAmpleTwistOne {f : X ⟶ S} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L) :
-    HasAffineFinitePointsInFibres f :=
+    AlgebraicGeometry.HasAffineFinitePointsInFibres f :=
   hasAffineFinitePointsInFibres_of_isRelativelyVeryAmple L
     (Stacks.Tag01VMVeryAmple.isRelativelyVeryAmple_isDegreeOneTwist f L hL)
 

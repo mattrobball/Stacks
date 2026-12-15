@@ -61,13 +61,15 @@ spellings of one ring and formalizes no tag.
 * [Stacks Project, Tag 0804](https://stacks.math.columbia.edu/tag/0804)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An element of an ideal of a ring is a section of the ideal sheaf it generates on the
 spectrum.** The image under `A ≅ Γ(Spec A, ⊤)` of an element of `J` is a section over the whole
@@ -78,10 +80,10 @@ This supplies the section `a` which `AlgebraicGeometry.blowupChartRing` and
 the ring. -/
 public theorem mem_ideal_ofIdealTop_isAffineOpen_top (A : Type u) [CommRing A] (J : Ideal A)
     {b : A} (hb : b ∈ J) :
-    (Scheme.ΓSpecIso (.of A)).inv.hom b ∈
-      (Scheme.IdealSheafData.ofIdealTop
-        (J.map (Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, isAffineOpen_top _⟩ := by
-  simpa using Ideal.mem_map_of_mem (Scheme.ΓSpecIso (.of A)).inv.hom hb
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom b ∈
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (J.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
+  simpa using Ideal.mem_map_of_mem (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom hb
 
 /-- **The chart ring over the whole space of `Spec A` is the affine blowup algebra over `A`.**
 Let `J` be an ideal of `A` and `b ∈ A`, and let `a` be a section over the whole space of the ideal
@@ -97,36 +99,37 @@ by `AlgebraicGeometry.mem_ideal_ofIdealTop_isAffineOpen_top`, with which the hyp
 `rfl`. -/
 public theorem exists_ringEquiv_blowupChartRing_ofIdealTop (A : Type u) [CommRing A]
     (J : Ideal A) (b : A)
-    (a : ↥((Scheme.IdealSheafData.ofIdealTop
-      (J.map (Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, isAffineOpen_top _⟩))
-    (ha : (a : Γ(Spec (.of A), ⊤)) = (Scheme.ΓSpecIso (.of A)).inv.hom b) :
+    (a : ↥((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (J.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩))
+    (ha : (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom b) :
     ∃ E : affineBlowupAlgebra J b (Localization.Away b) ≃+*
-        blowupChartRing (Scheme.IdealSheafData.ofIdealTop
-          (J.map (Scheme.ΓSpecIso (.of A)).inv.hom)) ⟨⊤, isAffineOpen_top _⟩ a,
+        blowupChartRing (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (J.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ a,
       ∀ x : A,
         E (algebraMap A (affineBlowupAlgebra J b (Localization.Away b)) x) =
-          algebraMap Γ(Spec (.of A), ⊤)
-            (blowupChartRing (Scheme.IdealSheafData.ofIdealTop
-              (J.map (Scheme.ΓSpecIso (.of A)).inv.hom)) ⟨⊤, isAffineOpen_top _⟩ a)
-            ((Scheme.ΓSpecIso (.of A)).inv.hom x) := by
-  set ψ : A ≃+* Γ(Spec (.of A), ⊤) :=
-    (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm
-  have hψb : ψ b = (a : Γ(Spec (.of A), ⊤)) := ha.symm
+          algebraMap Γ(AlgebraicGeometry.Spec (.of A), ⊤)
+            (blowupChartRing (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+              (J.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ a)
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom x) := by
+  set ψ : A ≃+* Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm
+  have hψb : ψ b = (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) := ha.symm
   have H : (Submonoid.powers b).map ψ.toMonoidHom =
-      Submonoid.powers (a : Γ(Spec (.of A), ⊤)) := by
+      Submonoid.powers (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) := by
     rw [Submonoid.map_powers]
     exact congrArg Submonoid.powers hψb
-  let Λ : Localization.Away b ≃+* Localization.Away (a : Γ(Spec (.of A), ⊤)) :=
+  let Λ : Localization.Away b ≃+* Localization.Away (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) :=
     IsLocalization.ringEquivOfRingEquiv _ _ ψ H
   have hΛ : ∀ x : A, Λ (algebraMap A (Localization.Away b) x) =
-      algebraMap Γ(Spec (.of A), ⊤) (Localization.Away (a : Γ(Spec (.of A), ⊤))) (ψ x) :=
+      algebraMap Γ(AlgebraicGeometry.Spec (.of A), ⊤) (Localization.Away (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤))) (ψ x) :=
     IsLocalization.ringEquivOfRingEquiv_eq H
   obtain ⟨E, hE⟩ := Stacks.Blowup.exists_ringEquiv_affineBlowupAlgebra' ψ Λ b J
-    ((Scheme.IdealSheafData.ofIdealTop
-      (J.map (Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, isAffineOpen_top _⟩)
-    (a : Γ(Spec (.of A), ⊤)) hΛ (by simp; rfl) hψb.symm
+    ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (J.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
+    (a : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) hΛ (by simp; rfl) hψb.symm
   exact ⟨E, fun x => Subtype.ext ((hE _).trans (hΛ x))⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

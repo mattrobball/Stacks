@@ -68,19 +68,21 @@ it locally, exactly as Stacks 0DHW does.
 * [Stacks Project, Lemma 15.61.4 (Tag 0661)](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open StrictlyPerfect RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.AffinePerfectDescent
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.AffineRelativeTorAmplitude
 
@@ -97,57 +99,57 @@ as the spectrum of `algebraMap R κ(p)`; the two legs differ by the isomorphism
 `AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField` relates them. -/
 theorem isPullback_specFibre (p : PrimeSpectrum R) :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))))
-      (Spec.map ((Scheme.Spec.residueFieldIso (CommRingCat.of R) p).hom ≫
+      (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R) p).hom ≫
         CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A)
           (B := p.asIdeal.ResidueField)).toRingHom))
-      (specMap R A) ((Spec (CommRingCat.of R)).fromSpecResidueField p) := by
-  have hw : Spec.map (CommRingCat.ofHom
+      (specMap R A) ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p) := by
+  have hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))) ≫ specMap R A =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A)
           (B := p.asIdeal.ResidueField)).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)) := by
     simp only [AlgHom.toRingHom_eq_coe]
-    rw [← pullbackSpecIso_inv_fst' R A p.asIdeal.ResidueField,
-      ← pullbackSpecIso_inv_snd R A p.asIdeal.ResidueField]
+    rw [← AlgebraicGeometry.pullbackSpecIso_inv_fst' R A p.asIdeal.ResidueField,
+      ← AlgebraicGeometry.pullbackSpecIso_inv_snd R A p.asIdeal.ResidueField]
     simp only [Category.assoc, pullback.condition]
-  refine (IsPullback.of_iso_pullback ⟨hw⟩ (pullbackSpecIso R A p.asIdeal.ResidueField).symm
-    (pullbackSpecIso_inv_fst' R A p.asIdeal.ResidueField)
-    (pullbackSpecIso_inv_snd R A p.asIdeal.ResidueField)).of_iso' (Iso.refl _) (Iso.refl _)
-    (asIso (Spec.map (Scheme.Spec.residueFieldIso (CommRingCat.of R) p).inv)) (Iso.refl _)
+  refine (IsPullback.of_iso_pullback ⟨hw⟩ (AlgebraicGeometry.pullbackSpecIso R A p.asIdeal.ResidueField).symm
+    (AlgebraicGeometry.pullbackSpecIso_inv_fst' R A p.asIdeal.ResidueField)
+    (AlgebraicGeometry.pullbackSpecIso_inv_snd R A p.asIdeal.ResidueField)).of_iso' (Iso.refl _) (Iso.refl _)
+    (asIso (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R) p).inv)) (Iso.refl _)
     (by simp) ?_ (by simp) ?_
-  · simp [← Spec.map_comp]
-  · simpa using Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
+  · simp [← AlgebraicGeometry.Spec.map_comp]
+  · simpa using AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
       (CommRingCat.of R) p
 
 /-- **The fibre identification**: `Spec (A ⊗_R κ(p)) ≅ Spec A ×_{Spec R} Spec κ(p)`. -/
 def fibreSpecIso (p : PrimeSpectrum R) :
-    Spec (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField)) ≅
+    AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField)) ≅
       Limits.pullback (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p) :=
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p) :=
   (isPullback_specFibre R A p).isoPullback
 
 /-- Across the fibre identification the projection to `Spec A` is the spectrum of
 `A → A ⊗_R κ(p)`. -/
 theorem fibreSpecIso_inv_fst (p : PrimeSpectrum R) :
     (fibreSpecIso R A p).inv ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))
       = Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p) :=
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p) :=
   (isPullback_specFibre R A p).isoPullback_inv_fst
 
 /-- `fibreSpecIso_inv_fst` read as an equation of morphisms of ringed spaces, which is the form
 the composition formula for derived pullback consumes. -/
 theorem fibreSpecIso_inv_fst_toShHom (p : PrimeSpectrum R) :
     (fibreSpecIso R A p).inv.toLRSHom.toShHom ≫
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))).toLRSHom.toShHom
       = (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom := by
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
     congrArg (fun k : Limits.pullback (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p) ⟶ Spec (CommRingCat.of A) =>
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) =>
       k.toLRSHom.toShHom) (fibreSpecIso_inv_fst R A p)
 
 /-- **The geometric derived fibre of a sheafified complex is an algebraic derived base change.**
@@ -162,10 +164,10 @@ for derived pullback, Stacks 0D5S, splits the derived pullback accordingly, and 
 comparison square of Stacks 08DW, `derivedPullbackTildeObjIso`, evaluates the inner factor. -/
 def derivedFibreTildeIso (M : CochainComplex (ModuleCat.{u} A) ℤ) (p : PrimeSpectrum R) :
     (derivedPullback (Limits.pullback.fst (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
         (tildeObj A M) ≅
       (derivedPullback (fibreSpecIso R A p).inv.toLRSHom.toShHom).obj
-        ((tilde.functor (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField))).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField))).mapDerivedCategory.obj
           ((totalDerivedExtensionScalars.{u, u, u}
             (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))).functor.obj
               (DerivedCategory.Q.obj M))) :=
@@ -173,7 +175,7 @@ def derivedFibreTildeIso (M : CochainComplex (ModuleCat.{u} A) ℤ) (p : PrimeSp
       (fibreSpecIso_inv_fst_toShHom R A p).symm) ≪≫
     ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
         (fibreSpecIso R A p).inv.toLRSHom.toShHom
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))).toLRSHom.toShHom).app
       (tildeObj A M)).symm ≪≫
     (derivedPullback (fibreSpecIso R A p).inv.toLRSHom.toShHom).mapIso
@@ -231,3 +233,4 @@ end Algebraic
 end AlgebraicGeometry.AffinePerfectDescent
 
 end
+end Stacks

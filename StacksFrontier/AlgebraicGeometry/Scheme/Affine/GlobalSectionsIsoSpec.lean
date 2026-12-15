@@ -26,33 +26,36 @@ that global sections of the underlying morphism of ringed spaces, in the spellin
 definition, so the proof is a `change` followed by the scheme-level identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
 universe u
 
-variable {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+variable {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- **Global sections of `V ≅ Spec Γ(X, V)` is the restriction map of `𝒪_X` to `V`.** -/
 theorem ΓSpecIso_inv_comp_Γ_map_isoSpec_hom :
-    (Scheme.ΓSpecIso Γ(X, V)).inv ≫
-        SheafedSpace.Γ.map (hV.isoSpec.hom.toLRSHom.toShHom).op =
+    (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv ≫
+        AlgebraicGeometry.SheafedSpace.Γ.map (hV.isoSpec.hom.toLRSHom.toShHom).op =
       V.topIso.inv := by
-  change (Scheme.ΓSpecIso Γ(X, V)).inv ≫ hV.isoSpec.hom.appTop = V.topIso.inv
+  change (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv ≫ hV.isoSpec.hom.appTop = V.topIso.inv
   rw [hV.isoSpec_hom_appTop, Iso.inv_hom_id_assoc]
 
 /-- The ring-homomorphism form of `ΓSpecIso_inv_comp_Γ_map_isoSpec_hom`: the scalar map along
 which a `Γ(X, V)`-module is turned into a sheaf of `𝒪_V`-modules. -/
 theorem Γ_map_isoSpec_hom_comp_ΓSpecIso_inv_hom :
-    (SheafedSpace.Γ.map (hV.isoSpec.hom.toLRSHom.toShHom).op).hom.comp
-        (Scheme.ΓSpecIso Γ(X, V)).inv.hom =
+    (AlgebraicGeometry.SheafedSpace.Γ.map (hV.isoSpec.hom.toLRSHom.toShHom).op).hom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom =
       V.topIso.inv.hom := by
-  change ((Scheme.ΓSpecIso Γ(X, V)).inv ≫ hV.isoSpec.hom.appTop).hom = _
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv ≫ hV.isoSpec.hom.appTop).hom = _
   rw [hV.isoSpec_hom_appTop, Iso.inv_hom_id_assoc]
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

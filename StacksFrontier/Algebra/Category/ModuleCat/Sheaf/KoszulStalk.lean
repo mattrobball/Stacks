@@ -256,7 +256,7 @@ variable (i : Fin r)
     ∃ (V : Opens X) (_ : y ∈ V) (hVU : V ≤ U) (t : X.presheaf.obj (op V)),
       q V t = Q.presheaf.map (homOfLE hVU).op s)
   (hker : ∀ (U : Opens X) (s : X.presheaf.obj (op U)),
-    q U s = 0 ↔ IsLocallyInPrecedingIdeal X f i U s)
+    q U s = 0 ↔ AlgebraicGeometry.IsLocallyInPrecedingIdeal X f i U s)
 
 include hsurj in
 /-- If the sectionwise map is locally surjective, the induced map on stalks is surjective. -/
@@ -303,7 +303,7 @@ theorem ker_stalkQuotientHom (x : X) :
         stalkQuotientHom X Q q hq x (germSequence X f x ⟨j.val, j.isLt.trans i.isLt⟩) = 0 := by
       intro j
       rw [stalkQuotientHom_germSequence, (hker ⊤ _).mpr
-        (isLocallyInPrecedingIdeal_self X f i j), map_zero]
+        (AlgebraicGeometry.isLocallyInPrecedingIdeal_self X f i j), map_zero]
     rw [RingHom.mem_ker, map_sum]
     exact Finset.sum_eq_zero fun j _ ↦ by
       rw [smul_eq_mul, map_mul, hgen j, mul_zero]

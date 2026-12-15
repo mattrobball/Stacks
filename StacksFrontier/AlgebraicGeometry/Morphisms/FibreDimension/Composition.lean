@@ -34,28 +34,30 @@ constancy of the local dimension of a fibre and equidimensionality of that fibre
 * [Stacks Project, Tag 02JS](https://stacks.math.columbia.edu/tag/02JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism locally of finite type whose fibres all have local dimension `d` at each of their
 points has relative dimension `d`: such a fibre is equidimensional of dimension `d`. -/
 private theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq (f : X ⟶ S)
-    [LocallyOfFiniteType f] {d : ℕ}
+    [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (h : ∀ (s : S) (w : f.fiber s), topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞)) :
     RelativeDimension f d := by
   intro s hs
   refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) (h s), ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc : ∀ w : f.fiber s, localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]; exact h s w
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc : ∀ w : f.fiber s, TopologicalSpace.localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]; exact h s w
   simp_rw [hloc]
   have : Nonempty (f.fiber s) := hs
   exact iSup_const
@@ -63,8 +65,8 @@ private theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq (f : X ⟶ S
 /-- **Stacks Project, Tag 02NL.** If `f` has relative dimension at most `d` and `g` has relative
 dimension at most `e`, then `f ≫ g` has relative dimension at most `d + e`. -/
 @[stacks 02NL "the inequality"]
-public theorem RelativeDimensionLE.comp (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] {d e : ℕ} (hf : RelativeDimensionLE f d)
+public theorem RelativeDimensionLE.comp (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] {d e : ℕ} (hf : RelativeDimensionLE f d)
     (hg : RelativeDimensionLE g e) : RelativeDimensionLE (f ≫ g) (d + e) := by
   intro x
   change topologicalKrullDimAt ((f ≫ g).fiber ((f ≫ g) x)) ((f ≫ g).asFiber x) ≤
@@ -76,15 +78,15 @@ public theorem RelativeDimensionLE.comp (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFi
 /-- **Stacks Project, Tag 02NL.** If `f` has relative dimension `d`, `g` has relative dimension
 `e` and `f` is flat, then `f ≫ g` has relative dimension `d + e`. -/
 @[stacks 02NL "the exact relative dimension of a flat composition"]
-public theorem RelativeDimension.comp_of_flat (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] [Flat f] {d e : ℕ} (hf : RelativeDimension f d)
+public theorem RelativeDimension.comp_of_flat (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.Flat f] {d e : ℕ} (hf : RelativeDimension f d)
     (hg : RelativeDimension g e) : RelativeDimension (f ≫ g) (d + e) := by
   refine relativeDimension_of_topologicalKrullDimAt_fiber_eq (f ≫ g) fun s w ↦ ?_
   rw [← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι (f ≫ g) s w]
   set x : X := (f ≫ g).fiberι s w with hx
   obtain ⟨heqf, hdimf⟩ := hf (f x) ⟨f.asFiber x⟩
   obtain ⟨heqg, hdimg⟩ := hg (g (f x)) ⟨g.asFiber (f x)⟩
-  have hflat : IsFlatAt f.toLRSHom.toShHom x := Flat.stalkMap f x
+  have hflat : IsFlatAt f.toLRSHom.toShHom x := AlgebraicGeometry.Flat.stalkMap f x
   rw [topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt f g x hflat,
     topologicalKrullDimAt_eq_of_equidimensional (Y.residueField (f x)) (f.fiber (f x))
       (f.fiberToSpecResidueField (f x)) heqf hdimf (f.asFiber x),
@@ -94,3 +96,4 @@ public theorem RelativeDimension.comp_of_flat (f : X ⟶ Y) (g : Y ⟶ S) [Local
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,9 +41,10 @@ and the identification of the derived inverse limit of a module system with the 
 product complex with differential `1 - shift`. Part of `ModuleInverseLimitFunctor`.
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u v
 
@@ -53,7 +54,7 @@ attribute [local instance] ModuleInverseLimit.moduleDiagramFunctor_additive
 attribute [local instance] HasDerivedCategory.standard
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory Limits ZeroObject DerivedCategory Pretriangulated
+open _root_.CategoryTheory Limits ZeroObject _root_.DerivedCategory Pretriangulated
 
 namespace ModuleInverseLimit
 
@@ -748,3 +749,4 @@ end
 end ModuleInverseLimit
 
 end
+end Stacks

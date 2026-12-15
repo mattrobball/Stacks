@@ -81,7 +81,7 @@ instances, so the bookkeeping of `homologyMap_negOne_comp_eq_iff` is done once i
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 open scoped ChangeOfRings
 
@@ -251,7 +251,7 @@ end HomologyNegOne
 
 section Stalkwise
 
-open AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap_germ exact_iff_stalkFunctor_map_exact
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap_germ exact_iff_stalkFunctor_map_exact
   mono_iff_injective_stalkMap)
 
 variable {T : TopCat.{u}} {O : Sheaf (Opens.grothendieckTopology T) RingCat.{u}}
@@ -633,7 +633,7 @@ pullback of the comparison with `𝒞_{X/P}` and the map of [Stacks Project, Tag
 theorem homologyMap_negOne_comp_eq_iff (hg : Stacks.Smooth.FormallySmoothScheme h)
     (hg' : Stacks.Smooth.FormallySmoothScheme h')
     (bcm : Stacks.NaiveCotangentFlatBaseChange.pulledComplex (i ≫ h) g' ⟶
-      Scheme.naiveCotangentComplex (i' ≫ h')) (hip : i' ≫ p = g' ≫ i) :
+      AlgebraicGeometry.Scheme.naiveCotangentComplex (i' ≫ h')) (hip : i' ≫ p = g' ≫ i) :
     ((pulledComplexHomologyNegOneIso i h g' (i ≫ h) rfl hg ≪≫
         kernelTwoStepPullbackIso i h g').inv ≫
       HomologicalComplex.homologyMap bcm (-1) ≫

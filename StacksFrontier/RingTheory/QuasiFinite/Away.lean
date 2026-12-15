@@ -234,7 +234,7 @@ namespace IsLocalization.Away
 `S[1/g] → T[1/g]` is surjective. If `p` is a prime of `R` in whose fibre `κ(p) ⊗[R] S` the image
 `1 ⊗ₜ g` of `g` is invertible, then there is an `r ∉ p` such that `T[1/r]` is finite over `R[1/r]`,
 for every pair of rings `Rᵣ`, `Tᵣ` realizing those two localizations. -/
-public theorem exists_notMem_and_finite_map_of_surjective_awayMapₐ {R : Type u} {S : Type v}
+public theorem _root_.Stacks.IsLocalization.Away.exists_notMem_and_finite_map_of_surjective_awayMapₐ {R : Type u} {S : Type v}
     {T : Type w} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
     [Algebra.IsIntegral R S] [Algebra.FiniteType R T] (f : S →ₐ[R] T) (g : S)
     (hg : Function.Surjective (Localization.awayMapₐ f g)) (p : Ideal R) [p.IsPrime]

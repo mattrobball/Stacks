@@ -267,7 +267,7 @@ public instance full_affinePushforwardAlgebraFunctor (S : Scheme.{u}) :
     (affinePushforwardAlgebraFunctor S).Full where
   map_surjective {X Y} f := by
     have hX : IsAffineHom (unop X).obj.hom := X.unop.property
-    have hX' : IsAffineHom (unop ((IsAffineHomOver S).ι.op.obj X)).hom := X.unop.property
+    have hX' : IsAffineHom (unop ((AlgebraicGeometry.IsAffineHomOver S).ι.op.obj X)).hom := X.unop.property
     exact ⟨(ObjectProperty.homMk (overHomOfAlgebraHom f)).op,
       pushforwardAlgebraMap_overHomOfAlgebraHom f⟩
 

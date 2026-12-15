@@ -45,27 +45,29 @@ comparison `AlgebraicGeometry.internalHomTildeIso` takes its input.
 * [Stacks Project, Tag 0FNV](https://stacks.math.columbia.edu/tag/0FNV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open Stacks.PresheafOfModules.InternalHom
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap dualFunctor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The internal Hom of two `𝒪_X`-modules, packaged as a `SheafHom`: its sections over `U`
 are the morphisms `F|_U ⟶ G|_U`, compatibly with restriction and with the `𝒪_X`-action. -/
-noncomputable def sheafHomPackage (X : Scheme.{u}) (F G : X.Modules) :
-    _root_.SheafHom X.sheaf F G where
-  obj := ⟨_root_.internalHom X.sheaf.obj F.val G.val,
-    _root_.internalHom_isSheaf X.sheaf.obj F.val G.val G.isSheaf⟩
+noncomputable def sheafHomPackage (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) :
+    SheafHom X.sheaf F G where
+  obj := ⟨internalHom X.sheaf.obj F.val G.val,
+    internalHom_isSheaf X.sheaf.obj F.val G.val G.isSheaf⟩
   sectionsEquiv U := by
     let e : (F.over U ⟶ G.over U) ≃
-        ((_root_.restrFun X.sheaf.obj U).obj F.val ⟶
-          (_root_.restrFun X.sheaf.obj U).obj G.val) :=
-      (SheafOfModules.fullyFaithfulForget ((_root_.structureSheaf X.sheaf).over U)).homEquiv
+        ((restrFun X.sheaf.obj U).obj F.val ⟶
+          (restrFun X.sheaf.obj U).obj G.val) :=
+      (SheafOfModules.fullyFaithfulForget ((structureSheaf X.sheaf).over U)).homEquiv
     exact
       { toFun := e.symm
         invFun := e
@@ -84,19 +86,19 @@ noncomputable def sheafHomPackage (X : Scheme.{u}) (F G : X.Modules) :
 
 /-- The internal-Hom package into the structure sheaf carries the dual module `F^∨` itself,
 not merely an isomorphic copy of it. -/
-theorem sheafHomPackage_obj (X : Scheme.{u}) (F : X.Modules) :
+theorem sheafHomPackage_obj (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     (sheafHomPackage X F (SheafOfModules.unit _)).obj = dualSheaf F :=
   rfl
 
 /-- An isomorphism of `𝒪_X`-modules induces an isomorphism of their duals, contravariantly. -/
-noncomputable def dualIso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
+noncomputable def dualIso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
     dualSheaf G ≅ dualSheaf F :=
   (dualFunctor X).mapIso e.op
 
 /-- The tensor product of `𝒪_X`-modules over the structure sheaf of the underlying ringed space
 agrees with the one over `X.presheaf`: the two sheaves of rings are definitionally equal, so this
 is the identity. -/
-noncomputable def tensorSheafComparison (X : Scheme.{u}) (F G : X.Modules) :
+noncomputable def tensorSheafComparison (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -105,7 +107,7 @@ noncomputable def tensorSheafComparison (X : Scheme.{u}) (F G : X.Modules) :
   Iso.refl _
 
 /-- The tensor product of `𝒪_X`-modules over `X.presheaf` is functorial in both arguments. -/
-noncomputable def tensorSheafificationIso (X : Scheme.{u}) {F F' G G' : X.Modules}
+noncomputable def tensorSheafificationIso (X : AlgebraicGeometry.Scheme.{u}) {F F' G G' : X.Modules}
     (e : F ≅ F') (e' : G ≅ G') :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
@@ -117,7 +119,7 @@ noncomputable def tensorSheafificationIso (X : Scheme.{u}) {F F' G G' : X.Module
     ((Stacks.SheafOfModules.Tensor.sheafTensor _).obj F').mapIso e'
 
 /-- The tensor product of `𝒪_X`-modules is functorial in both arguments. -/
-noncomputable def tensorSheafIso (X : Scheme.{u}) {F F' G G' : X.Modules}
+noncomputable def tensorSheafIso (X : AlgebraicGeometry.Scheme.{u}) {F F' G G' : X.Modules}
     (e : F ≅ F') (e' : G ≅ G') :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G)) ≅
@@ -130,19 +132,19 @@ noncomputable def tensorSheafIso (X : Scheme.{u}) {F F' G G' : X.Modules}
 sheaves associated to `M` and `N` is the sheaf associated to `M ⊗_R N`. -/
 noncomputable def tensorSheafTildeIso (R : CommRingCat.{u}) (M N : ModuleCat.{u} R) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(((Spec R).toRingedSpace)).presheaf, (((Spec R).toRingedSpace)).IsSheaf⟩).obj
-        ((tilde M))).obj ((tilde N))) ≅ tilde (M ⊗ N) :=
-  tensorSheafComparison (Spec R) (tilde M) (tilde N) ≪≫ (tildeTensorIso R M N).symm
+      ⟨(((AlgebraicGeometry.Spec R).toRingedSpace)).presheaf, (((AlgebraicGeometry.Spec R).toRingedSpace)).IsSheaf⟩).obj
+        ((AlgebraicGeometry.tilde M))).obj ((AlgebraicGeometry.tilde N))) ≅ AlgebraicGeometry.tilde (M ⊗ N) :=
+  tensorSheafComparison (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) (AlgebraicGeometry.tilde N) ≪≫ (tildeTensorIso R M N).symm
 
 /-- **The affine dual comparison, Stacks Tag 01I8.**  On `Spec R` the dual of the sheaf
 associated to a module `M` of finite presentation is the sheaf associated to the `R`-dual
 of `M`. -/
 noncomputable def dualSheafTildeIso (R : CommRingCat.{u}) (M : ModuleCat.{u} R)
     [Module.FinitePresentation R M] :
-    dualSheaf (tilde M) ≅ tilde (ModuleCat.of R (Module.Dual R M)) :=
+    dualSheaf (AlgebraicGeometry.tilde M) ≅ AlgebraicGeometry.tilde (ModuleCat.of R (Module.Dual R M)) :=
   (internalHomTildeIso R M (ModuleCat.of R R)
-      (sheafHomPackage (Spec R) (tilde M) (tilde (ModuleCat.of R R)))).iso ≪≫
-    (tilde.functor R).mapIso
+      (sheafHomPackage (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) (AlgebraicGeometry.tilde (ModuleCat.of R R)))).iso ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapIso
       (ModuleCat.homLinearEquiv (M := M) (N := ModuleCat.of R R) (S := R)).toModuleIso
 
 /-- **The affine comparison for reflexive hulls.**  On `Spec R`, with `R` Noetherian, the
@@ -150,8 +152,8 @@ reflexive hull of the sheaf associated to a finite module `M` is the sheaf assoc
 double `R`-dual of `M`. -/
 noncomputable def reflexiveHullTildeIso (R : CommRingCat.{u}) [IsNoetherianRing R]
     (M : ModuleCat.{u} R) [Module.Finite R M] :
-    dualSheaf (dualSheaf (tilde M)) ≅
-      tilde (ModuleCat.of R (Module.Dual R (Module.Dual R M))) :=
+    dualSheaf (dualSheaf (AlgebraicGeometry.tilde M)) ≅
+      AlgebraicGeometry.tilde (ModuleCat.of R (Module.Dual R (Module.Dual R M))) :=
   haveI : Module.FinitePresentation R M := Module.finitePresentation_of_finite R M
   haveI : _root_.IsNoetherian R (Module.Dual R M) := isNoetherian_linearMap R R M
   haveI : Module.Finite R (Module.Dual R M) := Module.IsNoetherian.finite R _
@@ -164,16 +166,17 @@ noncomputable def reflexiveHullTildeIso (R : CommRingCat.{u}) [IsNoetherianRing 
 an affine Noetherian base: it is the associated sheaf of the double dual of the tensor product
 of the two modules. -/
 noncomputable def doubleDualTensorTildeIso (R : CommRingCat.{u}) [IsNoetherianRing R]
-    {F G : (Spec R).Modules} {M N : ModuleCat.{u} R}
-    [Module.Finite R M] [Module.Finite R N] (e : F ≅ tilde M) (e' : G ≅ tilde N) :
+    {F G : (AlgebraicGeometry.Spec R).Modules} {M N : ModuleCat.{u} R}
+    [Module.Finite R M] [Module.Finite R N] (e : F ≅ AlgebraicGeometry.tilde M) (e' : G ≅ AlgebraicGeometry.tilde N) :
     dualSheaf (dualSheaf ((((Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(((Spec R).toRingedSpace)).presheaf, (((Spec R).toRingedSpace)).IsSheaf⟩).obj (F)).obj
+      ⟨(((AlgebraicGeometry.Spec R).toRingedSpace)).presheaf, (((AlgebraicGeometry.Spec R).toRingedSpace)).IsSheaf⟩).obj (F)).obj
         (G)))) ≅
-      tilde (ModuleCat.of R (Module.Dual R (Module.Dual R (M ⊗ N : ModuleCat.{u} R)))) :=
+      AlgebraicGeometry.tilde (ModuleCat.of R (Module.Dual R (Module.Dual R (M ⊗ N : ModuleCat.{u} R)))) :=
   haveI : Module.Finite R (M ⊗ N : ModuleCat.{u} R) := Module.Finite.tensorProduct R M N
-  dualIso (dualIso (tensorSheafIso (Spec R) e e' ≪≫ tensorSheafTildeIso R M N)) ≪≫
+  dualIso (dualIso (tensorSheafIso (AlgebraicGeometry.Spec R) e e' ≪≫ tensorSheafTildeIso R M N)) ≪≫
     reflexiveHullTildeIso R (M ⊗ N)
 
 end AlgebraicGeometry
 
 end
+end Stacks

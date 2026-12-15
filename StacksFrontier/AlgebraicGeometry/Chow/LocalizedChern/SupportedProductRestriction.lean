@@ -226,7 +226,7 @@ variable (C : ChowSituation.{u}) {X Z₁ Z₂ W Y : Scheme.{u}} (sX : X ⟶ C.S)
   [LocallyOfFiniteType sX] (f₁ : Z₁ ⟶ X) [IsClosedImmersion f₁] (f₂ : Z₂ ⟶ X)
   [IsClosedImmersion f₂] {w₁ : W ⟶ Z₁} {w₂ : W ⟶ Z₂} (sq : IsPullback w₁ w₂ f₁ f₂)
   (iW : W ⟶ X) [IsClosedImmersion iW] (hW : w₂ ≫ f₂ = iW) (g : Y ⟶ X) [LocallyOfFiniteType g]
-  {w₁' : pullback iW g ⟶ pullback f₁ g} {w₂' : pullback iW g ⟶ pullback f₂ g}
+  {w₁' : Limits.pullback iW g ⟶ Limits.pullback f₁ g} {w₂' : Limits.pullback iW g ⟶ Limits.pullback f₂ g}
   (sq' : IsPullback w₁' w₂' (pullback.snd f₁ g) (pullback.snd f₂ g))
   (hW' : w₂' ≫ pullback.snd f₂ g = pullback.snd iW g)
   (hw₁ : w₁' ≫ pullback.fst f₁ g = pullback.fst iW g ≫ w₁)
@@ -263,11 +263,11 @@ theorem isPullback_pullbackMap_of_isPullback :
         pullback.condition]))
     (fun s => ?_) (fun s => ?_) (fun s m h₁ h₂ => ?_))
   · apply pullback.hom_ext
-    · rw [Category.assoc, pullback.map_fst, pullback.lift_fst_assoc, IsPullback.lift_fst]
-    · rw [Category.assoc, pullback.map_snd, Category.comp_id]
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.map_fst, pullback.lift_fst_assoc, IsPullback.lift_fst]
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.map_snd, Category.comp_id]
       exact pullback.lift_snd _ _ _
   · apply pullback.hom_ext
-    · rw [Category.assoc, pullback.map_fst, pullback.lift_fst_assoc, IsPullback.lift_snd]
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.map_fst, pullback.lift_fst_assoc, IsPullback.lift_snd]
     · simp only [Category.assoc, pullback.lift_snd, Category.comp_id]
       simp [s.condition]
   · apply pullback.hom_ext

@@ -38,9 +38,10 @@ All in the namespace `Deformation.Examples.FiniteProjectiveRepresentation`.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -343,3 +344,4 @@ theorem continuousRepresentation_tangentSpace_and_infinitesimalAutomorphisms
 end Deformation.Examples.FiniteProjectiveRepresentation
 
 end
+end Stacks

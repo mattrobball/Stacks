@@ -37,9 +37,10 @@ classes of such maps commute with the filtered colimit. The file also records th
 extension of scalars composes compatibly with the scalar tower on complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct
 
@@ -342,7 +343,7 @@ noncomputable def bounded_projective_homotopy_isColimit
 with the termwise `ModuleCat.extendScalars` in which derived extension of scalars records its
 comparison. -/
 private theorem kFlat_extendScalars {A B : Type uR} [CommRing A] [CommRing B] (f : A →+* B)
-    (P : CochainComplex (ModuleCat.{uR} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{uR} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     CochainComplex.KFlat (((ModuleCat.extendScalars.{uR, uR, uR} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P) :=
   kFlat_baseChange f P hP
@@ -387,7 +388,7 @@ theorem derivedExtensionScalarsComp_exists (E : DerivedExtendScalars.{uR})
       Functor.whiskerRight_app, Category.id_comp]
     first
     | (erw [NatTrans.comp_app, NatTrans.comp_app, Category.id_comp]; rfl)
-  have hIso (P : CochainComplex (ModuleCat.{uR} A) ℤ) (hP : P.KFlat) :
+  have hIso (P : CochainComplex (ModuleCat.{uR} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
       IsIso (α.app (DerivedCategory.Q.obj P)) := by
     have := hE f P hP
     have := hE g (F.obj P) (kFlat_extendScalars f P hP)
@@ -410,3 +411,4 @@ theorem derivedExtensionScalarsComp_exists (E : DerivedExtendScalars.{uR})
 end StacksDraft.Perfect
 
 end
+end Stacks

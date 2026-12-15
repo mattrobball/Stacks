@@ -54,10 +54,11 @@ then proves Stacks 0E2F in full by supplying it.
 * [Stacks Project, Tag 0BZH](https://stacks.math.columbia.edu/tag/0BZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -252,3 +253,4 @@ theorem IsRelativeDualizingComplex.span_derivedBaseChange_diagonalGenerator {R A
 end Dualizing
 
 end
+end Stacks

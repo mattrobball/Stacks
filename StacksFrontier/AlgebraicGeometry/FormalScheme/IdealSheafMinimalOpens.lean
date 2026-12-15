@@ -32,6 +32,7 @@ member `D (m x)` the sections of the resulting ideal sheaf are `K (m x)`.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -52,6 +53,7 @@ theorem TopologicalRing.isIdealOfDefinition_sup {R : Type*} [CommRing R] [Topolo
   exact hVN y (ha hy) z (hb hz)
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting twice is restricting once. -/
 theorem presheaf_map_homOfLE_apply_apply {X : LTRS.{u}} {U V T : Opens X} (h₁ : V ≤ U)
@@ -147,3 +149,4 @@ theorem isFundamentalSystemOfIdealsOfDefinitionOn_ofMinimalOpens
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
 
 end
+end Stacks

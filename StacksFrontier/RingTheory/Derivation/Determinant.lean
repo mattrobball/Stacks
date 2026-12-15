@@ -22,11 +22,13 @@ sum of those determinants into the trace against the adjugate.
 * `Derivation.map_det`: Jacobi's formula.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Finset Matrix
 
 namespace Derivation
+open scoped _root_.Derivation
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (D : Derivation R A A)
 
@@ -80,3 +82,4 @@ theorem map_det (M : Matrix n n A) : D M.det = (M.adjugate * M.map D).trace := b
 end Derivation
 
 end
+end Stacks

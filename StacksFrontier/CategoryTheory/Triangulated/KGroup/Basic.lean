@@ -38,6 +38,7 @@ exact bifunctor ([Stacks, Tag 0FCT]).
 * [Stacks, Tag 0FCT](https://stacks.math.columbia.edu/tag/0FCT)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -75,7 +76,7 @@ We use Mathlib's `CategoryTheory.Pretriangulated` for triangulated categories an
 `K`-group is the draft's `CategoryTheory.Pretriangulated.K0` of 0FCN.
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe v u v' u'
 
@@ -179,7 +180,7 @@ characteristic `∑_{i ∈ ℤ} (-1)^i [H(X[i])]`.
   equals `(-1)^i` since `(-1)` is its own inverse.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated
 
 variable (D : Type*) [Category D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -622,7 +623,7 @@ argument is the statement that `fun a => b a c` is additive, and the codomain
 being an `AddMonoidHom` encodes additivity in the second argument.
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated.K0
 
@@ -690,3 +691,4 @@ end CategoryTheory.Pretriangulated.K0
 end
 
 end
+end Stacks

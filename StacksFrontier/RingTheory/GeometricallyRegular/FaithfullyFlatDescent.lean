@@ -48,7 +48,7 @@ private theorem isRegularRing_tensorProduct_of_faithfullyFlat {k A K : Type*} (B
     [Algebra A B] [IsScalarTower k A B] [Module.FaithfullyFlat A B] [IsRegularRing (K ⊗[k] B)] :
     IsRegularRing (K ⊗[k] A) :=
   have : IsRegularRing ((A ⊗[k] K) ⊗[A] B) := .of_ringEquiv (baseChangeCompRingEquiv k A B K).symm
-  have : IsRegularRing (A ⊗[k] K) := .of_faithfullyFlat ((A ⊗[k] K) ⊗[A] B)
+  have : IsRegularRing (A ⊗[k] K) := Stacks.IsRegularRing.of_faithfullyFlat ((A ⊗[k] K) ⊗[A] B)
   .of_ringEquiv (Algebra.TensorProduct.comm k A K).toRingEquiv
 
 /-- Let `k` be a field and let `A → B` be a faithfully flat map of `k`-algebras. If `B` is
@@ -76,10 +76,10 @@ geometrically regular over `k`, then so is `A`. -/
   regularity is `Algebra.IsGeometricallyRegular` (Definition 0382), which already implies the \
   Noetherianness the source assumes. Named after the sibling 07NG, \
   `IsRegularRing.of_faithfullyFlat`. See the module docstring."]
-public theorem IsGeometricallyRegular.of_faithfullyFlat {k : Type u} {A : Type v} (B : Type w)
+public theorem _root_.Stacks.Algebra.IsGeometricallyRegular.of_faithfullyFlat {k : Type u} {A : Type v} (B : Type w)
     [Field k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B] [Algebra A B]
-    [IsScalarTower k A B] [Module.FaithfullyFlat A B] [IsGeometricallyRegular k B] :
-    IsGeometricallyRegular k A :=
+    [IsScalarTower k A B] [Module.FaithfullyFlat A B] [Stacks.Algebra.IsGeometricallyRegular k B] :
+    Stacks.Algebra.IsGeometricallyRegular k A :=
   Stacks.GeometricallyRegular.FlatDescent.solution B
 
 end Algebra

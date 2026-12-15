@@ -160,7 +160,7 @@ public theorem three_le_ringKrullDim_quotient_of_depthDimension
     let e : Localization.AtPrime m ≃+* Localization.AtPrime p.asIdeal :=
       (IsLocalization.atUnits (Localization.AtPrime p.asIdeal) m.primeCompl
         (S := Localization.AtPrime m) fun x hx => notMem_maximalIdeal.mp hx).symm.toRingEquiv
-    rw [e.ringKrullDim, _root_.ringDepth_eq_of_ringEquiv e, ringDepth_eq_depth_maximalIdeal,
+    rw [e.ringKrullDim, ringDepth_eq_of_ringEquiv e, ringDepth_eq_depth_maximalIdeal,
       hdepth0, IsLocalization.AtPrime.ringKrullDim_eq_height p.asIdeal, WithBot.unbotD_coe] at hm
     have hh : p.asIdeal.height = 0 := by
       rcases min_le_iff.mp hm with h2 | h0
@@ -186,7 +186,7 @@ public theorem associatedPointsClosureDimensionBound_unit_of_depthDimension
   rintro x hx hxI ⟨y, hxy, hyI, hya⟩ z hxz haz
   have hpass : IsAssociatedPrimeStacks A A x.val.asIdeal :=
     Stacks.Divisors.isAssociatedPrimeStacks_of_mem_associatedPoints_complementZeroLocus
-      A (maximalIdeal A) _ ((Scheme.Modules.isFiniteLocallyFree_iff _).2
+      A (maximalIdeal A) _ ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
         (Stacks.Algebraization.isFiniteLocallyFree_unit
           (complementZeroLocus A (maximalIdeal A) : Scheme))) hx
   have hf : f ∉ x.val.asIdeal := fun h => hxI ((Ideal.span_singleton_le_iff_mem _).2 h)
@@ -237,7 +237,7 @@ public theorem completionFullyFaithfulComplete_puncturedSpectrum_of_dualizing
     (hcond : DepthDimensionCondition A f) :
     NeighbourhoodCompletion.CompletionFullyFaithfulComplete
       (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subschemeι := by
-  have : IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
   have hdual' := (Dualizing.exists_isDualizingComplex_iff_of_models (A := A) inferInstance
     (HasDerivedCategory.standard (ModuleCat.{u} A))).mp hdual
   have h1 : NeighbourhoodCompletion.IsQuasiAffineComplete
@@ -343,13 +343,13 @@ public theorem finiteEtaleColimitEquivalence_puncturedSpectrum_of_dualizing
               ringKrullDim (A ⧸ p.asIdeal))) :
     FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : Scheme)
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)) ∧
-      ∀ C : FiniteEtaleOver
+      ∀ C : AlgebraicGeometry.FiniteEtaleOver
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subscheme,
       ∃ (W : Neighborhood (complementZeroLocus A (maximalIdeal A) : Scheme)
           (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)))
-        (V : FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
-        Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) :=
-  have : IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
+        (V : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) :=
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
   have hff := completionFullyFaithfulComplete_puncturedSpectrum_of_dualizing.{u, w} A f hdual
     hcomplete hcond
   ⟨finiteEtaleColimitFullyFaithful_of_completionFullyFaithfulComplete _ _ hff,

@@ -27,7 +27,8 @@ canonical quotient map and universal property are retained.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 universe u v w u₁ v₁ w'
 
 namespace AdequateFunctor
@@ -131,3 +132,4 @@ public lemma isAdequate_cokernel {A : Type u} [CommRing A]
 
 
 end AdequateFunctor
+end Stacks

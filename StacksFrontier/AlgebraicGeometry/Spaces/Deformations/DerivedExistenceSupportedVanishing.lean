@@ -49,6 +49,7 @@ The object `K ⊕ 𝒪/(px − 1)` on `𝔸¹_{ℤ_p}` (errata entry 0DIR(suppor
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance]
@@ -68,12 +69,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section PullbackVanishing
 
@@ -84,7 +86,7 @@ attribute [local instance] pointTopology
 `Lg^*E` is supported on `|g|⁻¹(Q) = ∅`
 (`AlgebraicGeometry.Space.cohomologySupportedOn_smallEtaleDerivedModulePullback`), and a sheaf
 with empty support is zero. -/
-theorem isZero_smallEtaleDerivedModulePullback_of_disjoint {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isZero_smallEtaleDerivedModulePullback_of_disjoint {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X' X : AlgebraicSpaces B S hS} (g : X' ⟶ X)
     (Q : Set (points B S hS X.obj)) (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : CohomologySupportedOn B S hS X.obj X.property Q E)
@@ -111,7 +113,7 @@ zero**: on an affine chart `U`, `Hᵠ(RΓ(U, M)) = Γ(U, Hᵠ(M))`
 (`AlgebraicGeometry.Space.chartDerivedSectionsHomologyIso`), and a module whose sections over
 the affine charts vanish is zero, the affine charts covering. -/
 theorem isZero_of_forall_isAffineChart_isZero_derivedSections {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
     (M : spaceDerivedCategory B S hS X) (hM : spaceQuasicoherentProp B S hS X M)
     (h : ∀ U : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj U →
       IsZero ((Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedSections
@@ -146,8 +148,8 @@ of `X` with chart morphism `u` the object `RΓ_T(h_U, R(u ≫ h)_* Lu^*M)` vanis
 it is `RΓ(U, M)` with scalars restricted
 (`AlgebraicGeometry.Space.chartDerivedSectionsPushforwardIso`). -/
 theorem isZero_of_forall_isAffineChart_isZero_representedChartSections {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS) {T : BigFppfOver B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (M : spaceDerivedCategory B S hS X) (hM : spaceQuasicoherentProp B S hS X M)
     (hz : ∀ U : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj U →
@@ -156,7 +158,7 @@ theorem isZero_of_forall_isAffineChart_isZero_representedChartSections {B : BigF
           ((smallEtaleDerivedModulePullback B S hS (representedChartToSpace X U)).obj M)))) :
     IsZero M := by
   refine isZero_of_forall_isAffineChart_isZero_derivedSections X M hM fun U hU => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
     hU
   let g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ T :=
     yoneda.preimage (representedChartToSpace X U ≫ h).hom
@@ -235,7 +237,7 @@ theorem isZero_limitTensorSections_quasicoherentLimit_of_isZero
       ((@Functor.mapTriangleCompIso _ _ _ _ _ _ _ _ _ (spaceQuasicoherentProp D.B (limitBase
           D.system) D.containsLimitBase D.X.left).ι hι (D.limitTensorSections E) h₂).app Tr)⟩
   have : ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⋙
-      D.limitTensorSections E).IsRightAdjoint := (Adjunction.liftLeftAdjoint
+      D.limitTensorSections E).IsRightAdjoint := (CategoryTheory.Adjunction.liftLeftAdjoint
     (P := spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left)
     (D.limitTensorSectionsAdjunction E hE)
     (D.qcohDerived_limitTensorSections_leftAdjoint_obj E hE)).isRightAdjoint
@@ -360,7 +362,7 @@ theorem isZero_smallEtaleDerivedTensor_quasicoherentLimit_of_cohomologySupported
   refine isZero_of_forall_isAffineChart_isZero_representedChartSections D.X.left D.X.hom _
     (qcohDerived_smallEtaleDerivedTensor _ _ _ (qcohDerived_of_isPerfect _ _ _ _ _ hE)
       D.quasicoherentLimit.property) fun U hU => ?_
-  have hT : IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       ((SmallEtale.toOver D.B (limitBase D.system) D.containsLimitBase D.X.left.obj).obj U)) := hU
   exact D.isZero_etaleSections_smallEtaleDerivedTensor_quasicoherentLimit E hE Q hQ hEQ hdisj
     (representedChartToSpace D.X.left U) (isEtale_representedChartToSpace D.X.left U)
@@ -372,3 +374,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

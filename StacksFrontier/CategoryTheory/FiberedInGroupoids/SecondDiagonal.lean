@@ -52,15 +52,17 @@ Everything here is formal: no hypothesis beyond `G ⋙ p𝒮' = p𝒮` is used.
   an equivalence exactly when the neutral section of the inertia is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-variable {𝒮' : Type u₃} [Category.{v₃} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
+variable {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
 variable {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒮' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'}
 
 -- As in `StacksFrontier.CategoryTheory.FiberedInGroupoids.Diagonal`: the two components of `Δ_G x`
@@ -108,7 +110,7 @@ def isoSnd : T.x ≅ T.y where
 /-- The automorphism of `T.x` attached to an object `T = (x, y, φ)` of the second 2-fibre
 product: the composite `φ₁ ∘ φ₂⁻¹` of the first component of `φ` with the inverse of its second
 component. -/
-def diagonalAut : Aut T.x :=
+def diagonalAut : CategoryTheory.Aut T.x :=
   .of (isoFst hG T ≪≫ (isoSnd hG T).symm)
 
 /-- The automorphism attached to `T` is `φ₁` followed by the inverse of `φ₂`. -/
@@ -145,16 +147,16 @@ lemma comp_isoSnd_hom {T₁ T₂ : DiagonalFibreProduct hG} (φ : T₁ ⟶ T₂)
 /-- The inverse form of `CategoryTheory.TwoFibreProductOver.comp_isoSnd_hom`. -/
 lemma isoSnd_inv_comp {T₁ T₂ : DiagonalFibreProduct hG} (φ : T₁ ⟶ T₂) :
     (isoSnd hG T₁).inv ≫ φ.a = φ.b ≫ (isoSnd hG T₂).inv := by
-  refine (cancel_epi (isoSnd hG T₁).hom).mp ?_
-  rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp, ← Category.assoc,
-    ← comp_isoSnd_hom hG φ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  refine (CategoryTheory.cancel_epi (isoSnd hG T₁).hom).mp ?_
+  rw [← CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.id_comp, ← CategoryTheory.Category.assoc,
+    ← comp_isoSnd_hom hG φ, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 /-- The automorphisms attached to the source and the target of a morphism of the second 2-fibre
 product are conjugate by its first component. -/
 lemma comp_diagonalAut_hom {T₁ T₂ : DiagonalFibreProduct hG} (φ : T₁ ⟶ T₂) :
     φ.a ≫ (diagonalAut hG T₂).asIso.hom = (diagonalAut hG T₁).asIso.hom ≫ φ.a := by
-  rw [diagonalAut_hom, diagonalAut_hom, ← Category.assoc, comp_isoFst_hom, Category.assoc,
-    ← isoSnd_inv_comp, Category.assoc]
+  rw [diagonalAut_hom, diagonalAut_hom, ← CategoryTheory.Category.assoc, comp_isoFst_hom, CategoryTheory.Category.assoc,
+    ← isoSnd_inv_comp, CategoryTheory.Category.assoc]
 
 end
 
@@ -194,7 +196,7 @@ lemma toRelativeInertia_comp_π (hG : G ⋙ p𝒮' = p𝒮) :
 lemma toRelativeInertia_comp_relativeInertiaStruct (hG : G ⋙ p𝒮' = p𝒮) :
     toRelativeInertia hG ⋙ relativeInertiaStruct G p𝒮 =
       structureFunctor p𝒮 p𝒮 (structureFunctor p𝒮 p𝒮 p𝒮' G G) (diagonal hG) (diagonal hG) := by
-  rw [relativeInertiaStruct_eq, ← Functor.assoc, toRelativeInertia_comp_π, fst_comp_eq]
+  rw [relativeInertiaStruct_eq, ← CategoryTheory.Functor.assoc, toRelativeInertia_comp_π, fst_comp_eq]
 
 /-- **The second diagonal is the identity section of the inertia.** Composing the second diagonal
 of `G` with the comparison functor gives the neutral section `x ↦ (x, 𝟙 x)` of the relative
@@ -219,7 +221,7 @@ include hG in
 /-- A morphism of `𝒮` killed by `G` is vertical over `𝒞`: `p𝒮` factors through `G`. -/
 lemma map_eq_id_of_map_eq_id {z : 𝒮} (α : z ⟶ z) (hα : G.map α = 𝟙 (G.obj z)) :
     p𝒮.map α = 𝟙 (p𝒮.obj z) := by
-  have h := Functor.congr_hom hG.symm α
+  have h := CategoryTheory.Functor.congr_hom hG.symm α
   have hid : (G ⋙ p𝒮').map α = 𝟙 ((G ⋙ p𝒮').obj z) := by simp [hα]
   rw [h, hid]
   simp
@@ -227,28 +229,28 @@ lemma map_eq_id_of_map_eq_id {z : 𝒮} (α : z ⟶ z) (hα : G.map α = 𝟙 (G
 /-- The base morphism of the comparison isomorphism of an object of the second 2-fibre product is
 the canonical identification of the bases of its two components. -/
 lemma iso_hom_hbase (T : DiagonalFibreProduct hG) :
-    T.iso.hom.hbase = eqToHom T.hx ≫ eqToHom T.hy.symm := by
+    T.iso.hom.hbase = CategoryTheory.eqToHom T.hx ≫ CategoryTheory.eqToHom T.hy.symm := by
   have := T.vertical
-  have h := IsHomLift.fac' (structureFunctor p𝒮 p𝒮 p𝒮' G G) (𝟙 T.base) T.iso.hom
+  have h := CategoryTheory.IsHomLift.fac' (structureFunctor p𝒮 p𝒮 p𝒮' G G) (𝟙 T.base) T.iso.hom
   rw [structureFunctor_map] at h
   rw [h]
-  simp only [Category.id_comp, eqToHom_trans]
+  simp only [CategoryTheory.Category.id_comp, CategoryTheory.eqToHom_trans]
   rfl
 
 /-- The second component of the comparison isomorphism lies over the canonical identification of
 the bases. -/
 lemma map_isoSnd_hom (T : DiagonalFibreProduct hG) :
-    p𝒮.map (isoSnd hG T).hom = eqToHom T.hx ≫ eqToHom T.hy.symm := by
+    p𝒮.map (isoSnd hG T).hom = CategoryTheory.eqToHom T.hx ≫ CategoryTheory.eqToHom T.hy.symm := by
   have := T.iso.hom.hb
-  have h := IsHomLift.fac' p𝒮 T.iso.hom.hbase T.iso.hom.b
+  have h := CategoryTheory.IsHomLift.fac' p𝒮 T.iso.hom.hbase T.iso.hom.b
   rw [isoSnd_hom, h]
-  simp only [iso_hom_hbase hG T, eqToHom_trans]
+  simp only [iso_hom_hbase hG T, CategoryTheory.eqToHom_trans]
 
 /-- The inverse of the second component of the comparison isomorphism lies over the canonical
 identification of the bases. -/
 lemma map_isoSnd_inv (T : DiagonalFibreProduct hG) :
-    p𝒮.map (isoSnd hG T).inv = eqToHom T.hy ≫ eqToHom T.hx.symm := by
-  rw [← cancel_epi (p𝒮.map (isoSnd hG T).hom), ← p𝒮.map_comp, Iso.hom_inv_id, p𝒮.map_id,
+    p𝒮.map (isoSnd hG T).inv = CategoryTheory.eqToHom T.hy ≫ CategoryTheory.eqToHom T.hx.symm := by
+  rw [← CategoryTheory.cancel_epi (p𝒮.map (isoSnd hG T).hom), ← p𝒮.map_comp, CategoryTheory.Iso.hom_inv_id, p𝒮.map_id,
     map_isoSnd_hom hG T]
   simp
 
@@ -260,20 +262,20 @@ def isoOfAut (A : RelativeInertia G) :
     { hbase := 𝟙 (p𝒮.obj A.obj)
       a := A.auto.asIso.hom
       b := 𝟙 A.obj
-      ha := IsHomLift.of_fac' p𝒮 _ A.auto.asIso.hom rfl rfl
+      ha := CategoryTheory.IsHomLift.of_fac' p𝒮 _ A.auto.asIso.hom rfl rfl
         (by simp [map_eq_id_of_map_eq_id hG A.auto.asIso.hom A.cond])
-      hb := IsHomLift.id rfl
+      hb := CategoryTheory.IsHomLift.id rfl
       w := by simp [A.cond] }
   inv :=
     { hbase := 𝟙 (p𝒮.obj A.obj)
       a := A.auto.asIso.inv
       b := 𝟙 A.obj
-      ha := IsHomLift.of_fac' p𝒮 _ A.auto.asIso.inv rfl rfl
+      ha := CategoryTheory.IsHomLift.of_fac' p𝒮 _ A.auto.asIso.inv rfl rfl
         (by simp [map_eq_id_of_map_eq_id hG A.auto.asIso.inv A.cond_inv])
-      hb := IsHomLift.id rfl
+      hb := CategoryTheory.IsHomLift.id rfl
       w := by simp [A.cond_inv] }
-  hom_inv_id := Hom.ext' A.auto.asIso.hom_inv_id (Category.id_comp (𝟙 A.obj))
-  inv_hom_id := Hom.ext' A.auto.asIso.inv_hom_id (Category.id_comp (𝟙 A.obj))
+  hom_inv_id := Hom.ext' A.auto.asIso.hom_inv_id (CategoryTheory.Category.id_comp (𝟙 A.obj))
+  inv_hom_id := Hom.ext' A.auto.asIso.inv_hom_id (CategoryTheory.Category.id_comp (𝟙 A.obj))
 
 /-- The isomorphism attached to an automorphism is vertical: its base morphism is an identity. -/
 @[simp] lemma isoOfAut_hom_hbase (A : RelativeInertia G) :
@@ -316,15 +318,15 @@ def ofRelativeInertia : RelativeInertia G ⥤ DiagonalFibreProduct hG where
       hy := rfl
       iso := isoOfAut hG A
       vertical :=
-        IsHomLift.map (p := structureFunctor p𝒮 p𝒮 p𝒮' G G) (isoOfAut hG A).hom }
+        CategoryTheory.IsHomLift.map (p := structureFunctor p𝒮 p𝒮 p𝒮' G G) (isoOfAut hG A).hom }
   map f :=
     { hbase := p𝒮.map f.hom
       a := f.hom
       b := f.hom
-      ha := IsHomLift.map (p := p𝒮) f.hom
-      hb := IsHomLift.map (p := p𝒮) f.hom
+      ha := CategoryTheory.IsHomLift.map (p := p𝒮) f.hom
+      hb := CategoryTheory.IsHomLift.map (p := p𝒮) f.hom
       w := Hom.ext' f.comm
-        ((Category.comp_id f.hom).trans (Category.id_comp f.hom).symm) }
+        ((CategoryTheory.Category.comp_id f.hom).trans (CategoryTheory.Category.id_comp f.hom).symm) }
   map_id _ := Hom.ext' rfl rfl
   map_comp _ _ := Hom.ext' rfl rfl
 
@@ -342,21 +344,21 @@ object `(x, x, (φ₁ ∘ φ₂⁻¹, 𝟙 x))` attached to its automorphism: th
 component, and `φ₂⁻¹` on the second. -/
 def unitHom (T : DiagonalFibreProduct hG) :
     T ⟶ (ofRelativeInertia hG).obj ((toRelativeInertia hG).obj T) where
-  hbase := eqToHom T.hx.symm
+  hbase := CategoryTheory.eqToHom T.hx.symm
   a := 𝟙 T.x
   b := (isoSnd hG T).inv
-  ha := IsHomLift.id_lift_eqToHom_domain T.hx.symm T.hx
+  ha := CategoryTheory.IsHomLift.id_lift_eqToHom_domain T.hx.symm T.hx
   hb := by
-    have h := IsHomLift.map (p := p𝒮) (isoSnd hG T).inv
+    have h := CategoryTheory.IsHomLift.map (p := p𝒮) (isoSnd hG T).inv
     rw [map_isoSnd_inv hG T] at h
-    exact (IsHomLift.lift_eqToHom_comp_iff p𝒮 _ _ T.hy).mp h
+    exact (CategoryTheory.IsHomLift.lift_eqToHom_comp_iff p𝒮 _ _ T.hy).mp h
   w := Hom.ext'
-    (Category.id_comp ((isoFst hG T).hom ≫ (isoSnd hG T).inv))
-    ((Category.id_comp (𝟙 T.x)).trans ((isoSnd hG T).hom_inv_id).symm)
+    (CategoryTheory.Category.id_comp ((isoFst hG T).hom ≫ (isoSnd hG T).inv))
+    ((CategoryTheory.Category.id_comp (𝟙 T.x)).trans ((isoSnd hG T).hom_inv_id).symm)
 
 /-- The base morphism of the comparison morphism identifies the two bases. -/
 @[simp] lemma unitHom_hbase (T : DiagonalFibreProduct hG) :
-    (unitHom hG T).hbase = eqToHom T.hx.symm :=
+    (unitHom hG T).hbase = CategoryTheory.eqToHom T.hx.symm :=
   rfl
 
 /-- Its first component is the identity. -/
@@ -372,22 +374,22 @@ def unitHom (T : DiagonalFibreProduct hG) :
 isomorphism is the first component. -/
 lemma diagonalAut_hom_comp_isoSnd_hom (T : DiagonalFibreProduct hG) :
     (diagonalAut hG T).asIso.hom ≫ (isoSnd hG T).hom = (isoFst hG T).hom := by
-  rw [diagonalAut_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  rw [diagonalAut_hom, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 /-- The inverse of `CategoryTheory.TwoFibreProductOver.unitHom`: the identity on the first
 component and `φ₂` on the second. -/
 def unitInv (T : DiagonalFibreProduct hG) :
     (ofRelativeInertia hG).obj ((toRelativeInertia hG).obj T) ⟶ T where
-  hbase := eqToHom T.hx
+  hbase := CategoryTheory.eqToHom T.hx
   a := 𝟙 T.x
   b := (isoSnd hG T).hom
-  ha := IsHomLift.id_lift_eqToHom_domain T.hx rfl
+  ha := CategoryTheory.IsHomLift.id_lift_eqToHom_domain T.hx rfl
   hb := by
-    have h := IsHomLift.map (p := p𝒮) (isoSnd hG T).hom
+    have h := CategoryTheory.IsHomLift.map (p := p𝒮) (isoSnd hG T).hom
     rw [map_isoSnd_hom hG T] at h
-    exact (IsHomLift.lift_comp_eqToHom_iff p𝒮 _ _ T.hy.symm).mp h
+    exact (CategoryTheory.IsHomLift.lift_comp_eqToHom_iff p𝒮 _ _ T.hy.symm).mp h
   w := Hom.ext'
-    ((Category.id_comp (isoFst hG T).hom).trans
+    ((CategoryTheory.Category.id_comp (isoFst hG T).hom).trans
       (diagonalAut_hom_comp_isoSnd_hom hG T).symm)
     rfl
 
@@ -397,16 +399,16 @@ def unitIsoApp (T : DiagonalFibreProduct hG) :
     T ≅ (ofRelativeInertia hG).obj ((toRelativeInertia hG).obj T) where
   hom := unitHom hG T
   inv := unitInv hG T
-  hom_inv_id := Hom.ext' (Category.id_comp (𝟙 T.x)) (isoSnd hG T).inv_hom_id
-  inv_hom_id := Hom.ext' (Category.id_comp (𝟙 T.x)) (isoSnd hG T).hom_inv_id
+  hom_inv_id := Hom.ext' (CategoryTheory.Category.id_comp (𝟙 T.x)) (isoSnd hG T).inv_hom_id
+  inv_hom_id := Hom.ext' (CategoryTheory.Category.id_comp (𝟙 T.x)) (isoSnd hG T).hom_inv_id
 
 /-- The unit isomorphism of the equivalence: its component at `T` is
 `CategoryTheory.TwoFibreProductOver.unitIsoApp`. -/
 def unitIso :
     𝟭 (DiagonalFibreProduct hG) ≅ toRelativeInertia hG ⋙ ofRelativeInertia hG :=
-  NatIso.ofComponents (unitIsoApp hG)
+  CategoryTheory.NatIso.ofComponents (unitIsoApp hG)
     (fun φ => Hom.ext'
-      ((Category.comp_id φ.a).trans (Category.id_comp φ.a).symm)
+      ((CategoryTheory.Category.comp_id φ.a).trans (CategoryTheory.Category.id_comp φ.a).symm)
       (isoSnd_inv_comp hG φ).symm)
 
 /-- The component of the unit at `T` is `CategoryTheory.TwoFibreProductOver.unitHom`. -/
@@ -438,19 +440,19 @@ theorem isEquivalenceOver_toRelativeInertia :
       (relativeInertiaStruct G p𝒮) (toRelativeInertia hG)) :=
   ⟨{ inverse := ofRelativeInertia hG
      unitIso := unitIso hG
-     counitIso := eqToIso (ofRelativeInertia_comp_toRelativeInertia hG)
+     counitIso := CategoryTheory.eqToIso (ofRelativeInertia_comp_toRelativeInertia hG)
      functor_unitIso_comp := fun T => RelativeInertiaHom.ext (by
-       simp only [unitIso_hom_app, toRelativeInertia_map_hom, unitHom_a, eqToIso.hom,
-         RelativeInertia.comp_hom, RelativeInertiaHom.eqToHom_hom, eqToHom_app,
+       simp only [unitIso_hom_app, toRelativeInertia_map_hom, unitHom_a, CategoryTheory.eqToIso.hom,
+         RelativeInertia.comp_hom, RelativeInertiaHom.eqToHom_hom, CategoryTheory.eqToHom_app,
          RelativeInertia.id_hom]
-       exact Category.id_comp (𝟙 T.x))
+       exact CategoryTheory.Category.id_comp (𝟙 T.x))
      functor_over := toRelativeInertia_comp_relativeInertiaStruct hG
      inverse_over := ofRelativeInertia_comp_structureFunctor hG
      unit_over := fun T => by
        simp only [unitIso_hom_app, structureFunctor_map, unitHom_hbase]
        rfl
      counit_over := fun A => by
-       simp only [eqToIso.hom, eqToHom_app, eqToHom_map] }⟩
+       simp only [CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map] }⟩
 
 /-- The comparison functor is an equivalence of the underlying categories. -/
 theorem isEquivalence_toRelativeInertia : (toRelativeInertia hG).IsEquivalence := by
@@ -468,10 +470,11 @@ theorem isEquivalence_diagonal_diagonal_iff :
     infer_instance
   · have : (diagonal (diagonal_comp_structureFunctor hG) ⋙ toRelativeInertia hG).IsEquivalence := by
       rwa [diagonal_comp_toRelativeInertia hG]
-    exact Functor.isEquivalence_of_comp_right _ (toRelativeInertia hG)
+    exact CategoryTheory.Functor.isEquivalence_of_comp_right _ (toRelativeInertia hG)
 
 end
 
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

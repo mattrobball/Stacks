@@ -50,15 +50,17 @@ degree are such families.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
@@ -77,7 +79,7 @@ def IsEtaleSchemeObject : ObjectProperty (Pseudofunctor.CoGrothendieck
 space is an affine scheme. -/
 def IsEtaleAffineObject : ObjectProperty (Pseudofunctor.CoGrothendieck
     (etaleSimplicialSite A).totalPseudofunctor) :=
-  fun x => ∃ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+  fun x => ∃ W : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
     Nonempty ((etaleTotalToSpaces A).obj x ≅ representedSpace W)
 
 variable {A}
@@ -92,7 +94,7 @@ theorem IsEtaleAffineObject.isEtaleSchemeObject {x} (hx : IsEtaleAffineObject A 
 def affineChartObj {n : SimplexCategory} (V : SpacesEtale B S hS (A.left.obj (op n)))
     (W : BigFppfOver B S hS)
     (b : yoneda.obj W ⟶ ((SpacesEtale.toSpaces B S hS _).obj V).obj)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     SpacesEtale B S hS (A.left.obj (op n)) :=
   ⟨Over.mk ((ObjectProperty.homMk b : representedSpace W ⟶ (SpacesEtale.toSpaces B S hS _).obj V) ≫
@@ -103,7 +105,7 @@ def affineChartObj {n : SimplexCategory} (V : SpacesEtale B S hS (A.left.obj (op
 def affineChartHom {n : SimplexCategory} (V : SpacesEtale B S hS (A.left.obj (op n)))
     (W : BigFppfOver B S hS)
     (b : yoneda.obj W ⟶ ((SpacesEtale.toSpaces B S hS _).obj V).obj)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     affineChartObj (A := A) V W b hb ⟶ V :=
   ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk b) rfl)
@@ -197,3 +199,4 @@ def etaleAffineSchemeSheafEquiv :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

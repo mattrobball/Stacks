@@ -151,14 +151,14 @@ def affineOpenCohomologyIsoSectionsRightDerivedPlus {X Y : Scheme.{u}} (f : X �
     [QuasiCompact f] [QuasiSeparated f] (V : Y.Opens) [IsAffine (V : Scheme)]
     (F : X.Modules) [F.IsQuasicoherent] (d : ℕ) :
     (ModuleCat.restrictScalars (f ∣_ V).appTop.hom).obj
-        (((moduleGlobalSections (f ⁻¹ᵁ V : Scheme)).rightDerivedPlus (d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V : Scheme)) (d : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) ≅
-      (moduleGlobalSections (V : Scheme)).obj
+      (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).obj
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).obj F)) :=
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).obj F)) :=
   (cohomologyIsoGlobalSectionsRightDerivedPushforward (f ∣_ V) (d : ℤ)).app
       ⟨(Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F, inferInstance⟩ ≪≫
-    (moduleGlobalSections (V : Scheme)).mapIso (rightDerivedPlusRestrictObjIso f V d F)
+    (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).mapIso (rightDerivedPlusRestrictObjIso f V d F)
 
 variable {X'' Y'' : Scheme.{u}}
 
@@ -174,11 +174,11 @@ def sourceCohomologyIsoSections_topDirectImage
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
     (F' : S.X'.Modules) [F'.IsQuasicoherent] (V : S.Y'.Opens) [IsAffine (V : Scheme)] :
     (ModuleCat.restrictScalars (S.f' ∣_ V).appTop.hom).obj
-        (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)) (S.d : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')) ≅
-      (moduleGlobalSections (V : Scheme)).obj
+      (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).obj
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')) :=
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')) :=
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
   affineOpenCohomologyIsoSectionsRightDerivedPlus S.f' V F' S.d
@@ -197,12 +197,12 @@ def targetCohomologyIsoSections_topDirectImage
     (h' : X'' ⟶ S.X') (f'' : X'' ⟶ Y'') (hqc : QuasiCompact f'') (hqs : QuasiSeparated f'')
     (W : Y''.Opens) [IsAffine (W : Scheme)] :
     (ModuleCat.restrictScalars (f'' ∣_ W).appTop.hom).obj
-        (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (S.d : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
             ((Scheme.Modules.pullback h').obj F'))) ≅
-      (moduleGlobalSections (W : Scheme)).obj
+      (Cohomology.AffineBase.moduleGlobalSections (W : Scheme)).obj
         ((Scheme.Modules.restrictFunctor W.ι).obj
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'))) :=
   have := hqc
   have := hqs

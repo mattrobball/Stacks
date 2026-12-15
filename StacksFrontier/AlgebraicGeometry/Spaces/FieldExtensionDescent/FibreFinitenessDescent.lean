@@ -52,16 +52,18 @@ along an isomorphism.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
   (g : B.obj hK ⟶ B.obj hk)
 
 /-- **Finiteness of the fibres on points descends along an extension of the ground field.** Let
@@ -72,83 +74,84 @@ every fibre of `w` is finite on points.
 The fibre of `w` over `z` is contained in the image of the fibre of `w_K` over any point `z̄` of
 `Z_K` above `z`. -/
 theorem finite_fibre_pointsMap_of_relocalizeRestrict
-    {Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u} (w : Y ⟶ Z)
-    (hfib : ∀ z : points B (Spec (.of K)) hK ((OverShriek.relocalizeRestrict g).obj Z),
-      {x : points B (Spec (.of K)) hK ((OverShriek.relocalizeRestrict g).obj Y) |
-        pointsMap B (Spec (.of K)) hK ((OverShriek.relocalizeRestrict g).obj Y)
-          ((OverShriek.relocalizeRestrict g).map w) x = z}.Finite)
-    (z : points B (Spec (.of k)) hk Z) :
-    {y : points B (Spec (.of k)) hk Y | pointsMap B (Spec (.of k)) hk Y w y = z}.Finite := by
+    {Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u} (w : Y ⟶ Z)
+    (hfib : ∀ z : points B (AlgebraicGeometry.Spec (.of K)) hK ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Z),
+      {x : points B (AlgebraicGeometry.Spec (.of K)) hK ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y) |
+        pointsMap B (AlgebraicGeometry.Spec (.of K)) hK ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y)
+          ((CategoryTheory.OverShriek.relocalizeRestrict g).map w) x = z}.Finite)
+    (z : points B (AlgebraicGeometry.Spec (.of k)) hk Z) :
+    {y : points B (AlgebraicGeometry.Spec (.of k)) hk Y | pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Y w y = z}.Finite := by
   obtain ⟨zbar, hzbar⟩ :=
     surjective_pointsOfRelocalizeRestrict_fieldExtension B k K hk hK g Z z
   refine Set.Finite.subset ((hfib zbar).image
-    (pointsOfRelocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk g Y)) ?_
+    (pointsOfRelocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g Y)) ?_
   intro y hy
   obtain ⟨p, rfl⟩ := Quot.exists_rep y
   obtain ⟨q, rfl⟩ := Quot.exists_rep zbar
   -- `w(y)` and the chosen representative of `z̄`, read over `k`, are the same point of `Z`
-  have hcls : (FieldValuedPoint.map B (Spec (.of k)) hk Y w p).class B (Spec (.of k)) hk Z =
-      (FieldValuedPoint.ofRelocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk g Z
-        q).class B (Spec (.of k)) hk Z := by
+  have hcls : (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk Y w p).class B (AlgebraicGeometry.Spec (.of k)) hk Z =
+      (FieldValuedPoint.ofRelocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g Z
+        q).class B (AlgebraicGeometry.Spec (.of k)) hk Z := by
     refine Eq.trans ?_ hzbar.symm
     exact hy
   obtain ⟨r, ⟨σ, hσ⟩, ⟨τ, hτ⟩⟩ :=
-    (FieldValuedPoint.class_eq_class_iff B (Spec (.of k)) hk Z _ _).1 hcls
+    (FieldValuedPoint.class_eq_class_iff B (AlgebraicGeometry.Spec (.of k)) hk Z _ _).1 hcls
   -- present the spectrum of the field of `r` as an object of the site over `K`
   let τ' : r.siteObject ⟶ (Over.map g).obj q.siteObject := τ
-  let V₁ : BigFppfOver B (Spec (.of K)) hK := OverShriek.restrictReindex g τ'
-  let e : (Over.map g).obj V₁ ≅ r.siteObject := OverShriek.restrictReindexIso g τ'
-  let ρ : V₁ ⟶ q.siteObject := OverShriek.restrictReindexSnd g τ'
-  let x : FieldValuedPoint B (Spec (.of K)) hK ((OverShriek.relocalizeRestrict g).obj Y) :=
+  let V₁ : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK := CategoryTheory.OverShriek.restrictReindex g τ'
+  let e : (Over.map g).obj V₁ ≅ r.siteObject := CategoryTheory.OverShriek.restrictReindexIso g τ'
+  let ρ : V₁ ⟶ q.siteObject := CategoryTheory.OverShriek.restrictReindexSnd g τ'
+  let x : FieldValuedPoint B (AlgebraicGeometry.Spec (.of K)) hK ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y) :=
     { carrier := r.carrier
       field := r.field
       contained := r.contained
       toBase := B.inclusion.map V₁.hom
       value := Y.map (e.hom ≫ σ).op p.value }
-  refine ⟨x.class B (Spec (.of K)) hK _, ?_, ?_⟩
+  refine ⟨x.class B (AlgebraicGeometry.Spec (.of K)) hK _, ?_, ?_⟩
   · -- the image of `x` under `w_K` is the chosen representative of `z̄`
-    change (FieldValuedPoint.map B (Spec (.of K)) hK _
-      ((OverShriek.relocalizeRestrict g).map w) x).class B (Spec (.of K)) hK _ =
-        q.class B (Spec (.of K)) hK _
-    refine FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of K)) hK _ ?_
-    refine ⟨_, FieldValuedPoint.dominates_refl B (Spec (.of K)) hK _ _, ⟨ρ, ?_⟩⟩
+    change (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of K)) hK _
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map w) x).class B (AlgebraicGeometry.Spec (.of K)) hK _ =
+        q.class B (AlgebraicGeometry.Spec (.of K)) hK _
+    refine FieldValuedPoint.class_eq_class_of_hasCommonExtension B (AlgebraicGeometry.Spec (.of K)) hK _ ?_
+    refine ⟨_, FieldValuedPoint.dominates_refl B (AlgebraicGeometry.Spec (.of K)) hK _ _, ⟨ρ, ?_⟩⟩
     have h₁ : Z.map ((Over.map g).map ρ).op q.value = Z.map e.hom.op r.value := by
-      rw [← OverShriek.restrictReindexIso_hom_comp g τ', op_comp, Z.map_comp, types_comp_apply,
+      rw [← CategoryTheory.OverShriek.restrictReindexIso_hom_comp g τ', op_comp, Z.map_comp, types_comp_apply,
         show Z.map τ'.op q.value = r.value from hτ]
     have h₂ : Z.map (e.hom ≫ σ).op
-        (FieldValuedPoint.map B (Spec (.of k)) hk Y w p).value =
+        (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk Y w p).value =
           Z.map e.hom.op r.value := by
       rw [op_comp, Z.map_comp, types_comp_apply, hσ]
     have h₃ : w.app (op ((Over.map g).obj V₁)) (Y.map (e.hom ≫ σ).op p.value) =
-        Z.map (e.hom ≫ σ).op (FieldValuedPoint.map B (Spec (.of k)) hk Y w p).value :=
+        Z.map (e.hom ≫ σ).op (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk Y w p).value :=
       NatTrans.naturality_apply w (e.hom ≫ σ).op p.value
     exact h₁.trans (h₂.symm.trans h₃.symm)
   · -- and `x` lies above `y`
-    change (FieldValuedPoint.ofRelocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk g Y
-      x).class B (Spec (.of k)) hk Y = p.class B (Spec (.of k)) hk Y
-    exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of k)) hk Y
-      ⟨_, FieldValuedPoint.dominates_refl B (Spec (.of k)) hk Y _, ⟨e.hom ≫ σ, rfl⟩⟩
+    change (FieldValuedPoint.ofRelocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g Y
+      x).class B (AlgebraicGeometry.Spec (.of k)) hk Y = p.class B (AlgebraicGeometry.Spec (.of k)) hk Y
+    exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B (AlgebraicGeometry.Spec (.of k)) hk Y
+      ⟨_, FieldValuedPoint.dominates_refl B (AlgebraicGeometry.Spec (.of k)) hk Y _, ⟨e.hom ≫ σ, rfl⟩⟩
 
 /-- `AlgebraicGeometry.Space.finite_fibre_pointsMap_of_relocalizeRestrict` for the algebraic
 closure of the ground field: finiteness of the fibres on points established over `k̄` descends
 to `k`. -/
 theorem finite_fibre_pointsMap_of_relocalizeRestrict_algebraicClosure
-    {Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u} (w : Y ⟶ Z)
-    (hfib : ∀ z : points B (Spec (.of (AlgebraicClosure k)))
+    {Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u} (w : Y ⟶ Z)
+    (hfib : ∀ z : points B (AlgebraicGeometry.Spec (.of (AlgebraicClosure k)))
         (B.contains_spec_algebraicClosure k hk)
-        ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
-      {x : points B (Spec (.of (AlgebraicClosure k)))
+        ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
+      {x : points B (AlgebraicGeometry.Spec (.of (AlgebraicClosure k)))
           (B.contains_spec_algebraicClosure k hk)
-          ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y) |
-        pointsMap B (Spec (.of (AlgebraicClosure k)))
+          ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y) |
+        pointsMap B (AlgebraicGeometry.Spec (.of (AlgebraicClosure k)))
             (B.contains_spec_algebraicClosure k hk)
-            ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y)
-          ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map w) x = z}.Finite)
-    (z : points B (Spec (.of k)) hk Z) :
-    {y : points B (Spec (.of k)) hk Y | pointsMap B (Spec (.of k)) hk Y w y = z}.Finite :=
+            ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y)
+          ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map w) x = z}.Finite)
+    (z : points B (AlgebraicGeometry.Spec (.of k)) hk Z) :
+    {y : points B (AlgebraicGeometry.Spec (.of k)) hk Y | pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Y w y = z}.Finite :=
   finite_fibre_pointsMap_of_relocalizeRestrict B k (AlgebraicClosure k) hk
     (B.contains_spec_algebraicClosure k hk) (algebraicClosureMap B k hk) w hfib z
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

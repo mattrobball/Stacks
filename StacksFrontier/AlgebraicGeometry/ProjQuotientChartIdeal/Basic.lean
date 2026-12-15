@@ -78,7 +78,7 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (𝒮 : ℕ → 
 /-- The canonical morphism `ambientHom 𝒮 i : Proj (𝒮 / I) ⟶ Proj 𝒮`, for `I` the graded ideal of
 equations of the closed immersion `i`, is `AlgebraicGeometry.Proj.map` at the graded quotient
 map. -/
-theorem ambientHom_eq_projMap {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+theorem ambientHom_eq_projMap {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     ambientHom 𝒮 i =
       Proj.map (quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i))
         (irrelevant_le_map_quotientMk 𝒮 (homogeneousIdealOfClosedSubscheme 𝒮 i)) :=
@@ -122,7 +122,7 @@ theorem awayToSection_mem_ker_app_projMap_iff {A B σ τ : Type u} [CommRing A] 
 homogeneous with `m > 0`. Then the degree-zero fraction `a / f ^ n` over `D₊(f)`, for
 `a ∈ 𝒮 (n • m)`, dies on `Proj (𝒮 / I)` if and only if `f ^ k * a ∈ idealOfClosedSubscheme 𝒮 i`
 for some `k`. -/
-theorem awayToSection_mem_ker_app_ambientHom_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem awayToSection_mem_ker_app_ambientHom_iff {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] {m : ℕ} {f : S} (hf : f ∈ 𝒮 m) (hm : 0 < m)
     (n : ℕ) (a : S) (ha : a ∈ 𝒮 (n • m)) :
     (Proj.awayToSection 𝒮 f).hom (Away.mk 𝒮 hf n a ha) ∈
@@ -140,7 +140,7 @@ degrees whose standard opens cover `Proj 𝒜`. If every degree-zero fraction ov
 that dies under `p` also dies under `q`, then `p.ker ≤ q.ker`. -/
 theorem ker_le_ker_of_app_awayMk {A σ : Type u} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
-    {Z W : Scheme.{u}} (p : Z ⟶ Proj 𝒜) (q : W ⟶ Proj 𝒜)
+    {Z W : Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Proj 𝒜) (q : W ⟶ AlgebraicGeometry.Proj 𝒜)
     [QuasiCompact p] [QuasiCompact q] {ι : Type*} (f : ι → A) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒜 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, Proj.basicOpen 𝒜 (f k) = ⊤)
@@ -161,7 +161,7 @@ theorem ker_le_ker_of_app_awayMk {A σ : Type u} [CommRing A] [SetLike σ A]
 /-- If, over each chart `D₊(f k)` of a covering family, every fraction `a / f k ^ n` with
 `f k ^ j * a ∈ idealOfClosedSubscheme 𝒮 i` for some `j` dies on `Z`, then the ideal sheaf of
 `Proj (𝒮 / I)` is contained in that of `Z`. -/
-theorem ker_ambientHom_le_ker_of_mem_ideal {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem ker_ambientHom_le_ker_of_mem_ideal {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] {ι : Type*} (f : ι → S) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒮 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, Proj.basicOpen 𝒮 (f k) = ⊤)
@@ -179,7 +179,7 @@ theorem ker_ambientHom_le_ker_of_mem_ideal {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮
 /-- If, over each chart `D₊(f k)` of a covering family, every fraction `a / f k ^ n` that dies on
 `Z` has `f k ^ j * a ∈ idealOfClosedSubscheme 𝒮 i` for some `j`, then the ideal sheaf of `Z` is
 contained in that of `Proj (𝒮 / I)`. -/
-theorem ker_le_ker_ambientHom_of_app {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem ker_le_ker_ambientHom_of_app {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] {ι : Type*} (f : ι → S) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒮 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, Proj.basicOpen 𝒮 (f k) = ⊤)
@@ -198,7 +198,7 @@ theorem ker_le_ker_ambientHom_of_app {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
 If, for every chart and every degree-zero fraction `a / f k ^ n` over it, that fraction dies on `Z`
 exactly when `f k ^ j * a ∈ idealOfClosedSubscheme 𝒮 i` for some `j`, then
 `SaturationIdentification 𝒮 i` holds. -/
-theorem saturationIdentification_of_app_awayMk_eq_ideal {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem saturationIdentification_of_app_awayMk_eq_ideal {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] {ι : Type*} (f : ι → S) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒮 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, Proj.basicOpen 𝒮 (f k) = ⊤)

@@ -66,9 +66,10 @@ restriction is `Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteL
 * [Stacks Project, Tag 08FN](https://stacks.math.columbia.edu/tag/08FN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w t
 
@@ -327,3 +328,4 @@ theorem exists_coveringSieve_lift (X : RingedSite.{u, t, 0}) (U : X.C)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

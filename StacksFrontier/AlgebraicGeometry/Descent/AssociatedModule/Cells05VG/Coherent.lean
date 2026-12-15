@@ -80,21 +80,23 @@ algebraic stacks are defined instead through Stacks 0GR5.
 * [Stacks Project, Tag 0GR4](https://stacks.math.columbia.edu/tag/0GR4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 section SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, coherent (03DL (8)), on the small site `S_Zar`.**  For a locally
 Noetherian scheme `S`, a quasi-coherent `𝒪_S`-module `𝓕` is coherent on `(Opens(S), 𝒪_S)` if
 and only if `𝓕^a` is coherent as an `𝒪`-module on `S_Zar`. -/
 @[stacks 05VG "coherent, small site S_Zar, S locally Noetherian"]
-theorem isCoherentOnSite_iff_smallZariskiAssociatedModule [IsLocallyNoetherian S]
+theorem isCoherentOnSite_iff_smallZariskiAssociatedModule [AlgebraicGeometry.IsLocallyNoetherian S]
     (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsCoherentOnSite 𝓕 ↔
       SheafOfModules.IsCoherentOnSite ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -105,13 +107,13 @@ end SmallZariski
 
 section SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, coherent (03DL (8)), on the small site `S_étale`.**  For a locally
 Noetherian scheme `S`, a quasi-coherent `𝒪_S`-module `𝓕` is coherent on `(Opens(S), 𝒪_S)` if
 and only if `𝓕^a` is coherent as an `𝒪`-module on `S_étale`. -/
 @[stacks 05VG "coherent, small site S_étale, S locally Noetherian"]
-theorem isCoherentOnSite_iff_smallEtaleAssociatedModule [IsLocallyNoetherian S]
+theorem isCoherentOnSite_iff_smallEtaleAssociatedModule [AlgebraicGeometry.IsLocallyNoetherian S]
     (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsCoherentOnSite 𝓕 ↔
       SheafOfModules.IsCoherentOnSite ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -123,3 +125,4 @@ end SmallEtale
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

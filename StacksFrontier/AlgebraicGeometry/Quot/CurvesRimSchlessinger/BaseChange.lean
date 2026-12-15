@@ -31,24 +31,26 @@ and so restricts to the bounded cores; transported along the fibre equivalence, 
 `AlgebraicGeometry.CurveBaseChange` for families of curves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
-theorem pointsMap_id_local {S : Scheme.{u}} (hS : B.Contains S)
+theorem pointsMap_id_local {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} :
     Space.pointsMap B S hS F (𝟙 F) = id := by
   funext x
   induction x using Quot.inductionOn with
   | _ p => rfl
 
-theorem pointsMap_comp_local {S : Scheme.{u}} (hS : B.Contains S)
+theorem pointsMap_comp_local {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (g : G ⟶ H) :
     Space.pointsMap B S hS F (f ≫ g) =
@@ -475,3 +477,4 @@ private noncomputable def curvesBaseChangeOfProper
 end AlgebraicGeometry
 
 end
+end Stacks

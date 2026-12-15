@@ -76,8 +76,8 @@ schemes, immersions or conormal sheaves of the conclusions.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
-open RingedSpaceModuleAdjunction (toShHomIso isEquivalence_modulePullback_of_iso
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction (toShHomIso isEquivalence_modulePullback_of_iso
   modulePullback_preservesZeroMorphisms_of_iso)
 
 universe u
@@ -97,8 +97,8 @@ structure sheaf of the scheme `Proj` but is not the same expression; fixing the 
 here keeps the two out of the statements below, where a rewrite across them would not be
 type-correct. -/
 public def projectiveLineTwist (k : Type u) [Field k] (d : ℤ) :
-    SheafOfModules.{u} (structureSheafRing (projectiveLineProj k).toRingedSpace) :=
-  ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) d
+    SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.projectiveLineProj k).toRingedSpace) :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) d
 
 /-- **A nonzero endomorphism of `𝒪(d)` on `𝐏¹_k` is an isomorphism.**
 
@@ -121,7 +121,7 @@ Pullback along `ε` is an equivalence of the two categories of module sheaves
 nonzero morphism to a nonzero morphism and reflects isomorphisms; the two given isomorphisms
 turn the pulled-back morphism into an endomorphism of the twist. -/
 public theorem isIso_of_ne_zero_of_pullback_iso_projectiveLineTwist (k : Type u) [Field k]
-    (hk : NonzeroTwistEndoIsIso k) {W : Scheme.{u}} (ε : projectiveLineProj k ≅ W) (d : ℤ)
+    (hk : NonzeroTwistEndoIsIso k) {W : Scheme.{u}} (ε : AlgebraicGeometry.projectiveLineProj k ≅ W) (d : ℤ)
     {N M : SheafOfModules.{u} (structureSheafRing W.toRingedSpace)}
     (α : (modulePullback (toShHomIso ε).hom).obj N ≅ projectiveLineTwist k d)
     (β : (modulePullback (toShHomIso ε).hom).obj M ≅ projectiveLineTwist k d)
@@ -160,7 +160,7 @@ two degree hypotheses. -/
 public theorem isIso_immersionConormalSheafMap_of_ne_zero (k : Type u) [Field k]
     (hk : NonzeroTwistEndoIsIso k) (d : ℤ) {E E' X' Y' : Scheme.{u}}
     (i : E ⟶ X') (i' : E' ⟶ Y') [IsImmersion i] [IsImmersion i'] (g : E ⟶ E') (f' : X' ⟶ Y')
-    (comm : i ≫ f' = g ≫ i') (ε : projectiveLineProj k ≅ E)
+    (comm : i ≫ f' = g ≫ i') (ε : AlgebraicGeometry.projectiveLineProj k ≅ E)
     (α : (modulePullback (toShHomIso ε).hom).obj
         ((modulePullback g.toLRSHom.toShHom).obj (Stacks.Conormal.conormalSheaf i')) ≅
       projectiveLineTwist k d)
@@ -186,7 +186,7 @@ the square the first arrow of [Stacks, Tag 067L] is the comparison map of. -/
 public theorem isIso_conormalTransitivityMap_of_ne_zero (k : Type u) [Field k]
     (hk : NonzeroTwistEndoIsIso k) (d : ℤ) {E X' Y' : Scheme.{u}}
     (i : E ⟶ X') (j : E ⟶ Y') (f' : X' ⟶ Y') [IsImmersion i] [IsImmersion j]
-    (h : i ≫ f' = j) (ε : projectiveLineProj k ≅ E)
+    (h : i ≫ f' = j) (ε : AlgebraicGeometry.projectiveLineProj k ≅ E)
     (α : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf j) ≅
       projectiveLineTwist k d)
     (β : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf i) ≅

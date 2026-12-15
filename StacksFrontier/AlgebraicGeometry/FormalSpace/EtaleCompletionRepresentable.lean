@@ -53,15 +53,17 @@ and therefore over `Tᵢ`.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Etale
 
@@ -93,30 +95,30 @@ private theorem exists_isPullback_etale_of_factorsThroughStage
     (g : ContinuousHom D Q) (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (U : BigFppfOver B S hS) (t : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t ≫
       formalSpectrumInclusion D I = a) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum Q),
-      IsPullback q ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum Q),
+      IsPullback q ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA g) a ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := by
   classical
   subst ha
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let _ : PreservesLimitsOfShape WalkingCospan F :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   have htaut : RingHom.IsTaut g.toRingHom := hg ▸ TopologicalRing.isTaut_canonicalMap f hA.1
   obtain ⟨K, hK, hIK, hsq⟩ := isPullback_formalSpectrumMap_stage_of_isTaut B S hS hA
     (TopologicalRing.completionOver_isWeaklyAdmissible f hA) D Q g htaut I
-  refine ⟨pullback (T.map (g.stageMap I K hIK)) t, pullback.snd _ _,
+  refine ⟨Limits.pullback (T.map (g.stageMap I K hIK)) t, pullback.snd _ _,
     F.map (pullback.fst (T.map (g.stageMap I K hIK)) t) ≫ formalSpectrumInclusion Q K,
     ((IsPullback.of_hasPullback (T.map (g.stageMap I K hIK)) t).map F).paste_horiz hsq, ?_⟩
-  have hs : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (T.map (g.stageMap I K hIK)) := by
-    change Etale (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hIK)))
-    rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+    change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hIK)))
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
     exact etale_quotientMap_of_eq_closure hf I hg hK hIK
   exact MorphismProperty.pullback_snd _ _ hs
 
@@ -135,10 +137,10 @@ private theorem exists_isPullback_etale_of_compactSpace
       (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V ⟶ formalSpectrum Q),
       IsPullback q ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p)
         (formalSpectrumMap hA g) ξ ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := by
   classical
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let ε := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ε := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨I, t, ht⟩ :=
     exists_factorsThroughStage_of_compactSpace hA.1 D U hU (ε.inv.app U ≫ ξ)
   obtain ⟨V, p, c, hpb, hp⟩ :=
@@ -175,12 +177,12 @@ theorem isEtaleULift_pullback_fst_formalSpectrumMap_of_etale
     infer_instance
   intro U' φ hφ
   obtain ⟨h, hh⟩ := Y.map_surjective (φ ≫ pullback.fst ξ a)
-  change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Sch).relative
+  change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Sch).relative
     Y (φ ≫ pullback.fst ξ a)
   rw [← hh, Space.relative_etale_uliftYoneda_map_iff]
-  have : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Etale.{u}) (Q := RingHom.Etale)
-  apply IsZariskiLocalAtTarget.of_openCover (P := @Etale.{u}) (Sch.obj T).affineCover
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.Etale.{u}) (Sch.obj T).affineCover
   intro i
   -- the member `Tᵢ` of the affine open cover of `T`, as an object of the site
   have hTi : B.Contains ((Sch.obj T).affineCover.X i) :=
@@ -201,7 +203,7 @@ theorem isEtaleULift_pullback_fst_formalSpectrumMap_of_etale
   let c' : Y.obj V ⟶ (formalSpectrum Q).obj := c.hom
   have hpbP : IsPullback c' (Y.map p) a (Y.map ai ≫ ξ) := hpb.map L
   -- the map from `Vᵢ` to the base change over `T`
-  obtain ⟨gm, hgm₁, hgm₂⟩ : ∃ gm : Y.obj V ⟶ pullback ξ a,
+  obtain ⟨gm, hgm₁, hgm₂⟩ : ∃ gm : Y.obj V ⟶ Limits.pullback ξ a,
       gm ≫ pullback.fst ξ a = Y.map p ≫ Y.map ai ∧ gm ≫ pullback.snd ξ a = c' :=
     ⟨pullback.lift (Y.map p ≫ Y.map ai) c' ((Category.assoc _ _ _).trans hpbP.w.symm),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -228,18 +230,18 @@ theorem isEtaleULift_pullback_fst_formalSpectrumMap_of_etale
         ← Y.map_comp, ← Y.map_comp, pullback.condition]
     · rw [Category.assoc, hgm₂, hq, Category.assoc]
       exact hpbP.lift_fst _ _ hcond
-  have hqe : Etale (Sch.map q) :=
+  have hqe : AlgebraicGeometry.Etale (Sch.map q) :=
     hφ.property gm (Y.map (pullback.fst h ai)) q (IsPullback.of_right hs hcomm ht).flip
-  have hsnd : Etale (Sch.map (pullback.snd h ai)) := by
+  have hsnd : AlgebraicGeometry.Etale (Sch.map (pullback.snd h ai)) := by
     have hqp' : q ≫ p = pullback.snd h ai := Y.map_injective (by rw [Y.map_comp, hqp])
     rw [← hqp', Sch.map_comp]
     infer_instance
   -- back to the fibre product of schemes
   let hsq := (IsPullback.of_hasPullback h ai).map Sch
-  change Etale (pullback.snd (Sch.map h) ((Sch.obj T).affineCover.f i))
+  change AlgebraicGeometry.Etale (pullback.snd (Sch.map h) ((Sch.obj T).affineCover.f i))
   rw [← hai]
   rw [← hsq.isoPullback_hom_snd] at hsnd
-  exact (MorphismProperty.cancel_left_of_respectsIso (P := @Etale.{u}) _ _).mp hsnd
+  exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Etale.{u}) _ _).mp hsnd
 
 /-- **Stacks 0AN8, the forward direction.** Let `A` be a weakly admissible topological ring
 over `S` with `Spf A` an affine formal algebraic space, and let `f : A →+* C` be étale. Then
@@ -281,3 +283,4 @@ theorem isCountablyAdicStar_completionOver
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

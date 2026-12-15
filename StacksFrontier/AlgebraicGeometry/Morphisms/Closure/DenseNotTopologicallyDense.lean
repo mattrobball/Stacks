@@ -73,7 +73,7 @@ namespace MvPolynomial
 
 /-- The support of `X i ^ r * p` is the support of `p` translated by `r` in the `i`-th
 exponent. -/
-private theorem support_X_pow_mul {σ R : Type*} [CommSemiring R] (i : σ) (r : ℕ)
+private theorem _root_.Stacks.MvPolynomial.support_X_pow_mul {σ R : Type*} [CommSemiring R] (i : σ) (r : ℕ)
     (p : MvPolynomial σ R) :
     (X i ^ r * p).support = p.support.map (addLeftEmbedding (Finsupp.single i r)) := by
   classical

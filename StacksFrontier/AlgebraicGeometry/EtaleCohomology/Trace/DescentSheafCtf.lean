@@ -38,44 +38,44 @@ universe u w v r
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H : Type*} [Group H] (G : EtaleGaloisCovering X H) (Λ : Type r)
+variable {X : Scheme.{u}} {H : Type*} [Group H] (G : Stacks.AlgebraicGeometry.EtaleGaloisCovering X H) (Λ : Type r)
   [Ring Λ] (N : Type (max (u + 1) r)) [AddCommGroup N] [Module Λ N] (ρ : H →* Module.End Λ N)
 
 /-- **A descent sheaf of a finite projective module is locally constant with finite projective
 values**: it is constant on the covering, which covers every object of the small étale site
 after base change. -/
-public theorem isFiniteProjectiveLocallyConstant_descentSheaf [Module.Finite Λ N]
+public theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.isFiniteProjectiveLocallyConstant_descentSheaf [Module.Finite Λ N]
     [Module.Projective Λ N] :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ X.smallEtaleTopology
-      (EtaleGaloisCovering.descentSheaf.{u, r, _, r} G Λ N ρ) := by
+      (Stacks.AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, r, _, r} G Λ N ρ) := by
   intro U
   refine ⟨PUnit, fun _ => G.fiberObj U, fun _ => G.fiberObjFst U, G.ofArrows_fiberObjFst_mem U,
     fun _ => ⟨ModuleCat.of Λ N, inferInstanceAs (Module.Finite Λ N),
       inferInstanceAs (Module.Projective Λ N), ⟨?_⟩⟩⟩
   exact Stacks.ConstantSheaf.overPullbackIsoOfMapModule X.smallEtaleTopology (G.fiberObjSnd U)
-    (EtaleGaloisCovering.descentSheaf.{u, r, _, r} G Λ N ρ) (ModuleCat.of Λ N)
-    (EtaleGaloisCovering.trivialization.{u, r, _, r} G Λ N ρ)
+    (Stacks.AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, r, _, r} G Λ N ρ) (ModuleCat.of Λ N)
+    (Stacks.AlgebraicGeometry.EtaleGaloisCovering.trivialization.{u, r, _, r} G Λ N ρ)
 
 end AlgebraicGeometry.EtaleGaloisCovering
 
 namespace AlgebraicGeometry
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
-  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- **A locally constant sheaf with finite projective values is constructible flat**: on every
 affine open the stratification by that open alone works, local constancy with finite projective
 values surviving inverse image. -/
-public theorem isConstructibleFlatModuleSheaf_of_isFiniteProjectiveLocallyConstant
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_isFiniteProjectiveLocallyConstant
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B X.obj X.property) F) :
-    IsConstructibleFlatModuleSheaf B X Λ F := by
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F := by
   intro U
-  refine ⟨ConstructibleStratification.ofPartition B X U.val
+  refine ⟨Stacks.AlgebraicGeometry.ConstructibleStratification.ofPartition B X U.val
     (fun _ : Fin 1 => (U.val : Set X.obj))
     (fun _ => U.val.isOpen.isLocallyClosed) (fun _ => subset_rfl)
     (fun _ => ?_) (fun i j hij => absurd (Subsingleton.elim i j) hij)
@@ -84,7 +84,7 @@ public theorem isConstructibleFlatModuleSheaf_of_isFiniteProjectiveLocallyConsta
       Set.preimage_eq_univ_iff.2 (by rw [Scheme.Opens.range_ι])
     rw [h]
     exact Topology.IsConstructible.univ
-  · exact isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ F hF
+  · exact Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ F hF
 
 end AlgebraicGeometry
 

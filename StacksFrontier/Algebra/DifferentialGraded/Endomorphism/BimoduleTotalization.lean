@@ -57,6 +57,7 @@ proofs go through that lemma after `DirectSum.Decomposition.inductionOn`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
 open scoped TensorProduct
 
@@ -475,3 +476,4 @@ theorem liftedTensorAction_smul_tmul {C D : DifferentialGradedAlgebra R} (X : Ty
   rfl
 
 end DifferentialGraded
+end Stacks

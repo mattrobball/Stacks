@@ -31,15 +31,17 @@ canonical point there.
 * [Stacks Project, Tag 0GJ5](https://stacks.math.columbia.edu/tag/0GJ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The étale local ring at a geometric point is weakly étale over the ordinary local ring at
 the image of that point. -/
@@ -51,20 +53,20 @@ public theorem weaklyEtale_etaleLocalRing (s : GeometricPoint S) :
 /-- The canonical morphism from the strict henselization at a geometric point to the scheme is
 weakly étale. -/
 public theorem strictHenselizationToBase_weaklyEtale (s : GeometricPoint S) :
-    WeaklyEtale (strictHenselizationToBase B S hS s) := by
-  have hspec : WeaklyEtale (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.WeaklyEtale (strictHenselizationToBase B S hS s) := by
+  have hspec : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (structureSheafStalkFromLocalRing B S hS s))) :=
     (ProEtale.weaklyEtale_spec_iff _ _ _).2 (weaklyEtale_etaleLocalRing B S hS s)
-  change WeaklyEtale (Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (structureSheafStalkFromLocalRing B S hS s)) ≫
       S.fromSpecStalk (s.hom (closedPoint s.residueField)))
-  have : WeaklyEtale (S.fromSpecStalk (s.hom (closedPoint s.residueField))) :=
+  have : AlgebraicGeometry.WeaklyEtale (S.fromSpecStalk (s.hom (closedPoint s.residueField))) :=
     weaklyEtale_fromSpecStalk S (s.hom (closedPoint s.residueField))
   infer_instance
 
 /-- The residue field map of a morphism at a point, transported along the identifications of the
 residue fields with the residue fields of the stalks, is the map induced on stalks. -/
-private theorem equivQuotMaximalIdeal_comp_residueFieldMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem equivQuotMaximalIdeal_comp_residueFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) :
     (IsLocalization.AtPrime.equivQuotMaximalIdeal (maximalIdeal (X.presheaf.stalk x))
       (Localization.AtPrime (maximalIdeal (X.presheaf.stalk x)))).toRingHom.comp
@@ -121,7 +123,7 @@ public theorem isSeparable_residueField_strictHenselizationToBase (sbar : Geomet
     (IsLocalRing.maximalIdeal_comap (f.stalkMap x).hom).symm
   let : Algebra p.ResidueField q.ResidueField :=
     (Ideal.ResidueField.map p q (f.stalkMap x).hom hpq).toAlgebra
-  have : WeaklyEtale f := strictHenselizationToBase_weaklyEtale B S hS sbar
+  have : AlgebraicGeometry.WeaklyEtale f := strictHenselizationToBase_weaklyEtale B S hS sbar
   have hres := isSeparable_and_isAlgebraic_residueField_of_weaklyEtale A C
     (ProEtale.weaklyEtale_stalkMap f x) p q hpq
   let eY : S.residueField (f x) ≃+* p.ResidueField :=
@@ -155,14 +157,14 @@ public theorem exists_lift_toStrictHenselization_of_specializes
   let f := strictHenselizationToBase B S hS sbar
   let X := strictHenselization B S hS sbar
   let sgeom := geometricPointToStrictHenselization B S hS sbar
-  have : WeaklyEtale f := strictHenselizationToBase_weaklyEtale B S hS sbar
+  have : AlgebraicGeometry.WeaklyEtale f := strictHenselizationToBase_weaklyEtale B S hS sbar
   have hsbase : f (sgeom default) = s := by
     have hcomp := congrArg (fun g : sbar.source ⟶ S => g default)
       (geometricPointToStrictHenselization_comp B S hS sbar)
     change f (sgeom default) = sbar.hom default at hcomp
     simpa [GeometricPoint.LiesOver] using hcomp.trans hs
   have hgen : t ⤳ f (sgeom default) := by simpa [hsbase] using hts
-  obtain ⟨x, hxs, hxt⟩ := (Flat.generalizingMap f) hgen
+  obtain ⟨x, hxs, hxt⟩ := (AlgebraicGeometry.Flat.generalizingMap f) hgen
   let K := tbar.residueField
   let y₀ : S := tbar.hom (closedPoint K)
   have hdefault : (default : tbar.source) = closedPoint K := Subsingleton.elim _ _
@@ -172,7 +174,7 @@ public theorem exists_lift_toStrictHenselization_of_specializes
     exact ht
   have hxy : f x = y₀ := hxt.trans hyt.symm
   let a₀ : S.residueField y₀ ⟶ .of K :=
-    S.descResidueField (Scheme.stalkClosedPointTo tbar.hom)
+    S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo tbar.hom)
   let e₀ := S.residueFieldCongr hxy
   let a : S.residueField (f x) ⟶ .of K := e₀.hom ≫ a₀
   let A := S.presheaf.stalk (f x)
@@ -211,23 +213,23 @@ public theorem exists_lift_toStrictHenselization_of_specializes
     simp [α]
   have hmap : f.residueFieldMap x ≫ CommRingCat.ofHom β = a :=
     CommRingCat.hom_ext hfac
-  have hs₀ : Spec.map a₀ ≫ S.fromSpecResidueField y₀ = tbar.hom :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S tbar.hom
-  have hs' : Spec.map a ≫ S.fromSpecResidueField (f x) = tbar.hom :=
+  have hs₀ : AlgebraicGeometry.Spec.map a₀ ≫ S.fromSpecResidueField y₀ = tbar.hom :=
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S tbar.hom
+  have hs' : AlgebraicGeometry.Spec.map a ≫ S.fromSpecResidueField (f x) = tbar.hom :=
     calc
-      Spec.map a ≫ S.fromSpecResidueField (f x) =
-          Spec.map a₀ ≫ (Spec.map e₀.hom ≫ S.fromSpecResidueField (f x)) := by
+      AlgebraicGeometry.Spec.map a ≫ S.fromSpecResidueField (f x) =
+          AlgebraicGeometry.Spec.map a₀ ≫ (AlgebraicGeometry.Spec.map e₀.hom ≫ S.fromSpecResidueField (f x)) := by
         simp [a, Category.assoc]
-      _ = Spec.map a₀ ≫ S.fromSpecResidueField y₀ := by
+      _ = AlgebraicGeometry.Spec.map a₀ ≫ S.fromSpecResidueField y₀ := by
         rw [S.residueFieldCongr_fromSpecResidueField hxy]
       _ = tbar.hom := hs₀
-  let lift : tbar.source ⟶ X := Spec.map (CommRingCat.ofHom β) ≫ X.fromSpecResidueField x
+  let lift : tbar.source ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) ≫ X.fromSpecResidueField x
   refine ⟨lift, ?_, ?_⟩
-  · change Spec.map (CommRingCat.ofHom β) ≫ X.fromSpecResidueField x ≫ f = tbar.hom
+  · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) ≫ X.fromSpecResidueField x ≫ f = tbar.hom
     rw [← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← hs', ← hmap, ← Category.assoc,
-      ← Spec.map_comp]
+      ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  · have hpoint : lift default = x := Scheme.fromSpecResidueField_apply x _
+  · have hpoint : lift default = x := AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
     exact hpoint ▸ hxs
 
 add_to_stacks 0GJ5 "the special geometric point"
@@ -238,3 +240,4 @@ add_to_stacks 0GJ5 "compatibility of the special geometric point"
 end AlgebraicGeometry
 
 end
+end Stacks

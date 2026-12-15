@@ -96,10 +96,11 @@ against the primed one, and that is the one given priority below.
   category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -179,7 +180,7 @@ by `-1`, postcomposition with `b` on morphisms out of `P[-1]`, again a translate
 factors through `X`, hence through `b`, hence through the zero composite `K ⟶ X ⟶ Z`. Thus `Z`
 receives only zero morphisms from the translates of `E`, so it vanishes and `b` is invertible. -/
 theorem ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_bijective_comp {E : D}
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) {K X : D} (b : K ⟶ X)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) {K X : D} (b : K ⟶ X)
     (h : ∀ ⦃P : D⦄, ((ObjectProperty.singleton E).shiftClosure ℤ) P →
       Function.Bijective (fun f : P ⟶ K => f ≫ b)) :
     IsIso b := by
@@ -218,6 +219,7 @@ end Detection
 /-! ### The three dévissage clauses for the unit of an adjunction -/
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section Sigma
 
@@ -323,9 +325,9 @@ theorem isIso_unit_app_of_mem_distTriang (adj : F ⊣ G) [F.CommShift ℤ] [G.Co
       (IsIso (adj.unit.app Δ.obj₂) → IsIso (adj.unit.app Δ.obj₃) →
         IsIso (adj.unit.app Δ.obj₁)) := by
   have hΔ' : (F ⋙ G).mapTriangle.obj Δ ∈ distTriang D := (F ⋙ G).map_distinguished Δ hΔ
-  exact ⟨fun h₁ h₂ => isIso₃_of_isIso₁₂ (adj.unitMapTriangle Δ) hΔ hΔ' h₁ h₂,
-    fun h₁ h₃ => isIso₂_of_isIso₁₃ (adj.unitMapTriangle Δ) hΔ hΔ' h₁ h₃,
-    fun h₂ h₃ => isIso₁_of_isIso₂₃ (adj.unitMapTriangle Δ) hΔ hΔ' h₂ h₃⟩
+  exact ⟨fun h₁ h₂ => isIso₃_of_isIso₁₂ ((Adjunction.unitMapTriangle adj Δ)) hΔ hΔ' h₁ h₂,
+    fun h₁ h₃ => isIso₂_of_isIso₁₃ ((Adjunction.unitMapTriangle adj Δ)) hΔ hΔ' h₁ h₃,
+    fun h₂ h₃ => isIso₁_of_isIso₂₃ ((Adjunction.unitMapTriangle adj Δ)) hΔ hΔ' h₂ h₃⟩
 
 omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
   [Pretriangulated C] in
@@ -343,18 +345,18 @@ weak-generator criterion
 `CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_bijective_comp` applies. -/
 theorem isIso_unit_app_shift_of_bijective_map (adj : F ⊣ G) [F.CommShift ℤ] [G.CommShift ℤ]
     [adj.CommShift ℤ] {E : D}
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (h : ∀ n : ℤ, Function.Bijective (fun f : E ⟶ E⟦n⟧ => F.map f)) (k : ℤ) :
     IsIso (adj.unit.app (E⟦k⟧)) := by
   have hbase : IsIso (adj.unit.app E) := by
     refine hE.isIso_of_bijective_comp _ fun {P} hP => ?_
     obtain ⟨Y, n, e, hY⟩ := hP
     obtain rfl := (ObjectProperty.singleton_iff _ _).1 hY
-    refine (adj.bijective_comp_unit_app_iff P E).2 ?_
-    refine F.bijective_map_of_iso e.symm (Iso.refl E) ?_
-    exact F.bijective_map_of_iso (Iso.refl _)
+    refine ((Adjunction.bijective_comp_unit_app_iff adj P E)).2 ?_
+    refine (Functor.bijective_map_of_iso F e.symm (Iso.refl E)) ?_
+    exact (Functor.bijective_map_of_iso F (Iso.refl _)
       ((shiftFunctorCompIsoId D (-n) n (by simp)).app E)
-      (F.bijective_map_shift n (h (-n)))
+      ((Functor.bijective_map_shift F n (h (-n)))))
   rw [← Adjunction.unit_app_shift_commShiftIso_inv_app adj ℤ k E]
   infer_instance
 
@@ -389,12 +391,12 @@ regular module by the bijectivity hypothesis through
 `DifferentialGraded.Bimodule.bijective_cohomologyEndomorphismComparison_iff_shift` together with
 the fact that the class of the regular module generates `D(A, d)`. -/
 theorem isIso_unit_derivedTensorFunctor_adj_derivedHomFunctor (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     IsIso (derivedTensorFunctor_adj_derivedHomFunctor N).unit := by
-  have : IsCompactObject.{u} ((derivedTensorFunctor N).obj
+  have : CategoryTheory.IsCompactObject.{u} ((derivedTensorFunctor N).obj
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))) :=
-    isCompactObject_of_iso (derivedTensorRegularIso N) ‹_›
+    CategoryTheory.isCompactObject_of_iso (derivedTensorRegularIso N) ‹_›
   let adj := derivedTensorFunctor_adj_derivedHomFunctor N
   have : (derivedHomData A B N.rightModule N.leftAction).functor.Additive :=
     adj.right_adjoint_additive
@@ -407,11 +409,11 @@ theorem isIso_unit_derivedTensorFunctor_adj_derivedHomFunctor (N : Bimodule A B)
     refine property_of_coproducts_of_two_out_of_three_of_shifts A
       (fun M => IsIso (adj.unit.app M)) (fun {ι} K hK => ?_) (fun Δ hΔ => ?_) (fun k => ?_)
     · have := preservesColimitsOfShape_discrete_derivedHomFunctor N ι
-      exact adj.isIso_unit_app_sigma K hK
-    · exact adj.isIso_unit_app_of_mem_distTriang Δ hΔ
-    · exact adj.isIso_unit_app_shift_of_bijective_map
+      exact (CategoryTheory.Adjunction.isIso_unit_app_sigma adj K hK)
+    · exact (CategoryTheory.Adjunction.isIso_unit_app_of_mem_distTriang adj Δ hΔ)
+    · exact (CategoryTheory.Adjunction.isIso_unit_app_shift_of_bijective_map adj
         (isWeakTriangulatedGenerator_q_regularModule A)
-        (fun n => (bijective_cohomologyEndomorphismComparison_iff_shift N n).1 (h2 n)) k
+        (fun n => (bijective_cohomologyEndomorphismComparison_iff_shift N n).1 (h2 n)) k)
   exact NatIso.isIso_of_isIso_app _
 
 /-- **Stacks 09R9.** Let `(A, d)` and `(B, d)` be differential graded algebras over a commutative
@@ -429,7 +431,7 @@ definition. It is Tag 07RB applied to the adjunction of Tag 09LT, whose unit is 
 `DifferentialGraded.Bimodule.isIso_unit_derivedTensorFunctor_adj_derivedHomFunctor`. -/
 @[stacks 09R9]
 def derivedTensorFunctor_fullyFaithful (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     (derivedTensorFunctor N).FullyFaithful :=
   haveI := isIso_unit_derivedTensorFunctor_adj_derivedHomFunctor N h2
@@ -438,3 +440,4 @@ def derivedTensorFunctor_fullyFaithful (N : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

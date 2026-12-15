@@ -205,7 +205,7 @@ theorem exists_distTriang_singleFunctor_homology_of_isIso_homologyMap (M : 𝒜)
     exact IsIso.of_isIso_comp_right _ ((DerivedCategory.homologyFunctor 𝒜 n).map T.mor₁)
   have : IsIso q := isIso_of_isIso_homologyMap_of_isGE_of_isLE n q
   have : IsIso ((DerivedCategory.homologyFunctor 𝒜 (n + 1)).map T.mor₂) :=
-    DerivedCategory.isIso_homologyMap_truncGEπ_app (n + 1) (n + 1) le_rfl K
+    Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (n + 1) (n + 1) le_rfl K
   set e₃ : T.obj₃ ≅ (DerivedCategory.singleFunctor 𝒜 (n + 1)).obj
       ((DerivedCategory.homologyFunctor 𝒜 (n + 1)).obj K) :=
     Classical.choice
@@ -250,7 +250,7 @@ theorem smul_eq_zero_of_smul_ext_into_normalizedDualizing_eq_zero (A : Type u) [
     [IsNoetherianRing A] [IsLocalRing A] (ωA : DerivedCategory (ModuleCat.{u} A))
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA)
     (H : ModuleCat.{u} A) (hH : IsFiniteLength A H) (d : A)
-    (hd : ∀ x : DerivedCategory.Ext
+    (hd : ∀ x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj H) ωA 0, d • x = 0)
     (y : H) : d • y = 0 := by
   obtain ⟨E, i, hmono, hi⟩ :=
@@ -261,7 +261,7 @@ theorem smul_eq_zero_of_smul_ext_into_normalizedDualizing_eq_zero (A : Type u) [
     hmono
   obtain ⟨c⟩ := Dualizing.exists_naturalMatlisExtComparison.{u, u} A ωA hωA (E : Type u) i hi
   -- Precomposition on `Ext⁰` with multiplication by `d` is multiplication by `d`.
-  have hprecomp : ∀ x : DerivedCategory.Ext
+  have hprecomp : ∀ x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A (H : Type u)))
         ωA 0,
       Dualizing.extPrecomp (LinearMap.lsmul A (H : Type u) d) ωA 0 x = d • x := by

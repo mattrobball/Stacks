@@ -69,7 +69,7 @@ a chain complex indexed by `ℕ` — is placed in cohomological degrees `≤ 0` 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 namespace Stacks.ChaoticSite.GeneralValued
 

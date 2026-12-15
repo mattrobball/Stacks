@@ -81,7 +81,7 @@ theorem quasiIso_mappingCoconeMap {I I' : CochainComplex A ℤ} (f : I ⟶ I')
     QuasiIso (mappingCoconeMap S sq f) := by
   have hbip : IsIso (DerivedCategory.Q.map (biprod.map ((complexFunctor S sq.X₃).map f)
       ((complexFunctor S sq.X₂).map f))) :=
-    isIso_map_biprod_map DerivedCategory.Q _ _
+    _root_.Stacks.MappingCoconeAux.isIso_map_biprod_map DerivedCategory.Q _ _
   have hcomm := (secondMapArrowMap S sq f).w.symm
   have hquasi : QuasiIso (CochainComplex.mappingCone.map (secondMap S sq I) (secondMap S sq I')
       (biprod.map ((complexFunctor S sq.X₃).map f) ((complexFunctor S sq.X₂).map f))
@@ -97,7 +97,7 @@ theorem quasiIso_mappingCoconeMap {I I' : CochainComplex A ℤ} (f : I ⟶ I')
   have heq : mappingCoconeMap S sq f = (shiftFunctor (CochainComplex B ℤ) (-1 : ℤ)).map
       (CochainComplex.mappingCone.map _ _ _ _ hcomm) :=
     congrArg (shiftFunctor (CochainComplex B ℤ) (-1 : ℤ)).map
-      (mapArrowHom_eq_coneMap _ _ _ (secondMapArrowMap S sq f))
+      (_root_.Stacks.MappingCoconeAux.mapArrowHom_eq_coneMap _ _ _ (secondMapArrowMap S sq f))
   rw [heq]
   exact (CochainComplex.quasiIso_shift_iff _ _).mpr hquasi
 
@@ -227,12 +227,12 @@ theorem quasiIso_sections_map_ι' [EnoughInjectives (SheafOfModules.{v} R)] (U :
   have : PreservesFiniteLimits ((sheafSections J AddCommGrpCat.{v}).obj (op U)) :=
     inferInstanceAs (PreservesFiniteLimits
       (sheafToPresheaf J AddCommGrpCat.{v} ⋙ (evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op U)))
-  have hM : (sections R U).rightAcyclic M :=
+  have hM : (CategoryTheory.Functor.rightAcyclic (sections R U) M) :=
     (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat (sections R U) M).mpr h
-  refine Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic (sections R U) Rs.ι'
+  refine CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic (sections R U) Rs.ι'
     ((CochainComplex.plus_iff _ _).mpr ⟨0, inferInstance⟩)
     ((CochainComplex.plus_iff _ _).mpr ⟨0, inferInstance⟩) (fun n ↦ ?_)
-    (fun n ↦ Functor.rightAcyclic_of_injective _ _)
+    (fun n ↦ CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   by_cases hn : n = 0
   · subst hn
     have hX : ((CochainComplex.singleFunctor (SheafOfModules.{v} R) 0).obj M).X 0 = M :=
@@ -241,7 +241,7 @@ theorem quasiIso_sections_map_ι' [EnoughInjectives (SheafOfModules.{v} R)] (U :
     exact hM
   · have : Injective (((CochainComplex.singleFunctor (SheafOfModules.{v} R) 0).obj M).X n) :=
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M n hn).injective
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 end Acyclic
 

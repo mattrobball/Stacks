@@ -47,15 +47,17 @@ slice, so a morphism is built as an `CategoryTheory.ObjectProperty.homMk` of an
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX) (W : SmallEtale B U.obj.left.obj U.obj.left.property)
 
 /-- **The slice functors of composition with `U ⟶ X` are full.** A morphism over `X` between
@@ -86,7 +88,7 @@ public instance essSurj_overPost_smallEtalePostcompose :
   mem_essImage Y := by
     have hfac : (Y.hom.hom.left ≫ W.obj.hom) ≫ U.obj.hom = Y.left.obj.hom :=
       (Category.assoc _ _ _).trans (Over.w Y.hom.hom)
-    have hetale : Etale (B.inclusion.map (Y.hom.hom.left ≫ W.obj.hom)) :=
+    have hetale : AlgebraicGeometry.Etale (B.inclusion.map (Y.hom.hom.left ≫ W.obj.hom)) :=
       B.etale_map_of_postcomp _ U.obj.hom Y.left.obj.hom Y.left.property U.property hfac
     let Z : SmallEtale B U.obj.left.obj U.obj.left.property :=
       ⟨Over.mk (Y.hom.hom.left ≫ W.obj.hom), hetale⟩
@@ -106,3 +108,4 @@ public instance isEquivalence_overPost_smallEtalePostcompose :
 end AlgebraicGeometry
 
 end
+end Stacks

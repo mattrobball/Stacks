@@ -77,17 +77,19 @@ the source.
 * [Stacks Project, Tag 0GHL](https://stacks.math.columbia.edu/tag/0GHL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+variable (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -234,7 +236,7 @@ private noncomputable def pullbackEtaleDiagram
   let C := AlgebraicSpaces site S hS
   let D' : I ⥤ C := D ⋙ Over.forget B
   let ζ := (Functor.const I).map z
-  let U : I ⥤ C := pullback η ζ
+  let U : I ⥤ C := Limits.pullback η ζ
   let projection : U ⟶ D' := pullback.fst η ζ
   let second : U ⟶ (Functor.const I).obj Z := pullback.snd η ζ
   let hp (i : I) : IsPullback (projection.app i) (second.app i) (η.app i) z :=
@@ -301,7 +303,7 @@ private theorem exists_affine_etale_covering
     (F : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace site S hS F) :
     ∃ (A : Type u) (U : A → BigFppfOver site S hS)
       (g : ∀ a, yoneda.obj (U a) ⟶ F),
-      (∀ a, IsAffine ((BigFppfOver.toScheme site S hS).obj (U a))) ∧
+      (∀ a, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme site S hS).obj (U a))) ∧
       IsEtaleCovering site S hS (fun a => yoneda.obj (U a)) g := by
   obtain ⟨V, v, hvSurj, hvEtale⟩ := hF.exists_atlas
   obtain ⟨A, W, π, hW, hcov⟩ := exists_affine_isEtaleCovering_yoneda site S hS V
@@ -790,7 +792,7 @@ private lemma etale_target_desc {c : Cocone D}
     (ht : ∀ i, t.app i ≫ b = E.projection.app i ≫ (D.obj i).hom) :
     ∃! f : r.U ⟶ B', (f ≫ b = r.toX ≫ c.pt.hom) ∧
       ∀ i, r.baseChange.app i ≫ f = t.app i := by
-  let W := pullback c.pt.hom b
+  let W := Limits.pullback c.pt.hom b
   let p : W ⟶ c.pt.left := pullback.fst _ _
   let q : W ⟶ B' := pullback.snd _ _
   have hw : IsPullback p q c.pt.hom b := IsPullback.of_hasPullback _ _
@@ -869,7 +871,7 @@ private lemma affine_base_charts {Y : AlgebraicSpaces site S hS} (y : Y ⟶ B) :
       JointlySurjective (fun a => (C a).map) := by
   classical
   obtain ⟨A, V, b, hV, hb, hs⟩ := affine_cover B
-  let W a := pullback y (b a)
+  let W a := Limits.pullback y (b a)
   let p a : W a ⟶ Y := pullback.fst _ _
   let q a : W a ⟶ V a := pullback.snd _ _
   have hw a : IsPullback (p a) (q a) y (b a) := IsPullback.of_hasPullback _ _
@@ -944,14 +946,14 @@ private lemma realization_hom_ext_target {c : Cocone D}
     (hi : ∀ i, r.baseChange.app i ≫ f = r.baseChange.app i ≫ g) : f = g := by
   classical
   obtain ⟨A, C, hC⟩ := affine_base_charts y
-  let W a := pullback f (C a).map
+  let W a := Limits.pullback f (C a).map
   let p a : W a ⟶ r.U := pullback.fst _ _
   let q a : W a ⟶ (C a).source := pullback.snd _ _
   have hw a : IsPullback (p a) (q a) f (C a).map := IsPullback.of_hasPullback _ _
   apply hom_ext_pullback_cover (fun a => (C a).map) (fun a => (C a).map_etale)
     hC f W p q hw
   intro a
-  let V := pullback g (C a).map
+  let V := Limits.pullback g (C a).map
   let p' : V ⟶ r.U := pullback.fst _ _
   let q' : V ⟶ (C a).source := pullback.snd _ _
   have hv : IsPullback p' q' g (C a).map := IsPullback.of_hasPullback _ _
@@ -1223,3 +1225,4 @@ theorem isColimit_of_etale_local_affine_descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

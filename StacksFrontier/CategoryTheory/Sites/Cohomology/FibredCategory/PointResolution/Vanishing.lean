@@ -203,7 +203,7 @@ def pointHomFibreIso {V : s.base.C} {x : s.C} (h : V ⟶ s.p.obj x) :
 variable (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
   ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-    SimplicialObject.homotopyEquivalences (Type vC) f)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 include hres in
 /-- **The free Moore complex of `Hom(A_{•,V}, x)` has no positive homology**: its fibres over

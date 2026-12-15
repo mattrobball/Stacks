@@ -109,11 +109,12 @@ takes the two coherences as data, for a translation that is not strict.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
 open CategoryTheory.Limits
-open GradedSplitShortExact (associatedKTriangle connectingCocycle connectingHom)
+open _root_.Stacks.DGCategory.GradedSplitShortExact (associatedKTriangle connectingCocycle connectingHom)
 
 universe u v u' v' w
 
@@ -657,3 +658,4 @@ theorem isTriangulated_strictify (CA : ConeSituation A) (CB : ConeSituation B)
 end DGFunctor.CommShiftB
 
 end DGCategory
+end Stacks

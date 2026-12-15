@@ -50,13 +50,15 @@ lifting property is what the proof uses and it avoids transporting that equivale
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{r}}
@@ -95,9 +97,10 @@ theorem HasGlobalPresentation.of_isColimit_cokernelCofork_of_generatorsLift
       (uliftForPresentationMap.{u, v, r, m, max u v r} π) hfπ)) :
     HasGlobalPresentation T := by
   obtain ⟨l, hl⟩ :=
-    exists_lift_of_isColimit_cofan hF hsec (p ≫ uliftForPresentationMap.{u, v, r, m, max u v r} f)
+    CategoryTheory.Limits.exists_lift_of_isColimit_cofan hF hsec (p ≫ uliftForPresentationMap.{u, v, r, m, max u v r} f)
   exact HasGlobalPresentation.of_isColimit_cokernelCofork_of_lift hP hQ hF hab hb hl hfπ hπ
 
 end SheafOfModules
 
 end
+end Stacks

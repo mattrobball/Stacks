@@ -311,19 +311,19 @@ section BaseChangeSections
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
 /-- The structure morphism of a finite étale cover is affine. -/
-instance isAffineHom_hom_finiteEtaleOver (A : FiniteEtaleOver S) : IsAffineHom A.hom := by
+instance isAffineHom_hom_finiteEtaleOver (A : AlgebraicGeometry.FiniteEtaleOver S) : IsAffineHom A.hom := by
   have : IsFinite A.hom := A.prop.1
   infer_instance
 
 /-- The preimage in `A ×_S X` of an open of `X` inside `f ⁻¹ V` lies over `A ⁻¹ V`. -/
-theorem snd_preimage_le_fst_preimage (A : FiniteEtaleOver S) {V : S.Opens} {W : X.Opens}
+theorem snd_preimage_le_fst_preimage (A : AlgebraicGeometry.FiniteEtaleOver S) {V : S.Opens} {W : X.Opens}
     (hWV : W ≤ f ⁻¹ᵁ V) :
     pullback.snd A.hom f ⁻¹ᵁ W ≤ pullback.fst A.hom f ⁻¹ᵁ (A.hom ⁻¹ᵁ V) := by
   rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
   exact fun _ hx ↦ hWV hx
 
 /-- The map on sections of a morphism of finite étale covers, over an open of the base. -/
-theorem quasicoherentSectionsFunctor_map_pushforward {A B : (FiniteEtaleOver S)ᵒᵖ} (u : A ⟶ B)
+theorem quasicoherentSectionsFunctor_map_pushforward {A B : (AlgebraicGeometry.FiniteEtaleOver S)ᵒᵖ} (u : A ⟶ B)
     (V : S.Opens) :
     ((quasicoherentSectionsFunctor S V).map
         ((finiteEtalePushforwardFunctor S).map u)).right =
@@ -342,24 +342,24 @@ theorem appLE_congr_hom {Y Z : Scheme.{u}} {g₁ g₂ : Y ⟶ Z} (h : g₁ = g�
 /-- **The projections to the covers of `S` are compatible with the maps of covers.** This is the
 naturality, on sections, of the base-change comparison: `AlgebraicGeometry.Scheme.Hom.appLE` of
 the cartesian square `Stacks.FundamentalGroup.finiteEtaleBaseChange_map_left_fst`. -/
-theorem appLE_fst_naturality {A B : FiniteEtaleOver S} (v : B ⟶ A) {V : S.Opens} {W : X.Opens}
+theorem appLE_fst_naturality {A B : AlgebraicGeometry.FiniteEtaleOver S} (v : B ⟶ A) {V : S.Opens} {W : X.Opens}
     (e₁ : (B.hom ⁻¹ᵁ V) ≤ v.left ⁻¹ᵁ (A.hom ⁻¹ᵁ V))
     (e₂ : pullback.snd B.hom f ⁻¹ᵁ W ≤ pullback.fst B.hom f ⁻¹ᵁ (B.hom ⁻¹ᵁ V))
     (e₃ : pullback.snd A.hom f ⁻¹ᵁ W ≤ pullback.fst A.hom f ⁻¹ᵁ (A.hom ⁻¹ᵁ V))
     (e₄ : pullback.snd B.hom f ⁻¹ᵁ W ≤
-      ((finiteEtaleBaseChange f).map v).left ⁻¹ᵁ (pullback.snd A.hom f ⁻¹ᵁ W)) :
+      ((AlgebraicGeometry.finiteEtaleBaseChange f).map v).left ⁻¹ᵁ (pullback.snd A.hom f ⁻¹ᵁ W)) :
     v.left.appLE (A.hom ⁻¹ᵁ V) (B.hom ⁻¹ᵁ V) e₁ ≫
         (pullback.fst B.hom f).appLE (B.hom ⁻¹ᵁ V) (pullback.snd B.hom f ⁻¹ᵁ W) e₂ =
       (pullback.fst A.hom f).appLE (A.hom ⁻¹ᵁ V) (pullback.snd A.hom f ⁻¹ᵁ W) e₃ ≫
-        ((finiteEtaleBaseChange f).map v).left.appLE (pullback.snd A.hom f ⁻¹ᵁ W)
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map v).left.appLE (pullback.snd A.hom f ⁻¹ᵁ W)
           (pullback.snd B.hom f ⁻¹ᵁ W) e₄ :=
   (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ e₁ e₂).trans
-    ((appLE_congr_hom (finiteEtaleBaseChange_map_left_fst f v).symm _ _ _ _).trans
+    ((appLE_congr_hom (AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst f v).symm _ _ _ _).trans
       (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ e₃ e₄).symm)
 
 /-- **The sections over an affine open of a finite étale cover are finite étale** over the
 sections of the structure sheaf: the affine-local description of finiteness and étaleness. -/
-theorem finiteEtale_app (A : FiniteEtaleOver S) {V : S.Opens} (hV : IsAffineOpen V) :
+theorem finiteEtale_app (A : AlgebraicGeometry.FiniteEtaleOver S) {V : S.Opens} (hV : IsAffineOpen V) :
     RingHom.FiniteEtale (A.hom.app V).hom := by
   have hf : IsFinite A.hom := A.prop.1
   have he : Etale A.hom := A.prop.2
@@ -387,33 +387,33 @@ end BaseChangeSections
 
 section Comparison
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) {Y Z : FiniteEtaleOver S} (a b : Y ⟶ Z)
+variable {S X : Scheme.{u}} (f : X ⟶ S) {Y Z : AlgebraicGeometry.FiniteEtaleOver S} (a b : Y ⟶ Z)
 
 /-- The base change of the projection onto the coequalizer coequalizes the base changes. -/
 theorem baseChange_comp_coequalizerπ :
-    (finiteEtaleBaseChange f).map a ≫
-        (finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) =
-      (finiteEtaleBaseChange f).map b ≫
-        (finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) := by
+    (AlgebraicGeometry.finiteEtaleBaseChange f).map a ≫
+        (AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) =
+      (AlgebraicGeometry.finiteEtaleBaseChange f).map b ≫
+        (AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) := by
   rw [← Functor.map_comp, ← Functor.map_comp, comp_finiteEtaleCoequalizerπ]
 
 /-- **The comparison from the coequalizer of the base changes to the base change of the
 coequalizer**, the morphism of finite étale covers of `X` whose invertibility is the fourth
 assertion of Stacks Tag 0BN9. -/
 def coequalizerBaseChangeComparison :
-    finiteEtaleCoequalizer ((finiteEtaleBaseChange f).map a) ((finiteEtaleBaseChange f).map b) ⟶
-      (finiteEtaleBaseChange f).obj (finiteEtaleCoequalizer a b) :=
-  (isColimit_finiteEtaleCofork ((finiteEtaleBaseChange f).map a)
-    ((finiteEtaleBaseChange f).map b)).desc
-      (Cofork.ofπ ((finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b))
+    finiteEtaleCoequalizer ((AlgebraicGeometry.finiteEtaleBaseChange f).map a) ((AlgebraicGeometry.finiteEtaleBaseChange f).map b) ⟶
+      (AlgebraicGeometry.finiteEtaleBaseChange f).obj (finiteEtaleCoequalizer a b) :=
+  (isColimit_finiteEtaleCofork ((AlgebraicGeometry.finiteEtaleBaseChange f).map a)
+    ((AlgebraicGeometry.finiteEtaleBaseChange f).map b)).desc
+      (Cofork.ofπ ((AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b))
         (baseChange_comp_coequalizerπ f a b))
 
 /-- The comparison morphism composed with the projection onto the coequalizer of the base changes
 is the base change of the projection onto the coequalizer. -/
 theorem coequalizerπ_comp_comparison :
-    finiteEtaleCoequalizerπ ((finiteEtaleBaseChange f).map a) ((finiteEtaleBaseChange f).map b) ≫
+    finiteEtaleCoequalizerπ ((AlgebraicGeometry.finiteEtaleBaseChange f).map a) ((AlgebraicGeometry.finiteEtaleBaseChange f).map b) ≫
         coequalizerBaseChangeComparison f a b =
-      (finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) :=
+      (AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b) :=
   Cofork.IsColimit.π_desc (isColimit_finiteEtaleCofork _ _)
 
 /-- Under `finiteEtalePushforwardFunctor X`, the image of the opposite of the comparison morphism
@@ -422,21 +422,21 @@ image of the opposite of the base change of the projection onto the coequalizer.
 theorem map_op_comparison_comp :
     (finiteEtalePushforwardFunctor X).map (coequalizerBaseChangeComparison f a b).op ≫
         (finiteEtalePushforwardFunctor X).map (finiteEtaleCoequalizerπ
-          ((finiteEtaleBaseChange f).map a) ((finiteEtaleBaseChange f).map b)).op =
+          ((AlgebraicGeometry.finiteEtaleBaseChange f).map a) ((AlgebraicGeometry.finiteEtaleBaseChange f).map b)).op =
       (finiteEtalePushforwardFunctor X).map
-        ((finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op := by
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op := by
   rw [← Functor.map_comp, ← op_comp, coequalizerπ_comp_comparison]
 
 /-- The image of the base-changed cofork under taking sections over an open of `X` is a cofork. -/
 theorem sections_condition {V : X.Opens} :
     (quasicoherentSectionsFunctor X V).map ((finiteEtalePushforwardFunctor X).map
-        ((finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op) ≫
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op) ≫
       (quasicoherentSectionsFunctor X V).map ((finiteEtalePushforwardFunctor X).map
-        ((finiteEtaleBaseChange f).map a).op) =
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map a).op) =
     (quasicoherentSectionsFunctor X V).map ((finiteEtalePushforwardFunctor X).map
-        ((finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op) ≫
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map (finiteEtaleCoequalizerπ a b)).op) ≫
       (quasicoherentSectionsFunctor X V).map ((finiteEtalePushforwardFunctor X).map
-        ((finiteEtaleBaseChange f).map b).op) := by
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map b).op) := by
   rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp,
     ← op_comp, ← op_comp, baseChange_comp_coequalizerπ]
 
@@ -479,14 +479,14 @@ theorem isIso_sections_comparison {V : S.Opens} (hV : IsAffineOpen V) {W : X.Ope
     IsIso ((quasicoherentSectionsFunctor X W).map
       ((finiteEtalePushforwardFunctor X).map (coequalizerBaseChangeComparison f a b).op)) := by
   have hpres := preservesLimit_parallelPair_quasicoherentSectionsFunctor
-    ((finiteEtalePushforwardFunctor X).map ((finiteEtaleBaseChange f).map a).op)
-    ((finiteEtalePushforwardFunctor X).map ((finiteEtaleBaseChange f).map b).op) W
+    ((finiteEtalePushforwardFunctor X).map ((AlgebraicGeometry.finiteEtaleBaseChange f).map a).op)
+    ((finiteEtalePushforwardFunctor X).map ((AlgebraicGeometry.finiteEtaleBaseChange f).map b).op) W
   have hXX := (isLimitMapConeForkEquiv (quasicoherentSectionsFunctor X W)
-      (map_op_finiteEtaleCoequalizerπ_comp ((finiteEtaleBaseChange f).map a)
-        ((finiteEtaleBaseChange f).map b)))
+      (map_op_finiteEtaleCoequalizerπ_comp ((AlgebraicGeometry.finiteEtaleBaseChange f).map a)
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map b)))
     (isLimitOfPreserves (quasicoherentSectionsFunctor X W)
-      (isLimitForkMapOpFiniteEtaleCoequalizerπ ((finiteEtaleBaseChange f).map a)
-        ((finiteEtaleBaseChange f).map b)))
+      (isLimitForkMapOpFiniteEtaleCoequalizerπ ((AlgebraicGeometry.finiteEtaleBaseChange f).map a)
+        ((AlgebraicGeometry.finiteEtaleBaseChange f).map b)))
   have h1 := isLimitForkSectionsBaseChange f a b hV hW hWV
   have heq : (quasicoherentSectionsFunctor X W).map
         ((finiteEtalePushforwardFunctor X).map (coequalizerBaseChangeComparison f a b).op) =
@@ -536,13 +536,13 @@ theorem isIso_comparison : IsIso (coequalizerBaseChangeComparison f a b) := by
 
 /-- **Base change preserves the coequalizer of two morphisms of finite étale covers.** -/
 instance preservesColimit_parallelPair_finiteEtaleBaseChange :
-    PreservesColimit (parallelPair a b) (finiteEtaleBaseChange f) := by
+    PreservesColimit (parallelPair a b) (AlgebraicGeometry.finiteEtaleBaseChange f) := by
   have hiso := isIso_comparison f a b
   refine preservesColimit_of_preserves_colimit_cocone (isColimit_finiteEtaleCofork a b) ?_
-  refine (isColimitMapCoconeCoforkEquiv (finiteEtaleBaseChange f)
+  refine (isColimitMapCoconeCoforkEquiv (AlgebraicGeometry.finiteEtaleBaseChange f)
     (comp_finiteEtaleCoequalizerπ a b)).symm ?_
-  exact IsColimit.ofIsoColimit (isColimit_finiteEtaleCofork ((finiteEtaleBaseChange f).map a)
-      ((finiteEtaleBaseChange f).map b))
+  exact IsColimit.ofIsoColimit (isColimit_finiteEtaleCofork ((AlgebraicGeometry.finiteEtaleBaseChange f).map a)
+      ((AlgebraicGeometry.finiteEtaleBaseChange f).map b))
     (Cofork.ext (asIso (coequalizerBaseChangeComparison f a b))
       (coequalizerπ_comp_comparison f a b))
 
@@ -553,7 +553,7 @@ end Comparison
 /-- **Base change preserves all coequalizers of finite étale covers.** -/
 instance preservesColimitsOfShape_walkingParallelPair_finiteEtaleBaseChange
     {S X : Scheme.{u}} (f : X ⟶ S) :
-    PreservesColimitsOfShape WalkingParallelPair (finiteEtaleBaseChange f) :=
+    PreservesColimitsOfShape WalkingParallelPair (AlgebraicGeometry.finiteEtaleBaseChange f) :=
   ⟨fun {K} ↦ preservesColimit_of_iso_diagram _ (diagramIsoParallelPair K).symm⟩
 
 /-- **Stacks 0BN9, the fourth assertion: base change of finite étale covers preserves finite
@@ -570,7 +570,7 @@ which it preserves by
 -- is not formalized until the second part is.
 @[stacks 0BN9 "base change preserves finite colimits"]
 theorem preservesFiniteColimits_finiteEtaleBaseChange {S X : Scheme.{u}} (f : X ⟶ S) :
-    PreservesFiniteColimits (finiteEtaleBaseChange f) :=
+    PreservesFiniteColimits (AlgebraicGeometry.finiteEtaleBaseChange f) :=
   preservesFiniteColimits_finiteEtaleBaseChange_of_preservesCoequalizers f
 
 end Stacks.FundamentalGroup

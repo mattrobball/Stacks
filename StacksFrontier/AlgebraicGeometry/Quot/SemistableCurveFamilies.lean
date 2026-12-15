@@ -55,19 +55,21 @@ fibre conditions are invariant under such an isomorphism. This is the same devic
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A scheme over a field has genus at least one and no rational tail: no closed subscheme of
 it is a rational tail. -/
-abbrev HasPositiveGenusNoRationalTail (k : Type u) [Field k] {V : Scheme.{u}}
-    (f : V ⟶ Spec (.of k)) : Prop :=
-  letI : V.Over (Spec (.of k)) := ⟨f⟩
+abbrev HasPositiveGenusNoRationalTail (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}
+    (f : V ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
+  letI : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   1 ≤ genus f ∧ ∀ C : V.IdealSheafData, ¬ IsRationalTail k V C
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
@@ -87,3 +89,4 @@ abbrev IsSemistableCurveFamily (X : CurveFamily B hZ) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

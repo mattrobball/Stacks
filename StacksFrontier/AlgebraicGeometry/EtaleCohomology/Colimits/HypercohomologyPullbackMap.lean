@@ -100,7 +100,7 @@ def etaleHypercohomologyMap (f : X ⟶ Y)
     {L : DerivedCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1})}
     (κ : (smallEtalePullbackAb f).mapDerivedCategory.obj K ⟶ L) (p : ℤ) :
     etaleHypercohomology Y K p →+ etaleHypercohomology X L p :=
-  ShiftedHom.mapAlongAddHom (smallEtalePullbackAb f).mapDerivedCategory
+  CategoryTheory.ShiftedHom.mapAlongAddHom (smallEtalePullbackAb f).mapDerivedCategory
     (DerivedCategory.Q.map (etaleConstantComplexPullback f) ≫
       (smallEtalePullbackAb f).mapDerivedCategoryFactors.inv.app _) κ p
 
@@ -112,7 +112,7 @@ def etaleHypercohomologyPullback (f : X ⟶ Y)
     (κ : ((smallEtalePullbackAb f).mapHomologicalComplex _).obj K ⟶ L) (p : ℤ) :
     etaleHypercohomology Y (DerivedCategory.Q.obj K) p →+
       etaleHypercohomology X (DerivedCategory.Q.obj L) p :=
-  (smallEtalePullbackAb f).mapAlongExactAddHom (etaleConstantComplexPullback f) κ p
+  (CategoryTheory.Functor.mapAlongExactAddHom (smallEtalePullbackAb f) (etaleConstantComplexPullback f) κ p)
 
 /-- The pull back map of complexes is `Functor.mapAlongExact` along `f⁻¹`, with the
 identification `etaleConstantComplexPullback f` and `κ`. -/
@@ -122,7 +122,7 @@ lemma etaleHypercohomologyPullback_apply (f : X ⟶ Y)
     (κ : ((smallEtalePullbackAb f).mapHomologicalComplex _).obj K ⟶ L) (p : ℤ)
     (x : etaleHypercohomology Y (DerivedCategory.Q.obj K) p) :
     etaleHypercohomologyPullback f κ p x =
-      (smallEtalePullbackAb f).mapAlongExact (etaleConstantComplexPullback f) κ x := rfl
+      (CategoryTheory.Functor.mapAlongExact (smallEtalePullbackAb f) (etaleConstantComplexPullback f) κ x) := rfl
 
 /-- The pull back map of complexes is the pull back map of their images in the derived
 category. -/
@@ -180,7 +180,7 @@ lemma etaleHypercohomologyPullback_comp (g : X ⟶ Y) (f : Y ⟶ Z) (gf : X ⟶ 
             (ComplexShape.up ℤ)).inv.app K ≫
           ((smallEtalePullbackAb g).mapHomologicalComplex _).map κ ≫ κ') p x := by
   simp only [etaleHypercohomologyPullback_apply]
-  rw [Functor.mapAlongExact_mapAlongExact _ _ _ (smallEtalePullbackAbComp' g f gf hgf),
+  rw [CategoryTheory.Functor.mapAlongExact_mapAlongExact _ _ _ (smallEtalePullbackAbComp' g f gf hgf),
     etaleConstantComplexPullback_comp g f gf hgf]
 
 end Composite
@@ -199,7 +199,7 @@ lemma etaleHypercohomologyPullback_comp_Q_map
     (x : etaleHypercohomology Y (DerivedCategory.Q.obj K) p) :
     etaleHypercohomologyPullback f κ p x ≫ (DerivedCategory.Q.map g)⟦p⟧' =
       etaleHypercohomologyPullback f (κ ≫ g) p x :=
-  Functor.mapAlongExact_comp_Q_map _ _ _ _ x
+  CategoryTheory.Functor.mapAlongExact_comp_Q_map _ _ _ _ x
 
 /-- Pulling back is natural in the source complex. -/
 lemma etaleHypercohomologyPullback_Q_map
@@ -210,7 +210,7 @@ lemma etaleHypercohomologyPullback_Q_map
     etaleHypercohomologyPullback f κ p (x ≫ (DerivedCategory.Q.map g)⟦p⟧') =
       etaleHypercohomologyPullback f (((smallEtalePullbackAb f).mapHomologicalComplex _).map g ≫ κ)
         p x :=
-  Functor.mapAlongExact_Q_map _ _ _ _ x
+  CategoryTheory.Functor.mapAlongExact_Q_map _ _ _ _ x
 
 /-- **Pulling back commutes with the connecting morphisms** of short exact sequences of
 complexes. -/
@@ -222,7 +222,7 @@ lemma etaleHypercohomologyPullback_comp_triangleOfSESδ
     {p q : ℤ} (h : 1 + p = q) (x : etaleHypercohomology Y (DerivedCategory.Q.obj S.X₃) p) :
     etaleHypercohomologyPullback f ψ.τ₁ q (x.comp (DerivedCategory.triangleOfSESδ hS) h) =
       (etaleHypercohomologyPullback f ψ.τ₃ p x).comp (DerivedCategory.triangleOfSESδ hS') h :=
-  Functor.mapAlongExact_comp_triangleOfSESδ _ _ hS hS' ψ h x
+  CategoryTheory.Functor.mapAlongExact_comp_triangleOfSESδ _ _ hS hS' ψ h x
 
 /-- Pulling back commutes with a commuting square of maps of complexes. -/
 private lemma etaleHypercohomologyPullback_comp_Q_map_eq
@@ -288,7 +288,7 @@ lemma etaleHypercohomologySingleAddEquiv_etaleCohomologyPullback (f : X ⟶ Y)
         (etaleHypercohomologySingleAddEquiv F q x) := by
   rw [etaleHypercohomologySingleAddEquiv_apply, etaleHypercohomologySingleAddEquiv_apply,
     etaleHypercohomologyPullback_apply, etaleCohomologyPullback_apply]
-  exact (Functor.mapAlongExact_single_hom _ _ _ x).symm
+  exact (CategoryTheory.Functor.mapAlongExact_single_hom _ _ _ x).symm
 
 /-- The identification `H^p(X, F[-n]) ≃ H^q(X, F[-m])` for `1 + n = m` and `1 + p = q`, from the
 identification of complexes `F[-m]⟦1⟧ ≅ F[-n]`. -/
@@ -305,7 +305,7 @@ def etaleHypercohomologySingleShiftAddEquiv (F : Sheaf (smallEtaleTopology X) Ab
         (((CochainComplex.singleFunctors _).shiftIso 1 n m h).hom.app F))⟦p⟧')
       (fun x => by simp [← Functor.map_comp]) (fun y => by simp [← Functor.map_comp]))
       (fun x y => by simp)).trans
-    (Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq)
+    (CategoryTheory.Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq)
 
 /-- **Pulling back is compatible with `etaleHypercohomologySingleShiftAddEquiv`.** -/
 lemma etaleHypercohomologyPullback_singleShiftAddEquiv (f : X ⟶ Y)
@@ -322,8 +322,8 @@ lemma etaleHypercohomologyPullback_singleShiftAddEquiv (f : X ⟶ Y)
         (((smallEtalePullbackAb f).mapCochainComplexSingleFunctor m).hom.app F ≫
           (HomologicalComplex.single _ (ComplexShape.up ℤ) m).map φ) q
         (etaleHypercohomologySingleShiftAddEquiv F n m h p q hpq x) := by
-  have key := (smallEtalePullbackAb f).mapHomologicalComplex_map_singleFunctors_shiftIso_hom_app
-    φ n m h
+  have key := (CategoryTheory.Functor.mapHomologicalComplex_map_singleFunctors_shiftIso_hom_app (smallEtalePullbackAb f)
+    φ n m h)
   have hx : x = (x ≫ (DerivedCategory.Q.map
       (((CochainComplex.singleFunctors _).shiftIso 1 n m h).inv.app F))⟦p⟧') ≫
         (DerivedCategory.Q.map
@@ -332,13 +332,13 @@ lemma etaleHypercohomologyPullback_singleShiftAddEquiv (f : X ⟶ Y)
       (((CochainComplex.singleFunctors _).shiftIso 1 n m h).app F))).inv_hom_id
     exact (Category.comp_id x).symm.trans ((congrArg (x ≫ ·) this).symm.trans
       (Category.assoc _ _ _).symm)
-  change Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq
+  change CategoryTheory.Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq
       (etaleHypercohomologyPullback f _ p x ≫ _) =
-    etaleHypercohomologyPullback f _ q (Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq _)
+    etaleHypercohomologyPullback f _ q (CategoryTheory.Functor.shiftedHomShiftAddEquiv _ _ p 1 q hpq _)
   rw [etaleHypercohomologyPullback_comp_Q_map]
   conv_lhs => rw [hx, etaleHypercohomologyPullback_Q_map]
   rw [etaleHypercohomologyPullback_apply, etaleHypercohomologyPullback_apply,
-    Functor.mapAlongExact_shiftedHomShiftAddEquiv]
+    CategoryTheory.Functor.mapAlongExact_shiftedHomShiftAddEquiv]
   congr 2
   rw [← Category.assoc, key]
   simp only [Category.assoc, Iso.hom_inv_id_app, Functor.map_comp]

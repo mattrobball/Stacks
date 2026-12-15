@@ -134,17 +134,19 @@ deduced from this one by Stacks 0D6J.
 * [Stacks Project, Tag 07AC](https://stacks.math.columbia.edu/tag/07AC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (S : B.Scheme)
 
@@ -371,7 +373,7 @@ public def derivedSmallEtaleModuleProjectionUnitIso :
           (ComplexShape.up ℤ)) :=
     Functor.mapHomotopyCategoryCompIso (smallEtaleModuleProjectionUnitIso B S)
         (ComplexShape.up ℤ) ≪≫
-      Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
+      CategoryTheory.Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)
   have θ : ((smallEtaleModuleProjectionPullback B S).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh) ⋙
       (smallEtaleModuleRestriction B S S (𝟙 S)).mapDerivedCategory ≅
@@ -445,3 +447,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

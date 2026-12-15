@@ -43,31 +43,31 @@ with `H^*(X) = G(h(X))`. This file assembles the construction:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Chow MonoidalCategory
-  CategoryTheory.GradedCategory
+  _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
-variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [GradedCategory R C]
+variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [Stacks.CategoryTheory.GradedCategory R C]
   {D : Type*} [Category D] (G : D ⥤ C)
-  (hG : ∀ {X Y : D} (f : X ⟶ Y), G.map f ∈ grade (R := R) (G.obj X) (G.obj Y) 0)
+  (hG : ∀ {X Y : D} (f : X ⟶ Y), G.map f ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) (G.obj X) (G.obj Y) 0)
 
 /-- A functor whose maps are homogeneous of degree zero, as a functor into the degree-zero
 category. -/
-def degreeZeroLift : D ⥤ DegreeZero R C where
+def _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.degreeZeroLift : D ⥤ DegreeZero R C where
   obj X := G.obj X
   map f := DegreeZero.homMk (G.map f) (hG f)
   map_id X := DegreeZero.hom_ext (G.map_id X)
   map_comp f g := DegreeZero.hom_ext (G.map_comp f g)
 
 /-- `X ↦ (G X, 1, 0)` factors through the degree-zero category. -/
-def functorOfGradeIsoDegreeZeroLift :
-    functorOfGrade G hG ≅
-      degreeZeroLift G hG ⋙ Idempotents.toKaroubi (DegreeZero R C) ⋙ untwisted R C :=
+def _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.functorOfGradeIsoDegreeZeroLift :
+    TwistedKaroubi.functorOfGrade G hG ≅
+      TwistedKaroubi.degreeZeroLift G hG ⋙ Idempotents.toKaroubi (DegreeZero R C) ⋙ TwistedKaroubi.untwisted R C :=
   NatIso.ofComponents (fun X ↦ Iso.refl _) fun f ↦ by
-    refine hom_ext ?_
-    rw [comp_val, comp_val]
+    refine TwistedKaroubi.hom_ext ?_
+    rw [TwistedKaroubi.comp_val, TwistedKaroubi.comp_val]
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
@@ -98,14 +98,14 @@ variable {W} [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)
 `f ↦ [Γ_f]`. -/
 def graphDegreeZero :
     ((SmoothProjectiveScheme k).FullSubcategory)ᵒᵖ ⥤ DegreeZero ℚ (CorrespondenceCategory k) :=
-  GradedCategory.TwistedKaroubi.degreeZeroLift (canonicalGraphFunctor k)
+  TwistedKaroubi.degreeZeroLift (canonicalGraphFunctor k)
     fun f ↦ graphHom_mem_grade f.unop
 
 /-- `h(X) = (X, 1, 0)` is the image of `X` in the category of correspondences of degree zero. -/
 def hIsoGraphDegreeZero :
     ChowMotiveCat.h k ≅
       graphDegreeZero ⋙ TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) :=
-  GradedCategory.TwistedKaroubi.functorOfGradeIsoDegreeZeroLift (canonicalGraphFunctor k)
+  TwistedKaroubi.functorOfGradeIsoDegreeZeroLift (canonicalGraphFunctor k)
     fun f ↦ graphHom_mem_grade f.unop
 
 /-- On graphs, the realization of degree-zero correspondences is the cohomology functor:
@@ -121,8 +121,8 @@ def graphDegreeZeroCompCorrFunctorIso :
 
 section Braided
 
-attribute [local instance 10000] GradedObject.koszulBraidedCategory
-  GradedObject.koszulSymmetricCategory
+attribute [local instance 10000] CategoryTheory.GradedObject.koszulBraidedCategory
+  CategoryTheory.GradedObject.koszulSymmetricCategory
 
 attribute [local instance] corrFunctorBraided
 
@@ -197,7 +197,7 @@ G : M_k -> graded F-vector spaces with H^*(X) = G(h(X))"]
 theorem exists_motiveFunctor (T : WeilDataAxioms k F) :
     ∃ (G : ChowMotiveCat k ⥤ GradedObject ℤ (ModuleCat.{w} F))
       (_ : @Functor.Braided (ChowMotiveCat k) _ _ _ (GradedObject ℤ (ModuleCat.{w} F)) _ _
-        GradedObject.koszulBraidedCategory G) (_ : G.Additive) (_ : Functor.Linear ℚ G),
+        CategoryTheory.GradedObject.koszulBraidedCategory G) (_ : G.Additive) (_ : Functor.Linear ℚ G),
       Nonempty (ChowMotiveCat.h k ⋙ G ≅ T.cohomologyFunctor) :=
   ⟨T.motiveFunctor, WeilData.motiveFunctorBraided _ _ _, inferInstance, inferInstance,
     ⟨WeilData.motiveFunctorCohomologyIso _ _ _⟩⟩

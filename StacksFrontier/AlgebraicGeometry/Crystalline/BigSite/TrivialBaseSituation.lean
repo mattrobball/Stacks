@@ -33,8 +33,9 @@ file records:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -181,3 +182,4 @@ instance isAffine_trivialBaseSituation_S [IsAffine S.S.scheme] :
 end GlobalCrystallineSituation
 
 end Crystalline
+end Stacks

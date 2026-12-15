@@ -68,30 +68,32 @@ local to this file.
 * [Stacks Project, Tag 03KL](https://stacks.math.columbia.edu/tag/03KL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_genericFlatnessFP
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_genericFlatnessFP
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_genericFlatnessFP B S hS).has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06QT.** Let `f : X ⟶ Y` be a quasi-separated morphism of algebraic spaces over `S`
@@ -107,7 +109,7 @@ of a quasi-separated morphism is quasi-separated. -/
 theorem exists_dense_open_genericFlatness_isFinitePresentation
     (hX : IsAlgebraicSpace B S hS X) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
-    (hYred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hYred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (f : X ⟶ Y) (hqs : IsQuasiSeparated B S hS f) (hf : IsFiniteType B S hS f)
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
@@ -130,7 +132,7 @@ chart witnessing reducedness. -/
 @[stacks 06QT "the case of a base represented by an object of the site"]
 theorem exists_dense_open_genericFlatness_isFinitePresentation_of_isScheme
     (hX : IsAlgebraicSpace B S hS X) (Z : BigFppfOver B S hS)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
     (f : X ⟶ yoneda.obj Z) (hqs : IsQuasiSeparated B S hS f) (hf : IsFiniteType B S hS f)
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
@@ -146,8 +148,9 @@ theorem exists_dense_open_genericFlatness_isFinitePresentation_of_isScheme
   exists_dense_open_genericFlatness_isFinitePresentation B S hS hX
     (isAlgebraicSpace_yoneda B S hS Z)
     (hasEtaleLocalProperty_of_representable B S hS (yoneda.obj Z)
-      (fun T : Scheme.{u} => IsReduced T) Z (Iso.refl _) inferInstance) f hqs hf F hqc hft
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) Z (Iso.refl _) inferInstance) f hqs hf F hqc hft
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

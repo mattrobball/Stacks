@@ -27,15 +27,17 @@ application of Stacks 0CQ7.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A proper compactifiable cover over a dense gerbe locus is a Chow cover.** Let
 `f : 𝒳 ⟶ Y` be a 1-morphism from an algebraic stack to an algebraic space and `V ⊆ Y` an open
@@ -62,7 +64,7 @@ theorem HasChowCover.of_hasProperCompactifiableCover {Y : (BigFppfOver B S hS)�
   refine ⟨Z, Zbar, hZ, hZbar, a, j, gbar, ha, ?_, hj, hgbar, ⟨ea⟩⟩
   let P := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
   let _ := pointTopology B S hS 𝒳.val
   let _ := pointTopology B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
@@ -105,3 +107,4 @@ theorem HasChowCover.of_hasProperCompactifiableCover {Y : (BigFppfOver B S hS)�
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

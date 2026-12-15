@@ -34,6 +34,7 @@ bounds `IsStrictlyGE`/`IsStrictlyLE` on that complex.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace StacksDraft.ProjectiveDimension
@@ -60,3 +61,4 @@ public def HasFiniteProjectiveDimension
   ∃ a b : ℤ, HasProjectiveAmplitude K a b
 
 end StacksDraft.ProjectiveDimension
+end Stacks

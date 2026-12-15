@@ -26,6 +26,7 @@ resultant `Res_Y(f, g)`, which is nonzero by Gauss's lemma, and above each such 
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 open scoped Polynomial.Bivariate
 
@@ -181,20 +182,20 @@ variable {R : Type*} [CommRing R]
 
 /-- Evaluating `equivMvPolynomial R f` at `p` is evaluating `f` at `(p 0, p 1)`. -/
 theorem eval_equivMvPolynomial (f : R[X][Y]) (p : Fin 2 → R) :
-    MvPolynomial.eval p (equivMvPolynomial R f) = f.evalEval (p 0) (p 1) := by
+    MvPolynomial.eval p (Bivariate.equivMvPolynomial R f) = f.evalEval (p 0) (p 1) := by
   induction f using Polynomial.induction_on' with
   | add f g hf hg => simp [hf, hg, evalEval_add]
   | monomial n a =>
     induction a using Polynomial.induction_on' with
     | add a b ha hb => simp [map_add, evalEval_add, ha, hb]
     | monomial m c =>
-      simp [equivMvPolynomial, ← C_mul_X_pow_eq_monomial, evalEval_mul, evalEval_pow,
+      simp [Bivariate.equivMvPolynomial, ← C_mul_X_pow_eq_monomial, evalEval_mul, evalEval_pow,
         evalEval_X, evalEval_C]
 
 /-- The coefficient of `X₀ⁱ X₁ʲ` in `equivMvPolynomial R f` is the coefficient of `Xⁱ` in the
 coefficient of `Yʲ` in `f`. -/
 theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
-    (equivMvPolynomial R f).coeff (Finsupp.single 0 i + Finsupp.single 1 j) =
+    (Bivariate.equivMvPolynomial R f).coeff (Finsupp.single 0 i + Finsupp.single 1 j) =
       (f.coeff j).coeff i := by
   induction f using Polynomial.induction_on' with
   | add f g hf hg => simp [hf, hg]
@@ -202,9 +203,9 @@ theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
     induction a using Polynomial.induction_on' with
     | add a b ha hb => simp [map_add, ha, hb]
     | monomial m c =>
-      have hmon : equivMvPolynomial R (monomial n (monomial m c)) =
+      have hmon : Bivariate.equivMvPolynomial R (monomial n (monomial m c)) =
           MvPolynomial.monomial (Finsupp.single 0 m + Finsupp.single 1 n) c := by
-        simp [equivMvPolynomial, ← C_mul_X_pow_eq_monomial, MvPolynomial.monomial_eq, mul_assoc]
+        simp [Bivariate.equivMvPolynomial, ← C_mul_X_pow_eq_monomial, MvPolynomial.monomial_eq, mul_assoc]
       rw [hmon, MvPolynomial.coeff_monomial, coeff_monomial_apply]
       by_cases hn : n = j
       · subst hn
@@ -221,10 +222,10 @@ theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
 /-- The coefficients of `f`, and its `Y`-degree, are bounded by the total degree of the
 corresponding polynomial in two variables. -/
 theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff j ≠ 0) :
-    (f.coeff j).natDegree + j ≤ (equivMvPolynomial R f).totalDegree := by
+    (f.coeff j).natDegree + j ≤ (Bivariate.equivMvPolynomial R f).totalDegree := by
   have h := coeff_equivMvPolynomial f (f.coeff j).natDegree j
   rw [coeff_natDegree] at h
-  have hne : (equivMvPolynomial R f).coeff
+  have hne : (Bivariate.equivMvPolynomial R f).coeff
       (Finsupp.single 0 (f.coeff j).natDegree + Finsupp.single 1 j) ≠ 0 := by
     rw [h]
     exact leadingCoeff_ne_zero.mpr hj
@@ -234,7 +235,7 @@ theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff
 /-- The degree of each coefficient of `f` is at most the total degree of the corresponding
 polynomial in two variables. -/
 theorem natDegree_coeff_le_totalDegree (f : R[X][Y]) (j : ℕ) :
-    (f.coeff j).natDegree ≤ (equivMvPolynomial R f).totalDegree := by
+    (f.coeff j).natDegree ≤ (Bivariate.equivMvPolynomial R f).totalDegree := by
   by_cases hj : f.coeff j = 0
   · simp [hj]
   · exact (Nat.le_add_right _ _).trans (natDegree_coeff_add_le_totalDegree f j hj)
@@ -242,7 +243,7 @@ theorem natDegree_coeff_le_totalDegree (f : R[X][Y]) (j : ℕ) :
 /-- The `Y`-degree of `f` is at most the total degree of the corresponding polynomial in two
 variables. -/
 theorem natDegree_le_totalDegree (f : R[X][Y]) :
-    f.natDegree ≤ (equivMvPolynomial R f).totalDegree := by
+    f.natDegree ≤ (Bivariate.equivMvPolynomial R f).totalDegree := by
   by_cases hf : f = 0
   · simp [hf]
   · exact (Nat.le_add_left _ _).trans
@@ -251,8 +252,9 @@ theorem natDegree_le_totalDegree (f : R[X][Y]) :
 end Polynomial.Bivariate
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
-open Polynomial.Bivariate
+open Polynomial.Bivariate _root_.Polynomial.Bivariate
 
 variable {K : Type*} [Field K]
 
@@ -261,15 +263,15 @@ irreducible and `f ∤ g`, then `f` and `g` have finitely many common zeros in `
 `2 d³` of them. -/
 theorem finite_zeroSet_inter_of_not_dvd {f g : MvPolynomial (Fin 2) K} (hf : Irreducible f)
     (hfg : ¬ f ∣ g) {d : ℕ} (hdf : f.totalDegree ≤ d) (hdg : g.totalDegree ≤ d) :
-    {p : Fin 2 → K | eval p f = 0 ∧ eval p g = 0}.Finite ∧
-      {p : Fin 2 → K | eval p f = 0 ∧ eval p g = 0}.ncard ≤ 2 * d ^ 3 := by
+    {p : Fin 2 → K | _root_.MvPolynomial.eval p f = 0 ∧ _root_.MvPolynomial.eval p g = 0}.Finite ∧
+      {p : Fin 2 → K | _root_.MvPolynomial.eval p f = 0 ∧ _root_.MvPolynomial.eval p g = 0}.ncard ≤ 2 * d ^ 3 := by
   classical
   set e := equivMvPolynomial K
-  set Z := {p : Fin 2 → K | eval p f = 0 ∧ eval p g = 0}
+  set Z := {p : Fin 2 → K | _root_.MvPolynomial.eval p f = 0 ∧ _root_.MvPolynomial.eval p g = 0}
   have key : ∀ T : Finset (Fin 2 → K), ↑T ⊆ Z → T.card ≤ 2 * d ^ 3 := by
     intro T hT
     have hf' : Irreducible (e.symm f) := (MulEquiv.irreducible_iff e.symm.toMulEquiv).mpr hf
-    have hfg' : ¬ e.symm f ∣ e.symm g := fun h => hfg (by simpa using map_dvd e h)
+    have hfg' : ¬ e.symm f ∣ e.symm g := fun h => hfg (by simpa using _root_.map_dvd e h)
     have hdf' : (e (e.symm f)).totalDegree ≤ d := by simpa using hdf
     have hdg' : (e (e.symm g)).totalDegree ≤ d := by simpa using hdg
     have hinj : Function.Injective fun p : Fin 2 → K => (p 0, p 1) := by
@@ -298,3 +300,4 @@ theorem finite_zeroSet_inter_of_not_dvd {f g : MvPolynomial (Fin 2) K} (hf : Irr
   exact key _ (by simp)
 
 end MvPolynomial
+end Stacks

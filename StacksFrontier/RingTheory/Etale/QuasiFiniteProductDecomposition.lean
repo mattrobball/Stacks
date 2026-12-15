@@ -38,6 +38,7 @@ lies over both `p'` and `q`, and that prime lies in `A`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open TensorProduct
@@ -183,3 +184,4 @@ theorem Algebra.exists_etale_isIdempotentElem_quasiFiniteAt_five_properties
     rw [mul_sub, mul_one, he.eq, sub_self]
     exact Q₀.zero_mem
   exact heP' (hQ₀ ▸ ((‹Q₀.IsPrime›).mem_or_mem hzero).resolve_right h1e)
+end Stacks

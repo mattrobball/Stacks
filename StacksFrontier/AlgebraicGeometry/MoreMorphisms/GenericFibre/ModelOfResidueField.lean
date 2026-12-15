@@ -30,15 +30,17 @@ field carries several algebra structures.
   proof
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MvPolynomial
+open CategoryTheory _root_.MvPolynomial
 
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `f : X ⟶ Spec R` be locally of finite type, let `x` be a point of `X` and `s` a point of
 `Spec R` equal to `f x`, and write `K` for the residue field of `Spec R` at `s` and `L` for the
@@ -47,35 +49,36 @@ residue field of `X` at `x`. If `L ⊗[K] K̄` is a domain for `K̄` an algebrai
 generating `L` over `K` and a nonzero `Q : MvPolynomial (Fin n) K` generating the kernel of
 evaluation at `v`, with `Q` irreducible after coefficientwise extension to `K̄`, and with `L` a
 field of fractions of `MvPolynomial (Fin n) K ⧸ (Q)`. -/
-theorem exists_mvPolynomial_model_residueField (R : CommRingCat.{u}) {X : Scheme.{u}}
-    (f : X ⟶ Spec R) [LocallyOfFiniteType f] {x : X} {s : Spec R} (hs : f x = s) :
+theorem exists_mvPolynomial_model_residueField (R : CommRingCat.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X} {s : AlgebraicGeometry.Spec R} (hs : f x = s) :
     letI := residueFieldAlgebraOfEq f hs
-    IsDomain (X.residueField x ⊗[(Spec R).residueField s]
-        AlgebraicClosure ((Spec R).residueField s)) →
+    IsDomain (X.residueField x ⊗[(AlgebraicGeometry.Spec R).residueField s]
+        AlgebraicClosure ((AlgebraicGeometry.Spec R).residueField s)) →
       ∃ (n : ℕ) (v : Fin n → X.residueField x)
-        (Q : MvPolynomial (Fin n) ((Spec R).residueField s)),
-        IntermediateField.adjoin ((Spec R).residueField s) (Set.range v) = ⊤ ∧
-        RingHom.ker (aeval v : MvPolynomial (Fin n) ((Spec R).residueField s) →ₐ[_]
+        (Q : MvPolynomial (Fin n) ((AlgebraicGeometry.Spec R).residueField s)),
+        IntermediateField.adjoin ((AlgebraicGeometry.Spec R).residueField s) (Set.range v) = ⊤ ∧
+        RingHom.ker (aeval v : MvPolynomial (Fin n) ((AlgebraicGeometry.Spec R).residueField s) →ₐ[_]
           (X.residueField x)).toRingHom = Ideal.span {Q} ∧
         Q ≠ 0 ∧
-        Irreducible (Q.map (algebraMap ((Spec R).residueField s)
-          (AlgebraicClosure ((Spec R).residueField s)))) ∧
-        ∀ φ : (MvPolynomial (Fin n) ((Spec R).residueField s) ⧸ Ideal.span {Q}) →ₐ[_]
+        Irreducible (Q.map (algebraMap ((AlgebraicGeometry.Spec R).residueField s)
+          (AlgebraicClosure ((AlgebraicGeometry.Spec R).residueField s)))) ∧
+        ∀ φ : (MvPolynomial (Fin n) ((AlgebraicGeometry.Spec R).residueField s) ⧸ Ideal.span {Q}) →ₐ[_]
             (X.residueField x),
           φ.comp (Ideal.Quotient.mkₐ _ (Ideal.span {Q})) =
-              (aeval v : MvPolynomial (Fin n) ((Spec R).residueField s) →ₐ[_]
+              (aeval v : MvPolynomial (Fin n) ((AlgebraicGeometry.Spec R).residueField s) →ₐ[_]
                 (X.residueField x)) →
             letI := φ.toRingHom.toAlgebra
-            IsFractionRing (MvPolynomial (Fin n) ((Spec R).residueField s) ⧸ Ideal.span {Q})
+            IsFractionRing (MvPolynomial (Fin n) ((AlgebraicGeometry.Spec R).residueField s) ⧸ Ideal.span {Q})
               (X.residueField x) := by
   let := residueFieldAlgebraOfEq f hs
   intro hdom
-  have : Algebra.EssFiniteType ((Spec R).residueField s) (X.residueField x) :=
+  have : Algebra.EssFiniteType ((AlgebraicGeometry.Spec R).residueField s) (X.residueField x) :=
     essFiniteType_specResidueField_residueField R f hs
-  have : Algebra.IsGeometricallyReduced ((Spec R).residueField s) (X.residueField x) :=
+  have : Algebra.IsGeometricallyReduced ((AlgebraicGeometry.Spec R).residueField s) (X.residueField x) :=
     Algebra.isGeometricallyReduced_of_isDomain_tensor_isAlgClosure _ _ _ hdom
   exact Algebra.exists_mvPolynomial_model_of_isDomain_tensor _ _ _ hdom
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,16 +32,18 @@ transformation between cohomology functors — and finite dimensionality can be 
   along such a map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Cohomology.HypercoveringModules
 
 universe u
 
 namespace AlgebraicGeometry.CohomologyScalars
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Multiplication by a global function**, as an endomorphism of an `𝒪_X`-module: the action
 of `r` in the `Γ(X, ⊤)`-linear category of `𝒪_X`-modules. -/
@@ -65,12 +67,12 @@ theorem rightDerived_map_scalarEndo_apply (F : X.Modules) (r : Γ(X, ⊤)) (n : 
   rw [CategoryTheory.Functor.map_id] at h
   exact congrArg (fun φ => φ.hom w) h
 
-variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The ring map `k ⟶ Γ(X, ⊤)` along which `AlgebraicGeometry.cohomologyOverField` restricts
 scalars. -/
 def fieldScalar : k →+* Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
 
 /-- `cohomologyOverField` has the abelian-group-valued cohomology as its underlying group. -/
 def toHgroup (F : X.Modules) (n : ℕ) :
@@ -94,7 +96,7 @@ variable {k f}
 
 /-- **An additive map of cohomology groups commuting with the scalar endomorphisms is
 `k`-linear.** -/
-def linearMapOfHgroup {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)} {F : X.Modules}
+def linearMapOfHgroup {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k)} {F : X.Modules}
     {F' : X'.Modules} {n n' : ℕ}
     (e : Hgroup X.ringCatSheaf ⊤ n F →+ Hgroup X'.ringCatSheaf ⊤ n' F')
     (he : ∀ (a : k) x, e ((Hfunctor X.ringCatSheaf ⊤ n).map (scalarEndo F (fieldScalar k f a)) x) =
@@ -107,7 +109,7 @@ def linearMapOfHgroup {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)} {F : X.Module
     simp only [AddEquiv.apply_symm_apply, toHgroup_smul, he, RingHom.id_apply]
 
 /-- `linearMapOfHgroup e he` is surjective when `e` is. -/
-theorem linearMapOfHgroup_surjective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)}
+theorem linearMapOfHgroup_surjective {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k)}
     {F : X.Modules} {F' : X'.Modules} {n n' : ℕ}
     (e : Hgroup X.ringCatSheaf ⊤ n F →+ Hgroup X'.ringCatSheaf ⊤ n' F') (he)
     (hs : Function.Surjective e) :
@@ -119,7 +121,7 @@ theorem linearMapOfHgroup_surjective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)
   rw [AddEquiv.apply_symm_apply, hx, AddEquiv.symm_apply_apply]
 
 /-- `linearMapOfHgroup e he` is injective when `e` is. -/
-theorem linearMapOfHgroup_injective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)}
+theorem linearMapOfHgroup_injective {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k)}
     {F : X.Modules} {F' : X'.Modules} {n n' : ℕ}
     (e : Hgroup X.ringCatSheaf ⊤ n F →+ Hgroup X'.ringCatSheaf ⊤ n' F') (he)
     (hi : Function.Injective e) :
@@ -130,7 +132,7 @@ theorem linearMapOfHgroup_injective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)}
 
 /-- **Finite dimensionality passes to the target of a surjection of cohomology groups commuting
 with the scalar endomorphisms.** -/
-theorem finiteDimensional_of_surjective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)}
+theorem finiteDimensional_of_surjective {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k)}
     {F : X.Modules} {F' : X'.Modules} {n n' : ℕ}
     (e : Hgroup X.ringCatSheaf ⊤ n F →+ Hgroup X'.ringCatSheaf ⊤ n' F')
     (he : ∀ (a : k) x, e ((Hfunctor X.ringCatSheaf ⊤ n).map (scalarEndo F (fieldScalar k f a)) x) =
@@ -141,7 +143,7 @@ theorem finiteDimensional_of_surjective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of
 
 /-- **Finite dimensionality passes to the source of an injection of cohomology groups commuting
 with the scalar endomorphisms.** -/
-theorem finiteDimensional_of_injective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of k)}
+theorem finiteDimensional_of_injective {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k)}
     {F : X.Modules} {F' : X'.Modules} {n n' : ℕ}
     (e : Hgroup X.ringCatSheaf ⊤ n F →+ Hgroup X'.ringCatSheaf ⊤ n' F')
     (he : ∀ (a : k) x, e ((Hfunctor X.ringCatSheaf ⊤ n).map (scalarEndo F (fieldScalar k f a)) x) =
@@ -153,3 +155,4 @@ theorem finiteDimensional_of_injective {X' : Scheme.{u}} {f' : X' ⟶ Spec (.of 
 end AlgebraicGeometry.CohomologyScalars
 
 end
+end Stacks

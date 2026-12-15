@@ -79,9 +79,9 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 are quasi-coherent by [Stacks, Tag 01BW], so the object lies in `D_QCoh(𝒪_S)`; it is bounded
 above and all of its cohomology sheaves are coherent, which is the right-hand side of
 [Stacks, Tag 08E8]. -/
-theorem isPseudoCoherent_of_derivedCategoryBBounded_isCoherent (S : Scheme.{u}) [IsNoetherian S]
+theorem isPseudoCoherent_of_derivedCategoryBBounded_isCoherent (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S]
     (K : DerivedCategory S.Modules)
-    (hK : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent) K) :
+    (hK : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N)) K) :
     AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) K := by
   have hqc : ∀ n : ℤ,
       ((DerivedCategory.homologyFunctor S.Modules n).obj K).IsQuasicoherent := by
@@ -105,9 +105,9 @@ dimension; this is the first of the two, obtained from [Stacks, Tag 08E2] and
 [Stacks, Tag 08E8]. The hypothesis `haff` is the one [Stacks, Tag 08E2] carries for
 [Stacks, Tag 02O5]; without it this half is registered at
 `isPseudoCoherent_derivedPushforward_of_isProperOver_supp_unconditional`. -/
-theorem isPseudoCoherent_derivedPushforward_of_isProperOver_supp [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforward_of_isProperOver_supp [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
@@ -125,9 +125,9 @@ the reduction of [Stacks, Tag 08DS] being proper and affine over `S`, hence fini
 
 `IsAffineHom f` is a hypothesis the source does not make, so this is a special case of a clause
 of the tag rather than a clause of it, and its label is not attached. -/
-theorem isPseudoCoherent_derivedPushforward_of_isAffineHom [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforward_of_isAffineHom [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] [IsAffineHom f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
@@ -144,9 +144,9 @@ of `D(𝒪_S)`.
 This is the converse implication of [Stacks, Tag 08CQ] applied to the pseudo-coherence proved
 above. The hypothesis `htor` is exactly the half of the source's proof that the tree cannot yet
 carry out, so no label is attached: the tag asserts perfectness unconditionally. -/
-theorem isPerfect_derivedPushforward_of_locallyHasFiniteTorDimension [IsNoetherian S]
+theorem isPerfect_derivedPushforward_of_locallyHasFiniteTorDimension [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)

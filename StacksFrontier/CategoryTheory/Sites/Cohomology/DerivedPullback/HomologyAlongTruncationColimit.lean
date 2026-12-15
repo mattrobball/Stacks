@@ -40,7 +40,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -49,7 +49,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
@@ -101,7 +101,7 @@ theorem prop_homology_derivedPullback_of_truncLE
   have := isIso_derivedPullbackComparison_app_isKFlat f _ hPk
   have : QuasiIso α := hqis
   have : PreservesColimitsOfSize.{0, 0} (f.toModulesHom.pullbackModules) :=
-    (RingedToposHom.pullbackAdjPushforwardModules f).leftAdjoint_preservesColimits
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).leftAdjoint_preservesColimits
   have := CochainComplex.KFlat.preservesColimit_mapHomologicalComplex D
     (f.toModulesHom.pullbackModules)
   have := Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor

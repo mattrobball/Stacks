@@ -20,9 +20,11 @@ over `k`, every base change of it to a field `K` being `Spec K`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -30,18 +32,19 @@ universe u
 `Spec k` is a proper, geometrically integral variety over `k`, every base change of it to a field
 `K` being `Spec K`. -/
 instance isAbelianVariety_tensorUnit (k : Type u) [Field k] :
-    IsAbelianVariety k (𝟙_ (Over (Spec (.of k)))) := by
-  have e : (𝟙_ (Over (Spec (.of k)))).hom = 𝟙 _ := rfl
-  have : IsIso (𝟙_ (Over (Spec (.of k)))).hom := by rw [e]; infer_instance
-  have : Nonempty (𝟙_ (Over (Spec (.of k)))).left :=
-    ⟨(inv (𝟙_ (Over (Spec (.of k)))).hom).base (Nonempty.some inferInstance)⟩
-  have : IsIntegral (𝟙_ (Over (Spec (.of k)))).left :=
-    isIntegral_of_isOpenImmersion (𝟙_ (Over (Spec (.of k)))).hom
-  have hgi : GeometricallyIntegral (𝟙_ (Over (Spec (.of k)))).hom := by
+    IsAbelianVariety k (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) := by
+  have e : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).hom = 𝟙 _ := rfl
+  have : IsIso (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).hom := by rw [e]; infer_instance
+  have : Nonempty (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left :=
+    ⟨(inv (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).hom).base (Nonempty.some inferInstance)⟩
+  have : AlgebraicGeometry.IsIntegral (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left :=
+    AlgebraicGeometry.isIntegral_of_isOpenImmersion (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).hom
+  have hgi : AlgebraicGeometry.GeometricallyIntegral (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).hom := by
     refine ⟨fun K _ y X' fst snd h => ?_⟩
     have : IsIso snd := h.isIso_snd_of_isIso
     have : Nonempty X' := ⟨(inv snd).base (Nonempty.some inferInstance)⟩
-    exact isIntegral_of_isOpenImmersion snd
+    exact AlgebraicGeometry.isIntegral_of_isOpenImmersion snd
   exact .mk (toIsProperVariety := .mk (toIsVariety := .mk)) (toGeometricallyIntegral := hgi)
 
 end AlgebraicGeometry
+end Stacks

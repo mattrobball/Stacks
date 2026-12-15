@@ -27,9 +27,11 @@ quotient.
 * [Stacks Project, Tag 0BBV](https://stacks.math.columbia.edu/tag/0BBV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R F N : Type*} [CommRing R] [IsDomain R] [AddCommGroup F] [Module R F]
   [Module.Free R F] [AddCommGroup N] [Module R N] [Module.IsTorsionFree R N] [Nontrivial N]
@@ -55,3 +57,4 @@ theorem bijective_of_surjective_of_finrank_eq_one (hF : Module.finrank R F = 1)
 end LinearMap
 
 end
+end Stacks

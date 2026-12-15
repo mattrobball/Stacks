@@ -110,7 +110,7 @@ them collides. This is the convention of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -126,7 +126,7 @@ gives the identity.** This is the `map_one` of
 `Stacks.EtaleCohomology.BrauerScheme.unitEndPullbackHom`, stated for an abstract monoidal functor
 because the scheme-level statement cannot be rewritten in — see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroupScheme.FreeSheafPullbackMatrix`. -/
-lemma epsilon_comp_map_id_comp_epsilonIso_inv (F : C ⥤ D) [F.Monoidal] :
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.epsilon_comp_map_id_comp_epsilonIso_inv (F : C ⥤ D) [F.Monoidal] :
     Functor.LaxMonoidal.ε F ≫ F.map (𝟙 (𝟙_ C)) ≫ (Functor.Monoidal.εIso F).inv = 𝟙 (𝟙_ D) := by
   simp only [Functor.map_id, Category.id_comp, Functor.Monoidal.εIso_inv, Functor.Monoidal.ε_η]
 
@@ -134,7 +134,7 @@ lemma epsilon_comp_map_id_comp_epsilonIso_inv (F : C ⥤ D) [F.Monoidal] :
 monoidal functor is additive.** This is the `map_add` of
 `Stacks.EtaleCohomology.BrauerScheme.unitEndPullbackHom`, stated for an abstract monoidal functor
 for the same reason as `epsilon_comp_map_id_comp_epsilonIso_inv`. -/
-lemma epsilon_comp_map_add_comp_epsilonIso_inv [Preadditive C] [Preadditive D] (F : C ⥤ D)
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.epsilon_comp_map_add_comp_epsilonIso_inv [Preadditive C] [Preadditive D] (F : C ⥤ D)
     [F.Monoidal] [F.Additive] (a b : 𝟙_ C ⟶ 𝟙_ C) :
     Functor.LaxMonoidal.ε F ≫ F.map (a + b) ≫ (Functor.Monoidal.εIso F).inv
       = Functor.LaxMonoidal.ε F ≫ F.map a ≫ (Functor.Monoidal.εIso F).inv +

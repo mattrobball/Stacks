@@ -36,6 +36,7 @@ and that in `ModuleCat` exactness of a short complex is exactness of the underly
 * [Stacks Project, Tag 0EA7](https://stacks.math.columbia.edu/tag/0EA7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -110,3 +111,4 @@ theorem periodicLength_prodMap
 end AlgebraicGeometry
 
 end
+end Stacks

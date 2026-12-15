@@ -84,6 +84,7 @@ as a bound existential, which is how a caller supplies the instance those predic
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -287,3 +288,4 @@ theorem isGorensteinLocalRing_localizationAtPrime_iff_of_etale
 end
 
 end
+end Stacks

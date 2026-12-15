@@ -42,9 +42,10 @@ holds equally for a sheafified comparison map, the inverse image of a zero modul
 * [Stacks Project, Tag 07AR](https://stacks.math.columbia.edu/tag/07AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -112,7 +113,7 @@ theorem isParasitic_of_isZero_restrictModuleToSmallEtale_atlas
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hF : MovesVanishingDownFlatArrows B E h S hS F)
     (hU : IsZero (restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-      ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U)))
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U)))
       (etaleTopology B) (etaleTopology_le_topology B) F)) :
     IsParasitic.{u, w, u} B S hS 𝒳 .etale F := by
   intro z hz
@@ -138,7 +139,7 @@ theorem isParasitic_iff_isZero_restrictModuleToSmallEtale_atlas
     (hF : MovesVanishingDownFlatArrows B E h S hS F) :
     IsParasitic.{u, w, u} B S hS 𝒳 .etale F ↔
       IsZero (restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-        ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U)))
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U)))
         (etaleTopology B) (etaleTopology_le_topology B) F) :=
   ⟨fun hpar => isZero_restrictModuleToSmallEtale_of_isParasitic B E h S hS F hpar _
       (flatObject_of_smoothObject.{u, w} B S hS 𝒳 (smoothObject_atlas_obj.{u, w} B S hS a hasm)),
@@ -147,3 +148,4 @@ theorem isParasitic_iff_isZero_restrictModuleToSmallEtale_atlas
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -55,13 +55,15 @@ characteristic zero). This file assembles that proof:
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The input of Stacks 0D1R from "the discussion above".** The stack `p'_{fp, flat, proper}`
 over the big fppf site of `Spec k` has a formal object (Stacks 07X3) that is not effective
@@ -69,19 +71,19 @@ over the big fppf site of `Spec k` has a formal object (Stacks 07X3) that is not
 object is the universal deformation of a general smooth quartic surface `X ⊂ ℙ³_k` over
 `k⟦x₁, …, x₂₀⟧`. -/
 def ProperFlatSpacesNonEffectiveInput (B : BigFppfSite.{u}) (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) : Prop :=
-  ∃ ξ : Deformation.Artin.FormalObject B (Spec (.of k)) hk
-      (cartesianProperFlatProjection B (Spec (.of k)) hk),
-    ¬ Deformation.Artin.FormalObject.IsEffective B (Spec (.of k)) hk
-      (cartesianProperFlatProjection B (Spec (.of k)) hk)
-      (cartesianProperFlatProjection_isFiberedInGroupoids B (Spec (.of k)) hk) ξ
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) : Prop :=
+  ∃ ξ : Deformation.Artin.FormalObject B (AlgebraicGeometry.Spec (.of k)) hk
+      (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk),
+    ¬ Deformation.Artin.FormalObject.IsEffective B (AlgebraicGeometry.Spec (.of k)) hk
+      (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk)
+      (cartesianProperFlatProjection_isFiberedInGroupoids B (AlgebraicGeometry.Spec (.of k)) hk) ξ
 
 /-- **The assembly of Stacks 0D1R over an arbitrary base.** If `p'_{fp, flat, proper}` over
 `Spec k` has a non-effective formal object and `Spec k ⟶ S` is a morphism of the big fppf site,
 then `p'_{fp, flat, proper}` over `S` is not an algebraic stack. -/
 theorem not_isAlgebraicStack_cartesianProperFlatBasedCategory_of_nonEffectiveInput
-    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    {S : Scheme.{u}} (hS : B.Contains S) (f : B.obj hk ⟶ B.obj hS)
+    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (f : B.obj hk ⟶ B.obj hS)
     (h : ProperFlatSpacesNonEffectiveInput B k hk) :
     ¬ Stack.IsAlgebraicStack.{u, w} B S hS (cartesianProperFlatBasedCategory B S hS) :=
   let ⟨ξ, hξ⟩ := h
@@ -100,18 +102,18 @@ characteristic-zero hypothesis is not used by the deduction itself; it records t
 which the source establishes the input. -/
 theorem not_isAlgebraicStack_cartesianProperFlatBasedCategory_integerBase_of_nonEffectiveInput
     (B : BigFppfSite.{u}) (hZ : B.Contains integerBase) (k : Type u) [Field k] [CharZero k]
-    (hk : B.Contains (Spec (.of k))) (h : ProperFlatSpacesNonEffectiveInput B k hk) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (h : ProperFlatSpacesNonEffectiveInput B k hk) :
     ¬ Stack.IsAlgebraicStack.{u, w} B integerBase hZ
       (cartesianProperFlatBasedCategory B integerBase hZ) :=
   not_isAlgebraicStack_cartesianProperFlatBasedCategory_of_nonEffectiveInput B k hk hZ
-    (ObjectProperty.homMk (specULiftZIsTerminal.from _)) h
+    (ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from _)) h
 
 /-- **The input of Stacks 0D1R** ("the discussion above" in [Stacks, Section 0D1Q]): for every
 field `k` of characteristic zero with `Spec k` in the site, `p'_{fp, flat, proper}` over `Spec k`
 has a non-effective formal object, namely the versal formal deformation of the Fermat quartic
 surface in `ℙ³_k`, a smooth quartic (K3) surface. -/
 theorem properFlatSpacesNonEffectiveInput (B : BigFppfSite.{u}) (k : Type u) [Field k]
-    [CharZero k] (hk : B.Contains (Spec (.of k))) : ProperFlatSpacesNonEffectiveInput B k hk :=
+    [CharZero k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) : ProperFlatSpacesNonEffectiveInput B k hk :=
   haveI : NeZero (2 : k) := ⟨two_ne_zero⟩
   ProperFlatSpaceOfScheme.exists_not_isEffective_of_surface B k hk (FermatQuartic.toSpec k)
     (FermatQuartic.isProjective_toSpec k) (FermatQuartic.relativeDimension_toSpec k)
@@ -139,7 +141,7 @@ theorem not_isAlgebraicStack_cartesianProperFlatBasedCategory (B : BigFppfSite.{
     ¬ Stack.IsAlgebraicStack.{u, w} B integerBase hZ
       (cartesianProperFlatBasedCategory B integerBase hZ) :=
   haveI : CharZero (ULift.{u} ℚ) := (ULift.ringEquiv : ULift.{u} ℚ ≃+* ℚ).toRingHom.charZero
-  have hQ : B.Contains (Spec (.of (ULift.{u} ℚ))) :=
+  have hQ : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℚ))) :=
     BigFppfSite.contains_spec_of_mk_lt_cutoff B (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
   not_isAlgebraicStack_cartesianProperFlatBasedCategory_integerBase_of_nonEffectiveInput B hZ
     (ULift.{u} ℚ) hQ (properFlatSpacesNonEffectiveInput B (ULift.{u} ℚ) hQ)
@@ -147,3 +149,4 @@ theorem not_isAlgebraicStack_cartesianProperFlatBasedCategory (B : BigFppfSite.{
 end AlgebraicGeometry
 
 end
+end Stacks

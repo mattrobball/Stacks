@@ -39,19 +39,21 @@ Stacks 0D0Z, 0D0T).
 * [Stacks Project, Tag 0GQ5](https://stacks.math.columbia.edu/tag/0GQ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 attribute [local instance] PredeformationConstruction.category in
 /-- **The tangent space of `𝓕_{𝒳,k,x₀}` is finite dimensional, over any base.** Let `S` be a
@@ -71,12 +73,12 @@ theorem finiteDimensional_tangentSpaceArtinian_predeformation :
       letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor (predeformationCategory iΛ
           (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
             hx₀).projection).p) := ⟨hD.predeformation⟩
-      letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
+      letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (Deformation.isomorphismClasses
           (BasedCategory.ofFunctor (predeformationCategory iΛ
             (cartesianProperFlatProjection B S hS ⋙
             Over.post B.inclusion) x₀ hx₀).projection) hD.predeformation.cofibered))) :=
         ⟨tangentConditionS2 hD⟩
-      FiniteDimensional k (tangentSpaceArtinian Λ k (isomorphismClasses
+      FiniteDimensional k (tangentSpaceArtinian Λ k (Deformation.isomorphismClasses
         (BasedCategory.ofFunctor (predeformationCategory iΛ (cartesianProperFlatProjection B S hS ⋙
           Over.post B.inclusion) x₀ hx₀).projection) hD.predeformation.cofibered)) := by
   intro hD
@@ -93,3 +95,4 @@ theorem finiteDimensional_tangentSpaceArtinian_predeformation :
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

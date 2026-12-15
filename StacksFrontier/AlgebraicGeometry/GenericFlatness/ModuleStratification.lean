@@ -59,12 +59,14 @@ well-founded for the strict order.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem exists_strict_closed_remainder
     {T S : Type*} [TopologicalSpace T] [TopologicalSpace S] {i : T → S}
@@ -93,24 +95,24 @@ private theorem exists_strict_closed_remainder
     exact (hD xU).1 hxU (hEq.ge hixU)
 
 private theorem exists_dense_open_flat_over_reduced_closed
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
     (F : X.Modules) [F.IsFinitePresentation] (C : TopologicalSpace.Closeds S) :
-    let I := Scheme.IdealSheafData.vanishingIdeal C
+    let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
     let i := I.subschemeι
-    let X' := pullback f i
+    let X' := Limits.pullback f i
     let g : X' ⟶ I.subscheme := pullback.snd f i
-    let F' : X'.Modules := (Scheme.Modules.pullback (pullback.fst f i)).obj F
+    let F' : X'.Modules := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f i)).obj F
     ∃ U : I.subscheme.Opens,
       Dense (U : Set I.subscheme) ∧
         IsFlatOver (g.resLE U (g ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom
           (F'.restrict (g ⁻¹ᵁ U).ι) := by
   classical
   intro I i X' g F'
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
-  have : QuasiSeparated f := hf.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.QuasiSeparated f := hf.2.2
   let _ : F'.IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback (pullback.fst f i) F
   have : F'.IsQuasicoherent :=
@@ -122,93 +124,93 @@ private theorem exists_dense_open_flat_over_reduced_closed
   exact ⟨U, hUdense, by simpa [g, F', X', I] using hflat⟩
 
 private lemma ideal_isFiniteType_of_isLocallyNoetherian
-    (S : Scheme.{u}) [IsLocallyNoetherian S] (I : S.IdealSheafData) :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] (I : S.IdealSheafData) :
     Scheme.IdealSheafData.IsFiniteType I := by
   intro U
-  have : IsNoetherianRing Γ(S, U.val) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(S, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   exact Ideal.fg_of_isNoetherianRing _
 
-private lemma flatOver_of_schemeIsoPullback {X X' S : Scheme.{u}}
+private lemma flatOver_of_schemeIsoPullback {X X' S : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ X') (f : X ⟶ S) (g : X' ⟶ S)
     (he : e.hom ≫ g = f) (M : X'.Modules) [M.IsQuasicoherent]
     (hM : IsFlatOver g.toLRSHom.toShHom M) :
     IsFlatOver f.toLRSHom.toShHom
-      ((Scheme.Modules.pullback e.hom).obj M) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj M) := by
   have hsq : IsPullback e.hom f g (𝟙 S) := .of_horiz_isIso ⟨by simpa using he⟩
   exact @modulePullback_isFlatOver _ _ _ _ _ _ _ _ hsq M ‹_› hM
 
-private noncomputable def flatStratum {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+private noncomputable def flatStratum {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (I J : S.IdealSheafData) : Prop :=
   let Z := I.subscheme
   let V : S.Opens := J.support.compl
   let U : Z.Opens := I.subschemeι ⁻¹ᵁ V
-  let P := pullback f I.subschemeι
+  let P := Limits.pullback f I.subschemeι
   let p := pullback.snd f I.subschemeι
   let W : P.Opens := p ⁻¹ᵁ U
   let q := p.resLE U W le_rfl
-  let F' := (Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F
+  let F' := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f I.subschemeι)).obj F
   IsFlatOver q.toLRSHom.toShHom (F'.restrict W.ι)
 
-private noncomputable abbrev directFlatStratum {X S : Scheme.{u}} (f : X ⟶ S)
+private noncomputable abbrev directFlatStratum {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (I J : S.IdealSheafData) : Prop :=
   let U : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ J.support.compl
   let g : U.toScheme ⟶ S := U.ι ≫ I.subschemeι
   IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F)
 
 private lemma flatStratum_to_directFlatStratum
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFinitePresentation]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFinitePresentation]
     (I J : S.IdealSheafData) (h : flatStratum f F I J) :
     directFlatStratum f F I J := by
   classical
   let Z := I.subscheme
   let j := I.subschemeι
   let U : Z.Opens := j ⁻¹ᵁ J.support.compl
-  let P := pullback f j
+  let P := Limits.pullback f j
   let p := pullback.snd f j
   let W : P.Opens := p ⁻¹ᵁ U
   let qW := p.resLE U W le_rfl
-  let T := pullback f (U.ι ≫ j)
+  let T := Limits.pullback f (U.ι ≫ j)
   let qT := pullback.snd f (U.ι ≫ j)
   let α := pullbackLeftPullbackSndIso f j U.ι
-  let β := pullbackRestrictIsoRestrict p U
+  let β := AlgebraicGeometry.pullbackRestrictIsoRestrict p U
   let e : T ≅ W := α.symm ≪≫ β
   have he : e.hom ≫ qW = qT := by
     apply (cancel_mono U.ι).1
     change α.inv ≫ β.hom ≫ (p.resLE U W le_rfl) ≫ U.ι = qT ≫ U.ι
-    rw [Scheme.Hom.resLE_comp_ι, pullbackRestrictIsoRestrict_hom_ι_assoc]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι_assoc]
     exact pullbackLeftPullbackSndIso_inv_fst_snd f j U.ι
   let p₁ := pullback.fst f j
   let r₁ := pullback.fst f (U.ι ≫ j)
   have heX : e.hom ≫ W.ι ≫ p₁ = r₁ := by
     change α.inv ≫ β.hom ≫ W.ι ≫ p₁ = r₁
-    rw [pullbackRestrictIsoRestrict_hom_ι_assoc]
+    rw [AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι_assoc]
     exact pullbackLeftPullbackSndIso_inv_fst f j U.ι
-  let M := (Scheme.Modules.pullback p₁).obj F
+  let M := (AlgebraicGeometry.Scheme.Modules.pullback p₁).obj F
   let MW := M.restrict W.ι
-  let MT := (Scheme.Modules.pullback r₁).obj F
+  let MT := (AlgebraicGeometry.Scheme.Modules.pullback r₁).obj F
   let _ : M.IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback p₁ F
   let _ : MW.IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation W.toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app M).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app M).symm
       (Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback W.ι M)
   have : MW.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation MW
-  let eM : (Scheme.Modules.pullback e.hom).obj MW ≅ MT :=
-    (Scheme.Modules.pullback e.hom).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app M) ≪≫
-      (Scheme.Modules.pullbackComp e.hom W.ι).app M ≪≫
-      (Scheme.Modules.pullbackComp (e.hom ≫ W.ι) p₁).app F ≪≫
-      (Scheme.Modules.pullbackCongr heX).app F
+  let eM : (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj MW ≅ MT :=
+    (AlgebraicGeometry.Scheme.Modules.pullback e.hom).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app M) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom W.ι).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (e.hom ≫ W.ι) p₁).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr heX).app F
   exact isFlatOver_of_moduleIso qT.toLRSHom.toShHom eM
     (flatOver_of_schemeIsoPullback e qT qW he MW (by simpa [MW, qW, flatStratum] using h))
 
 private theorem exists_noetherian_flat_strata
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S)
     (hf : FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation]
     (C : TopologicalSpace.Closeds S) :
     ∃ (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData),
-      I 0 = Scheme.IdealSheafData.vanishingIdeal C ∧
+      I 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C ∧
       (∀ i, Scheme.IdealSheafData.IsFiniteType (I i)) ∧
       (∀ i : Fin t, I (Fin.castSucc i) ≤ I (Fin.succ i)) ∧
       I (Fin.last t) = ⊤ ∧
@@ -220,27 +222,27 @@ private theorem exists_noetherian_flat_strata
     · subst C
       exact ⟨0, fun _ => ⊤, by simp, fun _ => ideal_isFiniteType_of_isLocallyNoetherian S _,
         Fin.elim0, rfl, Fin.elim0⟩
-    let J := Scheme.IdealSheafData.vanishingIdeal C
+    let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
     let i := J.subschemeι
     have hrange : Set.range i.base = (C : Set S) := by
-      rw [J.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      rw [J.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     obtain ⟨U, hUdense, hflat⟩ := exists_dense_open_flat_over_reduced_closed f hf F C
     obtain ⟨D, hDC, hDU⟩ := exists_strict_closed_remainder i.isClosedEmbedding.injective
       i.isClosedEmbedding.isClosedMap C hrange U hUdense hC
     obtain ⟨t, I, hI0, -, hIle, hItop, hIflat⟩ := ih D hDC
-    have hopen : U = i ⁻¹ᵁ (Scheme.IdealSheafData.vanishingIdeal D).support.compl := by
+    have hopen : U = i ⁻¹ᵁ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D).support.compl := by
       ext x
       exact hDU x
     subst hopen
     let I' : Fin (t + 2) → S.IdealSheafData :=
-      Fin.cases (Scheme.IdealSheafData.vanishingIdeal C) I
+      Fin.cases (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C) I
     refine ⟨t + 1, I', by simp [I'], fun _ => ideal_isFiniteType_of_isLocallyNoetherian S _,
       fun k => ?_, hItop, fun k => ?_⟩
     · refine Fin.cases ?_ (fun j => ?_) k
-      · exact (Scheme.IdealSheafData.vanishingIdeal_antimono hDC.le).trans hI0.ge
+      · exact (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono hDC.le).trans hI0.ge
       · simpa [I'] using hIle j
     · refine Fin.cases ?_ (fun j => ?_) k
-      · change flatStratum f F (Scheme.IdealSheafData.vanishingIdeal C) (I 0)
+      · change flatStratum f F (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C) (I 0)
         rw [hI0]
         exact hflat
       · simpa [I'] using hIflat j
@@ -251,7 +253,7 @@ finite ascending chain of quasi-coherent ideal sheaves of finite type, starting 
 — so that the first closed subscheme is a thickening of `S` — and ending at the unit ideal — so
 that the last closed subscheme is empty — such that the pullback of `ℱ` to the fibre product of
 `X` with each locally closed stratum is flat over that stratum. -/
-public theorem exists_flat_stratification_of_isNoetherian {X S : Scheme.{u}} [IsNoetherian S]
+public theorem exists_flat_stratification_of_isNoetherian {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (f : X ⟶ S) (hf : FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation] :
     ∃ (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData),
       Stacks.Thickenings.IsThickening (I 0).subschemeι ∧
@@ -264,11 +266,12 @@ public theorem exists_flat_stratification_of_isNoetherian {X S : Scheme.{u}} [Is
         let U : Z.subscheme.Opens := Z.subschemeι ⁻¹ᵁ V
         let g : U.toScheme ⟶ S := U.ι ≫ Z.subschemeι
         IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
   obtain ⟨t, I, hI0, hIFT, hIle, hItop, hIflat⟩ := exists_noetherian_flat_strata f hf F ⊤
   refine ⟨t, I, ⟨inferInstance, ?_⟩, hIFT, hIle, hItop,
     fun i => flatStratum_to_directFlatStratum f F _ _ (hIflat i)⟩
-  rw [← Set.range_eq_univ, Scheme.IdealSheafData.range_subschemeι, hI0]
+  rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hI0]
   simp
 
 end AlgebraicGeometry
+end Stacks

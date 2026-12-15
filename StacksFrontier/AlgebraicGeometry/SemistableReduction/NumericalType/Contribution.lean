@@ -47,7 +47,9 @@ index.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Negative diagonal entries -/
 
@@ -295,3 +297,4 @@ public lemma contribution_le_genus_sub_one
   exact hle.trans_eq hsum
 
 end AlgebraicGeometry.NumericalType
+end Stacks

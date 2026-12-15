@@ -65,7 +65,7 @@ variable {𝒜 ℬ : Type*} [Category* 𝒜] [Category* ℬ] [Abelian 𝒜] [Pre
 separating family carries separators to separators.** The closure under subobjects is phrased
 as: every monomorphism into `L.obj A` is, up to isomorphism, `L` applied to a morphism into
 `A`. -/
-theorem isSeparator_obj_of_isSeparating
+theorem _root_.Stacks.CategoryTheory.Functor.isSeparator_obj_of_isSeparating
     (hsub : ∀ {A : 𝒜} {S : ℬ} (i : S ⟶ L.obj A) [Mono i],
       ∃ (S' : 𝒜) (i' : S' ⟶ A) (e : L.obj S' ≅ S), e.hom ≫ i = L.map i')
     {P : ObjectProperty ℬ} (hP : P.IsSeparating) (hPL : P ≤ L.essImage)
@@ -102,7 +102,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- Comparison maps of coproducts of copies of one object are natural in the index set. -/
 @[reassoc]
-theorem _root_.CategoryTheory.Limits.map'_comp_sigmaComparison {𝒜 ℬ : Type*} [Category* 𝒜]
+theorem _root_.Stacks.CategoryTheory.Limits.map'_comp_sigmaComparison {𝒜 ℬ : Type*} [Category* 𝒜]
     [Category* ℬ] (Φ : 𝒜 ⥤ ℬ) {α β : Type*} (p : α → β) (M : 𝒜)
     [HasCoproduct fun _ : α ↦ M] [HasCoproduct fun _ : β ↦ M]
     [HasCoproduct fun _ : α ↦ Φ.obj M] [HasCoproduct fun _ : β ↦ Φ.obj M] :
@@ -125,7 +125,7 @@ def presheafFreeYonedaULiftIso (X : C) (M : AddCommGrpCat.{t}) :
   NatIso.ofComponents
     (fun Y ↦ (PreservesCoproduct.iso AddCommGrpCat.uliftFunctor.{s, t}
       (fun _ : (yoneda.obj X).obj Y ↦ M)).symm)
-    (fun {_ _} f ↦ map'_comp_sigmaComparison AddCommGrpCat.uliftFunctor.{s, t}
+    (fun {_ _} f ↦ CategoryTheory.Limits.map'_comp_sigmaComparison AddCommGrpCat.uliftFunctor.{s, t}
       ((yoneda.obj X).map f) M)
 
 variable [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}]
@@ -176,8 +176,8 @@ theorem isSeparator_uliftSheafFunctor_obj [HasSheafify J AddCommGrpCat.{t}]
     {G : Sheaf J AddCommGrpCat.{t}} (hG : IsSeparator G) :
     IsSeparator ((uliftSheafFunctor.{s, t} J).obj G) := by
   have : (uliftSheafFunctor.{s, t} J).Full := (fullyFaithfulUliftSheafFunctor J).full
-  refine (uliftSheafFunctor.{s, t} J).isSeparator_obj_of_isSeparating (fun i _ ↦ ?_)
-    (isSeparating_freeYoneda_ulift.{s, t} J) ?_ hG
+  refine (CategoryTheory.Functor.isSeparator_obj_of_isSeparating (uliftSheafFunctor.{s, t} J) (fun i _ ↦ ?_)
+    (isSeparating_freeYoneda_ulift.{s, t} J)) ?_ hG
   · obtain ⟨S', i', _, e, he⟩ := exists_uliftDescent J i
     exact ⟨S', i', e, he⟩
   · rintro _ ⟨⟨X, _⟩⟩

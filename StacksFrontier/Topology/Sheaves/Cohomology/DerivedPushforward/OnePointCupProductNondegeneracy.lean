@@ -86,7 +86,7 @@ hypotheses are still open.  What is removed here is the dependence of *nonvanish
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedRelativeCupProduct
 open Stacks.Cohomology.DerivedSectionsLeray

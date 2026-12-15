@@ -91,7 +91,7 @@ either.
 
 open CategoryTheory MonoidalCategory CategoryTheory.Limits AlgebraicGeometry Opposite
 open TopologicalSpace
-open Stacks.RingedSpace Stacks.PullbackTensorCoherence RingedSpaceModuleAdjunction
+open Stacks.RingedSpace Stacks.PullbackTensorCoherence _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
@@ -444,9 +444,9 @@ public theorem quadruplePsiHom_app_zero_one (Q : Quadruple f (situationAlgebra A
     ((situationAlgebra A).piece 0) ((laurent Q.L).piece 0) (quadrupleTwistingApp A f Q 0)
     (op U) ((situationAlgebra A).one.eval (op U))) ?_
   refine Eq.trans (congrArg (fun z => (Q.twisting.app 0).val.app
-    ((opensMap (ringedSpaceHom f)).op.obj (op U)) z) ?_)
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op U)) z) ?_)
     (Q.twisting.sectionHom_one (op U))
-  refine Eq.trans (congrArg (fun z => z.val.app ((opensMap (ringedSpaceHom f)).op.obj (op U))
+  refine Eq.trans (congrArg (fun z => z.val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op U))
     (pullbackUnit (ringedSpaceHom f) ((situationAlgebra A).piece 0) (op U)
       ((situationAlgebra A).one.eval (op U))))
     (map_eqToHom_piece f (situationAlgebra A) (mul_one (0 : ℤ)).symm).symm) ?_

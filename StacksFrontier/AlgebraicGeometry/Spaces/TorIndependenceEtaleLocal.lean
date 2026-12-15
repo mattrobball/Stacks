@@ -107,15 +107,17 @@ and then along the étale surjective chart morphisms by Stacks 05VN.
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The canonical comparison of étale local rings is germwise canonical -/
 
@@ -175,7 +177,7 @@ the restriction of a section is the germ of the section. -/
 public theorem etaleLocalRingGerm_comp_map {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {z : GeometricPoint B S hS F} {N M : SmallEtaleNeighborhood z} (h : N ⟶ M) :
     (etaleLocalRingGerm B S hS F z (Opposite.op N)).comp
-        (CommRingCat.Hom.hom (Scheme.Γ.map
+        (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Γ.map
           ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h.hom)).op)) =
       etaleLocalRingGerm B S hS F z (Opposite.op M) :=
   RingHom.ext fun a =>
@@ -680,3 +682,4 @@ public theorem exists_isEtale_surjective_diagram_of_torIndependent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -247,7 +247,7 @@ def pullbackTriangleHom :
     inferInstanceAs ((DerivedCategory.Plus.TStructure.t).IsGE
       ((DerivedCategory.Plus.singleFunctor (Sheaf (smallEtaleTopology Y) Ab.{u + 1}) 0).obj
         E'.X₃) 0)
-  triangleHomOfIsLEOfIsGE DerivedCategory.Plus.TStructure.t
+  CategoryTheory.Pretriangulated.triangleHomOfIsLEOfIsGE DerivedCategory.Plus.TStructure.t
     (mapTriangle_pullback_distinguished e hE)
     (Stacks.DerivedIndexing.singleTrianglePlus_distinguished hE')
     (singlePullbackComp e σ.τ₁) (singlePullbackComp e σ.τ₂) (singlePullbackComp e σ.τ₃)

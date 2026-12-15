@@ -74,13 +74,15 @@ presheaf is étale.
 * [Stacks Project, Tag 042S](https://stacks.math.columbia.edu/tag/042S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatPreimage
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The topological core -/
 
@@ -131,7 +133,7 @@ theorem isGenericPoint_map_of_generalizingMap {α β : Type*} [TopologicalSpace 
 
 section Flat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -195,7 +197,7 @@ end Flat
 
 section Dominance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -253,3 +255,4 @@ end Situation
 end AlgebraicGeometry.Space.FlatPreimage
 
 end
+end Stacks

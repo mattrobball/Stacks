@@ -57,15 +57,17 @@ do too.
 * [Stacks Project, Tag 0GUY](https://stacks.math.columbia.edu/tag/0GUY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of a regular function in the defining ideal of a closed subspace `Z'` of `Y'`, along
 a morphism of charts lying over `f : Y ⟶ Y'`, lies in the defining ideal of the inverse image
@@ -82,20 +84,20 @@ private theorem appTop_mem_definingIdealAt_preimage {Y Y' : AlgebraicSpaces B S 
         isClosedSubspace_preimage B S hS f.hom Z'.val Y'.property Y.property Z'.property⟩ :
         ClosedSubspaces B S hS Y.obj) (op V) := by
   rw [definingIdealAt_preimage B S hS f Z' V]
-  have ha' : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have ha' : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (Z'.property.2.rep.snd U.obj.hom)).op).hom a = 0 := by
     rw [definingIdealAt_eq_ker B S hS Y' Z' U] at ha
     exact ha
   obtain ⟨l, hl⟩ := exists_isPullback_snd_comp B S hS Z'.property.2.rep U.obj.hom p
     (V.obj.hom ≫ f.hom) hp
-  have key := congrArg (fun g => (Scheme.Γ.map g.op).hom a) hl.w
+  have key := congrArg (fun g => (AlgebraicGeometry.Scheme.Γ.map g.op).hom a) hl.w
   simp only [op_comp, Functor.map_comp, CommRingCat.hom_comp] at key
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map l).op).hom
-      ((Scheme.Γ.map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map l).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map
           ((BigFppfOver.toScheme B S hS).map (Z'.property.2.rep.snd U.obj.hom)).op).hom a) =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (Z'.property.2.rep.snd (V.obj.hom ≫ f.hom))).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom a) at key
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom a) at key
   rw [ha', map_zero] at key
   exact key.symm
 
@@ -108,9 +110,9 @@ which it factors through `U`; on the affine chart `U` membership is read off the
 and membership descends along surjective étale morphisms. -/
 private theorem le_of_definingIdealAt_smallBaseChange_le {X Y : AlgebraicSpaces B S hS}
     (π : Y ⟶ X) (hπ : yoneda.relativelyRepresentable π.hom) (Q : SmallEtale B S hS X.obj)
-    (hQs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hQs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf Q.obj.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS π hπ).obj Q).obj.left))
     (Z₁ Z₂ : ClosedSubspaces B S hS Y.obj)
     (h : definingIdealAt B S hS Y Z₂ (op ((smallBaseChange B S hS π hπ).obj Q)) ≤
@@ -147,11 +149,11 @@ any affine morphism to `X` is affine. -/
 private theorem exists_surjective_smallEtale_affine_baseChange {X : AlgebraicSpaces B S hS}
     (hX : IsQuasiCompactSpace B S hS X.obj) :
     ∃ Q : SmallEtale B S hS X.obj, (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf Q.obj.hom ∧
       ∀ {Y : AlgebraicSpaces B S hS} (π : Y ⟶ X) (hπ : yoneda.relativelyRepresentable π.hom),
         IsAffineHom B S hS π.hom →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((smallBaseChange B S hS π hπ).obj Q).obj.left) := by
   obtain ⟨Q₀, φ, hQaff, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
@@ -211,9 +213,9 @@ theorem preimage_eq_of_pushforwardSubmodule_eq_imageSubmodule {X Y Y' : Algebrai
   obtain ⟨Q, hsurj, hQ⟩ := exists_surjective_smallEtale_affine_baseChange hX
   have hU := hQ π hπ hπa
   have hU' := hQ π' hπ' hπ'a
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS π hπ).obj Q).obj.left) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS π' hπ').obj Q).obj.left) := hU'
   have hK := definingIdealAt_preimage_eq_map B S hS ι Z' ((smallBaseChange B S hS π' hπ').obj Q)
     ((smallBaseChange B S hS π hπ).obj Q) (c Q) (hc₂ Q)
@@ -311,9 +313,9 @@ theorem idealZeroLocus_eq_preimage_of_pushforwardSubmodule_eq_imageSubmodule
       ∀ a : chartSectionsRing B S hS Y' ((smallBaseChange B S hS π' hπ').obj Q),
         t.val.app (op Q) a = ((BigFppfOver.toScheme B S hS).map c).appTop.hom a)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (I' : (SheafOfModules.unit (structureRingSheaf B S hS Y')).Submodule)
-    (hI' : I'.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI' : (SheafOfModules.IsQuasicoherentOnSite I'.toSheafOfModules))
     (h : pushforwardSubmodule B S hS π hπ _ I =
       imageSubmodule ((pushforwardSubmodule B S hS π' hπ' _ I').ι ≫ t)) :
     idealZeroLocus B S hS Y I =
@@ -329,3 +331,4 @@ theorem idealZeroLocus_eq_preimage_of_pushforwardSubmodule_eq_imageSubmodule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

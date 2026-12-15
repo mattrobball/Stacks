@@ -63,13 +63,15 @@ subspace topology.
 * [Stacks Project, Tag 03XJ](https://stacks.math.columbia.edu/tag/03XJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -96,7 +98,7 @@ private theorem isClosedNoGeneralization_homeomorph (e : A ≃ₜ C) (a : A) :
 
 end Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -114,10 +116,10 @@ private instance (priority := high) hasPullback_presheaf_isolatedSetFibrePoint
 private theorem isIsolatedPoint_pullback_iff_isQuasiFiniteAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (p : FieldValuedPoint B S hS Y)
-    (w : points B S hS (pullback f (fieldMorphism B S hS Y p))) :
+    (w : points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) :
     IsIsolatedPoint w ↔
       IsQuasiFiniteAt B S hS f
-        (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+        (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
           (pullback.fst f (fieldMorphism B S hS Y p)) w) :=
   (isIsolatedPoint_fieldFibre_iff_isClosedNoGeneralization hX hY f hf p w).trans
     ((isClosedNoGeneralization_fieldFibre_iff_dimensionAtPoint_eq_zero hX hY f hf p w).trans
@@ -126,11 +128,11 @@ private theorem isIsolatedPoint_pullback_iff_isQuasiFiniteAt
 private theorem isClosedNoGeneralization_pullback_iff_isQuasiFiniteAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (p : FieldValuedPoint B S hS Y)
-    (w : points B S hS (pullback f (fieldMorphism B S hS Y p))) :
-    (IsClosed ({w} : Set (points B S hS (pullback f (fieldMorphism B S hS Y p)))) ∧
-        ∀ w' : points B S hS (pullback f (fieldMorphism B S hS Y p)), w' ⤳ w → w' = w) ↔
+    (w : points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) :
+    (IsClosed ({w} : Set (points B S hS (Limits.pullback f (fieldMorphism B S hS Y p)))) ∧
+        ∀ w' : points B S hS (Limits.pullback f (fieldMorphism B S hS Y p)), w' ⤳ w → w' = w) ↔
       IsQuasiFiniteAt B S hS f
-        (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+        (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
           (pullback.fst f (fieldMorphism B S hS Y p)) w) :=
   (isClosedNoGeneralization_fieldFibre_iff_dimensionAtPoint_eq_zero hX hY f hf p w).trans
     (dimensionAtPoint_fieldFibre_eq_zero_iff_isQuasiFiniteAt hX hY f hf p w)
@@ -139,10 +141,10 @@ private theorem topologicalKrullDimAt_pullback_eq_zero_iff_isQuasiFiniteAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (hd : IsDecent B S hS f)
     (p : FieldValuedPoint B S hS Y)
-    (w : points B S hS (pullback f (fieldMorphism B S hS Y p))) :
-    topologicalKrullDimAt (points B S hS (pullback f (fieldMorphism B S hS Y p))) w = 0 ↔
+    (w : points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) :
+    topologicalKrullDimAt (points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) w = 0 ↔
       IsQuasiFiniteAt B S hS f
-        (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+        (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
           (pullback.fst f (fieldMorphism B S hS Y p)) w) :=
   Iff.trans
     ⟨isIsolatedPoint_fieldFibre_of_topologicalKrullDimAt_eq_zero B S hS hX hY f hf hd p w,
@@ -153,7 +155,7 @@ private theorem topologicalKrullDimAt_pullback_eq_zero_iff_isQuasiFiniteAt
 
 private theorem range_pointsMap_pullback_eq_preimage (f : X ⟶ Y) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y) :
-    Set.range (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+    Set.range (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))) =
       pointsMap B S hS X f ⁻¹' {y} := by
   rw [range_pointsMap_fibre_fieldMorphism B S hS f p]
@@ -165,9 +167,9 @@ given that it is a topological embedding. -/
 private noncomputable def setFibreComparison (f : X ⟶ Y) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p)))) :
-    points B S hS (pullback f (fieldMorphism B S hS Y p)) ≃ₜ
+    points B S hS (Limits.pullback f (fieldMorphism B S hS Y p)) ≃ₜ
       ↥(pointsMap B S hS X f ⁻¹' {y}) :=
   hemb.toHomeomorph.trans
     (Homeomorph.setCongr (range_pointsMap_pullback_eq_preimage B S hS f y p hpy))
@@ -175,21 +177,21 @@ private noncomputable def setFibreComparison (f : X ⟶ Y) (y : points B S hS Y)
 private theorem coe_setFibreComparison (f : X ⟶ Y) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))))
-    (w : points B S hS (pullback f (fieldMorphism B S hS Y p))) :
+    (w : points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) :
     (setFibreComparison B S hS f y p hpy hemb w : points B S hS X) =
-      pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p)) w :=
   rfl
 
 private theorem pointsMap_symm_setFibreComparison (f : X ⟶ Y) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))))
     (x : ↥(pointsMap B S hS X f ⁻¹' {y})) :
-    pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+    pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))
         ((setFibreComparison B S hS f y p hpy hemb).symm x) = (x : points B S hS X) := by
   rw [← coe_setFibreComparison B S hS f y p hpy hemb, Homeomorph.apply_symm_apply]
@@ -201,7 +203,7 @@ private theorem isIsolatedPoint_fibre_iff_isQuasiFiniteAt_of_embedding
     (hf : IsLocallyOfFiniteType B S hS f) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))))
     (x : ↥(pointsMap B S hS X f ⁻¹' {y})) :
     IsIsolatedPoint x ↔ IsQuasiFiniteAt B S hS f (x : points B S hS X) := by
@@ -216,7 +218,7 @@ private theorem isClosedNoGeneralization_fibre_iff_isQuasiFiniteAt_of_embedding
     (hf : IsLocallyOfFiniteType B S hS f) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))))
     (x : ↥(pointsMap B S hS X f ⁻¹' {y})) :
     (IsClosed ({x} : Set ↥(pointsMap B S hS X f ⁻¹' {y})) ∧
@@ -233,7 +235,7 @@ private theorem topologicalKrullDimAt_fibre_eq_zero_iff_isQuasiFiniteAt_of_embed
     (hf : IsLocallyOfFiniteType B S hS f) (hd : IsDecent B S hS f) (y : points B S hS Y)
     (p : FieldValuedPoint B S hS Y) (hpy : p.class B S hS Y = y)
     (hemb : Topology.IsEmbedding
-      (pointsMap B S hS (pullback f (fieldMorphism B S hS Y p))
+      (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS Y p))
         (pullback.fst f (fieldMorphism B S hS Y p))))
     (x : ↥(pointsMap B S hS X f ⁻¹' {y})) :
     topologicalKrullDimAt (↥(pointsMap B S hS X f ⁻¹' {y})) x = 0 ↔
@@ -306,3 +308,4 @@ theorem topologicalKrullDimAt_fibre_eq_zero_iff_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

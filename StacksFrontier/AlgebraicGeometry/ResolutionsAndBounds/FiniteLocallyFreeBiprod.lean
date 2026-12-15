@@ -38,15 +38,17 @@ modules over the scheme, so a consumer at that spelling has to ascribe the bipro
 * [Stacks Project, Tag 0FZ0](https://stacks.math.columbia.edu/tag/0FZ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A biproduct of two finite locally free sheaves of modules on a scheme is finite locally
 free.** -/
@@ -60,3 +62,4 @@ theorem isFiniteLocallyFree_biprod (M N : SheafOfModules.{u} X.ringCatSheaf)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

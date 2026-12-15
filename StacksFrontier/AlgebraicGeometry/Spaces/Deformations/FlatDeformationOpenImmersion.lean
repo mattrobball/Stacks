@@ -24,16 +24,18 @@ exactly when `f'` is.
 * [Stacks Project, Tag 0CGX](https://stacks.math.columbia.edu/tag/0CGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being an open immersion is invariant under a flat deformation of algebraic spaces: `f` is an
 open immersion if and only if `f'` is. -/
@@ -53,3 +55,4 @@ theorem isOpenImmersion_iff_of_flatDeformationDiagram (D : FlatDeformationDiagra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

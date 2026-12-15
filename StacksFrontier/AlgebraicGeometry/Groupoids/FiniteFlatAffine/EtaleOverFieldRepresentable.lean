@@ -51,9 +51,10 @@ site.
 * [Stacks Project, Tag 03KX](https://stacks.math.columbia.edu/tag/03KX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u v
 
@@ -326,7 +327,7 @@ theorem isRepresentable_of_etale_over_field
   obtain ⟨U, atlas, I, Y, e, hAtlasSurj, hAtlasEtale, hYaffine, -⟩ :=
     exists_etale_surjective_coproduct_affine_cover B S hS F hF
   -- the affine pieces of the atlas, as objects of the site
-  have hYiSize (i : I) : (Y i).size < B.cutoff := by
+  have hYiSize (i : I) : (AlgebraicGeometry.Scheme.size (Y i)) < B.cutoff := by
     let e' : Y i ⟶ T.obj U := Sigma.ι Y i ≫ e.hom
     have _ : _root_.AlgebraicGeometry.IsOpenImmersion e' := by
       dsimp [e']
@@ -581,3 +582,4 @@ theorem isRepresentable_of_etale_over_field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

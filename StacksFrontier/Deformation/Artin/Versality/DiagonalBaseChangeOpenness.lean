@@ -34,20 +34,21 @@ cutoff), so they cannot serve as hypotheses here.
   category equivalent over the site to `𝒴`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 universe u v w v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Relocalizing the big fppf site and passing to all schemes commute: regarding a scheme over
 `V` as one over `S` and then as a scheme over `S`, or first as a scheme over `V` and then over
 `S`, is the same. -/
-theorem overMap_comp_overPost (V : BigFppfOver B S hS) :
+theorem overMap_comp_overPost (V : AlgebraicGeometry.BigFppfOver B S hS) :
     Over.map V.hom ⋙ Over.post B.inclusion =
       Over.post B.inclusion ⋙ Over.map (B.inclusion.map V.hom) :=
   rfl
@@ -57,20 +58,20 @@ theorem overMap_comp_overPost (V : BigFppfOver B S hS) :
 2-fibre product of `y` and the diagonal, regarded over `V` through its first projection, has
 openness of versality, then it has openness of versality regarded over `S`. -/
 theorem hasOpenVersality_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
     (hopen : HasOpenVersality
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion)) :
     HasOpenVersality
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion) := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion) := by
   have h := hasOpenVersality_comp_overMap (B.inclusion.map V.hom) _ hopen
   rwa [Functor.assoc, ← overMap_comp_overPost, ← Functor.assoc,
-    TwoFibreProductOver.fst_comp_eq] at h
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq] at h
 
 /-- **Axiom `[5]` for a category equivalent to `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳`.** If the
 2-fibre product of `y` and the diagonal has openness of versality over `V` and `Q` is equivalent
@@ -78,18 +79,18 @@ to it over the big fppf site of `S` — for instance the category fibred in sets
 isomorphism classes — then `Q` has openness of versality over `S`. This is axiom `[5]` for the
 functor `Y` in the proof of Stacks 07Y5. -/
 theorem hasOpenVersality_of_equivalenceOver_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
     (hopen : HasOpenVersality
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion))
-    {𝒬 : Type v₂} [Category.{w₂} 𝒬] {Q : 𝒬 ⥤ BigFppfOver B S hS}
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS)
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙ Over.post B.inclusion))
+    {𝒬 : Type v₂} [Category.{w₂} 𝒬] {Q : 𝒬 ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
     HasOpenVersality (Q ⋙ Over.post B.inclusion) :=
   hasOpenVersality_of_equivalenceOver e
     (hasOpenVersality_diagonalBaseChange B S hS 𝒳 V y hopen)
@@ -97,3 +98,4 @@ theorem hasOpenVersality_of_equivalenceOver_diagonalBaseChange
 end Deformation.Artin
 
 end
+end Stacks

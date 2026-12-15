@@ -76,7 +76,7 @@ theorem isStructurallyAcyclic_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec 
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit S.X.ringCatSheaf))) :
-    (S.specialFiberMap pY c hc).IsStructurallyAcyclic := by
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (S.specialFiberMap pY c hc)) := by
   set j := pullback.fst pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))
   set cs := S.specialFiberMap pY c hc
   have sq : IsPullback S.specialFiberι cs c j :=
@@ -86,14 +86,14 @@ theorem isStructurallyAcyclic_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec 
     isZero_firstCohomologyStructureSheaf_fiber_of_isZero_firstDirectImage c y (hdim y)
       ((isZero_firstDirectImageStructureSheaf_iff c).2 hR)
   -- `𝒪_{Y_κ} ⟶ c_κ*𝒪_{X_κ}` is an isomorphism
-  have : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit c) := hO
-  have hepi : Epi (Scheme.Modules.unitToPushforwardUnit cs) := by
+  have : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit c) := hO
+  have hepi : Epi (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) := by
     rw [← sq.isoPullback_hom_snd]
     exact epi_unitToPushforwardUnit_iso_comp _ _
       (epi_unitToPushforwardUnit_of_baseChange c hdim hfib inferInstance j)
-  have hmono : Mono (Scheme.Modules.unitToPushforwardUnit cs) :=
+  have hmono : Mono (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) :=
     S.mono_unitToPushforwardUnit_specialFiberMap pY c hc hO
-  have hiso : IsIso (Scheme.Modules.unitToPushforwardUnit cs) := isIso_of_mono_of_epi _
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) := isIso_of_mono_of_epi _
   -- the special fibre is proper, with fibres of dimension at most one
   have : IsProper cs := MorphismProperty.of_isPullback sq ‹IsProper c›
   have hdims : ∀ y, topologicalKrullDim (cs.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := fun y =>
@@ -101,7 +101,7 @@ theorem isStructurallyAcyclic_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec 
       (S.toRegularModelSituation.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le
   -- `R¹c_κ*𝒪 = 0`, stalk by stalk
   have h1 : IsZero (firstDirectImageStructureSheaf cs) := by
-    refine isZero_of_forall_isZero_stalk _ fun y => ?_
+    refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y => ?_
     obtain ⟨V, hyV, -, huniv⟩ :=
       exists_isOpen_isZero_restrict_firstDirectImage_of_isPullback_of_isZero_cohomologyOne_fiber
         c (j y) (hdim _) (hfib _)
@@ -113,8 +113,8 @@ theorem isStructurallyAcyclic_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec 
       AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_rightDerivedPlus_restrict
         cs W y hyV _ (p := 1) zero_le_one (IsZero.of_iso hz (Functor.mapIso _
           ((Scheme.Modules.restrictFunctorIsoPullback (cs ⁻¹ᵁ W).ι).app _ ≪≫
-            Scheme.Modules.pullbackUnitIso (cs ⁻¹ᵁ W).ι)))
-  exact Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one cs hdims hiso
+            AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (cs ⁻¹ᵁ W).ι)))
+  exact AlgebraicGeometry.Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one cs hdims hiso
     ((isZero_firstDirectImageStructureSheaf_iff cs).1 h1)
 
 end RegularProperModelSituation
@@ -127,14 +127,14 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 regular proper model of `C` and `Y'` proper over `R`. Then `b_κ : Y_κ ⟶ Y'_κ` has
 `𝒪 = b_κ*𝒪` and `Rⁱb_κ*𝒪 = 0` for `i > 0`. -/
 theorem isStructurallyAcyclic_specialMap_of_isContractionOfExceptionalCurve
-    {C Y Y' : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
+    {C Y Y' : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
     (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (q : Y ⟶ Spec (.of R))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c q eY) [IsProper q] (hreg : IsRegular Y) {p' : Y' ⟶ Spec (.of R)}
-    [IsProper p'] {D : Y.IdealSheafData} {b : Y ⟶ Y'} (hb : IsContractionOfExceptionalCurve D b)
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c q eY) [IsProper q] (hreg : AlgebraicGeometry.IsRegular Y) {p' : Y' ⟶ Spec (.of R)}
+    [IsProper p'] {D : Y.IdealSheafData} {b : Y ⟶ Y'} (hb : AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
     (hbp : b ≫ p' = q) :
-    (ContractionUniquenessComplete.specialMap q p' b hbp).IsStructurallyAcyclic := by
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (AlgebraicGeometry.ContractionUniquenessComplete.specialMap q p' b hbp)) := by
   have : IsProper (b ≫ p') := by
     rw [hbp]
     infer_instance
@@ -150,24 +150,24 @@ theorem isStructurallyAcyclic_specialMap_of_isContractionOfExceptionalCurve
 /-- The induction behind `Stacks.Models.ExceptionalContractionSequence.acyc_specialMap`, with the
 hypotheses on the source after the sequence. -/
 theorem ExceptionalContractionSequence.acyc_specialMap_aux {C X Y : Scheme.{u}}
-    {c : C ⟶ Spec (.of K)} [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    {c : C ⟶ Spec (.of K)} [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] {q : Y ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {g : Y ⟶ X} (hs : ExceptionalContractionSequence c q p g) :
-    ∀ (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel c q eY → IsProper q → IsRegular Y →
-      (ContractionUniquenessComplete.specialMap q p g
-        (comp_eq_of_exceptionalContractionSequence hs)).IsStructurallyAcyclic := by
+    ∀ (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel c q eY → IsProper q → AlgebraicGeometry.IsRegular Y →
+      (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (AlgebraicGeometry.ContractionUniquenessComplete.specialMap q p g
+        (comp_eq_of_exceptionalContractionSequence hs))) := by
   induction hs with
-  | refl p => exact fun _ _ _ _ => Scheme.Hom.isStructurallyAcyclic_of_isIso _
+  | refl p => exact fun _ _ _ _ => AlgebraicGeometry.Scheme.Hom.isStructurallyAcyclic_of_isIso _
   | @step X X' Y p p' q g b D k _ eE hE hb hbp e' hmod' hproper' hreg' rest ih =>
     intro eY hmod hprop hreg
     have := hprop
     have := hproper'
-    have := ContractionUniquenessComplete.isProper_specialMap p p' b hbp
-    have : CompactSpace ↥(pullback p' (ContractionUniquenessComplete.closedPoint R)) :=
+    have := AlgebraicGeometry.ContractionUniquenessComplete.isProper_specialMap p p' b hbp
+    have : CompactSpace ↥(Limits.pullback p' (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)) :=
       QuasiCompact.compactSpace_of_compactSpace
-        (pullback.snd p' (ContractionUniquenessComplete.closedPoint R))
-    exact ContractionUniquenessComplete.isStructurallyAcyclic_specialMap_comp p p' q b g hbp
+        (pullback.snd p' (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
+    exact AlgebraicGeometry.ContractionUniquenessComplete.isStructurallyAcyclic_specialMap_comp p p' q b g hbp
       (comp_eq_of_exceptionalContractionSequence rest)
       (isStructurallyAcyclic_specialMap_of_isContractionOfExceptionalCurve c hproj p eY hmod hreg
         hb hbp)
@@ -178,15 +178,15 @@ sequence of contractions of exceptional curves of the first kind between regular
 `C`, with composite `g`. Then the special fibre `g_κ : Y_κ ⟶ X_κ` has `𝒪 = g_κ*𝒪` and
 `Rⁱg_κ*𝒪 = 0` for `i > 0`. -/
 theorem ExceptionalContractionSequence.acyc_specialMap {C X Y : Scheme.{u}}
-    {c : C ⟶ Spec (.of K)} [IsCurve K c] [Smooth c] {q : Y ⟶ Spec (.of R)}
+    {c : C ⟶ Spec (.of K)} [AlgebraicGeometry.IsCurve K c] [Smooth c] {q : Y ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {g : Y ⟶ X} (hs : ExceptionalContractionSequence c q p g)
-    [IsProper q] (_hnod : IsAtWorstNodalOfRelativeDimensionOne q)
+    [IsProper q] (_hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q)
     (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c q eY) (hreg : IsRegular Y) :
-    (ContractionUniquenessComplete.specialMap q p g
-      (comp_eq_of_exceptionalContractionSequence hs)).IsStructurallyAcyclic :=
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c q eY) (hreg : AlgebraicGeometry.IsRegular Y) :
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (AlgebraicGeometry.ContractionUniquenessComplete.specialMap q p g
+      (comp_eq_of_exceptionalContractionSequence hs))) :=
   hs.acyc_specialMap_aux hproj eY hmod inferInstance hreg
 
 end Stacks.Models

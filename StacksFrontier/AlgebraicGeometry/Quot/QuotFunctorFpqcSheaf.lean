@@ -70,17 +70,19 @@ Stacks 09TU consumes.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -98,15 +100,15 @@ include hg
 the pullbacks of the quotient module are flat over the `U i`, hence over `T` along the flat
 morphisms `U i ⟶ T` (Stacks 05VX), and `{X_{U i} ⟶ X_T}` is an fpqc covering. -/
 theorem mem_quotients_of_isFpqcCovering (K₀ : Subobject (D.baseChangeModule T))
-    (hqc : (D.quotientModule T K₀).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)))
     (h : ∀ i, D.quotientPullback (g i) K₀ ∈ D.quotients (U i)) : K₀ ∈ D.quotients T := by
   refine ⟨hqc, ?_⟩
   have := hqc
   refine isFlatOver_of_isFpqcCovering_of_isFlatOver_modulePullback B S hS
     (fun i ↦ D.relativeMap (g i)) (isFpqcCovering_baseChangeMap D.f g hg) (D.projection T) _
     fun i ↦ ?_
-  have hpb : ((modulePullback B S hS (D.relativeMap (g i))).obj
-      (D.quotientModule T K₀)).IsQuasicoherentOnSite :=
+  have hpb : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.relativeMap (g i))).obj
+      (D.quotientModule T K₀))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hqc
   have hflat : IsFlatOver B S hS (D.space (U i)).property (D.projection (U i)).hom
       ((modulePullback B S hS (D.relativeMap (g i))).obj (D.quotientModule T K₀)) :=
@@ -121,7 +123,7 @@ theorem mem_quotients_of_isFpqcCovering (K₀ : Subobject (D.baseChangeModule T)
 /-- **Finite presentation of the quotient descends along an fpqc covering** of the test
 scheme, by Stacks 060V. -/
 theorem mem_finitePresentationQuotients_of_isFpqcCovering (K₀ : Subobject (D.baseChangeModule T))
-    (hqc : (D.quotientModule T K₀).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)))
     (h : ∀ i, D.quotientPullback (g i) K₀ ∈ D.finitePresentationQuotients (U i)) :
     K₀ ∈ D.finitePresentationQuotients T :=
   ⟨D.mem_quotients_of_isFpqcCovering g hg K₀ hqc fun i ↦ (h i).1,
@@ -137,7 +139,7 @@ end Conditions
 /-- The quotients of `Q_{F/X/Y}` have quasi-coherent quotient modules. -/
 theorem isQuasicoherentOnSite_of_mem_quotients (T : SchemesOver D.Y)
     (K : Subobject (D.baseChangeModule T)) (hK : K ∈ D.quotients T) :
-    (D.quotientModule T K).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)) :=
   hK.1
 
 /-- **The sheaf property for the fpqc topology, reduced to the covering presieves.**  A
@@ -149,11 +151,11 @@ theorem quotientSubfunctor_isSheaf_fpqcTopology
     (hQ : ∀ {T' T : SchemesOver D.Y} (m : T' ⟶ T) (K : Subobject (D.baseChangeModule T)),
       K ∈ Q T → D.quotientPullback m K ∈ Q T')
     (hQqc : ∀ (T : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T)), K ∈ Q T →
-      (D.quotientModule T K).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)))
     (hdesc : ∀ {I : Type (u + 1)} {T : SchemesOver D.Y} {U : I → SchemesOver D.Y}
       (g : ∀ i, U i ⟶ T),
       IsFpqcCovering B S hS (fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom) →
-      ∀ K₀ : Subobject (D.baseChangeModule T), (D.quotientModule T K₀).IsQuasicoherentOnSite →
+      ∀ K₀ : Subobject (D.baseChangeModule T), (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)) →
         (∀ i, D.quotientPullback (g i) K₀ ∈ Q (U i)) → K₀ ∈ Q T) :
     Presheaf.IsSheaf (fpqcTopology D.Y) (D.quotientSubfunctor Q hQ) := by
   rw [isSheaf_iff_isSheaf_of_type, fpqcTopology,
@@ -199,7 +201,7 @@ theorem mem_properlySupportedQuotients_of_isFpqcCovering {I : Type v} {T : Schem
     {U : I → SchemesOver D.Y} (g : ∀ i, U i ⟶ T)
     (hg : IsFpqcCovering B S hS fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom)
     (K₀ : Subobject (D.baseChangeModule T))
-    (hqc : (D.quotientModule T K₀).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)))
     (h : ∀ i, D.quotientPullback (g i) K₀ ∈ D.properlySupportedQuotients (U i)) :
     K₀ ∈ D.properlySupportedQuotients T := by
   have hfp : K₀ ∈ D.finitePresentationQuotients T :=
@@ -246,7 +248,7 @@ one. -/
 @[sga "3 IV 6.3" "special case"]
 theorem bigFppfOver_topology_le_fpqcTopology :
     BigFppfOver.topology B S hS ≤
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck := by
   intro U R hR
   obtain ⟨I, W, m, hmR, hflat, hlfp, hsurj⟩ := exists_family_of_mem_topology B S hS hR
   refine GrothendieckTopology.superset_covering _ ?_
@@ -257,14 +259,14 @@ theorem bigFppfOver_topology_le_fpqcTopology :
     rintro _ _ ⟨i⟩
     exact hmR i
   · rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    refine AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨hsurj, fun i ↦ ⟨hflat i, hlfp i⟩⟩
 
 /-- A presheaf of types on the big fppf site of `S` which is an fpqc sheaf is an fppf sheaf. -/
 private theorem isSheaf_fppf_of_isSheaf_fpqc {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (h : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) P) :
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) P) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) P := by
   rw [isSheaf_iff_isSheaf_of_type] at h ⊢
   exact Presieve.isSheaf_of_le _ bigFppfOver_topology_le_fpqcTopology h
@@ -310,13 +312,13 @@ theorem isSheaf_fpqc_totalQuotientFunctor (hc : ModulePushforwardCoherence B S h
     (hQ : ∀ {T' T : SchemesOver D.Y} (m : T' ⟶ T) (K : Subobject (D.baseChangeModule T)),
       K ∈ Q T → D.quotientPullback m K ∈ Q T')
     (hQqc : ∀ (T : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T)), K ∈ Q T →
-      (D.quotientModule T K).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)))
     (hdesc : ∀ {I : Type (u + 1)} {T : SchemesOver D.Y} {U : I → SchemesOver D.Y}
       (g : ∀ i, U i ⟶ T),
       IsFpqcCovering B S hS (fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom) →
-      ∀ K₀ : Subobject (D.baseChangeModule T), (D.quotientModule T K₀).IsQuasicoherentOnSite →
+      ∀ K₀ : Subobject (D.baseChangeModule T), (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)) →
         (∀ i, D.quotientPullback (g i) K₀ ∈ Q (U i)) → K₀ ∈ Q T) :
-    Presheaf.IsSheaf ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck)
+    Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck)
       (D.totalQuotientFunctor hc Q hQ) := by
   rw [isSheaf_iff_isSheaf_of_type,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
@@ -462,11 +464,11 @@ theorem isSheaf_fppf_totalQuotientFunctor (hc : ModulePushforwardCoherence B S h
     (hQ : ∀ {T' T : SchemesOver D.Y} (m : T' ⟶ T) (K : Subobject (D.baseChangeModule T)),
       K ∈ Q T → D.quotientPullback m K ∈ Q T')
     (hQqc : ∀ (T : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T)), K ∈ Q T →
-      (D.quotientModule T K).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)))
     (hdesc : ∀ {I : Type (u + 1)} {T : SchemesOver D.Y} {U : I → SchemesOver D.Y}
       (g : ∀ i, U i ⟶ T),
       IsFpqcCovering B S hS (fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom) →
-      ∀ K₀ : Subobject (D.baseChangeModule T), (D.quotientModule T K₀).IsQuasicoherentOnSite →
+      ∀ K₀ : Subobject (D.baseChangeModule T), (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K₀)) →
         (∀ i, D.quotientPullback (g i) K₀ ∈ Q (U i)) → K₀ ∈ Q T) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (D.totalQuotientFunctor hc Q hQ) :=
   isSheaf_fppf_of_isSheaf_fpqc (D.isSheaf_fpqc_totalQuotientFunctor hc Q hQ hQqc hdesc)
@@ -548,7 +550,7 @@ scheme `(T, h)`.  That presheaf, `AlgebraicGeometry.Space.QuotSituation.quotSite
 satisfies the sheaf property for the fpqc topology of the big fppf site of `S`. -/
 @[stacks 09TT "the Quot functor read on the schemes over S together with its morphism to B"]
 theorem quotSitePresheaf_isSheaf_fpqc :
-    Presheaf.IsSheaf ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck)
+    Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck)
       D.quotSitePresheaf :=
   (Presheaf.isSheaf_of_iso_iff D.quotSitePresheafIsoTotal).2
     (D.toQuotientSituation.isSheaf_fpqc_totalQuotientFunctor (modulePushforwardCoherence B S hS)
@@ -591,3 +593,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

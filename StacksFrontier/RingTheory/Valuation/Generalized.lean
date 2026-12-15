@@ -47,6 +47,7 @@ a direct summand of a finite direct sum of such cyclic modules.
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum
 open Pointwise
 
@@ -677,3 +678,4 @@ theorem finitePresentation_summand_fin_directSum_quotient_span_singleton
   change p' (E.symm (E (i' m))) = m
   rw [LinearEquiv.symm_apply_apply]
   exact LinearMap.congr_fun hpi' m
+end Stacks

@@ -73,13 +73,15 @@ no progress there, while a proof term is checked up to definitional equality.
 * [Stacks Project, Tag 050R](https://stacks.math.columbia.edu/tag/050R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.CartesianMonoidalCategory
+open scoped _root_.CategoryTheory.CartesianMonoidalCategory
 
-open scoped MonoidalCategory
+open scoped _root_.CategoryTheory.MonoidalCategory
 
 universe vC uC
 
@@ -88,45 +90,45 @@ variable {C : Type uC} [Category.{vC} C] [CartesianMonoidalCategory C] {X : C}
 /-- The left unit axiom of a monoid object, from its form as an identity between morphisms out
 of the object itself. -/
 theorem one_mul_of_lift (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X)
-    (h : lift (toUnit X ≫ one) (𝟙 X) ≫ mul = 𝟙 X) : one ▷ X ≫ mul = (λ_ X).hom := by
-  have hl : (λ_ X).inv = lift (toUnit X) (𝟙 X) := by refine hom_ext _ _ ?_ ?_ <;> simp
+    (h : CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.toUnit X ≫ one) (𝟙 X) ≫ mul = 𝟙 X) : one ▷ X ≫ mul = (λ_ X).hom := by
+  have hl : (λ_ X).inv = CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.toUnit X) (𝟙 X) := by refine CategoryTheory.CartesianMonoidalCategory.hom_ext _ _ ?_ ?_ <;> simp
   refine (cancel_epi (λ_ X).inv).1 ?_
-  rw [← Category.assoc, hl, lift_whiskerRight, h]
+  rw [← Category.assoc, hl, CategoryTheory.CartesianMonoidalCategory.lift_whiskerRight, h]
   simp
 
 /-- The right unit axiom of a monoid object, from its form as an identity between morphisms out
 of the object itself. -/
 theorem mul_one_of_lift (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X)
-    (h : lift (𝟙 X) (toUnit X ≫ one) ≫ mul = 𝟙 X) : X ◁ one ≫ mul = (ρ_ X).hom := by
-  have hl : (ρ_ X).inv = lift (𝟙 X) (toUnit X) := by refine hom_ext _ _ ?_ ?_ <;> simp
+    (h : CategoryTheory.CartesianMonoidalCategory.lift (𝟙 X) (SemiCartesianMonoidalCategory.toUnit X ≫ one) ≫ mul = 𝟙 X) : X ◁ one ≫ mul = (ρ_ X).hom := by
+  have hl : (ρ_ X).inv = CategoryTheory.CartesianMonoidalCategory.lift (𝟙 X) (SemiCartesianMonoidalCategory.toUnit X) := by refine CategoryTheory.CartesianMonoidalCategory.hom_ext _ _ ?_ ?_ <;> simp
   refine (cancel_epi (ρ_ X).inv).1 ?_
-  rw [← Category.assoc, hl, lift_whiskerLeft, h]
+  rw [← Category.assoc, hl, CategoryTheory.CartesianMonoidalCategory.lift_whiskerLeft, h]
   simp
 
 /-- Whiskering on the right is a lift. -/
 theorem whiskerRight_eq_lift (mul : X ⊗ X ⟶ X) :
-    mul ▷ X = lift (fst (X ⊗ X) X ≫ mul) (snd (X ⊗ X) X) := by
-  refine hom_ext _ _ ?_ ?_ <;> simp
+    mul ▷ X = CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ mul) (SemiCartesianMonoidalCategory.snd (X ⊗ X) X) := by
+  refine CategoryTheory.CartesianMonoidalCategory.hom_ext _ _ ?_ ?_ <;> simp
 
 /-- The second projection out of the associator is a lift. -/
 theorem associator_hom_comp_snd (X : C) :
-    (α_ X X X).hom ≫ snd X (X ⊗ X) = lift (fst (X ⊗ X) X ≫ snd X X) (snd (X ⊗ X) X) := by
-  refine hom_ext _ _ ?_ ?_ <;> simp
+    (α_ X X X).hom ≫ SemiCartesianMonoidalCategory.snd X (X ⊗ X) = CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ SemiCartesianMonoidalCategory.snd X X) (SemiCartesianMonoidalCategory.snd (X ⊗ X) X) := by
+  refine CategoryTheory.CartesianMonoidalCategory.hom_ext _ _ ?_ ?_ <;> simp
 
 /-- The associator followed by whiskering on the left is a lift. -/
 theorem associator_hom_comp_whiskerLeft_eq_lift (mul : X ⊗ X ⟶ X) :
     (α_ X X X).hom ≫ X ◁ mul =
-      lift (fst (X ⊗ X) X ≫ fst X X)
-        (lift (fst (X ⊗ X) X ≫ snd X X) (snd (X ⊗ X) X) ≫ mul) := by
-  refine hom_ext _ _ ?_ ?_
-  · rw [Category.assoc, whiskerLeft_fst, associator_hom_fst, lift_fst]
-  · rw [Category.assoc, whiskerLeft_snd, ← Category.assoc, associator_hom_comp_snd, lift_snd]
+      CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ SemiCartesianMonoidalCategory.fst X X)
+        (CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ SemiCartesianMonoidalCategory.snd X X) (SemiCartesianMonoidalCategory.snd (X ⊗ X) X) ≫ mul) := by
+  refine CategoryTheory.CartesianMonoidalCategory.hom_ext _ _ ?_ ?_
+  · rw [Category.assoc, CategoryTheory.CartesianMonoidalCategory.whiskerLeft_fst, CategoryTheory.CartesianMonoidalCategory.associator_hom_fst, CategoryTheory.CartesianMonoidalCategory.lift_fst]
+  · rw [Category.assoc, CategoryTheory.CartesianMonoidalCategory.whiskerLeft_snd, ← Category.assoc, associator_hom_comp_snd, CategoryTheory.CartesianMonoidalCategory.lift_snd]
 
 /-- The associativity axiom of a monoid object, from its form as an identity between lifts. -/
 theorem mul_assoc_of_lift (mul : X ⊗ X ⟶ X)
-    (h : lift (fst (X ⊗ X) X ≫ mul) (snd (X ⊗ X) X) ≫ mul =
-      lift (fst (X ⊗ X) X ≫ fst X X)
-        (lift (fst (X ⊗ X) X ≫ snd X X) (snd (X ⊗ X) X) ≫ mul) ≫ mul) :
+    (h : CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ mul) (SemiCartesianMonoidalCategory.snd (X ⊗ X) X) ≫ mul =
+      CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ SemiCartesianMonoidalCategory.fst X X)
+        (CategoryTheory.CartesianMonoidalCategory.lift (SemiCartesianMonoidalCategory.fst (X ⊗ X) X ≫ SemiCartesianMonoidalCategory.snd X X) (SemiCartesianMonoidalCategory.snd (X ⊗ X) X) ≫ mul) ≫ mul) :
     mul ▷ X ≫ mul = (α_ X X X).hom ≫ X ◁ mul ≫ mul := by
   rw [whiskerRight_eq_lift, ← Category.assoc, associator_hom_comp_whiskerLeft_eq_lift]
   exact h
@@ -134,16 +136,17 @@ theorem mul_assoc_of_lift (mul : X ⊗ X ⟶ X)
 end CategoryTheory.CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks is determined by its underlying functor. -/
 theorem algebraicStacksHom_ext {X Y : AlgebraicStacks.{u, w} B S hS} {a b : X ⟶ Y}
     (h : a.hom.hom.toFunctor = b.hom.hom.toFunctor) : a = b :=
   Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' h))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' h))
 
 /-- The associator of the 2-category of algebraic stacks is an identity 2-morphism. -/
 theorem stackAssociator_inv_eq_id {X Y Z W : AlgebraicStacks.{u, w} B S hS} (a : X ⟶ Y)
@@ -197,8 +200,8 @@ theorem id_comm_eq_eqToHom (F : SpacesOverStack B S hS 𝒳) (h : F.map = 𝟙 F
 equal comparison 2-morphisms have the same isomorphism class. -/
 theorem homMk_eq_of_comm_eq {F G : SpacesOverStack B S hS 𝒳} (f g : F ⟶ G) (hm : f.map = g.map)
     (h : f.comm ≫ eqToHom (congrArg (fun t => t ≫ G.map) hm) = g.comm) :
-    IsoClassCategory.homMk f = IsoClassCategory.homMk g :=
-  IsoClassCategory.homMk_eq_of_iso
+    CategoryTheory.Bicategory.IsoClassCategory.homMk f = CategoryTheory.Bicategory.IsoClassCategory.homMk g :=
+  CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso
     { hom := ⟨eqToHom hm,
         (congrArg (fun t => f.comm ≫ t) (Bicategory.eqToHom_whiskerRight hm G.map)).trans h⟩
       inv := ⟨eqToHom hm.symm,
@@ -218,7 +221,7 @@ isomorphism class.** -/
 theorem homMk_eq_of_comm_eqToHom {F G : SpacesOverStack B S hS 𝒳} {f g : F ⟶ G}
     (hm : f.map = g.map) (hf' : F.map = f.map ≫ G.map) (hg' : F.map = g.map ≫ G.map)
     (hf : f.comm = eqToHom hf') (hg : g.comm = eqToHom hg') :
-    IsoClassCategory.homMk f = IsoClassCategory.homMk g :=
+    CategoryTheory.Bicategory.IsoClassCategory.homMk f = CategoryTheory.Bicategory.IsoClassCategory.homMk g :=
   homMk_eq_of_map_eq B S hS f g hm
     ((congrArg (fun t => t ≫ (eqToIso hm).hom ▷ G.map) hf).trans
       ((congrArg (fun t => eqToHom hf' ≫ t) (Bicategory.eqToHom_whiskerRight hm G.map)).trans
@@ -253,8 +256,8 @@ noncomputable def relativeInertiaPairIdNeutralHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.pairIdNeutral f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.pairIdNeutral f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `⟨e ∘ π, id⟩ : I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. -/
@@ -263,8 +266,8 @@ noncomputable def relativeInertiaPairNeutralIdHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.pairNeutralId f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.pairNeutralId f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `⟨id, i⟩ : I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. -/
@@ -273,8 +276,8 @@ noncomputable def relativeInertiaPairIdInverseHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.pairIdInverse f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.pairIdInverse f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `⟨i, id⟩ : I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. -/
@@ -283,8 +286,8 @@ noncomputable def relativeInertiaPairInverseIdHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.pairInverseId f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.pairInverseId f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `c × id : (I ×_𝒳 I) ×_𝒳 I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. -/
@@ -294,8 +297,8 @@ noncomputable def relativeInertiaCompFstPairHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.compFstPair f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.compFstPair f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `(id × c) ∘ assoc : (I ×_𝒳 I) ×_𝒳 I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. -/
@@ -305,8 +308,8 @@ noncomputable def relativeInertiaIdCompPairHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.idCompPair f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.idCompPair f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := 𝟙 _
 
 /-- `(pr₂, pr₃) : (I ×_𝒳 I) ×_𝒳 I ⟶ I ×_𝒳 I` as a 1-morphism of `Spaces/𝒳`. Its comparison
@@ -318,8 +321,8 @@ noncomputable def relativeInertiaMidPairHom (f : 𝒳 ⟶ 𝒴) :
       prodObj B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f) where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.midPair f.hom.hom.toFunctor 𝒳.val.val.p
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. })
+    { toFunctor := CategoryTheory.RelativeInertia.midPair f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. })
   comm := (prodFst B S hS (prodObj B S hS (relativeInertiaOverStack B S hS f)
       (relativeInertiaOverStack B S hS f)) (relativeInertiaOverStack B S hS f)).map ◁
     (prodSnd B S hS (relativeInertiaOverStack B S hS f)
@@ -394,9 +397,9 @@ theorem pairInverseId_whiskerLeft_prodSnd_comm (f : 𝒳 ⟶ 𝒴) :
 
 /-- `⟨e ∘ π, id⟩` has first projection `e ∘ π`. -/
 theorem homMk_pairNeutralId_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
       ≫ prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
         (relativeInertiaOverStack B S hS f) ≫ relativeInertiaOneHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (SpacesOverStack.comp_comm_eq_eqToHom
     B S hS _ _ rfl rfl rfl rfl _) (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl
@@ -404,9 +407,9 @@ theorem homMk_pairNeutralId_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
 
 /-- `⟨e ∘ π, id⟩` has second projection the identity. -/
 theorem homMk_pairNeutralId_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
       ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (comp_prodSnd_comm_eq_eqToHom B S hS
     _ rfl rfl rfl (pairNeutralId_whiskerLeft_prodSnd_comm B S hS f) _)
@@ -414,29 +417,29 @@ theorem homMk_pairNeutralId_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
 
 /-- **The left unit law for the composition law**, as an equality of isomorphism classes. -/
 theorem homMk_pairNeutralId_comp_mul (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom B S hS f
       ≫ relativeInertiaMulHom B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS (algebraicStacksHom_ext B S hS
-      (RelativeInertia.composition_pairNeutralId f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
+      (CategoryTheory.RelativeInertia.composition_pairNeutralId f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
         (SpacesOverStack.id_comm_eq_eqToHom B S hS _ _)
 
 /-- `⟨id, e ∘ π⟩` has first projection the identity. -/
 theorem homMk_pairIdNeutral_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
       ≫ prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (SpacesOverStack.comp_comm_eq_eqToHom
     B S hS _ _ rfl rfl rfl rfl _) (SpacesOverStack.id_comm_eq_eqToHom B S hS _ _)
 
 /-- `⟨id, e ∘ π⟩` has second projection `e ∘ π`. -/
 theorem homMk_pairIdNeutral_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
       ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
         (relativeInertiaOverStack B S hS f) ≫ relativeInertiaOneHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (comp_prodSnd_comm_eq_eqToHom B S hS
     _ rfl rfl rfl (pairIdNeutral_whiskerLeft_prodSnd_comm B S hS f) _)
@@ -444,28 +447,28 @@ theorem homMk_pairIdNeutral_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
 
 /-- **The right unit law for the composition law**, as an equality of isomorphism classes. -/
 theorem homMk_pairIdNeutral_comp_mul (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom B S hS f
       ≫ relativeInertiaMulHom B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS (algebraicStacksHom_ext B S hS
-      (RelativeInertia.composition_pairIdNeutral f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
+      (CategoryTheory.RelativeInertia.composition_pairIdNeutral f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
         (SpacesOverStack.id_comm_eq_eqToHom B S hS _ _)
 
 /-- `⟨i, id⟩` has first projection the inverse. -/
 theorem homMk_pairInverseId_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
       ≫ prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) :=
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (SpacesOverStack.comp_comm_eq_eqToHom
     B S hS _ _ rfl rfl rfl rfl _) rfl
 
 /-- `⟨i, id⟩` has second projection the identity. -/
 theorem homMk_pairInverseId_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
       ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (comp_prodSnd_comm_eq_eqToHom B S hS
     _ rfl rfl rfl (pairInverseId_whiskerLeft_prodSnd_comm B S hS f) _)
@@ -473,48 +476,48 @@ theorem homMk_pairInverseId_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
 
 /-- **The left inverse law for the composition law**, as an equality of isomorphism classes. -/
 theorem homMk_pairInverseId_comp_mul (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom B S hS f
       ≫ relativeInertiaMulHom B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
         (relativeInertiaOverStack B S hS f) ≫ relativeInertiaOneHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS (algebraicStacksHom_ext B S hS
-      (RelativeInertia.composition_pairInverseId f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
+      (CategoryTheory.RelativeInertia.composition_pairInverseId f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
 
 /-- `⟨id, i⟩` has first projection the identity. -/
 theorem homMk_pairIdInverse_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
       ≫ prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (𝟙 (relativeInertiaOverStack B S hS f))
         :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (SpacesOverStack.comp_comm_eq_eqToHom
     B S hS _ _ rfl rfl rfl rfl _) (SpacesOverStack.id_comm_eq_eqToHom B S hS _ _)
 
 /-- `⟨id, i⟩` has second projection the inverse. -/
 theorem homMk_pairIdInverse_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
       ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) :=
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (comp_prodSnd_comm_eq_eqToHom B S hS
     _ rfl rfl rfl (pairIdInverse_whiskerLeft_prodSnd_comm B S hS f) _) rfl
 
 /-- **The right inverse law for the composition law**, as an equality of isomorphism classes. -/
 theorem homMk_pairIdInverse_comp_mul (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom B S hS f
       ≫ relativeInertiaMulHom B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
         (relativeInertiaOverStack B S hS f) ≫ relativeInertiaOneHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS (algebraicStacksHom_ext B S hS
-      (RelativeInertia.composition_pairIdInverse f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
+      (CategoryTheory.RelativeInertia.composition_pairIdInverse f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
 
 /-- `c × id` has first projection `c` on the first two factors. -/
 theorem homMk_compFstPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f
       ≫ prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
         (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
         (relativeInertiaOverStack B S hS f) ≫ relativeInertiaMulHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS rfl rfl rfl (SpacesOverStack.comp_comm_eq_eqToHom
@@ -523,9 +526,9 @@ theorem homMk_compFstPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
 
 /-- `(id × c) ∘ assoc` has first projection the first factor. -/
 theorem homMk_idCompPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f ≫
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f ≫
       prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
         (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
         (relativeInertiaOverStack B S hS f) ≫ prodFst B S hS (relativeInertiaOverStack B S hS f)
         (relativeInertiaOverStack B S hS f)) :=
@@ -535,12 +538,12 @@ theorem homMk_idCompPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
 
 /-- **The associativity law for the composition law**, as an equality of isomorphism classes. -/
 theorem homMk_compFstPair_comp_mul (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f
       ≫ relativeInertiaMulHom B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f
         ≫ relativeInertiaMulHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eqToHom B S hS (algebraicStacksHom_ext B S hS
-      (RelativeInertia.composition_assoc f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
+      (CategoryTheory.RelativeInertia.composition_assoc f.hom.hom.toFunctor 𝒳.val.val.p)) rfl rfl
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
         (SpacesOverStack.comp_comm_eq_eqToHom B S hS _ _ rfl rfl rfl rfl _)
 
@@ -583,10 +586,10 @@ theorem compFstPair_comp_prodSnd_comm (f : 𝒳 ⟶ 𝒴) :
 
 /-- `c × id` has second projection the third factor. -/
 theorem homMk_compFstPair_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
         (relativeInertiaCompFstPairHom B S hS f ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f)
           (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodSnd B S hS (prodObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodSnd B S hS (prodObj B S hS
         (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
         (relativeInertiaOverStack B S hS f)) :=
   SpacesOverStack.homMk_eq_of_comm_eq B S hS
@@ -594,7 +597,7 @@ theorem homMk_compFstPair_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
       (relativeInertiaOverStack B S hS f)) (prodSnd B S hS (prodObj B S hS
       (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
       (relativeInertiaOverStack B S hS f))
-    (algebraicStacksHom_ext B S hS (RelativeInertia.compFstPair_comp_snd f.hom.hom.toFunctor
+    (algebraicStacksHom_ext B S hS (CategoryTheory.RelativeInertia.compFstPair_comp_snd f.hom.hom.toFunctor
       𝒳.val.val.p))
     ((Category.comp_id _).trans (compFstPair_comp_prodSnd_comm B S hS f))
 
@@ -629,9 +632,9 @@ theorem midPair_comp_prodSnd_comm (f : 𝒳 ⟶ 𝒴) :
 
 /-- `(pr₂, pr₃)` has first projection the second factor. -/
 theorem homMk_midPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f ≫
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f ≫
       prodFst B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodFst B S hS (prodObj B S hS
       (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
       (relativeInertiaOverStack B S hS f) ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f)
       (relativeInertiaOverStack B S hS f)) :=
@@ -641,15 +644,15 @@ theorem homMk_midPair_comp_prodFst (f : 𝒳 ⟶ 𝒴) :
       (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
       (relativeInertiaOverStack B S hS f) ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f)
       (relativeInertiaOverStack B S hS f))
-    (algebraicStacksHom_ext B S hS (RelativeInertia.midPair_comp_fst f.hom.hom.toFunctor
+    (algebraicStacksHom_ext B S hS (CategoryTheory.RelativeInertia.midPair_comp_fst f.hom.hom.toFunctor
       𝒳.val.val.p))
     ((Category.comp_id _).trans (midPair_comp_prodFst_comm B S hS f))
 
 /-- `(pr₂, pr₃)` has second projection the third factor. -/
 theorem homMk_midPair_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f ≫
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f ≫
       prodSnd B S hS (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodSnd B S hS (prodObj B S hS
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (prodSnd B S hS (prodObj B S hS
       (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
       (relativeInertiaOverStack B S hS f)) :=
   SpacesOverStack.homMk_eq_of_comm_eq B S hS
@@ -657,7 +660,7 @@ theorem homMk_midPair_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
       (relativeInertiaOverStack B S hS f)) (prodSnd B S hS (prodObj B S hS
       (relativeInertiaOverStack B S hS f) (relativeInertiaOverStack B S hS f))
       (relativeInertiaOverStack B S hS f))
-    (algebraicStacksHom_ext B S hS (RelativeInertia.midPair_comp_snd f.hom.hom.toFunctor
+    (algebraicStacksHom_ext B S hS (CategoryTheory.RelativeInertia.midPair_comp_snd f.hom.hom.toFunctor
       𝒳.val.val.p))
     ((Category.comp_id _).trans (midPair_comp_prodSnd_comm B S hS f))
 
@@ -679,43 +682,43 @@ theorem idCompPair_comp_prodSnd_comm (f : 𝒳 ⟶ 𝒴) :
 
 /-- `(id × c) ∘ assoc` has second projection `c` on the last two factors. -/
 theorem homMk_idCompPair_comp_prodSnd (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
         (relativeInertiaIdCompPairHom B S hS f ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f)
           (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
         (relativeInertiaMidPairHom B S hS f ≫ relativeInertiaMulHom B S hS f) :=
   SpacesOverStack.homMk_eq_of_comm_eq B S hS
     (relativeInertiaIdCompPairHom B S hS f ≫ prodSnd B S hS (relativeInertiaOverStack B S hS f)
       (relativeInertiaOverStack B S hS f))
     (relativeInertiaMidPairHom B S hS f ≫ relativeInertiaMulHom B S hS f)
-    (algebraicStacksHom_ext B S hS (RelativeInertia.idCompPair_comp_snd f.hom.hom.toFunctor
+    (algebraicStacksHom_ext B S hS (CategoryTheory.RelativeInertia.idCompPair_comp_snd f.hom.hom.toFunctor
       𝒳.val.val.p))
     ((Category.comp_id _).trans (idCompPair_comp_prodSnd_comm B S hS f))
 
 section GroupObject
 
 open scoped MonoidalCategory
-open CartesianMonoidalCategory
+open CartesianMonoidalCategory _root_.Stacks.CategoryTheory.CartesianMonoidalCategory
 
 /-- The neutral element composed with the map to the terminal object is the unit of the
 group object, followed by `toUnit`. -/
 private theorem homMk_toTerminalObj_comp_one (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS
       (relativeInertiaOverStack B S hS f) ≫ relativeInertiaOneHom B S hS f) =
-      toUnit (IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫
-        IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f) :=
-  congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-    (relativeInertiaOneHom B S hS f)) (toUnit_unique (IsoClassCategory.homMk (C :=
+      toUnit (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫
+        CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f) :=
+  congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    (relativeInertiaOneHom B S hS f)) (toUnit_unique (CategoryTheory.Bicategory.IsoClassCategory.homMk (C :=
     SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS (relativeInertiaOverStack B S hS f)))
-    (toUnit (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))
+    (toUnit (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))
 
 /-- `⟨e ∘ π, id⟩` is the lift of the neutral element and the identity. -/
 theorem homMk_pairNeutralId_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairNeutralIdHom
       B S hS f) =
-      lift (toUnit (IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫
-        IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f)) (𝟙
-        (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))) :=
+      lift (toUnit (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫
+        CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f)) (𝟙
+        (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_pairNeutralId_comp_prodFst B S hS f).trans
       ((homMk_toTerminalObj_comp_one B S hS f).trans (lift_fst _ _).symm))
@@ -723,10 +726,10 @@ theorem homMk_pairNeutralId_eq_lift (f : 𝒳 ⟶ 𝒴) :
 
 /-- `⟨id, e ∘ π⟩` is the lift of the identity and the neutral element. -/
 theorem homMk_pairIdNeutral_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdNeutralHom
       B S hS f) =
-      lift (𝟙 (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))) (toUnit
-        (IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫ IsoClassCategory.homMk (C :=
+      lift (𝟙 (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))) (toUnit
+        (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C :=
         SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f)) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_pairIdNeutral_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
@@ -735,9 +738,9 @@ theorem homMk_pairIdNeutral_eq_lift (f : 𝒳 ⟶ 𝒴) :
 
 /-- `⟨i, id⟩` is the lift of the inverse and the identity. -/
 theorem homMk_pairInverseId_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom
-      B S hS f) = lift (IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-      (relativeInertiaInvHom B S hS f)) (𝟙 (IsoClassCategory.mk (relativeInertiaOverStack
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairInverseIdHom
+      B S hS f) = lift (CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+      (relativeInertiaInvHom B S hS f)) (𝟙 (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
         B S hS f))) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_pairInverseId_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
@@ -745,23 +748,23 @@ theorem homMk_pairInverseId_eq_lift (f : 𝒳 ⟶ 𝒴) :
 
 /-- `⟨id, i⟩` is the lift of the identity and the inverse. -/
 theorem homMk_pairIdInverse_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom
-      B S hS f) = lift (𝟙 (IsoClassCategory.mk (relativeInertiaOverStack B S hS f)))
-      (IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f)) :=
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaPairIdInverseHom
+      B S hS f) = lift (𝟙 (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)))
+      (CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f)) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_pairIdInverse_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
     ((homMk_pairIdInverse_comp_prodSnd B S hS f).trans (lift_snd _ _).symm)
 
 /-- `c × id` is the lift of `pr₁ ≫ c` and `pr₂`. -/
 theorem homMk_compFstPair_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f)
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaCompFstPairHom B S hS f)
       =
-      lift (fst (IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ IsoClassCategory.mk
-        (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk (relativeInertiaOverStack
-          B S hS f)) ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom
-          B S hS f)) (snd (IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗
-            IsoClassCategory.mk
-        (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk (relativeInertiaOverStack
+      lift (fst (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ CategoryTheory.Bicategory.IsoClassCategory.mk
+        (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
+          B S hS f)) ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom
+          B S hS f)) (snd (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗
+            CategoryTheory.Bicategory.IsoClassCategory.mk
+        (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
           B S hS f))) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_compFstPair_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
@@ -769,13 +772,13 @@ theorem homMk_compFstPair_eq_lift (f : 𝒳 ⟶ 𝒴) :
 
 /-- `(pr₂, pr₃)` is the lift of `pr₁ ≫ pr₂` and `pr₂`. -/
 theorem homMk_midPair_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f) =
-      lift (fst (IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ IsoClassCategory.mk
-        (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk (relativeInertiaOverStack
-          B S hS f)) ≫ snd (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))
-          (IsoClassCategory.mk
-        (relativeInertiaOverStack B S hS f))) (snd (IsoClassCategory.mk (relativeInertiaOverStack
-          B S hS f) ⊗ IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f) =
+      lift (fst (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ CategoryTheory.Bicategory.IsoClassCategory.mk
+        (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
+          B S hS f)) ≫ snd (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))
+          (CategoryTheory.Bicategory.IsoClassCategory.mk
+        (relativeInertiaOverStack B S hS f))) (snd (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
+          B S hS f) ⊗ CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk
         (relativeInertiaOverStack B S hS f))) :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_midPair_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
@@ -783,14 +786,14 @@ theorem homMk_midPair_eq_lift (f : 𝒳 ⟶ 𝒴) :
 
 /-- `(id × c) ∘ assoc` is the lift of `pr₁ ≫ pr₁` and `(pr₂, pr₃) ≫ c`. -/
 theorem homMk_idCompPair_eq_lift (f : 𝒳 ⟶ 𝒴) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f) =
-      lift (fst (IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ IsoClassCategory.mk
-        (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk (relativeInertiaOverStack
-          B S hS f)) ≫ fst (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))
-          (IsoClassCategory.mk
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaIdCompPairHom B S hS f) =
+      lift (fst (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗ CategoryTheory.Bicategory.IsoClassCategory.mk
+        (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
+          B S hS f)) ≫ fst (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))
+          (CategoryTheory.Bicategory.IsoClassCategory.mk
         (relativeInertiaOverStack B S hS f)))
-        (IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f)
-          ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f))
+        (CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMidPairHom B S hS f)
+          ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f))
             :=
   SpacesOverStack.prod_hom_ext B S hS _ _
     ((homMk_idCompPair_comp_prodFst B S hS f).trans (lift_fst _ _).symm)
@@ -803,74 +806,75 @@ spaces (Stacks 04ZQ): its multiplication is the composition law
 is the neutral element `e : 𝒳 ⟶ I_{𝒳/𝒴}`, `x ↦ (x, id_x)`, and its inverse is
 `i : (x, α) ↦ (x, α⁻¹)`. -/
 @[instance_reducible, stacks 050R]
-noncomputable def relativeInertiaGrpObj (f : 𝒳 ⟶ 𝒴) : GrpObj (IsoClassCategory.mk
+noncomputable def relativeInertiaGrpObj (f : 𝒳 ⟶ 𝒴) : GrpObj (CategoryTheory.Bicategory.IsoClassCategory.mk
   (relativeInertiaOverStack B S hS f)) where
-  one := IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f)
-  mul := IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f)
-  inv := IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f)
+  one := CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f)
+  mul := CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f)
+  inv := CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f)
   one_mul := one_mul_of_lift _ _
-    ((congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    ((congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
       (relativeInertiaMulHom B S hS f)) (homMk_pairNeutralId_eq_lift B S hS f).symm).trans
       (homMk_pairNeutralId_comp_mul B S hS f))
   mul_one := mul_one_of_lift _ _
-    ((congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    ((congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
       (relativeInertiaMulHom B S hS f)) (homMk_pairIdNeutral_eq_lift B S hS f).symm).trans
       (homMk_pairIdNeutral_comp_mul B S hS f))
   mul_assoc := mul_assoc_of_lift _
-    ((congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    ((congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
       (relativeInertiaMulHom B S hS f)) (homMk_compFstPair_eq_lift B S hS f).symm).trans
       ((homMk_compFstPair_comp_mul B S hS f).trans
-        ((congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+        ((congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
           (relativeInertiaMulHom B S hS f)) (homMk_idCompPair_eq_lift B S hS f)).trans
-          (congrArg (fun t => lift (fst (IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗
-            IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk
-            (relativeInertiaOverStack B S hS f)) ≫ fst (IsoClassCategory.mk
-            (relativeInertiaOverStack B S hS f)) (IsoClassCategory.mk (relativeInertiaOverStack
+          (congrArg (fun t => lift (fst (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f) ⊗
+            CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk
+            (relativeInertiaOverStack B S hS f)) ≫ fst (CategoryTheory.Bicategory.IsoClassCategory.mk
+            (relativeInertiaOverStack B S hS f)) (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack
               B S hS f)))
-              (t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom
-                B S hS f)) ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+              (t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom
+                B S hS f)) ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
                 (relativeInertiaMulHom B S hS f)) (homMk_midPair_eq_lift B S hS f)))))
   left_inv :=
-    (congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    (congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
       (relativeInertiaMulHom B S hS f)) (homMk_pairInverseId_eq_lift B S hS f).symm).trans
       ((homMk_pairInverseId_comp_mul B S hS f).trans
-        (congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-          (relativeInertiaOneHom B S hS f)) (toUnit_unique (IsoClassCategory.homMk (C :=
+        (congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+          (relativeInertiaOneHom B S hS f)) (toUnit_unique (CategoryTheory.Bicategory.IsoClassCategory.homMk (C :=
           SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS (relativeInertiaOverStack B S hS f)))
-          (toUnit (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))))
+          (toUnit (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))))
   right_inv :=
-    (congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    (congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
       (relativeInertiaMulHom B S hS f)) (homMk_pairIdInverse_eq_lift B S hS f).symm).trans
       ((homMk_pairIdInverse_comp_mul B S hS f).trans
-        (congrArg (fun t => t ≫ IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-          (relativeInertiaOneHom B S hS f)) (toUnit_unique (IsoClassCategory.homMk (C :=
+        (congrArg (fun t => t ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+          (relativeInertiaOneHom B S hS f)) (toUnit_unique (CategoryTheory.Bicategory.IsoClassCategory.homMk (C :=
           SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS (relativeInertiaOverStack B S hS f)))
-          (toUnit (IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))))
+          (toUnit (CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f))))))
 
 
 /-- **Stacks 050R.** The multiplication of the group object is the composition law `c`. -/
 @[stacks 050R "the multiplication of the group object is the composition law"]
 theorem relativeInertiaGrpObj_mul (f : 𝒳 ⟶ 𝒴) :
     letI := relativeInertiaGrpObj B S hS f
-    MonObj.mul (X := IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f) := rfl
+    MonObj.mul (X := CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) =
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaMulHom B S hS f) := rfl
 
 /-- **Stacks 050R.** The unit of the group object is the neutral element `e`. -/
 @[stacks 050R "the unit of the group object is the neutral element"]
 theorem relativeInertiaGrpObj_one (f : 𝒳 ⟶ 𝒴) :
     letI := relativeInertiaGrpObj B S hS f
-    MonObj.one (X := IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f) := rfl
+    MonObj.one (X := CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) =
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaOneHom B S hS f) := rfl
 
 /-- **Stacks 050R.** The inverse of the group object is `i`. -/
 @[stacks 050R "the inverse of the group object"]
 theorem relativeInertiaGrpObj_inv (f : 𝒳 ⟶ 𝒴) :
-    GrpObj.inv (X := IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (self :=
+    GrpObj.inv (X := CategoryTheory.Bicategory.IsoClassCategory.mk (relativeInertiaOverStack B S hS f)) (self :=
       relativeInertiaGrpObj B S hS f) =
-      IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) := rfl
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (relativeInertiaInvHom B S hS f) := rfl
 
 end GroupObject
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

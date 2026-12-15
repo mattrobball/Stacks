@@ -66,7 +66,7 @@ last factor, and nothing has to cross anything.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange

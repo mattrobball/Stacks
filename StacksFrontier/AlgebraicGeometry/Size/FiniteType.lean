@@ -27,6 +27,7 @@ For a morphism `f : X ⟶ S` that is locally of finite type with `X` quasi-compa
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Cardinal Opposite TopologicalSpace
 
 universe u
@@ -57,31 +58,32 @@ private lemma mk_pi_fin_le {m : ℕ} (α : Fin m → Type*) (c : Cardinal) (hc0 
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `#Γ(X, U) ≤ max ℵ₀ #Γ(S, V)` for affine opens `U ⊆ X`, `V ⊆ S` with `U ≤ f⁻¹ᵁ V` and `f`
 locally of finite type. -/
-private lemma mk_sections_le_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (V : S.affineOpens) (U : X.affineOpens)
+private lemma mk_sections_le_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (V : S.affineOpens) (U : X.affineOpens)
     (e : U.val ≤ f ⁻¹ᵁ V.val) :
     #Γ(X, U.val) ≤ max ℵ₀ #Γ(S, V.val) := by
   have hFT := f.finiteType_appLE V.property U.property e
   let : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V.val U.val e).hom.toAlgebra
   have : Algebra.FiniteType Γ(S, V.val) Γ(X, U.val) := hFT
-  exact mk_le_of_algebra_finiteType Γ(S, V.val) Γ(X, U.val)
+  exact Stacks.Cardinal.mk_le_of_algebra_finiteType Γ(S, V.val) Γ(X, U.val)
 
 /-- For any morphism `f : X ⟶ S` and any point `x : X`, there exist an affine open
 `U : X.affineOpens` containing `x` and an affine open `V : S.affineOpens` with `U ≤ f⁻¹ᵁ V`. -/
-private lemma exists_subordinate_affineOpen {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+private lemma exists_subordinate_affineOpen {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     ∃ (U : X.affineOpens) (V : S.affineOpens), x ∈ U.val ∧ U.val ≤ f ⁻¹ᵁ V.val := by
   obtain ⟨V₀, hV_aff, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := (⊤ : S.Opens)) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := (⊤ : S.Opens)) trivial
   obtain ⟨U₀, hU_aff, hxU, hUsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V₀) hxV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V₀) hxV
   exact ⟨⟨U₀, hU_aff⟩, ⟨V₀, hV_aff⟩, hxU, hUsub⟩
 
 /-- If a family `U' : Fin n → X.Opens` covers `X` set-theoretically, then it covers `X` in the
 lattice of opens. -/
-private lemma iSup_eq_top_of_carrier_cover {X : Scheme.{u}} {n : ℕ} (U' : Fin n → X.Opens)
+private lemma iSup_eq_top_of_carrier_cover {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (U' : Fin n → X.Opens)
     (hcov : Set.univ ⊆ ⋃ k, (U' k).carrier) :
     (⨆ k, U' k) = ⊤ :=
   Opens.ext <| by
@@ -89,7 +91,7 @@ private lemma iSup_eq_top_of_carrier_cover {X : Scheme.{u}} {n : ℕ} (U' : Fin 
 
 /-- For an open subset `W` and a finite family `V : Fin m → X.Opens` covering `W` from below,
 `W = ⨆ l, V l`. -/
-private lemma opens_eq_iSup_of_carrier_cover {X : Scheme.{u}} (W : X.Opens) {m : ℕ}
+private lemma opens_eq_iSup_of_carrier_cover {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) {m : ℕ}
     (V : Fin m → X.Opens) (hV : ∀ l, V l ≤ W)
     (hcov : (W.carrier : Set X) ⊆ ⋃ l, (V l).carrier) :
     W = ⨆ l, V l :=
@@ -108,7 +110,7 @@ private lemma exists_fin_subcover {X : Type*} [TopologicalSpace X] {ι : Type*} 
 
 /-- If `X` is quasi-compact and every point `x` lies in an affine open `U x` contained in the
 preimage of an affine open `V x` of `S`, then finitely many of the `U x` cover `X`. -/
-private lemma exists_finite_subordinate_cover {X S : Scheme.{u}} (f : X ⟶ S)
+private lemma exists_finite_subordinate_cover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [CompactSpace X] (U : X → X.affineOpens) (V : X → S.affineOpens)
     (hx_mem : ∀ x, x ∈ (U x).val)
     (hUV : ∀ x, (U x).val ≤ f ⁻¹ᵁ (V x).val) :
@@ -121,7 +123,7 @@ private lemma exists_finite_subordinate_cover {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A finite affine cover of `X` subordinate to `f : X ⟶ S`, for `f` locally of finite type and `X`
 quasi-compact. -/
 private lemma exists_finite_subordinate_cover_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [CompactSpace X] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace X] :
     ∃ (n : ℕ) (U : Fin n → X.affineOpens) (V : Fin n → S.affineOpens),
       (⨆ k, (U k).val) = ⊤ ∧ ∀ k, (U k).val ≤ f ⁻¹ᵁ (V k).val := by
   choose U V hxU hUV using exists_subordinate_affineOpen f
@@ -129,7 +131,7 @@ private lemma exists_finite_subordinate_cover_of_locallyOfFiniteType
 
 /-- Inside an affine open `U`, every point of an arbitrary open `W` lies in a basic open `D(g)`
 with `g ∈ Γ(X, U)` that is contained in both `W` and `U`. -/
-private lemma exists_basicOpen_subset_of_mem {X : Scheme.{u}} (U : X.affineOpens)
+private lemma exists_basicOpen_subset_of_mem {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
     (W : X.Opens) {x : X.toPresheafedSpace} (hxU : x ∈ U.val) (hxW : x ∈ W) :
     ∃ g : Γ(X, U.val),
       x ∈ X.basicOpen g ∧ X.basicOpen g ≤ W ∧ X.basicOpen g ≤ U.val := by
@@ -139,7 +141,7 @@ private lemma exists_basicOpen_subset_of_mem {X : Scheme.{u}} (U : X.affineOpens
 
 /-- Given a finite affine cover `U k` of `X` and any affine open `W ⊆ X`, `W` is the union of
 finitely many basic opens drawn from the `U k`, each contained in `W`. -/
-private lemma exists_finite_basicOpen_subcover {X : Scheme.{u}} {n : ℕ}
+private lemma exists_finite_basicOpen_subcover {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (U : Fin n → X.affineOpens) (hU : (⨆ k, (U k).val) = ⊤) (W : X.affineOpens) :
     ∃ (m : ℕ) (k : Fin m → Fin n) (g : (l : Fin m) → Γ(X, (U (k l)).val)),
       W.val = (⨆ l, X.basicOpen (g l)) ∧ ∀ l, X.basicOpen (g l) ≤ W.val := by
@@ -161,7 +163,7 @@ private lemma exists_finite_basicOpen_subcover {X : Scheme.{u}} {n : ℕ}
 
 /-- For a finite cover `V` of `W`, the product of the restriction maps `Γ(X, W) → ∏ l, Γ(X, V l)`
 is injective, so `#Γ(X, W) ≤ #(∏ l, Γ(X, V l))`. -/
-private lemma mk_sections_le_pi_of_cover {X : Scheme.{u}} {m : ℕ} (W : X.Opens)
+private lemma mk_sections_le_pi_of_cover {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ} (W : X.Opens)
     (V : Fin m → X.Opens) (hVle : ∀ l, V l ≤ W) (hVcov : W = ⨆ l, V l) :
     #Γ(X, W) ≤ #(∀ l : Fin m, Γ(X, V l)) := by
   subst hVcov
@@ -169,25 +171,25 @@ private lemma mk_sections_le_pi_of_cover {X : Scheme.{u}} {m : ℕ} (W : X.Opens
     fun s t hst => TopCat.Sheaf.eq_of_locally_eq X.sheaf V s t (congr_fun hst)
 
 /-- For an affine open `U` and a section `g` over `U`, `#Γ(X, D(g)) ≤ max ℵ₀ #Γ(X, U)`. -/
-private lemma mk_sections_basicOpen_le {X : Scheme.{u}} (U : X.affineOpens)
+private lemma mk_sections_basicOpen_le {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
     (g : Γ(X, U.val)) :
     #Γ(X, X.basicOpen g) ≤ max ℵ₀ #Γ(X, U.val) := by
   have : IsLocalization.Away g Γ(X, X.basicOpen g) := U.property.isLocalization_basicOpen g
   have : Algebra.FiniteType Γ(X, U.val) Γ(X, X.basicOpen g) :=
     IsLocalization.finiteType_of_monoid_fg (Submonoid.powers g) _
-  exact mk_le_of_algebra_finiteType _ _
+  exact Stacks.Cardinal.mk_le_of_algebra_finiteType _ _
 
 /-- Sections over an affine open `W` with a finite cover whose pieces are all bounded by an
 infinite cardinal `c` are themselves bounded by `c`. -/
-private lemma mk_sections_le_of_finiteCover {X : Scheme.{u}} {m : ℕ} (W : X.affineOpens)
+private lemma mk_sections_le_of_finiteCover {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ} (W : X.affineOpens)
     (V : Fin m → X.Opens) (hVle : ∀ l, V l ≤ W.val) (hVcov : W.val = ⨆ l, V l)
     (c : Cardinal) (hc0 : ℵ₀ ≤ c) (hcV : ∀ l, #Γ(X, V l) ≤ c) :
     #Γ(X, W.val) ≤ c :=
-  (mk_sections_le_pi_of_cover W.val V hVle hVcov).trans (mk_pi_fin_le _ c hc0 hcV)
+  (mk_sections_le_pi_of_cover W.val V hVle hVcov).trans (Stacks.Cardinal.mk_pi_fin_le _ c hc0 hcV)
 
 /-- For any affine open `W` of `X`, `#Γ(X, W) ≤ c` given a finite affine cover by `U k` with each
 `#Γ(X, U k) ≤ c` and `ℵ₀ ≤ c`. -/
-private lemma mk_sections_le_of_cover {X : Scheme.{u}} {n : ℕ}
+private lemma mk_sections_le_of_cover {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (U : Fin n → X.affineOpens) (hU : (⨆ k, (U k).val) = ⊤) (c : Cardinal) (hc0 : ℵ₀ ≤ c)
     (hcU : ∀ k, #Γ(X, (U k).val) ≤ c) (W : X.affineOpens) : #Γ(X, W.val) ≤ c := by
   obtain ⟨m, k, g, hgcov, hgleW⟩ := exists_finite_basicOpen_subcover U hU W
@@ -196,7 +198,7 @@ private lemma mk_sections_le_of_cover {X : Scheme.{u}} {n : ℕ}
 
 /-- If `X` is covered by finitely many affine opens `U k` with each `#Γ(X, U k) ≤ c` and `ℵ₀ ≤ c`,
 then `#X.affineOpens ≤ c`. -/
-private lemma mk_affineOpens_le_of_cover {X : Scheme.{u}} {n : ℕ}
+private lemma mk_affineOpens_le_of_cover {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (U : Fin n → X.affineOpens) (hU : (⨆ k, (U k).val) = ⊤) (c : Cardinal.{u})
     (hc0 : ℵ₀ ≤ c) (hcU : ∀ k, #Γ(X, (U k).val) ≤ c) :
     #X.affineOpens ≤ c := by
@@ -226,7 +228,7 @@ private lemma mk_affineOpens_le_of_cover {X : Scheme.{u}} {n : ℕ}
 
 /-- If `X` is covered by finitely many affine opens `U k` and each `#Γ(X, U k) ≤ c` with `ℵ₀ ≤ c`,
 then `Scheme.size X ≤ c`. -/
-lemma Scheme.size_le_of_finite_affine_cover {X : Scheme.{u}} {n : ℕ}
+lemma Scheme.size_le_of_finite_affine_cover {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (U : Fin n → X.affineOpens) (hU : (⨆ k, (U k).val) = ⊤)
     (c : Cardinal.{u}) (hc0 : ℵ₀ ≤ c) (hcU : ∀ k, #Γ(X, (U k).val) ≤ c) :
     Scheme.size X ≤ c :=
@@ -236,8 +238,8 @@ lemma Scheme.size_le_of_finite_affine_cover {X : Scheme.{u}} {n : ℕ}
 /-- If `f : X ⟶ S` is locally of finite type and `X` is quasi-compact, then
 `Scheme.size X ≤ Scheme.size S`. -/
 @[stacks 04T7]
-theorem Scheme.size_le_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [CompactSpace X] :
+theorem Scheme.size_le_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace X] :
     Scheme.size X ≤ Scheme.size S := by
   obtain ⟨n, U, V, hcov, hsub⟩ := exists_finite_subordinate_cover_of_locallyOfFiniteType f
   exact Scheme.size_le_of_finite_affine_cover U hcov (Scheme.size S)
@@ -246,3 +248,4 @@ theorem Scheme.size_le_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
         (max_le (Scheme.aleph0_le_size S) (Scheme.mk_sections_le_size S (V k)))
 
 end AlgebraicGeometry
+end Stacks

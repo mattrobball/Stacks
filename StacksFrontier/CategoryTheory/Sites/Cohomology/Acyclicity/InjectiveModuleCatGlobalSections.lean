@@ -49,8 +49,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (R : Type r)
 sheafification of a sectionwise torsion-free presheaf. -/
 theorem rightAcyclic_Γ_sheafCompose_forget₂_obj_of_injective
     (I : Sheaf J (ModuleCat.{max u r w} R)) [Injective I] :
-    (Sheaf.Γ J AddCommGrpCat.{max u r w}).rightAcyclic
-      ((sheafCompose J (forget₂ (ModuleCat.{max u r w} R) AddCommGrpCat.{max u r w})).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ J AddCommGrpCat.{max u r w})
+      ((sheafCompose J (forget₂ (ModuleCat.{max u r w} R) AddCommGrpCat.{max u r w})).obj I)) :=
   rightAcyclic_Γ_of_ext_eq_zero.{w₁, w₂, max r w} J _ fun n e =>
     Stacks.Cohomology.ModuleSheaf.ext_eq_zero_of_isTorsionFree.{max u r w, max u w, r, v, u} J R I
       _ (ModuleSheafCohomology.isTorsionFree_sheafify J _

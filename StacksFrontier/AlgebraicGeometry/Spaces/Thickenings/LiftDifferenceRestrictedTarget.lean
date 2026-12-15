@@ -139,13 +139,13 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of iterated direct images of a sheaf of rings -/
 
 section PushforwardComp
 
-variable {V₁ V₂ V₃ : AlgebraicSpaces B S hS}
+variable {V₁ V₂ V₃ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The comparison of iterated direct images of a sheaf of rings**, in the direction
 `(f ≫ g)_*O ⟶ g_*(f_*O)`: the transport along the comparison
@@ -153,39 +153,39 @@ variable {V₁ V₂ V₃ : AlgebraicSpaces B S hS}
 [Stacks Project, Tag 03G2], part (3), followed by the comparison
 `Stacks.Sheaves.ToposPullback.pullbackRingSheafComp` of a ring structure transported in two
 steps with one transported in one.  Both are the identity on underlying sheaves of sets. -/
-noncomputable def pushforwardRingSheafCompInv (f : V₁ ⟶ V₂) (g : V₂ ⟶ V₃)
-    (O : Sheaf (SmallEtale.topology B S hS V₁.obj) RingCat.{u}) :
-    pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS V₃.obj)
-        (smallToposMorphismTypeU B S hS (f ≫ g)).pushforward O ⟶
-      pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS V₃.obj)
-        (smallToposMorphismTypeU B S hS g).pushforward
-        (pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS V₂.obj)
-          (smallToposMorphismTypeU B S hS f).pushforward O) :=
-  pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS V₃.obj) O
-      (smallToposMorphismTypeU_comp B S hS f g).inv ≫
-    (pullbackRingSheafComp (SmallEtale.topology B S hS V₂.obj)
-      (SmallEtale.topology B S hS V₃.obj) (smallToposMorphismTypeU B S hS f).pushforward
-      (smallToposMorphismTypeU B S hS g).pushforward O).inv
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv (f : V₁ ⟶ V₂) (g : V₂ ⟶ V₃)
+    (O : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₁.obj) RingCat.{u}) :
+    pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (f ≫ g)).pushforward O ⟶
+      pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS g).pushforward
+        (pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₂.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward O) :=
+  pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj) O
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS f g).inv ≫
+    (pullbackRingSheafComp (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₂.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj) (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS g).pushforward O).inv
 
 /-- **The comparison of iterated direct images is natural in the sheaf of rings.**  Both sides
 have the comparison of the transporting functors composed with the iterated direct image of the
 given morphism as their underlying morphism of sheaves of sets, in the two orders, and those
 agree by naturality of that comparison. -/
-theorem pushforwardRingSheafCompInv_naturality (f : V₁ ⟶ V₂) (g : V₂ ⟶ V₃)
-    {O O' : Sheaf (SmallEtale.topology B S hS V₁.obj) RingCat.{u}} (a : O ⟶ O') :
-    pullbackRingSheafMap (SmallEtale.topology B S hS V₃.obj)
-          (smallToposMorphismTypeU B S hS (f ≫ g)).pushforward a ≫
-        pushforwardRingSheafCompInv B S hS f g O' =
-      pushforwardRingSheafCompInv B S hS f g O ≫
-        pullbackRingSheafMap (SmallEtale.topology B S hS V₃.obj)
-          (smallToposMorphismTypeU B S hS g).pushforward
-          (pullbackRingSheafMap (SmallEtale.topology B S hS V₂.obj)
-            (smallToposMorphismTypeU B S hS f).pushforward a) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv_naturality (f : V₁ ⟶ V₂) (g : V₂ ⟶ V₃)
+    {O O' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₁.obj) RingCat.{u}} (a : O ⟶ O') :
+    pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (f ≫ g)).pushforward a ≫
+        Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS f g O' =
+      Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS f g O ≫
+        pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS g).pushforward
+          (pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₂.obj)
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward a) :=
   pullbackRingSheafMapOfNatTrans_comp_comp_inv_naturality
-    (SmallEtale.topology B S hS V₂.obj) (SmallEtale.topology B S hS V₃.obj)
-    (smallToposMorphismTypeU B S hS f).pushforward
-    (smallToposMorphismTypeU B S hS g).pushforward
-    (smallToposMorphismTypeU_comp B S hS f g).inv a
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₂.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V₃.obj)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS g).pushforward
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS f g).inv a
 
 end PushforwardComp
 
@@ -193,8 +193,8 @@ end PushforwardComp
 
 section RestrictedTarget
 
-variable {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
-  (W₀ : ClosedSubspaces B S hS W.obj)
+variable {X W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+  (W₀ : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS W.obj)
 
 /-- **The sheaf of rings on the small étale site of `W₀` in which the comorphisms of the
 morphisms agreeing on the thickening `Z ⊂ X` are compared:** the direct image along
@@ -204,13 +204,13 @@ the thickening.
 It is `AlgebraicGeometry.Space.thickeningLiftRingSheaf` read on the smaller site: the direct
 image along `i ≫ c = e₀ ≫ j` has been replaced by the direct image along `e₀`, the remaining
 factor `j` having been moved to the source of the morphism. -/
-noncomputable abbrev restrictedThickeningLiftRingSheaf
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS)) :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.restrictedThickeningLiftRingSheaf
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) :=
   pullbackRingSheaf.{u, u, u, u + 1, u, u + 1}
-    (SmallEtale.topology B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-    (smallToposMorphismTypeU B S hS e₀).pushforward
-    (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+    (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
 
 /-- **The comorphism of `c : X ⟶ W` read on the small étale site of a closed subspace
 `W₀ ⊆ W` through which its restriction to the thickening factors:** the adjunct along
@@ -220,20 +220,20 @@ comparison `AlgebraicGeometry.Space.pushforwardRingSheafCompInv` of iterated dir
 Its source `j^{-1}𝒪_W` carries the locally surjective reduction `j^♯ : j^{-1}𝒪_W ⟶ 𝒪_{W₀}`,
 which is what makes the difference of two such morphisms descend to a derivation of
 `𝒪_{W₀}`. -/
-noncomputable def restrictedSharpThroughThickening (c : X ⟶ W)
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))
-    (h : subspaceInclusion B S hS X Z ≫ c = e₀ ≫ subspaceInclusion B S hS W W₀) :
-    structureRingSheafInverseImage B S hS (subspaceInclusion B S hS W W₀) ⟶
-      restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening (c : X ⟶ W)
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (h : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ c = e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) :
+    Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) ⟶
+      Stacks.AlgebraicGeometry.Space.restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀ :=
   ((ringImageAdjunction
-        (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))).homEquiv
-      (structureRingSheaf B S hS W)
-      (restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀)).symm
-    (structureSharpThroughThickeningAt B S hS Z c
-        (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-      pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-        (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z)))
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))).homEquiv
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)
+      (Stacks.AlgebraicGeometry.Space.restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀)).symm
+    (Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+        (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+      Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)))
 
 /-- **The comorphism of `e₀ ≫ j` read on the small étale site of `W₀` in the same way:** the
 adjunct along `j^{-1} ⊣ j_*` of the comorphism of [Stacks Project, Tag 03G8] of `e₀ ≫ j`, read
@@ -241,21 +241,21 @@ through the comparison of iterated direct images.
 
 This is what the transported comorphism of any `c` with `i ≫ c = e₀ ≫ j` becomes after the
 reduction `i^{-1}𝒪_X ⟶ 𝒪_Z`. -/
-noncomputable def restrictedStructureSharpReduction
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS)) :
-    structureRingSheafInverseImage B S hS (subspaceInclusion B S hS W W₀) ⟶
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictedStructureSharpReduction
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) :
+    Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) ⟶
       pullbackRingSheaf.{u, u, u, u + 1, u, u + 1}
-        (SmallEtale.topology B S hS
-            (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-        (smallToposMorphismTypeU B S hS e₀).pushforward
-        (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) :=
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+            (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) :=
   ((ringImageAdjunction
-        (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))).homEquiv
-      (structureRingSheaf B S hS W) _).symm
-    (structureSharp B S hS (e₀ ≫ subspaceInclusion B S hS W W₀) ≫
-      pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-        (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)))
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))).homEquiv
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W) _).symm
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) ≫
+      Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)))
 
 /-- **The transported comorphism of `c`, followed by the direct image of the reduction
 `i^{-1}𝒪_X ⟶ 𝒪_Z`, is the transported comorphism of `e₀ ≫ j`.**
@@ -263,85 +263,85 @@ noncomputable def restrictedStructureSharpReduction
 So it depends on `c` only through the restriction `e₀` of `c` to the thickening, which is what
 makes the difference of two such morphisms take its values in the sectionwise kernel of the
 reduction. -/
-theorem restrictedSharpThroughThickening_comp_reduction (c : X ⟶ W)
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))
-    (h : subspaceInclusion B S hS X Z ≫ c = e₀ ≫ subspaceInclusion B S hS W W₀) :
-    restrictedSharpThroughThickening B S hS Z W₀ c e₀ h ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening_comp_reduction (c : X ⟶ W)
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (h : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ c = e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) :
+    Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening B S hS Z W₀ c e₀ h ≫
         pullbackRingSheafMap
-          (SmallEtale.topology B S hS
-            (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-          (smallToposMorphismTypeU B S hS e₀).pushforward
-          (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)) =
-      restrictedStructureSharpReduction B S hS Z W₀ e₀ := by
-  have hnat := pushforwardRingSheafCompInv_naturality B S hS e₀
-    (subspaceInclusion B S hS W W₀)
-    (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z))
-  have hred := structureSharpThroughThickeningAt_comp_reduction B S hS Z c
-    (e₀ ≫ subspaceInclusion B S hS W W₀) h
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+            (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+          (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) =
+      Stacks.AlgebraicGeometry.Space.restrictedStructureSharpReduction B S hS Z W₀ e₀ := by
+  have hnat := Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv_naturality B S hS e₀
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+    (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+  have hred := Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt_comp_reduction B S hS Z c
+    (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h
   refine Eq.trans
     (Adjunction.homEquiv_naturality_right_symm
       (ringImageAdjunction
-        (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))) _ _).symm
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))) _ _).symm
     (congrArg ((ringImageAdjunction
-        (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))).homEquiv
-      (structureRingSheaf B S hS W) _).symm ?_)
-  calc (structureSharpThroughThickeningAt B S hS Z c
-            (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-          pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-            (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))) ≫
-        pullbackRingSheafMap (SmallEtale.topology B S hS W.obj)
-          (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀)).pushforward
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))).homEquiv
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W) _).symm ?_)
+  calc (Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+            (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+          Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+            (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))) ≫
+        pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS W.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)).pushforward
           (pullbackRingSheafMap
-            (SmallEtale.topology B S hS
-              (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-            (smallToposMorphismTypeU B S hS e₀).pushforward
-            (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)))
-      = structureSharpThroughThickeningAt B S hS Z c
-            (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-          (pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-              (structureRingSheafInverseImage B S hS
-                (subspaceInclusion B S hS X Z)) ≫
-            pullbackRingSheafMap (SmallEtale.topology B S hS W.obj)
-              (smallToposMorphismTypeU B S hS
-                (subspaceInclusion B S hS W W₀)).pushforward
+            (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+              (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+            (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)))
+      = Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+            (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+          (Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+              (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS
+                (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) ≫
+            pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS W.obj)
+              (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+                (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)).pushforward
               (pullbackRingSheafMap
-                (SmallEtale.topology B S hS
-                  (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-                (smallToposMorphismTypeU B S hS e₀).pushforward
-                (structureSharpRingInverseImage B S hS
-                  (subspaceInclusion B S hS X Z)))) := Category.assoc _ _ _
-    _ = structureSharpThroughThickeningAt B S hS Z c
-            (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-          (pullbackRingSheafMap (SmallEtale.topology B S hS W.obj)
-              (smallToposMorphismTypeU B S hS
-                (e₀ ≫ subspaceInclusion B S hS W W₀)).pushforward
-              (structureSharpRingInverseImage B S hS
-                (subspaceInclusion B S hS X Z)) ≫
-            pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-              (structureRingSheaf B S hS
-                (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))) :=
-        congrArg (fun m ↦ structureSharpThroughThickeningAt B S hS Z c
-          (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫ m) hnat.symm
-    _ = (structureSharpThroughThickeningAt B S hS Z c
-            (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-          pullbackRingSheafMap (SmallEtale.topology B S hS W.obj)
-            (smallToposMorphismTypeU B S hS
-              (e₀ ≫ subspaceInclusion B S hS W W₀)).pushforward
-            (structureSharpRingInverseImage B S hS
-              (subspaceInclusion B S hS X Z))) ≫
-          pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-            (structureRingSheaf B S hS
-              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) :=
+                (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+                  (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+                (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+                (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS
+                  (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)))) := Category.assoc _ _ _
+    _ = Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+            (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+          (pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS W.obj)
+              (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+                (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)).pushforward
+              (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS
+                (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) ≫
+            Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS
+                (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))) :=
+        congrArg (fun m ↦ Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+          (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫ m) hnat.symm
+    _ = (Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+            (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+          pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS W.obj)
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+              (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)).pushforward
+            (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS
+              (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))) ≫
+          Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) :=
         (Category.assoc _ _ _).symm
-    _ = structureSharp B S hS (e₀ ≫ subspaceInclusion B S hS W W₀) ≫
-          pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-            (structureRingSheaf B S hS
-              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) :=
-        congrArg (fun m ↦ m ≫ pushforwardRingSheafCompInv B S hS e₀
-          (subspaceInclusion B S hS W W₀)
-          (structureRingSheaf B S hS
-            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))) hred
+    _ = Stacks.AlgebraicGeometry.Space.structureSharp B S hS (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) ≫
+          Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) :=
+        congrArg (fun m ↦ m ≫ Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS
+            (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))) hred
 
 /-- **The defining adjunction identity of
 `AlgebraicGeometry.Space.restrictedSharpThroughThickening`**: the unit of `j^{-1} ⊣ j_*`
@@ -350,24 +350,24 @@ image along `e₀ ≫ j`, through the comparison of iterated direct images.
 
 This is what carries a statement about the comorphism on the small étale site of `W` back to one
 about the transported comorphism on the small étale site of `W₀`. -/
-theorem ringUnit_comp_map_restrictedSharpThroughThickening (c : X ⟶ W)
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))
-    (h : subspaceInclusion B S hS X Z ≫ c = e₀ ≫ subspaceInclusion B S hS W W₀) :
-    ringUnit (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))
-          (structureRingSheaf B S hS W) ≫
-        (pushforwardRingFunctor (smallToposMorphismTypeU B S hS
-          (subspaceInclusion B S hS W W₀))).map
-          (restrictedSharpThroughThickening B S hS Z W₀ c e₀ h) =
-      structureSharpThroughThickeningAt B S hS Z c
-          (e₀ ≫ subspaceInclusion B S hS W W₀) h ≫
-        pushforwardRingSheafCompInv B S hS e₀ (subspaceInclusion B S hS W W₀)
-          (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ringUnit_comp_map_restrictedSharpThroughThickening (c : X ⟶ W)
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (h : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ c = e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) :
+    ringUnit (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W) ≫
+        (pushforwardRingFunctor (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))).map
+          (Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening B S hS Z W₀ c e₀ h) =
+      Stacks.AlgebraicGeometry.Space.structureSharpThroughThickeningAt B S hS Z c
+          (e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) h ≫
+        Stacks.AlgebraicGeometry.Space.pushforwardRingSheafCompInv B S hS e₀ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) :=
   (ringImageAdjunction_homEquiv_apply
-      (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS W W₀))
-      (structureRingSheaf B S hS W)
-      (restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀)
-      (restrictedSharpThroughThickening B S hS Z W₀ c e₀ h)).symm.trans
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀))
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)
+      (Stacks.AlgebraicGeometry.Space.restrictedThickeningLiftRingSheaf B S hS Z W₀ e₀)
+      (Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening B S hS Z W₀ c e₀ h)).symm.trans
     (Equiv.apply_symm_apply _ _)
 
 /-- **Two morphisms whose restrictions to the thickening are one and the same morphism `e₀`
@@ -376,25 +376,25 @@ have transported comorphisms which agree after the reduction.**  This is hypothe
 two transported comorphisms, which is formed in the single sheaf of rings
 `(e₀)_*(i^{-1}𝒪_X)`, takes its values in the sectionwise kernel of the reduction
 `i^{-1}𝒪_X ⟶ 𝒪_Z`. -/
-theorem restrictedSharpThroughThickening_comp_reduction_eq (c c' : X ⟶ W)
-    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))
-    (h : subspaceInclusion B S hS X Z ≫ c = e₀ ≫ subspaceInclusion B S hS W W₀)
-    (h' : subspaceInclusion B S hS X Z ≫ c' = e₀ ≫ subspaceInclusion B S hS W W₀) :
-    restrictedSharpThroughThickening B S hS Z W₀ c e₀ h ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening_comp_reduction_eq (c c' : X ⟶ W)
+    (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (h : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ c = e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀)
+    (h' : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ c' = e₀ ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS W W₀) :
+    Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening B S hS Z W₀ c e₀ h ≫
         pullbackRingSheafMap
-          (SmallEtale.topology B S hS
-            (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-          (smallToposMorphismTypeU B S hS e₀).pushforward
-          (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)) =
-      restrictedSharpThroughThickening B S hS Z W₀ c' e₀ h' ≫
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+            (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+          (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) =
+      Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening B S hS Z W₀ c' e₀ h' ≫
         pullbackRingSheafMap
-          (SmallEtale.topology B S hS
-            (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-          (smallToposMorphismTypeU B S hS e₀).pushforward
-          (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)) :=
-  (restrictedSharpThroughThickening_comp_reduction B S hS Z W₀ c e₀ h).trans
-    (restrictedSharpThroughThickening_comp_reduction B S hS Z W₀ c' e₀ h').symm
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+            (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+          (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) :=
+  (Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening_comp_reduction B S hS Z W₀ c e₀ h).trans
+    (Stacks.AlgebraicGeometry.Space.restrictedSharpThroughThickening_comp_reduction B S hS Z W₀ c' e₀ h').symm
 
 end RestrictedTarget
 

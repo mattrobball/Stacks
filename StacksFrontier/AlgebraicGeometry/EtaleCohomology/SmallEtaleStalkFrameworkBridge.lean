@@ -47,13 +47,15 @@ The module-valued case of exactly this comparison is
 `AddCommGrpCat` instance.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (s : GeometricPoint X.obj)
 
@@ -68,7 +70,7 @@ public def sheafEquivCompSmallEtaleStalkAbIso :
         Stacks.EtaleCohomology.smallEtaleStalkAb s.hom ≅
       etaleStalkFunctorAbelian B X.obj X.property s :=
   sheafFiberIsoOfAdjOfFiberIso (geometricSitePoint B X s)
-    (Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
     (toEtaleSiteFiberIso B X.obj X.property s)
     (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).toAdjunction
 
@@ -84,3 +86,4 @@ public def smallEtaleStalkAb_sheafEquiv_obj_iso
 end AlgebraicGeometry
 
 end
+end Stacks

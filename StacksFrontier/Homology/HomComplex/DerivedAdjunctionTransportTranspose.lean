@@ -35,9 +35,10 @@ exactly the first half of the definition of
   the identity above can be applied by `refine` inside a goal no rewrite reaches.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -145,3 +146,4 @@ public theorem comp_map_comp_eq_of_eq {C D : Type*} [Category* C] [Category* D] 
 end CategoryTheory.Functor
 
 end
+end Stacks

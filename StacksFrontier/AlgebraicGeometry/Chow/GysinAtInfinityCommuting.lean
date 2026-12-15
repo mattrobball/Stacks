@@ -168,7 +168,7 @@ theorem chowPushforwardOfIso_commuteCapTransport {T : Scheme.{u}} (t : T ⟶ X)
     chowPushforwardOfIso_congr_apply C (pullback.fst fY (pullback.fst f₁ t ≫ f₁) ≫ (fY ≫ sX))
       (pullback.fst fY (pullback.fst f₁ t ≫ f₁) ≫ (fY ≫ sX))
       (commuteComparisonHom fY f₁ t ≫ commuteComparisonHom f₁ fY t)
-      (𝟙 (pullback fY (pullback.fst f₁ t ≫ f₁)))
+      (𝟙 (Limits.pullback fY (pullback.fst f₁ t ≫ f₁)))
       (commuteComparisonHom_comp_commuteComparisonHom fY f₁ t) _ (Category.id_comp _) (k - p),
     chowPushforwardOfIso_id]
 

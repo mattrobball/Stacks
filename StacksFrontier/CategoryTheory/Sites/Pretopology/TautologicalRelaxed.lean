@@ -25,21 +25,24 @@ the generated sieve, and tautologically equivalent families generate the same si
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
 universe w w' t v u
 
-variable {C : Type u} [Category.{v} C] {U : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U : C}
 
 /-- **Stacks 00VW.** Tautologically equivalent families of morphisms with a fixed target
 generate the same sieve, hence impose the same sheaf condition on every presheaf. -/
 @[stacks 00VW]
 theorem isSheafFor_presieve₀_iff_of_tautologicallyEquivalent
-    (E : PreZeroHypercover.{w} U) (F : PreZeroHypercover.{w'} U)
+    (E : CategoryTheory.PreZeroHypercover.{w} U) (F : CategoryTheory.PreZeroHypercover.{w'} U)
     (h : TautologicallyEquivalent E F) (P : Cᵒᵖ ⥤ Type t) :
-    Presieve.IsSheafFor P E.presieve₀ ↔ Presieve.IsSheafFor P F.presieve₀ := by
-  rw [Presieve.isSheafFor_iff_generate (R := E.presieve₀),
-    Presieve.isSheafFor_iff_generate (R := F.presieve₀),
+    CategoryTheory.Presieve.IsSheafFor P E.presieve₀ ↔ CategoryTheory.Presieve.IsSheafFor P F.presieve₀ := by
+  rw [CategoryTheory.Presieve.isSheafFor_iff_generate (R := E.presieve₀),
+    CategoryTheory.Presieve.isSheafFor_iff_generate (R := F.presieve₀),
     generate_presieve₀_eq_of_tautologicallyEquivalent E F h]
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

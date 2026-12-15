@@ -144,9 +144,10 @@ cheapest route and the one used throughout the de Rham files of this tree.
 * [Stacks Project, Tag 07MZ](https://stacks.math.columbia.edu/tag/07MZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace MonoidalCategory Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
@@ -154,8 +155,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y S : Scheme.{u}} (f : Y ⟶ S)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
 
 /-! ### Transporting a relative differential form along an equality of degrees -/
 
@@ -328,9 +330,9 @@ theorem structureFormsUnitor_hom_app_twistedTmul (q : ℕ) (U : (Y.Opens)ᵒᵖ)
     (ω : (relativeDifferentialForms f (q : ℤ)).val.obj U) :
     (structureFormsUnitor f q).hom.val.app U
         (twistedTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) q U s ω) =
-      Y.structureSectionScalar U s • ω :=
+      (structureSectionScalar Y U s) • ω :=
   Stacks.SheafOfModules.OnSpace.leftUnitor_tmul Y.toRingedSpace
-    (relativeDifferentialFormsOnSpace f q) U (Y.structureSectionScalar U s) ω
+    (relativeDifferentialFormsOnSpace f q) U ((structureSectionScalar Y U s)) ω
 
 /-- The inverse of the left unit constraint of `𝒪_Y ⊗ Ω^q_{Y/S}` tensors with the unit
 section. -/
@@ -338,7 +340,7 @@ theorem structureFormsUnitor_inv_app (q : ℕ) (U : (Y.Opens)ᵒᵖ)
     (ω : (relativeDifferentialForms f (q : ℤ)).val.obj U) :
     (structureFormsUnitor f q).inv.val.app U ω =
       twistedTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) q U
-        (Y.structureUnitSection U) ω :=
+        ((structureUnitSection Y U)) ω :=
   Stacks.SheafOfModules.OnSpace.leftUnitor_inv_apply Y.toRingedSpace
     (relativeDifferentialFormsOnSpace f q) U ω
 
@@ -349,9 +351,9 @@ theorem structureConnectionUnitor_hom_app_connectionTmul (U : (Y.Opens)ᵒᵖ)
     (α : (relativeDifferentials f).val.obj U) :
     (structureConnectionUnitor f).hom.val.app U
         (connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U s α) =
-      Y.structureSectionScalar U s • α :=
+      (structureSectionScalar Y U s) • α :=
   Stacks.SheafOfModules.OnSpace.leftUnitor_tmul Y.toRingedSpace
-    (relativeDifferentialsOnSpace f) U (Y.structureSectionScalar U s) α
+    (relativeDifferentialsOnSpace f) U ((structureSectionScalar Y U s)) α
 
 /-- A local section of the structure sheaf of `Y`, read back as a local function at the type
 `Y.presheaf.obj U` of sections of the structure sheaf of the underlying ringed space.  It is the
@@ -366,7 +368,7 @@ abbrev structureRingSection (U : (Y.Opens)ᵒᵖ)
 differential as the identity. -/
 theorem structureSectionScalar_structureUnitSection_smul (U : (Y.Opens)ᵒᵖ)
     (α : (relativeDifferentials f).val.obj U) :
-    Y.structureSectionScalar U (Y.structureUnitSection U) • α = α :=
+    (structureSectionScalar Y U ((structureUnitSection Y U))) • α = α :=
   one_smul (Y.ringCatSheaf.obj.obj U) α
 
 /-- The relative de Rham differential on local sections, with its source and target at the
@@ -398,9 +400,9 @@ private theorem structureFormsUnitor_inv_app_smul (q : ℕ) (U : (Y.Opens)ᵒᵖ
   refine (toTensorSheafSection_smul_tmul Y.toRingedSpace
     (_root_.SheafOfModules.unit Y.ringCatSheaf)
     (relativeDifferentialFormsOnSpace f q) U (structureRingSection U s)
-    (Y.structureUnitSection U) ω).symm.trans ?_
+    ((structureUnitSection Y U)) ω).symm.trans ?_
   exact congrArg (fun z => twistedTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) q U z ω)
-    (Y.structureSectionScalar_smul_structureUnitSection U s)
+    ((structureSectionScalar_smul_structureUnitSection Y U s))
 
 /-! ### The wedge pairing -/
 
@@ -458,7 +460,7 @@ theorem structureTwistedWedge_connectionTmul (q : ℕ) (U : (Y.Opens)ᵒᵖ)
   refine Eq.trans (congrArg ((structureFormsUnitor f (q + 1)).inv.val.app U)
     ((congrArg (fun z => relativeExteriorProduct f q U z ω)
         (structureConnectionUnitor_hom_app_connectionTmul f U s α)).trans
-      (relativeExteriorProduct_smul_left f q U (Y.structureSectionScalar U s) α ω))) ?_
+      (relativeExteriorProduct_smul_left f q U ((structureSectionScalar Y U s)) α ω))) ?_
   exact structureFormsUnitor_inv_app_smul f (q + 1) U s
     (relativeExteriorProductOnSpace f q U α ω)
 
@@ -507,7 +509,7 @@ theorem structureTwistedDifferential_twistedTmul (q : ℕ) (U : (Y.Opens)ᵒᵖ)
         (relativeExteriorProduct f q U ((universalRelativeDerivation f).d (X := U) s) ω) := by
     refine congrArg ((structureFormsUnitor f (q + 1)).inv.val.app U) ?_
     refine congrArg (fun z => relativeExteriorProduct f q U z ω) ?_
-    refine (structureConnectionUnitor_hom_app_connectionTmul f U (Y.structureUnitSection U)
+    refine (structureConnectionUnitor_hom_app_connectionTmul f U ((structureUnitSection Y U))
       ((universalRelativeDerivation f).d (X := U) s)).trans ?_
     exact structureSectionScalar_structureUnitSection_smul f U
       ((universalRelativeDerivation f).d (X := U) s)
@@ -518,7 +520,7 @@ theorem structureTwistedDifferential_twistedTmul (q : ℕ) (U : (Y.Opens)ᵒᵖ)
   refine Eq.trans (congrArg ((structureFormsUnitor f (q + 1)).inv.val.app U)
     ((congrArg (relativeDeRhamDifferentialSection f q U)
         (structureFormsUnitor_hom_app_twistedTmul f q U s ω)).trans
-      (relativeDeRhamDifferentialSection_smul f q U (Y.structureSectionScalar U s) ω))) ?_
+      (relativeDeRhamDifferentialSection_smul f q U ((structureSectionScalar Y U s)) ω))) ?_
   exact map_add ((structureFormsUnitor f (q + 1)).inv.val.app U).hom _ _
 
 /-- **The twisted de Rham differential of the canonical connection on the structure sheaf.**  The
@@ -581,3 +583,4 @@ end AlgebraicGeometry.Scheme.Hom
 end
 
 end
+end Stacks

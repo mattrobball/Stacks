@@ -10,6 +10,7 @@ public import StacksFrontier.RingTheory.FormallySmooth.Field
 public import StacksFrontier.RingTheory.Kaehler.JacobiZariski
 public import StacksFrontier.RingTheory.KrullDimension.FiniteTypeOverField
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -116,7 +117,7 @@ section
 
 section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v
 
@@ -220,11 +221,11 @@ private lemma cartier_rank_identity_of_complete_intersection_model
     [IsScalarTower k A K] [Algebra.EssFiniteType k K]
     (M : Submonoid A) [IsLocalization M K]
     {n c : ℕ} (P : Algebra.Presentation k A (Fin n) (Fin c))
-    [P.IsRelativeGlobalCompleteIntersection]
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
     (hnum : c + Cardinal.toNat (Algebra.trdeg k K) = n) :
     (Cardinal.toNat (Algebra.trdeg k K) : ℤ) =
       (Module.finrank K Ω[K⁄k] : ℤ) - Module.finrank K (Algebra.H1Cotangent k K) := by
-  obtain ⟨b, _⟩ := P.exists_basis_cotangent_relation
+  obtain ⟨b, _⟩ := (Stacks.Algebra.Presentation.exists_basis_cotangent_relation P)
   have : Module.Finite A P.toExtension.Cotangent := Module.Finite.of_basis b
   have : FiniteDimensional K (K ⊗[A] P.toExtension.Cotangent) := inferInstance
   have hcon : (Cardinal.toNat (Algebra.trdeg k K) : ℤ) =
@@ -252,7 +253,7 @@ private lemma exists_globalCompleteIntersection_away
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height p R] at h
     exact_mod_cast h.symm
   obtain ⟨g, hg, hG⟩ :=
-    P.exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le k A ⊥ c
+    (Stacks.Algebra.Generators.exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le (P := P) k A) ⊥ c
       (by simpa using hc) R (by
         change (p.map (algebraMap P.Ring R)).spanFinrank ≤ c
         rw [IsLocalization.AtPrime.map_eq_maximalIdeal p R])
@@ -262,7 +263,7 @@ private lemma exists_relativePresentation_of_isGlobalCompleteIntersection
     (k A : Type*) [Field k] [CommRing A] [Nontrivial A] [Algebra k A]
     (h : IsGlobalCompleteIntersection k A) :
     ∃ (n c : ℕ) (P : Algebra.Presentation k A (Fin n) (Fin c)),
-      P.IsRelativeGlobalCompleteIntersection ∧
+      (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) ∧
       ringKrullDim A + (c : WithBot ℕ∞) = n := by
   classical
   obtain h | ⟨n, c, f, e, hcn, hdim⟩ := h
@@ -321,7 +322,7 @@ private lemma cartier_rank_identity
   have : Algebra.FiniteType k A := hG.finiteType
   obtain ⟨n, c, P, hP, hd⟩ :=
     exists_relativePresentation_of_isGlobalCompleteIntersection k A hG
-  have : P.IsRelativeGlobalCompleteIntersection := hP
+  have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := hP
   have hdim := (ringKrullDim_eq_trdeg_and_ringKrullDim_localization_eq_trdeg.{u, v, v, 0}
     k A K).1
   have htr : Cardinal.toENat (Algebra.trdeg k K) =
@@ -360,7 +361,7 @@ section
 
 section
 
-open Algebra MvPolynomial TensorProduct
+open _root_.Algebra _root_.MvPolynomial _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u₁ u₂ u₃
 
@@ -510,7 +511,7 @@ section
 
 attribute [local instance] SMulCommClass.of_commMonoid
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
@@ -520,7 +521,7 @@ section
 
 attribute [local instance] SMulCommClass.of_commMonoid
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
@@ -749,7 +750,7 @@ section
 
 attribute [local instance] SMulCommClass.of_commMonoid
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
@@ -758,3 +759,4 @@ end
 end
 
 end
+end Stacks

@@ -34,9 +34,10 @@ when its canonical map to the derived limit of its tensor--Koszul tower is an is
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -55,7 +56,7 @@ private abbrev scalarDifference (K : DerivedCategory (ModuleCat.{v} A)) (a : A) 
   Pi.lift fun n : ℕ ↦ Pi.π (fun _ : ℕ ↦ K) n -
     Pi.π (fun _ : ℕ ↦ K) (n + 1) ≫ (a • 𝟙 K)
 private theorem scalarDifference_isIso (K : DerivedCategory (ModuleCat.{v} A)) (a : A)
-    (h : ∃ L, IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ ↦ K)
+    (h : ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ ↦ K)
       (fun _ ↦ a • 𝟙 K)) L ∧ IsZero L) : IsIso (scalarDifference K a) := by
   obtain ⟨L, ⟨p, δ, hT⟩, hL⟩ := h
   simpa only [scalarDifference, Triangle.mk_mor₂, Functor.ofOpSequence_obj,
@@ -90,7 +91,7 @@ private theorem scalarDifference_shift (K : DerivedCategory (ModuleCat.{v} A))
 /-- A scalar Milnor fiber vanishes on every shift of a derived-complete coefficient complex. -/
 public theorem scalarMilnor_shift_isZero (K : CochainComplex (ModuleCat.{v} A) ℤ)
     (a : A) (d : ℤ)
-    (ha : ∃ L, IsDerivedLimit (Functor.ofOpSequence
+    (ha : ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence
       (X := fun _ : ℕ ↦ DerivedCategory.Q.obj K) (fun _ ↦ a • 𝟙 _)) L ∧ IsZero L) :
     IsZero (DerivedCategory.Q.obj (countableMilnorFunctor.obj
       (Functor.ofOpSequence (X := fun _ : ℕ ↦ K⟦d⟧)
@@ -320,7 +321,7 @@ public def coefficientKoszulGradedDerivedMilnorIso {r : ℕ} (f : Fin r → A) (
 /-- The localized Milnor fiber of a scalar tower is a derived limit of that tower. -/
 public theorem coefficientKoszulScalarMilnor_isDerivedLimit {r : ℕ} (f : Fin r → A) (p : ℤ)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (S : KoszulBasis r p.natAbs) :
-    IsDerivedLimit (coefficientKoszulScalarTower f p K S ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (coefficientKoszulScalarTower f p K S ⋙ DerivedCategory.Q)
       (DerivedCategory.Q.obj (countableMilnorFunctor.obj
         (coefficientKoszulScalarTower f p K S))) := by
   obtain ⟨δ, hδ⟩ := map_quasiIso_and_milnor_triangle.2 (coefficientKoszulScalarTower f p K S)
@@ -329,12 +330,12 @@ public theorem coefficientKoszulScalarMilnor_isDerivedLimit {r : ℕ} (f : Fin r
 public theorem coefficientKoszulScalarMilnor_isScalarDerivedLimit {r : ℕ}
     (f : Fin r → A) (p : ℤ) (K : CochainComplex (ModuleCat.{v} A) ℤ)
     (S : KoszulBasis r p.natAbs) :
-    IsDerivedLimit (Functor.ofOpSequence
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence
       (X := fun _ : ℕ ↦ DerivedCategory.Q.obj (K⟦-p⟧))
       (fun _ ↦ (∏ i ∈ S.val, f i) • 𝟙 _))
       (DerivedCategory.Q.obj
         (countableMilnorFunctor.obj (coefficientKoszulScalarTower f p K S))) := by
-  simpa [IsDerivedLimit, coefficientKoszulScalarTower, CoefficientComplex,
+  simpa [CategoryTheory.Pretriangulated.IsDerivedLimit, coefficientKoszulScalarTower, CoefficientComplex,
     Functor.map_smul, Functor.map_id] using!
       coefficientKoszulScalarMilnor_isDerivedLimit f p K S
 
@@ -378,7 +379,7 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CountableMilnorTower
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -623,7 +624,7 @@ public theorem complete_iff_scalarDifference_isIso
       (Triangle.isZero₁_iff_isIso₂ _ distinguished).mp zero
   · intro invertible scalar membership
     let diagram := Functor.ofOpSequence (X := fun _ : ℕ => object) (fun _ => scalar • 𝟙 object)
-    obtain ⟨limitObject, projection, boundary, distinguished⟩ := exists_isDerivedLimit diagram
+    obtain ⟨limitObject, projection, boundary, distinguished⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit diagram
     refine ⟨limitObject, ⟨projection, boundary, distinguished⟩,
       (Triangle.isZero₁_iff_isIso₂ _ distinguished).mpr ?_⟩
     simpa only [scalarDifference, Triangle.mk_mor₂, diagram, Functor.ofOpSequence_obj,
@@ -756,7 +757,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -784,3 +785,4 @@ public theorem isDerivedComplete_iff_isIso_to_rlim_derivedTensor_koszulPowers
 end AdicKoszul
 
 end
+end Stacks

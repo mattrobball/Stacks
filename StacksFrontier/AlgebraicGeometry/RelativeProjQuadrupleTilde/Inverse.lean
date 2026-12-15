@@ -391,8 +391,8 @@ include hd in
 /-- The map from the degree-zero localization to the sections of `ℳ̃(U)` over `D₊(c)` is
 bijective. -/
 theorem toChart_bijective : Function.Bijective (toChart ℳ U c) :=
-  ⟨degreeZeroToSection_injective _ _ (cHom_mem U.val c) hd,
-    degreeZeroToSection_surjective _ _ (cHom_mem U.val c) hd⟩
+  ⟨ProjectiveSpectrum.Proj.degreeZeroToSection_injective _ _ (cHom_mem U.val c) hd,
+    ProjectiveSpectrum.Proj.degreeZeroToSection_surjective _ _ (cHom_mem U.val c) hd⟩
 
 /-- The inverse of the fraction map, as a function. -/
 def toChartInv (x : (moduleChart ℳ U).val.obj
@@ -458,7 +458,7 @@ theorem ell_smul_toChart (a : HomogeneousLocalization.Away (s.sectionRingGrading
   have e1 : (show (AlgebraicGeometry.Proj (s.sectionRingGrading U.val)).ringCatSheaf.obj.obj
         (op (Proj.basicOpen (s.sectionRingGrading U.val) (cHom U.val c))) from
         Proj.awayToSection _ _ a) • toChart ℳ U c z = toChart ℳ U c (a • z) :=
-    (map_smul (degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
+    (map_smul (ProjectiveSpectrum.Proj.degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
       (cHom U.val c)) a z).symm
   refine (congrArg (ell ℳ U c f hf g hg hgf ψ w hCP hw hw' hd) e1).trans ?_
   refine (ell_toChart ℳ U c f hf g hg hgf ψ w hCP hw hw' hd (a • z)).trans ?_

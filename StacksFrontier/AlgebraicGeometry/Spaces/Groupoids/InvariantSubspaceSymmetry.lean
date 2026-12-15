@@ -52,15 +52,17 @@ needs; no composition law and no identity arrow is used.
 * [Stacks Project, Tag 044F](https://stacks.math.columbia.edu/tag/044F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- If every arrow of a groupoid in algebraic spaces whose source lies in a subspace `W` of the
@@ -113,3 +115,4 @@ theorem isInvariantOpen_iff_isOpenSubspace_and_preimage_eq
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

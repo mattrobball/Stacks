@@ -79,14 +79,16 @@ with independent universes, as everywhere in this development.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Exactness as a single named fact -/
 
@@ -96,7 +98,7 @@ instances — `AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimi
 so that a consumer can cite exactness of restriction by one name. Together with
 `AlgebraicGeometry.RingedSpace.restrictModules_additive` it is what makes
 `AlgebraicGeometry.RingedSpace.derivedRestrictModules` exist. -/
-public theorem exactFunctor_restrictModules (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public theorem exactFunctor_restrictModules (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     exactFunctor (OXMod.{u, u} X) (OXMod.{u, u} (X.restrict U.isOpenEmbedding))
       (restrictModules X U) :=
   ⟨restrictModules_preservesFiniteLimits X U, restrictModules_preservesFiniteColimits X U⟩
@@ -105,7 +107,7 @@ public theorem exactFunctor_restrictModules (X : RingedSpace.{u, u}) (U : Opens 
 
 section Functor
 
-variable (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
   [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
 
@@ -185,7 +187,7 @@ end Functor
 
 /-! ### Stacks 08CC part (1) through the derived restriction functor -/
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **Stacks 08CC part (1), phrased through the derived restriction functor.** Let `E` be an
 object of the derived category of `𝒪_X`-modules and suppose that every point of `X` has an open
@@ -232,3 +234,4 @@ public theorem isPseudoCoherentFrom_of_local_derivedRestrict
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

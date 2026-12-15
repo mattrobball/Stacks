@@ -35,15 +35,17 @@ proof of (4) `⇒` (3) of Stacks 0BHY.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Regularity at a point along étale morphisms -/
 
@@ -86,7 +88,7 @@ variable {n : ℕ} (D : ClosedPointNeighborhoods B S hS n)
 neighbourhood. -/
 theorem stageRep_of_iso (i : Fin n) {A A₀ : AlgebraicSpaces B S hS} {g : A ⟶ D.space}
     {g₀ : A₀ ⟶ D.space} {Z : Over (D.neighborhoodScheme i)}
-    (e : pullback g.hom (D.toSpaceHom i).hom ≅ pullback g₀.hom (D.toSpaceHom i).hom)
+    (e : Limits.pullback g.hom (D.toSpaceHom i).hom ≅ Limits.pullback g₀.hom (D.toSpaceHom i).hom)
     (he : e.hom ≫ pullback.snd g₀.hom (D.toSpaceHom i).hom =
       pullback.snd g.hom (D.toSpaceHom i).hom)
     (h : D.StageRep i g₀ Z) : D.StageRep i g Z := by
@@ -104,14 +106,14 @@ theorem exists_normalizedBlowUpChain_isRegular
     (hνnorm : ∃ (Dn : NormalizationData B S hS Y.obj) (e : D.space.obj ≅ Dn.space),
       ν.hom = e.hom ≫ Dn.hom)
     (hXn : Space.IsNormal B S hS D.space.obj)
-    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hreg : ∀ x, x ∉ Set.range D.point → IsRegularAt B S hS D.space.obj x)
     (hloc : ∀ i, ∃ (U : (D.neighborhoodScheme i).Opens) (Z : Over (D.neighborhoodScheme i)),
       (∀ y, y ∉ U → y = (D.neighborhood i).point) ∧
         Relation.ReflTransGen (IsProperNormalizedBlowUpOutside U) (Over.mk (𝟙 _)) Z ∧
           AlgebraicGeometry.IsProper Z.hom ∧ IsRegular Z.left) :
     ∃ (A : AlgebraicSpaces B S hS) (f : A ⟶ Y), NormalizedBlowUpChain B S hS Y A f ∧
-      HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsRegular T) := by
+      HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   classical
   choose U Z hU hZ hZp hZr using hloc
   have hid : IsIso (𝟙 D.space : D.space ⟶ D.space).hom := inferInstanceAs (IsIso (𝟙 D.space.obj))
@@ -161,10 +163,10 @@ theorem exists_normalizedBlowUpChain_isRegular
       (by rw [← hk, D.pointsMap_toSpaceHom_neighborhoodPoint])
     have hP := isAlgebraicSpace_pullback B S hS g.hom (D.toSpaceHom k).hom A.property
       (D.neighborhoodSpace k).property D.space.property
-    have : IsLocallyNoetherian (Z k).left :=
+    have : AlgebraicGeometry.IsLocallyNoetherian (Z k).left :=
       ((AlgebraicGeometry.isRegular_iff_regular_stalks _).mp (hZr k)).1
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
-      isLocallyNoetherian_of_isOpenImmersion θ.hom
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion θ.hom
     have hWreg : IsRegular ((BigFppfOver.toScheme B S hS).obj W) := isRegular_of_iso θ (hZr k)
     have htreg : IsRegularAt B S hS _ t :=
       isRegularAt_of_isEtale_of_isRegularAt_image (isEtale_of_iso B S hS Φ)
@@ -197,3 +199,4 @@ theorem exists_normalizedBlowUpChain_isRegular
 end ClosedPointNeighborhoods
 
 end AlgebraicGeometry.Space
+end Stacks

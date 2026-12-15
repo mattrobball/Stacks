@@ -27,20 +27,22 @@ proof of Stacks 06WT.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
 /-- **The sections of `ℱ` at an affine point `(T, a)` are `Γ(T, a^*𝒢)`.** -/
-def pointEval (X : AffineCategory C S hS (presheafOfGroupoids
+def pointEval (X : AffineCategory C S hS (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
     (z : (quotientStackModuleOfGroupoid G M).val.obj
       (op ((pointwiseToQuotientStack G).obj X.obj))) :
@@ -49,7 +51,7 @@ def pointEval (X : AffineCategory C S hS (presheafOfGroupoids
     (((pointwiseRestriction G).objObjPreimageIso (pointwiseModule G M)).hom.val.app (op X.obj) z)
 
 /-- The map `ℱ(x(T, a)) → Γ(T, a^*𝒢)` at an affine point is injective. -/
-theorem injective_pointEval (X : AffineCategory C S hS (presheafOfGroupoids
+theorem injective_pointEval (X : AffineCategory C S hS (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) :
     Function.Injective (pointEval G M X) := by
   refine Function.Injective.comp ?_ ?_
@@ -59,7 +61,7 @@ theorem injective_pointEval (X : AffineCategory C S hS (presheafOfGroupoids
       ((pointwiseRestriction G).objObjPreimageIso (pointwiseModule G M)).symm _).1
 
 /-- **Naturality of `ℱ(x(T, a)) ≅ Γ(T, a^*𝒢)`** along an arrow between affine points. -/
-theorem pointEval_map {X Y : AffineCategory C S hS (presheafOfGroupoids
+theorem pointEval_map {X Y : AffineCategory C S hS (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p} (m : X ⟶ Y)
     (z : (quotientStackModuleOfGroupoid G M).val.obj
       (op ((pointwiseToQuotientStack G).obj Y.obj))) :
@@ -99,7 +101,7 @@ theorem pointEval_chartModuleMap (A : Space.AffineEtale C S hS G.objects.obj)
 point `(T, a)` to the point of an affine chart `W`, read in `Γ(T, a^*𝒢)`: the restriction of the
 chart section along `u_W`. -/
 theorem pointEval_map_quotientStackModuleOfGroupoidHom
-    (X : AffineCategory C S hS (presheafOfGroupoids
+    (X : AffineCategory C S hS (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
     (A : Space.AffineEtale C S hS G.objects.obj) (m : X.obj ⟶ chartPoint G A.obj)
     (x : M.F.obj.val.obj (op A.obj)) :
@@ -118,3 +120,4 @@ theorem pointEval_map_quotientStackModuleOfGroupoidHom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

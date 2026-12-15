@@ -59,7 +59,8 @@ and then transported along the comparison isomorphism, which is flat.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct Opposite TopologicalSpace
 
 universe u
 
@@ -109,9 +110,9 @@ theorem LinearMap.injective_baseChange_of_flat_cokernel [Module.Flat (A ⊗[R] B
     (hf : Function.Surjective f) (hgf : Function.Exact g f) :
     Function.Injective (g.baseChange C) := by
   have h1 : Function.Injective (g.baseChange (A ⊗[R] B)) :=
-    g.injective_baseChange_tensorProduct_of_injective_lTensor
+    (injective_baseChange_tensorProduct_of_injective_lTensor g
       (LinearMap.lTensor_injective_of_exact_of_flat (f.restrictScalars R) hf
-        (g.restrictScalars R) hg hgf B)
+        (g.restrictScalars R) hg hgf B))
   have h2 : Function.Injective ((g.baseChange (A ⊗[R] B)).baseChange C) := by
     rw [LinearMap.baseChange_eq_lTensor]
     exact Module.Flat.lTensor_preserves_injective_linearMap _ h1
@@ -126,6 +127,7 @@ end Algebra
 /-! ### The stalk of a pullback map as a base change -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper RingedSpaceModuleAdjunction
 
@@ -134,7 +136,7 @@ injective as soon as the base change along `𝒪_{Y,f(x)} → 𝒪_{X,x}` of the
 `f(x)` is: the two are identified by the canonical isomorphism
 `(f^*G)_x ≅ 𝒪_{X,x} ⊗_{𝒪_{Y,f(x)}} G_{f(x)}` of Stacks 0098. -/
 theorem injective_stalkMapLinear_modulePullback_of_injective_baseChange
-    {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G H : _root_.SheafOfModules.{u} (structureSheafRing Y)) (φ : G ⟶ H) (x : X) :
     letI : Algebra (Y.presheaf.stalk (f.hom.base x)) (X.presheaf.stalk x) :=
       (f.hom.stalkMap x).hom.toAlgebra
@@ -201,7 +203,7 @@ theorem injective_stalkMapLinear_modulePullback_of_injective_baseChange
 
 /-- The stalks of a short exact sequence of `𝒪_X`-modules form an injective map followed by a
 surjective one, exact in the middle. -/
-private theorem stalk_shortExact {X : Scheme.{u}} {T : ShortComplex X.Modules}
+private theorem stalk_shortExact {X : AlgebraicGeometry.Scheme.{u}} {T : ShortComplex X.Modules}
     (hT : T.ShortExact) (x : X) :
     Function.Injective (stalkMapLinear (R := X.presheaf) (M := T.X₁.val) (N := T.X₂.val)
         T.f.val x) ∧
@@ -218,10 +220,10 @@ private theorem stalk_shortExact {X : Scheme.{u}} {T : ShortComplex X.Modules}
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 hex
 
 /-- The statement for Mathlib's chosen pullback `X ×_S S'`. -/
-private theorem mono_pullback_fst_map_of_shortExact_of_isFlatOver {X S S' : Scheme.{u}}
+private theorem mono_pullback_fst_map_of_shortExact_of_isFlatOver {X S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) {T : ShortComplex X.Modules} (hT : T.ShortExact)
     (hQ : IsFlatOver f.toLRSHom.toShHom T.X₃) :
-    Mono ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map T.f) := by
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map T.f) := by
   refine (SheafOfModules.mono_iff_injective_stalkMap _).2 fun t ↦ ?_
   let pX : Limits.pullback f g ⟶ X := Limits.pullback.fst f g
   let pY : Limits.pullback f g ⟶ S' := Limits.pullback.snd f g
@@ -271,20 +273,21 @@ base change.** Let `X' = X ×_S S'` be presented by a cartesian square with proj
 `𝒪_X`-modules with `Q` flat over `S`. Then `(g')^*K ⟶ (g')^*G` is a monomorphism. This is the
 vanishing of `Tor_1^{𝒪_S}(Q, 𝒪_{S'})`; no quasi-coherence is needed. -/
 theorem Scheme.Modules.mono_pullback_map_of_shortExact_of_isFlatOver
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
     (h : IsPullback g' f' f g) {T : ShortComplex X.Modules} (hT : T.ShortExact)
     (hQ : IsFlatOver f.toLRSHom.toShHom T.X₃) :
-    Mono ((Scheme.Modules.pullback g').map T.f) := by
-  have key : Mono ((Scheme.Modules.pullback
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback g').map T.f) := by
+  have key : Mono ((AlgebraicGeometry.Scheme.Modules.pullback
       (h.isoPullback.hom ≫ Limits.pullback.fst f g)).map T.f) := by
     have _ := mono_pullback_fst_map_of_shortExact_of_isFlatOver f g hT hQ
-    have _ : Mono ((Scheme.Modules.pullback h.isoPullback.hom).map
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map T.f)) :=
+    have _ : Mono ((AlgebraicGeometry.Scheme.Modules.pullback h.isoPullback.hom).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map T.f)) :=
       Scheme.Modules.mono_pullback_map_of_flat h.isoPullback.hom _ inferInstance
-    rw [← NatIso.naturality_1 (Scheme.Modules.pullbackComp h.isoPullback.hom
+    rw [← NatIso.naturality_1 (AlgebraicGeometry.Scheme.Modules.pullbackComp h.isoPullback.hom
       (Limits.pullback.fst f g)) T.f]
     dsimp only [Functor.comp_map]
     infer_instance
   rwa [h.isoPullback_hom_fst] at key
 
 end AlgebraicGeometry
+end Stacks

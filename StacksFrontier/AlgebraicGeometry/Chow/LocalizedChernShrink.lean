@@ -103,7 +103,7 @@ theorem toIdentityCapRule_congr_test (C : ChowSituation.{u}) (G : GysinSystem C)
 carries the fundamental class to the fundamental class. -/
 theorem properChowPushforward_fundamentalChowClass_of_isBirational (C : ChowSituation.{u})
     {T T' : Scheme.{u}} (sT' : T' ⟶ C.S) [LocallyOfFiniteType sT'] (sT : T ⟶ C.S)
-    [LocallyOfFiniteType sT] [IsIntegral T] (h : T' ⟶ T) [IsProper h] (hcomp : h ≫ sT = sT')
+    [LocallyOfFiniteType sT] [AlgebraicGeometry.IsIntegral T] (h : T' ⟶ T) [IsProper h] (hcomp : h ≫ sT = sT')
     (hbir : AlgebraicGeometry.IsBirational h) (k : ℤ)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C sT' sT h hcomp k) :
     properChowPushforward C sT' sT h hcomp k hfac (fundamentalChowClass C sT' k) =
@@ -158,7 +158,7 @@ private theorem cap_fundamentalChowClass_eq_toIdentityCapRule {Z : Scheme.{u}}
     {sZ : Z ⟶ C.S} [LocallyOfFiniteType sZ] {i : Z ⟶ X} [IsClosedImmersion i]
     {hi : i ≫ sX = sZ} {κ : chowCohomologyComponent C G sZ p} {c : BivariantClass C G sZ sX i hi p}
     (hc : IsClosedCoverLocalizedClass C G sX sX₁' sZ i₁' hi₁' i hi p κ c) {T : Scheme.{u}}
-    (g : T ⟶ X) [LocallyOfFiniteType g] [IsIntegral T]
+    (g : T ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hrange : Set.range (pullback.snd i g).base = Set.univ) (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ sX) k) =
       BivariantClass.toIdentityCapRule C G sZ p κ (pullback.fst i g) k
@@ -217,7 +217,7 @@ theorem eq_of_isBivariantProperPushforward_of_isClosedCoverLocalizedClass
           Category.comp_id]
       rw [he]
       infer_instance
-    have : IsIntegral (pullback i₂ g) :=
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback i₂ g) :=
       IsIntegral.of_isIso (CategoryTheory.inv (pullback.snd i₂ g))
     have hcv := cap_fundamentalChowClass_eq_toIdentityCapRule C G sX sX₁' i₁' hi₁' p hc g h₂' k
     have hc'v := (cap_fundamentalChowClass_eq_toIdentityCapRule C G sX sX₁' i₁' hi₁' p hc' g

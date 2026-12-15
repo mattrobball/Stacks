@@ -58,7 +58,7 @@ unconditional form of the second statement below — that carries the uniqueness
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -77,7 +77,7 @@ theorem restrictHomBelow_eq_restrictDerivedHom_of_canonical (S : LocallyGiven X)
     (hTW : T ≤ W) (hWO : W ≤ O)
     (phi : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L) :
     homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO phi) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
         (homEquivSlice S K L hWO phi) :=

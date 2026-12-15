@@ -40,10 +40,11 @@ order relation on the opens of a subset is a proposition, the two maps compared 
 `AlgebraicGeometry.Scheme.stageToSubset_eq_restrictOpenToSubset` are definitionally equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,9 +53,9 @@ namespace AlgebraicGeometry
 /-- The canonical map from the functions on an open neighbourhood `U` of a subset `E` of a scheme
 `X` to the functions on `E`, that is to the global sections of the inverse image of the structure
 sheaf along the inclusion of `E` with its subspace topology. -/
-noncomputable def Scheme.restrictOpenToSubset (X : Scheme.{u}) (E : Set X) (U : X.Opens)
+noncomputable def Scheme.restrictOpenToSubset (X : AlgebraicGeometry.Scheme.{u}) (E : Set X) (U : X.Opens)
     (hE : E ⊆ U) :
-    Γ(X, U) ⟶ X.sectionsRingOnSubset E :=
+    Γ(X, U) ⟶ (sectionsRingOnSubset X E) :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
       (Stacks.subsetInclusion (TopCat.of X) E)).unit.app
         X.toSheafedSpace.sheaf).hom.app (op U) ≫
@@ -65,17 +66,17 @@ noncomputable def Scheme.restrictOpenToSubset (X : Scheme.{u}) (E : Set X) (U : 
 
 /-- The canonical map out of a member of a decreasing family of opens containing a subset is the
 restriction from that member, regarded as an open neighbourhood of the subset. -/
-theorem Scheme.stageToSubset_eq_restrictOpenToSubset (X : Scheme.{u}) {I : Type u}
+theorem Scheme.stageToSubset_eq_restrictOpenToSubset (X : AlgebraicGeometry.Scheme.{u}) {I : Type u}
     (U : I → X.Opens) (E : Set X) (hE : ∀ i, E ⊆ U i) (i : intersectionIndex U) :
-    X.stageToSubset U E hE i = X.restrictOpenToSubset E (U i.val) (hE i.val) :=
+    (stageToSubset X U E hE i) = (restrictOpenToSubset X E (U i.val) (hE i.val)) :=
   rfl
 
 /-- Restricting the functions on an open neighbourhood of a subset to a smaller open
 neighbourhood and then to the subset is restricting to the subset directly. -/
-theorem Scheme.map_comp_restrictOpenToSubset {X : Scheme.{u}} (E : Set X) {U W : X.Opens}
+theorem Scheme.map_comp_restrictOpenToSubset {X : AlgebraicGeometry.Scheme.{u}} (E : Set X) {U W : X.Opens}
     (hUW : U ≤ W) (hEU : E ⊆ U) :
-    X.presheaf.map (homOfLE hUW).op ≫ X.restrictOpenToSubset E U hEU =
-      X.restrictOpenToSubset E W (hEU.trans hUW) := by
+    X.presheaf.map (homOfLE hUW).op ≫ (restrictOpenToSubset X E U hEU) =
+      (restrictOpenToSubset X E W (hEU.trans hUW)) := by
   let G := TopCat.Sheaf.pullback CommRingCat (Stacks.subsetInclusion (TopCat.of X) E)
   let P := (G.obj X.toSheafedSpace.sheaf).obj
   let η := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat
@@ -121,10 +122,11 @@ theorem Scheme.map_comp_restrictOpenToSubset {X : Scheme.{u}} (E : Set X) {U W :
         _ = (η.unit.app X.toSheafedSpace.sheaf).hom.app (op W) ≫ P.map aW := rfl
 
 /-- The restriction of the global functions on a scheme to the functions on a subset. -/
-noncomputable def Scheme.restrictToSubset (X : Scheme.{u}) (E : Set X) :
-    Γ(X, ⊤) ⟶ X.sectionsRingOnSubset E :=
-  X.restrictOpenToSubset E ⊤ (Set.subset_univ E)
+noncomputable def Scheme.restrictToSubset (X : AlgebraicGeometry.Scheme.{u}) (E : Set X) :
+    Γ(X, ⊤) ⟶ (sectionsRingOnSubset X E) :=
+  (restrictOpenToSubset X E) ⊤ (Set.subset_univ E)
 
 end AlgebraicGeometry
 
 end
+end Stacks

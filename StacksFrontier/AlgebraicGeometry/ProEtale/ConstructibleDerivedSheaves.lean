@@ -61,17 +61,19 @@ derived extension of scalars of Stacks 09BQ and 09BR are constructed.
 * [Stacks Project, Tag 09AJ](https://stacks.math.columbia.edu/tag/09AJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 section Equivalence
 
@@ -82,7 +84,7 @@ variable (Λ : Type r) [CommRing Λ]
 sheaf: this is the equivalence of abelian categories
 `AlgebraicGeometry.ProEtale.constantCoefficientModuleEquiv`, applied to complexes. -/
 def derivedModuleEquiv :
-    DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ≌
+    DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ≌
       DerivedSheaves.{u, r, w} X Λ :=
   haveI := RingedSite.moduleHasSheafify.{u + 1, u, max (u + 1) r w}
     (constantCoefficientRingedSite.{u, r, w} X Λ).J
@@ -97,7 +99,7 @@ def derivedModuleEquiv :
 equivalent to `D(X_proét, Λ)`, whose countable products come from K-injective resolutions. -/
 instance hasProductsOfShape_derivedCategory_sheafModuleCat :
     HasProductsOfShape ℕ
-      (DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))) :=
+      (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ))) :=
   have : HasProductsOfShape ℕ (DerivedSheaves.{u, r, w} X Λ) :=
     Stacks.KInjectiveProducts.hasProductsOfShape_derivedCategory_sheafOfModules _
   Adjunction.hasLimitsOfShape_of_equivalence (derivedModuleEquiv.{u, r, w} X Λ).functor
@@ -111,9 +113,9 @@ object of the derived category of sheaves of `Λ/I`-modules on `X_proét`: the d
 of scalars along `Λ → Λ/I` of Stacks 09BR. -/
 def derivedReduction :
     DerivedSheaves.{u, max (u + 1) w, w} X Λ ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) :=
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I))) :=
   (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse ⋙
-    Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk I)
+    Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk I)
 
 section Constructibility
 
@@ -122,7 +124,7 @@ variable [IsNoetherianRing Λ]
 /-- Every cohomology sheaf of an object of the derived category of sheaves of `Λ`-modules on
 `X_proét` is constructible in the sense of Stacks 09AJ. -/
 abbrev HasConstructibleModuleSheafCohomology
-    (L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) :
+    (L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) :
     Prop :=
   ∀ i : ℤ, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
     ((DerivedCategory.homologyFunctor _ i).obj L)
@@ -151,3 +153,4 @@ end Constructibility
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

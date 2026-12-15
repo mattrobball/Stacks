@@ -62,20 +62,22 @@ such a universe.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf
 
 universe t w u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Sheaf.monoidalCategory derivedMonoidal
 
-variable {X : Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
-  [HasDerivedCategory.{t} (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
+  [HasDerivedCategory.{t} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
 
 /-- The comma categories of pro-étale base change are cofiltered: base change preserves finite
 limits. -/
-theorem isFiltered_costructuredArrow_proetaleBaseChange {Z : Scheme.{u}} (g : Z ⟶ X)
+theorem isFiltered_costructuredArrow_proetaleBaseChange {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
     (V : Z.ProEtᵒᵖ) : IsFiltered (CostructuredArrow (Scheme.proetaleBaseChange g).op V) := by
   have : RepresentablyFlat (Scheme.proetaleBaseChange g) := flat_of_preservesFiniteLimits _
   exact IsFiltered.of_equivalence
@@ -84,7 +86,7 @@ theorem isFiltered_costructuredArrow_proetaleBaseChange {Z : Scheme.{u}} (g : Z 
 /-- **The cohomology sheaves of the derived tensor product of two constructible sheaves of
 `Λ`-modules on the small pro-étale site are constructible.** -/
 theorem isConstructibleModuleSheaf'_homology_tensor_single
-    {F G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)}
+    {F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)}
     (hF : IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ F)
     (hG : IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ G) (n : ℤ) :
     IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
@@ -96,21 +98,21 @@ theorem isConstructibleModuleSheaf'_homology_tensor_single
     (fun j => by fin_cases j <;> assumption) U
   refine ⟨r, fun k => ?_⟩
   let := HasDerivedCategory.standard
-    (Sheaf (Scheme.ProEt.topology (r.piece k)) (ModuleCat.{max (u + 1) w} Λ))
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) (ModuleCat.{max (u + 1) w} Λ))
   let g := r.inclusion k
   have := isFiltered_costructuredArrow_proetaleBaseChange g
   let Φ := (Scheme.proetaleBaseChange g).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology (r.piece k))
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k))
   let e := proetaleModuleInverseImageIsoSheafPullback.{u, max (u + 1) w, w} Λ g
   have : PreservesFiniteLimits Φ := preservesFiniteLimits_of_natIso e
   have hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology (r.piece k)) Λ (Φ.obj F) :=
+      (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) Λ (Φ.obj F) :=
     ObjectProperty.prop_of_iso _ (e.app F) (hr k 0)
   have hG' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
-      (Scheme.ProEt.topology (r.piece k)) Λ (Φ.obj G) :=
+      (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) Λ (Φ.obj G) :=
     ObjectProperty.prop_of_iso _ (e.app G) (hr k 1)
   obtain ⟨e₁⟩ := nonempty_homology_sheafPullback_tensor_iso (Scheme.proetaleBaseChange g) Λ
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology (r.piece k))
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k))
     ((DerivedCategory.singleFunctor _ 0).obj F) ((DerivedCategory.singleFunctor _ 0).obj G) 0 n
   refine ObjectProperty.prop_of_iso _ ?_
     (isFiniteTypeLocallyConstantModuleSheaf_homology_tensor_single hF' hG' n)
@@ -124,7 +126,7 @@ complexes, using the truncation triangles, the exactness of the derived tensor p
 variable and the weak Serre property of constructible sheaves (Tag 09B5), this reduces to the case
 of single sheaves. -/
 theorem isConstructibleModuleSheaf'_homology_tensor_of_isGE_of_isLE
-    (K L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (a b a' b' : ℤ) [K.IsGE a] [K.IsLE b] [L.IsGE a'] [L.IsLE b']
     (hK : ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
       ((DerivedCategory.homologyFunctor _ i).obj K))
@@ -132,7 +134,7 @@ theorem isConstructibleModuleSheaf'_homology_tensor_of_isGE_of_isLE
       ((DerivedCategory.homologyFunctor _ i).obj L)) (n : ℤ) :
     IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
       ((DerivedCategory.homologyFunctor _ n).obj (K ⊗ L)) := by
-  let W : ObjectProperty (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+  let W : ObjectProperty (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
     fun F => IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ F
   have := isWeakSerreClass_isConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
   have hW : WeakSerre.IsWeakSerre W := WeakSerre.isWeakSerre_of_isWeakSerreClass W
@@ -156,7 +158,7 @@ tensor product `K ⊗_Λ^L L` is bounded above and has constructible cohomology 
 `D_c^-(X_proét, Λ)`. -/
 @[stacks 09BQ]
 theorem minus_tensor_and_isConstructibleModuleSheaf'_homology
-    (K L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : DerivedCategory.TStructure.t.minus K) (hL : DerivedCategory.TStructure.t.minus L)
     (hKc : ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
       ((DerivedCategory.homologyFunctor _ i).obj K))
@@ -165,10 +167,10 @@ theorem minus_tensor_and_isConstructibleModuleSheaf'_homology
     DerivedCategory.TStructure.t.minus (K ⊗ L) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
         ((DerivedCategory.homologyFunctor _ i).obj (K ⊗ L)) := by
-  let W : ObjectProperty (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+  let W : ObjectProperty (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
     fun F => IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ F
   have := isWeakSerreClass_isConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
-  have hbound : ∀ (K L : DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+  have hbound : ∀ (K L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ))) (a b : ℤ), K.IsLE a → L.IsLE b →
       (((curriedTensor _).obj K).obj L).IsLE (a + b) :=
     fun K L a b _ _ => isLE_tensor K L a b
@@ -176,16 +178,16 @@ theorem minus_tensor_and_isConstructibleModuleSheaf'_homology
   obtain ⟨b, hb⟩ := hL
   refine ⟨⟨a + b, hbound K L a b ha hb⟩, ?_⟩
   have hl := fun K => exists_commShift_isTriangulated_tensorLeft
-    (Scheme.ProEt.topology X) Λ K
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ K
   have hr := fun L => exists_commShift_isTriangulated_tensorRight
-    (Scheme.ProEt.topology X) Λ L
-  let : ∀ K, ((curriedTensor (DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ L
+  let : ∀ K, ((curriedTensor (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ)))).obj K).CommShift ℤ := fun K => (hl K).choose
-  have : ∀ K, ((curriedTensor (DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+  have : ∀ K, ((curriedTensor (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ)))).obj K).IsTriangulated := fun K => (hl K).choose_spec
-  let : ∀ L, ((curriedTensor (DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+  let : ∀ L, ((curriedTensor (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ)))).flip.obj L).CommShift ℤ := fun L => (hr L).choose
-  have : ∀ L, ((curriedTensor (DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+  have : ∀ L, ((curriedTensor (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ)))).flip.obj L).IsTriangulated := fun L => (hr L).choose_spec
   refine Stacks.ConstantSheaf.prop_homology_of_isLE_add (curriedTensor _) W hbound
     (fun K L hK hL i => ?_) ⟨K, ⟨a, ha⟩⟩ ⟨L, ⟨b, hb⟩⟩ hKc hLc
@@ -194,3 +196,4 @@ theorem minus_tensor_and_isConstructibleModuleSheaf'_homology
   exact isConstructibleModuleSheaf'_homology_tensor_of_isGE_of_isLE K.obj L.obj c d c' d' hK hL i
 
 end AlgebraicGeometry.ProEtale
+end Stacks

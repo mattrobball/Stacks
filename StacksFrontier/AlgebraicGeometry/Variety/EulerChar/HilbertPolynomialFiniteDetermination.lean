@@ -61,9 +61,10 @@ is proved in this file, downstream of that one.
 * [Stacks Project, Tag 08AC](https://stacks.math.columbia.edu/tag/08AC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -169,21 +170,22 @@ theorem exists_polynomial_of_isDifferenceBounded :
     linarith
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCoherent_projectiveTwist
 
 /-- **The Hilbert polynomial on `ℙⁿ_k` has degree at most `n`, over an infinite field.** Its
 `n`-th backward difference is constant. -/
 theorem isDifferenceBounded_hilbertPolynomial_of_infinite (k : Type u) [Field k] [Infinite k]
-    (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] :
+    (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsDifferenceBounded n (hilbertPolynomial k n F) := by
-  suffices h : ∀ (m : ℕ) (G : (projectiveSpaceOverRing m (.of k)).Modules) (hG : G.IsCoherent),
+  suffices h : ∀ (m : ℕ) (G : (projectiveSpaceOverRing m (.of k)).Modules) (hG : (Root.SheafOfModules.IsCoherent G)),
       IsDifferenceBounded m (@hilbertPolynomial k _ m G hG) from h n F ‹_›
   intro m
   induction m with
   | zero =>
     intro G hG
-    refine ⟨eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ Spec (.of k)) G,
+    refine ⟨eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ AlgebraicGeometry.Spec (.of k)) G,
       fun d => ?_⟩
     rw [hilbertPolynomial_eq_eulerCharacteristic]
     exact eulerCharacteristic_eq_of_iso k _ (projectiveTwistZeroIso k G d)
@@ -202,17 +204,17 @@ theorem isDifferenceBounded_hilbertPolynomial_of_infinite (k : Type u) [Field k]
 constant. -/
 @[ega "III 2.5.3" "(i), special case"]
 theorem isDifferenceBounded_hilbertPolynomial (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsDifferenceBounded n (hilbertPolynomial k n F) := by
   have : Infinite (RatFunc k) := infinite_ratFunc k
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of (RatFunc k))) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (CommRingCat.of (RatFunc k)))
-  have hFK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of (RatFunc k))) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (CommRingCat.of (RatFunc k)))
+  have hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) F
   have := hFK
   have hfun : hilbertPolynomial (RatFunc k) n
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) =
       hilbertPolynomial k n F :=
     funext (hilbertPolynomial_pullback_fieldExtension k (RatFunc k) n F hFK)
   rw [← hfun]
@@ -232,7 +234,7 @@ The weaker eventual reading of "is a polynomial", [Stacks, Tag 00JX]'s `IsNumeri
 is `AlgebraicGeometry.isNumericalPolynomial_hilbertPolynomial'`. -/
 @[stacks 08AC]
 theorem exists_polynomial_eval_eq_hilbertPolynomial (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ P : Polynomial ℚ, ∀ d : ℤ, (hilbertPolynomial k n F d : ℚ) = P.eval (d : ℚ) :=
   exists_polynomial_of_isDifferenceBounded n _ (isDifferenceBounded_hilbertPolynomial k n F)
 
@@ -240,8 +242,8 @@ theorem exists_polynomial_eval_eq_hilbertPolynomial (k : Type u) [Field k] (n : 
 sheaves `ℱ` on `ℙⁿ_k` and `𝒢` on `ℙⁿ_K`, over possibly different fields `k` and `K`, if
 `χ(ℙⁿ_k, ℱ(i)) = χ(ℙⁿ_K, 𝒢(i))` for `i = 0, …, n` then the two Hilbert polynomials are equal. -/
 theorem hilbertPolynomial_eq_of_forall_le (k K : Type u) [Field k] [Field K] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent]
-    (G : (projectiveSpaceOverRing n (.of K)).Modules) [G.IsCoherent]
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (G : (projectiveSpaceOverRing n (.of K)).Modules) [(Root.SheafOfModules.IsCoherent G)]
     (h : ∀ i : ℕ, i ≤ n → hilbertPolynomial k n F i = hilbertPolynomial K n G i) :
     hilbertPolynomial k n F = hilbertPolynomial K n G :=
   eq_of_isDifferenceBounded (isDifferenceBounded_hilbertPolynomial k n F)
@@ -251,3 +253,4 @@ theorem hilbertPolynomial_eq_of_forall_le (k K : Type u) [Field k] [Field K] (n 
 end AlgebraicGeometry
 
 end
+end Stacks

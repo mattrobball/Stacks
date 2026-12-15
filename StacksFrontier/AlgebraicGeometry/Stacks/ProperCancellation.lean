@@ -70,21 +70,23 @@ morphism of algebraic spaces.
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is proper
 in the sense of Stacks 04XB is separated in that sense: properness of a morphism of algebraic
 spaces includes separatedness, and the two conditions are quantified over the same data. -/
 theorem isSeparated_of_isProper
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsProper B S hS f) : IsSeparated B S hS f :=
   fun U y hy F hF hEq => (hf U y hy F hF hEq).1
 
@@ -95,8 +97,8 @@ variable {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 /-- Closedness of the first projection transfers between any two 2-fibre products of a cospan of
 algebraic stacks over `S`. -/
 private theorem isClosed_fst_of_isTwoFibreProduct {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {g : 𝒲 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (h : IsClosed B S hS P.fst) : IsClosed B S hS Q.fst :=
+    {g : 𝒲 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (h : IsClosed B S hS P.fst) : IsClosed B S hS Q.fst :=
   Stack.isClosedMap_pointsMap_fst_congr B S hS P.underlying Q.underlying
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _ hP)
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _ hQ) h
@@ -108,7 +110,7 @@ theorem universallyClosed_of_iso {f f' : 𝒳 ⟶ 𝒴} (e : f ≅ f')
   isClosed_fst_of_isTwoFibreProduct B S hS
     ((Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).reindexSnd e)
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f')
-    (Bicategory.isTwoFibreProduct_reindexSnd e
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd e
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f))
     (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f') (hf 𝒲 g)
 
@@ -117,9 +119,9 @@ change along the identity of its target. -/
 theorem isClosed_of_universallyClosed (f : 𝒳 ⟶ 𝒴) (hf : UniversallyClosed B S hS f) :
     IsClosed B S hS f :=
   isClosed_fst_of_isTwoFibreProduct B S hS
-    (Stack.twoFibreProductSquareAlgebraicStacks B S hS (𝟙 𝒴) f) (Bicategory.TwoCommSq.idCospan f)
+    (Stack.twoFibreProductSquareAlgebraicStacks B S hS (𝟙 𝒴) f) (CategoryTheory.Bicategory.TwoCommSq.idCospan f)
     (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (𝟙 𝒴) f)
-    (Bicategory.isTwoFibreProduct_idCospan f) (hf 𝒴 (𝟙 𝒴))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan f) (hf 𝒴 (𝟙 𝒴))
 
 /-- The graph of `f : 𝒳 ⟶ 𝒴` over `𝒵` is universally closed as a 1-morphism of algebraic stacks
 when `g : 𝒴 ⟶ 𝒵` is separated: it is proper in the sense of Stacks 04XB by **Stacks 050I**
@@ -152,7 +154,7 @@ theorem universallyClosed_of_comp_of_isSeparated (f : 𝒳 ⟶ 𝒴) (g : 𝒴 �
       (universallyClosed_graph_of_isSeparated B S hS f g hg)
       (universallyClosed_baseChange_of_isTwoFibreProduct B S hS
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) g).swap
-        (Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
           (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) g))
         hfg))
 
@@ -194,3 +196,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

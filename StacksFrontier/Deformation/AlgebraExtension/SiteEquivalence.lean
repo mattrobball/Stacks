@@ -37,9 +37,10 @@ lie in `Type (u + 1)`, are identified with those of its model in `Type u`, in th
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v₁ w₁ v₂ w₂
 
@@ -184,3 +185,4 @@ theorem isEquivalence_siteRestriction : (siteRestriction K e a M).IsEquivalence 
 end Deformation.AlgebraExtension
 
 end
+end Stacks

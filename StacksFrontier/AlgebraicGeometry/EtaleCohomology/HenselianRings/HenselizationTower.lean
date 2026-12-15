@@ -47,7 +47,8 @@ rings; it is replaced by an equivalent small model before the existence theorems
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -279,3 +280,4 @@ add_to_stacks 03QL "part (3): maximal ideals"
   IsLocalRing.IsHenselization.map_maximalIdeal
 
 end IsLocalRing
+end Stacks

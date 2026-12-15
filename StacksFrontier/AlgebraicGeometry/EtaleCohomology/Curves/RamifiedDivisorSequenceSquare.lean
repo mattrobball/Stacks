@@ -73,8 +73,8 @@ namespace Stacks.EtaleCohomology
 
 section Sections
 
-variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
-  [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] (π : X ⟶ Y) [Flat π]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
+  [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (π : X ⟶ Y) [Flat π]
 
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 
@@ -95,7 +95,7 @@ theorem ramifiedDirectImageDirectSum_apply (U : Y.Etale)
       fun y : closedPoints Y ↦ (closedPointSkyscraper.{u, v} Y y).obj.obj (op U))
     (x : closedPoints X) :
     ramifiedDirectImageDirectSum.{u, v} π U F hF f x =
-      (π.ramificationLength x.val : ℤ) •
+      ((AlgebraicGeometry.Scheme.Hom.ramificationLength π x.val) : ℤ) •
         ramifiedSummandMap.{u, v} π U x (τ x) (hτ x) (f (τ x)) := by
   let : DecidableEq ↥(closedPoints X) := Classical.decEq _
   let : DecidableEq ↥(closedPoints Y) := Classical.decEq _
@@ -106,7 +106,7 @@ theorem ramifiedDirectImageDirectSum_apply (U : Y.Etale)
   | of y t =>
     have hofs : ramifiedDirectImageDirectSum.{u, v} π U F hF (DirectSum.of _ y t) =
         ∑ z ∈ (F y).attach, DirectSum.of _ z.val
-          ((π.ramificationLength z.val.val : ℤ) •
+          (((AlgebraicGeometry.Scheme.Hom.ramificationLength π z.val.val) : ℤ) •
             ramifiedSummandMap.{u, v} π U z.val y (hF y z.val z.property) t) := by
       rw [ramifiedDirectImageDirectSum, DirectSum.toAddMonoid_of, AddMonoidHom.finsetSum_apply]
       exact Finset.sum_congr rfl fun z _ => rfl
@@ -140,7 +140,7 @@ divisor upstairs by
 theorem ramifiedSummandMap_integerSkyscraperDivisorOfPoint (U : Y.Etale)
     [IsLocallyNoetherian U.left] (x : closedPoints X) (y : closedPoints Y)
     (hxy : π.base x.val = y.val)
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ)) :
     ramifiedSummandMap.{u, v} π U x y hxy
         (integerSkyscraperDivisorOfPoint.{u, v} U y.val a) =
       ((integerSkyscraperDirectImageMap.{u, v} π x.val).hom.app (op U)).hom
@@ -163,7 +163,7 @@ theorem ramifiedDirectImageDirectSum_closedPointDivisorSections
     (hF : ∀ (y : closedPoints Y) (x : closedPoints X), x ∈ F y → π.base x.val = y.val)
     (hFfull : ∀ (y : closedPoints Y) (x : closedPoints X), π.base x.val = y.val → x ∈ F y)
     (τ : closedPoints X → closedPoints Y) (hτ : ∀ x : closedPoints X, π.base x.val = (τ x).val)
-    (a : (Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
     ramifiedDirectImageDirectSum.{u, v} π U F hF
         (closedPointDivisorSections.{u, v} U (Additive.ofMul a)) =
       closedPointDivisorSections.{u, v} ((smallEtaleBaseChange π).obj U)
@@ -177,7 +177,7 @@ theorem ramifiedDirectImageDirectSum_closedPointDivisorSections
   refine Eq.trans ?_
     (integerSkyscraperDirectImageMap_integerSkyscraperDivisorOfPoint_ramified.{u, v} π hcoh
         U x.val a)
-  refine congrArg (fun s => (π.ramificationLength x.val : ℤ) • s) ?_
+  refine congrArg (fun s => ((AlgebraicGeometry.Scheme.Hom.ramificationLength π x.val) : ℤ) • s) ?_
   refine Eq.trans ?_ (ramifiedSummandMap_integerSkyscraperDivisorOfPoint.{u, v} π U x (τ x) (hτ x)
     (Additive.ofMul a))
   exact congrArg (fun s => ramifiedSummandMap.{u, v} π U x (τ x) (hτ x) s)
@@ -189,8 +189,8 @@ end Sections
 
 section Square
 
-variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
-  [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] [IsLocallyNoetherian Y]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
+  [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [IsLocallyNoetherian Y]
   (π : X ⟶ Y) [Flat π] [QuasiCompact π]
 
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
@@ -198,9 +198,9 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 /-- The second map of the divisor sequence, on the class of a unit of the generic fibre, is the
 section of the divisor sheaf attached to the family of orders of vanishing. -/
 private theorem divisorSequenceSecondMap_app_ofUnit {Z : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral Z] [IsNormal Z] [IsLocallyNoetherian Z] (V : Z.Etale)
+    [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsNormal Z] [IsLocallyNoetherian Z] (V : Z.Etale)
     [IsLocallyNoetherian V.left] [NoetherianSpace V.left]
-    (a : (Γ(pullback V.hom (genericPointInclusion Z), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion Z), ⊤))ˣ) :
     ((divisorSequenceSecondMap.{u, v} Z).hom.app (op V)).hom
         (Stacks.Kummer.ofUnit (U := (smallEtaleBaseChange (genericPointInclusion Z)).obj V) a) =
       closedPointDivisorSheaf.sheafSectionOfDirectSum.{u, v} Z V
@@ -221,7 +221,7 @@ theorem ramifiedClosedPointDivisorDirectImageMap_divisorSequenceSecondMap_apply
     (τ : closedPoints X → closedPoints Y) (hτ : ∀ x : closedPoints X, π.base x.val = (τ x).val)
     (U : Y.Etale) [NoetherianSpace U.left]
     [NoetherianSpace ((smallEtaleBaseChange π).obj U).left]
-    (a : (Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
     ((ramifiedClosedPointDivisorDirectImageMap.{u, v} π F hF).hom.app (op U)).hom
         (((divisorSequenceSecondMap.{u, v} Y).hom.app (op U)).hom (Stacks.Kummer.ofUnit a)) =
       ((divisorSequenceSecondMap.{u, v} X).hom.app
@@ -317,7 +317,7 @@ section Hom
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (gX : X ⟶ Spec (.of k))
-  (gY : Y ⟶ Spec (.of k)) [IsCurve k gX] [Smooth gX] [IsCurve k gY] [Smooth gY] (π : X ⟶ Y)
+  (gY : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k gX] [Smooth gX] [AlgebraicGeometry.IsCurve k gY] [Smooth gY] (π : X ⟶ Y)
   [Flat π] [QuasiCompact π]
 
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
@@ -336,9 +336,9 @@ def divisorSequenceRamifiedHom (hcoh : ∀ x : X, coheight (π.base x) = coheigh
     (hFfull : ∀ (y : closedPoints Y) (x : closedPoints X), π.base x.val = y.val → x ∈ F y)
     (τ : closedPoints X → closedPoints Y) (hτ : ∀ x : closedPoints X, π.base x.val = (τ x).val) :
     divisorSequence gY ⟶ (divisorSequence gX).map (etaleAbelianDirectImage.{u, u + 1} π) :=
-  haveI : IsNormal X := isNormal_of_isCurve_of_smooth gX
+  haveI : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth gX
   haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve gX
-  haveI : IsNormal Y := isNormal_of_isCurve_of_smooth gY
+  haveI : AlgebraicGeometry.IsNormal Y := isNormal_of_isCurve_of_smooth gY
   haveI : IsLocallyNoetherian Y := isLocallyNoetherian_of_isCurve gY
   { τ₁ := multiplicativeDirectImageComparison.{u, u + 1} π
     τ₂ := multiplicativeDirectImageSquareMap.{u, u + 1} (genericPointSquare_ramified π)

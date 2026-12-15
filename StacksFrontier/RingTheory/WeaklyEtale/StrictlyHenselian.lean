@@ -52,7 +52,8 @@ faithfully flat and `A → B` is an epimorphism; Stacks 04VU then concludes.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
-open IsLocalRing Polynomial TensorProduct
+namespace Stacks
+open IsLocalRing Polynomial _root_.TensorProduct
 
 universe u v
 
@@ -358,3 +359,4 @@ theorem bijective_algebraMap_of_weaklyEtale_of_isLocalHom
       (Algebra.TensorProduct.lmul' A (S := B)) (b ⊗ₜ[A] 1)
     simp
   exact faithfullyFlat_epimorphism_isIso A B
+end Stacks

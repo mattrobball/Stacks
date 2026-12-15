@@ -168,12 +168,12 @@ namespace AlgebraicGeometry.Space
 
 section Tag0DMY
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
-    (f : X ⟶ yoneda.obj (baseObject k B hS))
+variable (k : Type u) [Field k] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS X)
+    (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject k B hS))
 
 include hX
 
@@ -190,54 +190,54 @@ factor is Artinian and local, so `Spec A` is a single point.  Transporting `A` t
 applied to an algebraic closure of `k` makes `Spec (A' ⊗_k k̄)` connected, and
 `Stacks.ArtinianLocalBaseChange.irreducibleSpace_primeSpectrum_tensorProduct` turns that single
 extension into irreducibility of `Spec (A' ⊗_k K)` for every `K`. -/
-theorem irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_finite
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hfin : Module.Finite k (globalFunctions B (Spec (.of k)) hS X))
-    (hconn : IsGeometricallyConnected B k hS X) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_finite
+    (hf : Stacks.AlgebraicGeometry.Space.IsProper B (Spec (.of k)) hS f)
+    (hfin : Module.Finite k (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X))
+    (hconn : Stacks.AlgebraicGeometry.Space.IsGeometricallyConnected B k hS X) :
     ∀ (K : Type v) [Field K] [Algebra k K],
       IrreducibleSpace
-        (PrimeSpectrum (globalFunctions B (Spec (.of k)) hS X ⊗[k] K)) := by
+        (PrimeSpectrum (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X ⊗[k] K)) := by
   classical
   intro K _ _
-  obtain ⟨fac⟩ := nonempty_componentwiseArtinianFactorization_of_isProper_of_field k B hS X hX f hf
-  have hXconn : ConnectedSpace (points B (Spec (.of k)) hS X) :=
-    connectedSpace_points_of_isGeometricallyConnected k B hS X hconn
-  let _ : Unique (ConnectedComponents (points B (Spec (.of k)) hS X)) :=
+  obtain ⟨fac⟩ := Stacks.AlgebraicGeometry.Space.nonempty_componentwiseArtinianFactorization_of_isProper_of_field k B hS X hX f hf
+  have hXconn : ConnectedSpace (Stacks.AlgebraicGeometry.Space.points B (Spec (.of k)) hS X) :=
+    Stacks.AlgebraicGeometry.Space.connectedSpace_points_of_isGeometricallyConnected k B hS X hconn
+  let _ : Unique (_root_.ConnectedComponents (Stacks.AlgebraicGeometry.Space.points B (Spec (.of k)) hS X)) :=
     uniqueOfSubsingleton (Classical.arbitrary _)
-  let (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
-  let e₀ : globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
-      componentFunctions B (Spec (.of k)) hS X default :=
+  let (c : _root_.ConnectedComponents (Stacks.AlgebraicGeometry.Space.points B (Spec (.of k)) hS X)) :
+      Algebra k (Stacks.AlgebraicGeometry.Space.componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
+  let e₀ : Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
+      Stacks.AlgebraicGeometry.Space.componentFunctions B (Spec (.of k)) hS X default :=
     fac.equivalence.trans (AlgEquiv.ofCommutes
-      (RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
+      (RingEquiv.piUnique fun c => Stacks.AlgebraicGeometry.Space.componentFunctions B (Spec (.of k)) hS X c)
       (fun _ => rfl))
   have _ := fac.isArtinian default
   have _ := fac.isLocal default
-  have hsub₀ : Subsingleton (PrimeSpectrum (componentFunctions B (Spec (.of k)) hS X default)) :=
+  have hsub₀ : Subsingleton (PrimeSpectrum (Stacks.AlgebraicGeometry.Space.componentFunctions B (Spec (.of k)) hS X default)) :=
     Ring.KrullDimLE.subsingleton_primeSpectrum _
-  have : Small.{u} (globalFunctions B (Spec (.of k)) hS X) :=
-    Module.Finite.small (R := k) (M := globalFunctions B (Spec (.of k)) hS X)
-  let eA : Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) ≃ₐ[k]
-      globalFunctions B (Spec (.of k)) hS X :=
-    Shrink.algEquiv k (globalFunctions B (Spec (.of k)) hS X)
+  have : Small.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X) :=
+    Module.Finite.small (R := k) (M := Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)
+  let eA : Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X) ≃ₐ[k]
+      Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X :=
+    Shrink.algEquiv k (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)
   have hfinS := Module.Finite.of_surjective eA.symm.toAlgHom.toLinearMap eA.symm.surjective
-  let e' : componentFunctions B (Spec (.of k)) hS X default ≃ₐ[k]
-      Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) := e₀.symm.trans eA.symm
+  let e' : Stacks.AlgebraicGeometry.Space.componentFunctions B (Spec (.of k)) hS X default ≃ₐ[k]
+      Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X) := e₀.symm.trans eA.symm
   have hntS := e'.injective.nontrivial
   have hlocS := IsLocalRing.of_surjective' e'.toRingEquiv.toRingHom e'.surjective
   have hsubS := (PrimeSpectrum.homeomorphOfRingEquiv e'.toRingEquiv).toEquiv.symm.subsingleton
-  have hA' : B.Contains (Spec (.of (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)))) :=
-    @Scheme.size_Spec_lt_of_finiteType _ B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
-      (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) _ _ _
-      (@Module.Finite.finiteType k (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) _ _ _
+  have hA' : B.Contains (Spec (.of (Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)))) :=
+    @Stacks.AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType _ B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
+      (Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)) _ _ _
+      (@Module.Finite.finiteType k (Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)) _ _ _
         hfinS) hS
-  have hconnbar := connectedSpace_primeSpectrum_tensorProduct_of_isGeometricallyConnected k B hS
-    X hX (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) hA' hconn eA.symm
-    (AlgebraicClosure k) (contains_specAlgebraicClosure B k hS)
+  have hconnbar := Stacks.AlgebraicGeometry.Space.connectedSpace_primeSpectrum_tensorProduct_of_isGeometricallyConnected k B hS
+    X hX (Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)) hA' hconn eA.symm
+    (AlgebraicClosure k) (Stacks.AlgebraicGeometry.Space.contains_specAlgebraicClosure B k hS)
   exact (PrimeSpectrum.homeomorphOfRingEquiv (Algebra.TensorProduct.congr eA
     (AlgEquiv.refl : K ≃ₐ[k] K)).toRingEquiv).irreducibleSpace_iff.mp
       (Stacks.ArtinianLocalBaseChange.irreducibleSpace_primeSpectrum_tensorProduct k
-        (Shrink.{u} (globalFunctions B (Spec (.of k)) hS X)) hfinS hlocS hsubS hconnbar K)
+        (Shrink.{u} (Stacks.AlgebraicGeometry.Space.globalFunctions B (Spec (.of k)) hS X)) hfinS hlocS hsubS hconnbar K)
 
 end Tag0DMY
 

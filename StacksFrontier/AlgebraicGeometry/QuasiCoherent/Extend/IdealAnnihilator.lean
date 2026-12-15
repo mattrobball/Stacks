@@ -48,6 +48,7 @@ spelling the goal uses and composed with `congrArg` or inside a `calc`.
 * [Stacks Project, Tag 01PO](https://stacks.math.columbia.edu/tag/01PO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -152,3 +153,4 @@ lemma mem_annihilatorSubsheaf_iff [Mono i] (U : X.Opens) (s : Γ(F, U)) :
 end AlgebraicGeometry
 
 end
+end Stacks

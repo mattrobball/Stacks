@@ -70,29 +70,31 @@ and leaving it free lets a consumer use whichever witness its own statement alre
 * [Stacks Project, Tag 033C](https://stacks.math.columbia.edu/tag/033C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A generic point of a fibre carrying a dense smooth open lies in the smooth locus.**  A
 dense open of a fibre smooth over the residue field makes the trace of the smooth locus on that
 fibre a dense open of it, and a dense open of a locally Noetherian scheme contains every generic
 point. -/
-theorem mem_smoothLocus_of_mem_genericPoints_fiber_of_dense_open_smooth {S Y : Scheme.{u}}
-    (g : Y ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType g] [Flat g] (s : S)
+theorem mem_smoothLocus_of_mem_genericPoints_fiber_of_dense_open_smooth {S Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ S) [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.Flat g] (s : S)
     (U : (g.fiber s).Opens) (hU : Dense (U : Set (g.fiber s)))
-    (hsmooth : Smooth (U.ι ≫ g.fiberToSpecResidueField s)) {x : Y} (hx : g.base x = s)
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ g.fiberToSpecResidueField s)) {x : Y} (hx : g.base x = s)
     (hgen : g.asFiber x ∈ genericPoints ↥(g.fiber (g.base x))) :
-    letI : LocallyOfFinitePresentation g := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
     x ∈ g.smoothLocus := by
   subst hx
-  have _ : LocallyOfFinitePresentation g := inferInstance
-  have _ : IsLocallyNoetherian (g.fiber (g.base x)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField (g.base x))
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (g.fiber (g.base x)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField (g.base x))
   have hdense := dense_preimage_smoothLocus_fiber_of_dense_open_smooth g (g.base x) U hU hsmooth
   have hmem := scheme_genericPoints_mem_dense_open (g.fiber (g.base x))
     (g.fiberι (g.base x) ⁻¹ᵁ g.smoothLocus).isOpen hdense hgen
@@ -101,8 +103,8 @@ theorem mem_smoothLocus_of_mem_genericPoints_fiber_of_dense_open_smooth {S Y : S
 
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] (K : Type u) [Field K] [Algebra R K]
-  [IsFractionRing R K] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R)) [Flat g] [LocallyOfFiniteType g]
-  [QuasiCompact g] [IsNormal Y]
+  [IsFractionRing R K] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFiniteType g]
+  [AlgebraicGeometry.QuasiCompact g] [IsNormal Y]
 
 
 /-- **`Spec` of the integral closure is universally open over the base.**  For `R` a Nagata
@@ -119,7 +121,7 @@ theorem universallyOpen_specMap_algebraMap_integralClosure {R : Type u} [CommRin
     [IsDedekindDomain R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] (K₁ : Type u)
     [Field K₁] [Algebra K K₁] [Algebra R K₁] [IsScalarTower R K K₁] [FiniteDimensional K K₁]
     (hR : IsNagataRing R) :
-    UniversallyOpen (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) :=
+    AlgebraicGeometry.UniversallyOpen (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) :=
   have := module_finite_integralClosure_of_isNagataRing (A := R) K K₁ hR
   IsIntegralClosure.universallyOpen_specMap_algebraMap R K K₁
 
@@ -134,43 +136,43 @@ normalization of `Y ×_{Spec R} Spec B` is smooth over `Spec B` at every generic
 one of its fibres. -/
 theorem smoothAt_normalization_pullback_of_forall_isSolutionForStalk
     (hR : IsNagataRing R)
-    (U : (g.fiber (genericPoint (Spec (.of R)))).Opens)
-    (hU : Dense (U : Set (g.fiber (genericPoint (Spec (.of R))))))
-    (hsmooth : Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (Spec (.of R)))))
+    (U : (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R)))).Opens)
+    (hU : Dense (U : Set (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R))))))
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of R)))))
     (K₁ : Type u) [Field K₁] [Algebra K K₁] [FiniteDimensional K K₁] [Algebra R K₁]
     [IsScalarTower R K K₁]
-    (hsol : letI : LocallyOfFinitePresentation g := inferInstance
+    (hsol : letI : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
       ∀ x : Y, x ∉ g.smoothLocus → ∀ (hs : (g.base x).asIdeal ≠ ⊥)
         (hg : g.asFiber x ∈ genericPoints (g.fiber (g.base x))),
         IsSolutionForStalk K g x hs hg K₁) :
-    ∀ hW : ∀ V : (pullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).Opens,
-      IsCompact (V : Set (pullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u})) →
+    ∀ hW : ∀ V : (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (V : Set (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u})) →
       (irreducibleComponents V).Finite,
-    ∀ y : (pullback g (Spec.map (CommRingCat.ofHom
-      (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).normalizationScheme hW,
-    (Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+    ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}) hW),
+    (Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).asFiber y ∈
-      genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map
+      genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).fiber
-          ((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+          ((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R K₁))))).base y)) →
     InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫ pullback.snd g
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
   intro hW y hygen
   have : Module.Finite R ↥(integralClosure R K₁) :=
     module_finite_integralClosure_of_isNagataRing K K₁ hR
   have : IsDedekindDomain ↥(integralClosure R K₁) :=
     isDedekindDomain_integralClosure_of_isNagataRing K K₁ hR
-  have : IsNormal (Spec (.of ↥(integralClosure R K₁))) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of ↥(integralClosure R K₁))) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed _)
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) := by
-    rw [Flat.SpecMap_iff, CommRingCat.hom_ofHom]
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) := by
+    rw [AlgebraicGeometry.Flat.SpecMap_iff, CommRingCat.hom_ofHom]
     exact RingHom.flat_algebraMap_iff.mpr (integralClosure.flat R K K₁)
-  have : IsIntegralHom
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) := by
-    rw [IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
+  have : AlgebraicGeometry.IsIntegralHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) := by
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
     exact fun z ↦ Algebra.IsIntegral.isIntegral z
   obtain ⟨hnorm, hflat, hlft, hqc⟩ :=
     flat_locallyOfFiniteType_quasiCompact_normalization_pullback K K₁ hR g
@@ -178,55 +180,55 @@ theorem smoothAt_normalization_pullback_of_forall_isSolutionForStalk
   have := hflat
   have := hlft
   have := hqc
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  have hNor : IsLocallyNoetherian ((pullback g (Spec.map (CommRingCat.ofHom
-      (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).normalizationScheme hW) :=
-    LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization _ hW ≫ pullback.snd g
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))))
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have hNor : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}) hW)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization _ hW ≫ pullback.snd g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))))
   by_cases hsm : (Scheme.normalization _ hW).base y ∈
-      (pullback.snd g (Spec.map (CommRingCat.ofHom
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).smoothLocus
   · exact Scheme.smoothAt_normalization_comp_of_mem_preimage_smoothLocus hW
-      (pullback.snd g (Spec.map (CommRingCat.ofHom
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))) y hsm
   · -- the point of `Y` below `y` is bad
     have hloc := Scheme.Hom.smoothLocus_eq_preimage_of_isPullback
-      (IsPullback.of_hasPullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁))))) (Or.inl ‹Flat g›)
+      (IsPullback.of_hasPullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁))))) (Or.inl ‹AlgebraicGeometry.Flat g›)
     rw [hloc] at hsm
     -- the generic-point condition, transported down to `Y`
     have hy1 := mem_genericPoints_asFiber_comp_of_isIntegralHom
-      (Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+      (Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁)))))
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) hygen
-    have hcomp : (Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) hygen
+    have hcomp : (Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R K₁))))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))) =
-        (Scheme.normalization _ hW ≫ pullback.fst g (Spec.map (CommRingCat.ofHom
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))) =
+        (Scheme.normalization _ hW ≫ pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R K₁))))) ≫ g := by
       rw [Category.assoc, Category.assoc, ← pullback.condition]
     rw [hcomp] at hy1
     have hgx := mem_genericPoints_asFiber_normalization_pullbackFst g
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) hW hNor hy1
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁)))) hW hNor hy1
     -- the fibre through it is not the generic one
-    have hsx : (g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    have hsx : (g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base
           ((Scheme.normalization _ hW).base y))).asIdeal ≠ ⊥ := by
       intro h0
       refine hsm (mem_smoothLocus_of_mem_genericPoints_fiber_of_dense_open_smooth g
-        (genericPoint (Spec (.of R))) U hU hsmooth ?_ hgx)
-      rw [genericPoint_eq_bot_of_affine]
+        (genericPoint (AlgebraicGeometry.Spec (.of R))) U hU hsmooth ?_ hgx)
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       exact PrimeSpectrum.ext h0
-    have hyne : ((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+    have hyne : ((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base y).asIdeal ≠ ⊥ := by
       intro h0
       refine hsx ?_
-      have hb := congrArg (fun k : _ ⟶ Spec (.of R) ↦ k.base y) hcomp
-      simp only [Scheme.Hom.comp_base] at hb
-      have h1 : (g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+      have hb := congrArg (fun k : _ ⟶ AlgebraicGeometry.Spec (.of R) ↦ k.base y) hcomp
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base] at hb
+      have h1 : (g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R K₁))))).base
             ((Scheme.normalization _ hW).base y))).asIdeal =
-          (((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+          (((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R K₁))))).base y).asIdeal).comap
               (algebraMap R ↥(integralClosure R K₁)) := congrArg PrimeSpectrum.asIdeal hb.symm
       rw [h1, h0, ← RingHom.ker_eq_comap_bot]
@@ -248,26 +250,26 @@ generic fibre carries a dense open subscheme smooth over `K`.  Then there is a f
 fibres. -/
 theorem exists_finiteExtension_smoothAt_normalization_pullback_of_dense_open_smooth
     (hR : IsNagataRing R)
-    (U : (g.fiber (genericPoint (Spec (.of R)))).Opens)
-    (hU : Dense (U : Set (g.fiber (genericPoint (Spec (.of R))))))
-    (hsmooth : Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (Spec (.of R))))) :
+    (U : (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R)))).Opens)
+    (hU : Dense (U : Set (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R))))))
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of R))))) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : FiniteDimensional K K₁)
       (_ : Algebra R K₁) (_ : IsScalarTower R K K₁),
-      ∀ hW : ∀ V : (pullback g (Spec.map (CommRingCat.ofHom
-          (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).Opens,
-        IsCompact (V : Set (pullback g (Spec.map (CommRingCat.ofHom
-          (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u})) →
+      ∀ hW : ∀ V : (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}).Opens,
+        IsCompact (V : Set (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u})) →
         (irreducibleComponents V).Finite,
-      ∀ y : (pullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).normalizationScheme hW,
-      (Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+      ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}) hW),
+      (Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R K₁))))).asFiber y ∈
-        genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map
+        genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).fiber
-            ((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+            ((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap R ↥(integralClosure R K₁))))).base y)) →
       InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫ pullback.snd g
-        (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
   obtain ⟨K₁, hfield, halg, hfin, hsol⟩ :=
     exists_finite_extension_forall_isSolution_stalk_of_dense_open_smooth K g U hU hsmooth
   let := hfield
@@ -281,3 +283,4 @@ theorem exists_finiteExtension_smoothAt_normalization_pullback_of_dense_open_smo
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,8 +44,8 @@ namespace Stacks.Curves.DualizingPullback
 /-- **A split monomorphism between modules finite locally free of rank one is an isomorphism**:
 its retraction is an epimorphism between invertible modules, hence an isomorphism. -/
 theorem isIso_of_comp_eq_id_of_isFiniteLocallyFreeOfRank {Z : Scheme.{u}} {A B : Z.Modules}
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} A 1]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} B 1] (s : A ⟶ B) (r : B ⟶ A)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} A 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} B 1] (s : A ⟶ B) (r : B ⟶ A)
     (h : s ≫ r = 𝟙 A) : IsIso s := by
   have := isInvertible_of_isFiniteLocallyFreeOfRank_one Z A
   have := isInvertible_of_isFiniteLocallyFreeOfRank_one Z B
@@ -71,15 +71,15 @@ theorem nonempty_pullback_iso_of_pullback_iso [IsProper (c ≫ g)] [IsProper g]
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
-    (N : Y.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
+    (N : Y.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1]
     (e : (Scheme.Modules.pullback c).obj N ≅ dualizingSheafOverField (c ≫ g)) :
     Nonempty ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g) ≅
       dualizingSheafOverField (c ≫ g)) := by
   have : IsProper c := IsProper.of_comp c g
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   set L := (Scheme.Modules.pullback c).obj (dualizingSheafOverField g)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback c (dualizingSheafOverField g) 1
   have := isInvertible_of_isFiniteLocallyFreeOfRank_one Y (dualizingSheafOverField g)
   have := isInvertible_of_isFiniteLocallyFreeOfRank_one Y N
@@ -87,7 +87,7 @@ theorem nonempty_pullback_iso_of_pullback_iso [IsProper (c ≫ g)] [IsProper g]
     fun i hi => Stacks.ProjectionFormula.isZero_rightDerived_pullback_of_isZero_rightDerived_unit
       c (dualizingSheafOverField g) i (isZero_rightDerived_unit c g hdimX hR1 i hi)
   let eL := Stacks.ProjectionFormula.pushforwardPullbackIsoOfIsIso c (dualizingSheafOverField g) hO
-  have : L.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
+  have : (Root.SheafOfModules.IsCoherent L) := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
   obtain ⟨b, t, hbt⟩ := exists_pushforward_map_comp_eq_id_of_isZero c g hdimX hdimY L
     (isQuasicoherent_of_isCoherent L) hRL eL
   let E : (Scheme.Modules.pushforward c).obj (dualizingSheafOverField (c ≫ g)) ≅ N :=

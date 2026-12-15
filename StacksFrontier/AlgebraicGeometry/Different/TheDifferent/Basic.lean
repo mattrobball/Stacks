@@ -223,12 +223,12 @@ theorem isCoherent_annihilatorSectionCokernel (ω : RelativeDualizingModuleData 
       (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent'_of_isCoherent
       (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y)
-  have hunit' : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf) :=
+  have hunit' : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
-  have hω : _root_.SheafOfModules.IsCoherent ω.sheaf := ω.isCoherent
+  have hω : Root.SheafOfModules.IsCoherent ω.sheaf := ω.isCoherent
   have hcok : Stacks.SheafOfModules.IsCoherent (sectionCokernel ω s) :=
-    (_root_.SheafOfModules.isCoherent_iff _).mp
-      (@_root_.SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit' hω (sectionHom ω s))
+    (SheafOfModules.isCoherent_iff _).mp
+      (@SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit' hω (sectionHom ω s))
   exact @Stacks.SheafOfModules.isCoherent_annihilatorSheaf Y.toRingedSpace
     (sectionCokernel ω s) hunit hcok
 
@@ -375,23 +375,23 @@ The hypothesis `LocallyOfFiniteType f` is part of the source's "locally quasi-fi
 includes being locally of finite type; Mathlib's `LocallyQuasiFinite` does not.  The ideal does
 not depend on the relative dualizing module chosen: `Scheme.Hom.different_eq`. -/
 @[stacks 0BW4 "the different"]
-def _root_.AlgebraicGeometry.Scheme.Hom.different :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.different :
     (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)).Submodule :=
   annihilatorSectionCokernel (relativeDualizingModuleData f)
     (relativeTraceSection (relativeDualizingModuleData f))
 
 /-- The different of `f` is the annihilator of the cokernel of the trace morphism of the
 canonical relative dualizing module with its trace element. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.different_eq_canonical :
-    f.different = Stacks.Discriminant.different (relativeDualizingModuleData f)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.different_eq_canonical :
+    (AlgebraicGeometry.Scheme.Hom.different f) = Stacks.Discriminant.different (relativeDualizingModuleData f)
       (RelativeTraceSection.canonical (relativeDualizingModuleData f)) :=
   rfl
 
 /-- A section of `𝒪_Y` over `U` lies in the different of `f` exactly when each of its
 restrictions annihilates every local section of `Coker(τ_{Y/X} : 𝒪_Y → ω_{Y/X})`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.mem_different_iff (U : (Opens Y.carrier)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.mem_different_iff (U : (Opens Y.carrier)ᵒᵖ)
     (r : (structureSheafRing Y.toRingedSpace).obj.obj U) :
-    r ∈ f.different.toSubmodule.obj U ↔
+    r ∈ (AlgebraicGeometry.Scheme.Hom.different f).toSubmodule.obj U ↔
       ∀ (V : (Opens Y.carrier)ᵒᵖ) (i : U ⟶ V)
         (m : (sectionCokernel (relativeDualizingModuleData f)
           (relativeTraceSection (relativeDualizingModuleData f))).val.obj V),
@@ -401,8 +401,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.mem_different_iff (U : (Opens Y.carr
 /-- The different `𝔇_f` of a flat locally quasi-finite morphism of locally Noetherian schemes is
 a coherent ideal of `𝒪_Y`. -/
 @[stacks 0BW4 "coherence"]
-theorem _root_.AlgebraicGeometry.Scheme.Hom.isCoherent_different :
-    Stacks.SheafOfModules.IsCoherent f.different.toSheafOfModules :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isCoherent_different :
+    Stacks.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.different f).toSheafOfModules :=
   isCoherent_annihilatorSectionCokernel (relativeDualizingModuleData f)
     (relativeTraceSection (relativeDualizingModuleData f))
 

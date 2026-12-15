@@ -39,6 +39,7 @@ Degree-zero composition is `DGCategory.comp0`, abbreviated by the local notation
 * [Stacks Project, Tag 09QX](https://stacks.math.columbia.edu/tag/09QX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -783,3 +784,4 @@ theorem admissibleMonomorphisms_octahedron
 end DGCategory
 
 end
+end Stacks

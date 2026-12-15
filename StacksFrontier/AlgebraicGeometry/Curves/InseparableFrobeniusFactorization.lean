@@ -57,9 +57,10 @@ isomorphism; the equality of that degree with `p` comes out of the argument.
 * [Stacks Project, Tag 0CCY](https://stacks.math.columbia.edu/tag/0CCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.Frobenius
 
 universe u
@@ -169,7 +170,7 @@ theorem pow_mem_range_functionFieldMap
 /-- Two morphisms in the over category out of a reduced scheme into a separated one agree as
 soon as they agree after a dominant morphism. -/
 theorem overHom_ext_of_isDominant
-    {S : Scheme.{u}} {X Y : Over S} [IsReduced X.left] [IsSeparated Y.hom]
+    {S : Scheme.{u}} {X Y : Over S} [AlgebraicGeometry.IsReduced X.left] [IsSeparated Y.hom]
     {W : Scheme.{u}} (ι : W ⟶ X.left) [IsDominant ι]
     {f g : X ⟶ Y} (h : ι ≫ f.left = ι ≫ g.left) : f = g :=
   Over.OverMorphism.ext (ext_of_isDominant_of_isSeparated Y.hom (f.w.trans g.w.symm) ι h)
@@ -382,7 +383,7 @@ theorem existsUnique_iso_frobeniusTwist_of_inseparable_degree_prime
   have _ : IsNormal T.left :=
     isNormal_of_isRegular T.left (isRegular_of_smooth_over_field T.hom)
   have _ : ∀ x : T.left, _root_.IsReduced (T.left.presheaf.stalk x) := fun x => inferInstance
-  have hred : IsReduced T.left := isReduced_of_isReduced_stalk T.left
+  have hred : AlgebraicGeometry.IsReduced T.left := isReduced_of_isReduced_stalk T.left
   have _ : IsVariety k T.hom := isVariety_frobeniusTwist_of_isReduced pX p hred
   have hh : IsHomeomorph F := (relativeFrobenius_universalHomeomorphism S p hS
     (Over.mk pX)).universally_isHomeomorph _ _ _ CategoryTheory.IsPullback.of_id_snd
@@ -417,3 +418,4 @@ theorem existsUnique_iso_frobeniusTwist_of_inseparable_degree_prime
 end AlgebraicGeometry
 
 end
+end Stacks

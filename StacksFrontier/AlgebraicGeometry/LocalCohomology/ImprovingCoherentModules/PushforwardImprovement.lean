@@ -76,14 +76,16 @@ is the one of `AlgebraicGeometry.IsNestedImprovement`.
 * [Stacks Project, Tag 0EY0](https://stacks.math.columbia.edu/tag/0EY0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical map `G → j_*(G|_U)` is an isomorphism on the stalk over the local ring at every
 point of the open subscheme `U`.
@@ -93,21 +95,21 @@ The unit of the restriction adjunction is invertible on stalks at the points of 
 unit of the pullback adjunction is that unit followed by the image of the isomorphism
 `Scheme.Modules.restrictFunctorIsoPullback` under the pushforward.  No hypothesis on `X` or on
 `G` is used. -/
-public theorem isIso_stalkMap_unit_pullbackPushforward_of_mem {X : Scheme.{u}}
+public theorem isIso_stalkMap_unit_pullbackPushforward_of_mem {X : AlgebraicGeometry.Scheme.{u}}
     (G : X.Modules) (U : X.Opens) (x : X) (hx : x ∈ (U : Set X)) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf x
-      ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G)) := by
   -- the unit factors through the unit of the restriction adjunction and an isomorphism
-  have hunit : (Scheme.Modules.restrictAdjunction U.ι).unit.app G ≫
-      (Scheme.Modules.pushforward U.ι).map
-          ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app G) =
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G :=
-    Adjunction.unit_leftAdjointUniq_hom_app (Scheme.Modules.restrictAdjunction U.ι)
-      (Scheme.Modules.pullbackPushforwardAdjunction U.ι) G
+  have hunit : (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app G ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app G) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G :=
+    Adjunction.unit_leftAdjointUniq_hom_app (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι)
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι) G
   have h₁ :=
     Stacks.ModuleSkyscraper.isIso_modulesStalkFunctor_map_restrictAdjunction_unit_app U G ⟨x, hx⟩
   have h : IsIso ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G)) := by
     rw [← hunit, Functor.map_comp]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ inferInstance
   rw [ConcreteCategory.isIso_iff_bijective] at h ⊢
@@ -119,7 +121,7 @@ open subscheme `U`.
 The stalk map there is bijective by
 `AlgebraicGeometry.isIso_stalkMap_unit_pullbackPushforward_of_mem`, hence a linear equivalence of
 modules over the local ring at the point, and depth is invariant under a linear equivalence. -/
-public theorem depth_stalk_pushforward_restrict_eq_of_mem {X : Scheme.{u}}
+public theorem depth_stalk_pushforward_restrict_eq_of_mem {X : AlgebraicGeometry.Scheme.{u}}
     (G : X.Modules) (U : X.Opens) (x : X) (hx : x ∈ (U : Set X)) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -127,21 +129,21 @@ public theorem depth_stalk_pushforward_restrict_eq_of_mem {X : Scheme.{u}}
         (R := X.presheaf) G.val x
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pushforward U.ι).obj
-            ((Scheme.Modules.pullback U.ι).obj G)).val.presheaf x) :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G)).val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf)
-        ((Scheme.Modules.pushforward U.ι).obj ((Scheme.Modules.pullback U.ι).obj G)).val x
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G)).val x
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) =
       Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pushforward U.ι).obj
-            ((Scheme.Modules.pullback U.ι).obj G)).val.presheaf x) := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G)).val.presheaf x) := by
   have hbij : Function.Bijective
       (stalkMapLinear (R := X.presheaf) G.val
-        ((Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pushforward U.ι).obj G).val
-        ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G).val x) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj G).val
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G).val x) :=
     (ConcreteCategory.isIso_iff_bijective _).mp
       (isIso_stalkMap_unit_pullbackPushforward_of_mem G U x hx)
   exact Module.depth_eq_depth_of_linearEquiv _ (LinearEquiv.ofBijective _ hbij)
@@ -159,13 +161,13 @@ target has depth at least two outside `U` by
 `AlgebraicGeometry.two_le_depth_stalk_pushforward_restrict`, which is [Stacks, Tag 0EY0]
 part (3). -/
 public theorem isNestedImprovement_toDepthOneQuotient_comp_unit
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
-    [((Scheme.Modules.pushforward U.ι).obj
-        ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))).IsCoherent] :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))))] :
     IsNestedImprovement Z ((U : Set X))ᶜ
       (toDepthOneQuotient X Z hZ F ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
           (depthOneQuotient X Z hZ F)) := by
   refine isNestedImprovement_depthOneQuotient_comp X Z ((U : Set X))ᶜ hUZ hZ F _ ⟨?_, ?_, ?_⟩
   · dsimp only [Functor.comp_obj]
@@ -186,26 +188,26 @@ This is `AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_
 applied to the open immersion `U.ι` and the module `F'|_U`; the hypotheses are in the spelling
 that criterion uses, so nothing is weakened or re-derived here. -/
 public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_universallyCatenary
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens)
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∉ U.ι.opensRange →
       ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdim : ∀ x : U.toScheme,
       x ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
-        ∀ y : (Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
+        ∀ y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme,
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subschemeι y ∉ U.ι.opensRange →
-          2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+          2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme.presheaf.stalk y)) :
-    ((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))).IsCoherent :=
-  let : (depthOneQuotient X Z hZ F).IsCoherent := (depthOneQuotient_spec X Z hZ F).1
-  let : ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)))) :=
+  let : (Root.SheafOfModules.IsCoherent (depthOneQuotient X Z hZ F)) := (depthOneQuotient_spec X Z hZ F).1
+  let : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))) :=
     isCoherent_pullback U.ι _
   (isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure U.ι hX hFibres).mpr hdim
 
@@ -219,25 +221,25 @@ hypothesis discharged by
 `AlgebraicGeometry.isCoherent_pushforward_restrict_depthOneQuotient_of_universallyCatenary`, so
 the hypotheses are exactly the source's together with the choice of `U`. -/
 public theorem isNestedImprovement_pushforward_restrict_depthOneQuotient
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∉ U.ι.opensRange →
       ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdim : ∀ x : U.toScheme,
       x ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
-        ∀ y : (Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
+        ∀ y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme,
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subschemeι y ∉ U.ι.opensRange →
-          2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+          2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme.presheaf.stalk y)) :
     IsNestedImprovement Z ((U : Set X))ᶜ
       (toDepthOneQuotient X Z hZ F ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
           (depthOneQuotient X Z hZ F)) :=
   let := isCoherent_pushforward_restrict_depthOneQuotient_of_universallyCatenary
     X Z hZ F U hX hFibres hdim
@@ -246,3 +248,4 @@ public theorem isNestedImprovement_pushforward_restrict_depthOneQuotient
 end AlgebraicGeometry
 
 end
+end Stacks

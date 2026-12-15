@@ -137,7 +137,7 @@ def gysinOutComponentCycleRule : FirstChernComponentCycleRule C p k := fun W hW 
 /-- The representative is rationally equivalent to the divisor cycle the component rule of
 Tag 02SO chose: it represents the same class, by `Quotient.mk ∘ Quotient.out = id`. -/
 theorem rationallyEquivalent_gysinOutComponentCycleRule (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ p) k
       (gysinOutComponentCycleRule C p k L W hW hDim)
@@ -188,12 +188,12 @@ theorem gysinComponentCycleAt_base_eq_firstChernComponentCycleAt
         (pullbackComponentRule C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) p
           (Stacks.Divisors.zeroScheme X L s).subschemeι rfl k
           (gysinOutComponentCycleRule C p k L)) x := by
-  have hV : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hV : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hDimV : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫
       ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p)) = ((k + 1 : ℤ) : EInt) :=
     schemeDeltaDimension_integralComponentAt_of_eq C
       ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) hx
-  have hW : IsIntegral
+  have hW : AlgebraicGeometry.IsIntegral
       ((integralComponentAt x).map (Stacks.Divisors.zeroScheme X L s).subschemeι).subscheme :=
     isIntegral_subscheme_map (Stacks.Divisors.zeroScheme X L s).subschemeι _ hV
   have hDimW : schemeDeltaDimension C
@@ -304,7 +304,7 @@ is then compared with the rule of `L|_D` by
 Tag 02SJ (2). -/
 theorem rationallyEquivalent_pullbackComponentRule_gysinOut
     (V : (Stacks.Divisors.zeroScheme X L s).subscheme.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C
       (V.subschemeι ≫ ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p)) =
         ((k + 1 : ℤ) : EInt)) :

@@ -23,28 +23,30 @@ a presheaf of `Type u`.
 * `AlgebraicGeometry.FormalSpace.DependentProduct.exists_iso_uliftYoneda_of_isPullback_isThickening`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space over an affine object of the site whose base change along a thickening
 of that object is affine is affine**, in the value universe of the formal algebraic spaces. -/
 theorem exists_iso_uliftYoneda_of_isPullback_isThickening {Q Q₀ : FppfSheaf B S hS}
     (hQ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS Q.obj) {T₀ T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (k : T₀ ⟶ T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     (π : Q ⟶ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T)
     (π₀ : Q₀ ⟶ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T₀) (ι : Q₀ ⟶ Q)
     (hsq : IsPullback ι π₀ π ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map k))
-    {A₀ : BigFppfOver B S hS} (hA₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj A₀))
+    {A₀ : BigFppfOver B S hS} (hA₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A₀))
     (e₀ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj A₀ ≅ Q₀) :
-    ∃ A : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+    ∃ A : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       Nonempty ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj A ≅ Q) := by
   set J := BigFppfOver.topology B S hS with hJ
   set H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
@@ -70,9 +72,9 @@ theorem exists_iso_uliftYoneda_of_isPullback_isThickening {Q Q₀ : FppfSheaf B 
     · rfl
   have : PreservesLimitsOfShape WalkingCospan H := inferInstance
   have hHpb := (IsPullback.of_hasPullback π' (yoneda.map k)).map H
-  have e₁ : H.obj (pullback π' (yoneda.map k)) ≅ H.obj (yoneda.obj A₀) :=
+  have e₁ : H.obj (Limits.pullback π' (yoneda.map k)) ≅ H.obj (yoneda.obj A₀) :=
     hHpb.isoIsPullback _ _ hpre ≪≫ (sheafToPresheaf J (Type (u + 1))).mapIso e₀.symm
-  have hU₀ : Space.IsAffineSpace B S hS (pullback π' (yoneda.map k)) :=
+  have hU₀ : Space.IsAffineSpace B S hS (Limits.pullback π' (yoneda.map k)) :=
     ⟨A₀, hA₀, ⟨hHff.preimageIso e₁⟩⟩
   obtain ⟨A, hA, ⟨eA⟩⟩ :=
     Space.isAffineSpace_of_isAffineSpace_pullback_of_isThickening B S hS hG hT k hk π' hU₀
@@ -96,8 +98,8 @@ change of `h_{k_A}` and `σ : E₁ ⟶ E₂` a base change of `h_{k_B}`, for thi
 `h_W`. Each step is the affineness of a thickening over an affine base. -/
 theorem exists_iso_uliftYoneda_liftAlong_comp {E₀ E₁ E₂ : FppfSheaf B S hS} (β : E₀ ⟶ E₁)
     (σ : E₁ ⟶ E₂) {A₀ A B₀ B' : BigFppfOver B S hS}
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
-    (hB : IsAffine ((BigFppfOver.toScheme B S hS).obj B'))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (hB : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj B'))
     (kA : A₀ ⟶ A) (hkA : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map kA))
     (kB : B₀ ⟶ B') (hkB : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map kB))
     (p₀ : E₀ ⟶ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj A₀)
@@ -108,20 +110,20 @@ theorem exists_iso_uliftYoneda_liftAlong_comp {E₀ E₁ E₂ : FppfSheaf B S hS
     (hσ : IsPullback σ q₁ q₂ ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map kB))
     (hE₁ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS E₁.obj)
     (hE₂ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS E₂.obj)
-    {W : BigFppfOver B S hS} (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {W : BigFppfOver B S hS} (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (c : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ E₀)
-    (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c.hom) :
-    ∃ N : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
+    ∃ N : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
       Nonempty ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj N ≅
         liftAlong B S hS (β ≫ σ) c) := by
   set P := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hP
   have : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
   have : P.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hrelβ : P.relative (BigFppfOver.topology B S hS).uliftYoneda.{u + 1} β :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hβ.flip
       (MorphismProperty.relative_map hkA)
@@ -153,3 +155,4 @@ theorem exists_iso_uliftYoneda_liftAlong_comp {E₀ E₁ E₂ : FppfSheaf B S hS
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

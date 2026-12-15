@@ -28,9 +28,10 @@ Extending scalars along `f : R →+* A` and then along `g : A →+* B` is extend
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped ChangeOfRings TensorProduct
 
 namespace StacksDraft.DerivedExtensionScalarsModelComp
@@ -107,3 +108,4 @@ end Cancel
 end StacksDraft.DerivedExtensionScalarsModelComp
 
 end
+end Stacks

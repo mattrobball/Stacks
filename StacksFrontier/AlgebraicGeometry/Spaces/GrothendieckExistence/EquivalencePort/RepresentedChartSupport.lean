@@ -6,7 +6,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Equi
 public import StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProper.Basic
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -23,22 +25,23 @@ when that restriction has support proper over `V`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The support of the Zariski restriction along the identity chart is the support of the
 module.** -/
 theorem C1573.supp_chartZariskiModule_idEtaleChart (U : BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     SheafOfModules.supp ((chartZariskiModule B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
         (idEtaleChart B S hS U)).obj M) =
       (pointsEquivScheme B S hS U).symm ⁻¹'
@@ -59,10 +62,10 @@ theorem C1573.supp_chartZariskiModule_idEtaleChart (U : BigFppfOver B S hS)
 scheme.**  A quasi-coherent module on `h_U` has support proper over `h_V` exactly when its
 Zariski restriction along the identity chart has support proper over `V`. -/
 theorem C1573.hasProperSupport_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)]
     (hq : IsLocallyOfFiniteType B S hS (yoneda.map q))
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     HasProperSupport B S hS (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
         (yoneda.map q) hq ((SheafOfModules.toSheaf _).obj M) ↔
       Stacks.Algebraization.HasProperSupport ((BigFppfOver.toScheme B S hS).map q)
@@ -81,7 +84,7 @@ theorem C1573.hasProperSupport_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U 
       (Z : Closeds ((BigFppfOver.toScheme B S hS).obj U)), T = e ⁻¹' (Z : Set _) →
       (IsProperOver B S hS (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
         (yoneda.map q) hq T hT ↔
-        _root_.AlgebraicGeometry.IsProperOver ((BigFppfOver.toScheme B S hS).map q) Z) := by
+        AlgebraicGeometry.IsProperOver ((BigFppfOver.toScheme B S hS).map q) Z) := by
     rintro _ hT Z rfl
     exact isProperOver_yoneda_map_iff B S hS q hq Z hT
   constructor
@@ -100,3 +103,4 @@ theorem C1573.hasProperSupport_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

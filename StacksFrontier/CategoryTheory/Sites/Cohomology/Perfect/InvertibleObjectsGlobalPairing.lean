@@ -20,9 +20,10 @@ the sheaves to the global sections: "`α` and `β` correspond to maps of complex
 * [Stacks Project, Tag 0FPX](https://stacks.math.columbia.edu/tag/0FPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite Stacks.Cohomology.SiteModules
 
 universe u
@@ -36,10 +37,10 @@ variable (X : RingedSite.{u, u, u}) [HasSheafify X.J AddCommGrpCat.{u}]
 over the global sections. -/
 theorem gamma_finite_projective
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hG : _root_.IsDirectSummandOfFiniteFree _ G) :
+    (hG : IsDirectSummandOfFiniteFree _ G) :
     Module.Finite (GammaRing X) ((gammaF X).obj G) ∧
       Module.Projective (GammaRing X) ((gammaF X).obj G) := by
-  obtain ⟨n, i, r, h⟩ := (_root_.isDirectSummandOfFiniteFree_iff_free _ G).mp hG
+  obtain ⟨n, i, r, h⟩ := (isDirectSummandOfFiniteFree_iff_free _ G).mp hG
   have := isIso_assocAdj_unit_free X n
   let e : (assocF X).obj (freeG X n) ≅ SheafOfModules.free
       (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) (ULift.{u} (Fin n)) :=
@@ -73,7 +74,7 @@ def unitIsoComplex (P : CochainComplex (ModuleCat.{u} (GammaRing X)) ℤ)
 of global sections. -/
 def assocGammaIso
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i)) :
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i)) :
     ((assocF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (((gammaF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) ≅ E :=
   HomologicalComplex.Hom.isoOfComponents
@@ -91,8 +92,8 @@ are complexes of direct summands of finite free `O`-modules, `E` bounded, and `T
 homotopy equivalent to `O[0]`, then `Tot(Γ(E) ⊗_R Γ(F))` is homotopy equivalent to `R[0]`. -/
 def gammaTensorHomotopyEquiv
     (E F : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (E.X i))
-    (hF : ∀ i, _root_.IsDirectSummandOfFiniteFree _ (F.X i))
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ (E.X i))
+    (hF : ∀ i, IsDirectSummandOfFiniteFree _ (F.X i))
     (a b : ℤ) (hEz : ∀ i, (i < a ∨ b < i) → IsZero (E.X i))
     (h : HomotopyEquiv (HomologicalComplex.mapBifunctor E F
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O) (ComplexShape.up ℤ))
@@ -130,3 +131,4 @@ def gammaTensorHomotopyEquiv
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

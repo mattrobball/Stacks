@@ -53,7 +53,7 @@ for the pair `(E, S)` because `S` is exact, so the unit of `RS` is invertible ev
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -85,7 +85,7 @@ and `Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc` turns invertibili
 into the universal property for the comparison transformation itself. -/
 theorem isRightDerivedFunctor_comp_of_rightAcyclic_obj_injective (F : C ⥤ D) (G : D ⥤ E)
     [F.Additive] [G.Additive] [EnoughInjectives C] [EnoughInjectives D]
-    (h : ∀ I : C, Injective I → G.rightAcyclic (F.obj I)) :
+    (h : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) :
     (F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus).IsRightDerivedFunctor
       (Functor.whiskerRight
           (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv
@@ -96,7 +96,7 @@ theorem isRightDerivedFunctor_comp_of_rightAcyclic_obj_injective (F : C ⥤ D) (
   (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
       (F ⋙ G).rightDerivedFunctorPlus (F ⋙ G).rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso C) _ _).2
-    ((Functor.isIso_iff_rightAcyclic_obj_injective F G _
+    ((CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective F G _
       (Functor.rightDerived_fac _ _ _ _ _)).2 h)
 
 end Composite
@@ -173,7 +173,7 @@ instance isRightDerivedFunctor_modulePushforwardDerivedUnit :
         (Stacks.Cohomology.HigherDirectImage.quasiIso_mapHomotopyCategoryPlus_map
           (SheafOfModules.toSheaf (structureSheafRing Y)) φ hφ)
     by
-      unfold Functor.rightAcyclic
+      unfold CategoryTheory.Functor.rightAcyclic
       refine @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ ?_ _
       exact Functor.isIso_of_isRightDerivedFunctor_of_inverts _ _ hinv
 

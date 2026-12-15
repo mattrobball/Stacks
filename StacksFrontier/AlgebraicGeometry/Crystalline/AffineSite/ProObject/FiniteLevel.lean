@@ -82,9 +82,10 @@ to the intended one instead of asserting the bare existence of some functor.
 * [Stacks Project, Tag 05PX](https://stacks.math.columbia.edu/tag/05PX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -95,7 +96,7 @@ power thickening whose underlying ring is complete for the `p`-adic topology. -/
 @[stacks 07KH "completed_affine_crystalline_site"] public structure CompletedCrystallineThickening
     (S : AffineCrystallineSituation.{u, v}) where
   /-- The divided power ring `(B, J, δ)`. -/
-  ring : _root_.DividedPowerRing.{w}
+  ring : DividedPowerRing.{w}
   /-- The divided power morphism `(A, I, γ) → (B, J, δ)`. -/
   fromBase : DividedPowers.DPMorphism S.A.dividedPowers ring.dividedPowers
   /-- The underlying ring `B` is complete for its `p`-adic topology. -/
@@ -277,7 +278,7 @@ private noncomputable def finiteLevelData
   let J : Ideal X.ring := DividedPowers.pAdicIdeal (A := X.ring) S.p ^ k
   let qdp : DividedPowers (X.ring.ideal.map (Ideal.Quotient.mk J)) :=
     DividedPowers.quotientDividedPowers X.ring.ideal X.ring.dividedPowers S.p k hcontained hstable
-  let R : _root_.DividedPowerRing :=
+  let R : DividedPowerRing :=
     ⟨X.ring ⧸ J, X.ring.ideal.map (Ideal.Quotient.mk J), qdp⟩
   have hstable' : X.ring.dividedPowers.IsSubDPIdeal (J ⊓ X.ring.ideal) := by
     rwa [inf_eq_left.mpr hcontained]
@@ -477,3 +478,4 @@ end FiniteLevel
 end Crystalline
 
 end
+end Stacks

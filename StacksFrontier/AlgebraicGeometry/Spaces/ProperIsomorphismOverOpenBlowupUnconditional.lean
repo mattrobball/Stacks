@@ -32,15 +32,17 @@ morphism of finite type proved in
 * [Stacks Project, Tag 0873](https://stacks.math.columbia.edu/tag/0873)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ A` be a morphism of algebraic spaces over `S` and let `U ⊆ A` be an open subspace.
 Assume that `A` is quasi-compact and quasi-separated, that `U` is quasi-compact, that `f` is proper
@@ -71,3 +73,4 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_of_isProper_unco
 end AlgebraicGeometry.Space
 
 end
+end Stacks

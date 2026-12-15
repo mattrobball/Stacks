@@ -34,9 +34,10 @@ sections of `F` over the quotient stages which is compatible with the transition
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -81,14 +82,14 @@ ideal of definition, read as a section by Yoneda's lemma for sheaves of sets. -/
 public def stageSection (g : formalSpectrum D ⟶ F)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
     F.obj.obj (op (D.stageObj J)) :=
-  Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+  CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
     (formalSpectrumInclusion D (OrderDual.toDual J) ≫ g)
 
 /-- The transition map of the system, represented, is the map of the diagram of quotient
 stages. -/
 public theorem sheafifiedYoneda_map_transition
     {J L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }} (h : J.val ≤ L.val) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.transition h)) ≫
       formalSpectrumInclusion D (OrderDual.toDual J) =
         formalSpectrumInclusion D (OrderDual.toDual L) :=
@@ -98,10 +99,10 @@ public theorem sheafifiedYoneda_map_transition
 compatible. -/
 public theorem isCompatibleStageFamily_stageSection (g : formalSpectrum D ⟶ F) :
     IsCompatibleStageFamily D F (stageSection D F g) := fun J _L h =>
-  (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS)
+  (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS)
         ((BigAffineFppf.inclusion B S hS).map (D.transition h))
         (formalSpectrumInclusion D (OrderDual.toDual J) ≫ g)).symm.trans
-    (congrArg (fun k => Sheaf.sectionEquiv (BigFppfOver.topology B S hS) k)
+    (congrArg (fun k => CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) k)
       ((Category.assoc _ _ _).symm.trans
         (congrArg (· ≫ g) (sheafifiedYoneda_map_transition D h))))
 
@@ -113,13 +114,13 @@ public def stageCocone
     (hx : IsCompatibleStageFamily D F x) : Cocone (formalSpectrumDiagram D) where
   pt := F
   ι :=
-    { app := fun J ↦ (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (x J)
+    { app := fun J ↦ (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (x J)
       naturality := by
         intro J L f
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id,
           Functor.comp_map]
-        refine (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
-        rw [Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+        refine (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
+        rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
         exact hx L J (leOfHom f) }
 
 /-- The morphism out of the formal spectrum assembled from a compatible family restricts on
@@ -130,7 +131,7 @@ public theorem stageSection_desc_stageCocone
     (hx : IsCompatibleStageFamily D F x)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
     stageSection D F (colimit.desc (formalSpectrumDiagram D) (stageCocone D F hx)) J = x J := by
-  change Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+  change CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (formalSpectrumInclusion D (OrderDual.toDual J) ≫
         colimit.desc (formalSpectrumDiagram D) (stageCocone D F hx)) = x J
   rw [colimit.ι_desc]
@@ -148,7 +149,7 @@ public def formalSpectrumHomEquiv :
   invFun x := colimit.desc (formalSpectrumDiagram D) (stageCocone D F x.property)
   left_inv g := by
     refine formalSpectrum_hom_ext D F fun J => ?_
-    refine (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
+    refine (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
     exact stageSection_desc_stageCocone D F (isCompatibleStageFamily_stageSection D F g) J
   right_inv x := Subtype.ext (funext fun J => stageSection_desc_stageCocone D F x.property J)
 
@@ -171,3 +172,4 @@ public theorem stageSection_formalSpectrumHomEquiv_symm
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

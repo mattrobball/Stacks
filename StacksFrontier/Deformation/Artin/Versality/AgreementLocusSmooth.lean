@@ -48,9 +48,10 @@ bounded in cardinality by its residue field.
 * [Stacks Project, Tag 02HX](https://stacks.math.columbia.edu/tag/02HX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] AlgebraicGeometry.Spec
   AlgebraicGeometry.Spec.locallyRingedSpaceObj AlgebraicGeometry.Spec.sheafedSpaceObj
@@ -114,7 +115,7 @@ object of `𝒳` mapping to `x` and to `ξ'` gives a morphism to `Z` (`hexists`)
 to `Z` from an object of the site comes from such an object over it (`hcover`). If `i` is a
 section of `π`, `π'` is locally of finite type with locally Noetherian target, and `x` is versal
 at `u₀`, then `π'` is smooth at `i u₀`. -/
-theorem smoothAt_of_isVersalAt_of_agreementLocus (hp : p.IsFiberedInGroupoids)
+theorem smoothAt_of_isVersalAt_of_agreementLocus (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x ξ' : F) (Z : Scheme.{u})
     (π : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
     (π' : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj ξ'))
@@ -284,7 +285,7 @@ This is the step shared by the proofs of Stacks 0G2K and Stacks 0CXU, in the cas
 2-fibre product `(Sch/U) ×_𝒳 (Sch/U')` is a scheme; the source extends the section over all of
 `U'` by Stacks 04AM after shrinking, and the contradiction it derives only uses a neighbourhood
 of the image of `u₀`. -/
-theorem exists_localRetraction_of_isVersalAt (hp : p.IsFiberedInGroupoids) [p.Faithful]
+theorem exists_localRetraction_of_isVersalAt (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.Faithful]
     (x ξ' : F) (Z : Scheme.{u})
     (π : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
     (π' : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj ξ'))
@@ -326,7 +327,7 @@ theorem exists_localRetraction_of_isVersalAt (hp : p.IsFiberedInGroupoids) [p.Fa
   obtain ⟨W₀, j₀, hj₀, w₀, hw₀, s, hs, hcompat⟩ :=
     AlgebraicGeometry.exists_openImmersion_section_of_smoothAt π' hr i hi' u₀ hsmooth
   have hW : B.Contains W₀ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion j₀) (p.obj ξ').left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion j₀) (p.obj ξ').left.property
   let W : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (X := B.obj hW) (Y := B.obj hS)
       (j₀ ≫ B.inclusion.map (p.obj ξ').hom))
@@ -363,3 +364,4 @@ end Retraction
 end Deformation.Artin
 
 end
+end Stacks

@@ -162,22 +162,24 @@ still take some of them as hypotheses; the two main results discharge every one.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -188,7 +190,7 @@ variable (D : QuotientSituation B S hS)
 /-- **Stacks 03GA for the module of a quotient situation.**  The inverse image of `F` along any
 morphism `a : W ⟶ X` of algebraic spaces is quasi-coherent, with no hypothesis on `a`. -/
 theorem isQuasicoherentOnSite_modulePullback_F {W : AlgebraicSpaces B S hS} (a : W ⟶ D.X) :
-    ((modulePullback B S hS a).obj D.F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS a).obj D.F)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a D.F D.quasicoherent
 
 /-- **Situation 082M on a member of a covering of the source.**  For a morphism
@@ -269,7 +271,7 @@ the quotient along `W_T ⟶ X_T`, recorded by its kernel. -/
 def restrictQuotientToMember {W : AlgebraicSpaces B S hS} (a : W ⟶ D.X) (T : SchemesOver D.Y)
     (K : Subobject (D.baseChangeModule T)) :
     Subobject ((D.sourceRestricted a).baseChangeModule T) :=
-  quotientTransport (D.sourceNodeIso a T)
+  CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a T)
     (quotientRestrictOver (baseChangeAlong a (rfl : a ≫ D.f = a ≫ D.f) T)
       (D.baseChangeAlong_comp_sourceProjection a T) D.F K)
 
@@ -279,7 +281,7 @@ def restrictQuotientToMemberCokernelIso {W : AlgebraicSpaces B S hS} (a : W ⟶ 
     (D.sourceRestricted a).quotientModule T (D.restrictQuotientToMember a T K) ≅
       (modulePullback B S hS (baseChangeAlong a (rfl : a ≫ D.f = a ≫ D.f) T)).obj
         (D.quotientModule T K) :=
-  quotientTransportCokernelIso _ _ ≪≫ quotientRestrictOverCokernelIso _ _ _ _
+  CategoryTheory.Limits.quotientTransportCokernelIso _ _ ≪≫ quotientRestrictOverCokernelIso _ _ _ _
 
 /-- **The restriction to a member, read on the single inverse image of `F`.**  Undoing the
 comparison of Stacks 03LU that normalises the restriction map leaves the restriction of the
@@ -287,10 +289,10 @@ quotient along the morphism `W_T ⟶ X_T` of base changes. -/
 theorem quotientTransport_sourceNodeIso_symm_restrictQuotientToMember
     {W : AlgebraicSpaces B S hS} (a : W ⟶ D.X) (T : SchemesOver D.Y)
     (K : Subobject (D.baseChangeModule T)) :
-    quotientTransport (D.sourceNodeIso a T).symm (D.restrictQuotientToMember a T K) =
+    CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a T).symm (D.restrictQuotientToMember a T K) =
       quotientRestrictOver (baseChangeAlong a (rfl : a ≫ D.f = a ≫ D.f) T)
         (D.baseChangeAlong_comp_sourceProjection a T) D.F K :=
-  quotientTransport_symm_quotientTransport (D.sourceNodeIso a T) _
+  CategoryTheory.Limits.quotientTransport_symm_quotientTransport (D.sourceNodeIso a T) _
 
 /-- **The two other arrows of the diagram of Stacks 08IV, at one node.**  The restriction of a
 quotient in `Q_{F i/X i/Y}(T)` along a morphism `b : W' ⟶ W` of members of coverings of the
@@ -302,10 +304,10 @@ def restrictQuotientBetweenMembers {W W' : AlgebraicSpaces B S hS} {a : W ⟶ D.
     {a' : W' ⟶ D.X} (b : W' ⟶ W) (hb : b ≫ a = a') (T : SchemesOver D.Y)
     (K : Subobject ((D.sourceRestricted a).baseChangeModule T)) :
     Subobject ((D.sourceRestricted a').baseChangeModule T) :=
-  quotientTransport (D.sourceNodeIso a' T)
+  CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a' T)
     (quotientRestrictOver (baseChangeAlong b (D.sourceRestricted_comp_f b hb) T)
       (D.baseChangeAlong_comp_sourceNodeMap b hb T) D.F
-      (quotientTransport (D.sourceNodeIso a T).symm K))
+      (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a T).symm K))
 
 /-- The quotient by the restriction along a morphism of members is the inverse image of the
 quotient. -/
@@ -316,8 +318,8 @@ def restrictQuotientBetweenMembersCokernelIso {W W' : AlgebraicSpaces B S hS} {a
         (D.restrictQuotientBetweenMembers b hb T K) ≅
       (modulePullback B S hS (baseChangeAlong b (D.sourceRestricted_comp_f b hb) T)).obj
         ((D.sourceRestricted a).quotientModule T K) :=
-  quotientTransportCokernelIso _ _ ≪≫ quotientRestrictOverCokernelIso _ _ _ _ ≪≫
-    (modulePullback B S hS _).mapIso (quotientTransportCokernelIso _ _)
+  CategoryTheory.Limits.quotientTransportCokernelIso _ _ ≪≫ quotientRestrictOverCokernelIso _ _ _ _ ≪≫
+    (modulePullback B S hS _).mapIso (CategoryTheory.Limits.quotientTransportCokernelIso _ _)
 
 /-- **The restriction along a morphism of members, read on the single inverse image of `F`.**
 Undoing the comparison of Stacks 03LU that normalises the restriction map leaves the restriction
@@ -326,12 +328,12 @@ theorem quotientTransport_sourceNodeIso_symm_restrictQuotientBetweenMembers
     {W W' : AlgebraicSpaces B S hS} {a : W ⟶ D.X} {a' : W' ⟶ D.X} (b : W' ⟶ W)
     (hb : b ≫ a = a') (T : SchemesOver D.Y)
     (K : Subobject ((D.sourceRestricted a).baseChangeModule T)) :
-    quotientTransport (D.sourceNodeIso a' T).symm
+    CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a' T).symm
         (D.restrictQuotientBetweenMembers b hb T K) =
       quotientRestrictOver (baseChangeAlong b (D.sourceRestricted_comp_f b hb) T)
         (D.baseChangeAlong_comp_sourceNodeMap b hb T) D.F
-        (quotientTransport (D.sourceNodeIso a T).symm K) :=
-  quotientTransport_symm_quotientTransport (D.sourceNodeIso a' T) _
+        (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a T).symm K) :=
+  CategoryTheory.Limits.quotientTransport_symm_quotientTransport (D.sourceNodeIso a' T) _
 
 /-- **The diagram of Stacks 08IV commutes.**  Restricting a quotient in `Q_{F/X/Y}(T)` to a
 member `W` of a covering of the source and then along a morphism `b : W' ⟶ W` of members is
@@ -347,7 +349,7 @@ theorem restrictQuotientBetweenMembers_toMember (hc : ModulePushforwardCoherence
     (K : Subobject (D.baseChangeModule T)) :
     D.restrictQuotientBetweenMembers b hb T (D.restrictQuotientToMember a T K) =
       D.restrictQuotientToMember a' T K :=
-  congrArg (quotientTransport (D.sourceNodeIso a' T))
+  congrArg (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a' T))
     ((congrArg (quotientRestrictOver (baseChangeAlong b (D.sourceRestricted_comp_f b hb) T)
         (D.baseChangeAlong_comp_sourceNodeMap b hb T) D.F)
         (D.quotientTransport_sourceNodeIso_symm_restrictQuotientToMember a T K)).trans
@@ -412,7 +414,7 @@ theorem eq_of_restrictQuotientToMember_eq
     (hK : K ∈ D.quotients T) (hK' : K' ∈ D.quotients T)
     (h : ∀ i, D.restrictQuotientToMember (a i) T K =
       D.restrictQuotientToMember (a i) T K') : K = K' :=
-  have hF : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (D.sourceProjection T) D.F D.quasicoherent
   eq_of_quotientRestrictOver_eq hfaith
@@ -421,7 +423,7 @@ theorem eq_of_restrictQuotientToMember_eq
     (isFpqcCovering_baseChangeAlong a (fun i ↦ (rfl : a i ≫ D.f = a i ≫ D.f)) hcov T) D.F
     (hker _ hF K hK.1) (hker _ hF K' hK'.1) hK.1 hK'.1 fun i ↦
       (D.quotientTransport_sourceNodeIso_symm_restrictQuotientToMember (a i) T K).symm.trans
-        ((congrArg (quotientTransport (D.sourceNodeIso (a i) T).symm) (h i)).trans
+        ((congrArg (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso (a i) T).symm) (h i)).trans
           (D.quotientTransport_sourceNodeIso_symm_restrictQuotientToMember (a i) T K'))
 
 /-! ### From a matching family to a quotient -/
@@ -436,11 +438,11 @@ private theorem restrictQuotientBetweenMembers_eq_iff {W₁ W₂ W' : AlgebraicS
     D.restrictQuotientBetweenMembers b₁ hb₁ T Q₁ = D.restrictQuotientBetweenMembers b₂ hb₂ T Q₂ ↔
       quotientRestrictOver (baseChangeAlong b₁ (D.sourceRestricted_comp_f b₁ hb₁) T)
           (D.baseChangeAlong_comp_sourceNodeMap b₁ hb₁ T) D.F
-          (quotientTransport (D.sourceNodeIso a₁ T).symm Q₁) =
+          (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a₁ T).symm Q₁) =
         quotientRestrictOver (baseChangeAlong b₂ (D.sourceRestricted_comp_f b₂ hb₂) T)
           (D.baseChangeAlong_comp_sourceNodeMap b₂ hb₂ T) D.F
-          (quotientTransport (D.sourceNodeIso a₂ T).symm Q₂) := by
-  rw [← (quotientTransport_injective (D.sourceNodeIso a' T).symm).eq_iff,
+          (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a₂ T).symm Q₂) := by
+  rw [← (CategoryTheory.Limits.quotientTransport_injective (D.sourceNodeIso a' T).symm).eq_iff,
     D.quotientTransport_sourceNodeIso_symm_restrictQuotientBetweenMembers,
     D.quotientTransport_sourceNodeIso_symm_restrictQuotientBetweenMembers]
 
@@ -483,14 +485,14 @@ theorem restrictQuotientBetweenMembers_eq_of_refinement
     (hcov : IsFpqcCovering B S hS fun k ↦ (q k).hom) (T : SchemesOver D.Y)
     {Q₁ : Subobject ((D.sourceRestricted a₁).baseChangeModule T)}
     {Q₂ : Subobject ((D.sourceRestricted a₂).baseChangeModule T)}
-    (hQ₁ : ((D.sourceRestricted a₁).quotientModule T Q₁).IsQuasicoherentOnSite)
-    (hQ₂ : ((D.sourceRestricted a₂).quotientModule T Q₂).IsQuasicoherentOnSite)
+    (hQ₁ : (SheafOfModules.IsQuasicoherentOnSite ((D.sourceRestricted a₁).quotientModule T Q₁)))
+    (hQ₂ : (SheafOfModules.IsQuasicoherentOnSite ((D.sourceRestricted a₂).quotientModule T Q₂)))
     (h : ∀ k, D.restrictQuotientBetweenMembers (q k ≫ c₁) (he₁ k) T Q₁ =
       D.restrictQuotientBetweenMembers (q k ≫ c₂) (he₂ k) T Q₂) :
     D.restrictQuotientBetweenMembers c₁ hd₁ T Q₁ =
       D.restrictQuotientBetweenMembers c₂ hd₂ T Q₂ := by
   have hq : ∀ k, q k ≫ d = e k := fun k ↦ by rw [← hd₁, ← Category.assoc, he₁]
-  have hamb : ((modulePullback B S hS (D.sourceNodeMap d T)).obj D.F).IsQuasicoherentOnSite :=
+  have hamb : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.sourceNodeMap d T)).obj D.F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (D.sourceNodeMap d T) D.F D.quasicoherent
   have hcok₁ := isQuasicoherentOnSite_cokernel_quotientRestrictOver hqc
@@ -559,13 +561,13 @@ theorem exists_mem_quotients_restrictQuotientToMember_eq
       (D.sourceRestricted_comp_f (c₀ i j) (hd₀ i j))
       (D.sourceRestricted_comp_f (c₁ i j) (hd₁ i j)) T)
     D.F D.quasicoherent
-    (fun i ↦ quotientTransport (D.sourceNodeIso (a i) T).symm (Q i))
+    (fun i ↦ CategoryTheory.Limits.quotientTransport (D.sourceNodeIso (a i) T).symm (Q i))
     (fun i ↦ isQuasicoherentOnSite_cokernel_quotientTransport _ (hQ i).1) fun i j ↦
       (D.restrictQuotientBetweenMembers_eq_iff (hd₀ i j) (hd₁ i j) T _ _).1
         (D.restrictQuotientBetweenMembers_eq_of_refinement hc hfaith hqc hker (q i j)
           (hd₀ i j) (hd₁ i j) (he₀ i j) (he₁ i j) (hqcov i j) T (hQ i).1 (hQ j).1 (hmatch i j))
   have hres : ∀ i, D.restrictQuotientToMember (a i) T K = Q i := fun i ↦
-    quotientTransport_injective (D.sourceNodeIso (a i) T).symm
+    CategoryTheory.Limits.quotientTransport_injective (D.sourceNodeIso (a i) T).symm
       ((D.quotientTransport_sourceNodeIso_symm_restrictQuotientToMember (a i) T
         K).trans (hKres i))
   refine ⟨K, ⟨hKqc, ?_⟩, hres⟩
@@ -704,3 +706,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -391,19 +391,19 @@ def mayerVietorisπ :
 the Mayer–Vietoris complex. -/
 def mayerVietorisAppIso (hiq : mayerVietorisι R sq π ≫ mayerVietorisπ R sq π = 0)
     (F : SheafOfModules.{u} R) :
-    NatTrans.appShortComplex (mayerVietorisι R sq π) (mayerVietorisπ R sq π) hiq F ≅
+    CategoryTheory.NatTrans.appShortComplex (mayerVietorisι R sq π) (mayerVietorisπ R sq π) hiq F ≅
       (mayerVietorisShortComplex R sq F).map π :=
   ShortComplex.isoMk (Iso.refl _)
     (evalBiprodIso (directImageComp R π sq.X₂) (directImageComp R π sq.X₃) F ≪≫
       (π.mapBiprod ((directImage R sq.X₂).obj F) ((directImage R sq.X₃).obj F)).symm)
     (Iso.refl _)
     (by
-      dsimp [NatTrans.appShortComplex, mayerVietorisShortComplex]
+      dsimp [CategoryTheory.NatTrans.appShortComplex, mayerVietorisShortComplex]
       rw [Category.id_comp, ← Category.assoc, mayerVietorisι, evalBiprodIso_hom_lift]
       exact (biprod.lift_mapBiprod π ((directImage R sq.X₂).obj F) ((directImage R sq.X₃).obj F)
         (restriction R F sq.f₂₄) (restriction R F sq.f₃₄)).symm)
     (by
-      dsimp [NatTrans.appShortComplex, mayerVietorisShortComplex]
+      dsimp [CategoryTheory.NatTrans.appShortComplex, mayerVietorisShortComplex]
       rw [Category.comp_id, Category.assoc, biprod.mapBiprod_inv_map_desc, π.map_neg,
         mayerVietorisπ]
       exact ((Iso.inv_comp_eq _).1 (evalBiprodIso_inv_desc
@@ -436,14 +436,14 @@ functor of `j_{V,*} j_V^{-1} ⋙ π` at a sheaf of modules `F` for `V = X₁, X�
 those for `V = X₄`. -/
 theorem prop_rightDerived_directImage_comp_of_isPullback [Mono sq.f₂₄] [Mono sq.f₃₄]
     (h : sq.IsPullback) (hcov : Sieve.ofTwoArrows sq.f₂₄ sq.f₃₄ ∈ J sq.X₄)
-    (P : ObjectProperty D') [P.IsWeakSerreClass] (F : SheafOfModules.{u} R)
+    (P : ObjectProperty D') [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (F : SheafOfModules.{u} R)
     (h₁ : ∀ n, P (((directImageComp R π sq.X₁).rightDerived n).obj F))
     (h₂ : ∀ n, P (((directImageComp R π sq.X₂).rightDerived n).obj F))
     (h₃ : ∀ n, P (((directImageComp R π sq.X₃).rightDerived n).obj F)) (n : ℕ) :
     P (((directImageComp R π sq.X₄).rightDerived n).obj F) := by
   have hiq := mayerVietorisι_comp_mayerVietorisπ R sq π
   have hinj : ∀ I : SheafOfModules.{u} R, Injective I →
-      (NatTrans.appShortComplex (mayerVietorisι R sq π) (mayerVietorisπ R sq π) hiq I).ShortExact :=
+      (CategoryTheory.NatTrans.appShortComplex (mayerVietorisι R sq π) (mayerVietorisπ R sq π) hiq I).ShortExact :=
     fun I hI ↦ by
       have hS := shortExact_mayerVietorisShortComplex_of_injective R h hcov I
       have : Injective (mayerVietorisShortComplex R sq I).X₁ :=
@@ -451,12 +451,12 @@ theorem prop_rightDerived_directImage_comp_of_isPullback [Mono sq.f₂₄] [Mono
       exact ShortComplex.shortExact_of_iso (mayerVietorisAppIso R sq π hiq I).symm
         ((hS.splittingOfInjective.map π).shortExact)
   obtain ⟨δ, hmono, hex⟩ :=
-    longExact_rightDerived_of_shortExact_on_injectives (mayerVietorisι R sq π)
+    CategoryTheory.longExact_rightDerived_of_shortExact_on_injectives (mayerVietorisι R sq π)
       (mayerVietorisπ R sq π) hiq hinj
   have hG : ∀ m, P (((directImageComp R π sq.X₂ ⊞ directImageComp R π sq.X₃).rightDerived
       m).obj F) := fun m ↦
     P.prop_of_iso ((evalBiprodIso _ _ F).symm ≪≫
-      ((Functor.rightDerivedBiprodIso (directImageComp R π sq.X₂)
+      ((CategoryTheory.Functor.rightDerivedBiprodIso (directImageComp R π sq.X₂)
         (directImageComp R π sq.X₃) m).app F).symm)
       (P.prop_X₂_of_shortExact (ShortComplex.Splitting.ofHasBinaryBiproduct _ _).shortExact
         (h₂ m) (h₃ m))
@@ -470,7 +470,7 @@ theorem prop_rightDerived_directImage_comp_of_isPullback [Mono sq.f₂₄] [Mono
       ((ShortComplex.exact_and_mono_f_iff_f_is_kernel _).1 ⟨hS, this⟩).some)
       (P.prop_kernel _ (hG 0) (h₁ 0))
   | succ m =>
-    exact P.prop_obj₂_of_exact _ (hex m F).δ₀ (hG m) (h₁ m) (hG (m + 1)) (h₁ (m + 1))
+    exact (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P _ (hex m F).δ₀ (hG m) (h₁ m) (hG (m + 1)) (h₁ (m + 1)))
 
 end LongExact
 

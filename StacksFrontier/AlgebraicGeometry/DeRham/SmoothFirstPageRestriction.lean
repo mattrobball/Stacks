@@ -41,14 +41,14 @@ through the counit `j_!(M|_U) ⟶ M`, which is invertible over `U`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.FilteredComplex (higherDirectImage)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRhamSmooth
@@ -87,12 +87,12 @@ theorem coefficientFirstPageShiftMap_shift (k p : ℕ) (q : ℤ) (M : Modules Y.
         ((DerivedCategory.homologyFunctor _ 0).shift ((k : ℤ) + q)).map
           ((DerivedCategory.Q ⋙ derivedRelativePushforward f g).map
             (coefficientTargetComplexShiftHom f g k p M)) ≫
-        (Functor.shiftSequenceCommShiftIso (DerivedCategory.Q ⋙ derivedRelativePushforward f g)
+        (CategoryTheory.Functor.shiftSequenceCommShiftIso (DerivedCategory.Q ⋙ derivedRelativePushforward f g)
           (DerivedCategory.homologyFunctor _ 0) ((coefficientTargetComplex f g (k + p)).obj M)
           (p : ℤ) (((k + p : ℕ) : ℤ) + q) ((k : ℤ) + q) (by push_cast; ring)).inv =
       coefficientFirstPageShiftMap f g hflat (k + p) q M :=
   (Category.assoc _ _ _).trans (congrArg (coefficientFirstPageMapZero f g hflat q M ≫ ·)
-    (Functor.shiftSequenceCommShiftIso_add_comp (DerivedCategory.homologyFunctor _ 0)
+    (CategoryTheory.Functor.shiftSequenceCommShiftIso_add_comp (DerivedCategory.homologyFunctor _ 0)
       ((coefficientRestriction f g).mapHomologicalComplex (ComplexShape.up ℤ))
       (DerivedCategory.Q ⋙ derivedRelativePushforward f g) ((coefficientTargetTensor f).obj M)
       (-(k : ℤ)) (p : ℤ) (-((k + p : ℕ) : ℤ)) q (((k + p : ℕ) : ℤ) + q) ((k : ℤ) + q)
@@ -126,7 +126,7 @@ theorem coefficientFirstPageShiftMap_comp_shiftMap (k p : ℕ) (q : ℤ)
       (coefficientFirstPageFlat f g q).map β ≫
         coefficientFirstPageShiftMap f g hflat (k + p) q M' :=
   (congrArg (coefficientFirstPageShiftMap f g hflat k q N ≫ ·)
-    (Functor.shiftMap_comp_shiftSequenceCommShiftIso
+    (CategoryTheory.Functor.shiftMap_comp_shiftSequenceCommShiftIso
       (DerivedCategory.Q ⋙ derivedRelativePushforward f g) (DerivedCategory.homologyFunctor _ 0)
       ((coefficientTargetComplex f g k).map β) (p : ℤ)
       (coefficientTargetComplexShiftHom f g k p M') s
@@ -319,7 +319,7 @@ theorem restrictedHigherDirectImageAction_flatIsoNat (k p : ℕ) (q : ℤ)
   have hA' := hA.trans (congrArg (fun z => (moduleRestriction (inverseImageBase g) U).map
     ((DerivedCategory.homologyFunctor _ 0).shiftMap z ((k : ℤ) + q) (((k + p : ℕ) : ℤ) + q)
       (by push_cast; ring)))
-    (Functor.map_comp_commShiftIso_comp DerivedCategory.Q (derivedRelativePushforward f g)
+    (CategoryTheory.Functor.map_comp_commShiftIso_comp DerivedCategory.Q (derivedRelativePushforward f g)
       (p : ℤ) _))
   exact final_paste (moduleRestriction (inverseImageBase g) U)
     (coefficientFirstPageShiftIso f g hflat (k + p) q _

@@ -66,11 +66,13 @@ the hom-category, and the two surrounding coherence steps are left to `bicategor
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -84,8 +86,8 @@ private theorem comp_unit_naturality {p q : B} (k : q ⟶ p) (A : p ⟶ q) (u : 
     {z : B} {t t' : q ⟶ z} (θ : t ⟶ t') :
     θ ≫ (λ_ t').inv ≫ (u ▷ t') ≫ (α_ k A t').hom
       = ((λ_ t).inv ≫ (u ▷ t) ≫ (α_ k A t).hom) ≫ k ◁ (A ◁ θ) := by
-  rw [Category.assoc, Category.assoc, leftUnitor_inv_naturality_assoc,
-    whisker_exchange_assoc, associator_naturality_right]
+  rw [Category.assoc, Category.assoc, Bicategory.leftUnitor_inv_naturality_assoc,
+    Bicategory.whisker_exchange_assoc, Bicategory.associator_naturality_right]
 
 /-- **`comp_unit_naturality` read on a 2-cell between composites.** For a 2-cell
 `η : m ≫ f ⟶ n ≫ g`, the two composites built from `u : 𝟙 q ⟶ k ≫ A` on the legs `m` and `n`
@@ -118,7 +120,7 @@ theorem TwoCommSq.PreHom.iso_hom_eq {T S : TwoCommSq f g} (a : TwoCommSq.PreHom 
     rw [h]
     simp
   rw [reassoc_of% h2]
-  simp [← comp_whiskerRight]
+  simp [← Bicategory.comp_whiskerRight]
 
 /-- **A section of a pre-morphism of 2-commutative squares is a pre-morphism the other way.**
 Let `a : T ⟶ S` be a pre-morphism of 2-commutative squares over `(f, g)` and let
@@ -128,10 +130,10 @@ Then `k` is the 1-morphism of a pre-morphism `S ⟶ T`, whose two comparison 2-c
 def TwoCommSq.PreHom.ofSection {T S : TwoCommSq f g} (a : TwoCommSq.PreHom T S)
     (k : S.pt ⟶ T.pt) (ε : k ≫ a.hom ≅ 𝟙 S.pt) : TwoCommSq.PreHom S T where
   hom := k
-  isoFst := (λ_ S.fst).symm ≪≫ whiskerRightIso ε.symm S.fst ≪≫ α_ k a.hom S.fst ≪≫
-    whiskerLeftIso k a.isoFst.symm
-  isoSnd := (λ_ S.snd).symm ≪≫ whiskerRightIso ε.symm S.snd ≪≫ α_ k a.hom S.snd ≪≫
-    whiskerLeftIso k a.isoSnd.symm
+  isoFst := (λ_ S.fst).symm ≪≫ Bicategory.whiskerRightIso ε.symm S.fst ≪≫ α_ k a.hom S.fst ≪≫
+    Bicategory.whiskerLeftIso k a.isoFst.symm
+  isoSnd := (λ_ S.snd).symm ≪≫ Bicategory.whiskerRightIso ε.symm S.snd ≪≫ α_ k a.hom S.snd ≪≫
+    Bicategory.whiskerLeftIso k a.isoSnd.symm
   compat :=
     calc S.iso.hom ≫ (((λ_ S.snd).inv ≫ (ε.inv ▷ S.snd) ≫ (α_ k a.hom S.snd).hom ≫
           (k ◁ a.isoSnd.inv)) ▷ g) ≫ (α_ k T.snd g).hom
@@ -153,7 +155,7 @@ Stacks 003O, the mediating 2-cell being the given one. -/
 theorem TwoCommSq.PreHom.ofSection_comp_rel {T S : TwoCommSq f g} (a : TwoCommSq.PreHom T S)
     (k : S.pt ⟶ T.pt) (ε : k ≫ a.hom ≅ 𝟙 S.pt) :
     TwoCommSq.PreHom.Rel ((a.ofSection k ε).comp a) (TwoCommSq.PreHom.id S) :=
-  ⟨ε, by simp [ofSection, comp, id, ← comp_whiskerRight]⟩
+  ⟨ε, by simp [ofSection, comp, id, ← Bicategory.comp_whiskerRight]⟩
 
 /-- **A square comparable to a 2-fibre product is isomorphic to it.** If `P` is a 2-fibre product
 of `(f, g)` and `a : P ⟶ Q` is a pre-morphism of 2-commutative squares whose underlying
@@ -193,8 +195,8 @@ noncomputable def isTwoFibreProduct_of_isEquivalence_from {P Q : TwoCommSq f' g'
     Functor.IsFiberedInGroupoids.isEquivalence_over P.pt.val.p Q.pt.val.p
       P.pt.isFiberedInGroupoids Q.pt.isFiberedInGroupoids a.hom.hom.toFunctor a.hom.hom.w ha
   exact ⟨isTwoFibreProduct_of_section hP a
-    (InducedBicategory.mkHom { toFunctor := F, w := hF })
-    (InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε))⟩
+    (Bicategory.InducedBicategory.mkHom { toFunctor := F, w := hF })
+    (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε))⟩
 
 /-- **The converse of `CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct`, for a
 comparison into the 2-fibre product.** Let `P` be a 2-fibre product of a cospan of categories
@@ -208,12 +210,13 @@ noncomputable def isTwoFibreProduct_of_isEquivalence_to {P Q : TwoCommSq f' g'}
     Functor.IsFiberedInGroupoids.isEquivalence_over Q.pt.val.p P.pt.val.p
       Q.pt.isFiberedInGroupoids P.pt.isFiberedInGroupoids c.hom.hom.toFunctor c.hom.hom.w hc
   exact ⟨isTwoFibreProduct_of_section hP
-    (c.ofSection (InducedBicategory.mkHom { toFunctor := F, w := hF })
-      (InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε)))
-    c.hom (InducedBicategory.isoMk (BasedNatIso.mkNatIso η hη))⟩
+    (c.ofSection (Bicategory.InducedBicategory.mkHom { toFunctor := F, w := hF })
+      (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε)))
+    c.hom (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso η hη))⟩
 
 end CatFiberedInGroupoids
 
 end CategoryTheory.Bicategory
 
 end
+end Stacks

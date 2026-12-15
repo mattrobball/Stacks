@@ -38,15 +38,17 @@ time (see `AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge.exists_hom_of_
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### 1-morphisms of space stacks -/
 
@@ -304,3 +306,4 @@ end Glue
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
 
 end
+end Stacks

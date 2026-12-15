@@ -55,9 +55,10 @@ functors is what makes the unifier diverge.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -97,12 +98,12 @@ variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
 restriction cocone of Stacks 004A carries the image of an object `x` of a stage to the
 restriction of `x` to the cone point. -/
 lemma colimitDesc_ι_down_obj (E : I ⥤ C) (d : Cone E) (j : Iᵒᵖ)
-    (x : pX.SplitFiber (E.obj j.unop)) :
+    (x : (CategoryTheory.Functor.SplitFiber pX (E.obj j.unop))) :
     ((colimit.desc (fiberDiagram pX E) (fiberCocone pX E d)).toFunctor ⋙
           AsSmall.down.{vX, max uC uX vC, max v w}).obj
         ((colimit.ι (fiberDiagram pX E) j).toFunctor.obj
           (AsSmall.up.{vX, max uC uX vC, max v w}.obj x)) =
-      (Functor.SplitFiber.restrict pX (d.π.app j.unop)).obj x :=
+      (CategoryTheory.Functor.SplitFiber.restrict pX (d.π.app j.unop)).obj x :=
   congrArg AsSmall.down.{vX, max uC uX vC, max v w}.obj
     (Functor.congr_obj
       (congrArg Cat.Hom.toFunctor (colimit.ι_desc (fiberCocone pX E d) j))
@@ -115,7 +116,7 @@ lemma ι_comp_colimitComparison_comp_up (E : I ⥤ C) (d : Cone E) (j : Iᵒᵖ)
     (colimit.ι (fiberDiagram pX E) j).toFunctor ⋙
         (colimitComparison pX E d ⋙ AsSmall.up.{vX, uX, t}) =
       AsSmall.down.{vX, max uC uX vC, max v w} ⋙
-        Functor.SplitFiber.restrict pX (d.π.app j.unop) ⋙
+        CategoryTheory.Functor.SplitFiber.restrict pX (d.π.app j.unop) ⋙
         evaluateSplitFiber pX d.pt ⋙ AsSmall.up.{vX, uX, t} := by
   rw [← Functor.assoc, colimitComparison_ι pX E d j.unop]
   rfl
@@ -130,7 +131,7 @@ lemma up_map_colimitComparison_map_ι_map (E : I ⥤ C) (d : Cone E) (j : Iᵒ�
         ((colimit.ι (fiberDiagram pX E) j).toFunctor.map g)) =
       eqToHom (Functor.congr_obj (ι_comp_colimitComparison_comp_up.{t} pX E d j) a) ≫
         AsSmall.up.{vX, uX, t}.map ((evaluateSplitFiber pX d.pt).map
-          ((Functor.SplitFiber.restrict pX (d.π.app j.unop)).map
+          ((CategoryTheory.Functor.SplitFiber.restrict pX (d.π.app j.unop)).map
             (AsSmall.down.{vX, max uC uX vC, max v w}.map g))) ≫
         eqToHom (Functor.congr_obj (ι_comp_colimitComparison_comp_up.{t} pX E d j) b).symm :=
   Functor.congr_hom (ι_comp_colimitComparison_comp_up.{t} pX E d j) g
@@ -146,15 +147,16 @@ lemma up_map_colimitComparison_map_eqToHom (E : I ⥤ C) (d : Cone E)
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
 attribute [local implicit_reducible] Bicategory.InducedBicategory Functor.Fiber
-  Functor.Fiber.fiberInclusion Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
-  Deformation.Artin.fiberDiagram Functor.splitPresheaf Cat.asSmallFunctor
+  Functor.Fiber.fiberInclusion CategoryTheory.Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
+  Deformation.Artin.fiberDiagram CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
   {I : Type v} [Category.{w} I]
 
 /-- **The 2-cell `η` of the square of Stacks 0CMR at an object of a stage.** It is the
@@ -163,7 +165,7 @@ the restriction of the object to the cone point, conjugated by the transports th
 descent contributes. This is
 `AlgebraicGeometry.Stack.canonicalTwoCellUp_app_ι` read homogeneously. -/
 lemma canonicalTwoCellUp_hom_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B S hS) (d : Cone E)
-    (j : Iᵒᵖ) (x : 𝒳.val.p.SplitFiber (E.obj j.unop)) :
+    (j : Iᵒᵖ) (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj j.unop))) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (canonicalTwoCellUp.{u, v, w, uX, vX} B S hS f E d).hom.app
@@ -171,11 +173,11 @@ lemma canonicalTwoCellUp_hom_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B
           (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj x)) =
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}.map
         (eqToHom (congrArg (Deformation.Artin.evaluateSplitFiber 𝒳.val.p d.pt ⋙
-              Functor.fiberFunctorOfCompEq
-                (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt).obj
+              CategoryTheory.Functor.fiberFunctorOfCompEq
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt).obj
             (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)) ≫
           (splitEvaluationIso B S hS f d.pt).hom.app
-            ((Functor.SplitFiber.restrict 𝒳.val.p (d.π.app j.unop)).obj x) ≫
+            ((CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (d.π.app j.unop)).obj x) ≫
           eqToHom (congrArg (splitFiberMap B S hS f d.pt ⋙
               Deformation.Artin.evaluateSplitFiber 𝒴.val.p d.pt).obj
             (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)).symm ≫
@@ -192,13 +194,13 @@ lemma canonicalTwoCellUp_hom_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B
         eqToIso (colimitComparison_comp_splitFiberMap B S hS f E d)).hom.app _) = _
   rw [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, eqToIso.hom,
     Functor.whiskerLeft_app, eqToHom_app,
-    natTrans_app_eq_of_obj_eq (splitEvaluationIso B S hS f d.pt).hom
+    CategoryTheory.natTrans_app_eq_of_obj_eq (splitEvaluationIso B S hS f d.pt).hom
       (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)]
   simp only [Category.assoc]
 
 /-- **The 2-cell `η` of the square of Stacks 0CMR at an object of a stage, inverse side.** -/
 lemma canonicalTwoCellUp_inv_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B S hS) (d : Cone E)
-    (j : Iᵒᵖ) (x : 𝒳.val.p.SplitFiber (E.obj j.unop)) :
+    (j : Iᵒᵖ) (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj j.unop))) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (canonicalTwoCellUp.{u, v, w, uX, vX} B S hS f E d).inv.app
@@ -212,10 +214,10 @@ lemma canonicalTwoCellUp_inv_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B
               Deformation.Artin.evaluateSplitFiber 𝒴.val.p d.pt).obj
             (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)) ≫
           (splitEvaluationIso B S hS f d.pt).inv.app
-            ((Functor.SplitFiber.restrict 𝒳.val.p (d.π.app j.unop)).obj x) ≫
+            ((CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (d.π.app j.unop)).obj x) ≫
           eqToHom (congrArg (Deformation.Artin.evaluateSplitFiber 𝒳.val.p d.pt ⋙
-              Functor.fiberFunctorOfCompEq
-                (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt).obj
+              CategoryTheory.Functor.fiberFunctorOfCompEq
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt).obj
             (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)).symm) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -227,17 +229,18 @@ lemma canonicalTwoCellUp_inv_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B
         eqToIso (colimitComparison_comp_splitFiberMap B S hS f E d)).inv.app _) = _
   rw [Iso.trans_inv, NatTrans.comp_app, Functor.isoWhiskerLeft_inv, eqToIso.inv,
     Functor.whiskerLeft_app, eqToHom_app,
-    natTrans_app_eq_of_obj_eq (splitEvaluationIso B S hS f d.pt).inv
+    CategoryTheory.natTrans_app_eq_of_obj_eq (splitEvaluationIso B S hS f d.pt).inv
       (Deformation.Artin.colimitDesc_ι_down_obj 𝒳.val.p E d j x)]
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
@@ -258,7 +261,7 @@ lemma ι_comp_colimitSplitFiberTwoFibreProductComparison (E : I ⥤ BigFppfOver 
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p E) j).toFunctor ⋙
         colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E =
       ((splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E).app j).toFunctor ⋙
-        Cat.twoFibreProductStage
+        CategoryTheory.Cat.twoFibreProductStage
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E) j := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -269,12 +272,13 @@ lemma ι_comp_colimitSplitFiberTwoFibreProductComparison (E : I ⥤ BigFppfOver 
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   rw [show colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E =
       (colimMap (splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E)).toFunctor ⋙
-        Cat.colimitTwoFibreProductComparison
+        CategoryTheory.Cat.colimitTwoFibreProductComparison
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E) from rfl,
-    ← Functor.assoc, Cat.ι_colimMap_toFunctor, Functor.assoc,
-    Cat.colimitTwoFibreProductComparison_ι]
+    ← Functor.assoc, CategoryTheory.Cat.ι_colimMap_toFunctor, Functor.assoc,
+    CategoryTheory.Cat.colimitTwoFibreProductComparison_ι]
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

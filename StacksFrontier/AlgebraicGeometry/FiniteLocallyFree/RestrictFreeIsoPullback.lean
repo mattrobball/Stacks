@@ -138,7 +138,7 @@ theorem restrictFreeIso_eq (I : Type u) :
     restrictFreeIso g I =
       (Scheme.Modules.restrictFunctorIsoPullback g).app
           (SheafOfModules.free (R := S.ringCatSheaf) I) ≪≫
-        Scheme.Modules.pullbackFreeIso g I :=
+        AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I :=
   have : (SheafOfModules.pushforward.{u} g.toRingCatSheafHom).IsRightAdjoint :=
     inferInstanceAs ((Scheme.Modules.pushforward g).IsRightAdjoint)
   Iso.ext (Stacks.SheafOfModules.pullbackObjFreeIso_hom_eq_mapFreeIso_inv_of_unit

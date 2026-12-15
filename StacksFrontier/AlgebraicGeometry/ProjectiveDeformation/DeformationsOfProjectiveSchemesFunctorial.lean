@@ -34,7 +34,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ProjectiveDeformation
 
-open PolarizedFamily PolarizedFamily.AdmissibleDeformation
+open PolarizedFamily _root_.Stacks.AlgebraicGeometry.PolarizedFamily PolarizedFamily.AdmissibleDeformation
 
 -- The derived category of `exists_uniform_degreeBound_canonical`, as in the file stating it.
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -75,10 +75,10 @@ polarization `g'^* ℒ'₂ ≅ ℒ'₁`):
 public theorem exists_uniform_degreeBound_functorial (P : PolarizedFamily.{u}) :
     ∃ (d₀ : ℕ) (hd₀ : 0 < d₀), (∀ D : P.AdmissibleDeformation,
       (∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-          IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
             (tensorPowModule D.X' D.L' (d : ℤ)))) ∧
         (∀ d : ℕ, d₀ ≤ d →
-          _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+          SheafOfModules.IsFiniteLocallyFree.{u, u, u}
             (R := D.S'.ringCatSheaf) (D.sectionPiece d)) ∧
         (D.IsTruncatedSectionAlgebraWithComparison d₀ (D.truncatedSectionAlgebra d₀ hd₀) ∧
           (∀ d : ℕ, d₀ ≤ d → IsIso ((D.sectionAlgebraComparison d₀ hd₀).app (d : ℤ))) ∧
@@ -92,7 +92,7 @@ public theorem exists_uniform_degreeBound_functorial (P : PolarizedFamily.{u}) :
           (hsq : IsPullback h' fT D.f' h),
           IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app
             (tensorPowModule D.X' D.L' (d : ℤ)))) ∧
-      ∀ (D₁ D₂ : P.AdmissibleDeformation) (φ : Hom D₁ D₂),
+      ∀ (D₁ D₂ : P.AdmissibleDeformation) (φ : AdmissibleDeformation.Hom D₁ D₂),
         ∃ hiso : ∀ n : ℤ, IsIso ((algebraPullbackHom φ d₀ hd₀).app n),
           D₁.canonicalProjHom d₀ hd₀ ≫ projBaseChangeHom φ d₀ hd₀ hiso =
             φ.total ≫ D₂.canonicalProjHom d₀ hd₀ ∧

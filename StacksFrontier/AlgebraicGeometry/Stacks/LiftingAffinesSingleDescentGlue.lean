@@ -18,7 +18,8 @@ pair `R'`, whose cocycle condition is the transitivity of `(σ₁, σ₂)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.Bicategory
 
@@ -66,10 +67,11 @@ theorem descent_filler_compat_aux {𝔅 : Type*} [Bicategory 𝔅] [Bicategory.S
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -311,7 +313,7 @@ theorem exists_descent_single (hrep : ξ.base.obj.left.obj.IsRepresentable)
     (fun _ : PUnit.{u + 1} => ε₀.hom.left) heU (fun _ => β)
     (fun _ _ => η.base.obj.left) (fun _ _ => (Hom.base σ₁).hom.left)
     (fun _ _ => (Hom.base σ₂).hom.left) (fun _ _ => hpbA)
-    (fun _ _ => descent_filler_compat_aux ξ.comm.hom η.comm.hom (Hom.comm σ₁) (Hom.comm σ₂)
+    (fun _ _ => CategoryTheory.Bicategory.descent_filler_compat_aux ξ.comm.hom η.comm.hom (Hom.comm σ₁) (Hom.comm σ₂)
       (inv ψ) (gluing_square_leg (Hom.inclusion_comp σ₁)).symm
       (gluing_square_leg (Hom.inclusion_comp σ₂)).symm _ _ _ _ _ (Hom.coherence σ₁)
       (Hom.coherence σ₂) key _ _ _ _)
@@ -345,8 +347,9 @@ theorem exists_descent_single (hrep : ξ.base.obj.left.obj.IsRepresentable)
       (G.glueHom PUnit.unit)
     infer_instance
   · exact hom_congr _ _ hpb.w hkp.w.symm
-      (heq_of_comp_eqToHom _ _ _ ((Category.assoc _ _ _).trans key)).symm
+      (CategoryTheory.heq_of_comp_eqToHom _ _ _ ((Category.assoc _ _ _).trans key)).symm
 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

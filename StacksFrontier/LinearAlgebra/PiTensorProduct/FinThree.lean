@@ -26,9 +26,11 @@ and the pure tensor `x ⊗ y ⊗ z` is `PiTensorProduct.tprod R` of the tuple
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00D0 "the composite g ∘ f, on pure tensors" TensorProduct.assoc_tmul
 
 namespace PiTensorProduct
+open scoped _root_.PiTensorProduct
 
 open TensorProduct Function
 
@@ -56,29 +58,29 @@ variable (R M) in
 noncomputable def tprodThree : M 0 →ₗ[R] M 1 →ₗ[R] M 2 →ₗ[R] ⨂[R] i, M i :=
   LinearMap.mk₂ R
     (fun x y =>
-      { toFun := fun z => tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim)))
+      { toFun := fun z => PiTensorProduct.tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim)))
         map_add' := fun z z' => by
           simpa [update_cons_two'] using
-            (tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 2 z z'
+            (PiTensorProduct.tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 2 z z'
         map_smul' := fun r z => by
           simpa [update_cons_two'] using
-            (tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 2 r z })
+            (PiTensorProduct.tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 2 r z })
     (fun x x' y => by
       ext z
       simpa [update_cons_zero'] using
-        (tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 0 x x')
+        (PiTensorProduct.tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 0 x x')
     (fun r x y => by
       ext z
       simpa [update_cons_zero'] using
-        (tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 0 r x)
+        (PiTensorProduct.tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 0 r x)
     (fun x y y' => by
       ext z
       simpa [update_cons_one'] using
-        (tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 1 y y')
+        (PiTensorProduct.tprod R).map_update_add (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 1 y y')
     (fun r x y => by
       ext z
       simpa [update_cons_one'] using
-        (tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 1 r y)
+        (PiTensorProduct.tprod R).map_update_smul (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) 1 r y)
 
 variable (R M) in
 /-- The multilinear map `m ↦ (m 0 ⊗ m 1) ⊗ m 2` out of `Π i : Fin 3, M i`. -/
@@ -101,29 +103,29 @@ iterated tensor product to the threefold tensor product of Stacks 00CZ, with
 threefold tensor product is `PiTensorProduct` over `Fin 3`"]
 noncomputable def tmulTmulLeftEquiv : ((M 0 ⊗[R] M 1) ⊗[R] M 2) ≃ₗ[R] ⨂[R] i, M i :=
   LinearEquiv.ofLinearMap (TensorProduct.lift (TensorProduct.lift (tprodThree R M)))
-    (lift (tmulTmulMultilinear R M))
+    (PiTensorProduct.lift (tmulTmulMultilinear R M))
     (by
       ext m
-      simp only [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, comp_apply, lift.tprod,
+      simp only [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, comp_apply, PiTensorProduct.lift.tprod,
         LinearMap.id_coe, id_eq]
-      change tprod R (Fin.cons (m 0) (Fin.cons (m 1) (Fin.cons (m 2) finZeroElim))) = tprod R m
+      change PiTensorProduct.tprod R (Fin.cons (m 0) (Fin.cons (m 1) (Fin.cons (m 2) finZeroElim))) = PiTensorProduct.tprod R m
       congr 1
       funext i; fin_cases i <;> rfl)
     (by
       apply TensorProduct.ext_threefold
       intro x y z
       simp only [LinearMap.coe_comp, comp_apply, TensorProduct.lift.tmul, LinearMap.id_coe, id_eq]
-      exact lift.tprod _)
+      exact PiTensorProduct.lift.tprod _)
 
 @[simp]
 theorem tmulTmulLeftEquiv_tmul (x : M 0) (y : M 1) (z : M 2) :
     tmulTmulLeftEquiv R M ((x ⊗ₜ y) ⊗ₜ z) =
-      tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) := by
+      PiTensorProduct.tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) := by
   simp [tmulTmulLeftEquiv, tprodThree]
 
 @[simp]
 theorem tmulTmulLeftEquiv_symm_tprod (m : (i : Fin 3) → M i) :
-    (tmulTmulLeftEquiv R M).symm (tprod R m) = (m 0 ⊗ₜ m 1) ⊗ₜ m 2 := by
+    (tmulTmulLeftEquiv R M).symm (PiTensorProduct.tprod R m) = (m 0 ⊗ₜ m 1) ⊗ₜ m 2 := by
   simp [tmulTmulLeftEquiv, tmulTmulMultilinear]
 
 variable (R M) in
@@ -137,18 +139,18 @@ noncomputable def tmulTmulRightEquiv : (⨂[R] i, M i) ≃ₗ[R] M 0 ⊗[R] (M 1
 
 @[simp]
 theorem tmulTmulRightEquiv_tprod (m : (i : Fin 3) → M i) :
-    tmulTmulRightEquiv R M (tprod R m) = m 0 ⊗ₜ (m 1 ⊗ₜ m 2) := by
+    tmulTmulRightEquiv R M (PiTensorProduct.tprod R m) = m 0 ⊗ₜ (m 1 ⊗ₜ m 2) := by
   simp [tmulTmulRightEquiv]
 
 theorem tmulTmulRightEquiv_tprod_cons (x : M 0) (y : M 1) (z : M 2) :
-    tmulTmulRightEquiv R M (tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim)))) =
+    tmulTmulRightEquiv R M (PiTensorProduct.tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim)))) =
       x ⊗ₜ (y ⊗ₜ z) :=
   tmulTmulRightEquiv_tprod _
 
 @[simp]
 theorem tmulTmulRightEquiv_symm_tmul (x : M 0) (y : M 1) (z : M 2) :
     (tmulTmulRightEquiv R M).symm (x ⊗ₜ (y ⊗ₜ z)) =
-      tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) := by
+      PiTensorProduct.tprod R (Fin.cons x (Fin.cons y (Fin.cons z finZeroElim))) := by
   simp [tmulTmulRightEquiv]
 
 variable (R M) in
@@ -160,3 +162,4 @@ theorem tmulTmulLeftEquiv_trans_tmulTmulRightEquiv :
   LinearEquiv.ext fun w => by simp [tmulTmulRightEquiv]
 
 end PiTensorProduct
+end Stacks

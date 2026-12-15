@@ -28,7 +28,7 @@ last sentence of [Stacks, Tag 0C10].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -58,8 +58,8 @@ theorem nonempty_iso_pullback_tensor_shift_nagata
     (𝒦X : NormalizedOnOpens UpperShriek.nagata hp ωS)
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
     (hCM : haveI := hf.target_noetherian
-      (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
-        (Category.comp_id f)).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left _))
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
+        (Category.comp_id f)).left) (isLocallyNoetherian_fiber_left _))
     (d : ℕ) (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (d : WithBot ℕ∞)) :
     haveI := hf.target_noetherian
@@ -84,8 +84,8 @@ theorem exists_homology_iso_pullback_tensor_nagata
     (𝒦X : NormalizedOnOpens UpperShriek.nagata hp ωS)
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
     (hCM : haveI := hf.target_noetherian
-      (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
-        (Category.comp_id f)).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left _))
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
+        (Category.comp_id f)).left) (isLocallyNoetherian_fiber_left _))
     (d : ℕ) (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (d : WithBot ℕ∞))
     [ConnectedSpace Y] (hY : AlgebraicGeometry.IsCohenMacaulay Y) :

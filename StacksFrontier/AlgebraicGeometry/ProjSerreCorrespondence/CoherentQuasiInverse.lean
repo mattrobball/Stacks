@@ -74,9 +74,9 @@ omit [IsNoetherianRing (𝒜 0)] [IsNoetherianRing A] [Algebra.FiniteType (𝒜 
 theorem isQuasicoherent_of_coherentModules
     (F : Stacks.SheafOfModules.CoherentModules (projRingSheaf 𝒜)) :
     SheafOfModules.IsQuasicoherent (R := (AlgebraicGeometry.Proj 𝒜).ringCatSheaf) F.obj :=
-  have : _root_.SheafOfModules.IsCoherent F.obj :=
+  have : Root.SheafOfModules.IsCoherent F.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-  _root_.isQuasicoherent_of_isCoherent F.obj
+  isQuasicoherent_of_isCoherent F.obj
 
 /-- The component of `nonnegSectionsCounit` at a coherent module is an isomorphism. -/
 instance isIso_nonnegSectionsCounit_app_coherentModules

@@ -107,7 +107,7 @@ attribute [local instance] Stacks.Algebraization.isFiniteType_idealSheafSiteSubm
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 
 universe u
 
@@ -118,15 +118,15 @@ namespace AlgebraicGeometry.RingedSite
 arrow of the slice, and through
 `AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection` at the terminal object `𝟙_U` of the
 slice. Both are determined by their values, and those are the same restriction. -/
-theorem globalSectionOfSection_eq_globalSectionOfTerminalSection (X : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection_eq_globalSectionOfTerminalSection (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     (U : X.C) (a : X.O.obj.obj (op U)) :
-    globalSectionOfSection X U a =
-      globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal a := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
-  change globalSectionVal (globalSectionOfSection X U a) V =
-    globalSectionVal (globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal a) V
-  refine (globalSectionVal_globalSectionOfSection X U a V).trans
-    (Eq.trans ?_ (globalSectionVal_globalSectionOfTerminalSection (X := X.over U)
+    Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X U a =
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal a := by
+  refine (Stacks.CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
+  change Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X U a) V =
+    Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal a) V
+  refine (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection X U a V).trans
+    (Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfTerminalSection (X := X.over U)
       Over.mkIdTerminal a V).symm)
   exact congrArg (fun h : unop V ⟶ Over.mk (𝟙 U) => ((X.over U).O.obj.map h.op).hom a)
     (Over.mkIdTerminal.hom_ext (Over.homMk (unop V).hom) (Over.mkIdTerminal.from (unop V)))
@@ -143,7 +143,7 @@ values in modules over `Γ(X, U)`, and the two spellings of the structure sheaf 
 definitionally equal. [Stacks, Tag 0CQI] is stated in the first model and
 [Stacks, Tag 0A0L] in the second. -/
 theorem derivedSectionsOverObject_eq_derivedSections (X : Scheme.{u}) (U : X.Opens) :
-    RingedSite.derivedSectionsOverObject (Stacks.SheafOfModules.opensRingedSite X.sheaf) U =
+    AlgebraicGeometry.RingedSite.derivedSectionsOverObject (Stacks.SheafOfModules.opensRingedSite X.sheaf) U =
       derivedSections (structureSheafRing X.toRingedSpace) U :=
   rfl
 

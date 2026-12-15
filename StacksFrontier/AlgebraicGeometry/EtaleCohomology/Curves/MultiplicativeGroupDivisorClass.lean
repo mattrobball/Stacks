@@ -135,7 +135,7 @@ end Top
 
 section SecondMap
 
-variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
   [NoetherianSpace X]
 
 /-- `X` itself, as an étale `X`-scheme, is locally Noetherian when `X` is. -/
@@ -158,7 +158,7 @@ theorem divisorSequenceSecondMap_app_etaleMkId
     ((divisorSequenceSecondMap.{u, v} X).hom.app (op (Scheme.Etale.mk (𝟙 X)))).hom z =
       closedPointDivisorSheafSection.{u, v} (Scheme.Etale.mk (𝟙 X)) z.down := by
   refine Functor.IsCoverDense.ext (G := Scheme.AffineEtale.Spec X)
-    ((sheafCompose _ (forget AddCommGrpCat.{max (u + 1) v})).obj
+    ((sheafCompose _ (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj
       (closedPointDivisorSheaf.{u, v} X)) _ fun W f => ?_
   have : IsLocallyNoetherian ((Scheme.AffineEtale.Spec X).obj W).left :=
     isLocallyNoetherian_etale_left X _
@@ -188,12 +188,12 @@ variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian 
 `f ↦ ∑_x ord_x(f) [x]`, finitely supported because a rational function has finitely many zeros
 and poles. -/
 def closedPointDivisorOfUnit : Additive (X.functionField)ˣ →+ (closedPoints X →₀ ℤ) where
-  toFun f := Finsupp.ofSupportFinite (fun x : closedPoints X => Scheme.ordAddMonoidHom x.val f)
-    ((Scheme.finite_support_ord
+  toFun f := Finsupp.ofSupportFinite (fun x : closedPoints X => AlgebraicGeometry.Scheme.ordAddMonoidHom x.val f)
+    ((AlgebraicGeometry.Scheme.finite_support_ord
       ((Additive.toMul f : (X.functionField)ˣ) : X.functionField)).preimage
         Subtype.val_injective.injOn)
-  map_zero' := Finsupp.ext fun x => map_zero (Scheme.ordAddMonoidHom x.val)
-  map_add' f f' := Finsupp.ext fun x => map_add (Scheme.ordAddMonoidHom x.val) f f'
+  map_zero' := Finsupp.ext fun x => map_zero (AlgebraicGeometry.Scheme.ordAddMonoidHom x.val)
+  map_add' f f' := Finsupp.ext fun x => map_add (AlgebraicGeometry.Scheme.ordAddMonoidHom x.val) f f'
 
 /-- The coefficient of `div(f)` at `x` is `ord_x(f)`. -/
 @[simp]
@@ -213,7 +213,7 @@ end ClassGroup
 
 section Divisors
 
-variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
   [NoetherianSpace X] [QuasiSeparatedSpace X]
 
 /-- `X` itself, as an étale `X`-scheme, is quasi-compact when `X` is. -/
@@ -237,7 +237,7 @@ def closedPointDivisorSheafTopAddEquiv :
         integerSkyscraperTopAddEquiv.{u, v} X x.val)).trans
     (finsuppAddEquivDFinsupp (M := ℤ)).symm
 
-omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X] in
 /-- The coefficient at `x` of a global divisor is the integer of its `x`-component. -/
 theorem closedPointDivisorSheafTopAddEquiv_apply
     (s : (closedPointDivisorSheaf.{u, v} X).obj.obj (op (Scheme.Etale.mk (𝟙 X))))
@@ -254,7 +254,7 @@ omit [NoetherianSpace X] [QuasiSeparatedSpace X] in
 /-- **The integer attached to an invertible rational function at a point is its order of
 vanishing there.** -/
 theorem integerSkyscraperTopAddEquiv_integerSkyscraperDivisorOfPoint (x : X)
-    (a : Additive ((Γ(pullback (Scheme.Etale.mk (𝟙 X)).hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback (Scheme.Etale.mk (𝟙 X)).hom (genericPointInclusion X), ⊤))ˣ)) :
     integerSkyscraperTopAddEquiv.{u, v} X x
         (integerSkyscraperDivisorOfPoint.{u, v} (Scheme.Etale.mk (𝟙 X)) x a) =
       haveI : AlgebraicGeometry.IsIntegral (Scheme.Etale.mk (𝟙 X)).left :=
@@ -280,7 +280,7 @@ finitely supported family, is its family of orders of vanishing. -/
 theorem sectionsAddEquivDirectSum_symm_closedPointDivisorSheafSection (U : X.Etale)
     [IsLocallyNoetherian U.left] [NoetherianSpace U.left] [CompactSpace U.left]
     [QuasiSeparatedSpace U.left]
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     (closedPointDivisorSheaf.sectionsAddEquivDirectSum.{u, v} X U).symm
         (closedPointDivisorSheafSection.{u, v} U a) = closedPointDivisorSections.{u, v} U a :=
   (congrArg (closedPointDivisorSheaf.sectionsAddEquivDirectSum.{u, v} X U).symm
@@ -292,7 +292,7 @@ theorem sectionsAddEquivDirectSum_symm_closedPointDivisorSheafSection (U : X.Eta
 divisor of the corresponding rational function. -/
 theorem closedPointDivisorSheafTopAddEquiv_divisorSequenceSecondMap
     (z : ULift.{max (u + 1) v} (Additive
-      ((Γ(pullback (Scheme.Etale.mk (𝟙 X)).hom (genericPointInclusion X), ⊤))ˣ))) :
+      ((Γ(Limits.pullback (Scheme.Etale.mk (𝟙 X)).hom (genericPointInclusion X), ⊤))ˣ))) :
     closedPointDivisorSheafTopAddEquiv.{u, v} X
         (((divisorSequenceSecondMap.{u, v} X).hom.app (op (Scheme.Etale.mk (𝟙 X)))).hom z) =
       closedPointDivisorOfUnit X (Additive.ofMul (Units.map
@@ -317,13 +317,13 @@ section Curve
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 omit [IsAlgClosed k] in
 include g in
 /-- The hypotheses on `X` under which the divisors of a smooth curve are computed above. -/
 theorem isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve :
-    IsNormal X ∧ IsLocallyNoetherian X ∧ NoetherianSpace X ∧ QuasiSeparatedSpace X := by
+    AlgebraicGeometry.IsNormal X ∧ IsLocallyNoetherian X ∧ NoetherianSpace X ∧ QuasiSeparatedSpace X := by
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
   have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
@@ -333,7 +333,7 @@ theorem isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCu
 omit [IsAlgClosed k] in
 /-- **The kernel of the connecting map is the group of principal divisors.** -/
 theorem map_ker_divisorBoundary
-    [IsNormal X] [IsLocallyNoetherian X] [NoetherianSpace X] [QuasiSeparatedSpace X] :
+    [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X] [NoetherianSpace X] [QuasiSeparatedSpace X] :
     (divisorBoundary g).ker.map (closedPointDivisorSheafTopAddEquiv.{u, u + 1} X).toAddMonoidHom =
       (closedPointDivisorOfUnit X).range := by
   ext d
@@ -375,7 +375,7 @@ def sheafHOneMultiplicativeAddEquivClosedPointClassGroup :
 /-- **The class of a divisor is its connecting image**: the identification sends the connecting
 image of a global divisor to the class of the corresponding finitely supported function. -/
 theorem sheafHOneMultiplicativeAddEquivClosedPointClassGroup_divisorBoundary
-    [IsNormal X] [IsLocallyNoetherian X] [NoetherianSpace X] [QuasiSeparatedSpace X]
+    [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X] [NoetherianSpace X] [QuasiSeparatedSpace X]
     (s : ToType ((closedPointDivisorSheaf.{u, u + 1} X).obj.obj (op (Scheme.Etale.mk (𝟙 X))))) :
     sheafHOneMultiplicativeAddEquivClosedPointClassGroup g (divisorBoundary g s) =
       (QuotientAddGroup.mk (closedPointDivisorSheafTopAddEquiv.{u, u + 1} X s) :

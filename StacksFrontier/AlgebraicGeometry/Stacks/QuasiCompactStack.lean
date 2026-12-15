@@ -34,28 +34,30 @@ stack attached to a quasi-compact algebraic space is quasi-compact.
 * [Stacks Project, Tag 04YB](https://stacks.math.columbia.edu/tag/04YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` is *quasi-compact* when its space of points, with the topology
 `pointTopology`, is a compact space. -/
 @[stacks 04YB]
 abbrev IsQuasiCompactStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (_h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) : Prop :=
   @CompactSpace (points B S hS 𝒳.val 𝒳.property) (pointTopology B S hS 𝒳)
 
 /-- An equivalence of categories over the big fppf site of `S` is surjective on points. -/
 theorem pointsMap_surjective_of_basedEquivalence
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒜.val 𝒞.val) :
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒜.val 𝒞.val) :
     Function.Surjective
       (pointsMap B S hS 𝒜.val 𝒜.property 𝒞.property e.functor) :=
   (pointsEquivOfBasedEquivalence B S hS 𝒜.property 𝒞.property e).surjective
@@ -63,7 +65,7 @@ theorem pointsMap_surjective_of_basedEquivalence
 /-- The canonical map on points of a chart is the map on points of the chart composed with the
 canonical map of the tautological chart. -/
 theorem spacePointMap_eq_pointsMap_comp (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
     spacePointMap B S hS F 𝒳 f =
       pointsMap B S hS (fibredCategory B S hS F).val (fibredCategory B S hS F).property
@@ -77,7 +79,7 @@ theorem spacePointMap_eq_pointsMap_comp (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 category of elements is. -/
 theorem spacePointMap_surjective_iff_pointsMap_surjective
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
     Function.Surjective (spacePointMap B S hS F 𝒳 f) ↔
       Function.Surjective (pointsMap B S hS (fibredCategory B S hS F).val
@@ -120,3 +122,4 @@ theorem isQuasiCompactStack_fibredCategory
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -50,57 +50,59 @@ a rule for choosing the centres of a sequence of blowups at closed points, for t
 * [Stacks Project, Tag 0B4Z](https://stacks.math.columbia.edu/tag/0B4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Blowing up the closed point of `Spec A` is blowing up the maximal ideal.** The vanishing
 ideal sheaf of the closed point of the spectrum of a local ring is the ideal sheaf cut out by the
 maximal ideal. -/
 public theorem vanishingIdeal_closedPoint_eq_maximalIdealSheaf (A : Type u) [CommRing A]
-    [IsLocalRing A] (hclosed : IsClosed ({closedPoint A} : Set (Spec (.of A)))) :
-    Scheme.IdealSheafData.vanishingIdeal
-        (⟨{closedPoint A}, hclosed⟩ : TopologicalSpace.Closeds (Spec (.of A))) =
+    [IsLocalRing A] (hclosed : IsClosed ({closedPoint A} : Set (AlgebraicGeometry.Spec (.of A)))) :
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (⟨{closedPoint A}, hclosed⟩ : TopologicalSpace.Closeds (AlgebraicGeometry.Spec (.of A))) =
       maximalIdealSheaf A := by
-  have hU : IsAffineOpen (⊤ : (Spec (.of A)).Opens) := isAffineOpen_top _
-  have hUimm : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  have hfs : hU.fromSpec = Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
-    rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv]
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso (.of A)).inv.hom :=
-    (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
-  let p : PrimeSpectrum ↑Γ(Spec (.of A), ⊤) := hU.primeIdealOf ⟨closedPoint A, trivial⟩
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := AlgebraicGeometry.isAffineOpen_top _
+  have hUimm : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have hfs : hU.fromSpec = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
+    rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv]
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
+  let p : PrimeSpectrum ↑Γ(AlgebraicGeometry.Spec (.of A), ⊤) := hU.primeIdealOf ⟨closedPoint A, trivial⟩
   have hfp : hU.fromSpec p = closedPoint A :=
     hU.fromSpec_primeIdealOf ⟨closedPoint A, trivial⟩
-  have hcomap : p.asIdeal.comap (Scheme.ΓSpecIso (.of A)).inv.hom = maximalIdeal A := by
-    have h : (Spec.map (Scheme.ΓSpecIso (.of A)).inv) p = closedPoint A := hfs ▸ hfp
-    have h2 : PrimeSpectrum.comap (Scheme.ΓSpecIso (.of A)).inv.hom p = closedPoint A :=
-      (Spec.map_apply (Scheme.ΓSpecIso (.of A)).inv p).symm.trans h
+  have hcomap : p.asIdeal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom = maximalIdeal A := by
+    have h : (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv) p = closedPoint A := hfs ▸ hfp
+    have h2 : PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom p = closedPoint A :=
+      (AlgebraicGeometry.Spec.map_apply (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv p).symm.trans h
     exact (PrimeSpectrum.comap_asIdeal _ p).symm.trans (congrArg PrimeSpectrum.asIdeal h2)
-  have hp : p.asIdeal = Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) := by
+  have hp : p.asIdeal = Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) := by
     rw [← hcomap, Ideal.map_comap_of_surjective _ hsurj]
   have hpre : (hU.fromSpec.base ⁻¹'
-      ((⟨{closedPoint A}, hclosed⟩ : TopologicalSpace.Closeds (Spec (.of A))) :
-        Set (Spec (.of A))) : Set (PrimeSpectrum ↑Γ(Spec (.of A), ⊤))) = {p} := by
+      ((⟨{closedPoint A}, hclosed⟩ : TopologicalSpace.Closeds (AlgebraicGeometry.Spec (.of A))) :
+        Set (AlgebraicGeometry.Spec (.of A))) : Set (PrimeSpectrum ↑Γ(AlgebraicGeometry.Spec (.of A), ⊤))) = {p} := by
     ext z
     change hU.fromSpec.base z = closedPoint A ↔ z = p
     exact ⟨fun hz => hU.fromSpec.isOpenEmbedding.injective (hz.trans hfp.symm),
       fun hz => hz ▸ hfp⟩
-  have hrhs : (Scheme.IdealSheafData.vanishingIdeal
+  have hrhs : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{closedPoint A}, hclosed⟩ :
-          TopologicalSpace.Closeds (Spec (.of A)))).ideal ⟨⊤, hU⟩ =
-      Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) :=
-    ((Scheme.IdealSheafData.vanishingIdeal_ideal _ ⟨⊤, hU⟩).trans
+          TopologicalSpace.Closeds (AlgebraicGeometry.Spec (.of A)))).ideal ⟨⊤, hU⟩ =
+      Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) :=
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal _ ⟨⊤, hU⟩).trans
       ((congrArg PrimeSpectrum.vanishingIdeal hpre).trans
         (PrimeSpectrum.vanishingIdeal_singleton p))).trans hp
   have hlhs : (maximalIdealSheaf A).ideal ⟨⊤, hU⟩ =
-      Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) := by
-    simp only [maximalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
+      Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A) := by
+    simp only [maximalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
       CategoryTheory.op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
-  exact Scheme.IdealSheafData.ext_of_isAffine (hrhs.trans hlhs.symm)
+  exact AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (hrhs.trans hlhs.symm)
 
 namespace RationalDoublePointSituation
 
@@ -162,7 +164,7 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp (S : RationalDoublePoi
         isIntegrallyClosed_maximalIdeal_pow_of_definesRationalSingularity
           (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)
           IsNagataRing.of_isPrecomplete_maximalIdeal
-          ((_root_.ringKrullDim_adicCompletion_maximalIdeal (A := S.A)).symm.trans
+          ((ringKrullDim_adicCompletion_maximalIdeal (A := S.A)).symm.trans
             S.dimension_two) hratc n) x hx
 
 /-! ### The situation at a closed point of the blowup -/
@@ -291,3 +293,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

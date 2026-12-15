@@ -153,7 +153,7 @@ theorem BivariantClass.idRule_properNaturality {p : ℤ}
     (c : BivariantClass C G sX sX (𝟙 X) (Category.id_comp sX) p) :
     IdentityCapRule.ProperNaturality C sX p (c.idRule C sX G) := by
   intro T T' g _ h _ k hfac hfacp α
-  let h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g :=
+  let h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g :=
     pullback.lift (pullback.fst (𝟙 X) (h ≫ g)) (pullback.snd (𝟙 X) (h ≫ g) ≫ h)
       (by rw [Category.assoc, ← pullback.condition])
   have hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g) := pullback.lift_fst _ _ _

@@ -43,23 +43,25 @@ product named by a pair of morphisms) are reused through `import all` rather tha
 * [Stacks Project, Tag 0778](https://stacks.math.columbia.edu/tag/0778)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of the image of the terminal object under a smooth 1-morphism
 between represented algebraic stacks is smooth. -/
 theorem smooth_toScheme_obj_hom_of_isSmooth {V U : BigFppfOver B S hS}
     (h : schemeStack.{u, w} B S hS V ⟶ schemeStack.{u, w} B S hS U)
     (hsm : AlgebraicStacks.IsSmooth B S hS h) :
-    Smooth ((BigFppfOver.toScheme B S hS).map
-      ((CatFiberedInGroupoids.homFunctor h.hom).obj (Over.mk (𝟙 V))).hom) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj (Over.mk (𝟙 V))).hom) := by
   obtain ⟨q, hqsm, ⟨κ⟩⟩ := exists_schemeMap_of_isSmooth B S hS h hsm
   let c := κ.hom.hom.toNatTrans.app (Over.mk (𝟙 V))
   have hc : (Over.forget U).IsHomLift (𝟙 V) c := κ.hom.hom.isHomLift' (Over.mk (𝟙 V))
@@ -68,11 +70,11 @@ theorem smooth_toScheme_obj_hom_of_isSmooth {V U : BigFppfOver B S hS}
     have := IsHomLift.fac' (Over.forget U) (𝟙 V) c
     simp only [Category.id_comp, eqToHom_trans] at this
     exact this
-  change Smooth ((BigFppfOver.toScheme B S hS).map (h.hom.hom.obj (Over.mk (𝟙 V))).hom)
+  change AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (h.hom.hom.obj (Over.mk (𝟙 V))).hom)
   rw [← Over.w c, hfac]
-  have : Smooth ((BigFppfOver.toScheme B S hS).map
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
       ((schemeFibredCategoryMap B S hS q).hom.obj (Over.mk (𝟙 V))).hom) := by
-    change Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 V ≫ q))
+    change AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 V ≫ q))
     rwa [Category.id_comp]
   simp only [Functor.map_comp, eqToHom_map]
   infer_instance
@@ -83,8 +85,8 @@ variable {𝒜 : Stack.AlgebraicStacks.{u, w} B S hS} {U₀ : BigFppfOver B S hS
 /-- The image under the atlas of the canonical morphism out of an object `z` of the slice
 lies over a smooth morphism of schemes if the structure morphism of `z` is smooth. -/
 private theorem smooth_toScheme_map_atlasFunctor_toUnit (z : Over U₀)
-    (hz : Smooth ((BigFppfOver.toScheme B S hS).map z.hom)) :
-    Smooth ((BigFppfOver.toScheme B S hS).map
+    (hz : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map z.hom)) :
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
       (𝒜.val.val.p.map ((atlasFunctor B S hS a).map (toUnit B S hS z)))) :=
   smooth_toScheme_map_of_isHomLift B S hS 𝒜.val.val.p _ _
     (isHomLift_atlasFunctor_map B S hS a (toUnit B S hS z)) hz
@@ -98,29 +100,29 @@ schemes, with `δ ≫ β₁ = h ≫ γ₁` and `δ ≫ β₂ = h ≫ γ₂`. The
 distinguished object of a smooth atlas of `U₀ ×_{a, 𝒜, a} U₀`. -/
 theorem exists_atlasPair_factorization
     (hgen : ∀ {U : BigFppfOver B S hS} {W : B.Schemes} (m : W ⟶ U.left),
-      Smooth (B.inclusion.map m) → Surjective (B.inclusion.map m) →
+      AlgebraicGeometry.Smooth (B.inclusion.map m) → AlgebraicGeometry.Surjective (B.inclusion.map m) →
         Sieve.generate (Presieve.singleton
             (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U))
           ∈ BigFppfOver.baseOverTopology B S hS τ U)
     (hasm : AlgebraicStacks.IsSmooth B S hS a) (T : 𝒜.val.val.obj)
-    (γ₁ γ₂ : T ⟶ (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) :
+    (γ₁ γ₂ : T ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) :
     ∃ R ∈ BigFppfOver.associatedTopology B S hS 𝒜.val.val.p τ T,
       ∀ ⦃T' : 𝒜.val.val.obj⦄ ⦃h : T' ⟶ T⦄, R.arrows h →
         ∃ (E : 𝒜.val.val.obj) (δ : T' ⟶ E)
-          (β₁ β₂ : E ⟶ (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))),
+          (β₁ β₂ : E ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))),
           δ ≫ β₁ = h ≫ γ₁ ∧ δ ≫ β₂ = h ≫ γ₂ ∧
-            Smooth ((BigFppfOver.toScheme B S hS).map (𝒜.val.val.p.map β₁)) ∧
-            Smooth ((BigFppfOver.toScheme B S hS).map (𝒜.val.val.p.map β₂)) := by
+            AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (𝒜.val.val.p.map β₁)) ∧
+            AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (𝒜.val.val.p.map β₂)) := by
   have : 𝒜.val.val.p.IsFibered := 𝒜.val.isFiberedInGroupoids.isFibered
   obtain ⟨D₀, e, hesm, hesurj⟩ :=
     exists_smooth_surjective_schemeStack.{u, w} B S hS (atlasSquare B S hS a).pt
   obtain ⟨R, hR, hlift⟩ :=
     exists_covering_fibre_lift B S hS τ hgen e hesurj hesm (𝒜.val.val.p.obj T)
       (squareObj B S hS a γ₁ γ₂) (squareObj_base B S hS a γ₁ γ₂)
-  refine ⟨_, Functor.functorPullback_mem_inheritedTopology 𝒜.val.val.p _ T hR, fun T' h hh => ?_⟩
+  refine ⟨_, CategoryTheory.Functor.functorPullback_mem_inheritedTopology 𝒜.val.val.p _ T hR, fun T' h hh => ?_⟩
   obtain ⟨xx, ζ, hζ⟩ := hlift hh
   have h1 : 𝒜.val.val.p.IsHomLift ζ.hbase ((atlasFunctor B S hS a).map ζ.a) :=
-    PresheafOfCategories.isHomLift_map_of_comp a.hom.hom.w ζ.hbase ζ.a ζ.ha
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp a.hom.hom.w ζ.hbase ζ.a ζ.ha
   have h2 : 𝒜.val.val.p.IsHomLift (𝟙 (𝒜.val.val.p.obj T)) (kappaIso B S hS a γ₁).inv :=
     have := isHomLift_kappaIso_hom B S hS a γ₁
     IsHomLift.lift_id_inv 𝒜.val.val.p _ (kappaIso B S hS a γ₁)
@@ -139,25 +141,25 @@ theorem exists_atlasPair_factorization
   obtain ⟨σ, ⟨-, hσ⟩, -⟩ := Functor.IsStronglyCartesian.universal_property 𝒜.val.val.p
     (𝒜.val.val.p.map h) ((atlasFunctor B S hS a).map ζ.a ≫ (kappaIso B S hS a γ₁).inv)
     (𝟙 _) (𝒜.val.val.p.map h) (Category.id_comp _).symm h
-  let o := (CatFiberedInGroupoids.homFunctor e.hom).obj (Over.mk (𝟙 D₀))
+  let o := (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).obj (Over.mk (𝟙 D₀))
   refine ⟨_, σ ≫ (atlasFunctor B S hS a).map
-      ((CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a,
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a,
     (atlasFunctor B S hS a).map (toUnit B S hS o.x),
     o.iso.hom ≫ (atlasFunctor B S hS a).map (toUnit B S hS o.y), ?_, ?_, ?_, ?_⟩
   · rw [← hσ]
     exact comp_map_eq_of_fac (atlasFunctor B S hS a)
-      (toUnit B S hS ((CatFiberedInGroupoids.homFunctor e.hom).obj xx).x) _ _
-      ((CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a ζ.a
+      (toUnit B S hS ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).obj xx).x) _ _
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a ζ.a
       (eq_toUnit B S hS _) (eq_toUnit B S hS _) σ (kappaIso B S hS a γ₁).inv γ₁
       (kappaIso_inv_comp_fst B S hS a γ₁ γ₂)
   · rw [← hσ]
     exact comp_map_eq_of_fac_comm (atlasFunctor B S hS a)
-      (toUnit B S hS ((CatFiberedInGroupoids.homFunctor e.hom).obj xx).y) _ _
-      ((CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).b ζ.b
+      (toUnit B S hS ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).obj xx).y) _ _
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).b ζ.b
       (eq_toUnit B S hS _) (eq_toUnit B S hS _)
-      ((CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a ζ.a
-      ((CatFiberedInGroupoids.homFunctor e.hom).obj xx).iso.hom _ _
-      ((CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).w ζ.w
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).a ζ.a
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).obj xx).iso.hom _ _
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).map (toUnit B S hS xx)).w ζ.w
       σ (kappaIso B S hS a γ₁).inv γ₂ (kappaIso_inv_comp_snd B S hS a γ₁ γ₂)
   · exact smooth_toScheme_map_atlasFunctor_toUnit B S hS a _ <|
       smooth_toScheme_obj_hom_of_isSmooth B S hS (e ≫ (atlasSquare B S hS a).fst)
@@ -167,10 +169,11 @@ theorem exists_atlasPair_factorization
       smooth_toScheme_obj_hom_of_isSmooth B S hS (e ≫ (atlasSquare B S hS a).snd)
         (AlgebraicStacks.isSmooth_comp B S hS e _ hesm
           (AlgebraicStacks.isSmooth_baseChange B S hS a a (atlasSquare B S hS a).swap
-            (Bicategory.isTwoFibreProduct_swap
+            (CategoryTheory.Bicategory.isTwoFibreProduct_swap
               (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a a)) hasm))
     infer_instance
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

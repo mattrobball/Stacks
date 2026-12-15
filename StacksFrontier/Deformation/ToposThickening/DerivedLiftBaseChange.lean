@@ -54,9 +54,10 @@ from that property.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d' d₀ v' u u'
 
@@ -267,8 +268,8 @@ theorem liftDifference_baseChange (L₁ L₂ : DerivedLift T K₀) [L₂.K.obj.I
 
 /-- **The base change of isomorphism classes of lifts.** -/
 def DerivedReductionBaseChange.liftClassMap :
-    Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) →
-      Quotient (DerivedLift.setoid (T := T') (K₀ := K₀)) :=
+    _root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) →
+      _root_.Quotient (DerivedLift.setoid (T := T') (K₀ := K₀)) :=
   Quotient.map (DerivedLift.baseChange B) fun _ _ h => DerivedLift.Isomorphic.baseChange B h
 
 /-- The base change map sends the isomorphism class of a lift `L` to the isomorphism class of
@@ -281,7 +282,7 @@ theorem DerivedReductionBaseChange.liftClassMap_mk (L : DerivedLift T K₀) :
 of the base-changed lift relative to the base change of `L`, followed by the map of ideal
 parts. -/
 theorem liftClassMap_baseChange (L : DerivedLift T K₀) [L.K.obj.IsLE 0]
-    (q : Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))) :
+    (q : _root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))) :
     liftClassMap R' (L.baseChange B) (B.liftClassMap q) =
       liftClassMap R L q ≫ (B.idealMap.app K₀.obj)⟦(1 : ℤ)⟧' := by
   induction q using Quotient.inductionOn with
@@ -292,3 +293,4 @@ end BaseChange
 end Deformation.ComplexLift
 
 end
+end Stacks

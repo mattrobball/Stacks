@@ -35,9 +35,10 @@ what the proof gives, is kept for every `i`; the strict clause is vacuous when `
 * [Stacks Project, Tag 0AZP](https://stacks.math.columbia.edu/tag/0AZP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Chow
 
 universe u
@@ -214,3 +215,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

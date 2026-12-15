@@ -107,7 +107,7 @@ of `A` to cochain complexes of `B` and short exact sequences to short exact sequ
 complexes, then the cohomology objects `Hⁿ(E(-))` form a cohomological δ-functor, the
 connecting morphisms being those of the long exact homology sequence. For the Čech complex
 functor this is the δ-functor structure on Čech cohomology. -/
-def deltaFunctor : DeltaFunctor A B where
+def deltaFunctor : CategoryTheory.DeltaFunctor A B where
   functor n := E ⋙ HomologicalComplex.homologyFunctor B (up ℕ) n
   δ hS n := (hE _ hS).δ n (n + 1) rfl
   map_g_δ hS n := (hE _ hS).comp_δ n (n + 1) rfl
@@ -136,14 +136,14 @@ natural transformation out of `H⁰(E(-))` extends uniquely to the higher degree
 theorem deltaFunctor_isUniversal [EnoughInjectives A]
     (hinj : ∀ (n : ℕ) (I : A), Injective I → IsZero ((E.obj I).homology (n + 1))) :
     (deltaFunctor E hE).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ hinj n I ‹_›
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ hinj n I ‹_›
 
 omit hE
 
 /-- The degree-zero functor of a cohomological δ-functor is left exact: the long exact sequence
 makes `0 → F⁰(X₁) → F⁰(X₂) → F⁰(X₃)` exact for every short exact sequence, and for an additive
 functor between abelian categories this is equivalent to preserving finite limits. -/
-theorem preservesFiniteLimits_functor_zero (F : DeltaFunctor A B) :
+theorem preservesFiniteLimits_functor_zero (F : CategoryTheory.DeltaFunctor A B) :
     PreservesFiniteLimits (F.functor 0) :=
   (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono _).2
     fun _ hS ↦ ⟨F.exact_map hS 0, F.mono_map_f hS⟩
@@ -152,13 +152,13 @@ theorem preservesFiniteLimits_functor_zero (F : DeltaFunctor A B) :
 canonically its own zeroth right derived functor, the comparison being
 `Functor.toRightDerivedZero`. This is left exactness of `F⁰` together with Mathlib's
 `Functor.rightDerivedZeroIsoSelf`. -/
-def isoRightDerivedZero [EnoughInjectives A] (F : DeltaFunctor A B) :
+def isoRightDerivedZero [EnoughInjectives A] (F : CategoryTheory.DeltaFunctor A B) :
     (F.functor 0).rightDerived 0 ≅ F.functor 0 :=
   letI := preservesFiniteLimits_functor_zero F
   Functor.rightDerivedZeroIsoSelf _
 
 /-- The degree-zero comparison is inverse to `Functor.toRightDerivedZero`. -/
-theorem toRightDerivedZero_comp_isoRightDerivedZero [EnoughInjectives A] (F : DeltaFunctor A B) :
+theorem toRightDerivedZero_comp_isoRightDerivedZero [EnoughInjectives A] (F : CategoryTheory.DeltaFunctor A B) :
     (F.functor 0).toRightDerivedZero ≫ (isoRightDerivedZero F).hom = 𝟙 _ :=
   let _ := preservesFiniteLimits_functor_zero F
   Functor.rightDerivedZeroIsoSelf_inv_hom_id _
@@ -166,9 +166,9 @@ theorem toRightDerivedZero_comp_isoRightDerivedZero [EnoughInjectives A] (F : De
 /-- **A δ-functor realizing the right derived functors is universal.** The higher right derived
 functors vanish on injective objects, so Stacks 010T applies. This is the second half of the
 uniqueness argument of Stacks 01EN. -/
-theorem isUniversal_of_functor_eq_rightDerived [EnoughInjectives A] (G : DeltaFunctor A B)
+theorem isUniversal_of_functor_eq_rightDerived [EnoughInjectives A] (G : CategoryTheory.DeltaFunctor A B)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) : G.IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective G fun n I _ ↦ by
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective G fun n I _ ↦ by
     rw [hG (n + 1)]
     exact Functor.isZero_rightDerived_obj_injective_succ _ n I
 
@@ -182,22 +182,22 @@ the isomorphism extending the identity in degree zero exists and is unique; see
 `deltaIsoRightDerived_app_zero` and `DeltaFunctor.IsUniversal.iso_ext`. -/
 def deltaIsoRightDerived [EnoughInjectives A]
     (hinj : ∀ (n : ℕ) (I : A), Injective I → IsZero ((E.obj I).homology (n + 1)))
-    (G : DeltaFunctor A B) (hG0 : G.functor 0 = (deltaFunctor E hE).functor 0)
+    (G : CategoryTheory.DeltaFunctor A B) (hG0 : G.functor 0 = (deltaFunctor E hE).functor 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     deltaFunctor E hE ≅ G :=
   letI := deltaFunctor_isUniversal E hE hinj
   letI := isUniversal_of_functor_eq_rightDerived G hG
-  DeltaFunctor.IsUniversal.isoOfIso (eqToIso hG0.symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (eqToIso hG0.symm)
 
 /-- The comparison of `deltaIsoRightDerived` is the identity in degree zero. -/
 theorem deltaIsoRightDerived_app_zero [EnoughInjectives A]
     (hinj : ∀ (n : ℕ) (I : A), Injective I → IsZero ((E.obj I).homology (n + 1)))
-    (G : DeltaFunctor A B) (hG0 : G.functor 0 = (deltaFunctor E hE).functor 0)
+    (G : CategoryTheory.DeltaFunctor A B) (hG0 : G.functor 0 = (deltaFunctor E hE).functor 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     (deltaIsoRightDerived E hE hinj G hG0 hG).hom.app 0 = eqToHom hG0.symm :=
   let _ := deltaFunctor_isUniversal E hE hinj
   let _ := isUniversal_of_functor_eq_rightDerived G hG
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (eqToIso hG0.symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (eqToIso hG0.symm)
 
 end Abstract
 
@@ -403,7 +403,7 @@ instance cechCohomologyFunctor_additive (n : ℕ) : (cechCohomologyFunctor R �
 degrees, together with the connecting morphisms of the long exact sequence attached to a short
 exact sequence of presheaves. This is the δ-functor whose comparison with the right derived
 functors of degree-zero Čech cohomology is the content of Stacks 01EN. -/
-def cechDeltaFunctor : DeltaFunctor (PresheafOfModules R) (ModuleCat (R.obj (op 𝒰.U))) :=
+def cechDeltaFunctor : CategoryTheory.DeltaFunctor (PresheafOfModules R) (ModuleCat (R.obj (op 𝒰.U))) :=
   deltaFunctor (cechComplexFunctor R 𝒰) (cechComplexFunctor_shortExact R 𝒰)
 
 /-- The components of the Čech δ-functor are the Čech cohomology functors. -/
@@ -452,7 +452,7 @@ is the identity in degree zero. -/
 def cechDeltaIsoRightDerived [EnoughInjectives (Modules R)]
     (hinj : ∀ (n : ℕ) (I : Modules R), Injective I →
       IsZero ((cechCohomologyFunctor R 𝒰 (n + 1)).obj I))
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (hG0 : G.functor 0 = cechCohomologyFunctor R 𝒰 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     cechDeltaFunctor R 𝒰 ≅ G :=
@@ -462,7 +462,7 @@ def cechDeltaIsoRightDerived [EnoughInjectives (Modules R)]
 theorem cechDeltaIsoRightDerived_app_zero [EnoughInjectives (Modules R)]
     (hinj : ∀ (n : ℕ) (I : Modules R), Injective I →
       IsZero ((cechCohomologyFunctor R 𝒰 (n + 1)).obj I))
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (hG0 : G.functor 0 = cechCohomologyFunctor R 𝒰 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     (cechDeltaIsoRightDerived R 𝒰 hinj G hG0 hG).hom.app 0 = eqToHom hG0.symm :=

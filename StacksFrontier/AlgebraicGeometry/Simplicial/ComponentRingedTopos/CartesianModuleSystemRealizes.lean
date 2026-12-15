@@ -28,18 +28,19 @@ It is proved, from the base's left derived lower shriek, as
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SimplicialSiteSituation
 
 universe u
 
-open AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
+open _root_.AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
@@ -74,3 +75,4 @@ theorem cartesianModuleSystemRealizes_of_isFlat (S : SimplicialSiteSituation.{u}
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

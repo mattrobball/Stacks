@@ -45,16 +45,18 @@ its induced cohomology maps are the canonical ones.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The system of termwise ideal-power subcomplexes of `F`, together with
 their inclusions and canonical transitions. -/
-public structure IdealPowerComplexSystem {X : Scheme.{u}}
+public structure IdealPowerComplexSystem {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (F : CochainComplex X.Modules ℤ) where
   /-- The complex `I^n F`. -/
   complex : ℕ → CochainComplex X.Modules ℤ
@@ -77,34 +79,34 @@ public structure IdealPowerComplexSystem {X : Scheme.{u}}
 
 /-- The sheaf `H^p(I^n F)`. -/
 public noncomputable abbrev IdealPowerComplexSystem.cohomology
-    {X : Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
+    {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
     (S : IdealPowerComplexSystem I F) (n : ℕ) (p : ℤ) : X.Modules :=
   (S.complex n).homology p
 
 /-- The canonical identification `H^p(I^0 F) ≅ H^p(F)`. -/
 public noncomputable abbrev IdealPowerComplexSystem.cohomologyZeroIso
-    {X : Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
+    {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
     (S : IdealPowerComplexSystem I F) (p : ℤ) :
     S.cohomology 0 p ≅ F.homology p :=
   HomologicalComplex.homologyMapIso S.zeroIso p
 
 /-- The canonical cohomology transition `H^p(I^(n+1) F) → H^p(I^n F)`. -/
 public noncomputable abbrev IdealPowerComplexSystem.cohomologyTransition
-    {X : Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
+    {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
     (S : IdealPowerComplexSystem I F) (n : ℕ) (p : ℤ) :
     S.cohomology (n + 1) p ⟶ S.cohomology n p :=
   HomologicalComplex.homologyMap (S.transition n) p
 
 /-- The canonical cohomology map `H^p(I^n F) → H^p(F)`. -/
 public noncomputable abbrev IdealPowerComplexSystem.cohomologyToOriginal
-    {X : Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
+    {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
     (S : IdealPowerComplexSystem I F) (n : ℕ) (p : ℤ) :
     S.cohomology n p ⟶ F.homology p :=
   HomologicalComplex.homologyMap (S.inclusion n) p
 
 /-- A morphism of sheaves of modules carries `I^n M` into any subsheaf of the target
 containing `I^n N`. -/
-public lemma idealPowerMultiple_le_comap {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+public lemma idealPowerMultiple_le_comap {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
     (hq : idealPowerMultiple I n N ≤ Q) :
     idealPowerMultiple I n M ≤ sheafSubmoduleComap f Q := by
@@ -128,7 +130,7 @@ public lemma idealPowerMultiple_le_comap {X : Scheme.{u}} (I : X.IdealSheafData)
   simpa [J] using hgen
 
 /-- The zeroth ideal-power multiple of `M` is all of `M`. -/
-public lemma idealPowerMultiple_zero {X : Scheme.{u}} (I : X.IdealSheafData)
+public lemma idealPowerMultiple_zero {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (M : X.Modules) : idealPowerMultiple I 0 M = ⊤ := by
   apply sheafSubmodule_eq_top_of_affine
   intro U
@@ -143,7 +145,7 @@ Taking cohomology in any degree gives the maps
 arbitrary complex of module sheaves. The Artin-Rees part of the tag — the constant `c > 0`, the
 inclusion of the image of `H^p(I^nF) → H^p(F)` in `I^(n-c)H^p(F)`, the maps back, and the resulting
 pro-isomorphism — is not proved here and needs Noetherianness and coherence."]
-public noncomputable def idealPowerComplexSystem {X : Scheme.{u}}
+public noncomputable def idealPowerComplexSystem {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (F : CochainComplex X.Modules ℤ) :
     IdealPowerComplexSystem I F :=
   let P : ∀ (n : ℕ) (i : ℤ), (F.X i).Submodule := fun n i =>
@@ -233,3 +235,4 @@ public noncomputable def idealPowerComplexSystem {X : Scheme.{u}}
       rfl }
 
 end AlgebraicGeometry
+end Stacks

@@ -76,15 +76,17 @@ quasi-separatedness of Stacks 03BS, which runs through
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness of a morphism as a morphism property -/
 
@@ -148,7 +150,7 @@ theorem forall_isAffine_isQuasiSeparated_pullback_snd (f : X ⟶ Y)
     (hf : ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
       IsQuasiSeparated B S hS (pullback.snd f g)) :
     ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         IsQuasiSeparated B S hS (pullback.snd f g) :=
   fun T g _ ↦ hf T g
 
@@ -161,10 +163,10 @@ theorem exists_surjective_etale_isQuasiSeparated_pullback_snd (f : X ⟶ Y)
       IsQuasiSeparated B S hS (pullback.snd f g)) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       IsQuasiSeparated B S hS (pullback.snd f g) := by
   obtain ⟨V, g, hsurj, hetale⟩ := hY.exists_atlas
@@ -198,3 +200,4 @@ theorem exists_isZariskiCover_isQuasiSeparated_pullback_snd (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

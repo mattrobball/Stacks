@@ -121,9 +121,10 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite _root_.TensorProduct
 open Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.AlgebraPushoutAnyUniverse
 
@@ -132,8 +133,9 @@ attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The chart value of a morphism out of a module pullback -/
@@ -159,9 +161,9 @@ theorem val_app_modulePullbackChartSection (f : Y ⟶ X) (M : Modules.{u, u} B S
       m.val.app (op d.V) s)
     ((pullbackAdjPushforwardModules
       (smallEtaleRingedToposModulesHom B S hS f)).homEquiv_unit M N ψ)
-  refine Eq.trans (Functor.natTrans_app_map_apply
+  refine Eq.trans (CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ψ)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ψ)
     (((pullbackAdjPushforwardModules
         (smallEtaleRingedToposModulesHom B S hS f)).unit.app M).val.app (op d.V) s)).symm ?_
   exact congrArg
@@ -374,13 +376,13 @@ the map on sections of `pushout.inl` by
   the action of the given morphism of sheaves of rings by `rfl`. -/
 theorem moduleSheafFunctor_map_inverseImageToAlgebraPullbackModule (f : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
             (smallEtaleRingedToposModulesHom B S hS f).toToposHom
             (structureRingSheaf B S hS X))).map
         (inverseImageToAlgebraPullbackModule B S hS f A) =
       commRingSetSheafMap B S hS Y ((algebraPullbackMap B S hS f).app A) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-! ### The two units agree -/
 
@@ -486,7 +488,7 @@ theorem algebraPullbackChartSection_eq (f : Y ⟶ X)
           (op d.V)
           ((((ringSheafPullbackAdjunction B S hS f).unit.app A.right).hom.app (op d.V)).hom
             a)) :=
-  (Functor.natTrans_app_map_apply
+  (CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
     (commRingSetSheafMap B S hS Y ((algebraPullbackMap B S hS f).app A))
     ((((ringSheafPullbackAdjunction B S hS f).unit.app A.right).hom.app (op d.V)).hom a)).symm
@@ -548,8 +550,8 @@ proof of the tag. -/
 theorem bijective_algebraPullbackChartComparison_affine (f : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
     (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI := chartDiagramAlgebra B S hS f d
     letI := chartSectionsAlgebra A d.V
     letI := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
@@ -561,3 +563,4 @@ theorem bijective_algebraPullbackChartComparison_affine (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

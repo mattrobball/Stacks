@@ -48,9 +48,9 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 
 /-- The geometric Frobenius at a closed point of a scheme of finite type over a finite field, as an
@@ -60,26 +60,26 @@ public abbrev closedPointFrobenius (x : closedPoints X.obj) :
     ↥(frobeniusStalkModule B X Λ F x.val) →ₗ[Λ] ↥(frobeniusStalkModule B X Λ F x.val) :=
   haveI := finite_residueField f x.val x.property
   (frobeniusStalk (ModuleCat.{w} Λ) X.obj x.val
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)).hom
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)).hom
 
 variable
-  (hfin : ∀ s : GeometricPoint X.obj, Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
 
 /-- The stalk of `F` on the small étale site is finite projective if the étale stalk is. -/
 private theorem finite_projective_frobeniusStalkModule (x : X.obj)
-    (hfin : Module.Finite Λ ((etaleModuleStalkFunctor B X Λ (geometricPointAt X.obj x)).obj F))
+    (hfin : Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ (geometricPointAt X.obj x)).obj F))
     (hproj :
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ (geometricPointAt X.obj x)).obj F)) :
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ (geometricPointAt X.obj x)).obj F)) :
     Module.Finite Λ (frobeniusStalkModule B X Λ F x) ∧
       Module.Projective Λ (frobeniusStalkModule B X Λ F x) :=
-  ⟨finite_sheafFiber_sheafEquiv B X Λ _ F hfin, projective_sheafFiber_sheafEquiv B X Λ F _ hproj⟩
+  ⟨AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ _ F hfin, projective_sheafFiber_sheafEquiv B X Λ F _ hproj⟩
 
 /-- The local factor `det(1 - π_x^* T ^ (deg x) |_{ℱ_x̄})` at a closed point, for a sheaf with
 finite projective stalks. -/
 public def finiteProjectiveLocalCharSeries (x : closedPoints X.obj) : PowerSeries Λ :=
-  haveI := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+  haveI := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
   haveI := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
   ProjectiveDeterminant.charSeries (closedPointFrobenius B X Λ F f x) (residueDegree f x.val)
 
@@ -135,11 +135,11 @@ public theorem isUnit_lFunctionOfFiniteProjectiveStalks [QuasiCompact f] :
 /-! ### Constructible flat sheaves -/
 
 variable [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 /-- The L-function `L(X, ℱ) = ∏_{x ∈ |X|} det(1 - π_x^* T ^ (deg x) |_{ℱ_x̄}) ⁻¹ ∈ Λ⟦T⟧` of a
 constructible flat `Λ`-module on `X_étale`, for a scheme of finite type over a finite field and an
@@ -153,7 +153,7 @@ constructible flatness; the closing remark that the definition generalizes to K 
 D_ctf(X, Λ) gives no formula and is not formalized",
   sga "4½ Rapport 1.6" "partial"]
 public def constructibleFlatLFunction [QuasiCompact f]
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) : PowerSeries Λ :=
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) : PowerSeries Λ :=
   lFunctionOfFiniteProjectiveStalks B X Λ F f
     (finite_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ F hF)
     (projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ F hF)
@@ -162,7 +162,7 @@ public def constructibleFlatLFunction [QuasiCompact f]
 product of the local factors over any finite set of closed points containing those of degree at
 most `j`. -/
 public theorem coeff_constructibleFlatLFunction_eq [QuasiCompact f]
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) {j : ℕ} {t : Finset (closedPoints X.obj)}
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) {j : ℕ} {t : Finset (closedPoints X.obj)}
     (ht : ∀ x : closedPoints X.obj, residueDegree f x.val ≤ j → x ∈ t) :
     PowerSeries.coeff j (constructibleFlatLFunction B X Λ F f hF) =
       PowerSeries.coeff j (∏ x ∈ t, finiteProjectiveLocalFactor B X Λ F f
@@ -173,7 +173,7 @@ public theorem coeff_constructibleFlatLFunction_eq [QuasiCompact f]
 
 /-- The L-function of a constructible flat sheaf is a unit of `Λ⟦T⟧`. -/
 public theorem isUnit_constructibleFlatLFunction [QuasiCompact f]
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     IsUnit (constructibleFlatLFunction B X Λ F f hF) :=
   isUnit_lFunctionOfFiniteProjectiveStalks _ _ _ _ _ _ _
 
@@ -181,7 +181,7 @@ public theorem isUnit_constructibleFlatLFunction [QuasiCompact f]
 free, the projective determinant is the usual determinant, and `constructibleFlatLFunction` is
 `lFunctionOfConstructibleFlat`. -/
 public theorem constructibleFlatLFunction_eq_lFunctionOfConstructibleFlat [IsLocalRing Λ]
-    [QuasiCompact f] (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    [QuasiCompact f] (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     constructibleFlatLFunction B X Λ F f hF = lFunctionOfConstructibleFlat B X Λ F f hF := by
   ext j
   rw [lFunctionOfConstructibleFlat, FrobeniusMatrices.coeff_lFunction,

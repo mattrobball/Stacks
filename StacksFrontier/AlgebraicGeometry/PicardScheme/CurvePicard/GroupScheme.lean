@@ -32,13 +32,13 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- **The Picard functor as a presheaf of groups**: the abelian-group-valued Picard functor read
 multiplicatively. -/
 @[sga "7 IX 12.1"]
-def picardGrpFunctor : (BigFppfOver B S hS)ᵒᵖ ⥤ GrpCat.{u + 1} :=
+def picardGrpFunctor : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ GrpCat.{u + 1} :=
   picardAddFunctor B hX hS f ⋙ forget₂ AddCommGrpCat AddGrpCat ⋙ AddGrpCat.toGrp
 
 /-- The underlying presheaf of sets of the Picard functor as a presheaf of groups is the Picard
@@ -73,7 +73,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
 the group object `picardGrpObj` under the comparison functor from the big fppf site over `S` to
 schemes over `S`, which preserves finite products. -/
 def picardGrp : Grp (Over (B.inclusion.obj (B.obj hS))) :=
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B S hS
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B S hS
   letI := picardGrpObj B hX hS f
   (Over.post B.inclusion).mapGrp.obj (Grp.mk (picardFunctor B hX hS f).reprX)
 

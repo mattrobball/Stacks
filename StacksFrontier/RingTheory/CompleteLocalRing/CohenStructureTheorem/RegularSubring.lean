@@ -91,7 +91,7 @@ natural number, so the `+ 1` may be cancelled.
 
 namespace Stacks.CompleteLocalRing.RegularSubring
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-! ### Finiteness and injectivity -/
 
@@ -566,10 +566,10 @@ The subring is presented as the image of an injective ring homomorphism
   `MvPowerSeries (Fin d) Λ` and item (2) is one about `f`: `f.Finite` for finiteness and \
   `Function.Surjective ((residue R).comp f)` for the isomorphism on residue fields. \
   See the module docstring.", ega "0 19.8.8" "(ii)"]
-public theorem IsLocalRing.exists_injective_finite_mvPowerSeries (R : Type u) [CommRing R]
+public theorem _root_.Stacks.IsLocalRing.exists_injective_finite_mvPowerSeries (R : Type u) [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [IsDomain R] [IsAdicComplete (maximalIdeal R) R] :
     ∃ (d : ℕ) (Λ : Type u) (_ : CommRing Λ) (_ : IsDomain Λ),
-      (IsField Λ ∨ IsCohenRing Λ) ∧
+      (IsField Λ ∨ Stacks.IsCohenRing Λ) ∧
         ∃ _ : IsRegularLocalRing (MvPowerSeries (Fin d) Λ),
           IsAdicComplete (maximalIdeal (MvPowerSeries (Fin d) Λ)) (MvPowerSeries (Fin d) Λ) ∧
             ∃ f : MvPowerSeries (Fin d) Λ →+* R,

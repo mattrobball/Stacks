@@ -27,15 +27,17 @@ dévissage.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing CategoryTheory
+open _root_.IsLocalRing _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w v' w' x
 
 namespace Module
+open scoped _root_.Module
 
 /-- Propositions whose liftings are equal types are equivalent. -/
 theorem iff_of_plift_eq {P Q : Prop} (e : PLift P = PLift Q) : P ↔ Q :=
@@ -118,3 +120,4 @@ theorem isFlatAtPrimesAbove_iff_of_flat {A : Type u} [CommRing A] [IsLocalRing A
 end Module
 
 end
+end Stacks

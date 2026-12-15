@@ -24,7 +24,7 @@ counit lands in `⨆ Γ_{J'}(M)` and is injective.
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -53,53 +53,55 @@ the matching-family sets of the small étale sites.
 * [Stacks Project, Tag 0958](https://stacks.math.columbia.edu/tag/0958)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine scheme locally of finite type over a scheme of a big étale site is itself below
 that site's cardinal cutoff. -/
 private theorem affine_locallyOfFiniteType_size_lt
-    (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {T : Scheme.{u}} [IsAffine T]
-    (f : T ⟶ S) [LocallyOfFiniteType f] : T.size < B.cutoff := by
-  let V : PUnit → T.affineOpens := fun _ => ⟨⊤, isAffineOpen_top _⟩
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (f : T ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] : (AlgebraicGeometry.Scheme.size T) < B.cutoff := by
+  let V : PUnit → T.affineOpens := fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hcov : ⨆ i, (V i).val = ⊤ := by simp [V]
-  have hI : Cardinal.mk PUnit ≤ S.size ^ ℵ₀ := by
+  have hI : Cardinal.mk PUnit ≤ (AlgebraicGeometry.Scheme.size S) ^ ℵ₀ := by
     calc
       Cardinal.mk PUnit = 1 := by simp
-      _ ≤ S.size := one_le_aleph0.trans (Scheme.aleph0_le_size S)
-      _ ≤ S.size ^ ℵ₀ := Cardinal.self_le_power _ one_le_aleph0
+      _ ≤ (AlgebraicGeometry.Scheme.size S) := one_le_aleph0.trans (Scheme.aleph0_le_size S)
+      _ ≤ (AlgebraicGeometry.Scheme.size S) ^ ℵ₀ := Cardinal.self_le_power _ one_le_aleph0
   exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover
     B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit f V hcov hI hS
 
 /-- An étale scheme over `S` whose size is below the cutoff, read as an object of the small
 étale site of `S`. -/
 private noncomputable def smallEtaleObject
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (T : Scheme.{u}) (hT : T.size < B.cutoff) (f : T ⟶ S)
-    [Etale f] : SmallEtale B S hS := by
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (T : AlgebraicGeometry.Scheme.{u}) (hT : (AlgebraicGeometry.Scheme.size T) < B.cutoff) (f : T ⟶ S)
+    [AlgebraicGeometry.Etale f] : SmallEtale B S hS := by
   let T₀ := B.obj T hT
   let g : T₀ ⟶ B.obj S hS := B.inclusion.preimage (show
     B.inclusion.obj T₀ ⟶ B.inclusion.obj (B.obj S hS) from f)
   let O : BigEtaleOver B S hS := Over.mk g
   refine ⟨O, ?_⟩
-  change Etale (B.inclusion.map g)
+  change AlgebraicGeometry.Etale (B.inclusion.map g)
   rw [Functor.map_preimage]
   infer_instance
 
 /-- The canonical functor from the small étale site of `S` cut out by a big étale site to
 Mathlib's small étale category of `S`, which is independent of that choice. -/
 public def smallEtaleToCommonEtale
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     SmallEtale B S hS ⥤ S.Etale where
-  obj X := MorphismProperty.Over.mk (P := @Etale) (Q := ⊤)
+  obj X := MorphismProperty.Over.mk (P := @AlgebraicGeometry.Etale) (Q := ⊤)
     (B.inclusion.map X.obj.hom) X.property
-  map {X Y} f := MorphismProperty.Over.homMk (P := @Etale) (Q := ⊤)
+  map {X Y} f := MorphismProperty.Over.homMk (P := @AlgebraicGeometry.Etale) (Q := ⊤)
     ((SmallEtale.toScheme B S hS).map f) (by
       change B.inclusion.map f.hom.left ≫ B.inclusion.map Y.obj.hom =
         B.inclusion.map X.obj.hom
@@ -111,7 +113,7 @@ public def smallEtaleToCommonEtale
 /-- The comparison functor to the common small étale category is full: a morphism over `S` of
 the underlying schemes lies in the chosen site because that site is a full subcategory. -/
 local instance smallEtaleToCommonEtale_full
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smallEtaleToCommonEtale B S hS).Full where
   map_surjective := by
     intro X Y f
@@ -129,24 +131,24 @@ local instance smallEtaleToCommonEtale_full
 
 /-- The comparison functor to the common small étale category is faithful. -/
 local instance smallEtaleToCommonEtale_faithful
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smallEtaleToCommonEtale B S hS).Faithful where
   map_injective h := (SmallEtale.toScheme B S hS).map_injective (congrArg (·.left) h)
 
 /-- The comparison functor is cover-dense: every étale scheme over `S` is covered by affine
 opens, and those are small enough to belong to the chosen site. -/
 local instance smallEtaleToCommonEtale_coverDense
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smallEtaleToCommonEtale B S hS).IsCoverDense (S.smallEtaleTopology) where
   is_cover U := by
     let 𝒜 := U.left.affineCover
     let G := smallEtaleToCommonEtale B S hS
-    have hsmall (i : 𝒜.I₀) : (𝒜.X i).size < B.cutoff :=
+    have hsmall (i : 𝒜.I₀) : (AlgebraicGeometry.Scheme.size (𝒜.X i)) < B.cutoff :=
       affine_locallyOfFiniteType_size_lt B S hS (𝒜.f i ≫ U.hom)
     let A (i : 𝒜.I₀) := smallEtaleObject B S hS (𝒜.X i) (hsmall i)
       (𝒜.f i ≫ U.hom)
     let q (i : 𝒜.I₀) : G.obj (A i) ⟶ U :=
-      MorphismProperty.Over.homMk (P := @Etale) (Q := ⊤) (𝒜.f i) (by
+      MorphismProperty.Over.homMk (P := @AlgebraicGeometry.Etale) (Q := ⊤) (𝒜.f i) (by
         change 𝒜.f i ≫ U.hom =
           B.inclusion.map (B.inclusion.preimage (show
             B.inclusion.obj (B.obj (𝒜.X i) (hsmall i)) ⟶
@@ -154,7 +156,7 @@ local instance smallEtaleToCommonEtale_coverDense
         rw [B.inclusion.map_preimage])
     have hgen : Sieve.generate (Presieve.ofArrows (fun i => G.obj (A i)) q) ∈
         S.smallEtaleTopology U := by
-      apply (Scheme.ofArrows_mem_smallEtaleTopology_iff q).2
+      apply (AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff q).2
       change (⋃ i, Set.range (𝒜.f i)) = Set.univ
       ext x
       simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
@@ -218,11 +220,11 @@ lemma exists_siteCovering_refining_sieve
 /-- The comparison functor carries covering sieves of the chosen small étale site to covering
 sieves of the common one. -/
 private theorem smallEtaleToCommonEtale_coverPreserving
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     CoverPreserving (SmallEtale.topology B S hS)
-      (Scheme.smallEtaleTopology S) (smallEtaleToCommonEtale B S hS) := by
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S) (smallEtaleToCommonEtale B S hS) := by
   let G := smallEtaleToCommonEtale B S hS
-  let K := Scheme.smallEtaleTopology S
+  let K := AlgebraicGeometry.Scheme.smallEtaleTopology S
   refine ⟨fun {U R} hR => ?_⟩
   have hsat : (sitePrecoverage (SmallEtale.IsCovering B S hS)).Saturate U R := hR
   obtain ⟨E, hE, hER⟩ := exists_siteCovering_refining_sieve (SmallEtale.isSite B S hS) hsat
@@ -232,15 +234,15 @@ private theorem smallEtaleToCommonEtale_coverPreserving
   have hEtale := hBig.etale
   change ((E.map (SmallEtale.inclusion B S hS ⋙
     BigEtaleOver.forget B S hS)).map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) at hEtale
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) at hEtale
   have hEtale' : (E.map (SmallEtale.toScheme B S hS)).presieve₀ ∈
-      Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U) := by
     simpa [SmallEtale.toScheme, BigEtaleOver.toScheme, PreZeroHypercover.map] using hEtale
-  have hpoints := (Scheme.presieve₀_mem_precoverage_iff
+  have hpoints := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (SmallEtale.toScheme B S hS))).mp hEtale' |>.1
   have hcover : Sieve.ofArrows (fun i => G.obj (E.X i))
       (fun i => G.map (E.f i)) ∈ K (G.obj U) := by
-    apply (Scheme.ofArrows_mem_smallEtaleTopology_iff
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff
       (f := fun i => G.map (E.f i))).2
     ext x
     simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
@@ -252,54 +254,54 @@ private theorem smallEtaleToCommonEtale_coverPreserving
 /-- The comparison functor is cocontinuous: a covering sieve of the common small étale
 category is refined by the image of one internal to the chosen site. -/
 private theorem smallEtaleToCommonEtale_isCocontinuous
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smallEtaleToCommonEtale B S hS).IsCocontinuous
-      (SmallEtale.topology B S hS) (Scheme.smallEtaleTopology S) := by
+      (SmallEtale.topology B S hS) (AlgebraicGeometry.Scheme.smallEtaleTopology S) := by
   classical
   let G := smallEtaleToCommonEtale B S hS
   let J := SmallEtale.topology B S hS
-  let : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine ⟨?_⟩
   intro U T hT
-  change T ∈ S.smallGrothendieckTopology (@Etale) (G.obj U) at hT
+  change T ∈ S.smallGrothendieckTopology (@AlgebraicGeometry.Etale) (G.obj U) at hT
   dsimp only [G] at hT
   obtain ⟨𝒰, h𝒰over, h𝒰et, h𝒰T⟩ :=
-    (Scheme.mem_smallGrothendieckTopology
-      (P := (@Etale : MorphismProperty Scheme.{u})) (S := S)
+    (AlgebraicGeometry.Scheme.mem_smallGrothendieckTopology
+      (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (S := S)
       (X := (smallEtaleToCommonEtale B S hS).obj U) T).mp hT
   let : Category.{u, u + 1}
-      (MorphismProperty.Over (@Etale : MorphismProperty Scheme.{u}) ⊤ S) :=
+      (MorphismProperty.Over (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ S) :=
     (inferInstance : Category.{u, u + 1} S.Etale)
   let (i : 𝒰.I₀) : (𝒰.X i).Over S := h𝒰over.over i
   let (i : 𝒰.I₀) : (𝒰.f i).IsOver S := h𝒰over.isOver_map i
   have hGU : (G.obj U).left = B.inclusion.obj U.obj.left := rfl
   cases hGU
-  have h𝒰cov : 𝒰.presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) :=
+  have h𝒰cov : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) :=
     𝒰.mem₀
   let 𝒰' : PreZeroHypercover.{u + 1} (B.inclusion.obj U.obj.left) := {
     I₀ := ULift.{u + 1, u} 𝒰.I₀
     X i := 𝒰.X i.down
     f i := 𝒰.f i.down
   }
-  have h𝒰'cov : 𝒰'.presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) := by
-    have hp := (Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).mp h𝒰cov
-    refine (Scheme.presieve₀_mem_precoverage_iff 𝒰').2 ⟨fun x => ?_, fun i => hp.2 i.down⟩
+  have h𝒰'cov : 𝒰'.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) := by
+    have hp := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).mp h𝒰cov
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff 𝒰').2 ⟨fun x => ?_, fun i => hp.2 i.down⟩
     obtain ⟨i, y, hy⟩ := hp.1 x
     exact ⟨⟨i⟩, y, hy⟩
   obtain ⟨E, hE, ⟨r⟩⟩ :=
     BigEtaleSite.exists_covering_refining_etale_cover B 𝒰' h𝒰'cov
   have hEtale : (E.map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) := hE.1
-  have hEprops := (Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hEtale
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj U.obj.left) := hE.1
+  have hEprops := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hEtale
   let F : PreZeroHypercover U := {
     I₀ := E.I₀
     X j := {
       obj := Over.mk (E.f j ≫ U.obj.hom)
       property := by
-        change Etale (B.inclusion.map (E.f j ≫ U.obj.hom))
+        change AlgebraicGeometry.Etale (B.inclusion.map (E.f j ≫ U.obj.hom))
         rw [Functor.map_comp]
-        let : Etale (B.inclusion.map (E.f j)) := hEprops.2 j
+        let : AlgebraicGeometry.Etale (B.inclusion.map (E.f j)) := hEprops.2 j
         infer_instance
     }
     f j := ObjectProperty.homMk (Over.homMk (E.f j) (by simp))
@@ -319,17 +321,17 @@ private theorem smallEtaleToCommonEtale_isCocontinuous
     intro j
     let i := (r.s₀ j).down
     let Wi : S.Etale := by
-      let : Etale (𝒰.X i ↘ S) := h𝒰et i
-      exact Scheme.Etale.mk (𝒰.X i ↘ S)
+      let : AlgebraicGeometry.Etale (𝒰.X i ↘ S) := h𝒰et i
+      exact AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ S)
     let β : Wi ⟶ G.obj U := by
       let : (𝒰.f i).IsOver S := h𝒰over.isOver_map i
       exact (𝒰.f i).asOverProp S (hX := h𝒰et i) (hY := (G.obj U).prop)
     have hβ : T β := by
       apply h𝒰T
       change Presieve.ofArrows
-        (fun k => (𝒰.X k).asOverProp (P := (@Etale : MorphismProperty Scheme.{u}))
+        (fun k => (𝒰.X k).asOverProp (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
           S (h𝒰et k))
-        (fun k => (𝒰.f k).asOverProp (P := (@Etale : MorphismProperty Scheme.{u})) S) β
+        (fun k => (𝒰.f k).asOverProp (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) S) β
       exact Presieve.ofArrows.mk i
     have hr : r.h₀ j ≫ 𝒰.f i = B.inclusion.map (E.f j) := by
       change r.h₀ j ≫ 𝒰'.f (r.s₀ j) = (E.map B.inclusion).f j
@@ -353,7 +355,7 @@ private theorem smallEtaleToCommonEtale_isCocontinuous
 /-- The chosen small étale site is a dense subsite of the common small étale category of `S`,
 so the two have the same sheaves. -/
 public theorem smallEtaleToCommonEtale_isDenseSubsite
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smallEtaleToCommonEtale B S hS).IsDenseSubsite
       (SmallEtale.topology B S hS) S.smallEtaleTopology := by
   let G := smallEtaleToCommonEtale B S hS
@@ -376,7 +378,7 @@ public theorem smallEtaleToCommonEtale_isDenseSubsite
 /-- The small étale topos cut out by a big étale site is equivalent to the category of sheaves
 on Mathlib's small étale category of `S`. -/
 public noncomputable def smallEtaleToCommonToposEquiv
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     smallEtaleTopos.{u, max (u + 1) v} B S hS ≌
       Sheaf S.smallEtaleTopology (Type (max (u + 1) v)) := by
   letI : (smallEtaleToCommonEtale B S hS).IsDenseSubsite
@@ -388,7 +390,7 @@ public noncomputable def smallEtaleToCommonToposEquiv
 big étale sites containing the same scheme. -/
 @[stacks 0958 "equivalence of small étale topoi"]
 public noncomputable def smallEtaleToposEquiv
-    (B₁ B₂ : BigEtaleSite.{u}) (S : Scheme.{u})
+    (B₁ B₂ : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (h₁ : B₁.Contains S) (h₂ : B₂.Contains S) :
     smallEtaleTopos.{u, max (u + 1) v} B₁ S h₁ ≌
       smallEtaleTopos.{u, max (u + 1) v} B₂ S h₂ := by
@@ -400,7 +402,7 @@ equivalence agrees with restriction along their identification over `S`. This
 is a natural isomorphism of evaluation functors, hence is natural in the sheaf. -/
 @[stacks 0958 "comparison on common affine étale objects"]
 public noncomputable def smallEtaleToposEquiv_sections
-    (B₁ B₂ : BigEtaleSite.{u}) (S : Scheme.{u})
+    (B₁ B₂ : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (h₁ : B₁.Contains S) (h₂ : B₂.Contains S)
     (X₁ : SmallAffineEtale B₁ S h₁)
     (X₂ : SmallAffineEtale B₂ S h₂)
@@ -416,7 +418,7 @@ public noncomputable def smallEtaleToposEquiv_sections
   let E₁ := smallEtaleToCommonToposEquiv B₁ S h₁
   let e' : (smallEtaleToCommonEtale B₁ S h₁).obj X₁.obj ≅
       (smallEtaleToCommonEtale B₂ S h₂).obj X₂.obj :=
-    (Scheme.Etale.forget S).preimageIso e
+    (AlgebraicGeometry.Scheme.Etale.forget S).preimageIso e
   exact Functor.isoWhiskerLeft E₁.functor
       ((sheafSections S.smallEtaleTopology (Type (max (u + 1) v))).mapIso e'.op) ≪≫
     Functor.isoWhiskerRight E₁.unitIso.symm
@@ -427,7 +429,7 @@ public noncomputable def smallEtaleToposEquiv_sections
 common affine étale objects. -/
 @[stacks 0958 "naturality on common affine étale objects"]
 public theorem smallEtaleToposEquiv_sections_natural
-    (B₁ B₂ : BigEtaleSite.{u}) (S : Scheme.{u})
+    (B₁ B₂ : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (h₁ : B₁.Contains S) (h₂ : B₂.Contains S)
     (X₁ Y₁ : SmallAffineEtale B₁ S h₁)
     (X₂ Y₂ : SmallAffineEtale B₂ S h₂)
@@ -456,9 +458,9 @@ public theorem smallEtaleToposEquiv_sections_natural
   let G₁ := smallEtaleToCommonEtale B₁ S h₁
   let G₂ := smallEtaleToCommonEtale B₂ S h₂
   let eX' : G₁.obj X₁.obj ≅ G₂.obj X₂.obj :=
-    (Scheme.Etale.forget S).preimageIso eX
+    (AlgebraicGeometry.Scheme.Etale.forget S).preimageIso eX
   let eY' : G₁.obj Y₁.obj ≅ G₂.obj Y₂.obj :=
-    (Scheme.Etale.forget S).preimageIso eY
+    (AlgebraicGeometry.Scheme.Etale.forget S).preimageIso eY
   let P := (E₁.functor.obj F).obj
   let η : G₁.op ⋙ P ⟶ F.obj := (E₁.unitIso.inv.app F).hom
   change (P.map eY'.hom.op ≫ η.app (Opposite.op Y₁.obj)) ≫
@@ -471,7 +473,7 @@ public theorem smallEtaleToposEquiv_sections_natural
   congr 2
   apply Quiver.Hom.unop_inj
   change G₁.map f₁.hom ≫ eY'.hom = eX'.hom ≫ G₂.map f₂.hom
-  apply (Scheme.Etale.forget S).map_injective
+  apply (AlgebraicGeometry.Scheme.Etale.forget S).map_injective
   rw [Functor.map_comp, Functor.map_comp]
   erw [Functor.map_preimage, Functor.map_preimage]
   apply Over.OverMorphism.ext
@@ -481,7 +483,7 @@ public theorem smallEtaleToposEquiv_sections_natural
 identity functor. -/
 @[stacks 0958 "identity comparison"]
 public noncomputable def smallEtaleToposEquiv_refl
-    (B : BigEtaleSite.{u}) (S : Scheme.{u})
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (h : B.Contains S) :
     (smallEtaleToposEquiv.{u, v} B B S h h).functor ≅
       𝟭 (smallEtaleTopos.{u, max (u + 1) v} B S h) := by
@@ -491,7 +493,7 @@ public noncomputable def smallEtaleToposEquiv_refl
 naturally in sheaves, with the equivalence for the direct change. -/
 @[stacks 0958 "composition of comparisons"]
 public noncomputable def smallEtaleToposEquiv_trans
-    (B₁ B₂ B₃ : BigEtaleSite.{u}) (S : Scheme.{u})
+    (B₁ B₂ B₃ : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (h₁ : B₁.Contains S) (h₂ : B₂.Contains S) (h₃ : B₃.Contains S) :
     (smallEtaleToposEquiv.{u, v} B₁ B₂ S h₁ h₂).functor ⋙
       (smallEtaleToposEquiv.{u, v} B₂ B₃ S h₂ h₃).functor ≅
@@ -507,3 +509,4 @@ public noncomputable def smallEtaleToposEquiv_trans
 end AlgebraicGeometry
 
 end
+end Stacks

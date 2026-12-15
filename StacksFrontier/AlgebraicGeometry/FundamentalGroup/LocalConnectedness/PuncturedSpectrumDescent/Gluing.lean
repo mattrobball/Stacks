@@ -15,14 +15,16 @@ StacksFrontier.AlgebraicGeometry.FundamentalGroup.LocalConnectedness.PuncturedSp
   with the preimage of `U` in `T₀ ×_B T₀`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The gluing isomorphism over the double fibre product -/
 
@@ -30,37 +32,37 @@ namespace AlgebraicGeometry
 
 /-- The generalized point of a base-changed finite étale cover with the given two components:
 `CategoryTheory.Limits.pullback.lift` at the type of the base-changed object. -/
-def finiteEtaleBaseChangeLift {S T : Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
-    {Z' : Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
+def finiteEtaleBaseChangeLift {S T : AlgebraicGeometry.Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
     Z' ⟶ ((finiteEtaleBaseChange u).obj A).left :=
   pullback.lift p z hp
 
 /-- The point of a base change built from its components projects to the point of the cover. -/
 @[simp]
-lemma finiteEtaleBaseChangeLift_comp_proj {S T : Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
-    {Z' : Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
+lemma finiteEtaleBaseChangeLift_comp_proj {S T : AlgebraicGeometry.Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
     finiteEtaleBaseChangeLift u A p z hp ≫ finiteEtaleBaseChangeProj u A = p :=
   pullback.lift_fst _ _ _
 
 /-- The point of a base change built from its components lies over the point of the base. -/
 @[simp]
-lemma finiteEtaleBaseChangeLift_comp_hom {S T : Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
-    {Z' : Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
+lemma finiteEtaleBaseChangeLift_comp_hom {S T : AlgebraicGeometry.Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ A.left) (z : Z' ⟶ S) (hp : p ≫ A.hom = z ≫ u) :
     finiteEtaleBaseChangeLift u A p z hp ≫ ((finiteEtaleBaseChange u).obj A).hom = z :=
   pullback.lift_snd _ _ _
 
 /-- A generalized point of a base change depends on its two components, not on the proof that
 one lies over the other. -/
-lemma finiteEtaleBaseChangeLift_congr {S T : Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
-    {Z' : Scheme.{u}} (p : Z' ⟶ A.left) {z z' : Z' ⟶ S} (hz : z = z')
+lemma finiteEtaleBaseChangeLift_congr {S T : AlgebraicGeometry.Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ A.left) {z z' : Z' ⟶ S} (hz : z = z')
     (hp : p ≫ A.hom = z ≫ u) (hp' : p ≫ A.hom = z' ≫ u) :
     finiteEtaleBaseChangeLift u A p z hp = finiteEtaleBaseChangeLift u A p z' hp' := by
   subst hz; rfl
 
 /-- The generalized point of a twice base-changed finite étale cover with the given point of `A`
 and point of the innermost base. -/
-def finiteEtaleBaseChangeLift₂ {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
-    (A : FiniteEtaleOver T) {Z' : Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
+def finiteEtaleBaseChangeLift₂ {S S' T : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
+    (A : FiniteEtaleOver T) {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
     (hu : u ≫ A.hom = (w ≫ j) ≫ c) :
     Z' ⟶ ((finiteEtaleBaseChange j).obj ((finiteEtaleBaseChange c).obj A)).left :=
   finiteEtaleBaseChangeLift j _ (finiteEtaleBaseChangeLift c A u (w ≫ j) hu) w
@@ -69,8 +71,8 @@ def finiteEtaleBaseChangeLift₂ {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' �
 /-- The point of a twofold base change built from its components projects to the point of the
 intermediate base change. -/
 @[simp]
-lemma finiteEtaleBaseChangeLift₂_comp_proj {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
-    (A : FiniteEtaleOver T) {Z' : Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
+lemma finiteEtaleBaseChangeLift₂_comp_proj {S S' T : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
+    (A : FiniteEtaleOver T) {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
     (hu : u ≫ A.hom = (w ≫ j) ≫ c) :
     finiteEtaleBaseChangeLift₂ j c A u w hu ≫
         finiteEtaleBaseChangeProj j ((finiteEtaleBaseChange c).obj A) =
@@ -80,8 +82,8 @@ lemma finiteEtaleBaseChangeLift₂_comp_proj {S S' T : Scheme.{u}} (j : S ⟶ S'
 /-- The point of a twofold base change built from its components projects to the point of the
 cover. -/
 @[simp]
-lemma finiteEtaleBaseChangeLift₂_comp_proj_proj {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
-    (A : FiniteEtaleOver T) {Z' : Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
+lemma finiteEtaleBaseChangeLift₂_comp_proj_proj {S S' T : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
+    (A : FiniteEtaleOver T) {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
     (hu : u ≫ A.hom = (w ≫ j) ≫ c) :
     finiteEtaleBaseChangeLift₂ j c A u w hu ≫
         finiteEtaleBaseChangeProj j ((finiteEtaleBaseChange c).obj A) ≫
@@ -92,16 +94,16 @@ lemma finiteEtaleBaseChangeLift₂_comp_proj_proj {S S' T : Scheme.{u}} (j : S �
 /-- The point of a twofold base change built from its components lies over the point of the
 innermost base. -/
 @[simp]
-lemma finiteEtaleBaseChangeLift₂_comp_hom {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
-    (A : FiniteEtaleOver T) {Z' : Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
+lemma finiteEtaleBaseChangeLift₂_comp_hom {S S' T : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
+    (A : FiniteEtaleOver T) {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ A.left) (w : Z' ⟶ S)
     (hu : u ≫ A.hom = (w ≫ j) ≫ c) :
     finiteEtaleBaseChangeLift₂ j c A u w hu ≫
         ((finiteEtaleBaseChange j).obj ((finiteEtaleBaseChange c).obj A)).hom = w :=
   finiteEtaleBaseChangeLift_comp_hom _ _ _ _ _
 
 /-- A generalized point of a twice base-changed cover is determined by its components. -/
-lemma finiteEtaleBaseChangeLift₂_eq {S S' T : Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
-    (A : FiniteEtaleOver T) {Z' : Scheme.{u}}
+lemma finiteEtaleBaseChangeLift₂_eq {S S' T : AlgebraicGeometry.Scheme.{u}} (j : S ⟶ S') (c : S' ⟶ T)
+    (A : FiniteEtaleOver T) {Z' : AlgebraicGeometry.Scheme.{u}}
     (m : Z' ⟶ ((finiteEtaleBaseChange j).obj ((finiteEtaleBaseChange c).obj A)).left)
     (u : Z' ⟶ A.left) (w : Z' ⟶ S) (hu : u ≫ A.hom = (w ≫ j) ≫ c)
     (hm₁ : m ≫ finiteEtaleBaseChangeProj j ((finiteEtaleBaseChange c).obj A) ≫
@@ -118,7 +120,7 @@ lemma finiteEtaleBaseChangeLift₂_eq {S S' T : Scheme.{u}} (j : S ⟶ S') (c : 
 
 /-- The inverse of the composition comparison isomorphism is also compatible with the
 projections to the original cover. -/
-lemma finiteEtaleBaseChangeComp_inv_app_left_proj {S T T' : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ T')
+lemma finiteEtaleBaseChangeComp_inv_app_left_proj {S T T' : AlgebraicGeometry.Scheme.{u}} (f : S ⟶ T) (g : T ⟶ T')
     (fg : S ⟶ T') (hfg : fg = f ≫ g) (A : FiniteEtaleOver T') :
     ((finiteEtaleBaseChangeComp f g fg hfg).inv.app A).left ≫ finiteEtaleBaseChangeProj fg A =
       finiteEtaleBaseChangeProj f ((finiteEtaleBaseChange g).obj A) ≫
@@ -132,7 +134,7 @@ lemma finiteEtaleBaseChangeComp_inv_app_left_proj {S T T' : Scheme.{u}} (f : S �
 
 /-- Base change along equal morphisms, compared as functors by `eqToIso`, is compatible with the
 projections to the original cover. -/
-lemma eqToIso_finiteEtaleBaseChange_app_left_proj {S T : Scheme.{u}} {n₁ n₂ : S ⟶ T}
+lemma eqToIso_finiteEtaleBaseChange_app_left_proj {S T : AlgebraicGeometry.Scheme.{u}} {n₁ n₂ : S ⟶ T}
     (hn : n₁ = n₂) (A : FiniteEtaleOver T) :
     ((eqToIso (congrArg finiteEtaleBaseChange hn)).app A).hom.left ≫
         finiteEtaleBaseChangeProj n₂ A = finiteEtaleBaseChangeProj n₁ A := by
@@ -141,7 +143,7 @@ lemma eqToIso_finiteEtaleBaseChange_app_left_proj {S T : Scheme.{u}} {n₁ n₂ 
 
 /-- Base change along equal morphisms, compared objectwise by `eqToIso`, is compatible with the
 projections to the original cover. -/
-lemma eqToIso_finiteEtaleBaseChange_obj_left_proj {S T : Scheme.{u}} {n₁ n₂ : S ⟶ T}
+lemma eqToIso_finiteEtaleBaseChange_obj_left_proj {S T : AlgebraicGeometry.Scheme.{u}} {n₁ n₂ : S ⟶ T}
     (hn : n₁ = n₂) (A : FiniteEtaleOver T) :
     (eqToIso (congrArg (fun k => (finiteEtaleBaseChange k).obj A) hn)).hom.left ≫
         finiteEtaleBaseChangeProj n₂ A = finiteEtaleBaseChangeProj n₁ A := by
@@ -149,7 +151,7 @@ lemma eqToIso_finiteEtaleBaseChange_obj_left_proj {S T : Scheme.{u}} {n₁ n₂ 
   exact Category.id_comp _
 
 /-- Base change along equal morphisms, compared objectwise by `eqToIso`, lies over the base. -/
-lemma eqToIso_finiteEtaleBaseChange_obj_left_comp_hom {S T : Scheme.{u}} {n₁ n₂ : S ⟶ T}
+lemma eqToIso_finiteEtaleBaseChange_obj_left_comp_hom {S T : AlgebraicGeometry.Scheme.{u}} {n₁ n₂ : S ⟶ T}
     (hn : n₁ = n₂) (A : FiniteEtaleOver T) :
     (eqToIso (congrArg (fun k => (finiteEtaleBaseChange k).obj A) hn)).hom.left ≫
         ((finiteEtaleBaseChange n₂).obj A).hom = ((finiteEtaleBaseChange n₁).obj A).hom :=
@@ -157,7 +159,7 @@ lemma eqToIso_finiteEtaleBaseChange_obj_left_comp_hom {S T : Scheme.{u}} {n₁ n
 
 /-- For `j ≫ p = r ≫ s`, base change along `p` followed by base change along `j` is isomorphic to
 base change along `s` followed by base change along `r`. -/
-def finiteEtaleBaseChangeFactorIso {A A' C D : Scheme.{u}} (j : A ⟶ A') (p : A' ⟶ C)
+def finiteEtaleBaseChangeFactorIso {A A' C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ A') (p : A' ⟶ C)
     (r : A ⟶ D) (s : D ⟶ C) (h : j ≫ p = r ≫ s) :
     finiteEtaleBaseChange p ⋙ finiteEtaleBaseChange j ≅
       finiteEtaleBaseChange s ⋙ finiteEtaleBaseChange r :=
@@ -167,7 +169,7 @@ def finiteEtaleBaseChangeFactorIso {A A' C D : Scheme.{u}} (j : A ⟶ A') (p : A
 
 /-- The comparison isomorphism of a factorization, written out as a composite of its three
 stages. -/
-lemma finiteEtaleBaseChangeFactorIso_app_hom_left {A A' C D : Scheme.{u}} (j : A ⟶ A')
+lemma finiteEtaleBaseChangeFactorIso_app_hom_left {A A' C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ A')
     (p : A' ⟶ C) (r : A ⟶ D) (s : D ⟶ C) (h : j ≫ p = r ≫ s) (Y : FiniteEtaleOver C) :
     ((finiteEtaleBaseChangeFactorIso j p r s h).app Y).hom.left =
       ((finiteEtaleBaseChangeComp j p (j ≫ p) rfl).inv.app Y).left ≫
@@ -176,7 +178,7 @@ lemma finiteEtaleBaseChangeFactorIso_app_hom_left {A A' C D : Scheme.{u}} (j : A
 
 /-- The comparison isomorphism of a factorization commutes with the projections of the two iterated
 base changes to `Y`. -/
-lemma finiteEtaleBaseChangeFactorIso_app_hom_left_proj_proj {A A' C D : Scheme.{u}} (j : A ⟶ A')
+lemma finiteEtaleBaseChangeFactorIso_app_hom_left_proj_proj {A A' C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ A')
     (p : A' ⟶ C) (r : A ⟶ D) (s : D ⟶ C) (h : j ≫ p = r ≫ s) (Y : FiniteEtaleOver C) :
     ((finiteEtaleBaseChangeFactorIso j p r s h).app Y).hom.left ≫
         finiteEtaleBaseChangeProj r ((finiteEtaleBaseChange s).obj Y) ≫
@@ -189,7 +191,7 @@ lemma finiteEtaleBaseChangeFactorIso_app_hom_left_proj_proj {A A' C D : Scheme.{
     finiteEtaleBaseChangeComp_inv_app_left_proj]
 
 /-- The comparison isomorphism of a factorization lies over the base. -/
-lemma finiteEtaleBaseChangeFactorIso_app_hom_left_comp_hom {A A' C D : Scheme.{u}} (j : A ⟶ A')
+lemma finiteEtaleBaseChangeFactorIso_app_hom_left_comp_hom {A A' C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ A')
     (p : A' ⟶ C) (r : A ⟶ D) (s : D ⟶ C) (h : j ≫ p = r ≫ s) (Y : FiniteEtaleOver C) :
     ((finiteEtaleBaseChangeFactorIso j p r s h).app Y).hom.left ≫
         ((finiteEtaleBaseChange r).obj ((finiteEtaleBaseChange s).obj Y)).hom =
@@ -198,9 +200,9 @@ lemma finiteEtaleBaseChangeFactorIso_app_hom_left_comp_hom {A A' C D : Scheme.{u
 
 /-- The comparison isomorphism of a factorization on generalized points: it leaves the point of the
 cover and the point of the base unchanged. -/
-lemma finiteEtaleBaseChangeLift₂_comp_factorIso {A A' C D : Scheme.{u}} (j : A ⟶ A')
+lemma finiteEtaleBaseChangeLift₂_comp_factorIso {A A' C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ A')
     (p : A' ⟶ C) (r : A ⟶ D) (s : D ⟶ C) (h : j ≫ p = r ≫ s) (Y : FiniteEtaleOver C)
-    {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ A) (hu : u ≫ Y.hom = (w ≫ j) ≫ p)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ A) (hu : u ≫ Y.hom = (w ≫ j) ≫ p)
     (hu' : u ≫ Y.hom = (w ≫ r) ≫ s) :
     finiteEtaleBaseChangeLift₂ j p Y u w hu ≫
         ((finiteEtaleBaseChangeFactorIso j p r s h).app Y).hom.left =
@@ -219,24 +221,24 @@ lemma finiteEtaleBaseChangeLift₂_comp_factorIso {A A' C D : Scheme.{u}} (j : A
 
 section Transport
 
-variable {T₀ Z U₀ : Scheme.{u}} {g : Z ⟶ T₀} {h : Z ⟶ U₀} {Y : FiniteEtaleOver T₀}
+variable {T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} {g : Z ⟶ T₀} {h : Z ⟶ U₀} {Y : FiniteEtaleOver T₀}
   {V : FiniteEtaleOver U₀}
   (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
 
 /-- Transport of a generalized point along an identification of two base changes: given
 `ε : g ^* Y ≅ h ^* V` and a point `u` of `Y` lying over a point `z` of the common source of `g` and
 `h`, the corresponding point of `V`. -/
-def transportPoint {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
+def transportPoint {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
     (hu : u ≫ Y.hom = z ≫ g) : Z' ⟶ V.left :=
   finiteEtaleBaseChangeLift g Y u z hu ≫ ε.hom.left ≫ finiteEtaleBaseChangeProj h V
 
 /-- Transport of a generalized point in the other direction, along the inverse of `ε`. -/
-def transportPointSymm {Z' : Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
+def transportPointSymm {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
     (hp : p ≫ V.hom = z ≫ h) : Z' ⟶ Y.left :=
   finiteEtaleBaseChangeLift h V p z hp ≫ ε.inv.left ≫ finiteEtaleBaseChangeProj g Y
 
 /-- The transported point lies over the image of the base point. -/
-lemma transportPoint_comp_hom {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
+lemma transportPoint_comp_hom {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
     (hu : u ≫ Y.hom = z ≫ g) : transportPoint ε u z hu ≫ V.hom = z ≫ h := by
   have hw : ε.hom.left ≫ ((finiteEtaleBaseChange h).obj V).hom =
       ((finiteEtaleBaseChange g).obj Y).hom := MorphismProperty.Over.w ε.hom
@@ -246,25 +248,25 @@ lemma transportPoint_comp_hom {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ 
   slice_lhs 1 2 => rw [finiteEtaleBaseChangeLift_comp_hom]
 
 /-- The point transported in the other direction lies over the image of the base point. -/
-lemma transportPointSymm_comp_hom {Z' : Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
+lemma transportPointSymm_comp_hom {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
     (hp : p ≫ V.hom = z ≫ h) : transportPointSymm ε p z hp ≫ Y.hom = z ≫ g :=
   transportPoint_comp_hom ε.symm p z hp
 
 /-- Transport depends on its two points, not on the proof that one lies over the other. -/
-lemma transportPoint_congr {Z' : Scheme.{u}} {u u' : Z' ⟶ Y.left} {z z' : Z' ⟶ Z} (huu : u = u')
+lemma transportPoint_congr {Z' : AlgebraicGeometry.Scheme.{u}} {u u' : Z' ⟶ Y.left} {z z' : Z' ⟶ Z} (huu : u = u')
     (hzz : z = z') (hu : u ≫ Y.hom = z ≫ g) (hu' : u' ≫ Y.hom = z' ≫ g) :
     transportPoint ε u z hu = transportPoint ε u' z' hu' := by
   subst huu; subst hzz; rfl
 
 /-- Transport in the other direction depends on its two points, not on the proof that one lies
 over the other. -/
-lemma transportPointSymm_congr {Z' : Scheme.{u}} {p p' : Z' ⟶ V.left} {z z' : Z' ⟶ Z}
+lemma transportPointSymm_congr {Z' : AlgebraicGeometry.Scheme.{u}} {p p' : Z' ⟶ V.left} {z z' : Z' ⟶ Z}
     (hpp : p = p') (hzz : z = z') (hp : p ≫ V.hom = z ≫ h) (hp' : p' ≫ V.hom = z' ≫ h) :
     transportPointSymm ε p z hp = transportPointSymm ε p' z' hp' :=
   transportPoint_congr ε.symm hpp hzz hp hp'
 
 /-- Transporting a point and transporting it back gives the point. -/
-lemma transportPointSymm_transportPoint {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
+lemma transportPointSymm_transportPoint {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
     (hu : u ≫ Y.hom = z ≫ g) (hv : transportPoint ε u z hu ≫ V.hom = z ≫ h) :
     transportPointSymm ε (transportPoint ε u z hu) z hv = u := by
   have key : finiteEtaleBaseChangeLift h V (transportPoint ε u z hu) z hv =
@@ -278,13 +280,13 @@ lemma transportPointSymm_transportPoint {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (z
   rw [Category.id_comp, finiteEtaleBaseChangeLift_comp_proj]
 
 /-- Transporting a point back and transporting it again gives the point. -/
-lemma transportPoint_transportPointSymm {Z' : Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
+lemma transportPoint_transportPointSymm {Z' : AlgebraicGeometry.Scheme.{u}} (p : Z' ⟶ V.left) (z : Z' ⟶ Z)
     (hp : p ≫ V.hom = z ≫ h) (hq : transportPointSymm ε p z hp ≫ Y.hom = z ≫ g) :
     transportPoint ε (transportPointSymm ε p z hp) z hq = p :=
   transportPointSymm_transportPoint ε.symm p z hp hq
 
 /-- Transport commutes with change of test scheme. -/
-lemma comp_transportPoint {Z' Z'' : Scheme.{u}} (k : Z'' ⟶ Z') (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
+lemma comp_transportPoint {Z' Z'' : AlgebraicGeometry.Scheme.{u}} (k : Z'' ⟶ Z') (u : Z' ⟶ Y.left) (z : Z' ⟶ Z)
     (hu : u ≫ Y.hom = z ≫ g) (hu' : (k ≫ u) ≫ Y.hom = (k ≫ z) ≫ g) :
     k ≫ transportPoint ε u z hu = transportPoint ε (k ≫ u) (k ≫ z) hu' := by
   have hk : k ≫ finiteEtaleBaseChangeLift g Y u z hu
@@ -297,7 +299,7 @@ lemma comp_transportPoint {Z' Z'' : Scheme.{u}} (k : Z'' ⟶ Z') (u : Z' ⟶ Y.l
 
 /-- Applying `ε` to a generalized point of `g ^* Y` and projecting to `V` is transport of its two
 components. -/
-lemma comp_left_proj_eq_transportPoint {Z' : Scheme.{u}}
+lemma comp_left_proj_eq_transportPoint {Z' : AlgebraicGeometry.Scheme.{u}}
     (m : Z' ⟶ ((finiteEtaleBaseChange g).obj Y).left)
     (hm : (m ≫ finiteEtaleBaseChangeProj g Y) ≫ Y.hom
       = (m ≫ ((finiteEtaleBaseChange g).obj Y).hom) ≫ g) :
@@ -314,7 +316,7 @@ end Transport
 
 section Leg
 
-variable {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (c : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀)
+variable {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T) (c : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀)
   (r : W ⟶ Z) (hc : j ≫ c = r ≫ g) (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
   (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
 
@@ -348,7 +350,7 @@ lemma restrictedGluingLeg_inv_left_comp_hom :
   MorphismProperty.Over.w _
 
 /-- On generalized points, the leg is transport along `ε`. -/
-lemma restrictedGluingLeg_hom_left_proj {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W)
+lemma restrictedGluingLeg_hom_left_proj {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W)
     (hu : u ≫ Y.hom = (w ≫ j) ≫ c) (hu' : u ≫ Y.hom = (w ≫ r) ≫ g) :
     finiteEtaleBaseChangeLift₂ j c Y u w hu ≫ (restrictedGluingLeg j c g h r hc Y V ε).hom.left ≫
         finiteEtaleBaseChangeProj (r ≫ h) V = transportPoint ε u (w ≫ r) hu' := by
@@ -365,7 +367,7 @@ end Leg
 /-- For `j ≫ a = r₁ ≫ g`, `j ≫ b = r₂ ≫ g` and `r₁ ≫ h = r₂ ≫ h`, the isomorphism between the base
 changes of `Y` to `W` along `a` and along `b` given by identifying both, via `ε`, with the base
 change of `V` along `r₁ ≫ h = r₂ ≫ h`. -/
-def restrictedGluingIso {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀)
+def restrictedGluingIso {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀)
     (h : Z ⟶ U₀) (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g)
     (hr : r₁ ≫ h = r₂ ≫ h) (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
     (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V) :
@@ -379,7 +381,7 @@ def restrictedGluingIso {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b : T �
 
 section Cocycle
 
-variable {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀)
+variable {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀)
   (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g) (hr : r₁ ≫ h = r₂ ≫ h)
   (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
   (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
@@ -406,7 +408,7 @@ lemma restrictedGluingIso_hom_left_comp_leg :
 /-- On generalized points, the restricted gluing isomorphism carries a point of the base change of
 `Y` along `a`, over a point `w` of `W`, to the point of the base change along `b` obtained by
 transporting to `V` over `w ≫ r₁` and transporting back over `w ≫ r₂`. -/
-lemma restrictedGluingIso_hom_left_proj_proj {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W)
+lemma restrictedGluingIso_hom_left_proj_proj {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W)
     (hu : u ≫ Y.hom = (w ≫ j) ≫ a) (hu₁ : u ≫ Y.hom = (w ≫ r₁) ≫ g)
     (hp : transportPoint ε u (w ≫ r₁) hu₁ ≫ V.hom = (w ≫ r₂) ≫ h) :
     finiteEtaleBaseChangeLift₂ j a Y u w hu ≫
@@ -446,7 +448,7 @@ end Cocycle
 
 /-- The isomorphism of the two base changes of `Y` to `T` whose base change along `j` is
 `AlgebraicGeometry.restrictedGluingIso`, when base change along `j` is fully faithful. -/
-def gluingIsoOfFullyFaithful {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀)
+def gluingIsoOfFullyFaithful {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀)
     (h : Z ⟶ U₀) (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g)
     (hr : r₁ ≫ h = r₂ ≫ h) (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
     (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
@@ -456,7 +458,7 @@ def gluingIsoOfFullyFaithful {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b :
 
 /-- The base change of `AlgebraicGeometry.gluingIsoOfFullyFaithful` along `j` is
 `AlgebraicGeometry.restrictedGluingIso`. -/
-lemma map_gluingIsoOfFullyFaithful_hom {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀)
+lemma map_gluingIsoOfFullyFaithful_hom {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T) (a b : T ⟶ T₀)
     (g : Z ⟶ T₀) (h : Z ⟶ U₀) (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g)
     (hr : r₁ ≫ h = r₂ ≫ h) (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
     (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
@@ -469,13 +471,13 @@ lemma map_gluingIsoOfFullyFaithful_hom {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶
 /-- On generalized points of `W`, the isomorphism `AlgebraicGeometry.gluingIsoOfFullyFaithful`
 carries a point `u` of `Y` over `w ≫ j ≫ a` to the point obtained by transporting `u` to `V` over
 `w ≫ r₁` and transporting it back over `w ≫ r₂`. -/
-lemma gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : Scheme.{u}} (j : W ⟶ T)
+lemma gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ T)
     (a b : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀) (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g)
     (hb : j ≫ b = r₂ ≫ g) (hr : r₁ ≫ h = r₂ ≫ h) (Y : FiniteEtaleOver T₀)
     (V : FiniteEtaleOver U₀)
     (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
     (hff : (finiteEtaleBaseChange j).FullyFaithful)
-    {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W) (hu : u ≫ Y.hom = (w ≫ j) ≫ a)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W) (hu : u ≫ Y.hom = (w ≫ j) ≫ a)
     (hu₁ : u ≫ Y.hom = (w ≫ r₁) ≫ g)
     (hp : transportPoint ε u (w ≫ r₁) hu₁ ≫ V.hom = (w ≫ r₂) ≫ h) :
     finiteEtaleBaseChangeLift a Y u (w ≫ j) hu ≫
@@ -492,13 +494,13 @@ lemma gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : Scheme.{u}} (j :
 /-- On generalized points of `W`, the isomorphism `AlgebraicGeometry.gluingIsoOfFullyFaithful`
 carries a point `u` of `Y` to a point whose transport to `V` over `w ≫ r₂` is the transport of `u`
 over `w ≫ r₁`: it is an isomorphism over `V`. -/
-lemma transportPoint_gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : Scheme.{u}}
+lemma transportPoint_gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}}
     (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀) (r₁ r₂ : W ⟶ Z)
     (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g) (hr : r₁ ≫ h = r₂ ≫ h)
     (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
     (ε : (finiteEtaleBaseChange g).obj Y ≅ (finiteEtaleBaseChange h).obj V)
     (hff : (finiteEtaleBaseChange j).FullyFaithful)
-    {Z' : Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W) (hu : u ≫ Y.hom = (w ≫ j) ≫ a)
+    {Z' : AlgebraicGeometry.Scheme.{u}} (u : Z' ⟶ Y.left) (w : Z' ⟶ W) (hu : u ≫ Y.hom = (w ≫ j) ≫ a)
     (hu₁ : u ≫ Y.hom = (w ≫ r₁) ≫ g)
     (hp : transportPoint ε u (w ≫ r₁) hu₁ ≫ V.hom = (w ≫ r₂) ≫ h)
     (hu₂ : (finiteEtaleBaseChangeLift a Y u (w ≫ j) hu ≫
@@ -514,7 +516,7 @@ lemma transportPoint_gluingIsoOfFullyFaithful_hom_left_proj {W T T₀ Z U₀ : S
     transportPoint_transportPointSymm]
 
 /-- The existence form of `AlgebraicGeometry.gluingIsoOfFullyFaithful`. -/
-theorem nonempty_iso_finiteEtaleBaseChange_of_fullyFaithful {W T T₀ Z U₀ : Scheme.{u}}
+theorem nonempty_iso_finiteEtaleBaseChange_of_fullyFaithful {W T T₀ Z U₀ : AlgebraicGeometry.Scheme.{u}}
     (j : W ⟶ T) (a b : T ⟶ T₀) (g : Z ⟶ T₀) (h : Z ⟶ U₀)
     (r₁ r₂ : W ⟶ Z) (ha : j ≫ a = r₁ ≫ g) (hb : j ≫ b = r₂ ≫ g) (hr : r₁ ≫ h = r₂ ≫ h)
     (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U₀)
@@ -527,7 +529,7 @@ theorem nonempty_iso_finiteEtaleBaseChange_of_fullyFaithful {W T T₀ Z U₀ : S
 
 section Projections
 
-variable {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
+variable {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
 
 /-- The preimage of `U` in `T₀ ×_B T₀` is the preimage, under the first projection, of the
 preimage of `U` in `T₀`. -/
@@ -550,30 +552,30 @@ def resSndPreimage : ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme ⟶ (f ⁻¹
 /-- The restricted first projection is the first projection. -/
 lemma resFstPreimage_comp_ι :
     ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι ≫ pullback.fst f f = resFstPreimage f U ≫ (f ⁻¹ᵁ U).ι :=
-  (Scheme.Hom.resLE_comp_ι _ (preimage_fst_comp_le f U)).symm
+  (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ (preimage_fst_comp_le f U)).symm
 
 /-- The restricted second projection is the second projection. -/
 lemma resSndPreimage_comp_ι :
     ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι ≫ pullback.snd f f = resSndPreimage f U ≫ (f ⁻¹ᵁ U).ι :=
-  (Scheme.Hom.resLE_comp_ι _ (preimage_fst_comp_le_snd f U)).symm
+  (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ (preimage_fst_comp_le_snd f U)).symm
 
 /-- The preimage of an open along a composite, as a preimage along the composite. -/
-lemma preimage_preimage_of_comp_eq {X Y B : Scheme.{u}} {p : X ⟶ Y} {q : Y ⟶ B} {s : X ⟶ B}
+lemma preimage_preimage_of_comp_eq {X Y B : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ Y} {q : Y ⟶ B} {s : X ⟶ B}
     (hs : p ≫ q = s) (U : B.Opens) : p ⁻¹ᵁ (q ⁻¹ᵁ U) = s ⁻¹ᵁ U := by
   subst hs; rfl
 
 /-- If `ι ≫ c₁ = ρ₁ ≫ m` and `ι ≫ c₂ = ρ₂ ≫ m` with `m` a monomorphism, two morphisms `w`, `w'`
 with `w ≫ ι ≫ c₁ = w' ≫ ι ≫ c₂` satisfy `w ≫ ρ₁ = w' ≫ ρ₂`. -/
-lemma comp_eq_of_comp_ι_eq {A A' C D : Scheme.{u}} {ι : A ⟶ A'} {m : C ⟶ D} [Mono m]
+lemma comp_eq_of_comp_ι_eq {A A' C D : AlgebraicGeometry.Scheme.{u}} {ι : A ⟶ A'} {m : C ⟶ D} [Mono m]
     {ρ₁ ρ₂ : A ⟶ C} {c₁ c₂ : A' ⟶ D} (h₁ : ι ≫ c₁ = ρ₁ ≫ m) (h₂ : ι ≫ c₂ = ρ₂ ≫ m)
-    {Z : Scheme.{u}} (w w' : Z ⟶ A) (hw : w ≫ ι ≫ c₁ = w' ≫ ι ≫ c₂) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (w w' : Z ⟶ A) (hw : w ≫ ι ≫ c₁ = w' ≫ ι ≫ c₂) :
     w ≫ ρ₁ = w' ≫ ρ₂ := by
   rwa [← cancel_mono m, Category.assoc, Category.assoc, ← h₁, ← h₂]
 
 /-- The two restricted projections agree after composition with `f ∣_ U`. -/
 lemma resFstPreimage_comp_morphismRestrict :
     resFstPreimage f U ≫ (f ∣_ U) = resSndPreimage f U ≫ (f ∣_ U) := by
-  rw [← cancel_mono U.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
+  rw [← cancel_mono U.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
     ← Category.assoc, ← Category.assoc, ← resFstPreimage_comp_ι, ← resSndPreimage_comp_ι,
     Category.assoc, Category.assoc,
     show pullback.fst f f ≫ f = pullback.snd f f ≫ f from pullback.condition]
@@ -581,10 +583,10 @@ lemma resFstPreimage_comp_morphismRestrict :
 /-! #### The preimage of `U` as the self-fibre product of the preimage over `U` -/
 
 /-- The comparison morphism `f⁻¹U ×_U f⁻¹U ⟶ T₀ ×_B T₀` induced by the inclusion of `f⁻¹U`. -/
-def toPullbackOfMorphismRestrict : pullback (f ∣_ U) (f ∣_ U) ⟶ pullback f f :=
+def toPullbackOfMorphismRestrict : Limits.pullback (f ∣_ U) (f ∣_ U) ⟶ Limits.pullback f f :=
   pullback.lift (pullback.fst (f ∣_ U) (f ∣_ U) ≫ (f ⁻¹ᵁ U).ι)
     (pullback.snd (f ∣_ U) (f ∣_ U) ≫ (f ⁻¹ᵁ U).ι) (by
-      rw [Category.assoc, Category.assoc, ← morphismRestrict_ι f U, ← Category.assoc,
+      rw [Category.assoc, Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι f U, ← Category.assoc,
         ← Category.assoc, pullback.condition])
 
 /-- The comparison morphism commutes with the first projections. -/
@@ -602,19 +604,19 @@ lemma toPullbackOfMorphismRestrict_comp :
     toPullbackOfMorphismRestrict f U ≫ (pullback.fst f f ≫ f) =
       (pullback.fst (f ∣_ U) (f ∣_ U) ≫ (f ∣_ U)) ≫ U.ι := by
   rw [← Category.assoc, toPullbackOfMorphismRestrict_fst, Category.assoc, Category.assoc,
-    morphismRestrict_ι f U]
+    AlgebraicGeometry.morphismRestrict_ι f U]
 
 /-- The self-fibre product of `f⁻¹U` over `U` is isomorphic to the preimage of `U` in `T₀ ×_B T₀`;
 the inverse is the pair of restricted projections. -/
 def pullbackMorphismRestrictIsoPreimage :
-    pullback (f ∣_ U) (f ∣_ U) ≅ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme where
-  hom := (isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift
+    Limits.pullback (f ∣_ U) (f ∣_ U) ≅ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).toScheme where
+  hom := (AlgebraicGeometry.isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift
     (pullback.fst (f ∣_ U) (f ∣_ U) ≫ (f ∣_ U)) (toPullbackOfMorphismRestrict f U)
     (toPullbackOfMorphismRestrict_comp f U).symm
   inv := pullback.lift (resFstPreimage f U) (resSndPreimage f U)
     (resFstPreimage_comp_morphismRestrict f U)
   hom_inv_id := by
-    have h1 := (isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd
+    have h1 := (AlgebraicGeometry.isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd
       (pullback.fst (f ∣_ U) (f ∣_ U) ≫ (f ∣_ U)) (toPullbackOfMorphismRestrict f U)
       (toPullbackOfMorphismRestrict_comp f U).symm
     refine pullback.hom_ext ?_ ?_
@@ -625,7 +627,7 @@ def pullbackMorphismRestrictIsoPreimage :
         ← cancel_mono (f ⁻¹ᵁ U).ι, Category.assoc, ← resSndPreimage_comp_ι f U,
         ← Category.assoc, h1, toPullbackOfMorphismRestrict_snd]
   inv_hom_id := by
-    have h1 := (isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd
+    have h1 := (AlgebraicGeometry.isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd
       (pullback.fst (f ∣_ U) (f ∣_ U) ≫ (f ∣_ U)) (toPullbackOfMorphismRestrict f U)
       (toPullbackOfMorphismRestrict_comp f U).symm
     rw [← cancel_mono ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι, Category.assoc, h1, Category.id_comp]
@@ -640,7 +642,7 @@ morphism. -/
 lemma pullbackMorphismRestrictIsoPreimage_hom_comp_ι :
     (pullbackMorphismRestrictIsoPreimage f U).hom ≫ ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι =
       toPullbackOfMorphismRestrict f U :=
-  (isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd _ _ _
+  (AlgebraicGeometry.isPullback_morphismRestrict (pullback.fst f f ≫ f) U).lift_snd _ _ _
 
 /-- The identification carries the restricted first projection to the first projection. -/
 lemma pullbackMorphismRestrictIsoPreimage_hom_comp_resFst :
@@ -670,7 +672,7 @@ one of `U`, with `ε` identifying the restriction of `Y` to `f ⁻¹ᵁ U` with 
 If base change of finite étale covers along the inclusion of the preimage of `U` in `T₀ ×_B T₀` is
 fully faithful, this is the isomorphism between the base changes of `Y` along the two projections
 of `T₀ ×_B T₀` given by `AlgebraicGeometry.gluingIsoOfFullyFaithful`. -/
-def gluingIsoPullbackFstSnd {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
+def gluingIsoPullbackFstSnd {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
     (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U.toScheme)
     (ε : (finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y ≅ (finiteEtaleBaseChange (f ∣_ U)).obj V)
     (hff : (finiteEtaleBaseChange ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι).FullyFaithful) :
@@ -683,7 +685,7 @@ def gluingIsoPullbackFstSnd {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
 
 /-- The existence form of `AlgebraicGeometry.gluingIsoPullbackFstSnd`. -/
 theorem nonempty_iso_finiteEtaleBaseChange_pullback_fst_snd
-    {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
+    {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (U : B.Opens)
     (Y : FiniteEtaleOver T₀) (V : FiniteEtaleOver U.toScheme)
     (ε : (finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y ≅ (finiteEtaleBaseChange (f ∣_ U)).obj V)
     (hff : Nonempty (finiteEtaleBaseChange
@@ -692,7 +694,7 @@ theorem nonempty_iso_finiteEtaleBaseChange_pullback_fst_snd
       (finiteEtaleBaseChange (pullback.snd f f)).obj Y) :=
   ⟨gluingIsoPullbackFstSnd f U Y V ε hff.some⟩
 /-- The underlying isomorphism of schemes of an isomorphism of finite étale covers. -/
-def finiteEtaleOverLeftIso {T : Scheme.{u}} {A A' : FiniteEtaleOver T} (φ : A ≅ A') :
+def finiteEtaleOverLeftIso {T : AlgebraicGeometry.Scheme.{u}} {A A' : FiniteEtaleOver T} (φ : A ≅ A') :
     A.left ≅ A'.left :=
   (MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).mapIso φ
 
@@ -700,19 +702,19 @@ def finiteEtaleOverLeftIso {T : Scheme.{u}} {A A' : FiniteEtaleOver T} (φ : A �
 
 namespace DescentDatum
 
-variable {T₀ B : Scheme.{u}} (f : T₀ ⟶ B) (Y : FiniteEtaleOver T₀)
+variable {T₀ B : AlgebraicGeometry.Scheme.{u}} (f : T₀ ⟶ B) (Y : FiniteEtaleOver T₀)
   (φ : (finiteEtaleBaseChange (pullback.fst f f)).obj Y ≅
     (finiteEtaleBaseChange (pullback.snd f f)).obj Y)
 
 /-- An isomorphism between the two base changes of `Y` to `T₀ ×_B T₀`, read on the literal fibre
 products `Y ×_{T₀} (T₀ ×_B T₀)`. -/
 def fstSndLeftIso :
-    pullback Y.hom (pullback.fst f f) ≅ pullback Y.hom (pullback.snd f f) :=
+    Limits.pullback Y.hom (pullback.fst f f) ≅ Limits.pullback Y.hom (pullback.snd f f) :=
   finiteEtaleOverLeftIso φ
 
 /-- The isomorphism `Y ×_B T₀ ≅ T₀ ×_B Y` of fibre products over `B` induced by an isomorphism
 between the two base changes of `Y` to `T₀ ×_B T₀`, through the pullback-pasting isomorphisms. -/
-def gluingPullbackIsoOfFstSndIso : pullback (Y.hom ≫ f) f ≅ pullback f (Y.hom ≫ f) :=
+def gluingPullbackIsoOfFstSndIso : Limits.pullback (Y.hom ≫ f) f ≅ Limits.pullback f (Y.hom ≫ f) :=
   (pullbackRightPullbackFstIso f f Y.hom).symm ≪≫ fstSndLeftIso f Y φ ≪≫
     pullbackSymmetry Y.hom (pullback.snd f f) ≪≫ pullbackLeftPullbackSndIso f f Y.hom
 
@@ -758,3 +760,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

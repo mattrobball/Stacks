@@ -65,7 +65,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Comparison
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).obj M).Additive]
@@ -112,7 +112,7 @@ end Comparison
 
 section Square
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -127,14 +127,14 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
 
 /-- **The model of `Lf^*(QP ⊗^𝐋 QN)` on the target**: the comparison of Tag 06YY at the total
 tensor complex, followed by the comparison of total tensor complexes of [Stacks, Tag 03EL]. -/
-def pullbackTensorModelQ (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackTensorModelQ (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (derivedPullback f).obj
         (DerivedCategory.Q.obj
@@ -149,7 +149,7 @@ def pullbackTensorModelQ (hmos : f.u.IsMorphismOfSites Y.J X.J)
 [Stacks, Tag 0FPH] at a pair of K-flat complexes with flat terms, with both canonical maps to the
 ordinary total tensor complex written as the comparison of [Stacks, Tag 06YU]. -/
 theorem derivedPullbackTensorIso_hom_app_comp_canonicalComparisonHom
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
@@ -176,7 +176,7 @@ theorem derivedPullbackTensorIso_hom_app_comp_canonicalComparisonHom
 /-- **The model of `Lf^*(QP ⊗^𝐋 QN)` carries the Koszul symmetry of complexes to the Koszul
 symmetry of complexes**, given the braidedness `hcx` of the comparison of total tensor
 complexes of [Stacks, Tag 03EL]. -/
-theorem pullbackTensorModelQ_braiding (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackTensorModelQ_braiding (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hcx : ∀ A B : CochainComplex
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ,
       (pullbackComplex f).map (Stacks.SheafOfModules.Tensor.tensorComplexFlipIso Y.O A B).hom ≫
@@ -210,7 +210,7 @@ theorem pullbackTensorModelQ_braiding (hmos : f.u.IsMorphismOfSites Y.J X.J)
 [Stacks, Tag 0FPT] on `D(𝒪')` to the one on `D(𝒪)`, at a pair of K-flat complexes with flat
 terms**, given the braidedness `hcx` of the comparison of total tensor complexes of
 [Stacks, Tag 03EL]. -/
-theorem derivedPullbackTensorIso_braiding_app_of_kFlat (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem derivedPullbackTensorIso_braiding_app_of_kFlat (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
@@ -254,7 +254,7 @@ theorem derivedPullbackTensorIso_braiding_app_of_kFlat (hmos : f.u.IsMorphismOfS
     canonicalComparisonHom X.O ((pullbackComplex f).obj N)
       ((pullbackComplex f).obj P) hfN hfP) :=
     IsIso.comp_isIso' (@Functor.map_isIso _ _ _ _ _ _ _ _ hpair) hc
-  exact bifunctor_comparison_braiding_of_models
+  exact CategoryTheory.bifunctor_comparison_braiding_of_models
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.O))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.O))
     (derivedPullbackTensorIso f hmos).hom

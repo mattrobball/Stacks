@@ -43,8 +43,8 @@ coefficient universe is `TorsionSheafSituation.curveStatements_of_base` and its 
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -105,21 +105,21 @@ theorem isPrimePowerTorsionVanishing
 /-- **Stacks Project, Tag 0A56**, statement (4) of Situation 0A52: if `F` is constructible and
 torsion prime to `char(k)` then `H^q(X, F)` is finite. -/
 @[stacks 0A56, sga "5 VI 3.1" "Finite length of H^i(X"]
-theorem finiteCohomologyOfPrimeToCharacteristic (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+theorem finiteCohomologyOfPrimeToCharacteristic (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
     [HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
     S.FiniteCohomologyOfPrimeToCharacteristic.{u, v, w} B hX :=
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
   S.curveStatements_zmod.finite_of_isPrimeToCharacteristicTorsion B hX
 
 /-- **Stacks Project, Tag 0A57**, statement (5) of Situation 0A52: if `X` is proper and `F` is
 constructible then `H^q(X, F)` is finite. -/
 @[stacks 0A57]
-theorem finiteCohomologyOfIsProper (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+theorem finiteCohomologyOfIsProper (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
     [HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
     S.FiniteCohomologyOfIsProper.{u, v, w} B hX :=
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
   S.curveStatements_zmod.finite_of_isProper B hX
 
 /-- **Stacks Project, Tag 0A58**, statement (6) of Situation 0A52: if `F` is torsion prime to

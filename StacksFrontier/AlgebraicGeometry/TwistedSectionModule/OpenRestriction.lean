@@ -202,7 +202,7 @@ theorem isIso_openRestriction_map_of_le_nonvanishingOpen (M : X.Modules)
       (L := toSheafOfModules X M) (monoidalUnitHomEquiv M f) hV
   have h1 : toUnitHom f = M.unitHomEquiv.symm (monoidalUnitHomEquiv M f) :=
     (M.unitHomEquiv.symm_apply_apply (toUnitHom f)).symm
-  have hfac : f = (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
+  have hfac : f = (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)).hom ≫
       M.unitHomEquiv.symm (monoidalUnitHomEquiv M f) := by
     rw [← h1]
@@ -210,7 +210,7 @@ theorem isIso_openRestriction_map_of_le_nonvanishingOpen (M : X.Modules)
   rw [(congrArg (schemeOpenRestriction X V).map hfac).trans
     ((schemeOpenRestriction X V).map_comp _ _)]
   exact (((schemeOpenRestriction X V).mapIso
-      (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
+      (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X))) ≪≫
     @asIso _ _ _ _ _ hA).isIso_hom
 

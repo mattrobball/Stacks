@@ -34,13 +34,15 @@ The unit is invertible on quasi-coherent modules on the scheme and the counit on
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Reading a Zariski open of the scheme of `T` as an étale chart of `yoneda.obj T` is
 continuous, the topology of the source spelled on the scheme of `T`. -/
@@ -54,7 +56,7 @@ instance isContinuous_selfOpensFunctor' (T : BigFppfOver B S hS) :
 of modules on the small étale site of the scheme to its Zariski site. -/
 def zariskiReadingIso (T : BigFppfOver B S hS) :=
   NatIso.ofComponents (F := (representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
     (selfOpensPushforwardIso B S hS T) fun _ =>
       SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun _ => rfl)
@@ -62,7 +64,7 @@ def zariskiReadingIso (T : BigFppfOver B S hS) :=
 /-- **The Zariski reading is right adjoint to the associated-module functor of Stacks 03DU**, read
 on the small étale site of `yoneda.obj T`. -/
 def zariskiReadingAdjunction (T : BigFppfOver B S hS) :=
-  ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  ((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp
     (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction).ofNatIsoRight
     (zariskiReadingIso T)
@@ -71,15 +73,15 @@ def zariskiReadingAdjunction (T : BigFppfOver B S hS) :=
 theorem isIso_zariskiReadingAdjunction_unit_app (T : BigFppfOver B S hS)
     (M : ((BigFppfOver.toScheme B S hS).obj T).Modules) (hM : SheafOfModules.IsQuasicoherent M) :
     IsIso ((zariskiReadingAdjunction T).unit.app M) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  have := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⟨M, hM⟩
   simp only [zariskiReadingAdjunction, Adjunction.ofNatIsoRight, NatTrans.comp_app,
     Adjunction.comp_unit_app]
   have : IsIso ((representedSmallEtaleModuleEquivalence B S hS T).toAdjunction.unit.app
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj M)) :=
     inferInstanceAs (IsIso ((representedSmallEtaleModuleEquivalence B S hS T).unitIso.hom.app _))
-  have : IsIso (((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  have : IsIso (((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
       (representedSmallEtaleModuleEquivalence B S hS T).functor).whiskerLeft
         (zariskiReadingIso T).hom).app M) :=
@@ -90,29 +92,30 @@ theorem isIso_zariskiReadingAdjunction_unit_app (T : BigFppfOver B S hS)
 `𝒪`-module.** -/
 theorem isIso_zariskiReadingAdjunction_counit_app (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     IsIso ((zariskiReadingAdjunction T).counit.app N) := by
   let E := representedSmallEtaleModuleEquivalence B S hS T
-  have hG : (E.inverse.obj N).IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj N)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T (E.inverse.obj N)).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app N).symm hN)
   have hR : SheafOfModules.IsQuasicoherent
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj (E.inverse.obj N)) :=
     ObjectProperty.prop_of_iso
       (SheafOfModules.isQuasicoherent ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)
       (selfOpensPushforwardIso B S hS T N).symm (isQuasicoherent_zariskiReading_piece T N hN)
-  have := _root_.AlgebraicGeometry.SmallEtale.isIso_counit (associatedBigEtaleSite B)
+  have := SmallEtale.isIso_counit (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property (E.inverse.obj N) hG hR
   have : IsIso ((representedSmallEtaleModuleEquivalence B S hS T).toAdjunction.counit.app N) :=
     inferInstanceAs (IsIso ((representedSmallEtaleModuleEquivalence B S hS T).counitIso.app N).hom)
-  have : IsIso (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  have : IsIso (((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp
         (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction).counit.app N) :=
     (congrArg IsIso (Adjunction.comp_counit_app
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+      (SmallEtale.associatedModuleAdjunction
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction N)).mpr inferInstance
-  exact @Adjunction.isIso_ofNatIsoRight_counit_app _ _ _ _ _ _ _ _ _ N this
+  exact @CategoryTheory.Adjunction.isIso_ofNatIsoRight_counit_app _ _ _ _ _ _ _ _ _ N this
 
 end AlgebraicGeometry.Space
+end Stacks

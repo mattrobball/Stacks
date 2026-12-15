@@ -63,9 +63,10 @@ impose.
 * [Stacks Project, Tag 03JE](https://stacks.math.columbia.edu/tag/03JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -147,3 +148,4 @@ theorem exists_isAffineOpen_insert_orbit [IsFinite f]
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

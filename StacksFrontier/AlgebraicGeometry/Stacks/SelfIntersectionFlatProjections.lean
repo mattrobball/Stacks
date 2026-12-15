@@ -68,13 +68,15 @@ projection of the self-fibre product has the morphism itself as a base change al
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 041W** at the fppf precoverage: flatness of morphisms of algebraic spaces over `S`
 is local at the target for the fppf topology. It follows from the fpqc form
@@ -84,7 +86,7 @@ which the relative properties of Stacks 03YK ask for it; it is the exact analogu
 `AlgebraicGeometry.Space.isLocallyOfFinitePresentation_isLocalAtTarget_fppf` and of
 `AlgebraicGeometry.Space.smooth_isLocalAtTarget_fppf`. -/
 @[stacks 041W "the fppf precoverage"]
-theorem isFlat_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     MorphismProperty.IsLocalAtTarget
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (g : X ⟶ Y) => IsFlat B S hS g.hom)
@@ -94,21 +96,22 @@ theorem isFlat_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.isFlat_isLocalAtTarget_fppf
   Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {F : 𝒰 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 F.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The source projection of the self-intersection presentation has any property `P` for which
 the presenting 1-morphism has the relative property: Stacks 04XC at the leg exchange of the
@@ -122,9 +125,9 @@ private theorem prop_selfIntersectionPresentation_source
     P (ObjectProperty.homMk (selfIntersectionPresentation eU eR h𝒳).groupoid.source.hom) :=
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS P F hF).mp
     hP 𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
     R.obj U.obj R.property U.property eR eU
 
 /-- The target projection of the self-intersection presentation has any property `P` for which
@@ -139,8 +142,8 @@ private theorem prop_selfIntersectionPresentation_target
     P (ObjectProperty.homMk (selfIntersectionPresentation eU eR h𝒳).groupoid.target.hom) :=
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS P F hF).mp
     hP 𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
     R.obj U.obj R.property U.property eR eU
 
 /-- **Stacks 04WY for the source projection, flatness.** The source morphism `R ⟶ U` of the
@@ -210,28 +213,29 @@ theorem isLocallyOfFinitePresentation_selfIntersectionPresentation_target
 end AlgebraicGeometry.Stack.SelfIntersection
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The retraction `k[ε] → k` of the dual numbers onto the base field is a section of the
 inclusion, read on spectra. -/
 private theorem dualNumbers_section (k : Type u) [Field k] :
-    Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k)) =
-      𝟙 (Spec (.of k)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k)) =
+      𝟙 (AlgebraicGeometry.Spec (.of k)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   have hcomp : CommRingCat.ofHom (TrivSqZeroExt.inlHom k k) ≫
       CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k).toRingHom =
         𝟙 (CommRingCat.of k) := by
     ext x
     rfl
-  rw [hcomp, Spec.map_id]
+  rw [hcomp, AlgebraicGeometry.Spec.map_id]
 
 /-- The dual-number cover of a point is not smooth: a smooth algebra over a reduced ring is
 reduced, and `k[ε]` is not. -/
 private theorem dualNumbers_not_smooth (k : Type u) [Field k] :
-    ¬ Smooth (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
+    ¬ AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
   intro hs
   have hring : (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k)).hom.Smooth :=
-    (HasRingHomProperty.Spec_iff (P := @Smooth)).mp hs
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).mp hs
   have hred : _root_.IsReduced (TrivSqZeroExt k k) := by
     have hsm : Algebra.Smooth k (TrivSqZeroExt k k) := by
       have hmap : (algebraMap k (TrivSqZeroExt k k)).Smooth := by
@@ -270,8 +274,8 @@ private theorem dualNumbers_inlHom_eq (k : Type u) [Field k] :
 
 /-- The dual-number cover of a point is locally of finite presentation. -/
 private theorem dualNumbers_locallyOfFinitePresentation (k : Type u) [Field k] :
-    LocallyOfFinitePresentation
-      (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
   have hft : Algebra.FiniteType k (TrivSqZeroExt k k) := by
     rw [Algebra.FiniteType.iff_quotient_mvPolynomial'']
     refine ⟨1, MvPolynomial.aeval (fun _ => TrivSqZeroExt.inr (1 : k)), fun x => ?_⟩
@@ -281,12 +285,12 @@ private theorem dualNumbers_locallyOfFinitePresentation (k : Type u) [Field k] :
     rw [dualNumbers_inlHom_eq, RingHom.finitePresentation_algebraMap]
     exact (Algebra.FinitePresentation.of_finiteType (R := k)
       (A := TrivSqZeroExt k k)).mp hft
-  exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mpr hr
+  exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr hr
 
 /-- The dual-number cover of a point is flat. -/
 private theorem dualNumbers_flat (k : Type u) [Field k] :
-    Flat (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
-  refine (HasRingHomProperty.Spec_iff (P := @Flat)).mpr ?_
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
+  refine (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr ?_
   have hr : (TrivSqZeroExt.inlHom k k).Flat := by
     rw [dualNumbers_inlHom_eq, RingHom.flat_algebraMap_iff]
     infer_instance
@@ -294,11 +298,11 @@ private theorem dualNumbers_flat (k : Type u) [Field k] :
 
 /-- The dual-number cover of a point is surjective. -/
 private theorem dualNumbers_surjective (k : Type u) [Field k] :
-    Surjective (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))) := by
   have h : Function.Surjective (PrimeSpectrum.comap (TrivSqZeroExt.inlHom k k)) := by
     rw [dualNumbers_inlHom_eq]
     exact PrimeSpectrum.comap_surjective_of_faithfullyFlat
-  exact (surjective_iff _).2 h
+  exact (AlgebraicGeometry.surjective_iff _).2 h
 
 /-- **Stacks 04WY, the dual-number counterexample.** The cover of a point by the spectrum of its
 dual numbers is surjective, flat and locally of finite presentation, and neither projection of its
@@ -306,11 +310,11 @@ self-fibre product is smooth. So the two projections of a flat presentation loca
 presentation are not smooth in general, unlike the smooth case of Stacks 04T5 (1). -/
 @[stacks 04WY "the projections of a flat presentation need not be smooth"]
 theorem dualNumbers_projections_not_smooth (k : Type u) [Field k] :
-    let U := Spec (.of (TrivSqZeroExt k k))
-    let X := Spec (.of k)
-    let f : U ⟶ X := Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))
-    Surjective f ∧ Flat f ∧ LocallyOfFinitePresentation f ∧
-      ¬ Smooth (pullback.fst f f) ∧ ¬ Smooth (pullback.snd f f) :=
+    let U := AlgebraicGeometry.Spec (.of (TrivSqZeroExt k k))
+    let X := AlgebraicGeometry.Spec (.of k)
+    let f : U ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k k))
+    AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f ∧
+      ¬ AlgebraicGeometry.Smooth (pullback.fst f f) ∧ ¬ AlgebraicGeometry.Smooth (pullback.snd f f) :=
   ⟨dualNumbers_surjective k, dualNumbers_flat k,
     dualNumbers_locallyOfFinitePresentation k,
     fun hs => dualNumbers_not_smooth k
@@ -323,3 +327,4 @@ theorem dualNumbers_projections_not_smooth (k : Type u) [Field k] :
 end AlgebraicGeometry
 
 end
+end Stacks

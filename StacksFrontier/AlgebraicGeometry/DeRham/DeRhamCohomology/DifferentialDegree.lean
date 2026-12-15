@@ -34,7 +34,9 @@ compatibility are not used.
 
 @[expose] public section
 
+namespace Stacks
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u v w
 
@@ -69,3 +71,4 @@ theorem deRhamDifferential_maps_gradedDifferentialFormComponent
     simp
 
 end KaehlerDifferential
+end Stacks

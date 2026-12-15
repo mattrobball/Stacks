@@ -76,15 +76,17 @@ the site object directly rather than transported.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affine `n`-space over an object of the big fppf category over `S`**, as an object of
 that category. Its structure morphism to `S` is the projection to `T` followed by the structure
@@ -104,11 +106,11 @@ theorem BigFppfOver.toScheme_obj_affineSpace (n : ℕ) (T : BigFppfOver B S hS) 
 
 /-- Affine space over an affine object of the site is affine. -/
 theorem BigFppfOver.isAffine_affineSpace (n : ℕ) (T : BigFppfOver B S hS)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (BigFppfOver.affineSpace B S hS n T)) :=
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
-  inferInstanceAs (IsAffine 𝔸(ULift.{u} (Fin n); (BigFppfOver.toScheme B S hS).obj T))
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+  inferInstanceAs (AlgebraicGeometry.IsAffine 𝔸(ULift.{u} (Fin n); (BigFppfOver.toScheme B S hS).obj T))
 
 /-- **The projection of affine space over an object of the site**, as a morphism of the site.
 The triangle over `S` holds by `rfl`, because the structure morphism of
@@ -138,11 +140,12 @@ This is `AlgebraicGeometry.AffineSpace.isPullback_map` pasted vertically onto th
 defining `P`. The composite vertical arrows are exactly the structure morphisms that
 `AlgebraicGeometry.BigFppfOver.affineSpace` gives its site objects, which is why this is the
 cartesian condition those components satisfy. -/
-theorem isPullback_affineSpace_paste {n : Type u} {P T Sb S' : Scheme.{u}}
+theorem isPullback_affineSpace_paste {n : Type u} {P T Sb S' : AlgebraicGeometry.Scheme.{u}}
     (a : P ⟶ T) (b : P ⟶ S') (t : T ⟶ Sb) (s : S' ⟶ Sb) (h : IsPullback a b t s) :
-    IsPullback (AffineSpace.map n a) ((𝔸(n; P) ↘ P) ≫ b) ((𝔸(n; T) ↘ T) ≫ t) s :=
-  (AffineSpace.isPullback_map (n := n) a).paste_vert h
+    IsPullback (AlgebraicGeometry.AffineSpace.map n a) ((𝔸(n; P) ↘ P) ≫ b) ((𝔸(n; T) ↘ T) ≫ t) s :=
+  (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) a).paste_vert h
 
 end AlgebraicGeometry
 
 end
+end Stacks

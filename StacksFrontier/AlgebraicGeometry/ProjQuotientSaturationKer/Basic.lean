@@ -56,7 +56,7 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (𝒮 : ℕ → 
 
 /-- If `Z` is isomorphic to `Proj (𝒮 / I)` over `Proj 𝒮`, then `i` and `ambientHom 𝒮 i` have the
 same kernel ideal sheaf. -/
-public theorem ker_eq_of_saturationIdentification {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem ker_eq_of_saturationIdentification {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] (h : SaturationIdentification 𝒮 i) :
     i.ker = (ambientHom 𝒮 i).ker := by
   obtain ⟨e, he⟩ := h
@@ -65,7 +65,7 @@ public theorem ker_eq_of_saturationIdentification {Z : Scheme.{u}} (i : Z ⟶ Pr
 
 /-- If `i` and `ambientHom 𝒮 i` have the same kernel ideal sheaf, then `Z` is isomorphic to
 `Proj (𝒮 / I)` over `Proj 𝒮`. -/
-public theorem saturationIdentification_of_ker_eq {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem saturationIdentification_of_ker_eq {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] (h : i.ker = (ambientHom 𝒮 i).ker) :
     SaturationIdentification 𝒮 i := by
   have : IsClosedImmersion (ambientHom 𝒮 i) := isClosedImmersion_ambientHom 𝒮 i
@@ -76,7 +76,7 @@ public theorem saturationIdentification_of_ker_eq {Z : Scheme.{u}} (i : Z ⟶ Pr
 
 /-- `Z` is isomorphic to `Proj (𝒮 / I)` over `Proj 𝒮` if and only if `i` and `ambientHom 𝒮 i`
 have the same kernel ideal sheaf. -/
-public theorem saturationIdentification_iff_ker_eq {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem saturationIdentification_iff_ker_eq {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] :
     SaturationIdentification 𝒮 i ↔ i.ker = (ambientHom 𝒮 i).ker :=
   ⟨ker_eq_of_saturationIdentification 𝒮 i, saturationIdentification_of_ker_eq 𝒮 i⟩
@@ -86,7 +86,7 @@ public theorem saturationIdentification_iff_ker_eq {Z : Scheme.{u}} (i : Z ⟶ P
 /-- Let `U k` be affine opens of `Proj 𝒮` whose supremum is `⊤`. If, over each `U k`, the maps
 on sections induced by `i` and by `ambientHom 𝒮 i` have the same kernel, then
 `SaturationIdentification 𝒮 i` holds. -/
-public theorem saturationIdentification_of_ker_app_eq {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem saturationIdentification_of_ker_app_eq {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] {ι : Type*} (U : ι → (AlgebraicGeometry.Proj 𝒮).affineOpens)
     (hU : ⨆ k, (U k).val = ⊤)
     (H : ∀ k, RingHom.ker (i.app (U k)).hom =
@@ -112,7 +112,7 @@ public def standardAffineChart {m : ℕ} (f : S) (hf : f ∈ 𝒮 m) (hm : 0 < m
 If, over each `D₊(f k)`, the maps on sections induced by `i` and by `ambientHom 𝒮 i` have the same
 kernel, then `SaturationIdentification 𝒮 i` holds. -/
 public theorem saturationIdentification_of_ker_app_eq_basicOpen {Z : Scheme.{u}}
-    (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {ι : Type*} (f : ι → S) (d : ι → ℕ)
+    (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {ι : Type*} (f : ι → S) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒮 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, AlgebraicGeometry.Proj.basicOpen 𝒮 (f k) = ⊤)
     (H : ∀ k, RingHom.ker (i.app (standardAffineChart 𝒮 (f k) (hf k) (hd k))).hom =

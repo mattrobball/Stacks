@@ -20,11 +20,12 @@ read on the Čech model, and it transports étaleness of the fibre to `κ(p) ⊗
   étale over `κ(p)`, then so is `κ(p) ⊗_R Γ(Y, 𝒪_Y)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
-open scoped ChangeOfRings TensorProduct
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u
 
@@ -51,46 +52,46 @@ theorem appTop_globalRingHom_apply (r : R) :
 omit [IsSeparated g] [Finite I] in
 /-- The Čech model of a global function is a degree-zero cocycle. -/
 theorem d_sectionsToModel (a : Γ(Y, ⊤)) :
-    (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).d 0 1
-      (letI := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤;
-        sectionsToModel g U hU (Scheme.unitModule Y) a) = 0 :=
-  let := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤
-  (range_sectionsToModel g U hU (Scheme.unitModule Y)).le (LinearMap.mem_range_self _ _)
+    (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).d 0 1
+      (letI := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤;
+        sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y) a) = 0 :=
+  let := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤
+  (range_sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)).le (LinearMap.mem_range_self _ _)
 
 /-- The degree-zero cocycle of the Čech model of a global function. -/
 def globalSectionsToCycles (a : Γ(Y, ⊤)) :
-    (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).cycles 0 :=
-  (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).cyclesMk
-    (letI := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤;
-      sectionsToModel g U hU (Scheme.unitModule Y) a) 1 (by simp) (d_sectionsToModel U hU a)
+    (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).cycles 0 :=
+  (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).cyclesMk
+    (letI := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤;
+      sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y) a) 1 (by simp) (d_sectionsToModel U hU a)
 
 omit [IsSeparated g] [Finite I] in
 /-- The cocycle `globalSectionsToCycles U hU a` includes into the degree-zero cochains as the
 Čech model of `a`. -/
 theorem iCycles_globalSectionsToCycles (a : Γ(Y, ⊤)) :
-    (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0
+    (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0
         (globalSectionsToCycles U hU a) =
-      (letI := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤;
-        sectionsToModel g U hU (Scheme.unitModule Y) a) :=
-  HomologicalComplex.i_cyclesMk (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)) _ _ _ _
+      (letI := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤;
+        sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y) a) :=
+  HomologicalComplex.i_cyclesMk (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)) _ _ _ _
 
 omit [IsSeparated g] [Finite I] in
 /-- Every degree-zero cocycle of the Čech model comes from a unique global function. -/
 theorem globalSectionsToCycles_bijective :
     Function.Bijective (globalSectionsToCycles (g := g) U hU) := by
-  let := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤
+  let := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤
   have hiinj : Function.Injective
-      ((baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0) :=
+      ((baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0) :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
-  refine ⟨fun a b h => sectionsToModel_injective g U hU (Scheme.unitModule Y) ?_, fun z => ?_⟩
-  · have := congrArg ((baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0) h
+  refine ⟨fun a b h => sectionsToModel_injective g U hU (AlgebraicGeometry.Scheme.unitModule Y) ?_, fun z => ?_⟩
+  · have := congrArg ((baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0) h
     rwa [iCycles_globalSectionsToCycles, iCycles_globalSectionsToCycles] at this
-  · obtain ⟨a, ha⟩ : (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0 z ∈
-        LinearMap.range (sectionsToModel g U hU (Scheme.unitModule Y)) := by
-      refine (range_sectionsToModel g U hU (Scheme.unitModule Y)).ge ?_
+  · obtain ⟨a, ha⟩ : (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0 z ∈
+        LinearMap.range (sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)) := by
+      refine (range_sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)).ge ?_
       rw [LinearMap.mem_ker]
       have := congrArg (fun m => m z)
-        ((baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles_d 0 1)
+        ((baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles_d 0 1)
       simp only [ModuleCat.comp_apply] at this
       exact this.trans (by simp)
     exact ⟨a, hiinj ((iCycles_globalSectionsToCycles U hU a).trans ha)⟩
@@ -100,39 +101,39 @@ omit [IsSeparated g] in
 equivalence, `R` acting on `Γ(Y, 𝒪_Y)` through `g`. -/
 def globalSectionsCyclesEquiv :
     letI := (Stacks.Cech.globalRingHom g).hom.toAlgebra
-    Γ(Y, ⊤) ≃ₗ[R] (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).cycles 0 :=
+    Γ(Y, ⊤) ≃ₗ[R] (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).cycles 0 :=
   letI : Algebra R Γ(Y, ⊤) := (Stacks.Cech.globalRingHom g).hom.toAlgebra
-  letI := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤
+  letI := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤
   have hiinj : Function.Injective
-      ((baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0) :=
+      ((baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0) :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
   LinearEquiv.ofBijective
     { toFun := globalSectionsToCycles U hU
       map_add' := fun a b => hiinj (by
         rw [map_add, iCycles_globalSectionsToCycles, iCycles_globalSectionsToCycles,
           iCycles_globalSectionsToCycles]
-        exact map_add (sectionsToModel g U hU (Scheme.unitModule Y)) a b)
+        exact map_add (sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)) a b)
       map_smul' := fun r a => hiinj (by
         rw [map_smul, iCycles_globalSectionsToCycles, iCycles_globalSectionsToCycles,
           RingHom.id_apply]
-        have : ((r • a : Γ(Y, ⊤)) : Γ(Scheme.unitModule Y, ⊤)) =
-            r • (show Γ(Scheme.unitModule Y, ⊤) from a) := by
+        have : ((r • a : Γ(Y, ⊤)) : Γ(AlgebraicGeometry.Scheme.unitModule Y, ⊤)) =
+            r • (show Γ(AlgebraicGeometry.Scheme.unitModule Y, ⊤) from a) := by
           change (Stacks.Cech.globalRingHom g).hom r * a =
-            (Stacks.Cech.baseRingHom g ⊤).hom r • (show Γ(Scheme.unitModule Y, ⊤) from a)
+            (Stacks.Cech.baseRingHom g ⊤).hom r • (show Γ(AlgebraicGeometry.Scheme.unitModule Y, ⊤) from a)
           rw [baseRingHom_top_apply]
           rfl
         rw [this]
-        exact map_smul (sectionsToModel g U hU (Scheme.unitModule Y)) r _) }
+        exact map_smul (sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)) r _) }
     (globalSectionsToCycles_bijective U hU)
 
 omit [IsSeparated g] [Finite I] in
 /-- The cocycle `globalSectionsCyclesEquiv U hU a` includes into the degree-zero cochains as the
 Čech model of `a`. -/
 theorem iCycles_globalSectionsCyclesEquiv (a : Γ(Y, ⊤)) :
-    (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0
+    (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0
         (globalSectionsCyclesEquiv U hU a) =
-      (letI := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤;
-        sectionsToModel g U hU (Scheme.unitModule Y) a) :=
+      (letI := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤;
+        sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y) a) :=
   iCycles_globalSectionsToCycles U hU a
 
 include hsq hUaff in
@@ -141,10 +142,10 @@ include hsq hUaff in
 whenever `Γ(Y_p, 𝒪_{Y_p})` is. -/
 theorem etale_fiber_globalSections
     (hS : DegreeZeroCyclesSurjective (algebraMap R p.ResidueField)
-      (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)))
+      (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)))
     (hinj : Function.Injective ((ModuleCat.extendScalars.{u, u, u}
       (algebraMap R p.ResidueField)).map
-        ((baseAlternatingCechComplex g U hU (Scheme.unitModule Y)).iCycles 0))) :
+        ((baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)).iCycles 0))) :
     letI := (Stacks.Cech.globalRingHom g).hom.toAlgebra
     letI := (Stacks.Cech.globalRingHom fp).hom.toAlgebra
     Algebra.Etale p.ResidueField Γ(Yp, ⊤) → Algebra.Etale p.ResidueField (p.Fiber Γ(Y, ⊤)) := by
@@ -154,11 +155,11 @@ theorem etale_fiber_globalSections
   let : Algebra R Γ(Yp, ⊤) :=
     ((Stacks.Cech.globalRingHom fp).hom.comp (algebraMap R p.ResidueField)).toAlgebra
   have : IsScalarTower R p.ResidueField Γ(Yp, ⊤) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let := Stacks.Cech.sectionsModule g (Scheme.unitModule Y) ⊤
+  let := Stacks.Cech.sectionsModule g (AlgebraicGeometry.Scheme.unitModule Y) ⊤
   let φ := algebraMap R p.ResidueField
   let F := ModuleCat.extendScalars.{u, u, u} φ
-  let D := baseAlternatingCechComplex g U hU (Scheme.unitModule Y)
-  let j := sectionsToModel g U hU (Scheme.unitModule Y)
+  let D := baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)
+  let j := sectionsToModel g U hU (AlgebraicGeometry.Scheme.unitModule Y)
   let gpR : Γ(Y, ⊤) →ₐ[R] Γ(Yp, ⊤) :=
     { toRingHom := (gp.appTop.hom : Γ(Y, ⊤) →+* Γ(Yp, ⊤))
       commutes' := fun r => appTop_globalRingHom_apply p hsq r }
@@ -204,3 +205,4 @@ theorem etale_fiber_globalSections
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

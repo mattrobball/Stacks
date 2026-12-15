@@ -85,7 +85,7 @@ universe u
 
 namespace Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (T : Set X) (hT : IsLocallyClosed T)
 
@@ -124,25 +124,25 @@ namespace ConstructibleStratification
 /-- A part of a set-level partition, as an object of the big étale site: the reduced induced scheme
 on the part. It lies below the cutoff because its structure morphism to `X` is a monomorphism and
 the cutoff is closed under powersets. -/
-public def partitionPiece (B : BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
+public def _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.partitionPiece (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
     (hT : IsLocallyClosed T) : B.Scheme :=
-  ⟨reducedInducedScheme T hT, Scheme.size_lt_of_mono_of_isStrongPrelimit
+  ⟨reducedInducedScheme T hT, Stacks.AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit
     B.cutoff_isStrongPrelimit (reducedInducedInclusion T hT) X.property⟩
 
 /-- The structure morphism of a part of a set-level partition. -/
-public def partitionInclusion (B : BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
-    (hT : IsLocallyClosed T) : partitionPiece B X T hT ⟶ X :=
+public def _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.partitionInclusion (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
+    (hT : IsLocallyClosed T) : Stacks.AlgebraicGeometry.ConstructibleStratification.partitionPiece B X T hT ⟶ X :=
   B.inclusion.preimage (reducedInducedInclusion T hT)
 
-public theorem map_partitionInclusion (B : BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
+public theorem _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.map_partitionInclusion (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
     (hT : IsLocallyClosed T) :
-    B.inclusion.map (partitionInclusion B X T hT) = reducedInducedInclusion T hT :=
+    B.inclusion.map (Stacks.AlgebraicGeometry.ConstructibleStratification.partitionInclusion B X T hT) = reducedInducedInclusion T hT :=
   B.inclusion.map_preimage _
 
-public theorem range_partitionInclusion (B : BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
+public theorem _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (T : Set X.obj)
     (hT : IsLocallyClosed T) :
-    Set.range (B.inclusion.map (partitionInclusion B X T hT)).base = T := by
-  rw [map_partitionInclusion]
+    Set.range (B.inclusion.map (Stacks.AlgebraicGeometry.ConstructibleStratification.partitionInclusion B X T hT)).base = T := by
+  rw [Stacks.AlgebraicGeometry.ConstructibleStratification.map_partitionInclusion]
   exact range_reducedInducedInclusion T hT
 
 /-- **A set-level partition is a constructible stratification.** Given a finite family of locally
@@ -152,38 +152,38 @@ it, the reduced induced schemes on them form a `AlgebraicGeometry.ConstructibleS
 
 This is the step which turns the topological output of a Noetherian induction into the datum a
 constructible sheaf is tested against. -/
-public def ofPartition (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) {n : ℕ}
+public def _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.ofPartition (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) {n : ℕ}
     (A : Fin n → Set X.obj) (hlc : ∀ i, IsLocallyClosed (A i))
     (hsub : ∀ i, A i ⊆ (U : Set X.obj))
     (hcon : ∀ i, Topology.IsConstructible (U.ι.base ⁻¹' A i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (A i) (A j))
     (hcov : (U : Set X.obj) = ⋃ i, A i) :
-    ConstructibleStratification B X U where
+    Stacks.AlgebraicGeometry.ConstructibleStratification B X U where
   n := n
-  piece i := partitionPiece B X (A i) (hlc i)
-  inclusion i := partitionInclusion B X (A i) (hlc i)
+  piece i := Stacks.AlgebraicGeometry.ConstructibleStratification.partitionPiece B X (A i) (hlc i)
+  inclusion i := Stacks.AlgebraicGeometry.ConstructibleStratification.partitionInclusion B X (A i) (hlc i)
   isImmersion i := by
-    rw [map_partitionInclusion]
+    rw [Stacks.AlgebraicGeometry.ConstructibleStratification.map_partitionInclusion]
     exact isImmersion_reducedInducedInclusion (A i) (hlc i)
-  contained i := by rw [range_partitionInclusion]; exact hsub i
-  constructible i := by rw [range_partitionInclusion]; exact hcon i
+  contained i := by rw [Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion]; exact hsub i
+  constructible i := by rw [Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion]; exact hcon i
   pairwise_disjoint i j hij := by
-    rw [range_partitionInclusion, range_partitionInclusion]; exact hdisj i j hij
+    rw [Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion, Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion]; exact hdisj i j hij
   covers := by
     refine hcov.trans (Set.iUnion_congr fun i => ?_)
-    rw [range_partitionInclusion]
+    rw [Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion]
 
 /-- The image of the `i`-th stratum of `AlgebraicGeometry.ConstructibleStratification.ofPartition`
 is the `i`-th part of the given partition. -/
-public theorem range_inclusion_ofPartition (B : BigEtaleSite.{u}) (X : B.Scheme)
+public theorem _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.range_inclusion_ofPartition (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (U : X.obj.Opens) {n : ℕ} (A : Fin n → Set X.obj) (hlc : ∀ i, IsLocallyClosed (A i))
     (hsub : ∀ i, A i ⊆ (U : Set X.obj))
     (hcon : ∀ i, Topology.IsConstructible (U.ι.base ⁻¹' A i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (A i) (A j))
     (hcov : (U : Set X.obj) = ⋃ i, A i) (i : Fin n) :
     Set.range (B.inclusion.map
-        ((ofPartition B X U A hlc hsub hcon hdisj hcov).inclusion i)).base = A i :=
-  range_partitionInclusion B X (A i) (hlc i)
+        ((Stacks.AlgebraicGeometry.ConstructibleStratification.ofPartition B X U A hlc hsub hcon hdisj hcov).inclusion i)).base = A i :=
+  Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion B X (A i) (hlc i)
 
 /-- **The one-stratum stratification of an open subscheme, with reduced stratum.** Its single
 stratum is the reduced induced scheme on the whole of `U`, through
@@ -194,9 +194,9 @@ stratum is the reduced induced scheme on the whole of `U`, through
 This is the stratification every "a finite locally constant sheaf is constructible" argument starts
 from, and it is unconditional: an open subset is locally closed, and it is constructible inside
 itself because its preimage along its own inclusion is everything. -/
-public def singleReduced (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
-    ConstructibleStratification B X U :=
-  ofPartition B X U (fun _ : Fin 1 => (U : Set X.obj)) (fun _ => U.is_open'.isLocallyClosed)
+public def _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.singleReduced (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
+    Stacks.AlgebraicGeometry.ConstructibleStratification B X U :=
+  Stacks.AlgebraicGeometry.ConstructibleStratification.ofPartition B X U (fun _ : Fin 1 => (U : Set X.obj)) (fun _ => U.is_open'.isLocallyClosed)
     (fun _ => subset_rfl)
     (fun _ => by
       rw [show U.ι.base ⁻¹' (U : Set X.obj) = Set.univ from
@@ -205,15 +205,15 @@ public def singleReduced (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens)
     (fun i j hij => absurd (Subsingleton.elim i j) hij)
     (Set.iUnion_const _).symm
 
-public theorem singleReduced_n (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
-    (singleReduced B X U).n = 1 := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.singleReduced_n (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
+    (Stacks.AlgebraicGeometry.ConstructibleStratification.singleReduced B X U).n = 1 := rfl
 
 /-- The single stratum of `AlgebraicGeometry.ConstructibleStratification.singleReduced` has
 image `U`. -/
-public theorem range_inclusion_singleReduced (B : BigEtaleSite.{u}) (X : B.Scheme)
+public theorem _root_.Stacks.AlgebraicGeometry.ConstructibleStratification.range_inclusion_singleReduced (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (U : X.obj.Opens) (i : Fin 1) :
-    Set.range (B.inclusion.map ((singleReduced B X U).inclusion i)).base = (U : Set X.obj) :=
-  range_partitionInclusion B X (U : Set X.obj) U.is_open'.isLocallyClosed
+    Set.range (B.inclusion.map ((Stacks.AlgebraicGeometry.ConstructibleStratification.singleReduced B X U).inclusion i)).base = (U : Set X.obj) :=
+  Stacks.AlgebraicGeometry.ConstructibleStratification.range_partitionInclusion B X (U : Set X.obj) U.is_open'.isLocallyClosed
 
 end ConstructibleStratification
 
@@ -222,7 +222,7 @@ section Noetherian
 variable {α : Type*} [TopologicalSpace α]
 
 /-- The Noetherian induction, carried out on closed subsets. -/
-private theorem exists_partition_aux [NoetherianSpace α] (W : Set α) (hW : IsOpen W)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_partition_aux [NoetherianSpace α] (W : Set α) (hW : IsOpen W)
     (P : Set α → Prop)
     (hP : ∀ Z : Set α, IsClosed Z → (W ∩ Z).Nonempty →
       ∃ V : Set α, IsOpen V ∧ (V ∩ W ∩ Z).Nonempty ∧ P (V ∩ W ∩ Z))
@@ -305,13 +305,13 @@ disjoint union of locally closed sets each satisfying `P`.
 In Stacks 09BH the property of a subset is that the restriction of the given subsheaf to it is
 locally constant, and the hypothesis is supplied by working at the generic points of the irreducible
 components of `Z`. -/
-public theorem exists_locallyClosed_partition_of_noetherianSpace [NoetherianSpace α] (W : Set α)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_locallyClosed_partition_of_noetherianSpace [NoetherianSpace α] (W : Set α)
     (hW : IsOpen W) (P : Set α → Prop)
     (hP : ∀ Z : Set α, IsClosed Z → (W ∩ Z).Nonempty →
       ∃ V : Set α, IsOpen V ∧ (V ∩ W ∩ Z).Nonempty ∧ P (V ∩ W ∩ Z)) :
     ∃ (n : ℕ) (A : Fin n → Set α), (∀ i, IsLocallyClosed (A i)) ∧ (∀ i, A i ⊆ W) ∧
       (∀ i, P (A i)) ∧ (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ W = ⋃ i, A i := by
-  obtain ⟨n, A, hlc, hsub, hP', hdisj, hcov⟩ := exists_partition_aux W hW P hP ⊤
+  obtain ⟨n, A, hlc, hsub, hP', hdisj, hcov⟩ := Stacks.AlgebraicGeometry.exists_partition_aux W hW P hP ⊤
   exact ⟨n, A, hlc, fun i x hx => (hsub i hx).1, hP', hdisj, by
     simpa only [Closeds.coe_top, Set.inter_univ] using hcov⟩
 
@@ -323,7 +323,7 @@ hence retrocompact, and the closed part is the complement of such an open. -/
   ega "IV 1.8.1" "special case",
   ega "IV 1.9.5" "(v), special case",
   ega "IV 10.1.1" "special case"]
-public theorem isConstructible_of_isLocallyClosed [NoetherianSpace α] {s : Set α}
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructible_of_isLocallyClosed [NoetherianSpace α] {s : Set α}
     (hs : IsLocallyClosed s) : Topology.IsConstructible s := by
   obtain ⟨V, Z, hV, hZ, rfl⟩ := hs
   exact ((NoetherianSpace.isCompact V).isConstructible hV).inter
@@ -341,21 +341,21 @@ set-theoretic induction `AlgebraicGeometry.exists_locallyClosed_partition_of_noe
 the realisation of a locally closed part as an object of the big étale site immersed in `X`,
 `AlgebraicGeometry.ConstructibleStratification.ofPartition`. The hypothesis `hP` is what a proof of
 09BH has to supply, and what this library does not have. -/
-public theorem exists_constructibleStratification_of_noetherianSpace (B : BigEtaleSite.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.exists_constructibleStratification_of_noetherianSpace (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) [NoetherianSpace X.obj] (U : X.obj.Opens) (P : Set X.obj → Prop)
     (hP : ∀ Z : Set X.obj, IsClosed Z → ((U : Set X.obj) ∩ Z).Nonempty →
       ∃ V : Set X.obj, IsOpen V ∧ (V ∩ (U : Set X.obj) ∩ Z).Nonempty ∧
         P (V ∩ (U : Set X.obj) ∩ Z)) :
-    ∃ s : ConstructibleStratification B X U,
+    ∃ s : Stacks.AlgebraicGeometry.ConstructibleStratification B X U,
       ∀ i, P (Set.range (B.inclusion.map (s.inclusion i)).base) := by
   obtain ⟨n, A, hlc, hsub, hPA, hdisj, hcov⟩ :=
-    exists_locallyClosed_partition_of_noetherianSpace (U : Set X.obj) U.is_open' P hP
+    Stacks.AlgebraicGeometry.exists_locallyClosed_partition_of_noetherianSpace (U : Set X.obj) U.is_open' P hP
   have hUnoeth : NoetherianSpace U.toScheme :=
     U.isOpenEmbedding.isEmbedding.isInducing.noetherianSpace
   have hcon : ∀ i, Topology.IsConstructible (U.ι.base ⁻¹' A i) := fun i =>
-    isConstructible_of_isLocallyClosed ((hlc i).preimage U.ι.base.hom.continuous)
-  refine ⟨ConstructibleStratification.ofPartition B X U A hlc hsub hcon hdisj hcov, fun i => ?_⟩
-  have hrange := ConstructibleStratification.range_inclusion_ofPartition B X U A hlc hsub hcon
+    Stacks.AlgebraicGeometry.isConstructible_of_isLocallyClosed ((hlc i).preimage U.ι.base.hom.continuous)
+  refine ⟨Stacks.AlgebraicGeometry.ConstructibleStratification.ofPartition B X U A hlc hsub hcon hdisj hcov, fun i => ?_⟩
+  have hrange := Stacks.AlgebraicGeometry.ConstructibleStratification.range_inclusion_ofPartition B X U A hlc hsub hcon
     hdisj hcov i
   rw [hrange]
   exact hPA i

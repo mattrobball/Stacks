@@ -59,12 +59,12 @@ public structure BasisTwistData where
   /-- The chart identification over a member of `𝔅`, in each degree. -/
   chartIso (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (n : ℤ) :
     Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU) ≅
-      twistingSheaf (A.grading U) n
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n
   /-- The chart identifications carry the canonical product of absolute twists to the product. -/
   chartIso_mul (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (i j : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) i).val.obj (op V))
-    (b : (twistingSheaf (A.grading U) j).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj (op V))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj (op V)) :
     (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU) (algebra.piece (i + j)) V).hom
         ((chartIso U hU hB (i + j)).inv.val.app (op V)
           (absoluteTwistProduct (A.grading U) i j V a b)) =
@@ -80,7 +80,7 @@ public structure BasisTwistData where
   ψ_chart (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (k : ℕ) (a : A.sectionPieces U k) :
     (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU) (algebra.piece (k : ℤ)) ⊤).hom
         ((chartIso U hU hB (k : ℤ)).inv.val.app (op ⊤)
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩)) =
       (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm ▸
         ((ψ k).val.app (op U) a)
@@ -90,17 +90,17 @@ variable {A 𝔅}
 /-- Restriction of the absolute twists from `⊤` to the preimage of the inverse image of `U`
 under the chart is injective. -/
 private theorem twistingSheaf_map_preimage_injective (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ) :
-    Function.Injective ((twistingSheaf (A.grading U) n).val.map
+    Function.Injective ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map
       (homOfLE (le_top :
         (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) ≤ ⊤)).op) := by
   have hV₀ : (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) = ⊤ := by
     rw [← RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU]
     exact Scheme.Hom.preimage_image_eq _ _
   exact fun x y hxy =>
-    (PresheafOfModules.map_map_eq_self (twistingSheaf (A.grading U) n).val
+    (PresheafOfModules.map_map_eq_self (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val
       (homOfLE le_top).op (homOfLE hV₀.ge).op x).symm.trans
       ((congrArg _ hxy).trans (PresheafOfModules.map_map_eq_self
-        (twistingSheaf (A.grading U) n).val (homOfLE le_top).op (homOfLE hV₀.ge).op y))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val (homOfLE le_top).op (homOfLE hV₀.ge).op y))
 
 namespace BasisTwistData
 
@@ -110,7 +110,7 @@ variable (E : BasisTwistData A 𝔅)
 identified with sections on the image open. -/
 public def mapSection (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     (E.algebra.piece n).val.obj (op (((relativeProj A).chart U hU) ''ᵁ V)) :=
   (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU) (E.algebra.piece n) V).hom
     ((E.chartIso U hU hB n).inv.val.app (op V) a)
@@ -157,7 +157,7 @@ public theorem chartIso_hom_mul (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 
 public theorem psi_chart_of_hom (algebra : SchemeGradedAlgebra (relativeProj A).scheme)
     (chartIso : ∀ (U : S.Opens) (hU : IsAffineOpen U) (_ : U ∈ 𝔅) (n : ℤ),
       Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU) ≅
-        twistingSheaf (A.grading U) n)
+        ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
     (ψ : ∀ n : ℕ, A.piece (n : ℤ) ⟶
       (Scheme.Modules.pushforward (relativeProj A).toBase).obj (algebra.piece (n : ℤ)))
     (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (k : ℕ) (a : A.sectionPieces U k)
@@ -166,14 +166,14 @@ public theorem psi_chart_of_hom (algebra : SchemeGradedAlgebra (relativeProj A).
           ((algebra.piece (k : ℤ)).val.map
             (homOfLE (((relativeProj A).chart U hU).image_preimage_le
               ((relativeProj A).toBase ⁻¹ᵁ U))).op ((ψ k).val.app (op U) a)) =
-        (twistingSheaf (A.grading U) (k : ℤ)).val.map
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map
           (homOfLE (le_top :
             (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) ≤ ⊤)).op
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩)) :
     (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU) (algebra.piece (k : ℤ)) ⊤).hom
         ((chartIso U hU hB (k : ℤ)).inv.val.app (op ⊤)
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩)) =
       (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm ▸
         ((ψ k).val.app (op U) a) := by
@@ -186,7 +186,7 @@ public theorem psi_chart_of_hom (algebra : SchemeGradedAlgebra (relativeProj A).
       ((algebra.piece (k : ℤ)).val.map
         (eqToHom (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm.symm).op
         ((ψ k).val.app (op U) a)) =
-      degreeSection (A.grading U) k
+      ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
         ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩ := by
     refine hinj ?_
     refine Eq.trans (PresheafOfModules.naturality_apply
@@ -205,7 +205,7 @@ member, respectively. -/
 public def ofHom (algebra : SchemeGradedAlgebra (relativeProj A).scheme)
     (chartIso : ∀ (U : S.Opens) (hU : IsAffineOpen U) (_ : U ∈ 𝔅) (n : ℤ),
       Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU) ≅
-        twistingSheaf (A.grading U) n)
+        ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
     (chartIso_hom_mul : ∀ (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅) (i j : ℤ)
       (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
       (x : (algebra.piece i).val.obj (op ((relativeProj A).chart U hU ''ᵁ V)))
@@ -224,10 +224,10 @@ public def ofHom (algebra : SchemeGradedAlgebra (relativeProj A).scheme)
           ((algebra.piece (k : ℤ)).val.map
             (homOfLE (((relativeProj A).chart U hU).image_preimage_le
               ((relativeProj A).toBase ⁻¹ᵁ U))).op ((ψ k).val.app (op U) a)) =
-        (twistingSheaf (A.grading U) (k : ℤ)).val.map
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map
           (homOfLE (le_top :
             (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) ≤ ⊤)).op
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩)) :
     BasisTwistData A 𝔅 where
   algebra := algebra
@@ -255,7 +255,7 @@ public def ofHom' (h𝔅a : ∀ U ∈ 𝔅, IsAffineOpen U)
     (chartIso : ∀ (V : 𝔅) (n : ℤ),
       Scheme.Modules.restrict (algebra.piece n)
           ((relativeProj A).chart V.val (h𝔅a V.val V.property)) ≅
-        twistingSheaf (A.grading V.val) n)
+        ProjectiveSpectrum.Proj.twistingSheaf (A.grading V.val) n)
     (chartIso_hom_mul : ∀ (V : 𝔅) (i j : ℤ)
       (W : (AlgebraicGeometry.Proj (A.grading V.val)).Opens)
       (x : (algebra.piece i).val.obj
@@ -276,10 +276,10 @@ public def ofHom' (h𝔅a : ∀ U ∈ 𝔅, IsAffineOpen U)
           ((algebra.piece (k : ℤ)).val.map
             (homOfLE (((relativeProj A).chart V.val (h𝔅a V.val V.property)).image_preimage_le
               ((relativeProj A).toBase ⁻¹ᵁ V.val))).op ((ψ k).val.app (op V.val) a)) =
-        (twistingSheaf (A.grading V.val) (k : ℤ)).val.map
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V.val) (k : ℤ)).val.map
           (homOfLE (le_top : (relativeProj A).chart V.val (h𝔅a V.val V.property) ⁻¹ᵁ
             ((relativeProj A).toBase ⁻¹ᵁ V.val) ≤ ⊤)).op
-          (degreeSection (A.grading V.val) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading V.val) k
             ⟨DirectSum.of (A.sectionPieces V.val) k a, A.of_mem_grading V.val a⟩)) :
     BasisTwistData A 𝔅 :=
   ofHom algebra (fun U _ hB n => chartIso ⟨U, hB⟩ n)
@@ -306,10 +306,10 @@ public def ofHom' (h𝔅a : ∀ U ∈ 𝔅, IsAffineOpen U)
               ((algebra.piece (k : ℤ)).val.map
                 (homOfLE (((relativeProj A).chart X hXa).image_preimage_le
                   ((relativeProj A).toBase ⁻¹ᵁ X))).op ((ψ k).val.app (op X) a)) =
-            (twistingSheaf (A.grading X) (k : ℤ)).val.map
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading X) (k : ℤ)).val.map
               (homOfLE (le_top :
                 (relativeProj A).chart X hXa ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ X) ≤ ⊤)).op
-              (degreeSection (A.grading X) k
+              (ProjectiveSpectrum.Proj.degreeSection (A.grading X) k
                 ⟨DirectSum.of (A.sectionPieces X) k a, A.of_mem_grading X a⟩) := by
         rintro X rfl hX hXa k a
         exact ψ_chart_hom ⟨U, hB⟩ k a
@@ -356,7 +356,7 @@ along the chart over a member of `𝔅`. -/
 public def chartPush (n : ℤ) :
     E.algebra.piece n ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
-        (twistingSheaf (A.grading U) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (Scheme.Modules.restrictAdjunction ((relativeProj A).chart U hU)).unit.app
       (E.algebra.piece n) ≫
     (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map (E.chartIso U hU hB n).hom
@@ -403,7 +403,7 @@ image of that member. -/
 public def chartLoc (n : ℤ) :
     TopCat.Sheaf.LocalModuleEquiv (E.algebra.piece n).val
       (ChartTransNonNested.pushforwardVal ((relativeProj A).chart U hU)
-        (twistingSheaf (A.grading U) n))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
       ((relativeProj A).toBase ⁻¹ᵁ U) :=
   ChartTransRelativeProj.localModuleEquivOfBijective (chartPush E U hU hB n).val
     ((relativeProj A).toBase ⁻¹ᵁ U) (bijective_chartPush E U hU hB n)
@@ -453,10 +453,10 @@ absolute homogeneous section.** -/
 public theorem chartLoc_psi (k : ℕ) (a : A.sectionPieces U k) :
     (chartLoc E U hU hB (k : ℤ)).app ((relativeProj A).toBase ⁻¹ᵁ U) le_rfl
         ((E.ψ k).val.app (op U) a) =
-      (twistingSheaf (A.grading U) (k : ℤ)).val.map
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map
         (homOfLE (le_top :
           (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) ≤ ⊤)).op
-        (degreeSection (A.grading U) k
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
           ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩) := by
   have hVle : (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) ≤ ⊤ := le_top
   refine E.mapSection_injective U hU hB (k : ℤ)
@@ -465,7 +465,7 @@ public theorem chartLoc_psi (k : ℕ) (a : A.sectionPieces U k) :
     ((E.ψ k).val.app (op U) a)
   have h2 := PresheafOfModules.naturality_apply
     (E.chartIso U hU hB (k : ℤ)).inv.val (homOfLE hVle).op
-    (degreeSection (A.grading U) k
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
       ⟨DirectSum.of (A.sectionPieces U) k a, A.of_mem_grading U a⟩)
   have h3 := E.ψ_chart U hU hB k a
   have h4 := PresheafOfModules.rec_eq_map (E.algebra.piece (k : ℤ)).val
@@ -567,13 +567,13 @@ public def overlapIso (n : ℤ) :
 
 /-- **The overlap endomorphism** of the absolute twists on `Proj Γ(W, A)`. -/
 public def overlapEndo (n : ℤ) :
-    twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   (D.chartIso W hW hWB n).inv ≫ (overlapIso D E h hW hU hUB n).hom ≫
     (E.chartIso W hW hWB n).hom
 
 /-- The overlap endomorphism on sections. -/
 public theorem overlapEndo_app (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (a : (twistingSheaf (A.grading W) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n).val.obj (op V)) :
     (overlapEndo D E h hW hU hWB hUB n).val.app (op V) a =
       (E.chartIso W hW hWB n).hom.val.app (op V)
         ((cmp D E U hU hUB n).app ((relativeProj A).chart W hW ''ᵁ V)
@@ -611,10 +611,10 @@ public theorem isMultiplicative_overlapEndo :
 member.** -/
 public theorem fixes_degreeSection_resPiece (k : ℕ) (b : A.sectionPieces U k) :
     (overlapEndo D E h hW hU hWB hUB (k : ℤ)).val.app (op ⊤)
-        (degreeSection (A.grading W) k
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
           ⟨DirectSum.of (A.sectionPieces W) k (A.resPiece h k b),
             A.of_mem_grading W (A.resPiece h k b)⟩) =
-      degreeSection (A.grading W) k
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
         ⟨DirectSum.of (A.sectionPieces W) k (A.resPiece h k b),
           A.of_mem_grading W (A.resPiece h k b)⟩ := by
   have hle : (relativeProj A).chart W hW ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ W) ≤ ⊤ := le_top
@@ -653,7 +653,7 @@ public theorem fixes_degreeSection_resPiece (k : ℕ) (b : A.sectionPieces U k) 
         (homOfLE hτ).op _))) ?_
   refine Eq.trans ((cmp D E U hU hUB (k : ℤ)).naturality le_rfl hτ
     ((D.ψ k).val.app (op U) b)) ?_
-  refine Eq.trans (congrArg ((E.algebra.piece (k : ℤ)).val.resLE hτ)
+  refine Eq.trans (congrArg ((PresheafOfModules.resLE (E.algebra.piece (k : ℤ)).val hτ))
     (cmp_psi D E U hU hUB k b)) ?_
   refine Eq.trans ?_ (congrArg ((E.algebra.piece (k : ℤ)).val.map
       (homOfLE (((relativeProj A).chart W hW).image_preimage_le
@@ -674,13 +674,13 @@ public theorem fixesResDegreeSections_overlapEndo :
       (A.resRingHom_of h b))
   exact (congrArg (fun w : A.grading W k =>
       (overlapEndo D E h hW hU hWB hUB (k : ℤ)).val.app (op ⊤)
-        (degreeSection (A.grading W) k w)) hw).trans
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k w)) hw).trans
     ((fixes_degreeSection_resPiece D E h hW hU hWB hUB k b).trans
-      (congrArg (fun w : A.grading W k => degreeSection (A.grading W) k w) hw).symm)
+      (congrArg (fun w : A.grading W k => ProjectiveSpectrum.Proj.degreeSection (A.grading W) k w) hw).symm)
 
 /-- **The overlap endomorphism is the identity**, by relative rigidity. -/
 public theorem overlapEndo_eq_id (n : ℤ) :
-    overlapEndo D E h hW hU hWB hUB n = 𝟙 (twistingSheaf (A.grading W) n) :=
+    overlapEndo D E h hW hU hWB hUB n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n) :=
   RelativeTwistRigidity.eq_id_res A W U h hW hU
     (isMultiplicative_overlapEndo D E h hW hU hWB hUB)
     (fixesResDegreeSections_overlapEndo D E h hW hU hWB hUB) n
@@ -696,7 +696,7 @@ public theorem cmp_agreeOn_nested (n : ℤ) (V : (relativeProj A).scheme.Opens)
     TwistUnique.image_preimage_eq_self j
       (hVW.trans (RelativeProjTwistGlue.chart_image_top (relativeProj A) W hW).ge)
   have hid := congrArg
-    (fun φ : twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n =>
+    (fun φ : ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n =>
       φ.val.app (op (j ⁻¹ᵁ V)) ((chartLoc D W hW hWB n).app V hVW x))
     (overlapEndo_eq_id D E h hW hU hWB hUB n)
   simp only at hid
@@ -860,7 +860,7 @@ public theorem glueIso_psi (k : ℕ) :
       m.property.1 (k : ℤ)
     ((relativeProj A).toBase ⁻¹ᵁ m.val) le_rfl _) ?_
   refine Eq.trans (cmp_psi D E m.val (h𝔅a m.val m.property.1) m.property.1 k
-    ((A.piece (k : ℤ)).val.resLE m.property.2 s)) ?_
+    ((PresheafOfModules.resLE (A.piece (k : ℤ)).val m.property.2 s))) ?_
   exact PresheafOfModules.app_resLE (E.ψ k).val m.property.2 s
 
 /-- The forward homomorphism of graded algebras. -/

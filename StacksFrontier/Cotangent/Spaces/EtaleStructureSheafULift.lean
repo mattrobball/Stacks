@@ -54,16 +54,18 @@ the universe of their small étale sites.
 * [Stacks Project, Tag 08VD](https://stacks.math.columbia.edu/tag/08VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LV, the clause `p⁻¹𝒪_X = 𝒪_U`, in restriction form.**  For an étale morphism
@@ -115,3 +117,4 @@ lemma etaleInverseImageStructureSheafULiftIso_hom (p : U ⟶ X) (hp : IsEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

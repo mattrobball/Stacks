@@ -217,13 +217,15 @@ the criterion is used downstream.
   injectives
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ w₁ w₂ u₁ u₂ u₃
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.CostructuredArrow
+open scoped _root_.CategoryTheory.CostructuredArrow
 
 /-- If a functor `L : C ⥤ D` induces a bijection `(X ⟶ K) ≃ (L.obj X ⟶ L.obj K)` for every
 `X : C`, then `𝟙 (L.obj K)`, as an object of `CostructuredArrow L (L.obj K)`, is terminal: the
@@ -243,6 +245,7 @@ private noncomputable def mkIdTerminalOfBijective {C : Type*} {D : Type*}
 end CategoryTheory.CostructuredArrow
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 /-- An object of the homotopy category of cochain complexes is bounded below iff its underlying
 cochain complex is. This is `HomotopyCategory.plus_quotient_obj_iff` for a complex that is not
@@ -266,6 +269,7 @@ private lemma isKInjective_as_of_plus (X : HomotopyCategory C (ComplexShape.up �
   exact CochainComplex.isKInjective_of_injective _ n
 
 namespace Plus
+open scoped _root_.HomotopyCategory.Plus
 
 section
 
@@ -286,7 +290,7 @@ public instance hasPointwiseRightDerivedFunctorAt_of_injective {H : Type u₃} [
     F.HasPointwiseRightDerivedFunctorAt (HomotopyCategory.Plus.quasiIso C) K := by
   rw [F.hasPointwiseRightDerivedFunctorAt_iff DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso C) K]
-  have := (CostructuredArrow.mkIdTerminalOfBijective DerivedCategory.Plus.Qh fun X ↦
+  have := (CategoryTheory.CostructuredArrow.mkIdTerminalOfBijective DerivedCategory.Plus.Qh fun X ↦
     DerivedCategory.Plus.Qh_map_bijective_of_isKInjective X K
       (isKInjective_as_of_plus K.obj K.property)).hasTerminal
   infer_instance
@@ -298,6 +302,7 @@ end Plus
 end HomotopyCategory
 
 namespace CategoryTheory.LocalizerMorphism
+open scoped _root_.CategoryTheory.LocalizerMorphism
 
 /-- If `Φ : LocalizerMorphism W₁ W₂` is such that the induced localizer morphism on arrow
 categories has right resolutions, and if `L₂ : C₂ ⥤ D₂` is a localization functor for `W₂` which
@@ -319,6 +324,7 @@ lemma essSurj_mapArrow_functor_comp {C₁ : Type*} {C₂ : Type*} {D₂ : Type*}
 end CategoryTheory.LocalizerMorphism
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -334,9 +340,9 @@ whiskering with the functor `ι : K⁺(Inj 𝒜) ⥤ K⁺(𝒜)` induced by the 
 objects: on a bounded below complex of injectives, `RF` is computed by `F`. -/
 private lemma isIso_whiskerLeft_injectiveObjectι
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] :
-    IsIso (whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α) :=
+    IsIso (Functor.whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α) :=
   have : ∀ X : HomotopyCategory.Plus (InjectiveObject C),
-      IsIso ((whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α).app X) :=
+      IsIso ((Functor.whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α).app X) :=
     fun _ ↦ by dsimp; infer_instance
   NatIso.isIso_of_isIso_app _
 
@@ -354,17 +360,17 @@ public theorem isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)]
     [RF.CommShift ℤ] [NatTrans.CommShift α ℤ] :
     RF.IsTriangulated :=
-  have := (HomotopyCategory.Plus.localizerMorphism C).essSurj_mapArrow_functor_comp
-    (Plus.Qh (C := C))
+  have := (LocalizerMorphism.essSurj_mapArrow_functor_comp (HomotopyCategory.Plus.localizerMorphism C)
+    (Plus.Qh (C := C)))
   have := isIso_whiskerLeft_injectiveObjectι F RF α
-  let e := asIso (whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α)
+  let e := asIso (Functor.whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α)
   have : NatTrans.CommShift e.hom ℤ :=
     inferInstanceAs (NatTrans.CommShift
-      (whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α) ℤ)
+      (Functor.whiskerLeft (InjectiveObject.ι C).mapHomotopyCategoryPlus α) ℤ)
   have : ((InjectiveObject.ι C).mapHomotopyCategoryPlus ⋙ Plus.Qh ⋙ RF).IsTriangulated :=
-    isTriangulated_of_iso e
-  isTriangulated_of_precomp_iso
-    (F := (InjectiveObject.ι C).mapHomotopyCategoryPlus ⋙ Plus.Qh) (G := RF) (associator _ _ _)
+    Functor.isTriangulated_of_iso e
+  Functor.isTriangulated_of_precomp_iso
+    (F := (InjectiveObject.ι C).mapHomotopyCategoryPlus ⋙ Plus.Qh) (G := RF) (Functor.associator _ _ _)
 
 end
 
@@ -402,7 +408,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 homotopy category. -/
 public noncomputable def singleFunctorPlusIsoCompQh (n : ℤ) :
     Plus.singleFunctor A n ≅ HomotopyCategory.Plus.singleFunctor A n ⋙ Plus.Qh :=
-  fullyFaithfulCancelRight Plus.ι (singleFunctorIsoCompQh A n)
+  Functor.fullyFaithfulCancelRight Plus.ι (singleFunctorIsoCompQh A n)
 
 /-- The homology of the complex `X[n]` vanishes in every degree `i ≠ n`. -/
 private lemma isZero_homologyFunctor_obj_singleFunctor_obj (i n : ℤ) (hi : i ≠ n) (X : B) :
@@ -457,7 +463,7 @@ The source states this for `i > 0` and a left exact `F`; neither restriction is 
 public theorem isZero_rightDerivedPlus_obj_injective {A B : Type*} [Category* A] [Category* B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B]
     (F : A ⥤ B) [F.Additive] [EnoughInjectives A] (i : ℤ) (hi : i ≠ 0) (I : A) [Injective I] :
-    IsZero ((F.rightDerivedPlus i).obj I) :=
+    IsZero (((Functor.rightDerivedPlus F i)).obj I) :=
   isZero_homologyFunctor_obj_obj_singleFunctor_obj F F.rightDerivedFunctorPlus
     F.rightDerivedFunctorPlusUnith i 0 hi I
 
@@ -561,7 +567,7 @@ end
 
 section
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
@@ -757,7 +763,7 @@ public noncomputable def rightDerivedZeroSourceIso :
       Functor.isoWhiskerLeft F (singleFunctorPlusIsoCompQh (A := B) 0).symm)
       (Plus.homologyFunctor B 0) ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft F (Plus.singleFunctorCompHomologyFunctorIso (C := B) 0) ≪≫
+    Functor.isoWhiskerLeft F (Stacks.DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso (C := B) 0) ≪≫
     Functor.rightUnitor F
 
 /-- The target of `H ⁰(α)` at the complexes `X[0]` is `R ⁰ F`. -/
@@ -879,7 +885,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
 /-- `R ⁱ F(A)` is the `i`-th homology of the target of the unit of `RF` at `A[0]`. -/
 private noncomputable def rightDerivedPlusObjIso (A : C) (i : ℤ) :
-    (F.rightDerivedPlus i).obj A ≅ (Plus.homologyFunctor D i).obj
+    ((Functor.rightDerivedPlus F i)).obj A ≅ (Plus.homologyFunctor D i).obj
       ((Plus.Qh ⋙ F.rightDerivedFunctorPlus).obj
         ((HomotopyCategory.Plus.singleFunctor C 0).obj A)) :=
   (Plus.homologyFunctor D i).mapIso
@@ -887,10 +893,10 @@ private noncomputable def rightDerivedPlusObjIso (A : C) (i : ℤ) :
 
 /-- Part (1) of [Stacks, Tag 015C]. -/
 private lemma rightAcyclic_iff (A : C) :
-    F.rightAcyclic A ↔
+    (rightAcyclic F A) ↔
       (IsIso ((Plus.homologyFunctor D 0).map (F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor C 0).obj A))) ∧
-        ∀ i > 0, IsZero ((F.rightDerivedPlus i).obj A)) := by
+        ∀ i > 0, IsZero (((Functor.rightDerivedPlus F i)).obj A)) := by
   have hsrc := isZero_homologyFunctor_obj_map_singleFunctor_obj F A
   have hneg : ∀ i < 0, IsZero ((Plus.homologyFunctor D i).obj
       ((Plus.Qh ⋙ F.rightDerivedFunctorPlus).obj
@@ -923,7 +929,7 @@ private lemma rightAcyclic_iff (A : C) :
 holds automatically, by [Stacks, Tag 05TD] part (3). -/
 private lemma rightAcyclic_iff_of_preservesFiniteLimits (A : C)
     (hF : PreservesFiniteLimits F) :
-    F.rightAcyclic A ↔ ∀ i > 0, IsZero ((F.rightDerivedPlus i).obj A) := by
+    (rightAcyclic F A) ↔ ∀ i > 0, IsZero (((Functor.rightDerivedPlus F i)).obj A) := by
   rw [rightAcyclic_iff F A]
   exact and_iff_right
     ((isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
@@ -949,15 +955,16 @@ public theorem rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive]
     [EnoughInjectives C] (A : C) :
-    (F.rightAcyclic A ↔
+    ((rightAcyclic F A) ↔
         (IsIso ((DerivedCategory.Plus.homologyFunctor D 0).map
             (F.rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.singleFunctor C 0).obj A))) ∧
-          ∀ i > 0, IsZero ((F.rightDerivedPlus i).obj A))) ∧
+          ∀ i > 0, IsZero (((Functor.rightDerivedPlus F i)).obj A))) ∧
       (PreservesFiniteLimits F →
-        (F.rightAcyclic A ↔ ∀ i > 0, IsZero ((F.rightDerivedPlus i).obj A))) :=
+        ((rightAcyclic F A) ↔ ∀ i > 0, IsZero (((Functor.rightDerivedPlus F i)).obj A))) :=
   ⟨rightAcyclic_iff F A, fun hF => rightAcyclic_iff_of_preservesFiniteLimits F A hF⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

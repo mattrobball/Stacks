@@ -25,11 +25,13 @@ induces an isomorphism on the homology of the Moore complex.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- The simplicial set `[m] ↦ (m ⟶ n) × K`. -/
 @[simps]
@@ -86,8 +88,8 @@ lemma ι_sigmaProdIso_hom (α : Type) (β : Type u) (X : A) (x : α × β) :
 
 /-- `P × (Δ[n] × K) ≅ (P × K) × Δ[n]`. -/
 def copowerSimplexProdIso :
-    P.copower (simplexProd n K) ≅
-      (P.copower ((Functor.const SimplexCategoryᵒᵖ).obj K)).copower (liftedSimplex.{u} n) :=
+    (Functor.copower P (simplexProd n K)) ≅
+      (Functor.copower ((Functor.copower P ((Functor.const SimplexCategoryᵒᵖ).obj K))) (liftedSimplex.{u} n)) :=
   NatIso.ofComponents (fun m => sigmaProdIso (m.unop ⟶ n) K (P.obj m))
     (fun {m m'} φ => by
       refine Sigma.hom_ext _ _ fun (x : (m.unop ⟶ n) × K) => ?_
@@ -105,7 +107,7 @@ def copowerSimplexProdIso :
 `P × (Δ[n] × K) ⟶ P × K` induced by `simplexProdProj`. -/
 lemma copowerSimplexProdIso_hom_comp_copowerProj :
     (copowerSimplexProdIso P n K).hom ≫
-        (P.copower ((Functor.const SimplexCategoryᵒᵖ).obj K)).copowerProj (liftedSimplex.{u} n) =
+        (Functor.copowerProj ((Functor.copower P ((Functor.const SimplexCategoryᵒᵖ).obj K))) (liftedSimplex.{u} n)) =
       Functor.copowerMap (𝟙 P) (simplexProdProj n K) := by
   ext m
   refine Sigma.hom_ext _ _ fun (x : (m.unop ⟶ n) × K) => ?_
@@ -122,9 +124,10 @@ inverts homotopy equivalences.** -/
 theorem isIso_map_copowerMap_simplexProdProj {D : Type*} [Category* D]
     (F : SimplicialObject A ⥤ D) (hF : (homotopyEquivalences A).IsInvertedBy F) :
     IsIso (F.map (Functor.copowerMap (𝟙 P) (simplexProdProj n K))) := by
-  have := isIso_map_copowerProj F hF (P.copower ((Functor.const SimplexCategoryᵒᵖ).obj K))
+  have := isIso_map_copowerProj F hF ((Functor.copower P ((Functor.const SimplexCategoryᵒᵖ).obj K)))
     (liftedSimplex.{u} n) (liftedSimplex_contractible n)
   rw [← copowerSimplexProdIso_hom_comp_copowerProj, F.map_comp]
   infer_instance
 
 end CategoryTheory.SimplicialObject
+end Stacks

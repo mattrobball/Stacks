@@ -83,20 +83,22 @@ resolution property of `Y` is used at `AlgebraicGeometry.Space.HasResolutionProp
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A finite locally free module is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
-    E.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite E) :=
   have := SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hE
   SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite E
 
@@ -108,25 +110,25 @@ of `Y`, and let `σ x`, for `x` in a finite set, be sections of `f_*ℱ` over `V
 a submodule `𝒢` of `f_*ℱ` containing every `σ x` over `V`, a finite locally free `𝒪_Y`-module
 `ℰ` and an epimorphism `ℰ ⟶ 𝒢`.  See Stacks 03M9 and Stacks 0829. -/
 theorem exists_finiteLocallyFree_epi_submodule_modulePushforward
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    {α : Type*} (s : Finset α) (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    {α : Type*} (s : Finset α) (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (σ : α → ((modulePushforward B S hS f).obj F).val.obj (op V)) :
     ∃ (G : ((modulePushforward B S hS f).obj F).Submodule)
       (E : Modules.{u, u} B S hS Y.obj Y.property)
       (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
       (φ : E ⟶ G.toSheafOfModules), Epi φ ∧ ∀ x ∈ s, σ x ∈ G.obj (op V) := by
-  have hpush : ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite :=
+  have hpush : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f hfqc hfqs F hF
   have hcart : IsCartesianOnAffineCharts ((modulePushforward B S hS f).obj F) :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _ hpush
   obtain ⟨D, hD⟩ := (chartExtensionProperty_id hZ hYqc hYqs hcart).exists_forall_mem hcart s
     (fun _ => V) (fun _ => V.obj.hom) (fun _ => Category.comp_id _) (fun _ => hV) σ
-  have hqc : (D.toSubmodule _).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (D.toSubmodule _).toSheafOfModules) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS Y.obj Y.property _).2
       (D.isCartesianOnAffineCharts_toSubmodule hcart)
   have : SheafOfModules.IsFiniteTypeOnSite (D.toSubmodule _).toSheafOfModules :=
@@ -150,13 +152,13 @@ Stacks 03DL under pullback. -/
 its transpose on the source, for a quasi-compact quasi-separated morphism: the sections of the
 direct image over an affine chart of the target lie in the image submodule"]
 theorem exists_finiteLocallyFree_modulePullback_hom_of_hasResolutionProperty
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    {α : Type*} (s : Finset α) (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    {α : Type*} (s : Finset α) (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (σ : α → ((modulePushforward B S hS f).obj F).val.obj (op V)) :
     ∃ (G : ((modulePushforward B S hS f).obj F).Submodule)
       (E : Modules.{u, u} B S hS Y.obj Y.property)
@@ -176,3 +178,4 @@ theorem exists_finiteLocallyFree_modulePullback_hom_of_hasResolutionProperty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

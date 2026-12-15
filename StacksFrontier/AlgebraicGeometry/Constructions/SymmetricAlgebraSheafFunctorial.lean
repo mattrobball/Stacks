@@ -102,81 +102,81 @@ variable (X : Scheme.{u}) {F G H : SheafOfModules.{u} X.ringCatSheaf}
 /-- The unital homomorphism of sheaves of graded algebras `Sym(ℱ) ⟶ Sym(𝒢)` induced by a
 morphism `f : ℱ ⟶ 𝒢` of `𝒪_X`-modules: the unique one extending `f` followed by the degree-one
 generator of `Sym(𝒢)`. -/
-def symmetricAlgebraUnitalHom (f : F ⟶ G) :
-    SheafOfModules.GradedAlgebra.UnitalHom (symmetricAlgebra X F) (symmetricAlgebra X G) :=
-  SheafOfModules.GradedAlgebra.IsUniversal.descComp
-    (isSymmetricAlgebra_symmetricAlgebra X F) f (symmetricAlgebraGen X G)
-    (SheafOfModules.GradedAlgebra.pairwiseCommutes_comp f
-      (isSymmetricAlgebra_symmetricAlgebra X G).1)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom (f : F ⟶ G) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X G) :=
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) f (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X G)
+    (Stacks.SheafOfModules.GradedAlgebra.pairwiseCommutes_comp f
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X G).1)
 
 /-- The induced homomorphism extends `f`: in degree one it carries the generator of `Sym(ℱ)` to
 the image under `f` of the generator of `Sym(𝒢)`. -/
-theorem symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom (f : F ⟶ G) :
-    symmetricAlgebraGen X F ≫ (symmetricAlgebraUnitalHom X f).app 1 =
-      f ≫ symmetricAlgebraGen X G :=
-  SheafOfModules.GradedAlgebra.IsUniversal.descComp_extends
-    (isSymmetricAlgebra_symmetricAlgebra X F) f (symmetricAlgebraGen X G) _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom (f : F ⟶ G) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F ≫ (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f).app 1 =
+      f ≫ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X G :=
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_extends
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) f (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X G) _
 
 /-- The homomorphism induced by the identity is the identity. -/
-theorem symmetricAlgebraUnitalHom_id :
-    symmetricAlgebraUnitalHom X (𝟙 F) =
-      SheafOfModules.GradedAlgebra.UnitalHom.id (symmetricAlgebra X F) :=
-  SheafOfModules.GradedAlgebra.IsUniversal.descComp_id
-    (isSymmetricAlgebra_symmetricAlgebra X F) _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_id :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X (𝟙 F) =
+      Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F) :=
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_id
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) _
 
 /-- The homomorphism induced by a composite is the composite of the induced homomorphisms. -/
-theorem symmetricAlgebraUnitalHom_comp (f : F ⟶ G) (g : G ⟶ H) :
-    symmetricAlgebraUnitalHom X (f ≫ g) =
-      (symmetricAlgebraUnitalHom X f).comp (symmetricAlgebraUnitalHom X g) :=
-  SheafOfModules.GradedAlgebra.IsUniversal.descComp_comp
-    (isSymmetricAlgebra_symmetricAlgebra X F) (isSymmetricAlgebra_symmetricAlgebra X G)
-    f g (symmetricAlgebraGen X H) _ _ _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_comp (f : F ⟶ G) (g : G ⟶ H) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X (f ≫ g) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f).comp (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X g) :=
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_comp
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X G)
+    f g (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X H) _ _ _
 
 /-- **`Sym(f) : Sym(ℱ) ⟶ Sym(𝒢)`, the morphism of sheaves of commutative `𝒪_X`-algebras induced
 by a morphism `f : ℱ ⟶ 𝒢` of `𝒪_X`-modules.** -/
 @[ega "II 1.7.4" "special case"]
-def symmetricAlgebraSheafMap (f : F ⟶ G) :
-    symmetricAlgebraSheaf X F ⟶ symmetricAlgebraSheaf X G :=
-  Stacks.RelativeSpec.gradedAlgebraSheafMap X (symmetricAlgebraUnitalHom X f)
-    (symmetricAlgebra_mul_comm X F) (symmetricAlgebra_mul_comm X G)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap (f : F ⟶ G) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X G :=
+  Stacks.RelativeSpec.gradedAlgebraSheafMap X (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X G)
 
 /-- `Sym(f)` carries a homogeneous local section of `Sym(ℱ)` of degree `n` to its image under the
 degree-`n` component of the induced homomorphism. -/
-theorem symmetricAlgebraSheafMap_ungradedIncl (f : F ⟶ G) (W : X.Opensᵒᵖ) (n : ℤ)
-    (x : ((symmetricAlgebra X F).piece n).val.obj W) :
-    ((symmetricAlgebraSheafMap X f).right.hom.app W).hom
-        ((symmetricAlgebra X F).ungradedIncl n x) =
-      (symmetricAlgebra X G).ungradedIncl n
-        (((symmetricAlgebraUnitalHom X f).app n).val.app W x) :=
-  SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap
-    (symmetricAlgebraUnitalHom X f) n x
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_ungradedIncl (f : F ⟶ G) (W : X.Opensᵒᵖ) (n : ℤ)
+    (x : ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f).right.hom.app W).hom
+        ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).ungradedIncl n x) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X G).ungradedIncl n
+        (((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f).app n).val.app W x) :=
+  Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f) n x
 
 /-- `Sym` is functorial: the identity induces the identity. -/
-theorem symmetricAlgebraSheafMap_id :
-    symmetricAlgebraSheafMap X (𝟙 F) = 𝟙 (symmetricAlgebraSheaf X F) := by
-  rw [symmetricAlgebraSheafMap, symmetricAlgebraUnitalHom_id]
-  exact Stacks.RelativeSpec.gradedAlgebraSheafMap_id X (symmetricAlgebra X F)
-    (symmetricAlgebra_mul_comm X F)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_id :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X (𝟙 F) = 𝟙 (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap, Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_id]
+  exact Stacks.RelativeSpec.gradedAlgebraSheafMap_id X (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F)
 
 /-- `Sym` is functorial: a composite induces the composite. -/
-theorem symmetricAlgebraSheafMap_comp (f : F ⟶ G) (g : G ⟶ H) :
-    symmetricAlgebraSheafMap X (f ≫ g) =
-      symmetricAlgebraSheafMap X f ≫ symmetricAlgebraSheafMap X g := by
-  rw [symmetricAlgebraSheafMap, symmetricAlgebraUnitalHom_comp]
-  exact Stacks.RelativeSpec.gradedAlgebraSheafMap_comp X (symmetricAlgebra X F)
-    (symmetricAlgebra X G) (symmetricAlgebra X H) (symmetricAlgebra_mul_comm X F)
-    (symmetricAlgebra_mul_comm X G) (symmetricAlgebra_mul_comm X H)
-    (symmetricAlgebraUnitalHom X f) (symmetricAlgebraUnitalHom X g)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_comp (f : F ⟶ G) (g : G ⟶ H) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X (f ≫ g) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f ≫ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X g := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap, Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_comp]
+  exact Stacks.RelativeSpec.gradedAlgebraSheafMap_comp X (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X G) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X H) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X G) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X H)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X f) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X g)
 
 /-- **The symmetric algebra as a functor from `𝒪_X`-modules to sheaves of commutative
 `𝒪_X`-algebras.** -/
 @[ega "II 1.7.4" "special case"]
-def symmetricAlgebraSheafFunctor :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafFunctor :
     SheafOfModules.{u} X.ringCatSheaf ⥤ Stacks.RelativeSpec.AlgebraSheaf X where
-  obj F := symmetricAlgebraSheaf X F
-  map f := symmetricAlgebraSheafMap X f
-  map_id _ := symmetricAlgebraSheafMap_id X
-  map_comp f g := symmetricAlgebraSheafMap_comp X f g
+  obj F := Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F
+  map f := Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f
+  map_id _ := Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_id X
+  map_comp f g := Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_comp X f g
 
 /-! ### The vector bundle `𝐕(ℱ)` is functorial in the module -/
 
@@ -186,60 +186,60 @@ variable [F.IsQuasicoherent] [G.IsQuasicoherent] [H.IsQuasicoherent]
 
 /-- The vector bundle `𝐕(ℱ)` together with its projection, as an object of the category of
 schemes over `X`. -/
-abbrev vectorBundleOver : Over X := Over.mk (vectorBundleToBase X F)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver : Over X := Over.mk (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X F)
 
 /-- The structure morphism of the vector bundle `𝐕(ℱ)`, as an object over `X`, is affine. -/
-theorem isAffineHom_vectorBundleOver : IsAffineHom (vectorBundleOver X (F := F)).hom :=
-  isAffineHom_vectorBundleToBase X F
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver : IsAffineHom (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F)).hom :=
+  Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X F
 
 /-- The comparison isomorphism `(𝐕(ℱ) ⟶ X)_* 𝒪 ≅ Sym(ℱ)`. -/
-def vectorBundlePushforwardIso :
-    pushforwardAlgebra (vectorBundleOver X (F := F)).hom ≅ symmetricAlgebraSheaf X F :=
-  pushforwardAlgebraIso (symmetricAlgebraSheaf X F)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso :
+    pushforwardAlgebra (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F)).hom ≅ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F :=
+  pushforwardAlgebraIso (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F)
 
 /-- `𝐕(f) : 𝐕(𝒢) ⟶ 𝐕(ℱ)`, the morphism of schemes over `X` induced by a morphism
 `f : ℱ ⟶ 𝒢` of quasi-coherent `𝒪_X`-modules: the morphism classified by `Sym(f)` under the
 universal property of the relative spectrum. -/
-def vectorBundleMap (f : F ⟶ G) :
-    vectorBundleOver X (F := G) ⟶ vectorBundleOver X (F := F) :=
-  haveI := isAffineHom_vectorBundleOver X (F := F)
-  (overHomEquivAlgebraHom (vectorBundleOver X (F := G)) (vectorBundleOver X (F := F))).symm
-    ((vectorBundlePushforwardIso X (F := F)).hom ≫ symmetricAlgebraSheafMap X f ≫
-      (vectorBundlePushforwardIso X (F := G)).inv)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap (f : F ⟶ G) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := G) ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F) :=
+  haveI := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := F)
+  (overHomEquivAlgebraHom (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := G)) (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F))).symm
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := F)).hom ≫ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f ≫
+      (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := G)).inv)
 
 /-- `𝐕(f)` is the morphism over `X` classified by `Sym(f)`: its canonical map on pushed-forward
 structure sheaves is `Sym(f)`, read through the two comparison isomorphisms. -/
-theorem pushforwardAlgebraMap_vectorBundleMap (f : F ⟶ G) :
-    haveI := isAffineHom_vectorBundleOver X (F := F)
-    pushforwardAlgebraMap (vectorBundleMap X f) =
-      (vectorBundlePushforwardIso X (F := F)).hom ≫ symmetricAlgebraSheafMap X f ≫
-        (vectorBundlePushforwardIso X (F := G)).inv :=
-  have := isAffineHom_vectorBundleOver X (F := F)
-  (overHomEquivAlgebraHom_apply (vectorBundleMap X f)).symm.trans
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap (f : F ⟶ G) :
+    haveI := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := F)
+    pushforwardAlgebraMap (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := F)).hom ≫ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f ≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := G)).inv :=
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := F)
+  (overHomEquivAlgebraHom_apply (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f)).symm.trans
     (Equiv.apply_symm_apply _ _)
 
 /-- `𝐕(f)` commutes with the projections `vectorBundleToBase` of the two vector bundles to `X`. -/
 @[reassoc]
-theorem vectorBundleMap_left_comp (f : F ⟶ G) :
-    (vectorBundleMap X f).left ≫ vectorBundleToBase X F = vectorBundleToBase X G :=
-  Over.w (vectorBundleMap X f)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp (f : F ⟶ G) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f).left ≫ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X F = Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X G :=
+  Over.w (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f)
 
 /-- `𝐕` is functorial: the identity induces the identity. -/
-theorem vectorBundleMap_id : vectorBundleMap X (𝟙 F) = 𝟙 (vectorBundleOver X (F := F)) := by
-  have := isAffineHom_vectorBundleOver X (F := F)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id : Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (𝟙 F) = 𝟙 (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F)) := by
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := F)
   refine eq_of_pushforwardAlgebraMap_eq ?_
-  rw [pushforwardAlgebraMap_vectorBundleMap, symmetricAlgebraSheafMap_id, Category.id_comp,
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap, Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_id, Category.id_comp,
     Iso.hom_inv_id, pushforwardAlgebraMap_id]
 
 /-- `𝐕` is functorial: a composite induces the composite, contravariantly. -/
-theorem vectorBundleMap_comp (f : F ⟶ G) (g : G ⟶ H) :
-    vectorBundleMap X (f ≫ g) = vectorBundleMap X g ≫ vectorBundleMap X f := by
-  have := isAffineHom_vectorBundleOver X (F := F)
-  have := isAffineHom_vectorBundleOver X (F := G)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp (f : F ⟶ G) (g : G ⟶ H) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (f ≫ g) = Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g ≫ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f := by
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := F)
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := G)
   refine eq_of_pushforwardAlgebraMap_eq ?_
-  rw [pushforwardAlgebraMap_vectorBundleMap, pushforwardAlgebraMap_comp,
-    pushforwardAlgebraMap_vectorBundleMap, pushforwardAlgebraMap_vectorBundleMap,
-    symmetricAlgebraSheafMap_comp]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap, pushforwardAlgebraMap_comp,
+    Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap, Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap,
+    Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_comp]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
 end VectorBundle

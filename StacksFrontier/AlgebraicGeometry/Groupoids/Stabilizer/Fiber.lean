@@ -26,9 +26,10 @@ the stabilizer at the first object.
 * [Stacks Project, Tag 04Q3](https://stacks.math.columbia.edu/tag/04Q3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 open Stacks.Groupoids
 
@@ -84,7 +85,7 @@ def stabilizerActionOnFiber {S : Scheme.{u}} (G : GroupoidScheme S)
     stabilizerActionOverPairs G
   let : f.Monoidal := Functor.Monoidal.ofChosenFiniteProducts f
   let : ModObj (fiberGroup G p) (fiberArrows G p) :=
-    Functor.LaxMonoidal.modObj f (fiberGroupGrpObj G p).toMonObj (by rfl) (by rfl)
+    CategoryTheory.Functor.LaxMonoidal.modObj f (fiberGroupGrpObj G p).toMonObj (by rfl) (by rfl)
   refine ⟨inferInstance, ?_⟩
   change Functor.LaxMonoidal.μ f (stabilizerOverPairs G) (arrowsOverPairs G) ≫
       f.map γ[stabilizerOverPairs G, arrowsOverPairs G] = _
@@ -118,8 +119,8 @@ theorem fiber_isFpqcTorsor {S : Scheme.{u}} (G : GroupoidScheme S)
       (fiberGroupGrpObj G p).toMonObj
     let _ : MonObj (fiberGroup G p) := M'
     let _ : ModObj (fiberGroup G p) (fiberArrows G p) :=
-      Functor.LaxMonoidal.modObj f M' (by rfl) (by rfl)
-    have hBridge := Functor.LaxMonoidal.mapModObj_leftSMul (M := stabilizerOverPairs G)
+      CategoryTheory.Functor.LaxMonoidal.modObj f M' (by rfl) (by rfl)
+    have hBridge := CategoryTheory.Functor.LaxMonoidal.mapModObj_leftSMul (M := stabilizerOverPairs G)
       (X := arrowsOverPairs G) f M' (by rfl) (by rfl)
     change IsIso (ModObj.leftSMul (fiberGroup G p) (fiberArrows G p))
     rw [hBridge]
@@ -163,3 +164,4 @@ theorem fiber_isFpqcTorsor {S : Scheme.{u}} (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

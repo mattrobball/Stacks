@@ -36,6 +36,7 @@ colimit of coherent modules, then `F` is the colimit of its coherent submodules.
 * [Stacks Project, Tag 07UD](https://stacks.math.columbia.edu/tag/07UD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderExtensions
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -44,13 +45,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- The property of a subobject of `F` that its underlying module is coherent. -/
@@ -77,15 +79,15 @@ noncomputable def coherentSubobjectCocone (F : Modules.{u, u} B S hS X hX) :
 /-- On a locally Noetherian algebraic space, the image in a quasi-coherent module `F` of a
 morphism from a coherent module is a coherent submodule of `F`. -/
 theorem isCoherent_imageSubobject
-    [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M F : Modules.{u, u} B S hS X hX} (f : M ⟶ F) (hM : IsCoherent B S hS X hX M)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsCoherent B S hS X hX ((imageSubobject f : Subobject F) : Modules.{u, u} B S hS X hX) := by
   have hker := isClosedUnderKernels_quasicoherentSheaves B S hS X hX
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX)
   have hcoker := isClosedUnderCokernels_quasicoherentSheaves B S hS X hX
-  have hq : ((imageSubobject f : Subobject F) :
-      Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite :=
+  have hq : (SheafOfModules.IsQuasicoherentOnSite ((imageSubobject f : Subobject F) :
+      Modules.{u, u} B S hS X hX)) :=
     isQuasicoherentOnSite_image B S hS X hX hker hcoker f hM.toIsQuasicoherentOnSite hF
   have hepi : Epi (factorThruImageSubobject f) := by
     dsimp [factorThruImageSubobject]
@@ -96,8 +98,8 @@ theorem isCoherent_imageSubobject
 /-- The coherent submodules of a quasi-coherent `𝒪_X`-module on a locally Noetherian algebraic
 space form a directed system. -/
 theorem isFiltered_coherentSubobject
-    [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] :
+    [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFiltered (CoherentSubobject B S hS X hX F) := by
   classical
   let P := coherentSubobjectProperty B S hS X hX F
@@ -132,8 +134,8 @@ theorem isFiltered_coherentSubobject
 /-- Given a filtered diagram of coherent `𝒪_X`-modules with colimit `F`, the canonical cocone of
 the coherent submodules of `F` is a colimit cocone. -/
 theorem nonempty_isColimit_coherentSubobjectCocone
-    [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+    [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (J : Type u) [instJ : SmallCategory J] [_instJ : IsFiltered J]
     (D : J ⥤ Modules.{u, u} B S hS X hX) (φ : D ⟶ (Functor.const J).obj F)
     (hD : ∀ j, IsCoherent B S hS X hX (D.obj j))
@@ -160,3 +162,4 @@ theorem nonempty_isColimit_coherentSubobjectCocone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

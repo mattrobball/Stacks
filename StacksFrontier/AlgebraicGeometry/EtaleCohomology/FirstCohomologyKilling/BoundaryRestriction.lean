@@ -46,7 +46,7 @@ variable {C : Type*} [Category* C] [Abelian C] {D : Type*} [Category* D] [Abelia
 theorem mapExactFunctor_eq_zero_iff_of_iso [HasExt.{w} C] [HasExt.{w'} D] [EnoughInjectives C]
     {L L' : C ⥤ D} [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     [L'.Additive] [PreservesFiniteLimits L'] [PreservesFiniteColimits L'] (τ : L ≅ L')
-    {X Y : C} {n : ℕ} (x : Ext.{w} X Y n) :
+    {X Y : C} {n : ℕ} (x : CategoryTheory.Abelian.Ext.{w} X Y n) :
     x.mapExactFunctor L = 0 ↔ x.mapExactFunctor L' = 0 := by
   have key : ∀ {L L' : C ⥤ D} [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
       [L'.Additive] [PreservesFiniteLimits L'] [PreservesFiniteColimits L'] (τ : L ≅ L'),
@@ -70,7 +70,7 @@ variable {X Y Z : Scheme.{u}}
 along `b ≫ a` exactly when its inverse image along `a` dies under the inverse image along
 `b`. -/
 theorem mapExactFunctor_etaleAbelianInverseImage_comp_eq_zero_iff (a : Y ⟶ X) (b : Z ⟶ Y)
-    {A B : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} {n : ℕ} (x : Ext.{u + 1} A B n) :
+    {A B : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} {n : ℕ} (x : CategoryTheory.Abelian.Ext.{u + 1} A B n) :
     (x.mapExactFunctor (etaleAbelianInverseImage.{u, 0} a)).mapExactFunctor
         (etaleAbelianInverseImage.{u, 0} b) = 0 ↔
       x.mapExactFunctor (etaleAbelianInverseImage.{u, 0} (b ≫ a)) = 0 := by
@@ -81,7 +81,7 @@ theorem mapExactFunctor_etaleAbelianInverseImage_comp_eq_zero_iff (a : Y ⟶ X) 
 /-- **Restriction along an étale morphism, in its two spellings, kills the same classes.** -/
 theorem mapExactFunctor_etaleAbelianInverseImage_eq_zero_iff_etaleRestriction (j : Y ⟶ X)
     [Etale j] {A B : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} {n : ℕ}
-    (x : Ext.{u + 1} A B n) :
+    (x : CategoryTheory.Abelian.Ext.{u + 1} A B n) :
     x.mapExactFunctor (etaleAbelianInverseImage.{u, 0} j) = 0 ↔
       x.mapExactFunctor (etaleRestriction.{u, 0} j) = 0 :=
   Stacks.ExtFunctorial.mapExactFunctor_eq_zero_iff_of_iso
@@ -127,7 +127,7 @@ theorem exists_lift_of_mapExactFunctor_etaleRestriction_eq_zero (V : X.Etale)
   have hl : l ≫ (etaleRestriction.{u, 0} V.hom).map S.g =
       (etaleRestriction.{u, 0} V.hom).map c := (Ext.mk₀_bijective _ _).1 hx₂
   let TV := etaleSiteTerminal V.left
-  let E := (smallEtaleCompose V.hom).obj TV
+  let E := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose V.hom).obj TV
   let gen := Stacks.ConstantSheaf.constantSheafSection X.smallEtaleTopology _
     (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (etaleSiteTerminal X) (ULift.up 1)
   let e := ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj

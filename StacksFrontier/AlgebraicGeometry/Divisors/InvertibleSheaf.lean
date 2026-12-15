@@ -109,7 +109,7 @@ characterisation is a `rfl`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (structureSheafHom)
+open _root_.Stacks.RingedSpaceModuleAdjunction (structureSheafHom)
 
 universe u
 

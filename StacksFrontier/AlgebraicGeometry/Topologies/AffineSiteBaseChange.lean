@@ -51,7 +51,7 @@ universe t u v w
 
 variable {C : Type v} [Category.{w} C] (L : C ⥤ AlgebraicGeometry.Scheme.{u})
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- The presheaf of commutative rings of global regular functions of a functor to schemes. -/
 abbrev rings : Cᵒᵖ ⥤ CommRingCat.{u} := L.op ⋙ Scheme.Γ

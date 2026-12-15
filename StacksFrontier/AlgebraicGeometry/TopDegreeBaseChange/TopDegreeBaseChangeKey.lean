@@ -31,7 +31,7 @@ transpose of the top-degree base change map.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedBaseChange
-open DerivedCategory RingedSpaceModuleAdjunction
+open DerivedCategory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

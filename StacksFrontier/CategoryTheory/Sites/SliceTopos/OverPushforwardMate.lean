@@ -242,7 +242,7 @@ namespace MorphismOfTopoi
 universe v v' u u'
 
 variable {E : Type u} [Category.{v} E] {D : Type u'} [Category.{v'} D]
-  (f : MorphismOfTopoi E D) (G : D) [HasPullbacks D]
+  (f : Stacks.MorphismOfTopoi E D) (G : D) [HasPullbacks D]
   [CartesianMonoidalCategory E] [CartesianMonoidalCategory D]
 
 /-- **Stacks 04H1's inverse-image square is the mate of the lower-shriek identity.**  The third
@@ -253,7 +253,7 @@ adjunctions `j_! ⊣ j⁻¹`, which are `CategoryTheory.forgetAdjToOver`, is the
 
 On underlying objects the determining counit equation is that the comparison of `f⁻¹` with binary
 products is compatible with the first projection. -/
-theorem mateEquiv_eqToHom_post_forget :
+theorem _root_.Stacks.MorphismOfTopoi.mateEquiv_eqToHom_post_forget :
     mateEquiv (forgetAdjToOver G) (forgetAdjToOver (f.inverseImage.obj G))
         (TwoSquare.mk (f.over G).inverseImage (Over.forget G)
           (Over.forget (f.inverseImage.obj G)) f.inverseImage
@@ -272,7 +272,7 @@ theorem mateEquiv_eqToHom_post_forget :
       (f.over G).inverseImage ⋙ Over.forget (f.inverseImage.obj G) ⟶
         Over.forget G ⋙ f.inverseImage).app ((toOver G).obj A) =
       𝟙 (f.inverseImage.obj (A ⊗ G)) := rfl
-  simp only [forgetAdjToOver_counit_app, MorphismOfTopoi.inverseImageCompToOverIso,
+  simp only [forgetAdjToOver_counit_app, Stacks.MorphismOfTopoi.inverseImageCompToOverIso,
     NatIso.ofComponents_inv_app, he]
   exact key.trans (Category.id_comp _).symm
 
@@ -285,7 +285,7 @@ All four functors of the square have left adjoints, so by
 `CategoryTheory.iterated_mateEquiv_conjugateEquiv` taking mates twice is taking the conjugate; the
 inner mate is `mateEquiv_eqToHom_post_forget` and the conjugate of the lower-shriek identity is
 the comparison of right adjoints that `toOverCompPushforwardIso` is defined to be. -/
-theorem mateEquiv_inverseImageCompToOverIso_inv :
+theorem _root_.Stacks.MorphismOfTopoi.mateEquiv_inverseImageCompToOverIso_inv :
     mateEquiv f.adj (f.over G).adj
         (TwoSquare.mk (toOver G) f.inverseImage (f.over G).inverseImage
           (toOver (f.inverseImage.obj G)) (f.inverseImageCompToOverIso G).inv) =

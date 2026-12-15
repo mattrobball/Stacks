@@ -110,7 +110,7 @@ through `U_1` whatever `A` is. That is exactly the division of labour in the sou
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance
@@ -180,7 +180,7 @@ theorem nonvanishingLocus_degreeSection_eq_basicOpen
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) {d : ℕ} (hd : 0 < d) (n : ℕ)
     (f : 𝒜 (n * d)) :
     Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (degreeSection 𝒜 (n * d) f) =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) f) =
       (AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) : Set (AlgebraicGeometry.Proj 𝒜)) := by
   ext x
   exact Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
@@ -190,19 +190,19 @@ variable {Y : Scheme.{u}}
 
 /-- **A morphism into `Proj A` read as a morphism into `U_1`**, available as soon as `U_1` is all
 of `Proj A`. The factorization is through the open immersion `U_1 ⟶ Proj A`. -/
-def factorThroughDegreeOpenOne (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ Proj 𝒜) :
+def factorThroughDegreeOpenOne (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ AlgebraicGeometry.Proj 𝒜) :
     Y ⟶ (degreeOpen 𝒜 1).toScheme :=
   ProjF1DegreeOneChart.opensHomEquiv (degreeOpen 𝒜 1) ⟨φ, by rw [htop]; simp⟩
 
 /-- The factorization of `factorThroughDegreeOpenOne` really is one. -/
-theorem toProj_factorThroughDegreeOpenOne (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ Proj 𝒜) :
+theorem toProj_factorThroughDegreeOpenOne (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ AlgebraicGeometry.Proj 𝒜) :
     toProj 𝒜 (factorThroughDegreeOpenOne 𝒜 htop φ) = φ :=
   congrArg Subtype.val
     ((ProjF1DegreeOneChart.opensHomEquiv (X := Y) (degreeOpen 𝒜 1)).symm_apply_apply
       ⟨φ, by rw [htop]; simp⟩)
 
 /-- Every morphism into `Proj A` factors through `U_1`, when `U_1` is everything. -/
-theorem exists_toProj_eq (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ Proj 𝒜) :
+theorem exists_toProj_eq (htop : degreeOpen 𝒜 1 = ⊤) (φ : Y ⟶ AlgebraicGeometry.Proj 𝒜) :
     ∃ φ₀ : Y ⟶ (degreeOpen 𝒜 1).toScheme, toProj 𝒜 φ₀ = φ :=
   ⟨factorThroughDegreeOpenOne 𝒜 htop φ, toProj_factorThroughDegreeOpenOne 𝒜 htop φ⟩
 
@@ -219,7 +219,7 @@ in. -/
 theorem isInvertibleModule_twistingSheafOne
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) :
     Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       (AlgebraicGeometry.Proj 𝒜).presheaf
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf _) _).mp
@@ -234,7 +234,7 @@ assertion of [Stacks, Tag 01N9] transported to `X` by `X = U_1`. -/
 theorem exists_mem_nonvanishingLocus_degreeSection
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) (x : ProjectiveSpectrum.top 𝒜) :
     ∃ f : 𝒜 1, x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) (degreeSection 𝒜 1 f) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 1 f) := by
   have hx := (degreeOpen_one_eq_top 𝒜 hgen).ge (Opens.mem_top x)
   obtain ⟨f, hf⟩ := Opens.mem_iSup.mp hx
   exact ⟨f, mem_nonvanishingLocus_degreeSection 𝒜 (one_mul 1).symm f
@@ -244,14 +244,14 @@ theorem exists_mem_nonvanishingLocus_degreeSection
 
 /-- **`φ⁎𝒪_X(1)`** for a morphism `φ` into the whole of `Proj A`. -/
 abbrev pullbackTwistOne (φ : Y ⟶ AlgebraicGeometry.Proj 𝒜) : Y.Modules :=
-  (Scheme.Modules.pullback φ).obj (twistingSheaf 𝒜 ((1 : ℕ) : ℤ))
+  (Scheme.Modules.pullback φ).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 : ℕ) : ℤ))
 
 /-- **The pullback along `φ` of the global section of `𝒪_X(1)` attached to a degree-one element.**
 For a `φ` factoring through `U_1` this is
 `Stacks.AlgebraicGeometry.ProjChartAlphaInstance.pullbackDegreeSection`. -/
 def pullbackSectionOne (φ : Y ⟶ AlgebraicGeometry.Proj 𝒜) (f : 𝒜 1) :
     Γ(pullbackTwistOne 𝒜 φ, ⊤) :=
-  pullbackSectionHom φ (twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) ⊤ ⊤ (by simp) (degreeSection 𝒜 1 f)
+  pullbackSectionHom φ (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) ⊤ ⊤ (by simp) (ProjectiveSpectrum.Proj.degreeSection 𝒜 1 f)
 
 variable {L : Y.Modules} [Stacks.Ample.IsInvertibleModule Y L]
 

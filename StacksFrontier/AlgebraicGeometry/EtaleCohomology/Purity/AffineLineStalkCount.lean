@@ -336,8 +336,8 @@ theorem natCard_stalk_comp_snd_of_isSepClosed [IsSepClosed F] {Ω : Type u} [Fie
   let e' := pullback.snd s (j ≫ πF)
   let h := SeparableBaseChange.baseChangeMap πF j s
   have sq := SeparableBaseChange.isPullback_baseChangeMap πF j s
-  have : UniversalHomeomorphism f' := universalHomeomorphism_pullback_snd s πF
-  have : UniversalHomeomorphism e' := universalHomeomorphism_pullback_snd s (j ≫ πF)
+  have : AlgebraicGeometry.UniversalHomeomorphism f' := universalHomeomorphism_pullback_snd s πF
+  have : AlgebraicGeometry.UniversalHomeomorphism e' := universalHomeomorphism_pullback_snd s (j ≫ πF)
   have := isEquivalence_smallEtalePushforwardAb_of_universalHomeomorphism f'
   let μ := Stacks.Kummer.rootsOfUnitySheaf.{u, 0} (punctured F).toScheme N
   have hb := isIso_higherBaseChangeMapAb_app_of_universalHomeomorphism e' j (𝟙 _) rfl (e' ≫ j)
@@ -346,10 +346,10 @@ theorem natCard_stalk_comp_snd_of_isSepClosed [IsSepClosed F] {Ω : Type u} [Fie
       (smallEtalePushforwardAb f').obj (((smallEtalePushforwardAb h).rightDerived 1).obj
         ((smallEtalePullbackAb e').obj μ)) :=
     ((smallEtalePullbackAbIdOf (𝟙 _) rfl).app _).symm ≪≫ @asIso _ _ _ _ _ hb ≪≫
-      (Functor.rightDerivedIsoOfNatIso (eqToIso (congrArg smallEtalePushforwardAb sq.w.symm))
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (eqToIso (congrArg smallEtalePushforwardAb sq.w.symm))
         1).app _ ≪≫
-      (Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso h f').symm 1).app _ ≪≫
-      ((smallEtalePushforwardAb h).rightDerivedCompIso (smallEtalePushforwardAb f') 1).app _
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso h f').symm 1).app _ ≪≫
+      ((CategoryTheory.Functor.rightDerivedCompIso (smallEtalePushforwardAb h) (smallEtalePushforwardAb f') 1)).app _
   have : IsIso ((smallEtaleAdjunctionAb f').counit.app (((smallEtalePushforwardAb h).rightDerived
       1).obj ((smallEtalePullbackAb e').obj μ))) := inferInstance
   rw [natCard_eq_of_iso ((smallEtaleStalkAb _).mapIso eR)]

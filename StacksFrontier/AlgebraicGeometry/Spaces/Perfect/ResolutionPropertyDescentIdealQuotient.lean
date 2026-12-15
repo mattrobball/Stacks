@@ -73,16 +73,18 @@ quasi-compact and quasi-separated, only its local Noetherianity is used.
   spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -105,11 +107,11 @@ along the finite morphism `π` is a coherent `𝒪_X`-module. -/
 theorem isCoherent_modulePushforwardIdeal (hX : IsNoetherian B S hS hZ X.obj) :
     IsCoherent B S hS X.obj X.property (modulePushforwardIdeal B S hS hZ X hqc hqs D) := by
   have hYN : HasEtaleLocalProperty B S hS D.Y.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS D.Y.property X.property D.π
       (isLocallyOfFiniteType_of_isFinite B S hS D.Y.property X.property D.isFinite_π) hX.2.2
   have : Fact (HasEtaleLocalProperty B S hS D.Y.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hYN⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hYN⟩
   have hIcoh : SheafOfModules.IsCoherentOnSite D.I.toSheafOfModules :=
     isCoherentOnSite_of_isCartesian_of_isLocallyNoetherian B S hS D.Y.obj D.Y.property
       D.I.toSheafOfModules
@@ -148,3 +150,4 @@ theorem exists_isFiniteLocallyFreeOnSite_epi_modulePushforwardIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

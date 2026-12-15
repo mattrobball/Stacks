@@ -118,7 +118,7 @@ Affineness of the diagonal is spelled, as everywhere in this repository, as affi
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
@@ -241,7 +241,7 @@ theorem isIso_kunnethMapOfSheavesScheme [IsAffine S] [CompactSpace X] [CompactSp
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
     (κ : GlobalCupProduct S.toRingedSpace) (F : X.Modules) (G : Y.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (_hF : IsFlatOver a.toLRSHom.toShHom F) (_hG : IsFlatOver b.toLRSHom.toShHom G)
+    (_hF : AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom F) (_hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G)
     (hκ : IsIso (κ.app ((derivedPushforward a.toLRSHom.toShHom).obj (singleD F),
       (derivedPushforward b.toLRSHom.toShHom).obj (singleD G))))
     (hrel : IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap a.toLRSHom.toShHom
@@ -270,7 +270,7 @@ theorem isIso_kunnethMapOfSheavesScheme_of_projectionFormulas_of_baseChange [IsA
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
     (κ : GlobalCupProduct S.toRingedSpace) (F : X.Modules) (G : Y.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (hF : IsFlatOver a.toLRSHom.toShHom F) (hG : IsFlatOver b.toLRSHom.toShHom G)
+    (hF : AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom F) (hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G)
     (hκ : IsIso (κ.app ((derivedPushforward a.toLRSHom.toShHom).obj (singleD F),
       (derivedPushforward b.toLRSHom.toShHom).obj (singleD G))))
     (hcoh : Stacks.Cohomology.DerivedKunneth.PullbackTensorComparisonComp

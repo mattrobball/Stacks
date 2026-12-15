@@ -48,53 +48,53 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /- Instance search for this binary product otherwise times out exploring limits in
 `Cᵒᵖ ⥤ RingCat`. -/
-local instance : HasBinaryProducts (Sheaf J (Type w)) := inferInstance
+local instance _root_.Stacks.CategoryTheory.Sheaf.instHasBinaryProductsType_stacksFrontier : HasBinaryProducts (Sheaf J (Type w)) := inferInstance
 
-noncomputable local instance : HasBinaryProduct (ringSheaf R) (ringSheaf R) :=
+noncomputable local instance _root_.Stacks.CategoryTheory.Sheaf.instHasBinaryProductTypeRingSheaf : HasBinaryProduct (Stacks.CategoryTheory.Sheaf.ringSheaf R) (Stacks.CategoryTheory.Sheaf.ringSheaf R) :=
   HasLimitsOfShape.has_limit _
 
 /-- A morphism to the ring sheaf which factors through the terminal object by the zero map is
 sent to the transported zero. -/
-private theorem map_eq_ringZeroObj_of_eq {X : Sheaf J (Type w)} {g : X ⟶ ringSheaf R}
-    (hg : g = terminal.from X ≫ ringZeroHom R) (x : P.obj X) : P.map g x = ringZeroObj R P := by
+private theorem _root_.Stacks.CategoryTheory.Sheaf.map_eq_ringZeroObj_of_eq {X : Sheaf J (Type w)} {g : X ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R}
+    (hg : g = terminal.from X ≫ Stacks.CategoryTheory.Sheaf.ringZeroHom R) (x : P.obj X) : P.map g x = Stacks.CategoryTheory.Sheaf.ringZeroObj R P := by
   have h := congrArg (fun m => P.map m x) hg
-  simp only [P.map_comp_apply, map_terminalFrom_apply] at h
+  simp only [P.map_comp_apply, Stacks.CategoryTheory.Functor.map_terminalFrom_apply] at h
   exact h
 
 /-- **A product of two transported sections pulled back from a square zero family vanishes.**
 If the values of `κ : N ⟶ 𝒪` multiply to zero on every object of the site, then the values of
 `P κ` multiply to zero in the ring structure transported to `P 𝒪` along a
 finite-product-preserving functor `P` to types. -/
-theorem ringMulObj_map_eq_zero {N : Sheaf J (Type w)} (κ : N ⟶ ringSheaf R)
-    (hκ : ∀ (U : Cᵒᵖ) (s s' : (sectionsFunctor J U).obj N),
-      (sectionsFunctor J U).map κ s * (sectionsFunctor J U).map κ s' = 0)
+theorem _root_.Stacks.CategoryTheory.Sheaf.ringMulObj_map_eq_zero {N : Sheaf J (Type w)} (κ : N ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)
+    (hκ : ∀ (U : Cᵒᵖ) (s s' : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).obj N),
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map κ s * (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map κ s' = 0)
     (x y : P.obj N) :
-    ringMulObj R P (P.map κ x) (P.map κ y) = ringZeroObj R P := by
-  have hmor : prod.lift (prod.fst ≫ κ) (prod.snd ≫ κ) ≫ ringMulHom R =
-      terminal.from (N ⨯ N) ≫ ringZeroHom R := by
-    refine hom_ext_sections fun U s => ?_
+    Stacks.CategoryTheory.Sheaf.ringMulObj R P (P.map κ x) (P.map κ y) = Stacks.CategoryTheory.Sheaf.ringZeroObj R P := by
+  have hmor : prod.lift (prod.fst ≫ κ) (prod.snd ≫ κ) ≫ Stacks.CategoryTheory.Sheaf.ringMulHom R =
+      terminal.from (N ⨯ N) ≫ Stacks.CategoryTheory.Sheaf.ringZeroHom R := by
+    refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
     simp [hκ]
-  simpa [ringMulObj, map_lift_apply] using map_eq_ringZeroObj_of_eq R P hmor (prodObjMk x y)
+  simpa [Stacks.CategoryTheory.Sheaf.ringMulObj, Stacks.CategoryTheory.Functor.map_lift_apply] using Stacks.CategoryTheory.Sheaf.map_eq_ringZeroObj_of_eq R P hmor (Stacks.CategoryTheory.Functor.prodObjMk x y)
 
 /-- **A family killed by a map of sheaves of rings stays killed after transport.**  If the values
 of `κ : N ⟶ 𝒪` are killed by `q : 𝒪 ⟶ 𝒪'`, then the values of `P κ` are killed by `P q` in the
 transported ring structures. -/
-theorem ringObj_map_map_eq_zero {R' : Sheaf J RingCat.{w}} {N : Sheaf J (Type w)}
-    (κ : N ⟶ ringSheaf R) (q : ringSheaf R ⟶ ringSheaf R')
-    (hκ : ∀ (U : Cᵒᵖ) (s : (sectionsFunctor J U).obj N),
-      (sectionsFunctor J U).map q ((sectionsFunctor J U).map κ s) = 0)
+theorem _root_.Stacks.CategoryTheory.Sheaf.ringObj_map_map_eq_zero {R' : Sheaf J RingCat.{w}} {N : Sheaf J (Type w)}
+    (κ : N ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) (q : Stacks.CategoryTheory.Sheaf.ringSheaf R ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R')
+    (hκ : ∀ (U : Cᵒᵖ) (s : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).obj N),
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map q ((Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map κ s) = 0)
     (u : P.obj N) :
-    P.map q (P.map κ u) = ringZeroObj R' P := by
-  have hmor : κ ≫ q = terminal.from N ≫ ringZeroHom R' := by
-    refine hom_ext_sections fun U s => ?_
+    P.map q (P.map κ u) = Stacks.CategoryTheory.Sheaf.ringZeroObj R' P := by
+  have hmor : κ ≫ q = terminal.from N ≫ Stacks.CategoryTheory.Sheaf.ringZeroHom R' := by
+    refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
     simp [hκ]
-  simpa using map_eq_ringZeroObj_of_eq R' P hmor u
+  simpa using Stacks.CategoryTheory.Sheaf.map_eq_ringZeroObj_of_eq R' P hmor u
 
 end CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory.Sheaf Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory.Sheaf Stacks.Sheaves.ToposPullback
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -110,8 +110,8 @@ theorem mul_eq_zero_of_mem_range_pushforward_map
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
     (A : Sheaf J CommRingCat.{w}) {N : Sheaf J (Type w)}
     (κ : N ⟶ CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A))
-    (hκ : ∀ (U : Cᵒᵖ) (s s' : (sectionsFunctor J U).obj N),
-      (sectionsFunctor J U).map κ s * (sectionsFunctor J U).map κ s' = 0)
+    (hκ : ∀ (U : Cᵒᵖ) (s s' : (CategoryTheory.Sheaf.sectionsFunctor J U).obj N),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map κ s * (CategoryTheory.Sheaf.sectionsFunctor J U).map κ s' = 0)
     (V : Dᵒᵖ) (x y : ((pushforwardCommRingFunctor f).obj A).obj.obj V)
     (hx : ∃ s : (f.pushforward.obj N).obj.obj V, (f.pushforward.map κ).hom.app V s = x)
     (hy : ∃ s : (f.pushforward.obj N).obj.obj V, (f.pushforward.map κ).hom.app V s = y) :
@@ -120,8 +120,8 @@ theorem mul_eq_zero_of_mem_range_pushforward_map
   obtain ⟨s', hs'⟩ := hy
   subst hs
   subst hs'
-  exact ringMulObj_map_eq_zero (Stacks.SheafOfModules.Tensor.ringSheaf A)
-    (f.pushforward ⋙ sectionsFunctor K V) κ hκ s s'
+  exact CategoryTheory.Sheaf.ringMulObj_map_eq_zero (Stacks.SheafOfModules.Tensor.ringSheaf A)
+    (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor K V) κ hκ s s'
 
 /-- **A family killed by a map of sheaves of commutative rings stays killed in a direct image.**
 If the values of `κ : N ⟶ A` are killed by `q : A ⟶ A'`, then the values of `f_*κ` are killed by
@@ -130,18 +130,18 @@ theorem pushforward_map_apply_eq_zero_of_mem_range
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
     {A A' : Sheaf J CommRingCat.{w}} (q : A ⟶ A') {N : Sheaf J (Type w)}
     (κ : N ⟶ CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf A))
-    (hκ : ∀ (U : Cᵒᵖ) (s : (sectionsFunctor J U).obj N),
-      (q.hom.app U).hom ((sectionsFunctor J U).map κ s) = 0)
+    (hκ : ∀ (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj N),
+      (q.hom.app U).hom ((CategoryTheory.Sheaf.sectionsFunctor J U).map κ s) = 0)
     (V : Dᵒᵖ) (u : (f.pushforward.obj N).obj.obj V) :
     (((pushforwardCommRingFunctor f).map q).hom.app V).hom
         ((f.pushforward.map κ).hom.app V u) = 0 := by
   have hq := forgetCommRingSheaf_map_pullbackCommRingSheafMap K f.pushforward q
   have hfun : ∀ z, (((pushforwardCommRingFunctor f).map q).hom.app V).hom z =
-      (f.pushforward ⋙ sectionsFunctor K V).map
+      (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor K V).map
         ((sheafCompose J (forget RingCat.{w})).map ((Stacks.forgetCommRingSheaf J).map q)) z :=
     fun z => congrArg (fun m => (m.hom.app V).hom z) hq
-  exact (hfun _).trans (ringObj_map_map_eq_zero (Stacks.SheafOfModules.Tensor.ringSheaf A)
-    (f.pushforward ⋙ sectionsFunctor K V) κ
+  exact (hfun _).trans (CategoryTheory.Sheaf.ringObj_map_map_eq_zero (Stacks.SheafOfModules.Tensor.ringSheaf A)
+    (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor K V) κ
     ((sheafCompose J (forget RingCat.{w})).map ((Stacks.forgetCommRingSheaf J).map q)) hκ u)
 
 end Stacks.Sheaves.ToposPushforward

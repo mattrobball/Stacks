@@ -125,9 +125,10 @@ as a hypothesis.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall
@@ -156,10 +157,11 @@ theorem map_hom_app_of_eq_trans {F G H : CC ⥤ DD} (I : F ≅ H) (α : F ≅ G)
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W : AlgebraicSpaces B S hS} (τ : V ⟶ W)
 
 /-! ### The unit of étale restriction of modules, split -/
@@ -184,20 +186,20 @@ This is the first of the four steps of the comparison of that unit with the unit
 done". -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app_comp
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS W.obj W.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
           (AlgebraicGeometry.Space.structureRingSheaf B S hS W)).map
         ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F) =
-      (Sheaf.moduleSheafFunctor.{u, u, u + 1}
+      (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
             (AlgebraicGeometry.Space.structureRingSheaf B S hS W)).map
           ((modulePullbackAdjunction B S hS τ).unit.app F) ≫
         (smallEtaleDirectImage B S hS τ).map
-          ((Sheaf.moduleSheafFunctor.{u, u, u + 1}
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
             (AlgebraicGeometry.Space.structureRingSheaf B S hS V)).map
               ((modulePullbackIsoEtaleModulePullback B S hS τ hτ).hom.app F)) :=
-  (congrArg (Sheaf.moduleSheafFunctor.{u, u, u + 1}
+  (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
         (AlgebraicGeometry.Space.structureRingSheaf B S hS W)).map
       (etaleModulePullbackAdjunction_unit_app B S hS τ hτ F)).trans
-    ((Sheaf.moduleSheafFunctor.{u, u, u + 1}
+    ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
       (AlgebraicGeometry.Space.structureRingSheaf B S hS W)).map_comp _ _)
 
 /-! ### The set-level unit as a transpose -/
@@ -223,3 +225,4 @@ theorem homEquiv_smallToposMorphismTypeU_inverseImageIso_hom_app (hτ : IsEtale 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

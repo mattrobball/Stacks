@@ -74,9 +74,10 @@ deformation object and the corresponding object of a predeformation category, wh
 
 * [Stacks Project, Tag 0CXM](https://stacks.math.columbia.edu/tag/0CXM)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.BaseChange
 
@@ -109,7 +110,7 @@ attribute [local implicit_reducible]
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
     (AlgebraicGeometry.BigFppfOver B S hS))
 
 attribute [local instance] schemeCutoff_isClosedUnderIsomorphisms
@@ -299,7 +300,7 @@ private lemma overPost_injective_obj
 
 private lemma reflectsIsomorphisms_of_isFiberedInGroupoids
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-    (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) : p.ReflectsIsomorphisms where
+    (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : p.ReflectsIsomorphisms where
   reflects f hf := by
     let := hf
     let := hp.isStronglyCartesian_homLift (p.map f) f
@@ -408,7 +409,7 @@ private theorem isSmooth_comp_basedEquivalence
     {𝓧 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓨 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓩 : BasedCategory.{v₃, u₃} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
-    (E : BasedCategory.Equivalence 𝓧 𝓨)
+    (E : CategoryTheory.BasedCategory.Equivalence 𝓧 𝓨)
     (g : BasedFunctor 𝓨 𝓩)
     (hg : Deformation.IsSmooth g) :
     Deformation.IsSmooth (BasedFunctor.comp E.functor g) := by
@@ -445,7 +446,7 @@ private theorem isSmooth_of_comp_basedEquivalence
     {𝓧 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓨 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓩 : BasedCategory.{v₃, u₃} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
-    (E : BasedCategory.Equivalence 𝓧 𝓨)
+    (E : CategoryTheory.BasedCategory.Equivalence 𝓧 𝓨)
     (g : BasedFunctor 𝓨 𝓩)
     (h : Deformation.IsSmooth (BasedFunctor.comp E.functor g)) :
     Deformation.IsSmooth g := by
@@ -494,7 +495,7 @@ private theorem isSmooth_basedEquivalence
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
     {𝓧 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓨 : BasedCategory.{v₁, u₁} (Deformation.ArtinianLocalAlgCat.{u, v, w} Λ k)}
-    (E : BasedCategory.Equivalence 𝓧 𝓨) : Deformation.IsSmooth E.functor := by
+    (E : CategoryTheory.BasedCategory.Equivalence 𝓧 𝓨) : Deformation.IsSmooth E.functor := by
   simpa only [BasedFunctor.comp_id] using
     isSmooth_comp_basedEquivalence E (BasedFunctor.id 𝓨)
       (isSmooth_id_basedCategory 𝓨)
@@ -505,26 +506,26 @@ public abbrev BaseChangeEquivalence
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u) :=
-  letI : Category (TwoFibreProductOver (Over.map V.hom)
+  letI : Category (CategoryTheory.TwoFibreProductOver (Over.map V.hom)
     (Over.forget U) 𝒳.val.p y
-    (Functor.TwoYoneda.liftBased 𝒳.val.p
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor) :=
-      TwoFibreProductOver.instCategory
+      CategoryTheory.TwoFibreProductOver.instCategory
   StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map V.hom)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
       (Over.forget U) 𝒳.val.p y
-      (Functor.TwoYoneda.liftBased 𝒳.val.p
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor)
-    (presheafOfCategories (F ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
 
 @[instance_reducible] private def baseChangeProductCategory
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj) :
-    Category (TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-      (Functor.TwoYoneda.liftBased 𝒳.val.p
+    Category (CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor) :=
-  TwoFibreProductOver.instCategory
+  CategoryTheory.TwoFibreProductOver.instCategory
 
 attribute [local instance] baseChangeProductCategory
 
@@ -533,15 +534,15 @@ exactly a restriction of sections along that map. -/
 private lemma exists_section_of_homLift
     {C : Type u₁} [Category.{v₁} C] (F : Cᵒᵖ ⥤ Type u₂)
     {A D : C} (f : A ⟶ D) (a : F.obj (Opposite.op A))
-    (z : (presheafOfCategories (F ⋙ typeToCat)).obj)
-    (g : (⟨A, Discrete.mk a⟩ : (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ z)
-    (hg : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift f g) :
+    (z : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
+    (g : (⟨A, Discrete.mk a⟩ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ z)
+    (hg : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift f g) :
     ∃ b : F.obj (Opposite.op D), F.map f.op b = a := by
   have hz : z.base = D := IsHomLift.codomain_eq
-    (presheafOfCategories (F ⋙ typeToCat)).p f g
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p f g
   subst D
   have hf : f = g.base := IsHomLift.eq_of_isHomLift
-    (presheafOfCategories (F ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
     (a := ⟨A, Discrete.mk a⟩) (b := z) f g
   subst f
   exact ⟨z.fiber.as, (Discrete.eq_of_hom g.fiber).symm⟩
@@ -552,15 +553,15 @@ private lemma exists_section_of_equivalenceOver_lift
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type u₃)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {A B : C} (f : A ⟶ B) (a : F.obj (Opposite.op A)) (z : D)
     (g : e.inv.functor.obj ⟨A, Discrete.mk a⟩ ⟶ z)
     (hg : p.IsHomLift f g) :
     ∃ b : F.obj (Opposite.op B), F.map f.op b = a := by
-  let q := (presheafOfCategories (F ⋙ typeToCat)).p
+  let q := (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
   let E : BasedFunctor (BasedCategory.ofFunctor p) (BasedCategory.ofFunctor q) :=
     ⟨e.hom.functor, e.hom.w⟩
-  let t : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨A, Discrete.mk a⟩
+  let t : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨A, Discrete.mk a⟩
   have hε : q.IsHomLift (𝟙 A) (e.counitIso.hom.app t) :=
     e.isHomLift_counitIso_hom_app t
   have hε' : q.IsHomLift (𝟙 A) (e.counitIso.inv.app t) := by
@@ -587,7 +588,7 @@ private lemma exists_baseChange_section_of_lift
     {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A))
     (R : Over U) (hR : R.left = (Over.map V.hom).obj D)
-    (j : y.obj D ≅ (Functor.TwoYoneda.liftBased 𝒳.val.p
+    (j : y.obj D ≅ (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).obj R)
     (hj : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj D)) j.hom)
     (r : (e.inv.functor.obj ⟨A, Discrete.mk a⟩).y ⟶ R)
@@ -600,16 +601,16 @@ private lemma exists_baseChange_section_of_lift
       let P := e.inv.functor.obj ⟨A, Discrete.mk a⟩
       let hP : P.x = A := Functor.congr_obj e.inv.w ⟨A, Discrete.mk a⟩
       y.map (eqToHom hP ≫ f) ≫ j.hom = P.iso.hom ≫
-        (Functor.TwoYoneda.liftBased 𝒳.val.p
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
           𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map r) :
     ∃ b : F.obj (Opposite.op D), F.map f.op b = a := by
   let P := e.inv.functor.obj ⟨A, Discrete.mk a⟩
   have hP : P.x = A := Functor.congr_obj e.inv.w ⟨A, Discrete.mk a⟩
-  let Q : TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-      (Functor.TwoYoneda.liftBased 𝒳.val.p
+  let Q : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor :=
     ⟨(Over.map V.hom).obj D, D, R, rfl, hR, j, hj⟩
-  let g : P ⟶ Q := TwoFibreProductOver.Hom.mk' (eqToHom hP ≫ f) r
+  let g : P ⟶ Q := CategoryTheory.TwoFibreProductOver.Hom.mk' (eqToHom hP ≫ f) r
     (by
       change eqToHom P.hy.symm ≫ r.left ≫ eqToHom hR =
         eqToHom P.hx.symm ≫ (Over.map V.hom).map (eqToHom hP ≫ f) ≫ eqToHom rfl
@@ -630,7 +631,7 @@ private lemma exists_baseChange_section_of_commuting_lift
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
     {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) (R : Over U)
-    (j : y.obj D ≅ (Functor.TwoYoneda.liftBased 𝒳.val.p
+    (j : y.obj D ≅ (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).obj R)
     (hj : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj D)) j.hom)
     (r : (e.inv.functor.obj ⟨A, Discrete.mk a⟩).y ⟶ R)
@@ -638,10 +639,10 @@ private lemma exists_baseChange_section_of_commuting_lift
       let P := e.inv.functor.obj ⟨A, Discrete.mk a⟩
       let hP : P.x = A := Functor.congr_obj e.inv.w ⟨A, Discrete.mk a⟩
       y.map (eqToHom hP ≫ f) ≫ j.hom = P.iso.hom ≫
-        (Functor.TwoYoneda.liftBased 𝒳.val.p
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
           𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map r) :
     ∃ b : F.obj (Opposite.op D), F.map f.op b = a := by
-  let L := Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+  let L := CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
   let P := e.inv.functor.obj ⟨A, Discrete.mk a⟩
   have hP : P.x = A := Functor.congr_obj e.inv.w ⟨A, Discrete.mk a⟩
   have hR : R.left = (Over.map V.hom).obj D :=
@@ -678,7 +679,7 @@ private lemma exists_baseChange_section_of_slice_lift
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    (c : 𝒳.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒳.val.p))
     {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) (R : Over U)
     (j : y.obj D ≅ (c.sliceFunctor ⟨x, hx⟩).obj R)
@@ -716,13 +717,13 @@ private lemma exists_baseChange_section_of_slice_lift
   apply exists_baseChange_section_of_commuting_lift B S hS 𝒳 U V x hx y hy F e f a R
     (j ≪≫ (α.app R).symm) hjα r
   change y.map (eqToHom hP ≫ f) ≫ (j.hom ≫ (α.app R).inv) =
-    P.iso.hom ≫ (Functor.TwoYoneda.liftBased 𝒳.val.p
+    P.iso.hom ≫ (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map r
   apply (cancel_mono (α.app R).hom).mp
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have hn := α.hom.naturality r
   change y.map (eqToHom hP ≫ f) ≫ j.hom =
-    P.iso.hom ≫ ((Functor.TwoYoneda.liftBased 𝒳.val.p
+    P.iso.hom ≫ ((CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map r ≫ α.hom.app R)
   rw [hn]
   convert hcomm using 1
@@ -737,7 +738,7 @@ private lemma exists_baseChange_section_of_deformation_lift
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 (𝒳.val.p.obj x) V x rfl y F)
-    (c : 𝒳.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒳.val.p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (t : Over (𝒳.val.p.obj x))
     (ht : (Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion).obj t =
@@ -832,7 +833,7 @@ private lemma exists_baseChange_section_of_deformation_objects
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 (𝒳.val.p.obj x) V x rfl y F)
-    (c : 𝒳.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒳.val.p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (t : Over (𝒳.val.p.obj x))
     (ht : (Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion).obj t =
@@ -895,3 +896,4 @@ private lemma exists_baseChange_section_of_deformation_objects
 end Deformation.Artin.BaseChange
 
 end
+end Stacks

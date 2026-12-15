@@ -60,9 +60,10 @@ rings above".
 * [Stacks Project, Tag 07PJ](https://stacks.math.columbia.edu/tag/07PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -155,3 +156,4 @@ theorem exists_isDualizingComplex_ubiquity :
 end Dualizing
 
 end
+end Stacks

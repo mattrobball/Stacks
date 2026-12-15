@@ -50,8 +50,8 @@ theorem epi_rightDerived_map_g (n : ℕ) (h' : IsZero ((Q.rightDerived (n + 1)).
     Epi ((Q.rightDerived n).map S.g) := by
   have hepi : Epi (HomologicalComplex.homologyMap (H.mapSequence Q).g n) :=
     (ShortComplex.exact_iff_epi _
-      ((h'.of_iso (H.J₁.isoRightDerivedObj' Q (n + 1)).symm).eq_of_tgt _ 0)).1
-      ((H.shortExact_mapSequence Q).homology_exact₃ n (n + 1) (ComplexShape.up_rel_succ n))
+      ((h'.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1))).symm).eq_of_tgt _ 0)).1
+      ((H.shortExact_mapSequence Q).homology_exact₃ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
   rw [H.rightDerived_map_g Q n]
   infer_instance
 

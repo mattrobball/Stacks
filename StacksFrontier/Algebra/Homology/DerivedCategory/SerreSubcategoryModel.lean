@@ -44,9 +44,10 @@ on the localization by `HomologicalComplex.homologyFunctor`, and
 leaves a model to instance search.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w z v u
 
@@ -120,3 +121,4 @@ theorem derivedCategoryBModelEquiv_functor_additive (B : ObjectProperty A)
 end StacksDraft.DerivedModel
 
 end
+end Stacks

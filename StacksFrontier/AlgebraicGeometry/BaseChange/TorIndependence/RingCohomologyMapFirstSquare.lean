@@ -22,15 +22,17 @@ cohomology of `P ⊗_A (A ⊗_R F)`.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CochainComplex.ExtendScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -56,7 +58,7 @@ def restrictScalarsLargeIso (φ : R →+* A) :
 /-- **The chain-level model of `Hⁿ((-)|_R ⊗ᴸ_R R')`.** For a K-flat resolution `F → R'` over `R`
 and `E = A ⊗_R F`, on complexes of `A`-modules `Hⁿ(Q(P)|_R ⊗ᴸ_R R') ≅ Hⁿ(P ⊗_A E)|_R`. -/
 def baseChangeHomologyModel (f : R →+* A) (g : R →+* R')
-    (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat)
+    (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F))
     (q : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of R' R'))) [QuasiIso q] (n : ℤ) :
     DerivedCategory.Q ⋙ (ModuleCat.restrictScalars.{u} f).mapDerivedCategory ⋙
@@ -79,7 +81,7 @@ def baseChangeHomologyModel (f : R →+* A) (g : R →+* R')
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (tensorRight ((mapCochainComplex f).obj F))
       (Functor.isoWhiskerRight (restrictScalarsLargeIso f).symm _ ≪≫
-        (ModuleCat.restrictScalars.{u} f).mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n)
+        (CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.restrictScalars.{u} f) (ComplexShape.up ℤ) n))
 
 /-- **Flat base change on the `A`-side (the core of Stacks 0DJ8, step (c)).** For ring maps
 `f : R → A`, `g : R → R'`, a flat `A`-algebra `A₁` and `K ∈ D(A)`, the map
@@ -171,3 +173,4 @@ end FirstSquare
 end RingTheory.TorIndependence
 
 end
+end Stacks

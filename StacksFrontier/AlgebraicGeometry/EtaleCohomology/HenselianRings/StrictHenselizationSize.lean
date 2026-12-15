@@ -31,20 +31,22 @@ scheme `X` of the site.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **The étale local ring is no larger than the scheme.** The cardinality of the étale local ring
 of `S` at a geometric point is at most the size of `S`. -/
-theorem cardinalMk_etaleLocalRing_le_size : #(etaleLocalRing B S hS s) ≤ S.size := by
+theorem cardinalMk_etaleLocalRing_le_size : #(etaleLocalRing B S hS s) ≤ (AlgebraicGeometry.Scheme.size S) := by
   set A := S.presheaf.stalk (s.hom (closedPoint s.residueField))
   set T := geometricHenselizationTower S s
-  have hA : #A ≤ S.size := Scheme.mk_stalk_le_size S _
+  have hA : #A ≤ (AlgebraicGeometry.Scheme.size S) := Scheme.mk_stalk_le_size S _
   have hκA : #(ResidueField A) ≤ #A :=
     mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := maximalIdeal A))
   have hsep : #(separableClosure (ResidueField A) s.residueField) ≤ max #(ResidueField A) ℵ₀ :=
@@ -55,7 +57,7 @@ theorem cardinalMk_etaleLocalRing_le_size : #(etaleLocalRing B S hS s) ≤ S.siz
   have hsh : #T.strictHenselization ≤ max (max #A #(ResidueField T.strictHenselization)) ℵ₀ :=
     IsLocalRing.IsHenselization.cardinalMk_le_max
       (L := separableClosure (ResidueField A) s.residueField)
-  have h0 : ℵ₀ ≤ S.size := S.aleph0_le_size
+  have h0 : ℵ₀ ≤ (AlgebraicGeometry.Scheme.size S) := (AlgebraicGeometry.Scheme.aleph0_le_size S)
   rw [← mk_congr (etaleLocalRingEquivStrictHenselization B S hS s).toEquiv]
   refine hsh.trans (max_le (max_le hA ?_) h0)
   rw [hres]
@@ -69,3 +71,4 @@ theorem contains_strictHenselization : B.Contains (strictHenselization B S hS s)
     ((cardinalMk_etaleLocalRing_le_size B S hS s).trans (self_le_power _ one_le_aleph0))
 
 end AlgebraicGeometry
+end Stacks

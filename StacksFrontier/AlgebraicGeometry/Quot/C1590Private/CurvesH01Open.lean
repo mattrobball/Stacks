@@ -28,13 +28,15 @@ Stacks 0E0E for the property "`f_*𝒪_X = 𝒪_S` universally", given two hypot
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
   (hopen : IsOpenCurvesLocus B hZ (CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ))
@@ -58,3 +60,4 @@ theorem isOpenCurvesLocus_hasUniversallyBijectiveGlobalFunctions_of :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

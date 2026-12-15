@@ -70,9 +70,10 @@ sequence of complexes and its middle bicone.
 * [Stacks Project, Tag 08BW](https://stacks.math.columbia.edu/tag/08BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open InverseSequence
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -241,36 +242,37 @@ end Bijective
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Duality.OpenImmersion (derivedRestrict derivedRestrictPushforwardAdjunction)
 open Stacks.Duality.Coherator (pushRestrictFunctor)
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 section Pushforward
 
 /-- **A K-injective complex computes `Rf_*`**, at the standard model: the unit of the total right
 derived functor of direct image is invertible at a K-injective complex
 ([Stacks, Tag 070K]). -/
-public lemma isIso_totalRightDerivedUnit_pushforward {Y : Scheme.{u}} (g : Y ⟶ X)
+public lemma isIso_totalRightDerivedUnit_pushforward {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
     (J : CochainComplex Y.Modules ℤ) [J.IsKInjective] :
     IsIso (((Stacks.Duality.homotopyPushforward g).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso Y.Modules (ComplexShape.up ℤ))).app
         ((HomotopyCategory.quotient Y.Modules (ComplexShape.up ℤ)).obj J)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (Stacks.Duality.homotopyPushforward g)
     (fun L => Scheme.Modules.exists_quasiIso_isKInjective Y L)).2 DerivedCategory.Qh
       (Stacks.Duality.derivedPushforward g) _ J inferInstance
 
 /-- **The direct image of a K-injective complex is its derived direct image**:
 `Q(g_* J) ≅ Rg_*(Q J)`. -/
-public def pushforwardQIso {Y : Scheme.{u}} (g : Y ⟶ X) (J : CochainComplex Y.Modules ℤ)
+public def pushforwardQIso {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (J : CochainComplex Y.Modules ℤ)
     [J.IsKInjective] :
-    DerivedCategory.Q.obj (((Scheme.Modules.pushforward g).mapHomologicalComplex
+    DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pushforward g).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj J) ≅
       (Stacks.Duality.derivedPushforward g).obj (DerivedCategory.Q.obj J) :=
   ((DerivedCategory.quotientCompQhIso X.Modules).app
-      (((Scheme.Modules.pushforward g).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)).symm ≪≫
+      (((AlgebraicGeometry.Scheme.Modules.pushforward g).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)).symm ≪≫
     @asIso _ _ _ _ _ (isIso_totalRightDerivedUnit_pushforward g J) ≪≫
     (Stacks.Duality.derivedPushforward g).mapIso
       ((DerivedCategory.quotientCompQhIso Y.Modules).app J)
@@ -304,19 +306,19 @@ categories. -/
 public def derivedRestrictSquareIso :
     derivedRestrict O.ι ⋙ derivedRestrict (U.ι ∣_ O) ≅
       derivedRestrict U.ι ⋙ derivedRestrict (U.ι ⁻¹ᵁ O).ι :=
-  letI : PreservesFiniteLimits (Scheme.Modules.restrictFunctor O.ι ⋙
-      Scheme.Modules.restrictFunctor (U.ι ∣_ O)) := comp_preservesFiniteLimits _ _
-  letI : PreservesFiniteColimits (Scheme.Modules.restrictFunctor O.ι ⋙
-      Scheme.Modules.restrictFunctor (U.ι ∣_ O)) := comp_preservesFiniteColimits _ _
-  letI : PreservesFiniteLimits (Scheme.Modules.restrictFunctor U.ι ⋙
-      Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ O).ι) := comp_preservesFiniteLimits _ _
-  letI : PreservesFiniteColimits (Scheme.Modules.restrictFunctor U.ι ⋙
-      Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ O).ι) := comp_preservesFiniteColimits _ _
+  letI : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ∣_ O)) := comp_preservesFiniteLimits _ _
+  letI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ∣_ O)) := comp_preservesFiniteColimits _ _
+  letI : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ O).ι) := comp_preservesFiniteLimits _ _
+  letI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ O).ι) := comp_preservesFiniteColimits _ _
   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-      ((Scheme.Modules.restrictFunctorComp (U.ι ∣_ O) O.ι).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr (morphismRestrict_ι U.ι O) ≪≫
-        Scheme.Modules.restrictFunctorComp (U.ι ⁻¹ᵁ O).ι U.ι) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (U.ι ∣_ O) O.ι).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (AlgebraicGeometry.morphismRestrict_ι U.ι O) ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (U.ι ⁻¹ᵁ O).ι U.ι) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
 
 /-- **`j_{O*}(J|_O)` is local for `O`**: for a K-injective complex `J`, restriction to `O` is
@@ -326,21 +328,21 @@ public lemma bijective_restrict_map_pushRestrict (J : CochainComplex X.Modules �
     Function.Bijective (fun f : E ⟶ DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J) =>
       (derivedRestrict O.ι).map f) :=
-  bijective_map_of_isIso_counit (derivedRestrictPushforwardAdjunction O.ι)
+  CategoryTheory.bijective_map_of_isIso_counit (derivedRestrictPushforwardAdjunction O.ι)
     (pushforwardQIso O.ι
-      (((Scheme.Modules.restrictFunctor O.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) E
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) E
 
 /-- The two open subschemes `O ∩ U` of `O` and `U ∩ O` of `U` are isomorphic over `U`: both are
 pullbacks of `U` and `O`. -/
 public def restrictInterIso : (O.ι ⁻¹ᵁ U).toScheme ≅ (U.ι ⁻¹ᵁ O).toScheme :=
-  (isPullback_morphismRestrict O.ι U).isoIsPullback _ _ (isPullback_morphismRestrict U.ι O).flip
+  (AlgebraicGeometry.isPullback_morphismRestrict O.ι U).isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict U.ι O).flip
 
 /-- The isomorphism `AlgebraicGeometry.restrictInterIso` followed by the inclusion of `U ∩ O`
 into `U` is the restriction of `O ⟶ X` to `U`. -/
 public lemma restrictInterIso_hom_ι :
     (restrictInterIso U O).hom ≫ (U.ι ⁻¹ᵁ O).ι = O.ι ∣_ U :=
-  (isPullback_morphismRestrict O.ι U).isoIsPullback_hom_fst _ _
-    (isPullback_morphismRestrict U.ι O).flip
+  (AlgebraicGeometry.isPullback_morphismRestrict O.ι U).isoIsPullback_hom_fst _ _
+    (AlgebraicGeometry.isPullback_morphismRestrict U.ι O).flip
 
 /-- **`j_{O*}(J|_O)|_U` is local for `U ∩ O`**: by base change of direct images along `U ⟶ X` it
 is the direct image along `O ∩ U ⟶ U` of a K-injective complex. -/
@@ -349,42 +351,42 @@ public lemma bijective_restrict_map_restrict_pushRestrict (J : CochainComplex X.
     Function.Bijective (fun f : E ⟶ (derivedRestrict U.ι).obj (DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) =>
       (derivedRestrict (U.ι ⁻¹ᵁ O).ι).map f) := by
-  let J' := ((Scheme.Modules.restrictFunctor O.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj J
-  let K := ((Scheme.Modules.restrictFunctor (O.ι ⁻¹ᵁ U).ι).mapHomologicalComplex
+  let J' := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj J
+  let K := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (O.ι ⁻¹ᵁ U).ι).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj J'
   have : CochainComplex.IsKInjective K :=
     Stacks.Duality.Coherator.isKInjective_restrict (O.ι ⁻¹ᵁ U) J'
   let e : (derivedRestrict U.ι).obj (DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) ≅
       (Stacks.Duality.derivedPushforward (O.ι ∣_ U)).obj (DerivedCategory.Q.obj K) :=
-    (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryFactors.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryFactors.app _ ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
         (Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso O.ι U)
           (ComplexShape.up ℤ)).app J') ≪≫
       pushforwardQIso (O.ι ∣_ U) K
-  have h₁ := bijective_map_of_isIso_counit (derivedRestrictPushforwardAdjunction (O.ι ∣_ U)) e
+  have h₁ := CategoryTheory.bijective_map_of_isIso_counit (derivedRestrictPushforwardAdjunction (O.ι ∣_ U)) e
   let ε := restrictInterIso U O
   have := Scheme.Modules.isEquivalence_mapDerivedCategory_restrictFunctor_of_isIso ε.hom
   let α : derivedRestrict (O.ι ∣_ U) ≅ derivedRestrict (U.ι ⁻¹ᵁ O).ι ⋙ derivedRestrict ε.hom :=
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-        (Scheme.Modules.restrictFunctorCongr (restrictInterIso_hom_ι U O).symm ≪≫
-          Scheme.Modules.restrictFunctorComp ε.hom (U.ι ⁻¹ᵁ O).ι) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (restrictInterIso_hom_ι U O).symm ≪≫
+          AlgebraicGeometry.Scheme.Modules.restrictFunctorComp ε.hom (U.ι ⁻¹ᵁ O).ι) ≪≫
       Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
-  exact bijective_map_of_natIso_comp α h₁ E
+  exact CategoryTheory.bijective_map_of_natIso_comp α h₁ E
 
 /-- `j_{O*}(J|_O)` restricted to `O` is `J|_O`. -/
 public def restrictPushRestrictIso (J : CochainComplex X.Modules ℤ) :
     (derivedRestrict O.ι).obj (DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) ≅
       (derivedRestrict O.ι).obj (DerivedCategory.Q.obj J) :=
-  (Scheme.Modules.restrictFunctor O.ι).mapDerivedCategoryFactors.app _ ≪≫
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
       (Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorAdjCounitIso O.ι) ≪≫
+        Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso O.ι) ≪≫
         Functor.rightUnitor _) (ComplexShape.up ℤ)).app J) ≪≫
-    ((Scheme.Modules.restrictFunctor O.ι).mapDerivedCategoryFactors.app J).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).mapDerivedCategoryFactors.app J).symm
 
-variable [IsNoetherian X]
+variable [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The identification against `j_{O*}(J|_O)`.** Let `U`, `O` be opens of the Noetherian scheme
 `X` and `(F_n)` an inverse system in `D^b_{Coh}(𝒪_X)` whose restriction to `O` satisfies the
@@ -392,14 +394,14 @@ identification of [Stacks, Tag 0G2H] with respect to `U ∩ O`. Then `(F_n)` sat
 respect to `U` against `j_{O*}(J|_O)`, for every K-injective complex `J` representing an object of
 `D^b_{Coh}(𝒪_X)`. -/
 public lemma restrictionLifting_pushRestrict (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X)
-    (hO : ∀ N, RestrictionLifting (F ⋙ restrictBoundedCoherentLift O.ι)
+    (hO : ∀ N, CategoryTheory.RestrictionLifting (F ⋙ restrictBoundedCoherentLift O.ι)
       (restrictBoundedCoherentLift (U.ι ∣_ O)) N)
     (J : CochainComplex X.Modules ℤ) [J.IsKInjective] (M : BoundedCoherentDerived X)
     (eJ : DerivedCategory.Q.obj J ≅ (boundedCoherentDerived X).ι.obj M) :
-    RestrictionLifting (F ⋙ (boundedCoherentDerived X).ι) (derivedRestrict U.ι)
+    CategoryTheory.RestrictionLifting (F ⋙ (boundedCoherentDerived X).ι) (derivedRestrict U.ι)
       (DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) := by
-  have hc : RestrictionLifting ((F ⋙ restrictBoundedCoherentLift O.ι) ⋙
+  have hc : CategoryTheory.RestrictionLifting ((F ⋙ restrictBoundedCoherentLift O.ι) ⋙
       (boundedCoherentDerived O.toScheme).ι) (derivedRestrict (U.ι ∣_ O))
       ((derivedRestrict O.ι).obj (DerivedCategory.Q.obj
         (((pushRestrictFunctor O).mapHomologicalComplex (ComplexShape.up ℤ)).obj J))) :=
@@ -407,7 +409,7 @@ public lemma restrictionLifting_pushRestrict (F : ℕᵒᵖ ⥤ BoundedCoherentD
       (boundedCoherentDerived O.toScheme).ι (boundedCoherentDerived (U.ι ⁻¹ᵁ O).toScheme).ι
       (derivedRestrict (U.ι ∣_ O)) (Iso.refl _)
       ((derivedRestrict O.ι).mapIso eJ.symm ≪≫ (restrictPushRestrictIso O J).symm)
-  exact RestrictionLifting.of_bijective_map (derivedRestrictSquareIso U O)
+  exact CategoryTheory.RestrictionLifting.of_bijective_map (derivedRestrictSquareIso U O)
     (bijective_restrict_map_pushRestrict O J) (bijective_restrict_map_restrict_pushRestrict U O J)
     hc
 
@@ -419,16 +421,16 @@ an inverse system in `D^b_{Coh}(𝒪_X)`. If the restricted systems `(F_n|_V)`, 
 `(F_n|_{V ∩ W})` satisfy the identification
 `colim_n Hom(F_n, N) = colim_n Hom(F_n|_{U ∩ -}, N|_{U ∩ -})` with respect to `U ∩ V`, `U ∩ W`
 and `U ∩ V ∩ W`, then `(F_n)` satisfies it with respect to `U`, against every `N`. -/
-public theorem restrictionLifting_of_cover [IsNoetherian X]
+public theorem restrictionLifting_of_cover [AlgebraicGeometry.IsNoetherian X]
     (U V W : X.Opens) (hVW : V ⊔ W = ⊤) (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X)
-    (hV : ∀ N, RestrictionLifting (F ⋙ restrictBoundedCoherentLift V.ι)
+    (hV : ∀ N, CategoryTheory.RestrictionLifting (F ⋙ restrictBoundedCoherentLift V.ι)
       (restrictBoundedCoherentLift (U.ι ∣_ V)) N)
-    (hW : ∀ N, RestrictionLifting (F ⋙ restrictBoundedCoherentLift W.ι)
+    (hW : ∀ N, CategoryTheory.RestrictionLifting (F ⋙ restrictBoundedCoherentLift W.ι)
       (restrictBoundedCoherentLift (U.ι ∣_ W)) N)
-    (hVW' : ∀ N, RestrictionLifting (F ⋙ restrictBoundedCoherentLift (V ⊓ W).ι)
+    (hVW' : ∀ N, CategoryTheory.RestrictionLifting (F ⋙ restrictBoundedCoherentLift (V ⊓ W).ι)
       (restrictBoundedCoherentLift (U.ι ∣_ (V ⊓ W))) N)
     (N : BoundedCoherentDerived X) :
-    RestrictionLifting F (restrictBoundedCoherentLift U.ι) N := by
+    CategoryTheory.RestrictionLifting F (restrictBoundedCoherentLift U.ι) N := by
   let ι := (boundedCoherentDerived X).ι
   let Nm : BoundedCoherentDerived X := N⟦(-1 : ℤ)⟧
   obtain ⟨J, hinj, hJ, ⟨eJ⟩⟩ := exists_kInjective_Q_iso (ι.obj Nm)
@@ -445,10 +447,10 @@ public theorem restrictionLifting_of_cover [IsNoetherian X]
       DerivedCategory.Q.mapIso (((pushRestrictFunctor O).mapCochainComplexShiftIso 1).app J).symm
   let F' := F ⋙ ι
   let R := derivedRestrict U.ι
-  have hP : ∀ O : X.Opens, (∀ N, RestrictionLifting (F ⋙ restrictBoundedCoherentLift O.ι)
+  have hP : ∀ O : X.Opens, (∀ N, CategoryTheory.RestrictionLifting (F ⋙ restrictBoundedCoherentLift O.ι)
       (restrictBoundedCoherentLift (U.ι ∣_ O)) N) →
-      RestrictionLifting F' R (DerivedCategory.Q.obj ((G O).obj J)) ∧
-        RestrictionLifting F' R ((DerivedCategory.Q.obj ((G O).obj J))⟦(1 : ℤ)⟧) :=
+      CategoryTheory.RestrictionLifting F' R (DerivedCategory.Q.obj ((G O).obj J)) ∧
+        CategoryTheory.RestrictionLifting F' R ((DerivedCategory.Q.obj ((G O).obj J))⟦(1 : ℤ)⟧) :=
     fun O hO => ⟨restrictionLifting_pushRestrict U O F hO J Nm eJ,
       (restrictionLifting_pushRestrict U O F hO (J⟦(1 : ℤ)⟧) (Nm⟦(1 : ℤ)⟧) eJ₁).of_iso_target
         (shiftIso O).symm⟩
@@ -473,12 +475,12 @@ public theorem restrictionLifting_of_cover [IsNoetherian X]
   obtain ⟨hPV, hPV₁⟩ := hP V hV
   obtain ⟨hPW, hPW₁⟩ := hP W hW
   obtain ⟨hPVW, hPVW₁⟩ := hP (V ⊓ W) hVW'
-  have h₁ : RestrictionLifting F' R T.obj₁ :=
-    RestrictionLifting.of_retract_sum _ _ _ _ htotQ hPV hPW
-  have h₁' : RestrictionLifting F' R (T.obj₁⟦(1 : ℤ)⟧) :=
-    RestrictionLifting.of_retract_sum _ _ _ _ htotQ₁ hPV₁ hPW₁
-  have h₃ : RestrictionLifting F' R T.obj₃ :=
-    restrictionLifting_target_triangle F' R hT h₁ hPVW h₁' hPVW₁
+  have h₁ : CategoryTheory.RestrictionLifting F' R T.obj₁ :=
+    CategoryTheory.RestrictionLifting.of_retract_sum _ _ _ _ htotQ hPV hPW
+  have h₁' : CategoryTheory.RestrictionLifting F' R (T.obj₁⟦(1 : ℤ)⟧) :=
+    CategoryTheory.RestrictionLifting.of_retract_sum _ _ _ _ htotQ₁ hPV₁ hPW₁
+  have h₃ : CategoryTheory.RestrictionLifting F' R T.obj₃ :=
+    CategoryTheory.restrictionLifting_target_triangle F' R hT h₁ hPVW h₁' hPVW₁
   -- the third vertex is `N`
   let topIso : (G (V ⊔ W)).obj J ≅ J :=
     (NatIso.mapHomologicalComplex (eqToIso (congrArg pushRestrictFunctor hVW) ≪≫
@@ -489,9 +491,10 @@ public theorem restrictionLifting_of_cover [IsNoetherian X]
         (DerivedCategory.Q.mapIso topIso ≪≫ eJ) ≪≫
       ((ι.commShiftIso (1 : ℤ)).app Nm).symm ≪≫
       ι.mapIso ((shiftFunctorCompIsoId (BoundedCoherentDerived X) (-1 : ℤ) 1 (by norm_num)).app N)
-  exact RestrictionLifting.of_comp_fullyFaithful (boundedCoherentDerived U.toScheme).ι
-    (RestrictionLifting.of_fullyFaithful_comp F ι R N (h₃.of_iso_target e₃))
+  exact CategoryTheory.RestrictionLifting.of_comp_fullyFaithful (boundedCoherentDerived U.toScheme).ι
+    (CategoryTheory.RestrictionLifting.of_fullyFaithful_comp F ι R N (h₃.of_iso_target e₃))
 
 end AlgebraicGeometry
 
 end
+end Stacks

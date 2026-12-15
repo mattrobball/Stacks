@@ -41,7 +41,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -160,7 +160,7 @@ theorem cohomologicalTraceFormula_of_isProper_of_rationalFibre [QuasiCompact W.h
     obtain ⟨_, htr⟩ := perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_map_eq_of_rightAcyclic
       Λ kbar p q hcard (Y := rationalFibre π y.val)
       (F := etaleModuleInverseImage.{u, 0} Λ (pullback.fst π.left y.val)) ψ hψ
-      (fun n => Functor.rightAcyclic_of_exact _ _) (fun n => Functor.rightAcyclic_of_exact _ _) hF
+      (fun n => CategoryTheory.Functor.rightAcyclic_of_exact _ _) (fun n => CategoryTheory.Functor.rightAcyclic_of_exact _ _) hF
     refine hSF.trans (htr.symm.trans (hty.trans (Fintype.sum_congr _ _ fun x => ?_)))
     exact perfectDerivedTrace_rationalPointStalkFrobenius_inverseImage Λ (pullback.fst π.left y.val)
       kbar x.val _ rfl p q hcard C _ _

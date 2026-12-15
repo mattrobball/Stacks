@@ -31,15 +31,17 @@ complex itself.
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG), Step 2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Perfectness is invariant under isomorphism in the derived category. -/
 lemma isPerfect_iff_of_iso {R : Type u} [Ring R] {K L : DerivedCategory (ModuleCat.{v} R)}
@@ -131,3 +133,4 @@ end Exact
 end CategoryTheory.Functor
 
 end
+end Stacks

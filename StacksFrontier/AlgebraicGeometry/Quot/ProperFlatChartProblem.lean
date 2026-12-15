@@ -50,9 +50,10 @@ Its isomorphism classes of solutions are those of the original problem, so that 
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.ToposPullback (inverseImageCommRingRestrictionIso
   inverseImageCommRingRestrictionIso_naturality)
@@ -60,12 +61,13 @@ open Stacks.Sheaves.ToposPullback (inverseImageCommRingRestrictionIso
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction along an isomorphism and inverse images -/
 
 section RestrictionInverseImage
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS} (g : X ⟶ Y) (ρ : Y ≅ Z)
 
 /-- Restriction of sheaves of rings along the isomorphism `ρ : Y ≅ Z` of small étale sites. -/
@@ -145,8 +147,8 @@ open Deformation.Artin Deformation.ToposThickening
 
 attribute [local instance] restrictedFirstOrderExtension_isContinuous
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {A' : Type u} [CommRing A'] (D : SquareZeroThickening A B S hS toS hA A')
@@ -319,7 +321,7 @@ theorem nonempty_lift_iff_nonempty_problemOnChart :
 
 section Obstruction
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
 
@@ -362,3 +364,4 @@ end ProperFlatLift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

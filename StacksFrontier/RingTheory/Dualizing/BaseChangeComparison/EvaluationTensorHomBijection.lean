@@ -59,9 +59,10 @@ complexes, by `Dualizing.derivedHomAdjunctionTensorNatIsoGeneral_hom_app_kFlat`.
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 
@@ -194,13 +195,13 @@ invertible `L` and an isomorphism `M ⊗ L ≅ M'`. -/
 theorem isIso_evaluationTensorMap_iff_of_isInvertible
     (K M M' L : DerivedCategory (ModuleCat.{max u v} A))
     (hL : letI := canonicalDerivedMonoidalStructure.{u, v} A
-      MonoidalCategory.IsInvertible L)
+      CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := canonicalDerivedMonoidalStructure.{u, v} A; M ⊗ L ≅ M') :
     letI := canonicalDerivedMonoidalStructure.{u, v} A
     IsIso (evaluationTensorMap.{u, v} K M') ↔ IsIso (evaluationTensorMap.{u, v} K M) := by
   let := canonicalDerivedMonoidalStructure.{u, v} A
   let := canonicalDerivedSymmetric.{u, v} A
-  exact MonoidalCategory.isIso_iff_of_tensorHomBijective_of_isInvertible
+  exact CategoryTheory.MonoidalCategory.isIso_iff_of_tensorHomBijective_of_isInvertible
     (evaluationTensorMap.{u, v} K M) (evaluationTensorMap.{u, v} K M')
     (tensorHomBijective_evaluationTensorMap.{u, v} K M)
     (tensorHomBijective_evaluationTensorMap.{u, v} K M') hL u
@@ -225,3 +226,4 @@ theorem isIso_evaluationTensorMap_of_isDualizingComplex
 end Dualizing
 
 end
+end Stacks

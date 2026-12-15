@@ -40,15 +40,17 @@ groupoids. The two are type-incomparable.
 * [Stacks Project, Tag 0G2P](https://stacks.math.columbia.edu/tag/0G2P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0G2P.** A base change of a quasi-finite 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks
 over `S` is quasi-finite: the first projection of any 2-fibre product of the cospan `(g, f)` is
@@ -59,8 +61,8 @@ are inherited by **Stacks 06UB** and **Stacks 050V** respectively. -/
 @[stacks 0G2P]
 theorem isQuasiFinite_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsQuasiFinite B S hS f) :
     IsQuasiFinite B S hS P.fst :=
   ⟨isLocallyQuasiFinite_baseChange B S hS f g P hP hf.1,
@@ -69,3 +71,4 @@ theorem isQuasiFinite_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -57,6 +57,7 @@ the reason given in the implementation notes of
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -68,7 +69,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_to
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
   AlgebraicGeometry.Scheme.zariskiRingedTopos
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 
 universe u
 
@@ -112,7 +113,7 @@ theorem isZero_over_modelModulesEquiv_functor_obj
     IsZero (((modelModulesEquiv B S hS).functor.obj G).over
       (show (smallModelRingedTopos B S hS).C from (smallModelEquiv B S hS).functor.obj X)) := by
   refine Stacks.SheafOfModules.isZero_of_forall_subsingleton_sections _ fun V => ?_
-  exact ModuleCat.subsingleton_of_isZero (Functor.map_isZero (SheafOfModules.evaluation _
+  exact ModuleCat.subsingleton_of_isZero (Functor.map_isZero (_root_.SheafOfModules.evaluation _
     (Opposite.op (Over.mk ((smallModelEquiv B S hS).inverse.map V.unop.hom ≫
       (smallModelEquiv B S hS).unitIso.inv.app X)))) h)
 
@@ -123,7 +124,7 @@ vanishes on an open `W`, its pullback to the model vanishes on the image of `W`.
 transported to the model. -/
 theorem isZero_over_pullbackTopos_toZariskiSmallModelHom (W : S.Opens)
     (F : _root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
     (h : IsZero (F.over W)) :
     IsZero (((toZariskiSmallModelHom B S hS).pullbackTopos.obj F).over
       ((toZariskiSmallModelHom B S hS).u.obj W)) := by
@@ -142,8 +143,8 @@ final object (Stacks 08H2), opens of `S` and their images are subterminal, and `
 vanishing on an open (`isZero_over_pullbackTopos_toZariskiSmallModelHom`). -/
 theorem isIso_homComparisonMonoidal_derivedPullbackSmallModel_of_isPseudoCoherent
     (E M : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
-    (hE : S.zariskiRingedSite.IsPseudoCoherent E) (a : ℤ) (hM : M.IsGE a) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
+    (hE : (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherent E) (a : ℤ) (hM : M.IsGE a) :
     letI : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived.{u}
       (toZariskiSmallModelHom B S hS)).Monoidal := derivedPullbackSmallModelMonoidal B S hS
     IsIso (RingedSite.homComparisonMonoidal
@@ -151,38 +152,38 @@ theorem isIso_homComparisonMonoidal_derivedPullbackSmallModel_of_isPseudoCoheren
       E M) := by
   let : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived.{u}
       (toZariskiSmallModelHom B S hS)).Monoidal := derivedPullbackSmallModelMonoidal B S hS
-  have : ∀ W : S.zariskiRingedSite.C, HasBinaryProducts (S.zariskiRingedSite.over W).C :=
+  have : ∀ W : (AlgebraicGeometry.Scheme.zariskiRingedSite S).C, HasBinaryProducts ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).C :=
     fun W => inferInstanceAs (HasBinaryProducts (Over W))
   have : HasBinaryProducts (SmallModel.{u} (SmallEtale B S hS)) :=
     Adjunction.hasLimitsOfShape_of_equivalence (smallModelEquiv B S hS).inverse
   have : HasBinaryProducts (smallModelRingedTopos B S hS).C :=
     inferInstanceAs (HasBinaryProducts (SmallModel.{u} (SmallEtale B S hS)))
-  have : (toZariskiSmallModelHom B S hS).u.IsContinuous S.zariskiRingedSite.J
+  have : (toZariskiSmallModelHom B S hS).u.IsContinuous (AlgebraicGeometry.Scheme.zariskiRingedSite S).J
       (smallModelRingedTopos B S hS).J :=
     isContinuous_opensToSmallModel B S hS
-  have : ∀ W : S.zariskiRingedSite.C,
+  have : ∀ W : (AlgebraicGeometry.Scheme.zariskiRingedSite S).C,
       IsIso (Over.forgetAdjStar ((toZariskiSmallModelHom B S hS).u.obj W)).unit := fun W =>
-    Over.isIso_forgetAdjStar_unit_of_subsingleton (C := SmallModel.{u} (SmallEtale B S hS))
+    CategoryTheory.Over.isIso_forgetAdjStar_unit_of_subsingleton (C := SmallModel.{u} (SmallEtale B S hS))
       ((opensToSmallModel B S hS).obj W)
   refine RingedSite.isIso_homComparisonMonoidal_of_isPseudoCoherent
-    (X := S.zariskiRingedSite) (Y := smallModelRingedTopos B S hS)
+    (X := (AlgebraicGeometry.Scheme.zariskiRingedSite S)) (Y := smallModelRingedTopos B S hS)
     (toZariskiSmallModelHom B S hS).u ?_ _
-    (fun K n h => Functor.isLE_mapDerivedCategory_obj
+    (fun K n h => CategoryTheory.Functor.isLE_mapDerivedCategory_obj
       (toZariskiSmallModelHom B S hS).pullbackTopos K n h)
-    (fun K n h => Functor.isGE_mapDerivedCategory_obj
+    (fun K n h => CategoryTheory.Functor.isGE_mapDerivedCategory_obj
       (toZariskiSmallModelHom B S hS).pullbackTopos K n h)
-    (fun g j h => Functor.isIso_homologyMap_mapDerivedCategory_map
+    (fun g j h => CategoryTheory.Functor.isIso_homologyMap_mapDerivedCategory_map
       (toZariskiSmallModelHom B S hS).pullbackTopos g j h) ?_ E M hE a hM
   · have : PreservesFiniteLimits ((toZariskiSmallModelHom B S hS).u.sheafPullback (Type u)
-        S.zariskiRingedSite.J (smallModelRingedTopos B S hS).J) :=
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S).J (smallModelRingedTopos B S hS).J) :=
       (isMorphismOfSites_toZariskiSmallModelHom_u B S hS).preservesFiniteLimits
-    exact GrothendieckTopology.coversTop_obj_of_preservesTerminal_sheafPullback _
-      S.zariskiRingedSite.J (smallModelRingedTopos B S hS).J
+    exact CategoryTheory.GrothendieckTopology.coversTop_obj_of_preservesTerminal_sheafPullback _
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).J (smallModelRingedTopos B S hS).J
   · intro W K hK
     rw [DerivedCategory.isZero_iff_forall_isZero_homology] at hK ⊢
     intro n
     have h1 := (hK n).of_iso
-      ((RingedSite.sliceDerivedRestrictionHomologyIso S.zariskiRingedSite W n).app K).symm
+      ((RingedSite.sliceDerivedRestrictionHomologyIso (AlgebraicGeometry.Scheme.zariskiRingedSite S) W n).app K).symm
     refine (isZero_over_pullbackTopos_toZariskiSmallModelHom B S hS W _ h1).of_iso ?_
     exact (RingedSite.sliceDerivedRestrictionHomologyIso
         (smallModelRingedTopos B S hS) ((toZariskiSmallModelHom B S hS).u.obj W)
@@ -204,8 +205,8 @@ comparison of the monoidal functor `ε^*` is invertible at `E` and `F`, which is
 @[stacks 08JP "case (1): E pseudo-coherent, F bounded below"]
 theorem isIso_derivedPullbackSheafHomMap_of_isPseudoCoherent
     (E F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)))
-    (hE : S.zariskiRingedSite.IsPseudoCoherent E) (hF : ∃ a : ℤ, F.IsGE a) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)))
+    (hE : (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherent E) (hF : ∃ a : ℤ, F.IsGE a) :
     IsIso (RingedToposSiteHom.derivedPullbackSheafHomMap (toZariskiSmallModelHom B S hS)
       (isMorphismOfSites_toZariskiSmallModelHom_u B S hS) E F) := by
   obtain ⟨a, ha⟩ := hF
@@ -215,3 +216,4 @@ theorem isIso_derivedPullbackSheafHomMap_of_isPseudoCoherent
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

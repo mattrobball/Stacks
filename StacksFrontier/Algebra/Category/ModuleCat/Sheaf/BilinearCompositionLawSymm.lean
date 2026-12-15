@@ -29,7 +29,7 @@ own product comparison.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
@@ -57,18 +57,18 @@ stages: transpose back across `ψ⁻¹ ⊣ ψ_*` and precompose with the inverse
 comparison of `ψ⁻¹`, then transpose back across `φ⁻¹ ⊣ φ_*` and precompose with the inverse of
 the product comparison of `φ⁻¹`. -/
 theorem inverseImagePairingEquiv_symm_comp
-    (p : moduleSheaf O F ⨯ moduleSheaf O G ⟶
-      moduleSheaf O ((directImageModules (ψ.comp φ) O).obj N)) :
+    (p : CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G ⟶
+      CategoryTheory.Sheaf.moduleSheaf O ((directImageModules (ψ.comp φ) O).obj N)) :
     (inverseImagePairingEquiv (ψ.comp φ) O F G N).symm p =
-      (PreservesLimitPair.iso φ.inverseImage (ψ.inverseImage.obj (moduleSheaf O F))
-            (ψ.inverseImage.obj (moduleSheaf O G))).inv ≫
-        (φ.adj.homEquiv (ψ.inverseImage.obj (moduleSheaf O F) ⨯
-              ψ.inverseImage.obj (moduleSheaf O G))
-            (moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N)).symm
-          ((PreservesLimitPair.iso ψ.inverseImage (moduleSheaf O F) (moduleSheaf O G)).inv ≫
-            (ψ.adj.homEquiv (moduleSheaf O F ⨯ moduleSheaf O G)
+      (PreservesLimitPair.iso φ.inverseImage (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O F))
+            (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O G))).inv ≫
+        (φ.adj.homEquiv (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O F) ⨯
+              ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O G))
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N)).symm
+          ((PreservesLimitPair.iso ψ.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)).inv ≫
+            (ψ.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)
                 (φ.pushforward.obj
-                  (moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N))).symm p) := by
+                  (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N))).symm p) := by
   refine (Equiv.symm_apply_eq _).2 (Eq.symm ?_)
   refine (inverseImagePairingEquiv_comp φ ψ O F G N _).trans ?_
   simp only [← PreservesLimitPair.iso_hom, Iso.hom_inv_id_assoc, Equiv.apply_symm_apply]
@@ -78,18 +78,18 @@ theorem inverseImagePairingEquiv_symm_comp
 pairing of the preimage of a bilinear pairing `p` under the bijection for a composite `ψ ∘ φ` is
 the two-stage transport of `Stacks.SheafOfModules.inverseImagePairingEquiv_symm_comp`. -/
 theorem inverseImageBilinearEquiv_symm_comp
-    (p : { p : moduleSheaf O F ⨯ moduleSheaf O G ⟶
-        moduleSheaf O ((directImageModules (ψ.comp φ) O).obj N) // IsBilinearPairing O p }) :
+    (p : { p : CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G ⟶
+        CategoryTheory.Sheaf.moduleSheaf O ((directImageModules (ψ.comp φ) O).obj N) // IsBilinearPairing O p }) :
     ((inverseImageBilinearEquiv (ψ.comp φ) O F G N).symm p).val =
-      (PreservesLimitPair.iso φ.inverseImage (ψ.inverseImage.obj (moduleSheaf O F))
-            (ψ.inverseImage.obj (moduleSheaf O G))).inv ≫
-        (φ.adj.homEquiv (ψ.inverseImage.obj (moduleSheaf O F) ⨯
-              ψ.inverseImage.obj (moduleSheaf O G))
-            (moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N)).symm
-          ((PreservesLimitPair.iso ψ.inverseImage (moduleSheaf O F) (moduleSheaf O G)).inv ≫
-            (ψ.adj.homEquiv (moduleSheaf O F ⨯ moduleSheaf O G)
+      (PreservesLimitPair.iso φ.inverseImage (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O F))
+            (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O G))).inv ≫
+        (φ.adj.homEquiv (ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O F) ⨯
+              ψ.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf O G))
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N)).symm
+          ((PreservesLimitPair.iso ψ.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)).inv ≫
+            (ψ.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)
                 (φ.pushforward.obj
-                  (moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N))).symm p.val) :=
+                  (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.comp φ) O) N))).symm p.val) :=
   (inverseImageBilinearEquiv_symm_apply_coe (ψ.comp φ) O F G N p).trans
     (inverseImagePairingEquiv_symm_comp φ ψ O F G N p.val)
 

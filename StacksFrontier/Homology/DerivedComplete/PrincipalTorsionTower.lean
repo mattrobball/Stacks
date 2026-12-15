@@ -37,6 +37,7 @@ the Mittag--Leffler condition being that of the underlying type-valued functors.
 * [Stacks Project, Tag 0H33](https://stacks.math.columbia.edu/tag/0H33)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -334,3 +335,4 @@ end MittagLeffler
 end PrincipalTorsionTower
 
 end
+end Stacks

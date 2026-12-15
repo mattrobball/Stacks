@@ -48,12 +48,13 @@ Stacks 07TH the cartesian `O`-modules then have kernels, and form an abelian cat
 * [Stacks Project, Tag 0D7K](https://stacks.math.columbia.edu/tag/0D7K)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.cartesianModulePairFunctor_faithful
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Sites _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.PushforwardRightExact
 open scoped Simplicial
 
@@ -597,3 +598,4 @@ end
 end CategoryTheory
 
 end
+end Stacks

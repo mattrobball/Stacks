@@ -59,13 +59,15 @@ affine charts, and the per-chart comparison itself is never needed at a non-affi
 * [Stacks Project, Tag 05V2](https://stacks.math.columbia.edu/tag/05V2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u v' u' v'' u''
 
 namespace CategoryTheory.Functor.IsDenseSubsite
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsDenseSubsite
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D) (G : C ⥤ D)
@@ -89,8 +91,8 @@ def natIsoOfRestriction
 /-- **A natural transformation of sheaf-valued functors is determined by its restriction to a
 dense subsite**, restriction along `G` being faithful. -/
 theorem natTrans_injective_of_restriction {α β : F₁ ⟶ F₂}
-    (h : whiskerRight α (G.sheafPushforwardContinuous A J K) =
-      whiskerRight β (G.sheafPushforwardContinuous A J K)) :
+    (h : Functor.whiskerRight α (G.sheafPushforwardContinuous A J K) =
+      Functor.whiskerRight β (G.sheafPushforwardContinuous A J K)) :
     α = β := by
   refine NatTrans.ext (funext fun e => ?_)
   exact (G.sheafPushforwardContinuous A J K).map_injective
@@ -99,9 +101,10 @@ theorem natTrans_injective_of_restriction {α β : F₁ ⟶ F₂}
 end CategoryTheory.Functor.IsDenseSubsite
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
-  (Φ : Point.{w} J)
+  (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
 
 /-- **[Stacks Project, Tag 05V2] at a point of the site.**  For a morphism of topoi `f` from
 `Sh(C, J)` to `Sh(D, K)` and a point `Φ` of the site `(C, J)`, the fibre at `Φ` of the inverse
@@ -115,9 +118,10 @@ inverse image is the fibre functor on the nose
 @[stacks 05V2 "at a point of the site"]
 theorem sheafFiber_inverseImage {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w))) (F : Sheaf K (Type w)) :
-    Φ.sheafFiber.obj (f.inverseImage.obj F) = (f.compPoint Φ.pointOfTopos).stalk F :=
-  MorphismOfTopoi.stalk_inverseImage f Φ.pointOfTopos F
+    Φ.sheafFiber.obj (f.inverseImage.obj F) = (f.compPoint (pointOfTopos Φ)).stalk F :=
+  MorphismOfTopoi.stalk_inverseImage f (pointOfTopos Φ) F
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

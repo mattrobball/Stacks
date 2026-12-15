@@ -35,7 +35,7 @@ The elided prefix is `Stacks.BlowupTwistUnit`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,20 +47,20 @@ universe u
 
 namespace Stacks.BlowupTwistUnit
 
-variable {S₀ S W : Scheme.{u}} [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+variable {S₀ S W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
 
 omit [AlgebraicGeometry.IsNoetherian W] in
 /-- `(Ω^r_{W/S₀})^{**}` is invertible on an integral regular scheme of dimension at most two,
 for `Ω_{W/S₀}` coherent and locally free of rank `r` on a nonempty open ([Stacks, Tag 0B3T]). -/
 theorem isInvertible_hullForms (hreg : AlgebraicGeometry.IsRegular W)
     (hdim : topologicalKrullDim W ≤ 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r] :
     Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property (hullForms p (r : ℤ) h) :=
   AlgebraicGeometry.isInvertible_reflexiveHull_exteriorPower_of_genericRank W hreg hdim
-    (Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU
 
 /-- For `b : W' ⟶ W` the blowing up of an integral regular Noetherian surface at a closed point
 `w` whose local ring is regular of dimension two, an isomorphism
@@ -71,10 +71,10 @@ def pushforwardIsoOfPullbackBranch (hreg : AlgebraicGeometry.IsRegular W)
     (hdim : topologicalKrullDim W = 2) (w : W) (hw : IsClosed ({w} : Set W))
     [IsRegularLocalRing (W.presheaf.stalk w)]
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r]
     (hqcohUp : (hullForms p (r : ℤ)
       (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h)).IsQuasicoherent)
     (hqcoh : (hullForms p (r : ℤ) h).IsQuasicoherent)

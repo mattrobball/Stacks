@@ -30,6 +30,7 @@ are identified with a completed base change in the proof of [Stacks, Tag 07Q9].
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -160,3 +161,4 @@ end AdicLevelCone07Q9
 end
 
 end
+end Stacks

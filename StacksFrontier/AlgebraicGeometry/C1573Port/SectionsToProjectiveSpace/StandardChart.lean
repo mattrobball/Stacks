@@ -47,7 +47,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {n : ℕ}
 
 /-- The `j`-th standard chart `D₊(Tⱼ)` of the integral model of projective space. -/
-abbrev C1573.chartOpen (j : Fin (n + 1)) : (projectiveSpaceAtUniverse.{u} n).Opens :=
+abbrev C1573.chartOpen (j : Fin (n + 1)) : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens :=
   Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X j)
 
 /-- The variable `Tₗ` is homogeneous of degree `1 • 1`. -/
@@ -144,8 +144,8 @@ theorem C1573.chartOpen_ι_eq (j : Fin (n + 1)) :
 `f : Y ⟶ ℙⁿ_ℤ` lands in `D₊(Tⱼ)`, then `f` is the morphism attached to a family of global sections
 of `𝒪_Y` whose `j`-th member is `1`. -/
 theorem C1573.exists_eq_toProjectiveSpaceAtUniverse {Y : Scheme.{u}}
-    (f : Y ⟶ projectiveSpaceAtUniverse.{u} n) (j : Fin (n + 1))
-    (h : Set.range f.base ⊆ (chartOpen.{u} j : Set (projectiveSpaceAtUniverse.{u} n))) :
+    (f : Y ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (j : Fin (n + 1))
+    (h : Set.range f.base ⊆ (chartOpen.{u} j : Set (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) :
     ∃ (s : Fin (n + 1) → Γ(Y, ⊤)) (hs : Ideal.span (Set.range s) = ⊤),
       s j = 1 ∧ f = toProjectiveSpaceAtUniverse s hs := by
   have hr : Set.range f.base ⊆ Set.range (chartOpen.{u} j).ι.base := by

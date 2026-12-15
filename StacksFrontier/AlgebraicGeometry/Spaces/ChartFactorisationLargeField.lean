@@ -38,26 +38,28 @@ composite `Spec k' ⟶ Y` through the chart `V`.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object `U` of the big fppf site with a point `x` of its underlying scheme carries a
 geometric point of the presheaf it represents. -/
 theorem nonempty_geometricPoint_yoneda (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     Nonempty (GeometricPoint B S hS (yoneda.obj U)) := by
-  have hk' : B.Contains (Spec (.of (AlgebraicClosure
+  have hk' : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure
       ↥(((BigFppfOver.toScheme B S hS).obj U).residueField x)))) :=
     contains_specAlgebraicClosure B _ (B.residueField_spec_contains U.left.property x)
   exact ⟨⟨siteFieldPointOfSchemeMap B S hS U hk'
-      (Spec.map (CommRingCat.ofHom (algebraMap
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
         ↥(((BigFppfOver.toScheme B S hS).obj U).residueField x)
         (AlgebraicClosure ↥(((BigFppfOver.toScheme B S hS).obj U).residueField x)))) ≫
       ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x),
@@ -74,9 +76,9 @@ theorem exists_geometricPoint_factorThroughChart_dominates
     {F Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y)
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (t : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Y)
     (π : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))
     (p : FieldValuedPoint B S hS F) :
@@ -89,11 +91,11 @@ theorem exists_geometricPoint_factorThroughChart_dominates
       F.map d.op p.value = z'.val.value := by
   classical
   let η : yoneda.obj p.siteObject ⟶ Y := yonedaEquiv.symm p.value ≫ π ≫ t
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hq.rep.snd η)) :=
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hq.rep.snd η)) :=
     hq.property_snd η
   have hsq : IsPullback (hq.rep.fst η) (yoneda.map (hq.rep.snd η)) q η := hq.rep.isPullback η
   let x₀ : ↥((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
-    change ↥(Spec (CommRingCat.of p.carrier)); exact IsLocalRing.closedPoint p.carrier
+    change ↥(AlgebraicGeometry.Spec (CommRingCat.of p.carrier)); exact IsLocalRing.closedPoint p.carrier
   obtain ⟨r, -⟩ := hsurj.surj x₀
   obtain ⟨g⟩ := nonempty_geometricPoint_yoneda B S hS (hq.rep.pullback η) r
   let m : g.val.siteObject ⟶ hq.rep.pullback η := g.val.value
@@ -126,9 +128,9 @@ theorem exists_geometricPoint_factorThroughChart
     {F Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y)
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (t : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Y)
     (π : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))
     (z : points B S hS F) :
@@ -195,3 +197,4 @@ theorem exists_geometricPoint_pullback_fst_eq {F : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

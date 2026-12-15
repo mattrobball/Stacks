@@ -113,7 +113,7 @@ prescribed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistingSheaf twistSheafOfModules twistedGlobalSections twistGrading integerGrading
     associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality

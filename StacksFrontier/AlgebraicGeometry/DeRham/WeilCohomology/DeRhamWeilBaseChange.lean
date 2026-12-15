@@ -158,16 +158,16 @@ theorem baseChangeRingHom_pullback {Y : (SmoothProjectiveScheme k).FullSubcatego
 
 /-- **Base change is compatible with the first Chern class** (Lemma 0FMD for the square
 `(pr, Spec k' ⟶ Spec k)`): `c₁^{dR}(ℒ)` goes to `c₁^{dR}(pr^*ℒ)`. -/
-theorem baseChangePiece_firstChernClassPiece (c : ((toScheme k).obj X).picardGroup) :
+theorem baseChangePiece_firstChernClassPiece (c : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X))) :
     baseChangePiece pr w 2 (firstChernClassPiece X c) =
       firstChernClassPiece X' (Stacks.Picard.schemePullbackClassHom pr c) := by
-  have h := Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom pr X.obj.hom
+  have h := AlgebraicGeometry.Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom pr X.obj.hom
     X'.obj.hom (specMap k k') w c
   let eX := AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
     (algebras X) (differential X) 2
   let eX' := AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
     (algebras X') (differential X') 2
-  let P := Scheme.Hom.deRhamCohomologyPullback pr X.obj.hom X'.obj.hom (specMap k k') w 2
+  let P := AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback pr X.obj.hom X'.obj.hom (specMap k k') w 2
   let z := AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (algebras X)
     (differential X) (Stacks.GluePicard.picardModelAddEquiv _ c)
   change eX'.hom.hom (P.hom (eX.inv.hom (eX.hom.hom z))) = eX'.hom.hom _

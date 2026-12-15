@@ -50,6 +50,7 @@ alone and are proved here.
   0E5E).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -358,3 +359,4 @@ end Vertical
 end CategoryTheory.RightAdjointBaseChange
 
 end
+end Stacks

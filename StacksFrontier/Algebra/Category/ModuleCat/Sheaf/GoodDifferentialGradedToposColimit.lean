@@ -78,14 +78,16 @@ untouched.
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -95,7 +97,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -120,11 +122,11 @@ corepresenting object is isomorphic to it by
 `CategoryTheory.Functor.CorepresentableBy.uniqueUpToIso`, and both conditions transport along an
 isomorphism. -/
 theorem isGoodToposBaseChange_of_isColimit {D : Type w} [Category.{w} D]
-    [HasExactColimitsOfShape D (SheafOfModules.{w} (toRingCat Y.J Y.O))]
+    [HasExactColimitsOfShape D (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))]
     (hD : ∀ (X : AlgebraicGeometry.RingedSite.{u₁, v₁, w})
       [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
       [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}],
-      HasExactColimitsOfShape D (SheafOfModules.{w} (toRingCat X.J X.O)))
+      HasExactColimitsOfShape D (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
     {K : D ⥤ DifferentialGradedModule.{w, w, w} A} {c : Cocone K} (hc : IsColimit c)
     (hK : ∀ d : D, IsGoodToposBaseChange.{w, v₁, u₁} (K.obj d)) :
     IsGoodToposBaseChange.{w, v₁, u₁} c.pt := by
@@ -172,3 +174,4 @@ theorem isGoodToposBaseChange_of_isColimit_nat
 end SheafOfModules
 
 end
+end Stacks

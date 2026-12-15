@@ -42,13 +42,15 @@ The smallness hypothesis is `Small.{max (u + 1) v} K` rather than
 search to resolve.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Abelian sheaves on the small étale site of `X : Scheme.{u}` with coefficients in
 `AddCommGrpCat.{max (u + 1) v}` have colimits of every shape `K` whose objects form a type small
@@ -57,7 +59,7 @@ in the coefficient universe.**
 Mathlib's `CategoryTheory.Sheaf.instHasColimitsOfShape` with its two hypotheses discharged:
 colimits in `AddCommGrpCat.{max (u + 1) v}` of a shape small in that universe, and
 sheafification on this site at this coefficient universe. -/
-theorem hasColimitsOfShape_sheaf_smallEtaleTopology (X : Scheme.{u}) (K : Type w)
+theorem hasColimitsOfShape_sheaf_smallEtaleTopology (X : AlgebraicGeometry.Scheme.{u}) (K : Type w)
     [Category.{w'} K] [Small.{max (u + 1) v} K] :
     HasColimitsOfShape K (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
   haveI := hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
@@ -70,14 +72,14 @@ coefficient universe, has a colimit.**
 
 This is `AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology` applied to one
 diagram, stated separately so that instance search for `HasColimit` finds it directly. -/
-theorem hasColimit_sheaf_smallEtaleTopology (X : Scheme.{u}) {K : Type w} [Category.{w'} K]
+theorem hasColimit_sheaf_smallEtaleTopology (X : AlgebraicGeometry.Scheme.{u}) {K : Type w} [Category.{w'} K]
     [Small.{max (u + 1) v} K]
     (F : K ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) : HasColimit F :=
   (hasColimitsOfShape_sheaf_smallEtaleTopology.{u, v} X K).has_colimit F
 
 /-- **Abelian sheaves on the small étale site of `X : Scheme.{u}` have coproducts indexed by any
 `Type u`.** -/
-theorem hasCoproducts_sheaf_smallEtaleTopology (X : Scheme.{u}) :
+theorem hasCoproducts_sheaf_smallEtaleTopology (X : AlgebraicGeometry.Scheme.{u}) :
     HasCoproducts.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
   ⟨fun _ => hasColimitsOfShape_sheaf_smallEtaleTopology.{u, v} X _⟩
 
@@ -91,3 +93,4 @@ end SmallEtaleColimits
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

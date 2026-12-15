@@ -4,6 +4,7 @@ public import StacksFrontier.Homology.Tor.BaseChangeTensorIso
 public import StacksFrontier.Homology.Tor.GradedAlgebra
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -48,11 +49,12 @@ universe to be the ring universe.
 * [The Stacks Project, Tag 068G](https://stacks.math.columbia.edu/tag/068G)
 -/
 
-open CategoryTheory MonoidalCategory CochainComplex.DerivedTensor
+open _root_.CategoryTheory MonoidalCategory CochainComplex.DerivedTensor
 
 universe u
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -153,3 +155,4 @@ add_to_stacks 068G "Lemma 15.64.1: for an `R`-algebra map `B → C` the induced 
   GradedTor.torPieceMap_isAlgebraHom
 
 end
+end Stacks

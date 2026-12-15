@@ -45,13 +45,15 @@ Nothing here proves Stacks 05U9, and nothing here carries its tag: the two claim
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Universal injectivity lifts through a nilpotent ideal of the base.** If `f : N → M` has
 flat target and its base change to `R ⧸ I` is universally injective for a nilpotent ideal `I`,
@@ -278,3 +280,4 @@ theorem conclusion_of_claims_of_data {A : Type u₁} {B : Type u₂} {M : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

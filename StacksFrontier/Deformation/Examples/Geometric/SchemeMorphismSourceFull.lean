@@ -29,9 +29,10 @@ deformations of `f` that lies over an **identity** of `𝒞_Λ` is in its image.
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -73,3 +74,4 @@ theorem schemeMorphismSourceForgetful_full_of_lift_of_isHomLift_id
 end Deformation.Examples
 
 end
+end Stacks

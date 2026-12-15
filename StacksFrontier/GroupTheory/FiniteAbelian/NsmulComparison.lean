@@ -20,7 +20,9 @@ Elementary statements used to compare divisor class groups under extension of th
 
 @[expose] public section
 
+namespace Stacks
 namespace AddMonoidHom
+open scoped _root_.AddMonoidHom
 
 variable {G G' : Type*} [AddCommGroup G] [AddCommGroup G']
 
@@ -82,18 +84,19 @@ theorem nsmul_torsion_comparison_of_quotient {H H' : Type*} [AddCommGroup H] [Ad
     Function.Injective φ ∧ ∀ h', ℓ • h' = 0 → ∃ h, ℓ • h = 0 ∧ φ h = h' := by
   refine ⟨(injective_iff_map_eq_zero φ).2 fun h hh => ?_, fun h' hh' => ?_⟩
   · obtain ⟨g, rfl⟩ := hπ h
-    have hg : φ' g ∈ N.map φ' := by rw [← hker', mem_ker, ← hcomm, hh]
+    have hg : φ' g ∈ N.map φ' := by rw [← hker', AddMonoidHom.mem_ker, ← hcomm, hh]
     obtain ⟨n, hn, hng⟩ := hg
-    rw [← hinj hng, ← mem_ker, hker]
+    rw [← hinj hng, ← AddMonoidHom.mem_ker, hker]
     exact hn
   · obtain ⟨g', rfl⟩ := hπ' h'
-    have hg' : ℓ • g' ∈ N.map φ' := by rw [← hker', mem_ker, map_nsmul, hh']
+    have hg' : ℓ • g' ∈ N.map φ' := by rw [← hker', AddMonoidHom.mem_ker, map_nsmul, hh']
     obtain ⟨n, hn, hng⟩ := hg'
     obtain ⟨m, rfl⟩ := hQ n g' hng.symm
     obtain ⟨t, ht, htg⟩ := hT (g' - φ' m) (by rw [nsmul_sub, ← map_nsmul, hng, sub_self])
     refine ⟨π (m + t), ?_, ?_⟩
-    · rw [← map_nsmul, nsmul_add, ht, add_zero, ← mem_ker, hker]
+    · rw [← map_nsmul, nsmul_add, ht, add_zero, ← AddMonoidHom.mem_ker, hker]
       exact hn
     · rw [hcomm, map_add, htg, add_sub_cancel]
 
 end AddMonoidHom
+end Stacks

@@ -72,27 +72,29 @@ square, so no choice of fibre product is imposed.
 * [Stacks Project, Tag 043I](https://stacks.math.columbia.edu/tag/043I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of families of morphisms of presheaves on the big fppf site of `S` with a common
 target, such as being a covering for one of the topologies of Stacks 04TY. -/
-abbrev CoveringPredicate (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) :=
+abbrev CoveringPredicate (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) :=
   ∀ (T : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u) (I : Type (u + 1))
     (Bᵢ : I → (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u), (∀ i, Bᵢ i ⟶ T) → Prop
 
 /-- Being an fppf covering of the target, as a property of families of morphisms. -/
-abbrev CoveringPredicate.fppf (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) :
+abbrev CoveringPredicate.fppf (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) :
     CoveringPredicate 𝒞 S hS :=
   fun _ _ Bᵢ f => IsFppfCovering 𝒞 S hS Bᵢ f
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-- The base change `G_U = U ×_{b, B} G` of a group algebraic space `G` over `B` along a
@@ -365,30 +367,30 @@ private instance : IsIso (Hom.map φ) := (Hom.isPullback φ).isIso_fst_of_isIso
 
 private theorem homInv_actionBaseChange_comp :
     actionBaseChange (inv (Hom.base φ))
-        (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
-        ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) ≫
+        (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
+        ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) ≫
       actionBaseChange (Hom.base φ) (Hom.comp_sec φ) (Hom.map φ)
         (Hom.isPullback φ).w.symm = 𝟙 _ :=
-  actionBaseChange_comp_eq_id (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ))
-    ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) (Hom.comp_sec φ)
+  actionBaseChange_comp_eq_id (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ))
+    ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) (Hom.comp_sec φ)
     (Hom.isPullback φ).w.symm (IsIso.inv_hom_id (Hom.base φ)) (IsIso.inv_hom_id (Hom.map φ))
 
 private theorem homInv_smul_comp :
     (γ[T'.group, T'.total]).left ≫ inv (Hom.map φ) =
       actionBaseChange (inv (Hom.base φ))
-          (map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
-          ((Hom.isPullback φ).hom_comp_map_inv yoneda (Hom.base φ)) ≫
+          (CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)) (inv (Hom.map φ))
+          ((CategoryTheory.IsPullback.hom_comp_map_inv (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))) ≫
         (γ[T.group, T.total]).left :=
-  comp_eq_of_comp_eq (homInv_actionBaseChange_comp φ) (IsIso.hom_inv_id (Hom.map φ))
+  CategoryTheory.comp_eq_of_comp_eq (homInv_actionBaseChange_comp φ) (IsIso.hom_inv_id (Hom.map φ))
     (Hom.smul_comp φ)
 
 /-- The morphism of torsors inverse to a morphism whose morphism `f` of the site is an
 isomorphism. -/
 private def homInv : T' ⟶ T where
   base := inv (Hom.base φ)
-  comp_sec := map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)
+  comp_sec := CategoryTheory.map_inv_comp_of_comp yoneda (Hom.base φ) (Hom.comp_sec φ)
   map := inv (Hom.map φ)
-  isPullback := (Hom.isPullback φ).inv_fst yoneda (Hom.base φ)
+  isPullback := (CategoryTheory.IsPullback.inv_fst (hp := (Hom.isPullback φ)) yoneda (Hom.base φ))
   smul_comp := homInv_smul_comp φ
 
 /-- A morphism of torsors whose morphism `f` of the big fppf site is an isomorphism is itself an
@@ -420,3 +422,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

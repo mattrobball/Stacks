@@ -35,13 +35,15 @@ so the condition at `(t, s)` suffices. No quasi-coherence is needed.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X U R : AlgebraicSpaces B S hS}
 
 /-- **The canonical comparison along a pair factored through a pair `(t, s)` is the reindexing of
@@ -118,8 +120,9 @@ theorem existsUnique_modulePullback_map_eq_of_relation (φ : U ⟶ X) (hφ : IsE
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 namespace AlgebraicGeometry.Space.Presentation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
 
 /-- The target projection of a presentation, as a morphism of algebraic spaces. -/
@@ -151,3 +154,4 @@ theorem existsUnique_modulePullback_atlas_map_eq {M N : Modules.{u, u} B S hS X.
     P.isPullback P.relationTarget_comp_atlas ψ hψ
 
 end AlgebraicGeometry.Space.Presentation
+end Stacks

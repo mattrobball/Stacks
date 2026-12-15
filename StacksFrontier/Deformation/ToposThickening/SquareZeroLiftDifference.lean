@@ -35,9 +35,10 @@ classes injective.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe d d₀ v' u u'
 
@@ -402,3 +403,4 @@ end Descent
 end Deformation.ComplexLift
 
 end
+end Stacks

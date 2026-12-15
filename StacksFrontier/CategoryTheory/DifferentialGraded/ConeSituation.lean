@@ -26,6 +26,7 @@ and it is the hypothesis under which the homotopy category becomes triangulated.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe u v w
@@ -77,3 +78,4 @@ structure HomotopyCommutativeSquare {R : Type w} [CommRing R]
       A.d' (show (-1 : ℤ) + 1 = 0 by omega) h
 
 end DGCategory
+end Stacks

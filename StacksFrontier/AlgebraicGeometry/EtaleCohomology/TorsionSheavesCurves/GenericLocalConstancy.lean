@@ -25,10 +25,11 @@ sheaf to the open is the restriction to the stratum transported along that isomo
 * `AlgebraicGeometry.exists_isOpenImmersion_isFiniteLocallyConstant_of_irreducible`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.TopologicalSpace
 
 universe u
 
@@ -51,7 +52,7 @@ theorem isOpen_of_isLocallyClosed_of_genericPoint_mem {α : Type*} [TopologicalS
 
 /-- A surjective immersion into a reduced scheme is an isomorphism. -/
 theorem isIso_of_isImmersion_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [IsImmersion f]
-    [IsReduced Y] (hf : Function.Surjective f.base) : IsIso f := by
+    [AlgebraicGeometry.IsReduced Y] (hf : Function.Surjective f.base) : IsIso f := by
   have : Surjective f := ⟨hf⟩
   have : IsClosedImmersion f :=
     IsClosedImmersion.of_isPreimmersion f (by rw [Set.range_eq_univ.mpr hf]; exact isClosed_univ)
@@ -66,7 +67,7 @@ private theorem exists_mem_range_inclusion {W : B.Scheme} (s : ConstructibleStra
 
 /-- An immersion `g` that factors through an open `U` as `l ≫ U.ι` and covers `U` makes `l` an
 isomorphism. -/
-private theorem isIso_of_comp_opensι_eq_of_subset_range {X Y : Scheme.{u}} [IsReduced Y]
+private theorem isIso_of_comp_opensι_eq_of_subset_range {X Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (U : Y.Opens) (g : X ⟶ Y) [IsImmersion g] (l : X ⟶ (U : Scheme.{u})) (hl : l ≫ U.ι = g)
     (h : ∀ x ∈ U, x ∈ Set.range g.base) : IsIso l := by
   have : IsImmersion (l ≫ U.ι) := by rw [hl]; infer_instance
@@ -101,7 +102,7 @@ private theorem isFiniteLocallyConstant_pullback_of_eq_comp {W P O : B.Scheme} (
 of a big étale site, a constructible sheaf is finite locally constant on an open subscheme
 containing the generic point. -/
 theorem exists_isOpenImmersion_isFiniteLocallyConstant_of_irreducible (W : B.Scheme)
-    [IrreducibleSpace W.obj] [IsReduced W.obj] [CompactSpace W.obj] [QuasiSeparatedSpace W.obj]
+    [IrreducibleSpace W.obj] [AlgebraicGeometry.IsReduced W.obj] [CompactSpace W.obj] [QuasiSeparatedSpace W.obj]
     (F : Sheaf (SmallEtale.topology B W.obj W.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B W F) :
     ∃ (O : B.Scheme) (o : O ⟶ W), IsOpenImmersion (B.inclusion.map o) ∧
@@ -165,7 +166,7 @@ site, a constructible sheaf of sets is finite locally constant on an open subsch
 given generic point `η` of an irreducible component and contained in the closure of `η`. -/
 @[sga "4 IX 2.4" "(v)"]
 theorem exists_opens_isFiniteLocallyConstant_of_mem_irreducibleComponents (W : B.Scheme)
-    [IsReduced W.obj] [CompactSpace W.obj] [QuasiSeparatedSpace W.obj] [NoetherianSpace W.obj]
+    [AlgebraicGeometry.IsReduced W.obj] [CompactSpace W.obj] [QuasiSeparatedSpace W.obj] [NoetherianSpace W.obj]
     (F : Sheaf (SmallEtale.topology B W.obj W.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B W F) {η : W.obj}
     (hη : closure {η} ∈ irreducibleComponents W.obj) (N : Set W.obj) (hN : IsOpen N)
@@ -214,3 +215,4 @@ theorem exists_opens_isFiniteLocallyConstant_of_mem_irreducibleComponents (W : B
 end AlgebraicGeometry
 
 end
+end Stacks

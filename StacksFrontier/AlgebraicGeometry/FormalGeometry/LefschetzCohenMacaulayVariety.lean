@@ -142,8 +142,8 @@ formula. -/
 theorem intCast_le_sheafDepthAt_add_dimClosureAt_of_hasPropertySk
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [IrreducibleSpace X] [IsLocallyNoetherian X] (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (d : ℕ)
-    (hSk : HasPropertySk X d) (hdim : ((d : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (x : X) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (d : ℕ)
+    (hSk : AlgebraicGeometry.HasPropertySk X d) (hdim : ((d : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (x : X) :
     ((d : ℤ) : EInt) ≤ enatToEInt (sheafDepthAt E x) + krullDimToEInt (dimClosureAt X x) :=
   intCast_le_enatToEInt_add_krullDimToEInt_of_min_le
     (hdim.trans (ringKrullDim_stalk_add_dimClosureAt k X f x).ge)
@@ -161,11 +161,11 @@ This is [Stacks, Tag 0EL1] at `σ = d - 1`, its hypothesis being
 `Stacks.Algebraization.intCast_le_sheafDepthAt_add_dimClosureAt_of_hasPropertySk`. -/
 @[sga "2 X 2.2" "(i)"]
 theorem isIso_zeroSchemeComparison_of_hasPropertySk
-    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProperVariety k fX]
+    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (s : Γ(L, ⊤)) (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (d : ℕ)
-    (hSk : haveI := LocallyOfFiniteType.isLocallyNoetherian fX; HasPropertySk X d)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (d : ℕ)
+    (hSk : haveI := LocallyOfFiniteType.isLocallyNoetherian fX; AlgebraicGeometry.HasPropertySk X d)
     (hdim : ((d : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (i : ℕ) (hi : i + 1 < d) :
     haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
     IsIso (zeroSchemeComparison X L s E i) := by
@@ -191,16 +191,16 @@ is an isomorphism. -/
 lim H^0(Y_n,E_n) is an isomorphism, for E finite locally free and Y the zero scheme of a \
 section of an ample invertible module"]
 theorem isIso_zeroSchemeComparison_zero_of_isCohenMacaulay_surface
-    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProperVariety k fX]
+    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (s : Γ(L, ⊤)) (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    (hCM : IsCohenMacaulay X) (hdim : topologicalKrullDim X = 2) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    (hCM : AlgebraicGeometry.IsCohenMacaulay X) (hdim : topologicalKrullDim X = 2) :
     haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
     IsIso (zeroSchemeComparison X L s E 0) :=
   have := LocallyOfFiniteType.isLocallyNoetherian fX
   isIso_zeroSchemeComparison_of_hasPropertySk fX hL s E 2
-    ((isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 2) (by rw [hdim]; rfl) 0 (by omega)
+    ((AlgebraicGeometry.isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 2) (by rw [hdim]; rfl) 0 (by omega)
 
 /-- **Stacks Project, Tag 0EL3 (Example 52.28.3), clause (3).** In the situation of clause (2),
 if `X` is a Cohen–Macaulay threefold then both
@@ -212,15 +212,15 @@ are isomorphisms. -/
 lim H^0(Y_n,E_n) and H^1(X,E) -> lim H^1(Y_n,E_n) are isomorphisms, for E finite locally free \
 and Y the zero scheme of a section of an ample invertible module"]
 theorem isIso_zeroSchemeComparison_of_isCohenMacaulay_threefold
-    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProperVariety k fX]
+    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (s : Γ(L, ⊤)) (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    (hCM : IsCohenMacaulay X) (hdim : topologicalKrullDim X = 3) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    (hCM : AlgebraicGeometry.IsCohenMacaulay X) (hdim : topologicalKrullDim X = 3) :
     haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
     IsIso (zeroSchemeComparison X L s E 0) ∧ IsIso (zeroSchemeComparison X L s E 1) := by
   have := LocallyOfFiniteType.isLocallyNoetherian fX
-  have hSk := (isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 3
+  have hSk := (AlgebraicGeometry.isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 3
   have hd : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X := by rw [hdim]; rfl
   constructor <;> exact isIso_zeroSchemeComparison_of_hasPropertySk fX hL s E 3 hSk hd _ (by omega)
 
@@ -237,15 +237,15 @@ A normal scheme satisfies `(S₂)` (Serre's criterion, [Stacks, Tag 031S]), whic
 (the normal surface of clause (2), the normal threefold of the closing remark), \
 H^0(X,E) -> lim H^0(Y_n,E_n) is an isomorphism"]
 theorem isIso_zeroSchemeComparison_zero_of_isNormal
-    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProperVariety k fX]
+    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (s : Γ(L, ⊤)) (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    [IsNormal X] (hdim : ((2 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [AlgebraicGeometry.IsNormal X] (hdim : ((2 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) :
     haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
     IsIso (zeroSchemeComparison X L s E 0) :=
   have := LocallyOfFiniteType.isLocallyNoetherian fX
-  isIso_zeroSchemeComparison_of_hasPropertySk fX hL s E 2 (hasPropertySk_two_of_isNormal X)
+  isIso_zeroSchemeComparison_of_hasPropertySk fX hL s E 2 (AlgebraicGeometry.hasPropertySk_two_of_isNormal X)
     hdim 0 (by omega)
 
 end Stacks.Algebraization

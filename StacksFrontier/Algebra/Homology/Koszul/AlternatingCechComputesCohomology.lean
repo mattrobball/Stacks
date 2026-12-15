@@ -77,9 +77,10 @@ the carrier of `Spec` is not transparent enough for it to be inferred from the o
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -155,7 +156,7 @@ theorem baseCenter_smul_sections (K : CochainComplex S.scheme.Modules ℤ) (n : 
       S.scheme.ringCatSheaf S.baseCenter).obj K).X n) :
     (a • x).down = (show S.scheme.ringCatSheaf.obj.obj (op ⊤) from
       (Stacks.Cech.globalRingHom S.ι).hom a) • (show (K.X n).val.obj (op ⊤) from x.down) :=
-  Scheme.smul_val_app_top S.scheme S.A (Stacks.Cech.globalRingHom S.ι).hom a (𝟙 (K.X n)) x.down
+  AlgebraicGeometry.Scheme.smul_val_app_top S.scheme S.A (Stacks.Cech.globalRingHom S.ι).hom a (𝟙 (K.X n)) x.down
 
 /-- **Stacks Project, Tag 08D2.** In the situation of [Stacks, Tag 08CZ], for a complex `F^•`
 of quasi-coherent `𝒪_U`-modules the comparison map `Tot(Č_alt^•(𝒰, F^•)) ⟶ RΓ(U, F^•)` of
@@ -222,3 +223,4 @@ end CechSituation
 end Koszul
 
 end
+end Stacks

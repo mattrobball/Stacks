@@ -52,14 +52,14 @@ theorem specMap_algebraMap_closedPoint_eq_bot :
 a model of `C` which is a stable family of curves of genus `g`. Then `C` is a proper curve over
 `K`, projective and H-projective, with `H⁰(C, 𝒪_C) = K` and genus at least two, and the fibre of
 `X` over the generic point of `Spec R` is smooth. -/
-theorem curveFacts_of_isStableFamilyOfSchemesOfGenus {B : BigFppfSite.{u}}
-    {hZ : B.Contains integerBase} {hR : B.Contains (Spec (.of R))} {g : ℕ} {C X : Scheme.{u}}
+theorem curveFacts_of_isStableFamilyOfSchemesOfGenus {B : AlgebraicGeometry.BigFppfSite.{u}}
+    {hZ : B.Contains AlgebraicGeometry.integerBase} {hR : B.Contains (Spec (.of R))} {g : ℕ} {C X : Scheme.{u}}
     (C_to_K : C ⟶ Spec (.of K)) [Smooth C_to_K] {p : X ⟶ Spec (.of R)}
-    {e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
-    (hmod : IsModel C_to_K p e) (hst : IsStableFamilyOfSchemesOfGenus B hZ g p hR) :
-    IsCurve K C_to_K ∧ IsProper C_to_K ∧
-      IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop) ∧ IsProjective C_to_K ∧
-      Stacks.HProjective.IsHProjective C_to_K ∧ 2 ≤ genus C_to_K ∧
+    {e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    (hmod : IsModel C_to_K p e) (hst : AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p hR) :
+    AlgebraicGeometry.IsCurve K C_to_K ∧ IsProper C_to_K ∧
+      IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop) ∧ AlgebraicGeometry.IsProjective C_to_K ∧
+      Stacks.HProjective.IsHProjective C_to_K ∧ 2 ≤ AlgebraicGeometry.genus C_to_K ∧
       Smooth (p.fiberToSpecResidueField (⊥ : PrimeSpectrum R)) := by
   obtain ⟨hgen, hH0⟩ := hst.genericFibre (K := K)
   have he : e.hom ≫ pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap R K))) = C_to_K :=
@@ -74,29 +74,29 @@ theorem curveFacts_of_isStableFamilyOfSchemesOfGenus {B : BigFppfSite.{u}}
     rw [← he]
     infer_instance
   have hglob : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop) :=
-    isIso_ΓSpecIso_inv_comp_appTop_of_iso (𝟙 _) C_to_K _ e.inv hw hH0
+    AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_of_iso (𝟙 _) C_to_K _ e.inv hw hH0
   -- the dimension of the generic fibre
-  have := isIso_descResidueField_algebraMap_of_isFractionRing R K
-  have : Nonempty (pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))) : Scheme.{u}) :=
-    nonempty_of_isIso_globalSections K _ hH0
-  obtain ⟨hdimK, -⟩ := topologicalKrullDim_pullback_eq_one_and_hasAtWorstNodalSingularities p
+  have := AlgebraicGeometry.isIso_descResidueField_algebraMap_of_isFractionRing R K
+  have : Nonempty (Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))) : Scheme.{u}) :=
+    AlgebraicGeometry.nonempty_of_isIso_globalSections K _ hH0
+  obtain ⟨hdimK, -⟩ := AlgebraicGeometry.topologicalKrullDim_pullback_eq_one_and_hasAtWorstNodalSingularities p
     (hst.isAtWorstNodalOfRelativeDimensionOne fun _ hF => hF.1.1)
     (Spec.map (CommRingCat.ofHom (algebraMap R K)))
   have hdimC : topologicalKrullDim C = 1 :=
     (IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph).trans hdimK
   -- `C` is geometrically integral, hence a curve
-  have : GeometricallyIntegral C_to_K :=
-    ((isIso_globalSections_tfae_geometricallyConnected_irreducible_integral K C_to_K
-      (isGeometricallyNormal_of_smooth C_to_K)).out 1 4).1 hglob
-  have : IsIntegral C := GeometricallyIntegral.isIntegral_of_subsingleton C_to_K
+  have : AlgebraicGeometry.GeometricallyIntegral C_to_K :=
+    ((AlgebraicGeometry.isIso_globalSections_tfae_geometricallyConnected_irreducible_integral K C_to_K
+      (AlgebraicGeometry.isGeometricallyNormal_of_smooth C_to_K)).out 1 4).1 hglob
+  have : AlgebraicGeometry.IsIntegral C := GeometricallyIntegral.isIntegral_of_subsingleton C_to_K
   -- projectivity (Stacks 0A26)
-  have hPM : IsProjectiveMorphism C_to_K :=
+  have hPM : AlgebraicGeometry.IsProjectiveMorphism C_to_K :=
     HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
       C_to_K hdimC.le
   -- the fibre over the generic point
   have hsm : Smooth (p.fiberToSpecResidueField
       ((Spec.map (CommRingCat.ofHom (algebraMap R K))) (IsLocalRing.closedPoint K))) := by
-    obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField p
+    obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField p
       (Spec.map (CommRingCat.ofHom (algebraMap R K)))
     have : Smooth (pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := by
       rw [hsnd]
@@ -105,7 +105,7 @@ theorem curveFacts_of_isStableFamilyOfSchemesOfGenus {B : BigFppfSite.{u}}
     infer_instance
   rw [specMap_algebraMap_closedPoint_eq_bot] at hsm
   exact ⟨{ topologicalKrullDim_eq_one := hdimC }, hprop, hglob, hPM.isProjective, hPM,
-    (HasGenusTwoNoRationalTailNoRationalBridge.of_iso (𝟙 _) C_to_K _ e.inv hw hgen).1, hsm⟩
+    (AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge.of_iso (𝟙 _) C_to_K _ e.inv hw hgen).1, hsm⟩
 
 end Stacks.Models
 

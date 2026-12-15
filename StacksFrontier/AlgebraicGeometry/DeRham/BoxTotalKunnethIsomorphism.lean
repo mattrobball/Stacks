@@ -134,8 +134,8 @@ namespace Stacks.Cohomology.BoxKunneth
 attribute [local instance 2000] HasDerivedCategory.standard
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ n₃ : ℤ) [K.IsStrictlyGE n₁] [K.IsStrictlyLE n₃] [L.IsStrictlyGE n₂]
 
 /-- **Steps (4) and (5) are invertible as soon as their four factors are.**  By
@@ -194,8 +194,8 @@ GlobalCupProduct has; hrel, Tag 0FLQ at the two inverse-image complexes; hstep, 
 theorem isIso_globalBoxKunnethMap [IsAffine S] [CompactSpace X] [CompactSpace Y]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
-    (_hK : ∀ n, IsFlatOver a.toLRSHom.toShHom (K.X n).module)
-    (_hL : ∀ n, IsFlatOver b.toLRSHom.toShHom (L.X n).module)
+    (_hK : ∀ n, AlgebraicGeometry.IsFlatOver a.toLRSHom.toShHom (K.X n).module)
+    (_hL : ∀ n, AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom (L.X n).module)
     (κ : GlobalCupProduct S.toRingedSpace)
     (hκ : IsIso (κ.app
       ((derivedPushforward (inverseImageBaseProjection a)).obj

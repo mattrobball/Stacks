@@ -41,6 +41,7 @@ and therefore its localization commutes with `DerivedCategory.Q`
 * [Stacks Project, Tag 066J](https://stacks.math.columbia.edu/tag/066J)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 namespace StacksDraft.TorAmplitude
@@ -108,3 +109,4 @@ theorem hasTorAmplitudeIn_restrictScalars
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

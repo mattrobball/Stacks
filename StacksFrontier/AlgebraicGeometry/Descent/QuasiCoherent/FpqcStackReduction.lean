@@ -96,7 +96,7 @@ variable {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} (f : ∀ i, X i �
 /-- The quasi-coherent descent data of Stacks 023B are the descent data for
 `AlgebraicGeometry.modulePullbackPseudofunctor` all of whose components are quasi-coherent. -/
 theorem quasicoherentDescentData_eq :
-    QuasicoherentDescentData f = (subDescentDataProp quasicoherentProperty f).FullSubcategory := rfl
+    AlgebraicGeometry.QuasicoherentDescentData f = (subDescentDataProp quasicoherentProperty f).FullSubcategory := rfl
 
 /-- **The canonical descent functor of the quasi-coherent sub-pseudofunctor is the canonical
 descent functor of Stacks 023D.**  Composing
@@ -105,7 +105,7 @@ comparison of `StacksFrontier.CategoryTheory.Sites.Descent.SubPseudofunctorDesce
 `AlgebraicGeometry.canonicalDescentFunctor`. -/
 theorem toDescentData_comp_eq_canonicalDescentFunctor :
     (qcohPseudofunctor.{u}).toDescentData f ⋙ subDescentDataFunctor (quasicoherentProperty.{u}) f =
-      canonicalDescentFunctor f :=
+      AlgebraicGeometry.canonicalDescentFunctor f :=
   toDescentData_comp_subDescentDataFunctor quasicoherentProperty f
 
 /-- **The canonical descent functor is an equivalence along an fpqc covering, granted that the
@@ -116,7 +116,7 @@ once: full faithfulness is `CategoryTheory.Functor.Full` together with
 theorem isEquivalence_canonicalDescentFunctor_of_isStack
     [(qcohPseudofunctor.{u}).IsStack Scheme.fpqcTopology.{u}]
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    (canonicalDescentFunctor f).IsEquivalence := by
+    (AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence := by
   have h : ((qcohPseudofunctor.{u}).toDescentData f).IsEquivalence :=
     (qcohPseudofunctor.{u}).isEquivalence_toDescentData f
       (sieve_ofArrows_mem_fpqcTopology hfpqc)
@@ -131,7 +131,7 @@ faithful. -/
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_of_isStack
     [(qcohPseudofunctor.{u}).IsStack Scheme.fpqcTopology.{u}]
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful := by
   have := isEquivalence_canonicalDescentFunctor_of_isStack f hfpqc
   exact ⟨.ofFullyFaithful _⟩
 

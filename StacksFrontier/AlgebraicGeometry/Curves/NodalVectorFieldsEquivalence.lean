@@ -119,7 +119,7 @@ theorem stalkDerivation_algebraMap_eq_of_extension (ν : Y ⟶ X) (hX : X ⟶ Sp
     (hcompat : ∀ (U : X.Opens) (s : Γ(X, U)),
       D'.onSections ((ν.app U).hom s) = (ν.app U).hom (D.onSections s))
     (x : X) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
     letI := directImageStalkAlgebra ν x
     letI := directImageStalkFieldAlgebra ν hX x
     ∀ a : X.presheaf.stalk x,
@@ -127,7 +127,7 @@ theorem stalkDerivation_algebraMap_eq_of_extension (ν : Y ⟶ X) (hX : X ⟶ Sp
           (algebraMap (X.presheaf.stalk x) ((ν.base _* Y.presheaf).stalk x) a) =
         algebraMap (X.presheaf.stalk x) ((ν.base _* Y.presheaf).stalk x)
           (ownStalkDerivation D x a) := by
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
   let := directImageStalkAlgebra ν x
   let := directImageStalkFieldAlgebra ν hX x
   intro a
@@ -337,7 +337,7 @@ end Fixing
 
 section Tag
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
   [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 /-- **The extension of a vector field to the normalization fixes the points over every node.**
@@ -357,28 +357,28 @@ theorem existsUnique_extend_fixing_normalization_of_hasAtWorstNodalSingularities
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
     (D : SheafDerivationOf (X ↘ Spec (.of k))) :
-    ∃! D' : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
+    ∃! D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
       (∀ (U : X.Opens) (s : Γ(X, U)),
-          D'.onSections (((Scheme.normalization X hfin).app U).hom s)
-            = ((Scheme.normalization X hfin).app U).hom (D.onSections s)) ∧
+          D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s)
+            = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s)) ∧
         ∀ x : X, IsNode k X x →
           letI : Algebra k (X.presheaf.stalk x) :=
-            (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-          letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin)
+            (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+          letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin)
             (X ↘ Spec (.of k)) x
-          ∀ ε : (((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+          ∀ ε : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
             NodalVectorFields.Fixes ε
-              (stalkDerivation (Scheme.normalization X hfin) D' x) := by
+              (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x) := by
   obtain ⟨D', hD', huniq⟩ :=
     existsUnique_extend_normalization_of_hasAtWorstNodalSingularities k X hfin hdim hnodal D
   refine ⟨D', ⟨hD', fun x hnode => ?_⟩, fun D₂ h₂ => huniq D₂ h₂.1⟩
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-  let := directImageStalkAlgebra (Scheme.normalization X hfin) x
-  let := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+  let := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+  let := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
   exact forall_fixes_of_extend_normalizationStalk_of_isNode k X hfin hdim x hnode
-    (ownStalkDerivation D x) (stalkDerivation (Scheme.normalization X hfin) D' x)
-    (stalkDerivation_algebraMap_eq_of_extension (Scheme.normalization X hfin)
+    (ownStalkDerivation D x) (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x)
+    (stalkDerivation_algebraMap_eq_of_extension (AlgebraicGeometry.Scheme.normalization X hfin)
       (X ↘ Spec (.of k)) D D' hD' x)
 
 /-- **Vector fields on a nodal curve and on its normalization, without properness.** Let `k` be
@@ -407,32 +407,32 @@ theorem derivations_eq_normalization_derivations_fixing_nodes
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
     (∀ D : SheafDerivationOf (X ↘ Spec (.of k)),
-        ∃! D' : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
+        ∃! D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
           (∀ (U : X.Opens) (s : Γ(X, U)),
-              D'.onSections (((Scheme.normalization X hfin).app U).hom s)
-                = ((Scheme.normalization X hfin).app U).hom (D.onSections s)) ∧
+              D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s)
+                = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s)) ∧
             ∀ x : X, IsNode k X x →
               letI : Algebra k (X.presheaf.stalk x) :=
-                (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-              letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin)
+                (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+              letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin)
                 (X ↘ Spec (.of k)) x
-              ∀ ε : (((Scheme.normalization X hfin).base _*
-                  (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+              ∀ ε : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+                  (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
                 NodalVectorFields.Fixes ε
-                  (stalkDerivation (Scheme.normalization X hfin) D' x)) ∧
-      ∀ D' : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
+                  (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x)) ∧
+      ∀ D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
         (∀ x : X, IsNode k X x →
             letI : Algebra k (X.presheaf.stalk x) :=
-              (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-            letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin)
+              (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+            letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin)
               (X ↘ Spec (.of k)) x
-            ∀ ε : (((Scheme.normalization X hfin).base _*
-                (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+            ∀ ε : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+                (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
               NodalVectorFields.Fixes ε
-                (stalkDerivation (Scheme.normalization X hfin) D' x)) →
+                (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x)) →
           ∃! D : SheafDerivationOf (X ↘ Spec (.of k)), ∀ (U : X.Opens) (s : Γ(X, U)),
-            D'.onSections (((Scheme.normalization X hfin).app U).hom s)
-              = ((Scheme.normalization X hfin).app U).hom (D.onSections s) := by
+            D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s)
+              = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s) := by
   refine ⟨existsUnique_extend_fixing_normalization_of_hasAtWorstNodalSingularities k X hfin hdim
     hnodal, fun D' h => ?_⟩
   obtain ⟨D, hD, huniq⟩ :=
@@ -452,7 +452,7 @@ locally of finite type over an algebraically closed field and with at worst noda
 every point that is not a node is a smooth point: a closed point by the definition of
 at-worst-nodal singularities, and a point that is not closed because its local ring is a field,
 hence regular, and over a perfect field regularity is smoothness (Tag 0B8X). -/
-theorem smoothAt_of_not_isNode [IsReduced X] (hdim : topologicalKrullDim X = 1)
+theorem smoothAt_of_not_isNode [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (x : X) (hx : ¬ IsNode k X x) :
     InfinitesimalLifting.SmoothAt (X ↘ Spec (.of k)) x := by
   by_cases hcl : IsClosed ({x} : Set X)
@@ -482,7 +482,7 @@ theorem smoothAt_of_not_isNode [IsReduced X] (hdim : topologicalKrullDim X = 1)
     apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
     rw [IsLocalRing.isField_iff_maximalIdeal_eq.mp hfield]
     simpa using ringKrullDim_nonneg_of_nontrivial (R := X.presheaf.stalk x)
-  have he := congrArg (x ∈ ·) (smoothAt_locus_eq_regular_locus k (X ↘ Spec (.of k)))
+  have he := congrArg (x ∈ ·) (AlgebraicGeometry.smoothAt_locus_eq_regular_locus k (X ↘ Spec (.of k)))
   exact (eq_iff_iff.mp he).mpr hreg
 
 /-- **The normalization of a nodal curve is an isomorphism away from the nodes.** On a reduced
@@ -490,41 +490,41 @@ one-dimensional scheme, locally of finite type over an algebraically closed fiel
 worst nodal singularities, a point `x` that is not a node has an open neighbourhood over which
 the normalization `ν` restricts to an isomorphism: a smooth open neighbourhood, which is normal
 (Tag 033C), and `ν` is an isomorphism over every normal open. -/
-theorem exists_isIso_normalization_restrict_of_not_isNode [IsReduced X]
+theorem exists_isIso_normalization_restrict_of_not_isNode [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X) (x : X)
     (hx : ¬ IsNode k X x) :
-    ∃ U : X.Opens, x ∈ U ∧ IsIso (Scheme.normalization X hfin ∣_ U) := by
+    ∃ U : X.Opens, x ∈ U ∧ IsIso (AlgebraicGeometry.Scheme.normalization X hfin ∣_ U) := by
   obtain ⟨U, hxU, hsm⟩ := smoothAt_of_not_isNode k X hdim hnodal x hx
-  have : IsNormal (Spec (.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  have : IsNormal (⊤ : (Spec (.of k)).Opens).toScheme := isNormal_of_iso (Spec (.of k)).topIso
-  have : IsNormal U.toScheme := isNormal_of_smooth ((X ↘ Spec (.of k)).resLE ⊤ U le_top)
-  exact ⟨U, hxU, Scheme.isIso_normalization_restrict_of_isNormal X hfin U this⟩
+  have : AlgebraicGeometry.IsNormal (Spec (.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : AlgebraicGeometry.IsNormal (⊤ : (Spec (.of k)).Opens).toScheme := AlgebraicGeometry.isNormal_of_iso (Spec (.of k)).topIso
+  have : AlgebraicGeometry.IsNormal U.toScheme := AlgebraicGeometry.isNormal_of_smooth ((X ↘ Spec (.of k)).resLE ⊤ U le_top)
+  exact ⟨U, hxU, AlgebraicGeometry.Scheme.isIso_normalization_restrict_of_isNormal X hfin U this⟩
 
 /-- **The normalization of a nodal curve is an isomorphism over no neighbourhood of a node.**
 If `ν` restricted over an open `U` containing a node `x` were an isomorphism, the local ring
 `𝒪_{X, x}` would be isomorphic to a local ring of the normal scheme `X^ν`, hence a normal domain;
 but the image of a nodal local ring in its normalization is a proper submodule
 (`Stacks.Curves.isCoatom_range_algebraMap_integralClosure_of_isNodalAlgebra`). -/
-theorem not_isIso_normalization_restrict_of_isNode (y : Scheme.normalizationScheme X hfin)
-    (hy : IsNode k X ((Scheme.normalization X hfin).base y)) (U : X.Opens)
-    (hyU : (Scheme.normalization X hfin).base y ∈ U) :
-    ¬ IsIso (Scheme.normalization X hfin ∣_ U) := by
+theorem not_isIso_normalization_restrict_of_isNode (y : AlgebraicGeometry.Scheme.normalizationScheme X hfin)
+    (hy : IsNode k X ((AlgebraicGeometry.Scheme.normalization X hfin).base y)) (U : X.Opens)
+    (hyU : (AlgebraicGeometry.Scheme.normalization X hfin).base y ∈ U) :
+    ¬ IsIso (AlgebraicGeometry.Scheme.normalization X hfin ∣_ U) := by
   intro hiso
-  set ν := Scheme.normalization X hfin
+  set ν := AlgebraicGeometry.Scheme.normalization X hfin
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have h1 : IsIso ((ν ∣_ U).stalkMap ⟨y, hyU⟩) :=
     (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion (ν ∣_ U))).2 _
   have h2 : IsIso (ν.stalkMap y) :=
     ((MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
       (morphismRestrictStalkMap ν U ⟨y, hyU⟩)).mp h1
-  have : IsNormal (Scheme.normalizationScheme X hfin) := Scheme.isNormal_normalizationScheme X hfin
-  let e : X.presheaf.stalk (ν.base y) ≃+* (Scheme.normalizationScheme X hfin).presheaf.stalk y :=
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme X hfin) := AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hfin
+  let e : X.presheaf.stalk (ν.base y) ≃+* (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.stalk y :=
     (asIso (ν.stalkMap y)).commRingCatIsoToRingEquiv
   have : IsDomain (X.presheaf.stalk (ν.base y)) :=
     Function.Injective.isDomain e.toRingHom e.injective
-  have : IsIntegrallyClosed ((Scheme.normalizationScheme X hfin).presheaf.stalk y) :=
-    IsNormal.stalk_normal y
+  have : IsIntegrallyClosed ((AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.stalk y) :=
+    AlgebraicGeometry.IsNormal.stalk_normal y
   have : IsIntegrallyClosed (X.presheaf.stalk (ν.base y)) := IsIntegrallyClosed.of_equiv e.symm
   let : Algebra k (X.presheaf.stalk (ν.base y)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
@@ -540,16 +540,16 @@ omit [IsAlgClosed k] in
 morphism `ν` over the closed point `x` is finite, so the closed points of the closure of a point
 `y` of it form a finite, hence closed, set; `X^ν` being a Jacobson space, that set is the whole
 closure, which therefore consists of closed points and contains `y`. -/
-theorem isClosed_singleton_of_isNode (y : Scheme.normalizationScheme X hfin)
-    (hy : IsNode k X ((Scheme.normalization X hfin).base y)) : IsClosed ({y} : Set _) := by
-  set ν := Scheme.normalization X hfin
-  have : IsFinite ν := isFinite_normalizationOverField k (X ↘ Spec (.of k))
-  have : JacobsonSpace (Scheme.normalizationScheme X hfin) :=
+theorem isClosed_singleton_of_isNode (y : AlgebraicGeometry.Scheme.normalizationScheme X hfin)
+    (hy : IsNode k X ((AlgebraicGeometry.Scheme.normalization X hfin).base y)) : IsClosed ({y} : Set _) := by
+  set ν := AlgebraicGeometry.Scheme.normalization X hfin
+  have : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k (X ↘ Spec (.of k))
+  have : JacobsonSpace (AlgebraicGeometry.Scheme.normalizationScheme X hfin) :=
     LocallyOfFiniteType.jacobsonSpace (ν ≫ (X ↘ Spec (.of k)))
   set F := ν.base ⁻¹' {ν.base y}
   have hF : F.Finite := ν.finite_preimage_singleton (ν.base y)
   have hFcl : IsClosed F := hy.isClosed.preimage ν.base.hom.continuous
-  set Z := closure ({y} : Set (Scheme.normalizationScheme X hfin))
+  set Z := closure ({y} : Set (AlgebraicGeometry.Scheme.normalizationScheme X hfin))
   have hZF : Z ⊆ F := closure_minimal (Set.singleton_subset_iff.mpr rfl) hFcl
   have hcl : IsClosed (Z ∩ closedPoints _) := by
     rw [← Set.biUnion_of_singleton (Z ∩ closedPoints _)]
@@ -565,12 +565,12 @@ theorem isClosed_singleton_of_isNode (y : Scheme.normalizationScheme X hfin)
 /-- **The points where the normalization of a nodal curve is not an isomorphism are the points
 above the nodes.** For `y` a point of `X^ν`, there is no open neighbourhood of `ν(y)` over which
 `ν` restricts to an isomorphism exactly when `ν(y)` is a node of `X`. -/
-theorem not_exists_isIso_normalization_restrict_iff [IsReduced X]
+theorem not_exists_isIso_normalization_restrict_iff [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    (y : Scheme.normalizationScheme X hfin) :
-    (¬ ∃ U : X.Opens, (Scheme.normalization X hfin).base y ∈ U ∧
-        IsIso (Scheme.normalization X hfin ∣_ U)) ↔
-      IsNode k X ((Scheme.normalization X hfin).base y) := by
+    (y : AlgebraicGeometry.Scheme.normalizationScheme X hfin) :
+    (¬ ∃ U : X.Opens, (AlgebraicGeometry.Scheme.normalization X hfin).base y ∈ U ∧
+        IsIso (AlgebraicGeometry.Scheme.normalization X hfin ∣_ U)) ↔
+      IsNode k X ((AlgebraicGeometry.Scheme.normalization X hfin).base y) := by
   refine ⟨fun h => ?_, fun hy ⟨U, hyU, hiso⟩ =>
     not_isIso_normalization_restrict_of_isNode k X hfin y hy U hyU hiso⟩
   by_contra hn
@@ -619,53 +619,53 @@ stalks of `ν_* 𝒪_{X^ν}` at the nodes, and the two are exchanged by
 theorem NodalVectorFields.range_branchPair (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
     (∀ D : SheafDerivationOf (X ↘ Spec (.of k)),
-        ∃! D' : SheafDerivationOf (Scheme.normalization X
-            (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) ≫
+        ∃! D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X
+            (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) ≫
               (X ↘ Spec (.of k))),
           (∀ (U : X.Opens) (s : Γ(X, U)),
-              D'.onSections ((Scheme.normalization X
-                  (finite_irreducibleComponents_of_locallyOfFiniteType k
+              D'.onSections ((AlgebraicGeometry.Scheme.normalization X
+                  (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                     (X ↘ Spec (.of k)))).app U |>.hom s) =
-                ((Scheme.normalization X
-                  (finite_irreducibleComponents_of_locallyOfFiniteType k
+                ((AlgebraicGeometry.Scheme.normalization X
+                  (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                     (X ↘ Spec (.of k)))).app U).hom (D.onSections s)) ∧
-            ∀ y : Scheme.normalizationScheme X
-                (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))),
+            ∀ y : AlgebraicGeometry.Scheme.normalizationScheme X
+                (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))),
               (¬ ∃ U : X.Opens,
-                (Scheme.normalization X
-                  (finite_irreducibleComponents_of_locallyOfFiniteType k
+                (AlgebraicGeometry.Scheme.normalization X
+                  (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                     (X ↘ Spec (.of k)))).base y ∈ U ∧
-                IsIso (Scheme.normalization X
-                  (finite_irreducibleComponents_of_locallyOfFiniteType k
+                IsIso (AlgebraicGeometry.Scheme.normalization X
+                  (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                     (X ↘ Spec (.of k))) ∣_ U)) →
               ∃ hy : IsClosed ({y} : Set _), D'.Fixes y hy) ∧
-      ∀ D' : SheafDerivationOf (Scheme.normalization X
-          (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) ≫
+      ∀ D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X
+          (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) ≫
             (X ↘ Spec (.of k))),
-        (∀ y : Scheme.normalizationScheme X
-            (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))),
+        (∀ y : AlgebraicGeometry.Scheme.normalizationScheme X
+            (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))),
           (¬ ∃ U : X.Opens,
-            (Scheme.normalization X
-              (finite_irreducibleComponents_of_locallyOfFiniteType k
+            (AlgebraicGeometry.Scheme.normalization X
+              (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                 (X ↘ Spec (.of k)))).base y ∈ U ∧
-            IsIso (Scheme.normalization X
-              (finite_irreducibleComponents_of_locallyOfFiniteType k
+            IsIso (AlgebraicGeometry.Scheme.normalization X
+              (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                 (X ↘ Spec (.of k))) ∣_ U)) →
           ∃ hy : IsClosed ({y} : Set _), D'.Fixes y hy) →
           ∃! D : SheafDerivationOf (X ↘ Spec (.of k)), ∀ (U : X.Opens) (s : Γ(X, U)),
-            D'.onSections ((Scheme.normalization X
-                (finite_irreducibleComponents_of_locallyOfFiniteType k
+            D'.onSections ((AlgebraicGeometry.Scheme.normalization X
+                (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                   (X ↘ Spec (.of k)))).app U |>.hom s) =
-              ((Scheme.normalization X
-                (finite_irreducibleComponents_of_locallyOfFiniteType k
+              ((AlgebraicGeometry.Scheme.normalization X
+                (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k
                   (X ↘ Spec (.of k)))).app U).hom (D.onSections s) := by
-  set hfin := finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  set hfin := AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have : IsSeparated (terminal.from X) := by
     have : IsSeparated ((X ↘ Spec (.of k)) ≫ terminal.from (Spec (.of k))) := inferInstance
     simpa using this
-  have : IsFinite (Scheme.normalization X hfin) :=
-    isFinite_normalizationOverField k (X ↘ Spec (.of k))
+  have : IsFinite (AlgebraicGeometry.Scheme.normalization X hfin) :=
+    AlgebraicGeometry.isFinite_normalizationOverField k (X ↘ Spec (.of k))
   have hS := not_exists_isIso_normalization_restrict_iff k X hfin hdim hnodal
   obtain ⟨h1, h2⟩ := derivations_eq_normalization_derivations_fixing_nodes k X hfin hdim hnodal
   refine ⟨fun D => ?_, fun D' hD' => h2 D' fun x hx =>

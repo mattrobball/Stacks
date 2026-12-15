@@ -77,7 +77,8 @@ in `p` together with non-membership in that contraction.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 section HeightOneLocalizations
 
@@ -778,7 +779,7 @@ private theorem ringKrullDim_quotient_height_one_add_one
   let P : PrimeSpectrum R := ⟨p, inferInstance⟩
   have hcov : (⊥ : PrimeSpectrum R) ⋖ P := covBy_bot_of_height_eq_one p hp
   have hstep := coheight_covby_of_catenary
-    (_root_.isCatenaryRingSaturated_of_isCatenary hcat) (⊥ : PrimeSpectrum R) P hcov
+    (isCatenaryRingSaturated_of_isCatenary hcat) (⊥ : PrimeSpectrum R) P hcov
   have hcast := congrArg (fun n : ℕ∞ => (n : WithBot ℕ∞)) hstep
   rw [WithBot.coe_add, Order.coheight_bot_eq_krullDim,
     coheight_eq_ringKrullDim_quotient (R := R) P] at hcast
@@ -958,7 +959,7 @@ private theorem ncard_minimalPrimes_span_singleton_le_length_of_isSystemOfParame
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsDomain R]
     (hcat : Ring.IsCatenary R) {d : ℕ} (hdim : ringKrullDim R = d)
     {f : R} (hf : f ≠ 0) (hfm : f ∈ maximalIdeal R)
-    (gs : List R) (hgs : IsSystemOfParameters (f :: gs))
+    (gs : List R) (hgs : Stacks.IsLocalRing.IsSystemOfParameters (f :: gs))
     (hlen : gs.length = d - 1) :
     ((Ideal.span {f}).minimalPrimes.ncard : ℕ∞) ≤
       Module.length R (R ⧸ Ideal.ofList (f :: gs)) := by
@@ -971,7 +972,7 @@ private theorem ncard_minimalPrimes_span_singleton_le_length_of_isSystemOfParame
   have : IsLocalRing S := IsLocalRing.of_surjective' π Ideal.Quotient.mk_surjective
   have hdimS : ringKrullDim S = gs.length := by
     simpa [S, I, hlen] using ringKrullDim_quotient_span_singleton_eq_sub_one hdim hf hfm
-  have hgsS : IsSystemOfParameters (gs.map π) :=
+  have hgsS : Stacks.IsLocalRing.IsSystemOfParameters (gs.map π) :=
     isSystemOfParameters_map_quotient_tail gs hgs hdimS
   have hfull (q : Ideal S) (hq : q ∈ minimalPrimes S) :
       ringKrullDim (S ⧸ q) = ringKrullDim S :=
@@ -1335,3 +1336,4 @@ theorem exists_nonzero_mem_isReduced_quotient_of_isRadical
     (height_eq_one_of_mem_minimalPrimes_span_singleton hg0 hp)
 
 end ReducedPrincipalQuotientInRadicalIdeal
+end Stacks

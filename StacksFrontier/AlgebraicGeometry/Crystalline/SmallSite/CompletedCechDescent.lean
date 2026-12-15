@@ -162,9 +162,10 @@ is not in the library.
 * [Stacks Project, Tag 07L4](https://stacks.math.columbia.edu/tag/07L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t
 
@@ -495,3 +496,4 @@ end Crystalline
 end
 
 end
+end Stacks

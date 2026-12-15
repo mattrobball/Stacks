@@ -111,7 +111,7 @@ attribute sits.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingTheory.RegularIdealSheaf
 open Stacks.RingTheory.RegularIdealSheafAffine
 open Stacks.AlgebraicGeometry.QuasiRegular hiding germSequence
@@ -137,10 +137,10 @@ automatic.** If some member `g j` with `j ≤ i` is a unit then `g i` carries no
 ideal of the predecessors of `g i` from outside it: for `j < i` that ideal contains a unit and is
 therefore everything, and for `j = i` the member itself is a unit. -/
 theorem isRegularRel_of_isUnit_le {r : ℕ} (g : Fin r → A) (i j : Fin r) (hji : j ≤ i)
-    (hu : IsUnit (g j)) : IsRegularRel (g i) (precedingIdeal g i) := by
+    (hu : IsUnit (g j)) : IsRegularRel (g i) (RingTheory.RegularIdealSheafAffine.precedingIdeal g i) := by
   rcases eq_or_lt_of_le hji with rfl | hlt
-  · exact fun a ha => ((precedingIdeal g j).unit_mul_mem_iff_mem hu).mp ha
-  · have hmem : g j ∈ precedingIdeal g i := Ideal.subset_span ⟨⟨j.val, hlt⟩, rfl⟩
+  · exact fun a ha => ((RingTheory.RegularIdealSheafAffine.precedingIdeal g j).unit_mul_mem_iff_mem hu).mp ha
+  · have hmem : g j ∈ RingTheory.RegularIdealSheafAffine.precedingIdeal g i := Ideal.subset_span ⟨⟨j.val, hlt⟩, rfl⟩
     intro a _
     rw [Ideal.eq_top_of_isUnit_mem _ hmem hu]
     exact Submodule.mem_top

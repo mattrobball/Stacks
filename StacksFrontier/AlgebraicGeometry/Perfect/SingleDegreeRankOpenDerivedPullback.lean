@@ -36,9 +36,10 @@ locally free module of rank `r` placed in degree `i`.
 * [The Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -89,6 +90,7 @@ end SingleFlat
 /-! ### Morphisms factoring through the single-degree locus -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A morphism of schemes `f : Y ⟶ X` factoring through the open subscheme
 `U = singleDegreeRankOpen E i r` has `Lf^* E` a finite locally free module of rank `r` placed in
@@ -110,7 +112,7 @@ theorem exists_isFiniteLocallyFreeOfRank_derivedPullback_of_factorsThrough {X Y 
       congrArg (fun k : Y ⟶ X => k.toLRSHom.toShHom) hg
   refine ⟨(modulePullback g.toLRSHom.toShHom).obj
       ((DerivedCategory.homologyFunctor (singleDegreeRankOpen E i r).toScheme.Modules i).obj
-        ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)),
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)),
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g _ r, ⟨?_⟩⟩
   exact eqToIso (congrArg (fun k => (derivedPullback.{u, u + 1, u + 1} k).obj E) hs).symm ≪≫
     ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
@@ -138,3 +140,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

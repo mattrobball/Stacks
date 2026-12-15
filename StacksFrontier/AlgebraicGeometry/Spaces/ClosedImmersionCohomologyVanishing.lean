@@ -31,20 +31,22 @@ Spaces, Lemma 0D2U.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Cohomology of a module killed by the ideal of a closed immersion from a scheme.**  Let
 `p : h_U ⟶ X` be a closed immersion and `K` a quasi-coherent `𝒪_X`-module annihilated by the ideal
@@ -52,7 +54,7 @@ of `p`.  If the Zariski cohomology `Hⁿ(U, (p^* K)|_U)` vanishes, so does `Hⁿ
 theorem isZero_rightDerived_globalSections_of_annihilatedByKerIdeal {X : AlgebraicSpaces B S hS}
     {U : BigFppfOver B S hS} (p : schemeSpace U ⟶ X)
     (hp : IsClosedImmersion B S hS p.hom) (K : Modules.{u, u} B S hS X.obj X.property)
-    (hK : AnnihilatedByKerIdeal B S hS p K) (hKqc : K.IsQuasicoherentOnSite) (n : ℕ)
+    (hK : AnnihilatedByKerIdeal B S hS p K) (hKqc : (SheafOfModules.IsQuasicoherentOnSite K)) (n : ℕ)
     (h : IsZero (Hgroup ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⊤ n
       (zariskiModule U ((modulePullback B S hS p).obj K)))) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -63,7 +65,7 @@ theorem isZero_rightDerived_globalSections_of_annihilatedByKerIdeal {X : Algebra
   have hunit : IsIso ((modulePullbackAdjunction B S hS p).unit.app K) :=
     (essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS p hp K).1
       (essImage_modulePushforward_of_annihilatedByKerIdeal B S hS p hp K hK)
-  have hqc : ((modulePullback B S hS p).obj K).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS p).obj K)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS p K hKqc
   have hU := isZero_rightDerived_globalSections_of_isZero_Hgroup U _ hqc n h
   have hfin : IsFinite B S hS p.hom := isFinite_of_isClosedImmersion B S hS p.hom hp
@@ -76,3 +78,4 @@ theorem isZero_rightDerived_globalSections_of_annihilatedByKerIdeal {X : Algebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,17 +41,19 @@ unsolvable universe constraint.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   (piece : ℤ → Modules.{u, u} B S hS F hF) (mul : ∀ i j : ℤ, piece i ⊗ piece j ⟶ piece (i + j))
   (one : 𝟙_ (Modules.{u, u} B S hS F hF) ⟶ piece 0)
@@ -117,3 +119,4 @@ theorem modulesGradedAlgebraOfMorphisms_mul_comm
 end AlgebraicGeometry.Space
 
 end
+end Stacks

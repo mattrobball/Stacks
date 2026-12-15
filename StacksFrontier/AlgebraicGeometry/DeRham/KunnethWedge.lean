@@ -73,17 +73,19 @@ two biproduct injections of the splitting are left to unification rather than wr
 * [Stacks Project, Tag 0FL5](https://stacks.math.columbia.edu/tag/0FL5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H H' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H H' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
@@ -156,20 +158,22 @@ theorem prodWedgeHomOfEq_comp_exteriorPowerMap (iF : F ⟶ H) (iG : G ⟶ H) (e 
 end SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open FiniteOrderDifferentialOperatorCategory
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- The canonical map `pr₁^*Ω_{X/S} ⟶ Ω_{X ×_S Y/S}` of [Stacks, Tag 01UV] attached to the first
 projection, read over the base `S`. It is the first leg of the splitting of [Stacks, Tag 01V1]. -/
 noncomputable abbrev deRhamBoxLeftMap :
-    (Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⟶
       relativeDifferentials (pullback.fst a b ≫ a) :=
   relativeDifferentialsMap (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S)
     (Category.comp_id (pullback.fst a b ≫ a)).symm
@@ -178,7 +182,7 @@ noncomputable abbrev deRhamBoxLeftMap :
 projection, read over the base `S`. It is the second leg of the splitting of
 [Stacks, Tag 01V1]. -/
 noncomputable abbrev deRhamBoxRightMap :
-    (Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b) ⟶
       relativeDifferentials (pullback.fst a b ≫ a) :=
   relativeDifferentialsMap (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S)
     ((IsPullback.of_hasPullback a b).w.symm.trans
@@ -205,10 +209,10 @@ theorem deRhamBoxModuleIso_eq (n : ℕ) :
             (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b) n)
           (Equiv.ulift (α := deRhamBoxIndex n)).symm (fun j => deRhamBoxSummandIso a b n j) ≪≫
         @SheafOfModules.exteriorPowerBiprodIso _ _ _ _
-          (hasBinaryBiproduct_sheafOfModules_toRingCat (pullback a b) _ _)
+          (hasBinaryBiproduct_sheafOfModules_toRingCat (Limits.pullback a b) _ _)
           (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b)
           (deRhamBoxAlgebrasSum a b) n ≪≫
-        (Scheme.Modules.exteriorPowerFunctor (pullback a b) (n : ℤ)).mapIso
+        (Scheme.Modules.exteriorPowerFunctor (Limits.pullback a b) (n : ℤ)).mapIso
           (deRhamBoxSplitIso a b) :=
   rfl
 
@@ -279,3 +283,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

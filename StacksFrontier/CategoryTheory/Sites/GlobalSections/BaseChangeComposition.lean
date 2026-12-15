@@ -21,6 +21,7 @@ natural transformations `T ⋙ R ⟶ L ⋙ B`, and since the composition `a ∘ 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace ToposBaseChange
@@ -115,3 +116,4 @@ theorem main :
   exact mateEquiv_hcomp adjg adjg' adjf adjf' χbot χtop
 
 end ToposBaseChange
+end Stacks

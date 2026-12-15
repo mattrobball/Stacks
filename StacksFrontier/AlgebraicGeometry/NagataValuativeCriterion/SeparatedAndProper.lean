@@ -70,7 +70,7 @@ def HasEssentiallyFiniteTypeValuativeUniqueness
     {S X Y : Scheme.{u}} (f : X ⟶ Y) (hY : Y ⟶ S) : Prop :=
   ∀ (C : Scheme.{u}) (p : C ⟶ S),
     LocallyOfFiniteType p → QuasiCompact p →
-    IsNormal C → IsIntegral C →
+    IsNormal C → AlgebraicGeometry.IsIntegral C →
     ∀ (c : C) (hc : IsClosed ({c} : Set C))
       (_hdim : ringKrullDim (C.presheaf.stalk c) = 1),
       let U : C.Opens := ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩
@@ -94,7 +94,7 @@ def HasEssentiallyFiniteTypeValuativeLift
     {S X Y : Scheme.{u}} (f : X ⟶ Y) (hY : Y ⟶ S) : Prop :=
   ∀ (C : Scheme.{u}) (p : C ⟶ S),
     LocallyOfFiniteType p → QuasiCompact p →
-    IsNormal C → IsIntegral C →
+    IsNormal C → AlgebraicGeometry.IsIntegral C →
     ∀ (c : C) (hc : IsClosed ({c} : Set C))
       (_hdim : ringKrullDim (C.presheaf.stalk c) = 1),
       let U : C.Opens := ⟨({c} : Set C)ᶜ, hc.isOpen_compl⟩

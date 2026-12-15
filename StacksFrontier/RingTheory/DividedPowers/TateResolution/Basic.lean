@@ -68,6 +68,7 @@ algebra. We use the homological, nonnegative grading convention throughout.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
@@ -273,3 +274,4 @@ public theorem isCompatibleWithDifferential_iff {𝒜 : ℕ → Submodule R A} [
   ⟨fun h => h.d_dpow, fun h => ⟨h⟩⟩
 
 end DividedPowers.TateResolution
+end Stacks

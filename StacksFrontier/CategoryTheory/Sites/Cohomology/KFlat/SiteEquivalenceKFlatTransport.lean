@@ -70,7 +70,7 @@ include hε₁ in
 /-- **An equivalence carrying `F` to `F'` carries flat objects to flat objects**, flatness of `M`
 being exactness of `F(-, M)`.  Up to `ε` and the counit of `e`, `F'(-, e M)` is
 `e ∘ F(-, M) ∘ e⁻¹`, a composite of exact functors. -/
-theorem exactFunctor_flip_obj_of_equivalence (M : A) (hM : exactFunctor A A (F.flip.obj M)) :
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.exactFunctor_flip_obj_of_equivalence (M : A) (hM : exactFunctor A A (F.flip.obj M)) :
     exactFunctor A' A' (F'.flip.obj (e.functor.obj M)) := by
   let iso : e.inverse ⋙ F.flip.obj M ⋙ e.functor ≅ F'.flip.obj (e.functor.obj M) :=
     NatIso.ofComponents (fun G => ε (e.inverse.obj G) M ≪≫

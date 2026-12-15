@@ -57,23 +57,25 @@ covering chosen by the source may be taken to be `{S}` itself.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03DV for a globally presented module, in the predicate 03DV is stated in.**  If an
 `𝒪_S`-module `𝓕` is a cokernel of a map between free modules on all of `S`, then the associated
 module `𝓕^a` is quasi-coherent on the big fppf site of `S` in the sense of Stacks 03DL(6). -/
 public theorem isQuasicoherentOnSite_associatedModule {𝓕 : S.Modules} (P : 𝓕.Presentation) :
-    ((associatedModule B S hS).obj 𝓕).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS).obj 𝓕)) :=
   have := isQuasicoherent_associatedModule B S hS P
   SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent _
 
@@ -81,7 +83,7 @@ public theorem isQuasicoherentOnSite_associatedModule {𝓕 : S.Modules} (P : �
 quasi-coherent in the sense of Stacks 03DL(6), for `𝓕` globally presented. -/
 public theorem isQuasicoherentOnSite_associatedModule_over {𝓕 : S.Modules} (P : 𝓕.Presentation)
     (X : BigFppfOver B S hS) :
-    (((associatedModule B S hS).obj 𝓕).over X).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (((associatedModule B S hS).obj 𝓕).over X)) :=
   have := isQuasicoherent_associatedModule_over B S hS P X
   SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent _
 
@@ -90,3 +92,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

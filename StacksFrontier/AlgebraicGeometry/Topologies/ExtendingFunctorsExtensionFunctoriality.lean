@@ -48,15 +48,17 @@ so avoids a second appeal to the universal property.
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}} {P : ObjectProperty (Over S)}
+variable {S : AlgebraicGeometry.Scheme.{u}} {P : ObjectProperty (Over S)}
   {F₁ F₂ : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1))}
 
 /-! ### The colimit formula is a left Kan extension -/
@@ -255,3 +257,4 @@ theorem exists_whiskerLeft_eq_of_extension (hP1 : HasAffineOpens P)
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

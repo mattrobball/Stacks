@@ -101,7 +101,7 @@ universe u
 
 section Flatness
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The complex `𝒪[0]` has flat terms.** In degree zero the term is the structure sheaf,
@@ -131,12 +131,12 @@ section Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -149,7 +149,7 @@ The complex `𝒪_D[0]` is K-flat (`Stacks.SheafOfModules.isKFlat_single_unit`) 
 derived pullback by the degreewise pullback; and the degreewise pullback of a complex
 concentrated in degree zero is the pullback of its one module placed in degree zero, by
 `HomologicalComplex.singleMapHomologicalComplex`. -/
-def derivedPullbackSingleUnitIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def derivedPullbackSingleUnitIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (derivedPullback f).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj
@@ -170,7 +170,7 @@ def derivedPullbackSingleUnitIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
 
 /-- **The canonical map `Lf^*(𝒪_D[0]) ⟶ 𝒪_C[0]`.** It is `derivedPullbackSingleUnitIso`
 followed by degree zero of the ordinary comparison `f^*𝒪_D ⟶ 𝒪_C`. -/
-def derivedPullbackUnitMap (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def derivedPullbackUnitMap (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (derivedPullback f).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj
@@ -185,7 +185,7 @@ def derivedPullbackUnitMap (hmos : f.u.IsMorphismOfSites Y.J X.J) :
 
 /-- The canonical map is, by construction, the identification of `Lf^*(𝒪_D[0])` with
 `(f^*𝒪_D)[0]` followed by degree zero of the ordinary comparison. -/
-theorem derivedPullbackUnitMap_eq (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+theorem derivedPullbackUnitMap_eq (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     derivedPullbackUnitMap f hmos =
       (derivedPullbackSingleUnitIso f hmos).hom ≫
         (DerivedCategory.singleFunctor
@@ -199,7 +199,7 @@ is deliberate: the ordinary statement is exactly as strong as this one, and Math
 it (`SheafOfModules.pullbackObjUnitToUnit`, invertible when the functor presenting `f` is
 final) is the only one available. By `derivedPullbackUnitIsoOfIso_hom` the underlying morphism
 is `derivedPullbackUnitMap` whenever the argument is Mathlib's comparison. -/
-def derivedPullbackUnitIsoOfIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def derivedPullbackUnitIsoOfIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (e : f.pullbackTopos.obj (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (derivedPullback f).obj
@@ -215,7 +215,7 @@ def derivedPullbackUnitIsoOfIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
 
 /-- The derived unit comparison is the canonical map, as soon as the ordinary isomorphism it is
 built from is the ordinary comparison. -/
-theorem derivedPullbackUnitIsoOfIso_hom (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem derivedPullbackUnitIsoOfIso_hom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (e : f.pullbackTopos.obj (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (he : e.hom = SheafOfModules.pullbackObjUnitToUnit.{u} f.fSharpRing) :
@@ -228,7 +228,7 @@ theorem derivedPullbackUnitIsoOfIso_hom (hmos : f.u.IsMorphismOfSites Y.J X.J)
 ordinary comparison `f^*𝒪_D ⟶ 𝒪_C` is invertible for any morphism of ringed topoi presented by a
 morphism of the underlying sites
 (`Stacks.Sheaves.DerivedPullback.isIso_pullbackObjUnitToUnit`). -/
-def derivedPullbackUnitIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def derivedPullbackUnitIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (derivedPullback f).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj
@@ -241,14 +241,14 @@ def derivedPullbackUnitIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
       (isIso_pullbackObjUnitToUnit f hmos))
 
 /-- The derived unit comparison has `derivedPullbackUnitMap` as its underlying morphism. -/
-theorem derivedPullbackUnitIso_hom (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+theorem derivedPullbackUnitIso_hom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (derivedPullbackUnitIso f hmos).hom = derivedPullbackUnitMap f hmos :=
   derivedPullbackUnitIsoOfIso_hom f hmos _ rfl
 
 /-- **The canonical map `Lf^*(𝒪_D[0]) ⟶ 𝒪_C[0]` is invertible**, for any morphism of ringed topoi
 presented by a morphism of the underlying sites. The first leg of the composite is an isomorphism
 outright and the second is `Stacks.Sheaves.DerivedPullback.isIso_pullbackObjUnitToUnit`. -/
-theorem isIso_derivedPullbackUnitMap_unconditional (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+theorem isIso_derivedPullbackUnitMap_unconditional (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     IsIso (derivedPullbackUnitMap f hmos) := by
   rw [← derivedPullbackUnitIso_hom f hmos]
   infer_instance
@@ -258,7 +258,7 @@ comparison `f^*𝒪_D ⟶ 𝒪_C` is.** The first leg of the composite is an iso
 this is the ordinary statement read in the derived category and nothing more. The hypothesis is
 passed positionally because the two sheaf-of-rings spellings make instance search miss it. It is
 in fact never needed: `isIso_derivedPullbackUnitMap_unconditional` above drops it. -/
-theorem isIso_derivedPullbackUnitMap (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem isIso_derivedPullbackUnitMap (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (h : IsIso (SheafOfModules.pullbackObjUnitToUnit.{u} f.fSharpRing)) :
     IsIso (derivedPullbackUnitMap f hmos) := by
   rw [← derivedPullbackUnitIsoOfIso_hom f hmos

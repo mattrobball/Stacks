@@ -49,7 +49,7 @@ adjunction).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -76,7 +76,7 @@ theorem derivedCategoryBBounded_of_hasFiniteTotalExt :
           (HasDerivedCategory.standard X.left.Modules) E →
         BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K) →
       @DerivedCategoryB.derivedCategoryBBounded X.left.Modules _ _
-        (HasDerivedCategory.standard X.left.Modules) (fun M : X.left.Modules => M.IsCoherent) K :=
+        (HasDerivedCategory.standard X.left.Modules) (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K :=
   fun K hK hExt => CoherentConverse.derivedCategoryBBounded_of_fourierMukai X K hK
     (FourierMukaiFiniteHom.hasFiniteTotalHom_seqE_fourierMukai X K hK hExt)
 
@@ -88,7 +88,7 @@ are nonzero. -/
 theorem derivedCategoryBBounded_iff_hasFiniteTotalExt (K : DerivedCategory X.left.Modules)
     (hK : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) K) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K ↔
+    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K ↔
       ∀ E : DerivedCategory X.left.Modules,
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
           BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K :=
@@ -107,10 +107,10 @@ theorem derivedCategoryBBounded_iff_cardinalSum_rank_ext_lt_aleph0
     (K : DerivedCategory X.left.Modules)
     (hK : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) K) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K ↔
+    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K ↔
       ∀ E : DerivedCategory X.left.Modules,
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
-          Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) <
+          Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) <
             Cardinal.aleph0 :=
   (derivedCategoryBBounded_iff_hasFiniteTotalExt X K hK).trans
     (forall_congr' fun E => imp_congr_right fun _ =>

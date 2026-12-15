@@ -44,8 +44,8 @@ pseudo-coherent objects of `D(𝒪_X)` to pseudo-coherent objects of `D(𝒪_S)`
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -66,16 +66,16 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- A proper morphism to a Noetherian scheme has Noetherian source. -/
 private theorem isNoetherian_of_isProper_of_isNoetherian {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsNoetherian S] [IsProper f] : IsNoetherian X := by
+    [AlgebraicGeometry.IsNoetherian S] [IsProper f] : AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   exact ⟨⟩
 
 /-- For `f` proper over a Noetherian base, `Rf_*` carries a bounded object with coherent
 cohomology to a pseudo-coherent object. -/
-theorem isPseudoCoherent_derivedPushforwardModules_of_isProper_of_isGE_of_isLE [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforwardModules_of_isProper_of_isGE_of_isLE [AlgebraicGeometry.IsNoetherian S]
     [IsProper f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforwardModules f).obj E) :=
@@ -86,14 +86,14 @@ theorem isPseudoCoherent_derivedPushforwardModules_of_isProper_of_isGE_of_isLE [
 /-- The cohomology sheaves of a truncation from below of an object with coherent cohomology
 sheaves are coherent. -/
 theorem isCoherent_homology_truncGE (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (m j : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules j).obj
-      ((DerivedCategory.TStructure.t.truncGE m).obj E)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj
+      ((DerivedCategory.TStructure.t.truncGE m).obj E))) := by
   by_cases hj : m ≤ j
   · have := AlgebraicGeometry.isIso_homology_truncGE E m j hj
-    have : ((DerivedCategory.homologyFunctor X.Modules j).obj
-        ((𝟭 (DerivedCategory X.Modules)).obj E)).IsCoherent := hcoh j
+    have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj
+        ((𝟭 (DerivedCategory X.Modules)).obj E))) := hcoh j
     exact CoherentDevissage.isCoherent_of_iso (R := X.ringCatSheaf)
       (asIso ((DerivedCategory.homologyFunctor X.Modules j).map
         ((DerivedCategory.TStructure.t.truncGEπ m).app E))).symm
@@ -103,12 +103,12 @@ theorem isCoherent_homology_truncGE (E : DerivedCategory X.Modules)
 
 /-- For `f` proper over a Noetherian base, `Rf_*` carries a pseudo-coherent object to a
 pseudo-coherent object. -/
-theorem isPseudoCoherent_derivedPushforwardModules_of_isProper [IsNoetherian S] [IsProper f]
+theorem isPseudoCoherent_derivedPushforwardModules_of_isProper [AlgebraicGeometry.IsNoetherian S] [IsProper f]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforwardModules f).obj E) := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isNoetherian f
   have hqcE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent :=
     isQuasicoherentDerived_of_isPseudoCoherent X E hE
   obtain ⟨⟨b, hb⟩, hcoh⟩ :=
@@ -146,7 +146,7 @@ theorem isPseudoCoherent_derivedPushforwardModules_of_isProper [IsNoetherian S] 
       (fun _ => RelativelyPerfectProperPushforward.isProperOver_of_isProper f _)
       ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase (n - N) b
       inferInstance inferInstance
-    have : ((DerivedCategory.homologyFunctor S.Modules n).obj T.obj₃).IsCoherent := hb₃.2 n
+    have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor S.Modules n).obj T.obj₃)) := hb₃.2 n
     exact CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
       (@asIso _ _ _ _ _ hiso)
 
@@ -179,11 +179,11 @@ private def homologyIsoStandard {E : DerivedCategory Z.Modules} (K : CochainComp
 
 /-- On a Noetherian scheme an object of the locally small `D(𝒪_Z)` is pseudo-coherent if and only
 if it is bounded above with coherent cohomology sheaves. -/
-theorem isPseudoCoherent_iff_isBoundedAbove_isCoherent_homology [IsNoetherian Z]
+theorem isPseudoCoherent_iff_isBoundedAbove_isCoherent_homology [AlgebraicGeometry.IsNoetherian Z]
     (E : DerivedCategory Z.Modules) :
     RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) E ↔
       DerivedCategoryB.IsBoundedAbove E ∧
-        ∀ i : ℤ, ((DerivedCategory.homologyFunctor Z.Modules i).obj E).IsCoherent := by
+        ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Z.Modules i).obj E)) := by
   let K := DerivedCategory.Q.objPreimage E
   let eQ : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E
   let eH := homologyIsoStandard K eQ
@@ -202,10 +202,10 @@ theorem isPseudoCoherent_iff_isBoundedAbove_isCoherent_homology [IsNoetherian Z]
     have := hc n
     exact CoherentDevissage.isCoherent_of_iso (R := Z.ringCatSheaf) (eH n)
   · rintro ⟨⟨b, hb⟩, hc⟩
-    have hc' : ∀ n : ℤ, ((@DerivedCategory.homologyFunctor Z.Modules _ _
+    have hc' : ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((@DerivedCategory.homologyFunctor Z.Modules _ _
         (HasDerivedCategory.standard Z.Modules) n).obj
           ((@DerivedCategory.Q Z.Modules _ _ (HasDerivedCategory.standard Z.Modules)).obj
-            K)).IsCoherent := fun n => by
+            K))) := fun n => by
       have := hc n
       exact CoherentDevissage.isCoherent_of_iso (R := Z.ringCatSheaf) (eH n).symm
     have hqc : ∀ n : ℤ, ((@DerivedCategory.homologyFunctor Z.Modules _ _
@@ -246,9 +246,9 @@ theorem isPseudoCoherent_derivedPushforward_of_standard (E : DerivedCategory X.M
 
 /-- For `f` proper over a Noetherian base, `Rf_*` carries a bounded object of the locally small
 `D(𝒪_X)` with coherent cohomology sheaves to a pseudo-coherent object of `D(𝒪_S)`. -/
-theorem isPseudoCoherent_derivedPushforward_of_isProper_of_isGE_of_isLE [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforward_of_isProper_of_isGE_of_isLE [AlgebraicGeometry.IsNoetherian S]
     [IsProper f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((Stacks.Duality.derivedPushforward f).obj E) := by
@@ -268,7 +268,7 @@ theorem isPseudoCoherent_derivedPushforward_of_isProper_of_isGE_of_isLE [IsNoeth
 /-- **`Rf_*` preserves pseudo-coherence at the locally small model.** For `f : X ⟶ S` proper
 with `S` Noetherian, `Rf_*` carries a pseudo-coherent object of the locally small `D(𝒪_X)` to a
 pseudo-coherent object of `D(𝒪_S)`. -/
-theorem isPseudoCoherent_derivedPushforward_of_isProper [IsNoetherian S] [IsProper f]
+theorem isPseudoCoherent_derivedPushforward_of_isProper [AlgebraicGeometry.IsNoetherian S] [IsProper f]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
@@ -282,13 +282,13 @@ theorem isPseudoCoherent_derivedPushforward_of_isProper [IsNoetherian S] [IsProp
 /-- For `f` proper with `S` Noetherian, `Rf_*` carries a bounded above object of the locally small
 `D(𝒪_X)` with coherent cohomology sheaves to a pseudo-coherent object of `D(𝒪_S)`. -/
 @[sga "6 III 2.2.1" "special case"]
-theorem isPseudoCoherent_derivedPushforward_of_isProper_of_isLE [IsNoetherian S] [IsProper f]
+theorem isPseudoCoherent_derivedPushforward_of_isProper_of_isLE [AlgebraicGeometry.IsNoetherian S] [IsProper f]
     (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (b : ℤ) (hLE : E.IsLE b) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((Stacks.Duality.derivedPushforward f).obj E) := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isNoetherian f
   exact isPseudoCoherent_derivedPushforward_of_isProper f E
     ((isPseudoCoherent_iff_isBoundedAbove_isCoherent_homology E).2
       ⟨⟨b, (DerivedCategory.isLE_iff E b).1 hLE⟩, hcoh⟩)

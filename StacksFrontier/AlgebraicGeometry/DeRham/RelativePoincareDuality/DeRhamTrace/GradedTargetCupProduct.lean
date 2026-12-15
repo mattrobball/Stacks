@@ -34,13 +34,14 @@ All declarations below lie in the namespace `AlgebraicGeometry.Scheme.Hom`.
 * [Stacks, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel CategoryTheory.Prod
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase inverseImageBaseProjection)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -52,8 +53,9 @@ universe u
 
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- [Stacks, Tag 0FP6] for `g = π ∘ ι`, through the factorization isomorphism
 `Rg_* ≅ Rι_* ⋙ Rπ_*`. -/
@@ -168,3 +170,5 @@ theorem relativeCupProduct_map_relativeCupProduct_projectionPushforwardCompariso
   relativeCupProduct_map_relativeCupProduct_toInverseImageBase f g hg a b φ z
 
 end AlgebraicGeometry.Scheme.Hom
+end
+end Stacks

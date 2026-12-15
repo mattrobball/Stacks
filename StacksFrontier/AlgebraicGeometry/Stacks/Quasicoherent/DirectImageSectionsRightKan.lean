@@ -25,18 +25,20 @@ naturally in `M`. This is the defining property of the direct image of presheave
 * [Stacks Project, Tag 06WE](https://stacks.math.columbia.edu/tag/06WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Sections over `y` of the direct image are the value at `y` of the right Kan extension of the
@@ -47,16 +49,17 @@ def fppfModuleSheafPushforwardOfStacksSectionsIso (f : 𝒳 ⟶ 𝒴) (y : 𝒴.
       SheafOfModules.toSheaf _ ⋙
         sheafToPresheaf (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology .fppf))
           AddCommGrpCat.{u + 1} ⋙
-        (CatFiberedInGroupoids.homFunctor f.hom).op.ran ⋙
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op.ran ⋙
           (evaluation _ AddCommGrpCat.{u + 1}).obj (op y) :=
   Functor.isoWhiskerRight
     (Functor.isoWhiskerLeft (SheafOfModules.forget _)
       (moduleFunctoriality.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).pushforward_iso)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).pushforward_iso)
     ((evaluation _ AddCommGrpCat.{u + 1}).obj (op y))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

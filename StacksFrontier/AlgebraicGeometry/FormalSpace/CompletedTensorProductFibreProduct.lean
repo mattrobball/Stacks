@@ -74,10 +74,11 @@ kept in the statement because it is the hypothesis the source makes.
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -508,17 +509,17 @@ theorem rightStageProjection_app (p : TensorIndex A B) :
 two stage diagrams over the auxiliary stage diagram of the base. -/
 def tensorStageDiagramOver : TensorIndex A B ⥤ BigFppfOver 𝔅 S hS :=
   haveI := hasPullbacks_bigFppfOver 𝔅 S hS
-  fibreProductDiagram P.leftStageProjection P.rightStageProjection
+  CategoryTheory.Limits.fibreProductDiagram P.leftStageProjection P.rightStageProjection
 
 /-- The first projection of the diagram of stages of the fibre product. -/
 def tensorStageFst : P.tensorStageDiagramOver ⟶ P.leftStageDiagram :=
   haveI := hasPullbacks_bigFppfOver 𝔅 S hS
-  fibreProductDiagramFst P.leftStageProjection P.rightStageProjection
+  CategoryTheory.Limits.fibreProductDiagramFst P.leftStageProjection P.rightStageProjection
 
 /-- The second projection of the diagram of stages of the fibre product. -/
 def tensorStageSnd : P.tensorStageDiagramOver ⟶ P.rightStageDiagram :=
   haveI := hasPullbacks_bigFppfOver 𝔅 S hS
-  fibreProductDiagramSnd P.leftStageProjection P.rightStageProjection
+  CategoryTheory.Limits.fibreProductDiagramSnd P.leftStageProjection P.rightStageProjection
 
 /-- Each stage of the fibre product is the fibre product of the corresponding stages of the two
 spectra over the auxiliary stage of the base. -/
@@ -526,7 +527,7 @@ theorem isPullback_tensorStage (p : TensorIndex A B) :
     IsPullback (P.tensorStageFst.app p) (P.tensorStageSnd.app p)
       (P.leftStageProjection.app p) (P.rightStageProjection.app p) :=
   have := hasPullbacks_bigFppfOver 𝔅 S hS
-  isPullback_fibreProductDiagram P.leftStageProjection P.rightStageProjection p
+  CategoryTheory.Limits.isPullback_fibreProductDiagram P.leftStageProjection P.rightStageProjection p
 
 /-- The first projection is natural in the index. -/
 @[reassoc (attr := simp)]
@@ -534,7 +535,7 @@ theorem tensorStageDiagramOver_map_fst {p q : TensorIndex A B} (f : p ⟶ q) :
     P.tensorStageDiagramOver.map f ≫ P.tensorStageFst.app q =
       P.tensorStageFst.app p ≫ P.leftStageDiagram.map f :=
   have := hasPullbacks_bigFppfOver 𝔅 S hS
-  fibreProductDiagram_map_fst P.leftStageProjection P.rightStageProjection f
+  CategoryTheory.Limits.fibreProductDiagram_map_fst P.leftStageProjection P.rightStageProjection f
 
 /-- The second projection is natural in the index. -/
 @[reassoc (attr := simp)]
@@ -542,7 +543,7 @@ theorem tensorStageDiagramOver_map_snd {p q : TensorIndex A B} (f : p ⟶ q) :
     P.tensorStageDiagramOver.map f ≫ P.tensorStageSnd.app q =
       P.tensorStageSnd.app p ≫ P.rightStageDiagram.map f :=
   have := hasPullbacks_bigFppfOver 𝔅 S hS
-  fibreProductDiagram_map_snd P.leftStageProjection P.rightStageProjection f
+  CategoryTheory.Limits.fibreProductDiagram_map_snd P.leftStageProjection P.rightStageProjection f
 
 /-- The scheme underlying a stage of the fibre product is the fibre product of the two stage
 spectra over the auxiliary stage spectrum of the base. -/
@@ -751,7 +752,7 @@ the auxiliary stage of the base. -/
 theorem formalSpectrumInclusion_comp_formalSpectrumMap_left (p : TensorIndex A B) :
     formalSpectrumInclusion P.systemLeft (TensorIndex.fst A B p) ≫
         formalSpectrumMap P.weaklyAdmissibleBase P.toLeft =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (P.leftStageProjection.app p) ≫
         formalSpectrumInclusion P.systemBase (OrderDual.toDual
           (P.baseIdeal (TensorIndex.left A B p) (TensorIndex.right A B p))) :=
@@ -764,7 +765,7 @@ the auxiliary stage of the base. -/
 theorem formalSpectrumInclusion_comp_formalSpectrumMap_right (p : TensorIndex A B) :
     formalSpectrumInclusion P.systemRight (TensorIndex.snd A B p) ≫
         formalSpectrumMap P.weaklyAdmissibleBase P.toRight =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (P.rightStageProjection.app p) ≫
         formalSpectrumInclusion P.systemBase (OrderDual.toDual
           (P.baseIdeal (TensorIndex.left A B p) (TensorIndex.right A B p))) :=
@@ -778,24 +779,24 @@ formal spectrum of the base.** The square of the two stage morphisms is cartesia
 auxiliary stage of the base, and that stage inclusion into `Spf C` is a monomorphism. -/
 theorem isPullback_tensorStage_sheaf (p : TensorIndex A B) :
     IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (P.tensorStageFst.app p))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (P.tensorStageSnd.app p))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (P.tensorStageFst.app p))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (P.tensorStageSnd.app p))
       (formalSpectrumInclusion P.systemLeft (TensorIndex.fst A B p) ≫
         formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
       (formalSpectrumInclusion P.systemRight (TensorIndex.snd A B p) ≫
         formalSpectrumMap P.weaklyAdmissibleBase P.toRight) := by
   have hsub : (BigFppfOver.topology 𝔅 S hS).Subcanonical := bigFppfOver_subcanonical 𝔅 S hS
   have hpres : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) :=
     preservesLimitsOfShape_of_natIso
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology 𝔅 S hS)).symm
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology 𝔅 S hS)).symm
   let hmono : Mono (formalSpectrumInclusion P.systemBase (OrderDual.toDual
       (P.baseIdeal (TensorIndex.left A B p) (TensorIndex.right A B p)))) := by
     let _ : Nonempty (WeakIdeals C) := nonempty_weakIdeals P.weaklyAdmissibleBase.1
     let _ : IsDirectedOrder (WeakIdeals C) := isDirectedOrder_weakIdeals C
-    apply Sheaf.mono_colimit_ι_of_mono_transition
+    apply CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition
     intro J K g
-    apply Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
+    apply CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
       (BigFppfOver.topology 𝔅 S hS) (BigFppfOver.toScheme 𝔅 S hS)
     change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
     have : IsClosedImmersion (Spec.map (CommRingCat.ofHom
@@ -807,7 +808,7 @@ theorem isPullback_tensorStage_sheaf (p : TensorIndex A B) :
     (P.formalSpectrumInclusion_comp_formalSpectrumMap_right p).symm
     (@isPullback_comp_mono _ _ _ _ _ _ _ _ _ _ _
       ((P.isPullback_tensorStage p).map
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
       (formalSpectrumInclusion P.systemBase (OrderDual.toDual
         (P.baseIdeal (TensorIndex.left A B p) (TensorIndex.right A B p)))) hmono)
 
@@ -944,54 +945,54 @@ theorem proj_comp_eq {p q : TensorIndex A B} (f : p ⟶ q) :
 /-- The diagram of represented stages of the fibre product is the diagram of fibre products of
 the two canonical presentations. -/
 def tensorStageDiagramIso :
-    P.tensorStageDiagramOver ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) ≅
+    P.tensorStageDiagramOver ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) ≅
       (tensorIndexEquivalence A B).functor ⋙ Functor.uncurry.obj
-        (relativeProductDiagram (colimit.cocone (formalSpectrumDiagram P.systemLeft))
+        (CategoryTheory.Limits.relativeProductDiagram (colimit.cocone (formalSpectrumDiagram P.systemLeft))
           (colimit.cocone (formalSpectrumDiagram P.systemRight))
           (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
           (formalSpectrumMap P.weaklyAdmissibleBase P.toRight)) :=
-  isoUncurryRelativeProductDiagram (colimit.cocone (formalSpectrumDiagram P.systemLeft))
+  CategoryTheory.Limits.isoUncurryRelativeProductDiagram (colimit.cocone (formalSpectrumDiagram P.systemLeft))
     (colimit.cocone (formalSpectrumDiagram P.systemRight))
     (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
     (formalSpectrumMap P.weaklyAdmissibleBase P.toRight)
     (tensorIndexEquivalence A B).functor
-    (Functor.whiskerRight P.tensorStageFst (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
-    (Functor.whiskerRight P.tensorStageSnd (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
+    (Functor.whiskerRight P.tensorStageFst (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
+    (Functor.whiskerRight P.tensorStageSnd (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
     P.isPullback_tensorStage_sheaf
 
 attribute [local instance] sheaf_hasColimits
 
 /-- **The fibre product of the two formal spectra is the colimit of the stages.** -/
 def isColimitTensorStageCocone :
-    IsColimit ((relativeProductCocone (colimit.cocone (formalSpectrumDiagram P.systemLeft))
+    IsColimit ((CategoryTheory.Limits.relativeProductCocone (colimit.cocone (formalSpectrumDiagram P.systemLeft))
       (colimit.cocone (formalSpectrumDiagram P.systemRight))
       (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
       (formalSpectrumMap P.weaklyAdmissibleBase P.toRight)).whisker
         (tensorIndexEquivalence A B).functor) :=
   IsColimit.whiskerEquivalence
-    (isColimit_relativeProductCocone _ _ _ _
+    (CategoryTheory.Limits.isColimit_relativeProductCocone _ _ _ _
       (isUniversalColimit_formalSpectrumDiagram P.weaklyAdmissibleLeft.1 P.systemLeft)
       (isUniversalColimit_formalSpectrumDiagram P.weaklyAdmissibleRight.1 P.systemRight))
     (tensorIndexEquivalence A B)
 
 /-- The fibre product of the two formal spectra, as the colimit of the diagram of stages. -/
 def colimitIsoTensorStage :
-    pullback (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
+    Limits.pullback (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
         (formalSpectrumMap P.weaklyAdmissibleBase P.toRight) ≅
       colimit (P.tensorStageDiagram ⋙ BigAffineFppf.inclusion 𝔅 S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) :=
   P.isColimitTensorStageCocone.coconePointUniqueUpToIso (colimit.isColimit _) ≪≫
     HasColimit.isoOfNatIso (P.tensorStageDiagramIso.symm ≪≫
       (Functor.isoWhiskerRight (ObjectProperty.liftCompιIso (IsAffineOver 𝔅 S hS)
         P.tensorStageDiagramOver P.isAffine_tensorStage)
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))).symm) ≪≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))).symm) ≪≫
       HasColimit.isoOfNatIso (Functor.associator P.tensorStageDiagram
-        (BigAffineFppf.inclusion 𝔅 S hS) (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
+        (BigAffineFppf.inclusion 𝔅 S hS) (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
 
 /-- **The presentation of the fibre product by the quotients of the completed tensor
 product.** -/
 def directedQuotients : DirectedQuotients 𝔅 S hS
-    (pullback (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
+    (Limits.pullback (formalSpectrumMap P.weaklyAdmissibleBase P.toLeft)
       (formalSpectrumMap P.weaklyAdmissibleBase P.toRight))
     (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := B))
     (TensorIndex A B) where
@@ -1035,7 +1036,7 @@ theorem exists_formalSpectrum_completedTensorProduct (𝔅 : BigFppfSite.{u}) (S
         (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := B)),
       TopologicalRing.IsWeaklyAdmissible
           (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := B)) ∧
-        Nonempty (pullback f g ≅ formalSpectrum DT) := by
+        Nonempty (Limits.pullback f g ≅ formalSpectrum DT) := by
   let : Algebra C A := cToA.toRingHom.toAlgebra
   let : Algebra C B := cToB.toRingHom.toAlgebra
   let P : CompletedTensorProductData 𝔅 S hS A B C :=
@@ -1070,3 +1071,4 @@ end AlgebraicGeometry.FormalSpace
 
 
 end
+end Stacks

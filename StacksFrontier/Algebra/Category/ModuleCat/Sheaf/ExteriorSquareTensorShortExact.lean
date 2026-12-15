@@ -48,15 +48,17 @@ instance when `F` is finite locally free. No hypothesis on `2` is made.
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
 
 universe u
 
 /-! ### The stalk of the sectionwise antisymmetriser -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
   (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
@@ -94,12 +96,13 @@ end PresheafOfModules
 /-! ### Stalk maps of morphisms of sheaves of modules, read over the presheaf of rings -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
 section StalkMapL
 
-variable {N₁ N₂ N₃ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {N₁ N₂ N₃ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk map of a composite of morphisms of sheaves of modules is the composite of the
 stalk maps, in the `CommRingCat`-linear spelling of `PresheafOfModules.stalkMapL`. -/
@@ -137,11 +140,11 @@ theorem sheafifyStalkLinearEquiv_naturality
     (PresheafOfModules.stalkMapL_germ x φ U hU y)).symm
   refine Eq.trans ?_ (sheafifyStalkLinearEquiv_germ Q x U hU _).symm
   have hnat := (PresheafOfModules.sheafificationAdjunction
-    (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).unit.naturality φ
+    (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).unit.naturality φ
   exact congrArg (TopCat.Presheaf.germ ((PresheafOfModules.moduleSheafification
       (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)).obj Q).val.presheaf U x hU)
     (congrArg (fun h : P ⟶ PresheafOfModules.sheafifyRestrict
-        (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) Q =>
+        (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj)) Q =>
       PresheafOfModules.Hom.app h (op U) y) hnat).symm
 
 /-- **Sheafification turns a stalkwise injective morphism of presheaves of modules into a
@@ -169,7 +172,7 @@ theorem mono_isoComp_moduleSheafification_map
     {P Q : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : P ⟶ Q)
     (hφ : ∀ x : ↥X, Function.Injective (PresheafOfModules.stalkMapL x φ))
-    {Np Nq : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {Np Nq : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (ep : Np ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj P)
     (eq : Nq ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
@@ -183,7 +186,7 @@ theorem mono_isoComp_moduleSheafification_map
 
 section ShortExact
 
-variable {G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **The antisymmetriser `⋀²(F) ⟶ T²(F)` of sheaves of modules is a monomorphism** as soon as
 every stalk of `F` is a free module over the corresponding stalk of the sheaf of rings — as it is
@@ -200,7 +203,7 @@ theorem mono_exteriorSquareToTensorPiece
 /-- **The three-term complex `⋀²(F) ⟶ T²(F) ⟶ Sym²(F)` of sheaves of modules.** -/
 def extSymSheafShortComplex
     (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G) :
-    ShortComplex (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+    ShortComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   ShortComplex.mk (exteriorSquareToTensorPiece (Opens.grothendieckTopology ↥X) A)
     (symmetricPowerQuotHom (Opens.grothendieckTopology ↥X) A 2)
     (exteriorSquareToTensorPiece_comp_symmetricPowerQuotHom (Opens.grothendieckTopology ↥X) A)
@@ -284,3 +287,4 @@ end ShortExact
 end SheafOfModules
 
 end
+end Stacks

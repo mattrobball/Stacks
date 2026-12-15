@@ -67,17 +67,19 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/ReducedClosedSubspace.lean`, so that
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 047X.** An *algebraic space structure* on a closed set `Z` of points of an
 algebraic space `X` over `S` is a closed subspace of `X` whose set of points is `Z`. -/
@@ -125,7 +127,7 @@ theorem isAlgebraicSpaceStructure_reducedClosedSubspace_of_closedImmersionDescen
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (Z : Set (points B S hS X)) (hZ : IsClosed Z)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})) :
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpaceStructure B S hS Z (reducedClosedSubspace B S hS X hX Z hZ) :=
   ⟨isClosedSubspace_reducedClosedSubspace_of_closedImmersionDescent B S hS X hX Z hZ hdesc,
     range_pointsMap_ι_reducedClosedSubspace B S hS X hX Z hZ⟩
@@ -136,7 +138,7 @@ theorem eq_of_isAlgebraicSpaceStructure_isReduced
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (Z : Set (points B S hS X)) (hZ : IsClosed Z) (Z' : Subfunctor X)
     (hZ' : IsAlgebraicSpaceStructure B S hS Z Z')
-    (hred : HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : Scheme.{u} => IsReduced Y)) :
+    (hred : HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
     Z' = reducedClosedSubspace B S hS X hX Z hZ :=
   eq_reducedClosedSubspace B S hS X hX Z hZ Z' hZ'.1 hZ'.2 hred
 
@@ -149,7 +151,7 @@ theorem existsUnique_isAlgebraicSpaceStructure_isReduced
     (Z : Set (points B S hS X)) (hZ : IsClosed Z) :
     ∃! Z' : Subfunctor X,
       IsAlgebraicSpaceStructure B S hS Z Z' ∧
-        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   ⟨reducedClosedSubspace B S hS X hX Z hZ,
     ⟨isAlgebraicSpaceStructure_reducedClosedSubspace B S hS X hX Z hZ,
       hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX Z hZ⟩,
@@ -181,7 +183,7 @@ theorem surjective_pointsMap_ι_reduction (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 theorem hasEtaleLocalProperty_isReduced_reduction (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) :
     HasEtaleLocalProperty B S hS (reduction B S hS X hX).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX Set.univ isClosed_univ
 
 /-- The reduction is an algebraic space structure on the whole point set. -/
@@ -197,7 +199,7 @@ for closed immersions taken as an argument. The statement to prefer is
 theorem isAlgebraicSpaceStructure_reduction_of_closedImmersionDescent
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})) :
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpaceStructure B S hS (Set.univ : Set (points B S hS X))
       (reduction B S hS X hX) :=
   isAlgebraicSpaceStructure_reducedClosedSubspace_of_closedImmersionDescent B S hS X hX
@@ -207,7 +209,7 @@ theorem isAlgebraicSpaceStructure_reduction_of_closedImmersionDescent
 theorem eq_reduction (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (Z' : Subfunctor X) (hZ'c : IsClosedSubspace B S hS Z')
     (hZ'pt : Set.range (pointsMap B S hS Z'.toFunctor Z'.ι) = Set.univ)
-    (hred : HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : Scheme.{u} => IsReduced Y)) :
+    (hred : HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
     Z' = reduction B S hS X hX :=
   eq_of_isAlgebraicSpaceStructure_isReduced B S hS X hX Set.univ isClosed_univ Z'
     ⟨hZ'c, hZ'pt⟩ hred
@@ -219,7 +221,7 @@ theorem existsUnique_reduction (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) :
     ∃! Z' : Subfunctor X,
       IsAlgebraicSpaceStructure B S hS (Set.univ : Set (points B S hS X)) Z' ∧
-        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   existsUnique_isAlgebraicSpaceStructure_isReduced B S hS X hX Set.univ isClosed_univ
 
 /-- The reduction is the unique reduced algebraic space structure on the whole space of points,
@@ -228,10 +230,10 @@ existence. The statement to prefer is `AlgebraicGeometry.Space.existsUnique_redu
 theorem existsUnique_reduction_of_closedImmersionDescent
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})) :
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     ∃! Z' : Subfunctor X,
       IsAlgebraicSpaceStructure B S hS (Set.univ : Set (points B S hS X)) Z' ∧
-        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+        HasEtaleLocalProperty B S hS Z'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   ⟨reduction B S hS X hX,
     ⟨isAlgebraicSpaceStructure_reduction_of_closedImmersionDescent B S hS X hX hdesc,
       hasEtaleLocalProperty_isReduced_reduction B S hS X hX⟩,
@@ -240,3 +242,4 @@ theorem existsUnique_reduction_of_closedImmersionDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

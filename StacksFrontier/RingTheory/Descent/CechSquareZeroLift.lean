@@ -51,11 +51,13 @@ The coboundary found for the class of `c` is multiplied back by `μ` to correct 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 /-! ### Annihilators and flat base change -/
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -110,6 +112,7 @@ theorem eq_map_comap_of_map_includeLeft_eq [Module.Flat A B] (𝔟 : Ideal B)
 end Ideal
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
@@ -152,6 +155,7 @@ end RingHom
 /-! ### The Amitsur complex modulo an ideal of the base -/
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable {A₁ : Type*} [CommRing A₁]
 
@@ -324,14 +328,14 @@ theorem exists_lift_of_cech_of_mul_self_eq_zero
   have hcoc : (e₁₂.comp p₁) μ * (e₁₂ c - e₁₃ c + e₂₃ c) = 0 := by
     rw [RingHom.comp_apply]
     linear_combination hδ0 + e₁₃ c * e13 - e₂₃ c * e23
-  have hdc := hr.mem_map_annihilator_of_mul_eq_zero hcoc
+  have hdc := (RingHom.Flat.mem_map_annihilator_of_mul_eq_zero hr hcoc)
   -- the ideal of `T` on `V` is generated from `U` along either projection
   have hmapeq : 𝔞B.map p₁ = 𝔞B.map p₂ := by
     have key : ∀ q q' : B →+* C, q'.Flat → q μ = q' μ → 𝔞B.map q ≤ 𝔞B.map q' := by
       intro q q' hq' hqq y hy
       have := RingHom.mul_eq_zero_of_mem_map_annihilator q hy
       rw [hqq] at this
-      exact hq'.mem_map_annihilator_of_mul_eq_zero this
+      exact (RingHom.Flat.mem_map_annihilator_of_mul_eq_zero hq' this)
     exact le_antisymm (key p₁ p₂ hp₂ hμp) (key p₂ p₁ hp₁ hμp.symm)
   -- its reduction descends to `A₁`
   set 𝔟 : Ideal B₁ := 𝔞B.map πB with h𝔟
@@ -388,3 +392,4 @@ theorem exists_lift_of_cech_of_mul_self_eq_zero
   · rw [map_sub, map_mul, hμB, zero_mul, sub_zero, hb₀]
 
 end Module.Descent
+end Stacks

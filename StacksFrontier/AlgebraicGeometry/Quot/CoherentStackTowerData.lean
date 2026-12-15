@@ -19,18 +19,20 @@ with `Spec (lim Aₙ)`, and a system `ξₙ` of objects of `Coh_{X/Y}` over the 
 `S`, and the base change `X_T` as an algebraic space over it (Stacks 04SG).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- `Coh_{X/Y}` as a category, the category structure of
 `AlgebraicGeometry.Space.CoherentSituation.TowerExistence`. -/
@@ -57,7 +59,7 @@ structure TowerData where
   /-- The test scheme over the limit. -/
   T : SchemesOver D.Y
   /-- Its identification with the spectrum of the limit. -/
-  eT : (BigFppfOver.toScheme B S hS).obj T.left ≅ Spec (.of cR.pt)
+  eT : (BigFppfOver.toScheme B S hS).obj T.left ≅ AlgebraicGeometry.Spec (.of cR.pt)
   /-- The system of objects. -/
   ξ : ℕ ⥤ CoherentObject D
   /-- Their maps to the test scheme over the limit. -/
@@ -66,15 +68,15 @@ structure TowerData where
   hb : ∀ n, (show CoherentHom (ξ.obj n) (ξ.obj (n + 1)) from
     ξ.map (homOfLE (n.le_add_right 1))).base ≫ b (n + 1) = b n
   /-- The identifications of the test schemes with the spectra. -/
-  e : ∀ n, (BigFppfOver.toScheme B S hS).obj (ξ.obj n).T.left ≅ Spec (.of (R.obj (op n)))
+  e : ∀ n, (BigFppfOver.toScheme B S hS).obj (ξ.obj n).T.left ≅ AlgebraicGeometry.Spec (.of (R.obj (op n)))
   /-- The transitions are the transitions of the system. -/
   he : ∀ n, (BigFppfOver.toScheme B S hS).map
       (show CoherentHom (ξ.obj n) (ξ.obj (n + 1)) from
         ξ.map (homOfLE (n.le_add_right 1))).base.left ≫ (e (n + 1)).hom =
-    (e n).hom ≫ Spec.map (CommRingCat.ofHom (R.map (homOfLE (n.le_add_right 1)).op).hom.toRingHom)
+    (e n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (R.map (homOfLE (n.le_add_right 1)).op).hom.toRingHom)
   /-- The maps are the thickenings. -/
   hbT : ∀ n, (BigFppfOver.toScheme B S hS).map (b n).left ≫ eT.hom =
-    (e n).hom ≫ Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom)
+    (e n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom)
 
 namespace TowerData
 
@@ -91,7 +93,7 @@ def limitIso : limit τ.ringSystem ≅ CommRingCat.of τ.cR.pt :=
 
 /-- The inverse-limit base is the scheme of the test scheme over the limit. -/
 def specLimitIso : limitBase τ.ringSystem ≅ (BigFppfOver.toScheme B S hS).obj τ.T.left :=
-  (asIso (Spec.map τ.limitIso.hom)).symm ≪≫ τ.eT.symm
+  (asIso (AlgebraicGeometry.Spec.map τ.limitIso.hom)).symm ≪≫ τ.eT.symm
 
 /-- The inverse-limit base `Spec (lim Aₙ)` lies in the site. -/
 theorem contains_limitBase : B.Contains (limitBase τ.ringSystem) :=
@@ -152,12 +154,12 @@ theorem baseProjection_specLimitIso_hom (n : ℕ) :
     GrothendieckExistence.baseProjection τ.ringSystem n ≫ τ.specLimitIso.hom =
       (τ.e n).inv ≫ (BigFppfOver.toScheme B S hS).map (τ.b n).left := by
   have h1 : (τ.e n).inv ≫ (BigFppfOver.toScheme B S hS).map (τ.b n).left =
-      Spec.map (CommRingCat.ofHom (τ.cR.π.app (op n)).hom.toRingHom) ≫ τ.eT.inv := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (τ.cR.π.app (op n)).hom.toRingHom) ≫ τ.eT.inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, ← τ.hbT n, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   rw [h1]
-  change Spec.map (limit.π τ.ringSystem (op n)) ≫ inv (Spec.map τ.limitIso.hom) ≫ τ.eT.inv = _
-  rw [← τ.limitIso_hom_π n, Spec.map_comp, Category.assoc, IsIso.hom_inv_id_assoc]
+  change AlgebraicGeometry.Spec.map (limit.π τ.ringSystem (op n)) ≫ inv (AlgebraicGeometry.Spec.map τ.limitIso.hom) ≫ τ.eT.inv = _
+  rw [← τ.limitIso_hom_π n, AlgebraicGeometry.Spec.map_comp, Category.assoc, IsIso.hom_inv_id_assoc]
 
 /-- The transitions of the affine bases are the transitions of the test schemes. -/
 theorem baseTransition_e_inv (n : ℕ) :
@@ -230,10 +232,10 @@ abbrev siteOver : Over (schemeSpace (limitBaseObject τ.ringSystem B τ.contains
 
 /-- The structure morphism `Λ (Spec A) ⟶ Spec A`, read over `S`. -/
 abbrev limitTargetMap :
-    (OverShriek.relocalizePresheafFunctor τ.baseMor).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).obj
         (schemeSpace (limitBaseObject τ.ringSystem B τ.contains_limitBase)).obj ⟶
       yoneda.obj (Over.mk τ.baseMor) :=
-  OverShriek.relocalizeToYoneda τ.baseMor
+  CategoryTheory.OverShriek.relocalizeToYoneda τ.baseMor
     (schemeSpace (limitBaseObject τ.ringSystem B τ.contains_limitBase)).obj
 
 /-- The structure morphism `limitTargetMap` is an isomorphism. -/
@@ -242,7 +244,7 @@ theorem isIso_limitTargetMap : IsIso τ.limitTargetMap :=
 
 /-- **The structure morphism of `X_T` over `Spec A`, extended back to `S`, is `X_T ⟶ Spec A`.** -/
 theorem relocalize_siteStructure_comp :
-    (OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom ≫ τ.limitTargetMap =
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom ≫ τ.limitTargetMap =
       (siteChangeIso B (D.space τ.T) τ.toBase).hom.hom ≫ τ.toBase.hom := by
   rw [← ObjectProperty.FullSubcategory.comp_hom, siteChangeIso_hom_comp]
   exact relocalizeToYoneda_naturality B (limitBase τ.ringSystem) S τ.contains_limitBase hS
@@ -253,7 +255,7 @@ theorem isSeparatedOver_siteSpace (hsep : IsSeparated B S hS D.f.hom) :
     IsSeparatedOver B (limitBase τ.ringSystem) τ.contains_limitBase τ.siteOver.left.obj := by
   have := τ.isIso_limitTargetMap
   have h2 : IsSeparated B S hS
-      ((OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom ≫
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom ≫
         τ.limitTargetMap) := by
     rw [τ.relocalize_siteStructure_comp]
     exact (isSeparated_isIso_comp_iff B S hS _ _).2 (τ.isSeparated_toBase hsep)
@@ -267,7 +269,7 @@ theorem isSeparatedOver_siteSpace (hsep : IsSeparated B S hS D.f.hom) :
 /-- The extended structure morphism of `X_T` over the inverse-limit base is `X_T ⟶ Spec A`. -/
 theorem isPullback_relocalize_siteStructure :
     IsPullback (siteChangeIso B (D.space τ.T) τ.toBase).hom.hom
-      ((OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map τ.siteStructure.hom)
       τ.toBase.hom τ.limitTargetMap :=
   have := τ.isIso_limitTargetMap
   IsPullback.of_horiz_isIso (CommSq.mk τ.relocalize_siteStructure_comp.symm)
@@ -293,15 +295,15 @@ theorem isFinitePresentation_siteStructure :
 
 /-- `Λ` of the affine base at level `n` is the test scheme of `ξ n`. -/
 def basePresheafIso (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor τ.baseMor).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).obj
         (yoneda.obj (baseObjectAt τ.ringSystem B τ.contains_limitBase τ.contains_baseAt n)) ≅
       yoneda.obj (τ.ξ.obj n).T.left :=
-  (OverShriek.relocalizeYonedaIso τ.baseMor).app _ ≪≫ yoneda.mapIso (τ.baseObjectIso n)
+  (CategoryTheory.OverShriek.relocalizeYonedaIso τ.baseMor).app _ ≪≫ yoneda.mapIso (τ.baseObjectIso n)
 
 /-- The projection of the affine base at level `n` to the inverse-limit base, extended back to
 `S`, is the map of the test scheme of `ξ n` to the inverse-limit base, under `basePresheafIso`. -/
 theorem relocalize_baseSpaceProjection_comp (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor τ.baseMor).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map
         (baseSpaceProjection τ.ringSystem B τ.contains_limitBase τ.contains_baseAt n).hom ≫
         τ.limitTargetMap = (τ.basePresheafIso n).hom ≫ yoneda.map (τ.testMap n) := by
   refine (relocalizeToYoneda_naturality B (limitBase τ.ringSystem) S τ.contains_limitBase hS
@@ -313,17 +315,17 @@ theorem relocalize_baseSpaceProjection_comp (n : ℕ) :
 /-- `basePresheafIso` intertwines the extended transitions of the affine bases with the transitions
 of the test schemes of `ξ`. -/
 theorem relocalize_baseSpaceTransition_comp (n : ℕ) :
-    (OverShriek.relocalizePresheafFunctor τ.baseMor).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map
         (baseSpaceTransition τ.ringSystem B τ.contains_limitBase τ.contains_baseAt n).hom ≫
         (τ.basePresheafIso (n + 1)).hom =
       (τ.basePresheafIso n).hom ≫ yoneda.map
         (show CoherentHom (τ.ξ.obj n) (τ.ξ.obj (n + 1)) from
           τ.ξ.map (homOfLE (n.le_add_right 1))).base.left := by
-  have hn := (OverShriek.relocalizeYonedaIso τ.baseMor).hom.naturality
+  have hn := (CategoryTheory.OverShriek.relocalizeYonedaIso τ.baseMor).hom.naturality
     (baseObjectTransition τ.ringSystem B τ.contains_limitBase τ.contains_baseAt n)
   simp only [Functor.comp_map, Functor.comp_obj] at hn
   simp only [basePresheafIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom]
-  change (OverShriek.relocalizePresheafFunctor τ.baseMor).map (yoneda.map
+  change (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map (yoneda.map
       (baseObjectTransition τ.ringSystem B τ.contains_limitBase τ.contains_baseAt n)) ≫ _ ≫ _ = _
   rw [reassoc_of% hn, ← Functor.map_comp, ← baseObjectIso_hom_transition, Functor.map_comp,
     Category.assoc]
@@ -332,18 +334,18 @@ theorem relocalize_baseSpaceTransition_comp (n : ℕ) :
 over `X_T` and the test scheme of `ξ n` is cartesian. -/
 theorem isPullback_relocalize_spaceAt (n : ℕ) :
     IsPullback
-      ((OverShriek.relocalizePresheafFunctor τ.baseMor).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map
           (spaceProjection τ.ringSystem B τ.contains_limitBase τ.contains_baseAt τ.siteOver n).hom ≫
         (siteChangeIso B (D.space τ.T) τ.toBase).hom.hom)
-      ((OverShriek.relocalizePresheafFunctor τ.baseMor).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor).map
           (spaceBaseProjection τ.ringSystem B τ.contains_limitBase τ.contains_baseAt
             τ.siteOver n).hom ≫ (τ.basePresheafIso n).hom)
       τ.toBase.hom (yoneda.map (τ.testMap n)) := by
-  have : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor τ.baseMor) :=
+  have : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor) :=
     relocalizePresheaf_preservesConnectedLimits τ.baseMor
   have h0 := (AlgebraicSpaces.isPullback_hom B (limitBase τ.ringSystem) τ.contains_limitBase
     (isPullback_spaceAt τ.ringSystem B τ.contains_limitBase τ.contains_baseAt
-      τ.siteOver n).flip).map (OverShriek.relocalizePresheafFunctor τ.baseMor)
+      τ.siteOver n).flip).map (CategoryTheory.OverShriek.relocalizePresheafFunctor τ.baseMor)
   exact h0.of_iso (Iso.refl _)
     ((ObjectProperty.ι _).mapIso (siteChangeIso B (D.space τ.T) τ.toBase))
     (τ.basePresheafIso n)
@@ -434,3 +436,4 @@ end TowerData
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -129,13 +129,13 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 section Statement
 
-variable {X : RingedSite.{u, v, 0}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, 0}}
   [HasSheafify X.J AddCommGrpCat.{0}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, 0} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, 0} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, 0, 0, 0} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, 0, 0, 0} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, 0} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, 0} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -149,7 +149,7 @@ def TorAmplitudePerfectnessCriterion
     [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
     (T : DerivedTensorProduct.{u, v, 0, d} X) : Prop :=
-  ∀ (E : RingedSite.DerivedModules.{u, v, 0, d} X) (a b : ℤ), a ≤ b →
+  ∀ (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, 0, d} X) (a b : ℤ), a ≤ b →
     HasTorAmplitude T E a b → X.IsPseudoCoherentFrom E (a - 1) → X.IsPerfect E
 
 end Statement
@@ -158,31 +158,31 @@ section Proof
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{0, 0, 0}}
+variable {Z : AlgebraicGeometry.RingedSite.{0, 0, 0}}
   [HasSheafify Z.J AddCommGrpCat.{0}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{0}]
   [∀ U : Z.C, (Z.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} Z)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z)]
   [hSliceDerived : ∀ U : Z.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} (Z.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} Z.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} Z.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} Z) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor Z.O) (ComplexShape.up ℤ)]
   [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
 
@@ -235,19 +235,19 @@ typeclass synthesis does not cross between the two spellings of the structure sh
 so the two instance arguments are moved out of the instance context. See the implementation
 notes of this file. -/
 theorem exists_iso_truncGE_and_isFlat_opcycles_of_isZero_X
-    {Y : RingedSite.{0, 0, 0}} [HasSheafify Y.J AddCommGrpCat.{0}]
+    {Y : AlgebraicGeometry.RingedSite.{0, 0, 0}} [HasSheafify Y.J AddCommGrpCat.{0}]
     [Y.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
-    [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} Y)]
+    [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Y)]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} Y.O).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} Y.O).obj M).Additive]
-    [∀ (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} Y) ℤ),
+    [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Y) ℤ),
       HomologicalComplex.HasMapBifunctor K L
         (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (ComplexShape.up ℤ)]
     (T : DerivedTensorProduct.{0, 0, 0, d} Y)
-    (E : RingedSite.DerivedModules.{0, 0, 0, d} Y) (n b : ℤ)
-    (Ecpx : CochainComplex (RingedSite.Modules.{0, 0, 0} Y) ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Y) (n b : ℤ)
+    (Ecpx : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Y) ℤ)
     (eE : DerivedCategory.Q.obj Ecpx ≅ E)
-    (P : CochainComplex (RingedSite.Modules.{0, 0, 0} Y) ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Y) ℤ)
     (hGE : ∀ i : ℤ, i < n → IsZero (P.X i)) (hLE : ∀ i : ℤ, b < i → IsZero (P.X i))
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{0, 0, 0, 0} (O := Y.O) (P.X i))
@@ -293,10 +293,10 @@ theorem torAmplitudePerfectnessCriterion
     _root_.Stacks.SheafOfModules.canonicalDerivedTensorProduct.{0, 0, d} (Z.over U)
   intro E a b hab hamp hpc
   have hzero : ∀ i : ℤ, b < i →
-      IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{0, 0, 0} Z) i).obj E) :=
+      IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z) i).obj E) :=
     (DerivedCategory.isLE_iff E b).1 (isLE_of_hasTorAmplitude T E hamp)
   obtain ⟨Ecpx, ⟨eE⟩, hloc⟩ :=
-    RingedSite.exists_local_strictlyPerfect_approximation_boundedAbove Z E (a - 1) b
+    AlgebraicGeometry.RingedSite.exists_local_strictlyPerfect_approximation_boundedAbove Z E (a - 1) b
       (by omega) hpc hzero
   -- The comparison of the derived restriction of `E` with the restriction of `Ecpx`.
   have hrepr : ∀ V : Z.C, DerivedCategory.Q.obj (Z.restrictComplex Ecpx V) ≅
@@ -308,10 +308,10 @@ theorem torAmplitudePerfectnessCriterion
         V).mapDerivedCategory.mapIso eE
   -- Tor amplitude of the derived restriction of `E`, in the shape the local core consumes.
   have hampS : ∀ V : Z.C, HasTorAmplitude (T' V)
-      ((RingedSite.derivedRestriction.{0, 0, 0, d} Z V).obj E) (a - 1 + 1) b := fun V => by
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{0, 0, 0, d} Z V).obj E) (a - 1 + 1) b := fun V => by
     rw [show a - 1 + 1 = a from by omega]
     exact hasTorAmplitude_derivedRestriction T V (T' V) E a b hab hamp
-  refine RingedSite.isPerfect_of_forall_coveringFamily_strictlyPerfect Z E (fun U => ?_)
+  refine AlgebraicGeometry.RingedSite.isPerfect_of_forall_coveringFamily_strictlyPerfect Z E (fun U => ?_)
   obtain ⟨S₀, hS₀, hprop⟩ := hloc U
   have key : ∀ (V : Z.C) (f : V ⟶ U), S₀ f → ∃ Sv : Sieve V, Sv ∈ Z.J V ∧
       ∀ ⦃W : Z.C⦄ (k : W ⟶ V), Sv k →
@@ -338,8 +338,8 @@ theorem torAmplitudePerfectnessCriterion
           (ComplexShape.embeddingUpIntGE (a - 1)) ≫ α) i) := by
       intro i hi
       rw [HomologicalComplex.homologyMap_comp]
-      have h1 := P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (a - 1) i
-        (by omega)
+      have h1 := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P (a - 1) i
+        (by omega))
       have h2 := hαiso i (by omega)
       infer_instance
     have hflatg : ∀ i : ℤ,
@@ -347,7 +347,7 @@ theorem torAmplitudePerfectnessCriterion
           ((P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1))).X i) :=
       fun i => isFlat_X_of_isStrictlyPerfect (Y := Z.over V) hPg i
     have hop := (exists_iso_truncGE_and_isFlat_opcycles_of_isZero_X (Y := Z.over V) (T' V)
-      ((RingedSite.derivedRestriction.{0, 0, 0, d} Z V).obj E) (a - 1) b
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{0, 0, 0, d} Z V).obj E) (a - 1) b
       (Z.restrictComplex Ecpx V) (hrepr V)
       (P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1)))
       (fun i hi => CochainComplex.isZero_of_isStrictlyGE
@@ -395,7 +395,7 @@ theorem torAmplitudePerfectnessCriterion
     have hQ : IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over W)
         ((restrictComplexAlong (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) k
           (P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1)))).truncGE a) :=
-      _root_.SheafOfModules.isStrictlyPerfect_truncGE hPr a hopr
+      isStrictlyPerfect_truncGE hPr a hopr
     have hflatr : ∀ i : ℤ,
         AlgebraicGeometry.SheafOfModules.IsFlat.{0, 0, 0, 0} (O := (Z.over W).O)
           ((restrictComplexAlong (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) k
@@ -416,7 +416,7 @@ theorem torAmplitudePerfectnessCriterion
         (restrictComplexAlongOverIso (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) k Ecpx)
           i).isIso_hom
     obtain ⟨iso⟩ := (exists_iso_truncGE_and_isFlat_opcycles_of_isZero_X (Y := Z.over W) (T' W)
-      ((RingedSite.derivedRestriction.{0, 0, 0, d} Z W).obj E) (a - 1) b
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{0, 0, 0, d} Z W).obj E) (a - 1) b
       (Z.restrictComplex Ecpx W) (hrepr W)
       (restrictComplexAlong (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) k
         (P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1)))) hPrGE hPrLE

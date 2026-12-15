@@ -87,15 +87,15 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom
     [EnoughInjectives A] (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] (M : CochainComplex.Plus A) :
-    F.mapCochainComplexPlusDerivedUnit.app M ≫
-        F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app (DerivedCategory.Plus.Q.obj M) =
-      (Functor.mapDerivedCategoryPlusQIso F).inv.app M := by
-  have h1 := F.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app
-    ((HomotopyCategory.Plus.quotient A).obj M)
-  have h2 := F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.naturality
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app M ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F).hom.app (DerivedCategory.Plus.Q.obj M) =
+      (CategoryTheory.Functor.mapDerivedCategoryPlusQIso F).inv.app M := by
+  have h1 := (CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app F
+    ((HomotopyCategory.Plus.quotient A).obj M))
+  have h2 := (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F).hom.naturality
     ((DerivedCategory.Plus.quotientCompQhIso A).hom.app M)
-  rw [Functor.mapCochainComplexPlusDerivedUnit_app]
-  simp only [Functor.mapDerivedCategoryPlusQIso, Iso.trans_inv, NatTrans.comp_app,
+  rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
+  simp only [CategoryTheory.Functor.mapDerivedCategoryPlusQIso, Iso.trans_inv, NatTrans.comp_app,
     Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Functor.associator_inv_app, Functor.associator_hom_app,
     Iso.symm_inv]
@@ -113,7 +113,7 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedFunctorPlusIsoMapDeriv
   simp only [Category.comp_id, Category.assoc]
   refine congrArg (_ ≫ ·) ?_
   exact (congrArg (_ ≫ ·) h2).trans ((Category.assoc _ _ _).symm.trans
-    ((congrArg (fun x => x ≫ F.mapDerivedCategoryPlus.map
+    ((congrArg (fun x => x ≫ (CategoryTheory.Functor.mapDerivedCategoryPlus F).map
       ((DerivedCategory.Plus.quotientCompQhIso A).hom.app M)) h1).trans
         (Category.id_comp _).symm))
 
@@ -122,18 +122,18 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedFunctorPlusIsoMapDeriv
 private theorem rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_inv_app_Q
     [EnoughInjectives A] (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] (M : CochainComplex.Plus A) :
-    F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app (DerivedCategory.Plus.Q.obj M) =
-      (Functor.mapDerivedCategoryPlusQIso F).hom.app M ≫
-        F.mapCochainComplexPlusDerivedUnit.app M := by
-  have e1 : ((Functor.mapDerivedCategoryPlusQIso F).hom.app M ≫
-      F.mapCochainComplexPlusDerivedUnit.app M) ≫
-        F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app
+    (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F).inv.app (DerivedCategory.Plus.Q.obj M) =
+      (CategoryTheory.Functor.mapDerivedCategoryPlusQIso F).hom.app M ≫
+        (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app M := by
+  have e1 : ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso F).hom.app M ≫
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app M) ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F).hom.app
           (DerivedCategory.Plus.Q.obj M) = 𝟙 _ := by
     rw [Category.assoc,
       mapCochainComplexPlusDerivedUnit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom,
       Iso.hom_inv_id_app]
   exact ((Category.comp_id _).symm.trans ((congrArg (_ ≫ ·)
-    (F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom_inv_id_app _).symm).trans
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F).hom_inv_id_app _).symm).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) e1).trans
         (Category.id_comp _))))).symm
 
@@ -144,16 +144,16 @@ theorem mapDerivedCategoryPlusNatTrans_app_Q {T S : A ⥤ B} [T.Additive] [S.Add
     [PreservesFiniteLimits S] [PreservesFiniteColimits S] (τ : T ⟶ S)
     (M : CochainComplex.Plus A) :
     (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans τ).app (DerivedCategory.Plus.Q.obj M) ≫
-        (Functor.mapDerivedCategoryPlusQIso S).hom.app M =
-      (Functor.mapDerivedCategoryPlusQIso T).hom.app M ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusQIso S).hom.app M =
+      (CategoryTheory.Functor.mapDerivedCategoryPlusQIso T).hom.app M ≫
         DerivedCategory.Plus.Q.map (ObjectProperty.homMk
           (X := T.mapCochainComplexPlus.obj M) (Y := S.mapCochainComplexPlus.obj M)
           ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app M.obj)) := by
   apply DerivedCategory.Plus.ι.map_injective
   rw [Functor.map_comp, Functor.map_comp,
     Stacks.DerivedFunctor.ι_map_mapDerivedCategoryPlusNatTrans_app,
-    Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app,
-    Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app]
+    CategoryTheory.Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app,
+    CategoryTheory.Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app]
   exact Stacks.DerivedFunctor.mapDerivedNatTrans_factors_app τ M.obj
 
 /-- **Transformations out of `RF ⋙ G` are determined on complexes**: two transformations
@@ -164,8 +164,8 @@ theorem rightDerivedFunctorPlus_comp_ext {H : Type*} [Category* H] [EnoughInject
     (F : A ⥤ B) [F.Additive] (G : DerivedCategory.Plus B ⥤ H) {K : DerivedCategory.Plus A ⥤ H}
     (γ₁ γ₂ : F.rightDerivedFunctorPlus ⋙ G ⟶ K)
     (h : ∀ C : CochainComplex.Plus A,
-      G.map (F.mapCochainComplexPlusDerivedUnit.app C) ≫ γ₁.app (DerivedCategory.Plus.Q.obj C) =
-        G.map (F.mapCochainComplexPlusDerivedUnit.app C) ≫ γ₂.app (DerivedCategory.Plus.Q.obj C)) :
+      G.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app C) ≫ γ₁.app (DerivedCategory.Plus.Q.obj C) =
+        G.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app C) ≫ γ₂.app (DerivedCategory.Plus.Q.obj C)) :
     γ₁ = γ₂ := by
   refine Functor.rightDerived_ext (F.rightDerivedFunctorPlus ⋙ G)
     (Functor.whiskerRight F.rightDerivedFunctorPlusUnith G) (HomotopyCategory.Plus.quasiIso A) K
@@ -178,7 +178,7 @@ theorem rightDerivedFunctorPlus_comp_ext {H : Type*} [Category* H] [EnoughInject
   have key : ∀ γ : F.rightDerivedFunctorPlus ⋙ G ⟶ K,
       G.map eB ≫ (G.map u ≫ γ.app (DerivedCategory.Plus.Qh.obj
         ((HomotopyCategory.Plus.quotient A).obj C))) ≫ K.map e =
-      G.map (F.mapCochainComplexPlusDerivedUnit.app C) ≫ γ.app (DerivedCategory.Plus.Q.obj C) := by
+      G.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app C) ≫ γ.app (DerivedCategory.Plus.Q.obj C) := by
     intro γ
     exact (congrArg (G.map eB ≫ ·) ((Category.assoc _ _ _).trans ((congrArg (G.map u ≫ ·)
       (γ.naturality e).symm).trans (Category.assoc _ _ _).symm))).trans
@@ -225,7 +225,7 @@ theorem etaleModuleDirectImageCompGlobalSections_hom_app {X Y : Scheme.{u}} (g :
     (isTerminalOfIsIsoHom (Scheme.Etale.mk (𝟙 Y)))
   let ΓX₂ := Sheaf.ΓNatIsoSheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ) hT2
   have hiso : IsIso (F.ΓRes (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale)))) := by
-    rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general hT1 F]
+    rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT1 F]
     infer_instance
   have hmono : Mono (F.ΓRes (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale)))) :=
     @IsIso.mono_of_iso _ _ _ _ _ hiso
@@ -245,17 +245,17 @@ theorem etaleModuleDirectImageCompGlobalSections_hom_app {X Y : Scheme.{u}} (g :
       ΓX₂.hom.app F = _
     exact (Category.assoc _ _ _).trans ((congrArg _ ((Category.assoc _ _ _).trans
       ((Category.id_comp _).trans (Iso.inv_hom_id_app ΓX₂ F)))).trans (Category.comp_id _))
-  rw [Sheaf.ΓNatIsoSheafSections_hom_app_general] at cR cL
+  rw [CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general] at cR cL
   have eR : (etaleModuleGlobalSectionsDirectImageIso g Λ).hom.app F ≫
       F.ΓRes (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale))) =
       ((etaleModuleDirectImage.{u, 0} Λ g).obj F).ΓRes (op (⊤_ Y.Etale)) :=
-    cR.trans (Sheaf.ΓNatIsoSheafSections_hom_app_general _ _)
+    cR.trans (CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general _ _)
   have eL : (etaleModuleDirectImageCompGlobalSections.{u, 0} Λ g).hom.app F ≫
       F.ΓRes (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale))) =
       ((etaleModuleDirectImage.{u, 0} Λ g).obj F).ΓRes (op (⊤_ Y.Etale)) :=
     (congrArg (_ ≫ ·) r1.symm).trans ((Category.assoc _ _ _).symm.trans
       ((congrArg (· ≫ F.obj.map ((smallEtaleBaseChange g).map k).op)
-        (cL.trans (Sheaf.ΓNatIsoSheafSections_hom_app_general _ _))).trans r2))
+        (cL.trans (CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general _ _))).trans r2))
   exact eL.trans eR.symm
 
 /-- **The two identifications `Γ(Y, g_*F) ≅ Γ(X, F)` of the base agree**: both are restriction of
@@ -294,8 +294,8 @@ unit carries the degreewise action of `σ` on the complex `Γ(Y_k̄, C|_{Y_k̄})
 `Stacks.EtaleCohomology.galoisRestrictionCohomologyEndo`. -/
 theorem mapCochainComplexPlusDerivedUnit_comp_galoisRestrictionCohomologyEndo
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.left)) :
-    (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
-        kbar)).mapCochainComplexPlusDerivedUnit.app
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
+        kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
             C) ≫
       galoisRestrictionCohomologyEndo.{u, 0} Λ Y kbar σ C =
@@ -310,11 +310,11 @@ theorem mapCochainComplexPlusDerivedUnit_comp_galoisRestrictionCohomologyEndo
               kbar)).mapCochainComplexPlus.obj C))
         ((NatTrans.mapHomologicalComplex (fieldBaseChangeGlobalSectionsGaloisNatTrans Λ Y kbar σ)
           (ComplexShape.up ℤ)).app C.obj)) ≫
-      (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
-          kbar)).mapCochainComplexPlusDerivedUnit.app
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
+          kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
             C) := by
-  have h := Functor.mapCochainComplexPlusDerivedUnit_app_comp_twist
+  have h := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_twist
     (etaleModuleDirectImage.{u, 0} Λ (galoisBaseChange Y kbar σ))
     (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar))
     (etaleModuleDirectImageCompGlobalSections.{u, 0} Λ (galoisBaseChange Y kbar σ))
@@ -363,19 +363,19 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 `Q(Γ(Y_k̄, C|)) ⟶ RΓ(Y_k̄, Q(C|))`, read through the commutations of `Q` with `U` and with `-|`. -/
 theorem galoisDerivedGlobalSectionsForgetIso_fac
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.left)) :
-    (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlus.map
-        ((galoisGlobalSections Λ Y kbar).mapCochainComplexPlusDerivedUnit.app C) ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar))).map
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (galoisGlobalSections Λ Y kbar)).app C) ≫
       (galoisDerivedGlobalSectionsForgetIso Λ Y kbar).hom.app (DerivedCategory.Plus.Q.obj C) =
-    (Functor.mapDerivedCategoryPlusQIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1}
+    (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1}
         Λ (kbar ≃ₐ[k] kbar))).hom.app ((galoisGlobalSections Λ Y kbar).mapCochainComplexPlus.obj C)
             ≫
-      (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
-          kbar)).mapCochainComplexPlusDerivedUnit.app
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
+          kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
             C) ≫
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-        ((Functor.mapDerivedCategoryPlusQIso
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.app C) := by
   let U := Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)
   let Γg := galoisGlobalSections Λ Y kbar
@@ -384,31 +384,31 @@ theorem galoisDerivedGlobalSectionsForgetIso_fac
   have hRres :=
       mapCochainComplexPlusDerivedUnit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom
     res C
-  have h1 := Functor.mapCochainComplexPlusDerivedUnit_comp Γg U
-      (Functor.rightDerivedFunctorPlusComp Γg U)
-    (Functor.rightDerivedFunctorPlusComp_fac Γg U) C
-  have h2 := Functor.mapCochainComplexPlusDerivedUnit_comp res Γ
-    (Functor.rightDerivedFunctorPlusComp res Γ) (Functor.rightDerivedFunctorPlusComp_fac res Γ) C
-  have hn := U.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.naturality
-    (Γg.mapCochainComplexPlusDerivedUnit.app C)
+  have h1 := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp Γg U
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp Γg U)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac Γg U) C
+  have h2 := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp res Γ
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp res Γ) (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac res Γ) C
+  have hn := (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus U).inv.naturality
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C)
   dsimp only [Functor.comp_obj] at hn
-  let c₁ := Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic Γg U
-    (fun I _ => U.rightAcyclic_of_exact (Γg.obj I))
-  let c₂ := Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic res Γ
+  let c₁ := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic Γg U
+    (fun I _ => (CategoryTheory.Functor.rightAcyclic_of_exact U (Γg.obj I)))
+  let c₂ := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic res Γ
     (fun I _ => rightAcyclic_etaleModuleGlobalSections_fieldBaseChange Λ Y kbar I)
-  have h1' : U.mapCochainComplexPlusDerivedUnit.app (Γg.mapCochainComplexPlus.obj C) ≫
-      U.rightDerivedFunctorPlus.map (Γg.mapCochainComplexPlusDerivedUnit.app C) ≫
+  have h1' : (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit U).app (Γg.mapCochainComplexPlus.obj C) ≫
+      U.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C) ≫
         c₁.inv.app (DerivedCategory.Plus.Q.obj C) =
-      (Γg ⋙ U).mapCochainComplexPlusDerivedUnit.app C := by
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (Γg ⋙ U)).app C := by
     rw [← Category.assoc, ← h1]
     exact (Category.assoc _ _ _).trans ((congrArg _ (c₁.hom_inv_id_app _)).trans
       (Category.comp_id _))
-  change U.mapDerivedCategoryPlus.map (Γg.mapCochainComplexPlusDerivedUnit.app C) ≫
-      U.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app
+  change (CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus U).inv.app
         (Γg.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj C)) ≫
       c₁.inv.app (DerivedCategory.Plus.Q.obj C) ≫ c₂.hom.app (DerivedCategory.Plus.Q.obj C) ≫
       Γ.rightDerivedFunctorPlus.map
-        (res.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app (DerivedCategory.Plus.Q.obj
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus res).hom.app (DerivedCategory.Plus.Q.obj
             C)) = _
   rw [reassoc_of% hn,
     rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_inv_app_Q U (Γg.mapCochainComplexPlus.obj C),
@@ -462,43 +462,43 @@ def galoisModuleAction (σ : kbar ≃ₐ[k] kbar) :
 endomorphism of the forgetful functor `D⁺(GaloisModules Λ k k̄) ⥤ D⁺(Λ)` induced by
 `Stacks.EtaleCohomology.galoisModuleAction`. -/
 def galoisForgetAction (σ : kbar ≃ₐ[k] kbar) :
-    (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlus ⟶
-      (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar))) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar))) :=
   Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans (galoisModuleAction Λ kbar σ)
 
 /-- **The action of `σ` on `RΓ(Y_k̄, C|_{Y_k̄})`, as an endomorphism of
 `C ↦ RΓ(Y_k̄, C|_{Y_k̄})` on `D⁺(Y_étale)`**: the descent along `Q` of
 `Stacks.EtaleCohomology.galoisRestrictionCohomologyEndo`, which is natural in the complex. -/
 def galoisRestrictionCohomologyNatTrans (σ : kbar ≃ₐ[k] kbar) :
-    (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus ⟶
-      (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus :=
   Localization.liftNatTrans DerivedCategory.Plus.Q (CochainComplex.Plus.quasiIso _)
     (DerivedCategory.Plus.Q ⋙
-      (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus)
     (DerivedCategory.Plus.Q ⋙
-      (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus)
-    ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus)
-    ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus)
     { app := fun C =>
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-            ((Functor.mapDerivedCategoryPlusQIso
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
               (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C) ≫
           galoisRestrictionCohomologyEndo.{u, 0} Λ Y kbar σ C ≫
           (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-            ((Functor.mapDerivedCategoryPlusQIso
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
               (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.app C)
       naturality := fun C C' ψ => by
-        have q1 := (Functor.mapDerivedCategoryPlusQIso
+        have q1 := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.naturality ψ
-        have q2 := (Functor.mapDerivedCategoryPlusQIso
+        have q2 := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.naturality ψ
         have e := galoisRestrictionCohomologyEndo_naturality Λ Y kbar σ ψ
         dsimp only [Functor.comp_map, Functor.comp_obj, etaleModuleDerivedGlobalSections]
@@ -513,11 +513,11 @@ theorem galoisRestrictionCohomologyNatTrans_app (σ : kbar ≃ₐ[k] kbar)
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.left)) :
     (galoisRestrictionCohomologyNatTrans Λ Y kbar σ).app (DerivedCategory.Plus.Q.obj C) =
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C) ≫
         galoisRestrictionCohomologyEndo.{u, 0} Λ Y kbar σ C ≫
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.app C) := by
   rw [galoisRestrictionCohomologyNatTrans, Localization.liftNatTrans_app]
   simp
@@ -527,12 +527,12 @@ the commutation `(-|) ⋙ Q ≅ Q ⋙ (-|)` carries the degreewise action of `σ
 `Γ(Y_k̄, C|_{Y_k̄})` to `Stacks.EtaleCohomology.galoisRestrictionCohomologyNatTrans`. -/
 private theorem mapCochainComplexPlusDerivedUnit_comp_galoisRestrictionCohomologyNatTrans_app
     (σ : kbar ≃ₐ[k] kbar) (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.left)) :
-    (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
-        kbar)).mapCochainComplexPlusDerivedUnit.app
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
+        kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y
             kbar)).mapCochainComplexPlus.obj C) ≫
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-        ((Functor.mapDerivedCategoryPlusQIso
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.app C) ≫
       (galoisRestrictionCohomologyNatTrans Λ Y kbar σ).app (DerivedCategory.Plus.Q.obj C) =
     DerivedCategory.Plus.Q.map (ObjectProperty.homMk
@@ -546,12 +546,12 @@ private theorem mapCochainComplexPlusDerivedUnit_comp_galoisRestrictionCohomolog
               kbar)).mapCochainComplexPlus.obj C))
         ((NatTrans.mapHomologicalComplex (fieldBaseChangeGlobalSectionsGaloisNatTrans Λ Y kbar σ)
           (ComplexShape.up ℤ)).app C.obj)) ≫
-      (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
-          kbar)).mapCochainComplexPlusDerivedUnit.app
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y
+          kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y
             kbar)).mapCochainComplexPlus.obj C) ≫
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-        ((Functor.mapDerivedCategoryPlusQIso
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).inv.app C) := by
   rw [galoisRestrictionCohomologyNatTrans_app, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
   erw [CategoryTheory.Functor.map_id, Category.id_comp]
@@ -598,7 +598,7 @@ theorem galoisForgetAction_comp_galoisDerivedGlobalSectionsForgetIso (σ : kbar 
   intro C
   rw [NatTrans.comp_app, NatTrans.comp_app, Functor.whiskerLeft_app]
   have hnat := (galoisForgetAction Λ kbar σ).naturality
-    ((galoisGlobalSections Λ Y kbar).mapCochainComplexPlusDerivedUnit.app C)
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (galoisGlobalSections Λ Y kbar)).app C)
   have hfac := galoisDerivedGlobalSectionsForgetIso_fac Λ Y kbar C
   have hD := mapDerivedCategoryPlusNatTrans_app_Q (galoisModuleAction Λ kbar σ)
     ((galoisGlobalSections Λ Y kbar).mapCochainComplexPlus.obj C)
@@ -624,11 +624,11 @@ theorem galoisForgetAction_app_comp_galoisDerivedGlobalSectionsForgetIso (σ : k
         ((galoisDerivedGlobalSections Λ Y kbar).obj (DerivedCategory.Plus.Q.obj C)) ≫
       (galoisDerivedGlobalSectionsForgetIso Λ Y kbar).hom.app (DerivedCategory.Plus.Q.obj C) ≫
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C) =
     ((galoisDerivedGlobalSectionsForgetIso Λ Y kbar).hom.app (DerivedCategory.Plus.Q.obj C) ≫
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C)) ≫
       galoisRestrictionCohomologyEndo.{u, 0} Λ Y kbar σ C := by
   have h := congrArg (fun τ => τ.app (DerivedCategory.Plus.Q.obj C))
@@ -636,10 +636,10 @@ theorem galoisForgetAction_app_comp_galoisDerivedGlobalSectionsForgetIso (σ : k
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h
   have hβ : (galoisRestrictionCohomologyNatTrans Λ Y kbar σ).app (DerivedCategory.Plus.Q.obj C) ≫
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-        ((Functor.mapDerivedCategoryPlusQIso
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C) =
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus.map
-        ((Functor.mapDerivedCategoryPlusQIso
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso
           (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))).hom.app C) ≫
         galoisRestrictionCohomologyEndo.{u, 0} Λ Y kbar σ C := by
     rw [galoisRestrictionCohomologyNatTrans_app, Category.assoc, Category.assoc, ← Functor.map_comp,
@@ -673,7 +673,7 @@ local instance (priority := 3000) galoisModules_enoughInjectives_galoisCompact (
   Stacks.ContinuousCohomology.enoughInjectives.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- **The Galois action on `RΓ^Gal_c(X_k̄, K)` is the action of Remark 03UI (2)**: through
@@ -694,7 +694,7 @@ theorem galoisForgetAction_app_comp_galoisCompactSupportForgetIso (σ : kbar ≃
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K)) ≫
         (etaleModuleGlobalSections.{u, 0} Λ
             (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, 0} Λ
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar))).hom.app
               ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K)) := by
     simp only [galoisCompactSupportForgetIso, galoisCompactSupportForgetNatIso, Iso.app_hom,

@@ -28,7 +28,8 @@ conjugates, the Beck–Chevalley comparison is invertible.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -165,3 +166,4 @@ theorem isIso_beckChevalleyB : IsIso (beckChevalleyB C P φ b) := by
     (beckChevalleyB C P φ b)
 
 end CategoryTheory.CocontinuousSimplicialSite.CartesianSlice
+end Stacks

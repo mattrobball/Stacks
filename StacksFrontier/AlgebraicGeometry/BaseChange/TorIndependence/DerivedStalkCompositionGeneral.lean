@@ -54,10 +54,11 @@ instances.
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -263,3 +264,4 @@ theorem derivedStalkExtensionCompIsoGeneral_hom_app_comp_comparison
 end AlgebraicGeometry
 
 end
+end Stacks

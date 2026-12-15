@@ -85,9 +85,10 @@ the source does not assume and which is unconditional only over a field.
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -251,3 +252,4 @@ end ResidueWindowTop
 end Dualizing
 
 end
+end Stacks

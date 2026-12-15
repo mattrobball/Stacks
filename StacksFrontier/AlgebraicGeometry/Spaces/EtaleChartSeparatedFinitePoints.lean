@@ -151,7 +151,7 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Spaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relation of a chart of a space separated over an affine scheme is quasi-compact.**
 Let `X` be separated over an object `Y₀` of the big fppf site of `S` with affine underlying
@@ -162,19 +162,19 @@ underlying scheme is quasi-compact.
 Neither étaleness of `φ` nor algebraicity of `X` is used. The representing object is a closed
 subscheme of `T ×_{Y₀} T`, which is affine, by `Stacks.Spaces.isPullback_selfPullback_diagonal`
 and the definition of separatedness. -/
-theorem exists_compactSpace_selfPullback_of_isSeparated_to_affine
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    {f : X ⟶ yoneda.obj Y₀} (hf : IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X) :
-    ∃ (Q : BigFppfOver B S hS) (_ : pullback φ φ ≅ yoneda.obj Q),
-      CompactSpace ((BigFppfOver.toScheme B S hS).obj Q) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_compactSpace_selfPullback_of_isSeparated_to_affine
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hY₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y₀))
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {f : X ⟶ yoneda.obj Y₀} (hf : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X) :
+    ∃ (Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (_ : pullback φ φ ≅ yoneda.obj Q),
+      CompactSpace ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q) := by
   have _ := hY₀
   have _ := hT
-  have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  obtain ⟨t, ht⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective (φ ≫ f)
+  have _ := Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
+  obtain ⟨t, ht⟩ := (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS)).map_surjective (φ ≫ f)
   have sq1 := isPullback_selfPullback_diagonal f φ ht.symm
-  set isoP := PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) t t
+  set isoP := PreservesPullback.iso (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS)) t t
   have hgc : (pullback.fst (yoneda.map t) (yoneda.map t) ≫ φ) ≫ f =
       (pullback.snd (yoneda.map t) (yoneda.map t) ≫ φ) ≫ f := by
     rw [Category.assoc, Category.assoc, ← ht, pullback.condition]
@@ -187,11 +187,11 @@ theorem exists_compactSpace_selfPullback_of_isSeparated_to_affine
       (pullback.diagonal f) g :=
     isPullback_of_iso_right (by simpa [hg] using sq1)
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g)) := hf.property_snd g
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback t t)) :=
-    IsAffine.of_isPullback ((IsPullback.of_hasPullback t t).map (BigFppfOver.toScheme B S hS))
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback g)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.rep.snd g)) := hf.property_snd g
+  have _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (pullback t t)) :=
+    IsAffine.of_isPullback ((IsPullback.of_hasPullback t t).map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))
+  have _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (hf.rep.pullback g)) :=
+    isAffine_of_isAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.rep.snd g))
   exact ⟨hf.rep.pullback g, sq2.isoIsPullback _ _ (hf.rep.isPullback g), inferInstance⟩
 
 /-- A morphism to a representable presheaf with affine underlying scheme, out of a presheaf
@@ -202,24 +202,24 @@ Through the isomorphism the morphism is the Yoneda image of a morphism of the si
 quasi-compact on underlying schemes because its source is quasi-compact and its target
 affine; part (1) implies part (2) of Stacks 03HD then gives quasi-compactness of the morphism
 of presheaves. -/
-private theorem isQuasiCompact_of_iso_yoneda_of_compactSpace
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Q : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hQ : CompactSpace ((BigFppfOver.toScheme B S hS).obj Q))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_iso_yoneda_of_compactSpace
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    (hQ : CompactSpace ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q))
     (e : F ≅ yoneda.obj Q) (p : F ⟶ yoneda.obj T) :
-    IsQuasiCompact B S hS p := by
-  have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
+    Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS p := by
+  have _ := Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have _ : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
-  obtain ⟨m, hm⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective (e.inv ≫ p)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
+    Stacks.CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+  obtain ⟨m, hm⟩ := (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS)).map_surjective (e.inv ≫ p)
   have hrel := (MorphismProperty.relative_map_iff
     (P := MorphismProperty.inverseImage
       (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)) (F := yoneda)).2
-    (quasiCompact_of_compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).map m) hT hQ)
-  refine isQuasiCompact_of_presheaf_quasiCompact B S hS ?_
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) (F := yoneda)).2
+    (Stacks.AlgebraicGeometry.quasiCompact_of_compactSpace_of_isAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m) hT hQ)
+  refine Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_presheaf_quasiCompact B S hS ?_
   rw [show p = e.hom ≫ yoneda.map m by rw [hm, Iso.hom_inv_id_assoc]]
   exact MorphismProperty.RespectsIso.precomp _ e.hom _ hrel
 
@@ -227,32 +227,32 @@ private theorem isQuasiCompact_of_iso_yoneda_of_compactSpace
 are quasi-compact.** This is the hypothesis of Stacks 03IJ, discharged in the situation the
 proof of Stacks 082H has arranged: the target has been replaced by an affine scheme, the
 morphism is separated, and the chart is affine. -/
-theorem isQuasiCompact_selfPullback_of_isSeparated_to_affine
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    {f : X ⟶ yoneda.obj Y₀} (hf : IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X) :
-    IsQuasiCompact B S hS (pullback.fst φ φ) ∧ IsQuasiCompact B S hS (pullback.snd φ φ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiCompact_selfPullback_of_isSeparated_to_affine
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hY₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y₀))
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {f : X ⟶ yoneda.obj Y₀} (hf : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS (pullback.fst φ φ) ∧ Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS (pullback.snd φ φ) := by
   obtain ⟨Q, e, hQ⟩ :=
-    exists_compactSpace_selfPullback_of_isSeparated_to_affine B S hS hY₀ hT hf φ
-  constructor <;> exact isQuasiCompact_of_iso_yoneda_of_compactSpace B S hS hT hQ e _
+    Stacks.AlgebraicGeometry.Space.exists_compactSpace_selfPullback_of_isSeparated_to_affine B S hS hY₀ hT hf φ
+  constructor <;> exact Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_iso_yoneda_of_compactSpace B S hS hT hQ e _
 
 /-- **Finitely many points have finite preimage in an affine étale chart of a space separated
 over an affine scheme.** This is Stacks 03IJ applied in the situation of the proof of
 Stacks 082H, where it produces the finite set `{z₁, …, z_m}` of points of the chart lying over
 the prescribed points `x₁, …, x_n` of the space. -/
-theorem finite_preimage_pointsMap_of_affine_etale_chart
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    {f : X ⟶ yoneda.obj Y₀} (hf : IsSeparated B S hS f)
-    (φ : yoneda.obj T ⟶ X) (hφ : IsEtale B S hS φ)
-    {s : Set (points B S hS X)} (hs : s.Finite) :
-    (pointsMap B S hS (yoneda.obj T) φ ⁻¹' s).Finite := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.finite_preimage_pointsMap_of_affine_etale_chart
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hY₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y₀))
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {f : X ⟶ yoneda.obj Y₀} (hf : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f)
+    (φ : yoneda.obj T ⟶ X) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ)
+    {s : Set (Stacks.AlgebraicGeometry.Space.points B S hS X)} (hs : s.Finite) :
+    (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj T) φ ⁻¹' s).Finite := by
   obtain ⟨hqc1, hqc2⟩ :=
-    isQuasiCompact_selfPullback_of_isSeparated_to_affine B S hS hY₀ hT hf φ
+    Stacks.AlgebraicGeometry.Space.isQuasiCompact_selfPullback_of_isSeparated_to_affine B S hS hY₀ hT hf φ
   exact hs.preimage' fun a _ =>
-    finite_fiber_pointsMap_of_etale_presentation B S hS X T φ hφ hqc1 hqc2 a
+    Stacks.AlgebraicGeometry.Space.finite_fiber_pointsMap_of_etale_presentation B S hS X T φ hφ hqc1 hqc2 a
 
 end AlgebraicGeometry.Space
 

@@ -160,7 +160,7 @@ postdates them. They are corrected in place: the implementation notes of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Thickenings
 
 universe u
@@ -235,7 +235,7 @@ sheaf is locally nilpotent: a kernel section squares to zero already on the open
 by `Stacks.Thickenings.mul_eq_zero_of_app_eq_zero_of_ker_sq_eq_bot`, so no shrinking is needed. -/
 theorem hasLocallyNilpotentKernel_toShHom [AlgebraicGeometry.IsClosedImmersion i]
     (hsq : i.ker ^ 2 = ⊥) :
-    RingedSpaceThickening.HasLocallyNilpotentKernel i.toLRSHom.toShHom := by
+    AlgebraicGeometry.RingedSpaceThickening.HasLocallyNilpotentKernel i.toLRSHom.toShHom := by
   intro U a ha x hx
   refine ⟨U, le_rfl, hx, 2, ?_⟩
   have hmem : a ∈ RingHom.ker (i.app U).hom := ha
@@ -260,7 +260,7 @@ consumes. -/
 @[ega "IV 16.5.14" "partial"]
 theorem isFirstOrderThickening_toShHom [AlgebraicGeometry.IsClosedImmersion i]
     (hsq : i.ker ^ 2 = ⊥) :
-    RingedSpaceThickening.IsFirstOrderThickening i.toLRSHom.toShHom := by
+    AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening i.toLRSHom.toShHom := by
   refine ⟨⟨?_, Stacks.ClosedImmersion.epi_structureSheafModuleHom i,
     hasLocallyNilpotentKernel_toShHom i hsq⟩, fun U => ker_app_sq_eq_bot i hsq U⟩
   have hs : Function.Surjective i :=
@@ -284,7 +284,7 @@ theorem isIso_unit_app_idealSheaf [AlgebraicGeometry.IsClosedImmersion i]
     (hsq : i.ker ^ 2 = ⊥) :
     IsIso ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)) :=
-  RingedSpaceThickening.isIso_unit_app_idealSheaf i.toLRSHom.toShHom
+  AlgebraicGeometry.RingedSpaceThickening.isIso_unit_app_idealSheaf i.toLRSHom.toShHom
     (isFirstOrderThickening_toShHom i hsq)
 
 /-- **The defining ideal sheaf of a first-order thickening is its pushed-forward conormal

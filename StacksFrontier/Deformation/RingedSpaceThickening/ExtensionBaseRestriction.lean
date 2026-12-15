@@ -42,9 +42,10 @@ compared with the two solutions themselves, which are extensions of `(f ≫ t)�
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sites.SqZeroPushout
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
   conormalSheaf conormal_hom_ext conormalDesc_toAssociatedModule toAssociatedModule
@@ -66,7 +67,7 @@ variable {X S S' : RingedSpace.{u, u}} {f : X ⟶ S}
 
 section Pushout
 
-variable {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+variable {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
     (generatorsPresentation f E α).hom]
@@ -128,7 +129,7 @@ end Derived
 
 namespace PresentedSquareZeroExtension
 
-variable {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+variable {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
 
 /-- **A presented extension of `f⁻¹𝒪_S`-algebras, read over `(f ≫ t)⁻¹𝒪_{S'}`** with the same
@@ -146,7 +147,7 @@ def restrictBase (t : S ⟶ S') (P : PresentedSquareZeroExtension f G E α) :
   ideal := P.ideal
 
 /-- The map `(f ≫ t)⁻¹𝒪_{S'}[ℰ] ⟶ f⁻¹𝒪_S[ℰ]` of polynomial algebras on the same variables. -/
-abbrev freeAlgebraBaseMap (f : X ⟶ S) (t : S ⟶ S') (E : Functor (Opens X.carrier)ᵒᵖ (Type u)) :
+abbrev freeAlgebraBaseMap (f : X ⟶ S) (t : S ⟶ S') (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)) :
     freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E ⟶
       freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E :=
   Stacks.SheafOfModules.freeAlgebraMapOfSquare (Opens.grothendieckTopology X.carrier)
@@ -421,3 +422,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -362,7 +362,7 @@ def comparison [HasExt.{u} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.rin
           (K ⋙ AddCommGrpCat.free))) :=
   haveI := universal_source X (tensorModuleSheaf X K)
   haveI := universal_target X K
-  letI d := DeltaFunctor.IsUniversal.isoOfIso (degreeZeroIso X K)
+  letI d := CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (degreeZeroIso X K)
   (Functor.leftUnitor _).symm ≪≫
     { hom := d.hom.app p
       inv := d.inv.app p

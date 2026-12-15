@@ -64,14 +64,14 @@ namespace CategoryTheory.MonoidalCategory
 /-- **Two re-seatings of one monoidal structure with the same unit**: the left unitor of the
 first is the comparison of the two tensor products followed by the left unitor of the
 second. -/
-lemma reseat_leftUnitor_hom_eq_comp {C : Type*} [Category C] [MonoidalCategory C]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_leftUnitor_hom_eq_comp {C : Type*} [Category C] [MonoidalCategory C]
     {T₁ T₂ : C ⥤ C ⥤ C} {U : C} (e₁ : curriedTensor C ≅ T₁) (e₂ : curriedTensor C ≅ T₂)
     (ε : 𝟙_ C ≅ U) (X : C) :
-    (@MonoidalCategoryStruct.leftUnitor C _ (reseat e₁ ε).toMonoidalCategoryStruct X).hom =
+    (@MonoidalCategoryStruct.leftUnitor C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e₁ ε).toMonoidalCategoryStruct X).hom =
       ((e₁.symm ≪≫ e₂).hom.app U).app X ≫
-        (@MonoidalCategoryStruct.leftUnitor C _ (reseat e₂ ε).toMonoidalCategoryStruct X).hom := by
-  rw [reseat_leftUnitor, reseat_leftUnitor]
-  simp [reseatIso]
+        (@MonoidalCategoryStruct.leftUnitor C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e₂ ε).toMonoidalCategoryStruct X).hom := by
+  rw [Stacks.CategoryTheory.MonoidalCategory.reseat_leftUnitor, Stacks.CategoryTheory.MonoidalCategory.reseat_leftUnitor]
+  simp [Stacks.CategoryTheory.MonoidalCategory.reseatIso]
 
 end CategoryTheory.MonoidalCategory
 
@@ -222,7 +222,7 @@ theorem derivedLeftUnitor_hom_eq (Z : DerivedCategory (StructureSheafModules X.s
     (λ_ Z).hom = (((derivedTensorCanonicalIso X).hom.app (𝟙_ _)).app Z) ≫
       (@MonoidalCategoryStruct.leftUnitor _ _
         (DerivedMonoidal.canonicalDerivedMonoidal X.sheaf).toMonoidalCategoryStruct Z).hom :=
-  @reseat_leftUnitor_hom_eq_comp _ _ (DerivedMonoidal.derivedMonoidal X.sheaf) _ _ _
+  @CategoryTheory.MonoidalCategory.reseat_leftUnitor_hom_eq_comp _ _ (DerivedMonoidal.derivedMonoidal X.sheaf) _ _ _
     (derivedTensorMonoidalIso X.sheaf) (DerivedMonoidal.monoidalTensorCanonicalIso X.sheaf)
     (DerivedMonoidal.canonicalUnitIso X.sheaf) Z
 
@@ -290,8 +290,8 @@ def globalClassToPoint (Z : DerivedCategory (StructureSheafModules X.sheaf)) :
       (Stacks.Cohomology.DerivedProjectionFormula.singleUnit (basePoint X) ⟶
         (derivedPushforward (toBasePoint X)).obj Z) where
   toFun ξ := Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z ξ)
-  invFun c := (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z).symm
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z ξ)
+  invFun c := (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z).symm
     ((Stacks.Cohomology.DerivedProjectionFormula.derivedPullbackUnitIso (toBasePoint X)).inv ≫
       ((derivedAdjunction (toBasePoint X)).homEquiv _ _).symm c)
   left_inv ξ := by
@@ -308,7 +308,7 @@ theorem globalClassToPoint_apply (Z : DerivedCategory (StructureSheafModules X.s
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj Z) : Type u)) :
     globalClassToPoint X Z ξ =
       Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-        (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z ξ) :=
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z ξ) :=
   rfl
 
 /-- The morphism out of the structure sheaf named by the degree-zero class of a class on the
@@ -317,12 +317,12 @@ theorem derivedStructureSheafGlobalSectionsEquiv_globalClassToPoint_symm
     (Z : DerivedCategory (StructureSheafModules X.sheaf))
     (c : Stacks.Cohomology.DerivedProjectionFormula.singleUnit (basePoint X) ⟶
       (derivedPushforward (toBasePoint X)).obj Z) :
-    RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z
+    AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z
         ((globalClassToPoint X Z).symm c) =
       (Stacks.Cohomology.DerivedProjectionFormula.derivedPullbackUnitIso (toBasePoint X)).inv ≫
         ((derivedAdjunction (toBasePoint X)).homEquiv _ _).symm c := by
   have h : (globalClassToPoint X Z).symm c =
-      (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z).symm
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) Z).symm
         ((Stacks.Cohomology.DerivedProjectionFormula.derivedPullbackUnitIso (toBasePoint X)).inv ≫
           ((derivedAdjunction (toBasePoint X)).homEquiv _ _).symm c) := rfl
   exact (congrArg _ h).trans (AddEquiv.apply_symm_apply _ _)
@@ -365,9 +365,9 @@ def globalCupProductZero (K M : DerivedCategory (StructureSheafModules X.sheaf))
   (globalClassToPoint X (((derivedTensor X.sheaf).obj K).obj M)).symm
     (pointCupProduct X K M
       (Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-        (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ))
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ))
       (Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-        (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)))
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)))
 
 /-- The cup product on degree-zero cohomology, unfolded. -/
 theorem derivedStructureSheafGlobalSectionsEquiv_globalCupProductZero_eq
@@ -376,15 +376,15 @@ theorem derivedStructureSheafGlobalSectionsEquiv_globalCupProductZero_eq
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj K) : Type u))
     (η : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj M) : Type u)) :
-    RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
+    AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
         (((derivedTensor X.sheaf).obj K).obj M) (globalCupProductZero X K M ξ η) =
       (Stacks.Cohomology.DerivedProjectionFormula.derivedPullbackUnitIso (toBasePoint X)).inv ≫
         ((derivedAdjunction (toBasePoint X)).homEquiv _ _).symm
           (pointCupProduct X K M
             (Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-              (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ))
+              (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ))
             (Stacks.Cohomology.DerivedRelativeCupProduct.unitClass (toBasePoint X)
-              (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η))) := by
+              (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η))) := by
   unfold globalCupProductZero
   rw [derivedStructureSheafGlobalSectionsEquiv_globalClassToPoint_symm]
 
@@ -460,17 +460,17 @@ theorem derivedStructureSheafGlobalSectionsEquiv_globalCupProductZero
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj K) : Type u))
     (η : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj M) : Type u)) :
-    RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
+    AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
         (((derivedTensor X.sheaf).obj K).obj M) (globalCupProductZero X K M ξ η) =
       derivedSectionTensor X.sheaf
-        (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
-        (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η) := by
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η) := by
   have h₂ := unitPointCup X K M
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)
   have h₃ := derivedSectionTensor_eq_canonical X
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)
   rw [derivedStructureSheafGlobalSectionsEquiv_globalCupProductZero_eq]
   exact h₂.trans h₃.symm
 
@@ -482,11 +482,11 @@ theorem globalCupProductZero_eq_symm (K M : DerivedCategory (StructureSheafModul
     (η : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj M) : Type u)) :
     globalCupProductZero X K M ξ η =
-      (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
           (((derivedTensor X.sheaf).obj K).obj M)).symm
         (derivedSectionTensor X.sheaf
-          (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
-          (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)) :=
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) K ξ)
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) M η)) :=
   (AddEquiv.eq_symm_apply _).mpr
     (derivedStructureSheafGlobalSectionsEquiv_globalCupProductZero X K M ξ η)
 

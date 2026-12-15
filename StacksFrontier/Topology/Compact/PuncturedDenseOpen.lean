@@ -24,11 +24,13 @@ Stacks 086H and Stacks 087I are formulated — into one about the whole space.
 * [Stacks Project, Tag 086H](https://stacks.math.columbia.edu/tag/086H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- **A quasi-compact dense open contains a closed point whose complement has none.** If the
 complement of a closed point `x` of `X` contains no open compact dense subset, then every
@@ -57,3 +59,4 @@ theorem mem_of_isOpen_of_isCompact_of_dense {X : Type*} [TopologicalSpace X] (x 
 end TopologicalSpace
 
 end
+end Stacks

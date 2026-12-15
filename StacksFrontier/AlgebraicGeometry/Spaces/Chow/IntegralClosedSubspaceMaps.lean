@@ -75,19 +75,21 @@ image.
 * [Stacks Project, Tag 0ENF](https://stacks.math.columbia.edu/tag/0ENF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section OfPoints
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The integral closed subspace of a decent algebraic space over `S` supported on an
@@ -134,7 +136,7 @@ end OfPoints
 
 section Pushforward
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The map on points of a closed immersion into an algebraic space over `S` is a closed
@@ -249,7 +251,7 @@ end Pushforward
 
 section ClosureImage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The closure of the image of the point set of an integral closed subspace of `U` under a
@@ -406,3 +408,4 @@ end DeltaDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

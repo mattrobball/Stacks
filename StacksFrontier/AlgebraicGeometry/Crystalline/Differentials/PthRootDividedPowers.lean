@@ -56,11 +56,12 @@ powers descend to the quotient.
 * [Stacks Project, Lemma 60.3.1, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -70,8 +71,8 @@ variable (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u))
 
 /-- `B⟨ξ⟩` as a divided power ring, with divided power ideal `I B⟨ξ⟩ + B⟨ξ⟩₊`. -/
 public abbrev xiDPRing : DividedPowerRing.{u} :=
-  .of (XiAlg B) (dividedPowerPolynomialIdeal B.ideal Unit)
-    (setIndexedDividedPowerPolynomialDividedPowers B Unit)
+  .of (XiAlg B) (DividedPowers.dividedPowerPolynomialIdeal B.ideal Unit)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B Unit)
 
 /-- `B⟨ξ⟩[z]` as a divided power ring: the ordinary polynomial ring on `z` with the unique
 extension of the divided powers of `B⟨ξ⟩` to `(I B⟨ξ⟩ + B⟨ξ⟩₊)B⟨ξ⟩[z]`. -/
@@ -137,7 +138,7 @@ public theorem xiElt_zero_eq_mk (n : ℕ) :
 
 /-- `ξ` lies in the divided power ideal of `B⟨ξ⟩[z]`. -/
 public theorem polynomial_C_xi_mem : Polynomial.C (xi B) ∈ (zPolyDPRing B).ideal :=
-  Ideal.mem_map_of_mem _ (variable_mem_polynomialIdeal B ())
+  Ideal.mem_map_of_mem _ (DividedPowers.variable_mem_polynomialIdeal B ())
 
 /-- `ξ` lies in the divided power ideal `J'` of `B'`. -/
 public theorem xiElt_one_zero_mem (_hp : p ≠ 0) :
@@ -153,9 +154,9 @@ public theorem primeDividedPowers_dpow_xiElt (hp : p ≠ 0) (n : ℕ) :
     (isDPMorphism_relationQuotientMk B p lam hp).dpow_comp _ (polynomial_C_xi_mem B)]
   congr 1
   rw [(isDPMorphism_C_polynomialDividedPowerRing (xiDPRing B)).dpow_comp (n := n) (xi B)
-    (variable_mem_polynomialIdeal B ())]
+    (DividedPowers.variable_mem_polynomialIdeal B ())]
   congr 1
-  exact setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B () n
+  exact DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable B () n
 
 section Differentials
 
@@ -182,3 +183,4 @@ end Crystalline.PthRootExtension
 end
 
 end
+end Stacks

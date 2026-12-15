@@ -24,15 +24,17 @@ proof of Stacks 0DUE.
 * `AlgebraicGeometry.Stack.isWellNighAffine_of_equivalenceOver_quotientStack_realization`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 open Stacks.Groupoids in
 /-- **An algebraic stack presented by the realization of an affine finite flat groupoid scheme is
@@ -40,11 +42,11 @@ well-nigh affine** (Stacks 0DUL; (2) ⇒ (1) of Stacks 0DUM). -/
 theorem isWellNighAffine_of_equivalenceOver_quotientStack_realization
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (G : GroupoidScheme S)
     (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-    (hP : B.Contains (pullback G.source G.target).left)
-    (hUa : IsAffine G.objects.left)
-    (hsf : IsFinite G.source.left) (hsfl : Flat G.source.left)
-    (hslfp : LocallyOfFinitePresentation G.source.left)
-    (htfl : Flat G.target.left) (htlfp : LocallyOfFinitePresentation G.target.left)
+    (hP : B.Contains (Limits.pullback G.source G.target).left)
+    (hUa : AlgebraicGeometry.IsAffine G.objects.left)
+    (hsf : AlgebraicGeometry.IsFinite G.source.left) (hsfl : AlgebraicGeometry.Flat G.source.left)
+    (hslfp : AlgebraicGeometry.LocallyOfFinitePresentation G.source.left)
+    (htfl : AlgebraicGeometry.Flat G.target.left) (htlfp : AlgebraicGeometry.LocallyOfFinitePresentation G.target.left)
     (e : StacksRepresentableCFG.EquivalenceOver
       (quotientStack (G.realization B hS hU hR hP)).p 𝒳.val.val.p) :
     IsWellNighAffine.{u, w} B S hS 𝒳 := by
@@ -57,14 +59,14 @@ theorem isWellNighAffine_of_equivalenceOver_quotientStack_realization
   have := htlfp
   let p := quotientStackModelProjection.{u, w} B S hS _ H 𝒳 e
   -- the source of the realization is finite
-  obtain ⟨hsProp, hsQF⟩ := (IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hsf
+  obtain ⟨hsProp, hsQF⟩ := (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hsf
   have hsFin : Space.finiteMorphismProperty B S hS H.source := by
     refine Space.isFinite_of_isProper_of_isLocallyQuasiFinite B S hS
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _) _
       (Space.isProper_yoneda_map B S hS _ hsProp) ?_
     refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite _).2 ?_
-    exact ⟨((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).1 hsf).2, hsQF⟩
+    exact ⟨((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).1 hsf).2, hsQF⟩
   have hpfin := hasRelativeProperty_quotientStackModelProjection H 𝒳 e
     (Space.finiteMorphismProperty B S hS) hsFin
   have hplfp := hasRelativeProperty_quotientStackModelProjection H 𝒳 e
@@ -76,13 +78,13 @@ theorem isWellNighAffine_of_equivalenceOver_quotientStack_realization
     (GroupoidScheme.isLocallyOfFinitePresentation_realization_source B hS hU hR hP)
     (GroupoidScheme.isLocallyOfFinitePresentation_realization_target B hS hU hR hP)
   -- the algebraic stack of `U` is the algebraic stack of its represented algebraic space
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let k : schemeStack.{u, w} B S hS U ⟶
       algebraicSpaceStack.{u, w} B S hS H.objects.obj H.objects.property :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       (⟨eU.hom.functor, eU.hom.w⟩ : (schemeStack.{u, w} B S hS U).val.val ⥤ᵇ
         (algebraicSpaceStack.{u, w} B S hS H.objects.obj H.objects.property).val.val))
-  have hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom) :=
+  have hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) :=
     eU.isEquivalence_hom_functor
   have hid𝒳 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
@@ -106,3 +108,4 @@ theorem isWellNighAffine_of_equivalenceOver_quotientStack_realization
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

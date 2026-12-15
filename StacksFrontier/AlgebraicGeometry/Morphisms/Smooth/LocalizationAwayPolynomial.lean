@@ -59,6 +59,7 @@ morphism of schemes it names is `Spec` of it, which is a section of the structur
 * [Stacks Project, Tag 01V4](https://stacks.math.columbia.edu/tag/01V4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -66,6 +67,7 @@ open CategoryTheory
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smoothness of a basic open of affine space -/
 
@@ -89,8 +91,8 @@ theorem smooth_of_isLocalization_away_mvPolynomial (R : Type u) [CommRing R] {σ
 /-- **The spectrum of a smooth algebra is smooth over the spectrum of the base ring.** -/
 theorem smooth_Spec_map_algebraMap (R : Type u) [CommRing R] (A : Type u) [CommRing A]
     [Algebra R A] [Algebra.Smooth R A] :
-    Smooth (Spec.map (CommRingCat.ofHom (algebraMap R A))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Smooth)]
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)]
   exact RingHom.smooth_algebraMap.2 ‹_›
 
 /-- **A basic open of affine space over `R` is smooth over `Spec R`.** -/
@@ -99,7 +101,7 @@ theorem smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial (R : Type
     {σ : Type v} [Finite σ] (h : MvPolynomial σ R) (A : Type u) [CommRing A]
     [Algebra (MvPolynomial σ R) A] [IsLocalization.Away h A] [Algebra R A]
     [IsScalarTower R (MvPolynomial σ R) A] :
-    Smooth (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
   have : Algebra.Smooth R A := smooth_of_isLocalization_away_mvPolynomial R h A
   smooth_Spec_map_algebraMap R A
 
@@ -108,8 +110,8 @@ theorem smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial (R : Type
 /-- **The spectrum of a smooth algebra over a field which is a domain is a variety.** -/
 theorem isVariety_Spec_map_algebraMap (k : Type u) [Field k] (A : Type u) [CommRing A]
     [IsDomain A] [Algebra k A] [Algebra.Smooth k A] :
-    IsVariety k (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
-  have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+    IsVariety k (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
     smooth_Spec_map_algebraMap k A
   { }
 
@@ -161,16 +163,17 @@ theorem dense_rationalPoints_Spec_of_isLocalization_away_mvPolynomial (k : Type 
     [Infinite k] {σ : Type v} [Finite σ] {h : MvPolynomial σ k} (hh : h ≠ 0) (A : Type u)
     [CommRing A] [Algebra (MvPolynomial σ k) A] [IsLocalization.Away h A] [Algebra k A]
     [IsScalarTower k (MvPolynomial σ k) A] :
-    Dense {x : Spec (CommRingCat.of A) |
-      ∃ s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A),
-        s ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) = 𝟙 _ ∧ x ∈ Set.range s.base} := by
+    Dense {x : AlgebraicGeometry.Spec (CommRingCat.of A) |
+      ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A),
+        s ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)) = 𝟙 _ ∧ x ∈ Set.range s.base} := by
   refine (dense_rationalPoints_of_isLocalization_away_mvPolynomial k hh A).mono ?_
   rintro x ⟨φ, hφ⟩
-  refine ⟨Spec.map (CommRingCat.ofHom (φ : A →+* k)), ?_, (⊥ : PrimeSpectrum k), ?_⟩
-  · rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, φ.comp_algebraMap, CommRingCat.ofHom_id,
-      Spec.map_id]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : A →+* k)), ?_, (⊥ : PrimeSpectrum k), ?_⟩
+  · rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, φ.comp_algebraMap, CommRingCat.ofHom_id,
+      AlgebraicGeometry.Spec.map_id]
   · exact PrimeSpectrum.ext hφ
 
 end AlgebraicGeometry
 
 end
+end Stacks

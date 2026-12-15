@@ -135,8 +135,8 @@ instance representablyFlat_baseChange (f : X ⟶ Y) : RepresentablyFlat (baseCha
 /-- **Base change on the small models is a morphism of sites** (Stacks 00X1): it is continuous,
 and its pullback on sheaves of sets is exact. -/
 theorem isMorphismOfSites_baseChange (f : X ⟶ Y) :
-    (baseChange f).IsMorphismOfSites (topology Y) (topology X) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (baseChange f) (topology Y) (topology X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- **Base change along a composite**, on the small models: base change along `f ≫ g` is base
 change along `g` followed by base change along `f`. It is the associativity isomorphism of
@@ -161,7 +161,7 @@ variable (Λ : Type (u + 1)) [CommRing Λ]
 /-- **The small étale ringed topos `(X_étale, Λ̲)` with constant coefficients `Λ`**, on the small
 model of the small étale site: its structure sheaf is the constant sheaf of commutative rings
 on `Λ`, the sheafification of the constant presheaf. -/
-abbrev ringedTopos (X : Scheme.{u}) : RingedSite.{u + 1, u + 1, u + 1} where
+abbrev ringedTopos (X : Scheme.{u}) : AlgebraicGeometry.RingedSite.{u + 1, u + 1, u + 1} where
   C := Site X
   J := topology X
   O := (constantSheaf (topology X) CommRingCat.{u + 1}).obj (CommRingCat.of Λ)
@@ -182,7 +182,7 @@ def structureMap (f : X ⟶ Y) :
 /-- **The morphism of ringed topoi `(X_étale, Λ̲) ⟶ (Y_étale, Λ̲)` of a morphism of schemes
 `f : X ⟶ Y`**, on the small models: base change of étale schemes over `Y` along `f`, with the
 structure map `structureMap`. -/
-abbrev ringedToposHom (f : X ⟶ Y) : RingedToposSiteHom (ringedTopos Λ X) (ringedTopos Λ Y) where
+abbrev ringedToposHom (f : X ⟶ Y) : AlgebraicGeometry.RingedToposSiteHom (ringedTopos Λ X) (ringedTopos Λ Y) where
   u := baseChange f
   isContinuous := inferInstanceAs ((baseChange f).IsContinuous (topology Y) (topology X))
   fSharp := structureMap Λ f
@@ -193,7 +193,7 @@ theorem ringedToposHom_u (f : X ⟶ Y) : (ringedToposHom Λ f).u = baseChange f 
 
 /-- **The morphism of ringed topoi of a morphism of schemes is a morphism of sites.** -/
 theorem isMorphismOfSites_ringedToposHom (f : X ⟶ Y) :
-    (ringedToposHom Λ f).u.IsMorphismOfSites (ringedTopos Λ Y).J (ringedTopos Λ X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (ringedToposHom Λ f).u (ringedTopos Λ Y).J (ringedTopos Λ X).J) :=
   isMorphismOfSites_baseChange f
 
 end Ringed

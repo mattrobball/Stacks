@@ -70,12 +70,12 @@ coherent module.** Every element of `Ext^1_X(F, G)` is the class of an extension
 `0 → G → E → F → 0` of `F` by `G` ([Stacks, Tag 06XV]), and the middle term of such an extension
 is coherent when `F` and `G` are ([Stacks, Tag 01BY] (4)). -/
 public theorem exists_shortExact_isCoherent_extClass_eq {X : Scheme.{u}}
-    [HasExt.{w} X.Modules] (F G : X.Modules) [hF : F.IsCoherent] [hG : G.IsCoherent]
+    [HasExt.{w} X.Modules] (F G : X.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] [hG : (Root.SheafOfModules.IsCoherent G)]
     (ξ : Ext.{w} F G 1) :
     ∃ (E : X.Modules) (i : G ⟶ E) (p : E ⟶ F) (w : i ≫ p = 0)
-      (hS : (ShortComplex.mk i p w).ShortExact), E.IsCoherent ∧ hS.extClass = ξ := by
+      (hS : (ShortComplex.mk i p w).ShortExact), (Root.SheafOfModules.IsCoherent E) ∧ hS.extClass = ξ := by
   obtain ⟨E, i, p, w, hS, hext⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum X.Modules F G).1 ξ
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum X.Modules F G).1 ξ
   exact ⟨E, i, p, w, hS,
     AlgebraicGeometry.CoherentAbelian.isCoherent_X₂_of_shortExact hS hG hF, hext⟩
 
@@ -89,8 +89,8 @@ This is the degree-one case of the effacement the dévissage of [Stacks, Tag 0G2
 unlike `Stacks.ExtEffacement.exists_epi_precomp_eq_zero` it produces a *coherent* source, which
 is what Artin--Rees and the inductive hypothesis of that dévissage need. -/
 public theorem exists_isCoherent_epi_mk₀_comp_eq_zero {X : Scheme.{u}} [HasExt.{w} X.Modules]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] (ξ : Ext.{w} F G 1) :
-    ∃ (E : X.Modules) (p : E ⟶ F), E.IsCoherent ∧ Epi p ∧
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (ξ : Ext.{w} F G 1) :
+    ∃ (E : X.Modules) (p : E ⟶ F), (Root.SheafOfModules.IsCoherent E) ∧ Epi p ∧
       (Ext.mk₀ p).comp ξ (zero_add 1) = 0 := by
   obtain ⟨E, i, p, w, hS, hcoh, hext⟩ := exists_shortExact_isCoherent_extClass_eq F G ξ
   refine ⟨E, p, hcoh, hS.epi_g, ?_⟩

@@ -64,15 +64,17 @@ composite and an iterated pullback is carried explicitly; `pullbackSection` and
 * [Stacks Project, Tag 07TV](https://stacks.math.columbia.edu/tag/07TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open Stacks.Groupoids.GroupoidScheme
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u v w
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- The action of a morphism of `𝒪_X`-modules on global sections, as a `Γ(X, ⊤)`-linear map.
 
@@ -81,7 +83,7 @@ gives the same function, but linear over `X.ringCatSheaf.obj.obj (.op ⊤)` and 
 `↑(H.val.obj (.op ⊤))`; those agree with `Γ(X, ⊤)` and `↑Γ(H, ⊤)` definitionally only.  A goal
 mixing the two is accepted at default transparency and is then not type-correct at the `implicit`
 transparency that `rw` and `simp` type-check at, so every rewrite on it fails. -/
-private def appΓ {X : Scheme.{u}} {F H : X.Modules} (k : F ⟶ H) :
+private def appΓ {X : AlgebraicGeometry.Scheme.{u}} {F H : X.Modules} (k : F ⟶ H) :
     Γ(F, ⊤) →ₗ[Γ(X, ⊤)] Γ(H, ⊤) where
   toFun := (k.val.app (.op ⊤)).hom
   map_add' := map_add _
@@ -92,50 +94,50 @@ private def appΓ {X : Scheme.{u}} {F H : X.Modules} (k : F ⟶ H) :
 Stating this as a rewrite rule is what keeps a long composite out of a single `change`: the
 unfolding of `appΓ` on an iterated composition is definitional, but checking it in one step on a
 five-fold composite exhausts the elaborator's recursion budget. -/
-private lemma appΓ_comp {X : Scheme.{u}} {F H K : X.Modules} (f : F ⟶ H) (g : H ⟶ K)
+private lemma appΓ_comp {X : AlgebraicGeometry.Scheme.{u}} {F H K : X.Modules} (f : F ⟶ H) (g : H ⟶ K)
     (x : Γ(F, ⊤)) : (appΓ (f ≫ g)) x = (appΓ g) ((appΓ f) x) :=
   rfl
 
 /-- The canonical semilinear map from global sections of a module to global sections of its
 pullback, given by the unit of the pullback-pushforward adjunction. -/
-private noncomputable def pullbackSection {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) :
-    Γ(F, ⊤) →ₛₗ[f.appTop.hom] Γ((Scheme.Modules.pullback f).obj F, ⊤) where
-  toFun := (appΓ ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F))
+private noncomputable def pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) :
+    Γ(F, ⊤) →ₛₗ[f.appTop.hom] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) where
+  toFun := (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F))
   map_add' := map_add _
   map_smul' r m :=
-    (appΓ ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F)).map_smul r m
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F)).map_smul r m
 
-private lemma pullbackSection_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma pullbackSection_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {F H : Y.Modules} (k : F ⟶ H) (m : Γ(F, ⊤)) :
-    (appΓ ((Scheme.Modules.pullback f).map k)) (pullbackSection f F m) =
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map k)) (pullbackSection f F m) =
       pullbackSection f H ((appΓ k) m) :=
-  congr((appΓ $((Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality k)) m).symm
+  congr((appΓ $((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality k)) m).symm
 
-private lemma pullbackSection_comp {X Y Z : Scheme.{u}}
+private lemma pullbackSection_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.Modules) (m : Γ(F, ⊤)) :
-    (appΓ ((Scheme.Modules.pullbackComp f g).inv.app F))
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app F))
         (pullbackSection (f ≫ g) F m) =
-      pullbackSection f ((Scheme.Modules.pullback g).obj F) (pullbackSection g F m) := by
+      pullbackSection f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (pullbackSection g F m) := by
   have h := unit_conjugateEquiv
-    ((Scheme.Modules.pullbackPushforwardAdjunction g).comp
-      (Scheme.Modules.pullbackPushforwardAdjunction f))
-    (Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
-    (Scheme.Modules.pullbackComp f g).inv F
-  rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).comp
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv F
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
   exact congr((appΓ $(h)) m).symm
 
-private lemma pullbackSection_id {X : Scheme.{u}} (F : X.Modules) (m : Γ(F, ⊤)) :
-    (appΓ ((Scheme.Modules.pullbackId X).hom.app F))
+private lemma pullbackSection_id {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (m : Γ(F, ⊤)) :
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app F))
       (pullbackSection (𝟙 X) F m) = m := by
   have h := unit_conjugateEquiv Adjunction.id
-    (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
-    (Scheme.Modules.pullbackId X).hom F
-  rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom F
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
   exact congr((appΓ $(h)) m).symm
 
-private lemma pullbackSection_congr {X Y : Scheme.{u}} {f g : X ⟶ Y}
+private lemma pullbackSection_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}
     (h : f = g) (F : Y.Modules) (m : Γ(F, ⊤)) :
-    (appΓ ((Scheme.Modules.pullbackCongr h).hom.app F))
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app F))
       (pullbackSection f F m) = pullbackSection g F m := by
   subst g
   rfl
@@ -146,7 +148,7 @@ The value is written `ModuleCat.of Γ(X, ⊤) Γ(F, ⊤)` rather than `F.val.obj
 are definitionally equal, but a search for an instance on the second has to take the ring from
 `X.ringCatSheaf`, and the resulting `Module ↑(X.ringCatSheaf.obj.obj (.op ⊤)) _` is not the
 `Module ↑Γ(X, ⊤) _` that the consumers below ask for. -/
-private noncomputable def moduleΓFunctor (X : Scheme.{u}) : X.Modules ⥤ ModuleCat Γ(X, ⊤) where
+private noncomputable def moduleΓFunctor (X : AlgebraicGeometry.Scheme.{u}) : X.Modules ⥤ ModuleCat Γ(X, ⊤) where
   obj F := ModuleCat.of Γ(X, ⊤) Γ(F, ⊤)
   map k := ModuleCat.ofHom (appΓ k)
 
@@ -158,22 +160,22 @@ a module over a spectrum, which multiplies by `(Scheme.ΓSpecIso Γ(X, ⊤)).inv
 along `X.toSpecΓ`.  The two are *not* definitionally equal — the composite of `Scheme.ΓSpecIso`
 with `AlgebraicGeometry.Scheme.toSpecΓ_appTop` is what identifies them — so the comparison has to
 be made here, once, rather than hoped for at each use. -/
-private lemma smul_pushforward_toSpecΓ (X : Scheme.{u}) (F : X.Modules) (r : Γ(X, ⊤))
-    (m : Γ((Scheme.Modules.pushforward X.toSpecΓ).obj F, ⊤)) :
+private lemma smul_pushforward_toSpecΓ (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) (r : Γ(X, ⊤))
+    (m : Γ((AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).obj F, ⊤)) :
     r • m = @HSMul.hSMul ↑Γ(X, ⊤) ↑Γ(F, ⊤) ↑Γ(F, ⊤) instHSMul r m := by
-  rw [Scheme.Modules.smul_Spec_def,
-    show (⊤ : (Spec Γ(X, ⊤)).Opens).leTop.op = 𝟙 (Opposite.op (⊤ : (Spec Γ(X, ⊤)).Opens)) from
+  rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def,
+    show (⊤ : (AlgebraicGeometry.Spec Γ(X, ⊤)).Opens).leTop.op = 𝟙 (Opposite.op (⊤ : (AlgebraicGeometry.Spec Γ(X, ⊤)).Opens)) from
       Subsingleton.elim _ _,
     CategoryTheory.Functor.map_id]
   change @HSMul.hSMul ↑Γ(X, ⊤) ↑Γ(F, ⊤) ↑Γ(F, ⊤) instHSMul
-      (X.toSpecΓ.appTop ((Scheme.ΓSpecIso Γ(X, ⊤)).inv r)) m = _
-  rw [Scheme.toSpecΓ_appTop]
+      (X.toSpecΓ.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv r)) m = _
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
   simp
 
 /-- The global sections of a module, read on `Spec Γ(X, ⊤)` after pushing forward and read on
 `X`: the same module, by `smul_pushforward_toSpecΓ`. -/
-private def pushforwardToSpecΓLinearEquiv (X : Scheme.{u}) (F : X.Modules) :
-    Γ((Scheme.Modules.pushforward X.toSpecΓ).obj F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(F, ⊤) where
+private def pushforwardToSpecΓLinearEquiv (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
+    Γ((AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).obj F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(F, ⊤) where
   toFun x := x
   invFun x := x
   left_inv _ := rfl
@@ -183,55 +185,55 @@ private def pushforwardToSpecΓLinearEquiv (X : Scheme.{u}) (F : X.Modules) :
 
 /-- Pushing a module forward to the spectrum of the ring of global sections and taking global
 sections there is taking global sections. -/
-private noncomputable def pushforwardToSpecΓIso (X : Scheme.{u}) :
-    Scheme.Modules.pushforward X.toSpecΓ ⋙ moduleSpecΓFunctor ≅ moduleΓFunctor X :=
+private noncomputable def pushforwardToSpecΓIso (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ ⋙ AlgebraicGeometry.moduleSpecΓFunctor ≅ moduleΓFunctor X :=
   NatIso.ofComponents (fun F ↦ (pushforwardToSpecΓLinearEquiv X F).toModuleIso) (fun _ ↦ rfl)
 
 /-- The adjunction between modules over the ring of global sections of a scheme and modules on
 the scheme, obtained from the associated-sheaf adjunction on the spectrum. -/
-private noncomputable def affineTildeAdjunction (X : Scheme.{u}) :
-    (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ) ⊣ moduleΓFunctor X :=
-  (tilde.adjunction.comp
-    (Scheme.Modules.pullbackPushforwardAdjunction X.toSpecΓ)).ofNatIsoRight
+private noncomputable def affineTildeAdjunction (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ) ⊣ moduleΓFunctor X :=
+  (AlgebraicGeometry.tilde.adjunction.comp
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction X.toSpecΓ)).ofNatIsoRight
       (pushforwardToSpecΓIso X)
 
 /-- Pushing modules forward along an isomorphism of schemes is an equivalence, with inverse the
 push-forward along the inverse. -/
-lemma pushforward_isEquivalence {X Y : Scheme.{u}} (e : X ≅ Y) :
-    (Scheme.Modules.pushforward e.hom).IsEquivalence :=
-  .mk' (Scheme.Modules.pushforward e.inv)
-    ((Scheme.Modules.pushforwardComp e.hom e.inv) ≪≫
-      Scheme.Modules.pushforwardCongr e.hom_inv_id ≪≫ Scheme.Modules.pushforwardId X).symm
-    ((Scheme.Modules.pushforwardComp e.inv e.hom) ≪≫
-      Scheme.Modules.pushforwardCongr e.inv_hom_id ≪≫ Scheme.Modules.pushforwardId Y)
+lemma pushforward_isEquivalence {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward e.hom).IsEquivalence :=
+  .mk' (AlgebraicGeometry.Scheme.Modules.pushforward e.inv)
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp e.hom e.inv) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pushforwardCongr e.hom_inv_id ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardId X).symm
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp e.inv e.hom) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pushforwardCongr e.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardId Y)
 
 /-- Pushforward along an isomorphism of schemes is pullback along its inverse. -/
-private noncomputable def pushforwardIsoPullbackInv {X Y : Scheme.{u}} (e : X ≅ Y) :
-    Scheme.Modules.pushforward e.hom ≅ Scheme.Modules.pullback e.inv := by
+private noncomputable def pushforwardIsoPullbackInv {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
+    AlgebraicGeometry.Scheme.Modules.pushforward e.hom ≅ AlgebraicGeometry.Scheme.Modules.pullback e.inv := by
   have := pushforward_isEquivalence e
   exact (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ ((Scheme.Modules.pullbackComp e.inv e.hom) ≪≫
-      Scheme.Modules.pullbackCongr e.inv_hom_id ≪≫ Scheme.Modules.pullbackId Y).symm ≪≫
+    Functor.isoWhiskerLeft _ ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e.hom) ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackCongr e.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackId Y).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (asIso (Scheme.Modules.pullbackPushforwardAdjunction e.hom).counit) _ ≪≫
+      (asIso (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction e.hom).counit) _ ≪≫
     Functor.leftUnitor _
 
-private lemma affineTilde_unit_isIso (X : Scheme.{u}) [IsAffine X] :
+private lemma affineTilde_unit_isIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     IsIso (affineTildeAdjunction X).unit := by
-  have : (Scheme.Modules.pullback X.toSpecΓ).IsEquivalence :=
+  have : (AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).IsEquivalence :=
     Scheme.Modules.isEquivalence_pullback_of_isIso X.toSpecΓ
   apply Adjunction.unit_isIso_of_L_fully_faithful
 
-private lemma affineTilde_counit_app_isIso (X : Scheme.{u}) [IsAffine X]
+private lemma affineTilde_counit_app_isIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (M : X.Modules) [M.IsQuasicoherent] :
     IsIso ((affineTildeAdjunction X).counit.app M) := by
-  have : (Scheme.Modules.pushforward X.toSpecΓ).IsEquivalence :=
+  have : (AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).IsEquivalence :=
     pushforward_isEquivalence X.isoSpec
-  have : ((Scheme.Modules.pushforward X.toSpecΓ).obj M).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).obj M).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso X.isoSpec M
-  have : IsIso (tilde.adjunction.counit.app ((Scheme.Modules.pushforward X.toSpecΓ).obj M)) :=
-    inferInstanceAs (IsIso ((Scheme.Modules.pushforward X.toSpecΓ).obj M).fromTildeΓ)
+  have : IsIso (AlgebraicGeometry.tilde.adjunction.counit.app ((AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).obj M)) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward X.toSpecΓ).obj M).fromTildeΓ)
   simp only [affineTildeAdjunction, Adjunction.ofNatIsoRight_counit,
     NatTrans.comp_app, Functor.whiskerRight_app, Adjunction.comp_counit_app]
   infer_instance
@@ -248,13 +250,13 @@ The tensor product is written over the `Algebra` structure induced by `f.appTop`
 spelling every statement below uses.  `ModuleCat.extendScalars` presents the same module with its
 scalars given by `Module.compHom`; the two are definitionally but not syntactically equal, and a
 chain that mixes them is accepted and then blocks every `rw`. -/
-private noncomputable def affinePullbackΓEquiv {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+private noncomputable def affinePullbackΓEquiv {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent] :
     letI := f.appTop.hom.toAlgebra
-    (Γ(X, ⊤) ⊗[Γ(Y, ⊤)] Γ(M, ⊤)) ≃ₗ[Γ(X, ⊤)] Γ((Scheme.Modules.pullback f).obj M, ⊤) :=
+    (Γ(X, ⊤) ⊗[Γ(Y, ⊤)] Γ(M, ⊤)) ≃ₗ[Γ(X, ⊤)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M, ⊤) :=
   (Stacks.AlgebraicGeometry.ModuleLimits.bcTop f M).toLinearEquiv
 
-private lemma affinePullbackΓEquiv_one_tmul {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+private lemma affinePullbackΓEquiv_one_tmul {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent] (m : Γ(M, ⊤)) :
     letI := f.appTop.hom.toAlgebra
     affinePullbackΓEquiv f M ((1 : Γ(X, ⊤)) ⊗ₜ[Γ(Y, ⊤)] m) = pullbackSection f M m :=
@@ -263,20 +265,20 @@ private lemma affinePullbackΓEquiv_one_tmul {X Y : Scheme.{u}} [IsAffine X] [Is
 
 /-- Reindexing a global section of a pullback: the canonical map to global sections of the
 pullback along the composite. -/
-private noncomputable def reindexSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private noncomputable def reindexSection {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Z.Modules) :
-    Γ((Scheme.Modules.pullback g).obj M, ⊤) →ₛₗ[f.appTop.hom]
-      Γ((Scheme.Modules.pullback (f ≫ g)).obj M, ⊤) :=
-  (appΓ ((Scheme.Modules.pullbackComp f g).hom.app M)).comp
-    (pullbackSection f ((Scheme.Modules.pullback g).obj M))
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M, ⊤) →ₛₗ[f.appTop.hom]
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).obj M, ⊤) :=
+  (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M)).comp
+    (pullbackSection f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))
 
-private lemma reindexSection_pullbackSection {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private lemma reindexSection_pullbackSection {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (M : Z.Modules) (m : Γ(M, ⊤)) :
     reindexSection f g M (pullbackSection g M m) = pullbackSection (f ≫ g) M m := by
-  change (appΓ ((Scheme.Modules.pullbackComp f g).hom.app M))
+  change (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M))
     (pullbackSection f _ (pullbackSection g M m)) = _
   rw [← pullbackSection_comp]
-  exact congr((appΓ $( (Scheme.Modules.pullbackComp f g).inv_hom_id_app M
+  exact congr((appΓ $( (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv_hom_id_app M
     )) (pullbackSection (f ≫ g) M m))
 
 /-- The retraction of `pullbackSection` along a section of the morphism.
@@ -284,46 +286,46 @@ private lemma reindexSection_pullbackSection {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 The three comparison maps are taken through `appΓ`, so that all four factors are linear over
 `Γ(X, ⊤)` in one spelling; over the `X.ringCatSheaf` spelling the composition has no
 `RingHomCompTriple`. -/
-private noncomputable def sectionRetraction {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
+private noncomputable def sectionRetraction {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (h : f ≫ g = 𝟙 X) (F : X.Modules) :
-    Γ((Scheme.Modules.pullback g).obj F, ⊤) →ₛₗ[f.appTop.hom] Γ(F, ⊤) :=
-  (appΓ ((Scheme.Modules.pullbackId X).hom.app F)).comp
-    ((appΓ ((Scheme.Modules.pullbackCongr h).hom.app F)).comp
-      ((appΓ ((Scheme.Modules.pullbackComp f g).hom.app F)).comp
-        (pullbackSection f ((Scheme.Modules.pullback g).obj F))))
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤) →ₛₗ[f.appTop.hom] Γ(F, ⊤) :=
+  (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app F)).comp
+    ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app F)).comp
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F)).comp
+        (pullbackSection f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F))))
 
-private lemma sectionRetraction_pullbackSection {X Y : Scheme.{u}}
+private lemma sectionRetraction_pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ X) (h : f ≫ g = 𝟙 X) (F : X.Modules) (m : Γ(F, ⊤)) :
     sectionRetraction f g h F (pullbackSection g F m) = m := by
-  have hc' : (appΓ ((Scheme.Modules.pullbackComp f g).hom.app F))
+  have hc' : (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F))
       (pullbackSection f _ (pullbackSection g F m)) = pullbackSection (f ≫ g) F m :=
     reindexSection_pullbackSection f g F m
-  change (appΓ ((Scheme.Modules.pullbackId X).hom.app F))
-    ((appΓ ((Scheme.Modules.pullbackCongr h).hom.app F))
-      ((appΓ ((Scheme.Modules.pullbackComp f g).hom.app F))
+  change (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app F))
+    ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app F))
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F))
         (pullbackSection f _ (pullbackSection g F m)))) = m
   rw [hc']
-  exact (congrArg (fun x ↦ (appΓ ((Scheme.Modules.pullbackId X).hom.app F)) x)
+  exact (congrArg (fun x ↦ (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app F)) x)
     (pullbackSection_congr h F m)).trans (pullbackSection_id F m)
 
 /-- The isomorphism underlying `sectionRetraction`. -/
-private noncomputable def sectionRetractionIso {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
+private noncomputable def sectionRetractionIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (h : f ≫ g = 𝟙 X) (F : X.Modules) :
-    (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj F) ≅ F :=
-  (Scheme.Modules.pullbackComp f g).app F ≪≫
-    (Scheme.Modules.pullbackCongr h).app F ≪≫ (Scheme.Modules.pullbackId X).app F
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) ≅ F :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).app F ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackId X).app F
 
-private lemma identityDescent_eq {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma identityDescent_eq {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (M : QuasicoherentModule G) :
     identityDescent G M.alpha =
       (sectionRetractionIso G.identity.left G.target.left
         (congrArg Over.Hom.left G.target_identity) M.module).inv ≫
-      (Scheme.Modules.pullback G.identity.left).map M.alpha ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback G.identity.left).map M.alpha ≫
       (sectionRetractionIso G.identity.left G.source.left
         (congrArg Over.Hom.left G.source_identity) M.module).hom := by
   rfl
 
-private lemma sectionRetraction_alpha {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma sectionRetraction_alpha {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (M : QuasicoherentModule G) (m : Γ(M.module, ⊤)) :
     sectionRetraction G.identity.left G.source.left
       (congrArg Over.Hom.left G.source_identity) M.module
@@ -338,22 +340,22 @@ private lemma sectionRetraction_alpha {S : Scheme.{u}} (G : GroupoidScheme S)
     (pullbackSection G.identity.left _
       (pullbackSection G.target.left M.module m)) = m at ht
   have ht' := congrArg (fun x ↦ (appΓ et.inv) x) ht
-  have hc (x : Γ((Scheme.Modules.pullback G.identity.left).obj
-      ((Scheme.Modules.pullback G.target.left).obj M.module), ⊤)) :
+  have hc (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback G.identity.left).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj M.module), ⊤)) :
       (appΓ et.inv) ((appΓ et.hom) x) = x :=
     congr((appΓ $(et.hom_inv_id)) x)
   rw [hc] at ht'
   have hm := congr((appΓ $(M.identity)) m)
   rw [identityDescent_eq] at hm
   change (appΓ es.hom)
-    ((appΓ ((Scheme.Modules.pullback G.identity.left).map M.alpha))
+    ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback G.identity.left).map M.alpha))
       ((appΓ et.inv) m)) = m at hm
   rw [← ht'] at hm
   have hn := pullbackSection_naturality G.identity.left M.alpha
     (pullbackSection G.target.left M.module m)
   exact (congrArg (fun x ↦ (appΓ es.hom) x) hn).symm.trans hm
 
-private lemma affinePullbackΓEquiv_tmul {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+private lemma affinePullbackΓEquiv_tmul {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     (b : Γ(X, ⊤)) (m : Γ(M, ⊤)) :
     letI := f.appTop.hom.toAlgebra
@@ -364,10 +366,10 @@ private lemma affinePullbackΓEquiv_tmul {X Y : Scheme.{u}} [IsAffine X] [IsAffi
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [hb, map_smul, affinePullbackΓEquiv_one_tmul]
 
-private lemma exists_pullbackSection_sum {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+private lemma exists_pullbackSection_sum {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent] {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
-    (x : Γ((Scheme.Modules.pullback f).obj M, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M, ⊤)) :
     ∃ c : ι →₀ Γ(M, ⊤), x = c.sum (fun i m ↦ b i • pullbackSection f M m) := by
   classical
   let := f.appTop.hom.toAlgebra
@@ -383,8 +385,8 @@ private lemma exists_pullbackSection_sum {X Y : Scheme.{u}} [IsAffine X] [IsAffi
       intro i _
       exact affinePullbackΓEquiv_tmul f M (b i) (c i)
 
-private lemma exists_descent_coefficients_mem_span {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma exists_descent_coefficients_mem_span {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -408,18 +410,18 @@ private lemma exists_descent_coefficients_mem_span {S : Scheme.{u}}
 
 /-- Expansion of a global section of a pullback along a morphism of affine schemes in a chosen
 basis of the target ring, as an additive equivalence onto finitely supported families. -/
-private noncomputable def pullbackCoefficients {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
+private noncomputable def pullbackCoefficients {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤)) :
-    Γ((Scheme.Modules.pullback f).obj M, ⊤) ≃+ (ι →₀ Γ(M, ⊤)) := by
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M, ⊤) ≃+ (ι →₀ Γ(M, ⊤)) := by
   classical
   let := f.appTop.hom.toAlgebra
   exact (affinePullbackΓEquiv f M).symm.toAddEquiv.trans
     (TensorProduct.equivFinsuppOfBasisLeft b).toAddEquiv
 
-private lemma pullbackCoefficients_smul_section {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
+private lemma pullbackCoefficients_smul_section {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
     (r : Γ(X, ⊤)) (m : Γ(M, ⊤)) (i : ι) :
@@ -434,8 +436,8 @@ private lemma pullbackCoefficients_smul_section {X Y : Scheme.{u}}
   rw [LinearEquiv.symm_apply_apply]
   exact TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply b r m i
 
-private lemma pullbackCoefficients_basis_section {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
+private lemma pullbackCoefficients_basis_section {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
     (j : ι) (m : Γ(M, ⊤)) :
@@ -446,8 +448,8 @@ private lemma pullbackCoefficients_basis_section {X Y : Scheme.{u}}
   simp only [Module.Basis.repr_self]
   by_cases h : j = i <;> simp [h]
 
-private lemma pullbackCoefficients_sum {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
+private lemma pullbackCoefficients_sum {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
     (c : ι →₀ Γ(M, ⊤)) :
@@ -456,11 +458,11 @@ private lemma pullbackCoefficients_sum {X Y : Scheme.{u}}
   simp only [Finsupp.sum, map_sum, pullbackCoefficients_basis_section]
   exact Finsupp.sum_single c
 
-private lemma pullbackCoefficients_expansion {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
+private lemma pullbackCoefficients_expansion {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (M : Y.Modules) [M.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
-    (x : Γ((Scheme.Modules.pullback f).obj M, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M, ⊤)) :
     (pullbackCoefficients f M b x).sum (fun i m ↦ b i • pullbackSection f M m) = x :=
   (pullbackCoefficients f M b).injective (pullbackCoefficients_sum f M b _)
 
@@ -476,12 +478,12 @@ private lemma sum_single_apply_support {ι : Type*} {N N' : Type*} [Zero N] [Add
   · rfl
   · simp only [Finsupp.notMem_support_iff.mp hi, hg]
 
-private lemma pullbackCoefficients_naturality {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
+private lemma pullbackCoefficients_naturality {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
     [F.IsQuasicoherent] [H.IsQuasicoherent] (k : F ⟶ H) {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
-    (x : Γ((Scheme.Modules.pullback f).obj F, ⊤)) (i : ι) :
-    pullbackCoefficients f H b ((appΓ ((Scheme.Modules.pullback f).map k)) x) i =
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤)) (i : ι) :
+    pullbackCoefficients f H b ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map k)) x) i =
       (appΓ k) (pullbackCoefficients f F b x i) := by
   classical
   obtain ⟨c, rfl⟩ := exists_pullbackSection_sum f F b x
@@ -492,11 +494,11 @@ private lemma pullbackCoefficients_naturality {X Y : Scheme.{u}}
     (pullbackCoefficients_basis_section f H b j ((appΓ k) (c j)))).trans
       (sum_single_apply_support c (appΓ k) (map_zero _) i)
 
-private lemma pullbackCoefficients_smul_mem_span {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (F : Y.Modules) [F.IsQuasicoherent]
+private lemma pullbackCoefficients_smul_mem_span {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (F : Y.Modules) [F.IsQuasicoherent]
     {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
-    (x : Γ((Scheme.Modules.pullback f).obj F, ⊤)) (r : Γ(X, ⊤)) (i : ι) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤)) (r : Γ(X, ⊤)) (i : ι) :
     pullbackCoefficients f F b (r • x) i ∈
       Submodule.span Γ(Y, ⊤) (Set.range (pullbackCoefficients f F b x)) := by
   let c := pullbackCoefficients f F b x
@@ -509,12 +511,12 @@ private lemma pullbackCoefficients_smul_mem_span {X Y : Scheme.{u}}
   exact Submodule.sum_mem _ (fun j _ ↦
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
 
-private lemma pullback_injective_of_basis {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
+private lemma pullback_injective_of_basis {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
     [F.IsQuasicoherent] [H.IsQuasicoherent] (k : F ⟶ H) {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
     (hk : Function.Injective ((appΓ k))) :
-    Function.Injective ((appΓ ((Scheme.Modules.pullback f).map k))) := by
+    Function.Injective ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map k))) := by
   intro x y h
   apply (pullbackCoefficients f F b).injective
   ext i
@@ -522,14 +524,14 @@ private lemma pullback_injective_of_basis {X Y : Scheme.{u}}
   simpa only [pullbackCoefficients_naturality] using
     congrArg (fun z ↦ pullbackCoefficients f H b z i) h
 
-private lemma mem_range_pullback_of_coefficients {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
+private lemma mem_range_pullback_of_coefficients {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) {F H : Y.Modules}
     [F.IsQuasicoherent] [H.IsQuasicoherent] (k : F ⟶ H) {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Y, ⊤) Γ(X, ⊤))
-    (x : Γ((Scheme.Modules.pullback f).obj H, ⊤))
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj H, ⊤))
     (hx : ∀ i, pullbackCoefficients f H b x i ∈
       LinearMap.range (appΓ k)) :
-    x ∈ LinearMap.range (appΓ ((Scheme.Modules.pullback f).map k)) := by
+    x ∈ LinearMap.range (appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map k)) := by
   rw [← pullbackCoefficients_expansion f H b x]
   refine Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ ?_
   obtain ⟨n, hn⟩ := hx i
@@ -538,15 +540,15 @@ private lemma mem_range_pullback_of_coefficients {X Y : Scheme.{u}}
 
 /-- A morphism of modules over the ring of global sections of an affine scheme, realized as a
 morphism of quasi-coherent modules. -/
-private noncomputable def affineHom {X : Scheme.{u}} [IsAffine X]
+private noncomputable def affineHom {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {F H : X.Modules} [F.IsQuasicoherent]
     (k : (moduleΓFunctor X).obj F ⟶ (moduleΓFunctor X).obj H) : F ⟶ H := by
   have := affineTilde_counit_app_isIso X F
   exact inv ((affineTildeAdjunction X).counit.app F) ≫
-    (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).map k ≫
+    (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).map k ≫
     (affineTildeAdjunction X).counit.app H
 
-private lemma affineHom_sections {X : Scheme.{u}} [IsAffine X]
+private lemma affineHom_sections {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {F H : X.Modules} [F.IsQuasicoherent]
     (k : (moduleΓFunctor X).obj F ⟶ (moduleΓFunctor X).obj H) :
     (moduleΓFunctor X).map (affineHom k) = k := by
@@ -566,45 +568,45 @@ private lemma affineHom_sections {X : Scheme.{u}} [IsAffine X]
     (affineTildeAdjunction X).right_triangle_components]
   exact CategoryTheory.Category.comp_id k
 
-private lemma affine_hom_ext {X : Scheme.{u}} [IsAffine X]
+private lemma affine_hom_ext {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {F H : X.Modules} [F.IsQuasicoherent] {f g : F ⟶ H}
     (h : (moduleΓFunctor X).map f = (moduleΓFunctor X).map g) : f = g := by
   have := affineTilde_counit_app_isIso X F
   apply (cancel_epi ((affineTildeAdjunction X).counit.app F)).mp
   exact ((affineTildeAdjunction X).counit.naturality f).symm.trans
     ((congrArg (fun k ↦
-      (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).map k ≫
+      (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).map k ≫
         (affineTildeAdjunction X).counit.app H) h).trans
       ((affineTildeAdjunction X).counit.naturality g))
 
-private lemma isQuasicoherent_affineTilde (X : Scheme.{u}) [IsAffine X]
+private lemma isQuasicoherent_affineTilde (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (N : ModuleCat Γ(X, ⊤)) :
-    ((tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).obj N).IsQuasicoherent := by
+    ((AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).obj N).IsQuasicoherent := by
   apply (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback X.toSpecΓ).app (tilde N))
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback X.toSpecΓ).app (AlgebraicGeometry.tilde N))
   infer_instance
 
 /-- The unit of `affineTildeAdjunction` at a module, as an isomorphism. -/
-private noncomputable def affineTildeUnitIso (X : Scheme.{u}) [IsAffine X]
+private noncomputable def affineTildeUnitIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (N : ModuleCat Γ(X, ⊤)) :
     N ≅ (moduleΓFunctor X).obj
-      ((tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).obj N) := by
+      ((AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).obj N) := by
   have := affineTilde_unit_isIso X
   exact asIso ((affineTildeAdjunction X).unit.app N)
 
 /-- The counit of `affineTildeAdjunction` at a quasi-coherent module, as an isomorphism. -/
-private noncomputable def affineTildeCounitIso (X : Scheme.{u}) [IsAffine X]
+private noncomputable def affineTildeCounitIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (M : X.Modules) [M.IsQuasicoherent] :
-    (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).obj
+    (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).obj
         ((moduleΓFunctor X).obj M) ≅ M := by
   have := affineTilde_counit_app_isIso X M
   exact asIso ((affineTildeAdjunction X).counit.app M)
 
 /-- The quasi-coherent module on an affine scheme attached to a submodule of its module of
 global sections. -/
-private noncomputable abbrev affineSubmodule {X : Scheme.{u}} (M : X.Modules)
+private noncomputable abbrev affineSubmodule {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) : X.Modules :=
-  (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).obj
+  (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).obj
     (ModuleCat.of Γ(X, ⊤) P)
 
 /-- The inclusion of a submodule of the global sections, with codomain written as the value of
@@ -615,18 +617,18 @@ private noncomputable abbrev affineSubmodule {X : Scheme.{u}} (M : X.Modules)
 definitionally only, so an application of the hom-equivalence to the first spelling is accepted
 at default transparency and is then not type-correct at the `implicit` transparency that `rw`
 type-checks at.  Ascribing the type once here is what keeps those rewrites available. -/
-private noncomputable def submoduleSubtypeΓ {X : Scheme.{u}} (M : X.Modules)
+private noncomputable def submoduleSubtypeΓ {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) :
     ModuleCat.of Γ(X, ⊤) P ⟶ (moduleΓFunctor X).obj M :=
   ModuleCat.ofHom P.subtype
 
 /-- The inclusion of `affineSubmodule` into the given module. -/
-private noncomputable def affineSubmoduleι {X : Scheme.{u}} (M : X.Modules)
+private noncomputable def affineSubmoduleι {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) : affineSubmodule M P ⟶ M :=
   ((affineTildeAdjunction X).homEquiv (ModuleCat.of Γ(X, ⊤) P) M).symm
     (submoduleSubtypeΓ M P)
 
-private lemma affineSubmoduleι_unit {X : Scheme.{u}} [IsAffine X] (M : X.Modules)
+private lemma affineSubmoduleι_unit {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) (p : P) :
     (appΓ (affineSubmoduleι M P))
       ((affineTildeUnitIso X (ModuleCat.of Γ(X, ⊤) P)).hom p) = (p : Γ(M, ⊤)) := by
@@ -637,7 +639,7 @@ private lemma affineSubmoduleι_unit {X : Scheme.{u}} [IsAffine X] (M : X.Module
     ((affineTildeAdjunction X).homEquiv _ _).apply_symm_apply _] at h
   exact congr($(h.symm).hom p)
 
-private lemma affineSubmoduleι_injective {X : Scheme.{u}} [IsAffine X] (M : X.Modules)
+private lemma affineSubmoduleι_injective {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) :
     Function.Injective ((appΓ (affineSubmoduleι M P))) := by
   intro x y h
@@ -653,7 +655,7 @@ private lemma affineSubmoduleι_injective {X : Scheme.{u}} [IsAffine X] (M : X.M
     rwa [affineSubmoduleι_unit M P p, affineSubmoduleι_unit M P q] at h
   exact congrArg (affineTildeUnitIso X (ModuleCat.of Γ(X, ⊤) P)).hom (Subtype.ext hpq)
 
-private lemma affineSubmoduleι_range {X : Scheme.{u}} [IsAffine X] (M : X.Modules)
+private lemma affineSubmoduleι_range {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (M : X.Modules)
     (P : Submodule Γ(X, ⊤) Γ(M, ⊤)) :
     LinearMap.range (appΓ (affineSubmoduleι M P)) = P := by
   ext n
@@ -667,22 +669,22 @@ private lemma affineSubmoduleι_range {X : Scheme.{u}} [IsAffine X] (M : X.Modul
   rw [affineSubmoduleι_unit]
   exact p.property
 
-private lemma affineSubmoduleι_naturality {X : Scheme.{u}} (M : X.Modules)
+private lemma affineSubmoduleι_naturality {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (P Q : Submodule Γ(X, ⊤) Γ(M, ⊤)) (h : P ≤ Q) :
-    (tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).map
+    (AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).map
       (ModuleCat.ofHom (Submodule.inclusion h)) ≫ affineSubmoduleι M Q =
       affineSubmoduleι M P := by
   simp only [affineSubmoduleι]
   rw [← Adjunction.homEquiv_naturality_left_symm]
   congr 1
 
-private lemma affineTilde_isFiniteType (X : Scheme.{u}) [IsAffine X]
+private lemma affineTilde_isFiniteType (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (N : ModuleCat Γ(X, ⊤)) [Module.Finite Γ(X, ⊤) N] :
-    ((tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.toSpecΓ).obj N).IsFiniteType := by
-  have : (tilde N).IsFiniteType := (tilde_isFiniteType_iff N).2 inferInstance
-  exact SheafOfModules.pullback_isFiniteType X.toSpecΓ.toLRSHom.toShHom (tilde N)
+    ((AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.toSpecΓ).obj N).IsFiniteType := by
+  have : (AlgebraicGeometry.tilde N).IsFiniteType := (tilde_isFiniteType_iff N).2 inferInstance
+  exact SheafOfModules.pullback_isFiniteType X.toSpecΓ.toLRSHom.toShHom (AlgebraicGeometry.tilde N)
 
-private lemma affine_cancel_right {X : Scheme.{u}} [IsAffine X]
+private lemma affine_cancel_right {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {F H K : X.Modules} [F.IsQuasicoherent] (k : H ⟶ K)
     (hk : Function.Injective ((appΓ k))) {f g : F ⟶ H}
     (h : f ≫ k = g ≫ k) : f = g := by
@@ -690,26 +692,26 @@ private lemma affine_cancel_right {X : Scheme.{u}} [IsAffine X]
   ext x
   exact hk (congr((appΓ $(h)) x))
 
-private lemma pullback_comp_injective {X Y Z : Scheme.{u}}
+private lemma pullback_comp_injective {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) {F H : Z.Modules} (k : F ⟶ H)
     (hk : Function.Injective
-      ((appΓ ((Scheme.Modules.pullback f).map
-        ((Scheme.Modules.pullback g).map k))))) :
-    Function.Injective ((appΓ ((Scheme.Modules.pullback (f ≫ g)).map k))) := by
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).map k))))) :
+    Function.Injective ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).map k))) := by
   intro x y h
-  have hn := (Scheme.Modules.pullbackComp f g).inv.naturality k
+  have hn := (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.naturality k
   let e := ((moduleΓFunctor X).mapIso
-    ((Scheme.Modules.pullbackComp f g).app F)).toLinearEquiv
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app F)).toLinearEquiv
   apply e.symm.injective
   apply hk
   exact (congr((appΓ $(hn)) x)).symm.trans
-    ((congrArg (fun z ↦ (appΓ ((Scheme.Modules.pullbackComp f g).inv.app H)) z)
+    ((congrArg (fun z ↦ (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app H)) z)
       h).trans (congr((appΓ $(hn)) y)))
 
 /-- Given a quasi-coherent submodule of the underlying module of a groupoid module whose
 descent coefficients stay inside it, the descent morphism restricts to it. -/
-private lemma exists_descent_restriction {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma exists_descent_restriction {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) (F : G.objects.left.Modules) [F.IsQuasicoherent]
     (k : F ⟶ M.module) (hk : Function.Injective ((appΓ k))) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
@@ -718,12 +720,12 @@ private lemma exists_descent_restriction {S : Scheme.{u}}
       pullbackCoefficients G.source.left M.module b
         ((appΓ M.alpha) (pullbackSection G.target.left M.module
           ((appΓ k) n))) i ∈ LinearMap.range (appΓ k)) :
-    ∃ α : (Scheme.Modules.pullback G.target.left).obj F ⟶
-        (Scheme.Modules.pullback G.source.left).obj F,
-      α ≫ (Scheme.Modules.pullback G.source.left).map k =
-        (Scheme.Modules.pullback G.target.left).map k ≫ M.alpha := by
-  let a := (appΓ ((Scheme.Modules.pullback G.target.left).map k ≫ M.alpha))
-  let j := (appΓ ((Scheme.Modules.pullback G.source.left).map k))
+    ∃ α : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj F ⟶
+        (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj F,
+      α ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map k =
+        (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k ≫ M.alpha := by
+  let a := (appΓ ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k ≫ M.alpha))
+  let j := (appΓ ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map k))
   have hj : Function.Injective j := pullback_injective_of_basis G.source.left k b hk
   have ha : ∀ x, a x ∈ j.range := by
     intro x
@@ -736,7 +738,7 @@ private lemma exists_descent_restriction {S : Scheme.{u}}
       rw [affinePullbackΓEquiv_tmul G.target.left F r n, a.map_smul]
       apply Submodule.smul_mem
       change (appΓ M.alpha)
-        ((appΓ ((Scheme.Modules.pullback G.target.left).map k))
+        ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k))
           (pullbackSection G.target.left F n)) ∈ _
       rw [pullbackSection_naturality]
       exact mem_range_pullback_of_coefficients G.source.left k b _ (hstable n)
@@ -744,12 +746,12 @@ private lemma exists_descent_restriction {S : Scheme.{u}}
       rw [map_add, map_add]
       exact j.range.add_mem hz hw
   let l := (LinearEquiv.ofInjective j hj).symm.toLinearMap.comp (a.codRestrict j.range ha)
-  have : ((Scheme.Modules.pullback G.target.left).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj F).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine G.target.left F
   let κ : (moduleΓFunctor G.arrows.left).obj
-        ((Scheme.Modules.pullback G.target.left).obj F) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj F) ⟶
       (moduleΓFunctor G.arrows.left).obj
-        ((Scheme.Modules.pullback G.source.left).obj F) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj F) :=
     ModuleCat.ofHom l
   refine ⟨affineHom κ, ?_⟩
   apply affine_hom_ext
@@ -758,8 +760,8 @@ private lemma exists_descent_restriction {S : Scheme.{u}}
   exact congrArg Subtype.val ((LinearEquiv.ofInjective j hj).apply_symm_apply
     (a.codRestrict j.range ha x))
 
-private lemma exists_basis_of_isPullback {X Y Z P : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] [IsAffine Z]
+private lemma exists_basis_of_isPullback {X Y Z P : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z]
     {f : X ⟶ Z} {g : Y ⟶ Z} {p : P ⟶ X} {q : P ⟶ Y}
     (h : IsPullback p q f g) {ι : Type u}
     (b : letI := f.appTop.hom.toAlgebra; Module.Basis ι Γ(Z, ⊤) Γ(X, ⊤)) :
@@ -773,49 +775,49 @@ private lemma exists_basis_of_isPullback {X Y Z P : Scheme.{u}}
   let : IsScalarTower Γ(Z, ⊤) Γ(X, ⊤) Γ(P, ⊤) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have heq : f.appTop ≫ p.appTop = g.appTop ≫ q.appTop :=
-    (isPushout_appTop_of_isPullback h).w
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback h).w
   let : IsScalarTower Γ(Z, ⊤) Γ(Y, ⊤) Γ(P, ⊤) :=
     IsScalarTower.of_algebraMap_eq fun a ↦ congr($(heq).hom a)
   have hp : Algebra.IsPushout Γ(Z, ⊤) Γ(Y, ⊤) Γ(X, ⊤) Γ(P, ⊤) :=
-    CommRingCat.isPushout_iff_isPushout.mp (isPushout_appTop_of_isPullback h).flip
+    CommRingCat.isPushout_iff_isPushout.mp (AlgebraicGeometry.isPushout_appTop_of_isPullback h).flip
   exact ⟨hp.out.basis b, fun i ↦ hp.out.basis_apply b i⟩
 
-private lemma reindexHom_pullbackSection {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private lemma reindexHom_pullbackSection {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {g h : Y ⟶ Z} {M : Z.Modules}
-    (α : (Scheme.Modules.pullback g).obj M ⟶ (Scheme.Modules.pullback h).obj M)
+    (α : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback h).obj M)
     (m : Γ(M, ⊤)) :
     (appΓ (reindexHom f α)) (pullbackSection (f ≫ g) M m) =
       reindexSection f h M ((appΓ α) (pullbackSection g M m)) := by
-  change (appΓ ((Scheme.Modules.pullbackComp f h).hom.app M))
-    ((appΓ ((Scheme.Modules.pullback f).map α))
-      ((appΓ ((Scheme.Modules.pullbackComp f g).inv.app M))
+  change (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f h).hom.app M))
+    ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullback f).map α))
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M))
         (pullbackSection (f ≫ g) M m))) = _
   rw [pullbackSection_comp f g M m]
   exact congrArg
-    (fun x ↦ (appΓ ((Scheme.Modules.pullbackComp f h).hom.app M)) x)
+    (fun x ↦ (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp f h).hom.app M)) x)
     (pullbackSection_naturality f α (pullbackSection g M m))
 
-private lemma pullbackCongr_cancel {X Y : Scheme.{u}} {f g : X ⟶ Y}
-    (h : f = g) (M : Y.Modules) (x : Γ((Scheme.Modules.pullback g).obj M, ⊤)) :
-    (appΓ ((Scheme.Modules.pullbackCongr h).hom.app M))
-      ((appΓ ((Scheme.Modules.pullbackCongr h.symm).hom.app M)) x) = x := by
+private lemma pullbackCongr_cancel {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}
+    (h : f = g) (M : Y.Modules) (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M, ⊤)) :
+    (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app M))
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h.symm).hom.app M)) x) = x := by
   subst g
   rfl
 
 /-- The fibre product of source and target of a groupoid scheme, taken in the base, is a
 pullback square of the underlying schemes. -/
-private lemma isPullback_source_target {S : Scheme.{u}} (G : GroupoidScheme S) :
+private lemma isPullback_source_target {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     IsPullback (Limits.pullback.fst G.source G.target).left
       (Limits.pullback.snd G.source G.target).left G.source.left G.target.left :=
   (IsPullback.of_hasPullback G.source G.target).map (Over.forget S)
 
-private lemma isAffine_pullback_source_target {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left] :
-    IsAffine (Limits.pullback G.source G.target).left :=
+private lemma isAffine_pullback_source_target {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] :
+    AlgebraicGeometry.IsAffine (Limits.pullback G.source G.target).left :=
   .of_isIso (isPullback_source_target G).isoPullback.hom
 
 /-- The cocycle condition, written out on the coefficients of a basis expansion. -/
-private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma descent_cocycle_expansion {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (M : QuasicoherentModule G) {ι : Type u} (b : ι → Γ(G.arrows.left, ⊤))
     (m : Γ(M.module, ⊤)) (c : ι →₀ Γ(M.module, ⊤))
     (hc : (appΓ M.alpha) (pullbackSection G.target.left M.module m) =
@@ -823,10 +825,10 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
     let p := (Limits.pullback.fst G.source G.target).left
     let q := (Limits.pullback.snd G.source G.target).left
     c.sum (fun i n ↦ p.appTop (b i) • pullbackSection q
-      ((Scheme.Modules.pullback G.source.left).obj M.module)
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module)
       ((appΓ M.alpha) (pullbackSection G.target.left M.module n))) =
     c.sum (fun i n ↦ G.comp.left.appTop (b i) • pullbackSection q
-      ((Scheme.Modules.pullback G.source.left).obj M.module)
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module)
       (pullbackSection G.source.left M.module n)) := by
   let p := (Limits.pullback.fst G.source G.target).left
   let q := (Limits.pullback.snd G.source G.target).left
@@ -837,26 +839,26 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
   let hp : p ≫ G.source.left = q ≫ G.target.left :=
     congrArg Over.Hom.left
       (Limits.pullback.condition (f := G.source) (g := G.target))
-  let E := (Scheme.Modules.pullbackCongr hs).app M.module ≪≫
-    ((Scheme.Modules.pullbackComp q G.source.left).app M.module).symm
+  let E := (AlgebraicGeometry.Scheme.Modules.pullbackCongr hs).app M.module ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp q G.source.left).app M.module).symm
   have hE (n : Γ(M.module, ⊤)) :
       (appΓ E.hom)
           (pullbackSection (G.comp.left ≫ G.source.left) M.module n) =
         pullbackSection q _ (pullbackSection G.source.left M.module n) := by
-    change (appΓ ((Scheme.Modules.pullbackComp q G.source.left).inv.app M.module))
-      ((appΓ ((Scheme.Modules.pullbackCongr hs).hom.app M.module))
+    change (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp q G.source.left).inv.app M.module))
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs).hom.app M.module))
         (pullbackSection (G.comp.left ≫ G.source.left) M.module n)) = _
     rw [pullbackSection_congr hs, pullbackSection_comp]
-  have hE' (x : Γ((Scheme.Modules.pullback G.source.left).obj M.module, ⊤)) :
+  have hE' (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module, ⊤)) :
       (appΓ E.hom)
-        ((appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
+        ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
           (reindexSection q G.source.left M.module x)) = pullbackSection q _ x := by
-    change (appΓ ((Scheme.Modules.pullbackComp q G.source.left).inv.app M.module))
-      ((appΓ ((Scheme.Modules.pullbackCongr hs).hom.app M.module))
-        ((appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
+    change (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackComp q G.source.left).inv.app M.module))
+      ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs).hom.app M.module))
+        ((appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
           (reindexSection q G.source.left M.module x))) = _
     rw [pullbackCongr_cancel]
-    exact congr((appΓ $( (Scheme.Modules.pullbackComp q G.source.left).hom_inv_id_app M.module
+    exact congr((appΓ $( (AlgebraicGeometry.Scheme.Modules.pullbackComp q G.source.left).hom_inv_id_app M.module
       )) (pullbackSection q _ x))
   -- The five factors of `successiveDescent`, named through the abbreviations above.  Unfolding
   -- the definition with `rw [successiveDescent]` instead leaves the composite spelled with the
@@ -864,11 +866,11 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
   -- then has to unfold them underneath five nested applications of `appΓ`, which exhausts the
   -- elaborator's recursion budget.
   have hsucc : successiveDescent G M.alpha =
-      (Scheme.Modules.pullbackCongr ht).hom.app M.module ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr ht).hom.app M.module ≫
         reindexHom p M.alpha ≫
-        (Scheme.Modules.pullbackCongr hp).hom.app M.module ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hp).hom.app M.module ≫
         reindexHom q M.alpha ≫
-        (Scheme.Modules.pullbackCongr hs.symm).hom.app M.module :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module :=
     rfl
   have h := congr((appΓ E.hom) ((appΓ $(M.cocycle))
     (pullbackSection (G.comp.left ≫ G.target.left) M.module m)))
@@ -881,13 +883,13 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
   -- budget.  Each step below is an equation between terms of one fixed type.
   have e1 := pullbackSection_congr ht M.module m
   have e2 := reindexHom_pullbackSection p M.alpha m
-  have e3 (X : Scheme.{u}) (φ : X ⟶ G.arrows.left) :
+  have e3 (X : AlgebraicGeometry.Scheme.{u}) (φ : X ⟶ G.arrows.left) :
       reindexSection φ G.source.left M.module
           ((appΓ M.alpha) (pullbackSection G.target.left M.module m)) =
         c.sum (fun i n ↦ φ.appTop (b i) • pullbackSection (φ ≫ G.source.left) M.module n) := by
     rw [hc]
     simp only [Finsupp.sum, map_sum, LinearMap.map_smulₛₗ, reindexSection_pullbackSection]
-  have e4 : (appΓ ((Scheme.Modules.pullbackCongr hp).hom.app M.module))
+  have e4 : (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hp).hom.app M.module))
         (c.sum (fun i n ↦ p.appTop (b i) •
           pullbackSection (p ≫ G.source.left) M.module n)) =
       c.sum (fun i n ↦ p.appTop (b i) •
@@ -899,21 +901,21 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
       c.sum (fun i n ↦ p.appTop (b i) • reindexSection q G.source.left M.module
         ((appΓ M.alpha) (pullbackSection G.target.left M.module n))) := by
     simp only [Finsupp.sum, map_sum, map_smul, reindexHom_pullbackSection]
-  have e6 : (appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
+  have e6 : (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
         (c.sum (fun i n ↦ p.appTop (b i) • reindexSection q G.source.left M.module
           ((appΓ M.alpha) (pullbackSection G.target.left M.module n)))) =
       c.sum (fun i n ↦ p.appTop (b i) •
-        (appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
+        (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
           (reindexSection q G.source.left M.module
             ((appΓ M.alpha) (pullbackSection G.target.left M.module n)))) := by
     simp only [Finsupp.sum, map_sum, map_smul]
   have e7 : (appΓ E.hom)
         (c.sum (fun i n ↦ p.appTop (b i) •
-          (appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
+          (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module))
             (reindexSection q G.source.left M.module
               ((appΓ M.alpha) (pullbackSection G.target.left M.module n))))) =
       c.sum (fun i n ↦ p.appTop (b i) • pullbackSection q
-        ((Scheme.Modules.pullback G.source.left).obj M.module)
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module)
           ((appΓ M.alpha) (pullbackSection G.target.left M.module n))) := by
     simp only [Finsupp.sum, map_sum, map_smul, hE']
   have f1 := reindexHom_pullbackSection G.comp.left M.alpha m
@@ -921,23 +923,23 @@ private lemma descent_cocycle_expansion {S : Scheme.{u}} (G : GroupoidScheme S)
         (c.sum (fun i n ↦ G.comp.left.appTop (b i) •
           pullbackSection (G.comp.left ≫ G.source.left) M.module n)) =
       c.sum (fun i n ↦ G.comp.left.appTop (b i) • pullbackSection q
-        ((Scheme.Modules.pullback G.source.left).obj M.module)
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module)
           (pullbackSection G.source.left M.module n)) := by
     simp only [Finsupp.sum, map_sum, map_smul, hE]
   have g2 := (congrArg (fun x ↦ (appΓ (reindexHom p M.alpha)) x) e1).trans (e2.trans (e3 _ p))
   have g3 := (congrArg
-    (fun x ↦ (appΓ ((Scheme.Modules.pullbackCongr hp).hom.app M.module)) x) g2).trans e4
+    (fun x ↦ (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hp).hom.app M.module)) x) g2).trans e4
   have g4 := (congrArg (fun x ↦ (appΓ (reindexHom q M.alpha)) x) g3).trans e5
   have g5 := (congrArg
-    (fun x ↦ (appΓ ((Scheme.Modules.pullbackCongr hs.symm).hom.app M.module)) x) g4).trans e6
+    (fun x ↦ (appΓ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hs.symm).hom.app M.module)) x) g4).trans e6
   have g6 := (congrArg (fun x ↦ (appΓ E.hom) x) g5).trans e7
   have gR := (congrArg (fun x ↦ (appΓ E.hom) x) (f1.trans (e3 _ G.comp.left))).trans f3
   exact g6.symm.trans (h.trans gR)
 
 /-- Coassociativity of the descent coefficients: the coefficients of a coefficient lie in the
 span of the original coefficients. -/
-private lemma descent_coefficients_coassoc_mem_span {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma descent_coefficients_coassoc_mem_span {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -953,13 +955,13 @@ private lemma descent_coefficients_coassoc_mem_span {S : Scheme.{u}}
   let q := (Limits.pullback.snd G.source G.target).left
   have hpb := isPullback_source_target G
   have := isAffine_pullback_source_target G
-  have : ((Scheme.Modules.pullback G.source.left).obj M.module).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine
       G.source.left M.module
   obtain ⟨b', hb'⟩ := exists_basis_of_isPullback hpb b
   let := q.appTop.hom.toAlgebra
-  let e := pullbackCoefficients q ((Scheme.Modules.pullback G.source.left).obj M.module) b'
-  have he (i : ι) (n : Γ((Scheme.Modules.pullback G.source.left).obj M.module, ⊤)) :
+  let e := pullbackCoefficients q ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module) b'
+  have he (i : ι) (n : Γ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module, ⊤)) :
       e (p.appTop (b i) • pullbackSection q _ n) = Finsupp.single i n := by
     rw [← hb' i]
     exact pullbackCoefficients_basis_section q _ b' i n
@@ -986,8 +988,8 @@ private lemma descent_coefficients_coassoc_mem_span {S : Scheme.{u}}
 
 /-- A quasi-coherent submodule stable under taking descent coefficients carries a groupoid
 module structure. -/
-private noncomputable def groupoidModuleOfStable {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def groupoidModuleOfStable {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) (F : G.objects.left.Modules) [F.IsQuasicoherent]
     (k : F ⟶ M.module) (hk : Function.Injective ((appΓ k))) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
@@ -1004,32 +1006,32 @@ private noncomputable def groupoidModuleOfStable {S : Scheme.{u}}
     let q := (Limits.pullback.snd G.source G.target).left
     have hpb := isPullback_source_target G
     have := isAffine_pullback_source_target G
-    have : ((Scheme.Modules.pullback G.source.left).obj F).IsQuasicoherent :=
+    have : ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj F).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine G.source.left F
-    have : ((Scheme.Modules.pullback G.source.left).obj M.module).IsQuasicoherent :=
+    have : ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj M.module).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine
         G.source.left M.module
-    have : ((Scheme.Modules.pullback (G.comp.left ≫ G.target.left)).obj F).IsQuasicoherent :=
+    have : ((AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.target.left)).obj F).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine _ F
     obtain ⟨b', hb'⟩ := exists_basis_of_isPullback hpb b
     have hks := pullback_injective_of_basis G.source.left k b hk
     have hkc : Function.Injective
-        (appΓ ((Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map k)) := by
+        (appΓ ((AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map k)) := by
       rw [show G.comp.left ≫ G.source.left = q ≫ G.source.left from
         congrArg Over.Hom.left G.source_comp]
       exact pullback_comp_injective q G.source.left k
-        (pullback_injective_of_basis q ((Scheme.Modules.pullback G.source.left).map k) b' hks)
+        (pullback_injective_of_basis q ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map k) b' hks)
     apply affine_cancel_right _ hkc
     exact (successiveDescent_naturality G α M.alpha k hα).trans
       ((congrArg (fun a ↦
-        (Scheme.Modules.pullback (G.comp.left ≫ G.target.left)).map k ≫ a)
+        (AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.target.left)).map k ≫ a)
         M.cocycle).trans (reindexHom_naturality G.comp.left α M.alpha k hα).symm)
   · apply affine_cancel_right k hk
     exact (identityDescent_naturality G α M.alpha k hα).trans (by rw [M.identity]; simp)
 
 /-- The inclusion of `groupoidModuleOfStable` into the ambient groupoid module. -/
-private noncomputable def groupoidModuleOfStableι {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def groupoidModuleOfStableι {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) (F : G.objects.left.Modules) [F.IsQuasicoherent]
     (k : F ⟶ M.module) (hk : Function.Injective ((appΓ k))) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
@@ -1095,8 +1097,8 @@ private lemma exists_fg_coefficient_stable_submodule
     coefficients_mem_span c hsmul _ (Set.forall_mem_range.2 (hcoassoc n))⟩
 
 /-- The descent coefficients of a section of a groupoid module, as an additive map. -/
-private noncomputable def descentCoefficients {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def descentCoefficients {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤)) :
@@ -1106,8 +1108,8 @@ private noncomputable def descentCoefficients {S : Scheme.{u}}
   map_zero' := by simp only [map_zero]
   map_add' n m := by simp only [map_add]
 
-private lemma descentCoefficients_smul_mem_span {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma descentCoefficients_smul_mem_span {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1119,8 +1121,8 @@ private lemma descentCoefficients_smul_mem_span {S : Scheme.{u}}
   rw [(pullbackSection G.target.left M.module).map_smulₛₗ, map_smul]
   exact pullbackCoefficients_smul_mem_span G.source.left M.module b _ _ i
 
-private lemma exists_fg_descent_stable_submodule {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma exists_fg_descent_stable_submodule {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1143,20 +1145,20 @@ private lemma exists_fg_descent_stable_submodule {S : Scheme.{u}}
 /-- A cocone of groupoid modules is colimiting as soon as it is colimiting on underlying
 modules. -/
 private noncomputable def isColimit_of_forget
-    {S : Scheme.{u}} {G : GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S}
     {I : Type u} [SmallCategory I] {D : I ⥤ QuasicoherentModule G}
     (c : Cocone D)
     (hc : IsColimit ((QuasicoherentModule.forget G).mapCocone c)) : IsColimit c where
   desc d := {
     hom := hc.desc ((QuasicoherentModule.forget G).mapCocone d)
     comm := by
-      apply (isColimitOfPreserves (Scheme.Modules.pullback G.target.left) hc).hom_ext
+      apply (isColimitOfPreserves (AlgebraicGeometry.Scheme.Modules.pullback G.target.left) hc).hom_ext
       intro i
-      change (Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
-          c.pt.alpha ≫ (Scheme.Modules.pullback G.source.left).map
+      change (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
+          c.pt.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map
             (hc.desc ((QuasicoherentModule.forget G).mapCocone d)) =
-        (Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
-          (Scheme.Modules.pullback G.target.left).map
+        (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map
             (hc.desc ((QuasicoherentModule.forget G).mapCocone d)) ≫ d.pt.alpha
       have hiC := (c.ι.app i).comm
       dsimp only [Functor.const_obj_obj] at hiC
@@ -1183,8 +1185,8 @@ private lemma coefficient_stable_sup {A : Type u} {N : Type v} {ι : Type w}
   simp only [map_add, Finsupp.add_apply]
   exact (P ⊔ Q).add_mem (Submodule.mem_sup_left (hP p hp i)) (Submodule.mem_sup_right (hQ q hq i))
 
-private lemma affineSubmodule_stable {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private lemma affineSubmodule_stable {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1199,8 +1201,8 @@ private lemma affineSubmodule_stable {S : Scheme.{u}}
   exact hP _ ((affineSubmoduleι_range M.module P).le ⟨n, rfl⟩) i
 
 /-- The groupoid module attached to a coefficient-stable submodule of global sections. -/
-private noncomputable def stableSubmoduleObj {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def stableSubmoduleObj {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1211,8 +1213,8 @@ private noncomputable def stableSubmoduleObj {S : Scheme.{u}}
     (affineSubmoduleι_injective M.module P) b (affineSubmodule_stable G M b P hP)
 
 /-- The inclusion of `stableSubmoduleObj` into the ambient groupoid module. -/
-private noncomputable def stableSubmoduleι {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def stableSubmoduleι {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (M : QuasicoherentModule G) {ι : Type u}
     (b : letI := G.source.left.appTop.hom.toAlgebra
       Module.Basis ι Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1225,8 +1227,8 @@ private noncomputable def stableSubmoduleι {S : Scheme.{u}}
 
 /-- A morphism of underlying modules compatible with the inclusions into a common groupoid
 module is a morphism of groupoid modules. -/
-private noncomputable def groupoidHomOfUnderlying {S : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+private noncomputable def groupoidHomOfUnderlying {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     {F H M : QuasicoherentModule G} (a : F ⟶ M) (b : H ⟶ M)
     (k : F.module ⟶ H.module) (h : k ≫ b.hom = a.hom)
     (hb : Function.Injective ((appΓ b.hom))) {ι : Type u}
@@ -1236,12 +1238,12 @@ private noncomputable def groupoidHomOfUnderlying {S : Scheme.{u}}
   comm := by
     have := Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine
       G.target.left F.module
-    apply affine_cancel_right ((Scheme.Modules.pullback G.source.left).map b.hom)
+    apply affine_cancel_right ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map b.hom)
       (pullback_injective_of_basis G.source.left b.hom e hb)
     calc
-      _ = F.alpha ≫ (Scheme.Modules.pullback G.source.left).map (k ≫ b.hom) := by
+      _ = F.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (k ≫ b.hom) := by
         simp only [CategoryTheory.Functor.map_comp, Category.assoc]
-      _ = (Scheme.Modules.pullback G.target.left).map a.hom ≫ M.alpha := by rw [h, a.comm]
+      _ = (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map a.hom ≫ M.alpha := by rw [h, a.comm]
       _ = _ := by rw [← h, CategoryTheory.Functor.map_comp, Category.assoc, ← b.comm];
                   simp only [Category.assoc]
 
@@ -1301,7 +1303,7 @@ private noncomputable def isColimit_submoduleCocone {R : Type u} [Ring R]
 /-- A finite module of sections gives a finite-type associated sheaf on the affine spectrum. -/
 private lemma tilde_isFiniteType_of_module_finite
     {R : CommRingCat.{u}} (N : ModuleCat.{u} R) [Module.Finite R N] :
-    (tilde N).IsFiniteType :=
+    (AlgebraicGeometry.tilde N).IsFiniteType :=
   tilde_isFiniteType_iff N |>.2 inferInstance
 
 /-- **Stacks Project, Tag 07TV.** A quasi-coherent module on an affine groupoid scheme whose
@@ -1309,8 +1311,8 @@ arrow ring is free over its object ring via the source map is a filtered colimit
 finite-type groupoid modules. -/
 @[stacks 07TV]
 theorem exists_filtered_diagram_of_isFiniteType
-    {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     (hfree : letI : Algebra Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤) :=
       G.source.left.appTop.hom.toAlgebra
       Module.Free Γ(G.objects.left, ⊤) Γ(G.arrows.left, ⊤))
@@ -1338,8 +1340,8 @@ theorem exists_filtered_diagram_of_isFiniteType
       coefficient_stable_sup c P.val Q.val P.property.2 Q.property.2⟩,
       (show P.val ≤ P.val ⊔ Q.val from le_sup_left),
       (show Q.val ≤ P.val ⊔ Q.val from le_sup_right)⟩⟩
-  let L := tilde.functor Γ(G.objects.left, ⊤) ⋙
-    Scheme.Modules.pullback G.objects.left.toSpecΓ
+  let L := AlgebraicGeometry.tilde.functor Γ(G.objects.left, ⊤) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback G.objects.left.toSpecΓ
   let D : I ⥤ QuasicoherentModule G := {
     obj P := stableSubmoduleObj G M b P.val P.property.2
     map {P Q} f := groupoidHomOfUnderlying G
@@ -1387,3 +1389,4 @@ theorem exists_filtered_diagram_of_isFiniteType
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

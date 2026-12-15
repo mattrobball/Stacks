@@ -360,7 +360,7 @@ open Stacks.OrderOfVanishing in
 vanishing of a nonzero rational function is the order of vanishing of Stacks 02MD computed in the
 stalk at that point, a one-dimensional Noetherian local domain with fraction field the function
 field. -/
-theorem ord_eq_ordR {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem ord_eq_ordR {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (g : X.functionFieldˣ) (x : X) (hx : Order.coheight x = 1) :
     X.ord (g : X.functionField) x = ordR (R := X.presheaf.stalk x) g := by
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
@@ -382,7 +382,7 @@ theorem cycleDimensionLayerWideHom_dimensionLayerCycle_of_surjective (C : ChowSi
     (F : CoherentModulesDimLE C f k) :
     cycleDimensionLayerWideHom C f k (dimensionLayerCycle C f k F) =
       coherentDimensionKZeroMk C f (k - 1) (k + 1) ((dimensionLayerInclusion C f k).obj F) := by
-  obtain ⟨c, hc⟩ := hsurj (GrothendieckGroup.of
+  obtain ⟨c, hc⟩ := hsurj (CategoryTheory.GrothendieckGroup.of
     ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F))
   have hcyc : c = dimensionLayerCycle C f k F := by
     rw [← dimensionLayerCycleHom_cycleDimensionLayerHom C f k c, hc,

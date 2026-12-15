@@ -49,7 +49,7 @@ end Stacks.CategoryTheory.ComponentwiseInvertibility
 
 namespace StacksDraft.CompactDevissage
 
-open StacksDraft.NatTransDevissage Stacks.CategoryTheory.ComponentwiseInvertibility
+open _root_.Stacks.StacksDraft.NatTransDevissage Stacks.CategoryTheory.ComponentwiseInvertibility
 
 universe v v' u u'
 
@@ -68,7 +68,7 @@ omit [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive
   [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated] in
 /-- `τ` is invertible at every shift of a direct sum of shifts of a family at all of whose shifts
 it is invertible. -/
-lemma isIso_app_shift_of_colimitsOfShape_shiftClosure {ι : Type v} (E : ι → D)
+lemma _root_.Stacks.StacksDraft.CompactDevissage.isIso_app_shift_of_colimitsOfShape_shiftClosure {ι : Type v} (E : ι → D)
     (hτ : ∀ i (n : ℤ), IsIso (τ.app ((E i)⟦n⟧))) (Y : D)
     (hY : (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) Y) (n : ℤ) :
     IsIso (τ.app (Y⟦n⟧)) := by

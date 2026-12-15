@@ -35,9 +35,10 @@ small étale site.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe w u
 
@@ -101,3 +102,4 @@ theorem existsUnique_sheafHom_of_isCompatible_smallEtale (M N : Modules.{u, u} B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

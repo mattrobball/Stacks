@@ -109,9 +109,10 @@ dimension zero, as the cofinite topology on an infinite set shows.
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -137,6 +138,7 @@ theorem topologicalKrullDim_le_zero_of_specializes_imp_eq {T : Type*} [Topologic
   exact (IrreducibleCloseds.ext hcar).le
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The strict drop of the transcendence degree, as an equality criterion -/
 
@@ -145,14 +147,14 @@ transcendence degree coincide.** On a scheme locally of finite type over a field
 residue-field transcendence degree drops strictly along a nontrivial specialization
 (`AlgebraicGeometry.lt_trdeg_of_specialization_of_ne`, Tag 0A21), so equality of the two
 degrees forces the specialization to be trivial. -/
-theorem eq_of_specializes_of_trdeg_eq {κ : Type u} [Field κ] {W : Scheme.{u}}
-    (q : W ⟶ Spec (CommRingCat.of κ)) (hq : LocallyOfFiniteType q) {u u' : W} (huu : u ⤳ u')
+theorem eq_of_specializes_of_trdeg_eq {κ : Type u} [Field κ] {W : AlgebraicGeometry.Scheme.{u}}
+    (q : W ⟶ AlgebraicGeometry.Spec (CommRingCat.of κ)) (hq : AlgebraicGeometry.LocallyOfFiniteType q) {u u' : W} (huu : u ⤳ u')
     (hdeg :
       letI := (q.residueFieldMap u).hom.toAlgebra
       letI := (q.residueFieldMap u').hom.toAlgebra
-      Cardinal.toENat (Algebra.trdeg ((Spec (CommRingCat.of κ)).residueField (q u))
+      Cardinal.toENat (Algebra.trdeg ((AlgebraicGeometry.Spec (CommRingCat.of κ)).residueField (q u))
           (W.residueField u)) =
-        Cardinal.toENat (Algebra.trdeg ((Spec (CommRingCat.of κ)).residueField (q u'))
+        Cardinal.toENat (Algebra.trdeg ((AlgebraicGeometry.Spec (CommRingCat.of κ)).residueField (q u'))
           (W.residueField u'))) :
     u = u' := by
   by_contra hne
@@ -165,7 +167,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {k : BigFppfOver B S hS} {κ : Type u} [Field κ]
 
 /-! ### No nontrivial specializations on a chart -/
@@ -177,22 +179,22 @@ relation have the same image in the point space of Tag 03BU, because that map is
 transcendence degree at a point of Tag 04NM is read off any one chart; hence are equal, by the
 strict drop of Tag 0A21. -/
 private theorem eq_of_specializes_chart
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (g : X ⟶ yoneda.obj (BigFppfOver.mk B S hS hκ σ)) (hg : IsLocallyOfFiniteType B S hS g)
     (hsp : ∀ x y : points B S hS X, x ⤳ y → x = y) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {u u' : (BigFppfOver.toScheme B S hS).obj U} (huu : u ⤳ u') : u = u' := by
   have := isMultiplicative_presheaf_etale B S hS
-  have hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (𝟙 (yoneda.obj (BigFppfOver.mk B S hS hκ σ))) :=
     MorphismProperty.id_mem _ _
   have hcomm : yoneda.map (yoneda.preimage (a ≫ g)) ≫
       𝟙 (yoneda.obj (BigFppfOver.mk B S hS hκ σ)) = a ≫ g := by
     rw [Category.comp_id, yoneda.map_preimage]
-  have hlft : LocallyOfFiniteType
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g))) :=
     hg U (BigFppfOver.mk B S hS hκ σ) a (𝟙 _) (yoneda.preimage (a ≫ g)) ha hb hcomm
   have key : ∀ (w : (BigFppfOver.toScheme B S hS).obj U) (r : ℕ∞),
@@ -226,7 +228,7 @@ The source states condition (4) as `dim(X) = 0`; the dimension of Tag 04N6 is a 
 `WithBot ℕ∞`, so the empty space has dimension `⊥`, and the unconditional form is the
 inequality. -/
 theorem dimension_le_zero_of_specializes_imp_eq (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g)
     (hsp : ∀ x y : points B S hS X, x ⤳ y → x = y) :
@@ -246,7 +248,7 @@ locally quasi-finite over the field.** Combine
 `AlgebraicGeometry.Space.dimension_le_zero_of_specializes_imp_eq` with Stacks 0ACA, conditions
 (4) and (5) equivalent, which is available over any base whose scheme has at most one point. -/
 theorem isLocallyQuasiFinite_of_specializes_imp_eq (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g)
     (hsp : ∀ x y : points B S hS X, x ⤳ y → x = y) :
@@ -254,7 +256,7 @@ theorem isLocallyQuasiFinite_of_specializes_imp_eq (hX : IsAlgebraicSpace B S hS
   have hdim := dimension_le_zero_of_specializes_imp_eq B S hS hX hκ σ hk g hg hsp
   subst hk
   exact (isLocallyQuasiFinite_iff_dimension_le_zero B S hS hX
-    (inferInstanceAs (Subsingleton (Spec (CommRingCat.of κ)))) g hg).mpr hdim
+    (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of κ)))) g hg).mpr hdim
 
 /-! ### Conditions (2) and (3) imply condition (4) -/
 
@@ -267,7 +269,7 @@ A discrete space is `T₁`, so its specialization relation is trivial, which is 
 form is the inequality. -/
 @[stacks 0ACA "unconditional part (2) <=> (4) <=> (5): the arrow (2) => (4), dim <= 0 form"]
 theorem dimension_le_zero_of_discreteTopology_points (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g)
     (hdisc : DiscreteTopology (points B S hS X)) :
@@ -281,7 +283,7 @@ type over a field whose point space of Tag 03BU is discrete is locally quasi-fin
 field. -/
 @[stacks 0ACA "unconditional part (2) <=> (4) <=> (5): the arrow (2) => (5)"]
 theorem isLocallyQuasiFinite_of_discreteTopology_points (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g)
     (hdisc : DiscreteTopology (points B S hS X)) :
@@ -314,7 +316,7 @@ The `= 0` form, which needs `|X|` to have a point, is
   ega "IV 4.1.2" "(ii), case Y = Spec(κ)"]
 theorem tfae_discreteTopology_dimension_le_zero_isLocallyQuasiFinite
     (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g) :
     [DiscreteTopology (points B S hS X), dimension B S hS X hX ≤ 0,
@@ -349,7 +351,7 @@ for a decent space it is
 `discreteTopology_points_of_topologicalKrullDim_eq_zero_of_isDecentSpace`. -/
 @[stacks 0ACA "corrected part (3) => (2), the sharp form: |X| Kolmogorov"]
 theorem discreteTopology_points_of_topologicalKrullDim_eq_zero (hX : IsAlgebraicSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g) (ht0 : T0Space (points B S hS X))
     (hdim : topologicalKrullDim (points B S hS X) = (0 : WithBot ℕ∞)) :
@@ -360,7 +362,7 @@ theorem discreteTopology_points_of_topologicalKrullDim_eq_zero (hX : IsAlgebraic
       hdim.le hxy
   subst hk
   exact discreteTopology_points_of_isLocallyQuasiFinite B S hS hX
-    (inferInstanceAs (Subsingleton (Spec (CommRingCat.of κ)))) g
+    (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of κ)))) g
     (isLocallyQuasiFinite_of_specializes_imp_eq B S hS hX hκ σ rfl g hg hsp)
 
 /-- **Stacks 0ACA, condition (3) implies condition (2) for a decent space.** A decent algebraic
@@ -373,7 +375,7 @@ The point space of a decent algebraic space is Kolmogorov by Stacks 03K3, which 
 @[stacks 0ACA "corrected part (3) => (2): decency gives the Kolmogorov hypothesis, by 03K3"]
 theorem discreteTopology_points_of_topologicalKrullDim_eq_zero_of_isDecentSpace
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
-    (hκ : B.Contains (Spec (CommRingCat.of κ))) (σ : Spec (CommRingCat.of κ) ⟶ S)
+    (hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ))) (σ : AlgebraicGeometry.Spec (CommRingCat.of κ) ⟶ S)
     (hk : k = BigFppfOver.mk B S hS hκ σ) (g : X ⟶ yoneda.obj k)
     (hg : IsLocallyOfFiniteType B S hS g)
     (hdim : topologicalKrullDim (points B S hS X) = (0 : WithBot ℕ∞)) :
@@ -386,3 +388,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

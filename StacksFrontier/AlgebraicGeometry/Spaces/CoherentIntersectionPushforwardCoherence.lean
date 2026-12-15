@@ -65,17 +65,19 @@ inverse images of `𝒪`-modules along a morphism of algebraic spaces exist.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Descent of coherence along a quasi-compact flat surjection -/
@@ -88,8 +90,8 @@ of the module over the chart, by
 `AlgebraicGeometry.Space.chartRestrictionSheafTopEquiv`, linearly over the functions on the
 chart. -/
 theorem moduleFinite_sections_of_isFiniteType_restrictToChart (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.obj X.property) (qcoh : M.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) (affine : IsAffine (chartScheme A))
+    (M : Modules.{u, u} B S hS X.obj X.property) (qcoh : (SheafOfModules.IsQuasicoherentOnSite M))
+    (A : SmallEtale B S hS X.obj) (affine : AlgebraicGeometry.IsAffine (chartScheme A))
     (finiteType : (restrictToChart B S hS X.property M A).IsFiniteType) :
     Module.Finite (chartRing B S hS X.obj X.property A) (M.val.obj (Opposite.op A)) := by
   have : (chartRestrictionSheaf B S hS X M A).IsQuasicoherent :=
@@ -98,7 +100,7 @@ theorem moduleFinite_sections_of_isFiniteType_restrictToChart (X : AlgebraicSpac
   have : (chartRestrictionSheaf B S hS X M A).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso (restrictToChartIsoChartRestrictionSheaf B S hS X M A)
   have hfin : Module.Finite Γ(chartScheme A, ⊤) Γ(chartRestrictionSheaf B S hS X M A, ⊤) :=
-    moduleFinite_sections_on_affine _ ⊤ (isAffineOpen_top _)
+    moduleFinite_sections_on_affine _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have h : Module.Finite Γ(chartScheme A, ⊤) (M.val.obj (Opposite.op A)) :=
     Module.Finite.equiv (chartRestrictionSheafTopEquiv B S hS X M A).symm
   exact h
@@ -116,14 +118,14 @@ theorem isCoherent_of_isCoherent_modulePullback (f : Y ⟶ X)
     (quasiCompact : IsQuasiCompact B S hS f.hom) (flat : IsFlat B S hS f.hom)
     (surjective : IsSurjective B S hS f.hom)
     (X_noetherian : HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
-    (M : Modules.{u, u} B S hS X.obj X.property) (qcoh : M.IsQuasicoherentOnSite)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
+    (M : Modules.{u, u} B S hS X.obj X.property) (qcoh : (SheafOfModules.IsQuasicoherentOnSite M))
     (coherent : IsCoherent B S hS Y.obj Y.property ((modulePullback B S hS f).obj M)) :
     IsCoherent B S hS X.obj X.property M := by
   have hcov : IsFpqcCovering B S hS (fun _ : Unit ↦ f.hom) :=
     isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective B S hS f quasiCompact flat
       surjective
-  have hpb : ((modulePullback B S hS f).obj M).IsQuasicoherentOnSite :=
+  have hpb : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f M qcoh
   have : SheafOfModules.IsCoherentOnSite ((modulePullback B S hS f).obj M) :=
     coherent.toIsCoherentOnSite
@@ -155,19 +157,19 @@ theorem isCoherent_intersectionPushforward (f : Y ⟶ X)
     (quasiSeparated : IsQuasiSeparated B S hS f.hom)
     (flat : IsFlat B S hS f.hom) (surjective : IsSurjective B S hS f.hom)
     (X_noetherian : HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (Y_noetherian : HasEtaleLocalProperty B S hS Y.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
-    (F_qcoh : F.IsQuasicoherentOnSite) (G_coherent : IsCoherent B S hS Y.obj Y.property G) :
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
+    (F_qcoh : (SheafOfModules.IsQuasicoherentOnSite F)) (G_coherent : IsCoherent B S hS Y.obj Y.property G) :
     IsCoherent B S hS X.obj X.property (intersectionPushforward B S hS f φ) := by
-  have qcoh : (intersectionPushforward B S hS f φ).IsQuasicoherentOnSite :=
+  have qcoh : (SheafOfModules.IsQuasicoherentOnSite (intersectionPushforward B S hS f φ)) :=
     isQuasicoherentOnSite_intersectionPushforward B S hS f φ F_qcoh
       (isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f quasiCompact quasiSeparated G
         G_coherent.toIsQuasicoherentOnSite)
       (isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f quasiCompact quasiSeparated _
         (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f F F_qcoh))
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨Y_noetherian⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨Y_noetherian⟩
   have := mono_intersectionPushforwardAdj B S hS f φ mono flat
   exact isCoherent_of_isCoherent_modulePullback B S hS f quasiCompact flat surjective
     X_noetherian _ qcoh
@@ -178,3 +180,4 @@ theorem isCoherent_intersectionPushforward (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

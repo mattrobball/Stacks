@@ -306,7 +306,7 @@ This is the step of Stacks 082H which turns the finiteness of the two projection
 kernel pair `R = Z₁ ×_V Z₁` — finiteness coming from the finiteness of `Z₁ ⟶ U` and the
 closedness of `R` in `Z₁ ×_U Z₁` — into the finite local freeness that Tag 03BM asks for. -/
 @[ega "IV 18.2.7"]
-theorem isFiniteLocallyFree_of_etale_of_isFinite {X Y : Scheme.{u}} (g : X ⟶ Y) [Etale g]
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_etale_of_isFinite {X Y : Scheme.{u}} (g : X ⟶ Y) [Etale g]
     [_root_.AlgebraicGeometry.IsFinite g] : IsFiniteLocallyFree g :=
   (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mpr
     ⟨inferInstance, inferInstance, inferInstance⟩
@@ -327,21 +327,21 @@ The groupoid scheme carries the object and arrow schemes as fields, so Tag 03BM
 identifications disappear, and then `CategoryTheory.Limits.prod.hom_ext` identifies the two
 pre-relations. The size bound is `AlgebraicGeometry.size_quotientOver_le`. -/
 @[sga "3 V 4.1" "special case"]
-theorem exists_represents_quotientSheaf_of_extendsRelation {S : Scheme.{u}} {R U : Over S}
-    (j : PreRelation R U) (G : GroupoidScheme S) (hExt : ExtendsRelation j G)
+theorem _root_.Stacks.AlgebraicGeometry.exists_represents_quotientSheaf_of_extendsRelation {S : Scheme.{u}} {R U : Over S}
+    (j : PreRelation R U) (G : GroupoidScheme S) (hExt : Stacks.AlgebraicGeometry.ExtendsRelation j G)
     [IsAffine U.left] [IsAffine R.left]
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
-    (B : BigFppfSite.{u}) (hS : B.Contains S)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)] :
-    ∃ (M : Over S) (π : U ⟶ M), IsAffine M.left ∧ M.left.size ≤ U.left.size ∧
-      ∃ hM : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] :
+    ∃ (M : Over S) (π : U ⟶ M), IsAffine M.left ∧ (Stacks.AlgebraicGeometry.Scheme.size M.left) ≤ (Stacks.AlgebraicGeometry.Scheme.size U.left) ∧
+      ∃ hM : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
           (points (Over.post B.inclusion) M),
-        ∃ q : quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j ⟶
+        ∃ q : quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j ⟶
             (⟨points (Over.post B.inclusion) M, hM⟩ :
-              Sheaf (BigFppfOver.topology B S hS) (Type u)),
+              Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)),
           IsIso q ∧
-            toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j ≫ q.hom =
+            toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j ≫ q.hom =
               (Over.post B.inclusion).op.whiskerLeft (yoneda.map π) := by
   obtain ⟨hobj, harr, hsrc, htgt⟩ := hExt
   subst hobj
@@ -354,9 +354,9 @@ theorem exists_represents_quotientSheaf_of_extendsRelation {S : Scheme.{u}} {R U
   have h1 : IsFiniteLocallyFree G.source.left := by rw [hsrc]; infer_instance
   have h2 : IsFiniteLocallyFree G.target.left := by rw [htgt]; infer_instance
   have h3 : IsEquivalenceRelation G.target G.source := by rw [hsrc, htgt]; infer_instance
-  obtain ⟨hM, q, hq, hfac⟩ := quotientSheaf_isRepresented G B hS
-  refine ⟨quotientOver G, quotientProjection G, ?_, size_quotientOver_le G, ?_⟩
-  · rw [quotientOver_left]; infer_instance
+  obtain ⟨hM, q, hq, hfac⟩ := Stacks.AlgebraicGeometry.quotientSheaf_isRepresented G B hS
+  refine ⟨Stacks.AlgebraicGeometry.quotientOver G, Stacks.AlgebraicGeometry.quotientProjection G, ?_, Stacks.AlgebraicGeometry.size_quotientOver_le G, ?_⟩
+  · rw [Stacks.AlgebraicGeometry.quotientOver_left]; infer_instance
   · rw [hj]
     exact ⟨hM, q, hq, hfac⟩
 
@@ -366,7 +366,7 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Groupoids Stacks.Morphisms
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space with an affine finite flat presentation is representable.** Let
 `s, t : R ⟶ Z₁` be morphisms of the big fppf site of `S` whose underlying schemes are affine,
@@ -389,35 +389,35 @@ latter puts `M` in the site, since membership is a bound on the size, and
 `Stacks.Groupoids.yonedaToPoints` identifies the restricted functor of points of the resulting
 object of the site with the presheaf it represents. -/
 @[sga "3 V 4.1" "special case"]
-theorem exists_iso_yoneda_of_affine_finiteFlat_relation
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    {Z₁ R : BigFppfOver B S hS} (s t : R ⟶ Z₁)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_affine_finiteFlat_relation
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    {Z₁ R : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (s t : R ⟶ Z₁)
     {j : PreRelation ((Over.post B.inclusion).obj R) ((Over.post B.inclusion).obj Z₁)}
     (hjs : j.source = (Over.post B.inclusion).map s)
     (hjt : j.target = (Over.post B.inclusion).map t)
-    (G : GroupoidScheme S) (hExt : ExtendsRelation j G)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z₁)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
+    (G : GroupoidScheme S) (hExt : Stacks.AlgebraicGeometry.ExtendsRelation j G)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)]
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
-    {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hV : Presheaf.IsSheaf (BigFppfOver.topology B S hS) V) (f : yoneda.obj Z₁ ⟶ V)
+    {V : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hV : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) V) (f : yoneda.obj Z₁ ⟶ V)
     (hw : yoneda.map s ≫ f = yoneda.map t ≫ f)
-    (hdesc : ∀ (A : Sheaf (BigFppfOver.topology B S hS) (Type u))
+    (hdesc : ∀ (A : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u))
         (k : yoneda.obj Z₁ ⟶ A.obj), yoneda.map s ≫ k = yoneda.map t ≫ k →
       ∃! d : V ⟶ A.obj, f ≫ d = k) :
-    ∃ (V₀ : BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
+    ∃ (V₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
   classical
   have _ : IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj Z₁).left :=
-    ‹IsAffine ((BigFppfOver.toScheme B S hS).obj Z₁)›
+    ‹IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁)›
   have _ : IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj R).left :=
-    ‹IsAffine ((BigFppfOver.toScheme B S hS).obj R)›
+    ‹IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)›
   obtain ⟨M, π, hMaff, hMsize, hMsheaf, q, hq, hqfac⟩ :=
-    exists_represents_quotientSheaf_of_extendsRelation (S := S) j G hExt B hS
+    Stacks.AlgebraicGeometry.exists_represents_quotientSheaf_of_extendsRelation (S := S) j G hExt B hS
   have hcontains : B.Contains M.left := lt_of_le_of_lt hMsize Z₁.left.property
   obtain ⟨π₀, e, he⟩ := exists_iso_yoneda_of_descent_of_represents
-    (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion) s t hjs hjt hV f hw
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion) s t hjs hjt hV f hw
     hdesc (Over.mk (X := B.obj hS) (Y := B.obj hcontains) (ObjectProperty.homMk M.hom)) π
     hMsheaf q hq hqfac
   exact ⟨_, π₀, e, hMaff, he⟩
@@ -433,39 +433,39 @@ In the application to Stacks 082H, `V` is the open-and-closed piece of the decom
 is the affine scheme of step 5 which is étale onto it and finite over the base, and `R` is the
 kernel pair `Z₁ ×_V Z₁`, affine and finite over `Z₁` because the piece is separated over the
 base; finite and étale together is finite locally free. -/
-theorem exists_iso_yoneda_of_surjectiveEtale_atlas_of_affine_finiteFlat
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    {Z₁ R : BigFppfOver B S hS} (s t : R ⟶ Z₁)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_surjectiveEtale_atlas_of_affine_finiteFlat
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    {Z₁ R : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (s t : R ⟶ Z₁)
     {j : PreRelation ((Over.post B.inclusion).obj R) ((Over.post B.inclusion).obj Z₁)}
     (hjs : j.source = (Over.post B.inclusion).map s)
     (hjt : j.target = (Over.post B.inclusion).map t)
-    (G : GroupoidScheme S) (hExt : ExtendsRelation j G)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z₁)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
+    (G : GroupoidScheme S) (hExt : Stacks.AlgebraicGeometry.ExtendsRelation j G)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)]
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
-    {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
+    {V : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS V)
     (f : yoneda.obj Z₁ ⟶ V)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) f)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) f) :
-    ∃ (V₀ : BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f) :
+    ∃ (V₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
   obtain ⟨hRsh, hUsh, hcolim⟩ :=
-    isCoequalizer_of_surjectiveEtale B S hS f s t hR hV hsurj hetale
+    Stacks.AlgebraicGeometry.Space.isCoequalizer_of_surjectiveEtale B S hS f s t hR hV hsurj hetale
   obtain ⟨hcolim⟩ := hcolim
-  refine exists_iso_yoneda_of_affine_finiteFlat_relation B S hS s t hjs hjt G hExt
+  refine Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_affine_finiteFlat_relation B S hS s t hjs hjt G hExt
     hV.isSheaf f hR.w ?_
   intro A k hk
-  exact existsUnique_desc_of_isColimit (BigFppfOver.topology B S hS)
-    (⟨yoneda.map s⟩ : (⟨yoneda.obj R, hRsh⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶
+  exact existsUnique_desc_of_isColimit (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+    (⟨yoneda.map s⟩ : (⟨yoneda.obj R, hRsh⟩ : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)) ⟶
       ⟨yoneda.obj Z₁, hUsh⟩)
     ⟨yoneda.map t⟩ (⟨f⟩ : (⟨yoneda.obj Z₁, hUsh⟩ :
-      Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶ ⟨V, hV.isSheaf⟩)
+      Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)) ⟶ ⟨V, hV.isSheaf⟩)
     _ hcolim A k hk
 
 /-- **Representability from a kernel pair with affine, finite locally free projections.** Let
@@ -484,40 +484,40 @@ is the canonical one of Tag 0233
 
 For the finite local freeness of the projections in the situation of Stacks 082H, see
 `AlgebraicGeometry.isFiniteLocallyFree_of_etale_of_isFinite`. -/
-theorem exists_iso_yoneda_of_kernelPair_of_affine_finiteLocallyFree
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    {Z₁ R : BigFppfOver B S hS} (s t : R ⟶ Z₁)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z₁)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
-    (hsFLF : IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
-    (htFLF : IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
-    {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_kernelPair_of_affine_finiteLocallyFree
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    {Z₁ R : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (s t : R ⟶ Z₁)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)]
+    (hsFLF : IsFiniteLocallyFree ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s))
+    (htFLF : IsFiniteLocallyFree ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map t))
+    {V : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS V)
     (f : yoneda.obj Z₁ ⟶ V)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) f)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) f) :
-    ∃ (V₀ : BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f) :
+    ∃ (V₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (π₀ : Z₁ ⟶ V₀) (e : V ≅ yoneda.obj V₀),
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀) ∧ f ≫ e.hom = yoneda.map π₀ := by
   have hequiv : IsEquivalenceRelation ((Over.post B.inclusion).map s)
       ((Over.post B.inclusion).map t) :=
-    isEquivalenceRelation_of_isPullback B S hS f s t hR
-  have hjt : (relation B S hS t s).target = (Over.post B.inclusion).map s :=
+    Stacks.AlgebraicGeometry.Space.isEquivalenceRelation_of_isPullback B S hS f s t hR
+  have hjt : (Stacks.AlgebraicGeometry.Space.relation B S hS t s).target = (Over.post B.inclusion).map s :=
     prod.lift_fst _ _
-  have hjs : (relation B S hS t s).source = (Over.post B.inclusion).map t :=
+  have hjs : (Stacks.AlgebraicGeometry.Space.relation B S hS t s).source = (Over.post B.inclusion).map t :=
     prod.lift_snd _ _
-  have h1 : IsEquivalenceRelation (relation B S hS t s).target
-      (relation B S hS t s).source := by rw [hjt, hjs]; exact hequiv
-  have h2 : IsFiniteLocallyFree (relation B S hS t s).source.left := by
+  have h1 : IsEquivalenceRelation (Stacks.AlgebraicGeometry.Space.relation B S hS t s).target
+      (Stacks.AlgebraicGeometry.Space.relation B S hS t s).source := by rw [hjt, hjs]; exact hequiv
+  have h2 : IsFiniteLocallyFree (Stacks.AlgebraicGeometry.Space.relation B S hS t s).source.left := by
     rw [hjs]; exact htFLF
-  have h3 : IsFiniteLocallyFree (relation B S hS t s).target.left := by
+  have h3 : IsFiniteLocallyFree (Stacks.AlgebraicGeometry.Space.relation B S hS t s).target.left := by
     rw [hjt]; exact hsFLF
-  exact exists_iso_yoneda_of_surjectiveEtale_atlas_of_affine_finiteFlat B S hS t s hjs hjt
-    (groupoidSchemeOfIsEquivalenceRelation (relation B S hS t s))
-    (groupoidSchemeOfIsEquivalenceRelation_extendsRelation (relation B S hS t s)) hV f hR.flip
+  exact Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_surjectiveEtale_atlas_of_affine_finiteFlat B S hS t s hjs hjt
+    (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation (Stacks.AlgebraicGeometry.Space.relation B S hS t s))
+    (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation (Stacks.AlgebraicGeometry.Space.relation B S hS t s)) hV f hR.flip
     hsurj hetale
 
 end AlgebraicGeometry.Space

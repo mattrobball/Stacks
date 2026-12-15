@@ -149,16 +149,18 @@ such.  This is what makes the agreement with the conormal algebra provable.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraPullback (toposPullbackGradedAlgebra)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sections of the structure sheaf of an algebraic space commute.**  The structure sheaf
 of the small étale ringed site is a sheaf of commutative rings; the `RingCat`-valued sheaf over
@@ -440,3 +442,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

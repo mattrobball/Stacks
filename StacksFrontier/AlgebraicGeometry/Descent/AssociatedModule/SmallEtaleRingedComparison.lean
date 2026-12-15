@@ -137,18 +137,20 @@ cannot be written down, which is the same obstruction the big fppf site meets in
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme underlying an object of the small étale site of `S`. -/
-abbrev objScheme (U : SmallEtale B S hS) : Scheme.{u} := U.obj.left.obj
+abbrev objScheme (U : SmallEtale B S hS) : AlgebraicGeometry.Scheme.{u} := U.obj.left.obj
 
 /-- The scheme underlying an object of the small étale site of `S` is one of the site, so it has
 a small étale site of its own. -/
@@ -244,8 +246,8 @@ presentation of its crossover restriction to the small étale site of the scheme
 ringed sites agree, and a global presentation is carried along an equivalence of ringed sites by
 `Stacks.SheafOfModules.hasGlobalPresentation_reindex`. -/
 theorem hasGlobalPresentation_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over U).HasGlobalPresentation) :
-    ((objRestrict B S hS U).obj G).HasGlobalPresentation :=
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over U))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((objRestrict B S hS U).obj G)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_reindex (localizationEquivalence B S hS U)
     ((structureSheaf B S hS).over U) (G.over U) h
 
@@ -253,8 +255,8 @@ theorem hasGlobalPresentation_objRestrict
 localization at `U`; the reindexing reflects global presentations as well as carrying them. -/
 theorem hasGlobalPresentation_of_objRestrict
     {G : SheafOfModules.{u} (structureSheaf B S hS)}
-    (h : ((objRestrict B S hS U).obj G).HasGlobalPresentation) :
-    (G.over U).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation ((objRestrict B S hS U).obj G))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (G.over U)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_of_reindex (localizationEquivalence B S hS U)
     ((structureSheaf B S hS).over U) (G.over U) h
 
@@ -265,7 +267,7 @@ localization of `S_étale` at `U` is.
 This is `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff` — Stacks 03DM for clause (6)
 of Stacks 03DL — at the equivalence of ringed sites above. -/
 theorem isQuasicoherentOnSite_objRestrict_iff (G : SheafOfModules.{u} (structureSheaf B S hS)) :
-    ((objRestrict B S hS U).obj G).IsQuasicoherentOnSite ↔ (G.over U).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrict B S hS U).obj G)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over U)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff (localizationEquivalence B S hS U)
     ((structureSheaf B S hS).over U) (G.over U)
 
@@ -284,7 +286,7 @@ essentially small, and the local step at a presentation,
 `AlgebraicGeometry.SmallEtale.exists_isQuasicoherent_iso_associatedModule_of_presentation`, is
 unconditional. -/
 theorem exists_isQuasicoherent_iso_associatedModule_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over U).HasGlobalPresentation) :
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over U))) :
     ∃ 𝓕 : (objScheme B S hS U).Modules, 𝓕.IsQuasicoherent ∧
       Nonempty ((associatedModule B (objScheme B S hS U)
         (contains_objScheme B S hS U)).obj 𝓕 ≅ (objRestrict B S hS U).obj G) :=
@@ -296,7 +298,7 @@ theorem exists_isQuasicoherent_iso_associatedModule_objRestrict
 object**, in the form of a membership in the essential image of `𝓕 ↦ 𝓕^a` on the small étale
 site of the scheme of `U`. -/
 theorem essImage_associatedModule_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over U).HasGlobalPresentation) :
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over U))) :
     (associatedModuleQcoh B (objScheme B S hS U)
       (contains_objScheme B S hS U)).essImage ((objRestrict B S hS U).obj G) := by
   obtain ⟨𝓕, h𝓕, e⟩ := exists_isQuasicoherent_iso_associatedModule_objRestrict B S hS U h
@@ -311,7 +313,7 @@ theorem isQuasicoherentOnSite_objRestrict_of_exists_iso
     (hd : ∃ 𝓕 : (objScheme B S hS U).Modules, 𝓕.IsQuasicoherent ∧
       Nonempty ((associatedModule B (objScheme B S hS U)
         (contains_objScheme B S hS U)).obj 𝓕 ≅ (objRestrict B S hS U).obj G)) :
-    ((objRestrict B S hS U).obj G).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrict B S hS U).obj G)) := by
   obtain ⟨𝓕, h𝓕, ⟨e⟩⟩ := hd
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso e
     (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B _ _ 𝓕 h𝓕)
@@ -403,3 +405,4 @@ theorem essImageAssociatedModuleQcohGlue_iff :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

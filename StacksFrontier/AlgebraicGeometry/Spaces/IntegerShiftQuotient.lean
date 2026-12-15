@@ -69,76 +69,78 @@ hypotheses of `isAlgebraicSpace_shiftQuotient` as well.
 * [Stacks Project, Tag 06UK](https://stacks.math.columbia.edu/tag/06UK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal MvPolynomial Multiplicative
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.MvPolynomial Multiplicative
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.IntegerShift
+open scoped _root_.AlgebraicGeometry
 
 variable (K : Type u) [Field K]
 
 /-! ### The shift as an automorphism of a scheme -/
 
 /-- The spectrum of `K[y, x_n : n ∈ ℤ]`, viewed over `Spec K`. -/
-abbrev shiftSource : Over (Spec (.of K)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K))))
+abbrev shiftSource : Over (AlgebraicGeometry.Spec (.of K)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K))))
 
 private theorem ofHom_shiftUp_comp_shiftDown :
-    CommRingCat.ofHom (shiftUp K).toRingHom ≫ CommRingCat.ofHom (shiftDown K).toRingHom =
+    CommRingCat.ofHom (Stacks.MvPolynomial.shiftUp K).toRingHom ≫ CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom =
       𝟙 _ :=
   CommRingCat.hom_ext <| RingHom.ext fun x ↦ congrArg
     (fun f : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K ↦ f x)
-    (shiftDown_comp_shiftUp K)
+    (Stacks.MvPolynomial.shiftDown_comp_shiftUp K)
 
 private theorem ofHom_shiftDown_comp_shiftUp :
-    CommRingCat.ofHom (shiftDown K).toRingHom ≫ CommRingCat.ofHom (shiftUp K).toRingHom =
+    CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom ≫ CommRingCat.ofHom (Stacks.MvPolynomial.shiftUp K).toRingHom =
       𝟙 _ :=
   CommRingCat.hom_ext <| RingHom.ext fun x ↦ congrArg
     (fun f : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K ↦ f x)
-    (shiftUp_comp_shiftDown K)
+    (Stacks.MvPolynomial.shiftUp_comp_shiftDown K)
 
 private theorem ofHom_algebraMap_comp_shiftDown :
     CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K)) ≫
-        CommRingCat.ofHom (shiftDown K).toRingHom =
+        CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom =
       CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K)) :=
-  CommRingCat.hom_ext <| RingHom.ext fun x ↦ (shiftDown K).commutes x
+  CommRingCat.hom_ext <| RingHom.ext fun x ↦ (Stacks.MvPolynomial.shiftDown K).commutes x
 
 /-- The automorphism of the scheme `Spec K[y, x_n : n ∈ ℤ]` induced by the shift
 `MvPolynomial.shiftDown`. -/
 def shiftSpecIso :
-    Spec (CommRingCat.of (MvPolynomial (Option ℤ) K)) ≅
-      Spec (CommRingCat.of (MvPolynomial (Option ℤ) K)) where
-  hom := Spec.map (CommRingCat.ofHom (shiftDown K).toRingHom)
-  inv := Spec.map (CommRingCat.ofHom (shiftUp K).toRingHom)
+    AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Option ℤ) K)) ≅
+      AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Option ℤ) K)) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom)
+  inv := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Stacks.MvPolynomial.shiftUp K).toRingHom)
   hom_inv_id := by
-    rw [← Spec.map_comp, ofHom_shiftUp_comp_shiftDown, Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ofHom_shiftUp_comp_shiftDown, AlgebraicGeometry.Spec.map_id]
   inv_hom_id := by
-    rw [← Spec.map_comp, ofHom_shiftDown_comp_shiftUp, Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ofHom_shiftDown_comp_shiftUp, AlgebraicGeometry.Spec.map_id]
 
 /-- The automorphism of `Spec K[y, x_n : n ∈ ℤ]` over `Spec K` induced by the shift
 `MvPolynomial.shiftDown`. It generates the integer action of Stacks 06UK. -/
 def shiftByOne : Aut (shiftSource K) := .of <|
   Over.isoMk (shiftSpecIso K)
     (by
-      change Spec.map (CommRingCat.ofHom (shiftDown K).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K))) =
-        Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K)))
-      rw [← Spec.map_comp, ofHom_algebraMap_comp_shiftDown])
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Option ℤ) K)))
+      rw [← AlgebraicGeometry.Spec.map_comp, ofHom_algebraMap_comp_shiftDown])
 
 /-- The underlying morphism of schemes of `shiftByOne` is the spectrum of
 `MvPolynomial.shiftDown`. -/
 @[simp]
 theorem shiftByOne_hom_left :
-    (shiftByOne K).asIso.hom.left = Spec.map (CommRingCat.ofHom (shiftDown K).toRingHom) := rfl
+    (shiftByOne K).asIso.hom.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Stacks.MvPolynomial.shiftDown K).toRingHom) := rfl
 
 /-- The underlying morphism of schemes of the inverse of `shiftByOne` is the spectrum of
 `MvPolynomial.shiftUp`. -/
 @[simp]
 theorem shiftByOne_inv_left :
-    (shiftByOne K).asIso.inv.left = Spec.map (CommRingCat.ofHom (shiftUp K).toRingHom) := rfl
+    (shiftByOne K).asIso.inv.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Stacks.MvPolynomial.shiftUp K).toRingHom) := rfl
 
 /-- **Stacks 06UK.** The action of the integers on `Spec K[y, x_n : n ∈ ℤ]` over `Spec K`
 generated by the shift. -/
@@ -149,27 +151,27 @@ def shiftAction : Multiplicative ℤ →* Aut (shiftSource K) :=
 
 /-- The global section `y` of `Spec K[y, x_n : n ∈ ℤ]`, the variable the shift translates. -/
 def coord : Γ((shiftSource K).left, ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Option ℤ) K))).inv (X none)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Option ℤ) K))).inv (_root_.MvPolynomial.X none)
 
 /-- The spectrum of an algebra endomorphism sends the coordinate `y` to the image of `X none`. -/
 private theorem specMap_appTop_coord
     (f : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K) :
-    (Spec.map (CommRingCat.ofHom f.toRingHom)).appTop (coord K) =
-      (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Option ℤ) K))).inv (f (X none)) := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.toRingHom)).appTop (coord K) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Option ℤ) K))).inv (f (_root_.MvPolynomial.X none)) := by
   rw [coord, Scheme.specMap_appTop_ΓSpecIso_inv]
   rfl
 
 /-- The generator of the action sends the coordinate `y` to `y - 1`. -/
 theorem shiftByOne_appTop_coord :
     (shiftByOne K).asIso.hom.left.appTop (coord K) = coord K - 1 := by
-  have h : shiftDown K (X (none : Option ℤ)) = X none - 1 := by simp [shiftDown]
+  have h : Stacks.MvPolynomial.shiftDown K (_root_.MvPolynomial.X (none : Option ℤ)) = _root_.MvPolynomial.X none - 1 := by simp [Stacks.MvPolynomial.shiftDown]
   rw [shiftByOne_hom_left, specMap_appTop_coord, h, map_sub, map_one]
   rfl
 
 /-- The inverse of the generator sends the coordinate `y` to `y + 1`. -/
 theorem shiftByOne_symm_appTop_coord :
     (shiftByOne K).asIso.symm.hom.left.appTop (coord K) = coord K + 1 := by
-  have h : shiftUp K (X (none : Option ℤ)) = X none + 1 := by simp [shiftUp]
+  have h : Stacks.MvPolynomial.shiftUp K (_root_.MvPolynomial.X (none : Option ℤ)) = _root_.MvPolynomial.X none + 1 := by simp [Stacks.MvPolynomial.shiftUp]
   change (shiftByOne K).asIso.inv.left.appTop (coord K) = _
   rw [shiftByOne_inv_left, specMap_appTop_coord, h, map_add, map_one]
   rfl
@@ -192,14 +194,14 @@ theorem shiftAction_appTop_coord (n : ℤ) :
   | succ i ih =>
       rw [add_comm (i : ℤ) 1, zpow_add, zpow_one, Aut.mul_asIso]
       change ((a ^ (i : ℤ)).asIso.hom.left ≫ a.asIso.hom.left).appTop c = _
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgen, map_sub, map_one, ih]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgen, map_sub, map_one, ih]
       simp only [Int.cast_add, Int.cast_one]
       ring
   | pred i ih =>
       rw [show -(i : ℤ) - 1 = -1 + (-(i : ℤ)) by omega, zpow_add, zpow_neg_one,
         Aut.mul_asIso]
       change ((a ^ (-(i : ℤ))).asIso.hom.left ≫ a.asIso.symm.hom.left).appTop c = _
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgen_inv, map_add, map_one, ih]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgen_inv, map_add, map_one, ih]
       simp only [Int.cast_add, Int.cast_neg, Int.cast_one]
       ring
 
@@ -213,7 +215,7 @@ theorem shiftAction_residueFieldFaithful [CharZero K] :
   have hn : g.toAdd ≠ 0 := by
     intro hzero
     exact hne (by simpa [hzero] using (ofAdd_toAdd g).symm)
-  have hnat := (Scheme.Γevaluation_naturality_apply
+  have hnat := (AlgebraicGeometry.Scheme.Γevaluation_naturality_apply
     (shiftAction K g).asIso.hom.left x (coord K)).symm
   rw [hres, Scheme.residueFieldCongr_Γevaluation_apply hx] at hnat
   have hformula := shiftAction_appTop_coord K g.toAdd
@@ -223,7 +225,7 @@ theorem shiftAction_residueFieldFaithful [CharZero K] :
     sub_eq_self.mp hnat
   have hunit : IsUnit ((g.toAdd : ℤ) : Γ((shiftSource K).left, ⊤)) := by
     simpa using IsUnit.map
-      (((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (shiftSource K).hom.appTop).hom :
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (shiftSource K).hom.appTop).hom :
         K →+* Γ((shiftSource K).left, ⊤))
       (isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr hn : ((g.toAdd : ℤ) : K) ≠ 0))
   exact (IsUnit.map ((shiftSource K).left.Γevaluation x).hom hunit).ne_zero (by simpa using hzero)
@@ -232,42 +234,42 @@ theorem shiftAction_residueFieldFaithful [CharZero K] :
 
 /-- The point of `Spec K[y, x_n : n ∈ ℤ]` cut out by the `n`-th tail prime
 `(x_n, x_{n + 1}, \ldots)`. -/
-def shiftPoint (n : ℤ) : (shiftSource K).left := tailPrime K n
+def shiftPoint (n : ℤ) : (shiftSource K).left := Stacks.MvPolynomial.tailPrime K n
 
 /-- **Stacks 06UK.** The shift carries the `n`-th tail point to the `(n + 1)`-st, so all
 tail points lie in a single orbit of the integer action. -/
 theorem shiftByOne_shiftPoint (n : ℤ) :
     (shiftByOne K).asIso.hom.left (shiftPoint K n) = shiftPoint K (n + 1) := by
   rw [shiftByOne_hom_left]
-  change PrimeSpectrum.comap (shiftDown K).toRingHom (tailPrime K n) = tailPrime K (n + 1)
-  exact comap_shiftDown_tailPrime K n
+  change PrimeSpectrum.comap (Stacks.MvPolynomial.shiftDown K).toRingHom (Stacks.MvPolynomial.tailPrime K n) = Stacks.MvPolynomial.tailPrime K (n + 1)
+  exact Stacks.MvPolynomial.comap_shiftDown_tailPrime K n
 
 /-- **Stacks 06UK.** A later tail point specializes to an earlier one. -/
 theorem shiftPoint_specializes_of_le {m n : ℤ} (h : m ≤ n) :
     shiftPoint K n ⤳ shiftPoint K m :=
-  tailPrime_specializes_of_le K h
+  Stacks.MvPolynomial.tailPrime_specializes_of_le K h
 
 /-- **Stacks 06UK.** Tail points at different indices are different. -/
 theorem shiftPoint_injective : Function.Injective (shiftPoint K) :=
-  tailPrime_injective K
+  Stacks.MvPolynomial.tailPrime_injective K
 
 /-! ### The shift inside a big fppf site -/
 
 /-- `Spec K[y, x_n : n ∈ ℤ]` lies in every big fppf site containing `Spec K`: its ring has
 cardinality at most `max ℵ₀ #K`. -/
-theorem contains_shiftSource (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of K))) :
+theorem contains_shiftSource (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     B.Contains (shiftSource K).left := by
-  change (Spec (CommRingCat.of (MvPolynomial (Option ℤ) K))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Option ℤ) K)))) < B.cutoff
   refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hS ?_
   rw [mk_congr (MvPolynomial.renameEquiv K (Equiv.ulift.{u, 0} (α := Option ℤ)).symm).toEquiv]
   refine (MvPolynomial.cardinalMk_le_max (σ := ULift.{u, 0} (Option ℤ)) (R := K)).trans ?_
   rw [show #(ULift.{u, 0} (Option ℤ)) = ℵ₀ by simp]
   exact sup_le (sup_le (le_max_right _ _) (le_max_left _ _)) (le_max_left _ _)
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of K)))
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- `Spec K[y, x_n : n ∈ ℤ]` as an object of a big fppf site over `Spec K` containing it. -/
-def shiftChart : BigFppfOver B (Spec (.of K)) hS :=
+def shiftChart : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hS :=
   Over.mk (ObjectProperty.homMk (shiftSource K).hom :
     B.obj (contains_shiftSource K B hS) ⟶ B.obj hS)
 
@@ -278,12 +280,12 @@ theorem shiftChart_post :
 
 /-- The underlying scheme of `shiftChart` is affine. -/
 instance isAffine_shiftChart :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of K)) hS).obj (shiftChart K B hS)) :=
-  show IsAffine (Spec (CommRingCat.of (MvPolynomial (Option ℤ) K))) from inferInstance
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).obj (shiftChart K B hS)) :=
+  show AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Option ℤ) K))) from inferInstance
 
 /-- The point of the chart's underlying scheme cut out by the `n`-th tail prime. -/
 def chartPoint (n : ℤ) :
-    (BigFppfOver.toScheme B (Spec (.of K)) hS).obj (shiftChart K B hS) :=
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).obj (shiftChart K B hS) :=
   shiftPoint K n
 
 /-- **Stacks 06UK.** A later tail point of the chart specializes to an earlier one. -/
@@ -307,7 +309,7 @@ theorem contains_shiftRelationScheme :
 
 /-- The scheme of arrows of the graph relation of the integer shift, as an object of the
 big fppf site over `Spec K`. -/
-def shiftRelationObj : BigFppfOver B (Spec (.of K)) hS :=
+def shiftRelationObj : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hS :=
   Space.siteActionRelationScheme (Multiplicative ℤ) B hS (shiftChart K B hS)
     (contains_shiftRelationScheme K B hS)
 
@@ -326,7 +328,7 @@ def shiftRelationTarget : shiftRelationObj K B hS ⟶ shiftChart K B hS :=
 /-- The relation given by `shiftRelationSource` and `shiftRelationTarget` is the graph
 relation of `shiftAction`. -/
 theorem relation_eq_actionRelation :
-    Space.relation B (Spec (.of K)) hS (shiftRelationSource K B hS)
+    Space.relation B (AlgebraicGeometry.Spec (.of K)) hS (shiftRelationSource K B hS)
         (shiftRelationTarget K B hS) =
       Space.actionRelation (Space.underlyingOver B hS (shiftChart K B hS))
         (Multiplicative ℤ) (shiftAction K) := rfl
@@ -335,7 +337,7 @@ theorem relation_eq_actionRelation :
 relation. -/
 instance isEtaleEquivalenceRelation_relation :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.relation B (Spec (.of K)) hS (shiftRelationSource K B hS)
+      (Space.relation B (AlgebraicGeometry.Spec (.of K)) hS (shiftRelationSource K B hS)
         (shiftRelationTarget K B hS)) := by
   rw [relation_eq_actionRelation]
   exact Space.actionRelation_isEtaleEquivalenceRelation _ (Multiplicative ℤ) (shiftAction K)
@@ -356,10 +358,10 @@ theorem generatorSummand_comp_shiftRelationSource :
 /-- The target map of the relation, restricted to the generator's copy of the chart, is the
 generating automorphism of the integer action. -/
 theorem toScheme_map_generatorSummand_comp_shiftRelationTarget :
-    (BigFppfOver.toScheme B (Spec (.of K)) hS).map
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).map
         (generatorSummand K B hS ≫ shiftRelationTarget K B hS) =
       (shiftByOne K).asIso.hom.left := by
-  have h : (BigFppfOver.toScheme B (Spec (.of K)) hS).map
+  have h : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).map
       (Space.siteActionRelationInclusion (Multiplicative ℤ) B hS (shiftChart K B hS)
           (contains_shiftRelationScheme K B hS) (Multiplicative.ofAdd (1 : ℤ)) ≫
         Space.siteActionRelationTarget (Multiplicative ℤ) B hS (shiftChart K B hS)
@@ -374,26 +376,26 @@ theorem toScheme_map_generatorSummand_comp_shiftRelationTarget :
 generator's copy of the chart to the `(n + 1)`-st tail point: the two are identified in the
 quotient. -/
 theorem toScheme_map_shiftRelationTarget_generatorSummand_chartPoint (n : ℤ) :
-    (BigFppfOver.toScheme B (Spec (.of K)) hS).map (shiftRelationTarget K B hS)
-        ((BigFppfOver.toScheme B (Spec (.of K)) hS).map (generatorSummand K B hS)
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).map (shiftRelationTarget K B hS)
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hS).map (generatorSummand K B hS)
           (chartPoint K B hS n)) =
       chartPoint K B hS (n + 1) := by
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
     toScheme_map_generatorSummand_comp_shiftRelationTarget]
   exact shiftByOne_shiftPoint K n
 
 /-- **Stacks 06UK.** The fppf sheaf quotient of `Spec K[y, x_n : n ∈ ℤ]` by the integer
 shift. -/
-abbrev shiftQuotient [HasSheafify (BigFppfOver.topology B (Spec (.of K)) hS) (Type u)] :
-    (BigFppfOver B (Spec (.of K)) hS)ᵒᵖ ⥤ Type u :=
-  (quotientSheaf (BigFppfOver.topology B (Spec (.of K)) hS) (Over.post B.inclusion)
-    (Space.relation B (Spec (.of K)) hS (shiftRelationSource K B hS)
+abbrev shiftQuotient [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hS) (Type u)] :
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hS)ᵒᵖ ⥤ Type u :=
+  (quotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hS) (Over.post B.inclusion)
+    (Space.relation B (AlgebraicGeometry.Spec (.of K)) hS (shiftRelationSource K B hS)
       (shiftRelationTarget K B hS))).obj
 
 /-- The canonical map from the chart to the quotient. -/
-abbrev shiftQuotientMap [HasSheafify (BigFppfOver.topology B (Spec (.of K)) hS) (Type u)] :
+abbrev shiftQuotientMap [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hS) (Type u)] :
     yoneda.obj (shiftChart K B hS) ⟶ shiftQuotient K B hS :=
-  Space.quotientMap B (Spec (.of K)) hS (shiftRelationSource K B hS)
+  Space.quotientMap B (AlgebraicGeometry.Spec (.of K)) hS (shiftRelationSource K B hS)
     (shiftRelationTarget K B hS)
 
 /-- **Stacks 06UK.** The quotient of `Spec K[y, x_n : n ∈ ℤ]` by the integer shift is an
@@ -403,17 +405,18 @@ The two descent hypotheses are those of
 `AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf`, which is this library's form of
 Stacks 0265. -/
 theorem isAlgebraicSpace_shiftQuotient
-    [HasSheafify (BigFppfOver.topology B (Spec (.of K)) hS) (Type u)]
-    (hdiag : Space.IsEffectiveDescentAlongCoveringSieve B (Spec (.of K)) hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
-    (hchart : Space.IsEffectiveDescentAlongCoveringSieve B (Spec (.of K)) hS
-      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
-        @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
-    IsAlgebraicSpace B (Spec (.of K)) hS (shiftQuotient K B hS) :=
-  Space.isAlgebraicSpace_quotientSheaf B (Spec (.of K)) hS (shiftChart K B hS)
-    (Space.relation B (Spec (.of K)) hS (shiftRelationSource K B hS)
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hS) (Type u)]
+    (hdiag : Space.IsEffectiveDescentAlongCoveringSieve B (AlgebraicGeometry.Spec (.of K)) hS
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
+    (hchart : Space.IsEffectiveDescentAlongCoveringSieve B (AlgebraicGeometry.Spec (.of K)) hS
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓
+        @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hS (shiftQuotient K B hS) :=
+  Space.isAlgebraicSpace_quotientSheaf B (AlgebraicGeometry.Spec (.of K)) hS (shiftChart K B hS)
+    (Space.relation B (AlgebraicGeometry.Spec (.of K)) hS (shiftRelationSource K B hS)
       (shiftRelationTarget K B hS)) hdiag hchart
 
 end AlgebraicGeometry.IntegerShift
 
 end
+end Stacks

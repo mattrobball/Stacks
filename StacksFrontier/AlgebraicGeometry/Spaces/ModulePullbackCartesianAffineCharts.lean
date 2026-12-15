@@ -134,19 +134,21 @@ consumers of that clause rather than an assertion of a tag.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -157,7 +159,7 @@ its vertical morphism of schemes.  This is what lets the scheme-side base change
 sections be read with the scalars of the diagram. -/
 theorem chartDiagramPullback_hom (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
     (chartDiagramPullback B S hS f d).hom =
-      (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map d.g)).hom := rfl
+      (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map d.g)).hom := rfl
 
 /-- The `𝒪_Y(V)`-module structure on the sections of an `𝒪_X`-module over `U` given by
 restriction of scalars along a commutative diagram of étale scheme charts.  Not an instance: it
@@ -343,9 +345,9 @@ is used exactly there.
 Only the existence of an isomorphism is asserted, because the Stacks 060S step provides only the
 existence of an isomorphism of chart restrictions; see the implementation notes. -/
 theorem nonempty_modulePullbackSectionsBaseChange_linearEquiv (f : X ⟶ Y)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     letI := chartDiagramAlgebra B S hS f d
     Nonempty (TensorProduct (chartRing B S hS Y.obj Y.property d.V)
         (chartRing B S hS X.obj X.property d.U)
@@ -355,7 +357,7 @@ theorem nonempty_modulePullbackSectionsBaseChange_linearEquiv (f : X ⟶ Y)
   have := hU
   have := hV
   let : Algebra Γ(chartScheme d.V, ⊤) Γ(chartScheme d.U, ⊤) :=
-    (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map d.g)).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map d.g)).hom.toAlgebra
   have : (restrictToChartScheme B S hS Y.obj Y.property G d.V).IsQuasicoherent :=
     isQuasicoherent_restrictToChartScheme B S hS Y G hG d.V
   obtain ⟨e₁⟩ := nonempty_restrictToChartScheme_modulePullback_square B S hS f G hG
@@ -365,7 +367,7 @@ theorem nonempty_modulePullbackSectionsBaseChange_linearEquiv (f : X ⟶ Y)
   let eV := sectionsLinearEquivRestrictToChartScheme B S hS Y G d.V
   let eU := sectionsLinearEquivRestrictToChartScheme B S hS X ((modulePullback B S hS f).obj G) d.U
   -- the base-change identity of Stacks 060S at the diagram
-  let eP : ((((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g)).obj
+  let eP : ((((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g)).obj
         (restrictToChartScheme B S hS Y.obj Y.property G d.V)).val.obj
           (op (⊤ : (chartScheme d.U).Opens))) : Type u) ≃ₗ[Γ(chartScheme d.U, ⊤)]
       ((restrictToChartScheme B S hS X.obj X.property ((modulePullback B S hS f).obj G) d.U).val.obj
@@ -376,7 +378,7 @@ theorem nonempty_modulePullbackSectionsBaseChange_linearEquiv (f : X ⟶ Y)
         ((restrictToChartScheme B S hS Y.obj Y.property G d.V).val.obj
           (op (⊤ : (chartScheme d.V).Opens)) : Type u)
       ≃ₗ[Γ(chartScheme d.U, ⊤)]
-        ((((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g)).obj
+        ((((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g)).obj
           (restrictToChartScheme B S hS Y.obj Y.property G d.V)).val.obj
             (op (⊤ : (chartScheme d.U).Opens))) : Type u) :=
     (Stacks.AlgebraicGeometry.ModuleLimits.bcTop
@@ -398,3 +400,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

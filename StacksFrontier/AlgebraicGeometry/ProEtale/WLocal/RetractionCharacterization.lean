@@ -55,11 +55,13 @@ intermediate spaces of the third arrow are lifted into that universe where Tag 0
 * [Stacks Project, Tag 09AZ](https://stacks.math.columbia.edu/tag/09AZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -313,3 +315,4 @@ theorem wLocal_extremallyDisconnected_tfae (A : Type u) [CommRing A] :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

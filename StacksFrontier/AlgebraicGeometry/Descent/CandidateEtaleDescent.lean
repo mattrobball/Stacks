@@ -78,13 +78,15 @@ product: the two forms are equivalent, and the first mentions only the data of t
 * [Stacks Project, Tag 0245](https://stacks.math.columbia.edu/tag/0245)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **A morphism which cannot tell apart sections with the same image factors through the
 range.** Let `p : F ⟶ G` and `t : F ⟶ H` be morphisms of type-valued functors, and suppose that
@@ -113,6 +115,7 @@ theorem exists_hom_range_of_invariant {D : Type u} [Category.{v} D] {F G H : D �
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Naming a section of a presheaf of types as a morphism out of a representable presheaf is
 compatible with postcomposition. -/
@@ -122,7 +125,7 @@ public theorem yonedaEquiv_symm_comp {C : Type*} [Category.{u} C] {F G : Cᵒᵖ
   refine (Equiv.symm_apply_eq _).2 ?_
   rw [yonedaEquiv_comp, Equiv.apply_symm_apply]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A ⟶ X} {r : A ⟶ yoneda.obj c}
@@ -132,8 +135,8 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
 /-- The base change of a surjective étale `q : c ⟶ a` along `s : T ⟶ a` generates a covering
 sieve of `T`. -/
 private theorem sieve_generate_pullback_fst_mem
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) {T : BigFppfOver B S hS} (s : T ⟶ a) :
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) {T : BigFppfOver B S hS} (s : T ⟶ a) :
     Sieve.generate (Presieve.singleton (pullback.fst s q)) ∈ BigFppfOver.topology B S hS T := by
   have sqS : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.fst s q))
       ((BigFppfOver.toScheme B S hS).map (pullback.snd s q))
@@ -167,8 +170,8 @@ A section of `X ×[Y] yoneda.obj a` over `T` lies over some `s : T ⟶ a`, and o
 `T ×_a c` of the chart, which covers `T`, it lifts to the datum by
 `AlgebraicGeometry.Space.exists_lift_of_descentDatum`. -/
 theorem isLocallySurjective_datumToPullback (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       ((IsPullback.of_hasPullback f h).lift m (r ≫ yoneda.map q)
         (by rw [sq.w, Category.assoc])) := by
@@ -262,7 +265,7 @@ theorem exists_comparison_of_invariant
   have hcomp : t ≫ yoneda.map i = κ ≫ pullback.snd f h := by
     rw [htdef, hκ2, Category.assoc, ← Functor.map_comp, hki, ← he, Functor.map_comp,
       Category.assoc]
-  obtain ⟨t', htr⟩ := Subfunctor.exists_hom_range_of_invariant κ t fun W => hinv' W.unop
+  obtain ⟨t', htr⟩ := CategoryTheory.Subfunctor.exists_hom_range_of_invariant κ t fun W => hinv' W.unop
   have hiso : IsIso ((Subfunctor.range κ).sheafify (BigFppfOver.topology B S hS)).ι :=
     (Subfunctor.eq_top_iff_isIso _).1 hGtop
   refine ⟨inv ((Subfunctor.range κ).sheafify (BigFppfOver.topology B S hS)).ι ≫
@@ -299,12 +302,12 @@ Cartesian square lifts every section of `yoneda.obj b` over a base change of the
 locally injective because two lifts of sections with the same image agree on both legs of the
 square. -/
 theorem presheaf_pullback_snd_of_isPullback_of_invariant
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {bb v : BigFppfOver B S hS} {i : bb ⟶ a} {k : v ⟶ bb} {w : v ⟶ c}
     (hi : P ((BigFppfOver.toScheme B S hS).map i))
     (csq : IsPullback k w i q) (e : A ≅ yoneda.obj v)
@@ -405,13 +408,13 @@ under base change, effective descent along the surjective étale morphisms of th
 of the site together with an isomorphism identifying the datum's presheaf with the represented
 one over `yoneda.obj c` — and the invariance of the resulting morphism `v ⟶ b`. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_exists_isPullback_of_invariant
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -429,3 +432,4 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_exists_isPullback_of_invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

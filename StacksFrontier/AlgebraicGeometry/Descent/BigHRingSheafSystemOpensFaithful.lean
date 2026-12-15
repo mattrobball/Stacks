@@ -31,15 +31,17 @@ those (`TopCat.Sheaf.eq_hom_of_restrict`).
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
   {U : BigHOver B S hS}
 
 /-- For a system with the restriction property, a morphism into a module is determined on the
@@ -85,3 +87,4 @@ theorem faithful_toDescentData_opens (h𝓡 : 𝓡.UnitBijective) {ι : Type u}
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

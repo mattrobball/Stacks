@@ -110,16 +110,18 @@ needs beyond the uniqueness of `b`.
 * [Stacks Project, Tag 04UT](https://stacks.math.columbia.edu/tag/04UT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe t w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-! ### The sectionwise action of a group object over a presheaf -/
 
@@ -131,7 +133,7 @@ variable {Z : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} (Gr Y : Over Z) [GrpObj 
 the same section of `Z`, read as a morphism out of the representable presheaf. -/
 def smulSectionLift {V : BigFppfOver 𝒞 S hS} (gs : Gr.left.obj (op V)) (y : Y.left.obj (op V))
     (h : Gr.hom.app (op V) gs = Y.hom.app (op V) y) :
-    yoneda.obj V ⟶ pullback Gr.hom Y.hom :=
+    yoneda.obj V ⟶ Limits.pullback Gr.hom Y.hom :=
   pullback.lift (yonedaEquiv.symm gs) (yonedaEquiv.symm y) (by
     rw [yonedaEquiv_symm_naturality_right, yonedaEquiv_symm_naturality_right, h])
 
@@ -173,7 +175,7 @@ end SmulSection
 /-- A morphism of fibre products which is `a` on the first and `e` on the second factor carries
 the lift of a pair of sections to the lift of the pair of images. -/
 private theorem smulSectionLift_comp_eq {Z Z' : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
-    {Gr Y : Over Z} {Gr' Y' : Over Z'} (u : pullback Gr.hom Y.hom ⟶ pullback Gr'.hom Y'.hom)
+    {Gr Y : Over Z} {Gr' Y' : Over Z'} (u : Limits.pullback Gr.hom Y.hom ⟶ Limits.pullback Gr'.hom Y'.hom)
     (a : Gr.left ⟶ Gr'.left) (e : Y.left ⟶ Y'.left)
     (hfst : u ≫ pullback.fst Gr'.hom Y'.hom = pullback.fst Gr.hom Y.hom ≫ a)
     (hsnd : u ≫ pullback.snd Gr'.hom Y'.hom = pullback.snd Gr.hom Y.hom ≫ e)
@@ -192,7 +194,7 @@ private theorem smulSectionLift_comp_eq {Z Z' : (BigFppfOver 𝒞 S hS)ᵒᵖ �
 fibre products with the groups, is equivariant for the sectionwise actions. -/
 private theorem map_smulSection_of_comp {Z Z' : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
     {Gr Y : Over Z} {Gr' Y' : Over Z'} [GrpObj Gr] [ModObj Gr Y] [GrpObj Gr'] [ModObj Gr' Y']
-    (u : pullback Gr.hom Y.hom ⟶ pullback Gr'.hom Y'.hom) (a : Gr.left ⟶ Gr'.left)
+    (u : Limits.pullback Gr.hom Y.hom ⟶ Limits.pullback Gr'.hom Y'.hom) (a : Gr.left ⟶ Gr'.left)
     (e : Y.left ⟶ Y'.left)
     (hfst : u ≫ pullback.fst Gr'.hom Y'.hom = pullback.fst Gr.hom Y.hom ≫ a)
     (hsnd : u ≫ pullback.snd Gr'.hom Y'.hom = pullback.snd Gr.hom Y.hom ≫ e)
@@ -238,7 +240,7 @@ def baseChangeGroupHom (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) {U U' : BigFppfOver 𝒞 S hS}
     {b : yoneda.obj U ⟶ B} {b' : yoneda.obj U' ⟶ B} (f : U ⟶ U')
     (hf : yoneda.map f ≫ b' = b) :
-    pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b' :=
+    Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b' :=
   pullback.map _ _ _ _ (𝟙 G.obj.X.left) (yoneda.map f) (𝟙 B) (by simp) (by simp [hf])
 
 /-- The base change of the acting group commutes with the projections to `𝒢`. -/
@@ -293,7 +295,7 @@ structure ConstantGroupData (Gabs : Type w) [Group Gabs]
   equiv_baseChange : ∀ {U U' : BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ B}
     {b' : yoneda.obj U' ⟶ B} (f : U ⟶ U') (hf : yoneda.map f ≫ b' = b) (W : Over U)
     (a : W.left ⟶ U') (_ : a = W.hom ≫ f)
-    (gs : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) Gabs).presheaf.obj (op W.left)),
+    (gs : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) Gabs).presheaf.obj (op W.left)),
     (((equiv U' b').equiv (op (Over.mk a))) gs).val =
       (baseChangeGroupHom hB G f hf).app (op W.left) (((equiv U b).equiv (op W)) gs).val
 
@@ -309,18 +311,18 @@ def constSection (D : ConstantGroupData hB G Gabs) (V : BigFppfOver 𝒞 S hS)
     (β : yoneda.obj V ⟶ B) (g : Gabs) : G.obj.X.left.obj (op V) :=
   (pullback.fst G.obj.X.hom β).app (op V)
     (((D.equiv V β).equiv (op (Over.mk (𝟙 V)))
-      (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
+      (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
 
 /-- The constant section `g` of `𝒢` over `V` attached to a section `β` of `ℬ` lies over `β`. -/
 theorem constSection_over (D : ConstantGroupData hB G Gabs) (V : BigFppfOver 𝒞 S hS)
     (β : yoneda.obj V ⟶ B) (g : Gabs) :
     G.obj.X.hom.app (op V) (D.constSection V β g) = yonedaEquiv β := by
   have hz := ((D.equiv V β).equiv (op (Over.mk (𝟙 V)))
-    (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).property
+    (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).property
   have hc := ConcreteCategory.congr_hom
     (NatTrans.congr_app (pullback.condition (f := G.obj.X.hom) (g := β)) (op V))
     (((D.equiv V β).equiv (op (Over.mk (𝟙 V)))
-      (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
+      (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
   refine hc.trans ?_
   change β.app (op V) ((pullback.snd G.obj.X.hom β).app (op V) _) = _
   rw [show (pullback.snd G.obj.X.hom β).app (op V) _ = 𝟙 V from hz]
@@ -624,19 +626,19 @@ def toAbstractQuotient (D : ConstantGroupData hB G Gabs)
       refine ULift.ext ?_
       have hfst : (pullback.fst G.obj.X.hom A.toTorsorObj.b).app (op V)
             (((D.equiv A.toTorsorObj.U A.toTorsorObj.b).equiv (op (Over.mk p.1))
-              (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val) =
+              (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val) =
           D.constSection V (yoneda.map p.1 ≫ A.toTorsorObj.b) g := by
         have hb := D.equiv_baseChange (U' := A.toTorsorObj.U) (b' := A.toTorsorObj.b)
           (b := yoneda.map p.1 ≫ A.toTorsorObj.b) p.1 rfl (Over.mk (𝟙 V)) p.1
           (Category.id_comp p.1).symm
-          (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)
+          (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)
         refine Eq.trans
           (congrArg ((pullback.fst G.obj.X.hom A.toTorsorObj.b).app (op V)) hb) ?_
         exact ConcreteCategory.congr_hom (NatTrans.congr_app
           (baseChangeGroupHom_fst hB G p.1
             (rfl : yoneda.map p.1 ≫ A.toTorsorObj.b = _)) (op V))
           (((D.equiv V (yoneda.map p.1 ≫ A.toTorsorObj.b)).equiv (op (Over.mk (𝟙 V)))
-            (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
+            (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) Gabs (op V) g)).val)
       have hx : X.hom.app (op V) (A.map.app (op V)
           (TorsorObj.totalSectionVal.{t} D A.toTorsorObj p)) =
           yonedaEquiv (yoneda.map p.1 ≫ A.toTorsorObj.b) := by
@@ -1026,3 +1028,4 @@ abbrev HasAbstractGroupComparison (Gabs : Type w) [Group Gabs]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

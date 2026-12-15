@@ -70,17 +70,19 @@ Along the way:
 * [Stacks Project, Tag 07S4](https://stacks.math.columbia.edu/tag/07S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ u₃
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The conditions `(ι)`, `(θ)`, `(η)` and `(ζ)` -/
@@ -93,7 +95,7 @@ theorem isRepresentable_of_isQuasiSeparatedScheme
   obtain ⟨U, -, ⟨r⟩⟩ := h
   exact r.isRepresentable
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Condition `(η)` implies condition `(ζ)`: a quasi-separated algebraic space is Zariski
 locally quasi-separated. -/
@@ -101,16 +103,16 @@ locally quasi-separated. -/
 theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_isAbsolutelyQuasiSeparated
     (hX : IsAlgebraicSpace B S hS X) (h : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     IsAbsolutelyZariskiLocallyQuasiSeparated B S hS hZ X := by
-  have halg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
-    isAlgebraicSpace_relocalize B ⟨S, hS⟩ ⟨⊤_ Scheme.{u}, hZ⟩ ⟨terminal.from S⟩ X hX
+  have halg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
+    isAlgebraicSpace_relocalize B ⟨S, hS⟩ ⟨⊤_ AlgebraicGeometry.Scheme.{u}, hZ⟩ ⟨terminal.from S⟩ X hX
   exact ⟨PUnit.{u + 1}, fun _ ↦ ⊤, isZariskiCover_top halg, fun _ ↦
-    isQuasiSeparatedOver_of_iso B (⊤_ Scheme.{u}) hZ
+    isQuasiSeparatedOver_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (asIso (Subfunctor.ι (⊤ : Subfunctor (viewOverIntegers B S hS hZ X)))).symm h⟩
 
 /-- An isomorphism of presheaves on the site has every property pulled back from a property
 of schemes which respects isomorphisms and holds for the identities. -/
-private theorem presheaf_inverseImage_of_isIso (P : MorphismProperty Scheme.{u})
-    (hiso : P.RespectsIso) (hid : ∀ T : Scheme.{u}, P (𝟙 T))
+private theorem presheaf_inverseImage_of_isIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hiso : P.RespectsIso) (hid : ∀ T : AlgebraicGeometry.Scheme.{u}, P (𝟙 T))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (hf : IsIso f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage P
       (BigFppfOver.toScheme B S hS))) f := by
@@ -122,7 +124,7 @@ private theorem presheaf_inverseImage_of_isIso (P : MorphismProperty Scheme.{u})
       change P ((BigFppfOver.toScheme B S hS).map (𝟙 T))
       rw [CategoryTheory.Functor.map_id]
       exact hid _⟩
-  exact MorphismProperty.presheaf_of_isIso _ f
+  exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ f
 
 /-- Condition `(ι)` implies condition `(η)`: an algebraic space which is a quasi-separated
 scheme is a quasi-separated algebraic space. -/
@@ -136,15 +138,15 @@ theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme
   refine isQuasiSeparated_of_etaleAtlas_quasiCompact_projection B S hS hZ X hX
     ⟨U, e.hom, hU, ?_, ?_, Or.inl ?_⟩
   · exact presheaf_inverseImage_of_isIso B S hS
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       MorphismProperty.IsStableUnderBaseChange.respectsIso (fun _ ↦ inferInstance) e.hom
       inferInstance
   · exact presheaf_inverseImage_of_isIso B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       MorphismProperty.IsStableUnderBaseChange.respectsIso (fun _ ↦ inferInstance) e.hom
       inferInstance
   · exact presheaf_inverseImage_of_isIso B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       MorphismProperty.IsStableUnderBaseChange.respectsIso (fun _ ↦ inferInstance)
       (pullback.fst e.hom e.hom) inferInstance
 
@@ -163,9 +165,9 @@ chart of it. -/
 theorem exists_affine_etale_chart_of_point (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X) :
     ∃ (V : BigFppfOver B S hS) (ψ : yoneda.obj V ⟶ X) (y : points B S hS (yoneda.obj V)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) ψ ∧
       pointsMap B S hS (yoneda.obj V) ψ y = x := by
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
@@ -312,12 +314,12 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
     HasFiniteChartFibersAtEveryPoint B S hS X := by
   classical
   intro x U hUaff φ hφ
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   set T := (BigFppfOver.toScheme B S hS).obj U with hT
   set e := schemePointsHomeomorph B S hS U with he
@@ -351,7 +353,7 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
   choose V inc hincOpen hincRange hVaff using fun j : J ↦
     BigFppfOver.exists_affineOpen_restrict B S hS U j.val.2
   have hincEtale : ∀ j : J, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map (inc j) ≫ φ) := by
     intro j
     have _ : AlgebraicGeometry.IsOpenImmersion
@@ -374,9 +376,9 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
     intro j
     obtain ⟨g, hg⟩ := hfactor j
     have hgEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g :=
-      MorphismProperty.presheaf_of_comp_mono _ (by rw [hg]; exact hincEtale j)
+      CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (by rw [hg]; exact hincEtale j)
     rcases Set.eq_empty_or_nonempty (pointsMap B S hS (yoneda.obj (V j))
       (yoneda.map (inc j) ≫ φ) ⁻¹' {x}) with hempty | ⟨p, hp⟩
     · rw [hempty]
@@ -481,7 +483,7 @@ private theorem relocalize_sigmaDesc_isLocallySurjective (J : GrothendieckTopolo
     {G : (Over V)ᵒᵖ ⥤ Type u} (α : ∀ i, F i ⟶ G)
     (hα : Presheaf.IsLocallySurjective (J.over V) (Sigma.desc α)) :
     Presheaf.IsLocallySurjective (J.over W)
-      (Sigma.desc fun i ↦ (OverShriek.relocalizePresheafFunctor f).map (α i)) := by
+      (Sigma.desc fun i ↦ (CategoryTheory.OverShriek.relocalizePresheafFunctor f).map (α i)) := by
   constructor
   intro A p
   change {p : Σ ψ : A.left ⟶ V, G.obj (Opposite.op (Over.mk ψ)) // p.1 ≫ f = A.hom} at p
@@ -494,10 +496,10 @@ private theorem relocalize_sigmaDesc_isLocallySurjective (J : GrothendieckTopolo
   obtain ⟨i, y, hy⟩ := (imageSieve_sigmaDesc_iff (C := Over V) (F := F) (G := G) α
     p.val.2 _).mp hg
   refine (imageSieve_sigmaDesc_iff (C := Over W)
-      (F := fun i ↦ (OverShriek.relocalizePresheafFunctor f).obj (F i))
-      (G := (OverShriek.relocalizePresheafFunctor f).obj G)
-      (fun i ↦ (OverShriek.relocalizePresheafFunctor f).map (α i))
-      (show ((OverShriek.relocalizePresheafFunctor f).obj G).obj (Opposite.op A) from p)
+      (F := fun i ↦ (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj (F i))
+      (G := (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj G)
+      (fun i ↦ (CategoryTheory.OverShriek.relocalizePresheafFunctor f).map (α i))
+      (show ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj G).obj (Opposite.op A) from p)
       _).mpr ⟨i, ⟨⟨g ≫ p.val.1, y⟩, ?_⟩, ?_⟩
   · change (g ≫ p.val.1) ≫ f = g ≫ A.hom
     rw [Category.assoc, p.property]
@@ -530,8 +532,8 @@ end Relocalize
 /-- The lower-shriek extension of presheaves from the big fppf site of `S` to the big fppf
 site of the terminal scheme, as a functor. -/
 private noncomputable abbrev toIntegers :
-    ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
-  OverShriek.relocalizePresheafFunctor (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
+    ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+  CategoryTheory.OverShriek.relocalizePresheafFunctor (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
 
 /-- The range of an open immersion with algebraic source is an open subspace. -/
 private theorem isOpenSubspace_range_of_isOpenImmersion
@@ -553,61 +555,61 @@ theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_isZariskiCover
     IsAbsolutelyZariskiLocallyQuasiSeparated B S hS hZ X := by
   classical
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).IsStableUnderComposition :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))).IsStableUnderComposition :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   choose K U hU hq using hζ
   let ι₀ : ∀ i, viewOverIntegers B S hS hZ (Xᵢ i).toFunctor ⟶
       viewOverIntegers B S hS hZ X := fun i ↦ (toIntegers B S hS hZ).map (Xᵢ i).ι
-  have hιOpen : ∀ i, IsOpenImmersion B (⊤_ Scheme.{u}) hZ (ι₀ i) := fun i ↦
-    OverShriek.presheaf_map_relocalize _ (fun _ hk ↦ hk) (hcover.1 i).2
-  have hfsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
+  have hιOpen : ∀ i, IsOpenImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (ι₀ i) := fun i ↦
+    CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk ↦ hk) (hcover.1 i).2
+  have hfsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (Sigma.desc ι₀) :=
     relocalize_sigmaDesc_isLocallySurjective B.topology _ _ hcover.2
   set a := fun p : Σ i, K i ↦ (U p.1 p.2).ι ≫ ι₀ p.1 with ha
-  have haOpen : ∀ p, IsOpenImmersion B (⊤_ Scheme.{u}) hZ (a p) := fun p ↦
+  have haOpen : ∀ p, IsOpenImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (a p) := fun p ↦
     MorphismProperty.comp_mem _ _ _ ((hU p.1).1 p.2).2 (hιOpen p.1)
   have hamono : ∀ p, Mono (a p) := by
     intro p
     have hle : MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) ≤
-        MorphismProperty.monomorphisms (BigFppfOver B (⊤_ Scheme.{u}) hZ) := by
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) ≤
+        MorphismProperty.monomorphisms (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) := by
       intro A A' k hk
-      have hmono : Mono ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map k) :=
+      have hmono : Mono ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map k) :=
         AlgebraicGeometry.IsOpenImmersion.le_monomorphisms _ hk
-      exact ⟨fun b c hbc ↦ Functor.map_injective (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)
-        ((cancel_mono ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map k)).1
-          (congrArg (fun m ↦ (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map m) hbc))⟩
+      exact ⟨fun b c hbc ↦ Functor.map_injective (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+        ((cancel_mono ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map k)).1
+          (congrArg (fun m ↦ (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map m) hbc))⟩
     exact MorphismProperty.presheaf_monomorphisms_le_monomorphisms _
       (MorphismProperty.relative_monotone hle _ (haOpen p))
   refine ⟨Σ i, K i, fun p ↦ Subfunctor.range (a p), ⟨fun p ↦ ?_, ?_⟩, fun p ↦ ?_⟩
   · have _ : Mono (a p) := hamono p
-    exact isOpenSubspace_range_of_isOpenImmersion B (⊤_ Scheme.{u}) hZ (a p)
+    exact isOpenSubspace_range_of_isOpenImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (a p)
       ((hU p.1).1 p.2).1 (haOpen p)
   · have hstep := sigmaDesc_comp_isLocallySurjective
-      (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) ι₀
+      (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) ι₀
       (fun i j ↦ (U i j).ι) hfsurj fun i ↦ (hU i).2
     constructor
     intro A x
-    refine (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ).superset_covering ?_
+    refine (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).superset_covering ?_
       (hstep.imageSieve_mem x)
     intro T t ht
     obtain ⟨p, y, hy⟩ := (imageSieve_sigmaDesc_iff a x t).mp ht
     exact (imageSieve_sigmaDesc_iff (fun p ↦ (Subfunctor.range (a p)).ι) x t).mpr
       ⟨p, (Subfunctor.toRange (a p)).app _ y, hy⟩
   · have _ : Mono (a p) := hamono p
-    exact isQuasiSeparatedOver_of_iso B (⊤_ Scheme.{u}) hZ
+    exact isQuasiSeparatedOver_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (asIso (Subfunctor.toRange (a p))) (hq p.1 p.2)
 
 /-! ### The implication `(θ) ⇒ (ζ)` -/
@@ -617,7 +619,7 @@ and that open subspace is a quasi-separated scheme. -/
 private theorem isOpenSubspace_and_isQuasiSeparatedScheme_range
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ F)
     [Mono p] (hp : IsOpenImmersion B S hS p)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
     IsOpenSubspace B S hS (Subfunctor.range p) ∧
       IsQuasiSeparatedScheme B S hS (Subfunctor.range p).toFunctor :=
   ⟨isOpenSubspace_range_of_isOpenImmersion B S hS p (isAlgebraicSpace_yoneda B S hS W) hp,
@@ -633,13 +635,13 @@ theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_isRepresentable
   obtain ⟨U, ⟨hrep⟩⟩ := h.has_representation
   let e : yoneda.obj U ≅ X := Functor.representableByEquiv hrep
   have _ : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   choose V inc hincOpen hincRange hVaff using fun W :
@@ -657,7 +659,7 @@ theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_isRepresentable
     refine MorphismProperty.comp_mem _ _ _
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (inc W)).2 (hincOpen W)) ?_
     exact presheaf_inverseImage_of_isIso B S hS
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       MorphismProperty.IsStableUnderBaseChange.respectsIso (fun _ ↦ inferInstance) e.hom
       inferInstance
   have hdata : ∀ W, IsOpenSubspace B S hS (Subfunctor.range (yoneda.map (inc W) ≫ e.hom)) ∧
@@ -690,3 +692,4 @@ theorem isAbsolutelyZariskiLocallyQuasiSeparated_of_isRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

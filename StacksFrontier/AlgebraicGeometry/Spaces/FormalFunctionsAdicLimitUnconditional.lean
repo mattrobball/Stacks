@@ -67,23 +67,25 @@ and `Stacks.IntertwinedFiltration.C1573.towerLimitTopology`).
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.IntertwinedFiltration Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Stacks.IntertwinedFiltration Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
 section Situation
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : AlgebraicSpaces B (Spec (.of A)) hA} [IsNoetherianRing A]
-  (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-  (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} [IsNoetherianRing A]
+  (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+  (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
       X.property F]
   (I : Ideal A) (p : ℕ)
 
@@ -135,3 +137,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

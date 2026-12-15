@@ -62,13 +62,15 @@ structure module to the structure module.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **A ring homomorphism `f : A ⟶ B` as an `A`-linear map `A ⟶ B`**, the target carrying the
 `A`-module structure obtained by restricting scalars along `f`. Its `A`-semilinearity is the
@@ -94,8 +96,9 @@ public def restrictScalarsSelfIso {A B : RingCat.{u}} (f : A ⟶ B) [IsIso f] :
 end ModuleCat
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The map on `𝒪_X`-sections induced by a morphism of opens of `X` between two opens which are
 *equal* is an isomorphism: the morphism is the identity, because
@@ -157,8 +160,8 @@ public theorem isDirectSummandOfFiniteFree_compare {A : OXMod.{u, u} (D.subspace
   obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract _).mp hA
   exact (isDirectSummandOfFiniteFree_iff_retract _).mpr
     ⟨n, ⟨(ρ.map (D.compare)).trans
-      (((D.compare).retractMapBiproduct
-          (fun _ : Fin n => structureModule (D.subspace))).trans
+      (((CategoryTheory.Functor.retractMapBiproduct (D.compare)
+          (fun _ : Fin n => structureModule (D.subspace)))).trans
         (Retract.ofIso (biproduct.mapIso fun _ => D.unitIso)))⟩⟩
 
 /-- **`Φ` carries a strictly perfect complex of `𝒪_{(X|U)|V}`-modules to a strictly perfect
@@ -175,3 +178,4 @@ end CorrespondingOpens
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

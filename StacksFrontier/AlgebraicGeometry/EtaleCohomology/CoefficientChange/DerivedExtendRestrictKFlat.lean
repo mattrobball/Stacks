@@ -16,7 +16,7 @@ the adjunction on complexes.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,8 +49,8 @@ private theorem etaleModuleExtendScalars_mapHomotopyCategory_counit_Qh
         ((HomotopyCategory.quotient (EtaleModules.{u, r} Λ₁ X) (ComplexShape.up ℤ)).map p ≫
           ((etaleModuleRestrictScalarsUniv.{u, r} φ X).mapHomotopyCategoryFactors
             (ComplexShape.up ℤ)).inv.app J)) ≫
-      DerivedCategory.Qh.map (((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-        (ComplexShape.up ℤ)).counit.app
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+        (ComplexShape.up ℤ))).counit.app
           ((HomotopyCategory.quotient (EtaleModules.{u, r} Λ₂ X) (ComplexShape.up ℤ)).obj J)) ≫
         (DerivedCategory.quotientCompQhIso (EtaleModules.{u, r} Λ₂ X)).hom.app J =
       (DerivedCategory.quotientCompQhIso (EtaleModules.{u, r} Λ₂ X)).hom.app
@@ -69,8 +69,8 @@ private theorem etaleModuleExtendScalars_mapHomotopyCategory_counit_Qh
         ((HomotopyCategory.quotient (EtaleModules.{u, r} Λ₁ X) (ComplexShape.up ℤ)).map p ≫
           ((etaleModuleRestrictScalarsUniv.{u, r} φ X).mapHomotopyCategoryFactors
             (ComplexShape.up ℤ)).inv.app J) ≫
-      ((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-        (ComplexShape.up ℤ)).counit.app Jh =
+      ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+        (ComplexShape.up ℤ))).counit.app Jh =
       (HomotopyCategory.quotient (EtaleModules.{u, r} Λ₂ X) (ComplexShape.up ℤ)).map
         (((etaleModuleExtendScalarsUniv.{u, r} φ X).mapHomologicalComplex
             (ComplexShape.up ℤ)).map p ≫
@@ -80,10 +80,10 @@ private theorem etaleModuleExtendScalars_mapHomotopyCategory_counit_Qh
           (ComplexShape.up ℤ)).map
         (((etaleModuleRestrictScalarsUniv.{u, r} φ X).mapHomotopyCategoryFactors
           (ComplexShape.up ℤ)).inv.app J) ≫
-        ((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-          (ComplexShape.up ℤ)).counit.app Jh =
-        ((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-          (ComplexShape.up ℤ)).counit.app Jh := by
+        ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+          (ComplexShape.up ℤ))).counit.app Jh =
+        ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+          (ComplexShape.up ℤ))).counit.app Jh := by
       rw [hi]
       exact (congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _)
     rw [Functor.map_comp, Category.assoc, h3, Functor.map_comp]

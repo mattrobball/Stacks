@@ -27,6 +27,7 @@ object of the small étale ringed site of `h_U` (Stacks 08FT): this is Stacks 08
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -38,13 +39,14 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -52,17 +54,17 @@ attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSit
 
 /-- **`m`-pseudo-coherence is carried from the small étale site of `T` to that of `h_U`.** -/
 theorem isPseudoCoherentFrom_representedModulePushforward
-    (P : DerivedCategory (SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (P : DerivedCategory (SheafOfModules.{u} (SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)))
     (m : ℤ)
-    (hP : (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (hP : (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).IsPseudoCoherentFrom P m) :
     (smallEtaleRingedSite B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U)).IsPseudoCoherentFrom
       ((representedModulePushforward B S hS U).mapDerivedCategory.obj P) m :=
   RingedSite.isPseudoCoherentFrom_pushforward_of_siteEquivalence
     (X := smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (Y := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Y := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedSmallEtaleEquivalence B S hS U).symm
     (hFc := isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
@@ -96,3 +98,4 @@ theorem isPseudoCoherentFrom_representedDerivedAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

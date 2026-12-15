@@ -52,7 +52,7 @@ Stacks 0FBK and 0FBQ (3) of the two virtual normal sheaves agree.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.AlgebraicGeometry.ReflexiveModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -133,7 +133,7 @@ section RegularBaseChange
 variable (C : ChowSituation.{u}) {X P P' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sP : P ⟶ C.S) [LocallyOfFiniteType sP] (i : X ⟶ P) [IsImmersion i] (hi : i ≫ sP = sX)
   (p : P' ⟶ P) [LocallyOfFiniteType p] [Flat p] [IsLocallyNoetherian X]
-  [IsLocallyNoetherian (pullback i p)] (hr : IsRegularImmersion i)
+  [IsLocallyNoetherian (Limits.pullback i p)] (hr : IsRegularImmersion i)
   (hr' : IsRegularImmersion (pullback.snd i p))
 
 /-- **The base change of the normal sheaf of a regular immersion along a flat morphism has
@@ -177,7 +177,7 @@ theorem regularImmersionSmoothBaseChangeCase (C : ChowSituation.{u}) :
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian sP
   have : IsLocallyNoetherian P' := LocallyOfFiniteType.isLocallyNoetherian (p ≫ sP)
-  have : IsLocallyNoetherian (pullback i p) :=
+  have : IsLocallyNoetherian (Limits.pullback i p) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i p ≫ sX)
   exact (completedBivariantRestriction_completedVirtualNormalGysinClassOfImmersion C sX sP i hi p
     (VirtualNormalBundle.ofIsRegularImmersion i hr)).trans

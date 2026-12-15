@@ -59,9 +59,10 @@ maximal this is converted internally to surjectivity of `Λ ⧸ 𝔪 → A ⧸ �
 * [Stacks Project, Tag 0H74](https://stacks.math.columbia.edu/tag/0H74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -278,7 +279,7 @@ public theorem exists_henselization_over_maximalIdeal (Λ : Type u) [CommRing Λ
     ∃ (H : Type u) (_ : CommRing H) (_ : IsLocalRing H)
       (_ : Algebra (Localization.AtPrime m) H) (_ : Algebra Λ H)
       (_ : IsScalarTower Λ (Localization.AtPrime m) H),
-      IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H := by
+      IsLocalRing.IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H := by
   obtain ⟨H, _, _, _, hH⟩ :=
     IsLocalRing.exists_isHenselization_residueField (Localization.AtPrime m)
   let algebraOfComp : Algebra Λ H :=
@@ -303,17 +304,17 @@ public theorem exists_solution_henselization_of_algebraizesFiniteTypeFactorizati
       (AdicCompletion (maximalIdeal (Localization.AtPrime m)) (Localization.AtPrime m)))
     (H : Type u) [CommRing H] [IsLocalRing H] [Algebra Λ H]
     [Algebra (Localization.AtPrime m) H] [IsScalarTower Λ (Localization.AtPrime m) H]
-    [IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H]
+    [IsLocalRing.IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H]
     {n k : ℕ} (f : Fin k → MvPolynomial (Fin n) Λ)
     (a : Fin n →
       AdicCompletion (maximalIdeal (Localization.AtPrime m)) (Localization.AtPrime m))
     (ha : ∀ j, MvPolynomial.aeval a (f j) = 0) :
     ∃ b : Fin n → H, ∀ j, MvPolynomial.aeval b (f j) = 0 := by
   have : HenselianLocalRing H :=
-    IsHenselization.henselian (R := Localization.AtPrime m)
+    IsLocalRing.IsHenselization.henselian (R := Localization.AtPrime m)
       (L := ResidueField (Localization.AtPrime m)) (Rh := H)
   have : IsLocalHom (algebraMap (Localization.AtPrime m) H) :=
-    IsHenselization.isLocalHom (L := ResidueField (Localization.AtPrime m))
+    IsLocalRing.IsHenselization.isLocalHom (L := ResidueField (Localization.AtPrime m))
   have hH : m = (maximalIdeal H).comap (algebraMap Λ H) := by
     rw [IsScalarTower.algebraMap_eq Λ (Localization.AtPrime m) H, ← Ideal.comap_comap,
       IsLocalRing.maximalIdeal_comap]
@@ -323,3 +324,4 @@ public theorem exists_solution_henselization_of_algebraizesFiniteTypeFactorizati
 end Deformation.Artin
 
 end
+end Stacks

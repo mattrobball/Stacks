@@ -93,10 +93,10 @@ def residueFieldFiberAlgEquiv {X Y : Scheme.{u}} (q : X ⟶ Y) (x : X) :
   let _ : Algebra (Y.residueField (q x)) (X.residueField x) :=
     (q.residueFieldMap x).hom.toAlgebra
   refine AlgEquiv.ofCommutes
-    (RingEquiv.ofBijective (q.fiberResidueFieldHom x).hom
-      (q.bijective_fiberResidueFieldHom x)) fun a => ?_
+    (RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom q x)).hom
+      ((AlgebraicGeometry.Scheme.Hom.bijective_fiberResidueFieldHom q x))) fun a => ?_
   have h := DFunLike.congr_fun
-    (congrArg CommRingCat.Hom.hom (q.fiberResidueFieldHom_algebraMap x)) a
+    (congrArg CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom_algebraMap q x))) a
   simp only [CommRingCat.hom_ofHom, CommRingCat.hom_comp, RingHom.coe_comp,
     Function.comp_apply] at h
   exact h.symm
@@ -171,7 +171,7 @@ theorem module_finite_residueField_fiber_eqToHom {X S : Scheme.{u}} (f : X ⟶ S
     Module.Finite ↥(S.residueField s) ↥((f.fiber s).residueField y) := by
   subst hp
   subst hy
-  exact module_finite_residueField_fiber f x (module_finite_residueFieldMap f x)
+  exact module_finite_residueField_fiber f x (AlgebraicGeometry.module_finite_residueFieldMap f x)
 
 /-! ### Relative dimension on the fibres of a locally quasi-finite morphism -/
 
@@ -195,7 +195,7 @@ theorem baseChangeFamily_apply_eq_mul_fiberStalkLength {X S S' : Scheme.{u}} (f 
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] (g : S' ⟶ S) (α : FamilyOfCycles f 0)
     (t : S') (x : (pullback.snd f g).fiber t)
     (N : (pullback.snd f g).fiber t ⟶ f.fiber (g t))
-    (hN : N = restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+    (hN : N = AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t) :
     (baseChangeFamily f g 0 α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ) (N x) *
@@ -212,7 +212,7 @@ theorem baseChangeFamily_apply_eq_mul_fiberStalkLength {X S S' : Scheme.{u}} (f 
       (pullback.snd f g) t x
   have hfold := flatPullbackWeight_eq_fiberStalkLength (fieldChowSituation ↥(S'.residueField t))
     ((pullback.snd f g).fiberToSpecResidueField t)
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
     ((0 : ℕ) : ℤ) x
   rw [ite_eq_left hdim] at hfold
   rw [baseChangeFamily_apply, ← hfold]
@@ -230,13 +230,13 @@ this is `Stacks.Chow.length_fiberStalk_mul_finInsepDegree_eq` applied to the car
 Tag 0H4N, after identifying the residue fields of the two fibres with `κ(z)` and `κ(x)`. -/
 theorem length_fiberStalk_mul_finInsepDegree_pullback {X S S' : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] (g : S' ⟶ S)
-    (z : (pullback f g : Scheme.{u}))
+    (z : (Limits.pullback f g : Scheme.{u}))
     (N : (pullback.snd f g).fiber ((pullback.snd f g) z) ⟶
       f.fiber (g ((pullback.snd f g) z)))
-    (hN : N = restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    (hN : N = AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
       ((pullback.snd f g) z)) :
     letI : Algebra ↥(S'.residueField ((pullback.snd f g) z))
-        ↥((pullback f g : Scheme.{u}).residueField z) :=
+        ↥((Limits.pullback f g : Scheme.{u}).residueField z) :=
       ((pullback.snd f g).residueFieldMap z).hom.toAlgebra
     letI : Algebra ↥(S.residueField (f ((pullback.fst f g) z)))
         ↥(X.residueField ((pullback.fst f g) z)) :=
@@ -247,12 +247,12 @@ theorem length_fiberStalk_mul_finInsepDegree_pullback {X S S' : Scheme.{u}} (f :
           ((N.fiber (N ((pullback.snd f g).asFiber z))).presheaf.stalk
             (N.asFiber ((pullback.snd f g).asFiber z)))).toNat *
         Field.finInsepDegree ↥(S'.residueField ((pullback.snd f g) z))
-          ↥((pullback f g : Scheme.{u}).residueField z) =
+          ↥((Limits.pullback f g : Scheme.{u}).residueField z) =
       Field.finInsepDegree ↥(S.residueField (f ((pullback.fst f g) z)))
         ↥(X.residueField ((pullback.fst f g) z)) := by
   subst hN
   let _ : Algebra ↥(S'.residueField ((pullback.snd f g) z))
-      ↥((pullback f g : Scheme.{u}).residueField z) :=
+      ↥((Limits.pullback f g : Scheme.{u}).residueField z) :=
     ((pullback.snd f g).residueFieldMap z).hom.toAlgebra
   let _ : Algebra ↥(S.residueField (f ((pullback.fst f g) z)))
       ↥(X.residueField ((pullback.fst f g) z)) :=
@@ -262,12 +262,12 @@ theorem length_fiberStalk_mul_finInsepDegree_pullback {X S S' : Scheme.{u}} (f :
     (g.residueFieldMap ((pullback.snd f g) z)).hom.toAlgebra
   let _ : Algebra ↥(S.residueField (g ((pullback.snd f g) z)))
       ↥((f.fiber (g ((pullback.snd f g) z))).residueField
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
           ((pullback.snd f g) z) ((pullback.snd f g).asFiber z))) :=
     ((Scheme.ΓSpecIso (.of ↥(S.residueField (g ((pullback.snd f g) z))))).inv ≫
       (f.fiberToSpecResidueField (g ((pullback.snd f g) z))).appTop ≫
       (f.fiber (g ((pullback.snd f g) z))).Γevaluation
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
           ((pullback.snd f g) z) ((pullback.snd f g).asFiber z))).hom.toAlgebra
   let _ : Algebra ↥(S'.residueField ((pullback.snd f g) z))
       ↥(((pullback.snd f g).fiber ((pullback.snd f g) z)).residueField
@@ -277,19 +277,19 @@ theorem length_fiberStalk_mul_finInsepDegree_pullback {X S S' : Scheme.{u}} (f :
       ((pullback.snd f g).fiber ((pullback.snd f g) z)).Γevaluation
         ((pullback.snd f g).asFiber z)).hom.toAlgebra
   have hx : f ((pullback.fst f g) z) = g ((pullback.snd f g) z) :=
-    congrArg (fun m : (pullback f g : Scheme.{u}) ⟶ S => m z) pullback.condition
-  have hy : restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    congrArg (fun m : (Limits.pullback f g : Scheme.{u}) ⟶ S => m z) pullback.condition
+  have hy : AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
         ((pullback.snd f g) z) ((pullback.snd f g).asFiber z) =
       eqToHom (congrArg (fun u : S => f.fiber u) hx) (f.asFiber ((pullback.fst f g) z)) :=
     restrictedFiberMap_asFiber f (pullback.snd f g) (pullback.fst f g) g pullback.condition z
   have hfin : Module.Finite ↥(S.residueField (g ((pullback.snd f g) z)))
       ↥((f.fiber (g ((pullback.snd f g) z))).residueField
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
           ((pullback.snd f g) z) ((pullback.snd f g).asFiber z))) :=
     module_finite_residueField_fiber_eqToHom f ((pullback.fst f g) z)
       (g ((pullback.snd f g) z)) hx _ hy
   have hsq : IsPullback
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
         ((pullback.snd f g) z))
       ((pullback.snd f g).fiberToSpecResidueField ((pullback.snd f g) z))
       (f.fiberToSpecResidueField (g ((pullback.snd f g) z)))
@@ -301,18 +301,18 @@ theorem length_fiberStalk_mul_finInsepDegree_pullback {X S S' : Scheme.{u}} (f :
     ↥(S.residueField (g ((pullback.snd f g) z))) ↥(S'.residueField ((pullback.snd f g) z))
     (f.fiberToSpecResidueField (g ((pullback.snd f g) z)))
     ((pullback.snd f g).fiberToSpecResidueField ((pullback.snd f g) z))
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
       ((pullback.snd f g) z))
     hsq ((pullback.snd f g).asFiber z) hfin
   have hC1 : Field.finInsepDegree ↥(S'.residueField ((pullback.snd f g) z))
         ↥(((pullback.snd f g).fiber ((pullback.snd f g) z)).residueField
           ((pullback.snd f g).asFiber z)) =
       Field.finInsepDegree ↥(S'.residueField ((pullback.snd f g) z))
-        ↥((pullback f g : Scheme.{u}).residueField z) :=
+        ↥((Limits.pullback f g : Scheme.{u}).residueField z) :=
     finInsepDegree_residueField_fiber (pullback.snd f g) z
   have hC2 : Field.finInsepDegree ↥(S.residueField (g ((pullback.snd f g) z)))
         ↥((f.fiber (g ((pullback.snd f g) z))).residueField
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
             ((pullback.snd f g) z) ((pullback.snd f g).asFiber z))) =
       Field.finInsepDegree ↥(S.residueField (f ((pullback.fst f g) z)))
         ↥(X.residueField ((pullback.fst f g) z)) :=
@@ -332,7 +332,7 @@ theorem relativeCycleWeight_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S)
       relativeCycleWeight f α ∘ Limits.pullback.fst f g := by
   funext z
   let _ : Algebra ↥(S'.residueField ((pullback.snd f g) z))
-      ↥((pullback f g : Scheme.{u}).residueField z) :=
+      ↥((Limits.pullback f g : Scheme.{u}).residueField z) :=
     ((pullback.snd f g).residueFieldMap z).hom.toAlgebra
   let _ : Algebra ↥(S.residueField (f ((pullback.fst f g) z)))
       ↥(X.residueField ((pullback.fst f g) z)) :=
@@ -341,7 +341,7 @@ theorem relativeCycleWeight_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S)
         AlgebraicCycle ((pullback.snd f g).fiber ((pullback.snd f g) z)) ℤ)
         ((pullback.snd f g).asFiber z) *
       (Field.finInsepDegree ↥(S'.residueField ((pullback.snd f g) z))
-        ↥((pullback f g : Scheme.{u}).residueField z) : ℤ) =
+        ↥((Limits.pullback f g : Scheme.{u}).residueField z) : ℤ) =
     (α (f ((pullback.fst f g) z)) :
         AlgebraicCycle (f.fiber (f ((pullback.fst f g) z))) ℤ)
         (f.asFiber ((pullback.fst f g) z)) *
@@ -349,7 +349,7 @@ theorem relativeCycleWeight_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S)
         ↥(X.residueField ((pullback.fst f g) z)) : ℤ)
   have hcoeff : (α (g ((pullback.snd f g) z)) :
         AlgebraicCycle (f.fiber (g ((pullback.snd f g) z))) ℤ)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
           ((pullback.snd f g) z) ((pullback.snd f g).asFiber z)) =
       (α (f ((pullback.fst f g) z)) :
         AlgebraicCycle (f.fiber (f ((pullback.fst f g) z))) ℤ)
@@ -358,11 +358,11 @@ theorem relativeCycleWeight_baseChangeFamily {X S S' : Scheme.{u}} (f : X ⟶ S)
       ((pullback.snd f g).asFiber z), Scheme.Hom.fiberι_asFiber]
     rfl
   have hdeg := length_fiberStalk_mul_finInsepDegree_pullback f g z
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
       ((pullback.snd f g) z)) rfl
   rw [baseChangeFamily_apply_eq_mul_fiberStalkLength f g α ((pullback.snd f g) z)
       ((pullback.snd f g).asFiber z)
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
         ((pullback.snd f g) z)) rfl,
     hcoeff, mul_assoc, ← Nat.cast_mul, hdeg]
 

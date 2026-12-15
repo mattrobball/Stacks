@@ -106,9 +106,10 @@ as in the source, but is not used by the construction.
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -116,7 +117,7 @@ universe u
 
 namespace Deformation.Artin.DeformationSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The ring map `A' → A₁'` of a commutative square of ring maps between two deformation
 situations carries the kernel `I` of `A' → A` into the kernel `I₁` of `A₁' → A₁`. -/
@@ -206,7 +207,7 @@ theorem restrictScalarsHomOfLinearMap_apply (ψ : A ⟶ A') (hψ : φ ≫ ψ = �
 
 end RestrictScalars
 
-variable {Λ : Type u} [CommRing Λ] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+variable {Λ : Type u} [CommRing Λ] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
   {W : Scheme.{u}} (g : W ⟶ Spec (.of Λ)) (F : W.Modules) [F.IsQuasicoherent]
 
 /-! ### The maps of cohomology groups between bases, computed on `W` -/
@@ -664,8 +665,8 @@ theorem exists_map_apply_eq_iff_of_heq {C : Type*} [Category C] (G : C ⥤ AddCo
 /-- The restriction maps of `sectionsPresheaf` are those of `sectionsPresheafOver`, in the form
 of the statement that an element is a restriction. -/
 theorem exists_sectionsPresheaf_map_eq_iff {S W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
-    [𝓕.IsQuasicoherent] (B : BigFppfSite.{u}) (hS : B.Contains S)
-    {U V : BigFppfOver B S hS} (f : V ⟶ U) (x : (sectionsPresheaf q 𝓕 B hS).obj (op V)) :
+    [𝓕.IsQuasicoherent] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
+    {U V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (x : (sectionsPresheaf q 𝓕 B hS).obj (op V)) :
     (∃ s : (sectionsPresheaf q 𝓕 B hS).obj (op U), (sectionsPresheaf q 𝓕 B hS).map f.op s = x) ↔
       ∃ s : ToType ((sectionsPresheafOver q 𝓕).obj ((siteToOver B hS).op.obj (op U))),
         (sectionsPresheafOver q 𝓕).map ((siteToOver B hS).op.map f.op) s = x :=
@@ -678,11 +679,11 @@ computed on `W_{A'}`, vanishes. -/
 theorem hasLift_iff_thickeningClass_eq_zero
     (hF : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F)
     (P : AffineObject B (Spec (.of Λ)) hS
-      (PresheafOfCategories.discreteProjection (sectionsPresheaf g F B hS)))
+      (CategoryTheory.PresheafOfCategories.discreteProjection (sectionsPresheaf g F B hS)))
     (t : DeformationSituation B (Spec (.of Λ)) hS P.alg) :
-    AffineObject.HasLift (Functor.IsFiberedInSets.isFiberedInGroupoids _) P t ↔
+    AffineObject.HasLift (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids _) P t ↔
       thickeningClass g F hF t
-        (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over
+        (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over
           P.obj) = 0 :=
   ((hasLift_iff_exists_section_sectionsPresheaf g F B hS P t).trans
     (exists_sectionsPresheaf_map_eq_iff g F B hS t.hom.specMap _)).trans
@@ -690,11 +691,11 @@ theorem hasLift_iff_thickeningClass_eq_zero
       (X₁ := (siteToOver B hS).op.obj (op t.top.over)) (X₂ := op (Over.mk t.top.toScheme))
       (Y₁ := (siteToOver B hS).op.obj (op P.alg.over)) (Y₂ := op (Over.mk P.alg.toScheme))
       rfl rfl ((siteToOver B hS).op.map t.hom.specMap.op) (thickeningOver t).op HEq.rfl
-      (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj)
-      (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj)
+      (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj)
+      (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj)
       HEq.rfl).trans
       (thickeningClass_eq_zero_iff g F hF t
-        (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over
+        (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over
           P.obj)).symm)
 
 /-- The obstruction element vanishes exactly when the boundary of the section, computed on
@@ -707,7 +708,7 @@ theorem sectionsObstructionClass_eq_zero_iff
       thickeningClass g F hF t (affineObjectSection B hS g F P) = 0 := by
   have key : ∀ {X Y : AddCommGrpCat.{u}} (e : X ≅ Y) (x : (X : Type u)), e.hom x = 0 ↔ x = 0 :=
     fun e x => ⟨fun h => by simpa using congrArg e.inv h, fun h => by rw [h, map_zero]⟩
-  exact key ((DeltaFunctor.isoApp (thickeningIso (topProj t.top.toScheme g)
+  exact key ((CategoryTheory.DeltaFunctor.isoApp (thickeningIso (topProj t.top.toScheme g)
     (baseChangeMap g (thickeningOver t)) (topProj P.alg.toScheme g)) 1).app _) _
 
 /-- **Condition (iii) of Stacks 07YG for the example of Stacks 07YH.** An object `x` over
@@ -717,7 +718,7 @@ theorem hasLift_iff_sectionsObstructionClass_eq_zero
     (hF : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F)
     (P : AffineObject B (Spec (.of Λ)) hS (sectionsFibredCategory g F B hS))
     (t : DeformationSituation B (Spec (.of Λ)) hS P.alg) :
-    AffineObject.HasLift (Functor.IsFiberedInSets.isFiberedInGroupoids _) P t ↔
+    AffineObject.HasLift (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids _) P t ↔
       sectionsObstructionClass B hS g F hF P t = 0 :=
   (hasLift_iff_thickeningClass_eq_zero B hS g F hF P t).trans
     (sectionsObstructionClass_eq_zero_iff B hS g F hF P t).symm
@@ -737,7 +738,7 @@ obstruction element of a deformation situation is the boundary of the section na
 (`sectionsObstructionClass`). -/
 def sectionsObstructionTheory (hF : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) :
     ObstructionTheory B (Spec (.of Λ)) hS (sectionsFibredCategory g F B hS)
-      (Functor.IsFiberedInSets.isFiberedInGroupoids _) where
+      (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids _) where
   obstruction := affineObstruction g F
   map P Q h M N φ := affineWObstructionMap g F h φ
   map_local P M N f :=
@@ -787,7 +788,7 @@ situation `(x, A' → A)` is the image of `x` under the boundary map
 theorem exists_obstructionTheory [IsNoetherianRing Λ]
     (hF : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) :
     ∃ θ : ObstructionTheory B (Spec (.of Λ)) hS (sectionsFibredCategory g F B hS)
-        (Functor.IsFiberedInSets.isFiberedInGroupoids _),
+        (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids _),
       ∃ e : ∀ P, (θ.obstruction P).functor ≅ (affineObstruction g F P).functor,
         ∀ P t, (e P).hom.app t.kernelObj (θ.obs P t) = sectionsObstructionClass B hS g F hF P t :=
   ⟨sectionsObstructionTheory B hS g F hF, fun P => Iso.refl (affineObstruction g F P).functor,
@@ -798,3 +799,4 @@ end Theory
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

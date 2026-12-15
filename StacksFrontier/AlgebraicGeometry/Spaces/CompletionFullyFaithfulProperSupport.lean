@@ -27,19 +27,21 @@ theorem on formal functions in degree zero
 (`AlgebraicGeometry.Space.C1573.sectionsFormal_of_hasProperSupport`), and the last Stacks 08B6.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Systems
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -48,18 +50,18 @@ end Systems
 
 section Main
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (I : Ideal A)
 
-variable [Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
 
 end Main
 
 section Registered
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (I : Ideal A)
 
 /-- **Stacks 08B9, the bijection on morphisms.**  Let `A` be a Noetherian ring complete with
 respect to an ideal `I`, let `X` be an algebraic space with a morphism
@@ -77,15 +79,15 @@ quasi-compactness is used. -/
 finite type over Spec A, of which only local finite type is used"]
 theorem bijective_completionFunctor_map_of_isProperOver [IsNoetherianRing A] [IsAdicComplete I A]
     (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (F G : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F G : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
     (hcl : IsClosed
-        (supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F.obj) ∩
-      supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj G.obj)))
-    (hp : IsProperOver B (Spec (.of A)) hA X.property (schemeSpace (baseObject A B hA)).property
+        (supportOfSheaf B (AlgebraicGeometry.Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F.obj) ∩
+      supportOfSheaf B (AlgebraicGeometry.Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj G.obj)))
+    (hp : IsProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace (baseObject A B hA)).property
         f.hom hf _ hcl) :
     letI := C1573.fact_isLocallyNoetherian_of_baseObject X f hf
-    Function.Bijective ((completionFunctor B (Spec (.of A)) hA X.obj X.property
+    Function.Bijective ((completionFunctor B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
       (C1573.baseIdealSubmodule X.obj X.property I)
       (C1573.isQuasicoherentOnSite_baseIdealSubmodule (X := X.obj) (hX := X.property) I)).map
         (X := F) (Y := G)) :=
@@ -98,9 +100,9 @@ fully faithful. -/
 @[stacks 08B9 "in particular, the completion functor of 08B8 is fully faithful"]
 def completionFunctorProperOverFullyFaithful [IsNoetherianRing A] [IsAdicComplete I A]
     (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     letI := C1573.fact_isLocallyNoetherian_of_baseObject X f hf
-    (completionFunctorProperOver B (Spec (.of A)) hA X.obj
+    (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj
       (schemeSpace (baseObject A B hA)).obj X.property
           (schemeSpace (baseObject A B hA)).property f.hom hf
       (C1573.baseIdealSubmodule X.obj X.property I)
@@ -113,3 +115,4 @@ end Registered
 end AlgebraicGeometry.Space
 
 end
+end Stacks

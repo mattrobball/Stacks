@@ -78,8 +78,8 @@ theorem isIso_projectionFormulaMap_of_finiteType_of_isSepClosed
     (E : DerivedModules (ULift.{u + 1} (ZMod n)) X)
     (M : DerivedModules (ULift.{u + 1} (ZMod n)) (Spec (.of k))) :
     IsIso (projectionFormulaMap (ULift.{u + 1} (ZMod n)) f E M) := by
-  have : QuasiSeparated f := quasiSeparated_of_finiteType k f f
-  have hcd := Scheme.Hom.etaleCohomologicalDimension_lt_top_of_finiteType k f (𝟙 _) f
+  have : QuasiSeparated f := AlgebraicGeometry.Scheme.quasiSeparated_of_finiteType k f f
+  have hcd := AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_finiteType k f (𝟙 _) f
     (Category.comp_id f)
   exact isIso_projectionFormulaMap_of_isSepClosed _ k f hcd (isTorsion_ulift_zmod n) E M
 

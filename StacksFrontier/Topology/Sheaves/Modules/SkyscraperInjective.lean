@@ -30,6 +30,7 @@ functor preserving monomorphisms preserves injective objects: a lift of a morphi
 monomorphism `A_x ⟶ B_x`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -61,3 +63,4 @@ instance injective_skyscraperObj
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

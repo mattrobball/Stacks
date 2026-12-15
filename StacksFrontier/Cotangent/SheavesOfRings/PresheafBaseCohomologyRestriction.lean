@@ -44,13 +44,15 @@ disconnected `U` are larger than `Λ`.
 * [Stacks Project, Tag 08R2](https://stacks.math.columbia.edu/tag/08R2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -116,3 +118,4 @@ theorem isIso_presheafBaseHomologyRestrictionAdjoint (i : ℤ) {U V : Cᵒᵖ} (
 end CategoryTheory.Sheaf
 
 end
+end Stacks

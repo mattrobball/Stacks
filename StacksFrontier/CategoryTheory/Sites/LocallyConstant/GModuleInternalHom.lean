@@ -24,9 +24,10 @@ A morphism of continuous `G`-sets `S ⟶ Hom_ℤ(M, N)` is the same thing as an 
   pairings additive in the second variable.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u w
 
@@ -447,3 +448,4 @@ end ContinuousGAddCommGrp
 end CategoryTheory
 
 end
+end Stacks

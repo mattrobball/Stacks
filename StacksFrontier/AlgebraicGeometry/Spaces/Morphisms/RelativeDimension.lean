@@ -128,18 +128,20 @@ extension finite and the transcendence degree zero.
 * [Stacks Project, Tag 0ECY](https://stacks.math.columbia.edu/tag/0ECY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Relative dimension -/
 
 /-- The relative dimension of `f` at `x` is at most `d`: it has some value `e ≤ d`. -/
-abbrev HasRelativeDimensionLEAt (d : ℕ) (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasRelativeDimensionLEAt (d : ℕ) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (x : points B S hS F) : Prop :=
   ∃ e : ℕ, e ≤ d ∧ HasRelativeDimensionAt (e : ℕ∞) B S hS f x
@@ -147,26 +149,27 @@ abbrev HasRelativeDimensionLEAt (d : ℕ) (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- **Stacks 06LR, part (1).** A morphism of algebraic spaces has *relative dimension `≤ d`*
 if it has relative dimension `≤ d` at every point of its source. -/
 @[stacks 06LR "part (1): relative dimension at most d"]
-abbrev HasRelativeDimensionLE (d : ℕ) (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasRelativeDimensionLE (d : ℕ) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   ∀ x : points B S hS F, HasRelativeDimensionLEAt d B S hS f x
 
 /-- **Stacks 06LR, part (2).** A morphism of algebraic spaces has *relative dimension `d`* if
 it has relative dimension `d` at every point of its source. -/
 @[stacks 06LR "part (2): relative dimension d"]
-abbrev HasRelativeDimension (d : ℕ) (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasRelativeDimension (d : ℕ) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   ∀ x : points B S hS F, HasRelativeDimensionAt (d : ℕ∞) B S hS f x
 
 /-- A morphism of relative dimension `d` has relative dimension `≤ d`. -/
 theorem HasRelativeDimension.hasRelativeDimensionLE {d : ℕ} {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : HasRelativeDimension d B S hS f) : HasRelativeDimensionLE d B S hS f :=
   fun x => ⟨d, le_rfl, hf x⟩
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transcendence degree through a locally quasi-finite morphism of schemes -/
 
@@ -174,7 +177,7 @@ namespace AlgebraicGeometry
 every point of its source: the stalk map is quasi-finite, and the residue fields of the two
 stalks are the residue fields of their maximal ideals. -/
 theorem residueField_module_finite_of_locallyQuasiFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
     let _ := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (Y.residueField (f x)) (X.residueField x) := by
   let R : Type u := Y.presheaf.stalk (f x)
@@ -182,7 +185,7 @@ theorem residueField_module_finite_of_locallyQuasiFinite
   let φ : R →+* A := (f.stalkMap x).hom
   let : Algebra R A := φ.toAlgebra
   have : Algebra.QuasiFinite R A :=
-    RingHom.quasiFinite_algebraMap.mp (Scheme.Hom.quasiFiniteAt f x)
+    RingHom.quasiFinite_algebraMap.mp (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt f x)
   let p : Ideal R := IsLocalRing.maximalIdeal R
   let P : Ideal A := IsLocalRing.maximalIdeal A
   have : p.IsPrime := (IsLocalRing.maximalIdeal.isMaximal R).isPrime
@@ -229,7 +232,7 @@ theorem residueField_module_finite_of_locallyQuasiFinite
 same transcendence degree over the residue field at the image of `x` in `C`: the first is a
 finite extension of the second, so it contributes nothing to the tower. -/
 theorem trdeg_residueField_eq_of_locallyQuasiFinite
-    {A B C : Scheme.{u}} (p : A ⟶ B) (q : B ⟶ C) [LocallyQuasiFinite p] (x : A) :
+    {A B C : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ B) (q : B ⟶ C) [AlgebraicGeometry.LocallyQuasiFinite p] (x : A) :
     let _ : Algebra (C.residueField (q (p x))) (A.residueField x) :=
       ((p ≫ q).residueFieldMap x).hom.toAlgebra
     let _ : Algebra (C.residueField (q (p x))) (B.residueField (p x)) :=
@@ -246,7 +249,7 @@ theorem trdeg_residueField_eq_of_locallyQuasiFinite
     ext a
     change ((p ≫ q).residueFieldMap x).hom a =
       (p.residueFieldMap x).hom ((q.residueFieldMap (p x)).hom a)
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     rfl)
   have : Module.Finite K' L := residueField_module_finite_of_locallyQuasiFinite p x
   have : Algebra.IsAlgebraic K' L := Algebra.IsAlgebraic.of_finite K' L
@@ -258,8 +261,8 @@ namespace MorphismOfGerms
 locally quasi-finite morphism followed by a second morphism, its residue-field transcendence
 degree is that of the second morphism at the intermediate point. -/
 theorem hasResidueFieldTranscendenceDegree_comp_iff_of_locallyQuasiFinite (r : ℕ∞)
-    {A B C : Scheme.{u}} (h : A ⟶ C) (p : A ⟶ B) (q : B ⟶ C) (hh : h = p ≫ q)
-    [LocallyQuasiFinite p] (x : A) (y : B) (hy : p x = y) :
+    {A B C : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ C) (p : A ⟶ B) (q : B ⟶ C) (hh : h = p ≫ q)
+    [AlgebraicGeometry.LocallyQuasiFinite p] (x : A) (y : B) (hy : p x = y) :
     HasResidueFieldTranscendenceDegree r (ofSchemeHom h x) ↔
       HasResidueFieldTranscendenceDegree r (ofSchemeHom q y) := by
   subst hy hh
@@ -270,7 +273,7 @@ theorem hasResidueFieldTranscendenceDegree_comp_iff_of_locallyQuasiFinite (r : �
 
 /-- A germ of a morphism of schemes inducing a finite residue-field extension has
 residue-field transcendence degree zero. -/
-private theorem hasResidueFieldTranscendenceDegree_zero_of_finite {X Y : Scheme.{u}} (φ : X ⟶ Y)
+private theorem hasResidueFieldTranscendenceDegree_zero_of_finite {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y)
     (x : X) (hfin : letI := (φ.residueFieldMap x).hom.toAlgebra
       Module.Finite (Y.residueField (φ x)) (X.residueField x)) :
     HasResidueFieldTranscendenceDegree 0 (ofSchemeHom φ x) := by
@@ -291,7 +294,7 @@ end MorphismOfGerms
 /-- The local dimension of the fibre of a morphism of schemes through a point of its source
 only depends on that point. The statement cannot be obtained by rewriting, because the point of
 the fibre named by a point of the source depends on the base point. -/
-private theorem topologicalKrullDimAt_fiber_congr {X Y : Scheme.{u}} (f : X ⟶ Y) {x x' : X}
+private theorem topologicalKrullDimAt_fiber_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x x' : X}
     (h : x = x') :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       topologicalKrullDimAt (f.fiber (f x')) (f.asFiber x') := by
@@ -303,13 +306,13 @@ private theorem topologicalKrullDimAt_fiber_congr {X Y : Scheme.{u}} (f : X ⟶ 
 every point of its source has relative dimension `d` in the sense of part (3) of Tag 02NJ: a
 scheme locally of finite type over a field with constant local dimension `d` is
 equidimensional, and its dimension is the supremum of its local dimensions. -/
-private theorem relativeDimension_of_forall_topologicalKrullDimAt_fiber_eq {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] {d : ℕ}
+private theorem relativeDimension_of_forall_topologicalKrullDimAt_fiber_eq {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) :
     RelativeDimension f d := by
   intro s hs
-  have _ : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField s))
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField s))
     infer_instance
   have _ : Nonempty (f.fiber s) := hs
   have hlocal : ∀ w : f.fiber s, topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) :=
@@ -328,12 +331,12 @@ namespace Space
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_RelativeDimension
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_RelativeDimension
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_RelativeDimension B S hS).has_limit _
@@ -343,7 +346,7 @@ local instance (priority := high) hasPullback_presheaf_RelativeDimension
 /-- The residue-field transcendence degree holds on every étale chart at a point if and only if
 it holds on one given chart. -/
 private theorem holdsOnEveryEtaleChartAtPoint_hasResidueFieldTranscendenceDegree_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (r : ℕ∞)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (r : ℕ∞)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G} {x : points B S hS F}
     (c : EtaleChartAtPoint B S hS f x) :
     HoldsOnEveryEtaleChartAtPoint B S hS
@@ -361,7 +364,7 @@ compatible étale charts the first morphism becomes a locally quasi-finite morph
 which contributes a finite residue-field extension and so no transcendence degree. -/
 @[stacks 06RX]
 theorem hasTranscendenceDegreeAt_comp_iff_of_isLocallyQuasiFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -378,7 +381,7 @@ theorem hasTranscendenceDegreeAt_comp_iff_of_isLocallyQuasiFinite
   subst hαu
   set T := BigFppfOver.toScheme B S hS
   let pV := FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map α) p
-  let t : Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
+  let t : AlgebraicGeometry.Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
   let c₁ := etaleChartAtPointOfId B S hS U W (α ≫ β) p t
   let c₂ := etaleChartAtPointOfId B S hS V W β pV t
   change HoldsOnEveryEtaleChartAtPoint B S hS
@@ -389,7 +392,7 @@ theorem hasTranscendenceDegreeAt_comp_iff_of_isLocallyQuasiFinite
       (pV.class B S hS (yoneda.obj V))
   rw [holdsOnEveryEtaleChartAtPoint_hasResidueFieldTranscendenceDegree_iff B S hS r c₁,
     holdsOnEveryEtaleChartAtPoint_hasResidueFieldTranscendenceDegree_iff B S hS r c₂]
-  have hlqf : LocallyQuasiFinite (T.map α) := (hf U V a b α haEt hbEt hcommF).2
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite (T.map α) := (hf U V a b α haEt hbEt hcommF).2
   have hy : (T.map α) ((T.map p.value) t) = (T.map pV.value) t := by
     change (T.map α) ((T.map p.value) t) = (T.map (p.value ≫ α)) t
     rw [Functor.map_comp]
@@ -407,15 +410,15 @@ The Jacobson hypothesis is the étale-local property of Tag 03E6 for `JacobsonSp
 out as one surjective étale atlas by a Jacobson scheme. -/
 @[stacks 0ECY]
 theorem hasTranscendenceDegreeAt_zero_of_isFiniteTypePoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
     (hJac : ∃ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj V))
     (x : points B S hS X) (hx : IsFiniteTypePoint B S hS X x) :
     HasTranscendenceDegreeAt B S hS f x 0 := by
@@ -446,9 +449,9 @@ theorem hasTranscendenceDegreeAt_zero_of_isFiniteTypePoint
   have hcomm : yoneda.map h ≫ b = aX ≫ f := by
     simp only [h, aX, Functor.map_preimage, Category.assoc, hsqcond]
   have haXEt : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf aX :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf aX :=
     presheaf_etale_of_isEtale B S hS (isEtale_comp B S hS haEt hpEt)
-  have _ : LocallyOfFiniteType (T.map h) := hf U V aX b h haXEt hbEt hcomm
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map h) := hf U V aX b h haXEt hbEt hcomm
   let c : EtaleChartAtPoint B S hS f x :=
     { U := U
       V := V
@@ -498,11 +501,11 @@ chart morphism is then Tag 0AFE, and its two sides are the dimensions of the two
 spaces at the corresponding points, by the chart independence of Tag 04N5. -/
 @[stacks 0AFH]
 theorem dimensionAtPoint_eq_add_of_hasRelativeDimension
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (_hNX : HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (_hNX : HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (f : X ⟶ Y) (hflat : IsFlat B S hS f) (hft : IsLocallyOfFiniteType B S hS f)
     {d : ℕ} (hdim : HasRelativeDimension d B S hS f) (x : points B S hS X) :
     dimensionAtPoint B S hS X hX x =
@@ -513,10 +516,10 @@ theorem dimensionAtPoint_eq_add_of_hasRelativeDimension
   obtain ⟨V, b, hbSurj, hbEtale, hVnoeth⟩ := hNY
   obtain ⟨U, a, α, hsq, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have _ : IsLocallyNoetherian (T.obj V) := hVnoeth
-  have _ : LocallyOfFiniteType (T.map α) := hft U V a b α haEtale hbEtale hsq.symm
-  have _ : IsLocallyNoetherian (T.obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map α)
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) := hVnoeth
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := hft U V a b α haEtale hbEtale hsq.symm
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map α)
   have _ : _root_.AlgebraicGeometry.Flat (T.map α) :=
     hflat U V a b α haEtale hbEtale hsq.symm
   -- the chart morphism has relative dimension `d` in the scheme sense
@@ -554,3 +557,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

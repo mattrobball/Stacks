@@ -39,23 +39,25 @@ one passes to `Ri_*E`.
 * [Stacks Project, Lemma 20.47.4 (Tag 08DN)](https://stacks.math.columbia.edu/tag/08DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open scoped ZeroObject
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-! ### The opens of a subspace -/
 
 /-- **The opens of a subspace are cut out by the opens of the ambient space.** If the underlying
 continuous map of a morphism of ringed spaces `i : Z ⟶ X` is inducing, then every open `V` of `Z`
 is the preimage of an open of `X`. -/
-public theorem exists_opens_preimage_eq {Z : RingedSpace.{u, u}} (i : Z ⟶ X)
+public theorem exists_opens_preimage_eq {Z : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
     (hi : Topology.IsInducing i.hom.base) (V : Opens Z.carrier) :
     ∃ U : Opens X.carrier, (Opens.map i.hom.base).obj U = V := by
   obtain ⟨t, ht, hts⟩ := hi.isOpen_iff.mp V.isOpen
@@ -89,7 +91,7 @@ public theorem isPseudoCoherentComplexFrom_of_isZero_homology_ge
 
 section PushforwardComplex
 
-variable {Z : RingedSpace.{u, u}} (i : Z ⟶ X)
+variable {Z : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
 
 /-- For a closed embedding `i`, the pushforward `i_*` of a complex of `𝒪_Z`-modules has
 vanishing cohomology in every degree where the cohomology of the complex vanishes. -/
@@ -105,7 +107,7 @@ end PushforwardComplex
 variable [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- The cohomology of the chosen complex representing `E` vanishes where that of `E` does. -/
-private theorem isZero_homology_objPreimage {Y : RingedSpace.{u, u}}
+private theorem isZero_homology_objPreimage {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] (E : DerivedCategory (OXMod.{u, u} Y)) (j : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj E)) :
     IsZero ((DerivedCategory.Q.objPreimage E).homology j) :=
@@ -158,7 +160,7 @@ and let `E` be an `m`-pseudo-coherent object of `D(𝒪_Z)`. Then every point of
 neighbourhood of the form `i⁻¹U` for `U` open in `Y` on which `E` has no cohomology in high
 degrees. -/
 public theorem exists_opens_isZero_homology_gt_derivedRestrict_preimage
-    {Y Z : RingedSpace.{u, u}} (i : Z ⟶ Y) (hi : Topology.IsInducing i.hom.base)
+    {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ Y) (hi : Topology.IsInducing i.hom.base)
     [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
     [∀ V : Opens Z.carrier,
       HasDerivedCategory.{d'} (OXMod.{u, u} (Z.restrict V.isOpenEmbedding))]
@@ -176,7 +178,7 @@ public theorem exists_opens_isZero_homology_gt_derivedRestrict_preimage
 
 section Pushforward
 
-variable {Z : RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
+variable {Z : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
 
 /-- For a closed embedding `i`, the cohomology `H^j(Ri_*E) = i_*H^j(E)` vanishes in every degree
 `j` where `H^j(E)` does. -/
@@ -208,3 +210,4 @@ end Pushforward
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

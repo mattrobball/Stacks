@@ -96,9 +96,9 @@ modules is `Φ` applied to its underlying morphism of sheaves of sets. This is a
 an isomorphism: the inverse-image module is built so that its sections *are* the sections of
 `Φ` applied to the underlying sheaf of sets. -/
 lemma moduleSheafFunctor_map_pullbackModuleMap (φ : G ⟶ G') :
-    (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map (pullbackModuleMap J Φ O φ) =
-      Φ.map ((moduleSheafFunctor O).map φ) :=
-  hom_ext_sections fun _ _ => rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map (pullbackModuleMap J Φ O φ) =
+      Φ.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] in
 /-- The inverse image of a locally surjective morphism of sheaves of modules is locally
@@ -107,9 +107,9 @@ surjective morphisms. -/
 theorem isLocallySurjective_pullbackModuleMap
     (hΦ : ∀ {A B : Sheaf K (Type ww')} (ψ : A ⟶ B), Sheaf.IsLocallySurjective ψ →
       Sheaf.IsLocallySurjective (Φ.map ψ))
-    (φ : G ⟶ G') (hφ : Sheaf.IsLocallySurjective ((moduleSheafFunctor O).map φ)) :
+    (φ : G ⟶ G') (hφ : Sheaf.IsLocallySurjective ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ)) :
     Sheaf.IsLocallySurjective
-      ((moduleSheafFunctor (pullbackRingSheaf J Φ O)).map (pullbackModuleMap J Φ O φ)) := by
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map (pullbackModuleMap J Φ O φ)) := by
   rw [moduleSheafFunctor_map_pullbackModuleMap]
   exact hΦ _ hφ
 
@@ -141,7 +141,7 @@ end Stacks.Sheaves.ToposPullback
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe ww vv uu vv' uu'
 
@@ -167,7 +167,7 @@ end Stacks.Sheaves.ToposPullback
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v₁ v₂ u₁ u₂
 

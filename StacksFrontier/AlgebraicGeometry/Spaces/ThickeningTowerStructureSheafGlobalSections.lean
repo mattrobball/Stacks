@@ -21,15 +21,17 @@ is the case `U = X` of the defining property of the structure sheaf in Stacks 0D
   terminal chart are `lim Γ(Xₙ, 𝒪)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (e : F ≅ yoneda.obj V)
   (T : ThickeningTower ((BigFppfOver.toScheme B S hS).obj V))
 
@@ -59,38 +61,38 @@ theorem isIso_lift_terminalChart_hom (n : ℕ) :
   have ht : IsTerminal ((T.lift n).obj ((representedChartEtale e).obj
       (representedTerminalChart e))) :=
     IsTerminal.isTerminalObj (T.lift n) _ (Stacks.EtaleCohomology.isTerminalOfIsIsoHom _)
-  have hX : IsIso (Scheme.Etale.mk (𝟙 (T.stage.obj n))).hom :=
+  have hX : IsIso (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (T.stage.obj n))).hom :=
     inferInstanceAs (IsIso (𝟙 (T.stage.obj n)))
   let i := ht.uniqueUpToIso (Stacks.EtaleCohomology.isTerminalOfIsIsoHom
-    (Scheme.Etale.mk (𝟙 (T.stage.obj n))))
-  have hw : i.hom.left ≫ (Scheme.Etale.mk (𝟙 (T.stage.obj n))).hom =
+    (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (T.stage.obj n))))
+  have hw : i.hom.left ≫ (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (T.stage.obj n))).hom =
       ((T.lift n).obj ((representedChartEtale e).obj (representedTerminalChart e))).hom :=
     MorphismProperty.Over.w i.hom
   have : IsIso i.hom.left :=
-    inferInstanceAs (IsIso ((Scheme.Etale.forget _ ⋙ Over.forget _).map i.hom))
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _).map i.hom))
   rw [← hw]
   infer_instance
 
 /-- The inverse system of the discrete rings `Γ(Xₙ, 𝒪)` of the stages of the tower. -/
 noncomputable abbrev stageTopRings : ℕᵒᵖ ⥤ TopCommRingCat.{u + 1} :=
-  T.stage.op ⋙ Scheme.Γ ⋙ TopCommRingCat.discreteULiftFunctor.{u + 1}
+  T.stage.op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ TopCommRingCat.discreteULiftFunctor.{u + 1}
 
 /-- The comparison of the stages `Xₙ` with the lifts `Vₙ` of the terminal chart, on rings of
 functions: restriction along the isomorphisms `Vₙ ⟶ Xₙ`. -/
-noncomputable def stageTopRingsToTerminal (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+noncomputable def stageTopRingsToTerminal (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     stageTopRings T ⟶ towerTopRingsSystem e T ⋙
       (evaluation _ _).obj (op (representedTerminalAffineChart e hV)) :=
   NatTrans.ofOpSequence
-    (fun n ↦ TopCommRingCat.discreteULiftFunctor.{u + 1}.map (Scheme.Γ.map
+    (fun n ↦ TopCommRingCat.discreteULiftFunctor.{u + 1}.map (AlgebraicGeometry.Scheme.Γ.map
       ((T.lift n).obj ((representedChartEtale e).obj (representedTerminalChart e))).hom.op))
     (fun n ↦ by
       let W₀ := (representedChartEtale e).obj (representedTerminalChart e)
       let D := TopCommRingCat.discreteULiftFunctor.{u + 1}
-      have h := congrArg (fun f ↦ D.map (Scheme.Γ.map f.op)) (T.transition_hom n W₀)
+      have h := congrArg (fun f ↦ D.map (AlgebraicGeometry.Scheme.Γ.map f.op)) (T.transition_hom n W₀)
       simp only [op_comp, Functor.map_comp] at h
-      change D.map (Scheme.Γ.map (T.stage.map (homOfLE (Nat.le_succ n))).op) ≫
-          D.map (Scheme.Γ.map ((T.lift n).obj W₀).hom.op) =
-        D.map (Scheme.Γ.map ((T.lift (n + 1)).obj W₀).hom.op) ≫
+      change D.map (AlgebraicGeometry.Scheme.Γ.map (T.stage.map (homOfLE (Nat.le_succ n))).op) ≫
+          D.map (AlgebraicGeometry.Scheme.Γ.map ((T.lift n).obj W₀).hom.op) =
+        D.map (AlgebraicGeometry.Scheme.Γ.map ((T.lift (n + 1)).obj W₀).hom.op) ≫
           D.map (((towerRingsSystem e T).map (homOfLE (Nat.le_succ n)).op).app
             (op (representedTerminalAffineChart e hV)))
       rw [towerRingsSystem_map_succ]
@@ -98,18 +100,18 @@ noncomputable def stageTopRingsToTerminal (hV : IsAffine ((BigFppfOver.toScheme 
 
 /-- The comparison `stageTopRingsToTerminal` of the rings `Γ(Xₙ, 𝒪)` with the rings of functions of
 the lifts `Vₙ` of the terminal chart is an isomorphism. -/
-instance isIso_stageTopRingsToTerminal (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+instance isIso_stageTopRingsToTerminal (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     IsIso (stageTopRingsToTerminal e T hV) := by
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun n ↦ ?_
   have := isIso_lift_terminalChart_hom e T n.unop
   exact (TopCommRingCat.discreteULiftFunctor.{u + 1}.mapIso
-    (Scheme.Γ.mapIso (asIso ((T.lift n.unop).obj
+    (AlgebraicGeometry.Scheme.Γ.mapIso (asIso ((T.lift n.unop).obj
       ((representedChartEtale e).obj (representedTerminalChart e))).hom).op)).isIso_hom
 
 /-- **The global sections of `W ↦ lim Γ(Wₙ, 𝒪)` are `lim Γ(Xₙ, 𝒪)`**, the inverse limit of the
 discrete rings of functions of the stages of the tower, as a topological ring. -/
 noncomputable def towerStructureSheafAffineGlobalSectionsIso (hF : IsAlgebraicSpace B S hS F)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     (towerStructureSheafAffine e T hF).obj.obj (op (representedTerminalAffineChart e hV)) ≅
       limit (stageTopRings T) :=
   towerStructureSheafAffineSectionsIso e T hF _ ≪≫
@@ -118,7 +120,7 @@ noncomputable def towerStructureSheafAffineGlobalSectionsIso (hF : IsAlgebraicSp
 /-- **The sections of `AlgebraicGeometry.Space.towerStructureSheaf` over the terminal chart are
 `lim Γ(Xₙ, 𝒪)`.** -/
 noncomputable def towerStructureSheafGlobalSectionsIso (hF : IsAlgebraicSpace B S hS F)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     (towerStructureSheaf e T hF).obj.obj (op (representedTerminalChart e)) ≅
       limit (stageTopRings T) :=
   ((sheafToPresheaf _ _).mapIso (towerStructureSheafRestrictionIso e T hF)).app
@@ -128,3 +130,4 @@ noncomputable def towerStructureSheafGlobalSectionsIso (hF : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

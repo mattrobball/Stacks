@@ -44,6 +44,7 @@ hypothesis applied there produces the required factorisation.
 * [The Stacks Project, Lemma 10.127.3 (00QO)](https://stacks.math.columbia.edu/tag/00QO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -66,7 +67,7 @@ private noncomputable def specCone {R : CommRingCat.{u}} (A : Λ ⥤ Under R) (c
 
 private noncomputable def isLimitMapSpecCone {S : Scheme.{u}} (φ : Spec R ⟶ S) (hc : IsColimit c) :
     IsLimit ((Over.map φ).mapCone (specCone A c)) := by
-  haveI : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  haveI : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have : PreservesLimitsOfShape Λᵒᵖ (Over.map φ) := by
     have : PreservesLimitsOfShape Λᵒᵖ (Over.map φ ⋙ Over.forget S) :=
       preservesLimitsOfShape_of_natIso (Over.mapForget φ).symm
@@ -250,3 +251,4 @@ public theorem locallyOfFinitePresentation_of_affineLimit_surjective
 end AlgebraicGeometry
 
 end
+end Stacks

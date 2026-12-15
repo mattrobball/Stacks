@@ -49,9 +49,10 @@ and `M / gM` is Cohen-Macaulay with the images of `f₁, …, f_{d-1}` forming a
   `depth M ≤ dim (R/p)` for every associated prime `p` of a finite nonzero module `M`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Module RingTheory.Sequence Pointwise in
+open _root_.Module RingTheory.Sequence Pointwise in
 /-- `(M ⧸ ⟨a⟩•⊤) ⧸ ofList l•⊤` has the `ofList l` part as the image of `ofList(a::l)•⊤`. -/
 theorem map_ofList_cons {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] (a : R)
     (l : List R) :
@@ -94,7 +95,7 @@ noncomputable def consQuotEquiv {R : Type*} [CommRing R] {M : Type*} [AddCommGro
   (Submodule.quotEquivOfEq _ _ (map_ofList_cons a l).symm).trans
     (Submodule.quotientQuotientEquivQuotient _ _ (span_singleton_smul_top_le_ofList_cons a l))
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (Stacks 00N4.) The quotient of a Cohen–Macaulay module by an `M`-regular sequence
 `rs ⊆ m` is Cohen–Macaulay, by induction on `rs` via
 `isCohenMacaulay_quotSMulTop_of_isSMulRegular`. -/
@@ -103,7 +104,7 @@ theorem isCohenMacaulay_quotient_ofList {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (rs : List R) :
     ∀ {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M],
       IsCohenMacaulayModule R M →
-        IsRegular M rs →
+        RingTheory.Sequence.IsRegular M rs →
         (∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) →
         IsCohenMacaulayModule R (M ⧸ Ideal.ofList rs • (⊤ : Submodule R M)) := by
   induction rs with
@@ -127,7 +128,7 @@ theorem isCohenMacaulay_quotient_ofList {R : Type*} [CommRing R] [IsLocalRing R]
     have heqv : QuotSMulTop a M ≃ₗ[R] Mq :=
       Submodule.quotEquivOfEq _ _ (Submodule.ideal_span_singleton_smul a ⊤).symm
     have hCMq' : IsCohenMacaulayModule R Mq := isCohenMacaulay_of_linearEquiv heqv hCMq
-    have hlreg' : IsRegular Mq l := isRegular_of_linearEquiv heqv l hlreg
+    have hlreg' : RingTheory.Sequence.IsRegular Mq l := isRegular_of_linearEquiv heqv l hlreg
     have hIH : IsCohenMacaulayModule R (Mq ⧸ Ideal.ofList l • (⊤ : Submodule R Mq)) :=
       IH hCMq' hlreg' hlmem
     exact isCohenMacaulay_of_linearEquiv (consQuotEquiv a l) hIH
@@ -175,11 +176,11 @@ noncomputable def appendQuotEquiv {R : Type*} [CommRing R] {M : Type*} [AddCommG
   (Submodule.quotEquivOfEq _ _ (map_ofList_append p rest).symm).trans
     (Submodule.quotientQuotientEquivQuotient _ _ (ofList_smul_top_le_ofList_append p rest))
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- A prefix of an `M`-regular sequence is `M`-regular (properness from full sequence). -/
 theorem isRegular_prefix_append {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
-    (p rest : List R) (hf : IsRegular M (p ++ rest)) : IsRegular M p := by
-  rw [isRegular_iff] at hf ⊢
+    (p rest : List R) (hf : RingTheory.Sequence.IsRegular M (p ++ rest)) : RingTheory.Sequence.IsRegular M p := by
+  rw [RingTheory.Sequence.isRegular_iff] at hf ⊢
   obtain ⟨hw, hprop⟩ := hf
   rw [isWeaklyRegular_append_iff] at hw
   refine ⟨hw.left, ?_⟩
@@ -191,7 +192,7 @@ theorem isRegular_prefix_append {R : Type*} [CommRing R] {M : Type*} [AddCommGro
     simp only [Set.mem_ofPred_eq, List.mem_append]; exact Or.inl hx
   exact le_antisymm (hpeq.trans_le (Submodule.smul_mono_left hle)) le_top
 
-open Module in
+open _root_.Module in
 /-- `Supp(M ⧸ ofList p•⊤) ∩ V(g) = Supp(M) ∩ zeroLocusCons g p`. -/
 @[ega "0 1.7.5" "partial",
   ega "III 2.6.2.5" "special case",
@@ -209,24 +210,24 @@ theorem support_quotient_inter_eq {R : Type*} [CommRing R] {M : Type*} [AddCommG
     PrimeSpectrum.zeroLocus_union, Set.union_comm,
     show (insert g {x | x ∈ p} : Set R) = {g} ∪ {x | x ∈ p} from rfl]
 
-open Module RingTheory.Sequence Pointwise in
+open _root_.Module RingTheory.Sequence Pointwise in
 /-- (Reordering bridge for (b2).) If `p` is `M`-regular (entries in `m`) and `g ∈ m` is
 regular on `M ⧸ ofList p•⊤`, then `p` is regular on `M ⧸ ⟨g⟩•⊤`. Proof: `p ++ [g]` is
 `M`-regular (append + properness), reorder to `g :: p` (Stacks 00LJ), peel `g`. -/
 @[ega "IV 19.5.3" "c) ⇒ a), special case"]
 theorem isRegular_quotient_span_of_isSMulRegular_quotient {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] (g : R)
-    (hg : g ∈ IsLocalRing.maximalIdeal R) (p : List R) (hpreg : IsRegular M p)
+    (hg : g ∈ IsLocalRing.maximalIdeal R) (p : List R) (hpreg : RingTheory.Sequence.IsRegular M p)
     (hQreg : IsSMulRegular (M ⧸ Ideal.ofList p • (⊤ : Submodule R M)) g) :
-    IsRegular (M ⧸ Ideal.span {g} • (⊤ : Submodule R M)) p := by
+    RingTheory.Sequence.IsRegular (M ⧸ Ideal.span {g} • (⊤ : Submodule R M)) p := by
   have hNTQ : Nontrivial (M ⧸ Ideal.ofList p • (⊤ : Submodule R M)) :=
     (Submodule.Quotient.nontrivial_iff).mpr (Ne.symm hpreg.top_ne_smul)
-  have hQg : IsRegular (M ⧸ Ideal.ofList p • (⊤ : Submodule R M)) [g] := by
+  have hQg : RingTheory.Sequence.IsRegular (M ⧸ Ideal.ofList p • (⊤ : Submodule R M)) [g] := by
     rw [show ([g] : List R) = g :: [] from rfl, RingTheory.Sequence.isRegular_cons_iff]
     have : Nontrivial (QuotSMulTop g (M ⧸ Ideal.ofList p • (⊤ : Submodule R M))) :=
       nontrivial_quotSMulTop_of_mem_maximalIdeal _ hg
     exact ⟨hQreg, IsRegular.nil R _⟩
-  have hpg : IsRegular M (p ++ [g]) := by
+  have hpg : RingTheory.Sequence.IsRegular M (p ++ [g]) := by
     rw [RingTheory.Sequence.isRegular_iff]
     refine ⟨?_, ?_⟩
     · rw [isWeaklyRegular_append_iff]
@@ -240,7 +241,7 @@ theorem isRegular_quotient_span_of_isSMulRegular_quotient {R : Type*} [CommRing 
         (appendQuotEquiv p [g]).symm.toEquiv.nontrivial
       exact Ne.symm ((Submodule.Quotient.nontrivial_iff).mp hNTfinal)
   have hperm : (p ++ [g]).Perm (g :: p) := by simp
-  have hgp : IsRegular M (g :: p) := IsLocalRing.isRegular_of_perm hpg hperm
+  have hgp : RingTheory.Sequence.IsRegular M (g :: p) := IsLocalRing.isRegular_of_perm hpg hperm
   rw [RingTheory.Sequence.isRegular_cons_iff] at hgp
   have heqv : QuotSMulTop g M ≃ₗ[R] (M ⧸ Ideal.span {g} • (⊤ : Submodule R M)) :=
     Submodule.quotEquivOfEq _ _ (Submodule.ideal_span_singleton_smul g ⊤).symm
@@ -453,8 +454,8 @@ and it cannot be extended: there is no `g ∈ m` such that `gs ++ [g]` is again 
 `M`-regular sequence. -/
 def IsMaximalRegularSequence (R : Type*) [CommRing R] [IsLocalRing R]
     (M : Type*) [AddCommGroup M] [Module R M] (gs : List R) : Prop :=
-  (∀ g ∈ gs, g ∈ maximalIdeal R) ∧ IsRegular M gs ∧
-    ¬ ∃ g ∈ maximalIdeal R, IsRegular M (gs ++ [g])
+  (∀ g ∈ gs, g ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular M gs ∧
+    ¬ ∃ g ∈ maximalIdeal R, RingTheory.Sequence.IsRegular M (gs ++ [g])
 
 /-! ### Supporting lemmas -/
 
@@ -710,7 +711,7 @@ theorem reg_seq_len_le_krullDim_zeroLocus
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (p : Ideal R) (hp : p ∈ associatedPrimes R M)
-    (rs : List R) (hmem : ∀ r ∈ rs, r ∈ maximalIdeal R) (hreg : IsRegular M rs) :
+    (rs : List R) (hmem : ∀ r ∈ rs, r ∈ maximalIdeal R) (hreg : RingTheory.Sequence.IsRegular M rs) :
     (rs.length : WithBot ℕ∞) ≤ Order.krullDim (PrimeSpectrum.zeroLocus (p : Set R)) := by
   induction rs generalizing M p with
   | nil =>
@@ -761,3 +762,4 @@ theorem depth_le_krullDim_zeroLocus_of_mem_associatedPrimes
   exact_mod_cast h
 
 end
+end Stacks

@@ -52,32 +52,34 @@ the one for a point of the image, which is what the source's proof produces: it 
 * [Stacks Project, Tag 0FKY](https://stacks.math.columbia.edu/tag/0FKY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.FiniteFreeAlgebra
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y X : Scheme.{u}} (f : Y ⟶ X)
+variable {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- The canonical base change of a morphism along the lower edge of a cartesian square is
 syntomic as soon as the left edge of the square is: the two are isomorphic. -/
-private theorem syntomic_pullback_snd_of_isPullback {V U Yd Xd : Scheme.{u}} {fU : V ⟶ U}
+private theorem syntomic_pullback_snd_of_isPullback {V U Yd Xd : AlgebraicGeometry.Scheme.{u}} {fU : V ⟶ U}
     {π : Yd ⟶ Xd} {g : U ⟶ Xd} {q : V ⟶ Yd} (hsq : IsPullback q fU π g)
     (h : Syntomic fU) : Syntomic (pullback.snd π g) := by
-  have hrespects : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty Scheme.{u}) :=
+  have hrespects : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine (MorphismProperty.cancel_left_of_respectsIso
-    (@Syntomic : MorphismProperty Scheme.{u}) hsq.isoPullback.hom _).mp ?_
+    (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) hsq.isoPullback.hom _).mp ?_
   rwa [hsq.isoPullback_hom_snd]
 
 /-- **Stacks Project, Tag 0FL4**, with the cartesian square written over `X_d`. For a finite
 syntomic `f : Y ⟶ X` and a point `x` of `X` in the image of `f` there are `d ≥ 1`, an open
 `U ∋ x` and a morphism `U ⟶ U_d` to the open subscheme of Tag 0FL0 such that `f⁻¹(U) ⟶ U` is the
 base change of `π_d` along `U ⟶ U_d ⊂ X_d`. -/
-theorem exists_isPullback_universalFamily (hf : IsFinite f ∧ Syntomic f) (x : X)
+theorem exists_isPullback_universalFamily (hf : AlgebraicGeometry.IsFinite f ∧ Syntomic f) (x : X)
     (hx : ∃ y : Y, f.base y = x) :
     ∃ (d : ℕ) (_ : NeZero d) (U : X.Opens) (_ : x ∈ U)
       (gU : U.toScheme ⟶ (universalSyntomicOpen.{u} d).toScheme)
@@ -90,47 +92,47 @@ theorem exists_isPullback_universalFamily (hf : IsFinite f ∧ Syntomic f) (x : 
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mpr
       ⟨hf.1, h3.1.1.2, h3.1.2⟩
   obtain ⟨U, hU, hxU, d, hd, b, hb⟩ := exists_isAffineOpen_basis_one f x hx
-  have hVY : IsAffineOpen (f ⁻¹ᵁ U) := IsAffineHom.isAffine_preimage U hU
+  have hVY : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := AlgebraicGeometry.IsAffineHom.isAffine_preimage U hU
   obtain ⟨φ, Φ, hpush⟩ :=
     isPushout_universalFamily_of_basis_one (f.app U) (universalAlgebraStructure d) b hb
-  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ hpush
-  have hsq : IsPullback (hVY.isoSpec.hom ≫ Spec.map Φ) (f ∣_ U)
+  have hpb := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush
+  have hsq : IsPullback (hVY.isoSpec.hom ≫ AlgebraicGeometry.Spec.map Φ) (f ∣_ U)
       (universalFamily.{u} d (universalAlgebraStructure d))
-      (hU.isoSpec.hom ≫ Spec.map φ) := by
+      (hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ) := by
     refine hpb.of_iso' hVY.isoSpec (Iso.refl _) hU.isoSpec (Iso.refl _) (by simp) ?_
       (by simp only [Iso.refl_hom, Category.id_comp]; rfl) (by simp)
-    simpa only [IsAffineOpen.isoSpec_hom] using Scheme.Opens.toSpecΓ_naturality f U
+    simpa only [AlgebraicGeometry.IsAffineOpen.isoSpec_hom] using AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality f U
   have hbc : MorphismProperty.IsStableUnderBaseChange
-      (@Syntomic : MorphismProperty Scheme.{u}) := syntomic_isStableUnderBaseChange
-  have hsynU : Syntomic (f ∣_ U) := hbc.of_isPullback (isPullback_morphismRestrict f U).flip hf.2
+      (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) := syntomic_isStableUnderBaseChange
+  have hsynU : Syntomic (f ∣_ U) := hbc.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip hf.2
   obtain ⟨gU, hgU⟩ := (factorsThrough_universalSyntomicOpen_iff.{u} d U.toScheme
-    (hU.isoSpec.hom ≫ Spec.map φ)).mpr (syntomic_pullback_snd_of_isPullback hsq hsynU)
-  refine ⟨d, hd, U, hxU, gU, hVY.isoSpec.hom ≫ Spec.map Φ, ?_⟩
+    (hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ)).mpr (syntomic_pullback_snd_of_isPullback hsq hsynU)
+  refine ⟨d, hd, U, hxU, gU, hVY.isoSpec.hom ≫ AlgebraicGeometry.Spec.map Φ, ?_⟩
   rwa [hgU]
 
 /-- Restricting a cartesian square along an open subscheme of the lower right corner: if the
 square over `X_d` is cartesian and its lower edge factors through an open `U_d`, then the square
 over `U_d`, with upper right corner the preimage of `U_d`, is cartesian. -/
-private theorem exists_isPullback_restrict_of_isPullback {V U Yd Xd : Scheme.{u}} (fU : V ⟶ U)
+private theorem exists_isPullback_restrict_of_isPullback {V U Yd Xd : AlgebraicGeometry.Scheme.{u}} (fU : V ⟶ U)
     (π : Yd ⟶ Xd) (Ud : Xd.Opens) (gU : U ⟶ Ud.toScheme) (q : V ⟶ Yd)
     (hsq : IsPullback q fU π (gU ≫ Ud.ι)) :
     ∃ q' : V ⟶ (π ⁻¹ᵁ Ud).toScheme, IsPullback q' fU (π ∣_ Ud) gU := by
   have hrange : Set.range q.base ⊆ Set.range (π ⁻¹ᵁ Ud).ι.base := by
-    rw [Scheme.Opens.range_ι, Set.range_subset_iff]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, Set.range_subset_iff]
     intro z
     change π.base (q.base z) ∈ Ud
     have hw : π.base (q.base z) = Ud.ι.base (gU.base (fU.base z)) := by
-      simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : V ⟶ Xd => k.base z) hsq.w
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : V ⟶ Xd => k.base z) hsq.w
     rw [hw]
     exact (gU.base (fU.base z)).property
-  have hfac : IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange ≫ (π ⁻¹ᵁ Ud).ι = q :=
-    IsOpenImmersion.lift_fac _ _ _
-  refine ⟨IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange, ?_⟩
-  have hp : fU ≫ gU = IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange ≫ (π ∣_ Ud) := by
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange ≫ (π ⁻¹ᵁ Ud).ι = q :=
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange, ?_⟩
+  have hp : fU ≫ gU = AlgebraicGeometry.IsOpenImmersion.lift (π ⁻¹ᵁ Ud).ι q hrange ≫ (π ∣_ Ud) := by
     rw [← cancel_mono Ud.ι]
-    rw [Category.assoc, Category.assoc, morphismRestrict_ι, reassoc_of% hfac]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, reassoc_of% hfac]
     exact hsq.w.symm
-  refine (IsPullback.of_bot ?_ hp (isPullback_morphismRestrict π Ud)).flip
+  refine (IsPullback.of_bot ?_ hp (AlgebraicGeometry.isPullback_morphismRestrict π Ud)).flip
   rw [hfac]
   exact hsq.flip
 
@@ -144,7 +146,7 @@ cartesian middle square over the restriction of `π_d` of Example 0FKZ to `V_d =
 point outside the image of `f` is excluded, and must be: the local rank of `f` there is `0`, \
 whereas Example 0FKZ has `d ≥ 1`, so `π_d` is surjective and no base change of it along a \
 morphism out of a nonempty `U` has empty fibres."]
-theorem exists_isPullback_universalFamily_restrict (hf : IsFinite f ∧ Syntomic f) (x : X)
+theorem exists_isPullback_universalFamily_restrict (hf : AlgebraicGeometry.IsFinite f ∧ Syntomic f) (x : X)
     (hx : ∃ y : Y, f.base y = x) :
     ∃ (d : ℕ) (_ : NeZero d) (U : X.Opens) (_ : x ∈ U)
       (gU : U.toScheme ⟶ (universalSyntomicOpen.{u} d).toScheme)
@@ -161,12 +163,12 @@ theorem exists_isPullback_universalFamily_restrict (hf : IsFinite f ∧ Syntomic
 /-- The complementary case of Tag 0FL4: a point of the target outside the image of a finite
 morphism has an open neighbourhood whose preimage is empty, so that there the fibre of `f` is
 empty and no base change of a universal family of rank `d ≥ 1` can describe it. -/
-theorem exists_eq_bot_preimage_of_notMem_range [IsFinite f] (x : X)
+theorem exists_eq_bot_preimage_of_notMem_range [AlgebraicGeometry.IsFinite f] (x : X)
     (hx : ¬ ∃ y : Y, f.base y = x) :
     ∃ U : X.Opens, x ∈ U ∧ f ⁻¹ᵁ U = ⊥ := by
-  have : IsIntegralHom f := ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mp ‹_›).1
-  have : UniversallyClosed f :=
-    IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp inferInstance |>.1
+  have : AlgebraicGeometry.IsIntegralHom f := ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mp ‹_›).1
+  have : AlgebraicGeometry.UniversallyClosed f :=
+    AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp inferInstance |>.1
   have hcl : IsClosed (Set.range f.base) := by
     simpa only [Set.image_univ] using f.isClosedMap _ isClosed_univ
   refine ⟨⟨(Set.range f.base)ᶜ, hcl.isOpen_compl⟩, hx, ?_⟩
@@ -176,3 +178,4 @@ theorem exists_eq_bot_preimage_of_notMem_range [IsFinite f] (x : X)
 end AlgebraicGeometry
 
 end
+end Stacks

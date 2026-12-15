@@ -21,36 +21,38 @@ closed subset of `Spec A` contains a maximal ideal, which contains `I`.
 * `AlgebraicGeometry.Space.eq_univ_of_isOpen_of_range_adicFibre_subset`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_QuasiSeparatedAlgebraizationClosedFibre
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_QuasiSeparatedAlgebraizationClosedFibre
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_QuasiSeparatedAlgebraizationClosedFibre.has_limit _
 
 attribute [local instance] pointTopology
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
 
 /-- **An open set of points containing the closed fibre of a universally closed space is
 everything.** Let `I` lie in the Jacobson radical of `A` and `X ⟶ Spec A` be universally closed.
 An open subset of `|X|` containing the image of `|X_0|` is all of `|X|`. -/
 theorem eq_univ_of_isOpen_of_range_adicFibre_subset (hI : I ≤ Ideal.jacobson ⊥)
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (fX : X ⟶ yoneda.obj (baseObject A B hS)) (huc : UniversallyClosed B _ hS fX)
     {U : Set (points B _ hS X)} (hU : IsOpen U)
     (h0 : Set.range (pointsMap B _ hS _
@@ -101,3 +103,4 @@ theorem eq_univ_of_isOpen_of_range_adicFibre_subset (hI : I ≤ Ideal.jacobson �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

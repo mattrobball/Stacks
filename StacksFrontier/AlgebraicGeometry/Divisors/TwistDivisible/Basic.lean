@@ -243,7 +243,7 @@ the one the chart engine of
 `StacksFrontier/AlgebraicGeometry/Divisors/TwistSectionMinimality.lean` asks for. -/
 theorem mem_range_sectionsMap_invertibleSheafMap_of_notMem_nonvanishingChart
     (k : Type u) [Field k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-    [IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] (_hq : IsProper q) (_hc : IsCurve k q)
+    [IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] (_hq : IsProper q) (_hc : AlgebraicGeometry.IsCurve k q)
     {y : Y} (hy : IsClosed ({y} : Set Y))
     [IsDiscreteValuationRing (Y.presheaf.stalk y)] (p : ℕ)
     (t : (invertibleSheaf

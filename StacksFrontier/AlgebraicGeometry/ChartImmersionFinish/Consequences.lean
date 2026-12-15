@@ -100,9 +100,9 @@ theorem exists_hasImmersionTwistOver_of_isAmple (hL : IsAmple X L)
 /-- **The single-degree form of [Stacks, Tag 01VS] written out, unconditionally.** -/
 theorem exists_immersion_projectiveSpaceOver_single_of_isAmple (hL : IsAmple X L)
     [hf : LocallyOfFiniteType f] :
-    ∃ (N : ℤ) (n : ℕ) (i : X ⟶ projectiveSpaceOver n S), 1 ≤ N ∧ IsImmersion i ∧
+    ∃ (N : ℤ) (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S), 1 ≤ N ∧ IsImmersion i ∧
       i ≫ pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
       Nonempty (tensorPowModule X L N ≅
         (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) := by
   obtain ⟨N, hN, n, i, himm, hif, he⟩ := exists_hasImmersionTwistOver_of_isAmple f L hL hf
@@ -121,10 +121,10 @@ theorem immersionTwistGap_of_twistPassage
 theorem exists_immersion_projectiveSpaceOver_of_isAmple_of_twistPassage (hL : IsAmple X L)
     [hf : LocallyOfFiniteType f] (hpass : Stacks.AmpleImmersionReduction.TwistPassage f L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   Stacks.AmpleImmersionReduction.exists_immersion_projectiveSpaceOver_of_isAmple_of_two f L hL

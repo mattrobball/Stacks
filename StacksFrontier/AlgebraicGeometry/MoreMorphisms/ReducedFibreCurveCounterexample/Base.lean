@@ -35,37 +35,39 @@ base of the counterexample to Tags 0BRQ and 0BRS as stated in the source.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.ReducedFibreCurveCounterexample
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The affine line `Spec k[t]`. -/
-abbrev line : Scheme.{u} := Spec (.of k[X])
+abbrev line : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of k[X])
 
 /-- The punctured affine line `Spec k[t, t⁻¹]`. -/
-abbrev puncturedLine : Scheme.{u} := Spec (.of (Localization.Away (X : k[X])))
+abbrev puncturedLine : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Localization.Away (X : k[X])))
 
 /-- The inclusion of the punctured line into the line. -/
 def puncturedLineι : puncturedLine k ⟶ line k :=
-  Spec.map (CommRingCat.ofHom (algebraMap k[X] (Localization.Away (X : k[X]))))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k[X] (Localization.Away (X : k[X]))))
 
 /-- The inclusion of the punctured line into the line is an open immersion. -/
-instance : IsOpenImmersion (puncturedLineι k) := by
+instance : AlgebraicGeometry.IsOpenImmersion (puncturedLineι k) := by
   dsimp [puncturedLineι]; infer_instance
 
 /-- **The line with infinitely many origins**: copies of the affine line, one for each natural
 number, glued along the punctured line. -/
-def base : Scheme.{u} := StarGlue.glued (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k)
+def base : AlgebraicGeometry.Scheme.{u} := StarGlue.glued (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k)
 
 /-- The `n`-th chart of the line with infinitely many origins. -/
 def baseι (n : ℕ) : line k ⟶ base k := StarGlue.ι (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k) n
 
 /-- Each chart of the line with infinitely many origins is an open immersion. -/
-instance (n : ℕ) : IsOpenImmersion (baseι k n) :=
+instance (n : ℕ) : AlgebraicGeometry.IsOpenImmersion (baseι k n) :=
   StarGlue.isOpenImmersion_ι (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k) n
 
 /-- Every point of the line with infinitely many origins lies in the image of some chart. -/
@@ -82,8 +84,8 @@ theorem puncturedLineι_baseι (m n : ℕ) :
 abbrev baseChart (n : ℕ) : (base k).Opens := (baseι k n) ''ᵁ ⊤
 
 /-- Each chart of the line with infinitely many origins is an affine open subscheme. -/
-theorem isAffineOpen_baseChart (n : ℕ) : IsAffineOpen (baseChart k n) :=
-  (isAffineOpen_top (line k)).image_of_isOpenImmersion (baseι k n)
+theorem isAffineOpen_baseChart (n : ℕ) : AlgebraicGeometry.IsAffineOpen (baseChart k n) :=
+  (AlgebraicGeometry.isAffineOpen_top (line k)).image_of_isOpenImmersion (baseι k n)
 
 /-- The image under `baseι k n` of a point of the affine line lies in `baseChart k n`. -/
 theorem mem_baseChart (n : ℕ) (y : line k) : baseι k n y ∈ baseChart k n :=
@@ -91,7 +93,7 @@ theorem mem_baseChart (n : ℕ) (y : line k) : baseι k n y ∈ baseChart k n :=
 
 /-- The sections of the line with infinitely many origins over a chart are the polynomials. -/
 def baseChartIso (n : ℕ) : Γ(base k, baseChart k n) ≅ CommRingCat.of k[X] :=
-  (baseι k n).appIso ⊤ ≪≫ Scheme.ΓSpecIso _
+  (baseι k n).appIso ⊤ ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso _
 
 /-- The ring of sections over each chart is regular. -/
 theorem isRegularRing_baseChart (n : ℕ) : IsRegularRing Γ(base k, baseChart k n) :=
@@ -121,7 +123,7 @@ theorem isNagataScheme_base : IsNagataScheme (base k) :=
 /-- The image of the punctured line in the affine line is the basic open set `D(t)`. -/
 theorem opensRange_puncturedLineι :
     (puncturedLineι k).opensRange = PrimeSpectrum.basicOpen (X : k[X]) :=
-  Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of k[X]) X
+  AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of k[X]) X
 
 /-- The generic point of the affine line. -/
 def lineGenericPoint : line k := ⟨⊥, Ideal.isPrime_bot⟩
@@ -145,7 +147,7 @@ theorem specializes_base (x : base k) : baseι k 0 (lineGenericPoint k) ⤳ x :=
   obtain ⟨n, y, rfl⟩ := baseι_jointly_surjective k x
   obtain ⟨w, hw⟩ := lineGenericPoint_mem_range k
   have h : baseι k 0 (lineGenericPoint k) = baseι k n (lineGenericPoint k) := by
-    rw [← hw, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, puncturedLineι_baseι k 0 n]
+    rw [← hw, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, puncturedLineι_baseι k 0 n]
   rw [h]
   exact (lineGenericPoint_specializes k y).map (baseι k n).continuous
 
@@ -159,19 +161,19 @@ instance : IrreducibleSpace (base k) := by
   exact isIrreducible_singleton.closure
 
 /-- The line with infinitely many origins is reduced. -/
-instance : IsReduced (base k) := by
-  have h : ∀ a : WidePushoutShape ℕ, IsReduced
+instance : AlgebraicGeometry.IsReduced (base k) := by
+  have h : ∀ a : WidePushoutShape ℕ, AlgebraicGeometry.IsReduced
       ((StarGlue.diagram (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k)).obj a) := by
     intro a
     cases a
-    · exact inferInstanceAs (IsReduced (puncturedLine k))
-    · exact inferInstanceAs (IsReduced (line k))
-  exact @IsReduced.of_openCover _
+    · exact inferInstanceAs (AlgebraicGeometry.IsReduced (puncturedLine k))
+    · exact inferInstanceAs (AlgebraicGeometry.IsReduced (line k))
+  exact @AlgebraicGeometry.IsReduced.of_openCover _
     (StarGlue.openCover (fun _ : ℕ ↦ line k) (fun _ ↦ puncturedLineι k)) h
 
 /-- **The line with infinitely many origins is integral.** -/
-instance isIntegral_base : IsIntegral (base k) :=
-  isIntegral_of_irreducibleSpace_of_isReduced _
+instance isIntegral_base : AlgebraicGeometry.IsIntegral (base k) :=
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- The affine line has dimension one. -/
 theorem topologicalKrullDim_line : topologicalKrullDim (line k) = 1 := by
@@ -199,3 +201,4 @@ theorem topologicalKrullDim_base : topologicalKrullDim (base k) = 1 := by
     exact (baseι k 0).isOpenEmbedding.isInducing.topologicalKrullDim_le
 
 end AlgebraicGeometry.ReducedFibreCurveCounterexample
+end Stacks

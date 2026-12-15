@@ -106,9 +106,9 @@ namespace AlgebraicGeometry
 
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 
-attribute [local instance] smallAffineChaotic_qcohCohomologyProperty_isTriangulated_univ
+attribute [local instance] Stacks.AlgebraicGeometry.smallAffineChaotic_qcohCohomologyProperty_isTriangulated_univ
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **[Stacks, Tag 0GZ0] part (3) on `D_QCoh(S_affine, 𝒪)`.** Let `S` be a scheme and let
 `(S_affine, 𝒪)` be its small affine Zariski site read with the chaotic topology. An exact functor
@@ -129,19 +129,19 @@ nothing here is a statement about `D_QCoh(𝒪_S)`, and Tag 0A9E does not follow
 note of this file. -/
 @[stacks 0GZ0 "part (3) on D_QCoh(S_affine, 𝒪) of an arbitrary scheme, through the equality of \
 that subcategory with QC(S_affine, 𝒪) which is the comparison (4) ≃ (5) of Stacks 0GZZ"]
-theorem exists_isTriangulated_rightAdjoint_smallAffineChaoticDerivedQuasiCoherent
+theorem _root_.Stacks.AlgebraicGeometry.exists_isTriangulated_rightAdjoint_smallAffineChaoticDerivedQuasiCoherent
     {D' : Type u'} [Category.{max (u + 1) w} D'] [HasZeroObject D'] [Preadditive D']
     [HasShift D' ℤ] [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
-    (F : (qcohCohomologyProperty.{w} (smallAffineChaoticRingedSite B S hS)).FullSubcategory ⥤ D')
+    (F : (qcohCohomologyProperty.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS)).FullSubcategory ⥤ D')
     [F.CommShift ℤ] [F.IsTriangulated]
     [∀ α : Type (max (u + 1) w), PreservesColimitsOfShape (Discrete α) F] :
     ∃ (G : D' ⥤
-        (qcohCohomologyProperty.{w} (smallAffineChaoticRingedSite B S hS)).FullSubcategory)
+        (qcohCohomologyProperty.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS)).FullSubcategory)
       (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated :=
-  exists_isTriangulated_rightAdjoint_of_eq.{w} (smallAffineChaoticBaseChangeDataUniv.{w} B S hS)
-    (mul_comm_smallAffineChaoticRingedSite_ringSheaf B S hS)
-    (smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology.{w} B S hS
-      (smallAffineChaoticBaseChangeDataUniv.{w} B S hS)) F
+  exists_isTriangulated_rightAdjoint_of_eq.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticBaseChangeDataUniv.{w} B S hS)
+    (Stacks.AlgebraicGeometry.mul_comm_smallAffineChaoticRingedSite_ringSheaf B S hS)
+    (Stacks.AlgebraicGeometry.smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology.{w} B S hS
+      (Stacks.AlgebraicGeometry.smallAffineChaoticBaseChangeDataUniv.{w} B S hS)) F
 
 end AlgebraicGeometry
 

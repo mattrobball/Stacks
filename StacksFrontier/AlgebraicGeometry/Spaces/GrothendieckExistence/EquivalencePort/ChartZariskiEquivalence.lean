@@ -99,80 +99,80 @@ end Stacks.SheafOfModules
 namespace AlgebraicGeometry.Space
 
 open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- On sections over an open `W` of the chart scheme, the Zariski restriction of a morphism `f` is
 the restriction of scalars of the component of `f` at the open chart attached to `W`. -/
-theorem C1573.chartZariskiModule_map_val_app (A : SmallEtale B S hS X.obj)
-    {M N : SheafOfModules.{u} (structureRingSheaf B S hS X)} (f : M ⟶ N)
-    (W : (chartScheme A).Opens) :
-    ((chartZariskiModule B S hS X A).map f).val.app (op W) =
-      (ModuleCat.restrictScalars (chartSectionsRingHom B S hS X A W)).map
-        (f.val.app (op (openChartOfComparison B S hS X A W))) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule_map_val_app (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)} (f : M ⟶ N)
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    ((Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule B S hS X A).map f).val.app (op W) =
+      (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W)).map
+        (f.val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W))) := rfl
 
 /-- **The chart transport followed by the Zariski restriction is the direct image along the
 composite comparison map**, naturally in the quasi-coherent module. -/
-def C1573.chartSchemeEtaleModuleFunctorRestrictIso (A : SmallEtale B S hS X.obj) :
-    chartSchemeEtaleModuleFunctor B S hS X A ⋙
-        _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-          (chartScheme A) (chartFppfObject B S hS X A).left.property ≅
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (structureRingSheaf B S hS X)).ι ⋙ chartZariskiModule B S hS X A :=
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartSchemeEtaleModuleFunctorRestrictIso (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModuleFunctor B S hS X A ⋙
+        Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property ≅
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).ι ⋙ Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule B S hS X A :=
   Stacks.SheafOfModules.C1573.isoOfObjEqOfValApp' _ _
-    (fun M => restrictModule_chartSchemeEtaleModule_eq_pushforward B S hS X M.obj M.property A)
-    (fun M W => (ModuleCat.restrictScalars (chartSectionsRingHom B S hS X A W.unop)).obj
-        (M.obj.val.obj (op (openChartOfComparison B S hS X A W.unop))))
-    (fun M W => restrictModule_chartSchemeEtaleModule_obj_moduleCat B S hS X M.obj M.property A
+    (fun M => Stacks.AlgebraicGeometry.Space.restrictModule_chartSchemeEtaleModule_eq_pushforward B S hS X M.obj M.property A)
+    (fun M W => (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W.unop)).obj
+        (M.obj.val.obj (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.unop))))
+    (fun M W => Stacks.AlgebraicGeometry.Space.restrictModule_chartSchemeEtaleModule_obj_moduleCat B S hS X M.obj M.property A
       W.unop)
     (fun _ _ => rfl)
-    (fun φ W => (ModuleCat.restrictScalars (chartSectionsRingHom B S hS X A W.unop)).map
-        (φ.hom.val.app (op (openChartOfComparison B S hS X A W.unop))))
-    (fun φ ⟨W⟩ => heq_of_eq (chartZariskiModule_map_val_app B S hS X A φ.hom W))
-    (fun φ ⟨W⟩ => chartSectionsLinearEquiv_naturality B S hS X A φ W)
+    (fun φ W => (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W.unop)).map
+        (φ.hom.val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.unop))))
+    (fun φ ⟨W⟩ => heq_of_eq (Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule_map_val_app B S hS X A φ.hom W))
+    (fun φ ⟨W⟩ => Stacks.AlgebraicGeometry.Space.chartSectionsLinearEquiv_naturality B S hS X A φ W)
 
 /-- **The chart transport and the Zariski restriction of a quasi-coherent module are naturally
 isomorphic.** -/
-def C1573.chartZariskiModuleQcohIso (A : SmallEtale B S hS X.obj) :
-    chartSchemeModuleFunctor B S hS X A ≅
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (structureRingSheaf B S hS X)).ι ⋙ chartZariskiModule B S hS X A :=
-  chartSchemeModuleFunctorIsoRestrictModule B S hS X A ≪≫
-    chartSchemeEtaleModuleFunctorRestrictIso B S hS X A
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModuleQcohIso (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A ≅
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).ι ⋙ Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule B S hS X A :=
+  Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctorIsoRestrictModule B S hS X A ≪≫
+    Stacks.AlgebraicGeometry.Space.C1573.chartSchemeEtaleModuleFunctorRestrictIso B S hS X A
 
 /-- **The chart transport at the identity chart of a represented algebraic space is fully
 faithful on quasi-coherent modules.**  Through
 `AlgebraicGeometry.Space.chartSchemeModuleHomEquiv` it is the restriction to the slice at the
 identity chart, which is terminal. -/
-def C1573.chartSchemeModuleFunctorFullyFaithfulIdEtaleChart (U : BigFppfOver B S hS) :
-    (chartSchemeModuleFunctor B S hS (schemeSpace U)
-      (idEtaleChart B S hS U)).FullyFaithful :=
-  let Y : AlgebraicSpaces B S hS := schemeSpace U
-  let A := idEtaleChart B S hS U
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartSchemeModuleFunctorFullyFaithfulIdEtaleChart (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+      (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS U)).FullyFaithful :=
+  let Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := Stacks.AlgebraicGeometry.schemeSpace U
+  let A := Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS U
   let hO := Stacks.SheafOfModules.C1573.overFunctorFullyFaithfulOfIsTerminal
-    (structureRingSheaf B S hS Y) (isTerminalIdEtaleChart B S hS U)
-  let hR : (chartSchemeRestrictionFunctor B S hS Y A).FullyFaithful :=
-    hO.comp (chartModuleReindexEquivalence B S hS Y A).fullyFaithfulFunctor
-  let h1 : ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS Y)).ι ⋙ chartSchemeRestrictionFunctor B S hS Y A).FullyFaithful :=
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) (Stacks.AlgebraicGeometry.Space.isTerminalIdEtaleChart B S hS U)
+  let hR : (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionFunctor B S hS Y A).FullyFaithful :=
+    hO.comp (Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence B S hS Y A).fullyFaithfulFunctor
+  let h1 : ((Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).ι ⋙ Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionFunctor B S hS Y A).FullyFaithful :=
     (ObjectProperty.fullyFaithfulι _).comp hR
-  let h2 : (chartSmallEtaleQcohFunctor B S hS Y A).FullyFaithful :=
+  let h2 : (Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcohFunctor B S hS Y A).FullyFaithful :=
     Functor.FullyFaithful.ofCompFaithful (G := ObjectProperty.ι _)
       (h1.ofIso (ObjectProperty.liftCompιIso _ _ _).symm)
-  (h2.comp (representedQuasicoherentSchemeEquivalence B S hS
-    ((SmallEtale.toOver B S hS Y.obj).obj A)).fullyFaithfulInverse).comp
+  (h2.comp (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj A)).fullyFaithfulInverse).comp
     (ObjectProperty.fullyFaithfulι _)
 
 /-- **The Zariski restriction along the identity chart of a represented algebraic space is fully
 faithful on quasi-coherent modules.** -/
-def C1573.chartZariskiModuleFullyFaithfulIdEtaleChart (U : BigFppfOver B S hS) :
-    ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (structureRingSheaf B S hS (schemeSpace U))).ι ⋙
-      chartZariskiModule B S hS (schemeSpace U)
-        (idEtaleChart B S hS U)).FullyFaithful :=
-  Functor.FullyFaithful.ofIso (chartSchemeModuleFunctorFullyFaithfulIdEtaleChart B S hS U)
-    (chartZariskiModuleQcohIso B S hS (schemeSpace U)
-      (idEtaleChart B S hS U))
+def _root_.Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModuleFullyFaithfulIdEtaleChart (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    ((Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U))).ι ⋙
+      Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModule B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+        (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS U)).FullyFaithful :=
+  Functor.FullyFaithful.ofIso (Stacks.AlgebraicGeometry.Space.C1573.chartSchemeModuleFunctorFullyFaithfulIdEtaleChart B S hS U)
+    (Stacks.AlgebraicGeometry.Space.C1573.chartZariskiModuleQcohIso B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+      (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS U))
 
 end AlgebraicGeometry.Space
 

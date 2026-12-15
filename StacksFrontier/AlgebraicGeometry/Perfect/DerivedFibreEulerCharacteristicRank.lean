@@ -34,9 +34,10 @@ constant rank `r₀` and its derived pullback along `f : Y ⟶ X` is represented
 * [Stacks Project, Tag 0FAF](https://stacks.math.columbia.edu/tag/0FAF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.DerivedFibreBetti
@@ -217,3 +218,4 @@ example (Y : Scheme.{u}) (P : CochainComplex Y.Modules ℤ)
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

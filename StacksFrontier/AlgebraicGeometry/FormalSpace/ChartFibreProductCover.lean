@@ -36,15 +36,17 @@ at the shape of `AlgebraicGeometry.FormalSpace.HasChartPullbackCover`.
 * [Stacks Project, Tag 0GBD](https://stacks.math.columbia.edu/tag/0GBD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart cover of `X ×_Y Z` is jointly surjective**, for all morphisms `f` and `g`: the
 covering condition of Definition 0AIM for the family of chart fibre products used in the proofs
@@ -59,3 +61,4 @@ theorem hasChartPullbackCover {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

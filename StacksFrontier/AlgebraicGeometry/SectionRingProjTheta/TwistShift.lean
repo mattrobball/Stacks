@@ -401,9 +401,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] {F L
 source is `(Γ_*(X, 𝓛, 𝓕 ⊗ 𝓛^{⊗ m}))~` and its target is `(Γ_*(X, 𝓛, 𝓕)(m))~`. -/
 def twistShiftSheafMap (F L : C) [(tensorRight L).Additive]
     [HasTrivialSelfBraiding L] (m : ℕ) :
-    _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (Stacks.TwistedSections.sectionGrading L) (moduleGrading (twistPow F L m) L) ⟶
-      _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (Stacks.TwistedSections.sectionGrading L)
         (Stacks.GradedModule.shiftedGrading (moduleGrading F L) (m : ℤ)) :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap
@@ -430,9 +430,9 @@ theorem isIso_twistShiftSheafMap (m : ℕ) : IsIso (twistShiftSheafMap F L m) :=
 `(Γ_*(X, 𝓛, 𝓕 ⊗ 𝓛^{⊗ m}))~ ≅ (Γ_*(X, 𝓛, 𝓕)(m))~` on `Proj Γ_*(X, 𝓛)`. -/
 def twistShiftSheafIso (F L : C) [(tensorRight L).Additive]
     [HasTrivialSelfBraiding L] (m : ℕ) :
-    _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (Stacks.TwistedSections.sectionGrading L) (moduleGrading (twistPow F L m) L) ≅
-      _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (Stacks.TwistedSections.sectionGrading L)
         (Stacks.GradedModule.shiftedGrading (moduleGrading F L) (m : ℤ)) :=
   haveI := isIso_twistShiftSheafMap (F := F) (L := L) m

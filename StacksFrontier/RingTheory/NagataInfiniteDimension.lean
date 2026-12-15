@@ -53,9 +53,10 @@ the source's `𝔭_{i+1}` is `NagataRing.prime k i`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace NagataRing
 
@@ -86,7 +87,7 @@ def prime (i : ℕ) : Ideal (MvPolynomial Var k) :=
 
 /-- The ideal `𝔭_i` is prime. -/
 instance (i : ℕ) : (prime k i).IsPrime :=
-  isPrime_span_X_image (R := k) _
+  Stacks.MvPolynomial.isPrime_span_X_image (R := k) _
 
 /-- The multiplicative set `S = ⋂_i (R ∖ 𝔭_i)`. -/
 def submonoid : Submonoid (MvPolynomial Var k) :=
@@ -106,8 +107,8 @@ theorem disjoint_submonoid_prime (i : ℕ) :
 /-- A polynomial lies in `𝔭_i` if and only if killing the variables of the `i`-th block
 sends it to zero. -/
 private theorem mem_prime_iff_killSet {f : MvPolynomial Var k} {i : ℕ} :
-    f ∈ prime k i ↔ killSet k (block i) f = 0 :=
-  mem_span_X_image_iff_killSet
+    f ∈ prime k i ↔ Stacks.MvPolynomial.killSet k (block i) f = 0 :=
+  Stacks.MvPolynomial.mem_span_X_image_iff_killSet
 
 /-- A nonzero polynomial lies in `𝔭_i` only if it involves a variable of the `i`-th block. -/
 theorem mem_image_vars_of_mem_prime {f : MvPolynomial Var k} (hf : f ≠ 0) {i : ℕ}
@@ -115,7 +116,7 @@ theorem mem_image_vars_of_mem_prime {f : MvPolynomial Var k} (hf : f ≠ 0) {i :
   by_contra h
   apply hf
   rw [mem_prime_iff_killSet] at hi
-  rw [← hi, killSet_eq_self]
+  rw [← hi, Stacks.MvPolynomial.killSet_eq_self]
   intro v hv hvi
   exact h (Finset.mem_image.mpr ⟨v, hv, hvi⟩)
 
@@ -142,15 +143,15 @@ theorem exists_le_prime_of_forall_mem (I : Ideal (MvPolynomial Var k))
   rw [mem_prime_iff_killSet, map_add, map_mul] at hl
   by_cases hlj : l = j
   · subst hlj
-    rw [killSet_eq_self hft, killSet_X_of_mem (show t ∈ block l from rfl), zero_mul,
+    rw [Stacks.MvPolynomial.killSet_eq_self hft, Stacks.MvPolynomial.killSet_X_of_mem (show t ∈ block l from rfl), zero_mul,
       add_zero] at hl
     exact absurd hl hf
   · have htl : t ∉ block l := fun h => hlj h.symm
-    rw [killSet_X_of_notMem htl] at hl
-    have hfl : killSet k (block l) f = 0 := by
-      have := congrArg (killSet k (block j)) hl
-      rwa [map_add, map_mul, killSet_X_of_mem (show t ∈ block j from rfl), zero_mul, add_zero,
-        killSet_killSet, killSet_eq_self hft, map_zero] at this
+    rw [Stacks.MvPolynomial.killSet_X_of_notMem htl] at hl
+    have hfl : Stacks.MvPolynomial.killSet k (block l) f = 0 := by
+      have := congrArg (Stacks.MvPolynomial.killSet k (block j)) hl
+      rwa [map_add, map_mul, Stacks.MvPolynomial.killSet_X_of_mem (show t ∈ block j from rfl), zero_mul, add_zero,
+        Stacks.MvPolynomial.killSet_killSet, Stacks.MvPolynomial.killSet_eq_self hft, map_zero] at this
     rw [hfl, zero_add, mul_eq_zero] at hl
     exact Set.mem_biUnion (mem_image_vars_of_mem_prime hf (mem_prime_iff_killSet.mpr hfl))
       (mem_prime_iff_killSet.mpr (hl.resolve_left (X_ne_zero t)))
@@ -184,7 +185,7 @@ abbrev Outside (k : Type u) [Field k] (i : ℕ) : Type u :=
 /-- A nonzero polynomial in the variables outside the `i`-th block does not lie in `𝔭_i`. -/
 theorem rename_notMem_prime {i : ℕ} {a : Outside k i} (ha : a ≠ 0) :
     rename Subtype.val a ∉ prime k i := by
-  rw [mem_prime_iff_killSet, killSet_eq_self]
+  rw [mem_prime_iff_killSet, Stacks.MvPolynomial.killSet_eq_self]
   · exact (map_ne_zero_iff _ (rename_injective _ Subtype.val_injective)).mpr ha
   · intro v hv hvi
     obtain ⟨w, -, rfl⟩ := mem_vars_rename _ _ hv
@@ -309,8 +310,8 @@ theorem ringKrullDim_eq_top : ringKrullDim (NagataRing k) = ⊤ := by
     have hj : j.val < 2 ^ n := (Nat.lt_succ_iff.mp j.isLt).trans_lt n.lt_two_pow_self
     refine ⟨Ideal.span_mono (Set.image_mono fun v hv => ⟨hv.1, hv.2.trans hjj'⟩),
       X ⟨n, ⟨j.val, hj⟩⟩, ?_, ?_⟩
-    · exact X_mem_span_X_image_iff.mpr ⟨rfl, hjj'⟩
-    · exact fun h => (lt_irrefl j.val) (X_mem_span_X_image_iff.mp h).2
+    · exact Stacks.MvPolynomial.X_mem_span_X_image_iff.mpr ⟨rfl, hjj'⟩
+    · exact fun h => (lt_irrefl j.val) (Stacks.MvPolynomial.X_mem_span_X_image_iff.mp h).2
   let Q := fun j => (IsLocalization.primeSpectrumOrderIso (submonoid k) (NagataRing k)).symm (q j)
   have hQ : StrictMono Q := (OrderIso.strictMono _).comp hq
   exact Order.le_krullDim_iff.mpr ⟨⟨n, Q, fun _ => hQ Fin.castSucc_lt_succ⟩, rfl⟩
@@ -320,3 +321,4 @@ theorem isUniversallyCatenary : Ring.IsUniversallyCatenary (NagataRing k) :=
   Ring.IsUniversallyCatenary.of_forall_essFiniteType_field fun P _ => exists_field_essFiniteType P
 
 end NagataRing
+end Stacks

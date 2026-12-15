@@ -46,13 +46,14 @@ of scalars. Neither side contains a Spec–Γ unit or counit.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 open StacksDraft.DerivedExtensionScalarsComp
 
 universe u
@@ -190,10 +191,11 @@ public theorem eqToHom_app_comp_eqToHom {D E : Type*} [Category* D] [Category* E
 end StacksDraft.MorphismMatchChase
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The two-step derived stalk computation of an iterated derived pullback, as the derived stalk
 of the composition isomorphism of Tag 0D5S followed by the one-step computation. -/
-public theorem derivedPullbackStalkCompIso_hom_app_comp {Z₁ Z₂ Z₃ : Scheme.{u}}
+public theorem derivedPullbackStalkCompIso_hom_app_comp {Z₁ Z₂ Z₃ : AlgebraicGeometry.Scheme.{u}}
     (p : Z₁ ⟶ Z₂) (q : Z₂ ⟶ Z₃) (z : Z₁) (K : DerivedCategory Z₃.Modules) :
     (derivedPullbackStalkCompIsoGeneral p q z).hom.app K =
       (derivedStalkFunctor z).map ((Stacks.Duality.derivedPullbackCompIso p q).hom.app K) ≫
@@ -202,7 +204,7 @@ public theorem derivedPullbackStalkCompIso_hom_app_comp {Z₁ Z₂ Z₃ : Scheme
   rfl
 
 /-- **The derived stalk formula of Stacks 0098 transported along an equality of morphisms.** -/
-public theorem derivedPullbackStalkIso_eqToHom_congr {Z W : Scheme.{u}} {t t' : Z ⟶ W}
+public theorem derivedPullbackStalkIso_eqToHom_congr {Z W : AlgebraicGeometry.Scheme.{u}} {t t' : Z ⟶ W}
     (h : t = t') (y : Z) (K : DerivedCategory W.Modules) :
     (derivedStalkFunctor y).map (eqToHom (congrArg
           (fun s : Z ⟶ W => (Stacks.Duality.derivedPullback s).obj K) h)) ≫
@@ -220,20 +222,20 @@ merge of the two extensions of scalars backwards.** This is
 `AlgebraicGeometry.derivedAffineTildeStalkLeft_eq_right` with the inverse of the affine
 comparison square on the left and the two germ extensions of scalars kept apart on the right. -/
 public theorem derivedAffineTildeStalk_inv_comp {A A' : CommRingCat.{u}} (c : A ⟶ A')
-    (y : Spec A') (N : DerivedCategory (ModuleCat.{u} A)) :
+    (y : AlgebraicGeometry.Spec A') (N : DerivedCategory (ModuleCat.{u} A)) :
     (derivedStalkFunctor y).map ((affinePullbackComparison A A' c).inv.app N) ≫
-        (derivedPullbackStalkIso (Spec.map c) y).hom.app
-          ((tilde.functor A).mapDerivedCategory.obj N) ≫
-        (totalDerivedExtensionScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).functor.map
-          ((derivedTildeStalkIso A ((Spec.map c) y)).inv.app N) =
+        (derivedPullbackStalkIso (AlgebraicGeometry.Spec.map c) y).hom.app
+          ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj N) ≫
+        (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).functor.map
+          ((derivedTildeStalkIso A ((AlgebraicGeometry.Spec.map c) y)).inv.app N) =
       (derivedTildeStalkIso A' y).inv.app
           ((totalDerivedExtensionScalars.{u, u, u} c.hom).functor.obj N) ≫
         (derivedExtensionScalarsCompIsoGeneral c.hom (specGermRingHom A' y)).hom.app N ≫
         eqToHom (congrArg
           (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor.obj N)
           (specGermRingHom_stalkMap c y).symm) ≫
-        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((Spec.map c) y))
-            ((Spec.map c).stalkMap y).hom).inv.app N := by
+        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((AlgebraicGeometry.Spec.map c) y))
+            ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).inv.app N := by
   have hE := (((derivedAffineTildeStalkLeft_app c y N).symm.trans
     (congrArg (fun α => α.app N) (derivedAffineTildeStalkLeft_eq_right c y))).trans
       (derivedAffineTildeStalkRight_app c y N)).trans
@@ -244,8 +246,8 @@ public theorem derivedAffineTildeStalk_inv_comp {A A' : CommRingCat.{u}} (c : A 
     (StacksDraft.MorphismMatchChase.map_comp_eq_id (derivedStalkFunctor y) _ _
       ((affinePullbackComparison A A' c).inv_hom_id_app N))
     _ _ _
-    ((derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((Spec.map c) y))
-      ((Spec.map c).stalkMap y).hom).hom_inv_id_app N)
+    ((derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((AlgebraicGeometry.Spec.map c) y))
+      ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).hom_inv_id_app N)
     _ _
     (StacksDraft.MorphismMatchChase.eqToHom_app_comp_eqToHom
       (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor)
@@ -254,7 +256,7 @@ public theorem derivedAffineTildeStalk_inv_comp {A A' : CommRingCat.{u}} (c : A 
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The morphism factor of the chart comparison of Stacks 0DJ8, at a point of `U'`.** The
 derived stalk at `y` of the chart's tilde-level identification
@@ -267,7 +269,7 @@ localization of `RΓ(U,K)` at the point of `Spec 𝒪_X(U)` and the merge of the
 public theorem derivedStalk_sectionsBaseChangeTildeMap_comp (ch : BaseChangeChart f g f' g')
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (y : Spec ch.A') :
+    (y : AlgebraicGeometry.Spec ch.A') :
     (derivedStalkFunctor y).map (ch.sectionsBaseChangeTildeMap K) ≫
         (derivedPullbackStalkCompIsoGeneral ch.incU' g' y).hom.app K =
       (derivedTildeStalkIso ch.A' y).inv.app
@@ -279,15 +281,15 @@ public theorem derivedStalk_sectionsBaseChangeTildeMap_comp (ch : BaseChangeChar
           (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor.obj
             ((affineDerivedSections ch.incU).obj K))
           (specGermRingHom_stalkMap ch.c y).symm) ≫
-        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom ch.A (Spec.map ch.c y))
-            ((Spec.map ch.c).stalkMap y).hom).inv.app
+        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))
+            ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom).inv.app
           ((affineDerivedSections ch.incU).obj K) ≫
-        (totalDerivedExtensionScalars.{u, u, u} ((Spec.map ch.c).stalkMap y).hom).functor.map
-          ((derivedStalkAffineSectionsIso ch.incU (Spec.map ch.c y) K hK).hom) ≫
-        (derivedStalkExtensionCompIsoGeneral (Spec.map ch.c) ch.incU y).hom.app
-          ((derivedStalkFunctor (ch.incU (Spec.map ch.c y))).obj K) ≫
+        (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom).functor.map
+          ((derivedStalkAffineSectionsIso ch.incU (AlgebraicGeometry.Spec.map ch.c y) K hK).hom) ≫
+        (derivedStalkExtensionCompIsoGeneral (AlgebraicGeometry.Spec.map ch.c) ch.incU y).hom.app
+          ((derivedStalkFunctor (ch.incU (AlgebraicGeometry.Spec.map ch.c y))).obj K) ≫
         eqToHom (congrArg
-          (fun t : Spec ch.A' ⟶ X =>
+          (fun t : AlgebraicGeometry.Spec ch.A' ⟶ X =>
             (totalDerivedExtensionScalars.{u, u, u} (t.stalkMap y).hom).functor.obj
               ((derivedStalkFunctor (t y)).obj K))
           ch.wU'U.symm) := by
@@ -304,23 +306,23 @@ public theorem derivedStalk_sectionsBaseChangeTildeMap_comp (ch : BaseChangeChar
   refine Eq.trans (StacksDraft.MorphismMatchChase.comp5_congr_fifth _ _ _ _ _ _
     (derivedPullbackStalkIso_eqToHom_congr ch.wU'U.symm y K)) ?_
   refine Eq.trans (StacksDraft.MorphismMatchChase.comp_split_45 _ _ _ _ _ _ _ _ _
-    ((derivedPullbackStalkCompIso_hom_app_general (Spec.map ch.c) ch.incU y K).symm.trans
-      (derivedPullbackStalkCompIso_hom_app_comp (Spec.map ch.c) ch.incU y K))) ?_
+    ((derivedPullbackStalkCompIso_hom_app_general (AlgebraicGeometry.Spec.map ch.c) ch.incU y K).symm.trans
+      (derivedPullbackStalkCompIso_hom_app_comp (AlgebraicGeometry.Spec.map ch.c) ch.incU y K))) ?_
   refine Eq.trans (StacksDraft.MorphismMatchChase.comp7_congr_234 _ _ _ _
     (StacksDraft.MorphismMatchChase.map_comp2_comp_eq (derivedStalkFunctor y) _ _ _
       (StacksDraft.MorphismMatchChase.map_comp_of_eq
-        (Stacks.Duality.derivedPullback (Spec.map ch.c)) _ _ _ hψ) _ _ _
-      ((derivedPullbackStalkIso (Spec.map ch.c) y).hom.naturality
+        (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map ch.c)) _ _ _ hψ) _ _ _
+      ((derivedPullbackStalkIso (AlgebraicGeometry.Spec.map ch.c) y).hom.naturality
         (tildeDerivedSectionsIso ch.incU K hK).hom))) ?_
   refine Eq.trans (StacksDraft.MorphismMatchChase.comp6_congr_34 _ _ _ _
     (StacksDraft.MorphismMatchChase.map_comp_split_of_inv
-      (totalDerivedExtensionScalars.{u, u, u} ((Spec.map ch.c).stalkMap y).hom).functor
-      ((derivedTildeStalkIso ch.A (Spec.map ch.c y)).hom.app
+      (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom).functor
+      ((derivedTildeStalkIso ch.A (AlgebraicGeometry.Spec.map ch.c y)).hom.app
         ((affineDerivedSections ch.incU).obj K))
-      ((derivedTildeStalkIso ch.A (Spec.map ch.c y)).inv.app
+      ((derivedTildeStalkIso ch.A (AlgebraicGeometry.Spec.map ch.c y)).inv.app
         ((affineDerivedSections ch.incU).obj K))
-      ((derivedTildeStalkIso ch.A (Spec.map ch.c y)).inv_hom_id_app _) _ _ _
-      (derivedStalkAffineSectionsIso_hom ch.incU (Spec.map ch.c y) K hK))) ?_
+      ((derivedTildeStalkIso ch.A (AlgebraicGeometry.Spec.map ch.c y)).inv_hom_id_app _) _ _ _
+      (derivedStalkAffineSectionsIso_hom ch.incU (AlgebraicGeometry.Spec.map ch.c y) K hK))) ?_
   exact StacksDraft.MorphismMatchChase.comp3_eq_comp4_tail
     (derivedAffineTildeStalk_inv_comp ch.c y ((affineDerivedSections ch.incU).obj K)) _
 
@@ -335,7 +337,7 @@ public theorem extendScalars_map_sectionsBaseChangeMap_eq (ch : BaseChangeChart 
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj
-      ((Stacks.Duality.derivedPullback g').obj K)).IsQuasicoherent) (y : Spec ch.A') :
+      ((Stacks.Duality.derivedPullback g').obj K)).IsQuasicoherent) (y : AlgebraicGeometry.Spec ch.A') :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom ch.A' y)).functor.map
           (ch.sectionsBaseChangeMap K) ≫
         (derivedStalkAffineSectionsIso ch.incU' y
@@ -350,15 +352,15 @@ public theorem extendScalars_map_sectionsBaseChangeMap_eq (ch : BaseChangeChart 
           (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor.obj
             ((affineDerivedSections ch.incU).obj K))
           (specGermRingHom_stalkMap ch.c y).symm) ≫
-        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom ch.A (Spec.map ch.c y))
-            ((Spec.map ch.c).stalkMap y).hom).inv.app
+        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))
+            ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom).inv.app
           ((affineDerivedSections ch.incU).obj K) ≫
-        (totalDerivedExtensionScalars.{u, u, u} ((Spec.map ch.c).stalkMap y).hom).functor.map
-          ((derivedStalkAffineSectionsIso ch.incU (Spec.map ch.c y) K hK).hom) ≫
-        (derivedStalkExtensionCompIsoGeneral (Spec.map ch.c) ch.incU y).hom.app
-          ((derivedStalkFunctor (ch.incU (Spec.map ch.c y))).obj K) ≫
+        (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom).functor.map
+          ((derivedStalkAffineSectionsIso ch.incU (AlgebraicGeometry.Spec.map ch.c y) K hK).hom) ≫
+        (derivedStalkExtensionCompIsoGeneral (AlgebraicGeometry.Spec.map ch.c) ch.incU y).hom.app
+          ((derivedStalkFunctor (ch.incU (AlgebraicGeometry.Spec.map ch.c y))).obj K) ≫
         eqToHom (congrArg
-          (fun t : Spec ch.A' ⟶ X =>
+          (fun t : AlgebraicGeometry.Spec ch.A' ⟶ X =>
             (totalDerivedExtensionScalars.{u, u, u} (t.stalkMap y).hom).functor.obj
               ((derivedStalkFunctor (t y)).obj K))
           ch.wU'U.symm) := by
@@ -378,3 +380,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

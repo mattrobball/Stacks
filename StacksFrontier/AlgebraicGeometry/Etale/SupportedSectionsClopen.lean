@@ -77,24 +77,26 @@ identifies the components, and it is stated for the former.
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- The inclusion of one Zariski open of an object of the small étale site into another is an
 open immersion of schemes. -/
 public instance isOpenImmersion_openObjectHomOfLE (W : SmallEtale B S hS)
     {V U : ((SmallEtale.toScheme B S hS).obj W).Opens} (h : V ≤ U) :
-    IsOpenImmersion ((SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS W h)) :=
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS W h)) :=
   (openObjectHomOfLE_map B S hS W h) ▸ (inferInstance :
-    IsOpenImmersion (((SmallEtale.toScheme B S hS).obj W).homOfLE h))
+    AlgebraicGeometry.IsOpenImmersion (((SmallEtale.toScheme B S hS).obj W).homOfLE h))
 
 /-- The image of the inclusion of one Zariski open into another is the smaller one, seen inside
 the larger. -/
@@ -108,9 +110,9 @@ public theorem opensRange_openObjectHomOfLE (W : SmallEtale B S hS)
   refine Set.Subset.antisymm ?_ ?_
   · rintro _ ⟨y, rfl⟩
     change (((SmallEtale.toScheme B S hS).obj W).homOfLE h y).val ∈ V
-    exact Set.mem_of_eq_of_mem (Scheme.homOfLE_apply h y) y.property
+    exact Set.mem_of_eq_of_mem (AlgebraicGeometry.Scheme.homOfLE_apply h y) y.property
   · intro y hy
-    exact ⟨⟨y.val, hy⟩, Subtype.ext (Scheme.homOfLE_apply h ⟨y.val, hy⟩)⟩
+    exact ⟨⟨y.val, hy⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply h ⟨y.val, hy⟩)⟩
 
 /-- The inclusion of one Zariski open into another does not move points. -/
 public theorem val_base_openObjectHomOfLE (W : SmallEtale B S hS)
@@ -118,7 +120,7 @@ public theorem val_base_openObjectHomOfLE (W : SmallEtale B S hS)
     (z : ↥((SmallEtale.toScheme B S hS).obj (openObject B S hS W V))) :
     (((SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS W h)).base z).val = z.val := by
   rw [openObjectHomOfLE_map B S hS W h]
-  exact Scheme.homOfLE_apply h z
+  exact AlgebraicGeometry.Scheme.homOfLE_apply h z
 
 /-- Pulling back along the inclusion of one Zariski open into another the trace on the larger
 open of a subset of the ambient object gives its trace on the smaller open. -/
@@ -522,3 +524,4 @@ end Clopen
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

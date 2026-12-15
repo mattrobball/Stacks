@@ -45,11 +45,13 @@ particular coefficients.
 * [Stacks Project, Tag 0GKF](https://stacks.math.columbia.edu/tag/0GKF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -83,3 +85,4 @@ public theorem modPullbackUnitSection_comp_toPresheafFiber
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -40,11 +40,13 @@ same declaration.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,17 +57,17 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **Restricting a module to an open, placing it in degree zero and pushing it forward along a
 morphism with exact pushforward is the module obtained by doing all of that before passing to
 derived categories.** -/
-public def Scheme.Modules.pushforwardRestrictSingleIso {X P : Scheme.{u}} (W : X.Opens)
-    (a : W.toScheme ⟶ P) [PreservesFiniteColimits (Scheme.Modules.pushforward a)]
+public def Scheme.Modules.pushforwardRestrictSingleIso {X P : AlgebraicGeometry.Scheme.{u}} (W : X.Opens)
+    (a : W.toScheme ⟶ P) [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward a)]
     (M : X.Modules) :
-    (Scheme.Modules.pushforward a).mapDerivedCategory.obj
-        ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj M)) ≅
       (DerivedCategory.singleFunctor P.Modules 0).obj
-        ((Scheme.Modules.pushforward a).obj ((Scheme.Modules.restrictFunctor W.ι).obj M)) :=
-  (Scheme.Modules.pushforward a).mapDerivedCategory.mapIso
-      (((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategorySingleFunctor 0).app M) ≪≫
-    ((Scheme.Modules.pushforward a).mapDerivedCategorySingleFunctor 0).app _
+        ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M)) :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategory.mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategorySingleFunctor 0).app M) ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategorySingleFunctor 0).app _
 
 /-! ### A chart for a relatively pseudo-coherent module -/
 
@@ -75,20 +77,20 @@ opens, a chart along which its restriction becomes a pseudo-coherent module.** F
 and `U ⊆ f⁻¹V` a compatible pair of affine opens, there is a closed immersion
 `a : U ⟶ 𝔸ᵏ_V` over `V` such that `a_*(M|_U)`, placed in degree zero, is a pseudo-coherent object
 of `D(𝒪_{𝔸ᵏ_V})`. -/
-public theorem exists_isClosedImmersion_isPseudoCoherent_pushforward_restrict {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (M : X.Modules)
+public theorem exists_isClosedImmersion_isPseudoCoherent_pushforward_restrict {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (M : X.Modules)
     (hM : Scheme.Hom.IsModulePseudoCoherent f M)
     (U : X.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
-    ∃ (k : ℕ) (a : (U.val : Scheme.{u}) ⟶ AffineSpace (ULift.{u} (Fin k)) (V.val : Scheme.{u})),
-      IsClosedImmersion a ∧
-      a ≫ (AffineSpace.over (ULift.{u} (Fin k)) (V.val : Scheme.{u})).hom =
+    ∃ (k : ℕ) (a : (U.val : AlgebraicGeometry.Scheme.{u}) ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) (V.val : AlgebraicGeometry.Scheme.{u})),
+      AlgebraicGeometry.IsClosedImmersion a ∧
+      a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) (V.val : AlgebraicGeometry.Scheme.{u})).hom =
         f.resLE V.val U.val hUV ∧
       RingedSpace.IsPseudoCoherent
-        (X := (AffineSpace (ULift.{u} (Fin k)) (V.val : Scheme.{u})).toRingedSpace)
+        (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) (V.val : AlgebraicGeometry.Scheme.{u})).toRingedSpace)
         ((DerivedCategory.singleFunctor
-            (AffineSpace (ULift.{u} (Fin k)) (V.val : Scheme.{u})).Modules 0).obj
-          ((Scheme.Modules.pushforward a).obj
-            ((Scheme.Modules.restrictFunctor U.val.ι).obj M))) := by
+            (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) (V.val : AlgebraicGeometry.Scheme.{u})).Modules 0).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).obj M))) := by
   obtain ⟨k, a, ha, hao⟩ := exists_isClosedImmersion_affineSpace_resLE f V U hUV
   refine ⟨k, a, ha, hao, RingedSpace.isPseudoCoherent_of_forall.{u} _ fun m => ?_⟩
   have h := Scheme.Hom.IsPseudoCoherentFromOnAffinePair.forall_isClosedImmersion f
@@ -103,7 +105,7 @@ public theorem exists_isClosedImmersion_isPseudoCoherent_pushforward_restrict {X
 zero.** So relative `m`-pseudo-coherence of `Ri_*𝒪_X` is relative `m`-pseudo-coherence of the
 sheaf of modules `i_*𝒪_X`. -/
 public theorem Scheme.Hom.isPseudoCoherentFrom_derivedPushforward_unit_iff
-    {X Y S : Scheme.{u}} (g : Y ⟶ S) [LocallyOfFiniteType g] (i : X ⟶ Y)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] (i : X ⟶ Y)
     (hemb : Topology.IsClosedEmbedding i.base) (m : ℤ) :
     Scheme.Hom.IsPseudoCoherentFrom g
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
@@ -111,15 +113,15 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_derivedPushforward_unit_iff
           ((DerivedCategory.singleFunctor X.Modules 0).obj
             (SheafOfModules.unit X.ringCatSheaf))) m ↔
       Scheme.Hom.IsModulePseudoCoherentFrom g
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)) m := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)) m := by
   have hcol' : PreservesFiniteColimits
       (RingedSpaceModuleAdjunction.modulePushforward i.toLRSHom.toShHom) :=
     Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward i.toLRSHom.toShHom hemb
-  have hcol : PreservesFiniteColimits (Scheme.Modules.pushforward i) := hcol'
+  have hcol : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i) := hcol'
   have e := (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
       i.toLRSHom.toShHom).app ((DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.unit X.ringCatSheaf)) ≪≫
-    ((Scheme.Modules.pushforward i).mapDerivedCategorySingleFunctor 0).app
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategorySingleFunctor 0).app
       (SheafOfModules.unit X.ringCatSheaf)
   exact ⟨fun h => Scheme.Hom.IsPseudoCoherentFrom.of_iso g h e,
     fun h => Scheme.Hom.IsPseudoCoherentFrom.of_iso g h e.symm⟩
@@ -133,19 +135,19 @@ relative to `S`. Then, for every object `E` of `D(𝒪_X)` and every integer `m`
 `m`-pseudo-coherent relative to `S` if and only if `Ri_*E` is. -/
 @[sga "6 III 2.1" "closed embedding"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_isClosedEmbedding
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f] [LocallyOfFiniteType g]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
     (i : X ⟶ Y) (hi : i ≫ g = f) (hemb : Topology.IsClosedEmbedding i.base)
     (hOX : Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf))
     (hOY : Scheme.Hom.IsModulePseudoCoherent g
-      ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)))
     (E : DerivedCategory X.Modules) (m : ℤ) :
     Scheme.Hom.IsPseudoCoherentFrom f E m ↔
       Scheme.Hom.IsPseudoCoherentFrom g
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           i.toLRSHom.toShHom).obj E) m := by
   subst hi
-  have : IsAffineHom i := isAffineHom_of_isInducing i hemb.isInducing hemb.isClosed_range
-  have hcol : PreservesFiniteColimits (Scheme.Modules.pushforward i) :=
+  have : AlgebraicGeometry.IsAffineHom i := AlgebraicGeometry.isAffineHom_of_isInducing i hemb.isInducing hemb.isClosed_range
+  have hcol : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
     Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward i.toLRSHom.toShHom hemb
   refine Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_structureSheafCharts
     (i ≫ g) g i rfl hemb (fun U V hUV => ?_) (fun U V hUV => ?_) E m
@@ -153,21 +155,22 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_isClose
       (i ≫ g) (SheafOfModules.unit X.ringCatSheaf) hOX ⟨i ⁻¹ᵁ U.val, U.property.preimage i⟩ V
       ((Opens.map i.base).monotone hUV)
     exact ⟨k, a, ha, hao, hpc.of_iso <| (DerivedCategory.singleFunctor
-        (AffineSpace (ULift.{u} (Fin k)) (V.val : Scheme.{u})).Modules 0).mapIso
-      ((Scheme.Modules.pushforward a).mapIso
-        (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ U.val).ι))⟩
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) (V.val : AlgebraicGeometry.Scheme.{u})).Modules 0).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pushforward a).mapIso
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ U.val).ι))⟩
   · obtain ⟨n, b, hb, hbo, hpc⟩ := exists_isClosedImmersion_isPseudoCoherent_pushforward_restrict
-      g ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)) hOY U V hUV
+      g ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf)) hOY U V hUV
     refine ⟨n, b, hb, hbo, hpc.of_iso <| (DerivedCategory.singleFunctor
-        (AffineSpace (ULift.{u} (Fin n)) (V.val : Scheme.{u})).Modules 0).mapIso ?_⟩
-    exact (Scheme.Modules.pushforward b).mapIso
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).Modules 0).mapIso ?_⟩
+    exact (AlgebraicGeometry.Scheme.Modules.pushforward b).mapIso
         ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i U.val).app
             (SheafOfModules.unit X.ringCatSheaf) ≪≫
-          (Scheme.Modules.pushforward (i ∣_ U.val)).mapIso
-            (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ U.val).ι)) ≪≫
-      (Scheme.Modules.pushforwardComp (i ∣_ U.val) b).app
+          (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ U.val)).mapIso
+            (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ U.val).ι)) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp (i ∣_ U.val) b).app
         (SheafOfModules.unit (i ⁻¹ᵁ U.val).toScheme.ringCatSheaf)
 
 end AlgebraicGeometry
 
 end
+end Stacks

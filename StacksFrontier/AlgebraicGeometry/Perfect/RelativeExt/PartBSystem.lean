@@ -64,7 +64,7 @@ structure PartBApproxSystem where
   /-- Each `Eₙ` is perfect. -/
   perfect : ∀ n, (Stacks.SheafOfModules.ringedSite U.toRingedSpace.sheaf).IsPerfect (sys.obj n)
   /-- `E = hocolim Eₙ` with coprojections `cₙ`. -/
-  hocolim : @IsHomotopyColimitWith _ _ _ _ _ _ _ sys hasCoproduct E c
+  hocolim : @CategoryTheory.Pretriangulated.IsHomotopyColimitWith _ _ _ _ _ _ _ sys hasCoproduct E c
   /-- `τ_{≥ -n} Eₙ ⟶ τ_{≥ -n} E` is an isomorphism. -/
   trunc : ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n))
   /-- The projection formula holds at `Eₙ^∨ ⊗^L 𝒢` on `D_QCoh(𝒪_S)`. -/

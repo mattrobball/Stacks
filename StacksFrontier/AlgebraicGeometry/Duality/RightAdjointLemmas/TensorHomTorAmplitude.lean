@@ -51,7 +51,7 @@ lies in `D⁺_QCoh(𝒪_X)`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
@@ -65,7 +65,7 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 /-- The comparison isomorphism between the two models of derived pushforward along `i`: the
 functor induced on derived categories by the exact functor `i_*`, and the total right derived
 functor `Ri_*`. -/
-abbrev derivedPushforwardComparison (S : ClosedQuotientMorphismOfRingedSpaces.{u}) :
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPushforwardComparison (S : ClosedQuotientMorphismOfRingedSpaces.{u}) :
     (modulePushforward S.i).mapDerivedCategory ≅ derivedPushforward S.i :=
   Stacks.ClosedImmersion.mapDerivedCategoryIsoTotalRightDerived (modulePushforward S.i)
 

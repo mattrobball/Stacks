@@ -23,6 +23,7 @@ combines the localizations along a tower.
 
 @[expose] public section
 
+namespace Stacks
 section LocalizationMap
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
@@ -81,7 +82,7 @@ end LocalizationMap
 
 section GenericFinitePresentation
 
-open Localization
+open _root_.Localization
 
 section OneGenerator
 
@@ -264,18 +265,18 @@ theorem exists_ne_zero_finitePresentation_localizedMap_of_adjoin_singleton_eq_to
     [CommRing A] [CommRing B] [IsDomain B]
     [Algebra A B] (hinj : Function.Injective (algebraMap A B))
     {b : B} (hgen : Algebra.adjoin A ({b} : Set B) = ⊤) :
-    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation := by
+    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation := by
   have : IsDomain A := hinj.isDomain (algebraMap A B)
   classical
   obtain ⟨f, hf, hfg⟩ := exists_ne_zero_fg_ker_aeval_away (A := A) (B := B) hinj b
   refine ⟨f, 1, hf, one_ne_zero, ?_⟩
   rw [RingHom.FinitePresentation]
   let : Algebra (Localization.Away f) (Localization.Away (algebraMap A B f * 1)) :=
-    (awayMapMul f 1).toAlgebra
+    (Localization.awayMapMul f 1).toAlgebra
   set Af := Localization.Away f with hAf
   set Bf := Localization.Away (algebraMap A B f * 1) with hBf
   set β : Bf := algebraMap B Bf b with hβ
-  have : IsScalarTower A Af Bf := isScalarTower_awayMapMul f 1
+  have : IsScalarTower A Af Bf := Localization.isScalarTower_awayMapMul f 1
   have : IsLocalization.Away (algebraMap A B f) Bf := by
     simpa only [mul_one] using
       (inferInstance : IsLocalization.Away (algebraMap A B f * 1) Bf)
@@ -385,9 +386,9 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
     [NoZeroDivisors B]
     [Algebra A A'] [Algebra A' B] [Algebra A B] [IsScalarTower A A' B]
     (hinjA'B : Function.Injective (algebraMap A' B))
-    (hAA' : ∃ (f : A) (g : A'), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation)
-    (hA'B : ∃ (f : A') (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation) :
-    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation := by
+    (hAA' : ∃ (f : A) (g : A'), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation)
+    (hA'B : ∃ (f : A') (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation) :
+    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation := by
   classical
   obtain ⟨f₀, g₀, hf₀, hg₀, hAA'fp⟩ := hAA'
   obtain ⟨f₁, g₁, hf₁, hg₁, hA'Bfp⟩ := hA'B
@@ -403,11 +404,11 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
   -- main finite-presentation goal
   rw [RingHom.FinitePresentation]
   let algBD : Algebra (Localization.Away f₀)
-      (Localization.Away (algebraMap A B f₀ * G)) := (awayMapMul f₀ G).toAlgebra
+      (Localization.Away (algebraMap A B f₀ * G)) := (Localization.awayMapMul f₀ G).toAlgebra
   let algAfA'c : Algebra (Localization.Away f₀) (Localization.Away c₀) :=
-    (awayMapMul f₀ g₀).toAlgebra
+    (Localization.awayMapMul f₀ g₀).toAlgebra
   let algA'fBc : Algebra (Localization.Away f₁) (Localization.Away c₁) :=
-    (awayMapMul f₁ g₁).toAlgebra
+    (Localization.awayMapMul f₁ g₁).toAlgebra
   -- the middle ring `C = A'_{c₀ f₁}` (localization of `A'_{c₀}` at the image of `f₁`)
   set C := Localization.Away (algebraMap A' (Localization.Away c₀) f₁) with hCdef
   -- the auxiliary target ring `BD' = (B_{c₁})` localized at the image of `c₀`
@@ -474,7 +475,7 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
   have towerA'CBD' : IsScalarTower A' C BD' :=
     IsScalarTower.of_algebraMap_eq' hCBD'comp.symm
   have towerA'Awayf₁Bc₁ : IsScalarTower A' (Localization.Away f₁) (Localization.Away c₁) :=
-    isScalarTower_awayMapMul f₁ g₁
+    Localization.isScalarTower_awayMapMul f₁ g₁
   have hAwayf₁BD'comp : algebraMap A' BD'
       = (algebraMap (Localization.Away f₁) BD').comp (algebraMap A' (Localization.Away f₁)) := by
     rw [IsScalarTower.algebraMap_eq A' (Localization.Away c₁) BD',
@@ -506,7 +507,7 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
   -- tower `A → A_{f₀} → C`
   have towerAAfC : IsScalarTower A (Localization.Away f₀) C := by
     have : IsScalarTower A (Localization.Away f₀) (Localization.Away c₀) :=
-      isScalarTower_awayMapMul f₀ g₀
+      Localization.isScalarTower_awayMapMul f₀ g₀
     refine .of_algebraMap_eq fun a => ?_
     rw [IsScalarTower.algebraMap_apply (Localization.Away f₀) (Localization.Away c₀) C,
       ← IsScalarTower.algebraMap_apply A (Localization.Away f₀) (Localization.Away c₀),
@@ -539,7 +540,7 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
       (Localization.Away (algebraMap A B f₀ * G))
   -- promote to an `A_{f₀}`-algebra isomorphism
   have towerAAfBD : IsScalarTower A (Localization.Away f₀)
-      (Localization.Away (algebraMap A B f₀ * G)) := isScalarTower_awayMapMul f₀ G
+      (Localization.Away (algebraMap A B f₀ * G)) := Localization.isScalarTower_awayMapMul f₀ G
   have heBcomm : ∀ x : Localization.Away f₀,
       eB (algebraMap (Localization.Away f₀) BD' x)
         = algebraMap (Localization.Away f₀) (Localization.Away (algebraMap A B f₀ * G)) x := by
@@ -570,7 +571,7 @@ private theorem exists_ne_zero_finitePresentation_localizedMap_of_card :
     ∀ (n : ℕ) {A B : Type*} [CommRing A] [CommRing B] [IsDomain B]
       [Algebra A B], Function.Injective (algebraMap A B) →
       ∀ s : Finset B, s.card = n → Algebra.adjoin A (↑s : Set B) = ⊤ →
-      ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation := by
+      ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n IH =>
@@ -619,7 +620,7 @@ private theorem exists_ne_zero_finitePresentation_localizedMap_of_card :
       have hinjA'B : Function.Injective (algebraMap A' B) := by
         rw [Subalgebra.algebraMap_eq]
         exact Subtype.coe_injective
-      have hAA' : ∃ (f : A) (g : A'), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation := by
+      have hAA' : ∃ (f : A) (g : A'), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation := by
         have hinjAA' : Function.Injective (algebraMap A A') := by
           have hcomp : (algebraMap A' B) ∘ (algebraMap A A') = algebraMap A B := by
             ext x; rw [Function.comp_apply, ← IsScalarTower.algebraMap_apply]
@@ -641,7 +642,7 @@ private theorem exists_ne_zero_finitePresentation_localizedMap_of_card :
           omega
         exact IH T.card hTcard (A := A) (B := A') hinjAA' T rfl hTgen
       -- The base case applies to `A' ⊆ B`.
-      have hA'B : ∃ (f : A') (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation :=
+      have hA'B : ∃ (f : A') (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation :=
         exists_ne_zero_finitePresentation_localizedMap_of_adjoin_singleton_eq_top hinjA'B hgenA'B
       -- Glue.
       exact exists_finitePresentation_localizedMap_trans hinjA'B hAA' hA'B
@@ -652,7 +653,7 @@ theorem exists_ne_zero_finitePresentation_localizedMap_of_adjoin_eq_top {A B : T
     [CommRing A] [CommRing B] [IsDomain B] [Algebra A B]
     (hinj : Function.Injective (algebraMap A B)) (s : Finset B)
     (hs : Algebra.adjoin A (s : Set B) = ⊤) :
-    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation :=
+    ∃ (f : A) (g : B), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation :=
   exists_ne_zero_finitePresentation_localizedMap_of_card s.card hinj s rfl hs
 
 /-- **Generic finite presentation.** An inclusion of domains of finite type admits nonzero
@@ -662,8 +663,9 @@ The domain hypothesis on `R` follows from injectivity. -/
 theorem GenericFinitePresentation.generic_finite_presentation
     {R S : Type*} [CommRing R] [CommRing S] [IsDomain S] [Algebra R S]
     [Algebra.FiniteType R S] (hinj : Function.Injective (algebraMap R S)) :
-    ∃ (f : R) (g : S), f ≠ 0 ∧ g ≠ 0 ∧ (awayMapMul f g).FinitePresentation := by
+    ∃ (f : R) (g : S), f ≠ 0 ∧ g ≠ 0 ∧ (Localization.awayMapMul f g).FinitePresentation := by
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := S)
   exact exists_ne_zero_finitePresentation_localizedMap_of_adjoin_eq_top hinj s hs
 
 end GenericFinitePresentation
+end Stacks

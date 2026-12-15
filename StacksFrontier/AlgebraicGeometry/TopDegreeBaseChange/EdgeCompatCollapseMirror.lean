@@ -207,7 +207,7 @@ public theorem homotopyHomologyComparisonToDerived_app_quotient_comp_factorsh
               Z) := by
   rw [homotopyHomologyComparisonToDerived_app_quotient]
   exact comp_tail_cancel _ _ _ _
-    (map_comp_cancel G (Iso.inv_hom_id_app (DerivedCategory.homologyFunctorFactorsh B (n : ℤ))
+    (CategoryTheory.map_comp_cancel G (Iso.inv_hom_id_app (DerivedCategory.homologyFunctorFactorsh B (n : ℤ))
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj Z)))
 
 end Transported
@@ -259,11 +259,11 @@ public theorem factorsh_comp_rightDerivedIsoRes_inv_comp_rightDerivedCompNatIso_
         ((injectiveResolution (E.obj X)).cocomplex.extend ComplexShape.embeddingUpNat)))
     (inv_comp_eq_of_comp_eq_comp
       (Iso.inv_hom_id_app (Stacks.DerivedIndexing.rightDerivedIsoRes (F ⋙ G) n) (E.obj X))
-      (map_comp_cancel G
+      (CategoryTheory.map_comp_cancel G
         (Iso.hom_inv_id_app (HomotopyCategory.homologyFunctorFactors B (ComplexShape.up ℤ) (n : ℤ))
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
             ((injectiveResolution (E.obj X)).cocomplex.extend ComplexShape.embeddingUpNat))))
-      (map_comp_cancel G
+      (CategoryTheory.map_comp_cancel G
         ((Stacks.DerivedIndexing.rightDerivedIsoRes F n).hom_inv_id_app (E.obj X)))
       (Stacks.Cohomology.AffineBase.rightDerivedIsoRes_comp_homologyComparison E F G n h X))
 
@@ -347,7 +347,7 @@ public theorem singleCompDerived_hom_app_comp_rightDerivedCompNatIso_inv
     (hθ (Stacks.DerivedIndexing.resH.obj (E.obj X))).trans (id_comp_of_eq_id hcid _)
   have hRGcancel : RG.map (αF.app (Stacks.DerivedIndexing.resH.obj (E.obj X))) ≫
       RG.map ((Stacks.DerivedFunctor.resCompUnitIso F RF αF hresA).inv.app (E.obj X)) = 𝟙 _ := by
-    exact map_comp_cancel RG
+    exact CategoryTheory.map_comp_cancel RG
       ((Stacks.DerivedFunctor.resCompUnitIso F RF αF hresA).hom_inv_id_app (E.obj X))
   have hKEY3 : (Stacks.DerivedFunctor.resCompUnitIso (F ⋙ G) RFG αFG hresA).inv.app (E.obj X) ≫
         αG.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj

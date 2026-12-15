@@ -39,31 +39,31 @@ place, the two normality halves complete Mathlib's definition of an abelian cate
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 attribute [local instance] underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_isLeftAdjoint
@@ -114,7 +114,7 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
   let K := sheafOfPresentation B X ℓ H P hP
   let e := sheafOfPresentationIso B X ℓ H P hP
   let U := underlyingLAdicFunctor B X ℓ
-  let j := presentationMap P (underlyingLAdicTower B X ℓ F)
+  let j := CategoryTheory.presentationMap P (underlyingLAdicTower B X ℓ F)
     (underlyingRawKernelInclusion B X ℓ f) (underlyingLAdicLevel_annihilated B X ℓ F)
   let i : K ⟶ F := U.preimage (e.hom ≫ j)
   have hi : U.map i = e.hom ≫ j := U.map_preimage _
@@ -136,7 +136,7 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
     fun n => e.hom_inv_id_app _
   have hehIso : ∀ n : ℕ, IsIso (eh n) := fun n => ⟨⟨ei n, hehei n, heieh n⟩⟩
   have hjf : j ≫ underlyingLAdicTowerMap B X ℓ f = 0 :=
-    presentationMap_comp_eq_zero P _ _ _ _ _ (underlyingRawKernelInclusion_condition B X ℓ f)
+    CategoryTheory.presentationMap_comp_eq_zero P _ _ _ _ _ (underlyingRawKernelInclusion_condition B X ℓ f)
   have w : i ≫ f = 0 := by
     apply U.map_injective
     have h : underlyingLAdicTowerMap B X ℓ i ≫ underlyingLAdicTowerMap B X ℓ f = 0 := by
@@ -152,12 +152,12 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
     have hx : (kernel.ι ((underlyingLevelFunctor B X ℓ m).map (i.app m)) ≫ eh m) ≫ jn m = 0 := by
       rw [Category.assoc, ← hiapp m]
       exact kernel.condition _
-    have hz : kernel.ι (jn m) ≫ towerMap (presentationTower P) (P.le_index n) = 0 :=
-      presentationMap_pro_mono P (underlyingLAdicTower B X ℓ F)
+    have hz : kernel.ι (jn m) ≫ CategoryTheory.towerMap (CategoryTheory.presentationTower P) (P.le_index n) = 0 :=
+      CategoryTheory.presentationMap_pro_mono P (underlyingLAdicTower B X ℓ F)
         (underlyingRawKernelInclusion B X ℓ f) (underlyingLAdicLevel_annihilated B X ℓ F)
         (underlyingRawKernelι_mono B X ℓ f) (n := n) (m := m) (le_refl _)
     have hnat : underlyingTransitionLE B X ℓ K (P.le_index n) ≫ eh n =
-        eh m ≫ towerMap (presentationTower P) (P.le_index n) :=
+        eh m ≫ CategoryTheory.towerMap (CategoryTheory.presentationTower P) (P.le_index n) :=
       e.hom.naturality (homOfLE (P.le_index n)).op
     have := hehIso n
     refine (cancel_mono (eh n)).1 ?_
@@ -169,7 +169,7 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
   have : Mono i := Preadditive.mono_of_cancel_zero i (fun {A} a ha => by
     apply U.map_injective
     rw [U.map_zero]
-    refine towerHom_eq_zero_of_pro_mono (underlyingLAdicTowerMap B X ℓ i)
+    refine CategoryTheory.towerHom_eq_zero_of_pro_mono (underlyingLAdicTowerMap B X ℓ i)
       (fun n m h => underlyingTransitionLE_epi B X ℓ A h) hp
       (underlyingLAdicTowerMap B X ℓ a) ?_
     have hac : underlyingLAdicTowerMap B X ℓ a ≫ underlyingLAdicTowerMap B X ℓ i =
@@ -179,14 +179,14 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
   have hlim : IsLimit (KernelFork.ofι i w) := by
     apply KernelFork.IsLimit.ofι'
     intro A a ha
-    let l := presentationLift P (underlyingLAdicTower B X ℓ A)
+    let l := CategoryTheory.presentationLift P (underlyingLAdicTower B X ℓ A)
       (underlyingRawKernelLift B X ℓ f a ha) (underlyingLAdicLevel_annihilated B X ℓ A)
       (fun n m h => underlyingTransitionLE_isCokernel B X ℓ A h)
     have hcomp : (l ≫ e.inv) ≫ (e.hom ≫ j) = l ≫ j := by
       rw [Category.assoc, ← Category.assoc e.inv, e.inv_hom_id, Category.id_comp]
     refine ⟨U.preimage (l ≫ e.inv), U.map_injective ?_⟩
     rw [U.map_comp, U.map_preimage, hi]
-    exact hcomp.trans ((presentationLift_map P _ _ _ _ _ _ _).trans
+    exact hcomp.trans ((CategoryTheory.presentationLift_map P _ _ _ _ _ _ _).trans
       (underlyingRawKernelLift_fac B X ℓ f a ha))
   refine ⟨K, i, w, ⟨hlim⟩, ?_, hp⟩
   intro n
@@ -196,13 +196,13 @@ public theorem normalized_epi_kernel_exists {F G : LAdicSheaf.{u, u + 1} B X ℓ
     rw [underlyingRawKernelι, ← Functor.map_comp, hbdef, kernel.lift_ι, hiapp n]
   let tk : underlyingRawKernelLevel B X ℓ f (P.index n) ⟶
       underlyingRawKernelLevel B X ℓ f n :=
-    towerMap (underlyingRawKernelTower B X ℓ f) (P.le_index n)
+    CategoryTheory.towerMap (underlyingRawKernelTower B X ℓ f) (P.le_index n)
   have hfacι : (underlyingRawKernelInclusion B X ℓ f).app (Opposite.op (P.index n)) ≫
-      towerMap (underlyingLAdicTower B X ℓ F) (P.le_index n) =
+      CategoryTheory.towerMap (underlyingLAdicTower B X ℓ F) (P.le_index n) =
         tk ≫ underlyingRawKernelι B X ℓ f n :=
     ((underlyingRawKernelInclusion B X ℓ f).naturality (homOfLE (P.le_index n)).op).symm
   have hπj : P.π n ≫ jn n = tk ≫ underlyingRawKernelι B X ℓ f n :=
-    (presentationMap_fac P _ _ _ n).trans hfacι
+    (CategoryTheory.presentationMap_fac P _ _ _ n).trans hfacι
   have hb : (P.π n ≫ ei n) ≫ (underlyingLevelFunctor B X ℓ n).map b = tk := by
     refine (cancel_mono (underlyingRawKernelι B X ℓ f n)).1 ?_
     rw [Category.assoc, hbj, ← Category.assoc, Category.assoc (P.π n), heieh n,
@@ -267,7 +267,7 @@ public theorem image_factorization {F G : LAdicSheaf.{u, u + 1} B X ℓ} (f : F 
       exact comp_eq_zero_of_kernel_ι_comp_eq_zero hkb hm
     have : Epi t := underlyingTransitionLE_epi B X ℓ E hnm
     have : Epi (V.map (a.app m) ≫ t) :=
-      epi_comp_of_kernel_annihilated (V.map (a.app m)) (V.map b) t hk
+      CategoryTheory.epi_comp_of_kernel_annihilated (V.map (a.app m)) (V.map b) t hk
     have hn : underlyingTransitionLE B X ℓ F hnm ≫
         (underlyingLevelFunctor B X ℓ n).map (a.app n) = V.map (a.app m) ≫ t := by
       have hnat := (underlyingLAdicTowerMap B X ℓ a).naturality (homOfLE hnm).op

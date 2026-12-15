@@ -83,10 +83,11 @@ heartbeat limit. `TwoTermDeterminant.presentationBaseChangeComplex` writes the s
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -215,3 +216,4 @@ def TwoTermPresentation.baseChange_presents {K : PerfectTwoTermComplex R}
 end TwoTermDeterminant
 
 end
+end Stacks

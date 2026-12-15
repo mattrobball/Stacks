@@ -23,6 +23,7 @@ map from sections to the local ring is injective.
   finitely many irreducible components.
 -/
 
+namespace Stacks
 public section
 
 open TopologicalSpace
@@ -30,36 +31,38 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral scheme, every point admits an affine open neighbourhood whose canonical
 map from its ring of sections to the local ring at the point is injective. -/
 @[stacks 0BX3 "part (1)"]
-theorem exists_affineOpen_germ_injective_of_isIntegral (X : Scheme.{u}) (x : X)
-    [IsIntegral X] :
+theorem exists_affineOpen_germ_injective_of_isIntegral (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    [AlgebraicGeometry.IsIntegral X] :
     ∃ (U : X.Opens) (hx : x ∈ U),
-      IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) :=
+      AlgebraicGeometry.IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) :=
   X.exists_germ_injective x
 
 /-- On a locally Noetherian scheme, every point admits an affine open neighbourhood whose
 canonical map from its ring of sections to the local ring at the point is injective. -/
 @[stacks 0BX3 "part (2)"]
-theorem exists_affineOpen_germ_injective_of_isLocallyNoetherian (X : Scheme.{u}) (x : X)
-    [IsLocallyNoetherian X] :
+theorem exists_affineOpen_germ_injective_of_isLocallyNoetherian (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    [AlgebraicGeometry.IsLocallyNoetherian X] :
     ∃ (U : X.Opens) (hx : x ∈ U),
-      IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) :=
+      AlgebraicGeometry.IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) :=
   X.exists_germ_injective x
 
 /-- On a reduced scheme with finitely many irreducible components, every point admits an
 affine open neighbourhood whose canonical map from its ring of sections to the local ring at
 the point is injective. -/
 @[stacks 0BX3 "part (3)"]
-theorem exists_affineOpen_germ_injective_of_isReduced (X : Scheme.{u}) (x : X)
-    [IsReduced X] (hX : (irreducibleComponents X).Finite) :
+theorem exists_affineOpen_germ_injective_of_isReduced (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    [AlgebraicGeometry.IsReduced X] (hX : (irreducibleComponents X).Finite) :
     ∃ (U : X.Opens) (hx : x ∈ U),
-      IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) := by
-  have := X.isGermInjective_of_isReduced_of_finite_irreducibleComponents hX
+      AlgebraicGeometry.IsAffineOpen U ∧ Function.Injective (X.presheaf.germ U x hx) := by
+  have := (AlgebraicGeometry.Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents X hX)
   exact X.exists_germ_injective x
 
 end AlgebraicGeometry
 
 end
+end Stacks

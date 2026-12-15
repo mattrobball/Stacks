@@ -63,15 +63,15 @@ namespace AlgebraicGeometry
 /-- **The local multiplicity of a morphism is unchanged by étale base change**: if `f ≫ j = i ≫ f'`
 with `i` and `j` étale, the local multiplicity of `f` at `z` is that of `f'` at `i z`. -/
 @[ega "IV 4.7.3" "(i), special case"]
-theorem Scheme.Hom.ramificationLength_of_comp_eq_of_etale {A B C D : Scheme.{u}} {f : A ⟶ B}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ramificationLength_of_comp_eq_of_etale {A B C D : Scheme.{u}} {f : A ⟶ B}
     {f' : C ⟶ D} {i : A ⟶ C} {j : B ⟶ D} [Etale i] [Etale j] (hsq : f ≫ j = i ≫ f') (z : A) :
-    f.ramificationLength z = f'.ramificationLength (i.base z) := by
-  have hjcrit := ((etaleAt_tfae j (f.base z)).out 1 7).mp
-    ((etale_iff_forall_etaleAt j).mp ‹Etale j› (f.base z))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ramificationLength f z) = (Stacks.AlgebraicGeometry.Scheme.Hom.ramificationLength f' (i.base z)) := by
+  have hjcrit := ((Stacks.AlgebraicGeometry.etaleAt_tfae j (f.base z)).out 1 7).mp
+    ((Stacks.AlgebraicGeometry.etale_iff_forall_etaleAt j).mp ‹Etale j› (f.base z))
   have hjmax : Ideal.map (j.stalkMap (f.base z)).hom
       (maximalIdeal (D.presheaf.stalk (j.base (f.base z)))) =
       maximalIdeal (B.presheaf.stalk (f.base z)) := hjcrit.2.1
-  have key : ∀ I : Ideal (C.presheaf.stalk (i.base z)),
+  have key : ∀ I : _root_.Ideal (C.presheaf.stalk (i.base z)),
       Module.length (A.presheaf.stalk z)
           (A.presheaf.stalk z ⧸ I.map (i.stalkMap z).hom) =
         Module.length (C.presheaf.stalk (i.base z)) (C.presheaf.stalk (i.base z) ⧸ I) := by
@@ -81,12 +81,12 @@ theorem Scheme.Hom.ramificationLength_of_comp_eq_of_etale {A B C D : Scheme.{u}}
       inferInstanceAs (IsLocalHom (i.stalkMap z).hom)
     have hflat : Module.Flat (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z) :=
       RingHom.flat_algebraMap_iff.mp (Flat.stalkMap i z)
-    have hicrit := ((etaleAt_tfae i z).out 1 7).mp ((etale_iff_forall_etaleAt i).mp ‹Etale i› z)
-    have himax : extendedMaximalIdeal (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z) =
+    have hicrit := ((Stacks.AlgebraicGeometry.etaleAt_tfae i z).out 1 7).mp ((Stacks.AlgebraicGeometry.etale_iff_forall_etaleAt i).mp ‹Etale i› z)
+    have himax : Stacks.extendedMaximalIdeal (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z) =
       maximalIdeal (A.presheaf.stalk z) := hicrit.2.1
     have hone : Module.length (A.presheaf.stalk z)
         (A.presheaf.stalk z ⧸
-          extendedMaximalIdeal (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z)) = 1 := by
+          Stacks.extendedMaximalIdeal (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z)) = 1 := by
       rw [himax]
       exact Module.length_eq_one_iff.mpr (isSimpleModule_iff_quot_maximal.mpr
         ⟨maximalIdeal (A.presheaf.stalk z), maximalIdeal.isMaximal (A.presheaf.stalk z),
@@ -95,7 +95,7 @@ theorem Scheme.Hom.ramificationLength_of_comp_eq_of_etale {A B C D : Scheme.{u}}
         Ideal.map (algebraMap (C.presheaf.stalk (i.base z)) (A.presheaf.stalk z)) I from rfl,
       (Algebra.TensorProduct.quotIdealMapEquivTensorQuot (A.presheaf.stalk z)
         I).toLinearEquiv.length_eq,
-      ← length_baseChange_eq_length_mul_length_quotient (C.presheaf.stalk (i.base z))
+      ← Stacks.length_baseChange_eq_length_mul_length_quotient (C.presheaf.stalk (i.base z))
         (A.presheaf.stalk z) (C.presheaf.stalk (i.base z) ⧸ I), hone, mul_one]
   have e1 := Stacks.EtaleCohomology.map_maximalIdeal_stalkMap_congr hsq z
   rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at e1
@@ -111,7 +111,7 @@ theorem Scheme.Hom.ramificationLength_of_comp_eq_of_etale {A B C D : Scheme.{u}}
         (f'.stalkMap (i.base z)).hom).map (i.stalkMap z).hom := by
     rw [CommRingCat.hom_comp]
     exact (Ideal.map_map (f'.stalkMap (i.base z)).hom (i.stalkMap z).hom).symm
-  rw [Scheme.Hom.ramificationLength_eq, Scheme.Hom.ramificationLength_eq,
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.ramificationLength_eq, Stacks.AlgebraicGeometry.Scheme.Hom.ramificationLength_eq,
     show (maximalIdeal (B.presheaf.stalk (f.base z))).map (f.stalkMap z).hom =
       ((maximalIdeal (D.presheaf.stalk (f'.base (i.base z)))).map
         (f'.stalkMap (i.base z)).hom).map (i.stalkMap z).hom from e2.symm.trans (e1.trans e3),
@@ -143,11 +143,11 @@ theorem mem_closedPointFibreFinset (hfin : ∀ y : closedPoints Y, (π.base ⁻�
 /-- **The fibre of a quasi-compact morphism locally of finite type over a point that is not the
 generic point is finite**, when the source is integral of dimension one and the morphism is
 dominant. -/
-theorem finite_preimage_singleton_of_topologicalKrullDim_eq_one [IsIntegral X] [IsIntegral Y]
+theorem finite_preimage_singleton_of_topologicalKrullDim_eq_one [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [LocallyOfFiniteType π] [QuasiCompact π] [IsDominant π] (hdim : topologicalKrullDim X = 1)
     {y : Y} (hy : y ≠ genericPoint Y) : (π.base ⁻¹' {y}).Finite := by
   have hgen : π.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
   have hclosed : ∀ x : X, π.base x = y → IsClosed ({x} : Set X) := by
     intro x hx
     refine Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint X
@@ -165,10 +165,10 @@ end Fibre
 
 section Pointwise
 
-variable {X Y : Scheme.{u}} [IsIntegral X] [IsNormal X] [IsIntegral Y] [IsNormal Y]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
   (π : X ⟶ Y) [Flat π]
 
-omit [IsNormal X] [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y] in
 /-- **The generic point square of `π`**: `j_X ≫ π = (Spec K(X) ⟶ Spec K(Y)) ≫ j_Y`. -/
 theorem genericPointSquare_ramified :
     genericPointInclusion X ≫ π = genericPointMap π ≫ genericPointInclusion Y :=
@@ -177,11 +177,11 @@ theorem genericPointSquare_ramified :
 /-- **The restriction map of generic fibres** `(U ×_Y X) ×_X η_X ⟶ U ×_Y η_Y` induced by `π`,
 for `U` an étale `Y`-scheme. -/
 abbrev genericFibreRamifiedMap (U : Y.Etale) :
-    pullback ((smallEtaleBaseChange π).obj U).hom (genericPointInclusion X) ⟶
-      pullback U.hom (genericPointInclusion Y) :=
+    Limits.pullback ((smallEtaleBaseChange π).obj U).hom (genericPointInclusion X) ⟶
+      Limits.pullback U.hom (genericPointInclusion Y) :=
   smallEtaleBaseChangeSquareLeft (genericPointSquare_ramified π) U ≫ pullback.fst _ _
 
-omit [IsNormal X] [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y] in
 /-- The restriction map of generic fibres followed by the projection to `U` is the projection to
 `U ×_Y X` followed by the projection to `U`. -/
 theorem genericFibreRamifiedMap_fst (U : Y.Etale) :
@@ -190,15 +190,15 @@ theorem genericFibreRamifiedMap_fst (U : Y.Etale) :
   (Category.assoc _ _ _).trans
     (smallEtaleBaseChangeSquareLeft_fst_fst (genericPointSquare_ramified π) U)
 
-omit [IsIntegral X] [IsNormal X] [IsIntegral Y] [IsNormal Y] [Flat π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [Flat π] in
 /-- **The local multiplicity of `π` is that of its base change to an étale `Y`-scheme**: at a
 point `z` of `U ×_Y X` the local multiplicity of `U ×_Y X ⟶ U` is the local multiplicity of `π`
 at the image of `z` in `X`. -/
 theorem ramificationLength_pullback_fst_eq (U : Y.Etale)
     (z : ((smallEtaleBaseChange π).obj U).left) :
-    (pullback.fst U.hom π).ramificationLength z =
-      π.ramificationLength (((smallEtaleBaseChange π).obj U).hom.base z) :=
-  @Scheme.Hom.ramificationLength_of_comp_eq_of_etale ((smallEtaleBaseChange π).obj U).left U.left
+    (AlgebraicGeometry.Scheme.Hom.ramificationLength (pullback.fst U.hom π) z) =
+      (AlgebraicGeometry.Scheme.Hom.ramificationLength π (((smallEtaleBaseChange π).obj U).hom.base z)) :=
+  @AlgebraicGeometry.Scheme.Hom.ramificationLength_of_comp_eq_of_etale ((smallEtaleBaseChange π).obj U).left U.left
     X Y (pullback.fst U.hom π) π ((smallEtaleBaseChange π).obj U).hom U.hom
     ((smallEtaleBaseChange π).obj U).prop U.prop pullback.condition z
 
@@ -209,10 +209,10 @@ theorem etaleGenericFibreOrdOfPoint_ramified (U : Y.Etale)
     [IsLocallyNoetherian ((smallEtaleBaseChange π).obj U).left] [IsLocallyNoetherian U.left]
     (z : ((smallEtaleBaseChange π).obj U).left)
     (hcoh : coheight ((pullback.fst U.hom π).base z) = coheight z)
-    (a : (Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
     etaleGenericFibreOrdOfPoint ((smallEtaleBaseChange π).obj U) z
         (Additive.ofMul (Units.map (genericFibreRamifiedMap π U).appTop.hom.toMonoidHom a)) =
-      (π.ramificationLength (((smallEtaleBaseChange π).obj U).hom.base z) : ℤ) *
+      ((AlgebraicGeometry.Scheme.Hom.ramificationLength π (((smallEtaleBaseChange π).obj U).hom.base z)) : ℤ) *
         etaleGenericFibreOrdOfPoint U ((pullback.fst U.hom π).base z) (Additive.ofMul a) := by
   have : @Flat ((smallEtaleBaseChange π).obj U).left U.left (pullback.fst U.hom π) :=
     inferInstanceAs (Flat (pullback.fst U.hom π))
@@ -225,16 +225,16 @@ theorem etaleGenericFibreOrdOfPoint_ramified (U : Y.Etale)
     ((smallEtaleBaseChange π).obj U).hom U.hom (pullback.fst U.hom π)
     (genericFibreRamifiedMap π U) (genericFibreRamifiedMap_fst π U) z hcoh a
 
-omit [IsIntegral X] [IsNormal X] [IsIntegral Y] [IsNormal Y] [Flat π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [Flat π] in
 /-- **A morphism preserving codimension preserves it after étale base change**: at a point `z` of
 `U ×_Y X` the codimension of the image in `U` is the codimension of `z`. -/
 theorem coheight_pullback_fst_eq (hcoh : ∀ x : X, coheight (π.base x) = coheight x) (U : Y.Etale)
     (z : ((smallEtaleBaseChange π).obj U).left) :
     coheight ((pullback.fst U.hom π).base z) = coheight z := by
   have h1 : coheight (U.hom.base ((pullback.fst U.hom π).base z)) =
-    coheight ((pullback.fst U.hom π).base z) := coheight_eq_of_etale U.hom _
+    coheight ((pullback.fst U.hom π).base z) := AlgebraicGeometry.coheight_eq_of_etale U.hom _
   have h2 : coheight (((smallEtaleBaseChange π).obj U).hom.base z) = coheight z :=
-    coheight_eq_of_etale ((smallEtaleBaseChange π).obj U).hom z
+    AlgebraicGeometry.coheight_eq_of_etale ((smallEtaleBaseChange π).obj U).hom z
   have hsq : U.hom.base ((pullback.fst U.hom π).base z) =
       π.base (((smallEtaleBaseChange π).obj U).hom.base z) :=
     congrArg (fun φ : ((smallEtaleBaseChange π).obj U).left ⟶ Y => φ.base z) pullback.condition
@@ -254,13 +254,13 @@ local multiplicity of `π` times the order of vanishing downstairs.** -/
 theorem residueFibreOrdOfPoint_apply_ramified
     (hcoh : ∀ x : X, coheight (π.base x) = coheight x) (U : Y.Etale)
     [IsLocallyNoetherian ((smallEtaleBaseChange π).obj U).left] [IsLocallyNoetherian U.left]
-    (x : X) (a : (Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ)
+    (x : X) (a : (Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ)
     (w : ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj
       ((smallEtaleBaseChange π).obj U)).left) :
     (residueFibreOrdOfPoint.{u, v} ((smallEtaleBaseChange π).obj U) x
         (Additive.ofMul
           (Units.map (genericFibreRamifiedMap π U).appTop.hom.toMonoidHom a)) w).down =
-      (π.ramificationLength x : ℤ) *
+      ((AlgebraicGeometry.Scheme.Hom.ramificationLength π x) : ℤ) *
         (residueFibreOrdOfPoint.{u, v} U (π.base x) (Additive.ofMul a)
           ((ramifiedResidueFibreMap π U x).base w)).down := by
   set z := (pullback.fst ((smallEtaleBaseChange π).obj U).hom
@@ -285,8 +285,8 @@ restriction to the generic fibre of `U ×_Y X`. -/
 theorem integerSkyscraperDirectImageMap_integerSkyscraperDivisorOfPoint_ramified
     (hcoh : ∀ x : X, coheight (π.base x) = coheight x) (U : Y.Etale)
     [IsLocallyNoetherian ((smallEtaleBaseChange π).obj U).left] [IsLocallyNoetherian U.left]
-    (x : X) (a : (Γ(pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
-    (π.ramificationLength x : ℤ) •
+    (x : X) (a : (Γ(Limits.pullback U.hom (genericPointInclusion Y), ⊤))ˣ) :
+    ((AlgebraicGeometry.Scheme.Hom.ramificationLength π x) : ℤ) •
         ((integerSkyscraperDirectImageMap.{u, v} π x).hom.app (op U)).hom
           (integerSkyscraperDivisorOfPoint.{u, v} U (π.base x) (Additive.ofMul a)) =
       integerSkyscraperDivisorOfPoint.{u, v} ((smallEtaleBaseChange π).obj U) x
@@ -308,8 +308,8 @@ end Pointwise
 
 section Sections
 
-variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
-  [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] (π : X ⟶ Y) [Flat π]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
+  [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (π : X ⟶ Y) [Flat π]
 
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 
@@ -321,7 +321,7 @@ def sheafHomEval {A B : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}
   map_zero' := by simp
   map_add' _ _ := by simp
 
-omit [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] in
+omit [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] in
 /-- `sheafHomEval U t φ` is the value of `φ` on the section `t` over `U`. -/
 @[simp]
 theorem sheafHomEval_apply
@@ -340,7 +340,7 @@ def ramifiedSummandMap (U : Y.Etale) (x : closedPoints X) (y : closedPoints Y)
   ((eqToHom (by rw [closedPointSkyscraper, hxy]) ≫
     integerSkyscraperDirectImageMap.{u, v} π x.val).hom.app (op U)).hom
 
-omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
   [Flat π] in
 /-- **The weighted third component on sections of a summand** is the summand map scaled by the
 local multiplicity, followed by the inclusion of the summand at `x`. -/
@@ -368,10 +368,10 @@ def ramifiedDirectImageDirectSum (U : Y.Etale) (F : closedPoints Y → Finset �
   letI : DecidableEq ↥(closedPoints Y) := Classical.decEq _
   DirectSum.toAddMonoid fun y => ∑ x ∈ (F y).attach,
     (DirectSum.of _ x.val).comp
-      ((π.ramificationLength x.val.val : ℤ) •
+      (((AlgebraicGeometry.Scheme.Hom.ramificationLength π x.val.val) : ℤ) •
           ramifiedSummandMap.{u, v} π U x.val y (hF y x.val x.property))
 
-omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
   [Flat π] in
 /-- **The weighted third component on a section coming from a family of sections of the
 summands.** -/
@@ -402,11 +402,11 @@ theorem ramifiedClosedPointDivisorDirectImageMap_app_sheafSectionOfDirectSum (U 
             ramifiedClosedPointDivisorDirectImageMap.{u, v} π F hF) =
         ∑ x ∈ (F y).attach, sheafHomEval.{u, v} U t
           (weightedIntegerSkyscraperDirectImageMap.{u, v} π x.val y (hF y x.val x.property)
-            (π.ramificationLength x.val.val)) := by
+            ((AlgebraicGeometry.Scheme.Hom.ramificationLength π x.val.val))) := by
       rw [ι_ramifiedClosedPointDivisorDirectImageMap, map_sum]
     have r1 : ramifiedDirectImageDirectSum.{u, v} π U F hF (DirectSum.of _ y t) =
         ∑ x ∈ (F y).attach, DirectSum.of _ x.val
-          ((π.ramificationLength x.val.val : ℤ) •
+          (((AlgebraicGeometry.Scheme.Hom.ramificationLength π x.val.val) : ℤ) •
             ramifiedSummandMap.{u, v} π U x.val y (hF y x.val x.property) t) := by
       rw [ramifiedDirectImageDirectSum, DirectSum.toAddMonoid_of,
         AddMonoidHom.finsetSum_apply]

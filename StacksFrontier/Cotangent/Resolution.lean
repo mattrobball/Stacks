@@ -48,14 +48,16 @@ numbering of the source.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicTopology
+open _root_.CategoryTheory
+open _root_.AlgebraicTopology
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- A commutative `A`-algebra is a polynomial algebra over `A` if it is isomorphic, as an
 `A`-algebra, to a multivariate polynomial algebra over `A`. -/
@@ -97,7 +99,7 @@ lemma isResolution_quasiIso_homotopyEquivalence_tfae
            (forget₂ (CommAlgCat.{v} A) (AlgCat.{v} A) ⋙
             forget₂ (AlgCat.{v} A) (ModuleCat.{v} A) ⋙
             forget₂ (ModuleCat.{v} A) AddCommGrpCat.{v}))),
-       SimplicialObject.homotopyEquivalences (Type v)
+       CategoryTheory.SimplicialObject.homotopyEquivalences (Type v)
          (Functor.whiskerRight ε (forget (CommAlgCat.{v} A)))] := by
   classical
   let f := Functor.whiskerRight ε
@@ -119,10 +121,11 @@ lemma isResolution_quasiIso_homotopyEquivalence_tfae
       f (hforget.symm ▸ h)
   tfae_have 2 → 1 := fun _ =>
     ⟨hP, hforget ▸
-      (SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso f
+      (CategoryTheory.SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso f
         fun n => by simpa [f] using hε n)⟩
   tfae_finish
 
 end CommAlgCat
 
 end
+end Stacks

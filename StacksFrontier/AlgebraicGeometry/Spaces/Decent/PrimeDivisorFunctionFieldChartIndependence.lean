@@ -41,24 +41,26 @@ refined by a common affine one by Stacks 0BGV, which reduces the general case to
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The pullback of rational functions to an affine chart depends on the chart morphism only
 through the morphism itself. -/
 theorem rationalFunctionsToTotalFractionRing_congr (W : BigFppfOver B S hS)
-    [IsAffine W.left.obj] [IsReduced W.left.obj] [IsLocallyNoetherian W.left.obj]
+    [AlgebraicGeometry.IsAffine W.left.obj] [AlgebraicGeometry.IsReduced W.left.obj] [AlgebraicGeometry.IsLocallyNoetherian W.left.obj]
     {c c' : yoneda.obj W ⟶ X} (h : c = c') (hc : IsEtale B S hS c) (hc' : IsEtale B S hS c')
     (f : rationalFunctions B S hS hX) :
     rationalFunctionsToTotalFractionRing B S hS hX W c hc f =
@@ -89,7 +91,7 @@ theorem neighborhoodStalkMap_germ_top
             (U.scheme.left.obj.presheaf.germ_stalkSpecializes
               (U := (⊤ : U.scheme.left.obj.Opens)) trivial hpoint) s
     _ = V.scheme.left.obj.presheaf.germ ⊤ V.point trivial (f.hom.left.hom.appTop s) :=
-        Scheme.Hom.germ_stalkMap_apply (f := f.hom.left.hom) ⊤ V.point trivial s
+        AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (f := f.hom.left.hom) ⊤ V.point trivial s
 
 variable (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -117,9 +119,9 @@ ring, is unchanged by refining the neighbourhood. -/
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_comp_eq
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     {V U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)} (f : V ⟶ U)
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj]
-    [IsLocallyNoetherian U.scheme.left.obj] [IsAffine V.scheme.left.obj]
-    [IsReduced V.scheme.left.obj] [IsLocallyNoetherian V.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj] [AlgebraicGeometry.IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsReduced V.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj]
     (r : rationalFunctions B S hS hX) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec V
         (rationalFunctionsToTotalFractionRing B S hS hX V.scheme V.toSpace V.etale_toSpace r) =
@@ -149,10 +151,10 @@ defines it. -/
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_pullback_eq
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj]
-    [IsLocallyNoetherian U.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj]
     (r : rationalFunctions B S hS hX) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U
         (rationalFunctionsToTotalFractionRing B S hS hX U.scheme U.toSpace U.etale_toSpace r) =
@@ -175,3 +177,4 @@ theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_pullback_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

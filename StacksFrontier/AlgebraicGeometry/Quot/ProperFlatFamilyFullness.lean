@@ -42,17 +42,19 @@ families descend to an isomorphism at a later stage. This file states the fullne
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U U' W V : BigFppfOver B S hS}
 
 /-- The comparison map of `AlgebraicGeometry.pullbackBaseRestrict` depends on the factorisation
@@ -90,7 +92,7 @@ private theorem isPullback_pullbackBase (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {
 comparison isomorphism of `AlgebraicGeometry.pullbackBaseRestrict` with that fibre product. -/
 private theorem exists_iso_pullbackBaseRestrict (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V}
     {r : U ⟶ V} (h : p ≫ q = r) :
-    ∃ e : pullback (yoneda.map p) (pullback.fst (yoneda.map q) f) ≅ pullback (yoneda.map r) f,
+    ∃ e : Limits.pullback (yoneda.map p) (pullback.fst (yoneda.map q) f) ≅ Limits.pullback (yoneda.map r) f,
       e.hom ≫ pullbackBaseRestrict f h =
         pullback.snd (yoneda.map p) (pullback.fst (yoneda.map q) f) := by
   refine ⟨(isPullback_pullbackBase f h).isoPullback, ?_⟩
@@ -104,7 +106,7 @@ private theorem exists_iso_pullbackBaseRestrict (f : X ⟶ yoneda.obj V) {p : U 
 /-- **The restriction map to a later base and the second projection of the iterated fibre product
 cancel the same morphisms.** -/
 theorem pullbackBaseRestrict_cancel (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V}
-    (h : p ≫ q = r) {a a' : pullback (yoneda.map q) f ⟶ T} :
+    (h : p ≫ q = r) {a a' : Limits.pullback (yoneda.map q) f ⟶ T} :
     pullbackBaseRestrict f h ≫ a = pullbackBaseRestrict f h ≫ a' ↔
       pullback.snd (yoneda.map p) (pullback.fst (yoneda.map q) f) ≫ a =
         pullback.snd (yoneda.map p) (pullback.fst (yoneda.map q) f) ≫ a' := by
@@ -117,9 +119,9 @@ theorem pullbackBaseRestrict_cancel (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {q : 
 changes of `f` and `g` along `q` which lies over the base restricts, along a factorisation
 `p ≫ q = r`, to a morphism of their base changes along `r`. -/
 def pullbackHomRestrict (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V}
-    {r : U ⟶ V} (h : p ≫ q = r) (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) g)
+    {r : U ⟶ V} (h : p ≫ q = r) (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) g)
     (hw : w ≫ pullback.fst (yoneda.map q) g = pullback.fst (yoneda.map q) f) :
-    pullback (yoneda.map r) f ⟶ pullback (yoneda.map r) g :=
+    Limits.pullback (yoneda.map r) f ⟶ Limits.pullback (yoneda.map r) g :=
   pullback.lift (pullback.fst (yoneda.map r) f)
     (pullbackBaseRestrict f h ≫ w ≫ pullback.snd (yoneda.map q) g)
     (by simp only [Category.assoc, ← pullback.condition, reassoc_of% hw,
@@ -129,7 +131,7 @@ def pullbackHomRestrict (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V) {p : U
 @[reassoc (attr := simp)]
 theorem pullbackHomRestrict_fst (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V) {p : U ⟶ W}
     {q : W ⟶ V} {r : U ⟶ V} (h : p ≫ q = r)
-    (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) g)
+    (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) g)
     (hw : w ≫ pullback.fst (yoneda.map q) g = pullback.fst (yoneda.map q) f) :
     pullbackHomRestrict f g h w hw ≫ pullback.fst (yoneda.map r) g =
       pullback.fst (yoneda.map r) f :=
@@ -139,7 +141,7 @@ theorem pullbackHomRestrict_fst (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V
 @[reassoc (attr := simp)]
 theorem pullbackHomRestrict_snd (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V) {p : U ⟶ W}
     {q : W ⟶ V} {r : U ⟶ V} (h : p ≫ q = r)
-    (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) g)
+    (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) g)
     (hw : w ≫ pullback.fst (yoneda.map q) g = pullback.fst (yoneda.map q) f) :
     pullbackHomRestrict f g h w hw ≫ pullback.snd (yoneda.map r) g =
       pullbackBaseRestrict f h ≫ w ≫ pullback.snd (yoneda.map q) g :=
@@ -150,7 +152,7 @@ target.** -/
 @[reassoc (attr := simp)]
 theorem pullbackHomRestrict_comp_pullbackBaseRestrict (f : X ⟶ yoneda.obj V)
     (g : Y ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V} (h : p ≫ q = r)
-    (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) g)
+    (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) g)
     (hw : w ≫ pullback.fst (yoneda.map q) g = pullback.fst (yoneda.map q) f) :
     pullbackHomRestrict f g h w hw ≫ pullbackBaseRestrict g h =
       pullbackBaseRestrict f h ≫ w := by
@@ -161,7 +163,7 @@ theorem pullbackHomRestrict_comp_pullbackBaseRestrict (f : X ⟶ yoneda.obj V)
 
 /-- **A morphism into a base change is determined by its first component and its restriction.** -/
 theorem hom_ext_pullbackBaseRestrict (g : Y ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V}
-    (h : p ≫ q = r) {φ ψ : T ⟶ pullback (yoneda.map r) g}
+    (h : p ≫ q = r) {φ ψ : T ⟶ Limits.pullback (yoneda.map r) g}
     (hfst : φ ≫ pullback.fst (yoneda.map r) g = ψ ≫ pullback.fst (yoneda.map r) g)
     (hres : φ ≫ pullbackBaseRestrict g h = ψ ≫ pullbackBaseRestrict g h) : φ = ψ := by
   refine pullback.hom_ext hfst ?_
@@ -171,9 +173,9 @@ theorem hom_ext_pullbackBaseRestrict (g : Y ⟶ yoneda.obj V) {p : U ⟶ W} {q :
 /-- **Restriction of morphisms is functorial.** -/
 theorem pullbackHomRestrict_comp (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj V)
     (e : Z ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V} (h : p ≫ q = r)
-    (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) g)
+    (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) g)
     (hw : w ≫ pullback.fst (yoneda.map q) g = pullback.fst (yoneda.map q) f)
-    (w' : pullback (yoneda.map q) g ⟶ pullback (yoneda.map q) e)
+    (w' : Limits.pullback (yoneda.map q) g ⟶ Limits.pullback (yoneda.map q) e)
     (hw' : w' ≫ pullback.fst (yoneda.map q) e = pullback.fst (yoneda.map q) g) :
     pullbackHomRestrict f g h w hw ≫ pullbackHomRestrict g e h w' hw' =
       pullbackHomRestrict f e h (w ≫ w') (by rw [Category.assoc, hw', hw]) := by
@@ -181,7 +183,7 @@ theorem pullbackHomRestrict_comp (f : X ⟶ yoneda.obj V) (g : Y ⟶ yoneda.obj 
 
 /-- **A morphism whose restriction is the identity restricts to the identity.** -/
 theorem pullbackHomRestrict_eq_id (f : X ⟶ yoneda.obj V) {p : U ⟶ W} {q : W ⟶ V} {r : U ⟶ V}
-    (h : p ≫ q = r) (w : pullback (yoneda.map q) f ⟶ pullback (yoneda.map q) f)
+    (h : p ≫ q = r) (w : Limits.pullback (yoneda.map q) f ⟶ Limits.pullback (yoneda.map q) f)
     (hw : w ≫ pullback.fst (yoneda.map q) f = pullback.fst (yoneda.map q) f)
     (hid : pullbackBaseRestrict f h ≫ w = pullbackBaseRestrict f h) :
     pullbackHomRestrict f f h w hw = 𝟙 _ := by
@@ -196,21 +198,21 @@ theorem pullback_yoneda_properties {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : BigFppfOver B S hS} (hX : IsAlgebraicSpace B S hS X) (φ : U ⟶ V)
     (f : X ⟶ yoneda.obj V) (hfp : Space.IsFinitePresentation B S hS f)
     (hfl : Space.IsFlat B S hS f) (hpr : Space.IsProper B S hS f) :
-    IsAlgebraicSpace B S hS (pullback (yoneda.map φ) f) ∧
+    IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map φ) f) ∧
       Space.IsFinitePresentation B S hS (pullback.fst (yoneda.map φ) f) ∧
       Space.IsFlat B S hS (pullback.fst (yoneda.map φ) f) ∧
       Space.IsProper B S hS (pullback.fst (yoneda.map φ) f) := by
   have hpb : IsPullback (pullback.fst (yoneda.map φ) f) (pullback.snd (yoneda.map φ) f)
       (yoneda.map φ) f := IsPullback.of_hasPullback _ _
-  have halg : IsAlgebraicSpace B S hS (pullback (yoneda.map φ) f) :=
+  have halg : IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map φ) f) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS U) hX
       (isAlgebraicSpace_yoneda B S hS V)
   have hsq : IsPullback
       (ObjectProperty.homMk (pullback.fst (yoneda.map φ) f) :
-        (⟨pullback (yoneda.map φ) f, halg⟩ : AlgebraicSpaces B S hS) ⟶
+        (⟨Limits.pullback (yoneda.map φ) f, halg⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (ObjectProperty.homMk (pullback.snd (yoneda.map φ) f) :
-        (⟨pullback (yoneda.map φ) f, halg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩)
+        (⟨Limits.pullback (yoneda.map φ) f, halg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩)
       (ObjectProperty.homMk (yoneda.map φ) :
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
@@ -230,7 +232,7 @@ end BaseChange
 
 section StageRestrict
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {I : Type v} [Category.{w} I]
 
 /-- The factorisation of the transition morphism of the diagram through an intermediate stage,
@@ -286,7 +288,7 @@ projection. -/
 theorem coneBaseRestrict_cancel {D : I ⥤ BigAffineFppf B S hS} (c : Cone D)
     {Xp T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {i m : I} (σ : m ⟶ i)
     (f : Xp ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
-    {a a' : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶ T} :
+    {a a' : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶ T} :
     coneBaseRestrict c σ f ≫ a = coneBaseRestrict c σ f ≫ a' ↔
       pullback.snd (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app m)))
             (pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f) ≫ a =
@@ -302,7 +304,7 @@ theorem pullbackBaseRestrict_eq_of_factor (D : I ⥤ BigAffineFppf B S hS)
     {Xp T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {i m n n₁ : I} (δ : n ⟶ n₁) (γ₁ : n₁ ⟶ m)
     {γ : n ⟶ m} (hγ : δ ≫ γ₁ = γ) (σ : m ⟶ i) {τ : n ⟶ i} (hτ : γ ≫ σ = τ)
     (f : Xp ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
-    {a a' : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶ T}
+    {a a' : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶ T}
     (h : pullbackBaseRestrict f (stageFac D γ₁ σ rfl) ≫ a =
       pullbackBaseRestrict f (stageFac D γ₁ σ rfl) ≫ a') :
     pullbackBaseRestrict f (stageFac D γ σ hτ) ≫ a =
@@ -319,12 +321,12 @@ theorem coneBaseRestrict_comp_pullbackHomRestrict {D : I ⥤ BigAffineFppf B S h
     (hσ : α ≫ s = σ)
     (f : Xp ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
     (g : Yp ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
-    (u : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g)
+    (u : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g)
     (hu : u ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g =
       pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f)
-    (w : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g)
+    (w : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g)
     (hw : w ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g =
       pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f)
     (hcompat : coneBaseRestrict c s f ≫ w = u ≫ coneBaseRestrict c s g) :
@@ -339,7 +341,7 @@ theorem coneBaseRestrict_comp_pullbackHomRestrict {D : I ⥤ BigAffineFppf B S h
 
 end StageRestrict
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of morphisms of finitely presented, flat and proper families along an affine
 cofiltered limit.** Let `T = lim Tᵢ` be a cofiltered inverse system of affine schemes of the big
@@ -361,13 +363,13 @@ def ProperFlatMorphismDescendsAlongAffineLimit : Prop :=
       (g : Y ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i))),
       Space.IsFinitePresentation B S hS f → Space.IsFlat B S hS f → Space.IsProper B S hS f →
       Space.IsFinitePresentation B S hS g → Space.IsFlat B S hS g → Space.IsProper B S hS g →
-    ∀ u : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
-        pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g,
+    ∀ u : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
+        Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g,
       u ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g =
         pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f →
       ∃ (k : I) (s : k ⟶ i)
-        (v : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
-          pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g),
+        (v : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ⟶
+          Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g),
         v ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) g =
           pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) f ∧
         coneBaseRestrict c s f ≫ v = u ≫ coneBaseRestrict c s g
@@ -384,15 +386,15 @@ private theorem exists_restrict_comp_eq_self
     (g : Y ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
     (hfp : Space.IsFinitePresentation B S hS f) (hfl : Space.IsFlat B S hS f)
     (hpr : Space.IsProper B S hS f)
-    (u : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g)
-    (u' : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f)
+    (u : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g)
+    (u' : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) g ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app i))) f)
     (hu : u ≫ u' = 𝟙 _)
-    (v : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) g)
-    (v' : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) g ⟶
-      pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f)
+    (v : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) g)
+    (v' : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) g ⟶
+      Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f)
     (hvfst : v ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) g =
       pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f)
     (hv'fst : v' ≫ pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map σ))) f =
@@ -436,8 +438,8 @@ theorem properFlatFamilyIsomorphismDescendsAlongAffineLimit_of_fullness
         rw [Category.assoc, Category.assoc]
         exact IsCofiltered.eq_condition _ _⟩
   obtain ⟨v, hvfst, hvcompat⟩ :
-      ∃ v : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f ⟶
-        pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g,
+      ∃ v : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f ⟶
+        Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g,
         v ≫ pullback.fst
               (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g =
             pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f ∧
@@ -446,8 +448,8 @@ theorem properFlatFamilyIsomorphismDescendsAlongAffineLimit_of_fullness
       pullbackHomRestrict_fst f g (stageFac D α s rfl) w₁ hw₁fst,
       coneBaseRestrict_comp_pullbackHomRestrict c α s rfl f g u hufst w₁ hw₁fst hw₁⟩
   obtain ⟨v', hv'fst, hv'compat⟩ :
-      ∃ v' : pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g ⟶
-        pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f,
+      ∃ v' : Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g ⟶
+        Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f,
         v' ≫ pullback.fst
               (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) f =
             pullback.fst (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map (α ≫ s)))) g ∧
@@ -488,3 +490,4 @@ theorem properFlatFamilyIsomorphismDescendsAlongAffineLimit_of_fullness
 end AlgebraicGeometry
 
 end
+end Stacks

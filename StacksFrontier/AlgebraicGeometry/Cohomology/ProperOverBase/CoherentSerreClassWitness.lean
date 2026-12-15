@@ -40,43 +40,45 @@ of its clauses.
 * [Stacks Project, Tag 0CYU](https://stacks.math.columbia.edu/tag/0CYU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- `𝒪_X/𝔪_x^t`, regarded as an object of the abelian category `Coh(𝒪_X)` of coherent
 `𝒪_X`-modules on a locally Noetherian scheme. -/
-noncomputable def properSupportTestObject [IsLocallyNoetherian X] (x : X) (t : ℕ) :
+noncomputable def properSupportTestObject [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (t : ℕ) :
     SheafOfModules.CoherentModules X.ringCatSheaf :=
   ⟨pointTestModule x t, isCoherent_pointTestModule x t⟩
 
 /-- The underlying sheaf of modules of `properSupportTestObject x t` is `pointTestModule x t`. -/
 @[simp]
-theorem properSupportTestObject_obj [IsLocallyNoetherian X] (x : X) (t : ℕ) :
+theorem properSupportTestObject_obj [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (t : ℕ) :
     (properSupportTestObject x t).obj = pointTestModule x t :=
   rfl
 
 /-- **The witness is not a zero object.** Its support is `{x}`, and a zero module has empty
 support. -/
-theorem not_isZero_properSupportTestObject [IsLocallyNoetherian X] (x : X)
+theorem not_isZero_properSupportTestObject [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) :
     ¬ IsZero (properSupportTestObject x t).obj :=
   not_isZero_pointTestModule x hx ht
 
 /-- **The witness has support proper over the base**, for `f` proper: a coherent module is of
 finite type, and over a proper base every finite type module has proper support. -/
-theorem hasProperSupport_properSupportTestObject [IsProper f] [IsLocallyNoetherian X] (x : X)
+theorem hasProperSupport_properSupportTestObject [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (t : ℕ) :
     Stacks.Algebraization.HasProperSupport f (properSupportTestObject x t).obj :=
-  have : (pointTestModule x t).IsCoherent := isCoherent_pointTestModule x t
+  have : (Root.SheafOfModules.IsCoherent (pointTestModule x t)) := isCoherent_pointTestModule x t
   have : (pointTestModule x t).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := pointTestModule x t)
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := pointTestModule x t)
   Stacks.Algebraization.hasProperSupport_of_isProper f (pointTestModule x t)
 
 /-- **The Serre subcategory of Tag 0CYU contains a nonzero object.** For `f : X ⟶ S` proper with
@@ -86,7 +88,7 @@ theorem hasProperSupport_properSupportTestObject [IsProper f] [IsLocallyNoetheri
 This is the non-degeneracy certificate for
 `AlgebraicGeometry.isSerreClass_hasProperSupport_coherentModules`: without it that theorem would
 be compatible with the property defining the subcategory holding only for zero objects. -/
-theorem exists_not_isZero_hasProperSupport_coherentModules [IsProper f] [IsLocallyNoetherian X]
+theorem exists_not_isZero_hasProperSupport_coherentModules [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) :
     ∃ F : SheafOfModules.CoherentModules X.ringCatSheaf,
       ¬ IsZero F.obj ∧ Stacks.Algebraization.HasProperSupport f F.obj :=
@@ -96,3 +98,4 @@ theorem exists_not_isZero_hasProperSupport_coherentModules [IsProper f] [IsLocal
 end AlgebraicGeometry
 
 end
+end Stacks

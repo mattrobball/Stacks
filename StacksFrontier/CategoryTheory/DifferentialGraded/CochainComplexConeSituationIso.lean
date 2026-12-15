@@ -61,6 +61,7 @@ same discipline as in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace DGCategory.GradedSplitShortExact
@@ -115,8 +116,9 @@ end DGCategory.GradedSplitShortExact
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex HomologicalComplex
+open _root_.CochainComplex.HomComplex HomologicalComplex
 
 variable {B : Type u} [Category.{v} B] [Preadditive B] [HasBinaryBiproducts B]
 
@@ -124,10 +126,10 @@ variable {B : Type u} [Category.{v} B] [Preadditive B] [HasBinaryBiproducts B]
 complexes**: the rotation of Mathlib's cone triangle, with its surjection and section negated so
 that the connecting arrow comes out as `+φ` and not `-φ`. -/
 noncomputable def coneGradedSplit {X Y : CochainComplex B ℤ} (φ : X ⟶ Y) :
-    DGCategory.GradedSplitShortExact (A := dgCategory B) Y (mappingCone φ)
+    DGCategory.GradedSplitShortExact (A := dgCategory B) Y (_root_.CochainComplex.mappingCone φ)
       ((CategoryTheory.shiftFunctor (CochainComplex B ℤ) (1 : ℤ)).obj X) :=
-  (gradedSplitOfDegreewiseSplit (mappingCone.triangleRotateShortComplex φ)
-    (mappingCone.triangleRotateShortComplexSplitting φ)).negSurjection
+  (gradedSplitOfDegreewiseSplit (_root_.CochainComplex.mappingCone.triangleRotateShortComplex φ)
+    (_root_.CochainComplex.mappingCone.triangleRotateShortComplexSplitting φ)).negSurjection
 
 /-- **The components of the connecting morphism of the cone sequence are those of `φ`**, the
 minus sign of Mathlib's rotation having been cancelled by `negSurjection`. -/
@@ -136,11 +138,11 @@ theorem connectingHom_coneGradedSplit_v {X Y : CochainComplex B ℤ} (φ : X ⟶
       φ.f (p + 1) := by
   have h2 := Cochain.congr_v
     ((DGCategory.GradedSplitShortExact.connectingHom_negSurjection
-        (gradedSplitOfDegreewiseSplit (mappingCone.triangleRotateShortComplex φ)
-          (mappingCone.triangleRotateShortComplexSplitting φ))).trans
+        (gradedSplitOfDegreewiseSplit (_root_.CochainComplex.mappingCone.triangleRotateShortComplex φ)
+          (_root_.CochainComplex.mappingCone.triangleRotateShortComplexSplitting φ))).trans
       (congrArg Neg.neg (connectingHom_gradedSplitOfDegreewiseSplit _ _))) p (p + 1) rfl
   rw [Cochain.neg_v,
-    mappingCone.cocycleOfDegreewiseSplit_triangleRotateShortComplexSplitting_v] at h2
+    _root_.CochainComplex.mappingCone.cocycleOfDegreewiseSplit_triangleRotateShortComplexSplitting_v] at h2
   exact h2.trans (neg_neg _)
 
 /-- **The connecting arrow of the cone sequence, read as a closed degree-zero morphism
@@ -158,7 +160,7 @@ theorem rightShift_connectingHom_coneSequence {X Y : CochainComplex B ℤ} (φ :
 complexes**: Mathlib's mapping cone of the underlying map of complexes. -/
 noncomputable def dgCone {x y : CochainComplex B ℤ} (f : (dgCategory B).Cocycle x y) :
     CochainComplex B ℤ :=
-  mappingCone (Cocycle.homOf f)
+  _root_.CochainComplex.mappingCone (Cocycle.homOf f)
 
 /-- **The graded-split short exact sequence `y ⟶ c(f) ⟶ x[1]` of the cone.** -/
 noncomputable def dgConeSequence {x y : CochainComplex B ℤ} (f : (dgCategory B).Cocycle x y) :
@@ -189,3 +191,4 @@ noncomputable def dgConeSituationIso (B : Type u) [Category.{v} B] [Preadditive 
   cone_connecting := by intro x y f; exact Subtype.ext (dgCone_connecting f)
 
 end CochainComplex
+end Stacks

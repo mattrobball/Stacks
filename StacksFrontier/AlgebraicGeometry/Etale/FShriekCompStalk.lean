@@ -23,15 +23,17 @@ which is the behaviour on stalks of the comparison `(f ≫ g)_! ⟶ g_! f_!` of 
 * `AlgebraicGeometry.SmallEtale.compFiberStalksMap_apply` — its components.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (s : GeometricPoint Z.obj)
@@ -59,7 +61,7 @@ public theorem compFiberPoint_compFiberPointOf (y : GeometricFiberPoint B g s)
     compFiberPoint B f g s (compFiberPointOf B f g s y x) = y :=
   Subtype.ext x.property
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- **The regrouping of the geometric fibre of a composite** on the stalk decompositions of
@@ -139,3 +141,4 @@ public theorem compFiberStalksMap_apply (ξ : fiberStalks.{u, max (u + 1) v} B (
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

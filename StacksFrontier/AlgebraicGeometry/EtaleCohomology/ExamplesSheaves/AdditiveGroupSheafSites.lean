@@ -43,9 +43,10 @@ comparison is [Stacks, Tag 03P2].
 * [Stacks Project, Tag 03P2](https://stacks.math.columbia.edu/tag/03P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -78,7 +79,7 @@ end BigSyntomicOver
 
 namespace BigSmoothOver
 
-variable (B : BigSmoothSite.{u}) (hS : S.size < B.cutoff)
+variable (B : BigSmoothSite.{u}) (hS : (Scheme.size S) < B.cutoff)
 
 /-- **Stacks 03P4, part (1), the big smooth site.**  `Gₐ` as an abelian sheaf on
 `(Sch/S)_{smooth}`. -/
@@ -125,3 +126,4 @@ end SmallZariski
 end AlgebraicGeometry
 
 end
+end Stacks

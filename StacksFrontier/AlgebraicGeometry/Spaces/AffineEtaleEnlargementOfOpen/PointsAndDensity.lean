@@ -59,32 +59,34 @@ of a binary coproduct in the big fppf site.
 * [Stacks Project, Tag 06NH](https://stacks.math.columbia.edu/tag/06NH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-- An open immersion of presheaves on the big fppf site is étale, since an open immersion
 of schemes is étale. -/
 theorem isEtale_of_isOpenImmersion_aux
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G H : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : G ⟶ H} (hf : AlgebraicGeometry.Space.IsOpenImmersion B S hS f) :
     AlgebraicGeometry.Space.IsEtale B S hS f := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let Q := MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hPQ : P ≤ Q := by
     intro X Y g hg
     change AlgebraicGeometry.IsOpenImmersion (T.map g) at hg
     let : AlgebraicGeometry.IsOpenImmersion (T.map g) := hg
-    exact (inferInstance : Etale (T.map g))
+    exact (inferInstance : AlgebraicGeometry.Etale (T.map g))
   have hfP : P.presheaf f := hf
   have hfQ : Q.presheaf f := MorphismProperty.relative_monotone hPQ f hfP
   let : Q.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage T
@@ -95,7 +97,7 @@ theorem isEtale_of_isOpenImmersion_aux
 
 /-- A composition of étale morphisms of presheaves on the big fppf site is étale. -/
 theorem isEtale_comp_aux
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (g : G ⟶ H)
     (hf : AlgebraicGeometry.Space.IsEtale B S hS f)
@@ -108,7 +110,7 @@ theorem isEtale_comp_aux
 along the underlying morphism of schemes when the field-valued point is pushed along a
 morphism of the site. -/
 private theorem schemePoint_fieldValuedPoint_map
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (A D : AlgebraicGeometry.BigFppfOver B S hS) (f : A ⟶ D)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj A)) :
     AlgebraicGeometry.Space.schemePoint B S hS D
@@ -125,7 +127,7 @@ private theorem schemePoint_fieldValuedPoint_map
 
 /-- The point map of an identity morphism is the identity on points. -/
 private theorem pointsMap_id_apply
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (x : AlgebraicGeometry.Space.points B S hS F) :
     AlgebraicGeometry.Space.pointsMap B S hS F (𝟙 F) x = x := by
@@ -134,7 +136,7 @@ private theorem pointsMap_id_apply
 /-- A morphism of algebraic spaces whose image on points lies in the image of an open
 immersion factors through that open immersion. -/
 theorem factorsThrough_isOpenImmersion
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
     (hH : AlgebraicGeometry.IsAlgebraicSpace B S hS H)
@@ -145,7 +147,7 @@ theorem factorsThrough_isOpenImmersion
   let : Mono i := mono_of_isOpenImmersion B S hS i hi
   let R := Subfunctor.range i
   let P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS))
   have hi' : inv (Subfunctor.toRange i) ≫ i = R.ι := by
     calc
@@ -172,14 +174,14 @@ theorem factorsThrough_isOpenImmersion
 /-- A morphism of the big fppf site whose underlying morphism of schemes is an open
 immersion induces an open immersion of the represented presheaves. -/
 theorem isOpenImmersion_yoneda_map_aux
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D : AlgebraicGeometry.BigFppfOver B S hS} (j : A ⟶ D)
     (hj : AlgebraicGeometry.IsOpenImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)) :
     AlgebraicGeometry.Space.IsOpenImmersion B S hS (yoneda.map j) := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : P.IsStableUnderBaseChange := ⟨by
     intro X Y Y' R f g f' g' h hg
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -202,7 +204,7 @@ theorem isIso_fromPreimage_of_section {C : Type*} [Category C] {X Y : C ⥤ Type
 /-- The field-valued point of a scheme underlying a field-valued point of the presheaf it
 represents. -/
 private noncomputable def absoluteFieldValuedPoint {B : AlgebraicGeometry.BigFppfSite.{u}}
-    (S : Scheme.{u}) (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj U)) :
     AlgebraicGeometry.FieldValuedPoint ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) where
   carrier := p.carrier
@@ -212,12 +214,12 @@ private noncomputable def absoluteFieldValuedPoint {B : AlgebraicGeometry.BigFpp
 /-- The field-valued point of a represented presheaf represented by a point of the
 representing scheme, taken over the residue field at that point. -/
 private noncomputable def schemePointRepresentative_aux
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (x : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) :
     AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj U) := by
   let X := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U
-  let hK : B.Contains (Spec (X.residueField x)) := B.residueField_spec_contains U.left.property x
+  let hK : B.Contains (AlgebraicGeometry.Spec (X.residueField x)) := B.residueField_spec_contains U.left.property x
   let kobj : B.Schemes := B.obj hK
   let f : kobj ⟶ U.left := B.inclusion.preimage (X := kobj) (Y := U.left)
     (X.fromSpecResidueField x)
@@ -230,7 +232,7 @@ private noncomputable def schemePointRepresentative_aux
 /-- The scheme point underlying the residue-field representative of a point of a scheme is
 that point. -/
 private theorem schemePointRepresentative_schemePoint
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (x : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) :
     AlgebraicGeometry.Space.schemePoint B S hS U
@@ -239,12 +241,12 @@ private theorem schemePointRepresentative_schemePoint
   change (B.inclusion.map (B.inclusion.preimage (X := kobj) (Y := U.left)
     (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x))) _ = x
   rw [B.inclusion.map_preimage]
-  exact Scheme.fromSpecResidueField_apply x _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- The residue-field representative at the underlying scheme point of a field-valued point
 defines the same point of the presheaf. -/
 private theorem canonical_class_eq
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj U)) :
     (schemePointRepresentative_aux B S hS U
@@ -257,7 +259,7 @@ private theorem canonical_class_eq
   let hq := absoluteFieldValuedPoint (B := B) S hS U q
   have hpx : hp.point = x := rfl
   have hcx : (AlgebraicGeometry.FieldValuedPoint.canonical X x).point = x :=
-    Scheme.fromSpecResidueField_apply x _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
   obtain ⟨φ, hφ, -⟩ :=
     (AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest x) hp (hpx.trans hcx.symm)
   have hqmap : hq.map = (AlgebraicGeometry.FieldValuedPoint.canonical X x).map := by
@@ -267,7 +269,7 @@ private theorem canonical_class_eq
     rw [B.inclusion.map_preimage]
   let φ' : B.inclusion.obj (p.siteObject B S hS (yoneda.obj U)).left ⟶
       B.inclusion.obj (q.siteObject B S hS (yoneda.obj U)).left := by
-    change Spec (.of p.carrier) ⟶ Spec (.of q.carrier)
+    change AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of q.carrier)
     exact φ
   let fbase := B.inclusion.preimage φ'
   have hleft : fbase ≫ q.value.left = p.value.left := by
@@ -305,7 +307,7 @@ private theorem canonical_class_eq
 /-- The points of a represented presheaf on the big fppf site are the points of the
 representing scheme. -/
 private noncomputable def schemePointEquiv
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS) :
     (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ≃
       AlgebraicGeometry.Space.points B S hS (yoneda.obj U) := by
@@ -347,7 +349,7 @@ private noncomputable def schemePointEquiv
 /-- The bijection between the points of a scheme of the site and the points of the presheaf
 it represents is a homeomorphism for the point topology. -/
 private noncomputable def schemePointHomeomorph
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS) :
     letI : TopologicalSpace (AlgebraicGeometry.Space.points B S hS (yoneda.obj U)) :=
       AlgebraicGeometry.Space.pointTopology B S hS (yoneda.obj U)
@@ -389,7 +391,7 @@ private noncomputable def schemePointHomeomorph
 /-- The homeomorphism identifying the points of a representable with the points of its
 representing scheme is natural in the site object. -/
 private theorem schemePointHomeomorph_naturality
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D : AlgebraicGeometry.BigFppfOver B S hS} (j : A ⟶ D)
     (x : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A) :
     schemePointHomeomorph B S hS D ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j x) =
@@ -403,7 +405,7 @@ private theorem schemePointHomeomorph_naturality
 /-- A morphism of the site whose underlying morphism of schemes has dense image induces a
 map with dense image on the points of the represented presheaves. -/
 private theorem denseRange_pointsMap_of_denseRange
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D : AlgebraicGeometry.BigFppfOver B S hS} (j : A ⟶ D)
     (hj : DenseRange ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)) :
     letI := AlgebraicGeometry.Space.pointTopology B S hS (yoneda.obj D)
@@ -421,7 +423,7 @@ private theorem denseRange_pointsMap_of_denseRange
 
 /-- An open immersion of algebraic spaces is an open embedding on points. -/
 private theorem isOpenEmbedding_pointsMap
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F)
     (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
@@ -441,9 +443,9 @@ private theorem isOpenEmbedding_pointsMap
 /-- A quasi-separated scheme with finitely many irreducible components has a dense affine
 open: an affine open containing the generic point of every irreducible component. -/
 @[sga "3 VIA 3.2.1" "more general"]
-private theorem exists_dense_affineOpen (X : Scheme.{u})
+private theorem exists_dense_affineOpen (X : AlgebraicGeometry.Scheme.{u})
     [QuasiSeparatedSpace X] (hfinite : (irreducibleComponents X).Finite) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ Dense (U : Set X) := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ Dense (U : Set X) := by
   classical
   let : Finite (irreducibleComponents X) := hfinite.to_subtype
   let η : irreducibleComponents X → X := fun Z => Z.property.1.genericPoint
@@ -464,7 +466,7 @@ private theorem exists_dense_affineOpen (X : Scheme.{u})
 /-- Density is inherited by the first projection of a pullback along an open immersion: if
 the other leg has dense image, so does the projection to the open part. -/
 private theorem denseRange_fst_of_isPullback
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P A D X : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {p : P ⟶ A} {q : P ⟶ D} {i : A ⟶ X} {j : D ⟶ X}
     (sq : IsPullback p q i j)
@@ -496,14 +498,14 @@ private theorem denseRange_fst_of_isPullback
 the schematic locus is dense by Stacks 06NH, and a Noetherian scheme has a dense affine
 open. -/
 theorem exists_dense_affine_openImmersion
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     (hN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X)
     (U : Subfunctor X) (hU : AlgebraicGeometry.Space.IsOpenSubspace B S hS U) :
     ∃ (D : AlgebraicGeometry.BigFppfOver B S hS) (j : yoneda.obj D ⟶ U.toFunctor),
-      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ∧
+      AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ∧
       AlgebraicGeometry.Space.IsOpenImmersion B S hS j ∧
       (letI := AlgebraicGeometry.Space.pointTopology B S hS U.toFunctor
        DenseRange (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj D) j)) := by
@@ -517,7 +519,7 @@ theorem exists_dense_affine_openImmersion
   let e : yoneda.obj R ≅ L.toFunctor := L.toFunctor.reprW
   let l : yoneda.obj R ⟶ X := e.hom ≫ L.ι
   let P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS))
   have hl : AlgebraicGeometry.Space.IsOpenImmersion B S hS l :=
     MorphismProperty.RespectsIso.precomp P e.hom L.ι hL.2
@@ -577,7 +579,7 @@ theorem exists_dense_affine_openImmersion
       (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj D) (yoneda.map j)) :=
     denseRange_pointsMap_of_denseRange B S hS j (by
       change Dense (Set.range O.ι)
-      simpa only [Scheme.Opens.range_ι] using hd)
+      simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hd)
   refine ⟨D, yoneda.map j ≫ a, hO, ?_, ?_⟩
   · exact AlgebraicGeometry.Space.isOpenImmersion_comp B S hS _ _ hjOpen ha
   · have hd := had.comp hjdense
@@ -588,7 +590,7 @@ theorem exists_dense_affine_openImmersion
 
 /-- Every point of a coproduct in the big fppf site comes from one of the two summands. -/
 theorem binary_coproduct_points_cover
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D E : AlgebraicGeometry.BigFppfOver B S hS} (i : A ⟶ E) (j : D ⟶ E)
     (e : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A ⨿
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ≅
@@ -604,21 +606,22 @@ theorem binary_coproduct_points_cover
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   obtain ⟨x, rfl⟩ := (schemePointHomeomorph B S hS E).surjective x
   obtain ⟨x, rfl⟩ := e.hom.homeomorph.surjective x
-  obtain ⟨x, rfl⟩ := (coprodMk (T.obj A) (T.obj D)).surjective x
+  obtain ⟨x, rfl⟩ := (AlgebraicGeometry.coprodMk (T.obj A) (T.obj D)).surjective x
   cases x with
   | inl a =>
     left
     refine ⟨schemePointHomeomorph B S hS A a, ?_⟩
     rw [← schemePointHomeomorph_naturality, ← hi]
-    simp only [coprodMk_inl, Scheme.Hom.comp_apply]
+    simp only [AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   | inr d =>
     right
     refine ⟨schemePointHomeomorph B S hS D d, ?_⟩
     rw [← schemePointHomeomorph_naturality, ← hj]
-    simp only [coprodMk_inr, Scheme.Hom.comp_apply]
+    simp only [AlgebraicGeometry.coprodMk_inr, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

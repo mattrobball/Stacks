@@ -44,17 +44,19 @@ the structure morphism of a relative spectrum with the algebra one started from.
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] (A : AlgebraSheaf S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] (A : AlgebraSheaf S)
   [AlgebraSheaf.IsQuasicoherent A] (e : pushforwardAlgebra f ≅ A)
 
 /-- The source of an affine morphism `f`, as a scheme affine over `S`, is the relative spectrum
@@ -91,3 +93,4 @@ theorem relativeSpecIsoOfAlgebraIso_inv :
 end AlgebraicGeometry
 
 end
+end Stacks

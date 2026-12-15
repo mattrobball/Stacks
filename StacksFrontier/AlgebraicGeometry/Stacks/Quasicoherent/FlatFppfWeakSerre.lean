@@ -52,15 +52,17 @@ is a site of affine schemes in the sense of
 * [Stacks Project, Tag 021P](https://stacks.math.columbia.edu/tag/021P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Refinement
 
@@ -78,11 +80,11 @@ Downstairs this is **Stacks 021P**
 by `AlgebraicGeometry.Stack.exists_chosenCovering_le_of_mem_associatedTopology`, applied to the
 class of families that are finite affine chosen coverings whenever their target is affine. -/
 theorem exists_finite_affine_isCovering_le_of_mem_associatedTopology
-    (hp : p.IsFiberedInGroupoids) {y : X}
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {y : X}
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
     (T : Sieve y) (hT : T ∈ associatedTopology B S hS p B.topology y) :
     ∃ E : PreZeroHypercover.{u + 1} y, Finite E.I₀ ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (E.X i)))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (E.X i)))) ∧
       BigFppfOver.IsCovering B S hS ⟨p.obj y, E.map p⟩ ∧ E.presieve₀ ≤ T.arrows := by
   classical
   obtain ⟨E, hE, hle⟩ := exists_chosenCovering_le_of_mem_associatedTopology B S hS p B.topology
@@ -128,7 +130,7 @@ instance isCoverDense_affineFullSubsite_ι :
 presented morphisms of schemes. -/
 abbrev flatLfp : MorphismProperty (ObjectProperty.FullSubcategory 𝒜) :=
   AffineFullSubsite.morphismProperty B S hS 𝒳.val.val.p (objectProperty B S hS 𝒳)
-    (@Flat ⊓ @LocallyOfFinitePresentation)
+    (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)
 
 variable {B S hS 𝒳} in
 /-- **A covering sieve in `𝒳` of a flat object over an affine scheme contains a finite cover by
@@ -181,17 +183,17 @@ theorem coversAreCovering_flatLfp :
     (fun i => (W i).obj) (fun i => (g i).hom) ∈ inclusionTopology B S hS 𝒳 x.obj)
   · rw [Sieve.ofArrows, Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
     exact fun i => ⟨W i, g i, 𝟙 _, Sieve.ofArrows_mk _ _ i, (Category.id_comp _).symm⟩
-  rw [inclusionTopology, Functor.inheritedTopology_eq]
+  rw [inclusionTopology, CategoryTheory.Functor.inheritedTopology_eq]
   refine Precoverage.generate_mem_toGrothendieck ⟨fun _ _ _ => inferInstance, ?_⟩
   rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
-  rw [associatedTopology, Functor.inheritedTopology_eq]
+  rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
   refine Precoverage.generate_mem_toGrothendieck
-    ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian 𝒳.val.isFiberedInGroupoids q, ?_⟩
+    ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian 𝒳.val.isFiberedInGroupoids q, ?_⟩
   rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
   change Sieve.ofArrows _ _ ∈ _
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   refine BigFppfSite.ofArrows_mem_topology B _ _ _
-    ((Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun z => ?_, fun i => hg.mem i⟩)
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun z => ?_, fun i => hg.mem i⟩)
   obtain ⟨i, y, hy⟩ := hg.surj z
   exact ⟨i, y, hy⟩
 
@@ -237,22 +239,22 @@ finite covers refining its covering sieves, and flat factorizations of its arrow
 @[stacks 07B4 "part (2): QCoh(O_{X_{flat,fppf}}) is a weak Serre subcategory of \
 Mod(O_{X_{flat,fppf}})"]
 theorem isWeakSerreClass_isQuasicoherentOnSite :
-    (SheafOfModules.isQuasicoherentOnSite (Stacks.SheafOfModules.Tensor.ringSheaf
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite (Stacks.SheafOfModules.Tensor.ringSheaf
       (subsiteRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
         (objectProperty B S hS 𝒳)).O) :
       ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (subsiteRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
-          (objectProperty B S hS 𝒳)).O))).IsWeakSerreClass := by
+          (objectProperty B S hS 𝒳)).O)))) := by
   have hP : ∀ ⦃x y : 𝒳.val.val.obj⦄ (f : x ⟶ y),
-      (@Flat ⊓ @LocallyOfFinitePresentation) ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).map f) →
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).map f) →
         objectProperty B S hS 𝒳 y → objectProperty B S hS 𝒳 x :=
     fun _ _ f hf hy => closedUnderFlatMorphisms B S hS 𝒳 f hf.1 hf.2 hy
   have hO : Presheaf.IsSheaf (inclusionTopology B S hS 𝒳)
       ((AffineFullSubsite.schemeFunctor B S hS 𝒳.val.val.p (objectProperty B S hS 𝒳)).op ⋙
-        Scheme.Γ) :=
+        AlgebraicGeometry.Scheme.Γ) :=
     (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
       (objectProperty B S hS 𝒳)).property
-  have : ∀ x : ObjectProperty.FullSubcategory 𝒜, IsAffine ((𝒮).obj x) := fun x => x.property
+  have : ∀ x : ObjectProperty.FullSubcategory 𝒜, AlgebraicGeometry.IsAffine ((𝒮).obj x) := fun x => x.property
   obtain ⟨-, _, _⟩ := flat_and_locallyOfFinitePresentation_instances.{u}
   have := AffineFullSubsite.hasPullbacks 𝒳.val.isFiberedInGroupoids hP
   have := AffineFullSubsite.isStableUnderBaseChange 𝒳.val.isFiberedInGroupoids hP
@@ -269,3 +271,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

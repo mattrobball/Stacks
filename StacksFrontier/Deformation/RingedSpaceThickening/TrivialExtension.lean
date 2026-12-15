@@ -144,9 +144,10 @@ not elaborate on `CategoryTheory.Abelian.Ext` within the heartbeat limit here.
 * [Stacks Project, Tag 08MI](https://stacks.math.columbia.edu/tag/08MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Thickenings
@@ -937,7 +938,7 @@ theorem trivialExtensionShortComplex_shortExact :
 noncomputable def trivialYonedaExtension :
     CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K) 0 :=
-  Abelian.shortExactYonedaExtension (trivialExtensionShortComplex_shortExact i π F K c hi)
+  CategoryTheory.Abelian.shortExactYonedaExtension (trivialExtensionShortComplex_shortExact i π F K c hi)
 
 /-- Two prescribed maps `c` with the same pairing on sections are equal: the Tag 08L4
 comparison is the adjoint transpose of an isomorphism
@@ -1297,11 +1298,11 @@ include hb in
 extension across the thickening is the image of its class in `Ext¹_{𝒪_{X'}}(i_* ℱ, i_* 𝒦)` under
 `AlgebraicGeometry.RingedSpaceThickening.splitRestrictionExtHom`. -/
 theorem underlyingExtensionClass_eq_splitRestrictionExtHom
-    (E : Abelian.YonedaExtension ((modulePushforward i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K) 0) :
     underlyingExtensionClass i π hb F K E =
-      splitRestrictionExtHom i π hb F K (Abelian.YonedaExtension.shortExact E).extClass :=
-  (splitRestrictionExtHom_extClass_of_hom i π hb F K (Abelian.YonedaExtension.shortExact E)
+      splitRestrictionExtHom i π hb F K (CategoryTheory.Abelian.YonedaExtension.shortExact E).extClass :=
+  (splitRestrictionExtHom_extClass_of_hom i π hb F K (CategoryTheory.Abelian.YonedaExtension.shortExact E)
     (splitExtension_shortExact i π hb F K E) (𝟙 _)
     (by rw [Category.comp_id]; exact (Iso.hom_inv_id_assoc _ _).symm) (Category.id_comp _)).symm
 
@@ -1332,14 +1333,14 @@ term is a direct image; such an extension is the pushforward of an extension of 
 its class back to the class of that descent — which is therefore zero, and so is the difference
 it came from. -/
 theorem extClass_eq_of_underlyingExtensionClass_eq
-    (E E' : Abelian.YonedaExtension ((modulePushforward i).obj F)
+    (E E' : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K) 0)
     (hact : (firstOrderExtensionAction i F K hi E).val =
       (firstOrderExtensionAction i F K hi E').val)
     (hξ : underlyingExtensionClass i π hi.1.1 F K E =
       underlyingExtensionClass i π hi.1.1 F K E') :
-    (Abelian.YonedaExtension.shortExact E).extClass =
-      (Abelian.YonedaExtension.shortExact E').extClass := by
+    (CategoryTheory.Abelian.YonedaExtension.shortExact E).extClass =
+      (CategoryTheory.Abelian.YonedaExtension.shortExact E').extClass := by
   have hbase : IsIso i.hom.base := hi.1.1
   have : (modulePushforward i).Full :=
     (closedQuotientOfIsThickening i hi.1).full_modulePushforward
@@ -1347,9 +1348,9 @@ theorem extClass_eq_of_underlyingExtensionClass_eq
     (closedQuotientOfIsThickening i hi.1).faithful_modulePushforward
   obtain ⟨ζ, ⟨hζ, D, hDcl, hDess⟩, -⟩ :=
     existsUnique_extClass_sub_of_firstOrderExtensionAction_eq i F K hi E E' hact.symm
-  obtain ⟨N, f, g, w₀, h₀, hmap⟩ := Abelian.exists_shortExact_mapExactFunctor_extClass_eq
-    (modulePushforward i) (Abelian.YonedaExtension.shortExact D) hDess
-  have hD : (Abelian.YonedaExtension.shortExact D).extClass =
+  obtain ⟨N, f, g, w₀, h₀, hmap⟩ := CategoryTheory.Abelian.exists_shortExact_mapExactFunctor_extClass_eq
+    (modulePushforward i) (CategoryTheory.Abelian.YonedaExtension.shortExact D) hDess
+  have hD : (CategoryTheory.Abelian.YonedaExtension.shortExact D).extClass =
       (h₀.map_of_exact (modulePushforward i)).extClass :=
     hmap.symm.trans (Abelian.Ext.mapExactFunctor_extClass (modulePushforward i) h₀)
   have hζΦ : splitRestrictionExtHom i π hi.1.1 F K ζ = h₀.extClass := by
@@ -1383,17 +1384,17 @@ isomorphic over the identity of both end terms
 @[stacks 08LB "part (4): injectivity of `ℱ' ↦ ξ_{ℱ'}` — two extensions as in 08L4 with the same \
 canonical map `c` and the same class `ξ` are isomorphic as extensions"]
 theorem exists_iso_of_underlyingExtensionClass_eq
-    (E E' : Abelian.YonedaExtension ((modulePushforward i).obj F)
+    (E E' : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K) 0)
     (hact : (firstOrderExtensionAction i F K hi E).val =
       (firstOrderExtensionAction i F K hi E').val)
     (hξ : underlyingExtensionClass i π hi.1.1 F K E =
       underlyingExtensionClass i π hi.1.1 F K E') :
     ∃ φ : E.Z.left ≅ E'.Z.left, E.f ≫ φ.hom = E'.f ∧ φ.hom ≫ E'.g = E.g :=
-  ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+  ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} (structureSheafRing X')) ((modulePushforward i).obj F)
       ((modulePushforward i).obj K)).2.1 E.Z.left E'.Z.left E.f E.g _ E'.f E'.g _
-    (Abelian.YonedaExtension.shortExact E) (Abelian.YonedaExtension.shortExact E')).1
+    (CategoryTheory.Abelian.YonedaExtension.shortExact E) (CategoryTheory.Abelian.YonedaExtension.shortExact E')).1
     (extClass_eq_of_underlyingExtensionClass_eq i π F K hi E E' hact hξ)
 
 omit hb in
@@ -1411,25 +1412,25 @@ the class of an extension as in 08L4 with canonical map `c`"]
 theorem exists_yonedaExtension_underlyingExtensionClass_eq
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj
       ((idealSheafPullback i))).obj (F)) ⟶ K) (η : Abelian.Ext.{e} F K 1) :
-    ∃ E : Abelian.YonedaExtension ((modulePushforward i).obj F)
+    ∃ E : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
         ((modulePushforward i).obj K) 0,
       (firstOrderExtensionAction i F K hi E).val = c ∧
         underlyingExtensionClass i π hi.1.1 F K E = η := by
   have hbase : IsIso i.hom.base := hi.1.1
   obtain ⟨N, f, g, w₀, h₀, hcl⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} (structureSheafRing X)) F K).1 η
   have hT := h₀.map_of_exact (modulePushforward i)
   have hDess : (modulePushforward i).essImage
-      (Abelian.shortExactYonedaExtension hT).Z.left := Functor.obj_mem_essImage _ N
+      (CategoryTheory.Abelian.shortExactYonedaExtension hT).Z.left := Functor.obj_mem_essImage _ N
   obtain ⟨E, hEcl, hEact⟩ := exists_extClass_add_of_essImage i F K hi
-    (trivialYonedaExtension i π F K c hi) (Abelian.shortExactYonedaExtension hT) hDess
+    (trivialYonedaExtension i π F K c hi) (CategoryTheory.Abelian.shortExactYonedaExtension hT) hDess
   refine ⟨E, hEact.trans (trivialYonedaExtension_action i π F K c hi), ?_⟩
   rw [underlyingExtensionClass_eq_splitRestrictionExtHom i π hi.1.1 F K E, hEcl, map_add,
     ← underlyingExtensionClass_eq_splitRestrictionExtHom i π hi.1.1 F K
       (trivialYonedaExtension i π F K c hi),
     underlyingExtensionClass_trivialYonedaExtension i π F K c hi, zero_add,
-    Abelian.extClass_shortExactYonedaExtension hT,
+    CategoryTheory.Abelian.extClass_shortExactYonedaExtension hT,
     splitRestrictionExtHom_extClass_map i π hi.1.1 F K h₀]
   exact hcl
 
@@ -1449,9 +1450,9 @@ def extensionClassesWithAction
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj
       ((idealSheafPullback i))).obj (F)) ⟶ K) :
     Set (Abelian.Ext.{e} ((modulePushforward i).obj F) ((modulePushforward i).obj K) 1) :=
-  {ξ | ∃ E : Abelian.YonedaExtension ((modulePushforward i).obj F)
+  {ξ | ∃ E : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K) 0,
-    (Abelian.YonedaExtension.shortExact E).extClass = ξ ∧
+    (CategoryTheory.Abelian.YonedaExtension.shortExact E).extClass = ξ ∧
       (firstOrderExtensionAction i F K hi E).val = c}
 
 omit hb in
@@ -1489,7 +1490,7 @@ theorem bijective_underlyingExtensionClass
   · intro η
     obtain ⟨E, hEact, hEξ⟩ :=
       exists_yonedaExtension_underlyingExtensionClass_eq i π F K hi c η
-    exact ⟨⟨(Abelian.YonedaExtension.shortExact E).extClass, E, rfl, hEact⟩,
+    exact ⟨⟨(CategoryTheory.Abelian.YonedaExtension.shortExact E).extClass, E, rfl, hEact⟩,
       (underlyingExtensionClass_eq_splitRestrictionExtHom i π hi.1.1 F K E).symm.trans hEξ⟩
 
 end ExtensionClassBijection
@@ -1497,3 +1498,4 @@ end ExtensionClassBijection
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

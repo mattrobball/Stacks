@@ -88,17 +88,19 @@ an ideal of functions vanishing at every point of `T` vanishes at every point of
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS)
 
 namespace ModuleMapFlatTargetSituation
@@ -117,13 +119,13 @@ Projectivity is moved onto the sections `𝒢(Z₀)` by
 `Stacks.Flattening.forall_mem_ker_smul_top_of_projective_of_isOpenMap` concludes; see the
 implementation notes of this file for the remaining inputs. -/
 theorem forall_mem_basePointIdeal_smul_top_of_projective_pullback
-    {Z₀ U : SmallEtale B S hS D.X.obj} (g : Z₀ ⟶ U) (hZaff : IsAffine (chartScheme Z₀))
-    (E' : BigFppfOver B S hS) (hE'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj E'))
+    {Z₀ U : SmallEtale B S hS D.X.obj} (g : Z₀ ⟶ U) (hZaff : AlgebraicGeometry.IsAffine (chartScheme Z₀))
+    (E' : BigFppfOver B S hS) (hE'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E'))
     (k : (SmallEtale.toOver B S hS D.X.obj).obj Z₀ ⟶ E')
-    (hEet : Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :
+    (hEet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :
       (BigFppfOver.toScheme B S hS).obj E' ⟶ S))
     (hproj :
-      letI M := (Scheme.Modules.pullback (chartSchemeMap g)).obj
+      letI M := (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
         (restrictToChart B S hS D.X.property D.G U)
       letI : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤) :=
         Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
@@ -151,7 +153,7 @@ theorem forall_mem_basePointIdeal_smul_top_of_projective_pullback
       D.quasicoherent_G g E' k hproj
   set f : (BigFppfOver.toScheme B S hS).obj E' ⟶ S :=
     (BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') with hf
-  have : Etale f := hEet
+  have : AlgebraicGeometry.Etale f := hEet
   let : Algebra Γ(S, ⊤) Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) := f.appTop.hom.toAlgebra
   let : Algebra Γ(S, ⊤) (S.residueField s) := (S.Γevaluation s).hom.toAlgebra
   let : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
@@ -177,7 +179,7 @@ theorem forall_mem_basePointIdeal_smul_top_of_projective_pullback
     intro r
     change ((BigFppfOver.toScheme B S hS).map k).appTop.hom (f.appTop.hom r) =
       (chartToBase B S hS D.X Z₀).appTop.hom r
-    rw [← hcomp, Scheme.Hom.comp_appTop]
+    rw [← hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have : IsScalarTower Γ(S, ⊤) Γ((BigFppfOver.toScheme B S hS).obj E', ⊤)
       (D.G.val.obj (op Z₀) : Type u) := by
@@ -246,8 +248,8 @@ theorem fibreMapEqZero_of_mem_closure
         D.flat_G ⟨W, W', gg, hsquare⟩ (pointsToScheme B S hS _ x'))
   let Z₀ : SmallEtale B S hS D.X.obj := ⟨CostructuredArrow.mk (yoneda.map p ≫ U.obj.hom), hpet⟩
   let g : Z₀ ⟶ U := ObjectProperty.homMk (CostructuredArrow.homMk p rfl)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj E') := hE'aff
-  have hEet : Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E') := hE'aff
+  have hEet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :
       (BigFppfOver.toScheme B S hS).obj E' ⟶ S) := by
     refine (presheaf_yoneda_map_etale_iff B S hS (Over.mkIdTerminal.from E')).mp ?_
     have heq : yoneda.map q ≫ V.obj.hom = yoneda.map (Over.mkIdTerminal.from E') :=
@@ -262,3 +264,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

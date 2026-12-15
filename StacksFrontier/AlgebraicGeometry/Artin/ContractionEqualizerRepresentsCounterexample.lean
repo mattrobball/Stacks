@@ -70,19 +70,21 @@ for those solutions the conclusion holds
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Presheaves with no points -/
 
@@ -144,7 +146,7 @@ namespace Artin.ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Solutions of a situation with no points -/
 
@@ -246,9 +248,9 @@ noncomputable abbrev doubleBaseFold :
 
 /-- The fold map `S ⨿ S ⟶ S` is locally of finite type; it is even finite. -/
 theorem locallyOfFiniteType_toScheme_map_doubleBaseFold :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (doubleBaseFold (B := B) (S := S) (hS := hS))) := by
-  change LocallyOfFiniteType (B.inclusion.map (B.inclusion.preimage
+  change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (B.inclusion.preimage
     (X := B.obj (B.contains_coprod_base hS)) (Y := B.obj hS)
     (coprod.desc (𝟙 (B.inclusion.obj (B.obj hS))) (𝟙 (B.inclusion.obj (B.obj hS))))))
   rw [B.inclusion.map_preimage]
@@ -257,7 +259,7 @@ theorem locallyOfFiniteType_toScheme_map_doubleBaseFold :
 /-- The structure morphism of `S ⨿ S` to the final object of the site is locally of finite
 type. -/
 theorem locallyOfFiniteType_toScheme_map_terminal_from_doubleBase :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (terminal.from (BigFppfOver.doubleBase B S hS))) := by
   have : IsIso (terminal.from (BigFppfOver.terminalObj B S hS)) :=
     isIso_of_isTerminal Over.mkIdTerminal terminalIsTerminal _
@@ -268,15 +270,15 @@ theorem locallyOfFiniteType_toScheme_map_terminal_from_doubleBase :
   infer_instance
 
 /-- `S ⨿ S` is locally Noetherian when `S` is: it is locally of finite type over `S`. -/
-theorem isLocallyNoetherian_toScheme_doubleBase (hSN : IsLocallyNoetherian S) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.doubleBase B S hS)) := by
-  have : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := hSN
-  exact LocallyOfFiniteType.isLocallyNoetherian
+theorem isLocallyNoetherian_toScheme_doubleBase (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.doubleBase B S hS)) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := hSN
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     (coprod.desc (𝟙 (B.inclusion.obj (B.obj hS))) (𝟙 (B.inclusion.obj (B.obj hS))))
 
 /-- The identity of the completion of `S ⨿ S` along the empty set is a formal modification, by
 Stacks 0GDM for the identity of `S ⨿ S`. -/
-theorem isFormalModification_id_completionSheaf_doubleBase (hSN : IsLocallyNoetherian S) :
+theorem isFormalModification_id_completionSheaf_doubleBase (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     FormalSpace.IsFormalModification B S hS
       (𝟙 (Space.completionSheaf B S hS (yoneda.obj (BigFppfOver.doubleBase B S hS)) ∅)) := by
   have hN : Space.IsLocallyNoetherian B S hS (yoneda.obj (BigFppfOver.doubleBase B S hS)) :=
@@ -294,7 +296,7 @@ variable (B S hS) in
 /-- **The situation of the counterexample to the final conclusion of Stacks 0GHD.** Over a
 locally Noetherian scheme `S`: the algebraic space `X' = S ⨿ S`, the closed subset `T' = ∅`, the
 formal algebraic space `W = X'_{/T'}` and the formal modification `g = id`. -/
-noncomputable def doubleBaseSituation (hSN : IsLocallyNoetherian S) :
+noncomputable def doubleBaseSituation (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     ContractionSituation B S hS :=
   have hmod := isFormalModification_id_completionSheaf_doubleBase (B := B) (hS := hS) hSN
   have hred := FormalSpace.exists_isReduction_of_isFormalAlgebraicSpace B S hS _
@@ -324,7 +326,7 @@ noncomputable def doubleBaseSituation (hSN : IsLocallyNoetherian S) :
 
 /-- The solution `X = X' = S ⨿ S` of the situation `(S ⨿ S, ∅, (S ⨿ S)_{/∅}, id)`: the identity of
 `X'`, the empty closed subset, the open subspace `U = U'` and the identity of `W`. -/
-noncomputable def doubleBaseSituationSolutionSelf (hSN : IsLocallyNoetherian S) :
+noncomputable def doubleBaseSituationSolutionSelf (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     Solution (doubleBaseSituation B S hS hSN) (yoneda.obj (BigFppfOver.doubleBase B S hS)) where
   isAlgebraicSpace_X := isAlgebraicSpace_yoneda B S hS _
   f := 𝟙 (yoneda.obj (BigFppfOver.doubleBase B S hS))
@@ -341,7 +343,7 @@ noncomputable def doubleBaseSituationSolutionSelf (hSN : IsLocallyNoetherian S) 
 
 /-- The open subspace of the solution `X = X'` is the complement of its closed subset, so that
 the triples of morphisms `V ⟶ X'` of the proof of Stacks 0GHB are available. -/
-theorem range_pointsMap_ι_U_doubleBaseSituationSolutionSelf (hSN : IsLocallyNoetherian S) :
+theorem range_pointsMap_ι_U_doubleBaseSituationSolutionSelf (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     Set.range (Space.pointsMap B S hS (doubleBaseSituationSolutionSelf hSN).U.toFunctor
       (doubleBaseSituationSolutionSelf (B := B) (hS := hS) hSN).U.ι) =
         (doubleBaseSituationSolutionSelf (B := B) (hS := hS) hSN).Tᶜ :=
@@ -361,9 +363,9 @@ theorem isEmpty_of_comp_doubleBaseInl_eq {A : BigFppfOver B S hS}
       coprod.inl := BigFppfOver.doubleBaseInl_left_hom B S hS
   have hr : (BigFppfOver.toScheme B S hS).map (BigFppfOver.doubleBaseInr B S hS) =
       coprod.inr := BigFppfOver.doubleBaseInr_left_hom B S hS
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hl,
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hl,
     hr] at h1
-  exact Set.disjoint_left.mp (isCompl_range_inl_inr _ _).disjoint ⟨_, rfl⟩ ⟨_, h1.symm⟩
+  exact Set.disjoint_left.mp (AlgebraicGeometry.isCompl_range_inl_inr _ _).disjoint ⟨_, rfl⟩ ⟨_, h1.symm⟩
 
 end Artin.ContractionSituation
 
@@ -373,14 +375,14 @@ open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **The data of Stacks 0GHD for the two inclusions `S ⟶ S ⨿ S`.** In the situation
 `(S ⨿ S, ∅, (S ⨿ S)_{/∅}, id)` over `V = S`, the two elements of `F(S)` are the triples of the
 two inclusions `S ⟶ S ⨿ S` in the sense of the proof of Stacks 0GHB (for the solution `X = X'`),
 with their witnesses `S ×_{S ⨿ S} (S ⨿ S)`. -/
-noncomputable def doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
+noncomputable def doubleBaseEqualizer (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     ContractionEqualizer (doubleBaseSituation B S hS hSN) (BigFppfOver.terminalObj B S hS) where
   t₁ := (doubleBaseSituationSolutionSelf hSN).tripleOfHom
     (range_pointsMap_ι_U_doubleBaseSituationSolutionSelf hSN) _
@@ -397,7 +399,7 @@ noncomputable def doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
 
 /-- On the equalizer `E'`, the two inclusions `S ⟶ S ⨿ S` agree after `E' ⟶ V`: the witnesses
 are the fibre products `S ×_{S ⨿ S} (S ⨿ S)`, and `E'` equalizes their second projections. -/
-theorem toBase_comp_yoneda_map_doubleBaseInl (hSN : IsLocallyNoetherian S) :
+theorem toBase_comp_yoneda_map_doubleBaseInl (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     (doubleBaseEqualizer B S hS hSN).toBase ≫ yoneda.map (BigFppfOver.doubleBaseInl B S hS) =
       (doubleBaseEqualizer B S hS hSN).toBase ≫ yoneda.map (BigFppfOver.doubleBaseInr B S hS) := by
   let d := doubleBaseEqualizer B S hS hSN
@@ -419,7 +421,7 @@ theorem toBase_comp_yoneda_map_doubleBaseInl (hSN : IsLocallyNoetherian S) :
   exact e₁.trans ((equalizer.condition d.x₁ d.x₂).trans e₂.symm)
 
 /-- The equalizer `E'` of the two inclusions `S ⟶ S ⨿ S` has no points. -/
-theorem isEmpty_points_eqz_doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
+theorem isEmpty_points_eqz_doubleBaseEqualizer (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     IsEmpty (Space.points B S hS (doubleBaseEqualizer B S hS hSN).eqz) :=
   Space.isEmpty_points_of_forall_isEmpty fun A e =>
     isEmpty_of_comp_doubleBaseInl_eq ((doubleBaseEqualizer B S hS hSN).toBase.app (op A) e)
@@ -427,7 +429,7 @@ theorem isEmpty_points_eqz_doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
 
 /-- The closed set `Z = Z₁ ∩ Z₂` of the two inclusions `S ⟶ S ⨿ S` is empty: both are the
 inverse images of `T' = ∅`. -/
-theorem Z_doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
+theorem Z_doubleBaseEqualizer (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     (doubleBaseEqualizer B S hS hSN).Z = ∅ :=
   Set.eq_empty_of_forall_notMem fun z hz => Set.notMem_empty _
     (show Space.pointsMap B S hS _ (yoneda.map (BigFppfOver.doubleBaseInl B S hS)) z ∈
@@ -436,7 +438,7 @@ theorem Z_doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
 /-- The formal modification of the situation of Stacks 0GHD (4) for the two inclusions
 `S ⟶ S ⨿ S` is an isomorphism: `E'_{/Z}` is the initial fppf sheaf since `E'` has no points,
 and so is `E_W`, which embeds in `S_{/∅}`. -/
-theorem isIso_situation_g_doubleBaseEqualizer (hSN : IsLocallyNoetherian S) :
+theorem isIso_situation_g_doubleBaseEqualizer (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     IsIso ((doubleBaseEqualizer B S hS hSN).situation hSN).g := by
   let d := doubleBaseEqualizer B S hS hSN
   let hsrc : IsInitial (Space.completionSheaf B S hS d.eqz d.centerEqz) :=
@@ -474,10 +476,10 @@ schemes over `V`, as soon as `S` is a nonempty locally Noetherian scheme. For th
 `V = S`, the triple of (4) is `(∅, ∅, ∅ → ∅)`, so `E = V` is a solution (with `T = ∅` and `U = ∅`);
 but `Mor_V(V, V)` contains the identity while `F ×_{Δ, F × F} V` has no element over `V`, the two
 inclusions being different. -/
-theorem not_forall_nonempty_iso_diagonalFibre_of_solution (hSN : IsLocallyNoetherian S)
+theorem not_forall_nonempty_iso_diagonalFibre_of_solution (hSN : AlgebraicGeometry.IsLocallyNoetherian S)
     [Nonempty S] :
     ¬ ∀ (c : ContractionSituation B S hS) (V : BigFppfOver B S hS)
-      (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+      (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
       (E : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u),
       Solution (d.situation hVN) E →
         Nonempty (morOnLocallyNoetherian B V.left.obj V.left.property E ≅ d.diagonalFibre) := by
@@ -510,3 +512,4 @@ end Artin.ContractionEqualizer
 end AlgebraicGeometry
 
 end
+end Stacks

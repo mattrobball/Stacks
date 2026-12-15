@@ -54,16 +54,18 @@ in algebraic spaces (Stacks 044Q) and are not treated in this file.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **Stacks 045G, the implication from condition (1) to condition (8).** If the diagonal of a
 category fibred in groupoids `𝒳` over the big fppf site of `S` is representable by algebraic
@@ -88,7 +90,7 @@ theorem hasAlgebraicSpaceProducts_of_hasRepresentableDiagonal
 
 namespace SelfIntersection
 
-variable (𝒰 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒰 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 variable (f : 𝒰.val ⥤ᵇ 𝒴.val)
 
 /-- **Stacks 04T4 (1).** Let `𝒳` be an algebraic stack over `S` and let `f : 𝒰 ⟶ 𝒳` be a
@@ -112,3 +114,4 @@ end SelfIntersection
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -70,16 +70,16 @@ coherent `𝒪_X`-module.
 Every coherent module is filtered by such direct images ([Stacks, Tag 01YF]), and extension
 stability propagates `P` along the filtration. -/
 @[stacks 01YG]
-public theorem property_of_isCoherent (X : Scheme.{u}) [IsNoetherian X]
+public theorem property_of_isCoherent (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → P F :=
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → P F :=
   property_of_forall_hasIdealFiltration P
     (fun F hF => @hasIdealFiltration X _ F hF) hzero hext hideal
 

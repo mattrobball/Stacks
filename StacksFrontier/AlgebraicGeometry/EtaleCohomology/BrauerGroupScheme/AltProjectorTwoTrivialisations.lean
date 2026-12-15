@@ -60,7 +60,7 @@ not record: two inductions whose steps are the interchange law
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -175,7 +175,7 @@ comparison automorphism identified by
 `Stacks.EtaleCohomology.BrauerScheme.natTensorPowTrivIso_inv_comp_hom`. -/
 theorem pointMap_natTensorPowTrivIso_altProjFree {B : AlgebraSheaf T} {n : ℕ}
     (M₁ M₂ : B ≅ matrixAlgebra T (n + 1)) :
-    MonoidalClosed.pointMap ((natTensorPowTrivIso M₁).inv ≫ (natTensorPowTrivIso M₂).hom)
+    CategoryTheory.MonoidalClosed.pointMap ((natTensorPowTrivIso M₁).inv ≫ (natTensorPowTrivIso M₂).hom)
         (altProjFree T (n + 1))
       = altProjFree T (n + 1) := by
   rw [natTensorPowTrivIso_inv_comp_hom]
@@ -188,7 +188,7 @@ theorem curry'_altProjFree_comp_natTensorPowTrivIso_inv {B : AlgebraSheaf T} {n 
     (M₁ M₂ : B ≅ matrixAlgebra T (n + 1)) :
     MonoidalClosed.curry' (altProjFree T (n + 1)) ≫ (natTensorPowTrivIso M₁).inv.hom
       = MonoidalClosed.curry' (altProjFree T (n + 1)) ≫ (natTensorPowTrivIso M₂).inv.hom :=
-  (MonoidalClosed.curry'_comp_inv_hom_eq_iff (natTensorPowTrivIso M₁) (natTensorPowTrivIso M₂)
+  (CategoryTheory.MonoidalClosed.curry'_comp_inv_hom_eq_iff (natTensorPowTrivIso M₁) (natTensorPowTrivIso M₂)
     (altProjFree T (n + 1))).2 (pointMap_natTensorPowTrivIso_altProjFree M₁ M₂)
 
 end Stacks.EtaleCohomology.BrauerScheme

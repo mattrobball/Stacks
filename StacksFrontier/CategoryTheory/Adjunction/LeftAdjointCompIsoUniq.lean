@@ -23,9 +23,11 @@ restriction along postcomposition.
 
 @[expose] public section
 
-open CategoryTheory Functor
+namespace Stacks
+open _root_.CategoryTheory Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
 
@@ -44,10 +46,10 @@ theorem leftAdjointCompIso_trans_leftAdjointUniq
     {G₁₀ : C₁ ⥤ C₀} {G₂₁ : C₂ ⥤ C₁} {G₂₀ : C₂ ⥤ C₀}
     (adj₀₁ : F₀₁ ⊣ G₁₀) (adj₀₁' : F₀₁' ⊣ G₁₀) (adj₁₂ : F₁₂ ⊣ G₂₁) (adj₁₂' : F₁₂' ⊣ G₂₁)
     (adj₀₂ : F₀₂ ⊣ G₂₀) (adj₀₂' : F₀₂' ⊣ G₂₀) (e : G₂₁ ⋙ G₁₀ ≅ G₂₀) :
-    leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e ≪≫ adj₀₂.leftAdjointUniq adj₀₂' =
+    Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e ≪≫ adj₀₂.leftAdjointUniq adj₀₂' =
       isoWhiskerRight (adj₀₁.leftAdjointUniq adj₀₁') F₁₂ ≪≫
         isoWhiskerLeft F₀₁' (adj₁₂.leftAdjointUniq adj₁₂') ≪≫
-        leftAdjointCompIso adj₀₁' adj₁₂' adj₀₂' e := by
+        Adjunction.leftAdjointCompIso adj₀₁' adj₁₂' adj₀₂' e := by
   refine Iso.ext ((Iso.inv_eq_inv _ _).mp ?_)
   apply (conjugateEquiv (adj₀₁.comp adj₁₂) adj₀₂').injective
   simp only [Iso.trans_inv, isoWhiskerRight_inv, isoWhiskerLeft_inv,
@@ -55,7 +57,7 @@ theorem leftAdjointCompIso_trans_leftAdjointUniq
   rw [← conjugateEquiv_comp (adj₀₁.comp adj₁₂) adj₀₂ adj₀₂',
     ← conjugateEquiv_comp (adj₀₁.comp adj₁₂) (adj₀₁'.comp adj₁₂') adj₀₂',
     ← conjugateEquiv_comp (adj₀₁.comp adj₁₂) (adj₀₁'.comp adj₁₂) (adj₀₁'.comp adj₁₂'),
-    conjugateEquiv_leftAdjointCompIso_inv, conjugateEquiv_leftAdjointCompIso_inv,
+    Adjunction.conjugateEquiv_leftAdjointCompIso_inv, Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
     conjugateEquiv_leftAdjointUniq_inv,
     conjugateEquiv_whiskerRight, conjugateEquiv_whiskerLeft,
     conjugateEquiv_leftAdjointUniq_inv,
@@ -63,3 +65,4 @@ theorem leftAdjointCompIso_trans_leftAdjointUniq
   simp
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -40,13 +40,15 @@ open immersions with `f ∘ j_X = j_Y ∘ g` for a flat `g : U → V` of relativ
 * [Stacks Project, Tag 0EPY](https://stacks.math.columbia.edu/tag/0EPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -245,3 +247,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

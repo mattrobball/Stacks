@@ -89,7 +89,7 @@ presentation of `𝒞_{Z/X}` other than the one the first arrow above uses.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -107,7 +107,7 @@ private theorem exists_affineModel {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion
       pullback.snd i U.ι ≫ hU.isoSpec.hom =
         e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
   have hcl : IsClosedImmersion (i ∣_ U) := by
-    have h := isClosedImmersion_resLE_of_le_coborderRange i U hUc
+    have h := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U hUc
     rwa [Scheme.Hom.resLE_eq_morphismRestrict] at h
   let _ : IsAffine (U : Scheme.{u}) := hU
   obtain ⟨I, e₀, he₀⟩ :=

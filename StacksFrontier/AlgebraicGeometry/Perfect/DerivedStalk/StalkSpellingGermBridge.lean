@@ -100,18 +100,20 @@ base change comparison map is an isomorphism, and this is one input to that.
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
 
 /-! ### The `RingCat`-stalk comparison map, read in the local-ring spelling -/
 
@@ -126,10 +128,10 @@ rings.**  `Stacks.ClosedImmersion.stalkPushforwardModuleMap` is a map of modules
 It *is* that map, by `pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap`. -/
 def restrictScalarsStalkPushforwardMap (M : X.Modules) :
     (Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f.base x)).obj
-        ((Scheme.Modules.pushforward f).obj M) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ⟶
       (ModuleCat.restrictScalars.{u, u, u} (f.stalkMap x).hom).obj
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M) :=
-  (restrictScalarsStalkObjIso (f.base x) ((Scheme.Modules.pushforward f).obj M)).inv ≫
+  (restrictScalarsStalkObjIso (f.base x) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)).inv ≫
     (ModuleCat.restrictScalars.{u, u, u}
         (ringCatStalkRingEquiv (f.base x)).symm.toRingHom).map
       (Stacks.ClosedImmersion.stalkPushforwardModuleMap f.toLRSHom.toShHom x M) ≫
@@ -153,7 +155,7 @@ theorem pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap (M : X.Modules) :
       restrictScalarsStalkPushforwardMap f x M := by
   refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
   obtain ⟨V, hV, t, rfl⟩ := TopCat.Presheaf.exists_germ_eq
-    ((Scheme.Modules.pushforward f).obj M).presheaf s
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M).presheaf s
   rw [Stacks.ModuleSkyscraper.pushStalkMap_germ f x M V hV t]
   exact (Stacks.ClosedImmersion.stalkPushforwardModuleMap_germ
     f.toLRSHom.toShHom x M V hV t).symm
@@ -165,7 +167,7 @@ local-ring spelling and then applying `Stacks.ModuleSkyscraper.pushStalkMap`.
 This is the orientation in which the identification is used, since the chain the derived theory
 builds runs through the `RingCat` spelling. -/
 theorem restrictScalarsStalkObjIso_hom_comp_pushStalkMap_app (M : X.Modules) :
-    (restrictScalarsStalkObjIso (f.base x) ((Scheme.Modules.pushforward f).obj M)).hom ≫
+    (restrictScalarsStalkObjIso (f.base x) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)).hom ≫
         (Stacks.ModuleSkyscraper.pushStalkMap f x).app M =
       (ModuleCat.restrictScalars.{u, u, u}
           (ringCatStalkRingEquiv (f.base x)).symm.toRingHom).map
@@ -181,7 +183,7 @@ theorem restrictScalarsStalkObjIso_hom_comp_pushStalkMap_app (M : X.Modules) :
 theorem restrictScalarsStalkPushforwardMap_germ (M : X.Modules) (V : Y.Opens)
     (hx : f.base x ∈ V) (s : Γ(M, f ⁻¹ᵁ V)) :
     (restrictScalarsStalkPushforwardMap f x M)
-        ((((Scheme.Modules.pushforward f).obj M).presheaf.germ V (f x) hx) s)
+        ((((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M).presheaf.germ V (f x) hx) s)
       = (M.presheaf.germ (f ⁻¹ᵁ V) x hx) s :=
   (pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap f x M) ▸
     Stacks.ModuleSkyscraper.pushStalkMap_germ f x M V hx s
@@ -191,7 +193,7 @@ theorem restrictScalarsStalkPushforwardMap_germ (M : X.Modules) (V : Y.Opens)
 identification. -/
 theorem restrictScalarsStalkPushforwardMap_naturality {M N : X.Modules} (φ : M ⟶ N) :
     (Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f.base x)).map
-          ((Scheme.Modules.pushforward f).map φ) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).map φ) ≫
         restrictScalarsStalkPushforwardMap f x N =
       restrictScalarsStalkPushforwardMap f x M ≫
         (ModuleCat.restrictScalars.{u, u, u} (f.stalkMap x).hom).map
@@ -211,10 +213,10 @@ def restrictScalarsStalkPushforwardIso
     (hi : Topology.IsInducing (ConcreteCategory.hom f.toLRSHom.toShHom.hom.base))
     (M : X.Modules) :
     (Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f.base x)).obj
-        ((Scheme.Modules.pushforward f).obj M) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ≅
       (ModuleCat.restrictScalars.{u, u, u} (f.stalkMap x).hom).obj
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M) :=
-  (restrictScalarsStalkObjIso (f.base x) ((Scheme.Modules.pushforward f).obj M)).symm ≪≫
+  (restrictScalarsStalkObjIso (f.base x) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)).symm ≪≫
     (ModuleCat.restrictScalars.{u, u, u}
         (ringCatStalkRingEquiv (f.base x)).symm.toRingHom).mapIso
       (Stacks.ClosedImmersion.stalkPushforwardModuleIso f.toLRSHom.toShHom x hi M) ≪≫
@@ -273,7 +275,7 @@ computation enters a diagram alongside `Stacks.ModuleSkyscraper.pullbackStalkIso
 over the local rings. -/
 def pushStalkFunctorIso
     (hi : Topology.IsInducing (ConcreteCategory.hom f.toLRSHom.toShHom.hom.base)) :
-    Scheme.Modules.pushforward f ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f.base x) ≅
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f.base x) ≅
       Stacks.ModuleSkyscraper.modulesStalkFunctor X x ⋙
         ModuleCat.restrictScalars.{u, u, u} (f.stalkMap x).hom :=
   haveI := isIso_pushStalkMap f x hi
@@ -302,9 +304,9 @@ theorem extendScalars_map_restrictScalarsStalkPushforwardMap_comp_counit (M : X.
         (ModuleCat.extendRestrictScalarsAdj (f.stalkMap x).hom).counit.app
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M) =
       (Stacks.ModuleSkyscraper.pullbackStalkIso f x).hom.app
-          ((Scheme.Modules.pushforward f).obj M) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ≫
         (Stacks.ModuleSkyscraper.modulesStalkFunctor X x).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app M) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app M) :=
   (pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap f x M) ▸
     Stacks.ModuleSkyscraper.extendScalars_map_pushStalkMap_comp_counit f x M
 
@@ -313,3 +315,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

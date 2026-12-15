@@ -94,7 +94,7 @@ universe u v w
 
 The three hypotheses are exactly the data Example 0EBB provides for `I = m` and
 `M = k[x, y]`. -/
-theorem nonempty_dual_dual_tensor_equiv_of_dual_end
+theorem _root_.Stacks.nonempty_dual_dual_tensor_equiv_of_dual_end
     {R : Type*} [CommRing R] {I : Type*} [AddCommGroup I] [Module R I]
     {M : Type*} [AddCommGroup M] [Module R M]
     (eDualM : Module.Dual R M ≃ₗ[R] I) (eDualI : Module.Dual R I ≃ₗ[R] M)

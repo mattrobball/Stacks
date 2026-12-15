@@ -32,6 +32,7 @@ comparison `Rf_{cris, *} ≅ Rf₁_{cris, *} ∘ Rf₂_{cris, *}`.
 * [Stacks Project, Tag 05T2](https://stacks.math.columbia.edu/tag/05T2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,7 +45,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u
 
@@ -111,3 +112,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

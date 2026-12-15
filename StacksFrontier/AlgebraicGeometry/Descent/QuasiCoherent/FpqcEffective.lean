@@ -110,26 +110,26 @@ spectrum `Spec R`, restriction of quasi-coherent descent data along the coproduc
 `AlgebraicGeometry.QuasicoherentDescentData.toSigmaFamily` is essentially surjective: every
 quasi-coherent descent datum for the family is isomorphic to the restriction of one for the
 one-element family `{∐ X i → Spec R}`. -/
-public abbrev StandardSigmaEssSurj : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.StandardSigmaEssSurj : Prop :=
   ∀ {R : CommRingCat.{u}} (𝒱 : PreZeroHypercover.{0} (Spec R)), Finite 𝒱.I₀ →
     (∀ i, IsAffine (𝒱.X i)) → (∀ i, Flat (𝒱.f i)) → (⋃ i, Set.range (𝒱.f i) = Set.univ) →
-      (pullFunctor (toSigmaFamily 𝒱)).EssSurj
+      (Stacks.AlgebraicGeometry.QuasicoherentDescentData.pullFunctor (Stacks.AlgebraicGeometry.QuasicoherentDescentData.toSigmaFamily 𝒱)).EssSurj
 
 /-- Every quasi-coherent descent datum for the one-element family given by the coproduct of a
 standard fpqc covering of `Spec R` is effective. -/
-public theorem isEffective_sigmaFamily_of_affine_flat {R : CommRingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_sigmaFamily_of_affine_flat {R : CommRingCat.{u}}
     (𝒱 : PreZeroHypercover.{w} (Spec R)) [Finite 𝒱.I₀] [Small.{u} 𝒱.I₀]
     [∀ i, IsAffine (𝒱.X i)] [∀ i, Flat (𝒱.f i)]
     (hsurj : ⋃ i, Set.range (𝒱.f i) = Set.univ)
-    (D : QuasicoherentDescentData (sigmaFamily 𝒱).f) : D.IsEffective := by
-  have hsu₀ : Surjective (Sigma.desc 𝒱.f) := Surjective.sigmaDesc_of_union_range_eq_univ hsurj
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData (Stacks.AlgebraicGeometry.QuasicoherentDescentData.sigmaFamily 𝒱).f) : D.IsEffective := by
+  have hsu₀ : Surjective (Limits.Sigma.desc 𝒱.f) := Surjective.sigmaDesc_of_union_range_eq_univ hsurj
   set e := (∐ 𝒱.X).isoSpec with he
-  obtain ⟨φ, hφ⟩ : ∃ φ, Spec.map φ = e.inv ≫ Sigma.desc 𝒱.f := ⟨_, Spec.map_preimage _⟩
+  obtain ⟨φ, hφ⟩ : ∃ φ, Spec.map φ = e.inv ≫ Limits.Sigma.desc 𝒱.f := ⟨_, Spec.map_preimage _⟩
   obtain ⟨hfl, hsu⟩ : Flat (Spec.map φ) ∧ Surjective (Spec.map φ) := by
     rw [hφ]; exact ⟨inferInstance, inferInstance⟩
-  refine isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage
-    (toSingletonFamily (PreZeroHypercover.singleton.{0} (Spec.map φ))
-      (Sigma.desc 𝒱.f) (fun _ ↦ e.inv) (fun _ ↦ hφ.symm)) ?_
+  refine Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage
+    (Stacks.AlgebraicGeometry.QuasicoherentDescentData.toSingletonFamily (PreZeroHypercover.singleton.{0} (Spec.map φ))
+      (Limits.Sigma.desc 𝒱.f) (fun _ ↦ e.inv) (fun _ ↦ hφ.symm)) ?_
     (fun D ↦ Stacks.Descent.isEffective_of_faithfullyFlat' _
       ((flat_and_surjective_SpecMap_iff _).mp ⟨hfl, hsu⟩) D) D
   rw [PreZeroHypercover.presieve₀_singleton]
@@ -138,54 +138,54 @@ public theorem isEffective_sigmaFamily_of_affine_flat {R : CommRingCat.{u}}
 /-- The effectivity half of Stacks 023S over `Spec R`, assuming `StandardSigmaEssSurj`: every
 quasi-coherent descent datum for a standard fpqc covering of a spectrum (a finite jointly
 surjective family of flat morphisms from affine schemes, Stacks 022F) is effective. -/
-public theorem isEffective_of_standardFpqc (hess : StandardSigmaEssSurj.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_standardFpqc (hess : Stacks.AlgebraicGeometry.QuasicoherentDescentData.StandardSigmaEssSurj.{u})
     {R : CommRingCat.{u}} (𝒱 : PreZeroHypercover.{0} (Spec R)) [Finite 𝒱.I₀]
     [∀ i, IsAffine (𝒱.X i)] [∀ i, Flat (𝒱.f i)]
     (hsurj : ⋃ i, Set.range (𝒱.f i) = Set.univ)
-    (D : QuasicoherentDescentData 𝒱.f) : D.IsEffective :=
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒱.f) : D.IsEffective :=
   have := hess 𝒱 ‹_› (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) hsurj
-  isEffective_of_essSurj_pullFunctor_toSigmaFamily 𝒱
-    (fun D₀ ↦ isEffective_sigmaFamily_of_affine_flat 𝒱 hsurj D₀) D
+  Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_essSurj_pullFunctor_toSigmaFamily 𝒱
+    (fun D₀ ↦ Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_sigmaFamily_of_affine_flat 𝒱 hsurj D₀) D
 
 /-- The effectivity half of Stacks 023T over a spectrum, assuming `StandardSigmaEssSurj`: every
 quasi-coherent descent datum for an arbitrary fpqc covering family of `Spec R` is effective. -/
-public theorem isEffective_of_mem_fpqcPrecoverage_spec (hess : StandardSigmaEssSurj.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage_spec (hess : Stacks.AlgebraicGeometry.QuasicoherentDescentData.StandardSigmaEssSurj.{u})
     {R : CommRingCat.{u}} (𝒰 : PreZeroHypercover.{v} (Spec R))
     (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage (Spec R))
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective := by
-  obtain ⟨V, Φ, hfin, hV, -⟩ := exists_finite_affineCover_flat_refinement 𝒰 h𝒰
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective := by
+  obtain ⟨V, Φ, hfin, hV, -⟩ := Stacks.AlgebraicGeometry.exists_finite_affineCover_flat_refinement 𝒰 h𝒰
   have _hfin : Finite V.cover.toPreZeroHypercover.I₀ := hfin
   have _haff : ∀ i, IsAffine (V.cover.toPreZeroHypercover.X i) := fun i ↦
     inferInstanceAs (IsAffine (Spec (V.X i)))
   have _hflat : ∀ i, Flat (V.cover.toPreZeroHypercover.f i) := fun i ↦ V.map_prop i
-  refine isEffective_of_forall_isEffective_of_hom Φ hV (fun D' ↦ ?_) D
-  refine isEffective_of_standardFpqc hess V.cover.toPreZeroHypercover ?_ D'
+  refine Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_forall_isEffective_of_hom Φ hV (fun D' ↦ ?_) D
+  refine Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_standardFpqc hess V.cover.toPreZeroHypercover ?_ D'
   exact Set.eq_univ_iff_forall.mpr fun x ↦ Set.mem_iUnion.mpr ⟨V.idx x, V.covers x⟩
 
 /-- If every quasi-coherent descent datum for every fpqc covering family of every spectrum
 `Spec R` is effective, then the same holds over an arbitrary base scheme. -/
-public abbrev EffectiveOverSpecBaseGlobalizes : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes : Prop :=
   (∀ {R : CommRingCat.{u}} (𝒱 : PreZeroHypercover.{v} (Spec R)),
       𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage (Spec R) →
-        ∀ D : QuasicoherentDescentData 𝒱.f, D.IsEffective) →
+        ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒱.f, D.IsEffective) →
     ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S),
-      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S → ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective
+      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S → ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f, D.IsEffective
 
 /-- The effectivity half of Stacks 023T for an arbitrary fpqc covering family of an arbitrary
 scheme, assuming `StandardSigmaEssSurj` and `EffectiveOverSpecBaseGlobalizes`. -/
-public theorem isEffective_of_mem_fpqcPrecoverage (hess : StandardSigmaEssSurj.{u})
-    (hglob : EffectiveOverSpecBaseGlobalizes.{v, u}) {S : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage (hess : Stacks.AlgebraicGeometry.QuasicoherentDescentData.StandardSigmaEssSurj.{u})
+    (hglob : Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes.{v, u}) {S : Scheme.{u}}
     (𝒰 : PreZeroHypercover.{v} S) (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S)
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
-  hglob (fun 𝒱 h𝒱 D' ↦ isEffective_of_mem_fpqcPrecoverage_spec hess 𝒱 h𝒱 D') 𝒰 h𝒰 D
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
+  hglob (fun 𝒱 h𝒱 D' ↦ Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage_spec hess 𝒱 h𝒱 D') 𝒰 h𝒰 D
 
 /-- The effectivity half of Stacks 023T over every scheme implies
 `EffectiveOverSpecBaseGlobalizes`. -/
-public theorem effectiveOverSpecBaseGlobalizes_of_forall
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.effectiveOverSpecBaseGlobalizes_of_forall
     (h : ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S),
-      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S → ∀ D : QuasicoherentDescentData 𝒰.f,
+      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S → ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f,
         D.IsEffective) :
-    EffectiveOverSpecBaseGlobalizes.{v, u} :=
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes.{v, u} :=
   fun _ _ 𝒰 h𝒰 D ↦ h 𝒰 h𝒰 D
 
 /-! ### Full faithfulness at an arbitrary index universe -/
@@ -194,34 +194,34 @@ public theorem effectiveOverSpecBaseGlobalizes_of_forall
 covering family of every scheme, the canonical descent functor on quasi-coherent modules is fully
 faithful. -/
 @[ega "IV 4.8.3" "more general", sga "1 VIII 1.2" "more general"]
-public theorem nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage
     {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
     (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
-    Nonempty (canonicalDescentFunctor 𝒰.f).FullyFaithful :=
-  have hpull := nonempty_fullyFaithful_pullFunctor_of_mem_fpqcPrecoverage
-    (toTrivialFamily 𝒰) h𝒰
+    Nonempty (Stacks.AlgebraicGeometry.canonicalDescentFunctor 𝒰.f).FullyFaithful :=
+  have hpull := Stacks.AlgebraicGeometry.QuasicoherentDescentData.nonempty_fullyFaithful_pullFunctor_of_mem_fpqcPrecoverage
+    (Stacks.AlgebraicGeometry.toTrivialFamily 𝒰) h𝒰
   have : ∀ i, IsOpenImmersion ((PreZeroHypercover.singleton.{0} (𝟙 S)).f i) := fun _ ↦
     inferInstanceAs (IsOpenImmersion (𝟙 S))
   have hsing : Nonempty
-      (canonicalDescentFunctor (PreZeroHypercover.singleton.{0} (𝟙 S)).f).FullyFaithful :=
+      (Stacks.AlgebraicGeometry.canonicalDescentFunctor (PreZeroHypercover.singleton.{0} (𝟙 S)).f).FullyFaithful :=
     Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor_zariski
       (f := (PreZeroHypercover.singleton.{0} (𝟙 S)).f)
       (by simpa [PreZeroHypercover.singleton] using Scheme.Hom.opensRange_of_isIso (𝟙 S))
   ⟨(hsing.some.comp hpull.some).ofIso
-    (canonicalDescentFunctorCompPullFunctorIso (toTrivialFamily 𝒰))⟩
+    (Stacks.AlgebraicGeometry.QuasicoherentDescentData.canonicalDescentFunctorCompPullFunctorIso (Stacks.AlgebraicGeometry.toTrivialFamily 𝒰))⟩
 
 /-! ### A small refinement of an arbitrary fpqc covering -/
 
 /-- A factorization through the first projection of a fibre product turns into one through the
 second: if `a ≫ p₁ = b` then `(a ≫ p₂) ≫ g = b ≫ f`. -/
-public theorem comp_pullbackSnd_comp {A X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.comp_pullbackSnd_comp {A X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
     [HasPullback f g] (a : A ⟶ pullback f g) (b : A ⟶ X) (h : a ≫ pullback.fst f g = b) :
     (a ≫ pullback.snd f g) ≫ g = b ≫ f := by
   rw [← h, Category.assoc, Category.assoc, pullback.condition]
 
 /-- The affine open covering `AlgebraicGeometry.Scheme.affineCover` of a scheme, as a
 `0`-hypercover for the fpqc precoverage. -/
-public noncomputable def affineZeroHypercover (S : Scheme.{u}) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.affineZeroHypercover (S : Scheme.{u}) :
     Scheme.fpqcPrecoverage.ZeroHypercover.{u} S where
   __ := S.affineCover.toPreZeroHypercover
   mem₀ := by
@@ -232,22 +232,22 @@ public noncomputable def affineZeroHypercover (S : Scheme.{u}) :
 
 /-- Every fpqc covering family of a scheme is refined by an fpqc covering family indexed in
 `Type u`. -/
-public theorem exists_small_fpqc_refinement {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.exists_small_fpqc_refinement {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
     (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
     ∃ (𝒲 : PreZeroHypercover.{u} S) (_ : 𝒲.Hom 𝒰),
       𝒲.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S := by
   classical
-  set 𝒜 := affineZeroHypercover S with h𝒜
+  set 𝒜 := Stacks.AlgebraicGeometry.QuasicoherentDescentData.affineZeroHypercover S with h𝒜
   have hbase (a : 𝒜.I₀) : (𝒰.pullback₁ (𝒜.f a)).presieve₀ ∈
       Scheme.fpqcPrecoverage.{u} (𝒜.X a) :=
     ((⟨𝒰, h𝒰⟩ : Scheme.fpqcPrecoverage.ZeroHypercover S).pullback₁ (𝒜.f a)).mem₀
   have (a : 𝒜.I₀) : IsAffine (𝒜.X a) := Scheme.isAffine_affineCover S a
   choose W ref hfin hfpqc hopen using fun a : 𝒜.I₀ ↦
-    exists_finite_affineCover_flat_refinement (𝒰.pullback₁ (𝒜.f a)) (hbase a)
+    Stacks.AlgebraicGeometry.exists_finite_affineCover_flat_refinement (𝒰.pullback₁ (𝒜.f a)) (hbase a)
   refine ⟨(𝒜.bind (fun a ↦ ⟨(W a).cover.toPreZeroHypercover, hfpqc a⟩)).toPreZeroHypercover,
     { s₀ p := (ref p.1).s₀ p.2
       h₀ p := (ref p.1).h₀ p.2 ≫ pullback.snd _ _
-      w₀ p := comp_pullbackSnd_comp _ _ _ _ ((ref p.1).w₀ p.2) },
+      w₀ p := Stacks.AlgebraicGeometry.QuasicoherentDescentData.comp_pullbackSnd_comp _ _ _ _ ((ref p.1).w₀ p.2) },
     (𝒜.bind (fun a ↦ ⟨(W a).cover.toPreZeroHypercover, hfpqc a⟩)).mem₀⟩
 
 /-! ### Reduction of the globalization to the one-element case -/
@@ -255,45 +255,45 @@ public theorem exists_small_fpqc_refinement {S : Scheme.{u}} (𝒰 : PreZeroHype
 /-- For every `Type u`-indexed family `{X i ⟶ S}` over an arbitrary scheme, every quasi-coherent
 descent datum for the family is isomorphic to the restriction of one for the one-element family
 `{∐ X i ⟶ S}`. -/
-public abbrev SigmaEssSurjOverAnyBase : Prop :=
-  ∀ {S : Scheme.{u}} (𝒲 : PreZeroHypercover.{u} S), (pullFunctor (toSigmaFamily 𝒲)).EssSurj
+public abbrev _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.SigmaEssSurjOverAnyBase : Prop :=
+  ∀ {S : Scheme.{u}} (𝒲 : PreZeroHypercover.{u} S), (Stacks.AlgebraicGeometry.QuasicoherentDescentData.pullFunctor (Stacks.AlgebraicGeometry.QuasicoherentDescentData.toSigmaFamily 𝒲)).EssSurj
 
 /-- For every `Type u`-indexed fpqc covering family `{X i ⟶ S}` of an arbitrary scheme `S`, every
 quasi-coherent descent datum for the single morphism `∐ X i ⟶ S` is effective. -/
-public abbrev EffectiveSigmaFamilyOverAnyBase : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveSigmaFamilyOverAnyBase : Prop :=
   ∀ {S : Scheme.{u}} (𝒲 : PreZeroHypercover.{u} S),
     𝒲.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
-      ∀ D : QuasicoherentDescentData (sigmaFamily 𝒲).f, D.IsEffective
+      ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData (Stacks.AlgebraicGeometry.QuasicoherentDescentData.sigmaFamily 𝒲).f, D.IsEffective
 
 /-- The effectivity half of Stacks 023T, assuming `SigmaEssSurjOverAnyBase` and
 `EffectiveSigmaFamilyOverAnyBase`: for every fpqc covering family of every scheme, at every index
 universe, every quasi-coherent descent datum is effective. -/
-public theorem isEffective_of_mem_fpqcPrecoverage_of_sigma
-    (hess : SigmaEssSurjOverAnyBase.{u}) (hsig : EffectiveSigmaFamilyOverAnyBase.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage_of_sigma
+    (hess : Stacks.AlgebraicGeometry.QuasicoherentDescentData.SigmaEssSurjOverAnyBase.{u}) (hsig : Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveSigmaFamilyOverAnyBase.{u})
     {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
     (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective := by
-  obtain ⟨𝒲, Φ, h𝒲⟩ := exists_small_fpqc_refinement 𝒰 h𝒰
-  refine isEffective_of_forall_isEffective_of_hom Φ h𝒲 (fun D' ↦ ?_) D
+    (D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective := by
+  obtain ⟨𝒲, Φ, h𝒲⟩ := Stacks.AlgebraicGeometry.QuasicoherentDescentData.exists_small_fpqc_refinement 𝒰 h𝒰
+  refine Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_forall_isEffective_of_hom Φ h𝒲 (fun D' ↦ ?_) D
   have := hess 𝒲
-  exact isEffective_of_essSurj_pullFunctor_toSigmaFamily 𝒲 (hsig 𝒲 h𝒲) D'
+  exact Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_essSurj_pullFunctor_toSigmaFamily 𝒲 (hsig 𝒲 h𝒲) D'
 
 /-- `SigmaEssSurjOverAnyBase` and `EffectiveSigmaFamilyOverAnyBase` imply
 `EffectiveOverSpecBaseGlobalizes`. -/
-public theorem effectiveOverSpecBaseGlobalizes_of_sigma
-    (hess : SigmaEssSurjOverAnyBase.{u}) (hsig : EffectiveSigmaFamilyOverAnyBase.{u}) :
-    EffectiveOverSpecBaseGlobalizes.{v, u} :=
-  fun _ _ 𝒰 h𝒰 D ↦ isEffective_of_mem_fpqcPrecoverage_of_sigma hess hsig 𝒰 h𝒰 D
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.effectiveOverSpecBaseGlobalizes_of_sigma
+    (hess : Stacks.AlgebraicGeometry.QuasicoherentDescentData.SigmaEssSurjOverAnyBase.{u}) (hsig : Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveSigmaFamilyOverAnyBase.{u}) :
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes.{v, u} :=
+  fun _ _ 𝒰 h𝒰 D ↦ Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_mem_fpqcPrecoverage_of_sigma hess hsig 𝒰 h𝒰 D
 
 /-- The effectivity half of Stacks 023T for `Type u`-indexed families implies
 `EffectiveSigmaFamilyOverAnyBase`. -/
-public theorem effectiveSigmaFamilyOverAnyBase_of_forall
+public theorem _root_.Stacks.AlgebraicGeometry.QuasicoherentDescentData.effectiveSigmaFamilyOverAnyBase_of_forall
     (h : ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S),
       𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
-        ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective) :
-    EffectiveSigmaFamilyOverAnyBase.{u} :=
-  fun 𝒲 h𝒲 D ↦ isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage
-    (toSigmaFamily 𝒲) h𝒲 (fun D' ↦ h 𝒲 h𝒲 D') D
+        ∀ D : Stacks.AlgebraicGeometry.QuasicoherentDescentData 𝒰.f, D.IsEffective) :
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData.EffectiveSigmaFamilyOverAnyBase.{u} :=
+  fun 𝒲 h𝒲 D ↦ Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage
+    (Stacks.AlgebraicGeometry.QuasicoherentDescentData.toSigmaFamily 𝒲) h𝒲 (fun D' ↦ h 𝒲 h𝒲 D') D
 
 end QuasicoherentDescentData
 

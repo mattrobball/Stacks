@@ -78,9 +78,9 @@ namespace AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
 /-- **The pullback of a finite locally free module of rank `r` along a morphism of schemes is
 finite locally free of rank `r`.** A local free presentation of `M` pulls back to one of the
 pullback, over the preimage cover and with the same basis-indexing types. -/
-theorem pullback_scheme {X Y : Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules) (r : ℕ)
-    (h : IsFiniteLocallyFreeOfRank.{u, u, u} M r) :
-    IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback g).obj M) r := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme {X Y : Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules) (r : ℕ)
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback g).obj M) r := by
   obtain ⟨q, hq, hr⟩ := h.exists_isFiniteLocallyFreeOfRankData
   obtain ⟨q', hq', e, -, hI⟩ :=
     Stacks.Divisors.local_generators_pullback g.base g.toRingCatSheafHom M q hq
@@ -160,10 +160,10 @@ theorem frobeniusTwist_comp_partialFrobenius :
   have hP : IsInCharacteristic (product X S) p := isInCharacteristic_of_over (productOver X S)
   apply pullback.hom_ext
   · rw [Category.assoc, partialFrobenius_fst, frobeniusTwist_fst_assoc]
-    exact (absoluteFrobeniusPow_naturality (pullback.fst X.hom S.hom) p hP
+    exact (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst X.hom S.hom) p hP
       (isInCharacteristic_of_over X) f).symm
   · rw [Category.assoc, partialFrobenius_snd, frobeniusTwist_snd]
-    exact (absoluteFrobeniusPow_naturality (pullback.snd X.hom S.hom) p hP
+    exact (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.snd X.hom S.hom) p hP
       (isInCharacteristic_of_over S) f).symm
 
 variable {X S}
@@ -212,7 +212,7 @@ theorem frobeniusTwist_comp_productMap {S' : Over (Spec (.of k))} (g : S' ⟶ S)
   · rw [Category.assoc, productMap_snd, frobeniusTwist_snd_assoc, Category.assoc,
       frobeniusTwist_snd, productMap_snd_assoc]
     congr 1
-    exact absoluteFrobeniusPow_naturality g.left p (isInCharacteristic_of_over S')
+    exact AlgebraicGeometry.absoluteFrobeniusPow_naturality g.left p (isInCharacteristic_of_over S')
       (isInCharacteristic_of_over S) f
 
 omit [Fintype k] in
@@ -229,7 +229,7 @@ theorem graph_comp_productMap {S' : Over (Spec (.of k))} (g : S' ⟶ S) (x : S �
 /-- A module `Q` on `X ×_k S` is the direct image `Γ_{x,*} L` of an invertible `𝒪_S`-module `L`
 along the graph of `x : S ⟶ X`. -/
 def IsGraphLineBundle (Q : (product X S).Modules) (x : S ⟶ X) : Prop :=
-  ∃ L : S.left.Modules, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 ∧
+  ∃ L : S.left.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 ∧
     Nonempty (Q ≅ (Scheme.Modules.pushforward (graph x)).obj L)
 
 omit [Fintype k] in
@@ -253,8 +253,8 @@ structure Shtuka (X S : Over (Spec (.of k))) (r : ℕ) where
   E : (Shtuka.product X S).Modules
   /-- The locally free module `E'`, the target of both modifications. -/
   E' : (Shtuka.product X S).Modules
-  isFiniteLocallyFreeOfRank_E : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r
-  isFiniteLocallyFreeOfRank_E' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r
+  isFiniteLocallyFreeOfRank_E : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r
+  isFiniteLocallyFreeOfRank_E' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r
   /-- The modification `j : E ↪ E'`, an isomorphism away from the graph of the pole. -/
   j : E ⟶ E'
   /-- The modification `t : τ^* E ↪ E'`, an isomorphism away from the graph of the zero. -/
@@ -274,9 +274,9 @@ variable {p f hcard} {X S : Over (Spec (.of k))} {r : ℕ}
 
 /-- `τ^* E` is locally free of rank `r`. -/
 theorem isFiniteLocallyFreeOfRank_frobeniusTwist (𝓔 : Shtuka p f hcard X S r) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (frobeniusTwist p f hcard X S)).obj 𝓔.E) r :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r 𝓔.isFiniteLocallyFreeOfRank_E
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r 𝓔.isFiniteLocallyFreeOfRank_E
 
 /-- A morphism of shtukas with the same pole and zero: maps `E ⟶ F` and `E' ⟶ F'` commuting with
 the modifications `j` and `t`. -/

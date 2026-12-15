@@ -13,6 +13,7 @@ public import StacksFrontier.RingTheory.BeauvilleLaszlo.GlueableModule
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.GlueingData
 public import StacksFrontier.RingTheory.Localization.Glueing.FormalGlueingCategory
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -66,8 +67,8 @@ used by the glueing-data construction.
 namespace BeauvilleLaszlo
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -107,8 +108,8 @@ end
 
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
 /-- Extension of scalars of an `R`-linear map into an `S`-module, as an `S`-linear map out of
@@ -179,7 +180,7 @@ private theorem surjective_of_tensor_and_localization_surjective
           (show LocalizedModule.mkLinearMap (Submonoid.powers f) Q q = 0 from
             Subsingleton.elim _ _)
     exact ⟨n, smul_eq_zero_of_mem_span_pow hn⟩
-  have hi := ((_root_.tensorProduct_mk_bijective_of_ideal_power_torsion
+  have hi := ((tensorProduct_mk_bijective_of_ideal_power_torsion
     R (Ideal.span {f}) Q hQ).1 S (quotientMap_bijective f hquot)).1
   have hc : (h.range.mkQ.lTensor S).comp (h.lTensor S) = 0 := by
     apply TensorProduct.ext'
@@ -344,7 +345,7 @@ private theorem genericProjection_baseChange_bijective
       obtain ⟨⟨s, n, rfl⟩, hs⟩ := t.property
       exact ⟨n, fun r hr ↦ Subtype.ext (smul_eq_zero_of_mem_span_pow hs r hr)⟩
     have htensor :=
-      ((_root_.tensorProduct_mk_bijective_of_ideal_power_torsion
+      ((tensorProduct_mk_bijective_of_ideal_power_torsion
         R (Ideal.span {f}) T ht).1 S (quotientMap_bijective f hquot)).2
     intro z
     obtain ⟨t, ht⟩ := htensor ((TensorProduct.comm R S T) z)
@@ -427,7 +428,7 @@ end Kernel
 
 section Sections
 
-open FormalGlueing Cech
+open FormalGlueing Cech _root_.Stacks.Root.Cech
 
 universe u v w
 
@@ -887,8 +888,8 @@ end
 
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -1203,3 +1204,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

@@ -57,30 +57,33 @@ Noetherian, normal `X`.
 * [Stacks Project, Tag 0C5G](https://stacks.math.columbia.edu/tag/0C5G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme)
   (b : X ⟶ X')
 
 /-- **A Picard class of degree zero on an exceptional curve generating `Pic(X)` is zero.** -/
 public theorem eq_zero_of_exceptionalDegree_eq_zero
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hgen : Function.Surjective fun n : ℤ => n • Stacks.Divisors.picardClass D)
-    (L : Stacks.Picard.ofScheme X) (hL : D.exceptionalDegree k e L = 0) : L = 0 := by
+    (L : Stacks.Picard.ofScheme X) (hL : (exceptionalDegree D k e L) = 0) : L = 0 := by
   obtain ⟨n, hn⟩ := hgen L
   have hn' : n • Stacks.Divisors.picardClass D = L := hn
-  have hdeg : D.exceptionalDegree k e (n • Stacks.Divisors.picardClass D) = -n := by
+  have hdeg : (exceptionalDegree D k e (n • Stacks.Divisors.picardClass D)) = -n := by
     rw [map_zsmul, exceptionalDegree_picardClass D k e hE, smul_neg, smul_eq_mul, mul_one]
   rw [hn', hL] at hdeg
   rw [← hn', show n = 0 from by omega, zero_zsmul]
@@ -90,23 +93,23 @@ exceptional curve of the first kind, and suppose every Picard class of `X` is an
 of the class of `𝒪_X(E)`. Then every class of degree zero on `E` is pulled back along any
 `b : X ⟶ X'`. -/
 public theorem contractionPicardExactness_of_surjective_zsmul
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hgen : Function.Surjective fun n : ℤ => n • Stacks.Divisors.picardClass D) :
-    D.ContractionPicardExactness k e b := fun L hL =>
-  ⟨0, by rw [map_zero, D.eq_zero_of_exceptionalDegree_eq_zero k e hE hgen L hL]⟩
+    (ContractionPicardExactness D k e b) := fun L hL =>
+  ⟨0, by rw [map_zero, (eq_zero_of_exceptionalDegree_eq_zero D k e hE hgen L hL)]⟩
 
 /-- **Exactness at `Pic(X)` when the Picard group of `X ∖ E` is trivial.** Let `X` be integral,
 locally Noetherian and normal, and let `D` cut out an exceptional curve of the first kind `E`. If
 `Pic(X ∖ E)` is trivial then every class of degree zero on `E` is pulled back along any
 `b : X ⟶ X'`. -/
 public theorem contractionPicardExactness_of_subsingleton_picardGroup_compl
-    [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hPic : Subsingleton
-      (Scheme.Opens.toScheme (Closeds.compl (D.support : Closeds X))).picardGroup) :
-    D.ContractionPicardExactness k e b :=
+      (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.Scheme.Opens.toScheme (Closeds.compl (D.support : Closeds X))))) :
+    (ContractionPicardExactness D k e b) :=
   have := isIntegral_subscheme_of_iso_projectiveLineProj D k e
-  D.contractionPicardExactness_of_surjective_zsmul k e b hE
+  (contractionPicardExactness_of_surjective_zsmul D) k e b hE
     (surjective_zsmul_picardClass_of_subsingleton_picardGroup_compl D hPic)
 
 end Scheme.IdealSheafData
@@ -124,9 +127,9 @@ public theorem contractionPicardExactness_exceptionalIdealData (A : Type u) [Com
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (k : Type u) [Field k]
     {e : projectiveLineProj k ≅
       (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme}
-    (hE : (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).IsExceptionalCurveOfFirstKind k e)
-    {X' : Scheme.{u}} (b : Stacks.Blowup.blowUpSpec (maximalIdeal A) ⟶ X') :
-    (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).ContractionPicardExactness k e b :=
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)) k e))
+    {X' : AlgebraicGeometry.Scheme.{u}} (b : Stacks.Blowup.blowUpSpec (maximalIdeal A) ⟶ X') :
+    (AlgebraicGeometry.Scheme.IdealSheafData.ContractionPicardExactness (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)) k e b) :=
   Scheme.IdealSheafData.contractionPicardExactness_of_surjective_zsmul _ k e b hE
     (surjective_zsmul_picardClass_exceptionalIdealData A hdim)
 
@@ -138,18 +141,18 @@ public theorem isContractionOfExceptionalCurve_toSpec_maximalIdeal (A : Type u) 
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
     IsContractionOfExceptionalCurve (Stacks.Blowup.exceptionalIdealData (maximalIdeal A))
       (Stacks.Blowup.toSpec (maximalIdeal A)) := by
-  have hz : IsClosed ({closedPoint (CommRingCat.of A)} : Set (Spec (CommRingCat.of A))) :=
+  have hz : IsClosed ({closedPoint (CommRingCat.of A)} : Set (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
     isClosed_singleton_closedPoint (CommRingCat.of A)
   have hstalk :
-      (Spec (CommRingCat.of A)).presheaf.stalk (closedPoint (CommRingCat.of A)) ≃+* A :=
-    (stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk (closedPoint (CommRingCat.of A)) ≃+* A :=
+    (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
   have hvi := vanishingIdeal_singleton_eq_ofIdealTop (closedPoint (CommRingCat.of A)) hz
   refine ⟨inferInstance, _, hz, IsRegularLocalRing.of_ringEquiv hstalk.symm,
     (ringKrullDim_eq_of_ringEquiv hstalk).trans hdim, ?_, ?_⟩
-  · have h1 := congrArg (fun J : (Spec (CommRingCat.of A)).IdealSheafData =>
+  · have h1 := congrArg (fun J : (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData =>
       J.comap (Stacks.Blowup.toSpec (maximalIdeal A))) hvi
-    have h2 : (Scheme.IdealSheafData.ofIdealTop (Ideal.map
-          (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
+    have h2 : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
             (Stacks.Blowup.toSpec (maximalIdeal A)) =
         Stacks.Blowup.exceptionalIdealData (maximalIdeal A) := by
       rw [ideal_map_ΓSpecIso_inv_eq_comap_hom]
@@ -169,15 +172,15 @@ public def picardDecomposition_exceptionalIdealData (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (k : Type u) [Field k]
     {e : projectiveLineProj k ≅
       (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme}
-    (hE : (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).IsExceptionalCurveOfFirstKind
-      k e) :
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (Stacks.Blowup.exceptionalIdealData (maximalIdeal A))
+      k e)) :
     Stacks.Picard.ofScheme (Stacks.Blowup.blowUpSpec (maximalIdeal A)) ≃+
-      Stacks.Picard.ofScheme (Spec (CommRingCat.of A)) × ℤ :=
+      Stacks.Picard.ofScheme (AlgebraicGeometry.Spec (CommRingCat.of A)) × ℤ :=
   haveI := hE.isEffectiveCartierDivisor
-  (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).picardDecompositionOfExactness k e
+  (AlgebraicGeometry.Scheme.IdealSheafData.picardDecompositionOfExactness (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)) k e
     (Stacks.Blowup.toSpec (maximalIdeal A))
     (isContractionOfExceptionalCurve_toSpec_maximalIdeal A hdim)
-    (contractionPicardExactness_exceptionalIdealData A hdim k hE _) hE
+    (contractionPicardExactness_exceptionalIdealData A hdim k hE _) hE)
 
 /-- The homomorphism `ℒ ↦ ℒ'` of the blowup of a regular local ring of dimension two in its maximal
 ideal. It sends a Picard class `ℒ` of the blowup to the unique class `ℒ'` on `Spec A` with
@@ -189,15 +192,15 @@ public def contractedPicardHom_exceptionalIdealData (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (k : Type u) [Field k]
     {e : projectiveLineProj k ≅
       (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme}
-    (hE : (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).IsExceptionalCurveOfFirstKind
-      k e) :
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (Stacks.Blowup.exceptionalIdealData (maximalIdeal A))
+      k e)) :
     Stacks.Picard.ofScheme (Stacks.Blowup.blowUpSpec (maximalIdeal A)) →+
-      Stacks.Picard.ofScheme (Spec (CommRingCat.of A)) :=
+      Stacks.Picard.ofScheme (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
   haveI := hE.isEffectiveCartierDivisor
-  (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).contractedPicardHomOfExactness k e
+  (AlgebraicGeometry.Scheme.IdealSheafData.contractedPicardHomOfExactness (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)) k e
     (Stacks.Blowup.toSpec (maximalIdeal A))
     (isContractionOfExceptionalCurve_toSpec_maximalIdeal A hdim)
-    (contractionPicardExactness_exceptionalIdealData A hdim k hE _) hE
+    (contractionPicardExactness_exceptionalIdealData A hdim k hE _) hE)
 
 /-- The homomorphism `ℒ ↦ ℒ'` of the blowup is the `Pic(Spec A)`-component of the
 decomposition. -/
@@ -205,8 +208,8 @@ public theorem picardDecomposition_exceptionalIdealData_apply_fst (A : Type u) [
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (k : Type u) [Field k]
     {e : projectiveLineProj k ≅
       (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme}
-    (hE : (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).IsExceptionalCurveOfFirstKind
-      k e)
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (Stacks.Blowup.exceptionalIdealData (maximalIdeal A))
+      k e))
     (L : Stacks.Picard.ofScheme (Stacks.Blowup.blowUpSpec (maximalIdeal A))) :
     (picardDecomposition_exceptionalIdealData A hdim k hE L).1 =
       contractedPicardHom_exceptionalIdealData A hdim k hE L :=
@@ -217,10 +220,11 @@ blowup `X` of `Spec A` in its maximal ideal satisfies `Pic(X) ≃+ Pic(Spec A) �
 public theorem nonempty_picardDecomposition_exceptionalIdealData (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
     Nonempty (Stacks.Picard.ofScheme (Stacks.Blowup.blowUpSpec (maximalIdeal A)) ≃+
-      Stacks.Picard.ofScheme (Spec (CommRingCat.of A)) × ℤ) :=
+      Stacks.Picard.ofScheme (AlgebraicGeometry.Spec (CommRingCat.of A)) × ℤ) :=
   ⟨picardDecomposition_exceptionalIdealData A hdim (ResidueField A)
     (Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdealData A hdim).choose_spec⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

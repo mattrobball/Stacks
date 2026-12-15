@@ -137,10 +137,10 @@ realisation with the ungraded realisation of the degreewise pullback, which is
 `Stacks.SectionRingProjIso.pbTwistAlgebraSheafIsoLaurent` identifies that with the Laurent
 algebra of `𝓛`. -/
 def algebraPullbackTwistIsoLaurent :
-    (algebraPullback (projHomOfIsAmple L hL)).obj (integerTwistAlgebraSheaf (grading L)) ≅
+    (algebraPullback (projHomOfIsAmple L hL)).obj (integerTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L)) ≅
       laurentAlgebraSheaf L :=
   Stacks.GradedRealizationPullback.comparisonIso (projHomOfIsAmple L hL)
-      (integerTwistAlgebra (grading L)) (heq_twistMul_comm (grading L)) ≪≫
+      (integerTwistAlgebra (AmpleFiniteAvoidance.grading L)) (heq_twistMul_comm (AmpleFiniteAvoidance.grading L)) ≪≫
     pbTwistAlgebraSheafIsoLaurent L hL
 
 /-- **`r^*(⨁_{m ≥ 0} 𝒪_{Proj A}(m)) ≅ ⨁_{m ≥ 0} 𝓛^{⊗ m}` as algebra sheaves on `X`.** This is
@@ -152,11 +152,11 @@ pullback commutes with the truncation
 `Stacks.SectionRingProjIso.pbNonnegTwistAlgebraSheafIsoNonnegLaurent` is the comparison with the
 nonnegative Laurent algebra. -/
 def algebraPullbackNonnegTwistIsoNonnegLaurent :
-    (algebraPullback (projHomOfIsAmple L hL)).obj (nonnegTwistAlgebraSheaf (grading L)) ≅
+    (algebraPullback (projHomOfIsAmple L hL)).obj (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L)) ≅
       nonnegLaurentAlgebraSheaf L :=
   Stacks.GradedRealizationPullback.nonnegTruncationAlgebraSheafComparisonIso
-      (projHomOfIsAmple L hL) (integerTwistAlgebra (grading L))
-      (heq_twistMul_comm (grading L)) ≪≫
+      (projHomOfIsAmple L hL) (integerTwistAlgebra (AmpleFiniteAvoidance.grading L))
+      (heq_twistMul_comm (AmpleFiniteAvoidance.grading L)) ≪≫
     pbNonnegTwistAlgebraSheafIsoNonnegLaurent L hL
 
 /-- The Laurent algebra `⨁_{m ∈ ℤ} 𝓛^{⊗ m}` is a quasi-coherent sheaf of `𝒪_X`-algebras: it is
@@ -200,12 +200,12 @@ def laurentRelativeSpecOver : Over X :=
 [Stacks, Tag 01PZ], is the relative spectrum over `X` of `⨁_{m ≥ 0} 𝓛^{⊗ m}`. No properness is
 used; ampleness of `𝓛` is enough. -/
 def coneBaseChangeIsoNonnegLaurent :
-    (Over.pullback (projHomOfIsAmple L hL)).obj (Over.mk (pi (grading L))) ≅
+    (Over.pullback (projHomOfIsAmple L hL)).obj (Over.mk (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L))) ≅
       nonnegLaurentRelativeSpecOver L hL :=
   haveI := isQuasicoherent_nonnegLaurentAlgebraSheaf L hL
   (Over.pullback (projHomOfIsAmple L hL)).mapIso
-      (coneRelativeSpecTwistAlgebraIso (grading L)) ≪≫
-    relativeSpecBaseChangeIso (projHomOfIsAmple L hL) (nonnegTwistAlgebraSheaf (grading L)) ≪≫
+      (coneRelativeSpecTwistAlgebraIso (AmpleFiniteAvoidance.grading L)) ≪≫
+    relativeSpecBaseChangeIso (projHomOfIsAmple L hL) (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L)) ≪≫
     relativeSpecOverIso (algebraPullbackNonnegTwistIsoNonnegLaurent L hL)
 
 /-- **`U ×_{Proj A} X = Spec_X(⨁_{m ∈ ℤ} 𝓛^{⊗ m})`**: the integer-graded left-hand entry of
@@ -214,12 +214,12 @@ def coneBaseChangeIsoNonnegLaurent :
 used; ampleness of `𝓛` is enough. -/
 def puncturedConeBaseChangeIsoLaurent :
     (Over.pullback (projHomOfIsAmple L hL)).obj
-        (Over.mk ((openUInL (grading L)).ι ≫ pi (grading L))) ≅
+        (Over.mk ((openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L))) ≅
       laurentRelativeSpecOver L hL :=
   haveI := isQuasicoherent_laurentAlgebraSheaf L hL
   (Over.pullback (projHomOfIsAmple L hL)).mapIso
-      (puncturedConeRelativeSpecTwistAlgebraIso (grading L)) ≪≫
-    relativeSpecBaseChangeIso (projHomOfIsAmple L hL) (integerTwistAlgebraSheaf (grading L)) ≪≫
+      (puncturedConeRelativeSpecTwistAlgebraIso (AmpleFiniteAvoidance.grading L)) ≪≫
+    relativeSpecBaseChangeIso (projHomOfIsAmple L hL) (integerTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L)) ≪≫
     relativeSpecOverIso (algebraPullbackTwistIsoLaurent L hL)
 
 /-! ### The diagram clause of Tag 0EKI -/
@@ -239,11 +239,11 @@ change in `coneBaseChangeIsoNonnegLaurent` the identity, by
 @[stacks 0EKI "the diagram clause: the nonnegatively graded left-hand entry L of diagram 0EKG \
 becomes Spec_P of the direct sum of the nonnegative tensor powers of the ample module"]
 def coneIsoNonnegLaurentOfIsProper :
-    Over.mk (pi (grading L) ≫ (projIsoOfIsProper L hL f).inv) ≅
+    Over.mk (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv) ≅
       nonnegLaurentRelativeSpecOver L hL :=
   haveI := isIso_projHomOfIsAmple_of_isProper L hL f
   (Stacks.AlgebraicGeometry.OverBaseChange.overPullbackIsoOfIsIso
-      (pi (grading L)) (projHomOfIsAmple L hL)).symm ≪≫
+      (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L)) (projHomOfIsAmple L hL)).symm ≪≫
     coneBaseChangeIsoNonnegLaurent L hL
 
 /-- **The diagram clause of [Stacks, Tag 0EKI], integer-graded entry.** For `P` proper over a ring
@@ -253,11 +253,11 @@ identification `P = Proj A`, is `Spec_P(⨁_{m ∈ ℤ} 𝓛^{⊗ m})`. -/
 @[stacks 0EKI "the diagram clause: the integer-graded left-hand entry U of diagram 0EKG becomes \
 Spec_P of the direct sum of all integral tensor powers of the ample module"]
 def puncturedConeIsoLaurentOfIsProper :
-    Over.mk ((openUInL (grading L)).ι ≫ pi (grading L) ≫ (projIsoOfIsProper L hL f).inv) ≅
+    Over.mk ((openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv) ≅
       laurentRelativeSpecOver L hL :=
   haveI := isIso_projHomOfIsAmple_of_isProper L hL f
   (Stacks.AlgebraicGeometry.OverBaseChange.overPullbackIsoOfIsIso
-        ((openUInL (grading L)).ι ≫ pi (grading L)) (projHomOfIsAmple L hL)).symm ≪≫
+        ((openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L)) (projHomOfIsAmple L hL)).symm ≪≫
       puncturedConeBaseChangeIsoLaurent L hL
 
 end Monoidal

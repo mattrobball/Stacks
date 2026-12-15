@@ -48,17 +48,19 @@ the ideal of the restricted centre over the whole of the member is principal, by
 * [Stacks Project, Tag 0EV7](https://stacks.math.columbia.edu/tag/0EV7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- **The second step of the proof of Stacks 0EVI.** A presheaf on the big h category over `S`
@@ -76,7 +78,7 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
     (h1 : BigHOver.IsOneGeneratorAlmostBlowUpSheaf B S hS F)
     (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
-    (hci : IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
+    (hci : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map b))
     (hprin : Stacks.Divisors.IsLocallyPrincipal I)
     (hiso : IsIso ((BigHOver.toScheme B S hS).map b ∣_
@@ -92,9 +94,9 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
   let _ : Limits.PreservesLimitsOfShape Limits.WalkingCospan (BigHOver.toScheme B S hS) :=
     inferInstance
   have := hci
-  have : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map b) := hfp.1
-  have : QuasiCompact ((BigHOver.toScheme B S hS).map b) := hfp.2.1
-  have : QuasiSeparated ((BigHOver.toScheme B S hS).map b) := hfp.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map b) := hfp.1
+  have : AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map b) := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated ((BigHOver.toScheme B S hS).map b) := hfp.2.2
   obtain ⟨ez⟩ := hZ
   have hsqsite : IsPullback e d z b := hsq.of_map_of_faithful (BigHOver.toScheme B S hS)
   have hwsite : e ≫ z = d ≫ b := hsqsite.w
@@ -103,26 +105,26 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
   set wS := (BigHOver.toScheme B S hS).map w
   choose Uo hUoMem hUoPrin using Stacks.Divisors.isLocallyPrincipal_comap wS I hprin
   let U0 : ((BigHOver.toScheme B S hS).obj W).OpenCover.{u} :=
-    Scheme.openCoverOfIsOpenCover _ (fun y ↦ (Uo y).val)
+    AlgebraicGeometry.Scheme.openCoverOfIsOpenCover _ (fun y ↦ (Uo y).val)
       (TopologicalSpace.IsOpenCover.mk (TopologicalSpace.Opens.ext
         (Set.eq_univ_of_forall fun y ↦ by
           rw [TopologicalSpace.Opens.coe_iSup]
           exact Set.mem_iUnion.2 ⟨y, hUoMem y⟩)))
-  let U : Scheme.OpenCover.{u + 1, u} ((BigHOver.toScheme B S hS).obj W) :=
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u + 1, u} ((BigHOver.toScheme B S hS).obj W) :=
     U0.reindex (Equiv.ulift.{u + 1, u})
   refine ⟨preZeroHypercoverOfOpenCover U,
     (by simpa [preZeroHypercoverOfOpenCover, PreZeroHypercover.presieve₀, PreZeroHypercover.map]
       using U.mem₀), fun i => ?_⟩
   set x : (BigHOver.toScheme B S hS).obj W := Equiv.ulift.{u + 1, u} i
   have hAffine :
-      IsAffine ((BigHOver.toScheme B S hS).obj ((preZeroHypercoverOfOpenCover U).X i)) :=
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj ((preZeroHypercoverOfOpenCover U).X i)) :=
     (Uo x).property
   set h : (preZeroHypercoverOfOpenCover U).X i ⟶ X :=
     (preZeroHypercoverOfOpenCover U).f i ≫ w with hh
   have hmapeq : (BigHOver.toScheme B S hS).map h = (Uo x).val.ι ≫ wS := by
     rw [hh, Functor.map_comp]
     rfl
-  refine ⟨pullback h b, pullback h z, pullback h (d ≫ b), pullback.fst h b, pullback.fst h z,
+  refine ⟨Limits.pullback h b, Limits.pullback h z, Limits.pullback h (d ≫ b), pullback.fst h b, pullback.fst h z,
     restrictExcToMod B S hS b d h, restrictExcToCen B S hS b z d e hwsite h,
     pullback.snd h b, pullback.snd h z, pullback.snd h (d ≫ b),
     (IsPullback.of_hasPullback h b).flip, (IsPullback.of_hasPullback h z).flip,
@@ -139,14 +141,14 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
   have := hAffine
   have hcomapeq : I.comap ((BigHOver.toScheme B S hS).map h) = (I.comap wS).comap (Uo x).val.ι := by
     rw [hmapeq]
-    exact Scheme.IdealSheafData.comap_comp ..
+    exact AlgebraicGeometry.Scheme.IdealSheafData.comap_comp ..
   obtain ⟨t, ht0⟩ :=
     isPrincipal_comap_ideal_top_of_isPrincipal (I.comap wS) (Uo x) (hUoPrin x)
-  have ht : (I.comap ((BigHOver.toScheme B S hS).map h)).ideal ⟨⊤, isAffineOpen_top _⟩
+  have ht : (I.comap ((BigHOver.toScheme B S hS).map h)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
       = Ideal.span {t} := by
     rw [hcomapeq]
     exact ht0
-  have hciR : IsClosedImmersion ((BigHOver.toScheme B S hS).map (pullback.fst h b)) := by
+  have hciR : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map (pullback.fst h b)) := by
     rw [← hεbfst]
     infer_instance
   have hfpR : FinitePresentation ((BigHOver.toScheme B S hS).map (pullback.fst h b)) := by
@@ -169,7 +171,7 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
       (isIso_restrict_compl_support_comap I ((BigHOver.toScheme B S hS).map b)
         ((BigHOver.toScheme B S hS).map h) hiso)
   refine isPullback_of_isOneGeneratorAlmostBlowUpSheaf_of_isClosedImmersion B S hS F h1
-    ((preZeroHypercoverOfOpenCover U).X i) (pullback h b) (pullback h z) (pullback h (d ≫ b))
+    ((preZeroHypercoverOfOpenCover U).X i) (Limits.pullback h b) (Limits.pullback h z) (Limits.pullback h (d ≫ b))
     (pullback.fst h b) (pullback.fst h z) (restrictExcToMod B S hS b d h)
     (restrictExcToCen B S hS b z d e hwsite h)
     (I.comap ((BigHOver.toScheme B S hS).map h)) hAffine
@@ -181,7 +183,7 @@ public theorem isPullback_of_isClosedImmersion_of_restrict_isIso
     have e3 : Over.mk (I.comap ((BigHOver.toScheme B S hS).map h)).subschemeι ≅
         Over.mk (pullback.fst ((BigHOver.toScheme B S hS).map h) I.subschemeι) :=
       Over.isoMk (I.comapIso ((BigHOver.toScheme B S hS).map h))
-        (Scheme.IdealSheafData.comapIso_hom_fst I _)
+        (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I _)
     exact ⟨e1 ≪≫ pullbackOverIso ((BigHOver.toScheme B S hS).map h)
       ((BigHOver.toScheme B S hS).map z) I.subschemeι ez ≪≫ e3.symm⟩
   · exact (isPullback_restrictExc B S hS hwsite hsqsite h).map (BigHOver.toScheme B S hS)
@@ -202,7 +204,7 @@ public theorem isPullback_of_isClosedImmersion_of_isLocallyPrincipal
     (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b))
-    (hci : IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
+    (hci : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
     (hprin : Stacks.Divisors.IsLocallyPrincipal I)
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι))
     (hsq : IsPullback ((BigHOver.toScheme B S hS).map e) ((BigHOver.toScheme B S hS).map d)
@@ -217,3 +219,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

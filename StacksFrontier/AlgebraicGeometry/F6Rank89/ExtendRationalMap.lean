@@ -50,18 +50,20 @@ generic point of coheight one, which forces its own coheight to two, or equals a
 coheight two by `AlgebraicGeometry.eq_genericPoint_of_coheight_two`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.PartialMap
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.PartialMap
 
 /-- A partial map over `S` into a scheme proper over `S` extends across every point of a finite
 set whose local rings are regular local rings of Krull dimension one. -/
-theorem exists_extension_of_finset_ringKrullDim_eq_one {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
-    [IsNoetherian X] [IsProper (Y ↘ S)] (f : X.PartialMap Y)
+theorem exists_extension_of_finset_ringKrullDim_eq_one {S X Y : AlgebraicGeometry.Scheme.{u}} [X.Over S] [Y.Over S]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsProper (Y ↘ S)] (f : X.PartialMap Y)
     (hfbase : f.hom ≫ (Y ↘ S) = f.domain.ι ≫ (X ↘ S))
     (hregular : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (F : Finset X)
     (hFdim : ∀ x ∈ F, ringKrullDim (X.presheaf.stalk x) = 1) :
@@ -84,19 +86,19 @@ theorem exists_extension_of_finset_ringKrullDim_eq_one {S X Y : Scheme.{u}} [X.O
               ⟨hregular x, hFdim x (Finset.mem_insert_self x F)⟩)
         have : IsDomain (X.presheaf.stalk x) := hdom
         have : IsDiscreteValuationRing (X.presheaf.stalk x) := hdvr
-        have : g.IsOver (X ↘ S) (Y ↘ S) := isOver_iff.mpr hgbase
+        have : g.IsOver (X ↘ S) (Y ↘ S) := AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mpr hgbase
         obtain ⟨V, hUV, hxV, gm, hgmBase, hgmRestr⟩ :=
           exists_open_extension_of_valuationRing_stalk (X ↘ S) (Y ↘ S) x g.domain g.hom hgbase
             (g.dense_domain x) (Or.inr inferInstance)
         refine ⟨⟨V, g.dense_domain.mono hUV, gm⟩, hfg.trans hUV, hgmBase, ?_, ?_⟩
-        · rw [← Scheme.homOfLE_homOfLE X hfg hUV, Category.assoc, hgmRestr, hrestrict]
+        · rw [← AlgebraicGeometry.Scheme.homOfLE_homOfLE X hfg hUV, Category.assoc, hgmRestr, hrestrict]
         · exact (Finset.forall_mem_insert _ _ _).2 ⟨hxV, fun y hy => hUV (hF y hy)⟩
 
 /-- On a regular Noetherian scheme of dimension two over `S`, a partial map over `S` into a
 scheme proper over `S` extends to a domain whose complement contains only points whose local ring
 has Krull dimension two. -/
-theorem exists_extension_codimension_two {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
-    [IsNoetherian X] [IsProper (Y ↘ S)] (hregular : IsRegular X)
+theorem exists_extension_codimension_two {S X Y : AlgebraicGeometry.Scheme.{u}} [X.Over S] [Y.Over S]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsProper (Y ↘ S)] (hregular : IsRegular X)
     (hdim : topologicalKrullDim X = 2) (f : X.PartialMap Y) [f.IsOver (X ↘ S) (Y ↘ S)] :
     ∃ g : X.PartialMap Y, f.domain ≤ g.domain ∧
       g.hom ≫ (Y ↘ S) = g.domain.ι ≫ (X ↘ S) ∧
@@ -105,7 +107,7 @@ theorem exists_extension_codimension_two {S X Y : Scheme.{u}} [X.Over S] [Y.Over
   have hregularAt : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
     (((isRegular_tfae X).out 1 2 rfl rfl).mp hregular).2
   have hfbase : f.hom ≫ (Y ↘ S) = f.domain.ι ≫ (X ↘ S) :=
-    isOver_iff.mp ‹f.IsOver (X ↘ S) (Y ↘ S)›
+    AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mp ‹f.IsOver (X ↘ S) (Y ↘ S)›
   have hCclosed : IsClosed ((f.domain : Set X)ᶜ) := f.domain.is_open'.isClosed_compl
   obtain ⟨T, hTfin, hTclosed, hTirr, hTC⟩ :=
     TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible hCclosed
@@ -127,22 +129,23 @@ theorem exists_extension_codimension_two {S X Y : Scheme.{u}} [X.Over S] [Y.Over
     exact Set.mem_sUnion.mpr ⟨D, hDT, hyD.mem⟩
   rcases coheight_eq_one_or_two_of_notMem_dense hdim.le f.dense_domain hyU with h1 | h2
   · have hyF : η ⟨D, hDT⟩ ∈ hFfinite.toFinset := hFfinite.mem_toFinset.mpr
-      ⟨⟨⟨D, hDT⟩, rfl⟩, by rw [ringKrullDim_stalk_eq_coheight, h1]; rfl⟩
-    have hxy : x ≤ η ⟨D, hDT⟩ := Scheme.le_iff_specializes.mpr (hyD.specializes hxD)
+      ⟨⟨⟨D, hDT⟩, rfl⟩, by rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, h1]; rfl⟩
+    have hxy : x ≤ η ⟨D, hDT⟩ := AlgebraicGeometry.Scheme.le_iff_specializes.mpr (hyD.specializes hxD)
     have hne : x ≠ η ⟨D, hDT⟩ := fun heq => hxC₁ (heq ▸ hFdomain _ hyF)
     have hyx : ¬ η ⟨D, hDT⟩ ≤ x := fun hyx => hne (inseparable_iff_specializes_and.mpr
-      ⟨Scheme.le_iff_specializes.mp hxy, Scheme.le_iff_specializes.mp hyx⟩).eq.symm
+      ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mp hxy, AlgebraicGeometry.Scheme.le_iff_specializes.mp hyx⟩).eq.symm
     have hco : Order.coheight x ≤ 2 :=
       WithBot.coe_le_coe.mp ((coheight_le_topologicalKrullDim x).trans hdim.le)
     have hxLower : (2 : ℕ∞) ≤ Order.coheight x :=
       calc (2 : ℕ∞) = Order.coheight (η ⟨D, hDT⟩) + 1 := by rw [h1]; norm_num
         _ ≤ Order.coheight x := Order.coheight_add_one_le (lt_of_le_not_ge hxy hyx)
-    rw [ringKrullDim_stalk_eq_coheight, le_antisymm hco hxLower]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, le_antisymm hco hxLower]
     norm_num
   · have hxy : x = η ⟨D, hDT⟩ := eq_genericPoint_of_coheight_two hdim.le hyD h2 hxD
-    rw [ringKrullDim_stalk_eq_coheight, hxy, h2]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hxy, h2]
     norm_num
 
 end AlgebraicGeometry.Scheme.PartialMap
 
 end
+end Stacks

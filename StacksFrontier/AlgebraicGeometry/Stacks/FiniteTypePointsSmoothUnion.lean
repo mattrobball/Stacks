@@ -90,15 +90,17 @@ carries the Stacks 06FZ key for this direction of the set equality.
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine open charts of a scheme of the site -/
 
@@ -114,7 +116,7 @@ private theorem pointsMap_comp_hom {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S 
 
 /-- A closed point of a scheme lying in an open subscheme is a closed point of that open
 subscheme. -/
-private theorem isClosed_singleton_mk {X : Scheme.{u}} (V : X.Opens) {x : X} (hx : x ∈ V)
+private theorem isClosed_singleton_mk {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) {x : X} (hx : x ∈ V)
     (hc : IsClosed ({x} : Set X)) :
     IsClosed ({(⟨x, hx⟩ : V.toScheme)} : Set V.toScheme) := by
   rw [show ({(⟨x, hx⟩ : V.toScheme)} : Set V.toScheme) = Subtype.val ⁻¹' ({x} : Set X) from
@@ -172,7 +174,7 @@ abbrev smoothChartClosedPoints (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 range over the affine schemes of the site. -/
 abbrev affineSmoothChartClosedPoints (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     Set (points B S hS 𝒳.val.val 𝒳.val.property) :=
-  ⋃ (U : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+  ⋃ (U : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
       (φ : schemeStack.{u, w} B S hS U ⟶ 𝒳) (_ : AlgebraicStacks.IsSmooth B S hS φ),
     pointsMap B S hS (schemeFibredCategory B S hS U).val
         (schemeFibredCategory B S hS U).property 𝒳.val.property φ.hom.hom ''
@@ -276,3 +278,4 @@ theorem finiteTypePoints_eq_affineSmoothChartClosedPoints
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

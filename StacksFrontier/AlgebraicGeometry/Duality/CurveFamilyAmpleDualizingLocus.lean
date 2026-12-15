@@ -46,7 +46,7 @@ universe u
 
 namespace Stacks.Duality
 
-variable {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsProper f] [Flat f]
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsProper f] [Flat f]
 
 omit [AlgebraicGeometry.IsNoetherian S] [IsProper f] [Flat f] in
 /-- A family relatively ample over an open `V` has ample base change to every field-valued point
@@ -120,7 +120,7 @@ field-valued points have invertible dualizing sheaf, there is an open `U ⊆ S` 
 field-valued point `y : Spec K ⟶ S` lies in `U` exactly when the dualizing sheaf `ω_{X_K}` of the
 fibre `X_K = X ×_S Spec K` is ample. -/
 theorem exists_opens_forall_mem_iff_isAmple_dualizingSheafOverField
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'], IsPullback g' f' f y →

@@ -22,15 +22,17 @@ exactly when `K ⊗^L_R L` is (Stacks 065Z for Tor independent squares).
 * `CochainComplex.DerivedExtensionScalars.isGE_totalDerivedExtensionScalars_iff_of_isPushout`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -154,3 +156,4 @@ theorem isGE_totalDerivedExtensionScalars_iff_of_isPushout {A R' A' : Type u} [C
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

@@ -29,15 +29,17 @@ to a section of `p` over `U`.
 * [Stacks Project, Tag 0BTY](https://stacks.math.columbia.edu/tag/0BTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a subfunctor `V` of `F'` is the inverse image of a subfunctor `Z` of `F` along `p`, then
 `V` is the pullback of `Z` along `p`. -/
@@ -46,7 +48,7 @@ private theorem exists_isPullback_of_preimage_eq
     (V : Subfunctor F') (h : Z.preimage p = V) :
     ∃ a : V.toFunctor ⟶ Z.toFunctor, IsPullback a V.ι Z.ι p := by
   subst h
-  exact ⟨Z.fromPreimage p, Subfunctor.isPullback_preimage p Z⟩
+  exact ⟨Z.fromPreimage p, CategoryTheory.Subfunctor.isPullback_preimage p Z⟩
 
 /-- The range of an open immersion whose source is an algebraic space over `S` is an open
 subspace of the target. -/
@@ -59,7 +61,7 @@ private theorem isOpenSubspace_range_of_isOpenImmersion_of_isAlgebraicSpace'
     (IsIso.inv_comp_eq _).2 (Subfunctor.toRange_ι f).symm
   have hpre := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (inv (Subfunctor.toRange f)) f hf
   rwa [hfac] at hpre
 
@@ -87,7 +89,7 @@ theorem existsUnique_section_of_isThickening
       (ObjectProperty.homMk p : (⟨W, hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨U, hU⟩) hG
   have hHalg : IsAlgebraicSpace B S hS (G.preimage p).toFunctor := hH.1.1
   have hHpb : IsPullback (G.fromPreimage p) (G.preimage p).ι G.ι p :=
-    Subfunctor.isPullback_preimage p G
+    CategoryTheory.Subfunctor.isPullback_preimage p G
   have hσapp : ∀ (T : (BigFppfOver B S hS)ᵒᵖ) (y : G.toFunctor.obj T),
       p.app T (σ'.app T y) = (y : U.obj T) :=
     app_app_eq_of_comp_eq B S hS hσ
@@ -200,3 +202,4 @@ theorem bijective_restrict_section_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

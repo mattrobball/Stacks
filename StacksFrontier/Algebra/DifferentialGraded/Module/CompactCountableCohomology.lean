@@ -83,9 +83,10 @@ given priority.
   a derived colimit is [Tag 090Z](https://stacks.math.columbia.edu/tag/090Z).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -118,7 +119,7 @@ theorem countable_cohomologyFunctor_iff (X : derivedCategory.{u, u, u} A) (n : �
 Tag 09R3 it is a direct summand of the image of a differential graded module with a finite cell
 filtration, whose cohomology is countable, and cohomology carries the splitting to a surjection. -/
 theorem countable_cohomology_of_isCompactObject (hA : ∀ k : ℤ, Countable (A.Cohomology k))
-    (E : derivedCategory.{u, u, u} A) (hE : IsCompactObject.{u} E) (n : ℤ) :
+    (E : derivedCategory.{u, u, u} A) (hE : CategoryTheory.IsCompactObject.{u} E) (n : ℤ) :
     Countable ((cohomologyFunctor A n).obj E) := by
   obtain ⟨P, hP, i, r, hir⟩ :=
     (isCompactObject_iff_exists_retract_hasFiniteCellFiltration A E).1 hE
@@ -165,8 +166,8 @@ theorem countable_cohomology_coproduct (E : ℕ → derivedCategory.{u, u, u} A)
     (countable_cohomologyFunctor_iff A (E j) n).1 (h j)
   have hds : Countable (DirectSum (ULift.{u} ℕ) fun k => (regularObject A ⟶ (E k.down)⟦n⟧)) :=
     DirectSum.countable
-  have hreg : IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
-  have hbij := bijective_cofanMap (regularObject A) hreg
+  have hreg : CategoryTheory.IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
+  have hbij := CategoryTheory.bijective_cofanMap (regularObject A) hreg
     (fun k : ULift.{u} ℕ => Sigma.ι (fun j => (E j)⟦n⟧) k.down)
     (isColimitCofanULift A (fun j => (E j)⟦n⟧))
   have h1 : Countable (regularObject A ⟶ ∐ fun j => (E j)⟦n⟧) :=
@@ -188,8 +189,8 @@ and those are countable because each `Eₙ` is compact. -/
 @[stacks 0CRM "(1) implies (2)"]
 theorem countable_cohomology_of_isHomotopyColimit_of_isCompactObject
     (hA : ∀ k : ℤ, Countable (A.Cohomology k)) (M : derivedCategory.{u, u, u} A)
-    (F : ℕ ⥤ derivedCategory.{u, u, u} A) (hF : ∀ j, IsCompactObject.{u} (F.obj j))
-    (hM : IsHomotopyColimit F M) (i : ℤ) :
+    (F : ℕ ⥤ derivedCategory.{u, u, u} A) (hF : ∀ j, CategoryTheory.IsCompactObject.{u} (F.obj j))
+    (hM : CategoryTheory.Pretriangulated.IsHomotopyColimit F M) (i : ℤ) :
     Countable ((cohomologyFunctor A i).obj M) := by
   obtain ⟨p, q, hT⟩ := hM
   set H := degreeZeroCohomologyOnLocalization.{u, u, u} A with hH
@@ -202,7 +203,7 @@ theorem countable_cohomology_of_isHomotopyColimit_of_isCompactObject
     hcop i
   have h₃ : Countable (ShortComplex.mk _ _ (H.comp_homologySequenceδ _ hT i (i + 1) rfl)).X₃ :=
     hcop (i + 1)
-  exact ShortComplex.countable_X₂ _ hexact
+  exact CategoryTheory.ShortComplex.countable_X₂ _ hexact
 
 /-! ### A countable increasing union of modules with finite cell filtrations -/
 
@@ -214,8 +215,8 @@ derived colimit is represented by the colimit of differential graded modules by 
 theorem exists_isHomotopyColimit_isCompactObject_of_hasFiniteCellFiltration
     (F : ℕ ⥤ DifferentialGradedModule.{u, u, u} A)
     (hF : ∀ n, HasFiniteCellFiltration (F.obj n)) :
-    ∃ G : ℕ ⥤ derivedCategory.{u, u, u} A, (∀ n, IsCompactObject.{u} (G.obj n)) ∧
-      IsHomotopyColimit G ((toDerivedCategory A).obj (Limits.colimit F)) := by
+    ∃ G : ℕ ⥤ derivedCategory.{u, u, u} A, (∀ n, CategoryTheory.IsCompactObject.{u} (G.obj n)) ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimit G ((toDerivedCategory A).obj (Limits.colimit F)) := by
   refine ⟨F ⋙ toDerivedCategory A, fun n => ?_,
     isHomotopyColimit_toDerivedCategory_obj_colimit A F⟩
   refine (isCompactObject_iff_exists_retract_hasFiniteCellFiltration A
@@ -279,9 +280,9 @@ theorem cohomologyEquivHomRegularShift_zero (i : ℤ) (X : derivedCategory.{u, u
 
 /-- Every shift of the regular module is a compact object of `D(A, d)`. -/
 private theorem isCompactObject_shift_regularObject (i : ℤ) :
-    IsCompactObject.{u} ((regularObject A)⟦i⟧) :=
-  have hP : IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
-  isCompactObject_shift hP i
+    CategoryTheory.IsCompactObject.{u} ((regularObject A)⟦i⟧) :=
+  have hP : CategoryTheory.IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
+  CategoryTheory.isCompactObject_shift hP i
 
 /-- **A degree-`i` cohomology class comes from a compact object.** For every class `x ∈ H^i(M)`
 there is a compact object `E` of `D(A, d)` and a morphism `u : E ⟶ M` carrying a class of `E`
@@ -293,7 +294,7 @@ one named by the identity of `A[-i]`. -/
 theorem exists_isCompactObject_cohomologyFunctor_map_eq (M : derivedCategory.{u, u, u} A)
     (i : ℤ) (x : (cohomologyFunctor A i).obj M) :
     ∃ (E : derivedCategory.{u, u, u} A) (u : E ⟶ M) (y : (cohomologyFunctor A i).obj E),
-      IsCompactObject.{u} E ∧ (cohomologyFunctor A i).map u y = x := by
+      CategoryTheory.IsCompactObject.{u} E ∧ (cohomologyFunctor A i).map u y = x := by
   refine ⟨(regularObject A)⟦-i⟧, cohomologyEquivHomRegularShift A i M x,
     (cohomologyEquivHomRegularShift A i ((regularObject A)⟦-i⟧)).symm (𝟙 _),
     isCompactObject_shift_regularObject A (-i), ?_⟩
@@ -308,15 +309,15 @@ carried onto `x`.
 The object is `E' = E ⊕ A[-i]`, with the morphism naming `x` on the second summand; the class is
 the one named by the second coprojection. -/
 theorem exists_isCompactObject_comp_eq_cohomologyFunctor_map_eq
-    {M E : derivedCategory.{u, u, u} A} (hE : IsCompactObject.{u} E) (u : E ⟶ M) (i : ℤ)
+    {M E : derivedCategory.{u, u, u} A} (hE : CategoryTheory.IsCompactObject.{u} E) (u : E ⟶ M) (i : ℤ)
     (x : (cohomologyFunctor A i).obj M) :
     ∃ (E' : derivedCategory.{u, u, u} A) (f : E ⟶ E') (u' : E' ⟶ M)
       (y : (cohomologyFunctor A i).obj E'),
-      IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ (cohomologyFunctor A i).map u' y = x := by
+      CategoryTheory.IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ (cohomologyFunctor A i).map u' y = x := by
   refine ⟨E ⊞ (regularObject A)⟦-i⟧, biprod.inl,
     biprod.desc u (cohomologyEquivHomRegularShift A i M x),
     (cohomologyEquivHomRegularShift A i (E ⊞ (regularObject A)⟦-i⟧)).symm biprod.inr,
-    isCompactObject_biprod hE (isCompactObject_shift_regularObject A (-i)), biprod.inl_desc _ _, ?_⟩
+    CategoryTheory.isCompactObject_biprod hE (isCompactObject_shift_regularObject A (-i)), biprod.inl_desc _ _, ?_⟩
   refine (cohomologyEquivHomRegularShift A i M).injective ?_
   rw [cohomologyEquivHomRegularShift_naturality, Equiv.apply_symm_apply, biprod.inr_desc]
 
@@ -333,10 +334,10 @@ Together with `DifferentialGradedModule.exists_isCompactObject_cohomologyFunctor
 the inductive step of the construction of a system of compact objects approximating `M`, which is
 the content of the implication (2) ⇒ (1) of Tag 0CRM. -/
 theorem exists_isCompactObject_comp_eq_cohomologyFunctor_map_eq_zero
-    {M E : derivedCategory.{u, u, u} A} (hE : IsCompactObject.{u} E) (u : E ⟶ M) (i : ℤ)
+    {M E : derivedCategory.{u, u, u} A} (hE : CategoryTheory.IsCompactObject.{u} E) (u : E ⟶ M) (i : ℤ)
     (y : (cohomologyFunctor A i).obj E) (hy : (cohomologyFunctor A i).map u y = 0) :
     ∃ (E' : derivedCategory.{u, u, u} A) (f : E ⟶ E') (u' : E' ⟶ M),
-      IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ (cohomologyFunctor A i).map f y = 0 := by
+      CategoryTheory.IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ (cohomologyFunctor A i).map f y = 0 := by
   have hcu : cohomologyEquivHomRegularShift A i E y ≫ u = 0 := by
     rw [← cohomologyEquivHomRegularShift_naturality, hy,
       cohomologyEquivHomRegularShift_zero]
@@ -346,10 +347,11 @@ theorem exists_isCompactObject_comp_eq_cohomologyFunctor_map_eq_zero
     Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
   obtain ⟨u', hu'⟩ := Pretriangulated.Triangle.yoneda_exact₂ _ hT u hcu
   refine ⟨E', f, u',
-    isCompactObject_obj₃ _ hT (isCompactObject_shift_regularObject A (-i)) hE, hu'.symm, ?_⟩
+    CategoryTheory.isCompactObject_obj₃ _ hT (isCompactObject_shift_regularObject A (-i)) hE, hu'.symm, ?_⟩
   refine (cohomologyEquivHomRegularShift A i E').injective ?_
   rw [cohomologyEquivHomRegularShift_naturality, hcf, cohomologyEquivHomRegularShift_zero]
 
 end DifferentialGradedModule
 
 end
+end Stacks

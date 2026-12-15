@@ -133,9 +133,10 @@ appear only as arguments.
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
@@ -259,8 +260,9 @@ theorem pullbackObj_ext {C : Type w} [Category.{v} C] {F G H : Cᵒᵖ ⥤ Type 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The second components of two equal pairs agree**, after the canonical identification of
 the two fibre products their first components define. This is the converse of
@@ -269,7 +271,7 @@ theorem RestrictionPair.lift_eq_of_eq {X Z Q : AlgebraicSpaces B S hS} {x : X �
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p q : RestrictionPair B S hS x z T} (h : p = q) :
     p.lift = (pullback.congrHom (congrArg RestrictionPair.base h) rfl).hom ≫ q.lift := by
   subst h
-  rw [pullback.congrHom_rfl, Category.id_comp]
+  rw [CategoryTheory.Limits.pullback.congrHom_rfl, Category.id_comp]
 
 /-- **The pair at a scheme-valued point of a restriction of scalars, restricted along a morphism
 of the site.** -/
@@ -332,7 +334,7 @@ noncomputable abbrev RestrictionPair.ofFibrePair (g : X' ⟶ X) (hg : g ≫ x = 
     (q : RestrictionPair B S hS (p.fibreTotalMap g) p.fibreBaseMap T) :
     RestrictionPair B S hS x' z T where
   base := q.base ≫ p.base
-  lift := (pullbackBaseChangeIso p.base z.hom q.base).inv ≫ q.lift ≫ pullback.snd p.lift g.hom
+  lift := (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫ q.lift ≫ pullback.snd p.lift g.hom
   over := by
     have hx : g.hom ≫ x.hom = x'.hom := congrArg (fun k : X' ⟶ Z => k.hom) hg
     have h1 : q.lift ≫ pullback.fst p.lift g.hom =
@@ -342,7 +344,7 @@ noncomputable abbrev RestrictionPair.ofFibrePair (g : X' ⟶ X) (hg : g ≫ x = 
       rw [← hx, ← Category.assoc (pullback.snd p.lift g.hom), ← pullback.condition,
         Category.assoc, ← Category.assoc q.lift, h1, p.over]
     rw [Category.assoc, Category.assoc, h2]
-    exact pullbackBaseChangeIso_inv_snd p.base z.hom q.base
+    exact CategoryTheory.Limits.pullbackBaseChangeIso_inv_snd p.base z.hom q.base
 
 /-- The first component of `AlgebraicGeometry.Space.RestrictionPair.ofFibrePair`. -/
 @[simp]
@@ -359,7 +361,7 @@ theorem RestrictionPair.ofFibrePair_lift (g : X' ⟶ X) (hg : g ≫ x = x')
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (q : RestrictionPair B S hS (p.fibreTotalMap g) p.fibreBaseMap T) :
     (p.ofFibrePair g hg q).lift =
-      (pullbackBaseChangeIso p.base z.hom q.base).inv ≫
+      (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫
         q.lift ≫ pullback.snd p.lift g.hom := rfl
 
 /-- **`AlgebraicGeometry.Space.RestrictionPair.ofFibrePair` commutes with base change.** The
@@ -380,16 +382,16 @@ theorem RestrictionPair.isPullbackAlong_ofFibrePair (g : X' ⟶ X) (hg : g ≫ x
     rw [Category.comp_id, hbase']
   obtain ⟨m, hm₁, hm₂⟩ : ∃ m : pullback (q'.base ≫ p.base) z.hom ⟶ pullback (q.base ≫ p.base) z.hom,
       m ≫ pullback.fst _ _ = pullback.fst _ _ ≫ f ∧ m ≫ pullback.snd _ _ = pullback.snd _ _ :=
-    ⟨pullback.map _ _ _ _ f (𝟙 Z.obj) (𝟙 Q.obj) hm₀ (by simp), pullback.map_fst _ _ _ _ _ _ _ _ _,
-      by rw [pullback.map_snd, Category.comp_id]⟩
+    ⟨pullback.map _ _ _ _ f (𝟙 Z.obj) (𝟙 Q.obj) hm₀ (by simp), CategoryTheory.Limits.pullback.map_fst _ _ _ _ _ _ _ _ _,
+      by rw [CategoryTheory.Limits.pullback.map_snd, Category.comp_id]⟩
   refine ⟨hbase', ?_⟩
   simp only [RestrictionPair.ofFibrePair_base]
   refine ⟨m, hm₁, hm₂, ?_⟩
-  have hnat := pullbackBaseChangeIso_inv_naturality p.base z.hom q.base q'.base f c₀ hc₁ hc₂
+  have hnat := CategoryTheory.Limits.pullbackBaseChangeIso_inv_naturality p.base z.hom q.base q'.base f c₀ hc₁ hc₂
     m hm₁ hm₂
   rw [hlift]
   simp only [Category.assoc]
-  rw [← Category.assoc (pullbackBaseChangeIso p.base z.hom q'.base).inv c₀, hnat]
+  rw [← Category.assoc (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q'.base).inv c₀, hnat]
   simp only [Category.assoc]
 
 /-- **The pairs of `AlgebraicGeometry.Space.RestrictionPair.ofFibrePair` are compatible with the
@@ -450,14 +452,14 @@ theorem RestrictionPair.postcomp_ofFibrePair (g : X' ⟶ X) (hg : g ≫ x = x')
       pullback.snd q.base (pullback.fst p.base z.hom) := q.over
   set m := pullback.map (q.base ≫ p.base) z.hom p.base z.hom q.base (𝟙 Z.obj) (𝟙 Q.obj)
     (by simp) (by simp) with hm
-  have key : ((pullbackBaseChangeIso p.base z.hom q.base).inv ≫
+  have key : ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫
         q.lift ≫ pullback.snd p.lift g.hom) ≫ g.hom = m ≫ p.lift := by
     rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc q.lift, h1,
-      snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom q.base, Category.assoc,
+      CategoryTheory.Limits.snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom q.base, Category.assoc,
       Iso.inv_hom_id_assoc]
   refine RestrictionPair.eq_restrict_of_isPullbackAlong (f := q.base)
-    ⟨rfl, m, pullback.map_fst _ _ _ _ _ _ _ _ _,
-      (pullback.map_snd _ _ _ _ _ _ _ _ _).trans (Category.comp_id _), key⟩
+    ⟨rfl, m, CategoryTheory.Limits.pullback.map_fst _ _ _ _ _ _ _ _ _,
+      (CategoryTheory.Limits.pullback.map_snd _ _ _ _ _ _ _ _ _).trans (Category.comp_id _), key⟩
 
 /-- **The square of the fibre data commutes.** The projection of `Res_{Z_U/U}(W)` to `U`
 followed by the given point of `Res_{Z/Q}(X)` is
@@ -479,7 +481,7 @@ theorem restrictionOfScalarsFibreMap_comp (g : X' ⟶ X) (hg : g ≫ x = x')
     rw [(p.fibreSections g).projection_pairEquiv T.unop v,
       (restrictionOfScalars B S hS x z).pairEquiv_app p.point
         (yonedaEquiv ((p.fibreSections g).pairEquiv T.unop v).base),
-      yoneda_map_yonedaEquiv, RestrictionPair.pairEquiv_point]
+      CategoryTheory.yoneda_map_yonedaEquiv, RestrictionPair.pairEquiv_point]
   rw [hl, (restrictionOfScalarsMap g hg z).property T.unop
       ((restrictionOfScalarsFibreMap g hg p).app T v),
     pairEquiv_restrictionOfScalarsFibreMap, RestrictionPair.postcomp_ofFibrePair]
@@ -516,10 +518,10 @@ theorem RestrictionPair.toFibrePair_condition (g : X' ⟶ X) (hg : g ≫ x = x')
     (r : RestrictionPair B S hS x' z T)
     (h : RestrictionPair.postcomp g hg r = RestrictionPair.restrict c p) :
     pullback.snd c (pullback.fst p.base z.hom) ≫ p.lift =
-      ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+      ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
         (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.lift) ≫ g.hom := by
   rw [Category.assoc, Category.assoc, p.lift_comp_eq_of_postcomp_eq g hg c r h,
-    Iso.inv_hom_id_assoc, snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom c, Category.assoc]
+    Iso.inv_hom_id_assoc, CategoryTheory.Limits.snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom c, Category.assoc]
 
 /-- **A pair of `Res_{Z/Q}(X')` lifting the base change of the given pair is a section of
 `W_T → Z_T`.** This is the inverse of `AlgebraicGeometry.Space.RestrictionPair.ofFibrePair`: the
@@ -535,7 +537,7 @@ noncomputable abbrev RestrictionPair.toFibrePair (g : X' ⟶ X) (hg : g ≫ x = 
   base := c
   lift :=
     pullback.lift (pullback.snd c (pullback.fst p.base z.hom))
-      ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+      ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
         (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.lift)
       (p.toFibrePair_condition g hg c r h)
   over := pullback.lift_fst _ _ _
@@ -559,9 +561,9 @@ theorem RestrictionPair.ofFibrePair_toFibrePair (g : X' ⟶ X) (hg : g ≫ x = x
     r = p.ofFibrePair g hg (p.toFibrePair g hg c r h) := by
   refine RestrictionPair.ext_of_base_eq (p.base_eq_of_postcomp_eq g hg c r h) ?_
   change r.lift = (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).hom ≫
-      (pullbackBaseChangeIso p.base z.hom c).inv ≫
+      (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).inv ≫
         pullback.lift (pullback.snd c (pullback.fst p.base z.hom))
-            ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+            ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
               (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.lift)
             (p.toFibrePair_condition g hg c r h) ≫
           pullback.snd p.lift g.hom
@@ -580,10 +582,10 @@ theorem RestrictionPair.toFibrePair_ofFibrePair (g : X' ⟶ X) (hg : g ≫ x = x
   have hlift : (p.toFibrePair g hg q.base (p.ofFibrePair g hg q)
       (p.postcomp_ofFibrePair g hg q)).lift = q.lift := by
     refine pullback.hom_ext ((pullback.lift_fst _ _ _).trans q.over.symm) ?_
-    rw [pullback.lift_snd, RestrictionPair.ofFibrePair_lift, pullback.congrHom_rfl_inv,
+    rw [pullback.lift_snd, RestrictionPair.ofFibrePair_lift, CategoryTheory.Limits.pullback.congrHom_rfl_inv,
       Category.id_comp, Iso.hom_inv_id_assoc]
   exact RestrictionPair.ext_of_base_eq rfl
-    (hlift.trans (by rw [pullback.congrHom_rfl, Category.id_comp]))
+    (hlift.trans (by rw [CategoryTheory.Limits.pullback.congrHom_rfl, Category.id_comp]))
 
 /-- **The comparison morphism from `Res_{Z_U/U}(W)` to the fibre product of `Res_{Z/Q}(X')` and
 `U` over `Res_{Z/Q}(X)`.** -/
@@ -672,7 +674,7 @@ instance isIso_fibreComparison (g : X' ⟶ X) (hg : g ≫ x = x')
           (restrictionOfScalars B S hS x z).pairEquiv_app p.point _,
           RestrictionPair.pairEquiv_point]
       refine ⟨((p.fibreSections g).pairEquiv T).symm (p.toFibrePair g hg _ _ hpair), ?_⟩
-      refine pullbackObj_ext p.point (restrictionOfScalarsMap g hg z).val _ y ?_ ?_
+      refine CategoryTheory.Limits.pullbackObj_ext p.point (restrictionOfScalarsMap g hg z).val _ y ?_ ?_
       · rw [hfst, (p.fibreSections g).projection_pairEquiv, Equiv.apply_symm_apply,
           RestrictionPair.toFibrePair_base, yonedaEquiv_yoneda_map]
       · rw [hsnd]
@@ -728,7 +730,7 @@ file. The first two conclusions of Stacks 05YD with nothing carried are
 
 The stability of "étale" under base change is *not* among what is carried: it is
 `AlgebraicGeometry.Space.isEtale_of_isPullback`, Stacks 03FU. -/
-abbrev IsFibreSectionsAlgebraicEtale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFibreSectionsAlgebraicEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' X Z Q : AlgebraicSpaces B S hS} (g : X' ⟶ X) (z : Z ⟶ Q) : Prop :=
   IsEtale B S hS g.hom → IsFiniteLocallyFree B S hS z →
     ∀ (U : BigFppfOver B S hS) (ZU W : AlgebraicSpaces B S hS)
@@ -756,7 +758,7 @@ the import graph; the conclusions of Stacks 05YD and 05Y5 with nothing carried a
 
 The assertion is premised on the hypotheses of the last sentence of Stacks 05YD: `g` is étale and
 surjective and `z` is finite locally free. -/
-abbrev IsFibreSectionsSurjective (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFibreSectionsSurjective (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' X Z Q : AlgebraicSpaces B S hS} (g : X' ⟶ X) (z : Z ⟶ Q) : Prop :=
   IsEtale B S hS g.hom → IsSurjective B S hS g.hom → IsFiniteLocallyFree B S hS z →
     ∀ (U : BigFppfOver B S hS) (ZU W : AlgebraicSpaces B S hS)
@@ -928,3 +930,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

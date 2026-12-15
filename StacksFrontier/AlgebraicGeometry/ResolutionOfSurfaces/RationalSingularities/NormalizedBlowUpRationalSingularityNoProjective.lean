@@ -45,11 +45,13 @@ proved over those two inputs.
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -66,16 +68,16 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_le
     (h0AXF : LerayFirstCohomologyExact A)
     (h02KH : FlatBaseChangeFirstCohomologyVanishing.{u})
  :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X),
       letI := hX
-      NormalizedBlowUpSeq (Spec (.of A)) X f ∧ IsModification f ∧
+      NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) X f ∧ IsModification f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           DefinesRationalSingularity (X.presheaf.stalk x) := by
   classical
   have hNoethA : IsNoetherianRing A := hNagata.isNoetherianRing
-  have hSpecNormal : IsNormal (Spec (.of A)) :=
+  have hSpecNormal : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hNagataSpec : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
+  have hNagataSpec : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
   -- Step 1: a normal modification of maximal first-cohomology length.
   obtain ⟨X₀, hX₀, f₀, hf₀, hmax⟩ := exists_maximal_length_normal_modification A hReduction
   -- Step 2: dominate it by a sequence of normalized blowups at closed points.
@@ -88,7 +90,7 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_le
       Module.length A (firstCohomologyAsBaseModule W g) := by
     refine (Module.length_le_of_injective φ₀ hφ₀).trans_eq ?_
     exact congrArg (fun k => Module.length A (firstCohomologyAsBaseModule W k)) hcomm
-  have hWmax : ∀ (Y : Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ Spec (.of A)), IsModification p →
+  have hWmax : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsModification p →
       Module.length A (firstCohomologyAsBaseModule Y p) ≤
         Module.length A (firstCohomologyAsBaseModule W g) :=
     fun Y hY p hp => (hmax Y hY p hp).trans htransfer
@@ -99,8 +101,8 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_le
   obtain ⟨-, hNoethLocW, -, hProperW⟩ := hseq.properties hNagataSpec
   have := hNoethLocW
   have := hProperW
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
-  have hNoethW : IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have hNoethW : AlgebraicGeometry.IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
   refine ⟨W, g, hWnormal, hseq, hgmod, ?_⟩
   -- Rational singularities at the closed points.
   intro x hx Y hY p hp
@@ -109,8 +111,8 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_le
   have hemb := (GlueingNearPoint.puncturedOpen hx).isOpen.isOpenEmbedding_subtypeVal
   have : NoetherianSpace (GlueingNearPoint.puncturedOpen hx).toScheme :=
     hemb.isEmbedding.noetherianSpace
-  have hqc : QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
-    quasiCompact_of_noetherianSpace_source _
+  have hqc : AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
+    AlgebraicGeometry.quasiCompact_of_noetherianSpace_source _
   have hfp : FinitePresentation p := by
     have := hp.isProper
     have : IsDomain ↥(W.presheaf.stalk x) := hWnormal.stalk_isDomain x
@@ -146,7 +148,7 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_le
       modification' := hX'mod
       normal := hWnormal }
   obtain ⟨G⟩ := T.nonempty_generatingSections_rightDerived_one_pushforward
-  have hzero : IsZero (((Scheme.Modules.pushforward g').rightDerived 1).obj
+  have hzero : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward g').rightDerived 1).obj
       (SheafOfModules.unit X'.ringCatSheaf)) :=
     @isZero_of_generatingSections_of_subsingleton_sections _ _ G (hφzero hsurj)
   -- flat base change transports the vanishing to `Y`
@@ -163,9 +165,9 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_re
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hReduction : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X),
       letI := hX
-      NormalizedBlowUpSeq (Spec (.of A)) X f ∧ IsModification f ∧
+      NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) X f ∧ IsModification f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           DefinesRationalSingularity (X.presheaf.stalk x) :=
   have : IsNoetherianRing A := hNagata.isNoetherianRing
@@ -175,3 +177,4 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_of_re
 end
 
 end AlgebraicGeometry
+end Stacks

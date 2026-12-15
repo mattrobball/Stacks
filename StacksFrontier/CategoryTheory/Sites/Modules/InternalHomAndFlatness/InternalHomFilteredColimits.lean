@@ -95,7 +95,7 @@ theorem colimitPost_naturality (D : K ⥤ M) {H₀ H₁ : M ⥤ M} (β : H₀ �
 
 /-- A functor exhibited pointwise as the kernel of a map between two functors that preserve
 `K`-colimits preserves the `K`-colimit of `D`, provided `K`-colimits in `M` are left exact. -/
-theorem isIso_colimitPost_of_isKernel [Balanced M]
+theorem isIso_colimitPost_of_isKernel [CategoryTheory.Balanced M]
     [Functor.PreservesZeroMorphisms (colim : (K ⥤ M) ⥤ M)]
     (D : K ⥤ M) {H₀ H₁ H₂ : M ⥤ M} (β : H₀ ⟶ H₁) (α : H₁ ⟶ H₂)
     (hw : ∀ G, β.app G ≫ α.app G = 0)
@@ -181,9 +181,9 @@ theorem internalHomNatLeft_add
   apply _root_.SheafOfModules.hom_ext
   apply _root_.PresheafOfModules.hom_ext
   intro V
-  have hrestr : (_root_.restrFun O.obj V.unop).map (f + g).val =
-      (_root_.restrFun O.obj V.unop).map f.val +
-        (_root_.restrFun O.obj V.unop).map g.val := by
+  have hrestr : (restrFun O.obj V.unop).map (f + g).val =
+      (restrFun O.obj V.unop).map f.val +
+        (restrFun O.obj V.unop).map g.val := by
     ext; rfl
   ext a
   exact (congrArg (fun φ => φ ≫ a) hrestr).trans (Preadditive.add_comp _ _ _ _ _ _)
@@ -231,7 +231,7 @@ local instance essentiallySmallSite_filteredColimits : EssentiallySmall.{u} C :=
 
 /-- Abelian presheaves on a site essentially small in the module universe are sheafifiable. -/
 local instance hasSheafifyAbelian_filteredColimits : HasSheafify J AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, u, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, u, u} J
 
 /-- On a site essentially small in the module universe the maps inverted by sheafification of
 abelian presheaves are exactly the locally bijective ones. -/
@@ -243,14 +243,14 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] (O : Sheaf 
 
 open Stacks.AlgebraicGeometry.InternalHomLocalKernel
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
+attribute [local instance] monoidalCategorySheafTensor
 
 /-- Internal Hom out of the unit sheaf of modules is the identity functor. -/
 noncomputable def unitInternalHomNatIso :
     internalHomSecondFunctor.{u, u, u, u} J O
         (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) ≅ 𝟭 _ :=
   eqToIso (congrArg (internalHomSecondFunctor.{u, u, u, u} J O)
-      (_root_.SheafOfModules.tensorUnit_sheafTensor O).symm) ≪≫
+      (tensorUnit_sheafTensor O).symm) ≪≫
     unitSheafInternalHomNatIso O
 
 variable (I : Type u) [Finite I]
@@ -524,7 +524,7 @@ theorem isIso_colimitPost_of_presentation
 
 /-! ### Restriction to a localized site -/
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- Restricting the internal Hom sheaf `Hom_O(F, -)` to the localized site over `U` gives the
 internal Hom sheaf `Hom_{O|_U}(F|_U, -)` of the restrictions, naturally in the target. -/

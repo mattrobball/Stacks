@@ -44,10 +44,11 @@ a point descends to an identity near its image.
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules (underlyingRingSheaf inverseImageModule
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingSheaf inverseImageModule
   inverseImageModuleUnit inverseImageRingHom inverseImageAdjunction)
 
 universe u
@@ -534,3 +535,4 @@ end LiftSquare
 end Deformation.ToposThickening
 
 end
+end Stacks

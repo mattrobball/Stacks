@@ -32,15 +32,17 @@ analogues in which the morphism is surjective, so that every set of points lies 
 * [Stacks Project, Tag 0467](https://stacks.math.columbia.edu/tag/0467)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Z' : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS Z.obj Z.property}
 
 /-- Every set of points lies in the image of a surjective morphism. -/
@@ -131,3 +133,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

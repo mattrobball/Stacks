@@ -33,24 +33,26 @@ the simplicial identities behind the Alexander–Whitney chain map.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 open scoped Simplicial
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- The value of a subinterval inclusion at a vertex, as a natural number. -/
 public lemma subinterval_apply_val {n : ℕ} (j l : ℕ) (hjl : j + l ≤ n) (i : Fin (l + 1)) :
-    ((subinterval j l hjl).toOrderHom i : ℕ) = (i : ℕ) + j := rfl
+    ((SimplexCategory.subinterval j l hjl).toOrderHom i : ℕ) = (i : ℕ) + j := rfl
 
 /-- The value of a coface map at a vertex, as a natural number. -/
 public lemma δ_apply_val {n : ℕ} (i : Fin (n + 2)) (k : Fin (n + 1)) :
-    (((δ i).toOrderHom k : Fin (n + 2)) : ℕ) =
+    (((SimplexCategory.δ i).toOrderHom k : Fin (n + 2)) : ℕ) =
       if (k : ℕ) < (i : ℕ) then (k : ℕ) else (k : ℕ) + 1 :=
   apply_ite Fin.val (k.castSucc < i) k.castSucc k.succ
 
 /-- The front face with as many vertices as the target is the identity. -/
-public lemma subinterval_zero_self (n : ℕ) (hn : 0 + n ≤ n) : subinterval 0 n hn = 𝟙 ⦋n⦌ := by
+public lemma subinterval_zero_self (n : ℕ) (hn : 0 + n ≤ n) : SimplexCategory.subinterval 0 n hn = 𝟙 ⦋n⦌ := by
   ext x : 3
   refine Fin.val_injective ?_
   rw [subinterval_apply_val]
@@ -61,9 +63,9 @@ vertex of `⦋a + 1⦌` with the same index as `i`, the composite of the front f
 `δ i` is `δ j` followed by the longer front face `⦋a + 1⦌ ⟶ ⦋n + 1⦌`. -/
 public lemma subinterval_zero_comp_δ_of_le {n a : ℕ} (hn : 0 + a ≤ n) (hn' : 0 + (a + 1) ≤ n + 1)
     (i : Fin (n + 2)) (j : Fin (a + 2)) (hij : (i : ℕ) = (j : ℕ)) :
-    subinterval 0 a hn ≫ δ i = δ j ≫ subinterval 0 (a + 1) hn' := by
+    SimplexCategory.subinterval 0 a hn ≫ SimplexCategory.δ i = SimplexCategory.δ j ≫ SimplexCategory.subinterval 0 (a + 1) hn' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   have hx : (x : ℕ) ≤ a := x.is_le
   rw [δ_apply_val, subinterval_apply_val, subinterval_apply_val, δ_apply_val]
@@ -73,9 +75,9 @@ public lemma subinterval_zero_comp_δ_of_le {n a : ℕ} (hn : 0 + a ≤ n) (hn' 
 front face `⦋a⦌ ⟶ ⦋n⦌` with `δ i` is the front face `⦋a⦌ ⟶ ⦋n + 1⦌`. -/
 public lemma subinterval_zero_comp_δ_of_lt {n a : ℕ} (hn : 0 + a ≤ n) (hn' : 0 + a ≤ n + 1)
     (i : Fin (n + 2)) (hi : a < (i : ℕ)) :
-    subinterval 0 a hn ≫ δ i = subinterval 0 a hn' := by
+    SimplexCategory.subinterval 0 a hn ≫ SimplexCategory.δ i = SimplexCategory.subinterval 0 a hn' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   have hx : (x : ℕ) ≤ a := x.is_le
   rw [δ_apply_val, subinterval_apply_val, subinterval_apply_val]
@@ -86,9 +88,9 @@ starting vertex: for `i ≤ a` the composite of the back face `⦋b⦌ ⟶ ⦋n�
 `δ i` is the back face `⦋b⦌ ⟶ ⦋n + 1⦌` starting at `a + 1`. -/
 public lemma subinterval_comp_δ_of_le {n a b : ℕ} (hn : a + b ≤ n) (hn' : a + 1 + b ≤ n + 1)
     (i : Fin (n + 2)) (hi : (i : ℕ) ≤ a) :
-    subinterval a b hn ≫ δ i = subinterval (a + 1) b hn' := by
+    SimplexCategory.subinterval a b hn ≫ SimplexCategory.δ i = SimplexCategory.subinterval (a + 1) b hn' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   rw [δ_apply_val, subinterval_apply_val, subinterval_apply_val]
   split_ifs <;> omega
@@ -98,9 +100,9 @@ vertex of `⦋b + 1⦌` of index `i - a`, the composite of the back face `⦋b�
 with `δ i` is `δ k` followed by the longer back face `⦋b + 1⦌ ⟶ ⦋n + 1⦌` starting at `a`. -/
 public lemma subinterval_comp_δ_of_lt {n a b : ℕ} (hn : a + b ≤ n) (hn' : a + (b + 1) ≤ n + 1)
     (i : Fin (n + 2)) (k : Fin (b + 2)) (hik : (i : ℕ) = (k : ℕ) + a) :
-    subinterval a b hn ≫ δ i = δ k ≫ subinterval a (b + 1) hn' := by
+    SimplexCategory.subinterval a b hn ≫ SimplexCategory.δ i = SimplexCategory.δ k ≫ SimplexCategory.subinterval a (b + 1) hn' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   rw [δ_apply_val, subinterval_apply_val, subinterval_apply_val, δ_apply_val]
   split_ifs <;> omega
@@ -108,9 +110,9 @@ public lemma subinterval_comp_δ_of_lt {n a b : ℕ} (hn : a + b ≤ n) (hn' : a
 /-- The last coface map of `⦋a + 1⦌` shortens a front face by one vertex. -/
 public lemma δ_last_comp_subinterval_zero {m a : ℕ} (hm : 0 + (a + 1) ≤ m) (hm' : 0 + a ≤ m)
     (j : Fin (a + 2)) (hj : (j : ℕ) = a + 1) :
-    δ j ≫ subinterval 0 (a + 1) hm = subinterval 0 a hm' := by
+    SimplexCategory.δ j ≫ SimplexCategory.subinterval 0 (a + 1) hm = SimplexCategory.subinterval 0 a hm' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   have hx : (x : ℕ) ≤ a := x.is_le
   rw [subinterval_apply_val, δ_apply_val, subinterval_apply_val,
@@ -120,12 +122,13 @@ public lemma δ_last_comp_subinterval_zero {m a : ℕ} (hm : 0 + (a + 1) ≤ m) 
 vertex forward by one. -/
 public lemma δ_zero_comp_subinterval {m a b : ℕ} (hm : a + (b + 1) ≤ m) (hm' : a + 1 + b ≤ m)
     (k : Fin (b + 2)) (hk : (k : ℕ) = 0) :
-    δ k ≫ subinterval a (b + 1) hm = subinterval (a + 1) b hm' := by
+    SimplexCategory.δ k ≫ SimplexCategory.subinterval a (b + 1) hm = SimplexCategory.subinterval (a + 1) b hm' := by
   ext x : 3
-  simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
+  simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply]
   refine Fin.val_injective ?_
   rw [subinterval_apply_val, δ_apply_val, subinterval_apply_val,
     ite_eq_right (show ¬ (x : ℕ) < (k : ℕ) by omega)]
   omega
 
 end SimplexCategory
+end Stacks

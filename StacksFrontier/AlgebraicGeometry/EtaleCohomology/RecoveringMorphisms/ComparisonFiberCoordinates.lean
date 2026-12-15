@@ -44,21 +44,23 @@ functions is `AlgebraicGeometry.comparisonRingHom`.
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibre of the representable sheaf of an affine chart -/
 
 /-- The inverse of the stalk-comparison equivalence sends a lift `u` to the germ of the identity
 section. -/
 private theorem yonedaCompEtaleStalkPresheafFunctorIso_app_toEquiv_symm (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S) (V : SmallEtale B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S) (V : SmallEtale B S hS)
     (u : (geometricPointSitePoint B S hS s).fiber.obj V) :
     ((yonedaCompEtaleStalkPresheafFunctorIso B S hS s).app V).toEquiv.symm u =
       (geometricPointSitePoint B S hS s).toPresheafFiber V u
@@ -71,8 +73,8 @@ private theorem yonedaCompEtaleStalkPresheafFunctorIso_app_toEquiv_symm (B : Big
 
 section Source
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  [IsAffine S] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(S, ⊤)}
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  [AlgebraicGeometry.IsAffine S] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(S, ⊤)}
 
 /-- **The solution attached to a lift of a geometric point is the tuple of germs of the coordinate
 functions.**  Under
@@ -88,7 +90,7 @@ germ to `u`, `Stacks.EtaleCohomology.representableIsoSolutionPresheaf` carries t
 tuple of coordinate functions, and
 `AlgebraicGeometry.geometricFiberSolutionsDesc_toPresheafFiber` takes germs coordinatewise. -/
 theorem geometricPointFiberEquivEtaleLocalSolutions_coe (V : SmallEtale B S hS)
-    [IsAffine ((SmallEtale.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V)]
     (pres : StandardPresentationOver ((SmallEtale.toScheme B S hS).obj V)
       (schemeStructureHom B S hS V) P)
     (u : (geometricPointSitePoint B S hS s).fiber.obj V) (i : Fin n) :
@@ -112,7 +114,7 @@ theorem geometricPointFiberEquivEtaleLocalSolutions_coe (V : SmallEtale B S hS)
       (schemeStructureHom B S hS V) P pres
       (homEquivOver B S hS V V (CategoryStruct.id V))).val i = _
   rw [homOverEquivSolutions_apply_coe, homEquivOver_apply_coe, CategoryTheory.Functor.map_id,
-    Scheme.Hom.id_appTop, Category.comp_id]
+    AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id]
   rfl
 
 end Source
@@ -123,7 +125,7 @@ section BaseChange
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine Y.obj] [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine Y.obj] [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
 
 /-- **The solution attached to a lift of a geometric point of `X` to `X ×_Y V` is the tuple of
@@ -183,3 +185,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

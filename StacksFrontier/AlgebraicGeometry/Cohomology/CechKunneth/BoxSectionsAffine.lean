@@ -138,7 +138,7 @@ theorem restrictFunctorIsoPullback_app_hom_inv [Algebra Γ(S, c.base) Γ(X, c.le
     [Algebra Γ(S, c.base) Γ(Y, c.right)]
     (hl : ofHom (algebraMap Γ(S, c.base) Γ(X, c.left)) = c.leftHom)
     (hr : ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right)) = c.rightHom)
-    (M : (pullback a b).Modules)
+    (M : (Limits.pullback a b).Modules)
     (y : Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M, ⊤)) :
     Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback ((c.specIso hl hr).inv ≫ c.ι)).app M).hom ⊤
@@ -157,7 +157,7 @@ theorem injective_restrictFunctorIsoPullback_app_inv [Algebra Γ(S, c.base) Γ(X
     [Algebra Γ(S, c.base) Γ(Y, c.right)]
     (hl : ofHom (algebraMap Γ(S, c.base) Γ(X, c.left)) = c.leftHom)
     (hr : ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right)) = c.rightHom)
-    (M : (pullback a b).Modules) :
+    (M : (Limits.pullback a b).Modules) :
     Function.Injective (Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback ((c.specIso hl hr).inv ≫ c.ι)).app M).inv ⊤) :=
   injective_hom_app_of_iso
@@ -171,7 +171,7 @@ theorem bijective_boxSectionOfTensor [Algebra Γ(S, c.base) Γ(X, c.left)]
     (hr : ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right)) = c.rightHom)
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
     Function.Bijective (c.boxSectionOfTensor hl hr F G) :=
-  ⟨(c.injective_restrictFunctorIsoPullback_app_inv hl hr (externalTensorProduct a b F G)).comp
+  ⟨(c.injective_restrictFunctorIsoPullback_app_inv hl hr (AlgebraicGeometry.externalTensorProduct a b F G)).comp
     (c.boxSectionsEquiv hl hr F G).symm.injective, c.boxSectionOfTensor_surjective hl hr F G⟩
 
 end Stacks.FibreProductAffineChart.Chart
@@ -404,7 +404,7 @@ identification of `Γ(Spec Γ(A), ℱ) ⊗_{Γ(S)} Γ(Spec Γ(B), 𝒢)` after `
 theorem restrict_boxMap_app [F.IsQuasicoherent] [G.IsQuasicoherent]
     (y : (sectionsK X (baseRingHom ψ a) F).obj (op Z.fst) ⊗[k]
       (sectionsK Y (baseRingHom ψ b) G).obj (op Z.snd)) :
-    (externalTensorProduct a b F G).presheaf.map
+    (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
         (homOfLE (image_topChart a b Z hA hB).le).op (((boxMap ψ a b F G).app (op Z)).hom y) =
       (topChart a b Z hA hB).boxSectionOfTensor (topChart_hl a b Z hA hB)
         (topChart_hr a b Z hA hB) F G (toChartTensor ψ a b F G Z hA hB y) := by
@@ -417,7 +417,7 @@ theorem restrict_boxMap_app [F.IsQuasicoherent] [G.IsQuasicoherent]
       ((image_topChart a b Z hA hB).le.trans (boxOpen_le_fst a b Z))
       ((image_topChart a b Z hA hB).le.trans (boxOpen_le_snd a b Z)) s t).symm
   | add y y' hy hy' =>
-    refine ((congrArg ((externalTensorProduct a b F G).presheaf.map
+    refine ((congrArg ((AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
       (homOfLE (image_topChart a b Z hA hB).le).op)
       (map_add ((boxMap ψ a b F G).app (op Z)).hom y y')).trans (map_add _ _ _)).trans ?_
     refine (congrArg₂ (· + ·) hy hy').trans ?_
@@ -430,19 +430,19 @@ map `Γ(A, ℱ) ⊗_k Γ(B, 𝒢) ⟶ Γ(pr₁⁻¹A ∩ pr₂⁻¹B, ℱ ⊠ �
 theorem bijective_boxMap_app (hψ : Function.Bijective ψ) [F.IsQuasicoherent]
     [G.IsQuasicoherent] (hA : IsAffineOpen Z.fst) (hB : IsAffineOpen Z.snd) :
     Function.Bijective ((boxMap ψ a b F G).app (op Z)).hom := by
-  have hρ := bijective_presheaf_map_of_le_of_le (externalTensorProduct a b F G)
+  have hρ := bijective_presheaf_map_of_le_of_le (AlgebraicGeometry.externalTensorProduct a b F G)
     (image_topChart a b Z hA hB).le (image_topChart a b Z hA hB).ge
   have hβ := (topChart a b Z hA hB).bijective_boxSectionOfTensor (topChart_hl a b Z hA hB)
     (topChart_hr a b Z hA hB) F G
   refine ⟨fun y y' h => ?_, fun w => ?_⟩
-  · have h' := congrArg ((externalTensorProduct a b F G).presheaf.map
+  · have h' := congrArg ((AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
       (homOfLE (image_topChart a b Z hA hB).le).op) h
     have e := (restrict_boxMap_app ψ a b F G Z hA hB y).symm.trans
       (h'.trans (restrict_boxMap_app ψ a b F G Z hA hB y'))
     exact (ofChartTensor_toChartTensor ψ a b F G Z hA hB hψ y).symm.trans
       ((congrArg (ofChartTensor ψ a b F G Z hA hB hψ) (hβ.1 e)).trans
         (ofChartTensor_toChartTensor ψ a b F G Z hA hB hψ y'))
-  · obtain ⟨z, hz⟩ := hβ.2 ((externalTensorProduct a b F G).presheaf.map
+  · obtain ⟨z, hz⟩ := hβ.2 ((AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
       (homOfLE (image_topChart a b Z hA hB).le).op w)
     exact ⟨ofChartTensor ψ a b F G Z hA hB hψ z,
       hρ.1 ((restrict_boxMap_app ψ a b F G Z hA hB _).trans

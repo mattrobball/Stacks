@@ -111,9 +111,10 @@ than as the kernel subobject: that is what makes the two prescribed maps `c` and
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe v u w v₂ u₂ v₃ u₃
 
@@ -805,3 +806,4 @@ end NaiveCotangent
 end Deformation.ToposThickening
 
 end
+end Stacks

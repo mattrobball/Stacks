@@ -49,9 +49,10 @@ nothing is chosen out of the existence statement `Crystalline.exists_forall_isPA
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -184,3 +185,4 @@ theorem pAdicLevelTransition_comp {k m e : ℕ} (hk : IsPAdicLevel I γ p k)
 end Crystalline
 
 end
+end Stacks

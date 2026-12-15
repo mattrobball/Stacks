@@ -54,18 +54,20 @@ universe, the smallness of the directed sets of Stacks 07XL.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SK, essential surjectivity, under the convention of Section 70.2**, in the form
 `AlgebraicGeometry.Space.ModelsDescendUnderConvention`. -/
@@ -185,7 +187,7 @@ sets of Stacks 07XL. -/
 @[stacks 0D1I "over the big fppf site of an arbitrary base scheme `S`; the source's `Sch_fppf` is \
 `S = Spec(ℤ)`"]
 theorem isLimitPreserving_cartesianProperFlatFiberedCategory
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
       (cartesianProperFlatFiberedCategory B S hS) :=
   isLimitPreserving_cartesianProperFlatFiberedCategory_of_descent B S hS
@@ -198,3 +200,4 @@ theorem isLimitPreserving_cartesianProperFlatFiberedCategory
 end AlgebraicGeometry
 
 end
+end Stacks

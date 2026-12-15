@@ -397,7 +397,7 @@ lemma hasRightDerivedFunctor_of_isGrothendieckAbelian {A B : Type*} [Category* A
     [IsGrothendieckAbelian.{w₃} A] (F : A ⥤ B) [F.Additive] :
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0}
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     Stacks.Cohomology.Localization.enoughKInjectives).1

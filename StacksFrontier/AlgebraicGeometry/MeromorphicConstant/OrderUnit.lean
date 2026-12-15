@@ -34,7 +34,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.MeromorphicConstant
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- At a point `z` of coheight one, the order homomorphism `X.ordHom z hz` is the order
 homomorphism `Ring.ordFrac` of the local ring at `z`. -/

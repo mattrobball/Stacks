@@ -30,6 +30,7 @@ smooth curve can be made separating by choosing `u` separating.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -121,3 +122,4 @@ theorem finite_aeval_sub_pow_of_finite {t₀ : R} (hfin : (aeval t₀ : K[X] →
   exact RingHom.IsIntegral.to_finite hint hft
 
 end Polynomial
+end Stacks

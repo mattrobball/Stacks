@@ -24,15 +24,17 @@ source chart. Restricting to an open and its preimage keeps the square cartesian
 morphism finite; `e` stays the only point over `η`, and its residue field does not change.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of `X` under a point of the open restriction `openChart U O` of an étale chart `U`
 is the point under its image in `U`. -/
@@ -86,10 +88,10 @@ theorem mono_fieldMorphism_openChart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         change _root_.AlgebraicGeometry.IsOpenImmersion
           ((BigFppfOver.toScheme B S hS).map (openSubHom _ O))
         rw [toScheme_map_openSubHom]
-        exact Scheme.Opens.instIsOpenImmersionι _
+        exact AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι _
       rw [CommRingCat.ofHom_hom]
-      exact (inferInstance : Mono (Spec.map
-        (Scheme.Hom.residueFieldMap ((BigFppfOver.toScheme B S hS).map d'.g) x)))
+      exact (inferInstance : Mono (AlgebraicGeometry.Spec.map
+        (AlgebraicGeometry.Scheme.Hom.residueFieldMap ((BigFppfOver.toScheme B S hS).map d'.g) x)))
     exact (BigFppfOver.toScheme B S hS).mono_of_mono_map this
   rw [← Category.comp_id (fieldMorphism B S hS X _), ← hk₂]
   infer_instance
@@ -103,7 +105,7 @@ theorem exists_finite_affine_chartDiagram_free {Z Y : AlgebraicSpaces B S hS}
     (L : Modules.{u, u} B S hS Y.obj Y.property) (hL : IsInvertibleModule (B := B) Y L) :
     ∃ (d : ChartDiagram B S hS Z.obj Y.obj g.hom) (e : chartScheme d.V),
       IsPullback d.U.obj.hom (yoneda.map d.g) g.hom d.V.obj.hom ∧
-      IsAffine (chartScheme d.V) ∧ IsAffine (chartScheme d.U) ∧
+      AlgebraicGeometry.IsAffine (chartScheme d.V) ∧ AlgebraicGeometry.IsAffine (chartScheme d.U) ∧
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map d.g) ∧
       chartSchemeToPoints B S hS Y.obj d.V e = η ∧
       (∀ e' : chartScheme d.V, chartSchemeToPoints B S hS Y.obj d.V e' = η → e' = e) ∧
@@ -137,11 +139,11 @@ theorem exists_finite_affine_chartDiagram_free {Z Y : AlgebraicSpaces B S hS}
   refine ⟨d, e, hpb, isAffine_chartScheme_openChart_basicOpen B S hS Y.obj d₀.V hV₀ h, ?_, ?_,
     ?_, ?_, mono_fieldMorphism_openChart B S hS d₀.V O e hmono₀, ⟨eM, hcompat, hbij⟩⟩
   · have hO' : O' = (chartScheme d₀.U).basicOpen
-        (((BigFppfOver.toScheme B S hS).map d₀.g).appTop h) := Scheme.preimage_basicOpen _ _
-    exact (show IsAffineOpen O' from hO' ▸ (isAffineOpen_top _).basicOpen _)
+        (((BigFppfOver.toScheme B S hS).map d₀.g).appTop h) := AlgebraicGeometry.Scheme.preimage_basicOpen _ _
+    exact (show AlgebraicGeometry.IsAffineOpen O' from hO' ▸ (AlgebraicGeometry.isAffineOpen_top _).basicOpen _)
   · change _root_.AlgebraicGeometry.IsFinite (B.inclusion.map (openSubSchemeHomOfRestrict d₀.g O))
     rw [inclusion_map_openSubSchemeHomOfRestrict]
-    have key : ∀ {X' Y' : Scheme.{u}} (f : X' ⟶ Y') [_root_.AlgebraicGeometry.IsFinite f]
+    have key : ∀ {X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ Y') [_root_.AlgebraicGeometry.IsFinite f]
         (U : Y'.Opens), _root_.AlgebraicGeometry.IsFinite (f ∣_ U) := fun _ _ => inferInstance
     exact @key _ _ _ hfin₀ O
   · exact (hpts e).trans he₀
@@ -152,3 +154,4 @@ theorem exists_finite_affine_chartDiagram_free {Z Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

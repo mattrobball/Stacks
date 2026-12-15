@@ -432,7 +432,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.QcqsBaseChange
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 open Stacks.EtaleCohomology.QcqsLimitCohomology
@@ -484,7 +484,7 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] [IsAffine T] in
 quasi-compact: the projection `Y_i ⟶ Z_i` is quasi-compact and `Z_i` is affine, hence a
 quasi-compact scheme. -/
 instance compactSpace_baseChange_obj [QuasiCompact X.hom] (i : Iᵒᵖ) :
-    CompactSpace ((baseChange T X Z).obj i) :=
+    CompactSpace ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) :=
   haveI : CompactSpace ((Z.obj i).left : Scheme.{u}) := inferInstance
   @QuasiCompact.compactSpace_of_compactSpace _ _ _ (quasiCompact_baseChange_fst T X Z i) _
 
@@ -497,14 +497,14 @@ applies to it. The descent of cohomology along such a cover is the hypothesis `h
 main statement and is not performed here. -/
 theorem exists_finite_affine_cover_level [QuasiCompact X.hom]
     (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (hD : ∀ i, B.Contains ((baseChange T X Z).obj i)) (i : Iᵒᵖ) :
+    (hD : ∀ i, B.Contains ((BaseChangeAlgebraSystem.baseChange T X Z).obj i)) (i : Iᵒᵖ) :
     ∃ (K : Type u) (_ : Finite K)
-      (V : K → AlgebraicGeometry.SmallAffineEtale B ((baseChange T X Z).obj i) (hD i)),
-      ∀ x : ((baseChange T X Z).obj i : Scheme.{u}), ∃ (k : K)
+      (V : K → AlgebraicGeometry.SmallAffineEtale B ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) (hD i)),
+      ∀ x : ((BaseChangeAlgebraSystem.baseChange T X Z).obj i : Scheme.{u}), ∃ (k : K)
         (y : (AlgebraicGeometry.SmallAffineEtale.toScheme B
-          ((baseChange T X Z).obj i) (hD i)).obj (V k)),
-        (structMap B ((baseChange T X Z).obj i) (hD i) (V k)).base y = x :=
-  exists_finite_jointlySurjective_smallAffineEtale B ((baseChange T X Z).obj i) (hD i)
+          ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) (hD i)).obj (V k)),
+        (structMap B ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) (hD i) (V k)).base y = x :=
+  exists_finite_jointlySurjective_smallAffineEtale B ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) (hD i)
 
 /-! ### Stacks 03Q6 at the source's generality on `X`, over a chart
 
@@ -514,9 +514,9 @@ changes exists for an arbitrary `X` over an affine `T`, the transitions being af
 statement over an arbitrary object of a level.
 -/
 
-variable (cY : Cone (baseChange T X Z)) (hcY : IsLimit cY)
+variable (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (hcY : IsLimit cY)
   (B : AlgebraicGeometry.BigEtaleSite.{u})
-  (hD : ∀ i, B.Contains ((baseChange T X Z).obj i)) (hY : B.Contains cY.pt)
+  (hD : ∀ i, B.Contains ((BaseChangeAlgebraSystem.baseChange T X Z).obj i)) (hY : B.Contains cY.pt)
   (F : InverseSystemOfFiniteSites.AbelianSheafSystem.{u, u, u + 1, u + 1}
     (bcSysGen T X Z cY hcY B hD hY))
   (𝒢 : Sheaf (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck Ab.{u + 1})
@@ -550,7 +550,7 @@ def etaleCohomologyColimit_baseChange_qcqs_isColimit
       (bcToLimitSmallGen T X Z cY hcY B hD hY) (bcToLimitSmallGen_transition T X Z cY hcY B hD hY)
       (bcPrecoverageGen T X Z cY hcY B hD hY) F 𝒢 ι i W p) :
     IsColimit E.cocone :=
-  etaleCohomologyColimit_isColimit.{u, u} (baseChange T X Z) cY B hD hY hcY F 𝒢 ι hcolim i W p E
+  etaleCohomologyColimit_isColimit.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY F 𝒢 ι hcolim i W p E
 
 /-! ### Stacks 03Q6 at a qcqs `X` with no terminality hypothesis
 
@@ -595,11 +595,11 @@ theorem isZero_rightDerivedΓ_colimitSheaf_baseChange_qcqs
   isZero_rightDerivedΓ_of_pointwise_injective.{u, u, u + 1}
     (bcSysGen T X Z cY hcY B hD hY) (bcToLimitSmallGen T X Z cY hcY B hD hY)
     (bcToLimitSmallGen_transition T X Z cY hcY B hD hY)
-    (toLimitSmall_obj_descends.{u, u} (baseChange T X Z) cY B hD hY hcY)
-    (toLimitSmall_hom_descends.{u, u} (baseChange T X Z) cY B hD hY hcY)
-    (toLimitSmall_hom_eventually_eq.{u, u} (baseChange T X Z) cY B hD hY hcY)
+    (toLimitSmall_obj_descends.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY)
+    (toLimitSmall_hom_descends.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY)
+    (toLimitSmall_hom_eventually_eq.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY)
     (bcPrecoverageGen T X Z cY hcY B hD hY)
-    (mem_limitSitePrecoverage_iff.{u, u} (baseChange T X Z) cY B hD hY hcY)
+    (mem_limitSitePrecoverage_iff.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY)
     F hF 𝒢 ι hcolim hcech p hp
 
 /-! ### Terminality of the chart, carried, and why it is not the Cech descent
@@ -713,7 +713,7 @@ def qcqsHdLimit_of_isTerminal
     (((sheafSections (bcPrecoverageGen T X Z cY hcY B hD hY).toGrothendieck Ab.{u + 1}).obj
         (op ((bcToLimitSmallGen T X Z cY hcY B hD hY i).obj W))).rightDerived p) ≅
       raisedAffineEtaleCohomologyFunctor B cY.pt hY p :=
-  rightDerivedSectionsLimitTerminalIso.{u, u} (baseChange T X Z) cY B hY _ hW p
+  rightDerivedSectionsLimitTerminalIso.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hY _ hW p
 
 /-- **The carried descent at a level, discharged for a terminal chart.** If the transition image of
 the chart `W` at the level `A.left` is terminal there then `hdLevel` holds at `A`, in every degree
@@ -723,8 +723,8 @@ def qcqsHdLevel_of_isTerminal (A : Over i)
     (hW : IsTerminal (((bcSysGen T X Z cY hcY B hD hY).u A.hom).obj W)) :
     (((sheafSections ((bcSysGen T X Z cY hcY B hD hY).J A.left) Ab.{u + 1}).obj
         (op (((bcSysGen T X Z cY hcY B hD hY).u A.hom).obj W))).rightDerived p) ≅
-      levelCohomologyFunctor (baseChange T X Z) cY B hD hY hcY A.left p :=
-  rightDerivedSectionsLevelTerminalIso.{u, u} (baseChange T X Z) cY B hD hY hcY A.left _ hW p
+      levelCohomologyFunctor (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left p :=
+  rightDerivedSectionsLevelTerminalIso.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left _ hW p
 
 /-- **Stacks 03Q6 for a quasi-compact quasi-separated `X ⟶ Spec A`, with the carried descent
 discharged from terminality of the chart.** This is
@@ -803,14 +803,14 @@ def qcqsDiagramObjIsoEtaleCohomology
     (A : Over i)
     (hdLevel : (((sheafSections ((bcSysGen T X Z cY hcY B hD hY).J A.left) Ab.{u + 1}).obj
         (op (((bcSysGen T X Z cY hcY B hD hY).u A.hom).obj W))).rightDerived p) ≅
-      levelCohomologyFunctor (baseChange T X Z) cY B hD hY hcY A.left p) :
+      levelCohomologyFunctor (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left p) :
     E.diagram.obj (op A) ≅
       (Stacks.EtaleCohomology.etaleCohomologyFunctor B
-          ⟨levelScheme (baseChange T X Z) cY B hD hY hcY A.left,
-            hD (levelIndex (baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
-        ((levelToSmallEtale (baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
+          ⟨levelScheme (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left,
+            hD (levelIndex (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
+        ((levelToSmallEtale (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
   E.objIso A ≪≫
-    (hdLevel ≪≫ levelCohomologyFunctorIsoEtaleCohomology.{u, u} (baseChange T X Z) cY B hD hY hcY
+    (hdLevel ≪≫ levelCohomologyFunctorIsoEtaleCohomology.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY
       A.left p).app (F.obj A.left)
 
 /-- **Every group of the cohomology diagram of Stacks 03Q6 at a qcqs `X` is an etale cohomology
@@ -837,14 +837,14 @@ def qcqsDiagramObjIsoEtaleCohomology'
     (A : Over i)
     (hdLevel : (((sheafSections ((bcSysGen T X Z cY hcY B hD hY).J A.left) Ab.{u + 1}).obj
         (op (((bcSysGen T X Z cY hcY B hD hY).u A.hom).obj W))).rightDerived p) ≅
-      levelCohomologyFunctor (baseChange T X Z) cY B hD hY hcY A.left p) :
+      levelCohomologyFunctor (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left p) :
     E.diagram.obj (op A) ≅
       (Stacks.EtaleCohomology.etaleCohomologyFunctor B
-          ⟨levelScheme (baseChange T X Z) cY B hD hY hcY A.left,
-            hD (levelIndex (baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
-        ((levelToSmallEtale (baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
+          ⟨levelScheme (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left,
+            hD (levelIndex (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
+        ((levelToSmallEtale (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
   E.objIso A ≪≫
-    (hdLevel ≪≫ levelCohomologyFunctorIsoEtaleCohomology'.{u, u} (baseChange T X Z) cY B hD hY hcY
+    (hdLevel ≪≫ levelCohomologyFunctorIsoEtaleCohomology'.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY
       A.left p).app (F.obj A.left)
 
 /-- **Every group of the cohomology diagram of Stacks 03Q6 at a qcqs `X` is an etale cohomology
@@ -867,9 +867,9 @@ def qcqsDiagramObjIsoEtaleCohomology_of_isTerminal
     (hW : IsTerminal (((bcSysGen T X Z cY hcY B hD hY).u A.hom).obj W)) :
     E.diagram.obj (op A) ≅
       (Stacks.EtaleCohomology.etaleCohomologyFunctor B
-          ⟨levelScheme (baseChange T X Z) cY B hD hY hcY A.left,
-            hD (levelIndex (baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
-        ((levelToSmallEtale (baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
+          ⟨levelScheme (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left,
+            hD (levelIndex (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left)⟩ p).obj
+        ((levelToSmallEtale (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY A.left).obj (F.obj A.left)) :=
   qcqsDiagramObjIsoEtaleCohomology' T X Z cY hcY B hD hY F 𝒢 ι i W p E A
     (qcqsHdLevel_of_isTerminal T X Z cY hcY B hD hY i W p A hW)
 

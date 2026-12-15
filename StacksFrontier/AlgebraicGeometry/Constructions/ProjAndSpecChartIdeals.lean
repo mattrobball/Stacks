@@ -46,12 +46,12 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
 /-- The ring map `σ : A → (B[1/ψ f])₀`, `a ↦ a⁽⁰⁾ / 1`. -/
-abbrev chartSigma (f : A) : A →+* Away (grading 𝒜) (psi 𝒜 f) :=
+abbrev chartSigma (f : A) : A →+* Away (Truncation.grading 𝒜) (psi 𝒜 f) :=
   ProjAndSpec.awayFromBase (truncationConeData 𝒜) (psi 𝒜 f)
 
 /-- The ring map `τ : (B[1/ψ f])₀ → (A[1/f])₀` induced by `τ : B → A` (the target is written
 `A_{(τ ψ f)}`, and `τ (ψ f) = f`). -/
-abbrev chartTau (f : A) : Away (grading 𝒜) (psi 𝒜 f) →+* Away 𝒜 (tau 𝒜 (psi 𝒜 f)) :=
+abbrev chartTau (f : A) : Away (Truncation.grading 𝒜) (psi 𝒜 f) →+* Away 𝒜 (tau 𝒜 (psi 𝒜 f)) :=
   Away.map (tau 𝒜) (psi 𝒜 f)
 
 variable {𝒜}
@@ -67,7 +67,7 @@ theorem awayToLocalization_chartSigma (a : A) :
     awayToLocalization 𝒜 (chartSigma 𝒜 f a) = algebraMap A (Localization.Away f) a := by
   rw [awayToLocalization, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply]
   change Localization.awayLift ((algebraMap A (Localization.Away f)).comp (forgetDegree 𝒜))
-    (psi 𝒜 f) _ (Localization.mk ((sigma 𝒜 a : grading 𝒜 0) : TruncationRing 𝒜) 1) = _
+    (psi 𝒜 f) _ (Localization.mk ((sigma 𝒜 a : Truncation.grading 𝒜 0) : TruncationRing 𝒜) 1) = _
   rw [Localization.mk_one_eq_algebraMap]
   refine (IsLocalization.Away.lift_eq (psi 𝒜 f) _ _).trans ?_
   rw [RingHom.comp_apply, coe_sigma_eq_degElt, forgetDegree_degElt]
@@ -81,9 +81,9 @@ theorem awayFrac_pow (k : ℕ) (a : A) (n : ℕ) :
 
 /-- The fraction `a⁽ᵏᵈ⁾ / (ψ f)ᵏ` written with `HomogeneousLocalization.Away.mk`. -/
 theorem awayElt_eq_away_mk (hf : f ∈ 𝒜 d) (k : ℕ) (a : A) (ha : a ∈ truncation 𝒜 (k * d))
-    (h : degElt 𝒜 (k * d) a ha ∈ grading 𝒜 (k • d)) :
+    (h : degElt 𝒜 (k * d) a ha ∈ Truncation.grading 𝒜 (k • d)) :
     awayElt 𝒜 d hf k a ha =
-      Away.mk (grading 𝒜) (GradedRingHom.map_mem (psi 𝒜) hf) k (degElt 𝒜 (k * d) a ha) h :=
+      Away.mk (Truncation.grading 𝒜) (GradedRingHom.map_mem (psi 𝒜) hf) k (degElt 𝒜 (k * d) a ha) h :=
   congrArg HomogeneousLocalization.mk
     (HomogeneousLocalization.NumDenSameDeg.ext _ (nsmul_eq_mul k d).symm rfl rfl)
 
@@ -91,7 +91,7 @@ theorem awayElt_eq_away_mk (hf : f ∈ 𝒜 d) (k : ℕ) (a : A) (ha : a ∈ tru
 theorem exists_pow_mul_proj_eq_zero_of_chartTau_eq_zero (hf : f ∈ 𝒜 d) (k : ℕ) (a : A)
     (ha : a ∈ truncation 𝒜 (k * d)) (h0 : chartTau 𝒜 f (awayElt 𝒜 d hf k a ha) = 0) :
     ∃ N : ℕ, f ^ N * GradedRing.proj 𝒜 (k * d) a = 0 := by
-  have hmem : degElt 𝒜 (k * d) a ha ∈ grading 𝒜 (k • d) := by
+  have hmem : degElt 𝒜 (k * d) a ha ∈ Truncation.grading 𝒜 (k • d) := by
     rw [smul_eq_mul]
     exact degElt_mem_grading 𝒜 _ a ha
   rw [awayElt_eq_away_mk hf k a ha hmem, chartTau, Away.map_mk] at h0
@@ -120,7 +120,7 @@ theorem map_irrelevant_le_ker_chartTau (f : A) :
 /-- **(2) `σ(f)` is a nonzerodivisor of `(B[1/g])₀`**, for `f ∈ A_d` and `g = ψ(f)`. -/
 @[stacks 0EKF "(2): σ(f) is a nonzerodivisor of (B[1/g])₀, g = ψ(f)"]
 theorem chartSigma_self_mem_nonZeroDivisors (hf : f ∈ 𝒜 d) :
-    chartSigma 𝒜 f f ∈ nonZeroDivisors (Away (grading 𝒜) (psi 𝒜 f)) := by
+    chartSigma 𝒜 f f ∈ nonZeroDivisors (Away (Truncation.grading 𝒜) (psi 𝒜 f)) := by
   refine mem_nonZeroDivisors_iff_right.mpr fun x hx => ?_
   have hinj := awayToLocalization_injective 𝒜 d hf
   have h1 := congrArg (awayToLocalization 𝒜 (f := f)) hx
@@ -153,7 +153,7 @@ theorem span_chartSigma_self_eq_map_span (hf : f ∈ 𝒜 d) :
 
 /-- An element of `Ker(τ)` is a fraction `c⁽ᵉᵈ⁾ / (ψ f)ᵉ` with `c ∈ A_{≥ ed + 1}`. -/
 theorem exists_awayElt_of_mem_ker_chartTau (hf : f ∈ 𝒜 d)
-    {x : Away (grading 𝒜) (psi 𝒜 f)} (hx : x ∈ RingHom.ker (chartTau 𝒜 f)) :
+    {x : Away (Truncation.grading 𝒜) (psi 𝒜 f)} (hx : x ∈ RingHom.ker (chartTau 𝒜 f)) :
     ∃ (e : ℕ) (c : A) (hc : c ∈ truncation 𝒜 (e * d)), c ∈ truncation 𝒜 (e * d + 1) ∧
       x = awayElt 𝒜 d hf e c hc := by
   obtain ⟨k, a, ha, rfl⟩ := awayElt_surjective 𝒜 d hf x
@@ -228,9 +228,9 @@ end Five
 `0(D₊(f)) = V(σ(f)) ⊆ D₊(g)` set theoretically, the complement in `D₊(g)` of `D₊(σ(f) g)`. -/
 @[stacks 0EKF "0(D₊(f)) = V(σ(f)) ⊆ D₊(g) set theoretically, g = ψ(f)"]
 theorem range_zeroSection_inter_basicOpen (f : A) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    Set.range (zeroSection 𝒜) ∩ (Proj.basicOpen (grading 𝒜) (psi 𝒜 f) : Set _) =
-      (Proj.basicOpen (grading 𝒜) (psi 𝒜 f) : Set _) \
-        (Proj.basicOpen (grading 𝒜) (((sigma 𝒜 f : grading 𝒜 0) : TruncationRing 𝒜) *
+    Set.range (zeroSection 𝒜) ∩ (Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f) : Set _) =
+      (Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f) : Set _) \
+        (Proj.basicOpen (Truncation.grading 𝒜) (((sigma 𝒜 f : Truncation.grading 𝒜 0) : TruncationRing 𝒜) *
           psi 𝒜 f) : Set _) := by
   rw [range_zeroSection, ← openUInL_inf_basicOpen 𝒜 f d hf hd]
   ext y

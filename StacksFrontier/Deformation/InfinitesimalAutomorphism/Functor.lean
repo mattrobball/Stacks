@@ -44,12 +44,13 @@ and the homomorphism API directly.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The automorphism functor of an object in a cofibered category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 /-- A choice of pushforward of `x` along every arrow with source `p.obj x`.
@@ -354,3 +355,4 @@ public instance automorphismFunctorObjGroup
 end
 
 end Deformation
+end Stacks

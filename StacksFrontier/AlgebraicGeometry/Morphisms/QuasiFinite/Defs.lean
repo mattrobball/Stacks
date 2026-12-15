@@ -59,16 +59,18 @@ characterizations above together with a reassociation of the conjunction.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory hiding IsDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is quasi-finite at `x` if it is of finite type at `x` and its
 stalk map at `x` is quasi-finite. -/
 @[stacks 01TD "part (1)"]
-public abbrev quasiFiniteAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
+public abbrev quasiFiniteAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
   AlgebraicGeometry.finiteTypeAt f x ∧ f.QuasiFiniteAt x
 
 /-- Quasi-finiteness at a point is equivalently witnessed on compatible affine
@@ -76,7 +78,7 @@ neighbourhoods by a finite-type ring map which is quasi-finite at the correspond
 prime. -/
 @[stacks 01TD "part (1), affine-neighbourhood characterization"]
 public theorem quasiFiniteAt_iff_exists_affineOpens
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     quasiFiniteAt f x ↔
       ∃ (U : S.affineOpens) (V : X.affineOpens) (hxV : x ∈ V.val)
         (hVU : V.val ≤ f ⁻¹ᵁ U.val),
@@ -92,12 +94,12 @@ public theorem quasiFiniteAt_iff_exists_affineOpens
     let p := (U.property.primeIdealOf ⟨f x, hVU hxV⟩).asIdeal
     let q := (V.property.primeIdealOf ⟨x, hxV⟩).asIdeal
     have : q.LiesOver p :=
-      ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U.val U.property V.val V.property hVU
+      ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U.val U.property V.val V.property hVU
           hxV).asIdeal).symm⟩
     let _ := Localization.AtPrime.algebraOfLiesOver p q
     let _ := hqf
     exact (RingHom.QuasiFinite.respectsIso.arrow_mk_iso_iff
-      (IsAffineOpen.arrowStalkMapIso f U.val U.property V.val V.property hVU hxV)).mpr
+      (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U.val U.property V.val V.property hVU hxV)).mpr
       (RingHom.quasiFinite_algebraMap.mpr (Algebra.QuasiFinite.of_restrictScalars
         Γ(S, U.val) (Localization.AtPrime p) (Localization.AtPrime q)))
 
@@ -112,7 +114,7 @@ add_to_stacks 01TD "the quasi-compact condition in part (3)"
 
 /-- Finite type at a point, unfolded to its affine-neighbourhood form. -/
 private lemma finiteTypeAt_iff_exists_affineOpens
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     AlgebraicGeometry.finiteTypeAt f x ↔
       ∃ (U : S.affineOpens) (V : X.affineOpens) (_ : x ∈ V.val)
         (hVU : V.val ≤ f ⁻¹ᵁ U.val),
@@ -129,24 +131,24 @@ private lemma finiteType_stableUnderCompositionWithLocalizationAwaySource :
 /-- A morphism is quasi-finite at every point exactly when it is locally of finite type
 and locally quasi-finite. -/
 @[stacks 01TD "part (2), pointwise characterization"]
-public theorem forall_quasiFiniteAt_iff {X S : Scheme.{u}} (f : X ⟶ S) :
+public theorem forall_quasiFiniteAt_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     (∀ x, quasiFiniteAt f x) ↔
       (AlgebraicGeometry.LocallyOfFiniteType f ∧
         AlgebraicGeometry.LocallyQuasiFinite f) := by
   constructor
   · intro h
-    have hft : LocallyOfFiniteType f :=
-      (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+    have hft : AlgebraicGeometry.LocallyOfFiniteType f :=
+      (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
         finiteType_stableUnderCompositionWithLocalizationAwaySource).mpr
         (fun x ↦ (finiteTypeAt_iff_exists_affineOpens f x).mp (h x).1)
-    refine ⟨hft, locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr ?_⟩
+    refine ⟨hft, AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr ?_⟩
     intro y
     rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
     rintro ⟨x, (rfl : f x = y)⟩
     change IsOpen ({⟨x, by simp⟩} : Set (f ⁻¹' {f x}))
-    simpa only [Set.image_singleton, Scheme.Hom.asFiber, Homeomorph.apply_symm_apply]
+    simpa only [Set.image_singleton, AlgebraicGeometry.Scheme.Hom.asFiber, Homeomorph.apply_symm_apply]
       using (f.fiberHomeo (f x)).isOpen_image.mpr
-        (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (h x).2)
+        (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (h x).2)
   · rintro ⟨hft, hqf⟩ x
     exact ⟨finiteTypeAt_of_locallyOfFiniteType f x, f.quasiFiniteAt x⟩
 
@@ -154,22 +156,22 @@ public theorem forall_quasiFiniteAt_iff {X S : Scheme.{u}} (f : X ⟶ S) :
 quasi-finiteness or by discreteness of every set-theoretic fiber. -/
 @[stacks 01TD "part (3), fiber characterization"]
 public theorem quasiFinite_conditions_iff_isDiscrete_fibers
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧ LocallyQuasiFinite f) ↔
-      ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧ AlgebraicGeometry.LocallyQuasiFinite f) ↔
+      ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧
         ∀ s, IsDiscrete (f ⁻¹' {s})) :=
   and_congr_right fun h ↦
     have := h.1
-    locallyQuasiFinite_iff_isDiscrete_preimage_singleton
+    AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton
 
 /-- A morphism is quasi-finite, that is of finite type with every point isolated in its fiber,
 exactly when it is locally quasi-finite, that is quasi-finite at every point, and
 quasi-compact. -/
 @[stacks 01TJ "quasi-finite as in Tag 01TD (3), locally quasi-finite as in Tag 01TD (2)"]
 public theorem quasiFinite_conditions_iff_forall_quasiFiniteAt_and_quasiCompact
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧ ∀ s, IsDiscrete (f ⁻¹' {s})) ↔
-      ((∀ x, quasiFiniteAt f x) ∧ QuasiCompact f) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧ ∀ s, IsDiscrete (f ⁻¹' {s})) ↔
+      ((∀ x, quasiFiniteAt f x) ∧ AlgebraicGeometry.QuasiCompact f) := by
   rw [forall_quasiFiniteAt_iff, ← quasiFinite_conditions_iff_isDiscrete_fibers, and_right_comm]
 
 /-- The ring-map condition `FiniteType ∧ QuasiFinite` defining quasi-finite ring maps is stable
@@ -183,37 +185,37 @@ private lemma finiteType_and_quasiFinite_stableUnderCompositionWithLocalizationA
       RingHom.QuasiFinite.holdsForLocalizationAway).left S r f hf.2⟩
 
 /-- Local quasi-finiteness, as a single morphism property. -/
-private abbrev locallyQuasiFiniteConditions : MorphismProperty Scheme.{u} :=
-  @LocallyOfFiniteType ⊓ @LocallyQuasiFinite
+private abbrev locallyQuasiFiniteConditions : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.LocallyQuasiFinite
 
-private instance : HasRingHomProperty locallyQuasiFiniteConditions
-    (fun f ↦ RingHom.FiniteType f ∧ RingHom.QuasiFinite f) := HasRingHomProperty.inf
+private instance : AlgebraicGeometry.HasRingHomProperty locallyQuasiFiniteConditions
+    (fun f ↦ RingHom.FiniteType f ∧ RingHom.QuasiFinite f) := AlgebraicGeometry.HasRingHomProperty.inf
 
 /-- **Stacks Project, Tag 01TK.** Local quasi-finiteness can be checked on all pairs of affine
 opens, on open coverings of the target and of the preimages, or on affine such coverings; on
 affine opens it is the condition that the ring map be quasi-finite, that is of finite type and
 quasi-finite at every prime. -/
 @[stacks 01TK "equivalence of (1), (2), (3) and (4)"]
-public theorem locallyQuasiFinite_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
+public theorem locallyQuasiFinite_conditions_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List.TFAE [
-      LocallyOfFiniteType f ∧ LocallyQuasiFinite f,
+      AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.LocallyQuasiFinite f,
       ∀ (V : S.affineOpens) (U : X.affineOpens) (e : U.val ≤ f ⁻¹ᵁ V.val),
         (f.appLE V U e).hom.FiniteType ∧ (f.appLE V U e).hom.QuasiFinite,
       ∃ 𝒱 : Set S.Opens, sSup 𝒱 = ⊤ ∧ ∀ V ∈ 𝒱, ∃ 𝒰 : Set X.Opens, sSup 𝒰 = f ⁻¹ᵁ V ∧
         ∀ U ∈ 𝒰, ∃ e : U ≤ f ⁻¹ᵁ V,
-          LocallyOfFiniteType (f.resLE V U e) ∧ LocallyQuasiFinite (f.resLE V U e),
+          AlgebraicGeometry.LocallyOfFiniteType (f.resLE V U e) ∧ AlgebraicGeometry.LocallyQuasiFinite (f.resLE V U e),
       ∃ 𝒱 : Set S.affineOpens, (⨆ V ∈ 𝒱, V.val) = ⊤ ∧ ∀ V ∈ 𝒱, ∃ 𝒰 : Set X.affineOpens,
         (⨆ U ∈ 𝒰, U.val) = f ⁻¹ᵁ V.val ∧ ∀ U ∈ 𝒰, ∃ e : U.val ≤ f ⁻¹ᵁ V.val,
           (f.appLE V U e).hom.FiniteType ∧ (f.appLE V U e).hom.QuasiFinite] := by
-  have : locallyQuasiFiniteConditions.RespectsRight @IsOpenImmersion :=
-    have := HasRingHomProperty.respects_isOpenImmersion (P := locallyQuasiFiniteConditions)
+  have : locallyQuasiFiniteConditions.RespectsRight @AlgebraicGeometry.IsOpenImmersion :=
+    have := AlgebraicGeometry.HasRingHomProperty.respects_isOpenImmersion (P := locallyQuasiFiniteConditions)
       finiteType_and_quasiFinite_stableUnderCompositionWithLocalizationAwaySource
     inferInstance
   tfae_have 1 → 2 := fun hf V U e ↦
-    HasRingHomProperty.appLE locallyQuasiFiniteConditions f hf V U e
+    AlgebraicGeometry.HasRingHomProperty.appLE locallyQuasiFiniteConditions f hf V U e
   tfae_have 2 → 4 := by
     intro h
-    refine ⟨Set.univ, iSup_univ.trans (iSup_affineOpens_eq_top S), fun V _ ↦
+    refine ⟨Set.univ, iSup_univ.trans (AlgebraicGeometry.iSup_affineOpens_eq_top S), fun V _ ↦
       ⟨{U | U.val ≤ f ⁻¹ᵁ V.val}, le_antisymm (iSup₂_le fun U hU ↦ hU) ?_,
         fun U hU ↦ ⟨hU, h V U hU⟩⟩⟩
     intro x hx
@@ -223,7 +225,7 @@ public theorem locallyQuasiFinite_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ 
       ⟨⟨U, hU⟩, TopologicalSpace.Opens.mem_iSup.mpr ⟨hUV, hxU⟩⟩
   tfae_have 4 → 1 := by
     rintro ⟨𝒱, h𝒱, H⟩
-    refine (HasRingHomProperty.iff_exists_appLE (P := locallyQuasiFiniteConditions)
+    refine (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := locallyQuasiFiniteConditions)
       finiteType_and_quasiFinite_stableUnderCompositionWithLocalizationAwaySource).mpr
       fun x ↦ ?_
     obtain ⟨V, hV, hxV⟩ : ∃ V ∈ 𝒱, f x ∈ V.val := by
@@ -241,10 +243,10 @@ public theorem locallyQuasiFinite_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ 
     obtain rfl : V = ⊤ := hV
     refine ⟨{⊤}, sSup_singleton, fun U hU ↦ ?_⟩
     obtain rfl : U = ⊤ := hU
-    exact ⟨le_top, IsZariskiLocalAtSource.resLE (P := locallyQuasiFiniteConditions) _ hf⟩
+    exact ⟨le_top, AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := locallyQuasiFiniteConditions) _ hf⟩
   tfae_have 3 → 1 := by
     rintro ⟨𝒱, h𝒱, H⟩
-    refine (IsZariskiLocalAtSource.iff_exists_resLE (P := locallyQuasiFiniteConditions)).mpr
+    refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := locallyQuasiFiniteConditions)).mpr
       fun x ↦ ?_
     obtain ⟨V, hV, hxV⟩ : ∃ V ∈ 𝒱, f x ∈ V := by
       have : f x ∈ sSup 𝒱 := h𝒱 ▸ trivial
@@ -260,10 +262,11 @@ public theorem locallyQuasiFinite_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ 
 /-- **Stacks Project, Tag 01TK.** If `f` is locally quasi-finite then so is its restriction
 `U → V` to any opens `U ⊆ X`, `V ⊆ S` with `f(U) ⊆ V`. -/
 @[stacks 01TK "moreover: restriction to open subschemes"]
-public theorem locallyQuasiFinite_conditions_resLE {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : LocallyOfFiniteType f ∧ LocallyQuasiFinite f) (V : S.Opens) (U : X.Opens)
+public theorem locallyQuasiFinite_conditions_resLE {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hf : AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.LocallyQuasiFinite f) (V : S.Opens) (U : X.Opens)
     (e : U ≤ f ⁻¹ᵁ V) :
-    LocallyOfFiniteType (f.resLE V U e) ∧ LocallyQuasiFinite (f.resLE V U e) :=
-  IsZariskiLocalAtSource.resLE (P := locallyQuasiFiniteConditions) e hf
+    AlgebraicGeometry.LocallyOfFiniteType (f.resLE V U e) ∧ AlgebraicGeometry.LocallyQuasiFinite (f.resLE V U e) :=
+  AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := locallyQuasiFiniteConditions) e hf
 
 end AlgebraicGeometry
+end Stacks

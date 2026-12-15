@@ -33,20 +33,22 @@ namespace `SheafOfModules.AnyUniverse`.
 * [Stacks Project, Tag 0FPQ](https://stacks.math.columbia.edu/tag/0FPQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Functor.LaxMonoidal Functor.Monoidal
 
 universe v u w
 
 namespace SheafOfModules.AnyUniverse
+open scoped _root_.SheafOfModules
 
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
-attribute [local instance] monoidalCategory
-  symmetricCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory
 
 /-- **Module sheafification is a braided monoidal functor.**  `Mod(O)` is the localization of
 presheaves of modules at the local isomorphisms, with the localized monoidal structure, and the
@@ -91,12 +93,12 @@ theorem sheafTensorIso_braiding
         ((PresheafOfModules.sheafification (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).map
           (((Stacks.SheafOfModules.Tensor.presheafTensorBraiding R).hom.app
-            ((forget _).obj M)).app ((forget _).obj N)) =
+            ((_root_.SheafOfModules.forget _).obj M)).app ((_root_.SheafOfModules.forget _).obj N)) =
       (β_ M N).hom ≫ (sheafTensorIso R N M).hom := by
   simp only [sheafTensorIso, Iso.trans_hom, Iso.symm_hom, tensorIso_inv, μIso_hom,
     Category.assoc, Stacks.SheafOfModules.Tensor.presheafTensorBraiding,
     BraidedCategory.curriedBraidingNatIso, NatIso.ofComponents_hom_app]
-  exact braiding_conj_of_laxBraided
+  exact CategoryTheory.MonoidalCategory.braiding_conj_of_laxBraided
       (PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -114,7 +116,7 @@ theorem sheafTensorObjIso_inv_comp_sheafTensorBraiding
       ((PresheafOfModules.sheafification (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
             (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).map
           (((Stacks.SheafOfModules.Tensor.presheafTensorBraiding R).hom.app
-            ((forget _).obj M)).app ((forget _).obj N)) ≫
+            ((_root_.SheafOfModules.forget _).obj M)).app ((_root_.SheafOfModules.forget _).obj N)) ≫
         (Stacks.SheafOfModules.Tensor.sheafTensorObjIso R N M).inv :=
   ((Stacks.SheafOfModules.Tensor.sheafificationIso R).hom.naturality _).symm
 
@@ -134,11 +136,12 @@ theorem braiding_eq_sheafTensorBraiding
     (@BraidedCategory.braiding _ _ (monoidalCategorySheafTensor R)
         (symmetricCategorySheafTensor R).toBraidedCategory M N).hom =
       ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding R).hom.app M).app N :=
-  (reseatSymmetric_braiding (sheafTensorNatIso R) (unitIso R) M N).trans
-    (Iso.inv_comp_of_hom_comp_eq _ _ _ ((Category.assoc _ _ _).trans
+  (CategoryTheory.MonoidalCategory.reseatSymmetric_braiding (sheafTensorNatIso R) (unitIso R) M N).trans
+    (CategoryTheory.Iso.inv_comp_of_hom_comp_eq _ _ _ ((Category.assoc _ _ _).trans
       ((congrArg (_ ≫ ·) (sheafTensorObjIso_inv_comp_sheafTensorBraiding R M N)).trans
         (sheafTensorIso_braiding_assoc R M N _))))
 
 end SheafOfModules.AnyUniverse
 
 end
+end Stacks

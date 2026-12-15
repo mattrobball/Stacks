@@ -52,9 +52,10 @@ sign flips.
   morphism of schemes
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential
+open _root_.CategoryTheory _root_.KaehlerDifferential
 
 universe u
 
@@ -216,3 +217,4 @@ theorem deRhamDifferential_wedgeMul (p q : ℕ) (ω : ⋀[R]^p (Ω[R⁄A]))
 end KaehlerDifferential
 
 end
+end Stacks

@@ -29,17 +29,19 @@ relative `Proj`s out of which that blowup is glued.
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)] {X : AlgebraicSpaces B S hS}
 
 /-- **The blowing up of `X` along the reduced closed subspace on a closed point `z` is the
@@ -84,3 +86,4 @@ theorem exists_isBlowupAtClosedPoint (z : points B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

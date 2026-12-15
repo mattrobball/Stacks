@@ -146,28 +146,30 @@ representable algebraic space is constructed separately, with no quotient to for
 * [Stacks Project, Tag 0BGT](https://stacks.math.columbia.edu/tag/0BGT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0BGT.** A regular algebraic space is normal: a surjective étale atlas by a
 regular scheme is one by a normal scheme. -/
 @[stacks 0BGT]
-theorem isNormal_of_isRegular (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isNormal_of_isRegular (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hreg : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsRegular X)) :
+    (hreg : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X)) :
     HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal X) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal X) := by
   obtain ⟨U, f, hsurjective, hetale, hregular⟩ := hreg
-  exact ⟨U, f, hsurjective, hetale, _root_.AlgebraicGeometry.isNormal_of_isRegular _ hregular⟩
+  exact ⟨U, f, hsurjective, hetale, AlgebraicGeometry.isNormal_of_isRegular _ hregular⟩
 
 section Normality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over `S` is *normal* when the property `AlgebraicGeometry.IsNormal` of
 schemes — every local ring of the structure sheaf is a normal domain — holds étale-locally on
@@ -177,7 +179,7 @@ it in the sense of `AlgebraicGeometry.Space.HasEtaleLocalProperty`, that is on s
 This is Stacks 03E6 taken at normality, which Remark 03E7, item (7), records as a property of
 schemes local in the étale topology. -/
 abbrev IsNormal (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal X)
+  HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal X)
 
 /-- **Stacks 03E8 at normality.** An algebraic space over `S` is normal — that is, some
 surjective étale scheme chart of it is a normal scheme — exactly when the underlying scheme of
@@ -191,11 +193,11 @@ theorem isNormal_iff_forall_etale (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     IsNormal B S hS F ↔
       ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ F),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g →
-        _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj V) :=
+        AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj V) :=
   exists_atlas_iff_forall_etale B S hS F
-    (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal X) hF
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal X) hF
 
 /-- **Stacks 03E8 at normality, representable case.** A presheaf isomorphic to the one
 represented by an object of the big fppf site of `S` is a normal algebraic space exactly when
@@ -208,19 +210,19 @@ The direction that does not need locality of normality is
 theorem isNormal_iff_of_representable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (X : BigFppfOver B S hS) (e : F ≅ yoneda.obj X) :
     IsNormal B S hS F ↔
-      _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj X) :=
+      AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj X) :=
   exists_atlas_iff_of_representable B S hS F
-    (fun Y : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal Y) X e
+    (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal Y) X e
 
 /-- A presheaf isomorphic to the one represented by an object of the big fppf site of `S` is a
 normal algebraic space as soon as the underlying scheme of that object is a normal scheme: the
 isomorphism is itself a surjective étale chart. -/
 theorem isNormal_of_iso_yoneda {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : BigFppfOver B S hS) (e : F ≅ yoneda.obj X)
-    (hX : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj X)) :
+    (hX : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj X)) :
     IsNormal B S hS F :=
   hasEtaleLocalProperty_of_representable B S hS F
-    (fun Y : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal Y) X e hX
+    (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal Y) X e hX
 
 namespace NormalizationData
 
@@ -253,12 +255,12 @@ theorem isNormal {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (D : NormalizationD
   obtain ⟨hU, Uν, p, g, e, hp, hpb⟩ := D.chart U f
     (isSurjective_of_presheafSurjective B S hS f hfs)
     (isEtale_of_presheaf_etale B S hS hfe)
-  have base_change (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have base_change (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       (h : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f) :
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf g :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hpb.flip h
   refine ⟨Uν, g, base_change _ hfs, base_change _ hfe, ?_⟩
-  exact @_root_.AlgebraicGeometry.isNormal_of_iso _ _ e
+  exact @isNormal_of_iso _ _ e
       (Scheme.isNormal_normalizationScheme _ hU)
 
 /-- **Stacks 07U4, part (1) for a representable algebraic space: normality.** The
@@ -280,3 +282,4 @@ end Normality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

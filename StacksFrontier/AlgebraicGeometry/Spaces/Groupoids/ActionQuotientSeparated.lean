@@ -73,17 +73,19 @@ so substituting it yields the two unconditional statements, which are where the 
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The graph relation as a disjoint union of graphs -/
 
-variable {S : Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G]
   (a : G →* Aut U)
 
 /-- The graph relation restricted to the copy of `U` indexed by `g` is the graph of `g`. -/
@@ -132,13 +134,13 @@ private theorem graph_isClosedImmersion
     rw [heqDiag]
     infer_instance
   have hd : _root_.AlgebraicGeometry.IsClosedImmersion d.left :=
-    IsClosedImmersion.of_comp d.left p.hom
+    AlgebraicGeometry.IsClosedImmersion.of_comp d.left p.hom
   let e : U ⨯ U ≅ U ⨯ U := prod.mapIso f.asIso (Iso.refl U)
   have heq : d ≫ e.hom = prod.lift f.asIso.hom (𝟙 U) := by
     rw [prod.mapIso_hom]
     apply prod.hom_ext <;> simp [d]
   rw [Over.forget_map, ← heq, Over.comp_left]
-  exact IsClosedImmersion.comp d.left ((Over.forget S).mapIso e).hom
+  exact AlgebraicGeometry.IsClosedImmersion.comp d.left ((Over.forget S).mapIso e).hom
 
 /-- The graph relation of a finite group acting on a separated object with residue-field-faithful
 stabilizers is a closed immersion: it is a finite monomorphism. -/
@@ -151,12 +153,12 @@ private theorem actionRelation_isClosedImmersion [Finite G]
     rw [actionRelation_left_eq]
     have hgraph (g : G) :
         _root_.AlgebraicGeometry.IsFinite ((prod.lift (a g).asIso.hom (𝟙 U)).left) :=
-      ((IsClosedImmersion.iff_isFinite_and_mono _).mp (graph_isClosedImmersion U (a g))).1
+      ((AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono _).mp (graph_isClosedImmersion U (a g))).1
     infer_instance
   have := actionRelation_isEtaleEquivalenceRelation U G a ha
   have hmono : Mono (actionRelation U G a) :=
     ((isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation _).1 inferInstance).1
-  exact (IsClosedImmersion.iff_isFinite_and_mono _).2 ⟨hfinite, inferInstance⟩
+  exact (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono _).2 ⟨hfinite, inferInstance⟩
 
 /-! ### Transfer of a property from the graph relation to the diagonal of the quotient -/
 
@@ -216,7 +218,7 @@ comparison, the graph relation; so it inherits any isomorphism-invariant propert
 private theorem toScheme_map_lift_siteActionRelation (G : Type v) [Group G] [Small.{u} G]
     (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
-    [HasBinaryProducts (BigFppfOver B S hS)] (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    [HasBinaryProducts (BigFppfOver B S hS)] (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hP : P (actionRelation (underlyingOver B hS V) G a).left) :
     P ((BigFppfOver.toScheme B S hS).map
       (prod.lift (siteActionRelationTarget G B hS V (contains_actionRelationScheme G B hS V a ha) a)
@@ -268,9 +270,9 @@ theorem presheaf_property_diag_actionQuotient_of_descent
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     (hP : P (actionRelation (underlyingOver B hS V) G a).left) :
     (MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S hS)))
       (diag (actionQuotient G B hS V a)) := by
@@ -286,13 +288,13 @@ theorem presheaf_property_diag_actionQuotient_of_descent
     relativelyRepresentable_quotientMap_of_isAlgebraicSpace B S hS s t hQalg
   let q : yoneda.obj V ⟶ Q := quotientMap B S hS s t
   let Fsite := BigFppfOver.toScheme B S hS
-  let Psurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Fsite
-  let Petale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Fsite
+  let Psurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Fsite
+  let Petale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Fsite
   have : HasBinaryProducts (BigFppfOver B S hS) := hasBinaryProducts_of_hasTerminal_and_pullbacks _
   let c : yoneda.obj (V ⨯ V) ≅ yoneda.obj V ⨯ yoneda.obj V := asIso (prodComparison yoneda V V)
   let q₂ : yoneda.obj (V ⨯ V) ⟶ Q ⨯ Q := c.hom ≫ prod.map q q
-  have : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) :=
-    ⟨fun f g (_ : Surjective f) (_ : Surjective g) => inferInstance⟩
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) :=
+    ⟨fun f g (_ : AlgebraicGeometry.Surjective f) (_ : AlgebraicGeometry.Surjective g) => inferInstance⟩
   have : Psurj.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   have : Petale.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   have hdRep : yoneda.relativelyRepresentable (diag Q) := hQalg.diagonal_representable
@@ -330,14 +332,14 @@ theorem isSeparatedOver_actionQuotient_of_descent (G : Type v) [Group G] [Finite
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     [_root_.AlgebraicGeometry.IsSeparated (underlyingOver B hS V).hom]
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsSeparatedOver B S hS (actionQuotient G B hS V a) := by
   have : MorphismProperty.IsLocalAtTarget
-      (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact presheaf_property_diag_actionQuotient_of_descent B hS V G a ha hdesc
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (actionRelation_isClosedImmersion (underlyingOver B hS V) G a ha)
 
 /-- **Stacks 02Z4, quasi-separatedness, granted effective descent along the covering sieves of
@@ -351,15 +353,15 @@ theorem isQuasiSeparatedOver_actionQuotient_of_descent (G : Type v) [Group G] [S
     [Finite G] (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    [QuasiSeparated (underlyingOver B hS V).hom]
+    [AlgebraicGeometry.QuasiSeparated (underlyingOver B hS V).hom]
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsQuasiSeparatedOver B S hS (actionQuotient G B hS V a) := by
-  have : MorphismProperty.IsLocalAtTarget (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  have : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact presheaf_property_diag_actionQuotient_of_descent B hS V G a ha hdesc
-    (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (quasiCompact_actionRelation (underlyingOver B hS V) G a)
 
 /-! ### The two separation properties, with no descent hypothesis -/
@@ -385,7 +387,7 @@ theorem isQuasiSeparatedOver_actionQuotient_unconditional (G : Type v) [Group G]
     (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    [QuasiSeparated (underlyingOver B hS V).hom] :
+    [AlgebraicGeometry.QuasiSeparated (underlyingOver B hS V).hom] :
     IsQuasiSeparatedOver B S hS (actionQuotient G B hS V a) :=
   isQuasiSeparatedOver_actionQuotient_of_descent B hS V G a ha
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
@@ -393,3 +395,4 @@ theorem isQuasiSeparatedOver_actionQuotient_unconditional (G : Type v) [Group G]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

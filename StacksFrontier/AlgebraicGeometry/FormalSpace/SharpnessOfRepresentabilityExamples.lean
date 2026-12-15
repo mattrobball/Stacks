@@ -74,17 +74,19 @@ puts the morphism literally over `Spf A`.
 * [Stacks Project, Tag 0CBE](https://stacks.math.columbia.edu/tag/0CBE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section ReadingsOfZeroAN5
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The first sense of **Stacks 0AN7**, read on condition (2) of **Stacks 0AN5** and with no
 hypothesis whatever. Let `k` be a field with the discrete topology, let `k⟦t⟧` carry the
@@ -107,7 +109,7 @@ theorem not_relativelyRepresentable_formalSpectrumMap_constants
     (E : QuotientSystem B S hS (TopologicalRing.TAdicPowerSeries k))
     (f : ContinuousHom D E)
     (hf : f.toRingHom = TopologicalRing.constantsToTAdicPowerSeries k) :
-    ¬ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    ¬ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (formalSpectrumMap (TopologicalRing.isWeaklyAdmissible_discreteTopology k) f) := by
   intro hrep
   refine TopologicalRing.not_isTaut_constantsToTAdicPowerSeries k (hf ▸ ?_)
@@ -128,39 +130,39 @@ continuous. Then, over the base `S = Spec k` of a suitable big fppf site, the fo
   algebraic spaces"]
 theorem exists_formalSpectrumMap_constants_not_representable
     (k : Type u) [Field k] [TopologicalSpace k] [DiscreteTopology k] :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (D : QuotientSystem B S hS k)
       (E : QuotientSystem B S hS (TopologicalRing.TAdicPowerSeries k))
       (f : ContinuousHom D E),
       f.toRingHom = TopologicalRing.constantsToTAdicPowerSeries k ∧
       IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D) ∧
       IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E) ∧
-      ¬ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+      ¬ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
         (formalSpectrumMap (TopologicalRing.isWeaklyAdmissible_discreteTopology k) f) ∧
       ¬ Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (formalSpectrumMap (TopologicalRing.isWeaklyAdmissible_discreteTopology k) f).hom := by
   classical
   let T := TopologicalRing.TAdicPowerSeries k
   let φ := TopologicalRing.constantsToTAdicPowerSeries k
-  let S₀ : Set Scheme.{u} := {Spec (.of k), Spec (.of T),
+  let S₀ : Set AlgebraicGeometry.Scheme.{u} := {AlgebraicGeometry.Spec (.of k), AlgebraicGeometry.Spec (.of T),
     ∐ (fun J : { I : Ideal k // TopologicalRing.IsWeakIdealOfDefinition I } ↦
-      Spec (.of (k ⧸ J.val))),
+      AlgebraicGeometry.Spec (.of (k ⧸ J.val))),
     ∐ (fun J : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I } ↦
-      Spec (.of (T ⧸ J.val)))}
+      AlgebraicGeometry.Spec (.of (T ⧸ J.val)))}
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing S₀
-  have hk : B.Contains (Spec (.of k)) := hB _ (Set.mem_insert _ _)
-  have hT : B.Contains (Spec (.of T)) := hB _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-  let D : QuotientSystem B (Spec (.of k)) hk k := quotientSystemOfSpec hk (𝟙 _)
-  let E : QuotientSystem B (Spec (.of k)) hk T :=
-    quotientSystemOfSpec hT (Spec.map (CommRingCat.ofHom φ))
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := hB _ (Set.mem_insert _ _)
+  have hT : B.Contains (AlgebraicGeometry.Spec (.of T)) := hB _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
+  let D : QuotientSystem B (AlgebraicGeometry.Spec (.of k)) hk k := quotientSystemOfSpec hk (𝟙 _)
+  let E : QuotientSystem B (AlgebraicGeometry.Spec (.of k)) hk T :=
+    quotientSystemOfSpec hT (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
   let f : ContinuousHom D E :=
     { toRingHom := φ
       continuous := TopologicalRing.continuous_constantsToTAdicPowerSeries k
       overS := fun J K h => by
-        change Spec.map _ ≫ (Spec.map _ ≫ 𝟙 _) = Spec.map _ ≫ Spec.map _
-        rw [Category.comp_id, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+        change AlgebraicGeometry.Spec.map _ ≫ (AlgebraicGeometry.Spec.map _ ≫ 𝟙 _) = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+        rw [Category.comp_id, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
           ← CommRingCat.ofHom_comp, Ideal.quotientMap_comp_mk] }
-  refine ⟨B, Spec (.of k), hk, D, E, f, rfl, ?_, ?_, ?_, ?_⟩
+  refine ⟨B, AlgebraicGeometry.Spec (.of k), hk, D, E, f, rfl, ?_, ?_, ?_, ?_⟩
   · exact isAffineFormalAlgebraicSpace_formalSpectrum
       (TopologicalRing.isWeaklyAdmissible_discreteTopology k) D
       (hB _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))))
@@ -179,7 +181,7 @@ either: it is isomorphic to the formal spectrum of no weakly admissible topologi
 @[stacks 0AN7 "(2): a representable morphism `f : Y → X` of affine formal algebraic spaces with
   `X = Spf(A)` McQuillan and `Y` not McQuillan, the example of Examples, Section 0ANY"]
 theorem exists_representable_formalSpectrum_not_mcQuillan :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A) (_ : IsTopologicalRing A)
       (_ : IsLinearTopology A A) (D : QuotientSystem B S hS A) (Y : FppfSheaf B S hS)
       (f : Y ⟶ formalSpectrum D),
@@ -187,7 +189,7 @@ theorem exists_representable_formalSpectrum_not_mcQuillan :
       IsAffineFormalAlgebraicSpace B S hS Y ∧
       IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D) ∧
       HasSomeSurjectivePresentation B S hS (formalSpectrum D) ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f ∧
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f ∧
       ¬ HasSomeSurjectivePresentation B S hS Y ∧
       ¬ ∃ (A' : Type u) (_ : CommRing A') (_ : TopologicalSpace A') (_ : IsTopologicalRing A')
         (_ : IsLinearTopology A' A') (D' : QuotientSystem B S hS A'),
@@ -209,3 +211,4 @@ theorem exists_representable_formalSpectrum_not_mcQuillan :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -47,9 +47,10 @@ inverse-image functors by uniqueness of left adjoints.
 * [Stacks Project, Tag 0D95](https://stacks.math.columbia.edu/tag/0D95)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -62,8 +63,8 @@ structure SimplicialSite.Morphism (C C' : SimplicialSite.{u}) where
   compatibility with all transition functors. -/
   hom : C'.underlying ⟶ C.underlying
   /-- Every component represents a morphism of the corresponding sites. -/
-  isMorphismOfSites : ∀ n, (hom.app n).toFunctor.IsMorphismOfSites
-    ((C'.coverage n).toGrothendieck) ((C.coverage n).toGrothendieck)
+  isMorphismOfSites : ∀ n, (Functor.IsMorphismOfSites (hom.app n).toFunctor
+    ((C'.coverage n).toGrothendieck) ((C.coverage n).toGrothendieck))
   /-- Each component takes covering families in the target site to covering families in the source
   site, as required of the functor representing a morphism of sites. -/
   coverPreserving : ∀ n, C'.coverage n ≤ (C.coverage n).comap (hom.app n).toFunctor
@@ -174,12 +175,13 @@ noncomputable def transitionPushforwardIso
       letI : (U₂ ⋙ V₂).IsCocontinuous J₀ K₁ := isCocontinuous_comp U₂ V₂ J₀ K₀ (L := K₁)
       have hcomp : U₁ ⋙ V₁ = U₂ ⋙ V₂ :=
         (congrArg (fun f => f.toFunctor) (h.hom.naturality φ.op)).symm
-      exact (_root_.sheafPushforwardCocontinuousCompIso J₀ J₁ K₁ U₁ V₁).symm ≪≫
+      exact (sheafPushforwardCocontinuousCompIso J₀ J₁ K₁ U₁ V₁).symm ≪≫
         SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq J₀ K₁ hcomp ≪≫
-        _root_.sheafPushforwardCocontinuousCompIso J₀ K₀ K₁ U₂ V₂
+        sheafPushforwardCocontinuousCompIso J₀ K₀ K₁ U₂ V₂
 
 end SimplicialSiteMorphism
 
 end CategoryTheory
 
 end
+end Stacks

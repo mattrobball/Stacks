@@ -107,10 +107,10 @@ theorem derivedTensorProductFunctorIsoDerivedBifunctor_hom_commShift₂Int
     letI := @Stacks.SheafOfModules.DerivedMonoidal.canonicalTensor_commShift₂Int _ _ _ R _ _ h
     NatTrans.CommShift₂Int (derivedTensorProductFunctorIsoDerivedBifunctor R).hom := by
   let := @Stacks.SheafOfModules.DerivedMonoidal.canonicalTensor_commShift₂Int _ _ _ R _ _ h
-  have := Functor.CommShift₂.ofIsoInt_commShift₂
+  have := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalTensorIso R)
   rw [derivedTensorProductFunctorIsoDerivedBifunctor_hom_eq]
-  exact NatTrans.CommShift₂.of_iso_invInt
+  exact CategoryTheory.NatTrans.CommShift₂.of_iso_invInt
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalTensorIso R)
 
 variable [IsGrothendieckAbelian.{u} (Modules R)]
@@ -164,14 +164,14 @@ theorem derivedTensorProductFunctorModelIso_hom_commShift₂Int :
     (StacksDraft.DerivedModel.shrinkComparisonQhIso (Modules R)).symm
     (StacksDraft.DerivedModel.shrinkComparisonQhIso (Modules R)).symm
     (StacksDraft.DerivedModel.shrinkComparisonQhIso (Modules R)).symm
-  have hC' := NatTrans.CommShift₂.of_iso_invInt
+  have hC' := CategoryTheory.NatTrans.CommShift₂.of_iso_invInt
     (derivedTensorProductFunctorIsoDerivedBifunctor R
       (h := HasDerivedCategory.standard (Modules R)))
   dsimp only [derivedTensorProductFunctorModelIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerRight_hom, Iso.symm_hom]
   infer_instance
 
-attribute [local instance] Functor.CommShift₂.precomp₁Int
+attribute [local instance] CategoryTheory.Functor.CommShift₂.precomp₁Int
 
 /-- **The comparison of the derived tensor product at the two models commutes with the shift in
 the first variable**: for every fixed second argument `L`, the transformation

@@ -18,6 +18,7 @@ public import StacksFrontier.CategoryTheory.MittagLefflerSections
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-!
@@ -75,7 +76,7 @@ fibres over a compatible family in `lim M` inherits the condition from `K`.
 * [Stacks Project, Tag 03CA](https://stacks.math.columbia.edu/tag/03CA)
 -/
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The tower of fibres of a map of towers of sets over a fixed compatible family in the target:
 at the index `n` it is the fibre of `g n` over `c n`. -/
@@ -238,9 +239,10 @@ maps, hence are Mittag-Leffler, and the conclusion is the short exactness of
 * [Stacks Project, Tag 03CA](https://stacks.math.columbia.edu/tag/03CA)
 -/
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **Stacks 03CA.** Let `R` be a ring and let `S` be a short complex of towers of `R`-modules,
 that is of functors `ℕᵒᵖ ⥤ ModuleCat R`, which is short exact at every index: for each `i` the
@@ -322,7 +324,7 @@ The last statement is deduced from its version for modules,
 as `ℤ`-modules.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 
 /-- The image of a Mittag-Leffler inverse system of sets under a pointwise surjective map of
@@ -402,8 +404,8 @@ theorem Ab.shortExact_lim_of_isMittagLeffler
     (S.map (lim : (ℕᵒᵖ ⥤ Ab.{u}) ⥤ Ab.{u})).ShortExact := by
   let L := (Functor.whiskeringRight ℕᵒᵖ Ab.{u} (ModuleCat.{u} ℤ)).obj abToIntModules
   have hT := h.map_of_exact L
-  have hlim := (S.map L).shortExact_map_lim_of_isMittagLeffler
-    (fun i => hT.map_of_exact ((evaluation ℕᵒᵖ (ModuleCat.{u} ℤ)).obj i)) hA
+  have hlim := (CategoryTheory.ShortComplex.shortExact_map_lim_of_isMittagLeffler (S.map L)
+    (fun i => hT.map_of_exact ((evaluation ℕᵒᵖ (ModuleCat.{u} ℤ)).obj i)) hA)
   refine ShortComplex.shortExact_of_iso (S.mapNatIso limIsoOfIntModules) ?_
   rw [ShortComplex.map_comp, ShortComplex.map_comp]
   exact hlim.map_of_exact _
@@ -420,7 +422,7 @@ systems `A → B → C → D` of abelian groups indexed by `ℕ`, if `A` satisfi
 Mittag-Leffler condition then `lim B → lim C → lim D` is exact.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 /-- Stacks 070B in an abelian category with `ℕᵒᵖ`-limits, for a property `P` of towers that passes
 from the middle to the third term of a short exact sequence and under which `lim` preserves
@@ -547,7 +549,7 @@ into it whose image lies in the image of the leg at `k`. These two properties ar
 uses, see `isMittagLeffler_forget_iff_of_cone`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 /-- The Mittag-Leffler condition for an inverse system of abelian groups, read on subgroups: for
 every `j` some `f : i ⟶ j` has image contained in the image of every `g : k ⟶ j`. -/
@@ -726,3 +728,4 @@ theorem isMittagLeffler_forget_iff_of_isEssentiallyConstantPro
     rw [h, ← Category.assoc, AddCommGrpCat.comp_apply]
 
 end
+end Stacks

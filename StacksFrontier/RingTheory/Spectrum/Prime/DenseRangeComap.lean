@@ -24,7 +24,9 @@ The equivalences (2) ⇔ (3) and (1) ⇔ (3) are Mathlib's
   Stacks 00FL are equivalent.
 -/
 
+namespace Stacks
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -34,12 +36,13 @@ of `comap f` is dense in `Spec R`. -/
 @[stacks 00FL "The three conditions of the lemma, in the order (1), (2), (3)."]
 theorem tfae_isNilpotent_ker_minimalPrimes_denseRange_comap :
     List.TFAE [∀ x ∈ RingHom.ker f, IsNilpotent x,
-      ∀ I (h : I ∈ minimalPrimes R), ⟨I, h.1.1⟩ ∈ Set.range (comap f),
-      DenseRange (comap f)] := by
+      ∀ I (h : I ∈ minimalPrimes R), ⟨I, h.1.1⟩ ∈ Set.range (PrimeSpectrum.comap f),
+      DenseRange (PrimeSpectrum.comap f)] := by
   tfae_have 1 ↔ 3 := by
-    rw [denseRange_comap_iff_ker_le_nilRadical]
+    rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical]
     exact ⟨fun h x hx ↦ mem_nilradical.mpr (h x hx), fun h x hx ↦ mem_nilradical.mp (h hx)⟩
-  tfae_have 2 ↔ 3 := (denseRange_comap_iff_minimalPrimes f).symm
+  tfae_have 2 ↔ 3 := (PrimeSpectrum.denseRange_comap_iff_minimalPrimes f).symm
   tfae_finish
 
 end PrimeSpectrum
+end Stacks

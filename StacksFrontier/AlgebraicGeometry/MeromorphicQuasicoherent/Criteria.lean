@@ -68,7 +68,7 @@ theorem meromorphicFunctions_isQuasicoherent_of_genericHypotheses {X : Scheme.{u
 /-- **Stacks Project, Tag 02OW, part (1).** On a reduced scheme whose quasi-compact opens have
 finitely many irreducible components, the sheaf of meromorphic functions is quasi-coherent. -/
 @[stacks 02OW "part (1)"]
-theorem meromorphicFunctions_isQuasicoherent (X : Scheme.{u}) [IsReduced X]
+theorem meromorphicFunctions_isQuasicoherent (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : FiniteComponentsOnCompactOpens X) :
     (meromorphicFunctions X).IsQuasicoherent :=
   meromorphicFunctions_isQuasicoherent_of_genericHypotheses

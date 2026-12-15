@@ -49,13 +49,15 @@ source states the comparison, and the source does not state this coherence.
 * [Stacks, Tag 015M](https://stacks.math.columbia.edu/tag/015M), when it is an isomorphism
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w₁ w₂ w₃ v v₁ v₂ v₃ u u₁ u₂ u₃
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- As in `StacksFrontier.Algebra.Homology.DerivedCategory.CompositionComparisonIso`: everything
 -- below mentions `Functor.rightDerivedFunctorPlus`, which needs pointwise right derivability at
@@ -75,7 +77,7 @@ categories by a composite with the composite of the induced functors is the iden
 identity isomorphism of the composite. -/
 lemma mapHomotopyCategoryPlusCompIso_refl_inv_app (P : A ⥤ B) (Q : B ⥤ C)
     [P.Additive] [Q.Additive] (K : HomotopyCategory.Plus A) :
-    (mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ Q))).inv.app K =
+    (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ Q))).inv.app K =
       𝟙 ((P ⋙ Q).mapHomotopyCategoryPlus.obj K) :=
   rfl
 
@@ -90,7 +92,7 @@ lemma qhMapCompIsoReflInv_comp (P : A ⥤ B) (Q : B ⥤ C) [P.Additive] [Q.Addit
     (f : (Q.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).obj
       (P.mapHomotopyCategoryPlus.obj K) ⟶ Z) :
     DerivedCategory.Plus.Qh.map
-        ((mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ Q))).inv.app K) ≫ f = f :=
+        ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ Q))).inv.app K) ≫ f = f :=
   (CategoryTheory.eq_whisker
       ((congrArg DerivedCategory.Plus.Qh.map
           (mapHomotopyCategoryPlusCompIso_refl_inv_app P Q K)).trans
@@ -287,3 +289,4 @@ end PreservesInjectiveObjects
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -113,16 +113,18 @@ Leibniz hypothesis this statement consumes.
   input belongs to.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of iterated direct images is invertible -/
 
@@ -204,7 +206,7 @@ theorem sheafCompose_map_structureSharpThroughThickening (f : X ⟶ W) :
         (smallToposMorphismTypeU_comp B S hS
             (subspaceInclusion B S hS X Z) f).hom.app
           (thickeningInverseImageSetSheaf B S hS Z) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The naturality chase behind
 `AlgebraicGeometry.Space.structureSharpThroughThickening_comp`, at an abstract site. -/
@@ -450,3 +452,4 @@ end Derivation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

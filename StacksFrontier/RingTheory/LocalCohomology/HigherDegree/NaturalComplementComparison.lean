@@ -78,7 +78,7 @@ arrows.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -98,7 +98,7 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 omit [HasDerivedCategory E] [EnoughInjectives D] in
 /-- If every object is right acyclic for `F`, the canonical map `(Fℱ)[0] ⟶ RF(ℱ[0])` is a natural
 isomorphism. -/
-theorem isIso_rightDerivedPlusUnitSingle (hF : ∀ M : C, F.rightAcyclic M) :
+theorem isIso_rightDerivedPlusUnitSingle (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) :
     IsIso (Stacks.DerivedIndexing.rightDerivedPlusUnitSingle F) := by
   have : ∀ M : C, IsIso ((Stacks.DerivedIndexing.rightDerivedPlusUnitSingle F).app M) := by
     intro M
@@ -127,8 +127,8 @@ injectives. If `F` carries every injective object to an object right acyclic for
 object of `𝒜` is right acyclic for `F`, then `R^n(G ∘ F) ≅ F ∘ R^nG` naturally, in every degree
 `n`. -/
 @[sga "4½ Etat_0 4.3.1" "Degreewise consequence"]
-def rightDerivedCompIsoOfRightAcyclic (hFG : ∀ I : C, Injective I → G.rightAcyclic (F.obj I))
-    (hF : ∀ M : C, F.rightAcyclic M) (n : ℕ) :
+def rightDerivedCompIsoOfRightAcyclic (hFG : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) (n : ℕ) :
     (F ⋙ G).rightDerived n ≅ F ⋙ G.rightDerived n :=
   haveI := isIso_rightDerivedPlusUnitSingle F hF
   Stacks.DerivedIndexing.rightDerivedIso (F ⋙ G) n ≪≫

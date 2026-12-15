@@ -31,19 +31,21 @@ Local Noetherianity of `Y` is the étale-local property of Stacks 03E6, as in th
 * [Stacks Project, Tag 07UH](https://stacks.math.columbia.edu/tag/07UH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07UH.**  Let `f : X ⟶ Y` be a finite morphism of algebraic spaces over `S` with `Y`
 locally Noetherian, and let `𝓕` be a coherent `𝒪_X`-module.  Then `R^p f_*𝓕 = 0` for every
@@ -51,7 +53,7 @@ locally Noetherian, and let `𝓕` be a coherent `𝒪_X`-module.  Then `R^p f_*
 @[stacks 07UH]
 theorem isZero_rightDerived_and_isCoherent_modulePushforward_of_isFinite
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G) :
     (have := hasInjectiveResolutions_modules B S hS X.obj X.property
       ∀ p : ℕ, 0 < p → IsZero (((modulePushforward B S hS f).rightDerived p).obj G)) ∧
@@ -63,3 +65,4 @@ theorem isZero_rightDerived_and_isCoherent_modulePushforward_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

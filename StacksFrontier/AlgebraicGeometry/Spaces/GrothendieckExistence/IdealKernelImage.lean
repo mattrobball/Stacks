@@ -18,16 +18,18 @@ can be transported to the other.
 * `AlgebraicGeometry.Space.imageSubmodule_idealMultipleι_eq_idealKernel`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing ((Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedSite B S hS X.obj X.property).O)))) (J : Ideal A)
@@ -56,3 +58,4 @@ theorem imageSubmodule_idealMultipleι_eq_idealKernel :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

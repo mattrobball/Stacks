@@ -26,13 +26,14 @@ of `A'`.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalDictionary
 
-open AdicCompletion
+open _root_.AdicCompletion
 
 variable {A A' A'' : Type u} [CommRing A] [CommRing A'] [CommRing A''] (f : A →+* A')
   {I : Ideal A} {I' : Ideal A'} (h : I.map f ≤ I')
@@ -91,3 +92,4 @@ theorem completionRingHom_comp (g : A' →+* A'') {I'' : Ideal A''} (h' : I'.map
 end AlgebraicGeometry.Artin.FormalDictionary
 
 end
+end Stacks

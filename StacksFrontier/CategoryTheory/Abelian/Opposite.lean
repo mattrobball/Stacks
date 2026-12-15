@@ -29,9 +29,11 @@ the abelian clause of Stacks, Lemma 010A are registered in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Preadditive
+open scoped _root_.CategoryTheory.Preadditive
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -65,3 +67,4 @@ theorem hasZeroObject_and_hasFiniteBiproducts_op_iff :
     exact ⟨inferInstance, HasFiniteBiproducts.of_hasFiniteProducts⟩
 
 end CategoryTheory.Preadditive
+end Stacks

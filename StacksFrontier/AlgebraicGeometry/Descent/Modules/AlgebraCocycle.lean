@@ -44,6 +44,7 @@ comparison between the module `ModuleCat.restrictModule R A (ModuleCat.of A B)` 
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -53,6 +54,7 @@ universe u
 open CategoryTheory TensorProduct
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     (B : Type u) [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
@@ -143,3 +145,4 @@ end ModuleCat
 end
 
 end
+end Stacks

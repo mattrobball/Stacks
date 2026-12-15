@@ -143,14 +143,15 @@ lemma homologyMap_discreteToCompletedGroupAlgebra_map_eq_zero
     HomologicalComplex.homologyMap
       (((discreteToCompletedGroupAlgebra.{0, v, max v w} S Q).mapHomologicalComplex _).map f) m =
         0 := by
-  have hn := ((discreteToCompletedGroupAlgebra.{0, v, max v w} S Q)
-    |>.mapHomologicalComplexHomologyFunctorIso m).hom.naturality f
+  have hn := (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso
+    (discreteToCompletedGroupAlgebra.{0, v, max v w} S Q) m).hom.naturality f
   change HomologicalComplex.homologyMap _ m ≫ _ = _ ≫
     (discreteToCompletedGroupAlgebra.{0, v, max v w} S Q).map
       (HomologicalComplex.homologyMap f m) at hn
   rw [hf, Functor.map_zero] at hn
-  exact (((discreteToCompletedGroupAlgebra.{0, v, max v w} S Q)
-    |>.mapHomologicalComplexHomologyFunctorIso m).app A₂).eq_comp_inv.2 (hn.trans comp_zero)
+  exact ((Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso
+    (discreteToCompletedGroupAlgebra.{0, v, max v w} S Q) m).app A₂).eq_comp_inv.2
+      (hn.trans comp_zero)
     |>.trans zero_comp
 
 /-- **Perfectness of a family of pairings by descending induction.** For a family of pairings
@@ -189,8 +190,8 @@ theorem quasiIso_internalHomComplexOfPairing_of_coeffacement {ι : Type*}
   · intro i
     refine isIso_of_source_target_iso_zero _ ?_ ?_
     · exact (IsZero.of_iso ((discreteToCompletedGroupAlgebra.{0, v, max v w} S Q).map_isZero
-        (hA i m hm)) (((discreteToCompletedGroupAlgebra.{0, v, max v w} S Q)
-          |>.mapHomologicalComplexHomologyFunctorIso m).app (A i))).isoZero
+        (hA i m hm)) ((Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso
+          (discreteToCompletedGroupAlgebra.{0, v, max v w} S Q) m).app (A i))).isoZero
     · exact (isZero_homology_internalHomComplex_traceTarget.{v, w} R φ d (E i) m
         (hE i m hm)).isoZero
   · induction m, hm using Int.leInductionDown with

@@ -61,9 +61,10 @@ when `f` is finite; the latter is part (1) of Tag 03QP for sheaves of sets.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v
 
@@ -345,12 +346,12 @@ private theorem sections_ext_of_etale_covering_general
   let a : PUnit.{max (u + 1) v + 1} ⟶ F.obj.obj (op U) := ↾fun _ => t
   let b : PUnit.{max (u + 1) v + 1} ⟶ F.obj.obj (op U) := ↾fun _ => t'
   have hab : a = b := F.property.hom_ext_ofArrows E.f
-    (_root_.AlgebraicGeometry.smallEtale_generate_covering B S hS U E hE) (fun i => by
+    (smallEtale_generate_covering B S hS U E hE) (fun i => by
       ext z
       exact h i)
   exact ConcreteCategory.congr_hom hab PUnit.unit
 
-open CategoryTheory.Limits Opposite in
+open _root_.CategoryTheory.Limits Opposite in
 private theorem sections_ext_of_range_subset_general
     (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (max (u + 1) v)))
@@ -367,7 +368,7 @@ private theorem sections_ext_of_range_subset_general
   apply sections_ext_of_etale_covering_general B S hS F V E
   · change (E.map T).presieve₀ ∈ Scheme.precoverage @Etale (T.obj V)
     refine (Scheme.presieve₀_mem_precoverage_iff (P := @Etale) (E.map T)).2
-      ⟨fun v ↦ ?_, fun i ↦ _root_.AlgebraicGeometry.etale_smallEtale_map B S hS (E.f i)⟩
+      ⟨fun v ↦ ?_, fun i ↦ etale_smallEtale_map B S hS (E.f i)⟩
     obtain ⟨i, w, hw⟩ := Set.mem_iUnion.mp (hcover (Set.mem_range_self v))
     obtain ⟨p, hp, hp'⟩ := Scheme.exists_preimage_of_isPullback
       ((IsPullback.of_hasPullback (b i) a).map T) w v hw
@@ -404,7 +405,7 @@ public theorem finitePushforwardStalkComponent_injective_univ
   choose W a ha using hx
   let T := SmallEtale.toScheme B X.obj X.property
   have he (x) : Etale (T.map (a x).hom) :=
-    _root_.AlgebraicGeometry.etale_smallEtale_map B X.obj X.property _
+    etale_smallEtale_map B X.obj X.property _
   let O : (T.obj ((smallEtaleBaseChange B f).obj V.unop.obj)).Opens :=
     ⟨⋃ x, Set.range (T.map (a x).hom), isOpen_iUnion fun x =>
       (T.map (a x).hom).isOpenMap.isOpen_range⟩
@@ -444,7 +445,7 @@ private theorem exists_section_of_disjoint_cover_general
     (hE : (E.map (SmallEtale.toScheme B S hS)).presieve₀ ∈
       Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U))
     [∀ i, Mono (E.f i)]
-    (hdis : Pairwise (fun i j => Disjoint
+    (hdis : _root_.Pairwise (fun i j => Disjoint
       (Set.range ((SmallEtale.toScheme B S hS).map (E.f i)))
       (Set.range ((SmallEtale.toScheme B S hS).map (E.f j)))))
     (t : ∀ i, F.obj.obj (op (E.X i))) :
@@ -452,7 +453,7 @@ private theorem exists_section_of_disjoint_cover_general
   let T := SmallEtale.toScheme B S hS
   let t' (i) : PUnit.{max (u + 1) v + 1} ⟶ F.obj.obj (op (E.X i)) := ↾fun _ => t i
   obtain ⟨s, hs, _⟩ := F.property.existsUnique_amalgamation_ofArrows E.f
-    (_root_.AlgebraicGeometry.smallEtale_generate_covering B S hS U E hE) t' (by
+    (smallEtale_generate_covering B S hS U E hE) t' (by
       intro W i j a b hab
       by_cases hij : i = j
       · subst j
@@ -468,7 +469,7 @@ private theorem exists_section_of_disjoint_cover_general
         exact (subsingleton_sections_of_isEmpty_general B S hS F W).elim _ _)
   exact ⟨s PUnit.unit, fun i => ConcreteCategory.congr_hom (hs i) PUnit.unit⟩
 
-open CategoryTheory.Limits Opposite in
+open _root_.CategoryTheory.Limits Opposite in
 private theorem finitePushforwardStalkComponent_surjective_of_partitions_general
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     (y : GeometricPoint Y.obj)
@@ -490,7 +491,7 @@ private theorem finitePushforwardStalkComponent_surjective_of_partitions_general
       Scheme.etalePrecoverage ((SmallEtale.toScheme B X.obj X.property).obj
         ((smallEtaleBaseChange B f).obj Q.base.obj)) := by
     refine (Scheme.presieve₀_mem_precoverage_iff (P := @Etale) _).2
-      ⟨fun p ↦ ?_, fun x ↦ _root_.AlgebraicGeometry.etale_smallEtale_map B X.obj X.property _⟩
+      ⟨fun p ↦ ?_, fun x ↦ etale_smallEtale_map B X.obj X.property _⟩
     obtain ⟨x, hx⟩ := Q.covers p
     exact ⟨⟨x⟩, hx⟩
   have hmono (i : E.I₀) : Mono (E.f i) := Q.mono_toBase i.down
@@ -568,3 +569,4 @@ end Abelian
 end AlgebraicGeometry
 
 end
+end Stacks

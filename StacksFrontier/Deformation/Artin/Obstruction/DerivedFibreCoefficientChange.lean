@@ -38,9 +38,10 @@ epimorphism; `ModuleCat.epi_iff_surjective` and `ModuleCat.mono_iff_injective` c
 * [Stacks Project, Tag 07YL](https://stacks.math.columbia.edu/tag/07YL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -141,3 +142,4 @@ end CoefficientChange
 end Deformation.Artin
 
 end
+end Stacks

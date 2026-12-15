@@ -42,6 +42,7 @@ needed: for the discrete two-object shape the claim would read
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 /-- Transporting the second component of a dependent pair along an equality of indices leaves
@@ -413,3 +414,4 @@ theorem preservesLimitsOfShape_walkingParallelPair_colim (I : Type u) [Category.
   preservesLimitsOfShape_colim_of_isConnected I WalkingParallelPair
 
 end CategoryTheory.Limits
+end Stacks

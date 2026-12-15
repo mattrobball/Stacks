@@ -137,12 +137,12 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k
 
 /-- The stage `X_E = X ×_k E`, as a scheme over `Spec E`. -/
 abbrev stageOver (E : IntermediateField k K) : Over (Spec (.of E)) :=
-  Over.mk (pullback.snd X.hom (spectrumMap k E))
+  Over.mk (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E))
 
 /-- **`X_K ≅ (X_E)_K`.** The base change of `X` to `K` is the base change of the stage `X_E`
 along `Spec K ⟶ Spec E` (`Stacks.Picard.isPullback_stageProjection`). -/
 def stageBaseChangeIso (E : IntermediateField k K) :
-    SchemeOver.baseChange k K X ≅ SchemeOver.baseChange E K (stageOver X E) :=
+    AlgebraicGeometry.SchemeOver.baseChange k K X ≅ AlgebraicGeometry.SchemeOver.baseChange E K (stageOver X E) :=
   (isPullback_stageProjection X E).isoPullback
 
 /-- The isomorphism `X_K ≅ (X_E)_K` followed by the projection `(X_E)_K ⟶ X_E` is the projection
@@ -160,7 +160,7 @@ structure morphism `X_K ⟶ Spec K`. -/
 theorem stageBaseChangeIso_hom_snd (E : IntermediateField k K) :
     (stageBaseChangeIso X E).hom ≫
         pullback.snd (stageOver X E).hom (Spec.map (CommRingCat.ofHom (algebraMap E K))) =
-      pullback.snd X.hom (spectrumMap k K) :=
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) :=
   (isPullback_stageProjection X E).isoPullback_hom_snd
 
 /-- An `E`-automorphism of `K`, viewed as a `k`-automorphism, fixes `E`. -/
@@ -200,9 +200,9 @@ transported along `X_K ≅ (X_E)_K`. -/
 theorem exists_schemePullbackClass_stageProjection_eq [CompactSpace X.left]
     [QuasiSeparatedSpace X.left]
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) (E : IntermediateField k K)
-    (pt : Spec (.of E) ⟶ pullback X.hom (spectrumMap k E))
-    (hpt : pt ≫ pullback.snd X.hom (spectrumMap k E) = 𝟙 _)
-    (y : ofScheme (SchemeOver.baseChange k K X))
+    (pt : Spec (.of E) ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))
+    (hpt : pt ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) = 𝟙 _)
+    (y : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X))
     (hy : ∀ σ ∈ E.fixingSubgroup, schemePullbackClass (galoisTwist k K X σ) y = y) :
     ∃ x, schemePullbackClass (stageProjection X E) x = y := by
   have : IsGalois E K := IsGalois.tower_top_of_isGalois k E K
@@ -240,17 +240,17 @@ Tag 0CDT. Injectivity is Tag 0CC5 at the stage; surjectivity is
 theorem exists_intermediateField_bijOn_zsmulTorsion [CompactSpace X.left]
     [QuasiSeparatedSpace X.left]
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) (n : ℤ)
-    (hfin : (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) n).Finite)
+    (hfin : (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) n).Finite)
     (L : IntermediateField k K) [FiniteDimensional k L]
-    (s : Spec (.of L) ⟶ X.left) (hs : s ≫ X.hom = spectrumMap k L) :
+    (s : Spec (.of L) ⟶ X.left) (hs : s ≫ X.hom = AlgebraicGeometry.spectrumMap k L) :
     ∃ E : IntermediateField k K, L ≤ E ∧ FiniteDimensional k E ∧
       Module.finrank k E ≤ Module.finrank k L *
-        (Nat.card (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) n)).factorial ∧
+        (Nat.card (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) n)).factorial ∧
       Set.BijOn (schemePullbackClass (stageProjection X E))
-        (zsmulTorsion (ofScheme (pullback X.hom (spectrumMap k E))) n)
-        (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) n) := by
+        (zsmulTorsion (ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))) n)
+        (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) n) := by
   let := galoisPicardAction k K X
-  let p : SubMulAction (K ≃ₐ[k] K) (ofScheme (SchemeOver.baseChange k K X)) :=
+  let p : SubMulAction (K ≃ₐ[k] K) (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) :=
     { carrier := zsmulTorsion _ n
       smul_mem' := fun σ _ hx => mapsTo_schemePullbackClass_zsmulTorsion _ n hx }
   have : Finite p := hfin.to_subtype
@@ -260,7 +260,7 @@ theorem exists_intermediateField_bijOn_zsmulTorsion [CompactSpace X.left]
     exact isOpen_stabilizer_galoisPicardAction X _
   obtain ⟨E, hLE, hEfin, hEdeg, hEfix⟩ :=
     exists_intermediateField_finrank_le_forall_smul_eq hopen L
-  let pt : Spec (.of E) ⟶ pullback X.hom (spectrumMap k E) :=
+  let pt : Spec (.of E) ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) :=
     pullback.lift (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion hLE).toRingHom) ≫ s)
       (𝟙 _) (by rw [Category.assoc, hs, specMap_inclusion_comp_spectrumMap, Category.id_comp])
   have hinj := injective_schemePullbackClass_stageProjection X hΓ E

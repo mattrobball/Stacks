@@ -93,7 +93,7 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 complete intersection morphism the canonical map `c₁` of Stacks 0E1Y, for the tower
 `f⁻¹g⁻¹𝒪_Z ⟶ f⁻¹𝒪_Y ⟶ 𝒪_X`, is injective on `H₁` at every stalk.  This is where the complete
 intersection hypothesis enters, and the only place it does. -/
-theorem stalkwiseInjectiveOnH₁_of_lci (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem stalkwiseInjectiveOnH₁_of_lci (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     StalkwiseInjectiveOnH₁
       (inverseImageBaseRing f.toLRSHom.toShHom g.toLRSHom.toShHom)
       (inverseImageMiddleRing f.toLRSHom.toShHom) X.toRingedSpace.sheaf
@@ -123,7 +123,7 @@ intersection hypothesis supplies, through Stacks 07D4 at the stalks. -/
 @[stacks 0FV3 "the canonical map f^*NL_{Y/Z} -> C(NL_{X/Z} -> NL_{X/Y})[-1] of 0E1Z is an \
 ISOMORPHISM in D(O_X) when X -> Y is a complete intersection morphism, which is the reduction \
 the source's proof makes"]
-theorem isIso_Q_map_coneMap_of_lci (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem isIso_Q_map_coneMap_of_lci (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     IsIso (DerivedCategory.Q.map
       (ringedSpaceNaiveCotangentConeMap f.toLRSHom.toShHom g.toLRSHom.toShHom)) :=
   isIso_Q_map_ringedSpaceNaiveCotangentConeMap f.toLRSHom.toShHom g.toLRSHom.toShHom
@@ -136,11 +136,11 @@ theorem isIso_Q_map_coneMap_of_lci (hf : IsLocalCompleteIntersectionMorphism f) 
 of `D(𝒪_X)`, for `f` a local complete intersection morphism: the triangle of the mapping cocone
 of the canonical map `NL_{X/Z} ⟶ NL_{X/Y}` with its first vertex replaced by `f^*NL_{Y/Z}` along
 the comparison of Stacks 0E1Z, which `isIso_Q_map_coneMap_of_lci` makes an isomorphism. -/
-def lciTriangle (hf : IsLocalCompleteIntersectionMorphism f) :=
+def lciTriangle (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :=
   coneTriangle f.toLRSHom.toShHom g.toLRSHom.toShHom (stalkwiseInjectiveOnH₁_of_lci f g hf)
 
 /-- **The first morphism of the triangle is the canonical map `f^*NL_{Y/Z} ⟶ NL_{X/Z}`.** -/
-theorem lciTriangle_mor₁ (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciTriangle_mor₁ (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciTriangle f g hf).mor₁ =
       DerivedCategory.Q.map
         (pulledNaiveCotangentMap f.toLRSHom.toShHom g.toLRSHom.toShHom) :=
@@ -148,7 +148,7 @@ theorem lciTriangle_mor₁ (hf : IsLocalCompleteIntersectionMorphism f) :
     (stalkwiseInjectiveOnH₁_of_lci f g hf)
 
 /-- **The second morphism of the triangle is the canonical map `NL_{X/Z} ⟶ NL_{X/Y}`.** -/
-theorem lciTriangle_mor₂ (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciTriangle_mor₂ (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciTriangle f g hf).mor₂ =
       DerivedCategory.Q.map
         (relativeNaiveCotangentMap f.toLRSHom.toShHom g.toLRSHom.toShHom) :=
@@ -167,7 +167,7 @@ morphisms are the canonical maps, by `lciTriangle_mor₁` and `lciTriangle_mor�
 @[stacks 0FV3 "the canonical distinguished triangle f^*NL_{Y/Z} -> NL_{X/Z} -> NL_{X/Y} -> \
 f^*NL_{Y/Z}[1] of D(O_X) for a complete intersection morphism X -> Y, with its first two \
 morphisms the canonical maps (lciTriangle_mor₁, lciTriangle_mor₂)", sga "6 VIII 2.6" "more general"]
-theorem lciTriangle_distinguished (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciTriangle_distinguished (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     lciTriangle f g hf ∈ distTriang _ :=
   coneTriangle_distinguished f.toLRSHom.toShHom g.toLRSHom.toShHom
     (stalkwiseInjectiveOnH₁_of_lci f g hf)
@@ -194,7 +194,7 @@ two morphisms are the images under Q of the canonical chain maps f^*NL_{Y/Z} -> 
 NL_{X/Z} -> NL_{X/Y}, and the six-term sequence of the maps those induce on cohomology \
 sheaves, with the connecting morphism of the long exact sequence of the cone, is exact at its \
 four interior terms and ends in `-> 0`"]
-theorem lciTriangle_recovers_sixTerm (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciTriangle_recovers_sixTerm (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciTriangle f g hf).mor₁ =
         DerivedCategory.Q.map
           (pulledNaiveCotangentMap f.toLRSHom.toShHom g.toLRSHom.toShHom) ∧

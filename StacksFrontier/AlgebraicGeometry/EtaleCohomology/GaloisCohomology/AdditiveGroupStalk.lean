@@ -65,25 +65,27 @@ Only the two halves of bijectivity differ, and both are cheaper here than there.
 * [Stacks Project, Tag 03QV](https://stacks.math.columbia.edu/tag/03QV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- `𝐆_a` on the small étale site of Tag 021B of `Spec K`: the restriction along the embedding of
 that site into Mathlib's of the additive sheaf of global functions. -/
 abbrev additiveSheafRestriction :
-    Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
+    Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
   (smallEtaleSheafRestriction B K hK).obj
-    (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K)))
+    (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)))
 
 /-- The separable closure of the residue field at the image of the geometric point, read as the
 abelian group under addition in which the stalk of `𝐆_a` is computed. -/
@@ -92,10 +94,10 @@ abbrev sepClosureAdd : AddCommGrpCat.{u + 1} :=
 
 /-- An additive map out of the global functions on an object of the small étale site, raised to
 the coefficient universe of étale cohomology. -/
-def additiveSectionHom (U : SmallEtale B (Spec (.of K)) hK)
-    (φ : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) ⟶
+def additiveSectionHom (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (φ : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) ⟶
       CommRingCat.of ↥(GeometricPoint.separableClosure sbar)) :
-    ULift.{u + 1} Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) →+
+    ULift.{u + 1} Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) →+
       ULift.{u + 1} ↥(GeometricPoint.separableClosure sbar) :=
   ((AddEquiv.ulift).symm.toAddMonoidHom.comp φ.hom.toAddMonoidHom).comp
     (AddEquiv.ulift).toAddMonoidHom
@@ -111,22 +113,22 @@ def sepClosureAddHom (φ : ↥(GeometricPoint.separableClosure sbar) →+
 /-- **The germ-evaluation map on sections of `𝐆_a`**: a global function on a pointed étale
 neighbourhood of the geometric point is evaluated at the lift, giving an element of the separable
 closure. -/
-def additiveSectionEval (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+def additiveSectionEval (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (additiveSheafRestriction B K hK).obj.obj (op U) ⟶ sepClosureAdd K sbar :=
   AddCommGrpCat.ofHom
     (additiveSectionHom B K hK sbar U (geometricPointFiberEval B K hK sbar U p))
 
 /-- The germ-evaluation map on sections, computed on a global function. -/
-theorem additiveSectionEval_apply (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
-    (x : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤)) :
+theorem additiveSectionEval_apply (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
+    (x : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤)) :
     ConcreteCategory.hom (additiveSectionEval B K hK sbar U p) (ULift.up x) =
       ULift.up ((geometricPointFiberEval B K hK sbar U p).hom x) := rfl
 
 /-- Equal ring homomorphisms from the global functions give equal additive maps on sections. -/
-private theorem ofHom_additiveSectionHom_congr (U : SmallEtale B (Spec (.of K)) hK)
-    {φ ψ : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) ⟶
+private theorem ofHom_additiveSectionHom_congr (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    {φ ψ : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) ⟶
       CommRingCat.of ↥(GeometricPoint.separableClosure sbar)} (h : φ = ψ) :
     AddCommGrpCat.ofHom (additiveSectionHom B K hK sbar U φ) =
       AddCommGrpCat.ofHom (additiveSectionHom B K hK sbar U ψ) :=
@@ -134,18 +136,18 @@ private theorem ofHom_additiveSectionHom_congr (U : SmallEtale B (Spec (.of K)) 
 
 /-- Germ evaluation is compatible with restriction along a morphism of the small étale site,
 which is what lets it descend to the stalk. -/
-theorem additiveSectionEval_naturality {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem additiveSectionEval_naturality {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (additiveSheafRestriction B K hK).obj.map f.op ≫ additiveSectionEval B K hK sbar U p =
       additiveSectionEval B K hK sbar V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) :=
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) :=
   ofHom_additiveSectionHom_congr B K hK sbar V (geometricPointFiberEval_map B K hK sbar f p)
 
 /-- **The stalk of `𝐆_a` at a geometric point of the spectrum of a field, mapped to the additive
 group of the separable closure.**  The germ of a global function on a pointed étale neighbourhood
 is sent to the value of that function at the lift. -/
 def additiveStalkToSepClosure :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (additiveSheafRestriction B K hK) ⟶ sepClosureAdd K sbar :=
   (fieldSitePoint B K hK sbar).presheafFiberDesc
     (P := (additiveSheafRestriction B K hK).obj)
@@ -154,8 +156,8 @@ def additiveStalkToSepClosure :
 
 /-- The comparison map out of the stalk, precomposed with the germ map over a pointed étale
 neighbourhood, is germ evaluation there. -/
-theorem toPresheafFiber_comp_additiveStalkToSepClosure (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem toPresheafFiber_comp_additiveStalkToSepClosure (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (fieldSitePoint B K hK sbar).toPresheafFiber U p (additiveSheafRestriction B K hK).obj ≫
         additiveStalkToSepClosure B K hK sbar =
       additiveSectionEval B K hK sbar U p :=
@@ -175,8 +177,8 @@ translate of the lift is evaluating and then acting by the automorphism.  This i
 equivariance that makes the comparison of the stalk with the separable closure a map of Galois
 modules. -/
 theorem additiveSectionEval_galoisFiberAction
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     additiveSectionEval B K hK sbar U (galoisFiberAction B K hK sbar σ p) =
       additiveSectionEval B K hK sbar U p ≫ sepClosureAddSmul K sbar σ :=
   ofHom_additiveSectionHom_congr B K hK sbar U
@@ -189,9 +191,9 @@ pointed étale neighbourhood.**  A nonzero element is a unit, where this is
 `AlgebraicGeometry.exists_geometricPointFiberEvalUnits_eq`; the zero element is the value of the
 zero function on the neighbourhood that statement produces at `1`. -/
 theorem exists_geometricPointFiberEval_eq (x : ↥(GeometricPoint.separableClosure sbar)) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK)
-      (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V)
-      (y : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤)),
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+      (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V)
+      (y : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤)),
       (geometricPointFiberEval B K hK sbar V p).hom y = x := by
   classical
   by_cases hx : x = 0
@@ -199,7 +201,7 @@ theorem exists_geometricPointFiberEval_eq (x : ↥(GeometricPoint.separableClosu
     exact ⟨V, p, 0, by rw [map_zero, hx]⟩
   · obtain ⟨V, p, y, hy⟩ :=
       exists_geometricPointFiberEvalUnits_eq B K hK sbar (Units.mk0 x hx)
-    exact ⟨V, p, (y : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤)),
+    exact ⟨V, p, (y : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤)),
       congrArg Units.val hy⟩
 
 /-! ### The stalk of `𝐆_a` is the additive group of the separable closure -/
@@ -210,8 +212,8 @@ attribute [local instance] preservesFilteredColimitsOfSize_forget_addCommGrpCat
 
 /-- The comparison map on the germ of a section over a pointed étale neighbourhood is germ
 evaluation of that section. -/
-private theorem germ_additiveStalkToSepClosure_apply (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+private theorem germ_additiveStalkToSepClosure_apply (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (z : ToType ((additiveSheafRestriction B K hK).obj.obj (op U))) :
     ConcreteCategory.hom (additiveStalkToSepClosure B K hK sbar)
         (ConcreteCategory.hom ((fieldSitePoint B K hK sbar).toPresheafFiber U p
@@ -231,8 +233,8 @@ theorem additiveStalkToSepClosure_bijective :
         ConcreteCategory.hom (additiveSectionEval B K hK sbar U p) z₂ :=
       (germ_additiveStalkToSepClosure_apply B K hK sbar U p z₁).symm.trans
         (hab.trans (germ_additiveStalkToSepClosure_apply B K hK sbar U p z₂))
-    set y₁ : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) := ULift.down z₁ with hy₁
-    set y₂ : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) := ULift.down z₂ with hy₂
+    set y₁ : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) := ULift.down z₁ with hy₁
+    set y₂ : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) := ULift.down z₂ with hy₂
     have hval : (geometricPointFiberEval B K hK sbar U p).hom y₁ =
         (geometricPointFiberEval B K hK sbar U p).hom y₂ :=
       congrArg ULift.down hab'
@@ -242,7 +244,7 @@ theorem additiveStalkToSepClosure_bijective :
     rw [map_sub, sub_eq_zero] at hz
     refine ((fieldSitePoint B K hK sbar).toPresheafFiber_eq_iff' U p z₁ z₂).mpr
       ⟨V, f, q, hq, ?_⟩
-    exact congrArg (fun w : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤) =>
+    exact congrArg (fun w : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤) =>
       ULift.up w) hz
   · obtain ⟨V, p, y, hy⟩ := exists_geometricPointFiberEval_eq B K hK sbar (ULift.down t)
     refine ⟨(fieldSitePoint B K hK sbar).toPresheafFiber V p
@@ -260,10 +262,11 @@ instance isIso_additiveStalkToSepClosure :
 /-- **The stalk of `𝐆_a` at a geometric point of the spectrum of a field is the additive group of
 the separable closure**, raised to the coefficient universe of étale cohomology. -/
 def additiveStalkIsoSepClosure :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (additiveSheafRestriction B K hK) ≅ sepClosureAdd K sbar :=
   asIso (additiveStalkToSepClosure B K hK sbar)
 
 end AlgebraicGeometry
 
 end
+end Stacks

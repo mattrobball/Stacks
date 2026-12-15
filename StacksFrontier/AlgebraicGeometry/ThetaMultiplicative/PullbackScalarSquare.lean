@@ -113,35 +113,35 @@ public theorem head_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ)
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map
           (twistScalarSheafMap 𝒜 i n ((i : ℤ) + n) rfl a) ≫
         ((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒜 ℬ ψ hψ hdom)).inv.app
-            (twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
-          (Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
-            (twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
-          (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
+          (Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
+          (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
             (twistMap 𝒜 ℬ ψ ((i : ℤ) + n))) =
       ((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒜 ℬ ψ hψ hdom)).inv.app
-            (twistingSheaf 𝒜 n) ≫
-          (Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
-            (twistingSheaf 𝒜 n) ≫
-          (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n)) ≫
-        (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+          (Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+          (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n)) ≫
+        (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
           ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).map
             (twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩)) := by
-  have hmid : (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+  have hmid : (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
         ((Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).map
           (twistScalarSheafMap 𝒜 i n ((i : ℤ) + n) rfl a)) ≫
-          (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+          (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
             (twistMap 𝒜 ℬ ψ ((i : ℤ) + n)) =
-      (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n) ≫
-        (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+      (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n) ≫
+        (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
           ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).map
             (twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩)) :=
-    ((Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map_comp _ _).symm.trans
-      ((congrArg (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+    ((Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map_comp _ _).symm.trans
+      ((congrArg (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
         (twistMap_twistScalarSheafMap_comp 𝒜 ℬ ψ i n a)).trans
-        ((Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map_comp _ _))
+        ((Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map_comp _ _))
   exact (CommSq.vert_comp ⟨(Scheme.Modules.pullbackCongr
     (baseChange_comp_mapHom 𝒜 ℬ ψ hψ hdom)).inv.naturality _⟩ (.vert_comp
-      ⟨(Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.naturality _⟩
+      ⟨(Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.naturality _⟩
       ⟨hmid⟩)).w
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] in
@@ -150,23 +150,23 @@ isomorphism for `baseChange_comp_ι`, the congruence along it, and the pullback 
 identity — intertwine the pullback of multiplication by `ψ a` with multiplication by `ψ a`. -/
 public theorem tail_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ) (hdom : mapDomain 𝒜 ℬ ψ = ⊤)
     (i : ℕ) (n : ℤ) (a : 𝒜 i) :
-    (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+    (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
           ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).map
             (twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩)) ≫
-        ((Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
-            (twistingSheaf ℬ ((i : ℤ) + n)) ≫
+        ((Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n)) ≫
           (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒜 ℬ ψ hdom)).hom.app
-            (twistingSheaf ℬ ((i : ℤ) + n)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n)) ≫
           (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-            (twistingSheaf ℬ ((i : ℤ) + n))) =
-      ((Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
-            (twistingSheaf ℬ n) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n))) =
+      ((Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
           (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒜 ℬ ψ hdom)).hom.app
-            (twistingSheaf ℬ n) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
           (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-            (twistingSheaf ℬ n)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) ≫
         twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩ := by
-  exact (CommSq.vert_comp ⟨(Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom)
+  exact (CommSq.vert_comp ⟨(Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)
     (mapDomain 𝒜 ℬ ψ).ι).hom.naturality _⟩ (.vert_comp
       ⟨(Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒜 ℬ ψ hdom)).hom.naturality _⟩
       ⟨(Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.naturality _⟩)).w
@@ -179,28 +179,28 @@ public theorem composite_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ)
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map
           (twistScalarSheafMap 𝒜 i n ((i : ℤ) + n) rfl a) ≫
         (((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒜 ℬ ψ hψ hdom)).inv.app
-              (twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
-            (Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
-              (twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
-            (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
+            (Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((i : ℤ) + n)) ≫
+            (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map
               (twistMap 𝒜 ℬ ψ ((i : ℤ) + n))) ≫
-          ((Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
-              (twistingSheaf ℬ ((i : ℤ) + n)) ≫
+          ((Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n)) ≫
             (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒜 ℬ ψ hdom)).hom.app
-              (twistingSheaf ℬ ((i : ℤ) + n)) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n)) ≫
             (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-              (twistingSheaf ℬ ((i : ℤ) + n)))) =
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ ((i : ℤ) + n)))) =
       (((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒜 ℬ ψ hψ hdom)).inv.app
-              (twistingSheaf 𝒜 n) ≫
-            (Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
-              (twistingSheaf 𝒜 n) ≫
-            (Scheme.Modules.pullback (baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n)) ≫
-          ((Scheme.Modules.pullbackComp (baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
-              (twistingSheaf ℬ n) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+            (Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapHom 𝒜 ℬ ψ)).inv.app
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+            (Scheme.Modules.pullback (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom)).map (twistMap 𝒜 ℬ ψ n)) ≫
+          ((Scheme.Modules.pullbackComp (ProjMapTwistDegreeSection.baseChange 𝒜 ℬ ψ hdom) (mapDomain 𝒜 ℬ ψ).ι).hom.app
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
             (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒜 ℬ ψ hdom)).hom.app
-              (twistingSheaf ℬ n) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
             (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-              (twistingSheaf ℬ n))) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) ≫
         twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩ := by
   exact (CommSq.vert_comp ⟨head_twistScalarSheafMap 𝒜 ℬ ψ hψ hdom i n a⟩
     ⟨tail_twistScalarSheafMap 𝒜 ℬ ψ hdom i n a⟩).w

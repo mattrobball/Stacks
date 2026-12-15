@@ -61,8 +61,8 @@ lies in `CH_{k - p}(T ×_X Z)`, where `k - p > k + q` exceeds the delta-dimensio
 so that group is zero. -/
 theorem BivariantClass.eq_zero_of_relativeDimension_le (f : Z ⟶ X) [LocallyOfFiniteType f]
     (hf : f ≫ sX = sZ) (q : ℤ)
-    (hdim : ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [IsIntegral T]
-      (w : ↥(pullback f g)), relativeDimension C.dimensionFunction (pullback.fst f g ≫ sZ) w ≤
+    (hdim : ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
+      (w : ↥(Limits.pullback f g)), relativeDimension C.dimensionFunction (pullback.fst f g ≫ sZ) w ≤
         relativeDimension C.dimensionFunction (g ≫ sX) (genericPoint T) + q)
     {p : ℤ} (hp : p < -q) (c : BivariantClass C G sZ sX f hf p) : c = 0 := by
   rw [BivariantClass.eq_zero_iff_capsIntegralFundamentalClassesToZero]
@@ -80,8 +80,8 @@ integral scheme `T` has delta-dimension at most that of the generic point of `T`
 is a closed immersion into `T`, which preserves delta-dimensions of points, and the generic point
 of `T` specializes to every point. -/
 theorem relativeDimension_pullback_fst_le_genericPoint (f : Z ⟶ X) [IsClosedImmersion f]
-    (hf : f ≫ sX = sZ) {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [IsIntegral T]
-    (w : ↥(pullback f g)) :
+    (hf : f ≫ sX = sZ) {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
+    (w : ↥(Limits.pullback f g)) :
     relativeDimension C.dimensionFunction (pullback.fst f g ≫ sZ) w ≤
       relativeDimension C.dimensionFunction (g ≫ sX) (genericPoint T) := by
   have hcomp : pullback.fst f g ≫ sZ = pullback.snd f g ≫ (g ≫ sX) := by

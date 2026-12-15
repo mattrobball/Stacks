@@ -48,6 +48,7 @@ fewer elements than the cofinality `B.cutoff.ord.cof` of the site's size cutoff.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -59,9 +60,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,8 +71,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-! ### Situation 09RH as Situation 0DKU over itself -/
@@ -173,7 +175,7 @@ theorem isColim_limitSystem_of_pseudoCoherent (hI : Cardinal.mk I < B.cutoff.ord
     RelativeDescentSituation.homDescentOfPseudoCoherent_proved I D.relativeSituation
       (D.relativeSituation.isSchemeLimit_of_size hI) E₀ K₀ hE hK hTor
   refine ⟨fun i j h s =>
-    PullbackData.LimitSystem.projHom_trans
+    CategoryTheory.PullbackData.LimitSystem.projHom_trans
       (smallEtaleDerivedPullbackData_isCoherent B S hS) E₀ K₀ h s, fun t => ?_,
     fun i s s' hss => ?_⟩
   · obtain ⟨i, φ, hφ⟩ := hsurj t
@@ -198,9 +200,9 @@ theorem isColim_limitSystem_of_isPseudoCoherent_of_isQuasicoherentOnSite
     (hI : Cardinal.mk I < B.cutoff.ord.cof)
     (hE : (smallEtaleRingedSite B S hS (D.stage D.base).obj
       (D.stage D.base).property).IsPseudoCoherent E₀)
-    (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hK : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-        n).obj K₀).IsQuasicoherentOnSite)
+        n).obj K₀)))
     (hTor : HasLocallyFiniteTorDimensionAlong (𝟙 (D.stage D.base)) K₀) :
     D.limitSystem.IsColim (smallEtaleDerivedPullbackData B S hS) E₀ K₀ :=
   isColim_limitSystem_of_pseudoCoherent D E₀ K₀ hI hE hK hTor
@@ -210,3 +212,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

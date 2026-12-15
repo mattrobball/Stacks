@@ -103,7 +103,7 @@ def dualIsoHomComplex (p : @ExactPairing _ _ (monoidalCategoryCochainComplex R) 
   let := symmetricCategoryCochainComplex R
   let := monoidalClosedCochainComplex R
   let := p
-  rightDualIsoIhomUnit K L
+  CategoryTheory.rightDualIsoIhomUnit K L
 
 /-- The degree-`n` term of `SheafHom^•(K, 𝒪)` is the product over `p` of the internal homs out
 of `K^p` into the degree-`p + n` term of the unit. -/

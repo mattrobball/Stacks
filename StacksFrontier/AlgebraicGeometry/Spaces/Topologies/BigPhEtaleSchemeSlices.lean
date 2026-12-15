@@ -54,13 +54,15 @@ compatibility `h : P.fppfSite = E.fppfSite`, which is eliminated by `cases`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- The identity-on-schemes functor between the two cutoff categories of a big ph site of
@@ -77,7 +79,7 @@ instance schemesToFppf_faithful : (schemesToFppf P).Faithful where
 
 /-- The inclusion of the schemes of a big fppf site into its algebraic spaces is fully
 faithful, by the Yoneda lemma. -/
-def _root_.AlgebraicGeometry.schemeSpaceFunctorFullyFaithful (B : BigFppfSite.{u})
+def _root_.Stacks.AlgebraicGeometry.schemeSpaceFunctorFullyFaithful (B : BigFppfSite.{u})
     (hS : B.Contains S) :
     (schemeSpaceFunctor B S hS).FullyFaithful where
   preimage f := yoneda.preimage f.hom
@@ -108,7 +110,7 @@ instance overPost_schemeToSpace_isDenseSubsite (U : P.Schemes) :
       ((BigPHOver.topology P.schemeSite S P.scheme_mem).over U)
       (P.topology.over (P.schemeToSpace.obj U)) := by
   have := (phSchemeToSpace_isSpecialCocontinuous P).2
-  exact Functor.isDenseSubsite_overPost_of_fullyFaithful _ _ _ U
+  exact CategoryTheory.Functor.isDenseSubsite_overPost_of_fullyFaithful _ _ _ U
 
 /-- The functor from the slice of the big ph site of schemes at a scheme `U` over `S` to the
 slice of the big ph site of algebraic spaces at the algebraic space represented by `U`. -/
@@ -202,7 +204,7 @@ instance overPost_schemeToEtaleSpace_isDenseSubsite (U : P.Schemes) :
         ((phAssociatedBigEtaleSite P.schemeSite).obj S P.scheme_mem) |>.over U)
       (E.bigEtaleTopology (etaleSpace P E h (P.schemeToSpace.obj U))) := by
   have := schemeToEtaleSpace_isDenseSubsite P E h
-  exact Functor.isDenseSubsite_overPost_of_fullyFaithful
+  exact CategoryTheory.Functor.isDenseSubsite_overPost_of_fullyFaithful
     ((phAssociatedBigEtaleSite P.schemeSite).topology.over
       ((phAssociatedBigEtaleSite P.schemeSite).obj S P.scheme_mem))
     E.topology (schemeToEtaleSpace P E h) U
@@ -272,7 +274,7 @@ schemes, restricted along the inclusions of the small étale site into the slice
 into all schemes. In particular it depends on the big étale site only through its cutoff. -/
 theorem smallEtale_topology_eq_comap (E' : BigEtaleSite.{u}) (T : E'.Scheme) :
     SmallEtale.topology E' T.obj T.property =
-      (((Scheme.etalePrecoverage.comap E'.inclusion).comap (Over.forget T)).comap
+      (((AlgebraicGeometry.Scheme.etalePrecoverage.comap E'.inclusion).comap (Over.forget T)).comap
         (SmallEtale.inclusion E' T.obj T.property)).toGrothendieck := by
   rw [SmallEtale.topology, smallEtale_precoverage_eq_comap, bigEtaleOver_precoverage_eq_comap,
     bigEtalePrecoverage_eq_comap]
@@ -374,3 +376,4 @@ theorem exists_smallEtaleSchemeChart (U : P.Schemes) :
     fun _ ↦ Over.OverMorphism.ext (ObjectProperty.hom_ext _ rfl)⟩
 
 end AlgebraicGeometry.BigPHSpaceSite
+end Stacks

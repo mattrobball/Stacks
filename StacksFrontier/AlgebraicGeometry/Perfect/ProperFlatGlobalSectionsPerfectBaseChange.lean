@@ -68,7 +68,7 @@ pullback `g^* F`.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex)
-open AlgebraicGeometry.ProperFlatBaseChange (singleDegreeComplex)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatBaseChange (singleDegreeComplex)
 
 universe u
 
@@ -96,7 +96,7 @@ The proof is the source's: the alternating Čech complex of a finite affine cove
 clause (1) by [Stacks, Tag 0658] and the Čech form of clause (2) because derived and ordinary
 extension of scalars agree on it ([Stacks, Tag 06XY]). -/
 @[stacks 07VK]
-theorem isPerfect_and_isIso_baseChange [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem isPerfect_and_isIso_baseChange [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     StacksDraft.Perfect.IsPerfect (derivedGlobalSectionsOverBase f F) ∧
       ∀ {A' : Type u} [CommRing A'] (φ : A →+* A') {X' : Scheme.{u}}

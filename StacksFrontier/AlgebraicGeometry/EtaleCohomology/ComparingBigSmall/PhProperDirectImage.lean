@@ -62,13 +62,15 @@ The source phrases the second step as "`ε_{Y,*}` reflects isomorphisms and
 * [Stacks Project, Tag 0DDW](https://stacks.math.columbia.edu/tag/0DDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.CategoryTheory.TwoSquare
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigPHSite.{u}) {X Y : B.Schemes} (f : X ⟶ Y)
 
@@ -90,7 +92,7 @@ sheaves of sets on `(Sch/Y)_ph`: the base change map
 `AlgebraicGeometry.bigPHSmallEtaleDirectImageBaseChange` of the square of topoi of Stacks 0DDX
 is an isomorphism. -/
 @[stacks 0DDY]
-public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [IsProper (B.inclusion.map f)] :
+public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     IsIso (bigPHSmallEtaleDirectImageBaseChange B f) := by
   let E := phAssociatedBigEtaleSite B
   let εX := phToBigEtaleMorphism B X
@@ -179,7 +181,7 @@ public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [IsProper (B.inclusion
 /-- **Stacks 0DDY**, as an isomorphism: for a proper morphism `f : X ⟶ Y` of a big ph site,
 `a_Y⁻¹ ∘ f_{small,*} ≅ f_{big,ph,*} ∘ a_X⁻¹`, the isomorphism being the base change map
 `AlgebraicGeometry.bigPHSmallEtaleDirectImageBaseChange`. -/
-public def bigPHSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
+public def bigPHSmallEtaleDirectImageIso [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     (phSmallEtaleMorphism B f).pushforward ⋙ (phToSmallEtaleMorphism B Y).inverseImage ≅
       (phToSmallEtaleMorphism B X).inverseImage ⋙ (bigPHMorphism B X Y f).pushforward :=
   have := isIso_bigPHSmallEtaleDirectImageBaseChange B f
@@ -188,3 +190,4 @@ public def bigPHSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
 end AlgebraicGeometry
 
 end
+end Stacks

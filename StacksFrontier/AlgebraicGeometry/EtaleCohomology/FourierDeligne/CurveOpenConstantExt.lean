@@ -53,16 +53,16 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- Poincaré duality is perfect for `Ext^•_Y(Λ_Y, V_! Λ_U)`, for some injective trace. -/
 private theorem exists_isDualityPerfect_extensionByZeroOfRestriction_of_curve
-    (f : Y ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
+    (f : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] (hV : Set.range V.base = (↑S : Set Y)ᶜ)
     [Nonempty U] :
-    ∃ t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ,
-      Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    ∃ t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ,
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj
           (unitSheaf (X := Y) ℓ)) := by
   obtain ⟨t, ht⟩ := exists_injective_trace_of_curve f hℓ
@@ -75,17 +75,17 @@ proper curve whose complement is a nonempty finite set of closed points, once `H
 theorem subsingleton_ext_unitSheaf_extensionByZeroOfRestriction_of_curve (hℓ : IsUnit (ℓ : k))
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y)) (hSne : S.Nonempty)
     {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] (hV : Set.range V.base = (↑S : Set Y)ᶜ)
-    [Nonempty U] (h1 : Subsingleton (Ext (unitSheaf (X := U) ℓ) (unitSheaf (X := U) ℓ) 1))
+    [Nonempty U] (h1 : Subsingleton (Abelian.Ext (unitSheaf (X := U) ℓ) (unitSheaf (X := U) ℓ) 1))
     (q : ℕ) (hq : q ≠ 2) :
-    Subsingleton (Ext (unitSheaf (X := Y) ℓ)
+    Subsingleton (Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj
         (unitSheaf (X := Y) ℓ)) q) := by
   obtain ⟨t, hPD⟩ :=
     exists_isDualityPerfect_extensionByZeroOfRestriction_of_curve f hℓ S hS V hV
   let ΛY := unitSheaf (X := Y) ℓ
   let F := (etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj ΛY
-  have hdual : ∀ (i j : ℕ) (h : i + j = 2), Subsingleton (Ext F ΛY j) →
-      Subsingleton (Ext ΛY F i) := by
+  have hdual : ∀ (i j : ℕ) (h : i + j = 2), Subsingleton (Abelian.Ext F ΛY j) →
+      Subsingleton (Abelian.Ext ΛY F i) := by
     intro i j h hj
     refine ⟨fun x y => (hPD i j h).1 ?_⟩
     ext z
@@ -110,15 +110,15 @@ theorem subsingleton_ext_unitSheaf_extensionByZeroOfRestriction_of_curve (hℓ :
     let adj := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) V
     let A := (etaleModuleRestriction.{u, 0} (ZMod ℓ) V).obj ΛY
     let eA := unitSheafIsoRestrictionOfIsOpenImmersion (ℓ := ℓ) V
-    have : Subsingleton (Ext A (unitSheaf (X := U) ℓ) 1) :=
+    have : Subsingleton (Abelian.Ext A (unitSheaf (X := U) ℓ) 1) :=
       (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso (Z := unitSheaf (X := U) ℓ)
         eA.inv 1).2.subsingleton
-    have : Subsingleton (Ext A A 1) :=
+    have : Subsingleton (Abelian.Ext A A 1) :=
       (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso (X := A) eA.hom 1).2.subsingleton
     exact (Stacks.ExtAdjunction.extMap_bijective adj A ΛY 1).2.subsingleton
-  · have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  · have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
     exact subsingleton_ext_unitSheaf_of_curve f
-      (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le F q hq3
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le F q hq3
 
 include f in
 /-- **`Ext²_Y(Λ_Y, V_! Λ_U)` has `ℓ` elements**, for an open immersion `V : U → Y` of a nonempty
@@ -128,7 +128,7 @@ theorem natCard_ext_two_unitSheaf_extensionByZeroOfRestriction_of_curve (hℓ : 
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] (hV : Set.range V.base = (↑S : Set Y)ᶜ)
     [Nonempty U] :
-    Nat.card (Ext (unitSheaf (X := Y) ℓ)
+    Nat.card (Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj
         (unitSheaf (X := Y) ℓ)) 2) = ℓ := by
   obtain ⟨t, hPD⟩ :=
@@ -138,16 +138,16 @@ theorem natCard_ext_two_unitSheaf_extensionByZeroOfRestriction_of_curve (hℓ : 
   let F := (etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj ΛY
   let A := (etaleModuleRestriction.{u, 0} (ZMod ℓ) V).obj ΛY
   let adj := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) V
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
-  have : IsIntegral U := isIntegral_of_isOpenImmersion V
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral U := isIntegral_of_isOpenImmersion V
   let eA := unitSheafIsoRestrictionOfIsOpenImmersion (ℓ := ℓ) V
-  have hA0 : Nat.card (Ext A A 0) = ℓ := by
+  have hA0 : Nat.card (Abelian.Ext A A 0) = ℓ := by
     rw [Nat.card_congr (Ext.homEquiv₀ (X := A) (Y := A)),
       ← Nat.card_congr (Iso.homCongr eA eA)]
     exact natCard_end_unitSheaf (X := U) ℓ
-  have hF0 : Nat.card (Ext F ΛY 0) = ℓ :=
+  have hF0 : Nat.card (Abelian.Ext F ΛY 0) = ℓ :=
     (Nat.card_eq_of_bijective _ (Stacks.ExtAdjunction.extMap_bijective adj A ΛY 0)).symm.trans hA0
-  have : Finite (Ext F ΛY 0) := Nat.finite_of_card_ne_zero
+  have : Finite (Abelian.Ext F ΛY 0) := Nat.finite_of_card_ne_zero
     (hF0.trans_ne (Fact.out : ℓ.Prime).ne_zero)
   rw [Nat.card_eq_of_bijective _ hPD, ExtensionTorsor.natCard_addMonoidHom_zmod, hF0]
 
@@ -163,19 +163,19 @@ variable (k : Type u) [Field k]
 points**: it is the complement of a nonempty open in a Noetherian integral scheme of dimension
 one, and it is not empty because `𝔸¹_k` is not proper over `k`. -/
 theorem exists_finset_compl_range_fromAffineSpace :
-    ∃ S : Finset (projectiveSpaceOver 1 (Spec (.of k))), (∀ y ∈ S, IsClosed ({y} : Set _)) ∧
-      S.Nonempty ∧ Set.range (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base =
-        (↑S : Set (projectiveSpaceOver 1 (Spec (.of k))))ᶜ := by
-  let Y := projectiveSpaceOver 1 (Spec (.of k))
-  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ projectiveSpaceOver 1 (Spec (.of k)) :=
-    ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
-  have : IsOpenImmersion V := ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
-  have := isCurve_projectiveSpaceOver_one k
-  have : IsIntegral Y := isIntegral_projectiveSpace_one k
+    ∃ S : Finset (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))), (∀ y ∈ S, IsClosed ({y} : Set _)) ∧
+      S.Nonempty ∧ Set.range (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base =
+        (↑S : Set (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))))ᶜ := by
+  let Y := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))
+  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) :=
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
+  have : IsOpenImmersion V := AlgebraicGeometry.ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
+  have := AlgebraicGeometry.isCurve_projectiveSpaceOver_one k
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_projectiveSpace_one k
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (Y ↘ Spec (.of k))
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace (Y ↘ Spec (.of k))
-  have : IsNoetherian Y := {}
-  have hdim : topologicalKrullDim Y = 1 := topologicalKrullDim_projectiveSpace_one k
+  have : AlgebraicGeometry.IsNoetherian Y := {}
+  have hdim : topologicalKrullDim Y = 1 := AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k
   obtain ⟨a⟩ : Nonempty (AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k))) := inferInstance
   have hU : V.opensRange ≠ ⊥ := fun h => by
     have : V.base a ∈ (V.opensRange : Set Y) := ⟨a, rfl⟩
@@ -197,13 +197,13 @@ theorem exists_finset_compl_range_fromAffineSpace :
       rw [hS]
       exact isClosed_univ
     have : IsClosedImmersion V := IsClosedImmersion.of_isPreimmersion _ hclosed
-    have hover : V ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) =
+    have hover : V ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) =
         AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ↘ Spec (.of k) :=
-      ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of k))
+      AlgebraicGeometry.ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of k))
     have hproper : IsProper (AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ↘ Spec (.of k)) := by
       rw [← hover]
       infer_instance
-    exact not_isProper_affineSpace k (ULift.{u} (Fin 1)) hproper
+    exact AlgebraicGeometry.not_isProper_affineSpace k (ULift.{u} (Fin 1)) hproper
   · rw [Set.Finite.coe_toFinset, compl_compl]
     rfl
 
@@ -224,48 +224,48 @@ theorem nonempty_extensionByZeroOfRestriction_iso_of_range_eq {Y U W : Scheme.{u
 /-- **`H^q_c(𝔸¹_k, ℤ/ℓ) = Ext^q_{ℙ¹}(Λ, j_! Λ) = 0` for `q ≠ 2`**, for any open immersion `j`
 into `ℙ¹_k` with the image of the first chart. -/
 theorem subsingleton_ext_unitSheaf_extensionByZeroOfRestriction_affineChart (hℓ : IsUnit (ℓ : k))
-    {X : Scheme.{u}} (ι : X ⟶ projectiveSpaceOver 1 (Spec (.of k))) [IsOpenImmersion ι]
+    {X : Scheme.{u}} (ι : X ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) [IsOpenImmersion ι]
     (hι : Set.range ι.base =
-      Set.range (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base)
+      Set.range (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base)
     (q : ℕ) (hq : q ≠ 2) :
-    Subsingleton (Ext (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)
+    Subsingleton (Abelian.Ext (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) ι).obj
-        (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)) q) := by
-  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ projectiveSpaceOver 1 (Spec (.of k)) :=
-    ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
-  have : IsOpenImmersion V := ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
-  have := isCurve_projectiveSpaceOver_one k
+        (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)) q) := by
+  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) :=
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
+  have : IsOpenImmersion V := AlgebraicGeometry.ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
+  have := AlgebraicGeometry.isCurve_projectiveSpaceOver_one k
   obtain ⟨S, hS, hSne, hV⟩ := exists_finset_compl_range_fromAffineSpace k
   have : NeZero (ℓ : k) := ⟨hℓ.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k ℓ
   have h1 := KummerFlag.subsingleton_ext_one_unitSheaf_affineSpace k 1 hζ hℓ
   obtain ⟨e⟩ := nonempty_extensionByZeroOfRestriction_iso_of_range_eq (ℓ := ℓ) ι V hι
-    (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)
+    (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)
   have := subsingleton_ext_unitSheaf_extensionByZeroOfRestriction_of_curve
-    (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) hℓ S hS hSne V hV h1 q hq
+    (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) hℓ S hS hSne V hV h1 q hq
   exact (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
-    (X := unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ) e.inv q).2.subsingleton
+    (X := unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ) e.inv q).2.subsingleton
 
 /-- **`H²_c(𝔸¹_k, ℤ/ℓ) = Ext²_{ℙ¹}(Λ, j_! Λ)` has `ℓ` elements**, for any open immersion `j`
 into `ℙ¹_k` with the image of the first chart. -/
 theorem natCard_ext_two_unitSheaf_extensionByZeroOfRestriction_affineChart (hℓ : IsUnit (ℓ : k))
-    {X : Scheme.{u}} (ι : X ⟶ projectiveSpaceOver 1 (Spec (.of k))) [IsOpenImmersion ι]
+    {X : Scheme.{u}} (ι : X ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) [IsOpenImmersion ι]
     (hι : Set.range ι.base =
-      Set.range (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base) :
-    Nat.card (Ext (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)
+      Set.range (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))).base) :
+    Nat.card (Abelian.Ext (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) ι).obj
-        (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)) 2) = ℓ := by
-  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ projectiveSpaceOver 1 (Spec (.of k)) :=
-    ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
-  have : IsOpenImmersion V := ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
-  have := isCurve_projectiveSpaceOver_one k
+        (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)) 2) = ℓ := by
+  let V : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of k)) ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) :=
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of k))
+  have : IsOpenImmersion V := AlgebraicGeometry.ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of k))
+  have := AlgebraicGeometry.isCurve_projectiveSpaceOver_one k
   obtain ⟨S, hS, -, hV⟩ := exists_finset_compl_range_fromAffineSpace k
   obtain ⟨e⟩ := nonempty_extensionByZeroOfRestriction_iso_of_range_eq (ℓ := ℓ) ι V hι
-    (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ)
+    (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ)
   exact (Nat.card_eq_of_bijective _ (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
-    (X := unitSheaf (X := projectiveSpaceOver 1 (Spec (.of k))) ℓ) e.hom 2)).trans
+    (X := unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) ℓ) e.hom 2)).trans
     (natCard_ext_two_unitSheaf_extensionByZeroOfRestriction_of_curve
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) hℓ S hS V hV)
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) hℓ S hS V hV)
 
 end Chart
 

@@ -43,41 +43,43 @@ explicit argument.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The problem posed in the proof of Stacks 07SU, for one stratum.** For every
 quasi-compact quasi-separated algebraic space `X` over `Spec ℤ` and every elementary chart
 `f : V ⟶ X` with `V` quasi-compact and separated and `f` surjective, which is an isomorphism off
 an open subspace `U ⊆ X`, a Noetherian approximation of `U` gives one of `X`. -/
 def NoetherianApproximationExtendsOverElementaryChart : Prop :=
-  ∀ (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (V : BigFppfOver B (⊤_ Scheme.{u}) hZ) (C : ElementaryChart X V),
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X →
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X →
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X →
-    CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) →
-    Scheme.IsSeparated ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) →
+  ∀ (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (C : ElementaryChart X V),
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X →
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X →
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X →
+    CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V) →
+    AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V) →
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) C.f →
-    IsOpenSubspace B (⊤_ Scheme.{u}) hZ C.U →
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ C.U.toFunctor →
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) C.f →
+    IsOpenSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ C.U →
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ C.U.toFunctor →
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X
 
 variable {B hZ}
 
 /-- In the points of an open subspace `Y` of `X`, the inverse image of a smaller subfunctor
 `U ≤ Y` and a subfunctor `T` of `Y` whose image in `X` is the complement of `U` in `Y` are
 complementary. -/
-theorem range_pointsMap_eq_compl_of_le {S : Scheme.{u}} {hS : B.Contains S}
+theorem range_pointsMap_eq_compl_of_le {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U Y : Subfunctor X} (hle : U ≤ Y)
     (T : Subfunctor Y.toFunctor)
     (hT : Set.range (pointsMap B S hS T.toFunctor (T.ι ≫ Y.ι)) =
@@ -119,19 +121,19 @@ Noetherian approximation of the empty open subspace, gives a Noetherian approxim
 quasi-compact quasi-separated algebraic space over `Spec ℤ`. -/
 theorem hasNoetherianApproximation_of_extendsOverElementaryChart
     (hstep : NoetherianApproximationExtendsOverElementaryChart B hZ)
-    (hempty : ∀ X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X →
-      HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ
-        ((⊥ : Subfunctor X).sheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)).toFunctor)
-    (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X) :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X := by
+    (hempty : ∀ X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X →
+      HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+        ((⊥ : Subfunctor X).sheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).toFunctor)
+    (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X := by
   obtain ⟨n, U, -, hU0, hUn, hUopen, hUmono, T, V, f, hdata⟩ :=
-    exists_finiteFiltration_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ X hX hqc hqs
+    exists_finiteFiltration_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X hX hqc hqs
   have key : ∀ k, k ≤ n →
-      HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ (U (n - k)).toFunctor := by
+      HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (U (n - k)).toFunctor := by
     intro k
     induction k with
     | zero =>
@@ -146,22 +148,23 @@ theorem hasNoetherianApproximation_of_extendsOverElementaryChart
       rw [← hp1] at ih'
       obtain ⟨hTcl, hrange, -, hVc, hVsep, hsurj, het, hiso⟩ := hdata ⟨n - (k + 1), hpn⟩
       have hle : U (n - (k + 1) + 1) ≤ U (n - (k + 1)) := hUmono _ hpn
-      have hU' := isOpenSubspace_preimage_of_le B (⊤_ Scheme.{u}) hZ hle
+      have hU' := isOpenSubspace_preimage_of_le B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hle
         (hUopen _ (by omega))
       have hX' := (hUopen (n - (k + 1)) hpn.le).1
-      have hqs' := isAbsolutelyQuasiSeparated_of_mono B (⊤_ Scheme.{u}) hZ hZ hX'
+      have hqs' := isAbsolutelyQuasiSeparated_of_mono B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hX'
         (U (n - (k + 1))).ι inferInstance hqs
-      have hqc' := isQuasiCompactSpace_of_isSurjective B (⊤_ Scheme.{u}) hZ
-        (isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ _) hX' _
-        (isSurjective_of_presheafSurjective B (⊤_ Scheme.{u}) hZ _ hsurj)
-        (isQuasiCompactSpace_yoneda B (⊤_ Scheme.{u}) hZ _ hVc)
+      have hqc' := isQuasiCompactSpace_of_isSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _) hX' _
+        (isSurjective_of_presheafSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hsurj)
+        (isQuasiCompactSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hVc)
       exact hstep _ _ (ElementaryChart.ofStratum _ hsurj het _ _ hU' hTcl
         (range_pointsMap_eq_compl_of_le hle _ hrange) hiso) hX' hqc' hqs' hVc hVsep hsurj hU'
         (ih'.ofIso (preimageIso_of_le hle).symm)
   have h0 := key n le_rfl
   rw [Nat.sub_self, hU0] at h0
-  exact h0.ofIso (topSubfunctorIso B (⊤_ Scheme.{u}) hZ)
+  exact h0.ofIso (topSubfunctorIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

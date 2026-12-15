@@ -25,13 +25,15 @@ Stacks Tag 01Z5.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
 
 include hc in
 /-- Suppose `{ Xᵢ }` is a cofiltered inverse system of quasi-compact quasi-separated schemes with
@@ -40,12 +42,13 @@ is quasi-affine for every `i ⟶ i₀`. -/
 @[stacks 01Z5 "Stated for a cofiltered index category; `i ⟶ i₀` plays the role of
 `i ≥ i₀`."]
 lemma Scheme.exists_forall_isQuasiAffine_of_isLimit [IsCofiltered I]
-    [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ (i : I), CompactSpace (D.obj i)]
     [∀ (i : I), QuasiSeparatedSpace (D.obj i)]
-    [IsQuasiAffine c.pt] :
-    ∃ i₀, ∀ i (_ : i ⟶ i₀), IsQuasiAffine (D.obj i) := by
-  obtain ⟨i₀, hi₀⟩ := Scheme.exists_isQuasiAffine_of_isLimit D c hc
-  exact ⟨i₀, fun _ f ↦ IsQuasiAffine.of_isAffineHom (D.map f)⟩
+    [AlgebraicGeometry.Scheme.IsQuasiAffine c.pt] :
+    ∃ i₀, ∀ i (_ : i ⟶ i₀), AlgebraicGeometry.Scheme.IsQuasiAffine (D.obj i) := by
+  obtain ⟨i₀, hi₀⟩ := AlgebraicGeometry.Scheme.exists_isQuasiAffine_of_isLimit D c hc
+  exact ⟨i₀, fun _ f ↦ AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom (D.map f)⟩
 
 end AlgebraicGeometry
+end Stacks

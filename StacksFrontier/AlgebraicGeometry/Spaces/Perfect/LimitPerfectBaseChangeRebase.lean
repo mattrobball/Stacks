@@ -42,19 +42,21 @@ producing presentations and one consequence.
 * [Stacks Project, Situation 75.24.1 (Tag 09RH)](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Situation 09RH with its chosen index moved to `i`.** -/
@@ -72,7 +74,7 @@ theorem le_stageOfLE (i : D.Stages) (j : (D.withBase
 
 /-- **The stages of Situation 09RH, as a system over the chosen stage.** -/
 abbrev stagesLimitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (D.stage D.base) D.Stages where
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (D.stage D.base) D.Stages where
   stage j := D.stage j.val
   toBase j := D.transition j.property
   transition {i j} h := D.transition (show i.val ≤ j.val from h)
@@ -101,9 +103,9 @@ variable {D}
 morphism `y' : W' ⟶ W`, compatibly with the transition morphisms and the projections, then the
 system `j ↦ W'_j` is presented along `y' ≫ y`. -/
 def BaseChangeData.ofIsPullback {W W' : AlgebraicSpaces B S hS} {y : W ⟶ D.stage D.base}
-    {Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
+    {Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
     (β : D.BaseChangeData y Sys) (y' : W' ⟶ W) {y'' : W' ⟶ D.stage D.base} (hy : y' ≫ y = y'')
-    {Sys' : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W' D.Stages}
+    {Sys' : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W' D.Stages}
     (g : ∀ j, Sys'.stage j ⟶ Sys.stage j)
     (hg : ∀ j, IsPullback (g j).hom (Sys'.toBase j).hom (Sys.toBase j).hom y'.hom)
     (hgt : ∀ {i j : D.Stages} (h : i ≤ j), Sys'.transition h ≫ g i = g j ≫ Sys.transition h)
@@ -131,9 +133,9 @@ variable {W : AlgebraicSpaces B S hS}
 variable (D) in
 /-- **A system over `W` read beyond its stage `i`**, as a system over `W_i` indexed by the stages
 of Situation 09RH with its chosen index moved to `i`. -/
-abbrev rebaseSystem (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages)
+abbrev rebaseSystem (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages)
     (i : D.Stages) :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (Sys.stage i) (D.withBase i.val).Stages
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (Sys.stage i) (D.withBase i.val).Stages
     where
   stage j := Sys.stage (D.stageOfLE i j)
   toBase j := Sys.transition (D.le_stageOfLE i j)
@@ -147,7 +149,7 @@ abbrev rebaseSystem (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS
   proj_transition _ := Sys.proj_transition _
 
 variable {y : W ⟶ D.stage D.base}
-  {Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
+  {Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
 
 /-- **A presentation read beyond its stage `i`**: the stages `W_j` for `j ≥ i` are presented
 along `W_i ⟶ X_i`, for Situation 09RH with its chosen index moved to `i`. -/
@@ -197,3 +199,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -97,13 +97,15 @@ cannot solve such a `max` against `u + 1`.
 * [Stacks Project, Tag 09BG](https://stacks.math.columbia.edu/tag/09BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
   [IsNoetherianRing Λ]
@@ -125,7 +127,7 @@ constant, and reads the subsheaf off there. That neighbourhood is itself an éta
 open part of the piece it dominates, so **nothing is descended along `U ×_X U ⇉ U`**. It is proved
 in `AlgebraicGeometry.finiteTypeLocallyConstantSubsheavesAreConstructible`. -/
 public def FiniteTypeLocallyConstantSubsheavesAreConstructible : Prop :=
-  ∀ (Z : B.Scheme) (g : Z ⟶ X), IsImmersion (B.inclusion.map g) →
+  ∀ (Z : B.Scheme) (g : Z ⟶ X), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
     ∀ (G F : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ)) (i : G ⟶ F),
       Mono i →
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
@@ -140,15 +142,15 @@ it.
 
 No `@[stacks]` attribute appears on this statement: it is a step of the proof of Stacks 09BH (3),
 and the tag is attributed to the statements of that part below. -/
-public theorem finiteTypeLocallyConstantSubsheavesAreConstructible [IsNoetherian X.obj] :
+public theorem finiteTypeLocallyConstantSubsheavesAreConstructible [AlgebraicGeometry.IsNoetherian X.obj] :
     FiniteTypeLocallyConstantSubsheavesAreConstructible B X Λ := by
   intro Z g hg G F i hi hF
-  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : IsNoetherian X.obj)
-  have hlnX : IsLocallyNoetherian (B.inclusion.obj X) := hNoeth.1
+  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : AlgebraicGeometry.IsNoetherian X.obj)
+  have hlnX : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj X) := hNoeth.1
   have hnsX : TopologicalSpace.NoetherianSpace (B.inclusion.obj X) :=
     (inferInstance : TopologicalSpace.NoetherianSpace X.obj)
-  have hlnZ : IsLocallyNoetherian Z.obj :=
-    LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map g)
+  have hlnZ : AlgebraicGeometry.IsLocallyNoetherian Z.obj :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map g)
   have hnsZ : TopologicalSpace.NoetherianSpace Z.obj :=
     (B.inclusion.map g).isEmbedding.isInducing.noetherianSpace
   exact isConstructibleModuleSheaf_of_mono_of_isFiniteTypeLocallyConstant B Λ Z i hF
@@ -164,14 +166,14 @@ constructible on the stratum. The strata are immersed with constructible images 
 `X`, so Stacks 09YR carries constructibility back to `X`. -/
 @[stacks 09BH "part (3), subsheaf; Stacks 095E, Stacks 09YR, Stacks 03RZ (3) and the geometric \
 step of the source's proof are all discharged from the library"]
-public theorem isConstructibleModuleSheaf_of_mono [IsNoetherian X.obj]
+public theorem isConstructibleModuleSheaf_of_mono [AlgebraicGeometry.IsNoetherian X.obj]
     {G F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
     (i : G ⟶ F) [Mono i] (hF : IsConstructibleModuleSheaf B X Λ F) :
     IsConstructibleModuleSheaf B X Λ G := by
-  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : IsNoetherian X.obj)
+  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : AlgebraicGeometry.IsNoetherian X.obj)
   have _ : CompactSpace X.obj := hNoeth.2
-  have _ : IsLocallyNoetherian X.obj := hNoeth.1
-  have _ : QuasiSeparatedSpace X.obj := IsLocallyNoetherian.quasiSeparatedSpace
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X.obj := hNoeth.1
+  have _ : QuasiSeparatedSpace X.obj := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   obtain ⟨s, hs⟩ := (isConstructibleModuleSheaf_iff_exists_stratification B X Λ F).1 hF
   refine isConstructibleModuleSheaf_of_constructible_immersion_cover B X Λ G
     s.piece s.inclusion s.isImmersion
@@ -190,7 +192,7 @@ public theorem isConstructibleModuleSheaf_of_mono [IsNoetherian X.obj]
 /-- **Closure under subobjects**, as a property of the class of constructible sheaves of
 `Λ`-modules; this is `AlgebraicGeometry.isConstructibleModuleSheaf_of_mono` in the form the
 categorical reductions consume. -/
-public theorem isClosedUnderSubobjects_isConstructibleModuleSheaf [IsNoetherian X.obj]
+public theorem isClosedUnderSubobjects_isConstructibleModuleSheaf [AlgebraicGeometry.IsNoetherian X.obj]
     (hloc : FiniteTypeLocallyConstantSubsheavesAreConstructible B X Λ) :
     ObjectProperty.IsClosedUnderSubobjects
       (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) =>
@@ -206,18 +208,18 @@ it is constructible by `AlgebraicGeometry.isConstructibleModuleSheaf_of_mono`, a
 property of Stacks 03RZ (3) then puts the target in the class. -/
 @[stacks 09BH "part (3), quotient sheaf; Stacks 095E, Stacks 09YR, Stacks 03RZ (3) and the \
 geometric step of the source's proof are all discharged from the library"]
-public theorem isConstructibleModuleSheaf_of_epi [IsNoetherian X.obj]
+public theorem isConstructibleModuleSheaf_of_epi [AlgebraicGeometry.IsNoetherian X.obj]
     {G Q : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
     (p : G ⟶ Q) [Epi p] (hG : IsConstructibleModuleSheaf B X Λ G) :
     IsConstructibleModuleSheaf B X Λ Q := by
   let P : ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} Λ)) := fun F => IsConstructibleModuleSheaf B X Λ F
-  have _ : P.IsWeakSerreClass :=
+  have _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X Λ
   have _ : P.IsClosedUnderSubobjects :=
     isClosedUnderSubobjects_isConstructibleModuleSheaf B X Λ
       (finiteTypeLocallyConstantSubsheavesAreConstructible B X Λ)
-  have := P.isClosedUnderQuotients_of_isClosedUnderSubobjects
+  have := (CategoryTheory.ObjectProperty.isClosedUnderQuotients_of_isClosedUnderSubobjects P)
   exact P.prop_of_epi p hG
 
 /-- **Stacks 09BH, part (3), quotient sheaves**, as a single proposition quantified over the
@@ -225,7 +227,7 @@ epimorphism. This is the form Stacks 0F0N (2) consumes, in
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.SpecializationClosedSupportColimit`,
 where it is needed to see that the image of a map out of a constructible sheaf of `Λ`-modules is
 constructible. Quantifying over the epimorphism is what lets part (2) apply it once. -/
-public theorem isConstructibleModuleSheaf_forall_epi [IsNoetherian X.obj]
+public theorem isConstructibleModuleSheaf_forall_epi [AlgebraicGeometry.IsNoetherian X.obj]
     (_hloc : FiniteTypeLocallyConstantSubsheavesAreConstructible B X Λ) :
     ∀ (G Q : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) (p : G ⟶ Q),
       Epi p → IsConstructibleModuleSheaf B X Λ G → IsConstructibleModuleSheaf B X Λ Q :=
@@ -243,19 +245,20 @@ which is unconditional; closure under subobjects is
 because an epimorphism is the cokernel of its kernel. -/
 @[stacks 09BH "part (3), the strong Serre property; Stacks 095E, Stacks 09YR, Stacks 03RZ (3) \
 and the geometric step of the source's proof are all discharged from the library"]
-public theorem isSerreClass_isConstructibleModuleSheaf [IsNoetherian X.obj] :
+public theorem isSerreClass_isConstructibleModuleSheaf [AlgebraicGeometry.IsNoetherian X.obj] :
     ObjectProperty.IsSerreClass
       (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) =>
         IsConstructibleModuleSheaf B X Λ F) := by
   let P : ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} Λ)) := fun F => IsConstructibleModuleSheaf B X Λ F
-  have _ : P.IsWeakSerreClass :=
+  have _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X Λ
   have _ : P.IsClosedUnderSubobjects :=
     isClosedUnderSubobjects_isConstructibleModuleSheaf B X Λ
       (finiteTypeLocallyConstantSubsheavesAreConstructible B X Λ)
-  exact P.isSerreClass_of_isClosedUnderSubobjects
+  exact (CategoryTheory.ObjectProperty.isSerreClass_of_isClosedUnderSubobjects P)
 
 end AlgebraicGeometry
 
 end
+end Stacks

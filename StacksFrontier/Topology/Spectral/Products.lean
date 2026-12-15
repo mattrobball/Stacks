@@ -53,6 +53,7 @@ prespectral, quasi-separated and quasi-sober spaces.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace Set
 
 /-- The product of two prespectral spaces is prespectral. -/
@@ -170,3 +171,4 @@ theorem prod_spectralSpace (X Y : Type*)
   have := quasiSeparatedSpace_prod X Y
   have := quasiSober_prod X Y
   SpectralSpace.mk
+end Stacks

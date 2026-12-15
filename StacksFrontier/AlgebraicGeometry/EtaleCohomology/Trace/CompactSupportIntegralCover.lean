@@ -96,8 +96,8 @@ end Natural
 section Integral
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {U V : Scheme.{u}}
-  (fU : U ⟶ Spec (.of k)) (jU : CompactificationOf (Over.mk fU))
-  (fV : V ⟶ Spec (.of k)) (jV : CompactificationOf (Over.mk fV))
+  (fU : U ⟶ Spec (.of k)) (jU : AlgebraicGeometry.CompactificationOf (Over.mk fU))
+  (fV : V ⟶ Spec (.of k)) (jV : AlgebraicGeometry.CompactificationOf (Over.mk fV))
   (φ : V ⟶ U) (φb : jV.space ⟶ jU.space) [IsIntegralHom φb] (hφb : φb ≫ jU.toBase = jV.toBase)
   (sq : IsPullback φ jV.immersion jU.immersion φb) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
@@ -197,42 +197,42 @@ end Stacks.EtaleCohomology
 namespace AlgebraicGeometry.CoverCompactification
 
 variable {k : Type u} [Field k] [PerfectField k] {U Ub V : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb] {jU : U ⟶ Ub}
+  [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb] {jU : U ⟶ Ub}
   [IsOpenImmersion jU] {f : V ⟶ U} [IsFinite f] [Etale f] [ConnectedSpace V]
-  (C : CoverCompactification k pUb jU f)
+  (C : Stacks.AlgebraicGeometry.CoverCompactification k pUb jU f)
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
   [Etale f] [ConnectedSpace V] in
 include C in
 /-- `j ≫ q = f ≫ p_U`, from `j ≫ f̄ = f ≫ j_U` and `j_U ≫ p_Ū = p_U`. -/
-lemma j_comp_q_of_eq (hjU : jU ≫ pUb = pU) : C.j ≫ C.q = f ≫ pU := by
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.j_comp_q_of_eq (hjU : jU ≫ pUb = pU) : C.j ≫ C.q = f ≫ pU := by
   rw [← C.hq, reassoc_of% C.w, hjU]
 
 /-- **The smooth projective compactification of a cover, as a compactification of `V` over `k`**
 for the structure morphism `f ≫ p_U`. -/
-def compactification (hjU : jU ≫ pUb = pU) : CompactificationOf (Over.mk (f ≫ pU)) :=
+def _root_.Stacks.AlgebraicGeometry.CoverCompactification.compactification (hjU : jU ≫ pUb = pU) : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ pU)) :=
   ⟨StructuredArrow.mk (Y := Over.mk C.q)
       (Over.homMk (U := Over.mk (f ≫ pU)) (V := Over.mk C.q) C.j (C.j_comp_q_of_eq hjU)),
     ⟨C.isOpenImmersion, C.isProper⟩⟩
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
   [Etale f] [ConnectedSpace V] in
 /-- The space of `C.compactification hjU` is `C.Vb`. -/
 @[simp]
-lemma compactification_space (hjU : jU ≫ pUb = pU) : (C.compactification hjU).space = C.Vb := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.compactification_space (hjU : jU ≫ pUb = pU) : (C.compactification hjU).space = C.Vb := rfl
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
   [Etale f] [ConnectedSpace V] in
 /-- The open immersion of `C.compactification hjU` is `C.j`. -/
 @[simp]
-lemma compactification_immersion (hjU : jU ≫ pUb = pU) :
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.compactification_immersion (hjU : jU ≫ pUb = pU) :
     (C.compactification hjU).immersion = C.j := rfl
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
   [Etale f] [ConnectedSpace V] in
 /-- The structure morphism of `C.compactification hjU` to `Spec k` is `C.q`. -/
 @[simp]
-lemma compactification_toBase (hjU : jU ≫ pUb = pU) :
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.compactification_toBase (hjU : jU ≫ pUb = pU) :
     (C.compactification hjU).toBase = C.q := rfl
 
 end AlgebraicGeometry.CoverCompactification

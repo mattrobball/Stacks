@@ -337,11 +337,11 @@ public theorem not_isAlgebraicStack_of_not_essSurj_approximationFunctor
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
     (𝒳 : CategoryTheory.BasedCategory.{v, t} (AlgebraicGeometry.BigFppfOver B S hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (h07X8 : ∀ 𝒴 : CategoryTheory.BasedCategory.{v, t}
         (AlgebraicGeometry.BigFppfOver B S hS),
         AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒴 →
-          ∀ hq : 𝒴.p.IsFiberedInGroupoids,
+          ∀ hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p),
             (Deformation.Artin.approximationFunctor B S hS 𝒴.p hq).IsEquivalence)
     (h0AFB : ¬ (Deformation.Artin.approximationFunctor B S hS 𝒳.p hp).EssSurj) :
     ¬ AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳 :=
@@ -366,11 +366,11 @@ public theorem not_isAlgebraicStack_of_exists_not_isEffective
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
     (𝒳 : CategoryTheory.BasedCategory.{v, t} (AlgebraicGeometry.BigFppfOver B S hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (h07X8 : ∀ 𝒴 : CategoryTheory.BasedCategory.{v, t}
         (AlgebraicGeometry.BigFppfOver B S hS),
         AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒴 →
-          ∀ hq : 𝒴.p.IsFiberedInGroupoids,
+          ∀ hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p),
             (Deformation.Artin.approximationFunctor B S hS 𝒴.p hq).IsEquivalence)
     (h0AFB : ∃ ξ : Deformation.Artin.FormalObject B S hS 𝒳.p,
       ¬ Deformation.Artin.FormalObject.IsEffective B S hS 𝒳.p hp ξ) :
@@ -392,11 +392,11 @@ public theorem not_isAlgebraicStack_powerSeriesBase
     {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (base k))
     (𝒳 : CategoryTheory.BasedCategory.{v, t} (AlgebraicGeometry.BigFppfOver B (base k) hS))
-    (hp : 𝒳.p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (h07X8 : ∀ 𝒴 : CategoryTheory.BasedCategory.{v, t}
         (AlgebraicGeometry.BigFppfOver B (base k) hS),
         AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B (base k) hS 𝒴 →
-          ∀ hq : 𝒴.p.IsFiberedInGroupoids,
+          ∀ hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p),
             (Deformation.Artin.approximationFunctor B (base k) hS 𝒴.p hq).IsEquivalence)
     (h0AFB : ∃ ξ : Deformation.Artin.FormalObject B (base k) hS 𝒳.p,
       ¬ Deformation.Artin.FormalObject.IsEffective B (base k) hS 𝒳.p hp ξ) :

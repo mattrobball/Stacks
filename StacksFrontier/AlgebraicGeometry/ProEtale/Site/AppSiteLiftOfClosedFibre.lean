@@ -46,15 +46,17 @@ into the closed fibre, by
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 
 /-- The ideal of the global sections of `X` cutting out the closed subscheme `Z`: the kernel of
 the surjection `Γ(X, ⊤) → Γ(Z, ⊤)`. -/
@@ -174,3 +176,4 @@ public theorem isIso_counit_app_of_isWContractible (U : AppSmallProetale X)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

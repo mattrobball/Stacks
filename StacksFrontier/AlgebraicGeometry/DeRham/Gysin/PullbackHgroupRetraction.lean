@@ -20,13 +20,13 @@ fact that pulling a form back along `G` and then along `i` is pulling it back al
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.UnderlyingAbelianSheaf
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCohomologyDeRham
 
@@ -38,10 +38,10 @@ variable {X S : Scheme.{u}}
 
 /-- **Pulling back local forms along the identity is the identity**, over every open: the
 pullback along `𝟙` is bijective, and it is idempotent because `𝟙 ≫ 𝟙 = 𝟙`. -/
-theorem relativeDifferentialFormsPullback_id (π : X ⟶ S) (h : 𝟙 X ≫ π = π ≫ 𝟙 S) (d : ℤ)
-    (U : X.Opens) (ω : Γ(relativeDifferentialForms π d, U)) :
-    relativeDifferentialFormsPullback (𝟙 X) π π (𝟙 S) h d U ω = ω := by
-  have hbij := bijective_relativeDifferentialFormsPullback_of_isIso (𝟙 X) π π h d U
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_id (π : X ⟶ S) (h : 𝟙 X ≫ π = π ≫ 𝟙 S) (d : ℤ)
+    (U : X.Opens) (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d, U)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (𝟙 X) π π (𝟙 S) h d U ω = ω := by
+  have hbij := Stacks.AlgebraicGeometry.Scheme.Hom.bijective_relativeDifferentialFormsPullback_of_isIso (𝟙 X) π π h d U
   have h₃ : (𝟙 X ≫ 𝟙 X) ≫ π = π ≫ 𝟙 S := by simp
   have hcomp := Stacks.Gysin.relativeDifferentialFormsPullback_comp (𝟙 X) (𝟙 X) π π π (𝟙 S)
     (𝟙 S) (𝟙 S) h (by simp) (by simp) d U ω
@@ -83,11 +83,11 @@ private lemma toShHom_comp_eq_id {G : W ⟶ X} {i : X ⟶ W} (hi : i ≫ G = �
 local forms. -/
 theorem formsBaseChangeHom_val_app {X' S' : Scheme.{u}} (g : X' ⟶ X) (π : X ⟶ S)
     (π' : X' ⟶ S') (t : S' ⟶ S) (hcomm : g ≫ π = π' ≫ t) (n : ℕ) (U : X.Opens)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms π (n : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (n : ℤ), U)) :
     (Stacks.Gysin.formsBaseChangeHom g π π' t hcomm (n : ℤ)).val.app (op U) ω =
-      Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (n : ℤ) U ω := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (n : ℤ) U ω := by
   have hu := ((modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv_unit _ _
-    (Scheme.Hom.relativeDifferentialFormsMap g π π' t hcomm (n : ℤ))).trans
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t hcomm (n : ℤ))).trans
       (Stacks.DeRhamBaseChange.formsAdjoint_eq g π' π t hcomm n).symm
   exact (congrArg (fun φ => φ.val.app (op U) ω) hu).trans
     (Stacks.DeRhamBaseChange.formsAdjoint_app g π' π t hcomm n U ω)
@@ -102,11 +102,11 @@ theorem formsBaseChangeHom_comp_retraction (p : ℕ) :
         (modulePushforward G.toLRSHom.toShHom).map
           (Stacks.Gysin.formsBaseChangeHom i h f (𝟙 S) w' p) ≫
         (modulePushforwardComp i.toLRSHom.toShHom G.toLRSHom.toShHom).hom.app
-          (f.relativeDifferentialForms p) ≫
-        eqToHom (congrArg (fun K => (modulePushforward K).obj (f.relativeDifferentialForms p))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) ≫
+        eqToHom (congrArg (fun K => (modulePushforward K).obj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)))
           (show i.toLRSHom.toShHom ≫ G.toLRSHom.toShHom = 𝟙 X.toRingedSpace from
             congrArg (fun k : X ⟶ X => k.toLRSHom.toShHom) hi)) ≫
-        (modulePushforwardId X.toRingedSpace).hom.app (f.relativeDifferentialForms p) =
+        (modulePushforwardId X.toRingedSpace).hom.app ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) =
       𝟙 _ := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext fun ω => ?_))
@@ -116,7 +116,7 @@ theorem formsBaseChangeHom_comp_retraction (p : ℕ) :
     (𝟙 S) w w' h₃ p U.unop ω
   have hcongr := Stacks.Gysin.relativeDifferentialFormsPullback_congrMor hi f f (𝟙 S) h₃
     (by simp) p U.unop ω
-  have hid := Scheme.Hom.relativeDifferentialFormsPullback_id f (by simp) p U.unop ω
+  have hid := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_id f (by simp) p U.unop ω
   change _ = ω
   refine Eq.trans ?_ (hcongr.trans hid)
   have hK := toShHom_comp_eq_id hi

@@ -108,9 +108,10 @@ statement is transported along it.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe v u
 
@@ -167,29 +168,30 @@ end CategoryTheory
 /-! ### A limit-Noetherian situation from a diagram over a slice -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
-variable {I : Type v} [Preorder I] [IsDirectedOrder I] (i : I) (F : Over (op i) ⥤ Scheme.{u})
-  (hNoetherian : ∀ j : Over (op i), IsNoetherian (F.obj j))
-  (hAffine : ∀ {j k : Over (op i)} (g : j ⟶ k), IsAffineHom (F.map g))
+variable {I : Type v} [Preorder I] [IsDirectedOrder I] (i : I) (F : Over (op i) ⥤ AlgebraicGeometry.Scheme.{u})
+  (hNoetherian : ∀ j : Over (op i), AlgebraicGeometry.IsNoetherian (F.obj j))
+  (hAffine : ∀ {j k : Over (op i)} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (F.map g))
   {c : Cone F}
 
 /-- A diagram of Noetherian schemes with affine transition morphisms indexed by the slice of
 `Iᵒᵖ` over `op i`, together with a limit cone for it, is a limit-Noetherian situation on the
 stages above `i`. -/
 def ofOverOp (hc : IsLimit c) : LimitNoetherianSituation.{v, u} (Set.Ici i) where
-  system := iciOpToOverOp i ⋙ F
+  system := CategoryTheory.iciOpToOverOp i ⋙ F
   noetherian _ := hNoetherian _
   transition_affine _ := hAffine _
-  limitCone := c.whisker (iciOpToOverOp i)
-  isLimit := hc.whiskerEquivalence (iciOpEquivalenceOverOp i)
+  limitCone := c.whisker (CategoryTheory.iciOpToOverOp i)
+  isLimit := hc.whiskerEquivalence (CategoryTheory.iciOpEquivalenceOverOp i)
 
 /-- The system of `AlgebraicGeometry.LimitNoetherianSituation.ofOverOp` is the diagram `F`
 restricted along `CategoryTheory.iciOpToOverOp i`. -/
 @[simp]
 lemma ofOverOp_system (hc : IsLimit c) :
-    (ofOverOp i F hNoetherian hAffine hc).system = iciOpToOverOp i ⋙ F :=
+    (ofOverOp i F hNoetherian hAffine hc).system = CategoryTheory.iciOpToOverOp i ⋙ F :=
   rfl
 
 /-- The limit scheme of `AlgebraicGeometry.LimitNoetherianSituation.ofOverOp` is the cone point
@@ -204,7 +206,7 @@ the stage `j` is the projection of `c` to the corresponding object of `Over (op 
 @[simp]
 lemma ofOverOp_limitCone_π_app (hc : IsLimit c) (j : (Set.Ici i)ᵒᵖ) :
     (ofOverOp i F hNoetherian hAffine hc).limitCone.π.app j =
-      c.π.app ((iciOpToOverOp i).obj j) :=
+      c.π.app ((CategoryTheory.iciOpToOverOp i).obj j) :=
   rfl
 
 end LimitNoetherianSituation
@@ -215,8 +217,8 @@ namespace Space
 
 namespace NoetherianLimitSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   (D : NoetherianLimitSystem B S hS hZ I) (i : I)
 
 /-- The limit of the system of presheaves of a Noetherian limit system, identified with the
@@ -266,7 +268,7 @@ lemma chartSituation_limitScheme (L : AffineChartSystem.LimitBridge C)
 theorem isAffine_chartSituation_limitScheme (L : AffineChartSystem.LimitBridge C)
     (hNoetherian : ∀ j : Over (op i),
       _root_.AlgebraicGeometry.IsNoetherian (C.schemeDiagram.obj j)) :
-    IsAffine (chartSituation D i f₀ L hNoetherian).limitScheme :=
+    AlgebraicGeometry.IsAffine (chartSituation D i f₀ L hNoetherian).limitScheme :=
   L.isAffine_pt
 
 /-- The morphism from the chart of the limit space to the limit space itself. -/
@@ -308,13 +310,13 @@ scheme-valued point of the stage is étale: the chart is étale over the stage, 
 Noetherian, hence locally Noetherian, and it is affine, hence quasi-compact. -/
 theorem isNoetherian_chart
     (hf₀ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
     (C : AffineChartSystem B S hS (op i) D.system U₀ f₀) (j : Over (op i)) :
     _root_.AlgebraicGeometry.IsNoetherian (C.schemeDiagram.obj j) :=
-  have : IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj j
-  have : IsLocallyNoetherian (C.schemeDiagram.obj j) :=
+  have : AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj j
+  have : AlgebraicGeometry.IsLocallyNoetherian (C.schemeDiagram.obj j) :=
     (exists_atlas_iff_forall_etale B S hS (D.system.obj j.left)
-          (fun X : Scheme.{u} ↦ IsLocallyNoetherian X)
+          (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X)
           (D.system_isAlgebraicSpace j.left.unop)).mp
       (D.noetherian j.left.unop).2.2 (C.siteDiagram.obj j) (C.stageMap j)
       (presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀)
@@ -337,7 +339,7 @@ chart `B ×_{B_i} U_i` of the limit space, by
 `AlgebraicGeometry.Space.NoetherianLimitSystem.isPullback_chartToLimit`. -/
 noncomputable def etaleChartSituation
     (hf₀ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
     (hSize : #I < B.cutoff.ord.cof) : LimitNoetherianSituation.{u, u} (Set.Ici i) :=
   chartSituation D i f₀ (D.chartLimitBridge i f₀ hSize) fun j ↦
     D.isNoetherian_chart i f₀ hf₀ _ j
@@ -347,7 +349,7 @@ noncomputable def etaleChartSituation
 @[simp]
 lemma etaleChartSituation_limitScheme
     (hf₀ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f₀)
     (hSize : #I < B.cutoff.ord.cof) :
     (etaleChartSituation D i f₀ hf₀ hSize).limitScheme =
       (BigFppfOver.toScheme B S hS).obj (D.chartLimitBridge i f₀ hSize).cone.pt :=
@@ -360,3 +362,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,6 +65,7 @@ turns the latter into `G.map (R₁.map (adj₁.counit.app d)) ≫ β.app d`, and
 collapses the two images under `G` to the identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Functor
@@ -225,3 +226,4 @@ theorem unit_square_of_representatives (α : TwoSquare G L₁ L₂ H) (β : TwoS
 end CategoryTheory
 
 end
+end Stacks

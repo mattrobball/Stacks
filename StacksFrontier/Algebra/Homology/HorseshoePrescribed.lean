@@ -28,9 +28,11 @@ object *and* its resolution: the resolution of the object being treated is fixed
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C D ι : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   {c : ComplexShape ι}
@@ -42,11 +44,12 @@ theorem shortExact_map_mapHomologicalComplex_of_splitting
     (h : ∀ i, Nonempty ((S.map (HomologicalComplex.eval C c i)).Splitting))
     (F : C ⥤ D) [F.Additive] :
     (S.map (F.mapHomologicalComplex c)).ShortExact :=
-  shortExact_of_degreewise_shortExact _ fun i => ((h i).some.map F).shortExact
+  HomologicalComplex.shortExact_of_degreewise_shortExact _ fun i => ((h i).some.map F).shortExact
 
 end HomologicalComplex
 
 namespace CategoryTheory.ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
 variable {C : Type*} [Category* C] [Abelian C] [EnoughInjectives C]
 
@@ -79,3 +82,4 @@ theorem exists_horseshoe_of_resolution {S : ShortComplex C} (hS : S.ShortExact)
   exact ⟨h.splittingOfInjective⟩
 
 end CategoryTheory.ShortComplex.ShortExact
+end Stacks

@@ -60,13 +60,15 @@ comparison map is an isomorphism and that it is natural are then reflected along
 * [Stacks Project, Tag 04EH](https://stacks.math.columbia.edu/tag/04EH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace Opens
+open scoped _root_.Opens
 
 variable {X : TopCat.{u}} (x : X)
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
@@ -75,8 +77,8 @@ variable {X : TopCat.{u}} (x : X)
 
 /-- `Opens.toPresheafFiber_pointFiberStalkHom` read on elements, for a presheaf of rings. -/
 theorem pointFiberStalkHom_toPresheafFiber (F : X.Presheaf RingCat.{u}) (U : Opens X)
-    (hU : (pointGrothendieckTopology x).fiber.obj U) (a : F.obj (op U)) :
-    pointFiberStalkHom x F ((pointGrothendieckTopology x).toPresheafFiber U hU F a) =
+    (hU : (_root_.Opens.pointGrothendieckTopology x).fiber.obj U) (a : F.obj (op U)) :
+    pointFiberStalkHom x F ((_root_.Opens.pointGrothendieckTopology x).toPresheafFiber U hU F a) =
       TopCat.Presheaf.germ F U x hU.down.down a :=
   congrArg (fun φ => (ConcreteCategory.hom φ) a)
     (toPresheafFiber_pointFiberStalkHom x F U hU)
@@ -84,9 +86,9 @@ theorem pointFiberStalkHom_toPresheafFiber (F : X.Presheaf RingCat.{u}) (U : Ope
 /-- `Opens.toPresheafFiber_pointFiberStalkHom` read on the germ map of a presheaf of modules:
 the comparison map carries `Stacks.toPresheafModuleFiber` to the germ map at `x`. -/
 theorem pointFiberStalkHom_toPresheafModuleFiber (M : PresheafOfModules.{u} O.obj) (U : Opens X)
-    (hU : (pointGrothendieckTopology x).fiber.obj U) (s : M.obj (op U)) :
+    (hU : (_root_.Opens.pointGrothendieckTopology x).fiber.obj U) (s : M.obj (op U)) :
     pointFiberStalkHom x M.presheaf
-        (Stacks.toPresheafModuleFiber (pointGrothendieckTopology x) M U hU s) =
+        (Stacks.toPresheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) M U hU s) =
       TopCat.Presheaf.germ M.presheaf U x hU.down.down s :=
   congrArg (fun φ => (ConcreteCategory.hom φ) s)
     (toPresheafFiber_pointFiberStalkHom x M.presheaf U hU)
@@ -100,37 +102,37 @@ such sections may be restricted to a common neighbourhood, so it suffices to tre
 section over one open neighbourhood; there the statement is the compatibility of both scalar
 actions with the germ maps. -/
 theorem pointFiberStalkHom_smul (M : PresheafOfModules.{u} O.obj)
-    (r : ((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj)
-    (m : (Stacks.presheafModuleFiber (pointGrothendieckTopology x) O.obj).obj M) :
+    (r : ((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj)
+    (m : (Stacks.presheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) O.obj).obj M) :
     pointFiberStalkHom x M.presheaf (r • m) =
       pointFiberStalkHom x O.obj r • pointFiberStalkHom x M.presheaf m := by
-  have key : ∀ (W : Opens X) (hW : (pointGrothendieckTopology x).fiber.obj W)
+  have key : ∀ (W : Opens X) (hW : (_root_.Opens.pointGrothendieckTopology x).fiber.obj W)
       (a : O.obj.obj (op W)) (s : M.obj (op W)),
       pointFiberStalkHom x M.presheaf
-          ((pointGrothendieckTopology x).toPresheafFiber W hW O.obj a •
-            Stacks.toPresheafModuleFiber (pointGrothendieckTopology x) M W hW s) =
+          ((_root_.Opens.pointGrothendieckTopology x).toPresheafFiber W hW O.obj a •
+            Stacks.toPresheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) M W hW s) =
         pointFiberStalkHom x O.obj
-            ((pointGrothendieckTopology x).toPresheafFiber W hW O.obj a) •
+            ((_root_.Opens.pointGrothendieckTopology x).toPresheafFiber W hW O.obj a) •
           pointFiberStalkHom x M.presheaf
-            (Stacks.toPresheafModuleFiber (pointGrothendieckTopology x) M W hW s) := by
+            (Stacks.toPresheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) M W hW s) := by
     intro W hW a s
-    rw [← Stacks.toPresheafModuleFiber_smul (pointGrothendieckTopology x) M W hW a s,
+    rw [← Stacks.toPresheafModuleFiber_smul (_root_.Opens.pointGrothendieckTopology x) M W hW a s,
       pointFiberStalkHom_toPresheafModuleFiber, pointFiberStalkHom_toPresheafModuleFiber,
       pointFiberStalkHom_toPresheafFiber]
     exact PresheafOfModules.germ_ringCat_smul M x W hW.down.down a s
   obtain ⟨U, hU, a, ha⟩ :=
-    (pointGrothendieckTopology x).toPresheafFiber_jointly_surjective (P := O.obj) r
+    (_root_.Opens.pointGrothendieckTopology x).toPresheafFiber_jointly_surjective (P := O.obj) r
   obtain ⟨V, hV, s, hs⟩ :=
-    Stacks.toPresheafModuleFiber_jointly_surjective (pointGrothendieckTopology x) M m
-  have hW : (pointGrothendieckTopology x).fiber.obj (U ⊓ V) :=
+    Stacks.toPresheafModuleFiber_jointly_surjective (_root_.Opens.pointGrothendieckTopology x) M m
+  have hW : (_root_.Opens.pointGrothendieckTopology x).fiber.obj (U ⊓ V) :=
     ⟨⟨⟨hU.down.down, hV.down.down⟩⟩⟩
-  have ha' : (pointGrothendieckTopology x).toPresheafFiber (U ⊓ V) hW O.obj
+  have ha' : (_root_.Opens.pointGrothendieckTopology x).toPresheafFiber (U ⊓ V) hW O.obj
       (O.obj.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op a) = r := by
-    rw [(pointGrothendieckTopology x).toPresheafFiber_w_apply]
+    rw [(_root_.Opens.pointGrothendieckTopology x).toPresheafFiber_w_apply]
     exact ha
-  have hs' : Stacks.toPresheafModuleFiber (pointGrothendieckTopology x) M (U ⊓ V) hW
+  have hs' : Stacks.toPresheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) M (U ⊓ V) hW
       (M.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op s) = m := by
-    rw [← Stacks.toPresheafModuleFiber_w (pointGrothendieckTopology x) M
+    rw [← Stacks.toPresheafModuleFiber_w (_root_.Opens.pointGrothendieckTopology x) M
       (homOfLE (inf_le_right : U ⊓ V ≤ V)) hW s]
     exact hs
   rw [← ha', ← hs']
@@ -142,12 +144,12 @@ theorem pointFiberStalkHom_smul (M : PresheafOfModules.{u} O.obj)
 stalk at `x`**, as a map of modules over the fibre of the sheaf of rings. Its underlying map of
 abelian groups is `Opens.pointFiberStalkHom`. -/
 def moduleFiberStalkHom (M : _root_.SheafOfModules.{u} O) :
-    (Stacks.sheafModuleFiber (pointGrothendieckTopology x) O).obj M ⟶
+    (Stacks.sheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) O).obj M ⟶
       (ModuleCat.restrictScalars.{u} (pointFiberStalkHom x O.obj).hom).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj M) :=
   ConcreteCategory.ofHom
     (C := ModuleCat.{u}
-      (((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
+      (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
     { toFun := fun m => pointFiberStalkHom x M.val.presheaf m
       map_add' := fun m m' => map_add _ m m'
       map_smul' := fun r m => pointFiberStalkHom_smul x O M.val r m }
@@ -156,7 +158,7 @@ def moduleFiberStalkHom (M : _root_.SheafOfModules.{u} O) :
 `Opens.pointFiberStalkHom`. -/
 theorem forget₂_map_moduleFiberStalkHom (M : _root_.SheafOfModules.{u} O) :
     (forget₂ (ModuleCat.{u}
-          (((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
+          (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
         AddCommGrpCat.{u}).map (moduleFiberStalkHom x O M) =
       pointFiberStalkHom x M.val.presheaf := by
   ext m
@@ -167,7 +169,7 @@ stalk at `x` is an isomorphism. -/
 instance isIso_moduleFiberStalkHom (M : _root_.SheafOfModules.{u} O) :
     IsIso (moduleFiberStalkHom x O M) := by
   rw [← isIso_iff_of_reflects_iso _ (forget₂ (ModuleCat.{u}
-      (((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
+      (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
       AddCommGrpCat.{u}), forget₂_map_moduleFiberStalkHom]
   exact (pointFiberStalkIso x M.val.presheaf).isIso_hom
 
@@ -175,7 +177,7 @@ instance isIso_moduleFiberStalkHom (M : _root_.SheafOfModules.{u} O) :
 stalk at `x`**, as a module over the fibre of the sheaf of rings with scalars restricted along
 `Opens.pointFiberStalkHom`. -/
 def moduleFiberStalkIso (M : _root_.SheafOfModules.{u} O) :
-    (Stacks.sheafModuleFiber (pointGrothendieckTopology x) O).obj M ≅
+    (Stacks.sheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) O).obj M ≅
       (ModuleCat.restrictScalars.{u} (pointFiberStalkHom x O.obj).hom).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj M) :=
   asIso (moduleFiberStalkHom x O M)
@@ -184,9 +186,9 @@ def moduleFiberStalkIso (M : _root_.SheafOfModules.{u} O) :
 the underlying morphism of presheaves of abelian groups. -/
 theorem forget₂_map_sheafModuleFiber_map {M N : _root_.SheafOfModules.{u} O} (f : M ⟶ N) :
     (forget₂ (ModuleCat.{u}
-          (((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
-        AddCommGrpCat.{u}).map ((Stacks.sheafModuleFiber (pointGrothendieckTopology x) O).map f) =
-      (pointGrothendieckTopology x).presheafFiber.map
+          (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
+        AddCommGrpCat.{u}).map ((Stacks.sheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) O).map f) =
+      (_root_.Opens.pointGrothendieckTopology x).presheafFiber.map
         ((PresheafOfModules.toPresheaf O.obj).map f.val) := by
   ext m
   rfl
@@ -194,12 +196,12 @@ theorem forget₂_map_sheafModuleFiber_map {M N : _root_.SheafOfModules.{u} O} (
 /-- **The fibre of a sheaf of modules at the point of the site of opens attached to `x` is its
 stalk at `x`, naturally in the sheaf of modules.** -/
 def moduleFiberStalkFunctorIso :
-    Stacks.sheafModuleFiber (pointGrothendieckTopology x) O ≅
+    Stacks.sheafModuleFiber (_root_.Opens.pointGrothendieckTopology x) O ≅
       AlgebraicGeometry.SheafOfModules.stalkFunctor O x ⋙
         ModuleCat.restrictScalars.{u} (pointFiberStalkHom x O.obj).hom :=
   NatIso.ofComponents (moduleFiberStalkIso x O) fun {M N} f => by
     apply (forget₂ (ModuleCat.{u}
-      (((pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
+      (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := RingCat.{u})).obj O.obj))
       AddCommGrpCat.{u}).map_injective
     simp only [Functor.map_comp, moduleFiberStalkIso, asIso_hom,
       forget₂_map_moduleFiberStalkHom, forget₂_map_sheafModuleFiber_map]
@@ -260,16 +262,16 @@ map. -/
 theorem pointFiberStalkHom_commStalkIso (F : X.Presheaf CommRingCat.{u}) :
     pointFiberStalkHom x (F ⋙ forget₂ CommRingCat.{u} RingCat.{u}) ≫
         (SemilinearStalk.commStalkIso F x).hom =
-      (Stacks.commRingPresheafFiberIso (pointGrothendieckTopology x) F).hom ≫
+      (Stacks.commRingPresheafFiberIso (_root_.Opens.pointGrothendieckTopology x) F).hom ≫
         (forget₂ CommRingCat.{u} RingCat.{u}).map (pointFiberStalkHom x F) := by
-  refine (pointGrothendieckTopology x).presheafFiber_hom_ext fun U hU => ?_
+  refine (_root_.Opens.pointGrothendieckTopology x).presheafFiber_hom_ext fun U hU => ?_
   refine (toPresheafFiber_pointFiberStalkHom_assoc x _ U hU _).trans ?_
   refine (germ_commStalkIso_hom x F U hU.down.down).trans ?_
   refine (congrArg (forget₂ CommRingCat.{u} RingCat.{u}).map
     (toPresheafFiber_pointFiberStalkHom x F U hU).symm).trans ?_
   refine ((forget₂ CommRingCat.{u} RingCat.{u}).map_comp _ _).trans ?_
   exact (GrothendieckTopology.Point.toPresheafFiber_presheafFiberCompIso_hom_app_assoc
-    (pointGrothendieckTopology x) (forget₂ CommRingCat.{u} RingCat.{u}) U hU F _).symm
+    (_root_.Opens.pointGrothendieckTopology x) (forget₂ CommRingCat.{u} RingCat.{u}) U hU F _).symm
 
 /-! ### Sheaves of modules over a sheaf of commutative rings -/
 
@@ -282,9 +284,9 @@ variable (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u
 rings at the point attached to `x` to the stalk of its underlying sheaf of rings at `x`.** -/
 def commRingFiberStalkHom :
     (forget₂ CommRingCat.{u} RingCat.{u}).obj
-        (((pointGrothendieckTopology x).presheafFiber (A := CommRingCat.{u})).obj O.obj) ⟶
+        (((_root_.Opens.pointGrothendieckTopology x).presheafFiber (A := CommRingCat.{u})).obj O.obj) ⟶
       TopCat.Presheaf.stalk (C := RingCat.{u}) (Stacks.commRingSheafToRingSheaf O).obj x :=
-  (Stacks.commRingSheafFiberIso (pointGrothendieckTopology x) O).inv ≫
+  (Stacks.commRingSheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O).inv ≫
     pointFiberStalkHom x (Stacks.commRingSheafToRingSheaf O).obj
 
 /-- **The fibre of a sheaf of modules over the ring sheaf of a sheaf of commutative rings `O` is
@@ -293,17 +295,17 @@ its stalk**, read over the `CommRingCat`-valued fibre of `O`. This is
 `Stacks.sheafModuleFiberOfCommRing` and the one comparing the fibre with the stalk — composed
 into the single ring map `Opens.commRingFiberStalkHom`. -/
 def moduleFiberStalkFunctorIsoOfCommRing :
-    Stacks.sheafModuleFiberOfCommRing (pointGrothendieckTopology x) O ≅
+    Stacks.sheafModuleFiberOfCommRing (_root_.Opens.pointGrothendieckTopology x) O ≅
       AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.commRingSheafToRingSheaf O) x ⋙
         ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x O).hom :=
   Functor.isoWhiskerRight (moduleFiberStalkFunctorIso x (Stacks.commRingSheafToRingSheaf O))
       (ModuleCat.restrictScalars.{u}
-        (Stacks.commRingSheafFiberIso (pointGrothendieckTopology x) O).inv.hom) ≪≫
+        (Stacks.commRingSheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O).inv.hom) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft
       (AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.commRingSheafToRingSheaf O) x)
       (ModuleCat.restrictScalarsComp'.{u}
-        (Stacks.commRingSheafFiberIso (pointGrothendieckTopology x) O).inv.hom
+        (Stacks.commRingSheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O).inv.hom
         (pointFiberStalkHom x (Stacks.commRingSheafToRingSheaf O).obj).hom
         (commRingFiberStalkHom x O).hom rfl).symm
 
@@ -315,18 +317,19 @@ theorem commRingFiberStalkHom_comp_commStalkIso :
     commRingFiberStalkHom x O ≫ (SemilinearStalk.commStalkIso O.obj x).hom =
       (forget₂ CommRingCat.{u} RingCat.{u}).map (pointFiberStalkHom x O.obj) :=
   calc commRingFiberStalkHom x O ≫ (SemilinearStalk.commStalkIso O.obj x).hom
-      = (Stacks.commRingPresheafFiberIso (pointGrothendieckTopology x) O.obj).inv ≫
+      = (Stacks.commRingPresheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O.obj).inv ≫
           (pointFiberStalkHom x (O.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) ≫
             (SemilinearStalk.commStalkIso O.obj x).hom) := Category.assoc _ _ _
-    _ = (Stacks.commRingPresheafFiberIso (pointGrothendieckTopology x) O.obj).inv ≫
-          ((Stacks.commRingPresheafFiberIso (pointGrothendieckTopology x) O.obj).hom ≫
+    _ = (Stacks.commRingPresheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O.obj).inv ≫
+          ((Stacks.commRingPresheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O.obj).hom ≫
             (forget₂ CommRingCat.{u} RingCat.{u}).map (pointFiberStalkHom x O.obj)) :=
         congrArg _ (pointFiberStalkHom_commStalkIso x O.obj)
     _ = (forget₂ CommRingCat.{u} RingCat.{u}).map (pointFiberStalkHom x O.obj) :=
-        (Stacks.commRingPresheafFiberIso (pointGrothendieckTopology x) O.obj).inv_hom_id_assoc _
+        (Stacks.commRingPresheafFiberIso (_root_.Opens.pointGrothendieckTopology x) O.obj).inv_hom_id_assoc _
 
 end CommRing
 
 end Opens
 
 end
+end Stacks

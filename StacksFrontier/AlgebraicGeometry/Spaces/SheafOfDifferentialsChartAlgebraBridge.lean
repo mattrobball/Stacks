@@ -73,8 +73,8 @@ end Stacks.Algebra
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Finite generation of the chart algebras from finite generation over some coefficient
 ring.**
@@ -85,26 +85,26 @@ of which there is *some* ring `R` of coefficients such that
 
 * `𝒪_X(V)` is generated as an `R`-algebra by finitely many sections, and
 * every element of the image of `R` in `𝒪_X(V)` is in the image of `(f⁻¹𝒪_Y)(V)` under `f♯`. -/
-theorem hasFiniteTypeAffineChartAlgebras_of_affineChartGenerators (f : X ⟶ Y)
-    (hgen : ∀ U : SmallEtale B S hS X.obj,
-      ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
-        Sieve.ofArrows V a ∈ (SmallEtale.topology B S hS X.obj) U ∧
-          ∀ i, IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj (V i)) ∧
-            ∃ (R : Subring (chartRing B S hS X.obj X.property (V i))) (n : ℕ)
-              (y : Fin n → chartRing B S hS X.obj X.property (V i)),
-              (letI := sharpAlgebra B S hS f (V i)
-                ∀ r : R, ∃ u : inverseImageStructureRing B S hS f (V i),
-                  algebraMap (inverseImageStructureRing B S hS f (V i))
-                      (chartRing B S hS X.obj X.property (V i)) u = (r : _)) ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteTypeAffineChartAlgebras_of_affineChartGenerators (f : X ⟶ Y)
+    (hgen : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
+        Sieve.ofArrows V a ∈ (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) U ∧
+          ∀ i, IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V i)) ∧
+            ∃ (R : Subring (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i))) (n : ℕ)
+              (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i)),
+              (letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f (V i)
+                ∀ r : R, ∃ u : Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f (V i),
+                  algebraMap (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f (V i))
+                      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i)) u = (r : _)) ∧
               (letI := (R.subtype).toAlgebra
-                ∀ z : chartRing B S hS X.obj X.property (V i),
+                ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i),
                   z ∈ Algebra.adjoin R (Set.range y))) :
-    HasFiniteTypeAffineChartAlgebras B S hS f := by
+    Stacks.AlgebraicGeometry.Space.HasFiniteTypeAffineChartAlgebras B S hS f := by
   intro U
   obtain ⟨I, V, a, hcov, hV⟩ := hgen U
   refine ⟨I, V, a, hcov, fun i => ?_⟩
   obtain ⟨haff, R, n, y, hcomp, hadj⟩ := hV i
-  let := sharpAlgebra B S hS f (V i)
+  let := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f (V i)
   let := (R.subtype).toAlgebra
   refine ⟨haff, n, y, fun z => ?_⟩
   exact Stacks.Algebra.mem_adjoin_of_forall_exists hcomp (hadj z)
@@ -115,36 +115,36 @@ Let `g : U ⟶ W` be a commuting square of étale charts over `f`, with `U` a ch
 chart of `Y`, both with affine underlying scheme.  Then `𝒪_X(U)` is generated as an
 `(f⁻¹𝒪_Y)(U)`-algebra by finitely many sections, granted the coefficient comparison `hcomp`:
 every section of `𝒪_Y(W)` pulls back into the image of `(f⁻¹𝒪_Y)(U)` under `f♯`. -/
-theorem exists_adjoin_inverseImage_of_square (f : X ⟶ Y)
-    (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (U : SmallEtale B S hS X.obj) (W : SmallEtale B S hS Y.obj)
-    (g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ (SmallEtale.toOver B S hS Y.obj).obj W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_adjoin_inverseImage_of_square (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS f.hom)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (g : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U ⟶ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj W)
     (hsq : yoneda.map g ≫ W.obj.hom = U.obj.hom ≫ f.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W)))
-    (hcomp : letI := sharpAlgebra B S hS f U
-      ∀ r : chartRing B S hS Y.obj Y.property W, ∃ u : inverseImageStructureRing B S hS f U,
-        algebraMap (inverseImageStructureRing B S hS f U) (chartRing B S hS X.obj X.property U) u =
-          ((BigFppfOver.toScheme B S hS).map g).appTop.hom r) :
-    ∃ (n : ℕ) (y : Fin n → chartRing B S hS X.obj X.property U),
-      letI := sharpAlgebra B S hS f U
-      ∀ z : chartRing B S hS X.obj X.property U,
-        z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f U) (Set.range y) := by
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)))
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj W)))
+    (hcomp : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f U
+      ∀ r : Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W, ∃ u : Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f U,
+        algebraMap (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U) u =
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop.hom r) :
+    ∃ (n : ℕ) (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U),
+      letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f U
+      ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U,
+        z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f U) (Set.range y) := by
   have := hU
   have := hW
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+  have hft : LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) :=
     hf U.obj.left W.obj.left U.obj.hom W.obj.hom g U.property W.property hsq
-  have hring : RingHom.FiniteType ((BigFppfOver.toScheme B S hS).map g).appTop.hom :=
+  have hring : RingHom.FiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop.hom :=
     HasRingHomProperty.appTop (P := @LocallyOfFiniteType) _ hft
-  let : Algebra (chartRing B S hS Y.obj Y.property W) (chartRing B S hS X.obj X.property U) :=
-    (((BigFppfOver.toScheme B S hS).map g).appTop.hom).toAlgebra
-  let := sharpAlgebra B S hS f U
-  have hring' : Algebra.FiniteType (chartRing B S hS Y.obj Y.property W)
-      (chartRing B S hS X.obj X.property U) := hring
+  let : Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U) :=
+    (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop.hom).toAlgebra
+  let := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f U
+  have hring' : Algebra.FiniteType (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U) := hring
   obtain ⟨s, hs⟩ := hring'.out
   refine ⟨s.card, fun i => (s.equivFin.symm i).val, fun z => ?_⟩
   have hrange : Set.range (fun i : Fin s.card => (s.equivFin.symm i).val) =
-      (s : Set (chartRing B S hS X.obj X.property U)) := by
+      (s : Set (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U)) := by
     rw [show (fun i : Fin s.card => (s.equivFin.symm i).val) =
         Subtype.val ∘ s.equivFin.symm from rfl, Set.range_comp,
       (s.equivFin.symm).range_eq_univ, Set.image_univ]

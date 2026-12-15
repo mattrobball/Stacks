@@ -129,15 +129,17 @@ the support of the powers of the ideal.
 * [Stacks Project, Tag 0606](https://stacks.math.columbia.edu/tag/0606)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Thickenings of a given order -/
 
@@ -250,3 +252,4 @@ theorem isUniversalFirstOrderThickening'_top (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

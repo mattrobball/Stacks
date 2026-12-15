@@ -49,17 +49,19 @@ This file proves two facts about that condition, both used in the proof of Stack
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Submodules -/
 
@@ -105,24 +107,24 @@ theorem IsTorsionFreeOver.subobject {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 /-- **Torsion freeness over the target, read on the sections, for schemes.**  This is
 `AlgebraicGeometry.isTorsionFreeOverAt_of_forall_dvd_germ` for a morphism of schemes
 `g : X ⟶ Y` and an `𝒪_X`-module, with the sections written `Γ(F, O)`. -/
-theorem _root_.AlgebraicGeometry.isTorsionFreeOverAt_of_forall_dvd_germ_of_scheme
-    {Xs Ys : Scheme.{u}} (g : Xs ⟶ Ys) (F : Xs.Modules) (x : Xs)
+theorem _root_.Stacks.AlgebraicGeometry.isTorsionFreeOverAt_of_forall_dvd_germ_of_scheme
+    {Xs Ys : AlgebraicGeometry.Scheme.{u}} (g : Xs ⟶ Ys) (F : Xs.Modules) (x : Xs)
     (h : ∀ a : Ys.presheaf.stalk (g x), _root_.IsRegular a →
       ∃ (V : Ys.Opens) (hV : g x ∈ V) (r : Γ(Ys, V)),
         a ∣ Ys.presheaf.germ V (g x) hV r ∧
         ∀ (O : Xs.Opens) (_ : x ∈ O) (hO : O ≤ g ⁻¹ᵁ V),
           Function.Injective fun m : Γ(F, O) => Xs.presheaf.map (homOfLE hO).op (g.app V r) • m) :
     AlgebraicGeometry.IsTorsionFreeOverAt
-      (LocallyRingedSpace.forgetToSheafedSpace.map g.toLRSHom) F x :=
+      (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map g.toLRSHom) F x :=
   isTorsionFreeOverAt_of_forall_dvd_germ _ F x h
 
 /-- On an open `O` of a scheme `X`, the restriction to `O` of the pullback of a global function
 along `g : X ⟶ Y`, read as a global function on the open subscheme `O`, is the pullback along the
 composite `O ⟶ X ⟶ Y`. -/
-theorem topIso_inv_map_appTop {X Y : Scheme.{u}} (g : X ⟶ Y) (O : X.Opens) (hO : O ≤ g ⁻¹ᵁ ⊤)
+theorem topIso_inv_map_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (O : X.Opens) (hO : O ≤ g ⁻¹ᵁ ⊤)
     (t : Γ(Y, ⊤)) :
     O.topIso.inv (X.presheaf.map (homOfLE hO).op (g.appTop t)) = O.ι.appTop (g.appTop t) := by
-  rw [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appTop, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   refine (X.presheaf.map_comp_apply (homOfLE hO).op (eqToHom _).op (g.appTop t)).symm.trans ?_
   exact congrArg (fun φ => X.presheaf.map φ (g.appTop t)) (Subsingleton.elim _ _)
 
@@ -168,7 +170,7 @@ chart `V` of `X`, with the morphism `β : V ⟶ W` induced by `f`, every nonzero
 scheme chart `U` of `X`, the restriction `H|_U` is torsion free over `W` through the induced
 morphism `α : U ⟶ W`. -/
 theorem isTorsionFreeOver_restrictToChart_of_injective_smul {W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶
         schemeSpace W) (H : Modules.{u, u} B S hS X.obj X.property)
     (hH : ∀ (V : SmallEtale B S hS X.obj) (β : (SmallEtale.toOver B S hS X.obj).obj V ⟶ W),
@@ -180,7 +182,7 @@ theorem isTorsionFreeOver_restrictToChart_of_injective_smul {W : BigFppfOver B S
     (U : SmallEtale B S hS X.obj) (α : (SmallEtale.toOver B S hS X.obj).obj U ⟶ W)
     (hα : U.obj.hom ≫ f.hom = yoneda.map α) :
     AlgebraicGeometry.IsTorsionFreeOver
-      (LocallyRingedSpace.forgetToSheafedSpace.map
+      (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
         ((BigFppfOver.toScheme B S hS).map α).toLRSHom)
       (restrictToChart B S hS X.property H U) := by
   refine AlgebraicGeometry.IsTorsionFreeOver.of_iso _
@@ -190,9 +192,9 @@ theorem isTorsionFreeOver_restrictToChart_of_injective_smul {W : BigFppfOver B S
   let α' := (BigFppfOver.toScheme B S hS).map α
   let w : (⊤ : Ws.Opens) := ⟨α' u, trivial⟩
   let := Ws.presheaf.algebra_section_stalk w
-  have hloc := (isAffineOpen_top Ws).isLocalization_stalk w
+  have hloc := (AlgebraicGeometry.isAffineOpen_top Ws).isLocalization_stalk w
   obtain ⟨⟨t, s⟩, hts⟩ := IsLocalization.mk'_surjective
-    ((isAffineOpen_top Ws).primeIdealOf w).asIdeal.primeCompl (show Ws.presheaf.stalk (α' u) from a)
+    ((AlgebraicGeometry.isAffineOpen_top Ws).primeIdealOf w).asIdeal.primeCompl (show Ws.presheaf.stalk (α' u) from a)
   replace hts : IsLocalization.mk' (Ws.presheaf.stalk (α' u)) t s = a := hts
   have ht : t ≠ 0 := by
     rintro rfl
@@ -236,10 +238,10 @@ On the squares whose target chart is `W` this is
 flatness over `h_W` by Stacks 0539, and a flat module is torsion free on every square. -/
 theorem isTorsionFreeOver_of_injective_smul_of_valuationRing {R : Type u} [CommRing R]
     [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶
         schemeSpace W) (H : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : H.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite H))
     (hH : ∀ (V : SmallEtale B S hS X.obj) (β : (SmallEtale.toOver B S hS X.obj).obj V ⟶ W),
       V.obj.hom ≫ f.hom = yoneda.map β → ∀ t : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤),
         t ≠ 0 → Function.Injective fun m : H.val.obj (op V) =>
@@ -247,7 +249,7 @@ theorem isTorsionFreeOver_of_injective_smul_of_valuationRing {R : Type u} [CommR
               (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op V) from
             ((BigFppfOver.toScheme B S hS).map β).appTop t) • m) :
     IsTorsionFreeOver B S hS X.property f.hom H := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := AlgebraicGeometry.IsAffine.of_isIso e.hom
   exact IsFlatOver.isTorsionFreeOver
     (isFlatOver_of_isTorsionFreeOver_restrictToChart_of_valuationRing e f H hqc
       (fun U α hα => isTorsionFreeOver_restrictToChart_of_injective_smul f H hH U α hα))
@@ -255,3 +257,4 @@ theorem isTorsionFreeOver_of_injective_smul_of_valuationRing {R : Type u} [CommR
 end AlgebraicGeometry.Space
 
 end
+end Stacks

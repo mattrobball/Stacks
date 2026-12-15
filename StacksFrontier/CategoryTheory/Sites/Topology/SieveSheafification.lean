@@ -26,6 +26,7 @@ Tags covered: 00ZO.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -67,3 +68,4 @@ theorem sieve_sheafification_iff {C : Type u} [SmallCategory C] (J : Grothendiec
     exact J.pullback_stable s hS
   · rintro ⟨_, hsurj⟩
     simpa [himage (𝟙 U)] using hsurj.imageSieve_mem (U := U) (𝟙 U)
+end Stacks

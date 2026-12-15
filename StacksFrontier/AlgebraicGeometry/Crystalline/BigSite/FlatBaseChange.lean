@@ -61,16 +61,17 @@ actual morphisms.
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Crystalline
 
-open _root_.DividedPowers.DividedPowerRing
+open _root_.Stacks.DividedPowers.DividedPowerRing
 
 variable {S : GlobalCrystallineSituation.{u}}
 variable {A B C D : GlobalCrystallineSituation.Thickening S}
@@ -767,3 +768,4 @@ theorem GlobalCrystallineSituation.Thickening.isPullback_targetHom_of_flat
 end Crystalline
 
 end
+end Stacks

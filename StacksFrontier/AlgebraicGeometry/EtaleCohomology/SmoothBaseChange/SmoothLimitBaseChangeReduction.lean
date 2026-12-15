@@ -138,7 +138,7 @@ theorem isIso_higherBaseChangeMapAb_of_smoothLimit (hsbc : SmoothBaseChangeForSh
     (sq : IsPullback f' g' g f) (q : ℕ) (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (hG : HasTorsionOrdersInvertibleOn S G) :
     IsIso ((higherBaseChangeMapAb g f f' g' sq.w q).app G) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun a => haff a
   have : ∀ (Y : Scheme.{u}) {i j : Iᵒᵖ} (a : i ⟶ j),
       IsAffineHom (((Functor.const Iᵒᵖ).obj Y).map a) :=
@@ -198,12 +198,12 @@ theorem smoothLimitBaseChange_of_smoothBaseChangeForSheaves
     (smallEtaleDerivedBaseChangeAb g f f' g' sq.w) ?_ ?_ E a inferInstance fun n => ?_
   · intro L m hL
     have := hL
-    have := (smallEtalePushforwardAb f).isGE_rightDerivedFunctorPlus_obj L m
-    exact (smallEtalePullbackAb g).isGE_rightDerivedFunctorPlus_obj _ m
+    have := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb f) L m)
+    exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePullbackAb g) _ m)
   · intro L m hL
     have := hL
-    have := (smallEtalePullbackAb g').isGE_rightDerivedFunctorPlus_obj L m
-    exact (smallEtalePushforwardAb f').isGE_rightDerivedFunctorPlus_obj _ m
+    have := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePullbackAb g') L m)
+    exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb f') _ m)
   · exact (BaseChangeOverField.isIso_smallEtaleDerivedBaseChangeAb_app_single_iff g f f' g' sq.w
       _).2 fun q => isIso_higherBaseChangeMapAb_of_smoothLimit hsbc D p hp haff c hc g hg f f' g'
         sq q _ (hE n)

@@ -27,15 +27,17 @@ module on `X_T` extends along `X_T ⟶ X_{T'}` for every morphism `T ⟶ T'` of 
 * [Stacks Project, Section 0DM9](https://stacks.math.columbia.edu/tag/0DM9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the site which agrees with a first-order thickening up to the identifications
 of its source and target is a first-order thickening. -/
@@ -56,8 +58,8 @@ image along `X_T ⟶ X_{T'}` of an invertible module on `X_{T'}`, then the struc
 theorem isFormallySmoothOnObjects_picardToBase_of_exists_lift
     (hc : ModulePushforwardCoherence B S hS) (s : PicardSituation B S hS)
     (h : ∀ ⦃T T' : s.SchemesOver⦄ (g : T ⟶ T'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
       Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map g.left) →
       ∀ L : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property,
         IsInvertibleModule (s.baseChange T) L →
@@ -74,8 +76,8 @@ theorem isFormallySmoothOnObjects_picardToBase_of_exists_lift
   have hT' : T'.left = U' := hy'
   have hgl : gm.left = eqToHom hTx ≫ i ≫ eqToHom hT'.symm :=
     IsHomLift.fac' (baseCFG s.base).val.p i ψ
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := by rwa [hTx]
-  have hA' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) := by rwa [hT']
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := by rwa [hTx]
+  have hA' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) := by rwa [hT']
   obtain ⟨L', hL', ⟨e⟩⟩ := h gm hA hA'
     (isFirstOrderThickening_of_eq_eqToHom i hi hTx hT' gm.left hgl) x.lineBundle x.invertible
   let x' : PicardObject s := ⟨T', L', hL'⟩
@@ -86,3 +88,4 @@ theorem isFormallySmoothOnObjects_picardToBase_of_exists_lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,7 +41,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 /-- The `n`-th right derived functor of `F` at `M`, computed as the `n`-th cohomology of the
 image under `F` of an injective resolution `I` of `M`. -/
 def resolutionHomologyIso {M : A} (I : InjectiveResolution M) (n : ℕ) :
-    (F.rightDerivedPlus (n : ℤ)).obj M ≅
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj M ≅
       ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).homology n :=
   derivedPlusResolutionHomologyIso F I n ≪≫ extendedHomologyIso F I.cocomplex n
 
@@ -75,7 +75,7 @@ theorem resolutionHomologyIso_conj_rightDerivedPlusδ {S : ShortComplex A} (hS :
             (F.rightDerivedFunctorPlus.obj
               ((DerivedCategory.Plus.singleFunctor A 0).obj S.X₁)))
         (n : ℤ) ((n + 1 : ℕ) : ℤ) (by push_cast; ring) :=
-    Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
+    CategoryTheory.Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
   have key : (resolutionDerivedComparison F I₃).inv ≫
       (DerivedCategory.Plus.ι.map ((CechDelta.derivedDeltaFunctorStructure F).δ hS) ≫
           (DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app

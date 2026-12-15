@@ -24,13 +24,15 @@ maximal ideal of `κ[y₂, y₃]` that `𝔪'` defines.
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
@@ -69,8 +71,8 @@ theorem exists_chart_of_not_isRegularLocalRing_stalk_blowUp (x : Fin 3 → A)
       refine Finset.sum_congr rfl fun p _ => ?_
       exact Equiv.sum_comp σ (fun r => a (σ p) r * (x (σ p) * x r))
     rwa [h]
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf A))
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf A))
   have : IsNoetherianRing (Localization.AtPrime M) := isNoetherianRing_of_ringEquiv _ e
   refine ⟨x ∘ σ, hxσ, fun p r => a (σ p) (σ r), ⟨σ, rfl, rfl⟩, hspanσ, hrelσ, M, hM, hle,
     ⟨hprime, ⟨e⟩⟩, ?_⟩
@@ -83,3 +85,4 @@ theorem exists_chart_of_not_isRegularLocalRing_stalk_blowUp (x : Fin 3 → A)
 end AlgebraicGeometry
 
 end
+end Stacks

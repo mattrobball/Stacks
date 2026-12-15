@@ -25,50 +25,53 @@ records them with the universe pinned to `u + 1`, for use as local instances.
   sheafification is the instance `AlgebraicGeometry.ProEtale.hasSheafify_proetale_addCommGrpCat`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type (u + 1)) [CommRing Λ]
 
 /-- Presheaves of `Λ`-modules on the small pro-étale site admit sheafification. -/
-theorem hasSheafify_proEt_moduleCat_succ (X : Scheme.{u}) :
-    HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ) :=
+theorem hasSheafify_proEt_moduleCat_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ) :=
   hasSheafify_moduleCat.{u + 1, u, u + 1, u + 1} _ _
 
 attribute [local instance] hasSheafify_proEt_moduleCat_succ
 
 /-- Pro-étale sheaves of `Λ`-modules form a Grothendieck abelian category. -/
-theorem isGrothendieckAbelian_proetaleModuleSheaf_succ (X : Scheme.{u}) :
-    IsGrothendieckAbelian.{u + 1} (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) :=
+theorem isGrothendieckAbelian_proetaleModuleSheaf_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    IsGrothendieckAbelian.{u + 1} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) :=
   isGrothendieckAbelian_proetaleModuleSheaf.{u, u + 1, 0} Λ X
 
 /-- Pro-étale sheaves of `Λ`-modules have enough injectives. -/
-theorem enoughInjectives_proetaleModuleSheaf_succ (X : Scheme.{u}) :
-    EnoughInjectives (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) :=
+theorem enoughInjectives_proetaleModuleSheaf_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    EnoughInjectives (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) :=
   have := isGrothendieckAbelian_proetaleModuleSheaf_succ Λ X
   IsGrothendieckAbelian.enoughInjectives
 
 /-- Pro-étale abelian sheaves form a Grothendieck abelian category. -/
-theorem isGrothendieckAbelian_proetale_ab_succ (X : Scheme.{u}) :
-    IsGrothendieckAbelian.{u + 1} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
+theorem isGrothendieckAbelian_proetale_ab_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    IsGrothendieckAbelian.{u + 1} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
   isGrothendieckAbelian_sheaf_proetale.{0, u} X
 
 /-- Pro-étale abelian sheaves have enough injectives. -/
-theorem enoughInjectives_proetale_ab_succ (X : Scheme.{u}) :
-    EnoughInjectives (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
+theorem enoughInjectives_proetale_ab_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    EnoughInjectives (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{u + 1}) :=
   enoughInjectives_sheaf_proetale.{0, u} X
 
 /-- Passing to underlying abelian groups commutes with pro-étale sheafification. -/
-theorem preservesSheafification_forget₂_proetale_succ (X : Scheme.{u}) :
-    (Scheme.ProEt.topology X).PreservesSheafification
+theorem preservesSheafification_forget₂_proetale_succ (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.ProEt.topology X).PreservesSheafification
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
   preservesSheafification_forget₂_moduleCat_ofLeftAdjoint.{u + 1, 0} Λ _
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

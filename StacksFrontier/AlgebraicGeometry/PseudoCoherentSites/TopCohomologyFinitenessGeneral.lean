@@ -30,17 +30,19 @@ cohomology is a quotient of its top term, a direct summand of a finite free modu
 * [Stacks Project, Tag 0H98](https://stacks.math.columbia.edu/tag/0H98)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- A cochain complex with nothing one degree above `m` has its degree-`m` cohomology as a
 quotient of its degree-`m` term. -/
-private theorem _root_.CochainComplex.exists_epi_homology_of_isZero_X_succ {C : Type*}
+private theorem _root_.Stacks.CochainComplex.exists_epi_homology_of_isZero_X_succ {C : Type*}
     [Category C] [Abelian C] (P : CochainComplex C ℤ) (m : ℤ) (h : IsZero (P.X (m + 1))) :
     ∃ f : P.X m ⟶ P.homology m, Epi f := by
   have : IsIso (P.iCycles m) :=
@@ -101,7 +103,7 @@ theorem isFiniteType_homology_general (X : RingedSite.{u, v, w})
         F.obj H := hEhom ≪≫ F.mapIso hFac.symm ≪≫ F.mapIso eK
     obtain ⟨n, iP, rP, hir⟩ :=
       (isDirectSummandOfFiniteFree_iff_free _ _).mp (hP.termDirectSummand m)
-    obtain ⟨fTerm, _⟩ := P.exists_epi_homology_of_isZero_X_succ m (hbound (m + 1) (by omega))
+    obtain ⟨fTerm, _⟩ := (Stacks.CochainComplex.exists_epi_homology_of_isZero_X_succ P m (hbound (m + 1) (by omega)))
     have : IsSplitEpi rP := IsSplitEpi.mk' ⟨iP, hir⟩
     have : Epi (HomologicalComplex.homologyMap α m) := hepi
     let fFree : SheafOfModules.free (R := R₀.over W) (ULift.{w} (Fin n)) ⟶ H.over W :=
@@ -118,3 +120,4 @@ theorem isFiniteType_homology_general (X : RingedSite.{u, v, w})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

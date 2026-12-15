@@ -64,7 +64,7 @@ No `@[stacks]` attribute is placed: no tag states this reduction. It is part (3)
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry
+open _root_.Stacks.StrictlyPerfect AlgebraicGeometry
 open Stacks.Cohomology.TorAmplitude
 
 universe u

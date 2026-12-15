@@ -49,6 +49,7 @@ of locally constant maps (Stacks 006W); it is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 
@@ -76,3 +77,4 @@ lemma toSheafify_comp_sheafifyConstantPresheafIso_hom
         (sheafifyConstantPresheafIso J A).hom =
       toSheafify J ((Functor.const Cᵒᵖ).obj A) :=
   Category.comp_id _
+end Stacks

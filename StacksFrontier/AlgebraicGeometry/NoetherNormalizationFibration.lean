@@ -138,7 +138,7 @@ namespace AlgebraicGeometry
 over a field `k` of dimension at most `d + 1`. Then there are a dense affine open
 `j_U : U = Spec A ⟶ X` and a morphism `g : U ⟶ 𝔸^d_k = Spec k[X_0, …, X_{d-1}]` over `k` all of
 whose fibres have dimension at most one. -/
-theorem exists_dense_isOpenImmersion_fiber_le_one {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_dense_isOpenImmersion_fiber_le_one {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] (d : ℕ)
     (hX : topologicalKrullDim X ≤ ((d + 1 : ℕ) : WithBot ℕ∞)) :
     ∃ (A : CommRingCat.{u}) (jU : Spec A ⟶ X) (_ : IsOpenImmersion jU)
@@ -156,7 +156,7 @@ theorem exists_dense_isOpenImmersion_fiber_le_one {k : Type u} [Field k] {X : Sc
     let η : irreducibleComponents X → X := fun Z => Z.property.1.genericPoint
     have hη (Z : irreducibleComponents X) : IsGenericPoint (η Z) Z.val :=
       Z.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.property)
-    obtain ⟨V, hV, hηV⟩ := exists_affine_open_containing_generic_points
+    obtain ⟨V, hV, hηV⟩ := Stacks.AlgebraicGeometry.exists_affine_open_containing_generic_points
       (fun Z : irreducibleComponents X => Z.val) (fun Z => Z.property) Subtype.val_injective η hη
     refine ⟨V, hV, fun x => ?_⟩
     let Z : irreducibleComponents X :=

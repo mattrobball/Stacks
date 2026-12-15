@@ -17,7 +17,7 @@ section is the trace element `τ_{X/Y}` of Tag 0BVJ for the identification of Ta
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -29,7 +29,7 @@ namespace Stacks.Duality
 
 open DerivedPushforward Stacks.Discriminant
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y) [IsFinite f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) [IsFinite f.left]
 
 /-- The factorization of the finite morphism `f` through itself. -/
 abbrev selfFiniteFactorization : OpenFiniteFactorization f := OpenFiniteFactorization.ofIsFinite f
@@ -73,7 +73,7 @@ under the morphism `𝒪_X ⟶ H⁰(a(𝒪_Y))` dual to `T`, read in `H⁰(f^!�
 compactification `j` through the identification of Tag 0AA0. -/
 def upperShriekDualSection (T : (Scheme.Modules.pushforward f.left).obj
       (SheafOfModules.unit X.left.ringCatSheaf) ⟶ SheafOfModules.unit Y.left.ringCatSheaf)
-    (j : CompactificationOf (Over.mk f.left)) : Γ(upperShriekStructureSheafZeroth f j, ⊤) :=
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) : Γ(upperShriekStructureSheafZeroth f j, ⊤) :=
   chartRestrict (finiteZeroTwisted (selfFiniteFactorization f))
     (upperShriekStructureSheafZerothIso (selfFiniteFactorization f) j)
     (le_top : (⊤ : X.left.Opens) ≤ (𝟙 X.left) ⁻¹ᵁ ⊤)
@@ -117,7 +117,7 @@ the identification with `H⁰(a(𝒪_Y))` over `f⁻¹U`, of the restriction to 
 under the morphism `𝒪_X ⟶ H⁰(a(𝒪_Y))` dual to `T`. -/
 theorem upperShriekDualSection_restrict (T : (Scheme.Modules.pushforward f.left).obj
       (SheafOfModules.unit X.left.ringCatSheaf) ⟶ SheafOfModules.unit Y.left.ringCatSheaf)
-    (j : CompactificationOf (Over.mk f.left)) (U : Y.left.Opens) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (U : Y.left.Opens) :
     (upperShriekStructureSheafZeroth f j).presheaf.map (homOfLE (le_top : f.left ⁻¹ᵁ U ≤ ⊤)).op
         (upperShriekDualSection f T j) =
       chartRestrict (finiteZeroTwisted (selfFiniteFactorization f))
@@ -151,7 +151,7 @@ theorem upperShriekDualSection_eq_relativeTraceSection (T : (Scheme.Modules.push
         Module.Flat.projective_of_finitePresentation
       T.app U.val b = finiteProjectiveTrace Γ(Y.left, U.val) Γ(X.left, f.left ⁻¹ᵁ U.val)
         (Algebra.lmul Γ(Y.left, U.val) Γ(X.left, f.left ⁻¹ᵁ U.val) b))
-    (j : CompactificationOf (Over.mk f.left)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekDualSection f T j =
       relativeTraceSection ((selfFiniteFactorization f).relativeDualizingModuleData j) := by
   let D := (selfFiniteFactorization f).relativeDualizingModuleData j
@@ -206,7 +206,7 @@ duality to a global section of `H⁰(f^!𝒪_Y)`; via the identification `H⁰(f
 Tag 0BUL (`upperShriekRelativeDualizingModuleData`), this section is the trace element
 `τ_{X/Y}` of Tag 0BVJ. -/
 @[stacks 0BVI]
-theorem upperShriekDualSection_pushforwardTrace (j : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekDualSection_pushforwardTrace (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekDualSection f (pushforwardTrace f.left) j =
       relativeTraceSection (upperShriekRelativeDualizingModuleData f j) := by
   have key : ∀ D : RelativeDualizingModuleData f.left,

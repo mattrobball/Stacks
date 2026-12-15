@@ -289,8 +289,8 @@ section
 /-- **Coherent modules on a scheme form a weak Serre class**: they are stable under kernels,
 cokernels, biproducts and extensions. -/
 local instance isWeakSerreClass_isCoherent {X : Scheme.{u}} :
-    ObjectProperty.IsWeakSerreClass (fun M : X.Modules => M.IsCoherent) := by
-  have h : (fun M : X.Modules => M.IsCoherent) =
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) := by
+  have h : (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) =
       fun M : X.Modules => Stacks.SheafOfModules.IsCoherent M :=
     funext fun M => propext (ProperMapping.isCoherent_iff M)
   rw [h]
@@ -302,13 +302,13 @@ private alias coherent_of_iso := Stacks.AlgebraicGeometry.ReflexiveExtensionGate
 
 /-- The cokernel of a morphism of coherent modules is coherent. -/
 lemma coherent_cokernel {X : Scheme.{u}} {F G : X.Modules}
-    (f : F ⟶ G) (hF : F.IsCoherent) (hG : G.IsCoherent) :
-    (cokernel f).IsCoherent :=
-  (show ObjectProperty X.Modules from fun M => M.IsCoherent).prop_cokernel f hF hG
+    (f : F ⟶ G) (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G)) :
+    (Root.SheafOfModules.IsCoherent (cokernel f)) :=
+  (show ObjectProperty X.Modules from fun M => (Root.SheafOfModules.IsCoherent M)).prop_cokernel f hF hG
 
 /-- The terminal module on a scheme is coherent, being a zero object. -/
-lemma coherent_terminal (X : Scheme.{u}) : (⊤_ X.Modules).IsCoherent :=
-  (show ObjectProperty X.Modules from fun M => M.IsCoherent).prop_of_isZero
+lemma coherent_terminal (X : Scheme.{u}) : (Root.SheafOfModules.IsCoherent (⊤_ X.Modules)) :=
+  (show ObjectProperty X.Modules from fun M => (Root.SheafOfModules.IsCoherent M)).prop_of_isZero
     (IsTerminal.isZero terminalIsTerminal)
 
 /-- Morphisms of modules on a scheme which agree on all sections are equal. -/
@@ -378,9 +378,9 @@ private lemma isIso_unitToPushforward_of_isIso {Z X : Scheme.{u}} (e : Z ⟶ X)
 Noetherian scheme is coherent. -/
 private lemma isCoherent_ideal_of_quasicoherent {X Z : Scheme.{u}} [IsLocallyNoetherian X]
     (i : Z ⟶ X) [LocallyOfFiniteType i] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    [H.toSheafOfModules.IsQuasicoherent] : H.toSheafOfModules.IsCoherent := by
+    [H.toSheafOfModules.IsQuasicoherent] : (Root.SheafOfModules.IsCoherent H.toSheafOfModules) := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     CoherenceCriteria.structureSheaf_isCoherent Z
   have : Mono H.ι := SheafOfModules.Submodule.instMonoι H
   exact CoherentSubquotients.isCoherent_of_mono H.ι
@@ -389,7 +389,7 @@ private theorem coherent_pushforward_ideal {X Z : Scheme.{u}} [IsLocallyNoetheri
     (i : Z ⟶ X) [IsClosedImmersion i]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     [H.toSheafOfModules.IsQuasicoherent] :
-    ((Scheme.Modules.pushforward i).obj H.toSheafOfModules).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj H.toSheafOfModules)) :=
   have := isCoherent_ideal_of_quasicoherent i H
   PushforwardCoherent.pushforward_isCoherent_of_isFinite i H.toSheafOfModules
 
@@ -453,9 +453,9 @@ intersection is the pullback of the two inclusions, hence the kernel of a map ou
 biproduct, and coherent modules are closed under kernels and biproducts. -/
 @[ega "0 5.3.4" "intersection clause"]
 private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
-    (H K : M.Submodule) (hH : H.toSheafOfModules.IsCoherent)
-    (hK : K.toSheafOfModules.IsCoherent) (hM : M.IsCoherent) :
-    (H ⊓ K).toSheafOfModules.IsCoherent := by
+    (H K : M.Submodule) (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules))
+    (hK : (Root.SheafOfModules.IsCoherent K.toSheafOfModules)) (hM : (Root.SheafOfModules.IsCoherent M)) :
+    (Root.SheafOfModules.IsCoherent (H ⊓ K).toSheafOfModules) := by
   have : Mono H.ι := SheafOfModules.Submodule.instMonoι H
   have : Mono K.ι := SheafOfModules.Submodule.instMonoι K
   have : Mono (H ⊓ K).ι := SheafOfModules.Submodule.instMonoι (H ⊓ K)
@@ -470,7 +470,7 @@ private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
     intro U s
     constructor
     · exact ((pullback.fst H.ι K.ι).val.app U s).property
-    · have e := congrArg (fun f : pullback H.ι K.ι ⟶ M => (f.val.app U).hom s)
+    · have e := congrArg (fun f : Limits.pullback H.ι K.ι ⟶ M => (f.val.app U).hom s)
         (pullback.condition (f := H.ι) (g := K.ι))
       rw [e]
       exact ((pullback.snd H.ι K.ι).val.app U s).property
@@ -488,20 +488,20 @@ private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
   have hrl : r ≫ l = 𝟙 _ := pullback.hom_ext (f := H.ι) (g := K.ι)
     (by rw [Category.assoc, hl₁, hr₁, Category.id_comp])
     (by rw [Category.assoc, hl₂, hr₂, Category.id_comp])
-  let e : (H ⊓ K).toSheafOfModules ≅ pullback H.ι K.ι :=
+  let e : (H ⊓ K).toSheafOfModules ≅ Limits.pullback H.ι K.ι :=
     { hom := l
       inv := r
       hom_inv_id := hlr
       inv_hom_id := hrl }
   let : HasBinaryBiproducts X.Modules := HasBinaryBiproducts.of_hasBinaryProducts
-  let C : ObjectProperty X.Modules := fun M => M.IsCoherent
-  have hpb : (pullback H.ι K.ι : X.Modules).IsCoherent :=
+  let C : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  have hpb : (Root.SheafOfModules.IsCoherent (Limits.pullback H.ι K.ι : X.Modules)) :=
     C.prop_of_isLimit_kernelFork
       (Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct H.ι K.ι)
       (C.prop_biprod hH hK) hM
   exact coherent_of_iso e.symm hpb
 
-private lemma ideal_eq_zero_or_iso_near_genericPoint {X : Scheme.{u}} [IsIntegral X]
+private lemma ideal_eq_zero_or_iso_near_genericPoint {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (H : (SheafOfModules.unit X.ringCatSheaf).Submodule) :
     IsZero H.toSheafOfModules ∨ ∃ U : X.Opens, genericPoint X ∈ U ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map H.ι) := by
@@ -569,7 +569,7 @@ lemma stalk_isIso_of_restrict_isIso {X : Scheme.{u}}
 
 /-- The structure sheaf of an integral scheme is supported everywhere: the germ of `1` at any
 point is nonzero. -/
-lemma unit_mem_supp {Z : Scheme.{u}} [IsIntegral Z] (x : Z) :
+lemma unit_mem_supp {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (x : Z) :
     x ∈ SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf) := by
   let O : Z.Modules := SheafOfModules.unit Z.ringCatSheaf
   refine ⟨O.presheaf.germ ⊤ x (by trivial) (1 : Γ(Z, ⊤)), ?_⟩
@@ -606,9 +606,9 @@ lemma mem_supp_of_stalk_surjective {X : Scheme.{u}} {F G : X.Modules}
   rw [← ht, h]
   exact map_zero _
 
-private lemma supp_ideal_eq_univ_of_not_isZero {X : Scheme.{u}} [IsIntegral X]
+private lemma supp_ideal_eq_univ_of_not_isZero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (H : (SheafOfModules.unit X.ringCatSheaf).Submodule)
-    (hH : H.toSheafOfModules.IsCoherent) (hne : ¬ IsZero H.toSheafOfModules) :
+    (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules)) (hne : ¬ IsZero H.toSheafOfModules) :
     SheafOfModules.supp H.toSheafOfModules = Set.univ := by
   have hft := hH.isFiniteType
   obtain ⟨U, hU, hi⟩ := (ideal_eq_zero_or_iso_near_genericPoint H).resolve_left hne
@@ -642,9 +642,9 @@ lemma mem_supp_pushforward_iff {Z X : Scheme.{u}} (i : Z ⟶ X)
     exact map_zero _
 
 private lemma supp_pushforward_ideal {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z]
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hH : H.toSheafOfModules.IsCoherent) (hne : ¬ IsZero H.toSheafOfModules) :
+    (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules)) (hne : ¬ IsZero H.toSheafOfModules) :
     SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) =
       Set.range i := by
   apply (supp_pushforward_subset_range i H.toSheafOfModules).antisymm
@@ -656,22 +656,22 @@ private lemma supp_pushforward_ideal {Z X : Scheme.{u}} (i : Z ⟶ X)
 /-- Extension stability, applied to a monomorphism of coherent modules and its cokernel. -/
 private lemma property_of_cokernel_sequence {X : Scheme.{u}} (P : X.Modules → Prop)
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    {A B : X.Modules} (a : A ⟶ B) [Mono a] (hA : A.IsCoherent) (hB : B.IsCoherent)
+    {A B : X.Modules} (a : A ⟶ B) [Mono a] (hA : (Root.SheafOfModules.IsCoherent A)) (hB : (Root.SheafOfModules.IsCoherent B))
     (hPA : P A) (hPC : P (cokernel a)) : P B :=
   hext (ShortComplex.mk a (cokernel.π a) (cokernel.condition a))
     (ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact a) inferInstance
       inferInstance) hA hB (coherent_cokernel a hA hB) hPA hPC
 
-private theorem property_of_generic_mono {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_of_generic_mono {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (T : Set X) (ξ : X)
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hsmall : ∀ Q : X.Modules, Q.IsCoherent →
+    (hsmall : ∀ Q : X.Modules, (Root.SheafOfModules.IsCoherent Q) →
       SheafOfModules.supp Q ⊆ T → ξ ∉ SheafOfModules.supp Q → P Q)
-    {G : X.Modules} (hGc : G.IsCoherent) (hGs : SheafOfModules.supp G ⊆ T)
+    {G : X.Modules} (hGc : (Root.SheafOfModules.IsCoherent G)) (hGs : SheafOfModules.supp G ⊆ T)
     (hGJ : ∀ (J : X.IdealSheafData), ξ ∉ J.support →
         ∃ (G' : G.Submodule),
           G'.toSheafOfModules.IsQuasicoherent ∧
@@ -682,10 +682,10 @@ private theorem property_of_generic_mono {X : Scheme.{u}} [IsNoetherian X]
             (((TopCat.Presheaf.stalkFunctor Ab ξ).map
               (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
           P G'.toSheafOfModules)
-    {M : X.Modules} (hMc : M.IsCoherent) (f : M ⟶ G) [Mono f]
+    {M : X.Modules} (hMc : (Root.SheafOfModules.IsCoherent M)) (f : M ⟶ G) [Mono f]
     (hf : ξ ∉ SheafOfModules.supp (cokernel f)) : P M := by
   let Q := cokernel f
-  have hQc : Q.IsCoherent := coherent_cokernel f hMc hGc
+  have hQc : (Root.SheafOfModules.IsCoherent Q) := coherent_cokernel f hMc hGc
   have hQft : Q.IsFiniteType := hQc.isFiniteType
   let J := Scheme.IdealSheafData.vanishingIdeal
     ⟨SheafOfModules.supp Q, SheafOfModules.isClosed_supp Q⟩
@@ -704,8 +704,8 @@ private theorem property_of_generic_mono {X : Scheme.{u}} [IsNoetherian X]
   obtain ⟨H, hHq, hHJ, hHξ, hHP⟩ := hGJ (J ^ n) hJn
   -- Coherence of `H` is derivable from quasi-coherence, `H` being a submodule of a coherent
   -- module on a locally Noetherian scheme; the source asks only for quasi-coherence.
-  have hHc : H.toSheafOfModules.IsCoherent := by
-    have : G.IsCoherent := hGc
+  have hHc : (Root.SheafOfModules.IsCoherent H.toSheafOfModules) := by
+    have : (Root.SheafOfModules.IsCoherent G) := hGc
     have : H.toSheafOfModules.IsQuasicoherent := hHq
     have : Mono H.ι := SheafOfModules.Submodule.instMonoι H
     exact CoherentSubquotients.isCoherent_of_mono H.ι
@@ -725,11 +725,11 @@ private theorem property_of_generic_mono {X : Scheme.{u}} [IsNoetherian X]
     (not_mem_supp_cokernel_of_stalk_surjective a ξ haξ))
 
 private lemma coherent_product {X : Scheme.{u}} (F : X.Modules)
-    (hF : F.IsCoherent) (n : ℕ) : (∏ᶜ fun _ : Fin n => F).IsCoherent :=
-  (show ObjectProperty X.Modules from fun M => M.IsCoherent).prop_product (fun _ => hF)
+    (hF : (Root.SheafOfModules.IsCoherent F)) (n : ℕ) : (Root.SheafOfModules.IsCoherent (∏ᶜ fun _ : Fin n => F)) :=
+  (show ObjectProperty X.Modules from fun M => (Root.SheafOfModules.IsCoherent M)).prop_product (fun _ => hF)
 
 private lemma coherent_coproduct {X : Scheme.{u}} (F : X.Modules)
-    (hF : F.IsCoherent) (n : ℕ) : (∐ fun _ : Fin n => F).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent F)) (n : ℕ) : (Root.SheafOfModules.IsCoherent (∐ fun _ : Fin n => F)) := by
   let : HasFiniteBiproducts X.Modules := HasFiniteBiproducts.of_hasFiniteProducts
   exact coherent_of_iso ((biproduct.isoProduct (fun _ : Fin n => F)).symm ≪≫
     biproduct.isoCoproduct _) (coherent_product F hF n)
@@ -819,9 +819,9 @@ end
 private theorem property_of_iso {X : Scheme.{u}} (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    {F G : X.Modules} (e : F ≅ G) (hF : F.IsCoherent) (hG : G.IsCoherent)
+    {F G : X.Modules} (e : F ≅ G) (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G))
     (hP : P F) : P G := by
   let S : ShortComplex X.Modules :=
     ShortComplex.mk e.hom (0 : G ⟶ ⊤_ X.Modules) (by simp)
@@ -835,10 +835,10 @@ private theorem property_of_iso {X : Scheme.{u}} (P : X.Modules → Prop)
 
 /-- The direct image of a zero ideal under a closed immersion satisfies a property `P` which holds
 for the zero module and is stable under isomorphisms of coherent modules. -/
-private theorem property_pushforward_ideal_of_isZero {X Z : Scheme.{u}} [IsNoetherian X]
+private theorem property_pushforward_ideal_of_isZero {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
     (i : Z ⟶ X) [IsClosedImmersion i] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     [H.toSheafOfModules.IsQuasicoherent] (hHz : IsZero H.toSheafOfModules) :
@@ -850,24 +850,24 @@ private theorem property_pushforward_ideal_of_isZero {X Z : Scheme.{u}} [IsNoeth
 private alias vanishingIdeal_subscheme_isIntegral :=
   Stacks.AlgebraicGeometry.IrreducibleDevissage.isIntegral_subscheme_vanishingIdeal_of_isIrreducible
 
-private theorem property_of_closed_immersion {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_of_closed_immersion {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (T : Set X)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
+    (hideal : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
       (I.support : Set X) ⊆ T → (I.support : Set X) ≠ T →
       ∀ (H : (SheafOfModules.unit I.subscheme.ringCatSheaf).Submodule)
         [H.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward I.subschemeι).obj H.toSheafOfModules))
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hi : Set.range i ⊆ T) (hi' : Set.range i ≠ T)
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     [H.toSheafOfModules.IsQuasicoherent] :
     P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) := by
   have : IsLocallyNoetherian i.image := LocallyOfFiniteType.isLocallyNoetherian i.imageι
-  have : IsIntegral i.image := IsIntegral.of_isIso i.toImage
+  have : AlgebraicGeometry.IsIntegral i.image := IsIntegral.of_isIso i.toImage
   obtain ⟨K, hKq, ⟨e⟩⟩ := exists_ideal_pushforward_iso_of_isIso i.toImage H
   have hs : (i.ker.support : Set X) = Set.range i := by
     rw [i.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
@@ -881,11 +881,11 @@ private theorem property_of_closed_immersion {X : Scheme.{u}} [IsNoetherian X]
 private theorem property_of_finite_coprod {X : Scheme.{u}} (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hsum : ∀ (F : X.Modules), F.IsCoherent →
+    (hsum : ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) →
       (∃ n : ℕ, P (∏ᶜ (fun _ : Fin (n + 1) => F))) → P F)
-    (F : X.Modules) (m : ℕ) (hF : F.IsCoherent)
+    (F : X.Modules) (m : ℕ) (hF : (Root.SheafOfModules.IsCoherent F))
     (hP : P (∐ fun _ : Fin (m + 1) => F)) : P F := by
   let : HasFiniteBiproducts X.Modules := HasFiniteBiproducts.of_hasFiniteProducts
   let f : Fin (m + 1) → X.Modules := fun _ => F
@@ -894,22 +894,22 @@ private theorem property_of_finite_coprod {X : Scheme.{u}} (P : X.Modules → Pr
     (coherent_product F hF (m + 1)) hP⟩
 
 private theorem property_of_ideal_of_generic_coproduct
-    {X Z : Scheme.{u}} [IsNoetherian X]
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (P : X.Modules → Prop) (T : Set X) (hi : Set.range i ⊆ T)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hsum : ∀ (F : X.Modules), F.IsCoherent →
+    (hsum : ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) →
       (∃ n : ℕ, P (∏ᶜ (fun _ : Fin (n + 1) => F))) → P F)
-    (hsmall : ∀ Q : X.Modules, Q.IsCoherent →
+    (hsmall : ∀ Q : X.Modules, (Root.SheafOfModules.IsCoherent Q) →
       SheafOfModules.supp Q ⊆ T → i (genericPoint Z) ∉ SheafOfModules.supp Q → P Q)
     {G : X.Modules} (hGξ : i (genericPoint Z) ∈ SheafOfModules.supp G)
-    (hmono : ∀ (M : X.Modules), M.IsCoherent → ∀ (f : M ⟶ G) [Mono f],
+    (hmono : ∀ (M : X.Modules), (Root.SheafOfModules.IsCoherent M) → ∀ (f : M ⟶ G) [Mono f],
       i (genericPoint Z) ∉ SheafOfModules.supp (cokernel f) → P M)
     (r : ℕ) (A : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hAc : A.toSheafOfModules.IsCoherent)
+    (hAc : (Root.SheafOfModules.IsCoherent A.toSheafOfModules))
     (ψ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => A.toSheafOfModules) ⟶ G)
     [Mono ψ]
     [IsIso ((TopCat.Presheaf.stalkFunctor Ab (i (genericPoint Z))).map
@@ -935,7 +935,7 @@ private theorem property_of_ideal_of_generic_coproduct
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
   have hOc := CoherenceCriteria.structureSheaf_isCoherent Z
   have hHmono : Mono H.ι := SheafOfModules.Submodule.instMonoι H
-  have hHc : H.toSheafOfModules.IsCoherent :=
+  have hHc : (Root.SheafOfModules.IsCoherent H.toSheafOfModules) :=
     CoherentSubquotients.isCoherent_of_mono H.ι
   have hLHc := coherent_pushforward_ideal i H
   by_cases hHz : IsZero H.toSheafOfModules
@@ -943,7 +943,7 @@ private theorem property_of_ideal_of_generic_coproduct
   obtain ⟨UA, hUA, hAiso⟩ := (ideal_eq_zero_or_iso_near_genericPoint A).resolve_left hAne
   obtain ⟨UH, hUH, hHiso⟩ := (ideal_eq_zero_or_iso_near_genericPoint H).resolve_left hHz
   let B := A ⊓ H
-  have hBc : B.toSheafOfModules.IsCoherent := coherent_submodule_inf A H hAc hHc hOc
+  have hBc : (Root.SheafOfModules.IsCoherent B.toSheafOfModules) := coherent_submodule_inf A H hAc hHc hOc
   have hBq : B.toSheafOfModules.IsQuasicoherent :=
     isQuasicoherent_of_isCoherent B.toSheafOfModules
   let a : B.toSheafOfModules ⟶ A.toSheafOfModules := submoduleInclusion inf_le_left
@@ -987,7 +987,7 @@ private theorem property_of_ideal_of_generic_coproduct
   have hBcSum := coherent_coproduct B.toSheafOfModules hBc (n + 1)
   have hBqSum : (∐ fun _ : Fin (n + 1) => B.toSheafOfModules).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
-  have hLBcSum : (L.obj (∐ fun _ : Fin (n + 1) => B.toSheafOfModules)).IsCoherent :=
+  have hLBcSum : (Root.SheafOfModules.IsCoherent (L.obj (∐ fun _ : Fin (n + 1) => B.toSheafOfModules))) :=
     PushforwardCoherent.pushforward_isCoherent_of_isFinite i _
   have hPBsum := hmono _ hLBcSum f
     (not_mem_supp_cokernel_of_stalk_surjective f ξ
@@ -1005,21 +1005,21 @@ private theorem property_of_ideal_of_generic_coproduct
     (not_mem_supp_cokernel_of_stalk_surjective (L.map b) ξ
       ((AddCommGrpCat.epi_iff_surjective _).mp inferInstance)))
 
-private theorem property_of_support_subset {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_of_support_subset {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (T : Set X)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) ⊆ T →
       P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules)) :
-    ∀ (F : X.Modules), F.IsCoherent → SheafOfModules.supp F ⊆ T → P F := by
+    ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ T → P F := by
   let Q : X.Modules → Prop := fun F => P F ∨ ¬ SheafOfModules.supp F ⊆ T
   have hQext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       Q S.X₁ → Q S.X₃ → Q S.X₂ := by
     intro S hS h1 h2 h3 hP1 hP3
     have : Mono S.f := hS.mono_f
@@ -1030,7 +1030,7 @@ private theorem property_of_support_subset {X : Scheme.{u}} [IsNoetherian X]
       · exact Or.inr fun hT => hP3 ((supp_of_epi S.g).trans hT)
     · exact Or.inr fun hT => hP1 ((supp_of_mono S.f).trans hT)
   have hQideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
+      [AlgebraicGeometry.IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       Q ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) := by
     intro Z i hi hZ H hH
@@ -1041,18 +1041,18 @@ private theorem property_of_support_subset {X : Scheme.{u}} [IsNoetherian X]
   exact fun F hF hFT => (CoherentDevissage.property_of_isCoherent X Q (Or.inl hzero) hQext
     hQideal F hF).resolve_right (not_not_intro hFT)
 
-private theorem property_of_proper_support {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_of_proper_support {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (T : Set X) (ξ : X) (hξ : ξ ∈ T)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
+    (hideal : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
       (I.support : Set X) ⊆ T → (I.support : Set X) ≠ T →
       ∀ (H : (SheafOfModules.unit I.subscheme.ringCatSheaf).Submodule)
         [H.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward I.subschemeι).obj H.toSheafOfModules))
-    (F : X.Modules) (hF : F.IsCoherent) (hFT : SheafOfModules.supp F ⊆ T)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (hFT : SheafOfModules.supp F ⊆ T)
     (hFξ : ξ ∉ SheafOfModules.supp F) : P F := by
   apply property_of_support_subset P (SheafOfModules.supp F) hzero hext ?_ F hF le_rfl
   intro Z i hi hZ H hH hHF
@@ -1083,22 +1083,22 @@ zero module and do not imply it, and without it the statement is false. See this
 implementation notes for the counterexample. -/
 @[stacks 01YL]
 public theorem property_irreducible_higher_rank
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (Z₀ : Set X) (hZ₀ : IsClosed Z₀)
     (ξ : X) (hξ : IsGenericPoint ξ Z₀)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
-    (hsum : ∀ (F : X.Modules), F.IsCoherent →
+    (hsum : ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) →
       (∃ n : ℕ, P (∏ᶜ (fun _ : Fin (n + 1) => F))) → P F)
-    (hproper : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
+    (hproper : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
       (I.support : Set X) ⊆ Z₀ → (I.support : Set X) ≠ Z₀ →
       ∀ (H : (SheafOfModules.unit I.subscheme.ringCatSheaf).Submodule)
         [H.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward I.subschemeι).obj H.toSheafOfModules))
-    (hgeneric : ∃ (G : X.Modules), G.IsCoherent ∧
+    (hgeneric : ∃ (G : X.Modules), (Root.SheafOfModules.IsCoherent G) ∧
       (∀ x : X, x ∈ Z₀ ↔ Nontrivial (G.presheaf.stalk x)) ∧
       Tag01YEStalkBridge.IsMaximalIdealAnnihilated G ξ ∧
       (∀ (J : X.IdealSheafData), ξ ∉ J.support →
@@ -1111,7 +1111,7 @@ public theorem property_irreducible_higher_rank
             (((TopCat.Presheaf.stalkFunctor Ab ξ).map
               (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
           P G'.toSheafOfModules)) :
-    ∀ (F : X.Modules), F.IsCoherent →
+    ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) →
       (∀ x : X, Nontrivial (F.presheaf.stalk x) → x ∈ Z₀) → P F := by
   classical
   rcases hgeneric with ⟨G, hGc, hGsupport, hGann, hGJ⟩
@@ -1121,7 +1121,7 @@ public theorem property_irreducible_higher_rank
     (SheafOfModules.mem_supp_iff_nontrivial_stalk G ξ).mpr
       ((hGsupport ξ).mp hξ.mem)
   have hsmall := property_of_proper_support P Z₀ ξ hξ.mem hzero hext hproper
-  have hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+  have hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) ⊆ Z₀ →
@@ -1158,14 +1158,14 @@ public theorem property_irreducible_higher_rank
 restatement of this tag over library names, which it — and the files deriving
 [Stacks, Tag 01YM], [Stacks, Tag 01YQ] and the dévissage of `H¹` from it — carried as an open
 hypothesis. -/
-public theorem hasIrreducibleHigherRankCriterion (X : Scheme.{u}) [IsNoetherian X] :
+public theorem hasIrreducibleHigherRankCriterion (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X := by
   intro Z₀ hZ₀ ξ hξ P hzero hext hsum hproper hgeneric
   refine property_irreducible_higher_rank X Z₀ hZ₀ ξ hξ P hzero hext hsum hproper ?_
   obtain ⟨G, hGc, hGsupp, hGann, hGJ⟩ := hgeneric
   refine ⟨G, hGc, hGsupp, hGann, fun J hJ => ?_⟩
   obtain ⟨G', hG'c, hG'J, hG'ξ, hG'P⟩ := hGJ J hJ
-  have : G'.toSheafOfModules.IsCoherent := hG'c
+  have : (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) := hG'c
   exact ⟨G', isQuasicoherent_of_isCoherent G'.toSheafOfModules, hG'J, hG'ξ, hG'P⟩
 
 end Stacks.AlgebraicGeometry.HigherRankIrreducibleDevissage

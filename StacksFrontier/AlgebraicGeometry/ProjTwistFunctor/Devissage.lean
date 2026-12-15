@@ -71,15 +71,15 @@ theorem exists_isZero_hgroup_twist_of_descending_devissage
     (U : Opens (ProjectiveSpectrum.top 𝒜))
     (P : SheafOfModules.{u} (projRingSheaf 𝒜) → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), P F → ∀ d : ℤ,
-      IsZero (Hgroup (projRingSheaf 𝒜) U p (twistSheafOfModules 𝒜 F d)))
+      IsZero (Hgroup (projRingSheaf 𝒜) U p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)))
     (step : ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), P F →
       ∃ T : ShortComplex (SheafOfModules.{u} (projRingSheaf 𝒜)), T.X₃ = F ∧ P T.X₁ ∧
         (∀ d : ℤ, (T.map (twistFunctor 𝒜 d)).ShortExact) ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (Hgroup (projRingSheaf 𝒜) U m (twistSheafOfModules 𝒜 T.X₂ d)))
+          IsZero (Hgroup (projRingSheaf 𝒜) U m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 T.X₂ d)))
     (p : ℕ) (hp : 0 < p) (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : P F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (Hgroup (projRingSheaf 𝒜) U p (twistSheafOfModules 𝒜 F d)) :=
+      IsZero (Hgroup (projRingSheaf 𝒜) U p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) :=
   Stacks.HighTwistDevissage.exists_isZero_hgroup_twist_of_descending_devissage
     (projRingSheaf 𝒜) U (twistFunctor 𝒜) P e hbound step p hp F hF
 

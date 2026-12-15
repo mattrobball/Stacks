@@ -77,12 +77,13 @@ chart vanishing rather than a new reading of the tag.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -91,8 +92,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived global sections of `𝒪_X`-modules are the derived sections over a terminal
 chart**, read over the ring of global regular functions and lifted to the universe of the
@@ -107,17 +109,17 @@ def rightDerivedGlobalSectionsIsoEvaluationChart (X : AlgebraicSpaces B S hS)
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     ((globalSectionsFunctor.{u + 1, u, u, u}
           (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived p ≅
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op V)).rightDerived p ⋙
         ModuleCat.restrictScalars (globalSectionEval
           (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op V)) ⋙
         ModuleCat.uliftFunctor.{u + 1} _) :=
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  Functor.rightDerivedIsoOfNatIso
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (globalSectionsIsoEvaluation
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) hV) p ≪≫
-  Functor.rightDerivedCompIso
-    (SheafOfModules.evaluation
+  CategoryTheory.Functor.rightDerivedCompIso
+    (_root_.SheafOfModules.evaluation
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op V))
     (ModuleCat.restrictScalars (globalSectionEval
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op V)) ⋙
@@ -130,7 +132,7 @@ theorem isZero_rightDerived_globalSections_of_isTerminalChart (X : AlgebraicSpac
     {V : SmallEtale B S hS X.obj} (hV : IsTerminal V) (M : Modules.{u, u} B S hS X.obj
         X.property) (p : ℕ)
     (h : have := hasInjectiveResolutions_modules B S hS X.obj X.property
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
         (op V)).rightDerived p).obj M)) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -150,7 +152,7 @@ chart a quasi-coherent module has no positive-degree derived sections; global se
 sections over the terminal chart, so the derived global sections vanish too. -/
 theorem isZero_rightDerived_globalSections_of_isAffineSpace (X : AlgebraicSpaces B S hS)
     (hX : IsAffineSpace B S hS X.obj) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℕ) (hp : 0 < p) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived p).obj M) := by
@@ -164,3 +166,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

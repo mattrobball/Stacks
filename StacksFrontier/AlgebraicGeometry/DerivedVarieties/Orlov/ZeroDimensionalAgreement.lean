@@ -43,7 +43,8 @@ supported at single points.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
@@ -51,6 +52,7 @@ open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -58,7 +60,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section PerfectTriangles
 
-variable {W : Scheme.{u}}
+variable {W : AlgebraicGeometry.Scheme.{u}}
 
 /-- A distinguished triangle of `D(𝒪_W)` with perfect vertices, read in `D_perf(𝒪_W)`. -/
 def perfectTriangle (T : Triangle (DerivedCategory W.Modules))
@@ -90,14 +92,14 @@ end PerfectTriangles
 
 section Transforms
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-  [Flat g]
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.Flat g]
 
 /-- **The integral transform by a quasi-coherent module supported over an affine open is right
 t-exact** on objects with quasi-coherent cohomology. -/
 theorem isZero_homology_kernelIntegralTransform_of_isLE (𝓕 : X.Modules)
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : X.Opens} (hU : IsAffineOpen U) {Z : Set X} (hZ : IsClosed Z)
-    (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (N : DerivedCategory (pullback f g).Modules)
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set X} (hZ : IsClosed Z)
+    (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (N : DerivedCategory (Limits.pullback f g).Modules)
     (hN : IsQCohAll N) (a : ℤ) (ha : N.IsLE a) (i : ℤ) (hi : a < i) :
     IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((kernelIntegralTransform f g ((DerivedCategory.singleFunctor X.Modules 0).obj 𝓕)).obj N)) :=
@@ -108,9 +110,9 @@ theorem isZero_homology_kernelIntegralTransform_of_isLE (𝓕 : X.Modules)
 
 /-- **`Ψ'(𝒪_Δ[0]) ≅ 𝓕[0]`**: the integral transform of the structure sheaf of the diagonal is the
 identity ([Stacks, Tag 0FYV]). -/
-def diagonalTransformIso [IsSeparated f] (M : DerivedCategory X.Modules) :
+def diagonalTransformIso [AlgebraicGeometry.IsSeparated f] (M : DerivedCategory X.Modules) :
     (kernelIntegralTransform f f M).obj ((DerivedCategory.singleFunctor _ 0).obj
-      ((Scheme.Modules.pushforward (pullback.diagonal f)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal f)).obj
         (SheafOfModules.unit X.ringCatSheaf))) ≅ M :=
   (kernelIntegralTransform f f M).mapIso (diagonalKernelIsoSingle f).symm ≪≫
     (diagonalFourierMukaiIsIdentity f inferInstance).some.app M
@@ -123,21 +125,21 @@ section Bands
 
 /-- An object of `D(𝒪_W)` that is `a`-connective and `b`-coconnective has vanishing cohomology
 outside `[a, b]`. -/
-private theorem isZero_homology_of_not_mem_Icc {W : Scheme.{u}} (K : DerivedCategory W.Modules)
+private theorem isZero_homology_of_not_mem_Icc {W : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory W.Modules)
     (a b : ℤ) [K.IsGE a] [K.IsLE b] (i : ℤ) (hi : i ∉ Set.Icc a b) :
     IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj K) := by
   rcases not_and_or.1 hi with h | h
   · exact DerivedCategory.isZero_of_isGE _ a i (not_le.1 h)
   · exact DerivedCategory.isZero_of_isLE _ b i (not_le.1 h)
 
-variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [Smooth A.hom] [IsProper A.hom]
+variable {k : Type u} [Field k] {A : Over (AlgebraicGeometry.Spec (.of k))} [AlgebraicGeometry.Smooth A.hom] [AlgebraicGeometry.IsProper A.hom]
   (R : DiagonalResolution A.hom)
 
 namespace DiagonalResolution
 
-omit [Smooth A.hom] [IsProper A.hom] in
+omit [AlgebraicGeometry.Smooth A.hom] [AlgebraicGeometry.IsProper A.hom] in
 /-- The terms of (0G09) are perfect. -/
-theorem isPerfect_origTerm (n : ℕ) : IsPerfect (X := (pullback A.hom A.hom).toRingedSpace)
+theorem isPerfect_origTerm (n : ℕ) : IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace)
     (R.origTerm n) :=
   isPerfect_dtenR _ _
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
@@ -148,19 +150,19 @@ theorem isPerfect_origTerm (n : ℕ) : IsPerfect (X := (pullback A.hom A.hom).to
 
 /-- The objects of the Postnikov system of (0G09) are perfect. -/
 theorem isPerfect_origPostnikov_obj (n : ℕ) :
-    IsPerfect (X := (pullback A.hom A.hom).toRingedSpace) (R.origPostnikov.obj n) :=
+    IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace) (R.origPostnikov.obj n) :=
   R.origPostnikov.prop_obj
-    (fun K : DerivedCategory (pullback A.hom A.hom).Modules =>
-      IsPerfect (X := (pullback A.hom A.hom).toRingedSpace) K)
+    (fun K : DerivedCategory (Limits.pullback A.hom A.hom).Modules =>
+      IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace) K)
     (fun e h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (pullback A.hom A.hom).toRingedSpace) e h) R.isPerfect_origTerm n
+      (X := (Limits.pullback A.hom A.hom).toRingedSpace) e h) R.isPerfect_origTerm n
 
 /-- `𝒪_Δ[0]` is perfect. -/
 theorem isPerfect_single_diagonalModule :
-    IsPerfect (X := (pullback A.hom A.hom).toRingedSpace)
+    IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace)
       ((DerivedCategory.singleFunctor _ 0).obj (diagonalModule (A := A))) :=
   Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-    (X := (pullback A.hom A.hom).toRingedSpace) (diagonalKernelIsoSingle A.hom)
+    (X := (Limits.pullback A.hom A.hom).toRingedSpace) (diagonalKernelIsoSingle A.hom)
     (isPerfect_diagonalKernel_ringedSpace A.hom)
 
 variable (𝓕 : A.left.Modules) (h𝓕 : IsPerfect (X := A.left.toRingedSpace)
@@ -168,7 +170,7 @@ variable (𝓕 : A.left.Modules) (h𝓕 : IsPerfect (X := A.left.toRingedSpace)
 
 /-- **`F(Ψ'(Mₙ[n]))` is an extension of `F(𝓕)` by an object in degrees `≤ m - n`**, for `F`
 with uniform bound `m` and `𝓕` supported on a closed subset of an affine open, `n ≥ 1`. -/
-theorem exists_distTriang_origLift_sequence {B : Scheme.{u}}
+theorem exists_distTriang_origLift_sequence {B : AlgebraicGeometry.Scheme.{u}}
     (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B) [F.CommShift ℤ]
     [F.IsTriangulated] (m : ℕ)
     (hm : ∀ (Z : PerfectDerivedCategory A.left) (a b : ℤ), a ≤ b →
@@ -176,7 +178,7 @@ theorem exists_distTriang_origLift_sequence {B : Scheme.{u}}
         Z.obj)) →
         ∀ i : ℤ, i ∉ Set.Icc (a - m) (b + m) →
           IsZero ((DerivedCategory.homologyFunctor B.Modules i).obj (F.obj Z).obj))
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left}
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left}
     (hZ : IsClosed Z) (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (n : ℕ) (hn : 1 ≤ n) :
     ∃ TY : Triangle (DerivedCategory B.Modules), TY ∈ distTriang _ ∧
       Nonempty (TY.obj₂ ≅ (F.obj ((R.origLift 𝓕 h𝓕).sequence.obj n)).obj) ∧
@@ -191,15 +193,15 @@ theorem exists_distTriang_origLift_sequence {B : Scheme.{u}}
     ((ObjectProperty.ι (fun K : DerivedCategory A.left.Modules =>
       IsPerfect (X := A.left.toRingedSpace) K)).commShiftIso (n : ℤ)).app _
   obtain ⟨T, hT, ⟨e₂⟩, h₁LE, -, ⟨e₃⟩⟩ := R.exists_distTriang_origPostnikov n hn
-  have hT₂ : IsPerfect (X := (pullback A.hom A.hom).toRingedSpace) T.obj₂ :=
+  have hT₂ : IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace) T.obj₂ :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (pullback A.hom A.hom).toRingedSpace) e₂.symm
+      (X := (Limits.pullback A.hom A.hom).toRingedSpace) e₂.symm
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift
         (R.isPerfect_origPostnikov_obj n) (n : ℤ))
-  have hT₃ : IsPerfect (X := (pullback A.hom A.hom).toRingedSpace) T.obj₃ :=
+  have hT₃ : IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace) T.obj₃ :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (pullback A.hom A.hom).toRingedSpace) e₃.symm (isPerfect_single_diagonalModule (A := A))
-  have hT₁ : IsPerfect (X := (pullback A.hom A.hom).toRingedSpace) T.obj₁ :=
+      (X := (Limits.pullback A.hom A.hom).toRingedSpace) e₃.symm (isPerfect_single_diagonalModule (A := A))
+  have hT₁ : IsPerfect (X := (Limits.pullback A.hom A.hom).toRingedSpace) T.obj₁ :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₁_of_distinguished T hT hT₂ hT₃
   let T' := Ψ'.mapTriangle.obj T
   have hT' : T' ∈ distTriang _ := Ψ'.map_distinguished T hT
@@ -242,7 +244,7 @@ theorem exists_distTriang_origLift_sequence {B : Scheme.{u}}
 /-- **The bands of `F(Ψ'(Mₙ[n]))`.** For `F` with uniform bound `m` on perfect complexes of
 amplitude `[a, b]`, and `𝓕` supported at a closed subset of an affine open, the cohomology of
 `F(Ψ'(Mₙ[n]))` vanishes outside `[-m, m] ∪ [-m - n, m - n]`. -/
-theorem isZero_homology_origLift_sequence {B : Scheme.{u}}
+theorem isZero_homology_origLift_sequence {B : AlgebraicGeometry.Scheme.{u}}
     (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B) [F.CommShift ℤ]
     [F.IsTriangulated] (m : ℕ)
     (hm : ∀ (Z : PerfectDerivedCategory A.left) (a b : ℤ), a ≤ b →
@@ -250,7 +252,7 @@ theorem isZero_homology_origLift_sequence {B : Scheme.{u}}
         Z.obj)) →
         ∀ i : ℤ, i ∉ Set.Icc (a - m) (b + m) →
           IsZero ((DerivedCategory.homologyFunctor B.Modules i).obj (F.obj Z).obj))
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left}
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left}
     (hZ : IsClosed Z) (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z)
     (n : ℕ) (j : ℤ) (hj : ¬ InBands m n j) :
     IsZero ((DerivedCategory.homologyFunctor B.Modules j).obj
@@ -284,7 +286,7 @@ theorem isZero_homology_origLift_sequence {B : Scheme.{u}}
       ((DerivedCategory.homologyFunctor B.Modules j).mapIso e₃))).of_iso
     ((DerivedCategory.homologyFunctor B.Modules j).mapIso e₂.symm)
 
-variable (B : Over (Spec (.of k)))
+variable (B : Over (AlgebraicGeometry.Spec (.of k)))
   (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B.left)
   [F.CommShift ℤ] [F.IsTriangulated]
   (hF : letI := modulesLinear k A; letI := modulesLinear k B; F.Linear k) (hFF : F.FullyFaithful)
@@ -298,7 +300,7 @@ variable (B : Over (Spec (.of k)))
 include hm h𝓕 in
 /-- **The bands of `Ψ(Kₙ[n])`** for `𝓕` supported on a closed subset of an affine open. -/
 theorem isZero_homology_imgPostnikov_sequence
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left}
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left}
     (hZ : IsClosed Z) (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z)
     (n : ℕ) (j : ℤ) (hj : ¬ InBands m n j) :
     IsZero ((DerivedCategory.homologyFunctor B.left.Modules j).obj
@@ -315,7 +317,7 @@ include hm h𝓕 in
 /-- **The transforms of the cones of the transition maps of `Kₙ[n]` vanish in `[-m - 1, m]`**
 once `n > 2m`, for `𝓕` supported on a closed subset of an affine open. -/
 theorem isZero_homology_imgCone
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left}
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left}
     (hZ : IsClosed Z) (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z)
     (n : ℕ) (j : ℤ) (hn : 2 * m < n) (hj₁ : -(m : ℤ) - 1 ≤ j) :
     IsZero ((DerivedCategory.homologyFunctor B.left.Modules j).obj
@@ -342,9 +344,9 @@ theorem isZero_homology_imgCone
   have := R.isLE_origTransform 𝓕 h𝓕 h𝓕qc hU hZ hZU hsupp (n + 1)
   exact hm _ 0 0 le_rfl (isZero_homology_of_not_mem_Icc _ 0 0) _ (by rintro ⟨-, h⟩; omega)
 
-omit [Smooth A.hom] [IsProper A.hom] [F.CommShift ℤ] [F.IsTriangulated] in
+omit [AlgebraicGeometry.Smooth A.hom] [AlgebraicGeometry.IsProper A.hom] [F.CommShift ℤ] [F.IsTriangulated] in
 /-- The terms of the transformed complex are perfect. -/
-theorem isPerfect_imgTerm (n : ℕ) : IsPerfect (X := (pullback A.hom B.hom).toRingedSpace)
+theorem isPerfect_imgTerm (n : ℕ) : IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace)
     (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right n) :=
   isPerfect_dtenR _ _
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
@@ -353,10 +355,10 @@ theorem isPerfect_imgTerm (n : ℕ) : IsPerfect (X := (pullback A.hom B.hom).toR
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
       (F.obj (rightPerfect A R R.isPerfect_single_right n)).property)
 
-omit [IsProper A.hom] [F.CommShift ℤ] [F.IsTriangulated] in
+omit [AlgebraicGeometry.IsProper A.hom] [F.CommShift ℤ] [F.IsTriangulated] in
 include hm in
 /-- The terms of the transformed complex lie in degrees `≤ m`. -/
-theorem isLE_imgTerm [Smooth B.hom] (n : ℕ) :
+theorem isLE_imgTerm [AlgebraicGeometry.Smooth B.hom] (n : ℕ) :
     (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right n).IsLE m := by
   have hG : (imageOfRight A B R F R.isPerfect_single_right n).IsLE m := by
     rw [DerivedCategory.isLE_iff]
@@ -373,29 +375,29 @@ theorem isLE_imgTerm [Smooth B.hom] (n : ℕ) :
     (pullback.snd A.hom B.hom).toLRSHom.toShHom
     (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _) _ (m : ℤ) hG
   have h := @Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProductFunctor _ _ _
-      (pullback A.hom B.hom).toRingedSpace.sheaf _ _ _ _ _ _ _ _ 0 m h₁ h₂
+      (Limits.pullback A.hom B.hom).toRingedSpace.sheaf _ _ _ _ _ _ _ _ 0 m h₁ h₂
   rwa [zero_add] at h
 
 include hm in
 /-- **The splitting `Kₙ[n] = K ⊕ Cₙ` gives `Φ_K(𝓕) ≅ F(𝓕)`** for `𝓕` supported on a closed subset
 of an affine open: both are the part of `Ψ(Kₙ[n]) ≅ F(Ψ'(Mₙ[n]))` in degrees `> m - n` for `n`
 large. -/
-theorem nonempty_fourierMukai_iso_of_biprod [Smooth B.hom] [IsProper B.hom] (N : ℕ)
-    (P : DerivedCategory (pullback A.hom B.hom).Modules)
-    (C : ℕ → DerivedCategory (pullback A.hom B.hom).Modules)
-    (hP : IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) P)
-    (hCp : ∀ n, N ≤ n → IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) (C n))
+theorem nonempty_fourierMukai_iso_of_biprod [AlgebraicGeometry.Smooth B.hom] [AlgebraicGeometry.IsProper B.hom] (N : ℕ)
+    (P : DerivedCategory (Limits.pullback A.hom B.hom).Modules)
+    (C : ℕ → DerivedCategory (Limits.pullback A.hom B.hom).Modules)
+    (hP : IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) P)
+    (hCp : ∀ n, N ≤ n → IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) (C n))
     (hCb : ∀ n, N ≤ n → ∀ i : ℤ, (i < -(m : ℤ) - (n : ℤ) ∨ (m : ℤ) - (n : ℤ) < i) →
-      IsZero ((DerivedCategory.homologyFunctor (pullback A.hom B.hom).Modules i).obj (C n)))
+      IsZero ((DerivedCategory.homologyFunctor (Limits.pullback A.hom B.hom).Modules i).obj (C n)))
     (e : ∀ n : ℕ, N ≤ n → (((R.imgPostnikov B F hF hFF).obj n)⟦(n : ℤ)⟧ ≅ P ⊞ C n))
-    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left}
+    (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left}
     (hZ : IsClosed Z) (hZU : Z ⊆ U) (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) :
     Nonempty ((fourierMukai A.hom B.hom P).obj
       ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕) ≅ (F.obj ⟨_, h𝓕⟩).obj) := by
   let t := DerivedCategory.TStructure.t (C := B.left.Modules)
   let ψ :=
     kernelIntegralTransform A.hom B.hom ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)
-  have : IsNoetherian B.left := isNoetherian_of_locallyOfFiniteType B.hom
+  have : AlgebraicGeometry.IsNoetherian B.left := isNoetherian_of_locallyOfFiniteType B.hom
   have hPψ : IsPerfect (X := B.left.toRingedSpace) (ψ.obj P) :=
     isPerfect_fourierMukai_obj A.hom B.hom hP h𝓕
   obtain ⟨-, c, -, hc, -⟩ :=
@@ -416,7 +418,7 @@ theorem nonempty_fourierMukai_iso_of_biprod [Smooth B.hom] [IsProper B.hom] (N :
   have hPn : (ψ.obj P).IsGE ((m : ℤ) - n + 1) := by
     have := hc
     exact DerivedCategory.TStructure.t.isGE_of_ge (ψ.obj P) ((m : ℤ) - n + 1) c (by omega)
-  obtain ⟨φ₁'⟩ := t.nonempty_iso_truncGE_of_distTriang _ hTK ((m : ℤ) - n) hCn hPn
+  obtain ⟨φ₁'⟩ := (CategoryTheory.Triangulated.TStructure.nonempty_iso_truncGE_of_distTriang t _ hTK ((m : ℤ) - n) hCn hPn)
   let φ₁ := φ₁' ≪≫ (t.truncGE ((m : ℤ) - n + 1)).mapIso eK.symm
   -- the side of the Postnikov system of the diagonal
   have hr := fun n => R.exists_iso_twistCoefficient 𝓕 h𝓕 h𝓕qc hU hZ hZU hsupp n
@@ -431,7 +433,7 @@ theorem nonempty_fourierMukai_iso_of_biprod [Smooth B.hom] [IsProper B.hom] (N :
     exact (hm ⟨_, h𝓕⟩ 0 0 le_rfl (isZero_homology_of_not_mem_Icc _ 0 0) i
       (by rintro ⟨h, -⟩; omega)).of_iso
       ((DerivedCategory.homologyFunctor B.left.Modules i).mapIso e₃)
-  obtain ⟨φ₂⟩ := t.nonempty_iso_truncGE_of_distTriang TY hTY ((m : ℤ) - n) h₁ h₃
+  obtain ⟨φ₂⟩ := (CategoryTheory.Triangulated.TStructure.nonempty_iso_truncGE_of_distTriang t TY hTY ((m : ℤ) - n) h₁ h₃)
   exact ⟨φ₁ ≪≫ (t.truncGE ((m : ℤ) - n + 1)).mapIso ((Θ.app n).symm ≪≫ e₂.symm) ≪≫ φ₂.symm ≪≫
     e₃⟩
 
@@ -443,16 +445,16 @@ end Bands
 
 section Pieces
 
-variable {X Y S : Scheme.{u}} [IsNoetherian X]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
 
 /-- Coherent modules supported on a closed subset of an affine open. -/
 def PointSupported (𝓕 : X.Modules) : Prop :=
-  𝓕.IsCoherent ∧ ∃ (U : X.Opens) (_ : IsAffineOpen U) (Z : Set X) (_ : IsClosed Z),
+  (Root.SheafOfModules.IsCoherent 𝓕) ∧ ∃ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (Z : Set X) (_ : IsClosed Z),
     Z ⊆ U ∧ SheafOfModules.supp 𝓕 ⊆ Z
 
 open Stacks.AlgebraicGeometry.DerivedVarieties.Orlov in
 /-- **A zero-dimensional coherent module is a finite sum of point-supported ones.** -/
-theorem exists_iso_biproduct_pointSupported (𝓕 : X.Modules) (h𝓕 : 𝓕.IsCoherent)
+theorem exists_iso_biproduct_pointSupported (𝓕 : X.Modules) (h𝓕 : (Root.SheafOfModules.IsCoherent 𝓕))
     (hdim : topologicalKrullDim (SheafOfModules.supp 𝓕) = 0) :
     ∃ (n : ℕ) (𝓕ᵢ : Fin n → X.Modules), (∀ i, PointSupported (𝓕ᵢ i)) ∧ Nonempty (𝓕 ≅ ⨁ 𝓕ᵢ) := by
   obtain ⟨n, 𝓕ᵢ, U, x, -, -, hcl, hxU, -, hcoh, hsupp, -, ⟨e⟩⟩ :=
@@ -465,51 +467,51 @@ theorem exists_iso_biproduct_pointSupported (𝓕 : X.Modules) (h𝓕 : 𝓕.IsC
 zero-dimensional ones**, for any additive functor of the module. -/
 theorem isZero_of_pointSupported {C : Type*} [Category C] [Preadditive C]
     (G : X.Modules ⥤ C) [G.Additive] (hG : ∀ 𝓕 : X.Modules, PointSupported 𝓕 → IsZero (G.obj 𝓕))
-    (𝓕 : X.Modules) (h𝓕 : 𝓕.IsCoherent) (hdim : topologicalKrullDim (SheafOfModules.supp 𝓕) = 0) :
+    (𝓕 : X.Modules) (h𝓕 : (Root.SheafOfModules.IsCoherent 𝓕)) (hdim : topologicalKrullDim (SheafOfModules.supp 𝓕) = 0) :
     IsZero (G.obj 𝓕) := by
   obtain ⟨n, 𝓕ᵢ, h, ⟨e⟩⟩ := exists_iso_biproduct_pointSupported 𝓕 h𝓕 hdim
   exact (CategoryTheory.Limits.isZero_obj_biproduct_of_isZero G (fun i => hG _ (h i))).of_iso
     (G.mapIso e)
 
 /-- `𝓕 ↦ Hʲ(R pr_{2,*}(pr_1^*𝓕 ⊗^𝐋 K))`, as a functor of the module. -/
-def fibreHomologyFunctor (f : X ⟶ S) (g : Y ⟶ S) (K : DerivedCategory (pullback f g).Modules)
+def fibreHomologyFunctor (f : X ⟶ S) (g : Y ⟶ S) (K : DerivedCategory (Limits.pullback f g).Modules)
     (j : ℤ) : X.Modules ⥤ Y.Modules :=
-  Scheme.Modules.pullback (pullback.fst f g) ⋙ DerivedCategory.singleFunctor _ 0 ⋙
-    (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K ⋙
+  AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g) ⋙ DerivedCategory.singleFunctor _ 0 ⋙
+    (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K ⋙
       fourierMukaiPushforward f g ⋙ DerivedCategory.homologyFunctor Y.Modules j
 
 /-- The functor `fibreHomologyFunctor f g K j` is additive. -/
-instance (f : X ⟶ S) (g : Y ⟶ S) (K : DerivedCategory (pullback f g).Modules) (j : ℤ) :
+instance (f : X ⟶ S) (g : Y ⟶ S) (K : DerivedCategory (Limits.pullback f g).Modules) (j : ℤ) :
     (fibreHomologyFunctor f g K j).Additive := by
-  let := (canonicalDerivedTensorProduct (pullback f g).toRingedSpace.sheaf).commShift_left K
-  have := (canonicalDerivedTensorProduct (pullback f g).toRingedSpace.sheaf).exact_left K
+  let := (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).commShift_left K
+  have := (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).exact_left K
   let := AlgebraicGeometry.commShift_pushforward f g
   have := AlgebraicGeometry.isTriangulated_pushforward f g
-  have : (Scheme.Modules.pullback (pullback.fst f g)).Additive := inferInstance
-  have : ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K).Additive :=
+  have : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).Additive := inferInstance
+  have : ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K).Additive :=
     inferInstance
   have : (fourierMukaiPushforward f g).Additive := inferInstance
-  have : (DerivedCategory.singleFunctor (pullback f g).Modules 0).Additive := inferInstance
+  have : (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).Additive := inferInstance
   refine ⟨fun {M M'} a b => ?_⟩
   change (DerivedCategory.homologyFunctor Y.Modules j).map ((fourierMukaiPushforward f g).map
-      (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K).map
-        ((DerivedCategory.singleFunctor (pullback f g).Modules 0).map
-          ((Scheme.Modules.pullback (pullback.fst f g)).map (a + b))))) = _
+      (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K).map
+        ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map (a + b))))) = _
   rw [Functor.map_add, Functor.map_add]
-  have h₃ := ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K).map_add
-    (f := (DerivedCategory.singleFunctor (pullback f g).Modules 0).map
-      ((Scheme.Modules.pullback (pullback.fst f g)).map a))
-    (g := (DerivedCategory.singleFunctor (pullback f g).Modules 0).map
-      ((Scheme.Modules.pullback (pullback.fst f g)).map b))
+  have h₃ := ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K).map_add
+    (f := (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map a))
+    (g := (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map b))
   refine (congrArg (fun x => (DerivedCategory.homologyFunctor Y.Modules j).map
     ((fourierMukaiPushforward f g).map x)) h₃).trans ?_
   have h₄ := (fourierMukaiPushforward f g).map_add
-    (f := ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K).map
-      ((DerivedCategory.singleFunctor (pullback f g).Modules 0).map
-        ((Scheme.Modules.pullback (pullback.fst f g)).map a)))
-    (g := ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj K).map
-      ((DerivedCategory.singleFunctor (pullback f g).Modules 0).map
-        ((Scheme.Modules.pullback (pullback.fst f g)).map b)))
+    (f := ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K).map
+      ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map a)))
+    (g := ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj K).map
+      ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map b)))
   refine (congrArg (fun x => (DerivedCategory.homologyFunctor Y.Modules j).map x) h₄).trans ?_
   exact (DerivedCategory.homologyFunctor Y.Modules j).map_add
 
@@ -536,27 +538,27 @@ theorem fourierMukaiAgreesOnZeroDimensional (K : Type u) [Field K] :
   have := hBp
   -- `X` is regular and Noetherian, so it has the resolution property
   have hreg : IsRegular A.left := isRegular_of_smooth_over_field A.hom
-  have : CompactSpace A.left := (quasiCompact_iff_compactSpace A.hom).mp inferInstance
-  have : IsLocallyNoetherian A.left := LocallyOfFiniteType.isLocallyNoetherian A.hom
-  have : IsNoetherian A.left := ⟨⟩
-  have hsepT : IsSeparated (terminal.from A.left) := by
-    have h : terminal.from A.left = A.hom ≫ terminal.from (Spec (.of K)) := terminal.hom_ext _ _
+  have : CompactSpace A.left := (AlgebraicGeometry.quasiCompact_iff_compactSpace A.hom).mp inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian A.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian A.hom
+  have : AlgebraicGeometry.IsNoetherian A.left := ⟨⟩
+  have hsepT : AlgebraicGeometry.IsSeparated (terminal.from A.left) := by
+    have h : terminal.from A.left = A.hom ≫ terminal.from (AlgebraicGeometry.Spec (.of K)) := terminal.hom_ext _ _
     rw [h]; infer_instance
   have : HasResolutionProperty A.left :=
     hasResolutionProperty_of_isRegular_of_isNoetherian A.left hreg
   obtain ⟨R⟩ := nonempty_diagonalResolution_of_externalTensorCovers A.hom
     fun M hM => (nonempty_externalTensorCover K A.hom M hM).some
-  have : CompactSpace B.left := (quasiCompact_iff_compactSpace B.hom).mp inferInstance
+  have : CompactSpace B.left := (AlgebraicGeometry.quasiCompact_iff_compactSpace B.hom).mp inferInstance
   -- the uniform bound of `F`
   obtain ⟨m, hm⟩ := exists_isZero_homology_perfectFunctor_obj A.hom B.hom F
   -- the Postnikov system of the transformed complex and its transition triangles
   let Q := R.imgPostnikov B F hlin hFF
-  let Kn : ℕ → DerivedCategory (pullback A.hom B.hom).Modules := fun n => (Q.obj n)⟦(n : ℤ)⟧
+  let Kn : ℕ → DerivedCategory (Limits.pullback A.hom B.hom).Modules := fun n => (Q.obj n)⟦(n : ℤ)⟧
   choose u w hT using fun n => Q.exists_distTriang_sequenceStep n
   have hpt : ∀ 𝓕 : A.left.Modules, PointSupported 𝓕 →
       ∃ (h𝓕 : IsPerfect (X := A.left.toRingedSpace)
         ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)) (h𝓕qc : 𝓕.IsQuasicoherent)
-        (U : A.left.Opens) (_ : IsAffineOpen U) (Z : Set A.left) (_ : IsClosed Z) (_ : Z ⊆ U),
+        (U : A.left.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (Z : Set A.left) (_ : IsClosed Z) (_ : Z ⊆ U),
         SheafOfModules.supp 𝓕 ⊆ Z := by
     rintro 𝓕 ⟨hcoh, U, hU, Z, hZ, hZU, hsupp⟩
     have := hcoh
@@ -566,17 +568,17 @@ theorem fourierMukaiAgreesOnZeroDimensional (K : Type u) [Field K] :
   have hflat : AlgebraicGeometry.IsFlat (fourierMukaiFst A.hom B.hom) :=
     Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _
   -- the hypotheses of [Stacks, Tag 0FZ9]
-  have hperf : ∀ n, RingedSpace.IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) (Kn n) :=
+  have hperf : ∀ n, RingedSpace.IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) (Kn n) :=
     fun n => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift
-      (Q.prop_obj (fun K : DerivedCategory (pullback A.hom B.hom).Modules =>
-        IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) K)
+      (Q.prop_obj (fun K : DerivedCategory (Limits.pullback A.hom B.hom).Modules =>
+        IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) K)
         (fun e h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-          (X := (pullback A.hom B.hom).toRingedSpace) e h) (R.isPerfect_imgTerm B F) n) (n : ℤ)
+          (X := (Limits.pullback A.hom B.hom).toRingedSpace) e h) (R.isPerfect_imgTerm B F) n) (n : ℤ)
   have hupper : ∀ (n : ℕ) (j : ℤ), (m : ℤ) < j →
-      IsZero ((DerivedCategory.homologyFunctor (pullback A.hom B.hom).Modules j).obj (Kn n)) :=
+      IsZero ((DerivedCategory.homologyFunctor (Limits.pullback A.hom B.hom).Modules j).obj (Kn n)) :=
     fun n j hj => @DerivedCategory.isZero_of_isLE _ _ _ _ (Kn n) m j hj
       (Q.isLE_shift_obj_of_isLE m (R.isLE_imgTerm B F m hm) n)
-  have hfibreBand : ∀ F' : A.left.Modules, F'.IsCoherent →
+  have hfibreBand : ∀ F' : A.left.Modules, (Root.SheafOfModules.IsCoherent F') →
       topologicalKrullDim (SheafOfModules.supp F') = 0 → ∀ (n : ℕ) (j : ℤ), ¬ InBands m n j →
       IsZero ((DerivedCategory.homologyFunctor B.left.Modules j).obj
         (fibreTransform A.hom B.hom (Kn n) F')) := by
@@ -633,3 +635,4 @@ theorem fourierMukaiAgreesOnZeroDimensional (K : Type u) [Field K] :
   exact ⟨eΦ ≪≫ biproduct.mapIso (fun i => (hagree _ (hpts i) (hpᵢ i)).some) ≪≫ eF.symm⟩
 
 end AlgebraicGeometry
+end Stacks

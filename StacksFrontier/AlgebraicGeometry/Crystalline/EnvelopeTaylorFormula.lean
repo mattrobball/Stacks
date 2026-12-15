@@ -46,6 +46,7 @@ with `P → E → E⟨t⟩`.  The coefficients of `σ(a)` in the basis of divide
 * [Stacks Project, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,7 +58,7 @@ attribute [local instance high]
 
 namespace Crystalline
 
-open DividedPowers Finset.HasAntidiagonal
+open _root_.DividedPowers Finset.HasAntidiagonal
 
 universe u
 
@@ -199,21 +200,21 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} [DecidableEq ι] {J : Ideal (M
 /-- **The divided power polynomial algebra `E⟨t_i : i ∈ ι⟩`** over the envelope, with its
 divided power ideal `I_E E⟨t⟩ + E⟨t⟩_+` of [Stacks, Tag 07H6]. -/
 abbrev envelopeTaylorRing : DividedPowerRing.{u} :=
-  setIndexedDividedPowerPolynomialDividedPowerRing E.object ι
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing E.object ι
 
 /-- The coefficient map `E → E⟨t⟩`, a divided power morphism. -/
 abbrev envelopeTaylorNu :
     DPMorphism E.object.dividedPowers (envelopeTaylorRing E).dividedPowers :=
-  setIndexedDividedPowerPolynomialCoefficientDPMorphism E.object ι
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism E.object ι
 
 /-- The variable `t_i` of `E⟨t⟩`. -/
 abbrev envelopeTaylorVar (i : ι) : envelopeTaylorRing E :=
-  dividedPowerPolynomialVariable (E.object : Type u) i
+  Stacks.DividedPowers.dividedPowerPolynomialVariable (E.object : Type u) i
 
 omit [DecidableEq ι] in
 /-- The variables `t_i` lie in the divided power ideal of `E⟨t⟩`. -/
 theorem envelopeTaylorVar_mem (i : ι) : envelopeTaylorVar E i ∈ (envelopeTaylorRing E).ideal :=
-  variable_mem_polynomialIdeal E.object i
+  Stacks.DividedPowers.variable_mem_polynomialIdeal E.object i
 
 omit [DecidableEq ι] in
 /-- **The Taylor map `σ : E → E⟨t⟩` exists**: a divided power morphism over `A` with
@@ -257,7 +258,7 @@ attribute [instance] algebraEnvelopeTaylorRing
 /-- The basis of divided power monomials `t^{[K]}` of `E⟨t⟩` over `E`. -/
 abbrev envelopeTaylorBasis :
     Module.Basis (ι →₀ ℕ) (E.object : Type u) (envelopeTaylorRing E : Type u) :=
-  dividedPowerPolynomialMonomialBasis (E.object : Type u) ι
+  Stacks.DividedPowers.dividedPowerPolynomialMonomialBasis (E.object : Type u) ι
 
 omit [DecidableEq ι] in
 /-- The basis vectors are the divided power monomials `t^{[K]}`. -/
@@ -265,7 +266,7 @@ theorem taylorMonomial_envelopeTaylorVar (K : ι →₀ ℕ) :
     taylorMonomial (envelopeTaylorRing E) (envelopeTaylorVar E) K = envelopeTaylorBasis E K := by
   classical
   exact (taylorMonomial_variable E.object K).trans
-    (dividedPowerPolynomialMonomialBasis_apply (E.object : Type u) K).symm
+    (Stacks.DividedPowers.dividedPowerPolynomialMonomialBasis_apply (E.object : Type u) K).symm
 
 /-- **The Taylor coefficient `θ_K : E → E`**: the coefficient of the divided power monomial
 `t^{[K]}` in `σ(a)`, as an additive map. -/
@@ -321,7 +322,7 @@ theorem envelopeTaylor_formula (B : DividedPowerRing.{u})
     F a = ∑ K ∈ envelopeTaylorSupport E a, G (presentationTaylorCoeff E K a) *
       taylorMonomial B (fun i => F (envelopeCoord E i) - G (envelopeCoord E i)) K := by
   classical
-  obtain ⟨h, ⟨hh1, hh2⟩, -⟩ := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  obtain ⟨h, ⟨hh1, hh2⟩, -⟩ := Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     E.object ι B G (fun i => ⟨F (envelopeCoord E i) - G (envelopeCoord E i), hxi i⟩)
   let h' : DPMorphism (envelopeTaylorRing E).dividedPowers B.dividedPowers := h
   have hnu : ∀ c, h' (envelopeTaylorNu E c) = G c := fun c =>
@@ -338,7 +339,7 @@ theorem envelopeTaylor_formula (B : DividedPowerRing.{u})
       rw [h1, hnu, h2]
     · change h' (envelopeTaylorMap E (envelopeCoord E i)) = F (envelopeCoord E i)
       rw [envelopeTaylorMap_coord, map_add, hnu]
-      change G (envelopeCoord E i) + h (dividedPowerPolynomialVariable (E.object : Type u) i) = _
+      change G (envelopeCoord E i) + h (Stacks.DividedPowers.dividedPowerPolynomialVariable (E.object : Type u) i) = _
       rw [hh2 i]
       exact add_sub_cancel _ _
   have hmono : ∀ K, h' (taylorMonomial (envelopeTaylorRing E) (envelopeTaylorVar E) K) =
@@ -385,16 +386,16 @@ theorem presentationTaylorCoeff_zero : ⇑(presentationTaylorCoeff E 0) = id := 
 
 /-- The divided power polynomial algebra `E⟨t⟩⟨s⟩` in a second set of variables. -/
 private abbrev taylorRing₂ : DividedPowerRing.{u} :=
-  setIndexedDividedPowerPolynomialDividedPowerRing (envelopeTaylorRing E) ι
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (envelopeTaylorRing E) ι
 
 /-- The coefficient map `E⟨t⟩ → E⟨t⟩⟨s⟩`. -/
 private abbrev taylorNu₂ :
     DPMorphism (envelopeTaylorRing E).dividedPowers (taylorRing₂ E).dividedPowers :=
-  setIndexedDividedPowerPolynomialCoefficientDPMorphism (envelopeTaylorRing E) ι
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism (envelopeTaylorRing E) ι
 
 /-- The variable `s_i` of `E⟨t⟩⟨s⟩`. -/
 private abbrev taylorVar₂ (i : ι) : taylorRing₂ E :=
-  dividedPowerPolynomialVariable (envelopeTaylorRing E : Type u) i
+  Stacks.DividedPowers.dividedPowerPolynomialVariable (envelopeTaylorRing E : Type u) i
 
 /-- `E⟨t⟩⟨s⟩` as an algebra over `E⟨t⟩`. -/
 @[instance_reducible]
@@ -408,18 +409,18 @@ attribute [local instance] algebraTaylorRing₂
 /-- The monomial basis of `E⟨t⟩⟨s⟩` over `E⟨t⟩`. -/
 private abbrev taylorBasis₂ :
     Module.Basis (ι →₀ ℕ) (envelopeTaylorRing E : Type u) (taylorRing₂ E : Type u) :=
-  dividedPowerPolynomialMonomialBasis (envelopeTaylorRing E : Type u) ι
+  Stacks.DividedPowers.dividedPowerPolynomialMonomialBasis (envelopeTaylorRing E : Type u) ι
 
 omit [DecidableEq ι] in
 private theorem taylorVar₂_mem (i : ι) : taylorVar₂ E i ∈ (taylorRing₂ E).ideal :=
-  variable_mem_polynomialIdeal (envelopeTaylorRing E) i
+  Stacks.DividedPowers.variable_mem_polynomialIdeal (envelopeTaylorRing E) i
 
 omit [DecidableEq ι] in
 private theorem taylorMonomial_taylorVar₂ (L : ι →₀ ℕ) :
     taylorMonomial (taylorRing₂ E) (taylorVar₂ E) L = taylorBasis₂ E L := by
   classical
   exact (taylorMonomial_variable (envelopeTaylorRing E) L).trans
-    (dividedPowerPolynomialMonomialBasis_apply (envelopeTaylorRing E : Type u) L).symm
+    (Stacks.DividedPowers.dividedPowerPolynomialMonomialBasis_apply (envelopeTaylorRing E : Type u) L).symm
 
 /-- The coordinate functional `z ↦ [t^{[K₀]} s^{[L₀]}] z` of `E⟨t⟩⟨s⟩`. -/
 private def taylorCoord₂ (K₀ L₀ : ι →₀ ℕ) : taylorRing₂ E →+ E.object :=
@@ -836,3 +837,5 @@ theorem envelopeTaylor_derivation (R : DividedPowerRing.{u})
 end Derivation
 
 end Crystalline
+end
+end Stacks

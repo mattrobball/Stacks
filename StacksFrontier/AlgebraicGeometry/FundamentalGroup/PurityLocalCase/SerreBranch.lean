@@ -84,9 +84,10 @@ in the first to `(S₁)` in the second.
 * [Stacks Project, Tag 0EJC](https://stacks.math.columbia.edu/tag/0EJC), the general step.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.Algebraization (enatToEInt krullDimToEInt)
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -94,6 +95,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Serre's condition `(S₂)` in the `PropertySkRing` spelling of [Stacks, Tag 031P] gives `(S₁)`
 in the `HasSerreCondition` spelling. The bound `min(k, dim)` is monotone in `k`, the depth of a
@@ -182,3 +184,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

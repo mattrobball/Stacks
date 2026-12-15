@@ -67,7 +67,7 @@ theorem affineSpaceCoordinate_comp_structureMap {σ : Type} (i : σ) :
 
 /-- The map `Spec k[x, t] ⟶ 𝔸¹ ×_k 𝔸¹` with components the coordinates `i` and `j`. -/
 abbrev affineSpaceCoordinatePair {σ : Type} (i j : σ) :
-    Spec (CommRingCat.of (MvPolynomial σ k)) ⟶ pullback 𝔸f 𝔸f :=
+    Spec (CommRingCat.of (MvPolynomial σ k)) ⟶ Limits.pullback 𝔸f 𝔸f :=
   pullback.lift (affineSpaceCoordinate k i) (affineSpaceCoordinate k j)
     (by rw [affineSpaceCoordinate_comp_structureMap, affineSpaceCoordinate_comp_structureMap])
 

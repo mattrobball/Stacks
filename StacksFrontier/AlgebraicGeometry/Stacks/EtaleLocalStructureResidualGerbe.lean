@@ -57,21 +57,23 @@ equivalence of self products into the isomorphism of residual gerbes.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The target of a groupoid scheme is locally quasi-finite when its source is: the target is the
 inverse followed by the source, and the inverse is an isomorphism. -/
 theorem locallyQuasiFinite_target_of_source (G : Stacks.Groupoids.GroupoidScheme S)
-    [LocallyQuasiFinite G.source.left] : LocallyQuasiFinite G.target.left := by
+    [AlgebraicGeometry.LocallyQuasiFinite G.source.left] : AlgebraicGeometry.LocallyQuasiFinite G.target.left := by
   have := groupoidInverse_left_isIso G
   rw [show G.target.left = G.inverse.left ≫ G.source.left by
     rw [← Over.comp_left, G.source_inverse]]
@@ -106,25 +108,25 @@ theorem exists_etale_affineGroupoid_neighborhood_residualGerbe_of_localStructure
         IsQuasiCompactFieldValuedPoint B S hS 𝒳.val p) :
     ∃ (𝒰 : AlgebraicStacks.{u, w} B S hS) (f : 𝒰 ⟶ 𝒳) (v : AlgebraicStacks.points B S hS 𝒰)
       (G : Stacks.Groupoids.GroupoidScheme S) (hU : B.Contains G.objects.left)
-      (hR : B.Contains G.arrows.left) (hP : B.Contains (pullback G.source G.target).left),
+      (hR : B.Contains G.arrows.left) (hP : B.Contains (Limits.pullback G.source G.target).left),
       AlgebraicStacks.pointsMap B S hS f v = x ∧
       (∃ P : ObjectProperty 𝒰.val.val.obj, IsResidualGerbeAt B S hS 𝒰 v P) ∧
       (∃ Q : ObjectProperty 𝒳.val.val.obj, IsResidualGerbeAt B S hS 𝒳 x Q) ∧
       (∀ (P : ObjectProperty 𝒰.val.val.obj) (Q : ObjectProperty 𝒳.val.val.obj)
         (hv : IsResidualGerbeAt B S hS 𝒰 v P)
         (hx : IsResidualGerbeAt B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS f v) Q),
-        Nonempty (Functor.IsEquivalenceOver
+        Nonempty (CategoryTheory.Functor.IsEquivalenceOver
           (fullSubcategoryAlgebraicStack 𝒰 P hv.2.choose).val.val.p
           (fullSubcategoryAlgebraicStack 𝒳 Q hx.2.choose).val.val.p
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (residualGerbeMap B S hS f hv.2.choose hx.2.choose
               (map_mem_of_isResidualGerbeAt B S hS f v _ rfl hv hx)).hom))) ∧
       IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧
       IsEtale B S hS f ∧
-      IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
+      AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
       AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.IsFinite G.target.left ∧
-      Flat G.source.left ∧ Flat G.target.left ∧
-      LocallyOfFinitePresentation G.source.left ∧ LocallyOfFinitePresentation G.target.left ∧
+      AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.Flat G.target.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   obtain ⟨G, u, hU, hR, hP, hK, haff, hss, hts, hsf, hsl, htf, htl, hlqf, -, hcpt, hiii⟩ :=
@@ -154,16 +156,16 @@ theorem exists_etale_affineGroupoid_neighborhood_residualGerbe_of_localStructure
   have hHR : B.Contains Psplit.subgroupoid.arrows.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact Psplit.subgroupoid.source.left hHU
   have hHP : B.Contains
-      (pullback Psplit.subgroupoid.source Psplit.subgroupoid.target).left :=
+      (Limits.pullback Psplit.subgroupoid.source Psplit.subgroupoid.target).left :=
     BigFppfSite.contains_pullback_left B Psplit.subgroupoid.source Psplit.subgroupoid.target
       hHR hHR
-  have hRet : Etale R.hom.mapObjects.left := by
+  have hRet : AlgebraicGeometry.Etale R.hom.mapObjects.left := by
     rw [R.mapObjects_eq, Over.comp_left]
     have : IsIso (eqToHom R.objects_eq).left :=
       inferInstanceAs (IsIso ((Over.forget S).map (eqToHom R.objects_eq)))
     infer_instance
   have hRbase : R.hom.mapObjects.left.base ((eqToHom R.objects_eq.symm).left.base u'') = u := by
-    rw [R.mapObjects_eq, Over.comp_left, Scheme.Hom.comp_apply,
+    rw [R.mapObjects_eq, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply,
       Stacks.Groupoids.GroupoidScheme.over_eqToHom_apply_symm, hbase]
   obtain ⟨𝒰, f, v, he, hpts, hrep, hét, hqDM, -, hself⟩ :=
     hiii R.groupoid R.hom ((eqToHom R.objects_eq.symm).left.base u'') hRet
@@ -178,3 +180,4 @@ theorem exists_etale_affineGroupoid_neighborhood_residualGerbe_of_localStructure
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

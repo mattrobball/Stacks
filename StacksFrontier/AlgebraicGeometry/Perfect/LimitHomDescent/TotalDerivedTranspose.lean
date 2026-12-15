@@ -78,7 +78,7 @@ theorem totalDerivedExtensionScalarsComparison_naturality (f : R ⟶ A)
 `C ⊗^𝐋_R A ≅ A ⊗_R C` in `D(A)`, given by the comparison map, which is invertible at K-flat
 complexes. -/
 def totalDerivedExtensionScalarsKFlatIso (f : R ⟶ A) (C : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hC : C.KFlat) :
+    (hC : (Stacks.CochainComplex.KFlat C)) :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         f.hom).functor.obj (DerivedCategory.Q.obj C) ≅
       DerivedCategory.Q.obj ((ext f).obj C) :=
@@ -91,13 +91,13 @@ def totalDerivedExtensionScalarsKFlatIso (f : R ⟶ A) (C : CochainComplex (Modu
 /-- The forward map of `totalDerivedExtensionScalarsKFlatIso` is the comparison map. -/
 @[simp]
 theorem totalDerivedExtensionScalarsKFlatIso_hom (f : R ⟶ A)
-    (C : CochainComplex (ModuleCat.{u} R) ℤ) (hC : C.KFlat) :
+    (C : CochainComplex (ModuleCat.{u} R) ℤ) (hC : (Stacks.CochainComplex.KFlat C)) :
     (totalDerivedExtensionScalarsKFlatIso f C hC).hom =
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         f.hom).comparison.app C :=
   rfl
 
-variable (P N : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hN : N.KFlat)
+variable (P N : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N))
 
 /-- **`Hom_{K(R)}(P, A ⊗_R N) ⟶ Hom_{D(A)}(P ⊗^𝐋_R A, N ⊗^𝐋_R A)`**: transpose along extension of
 scalars, pass to the derived category of `A`, and read the result through the identification
@@ -112,7 +112,7 @@ def totalDerivedTranspose (f : R ⟶ A)
         f.hom).functor.obj (DerivedCategory.Q.obj N) :=
   (totalDerivedExtensionScalarsKFlatIso f P hP).hom ≫
     ((DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).inv.app ((ext f).obj P) ≫
-      DerivedCategory.Qh.map (((Adjunction.mapHomotopyCategoryAdjunction
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
         (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)).homEquiv
           ((Qh R).obj P) ((Qh A).obj ((ext f).obj N))).symm ψ) ≫
       (DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).hom.app ((ext f).obj N)) ≫
@@ -134,7 +134,7 @@ theorem totalDerivedTranspose_quot (f : R ⟶ A)
 /-- **`totalDerivedTranspose` is bijective** when `A ⊗_R P` is K-projective. -/
 theorem totalDerivedTranspose_bijective (f : R ⟶ A) [((ext f).obj P).IsKProjective] :
     Function.Bijective (totalDerivedTranspose P N hP hN f) := by
-  have h1 := ((Adjunction.mapHomotopyCategoryAdjunction
+  have h1 := ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)).homEquiv
       ((Qh R).obj P) ((Qh A).obj ((ext f).obj N))).symm.bijective
   have h2 := CochainComplex.IsKProjective.Qh_map_bijective ((ext f).obj P)
@@ -186,7 +186,7 @@ theorem totalDerivedTranspose_comp_tau (f : R ⟶ A) (f' : R ⟶ A') (β : A ⟶
     transposeCx_comp_tau]
   have hnat := totalDerivedExtensionScalarsComparison_naturality β
     (transposeCx f (Z := (ext f).obj N) g)
-  have hc' : ∀ X : CochainComplex (ModuleCat.{u} R) ℤ, ∀ hX : X.KFlat,
+  have hc' : ∀ X : CochainComplex (ModuleCat.{u} R) ℤ, ∀ hX : (Stacks.CochainComplex.KFlat X),
       (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq f.hom β.hom f'.hom
           hc).hom.app (DerivedCategory.Q.obj X) ≫
         (totalDerivedExtensionScalarsKFlatIso f' X hX).hom =

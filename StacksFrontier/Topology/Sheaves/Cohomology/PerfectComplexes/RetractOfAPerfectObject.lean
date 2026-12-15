@@ -92,7 +92,7 @@ locality of perfectness; the derived categories are any models.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 universe v u
 
@@ -109,7 +109,7 @@ A map with a retraction is a monomorphism, and the connecting map of a distingui
 whose first map is a monomorphism vanishes; a distinguished triangle with vanishing connecting
 map exhibits its second vertex as the biproduct of the other two. The complement `Z` is the cone
 of `i`. -/
-theorem exists_iso_biprod_of_retraction {A M : C} (i : A ⟶ M) (r : M ⟶ A) (hir : i ≫ r = 𝟙 A) :
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_iso_biprod_of_retraction {A M : C} (i : A ⟶ M) (r : M ⟶ A) (hir : i ≫ r = 𝟙 A) :
     ∃ (Z : C) (e : M ≅ A ⊞ Z), i ≫ e.hom = biprod.inl := by
   obtain ⟨Z, p, d, hT⟩ := distinguished_cocone_triangle i
   have hmono : Mono i :=
@@ -146,7 +146,7 @@ theorem isPerfect_Q_obj_of_isStrictlyPerfect [HasDerivedCategory.{d} (OXMod.{u, 
     Stacks.Cohomology.PerfectComplexes.IsPerfect (DerivedCategory.Q.obj P) :=
   ⟨P, ⟨PUnit.{u + 1}, fun _ => ⊤, by simp, fun _ =>
     ⟨AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex P ⊤,
-      isStrictlyPerfect_restrictComplex X ⊤ hP, 𝟙 _, inferInstance⟩⟩,
+      AlgebraicGeometry.RingedSpace.PseudoCoherence.isStrictlyPerfect_restrictComplex X ⊤ hP, 𝟙 _, inferInstance⟩⟩,
     ⟨Iso.refl _⟩⟩
 
 /-- **A retract of a perfect object of `D(O_X)` is perfect.** If `i : M ⟶ K` has a retraction and
@@ -168,7 +168,7 @@ theorem isPerfect_of_retract [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     {M K : DerivedCategory (OXMod.{u, u} X)} (i : M ⟶ K) (r : K ⟶ M) (hir : i ≫ r = 𝟙 M)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect M := by
-  obtain ⟨Z, e, -⟩ := exists_iso_biprod_of_retraction i r hir
+  obtain ⟨Z, e, -⟩ := CategoryTheory.Pretriangulated.exists_iso_biprod_of_retraction i r hir
   exact (Stacks.Cohomology.TorAmplitude.isPerfect_of_biprod M Z
     (ObjectProperty.prop_of_iso
       (fun L : DerivedCategory (OXMod.{u, u} X) =>

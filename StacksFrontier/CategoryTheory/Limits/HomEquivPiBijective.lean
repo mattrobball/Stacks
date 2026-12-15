@@ -21,24 +21,26 @@ along a bijection `(X ⟶ A m) ≃ (Y ⟶ B m)` natural in `m`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {C D M : Type*} [Category C] [Category D] [Category M]
+variable {C D M : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category M]
 
 /-- The universal property of a product, as bijectivity of `φ ↦ (φ ≫ π i)ᵢ`. -/
-lemma bijective_comp_π {ι : Type*} (F : ι → C) [HasProduct F] (X : C) :
-    Function.Bijective (fun φ : X ⟶ ∏ᶜ F => fun i => φ ≫ Pi.π F i) :=
-  ⟨fun _ _ h => Pi.hom_ext _ _ fun i => congrFun h i,
-    fun g => ⟨Pi.lift g, funext fun i => Pi.lift_comp_π g i⟩⟩
+lemma bijective_comp_π {ι : Type*} (F : ι → C) [CategoryTheory.Limits.HasProduct F] (X : C) :
+    Function.Bijective (fun φ : X ⟶ ∏ᶜ F => fun i => φ ≫ CategoryTheory.Limits.Pi.π F i) :=
+  ⟨fun _ _ h => CategoryTheory.Limits.Pi.hom_ext _ _ fun i => congrFun h i,
+    fun g => ⟨CategoryTheory.Limits.Pi.lift g, funext fun i => CategoryTheory.Limits.Pi.lift_comp_π g i⟩⟩
 
 /-- If `A` preserves the product of `N`, then `φ ↦ (φ ≫ A (π i))ᵢ` is bijective on morphisms
 into `A (∏ N)`. -/
 lemma bijective_comp_map_π_of_preservesLimit {ι : Type*} (A : M ⥤ C) (N : ι → M)
-    [HasProduct N] [HasProduct fun i => A.obj (N i)] [PreservesLimit (Discrete.functor N) A]
+    [CategoryTheory.Limits.HasProduct N] [CategoryTheory.Limits.HasProduct fun i => A.obj (N i)] [CategoryTheory.Limits.PreservesLimit (CategoryTheory.Discrete.functor N) A]
     (X : C) :
-    Function.Bijective (fun φ : X ⟶ A.obj (∏ᶜ N) => fun i => φ ≫ A.map (Pi.π N i)) := by
+    Function.Bijective (fun φ : X ⟶ A.obj (∏ᶜ N) => fun i => φ ≫ A.map (CategoryTheory.Limits.Pi.π N i)) := by
   convert (bijective_comp_π _ X).comp
-    ((Iso.refl X).homCongr (asIso (piComparison A N))).bijective using 1
+    ((CategoryTheory.Iso.refl X).homCongr (CategoryTheory.asIso (CategoryTheory.Limits.piComparison A N))).bijective using 1
   funext φ i
   simp
 
@@ -48,12 +50,13 @@ lemma bijective_comp_map_π_of_preservesLimit {ι : Type*} (A : M ⥤ C) (N : ι
 lemma bijective_comp_map_π_of_equiv {A : M ⥤ C} {B : M ⥤ D} {X : C} {Y : D}
     (β : ∀ m, (X ⟶ A.obj m) ≃ (Y ⟶ B.obj m))
     (hβ : ∀ {m m' : M} (g : m ⟶ m') (φ : X ⟶ A.obj m), β m' (φ ≫ A.map g) = β m φ ≫ B.map g)
-    {ι : Type*} (N : ι → M) [HasProduct N]
-    (h : Function.Bijective (fun ψ : Y ⟶ B.obj (∏ᶜ N) => fun i => ψ ≫ B.map (Pi.π N i))) :
-    Function.Bijective (fun φ : X ⟶ A.obj (∏ᶜ N) => fun i => φ ≫ A.map (Pi.π N i)) := by
+    {ι : Type*} (N : ι → M) [CategoryTheory.Limits.HasProduct N]
+    (h : Function.Bijective (fun ψ : Y ⟶ B.obj (∏ᶜ N) => fun i => ψ ≫ B.map (CategoryTheory.Limits.Pi.π N i))) :
+    Function.Bijective (fun φ : X ⟶ A.obj (∏ᶜ N) => fun i => φ ≫ A.map (CategoryTheory.Limits.Pi.π N i)) := by
   convert (Equiv.piCongrRight fun i => (β (N i)).symm).bijective.comp
     (h.comp (β (∏ᶜ N)).bijective) using 1
   funext φ i
   simp [← hβ]
 
 end CategoryTheory.Limits
+end Stacks

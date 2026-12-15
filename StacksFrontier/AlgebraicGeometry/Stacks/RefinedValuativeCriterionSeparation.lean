@@ -39,17 +39,19 @@ This file proves Stacks 0E95 assuming the statement of Stacks 0CQM.
 * [Stacks Project, Tag 0CQM](https://stacks.math.columbia.edu/tag/0CQM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 namespace ValuativeCriterion
@@ -114,8 +116,8 @@ theorem isLocallyOfFiniteType_relativeDiagonal_of_isLocallyOfFiniteType (f : �
 /-- **The 2-fibre product `𝒳 ×_𝒴 𝒳` of a 1-morphism locally of finite type over a locally
 Noetherian algebraic stack is locally Noetherian.** -/
 theorem isLocallyNoetherian_twoFibreProduct (f : 𝒳 ⟶ 𝒴) (hf : IsLocallyOfFiniteType B S hS f)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴) :
-    HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴) :
+    HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       (twoFibreProduct B S hS f f) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS ((twoFibreProductSquare B S hS f f).fst ≫ f)
     (isLocallyOfFiniteType_comp B S hS _ f
@@ -129,12 +131,12 @@ satisfies the discrete uniqueness part of the valuative criterion along `h`, the
 `h0CQM` is the statement of Stacks 0CQM. -/
 theorem isSeparated_of_discreteUniquenessAlong_of_isSeparated_relativeDiagonal
     (h0CQM : ∀ (𝒰' 𝒳' 𝒴' : AlgebraicStacks.{u, w} B S hS) (h' : 𝒰' ⟶ 𝒳') (f' : 𝒳' ⟶ 𝒴'),
-      HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴' →
+      HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴' →
       IsFiniteType B S hS f' → IsFiniteType B S hS h' → IsSeparated B S hS f' →
       @Dense _ (pointTopology B S hS 𝒳'.val) (Set.range (pointsMap B S hS h')) →
       ValuativeCriterion.DiscreteExistenceAlong B S hS h' f' → IsProper B S hS f')
     (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f)
     (hqc : Stack.IsQuasiCompact.{u, u, u + 1} B S hS
       (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom))
@@ -161,12 +163,12 @@ the category of dotted arrows is empty or a setoid with exactly one isomorphism 
 separated. `h0CQM` is the statement of Stacks 0CQM. -/
 theorem isSeparated_of_denseRange_of_discreteUniquenessAlong
     (h0CQM : ∀ (𝒰' 𝒳' 𝒴' : AlgebraicStacks.{u, w} B S hS) (h' : 𝒰' ⟶ 𝒳') (f' : 𝒳' ⟶ 𝒴'),
-      HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴' →
+      HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴' →
       IsFiniteType B S hS f' → IsFiniteType B S hS h' → IsSeparated B S hS f' →
       @Dense _ (pointTopology B S hS 𝒳'.val) (Set.range (pointsMap B S hS h')) →
       ValuativeCriterion.DiscreteExistenceAlong B S hS h' f' → IsProper B S hS f')
     (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (hh : IsFiniteType B S hS h)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
@@ -200,3 +202,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

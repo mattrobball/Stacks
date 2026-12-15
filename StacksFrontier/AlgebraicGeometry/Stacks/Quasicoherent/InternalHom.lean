@@ -57,13 +57,15 @@ the sense of Stacks 01C6(2).
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w v' w' u₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type v} [Category.{w} C] {D : Type v'} [Category.{w'} D]
   (b : C ⥤ D) [b.IsEquivalence] (K : GrothendieckTopology D)
@@ -93,7 +95,7 @@ public theorem hasWeakSheafify_inducedTopology [HasWeakSheafify K AddCommGrpCat.
     HasWeakSheafify (b.inducedTopology K) AddCommGrpCat.{u} := by
   have := inv_isDenseSubsite_inducedTopology b K
   have := inv_sheafPushforwardContinuous_isEquivalence.{u} b K
-  exact IsDenseSubsite.hasWeakSheafify_of_isEquivalence K _ b.inv _
+  exact Functor.IsDenseSubsite.hasWeakSheafify_of_isEquivalence K _ b.inv _
 
 /-- Having the locally bijective maps as weak equivalences transports along an equivalence of
 categories to the topology the equivalence induces. -/
@@ -104,11 +106,12 @@ public theorem wEqualsLocallyBijective_inducedTopology
   have := inv_isDenseSubsite_inducedTopology b K
   have := inv_sheafPushforwardContinuous_isEquivalence.{u} b K
   exact GrothendieckTopology.WEqualsLocallyBijective.transport _ K b.inv
-    (IsDenseSubsite.coverPreserving K _ b.inv)
+    (Functor.IsDenseSubsite.coverPreserving K _ b.inv)
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SheafOfModules
 
@@ -120,10 +123,10 @@ private theorem finiteFree_generatingSections
     [HasWeakSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J RingCat.{u}) (F : _root_.SheafOfModules.{u} R)
-    (hF : _root_.SheafOfModules.IsFiniteFree R F) :
+    (hF : SheafOfModules.IsFiniteFree R F) :
     ∃ q : F.GeneratingSections, IsIso q.π ∧ q.IsFiniteType := by
   classical
-  obtain ⟨n, ι, ⟨hι⟩⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R F).mp hF
+  obtain ⟨n, ι, ⟨hι⟩⟩ := (SheafOfModules.isFiniteFree_iff_exists_isColimit R F).mp hF
   let c : Cofan (fun _ : ULift.{u} (Fin n) => _root_.SheafOfModules.unit R) :=
     Cofan.mk F (fun i => ι i.down)
   let hc : IsColimit c := hι.whiskerEquivalence (Discrete.equivalence Equiv.ulift)
@@ -142,10 +145,10 @@ freeness in the local-generators sense of Stacks 01C6(2). -/
 public theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite {R : Sheaf J RingCat.{u}}
     [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (F : _root_.SheafOfModules.{u} R) (hF : F.IsFiniteLocallyFreeOnSite) :
+    (F : _root_.SheafOfModules.{u} R) (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
     IsFiniteLocallyFree F := by
   classical
-  let P := fun U : C => _root_.SheafOfModules.IsFiniteFree (R.over U) (F.over U)
+  let P := fun U : C => SheafOfModules.IsFiniteFree (R.over U) (F.over U)
   have generators (i : {U : C // P U}) :
       ∃ q : (F.over i.val).GeneratingSections, IsIso q.π ∧ q.IsFiniteType :=
     finiteFree_generatingSections _ _ i.property
@@ -165,12 +168,12 @@ end SheafOfModules
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The associated site of a category fibred in groupoids over the schemes over `S`, for one of
 the five topologies, equipped with the structure sheaf of Stacks 06TV, as a ringed site. -/
-public noncomputable def ringedSite (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+public noncomputable def ringedSite (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     RingedSite.{v, w, u} where
   C := 𝒳
   J := BigFppfOver.associatedTopology B S hS p τ
@@ -178,7 +181,7 @@ public noncomputable def ringedSite (hp : p.IsFiberedInGroupoids) (τ : SiteKind
 
 /-- The coefficient sheaf of rings of the ringed site of a category fibred in groupoids is the
 one over which its quasi-coherent modules are taken. -/
-@[simp] public theorem ringSheaf_ringedSite (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+@[simp] public theorem ringSheaf_ringedSite (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite B S hS p hp τ).O) =
       ringStructureSheafCore B S hS p hp τ :=
   rfl
@@ -187,7 +190,7 @@ one over which its quasi-coherent modules are taken. -/
 same underlying presheaf of modules on each of the five associated sites as on the fppf one; in
 particular on the Zariski and étale ones. -/
 @[stacks 06WN "internal_homs"]
-public theorem internalHomSheaf_val_eq_fppf (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+public theorem internalHomSheaf_val_eq_fppf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (F G : quasicoherentModules.{u, v, w, u} B S hS p hp) :
     ((ringedSite B S hS p hp τ).internalHomSheaf
         ((toSiteModules B S hS p hp τ).obj F)
@@ -198,10 +201,10 @@ public theorem internalHomSheaf_val_eq_fppf (hp : p.IsFiberedInGroupoids) (τ : 
 /-- The internal Hom of a finite locally free quasi-coherent module into a quasi-coherent module
 on a category fibred in groupoids is quasi-coherent on the fppf associated site. -/
 @[stacks 06WN "internal_homs"]
-public theorem internalHomSheaf_isQuasicoherent (hp : p.IsFiberedInGroupoids)
+public theorem internalHomSheaf_isQuasicoherent (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F G : quasicoherentModules.{u, v, w, u} B S hS p hp)
     (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F.obj) :
-    ((ringedSite B S hS p hp .fppf).internalHomSheaf F.obj G.obj).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((ringedSite B S hS p hp .fppf).internalHomSheaf F.obj G.obj)) := by
   have h1 (x : 𝒳) := hasWeakSheafify_over B S hS p hp .fppf x
   have h2 (x : 𝒳) := wEqualsLocallyBijective_over B S hS p hp .fppf x
   exact @RingedSite.internalHomSheaf_isQuasicoherent (ringedSite B S hS p hp .fppf)
@@ -213,3 +216,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,7 +62,7 @@ instance its own `isLocalHom` supplies.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing
 
 universe u v
 
@@ -81,7 +81,7 @@ no passage between units of the base and units of a localization is involved. -/
 @[stacks 0EAQ "the factor at a single maximal ideal"]
 theorem tameSymbol_apply_eq_of_tameSymbolPreparation
     {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Algebra A B]
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B)
     (q : Ideal B) [q.IsMaximal]
     [IsNoetherianRing (Localization.AtPrime q)] [Ring.KrullDimLE 1 (Localization.AtPrime q)]
     (symb : RegularTameSymbol (Localization.AtPrime q))
@@ -124,7 +124,7 @@ theorem normPushforward_apply_eq_of_tameSymbolPreparation
     (hinj : Function.Injective (algebraMap A B))
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normPushforward hass symb hinj hquot x y =
       ∏ q : MaximalSpectrum B,

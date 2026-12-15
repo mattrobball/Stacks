@@ -61,17 +61,19 @@ The argument is that one, carried out on the small étale site.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersion charts -/
 
@@ -107,7 +109,7 @@ private theorem isOpenImmersion_yoneda_map_openSubHom (T : BigFppfOver B S hS)
   refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
     (@AlgebraicGeometry.IsOpenImmersion.{u}) _).2 ?_
   rw [toScheme_map_openSubHom]
-  exact Scheme.Opens.instIsOpenImmersionι O
+  exact AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι O
 
 /-- **A decent algebraic space with a point has an affine étale chart with a point whose
 structure morphism is an open immersion.**  The space has a dense open subspace which is
@@ -116,7 +118,7 @@ representing scheme around it is the required chart. -/
 theorem exists_isAffine_isOpenImmersion_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (hne : Nonempty (points B S hS X)) :
-    ∃ D : SmallEtale B S hS X, IsAffine (chartScheme D) ∧ Nonempty (chartScheme D) ∧
+    ∃ D : SmallEtale B S hS X, AlgebraicGeometry.IsAffine (chartScheme D) ∧ Nonempty (chartScheme D) ∧
       IsOpenImmersion B S hS D.obj.hom := by
   obtain ⟨G, hGo, hGrep, hGd⟩ :=
     exists_denseRange_isRepresentable_isOpenSubspace_of_isDecentSpace B S hS hX hdec
@@ -136,7 +138,7 @@ theorem exists_isAffine_isOpenImmersion_chart {X : (BigFppfOver B S hS)ᵒᵖ �
 
 /-- A Noetherian algebraic space is decent: it is quasi-separated, hence Zariski locally
 quasi-separated. -/
-theorem isDecentSpace_of_isNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isDecentSpace_of_isNoetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hN : IsNoetherian B S hS hZ X) : IsDecentSpace B S hS X :=
   isDecentSpace_of_isZariskiLocallyQuasiSeparatedOver B S hS hZ X hX
@@ -158,17 +160,17 @@ reduced, Noetherian and nonzero, and the sections over it form a finite `A`-modu
 `A_f` for some nonzero `f`.  The basic open of `f` is the required chart: its ring of functions is
 `A_f`, the sections over it are the localization away from `f`, and it is nonempty because `f` is
 a nonzero function on a reduced affine scheme. -/
-theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hne : Nonempty (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G) :
-    ∃ D : SmallEtale B S hS Y.obj, IsAffine (chartScheme D) ∧ Nonempty (chartScheme D) ∧
+    ∃ D : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme D) ∧ Nonempty (chartScheme D) ∧
       IsOpenImmersion B S hS D.obj.hom ∧
       Module.Free (chartRing B S hS Y.obj Y.property D) (G.val.obj (op D)) ∧
       Module.Finite (chartRing B S hS Y.obj Y.property D) (G.val.obj (op D)) := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   have hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS Y.obj
       Y.property).J G.val :=
     ((isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS Y.obj Y.property G).1 hG).2
@@ -177,15 +179,15 @@ theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ Scheme.{u}))
       hG.toIsQuasicoherentOnSite
   obtain ⟨D, hDaff, hDne, hDoi⟩ := exists_isAffine_isOpenImmersion_chart B S hS Y.property
     (isDecentSpace_of_isNoetherian B S hS hZ Y.property hN) hne
-  have hDred : IsReduced (chartScheme D) :=
-    (exists_atlas_iff_forall_etale B S hS Y.obj (fun V : Scheme.{u} => IsReduced V)
+  have hDred : AlgebraicGeometry.IsReduced (chartScheme D) :=
+    (exists_atlas_iff_forall_etale B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V)
         Y.property).mp hred
       D.obj.left D.obj.hom D.property
-  have hDnoeth : IsLocallyNoetherian (chartScheme D) := isLocallyNoetherian_chart B S hS hN.2.2 D
+  have hDnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme D) := isLocallyNoetherian_chart B S hS hN.2.2 D
   have : _root_.IsReduced (chartRing B S hS Y.obj Y.property D) :=
-    IsReduced.component_reduced (X := chartScheme D) ⊤
+    AlgebraicGeometry.IsReduced.component_reduced (X := chartScheme D) ⊤
   have : IsNoetherianRing (chartRing B S hS Y.obj Y.property D) :=
-    IsLocallyNoetherian.component_noetherian (X := chartScheme D) ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (X := chartScheme D) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have := nontrivial_chartRing_of_nonempty B S hS Y hDne
   have : Module.Finite (chartRing B S hS Y.obj Y.property D) (G.val.obj (op D)) :=
     moduleFinite_sections_of_isFiniteType B S hS Y.obj Y.property hcart hft hDaff
@@ -193,7 +195,7 @@ theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ Scheme.{u}))
     (chartRing B S hS Y.obj Y.property D) (G.val.obj (op D))
   let D' := openChart B S hS Y.obj D ((chartScheme D).basicOpen f)
   let ι := openChartInclusion B S hS Y.obj D ((chartScheme D).basicOpen f)
-  have hD'aff : IsAffine (chartScheme D') :=
+  have hD'aff : AlgebraicGeometry.IsAffine (chartScheme D') :=
     isAffine_chartScheme_openChart_basicOpen B S hS Y.obj D hDaff f
   let := chartAlgebra (hF := Y.property) ι
   let := chartSectionsModule G ι
@@ -207,7 +209,7 @@ theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ Scheme.{u}))
   have hD'ne : Nonempty (chartScheme D') := by
     have hne' : ((chartScheme D).basicOpen f : Set (chartScheme D)).Nonempty := by
       by_contra hcon
-      exact hf0 (@eq_zero_of_basicOpen_eq_bot _ hDred _ f (SetLike.coe_injective
+      exact hf0 (@AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot _ hDred _ f (SetLike.coe_injective
         (Set.not_nonempty_iff_eq_empty.1 hcon)))
     obtain ⟨x, hx⟩ := hne'
     exact ⟨⟨x, hx⟩⟩
@@ -220,10 +222,10 @@ theorem exists_free_isOpenImmersion_chart (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **A section of a quasi-coherent module over the complement `U = Y ∖ V(ℐ)` extends to a map
 `ℐⁿ ⟶ 𝒢`**, by the surjectivity of the "in particular" display of Stacks 07UM: the map takes the
 value of the section on the unit section of `ℐⁿ` over every étale chart of `U`. -/
-theorem exists_idealPow_hom_eq_section (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_idealPow_hom_eq_section (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ Y.obj)
-    (J : IdealSheaves B S hS Y.obj Y.property) (hJ : J.toSheafOfModules.IsQuasicoherentOnSite)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite]
+    (J : IdealSheaves B S hS Y.obj Y.property) (hJ : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
     (s : ((restrictToIdealComplement B S hS Y J).obj G).sections) :
     ∃ (n : ℕ) (φ : idealPowModule J n
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
@@ -339,7 +341,7 @@ theorem idealPowSubmodule_unit_le (Y : AlgebraicSpaces B S hS)
   have haJ : a ∈ J.obj X := SheafOfModules.Submodule.le_iff.1
     (Stacks.Sites.idealPow_succ_le_self J n) X ha
   have hcomm : a • z = SheafOfModules.unitVal z • SheafOfModules.unitOf a := by
-    rw [SheafOfModules.unit_smul, SheafOfModules.unit_smul]
+    rw [Root.SheafOfModules.unit_smul, Root.SheafOfModules.unit_smul]
     exact congrArg SheafOfModules.unitOf
       ((chartRing_commRing B S hS Y.obj Y.property X.unop).mul_comm a (SheafOfModules.unitVal z))
   rw [hcomm]
@@ -391,7 +393,7 @@ theorem val_app_sum_pi_π_comp_homOfLE {Y : AlgebraicSpaces B S hS}
         (I.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property)) k).val.app
             (op X)).hom x).val •
           ((φ k).val.app (op X)).hom ⟨_, h1 k⟩ := by
-  refine (_root_.SheafOfModules.sum_val_app_apply Finset.univ _ _ x).trans
+  refine (SheafOfModules.sum_val_app_apply Finset.univ _ _ x).trans
     (Finset.sum_congr rfl fun k _ => ?_)
   set y := ((Pi.π (fun _ : Fin r => (I.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property))
     k).val.app (op X)).hom x
@@ -400,7 +402,7 @@ theorem val_app_sum_pi_π_comp_homOfLE {Y : AlgebraicSpaces B S hS}
     refine Subtype.ext ?_
     change (y.val : _) = SheafOfModules.unitVal y.val •
       SheafOfModules.unitOf (1 : chartRing B S hS Y.obj Y.property X)
-    rw [SheafOfModules.unit_smul, mul_one]
+    rw [Root.SheafOfModules.unit_smul, mul_one]
   change ((φ k).val.app (op X)).hom
     (((Stacks.SheafOfModules.Submodule.homOfLE (hle k)).val.app (op X)).hom y) = _
   rw [hy]
@@ -415,15 +417,15 @@ The open subspace is the image of a chart `D` over which `𝒢` is free
 (`AlgebraicGeometry.Space.exists_free_isOpenImmersion_chart`), and the sections are the images
 of a basis over `D`: every étale chart of `U` factors uniquely through `D`, and over an affine
 one the sections of `𝒢` are the base change of those over `D`, because `𝒢` is quasi-coherent. -/
-theorem exists_generic_basis (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_generic_basis (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hne : Nonempty (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G) :
     ∃ (J : IdealSheaves B S hS Y.obj Y.property) (r : ℕ)
       (sec : Fin r → ((restrictToIdealComplement B S hS Y J).obj G).sections),
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧ (idealUnitLocus B S hS Y J).Nonempty ∧
-      ∀ P : SmallEtale B S hS (idealComplement B S hS Y J).obj, IsAffine (chartScheme P) →
+      (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ (idealUnitLocus B S hS Y J).Nonempty ∧
+      ∀ P : SmallEtale B S hS (idealComplement B S hS Y J).obj, AlgebraicGeometry.IsAffine (chartScheme P) →
         Function.Bijective (fun a : Fin r → chartRing B S hS Y.obj Y.property (pc B S hS Y J P) =>
           ∑ k, a k • (show G.val.obj (op (pc B S hS Y J P)) from (sec k).val (op P))) := by
   have hcart : IsCartesianOnAffineCharts G :=
@@ -439,7 +441,7 @@ theorem exists_generic_basis (hZ : B.Contains (⊤_ Scheme.{u}))
   have hW₀open : IsOpen (Set.range (pointsMap B S hS _ D.obj.hom)) :=
     isOpen_range_pointsMap_of_isOpenImmersion B S hS _ hDoi
   obtain ⟨J, hJq, hJunit⟩ : ∃ J : IdealSheaves B S hS Y.obj Y.property,
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧
         idealUnitLocus B S hS Y J = Set.range (pointsMap B S hS _ D.obj.hom) :=
     ⟨reducedIdealSheaf B S hS Y _ hW₀open.isClosed_compl,
       isQuasicoherentOnSite_reducedIdealSheaf B S hS Y _ hW₀open.isClosed_compl,
@@ -504,16 +506,16 @@ every chart of `U` and a map `ψ : ℐ^{⊕ r} ⟶ 𝒢` sending a section `x` o
 
 Each `s_k` extends to a map `𝒥ⁿᵏ ⟶ 𝒢` by Stacks 07UM, and `ℐ = 𝒥ⁿ` for an exponent `n ≥ 1`
 dominating every `nₖ`. -/
-theorem exists_pi_hom_eq_sum_sections (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_pi_hom_eq_sum_sections (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ Y.obj)
-    (J : IdealSheaves B S hS Y.obj Y.property) (hJq : J.toSheafOfModules.IsQuasicoherentOnSite)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) [G.IsQuasicoherentOnSite] (r : ℕ)
+    (J : IdealSheaves B S hS Y.obj Y.property) (hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
+    (G : Modules.{u, u} B S hS Y.obj Y.property) [(SheafOfModules.IsQuasicoherentOnSite G)] (r : ℕ)
     (sec : Fin r → ((restrictToIdealComplement B S hS Y J).obj G).sections) :
     ∃ I : (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS Y.obj Y.property).O)).Submodule,
       (∀ W : SmallEtale B S hS Y.obj, I.obj (op W) = ⊤ → J.obj (op W) = ⊤) ∧
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧
       (∀ P : SmallEtale B S hS (idealComplement B S hS Y J).obj,
         I.obj (op (pc B S hS Y J P)) = ⊤) ∧
       ∃ ψ : (∏ᶜ fun _ : Fin r => (I.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property)) ⟶ G,
@@ -527,7 +529,7 @@ theorem exists_pi_hom_eq_sum_sections (hZ : B.Contains (⊤_ Scheme.{u}))
               (op (pc B S hS Y J P))).hom x).val •
                 (show G.val.obj (op (pc B S hS Y J P)) from (sec k).val (op P)) := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   choose n φ hφ using fun k => exists_idealPow_hom_eq_section B S hS hZ Y hN J hJq G (sec k)
   have hM : ∃ M : ℕ, ∀ k, n k ≤ M + 1 := by
     refine ⟨∑ k, n k, fun k => ?_⟩
@@ -558,20 +560,20 @@ The sections of `AlgebraicGeometry.Space.exists_generic_basis` over `U = Y ∖ V
 `ψ` by `AlgebraicGeometry.Space.exists_pi_hom_eq_sum_sections`, which is then bijective over the
 affine charts of `U` because the sections form a basis there, hence over all charts of `U`
 (Stacks 04JS); and a chart carrying the unit ideal of `ℐ ⊆ 𝒥` is a chart of `U`. -/
-theorem exists_generic_trivialization (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_generic_trivialization (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hne : Nonempty (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G) :
     ∃ I : (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS Y.obj Y.property).O)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧ (idealUnitLocus B S hS Y I).Nonempty ∧
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧ (idealUnitLocus B S hS Y I).Nonempty ∧
       ∃ (r : ℕ) (ψ : (∏ᶜ fun _ : Fin r =>
           (I.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property)) ⟶ G),
         ∀ W : SmallEtale B S hS Y.obj, I.obj (op W) = ⊤ →
           Function.Bijective (ψ.val.app (op W)).hom := by
-  have : G.IsQuasicoherentOnSite := hG.toIsQuasicoherentOnSite
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := hG.toIsQuasicoherentOnSite
   obtain ⟨J, r, sec, hJq, hJne, hbasis⟩ := exists_generic_basis B S hS hZ Y hN hred hne G hG
   have key := exists_pi_hom_eq_sum_sections B S hS hZ Y hN J hJq G r sec
   obtain ⟨I, hIJ, hIq, hItop, hrest⟩ := key
@@ -623,3 +625,4 @@ theorem exists_generic_trivialization (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

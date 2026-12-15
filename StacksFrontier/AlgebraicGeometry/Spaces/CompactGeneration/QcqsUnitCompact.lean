@@ -46,6 +46,7 @@ in `D_QCoh`, which is why compactness is first established relative to `D_QCoh` 
 * [Stacks Project, Tag 08GV](https://stacks.math.columbia.edu/tag/08GV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -55,15 +56,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object `K` of `D(𝒪_W)` is *compact relative to `D_QCoh(𝒪_W)`* when, for every family of
 objects of `D_QCoh(𝒪_W)` indexed by a type of the universe of the schemes and every direct sum of
@@ -73,7 +75,7 @@ def IsQcohCompact (W : AlgebraicSpaces B S hS)
   ∀ ⦃I : Type u⦄ [DecidableEq I] (E : I → DerivedCategory (Modules.{u, u} B S hS W.obj W.property)),
     (∀ i, QcohDerived B S hS W (E i)) →
       ∀ ⦃T : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)⦄ (j : ∀ i, E i ⟶ T),
-        IsColimit (Cofan.mk T j) → Function.Bijective (cofanMap K j)
+        IsColimit (Cofan.mk T j) → Function.Bijective (CategoryTheory.cofanMap K j)
 
 section General
 
@@ -86,10 +88,10 @@ private theorem bijective_cofanMap_iff_of_addEquiv {C₁ C₂ : Type*} [Category
     {A' : I → C₂} {T : C₁} {T' : C₂} (j : ∀ i, A i ⟶ T) (j' : ∀ i, A' i ⟶ T')
     (e : ∀ i, (K ⟶ A i) ≃+ (K' ⟶ A' i)) (eT : (K ⟶ T) ≃+ (K' ⟶ T'))
     (h : ∀ i y, eT (y ≫ j i) = e i y ≫ j' i) :
-    Function.Bijective (cofanMap K' j') ↔ Function.Bijective (cofanMap K j) := by
+    Function.Bijective (CategoryTheory.cofanMap K' j') ↔ Function.Bijective (CategoryTheory.cofanMap K j) := by
   let α : (DirectSum I fun i => (K ⟶ A i)) ≃+ DirectSum I fun i => (K' ⟶ A' i) :=
     DFinsupp.mapRange.addEquiv e
-  have hcomm : ∀ x, cofanMap K' j' (α x) = eT (cofanMap K j x) := by
+  have hcomm : ∀ x, CategoryTheory.cofanMap K' j' (α x) = eT (CategoryTheory.cofanMap K j x) := by
     intro x
     induction x using DirectSum.induction_on with
     | zero => simp
@@ -98,17 +100,17 @@ private theorem bijective_cofanMap_iff_of_addEquiv {C₁ C₂ : Type*} [Category
           DirectSum.of (fun i => K' ⟶ A' i) i (e i y) := by
         simp only [α, DirectSum.of]
         exact DFinsupp.mapRange_single (hf := fun _ => map_zero _)
-      rw [hα, cofanMap_of, cofanMap_of, h]
+      rw [hα, CategoryTheory.cofanMap_of, CategoryTheory.cofanMap_of, h]
     | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
-  have hcomp : (cofanMap K' j') ∘ α = eT ∘ cofanMap K j := funext hcomm
+  have hcomp : (CategoryTheory.cofanMap K' j') ∘ α = eT ∘ CategoryTheory.cofanMap K j := funext hcomm
   rw [← Function.Bijective.of_comp_iff _ α.bijective, hcomp]
   exact ⟨fun h => (Function.Bijective.of_comp_iff' eT.bijective _).1 h,
     fun h => eT.bijective.comp h⟩
 
 /-- The compactness map against a fixed cofan depends on the source only up to isomorphism. -/
 theorem bijective_cofanMap_of_iso_source {K K' : D} (e : K ≅ K') {I : Type*} [DecidableEq I]
-    {E : I → D} {T : D} (j : ∀ i, E i ⟶ T) (h : Function.Bijective (cofanMap K j)) :
-    Function.Bijective (cofanMap K' j) := by
+    {E : I → D} {T : D} (j : ∀ i, E i ⟶ T) (h : Function.Bijective (CategoryTheory.cofanMap K j)) :
+    Function.Bijective (CategoryTheory.cofanMap K' j) := by
   let ε : ∀ M : D, (K ⟶ M) ≃+ (K' ⟶ M) := fun M =>
     { toFun := fun f => e.inv ≫ f
       invFun := fun f => e.hom ≫ f
@@ -125,8 +127,8 @@ under `G` of a cofan is bijective exactly when that of `L.obj K` against the cof
 theorem bijective_cofanMap_map_iff_of_adjunction {L : D ⥤ E'} {G : E' ⥤ D} [L.Additive]
     [G.Additive] (adj : L ⊣ G) (K : D) {I : Type*} [DecidableEq I] {A : I → E'} {T : E'}
     (j : ∀ i, A i ⟶ T) :
-    Function.Bijective (cofanMap K fun i => G.map (j i)) ↔
-      Function.Bijective (cofanMap (L.obj K) j) :=
+    Function.Bijective (CategoryTheory.cofanMap K fun i => G.map (j i)) ↔
+      Function.Bijective (CategoryTheory.cofanMap (L.obj K) j) :=
   bijective_cofanMap_iff_of_addEquiv j (fun i => G.map (j i))
     (fun i => adj.homAddEquiv K (A i)) (adj.homAddEquiv K T) fun i y => by
       simpa only [Adjunction.homAddEquiv_apply] using adj.homEquiv_naturality_right y (j i)
@@ -135,8 +137,8 @@ theorem bijective_cofanMap_map_iff_of_adjunction {L : D ⥤ E'} {G : E' ⥤ D} [
 cofan is bijective exactly when that of `K` against the cofan is. -/
 theorem bijective_cofanMap_map_iff_of_fullyFaithful (F : D ⥤ E') [F.Additive] [F.Full]
     [F.Faithful] (K : D) {I : Type*} [DecidableEq I] {A : I → D} {T : D} (j : ∀ i, A i ⟶ T) :
-    Function.Bijective (cofanMap (F.obj K) fun i => F.map (j i)) ↔
-      Function.Bijective (cofanMap K j) := by
+    Function.Bijective (CategoryTheory.cofanMap (F.obj K) fun i => F.map (j i)) ↔
+      Function.Bijective (CategoryTheory.cofanMap K j) := by
   let e : ∀ M : D, (K ⟶ M) ≃+ (F.obj K ⟶ F.obj M) := fun M =>
     AddEquiv.ofBijective F.mapAddHom ⟨F.map_injective, F.map_surjective⟩
   exact bijective_cofanMap_iff_of_addEquiv j (fun i => F.map (j i)) (fun i => e (A i)) (e T)
@@ -205,7 +207,7 @@ theorem IsQcohCompact.obj₃ {W : AlgebraicSpaces B S hS}
         distTriang _)
     (h₁ : IsQcohCompact B S hS W T.obj₁) (h₂ : IsQcohCompact B S hS W T.obj₂) :
     IsQcohCompact B S hS W T.obj₃ :=
-  fun _ _ E hE _ j hj => bijective_cofanMap_obj₃ T hT j (h₁ E hE j hj) (h₂ E hE j hj)
+  fun _ _ E hE _ j hj => CategoryTheory.bijective_cofanMap_obj₃ T hT j (h₁ E hE j hj) (h₂ E hE j hj)
     ((h₁.shift 1) E hE j hj) ((h₂.shift 1) E hE j hj)
 
 /-- A direct sum of two relatively compact objects is relatively compact. -/
@@ -225,7 +227,7 @@ theorem isQcohCompact_lowerShriek {Z W : AlgebraicSpaces B S hS} (j : Z ⟶ W)
   intro I _ E hE T ι hι
   have := preservesColimitsOfShape_mapDerivedCategory_etaleModulePullback B S hS j hj I
   refine (bijective_cofanMap_map_iff_of_adjunction
-    (etaleModuleLowerShriekAdjunction B S hS j hj).mapDerivedCategory K ι).1 ?_
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS j hj)) K ι).1 ?_
   exact hK _ (fun i => derivedQuasicoherent_etaleModulePullback B S hS j hj (E i) (hE i)) _
     ((isColimitMapCoconeCofanMkEquiv _ E ι) (isColimitOfPreserves _ hι))
 
@@ -260,7 +262,7 @@ theorem isQcohCompact_unitDerived_of_isAffineSpace (W : AlgebraicSpaces B S hS)
     isColimitOfReflects (ObjectProperty.ι _)
       ((isColimitMapCoconeCofanMkEquiv (ObjectProperty.ι _) E' ι').symm hι)
   exact (bijective_cofanMap_map_iff_of_fullyFaithful (ObjectProperty.ι _) _ ι').2
-    (bijective_cofanMap _ hc ι' hι')
+    (CategoryTheory.bijective_cofanMap _ hc ι' hι')
 
 section Square
 
@@ -311,7 +313,7 @@ end Square
 attribute [-instance] CategoryTheory.Limits.Types.instHasPushoutsType in
 /-- `𝒪_X[0]` is compact relative to `D_QCoh(𝒪_X)` on a quasi-compact quasi-separated algebraic
 space. -/
-theorem isQcohCompact_unitDerived (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+theorem isQcohCompact_unitDerived (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     IsQcohCompact B S hS X (unitDerived X) :=
   qcqs_induction_on_self B S hS hZ X hqc hqs
@@ -325,10 +327,10 @@ theorem isQcohCompact_unitDerived (hZ : B.Contains (⊤_ Scheme.{u})) (X : Algeb
 /-- `𝒪_X[0]` is a compact object of `D_QCoh(𝒪_X)` for a quasi-compact and quasi-separated
 algebraic space `X`: morphisms out of `𝒪_X[0]` commute with direct sums of objects of
 `D_QCoh(𝒪_X)`. -/
-theorem isCompactObject_unitQuasicoherent_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCompactObject_unitQuasicoherent_of_qcqs (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
-    IsCompactObject.{u} (unitQuasicoherent X.property) := by
+    CategoryTheory.IsCompactObject.{u} (unitQuasicoherent X.property) := by
   constructor
   intro I _ E _
   have h := isQcohCompact_unitDerived hZ X hqc hqs
@@ -345,3 +347,4 @@ theorem isCompactObject_unitQuasicoherent_of_qcqs (hZ : B.Contains (⊤_ Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

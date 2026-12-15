@@ -174,8 +174,8 @@ end IsoComparison
 
 section IsoSquare
 
-variable {X X₂ Y Y₂ : Scheme.{u}} [IsNoetherian X] [IsNoetherian X₂] [IsNoetherian Y]
-  [IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
+variable {X X₂ Y Y₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
   [IsProper f₂] (g' : X₂ ⟶ X) [IsIso g'] (w : g' ≫ f = f₂ ≫ g) (K : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
@@ -463,9 +463,9 @@ public theorem isoSquareDirectImageComparison_square (n : ℕ)
       (Scheme.Modules.pullback g).map
         ((directImageComparison f K G F β).app (op n) ≫
           eqToHom (pushforward_completion_obj f K F n)) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have : (idealPowerQuotient (K.comap f) (n + 1) F.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (idealPowerQuotient (K.comap f) (n + 1) F.obj)) :=
     (coherentAnnihilatedBy_idealPowerQuotient (K.comap f) n F.obj F.property).1
   have : (idealPowerQuotient (K.comap f) (n + 1) F.obj).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
@@ -500,7 +500,7 @@ section IsoDescent
 
 open Stacks.Coherent
 
-variable {Y Y₂ : Scheme.{u}} [IsNoetherian Y] [IsNoetherian Y₂] (g : Y₂ ⟶ Y) [IsIso g]
+variable {Y Y₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y₂] (g : Y₂ ⟶ Y) [IsIso g]
   (K : Y.IdealSheafData)
 
 /-- **Pullback along an isomorphism is an equivalence on coherent adic systems.** [Stacks, Tag
@@ -532,8 +532,8 @@ end IsoDescent
 
 section Transport
 
-variable {X X₂ Y Y₂ : Scheme.{u}} [IsNoetherian X] [IsNoetherian X₂] [IsNoetherian Y]
-  [IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
+variable {X X₂ Y Y₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
   [IsProper f₂] (g' : X₂ ⟶ X) [IsIso g'] (w : g' ≫ f = f₂ ≫ g) (K : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (G : CoherentAdicSystems K)

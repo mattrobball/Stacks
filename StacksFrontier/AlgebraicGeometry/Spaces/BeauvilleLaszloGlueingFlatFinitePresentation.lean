@@ -61,9 +61,10 @@ same ring map.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -77,11 +78,11 @@ finite presentation as soon as its three base changes to `U = Spec R_f`, `U' = S
 are. -/
 theorem isFlat_and_isLocallyOfFinitePresentation_of_glueingComponents
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
-    {L V : AlgebraicSpaces B (Spec (.of R)) hX} (p : L ⟶ V)
+    {L V : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p : L ⟶ V)
     (hLa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX L.obj)
     (hVa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX V.obj)
     (hVg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX V)
@@ -107,33 +108,33 @@ theorem isFlat_and_isLocallyOfFinitePresentation_of_glueingComponents
       AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B (Spec (.of R)) hX p.hom := by
   let : Algebra R R' := g.toAlgebra
   obtain ⟨TL, hTL, ⟨eL0⟩⟩ := hLa
-  obtain ⟨A, hA, φA, ⟨eL1⟩⟩ := BigFppfOver.exists_specOver B hX TL hTL
+  obtain ⟨A, hA, φA, ⟨eL1⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TL hTL
   obtain ⟨TV, hTV, ⟨eV0⟩⟩ := hVa
-  obtain ⟨C, hC, φC, ⟨eV1⟩⟩ := BigFppfOver.exists_specOver B hX TV hTV
+  obtain ⟨C, hC, φC, ⟨eV1⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TV hTV
   let : Algebra R A := φA.hom.toAlgebra
   let : Algebra R C := φC.hom.toAlgebra
   obtain ⟨eL, eV, ψ, hψ⟩ :
-      ∃ (eL : L.obj ≅ yoneda.obj (BigFppfOver.specOver B hX hA φA))
-        (eV : V.obj ≅ yoneda.obj (BigFppfOver.specOver B hX hC φC))
-        (ψ : BigFppfOver.specOver B hX hA φA ⟶ BigFppfOver.specOver B hX hC φC),
+      ∃ (eL : L.obj ≅ yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φA))
+        (eV : V.obj ≅ yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC))
+        (ψ : AlgebraicGeometry.BigFppfOver.specOver B hX hA φA ⟶ AlgebraicGeometry.BigFppfOver.specOver B hX hC φC),
         yoneda.map ψ = eL.inv ≫ p.hom ≫ eV.hom :=
     ⟨eL0 ≪≫ yoneda.mapIso eL1, eV0 ≪≫ yoneda.mapIso eV1,
       yoneda.preimage ((eL0 ≪≫ yoneda.mapIso eL1).inv ≫ p.hom ≫
         (eV0 ≪≫ yoneda.mapIso eV1).hom), yoneda.map_preimage _⟩
   have hCgs : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX
-      (BigFppfOver.specOver B hX hC φC) :=
-    hVg (BigFppfOver.specOver B hX hC φC) eV.inv
-      (BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC)
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC) :=
+    hVg (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC) eV.inv
+      (AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC)
       (AlgebraicGeometry.Space.isEtale_of_isIso B (Spec (.of R)) hX eV.inv)
-  have hCg : (_root_.BeauvilleLaszlo.beauvilleLaszloModuleSequence (S := R')
+  have hCg : (beauvilleLaszloModuleSequence (S := R')
       (C : Type u) f).ShortExact :=
-    (_root_.BeauvilleLaszlo.isGlueableFor_iff_beauvilleLaszloModuleSequence_shortExact _ f).1
+    (isGlueableFor_iff_beauvilleLaszloModuleSequence_shortExact _ f).1
       (isGlueableFor_of_isGlueableGlobalSections g f B hX (C : Type u) hC hCgs)
   let h : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (A : Type u)))) ⟶
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (C : Type u)))) :=
-    Over.homMk ((BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ)
-      (BigFppfOver.specOverHomMap_comp B hX hA hC φA φC ψ)
-  have hh : h.left = (BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ := rfl
+    Over.homMk ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ)
+      (AlgebraicGeometry.BigFppfOver.specOverHomMap_comp B hX hA hC φA φC ψ)
+  have hh : h.left = (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ := rfl
   have hmid : B.inclusion.map (canGU g f B hU' hU ≫ canJU f B hU hX) =
       Spec.map (CommRingCat.ofHom
         (algebraMap R (Localization.Away (algebraMap R R' f)))) := by
@@ -152,30 +153,31 @@ theorem isFlat_and_isLocallyOfFinitePresentation_of_glueingComponents
   have hfp : MorphismProperty.RespectsIso
       (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hmain : Flat ((BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ) := by
+  have hmain : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ) ∧
+      LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ) := by
     rw [← hh]
-    refine (_root_.BeauvilleLaszlo.flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
+    refine (flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
       hCg h).mpr ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hU
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hU
         (canJU f B hU hX) _ rfl ψ h hh p.hom eL eV hψ hpU.1
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
         (Spec (.of R)) _ hX hU (canJU f B hU hX) _ rfl ψ h hh p.hom eL eV hψ hpU.2
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hU'
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hU'
         (canGU g f B hU' hU ≫ canJU f B hU hX) _ hmid ψ h hh p.hom eL eV hψ hpU'.1
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
         (Spec (.of R)) _ hX hU' (canGU g f B hU' hU ≫ canJU f B hU hX) _ hmid ψ h hh p.hom
         eL eV hψ hpU'.2
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hX'
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@Flat.{u}) B (Spec (.of R)) _ hX hX'
         (canJX' g B hX' hX) _ rfl ψ h hh p.hom eL eV hψ hpX'.1
-    · exact prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
+    · exact AlgebraicGeometry.prop_overPullback_map_of_holdsOnEveryEtaleChart (@LocallyOfFinitePresentation.{u}) B
         (Spec (.of R)) _ hX hX' (canJX' g B hX' hX) _ rfl ψ h hh p.hom eL eV hψ hpX'.2
-  exact ⟨holdsOnEveryEtaleChart_of_prop_toScheme_map (@Flat.{u})
-      Flat.isEtaleLocalOnSourceAndTarget B (Spec (.of R)) hX ψ p.hom eL eV hψ hmain.1,
-    holdsOnEveryEtaleChart_of_prop_toScheme_map (@LocallyOfFinitePresentation.{u})
-      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget B (Spec (.of R)) hX ψ p.hom
+  exact ⟨AlgebraicGeometry.holdsOnEveryEtaleChart_of_prop_toScheme_map (@Flat.{u})
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget B (Spec (.of R)) hX ψ p.hom eL eV hψ hmain.1,
+    AlgebraicGeometry.holdsOnEveryEtaleChart_of_prop_toScheme_map (@LocallyOfFinitePresentation.{u})
+      AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget B (Spec (.of R)) hX ψ p.hom
       eL eV hψ hmain.2⟩
 
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

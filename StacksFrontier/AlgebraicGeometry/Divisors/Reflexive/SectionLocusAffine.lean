@@ -212,8 +212,8 @@ theorem closedPoint_notMem_preimage {X : Scheme.{u}} (U : X.Opens) (x : X) (hx :
 
 /-- `U_x`: the inverse image of the isomorphism locus `sectionIsomorphismOpen X F s` under the
 canonical morphism `f_x : Spec 𝒪_{X, x} ⟶ X`. -/
-noncomputable abbrev stalkLocus (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    [IsNormal X] (F : X.Modules) [F.IsCoherent] (s : F.sections) (x : X) :
+noncomputable abbrev stalkLocus (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    [IsNormal X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : F.sections) (x : X) :
     (Spec (X.presheaf.stalk x)).Opens :=
   X.fromSpecStalk x ⁻¹ᵁ sectionIsomorphismOpen X F s
 

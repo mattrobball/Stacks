@@ -118,9 +118,10 @@ is what is done here, does not.
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 noncomputable section
 
@@ -364,3 +365,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

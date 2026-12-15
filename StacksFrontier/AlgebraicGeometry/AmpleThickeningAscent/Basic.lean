@@ -40,7 +40,7 @@ source (`StacksFrontier/AlgebraicGeometry/AmpleThickeningAscent/Limit.lean`).
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.Thickenings
 open Stacks.AmpleLocallyClosed (pullbackModule)

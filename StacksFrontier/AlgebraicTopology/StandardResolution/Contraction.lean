@@ -39,9 +39,10 @@ particular the contraction exists for *any* section `θ` of `d_B`, and not only 
 * [Stacks Project, Tag 0G5M](https://stacks.math.columbia.edu/tag/0G5M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe v u
 
@@ -53,7 +54,7 @@ variable {C : Type u} [Category.{v} C] {Y : C ⥤ C} (d : Y ⟶ 𝟭 C) {B : C}
 the augmentation `d_B : Y B ⟶ B`: the morphism `s n = Yⁿ⁺¹ θ`, which inserts a new innermost copy
 of `Y`. It is given by the recursion `s 0 = Y θ` and `s (n + 1) = Y (s n)`. -/
 public noncomputable def contraction (θ : B ⟶ Y.obj B) :
-    (n : ℕ) → (Y.iterate (n + 1)).obj B ⟶ (Y.iterate (n + 2)).obj B
+    (n : ℕ) → ((Functor.iterate Y (n + 1))).obj B ⟶ ((Functor.iterate Y (n + 2))).obj B
   | 0 => Y.map θ
   | n + 1 => Y.map (contraction θ n)
 
@@ -75,7 +76,7 @@ private theorem map_comp_congr {P Q R S : C} {f : P ⟶ Q} {g : Q ⟶ R} {f' : P
 /-- `Y` applied to a splitting. -/
 private theorem map_comp_congr_id {P Q : C} {f : P ⟶ Q} {g : Q ⟶ P} (h : f ≫ g = 𝟙 P) :
     Y.map f ≫ Y.map g = 𝟙 (Y.obj P) := by
-  rw [← Functor.map_comp, h, Functor.map_id]
+  rw [← Functor.map_comp, h, CategoryTheory.Functor.map_id]
 
 /-- The zeroth face is the outermost component of `d`, so it carries `s 0` to the composite
 `d_B ≫ θ`: this is the naturality of `d` at `θ`. -/
@@ -117,6 +118,7 @@ public theorem contraction_comp_face_last (n : ℕ) :
 end CategoryTheory.Godement
 
 namespace CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 /-- **Godement's standard resolution of an object whose augmentation admits a section is
 contractible.** Any augmented simplicial object of `C` pinned to Godement's model at `B` — its
@@ -125,7 +127,7 @@ carries an extra degeneracy at the last face, namely `s n = Yⁿ⁺¹ θ`. -/
 public noncomputable def ofGodement {C : Type u} [Category.{v} C] {Y : C ⥤ C} (d : Y ⟶ 𝟭 C)
     {B : C} (θ : B ⟶ Y.obj B) (hθ : θ ≫ d.app B = 𝟙 B)
     (X : SimplicialObject.Augmented C)
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (Y.iterate (n + 1)).obj B)
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = ((Functor.iterate Y (n + 1))).obj B)
     (hX : X.right = B)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
       eqToHom (h (n + 1)) ≫ (Godement.face d (n + 1) j).app B ≫ eqToHom (h n).symm)
@@ -157,3 +159,4 @@ public noncomputable def ofGodement {C : Type u} [Category.{v} C] {Y : C ⥤ C} 
 end CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracyLast
 
 end
+end Stacks

@@ -95,8 +95,8 @@ theorem isNonemptyEquidimensional_prod {X Y : (SmoothProjectiveScheme k).FullSub
     exact (inferInstance : Nonempty (Limits.pullback X.obj.hom Y.obj.hom : Scheme.{u}))
   relativeDimension := by
     rw [Nat.add_comm]
-    exact RelativeDimension.comp_of_flat (pullback.fst X.obj.hom Y.obj.hom) X.obj.hom
-      (RelativeDimension.of_isPullback (IsPullback.of_hasPullback X.obj.hom Y.obj.hom).flip
+    exact AlgebraicGeometry.RelativeDimension.comp_of_flat (pullback.fst X.obj.hom Y.obj.hom) X.obj.hom
+      (AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback X.obj.hom Y.obj.hom).flip
         hY.relativeDimension) hX.relativeDimension
 
 /-- The diagonal `X → X × X` composed with the first projection is the identity of `X`. -/

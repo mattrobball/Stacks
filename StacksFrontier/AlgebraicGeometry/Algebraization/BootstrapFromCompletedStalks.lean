@@ -71,7 +71,7 @@ def completedAffineLocus (T : Set X) :
 def completedAffinePoint (q : PrimeSpectrum (AdicCompletion (I.ideal ⟨U, hU⟩) Γ(X, U))) : U :=
   ⟨hU.fromSpec (PrimeSpectrum.comap
       (algebraMap Γ(X, U) (AdicCompletion (I.ideal ⟨U, hU⟩) Γ(X, U))) q),
-    mem_of_fromSpec hU _⟩
+    AlgebraicGeometry.mem_of_fromSpec hU _⟩
 
 omit [IsNoetherianRing Γ(X, U)] in
 /-- The prime of `Γ(X, U)` at `completedAffinePoint hU q` is the contraction of `q`. -/
@@ -79,7 +79,7 @@ theorem primeIdealOf_completedAffinePoint
     (q : PrimeSpectrum (AdicCompletion (I.ideal ⟨U, hU⟩) Γ(X, U))) :
     hU.primeIdealOf (completedAffinePoint hU q) =
       PrimeSpectrum.comap (algebraMap Γ(X, U) (AdicCompletion (I.ideal ⟨U, hU⟩) Γ(X, U))) q :=
-  primeIdealOf_fromSpec hU _
+  AlgebraicGeometry.primeIdealOf_fromSpec hU _
 
 omit [IsNoetherianRing Γ(X, U)] in
 /-- If `q` contains `IA`, then `I₀` lies in the prime of `Γ(X, U)` at
@@ -219,7 +219,7 @@ omit [IsNoetherianRing Γ(X, U)] [IsLocallyNoetherian X] in
 include hqI in
 /-- The stalk of `ℐ` at the point under `𝔮` lies in the maximal ideal. -/
 theorem stalk_le_maximalIdeal_completedAffinePoint :
-    IdealSheafData.stalk I (completedAffinePoint hU q).val ≤
+    AlgebraicGeometry.IdealSheafData.stalk I (completedAffinePoint hU q).val ≤
       maximalIdeal (X.presheaf.stalk (completedAffinePoint hU q).val) := by
   have := hU.isLocalization_stalk (completedAffinePoint hU q)
   rw [stalk_eq_map_algebraMap_stalk I hU (completedAffinePoint hU q), Ideal.map_le_iff_le_comap]

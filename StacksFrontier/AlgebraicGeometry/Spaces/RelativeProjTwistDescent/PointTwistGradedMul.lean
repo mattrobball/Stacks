@@ -39,11 +39,12 @@ checked anywhere else.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -198,11 +199,11 @@ product of two inverse images of quasi-coherent modules into a quasi-coherent mo
 theorem presentationAtlas_map_injective_of_tensorObj {X Y : AlgebraicSpaces B S hS}
     (P : Presentation B S hS X.obj X.property)
     (h : (⟨X.obj, X.property⟩ : AlgebraicSpaces B S hS) ⟶ Y)
-    {T₁ T₂ : Modules.{u, u} B S hS Y.obj Y.property} (hT₁ : T₁.IsQuasicoherentOnSite)
-    (hT₂ : T₂.IsQuasicoherentOnSite)
+    {T₁ T₂ : Modules.{u, u} B S hS Y.obj Y.property} (hT₁ : (SheafOfModules.IsQuasicoherentOnSite T₁))
+    (hT₂ : (SheafOfModules.IsQuasicoherentOnSite T₂))
     {G : Modules.{u, u} B S hS (⟨X.obj, X.property⟩ : AlgebraicSpaces B S hS).obj
       (⟨X.obj, X.property⟩ : AlgebraicSpaces B S hS).property}
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     ∀ φ ψ : (modulePullback B S hS h).obj T₁ ⊗ (modulePullback B S hS h).obj T₂ ⟶ G,
       (modulePullback B S hS (presentationAtlas P)).map φ =
         (modulePullback B S hS (presentationAtlas P)).map ψ → φ = ψ :=
@@ -707,7 +708,7 @@ theorem modulePullbackUnitIso_inv_comp_map_comp_of_ofIsoYoneda_spec
     (ofIsoYonedaChartIso P0 e c hc N ΘB) (representedUnitChartHom B S hS νN) hr
     e₀.hom _ he₀ hcc
     (fun _ _ hφψ => @presentationAtlas_map_injective _ _ _ _ (P0.ofIsoYoneda e c hc) _ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
       ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj N).property
       _ _ hφψ)
   exact modulePullbackUnitIso_inv_comp_map_comp_eq_of_heq
@@ -785,3 +786,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

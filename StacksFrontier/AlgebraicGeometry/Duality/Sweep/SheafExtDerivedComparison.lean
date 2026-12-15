@@ -95,11 +95,11 @@ theorem isIso_homDegreeProjection_singleSource
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
           Y.sheaf)) ℤ)
     (m : ℤ) :
-    IsIso (RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
+    IsIso (AlgebraicGeometry.RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
       (singleZero Y F) I m 0) := by
   refine Stacks.Limits.isIso_fan_proj_of_isZero
-    (RingedSite.homDegreeIsLimit (Stacks.SheafOfModules.ringedSite Y.sheaf) _ I m) 0
-    fun q hq => RingedSite.internalHomSheaf_isZero_of_isZero _
+    (AlgebraicGeometry.RingedSite.homDegreeIsLimit (Stacks.SheafOfModules.ringedSite Y.sheaf) _ I m) 0
+    fun q hq => AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero _
       (isZero_single_obj_X (ComplexShape.up ℤ) 0 F (-q) (by omega))
 
 omit [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
@@ -113,16 +113,16 @@ theorem sheafHomComplex_d_comp_homDegreeProjection_singleSource
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
           Y.sheaf)) ℤ)
     (m : ℤ) :
-    (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
         I).obj.d m (m + 1) ≫
-      RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
+      AlgebraicGeometry.RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
         (singleZero Y F) I (m + 1) 0 =
-    RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
+    AlgebraicGeometry.RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
         (singleZero Y F) I m 0 ≫
-      RingedSite.internalHomPost (Stacks.SheafOfModules.ringedSite Y.sheaf)
+      AlgebraicGeometry.RingedSite.internalHomPost (Stacks.SheafOfModules.ringedSite Y.sheaf)
         (I.d (m - 0) (m + 1 - 0)) := by
   let X := Stacks.SheafOfModules.ringedSite Y.sheaf
-  let H := RingedSite.sheafHomComplex X (singleZero Y F) I
+  let H := AlgebraicGeometry.RingedSite.sheafHomComplex X (singleZero Y F) I
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext
     (LinearMap.ext fun s => ?_))
   refine PresheafOfModules.hom_ext fun W => ?_
@@ -133,27 +133,27 @@ theorem sheafHomComplex_d_comp_homDegreeProjection_singleSource
         (AddCommGrpCat.Hom.hom ((H.sectionsIso U.unop).hom.f m) s) :=
     (congrArg (fun z => AddCommGrpCat.Hom.hom z s)
       ((H.sectionsIso U.unop).hom.comm m (m + 1))).symm
-  have hdU : (RingedSite.restrictComplex X (singleZero Y F) U.unop).d (-0) (-0 + 1) = 0 := by
+  have hdU : (AlgebraicGeometry.RingedSite.restrictComplex X (singleZero Y F) U.unop).d (-0) (-0 + 1) = 0 := by
     change (SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.unop).map
       ((singleZero Y F).d (-0) (-0 + 1)) = 0
     rw [single_obj_d, Functor.map_zero]
   have key : ∀ z : CochainComplex.HomComplex.Cochain
-        (RingedSite.restrictComplex X (singleZero Y F) U.unop)
-        (RingedSite.restrictComplex X I U.unop) m,
+        (AlgebraicGeometry.RingedSite.restrictComplex X (singleZero Y F) U.unop)
+        (AlgebraicGeometry.RingedSite.restrictComplex X I U.unop) m,
       (CochainComplex.HomComplex.δ m (m + 1) z).v (-0) (m + 1 - 0) (by omega) =
         z.v (-0) (m - 0) (by omega) ≫
-          (RingedSite.restrictComplex X I U.unop).d (m - 0) (m + 1 - 0) := by
+          (AlgebraicGeometry.RingedSite.restrictComplex X I U.unop).d (m - 0) (m + 1 - 0) := by
     intro z
     rw [CochainComplex.HomComplex.δ_v m (m + 1) rfl z (-0) (m + 1 - 0) (by omega) (m - 0)
       (-0 + 1) (by omega) rfl, hdU, zero_comp, smul_zero, add_zero]
   refine Eq.trans (congrArg
     (fun z : CochainComplex.HomComplex.Cochain
-        (RingedSite.restrictComplex X (singleZero Y F) U.unop)
-        (RingedSite.restrictComplex X I U.unop) (m + 1) =>
+        (AlgebraicGeometry.RingedSite.restrictComplex X (singleZero Y F) U.unop)
+        (AlgebraicGeometry.RingedSite.restrictComplex X I U.unop) (m + 1) =>
       ((z.v (-0) (m + 1 - 0) (by omega)).val.app W) x) hc) ?_
   refine Eq.trans (congrArg
-    (fun φ : (RingedSite.restrictComplex X (singleZero Y F) U.unop).X (-0) ⟶
-        (RingedSite.restrictComplex X I U.unop).X (m + 1 - 0) => (φ.val.app W) x)
+    (fun φ : (AlgebraicGeometry.RingedSite.restrictComplex X (singleZero Y F) U.unop).X (-0) ⟶
+        (AlgebraicGeometry.RingedSite.restrictComplex X I U.unop).X (m + 1 - 0) => (φ.val.app W) x)
     (key (AddCommGrpCat.Hom.hom ((H.sectionsIso U.unop).hom.f m) s))) ?_
   rfl
 
@@ -164,14 +164,14 @@ def sheafHomSingleSourceXIso
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
           Y.sheaf)) ℤ)
     (i : ℤ) :
-    (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
         I).obj.X i ≅
       (internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology Y.carrier) Y.sheaf
         F).obj (I.X i) :=
   haveI := isIso_homDegreeProjection_singleSource Y F I i
-  asIso (RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
+  asIso (AlgebraicGeometry.RingedSite.homDegreeProjection (Stacks.SheafOfModules.ringedSite Y.sheaf)
       (singleZero Y F) I i 0) ≪≫
-    (Iso.refl _ : RingedSite.internalHomSheaf (Stacks.SheafOfModules.ringedSite Y.sheaf)
+    (Iso.refl _ : AlgebraicGeometry.RingedSite.internalHomSheaf (Stacks.SheafOfModules.ringedSite Y.sheaf)
         ((singleZero Y F).X (-0)) (I.X (i - 0)) ≅
       (internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology Y.carrier) Y.sheaf
         F).obj (I.X (i - 0))) ≪≫
@@ -190,7 +190,7 @@ theorem sheafHomSingleSourceXIso_comm
     (sheafHomSingleSourceXIso Y F I i).hom ≫
         (internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology Y.carrier) Y.sheaf
           F).map (I.d i j) =
-      (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
           I).obj.d i j ≫ (sheafHomSingleSourceXIso Y F I j).hom := by
   subst hij
   have h := sheafHomComplex_d_comp_homDegreeProjection_singleSource Y F I i
@@ -214,7 +214,7 @@ def sheafHomSingleSourceIso
       (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
           Y.sheaf)) ℤ) :
-    (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
         I).obj ≅
       ((internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology Y.carrier) Y.sheaf
         F).mapHomologicalComplex (ComplexShape.up ℤ)).obj I :=
@@ -248,7 +248,7 @@ def sheafExtIsoDerivedSheafExt (n : ℕ) :
         (injectiveResolution G).cocomplex ComplexShape.embeddingUpNat ≪≫
       (sheafHomSingleSourceIso Y F (injectiveResolution G).cochainComplex).symm) ≪≫
     ((DerivedCategory.homologyFunctorFactors _ (n : ℤ)).app
-      (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Y.sheaf) (singleZero Y F)
         (injectiveResolution G).cochainComplex).obj).symm ≪≫
     (DerivedCategory.homologyFunctor _ (n : ℤ)).mapIso
       (Stacks.SheafOfModules.derivedSheafHomComparison Y.sheaf (singleZero Y F)

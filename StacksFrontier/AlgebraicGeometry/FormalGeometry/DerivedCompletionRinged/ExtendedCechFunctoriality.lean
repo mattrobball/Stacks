@@ -61,9 +61,10 @@ here is what consumes it.
 * [Stacks Project, Tag 099H](https://stacks.math.columbia.edu/tag/099H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u' v'
 
@@ -233,3 +234,4 @@ end MapFunctor
 end CategoryTheory.AlternatingCech
 
 end
+end Stacks

@@ -68,6 +68,7 @@ of schemes between objects of the site to a morphism of the site.
 * [Stacks Project, Tag 02VH](https://stacks.math.columbia.edu/tag/02VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -76,8 +77,9 @@ open Stacks.Groupoids
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+variable {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
 
 /-- If a morphism of `S`-schemes between objects of the site generates a covering sieve, then
 it induces a locally surjective map of sheafified functors of points. -/
@@ -480,3 +482,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

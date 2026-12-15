@@ -54,8 +54,9 @@ and holds automatically for `Γ(V, ⊤)`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -186,7 +187,7 @@ private lemma finiteEtaleOver_puncturedSpectrum_components
     (hA : IsNormalRing A)
     (V : FiniteEtaleOver (Stacks.Divisors.puncturedSpectrum A).toScheme) :
     ∃ (ι : Type u) (_ : Finite ι) (Y : ι → Scheme.{u})
-      (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, IsIntegral (Y i)),
+      (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, AlgebraicGeometry.IsIntegral (Y i)),
       Nonempty (V.left ≅ ∐ Y) := by
   let U := Stacks.Divisors.puncturedSpectrum A
   have : Etale V.hom := V.prop.2
@@ -202,7 +203,7 @@ private lemma finiteEtaleOver_puncturedSpectrum_components
     compactSpace_puncturedSpectrum A
   have : CompactSpace V.left :=
     (quasiCompact_iff_compactSpace V.hom).mp inferInstance
-  have : IsNoetherian V.left := {}
+  have : AlgebraicGeometry.IsNoetherian V.left := {}
   exact (AlgebraicGeometry.isNormal_iff_exists_iso_finite_coproduct_integral_normal
     V.left).mp hnormal
 
@@ -379,20 +380,20 @@ private lemma normal_local_ring_domain_integrallyClosed
   hA.of_isLocalRing
 
 private lemma flat_map_genericPoint {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X) [Flat f] :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : Y ⟶ X) [Flat f] :
     f (genericPoint Y) = genericPoint X := by
   obtain ⟨y, hy, hfy⟩ := Flat.generalizingMap f
     (genericPoint_specializes (f (genericPoint Y)))
   rwa [(inseparable_iff_specializes_and.mpr ⟨hy, genericPoint_specializes y⟩).eq] at hfy
 
-private lemma isField_stalk_of_map_genericPoint {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : Y ⟶ X) (hη : f (genericPoint Y) = genericPoint X) :
+private lemma isField_stalk_of_map_genericPoint {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (f : Y ⟶ X) (hη : f (genericPoint Y) = genericPoint X) :
     IsField (X.presheaf.stalk (f (genericPoint Y))) := by
   rw [hη]
   exact Field.toIsField X.functionField
 
 private lemma generic_stalk_finite_separable {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X) [Etale f] :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : Y ⟶ X) [Etale f] :
     letI := (f.stalkMap (genericPoint Y)).hom.toAlgebra
     Module.Finite (X.presheaf.stalk (f (genericPoint Y))) Y.functionField ∧
       Algebra.IsSeparable (X.presheaf.stalk (f (genericPoint Y))) Y.functionField := by
@@ -406,7 +407,7 @@ private lemma generic_stalk_finite_separable {X Y : Scheme.{u}}
   exact ⟨Algebra.FormallyUnramified.finite_of_free _ _,
     Algebra.FormallyUnramified.isSeparable _ _⟩
 
-private lemma isFractionRing_generic_stalk {X : Scheme.{u}} [IsIntegral X] [IsAffine X]
+private lemma isFractionRing_generic_stalk {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsAffine X]
     (x : X) (hx : x = genericPoint X) :
     letI := (X.presheaf.Γgerm x).hom.toAlgebra
     IsFractionRing Γ(X, ⊤) (X.presheaf.stalk x) := by
@@ -415,7 +416,7 @@ private lemma isFractionRing_generic_stalk {X : Scheme.{u}} [IsIntegral X] [IsAf
   exact functionField_isFractionRing_of_isAffineOpen X ⊤ (isAffineOpen_top X)
 
 private lemma finite_integralClosure_sections_of_etale {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsAffine X]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsAffine X]
     [IsNoetherianRing Γ(X, ⊤)] [IsIntegrallyClosed Γ(X, ⊤)]
     (f : Y ⟶ X) [Etale f] :
     letI := f.appTop.hom.toAlgebra
@@ -447,7 +448,7 @@ private lemma finite_integralClosure_sections_of_etale {X Y : Scheme.{u}}
     (Y.germToFunctionField_injective ⊤ (congrArg Subtype.val h)))
 
 private lemma appTop_injective_of_map_genericPoint {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : Y ⟶ X)
     (hη : f (genericPoint Y) = genericPoint X) : Function.Injective f.appTop := by
   let := (isField_stalk_of_map_genericPoint f hη).toField
   intro a b hab
@@ -608,7 +609,7 @@ private lemma finiteNormalSpec_extension_appTop_isIso
 private lemma exists_finite_normal_extension_of_finiteEtale
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hA : IsNormalRing A)
-    {V : Scheme.{u}} [IsIntegral V]
+    {V : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
     (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme) [IsFinite π] [Etale π] :
     ∃ (B : CommAlgCat.{u} A) (_ : Module.Finite A B) (_ : IsDomain B)
       (_ : Module.IsTorsionFree A B), IsNormalRing B ∧
@@ -665,7 +666,7 @@ private lemma exists_finite_normal_extension_of_finiteEtale
 private lemma finite_sections_of_integral_finiteEtale
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hA : IsNormalRing A) (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim A)
-    {V : Scheme.{u}} [IsIntegral V]
+    {V : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
     (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme) [IsFinite π] [Etale π] :
     letI : Algebra A Γ(V, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫
       (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
@@ -897,7 +898,7 @@ private noncomputable def normalAlgebraPuncturedSpectrum
   let f : Spec (.of B.obj) ⟶ Spec (.of A) :=
     Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B.obj)).op
   let : IsFinite f := (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.mpr B.property.1)
-  let p : pullback f (Stacks.Divisors.puncturedSpectrum A).ι ⟶
+  let p : Limits.pullback f (Stacks.Divisors.puncturedSpectrum A).ι ⟶
       (Stacks.Divisors.puncturedSpectrum A).toScheme := pullback.snd f _
   exact MorphismProperty.Over.mk ⊤ p ⟨inferInstance, B.property.2.2.2⟩
 
@@ -993,7 +994,7 @@ the punctured spectrum to finite normal torsion-free algebras which are étale t
 public theorem globalSections_isEquivalence_normalFiniteEtaleAwayAlgebra
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hnormal : IsNormalRing A) (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim A) :
-    ∃ F : Functor
+    ∃ F : CategoryTheory.Functor
         (FiniteEtaleOver (Stacks.Divisors.puncturedSpectrum A).toScheme)ᵒᵖ
         (NormalFiniteEtaleAwayAlgebra A),
       F.IsEquivalence ∧ Nonempty
@@ -1028,7 +1029,8 @@ public theorem exists_finiteEtale_extension_iff_globalSections_finiteEtale
         ((Scheme.ΓSpecIso (.of A)).inv ≫
           (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
       Module.Finite A Γ(V, ⊤) ∧ Algebra.Etale A Γ(V, ⊤) :=
-  _root_.AlgebraicGeometry.exists_finiteEtale_extension_iff_globalSections_finiteEtale
+  AlgebraicGeometry.exists_finiteEtale_extension_iff_globalSections_finiteEtale
     A V π (depth_ge_two_of_normal A hnormal hdim)
 
 end AlgebraicGeometry.NormalPurity
+end Stacks

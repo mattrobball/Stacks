@@ -33,12 +33,13 @@ this gives
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -69,9 +70,10 @@ theorem subset_union_homology_obj₃_of_distinguished {A : Type*} [Category A] [
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -137,7 +139,7 @@ theorem supportOfSheaf_homology_obj₂_subset (i : ℤ) :
       supportOfSheaf B S hS F ((SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj Tri.obj₃)) :=
-  subset_union_homology_obj₂_of_distinguished
+  CategoryTheory.subset_union_homology_obj₂_of_distinguished
     (fun M => supportOfSheaf B S hS F ((SheafOfModules.toSheaf.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).obj M))
     (supportOfSheaf_toSheaf_subset_union_of_exact B S hS F hF) Tri hTri i
@@ -155,7 +157,7 @@ theorem supportOfSheaf_homology_obj₃_subset (i : ℤ) :
       supportOfSheaf B S hS F ((SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) (i + 1)).obj Tri.obj₁)) :=
-  subset_union_homology_obj₃_of_distinguished
+  CategoryTheory.subset_union_homology_obj₃_of_distinguished
     (fun M => supportOfSheaf B S hS F ((SheafOfModules.toSheaf.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).obj M))
     (supportOfSheaf_toSheaf_subset_union_of_exact B S hS F hF) Tri hTri i
@@ -172,3 +174,4 @@ theorem cohomologySupportedOn_obj₂_of_distinguished
 end AlgebraicGeometry.Space
 
 end
+end Stacks

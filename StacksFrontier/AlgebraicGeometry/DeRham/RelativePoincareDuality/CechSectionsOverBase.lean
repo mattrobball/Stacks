@@ -54,9 +54,9 @@ def alternatingCechModuleHomologyIsoSectionsOverBase (m : ℕ) :
           (m : ℤ)).obj ((sectionsOverBase f.toLRSHom.toShHom).obj (singleD F))) :=
   alternatingCechModuleHomologyIsoCohomology f U hU F hUaff m ≪≫
     ModuleCat.restrictScalarsComp'App (toSpecΓ (CommRingCat.of A)).hom
-      (structureSheafGlobalHom f) (globalRingHom f).hom rfl _ ≪≫
+      (AlgebraicGeometry.structureSheafGlobalHom f) (globalRingHom f).hom rfl _ ≪≫
     (ModuleCat.restrictScalars.{u} (toSpecΓ (CommRingCat.of A)).hom).mapIso
-      (((homologyIso_sectionsOverBase f m).app F).symm ≪≫
+      (((AlgebraicGeometry.homologyIso_sectionsOverBase f m).app F).symm ≪≫
         (DerivedCategory.homologyFunctor _ (m : ℤ)).mapIso
           ((sectionsOverBase f.toLRSHom.toShHom).mapIso
             ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app F)))

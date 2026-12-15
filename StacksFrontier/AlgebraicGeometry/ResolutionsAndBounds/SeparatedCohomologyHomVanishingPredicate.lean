@@ -41,11 +41,13 @@ can be fed in without transporting along an equivalence. The derived category is
 * [Stacks Project, Tag 0FZ4](https://stacks.math.columbia.edu/tag/0FZ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,14 +59,14 @@ degrees `≥ a + d` to one whose cohomology lives in degrees `< a`.
 
 This is the input the splitting of [Stacks, Tag 0FZ4] rests on, and it is the only place where
 regularity and the dimension of `X` enter that argument. -/
-public def HomVanishingAcrossSeparatedCohomologyGap (X : Scheme.{u}) [IsNoetherian X] (d : ℕ) :
+public def HomVanishingAcrossSeparatedCohomologyGap (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (d : ℕ) :
     Prop :=
   IsRegular X → topologicalKrullDim X = (d : WithBot ℕ∞) →
     ∀ K L : DerivedCategory X.Modules,
       DerivedCategory.TStructure.t.bounded K →
       DerivedCategory.TStructure.t.bounded L →
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent) →
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K))) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L))) →
       ∀ a : ℤ,
         (∀ i : ℤ, i < a + (d : ℤ) →
           IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) →
@@ -79,3 +81,4 @@ public alias SeparatedCohomologyHomVanishing := HomVanishingAcrossSeparatedCohom
 end AlgebraicGeometry
 
 end
+end Stacks

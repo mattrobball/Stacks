@@ -56,15 +56,17 @@ finitely generated ideal of definition explicit, and the Noetherian condition as
 * [Stacks Project, Tag 0AID](https://stacks.math.columbia.edu/tag/0AID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 add_to_stacks 0AID "McQuillan" AlgebraicGeometry.FormalSpace.HasSomeSurjectivePresentation
 
@@ -130,3 +132,4 @@ abbrev IsNoetherian (X : FppfSheaf B S hS) : Prop :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

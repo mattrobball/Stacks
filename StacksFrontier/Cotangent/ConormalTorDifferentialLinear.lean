@@ -52,7 +52,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -60,10 +60,10 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
 /-- The augmentation is compatible with every simplicial operator. -/
 private theorem augmentation_map_aux {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m)
-    (p : (standardResolution A B).left.obj n) :
-    standardResolutionAugmentationHom.{u, v} A B m (((standardResolution A B).left.map f).hom p) =
-      standardResolutionAugmentationHom.{u, v} A B n p := by
-  have hnat := (standardResolution A B).hom.naturality f
+    (p : (CommAlgCat.standardResolution A B).left.obj n) :
+    CommAlgCat.standardResolutionAugmentationHom.{u, v} A B m (((CommAlgCat.standardResolution A B).left.map f).hom p) =
+      CommAlgCat.standardResolutionAugmentationHom.{u, v} A B n p := by
+  have hnat := (CommAlgCat.standardResolution A B).hom.naturality f
   have h := ConcreteCategory.congr_hom hnat p
   simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at h
   exact h
@@ -71,31 +71,31 @@ private theorem augmentation_map_aux {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m)
 /-- The augmentation `Pₙ → B` sends the totally degenerate image of `r ∈ P₀` to the augmentation
 of `r`. -/
 theorem standardResolutionAugmentationHom_degenerateMap (n : SimplexCategoryᵒᵖ)
-    (r : (standardResolution A B).left.obj (op ⦋0⦌)) :
-    standardResolutionAugmentationHom.{u, v} A B n (degenerateMap _ n r) =
-      standardResolutionAugmentationHom.{u, v} A B (op ⦋0⦌) r :=
+    (r : (CommAlgCat.standardResolution A B).left.obj (op ⦋0⦌)) :
+    CommAlgCat.standardResolutionAugmentationHom.{u, v} A B n (degenerateMap _ n r) =
+      CommAlgCat.standardResolutionAugmentationHom.{u, v} A B (op ⦋0⦌) r :=
   augmentation_map_aux A B (SimplexCategory.const n.unop ⦋0⦌ 0).op r
 
 /-- The augmentation is compatible with every simplicial operator. -/
 theorem standardResolutionAugmentationHom_map {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m)
-    (p : (standardResolution A B).left.obj n) :
-    standardResolutionAugmentationHom.{u, v} A B m (((standardResolution A B).left.map f).hom p) =
-      standardResolutionAugmentationHom.{u, v} A B n p :=
+    (p : (CommAlgCat.standardResolution A B).left.obj n) :
+    CommAlgCat.standardResolutionAugmentationHom.{u, v} A B m (((CommAlgCat.standardResolution A B).left.map f).hom p) =
+      CommAlgCat.standardResolutionAugmentationHom.{u, v} A B n p :=
   augmentation_map_aux A B f p
 
 /-- `Jₙ` annihilates `Tor₁^{Pₙ}(Jₙ, B) = ker(Jₙ ⊗_{Pₙ} Jₙ → Jₙ²)`: for `j ∈ Jₙ`,
 `j · (x ⊗ y) = j ⊗ xy`, which vanishes on the kernel of the multiplication. -/
 theorem isTorsionBySet_torOne (n : SimplexCategoryᵒᵖ) :
-    Module.IsTorsionBySet ((standardResolution A B).left.obj n)
-      ↥(LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n)))
-      (augmentationIdeal A B n : Set ((standardResolution A B).left.obj n)) := by
+    Module.IsTorsionBySet ((CommAlgCat.standardResolution A B).left.obj n)
+      ↥(LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n)))
+      (CommAlgCat.augmentationIdeal A B n : Set ((CommAlgCat.standardResolution A B).left.obj n)) := by
   intro t j
   apply Subtype.ext
-  let J := augmentationIdeal A B n
-  let μ : J ⊗[(standardResolution A B).left.obj n] J →ₗ[(standardResolution A B).left.obj n] J :=
+  let J := CommAlgCat.augmentationIdeal A B n
+  let μ : J ⊗[(CommAlgCat.standardResolution A B).left.obj n] J →ₗ[(CommAlgCat.standardResolution A B).left.obj n] J :=
     (Submodule.inclusion Ideal.mul_le_left).comp (Submodule.mulMap' J J)
-  have key : ∀ s : J ⊗[(standardResolution A B).left.obj n] J,
-      (j : (standardResolution A B).left.obj n) • s = (⟨j.val, j.property⟩ : J) ⊗ₜ μ s := by
+  have key : ∀ s : J ⊗[(CommAlgCat.standardResolution A B).left.obj n] J,
+      (j : (CommAlgCat.standardResolution A B).left.obj n) • s = (⟨j.val, j.property⟩ : J) ⊗ₜ μ s := by
     intro s
     induction s using TensorProduct.inductionOn with
     | tmul x y =>
@@ -112,16 +112,16 @@ theorem isTorsionBySet_torOne (n : SimplexCategoryᵒᵖ) :
   have hμ : μ t.val = 0 := by
     change Submodule.inclusion Ideal.mul_le_left (Submodule.mulMap' J J t.val) = 0
     rw [LinearMap.mem_ker.1 t.property, map_zero]
-  change (j : (standardResolution A B).left.obj n) • t.val = 0
+  change (j : (CommAlgCat.standardResolution A B).left.obj n) • t.val = 0
   rw [key, hμ, TensorProduct.tmul_zero]
 
 /-- A simplicial operator of `𝒥 ⊗_𝒪 𝒥` preserves the kernel of the multiplication. -/
 theorem map_mem_ker_mulMap' {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m)
     (x : (idealTensorIdeal.{u, v} A B).obj n)
     (hx : x ∈ LinearMap.ker
-      (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n))) :
+      (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n))) :
     (idealTensorIdeal.{u, v} A B).map f x ∈
-      LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B m) (augmentationIdeal A B m)) := by
+      LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B m) (CommAlgCat.augmentationIdeal A B m)) := by
   rw [LinearMap.mem_ker] at hx ⊢
   have h := (idealMulHom.{u, v} A B).naturality f x
   change Submodule.mulMap' _ _ _ = _ at h
@@ -132,40 +132,40 @@ theorem map_mem_ker_mulMap' {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m)
 /-- The term of `Tor₁^𝒪(𝒥, B̲)` in degree `n`, `ker(Jₙ ⊗_{Pₙ} Jₙ → Jₙ²)`, to be read as a
 `B`-module: `Jₙ` annihilates it, so it is a module over `Pₙ/Jₙ = B`. -/
 def TorOneTerm (n : SimplexCategoryᵒᵖ) : Type (max u v) :=
-  ↥(LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n)))
+  ↥(LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n)))
 
 /-- The identification of `TorOneTerm` with the kernel. -/
 def torOneTermEquiv (n : SimplexCategoryᵒᵖ) : TorOneTerm.{u, v} A B n ≃
-    ↥(LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n))) :=
+    ↥(LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n))) :=
   Equiv.refl _
 
 /-- `Tor₁^{Pₙ}(Jₙ, B)` is an abelian group. -/
 instance (n : SimplexCategoryᵒᵖ) : AddCommGroup (TorOneTerm.{u, v} A B n) :=
   inferInstanceAs (AddCommGroup
-    ↥(LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n))))
+    ↥(LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n))))
 
 /-- `Pₙ/Jₙ ≅ B`. -/
 abbrev quotientAugmentationEquiv (n : SimplexCategoryᵒᵖ) :
-    ((standardResolution A B).left.obj n ⧸ augmentationIdeal A B n) ≃+* (B : Type (max u v)) :=
-  RingHom.quotientKerEquivOfSurjective (f := ((standardResolution A B).hom.app n).hom.toRingHom)
+    ((CommAlgCat.standardResolution A B).left.obj n ⧸ CommAlgCat.augmentationIdeal A B n) ≃+* (B : Type (max u v)) :=
+  RingHom.quotientKerEquivOfSurjective (f := ((CommAlgCat.standardResolution A B).hom.app n).hom.toRingHom)
     (surjective_standardResolutionAugmentationHom.{u, v} A B n)
 
 /-- `Tor₁^{Pₙ}(Jₙ, B)` is a `B`-module: `Jₙ` annihilates it, and `B = Pₙ/Jₙ`. -/
 instance (n : SimplexCategoryᵒᵖ) : Module (B : Type (max u v)) (TorOneTerm.{u, v} A B n) :=
   letI := (isTorsionBySet_torOne.{u, v} A B n).module
   Module.compHom
-    ↥(LinearMap.ker (Submodule.mulMap' (augmentationIdeal A B n) (augmentationIdeal A B n)))
+    ↥(LinearMap.ker (Submodule.mulMap' (CommAlgCat.augmentationIdeal A B n) (CommAlgCat.augmentationIdeal A B n)))
     (quotientAugmentationEquiv.{u, v} A B n).symm.toRingHom
 
 /-- `b ∈ B` acts on `Tor₁^{Pₙ}(Jₙ, B)` as any of its lifts `p ∈ Pₙ`. -/
 theorem torOneTermEquiv_smul (n : SimplexCategoryᵒᵖ) (b : (B : Type (max u v)))
-    (p : (standardResolution A B).left.obj n)
-    (hp : standardResolutionAugmentationHom.{u, v} A B n p = b)
+    (p : (CommAlgCat.standardResolution A B).left.obj n)
+    (hp : CommAlgCat.standardResolutionAugmentationHom.{u, v} A B n p = b)
     (t : TorOneTerm.{u, v} A B n) :
     torOneTermEquiv.{u, v} A B n (b • t) = p • torOneTermEquiv.{u, v} A B n t := by
   let := (isTorsionBySet_torOne.{u, v} A B n).module
   have he : (quotientAugmentationEquiv.{u, v} A B n).symm b =
-      Ideal.Quotient.mk (augmentationIdeal A B n) p := by
+      Ideal.Quotient.mk (CommAlgCat.augmentationIdeal A B n) p := by
     rw [RingEquiv.symm_apply_eq]
     exact hp.symm
   have h : torOneTermEquiv.{u, v} A B n (b • t) =
@@ -193,7 +193,7 @@ def torOneMapB {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) :
     (torOneTermEquiv.{u, v} A B n t).val (torOneTermEquiv.{u, v} A B n t').val)
   map_smul' b t := by
     obtain ⟨p, hp⟩ := surjective_standardResolutionAugmentationHom.{u, v} A B n b
-    have h2 := torOneTermEquiv_smul.{u, v} A B m b (((standardResolution A B).left.map f).hom p)
+    have h2 := torOneTermEquiv_smul.{u, v} A B m b (((CommAlgCat.standardResolution A B).left.map f).hom p)
       ((standardResolutionAugmentationHom_map.{u, v} A B f p).trans hp)
       (torOneMapFun.{u, v} A B f t)
     apply (torOneTermEquiv.{u, v} A B m).injective
@@ -222,11 +222,11 @@ abbrev torOneMooreComplexB : ChainComplex (ModuleCat.{max u v} B) ℕ :=
 /-! ### The two short exact sequences over `P₀` -/
 
 /-- The term `P₀` of the standard resolution. -/
-abbrev resolutionZero : Type (max u v) := (standardResolution A B).left.obj (op ⦋0⦌)
+abbrev resolutionZero : Type (max u v) := (CommAlgCat.standardResolution A B).left.obj (op ⦋0⦌)
 
 /-- The augmentation `P₀ → B`; it is surjective. -/
 abbrev augmentationZero : resolutionZero.{u, v} A B →+* (B : Type (max u v)) :=
-  standardResolutionAugmentationHom.{u, v} A B (op ⦋0⦌)
+  CommAlgCat.standardResolutionAugmentationHom.{u, v} A B (op ⦋0⦌)
 
 /-- `B`-modules read as `P₀`-modules. -/
 abbrev restrictZero : ModuleCat.{max u v} B ⥤ ModuleCat.{max u v} (resolutionZero.{u, v} A B) :=
@@ -305,7 +305,7 @@ def idealToConormalZeroApp (n : SimplexCategoryᵒᵖ) :
       (degenerateMap _ n r)
       ((augmentationIdealModule.{u, v} A B).objZeroEquiv n x : (conormalExtension.{u, v} A B n).ker)
     refine h1.trans ?_
-    change (standardResolutionAugmentationHom.{u, v} A B n (degenerateMap _ n r) •
+    change (CommAlgCat.standardResolutionAugmentationHom.{u, v} A B n (degenerateMap _ n r) •
         Algebra.Extension.Cotangent.mk (P := conormalExtension.{u, v} A B n)
           ((augmentationIdealModule.{u, v} A B).objZeroEquiv n x) :
           (conormalExtension.{u, v} A B n).Cotangent) =
@@ -350,7 +350,7 @@ theorem conormalShortComplexZero_shortExact_app (n : SimplexCategoryᵒᵖ) :
     have hy : Algebra.Extension.Cotangent.mk y = 0 := hx
     have hx' := (Algebra.Extension.Cotangent.mk_eq_zero_iff y).1 hy
     rw [sq] at hx'
-    exact ⟨(⟨y.val, hx'⟩ : ↥(augmentationIdeal A B n * augmentationIdeal A B n)), rfl⟩
+    exact ⟨(⟨y.val, hx'⟩ : ↥(CommAlgCat.augmentationIdeal A B n * CommAlgCat.augmentationIdeal A B n)), rfl⟩
   mono_f := (ModuleCat.mono_iff_injective _).2 fun x y h =>
     Subtype.ext (congrArg Subtype.val h :)
   epi_g := (ModuleCat.epi_iff_surjective _).2 Algebra.Extension.Cotangent.mk_surjective
@@ -453,7 +453,7 @@ right-hand side is `H₀` of the Moore complex of the simplicial `B`-module
 `Stacks.Cotangent.isoOfRestrictScalarsIso`. -/
 @[stacks 09D5 "H₂(L_{B/A}) = H₀(C_{B/A}, Tor₁^𝒪(𝒥, B̲)), an isomorphism of B-modules"]
 def cotangentComplexHomologyTwoLinearIsoTorOne :
-    (cotangentComplex A B).homology (-2) ≅ (torOneMooreComplexB.{u, v} A B).homology 0 :=
+    (CommAlgCat.cotangentComplex A B).homology (-2) ≅ (torOneMooreComplexB.{u, v} A B).homology 0 :=
   isoOfRestrictScalarsIso.{max u v} (augmentationZero.{u, v} A B)
     (surjective_standardResolutionAugmentationHom.{u, v} A B (op ⦋0⦌))
     ((restrictZero.{u, v} A B).mapIso (cotangentComplexHomologyTwoIsoConormal.{u, v} A B) ≪≫

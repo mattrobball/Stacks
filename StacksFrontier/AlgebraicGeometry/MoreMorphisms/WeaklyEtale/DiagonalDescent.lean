@@ -24,20 +24,22 @@ The relative diagonals are `CategoryTheory.Limits.pullback.diagonal`.
 * [Stacks Project, Tag 094V](https://stacks.math.columbia.edu/tag/094V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness of the relative diagonal descends along a surjective flat morphism. -/
 @[stacks 094V]
-theorem flat_diagonal_of_surjective_flat {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Flat f] [Surjective f]
-    [Flat (pullback.diagonal (f ≫ g))] :
-    Flat (pullback.diagonal g) := by
+theorem flat_diagonal_of_surjective_flat {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.Flat (pullback.diagonal (f ≫ g))] :
+    AlgebraicGeometry.Flat (pullback.diagonal g) := by
   let a : pullback (f ≫ g) (f ≫ g) ⟶ pullback g (f ≫ g) :=
     pullback.lift (pullback.fst (f ≫ g) (f ≫ g) ≫ f)
       (pullback.snd (f ≫ g) (f ≫ g)) (by
@@ -94,15 +96,15 @@ theorem flat_diagonal_of_surjective_flat {X Y Z : Scheme.{u}}
           · simpa [liftB_snd] using hm₁)
   have hsqB : IsPullback (pullback.snd g (f ≫ g)) b f
       (pullback.snd g g) := IsPullback.of_isLimit hlimB
-  have : Flat a := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqA inferInstance
-  have : Flat b := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqB inferInstance
+  have : AlgebraicGeometry.Flat a := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqA inferInstance
+  have : AlgebraicGeometry.Flat b := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqB inferInstance
   have heq : pullback.diagonal (f ≫ g) ≫ a ≫ b = f ≫ pullback.diagonal g := by
     apply pullback.hom_ext
     · simp [Category.assoc, hb₁, ha₁]
     · simp only [Category.assoc, hb₂]
       rw [← Category.assoc a (pullback.snd g (f ≫ g)) f, ha₂]
       simp
-  have : Flat (f ≫ pullback.diagonal g) := by
+  have : AlgebraicGeometry.Flat (f ≫ pullback.diagonal g) := by
     rw [← heq]
     infer_instance
   exact flat_of_comp_of_surjective_flat f (pullback.diagonal g)
@@ -110,3 +112,4 @@ theorem flat_diagonal_of_surjective_flat {X Y Z : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -109,11 +109,13 @@ is faithful but not full, so neither is formal.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -134,19 +136,19 @@ change `G ×_T V ⟶ V` of `w` are a topological invariant,
   sga "3 X 2.0" "full faithfulness",
   sga "3 XI 1.1" "partial",
   sga "4 XII 6.13" "special case"]
-theorem existsUnique_hom_of_isThickening_of_etale {U V T G : Scheme.{u}} (i : U ⟶ V)
-    (hi : Stacks.Thickenings.IsThickening i) {v : V ⟶ T} {w : G ⟶ T} (hw : Etale w)
+theorem existsUnique_hom_of_isThickening_of_etale {U V T G : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ V)
+    (hi : Stacks.Thickenings.IsThickening i) {v : V ⟶ T} {w : G ⟶ T} (hw : AlgebraicGeometry.Etale w)
     (d : U ⟶ G) (hd : d ≫ w = i ≫ v) :
     ∃! α : V ⟶ G, i ≫ α = d ∧ α ≫ w = v := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion i := hi.1
   have : UniversalHomeomorphism i :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i hi.2
-  have : Etale w := hw
-  have : Etale (pullback.snd w v) :=
+  have : AlgebraicGeometry.Etale w := hw
+  have : AlgebraicGeometry.Etale (pullback.snd w v) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback w v) ‹Etale w›
+      (IsPullback.of_hasPullback w v) ‹AlgebraicGeometry.Etale w›
   have hlift : d ≫ w = i ≫ v := hd
-  set σ' : U ⟶ pullback w v := pullback.lift d i hlift with hσ'
+  set σ' : U ⟶ Limits.pullback w v := pullback.lift d i hlift with hσ'
   have hσ'snd : σ' ≫ pullback.snd w v = i := pullback.lift_snd _ _ _
   have hσ'fst : σ' ≫ pullback.fst w v = d := pullback.lift_fst _ _ _
   obtain ⟨σ, ⟨hσ₁, hσ₂⟩, hσuniq⟩ :=
@@ -164,7 +166,7 @@ theorem existsUnique_hom_of_isThickening_of_etale {U V T G : Scheme.{u}} (i : U 
 
 /-- Auxiliary form of `AlgebraicGeometry.FormalSpace.exists_siteHom_of_comp_eq`, needed before
 the variables of the next section are in scope. -/
-private theorem exists_siteHom_of_comp_eq_aux (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_siteHom_of_comp_eq_aux (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y T : BigFppfOver B S hS} (t : X ⟶ T) (s : Y ⟶ T)
     (φ : (BigFppfOver.toScheme B S hS).obj X ⟶ (BigFppfOver.toScheme B S hS).obj Y)
     (hφ : φ ≫ (BigFppfOver.toScheme B S hS).map s = (BigFppfOver.toScheme B S hS).map t) :
@@ -182,10 +184,10 @@ big fppf category over `S`: the extension exists in the category because it comm
 structure morphisms to `S`, these being the composites through `T`, and it is unique there
 because the functor to schemes is faithful. -/
 @[sga "1 I 5.6" "special case"]
-theorem existsUnique_siteHom_of_isThickening_of_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem existsUnique_siteHom_of_isThickening_of_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U V T G : BigFppfOver B S hS} (i : U ⟶ V)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    {v : V ⟶ T} {w : G ⟶ T} (hw : Etale ((BigFppfOver.toScheme B S hS).map w))
+    {v : V ⟶ T} {w : G ⟶ T} (hw : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w))
     (d : U ⟶ G) (hd : d ≫ w = i ≫ v) :
     ∃! α : V ⟶ G, i ≫ α = d ∧ α ≫ w = v := by
   have hinj : ∀ {X Y : BigFppfOver B S hS} {ψ₁ ψ₂ : X ⟶ Y},
@@ -208,7 +210,7 @@ theorem existsUnique_siteHom_of_isThickening_of_etale (B : BigFppfSite.{u}) (S :
 
 /-! ### Recognizing morphisms and cartesian squares of the site among schemes -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor from the big fppf category over `S` to schemes is faithful: it is the forgetful
 functor of an over category followed by the inclusion of a full subcategory of schemes. -/
@@ -245,11 +247,11 @@ structure EtaleLiftData (Λ : Type (u + 1)) [Preorder Λ] where
   /-- The object to be lifted. -/
   src : BigFppfOver B S hS
   /-- Its underlying scheme is affine. -/
-  srcAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj src)
+  srcAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj src)
   /-- Its structure morphism to the stage at `bot`. -/
   srcProj : src ⟶ stages.obj bot
   /-- That morphism is étale. -/
-  srcEtale : Etale ((BigFppfOver.toScheme B S hS).map srcProj)
+  srcEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map srcProj)
 
 variable {Λ : Type (u + 1)} [Preorder Λ]
 
@@ -260,11 +262,11 @@ structure StageLift (d : EtaleLiftData B S hS Λ) (μ : Λ) where
   /-- The lifted object of the site. -/
   obj : BigFppfOver B S hS
   /-- Its underlying scheme is affine. -/
-  isAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
+  isAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
   /-- Its structure morphism to the stage at `μ`. -/
   proj : obj ⟶ d.stages.obj μ
   /-- That morphism is étale. -/
-  etale : Etale ((BigFppfOver.toScheme B S hS).map proj)
+  etale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map proj)
   /-- The morphism from `d.src`. -/
   base : d.src ⟶ obj
   /-- The square over the thickening of stages is cartesian. -/
@@ -411,12 +413,12 @@ noncomputable def etaleLiftDiagramHom : etaleLiftSiteDiagram B S hS d ⟶ d.stag
 
 /-- Each component of the morphism to the diagram of stages is étale. -/
 theorem etale_etaleLiftDiagramHom_app (μ : Λ) :
-    Etale ((BigFppfOver.toScheme B S hS).map ((etaleLiftDiagramHom B S hS d).app μ)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((etaleLiftDiagramHom B S hS d).app μ)) :=
   (stageLift B S hS d μ).etale
 
 /-- Each object of the diagram of lifts is affine. -/
 theorem isAffine_etaleLiftSiteDiagram_obj (μ : Λ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((etaleLiftSiteDiagram B S hS d).obj μ)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((etaleLiftSiteDiagram B S hS d).obj μ)) :=
   (stageLift B S hS d μ).isAffine
 
 /-- The square over the thickening from the stage at `d.bot` to the stage at `μ` is cartesian:
@@ -428,8 +430,8 @@ theorem isPullback_etaleLiftDiagram_base (μ : Λ) :
 
 /-- A self-map of `V` over `T` that is the identity on a thickening `i : U ⟶ V` is the identity,
 when `V` is étale over `T`. -/
-private theorem eq_id_of_isThickening_of_etale {U V T : Scheme.{u}} (i : U ⟶ V)
-    (hi : Stacks.Thickenings.IsThickening i) {v : V ⟶ T} (hv : Etale v) (e : V ⟶ V)
+private theorem eq_id_of_isThickening_of_etale {U V T : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ V)
+    (hi : Stacks.Thickenings.IsThickening i) {v : V ⟶ T} (hv : AlgebraicGeometry.Etale v) (e : V ⟶ V)
     (he₁ : i ≫ e = i) (he₂ : e ≫ v = v) : e = 𝟙 V :=
   (existsUnique_hom_of_isThickening_of_etale i hi hv i rfl).unique ⟨he₁, he₂⟩
     ⟨Category.comp_id _, Category.id_comp _⟩
@@ -450,7 +452,7 @@ theorem isPullback_etaleLiftDiagram {μ ν : Λ} (g : μ ⟶ ν) :
   set A := (BigFppfOver.toScheme B S hS).map (stageLift B S hS d ν).proj with hA
   set Gg := (BigFppfOver.toScheme B S hS).map (d.stages.map g) with hGg
   set t := IsPullback.of_hasPullback A Gg with ht
-  have hsndEtale : Etale (pullback.snd A Gg) :=
+  have hsndEtale : AlgebraicGeometry.Etale (pullback.snd A Gg) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback t (stageLift B S hS d ν).etale
   -- `d.src` is the fibre product of the lift at `ν` with the stage at `d.bot`; factoring that
   -- through the stage at `μ` exhibits it as a thickening of the fibre product.
@@ -483,7 +485,7 @@ theorem isPullback_etaleLiftDiagram {μ ν : Λ} (g : μ ⟶ ν) :
       = (BigFppfOver.toScheme B S hS).map (stageLiftTransition B S hS d g) := t.lift_fst _ _ _
   have hcsnd : c ≫ pullback.snd A Gg
       = (BigFppfOver.toScheme B S hS).map (stageLift B S hS d μ).proj := t.lift_snd _ _ _
-  have hPμetale : Etale ((BigFppfOver.toScheme B S hS).map (stageLift B S hS d μ).proj) :=
+  have hPμetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (stageLift B S hS d μ).proj) :=
     (stageLift B S hS d μ).etale
   have hbaseμthick : Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B S hS).map (stageLift B S hS d μ).base) :=
@@ -546,7 +548,7 @@ variable (d : EtaleLiftData B S hS Λ)
 /-- **The diagram of lifts, as a diagram of fppf sheaves over `S`.** This is the shape in which
 the chart hypotheses of Stacks 0GVN are stated. -/
 noncomputable abbrev etaleLiftSheafDiagram : Λ ⥤ FppfSheaf B S hS :=
-  etaleLiftSiteDiagram B S hS d ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  etaleLiftSiteDiagram B S hS d ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
 
 /-- Each object of the sheaf diagram of lifts is an affine formal algebraic space: it is the
 sheaf represented by an affine object of the site. This is the hypothesis `hGaff` of Stacks
@@ -559,13 +561,13 @@ theorem isAffineFormalAlgebraicSpace_etaleLiftSheafDiagram_obj (μ : Λ) :
 relative form along the sheafified Yoneda embedding. This is the hypothesis `hGthick` of
 Stacks 0GVN. -/
 theorem relative_isThickening_etaleLiftSheafDiagram_map {μ ν : Λ} (g : μ ⟶ ν) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
       ((etaleLiftSheafDiagram B S hS d).map g) := by
   let : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X₁ X₂ Y₂ X₃ f g f' g' hs hg
@@ -573,11 +575,12 @@ theorem relative_isThickening_etaleLiftSheafDiagram_map {μ ν : Λ} (g : μ ⟶
       (hs.map (BigFppfOver.toScheme B S hS)) hg
   let : HasPullbacks (BigFppfOver B S hS) := inferInstance
   let : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) := by
-    dsimp only [Sheaf.sheafifiedYoneda]
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) := by
+    dsimp only [CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   exact MorphismProperty.relative_map (isThickening_etaleLiftSiteDiagram_map B S hS d g)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

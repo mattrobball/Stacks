@@ -13,4 +13,4 @@ admissibility statements of [Stacks, Tag 0H0P] consume it.
 
 public section
 
-attribute [instance] DerivedCategoryB.isClosedUnderIsomorphisms_derivedCategoryB
+attribute [instance] Stacks.DerivedCategoryB.isClosedUnderIsomorphisms_derivedCategoryB

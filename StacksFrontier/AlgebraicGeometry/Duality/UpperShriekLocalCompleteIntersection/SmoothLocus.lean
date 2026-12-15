@@ -30,9 +30,9 @@ points of `f` (`Stacks.Duality.SmoothLocus.exists_map_exteriorPower_isIso_of_smo
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ theorem exists_smooth_of_smoothAt {X Y : Scheme.{u}} {f : X ⟶ Y} {x : X}
 
 /-- A morphism smooth at `x` is Koszul at `x`. -/
 theorem koszulAt_of_smoothAt {X Y : Scheme.{u}} {f : X ⟶ Y} [LocallyOfFiniteType f] {x : X}
-    (h : InfinitesimalLifting.SmoothAt f x) : KoszulAt f x := by
+    (h : InfinitesimalLifting.SmoothAt f x) : AlgebraicGeometry.KoszulAt f x := by
   obtain ⟨V, hxV, hV⟩ := exists_smooth_of_smoothAt h
   exact ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType f x, V, hxV, V.toScheme, 𝟙 _,
     V.ι ≫ f, inferInstance,
@@ -104,17 +104,17 @@ theorem topologicalKrullDimAt_fiber_eq_of_smoothAt {X Y : Scheme.{u}} (f : X ⟶
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (r : WithBot ℕ∞) := by
   obtain ⟨V, hxV, hsm⟩ := exists_smooth_of_smoothAt hx
   let h := V.ι ≫ f
-  have hCM := isCohenMacaulay_fiber_of_smooth h
-  let t := relativeDimensionFunction h hCM ⟨x, hxV⟩
-  let D := relativeDimensionOpen h hCM t
+  have hCM := AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth h
+  let t := AlgebraicGeometry.relativeDimensionFunction h hCM ⟨x, hxV⟩
+  let D := AlgebraicGeometry.relativeDimensionOpen h hCM t
   obtain ⟨ξ, hξc, hξx, hξmax⟩ := exists_generic_specializes x
   obtain ⟨ξ', hξ'D, hξ'⟩ : ξ ∈ V.ι ''ᵁ D := hξx.mem_open (V.ι ''ᵁ D).isOpen
-    ⟨_, (mem_relativeDimensionOpen h hCM t ⟨x, hxV⟩).2 rfl, rfl⟩
+    ⟨_, (AlgebraicGeometry.mem_relativeDimensionOpen h hCM t ⟨x, hxV⟩).2 rfl, rfl⟩
   have hmax' : ∀ y : V.toScheme, y ⤳ ξ' → y = ξ' := fun y hy =>
     V.ι.isOpenEmbedding.injective ((hξmax _ (hξ' ▸ hy.map V.ι.continuous)).trans hξ'.symm)
-  have h02FX := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg h ξ'
-  rw [ringKrullDim_stalk_fiber_eq_zero h ξ' hmax', zero_add, relativeDimensionFunction_apply h hCM,
-    (mem_relativeDimensionOpen h hCM t ξ').1 hξ'D] at h02FX
+  have h02FX := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg h ξ'
+  rw [ringKrullDim_stalk_fiber_eq_zero h ξ' hmax', zero_add, AlgebraicGeometry.relativeDimensionFunction_apply h hCM,
+    (AlgebraicGeometry.mem_relativeDimensionOpen h hCM t ξ').1 hξ'D] at h02FX
   have htrξ : Stacks.Chow.residueTrdeg h ξ' = (r : Cardinal) := by
     rw [Stacks.Chow.residueTrdeg_of_surjective_residueFieldMap_comp V.ι f ξ'
       (ConcreteCategory.bijective_of_isIso (V.ι.residueFieldMap ξ')).2]
@@ -122,10 +122,10 @@ theorem topologicalKrullDimAt_fiber_eq_of_smoothAt {X Y : Scheme.{u}} (f : X ⟶
   change ((t : ℕ) : WithBot ℕ∞) = (Cardinal.toENat (Stacks.Chow.residueTrdeg h ξ') : WithBot ℕ∞)
     at h02FX
   rw [htrξ, Cardinal.toENat_nat] at h02FX
-  have hsq := fiberDimensionAt_eq_of_open_square V.ι f h (𝟙 Y) (Category.comp_id _).symm ⟨x, hxV⟩
+  have hsq := AlgebraicGeometry.fiberDimensionAt_eq_of_open_square V.ι f h (𝟙 Y) (Category.comp_id _).symm ⟨x, hxV⟩
   change _ = topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) at hsq
   rw [← hsq]
-  refine (relativeDimensionFunction_apply h hCM _).trans ?_
+  refine (AlgebraicGeometry.relativeDimensionFunction_apply h hCM _).trans ?_
   exact_mod_cast h02FX
 
 /-- **The rank of `Ω` at a point of a smooth composite through an immersion.** If `i ≫ p` is
@@ -134,21 +134,21 @@ fibre dimension of `i ≫ p` is `d - c`. -/
 theorem sub_eq_topologicalKrullDimAt_fiber {Z P S : Scheme.{u}} (i : Z ⟶ P) [IsImmersion i]
     (p : P ⟶ S) [IsLocallyNoetherian S] [Smooth p] [Smooth (i ≫ p)] (c d : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat
+      (R := CategoryTheory.Sheaf.toRingCat
         (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
         Z.toLocallyRingedSpace.toRingedSpace.sheaf)
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf i : Z.Modules) c]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat
+      (R := CategoryTheory.Sheaf.toRingCat
         (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
         Z.toLocallyRingedSpace.toRingedSpace.sheaf)
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) d] (z : Z) :
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) d] (z : Z) :
     c ≤ d ∧ (((d - c : ℕ) : ℕ) : WithBot ℕ∞) = topologicalKrullDimAt ((i ≫ p).fiber ((i ≫ p) z))
       ((i ≫ p).asFiber z) := by
   obtain ⟨hcd, ⟨b⟩⟩ := (Stacks.ConormalSequenceRight.smoothAt_iff_nonempty_basis i p c d z).1
     (InfinitesimalLifting.smoothAt_of_smooth _ z)
   refine ⟨hcd, ?_⟩
-  rw [← finrank_stalk_relativeDifferentials_eq_fiberDimensionAt]
+  rw [← AlgebraicGeometry.finrank_stalk_relativeDifferentials_eq_fiberDimensionAt]
   have : Nontrivial ↑(TopCat.Presheaf.stalk Z.toLocallyRingedSpace.toRingedSpace.sheaf.obj z) :=
     (Z.toLocallyRingedSpace.isLocalRing z).toNontrivial
   exact congrArg (fun n : ℕ => ((n : ℕ∞) : WithBot ℕ∞))
@@ -157,13 +157,13 @@ theorem sub_eq_topologicalKrullDimAt_fiber {Z P S : Scheme.{u}} (i : Z ⟶ P) [I
 open ClosedOpenProperFactorization in
 /-- **On a piece of [Stacks, Tag 0E9Z], the exponent at a smooth point is the transcendence
 degree at the generic points.** -/
-theorem sub_eq_of_smoothAt {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+theorem sub_eq_of_smoothAt {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
     {P : Scheme.{u}} (ι : X.left ⟶ P) [IsImmersion ι] (g : P ⟶ Y.left) [Smooth g] [IsProper g]
     (hfac : ι ≫ g = f.left) (d : ℕ) (O : P.Opens) (hOd : O ≤ dimensionOpen g d)
     (hOc : O ≤ ι.coborderRange)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf ι)] (m : ℕ)
-    (hm : ∀ x ∈ ι ⁻¹ᵁ O, Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m)
+    (hm : ∀ x ∈ ι ⁻¹ᵁ O, AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m)
     (r : ℕ) (htr : ∀ ξ : X.left, closure {ξ} ∈ irreducibleComponents X.left →
       Stacks.Chow.residueTrdeg f.left ξ = (r : Cardinal))
     {x : X.left} (hxO : x ∈ ι ⁻¹ᵁ O) (hx : InfinitesimalLifting.SmoothAt f.left x) :
@@ -188,7 +188,7 @@ theorem sub_eq_of_smoothAt {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : 
     isFiniteLocallyFreeOfRank_pieceImmersion ι g d O' hOd' hOc' m
       (fun y hy => hm y hy.1)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
         ↥(ι ⁻¹ᵁ O').toScheme.toLocallyRingedSpace.toRingedSpace.carrier)
         (ι ⁻¹ᵁ O').toScheme.toLocallyRingedSpace.toRingedSpace.sheaf)
       (conormalModules (pieceOpen g d O') i) m := ‹_›
@@ -202,7 +202,7 @@ theorem sub_eq_of_smoothAt {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : 
     infer_instance
   obtain ⟨hmd, heq⟩ := sub_eq_topologicalKrullDimAt_fiber (i ≫ (pieceOpen g d O').ι)
     ((dimensionOpen g d).ι ≫ g) m d ⟨x, hxO'⟩
-  have hsq := fiberDimensionAt_eq_of_open_square (ι ⁻¹ᵁ O').ι f.left
+  have hsq := AlgebraicGeometry.fiberDimensionAt_eq_of_open_square (ι ⁻¹ᵁ O').ι f.left
     ((i ≫ (pieceOpen g d O').ι) ≫ (dimensionOpen g d).ι ≫ g) (𝟙 _)
     (by rw [hfac', Category.comp_id]) ⟨x, hxO'⟩
   change _ = topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) at hsq
@@ -211,9 +211,9 @@ theorem sub_eq_of_smoothAt {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : 
   omega
 
 /-- The cohomology sheaves of `f^!𝒪_Y` are coherent. -/
-theorem isCoherent_upperShriekHomology {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S}
-    (f : X ⟶ Y) (j : CompactificationOf (Over.mk f.left)) (k : ℤ) :
-    _root_.SheafOfModules.IsCoherent (ClosedOpenProperFactorization.upperShriekHomology f j k) := by
+theorem isCoherent_upperShriekHomology {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
+    (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (k : ℤ) :
+    Root.SheafOfModules.IsCoherent (ClosedOpenProperFactorization.upperShriekHomology f j k) := by
   have : AlgebraicGeometry.IsNoetherian X.left := ⟨⟩
   refine isCoherent_homology_of_finiteTildeModels (fun x => ?_) k
   obtain ⟨U, hU, V, hV, hUV, hxU, -, p, ⟨e⟩⟩ := exists_chart_of_upperShriekStructureSheafCharts f j
@@ -255,8 +255,8 @@ def presheafStalkLinearEquivSchemeStalk {Z : Scheme.{u}} (F : Z.Modules) (z : Z)
 /-- **The depth of `ω_{X/Y}` at a point of dimension at least two.** Under the hypotheses of
 [Stacks, Tag 0E9V], at a point `x` with `dim 𝒪_{X,x} ≥ 2` the stalk of `H^{-r}(f^!𝒪_Y)` has depth
 at least two (it is `⊤` when the stalk vanishes). -/
-theorem two_le_depth_stalk_upperShriekHomology {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S}
-    (f : X ⟶ Y) (j : CompactificationOf (Over.mk f.left)) (r : ℕ) (x : X.left)
+theorem two_le_depth_stalk_upperShriekHomology {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
+    (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (r : ℕ) (x : X.left)
     (hCM : IsCohenMacaulayLocalRing (Y.left.presheaf.stalk (f.left.base x)))
     (htrdeg : ∀ ξ : X.left, closure {ξ} ∈ irreducibleComponents X.left → x ∈ closure {ξ} →
       Stacks.Chow.residueTrdeg f.left ξ ≤ (r : Cardinal))
@@ -342,7 +342,7 @@ theorem isIso_stalkAb_restrictFunctor_map_iff {Z : Scheme.{u}} (U : Z.Opens) {A 
 /-- **Maps glue along a partition into open subschemes.** For pairwise disjoint opens covering
 `Z`, maps given on each of them are the restrictions of one map. -/
 theorem exists_hom_restrict_eq_of_pairwise_disjoint {Z : Scheme.{u}} {ι : Type u}
-    (V : ι → Z.Opens) (hV : ⨆ i, V i = ⊤) (hd : Pairwise (Function.onFun Disjoint V))
+    (V : ι → Z.Opens) (hV : ⨆ i, V i = ⊤) (hd : _root_.Pairwise (Function.onFun Disjoint V))
     {A B : Z.Modules}
     (ψ : ∀ i, (Scheme.Modules.restrictFunctor (V i).ι).obj A ⟶
       (Scheme.Modules.restrictFunctor (V i).ι).obj B) :
@@ -406,19 +406,19 @@ property of [Stacks, Tag 0E9V] does not give this alone, and it is proved as
 `min(2, dim 𝒪_{X,x}) ≤ depth(ω_{X/Y,x})`
 (`Stacks.Duality.min_two_ringKrullDim_le_moduleDepth_modulesStalk_homology_upperShriek`). -/
 @[stacks 0EA0]
-theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y) (r : ℕ) (hY : AlgebraicGeometry.IsCohenMacaulay Y.left)
+theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (r : ℕ) (hY : AlgebraicGeometry.IsCohenMacaulay Y.left)
     {P : Scheme.{u}} (ι : X.left ⟶ P) [IsImmersion ι] (g : P ⟶ Y.left) [Smooth g] [IsProper g]
     (hfac : ι ≫ g = f.left)
-    (hK : ∀ x : X.left, ringKrullDim (X.left.presheaf.stalk x) ≤ 1 → KoszulAt f.left x)
+    (hK : ∀ x : X.left, ringKrullDim (X.left.presheaf.stalk x) ≤ 1 → AlgebraicGeometry.KoszulAt f.left x)
     (htr : ∀ ξ : X.left, closure {ξ} ∈ irreducibleComponents X.left →
       Stacks.Chow.residueTrdeg f.left ξ = (r : Cardinal))
-    (j : CompactificationOf (Over.mk f.left)) :
-    ∃ φ : Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) (r : ℤ) ⟶
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
+    ∃ φ : AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) (r : ℤ) ⟶
         upperShriekHomology f j (-(r : ℤ)),
       ∀ x : X.left, InfinitesimalLifting.SmoothAt f.left x →
         IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-          (Sheaf.toRingCat (Opens.grothendieckTopology
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
             ↥X.left.toLocallyRingedSpace.toRingedSpace.carrier)
             X.left.toLocallyRingedSpace.toRingedSpace.sheaf) x φ) := by
   have hXN : AlgebraicGeometry.IsNoetherian X.left := ⟨⟩
@@ -426,8 +426,8 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
       Stacks.Chow.residueTrdeg f.left ξ = (r : Cardinal) := fun ξ h =>
     htr ξ (closure_mem_irreducibleComponents h)
   -- the Koszul locus `U`, as an object of `FTS S`
-  let U : X.left.Opens := ⟨{x | KoszulAt f.left x}, isOpen_koszulAt f.left⟩
-  let XU : FTS S := FTS.mk (U.ι ≫ X.hom)
+  let U : X.left.Opens := ⟨{x | AlgebraicGeometry.KoszulAt f.left x}, AlgebraicGeometry.isOpen_koszulAt f.left⟩
+  let XU : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (U.ι ≫ X.hom)
   let jU : XU ⟶ X := MorphismProperty.Over.homMk U.ι rfl
   have : IsOpenImmersion jU.left := inferInstanceAs (IsOpenImmersion U.ι)
   let fU := jU ≫ f
@@ -436,8 +436,8 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
   have hfacU : ιU ≫ g = fU.left := by
     change (U.ι ≫ ι) ≫ g = U.ι ≫ f.left
     rw [Category.assoc, hfac]
-  have hlciU : IsLocalCompleteIntersectionMorphism fU.left := fun z =>
-    koszulAt_precomp_openImmersion f.left U.ι z z.property
+  have hlciU : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism fU.left := fun z =>
+    AlgebraicGeometry.koszulAt_precomp_openImmersion f.left U.ι z z.property
   have htrU : ∀ ξ : XU.left, closure {ξ} ∈ irreducibleComponents XU.left →
       Stacks.Chow.residueTrdeg fU.left ξ = (r : Cardinal) := fun ξ hξ => by
     let ξ' : U.toScheme := ξ
@@ -454,9 +454,9 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
   let C : XU.left.Modules := Stacks.Conormal.conormalSheaf ιU
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := XU.left.ringCatSheaf) C :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.toFiniteLocallyFree C ‹_›
-  let mf : XU.left → ℕ := Scheme.Modules.fiberRank C
-  have hmf : IsLocallyConstant mf := Scheme.Modules.isLocallyConstant_fiberRank C
-  let df : LocallyConstant P ℕ := relativeDimensionFunction g (isCohenMacaulay_fiber_of_smooth g)
+  let mf : XU.left → ℕ := AlgebraicGeometry.Scheme.Modules.fiberRank C
+  have hmf : IsLocallyConstant mf := AlgebraicGeometry.Scheme.Modules.isLocallyConstant_fiberRank C
+  let df : LocallyConstant P ℕ := AlgebraicGeometry.relativeDimensionFunction g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g)
   have hT : ∀ m : ℕ, ∃ T : P.Opens, ∀ x : XU.left, x ∈ ιU ⁻¹ᵁ T ↔ mf x = m := by
     intro m
     obtain ⟨t, ht, hts⟩ := ιU.isEmbedding.isInducing.isOpen_iff.1 (hmf.isOpen_fiber m)
@@ -467,26 +467,26 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
     intro a x
     have h2 : ιU x ∈ ιU.coborderRange := subset_coborder ⟨x, rfl⟩
     change (ιU x ∈ T a.2 ∧ ιU x ∈ dimensionOpen g a.1) ∧ ιU x ∈ ιU.coborderRange ↔ _
-    have h3 := mem_relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) a.1 (ιU x)
+    have h3 := AlgebraicGeometry.mem_relativeDimensionOpen g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g) a.1 (ιU x)
     exact ⟨fun h => ⟨(hT a.2 x).1 h.1.1, h3.1 h.1.2⟩,
       fun h => ⟨⟨(hT a.2 x).2 h.1, h3.2 h.2⟩, h2⟩⟩
   have hOd : ∀ a, O a ≤ dimensionOpen g a.1 := fun a => inf_le_left.trans inf_le_right
   have hOc : ∀ a, O a ≤ ιU.coborderRange := fun a => inf_le_right
-  have hm : ∀ a, ∀ x ∈ ιU ⁻¹ᵁ O a, Scheme.Modules.fiberRank C x = a.2 :=
+  have hm : ∀ a, ∀ x ∈ ιU ⁻¹ᵁ O a, AlgebraicGeometry.Scheme.Modules.fiberRank C x = a.2 :=
     fun a x hx => ((hmem a x).1 hx).1
   let c := j.precompOpen jU.left
   -- the maps on the pieces, with exponent `r`
   have key : ∀ (V : XU.left.Opens) (n : ℤ), n = r →
       (∃ ψ : (Scheme.Modules.restrictFunctor V.ι).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials fU.left) n) ⟶
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials fU.left) n) ⟶
         (Scheme.Modules.restrictFunctor V.ι).obj (upperShriekHomology fU c (-n)),
         ∀ y : V.toScheme, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-            (Sheaf.toRingCat (Opens.grothendieckTopology
+            (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
               ↥V.toScheme.toLocallyRingedSpace.toRingedSpace.carrier)
               V.toScheme.toLocallyRingedSpace.toRingedSpace.sheaf) y ψ) ↔
           InfinitesimalLifting.SmoothAt fU.left (V.ι y)) →
       ∃ ψ : (Scheme.Modules.restrictFunctor V.ι).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials fU.left) (r : ℤ)) ⟶
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials fU.left) (r : ℤ)) ⟶
         (Scheme.Modules.restrictFunctor V.ι).obj (upperShriekHomology fU c (-(r : ℤ))),
         ∀ y : V.toScheme, InfinitesimalLifting.SmoothAt fU.left (V.ι y) →
           IsIso ((Stacks.ConormalSequenceRight.stalkAb V.toScheme y).map ψ) := by
@@ -494,7 +494,7 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
     exact ⟨ψ, fun y hy => (isIso_stalkMap_iff_isIso_stalkAb y ψ).1 ((hψ y).2 hy)⟩
   have hψ : ∀ a : ULift.{u} (ℕ × ℕ), ∃ ψ : (Scheme.Modules.restrictFunctor
         (ιU ⁻¹ᵁ O a.down).ι).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials fU.left) (r : ℤ)) ⟶
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials fU.left) (r : ℤ)) ⟶
         (Scheme.Modules.restrictFunctor (ιU ⁻¹ᵁ O a.down).ι).obj
           (upperShriekHomology fU c (-(r : ℤ))),
         ∀ y : (ιU ⁻¹ᵁ O a.down).toScheme,
@@ -511,7 +511,7 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
   have hcover : ⨆ a : ULift.{u} (ℕ × ℕ), ιU ⁻¹ᵁ O a.down = ⊤ :=
     eq_top_iff.2 fun x _ => TopologicalSpace.Opens.mem_iSup.2
       ⟨⟨(df (ιU x), mf x)⟩, (hmem _ x).2 ⟨rfl, rfl⟩⟩
-  have hdisj : Pairwise (Function.onFun Disjoint fun a : ULift.{u} (ℕ × ℕ) => ιU ⁻¹ᵁ O a.down) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint fun a : ULift.{u} (ℕ × ℕ) => ιU ⁻¹ᵁ O a.down) := by
     intro a b hab
     refine TopologicalSpace.Opens.coe_disjoint.mp (Set.disjoint_left.2 fun x hxa hxb => hab ?_)
     obtain ⟨h1, h2⟩ := (hmem a.down x).1 hxa
@@ -553,10 +553,10 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
       have h1' : (1 : ℕ∞) < d := WithBot.coe_lt_coe.mp h1
       exact WithBot.coe_le_coe.mpr (Order.add_one_le_of_lt h1')
     exact two_le_depth_stalk_upperShriekHomology f j r x
-      (isCohenMacaulayLocalRing_stalk Y.left hY _)
+      (AlgebraicGeometry.isCohenMacaulayLocalRing_stalk Y.left hY _)
       (fun ξ hξ _ => (htr ξ hξ).le) h2
   have := isCoherent_upperShriekHomology f j (-(r : ℤ))
-  have hunit := isIso_unit_restrict_pushforward_of_depth_ge_two X.left
+  have hunit := AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X.left
     (upperShriekHomology f j (-(r : ℤ))) U hdepth
   obtain ⟨φ, hφ⟩ := exists_hom_restrict_eq_of_isIso_unit U hunit Ψ
   refine ⟨φ, fun x hx => ?_⟩

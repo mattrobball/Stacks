@@ -31,9 +31,10 @@ cohomology functors, which it also intertwines (`modelHomologyFunctorIso`).
 * [Stacks Project, Tag 0A5S](https://stacks.math.columbia.edu/tag/0A5S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory StacksDraft.DerivedModel
+open _root_.CategoryTheory StacksDraft.DerivedModel
 
 universe u v w z
 
@@ -124,3 +125,4 @@ theorem exists_isDualizingComplex_iff_of_models :
 end Dualizing
 
 end
+end Stacks

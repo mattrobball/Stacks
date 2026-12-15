@@ -73,13 +73,15 @@ immersion with reduced source, and that is enough: a reduced open subscheme of
   reduction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base change of a smooth curve along an extension of the ground field -/
 
@@ -88,17 +90,17 @@ ground field is again a curve.** It is smooth over the larger field, hence regul
 reduced; it is irreducible because the curve is geometrically irreducible; and its dimension is
 unchanged, which is the dimension clause of [Stacks, Tag 0BY9]. -/
 public theorem isCurve_pullback_snd_of_smooth (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [GeometricallyIrreducible f]
-    [Smooth f] :
-    IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have hreg : IsRegular (pullback f g : Scheme.{u}) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    [AlgebraicGeometry.Smooth f] :
+    IsCurve K (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have hreg : IsRegular (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     isRegular_of_smooth_over_field (pullback.snd f g)
-  have : IsNormal (pullback f g : Scheme.{u}) := isNormal_of_isRegular _ hreg
-  have : IsReduced (pullback f g : Scheme.{u}) := isReduced_of_isReduced_stalk _
-  have : IrreducibleSpace (pullback f g : Scheme.{u}) := inferInstance
-  have : IsIntegral (pullback f g : Scheme.{u}) :=
-    (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
+  have : IsNormal (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) := isNormal_of_isRegular _ hreg
+  have : AlgebraicGeometry.IsReduced (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isReduced_of_isReduced_stalk _
+  have : IrreducibleSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
   have : IsVariety K (pullback.snd f g) := {}
   exact ⟨(topologicalKrullDim_baseChange k K (pullback.fst f g) (pullback.snd f g) f
     (IsPullback.of_hasPullback f g)).trans (IsCurve.topologicalKrullDim_eq_one f)⟩
@@ -108,10 +110,10 @@ public theorem isCurve_pullback_snd_of_smooth (k K : Type u) [Field k] [Field K]
 /-- The `k`-algebra structure map of the function field of a curve over `k`, read through
 stalks: it is the map to the stalk of `Spec k` at the image of the generic point, followed by
 the stalk map of the structure morphism. -/
-private theorem algebraMap_functionField_eq_stalkMap (K : Type u) [Field K] {Z : Scheme.{u}}
-    (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ] :
+private theorem algebraMap_functionField_eq_stalkMap (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ] :
     @algebraMap K Z.functionField _ _ (functionFieldAlgebra K sZ) =
-      (StructureSheaf.toStalk K (sZ (genericPoint Z)) ≫
+      (AlgebraicGeometry.StructureSheaf.toStalk K (sZ (genericPoint Z)) ≫
         sZ.stalkMap (genericPoint Z)).hom := by
   rw [← varietyFunctionFieldAlgebra_eq_functionFieldAlgebra K sZ]
   rfl
@@ -120,15 +122,15 @@ private theorem algebraMap_functionField_eq_stalkMap (K : Type u) [Field K] {Z :
 agree after composing with the map from the field, since that map is surjective; stated with the
 transport along an equality of points that the birationality criterion of [Stacks, Tag 0BAD]
 carries. -/
-private theorem transport_stalk_comp_iff (K : Type u) [Field K] {p q : Spec (.of K)} (h : p = q)
-    {A B : CommRingCat.{u}} (f : (Spec (.of K)).presheaf.stalk p ⟶ A)
-    (g : (Spec (.of K)).presheaf.stalk q ⟶ B) (φ : A ⟶ B) :
+private theorem transport_stalk_comp_iff (K : Type u) [Field K] {p q : AlgebraicGeometry.Spec (.of K)} (h : p = q)
+    {A B : CommRingCat.{u}} (f : (AlgebraicGeometry.Spec (.of K)).presheaf.stalk p ⟶ A)
+    (g : (AlgebraicGeometry.Spec (.of K)).presheaf.stalk q ⟶ B) (φ : A ⟶ B) :
     (h ▸ (f ≫ φ) = g) ↔
-      StructureSheaf.toStalk K p ≫ f ≫ φ = StructureSheaf.toStalk K q ≫ g := by
+      AlgebraicGeometry.StructureSheaf.toStalk K p ≫ f ≫ φ = AlgebraicGeometry.StructureSheaf.toStalk K q ≫ g := by
   subst h
-  refine ⟨fun H => congrArg (fun t : (Spec (.of K)).presheaf.stalk p ⟶ B =>
-    StructureSheaf.toStalk K p ≫ t) (show f ≫ φ = g from H), fun H => ?_⟩
-  have hsurj : Function.Surjective (StructureSheaf.toStalk K p).hom :=
+  refine ⟨fun H => congrArg (fun t : (AlgebraicGeometry.Spec (.of K)).presheaf.stalk p ⟶ B =>
+    AlgebraicGeometry.StructureSheaf.toStalk K p ≫ t) (show f ≫ φ = g from H), fun H => ?_⟩
+  have hsurj : Function.Surjective (AlgebraicGeometry.StructureSheaf.toStalk K p).hom :=
     fieldBaseStalkAlgebraMap_surjective (Subsingleton.elim _ _)
   refine CommRingCat.hom_ext (RingHom.ext fun r => ?_)
   obtain ⟨a, rfl⟩ := hsurj r
@@ -144,17 +146,17 @@ generic point. That stalk is a quotient of the field — indeed the field itself
 it is determined by its restriction along the field, which is what turns compatibility with the
 structure maps of the base into `K`-linearity. -/
 public theorem birationalOver_iff_nonempty_functionFieldAlgEquiv (K : Type u) [Field K]
-    {Z Y : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
+    {Z Y : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of K))
     [IsCurve K sZ] [IsCurve K sY] :
-    Scheme.BirationalOver sZ sY ↔
+    AlgebraicGeometry.Scheme.BirationalOver sZ sY ↔
       Nonempty (letI : Algebra K Z.functionField := functionFieldAlgebra K sZ
         letI : Algebra K Y.functionField := functionFieldAlgebra K sY
         Z.functionField ≃ₐ[K] Y.functionField) := by
   let : Algebra K Z.functionField := functionFieldAlgebra K sZ
   let : Algebra K Y.functionField := functionFieldAlgebra K sY
-  have : LocallyOfFinitePresentation sZ :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation sZ :=
     varietyStructureMap_locallyOfFinitePresentation (⟨Z, sZ⟩ : Variety K)
-  have : LocallyOfFinitePresentation sY :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation sY :=
     varietyStructureMap_locallyOfFinitePresentation (⟨Y, sY⟩ : Variety K)
   have hstalk := algebraMap_functionField_eq_stalkMap K sZ
   have hstalkY := algebraMap_functionField_eq_stalkMap K sY
@@ -179,19 +181,19 @@ public theorem birationalOver_iff_nonempty_functionFieldAlgEquiv (K : Type u) [F
 
 /-- An open immersion with nonempty source into an irreducible scheme is dominant: its range is
 a nonempty open subset of an irreducible space, hence dense. -/
-private theorem isDominant_of_isOpenImmersion {U X : Scheme.{u}} (a : U ⟶ X)
-    [IsOpenImmersion a] [Nonempty U] [IrreducibleSpace X] : IsDominant a :=
+private theorem isDominant_of_isOpenImmersion {U X : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion a] [Nonempty U] [IrreducibleSpace X] : AlgebraicGeometry.IsDominant a :=
   ⟨a.isOpenEmbedding.isOpen_range.dense (Set.range_nonempty a)⟩
 
 /-- The base change along `g : T ⟶ S` of a morphism `a : U ⟶ Y` of schemes over `S`. -/
-private noncomputable abbrev baseChangeHom {U Y S T : Scheme.{u}}
+private noncomputable abbrev baseChangeHom {U Y S T : AlgebraicGeometry.Scheme.{u}}
     (sU : U ⟶ S) (sY : Y ⟶ S) (g : T ⟶ S) (a : U ⟶ Y) (ha : a ≫ sY = sU) :
-    pullback sU g ⟶ pullback sY g :=
+    Limits.pullback sU g ⟶ Limits.pullback sY g :=
   pullback.lift (pullback.fst sU g ≫ a) (pullback.snd sU g)
     (by simp only [Category.assoc, ha, pullback.condition])
 
 /-- The base change of `a` along `g` is itself a base change of `a`. -/
-private theorem isPullback_baseChangeHom {U Y S T : Scheme.{u}}
+private theorem isPullback_baseChangeHom {U Y S T : AlgebraicGeometry.Scheme.{u}}
     (sU : U ⟶ S) (sY : Y ⟶ S) (g : T ⟶ S) (a : U ⟶ Y) (ha : a ≫ sY = sU) :
     IsPullback (baseChangeHom sU sY g a ha) (pullback.fst sU g) (pullback.fst sY g) a := by
   have h : IsPullback (baseChangeHom sU sY g a ha ≫ pullback.snd sY g)
@@ -200,26 +202,26 @@ private theorem isPullback_baseChangeHom {U Y S T : Scheme.{u}}
   exact h.of_right (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback sY g).flip
 
 /-- The base change of an open immersion is an open immersion. -/
-private theorem isOpenImmersion_baseChangeHom {U Y S T : Scheme.{u}}
+private theorem isOpenImmersion_baseChangeHom {U Y S T : AlgebraicGeometry.Scheme.{u}}
     (sU : U ⟶ S) (sY : Y ⟶ S) (g : T ⟶ S) (a : U ⟶ Y) (ha : a ≫ sY = sU)
-    [IsOpenImmersion a] : IsOpenImmersion (baseChangeHom sU sY g a ha) :=
-  MorphismProperty.of_isPullback (P := @IsOpenImmersion)
+    [AlgebraicGeometry.IsOpenImmersion a] : AlgebraicGeometry.IsOpenImmersion (baseChangeHom sU sY g a ha) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
     (isPullback_baseChangeHom sU sY g a ha).flip inferInstance
 
 /-- The base change of a closed immersion is a closed immersion. -/
-private theorem isClosedImmersion_baseChangeHom {U Y S T : Scheme.{u}}
+private theorem isClosedImmersion_baseChangeHom {U Y S T : AlgebraicGeometry.Scheme.{u}}
     (sU : U ⟶ S) (sY : Y ⟶ S) (g : T ⟶ S) (a : U ⟶ Y) (ha : a ≫ sY = sU)
-    [IsClosedImmersion a] : IsClosedImmersion (baseChangeHom sU sY g a ha) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+    [AlgebraicGeometry.IsClosedImmersion a] : AlgebraicGeometry.IsClosedImmersion (baseChangeHom sU sY g a ha) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (isPullback_baseChangeHom sU sY g a ha).flip inferInstance
 
 /-- In a tower of fields `k ⊆ K ⊆ Ω` the induced morphisms of spectra commute. -/
 private theorem specMap_algebraMap_comp (k K Ω : Type u) [Field k] [Field K] [Field Ω]
     [Algebra k K] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω] :
-    Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k Ω)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   exact (IsScalarTower.algebraMap_apply k K Ω a).symm
@@ -230,10 +232,10 @@ immersion: the pullback of the closed immersion along it is a surjective closed 
 reduced scheme, hence an isomorphism. -/
 @[sga "3 X 8.9" "partial"]
 private theorem exists_isOpenImmersion_lift_of_isClosedImmersion_of_surjective
-    {U R T : Scheme.{u}} (a : U ⟶ T) (q : R ⟶ T)
-    [IsOpenImmersion a] [IsClosedImmersion q] [Surjective q] [IsReduced U] :
-    ∃ b : U ⟶ R, IsOpenImmersion b ∧ b ≫ q = a := by
-  have : IsIso (pullback.fst a q) := isIso_of_isClosedImmersion_of_surjective _
+    {U R T : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ T) (q : R ⟶ T)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsClosedImmersion q] [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.IsReduced U] :
+    ∃ b : U ⟶ R, AlgebraicGeometry.IsOpenImmersion b ∧ b ≫ q = a := by
+  have : IsIso (pullback.fst a q) := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   refine ⟨inv (pullback.fst a q) ≫ pullback.snd a q, inferInstance, ?_⟩
   rw [Category.assoc, ← pullback.condition]
   simp
@@ -243,8 +245,8 @@ private theorem exists_isOpenImmersion_lift_of_isClosedImmersion_of_surjective
 /-- A morphism from a reduced scheme factors through the reduction of its target, which is
 [Stacks, Tag 0356] phrased for `AlgebraicGeometry.Scheme.reduction`. -/
 @[ega "I 5.1.5"]
-private theorem exists_lift_reductionι {Y Z : Scheme.{u}} [IsReduced Y] (f : Y ⟶ Z) :
-    ∃ b : Y ⟶ Z.reduction, b ≫ Z.reductionι = f := by
+private theorem exists_lift_reductionι {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ Z) :
+    ∃ b : Y ⟶ (AlgebraicGeometry.Scheme.reduction Z), b ≫ (AlgebraicGeometry.Scheme.reductionι Z) = f := by
   obtain ⟨b, hb, -⟩ := Scheme.existsUnique_lift_nilradical_subschemeι f
   exact ⟨b, hb⟩
 
@@ -254,15 +256,15 @@ private theorem exists_lift_reductionι {Y Z : Scheme.{u}} [IsReduced Y] (f : Y 
 of `Z` along `gΩ` maps canonically to the reduction of the base change along `gK`: the reduction
 maps to the base change along `gK` by the universal property of the fibre product, and its source
 is reduced, so that map factors through the reduction of the target. -/
-private theorem exists_reductionBaseChangeProjection {S T T' Z : Scheme.{u}}
+private theorem exists_reductionBaseChangeProjection {S T T' Z : AlgebraicGeometry.Scheme.{u}}
     (sZ : Z ⟶ S) (gK : T ⟶ S) (gΩ : T' ⟶ S) (g : T' ⟶ T) (hcomp : g ≫ gK = gΩ) :
-    ∃ pZ : (pullback sZ gΩ).reduction ⟶ (pullback sZ gK).reduction,
-      pZ ≫ (pullback sZ gK).reductionι ≫ pullback.fst sZ gK =
-        (pullback sZ gΩ).reductionι ≫ pullback.fst sZ gΩ ∧
-      pZ ≫ ((pullback sZ gK).reductionι ≫ pullback.snd sZ gK) =
-        ((pullback sZ gΩ).reductionι ≫ pullback.snd sZ gΩ) ≫ g := by
-  obtain ⟨pZ, hpZ⟩ := exists_lift_reductionι (Z := pullback sZ gK)
-    ((pullback sZ gΩ).reductionι ≫
+    ∃ pZ : (AlgebraicGeometry.Scheme.reduction (Limits.pullback sZ gΩ)) ⟶ (AlgebraicGeometry.Scheme.reduction (Limits.pullback sZ gK)),
+      pZ ≫ (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.fst sZ gK =
+        (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.fst sZ gΩ ∧
+      pZ ≫ ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.snd sZ gK) =
+        ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.snd sZ gΩ) ≫ g := by
+  obtain ⟨pZ, hpZ⟩ := exists_lift_reductionι (Z := Limits.pullback sZ gK)
+    ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫
       pullback.lift (pullback.fst sZ gΩ) (pullback.snd sZ gΩ ≫ g)
         (by rw [Category.assoc, hcomp, pullback.condition]))
   refine ⟨pZ, ?_, ?_⟩
@@ -274,41 +276,41 @@ private theorem exists_reductionBaseChangeProjection {S T T' Z : Scheme.{u}}
 of the reduction of the base change along `gK` is a **surjective closed immersion**: composed
 with the closed immersion of that base change into the base change along `gΩ`, it is the closed
 immersion of the reduction, which is surjective. -/
-private theorem isClosedImmersion_and_surjective_reductionComparison {S T T' Z : Scheme.{u}}
+private theorem isClosedImmersion_and_surjective_reductionComparison {S T T' Z : AlgebraicGeometry.Scheme.{u}}
     (sZ : Z ⟶ S) (gK : T ⟶ S) (gΩ : T' ⟶ S) (g : T' ⟶ T) (hcomp : g ≫ gK = gΩ)
-    (pZ : (pullback sZ gΩ).reduction ⟶ (pullback sZ gK).reduction)
-    (hp₁ : pZ ≫ (pullback sZ gK).reductionι ≫ pullback.fst sZ gK =
-      (pullback sZ gΩ).reductionι ≫ pullback.fst sZ gΩ)
-    (hp₂ : pZ ≫ ((pullback sZ gK).reductionι ≫ pullback.snd sZ gK) =
-      ((pullback sZ gΩ).reductionι ≫ pullback.snd sZ gΩ) ≫ g) :
-    IsClosedImmersion
-        (pullback.lift pZ ((pullback sZ gΩ).reductionι ≫ pullback.snd sZ gΩ) hp₂) ∧
-      Surjective
-        (pullback.lift pZ ((pullback sZ gΩ).reductionι ≫ pullback.snd sZ gΩ) hp₂) := by
+    (pZ : (AlgebraicGeometry.Scheme.reduction (Limits.pullback sZ gΩ)) ⟶ (AlgebraicGeometry.Scheme.reduction (Limits.pullback sZ gK)))
+    (hp₁ : pZ ≫ (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.fst sZ gK =
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.fst sZ gΩ)
+    (hp₂ : pZ ≫ ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.snd sZ gK) =
+      ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.snd sZ gΩ) ≫ g) :
+    AlgebraicGeometry.IsClosedImmersion
+        (pullback.lift pZ ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.snd sZ gΩ) hp₂) ∧
+      AlgebraicGeometry.Surjective
+        (pullback.lift pZ ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gΩ)) ≫ pullback.snd sZ gΩ) hp₂) := by
   subst hcomp
-  have : IsClosedImmersion (baseChangeHom
-      ((pullback sZ gK).reductionι ≫ pullback.snd sZ gK) (pullback.snd sZ gK) g
-      (pullback sZ gK).reductionι rfl) :=
+  have : AlgebraicGeometry.IsClosedImmersion (baseChangeHom
+      ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.snd sZ gK) (pullback.snd sZ gK) g
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) rfl) :=
     isClosedImmersion_baseChangeHom _ _ _ _ _
-  set t := baseChangeHom ((pullback sZ gK).reductionι ≫ pullback.snd sZ gK)
-    (pullback.snd sZ gK) g (pullback sZ gK).reductionι rfl ≫
+  set t := baseChangeHom ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) ≫ pullback.snd sZ gK)
+    (pullback.snd sZ gK) g (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ gK)) rfl ≫
       (pullbackLeftPullbackSndIso sZ gK g).hom with ht
-  have : IsClosedImmersion t := by
+  have : AlgebraicGeometry.IsClosedImmersion t := by
     rw [ht]
     infer_instance
   set q := pullback.lift pZ
-    ((pullback sZ (g ≫ gK)).reductionι ≫ pullback.snd sZ (g ≫ gK)) hp₂ with hq
-  have hqt : q ≫ t = (pullback sZ (g ≫ gK)).reductionι := by
+    ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ (g ≫ gK))) ≫ pullback.snd sZ (g ≫ gK)) hp₂ with hq
+  have hqt : q ≫ t = (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sZ (g ≫ gK))) := by
     apply pullback.hom_ext
     · rw [Category.assoc, ht, Category.assoc, pullbackLeftPullbackSndIso_hom_fst]
       simpa only [hq, baseChangeHom, Category.assoc, pullback.lift_fst,
         pullback.lift_fst_assoc] using hp₁
     · rw [Category.assoc, ht, Category.assoc, pullbackLeftPullbackSndIso_hom_snd]
       simp only [hq, baseChangeHom, pullback.lift_snd]
-  have hcq : IsClosedImmersion (q ≫ t) := by
+  have hcq : AlgebraicGeometry.IsClosedImmersion (q ≫ t) := by
     rw [hqt]
     infer_instance
-  have : IsClosedImmersion q := IsClosedImmersion.of_comp_isClosedImmersion q t
+  have : AlgebraicGeometry.IsClosedImmersion q := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion q t
   refine ⟨inferInstance, ⟨?_⟩⟩
   have hsurj : Function.Surjective (t.base ∘ q.base) := by
     change Function.Surjective (q ≫ t).base
@@ -321,11 +323,11 @@ private theorem isClosedImmersion_and_surjective_reductionComparison {S T T' Z :
 /-- The base change of a smooth nonsingular projective model of a geometrically irreducible curve
 along an extension of the ground field is a curve. -/
 private theorem isCurve_pullback_snd_model (K Ω : Type u) [Field K] [Field Ω] [Algebra K Ω]
-    {Z : Scheme.{u}} {sZ : Z ⟶ Spec (.of K)} [IsCurve K sZ] [GeometricallyIrreducible sZ]
-    (M : NonsingularProjectiveModel K Z sZ) (hsm : Smooth M.structureMap) :
-    IsCurve Ω (pullback.snd M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) :=
+    {Z : AlgebraicGeometry.Scheme.{u}} {sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)} [IsCurve K sZ] [AlgebraicGeometry.GeometricallyIrreducible sZ]
+    (M : NonsingularProjectiveModel K Z sZ) (hsm : AlgebraicGeometry.Smooth M.structureMap) :
+    IsCurve Ω (pullback.snd M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) :=
   let : IsCurve K M.structureMap := M.isCurve
-  have : GeometricallyIrreducible M.structureMap := M.geometricallyIrreducible_structureMap K
+  have : AlgebraicGeometry.GeometricallyIrreducible M.structureMap := M.geometricallyIrreducible_structureMap K
   isCurve_pullback_snd_of_smooth K Ω M.structureMap
 
 /-- **The base change to `Ω` of a smooth nonsingular projective model of `(X_K)_red` is
@@ -340,21 +342,21 @@ dominant open immersions out of one scheme exhibits the birationality. -/
 private theorem birationalOver_reducedBaseChange_pullback_snd
     (k K Ω : Type u) [Field k] [Field K] [Field Ω]
     [Algebra k K] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX]
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     [IsCurve Ω (reducedBaseChangeStructureMap k Ω sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX))
-    (hsm : Smooth M.structureMap) :
-    Scheme.BirationalOver (reducedBaseChangeStructureMap k Ω sX)
-      (pullback.snd M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) := by
+    (hsm : AlgebraicGeometry.Smooth M.structureMap) :
+    AlgebraicGeometry.Scheme.BirationalOver (reducedBaseChangeStructureMap k Ω sX)
+      (pullback.snd M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) := by
   let : IsCurve K M.structureMap := M.isCurve
   have := isCurve_pullback_snd_model K Ω M hsm
-  have hgsurj : Surjective (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :=
+  have hgsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :=
     ⟨fun _ => ⟨IsLocalRing.closedPoint Ω, Subsingleton.elim _ _⟩⟩
   -- the common nonempty open subscheme over `K`
-  have hbir : Scheme.BirationalOver (reducedBaseChangeStructureMap k K sX) M.structureMap :=
+  have hbir : AlgebraicGeometry.Scheme.BirationalOver (reducedBaseChangeStructureMap k K sX) M.structureMap :=
     (birationalOver_iff_nonempty_functionFieldAlgEquiv K (reducedBaseChangeStructureMap k K sX)
       M.structureMap).mpr ⟨M.functionFieldEquiv⟩
   obtain ⟨U, V, hU, hV, e, he⟩ :=
@@ -362,69 +364,69 @@ private theorem birationalOver_reducedBaseChange_pullback_snd
       M.structureMap).mp hbir
   obtain ⟨u, hu⟩ := hU
   have : Nonempty U.toScheme := ⟨⟨u, hu⟩⟩
-  have : IsOpenImmersion (e.hom ≫ V.ι) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (e.hom ≫ V.ι) := inferInstance
   -- the two base changes of that open subscheme
-  have : IsOpenImmersion (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-      M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he) :=
+  have : AlgebraicGeometry.IsOpenImmersion (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
+      M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he) :=
     isOpenImmersion_baseChangeHom _ _ _ _ _
-  have : IsOpenImmersion (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
+  have : AlgebraicGeometry.IsOpenImmersion (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
       (reducedBaseChangeStructureMap k K sX)
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) U.ι rfl) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) U.ι rfl) :=
     isOpenImmersion_baseChangeHom _ _ _ _ _
-  have : Nonempty (pullback (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}) := by
+  have : Nonempty (Limits.pullback (U.ι ≫ reducedBaseChangeStructureMap k K sX)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}) := by
     obtain ⟨w, -⟩ := (pullback.fst (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).surjective ⟨u, hu⟩
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).surjective ⟨u, hu⟩
     exact ⟨w⟩
-  have : IsIntegral (pullback (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}) :=
-    isIntegral_of_isOpenImmersion (baseChangeHom
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback (U.ι ≫ reducedBaseChangeStructureMap k K sX)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.isIntegral_of_isOpenImmersion (baseChangeHom
       (U.ι ≫ reducedBaseChangeStructureMap k K sX) M.structureMap
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he)
   -- the comparison of reduced base changes
   obtain ⟨pZ, hp₁, hp₂⟩ := exists_reductionBaseChangeProjection sX
-    (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))
-    (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (specMap_algebraMap_comp k K Ω)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (specMap_algebraMap_comp k K Ω)
   obtain ⟨hqci, hqsurj⟩ := isClosedImmersion_and_surjective_reductionComparison sX
-    (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))
-    (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (specMap_algebraMap_comp k K Ω) pZ hp₁ hp₂
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (specMap_algebraMap_comp k K Ω) pZ hp₁ hp₂
   let := hqci
   let := hqsurj
   -- the open subscheme of `(X_Ω)_red` it cuts out
   obtain ⟨bΩ, hbΩopen, hbΩ⟩ := exists_isOpenImmersion_lift_of_isClosedImmersion_of_surjective
     (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
       (reducedBaseChangeStructureMap k K sX)
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) U.ι rfl)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) U.ι rfl)
     (pullback.lift pZ (reducedBaseChangeStructureMap k Ω sX) hp₂)
   let := hbΩopen
-  have : IsDominant bΩ := isDominant_of_isOpenImmersion bΩ
-  have : IsDominant (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-      M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he) :=
+  have : AlgebraicGeometry.IsDominant bΩ := isDominant_of_isOpenImmersion bΩ
+  have : AlgebraicGeometry.IsDominant (baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX)
+      M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he) :=
     isDominant_of_isOpenImmersion _
   -- both open immersions are over `Ω`, so the two targets are birational over `Ω`
   have hb₀ : bΩ ≫ (pullback.lift pZ (reducedBaseChangeStructureMap k Ω sX) hp₂ ≫
       pullback.snd (reducedBaseChangeStructureMap k K sX)
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) =
       pullback.snd (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     rw [hbΩ]
     exact pullback.lift_snd _ _ _
   have hb : bΩ ≫ reducedBaseChangeStructureMap k Ω sX =
       pullback.snd (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
     rwa [pullback.lift_snd] at hb₀
   have ha : baseChangeHom (U.ι ≫ reducedBaseChangeStructureMap k K sX) M.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he ≫
-      pullback.snd M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (e.hom ≫ V.ι) he ≫
+      pullback.snd M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) =
         pullback.snd (U.ι ≫ reducedBaseChangeStructureMap k K sX)
-          (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :=
     pullback.lift_snd _ _ _
-  exact (Scheme.Hom.birationalOver bΩ (reducedBaseChangeStructureMap k Ω sX) _ hb).symm.trans
-    (Scheme.Hom.birationalOver _ (pullback.snd M.structureMap
-      (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) _ ha)
+  exact (AlgebraicGeometry.Scheme.Hom.birationalOver bΩ (reducedBaseChangeStructureMap k Ω sX) _ hb).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.birationalOver _ (pullback.snd M.structureMap
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))) _ ha)
 
 /-- **The base change of a smooth nonsingular projective model is a nonsingular projective model
 of the reduced base change, and so agrees with any model there.**
@@ -441,34 +443,34 @@ over the base field. -/
 public theorem exists_iso_pullback_of_smooth_model
     (k K Ω : Type u) [Field k] [Field K] [Field Ω]
     [Algebra k K] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX]
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     [IsCurve Ω (reducedBaseChangeStructureMap k Ω sX)]
     (M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
       (reducedBaseChangeStructureMap k K sX))
     (N : NonsingularProjectiveModel Ω (reducedBaseChange k Ω sX)
       (reducedBaseChangeStructureMap k Ω sX))
-    (hsm : Smooth M.structureMap) :
-    ∃ e : N.Y ≅ pullback M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω))),
+    (hsm : AlgebraicGeometry.Smooth M.structureMap) :
+    ∃ e : N.Y ≅ Limits.pullback M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))),
       e.hom ≫ pullback.snd M.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) = N.structureMap := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) = N.structureMap := by
   let : IsCurve K M.structureMap := M.isCurve
   have hc := isCurve_pullback_snd_model K Ω M hsm
   obtain ⟨E⟩ := (birationalOver_iff_nonempty_functionFieldAlgEquiv Ω
       (reducedBaseChangeStructureMap k Ω sX)
-      (pullback.snd M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω))))).mp
+      (pullback.snd M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))))).mp
     (birationalOver_reducedBaseChange_pullback_snd k K Ω sX M hsm)
   obtain ⟨e, hcomm, -⟩ := N.exists_iso
-    { Y := pullback M.structureMap (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+    { Y := Limits.pullback M.structureMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
       structureMap := pullback.snd M.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
       isCurve := hc
       isProjectiveVariety :=
         ⟨IsProjectiveMorphism.baseChange M.isProjectiveVariety.isProjective
-          (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))⟩
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))⟩
       isRegular := isRegular_of_smooth_over_field (pullback.snd M.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))))
       functionFieldEquiv := E }
   exact ⟨e, hcomm⟩
 
@@ -508,8 +510,8 @@ public theorem exists_iso_pullback_of_smooth_models
     (k K K' Ω : Type u) [Field k] [Field K] [Field K'] [Field Ω]
     [Algebra k K] [Algebra k K'] [Algebra K Ω] [Algebra K' Ω] [Algebra k Ω]
     [IsScalarTower k K Ω] [IsScalarTower k K' Ω]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX]
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX]
     [IsCurve K (reducedBaseChangeStructureMap k K sX)]
     [IsCurve K' (reducedBaseChangeStructureMap k K' sX)]
     [IsCurve Ω (reducedBaseChangeStructureMap k Ω sX)]
@@ -519,18 +521,19 @@ public theorem exists_iso_pullback_of_smooth_models
       (reducedBaseChangeStructureMap k K' sX))
     (M_Ω : NonsingularProjectiveModel Ω (reducedBaseChange k Ω sX)
       (reducedBaseChangeStructureMap k Ω sX))
-    (hK : Smooth M_K.structureMap) (hK' : Smooth M_K'.structureMap) :
-    (∃ e : M_Ω.Y ≅ pullback M_K.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))),
+    (hK : AlgebraicGeometry.Smooth M_K.structureMap) (hK' : AlgebraicGeometry.Smooth M_K'.structureMap) :
+    (∃ e : M_Ω.Y ≅ Limits.pullback M_K.structureMap
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))),
       e.hom ≫ pullback.snd M_K.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) = M_Ω.structureMap) ∧
-    (∃ e : M_Ω.Y ≅ pullback M_K'.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K' Ω))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) = M_Ω.structureMap) ∧
+    (∃ e : M_Ω.Y ≅ Limits.pullback M_K'.structureMap
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K' Ω))),
       e.hom ≫ pullback.snd M_K'.structureMap
-        (Spec.map (CommRingCat.ofHom (algebraMap K' Ω))) = M_Ω.structureMap) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K' Ω))) = M_Ω.structureMap) :=
   ⟨exists_iso_pullback_of_smooth_model k K Ω sX M_K M_Ω hK,
     exists_iso_pullback_of_smooth_model k K' Ω sX M_K' M_Ω hK'⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

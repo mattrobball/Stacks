@@ -47,13 +47,15 @@ isomorphisms.
 * [Stacks Project, Tag 01R8](https://stacks.math.columbia.edu/tag/01R8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-theoretic image of a morphism out of an integral scheme -/
 
@@ -61,14 +63,14 @@ namespace AlgebraicGeometry
 on an affine open of the image the ring of functions injects into a ring of functions on the
 source, which is a domain when the open is met and is subsingleton otherwise. -/
 @[ega "I 9.5.9" "(i), (ii)"]
-theorem isReduced_image_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [QuasiCompact f] : IsReduced f.image := by
+theorem isReduced_image_of_isIntegral {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact f] : AlgebraicGeometry.IsReduced f.image := by
   have hcov : TopologicalSpace.IsOpenCover (fun U : Y.affineOpens => f.imageι ⁻¹ᵁ U.val) :=
-    f.imageι.iSup_preimage_eq_top (iSup_affineOpens_eq_top Y)
-  refine (IsReduced.iff_of_openCover f.image (f.image.openCoverOfIsOpenCover _ hcov)).2 fun U ↦ ?_
-  change IsReduced (((f.imageι ⁻¹ᵁ U.val : f.image.Opens) : Scheme))
+    f.imageι.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top Y)
+  refine (AlgebraicGeometry.IsReduced.iff_of_openCover f.image (f.image.openCoverOfIsOpenCover _ hcov)).2 fun U ↦ ?_
+  change AlgebraicGeometry.IsReduced (((f.imageι ⁻¹ᵁ U.val : f.image.Opens) : AlgebraicGeometry.Scheme))
   let V : f.image.Opens := f.imageι ⁻¹ᵁ U.val
-  have hVaff : IsAffine V.toScheme := U.property.preimage f.imageι
+  have hVaff : AlgebraicGeometry.IsAffine V.toScheme := U.property.preimage f.imageι
   have hred : _root_.IsReduced Γ(f.image, V) := by
     by_cases hV : Nonempty V
     · have hW : Nonempty (f.toImage ⁻¹ᵁ V) := by
@@ -85,33 +87,33 @@ theorem isReduced_image_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
         exact CommRingCat.subsingleton_of_isTerminal (f.image.sheaf.isTerminalOfEqEmpty rfl)
       infer_instance
   have hredtop : _root_.IsReduced Γ(V.toScheme, ⊤) :=
-    isReduced_of_injective (Scheme.Opens.topIso V).hom.hom
-      (Scheme.Opens.topIso V).commRingCatIsoToRingEquiv.injective
-  exact isReduced_of_isAffine_isReduced V.toScheme
+    isReduced_of_injective (AlgebraicGeometry.Scheme.Opens.topIso V).hom.hom
+      (AlgebraicGeometry.Scheme.Opens.topIso V).commRingCatIsoToRingEquiv.injective
+  exact AlgebraicGeometry.isReduced_of_isAffine_isReduced V.toScheme
 
 /-- The scheme-theoretic image of a quasi-compact morphism out of an integral scheme is
 irreducible: its underlying space is the closure of the image of an irreducible space. -/
 @[ega "I 9.5.9" "partial"]
-theorem irreducibleSpace_image_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [QuasiCompact f] : IrreducibleSpace f.image := by
+theorem irreducibleSpace_image_of_isIntegral {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact f] : IrreducibleSpace f.image := by
   have hrange : IsIrreducible (Set.range f.base) := by
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ X).image f.base f.continuous.continuousOn
   have hr : IsIrreducible (Set.range f.imageι.base) := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker]
     exact hrange.closure
   let e : f.image ≃ₜ Set.range f.imageι.base :=
-    (IsPreimmersion.isEmbedding f.imageι).toHomeomorph
+    (AlgebraicGeometry.IsPreimmersion.isEmbedding f.imageι).toHomeomorph
   have : IrreducibleSpace (Set.range f.imageι.base) := isIrreducible_iff_irreducibleSpace.mp hr
   exact e.symm.surjective.irreducibleSpace e.symm.continuous
 
 /-- The scheme-theoretic image of a quasi-compact morphism out of an integral scheme is
 integral. -/
-theorem isIntegral_image_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [QuasiCompact f] : IsIntegral f.image := by
+theorem isIntegral_image_of_isIntegral {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact f] : AlgebraicGeometry.IsIntegral f.image := by
   have := isReduced_image_of_isIntegral f
   have := irreducibleSpace_image_of_isIntegral f
-  exact isIntegral_of_irreducibleSpace_of_isReduced f.image
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced f.image
 
 /-! ### Replacing a model by a scheme-theoretic image -/
 
@@ -121,20 +123,20 @@ along `q` of a closed subscheme `W ⊆ X`, and let `V ⊆ X` be the scheme-theor
 
 Indeed `V ⊆ W`, since `Z ⟶ X' ⟶ X` factors through `W`, so the base change of `V` sits between
 `Z` and the base change of `W`, which is `Z`. -/
-def baseChangeImageIso {X X' : Scheme.{u}} (q : X' ⟶ X) (Z : Over X') [IsClosedImmersion Z.hom]
-    (W : Over X) [IsClosedImmersion W.hom] (e : Z ≅ (Over.pullback q).obj W) :
+def baseChangeImageIso {X X' : AlgebraicGeometry.Scheme.{u}} (q : X' ⟶ X) (Z : Over X') [AlgebraicGeometry.IsClosedImmersion Z.hom]
+    (W : Over X) [AlgebraicGeometry.IsClosedImmersion W.hom] (e : Z ≅ (Over.pullback q).obj W) :
     Z ≅ (Over.pullback q).obj (Over.mk (Z.hom ≫ q).imageι) := by
   have hk : W.hom.ker ≤ (Z.hom ≫ q).imageι.ker := by
     change W.hom.ker ≤ (Z.hom ≫ q).ker.subschemeι.ker
-    rw [Scheme.IdealSheafData.ker_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     have hg : (e.hom.left ≫ pullback.fst W.hom q) ≫ W.hom = Z.hom ≫ q := by
       rw [Category.assoc, pullback.condition, ← Category.assoc]
       exact e.hom.w =≫ q
     rw [← hg]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   let V : Over X := Over.mk (Z.hom ≫ q).imageι
-  let i : V ⟶ W := Over.homMk (IsClosedImmersion.lift W.hom (Z.hom ≫ q).imageι hk)
-    (IsClosedImmersion.lift_fac _ _ _)
+  let i : V ⟶ W := Over.homMk (AlgebraicGeometry.IsClosedImmersion.lift W.hom (Z.hom ≫ q).imageι hk)
+    (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _)
   let a : Z ⟶ (Over.pullback q).obj V :=
     Over.homMk (pullback.lift (Z.hom ≫ q).toImage Z.hom (Z.hom ≫ q).toImage_imageι)
       (pullback.lift_snd _ _ _)
@@ -160,41 +162,41 @@ locally of finite type and becomes a closed immersion over the limit, hence is a
 immersion at a later stage by Stacks 01ZP. -/
 theorem exists_closedImmersion_model_of_isLimit
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (Z : Over c.pt) [IsClosedImmersion Z.hom] (hZ : FinitePresentation Z.hom) :
-    ∃ (i : I) (Y : Over (D.obj i)), IsClosedImmersion Y.hom ∧
+    (Z : Over c.pt) [AlgebraicGeometry.IsClosedImmersion Z.hom] (hZ : FinitePresentation Z.hom) :
+    ∃ (i : I) (Y : Over (D.obj i)), AlgebraicGeometry.IsClosedImmersion Y.hom ∧
       Nonempty (Z ≅ (Over.pullback (c.π.app i)).obj Y) := by
   obtain ⟨i, Y, hY, ⟨e⟩⟩ :=
     AlgebraicGeometry.LimitFPObjectDescent.exists_model_of_finitePresentation D c hc Z hZ
-  have : LocallyOfFinitePresentation Y.hom := hY.1
-  have : QuasiCompact Y.hom := hY.2.1
-  have : QuasiSeparated Y.hom := hY.2.2
-  have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
-  have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
+  have : AlgebraicGeometry.QuasiCompact Y.hom := hY.2.1
+  have : AlgebraicGeometry.QuasiSeparated Y.hom := hY.2.2
+  have : CompactSpace Y.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Y.hom
+  have : QuasiSeparatedSpace Y.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Y.hom
   let T : Over (D.obj i) := Over.mk (𝟙 _)
   have : CompactSpace T.left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace T.left := inferInstanceAs (QuasiSeparatedSpace (D.obj i))
-  have hT {V : Scheme.{u}} (q : V ⟶ D.obj i) : IsIso ((Over.pullback q).obj T).hom := by
+  have hT {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ D.obj i) : IsIso ((Over.pullback q).obj T).hom := by
     change IsIso (pullback.snd (𝟙 (D.obj i)) q)
     infer_instance
   let f : Y ⟶ T := Over.homMk Y.hom (by simp [T])
-  have : LocallyOfFiniteType f.left := inferInstanceAs (LocallyOfFiniteType Y.hom)
-  have hlim : IsClosedImmersion ((Over.pullback (c.π.app i)).obj Y).hom := by
+  have : AlgebraicGeometry.LocallyOfFiniteType f.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType Y.hom)
+  have hlim : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (c.π.app i)).obj Y).hom := by
     have : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget c.pt).map e.inv))
     rw [show ((Over.pullback (c.π.app i)).obj Y).hom = e.inv.left ≫ Z.hom from e.inv.w.symm]
     infer_instance
-  have : IsClosedImmersion ((Over.pullback (c.π.app i)).map f).left := by
+  have : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (c.π.app i)).map f).left := by
     have := hT (c.π.app i)
-    have : IsClosedImmersion (((Over.pullback (c.π.app i)).map f).left ≫
+    have : AlgebraicGeometry.IsClosedImmersion (((Over.pullback (c.π.app i)).map f).left ≫
         ((Over.pullback (c.π.app i)).obj T).hom) := by
       rw [((Over.pullback (c.π.app i)).map f).w]
       exact hlim
-    exact IsClosedImmersion.of_comp _ ((Over.pullback (c.π.app i)).obj T).hom
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp _ ((Over.pullback (c.π.app i)).obj T).hom
   obtain ⟨j, g, hg⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_baseChange_of_isLimit D c hc i Y T f
-  have hclosed : IsClosedImmersion ((Over.pullback (D.map g)).obj Y).hom := by
+  have hclosed : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (D.map g)).obj Y).hom := by
     have := hT (D.map g)
     rw [← ((Over.pullback (D.map g)).map f).w]
     infer_instance
@@ -205,3 +207,4 @@ theorem exists_closedImmersion_model_of_isLimit
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,6 +39,7 @@ of an element, and the third field is trivial because the map is an inclusion.
 * [Stacks Project, Tag 05U7](https://stacks.math.columbia.edu/tag/05U7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -110,3 +111,4 @@ theorem exists_fg_submodule_isLocalizedModule_atPrime {P : Type u} [CommRing P] 
     Submodule.isLocalizedModule_subtype_span_of_span_eq_top q B v hv⟩
 
 end
+end Stacks

@@ -52,6 +52,7 @@ the identity gives the same map with evaluations that reduce.
 * [Stacks Project, Tag 0GBZ](https://stacks.math.columbia.edu/tag/0GBZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalRing
@@ -73,7 +74,7 @@ theorem isNaivelyRigFlat_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRi
     IsNaivelyRigFlat (g.comp f) := by
   obtain ⟨hf_adic, hf_tft, hf_flat⟩ := hf
   obtain ⟨hg_adic, hg_tft, hg_flat⟩ := hg
-  refine ⟨_root_.RingHom.isAdic_comp f g hf_adic hg_adic,
+  refine ⟨RingHom.isAdic_comp f g hf_adic hg_adic,
     TopologicalRing.isTopologicallyOfFiniteType_comp g f hg_cont hg_tft hf_tft, ?_⟩
   intro a ha
   let Bₚ := Localization.Away (f a)
@@ -134,7 +135,7 @@ namespace RingHom
 /-- An adic isomorphism of topological rings is naively rig-flat. -/
 theorem isNaivelyRigFlat_of_ringEquiv_isAdic {A B : Type*} [CommRing A] [CommRing B]
     [TopologicalSpace A] [TopologicalSpace B]
-    (e : A ≃+* B) (he : _root_.RingHom.IsAdic e.toRingHom) :
+    (e : A ≃+* B) (he : RingHom.IsAdic e.toRingHom) :
     IsNaivelyRigFlat e.toRingHom := by
   refine ⟨he, ⟨0, MvPolynomial.eval₂Hom e.toRingHom (fun i ↦ Fin.elim0 i), ?_, ?_⟩, ?_⟩
   · ext x
@@ -259,7 +260,7 @@ theorem rigFlat_isStableUnderCompositionNoetherian :
       K_hat.nonarchimedean.toIsTopologicalRing
     let : IsTopologicalRing (AdicCompletion K₂_f A_f) :=
       K₂_hat.nonarchimedean.toIsTopologicalRing
-    have hIB : _root_.IsAdic (I.map g) := _root_.RingHom.isAdic_map_of_isAdic g hg_adic hI
+    have hIB : _root_.IsAdic (I.map g) := RingHom.isAdic_map_of_isAdic g hg_adic hI
     have hIC : _root_.IsAdic ((I.map g).map f) := by
       rw [Ideal.map_map]
       exact hIA
@@ -278,7 +279,7 @@ theorem rigFlat_isStableUnderCompositionNoetherian :
         _ = K₂_hat :=
               congrArg
                 (fun K : Ideal A_f ↦ K.map (algebraMap A_f (AdicCompletion K₂_f A_f))) hJ
-    have he_adic : _root_.RingHom.IsAdic (adicCompletionCongrOfEq hJ).toRingHom :=
+    have he_adic : RingHom.IsAdic (adicCompletionCongrOfEq hJ).toRingHom :=
       ⟨K_hat, rfl, congrArg Ideal.adicTopology heMap.symm⟩
     have he_naive := RingHom.isNaivelyRigFlat_of_ringEquiv_isAdic _ he_adic
     have htransport := RingHom.isNaivelyRigFlat_comp
@@ -292,3 +293,4 @@ theorem rigFlat_isStableUnderCompositionNoetherian :
 end Rig
 
 end
+end Stacks

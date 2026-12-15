@@ -110,32 +110,32 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The symmetry of a fibre product.** The morphism `X ×_S Y ⟶ Y ×_S X` induced by the second
 and the first projection. -/
-abbrev pullbackSwapMor : pullback a b ⟶ pullback b a :=
+abbrev _root_.Stacks.AlgebraicGeometry.pullbackSwapMor : pullback a b ⟶ pullback b a :=
   pullback.lift (pullback.snd a b) (pullback.fst a b) pullback.condition.symm
 
 /-- The symmetry of a fibre product is the canonical commutativity isomorphism. -/
-theorem pullbackSwapMor_eq : pullbackSwapMor a b = (pullbackSymmetry a b).hom := by
+theorem _root_.Stacks.AlgebraicGeometry.pullbackSwapMor_eq : Stacks.AlgebraicGeometry.pullbackSwapMor a b = (pullbackSymmetry a b).hom := by
   apply pullback.hom_ext
   · rw [pullback.lift_fst, pullbackSymmetry_hom_comp_fst]
   · rw [pullback.lift_snd, pullbackSymmetry_hom_comp_snd]
 
 /-- The symmetry of a fibre product is an isomorphism. -/
-instance isIso_pullbackSwapMor : IsIso (pullbackSwapMor a b) :=
-  pullbackSwapMor_eq a b ▸ inferInstance
+instance _root_.Stacks.AlgebraicGeometry.isIso_pullbackSwapMor : IsIso (Stacks.AlgebraicGeometry.pullbackSwapMor a b) :=
+  Stacks.AlgebraicGeometry.pullbackSwapMor_eq a b ▸ inferInstance
 
 /-- The symmetry of a fibre product followed by the structure morphism of `Y ×_S X` is the
 structure morphism of `X ×_S Y`. -/
-theorem pullbackSwapMor_comp :
-    pullback.fst a b ≫ a = pullbackSwapMor a b ≫ (pullback.fst b a ≫ b) := by
+theorem _root_.Stacks.AlgebraicGeometry.pullbackSwapMor_comp :
+    pullback.fst a b ≫ a = Stacks.AlgebraicGeometry.pullbackSwapMor a b ≫ (pullback.fst b a ≫ b) := by
   rw [← Category.assoc, pullback.lift_fst, pullback.condition]
 
 /-- **The box product across the symmetry of a fibre product.** The box product `F ⊠ G` on
 `X ×_S Y` is the inverse image along the symmetry of the box product `G ⊠ F` on `Y ×_S X`: the
 braiding of the tensor product interchanges the two tensor factors, and the inverse image of a
 box product along a pair of morphisms is the tensor product of the two inverse images. -/
-def externalTensorProductSwapIso (F : X.Modules) (G : Y.Modules) :
-    externalTensorProduct a b F G ≅
-      (Scheme.Modules.pullback (pullbackSwapMor a b)).obj (externalTensorProduct b a G F) :=
+def _root_.Stacks.AlgebraicGeometry.externalTensorProductSwapIso (F : X.Modules) (G : Y.Modules) :
+    Stacks.AlgebraicGeometry.externalTensorProduct a b F G ≅
+      (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.pullbackSwapMor a b)).obj (Stacks.AlgebraicGeometry.externalTensorProduct b a G F) :=
   Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap (pullback a b).toRingedSpace
       ((Scheme.Modules.pullback (pullback.fst a b)).obj F)
       ((Scheme.Modules.pullback (pullback.snd a b)).obj G) ≪≫
@@ -148,39 +148,39 @@ section
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (F : X.Modules) (G G' : Y.Modules)
   [F.IsQuasicoherent] [G.IsQuasicoherent] [G'.IsQuasicoherent] (l : ℕ)
-  (E : DiffOp.GlobalOp G G')
-  (hE : DiffOp.IsGlobalDiffOpOfOrder b.relativeStructureSheafMap l E)
+  (E : Stacks.DiffOp.GlobalOp G G')
+  (hE : Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) l E)
 
 /-- The box product `1 ⊠ E` of the identity with a differential operator, together with its order
 bound read relative to the symmetry composed with the structure morphism of `Y ×_S X`. -/
-def boxOpRightAux :
-    {T : DiffOp.GlobalOp (externalTensorProduct a b F G) (externalTensorProduct a b F G') //
-      DiffOp.IsGlobalDiffOpOfOrder
-        (pullbackSwapMor a b ≫ (pullback.fst b a ≫ b)).relativeStructureSheafMap l T} :=
-  globalDiffOpEquivGlobalOpCongr _ l (externalTensorProductSwapIso a b F G).symm
-      (externalTensorProductSwapIso a b F G').symm
-    (globalDiffOpEquivRestrictPullback (pullbackSwapMor a b) (pullback.fst b a ≫ b)
-        (externalTensorProduct b a G F) (externalTensorProduct b a G' F) l
-      (globalDiffOpEquivOfIso (pullbackSwapMor a b) (pullback.fst b a ≫ b)
-          (externalTensorProduct b a G F) (externalTensorProduct b a G' F) l
-        ⟨boxOpLeft b a G G' F l E hE,
-          isGlobalDiffOpOfOrder_boxOpLeft_base b a G G' F l E hE⟩))
+def _root_.Stacks.AlgebraicGeometry.boxOpRightAux :
+    {T : Stacks.DiffOp.GlobalOp (Stacks.AlgebraicGeometry.externalTensorProduct a b F G) (Stacks.AlgebraicGeometry.externalTensorProduct a b F G') //
+      Stacks.DiffOp.IsGlobalDiffOpOfOrder
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Stacks.AlgebraicGeometry.pullbackSwapMor a b ≫ (pullback.fst b a ≫ b))) l T} :=
+  Stacks.AlgebraicGeometry.globalDiffOpEquivGlobalOpCongr _ l (Stacks.AlgebraicGeometry.externalTensorProductSwapIso a b F G).symm
+      (Stacks.AlgebraicGeometry.externalTensorProductSwapIso a b F G').symm
+    (Stacks.AlgebraicGeometry.globalDiffOpEquivRestrictPullback (Stacks.AlgebraicGeometry.pullbackSwapMor a b) (pullback.fst b a ≫ b)
+        (Stacks.AlgebraicGeometry.externalTensorProduct b a G F) (Stacks.AlgebraicGeometry.externalTensorProduct b a G' F) l
+      (Stacks.AlgebraicGeometry.globalDiffOpEquivOfIso (Stacks.AlgebraicGeometry.pullbackSwapMor a b) (pullback.fst b a ≫ b)
+          (Stacks.AlgebraicGeometry.externalTensorProduct b a G F) (Stacks.AlgebraicGeometry.externalTensorProduct b a G' F) l
+        ⟨Stacks.AlgebraicGeometry.boxOpLeft b a G G' F l E hE,
+          Stacks.AlgebraicGeometry.isGlobalDiffOpOfOrder_boxOpLeft_base b a G G' F l E hE⟩))
 
 /-- **The box product `1 ⊠ E` of the identity with a differential operator.** For a differential
 operator `E : G ⟶ G'` of order at most `l` on `Y/S` and a quasi-coherent `𝒪_X`-module `F`, the box
 product `E ⊠ 1 : G ⊠ F ⟶ G' ⊠ F` on `Y ×_S X`, read through the identification of `F ⊠ G` with the
 inverse image of `G ⊠ F` along the symmetry of the fibre product. -/
-def boxOpRight :
-    DiffOp.GlobalOp (externalTensorProduct a b F G) (externalTensorProduct a b F G') :=
-  (boxOpRightAux a b F G G' l E hE).val
+def _root_.Stacks.AlgebraicGeometry.boxOpRight :
+    Stacks.DiffOp.GlobalOp (Stacks.AlgebraicGeometry.externalTensorProduct a b F G) (Stacks.AlgebraicGeometry.externalTensorProduct a b F G') :=
+  (Stacks.AlgebraicGeometry.boxOpRightAux a b F G G' l E hE).val
 
 /-- **`1 ⊠ E` is a differential operator of order at most `l` on `X ×_S Y / S`.** -/
-theorem isGlobalDiffOpOfOrder_boxOpRight :
-    DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap l
-      (boxOpRight a b F G G' l E hE) :=
-  (Iff.of_eq (congrArg (fun m ↦ DiffOp.IsGlobalDiffOpOfOrder
-      (Scheme.Hom.relativeStructureSheafMap m) l (boxOpRight a b F G G' l E hE))
-    (pullbackSwapMor_comp a b))).2 (boxOpRightAux a b F G G' l E hE).property
+theorem _root_.Stacks.AlgebraicGeometry.isGlobalDiffOpOfOrder_boxOpRight :
+    Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) l
+      (Stacks.AlgebraicGeometry.boxOpRight a b F G G' l E hE) :=
+  (Iff.of_eq (congrArg (fun m ↦ Stacks.DiffOp.IsGlobalDiffOpOfOrder
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap m) l (Stacks.AlgebraicGeometry.boxOpRight a b F G G' l E hE))
+    (Stacks.AlgebraicGeometry.pullbackSwapMor_comp a b))).2 (Stacks.AlgebraicGeometry.boxOpRightAux a b F G G' l E hE).property
 
 end
 
@@ -192,11 +192,11 @@ variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
 `F` of the category of finite-order differential operators on `X/S` and a morphism `E : G ⟶ G'` of
 the category on `Y/S`, the operator `1 ⊠ E : F ⊠ G ⟶ F ⊠ G'` of the category of finite-order
 differential operators on `X ×_S Y / S`. -/
-def boxHomRight (F : FiniteOrderDifferentialOperatorCategory a)
-    {G G' : FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G') :
-    boxProductObj F G ⟶ boxProductObj F G' :=
-  ⟨boxOpRight a b F.module G.module G'.module E.property.choose E.val E.property.choose_spec,
-    E.property.choose, isGlobalDiffOpOfOrder_boxOpRight a b F.module G.module G'.module
+def _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxHomRight (F : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    {G G' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G') :
+    Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductObj F G ⟶ Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductObj F G' :=
+  ⟨Stacks.AlgebraicGeometry.boxOpRight a b F.module G.module G'.module E.property.choose E.val E.property.choose_spec,
+    E.property.choose, Stacks.AlgebraicGeometry.isGlobalDiffOpOfOrder_boxOpRight a b F.module G.module G'.module
       E.property.choose E.val E.property.choose_spec⟩
 
 /-- **The box product `D ⊠ E` of two finite-order differential operators.** For morphisms
@@ -209,10 +209,10 @@ on `X/S` and `E : G ⟶ G'` on `Y/S` the operator `D ⊠ E = (1 ⊠ E) ∘ (D �
 The FUNCTOR of the remark is not constructed HERE: `map_id`, `map_comp` and the bilinearity on \
 morphisms are proved in `BoxProductFunctor`, and the affine description \
 `(M, N) ↦ M ⊗_R N`, `(D, D') ↦ D ⊗ D'` in `BoxProductAffineDescription`"]
-def boxHom {F F' : FiniteOrderDifferentialOperatorCategory a}
-    {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G') :
-    boxProductObj F G ⟶ boxProductObj F' G' :=
-  boxHomLeft G D ≫ boxHomRight F' E
+def _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxHom {F F' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
+    {G G' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G') :
+    Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductObj F G ⟶ Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductObj F' G' :=
+  Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxHomLeft G D ≫ Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxHomRight F' E
 
 end FiniteOrderDifferentialOperatorCategory
 

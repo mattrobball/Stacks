@@ -27,9 +27,10 @@ than for the literal `pullback` of `AlgebraicGeometry.stalkMap_adicCompletion_is
 * [Stacks Project, Tag 0BG5](https://stacks.math.columbia.edu/tag/0BG5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -65,6 +66,7 @@ theorem exists_adicCompletion_ringEquiv_of_ringEquiv {R S : Type*} [CommRing R] 
 end StacksDraft
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `A` be a local ring whose maximal ideal is finitely generated, let `g : X ⟶ Spec A` be a
 scheme over `A`, and let `π : Y ⟶ X`, `h : Y ⟶ Spec A^` exhibit `Y` as a fibre product of `X`
@@ -74,9 +76,9 @@ at `x` and of `Y` at `y` are isomorphic, compatibly with the map on stalks
 ([Stacks Project, Tag 0BG5]). -/
 theorem exists_adicCompletion_ringEquiv_stalkMap_of_isPullback
     (A : Type u) [CommRing A] [IsLocalRing A] (hfg : (IsLocalRing.maximalIdeal A).FG)
-    {X Y : Scheme.{u}} (g : X ⟶ Spec (.of A)) (π : Y ⟶ X)
-    (h : Y ⟶ Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A)))
-    (hsq : IsPullback π h g (Spec.map (CommRingCat.ofHom
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X)
+    (h : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A)))
+    (hsq : IsPullback π h g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A)))))
     (y : Y) (x : X) (hx : π.base y = x)
     (hclosed : g.base x = (⟨IsLocalRing.maximalIdeal A, inferInstance⟩ : PrimeSpectrum A)) :
@@ -91,22 +93,22 @@ theorem exists_adicCompletion_ringEquiv_stalkMap_of_isPullback
             (Y.presheaf.stalk y))).comp
           ((X.presheaf.stalkCongr (Inseparable.of_eq hx.symm)).hom ≫ π.stalkMap y).hom := by
   have hfst := hsq.isoPullback_hom_fst
-  have hq : (pullback.fst g (Spec.map (CommRingCat.ofHom
+  have hq : (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))).base
       (hsq.isoPullback.hom.base y) = π.base y :=
     congrArg (fun m : Y ⟶ X => m.base y) hfst
-  have hqx : (pullback.fst g (Spec.map (CommRingCat.ofHom
+  have hqx : (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))).base
       (hsq.isoPullback.hom.base y) = x := hq.trans hx
   have hstalk : π.stalkMap y =
       (X.presheaf.stalkCongr (Inseparable.of_eq hq.symm)).hom ≫
-        ((pullback.fst g (Spec.map (CommRingCat.ofHom
+        ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))).stalkMap
             (hsq.isoPullback.hom.base y) ≫ hsq.isoPullback.hom.stalkMap y) := by
-    rw [Scheme.Hom.stalkMap_congr_hom π (hsq.isoPullback.hom ≫ pullback.fst g _) hfst.symm y,
-      Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom π (hsq.isoPullback.hom ≫ pullback.fst g _) hfst.symm y,
+      AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
-  have hclosed' : g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+  have hclosed' : g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))).base
       (hsq.isoPullback.hom.base y)) =
       (⟨IsLocalRing.maximalIdeal A, inferInstance⟩ : PrimeSpectrum A) := by
@@ -118,7 +120,7 @@ theorem exists_adicCompletion_ringEquiv_stalkMap_of_isPullback
   obtain ⟨E₃, hE₃⟩ := StacksDraft.exists_adicCompletion_ringEquiv_of_ringEquiv
     (asIso (hsq.isoPullback.hom.stalkMap y)).commRingCatIsoToRingEquiv
   have hmor : (X.presheaf.stalkCongr (Inseparable.of_eq hqx.symm)).hom ≫
-      ((pullback.fst g (Spec.map (CommRingCat.ofHom
+      ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))))).stalkMap
           (hsq.isoPullback.hom.base y) ≫ hsq.isoPullback.hom.stalkMap y) =
       (X.presheaf.stalkCongr (Inseparable.of_eq hx.symm)).hom ≫ π.stalkMap y := by
@@ -142,3 +144,4 @@ theorem exists_adicCompletion_ringEquiv_stalkMap_of_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,6 +39,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 # Geometrically integral algebras
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -246,3 +247,4 @@ theorem geometricallyIntegral_iff_irreducible_and_reduced
       ⟨hirr k', (isReduced_tensor_comm_iff k S k').mpr (hred k')⟩⟩
 
 end
+end Stacks

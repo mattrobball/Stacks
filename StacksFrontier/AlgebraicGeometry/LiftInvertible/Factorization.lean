@@ -45,7 +45,7 @@ follows from Tag 09NY for `Z ⟶ W`. Only the topology of `X` is used, so the in
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

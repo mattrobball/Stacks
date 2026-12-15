@@ -50,9 +50,10 @@ Nothing here mentions a dualizing complex, so nothing here needs that pinning.
 * [Stacks Project, Tag 0BZJ](https://stacks.math.columbia.edu/tag/0BZJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -117,3 +118,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -272,7 +272,7 @@ private theorem power_map_productUniqueIso {D : Type u} [Category.{v} D]
     (V : SimplicialObject D) (U : CosimplicialObject (Type w))
     [∀ n : SimplexCategoryᵒᵖ, HasProduct fun _ : U.obj n.unop => V.obj n]
     {n m : SimplexCategoryᵒᵖ} (φ : n ⟶ m) [Unique (U.obj m.unop)] :
-    (V.power U).map φ ≫
+    ((CategoryTheory.SimplicialObject.power V U)).map φ ≫
         (CategoryTheory.Limits.productUniqueIso
           (fun _ : U.obj m.unop => V.obj m)).hom =
       eqToHom (SimplicialObject.power_obj V U n) ≫
@@ -301,7 +301,7 @@ private theorem simplexTrunc0OpHomSubsingleton
   exact Subsingleton.elim f.unop g.unop
 
 private theorem isDiscrete_verticesOverOne :
-    IsDiscrete (StructuredArrow (Opposite.op (SimplexCategory.mk 1))
+    CategoryTheory.IsDiscrete (StructuredArrow (Opposite.op (SimplexCategory.mk 1))
       (SimplexCategory.Truncated.inclusion 0).op) where
   subsingleton X Y := ⟨fun f g => by
     have := simplexTrunc0OpHomSubsingleton X.right Y.right
@@ -319,7 +319,7 @@ private theorem isDiscrete_verticesOverOne :
 universe a b c d
 
 private noncomputable def discreteLimitCone {J : Type a} [Category.{b} J]
-    {D : Type c} [Category.{d} D] (F : J ⥤ D) [HasProduct F.obj] [IsDiscrete J] : Cone F where
+    {D : Type c} [Category.{d} D] (F : J ⥤ D) [HasProduct F.obj] [CategoryTheory.IsDiscrete J] : Cone F where
   pt := ∏ᶜ F.obj
   π := {
     app := fun j => Pi.π F.obj j
@@ -333,7 +333,7 @@ private noncomputable def discreteLimitCone {J : Type a} [Category.{b} J]
   }
 
 private noncomputable def isLimit_discreteLimitCone {J : Type a} [Category.{b} J]
-    {D : Type c} [Category.{d} D] (F : J ⥤ D) [HasProduct F.obj] [IsDiscrete J] :
+    {D : Type c} [Category.{d} D] (F : J ⥤ D) [HasProduct F.obj] [CategoryTheory.IsDiscrete J] :
     IsLimit (discreteLimitCone F) := by
   refine {
     lift := fun s => Pi.lift fun j => s.π.app j

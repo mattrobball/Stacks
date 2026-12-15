@@ -68,33 +68,35 @@ therefore named here, at the `toRingCat` spelling, and the binary one is passed 
 * [Stacks Project, Tag 01CI](https://stacks.math.columbia.edu/tag/01CI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The category of sheaves of modules on a scheme has binary biproducts, named at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the structure sheaf. -/
-theorem hasBinaryBiproducts_sheafOfModules_toRingCat (W : Scheme.{u}) :
+theorem hasBinaryBiproducts_sheafOfModules_toRingCat (W : AlgebraicGeometry.Scheme.{u}) :
     HasBinaryBiproducts (SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :=
   inferInstanceAs (HasBinaryBiproducts W.Modules)
 
 /-- Two sheaves of modules on a scheme have a biproduct, named at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the structure sheaf. -/
-theorem hasBinaryBiproduct_sheafOfModules_toRingCat (W : Scheme.{u})
-    (A B : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :
+theorem hasBinaryBiproduct_sheafOfModules_toRingCat (W : AlgebraicGeometry.Scheme.{u})
+    (A B : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :
     HasBinaryBiproduct A B :=
   (hasBinaryBiproducts_sheafOfModules_toRingCat W).has_binary_biproduct A B
 
 /-- The category of sheaves of modules on a scheme has colimits, named at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the structure sheaf. -/
-theorem hasColimits_sheafOfModules_toRingCat (W : Scheme.{u}) :
+theorem hasColimits_sheafOfModules_toRingCat (W : AlgebraicGeometry.Scheme.{u}) :
     HasColimits (SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥W) W.sheaf)) :=
   inferInstanceAs (HasColimits W.Modules)
 
 attribute [local instance] hasColimits_sheafOfModules_toRingCat
@@ -105,7 +107,7 @@ namespace FiniteOrderDifferentialOperatorCategory
 /-- **An isomorphism of the underlying sheaves of modules is an isomorphism of the category of
 finite-order differential operators**: both directions are operators of order zero, and reading a
 morphism of modules as such an operator is compatible with composition and identities. -/
-noncomputable def isoOfModuleIso {X S : Scheme.{u}} {a : X ⟶ S}
+noncomputable def isoOfModuleIso {X S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
     {F G : FiniteOrderDifferentialOperatorCategory a} (e : F.module ≅ G.module) : F ≅ G where
   hom := homOrderZeroAddMonoidHom F G e.hom
   inv := homOrderZeroAddMonoidHom G F e.inv
@@ -117,6 +119,7 @@ noncomputable def isoOfModuleIso {X S : Scheme.{u}} {a : X ⟶ S}
 end FiniteOrderDifferentialOperatorCategory
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open FiniteOrderDifferentialOperatorCategory
 
@@ -130,7 +133,7 @@ noncomputable instance fintypeDeRhamBoxIndex (n : ℕ) : Fintype (deRhamBoxIndex
   Set.Finite.fintype
     (Set.Finite.ofFinset (Finset.antidiagonal n) (fun _ => Finset.mem_antidiagonal))
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- The family of summands of the degree-`n` term of `Tot(Ω^•_{X/S} ⊠ Ω^•_{Y/S})`: the term of
 the double complex in degree `(p, q)` for each pair with `p + q = n`. -/
@@ -167,8 +170,8 @@ theorem bicone_ι_comp_deRhamBoxTotalXIso_hom (n : ℕ) (j : deRhamBoxIndex n) :
 the sheaf of relative differentials of `X ×_S Y / S` as the direct sum of the pullbacks of
 `Ω_{X/S}` and of `Ω_{Y/S}`. -/
 noncomputable def deRhamBoxSplitIso :
-    ((Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⊞
-        (Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b)) ≅
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⊞
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b)) ≅
       relativeDifferentials (pullback.fst a b ≫ a) :=
   letI := isIso_biprodDesc_relativeDifferentialsMap (pullback.fst a b) (pullback.snd a b) a b
     (IsPullback.of_hasPullback a b)
@@ -181,17 +184,17 @@ noncomputable def deRhamBoxSplitIso :
 
 /-- The chosen tensor, exterior and symmetric algebras of `pr₁^*Ω_{X/S}`. -/
 noncomputable abbrev deRhamBoxAlgebrasLeft := SheafOfModules.algebras _
-  ((Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a))
+  ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a))
 
 /-- The chosen tensor, exterior and symmetric algebras of `pr₂^*Ω_{Y/S}`. -/
 noncomputable abbrev deRhamBoxAlgebrasRight := SheafOfModules.algebras _
-  ((Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b))
+  ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b))
 
 /-- The direct sum `pr₁^*Ω_{X/S} ⊞ pr₂^*Ω_{Y/S}` of the two pullbacks of the sheaves of relative
 differentials to the fibre product. -/
-noncomputable abbrev deRhamBoxSplitSum : (pullback a b).Modules :=
-  (Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⊞
-    (Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b)
+noncomputable abbrev deRhamBoxSplitSum : (Limits.pullback a b).Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst a b)).obj (relativeDifferentials a) ⊞
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd a b)).obj (relativeDifferentials b)
 
 /-- The chosen tensor, exterior and symmetric algebras of
 `pr₁^*Ω_{X/S} ⊞ pr₂^*Ω_{Y/S}`. -/
@@ -225,9 +228,9 @@ noncomputable def deRhamBoxModuleIso (n : ℕ) :
         (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b) n)
       (Equiv.ulift (α := deRhamBoxIndex n)).symm (fun j => deRhamBoxSummandIso a b n j) ≪≫
     @SheafOfModules.exteriorPowerBiprodIso _ _ _ _
-      (hasBinaryBiproduct_sheafOfModules_toRingCat (pullback a b) _ _)
+      (hasBinaryBiproduct_sheafOfModules_toRingCat (Limits.pullback a b) _ _)
       (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b) (deRhamBoxAlgebrasSum a b) n ≪≫
-    (Scheme.Modules.exteriorPowerFunctor (pullback a b) (n : ℤ)).mapIso (deRhamBoxSplitIso a b)
+    (Scheme.Modules.exteriorPowerFunctor (Limits.pullback a b) (n : ℤ)).mapIso (deRhamBoxSplitIso a b)
 
 /-- The degreewise Künneth isomorphism read on the biproduct of the summands: the isomorphism of
 sheaves of modules `AlgebraicGeometry.Scheme.Hom.deRhamBoxModuleIso`, as a differential operator
@@ -276,3 +279,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

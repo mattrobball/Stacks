@@ -42,13 +42,15 @@ morphism is left exact at section universe `u + 1`.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation `η : Φ ⟶ Ψ` between functors which preserve the limit of a diagram
 `K` is an isomorphism at that limit as soon as it is an isomorphism at each vertex of `K`.  This
@@ -76,10 +78,11 @@ end CategoryTheory.NatTrans
 universe u v w m t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The comparison map at a kernel, from preservation of that one kernel.**  The comparison map
 `c_φ^{sh}` below an arrow `φ : x ⟶ y` of `𝒳` is an isomorphism at the kernel of `α : 𝒢 ⟶ 𝒢'`
@@ -105,14 +108,14 @@ theorem isIso_restrictSheafPullbackComparison_kernel_of_preservesLimit [UnivLE.{
       (parallelPair.ext (Iso.refl _) (Iso.refl _) (by simp) (by simp) :
         parallelPair (r.map α) 0 ≅ parallelPair α 0 ⋙ r)
   have : PreservesLimit (parallelPair α 0) (r ⋙ a) := comp_preservesLimit r a
-  exact NatTrans.isIso_app_limit_of_preservesLimit
+  exact CategoryTheory.NatTrans.isIso_app_limit_of_preservesLimit
     (restrictSheafPullbackComparisonNatTrans B E h S hS p hp φ)
     (parallelPair α 0) (by rintro (_ | _) <;> assumption)
 
 section Succ
 
 variable {𝒴 : Type (u + 1)} [Category.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- **The rule `LQCoh^fbc` cuts out a weak Serre subcategory on a category fibred in groupoids**,
 at section universe `u + 1`, as soon as `a_{small}^*` along every arrow over a flat morphism
@@ -120,16 +123,16 @@ preserves the kernels of morphisms of quasi-coherent modules on the small étale
 target (`hker`), which always holds by
 `AlgebraicGeometry.Stack.preservesFiniteLimits_sheafifiedPullbackComparisonUnivLE_succ`. -/
 theorem isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafRule_of_preservesKernel
-    (hker : ∀ {x y : 𝒴} (φ : x ⟶ y), Flat (B.inclusion.map (q.map φ).left) →
+    (hker : ∀ {x y : 𝒴} (φ : x ⟶ y), AlgebraicGeometry.Flat (B.inclusion.map (q.map φ).left) →
       ∀ {M N : SheafOfModules.{u + 1} (SmallEtale.structureSheaf E (q.obj y).left.obj
           (contains_base B E h S hS q y))} (f : M ⟶ N),
-        M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+        (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
           PreservesLimit (parallelPair f 0)
             (sheafifiedPullbackComparisonUnivLE.{u, u + 1, u, u + 1} B E h S hS q hq
               (etaleTopology B) (etaleTopology_le_topology B) φ)) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS q
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS q
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS q hq (etaleTopology B)
         (etaleTopology_le_topology B)))
       (fun F => locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS q hq F.val) := by
@@ -178,9 +181,9 @@ theorem isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafRule_of_preserve
 
 /-- **`a_{small}^*` along a flat morphism is left exact, at section universe `u + 1`.** -/
 theorem preservesFiniteLimits_sheafifiedPullbackComparisonUnivLE_succ {𝒳 : Type v}
-    [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) {x y : 𝒳} (φ : x ⟶ y)
-    (hflat : Flat (B.inclusion.map (p.map φ).left)) :
+    (hflat : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left)) :
     PreservesFiniteLimits (sheafifiedPullbackComparisonUnivLE.{u, v, w, u + 1} B E h S hS p hp τ hτ
       φ) :=
   have := SmallEtale.preservesFiniteLimits_sheafificationPullback_succ E
@@ -193,7 +196,7 @@ at section universe `u + 1`. -/
 theorem isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafRule :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS q
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS q
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS q hq (etaleTopology B)
         (etaleTopology_le_topology B)))
       (fun F => locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS q hq F.val) :=
@@ -217,3 +220,4 @@ theorem isWeakSerre_locallyQuasicoherentFlatBaseChangeSheafRule :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

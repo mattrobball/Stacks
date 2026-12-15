@@ -112,6 +112,7 @@ uses, since the one-forms it is applied to are the coordinate differentials `d x
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -121,8 +122,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uI
 
@@ -352,7 +353,7 @@ public theorem isSquareZero_of_isIntegrable (hext : IsGradedExterior D Om wedge 
   refine AddMonoidHom.ext fun x => ?_
   refine AdicCompletion.ext fun n => ?_
   obtain ⟨z, hz⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
   have hxz : x.val n = (toCompletedTensor p D (Om i) M z).val n := hz.symm
   rw [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, AdicCompletion.val_zero_apply,
     differential_val_congr p D Om wedge deRham M nabla hleib (i + 1) n _ _
@@ -440,9 +441,9 @@ public noncomputable def nabla : CompletedConnection 2 D (Om 1) dmap M where
 @[simp] public theorem nabla_apply (m : M) : nabla m = 0 := rfl
 
 /-- The `p`-adic ideal of the counterexample is zero, because `2 = 0` in `ℤ/2`. -/
-public theorem pAdicIdeal_eq_bot : pAdicIdeal (A := D) 2 = ⊥ := by
+public theorem pAdicIdeal_eq_bot : DividedPowers.pAdicIdeal (A := D) 2 = ⊥ := by
   have h : ((2 : ℕ) : D) = 0 := by decide
-  rw [pAdicIdeal, h, Ideal.span_singleton_eq_bot]
+  rw [DividedPowers.pAdicIdeal, h, Ideal.span_singleton_eq_bot]
 
 /-- **The image of `1 ⊗ 1` in the completed tensor product is not zero.**  The `p`-adic ideal is
 `(0)`, so the level-one quotient of `M ⊗_D Ω^i_D` is `M ⊗_D Ω^i_D` itself, and `1 ⊗ 1` is nonzero
@@ -490,7 +491,7 @@ public theorem isIntegrable : IsIntegrable 2 D (Om 1) dx nabla := by
 
 /-- The module of the counterexample is `p`-adically complete: the `p`-adic ideal is zero. -/
 public theorem isPAdicallyComplete : IsPAdicallyComplete 2 D M := by
-  change IsAdicComplete (pAdicIdeal (A := D) 2) M
+  change IsAdicComplete (DividedPowers.pAdicIdeal (A := D) 2) M
   rw [pAdicIdeal_eq_bot]
   infer_instance
 
@@ -597,3 +598,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

@@ -78,7 +78,7 @@ variable {X : Type u} [TopologicalSpace X]
 pairwise intersection is empty, and a sheaf has a single section over the empty open. -/
 private theorem isCompatible_of_pairwise_inf_eq_bot {ι : Type*}
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{w}) (V : ι → Opens X)
-    (hV : Pairwise fun i j ↦ V i ⊓ V j = ⊥) (s : ∀ j, ToType (F.obj.obj (op (V j)))) :
+    (hV : _root_.Pairwise fun i j ↦ V i ⊓ V j = ⊥) (s : ∀ j, ToType (F.obj.obj (op (V j)))) :
     TopCat.Presheaf.IsCompatible (X := TopCat.of X) F.obj V s := by
   intro i j
   obtain rfl | hij := eq_or_ne i j
@@ -96,7 +96,7 @@ private theorem exists_fin_pairwise_disjoint_opens_refinement
     [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X]
     {ι : Type*} {U : ι → Opens X} (hU : IsOpenCover U) :
     ∃ (n : ℕ) (V : Fin n → Opens X), (⊤ : Opens X) ≤ iSup V ∧
-      (Pairwise fun i j ↦ V i ⊓ V j = ⊥) ∧ ∀ j, ∃ i, V j ≤ U i := by
+      (_root_.Pairwise fun i j ↦ V i ⊓ V j = ⊥) ∧ ∀ j, ∃ i, V j ≤ U i := by
   obtain ⟨n, W, hWref, hWcov, hWdisj⟩ := hU.exists_finite_nonempty_disjoint_clopen_cover
   refine ⟨n, fun j ↦ ⟨W j, (W j).isClopen'.2⟩, fun x _ ↦ ?_, fun i j hij ↦ ?_,
     fun j ↦ (hWref j).2⟩

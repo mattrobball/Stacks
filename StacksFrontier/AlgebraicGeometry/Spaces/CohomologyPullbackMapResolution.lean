@@ -31,6 +31,7 @@ followed by the comparison of the exact restriction of scalars with cohomology.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -38,7 +39,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.RightDerivedCoEdge (homologyToMapHomology)
@@ -46,8 +47,9 @@ open Stacks.Cohomology.RightDerivedCoEdge (homologyToMapHomology)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance 10000] spaceModulesAbelianWrittenOut
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
@@ -56,7 +58,7 @@ attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modu
 /-- **The pullback map on cohomology, on injective resolutions.** -/
 theorem isoRightDerivedObj_inv_comp_cohomologyPullbackMap (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (hflat : IsFlat B S hS f.hom)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (γ : (injectiveResolution G).cocomplex ⟶
       ((modulePushforward B S hS f).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (injectiveResolution ((modulePullback B S hS f).obj G)).cocomplex)
@@ -112,9 +114,9 @@ theorem isoRightDerivedObj_inv_comp_cohomologyPullbackMap (f : X ⟶ Y)
           hZ (acyclicPushforwardOfInjective_of_isFlat B S hS f hflat) n).inv ≫
         (NatTrans.rightDerived (globalSectionsPushforwardIsoSite B S hS f).hom n).app
           ((modulePullback B S hS f).obj G) ≫
-        ((globalSectionsFunctor.{u + 1, u, u, u}
-          (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerivedCompIso
-            (globalSectionsRestrictScalars B S hS f) n).hom.app
+        ((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+          (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
+            (globalSectionsRestrictScalars B S hS f) n)).hom.app
           ((modulePullback B S hS f).obj G) :=
     rfl
   refine (congrArg (((injectiveResolution G).isoRightDerivedObj
@@ -131,3 +133,4 @@ theorem isoRightDerivedObj_inv_comp_cohomologyPullbackMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

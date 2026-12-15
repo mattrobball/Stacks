@@ -61,22 +61,24 @@ Stacks 06TV is lifted there by `AlgebraicGeometry.SheafOfModules.sheafULift`.
 * [Stacks Project, Tag 06TV](https://stacks.math.columbia.edu/tag/06TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
   (τ : GrothendieckTopology B.Schemes) (J : GrothendieckTopology (BigAffineFppf B S hS))
 
 /-- The structure sheaf of Stacks 06TV with its sections, commutative rings in the scheme universe
 `u`, replaced by their `ULift` to the universe `max u v w`. -/
-noncomputable def liftedStructureSheaf (hp : p.IsFiberedInGroupoids) (hτ : τ ≤ B.topology) :
+noncomputable def liftedStructureSheaf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hτ : τ ≤ B.topology) :
     Sheaf (associatedTopology B S hS p τ) CommRingCat.{max u v w} :=
   (SheafOfModules.sheafULift.{u, v, w} (associatedTopology B S hS p τ)).obj
     (structureSheaf B S hS p hp τ hτ)
@@ -210,7 +212,7 @@ end Dense
 
 /-- Stacks 0H0B for the fppf topology: the affine inclusion of a category fibred in groupoids is a
 dense subsite for the associated fppf topologies. -/
-theorem isDenseSubsite_affineInclusion_fppf (hp : p.IsFiberedInGroupoids) :
+theorem isDenseSubsite_affineInclusion_fppf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p (BigAffineFppf.topology B S hS))
       (associatedTopology B S hS p B.topology) :=
@@ -221,7 +223,7 @@ theorem isDenseSubsite_affineInclusion_fppf (hp : p.IsFiberedInGroupoids) :
 /-- The inclusion of the affine subsite of the associated fppf site of a category fibred in
 groupoids, as a morphism of ringed topoi for the lifted structure sheaf of Stacks 06TV. -/
 @[stacks 0H0C "the fppf topology"]
-noncomputable def affineToFullFppf (hp : p.IsFiberedInGroupoids) :
+noncomputable def affineToFullFppf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     letI : (AffineCategory.inclusion B S hS p).IsDenseSubsite
         (associatedAffineTopology B S hS p (BigAffineFppf.topology B S hS))
         (associatedTopology B S hS p B.topology) :=
@@ -238,3 +240,4 @@ noncomputable def affineToFullFppf (hp : p.IsFiberedInGroupoids) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

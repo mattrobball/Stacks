@@ -25,9 +25,10 @@ Let `p : 𝒳 ⥤ 𝒞` be fibred in groupoids, let `P` be an object of `𝒞` a
   projection of the 2-fibre product is equivalent over `𝒯` to the category of elements.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -60,7 +61,7 @@ lemma ext' {a : 𝒯} {s t : SliceHom p p𝒯 P y g a} (hk : s.k = t.k)
   obtain ⟨k', m', _⟩ := t
   dsimp only at hk hm
   subst hk
-  simp only [eqToHom_refl, Functor.map_id, Category.comp_id] at hm
+  simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.comp_id] at hm
   subst hm
   rfl
 
@@ -88,7 +89,7 @@ lemma isHomLift_comp (hy : y ⋙ p = p𝒯) {a' a : 𝒯} (h : a' ⟶ a) (s : Sl
   have : p.IsHomLift (p𝒯.map h ≫ 𝟙 (p𝒯.obj a)) (y.map h ≫ s.m) := inferInstance
   rwa [Category.comp_id] at this
 
-variable (hp : p.IsFiberedInGroupoids) (hy : y ⋙ p = p𝒯) (hg : g ⋙ p = Over.forget P)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (hy : y ⋙ p = p𝒯) (hg : g ⋙ p = Over.forget P)
 include hp hy hg
 
 /-- Restriction of a section along `h : a' ⟶ a`: precompose the morphism to `P` with `p𝒯 h`, and
@@ -156,7 +157,7 @@ lemma restrict_id {a : 𝒯} (s : SliceHom p p𝒯 P y g a) : restrict hp hy hg 
   refine (eq_restrict hp hy hg (𝟙 a) s s (by simp) ?_).symm
   have : (Over.homMk (p𝒯.map (𝟙 a)) (by simp) : Over.mk s.k ⟶ Over.mk s.k) = 𝟙 _ := by
     ext; simp
-  rw [this, Functor.map_id, Functor.map_id, Category.comp_id, Category.id_comp]
+  rw [this, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
 
 /-- Restriction along `f ≫ h` is restriction along `h` followed by restriction along `f`. -/
 lemma restrict_comp {a'' a' a : 𝒯} (f : a'' ⟶ a') (h : a' ⟶ a) (s : SliceHom p p𝒯 P y g a) :
@@ -200,7 +201,7 @@ end SliceHom
 open SliceHom
 
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {P : 𝒞} {y : 𝒯 ⥤ X} {g : Over P ⥤ X}
-  (hp : p.IsFiberedInGroupoids) (hy : y ⋙ p = p𝒯) (hg : g ⋙ p = Over.forget P)
+  (hp : (Functor.IsFiberedInGroupoids p)) (hy : y ⋙ p = p𝒯) (hg : g ⋙ p = Over.forget P)
 
 /-- The presheaf on `𝒯` of pairs `(k, m)` of a morphism `k : p𝒯 a ⟶ P` and a vertical morphism
 `m : y a ⟶ g k`, with restriction maps `SliceHom.restrict`. -/
@@ -237,8 +238,8 @@ noncomputable abbrev ofElements :
     { hbase := p𝒯.map u.base
       a := u.base
       b := Over.homMk (p𝒯.map u.base) (by simp [k_eq_of_eq_restrict hp hy hg hfib])
-      ha := IsHomLift.map p𝒯 u.base
-      hb := IsHomLift.map (Over.forget P) (Over.homMk (p𝒯.map u.base)
+      ha := CategoryTheory.IsHomLift.map p𝒯 u.base
+      hb := CategoryTheory.IsHomLift.map (Over.forget P) (Over.homMk (p𝒯.map u.base)
         (by simp [k_eq_of_eq_restrict hp hy hg hfib]) :
           Over.mk Z.fiber.as.k ⟶ Over.mk W.fiber.as.k)
       w := w_of_eq_restrict hp hy hg hfib }
@@ -329,9 +330,9 @@ variable {𝒞 : Type u₁} [Category.{v} 𝒞] {X : Type u₃} [Category.{v} X]
 /-- **The fibre of a 1-morphism out of a slice at a point.** The first projection of
 `𝒯 ×_{y, 𝒳, g} 𝒞/P` is equivalent over `𝒯` to the category of elements of the presheaf of pairs
 `(k, m)` of a morphism `k : p𝒯 a ⟶ P` and a vertical morphism `m : y a ⟶ g k`. -/
-theorem nonempty_equivalenceOver (hp : p.IsFiberedInGroupoids) (hy : y ⋙ p = p𝒯)
+theorem nonempty_equivalenceOver (hp : (Functor.IsFiberedInGroupoids p)) (hy : y ⋙ p = p𝒯)
     (hg : g ⋙ p = Over.forget P)
-    (hfst : (fst p𝒯 (Over.forget P) p y g).IsFiberedInGroupoids) :
+    (hfst : (Functor.IsFiberedInGroupoids (fst p𝒯 (Over.forget P) p y g))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (fst p𝒯 (Over.forget P) p y g)
       (presheafOfCategories (presheaf hp hy hg ⋙ typeToCat)).p) :=
   ⟨(StacksRepresentableCFG.equivalenceOverOfIsEquivalence
@@ -341,3 +342,4 @@ theorem nonempty_equivalenceOver (hp : p.IsFiberedInGroupoids) (hy : y ⋙ p = p
 end CategoryTheory.TwoFibreProductOver.SliceSourceFibre
 
 end
+end Stacks

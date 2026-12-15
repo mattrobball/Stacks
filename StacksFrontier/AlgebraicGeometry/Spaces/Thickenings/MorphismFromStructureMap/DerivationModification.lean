@@ -19,9 +19,10 @@ the modification datum from `θ` on the site of the ambient space, and the exist
 uniqueness of the resulting morphism of pairs.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.RingedToposModules (directImageModules inverseImageDerivationEquiv)
 open Stacks.Thickenings
@@ -29,8 +30,9 @@ open Stacks.Thickenings
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Modification
 
@@ -571,3 +573,4 @@ end Modification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,6 +73,7 @@ there exists `m ∈ M` such that `𝔭` is minimal among the prime ideals contai
 
 @[expose] public section
 
+namespace Stacks
 variable (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
 /-- A prime ideal `I` of `R` is *weakly associated* to the `R`-module `M` if `I` is minimal among
@@ -256,7 +257,7 @@ theorem weaklyAssociated_iff_localization_and_exists_radical_eq
           = IsLocalRing.maximalIdeal (Localization.AtPrime p)) :=
   ⟨weaklyAssociated_iff_localization p, weaklyAssociated_maximalIdeal_iff_exists_radical_eq⟩
 
-open Submodule Ideal
+open Submodule _root_.Ideal
 
 /-- A prime ideal `q` of a commutative ring `R` is a *weakly associated prime* of an `R`-module `M`
 if there exists `m : M` such that `q` is a minimal prime over the annihilator
@@ -521,3 +522,8 @@ theorem weakAss_eq_minimalPrimes0EMA [IsReduced R] :
     exact (hq0.mem_or_mem (hf ▸ q0.zero_mem)).resolve_right fun hh => hmp (hqp (hq0q hh))
   · rw [Submodule.mem_annihilator_span_singleton, smul_eq_mul, mul_one] at hf
     simp [hf]
+end
+end
+end
+end
+end Stacks

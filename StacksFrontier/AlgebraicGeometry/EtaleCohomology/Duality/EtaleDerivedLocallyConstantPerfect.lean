@@ -126,9 +126,9 @@ theorem isPerfect_etaleDerivedEquivalence_functor_obj
       ((etaleDerivedEquivalence.{u, 0} Λ S).functor.obj K) := by
   let Φ := (etaleModulesEquivalence.{u, 0} Λ S).functor
   have : ((etaleDerivedEquivalence.{u, 0} Λ S).functor.obj K).IsGE a :=
-    Φ.isGE_obj_mapDerivedCategory K a inferInstance
+    (CategoryTheory.Functor.isGE_obj_mapDerivedCategory Φ K a inferInstance)
   have : ((etaleDerivedEquivalence.{u, 0} Λ S).functor.obj K).IsLE b :=
-    Φ.isLE_obj_mapDerivedCategory K b inferInstance
+    (CategoryTheory.Functor.isLE_obj_mapDerivedCategory Φ K b inferInstance)
   refine AlgebraicGeometry.RingedSite.isPerfect_of_isFiniteTypeLocallyConstantModuleSheaf_homology
     (etaleRingedSite.{u, 0} Λ S) (ULift.{u + 1} Λ)
     (Stacks.ConstantRingModules.constantRingedSiteRingMap (etaleSmallModelTopology.{u, 0} S)

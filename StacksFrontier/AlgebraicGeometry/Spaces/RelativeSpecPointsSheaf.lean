@@ -32,15 +32,17 @@ corresponding objects `AlgebraicGeometry.Space.specPointOver` along the identity
 component.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- The identity of `T`, as a morphism over `X` between the objects `specPointOver T x` and
 `specPointOver T x'` of two equal points. -/
@@ -363,3 +365,4 @@ theorem isSheaf_relativeSpecPoints (A : AlgebraSheaf.{u, u} B S hS X.obj X.prope
 end AlgebraicGeometry.Space
 
 end
+end Stacks

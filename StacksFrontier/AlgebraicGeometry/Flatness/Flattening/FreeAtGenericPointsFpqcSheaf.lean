@@ -90,22 +90,24 @@ and turned into `AlgebraicGeometry.FreeAtPointOfRank` by
 * [Stacks Project, Tag 05IA](https://stacks.math.columbia.edu/tag/05IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections on a basic open -/
 
 /-- **Sections spanning on an affine open still span on a basic open of it.** The sections of a
 quasi-coherent module over the basic open of `a` are the localization of its sections over the
 affine open away from `a`, and the image of a spanning family spans a localization. -/
-theorem span_sections_basicOpen_of_span {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (a : Γ(X, U)) {ι : Type*} (s : ι → Γ(F, U))
+theorem span_sections_basicOpen_of_span {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (a : Γ(X, U)) {ι : Type*} (s : ι → Γ(F, U))
     (hs : Submodule.span Γ(X, U) (Set.range s) = ⊤) :
     Submodule.span Γ(X, X.basicOpen a)
       (Set.range fun i ↦ restrictₗ F (X.basicOpen_le a) (s i)) = ⊤ := by
@@ -130,10 +132,10 @@ theorem span_sections_basicOpen_of_span {X : Scheme.{u}} (F : X.Modules) [F.IsQu
 a prescribed open neighbourhood of the point.** Intersect the affine open produced there with the
 prescribed one and shrink to a basic open inside the intersection; the spanning sections survive
 by `AlgebraicGeometry.span_sections_basicOpen_of_span`. -/
-theorem exists_affineOpen_le_span_sections_of_stalkFreeOfRank {X : Scheme.{u}} (F : X.Modules)
+theorem exists_affineOpen_le_span_sections_of_stalkFreeOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (x : X) (W : X.Opens) (hxW : x ∈ W) (p : ℕ)
     (h : StalkFreeOfRank F x p) :
-    ∃ (U : X.Opens) (_ : IsAffineOpen U) (_ : x ∈ U) (_ : U ≤ W) (s : Fin p → Γ(F, U)),
+    ∃ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : x ∈ U) (_ : U ≤ W) (s : Fin p → Γ(F, U)),
       Submodule.span Γ(X, U) (Set.range s) = ⊤ := by
   obtain ⟨U₁, hU₁, hxU₁, s₁, hs₁⟩ :=
     exists_affineOpen_span_sections_of_stalkFreeOfRank F x p h
@@ -156,19 +158,19 @@ affine open `V₀` of the target contains a basic open `V` of `V₀` around `y`;
 `g ⁻¹ᵁ V` keeps the source open affine — it is a basic open of it, by
 `AlgebraicGeometry.Scheme.basicOpen_appLE` — makes it surject onto `V`, and preserves the spanning
 sections because its sections are a localization. -/
-theorem exists_affineOpen_surjective_span_sections_of_stalkFreeOfRank {X Y : Scheme.{u}}
-    (g : X ⟶ Y) [Smooth g] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (y : Y) (x : X)
+theorem exists_affineOpen_surjective_span_sections_of_stalkFreeOfRank {X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (y : Y) (x : X)
     (hgx : g.base x = y) (p : ℕ) (h : StalkFreeOfRank F x p) :
-    ∃ (V : Y.Opens) (_ : IsAffineOpen V) (_ : y ∈ V) (U : X.Opens) (_ : IsAffineOpen U)
+    ∃ (V : Y.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (_ : y ∈ V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U)
       (_ : x ∈ U) (_ : U ≤ g ⁻¹ᵁ V) (_ : ∀ w ∈ V, ∃ z ∈ U, g.base z = w)
       (s : Fin p → Γ(F, U)), Submodule.span Γ(X, U) (Set.range s) = ⊤ := by
   obtain ⟨V₀, hV₀, hyV₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := ⊤) trivial
   obtain ⟨U, hU, hxU, hUV₀, s, hs⟩ := exists_affineOpen_le_span_sections_of_stalkFreeOfRank F x
     (g ⁻¹ᵁ V₀) (show g.base x ∈ V₀ from hgx ▸ hyV₀) p h
   obtain ⟨a, hale, hya⟩ := hV₀.exists_basicOpen_le
     (V := (⟨g.base '' (U : Set X), g.isOpenMap _ U.isOpen⟩ : Y.Opens)) ⟨y, x, hxU, hgx⟩ hyV₀
-  have hbo := Scheme.basicOpen_appLE g U V₀ hUV₀ a
+  have hbo := AlgebraicGeometry.Scheme.basicOpen_appLE g U V₀ hUV₀ a
   have hmem : ∀ z ∈ U, g.base z ∈ Y.basicOpen a →
       z ∈ X.basicOpen (g.appLE V₀ U hUV₀ a) := fun z hz hza ↦ hbo ▸ ⟨hz, hza⟩
   refine ⟨Y.basicOpen a, hV₀.basicOpen a, hya, X.basicOpen (g.appLE V₀ U hUV₀ a),
@@ -182,18 +184,18 @@ theorem exists_affineOpen_surjective_span_sections_of_stalkFreeOfRank {X Y : Sch
 
 /-- The functions on an affine open of the source of a smooth morphism form a smooth algebra over
 the functions on an affine open of the target it lies over. -/
-theorem algebraSmooth_appLE {X Y : Scheme.{u}} (g : X ⟶ Y) [Smooth g] {V : Y.Opens}
-    (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
+theorem algebraSmooth_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
     letI := (g.appLE V U hUV).hom.toAlgebra
     Algebra.Smooth Γ(Y, V) Γ(X, U) := by
   let := (g.appLE V U hUV).hom.toAlgebra
   exact RingHom.smooth_algebraMap.1
-    (HasRingHomProperty.appLE @Smooth g ‹Smooth g› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+    (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Smooth g ‹AlgebraicGeometry.Smooth g› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
 
 /-- The functions on an affine open of the source of a smooth morphism form an algebra of finite
 presentation over the functions on an affine open of the target it lies over. -/
-theorem finitePresentation_appLE_algebra {X Y : Scheme.{u}} (g : X ⟶ Y) [Smooth g] {V : Y.Opens}
-    (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
+theorem finitePresentation_appLE_algebra {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
     letI := (g.appLE V U hUV).hom.toAlgebra
     Algebra.FinitePresentation Γ(Y, V) Γ(X, U) := by
   let := (g.appLE V U hUV).hom.toAlgebra
@@ -201,8 +203,8 @@ theorem finitePresentation_appLE_algebra {X Y : Scheme.{u}} (g : X ⟶ Y) [Smoot
 
 /-- The functions on an affine open of the source of a smooth morphism are flat over the functions
 on an affine open of the target it lies over. -/
-theorem flat_appLE_algebra {X Y : Scheme.{u}} (g : X ⟶ Y) [Smooth g] {V : Y.Opens}
-    (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
+theorem flat_appLE_algebra {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) :
     letI := (g.appLE V U hUV).hom.toAlgebra
     Module.Flat Γ(Y, V) Γ(X, U) := by
   let := (g.appLE V U hUV).hom.toAlgebra
@@ -215,31 +217,31 @@ functions whose spectrum is again geometrically integral.
 `AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE` exhibits `Spec.map (g.appLE V U _)` as
 `g.resLE V U _` conjugated by the two isomorphisms of
 `AlgebraicGeometry.IsAffineOpen.isoSpec`, and geometric integrality respects isomorphisms. -/
-theorem geometricallyIntegral_specMap_appLE {X Y : Scheme.{u}} (g : X ⟶ Y) {V : Y.Opens}
-    (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V)
-    (hg : GeometricallyIntegral (g.resLE V U hUV)) :
-    GeometricallyIntegral (Spec.map (g.appLE V U hUV)) := by
+theorem geometricallyIntegral_specMap_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V)
+    (hg : AlgebraicGeometry.GeometricallyIntegral (g.resLE V U hUV)) :
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (g.appLE V U hUV)) := by
   have : IsIso U.toSpecΓ := by rw [← hU.isoSpec_hom]; infer_instance
   have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
-  refine (MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIntegral)
-    U.toSpecΓ (Spec.map (g.appLE V U hUV))).mp ?_
-  rw [Scheme.Opens.toSpecΓ_SpecMap_appLE]
+  refine (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIntegral)
+    U.toSpecΓ (AlgebraicGeometry.Spec.map (g.appLE V U hUV))).mp ?_
+  rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE]
   exact MorphismProperty.RespectsIso.postcomp _ V.toSpecΓ _ hg
 
 /-- **The geometric integrality hypothesis of [Stacks, Tag 05IA] for a pair of affine opens of a
 smooth morphism with geometrically irreducible fibres.** The source open is assumed to surject onto
 the target open, which is what keeps the fibres of the restriction geometrically irreducible. -/
-theorem geometricallyIntegral_specMap_algebraMap_appLE_of_smooth {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [Smooth g] [GeometricallyIrreducible g] {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
-    (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) [Surjective (g.resLE V U hUV)] :
+theorem geometricallyIntegral_specMap_algebraMap_appLE_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.GeometricallyIrreducible g] {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V) [AlgebraicGeometry.Surjective (g.resLE V U hUV)] :
     letI := (g.appLE V U hUV).hom.toAlgebra
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))) := by
   let := (g.appLE V U hUV).hom.toAlgebra
-  let _ := HasRingHomProperty.instIsZariskiLocalAtSource
-    (P := @Smooth.{u}) (Q := RingHom.Smooth)
-  let _ := HasRingHomProperty.instIsZariskiLocalAtTarget
-    (P := @Smooth.{u}) (Q := RingHom.Smooth)
-  have : Smooth (g.resLE V U hUV) := IsZariskiLocalAtSource.resLE hUV ‹Smooth g›
+  let _ := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+    (P := @AlgebraicGeometry.Smooth.{u}) (Q := RingHom.Smooth)
+  let _ := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+    (P := @AlgebraicGeometry.Smooth.{u}) (Q := RingHom.Smooth)
+  have : AlgebraicGeometry.Smooth (g.resLE V U hUV) := AlgebraicGeometry.IsZariskiLocalAtSource.resLE hUV ‹AlgebraicGeometry.Smooth g›
   have := geometricallyIrreducible_resLE g V U hUV
   exact geometricallyIntegral_specMap_appLE g hV hU hUV
     (geometricallyIntegral_of_smooth_of_geometricallyIrreducible_hom (g.resLE V U hUV) ‹_›)
@@ -250,12 +252,12 @@ theorem geometricallyIntegral_specMap_algebraMap_appLE_of_smooth {X Y : Scheme.{
 is free of rank `n` near every point of that open.** The restriction to `Spec Γ(X, U)` is finite
 locally free of rank `n` by [Stacks, Tag 05JM], and a trivialisation there is a trivialisation on
 an open neighbourhood in `X`. -/
-theorem freeAtPointOfRank_of_module_affineOpen {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (n : ℕ)
+theorem freeAtPointOfRank_of_module_affineOpen {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U) (n : ℕ)
     (h : Module.IsFiniteLocallyFreeOfRank Γ(X, U) Γ(F, U) n) :
     FreeAtPointOfRank F x n := by
   have hxr : x ∈ Set.range hU.fromSpec.base := by
-    rw [← Scheme.Hom.coe_opensRange, hU.opensRange_fromSpec]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hU.opensRange_fromSpec]
     exact hx
   obtain ⟨z, hz⟩ := hxr
   obtain ⟨W, hxW, -, ⟨e⟩⟩ := Stacks.Modules.exists_restrict_iso_free_of_isOpenImmersion
@@ -274,8 +276,8 @@ supplies a pair of affine opens satisfying the hypotheses of the engine
 `AlgebraicGeometry.nonempty_basis_sections_of_forall_stalkFreeOfRank`, which turns the spanning
 sections into a basis; a basis of the sections on an affine open is freeness of that rank near each
 of its points. -/
-theorem freeAtPointOfRank_of_forall_stalkFreeOfRank {X Y : Scheme.{u}} (g : X ⟶ Y) [Smooth g]
-    [GeometricallyIrreducible g] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (p : ℕ)
+theorem freeAtPointOfRank_of_forall_stalkFreeOfRank {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Smooth g]
+    [AlgebraicGeometry.GeometricallyIrreducible g] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (p : ℕ)
     (hstalk : ∀ (y : Y) (ξ : g.fiber y), IsGenericPoint ξ (Set.univ : Set (g.fiber y)) →
       StalkFreeOfRank F (g.fiberι y ξ) p)
     (y : Y) (ξ : g.fiber y) (hξ : IsGenericPoint ξ (Set.univ : Set (g.fiber y))) :
@@ -283,16 +285,16 @@ theorem freeAtPointOfRank_of_forall_stalkFreeOfRank {X Y : Scheme.{u}} (g : X �
   classical
   have hgx : g.base (g.fiberι y ξ) = y := by
     have hr : g.fiberι y ξ ∈ Set.range (g.fiberι y) := ⟨ξ, rfl⟩
-    rwa [Scheme.Hom.range_fiberι] at hr
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hr
   obtain ⟨V, hV, hyV, U, hU, hxU, hUV, hcov, s, hs⟩ :=
     exists_affineOpen_surjective_span_sections_of_stalkFreeOfRank g F y (g.fiberι y ξ) hgx p
       (hstalk y ξ hξ)
   have hsurj : Function.Surjective fun k : Fin p → Γ(X, U) ↦ ∑ i, k i • s i := by
     intro v
     exact (Submodule.mem_span_range_iff_exists_fun Γ(X, U)).mp (hs.ge Submodule.mem_top)
-  have : Surjective (g.resLE V U hUV) := ⟨fun w ↦ by
+  have : AlgebraicGeometry.Surjective (g.resLE V U hUV) := ⟨fun w ↦ by
     obtain ⟨z, hzU, hzw⟩ := hcov w.val w.property
-    exact ⟨⟨z, hzU⟩, Subtype.ext ((Scheme.Hom.coe_resLE_apply g hUV _).trans hzw)⟩⟩
+    exact ⟨⟨z, hzU⟩, Subtype.ext ((AlgebraicGeometry.Scheme.Hom.coe_resLE_apply g hUV _).trans hzw)⟩⟩
   obtain ⟨bas⟩ := nonempty_basis_sections_of_forall_stalkFreeOfRank g hV hU hUV hcov
     (finitePresentation_appLE_algebra g hV hU hUV) (flat_appLE_algebra g hV hU hUV)
     (geometricallyIntegral_specMap_algebraMap_appLE_of_smooth g hV hU hUV) F p s hsurj hstalk
@@ -312,14 +314,14 @@ covering gives a free stalk of rank `p` at the generic point of every fibre over
 neighbourhoods. -/
 @[stacks 05MS "part (1), the generic-rank functor is an fpqc sheaf"]
 theorem freeAtGenericPointsFunctor_isSheaf_fpqc (D : FreeAtGenericPointsSituation.{u}) (p : ℕ) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) := by
-  have : GeometricallyIrreducible D.f :=
-    (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber D.f).mpr
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) := by
+  have : AlgebraicGeometry.GeometricallyIrreducible D.f :=
+    (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber D.f).mpr
       D.geometricallyIrreducibleFibers
   refine D.freeAtGenericPointsFunctor_isSheaf_fpqc_of_fpqcCover p fun T 𝒰 h t ξ hξ ↦ ?_
-  have : Smooth (D.baseChangeMap T) :=
+  have : AlgebraicGeometry.Smooth (D.baseChangeMap T) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
-  have : GeometricallyIrreducible (D.baseChangeMap T) :=
+  have : AlgebraicGeometry.GeometricallyIrreducible (D.baseChangeMap T) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
   exact freeAtPointOfRank_of_forall_stalkFreeOfRank (D.baseChangeMap T) (D.baseChangeModule T) p
     (D.stalkFreeOfRank_of_fpqcCover p T 𝒰 h) t ξ hξ
@@ -329,3 +331,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

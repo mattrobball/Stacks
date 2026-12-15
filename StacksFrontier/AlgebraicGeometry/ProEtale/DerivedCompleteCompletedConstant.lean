@@ -57,15 +57,17 @@ an element of `I`.
 * [Stacks Project, Tag 093M](https://stacks.math.columbia.edu/tag/093M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe v v' u u'
 
 namespace PresheafOfModules.Sheafify
+open scoped _root_.PresheafOfModules _root_.PresheafOfModules.Sheafify
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R₀ : Cᵒᵖ ⥤ RingCat.{u}} {R : Sheaf J RingCat.{u}} (α : R₀ ⟶ R.obj)
@@ -79,10 +81,10 @@ of rings acts as zero as soon as the restrictions of `r₀` act as zero on the p
 modules. -/
 theorem smul_app_eq_zero {X : Cᵒᵖ} (r₀ : R₀.obj X) (m : A.obj.obj X)
     (h : ∀ ⦃Y : Cᵒᵖ⦄ (f : X ⟶ Y) (m₀ : M₀.obj Y), R₀.map f r₀ • m₀ = 0) :
-    smul α φ (α.app X r₀) m = 0 := by
+    _root_.PresheafOfModules.Sheafify.smul α φ (α.app X r₀) m = 0 := by
   apply A.isSeparated _ _ (Presheaf.imageSieve_mem J φ m)
   rintro Y f ⟨m₀, hm₀⟩
-  rw [map_smul_eq α φ (α.app X r₀) m f.op (R₀.map f.op r₀)
+  rw [_root_.PresheafOfModules.Sheafify.map_smul_eq α φ (α.app X r₀) m f.op (R₀.map f.op r₀)
     (by rw [← RingCat.comp_apply, α.naturality, RingCat.comp_apply]) m₀ hm₀, h f.op m₀]
   exact ((φ.app (op Y)).hom.map_zero).trans ((A.obj.map f.op).hom.map_zero).symm
 
@@ -99,7 +101,7 @@ variable (X : Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ]
 section Comparison
 
 attribute [local instance] SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- A scalar `a ∈ Λ` acting as zero on a sheaf of `Λ`-modules `𝒢` acts as zero on `𝒢` read as a
@@ -256,3 +258,4 @@ theorem isDerivedComplete_completedConstantSheaf_proetale (I : Ideal Λ)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

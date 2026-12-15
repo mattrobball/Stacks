@@ -56,7 +56,7 @@ open Algebra FractionalIdeal
 attribute [local instance] FractionRing.liftAlgebra
 
 /-- Membership in the trace dual of `B`, tested against the elements of `B`. -/
-theorem FractionalIdeal.mem_dual_one_iff {A K L B : Type*} [CommRing A] [Field K] [CommRing B]
+theorem _root_.Stacks.FractionalIdeal.mem_dual_one_iff {A K L B : Type*} [CommRing A] [Field K] [CommRing B]
     [Field L] [Algebra A K] [Algebra B L] [Algebra A B] [Algebra K L] [Algebra A L]
     [IsScalarTower A K L] [IsScalarTower A B L] [IsDomain A] [IsFractionRing A K]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsIntegralClosure B A L]
@@ -69,13 +69,13 @@ theorem FractionalIdeal.mem_dual_one_iff {A K L B : Type*} [CommRing A] [Field K
   exact hy x
 
 /-- Multiplying by the image of `a : A` in `L` is the scalar action of its image in `K`. -/
-private theorem algebraMap_mul_eq_algebraMap_smul {A : Type*} (K L : Type*) [CommSemiring A]
+private theorem _root_.Stacks.algebraMap_mul_eq_algebraMap_smul {A : Type*} (K L : Type*) [CommSemiring A]
     [CommSemiring K] [CommSemiring L] [Algebra A K] [Algebra K L] [Algebra A L]
     [IsScalarTower A K L] (a : A) (z : L) : algebraMap A L a * z = algebraMap A K a • z := by
   rw [Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
 
 /-- If `u * m = b` in `B_M`, then `u * m = b` in `L`. -/
-private theorem algebraMap_mul_algebraMap_eq_of_mul_eq {A B Bₘ L : Type*} [CommSemiring A]
+private theorem _root_.Stacks.algebraMap_mul_algebraMap_eq_of_mul_eq {A B Bₘ L : Type*} [CommSemiring A]
     [CommSemiring B] [CommSemiring Bₘ] [CommSemiring L] [Algebra A B] [Algebra B Bₘ]
     [Algebra B L] [Algebra Bₘ L] [Algebra A L] [IsScalarTower A B L] [IsScalarTower B Bₘ L]
     (m : A) (u : Bₘ) (b : B) (h : u * algebraMap B Bₘ (algebraMap A B m) = algebraMap B Bₘ b) :
@@ -228,7 +228,7 @@ theorem algebraDiscriminantIdeal_eq_relNorm_differentIdeal_of_free
         simp only [algebraDualModule_smul_apply, hspec] at this
         rw [map_sub, mul_sub, sub_mul, map_sub, mul_assoc, mul_assoc,
           ← map_mul (algebraMap B L), ← map_mul (algebraMap B L), this, sub_self]
-    exact sub_eq_zero.mp ((map_eq_zero_iff _ (IsFractionRing.injective B L)).mp
+    exact sub_eq_zero.mp ((_root_.map_eq_zero_iff _ (IsFractionRing.injective B L)).mp
       ((mul_eq_zero.mp hm).resolve_left (inv_ne_zero hbL)))
   have hsurj : Function.Surjective fun c : B => c • lam := by
     intro φ
@@ -249,7 +249,7 @@ end Stacks.Discriminant
 
 /-- An element of the trace dual of `M⁻¹B` over `M⁻¹A` is a multiple of an element of the trace
 dual of `B` over `A`. -/
-private theorem FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization
+private theorem _root_.Stacks.FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
     [IsDedekindDomain A] [IsDedekindDomain B] [Module.Finite A B] [Module.IsTorsionFree A B]
     (M : Submonoid A)
@@ -269,14 +269,14 @@ private theorem FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization
   have : IsIntegralClosure Bₘ Aₘ L := IsIntegralClosure.of_isIntegrallyClosed Bₘ Aₘ L
   obtain ⟨t, ht⟩ := Module.Finite.fg_top (R := A) (M := B)
   have hz (u : B) : ∃ z : Aₘ, algebraMap Aₘ K z = Algebra.trace K L (x * algebraMap B L u) := by
-    have := (mem_dual_one_iff (A := Aₘ) (K := K) (B := Bₘ) x).mp hx (algebraMap B Bₘ u)
+    have := (Stacks.FractionalIdeal.mem_dual_one_iff (A := Aₘ) (K := K) (B := Bₘ) x).mp hx (algebraMap B Bₘ u)
     rwa [← IsScalarTower.algebraMap_apply] at this
   choose z hz using hz
   obtain ⟨⟨m, hm⟩, hmz⟩ := IsLocalization.exist_integer_multiples_of_finset M (t.image z)
   choose a ha using fun u (hu : u ∈ t) => hmz (z u) (Finset.mem_image_of_mem z hu)
   set y : L := algebraMap A L m * x with hy
   have hymem : y ∈ dual A K (1 : FractionalIdeal B⁰ L) := by
-    rw [mem_dual_one_iff]
+    rw [Stacks.FractionalIdeal.mem_dual_one_iff]
     let f₁ : B →ₗ[A] K := ((Algebra.traceForm K L y).restrictScalars A).comp
       (IsScalarTower.toAlgHom A B L).toLinearMap
     let N : Submodule A B := (LinearMap.range (Algebra.linearMap A K)).comap f₁
@@ -287,7 +287,7 @@ private theorem FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization
       change algebraMap A K (a u hu) = Algebra.trace K L (y * algebraMap B L u)
       rw [IsScalarTower.algebraMap_apply A Aₘ K, ha u hu, Algebra.smul_def, map_mul,
         ← IsScalarTower.algebraMap_apply, hz, hy, mul_assoc,
-        algebraMap_mul_eq_algebraMap_smul K L, map_smul, smul_eq_mul]
+        Stacks.algebraMap_mul_eq_algebraMap_smul K L, map_smul, smul_eq_mul]
     intro u
     obtain ⟨c, hc⟩ := hN (Submodule.mem_top (x := u))
     exact ⟨c, hc⟩
@@ -296,12 +296,12 @@ private theorem FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization
     (⟨_, hmB⟩ : Algebra.algebraMapSubmonoid B M)
   have hinv : algebraMap Bₘ L (IsLocalization.mk' Bₘ (1 : B) ⟨_, hmB⟩) *
       algebraMap A L m = 1 := by
-    simpa using algebraMap_mul_algebraMap_eq_of_mul_eq (L := L) m _ _ hspec
+    simpa using Stacks.algebraMap_mul_algebraMap_eq_of_mul_eq (L := L) m _ _ hspec
   refine ⟨IsLocalization.mk' Bₘ (1 : B) ⟨_, hmB⟩, y, hymem, ?_⟩
   rw [Algebra.smul_def, hy, ← mul_assoc, hinv, one_mul]
 
 /-- The trace dual of `B` over `A` lies in the trace dual of `M⁻¹B` over `M⁻¹A`. -/
-private theorem FractionalIdeal.mem_dual_one_of_isLocalization
+private theorem _root_.Stacks.FractionalIdeal.mem_dual_one_of_isLocalization
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
     [IsDedekindDomain A] [IsDedekindDomain B] [Module.Finite A B] [Module.IsTorsionFree A B]
     (M : Submonoid A) (hM : M ≤ A⁰)
@@ -318,19 +318,19 @@ private theorem FractionalIdeal.mem_dual_one_of_isLocalization
     y ∈ dual Aₘ K (1 : FractionalIdeal Bₘ⁰ L) := by
   have : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L
   have : IsIntegralClosure Bₘ Aₘ L := IsIntegralClosure.of_isIntegrallyClosed Bₘ Aₘ L
-  rw [mem_dual_one_iff]
+  rw [Stacks.FractionalIdeal.mem_dual_one_iff]
   intro u
   obtain ⟨⟨s, _, m, hm, rfl⟩, hs⟩ :=
     IsLocalization.surj (Algebra.algebraMapSubmonoid B M) u
-  obtain ⟨a, ha⟩ := (mem_dual_one_iff y).mp hy s
+  obtain ⟨a, ha⟩ := (Stacks.FractionalIdeal.mem_dual_one_iff y).mp hy s
   refine ⟨IsLocalization.mk' Aₘ a ⟨m, hm⟩, ?_⟩
   apply mul_right_cancel₀ (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (hM hm))
   have h1 : algebraMap Bₘ L u * algebraMap A L m = algebraMap B L s := by
-    exact algebraMap_mul_algebraMap_eq_of_mul_eq m u s hs
+    exact Stacks.algebraMap_mul_algebraMap_eq_of_mul_eq m u s hs
   rw [IsScalarTower.algebraMap_apply A Aₘ K m, ← map_mul, IsLocalization.mk'_spec,
     ← IsScalarTower.algebraMap_apply, ha, ← IsScalarTower.algebraMap_apply A Aₘ K m, ← h1,
     ← mul_assoc, mul_comm (y * _) (algebraMap A L m),
-    algebraMap_mul_eq_algebraMap_smul K L, map_smul, smul_eq_mul,
+    Stacks.algebraMap_mul_eq_algebraMap_smul K L, map_smul, smul_eq_mul,
     mul_comm]
 
 /-- **The different commutes with localization of the base.** For a finite extension `A → B`
@@ -338,7 +338,7 @@ of Dedekind domains with separable extension of fraction fields and a submonoid 
 nonzerodivisors of `A`, the different of `M⁻¹B` over `M⁻¹A` is the extension of the different of
 `B` over `A`: the trace dual of `M⁻¹B` over `M⁻¹A` is generated by the trace dual of `B` over `A`,
 and extension of fractional ideals commutes with inverses. -/
-theorem differentIdeal_eq_map_of_isLocalization
+theorem _root_.Stacks.differentIdeal_eq_map_of_isLocalization
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
     [IsDedekindDomain A] [IsDedekindDomain B] [Module.Finite A B] [Module.IsTorsionFree A B]
     (M : Submonoid A) (hM : M ≤ A⁰)
@@ -373,12 +373,12 @@ theorem differentIdeal_eq_map_of_isLocalization
     constructor
     · intro hx
       obtain ⟨c, y, hy, rfl⟩ :=
-        exists_eq_smul_of_mem_dual_one_of_isLocalization (B := B) M Aₘ Bₘ K L hx
+        Stacks.FractionalIdeal.exists_eq_smul_of_mem_dual_one_of_isLocalization (B := B) M Aₘ Bₘ K L hx
       exact Submodule.smul_mem _ _ (Submodule.subset_span hy)
     · intro hx
       refine Submodule.span_le.mpr (fun y hy => ?_) hx
       change y ∈ dual Aₘ K (1 : FractionalIdeal Bₘ⁰ L)
-      exact mem_dual_one_of_isLocalization (B := B) M hM Aₘ Bₘ K L hy
+      exact Stacks.FractionalIdeal.mem_dual_one_of_isLocalization (B := B) M hM Aₘ Bₘ K L hy
   rw [← coeIdeal_inj (K := L), coeIdeal_differentIdeal Aₘ K L Bₘ,
     ← extended_coeIdeal_eq_map (K := L) L hf, coeIdeal_differentIdeal A K L B, hdual,
     ← extendedHom'_apply (K := L) L hf, ← extendedHom'_apply (K := L) L hf, map_inv₀]

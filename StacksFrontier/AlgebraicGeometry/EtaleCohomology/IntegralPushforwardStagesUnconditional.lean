@@ -43,23 +43,25 @@ no lift.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 section Restriction
 
-variable {T' T : B.Scheme} (k : T' ⟶ T) [Etale (B.inclusion.map k)]
+variable {T' T : B.Scheme} (k : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map k)]
 
 /-- The canonical map from the stalk at `x` of the restriction of a sheaf along an étale
 morphism `k` to the stalk of the sheaf at `z = x ∘ k`, sending a germ to the germ of the same
 section. -/
 def smallEtaleRestrictionStalkMapUniv {K : Type u} [Field K] [IsAlgClosed K]
-    (x : Spec (.of K) ⟶ B.inclusion.obj T') (z : Spec (.of K) ⟶ B.inclusion.obj T)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T') (z : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T)
     (hz : x ≫ B.inclusion.map k = z)
     (H : Sheaf (SmallEtale.topology B T.obj T.property) (Type (max (u + 1) v))) :
     etaleStalk B T'.obj T'.property ⟨K, x⟩ ((smallEtaleRestrictionAlong B k _).obj H).obj ⟶
@@ -70,7 +72,7 @@ def smallEtaleRestrictionStalkMapUniv {K : Type u} [Field K] [IsAlgClosed K]
 /-- **The restriction stalk map on germs.** The germ at a neighbourhood `A` of `x` of a section
 of the restriction is the germ, at `A` regarded as a neighbourhood of `z`, of the same section. -/
 theorem smallEtaleRestrictionStalkMap_germ_univ {K : Type u} [Field K] [IsAlgClosed K]
-    (x : Spec (.of K) ⟶ B.inclusion.obj T') (z : Spec (.of K) ⟶ B.inclusion.obj T)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T') (z : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj T)
     (hz : x ≫ B.inclusion.map k = z)
     (H : Sheaf (SmallEtale.topology B T.obj T.property) (Type (max (u + 1) v)))
     (A : (geometricPointFiber B T'.obj T'.property ⟨K, x⟩).Elements)
@@ -91,19 +93,19 @@ section Empty
 /-- **A sheaf of sets has a section over an empty object.** The empty family is an étale
 covering of an étale scheme with empty underlying scheme, and the empty family of sections is
 compatible, so it has an amalgamation. -/
-theorem nonempty_sections_of_isEmpty_univ (S : Scheme.{u}) (hS : B.Contains S)
+theorem nonempty_sections_of_isEmpty_univ (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (Type (max (u + 1) v)))
     (U : SmallEtale B S hS) (hU : IsEmpty ((SmallEtale.toScheme B S hS).obj U)) :
     Nonempty (F.obj.obj (op U)) := by
   let E : PreZeroHypercover.{u + 1} U :=
     { I₀ := PEmpty.{u + 2}, X := fun i => PEmpty.elim i, f := fun i => PEmpty.elim i }
   have hE : (E.map (SmallEtale.toScheme B S hS)).presieve₀ ∈
-      Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U) :=
-    (Scheme.presieve₀_mem_precoverage_iff (P := @Etale) _).2
+      AlgebraicGeometry.Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U) :=
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale) _).2
       ⟨fun p => (hU.false p).elim, fun i => PEmpty.elim i⟩
   let t (i : E.I₀) : PUnit.{max (u + 1) v + 1} ⟶ F.obj.obj (op (E.X i)) := PEmpty.elim i
   obtain ⟨s, -, -⟩ := F.property.existsUnique_amalgamation_ofArrows E.f
-    (_root_.AlgebraicGeometry.smallEtale_generate_covering B S hS U E hE) t
+    (smallEtale_generate_covering B S hS U E hE) t
     (fun {_} i => PEmpty.elim i)
   exact ⟨s PUnit.unit⟩
 
@@ -111,29 +113,29 @@ theorem nonempty_sections_of_isEmpty_univ (S : Scheme.{u}) (hS : B.Contains S)
 The image of the source is closed and misses the point, so the point has an open neighbourhood
 over which the base change is empty, and the sheaf has a section over that empty base change. -/
 theorem nonempty_etaleStalk_pushforward_of_isEmpty_lifts_univ {X Y : B.Scheme} (k : X ⟶ Y)
-    [IsIntegralHom (B.inclusion.map k)] (z : GeometricPoint Y.obj)
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map k)] (z : GeometricPoint Y.obj)
     (hz : IsEmpty {a : z.source ⟶ X.obj // a ≫ B.inclusion.map k = z.hom})
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v))) :
     Nonempty (etaleStalk B Y.obj Y.property z ((B.smallPushforward k _).obj F).obj) := by
   obtain ⟨O, hzO, hO⟩ :=
-    _root_.AlgebraicGeometry.exists_open_base_of_geometricLifts_of_isIntegralHom
+    exists_open_base_of_geometricLifts_of_isIntegralHom
       (B.inclusion.map k) z ⊥ (fun a => (hz.false a).elim)
   have hsize : B.Contains O := (Scheme.size_coe_opens_le _ O).trans_lt Y.property
   let W : SmallEtale B Y.obj Y.property :=
-    ⟨Over.mk (ObjectProperty.homMk O.ι : B.obj O hsize ⟶ Y), inferInstanceAs (Etale O.ι)⟩
+    ⟨Over.mk (ObjectProperty.homMk O.ι : B.obj O hsize ⟶ Y), inferInstanceAs (AlgebraicGeometry.Etale O.ι)⟩
   have hrange : Set.range z.hom ⊆ Set.range O.ι := by
     rintro _ ⟨a, rfl⟩
     exact ⟨⟨z.hom a, by rwa [Subsingleton.elim a default]⟩, rfl⟩
   let w : (geometricPointFiber B Y.obj Y.property z).obj W :=
-    ⟨IsOpenImmersion.lift O.ι z.hom hrange, IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι z.hom hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   have hempty : IsEmpty ((SmallEtale.toScheme B X.obj X.property).obj
       ((smallEtaleBaseChange B k).obj W)) := by
     refine ⟨fun p => ?_⟩
     let p' : B.inclusion.obj (pullback W.obj.hom k) := p
     have hp : (B.inclusion.map (pullback.snd W.obj.hom k) ≫ B.inclusion.map k) p' ∈ O := by
-      rw [← (isPullback_smallEtaleBaseChange_inclusion B k W).w, Scheme.Hom.comp_apply]
+      rw [← (isPullback_smallEtaleBaseChange_inclusion B k W).w, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (B.inclusion.map (pullback.fst W.obj.hom k) p').property
-    exact hO (by rwa [Scheme.Hom.comp_apply] at hp)
+    exact hO (by rwa [AlgebraicGeometry.Scheme.Hom.comp_apply] at hp)
   obtain ⟨s⟩ := nonempty_sections_of_isEmpty_univ B X.obj X.property F _ hempty
   exact ⟨colimit.ι ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property z)).op ⋙
     ((B.smallPushforward k _).obj F).obj)
@@ -152,3 +154,4 @@ end SmallEtaleIntegralStages
 end Stages
 
 end AlgebraicGeometry
+end Stacks

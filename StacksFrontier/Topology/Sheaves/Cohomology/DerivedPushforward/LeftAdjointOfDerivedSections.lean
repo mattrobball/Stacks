@@ -96,7 +96,7 @@ makes that equation `rfl` and keeps every later statement free of transport.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -253,7 +253,7 @@ theorem isIso_baseSectionsUnit_app
   have h₁ : IsIso ((derivedPreimageSectionsUnit (toBasePoint S) ⊤).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S))
         (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         u, u + 1, u + 1, u + 1, u + 1, u + 1}
       (homotopyPreimageSections (toBasePoint S) ⊤) (exists_quasiIso_isKInjective S)).2
       DerivedCategory.Qh _ (derivedPreimageSectionsUnit (toBasePoint S) ⊤) I hI

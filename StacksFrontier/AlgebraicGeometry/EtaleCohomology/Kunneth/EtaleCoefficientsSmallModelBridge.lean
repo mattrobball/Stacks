@@ -59,8 +59,8 @@ All in the namespace `Stacks.EtaleCohomology.EtaleCoefficients`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance]
   Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
@@ -72,7 +72,7 @@ attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.RingedToposSiteHom (constantRingedTopos IsConstantFSharp constantHom
+open _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom (constantRingedTopos IsConstantFSharp constantHom
   isConstantFSharp_constantHom)
 
 universe u
@@ -131,14 +131,14 @@ instance representablyFlat_smallModelComparisonInv :
 
 /-- The comparison of the two small models is a morphism of sites. -/
 theorem isMorphismOfSites_smallModelComparison :
-    (smallModelComparison X).IsMorphismOfSites (etaleSmallModelTopology.{u, 0} X) (topology X) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelComparison X) (etaleSmallModelTopology.{u, 0} X) (topology X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- The comparison in the other direction is a morphism of sites. -/
 theorem isMorphismOfSites_smallModelComparisonInv :
-    (smallModelComparisonInv X).IsMorphismOfSites (topology X)
-      (etaleSmallModelTopology.{u, 0} X) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelComparisonInv X) (topology X)
+      (etaleSmallModelTopology.{u, 0} X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- The two comparisons compose to the identity of `SmallModel X.Etale`, up to the counit of
 the equivalence with `X.Etale`. -/
@@ -171,21 +171,21 @@ abbrev smallModelCoefficients : CommRingCat.{u + 1} := CommRingCat.of (ULift.{u 
 
 /-- **The ringed topos `(X_étale, Λ̲)` on the small model `AsSmall X.Etale`**: the ringed site
 `Stacks.EtaleCohomology.etaleRingedSite Λ X` read as a ringed topos. -/
-abbrev smallModelTopos (X : Scheme.{u}) : RingedSite.{u + 1, u + 1, u + 1} :=
-  RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ X)
+abbrev smallModelTopos (X : Scheme.{u}) : AlgebraicGeometry.RingedSite.{u + 1, u + 1, u + 1} :=
+  AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ X)
 
 /-- **The comparison `ι_X : (X_étale, Λ̲) ⟶ (X_étale, Λ̲)` of the two small models**, from the
 presentation on `SmallModel X.Etale` to the one on `AsSmall X.Etale`: the comparison functor
 `AsSmall X.Etale ⥤ SmallModel X.Etale` with the structure map induced by the sheafification
 unit. -/
 def smallModelHom (X : Scheme.{u}) :
-    RingedToposSiteHom (ringedTopos (ULift.{u + 1} Λ) X) (smallModelTopos Λ X) :=
+    AlgebraicGeometry.RingedToposSiteHom (ringedTopos (ULift.{u + 1} Λ) X) (smallModelTopos Λ X) :=
   constantHom (R := smallModelCoefficients.{u} Λ) (JC := topology X)
     (JD := etaleSmallModelTopology.{u, 0} X) (smallModelComparison X)
 
 /-- The comparison in the other direction. -/
 def smallModelHomInv (X : Scheme.{u}) :
-    RingedToposSiteHom (smallModelTopos Λ X) (ringedTopos (ULift.{u + 1} Λ) X) :=
+    AlgebraicGeometry.RingedToposSiteHom (smallModelTopos Λ X) (ringedTopos (ULift.{u + 1} Λ) X) :=
   constantHom (R := smallModelCoefficients.{u} Λ) (JC := etaleSmallModelTopology.{u, 0} X)
     (JD := topology X) (smallModelComparisonInv X)
 
@@ -207,8 +207,8 @@ theorem isConstantFSharp_smallModelHomInv (X : Scheme.{u}) :
 
 /-- The underlying functor of `smallModelHom Λ X` is a morphism of sites. -/
 theorem isMorphismOfSites_smallModelHom (X : Scheme.{u}) :
-    (smallModelHom Λ X).u.IsMorphismOfSites (smallModelTopos Λ X).J
-      (ringedTopos (ULift.{u + 1} Λ) X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelHom Λ X).u (smallModelTopos Λ X).J
+      (ringedTopos (ULift.{u + 1} Λ) X).J) :=
   isMorphismOfSites_smallModelComparison X
 
 /-- The structure map of the morphism of ringed topoi of a morphism of schemes, on the
@@ -236,8 +236,8 @@ variable (Λ : Type) [CommRing Λ] (X : Scheme.{u})
 
 /-- The underlying functor of `smallModelHomInv Λ X` is a morphism of sites. -/
 theorem isMorphismOfSites_smallModelHomInv :
-    (smallModelHomInv Λ X).u.IsMorphismOfSites (ringedTopos (ULift.{u + 1} Λ) X).J
-      (smallModelTopos Λ X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelHomInv Λ X).u (ringedTopos (ULift.{u + 1} Λ) X).J
+      (smallModelTopos Λ X).J) :=
   isMorphismOfSites_smallModelComparisonInv X
 
 /-- **The pullback along the comparison `ι_X` carries flat sheaves of modules on
@@ -248,7 +248,7 @@ theorem isFlat_smallModelHom_pullbackTopos_obj
       (O := (smallModelTopos Λ X).O) M) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u + 1, u + 1, u + 1, u + 1}
       (O := (ringedTopos (ULift.{u + 1} Λ) X).O) ((smallModelHom Λ X).pullbackTopos.obj M) :=
-  RingedToposSiteHom.pullbackPreservesIsFlat.{u + 1} (smallModelHom Λ X)
+  AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat.{u + 1} (smallModelHom Λ X)
     (isMorphismOfSites_smallModelHom Λ X) M hM
 
 /-- **The pullback along the comparison in the other direction carries flat sheaves of modules on
@@ -260,7 +260,7 @@ theorem isFlat_smallModelHomInv_pullbackTopos_obj
       (O := (ringedTopos (ULift.{u + 1} Λ) X).O) M) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u + 1, u + 1, u + 1, u + 1}
       (O := (smallModelTopos Λ X).O) ((smallModelHomInv Λ X).pullbackTopos.obj M) :=
-  RingedToposSiteHom.pullbackPreservesIsFlat.{u + 1} (smallModelHomInv Λ X)
+  AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat.{u + 1} (smallModelHomInv Λ X)
     (isMorphismOfSites_smallModelHomInv Λ X) M hM
 
 end Flat
@@ -297,7 +297,7 @@ abbrev smallModelDerivedPullback :
 equivalence. -/
 theorem isEquivalence_smallModelHom_pullbackTopos :
     (smallModelHom Λ X).pullbackTopos.IsEquivalence :=
-  RingedToposSiteHom.isEquivalence_pullbackTopos.{u + 1} (φ := smallModelHom Λ X)
+  AlgebraicGeometry.RingedToposSiteHom.isEquivalence_pullbackTopos.{u + 1} (φ := smallModelHom Λ X)
     (ψ := smallModelHomInv Λ X) (isConstantFSharp_smallModelHom Λ X)
     (isConstantFSharp_smallModelHomInv Λ X) (smallModelComparisonCounitIso X)
     (smallModelComparisonUnitIso X)
@@ -308,7 +308,7 @@ attribute [local instance]
 /-- The pullback of sheaves of modules along the comparison of the two small models is
 additive. -/
 theorem additive_smallModelHom_pullbackTopos : (smallModelHom Λ X).pullbackTopos.Additive :=
-  RingedToposSiteHom.pullbackTopos_additive.{u + 1} (smallModelHom Λ X)
+  AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive.{u + 1} (smallModelHom Λ X)
 
 attribute [local instance]
   Stacks.EtaleCohomology.EtaleCoefficients.additive_smallModelHom_pullbackTopos
@@ -354,13 +354,13 @@ variable {Λ} {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The morphism of ringed topoi of a morphism of schemes on the presentation by
 `AsSmall X.Etale`. -/
 abbrev smallModelToposHom :
-    RingedToposSiteHom (smallModelTopos Λ X) (smallModelTopos Λ Y) :=
+    AlgebraicGeometry.RingedToposSiteHom (smallModelTopos Λ X) (smallModelTopos Λ Y) :=
   (etaleRingedSiteHom.{u, 0} Λ f).toRingedToposSiteHom
 
 /-- The underlying functor of `smallModelToposHom f` is a morphism of sites. -/
 theorem isMorphismOfSites_smallModelToposHom :
-    (smallModelToposHom (Λ := Λ) f).u.IsMorphismOfSites (smallModelTopos Λ Y).J
-      (smallModelTopos Λ X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelToposHom (Λ := Λ) f).u (smallModelTopos Λ Y).J
+      (smallModelTopos Λ X).J) :=
   (etaleRingedSiteHom.{u, 0} Λ f).isMorphismOfSites_toRingedToposSiteHom
 
 /-- **The square of comparisons and base changes**: the base change along `f` on
@@ -390,13 +390,13 @@ def smallModelSquareIso :
 `f`**: the isomorphism `smallModelSquareIso` of underlying functors carries the structure map of
 one composite to that of the other, both being induced by the sheafification unit. -/
 theorem fSharpCompatible_smallModelSquare :
-    RingedToposSiteHom.FSharpCompatible
+    AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible
       ((smallModelHom Λ Y).comp (ringedToposHom (ULift.{u + 1} Λ) f))
       ((smallModelToposHom (Λ := Λ) f).comp (smallModelHom Λ X)) (smallModelSquareIso f) :=
-  RingedToposSiteHom.fSharpCompatible_of_isConstantFSharp
-    (RingedToposSiteHom.isConstantFSharp_comp (isConstantFSharp_ringedToposHom Λ f)
+  AlgebraicGeometry.RingedToposSiteHom.fSharpCompatible_of_isConstantFSharp
+    (AlgebraicGeometry.RingedToposSiteHom.isConstantFSharp_comp (isConstantFSharp_ringedToposHom Λ f)
       (isConstantFSharp_smallModelHom Λ Y))
-    (RingedToposSiteHom.isConstantFSharp_comp (isConstantFSharp_smallModelHom Λ X)
+    (AlgebraicGeometry.RingedToposSiteHom.isConstantFSharp_comp (isConstantFSharp_smallModelHom Λ X)
       (isConstantFSharp_etaleRingedSiteHom Λ f))
     (smallModelSquareIso f)
 
@@ -420,7 +420,7 @@ theorem hasLeftDerivedFunctor_smallModelHom_comp :
       (HomotopyCategory.quasiIso (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallModelTopos Λ Y).O)) (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy.{u + 1}
-    _ (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom _ f)
+    _ (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom _ f)
       (isMorphismOfSites_smallModelHom Λ Y))
 
 attribute [local instance]
@@ -433,7 +433,7 @@ theorem hasLeftDerivedFunctor_comp_smallModelHom :
       (HomotopyCategory.quasiIso (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallModelTopos Λ Y).O)) (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy.{u + 1}
-    _ (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_smallModelHom Λ X)
+    _ (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_smallModelHom Λ X)
       (isMorphismOfSites_smallModelToposHom f))
 
 attribute [local instance]
@@ -456,8 +456,8 @@ def smallModelDerivedPullbackSquareIso :
       (isMorphismOfSites_smallModelHom Λ X) (isMorphismOfSites_smallModelToposHom f)).symm
 
 /-- The composition isomorphism of derived pullbacks is compatible with Stacks 07A4. -/
-private theorem tensorCompat_derivedPullbackCompIso {A B C : RingedSite.{u + 1, u + 1, u + 1}}
-    (f : RingedToposSiteHom A B) (g : RingedToposSiteHom B C)
+private theorem tensorCompat_derivedPullbackCompIso {A B C : AlgebraicGeometry.RingedSite.{u + 1, u + 1, u + 1}}
+    (f : AlgebraicGeometry.RingedToposSiteHom A B) (g : AlgebraicGeometry.RingedToposSiteHom B C)
     [(Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.pullbackOnHomotopy
       f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u + 1}
@@ -470,13 +470,13 @@ private theorem tensorCompat_derivedPullbackCompIso {A B C : RingedSite.{u + 1, 
       (g.comp f)).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf C.O)) (ComplexShape.up ℤ))]
-    (hf : f.u.IsMorphismOfSites B.J A.J) (hg : g.u.IsMorphismOfSites C.J B.J) :
+    (hf : (CategoryTheory.Functor.IsMorphismOfSites f.u B.J A.J)) (hg : (CategoryTheory.Functor.IsMorphismOfSites g.u C.J B.J)) :
     Stacks.Cohomology.AbstractKunnethMap.TensorCompat
       (Stacks.Cohomology.AbstractKunnethMap.compTensor
         (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso g hg).hom
         (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso f hf).hom)
       (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso (g.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ hf hg)).hom
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ hf hg)).hom
       (Stacks.Cohomology.DerivedPullbackCompositionOnTopoi.derivedPullbackCompIso
         f g hf hg).hom :=
   fun P Q => (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_hom_app_comp
@@ -502,11 +502,11 @@ theorem tensorCompat_smallModelDerivedPullbackSquareIso :
   have h₂ : TensorCompat
       (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso
         ((smallModelHom Λ Y).comp (ringedToposHom (ULift.{u + 1} Λ) f))
-        (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom _ f)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom _ f)
           (isMorphismOfSites_smallModelHom Λ Y))).hom
       (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso
         ((smallModelToposHom (Λ := Λ) f).comp (smallModelHom Λ X))
-        (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_smallModelHom Λ X)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_smallModelHom Λ X)
           (isMorphismOfSites_smallModelToposHom f))).hom
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullbackIsoOfIso
         (fSharpCompatible_smallModelSquare f)).hom :=

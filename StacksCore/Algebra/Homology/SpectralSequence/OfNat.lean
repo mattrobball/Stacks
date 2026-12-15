@@ -34,13 +34,16 @@ to typecheck.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 namespace SpectralSequence.Ungraded
+open scoped _root_.CategoryTheory.SpectralSequence
 
 /-- The one-object complex `(E, d)` of shape `ComplexShape.refl Unit`: the page of an ungraded
 spectral sequence. An `abbrev` on purpose (load-bearing): with a `def` the generated `ofEndo_d`
@@ -60,60 +63,60 @@ variable (E : C) (d : E ⟶ E) (hd : d ≫ d = 0)
 /-- The cycles of the one-object complex `(E, d)` are the cycles of the short complex
 `E ⟶ E ⟶ E`, both being kernels of `d`. -/
 noncomputable def ofEndoCyclesIso :
-    (ofEndo E d hd).cycles () ≅ (ShortComplex.mk d d hd).cycles :=
+    (ofEndo E d hd).cycles () ≅ (CategoryTheory.ShortComplex.mk d d hd).cycles :=
   IsLimit.conePointUniqueUpToIso ((ofEndo E d hd).cyclesIsKernel () () rfl)
-    (ShortComplex.mk d d hd).cyclesIsKernel
+    (CategoryTheory.ShortComplex.mk d d hd).cyclesIsKernel
 
 /-- `ofEndoCyclesIso` is compatible with the inclusions of the cycles. -/
 @[reassoc (attr := simp)]
 lemma ofEndoCyclesIso_hom_iCycles :
-    (ofEndoCyclesIso E d hd).hom ≫ (ShortComplex.mk d d hd).iCycles =
+    (ofEndoCyclesIso E d hd).hom ≫ (CategoryTheory.ShortComplex.mk d d hd).iCycles =
       (ofEndo E d hd).iCycles () := by
   unfold ofEndoCyclesIso
   simpa using IsLimit.conePointUniqueUpToIso_hom_comp ((ofEndo E d hd).cyclesIsKernel () () rfl)
-    (ShortComplex.mk d d hd).cyclesIsKernel WalkingParallelPair.zero
+    (CategoryTheory.ShortComplex.mk d d hd).cyclesIsKernel WalkingParallelPair.zero
 
 /-- The inverse of `ofEndoCyclesIso` is compatible with the inclusions of the cycles. -/
 @[reassoc (attr := simp)]
 lemma ofEndoCyclesIso_inv_iCycles :
     (ofEndoCyclesIso E d hd).inv ≫ (ofEndo E d hd).iCycles () =
-      (ShortComplex.mk d d hd).iCycles := by
-  rw [Iso.inv_comp_eq, ofEndoCyclesIso_hom_iCycles]
+      (CategoryTheory.ShortComplex.mk d d hd).iCycles := by
+  rw [CategoryTheory.Iso.inv_comp_eq, ofEndoCyclesIso_hom_iCycles]
 
 /-- `ofEndoCyclesIso` is compatible with the maps `E ⟶ Ker d` induced by `d`. -/
 @[reassoc (attr := simp)]
 lemma toCycles_ofEndoCyclesIso_hom :
     (ofEndo E d hd).toCycles () () ≫ (ofEndoCyclesIso E d hd).hom =
-      (ShortComplex.mk d d hd).toCycles := by
-  rw [← cancel_mono (ShortComplex.mk d d hd).iCycles, assoc, ofEndoCyclesIso_hom_iCycles,
-    HomologicalComplex.toCycles_i, ShortComplex.toCycles_i]
+      (CategoryTheory.ShortComplex.mk d d hd).toCycles := by
+  rw [← CategoryTheory.cancel_mono (CategoryTheory.ShortComplex.mk d d hd).iCycles, assoc, ofEndoCyclesIso_hom_iCycles,
+    HomologicalComplex.toCycles_i, CategoryTheory.ShortComplex.toCycles_i]
 
 /-- `ofEndoCyclesIso` is compatible with the lifts of cycles `z : T ⟶ E`, `z ≫ d = 0`. -/
 @[reassoc (attr := simp)]
 lemma liftCycles_ofEndoCyclesIso_hom {T : C} (z : T ⟶ E) (hz : z ≫ d = 0) :
     (ofEndo E d hd).liftCycles z () rfl hz ≫ (ofEndoCyclesIso E d hd).hom =
-      (ShortComplex.mk d d hd).liftCycles z hz := by
-  rw [← cancel_mono (ShortComplex.mk d d hd).iCycles, assoc, ofEndoCyclesIso_hom_iCycles,
-    HomologicalComplex.liftCycles_i, ShortComplex.liftCycles_i]
+      (CategoryTheory.ShortComplex.mk d d hd).liftCycles z hz := by
+  rw [← CategoryTheory.cancel_mono (CategoryTheory.ShortComplex.mk d d hd).iCycles, assoc, ofEndoCyclesIso_hom_iCycles,
+    HomologicalComplex.liftCycles_i, CategoryTheory.ShortComplex.liftCycles_i]
 
 /-- The homology of the short complex `E ⟶ E ⟶ E` is a cokernel of `E ⟶ Ker d`, with `Ker d`
 spelled as the cycles of the one-object complex `(E, d)`. -/
 noncomputable def ofEndoHomologyIsCokernel :
     IsColimit (CokernelCofork.ofπ (f := (ofEndo E d hd).toCycles () ())
-      ((ofEndoCyclesIso E d hd).hom ≫ (ShortComplex.mk d d hd).homologyπ)
-      (by rw [toCycles_ofEndoCyclesIso_hom_assoc, ShortComplex.toCycles_comp_homologyπ])) :=
+      ((ofEndoCyclesIso E d hd).hom ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ)
+      (by rw [toCycles_ofEndoCyclesIso_hom_assoc, CategoryTheory.ShortComplex.toCycles_comp_homologyπ])) :=
   CokernelCofork.IsColimit.ofπ _ _
-    (fun g hg ↦ (ShortComplex.mk d d hd).descHomology ((ofEndoCyclesIso E d hd).inv ≫ g)
-      (by rw [← toCycles_ofEndoCyclesIso_hom, assoc, Iso.hom_inv_id_assoc, hg]))
+    (fun g hg ↦ (CategoryTheory.ShortComplex.mk d d hd).descHomology ((ofEndoCyclesIso E d hd).inv ≫ g)
+      (by rw [← toCycles_ofEndoCyclesIso_hom, assoc, CategoryTheory.Iso.hom_inv_id_assoc, hg]))
     (fun g hg ↦ by simp)
     (fun g hg m hm ↦ by
-      rw [← cancel_epi ((ofEndoCyclesIso E d hd).hom ≫ (ShortComplex.mk d d hd).homologyπ), hm]
+      rw [← CategoryTheory.cancel_epi ((ofEndoCyclesIso E d hd).hom ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ), hm]
       simp)
 
 /-- `H(E, d) ≅ Ker d / Im d`: the homology of the one-object complex `(E, d)` is the homology of
 the short complex `E ⟶ E ⟶ E`. -/
 noncomputable def ofEndoHomologyIso :
-    (ofEndo E d hd).homology () ≅ (ShortComplex.mk d d hd).homology :=
+    (ofEndo E d hd).homology () ≅ (CategoryTheory.ShortComplex.mk d d hd).homology :=
   IsColimit.coconePointUniqueUpToIso ((ofEndo E d hd).homologyIsCokernel () () rfl)
     (ofEndoHomologyIsCokernel E d hd)
 
@@ -122,7 +125,7 @@ noncomputable def ofEndoHomologyIso :
 @[reassoc (attr := simp)]
 lemma homologyπ_ofEndoHomologyIso_hom :
     (ofEndo E d hd).homologyπ () ≫ (ofEndoHomologyIso E d hd).hom =
-      (ofEndoCyclesIso E d hd).hom ≫ (ShortComplex.mk d d hd).homologyπ := by
+      (ofEndoCyclesIso E d hd).hom ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ := by
   unfold ofEndoHomologyIso
   simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
     ((ofEndo E d hd).homologyIsCokernel () () rfl) (ofEndoHomologyIsCokernel E d hd)
@@ -131,9 +134,9 @@ lemma homologyπ_ofEndoHomologyIso_hom :
 /-- The inverse of `ofEndoHomologyIso` is compatible with the projections `Ker d ↠ H`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_ofEndoHomologyIso_inv :
-    (ShortComplex.mk d d hd).homologyπ ≫ (ofEndoHomologyIso E d hd).inv =
+    (CategoryTheory.ShortComplex.mk d d hd).homologyπ ≫ (ofEndoHomologyIso E d hd).inv =
       (ofEndoCyclesIso E d hd).inv ≫ (ofEndo E d hd).homologyπ () := by
-  rw [Iso.comp_inv_eq, assoc, homologyπ_ofEndoHomologyIso_hom, Iso.inv_hom_id_assoc]
+  rw [CategoryTheory.Iso.comp_inv_eq, assoc, homologyπ_ofEndoHomologyIso_hom, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- Classes of cycles correspond under `ofEndoHomologyIso`: the class of `z : T ⟶ E` with
 `z ≫ d = 0` in `H(E, d)` is sent to its class in the homology of `E ⟶ E ⟶ E`. -/
@@ -141,7 +144,7 @@ lemma homologyπ_ofEndoHomologyIso_inv :
 lemma liftCycles_homologyπ_ofEndoHomologyIso_hom {T : C} (z : T ⟶ E) (hz : z ≫ d = 0) :
     (ofEndo E d hd).liftCycles z () rfl hz ≫ (ofEndo E d hd).homologyπ () ≫
         (ofEndoHomologyIso E d hd).hom =
-      (ShortComplex.mk d d hd).liftCycles z hz ≫ (ShortComplex.mk d d hd).homologyπ := by
+      (CategoryTheory.ShortComplex.mk d d hd).liftCycles z hz ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ := by
   rw [homologyπ_ofEndoHomologyIso_hom, liftCycles_ofEndoCyclesIso_hom_assoc]
 
 end ofEndo
@@ -149,7 +152,7 @@ end ofEndo
 section ofNat
 
 variable (r₀ : ℤ) (X : ℕ → C) (d : ∀ n, X n ⟶ X n) (hd : ∀ n, d n ≫ d n = 0)
-  (e : ∀ n, (ShortComplex.mk (d n) (d n) (hd n)).homology ≅ X (n + 1))
+  (e : ∀ n, (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).homology ≅ X (n + 1))
 
 /-- The ungraded spectral sequence `(E_{r₀+n}, d_{r₀+n}) = (X n, d n)`, with
 `E_{r₀+n+1} ≅ Ker(d n)/Im(d n)` given by `e n`. An `abbrev` (load-bearing):
@@ -158,26 +161,26 @@ variable (r₀ : ℤ) (X : ℕ → C) (d : ∀ n, X n ⟶ X n) (hd : ∀ n, d n 
 noncomputable abbrev ofNat : Ungraded C r₀ where
   page r _ := ofEndo (X (r - r₀).toNat) (d _) (hd _)
   iso r r' _ hrr' hr :=
-    ofEndoHomologyIso _ _ _ ≪≫ e _ ≪≫ eqToIso (congrArg X (by omega))
+    ofEndoHomologyIso _ _ _ ≪≫ e _ ≪≫ CategoryTheory.eqToIso (congrArg X (by omega))
 
 /-- `E_r ≅ X n` for `n = r - r₀`. -/
 noncomputable def ofNatPageXIso (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
     (ofNat r₀ X d hd e).X r hr ≅ X n :=
-  eqToIso (congrArg X h)
+  CategoryTheory.eqToIso (congrArg X h)
 
 /-- The forward map of `ofNatPageXIso` is an `eqToHom`. -/
 @[simp]
 lemma ofNatPageXIso_hom (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
-    (ofNatPageXIso r₀ X d hd e r hr n h).hom = eqToHom (congrArg X h) := by
+    (ofNatPageXIso r₀ X d hd e r hr n h).hom = CategoryTheory.eqToHom (congrArg X h) := by
   unfold ofNatPageXIso
-  exact eqToIso.hom _
+  exact CategoryTheory.eqToIso.hom _
 
 /-- The inverse of `ofNatPageXIso` is an `eqToHom`. -/
 @[simp]
 lemma ofNatPageXIso_inv (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
-    (ofNatPageXIso r₀ X d hd e r hr n h).inv = eqToHom (congrArg X h).symm := by
+    (ofNatPageXIso r₀ X d hd e r hr n h).inv = CategoryTheory.eqToHom (congrArg X h).symm := by
   unfold ofNatPageXIso
-  exact eqToIso.inv _
+  exact CategoryTheory.eqToIso.inv _
 
 /-- `d_r = d n` through `E_r ≅ X n`, for `n = r - r₀`. -/
 @[reassoc]
@@ -185,33 +188,33 @@ lemma ofNat_d_ofNatPageXIso_hom (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - 
     (ofNat r₀ X d hd e).d r hr ≫ (ofNatPageXIso r₀ X d hd e r hr n h).hom =
       (ofNatPageXIso r₀ X d hd e r hr n h).hom ≫ d n := by
   rw [ofNatPageXIso_hom]
-  exact eqToHom_naturality d h
+  exact CategoryTheory.eqToHom_naturality d h
 
 /-- `d_r` is the conjugate of `d n` by `E_r ≅ X n`, for `n = r - r₀`. -/
 lemma ofNat_d_eq (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
     (ofNat r₀ X d hd e).d r hr = (ofNatPageXIso r₀ X d hd e r hr n h).hom ≫ d n ≫
       (ofNatPageXIso r₀ X d hd e r hr n h).inv := by
-  rw [← ofNat_d_ofNatPageXIso_hom_assoc, Iso.hom_inv_id, comp_id]
+  rw [← ofNat_d_ofNatPageXIso_hom_assoc, CategoryTheory.Iso.hom_inv_id, comp_id]
 
 /-- The cycles of `E_r` are the cycles of `(X n, d n)`, for `n = r - r₀`. -/
 noncomputable def ofNatPageCyclesIso (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
-    ((ofNat r₀ X d hd e).page r hr).cycles () ≅ (ShortComplex.mk (d n) (d n) (hd n)).cycles :=
-  eqToIso (congrArg (fun k ↦ (ofEndo (X k) (d k) (hd k)).cycles ()) h) ≪≫
+    ((ofNat r₀ X d hd e).page r hr).cycles () ≅ (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).cycles :=
+  CategoryTheory.eqToIso (congrArg (fun k ↦ (ofEndo (X k) (d k) (hd k)).cycles ()) h) ≪≫
     ofEndoCyclesIso (X n) (d n) (hd n)
 
 /-- `ofNatPageCyclesIso` is compatible with the inclusions of the cycles, through
 `ofNatPageXIso`. -/
 @[reassoc (attr := simp)]
 lemma ofNatPageCyclesIso_hom_iCycles (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
-    (ofNatPageCyclesIso r₀ X d hd e r hr n h).hom ≫ (ShortComplex.mk (d n) (d n) (hd n)).iCycles =
+    (ofNatPageCyclesIso r₀ X d hd e r hr n h).hom ≫ (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).iCycles =
       ((ofNat r₀ X d hd e).page r hr).iCycles () ≫ (ofNatPageXIso r₀ X d hd e r hr n h).hom := by
   subst h
   simp [ofNatPageCyclesIso, ofNatPageXIso]
 
 /-- `H(E_r, d_r) ≅ Ker(d n)/Im(d n)` for `n = r - r₀`. -/
 noncomputable def ofNatPageHomologyIso (r : ℤ) (hr : r₀ ≤ r) (n : ℕ) (h : (r - r₀).toNat = n) :
-    ((ofNat r₀ X d hd e).page r hr).homology () ≅ (ShortComplex.mk (d n) (d n) (hd n)).homology :=
-  eqToIso (congrArg (fun k ↦ (ofEndo (X k) (d k) (hd k)).homology ()) h) ≪≫
+    ((ofNat r₀ X d hd e).page r hr).homology () ≅ (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).homology :=
+  CategoryTheory.eqToIso (congrArg (fun k ↦ (ofEndo (X k) (d k) (hd k)).homology ()) h) ≪≫
     ofEndoHomologyIso (X n) (d n) (hd n)
 
 /-- `ofNatPageHomologyIso` is compatible with the projections `Ker d ↠ H`, through
@@ -222,7 +225,7 @@ lemma homologyπ_ofNatPageHomologyIso_hom (r : ℤ) (hr : r₀ ≤ r) (n : ℕ)
     ((ofNat r₀ X d hd e).page r hr).homologyπ () ≫
         (ofNatPageHomologyIso r₀ X d hd e r hr n h).hom =
       (ofNatPageCyclesIso r₀ X d hd e r hr n h).hom ≫
-        (ShortComplex.mk (d n) (d n) (hd n)).homologyπ := by
+        (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).homologyπ := by
   subst h
   simp [ofNatPageCyclesIso, ofNatPageHomologyIso]
 
@@ -243,9 +246,9 @@ lemma liftCycles_homologyπ_ofNatPageHomologyIso_hom (r : ℤ) (hr : r₀ ≤ r)
     ((ofNat r₀ X d hd e).page r hr).liftCycles z () rfl hz ≫
         ((ofNat r₀ X d hd e).page r hr).homologyπ () ≫
           (ofNatPageHomologyIso r₀ X d hd e r hr n h).hom =
-      (ShortComplex.mk (d n) (d n) (hd n)).liftCycles
+      (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).liftCycles
           (z ≫ (ofNatPageXIso r₀ X d hd e r hr n h).hom) hz' ≫
-        (ShortComplex.mk (d n) (d n) (hd n)).homologyπ := by
+        (CategoryTheory.ShortComplex.mk (d n) (d n) (hd n)).homologyπ := by
   subst h
   simp [ofNatPageHomologyIso, ofNatPageXIso]
 
@@ -254,3 +257,4 @@ end ofNat
 end SpectralSequence.Ungraded
 
 end CategoryTheory
+end Stacks

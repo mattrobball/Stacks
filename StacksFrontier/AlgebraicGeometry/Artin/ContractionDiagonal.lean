@@ -33,17 +33,19 @@ diagonal `Δ : F → F × F` is representable by closed immersions.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
 
 /-- **The equalizer of two elements of `F(V)`.** For the data of Stacks 0GHD over a locally
@@ -51,12 +53,12 @@ Noetherian scheme `V`, if `E' ⟶ V` is proper and `E_W ⟶ V_{/Z}` is a closed 
 closed subscheme `e : b ⟶ V` such that a morphism `φ : A ⟶ V` from a locally Noetherian scheme
 factors through `e` exactly when the two triples restrict to the same element of `F(A)`. -/
 theorem exists_isClosedImmersion_factors_iff_of_isProper
-    (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+    (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
     (hp : Space.IsProper B S hS d.toBase)
     (hEW : FormalSpace.IsClosedImmersion B S hS (equalizer.ι d.xhat₁ d.xhat₂)) :
     ∃ (b : BigFppfOver B S hS) (e : b ⟶ V),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map e) ∧
-      ∀ (A : BigFppfOver B S hS), IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
+      ∀ (A : BigFppfOver B S hS), AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
         ∀ φ : A ⟶ V, (∃ ψ : A ⟶ b, ψ ≫ e = φ) ↔ mapTriple c φ d.t₁ = mapTriple c φ d.t₂ := by
   have h0GHE : ∃ (X : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (s : Solution (d.situation hVN) X),
@@ -72,10 +74,11 @@ theorem exists_isClosedImmersion_factors_iff_of_isProper
 end AlgebraicGeometry.Artin.ContractionEqualizer
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation ContractionEqualizer
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In the situation of Stacks 0GH8, if `X' ⟶ S` and `W ⟶ S` are separated, then the diagonal
 `Δ : F ⟶ F × F` of the functor `F` of Stacks 0GHA is representable by closed immersions: for every
@@ -86,11 +89,11 @@ is represented by a locally Noetherian scheme over `S` whose morphism to `V` is 
 theorem relative_isClosedImmersion_diag_contractionFunctor (c : ContractionSituation B S hS)
     (hX' : Space.IsSeparated B S hS (terminal.from c.X'))
     (hW : FormalSpace.IsSeparatedMorphism B S hS (terminal.from c.W)) :
-    (MorphismProperty.inverseImage (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (LocallyNoetherianOver.toScheme B S hS)).relative
       (uliftYoneda.{u + 1} (C := LocallyNoetherianOver B S hS)) (diag (contractionFunctor c)) := by
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (LocallyNoetherianOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
@@ -102,12 +105,12 @@ theorem relative_isClosedImmersion_diag_contractionFunctor (c : ContractionSitua
     ext : 1 <;> simp [t₁, t₂]
   let d : ContractionEqualizer c a.obj :=
     ⟨t₁, t₂, t₁.compatible.some, t₂.compatible.some⟩
-  have hVN : IsLocallyNoetherian a.obj.left.obj := a.property
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian a.obj.left.obj := a.property
   obtain ⟨b, e, he, hiff⟩ := d.exists_isClosedImmersion_factors_iff_of_isProper hVN
     (d.isProper_toBase hX') (d.isClosedImmersion_ι_EW hW)
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map e) := he
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj a.obj) := a.property
-  have hb : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj b) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj a.obj) := a.property
+  have hb : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj b) :=
     isLocallyNoetherian_of_isClosedImmersion ((BigFppfOver.toScheme B S hS).map e)
   let bN : LocallyNoetherianOver B S hS := ⟨b, hb⟩
   let eN : bN ⟶ a := ObjectProperty.homMk e
@@ -115,7 +118,7 @@ theorem relative_isClosedImmersion_diag_contractionFunctor (c : ContractionSitua
     have : Mono ((LocallyNoetherianOver.toScheme B S hS).map eN) :=
       inferInstanceAs (Mono ((BigFppfOver.toScheme B S hS).map e))
     exact (LocallyNoetherianOver.toScheme B S hS).mono_of_mono_map this
-  have key := isPullback_diag_of_factors_iff.{u + 1} (contractionFunctor c) eN t₁ t₂ (fun A φ => by
+  have key := CategoryTheory.isPullback_diag_of_factors_iff.{u + 1} (contractionFunctor c) eN t₁ t₂ (fun A φ => by
     refine Iff.trans ?_ (hiff A.obj A.property φ.hom)
     constructor
     · rintro ⟨ψ, hψ⟩
@@ -126,3 +129,4 @@ theorem relative_isClosedImmersion_diag_contractionFunctor (c : ContractionSitua
   exact ⟨bN, _, eN, key, he⟩
 
 end AlgebraicGeometry.Artin
+end Stacks

@@ -45,9 +45,10 @@ restriction of `x` to its fibre product with the closed subscheme.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -301,3 +302,4 @@ public noncomputable def liftAlongSlicePresheaf : (Over U')ᵒᵖ ⥤ Type (max 
 end Site
 
 end Deformation.Artin
+end Stacks

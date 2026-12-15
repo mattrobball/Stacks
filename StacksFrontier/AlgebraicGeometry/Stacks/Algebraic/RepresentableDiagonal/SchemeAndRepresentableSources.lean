@@ -66,30 +66,32 @@ natural transformation requires.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category fibred in groupoids over the big fppf site of `S` represented by an object `U`
 of that site: the slice of the site over `U`, with its forgetful functor. -/
 public abbrev schemeFibredCategory (U : BigFppfOver B S hS) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.forget.{u, u + 1} U))
-    (Functor.IsFiberedInGroupoids.over_forget.{u, u + 1} U)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget.{u, u + 1} U)
 
 /-- A slice of the big fppf site of `S` is a representable category fibred in groupoids over
 that site, represented by the object it is sliced over: the identity functor is an equivalence
 over the site between the slice and itself. -/
 public theorem isRepresentableCFG_schemeFibredCategory (U : BigFppfOver B S hS) :
     Stacks.RepresentableMorphism.IsRepresentableCFG (schemeFibredCategory B S hS U).val.p := by
-  have hid : IsCartesianFunctorStrict (Over.forget U) (Over.forget U) (𝟭 (Over U)) :=
+  have hid : CategoryTheory.IsCartesianFunctorStrict (Over.forget U) (Over.forget U) (𝟭 (Over U)) :=
     ⟨rfl, by intros; assumption⟩
   exact ⟨U, 𝟭 (Over U),
     { isCartesianFunctor := hid
@@ -97,7 +99,7 @@ public theorem isRepresentableCFG_schemeFibredCategory (U : BigFppfOver B S hS) 
         ⟨𝟭 (Over U), hid,
           ⟨Iso.refl _, fun _ => ⟨rfl, by simp⟩⟩, ⟨Iso.refl _, fun _ => ⟨rfl, by simp⟩⟩⟩ }⟩
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **Stacks 045G, condition (3).** Every 1-morphism to `𝒳` from the category fibred in
 groupoids represented by an object of the big fppf site of `S` is representable by algebraic
@@ -110,7 +112,7 @@ public abbrev IsRepresentableFromSchemes : Prop :=
 fibred in groupoids over the big fppf site of `S` is representable by algebraic spaces. The
 source is allowed object and hom universes of its own. -/
 public abbrev IsRepresentableFromRepresentableCategories : Prop :=
-  ∀ 𝒯 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS),
+  ∀ 𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS),
     Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯.val.p →
       ∀ x : 𝒯.val ⥤ᵇ 𝒳.val, IsRepresentableByAlgebraicSpaces B S hS x
 
@@ -132,8 +134,8 @@ public theorem isRepresentableFromRepresentableCategories_of_isRepresentableFrom
     Stacks.RepresentableMorphism.SliceEquivalence.isEquivalence_of_isEquivalenceOver
       𝒯.val.p X E hE
   obtain ⟨F, hF, η, _, hη, _⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒯.val.p (Over.forget X)
-      𝒯.isFiberedInGroupoids (Functor.IsFiberedInGroupoids.over_forget X) E
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒯.val.p (Over.forget X)
+      𝒯.isFiberedInGroupoids (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) E
       hE.isCartesianFunctor.comm hEequiv
   let a : 𝒯.val ⥤ᵇ (schemeFibredCategory B S hS X).val :=
     { toFunctor := E, w := hE.isCartesianFunctor.comm }
@@ -170,3 +172,4 @@ public theorem isRepresentableFromSchemes_iff_isRepresentableFromRepresentableCa
 end AlgebraicGeometry
 
 end
+end Stacks

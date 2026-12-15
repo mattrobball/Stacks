@@ -89,19 +89,21 @@ ideal, and the library has no quasi-coherent ideals on an algebraic space at all
 * [Stacks Project, Tag 02WY](https://stacks.math.columbia.edu/tag/02WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 section Intersections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Membership in a subfunctor and represented base changes -/
@@ -116,7 +118,7 @@ theorem mem_obj_iff_exists_comp (Z : Subfunctor F) {a b : BigFppfOver B S hS}
     g.app U h ∈ Z.obj U ↔ ∃ ψ : U.unop ⟶ b, ψ ≫ snd = h := by
   have hy : yonedaEquiv (yoneda.map h ≫ g) = g.app U h := by
     simp [yonedaEquiv]
-  rw [← hy, Subfunctor.mem_obj_iff_exists]
+  rw [← hy, CategoryTheory.Subfunctor.mem_obj_iff_exists]
   constructor
   · rintro ⟨χ, hχ⟩
     refine ⟨yoneda.preimage (sq.lift χ (yoneda.map h) hχ), ?_⟩
@@ -161,7 +163,7 @@ theorem isClosedImmersion_ι_sInf (𝒮 : Set (Subfunctor F))
     (h : ∀ Z ∈ 𝒮, IsClosedImmersion B S hS Z.ι) :
     IsClosedImmersion B S hS (sInf 𝒮).ι := by
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
@@ -239,7 +241,7 @@ end Intersections
 
 section ClosedSubspaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0CYZ.** Closed subspaces of an algebraic space, regarded as subfunctors. -/
@@ -287,7 +289,7 @@ end ClosedSubspaces
 
 section DefiningIdeal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The defining ideal of a closed subspace on an object of the small étale site: the kernel
 of the structure map of its inclusion. -/
@@ -306,7 +308,7 @@ noncomputable def zeroSchemeSubfunctor (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections) : Subfunctor X.obj :=
   sInf {Z | ∃ hZ : IsClosedSubspace B S hS Z,
     ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X ⟨Z, hZ⟩ (op U) ≤
         Ideal.span (Set.range (fun l : Module.Dual
           ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -335,3 +337,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

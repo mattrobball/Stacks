@@ -25,17 +25,19 @@ corner: those mapping to both of them.
 * [Stacks Project, Tag 0AC2](https://stacks.math.columbia.edu/tag/0AC2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A cartesian diagram of algebraic spaces `W → Z`, `W → X`, `X → Y` and `Z → Y` over `S`. -/
 @[stacks 0AC1]
-structure PointsFibresDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure PointsFibresDiagram (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The upper left corner of the square. -/
   W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- The lower left corner of the square. -/
@@ -66,7 +68,7 @@ structure PointsFibresDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
 /-- The points of `W` mapping to the specified points `x` of `X` and `z` of `Z`, which have the
 same image in `Y`, in a cartesian diagram. -/
 @[stacks 0AC2]
-def fibrePoints {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def fibrePoints {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : PointsFibresDiagram B S hS) (x : points B S hS D.X) (z : points B S hS D.Z)
     (_h : pointsMap B S hS D.X D.f x = pointsMap B S hS D.Z D.g z) :
     Set (points B S hS D.W) :=
@@ -75,3 +77,4 @@ def fibrePoints {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,9 +28,10 @@ spaces, which are computed on K-flat complexes by the underlying (not exact) fun
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂
@@ -124,3 +125,4 @@ def Functor.kFlatComputedMonoidal :
 end CategoryTheory
 
 end
+end Stacks

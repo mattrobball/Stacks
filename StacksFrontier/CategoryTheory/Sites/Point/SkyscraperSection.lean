@@ -31,25 +31,27 @@ is a retract of the stalk of the skyscraper complex of `N`.
 
 @[expose] public section
 
+namespace Stacks
 universe w v v' u u'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
-  {A : Type u'} [Category.{v'} A] [HasProducts.{w} A] [HasColimitsOfSize.{w, w} A]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
+  {A : Type u'} [CategoryTheory.Category.{v'} A] [HasProducts.{w} A] [HasColimitsOfSize.{w, w} A]
 
 omit [HasProducts A] in
 /-- The identification of the stalk of a constant presheaf with its value is natural in the
 value. -/
 lemma constantPresheafFiberIso_hom_naturality {M N : A} (f : M ⟶ N) :
     (Sites.constantPresheafFiberIso Φ M).hom ≫ f =
-      Φ.presheafFiber.map ((Functor.const Cᵒᵖ).map f) ≫
+      Φ.presheafFiber.map ((CategoryTheory.Functor.const Cᵒᵖ).map f) ≫
         (Sites.constantPresheafFiberIso Φ N).hom := by
   apply Φ.presheafFiber_hom_ext
   intro V q
-  rw [reassoc_of% Sites.constantPresheafFiberIso_ι, toPresheafFiber_naturality_assoc,
+  rw [reassoc_of% Sites.constantPresheafFiberIso_ι, CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_naturality_assoc,
     Sites.constantPresheafFiberIso_ι]
   simp
 
@@ -68,21 +70,22 @@ noncomputable def skyscraperSection :
         (Φ.skyscraperPresheafHomEquiv (Sites.constantPresheafFiberIso Φ M).hom)) ≫
           Φ.presheafFiber.map (Φ.skyscraperPresheafFunctor.map f)
     symm
-    rw [Category.assoc, ← Functor.map_comp, ← skyscraperPresheafHomEquiv_naturality_right,
-      constantPresheafFiberIso_hom_naturality, skyscraperPresheafHomEquiv_naturality_left,
-      Functor.map_comp, ← Category.assoc, ← Category.assoc]
+    rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, ← CategoryTheory.GrothendieckTopology.Point.skyscraperPresheafHomEquiv_naturality_right,
+      constantPresheafFiberIso_hom_naturality, CategoryTheory.GrothendieckTopology.Point.skyscraperPresheafHomEquiv_naturality_left,
+      CategoryTheory.Functor.map_comp, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc]
     congr 1
-    rw [Iso.inv_comp_eq, ← Category.assoc, constantPresheafFiberIso_hom_naturality,
-      Category.assoc, Iso.hom_inv_id, Category.comp_id]
+    rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, constantPresheafFiberIso_hom_naturality,
+      CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 /-- **The counit of the skyscraper adjunction is split** by `skyscraperSection`. -/
 @[reassoc (attr := simp)]
 lemma skyscraperSection_comp_counit (M : A) :
-    Φ.skyscraperSection.app M ≫ Φ.skyscraperSheafAdjunction.counit.app M = 𝟙 M := by
+    (Point.skyscraperSection Φ).app M ≫ Φ.skyscraperSheafAdjunction.counit.app M = 𝟙 M := by
   change ((Sites.constantPresheafFiberIso Φ M).inv ≫
     Φ.presheafFiber.map (Φ.skyscraperPresheafHomEquiv (Sites.constantPresheafFiberIso Φ M).hom)) ≫
       Φ.skyscraperPresheafHomEquiv.symm (𝟙 (Φ.skyscraperPresheaf M)) = 𝟙 M
-  rw [Category.assoc, ← skyscraperPresheafHomEquiv_naturality_left_symm, Category.comp_id,
-    Equiv.symm_apply_apply, Iso.inv_hom_id]
+  rw [CategoryTheory.Category.assoc, ← CategoryTheory.GrothendieckTopology.Point.skyscraperPresheafHomEquiv_naturality_left_symm, CategoryTheory.Category.comp_id,
+    Equiv.symm_apply_apply, CategoryTheory.Iso.inv_hom_id]
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

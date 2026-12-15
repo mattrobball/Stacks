@@ -95,9 +95,10 @@ that no single declaration crosses the unfolding more than a few times.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 /-! The monoidal structure of [Stacks, Tag 01CA] on sheaves of modules over the ring sheaf
 underlying a sheaf of commutative rings is `SheafOfModules.monoidalSheaves`; it is reused here
@@ -117,11 +118,12 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open MonoidalCategory
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
@@ -273,8 +275,8 @@ attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
 /-- **Left whiskering preserves epimorphisms**: the tensor product of sheaves of modules of
 [Stacks, Tag 01CA] is right exact in its second variable. -/
 theorem epi_whiskerLeft_of_epi
-    (P : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
-    {G G' : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (P : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    {G G' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (b : G ⟶ G') [Epi b] : Epi (P ◁ b) := by
   have hid : Epi (𝟙 P) := inferInstance
   have hb : Epi b := ‹Epi b›
@@ -341,7 +343,7 @@ theorem whiskerLeft_imageSubobject_arrow_comp_prodWedgeHom_comp_cokernelπ (iF :
 morphism `W` out of `P ⊗ G'`, then so does `P ◁ d`. -/
 theorem whiskerLeft_comp_eq_zero_of_eq_comp
     {P G G' G'' Q : SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     {d : G ⟶ G'} (ψ : G ⟶ G'') (ι : G'' ⟶ G') (hψ : ψ ≫ ι = d) (W : P ⊗ G' ⟶ Q)
     (hW : (P ◁ ι) ≫ W = 0) : (P ◁ d) ≫ W = 0 :=
   by rw [← hψ, MonoidalCategory.whiskerLeft_comp, Category.assoc, hW, comp_zero]
@@ -420,18 +422,18 @@ from the identity by a morphism factoring through `ℱ ⟶ ℋ`, and that morphi
 `SheafOfModules.prodWedgeHom_comp_pieceMap_unipotent_sub_id_comp_cokernelπ` applies to it. -/
 theorem prodWedgeHom_comp_pieceMap_transition_sub_id_comp_cokernelπ
     {T : ShortComplex
-      (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
+      (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
     (sp sp' : T.Splitting)
     (AF₁ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₁)
     (A₂ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₂) (k m : ℕ) :
     prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) k (1 + m) ≫
         (A₂.exterior_isExteriorAlgebra.pieceMap A₂.exterior_isExteriorAlgebra
-            (sp.transition sp') ((k + (1 + m) : ℕ) : ℤ) -
+            ((CategoryTheory.ShortComplex.Splitting.transition sp sp')) ((k + (1 + m) : ℕ) : ℤ) -
           𝟙 (A₂.exteriorPower (k + (1 + m)))) ≫
           eqToHom (congrArg A₂.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
             Limits.cokernel.π (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m) = 0 := by
-  have hθ : sp.transition sp' = 𝟙 T.X₂ + (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f :=
-    sub_eq_iff_eq_add'.1 (sp.transition_sub_id sp')
+  have hθ : (CategoryTheory.ShortComplex.Splitting.transition sp sp') = 𝟙 T.X₂ + (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f :=
+    sub_eq_iff_eq_add'.1 ((CategoryTheory.ShortComplex.Splitting.transition_sub_id sp sp'))
   have hw : T.f ≫ (-(T.g ≫ sp.s ≫ sp'.r)) = 0 := by
     rw [Preadditive.comp_neg, ← Category.assoc, T.zero, zero_comp, neg_zero]
   rw [hθ]
@@ -440,3 +442,4 @@ theorem prodWedgeHom_comp_pieceMap_transition_sub_id_comp_cokernelπ
 end SheafOfModules
 
 end
+end Stacks

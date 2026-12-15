@@ -95,7 +95,7 @@ Both functors `(Cᵒᵖ ⥤ Type _) ⥤ Type _` are left adjoints — of `G.op`-
 skyscraper functor of `Ψ`, and of the skyscraper functor of `Φ` respectively — and the hypothesis
 identifies those two right adjoints, since a skyscraper is a product indexed by the fibre and the
 indexing is contravariant. -/
-public def presheafFiberLanIso
+public def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.presheafFiberLanIso
     {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (Φ : GrothendieckTopology.Point.{w} J)
@@ -127,7 +127,7 @@ Mathlib's `ObjectProperty.IsConservativeFamilyOfPoints.jointlyReflectIsomorphism
 coefficient category to be concrete over `w`, which `Type (max w v)` is not. Local injectivity
 and local surjectivity are conditions on germs, so the `Type w`-valued fibre functors see them
 even at these coefficients; `Sheaf.isLocallyBijective_iff_isIso` then concludes. -/
-public lemma isIso_of_sheafFiber_map
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isIso_of_sheafFiber_map
     {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
     (P : ObjectProperty (GrothendieckTopology.Point.{w} J))
     [LocallySmall.{w} C] [ObjectProperty.Small.{w} P]
@@ -231,7 +231,7 @@ public def smallEtaleInverseImageStalkIso
         (pointSmallEtale s).sheafFiber).symm ≪≫
       Functor.isoWhiskerLeft (smallEtaleBaseChange i).op.lan
         ((pointSmallEtale s).presheafToSheafCompSheafFiberIso (Type (max (u + 1) v))) ≪≫
-      GrothendieckTopology.Point.presheafFiberLanIso.{u, max (u + 1) v, u, u + 1, u, u + 1}
+      CategoryTheory.GrothendieckTopology.Point.presheafFiberLanIso.{u, max (u + 1) v, u, u + 1, u, u + 1}
         (pointSmallEtale (s ≫ i)) (pointSmallEtale s)
         _ (pointSmallEtaleBaseChangeFiberIso i s))
 
@@ -245,7 +245,7 @@ public lemma isIso_of_geometricStalk_family
     (s : ∀ t, Spec (.of (Ω t)) ⟶ X) (hs : ⋃ t, Set.range (s t) = Set.univ)
     {F G : Sheaf (smallEtaleTopology X) (Type (max (u + 1) v))} (f : F ⟶ G)
     (hf : ∀ t, IsIso ((pointSmallEtale (s t)).sheafFiber.map f)) : IsIso f :=
-  ObjectProperty.IsConservativeFamilyOfPoints.isIso_of_sheafFiber_map.{u, u, u + 1,
+  CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isIso_of_sheafFiber_map.{u, u, u + 1,
       max (u + 1) v}
     (ObjectProperty.ofObj (fun t => pointSmallEtale (s t)))
     (Scheme.isConservative_pointSmallEtale s hs) f (by rintro ⟨_, ⟨t⟩⟩; exact hf t)

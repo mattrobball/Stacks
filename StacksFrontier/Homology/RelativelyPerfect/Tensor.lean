@@ -89,7 +89,8 @@ notion; there is nothing to convert between.
 * [The Stacks Project, Lemma 15.85.3 (0DHU)](https://stacks.math.columbia.edu/tag/0DHU)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 open scoped TensorProduct
 
@@ -412,7 +413,7 @@ private lemma finite_coproduct_of_isZero {ι : Type} (F : ι → ModuleCat.{max 
   let G : s → ModuleCat.{max u v} A := fun j => F j
   have : Module.Finite A (∐ G : ModuleCat.{max u v} A) :=
     Module.Finite.equiv (ModuleCat.coprodIsoDirectSum G).symm.toLinearEquiv
-  let f : (∐ G : ModuleCat.{max u v} A) ⟶ ∐ F := Sigma.desc (fun j => Sigma.ι F j)
+  let f : (∐ G : ModuleCat.{max u v} A) ⟶ ∐ F := Limits.Sigma.desc (fun j => Sigma.ι F j)
   have : Epi f := by
     constructor
     intro Z g h heq
@@ -744,3 +745,4 @@ theorem isRelativelyPerfect_derivedTensor
 end Relative
 
 end PseudoCoherence
+end Stacks

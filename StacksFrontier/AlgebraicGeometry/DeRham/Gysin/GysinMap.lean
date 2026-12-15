@@ -124,11 +124,12 @@ itself.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
@@ -139,6 +140,7 @@ attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
   SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
 
@@ -170,8 +172,9 @@ theorem mul_generator_mul_prodDegOne_eq_zero {A : SheafOfModules.GradedAlgebra R
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Reassociation helpers -/
 
@@ -251,17 +254,17 @@ theorem exactFormWedgeHom_comp_gysinWedgeHom (π : X ⟶ S) {c : ℕ} (f : Fin c
 
 /-! ### Surjectivity of the canonical map on differential forms along an immersion -/
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The canonical comparison of exterior algebras is an epimorphism in each degree** for an
 immersion `i : Z ⟶ X` over `S`. The canonical map on relative differentials is an epimorphism by
 [Stacks, Tag 01UZ], and the exterior power of an epimorphism is an epimorphism by the exterior
 surjectivity clause of [Stacks, Tag 01CJ]. -/
-theorem epi_relativeDifferentialFormsComparison_app (i : Z ⟶ X) [IsImmersion i] (π : X ⟶ S)
+theorem epi_relativeDifferentialFormsComparison_app (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (π : X ⟶ S)
     (hcomm : i ≫ π = (i ≫ π) ≫ 𝟙 S) (m : ℕ) :
     Epi ((relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) hcomm).app (m : ℤ)) :=
   @SheafOfModules.ExtPresentation.epi_extDesc_app _ _ _ _ _ _
-    (Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback i).obj (relativeDifferentials π)))
+    (Scheme.Modules.exteriorGenerator ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (relativeDifferentials π)))
     (Scheme.Modules.exteriorGenerator (relativeDifferentials (i ≫ π)))
     (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
     (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
@@ -272,7 +275,7 @@ theorem epi_relativeDifferentialFormsComparison_app (i : Z ⟶ X) [IsImmersion i
 `i : Z ⟶ X` over `S`, in every nonnegative degree. It is the comparison of [Stacks, Tag 01CI],
 which is an isomorphism, followed by the degree-`p` component of the comparison of exterior
 algebras, which is an epimorphism. -/
-theorem epi_relativeDifferentialFormsMap (i : Z ⟶ X) [IsImmersion i] (π : X ⟶ S)
+theorem epi_relativeDifferentialFormsMap (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (π : X ⟶ S)
     (hcomm : i ≫ π = (i ≫ π) ≫ 𝟙 S) (m : ℕ) :
     Epi (relativeDifferentialFormsMap i π (i ≫ π) (𝟙 S) hcomm (m : ℤ)) :=
   epi_comp' (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom _))
@@ -292,7 +295,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The direct image on `X` of the degree-`c` local cohomology sheaf `ℋ^c_Z(ℱ)` along the common
 zero locus `Z` of the equations `f₁, …, f_c`. -/
-abbrev pushforwardLocalCohomology {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
+abbrev pushforwardLocalCohomology {X : AlgebraicGeometry.Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
     (F : X.Modules) : X.Modules :=
   (modulePushforward (closedSubsetInclusion X.toRingedSpace (equationsClosedSet f))).obj
     (localCohomologySheafOfComplex X.toRingedSpace (equationsClosedSet f)
@@ -363,16 +366,16 @@ theorem exactFormWedgeHom_comp_gysinFormulaHom (π : X ⟶ S) {c : ℕ} (f : Fin
 local `d`-form `ω̃` on `X` to its restriction `ω̃|_Z`. -/
 def formRestriction (i : Z ⟶ X) (π : X ⟶ S) (d : ℤ) :
     relativeDifferentialForms π d ⟶
-      (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) d) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app (relativeDifferentialForms π d) ≫
-    (Scheme.Modules.pushforward i).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) d) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app (relativeDifferentialForms π d) ≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).map
       (relativeDifferentialFormsMap i π (i ≫ π) (𝟙 S) (by simp) d)
 
 /-- **Restriction of `p`-forms to a closed subscheme is surjective.** The canonical map
 `ℱ ⟶ i_*i^*ℱ` is an epimorphism along a closed immersion, by [Stacks, Tag 08KS], and the
 canonical map `i^*Ω^p_{X/S} ⟶ Ω^p_{Z/S}` is an epimorphism which stays one after pushforward,
 again by [Stacks, Tag 08KS]. -/
-theorem epi_formRestriction (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (p : ℕ) :
+theorem epi_formRestriction (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) (p : ℕ) :
     Epi (formRestriction i π (p : ℤ)) :=
   epi_comp' (Stacks.ClosedImmersion.epi_unit_app i (relativeDifferentialForms π (p : ℤ)))
     (@Functor.PreservesEpimorphisms.preserves _ _ _ _ _
@@ -465,11 +468,11 @@ construction — which is the Gysin map of [Stacks, Tag 0G83] — is
 nothing about `Z` beyond that description, which is the generality the projection formula of
 [Stacks, Tag 0G8C] is stated in; the tagged [Stacks, Tag 0G8A] is built from `gysinMap` and
 assumes no kernel description. -/
-def gysinMapOfFormKernel (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+def gysinMapOfFormKernel (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ)
     [(relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
     (hker : FormKernelGeneratedByEquations i π f (p : ℤ)) :
-    (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       pushforwardLocalCohomology f
         (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   @Abelian.epiDesc _ _ _ _ _ (formRestriction i π (p : ℤ))
@@ -484,7 +487,7 @@ determines `gysinMapOfFormKernel` because restriction to `Z` is an epimorphism. 
 unconditional form, for the closed subscheme actually cut out by the equations, is
 `AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMap` of
 `StacksFrontier.AlgebraicGeometry.DeRham.Gysin.GysinMapCutOut`. -/
-theorem formRestriction_comp_gysinMapOfFormKernel (i : Z ⟶ X) [IsClosedImmersion i]
+theorem formRestriction_comp_gysinMapOfFormKernel (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (p : ℕ)
     [(relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
     (hker : FormKernelGeneratedByEquations i π f (p : ℤ)) :
@@ -498,3 +501,4 @@ end FractionClass
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

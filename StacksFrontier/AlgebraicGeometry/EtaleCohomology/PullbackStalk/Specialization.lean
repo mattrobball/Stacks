@@ -57,15 +57,17 @@ properties, hence in particular for the canonical one.
 * [Stacks Project, Section 0GJ2](https://stacks.math.columbia.edu/tag/0GJ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- A geometric specialization of a geometric point `s` of `S`: a geometric point of the strict
 henselization of `S` at `s`, recorded by its image in `S` together with the lift. The source
@@ -82,7 +84,7 @@ public structure GeometricSpecialization where
 namespace GeometricSpecialization
 
 /-- The geometric point of the strict henselization underlying a geometric specialization. -/
-public def point {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+public def point {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {s : GeometricPoint S} (σ : GeometricSpecialization B S hS s) :
     GeometricPoint (strictHenselization B S hS s) where
   residueField := σ.target.residueField
@@ -112,7 +114,7 @@ neighborhood. -/
 public def etaleNeighborhoodProEt (U : SmallEtale B S hS)
     (u : (geometricPointFiber B S hS s).obj U) :
     (proetalePointFiber S s).Elements :=
-  (proetalePointFiber S s).elementsMk (Scheme.ProEt.mk (B.inclusion.map U.obj.hom))
+  (proetalePointFiber S s).elementsMk (AlgebraicGeometry.Scheme.ProEt.mk (B.inclusion.map U.obj.hom))
     (Over.homMk u.val u.property)
 
 /-- The factorization of the structure morphism of the strict henselization at `s` through a
@@ -361,3 +363,4 @@ public theorem specializationMapOnStalks_smallEtalePullback (B : BigEtaleSite.{u
 end AlgebraicGeometry
 
 end
+end Stacks

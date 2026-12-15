@@ -48,6 +48,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' u
 
@@ -109,7 +110,7 @@ theorem isZero_higherZariskiDirectImage_of_locallyIsZero (j : ℤ)
         IsZero (((zariskiDirectImageSections S W).rightDerived p).obj F)) :
     IsZero ((higherZariskiDirectImage S j).obj F) := by
   rcases lt_or_ge j 0 with hj | hj
-  · exact Functor.isZero_rightDerivedPlus_of_neg (zariskiDirectImage S) F j hj
+  · exact CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (zariskiDirectImage S) F j hj
   · obtain ⟨p, rfl⟩ : ∃ p : ℕ, j = (p : ℤ) := ⟨j.toNat, by omega⟩
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (zariskiDirectImage S) rfl F).2
       (isZero_rightDerived_zariskiDirectImage_of_locallyIsZero S p F (h p))
@@ -158,7 +159,7 @@ omit [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
 /-- The affine opens of `X` mapping into an affine open of `S` are a covering family of
 `X_Zar`. -/
 theorem isCoveringFamily_isAffineOverAffine :
-    (opensTopology S).IsCoveringFamily (IsAffineOverAffine S) := by
+    (CategoryTheory.GrothendieckTopology.IsCoveringFamily (opensTopology S) (IsAffineOverAffine S)) := by
   refine fun V ↦ ⟨fun {W} _ ↦ IsAffineOverAffine S W, ?_, fun {W} _ hW ↦ hW⟩
   rw [Opens.mem_grothendieckTopology]
   intro x hx
@@ -175,3 +176,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

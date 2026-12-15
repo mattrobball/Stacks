@@ -54,13 +54,15 @@ pseudoelement of the fibre product — a boundary pair, to which the first resul
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Abelian
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -74,7 +76,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 zero: a morphism of sheaves of modules is a morphism of presheaves of modules, and such a
 morphism is determined by the maps it induces on sections. -/
 theorem eq_zero_of_sections {X Y : SheafOfModules.{m} R} (f : X ⟶ Y)
-    (hf : ∀ (U : Cᵒᵖ) (x : X.val.obj U), homSections f U x = 0) : f = 0 := by
+    (hf : ∀ (U : Cᵒᵖ) (x : X.val.obj U), Root.SheafOfModules.homSections f U x = 0) : f = 0 := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
   intro U
@@ -90,7 +92,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {M P : DifferentialGradedModule.{t, m, m} A}
 
 /-! ### The next stage of the tower -/
@@ -136,8 +138,8 @@ theorem boundaryPairCycle_comp_homologyπ_comp_homologyMap_eq_zero (τ : P ⟶ M
       (freeDGModule_d_freeGenerator (boundaryPairs τ.toHomologicalComplex) A n V
         (boundaryPairSection τ.toHomologicalComplex n V y)
         (boundaryPairSection_hasDegree τ.toHomologicalComplex n V y))
-  have hmap : homSections (HomologicalComplex.cyclesMap L n) V ζ =
-      homSections (boundaryPairCycle τ.toHomologicalComplex n) V y := by
+  have hmap : Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap L n) V ζ =
+      Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n) V y := by
     refine injective_iCycles_sections P.complex n V ?_
     refine (homSections_congr (HomologicalComplex.cyclesMap_i L n) V ζ).trans ?_
     rw [homSections_comp, hζ]
@@ -145,9 +147,9 @@ theorem boundaryPairCycle_comp_homologyπ_comp_homologyMap_eq_zero (τ : P ⟶ M
       (boundaryPairFamily_closed τ) n V (boundaryPairSection τ.toHomologicalComplex n V y)
       (boundaryPairSection_hasDegree τ.toHomologicalComplex n V y)).trans
       (boundaryPairFamily_eq_iCycles τ n V y)
-  change homSections (P.complex.homologyπ n ≫ HomologicalComplex.homologyMap
+  change Root.SheafOfModules.homSections (P.complex.homologyπ n ≫ HomologicalComplex.homologyMap
     (towerStepInclusion τ).toHomologicalComplex n) V
-    (homSections (boundaryPairCycle τ.toHomologicalComplex n) V y) = 0
+    (Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n) V y) = 0
   rw [← hmap]
   exact (homSections_congr hcyc V ζ).trans (homSections_zero V ζ)
 
@@ -160,7 +162,7 @@ killed in `Hⁿ(M)` lifts to a cocycle of `P` of degree `n`, whose image in `M` 
 of a section of `M^{n-1}`; the two together are a boundary pair, whose class dies in the next
 stage. -/
 theorem comp_homologyMap_towerStepInclusion_eq_zero (τ : P ⟶ M) (n : ℤ)
-    {Z : SheafOfModules.{m} (toRingCat J Osharp)} (g : Z ⟶ P.complex.homology n)
+    {Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : Z ⟶ P.complex.homology n)
     (hg : g ≫ HomologicalComplex.homologyMap τ.toHomologicalComplex n = 0) :
     g ≫ HomologicalComplex.homologyMap (towerStepInclusion τ).toHomologicalComplex n = 0 := by
   refine Pseudoelement.zero_morphism_ext _ fun z => ?_
@@ -198,3 +200,4 @@ end Kernel
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

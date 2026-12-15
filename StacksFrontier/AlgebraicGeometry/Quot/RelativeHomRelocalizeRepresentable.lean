@@ -16,15 +16,17 @@ Hom functor of a relocalized situation over `S` by a scheme over `j Z` gives a r
 over `W`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 section Points
@@ -163,11 +165,11 @@ base scheme `W` to the case of situations over `S`, for instance over `Spec ℤ`
 Noetherian approximation of the source applies. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_relocalize (s : HomSituation B W hW)
     (hc : ModulePushforwardCoherence B W hW)
-    (hrel : ∀ (Z : BigFppfOver B W hW), IsAffine ((BigFppfOver.toScheme B W hW).obj Z) →
+    (hrel : ∀ (Z : BigFppfOver B W hW), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B W hW).obj Z) →
       ∀ p : (schemeSpaceFunctor B W hW).obj Z ⟶ s.base,
         ∃ (V' : BigFppfOver B S hS) (w' : V' ⟶ (Over.map h).obj Z),
           _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w') ∧
-            LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w') ∧
+            AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w') ∧
               Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w') ⋙
                   uliftFunctor.{u + 1, u} ≅
                 (((s.baseChangedSituation p).relocalize h).baseChangedSituation
@@ -184,3 +186,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

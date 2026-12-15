@@ -91,6 +91,7 @@ monomorphism; the coherence square and the corepresentation used here take no hy
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -103,7 +104,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 open Opposite
 
 universe w w' u
@@ -131,7 +132,7 @@ theorem isGE_derivedZariskiDirectImage_obj
     haveI := instHasSheafifyOpensAddCommGrpCat T
     ((derivedZariskiDirectImage T).obj F).IsGE 0 :=
   haveI := instHasSheafifyOpensAddCommGrpCat T
-  Functor.isGE_rightDerivedFunctorPlus_obj (zariskiDirectImage T) _ 0
+  CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (zariskiDirectImage T) _ 0
 
 end IsGE
 
@@ -158,7 +159,7 @@ theorem isGE_derivedZariskiPushforward_obj
   haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI := instHasSheafifyOpensAddCommGrpCat S
   have := isGE_derivedZariskiDirectImage_obj S G
-  Functor.isGE_rightDerivedFunctorPlus_obj (zariskiPushforward S S' fX) _ 0
+  CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (zariskiPushforward S S' fX) _ 0
 
 /-- A distinguished triangle on the image of the comparison map in `D(Ab(X_Zar))`, with both
 first terms concentrated in degrees `≥ 0` and third term annihilated by `q` in every degree. -/
@@ -177,7 +178,7 @@ private theorem exists_triangle_comparison_07QA (q : ℕ)
         ((derivedZariskiDirectImage S).obj (crisPullback S S' fS fX hf F)))).IsGE 0 ∧
       ∀ j : ℤ, (q : ℤ) • 𝟙 ((DerivedCategory.homologyFunctor
         (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) j).obj E) = 0 := by
-  obtain ⟨E, v, wE, hT⟩ := distinguished_cocone_triangle
+  obtain ⟨E, v, wE, hT⟩ := Pretriangulated.distinguished_cocone_triangle
     (derivedZariskiComparison S S' fS fX hf (crisZariskiSquare S S' fS fX hf) F)
   have := isGE_derivedZariskiDirectImage_obj S' F
   have := isGE_derivedZariskiPushforward_obj S S' fX (crisPullback S S' fS fX hf F)
@@ -354,3 +355,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

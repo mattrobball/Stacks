@@ -34,10 +34,11 @@ small-extension formulation, surjectivity is obtained from the small-extension h
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberCategory
@@ -686,3 +687,4 @@ theorem satisfiesRS_iff_comparison_isEquivalence_of_smallExtension
 end
 
 end Deformation
+end Stacks

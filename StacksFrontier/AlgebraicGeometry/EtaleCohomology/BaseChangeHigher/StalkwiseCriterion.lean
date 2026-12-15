@@ -105,8 +105,8 @@ namespace Stacks.EtaleCohomology
 
 /-- Forgetting the group structure of an abelian group commutes with `u`-filtered colimits, the
 abelian groups living one universe up. -/
-private instance : PreservesFilteredColimitsOfSize.{u, u} (forget Ab.{u + 1}) :=
-  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (forget Ab.{u + 1})
+private instance : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget Ab.{u + 1}) :=
+  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (CategoryTheory.forget Ab.{u + 1})
 
 /-- **Stalks at geometric points detect isomorphisms of abelian étale sheaves.** A morphism of
 abelian sheaves on the small étale site of a scheme `X` is an isomorphism if and only if the
@@ -120,21 +120,21 @@ hypothesis transports, and it reflects isomorphisms, so the conclusion comes bac
 @[sga "4½ Arcata 2.3.2" "special case"]
 public theorem isIso_iff_forall_isIso_smallEtaleStalkAb {X : Scheme.{u}}
     {F G : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (φ : F ⟶ G) :
-    IsIso φ ↔ ∀ x : GeometricPoint X, IsIso ((smallEtaleStalkAb x.hom).map φ) := by
+    IsIso φ ↔ ∀ x : AlgebraicGeometry.GeometricPoint X, IsIso ((smallEtaleStalkAb x.hom).map φ) := by
   refine ⟨fun _ _ ↦ inferInstance, fun hstalk ↦ ?_⟩
-  rw [← isIso_iff_of_reflects_iso _ (sheafCompose (smallEtaleTopology X) (forget Ab.{u + 1}))]
-  refine isIso_of_geometricStalk_family.{0, u} (fun x : X ↦ X.algClosedPointHom x) ?_ _ ?_
+  rw [← isIso_iff_of_reflects_iso _ (sheafCompose (smallEtaleTopology X) (CategoryTheory.forget Ab.{u + 1}))]
+  refine isIso_of_geometricStalk_family.{0, u} (fun x : X ↦ (AlgebraicGeometry.Scheme.algClosedPointHom X x)) ?_ _ ?_
   · ext x
     simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
-    exact ⟨x, default, X.algClosedPointHom_apply x _⟩
+    exact ⟨x, default, (AlgebraicGeometry.Scheme.algClosedPointHom_apply X x _)⟩
   · intro x
-    have hiso : IsIso ((smallEtaleStalkAb (X.algClosedPointHom x)).map φ) :=
-      hstalk (X.algClosedPoint x)
+    have hiso : IsIso ((smallEtaleStalkAb ((AlgebraicGeometry.Scheme.algClosedPointHom X x))).map φ) :=
+      hstalk ((AlgebraicGeometry.Scheme.algClosedPoint X x))
     refine (NatIso.isIso_map_iff
-      ((pointSmallEtale (X.algClosedPointHom x)).sheafFiberCompIso (forget Ab.{u + 1}))
+      ((pointSmallEtale ((AlgebraicGeometry.Scheme.algClosedPointHom X x))).sheafFiberCompIso (CategoryTheory.forget Ab.{u + 1}))
       φ).2 ?_
-    exact inferInstanceAs (IsIso ((forget Ab.{u + 1}).map
-      ((smallEtaleStalkAb (X.algClosedPointHom x)).map φ)))
+    exact inferInstanceAs (IsIso ((CategoryTheory.forget Ab.{u + 1}).map
+      ((smallEtaleStalkAb ((AlgebraicGeometry.Scheme.algClosedPointHom X x))).map φ)))
 
 /-- **Stacks 03Q1 for abelian coefficients on the small étale site.** For a morphism of schemes
 `f : X ⟶ S` and a geometric point `x` of `X`, the stalk at `x` of the inverse image `f⁻¹ G` of an
@@ -155,7 +155,7 @@ public def smallEtalePullbackStalkAbIso {X S : Scheme.{u}} (f : X ⟶ S) {Ω : T
   let p := pointSmallEtale (x ≫ f)
   let q := pointSmallEtale x
   let eFiber : p.fiber ≅ u ⋙ q.fiber := pointSmallEtaleBaseChangeFiberIso f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso eFiber
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso eFiber
   haveI : InitiallySmall.{u} (u ⋙ q.fiber).Elements := by
     have hModel : Functor.Initial (fromInitialModel.{u} p.fiber.Elements) := inferInstance
     have hEquiv : eElements.functor.IsEquivalence := eElements.isEquivalence_functor
@@ -165,7 +165,7 @@ public def smallEtalePullbackStalkAbIso {X S : Scheme.{u}} (f : X ⟶ S) {Ω : T
   letI : HasColimitsOfShape (u ⋙ q.fiber).Elementsᵒᵖ Ab.{u + 1} :=
     hasColimitsOfShape_of_finallySmall _ _
   exact (q.sheafFiberComapIso u (CoverPreserving.of_isContinuous u _ _) Ab.{u + 1}).symm ≪≫
-    (CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients
+    (CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients
       (A := Ab.{u + 1}) (smallEtaleTopology S) eFiber).symm
 
 section BaseChangeSquare
@@ -179,7 +179,7 @@ point `x` of `X`, read as a map out of the stalk at the image geometric point: t
 `Stacks.EtaleCohomology.higherBaseChangeMapAb` at `x` precomposed with the identification
 `Stacks.EtaleCohomology.smallEtalePullbackStalkAbIso` of the stalk of `f⁻¹ R^q g_* F` at `x` with
 the stalk of `R^q g_* F` at `f(x)`. -/
-public def higherBaseChangeMapAbStalk (x : GeometricPoint X) :
+public def higherBaseChangeMapAbStalk (x : AlgebraicGeometry.GeometricPoint X) :
     (smallEtaleStalkAb (x.hom ≫ f)).obj
         (((smallEtalePushforwardAb g).rightDerived q).obj F) ⟶
       (smallEtaleStalkAb x.hom).obj
@@ -191,7 +191,7 @@ public def higherBaseChangeMapAbStalk (x : GeometricPoint X) :
 /-- The map `higherBaseChangeMapAbStalk` is invertible exactly when the stalk at `x` of the base
 change map on higher direct images is: the two differ by the identification of the stalk of
 `f⁻¹ R^q g_* F` at `x` with the stalk of `R^q g_* F` at `f(x)`, which is an isomorphism. -/
-public theorem isIso_higherBaseChangeMapAbStalk_iff (x : GeometricPoint X) :
+public theorem isIso_higherBaseChangeMapAbStalk_iff (x : AlgebraicGeometry.GeometricPoint X) :
     IsIso (higherBaseChangeMapAbStalk f g h e w q F x) ↔
       IsIso ((smallEtaleStalkAb x.hom).map ((higherBaseChangeMapAb f g h e w q).app F)) :=
   isIso_comp_left_iff _ _
@@ -213,7 +213,7 @@ public theorem isIso_higherBaseChangeMapAb_app_iff_forall_isIso_stalk
     {X Y S T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
     (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g]
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) (q : ℕ) :
-    (∀ x : GeometricPoint X,
+    (∀ x : AlgebraicGeometry.GeometricPoint X,
         IsIso ((smallEtaleStalkAb x.hom).map ((higherBaseChangeMapAb f g h e sq.w q).app F))) ↔
       IsIso ((higherBaseChangeMapAb f g h e sq.w q).app F) :=
   (isIso_iff_forall_isIso_smallEtaleStalkAb _).symm
@@ -233,7 +233,7 @@ public theorem isIso_higherBaseChangeMapAb_app_iff_forall_isIso_stalkMap
     {X Y S T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
     (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g]
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) (q : ℕ) :
-    (∀ x : GeometricPoint X,
+    (∀ x : AlgebraicGeometry.GeometricPoint X,
         IsIso (higherBaseChangeMapAbStalk f g h e sq.w q F x)) ↔
       IsIso ((higherBaseChangeMapAb f g h e sq.w q).app F) :=
   (forall_congr' fun x ↦ isIso_higherBaseChangeMapAbStalk_iff f g h e sq.w q F x).trans

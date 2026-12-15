@@ -66,7 +66,7 @@ not used here.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ProjectionFormula
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -135,8 +135,8 @@ theorem nonempty_homologyOne_derivedSheafHomExactSupport_iso (M : X.Modules) :
   obtain ⟨e₁⟩ := nonempty_homologyOne_pushforward_iso D M
   obtain ⟨e₂⟩ := nonempty_tensor_pushforward_iso D M
   exact ⟨(modulePushforward (closedQuotient D).i).preimageIso
-    ((((modulePushforward (closedQuotient D).i).mapDerivedCategoryHomologyFunctorIso
-      1).app _).symm ≪≫ e₁ ≪≫ e₂)⟩
+    ((((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward (closedQuotient D).i)
+      1)).app _).symm ≪≫ e₁ ≪≫ e₂)⟩
 
 end Stacks.Divisors
 

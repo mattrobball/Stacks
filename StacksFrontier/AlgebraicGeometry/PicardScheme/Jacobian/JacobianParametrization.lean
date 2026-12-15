@@ -64,8 +64,8 @@ private theorem schemePullbackClass_zero_aux {Y Z : Scheme.{u}} (g : Y ⟶ Z) :
 theorem relativeInvertibleDegreeHomAt_schemePullbackClass_self {Y T : Scheme.{u}} (π : Y ⟶ T)
     [IsProper π] (hdim : ∀ t : T, topologicalKrullDim ↥(π.fiber t) ≤ 1) (t : T)
     (c : Stacks.Picard.ofScheme T) :
-    relativeInvertibleDegreeHomAt π hdim t (Stacks.Picard.schemePullbackClass π c) = 0 := by
-  rw [relativeInvertibleDegreeHomAt_apply, Stacks.Picard.schemePullbackClass_comp]
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt π hdim t (Stacks.Picard.schemePullbackClass π c) = 0 := by
+  rw [AlgebraicGeometry.relativeInvertibleDegreeHomAt_apply, Stacks.Picard.schemePullbackClass_comp]
   have hc : π.fiberι t ≫ π = π.fiberToSpecResidueField t ≫ T.fromSpecResidueField t :=
     pullback.condition
   rw [hc, ← Stacks.Picard.schemePullbackClass_comp,
@@ -87,9 +87,9 @@ variable [IsProper f] [LocallyOfFiniteType f]
 /-- Normalizing a class along the section `σ` does not change its degree on any fibre. -/
 theorem relativeInvertibleDegreeHomAt_normalize (T : Over S) (c : Stacks.Picard.ofScheme (bc f T))
     (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
         (normalize f σ hσ T c) =
-      relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
         c := by
   rw [normalize, map_sub, relativeInvertibleDegreeHomAt_schemePullbackClass_self, sub_zero]
 
@@ -127,7 +127,7 @@ include hdim in
 fibre. -/
 theorem relativeInvertibleDegreeHomAt_abelClass_familyOfPoints (T : Over S) {n : ℕ}
     (x : Fin n → (T ⟶ Over.mk f)) (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (Stacks.Hilbert.abelClass (Stacks.Hilbert.familyOfPoints (Over.mk f) T x)) = n := by
   have : IsProper ((Over.pullback T.hom).obj (Over.mk f)).hom := isProper_bcProj f T
   exact @Stacks.Hilbert.relativeInvertibleDegreeHomAt_abelClass S (Over.mk f)
@@ -148,7 +148,7 @@ theorem abelPowerClass_mem_groupZero (n : ℕ) :
   rw [mem_groupZero_iff]
   intro t
   rw [degree_apply]
-  change relativeInvertibleDegreeHomAt _ _ t
+  change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ t
     ((smallEquiv (bc f (fibrePower f n)))
       ((smallEquiv (bc f (fibrePower f n))).symm (abelPowerClass f σ hσ n))) = 0
   rw [AddEquiv.apply_symm_apply, abelPowerClass,
@@ -252,20 +252,20 @@ theorem representedClass_comp_abelPowerHom (n : ℕ)
 /-- **The Abel morphism of large degree hits every rational point.** If `n` is the genus of `X`
 (read on the base change `X_k = X ×_k k`), every rational point of `A` is the image of a rational
 point of `X^n` under the Abel morphism. -/
-theorem exists_comp_abelPowerHom_eq [IsIntegral (bc f (Stacks.Hilbert.fieldPoint K))]
+theorem exists_comp_abelPowerHom_eq [AlgebraicGeometry.IsIntegral (bc f (Stacks.Hilbert.fieldPoint K))]
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (bcProj f (Stacks.Hilbert.fieldPoint K)).appTop)]
     (hdim₀ : topologicalKrullDim (bc f (Stacks.Hilbert.fieldPoint K)) ≤ 1)
     (a : Stacks.Hilbert.fieldPoint K ⟶ A.X) :
     ∃ y : Stacks.Hilbert.fieldPoint K ⟶
-        fibrePower f (genus (bcProj f (Stacks.Hilbert.fieldPoint K))),
+        fibrePower f (AlgebraicGeometry.genus (bcProj f (Stacks.Hilbert.fieldPoint K))),
       y ≫ abelPowerHom f hdim σ hσ e _ = a := by
   set π₀ : bc f (Stacks.Hilbert.fieldPoint K) ⟶ Spec (.of K) :=
     bcProj f (Stacks.Hilbert.fieldPoint K)
-  set n := genus π₀
+  set n := AlgebraicGeometry.genus π₀
   have hdim' := topologicalKrullDim_fiber_bcProj_le f hdim (Stacks.Hilbert.fieldPoint K)
   obtain ⟨t⟩ := (inferInstance : Nonempty (Spec (.of K)))
   set c := representedClass f hdim σ hσ e a
-  have hc : invertibleCurveDegreeHom K π₀ hdim₀ c = 0 := by
+  have hc : AlgebraicGeometry.invertibleCurveDegreeHom K π₀ hdim₀ c = 0 := by
     obtain ⟨x, hx, hxc⟩ := representedClass_mem_groupZero f hdim σ hσ e a
     have h := (mem_groupZero_iff f hdim σ hσ (Stacks.Hilbert.fieldPoint K) x).1 hx t
     rw [degree_apply, hxc] at h
@@ -274,14 +274,14 @@ theorem exists_comp_abelPowerHom_eq [IsIntegral (bc f (Stacks.Hilbert.fieldPoint
     Stacks.Hilbert.abelClass
       (Stacks.Hilbert.familyOfPoints (Over.mk f) (Stacks.Hilbert.fieldPoint K)
       fun _ : Fin n => sectionPoint f σ hσ (Stacks.Hilbert.fieldPoint K))
-  have hE : invertibleCurveDegreeHom K π₀ hdim₀ E = n := by
+  have hE : AlgebraicGeometry.invertibleCurveDegreeHom K π₀ hdim₀ E = n := by
     rw [← relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom π₀ hdim' hdim₀ t]
     exact relativeInvertibleDegreeHomAt_abelClass_familyOfPoints f hdim
       (Stacks.Hilbert.fieldPoint K) _ t
-  have hdeg : (genus π₀ : ℤ) ≤ invertibleCurveDegreeHom K π₀ hdim₀ (c + E) := by
+  have hdeg : (AlgebraicGeometry.genus π₀ : ℤ) ≤ AlgebraicGeometry.invertibleCurveDegreeHom K π₀ hdim₀ (c + E) := by
     rw [map_add, hc, hE, zero_add]
   obtain ⟨D, hD, d, hrank, hd, hclass⟩ :=
-    exists_isEffectiveCartierDivisor_picardClass_eq K π₀ hdim₀ (c + E) hdeg
+    AlgebraicGeometry.exists_isEffectiveCartierDivisor_picardClass_eq K π₀ hdim₀ (c + E) hdeg
   have hdn : d = n := by
     rw [map_add, hc, hE, zero_add] at hd
     exact_mod_cast hd

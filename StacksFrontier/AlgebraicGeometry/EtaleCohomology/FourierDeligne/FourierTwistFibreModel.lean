@@ -50,8 +50,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImageSheafPullbackMonoidal hasSheafify_etaleModules_fourierKernel
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -61,7 +61,7 @@ the fibre of `pr₂ : 𝔸¹ ×_k 𝔸¹ ⟶ 𝔸¹` over `s`: the sheaf of
 abbrev fourierTwistSheaf {V : Scheme.{u}} (jV : V ⟶ Spec (.of k[X])) (M : EtaleModules.{u, 0} Λ V)
     {T : Scheme.{u}} (s : T ⟶ Spec (.of k[X])) :
     EtaleModules.{u, 0} Λ
-      (pullback (pullback.fst (pullback.snd 𝔸f 𝔸f) s ≫ pullback.fst 𝔸f 𝔸f) jV) :=
+      (Limits.pullback (pullback.fst (pullback.snd 𝔸f 𝔸f) s ≫ pullback.fst 𝔸f 𝔸f) jV) :=
   (etaleModuleInverseImage.{u, 0} Λ
       (pullback.snd (pullback.fst (pullback.snd 𝔸f 𝔸f) s ≫ pullback.fst 𝔸f 𝔸f) jV)).obj M ⊗
     (etaleModuleInverseImage.{u, 0} Λ
@@ -91,15 +91,15 @@ variable {V : Scheme.{u}} (jV : V ⟶ Spec (.of k[X])) [IsOpenImmersion jV]
 
 omit [Fintype k] in
 /-- **The model `𝔸¹_K ×_{𝔸¹_k} V` is affine**: `V` is an open of `𝔸¹_k`, hence affine. -/
-theorem isAffine_fourierTwistModel : IsAffine (pullback (fourierTwistModelMap k K) jV) := by
-  have := isAffine_of_isOpenImmersion_polynomial k jV
+theorem isAffine_fourierTwistModel : IsAffine (Limits.pullback (fourierTwistModelMap k K) jV) := by
+  have := AlgebraicGeometry.isAffine_of_isOpenImmersion_polynomial k jV
   have : IsAffineHom (pullback.fst (fourierTwistModelMap k K) jV) :=
     MorphismProperty.of_isPullback (P := @IsAffineHom)
       (IsPullback.of_hasPullback (fourierTwistModelMap k K) jV).flip inferInstance
   exact isAffine_of_isAffineHom (pullback.fst (fourierTwistModelMap k K) jV)
 
 /-- The ring map `K[x] → Γ(Y)` of the open immersion `Y = 𝔸¹_K ×_{𝔸¹_k} V ⟶ 𝔸¹_K`. -/
-abbrev fourierTwistModelRingHom : K[X] →+* Γ(pullback (fourierTwistModelMap k K) jV, ⊤) :=
+abbrev fourierTwistModelRingHom : K[X] →+* Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤) :=
   specHomRingHom (pullback.fst (fourierTwistModelMap k K) jV)
 
 omit [Fintype k] in
@@ -107,7 +107,7 @@ omit [Fintype k] in
 theorem specMap_fourierTwistModelRingHom :
     haveI := isAffine_fourierTwistModel k K jV
     Spec.map (CommRingCat.ofHom (fourierTwistModelRingHom k K jV)) =
-      (pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
+      (Limits.pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
         pullback.fst (fourierTwistModelMap k K) jV := by
   have := isAffine_fourierTwistModel k K jV
   rw [Iso.eq_inv_comp, Scheme.isoSpec_hom]
@@ -115,7 +115,7 @@ theorem specMap_fourierTwistModelRingHom :
 
 omit [Fintype k] in
 /-- The ring map of `h ≫ μ`, for `h : Z ⟶ 𝔸¹ ×_k 𝔸¹`: `X ↦ h^* x · h^* t`. -/
-theorem specHomRingHom_comp_affineLineMul {Z : Scheme.{u}} (h : Z ⟶ pullback 𝔸f 𝔸f) :
+theorem specHomRingHom_comp_affineLineMul {Z : Scheme.{u}} (h : Z ⟶ Limits.pullback 𝔸f 𝔸f) :
     specHomRingHom (h ≫ affineLineMul k) = eval₂RingHom
       (specHomRingHom (h ≫ pullback.fst 𝔸f 𝔸f ≫ 𝔸f))
       (specHomRingHom (h ≫ pullback.fst 𝔸f 𝔸f) Polynomial.X *
@@ -173,13 +173,13 @@ theorem exists_ne_zero_fourierTwistModel (M : EtaleModules.{u, 0} Λ V) (σ : K)
     haveI := isAffine_fourierTwistModel k K jV
     ∃ E : ModuleCat.{u + 1} Λ, IsSimpleModule Λ E ∧
       ∃ φ : (etaleModuleInverseImage.{u, 0} Λ
-          ((pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
+          ((Limits.pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
             pullback.snd (fourierTwistModelMap k K) jV)).obj M ⊗
           (etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom
             ((fourierTwistModelRingHom k K jV).comp
               (aeval (C σ * Polynomial.X : K[X])).toRingHom)))).obj
             (affineLineArtinSchreierSheaf k Λ ψ B p₀) ⟶
-          etaleModuleConstantSheaf Λ E (Spec Γ(pullback (fourierTwistModelMap k K) jV, ⊤)),
+          etaleModuleConstantSheaf Λ E (Spec Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤)),
         φ ≠ 0 := by
   have := isAffine_fourierTwistModel k K jV
   let s := Spec.map (CommRingCat.ofHom (eval₂RingHom (algebraMap k K) σ))
@@ -202,8 +202,8 @@ theorem exists_ne_zero_fourierTwistModel (M : EtaleModules.{u, 0} Λ V) (σ : K)
     IsPullback.isoIsPullback_hom_snd _ _ _ _
   have hμ := fourierTwistModel_comp_affineLineMul k K σ (pullback.condition (f := pr₂) (g := s))
     e he₁ he₂
-  let Y := pullback (fourierTwistModelMap k K) jV
-  let c : Y ⟶ pullback w jV := pullback.map _ _ _ _ e.inv (𝟙 V) (𝟙 _)
+  let Y := Limits.pullback (fourierTwistModelMap k K) jV
+  let c : Y ⟶ Limits.pullback w jV := pullback.map _ _ _ _ e.inv (𝟙 V) (𝟙 _)
     (by rw [Category.comp_id, ← he₁, Iso.inv_hom_id_assoc]) (by simp)
   let c₀ := Y.isoSpec.inv ≫ c
   have ht : c₀ ≫ pullback.snd w jV =

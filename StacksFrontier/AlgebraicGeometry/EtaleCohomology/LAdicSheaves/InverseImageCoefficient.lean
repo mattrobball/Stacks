@@ -26,40 +26,40 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 namespace LAdicSheaf
 
 /-- The inverse image at each level is additive, being a left adjoint. -/
-public instance additive_levelPullback (n : ℕ) : (levelPullback (ℓ := ℓ) f n).Additive :=
-  (levelAdjunction f n).left_adjoint_additive
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.additive_levelPullback (n : ℕ) : (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPullback (ℓ := ℓ) f n).Additive :=
+  (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelAdjunction f n).left_adjoint_additive
 
 variable [IsNoetherian X.obj] [IsNoetherian Y.obj]
 
 /-- **The inverse image of ℓ-adic sheaves is additive.** -/
-public instance additive_inverseImageFunctor :
-    (inverseImageFunctor (ℓ := ℓ) f).Additive where
-  map_add {_ _} {a b} := LAdicSheaf.Hom.ext (h := fun n =>
-    (levelPullback (ℓ := ℓ) f n).map_add (f := a.app n) (g := b.app n))
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.additive_inverseImageFunctor :
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor (ℓ := ℓ) f).Additive where
+  map_add {_ _} {a b} := Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.Hom.ext (h := fun n =>
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPullback (ℓ := ℓ) f n).map_add (f := a.app n) (g := b.app n))
 
 /-- The ring homomorphism `End F → End f⁻¹F`. -/
-public def inverseImageEndRingHom (F : LAdicSheaf.{u, u + 1} B Y ℓ) :
-    End F →+* End (inverseImage f F) where
-  toFun a := .of ((inverseImageFunctor f).map a.asHom)
-  map_one' := End.ext ((inverseImageFunctor f).map_id F)
-  map_mul' a b := End.ext ((inverseImageFunctor f).map_comp b.asHom a.asHom)
-  map_zero' := End.ext ((inverseImageFunctor f).map_zero F F)
-  map_add' a b := End.ext ((inverseImageFunctor f).map_add (f := a.asHom) (g := b.asHom))
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageEndRingHom (F : Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.{u, u + 1} B Y ℓ) :
+    End F →+* End (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage f F) where
+  toFun a := .of ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor f).map a.asHom)
+  map_one' := End.ext ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor f).map_id F)
+  map_mul' a b := End.ext ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor f).map_comp b.asHom a.asHom)
+  map_zero' := End.ext ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor f).map_zero F F)
+  map_add' a b := End.ext ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImageFunctor f).map_add (f := a.asHom) (g := b.asHom))
 
 end LAdicSheaf
 
@@ -69,18 +69,18 @@ open AlgebraicGeometry AlgebraicGeometry.SmallEtale
 
 namespace Stacks.EtaleCohomology.LAdicSheaf.CoefficientSheaf
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj] {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
 
 /-- **The inverse image of an ℓ-adic sheaf with coefficients in `O`**: the inverse image of the
 underlying ℓ-adic sheaf, with the inverse image of the action. -/

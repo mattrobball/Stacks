@@ -34,57 +34,59 @@ the two agree.
 * [Stacks Project, Tag 05Z5](https://stacks.math.columbia.edu/tag/05Z5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying map of an isomorphism of schemes is a homeomorphism. -/
-theorem isHomeomorph_of_isIso {X Y : Scheme.{u}} (i : X ⟶ Y) [IsIso i] :
+theorem isHomeomorph_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [IsIso i] :
     IsHomeomorph i := by
-  simpa [Scheme.coe_homeoOfIso] using (Scheme.homeoOfIso (asIso i)).isHomeomorph
+  simpa [AlgebraicGeometry.Scheme.coe_homeoOfIso] using (AlgebraicGeometry.Scheme.homeoOfIso (asIso i)).isHomeomorph
 
 /-- Precomposing a homeomorphism of schemes with an isomorphism gives a homeomorphism. -/
-private theorem isHomeomorph_of_isIso_comp {X Y Z : Scheme.{u}} (i : X ⟶ Y) [IsIso i] {f : Y ⟶ Z}
+private theorem isHomeomorph_of_isIso_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [IsIso i] {f : Y ⟶ Z}
     (hf : IsHomeomorph f) : IsHomeomorph (i ≫ f) :=
   hf.comp (isHomeomorph_of_isIso i)
 
 /-- A universal homeomorphism of schemes is universally closed. -/
-theorem UniversalHomeomorphism.universallyClosed {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) : UniversallyClosed f :=
+theorem UniversalHomeomorphism.universallyClosed {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : UniversalHomeomorphism f) : AlgebraicGeometry.UniversallyClosed f :=
   ⟨fun _ _ _ _ _ H ↦ (hf.universally_isHomeomorph _ _ _ H).isClosedMap⟩
 
 /-- A homeomorphism of schemes inside a big fppf site is a universal homeomorphism as soon as its
 base changes along morphisms from schemes inside that site are homeomorphisms. -/
 theorem universalHomeomorphism_of_bounded_isHomeomorph_baseChanges
-    (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : B.Contains X) (hY : B.Contains Y) (hself : IsHomeomorph f)
-    (hbase : ∀ (Z : Scheme.{u}) (_ : B.Contains Z) (g : Z ⟶ Y),
+    (hbase : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains Z) (g : Z ⟶ Y),
       IsHomeomorph (pullback.snd f g)) : UniversalHomeomorphism f := by
-  have huc : UniversallyClosed f :=
+  have huc : AlgebraicGeometry.UniversallyClosed f :=
     universallyClosed_of_bounded_closed_baseChanges B f hX hY
       fun Z hZ g ↦ (hbase Z hZ g).isClosedMap
-  have hui : UniversallyInjective f := by
-    refine (UniversallyInjective.iff_diagonal f).mpr
+  have hui : AlgebraicGeometry.UniversallyInjective f := by
+    refine (AlgebraicGeometry.UniversallyInjective.iff_diagonal f).mpr
       ⟨fun z ↦ ⟨pullback.snd f f z, (hbase X hX f).bijective.1 ?_⟩⟩
-    rw [← Scheme.Hom.comp_apply, pullback.diagonal_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.diagonal_snd]
     rfl
-  have hsurj : Surjective f := ⟨hself.bijective.2⟩
+  have hsurj : AlgebraicGeometry.Surjective f := ⟨hself.bijective.2⟩
   refine ⟨fun _ _ _ _ f' H ↦ ?_⟩
-  have : Surjective f' :=
+  have : AlgebraicGeometry.Surjective f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip inferInstance
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
-    ⟨Scheme.Hom.continuous _, UniversallyClosed.universally_isClosedMap _ _ _ H,
-      ⟨UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
+    ⟨AlgebraicGeometry.Scheme.Hom.continuous _, AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ H,
+      ⟨AlgebraicGeometry.UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -160,7 +162,7 @@ homeomorphism of schemes. -/
 theorem presheaf_universalHomeomorphism_of_universalHomeomorphism {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) (h : UniversalHomeomorphism B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   refine ⟨hf, fun U V g fst snd sq ↦ ?_⟩
   let T := BigFppfOver.toScheme B S hS
@@ -178,7 +180,7 @@ theorem presheaf_universalHomeomorphism_of_universalHomeomorphism {f : X ⟶ Y}
   have hhomeo : IsHomeomorph (T.map snd) := by
     rw [← hfactor]
     exact isHomeomorph_of_isIso_comp _ (hrepresented U g)
-  have hhomeoBounded : ∀ (W : Scheme.{u}) (_ : B.Contains W) (k : W ⟶ T.obj U),
+  have hhomeoBounded : ∀ (W : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains W) (k : W ⟶ T.obj U),
       IsHomeomorph (pullback.snd (T.map snd) k) := by
     intro W hW k
     let k' : B.inclusion.obj (B.obj hW) ⟶ B.inclusion.obj U.left := k
@@ -224,14 +226,14 @@ theorem universalHomeomorphism_of_presheaf_universalHomeomorphism
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     UniversalHomeomorphism B S hS f := by
   unfold Space.UniversalHomeomorphism
   intro Z hZ g
   let T := BigFppfOver.toScheme B S hS
   have hclosedProp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
     MorphismProperty.relative_monotone (F := yoneda)
       (fun _ _ k hk ↦ AlgebraicGeometry.UniversalHomeomorphism.universallyClosed
@@ -321,7 +323,7 @@ theorem presheaf_universalHomeomorphism_iff
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔ UniversalHomeomorphism B S hS f :=
   ⟨universalHomeomorphism_of_presheaf_universalHomeomorphism B S hS hX hY hf,
     presheaf_universalHomeomorphism_of_universalHomeomorphism B S hS hf⟩
@@ -331,3 +333,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

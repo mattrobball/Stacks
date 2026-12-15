@@ -48,10 +48,10 @@ theorem isZero_rightDerivedPlus_directImage_of_finitePoints {Z V : Scheme.{u}} (
     [IsClosedImmersion i] [IsAffine Z] (hclosed : ∀ z : Z, IsClosed ({z} : Set Z))
     (hsep : ∀ z : Z, IsSepClosed ↥(Z.residueField z)) (G : EtaleModules.{u, 0} Λ Z) (q : ℕ)
     (hq : 0 < q) :
-    IsZero (((etaleModuleGlobalSections.{u, 0} Λ V).rightDerivedPlus (q : ℤ)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ V) (q : ℤ))).obj
       ((etaleModuleDirectImage.{u, 0} Λ i).obj G)) :=
   IsZero.of_iso (isZero_rightDerivedPlus_of_subsingleton_sheafH Z G q
-    (subsingleton_etaleCohomology_of_closed_points' Z hclosed hsep _ q hq))
+    (AlgebraicGeometry.subsingleton_etaleCohomology_of_closed_points' Z hclosed hsep _ q hq))
     (integralDirectImageCohomologyIso Λ i G q)
 
 /-- **`H²(V, j_! j^{-1} N) ≅ H²(V, N)`** through the counit, when the closed complement of the
@@ -67,7 +67,7 @@ theorem isIso_rightDerivedPlus_two_extensionByZero_counit {U V : Scheme.{u}} (j 
         ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩).subscheme,
           IsSepClosed ↥(Scheme.residueField _ z))
     (N : EtaleModules.{u, 0} Λ V) :
-    IsIso (((etaleModuleGlobalSections.{u, 0} Λ V).rightDerivedPlus 2).map
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ V) 2)).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).counit.app N)) := by
   let ι := (Scheme.IdealSheafData.vanishingIdeal
       ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩).subschemeι
@@ -81,10 +81,10 @@ theorem isIso_rightDerivedPlus_two_extensionByZero_counit {U V : Scheme.{u}} (j 
     (Stacks.DerivedIndexing.canonicalδ _) (fun _ _ => rfl)
   have hZ := fun q hq => isZero_rightDerivedPlus_directImage_of_finitePoints Λ ι hclosed hsep
     ((etaleModuleInverseImage.{u, 0} Λ ι).obj N) q hq
-  have : Mono (((etaleModuleGlobalSections.{u, 0} Λ V).rightDerivedPlus 2).map
+  have : Mono (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ V) 2)).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).counit.app N)) :=
     (D.exact_δ₂ hS 1).mono_g ((hZ 1 one_pos).eq_of_src _ _)
-  have : Epi (((etaleModuleGlobalSections.{u, 0} Λ V).rightDerivedPlus 2).map
+  have : Epi (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ V) 2)).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).counit.app N)) :=
     (D.exact_map hS 2).epi_f ((hZ 2 two_pos).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _

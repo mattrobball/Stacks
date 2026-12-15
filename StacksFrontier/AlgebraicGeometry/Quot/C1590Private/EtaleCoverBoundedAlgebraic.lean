@@ -50,15 +50,17 @@ the site. Finally `P_W ⟶ P` is a base change of `q`, hence representable, surj
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of fppf sheaves on `BigFppfOver B S hS`: instance search for them times out under
 Lean v4.35.0. -/
@@ -84,7 +86,7 @@ noncomputable def isColimitYonedaCofanOfIsColimitToScheme
       fun i => (BigFppfOver.toScheme B S hS).map (j i))) :
     IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).yoneda.obj V)
       fun i => (BigFppfOver.topology B S hS).yoneda.map (j i)) := by
-  set Y : ι → Scheme.{u} := fun k => (BigFppfOver.toScheme B S hS).obj (X k)
+  set Y : ι → AlgebraicGeometry.Scheme.{u} := fun k => (BigFppfOver.toScheme B S hS).obj (X k)
   set e : (∐ Y) ≅ (BigFppfOver.toScheme B S hS).obj V :=
     (coproductIsCoproduct Y).coconePointUniqueUpToIso hj
   have hfac : ∀ i, Sigma.ι Y i ≫ e.hom = (BigFppfOver.toScheme B S hS).map (j i) := fun i =>
@@ -110,9 +112,9 @@ noncomputable def isColimitYonedaCofanOfIsColimitToScheme
     rw [← hfac i, ← hfac i', ← Category.assoc, ← Category.assoc] at h
     exact (cancel_mono e.hom).mp h
   have hZ : IsEmpty ((BigFppfOver.toScheme B S hS).obj Z) :=
-    isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii'
-  exact ⟨Over.isInitialOfIsInitialLeft (Y := Z)
-    (isInitial_schemeBelow B (isInitial_iff_isEmpty.mpr hZ).some)⟩
+    AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii'
+  exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Z)
+    (isInitial_schemeBelow B (AlgebraicGeometry.isInitial_iff_isEmpty.mpr hZ).some)⟩
 
 /-- **Algebraicity along a uniformly bounded étale covering of the base.** Let `π : P ⟶ h_U` be
 a morphism from an fppf sheaf to the representable sheaf of an object `U` of the big fppf site
@@ -126,20 +128,20 @@ theorem isAlgebraicSpace_of_etaleCover_isPullback_of_size_le
     (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P)
     {U : BigFppfOver B S hS} (π : P ⟶ yoneda.obj U)
     {ι : Type u} (X : ι → BigFppfOver B S hS) (g : ∀ i, X i ⟶ U)
-    (hg : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (g i)))
+    (hg : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)))
     (Pi : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hPi : ∀ i, IsAlgebraicSpace B S hS (Pi i))
     (f : ∀ i, Pi i ⟶ P) (πi : ∀ i, Pi i ⟶ yoneda.obj (X i))
     (hsq : ∀ i, IsPullback (f i) (πi i) π (yoneda.map (g i)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (hatlas : ∀ i, ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ Pi i),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj A).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) ≤ μ) :
     IsAlgebraicSpace B S hS P := by
   classical
   let J := BigFppfOver.topology B S hS
@@ -153,31 +155,31 @@ theorem isAlgebraicSpace_of_etaleCover_isPullback_of_size_le
   have hjqs : ∀ i, (BigFppfOver.toScheme B S hS).map (j i) ≫
       (BigFppfOver.toScheme B S hS).map q = (BigFppfOver.toScheme B S hS).map (g i) := fun i => by
     rw [← Functor.map_comp, hjq]
-  have hqsurj : Surjective ((BigFppfOver.toScheme B S hS).map q) := by
-    rw [surjective_iff]
+  have hqsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := by
+    rw [AlgebraicGeometry.surjective_iff]
     intro t
     obtain ⟨i, y, hy⟩ := hcov t
     refine ⟨((BigFppfOver.toScheme B S hS).map (j i)) y, ?_⟩
     rw [← hy, ← hjqs i]
     rfl
-  have hqet : Etale ((BigFppfOver.toScheme B S hS).map q) := by
+  have hqet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := by
     let 𝒰 : ((BigFppfOver.toScheme B S hS).obj V).OpenCover.{u} :=
       { I₀ := ι
         X := fun i => (BigFppfOver.toScheme B S hS).obj (X i)
         f := fun i => (BigFppfOver.toScheme B S hS).map (j i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjcov, hjopen⟩ }
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
-    change Etale ((BigFppfOver.toScheme B S hS).map (j i) ≫ (BigFppfOver.toScheme B S hS).map q)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j i) ≫ (BigFppfOver.toScheme B S hS).map q)
     rw [hjqs i]
     exact hg i
   -- the base change `P_W = P ×_U W`, as a sheaf
   let Ps : Sheaf J (Type u) := ⟨P, hP⟩
   let πs : Ps ⟶ J.yoneda.obj U := ⟨π⟩
-  let A := pullback πs (J.yoneda.map q)
+  let A := Limits.pullback πs (J.yoneda.map q)
   have hA : IsPullback (pullback.fst πs (J.yoneda.map q)).hom
       (pullback.snd πs (J.yoneda.map q)).hom π (yoneda.map q) :=
     (IsPullback.of_hasPullback πs (J.yoneda.map q)).map (sheafToPresheaf J (Type u))
@@ -208,7 +210,7 @@ theorem isAlgebraicSpace_of_etaleCover_isPullback_of_size_le
   have hAalg : IsAlgebraicSpace B S hS A.obj :=
     isAlgebraicSpace_coproduct B S hS Pi hPi A ls hcolim Aa a ha₁ ha₂ Vc c hc
   -- and `P_W ⟶ P` is a base change of `q`
-  have hbc : ∀ (Q : MorphismProperty Scheme.{u}) [Q.IsStableUnderBaseChange],
+  have hbc : ∀ (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsStableUnderBaseChange],
       Q ((BigFppfOver.toScheme B S hS).map q) →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
         (BigFppfOver.toScheme B S hS))) (pullback.fst πs (J.yoneda.map q)).hom :=
@@ -220,3 +222,4 @@ theorem isAlgebraicSpace_of_etaleCover_isPullback_of_size_le
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -205,7 +205,7 @@ theorem cycleDimensionLayerWideHom_eq_zero_of_sigma (C : ChowSituation.{u}) (sX 
 section Piece
 
 variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (k : ℤ)
-  (V : X.IdealSheafData) [hV : IsIntegral V.subscheme]
+  (V : X.IdealSheafData) [hV : AlgebraicGeometry.IsIntegral V.subscheme]
   (hDim : schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
   (g : (rationalFunctions V.subscheme)ˣ)
 
@@ -311,9 +311,9 @@ theorem dimensionLayerCycle_finitePushforwardDimLE {W : Scheme.{u}} (sW : W ⟶ 
     dimensionLayerCycle C sX k ((finitePushforwardDimLE C sW sX π hπ k).obj F) =
       properPushforwardHom C sW sX π hπ k (dimensionLayerCycle C sW k F) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have hc : _root_.SheafOfModules.IsCoherent F.obj.obj :=
+  have hc : Root.SheafOfModules.IsCoherent F.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
-  have hp : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj.obj) :=
+  have hp : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj.obj) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite π
       F.obj.obj
   rw [properPushforwardHom_apply]

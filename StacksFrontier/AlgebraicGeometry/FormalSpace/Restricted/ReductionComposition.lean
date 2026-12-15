@@ -28,6 +28,7 @@ composition from its two factors.
 * [Stacks Project, Tag 0GC4](https://stacks.math.columbia.edu/tag/0GC4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -69,3 +70,4 @@ end
 end Rig
 
 end
+end Stacks

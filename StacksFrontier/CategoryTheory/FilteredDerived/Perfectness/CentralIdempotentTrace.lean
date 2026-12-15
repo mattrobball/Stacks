@@ -30,9 +30,10 @@ acts trivially live in `e_ℓ Λ^♮`, which is killed by a power of `ℓ`.
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG), Step 3.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u u' v w
 
@@ -103,3 +104,4 @@ end Functor
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

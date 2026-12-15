@@ -45,11 +45,13 @@ fullness and faithfulness do, and that is where Stacks 04TN enters.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} {ι : Type u} {U : ι → Opens X}
 
@@ -194,3 +196,4 @@ noncomputable def sheafEquivGlueData (hU : ⨆ i, U i = ⊤) : X.Sheaf (Type u) 
   (glueDataFunctor U).asEquivalence
 
 end TopCat.Sheaf
+end Stacks

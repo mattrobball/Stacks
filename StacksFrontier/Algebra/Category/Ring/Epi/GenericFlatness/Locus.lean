@@ -37,6 +37,7 @@ the module (051W), it is local on the base (051X), and its density may be checke
 `StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.Noetherian`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### The generic freeness locus (051W, 051X, 051Y) -/
@@ -231,6 +232,7 @@ private theorem exists_isFinitePresentationFreeAway_image_comap_basicOpen {R S M
   simp
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 051W**. Let `R → S` be a ring map and let `0 → M₁ → M₂ → M₃ → 0` be a short exact
 sequence of `S`-modules. Writing `U(R → S, M) = ⋃ {D(f) | Algebra.IsFinitePresentationFreeAway R S
@@ -330,6 +332,7 @@ private theorem basicOpen_subset_closure_iUnion_basicOpen_isFinitePresentationFr
             (R := R) (S := S) (M := M) f Rf Sf Mf l).subset.trans Set.inter_subset_right
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 051Y**. Let `R → S` be a ring map and let `M` be an `S`-module. Call `f ∈ R` good when
 `S_f` is of finite presentation over `R_f`, `M_f` is of finite presentation over `S_f` and `S_f`,
@@ -346,8 +349,8 @@ public theorem dense_iUnion_basicOpen_isFinitePresentationFreeAway_of_localizati
     (s : Set R) (hs : Dense (⋃ f ∈ s, (basicOpen f : Set (PrimeSpectrum R))))
     (H : ∀ f ∈ s, Dense (⋃ g ∈ {g : Localization.Away f |
           IsFinitePresentationFreeAway (Localization.Away f)
-            (Localization (algebraMapSubmonoid S (.powers f)))
-            (Localization (algebraMapSubmonoid S (.powers f)) ⊗[S] M) g},
+            (Localization (_root_.Algebra.algebraMapSubmonoid S (.powers f)))
+            (Localization (_root_.Algebra.algebraMapSubmonoid S (.powers f)) ⊗[S] M) g},
         (basicOpen g : Set (PrimeSpectrum (Localization.Away f))))) :
     Dense (⋃ f ∈ {f : R | IsFinitePresentationFreeAway R S M f},
       (basicOpen f : Set (PrimeSpectrum R))) := by
@@ -370,3 +373,4 @@ end Algebra
 end
 
 end
+end Stacks

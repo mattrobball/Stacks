@@ -43,9 +43,10 @@ presentation of the source is asked for.
 * [Stacks Project, Tag 072G](https://stacks.math.columbia.edu/tag/072G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -63,7 +64,7 @@ relative Čech nerves preserving `M`, and the affine case: the higher direct ima
 higher direct images along every quasi-compact quasi-separated `f : 𝒳 ⟶ 𝒴` carry `M_𝒳` into
 `M_𝒴`. -/
 theorem higherDirectImagesMapInto_of_isAffineRepresentable_target (M : ModuleRule.{u, w} B S hS)
-    {𝒴 : AlgebraicStacks.{u, w} B S hS} [(M 𝒴).IsWeakSerreClass]
+    {𝒴 : AlgebraicStacks.{u, w} B S hS} [(CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒴))]
     (h𝒴 : IsAffineRepresentable B S hS 𝒴)
     (hpull : ∀ {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (c : 𝒰 ⟶ 𝒳) (n : ℕ)
       (F : fppfModules B S hS 𝒳), M 𝒳 F →
@@ -95,7 +96,7 @@ theorem sheafFlatBaseChange_fppfModulePullback {𝒳 𝒵 : AlgebraicStacks.{u, 
       ((fppfModulePullback B S hS g).obj F) :=
   isLocallyQuasicoherentWithSheafFlatBaseChangeUnivLE_modulePullback B E h S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
     B.topology le_rfl F hF
 
 /-- **The reduction of Stacks 0771 part (4)(b) to the affine case, over an affine target**, for
@@ -108,7 +109,7 @@ case of the proof of Stacks 0765 / 0771; the pullback stability the reduction al
 `AlgebraicGeometry.Stack.AlgebraicStacks.sheafFlatBaseChange_fppfModulePullback`. -/
 theorem sheafFlatBaseChange_higherDirectImage_of_isAffineRepresentable_target
     {𝒴 : AlgebraicStacks.{u, w} B S hS}
-    [(sheafFlatBaseChangeModuleRule B S hS E h 𝒴).IsWeakSerreClass]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModuleRule B S hS E h 𝒴))]
     (h𝒴 : IsAffineRepresentable B S hS 𝒴)
     (hAffine : ∀ {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴),
       IsAffineRepresentable B S hS 𝒳 →
@@ -124,3 +125,4 @@ theorem sheafFlatBaseChange_higherDirectImage_of_isAffineRepresentable_target
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

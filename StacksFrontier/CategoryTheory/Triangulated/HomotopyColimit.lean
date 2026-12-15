@@ -66,16 +66,18 @@ uniqueness statement, is [Stacks, Tag 0CRH].
   there.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u v' u'
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- An object `K` of a pre-triangulated category `D` is a **derived colimit**, or **homotopy
 colimit**, of a system of objects `F : ℕ ⥤ D` whose direct sum `∐ F.obj` exists — written
@@ -87,8 +89,8 @@ only up to non-unique isomorphism, which is why this is a predicate and not a co
 @[stacks 090Z]
 public def IsHomotopyColimit (F : ℕ ⥤ D) [HasCoproduct F.obj] (K : D) : Prop :=
   ∃ (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧),
-    Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
-      F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) p q ∈ distTriang D
+    CategoryTheory.Pretriangulated.Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
+      F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) p q ∈ distTriang D
 
 /-- An object `K` of a pre-triangulated category `D` is a **derived colimit with the
 coprojections `c`** of a system of objects `F : ℕ ⥤ D` whose direct sum `∐ F.obj` exists if it is
@@ -100,8 +102,8 @@ them. Only that half is formalized here, so this carries no tag. -/
 public def IsHomotopyColimitWith (F : ℕ ⥤ D) [HasCoproduct F.obj] (K : D)
     (c : ∀ n, F.obj n ⟶ K) : Prop :=
   ∃ (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧),
-    Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
-      F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) p q ∈ distTriang D ∧
+    CategoryTheory.Pretriangulated.Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
+      F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) p q ∈ distTriang D ∧
     ∀ n, Sigma.ι F.obj n ≫ p = c n
 
 /-- Forgetting the coprojections of a derived colimit leaves a derived colimit. -/
@@ -131,18 +133,18 @@ theorem IsHomotopyColimitWith.of_iso {F : ℕ ⥤ D} [HasCoproduct F.obj] {K K' 
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (e : K ≅ K') :
     IsHomotopyColimitWith F K' (fun n ↦ c n ≫ e.hom) := by
   obtain ⟨p, q, hT, hc⟩ := h
-  exact ⟨p ≫ e.hom, e.inv ≫ q, isomorphic_distinguished _ hT _
-      (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) e.symm (by simp) (by simp) (by simp)),
-    fun n ↦ by rw [← Category.assoc, hc]⟩
+  exact ⟨p ≫ e.hom, e.inv ≫ q, CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _
+      (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) e.symm (by simp) (by simp) (by simp)),
+    fun n ↦ by rw [← CategoryTheory.Category.assoc, hc]⟩
 
 /-! ### The image of a derived colimit under a triangulated functor -/
 
 section Map
 
-variable {E : Type u'} [Category.{v'} E] [Preadditive E]
+variable {E : Type u'} [CategoryTheory.Category.{v'} E] [CategoryTheory.Preadditive E]
 
-omit [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] in
+omit [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] in
 /-- The endomorphism `1 - G fₙ` of the direct sum of the image system `n ↦ G Kₙ` is carried, by
 composition with the comparison map `⊕ G Kₙ ⟶ G (⊕ Kₙ)`, to the image under `G` of the
 endomorphism `1 - fₙ` of `⊕ Kₙ`. The map of the image system is spelled out as a `Sigma.desc`
@@ -152,16 +154,16 @@ instance serves both it and the comparison map: instance search does not see thr
 private lemma desc_oneSub_comp_sigmaComparison (F : ℕ ⥤ D) [HasCoproduct F.obj] (G : D ⥤ E)
     [G.Additive] [HasCoproduct fun n ↦ G.obj (F.obj n)] :
     (Sigma.desc fun n ↦ Sigma.ι (fun m ↦ G.obj (F.obj m)) n -
-          G.map (F.map (homOfLE (Nat.le_succ n))) ≫
+          G.map (F.map (CategoryTheory.homOfLE (Nat.le_succ n))) ≫
             Sigma.ι (fun m ↦ G.obj (F.obj m)) (n + 1)) ≫ sigmaComparison G F.obj =
       sigmaComparison G F.obj ≫ G.map (Sigma.desc fun n ↦ Sigma.ι F.obj n -
-        F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) := by
+        F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) := by
   rw [sigmaComparison_map_desc]
   refine Sigma.hom_ext _ _ fun n ↦ ?_
-  simp [Preadditive.sub_comp, ι_comp_sigmaComparison]
+  simp [CategoryTheory.Preadditive.sub_comp, ι_comp_sigmaComparison]
 
-variable [HasZeroObject E] [HasShift E ℤ] [∀ n : ℤ, (shiftFunctor E n).Additive]
-  [Pretriangulated E]
+variable [HasZeroObject E] [CategoryTheory.HasShift E ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor E n).Additive]
+  [CategoryTheory.Pretriangulated E]
 
 /-- A triangulated functor `G` carries a derived colimit to a derived colimit, as soon as it
 preserves the direct sum of the system: if `K = hocolim Kₙ` in `D` and `G` preserves `⊕ Kₙ`, then
@@ -173,25 +175,25 @@ of `⊕ G Kₙ` to `G (σₙ)`. -/
 theorem IsHomotopyColimitWith.map {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (G : D ⥤ E) [G.CommShift ℤ]
     [G.IsTriangulated] [HasCoproduct (F ⋙ G).obj]
-    [PreservesColimit (Discrete.functor F.obj) G] :
+    [PreservesColimit (CategoryTheory.Discrete.functor F.obj) G] :
     IsHomotopyColimitWith (F ⋙ G) (G.obj K) (fun n ↦ G.map (c n)) := by
   have : HasCoproduct fun n ↦ G.obj (F.obj n) := ‹HasCoproduct (F ⋙ G).obj›
   obtain ⟨p, q, hT, hc⟩ := h
-  set e := asIso (sigmaComparison G F.obj)
+  set e := CategoryTheory.asIso (sigmaComparison G F.obj)
   have hδ : ((G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-        (shiftFunctor E (1 : ℤ)).map e.inv) ≫ (shiftFunctor E (1 : ℤ)).map e.hom =
+        (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv) ≫ (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.hom =
       𝟙 (G.obj K) ≫ G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj) := by
-    rw [Category.assoc, ← Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
+    rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
     simp
   refine ⟨e.hom ≫ G.map p,
     (G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-      (shiftFunctor E (1 : ℤ)).map e.inv, ?_, fun n ↦ ?_⟩
-  · exact isomorphic_distinguished _ (G.map_distinguished _ hT) _
-      (Triangle.isoMk _ _ e e (Iso.refl _) (desc_oneSub_comp_sigmaComparison F G)
-        (Category.comp_id _) hδ)
+      (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv, ?_, fun n ↦ ?_⟩
+  · exact CategoryTheory.Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT) _
+      (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e e (CategoryTheory.Iso.refl _) (desc_oneSub_comp_sigmaComparison F G)
+        (CategoryTheory.Category.comp_id _) hδ)
   · have hι : Sigma.ι (F ⋙ G).obj n ≫ sigmaComparison G F.obj = G.map (Sigma.ι F.obj n) :=
       ι_comp_sigmaComparison G F.obj n
-    rw [← Category.assoc, show e.hom = sigmaComparison G F.obj from rfl, hι, ← G.map_comp, hc]
+    rw [← CategoryTheory.Category.assoc, show e.hom = sigmaComparison G F.obj from rfl, hι, ← G.map_comp, hc]
 
 /-- A triangulated functor `G` carries a derived colimit to a derived colimit, as soon as it
 preserves the direct sum of the system: if `K = hocolim Kₙ` in `D` and `G` preserves `⊕ Kₙ`, then
@@ -200,22 +202,22 @@ by `G`, and the comparison `⊕ G Kₙ ≅ G (⊕ Kₙ)` turns its first map int
 the derived colimit of the image system requires, because `G` is additive. -/
 theorem IsHomotopyColimit.map {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
     (h : IsHomotopyColimit F K) (G : D ⥤ E) [G.CommShift ℤ] [G.IsTriangulated]
-    [HasCoproduct (F ⋙ G).obj] [PreservesColimit (Discrete.functor F.obj) G] :
+    [HasCoproduct (F ⋙ G).obj] [PreservesColimit (CategoryTheory.Discrete.functor F.obj) G] :
     IsHomotopyColimit (F ⋙ G) (G.obj K) := by
   have : HasCoproduct fun n ↦ G.obj (F.obj n) := ‹HasCoproduct (F ⋙ G).obj›
   obtain ⟨p, q, hT⟩ := h
-  set e := asIso (sigmaComparison G F.obj)
+  set e := CategoryTheory.asIso (sigmaComparison G F.obj)
   have hδ : ((G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-        (shiftFunctor E (1 : ℤ)).map e.inv) ≫ (shiftFunctor E (1 : ℤ)).map e.hom =
+        (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv) ≫ (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.hom =
       𝟙 (G.obj K) ≫ G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj) := by
-    rw [Category.assoc, ← Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
+    rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
     simp
   refine ⟨e.hom ≫ G.map p,
     (G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-      (shiftFunctor E (1 : ℤ)).map e.inv, ?_⟩
-  exact isomorphic_distinguished _ (G.map_distinguished _ hT) _
-    (Triangle.isoMk _ _ e e (Iso.refl _) (desc_oneSub_comp_sigmaComparison F G)
-      (Category.comp_id _) hδ)
+      (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv, ?_⟩
+  exact CategoryTheory.Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT) _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e e (CategoryTheory.Iso.refl _) (desc_oneSub_comp_sigmaComparison F G)
+      (CategoryTheory.Category.comp_id _) hδ)
 
 /-! ### Derived colimits with prescribed coprojections -/
 
@@ -225,8 +227,8 @@ for some third map. -/
 def IsHomotopyColimitCocone (F : ℕ ⥤ D) [HasCoproduct F.obj] {K : D} (c : ∀ n, F.obj n ⟶ K) :
     Prop :=
   ∃ q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧,
-    Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
-      F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) (Sigma.desc c) q ∈ distTriang D
+    CategoryTheory.Pretriangulated.Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
+      F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)) (Sigma.desc c) q ∈ distTriang D
 
 /-- Coprojections exhibiting `K` as a derived colimit make `K` a derived colimit. -/
 theorem IsHomotopyColimitCocone.isHomotopyColimit {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
@@ -251,8 +253,8 @@ theorem IsHomotopyColimitCocone.comp_iso {F : ℕ ⥤ D} [HasCoproduct F.obj] {K
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitCocone F c) (e : K ≅ K') :
     IsHomotopyColimitCocone F fun n ↦ c n ≫ e.hom := by
   obtain ⟨q, hT⟩ := h
-  refine ⟨e.inv ≫ q, isomorphic_distinguished _ hT _
-    (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) e.symm (by simp) ?_ (by simp))⟩
+  refine ⟨e.inv ≫ q, CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) e.symm (by simp) ?_ (by simp))⟩
   refine Sigma.hom_ext _ _ fun n ↦ ?_
   simp
 
@@ -267,43 +269,44 @@ theorem IsHomotopyColimitCocone.of_iso {F F' : ℕ ⥤ D} [HasCoproduct F.obj] [
       inv := Sigma.desc fun n ↦ e.inv.app n ≫ Sigma.ι F'.obj n
       hom_inv_id := Sigma.hom_ext _ _ fun n ↦ by simp
       inv_hom_id := Sigma.hom_ext _ _ fun n ↦ by simp }
-  refine ⟨q ≫ (shiftFunctor D (1 : ℤ)).map s.inv, isomorphic_distinguished _ hT _
-    (Triangle.isoMk _ _ s s (Iso.refl _) ?_ ?_ ?_)⟩
+  refine ⟨q ≫ (CategoryTheory.shiftFunctor D (1 : ℤ)).map s.inv, CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ s s (CategoryTheory.Iso.refl _) ?_ ?_ ?_)⟩
   · refine Sigma.hom_ext _ _ fun n ↦ ?_
-    have hn := e.hom.naturality (homOfLE (Nat.le_succ n))
-    simp only [Triangle.mk_obj₁, Triangle.mk_obj₂, Triangle.mk_mor₁, s, Sigma.ι_comp_desc_assoc,
-      Sigma.ι_comp_desc, Preadditive.sub_comp, Category.assoc, Preadditive.comp_sub]
+    have hn := e.hom.naturality (CategoryTheory.homOfLE (Nat.le_succ n))
+    simp only [CategoryTheory.Pretriangulated.Triangle.mk_obj₁, CategoryTheory.Pretriangulated.Triangle.mk_obj₂, CategoryTheory.Pretriangulated.Triangle.mk_mor₁, s, Sigma.ι_comp_desc_assoc,
+      Sigma.ι_comp_desc, CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.assoc, CategoryTheory.Preadditive.comp_sub]
     rw [reassoc_of% hn]
   · refine Sigma.hom_ext _ _ fun n ↦ ?_
     simp [s]
-  · simp only [Triangle.mk_obj₃, Triangle.mk_obj₁, Triangle.mk_mor₃, Iso.refl_hom,
-      Category.id_comp, Category.assoc, ← Functor.map_comp, Iso.inv_hom_id,
-      CategoryTheory.Functor.map_id, Category.comp_id]
+  · simp only [CategoryTheory.Pretriangulated.Triangle.mk_obj₃, CategoryTheory.Pretriangulated.Triangle.mk_obj₁, CategoryTheory.Pretriangulated.Triangle.mk_mor₃, CategoryTheory.Iso.refl_hom,
+      CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id,
+      CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id]
 
 /-- A triangulated functor `G` preserving the direct sum of the system carries coprojections
 exhibiting a derived colimit to coprojections exhibiting a derived colimit. -/
 theorem IsHomotopyColimitCocone.map {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitCocone F c) (G : D ⥤ E) [G.CommShift ℤ]
-    [G.IsTriangulated] [HasCoproduct (F ⋙ G).obj] [PreservesColimit (Discrete.functor F.obj) G] :
+    [G.IsTriangulated] [HasCoproduct (F ⋙ G).obj] [PreservesColimit (CategoryTheory.Discrete.functor F.obj) G] :
     IsHomotopyColimitCocone (F ⋙ G) fun n ↦ G.map (c n) := by
   have : HasCoproduct fun n ↦ G.obj (F.obj n) := ‹HasCoproduct (F ⋙ G).obj›
   obtain ⟨q, hT⟩ := h
-  set e := asIso (sigmaComparison G F.obj)
+  set e := CategoryTheory.asIso (sigmaComparison G F.obj)
   have hδ : ((G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-        (shiftFunctor E (1 : ℤ)).map e.inv) ≫ (shiftFunctor E (1 : ℤ)).map e.hom =
+        (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv) ≫ (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.hom =
       𝟙 (G.obj K) ≫ G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj) := by
-    rw [Category.assoc, ← Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
+    rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id]
     simp
   have hc : (Sigma.desc fun n ↦ G.map (c n)) ≫ 𝟙 (G.obj K) = e.hom ≫ G.map (Sigma.desc c) := by
     refine Sigma.hom_ext _ _ fun n ↦ ?_
     simp [e]
   refine ⟨(G.map q ≫ (G.commShiftIso (1 : ℤ)).hom.app (∐ F.obj)) ≫
-      (shiftFunctor E (1 : ℤ)).map e.inv, ?_⟩
-  exact isomorphic_distinguished _ (G.map_distinguished _ hT) _
-    (Triangle.isoMk _ _ e e (Iso.refl _) (desc_oneSub_comp_sigmaComparison F G) hc hδ)
+      (CategoryTheory.shiftFunctor E (1 : ℤ)).map e.inv, ?_⟩
+  exact CategoryTheory.Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT) _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e e (CategoryTheory.Iso.refl _) (desc_oneSub_comp_sigmaComparison F G) hc hδ)
 
 end Map
 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

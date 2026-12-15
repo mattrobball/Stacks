@@ -44,9 +44,10 @@ cutoff of the site.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -78,13 +79,14 @@ noncomputable def GlueData.oneHypercover {C : Type*} [Category.{v} C]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The property of a morphism of the big fppf category over `S` of being an open immersion of
 schemes. -/
 abbrev openImmersionOver : MorphismProperty (BigFppfOver B S hS) :=
-  MorphismProperty.inverseImage (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+  MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 variable {B S hS}
@@ -93,7 +95,7 @@ variable {B S hS}
 lemma openImmersionOver_le_monomorphisms :
     openImmersionOver B S hS ≤ MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
   intro V W k hk
-  have _ : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) := hk
+  have _ : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) := hk
   exact Functor.mono_of_mono_map (BigFppfOver.toScheme B S hS) (f := k) inferInstance
 
 section GlueData
@@ -162,7 +164,7 @@ noncomputable def openChartGlueData
 /-- The glue data of `AlgebraicGeometry.openChartGlueData` pushed forward to schemes. Its glued
 object exists unconditionally, as a scheme. -/
 noncomputable def openChartSchemeGlueData
-    (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) : Scheme.GlueData.{u} where
+    (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) : AlgebraicGeometry.Scheme.GlueData.{u} where
   toGlueData := (openChartGlueData hf).mapGlueData (BigFppfOver.toScheme B S hS)
   f_open := fun i j => (hf j).property _ _ _ ((hf i).rep.isPullback' (f j)).flip
 
@@ -187,15 +189,15 @@ the site, provided the index type does and the charts are uniformly bounded. -/
 theorem openChartSchemeGlueData_size_lt_cutoff
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
-    (openChartSchemeGlueData hf).glued.size < B.cutoff := by
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
+    (AlgebraicGeometry.Scheme.size (openChartSchemeGlueData hf).glued) < B.cutoff := by
   set D := openChartSchemeGlueData hf with hD
   have hJ : D.J = I := rfl
   by_cases hEmpty : IsEmpty I
   · have hpt : IsEmpty D.glued := ⟨fun x => by
       obtain ⟨i, -, -⟩ := D.ι_jointly_surjective x
       exact hEmpty.false (hJ ▸ i)⟩
-    refine lt_of_le_of_lt (?_ : D.glued.size ≤ ℵ₀) B.aleph0_lt_cutoff
+    refine lt_of_le_of_lt (?_ : (AlgebraicGeometry.Scheme.size D.glued) ≤ ℵ₀) B.aleph0_lt_cutoff
     unfold Scheme.size
     refine max_le le_rfl (max_le ?_ (ciSup_le' fun V => ?_))
     · have hsub : Subsingleton D.glued.affineOpens :=
@@ -207,12 +209,12 @@ theorem openChartSchemeGlueData_size_lt_cutoff
       exact (le_one_iff_subsingleton.mpr hsub).trans one_le_aleph0
   · have hne : Nonempty I := not_isEmpty_iff.mp hEmpty
     have _ : Nonempty D.J := hJ ▸ hne
-    have hsize : D.glued.size ≤ max #D.J (⨆ i : D.J, (D.U i).size) := by
+    have hsize : (AlgebraicGeometry.Scheme.size D.glued) ≤ max #D.J (⨆ i : D.J, (AlgebraicGeometry.Scheme.size (D.U i))) := by
       refine le_of_le_of_eq (Scheme.size_le_of_iSup_eq_top
         (fun i => (D.ι i).opensRange) D.openCover.iSup_opensRange) ?_
       congr 2
       funext i
-      simpa only [Scheme.Hom.image_top_eq_opensRange] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange] using
         (Scheme.size_congr ((D.U i).topIso.symm ≪≫ (D.ι i).isoImage ⊤)).symm
     exact hsize.trans_lt (max_lt hI ((ciSup_le' hcharts).trans_lt hμ))
 
@@ -245,14 +247,14 @@ glue data, so the glued object exists in the big fppf category over `S`. -/
 noncomputable def createsColimit_openChartGlueData
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     CreatesColimit (openChartGlueData hf).diagram.multispan
       (BigFppfOver.toScheme B S hS) := by
   have _ : HasColimit ((openChartGlueData hf).diagram.multispan ⋙
     BigFppfOver.toScheme B S hS) := hasColimit_openChartGlueData_comp hf
   refine createsColimit_toScheme _ ?_
-  change (colimit ((openChartGlueData hf).diagram.multispan ⋙
-    BigFppfOver.toScheme B S hS)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (colimit ((openChartGlueData hf).diagram.multispan ⋙
+    BigFppfOver.toScheme B S hS))) < B.cutoff
   rw [Scheme.size_congr (@HasColimit.isoOfNatIso _ _ _ _ _ _
     (hasColimit_openChartGlueData_comp hf) (hasMulticoequalizer_mapGlueData_toScheme hf)
     ((openChartGlueData hf).diagramIso (BigFppfOver.toScheme B S hS)))]
@@ -262,7 +264,7 @@ noncomputable def createsColimit_openChartGlueData
 theorem hasMulticoequalizer_openChartGlueData
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     HasMulticoequalizer (openChartGlueData hf).diagram :=
   have _ : HasColimit ((openChartGlueData hf).diagram.multispan ⋙
     BigFppfOver.toScheme B S hS) := hasColimit_openChartGlueData_comp hf
@@ -276,7 +278,7 @@ glued object. -/
 noncomputable def isLimit_vPullbackCone_openChartGlueData
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     [HasMulticoequalizer (openChartGlueData hf).diagram] (i j : I) :
     IsLimit ((openChartGlueData hf).vPullbackCone i j) := by
   have _ : HasColimit ((openChartGlueData hf).diagram.multispan ⋙
@@ -294,7 +296,7 @@ covering sieve of the fppf topology. -/
 theorem ofArrows_mem_topology_openChartGlueData
     (hf : ∀ i, (openImmersionOver B S hS).presheaf (f i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     [HasMulticoequalizer (openChartGlueData hf).diagram] :
     Sieve.ofArrows (openChartGlueData hf).U (openChartGlueData hf).ι ∈
       BigFppfOver.topology B S hS (openChartGlueData hf).glued := by
@@ -314,11 +316,11 @@ theorem ofArrows_mem_topology_openChartGlueData
     fun i => (openChartGlueData hf).ι_gluedIso_hom (BigFppfOver.toScheme B S hS) i
   refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS (openChartGlueData hf).ι
     (fun i => ?_) (fun x => ?_)
-  · have h₁ : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ((openChartGlueData hf).ι i) ≫
+  · have h₁ : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ((openChartGlueData hf).ι i) ≫
         ((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom) := by
       rw [hcomp i]
-      exact Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
-    exact IsOpenImmersion.of_comp _
+      exact AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (openChartSchemeGlueData hf) i
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _
       ((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom
   · obtain ⟨i, y, hy⟩ := (openChartSchemeGlueData hf).ι_jointly_surjective
       (((openChartGlueData hf).gluedIso (BigFppfOver.toScheme B S hS)).hom x)
@@ -337,7 +339,7 @@ theorem isRepresentable_of_openCharts (H : Sheaf (BigFppfOver.topology B S hS) (
     (X : I → BigFppfOver B S hS) (p : ∀ i, yoneda.obj (X i) ⟶ H.obj)
     (hp : ∀ i, (openImmersionOver B S hS).presheaf (p i)) (hI : #I < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (hlocal : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc p)) :
     H.obj.IsRepresentable := by
   classical
@@ -347,7 +349,7 @@ theorem isRepresentable_of_openCharts (H : Sheaf (BigFppfOver.topology B S hS) (
     ofArrows_mem_topology_openChartGlueData hp hI hμ hcharts
   let hlim : ∀ i j, IsLimit (D.vPullbackCone i j) := fun i j =>
     isLimit_vPullbackCone_openChartGlueData hp hI hμ hcharts i j
-  let E := D.oneHypercover (J := BigFppfOver.topology B S hS) hcov hlim
+  let E := (CategoryTheory.GlueData.oneHypercover D (J := BigFppfOver.topology B S hS) hcov hlim)
   have hcompat : ∀ i j : I, H.obj.map (D.f i j).op (yonedaEquiv (p i)) =
       H.obj.map (D.t i j ≫ D.f j i).op (yonedaEquiv (p j)) := by
     intro i j
@@ -421,3 +423,4 @@ end GlueData
 end AlgebraicGeometry
 
 end
+end Stacks

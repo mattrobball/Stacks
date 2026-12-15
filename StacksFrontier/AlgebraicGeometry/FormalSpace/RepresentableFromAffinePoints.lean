@@ -44,31 +44,33 @@ type and quasi-compact.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (𝔅 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝔅.Contains S)
+variable (𝔅 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝔅.Contains S)
 
 /-- The affine opens of an object of the big fppf site of `S`, as a family of objects of the
 site covering it by open immersions, together with the bound on the index type and on the
 members by the size of the object. -/
 private theorem exists_affineOpens_cover_site (T : BigFppfOver 𝔅 S hS) :
     ∃ (ι : Type u) (X : ι → BigFppfOver 𝔅 S hS) (gX : ∀ i, X i ⟶ T),
-      (∀ i, IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (X i))) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme 𝔅 S hS).map (gX i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (X i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme 𝔅 S hS).map (gX i))) ∧
       (∀ x : (BigFppfOver.toScheme 𝔅 S hS).obj T,
         ∃ i, x ∈ Set.range ((BigFppfOver.toScheme 𝔅 S hS).map (gX i))) ∧
-      #ι ≤ ((BigFppfOver.toScheme 𝔅 S hS).obj T).size ∧
-      ∀ i, ((BigFppfOver.toScheme 𝔅 S hS).obj (X i)).size ≤
-        ((BigFppfOver.toScheme 𝔅 S hS).obj T).size := by
+      #ι ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj T)) ∧
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj (X i))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj T)) := by
   classical
-  set W : Scheme.{u} := (BigFppfOver.toScheme 𝔅 S hS).obj T
-  let hU (i : W.affineOpens) : 𝔅.Contains (i.val : Scheme.{u}) :=
+  set W : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme 𝔅 S hS).obj T
+  let hU (i : W.affineOpens) : 𝔅.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let fO (i : W.affineOpens) : 𝔅.obj (hU i) ⟶ T.left :=
     𝔅.inclusion.preimage
@@ -82,7 +84,7 @@ private theorem exists_affineOpens_cover_site (T : BigFppfOver 𝔅 S hS) :
   · rw [hfmap i]
     infer_instance
   · obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
     refine ⟨i, ⟨x, hxi⟩, ?_⟩
     rw [hfmap i]
     rfl
@@ -119,7 +121,7 @@ abbrev CompactPullbackRepresentable {X Y : FppfSheaf 𝔅 S hS} (Φ : X ⟶ Y) :
 /-- The base change of `Φ` along every point of `Y` out of a quasi-compact object of the site is
 represented by an object of the site whose projection satisfies `P` and whose size is at most
 that of the point. -/
-abbrev CompactPullbackRepresentableOfSizeLe (P : MorphismProperty Scheme.{u})
+abbrev CompactPullbackRepresentableOfSizeLe (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : FppfSheaf 𝔅 S hS} (Φ : X ⟶ Y) : Prop :=
   ∀ (U : BigFppfOver 𝔅 S hS), CompactSpace ((BigFppfOver.toScheme 𝔅 S hS).obj U) →
     ∀ ξ : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj U ⟶ Y,
@@ -127,8 +129,8 @@ abbrev CompactPullbackRepresentableOfSizeLe (P : MorphismProperty Scheme.{u})
       (r : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
       IsPullback r ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map p) Φ ξ ∧
       P ((BigFppfOver.toScheme 𝔅 S hS).map p) ∧
-      ((BigFppfOver.toScheme 𝔅 S hS).obj W).size ≤
-        ((BigFppfOver.toScheme 𝔅 S hS).obj U).size
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj W)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj U))
 
 /-- `AlgebraicGeometry.FormalSpace.CompactPullbackRepresentable` implies
 `AlgebraicGeometry.FormalSpace.CompactPullbackRepresentableOfSizeLe` for the property
@@ -150,15 +152,15 @@ multiplicative, and suppose `CompactPullbackRepresentableOfSizeLe P Φ`. Then ev
 object of the site, together with an object `V'` of the site representing the base change of
 `Φ` along `V ⟶ T ⟶ Y` whose projection `k : V' ⟶ V` satisfies `P`. -/
 theorem exists_surjective_etale_cover_isPullback_of_compact_pullback
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] [P.IsMultiplicative]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P] [P.IsMultiplicative]
     {X Y : FppfSheaf 𝔅 S hS} (Φ : X ⟶ Y)
     (h : CompactPullbackRepresentableOfSizeLe 𝔅 S hS P Φ)
     (T : BigFppfOver 𝔅 S hS)
     (ξ : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj T ⟶ Y) :
     ∃ (V V' : BigFppfOver 𝔅 S hS) (q : V ⟶ T) (k : V' ⟶ V)
       (r : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj V' ⟶ X),
-      Surjective ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
       P ((BigFppfOver.toScheme 𝔅 S hS).map k) ∧
       IsPullback r ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map k) Φ
         ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map q ≫ ξ) := by
@@ -175,14 +177,14 @@ theorem exists_surjective_etale_cover_isPullback_of_compact_pullback
     fun i => J.uliftYoneda.{u + 1}.map (gX i) ≫ ξ
   choose W p r sq hPp hpsize using fun i =>
     h (Xf i) (by have _ := haff i; infer_instance) (fam i)
-  have hWsize : ∀ i, ((BigFppfOver.toScheme 𝔅 S hS).obj (W i)).size ≤
-      ((BigFppfOver.toScheme 𝔅 S hS).obj T).size := fun i => (hpsize i).trans (hXsize i)
+  have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj (W i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝔅 S hS).obj T)) := fun i => (hpsize i).trans (hXsize i)
   obtain ⟨V', j', hj'open, hj'cov, -, ⟨hj'site⟩, ⟨hcofanV'⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le 𝔅 S hS W T.left.property
       hιsize hWsize
   have hApb : IsPullback (pullback.fst ζ Φ) (pullback.snd ζ Φ) ζ Φ :=
     IsPullback.of_hasPullback ζ Φ
-  have hAcofan := Sheaf.isColimitCofanMkPullback J
+  have hAcofan := CategoryTheory.Sheaf.isColimitCofanMkPullback J
     (fun i => J.uliftYoneda.{u + 1}.map (j i)) hcofanV (pullback.fst ζ Φ)
   have hpaste : ∀ i, IsPullback
       (pullback.snd (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ) ≫ pullback.snd ζ Φ)
@@ -193,14 +195,14 @@ theorem exists_surjective_etale_cover_isPullback_of_compact_pullback
     exact hcomp ▸ ((IsPullback.of_hasPullback
       (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ)).flip.paste_horiz hApb.flip)
   obtain ⟨e, hesnd⟩ : ∃ e : ∀ i, J.uliftYoneda.{u + 1}.obj (W i) ≅
-      pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ),
+      Limits.pullback (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ),
       ∀ i, (e i).hom ≫
         pullback.fst (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ) =
         J.uliftYoneda.{u + 1}.map (p i) :=
     ⟨fun i => (sq i).isoIsPullback _ _ (hpaste i),
       fun i => (sq i).isoIsPullback_hom_snd _ _ (hpaste i)⟩
   have hAcofan2 := isColimit_cofan_comp_iso _ hAcofan e
-  obtain ⟨eA, heAhom⟩ : ∃ eA : pullback ζ Φ ≅ J.uliftYoneda.{u + 1}.obj V',
+  obtain ⟨eA, heAhom⟩ : ∃ eA : Limits.pullback ζ Φ ≅ J.uliftYoneda.{u + 1}.obj V',
       ∀ i, ((e i).hom ≫
         pullback.snd (J.uliftYoneda.{u + 1}.map (j i)) (pullback.fst ζ Φ)) ≫ eA.hom =
         J.uliftYoneda.{u + 1}.map (j' i) :=
@@ -231,14 +233,14 @@ theorem exists_surjective_etale_cover_isPullback_of_compact_pullback
         X := fun i => (BigFppfOver.toScheme 𝔅 S hS).obj (W i)
         f := fun i => (BigFppfOver.toScheme 𝔅 S hS).map (j' i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hj'cov, hj'open⟩ }
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     change P ((BigFppfOver.toScheme 𝔅 S hS).map (j' i) ≫ (BigFppfOver.toScheme 𝔅 S hS).map k)
     rw [← Functor.map_comp, hkfac i, Functor.map_comp]
     have _ := hjopen i
     exact P.comp_mem _ _ (hPp i)
-      (IsZariskiLocalAtSource.of_isOpenImmersion ((BigFppfOver.toScheme 𝔅 S hS).map (j i)))
+      (AlgebraicGeometry.IsZariskiLocalAtSource.of_isOpenImmersion ((BigFppfOver.toScheme 𝔅 S hS).map (j i)))
   refine ⟨V, V', q, k, eA.inv ≫ pullback.snd ζ Φ, hqsurj, hqet, hkP, ?_⟩
   exact hApb.flip.of_iso eA (Iso.refl _) (Iso.refl _) (Iso.refl _)
     ((Category.comp_id _).trans (eA.hom_inv_id_assoc _).symm)
@@ -257,13 +259,13 @@ private theorem exists_etaleCover_isPullback_of_affine_pullback
     (ξ : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj T ⟶ Y) :
     ∃ (V V' : BigFppfOver 𝔅 S hS) (q : V ⟶ T) (k : V' ⟶ V)
       (r : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj V' ⟶ X),
-      Surjective ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme 𝔅 S hS).map k) ∧
       IsPullback r ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map k) Φ
         ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map q ≫ ξ) := by
-  have : IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
   exact exists_surjective_etale_cover_isPullback_of_compact_pullback 𝔅 S hS
     (@AlgebraicGeometry.LocallyOfFiniteType.{u}) Φ
     (compactPullbackRepresentableOfSizeLe_of_compactPullbackRepresentable 𝔅 S hS h) T ξ
@@ -273,7 +275,7 @@ of `ξ` and `Φ`. -/
 private theorem exists_isPullback_lift_of_isPullback {C : Type*} [Category* C] {A B Z X Y : C}
     {r : A ⟶ X} {g : A ⟶ B} {Φ : X ⟶ Y} {f : B ⟶ Z} {ξ : Z ⟶ Y}
     [HasPullback ξ Φ] (hsq : IsPullback r g Φ (f ≫ ξ)) :
-    ∃ a : A ⟶ pullback ξ Φ, a ≫ pullback.fst ξ Φ = g ≫ f ∧
+    ∃ a : A ⟶ Limits.pullback ξ Φ, a ≫ pullback.fst ξ Φ = g ≫ f ∧
       IsPullback a g (pullback.fst ξ Φ) f := by
   have hcond : (g ≫ f) ≫ ξ = r ≫ Φ := (Category.assoc _ _ _).trans hsq.w.symm
   have hafst : pullback.lift (g ≫ f) r hcond ≫ pullback.fst ξ Φ = g ≫ f := pullback.lift_fst _ _ _
@@ -335,7 +337,7 @@ theorem isQuasiCompactULift_of_compact_pullback
   obtain ⟨m, -, htop⟩ := exists_isPullback_lift_of_isPullback hpre
   have _ := hqc₀
   have _ := hU₀c
-  refine ⟨W₀, m, QuasiCompact.compactSpace_of_compactSpace
+  refine ⟨W₀, m, AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme 𝔅 S hS).map p₀), Space.relative_of_isPullback 𝔅 S hS htop hcSurj,
     (Space.isEtaleULift_iff_relative_etale 𝔅 S hS m).mpr
       (Space.relative_of_isPullback 𝔅 S hS htop
@@ -344,3 +346,4 @@ theorem isQuasiCompactULift_of_compact_pullback
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -35,13 +35,15 @@ is what the cup product `Stacks.ExtCup.cup` of the purity half of
   `G` is flat, then `- ⊗ G` is additive and preserves finite limits and finite colimits.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe w v u
 
 namespace CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+open scoped _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
   {P : ObjectProperty (GrothendieckTopology.Point.{w} J)} (hP : P.IsConservativeFamilyOfPoints)
@@ -125,3 +127,4 @@ theorem preservesFiniteLimits_tensorRight_of_flat [UnivLE.{max u v, w}]
 end CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 end
+end Stacks

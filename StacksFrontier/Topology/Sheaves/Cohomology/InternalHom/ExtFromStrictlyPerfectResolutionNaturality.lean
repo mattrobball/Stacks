@@ -64,35 +64,35 @@ at `M` and at `M'`, the map of Ext sheaves induced by `Q(α)` in the second vari
 cohomology sheaves induced by `α` on internal Hom complexes, commutes. -/
 theorem derivedSheafExtIsoHomologySheafHomComplex_naturality_target (n : ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
     (A : DerivedCategory (StructureSheafModules Rc))
     (e : DerivedCategory.Q.obj P ≅ A)
     {M' : CochainComplex (StructureSheafModules Rc) ℤ} (α : M ⟶ M') :
     derivedSheafExtMap Rc n (𝟙 A) (DerivedCategory.Q.map α) ≫
         (derivedSheafExtIsoHomologySheafHomComplex Rc P M' n hbdd hterm A e).hom =
       (derivedSheafExtIsoHomologySheafHomComplex Rc P M n hbdd hterm A e).hom ≫
-        HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n := by
+        HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n := by
   have hM := strictlyPerfectHomComparison_isIso Rc P M hbdd hterm
   have hM' := strictlyPerfectHomComparison_isIso Rc P M' hbdd hterm
-  have hcmp : DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 P) α) ≫
+  have hcmp : DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α) ≫
         strictlyPerfectHomComparison Rc P M' =
       strictlyPerfectHomComparison Rc P M ≫
         derivedSheafHomMap Rc (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map α) :=
-    (RingedSite.strictlyPerfectHomComparison_naturality
+    (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality
         (ringedSite Rc) (derivedInternalHom Rc) P P M M' (𝟙 P) α).trans
       (congrArg (fun u : DerivedCategory.Q.obj P ⟶ DerivedCategory.Q.obj P =>
           strictlyPerfectHomComparison Rc P M ≫
             derivedSheafHomMap Rc u (DerivedCategory.Q.map α))
         (DerivedCategory.Q.map_id P))
   have hA : (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-          (DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 P) α)) ≫
+          (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α)) ≫
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
           (strictlyPerfectHomComparison Rc P M') =
       (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
           (strictlyPerfectHomComparison Rc P M) ≫
         derivedSheafExtMap Rc n (𝟙 (DerivedCategory.Q.obj P)) (DerivedCategory.Q.map α) :=
     (((DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map_comp
-          (DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 P) α))
+          (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α))
           (strictlyPerfectHomComparison Rc P M')).symm.trans
       (congrArg (fun u => (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map u)
         hcmp)).trans
@@ -105,7 +105,7 @@ theorem derivedSheafExtIsoHomologySheafHomComplex_naturality_target (n : ℤ)
       ((DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).mapIso
           (@asIso _ _ _ _ _ hM)).inv ≫
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-          (DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 P) α)) := by
+          (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α)) := by
     rw [Iso.comp_inv_eq, Category.assoc]
     exact (Iso.eq_inv_comp _).mpr hA.symm
   have hsplit : derivedSheafExtMap Rc n (𝟙 A) (DerivedCategory.Q.map α) ≫
@@ -115,7 +115,7 @@ theorem derivedSheafExtIsoHomologySheafHomComplex_naturality_target (n : ℤ)
     rw [derivedSheafExtMap_comp, derivedSheafExtMap_comp]
     simp only [Category.comp_id, Category.id_comp]
   have hfac := DerivedCategory.homologyFunctorFactors_hom_naturality
-    (C := StructureSheafModules Rc) (RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n
+    (C := StructureSheafModules Rc) (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n
   dsimp only [derivedSheafExtIsoHomologySheafHomComplex, Iso.trans_hom]
   exact paste_three_squares _ _ _ _ _ _ _ _ _ _ hsplit key hfac
 
@@ -127,13 +127,13 @@ finite free `O_X`-module, and let `α : M ⟶ M'` be a morphism of complexes. Th
 `H^n(SheafHom^•(P, M)) ⟶ H^n(SheafHom^•(P, M'))` induced by `α` on internal Hom complexes. -/
 theorem derivedSheafExtIsoHomologyOfResolution_naturality_target (n : ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (P.X i))
     {K : CochainComplex (StructureSheafModules Rc) ℤ} (π : P ⟶ K) [QuasiIso π]
     {M' : CochainComplex (StructureSheafModules Rc) ℤ} (α : M ⟶ M') :
     derivedSheafExtMap Rc n (𝟙 (DerivedCategory.Q.obj K)) (DerivedCategory.Q.map α) ≫
         (derivedSheafExtIsoHomologyOfResolution Rc P M' n hbdd hterm π).hom =
       (derivedSheafExtIsoHomologyOfResolution Rc P M n hbdd hterm π).hom ≫
-        HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n := by
+        HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 P) α) n := by
   have : IsIso (DerivedCategory.Q.map π) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ π).2 inferInstance
   exact derivedSheafExtIsoHomologySheafHomComplex_naturality_target Rc P M n hbdd hterm

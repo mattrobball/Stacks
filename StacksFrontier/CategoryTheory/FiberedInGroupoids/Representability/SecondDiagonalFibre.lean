@@ -65,9 +65,10 @@ section is vertical over.
 * [Stacks Project, Tag 04XT](https://stacks.math.columbia.edu/tag/04XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -153,3 +154,4 @@ end SecondDiagonalFibre
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

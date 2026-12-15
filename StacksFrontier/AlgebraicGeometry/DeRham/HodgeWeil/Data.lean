@@ -115,7 +115,7 @@ def bidegreeOneOne : HodgeBidegreeInt 2 := ⟨(1, 1), rfl⟩
 /-- `c₁^{Hodge} : Pic(X) ⟶ H^2_{Hodge}(X/k)`: the Hodge first Chern class in
 `H^1(X, Ω^1_{X/k})`, as a class of total degree `2`. -/
 def hodgeFirstChernClassPiece :
-    ((toScheme k).obj X).picardGroup →+ hodgePiece (formsAlgebras X.obj.hom) 2 :=
+    (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ hodgePiece (formsAlgebras X.obj.hom) 2 :=
   (DirectSum.of (fun i : HodgeBidegreeInt 2 =>
       (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras X.obj.hom)
         i.val.1 (i.val.2 : ℤ) : Type u)) bidegreeOneOne).comp
@@ -124,14 +124,14 @@ def hodgeFirstChernClassPiece :
 /-- **The Hodge first Chern class** `c₁^{Hodge} : Pic(X) ⟶ H^2_{Hodge}(X/k)(1)`, the twist by
 the trivial line `F(1) = k` read through its canonical coordinate. -/
 def hodgeFirstChernClassTw :
-    ((toScheme k).obj X).picardGroup →+ tateTwist k k (hodgeAlgebraOf X) 1 :=
+    (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ tateTwist k k (hodgeAlgebraOf X) 1 :=
   ((Stacks.DeRhamWeil.untwist (k := k) (hodgeAlgebraOf X) 1).symm.toLinearMap.toAddMonoidHom).comp
     ((DirectSum.of (hodgePiece (formsAlgebras X.obj.hom)) 2).comp
       (hodgeFirstChernClassPiece X))
 
 /-- The Hodge first Chern class `c₁^{Hodge}(L)` lies in the image of the twist
 `H^2_{Hodge}(X/k)(1)` of the degree-`2` part. -/
-theorem hodgeFirstChernClassTw_mem (L : ((toScheme k).obj X).picardGroup) :
+theorem hodgeFirstChernClassTw_mem (L : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X))) :
     hodgeFirstChernClassTw X L ∈
       LinearMap.range (tateTwistMap (L := k) (hodgeGradeOf X 2).subtype 1) := by
   let a : hodgeGradeOf X 2 := ⟨_, of_mem_hodgeGrade _ _ 2 (hodgeFirstChernClassPiece X L)⟩

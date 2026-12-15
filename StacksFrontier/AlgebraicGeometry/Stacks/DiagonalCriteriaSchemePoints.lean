@@ -41,11 +41,13 @@ identification of the big fppf site of `V` with the slice of the site of `S` ove
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory CategoryTheory.PresheafOfCategories
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁
 
@@ -66,11 +68,12 @@ lemma iteratedSliceForward_comp_map {T : Type u₁} [Category.{v₁} T] {X : T} 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- Every 1-morphism to `𝒳` from the category represented by a scheme over `S` is representable
 by algebraic spaces if and only if the 2-fibre product over `𝒳` of any two such 1-morphisms is
@@ -84,74 +87,75 @@ theorem isRepresentableFromSchemes_iff_hasAlgebraicSpaceSchemePointProducts :
       congrArg (fun F => Over.iteratedSliceBackward U ⋙ F) x.w
     obtain ⟨F, hF, ⟨e⟩⟩ := h₃ V y U (Over.iteratedSliceBackward U ⋙ x.toFunctor) hz
     obtain ⟨G, hG, ⟨e'⟩⟩ := exists_isAlgebraicSpace_equivalenceOver_comp_overMap B S hS U
-      (TwoFibreProductOver.fst (Over.map U.hom) (schemeFibredCategory B S hS V).val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (schemeFibredCategory B S hS V).val.p 𝒳.val.p
         (Over.iteratedSliceBackward U ⋙ x.toFunctor) y.toFunctor) hF e
     refine ⟨G, hG, ?_⟩
     obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-      (TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom)
         (schemeFibredCategory B S hS V).val.p 𝒳.val.p
         (Over.iteratedSliceBackward U ⋙ x.toFunctor) y.toFunctor
-        (Functor.IsFiberedInGroupoids.over_map U.hom)
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
         (schemeFibredCategory B S hS V).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hz y.w)
-      (TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS U).val.p
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS U).val.p
         (schemeFibredCategory B S hS V).val.p 𝒳.val.p x.toFunctor y.toFunctor
         (schemeFibredCategory B S hS U).isFiberedInGroupoids
         (schemeFibredCategory B S hS V).isFiberedInGroupoids 𝒳.isFiberedInGroupoids x.w y.w)
-      (TwoFibreProductOver.precomposeFst (Over.map U.hom)
+      (CategoryTheory.TwoFibreProductOver.precomposeFst (Over.map U.hom)
         (schemeFibredCategory B S hS U).val.p (schemeFibredCategory B S hS V).val.p 𝒳.val.p
         x.toFunctor y.toFunctor (Over.iteratedSliceBackward U) rfl)
-      (TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
-      (TwoFibreProductOver.isEquivalence_precomposeFst (Over.map U.hom)
+      (CategoryTheory.TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst (Over.map U.hom)
         (schemeFibredCategory B S hS U).val.p (schemeFibredCategory B S hS V).val.p 𝒳.val.p
         x.toFunctor y.toFunctor (Over.iteratedSliceBackward U) rfl
         (schemeFibredCategory B S hS V).isFiberedInGroupoids
-        (Functor.IsFiberedInGroupoids.over_map U.hom)
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
         (schemeFibredCategory B S hS U).isFiberedInGroupoids
         (Over.iteratedSliceEquiv U).symm.isEquivalence_functor x.w)
     exact ⟨k.symm.trans (StacksRepresentableCFG.EquivalenceOver.ofEq
-      (TwoFibreProductOver.fst_comp_eq) e')⟩
+      (CategoryTheory.TwoFibreProductOver.fst_comp_eq) e')⟩
   · intro h₄ U x
     dsimp only [IsRepresentableByAlgebraicSpaces]
     intro V z hz
     have hy : (Over.iteratedSliceForward V ⋙ z) ⋙ 𝒳.val.p =
         (schemeFibredCategory B S hS V).val.p :=
       (congrArg (fun F => Over.iteratedSliceForward V ⋙ F) hz).trans
-        (Over.iteratedSliceForward_comp_map V)
+        (CategoryTheory.Over.iteratedSliceForward_comp_map V)
     obtain ⟨G, hG, ⟨e⟩⟩ := h₄ V U ⟨Over.iteratedSliceForward V ⋙ z, hy⟩ x
-    have hstruct := TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom)
+    have hstruct := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom)
       (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor
-      (Functor.IsFiberedInGroupoids.over_map V.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
       (schemeFibredCategory B S hS U).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hz x.w
-    have hfstc : TwoFibreProductOver.fst (Over.map V.hom)
+    have hfstc : CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor ⋙ Over.map V.hom =
-        TwoFibreProductOver.structureFunctor (Over.map V.hom)
+        CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom)
           (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor :=
-      TwoFibreProductOver.fst_comp_eq
-    have hqf : (TwoFibreProductOver.fst (Over.map V.hom)
-        (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor).IsFiberedInGroupoids :=
-      (Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 (hfstc ▸ hstruct)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq
+    have hqf : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
+        (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor)) :=
+      (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 (hfstc ▸ hstruct)
     obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-      (TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS V).val.p
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS V).val.p
         (schemeFibredCategory B S hS U).val.p 𝒳.val.p (Over.iteratedSliceForward V ⋙ z)
         x.toFunctor (schemeFibredCategory B S hS V).isFiberedInGroupoids
         (schemeFibredCategory B S hS U).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hy x.w)
       hstruct
-      (TwoFibreProductOver.precomposeFst (schemeFibredCategory B S hS V).val.p
+      (CategoryTheory.TwoFibreProductOver.precomposeFst (schemeFibredCategory B S hS V).val.p
         (Over.map V.hom) (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor
-        (Over.iteratedSliceForward V) (Over.iteratedSliceForward_comp_map V))
-      (TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
-      (TwoFibreProductOver.isEquivalence_precomposeFst
+        (Over.iteratedSliceForward V) (CategoryTheory.Over.iteratedSliceForward_comp_map V))
+      (CategoryTheory.TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst
         (schemeFibredCategory B S hS V).val.p (Over.map V.hom)
         (schemeFibredCategory B S hS U).val.p 𝒳.val.p z x.toFunctor
-        (Over.iteratedSliceForward V) (Over.iteratedSliceForward_comp_map V)
+        (Over.iteratedSliceForward V) (CategoryTheory.Over.iteratedSliceForward_comp_map V)
         (schemeFibredCategory B S hS U).isFiberedInGroupoids
         (schemeFibredCategory B S hS V).isFiberedInGroupoids
-        (Functor.IsFiberedInGroupoids.over_map V.hom)
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
         (Over.iteratedSliceEquiv V).isEquivalence_functor hz)
     exact exists_isAlgebraicSpace_equivalenceOver_of_comp_overMap B S hS V _ hqf hG
-      (StacksRepresentableCFG.EquivalenceOver.ofEq TwoFibreProductOver.fst_comp_eq.symm
+      (StacksRepresentableCFG.EquivalenceOver.ofEq CategoryTheory.TwoFibreProductOver.fst_comp_eq.symm
         (k.symm.trans e))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

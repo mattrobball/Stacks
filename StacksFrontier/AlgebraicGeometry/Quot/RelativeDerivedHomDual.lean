@@ -62,6 +62,7 @@ The steps of the source, with `Kₙ` indexed from `0` as in Stacks 0DKB:
 * [Stacks Project, Tag 0CRK](https://stacks.math.columbia.edu/tag/0CRK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -75,7 +76,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -99,8 +100,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A natural isomorphism carries the invertibility of the image of a morphism under a functor
 from one functor to the other. -/
@@ -172,7 +174,7 @@ theorem isIso_homologyFunctor_map_transition_of_coprojections {C : Type*} [Categ
     {K : DerivedCategory C} {c : ∀ n, F.obj n ⟶ K}
     (hc : ∀ (n : ℕ) (i : ℤ), -((n : ℤ) + 1) ≤ i →
       IsIso ((DerivedCategory.homologyFunctor C i).map (c n)))
-    (hFK : IsHomotopyColimitWith F K c) (n : ℕ) (i : ℤ) (hi : -((n : ℤ) + 1) ≤ i) :
+    (hFK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (n : ℕ) (i : ℤ) (hi : -((n : ℤ) + 1) ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor C i).map (F.map (homOfLE (Nat.le_succ n)))) := by
   have h₁ := hc n i hi
   have := hc (n + 1) i (by push_cast; omega)
@@ -221,7 +223,7 @@ degrees `> b - n`, then `L` is pseudo-coherent.  After discarding the first `b +
 (Stacks 0CRJ) the coprojections are isomorphisms on `τ_{≥ -(n + 1)}`, which is the shape of
 Stacks 0DKB. -/
 theorem isPseudoCoherent_of_isHomotopyColimitWith_of_isIso_homology
-    (h0DKB : PseudoCoherentHomotopyColimitApproximation B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0DKB : PseudoCoherentHomotopyColimitApproximation B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Z : AlgebraicSpaces B S hS} (hqc : IsQuasiCompactSpace B S hS Z.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Z.obj) {G : ℕ ⥤ derivedModules B S hS Z}
     [HasCoproduct G.obj] {L : derivedModules B S hS Z} {c' : ∀ n, G.obj n ⟶ L}
@@ -229,7 +231,7 @@ theorem isPseudoCoherent_of_isHomotopyColimitWith_of_isIso_homology
     (hc' : ∀ (n : ℕ) (i : ℤ), b - (n : ℤ) < i →
       IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Z.obj Z.property)
           i).map (c' n)))
-    (hL : IsHomotopyColimitWith G L c') :
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith G L c') :
     (smallEtaleRingedSite B S hS Z.obj Z.property).IsPseudoCoherent L := by
   have := hasColimitsOfShape_discrete_nat_derivedModules B S hS Z
   have hm : StrictMono (fun i : ℕ => i + (b + 2).toNat) := fun _ _ h => Nat.add_lt_add_right h _
@@ -248,10 +250,10 @@ same inverse system (Stacks 0A0A on `X'` and on `Y'`, and `Rf'_*` preserves deri
 theorem nonempty_pushforward_sheafHom_pull_iso_dual (hH : PullSheafHomPerfectSystemIso B S hS)
     (F : ℕ ⥤ derivedModules B S hS X) [HasCoproduct F.obj]
     (hFp : ∀ n, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (F.obj n))
-    (E : derivedModules B S hS X) {K : derivedModules B S hS X} (hFK : IsHomotopyColimit F K)
+    (E : derivedModules B S hS X) {K : derivedModules B S hS X} (hFK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K)
     (G : ℕ ⥤ derivedModules B S hS Y) [HasCoproduct G.obj]
     (hGp : ∀ n, (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect (G.obj n))
-    {L : derivedModules B S hS Y} (hL : IsHomotopyColimit G L)
+    {L : derivedModules B S hS Y} (hL : CategoryTheory.Pretriangulated.IsHomotopyColimit G L)
     (θ : G.op ⋙ (smallEtaleDerivedSheafHom B S hS Y).flip.obj (structureObject B S hS Y) ≅
       pushforwardHomSystem f F E)
     {X' Y' : AlgebraicSpaces B S hS} (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y)
@@ -290,7 +292,7 @@ theorem nonempty_pushforward_sheafHom_pull_iso_dual (hH : PullSheafHomPerfectSys
     (hL.map ((smallEtaleDerivedPullbackData B S hS).pull g))
   obtain ⟨Φ⟩ := nonempty_pushforwardHomSystem_comp_pull_iso f hH g' f' g hpb F hFp E hbc
   obtain ⟨ψ⟩ := hH g G hGp (structureObject B S hS Y)
-  exact @IsDerivedLimit.nonempty_iso _ _ _ _ _ _ _ _ hP _ _ h₂ (@IsDerivedLimit.of_natIso
+  exact @CategoryTheory.Pretriangulated.IsDerivedLimit.nonempty_iso _ _ _ _ _ _ _ _ hP _ _ h₂ (@CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso
     _ _ _ _ _ _ _ _ _ ((hasLimitsOfShape_discrete_nat_smallEtaleDerived B S hS Y').has_limit _) hP
     (Functor.isoWhiskerLeft (G ⋙ (smallEtaleDerivedPullbackData B S hS).pull g).op
       ((smallEtaleDerivedSheafHom B S hS Y').flip.mapIso
@@ -348,7 +350,7 @@ theorem relativeDerivedHomDualExistsNaturalCompatible_of_steps
   have : HasCoproduct ((pushforwardHomSystem f F E).rightOp ⋙
       (smallEtaleDerivedSheafHom B S hS Y).flip.obj (structureObject B S hS Y)).obj :=
     (hasColimitsOfShape_discrete_nat_derivedModules B S hS Y).has_colimit _
-  obtain ⟨L, c', hL⟩ := exists_isHomotopyColimitWith_of_hasCoproduct
+  obtain ⟨L, c', hL⟩ := CategoryTheory.Pretriangulated.exists_isHomotopyColimitWith_of_hasCoproduct
     ((pushforwardHomSystem f F E).rightOp ⋙
       (smallEtaleDerivedSheafHom B S hS Y).flip.obj (structureObject B S hS Y))
   have hGp : ∀ n, (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect
@@ -432,7 +434,7 @@ theorem exists_isPseudoCoherent_pushforward_sheafHom_iso_dual_of_steps
     (h0DKS : TensorPerfectRelativelyPerfect B S hS)
     (hE : RelativelyPerfectHomWindow B S hS) (hF : PerfectDualIsoOfFieldFibres B S hS)
     (hG : RelativeDerivedHomDualNaturality B S hS) (hH : PullSheafHomPerfectSystemIso B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hqc : IsQuasiCompactSpace B S hS Y.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hp : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (K E : derivedModules B S hS X) (hE' : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E)
@@ -458,7 +460,7 @@ variable (B S hS) in
 read as a proposition over all its data, is the consumer proposition
 `AlgebraicGeometry.Space.RelativeDerivedHomDualExists`. -/
 theorem relativeDerivedHomDualExists_of_stacks0DKY
-    (h : ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+    (h : ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
       IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
       IsProper B S hS f.hom →
       ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -484,3 +486,4 @@ theorem relativeDerivedHomDualExists_of_stacks0DKY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

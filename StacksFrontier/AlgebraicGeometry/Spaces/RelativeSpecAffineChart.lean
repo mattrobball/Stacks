@@ -41,13 +41,15 @@ the morphisms of algebras `𝒜 ⟶ x_* 𝒪_T` with the `Γ(V)`-algebra maps `R
 * [Stacks Project, Tag 01LQ](https://stacks.math.columbia.edu/tag/01LQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two general facts -/
 
@@ -62,11 +64,11 @@ theorem isPullback_of_forall_isPullback_app {C : Type w} [Category.{v} C]
 
 /-- **A morphism into a spectrum is determined by the ring map it induces on global sections**,
 precomposed with the identification `R ≅ Γ(Spec R)`. -/
-theorem Scheme.hom_ext_of_ΓSpecIso_inv {T : Scheme.{u}} {R : CommRingCat.{u}} {f g : T ⟶ Spec R}
-    (h : (Scheme.ΓSpecIso R).inv ≫ f.appTop = (Scheme.ΓSpecIso R).inv ≫ g.appTop) : f = g :=
-  ext_of_isAffine ((cancel_epi _).1 h)
+theorem Scheme.hom_ext_of_ΓSpecIso_inv {T : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} {f g : T ⟶ AlgebraicGeometry.Spec R}
+    (h : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop) : f = g :=
+  AlgebraicGeometry.ext_of_isAffine ((cancel_epi _).1 h)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The spectrum of the sections over an affine chart -/
 
@@ -74,33 +76,33 @@ section AffineChart
 
 variable {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
   (hA : AlgebraSheaf.SectionsBelowCutoff B S hS A) (V : SmallEtale B S hS X.obj)
-  [IsAffine (chartScheme V)]
+  [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The structure map `Γ(V) ⟶ 𝒜(V)` of the algebra sheaf at a chart, as a morphism of rings. -/
 def chartAlgebraMap : Γ(chartScheme V, ⊤) ⟶ A.right.obj.obj (op V) :=
   CommRingCat.ofHom (A.algebraMap (op V))
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 include hA in
 /-- The spectrum of `𝒜(V)` is an object of the site: it has fewer than `B.cutoff` points. -/
-theorem contains_spec_chart : B.Contains (Spec (A.right.obj.obj (op V))) := by
-  change (Spec (A.right.obj.obj (op V))).size < B.cutoff
+theorem contains_spec_chart : B.Contains (AlgebraicGeometry.Spec (A.right.obj.obj (op V))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (A.right.obj.obj (op V)))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (hA V)
 
 /-- The morphism of schemes `Spec 𝒜(V) ⟶ V` induced by the structure map `Γ(V) ⟶ 𝒜(V)`. -/
-def specChartMap : Spec (A.right.obj.obj (op V)) ⟶ chartScheme V :=
-  Spec.map (chartAlgebraMap B S hS A V) ≫ (chartScheme V).isoSpec.inv
+def specChartMap : AlgebraicGeometry.Spec (A.right.obj.obj (op V)) ⟶ chartScheme V :=
+  AlgebraicGeometry.Spec.map (chartAlgebraMap B S hS A V) ≫ (chartScheme V).isoSpec.inv
 
 /-- On global sections, `Spec 𝒜(V) ⟶ V` is the structure map `Γ(V) ⟶ 𝒜(V)` followed by the
 identification `𝒜(V) ≅ Γ(Spec 𝒜(V))`. -/
 theorem specChartMap_appTop :
     (specChartMap B S hS A V).appTop =
-      chartAlgebraMap B S hS A V ≫ (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv := by
-  have h : (chartScheme V).isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv := by
-    rw [← Iso.comp_hom_eq_id, ← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop,
-      Scheme.toSpecΓ_isoSpec_inv, Scheme.Hom.id_appTop]
-  rw [specChartMap, Scheme.Hom.comp_appTop, h, Scheme.ΓSpecIso_inv_naturality]
+      chartAlgebraMap B S hS A V ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv := by
+  have h : (chartScheme V).isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv := by
+    rw [← Iso.comp_hom_eq_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  rw [specChartMap, AlgebraicGeometry.Scheme.Hom.comp_appTop, h, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
 
 /-- **`Spec 𝒜(V)` as an object of the big fppf site**, over `S` through `V`. -/
 abbrev affineChartSpec : BigFppfOver B S hS :=
@@ -137,11 +139,11 @@ theorem yonedaEquiv_symm_affineChartSpecPt :
 /-- The structure map `Γ(V) ⟶ 𝒜(V)` followed by `𝒜(V) ≅ Γ(Spec 𝒜(V))` is the map on global
 sections of `Spec 𝒜(V) ⟶ V`. -/
 theorem chartAlgebraMap_comp_ΓSpecIso_inv :
-    chartAlgebraMap B S hS A V ≫ (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv =
+    chartAlgebraMap B S hS A V ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv =
       ((BigFppfOver.toScheme B S hS).map (affineChartSpecHom B S hS A hA V)).appTop := by
   rw [toScheme_map_affineChartSpecHom, specChartMap_appTop]
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- A point of `X` with values in `T` through the chart, as computed by the chart's map to `X`. -/
 theorem chart_hom_app_eq {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left) :
     V.obj.hom.app (op T) v = yonedaEquiv (yoneda.map v ≫ V.obj.hom) := by
@@ -157,7 +159,7 @@ theorem map_affineChartSpecPt {T : BigFppfOver B S hS} (t : T ⟶ affineChartSpe
 
 /-- A morphism of schemes `T ⟶ Spec 𝒜(V)` over `V`, as a morphism of the big fppf site. -/
 def affineChartSpecLift {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left)
-    (t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (A.right.obj.obj (op V)))
+    (t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (A.right.obj.obj (op V)))
     (h : t₀ ≫ specChartMap B S hS A V = (BigFppfOver.toScheme B S hS).map v) :
     T ⟶ affineChartSpec B S hS A hA V :=
   Over.homMk (B.inclusion.preimage (X := T.left)
@@ -173,7 +175,7 @@ def affineChartSpecLift {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left)
 
 /-- The underlying morphism of schemes of `affineChartSpecLift` is the given morphism `t₀`. -/
 theorem toScheme_map_affineChartSpecLift {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left)
-    (t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (A.right.obj.obj (op V)))
+    (t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (A.right.obj.obj (op V)))
     (h : t₀ ≫ specChartMap B S hS A V = (BigFppfOver.toScheme B S hS).map v) :
     (BigFppfOver.toScheme B S hS).map (affineChartSpecLift B S hS A hA V v t₀ h) = t₀ :=
   Functor.map_preimage B.inclusion (X := T.left)
@@ -191,7 +193,7 @@ variable
     chartAlgebraMap B S hS A V ≫ β = ((BigFppfOver.toScheme B S hS).map v).appTop →
       ∃ α, AlgebraicGeometry.Space.chartEval B S hS A V v x hxv α = β)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 include hinj in
 /-- Two points of the relative spectrum with the same underlying point of `X` agree as soon as
 their readings at the chart along a common morphism to the chart agree. -/
@@ -213,7 +215,7 @@ def affineChartSpecAlgHom :
       (specPointOver B S hS (affineChartSpec B S hS A hA V) (affineChartSpecPt B S hS A hA V)) :=
   Classical.choose (hsurj (affineChartSpecHom B S hS A hA V) (affineChartSpecPt B S hS A hA V)
     (yonedaEquiv_symm_affineChartSpecPt B S hS A hA V)
-    (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv
     (chartAlgebraMap_comp_ΓSpecIso_inv B S hS A hA V))
 
 /-- **The point of the relative spectrum carried by `Spec 𝒜(V)`.** -/
@@ -230,10 +232,10 @@ ring map `𝒜(V) ⟶ Γ(Spec 𝒜(V))`. -/
 theorem affineChartSpecPoint_chartEval :
     (affineChartSpecPoint B S hS A hA V hsurj).chartEval B S hS V
         (affineChartSpecHom B S hS A hA V) (yonedaEquiv_symm_affineChartSpecPt B S hS A hA V) =
-      (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv :=
   Classical.choose_spec (hsurj (affineChartSpecHom B S hS A hA V) (affineChartSpecPt B S hS A hA V)
     (yonedaEquiv_symm_affineChartSpecPt B S hS A hA V)
-    (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv
     (chartAlgebraMap_comp_ΓSpecIso_inv B S hS A hA V))
 
 /-- **The morphism `Spec 𝒜(V) ⟶ P`** to the functor of points of the relative spectrum. -/
@@ -261,7 +263,7 @@ theorem affineChartSpecPoint_map_chartEval {T : BigFppfOver B S hS}
       yoneda.map (t ≫ affineChartSpecHom B S hS A hA V) ≫ V.obj.hom) :
     ((affineChartSpecPoint B S hS A hA V hsurj).map B S hS t).chartEval B S hS V
         (t ≫ affineChartSpecHom B S hS A hA V) h =
-      (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv ≫
         ((BigFppfOver.toScheme B S hS).map t).appTop := by
   rw [RelativeSpecPoint.chartEval_map B S hS V t _ _
     (yonedaEquiv_symm_affineChartSpecPt B S hS A hA V) h, affineChartSpecPoint_chartEval]
@@ -311,13 +313,13 @@ theorem isPullback_affineChartSpec :
     have hβ : chartAlgebraMap B S hS A V ≫ β = ((BigFppfOver.toScheme B S hS).map v).appTop := by
       ext r
       exact RelativeSpecPoint.chartEval_algebraMap B S hS V v p hxv r
-    let t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (A.right.obj.obj (op V)) :=
-      ΓSpec.adjunction.homEquiv _ (op (A.right.obj.obj (op V))) β.op
-    have ht₀ : (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv ≫ t₀.appTop = β :=
-      ΓSpecIso_inv_ΓSpec_adjunction_homEquiv β
+    let t₀ : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (A.right.obj.obj (op V)) :=
+      AlgebraicGeometry.ΓSpec.adjunction.homEquiv _ (op (A.right.obj.obj (op V))) β.op
+    have ht₀ : (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv ≫ t₀.appTop = β :=
+      AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv β
     have ht₀q : t₀ ≫ specChartMap B S hS A V = (BigFppfOver.toScheme B S hS).map v := by
-      refine ext_of_isAffine ?_
-      rw [Scheme.Hom.comp_appTop, specChartMap_appTop, Category.assoc, ht₀, hβ]
+      refine AlgebraicGeometry.ext_of_isAffine ?_
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, specChartMap_appTop, Category.assoc, ht₀, hβ]
     let t : T ⟶ affineChartSpec B S hS A hA V := affineChartSpecLift B S hS A hA V v t₀ ht₀q
     have ht : (BigFppfOver.toScheme B S hS).map t = t₀ :=
       toScheme_map_affineChartSpecLift B S hS A hA V v t₀ ht₀q
@@ -342,3 +344,4 @@ end AffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

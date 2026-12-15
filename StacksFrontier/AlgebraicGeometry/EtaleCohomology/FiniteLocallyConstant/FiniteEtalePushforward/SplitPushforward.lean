@@ -27,7 +27,7 @@ namespace Stacks.ConstantSheaf
 
 section Splittings
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- The section of the base change of `f` along `V.hom` determined by a morphism
 `σ : V.left ⟶ X` over `Y`. -/
@@ -144,7 +144,7 @@ private structure Splitting {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Etale) where
   /-- Every sheet is a morphism over `Y`. -/
   sheet_over : ∀ j, sheet j ≫ f = V.hom
   /-- Distinct sheets have disjoint images in the base change. -/
-  disjoint_sheet : Pairwise fun j j' ↦ Disjoint
+  disjoint_sheet : _root_.Pairwise fun j j' ↦ Disjoint
     (Set.range (pullbackSection f V (sheet j) (sheet_over j)))
     (Set.range (pullbackSection f V (sheet j') (sheet_over j')))
   /-- The sheets cover the base change. -/
@@ -174,7 +174,7 @@ end Splittings
 
 section SplitPushforward
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 @[simp]
 private lemma smallEtaleBaseChange_obj_hom {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Etale) :
@@ -394,7 +394,7 @@ end SplitPushforward
 
 section SplittingExistence
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- An étale morphism, as an object of the small étale site of its target. -/
 private def etaleObj {Y N : Scheme.{u}} (q : N ⟶ Y) (hq : Etale q) : Y.Etale :=
@@ -412,7 +412,7 @@ private lemma etaleObj_left {Y N : Scheme.{u}} (q : N ⟶ Y) (hq : Etale q) :
 `X ×_Y N ≅ ∐_{i : ι} N` is the corresponding component of the coproduct. -/
 private lemma pullbackSection_sheetOfIso {X Y : Scheme.{u}} (f : X ⟶ Y) {N : Scheme.{u}}
     (q : N ⟶ Y) (hq : Etale q) {index : Type u} (e : pullback f q ≅ ∐ fun _ : index ↦ N)
-    (he : e.hom ≫ Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) (j : index)
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) (j : index)
     (hover : _root_.Stacks.Etale.sheetOfIso f q e j ≫ f = (etaleObj q hq).hom) :
     pullbackSection f (etaleObj q hq) (_root_.Stacks.Etale.sheetOfIso f q e j) hover =
       Sigma.ι (fun _ : index ↦ N) j ≫ e.inv ≫ (pullbackSymmetry f q).hom := by
@@ -436,7 +436,7 @@ private lemma pullbackSection_sheetOfIso {X Y : Scheme.{u}} (f : X ⟶ Y) {N : S
 image of the corresponding component of the coproduct. -/
 private lemma range_pullbackSection_sheetOfIso {X Y : Scheme.{u}} (f : X ⟶ Y) {N : Scheme.{u}}
     (q : N ⟶ Y) (hq : Etale q) {index : Type u} (e : pullback f q ≅ ∐ fun _ : index ↦ N)
-    (he : e.hom ≫ Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) (j : index)
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) (j : index)
     (hover : _root_.Stacks.Etale.sheetOfIso f q e j ≫ f = (etaleObj q hq).hom) :
     Set.range (pullbackSection f (etaleObj q hq) (_root_.Stacks.Etale.sheetOfIso f q e j) hover) =
       (e.inv ≫ (pullbackSymmetry f q).hom) '' Set.range (Sigma.ι (fun _ : index ↦ N) j) := by
@@ -469,7 +469,7 @@ morphism `f` over an étale `Y`-scheme `N` is a splitting of `f` over `N`. -/
 private lemma nonempty_splitting_of_iso {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Etale f)
     {N : Scheme.{u}} (q : N ⟶ Y) (hq : Etale q) {index : Type u} [Finite index]
     (e : pullback f q ≅ ∐ fun _ : index ↦ N)
-    (he : e.hom ≫ Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) :
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ ↦ 𝟙 N) = pullback.snd f q) :
     Nonempty (Splitting f (etaleObj q hq)) := by
   classical
   obtain ⟨n, ⟨φ⟩⟩ : ∃ n : ℕ, Nonempty (Fin n ≃ index) :=

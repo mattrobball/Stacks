@@ -44,18 +44,20 @@ modules, and induces an isomorphism of Picard groups `Pic(h_U) ≅ Pic(T)`, natu
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison `𝓕 ↦ 𝓕^a` from `𝒪_T`-modules on the scheme `T` underlying `U` to
 `𝒪`-modules on the small étale site of the algebraic space `h_U`: the associated module on the
@@ -64,7 +66,7 @@ On quasi-coherent modules it is `AlgebraicGeometry.Space.representedModuleFuncto
 abbrev schemeSpaceModule (U : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj U).Modules ⥤
       Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor
 
@@ -92,7 +94,7 @@ theorem isQuasicoherent_of_isInvertible_schemeSpace (U : BigFppfOver B S hS)
       (Stacks.RingedSpace.structureIsSheaf
         ((BigFppfOver.toScheme B S hS).obj U).toRingedSpace) L) :
     SheafOfModules.IsQuasicoherent (R := ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf) L :=
-  _root_.AlgebraicGeometry.SmallEtale.zariskiIsQuasicoherent_of_isInvertible _ L hL
+  SmallEtale.zariskiIsQuasicoherent_of_isInvertible _ L hL
 
 /-- **Every invertible module on `h_U` is the comparison of an invertible `𝒪_T`-module.** -/
 theorem exists_schemeSpaceModule_obj_iso (U : BigFppfOver B S hS)
@@ -396,3 +398,4 @@ theorem exists_picardClassOf_eq_picardGroupSchemeSpaceEquiv_of_ne_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

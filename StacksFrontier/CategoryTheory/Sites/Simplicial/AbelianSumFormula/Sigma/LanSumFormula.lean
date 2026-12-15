@@ -72,7 +72,7 @@ noncomputable def lanObjObjIsoColimit {C D : Type u} [SmallCategory C] [SmallCat
     (Functor.Final.colimitIso (structuredArrowOpEquivalence L V).functor
       (CostructuredArrow.proj L.op (op V) ⋙ P)).symm
 
-variable {Cs : SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
+variable {Cs : CategoryTheory.SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
 
 /-- **The sum formula of Stacks 09WG(6), objectwise and before sheafification.** In case (A) of
 Stacks 09WE, the left Kan extension of a presheaf `P` on the degree-`n` component along the

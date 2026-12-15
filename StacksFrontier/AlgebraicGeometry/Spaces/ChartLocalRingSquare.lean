@@ -44,15 +44,17 @@ Stacks 05VU commutes.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The refined square of étale charts -/
@@ -67,7 +69,7 @@ noncomputable def chartOpenOverRestrict (N : SmallEtale B S hS X) (V : SmallEtal
     apply B.inclusion.map_injective
     change (((BigFppfOver.toScheme B S hS).map g) ∣_ W) ≫ (W.ι ≫ V.obj.left.hom.hom) =
       (((BigFppfOver.toScheme B S hS).map g) ⁻¹ᵁ W).ι ≫ N.obj.left.hom.hom
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     congr 1
     exact congrArg B.inclusion.map g.w)
 
@@ -78,7 +80,7 @@ theorem chartOpenOverRestrict_comp_ι (N : SmallEtale B S hS X) (V : SmallEtale 
       chartOpenOverι B S hS N (((BigFppfOver.toScheme B S hS).map g) ⁻¹ᵁ W) ≫ g := by
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  exact morphismRestrict_ι ((BigFppfOver.toScheme B S hS).map g) W
+  exact AlgebraicGeometry.morphismRestrict_ι ((BigFppfOver.toScheme B S hS).map g) W
 
 /-- The scheme morphism underlying the restricted morphism of the refined square is the
 restriction of the scheme morphism of the original square. -/
@@ -121,7 +123,7 @@ theorem chartOpenNeighborhood_point_comp_restrict
       (((BigFppfOver.toScheme B S hS).map g) ∣_ W) =
     chartOpenLift B S hS (targetNeighborhood B S hS N Wc g hcomm) W hv
   refine (cancel_mono W.ι).1 ?_
-  rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, chartOpenLift_comp]
+  rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, chartOpenLift_comp]
   refine Eq.trans ?_
     (chartOpenLift_comp B S hS (targetNeighborhood B S hS N Wc g hcomm) W hv).symm
   exact ((BigFppfOver.toScheme B S hS).map_comp N.point g).symm
@@ -173,7 +175,7 @@ theorem etaleLocalRingMap_chartLocalRingToEtaleLocalRing_germ_open
     (((BigFppfOver.toScheme B S hS).map g) ⁻¹ᵁ W) hu
     ((((BigFppfOver.toScheme B S hS).map g).app W).hom a)).symm ?_
   exact congrArg (chartLocalRingToEtaleLocalRing B S hS Xs.obj Xs.property N)
-    (Scheme.Hom.germ_stalkMap_apply ((BigFppfOver.toScheme B S hS).map g) W
+    (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply ((BigFppfOver.toScheme B S hS).map g) W
       (chartPoint B S hS Xs.obj N) hu a).symm
 
 /-- **The commuting square of local rings of Stacks 05VU.**  In a commuting square of étale
@@ -224,3 +226,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

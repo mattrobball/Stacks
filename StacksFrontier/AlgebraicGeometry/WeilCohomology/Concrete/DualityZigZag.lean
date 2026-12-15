@@ -370,10 +370,10 @@ dimension `d`, the composite of `[A]`, the unit `[Δ]` tensored with the identit
 associator, with `[B]`, the identity tensored with the counit `[Δ]`, is the class of the small
 diagonal `z ↦ ((⋆, z), (z, ⋆))` in `(U × X) × (X × U)`, for the canonical family of diagonal
 classes. -/
-theorem compositionInt_unitTensor_tensorCounit {d dU eY fZ : ℕ} (hX : RelativeDimension sX d)
-    (hXa : RelativeDimension (prodBase (pointBase k) sX) dU)
-    (hYb : RelativeDimension (prodBase sX (prodBase sX sX)) eY)
-    (hZc : RelativeDimension (prodBase sX (pointBase k)) fZ) (r s : ℤ)
+theorem compositionInt_unitTensor_tensorCounit {d dU eY fZ : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hXa : AlgebraicGeometry.RelativeDimension (prodBase (pointBase k) sX) dU)
+    (hYb : AlgebraicGeometry.RelativeDimension (prodBase sX (prodBase sX sX)) eY)
+    (hZc : AlgebraicGeometry.RelativeDimension (prodBase sX (pointBase k)) fZ) (r s : ℤ)
     (hr : ((d + d : ℕ) : ℤ) = eY - r) (hs : ((d + d : ℕ) : ℤ) = fZ - s)
     (hrs : (d : ℤ) = fZ - (r + s)) :
     compositionInt k (prodBase (pointBase k) sX) (prodBase sX (prodBase sX sX))
@@ -640,10 +640,10 @@ dimension `d`, the composite of `[A]`, the identity tensored with the unit `[Δ]
 inverse associator, with `[B]`, the counit `[Δ]` tensored with the identity, is the class of the
 small diagonal `z ↦ ((z, ⋆), (⋆, z))` in `(X × U) × (U × X)`, for the canonical family of
 diagonal classes. -/
-theorem compositionInt_tensorUnit_counitTensor {d dU eY fZ : ℕ} (hX : RelativeDimension sX d)
-    (hXa : RelativeDimension (prodBase sX (pointBase k)) dU)
-    (hYb : RelativeDimension (prodBase (prodBase sX sX) sX) eY)
-    (hZc : RelativeDimension (prodBase (pointBase k) sX) fZ) (r s : ℤ)
+theorem compositionInt_tensorUnit_counitTensor {d dU eY fZ : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hXa : AlgebraicGeometry.RelativeDimension (prodBase sX (pointBase k)) dU)
+    (hYb : AlgebraicGeometry.RelativeDimension (prodBase (prodBase sX sX) sX) eY)
+    (hZc : AlgebraicGeometry.RelativeDimension (prodBase (pointBase k) sX) fZ) (r s : ℤ)
     (hr : ((d + d : ℕ) : ℤ) = eY - r) (hs : ((d + d : ℕ) : ℤ) = fZ - s)
     (hrs : (d : ℤ) = fZ - (r + s)) :
     compositionInt k (prodBase sX (pointBase k)) (prodBase (prodBase sX sX) sX)

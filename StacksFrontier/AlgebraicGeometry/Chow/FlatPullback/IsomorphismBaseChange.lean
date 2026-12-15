@@ -57,7 +57,7 @@ universe u
 
 namespace Stacks.Chow
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-! ### Points -/
 

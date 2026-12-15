@@ -35,6 +35,7 @@ is obtained from the exactness properties of localized modules.
 * [Stacks Project, Tag 01Z8](https://stacks.math.columbia.edu/tag/01Z8)
 -/
 
+namespace Stacks
 section
 
 section
@@ -359,3 +360,4 @@ end
 end
 
 end
+end Stacks

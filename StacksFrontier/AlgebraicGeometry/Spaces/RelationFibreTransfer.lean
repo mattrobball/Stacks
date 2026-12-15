@@ -76,13 +76,15 @@ algebraicity.
 * [Stacks Project, Tag 0AC3](https://stacks.math.columbia.edu/tag/0AC3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- The self-fibre-product of a composite `θ ≫ χ`, decomposed over the intermediate object.
 
@@ -101,8 +103,9 @@ theorem selfPullback_comp {C : Type*} [Category C] {G H F R A N : C}
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -114,7 +117,7 @@ private instance (priority := high) hasPullback_presheaf_relFibreTransfer
 /-- A morphism of the big fppf site of `S` whose underlying morphism of schemes is étale has
 locally quasi-finite Yoneda image, in the sense of Tag 03XJ. -/
 theorem isLocallyQuasiFinite_yoneda_map_of_etale {X Y : BigFppfOver B S hS} (k : X ⟶ Y)
-    (hk : Etale ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k)) :
     IsLocallyQuasiFinite B S hS (yoneda.map k) :=
   isLocallyQuasiFinite_of_isEtale' B S hS
     (isEtale_of_presheaf_etale B S hS
@@ -139,7 +142,7 @@ private theorem exists_selfPullback_comp_squares {C : Type*} [Category C] [HasPu
       (yoneda.map (pullback.snd σ h₁) ≫ yoneda.map h₂) (yoneda.map σ) := by
     have hsq := (IsPullback.of_hasPullback (pullback.snd σ h₁ ≫ h₂) σ).map yoneda
     rwa [Functor.map_comp] at hsq
-  exact ⟨_, _, _, _, _, _, sqA, sqN, IsPullback.selfPullback_comp sqR sqA sqN⟩
+  exact ⟨_, _, _, _, _, _, sqA, sqN, CategoryTheory.IsPullback.selfPullback_comp sqR sqA sqN⟩
 
 /-- If a relation fibre of the composite chart `h_T ⟶ h_U ⟶ F` above a pair of points of `|T|`
 is finite, then so is the relation fibre of `h_U ⟶ F` above the pair of their images in `|U|`.
@@ -210,7 +213,7 @@ lower horizontal morphism is étale. Tag 0AC3 makes those finite. -/
 private theorem hasFiniteRelationFiber_comp
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T U : BigFppfOver B S hS} (π : T ⟶ U)
     {φ : yoneda.obj U ⟶ F} (hφ : IsEtale B S hS φ)
-    (hπ : Etale ((BigFppfOver.toScheme B S hS).map π)) (ct dt : points B S hS (yoneda.obj T))
+    (hπ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π)) (ct dt : points B S hS (yoneda.obj T))
     (hfin : HasFiniteRelationFiber B S hS F U φ
       (pointsMap B S hS (yoneda.obj T) (yoneda.map π) ct)
       (pointsMap B S hS (yoneda.obj T) (yoneda.map π) dt)) :
@@ -220,7 +223,7 @@ private theorem hasFiniteRelationFiber_comp
   set g₁ : RU ⟶ U := hφp.rep.fst' φ
   set g₂ : RU ⟶ U := hφp.rep.snd φ
   have sqRU : IsPullback (yoneda.map g₁) (yoneda.map g₂) φ φ := hφp.rep.isPullback' φ
-  have hg₁Et : Etale ((BigFppfOver.toScheme B S hS).map g₁) :=
+  have hg₁Et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g₁) :=
     hφp.property φ (yoneda.map g₂) g₁ sqRU.flip
   obtain ⟨A, N, β₁, β₂, μ₁, μ₂, sqA, sqN, sqL⟩ := exists_selfPullback_comp_squares π sqRU
   set τ : yoneda.obj T ⟶ F := yoneda.map π ≫ φ
@@ -354,7 +357,7 @@ theorem HasFiniteRelationFiberAt.hasFiniteRelationFiberAtEveryEtaleChart
   set π : T ⟶ U := hφp.rep.fst' ψ
   set σ : T ⟶ W := hφp.rep.snd ψ
   have sqT : IsPullback (yoneda.map π) (yoneda.map σ) φ ψ := hφp.rep.isPullback' ψ
-  have hπEt : Etale ((BigFppfOver.toScheme B S hS).map π) :=
+  have hπEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π) :=
     (presheaf_etale_of_isEtale B S hS hψ).property φ (yoneda.map σ) π sqT.flip
   obtain ⟨ct, hct₁, hct₂⟩ := exists_points_of_isPullback B S hS sqT a c (ha.trans hc.symm)
   obtain ⟨dt, hdt₁, hdt₂⟩ := exists_points_of_isPullback B S hS sqT b d (hb.trans hd.symm)
@@ -388,3 +391,4 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasFiniteRelationFiberAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

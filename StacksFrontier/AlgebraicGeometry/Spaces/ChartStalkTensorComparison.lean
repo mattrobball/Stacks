@@ -46,14 +46,16 @@ arbitrary `𝒪_X`-module; it is an isomorphism when `F` is quasi-coherent.
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
@@ -90,7 +92,7 @@ noncomputable def baseChangeLiftHom {R : Type r} {A : Type k} [CommRing R] [Comm
 
 end BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- An inclusion of Zariski opens of the chart of a small étale neighbourhood, both containing
@@ -106,7 +108,7 @@ noncomputable def chartOpenNeighborhoodMap {x : GeometricPoint B S hS X}
     refine (cancel_mono W.ι).1 ?_
     change (chartOpenLift B S hS V W' hw' ≫ (chartScheme V.chart).homOfLE i.le) ≫ W.ι =
       chartOpenLift B S hS V W hw ≫ W.ι
-    rw [Category.assoc, Scheme.homOfLE_ι, chartOpenLift_comp, chartOpenLift_comp]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, chartOpenLift_comp, chartOpenLift_comp]
 
 /-- The structure sheaf of the scheme underlying a small étale neighbourhood, read as a sheaf
 of commutative rings on its site of Zariski opens. -/
@@ -334,3 +336,4 @@ theorem chartStalkTensorComparison_germ {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

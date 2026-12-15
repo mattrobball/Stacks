@@ -106,9 +106,10 @@ step of [stacks 0E2H], whose tag sits on
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
 
@@ -248,3 +249,4 @@ end
 end Dualizing
 
 end
+end Stacks

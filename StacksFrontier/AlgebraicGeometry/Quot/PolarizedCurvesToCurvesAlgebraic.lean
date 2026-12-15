@@ -79,16 +79,18 @@ covering set whose two pieces are the two clauses.
 * [Stacks Project, Tag 0DPZ](https://stacks.math.columbia.edu/tag/0DPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
-  (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
+  (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
 
 /-- **The projection `PolarizedCurves ⟶ 𝒞urves` is surjective on objects**, with no input beyond
 the second assertion of Stacks 0D3Z. The two inputs of
@@ -97,7 +99,7 @@ the total space of a family of curves over a field is a scheme of dimension at m
 theorem isSurjectiveOnObjects_polarizedCurvesSquare_snd_of_fiberedInGroupoids :
     Stack.IsSurjectiveOnObjects B integerBase hZ
       (polarizedCurvesFiberedCategory B hZ h3Z).val.p (curvesFiberedCategory B hZ).val.p
-      (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) :=
   isSurjectiveOnObjects_polarizedCurvesSquare_snd h3Z
     (fun K _ _ F hF => F.isRepresentable_total_of_base_eq (K := K)
       (congrArg (BigFppfOver.toScheme B integerBase hZ).obj hF))
@@ -108,7 +110,7 @@ by its morphism of total spaces, its morphism of base schemes and its comparison
 (`AlgebraicGeometry.PolarizedFamily.Hom.ext`). -/
 theorem small_polarizedFamily_hom (X Y : PolarizedFamily B) : Small.{u} (X ⟶ Y) := by
   let F : (X ⟶ Y) → Σ t : X.total ⟶ Y.total,
-      (X.base ⟶ Y.base) × ((Scheme.Modules.pullback t).obj Y.lineBundle ≅ X.lineBundle) :=
+      (X.base ⟶ Y.base) × ((AlgebraicGeometry.Scheme.Modules.pullback t).obj Y.lineBundle ≅ X.lineBundle) :=
     fun g => ⟨g.totalMap, g.baseMap, g.lineBundleIso⟩
   refine small_of_injective (f := F) fun g h e => ?_
   obtain ⟨gb, gt, gc, gi⟩ := g
@@ -134,7 +136,7 @@ theorem locallySmall_polarizedCurves :
       fun f => (f.hbase, f.a, f.b)
     exact small_of_injective (f := F) fun f g h => by
       simp only [F, Prod.mk.injEq] at h
-      exact TwoFibreProductOver.Hom.ext h.1 h.2.1 h.2.2
+      exact CategoryTheory.TwoFibreProductOver.Hom.ext h.1 h.2.1 h.2.2
 
 attribute [local instance] locallySmall_polarizedCurves locallySmall_curveFamily
 
@@ -153,7 +155,7 @@ def polarizedCurvesSmallEquivalenceOver :
 
 /-- The hom-shrunk model of the stack of polarized curves is fibred in groupoids. -/
 theorem isFiberedInGroupoids_polarizedCurvesSmall :
-    (polarizedCurvesSmallBased B hZ h3Z).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedCurvesSmallBased B hZ h3Z).p) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (polarizedCurvesSmallEquivalenceOver B hZ h3Z).symm
     (polarizedCurvesFiberedCategory B hZ h3Z).property
@@ -161,7 +163,7 @@ theorem isFiberedInGroupoids_polarizedCurvesSmall :
 /-- **The hom-shrunk model of the stack of polarized curves**, as a category fibred in groupoids
 at hom universe `u`. -/
 def polarizedCurvesSmall :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   ⟨polarizedCurvesSmallBased B hZ h3Z, isFiberedInGroupoids_polarizedCurvesSmall B hZ h3Z⟩
 
 /-- **The stack of polarized curves is algebraic exactly when its small model is.** -/
@@ -188,7 +190,7 @@ def polarizedCurvesSmallToCurvesSmallFunctor :
     ShrinkHoms.{u + 1} (polarizedCurvesFiberedCategory B hZ h3Z).val.obj ⥤
       ShrinkHoms.{u + 1} (CurveFamily B hZ) :=
   ShrinkHoms.inverse (polarizedCurvesFiberedCategory B hZ h3Z).val.obj ⋙
-    CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd ⋙
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd ⋙
       ShrinkHoms.functor (CurveFamily B hZ)
 
 /-- Shrinking the hom sets of the category of families of curves and undoing it is the identity
@@ -211,7 +213,7 @@ theorem polarizedCurvesSmallToCurvesSmallFunctor_comp :
     rw [← CategoryTheory.Functor.assoc, shrinkHoms_functor_comp_inverse_curveFamily,
       CategoryTheory.Functor.id_comp]
   exact (congrArg (ShrinkHoms.inverse (polarizedCurvesFiberedCategory B hZ h3Z).val.obj ⋙
-      CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd ⋙ ·) e).trans
+      CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd ⋙ ·) e).trans
     (congrArg (ShrinkHoms.inverse (polarizedCurvesFiberedCategory B hZ h3Z).val.obj ⋙ ·)
       (polarizedCurvesSquare B hZ h3Z).snd.hom.w)
 
@@ -232,7 +234,7 @@ theorem isSurjectiveOnObjects_polarizedCurvesSmallToCurvesSmall :
   obtain ⟨V, hV, f, x, hx, α, hα⟩ :=
     isSurjectiveOnObjects_polarizedCurvesSquare_snd_of_fiberedInGroupoids B hZ h3Z U hU
       (ShrinkHoms.fromShrinkHoms y) hy
-  let α₀ : ((CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd).obj x :
+  let α₀ : ((CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd).obj x :
       CurveFamily B hZ) ⟶ ShrinkHoms.fromShrinkHoms y := α
   let α' : (polarizedCurvesSmallToCurvesSmallFunctor B hZ h3Z).obj
       (ShrinkHoms.toShrinkHoms x) ⟶ y := (ShrinkHoms.functor (CurveFamily B hZ)).map α₀
@@ -271,3 +273,4 @@ theorem isSurjective_polarizedCurvesToCurvesAlgebraic_of
 end AlgebraicGeometry
 
 end
+end Stacks

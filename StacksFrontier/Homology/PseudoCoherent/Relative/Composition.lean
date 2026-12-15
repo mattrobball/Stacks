@@ -41,7 +41,8 @@ than carrying a second copy. Tags 065H and 065I are proved in this directory, in
 * [The Stacks Project, Lemma 15.82.6 (067D)](https://stacks.math.columbia.edu/tag/067D)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -274,3 +275,4 @@ public theorem relativelyPseudoCoherent_iff_of_comp
   exact ⟨main m, forall_congr' main⟩
 
 end PseudoCoherence
+end Stacks

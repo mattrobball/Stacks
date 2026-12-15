@@ -60,7 +60,7 @@ def rightDerivedDirectImageProperBaseChangeIso {X Y X' Y' : Scheme.{u}} (f : X �
         (etaleAbelianDerivedDirectImageUnit.{u, 0} f)
         (fun K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) ℤ ↦
           Stacks.DerivedFunctor.exists_quasiIso_isKInjective K) F q).symm ≪≫
-    (((etaleAbelianInverseImage.{u, 0} g).mapDerivedCategoryHomologyIso q).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} g) q)).app
       ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
         ((DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj
           F))).symm ≪≫

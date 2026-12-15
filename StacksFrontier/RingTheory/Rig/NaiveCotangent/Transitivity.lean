@@ -51,6 +51,7 @@ itself depends on the ideal.  `finiteType_reduction_over` is therefore stated wi
 * [Stacks Project, Tag 0AL4](https://stacks.math.columbia.edu/tag/0AL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -161,3 +162,4 @@ end AdicFiniteTypeAlgebra
 end Rig
 
 end
+end Stacks

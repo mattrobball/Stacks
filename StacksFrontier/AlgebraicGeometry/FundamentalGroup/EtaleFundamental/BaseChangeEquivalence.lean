@@ -37,15 +37,17 @@ Only part (2) of Stacks 0BQA is proved here. Part (1), that `f` induces a homeom
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y]
 
 /-- If base change along `f` is an equivalence on finite étale covers, then whiskering on the left
 with base change along `f` is fully faithful. -/
@@ -129,7 +131,7 @@ theorem continuous_etaleFundamentalGroupMulEquivOfIsEquivalence_symm (f : X ⟶ 
     rw [hqq] at hnat
     exact hnat.trans (congrArg (fun z ↦ (finiteEtaleFiberFunctor x).map α.hom z) hcomp)
   let _tA : TopologicalSpace (Aut (finiteEtaleFiberFunctor (x.map f))) :=
-    Stacks.FundamentalGroup.functorAutomorphismTopology (finiteEtaleFiberFunctor (x.map f))
+    CategoryTheory.functorAutomorphismTopology (finiteEtaleFiberFunctor (x.map f))
   let _tW : TopologicalSpace ((finiteEtaleFiberFunctor (x.map f)).obj W) := ⊥
   let _dW : DiscreteTopology ((finiteEtaleFiberFunctor (x.map f)).obj W) := ⟨rfl⟩
   let _tV : TopologicalSpace ((finiteEtaleFiberFunctor x).obj V) := ⊥
@@ -157,3 +159,4 @@ def etaleFundamentalGroupContinuousMulEquivOfIsEquivalence (f : X ⟶ Y) (x : Ge
 end AlgebraicGeometry
 
 end
+end Stacks

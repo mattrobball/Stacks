@@ -68,7 +68,7 @@ namespace Stacks.Chow
 /-- For a surjective ring map `φ : A →+* B` and an ideal `I` of `A`, the quotient
 `A ⧸ (ker φ ⊔ I)` is `B ⧸ I.map φ`. -/
 private def quotientSupKerRingEquiv {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B)
-    (hφ : Function.Surjective φ) (I : Ideal A) :
+    (hφ : Function.Surjective φ) (I : _root_.Ideal A) :
     (A ⧸ (RingHom.ker φ ⊔ I)) ≃+* (B ⧸ I.map φ) := by
   let ψ : A →+* (B ⧸ I.map φ) := (Ideal.Quotient.mk (I.map φ)).comp φ
   have hψ : Function.Surjective ψ := Ideal.Quotient.mk_surjective.comp hφ
@@ -83,20 +83,20 @@ image of `Z`. -/
 theorem ringKrullDim_quotient_stalk_comap_eq {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsClosedImmersion g] (Z : Y.IdealSheafData) (x : X) :
     ringKrullDim (Y.presheaf.stalk (g x) ⧸
-        (RingHom.ker (g.stalkMap x).hom ⊔ IdealSheafData.stalk Z (g x))) =
-      ringKrullDim (X.presheaf.stalk x ⧸ IdealSheafData.stalk (Z.comap g) x) := by
-  rw [idealStalk_comap_eq_map g Z x]
+        (RingHom.ker (g.stalkMap x).hom ⊔ AlgebraicGeometry.IdealSheafData.stalk Z (g x))) =
+      ringKrullDim (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk (Z.comap g) x) := by
+  rw [AlgebraicGeometry.idealStalk_comap_eq_map g Z x]
   exact ringKrullDim_eq_of_ringEquiv (quotientSupKerRingEquiv (g.stalkMap x).hom
-    (SurjectiveOnStalks.stalkMap_surjective g x) (IdealSheafData.stalk Z (g x)))
+    (SurjectiveOnStalks.stalkMap_surjective g x) (AlgebraicGeometry.IdealSheafData.stalk Z (g x)))
 
 /-- The quotient of the local ring of `X` at a point of a closed subscheme by the stalk of its
 ideal sheaf is the local ring of the subscheme, so the two have the same Krull dimension. -/
 theorem ringKrullDim_quotient_idealStalk_eq {X : Scheme.{u}} (I : X.IdealSheafData)
     (y : I.subscheme) :
-    ringKrullDim (X.presheaf.stalk (I.subschemeι y) ⧸ IdealSheafData.stalk I (I.subschemeι y)) =
+    ringKrullDim (X.presheaf.stalk (I.subschemeι y) ⧸ AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y)) =
       ringKrullDim (I.subscheme.presheaf.stalk y) := by
   have hker : RingHom.ker (I.subschemeι.stalkMap y).hom =
-      IdealSheafData.stalk I (I.subschemeι y) := by
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y) := by
     rw [ker_stalkMap_eq_idealStalk_ker, Scheme.IdealSheafData.ker_subschemeι]
   rw [← hker]
   exact ringKrullDim_eq_of_ringEquiv
@@ -112,7 +112,7 @@ private theorem exists_ringKrullDim_quotient_span_sup_idealStalk_eq {X Y : Schem
     (h : ∀ x, ∃ t : Y.presheaf.stalk (g x), RingHom.ker (g.stalkMap x).hom = Ideal.span {t}) :
     ∃ t : Y.presheaf.stalk (g ((Z.comap g).subschemeι y)),
       ringKrullDim (Y.presheaf.stalk (g ((Z.comap g).subschemeι y)) ⧸
-          (Ideal.span {t} ⊔ IdealSheafData.stalk Z (g ((Z.comap g).subschemeι y)))) =
+          (Ideal.span {t} ⊔ AlgebraicGeometry.IdealSheafData.stalk Z (g ((Z.comap g).subschemeι y)))) =
         ringKrullDim ((Z.comap g).subscheme.presheaf.stalk y) := by
   obtain ⟨t, ht⟩ := h ((Z.comap g).subschemeι y)
   refine ⟨t, ?_⟩
@@ -136,7 +136,7 @@ theorem exists_localEquation_ringKrullDim_quotient_eq_zeroFiber
       ringKrullDim ((projectiveLineProduct f).presheaf.stalk
             (zeroSection f ((zeroFiber f Z).subschemeι y)) ⧸
           (Ideal.span {t} ⊔
-            IdealSheafData.stalk Z (zeroSection f ((zeroFiber f Z).subschemeι y)))) =
+            AlgebraicGeometry.IdealSheafData.stalk Z (zeroSection f ((zeroFiber f Z).subschemeι y)))) =
         ringKrullDim ((zeroFiber f Z).subscheme.presheaf.stalk y) := by
   exact exists_ringKrullDim_quotient_span_sup_idealStalk_eq (zeroSection f) Z y
     (exists_span_eq_ker_stalkMap_zeroSection f)
@@ -152,7 +152,7 @@ theorem exists_localEquation_ringKrullDim_quotient_eq_infinityFiber
       ringKrullDim ((projectiveLineProduct f).presheaf.stalk
             (infinitySection f ((infinityFiber f Z).subschemeι y)) ⧸
           (Ideal.span {t} ⊔
-            IdealSheafData.stalk Z (infinitySection f ((infinityFiber f Z).subschemeι y)))) =
+            AlgebraicGeometry.IdealSheafData.stalk Z (infinitySection f ((infinityFiber f Z).subschemeι y)))) =
         ringKrullDim ((infinityFiber f Z).subscheme.presheaf.stalk y) := by
   exact exists_ringKrullDim_quotient_span_sup_idealStalk_eq (infinitySection f) Z y
     (exists_span_eq_ker_stalkMap_infinitySection f)

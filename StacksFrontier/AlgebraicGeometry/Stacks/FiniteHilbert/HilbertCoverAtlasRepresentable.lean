@@ -52,15 +52,17 @@ proved below.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
 
 /-- **Every scheme-valued point of `ℋ_d` is representable by algebraic spaces.** This is
 condition (3) of **Stacks 045G** for the category of degree-`d` finite locally free covers, which
@@ -94,3 +96,4 @@ theorem isRepresentableByAlgebraicSpaces_finiteCoverUniversalAtlas [NeZero d] :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

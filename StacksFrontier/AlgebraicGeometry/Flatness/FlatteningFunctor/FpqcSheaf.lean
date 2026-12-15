@@ -49,12 +49,14 @@ pulling the module back to `X ×_S T'` in one step and in two is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u w
 
 namespace AlgebraicGeometry.FlatnessSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FlatnessSituation.{u}) {T T' : Over D.S}
 
@@ -69,11 +71,11 @@ private noncomputable def baseChangeModuleTransitionIso (g : T' ⟶ T) :
 
 /-- If the base-changed module is flat over `T'` and `T' ⟶ T` is flat, then the base-changed
 module over `T` is flat at every point of `X ×_S T` in the image of `X ×_S T'`. -/
-private theorem isFlatOverAt_baseChangeModule_of_flat_hom (g : T' ⟶ T) (hg : Flat g.left)
+private theorem isFlatOverAt_baseChangeModule_of_flat_hom (g : T' ⟶ T) (hg : AlgebraicGeometry.Flat g.left)
     (h : D.IsFlatAfterBaseChange T') (x' : D.baseChange T') :
     IsFlatOverAt (pullback.snd D.f T.hom).toLRSHom.toShHom (D.baseChangeModule T)
       ((Stacks.BaseChange.transition D.f g).base x') := by
-  have hq : Flat (Stacks.BaseChange.transition D.f g) :=
+  have hq : AlgebraicGeometry.Flat (Stacks.BaseChange.transition D.f g) :=
     Stacks.BaseChange.transition_flat D.f g hg
   have hpulled : IsFlatOverAt (pullback.snd D.f T'.hom).toLRSHom.toShHom
       ((modulePullback (Stacks.BaseChange.transition D.f g).toLRSHom.toShHom).obj
@@ -83,9 +85,9 @@ private theorem isFlatOverAt_baseChangeModule_of_flat_hom (g : T' ⟶ T) (hg : F
       ((pullback.snd D.f T'.hom).toLRSHom.toShHom ≫ g.left.toLRSHom.toShHom)
       ((modulePullback (Stacks.BaseChange.transition D.f g).toLRSHom.toShHom).obj
         (D.baseChangeModule T)) x' :=
-    IsFlatOverAt.comp _ _ _ x' hpulled (Flat.stalkMap g.left _)
+    IsFlatOverAt.comp _ _ _ x' hpulled (AlgebraicGeometry.Flat.stalkMap g.left _)
   refine (isFlatOverAt_iff_modulePullback_isFlatOverAt (Stacks.BaseChange.transition D.f g)
-    (pullback.snd D.f T.hom) (D.baseChangeModule T) x' (Flat.stalkMap _ x')).mpr ?_
+    (pullback.snd D.f T.hom) (D.baseChangeModule T) x' (AlgebraicGeometry.Flat.stalkMap _ x')).mpr ?_
   have hw : Stacks.BaseChange.transition D.f g ≫ pullback.snd D.f T.hom =
       pullback.snd D.f T'.hom ≫ g.left := (Stacks.BaseChange.transition_isPullback D.f g).w
   rw [hw]
@@ -95,14 +97,14 @@ private theorem isFlatOverAt_baseChangeModule_of_flat_hom (g : T' ⟶ T) (hg : F
 base: it holds over `T` exactly when it holds over every member of an fpqc covering of `T`.
 This locality is what the fpqc sheaf condition for the flatness functor amounts to. -/
 public theorem isFlatAfterBaseChange_iff_fpqcCover (T : Over D.S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage T.left) :
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage T.left) :
     D.IsFlatAfterBaseChange T ↔
       ∀ i, D.IsFlatAfterBaseChange (Over.mk (𝒰.f i ≫ T.hom)) := by
-  have hmem : 𝒰.toPreZeroHypercover.presieve₀ ∈ Scheme.precoverage (@Flat) T.left :=
-    Scheme.propQCPrecoverage_le_precoverage (P := @Flat) T.left 𝒰.mem₀
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff
-    (P := @Flat) 𝒰.toPreZeroHypercover).mp hmem
-  have hflat : ∀ i, Flat (𝒰.f i) := hdata.2
+  have hmem : 𝒰.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat) T.left :=
+    AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) T.left 𝒰.mem₀
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat) 𝒰.toPreZeroHypercover).mp hmem
+  have hflat : ∀ i, AlgebraicGeometry.Flat (𝒰.f i) := hdata.2
   set localHom : ∀ i, Over.mk (𝒰.f i ≫ T.hom) ⟶ T :=
     fun i ↦ Over.homMk (𝒰.f i) (by simp) with hlocalHom
   refine ⟨fun h i ↦ D.isFlatAfterBaseChange_of_hom (localHom i) h, fun h x ↦ ?_⟩
@@ -116,15 +118,15 @@ public theorem isFlatAfterBaseChange_iff_fpqcCover (T : Over D.S)
 satisfies the sheaf condition for the fpqc topology on schemes over the base. -/
 @[stacks 05MY "flat_functor_fpqc_sheaf"]
 public theorem flatFunctor_isSheaf_fpqc :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) D.flatFunctor := by
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) D.flatFunctor := by
   rw [isSheaf_iff_isSheaf_of_type]
-  change Presieve.IsSheaf ((Scheme.fpqcPrecoverage.toGrothendieck).over D.S) D.flatFunctor
+  change Presieve.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.toGrothendieck).over D.S) D.flatFunctor
   rw [CategoryTheory.over_toGrothendieck_eq_toGrothendieck_comap_forget
-    Scheme.fpqcPrecoverage D.S,
+    AlgebraicGeometry.Scheme.fpqcPrecoverage D.S,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   intro T R hR
   obtain ⟨ι, Y, g, rfl⟩ := R.exists_eq_ofArrows
-  let 𝒰 : Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
+  let 𝒰 : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
     ⟨⟨ι, fun i ↦ (Y i).left, fun i ↦ (g i).left⟩, by
       simpa [Precoverage.mem_comap_iff] using hR⟩
   rw [Presieve.isSheafFor_arrows_iff]
@@ -138,3 +140,4 @@ public theorem flatFunctor_isSheaf_fpqc :
   · intro t _; cases t; rfl
 
 end AlgebraicGeometry.FlatnessSituation
+end Stacks

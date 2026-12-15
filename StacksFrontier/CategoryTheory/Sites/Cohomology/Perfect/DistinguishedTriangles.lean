@@ -51,13 +51,15 @@ so this file is stated at `RingedSite.{u, u, 0}`.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u₁ u₂ v₁ v₂ u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Cone
 
@@ -303,3 +305,4 @@ theorem isPerfect_obj₁_of_distinguished
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

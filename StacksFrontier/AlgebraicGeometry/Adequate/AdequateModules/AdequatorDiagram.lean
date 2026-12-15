@@ -63,7 +63,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-! ### The arrows of the diagram -/
 
@@ -84,7 +84,7 @@ public noncomputable def affinePresheafModulesToModuleValued :
     PresheafOfModules.{max u m} (DenseSubsiteModules.ringRestriction (affineSubsiteTopology B)
         B.topology (affineSpecOver B A (𝟙 (Spec A))) B.structureSheaf).obj ⥤
       AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) :=
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   PresheafOfModules.restrictScalars (affineRingMap B A (𝟙 (Spec A)))
 
 /-- **[Stacks, Tag 06ZT], the commutativity of the diagram**, at an arbitrary module universe:
@@ -96,7 +96,7 @@ written out, at an arbitrary module universe"]
 public noncomputable def adequateDiagramSquare :
     adequateToAffineModules.{u, m} B ⋙ SheafOfModules.forget _ ⋙
         affinePresheafModulesToModuleValued.{u, m} B ≅
-      adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι :=
+      adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι :=
   Iso.refl _
 
 /-- The functor `k` of [Stacks, Tag 06ZT] is fully faithful, at an arbitrary module universe:
@@ -130,7 +130,7 @@ public theorem adequateAffineDiagram :
       (affinePresheafModulesToModuleValued.{u, u} B).IsEquivalence ∧
       Nonempty (adequateToAffineModules.{u, u} B ⋙ SheafOfModules.forget _ ⋙
           affinePresheafModulesToModuleValued.{u, u} B ≅
-        adequateComparison.{u, u} B ⋙ (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι) ∧
+        adequateComparison.{u, u} B ⋙ (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι) ∧
       Nonempty (adequateToAffineModules.{u, u} B).FullyFaithful ∧
       Nonempty (SheafOfModules.forget.{u} (DenseSubsiteModules.ringRestriction
         (affineSubsiteTopology B) B.topology (affineSpecOver B A (𝟙 (Spec A)))

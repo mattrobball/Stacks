@@ -78,9 +78,10 @@ is `Sheaf.IsLocallySurjective f`, and the square-zero kernel is
 * [Stacks Project, Tag 0DIV](https://stacks.math.columbia.edu/tag/0DIV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
   IsExtensionOfScalars)
 
@@ -393,3 +394,4 @@ end Criterion
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -50,17 +50,19 @@ Parts (1)(b) and (2)(b) are in
 * [Stacks Project, Tag 08MZ](https://stacks.math.columbia.edu/tag/08MZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 namespace FlatFppf
@@ -161,3 +163,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

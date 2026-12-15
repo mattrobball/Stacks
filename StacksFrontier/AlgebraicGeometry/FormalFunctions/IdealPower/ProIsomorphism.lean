@@ -60,7 +60,7 @@ by a transition map applied to a preimage one level up.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite InverseSequence
+open CategoryTheory AlgebraicGeometry Opposite _root_.Stacks.InverseSequence
 open Stacks.Cohomology.AffineBase
 open scoped ModuleCat.Algebra
 

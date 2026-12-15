@@ -24,26 +24,28 @@ induced by `g^♯` gives the map `λ_g : t^*𝒥 ⟶ t₂^*𝒥₂` on `T`
 * [Stacks Project, Tag 0CYE](https://stacks.math.columbia.edu/tag/0CYE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
 
 /-- `h₂ ≫ g = h` on the underlying morphisms of `BigFppfOver`. -/
 theorem left_comp_left_eq_of_comp_eq (g : T'₂ ⟶ T') (hg : h₂ ≫ g = h) : h₂.left ≫ g.left = h.left :=
   congrArg CommaMorphism.left hg
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 /-- **The map `𝒢 ⊗ f_T^*𝒥 ⟶ 𝒢 ⊗ f_T^*𝒥₂` of coefficient modules induced by `g : T'₂ ⟶ T'`
 under `T`**: `𝒢` tensored with the pullback along `X_T ⟶ T` of the map
@@ -65,3 +67,4 @@ def thickeningCoefficientMap (g : T'₂ ⟶ T') (hg : h₂ ≫ g = h)
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

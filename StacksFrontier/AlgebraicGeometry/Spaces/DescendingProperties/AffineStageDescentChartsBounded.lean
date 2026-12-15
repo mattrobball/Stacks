@@ -51,16 +51,18 @@ All of these are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SQ over a terminal base scheme.** In the situation of Stacks 084R over a terminal
 base, with the charts of the system bounded in the sense of
@@ -71,8 +73,8 @@ theorem DescentSituation.exists_isAffineSpace_system_obj_of_isTerminal_of_charts
     (D : DescentSituation B S hS hZ I) (hI : ChartsBounded B S hS D.system)
     (hX : IsAffineSpace B S hS D.limitCone.pt) :
     ∃ i, D.base ≤ i ∧ IsAffineSpace B S hS (D.system.obj (op i)) := by
-  have hSaff : IsAffine S :=
-    IsAffine.of_isIso (hterminal.uniqueUpToIso terminalIsTerminal).hom
+  have hSaff : AlgebraicGeometry.IsAffine S :=
+    AlgebraicGeometry.IsAffine.of_isIso (hterminal.uniqueUpToIso terminalIsTerminal).hom
   have hXc : IsAffineSpace B S hS D.atCanonicalLimit.limitCone.pt :=
     hX.of_iso (D.isLimit.conePointUniqueUpToIso (limit.isLimit D.system))
   obtain ⟨i₁, hbi₁, hsep₁⟩ :=
@@ -89,7 +91,7 @@ theorem DescentSituation.exists_isAffineSpace_system_obj_of_isTerminal_of_charts
   set C := A.chartSystem U₀ f₀ with hC
   set L := A.chartLimitBridgeOfChartsBounded U₀ f₀ hIA with hL
   set Vlim := A.limitEtaleChart C L hf₀ with hVlim
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) :=
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) :=
     AffineChartSystem.LimitBridge.isAffine_pt L
   have hVetale : IsEtale B S hS Vlim.obj.hom :=
     (isEtale_iff_presheaf_of_yoneda B S hS Vlim.obj.hom).2 Vlim.property
@@ -123,15 +125,15 @@ theorem DescentSituation.exists_isAffineSpace_system_obj_of_isTerminal_of_charts
     A.isSurjective_stagesEtaleChart C hf₀ hsurjf₀ j
   obtain ⟨pj, hpj⟩ := exists_specMap_of_globalHom B S hS (A.stage j.val) (A.stageModel j)
     (A.stageModelEquiv j).toRingHom
-  have hUjaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Vj.obj.left) := C.isAffine_obj _
+  have hUjaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vj.obj.left) := C.isAffine_obj _
   have ha : IsEtale B S hS Vj.obj.hom :=
     (isEtale_iff_presheaf_of_yoneda B S hS Vj.obj.hom).2 Vj.property
   have hcommSq := commSq_chart_specOfGlobalFunctions B S hS (A.stage j.val) Vj
     (A.stageModel j) (A.stageModelEquiv j) g hh hrelj pj (hpj Vj)
-  have hcA : B.Contains (Spec (CommRingCat.of (A.stageModel j))) :=
+  have hcA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (A.stageModel j))) :=
     contains_spec_of_globalFunctionsEquiv B S hS (A.stage j.val) Vj hVjsurj _
       (A.stageModelEquiv j)
-  have hcB : B.Contains (Spec (CommRingCat.of (presentationAlgebra g))) :=
+  have hcB : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g))) :=
     contains_spec_presentationAlgebra B S hS (A.stage j.val) Vj hVjsurj _
       (A.stageModelEquiv j) g
   have hstage := A.isPullback_limitChartToSpace_stage C L hf₀ j
@@ -163,7 +165,7 @@ theorem hasAffineStageDescent_of_chartsBounded : HasAffineStageDescent B S hS hZ
   intro J _ _ E hJ hX
   obtain ⟨i, hi, hres⟩ :=
     DescentSituation.exists_isAffineSpace_system_obj_of_isTerminal_of_chartsBounded B
-      (⊤_ Scheme.{u}) hZ hZ terminalIsTerminal (E.viewOverIntegers B S hS hZ)
+      (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ terminalIsTerminal (E.viewOverIntegers B S hS hZ)
       (hJ.viewOverIntegers hZ)
       ((isAffineSpace_viewOverIntegers_iff B S hS hZ (F := E.limitCone.pt)).2 hX)
   exact ⟨i, hi, (isAffineSpace_viewOverIntegers_iff B S hS hZ (F := (E.system.obj (op i)))).1 hres⟩
@@ -171,3 +173,4 @@ theorem hasAffineStageDescent_of_chartsBounded : HasAffineStageDescent B S hS hZ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,10 +55,10 @@ abbrev q₂ : B →ₐ[A'] B ⊗[A] B := (Algebra.TensorProduct.includeRight).re
 abbrev frameModuleCat : ModuleCat.{u} B := ModuleCat.of B (FrameModule (A' := A') R B)
 
 /-- The first pullback of the frame module to `B ⊗[A] B`. -/
-abbrev E₁ := restrictModule A B (frameModuleCat (A' := A') R B) ⊗[A] B
+abbrev E₁ := ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) ⊗[A] B
 
 /-- The second pullback of the frame module to `B ⊗[A] B`. -/
-abbrev E₂ := B ⊗[A] restrictModule A B (frameModuleCat (A' := A') R B)
+abbrev E₂ := B ⊗[A] ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)
 
 variable (hC₂ : P (CommAlgCat.of A' (B ⊗[A] B)))
 
@@ -70,34 +70,34 @@ variable {A B}
 /-- The inclusion of the frame module into its first pullback, `n ↦ n ⊗ 1`. -/
 def ι₁ : FrameModule (A' := A') R B →ₛₗ[((q₁ (A' := A') A B : B →ₐ[A'] B ⊗[A] B) : B →+* B ⊗[A] B)]
     E₁ (A' := A') R A B where
-  toFun n := (show restrictModule A B (frameModuleCat (A' := A') R B) from n) ⊗ₜ[A] (1 : B)
+  toFun n := (show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from n) ⊗ₜ[A] (1 : B)
   map_add' n n' := add_tmul _ _ _
   map_smul' b n := by
     change _ = (b ⊗ₜ[A] (1 : B)) • _
-    rw [sourceTensor_smul_tmul, mul_one]
+    rw [ModuleCat.sourceTensor_smul_tmul, mul_one]
     rfl
 
 omit [IsScalarTower A' R B] in
 /-- `ι₁` sends `n` to `n ⊗ 1`. -/
 @[simp] lemma ι₁_apply (n : FrameModule (A' := A') R B) :
     ι₁ R (A := A) (B := B) n =
-      (show restrictModule A B (frameModuleCat (A' := A') R B) from n) ⊗ₜ[A] (1 : B) := rfl
+      (show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from n) ⊗ₜ[A] (1 : B) := rfl
 
 /-- The inclusion of the frame module into its second pullback, `n ↦ 1 ⊗ n`. -/
 def ι₂ : FrameModule (A' := A') R B →ₛₗ[((q₂ (A' := A') A B : B →ₐ[A'] B ⊗[A] B) : B →+* B ⊗[A] B)]
     E₂ (A' := A') R A B where
-  toFun n := (1 : B) ⊗ₜ[A] (show restrictModule A B (frameModuleCat (A' := A') R B) from n)
+  toFun n := (1 : B) ⊗ₜ[A] (show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from n)
   map_add' n n' := tmul_add _ _ _
   map_smul' b n := by
     change _ = ((1 : B) ⊗ₜ[A] b) • _
-    rw [targetTensor_smul_tmul, mul_one]
+    rw [ModuleCat.targetTensor_smul_tmul, mul_one]
     rfl
 
 omit [IsScalarTower A' R B] in
 /-- `ι₂` sends `n` to `1 ⊗ n`. -/
 @[simp] lemma ι₂_apply (n : FrameModule (A' := A') R B) :
     ι₂ R (A := A) (B := B) n =
-      (1 : B) ⊗ₜ[A] (show restrictModule A B (frameModuleCat (A' := A') R B) from n) := rfl
+      (1 : B) ⊗ₜ[A] (show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from n) := rfl
 
 variable (A B) in
 /-- The first frame `R → B → B ⊗[A] B`. -/
@@ -146,38 +146,38 @@ variable {F : Type u} [AddCommGroup F] [Module (B ⊗[A] B) F] [Module A F]
 variable (A) in
 /-- An element of the frame module, read in the restriction of scalars to `A`. -/
 abbrev toRM (n : FrameModule (A' := A') R B) :
-    restrictModule A B (frameModuleCat (A' := A') R B) := n
+    ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) := n
 
 variable (A) in
 /-- An element of the restriction of scalars of the frame module, read in the frame module. -/
-abbrev fromRM (n : restrictModule A B (frameModuleCat (A' := A') R B)) :
+abbrev fromRM (n : ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)) :
     FrameModule (A' := A') R B := n
 
 omit [Algebra A' A] [Algebra A' B] [IsScalarTower A' A B] [IsScalarTower A' R B] in
 /-- `fromRM` is additive. -/
-lemma fromRM_add (n n' : restrictModule A B (frameModuleCat (A' := A') R B)) :
+lemma fromRM_add (n n' : ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)) :
     fromRM R A (n + n') = fromRM R A n + fromRM R A n' := rfl
 
 omit [Algebra A' A] [Algebra A' B] [IsScalarTower A' A B] [IsScalarTower A' R B] in
 /-- `fromRM` turns the action of `a : A` into the action of its image in `B`. -/
-lemma fromRM_smul (a : A) (n : restrictModule A B (frameModuleCat (A' := A') R B)) :
+lemma fromRM_smul (a : A) (n : ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)) :
     fromRM R A (a • n) = algebraMap A B a • fromRM R A n := rfl
 
 omit [IsScalarTower A' R B] in
 /-- In the first pullback, `n ⊗ b = (1 ⊗ b) • ι₁ n`. -/
 lemma tmul_eq_smul_ι₁ (n : FrameModule (A' := A') R B) (b : B) :
     (toRM R A n ⊗ₜ[A] b : E₁ (A' := A') R A B) = ((1 : B) ⊗ₜ[A] b) • ι₁ R n := by
-  rw [ι₁_apply, sourceTensor_smul_tmul, mul_one]
+  rw [ι₁_apply, ModuleCat.sourceTensor_smul_tmul, mul_one]
   congr 1
-  exact (LinearMap.congr_fun (restrictedScalarAction A B _).map_one (toRM R A n)).symm
+  exact (LinearMap.congr_fun (ModuleCat.restrictedScalarAction A B _).map_one (toRM R A n)).symm
 
 omit [IsScalarTower A' R B] in
 /-- In the second pullback, `b ⊗ n = (b ⊗ 1) • ι₂ n`. -/
 lemma tmul_eq_smul_ι₂ (b : B) (n : FrameModule (A' := A') R B) :
     (b ⊗ₜ[A] toRM R A n : E₂ (A' := A') R A B) = (b ⊗ₜ[A] (1 : B)) • ι₂ R n := by
-  rw [ι₂_apply, targetTensor_smul_tmul, mul_one]
+  rw [ι₂_apply, ModuleCat.targetTensor_smul_tmul, mul_one]
   congr 1
-  exact (LinearMap.congr_fun (restrictedScalarAction A B _).map_one (toRM R A n)).symm
+  exact (LinearMap.congr_fun (ModuleCat.restrictedScalarAction A B _).map_one (toRM R A n)).symm
 
 /-- The `A`-linear map underlying `extendLeft`. -/
 def extendLeftAux
@@ -214,7 +214,7 @@ def extendLeft
       induction x using TensorProduct.inductionOn with
       | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
       | tmul n b =>
-        rw [sourceTensor_smul_tmul]
+        rw [ModuleCat.sourceTensor_smul_tmul]
         change extendLeftAux R g (toRM R A (x' • fromRM R A n) ⊗ₜ[A]
           (y' * b)) = (x' ⊗ₜ[A] y') • extendLeftAux R g (toRM R A (fromRM R A n) ⊗ₜ[A] b)
         rw [extendLeftAux_tmul, extendLeftAux_tmul, g.map_smulₛₗ, smul_smul, smul_smul]
@@ -287,7 +287,7 @@ def extendRight
       induction x using TensorProduct.inductionOn with
       | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
       | tmul b n =>
-        rw [targetTensor_smul_tmul]
+        rw [ModuleCat.targetTensor_smul_tmul]
         change extendRightAux R g ((x' * b) ⊗ₜ[A]
           toRM R A (y' • fromRM R A n)) =
             (x' ⊗ₜ[A] y') • extendRightAux R g (b ⊗ₜ[A] toRM R A (fromRM R A n))

@@ -40,6 +40,7 @@ pushforward of ringed spaces and `derivedRestrictScalarsComp` are defined only t
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,15 +53,16 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ w₃ w₄ w₅ w₆ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A A' A'' : Type u} [CommRing A] [CommRing A'] [CommRing A'']
-  {X X' X'' : Scheme.{u}} (j : X'' ⟶ X') (i : X' ⟶ X)
-  (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A')) (f'' : X'' ⟶ Spec (.of A''))
+  {X X' X'' : AlgebraicGeometry.Scheme.{u}} (j : X'' ⟶ X') (i : X' ⟶ X)
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A')) (f'' : X'' ⟶ AlgebraicGeometry.Spec (.of A''))
   (φ : A →+* A') (ψ : A' →+* A'') (χ : A →+* A'')
 
 section Generic
@@ -70,19 +72,19 @@ variable [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} X'.Mod
   [HasDerivedCategory.{w₄} (ModuleCat.{u} A)] [HasDerivedCategory.{w₅} (ModuleCat.{u} A')]
   [HasDerivedCategory.{w₆} (ModuleCat.{u} A'')]
   (Ri : DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules)
-  (αi : (Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  (αi : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Ri)
   (Rj : DerivedCategory X''.Modules ⥤ DerivedCategory X'.Modules)
-  (αj : (Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  (αj : (AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rj)
   (Rji : DerivedCategory X''.Modules ⥤ DerivedCategory X.Modules)
-  (αji : (Scheme.Modules.pushforward (j ≫ i)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  (αji : (AlgebraicGeometry.Scheme.Modules.pushforward (j ≫ i)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rji)
 
 /-- `derivedGlobalSectionsOverPushforwardRestrictScalarsIso_fac`, at an object. -/
 theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_fac_app
     [Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ))]
-    (hi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+    (hi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (K : HomotopyCategory X'.Modules (ComplexShape.up ℤ)) :
     (derivedGlobalSectionsOverPushforwardUnit i f Ri αi).app K ≫
         (derivedGlobalSectionsOverPushforwardRestrictScalarsIso i f f' φ Ri αi hi).hom.app
@@ -97,15 +99,15 @@ theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_fac_app
 /-- `derivedGlobalSectionsOverPushforwardRestrictScalarsIso_fac_app`, with the units unfolded. -/
 private theorem derivedGlobalSectionsOverUnit_comp_pushforwardRestrictScalarsIso_hom_app
     [Ri.IsRightDerivedFunctor αi (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ))]
-    (hi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+    (hi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (K : HomotopyCategory X'.Modules (ComplexShape.up ℤ)) :
     (derivedGlobalSectionsOverUnit f).app
-        (((Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
+        (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
       (derivedGlobalSectionsOver f).map (αi.app K) ≫
       (derivedGlobalSectionsOverPushforwardRestrictScalarsIso i f f' φ Ri αi hi).hom.app
         (DerivedCategory.Qh.obj K) =
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-        (Iso.refl (Scheme.Modules.pushforward i ⋙ globalSectionsOver f))
+        (Iso.refl (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ globalSectionsOver f))
           (ComplexShape.up ℤ)).hom.app K) ≫
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory
           (pushforwardGlobalSectionsOverRestrictScalarsIso i f f' φ hi).hom
@@ -138,8 +140,8 @@ theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_comp
     (c : Rj ⋙ Ri ≅ Rji)
     (hc : ∀ K : HomotopyCategory X''.Modules (ComplexShape.up ℤ),
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          (Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
-        αi.app (((Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
+        αi.app (((AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
           Ri.map (αj.app K) ≫ c.hom.app (DerivedCategory.Qh.obj K) = αji.app K)
     (w : χ = ψ.comp φ)
     (r : (ModuleCat.restrictScalars ψ).mapDerivedCategory ⋙
@@ -154,9 +156,9 @@ theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_comp
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
           (ModuleCat.restrictScalarsComp' φ ψ χ w).symm (ComplexShape.up ℤ)).hom.app L) ≫
         (ModuleCat.restrictScalars χ).mapDerivedCategoryFactorsh.inv.app L)
-    (hi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (hj : j ≫ f' = f'' ≫ Spec.map (CommRingCat.ofHom ψ))
-    (hji : (j ≫ i) ≫ f = f'' ≫ Spec.map (CommRingCat.ofHom χ)) :
+    (hi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (hj : j ≫ f' = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
+    (hji : (j ≫ i) ≫ f = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)) :
     (derivedGlobalSectionsOverPushforwardRestrictScalarsIso (j ≫ i) f f'' χ Rji αji hji).hom =
       Functor.whiskerRight c.inv (derivedGlobalSectionsOver f) ≫
         Functor.whiskerLeft Rj
@@ -185,13 +187,13 @@ theorem derivedGlobalSectionsOverPushforwardRestrictScalarsIso_comp
   rw [← Functor.map_comp_assoc (derivedGlobalSectionsOver f) (c.hom.app _) (c.inv.app _),
     Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
   have hnat := (derivedGlobalSectionsOverUnit f).naturality
-    ((Functor.mapHomotopyCategoryCompIso (Scheme.Modules.pushforwardComp j i)
+    ((Functor.mapHomotopyCategoryCompIso (AlgebraicGeometry.Scheme.Modules.pushforwardComp j i)
       (ComplexShape.up ℤ)).inv.app K)
   simp only [Functor.comp_map] at hnat
   rw [← reassoc_of% hnat, reassoc_of% hni]
   rw [reassoc_of% derivedGlobalSectionsOverUnit_comp_pushforwardRestrictScalarsIso_hom_app
     i f f' φ Ri αi hi
-      (((Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)]
+      (((AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)]
   have hfj' := derivedGlobalSectionsOverUnit_comp_pushforwardRestrictScalarsIso_hom_app
     j f' f'' ψ Rj αj hj K
   rw [← Functor.map_comp_assoc (ModuleCat.restrictScalars φ).mapDerivedCategory,
@@ -217,7 +219,7 @@ end Generic
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp` read through the homotopy
 category: on `Qh(L)` it is induced by `ModuleCat.restrictScalarsComp'`. -/
-theorem _root_.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp_factorsh
+theorem _root_.Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp_factorsh
     (w : χ = ψ.comp φ) (L : HomotopyCategory (ModuleCat.{u} A'') (ComplexShape.up ℤ)) :
     (ModuleCat.restrictScalars φ).mapDerivedCategoryFactorsh.inv.app
         (((ModuleCat.restrictScalars ψ).mapHomotopyCategory (ComplexShape.up ℤ)).obj L) ≫
@@ -237,11 +239,11 @@ theorem _root_.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp_factor
   have hn :=
     (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u} φ ψ χ w).hom.naturality
       ((DerivedCategory.quotientCompQhIso (ModuleCat.{u} A'')).hom.app K)
-  have hFg := Fg.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom K
-  have hFf := Ff.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom
-    ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
+  have hFg := (CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom Fg K)
+  have hFf := (CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom Ff
+    ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
   have hD := StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp_factors.{u, u} φ ψ χ w K
-  have hU := Fh.quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map c
+  have hU := (CategoryTheory.Functor.quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map Fh c)
   change Ff.mapDerivedCategoryFactorsh.inv.app
         ((HomotopyCategory.quotient _ _).obj
           ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
@@ -281,9 +283,9 @@ pushforward of ringed spaces and `derivedRestrictScalarsComp` are defined.
 The composite is stated as `j ≫ i`; for a morphism `k` known to equal it, rewrite along that
 equation first. -/
 theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_comp (w : χ = ψ.comp φ)
-    (hi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (hj : j ≫ f' = f'' ≫ Spec.map (CommRingCat.ofHom ψ))
-    (hk' : (j ≫ i) ≫ f = f'' ≫ Spec.map (CommRingCat.ofHom χ)) (M : DerivedCategory X''.Modules) :
+    (hi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (hj : j ≫ f' = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
+    (hk' : (j ≫ i) ≫ f = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)) (M : DerivedCategory X''.Modules) :
     (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso (j ≫ i) f f'' χ hk').hom.app M =
       (derivedGlobalSectionsOver f).map
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
@@ -298,17 +300,17 @@ theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_comp (w : 
           ((derivedGlobalSectionsOver f'').obj M) := by
   let Ri : DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward i.toLRSHom.toShHom
-  let αi : (Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αi : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Ri :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit i.toLRSHom.toShHom
   let Rj : DerivedCategory X''.Modules ⥤ DerivedCategory X'.Modules :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward j.toLRSHom.toShHom
-  let αj : (Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αj : (AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rj :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit j.toLRSHom.toShHom
   let Rji : DerivedCategory X''.Modules ⥤ DerivedCategory X.Modules :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward (j ≫ i).toLRSHom.toShHom
-  let αji : (Scheme.Modules.pushforward (j ≫ i)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αji : (AlgebraicGeometry.Scheme.Modules.pushforward (j ≫ i)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rji :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit
       (j ≫ i).toLRSHom.toShHom
@@ -330,15 +332,15 @@ theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_comp (w : 
         isIso_derivedPushforwardUnit_app_of_isKInjective (j ≫ i).toLRSHom.toShHom I hI
   have hc : ∀ K : HomotopyCategory X''.Modules (ComplexShape.up ℤ),
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          (Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
-        αi.app (((Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
+        αi.app (((AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
           Ri.map (αj.app K) ≫
             (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
               j.toLRSHom.toShHom i.toLRSHom.toShHom).hom.app (DerivedCategory.Qh.obj K) =
         αji.app K := fun K => by
     have h : (DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          (Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
-        αi.app (((Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp j i) (ComplexShape.up ℤ)).inv.app K) ≫
+        αi.app (((AlgebraicGeometry.Scheme.Modules.pushforward j).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
           Ri.map (αj.app K)) ≫
             (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
               j.toLRSHom.toShHom i.toLRSHom.toShHom).hom.app (DerivedCategory.Qh.obj K) =
@@ -361,8 +363,8 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 morphism only through its value: along an equation `k = k'` it changes by the transport of the
 derived pushforward. -/
 theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_congr {k k' : X' ⟶ X}
-    (hk : k = k') (h : k ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (h' : k' ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
+    (hk : k = k') (h : k ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (h' : k' ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
     (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso k' f f' φ h').hom.app M =
       (derivedGlobalSectionsOver f).map (eqToHom (by rw [hk])) ≫
         (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso k f f' φ h).hom.app M := by
@@ -371,3 +373,5 @@ theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_congr {k k
     (((derivedGlobalSectionsOver f).map_id _).symm.trans (congrArg _ (eqToHom_refl _ _).symm)))
 
 end AlgebraicGeometry
+end
+end Stacks

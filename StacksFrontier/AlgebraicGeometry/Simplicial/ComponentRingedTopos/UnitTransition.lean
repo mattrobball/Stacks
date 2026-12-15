@@ -22,9 +22,10 @@ cartesian module in the sense of Stacks 07TF (2).
   the transition of the unit module along every simplex map is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,3 +56,4 @@ theorem isIso_fiberTransitionModules_unit_unitTransition {m n : SimplexCategory}
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

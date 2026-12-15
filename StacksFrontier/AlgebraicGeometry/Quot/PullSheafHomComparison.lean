@@ -37,6 +37,7 @@ This file defines the map and names the invertibility as a proposition.
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -46,7 +47,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -70,8 +71,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The transpose of the map of Stacks 08JF under the tensor–Hom adjunction of Stacks 08J8:
 `Lg^* R𝓗om(P, M) ⊗^L Lg^*P ≅ Lg^*(R𝓗om(P, M) ⊗^L P) ⟶ Lg^*M`, the inverse of the isomorphism of
@@ -128,3 +130,4 @@ def PullSheafHomComparisonIsIso : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

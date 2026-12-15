@@ -131,25 +131,27 @@ projection, which is the failure mode `SliceSheafification` documents.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u w
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules
   Stacks.SheafOfModules.SliceSheafification
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section DescOfSquareZero
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (toRingCat J Osharp))
-  (A : GradedAlgebra.{w, w} (toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
+  (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+  (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
   (hgen : GradedAlgebra.SquareZero gen)
 
 /-- The comparison homomorphism of sheaves of graded algebras from the sheafified sectionwise
@@ -166,7 +168,7 @@ sectionwise exterior algebra to `gen`, on the unit-image of a local section. -/
 theorem exteriorDescSq_gen (X : Cᵒᵖ) (m : M.val.obj X) :
     ((exteriorDescSq M A gen hgen).app 1).val.app X
         ((sectionwiseExteriorAlgebraGen J (𝟙 Osharp.obj) M.val).val.app X
-          (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) M.val) X m)) =
+          (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) M.val) X m)) =
       gen.val.app X m :=
   (SheafOfModules.hom_congr_app_apply
     ((isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) M.val).desc_extends A
@@ -178,7 +180,7 @@ theorem exteriorDescSq_gen (X : Cᵒᵖ) (m : M.val.obj X) :
 sections** is the ordered product in `A` of the images of those sections under the generator. -/
 theorem exteriorDescSq_sheafifyUnit_ιMulti (n : ℕ) (X : Cᵒᵖ) (s : Fin n → M.val.obj X) :
     ((exteriorDescSq M A gen hgen).app (n : ℤ)).val.app X
-        (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) (extPow n M.val)) X
+        (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) (Stacks.PresheafOfModules.extPow n M.val)) X
           (exteriorPower.ιMulti ((Osharp.obj ⋙ forget₂ _ RingCat).obj X) n s)) =
       A.toPresheafGradedAlgebra.homogeneousProd X n fun i => gen.val.app X (s i) := by
   refine Eq.trans (congrArg
@@ -192,9 +194,9 @@ theorem exteriorDescSq_sheafifyUnit_ιMulti (n : ℕ) (X : Cᵒᵖ) (s : Fin n �
 /-- **The comparison morphism of Tag 01CG is the sheafification unit followed by the degreewise
 comparison homomorphism**, with no universal property assumed of the target. -/
 theorem extPowCmp_eq_sheafifyUnit_comp_sq (n : ℕ) :
-    A.extPowCmp (hO := (toRingCat J Osharp).property) gen hgen n =
-      sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) (extPow n M.val) ≫
-        (SheafOfModules.forget (toRingCat J Osharp)).map
+    A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat J Osharp).property) gen hgen n =
+      Stacks.PresheafOfModules.sheafifyUnit (CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) (Stacks.PresheafOfModules.extPow n M.val) ≫
+        (SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat J Osharp)).map
           ((exteriorDescSq M A gen hgen).app (n : ℤ)) := by
   refine PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext ?_
   refine ExteriorAlgebra.powExtₛₗ fun s => ?_
@@ -219,7 +221,7 @@ theorem sheafificationHomEquiv_symm_app {P : PresheafOfModules.{w} R₀}
     (u : P ⟶ (SheafOfModules.forget Rs ⋙ PresheafOfModules.restrictScalars α).obj T)
     (X : Cᵒᵖ) (m : P.obj X) :
     ((PresheafOfModules.sheafificationHomEquiv α).symm u).val.app X
-        (Hom.app (sheafifyUnit α P) X m) = Hom.app u X m := by
+        (Hom.app (Stacks.PresheafOfModules.sheafifyUnit α P) X m) = Hom.app u X m := by
   rw [← PresheafOfModules.sheafificationHomEquiv_app α
     ((PresheafOfModules.sheafificationHomEquiv α).symm u) X m, Equiv.apply_symm_apply]
 
@@ -227,14 +229,14 @@ end SheafificationHomEquivSymm
 
 section Slice
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (toRingCat J Osharp))
-  (A : GradedAlgebra.{w, w} (toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
+  (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+  (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
   (hgen : GradedAlgebra.SquareZero gen) (U : C)
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -242,7 +244,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The degree-one generator restricted to the slice site over `U`. -/
 noncomputable def overGen : M.over U ⟶ (A.over U).piece 1 :=
-  (SheafOfModules.overFunctor (toRingCat J Osharp) U).map gen
+  (SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).map gen
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -260,47 +262,47 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
 `PresheafOfModules.extPowOverIso` and by
 `Stacks.SheafOfModules.SliceSheafification.sheafifyOverHom`, is the same functor. -/
 theorem sliceRestrict_eq_presheafOverFunctor :
-    sliceRestrict U (O := Osharp.obj) = presheafOverFunctor.{w} (toRingCat J Osharp) U := rfl
+    Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj) = presheafOverFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U := rfl
 
 /-- Restriction to a slice site in the two spellings, as an isomorphism. It is the identity:
 the two restriction functors are equal (`sliceRestrict_eq_presheafOverFunctor`). Stated for an
 arbitrary presheaf of modules, so that the defeq query between the two module structures is
 discharged once, abstractly, rather than at each concrete exterior power. -/
-noncomputable def sliceRestrictIso (P : PresheafOfModules.{w} (toRingCat J Osharp).obj) :
-    (sliceRestrict U (O := Osharp.obj)).obj P ≅
-      (presheafOverFunctor.{w} (toRingCat J Osharp) U).obj P := Iso.refl _
+noncomputable def sliceRestrictIso (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj) :
+    (Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj P ≅
+      (presheafOverFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U).obj P := Iso.refl _
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
-theorem sliceRestrictIso_hom_apply (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
-    (V : (Over U)ᵒᵖ) (z : ((sliceRestrict U (O := Osharp.obj)).obj P).obj V) :
-    Hom.app (sliceRestrictIso (Osharp := Osharp) U P).hom V z = z := rfl
+theorem sliceRestrictIso_hom_apply (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+    (V : (Over U)ᵒᵖ) (z : ((Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj P).obj V) :
+    _root_.PresheafOfModules.Hom.app (sliceRestrictIso (Osharp := Osharp) U P).hom V z = z := rfl
 
 /-- The presheaf of sectionwise exterior powers of `M|_U` compared with the restriction of the
 presheaf of sectionwise exterior powers of `M`, in the spelling of restriction that
 `Stacks.SheafOfModules.SliceSheafification.sheafifyOverHom` consumes. -/
 noncomputable def extPowOverPresheafIso (n : ℕ) :=
-  (extPowOverIso U n M.val).symm ≪≫ sliceRestrictIso (Osharp := Osharp) U (extPow n M.val)
+  (Stacks.PresheafOfModules.extPowOverIso U n M.val).symm ≪≫ sliceRestrictIso (Osharp := Osharp) U (Stacks.PresheafOfModules.extPow n M.val)
 
 /-- **Restriction to a slice site commutes with the sheafified sectionwise exterior power.**
 This is `Stacks.SheafOfModules.sectionwiseExteriorPowerOverIso M U n` read backwards, written as
 the composite of its two legs so that its type is the type of that composite. -/
 noncomputable def sectionwiseExtPowOverIso (n : ℕ) :=
-  (PresheafOfModules.sheafification.{w} (𝟙 ((toRingCat J Osharp).over U).obj)).mapIso
+  (PresheafOfModules.sheafification.{w} (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)).mapIso
       (extPowOverPresheafIso M U n) ≪≫
-    sheafifyOverIso.{w} (toRingCat J Osharp) U (extPow n M.val)
+    sheafifyOverIso.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U (Stacks.PresheafOfModules.extPow n M.val)
 
 omit [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 theorem sectionwiseExtPowOverIso_hom_val_app (n : ℕ) (V : (Over U)ᵒᵖ)
     (x : ((PresheafOfModules.sheafification.{w}
-      (𝟙 ((toRingCat J Osharp).over U).obj)).obj (extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
-        ((sliceRestrict U (O := Osharp.obj)).obj M.val))).val.obj V) :
+      (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)).obj (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
+        ((Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj M.val))).val.obj V) :
     (sectionwiseExtPowOverIso M U n).hom.val.app V x =
-      (sheafifyOverHom.{w} (toRingCat J Osharp) U (extPow n M.val)).val.app V
+      (sheafifyOverHom.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U (Stacks.PresheafOfModules.extPow n M.val)).val.app V
         (((PresheafOfModules.sheafification.{w}
-              (𝟙 ((toRingCat J Osharp).over U).obj)).map
+              (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)).map
             (extPowOverPresheafIso M U n).hom).val.app V x) := rfl
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
@@ -309,49 +311,49 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}] in
 /-- `SheafOfModules.extPowOverPresheafIso` is the identity on sections. -/
 theorem extPowOverPresheafIso_hom_apply (n : ℕ) (V : (Over U)ᵒᵖ)
-    (z : (extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
-      ((sliceRestrict U (O := Osharp.obj)).obj M.val)).obj V) :
-    Hom.app (extPowOverPresheafIso M U n).hom V z =
-      Hom.app (extPowOverIso U n M.val).inv V z := rfl
+    (z : (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
+      ((Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj M.val)).obj V) :
+    _root_.PresheafOfModules.Hom.app (extPowOverPresheafIso M U n).hom V z =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.extPowOverIso U n M.val).inv V z := rfl
 
 omit [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The comparison morphism adjoint to the restricted sheafification unit, read on the
 unit-image of a local section: it is the unit-image of the same section over the underlying
 object of `C`. -/
-theorem sheafifyOverHom_sheafifyUnit (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
-    (V : (Over U)ᵒᵖ) (y : ((presheafOverFunctor.{w} (toRingCat J Osharp) U).obj P).obj V) :
-    (sheafifyOverHom.{w} (toRingCat J Osharp) U P).val.app V
-        (Hom.app (sheafifyUnit (𝟙 ((toRingCat J Osharp).over U).obj)
-          ((presheafOverFunctor.{w} (toRingCat J Osharp) U).obj P)) V y) =
-      Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) ((Over.forget U).op.obj V) y :=
-  sheafificationHomEquiv_symm_app (R₀ := ((toRingCat J Osharp).over U).obj)
-    (Rs := (toRingCat J Osharp).over U) (𝟙 ((toRingCat J Osharp).over U).obj)
-    (P := (presheafOverFunctor.{w} (toRingCat J Osharp) U).obj P)
-    (T := ((PresheafOfModules.sheafification.{w} (𝟙 (toRingCat J Osharp).obj)).obj P).over U)
-    (restrictedUnit.{w} (toRingCat J Osharp) U P) V y
+theorem sheafifyOverHom_sheafifyUnit (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+    (V : (Over U)ᵒᵖ) (y : ((presheafOverFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U).obj P).obj V) :
+    (sheafifyOverHom.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U P).val.app V
+        (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)
+          ((presheafOverFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U).obj P)) V y) =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) ((Over.forget U).op.obj V) y :=
+  sheafificationHomEquiv_symm_app (R₀ := ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)
+    (Rs := (CategoryTheory.Sheaf.toRingCat J Osharp).over U) (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)
+    (P := (presheafOverFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U).obj P)
+    (T := ((PresheafOfModules.sheafification.{w} (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj P).over U)
+    (restrictedUnit.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U P) V y
 
 omit [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The comparison carries the unit-image of a local section of the sectionwise exterior power
 over an object of the slice site to the unit-image of that section over the underlying object of
 `C`.** -/
 theorem sectionwiseExtPowOverIso_hom_sheafifyUnit (n : ℕ) (V : (Over U)ᵒᵖ)
-    (z : (extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
-      ((sliceRestrict U (O := Osharp.obj)).obj M.val)).obj V) :
+    (z : (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
+      ((Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj M.val)).obj V) :
     (sectionwiseExtPowOverIso M U n).hom.val.app V
-        (Hom.app (sheafifyUnit (𝟙 ((toRingCat J Osharp).over U).obj)
-          (extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
-            ((sliceRestrict U (O := Osharp.obj)).obj M.val))) V z) =
-      Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) (extPow n M.val))
-        ((Over.forget U).op.obj V) (Hom.app (extPowOverPresheafIso M U n).hom V z) := by
+        (_root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)
+          (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ Osharp.obj) n
+            ((Stacks.PresheafOfModules.sliceRestrict U (O := Osharp.obj)).obj M.val))) V z) =
+      _root_.PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (Stacks.PresheafOfModules.extPow n M.val))
+        ((Over.forget U).op.obj V) (_root_.PresheafOfModules.Hom.app (extPowOverPresheafIso M U n).hom V z) := by
   refine Eq.trans (sectionwiseExtPowOverIso_hom_val_app M U n V _) ?_
   refine Eq.trans (congrArg (fun t =>
-    (sheafifyOverHom.{w} (toRingCat J Osharp) U (extPow n M.val)).val.app V t)
+    (sheafifyOverHom.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U (Stacks.PresheafOfModules.extPow n M.val)).val.app V t)
     (PresheafOfModules.unit_naturality_apply
-      (R₀ := ((toRingCat J Osharp).over U).obj) (R := (toRingCat J Osharp).over U)
-      (α := 𝟙 ((toRingCat J Osharp).over U).obj)
+      (R₀ := ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj) (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U)
+      (α := 𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)
       (extPowOverPresheafIso M U n).hom V z)) ?_
-  have h := sheafifyOverHom_sheafifyUnit U (extPow n M.val) V
-    (Hom.app (extPowOverPresheafIso M U n).hom V z)
+  have h := sheafifyOverHom_sheafifyUnit U (Stacks.PresheafOfModules.extPow n M.val) V
+    (_root_.PresheafOfModules.Hom.app (extPowOverPresheafIso M U n).hom V z)
   exact h
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
@@ -385,7 +387,7 @@ theorem exteriorDescSq_over_app (n : ℕ) :
     (exteriorDescSq (J := J.over U) (Osharp := Osharp.over U) (M.over U) (A.over U)
         (overGen M A gen U) (squareZero_overGen M A gen hgen U)).app (n : ℤ) =
       (sectionwiseExtPowOverIso M U n).hom ≫
-        (SheafOfModules.overFunctor (toRingCat J Osharp) U).map
+        (SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).map
           ((exteriorDescSq M A gen hgen).app (n : ℤ)) := by
   refine PresheafOfModules.sheafification_hom_ext
     (PresheafOfModules.hom_ext fun V => ModuleCat.hom_ext ?_)
@@ -396,7 +398,7 @@ theorem exteriorDescSq_over_app (n : ℕ) :
     (exteriorPower.ιMulti _ n s)
   have hR2 := exteriorDescSq_sheafifyUnit_ιMulti M A gen hgen n ((Over.forget U).op.obj V) s
   refine Eq.trans hL (Eq.symm ?_)
-  refine Eq.trans (congrArg (fun z => ((SheafOfModules.overFunctor (toRingCat J Osharp) U).map
+  refine Eq.trans (congrArg (fun z => ((SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).map
     ((exteriorDescSq M A gen hgen).app (n : ℤ))).val.app V z) hR) ?_
   exact Eq.trans hR2 (homogeneousProd_over A U V n _).symm
 
@@ -404,14 +406,14 @@ end Slice
 
 section SliceUniversal
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (M : SheafOfModules.{w} (toRingCat J Osharp))
-  (A : GradedAlgebra.{w, w} (toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
+  (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+  (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (gen : M ⟶ A.piece 1)
   (hA : GradedAlgebra.IsExteriorAlgebra A gen) (U : C)
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -459,7 +461,7 @@ theorem isIso_exteriorDescSq_over_app (n : ℤ) :
     rw [exteriorDescSq_over_app M A gen hA.1 U m]
     have := isIso_exteriorDescSq_app M A gen hA (m : ℤ)
     exact IsIso.comp_isIso' (Iso.isIso_hom _) (Functor.map_isIso
-      (SheafOfModules.overFunctor (toRingCat J Osharp) U) ((exteriorDescSq M A gen hA.1).app m))
+      (SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U) ((exteriorDescSq M A gen hA.1).app m))
 
 include hA in
 /-- **The restriction to a slice site of an exterior algebra is an exterior algebra of the
@@ -491,7 +493,7 @@ theorem isExteriorAlgebra_over :
   rw [h3] at h2
   exact h2
 
-variable (B : GradedAlgebra.{w, w} (toRingCat (J.over U) (Osharp.over U)))
+variable (B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)))
   (gen' : M.over U ⟶ B.piece 1)
   (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
@@ -529,3 +531,4 @@ end SliceUniversal
 end SheafOfModules
 
 end
+end Stacks

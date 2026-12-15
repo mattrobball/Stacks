@@ -47,15 +47,17 @@ is not available before the morphism is given.
 * [Stacks Project, Tag 05ML](https://stacks.math.columbia.edu/tag/05ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- A prime of a local ring `T` containing the maximal ideal is the maximal ideal, so the
 localization of `T` at its complement is `T` itself and is therefore flat over any ring over
@@ -128,7 +130,9 @@ theorem flatAtPointFunctor_obj_eq_of_flat (S : FlatAtPointSituation.{u, v, w})
   congrArg PLift (propext (S.condition_iff_of_flat f hf))
 
 end FlatAtPointSituation
+open scoped _root_.Module
 
 end Module
 
 end
+end Stacks

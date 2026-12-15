@@ -59,7 +59,7 @@ namespace Stacks.Divisors
 /-- **The pullback of a nonzero meromorphic section along a dominant morphism is nonzero.** A
 coordinate of the section at the image of the generic point pulls back to a coordinate of the
 pullback, and the extension of function fields is injective. -/
-theorem genericStalkPullback_ne_zero {A B : Scheme.{u}} (h : A ⟶ B) [IsIntegral A] [IsIntegral B]
+theorem genericStalkPullback_ne_zero {A B : Scheme.{u}} (h : A ⟶ B) [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
     [IsLocallyNoetherian A] [IsLocallyNoetherian B] [IsDominant h] {N : B.Modules}
     (hN : ∀ y : B, IsTrivializedNear N y) {t : N.presheaf.stalk (genericPoint B)} (ht : t ≠ 0) :
     genericStalkPullback h N t ≠ 0 := by
@@ -67,11 +67,11 @@ theorem genericStalkPullback_ne_zero {A B : Scheme.{u}} (h : A ⟶ B) [IsIntegra
   obtain ⟨m, hm, hτ⟩ := ha.pullback (x := genericPoint A)
   have hbasis := hm.toGenericStalk (hN (h.base (genericPoint A))).pullback
   intro h0
-  have hzero : dominantFunctionFieldMap h a = 0 := by
+  have hzero : AlgebraicGeometry.dominantFunctionFieldMap h a = 0 := by
     refine hbasis.injective ?_
-    change dominantFunctionFieldMap h a • _ = (0 : A.functionField) • _
+    change AlgebraicGeometry.dominantFunctionFieldMap h a • _ = (0 : A.functionField) • _
     rw [zero_smul, ← hτ, h0]
-  exact ha.ne_zero ht ((map_eq_zero_iff _ (dominantFunctionFieldMap h).injective).1 hzero)
+  exact ha.ne_zero ht ((map_eq_zero_iff _ (AlgebraicGeometry.dominantFunctionFieldMap h).injective).1 hzero)
 
 end Stacks.Divisors
 
@@ -85,7 +85,7 @@ class of a `j`-cycle `c` on `B` is that of `div_{M₁}(t)` for every nonzero mer
 `M₂ ≅ ε^*M₁` on `A`, then `ε_*c - div_{M₂}(σ)` is rationally equivalent to zero. -/
 theorem rationallyEquivalentToZero_properPushforward_sub_chernComponentCycle
     (C : ChowSituation.{u}) {A B : Scheme.{u}} (qA : A ⟶ C.S) [LocallyOfFiniteType qA]
-    (qB : B ⟶ C.S) [LocallyOfFiniteType qB] [IsIntegral A] [IsIntegral B]
+    (qB : B ⟶ C.S) [LocallyOfFiniteType qB] [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
     (ε : A ≅ B) (hε : ε.hom ≫ qB = qA) (j : ℤ)
     (hA : schemeDeltaDimension C qA = ((j + 1 : ℤ) : EInt))
     (hB : schemeDeltaDimension C qB = ((j + 1 : ℤ) : EInt))
@@ -109,7 +109,7 @@ theorem rationallyEquivalentToZero_properPushforward_sub_chernComponentCycle
   classical
   let : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian qA
   let : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian qB
-  let _ : Algebra B.functionField A.functionField := (dominantFunctionFieldMap ε.hom).toAlgebra
+  let _ : Algebra B.functionField A.functionField := (AlgebraicGeometry.dominantFunctionFieldMap ε.hom).toAlgebra
   have hinv : ε.inv ≫ qA = qB := by rw [← hε, Iso.inv_hom_id_assoc]
   set hL₁ : ∀ y : B, IsTrivializedNear M₁ y := isTrivializedNear_of_isInvertible M₁
   set hL₂ : ∀ x : A, IsTrivializedNear M₂ x := isTrivializedNear_of_isInvertible M₂

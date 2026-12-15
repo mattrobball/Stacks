@@ -34,20 +34,22 @@ so they generate the pulled-back module.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Ample Stacks.ProjectiveFromSections
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A generating family of global sections of an invertible module pulls back to a generating
 family.** At a point `x` of `X` some member `sᵢ` of the family does not vanish at `f(x)`, so its
 pullback does not vanish at `x`, and a global section of an invertible module that does not
 vanish at a point already generates the stalk there. -/
-theorem generatesStalks_pullbackGlobalSections {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
+theorem generatesStalks_pullbackGlobalSections {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
     [IsInvertibleModule Y L] {ι : Type u} (s : ι → Γ(L, ⊤)) (hs : GeneratesStalks s) :
     GeneratesStalks (fun i => pullbackGlobalSections f L (s i)) := by
   refine Stacks.StalkwiseGeneration.generatesStalks_of_span_eq_top _ fun x => ?_
@@ -58,3 +60,4 @@ theorem generatesStalks_pullbackGlobalSections {X Y : Scheme.{u}} (f : X ⟶ Y) 
 end AlgebraicGeometry
 
 end
+end Stacks

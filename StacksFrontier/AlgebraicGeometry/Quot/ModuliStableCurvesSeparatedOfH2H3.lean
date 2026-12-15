@@ -49,13 +49,15 @@ Nothing here carries a `stacks` attribute.
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -87,3 +89,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_h2_h3 (g : ℕ) (hg : 2 ≤ g)
 end AlgebraicGeometry
 
 end
+end Stacks

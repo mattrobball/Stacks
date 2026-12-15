@@ -41,6 +41,7 @@ transfer are recorded because the proofs below use each of them.
 * [Stacks Project, Tag 0CN8](https://stacks.math.columbia.edu/tag/0CN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,31 +49,32 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of an affine scheme is a prime ideal of the ring, so its underlying ideal is
 prime. This bridging instance lets `Ideal.ResidueField` be applied to a point of `Spec R`. -/
-instance specPoint_asIdeal_isPrime (R : CommRingCat.{u}) (y : Spec R) :
+instance specPoint_asIdeal_isPrime (R : CommRingCat.{u}) (y : AlgebraicGeometry.Spec R) :
     y.asIdeal.IsPrime :=
   y.isPrime
 
 /-- Conjugating the residue-field map of `Spec.map f` by the comparison isomorphisms between
 the scheme-theoretic and the algebraic residue fields yields `Ideal.ResidueField.map` of the
 underlying ring map. -/
-lemma specResidueFieldMap_bridge {R T : CommRingCat.{u}} (f : R ⟶ T) (z : Spec T) :
-    ((Scheme.Spec.residueFieldIso R (Spec.map f z)).inv ≫
-      (Spec.map f).residueFieldMap z ≫ (Scheme.Spec.residueFieldIso T z).hom).hom =
-      Ideal.ResidueField.map (Spec.map f z).asIdeal z.asIdeal f.hom
-        (by simpa only [Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom z) := by
+lemma specResidueFieldMap_bridge {R T : CommRingCat.{u}} (f : R ⟶ T) (z : AlgebraicGeometry.Spec T) :
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso R (AlgebraicGeometry.Spec.map f z)).inv ≫
+      (AlgebraicGeometry.Spec.map f).residueFieldMap z ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T z).hom).hom =
+      Ideal.ResidueField.map (AlgebraicGeometry.Spec.map f z).asIdeal z.asIdeal f.hom
+        (by simpa only [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom z) := by
   apply Ideal.ResidueField.ringHom_ext
   ext r
   simp only [RingHom.comp_apply, Ideal.ResidueField.map_algebraMap]
-  have H := (Spec.map f).SpecMap_residueFieldMap_fromSpecResidueField z
-  rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R (Spec.map f z),
-    ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField T z] at H
-  simp only [← Spec.map_comp, Category.assoc] at H
-  have H' := Spec.map_injective H
+  have H := (AlgebraicGeometry.Spec.map f).SpecMap_residueFieldMap_fromSpecResidueField z
+  rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R (AlgebraicGeometry.Spec.map f z),
+    ← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField T z] at H
+  simp only [← AlgebraicGeometry.Spec.map_comp, Category.assoc] at H
+  have H' := AlgebraicGeometry.Spec.map_injective H
   have H'' := congrArg
-    (fun h : R ⟶ (Spec T).residueField z => h ≫ (Scheme.Spec.residueFieldIso T z).hom) H'
+    (fun h : R ⟶ (AlgebraicGeometry.Spec T).residueField z => h ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T z).hom) H'
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at H''
   simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] using
     congrArg (fun h : R ⟶ CommRingCat.of z.asIdeal.ResidueField => h.hom r) H''
@@ -80,37 +82,37 @@ lemma specResidueFieldMap_bridge {R T : CommRingCat.{u}} (f : R ⟶ T) (z : Spec
 /-- The residue-field map of `Spec.map f`, conjugated by the comparison isomorphisms, is an
 isomorphism iff the algebraic residue-field map of `f` is. -/
 private lemma isIso_conj_residueFieldMap_iff
-    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : Spec S) :
-    IsIso ((Scheme.Spec.residueFieldIso R (Spec.map f q)).inv ≫
-      (Spec.map f).residueFieldMap q ≫ (Scheme.Spec.residueFieldIso S q).hom) ↔
+    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : AlgebraicGeometry.Spec S) :
+    IsIso ((AlgebraicGeometry.Scheme.Spec.residueFieldIso R (AlgebraicGeometry.Spec.map f q)).inv ≫
+      (AlgebraicGeometry.Spec.map f).residueFieldMap q ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom) ↔
     IsIso (CommRingCat.ofHom
-      (Ideal.ResidueField.map (Spec.map f q).asIdeal q.asIdeal f.hom
-        (by simpa only [Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q))) := by
+      (Ideal.ResidueField.map (AlgebraicGeometry.Spec.map f q).asIdeal q.asIdeal f.hom
+        (by simpa only [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q))) := by
   rw [CommRingCat.hom_ext (g := CommRingCat.ofHom _) (specResidueFieldMap_bridge f q)]
   rfl
 
 /-- If `Spec.map f` induces an isomorphism on the scheme-theoretic residue field at `q`, then
 the algebraic residue-field map of the underlying ring map is an isomorphism. -/
 lemma idealResidueFieldMap_isIso_of_specMap
-    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : Spec S)
-    (hf : IsIso ((Spec.map f).residueFieldMap q)) :
+    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : AlgebraicGeometry.Spec S)
+    (hf : IsIso ((AlgebraicGeometry.Spec.map f).residueFieldMap q)) :
     IsIso (CommRingCat.ofHom
-      (Ideal.ResidueField.map (Spec.map f q).asIdeal q.asIdeal f.hom
-        (by simpa only [Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q))) :=
+      (Ideal.ResidueField.map (AlgebraicGeometry.Spec.map f q).asIdeal q.asIdeal f.hom
+        (by simpa only [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q))) :=
   (isIso_conj_residueFieldMap_iff f q).1 inferInstance
 
 /-- The converse transfer: an isomorphism of algebraic residue fields gives an isomorphism of
 the scheme-theoretic residue fields. -/
 lemma specResidueFieldMap_isIso_of_idealResidueFieldMap
-    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : Spec S)
+    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : AlgebraicGeometry.Spec S)
     (hf : IsIso (CommRingCat.ofHom
-      (Ideal.ResidueField.map (Spec.map f q).asIdeal q.asIdeal f.hom
-        (by simpa only [Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q)))) :
-    IsIso ((Spec.map f).residueFieldMap q) := by
+      (Ideal.ResidueField.map (AlgebraicGeometry.Spec.map f q).asIdeal q.asIdeal f.hom
+        (by simpa only [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal f.hom q)))) :
+    IsIso ((AlgebraicGeometry.Spec.map f).residueFieldMap q) := by
   have := (isIso_conj_residueFieldMap_iff f q).2 hf
-  have := IsIso.of_isIso_comp_left (Scheme.Spec.residueFieldIso R (Spec.map f q)).inv
-    ((Spec.map f).residueFieldMap q ≫ (Scheme.Spec.residueFieldIso S q).hom)
-  exact IsIso.of_isIso_comp_right _ (Scheme.Spec.residueFieldIso S q).hom
+  have := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.Spec.residueFieldIso R (AlgebraicGeometry.Spec.map f q)).inv
+    ((AlgebraicGeometry.Spec.map f).residueFieldMap q ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom)
+  exact IsIso.of_isIso_comp_right _ (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom
 
 /-- `Ideal.ResidueField.map` is functorial in the ring map. -/
 lemma idealResidueFieldMap_comp
@@ -150,14 +152,15 @@ private lemma isIso_left_of_isIso_comp {R S T : CommRingCat.{u}}
 
 /-- If the residue-field map of a composite `a ≫ f` at `x` is an isomorphism, then so is the
 residue-field map of `f` at `a x`. -/
-lemma isIso_residueFieldMap_of_isIso_comp {X Y Z : Scheme.{u}}
+lemma isIso_residueFieldMap_of_isIso_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ Y) (f : Y ⟶ Z) (x : X)
     (h : IsIso ((a ≫ f).residueFieldMap x)) :
     IsIso (f.residueFieldMap (a x)) := by
   have : IsIso (f.residueFieldMap (a x) ≫ a.residueFieldMap x) :=
-    (Scheme.residueFieldMap_comp a f x) ▸ h
+    (AlgebraicGeometry.Scheme.residueFieldMap_comp a f x) ▸ h
   exact isIso_left_of_isIso_comp _ _ (a.residueFieldMap x).hom.injective
 
 end AlgebraicGeometry
 
 end
+end Stacks

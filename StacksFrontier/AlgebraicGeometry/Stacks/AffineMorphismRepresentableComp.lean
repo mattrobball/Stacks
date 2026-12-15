@@ -49,15 +49,17 @@ then gives representability by algebraic spaces.
 * [Stacks Project, Tag 0CHS](https://stacks.math.columbia.edu/tag/0CHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A representable 1-morphism is representable by algebraic spaces.** A 1-morphism of
 categories fibred in groupoids over the big fppf site of `S` which is representable in the sense
@@ -66,17 +68,17 @@ equivalent over `𝒞/V` to a slice — is representable by algebraic spaces in 
 Stacks 02ZW: the representing slice is the category of the scheme it is a slice at, and a scheme
 is an algebraic space. -/
 theorem isRepresentableByAlgebraicSpaces_of_isRepresentableMorphism
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom := by
   refine isRepresentableByAlgebraicSpaces_of_forall_twoFibreProduct B S hS 𝒴 𝒳 f.hom
     fun V y => ?_
   obtain ⟨X, E, hE⟩ := hf V y.toFunctor y.w
   let : Category.{u, u + 1}
-      (TwoFibreProductOver (Over.forget V) 𝒳.val.p 𝒴.val.p y.toFunctor
-        (CatFiberedInGroupoids.homFunctor f)) :=
-    TwoFibreProductOver.instCategory
+      (CategoryTheory.TwoFibreProductOver (Over.forget V) 𝒳.val.p 𝒴.val.p y.toFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :=
+    CategoryTheory.TwoFibreProductOver.instCategory
   have hEeq : E.IsEquivalence :=
     Stacks.RepresentableMorphism.SliceEquivalence.isEquivalence_of_isEquivalenceOver _ X E hE
   have hcomm : (E ⋙ (Over.iteratedSliceEquiv X).functor) ⋙
@@ -84,7 +86,7 @@ theorem isRepresentableByAlgebraicSpaces_of_isRepresentableMorphism
       (twoFibreProduct B S hS 𝒴 (schemeFibredCategory B S hS V) 𝒳 y f.hom).val.p := by
     change E ⋙ (Over.forget X ⋙ Over.forget V) = _
     rw [← Functor.assoc, hE.isCartesianFunctor.comm]
-    exact TwoFibreProductOver.fst_comp_eq
+    exact CategoryTheory.TwoFibreProductOver.fst_comp_eq
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (twoFibreProduct B S hS 𝒴 (schemeFibredCategory B S hS V) 𝒳 y f.hom).isFiberedInGroupoids
     (schemeFibredCategory B S hS X.left).isFiberedInGroupoids
@@ -103,7 +105,7 @@ representable (by schemes, Stacks 02Y7) and affine in the sense of Stacks 04XB i
 algebraic spaces and affine in the sense of Stacks 04XB. -/
 theorem isAffineHom_of_isRepresentableMorphism (f : 𝒳 ⟶ 𝒴)
     (hrep : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
     (haff : Stack.IsAffineHom B S hS f.hom) :
     IsAffineHom B S hS f :=
   ⟨isRepresentableByAlgebraicSpaces_of_isRepresentableMorphism B S hS f.hom hrep, haff⟩
@@ -118,17 +120,17 @@ representable by algebraic spaces. -/
 @[stacks 0CHS "with 0CHQ read literally: representable by schemes and affine in the sense of 04XB"]
 theorem isRepresentableMorphism_comp_isAffineHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) ∧ Stack.IsAffineHom B S hS f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ∧ Stack.IsAffineHom B S hS f.hom)
     (hg : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒴.val.val.p 𝒵.val.val.p
-        (CatFiberedInGroupoids.homFunctor g.hom) ∧ Stack.IsAffineHom B S hS g.hom) :
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ∧ Stack.IsAffineHom B S hS g.hom) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒵.val.val.p
-        (CatFiberedInGroupoids.homFunctor (f ≫ g).hom) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g).hom) ∧
       Stack.IsAffineHom B S hS (f ≫ g).hom :=
   ⟨Stacks.RepresentableMorphism.isRepresentableMorphism_comp 𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids 𝒵.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom) hf.1 hg.1,
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) hf.1 hg.1,
     (isAffineHom_comp B S hS f g (isAffineHom_of_isRepresentableMorphism f hf.1 hf.2)
       (isAffineHom_of_isRepresentableMorphism g hg.1 hg.2)).2⟩
 
@@ -137,3 +139,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

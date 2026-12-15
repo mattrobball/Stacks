@@ -51,13 +51,15 @@ this deduction from two inputs, both supplied here:
 * [Stacks Project, Tag 0A3U](https://stacks.math.columbia.edu/tag/0A3U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigHSite.{u}) {X Y : B.Schemes} (f : X ⟶ Y)
 
@@ -65,18 +67,18 @@ variable (B : BigHSite.{u}) {X Y : B.Schemes} (f : X ⟶ Y)
 map `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,h,*} ∘ a_X⁻¹` of the square of topoi of Stacks 0EW9 is an
 isomorphism. -/
 @[stacks 0EWA]
-public theorem isIso_bigHSmallEtaleBaseChange [IsProper (B.inclusion.map f)] :
+public theorem isIso_bigHSmallEtaleBaseChange [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     IsIso (bigHSmallEtaleBaseChange B f) :=
   isIso_bigHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange B f
     (fun G => smallEtaleInverseImage_isProperFinitePresentationSheaf B X.obj X.property G)
     fun _ _ g g' f' sq =>
-      have : IsProper ((hAssociatedBigEtaleSite B).inclusion.map f) :=
-        ‹IsProper (B.inclusion.map f)›
+      have : AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f) :=
+        ‹AlgebraicGeometry.IsProper (B.inclusion.map f)›
       Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper _ g g' f' sq
 
 /-- **Stacks 0EWA**, as an isomorphism of functors: for `f` proper,
 `a_Y⁻¹ ∘ f_{small,*} ≅ f_{big,h,*} ∘ a_X⁻¹`, by the base change map. -/
-public def bigHSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
+public def bigHSmallEtaleDirectImageIso [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     (hAssociatedBigEtaleSite B).smallPushforward f (Type (u + 1)) ⋙
         (hToSmallEtaleMorphism B Y).inverseImage ≅
       (hToSmallEtaleMorphism B X).inverseImage ⋙
@@ -88,3 +90,4 @@ public def bigHSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
 end AlgebraicGeometry
 
 end
+end Stacks

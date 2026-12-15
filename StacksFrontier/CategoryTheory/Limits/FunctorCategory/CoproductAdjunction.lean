@@ -49,6 +49,7 @@ the coproduct of `L` in `C ⥤ D` and the product of `R` in `D ⥤ C`.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -124,6 +125,7 @@ end Product
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {I : Type w}
   {L : I → (C ⥤ D)} {R : I → (D ⥤ C)} {F : C ⥤ D} {G : D ⥤ C}
@@ -187,8 +189,9 @@ Mathlib's chosen coproduct `∐ L` and product `∏ᶜ R`. -/
 public noncomputable def sigmaPi (adj : ∀ i, L i ⊣ R i)
     [HasColimitsOfShape (Discrete I) D] [HasLimitsOfShape (Discrete I) C] :
     (∐ L) ⊣ (∏ᶜ R) :=
-  ofCofanFan adj (Sigma.ι L) (Pi.π R) (coproductObjIsColimit L) (productObjIsLimit R)
+  ofCofanFan adj (Sigma.ι L) (Pi.π R) (Limits.coproductObjIsColimit L) (Limits.productObjIsLimit R)
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

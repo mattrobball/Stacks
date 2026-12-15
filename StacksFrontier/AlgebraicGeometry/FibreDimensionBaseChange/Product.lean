@@ -71,13 +71,15 @@ a one-point base is a corollary of it, not a further clause of the tag.
 * [Stacks Project, Tag 02FY](https://stacks.math.columbia.edu/tag/02FY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of a topological space is the supremum of its local dimensions. This is
 `TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim` read through the identification of
@@ -109,13 +111,13 @@ private lemma iSup_add_iSup_le_of_ne_bot {I J : Type*} [Nonempty I] [Nonempty J]
 field `k`. At a point `z` of the product `X ×_{Spec k} Y`, the local dimension of the product is
 the sum of the local dimensions of `X` and of `Y` at the two images of `z`. -/
 @[stacks 0B2M "part (1)"]
-theorem topologicalKrullDimAt_pullback (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (z : ↑(pullback f g)) :
-    topologicalKrullDimAt ↑(pullback f g) z =
+theorem topologicalKrullDimAt_pullback (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (z : ↑(Limits.pullback f g)) :
+    topologicalKrullDimAt ↑(Limits.pullback f g) z =
       topologicalKrullDimAt X ((pullback.fst f g) z) +
         topologicalKrullDimAt Y ((pullback.snd f g) z) := by
-  have hflat : IsFlatAt (pullback.snd f g).toLRSHom.toShHom z := Flat.stalkMap _ z
+  have hflat : IsFlatAt (pullback.snd f g).toLRSHom.toShHom z := AlgebraicGeometry.Flat.stalkMap _ z
   have hcomp := topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt
     (pullback.snd f g) g z hflat
   have hfib := topologicalKrullDimAt_fiber_eq_of_isPullback
@@ -128,10 +130,10 @@ theorem topologicalKrullDimAt_pullback (k : Type u) [Field k] {X Y : Scheme.{u}}
 field `k`. The dimension of the product `X ×_{Spec k} Y` is the sum of the dimensions of `X` and
 of `Y`. -/
 @[stacks 0B2M "part (2)", ega "IV 4.1.5"]
-theorem topologicalKrullDim_pullback (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] :
-    topologicalKrullDim ↑(pullback f g) = topologicalKrullDim X + topologicalKrullDim Y := by
+theorem topologicalKrullDim_pullback (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] :
+    topologicalKrullDim ↑(Limits.pullback f g) = topologicalKrullDim X + topologicalKrullDim Y := by
   rw [topologicalKrullDim_eq_iSup_topologicalKrullDimAt,
     topologicalKrullDim_eq_iSup_topologicalKrullDimAt X,
     topologicalKrullDim_eq_iSup_topologicalKrullDimAt Y]
@@ -145,7 +147,7 @@ theorem topologicalKrullDim_pullback (k : Type u) [Field k] {X Y : Scheme.{u}}
     refine iSup_add_iSup_le_of_ne_bot (topologicalKrullDimAt_ne_bot (X := X))
       (topologicalKrullDimAt_ne_bot (X := Y)) fun x y => ?_
     obtain ⟨z, hzX, hzY⟩ :=
-      Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y (Subsingleton.elim _ _)
+      AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y (Subsingleton.elim _ _)
     rw [← hzX, ← hzY, ← topologicalKrullDimAt_pullback k f g z]
     exact le_iSup _ z
 
@@ -160,11 +162,11 @@ Both dimensions are suprema of local dimensions, which agree pointwise along `g'
 of [Stacks, Tag 02FY] in the one-point form
 `AlgebraicGeometry.topologicalKrullDimAt_eq_of_isPullback_of_subsingleton`; the two suprema are
 then equal because `g'` is surjective, being a base change of `g`. -/
-theorem topologicalKrullDim_eq_of_isPullback_of_subsingleton {X' X S' S : Scheme.{u}}
+theorem topologicalKrullDim_eq_of_isPullback_of_subsingleton {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] [Subsingleton S] [Subsingleton S'] [Surjective g] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [Subsingleton S] [Subsingleton S'] [AlgebraicGeometry.Surjective g] :
     topologicalKrullDim X' = topologicalKrullDim X := by
-  have hg' : Surjective g' := MorphismProperty.of_isPullback hsq.flip ‹Surjective g›
+  have hg' : AlgebraicGeometry.Surjective g' := MorphismProperty.of_isPullback hsq.flip ‹AlgebraicGeometry.Surjective g›
   rw [topologicalKrullDim_eq_iSup_topologicalKrullDimAt X',
     topologicalKrullDim_eq_iSup_topologicalKrullDimAt X]
   refine le_antisymm (iSup_le fun x' => ?_) (iSup_le fun x => ?_)
@@ -181,11 +183,12 @@ the same dimension as `X`.
 This is the form in which part (1) of [Stacks, Tag 02FY] is used to reduce a dimension count
 over `k` to the same count over a bigger field. -/
 theorem topologicalKrullDim_pullback_spec_algebraMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    topologicalKrullDim ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) =
+    [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    topologicalKrullDim ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) =
       topologicalKrullDim X :=
   topologicalKrullDim_eq_of_isPullback_of_subsingleton (IsPullback.of_hasPullback _ _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

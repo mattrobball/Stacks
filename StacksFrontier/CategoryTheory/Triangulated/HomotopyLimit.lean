@@ -50,16 +50,18 @@ facts about a pre-triangulated category, so `Pretriangulated D` suffices.
 * [Stacks, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- An object `K` of a pre-triangulated category `D` is a **derived limit**, or **homotopy
 limit**, of an inverse system `F : ℕᵒᵖ ⥤ D` of objects of `D` whose objects have a product —
@@ -71,16 +73,17 @@ is why this is a predicate and not a construction. -/
 @[stacks 08TC]
 public def IsDerivedLimit (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] (K : D) : Prop :=
   ∃ (p : K ⟶ ∏ᶜ fun n : ℕ => F.obj ⟨n⟩) (δ : (∏ᶜ fun n : ℕ => F.obj ⟨n⟩) ⟶ K⟦(1 : ℤ)⟧),
-    Triangle.mk p (Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
-      Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op) δ ∈
+    CategoryTheory.Pretriangulated.Triangle.mk p (Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
+      Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ n)).op) δ ∈
       distTriang D
 
 /-- An inverse system `F : ℕᵒᵖ ⥤ D` of objects of a pre-triangulated category whose objects have
 a product has a derived limit. -/
 theorem exists_isDerivedLimit (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] :
     ∃ K : D, IsDerivedLimit F K :=
-  distinguished_cocone_triangle₁ _
+  CategoryTheory.Pretriangulated.distinguished_cocone_triangle₁ _
 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

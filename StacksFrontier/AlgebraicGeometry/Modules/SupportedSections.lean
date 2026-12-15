@@ -44,14 +44,16 @@ of them is needed here.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace TopCat
-open AlgebraicGeometry.SheafOfModules (supportedSections)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSections)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The presheaf of modules underlying a sheaf of modules on a scheme, retyped over the structure
 presheaf of commutative rings. This is the spelling under which the scalar action on stalks, and
@@ -121,3 +123,4 @@ public lemma mem_supportedSectionsSubmodule_iff_mem_supportedSections (Z : Set X
       ⟨F.val.presheaf, F.isSheaf⟩ (op U) s).symm
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

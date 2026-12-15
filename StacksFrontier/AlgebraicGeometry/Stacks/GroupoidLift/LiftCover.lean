@@ -38,21 +38,23 @@ when only the inertia of `𝒳` is locally of finite presentation
 (`AlgebraicGeometry.Stack.GroupoidLift.arrowSpacesLocallyOfFinitePresentation_of_inertia`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 open StackChart
 
@@ -69,7 +71,7 @@ private theorem isHomLift_map_comp_of_isHomLift_id {c' : BigFppfOver B S hS}
 
 /-- A map `Spec C → Spec Γ(c')` followed by `Spec Γ(c') → c' → T'` is the structure map of `C`. -/
 private theorem specOverMap_comp_sectionsHom_comp {c' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (g : sectionsAlg c' k ⟶ C) :
     (specOverMap g ≫ sectionsHom c' k) ≫ k = specOverToBase C := by
   rw [Category.assoc, sectionsHom_comp, specOverMap_comp_toBase]
@@ -77,9 +79,9 @@ private theorem specOverMap_comp_sectionsHom_comp {c' : BigFppfOver B S hS}
 /-- For a flat surjective finitely presented `k : c' → T'`, `Γ(c')` is finitely presented over
 `Γ(T')`. -/
 private theorem finitePresentation_of_chart {c' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
-    [Flat ((BigFppfOver.toScheme B S hS).map k)] [Surjective ((BigFppfOver.toScheme B S hS).map k)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)] [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)] :
     Algebra.FinitePresentation (ringOf B S hS T') (sectionsAlg c' k).obj :=
   finitePresentation_of_specOverToBase _ (by
     rw [← sectionsHom_comp c' k, Functor.map_comp]; infer_instance)
@@ -87,12 +89,12 @@ private theorem finitePresentation_of_chart {c' : BigFppfOver B S hS}
 /-- If `f₁ : Γ(c') ⟶ C` is an étale surjective cover of the chart of a flat surjective finitely
 presented `k : c' → T'`, then `C` is faithfully flat and finitely presented over `Γ(T')`. -/
 private theorem faithfullyFlat_finitePresentation_of_chart {c' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')] (k : c' ⟶ T')
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (f₁ : sectionsAlg c' k ⟶ C)
-    [Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f₁))]
-    [Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f₁))]
-    [Flat ((BigFppfOver.toScheme B S hS).map k)] [Surjective ((BigFppfOver.toScheme B S hS).map k)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)] :
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f₁))]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f₁))]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)] [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)] :
     Module.FaithfullyFlat (ringOf B S hS T') C.obj ∧
       Algebra.FinitePresentation (ringOf B S hS T') C.obj := by
   have h : specOverToBase C = (specOverMap f₁ ≫ sectionsHom c' k) ≫ k :=
@@ -111,14 +113,14 @@ The finiteness used is that of the space of arrows of a chart whose two objects 
 `Spec (P ⊗ P)` are isomorphic (`harr`). -/
 theorem exists_hom_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (harr : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
-    {T c c' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
+    {T c c' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
     (i : T ⟶ T') (hi : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k))
+    (hks : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k))
+    (hkp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
     {x y y' z₁ z₂ : 𝒳.val.obj} (hx : 𝒳.val.p.obj x = T) (α : y ⟶ x)
     (hα : 𝒳.val.p.IsHomLift j α) (β : y ⟶ y') (hβ : 𝒳.val.p.IsHomLift l β)
     (φ₁ : x ⟶ z₁) (hφ₁ : 𝒳.val.p.IsHomLift i φ₁) (φ₂ : x ⟶ z₂) (hφ₂ : 𝒳.val.p.IsHomLift i φ₂)
@@ -136,8 +138,8 @@ theorem exists_hom_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 
   have hz₁ : 𝒳.val.p.obj z₁ = T' := @IsHomLift.codomain_eq _ _ _ _ 𝒳.val.p _ _ _ _ i φ₁ hφ₁
   have hz₂ : 𝒳.val.p.obj z₂ = T' := @IsHomLift.codomain_eq _ _ _ _ 𝒳.val.p _ _ _ _ i φ₂ hφ₂
   -- the lift `y'` as a chart
-  let E := Functor.twoYonedaEvaluation 𝒳.val.p c'
-  let : E.IsEquivalence := Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property c'
+  let E := CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p c'
+  let : E.IsEquivalence := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property c'
   let aB := E.objPreimage ⟨y', hy'⟩
   let e := E.objObjPreimageIso ⟨y', hy'⟩
   let a : schemeFibredCategory B S hS c' ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom aB
@@ -268,14 +270,14 @@ theorem exists_hom_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
-    {T c c' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
+    {T c c' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
     (i : T ⟶ T') (hi : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k))
+    (hks : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k))
+    (hkp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
     {x y y' z₁ z₂ : 𝒳.val.obj} (hx : 𝒳.val.p.obj x = T) (α : y ⟶ x)
     (hα : 𝒳.val.p.IsHomLift j α) (β : y ⟶ y') (hβ : 𝒳.val.p.IsHomLift l β)
     (φ₁ : x ⟶ z₁) (hφ₁ : 𝒳.val.p.IsHomLift i φ₁) (φ₂ : x ⟶ z₂) (hφ₂ : 𝒳.val.p.IsHomLift i φ₂)
@@ -433,9 +435,9 @@ lift `x ⟶ z` over `T'`, and its pullback to `c'` is identified with `y'` by
 `AlgebraicGeometry.Stack.GroupoidLift.exists_hom_of_cover` over the base `c'`. -/
 theorem exists_lift_of_chartLift_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (harr : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
-    {T c c' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
+    {T c c' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
     (i : T ⟶ T') (hI : kerIdeal i ^ 2 = ⊥)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
     (hl : Deformation.Artin.IsDeformationSituation
@@ -448,9 +450,9 @@ theorem exists_lift_of_chartLift_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S h
     {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
     (u : P.obj →ₐ[ringOf B S hS T'] (descNerve T' hC 0).obj)
     (ν : specOver (descNerve T' hC 0) ⟶ c')
-    (hνf : Flat ((BigFppfOver.toScheme B S hS).map ν))
-    (hνs : Surjective ((BigFppfOver.toScheme B S hS).map ν))
-    (hνp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ν))
+    (hνf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ν))
+    (hνs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ν))
+    (hνp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ν))
     (hbm : ν ≫ k = specOverMap (baseMap B.aleph0_lt_cutoff hC hA) ≫
       specOverToBase (T' := T') (baseAlg (κ := B.cutoff) hA))
     (μ : specOver (red (kerIdeal i) (descNerve T' hC 0)) ⟶ c)
@@ -542,17 +544,17 @@ The finiteness used is that of the space of arrows of a chart whose two objects 
 `Spec (P ⊗ P)` are isomorphic (`harr`). -/
 theorem exists_lift_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (harr : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
-    {T c c' c'' c₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
+    {T c c' c'' c₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
     (i : T ⟶ T') (hi : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
     (hl : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map l).appTop.hom)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k))
+    (hks : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k))
+    (hkp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
     (k₁ k₂ : c'' ⟶ c') (hpb₂ : IsPullback k₁ k₂ k k) (j₂ : c₂ ⟶ T) (l₂ : c₂ ⟶ c'')
     (hpb₃ : IsPullback j₂ l₂ i (k₁ ≫ k)) (h₁ h₂ : c₂ ⟶ c) (hh₁ : h₁ ≫ l = l₂ ≫ k₁)
     (hh₂ : h₂ ≫ l = l₂ ≫ k₂) (hh₁j : h₁ ≫ j = j₂) (hh₂j : h₂ ≫ j = j₂)
@@ -573,8 +575,8 @@ theorem exists_lift_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS
   have hp := 𝒳.isFiberedInGroupoids
   have hy' : 𝒳.val.p.obj y' = c' := @IsHomLift.codomain_eq _ _ _ _ 𝒳.val.p _ _ _ _ l β hβ
   -- the lift `y'` as a chart
-  let E := Functor.twoYonedaEvaluation 𝒳.val.p c'
-  let : E.IsEquivalence := Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property c'
+  let E := CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p c'
+  let : E.IsEquivalence := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property c'
   let aB := E.objPreimage ⟨y', hy'⟩
   let e := E.objObjPreimageIso ⟨y', hy'⟩
   let a : schemeFibredCategory B S hS c' ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom aB
@@ -723,14 +725,14 @@ theorem exists_lift_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS
   -- the lifting step
   obtain ⟨x', ζ, φe, hζl, hφel, hcφ⟩ := exists_lift_of_chartLift hA hC (kerIdeal i) hI hst b hb sV
     tV hsV htV hxb u cm hc εbar hε' hom hrq
-  have hνf : Flat ((BigFppfOver.toScheme B S hS).map ν) := by
-    change Flat ((BigFppfOver.toScheme B S hS).map (specOverMap (SmallAlg.homMk u) ≫ ι))
+  have hνf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ν) := by
+    change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (specOverMap (SmallAlg.homMk u) ≫ ι))
     rw [hu, Functor.map_comp]; infer_instance
-  have hνs : Surjective ((BigFppfOver.toScheme B S hS).map ν) := by
-    change Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap (SmallAlg.homMk u) ≫ ι))
+  have hνs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ν) := by
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap (SmallAlg.homMk u) ≫ ι))
     rw [hu, Functor.map_comp]; infer_instance
-  have hνp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ν) := by
-    change LocallyOfFinitePresentation
+  have hνp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ν) := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (specOverMap (SmallAlg.homMk u) ≫ ι))
     rw [hu, Functor.map_comp]; infer_instance
   exact exists_lift_of_chartLift_of_cover h𝒳 harr i hI j l k hpb hl hA φT
@@ -748,17 +750,17 @@ theorem exists_lift_of_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
-    {T c c' c'' c₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
+    {T c c' c'' c₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c')]
     (i : T ⟶ T') (hi : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map i).appTop.hom)
     (j : c ⟶ T) (l : c ⟶ c') (k : c' ⟶ T') (hpb : IsPullback j l i k)
     (hl : Deformation.Artin.IsDeformationSituation
       ((BigFppfOver.toScheme B S hS).map l).appTop.hom)
-    (hkf : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hks : Surjective ((BigFppfOver.toScheme B S hS).map k))
-    (hkp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k))
+    (hks : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k))
+    (hkp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
     (k₁ k₂ : c'' ⟶ c') (hpb₂ : IsPullback k₁ k₂ k k) (j₂ : c₂ ⟶ T) (l₂ : c₂ ⟶ c'')
     (hpb₃ : IsPullback j₂ l₂ i (k₁ ≫ k)) (h₁ h₂ : c₂ ⟶ c) (hh₁ : h₁ ≫ l = l₂ ≫ k₁)
     (hh₂ : h₂ ≫ l = l₂ ≫ k₂) (hh₁j : h₁ ≫ j = j₂) (hh₂j : h₂ ≫ j = j₂)
@@ -780,3 +782,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

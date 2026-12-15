@@ -69,9 +69,10 @@ inside the composite.
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,9 +87,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 the direct system of [Stacks, Tag 01YB] on the chart's scheme.**  A morphism `ℐᵏ𝒢|_A ⟶ ℱ|_A` of
 the restrictions to the slice of the small étale site of `X` at an étale scheme chart `A` is the
 same thing as a morphism `Iᵏ · 𝒢|_A ⟶ ℱ|_A` of modules on the chart's scheme. -/
-def chartIdealPowHomEquiv (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite) (k : ℕ)
-    (hIGq : (idealPowModule I k G).IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :
+def chartIdealPowHomEquiv (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (k : ℕ)
+    (hIGq : (SheafOfModules.IsQuasicoherentOnSite (idealPowModule I k G))) (A : SmallEtale B S hS X.obj) :
     ((idealPowModule I k G).over A ⟶ F.over A) ≃
       (Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
           (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
@@ -102,8 +103,8 @@ def chartIdealPowHomEquiv (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
 /-- **The inverse of `AlgebraicGeometry.Space.chartIdealPowHomEquiv` is
 `AlgebraicGeometry.Space.chartAlpha`.** -/
 theorem chartIdealPowHomEquiv_symm_apply (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj) (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hFq : F.IsQuasicoherentOnSite) (hG : IsCoherent B S hS X.obj X.property G)
+    (hN : IsNoetherian B S hS hZ X.obj) (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : IsCoherent B S hS X.obj X.property G)
     (A : SmallEtale B S hS X.obj) (k : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
         (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
@@ -124,8 +125,8 @@ theorem chartIdealPowHomEquiv_symm_apply (hZ : B.Contains (⊤_ Scheme.{u}))
 restrictions to the slice of the small étale site of `X` at an étale scheme chart comes from a
 unique morphism `Iᵏ · 𝒢|_A ⟶ ℱ|_A` on the chart's scheme. -/
 theorem bijective_chartAlpha (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj) (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hFq : F.IsQuasicoherentOnSite) (hG : IsCoherent B S hS X.obj X.property G)
+    (hN : IsNoetherian B S hS hZ X.obj) (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : IsCoherent B S hS X.obj X.property G)
     (A : SmallEtale B S hS X.obj) (k : ℕ) :
     Function.Bijective (chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k) :=
   have hfun : chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k =
@@ -139,3 +140,4 @@ theorem bijective_chartAlpha (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

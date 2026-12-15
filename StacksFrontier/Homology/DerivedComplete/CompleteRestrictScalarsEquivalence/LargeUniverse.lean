@@ -15,9 +15,10 @@ universe `max uA uB v`, the case of derived complete modules and of complexes wi
 terms, and the reduction lemmas to quotient rings of small cardinality.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -31,11 +32,11 @@ open scoped ZeroObject
 
 universe u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 open scoped ModuleCat.Algebra
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 open scoped ChangeOfRings
 
@@ -205,7 +206,7 @@ private theorem exists_restrictScalars_derivedAdjunction_isIso_counit
   let : PreservesFiniteColimits L := inferInstance
   let : PreservesFiniteLimits L := preservesFiniteLimits_extendScalars_of_flat A B
     (algebraMap A B) (RingHom.flat_algebraMap_iff.mpr hflat)
-  let adj₁ := adj.mapDerivedCategory
+  let adj₁ := (CategoryTheory.Adjunction.mapDerivedCategory adj)
   obtain ⟨G, ⟨adj₂⟩⟩ := exists_restrictScalars_derivedAdjunction.{uA, uB, v}
     A B (algebraMap A B)
   have hε (K : DerivedCategory (ModuleCat.{max uA uB v} A))
@@ -672,3 +673,4 @@ private theorem bijective_quotientMap_quotient
 end CompleteRestrictScalarsEquivalence
 
 end
+end Stacks

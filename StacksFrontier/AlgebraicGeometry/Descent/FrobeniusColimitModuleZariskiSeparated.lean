@@ -65,16 +65,18 @@ slices of a site rather than along a covering family.
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 section Precoverage
@@ -89,7 +91,7 @@ theorem ofArrows_toScheme_mem_zariskiPrecoverage {f : ∀ i, X i ⟶ U}
     (hf : Presieve.ofArrows X f ∈ (BigHOver.zariskiPrecoverage B S hS).coverings U) :
     Presieve.ofArrows (fun i ↦ (BigHOver.toScheme B S hS).obj (X i))
         (fun i ↦ (BigHOver.toScheme B S hS).map (f i)) ∈
-      Scheme.zariskiPrecoverage.{u} ((BigHOver.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} ((BigHOver.toScheme B S hS).obj U) := by
   rw [BigHOver.zariskiPrecoverage_eq_comap] at hf
   simpa [Presieve.map_ofArrows] using hf
 
@@ -97,14 +99,14 @@ theorem ofArrows_toScheme_mem_zariskiPrecoverage {f : ∀ i, X i ⟶ U}
 schemes. -/
 theorem isOpenImmersion_of_mem_bigHOver_zariskiPrecoverage {f : ∀ i, X i ⟶ U}
     (hf : Presieve.ofArrows X f ∈ (BigHOver.zariskiPrecoverage B S hS).coverings U) (i : ι) :
-    IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
+    AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
   Stacks.Descent.isOpenImmersion_of_mem_zariskiPrecoverage
     (ofArrows_toScheme_mem_zariskiPrecoverage B S hS hf) i
 
 /-- The images of a Zariski family of the big h category over `S` cover the underlying scheme of
 the base. -/
 theorem iSup_opensRange_eq_top_of_mem_bigHOver_zariskiPrecoverage {f : ∀ i, X i ⟶ U}
-    [∀ i, IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i))]
+    [∀ i, AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i))]
     (hf : Presieve.ofArrows X f ∈ (BigHOver.zariskiPrecoverage B S hS).coverings U) :
     ⨆ i, ((BigHOver.toScheme B S hS).map (f i)).opensRange = ⊤ :=
   Stacks.Descent.iSup_opensRange_eq_top_of_mem_zariskiPrecoverage
@@ -132,7 +134,7 @@ theorem faithful_toDescentData_frobeniusColimitModulePseudofunctor {ι : Type t}
     (hf : Presieve.ofArrows X f ∈ (BigHOver.zariskiPrecoverage B S hS).coverings U) :
     ((frobeniusColimitModulePseudofunctor B S hS p hpS).toDescentData f).Faithful where
   map_injective {_M _N φ ψ} h := by
-    have : ∀ i, IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
+    have : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map (f i)) :=
       isOpenImmersion_of_mem_bigHOver_zariskiPrecoverage B S hS hf
     exact frobeniusColimitPullback_map_injective_of_openImmersion p
       ((BigHOver.toScheme B S hS).obj U) (isInCharacteristic_bigHOver B S hS p hpS U)
@@ -144,3 +146,4 @@ theorem faithful_toDescentData_frobeniusColimitModulePseudofunctor {ι : Type t}
 end AlgebraicGeometry
 
 end
+end Stacks

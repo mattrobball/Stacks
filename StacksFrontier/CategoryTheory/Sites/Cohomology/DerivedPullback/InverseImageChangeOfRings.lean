@@ -286,7 +286,7 @@ continuous `f.u` the functor `f⁻¹` need not be left exact.
 **No declaration in either tree concludes this**; see the implementation notes for what the
 04JC port does and does not give. -/
 def InverseImagePreservesShortExact (f : AlgebraicGeometry.RingedToposSiteHom X Y) : Prop :=
-  f.u.IsMorphismOfSites Y.J X.J →
+  (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) →
     ∀ T : ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)),
       T.ShortExact → (T.map (auxHomG f).pullbackTopos).ShortExact
 
@@ -398,7 +398,7 @@ two**: the flatness input is now consumed universally quantified rather than at 
 is no longer a statement about flatness at all — it is pure 04JC infrastructure, independent of
 Stacks 05VD and of the filteredness condition 05VD is blocked on. -/
 theorem kFlat_pullbackComplex_of_univ (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlatUniv.{u})
     (hg : InverseImagePreservesShortExact f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)

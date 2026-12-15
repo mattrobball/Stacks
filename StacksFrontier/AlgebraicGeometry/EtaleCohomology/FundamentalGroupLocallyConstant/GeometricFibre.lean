@@ -29,14 +29,16 @@ consumers comparing the fibres of two sheaves (for instance of a sheaf and of it
 along a finite étale cover, through Tag 0BND (3)) need the explicit composite recorded here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 open scoped FintypeCatDiscrete ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
 
@@ -49,7 +51,7 @@ def geometricFibreSetEquivalence :
       (ContinuousGSet.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
   (finiteLocallyConstantFiniteEtaleEquivalence B X).trans
     ((finiteEtaleEquivalenceOfIsGaloisCategory X.obj x).trans
-      ((contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)).trans
+      ((CategoryTheory.contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)).trans
         finiteContinuousGSetEquivalence.symm))
 
 /-- **Tag 0DV5 (2), built from the explicit form of part (1).** The finite locally constant
@@ -59,7 +61,7 @@ representing its underlying sheaf of sets. -/
 def geometricFibreAbelianEquivalence :
     (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
         (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-      (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
         (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
   finiteLocallyConstantAbelianEquivalenceOfSetEquivalence
     (SmallEtale.topology B X.obj X.property) (EtaleFundamentalGroup X.obj x)
@@ -70,7 +72,7 @@ instance additive_geometricFibreAbelianEquivalence :
     (geometricFibreAbelianEquivalence B X x).functor.Additive := by
   set e := geometricFibreAbelianEquivalence B X x
   let : HasZeroObject
-      (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
         (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
     ⟨⟨e.functor.obj 0, isZero_equivalence_functor_obj e (isZero_zero _)⟩⟩
   let : e.functor.PreservesZeroMorphisms :=
@@ -121,10 +123,10 @@ theorem geometricFibreSetEquiv_naturality
 
 section TrivialCover
 
-variable {Y : Scheme.{u}} (y : GeometricPoint Y) (ι : Type u) [Finite ι]
+variable {Y : AlgebraicGeometry.Scheme.{u}} (y : GeometricPoint Y) (ι : Type u) [Finite ι]
 
 /-- The identity of `Y`, as a finite étale cover of `Y`: the terminal cover. -/
-abbrev terminalCover (Y : Scheme.{u}) : FiniteEtaleOver Y :=
+abbrev terminalCover (Y : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver Y :=
   MorphismProperty.Over.mk ⊤ (𝟙 Y) (MorphismProperty.id_mem _ _)
 
 /-- The trivial cover `∐_{i : ι} Y ⟶ Y`, the disjoint union of copies of the terminal cover. -/
@@ -179,3 +181,4 @@ end TrivialCover
 end AlgebraicGeometry
 
 end
+end Stacks

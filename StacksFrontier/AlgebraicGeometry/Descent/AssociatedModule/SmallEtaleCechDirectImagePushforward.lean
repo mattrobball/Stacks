@@ -42,15 +42,17 @@ the morphism of small étale ringed sites of [Stacks, Tag 070R] (2).
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Base change along the structure morphism of `U` is continuous for the small étale topologies
@@ -166,3 +168,4 @@ public def directImageIsoPushforward :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

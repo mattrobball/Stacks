@@ -36,15 +36,17 @@ pullback squares gives gluing isomorphisms satisfying the cocycle condition.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {ι' : Type w}
 variable {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable {X' : ι' → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -84,30 +86,30 @@ private abbrev newStructure (i : ι') :
 over `T`. -/
 private def componentProjection (i : ι') :
     (Over.map g).obj (newComponent f f' hT hX α gᵢ D i) ⟶ oldComponent f hT hX α D i :=
-  overStructureProjection (f (α i)) (f' i) g (gᵢ i) (comm i) (D.obj (α i))
+  CategoryTheory.overStructureProjection (f (α i)) (f' i) g (gᵢ i) (comm i) (D.obj (α i))
     (pulledComponent f hT hX α gᵢ D i) (pullback.fst (D.obj (α i)).hom (gᵢ i))
     (IsPullback.of_hasPullback (D.obj (α i)).hom (gᵢ i)).flip
 
 /-- The component of the morphism of families, as a map of spaces over `T`. -/
 def baseProjection (i : ι') :
     (Over.map g).obj (Over.mk (f' i)) ⟶ Over.mk (f (α i)) :=
-  overStructureBase (f (α i)) (f' i) g (gᵢ i) (comm i)
+  CategoryTheory.overStructureBase (f (α i)) (f' i) g (gᵢ i) (comm i)
 
 /-- The component pullback square, as a base-change square for the structure maps. -/
 private def componentLift (i : ι') :
-    BaseChangeSquare (Over.map g) (oldStructure f hT hX α D i)
+    CategoryTheory.BaseChangeSquare (Over.map g) (oldStructure f hT hX α D i)
       (newStructure f f' hT hX α gᵢ D i)
       (componentProjection f f' hT hX α g gᵢ comm D i) (baseProjection f f' α g gᵢ comm i) :=
-  overBaseChangeSquare (f (α i)) (f' i) g (gᵢ i) (comm i) (D.obj (α i))
+  CategoryTheory.overBaseChangeSquare (f (α i)) (f' i) g (gᵢ i) (comm i) (D.obj (α i))
     (pulledComponent f hT hX α gᵢ D i) (pullback.fst (D.obj (α i)).hom (gᵢ i))
     (IsPullback.of_hasPullback (D.obj (α i)).hom (gᵢ i)).flip
 
 /-- The move operation of the pulled-back datum: the base change of the move operation of the
 original datum, reindexed along the map of index types. -/
 private def pulledTransport :
-    FamilyTransport (newComponent f f' hT hX α gᵢ D) (newBase f')
+    CategoryTheory.FamilyTransport (newComponent f f' hT hX α gᵢ D) (newBase f')
       (newStructure f f' hT hX α gᵢ D) :=
-  FamilyTransport.baseChange (componentLift f f' hT hX α g gᵢ comm D) (D.transport.comap α)
+  CategoryTheory.FamilyTransport.baseChange (componentLift f f' hT hX α g gᵢ comm D) (D.transport.comap α)
 
 /-- The comparison of the source of the new gluing isomorphism with the source of the old
 one. -/
@@ -138,7 +140,7 @@ private def pulledDatum : DescentData f' hT' hX' where
     (D.obj_isAlgebraicSpace (α i)) (hX' i) (hX (α i))
   gluing i j := (pulledTransport f f' hT hX α g gᵢ comm D).gluing i j
   cocycle i j k :=
-    FamilyTransport.gluing_cocycle (pulledTransport f f' hT hX α g gᵢ comm D) i j k
+    CategoryTheory.FamilyTransport.gluing_cocycle (pulledTransport f f' hT hX α g gᵢ comm D) i j k
 
 /-- A descent datum whose components and gluing isomorphisms are the pullbacks of those of `D`
 along a morphism of families of algebraic spaces. -/
@@ -267,9 +269,9 @@ public def pullbackDatum (g : T' ⟶ T) (comm : ∀ i, gᵢ i ≫ f (α i) = f' 
       ((pulledDatum f f' hT hX hT' hX' α g gᵢ comm D).gluing i j).hom.left.left ≫
         eqToHom rfl ≫ (targetMapCore f f' hT hX α g gᵢ comm D i j).left ≫ eqToHom rfl
     simp only [eqToHom_refl, Category.id_comp]
-    have h := FamilyTransport.baseChange_gluing
+    have h := CategoryTheory.FamilyTransport.baseChange_gluing
       (componentLift f f' hT hX α g gᵢ comm D) (D.transport.comap α) i j
-    rw [FamilyTransport.comap_gluing, DescentData.transport_gluing] at h
+    rw [CategoryTheory.FamilyTransport.comap_gluing, DescentData.transport_gluing] at h
     have h' := congrArg Over.Hom.left h.symm
     simpa only [sourceMapCore, targetMapCore, pulledDatum, pulledTransport, newComponent,
       newBase, oldComponent, oldBase, Over.comp_left, Over.map_map_left, Category.id_comp,
@@ -278,3 +280,4 @@ public def pullbackDatum (g : T' ⟶ T) (comm : ∀ i, gᵢ i ≫ f (α i) = f' 
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

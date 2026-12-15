@@ -52,15 +52,17 @@ by name.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace Comma
+open scoped _root_.CategoryTheory.Comma
 
 variable {A : Type u₁} [Category.{v₁} A] {Bb : Type u₂} [Category.{v₂} Bb]
     {T : Type u₃} [Category.{v₃} T] {L : A ⥤ T} {R : Bb ⥤ T}
@@ -73,6 +75,7 @@ theorem isIso_of_isIso_left_right {X Y : Comma L R} (e : X ⟶ Y) [IsIso e.left]
 end Comma
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {E : Type u₁} [Category.{v₁} E] {A : Type u₂} [Category.{v₂} A]
     {Bb : Type u₃} [Category.{v₃} Bb] {T : Type u₄} [Category.{v₄} T]
@@ -136,7 +139,7 @@ theorem isIso_toCommaPullbackAdjunctionRestrict_counit_app [HasPullbacks E]
     exact Comma.isIso_of_isIso_left_right _
   have : IsIso (iQ.map ((toCommaPullbackAdjunctionRestrict adjF adjG adjL adjR adjN cF cG pFmid
       eN pG hpF hpG αIso hα hr hs hKnat ffE ffQ cq hcq comm₁ comm₂).counit.app t)) := by
-    rw [toCommaPullbackAdjunctionRestrict, map_restrictFullyFaithful_counit_app]
+    rw [toCommaPullbackAdjunctionRestrict, Adjunction.map_restrictFullyFaithful_counit_app]
     infer_instance
   exact ffQ.isIso_of_isIso_map _
 
@@ -206,10 +209,10 @@ right adjoints. -/
 theorem isIso_counit_app_of_isIso_counit_app {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {Lf : C ⥤ D} {Rf : D ⥤ C} (adj₁ adj₂ : Lf ⊣ Rf) (Y : D)
     (h : IsIso (adj₁.counit.app Y)) : IsIso (adj₂.counit.app Y) := by
-  have e := congrArg (fun α => NatTrans.app α Y) (rightAdjointUniq_hom_counit adj₁ adj₂)
+  have e := congrArg (fun α => NatTrans.app α Y) (Adjunction.rightAdjointUniq_hom_counit adj₁ adj₂)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app] at e
   rw [← e] at h
-  exact IsIso.of_isIso_comp_left (Lf.map ((rightAdjointUniq adj₁ adj₂).hom.app Y))
+  exact IsIso.of_isIso_comp_left (Lf.map ((Adjunction.rightAdjointUniq adj₁ adj₂).hom.app Y))
     (adj₂.counit.app Y)
 
 /-- An adjunction whose counit is invertible and whose left adjoint reflects isomorphisms has an
@@ -279,8 +282,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- The glueing square `V ⟶ Y`, `V ⟶ U`, `U ⟶ X`, `Y ⟶ X` is cartesian in the category of
@@ -291,7 +295,7 @@ theorem isPullback_glueingSquare :
     (show IsPullback ((ObjectProperty.ι _).map D.overlapRestriction)
       ((ObjectProperty.ι _).map D.openImmersionOver) ((ObjectProperty.ι _).map D.openImmersion)
       ((ObjectProperty.ι _).map D.ambientMorphism) from
-      Subfunctor.isPullback_preimage D.f D.U)).flip
+      CategoryTheory.Subfunctor.isPullback_preimage D.f D.U)).flip
 
 /-- The morphism `j : U ⟶ X` is an open immersion of algebraic spaces. -/
 theorem isOpenImmersion_openImmersion : IsOpenImmersion B S hS D.openImmersion.hom :=
@@ -349,7 +353,7 @@ instance isIso_modulePullback_map_unit_openImmersionOver
 /-- For a quasi-coherent `𝒪_Y`-module `G`, the base change map `j^*f_*G ⟶ (f|_V)_*(G|_V)` of the
 glueing square is an isomorphism. -/
 theorem testH1 (G : Modules.{u, u} B S hS D.spaceY.obj
-    D.spaceY.property) (hG : G.IsQuasicoherentOnSite) :
+    D.spaceY.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((moduleBaseChangeMap D.ambientMorphism D.openImmersion
       D.overlapRestriction D.openImmersionOver D.isPullback_glueingSquare.w).app ((𝟭 _).obj G)) :=
   isIso_moduleBaseChangeMap_app_of_isFlat D.isPullback_glueingSquare D.quasiCompact_f
@@ -358,7 +362,7 @@ theorem testH1 (G : Modules.{u, u} B S hS D.spaceY.obj
 /-- For a quasi-coherent `𝒪_Y`-module `G`, the base change map of the glueing square at the
 module `j'_*(G|_V)` is an isomorphism. -/
 theorem testH2 (G : Modules.{u, u} B S hS D.spaceY.obj
-    D.spaceY.property) (hG : G.IsQuasicoherentOnSite) :
+    D.spaceY.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((moduleBaseChangeMap D.ambientMorphism D.openImmersion
       D.overlapRestriction D.openImmersionOver D.isPullback_glueingSquare.w).app
         ((modulePullback B S hS D.openImmersionOver ⋙
@@ -375,11 +379,11 @@ theorem testH2 (G : Modules.{u, u} B S hS D.spaceY.obj
 immersion `j` (Stacks 073K in degree zero, for the quasi-coherent modules `G` and `j'_*(G|_V)`)
 it is `(f|_V)_*` of the restriction of that unit to `V`, which is invertible. -/
 theorem isIso_modulePullback_openImmersion_map_pushforward_unit
-    (G : Modules.{u, u} B S hS D.spaceY.obj D.spaceY.property) (hG : G.IsQuasicoherentOnSite) :
+    (G : Modules.{u, u} B S hS D.spaceY.obj D.spaceY.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((modulePushforward B S hS D.ambientMorphism ⋙
       modulePullback B S hS D.openImmersion).map
         ((modulePullbackAdjunction B S hS D.openImmersionOver).unit.app G)) :=
-  isIso_map_of_natTrans (modulePushforward B S hS D.ambientMorphism ⋙
+  CategoryTheory.isIso_map_of_natTrans (modulePushforward B S hS D.ambientMorphism ⋙
       modulePullback B S hS D.openImmersion) (modulePullback B S hS D.openImmersionOver)
       (modulePushforward B S hS D.overlapRestriction)
       (moduleBaseChangeMap D.ambientMorphism D.openImmersion
@@ -391,9 +395,9 @@ theorem isIso_modulePullback_openImmersion_map_pushforward_unit
 
 /-- **The restriction to `U` of the second canonical map of Stacks 0AEX is invertible.** -/
 theorem isIso_modulePullback_openImmersion_map_ambientOverlapMap (t : D.moduleGlueingComma)
-    (ht : t.right.IsQuasicoherentOnSite) :
+    (ht : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
     IsIso ((modulePullback B S hS D.openImmersion).map (D.ambientOverlapMap.app t)) := by
-  have h1 := isIso_map_whiskerRight_whiskerLeft_app
+  have h1 := CategoryTheory.isIso_map_whiskerRight_whiskerLeft_app
       (Comma.snd (modulePullback B S hS D.overlapRestriction)
         (modulePullback B S hS D.openImmersionOver))
       (modulePullbackAdjunction B S hS D.openImmersionOver).unit
@@ -403,7 +407,7 @@ theorem isIso_modulePullback_openImmersion_map_ambientOverlapMap (t : D.moduleGl
       (Comma.snd (modulePullback B S hS D.overlapRestriction)
         (modulePullback B S hS D.openImmersionOver) ⋙ modulePullback B S hS D.openImmersionOver)
       (modulePushforwardCompIso B S hS D.openImmersionOver D.ambientMorphism)).app t).isIso_hom
-  exact isIso_map_comp_app D.ambientOverlapMap_eq (modulePullback B S hS D.openImmersion) t
+  exact CategoryTheory.isIso_map_comp_app D.ambientOverlapMap_eq (modulePullback B S hS D.openImmersion) t
     h1 h2
 
 /-- **Stacks 0AF0, the map `γ`.**  For a glueing triple `(H, G, φ)` the map
@@ -424,19 +428,19 @@ theorem isIso_glueingKernel_counit_left (t : D.moduleGlueingData) :
 /-- **The map `γ`** of Stacks 0AF0: `j^*Ker(j_*H ⊕ f_*G ⟶ (f ∘ j')_*G|_V) ⟶ H`, the transpose
 of the first projection, which is the left component of the counit of Stacks 0AEY. -/
 abbrev glueingCounitLeft (t : D.moduleGlueingData) :=
-  Adjunction.commaCounitLeft (modulePullbackAdjunction B S hS D.openImmersion) D.glueingKernelFst
+  CategoryTheory.Adjunction.commaCounitLeft (modulePullbackAdjunction B S hS D.openImmersion) D.glueingKernelFst
     t.obj
 
 /-- **The map `β`** of Stacks 0AF0: `f^*Ker(j_*H ⊕ f_*G ⟶ (f ∘ j')_*G|_V) ⟶ G`, the transpose
 of the second projection, which is the right component of the counit of Stacks 0AEY. -/
 abbrev glueingCounitRight (t : D.moduleGlueingData) :=
-  Adjunction.commaCounitRight (modulePullbackAdjunction B S hS D.ambientMorphism)
+  CategoryTheory.Adjunction.commaCounitRight (modulePullbackAdjunction B S hS D.ambientMorphism)
     D.glueingKernelSnd t.obj
 
 /-- The map `γ`, written as the transpose of the first projection. -/
 theorem isIso_homEquiv_symm_glueingKernelFst (t : D.moduleGlueingData) :
     IsIso (D.glueingCounitLeft t) := by
-  unfold glueingCounitLeft Adjunction.commaCounitLeft
+  unfold glueingCounitLeft CategoryTheory.Adjunction.commaCounitLeft
   rw [Adjunction.homEquiv_counit (modulePullbackAdjunction B S hS D.openImmersion)
     (D.glueingKernelDiagram.obj t.obj) t.obj.left (D.glueingKernelFst.app t.obj)]
   exact D.isIso_glueingKernel_counit_left t
@@ -447,7 +451,7 @@ of Stacks 0AEY is a morphism of glueing triples, so the restriction of `β` to `
 overlap isomorphisms of the two triples, the pullback along `f|_V` of `γ`, which is invertible. -/
 theorem isIso_openImmersionOver_map_homEquiv_symm_glueingKernelSnd (t : D.moduleGlueingData) :
     IsIso ((modulePullback B S hS D.openImmersionOver).map (D.glueingCounitRight t)) :=
-  Adjunction.isIso_map_toCommaPullbackAdjunction_counit_right
+  CategoryTheory.Adjunction.isIso_map_toCommaPullbackAdjunction_counit_right
     (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
@@ -466,7 +470,7 @@ theorem isIso_openImmersionOver_map_homEquiv_symm_glueingKernelSnd (t : D.module
     t.property.1 (D.isIso_homEquiv_symm_glueingKernelFst t)
 
 /-- The adjunction of Stacks 0AEY is the restricted comma-pullback adjunction. -/
-theorem glueingAdjunction_eq : D.glueingAdjunction = Adjunction.toCommaPullbackAdjunctionRestrict
+theorem glueingAdjunction_eq : D.glueingAdjunction = CategoryTheory.Adjunction.toCommaPullbackAdjunctionRestrict
     (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
@@ -491,7 +495,7 @@ always invertible (`isIso_glueingKernel_counit_left`). -/
 theorem isIso_glueingAdjunction_counit_app (t : D.moduleGlueingData)
     (hβ : IsIso (D.glueingCounitRight t)) :
     IsIso (D.glueingAdjunction.counit.app t) :=
-  Adjunction.isIso_toCommaPullbackAdjunctionRestrict_counit_app
+  CategoryTheory.Adjunction.isIso_toCommaPullbackAdjunctionRestrict_counit_app
     (E₀ := QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) (Q :=
         D.moduleGlueingData)
     (Lq := D.glueingModulesFunctor)
@@ -605,9 +609,10 @@ theorem isIso_glueingAdjunction_unit_counit_of_fiber
     D.isIso_glueingAdjunction_counit_app t (D.isIso_glueingCounitRight_of_preimage t (hZ t))
   refine ⟨?_, NatIso.isIso_of_isIso_app _⟩
   have : ∀ M, IsIso (D.glueingAdjunction.unit.app M) :=
-    Adjunction.isIso_unit_app_of_isIso_counit D.glueingAdjunction hc
+    CategoryTheory.Adjunction.isIso_unit_app_of_isIso_counit D.glueingAdjunction hc
   exact NatIso.isIso_of_isIso_app _
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

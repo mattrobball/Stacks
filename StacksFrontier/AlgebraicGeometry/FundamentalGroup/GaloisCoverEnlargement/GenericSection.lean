@@ -22,22 +22,24 @@ section of `H ⟶ U`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A section of a finite étale cover of a normal integral scheme at the generic point
 extends.** Let `S` be normal, integral and locally Noetherian, `U ⊆ S` an open containing the
 generic point `η`, and `H ⟶ U` finite étale. A `κ(η)`-point of `H` over `η` extends to a section
 of `H ⟶ U`. -/
-theorem exists_section_of_genericPoint {S : Scheme.{u}} [IsIntegral S] [IsNormal S]
-    [IsLocallyNoetherian S] (U : S.Opens) (hη : genericPoint S ∈ U)
-    (H : FiniteEtaleOver U.toScheme) (p : Spec (S.residueField (genericPoint S)) ⟶ H.left)
+theorem exists_section_of_genericPoint {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+    [AlgebraicGeometry.IsLocallyNoetherian S] (U : S.Opens) (hη : genericPoint S ∈ U)
+    (H : FiniteEtaleOver U.toScheme) (p : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ H.left)
     (hp : p ≫ H.hom ≫ U.ι = S.fromSpecResidueField (genericPoint S)) :
     ∃ t : U.toScheme ⟶ H.left, t ≫ H.hom = 𝟙 _ := by
-  obtain ⟨V, hV, hηV, hVU'⟩ := exists_isAffineOpen_mem_and_subset hη
+  obtain ⟨V, hV, hηV, hVU'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hη
   have hVU : V ≤ U := hVU'
   have : Nonempty V := ⟨⟨_, hηV⟩⟩
   let R := Γ(S, V)
@@ -48,28 +50,28 @@ theorem exists_section_of_genericPoint {S : Scheme.{u}} [IsIntegral S] [IsNormal
     ⟨RingHom.injective _, IsLocalRing.residue_surjective⟩
   let eK : S.functionField ≃ₐ[R] K :=
     AlgEquiv.ofCommutes (RingEquiv.ofBijective (S.residue (genericPoint S)).hom hres) fun _ ↦ rfl
-  have : IsFractionRing R S.functionField := functionField_isFractionRing_of_isAffineOpen S V hV
+  have : IsFractionRing R S.functionField := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen S V hV
   have : IsFractionRing R K := IsLocalization.isLocalization_of_algEquiv _ eK
   have : IsIntegrallyClosed Γ(V.toScheme, ⊤) := normal_globalSections V.toScheme
   have : IsIntegrallyClosed R :=
-    IsIntegrallyClosed.of_equiv (Scheme.Opens.topIso V).commRingCatIsoToRingEquiv
+    IsIntegrallyClosed.of_equiv (AlgebraicGeometry.Scheme.Opens.topIso V).commRingCatIsoToRingEquiv
   let j := S.homOfLE hVU
   have hj : j ≫ U.ι = V.ι := S.homOfLE_ι hVU
-  have : IsOpenImmersion j := inferInstanceAs (IsOpenImmersion (S.homOfLE hVU))
+  have : AlgebraicGeometry.IsOpenImmersion j := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE hVU))
   have : Nonempty U := ⟨⟨_, hη⟩⟩
   let HV : FiniteEtaleOver V.toScheme := (finiteEtaleBaseChange j).obj H
-  let H' : FiniteEtaleOver (Spec (.of R)) := (finiteEtaleBaseChange hV.isoSpec.inv).obj HV
-  have hgen : Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.isoSpec.inv ≫ V.ι =
+  let H' : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R)) := (finiteEtaleBaseChange hV.isoSpec.inv).obj HV
+  have hgen : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.isoSpec.inv ≫ V.ι =
       S.fromSpecResidueField (genericPoint S) := by
-    change Spec.map ρ ≫ _ = _
-    rw [Spec.map_comp, Category.assoc, ← Category.assoc (Spec.map (S.presheaf.germ _ _ _)),
-      specMap_germ_isoSpec_inv S _ hV hηV, Scheme.Opens.fromSpecStalkOfMem_ι]
+    change AlgebraicGeometry.Spec.map ρ ≫ _ = _
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map (S.presheaf.germ _ _ _)),
+      specMap_germ_isoSpec_inv S _ hV hηV, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
     rfl
-  let sV : Spec (.of K) ⟶ HV.left :=
-    pullback.lift p (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.isoSpec.inv) (by
+  let sV : AlgebraicGeometry.Spec (.of K) ⟶ HV.left :=
+    pullback.lift p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.isoSpec.inv) (by
       rw [← cancel_mono U.ι, Category.assoc, hp, Category.assoc, Category.assoc, hj, hgen])
-  let s : Spec (.of K) ⟶ H'.left :=
-    pullback.lift sV (Spec.map (CommRingCat.ofHom (algebraMap R K))) (pullback.lift_snd _ _ _)
+  let s : AlgebraicGeometry.Spec (.of K) ⟶ H'.left :=
+    pullback.lift sV (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) (pullback.lift_snd _ _ _)
   obtain ⟨t', ht'⟩ := exists_section_of_section_fractionField R K H' s (pullback.lift_snd _ _ _)
   let tV : V.toScheme ⟶ HV.left :=
     hV.isoSpec.hom ≫ t' ≫ finiteEtaleBaseChangeProj hV.isoSpec.inv HV
@@ -89,3 +91,4 @@ theorem exists_section_of_genericPoint {S : Scheme.{u}} [IsIntegral S] [IsNormal
   exact ⟨(hff.preimage m).left, MorphismProperty.Over.w (hff.preimage m)⟩
 
 end AlgebraicGeometry
+end Stacks

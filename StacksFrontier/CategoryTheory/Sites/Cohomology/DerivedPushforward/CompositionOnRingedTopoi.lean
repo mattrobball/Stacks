@@ -137,7 +137,7 @@ universe w dX dY dZ
 
 section Defs
 
-variable {X Y Z : RingedSite.{w, w, w}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -149,7 +149,7 @@ variable {X Y Z : RingedSite.{w, w, w}}
 by localization to the derived category. -/
 noncomputable abbrev pushforwardToDerivedCategory
     [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-    (f : RingedToposSiteHom X Y) :
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     HomotopyCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :=
@@ -161,7 +161,7 @@ noncomputable def derivedPushforwardCompUnit
     [HasDerivedCategory.{dX} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-    (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
     (Rf : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
@@ -171,7 +171,7 @@ noncomputable def derivedPushforwardCompUnit
     pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ (Rf ⋙ Rg) :=
   Functor.whiskerRight
       (Functor.mapHomotopyCategoryCompIso
-        (RingedToposSiteHom.pushforwardToposCompIso f g).symm (ComplexShape.up ℤ)).inv
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm (ComplexShape.up ℤ)).inv
       DerivedCategory.Qh ≫
     Functor.whiskerLeft
       (f.pushforwardTopos.mapHomotopyCategory (ComplexShape.up ℤ)) αg ≫
@@ -186,7 +186,7 @@ theorem derivedPushforwardCompUnit_app
     [HasDerivedCategory.{dX} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-    (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
     (Rf : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
@@ -198,7 +198,7 @@ theorem derivedPushforwardCompUnit_app
     (derivedPushforwardCompUnit f g Rf Rg αf αg).app K =
       DerivedCategory.Qh.map
           ((Functor.mapHomotopyCategoryCompIso
-            (RingedToposSiteHom.pushforwardToposCompIso f g).symm
+            (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm
               (ComplexShape.up ℤ)).inv.app K) ≫
         αg.app ((f.pushforwardTopos.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
         Rg.map (αf.app K) :=
@@ -209,7 +209,7 @@ theorem derivedPushforwardCompUnit_app
 abbrev PushforwardComputesDerived
     [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-    (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
     (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
       DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg) : Prop :=
@@ -223,7 +223,7 @@ end Defs
 
 section Main
 
-variable {X Y Z : RingedSite.{w, w, w}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -233,7 +233,7 @@ variable {X Y Z : RingedSite.{w, w, w}}
   [HasDerivedCategory.{dX} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
   [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   (Rf : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
     DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
   (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
@@ -268,7 +268,7 @@ theorem isIso_app_of_isKInjective
     IsIso (αf.app ((HomotopyCategory.quotient
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       w, dY, dX, w + 1, w + 1, w + 1}
       (f.pushforwardTopos.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective X)).2

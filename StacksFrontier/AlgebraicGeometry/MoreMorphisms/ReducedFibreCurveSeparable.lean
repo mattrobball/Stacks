@@ -57,11 +57,13 @@ The normalization `T` of `S` in `Spec L` is Mathlib's relative normalization (Ta
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Separability of the residue field extensions at the generic points passes to an open
 piece of the base.**  Let `f : X ⟶ S` be a morphism such that `κ(x) / κ(f x)` is separable at
@@ -69,37 +71,37 @@ every generic point `x` of an irreducible component of `X`, and let `j : V ⟶ S
 immersion.  Then the base change `X ×_S V ⟶ V` has the same property: the projection to `X` is an
 open immersion, so it carries generic points to generic points and induces isomorphisms of
 residue fields compatible with those of `j`. -/
-theorem isTranscendentalSeparable_residueFieldMap_pullback_snd {X S V : Scheme.{u}} (f : X ⟶ S)
-    (j : V ⟶ S) [IsOpenImmersion j]
+theorem isTranscendentalSeparable_residueFieldMap_pullback_snd {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j]
     (hsep : ∀ x : X, x ∈ genericPoints X →
       letI : Algebra (S.residueField (f.base x)) (X.residueField x) :=
         (f.residueFieldMap x).hom.toAlgebra
       Algebra.IsTranscendentalSeparable (S.residueField (f.base x)) (X.residueField x)) :
-    ∀ z : (pullback f j : Scheme.{u}), z ∈ genericPoints (pullback f j : Scheme.{u}) →
+    ∀ z : (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}), z ∈ genericPoints (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) →
       letI : Algebra (V.residueField ((pullback.snd f j).base z))
-          ((pullback f j : Scheme.{u}).residueField z) :=
+          ((Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).residueField z) :=
         ((pullback.snd f j).residueFieldMap z).hom.toAlgebra
       Algebra.IsTranscendentalSeparable (V.residueField ((pullback.snd f j).base z))
-        ((pullback f j : Scheme.{u}).residueField z) := by
+        ((Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).residueField z) := by
   intro z hz
   have hx : (pullback.fst f j).base z ∈ genericPoints X :=
     mem_genericPoints_of_generalizingMap (pullback.fst f j).isOpenEmbedding.generalizingMap hz
   have hxz := hsep _ hx
   have hpt : f.base ((pullback.fst f j).base z) = j.base ((pullback.snd f j).base z) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
   -- the square of residue fields
   have hsq : f.residueFieldMap ((pullback.fst f j).base z) ≫
       (pullback.fst f j).residueFieldMap z =
       (S.residueFieldCongr hpt).hom ≫ j.residueFieldMap ((pullback.snd f j).base z) ≫
         (pullback.snd f j).residueFieldMap z := by
-    rw [← Scheme.residueFieldMap_comp, ← Scheme.residueFieldMap_comp,
-      Scheme.Hom.residueFieldMap_congr pullback.condition]
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp, ← AlgebraicGeometry.Scheme.residueFieldMap_comp,
+      AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr pullback.condition]
     rfl
   let : Algebra (S.residueField (f.base ((pullback.fst f j).base z)))
       (X.residueField ((pullback.fst f j).base z)) :=
     (f.residueFieldMap ((pullback.fst f j).base z)).hom.toAlgebra
   let : Algebra (V.residueField ((pullback.snd f j).base z))
-      ((pullback f j : Scheme.{u}).residueField z) :=
+      ((Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).residueField z) :=
     ((pullback.snd f j).residueFieldMap z).hom.toAlgebra
   refine Algebra.IsTranscendentalSeparable.of_ringEquiv
     ((S.residueFieldCongr hpt ≪≫ asIso (j.residueFieldMap ((pullback.snd f j).base z))
@@ -141,8 +143,8 @@ compactSpace`). -/
 here with `X` quasi-compact, which is implied by `S` quasi-compact (see the `_of_compactSpace` \
 corollary)"]
 theorem exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization_of_isRegular
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
-    [CompactSpace X] [IsIntegral S] (hN : IsNagataScheme S) (hR : IsRegular S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [CompactSpace X] [AlgebraicGeometry.IsIntegral S] (hN : IsNagataScheme S) (hR : IsRegular S)
     (hdim : topologicalKrullDim S = 1)
     (hsep : ∀ x : X, x ∈ genericPoints X →
       letI : Algebra (S.residueField (f.base x)) (X.residueField x) :=
@@ -150,18 +152,18 @@ theorem exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalizati
       Algebra.IsTranscendentalSeparable (S.residueField (f.base x)) (X.residueField x)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra S.functionField L)
       (_ : FiniteDimensional S.functionField L) (_ : Algebra.IsSeparable S.functionField L),
-      ∃ hW : ∀ V : (pullback f (S.genericExtensionHom L).fromNormalization : Scheme.{u}).Opens,
-        IsCompact (V : Set (pullback f (S.genericExtensionHom L).fromNormalization :
-          Scheme.{u})) → (irreducibleComponents V).Finite,
-      ∀ b : (S.genericExtensionHom L).normalization,
+      ∃ hW : ∀ V : (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization : AlgebraicGeometry.Scheme.{u}).Opens,
+        IsCompact (V : Set (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization :
+          AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents V).Finite,
+      ∀ b : ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).normalization,
       ∀ y : (Scheme.normalization _ hW ≫
-        pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b,
+        pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b,
       y ∈ genericPoints ↥((Scheme.normalization _ hW ≫
-        pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b) →
+        pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b) →
       InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization)
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization)
         ((Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiberι b y) := by
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiberι b y) := by
   obtain ⟨L, h₁, h₂, h₃, hP, h⟩ :=
     exists_finiteExtension_smoothAt_normalization_of_forall_affine f hN hR hdim
       (fun L _ _ ↦ Algebra.IsSeparable S.functionField L)
@@ -172,7 +174,7 @@ theorem exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalizati
         exact ⟨E, hE₁, hE₂, hE₃, hE₄, hφ⟩)
       (fun U hU _ hA hD ↦ by
         have := hD
-        have := functionField_isFractionRing_of_isAffineOpen S U hU
+        have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen S U hU
         obtain ⟨L, h₁, h₂, h₃, hsepL, h₄, h₅, h⟩ :=
           exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization_pullback
             (A := Γ(S, U)) S.functionField hA (pullback.snd f hU.fromSpec)
@@ -189,8 +191,8 @@ every fibre.  `X` is then quasi-compact, and the statement is
 `AlgebraicGeometry.exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization_\
 of_isRegular`. -/
 theorem exists_finiteSeparableExtension_smoothAt_genericPoints_normalization_of_compactSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
-    [CompactSpace S] [IsIntegral S] (hN : IsNagataScheme S) (hR : IsRegular S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [CompactSpace S] [AlgebraicGeometry.IsIntegral S] (hN : IsNagataScheme S) (hR : IsRegular S)
     (hdim : topologicalKrullDim S = 1)
     (hsep : ∀ x : X, x ∈ genericPoints X →
       letI : Algebra (S.residueField (f.base x)) (X.residueField x) :=
@@ -198,20 +200,21 @@ theorem exists_finiteSeparableExtension_smoothAt_genericPoints_normalization_of_
       Algebra.IsTranscendentalSeparable (S.residueField (f.base x)) (X.residueField x)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra S.functionField L)
       (_ : FiniteDimensional S.functionField L) (_ : Algebra.IsSeparable S.functionField L),
-      ∃ hW : ∀ V : (pullback f (S.genericExtensionHom L).fromNormalization : Scheme.{u}).Opens,
-        IsCompact (V : Set (pullback f (S.genericExtensionHom L).fromNormalization :
-          Scheme.{u})) → (irreducibleComponents V).Finite,
-      ∀ b : (S.genericExtensionHom L).normalization,
+      ∃ hW : ∀ V : (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization : AlgebraicGeometry.Scheme.{u}).Opens,
+        IsCompact (V : Set (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization :
+          AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents V).Finite,
+      ∀ b : ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).normalization,
       ∀ y : (Scheme.normalization _ hW ≫
-        pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b,
+        pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b,
       y ∈ genericPoints ↥((Scheme.normalization _ hW ≫
-        pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b) →
+        pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b) →
       InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization)
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization)
         ((Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiberι b y) :=
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiberι b y) :=
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization_of_isRegular f hN hR
     hdim hsep
 
 end AlgebraicGeometry
+end Stacks

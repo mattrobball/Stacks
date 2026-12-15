@@ -56,9 +56,10 @@ statement to be about `RHom_A(A/m, ω)`.
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -150,7 +151,7 @@ theorem simple_of_isDualizingComplex_field
           (S.mapCyclesIso F).hom
       have hsq : (liftedEndomorphismComplex I).homologyπ 0 ≫ uiso.hom =
           (S.mapCyclesIso F).hom ≫ F.map (H.homologyπ 0) :=
-        ShortComplex.homologyπ_comp_mapHomologyIso_hom S F
+        CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom S F
       have hsi : (HomologicalComplex.singleObjCyclesSelfIso (ComplexShape.up ℤ) 0 B).inv ≫
           ((CochainComplex.singleFunctor AddCommGrpCat 0).obj B).homologyπ 0 = sIso.inv :=
         HomologicalComplex.singleObjCyclesSelfIso_inv_homologyπ (ComplexShape.up ℤ) 0 B
@@ -325,3 +326,4 @@ theorem derivedHom_localResidueField_iso_shift
 end Dualizing
 
 end
+end Stacks

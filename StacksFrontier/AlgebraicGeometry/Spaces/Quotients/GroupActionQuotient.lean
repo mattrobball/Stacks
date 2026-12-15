@@ -104,9 +104,10 @@ change of `G ⟶ B` along `X ⟶ B`, and the shear automorphism `(g, x) ↦ (g�
 * [Stacks Project, Tag 06PH](https://stacks.math.columbia.edu/tag/06PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj MonoidalCategory
 open scoped CategoryTheory.Obj
@@ -114,8 +115,9 @@ open scoped CategoryTheory.Obj
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The orbit pre-relation -/
@@ -256,7 +258,7 @@ change of `G ⟶ B` along `X ⟶ B`. -/
 theorem holdsOnEveryEtaleChart_snd (G X : Over B) [GrpObj G] [ModObj G X]
     (hB : IsAlgebraicSpace site S hS B) (hG : IsAlgebraicSpace site S hS G.left)
     (hX : IsAlgebraicSpace site S hS X.left)
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange]
     (hGB : HoldsOnEveryEtaleChart site S hS P G.hom) :
     HoldsOnEveryEtaleChart site S hS P (snd G X).left := by
@@ -272,7 +274,7 @@ automorphism carries the projection to the action morphism. -/
 theorem holdsOnEveryEtaleChart_smul (G X : Over B) [GrpObj G] [ModObj G X]
     (hB : IsAlgebraicSpace site S hS B) (hG : IsAlgebraicSpace site S hS G.left)
     (hX : IsAlgebraicSpace site S hS X.left)
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange]
     (hGB : HoldsOnEveryEtaleChart site S hS P G.hom) :
     HoldsOnEveryEtaleChart site S hS P γ[G, X].left := by
@@ -305,7 +307,7 @@ Stacks 04S6 is proved as `AlgebraicGeometry.Space.quotientBootstrap`. Part (1) o
 asks in addition for a
 composition law making the relation a groupoid in algebraic spaces; for an equivalence
 relation that law is determined by the relation, so it is not imposed here. -/
-abbrev QuotientBootstrap (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+abbrev QuotientBootstrap (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     [HasSheafify (BigFppfOver.topology site S hS) (Type u)] : Prop :=
   ∀ {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z} (j : PreRelation R U),
     IsAlgebraicSpace site S hS Z → IsAlgebraicSpace site S hS R.left →
@@ -362,8 +364,8 @@ private theorem holdsOnEveryEtaleChart_toActionQuotientSheaf
     (hG : IsAlgebraicSpace site S hS G.left) (hX : IsAlgebraicSpace site S hS X.left)
     (hfree : IsFreeAction site S hS B G X)
     (hQ : IsAlgebraicSpace site S hS (actionQuotientSheaf G X).obj)
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage] [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage] [P.IsStableUnderBaseChange]
     (hGB : HoldsOnEveryEtaleChart site S hS P G.hom) :
     HoldsOnEveryEtaleChart site S hS P (toQuotientSheaf (actionPreRelation G X)) :=
   holdsOnEveryEtaleChart_toQuotientSheaf (actionPreRelation G X)
@@ -778,3 +780,4 @@ theorem isFppfTorsor_actionQuotientSheaf_of_quotientBootstrap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

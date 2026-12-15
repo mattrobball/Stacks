@@ -113,10 +113,10 @@ lemma adjunctionTensorMap_tensorFunctor_comp
           ((L.obj Z, L.obj V) : D × D) ⟶ (L.obj Z, V')) ≫ (ρB (L.obj Z)).hom =
         L.map (ρA Z).hom ≫ c.app Z)
     (G : D) :
-    adjunctionTensorMap adj A B α G V ≫
+    CategoryTheory.adjunctionTensorMap adj A B α G V ≫
         R.map (B.map ((𝟙 G ×ₘ ν.hom) : ((G, L.obj V) : D × D) ⟶ (G, V')) ≫ (ρB G).hom) =
       (ρA (R.obj G)).hom ≫ commutationMate adj c G := by
-  unfold adjunctionTensorMap commutationMate
+  unfold CategoryTheory.adjunctionTensorMap commutationMate
   rw [← Adjunction.homEquiv_naturality_right]
   have h1 := map_prod_whisker_comm B (X := L.obj (R.obj G)) (Y := G) (adj.counit.app G) ν.hom
   calc adj.homEquiv _ _ ((α.app (R.obj G, V) ≫ B.map ((adj.counit.app G ×ₘ 𝟙 (L.obj V)) :
@@ -144,13 +144,13 @@ lemma isIso_adjunctionTensorMap_of_tensorFunctorIso
           ((L.obj Z, L.obj V) : D × D) ⟶ (L.obj Z, V')) ≫ (ρB (L.obj Z)).hom =
         L.map (ρA Z).hom ≫ c.app Z)
     (G : D) (hG : IsIso (commutationMate adj c G)) :
-    IsIso (adjunctionTensorMap adj A B α G V) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G V) := by
   have hν : IsIso ((𝟙 G ×ₘ ν.hom) : ((G, L.obj V) : D × D) ⟶ (G, V')) :=
     ⟨(𝟙 G ×ₘ ν.inv), by apply Prod.ext <;> simp, by apply Prod.ext <;> simp⟩
   have h2 : IsIso (B.map ((𝟙 G ×ₘ ν.hom) : ((G, L.obj V) : D × D) ⟶ (G, V')) ≫ (ρB G).hom) :=
     inferInstance
   have h := adjunctionTensorMap_tensorFunctor_comp adj A B α ρA ρB ν c hρB hcoh G
-  have h3 : adjunctionTensorMap adj A B α G V =
+  have h3 : CategoryTheory.adjunctionTensorMap adj A B α G V =
       ((ρA (R.obj G)).hom ≫ commutationMate adj c G) ≫
         inv (R.map (B.map ((𝟙 G ×ₘ ν.hom) : ((G, L.obj V) : D × D) ⟶ (G, V')) ≫
           (ρB G).hom)) := by

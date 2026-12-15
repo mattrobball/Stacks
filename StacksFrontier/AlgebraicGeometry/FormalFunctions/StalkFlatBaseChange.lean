@@ -29,7 +29,7 @@ isomorphisms removing the two tensor factors.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -46,7 +46,7 @@ variable {S S' X X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {
 /-- The structure sheaf is quasi-coherent, in the spelling [Stacks, Tag 0GN5] is stated in. -/
 public instance isQuasicoherent_unit_structureSheafRing (W : Scheme.{u}) :
     (SheafOfModules.unit (structureSheafRing W.toRingedSpace)).IsQuasicoherent :=
-  inferInstanceAs (Scheme.unitModule W).IsQuasicoherent
+  inferInstanceAs (AlgebraicGeometry.Scheme.unitModule W).IsQuasicoherent
 
 /-- The coefficient functor of [Stacks, Tag 0GN5] at the structure sheaf is the inverse image:
 tensoring with the unit does nothing. -/

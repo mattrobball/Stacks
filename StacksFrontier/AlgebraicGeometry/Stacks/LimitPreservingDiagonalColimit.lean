@@ -59,16 +59,18 @@ of a stagewise 2-fibre product is named.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
@@ -107,16 +109,17 @@ noncomputable def colimitSplitFiberTwoFibreProductComparison (E : I ⥤ BigFppfO
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   (colimMap (splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E)).toFunctor ⋙
-    Cat.colimitTwoFibreProductComparison
+    CategoryTheory.Cat.colimitTwoFibreProductComparison
       (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
       (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E)
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
 /-- **The diagram of split fibres of the diagonal, read componentwise, is the stagewise
@@ -133,7 +136,7 @@ lemma fiberDiagramMap_twoFibreProductDiagonal_comp_comparison (E : I ⥤ BigFppf
     Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) E ≫
         Stack.splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒳 f f E =
-      Cat.twoFibreProductDiagonalDiagram
+      CategoryTheory.Cat.twoFibreProductDiagonalDiagram
         (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) :=
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -142,7 +145,7 @@ lemma fiberDiagramMap_twoFibreProductDiagonal_comp_comparison (E : I ⥤ BigFppf
   NatTrans.ext (funext fun j => Cat.Hom.ext
     (congrArg (fun F => AsSmall.down ⋙ F)
       ((congrArg
-          (fun F => F ⋙ CategoricalPullback.map
+          (fun F => F ⋙ CategoryTheory.Limits.CategoricalPullback.map
             (Stack.splitFiberMap B S hS f (E.obj j.unop))
             (Stack.splitFiberMap B S hS f (E.obj j.unop))
             AsSmall.up AsSmall.up AsSmall.up
@@ -151,7 +154,7 @@ lemma fiberDiagramMap_twoFibreProductDiagonal_comp_comparison (E : I ⥤ BigFppf
             (eqToIso rfl) (eqToIso rfl))
           (splitFiberMap_twoFibreProductDiagonal_comp_comparison.{u, v, w} B S hS 𝒳 𝒴 f
             (E.obj j.unop))).trans
-        (CategoricalPullback.diagonal_comp_asSmallMap
+        (CategoryTheory.Limits.CategoricalPullback.diagonal_comp_asSmallMap
           (Stack.splitFiberMap B S hS f (E.obj j.unop))))))
 
 /-- **The left leg of the diagonal's square, read in the 2-fibre product of the colimits, is the
@@ -168,7 +171,7 @@ lemma colimMap_twoFibreProductDiagonal_comp_comparison (E : I ⥤ BigFppfOver B 
     (colimMap (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
             (twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) E)).toFunctor ⋙
         Stack.colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒳 f f E =
-      CategoricalPullback.diagonal
+      CategoryTheory.Limits.CategoricalPullback.diagonal
         (colimMap (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v}
           B S hS f E)).toFunctor := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -179,20 +182,21 @@ lemma colimMap_twoFibreProductDiagonal_comp_comparison (E : I ⥤ BigFppfOver B 
   have hcomp : colimMap (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) E) ≫
         colimMap (Stack.splitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒳 f f E) =
-      colimMap (Cat.twoFibreProductDiagonalDiagram
+      colimMap (CategoryTheory.Cat.twoFibreProductDiagonalDiagram
         (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)) := by
     rw [← fiberDiagramMap_twoFibreProductDiagonal_comp_comparison.{u, v, w} B S hS 𝒳 𝒴 f E]
     refine colimit.hom_ext fun j => ?_
     rw [← Category.assoc, ι_colimMap, Category.assoc, ι_colimMap, ι_colimMap]
     exact (Category.assoc _ _ _).symm
-  have h := congrArg (fun H => H ⋙ Cat.colimitTwoFibreProductComparison
+  have h := congrArg (fun H => H ⋙ CategoryTheory.Cat.colimitTwoFibreProductComparison
       (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
       (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E))
     (congrArg Cat.Hom.toFunctor hcomp)
   rw [Cat.Hom.comp_toFunctor] at h
-  exact h.trans (Cat.colimMap_twoFibreProductDiagonalDiagram_comp_comparison
+  exact h.trans (CategoryTheory.Cat.colimMap_twoFibreProductDiagonalDiagram_comp_comparison
     (Stack.fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E))
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

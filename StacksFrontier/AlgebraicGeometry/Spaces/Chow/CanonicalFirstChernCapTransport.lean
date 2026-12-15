@@ -38,13 +38,15 @@ Summing over the components of a `(k + 1)`-cycle `β` on `X` gives
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -320,3 +322,4 @@ theorem isRationallyEquivalentToZero_firstChernCapCycleMap_canonicalFirstChernRu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

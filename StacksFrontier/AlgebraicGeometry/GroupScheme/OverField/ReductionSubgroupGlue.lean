@@ -27,12 +27,14 @@ rational point of `G_red`.
 * `AlgebraicGeometry.exists_rationalPoint_mem_of_surjective`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,10 +49,10 @@ a reduced closed subgroup scheme whose inclusion is surjective ([Stacks, Tag 047
   sga "3 XII 4.4" "partial",
   sga "3 XVII 1.6" "Over a perfect field"]
 theorem exists_reduction_closedSubgroupScheme {k : Type u} [Field k] [PerfectField k]
-    (G : Grp (Over (Spec (.of k)))) :
-    ∃ L : ClosedSubgroupScheme G, Surjective L.ι.hom.hom.left ∧ IsReduced L.carrier.X.left := by
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
+    ∃ L : ClosedSubgroupScheme G, AlgebraicGeometry.Surjective L.ι.hom.hom.left ∧ AlgebraicGeometry.IsReduced L.carrier.X.left := by
   obtain ⟨L, e, he⟩ := exists_closedSubgroupScheme_reduction G
-  let I := Scheme.IdealSheafData.vanishingIdeal (⊤ : TopologicalSpace.Closeds G.X.left)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : TopologicalSpace.Closeds G.X.left)
   have : IsIso e.inv.left := by
     change IsIso ((Over.forget _).map e.inv)
     infer_instance
@@ -62,32 +64,32 @@ theorem exists_reduction_closedSubgroupScheme {k : Type u} [Field k] [PerfectFie
       _ = e.inv.left ≫ I.subschemeι := by
           rw [Category.assoc]
           exact congrArg _ h1.symm
-  refine ⟨L, ⟨?_⟩, @isReduced_of_isOpenImmersion _ _ e.inv.left _
+  refine ⟨L, ⟨?_⟩, @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ e.inv.left _
     (Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _)⟩
   rw [hL]
   have hsurj : Function.Surjective I.subschemeι := by
-    rw [← Set.range_eq_univ, Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   exact hsurj.comp (ConcreteCategory.bijective_of_isIso e.inv.left.base).2
 
 /-- A surjective closed immersion is a homeomorphism. -/
-lemma isHomeomorph_of_isClosedImmersion_of_surjective {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] [Surjective i] : IsHomeomorph i :=
+lemma isHomeomorph_of_isClosedImmersion_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Surjective i] : IsHomeomorph i :=
   isHomeomorph_iff_isEmbedding_surjective.mpr
     ⟨i.isClosedEmbedding.isEmbedding, i.surjective⟩
 
 /-- The source of a surjective closed immersion into an irreducible scheme is irreducible. -/
-lemma irreducibleSpace_of_isClosedImmersion_of_surjective {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] [Surjective i] [IrreducibleSpace X] : IrreducibleSpace Y :=
+lemma irreducibleSpace_of_isClosedImmersion_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Surjective i] [IrreducibleSpace X] : IrreducibleSpace Y :=
   (isHomeomorph_of_isClosedImmersion_of_surjective i).homeomorph.irreducibleSpace_iff.mpr
     inferInstance
 
 /-- For a surjective closed immersion `i : Y ⟶ X` and an open `W` of `Y` containing `y`, there is
 an affine open `U` of `X` containing `i y` with `i⁻¹ U ⊆ W`. -/
-lemma exists_isAffineOpen_preimage_le {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
-    [Surjective i] (W : Y.Opens) {y : Y} (hy : y ∈ W) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ i y ∈ U ∧ i ⁻¹ᵁ U ≤ W := by
+lemma exists_isAffineOpen_preimage_le {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.Surjective i] (W : Y.Opens) {y : Y} (hy : y ∈ W) :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ i y ∈ U ∧ i ⁻¹ᵁ U ≤ W := by
   have hi := isHomeomorph_of_isClosedImmersion_of_surjective i
   let W' : X.Opens := ⟨i '' W, hi.isOpenMap _ W.is_open'⟩
   obtain ⟨U, hU, hyU, hUW⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
@@ -97,53 +99,54 @@ lemma exists_isAffineOpen_preimage_le {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosed
   rwa [← hi.injective hwz]
 
 /-- A morphism from a reduced scheme factors through a surjective closed immersion. -/
-private lemma exists_lift_of_isClosedImmersion_of_surjective' {X Y Z : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] [Surjective i] (f : Z ⟶ X) [IsReduced Z] :
+private lemma exists_lift_of_isClosedImmersion_of_surjective' {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Surjective i] (f : Z ⟶ X) [AlgebraicGeometry.IsReduced Z] :
     ∃ g : Z ⟶ Y, g ≫ i = f :=
   exists_lift_of_isClosedImmersion i f (by simp [Set.range_eq_univ.mpr i.surjective])
 
 /-- A reduced closed subgroup scheme factors through a closed subgroup scheme with surjective
 inclusion (such as the reduction). -/
 @[sga "3 XII 1.0" "partial", sga "3 XVII 1.6" "partial"]
-lemma exists_lift_closedSubgroupScheme_of_isReduced {S : Scheme.{u}} {G : Grp (Over S)}
-    (L : ClosedSubgroupScheme G) [Surjective L.ι.hom.hom.left] (Z : ClosedSubgroupScheme G)
-    [IsReduced Z.carrier.X.left] :
+lemma exists_lift_closedSubgroupScheme_of_isReduced {S : AlgebraicGeometry.Scheme.{u}} {G : Grp (Over S)}
+    (L : ClosedSubgroupScheme G) [AlgebraicGeometry.Surjective L.ι.hom.hom.left] (Z : ClosedSubgroupScheme G)
+    [AlgebraicGeometry.IsReduced Z.carrier.X.left] :
     ∃ iZ : Z.carrier.X.left ⟶ L.carrier.X.left, iZ ≫ L.ι.hom.hom.left = Z.ι.hom.hom.left := by
   have := L.isClosedImmersion
   exact exists_lift_of_isClosedImmersion_of_surjective' _ _
 
 /-- The inclusion of a closed subgroup scheme sends the unit to the unit. -/
-lemma closedSubgroupScheme_ι_unit {S : Scheme.{u}} {G : Grp (Over S)} (L : ClosedSubgroupScheme G)
+lemma closedSubgroupScheme_ι_unit {S : AlgebraicGeometry.Scheme.{u}} {G : Grp (Over S)} (L : ClosedSubgroupScheme G)
     (p : (𝟙_ (Over S)).left) :
     L.ι.hom.hom.left ((η[L.carrier.X]).left p) = (η[G.X]).left p := by
   have h : η[L.carrier.X] ≫ L.ι.hom.hom = η[G.X] := IsMonHom.one_hom _
-  rw [← h, Over.comp_left, Scheme.Hom.comp_apply]
+  rw [← h, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- **Rational points of the reduction.**  If the closed points of a Jacobson group scheme `G` over
 an algebraically closed field `Ω` are `Ω`-rational, then every nonempty open of a reduced closed
 subgroup scheme with surjective inclusion contains an `Ω`-rational point. -/
 lemma exists_rationalPoint_mem_of_surjective {Ω : Type u} [Field Ω]
-    (G : Grp (Over (Spec (.of Ω)))) [JacobsonSpace G.X.left]
-    (hrat : ∀ x ∈ closedPoints G.X.left, ∃ p : 𝟙_ (Over (Spec (.of Ω))) ⟶ G.X,
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of Ω)))) [JacobsonSpace G.X.left]
+    (hrat : ∀ x ∈ closedPoints G.X.left, ∃ p : 𝟙_ (Over (AlgebraicGeometry.Spec (.of Ω))) ⟶ G.X,
       p.left (basePoint Ω) = x)
-    (L : ClosedSubgroupScheme G) [Surjective L.ι.hom.hom.left]
+    (L : ClosedSubgroupScheme G) [AlgebraicGeometry.Surjective L.ι.hom.hom.left]
     (W : L.carrier.X.left.Opens) (hW : (W : Set L.carrier.X.left).Nonempty) :
-    ∃ g : 𝟙_ (Over (Spec (.of Ω))) ⟶ L.carrier.X, g.left (basePoint Ω) ∈ W := by
+    ∃ g : 𝟙_ (Over (AlgebraicGeometry.Spec (.of Ω))) ⟶ L.carrier.X, g.left (basePoint Ω) ∈ W := by
   have := L.isClosedImmersion
   let i := L.ι.hom.hom.left
   have hi := isHomeomorph_of_isClosedImmersion_of_surjective i
   obtain ⟨_, ⟨⟨w, hw, rfl⟩, hx⟩⟩ := nonempty_inter_closedPoints (hW.image i)
     (hi.isOpenMap _ W.is_open').isLocallyClosed
   obtain ⟨p, hp⟩ := hrat _ hx
-  have : IsReduced (𝟙_ (Over (Spec (.of Ω)))).left := inferInstanceAs (IsReduced (Spec (.of Ω)))
+  have : AlgebraicGeometry.IsReduced (𝟙_ (Over (AlgebraicGeometry.Spec (.of Ω)))).left := inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of Ω)))
   obtain ⟨q, hq⟩ := exists_lift_of_isClosedImmersion_of_surjective' i p.left
   refine ⟨Over.homMk q ?_, ?_⟩
   · rw [← Over.w L.ι.hom.hom, ← Category.assoc, hq, Over.w p]
   · change q (basePoint Ω) ∈ W
     have : i (q (basePoint Ω)) = i w := by
-      rw [← Scheme.Hom.comp_apply, hq, hp]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hq, hp]
     rwa [hi.injective this]
 
 end AlgebraicGeometry
 
 end
+end Stacks

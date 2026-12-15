@@ -47,16 +47,16 @@ namespace Stacks.Divisors
 unramifiedness clause of condition (2) of Tag 0CBR, under hypothesis (1). -/
 theorem unramified_divisorNormalization_of_isNormalCrossingsDivisor {X : Scheme.{u}}
     [IsLocallyNoetherian X] (D : X.IdealSheafData) (h : IsNormalCrossingsDivisor D) :
-    Unramified (divisorNormalization D) := by
-  rw [unramified_isEtaleLocalOnSourceAndTarget.iff_forall_exists_etale_neighborhood]
+    AlgebraicGeometry.Unramified (divisorNormalization D) := by
+  rw [AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget.iff_forall_exists_etale_neighborhood]
   intro x
   obtain ⟨W, g, hW, hg, ⟨q, hq⟩, hsnc⟩ := h.2 ((divisorNormalization D).base x)
   have := hW
   have := hg
   have hsq := isPullback_comapNormalizationMap g D
   have hx : x ∈ Set.range (comapNormalizationMap g D).base := by
-    rw [range_eq_preimage_range_of_isPullback hsq, Set.mem_preimage,
-      range_eq_preimage_range_of_isPullback (isPullback_comapSubschemeMap g D).flip,
+    rw [AlgebraicGeometry.range_eq_preimage_range_of_isPullback hsq, Set.mem_preimage,
+      AlgebraicGeometry.range_eq_preimage_range_of_isPullback (isPullback_comapSubschemeMap g D).flip,
       Set.mem_preimage]
     exact ⟨q, hq⟩
   obtain ⟨u, hu⟩ := hx

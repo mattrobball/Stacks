@@ -47,11 +47,13 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/AffineDirectImageQuasicoherentUncond
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A A' : Type*} [CommRing A] [CommRing A'] [Algebra A A']
   {N P : Type*} [AddCommGroup N] [Module A N] [AddCommGroup P] [Module A P]
@@ -76,7 +78,7 @@ theorem bijective_liftBaseChange_of_bijective (i : N →ₗ[A] P) (hi : Function
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul r n =>
-      rw [liftBaseChange_tmul, baseChange_tmul, map_smul, hμ, ← map_smul, TensorProduct.smul_tmul',
+      rw [LinearMap.liftBaseChange_tmul, LinearMap.baseChange_tmul, map_smul, hμ, ← map_smul, TensorProduct.smul_tmul',
         smul_eq_mul, mul_one]
     | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   have hiA := bijective_baseChange_of_bijective (A' := A') i hi
@@ -89,8 +91,9 @@ theorem bijective_liftBaseChange_of_bijective (i : N →ₗ[A] P) (hi : Function
 end LinearMap
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
   {g' : X' ⟶ X}
@@ -155,7 +158,7 @@ spelling `AlgebraicGeometry.Space.moduleBaseChangeApp` whose type applies the in
 images one after the other, is an isomorphism. -/
 theorem isIso_moduleBaseChangeApp_of_isAffineHom (sq : IsPullback g' f' f g)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso (moduleBaseChangeApp f f' sq.w F) :=
   isIso_moduleBaseChangeMap_app_of_isAffineHom sq hf F hF
 
@@ -163,7 +166,7 @@ theorem isIso_moduleBaseChangeApp_of_isAffineHom (sq : IsPullback g' f' f g)
 `g^*f_*F ⟶ f'_*(g')^*F` of a cartesian square with `f` affine, made invertible by
 `AlgebraicGeometry.Space.isIso_moduleBaseChangeMap_app_of_isAffineHom`. -/
 def moduleAffineBaseChangeIso (sq : IsPullback g' f' f g) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (modulePullback B S hS g).obj ((modulePushforward B S hS f).obj F) ≅
       (modulePushforward B S hS f').obj ((modulePullback B S hS g').obj F) :=
   @asIso _ _ _ _ (moduleBaseChangeApp f f' sq.w F)
@@ -172,7 +175,7 @@ def moduleAffineBaseChangeIso (sq : IsPullback g' f' f g) (hf : IsAffineHom B S 
 /-- The forward map of `AlgebraicGeometry.Space.moduleAffineBaseChangeIso` is the base change
 map. -/
 theorem moduleAffineBaseChangeIso_hom (sq : IsPullback g' f' f g) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (moduleAffineBaseChangeIso sq hf F hF).hom = moduleBaseChangeApp f f' sq.w F :=
   @asIso_hom _ _ _ _ _ (isIso_moduleBaseChangeApp_of_isAffineHom sq hf F hF)
 
@@ -184,7 +187,7 @@ def modulePullbackPushforwardUnitIso (sq : IsPullback g' f' f g)
     (modulePullback B S hS g).obj ((modulePushforward B S hS f).obj
         (SheafOfModules.unit (structureRingSheaf B S hS X))) ≅
       (modulePushforward B S hS f').obj (SheafOfModules.unit (structureRingSheaf B S hS X')) :=
-  moduleAffineBaseChangeIso sq hf _ (SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
+  moduleAffineBaseChangeIso sq hf _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
     (modulePushforward B S hS f').mapIso (modulePullbackUnitIso B S hS g')
 
 /-- The forward map of `AlgebraicGeometry.Space.modulePullbackPushforwardUnitIso` is the base
@@ -195,6 +198,7 @@ theorem modulePullbackPushforwardUnitIso_hom (sq : IsPullback g' f' f g)
       moduleBaseChangeApp f f' sq.w (SheafOfModules.unit (structureRingSheaf B S hS X)) ≫
         (modulePushforward B S hS f').map (modulePullbackUnitIso B S hS g').hom :=
   congrArg (· ≫ (modulePushforward B S hS f').map (modulePullbackUnitIso B S hS g').hom)
-    (moduleAffineBaseChangeIso_hom sq hf _ (SheafOfModules.isQuasicoherentOnSite_unit _))
+    (moduleAffineBaseChangeIso_hom sq hf _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
 
 end AlgebraicGeometry.Space
+end Stacks

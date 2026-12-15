@@ -62,24 +62,26 @@ not decided here.
 * [Stacks Project, Tag 04TT](https://stacks.math.columbia.edu/tag/04TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure sheaf of the big fppf site over `S`, valued in commutative rings.**  An
 object `T` is sent to the ring `Γ(T, 𝒪_T)` of global functions on its underlying scheme.  This
 is the presheaf `Stacks.Sites.structurePresheaf S (Over.post B.inclusion)` of
 `AlgebraicGeometry.BigFppfOver.structureSheaf` before commutativity is forgotten. -/
 public noncomputable abbrev commStructurePresheaf : (BigFppfOver B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Over.post B.inclusion ⋙ Over.forget S).op ⋙ Scheme.Γ
+  (Over.post B.inclusion ⋙ Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- Forgetting commutativity returns the structure sheaf of the big fppf site over `S` on the
 nose, so a module over the one is a module over the other with no comparison map. -/
@@ -161,7 +163,7 @@ public theorem existsUnique_hom_of_isCompatible
     (hα : α.IsCompatible) :
     ∃! φ : F ⟶ G.val,
       ∀ i, (restrFun (commStructurePresheaf B S hS) (X i)).map φ = α i :=
-  _root_.existsUnique_hom_of_isCompatible (commStructurePresheaf B S hS) F G.val hX
+  Stacks.existsUnique_hom_of_isCompatible (commStructurePresheaf B S hS) F G.val hX
     (homPresheaf_isSheaf_forget B S hS F G) hα
 
 /-- **Local isomorphisms glue to an isomorphism of sheaves of modules on `(Sch/S)_fppf`.**  This
@@ -178,7 +180,7 @@ public theorem exists_iso_of_isCompatible (F G : SheafOfModules.{u} (structureSh
       (fun i => (e i).hom)) :
     ∃ φ : F ≅ G,
       ∀ i, (restrFun (commStructurePresheaf B S hS) (X i)).map φ.hom.val = (e i).hom := by
-  obtain ⟨φ, hφ⟩ := _root_.exists_iso_of_isCompatible (commStructurePresheaf B S hS) F.val
+  obtain ⟨φ, hφ⟩ := Stacks.exists_iso_of_isCompatible (commStructurePresheaf B S hS) F.val
     G.val hX F.isSheaf G.isSheaf e he
   exact ⟨(SheafOfModules.fullyFaithfulForget _).preimageIso φ, hφ⟩
 
@@ -187,3 +189,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

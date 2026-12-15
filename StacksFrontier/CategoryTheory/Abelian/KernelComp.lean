@@ -23,6 +23,7 @@ sequence `0 ⟶ N ⟶ ker (a ≫ b) ⟶ ker b ⟶ 0`.
   short exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits
@@ -30,45 +31,46 @@ open CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-! ### The kernel of a composite -/
 
 section KernelComp
 
-variable [Abelian C]
+variable [CategoryTheory.Abelian C]
 
 /-- The factorisation of `n : N ⟶ B` through `ker (a ≫ b)`, available whenever `n ≫ a = 0`. -/
 def kernelCompSub {N B A L : C} {n : N ⟶ B} {a : B ⟶ A} (hna : n ≫ a = 0) (b : A ⟶ L) :
-    N ⟶ Limits.kernel (a ≫ b) :=
-  Limits.kernel.lift (a ≫ b) n (by rw [← Category.assoc, hna, Limits.zero_comp])
+    N ⟶ kernel (a ≫ b) :=
+  kernel.lift (a ≫ b) n (by rw [← CategoryTheory.Category.assoc, hna, zero_comp])
 
 /-- The factorisation of `ker (a ≫ b) ⟶ B ⟶ A` through `ker b`: the kernel of a composite maps
 to the kernel of its second factor. -/
 def kernelCompQuot {B A L : C} (a : B ⟶ A) (b : A ⟶ L) :
-    Limits.kernel (a ≫ b) ⟶ Limits.kernel b :=
-  Limits.kernel.lift b (Limits.kernel.ι (a ≫ b) ≫ a)
-    (by rw [Category.assoc]; exact Limits.kernel.condition _)
+    kernel (a ≫ b) ⟶ kernel b :=
+  kernel.lift b (kernel.ι (a ≫ b) ≫ a)
+    (by rw [CategoryTheory.Category.assoc]; exact kernel.condition _)
 
 /-- The composite of `kernelCompSub hna b` with the inclusion `ker (a ≫ b) ⟶ B` is `n`. -/
 @[simp]
 theorem kernelCompSub_ι {N B A L : C} {n : N ⟶ B} {a : B ⟶ A} (hna : n ≫ a = 0) (b : A ⟶ L) :
-    kernelCompSub hna b ≫ Limits.kernel.ι (a ≫ b) = n :=
-  Limits.kernel.lift_ι _ _ _
+    kernelCompSub hna b ≫ kernel.ι (a ≫ b) = n :=
+  kernel.lift_ι _ _ _
 
 /-- The composite of `kernelCompQuot a b` with the inclusion `ker b ⟶ A` is the composite
 `ker (a ≫ b) ⟶ B ⟶ A`. -/
 @[simp]
 theorem kernelCompQuot_ι {B A L : C} (a : B ⟶ A) (b : A ⟶ L) :
-    kernelCompQuot a b ≫ Limits.kernel.ι b = Limits.kernel.ι (a ≫ b) ≫ a :=
-  Limits.kernel.lift_ι _ _ _
+    kernelCompQuot a b ≫ kernel.ι b = kernel.ι (a ≫ b) ≫ a :=
+  kernel.lift_ι _ _ _
 
 /-- The composite `N ⟶ ker (a ≫ b) ⟶ ker b` is zero. -/
 theorem kernelCompSub_comp_kernelCompQuot {N B A L : C} {n : N ⟶ B} {a : B ⟶ A}
     (hna : n ≫ a = 0) (b : A ⟶ L) : kernelCompSub hna b ≫ kernelCompQuot a b = 0 := by
-  refine zero_of_comp_mono (Limits.kernel.ι b) ?_
-  rw [Category.assoc, kernelCompQuot_ι, ← Category.assoc, kernelCompSub_ι, hna]
+  refine zero_of_comp_mono (kernel.ι b) ?_
+  rw [CategoryTheory.Category.assoc, kernelCompQuot_ι, ← CategoryTheory.Category.assoc, kernelCompSub_ι, hna]
 
 /-- **The kernel of a composite is the preimage of the kernel of its second factor.** The square
 ```
@@ -79,22 +81,22 @@ ker (a ≫ b) ⟶ ker b
 ```
 is a pullback. -/
 theorem isPullback_kernelCompQuot {B A L : C} (a : B ⟶ A) (b : A ⟶ L) :
-    IsPullback (kernelCompQuot a b) (Limits.kernel.ι (a ≫ b)) (Limits.kernel.ι b) a := by
-  have hlift : ∀ s : Limits.PullbackCone (Limits.kernel.ι b) a, s.snd ≫ (a ≫ b) = 0 := by
+    CategoryTheory.IsPullback (kernelCompQuot a b) (kernel.ι (a ≫ b)) (kernel.ι b) a := by
+  have hlift : ∀ s : PullbackCone (kernel.ι b) a, s.snd ≫ (a ≫ b) = 0 := by
     intro s
-    rw [← Category.assoc, ← s.condition, Category.assoc, Limits.kernel.condition,
-      Limits.comp_zero]
-  refine IsPullback.of_isLimit' ⟨kernelCompQuot_ι a b⟩ (Limits.PullbackCone.IsLimit.mk _
-    (fun s => Limits.kernel.lift (a ≫ b) s.snd (hlift s)) (fun s => ?_)
-    (fun s => Limits.kernel.lift_ι _ _ _) (fun s m _ h₂ => ?_))
-  · rw [← cancel_mono (Limits.kernel.ι b), Category.assoc, kernelCompQuot_ι, ← Category.assoc,
-      Limits.kernel.lift_ι, s.condition]
-  · rw [← cancel_mono (Limits.kernel.ι (a ≫ b)), Limits.kernel.lift_ι, h₂]
+    rw [← CategoryTheory.Category.assoc, ← s.condition, CategoryTheory.Category.assoc, kernel.condition,
+      comp_zero]
+  refine CategoryTheory.IsPullback.of_isLimit' ⟨kernelCompQuot_ι a b⟩ (PullbackCone.IsLimit.mk _
+    (fun s => kernel.lift (a ≫ b) s.snd (hlift s)) (fun s => ?_)
+    (fun s => kernel.lift_ι _ _ _) (fun s m _ h₂ => ?_))
+  · rw [← CategoryTheory.cancel_mono (kernel.ι b), CategoryTheory.Category.assoc, kernelCompQuot_ι, ← CategoryTheory.Category.assoc,
+      kernel.lift_ι, s.condition]
+  · rw [← CategoryTheory.cancel_mono (kernel.ι (a ≫ b)), kernel.lift_ι, h₂]
 
 /-- **The kernel of a composite surjects onto the kernel of its second factor** when the first
 factor is an epimorphism. -/
-theorem epi_kernelCompQuot {B A L : C} (a : B ⟶ A) [Epi a] (b : A ⟶ L) :
-    Epi (kernelCompQuot a b) := by
+theorem epi_kernelCompQuot {B A L : C} (a : B ⟶ A) [CategoryTheory.Epi a] (b : A ⟶ L) :
+    CategoryTheory.Epi (kernelCompQuot a b) := by
   have h := isPullback_kernelCompQuot a b
   have := h.hasPullback
   rw [← h.isoPullback_hom_fst]
@@ -107,20 +109,20 @@ exact and `b : A ⟶ L`,
 ```
 is short exact, with maps `kernelCompSub hna b` and `kernelCompQuot a b`. -/
 theorem shortExact_kernelComp {N B A L : C} {n : N ⟶ B} {a : B ⟶ A} (hna : n ≫ a = 0)
-    (hT : (ShortComplex.mk n a hna).ShortExact) (b : A ⟶ L) :
-    (ShortComplex.mk (kernelCompSub hna b) (kernelCompQuot a b)
+    (hT : (CategoryTheory.ShortComplex.mk n a hna).ShortExact) (b : A ⟶ L) :
+    (CategoryTheory.ShortComplex.mk (kernelCompSub hna b) (kernelCompQuot a b)
       (kernelCompSub_comp_kernelCompQuot hna b)).ShortExact := by
-  have hmn : Mono (ShortComplex.mk n a hna).f := hT.mono_f
-  have hea : Epi a := hT.epi_g
-  have hmono : Mono (kernelCompSub hna b) := mono_of_mono_fac (kernelCompSub_ι hna b)
+  have hmn : CategoryTheory.Mono (CategoryTheory.ShortComplex.mk n a hna).f := hT.mono_f
+  have hea : CategoryTheory.Epi a := hT.epi_g
+  have hmono : CategoryTheory.Mono (kernelCompSub hna b) := CategoryTheory.mono_of_mono_fac (kernelCompSub_ι hna b)
   refine { mono_f := hmono
            epi_g := epi_kernelCompQuot a b
-           exact := ShortComplex.exact_of_f_is_kernel _ ?_ }
-  refine Limits.KernelFork.IsLimit.ofι' _ _ fun {A'} k hk => ⟨hT.exact.lift
-    (k ≫ Limits.kernel.ι (a ≫ b)) ?_, ?_⟩
-  · change (k ≫ Limits.kernel.ι (a ≫ b)) ≫ a = 0
-    rw [Category.assoc, ← kernelCompQuot_ι a b, ← Category.assoc, hk, Limits.zero_comp]
-  · rw [← cancel_mono (Limits.kernel.ι (a ≫ b)), Category.assoc, kernelCompSub_ι]
+           exact := CategoryTheory.ShortComplex.exact_of_f_is_kernel _ ?_ }
+  refine KernelFork.IsLimit.ofι' _ _ fun {A'} k hk => ⟨hT.exact.lift
+    (k ≫ kernel.ι (a ≫ b)) ?_, ?_⟩
+  · change (k ≫ kernel.ι (a ≫ b)) ≫ a = 0
+    rw [CategoryTheory.Category.assoc, ← kernelCompQuot_ι a b, ← CategoryTheory.Category.assoc, hk, zero_comp]
+  · rw [← CategoryTheory.cancel_mono (kernel.ι (a ≫ b)), CategoryTheory.Category.assoc, kernelCompSub_ι]
     exact hT.exact.lift_f _ _
 
 end KernelComp
@@ -128,3 +130,4 @@ end KernelComp
 end CategoryTheory
 
 end
+end Stacks

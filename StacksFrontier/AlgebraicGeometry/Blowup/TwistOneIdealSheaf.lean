@@ -192,7 +192,7 @@ Parts (1) and (2) of the tag are proved for an arbitrary scheme elsewhere:
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite Polynomial
 open HomogeneousLocalization
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading twistingSheaf)
 
 universe u
 
@@ -392,7 +392,7 @@ theorem chartCoeff_mul_baseSectionRes_comm {a b : R} (ha : a ∈ I) (hb : b ∈ 
     (t : moduleSections (reesGrading I) (twistGrading (reesGrading I) 1) W) :
     chartCoeff I ha hWa t * baseSectionRes I a W
       = chartCoeff I hb hWb t * baseSectionRes I b W := by
-  refine Subtype.ext (funext fun x => HomogeneousLocalization.val_injective _ ?_)
+  refine Subtype.ext (_root_.funext fun x => HomogeneousLocalization.val_injective _ ?_)
   have hA := chartCoeff_val_mul I ha hWa t x
   have hB := chartCoeff_val_mul I hb hWb t x
   have hc : HomogeneousLocalization.val ((baseSectionRes I a W).val x) *
@@ -419,7 +419,7 @@ theorem chartCoeff_map {b : R} (hb : b ∈ I) {V W : (blowUpSpec I).Opens}
     (t : moduleSections (reesGrading I) (twistGrading (reesGrading I) 1) V) :
     chartCoeff I hb hW ((twistingSheaf (reesGrading I) 1).val.restrictₛₗ (homOfLE hWV).op t)
       = ((blowUpSpec I).presheaf.map (homOfLE hWV).op).hom (chartCoeff I hb hV t) :=
-  Subtype.ext (funext fun x => eq_of_val_mul_eq (reesGrading I) 1 hW x
+  Subtype.ext (_root_.funext fun x => eq_of_val_mul_eq (reesGrading I) 1 hW x
     ((chartCoeff_val_mul I hb hW _ x).trans
       (chartCoeff_val_mul I hb hV t ⟨x.val, hWV x.property⟩).symm))
 

@@ -22,23 +22,25 @@ topological Krull dimension exactly `n`.
   Noetherian scheme which is regular and of topological Krull dimension `n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affine space over a field is a regular scheme. -/
 theorem isRegular_Spec_mvPolynomial (k : Type u) [Field k] (n : ℕ) :
-    IsRegular (Spec (CommRingCat.of (MvPolynomial (Fin n) k))) := fun _ =>
-  ⟨⟨⊤, isAffineOpen_top _⟩, trivial, IsRegularRing.of_ringEquiv
-    (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).commRingCatIsoToRingEquiv.symm⟩
+    IsRegular (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) k))) := fun _ =>
+  ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, trivial, IsRegularRing.of_ringEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).commRingCatIsoToRingEquiv.symm⟩
 
 /-- Affine `n`-space over a field has topological Krull dimension `n`. -/
 theorem topologicalKrullDim_Spec_mvPolynomial (k : Type u) [Field k] (n : ℕ) :
-    topologicalKrullDim ↥(Spec (CommRingCat.of (MvPolynomial (Fin n) k))) = n := by
+    topologicalKrullDim ↥(AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) k))) = n := by
   refine (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (MvPolynomial (Fin n) k)).trans ?_
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, ringKrullDim_eq_zero_of_field]
   simp
@@ -46,10 +48,11 @@ theorem topologicalKrullDim_Spec_mvPolynomial (k : Type u) [Field k] (n : ℕ) :
 /-- Over any field and for every `n` there is a Noetherian scheme that is regular and of
 topological Krull dimension `n`. -/
 theorem exists_isRegular_topologicalKrullDim_eq (k : Type u) [Field k] (n : ℕ) :
-    ∃ X : Scheme.{u}, IsNoetherian X ∧ IsRegular X ∧ topologicalKrullDim X = n := by
-  exact ⟨Spec (CommRingCat.of (MvPolynomial (Fin n) k)), inferInstance,
+    ∃ X : AlgebraicGeometry.Scheme.{u}, AlgebraicGeometry.IsNoetherian X ∧ IsRegular X ∧ topologicalKrullDim X = n := by
+  exact ⟨AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) k)), inferInstance,
     isRegular_Spec_mvPolynomial k n, topologicalKrullDim_Spec_mvPolynomial k n⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

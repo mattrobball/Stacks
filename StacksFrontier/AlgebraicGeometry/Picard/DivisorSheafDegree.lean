@@ -47,23 +47,25 @@ homomorphism `AlgebraicGeometry.picardDegree` is onto `𝐙`.
 * [Stacks Project, Tag 01WX](https://stacks.math.columbia.edu/tag/01WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.CategoryTheory Opposite
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 open Stacks.Divisors (divisorSheaf divisorSheafGlobalSection canonicalSection' zeroScheme
   IsEffectiveCartierDivisor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 /-! ### The degree of `𝒪_X(D)` -/
 
 /-- **The canonical section `1_D` of `𝒪_X(D)` is nonzero** when `X` is integral. -/
-theorem divisorSheafGlobalSection_ne_zero {X : Scheme.{u}} [IsIntegral X]
+theorem divisorSheafGlobalSection_ne_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (D : X.IdealSheafData) [hD : IsEffectiveCartierDivisor D] :
     divisorSheafGlobalSection D ≠ 0 := by
   intro h
@@ -81,11 +83,11 @@ is the degree of `D` over `k` in the sense of [Stacks, Tag 0AYY], which
 `AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme` exhibits as the rank of the finite
 locally free morphism `D ⟶ Spec k`. -/
 theorem invertibleCurveDegree_divisorSheaf_eq_finrank_globalSections (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     @invertibleCurveDegree k _ X f _ hdim (divisorSheaf D)
         (Stacks.Divisors.isInvertible_divisorSheaf D) =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) :=
@@ -97,14 +99,14 @@ theorem invertibleCurveDegree_divisorSheaf_eq_finrank_globalSections (k : Type u
 of [Stacks, Tag 0AYY] — the rank of the finite locally free morphism `D ⟶ Spec k` — equals the
 degree of its invertible sheaf. -/
 theorem exists_isFiniteLocallyFreeOfRank_divisorSubscheme_eq_invertibleCurveDegree (k : Type u)
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X]
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : IsEffectiveCartierDivisor D] :
     ∃ d : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) d ∧
       (d : ℤ) = @invertibleCurveDegree k _ X f _ hdim (divisorSheaf D)
         (Stacks.Divisors.isInvertible_divisorSheaf D) :=
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   ⟨Module.finrank k Γ(D.subscheme, ⊤),
     isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D,
     (invertibleCurveDegree_divisorSheaf_eq_finrank_globalSections k f hdim D).symm⟩
@@ -114,22 +116,22 @@ theorem exists_isFiniteLocallyFreeOfRank_divisorSubscheme_eq_invertibleCurveDegr
 /-- **A divisor whose only functions are the constants has degree one over `k`.** The hypothesis
 is that `k ⟶ Γ(D, 𝒪_D)` is an isomorphism, which for a reduced one-point divisor is the
 `k`-rationality of that point. -/
-theorem finrank_globalSections_divisorSubscheme_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (D : X.IdealSheafData)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
+theorem finrank_globalSections_divisorSubscheme_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (D : X.IdealSheafData)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     Module.finrank k Γ(D.subscheme, ⊤) = 1 := by
   rw [← finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k (D.subschemeι ≫ f)]
   exact finrank_cohomologyOverField_unit_zero_eq_one (D.subschemeι ≫ f)
 
 /-- **The degree of `𝒪_X(D)` is one** for an effective Cartier divisor `D` whose ring of
 functions is `k`, such as a `k`-rational point. -/
-theorem invertibleCurveDegree_divisorSheaf_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X]
+theorem invertibleCurveDegree_divisorSheaf_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : IsEffectiveCartierDivisor D]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
     @invertibleCurveDegree k _ X f _ hdim (divisorSheaf D)
         (Stacks.Divisors.isInvertible_divisorSheaf D) = 1 := by
   rw [invertibleCurveDegree_divisorSheaf_eq_finrank_globalSections k f hdim D,
@@ -138,7 +140,7 @@ theorem invertibleCurveDegree_divisorSheaf_eq_one (k : Type u) [Field k] {X : Sc
 /-! ### The class of `𝒪_X(D)` in `Pic(X)` and its degree -/
 
 /-- `𝒪_X(D)` is invertible at the index `AlgebraicGeometry.schemePicard` is written over. -/
-public theorem stacksIsInvertible_divisorSheaf {X : Scheme.{u}} (D : X.IdealSheafData)
+public theorem stacksIsInvertible_divisorSheaf {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] :
     Stacks.SheafOfModules.IsInvertible X.presheaf (zariskiStructureIsSheaf X) (divisorSheaf D) :=
   Stacks.Divisors.isTensorInvertible_invertibleSheaf D
@@ -146,18 +148,18 @@ public theorem stacksIsInvertible_divisorSheaf {X : Scheme.{u}} (D : X.IdealShea
 /-- **The class of `𝒪_X(D)` in `Pic(X)`**, for `Pic(X)` the group
 `AlgebraicGeometry.schemePicard` that `AlgebraicGeometry.picardDegree` is defined on. -/
 @[ega "IV 21.3.2" "partial"]
-def divisorSchemePicardClass {X : Scheme.{u}} (D : X.IdealSheafData)
+def divisorSchemePicardClass {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] : schemePicard X :=
   schemePicardClassOf X (divisorSheaf D) (stacksIsInvertible_divisorSheaf D)
 
 /-- **The degree of the class of `𝒪_X(D)` is the dimension over `k` of the ring of functions on
 `D`.** -/
-theorem picardDegree_divisorSchemePicardClass (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X] [IsCurve k f]
+theorem picardDegree_divisorSchemePicardClass (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X] [IsCurve k f]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     picardDegree k f hdim (divisorSchemePicardClass D) =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) :=
   (picardDegree_classOf k f hdim (divisorSheaf D)
@@ -165,11 +167,11 @@ theorem picardDegree_divisorSchemePicardClass (k : Type u) [Field k] {X : Scheme
       (invertibleCurveDegree_divisorSheaf_eq_finrank_globalSections k f hdim D)
 
 /-- **A class of degree one in `Pic(X)`**, from a `k`-rational point of the curve. -/
-theorem picardDegree_divisorSchemePicardClass_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X] [IsCurve k f]
+theorem picardDegree_divisorSchemePicardClass_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X] [IsCurve k f]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : IsEffectiveCartierDivisor D]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop)] :
     picardDegree k f hdim (divisorSchemePicardClass D) = 1 :=
   by rw [picardDegree_divisorSchemePicardClass k f hdim D,
     finrank_globalSections_divisorSubscheme_eq_one k f D, Nat.cast_one]
@@ -178,8 +180,8 @@ theorem picardDegree_divisorSchemePicardClass_eq_one (k : Type u) [Field k] {X :
 
 /-- **The degree homomorphism `deg : Pic(X) ⟶ 𝐙` is surjective** as soon as one class of degree
 one exists. -/
-theorem surjective_picardDegree_of_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
+theorem surjective_picardDegree_of_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsCurve k f]
     (hdim : topologicalKrullDim X ≤ 1) (M : schemePicard X)
     (hM : picardDegree k f hdim M = 1) :
     Function.Surjective (picardDegree k f hdim) := fun n =>
@@ -188,8 +190,8 @@ theorem surjective_picardDegree_of_eq_one (k : Type u) [Field k] {X : Scheme.{u}
 /-- **The translation `Pic^d(X) ≅ Pic⁰(X)` by a class of degree `d`.** Subtracting a class `M`
 is a bijection from the classes of the same degree as `M` onto the degree-zero subgroup
 `AlgebraicGeometry.picardDegreeZero`, with inverse the addition of `M`. -/
-def picardDegreeTranslate (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (M : schemePicard X) :
+def picardDegreeTranslate (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (M : schemePicard X) :
     {x : schemePicard X // picardDegree k f hdim x = picardDegree k f hdim M} ≃
       picardDegreeZero k f hdim where
   toFun x := ⟨x.val - M, by
@@ -203,7 +205,7 @@ def picardDegreeTranslate (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spe
 If a family `abel` of Picard classes hits every class of the same degree as one of its own
 values `abel a₀`, then `a ↦ abel a - abel a₀` hits every class of degree zero. -/
 theorem exists_sub_eq_of_forall_exists_eq_of_picardDegree_eq (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsCurve k f]
     (hdim : topologicalKrullDim X ≤ 1) {A : Type*} (abel : A → schemePicard X) (a₀ : A)
     (hsurj : ∀ x : schemePicard X,
       picardDegree k f hdim x = picardDegree k f hdim (abel a₀) → ∃ a, abel a = x)
@@ -215,3 +217,4 @@ theorem exists_sub_eq_of_forall_exists_eq_of_picardDegree_eq (k : Type u) [Field
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -25,9 +25,10 @@ surjective with torsion kernel — so is the stalk map of the determinant compar
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
@@ -52,8 +53,9 @@ private theorem bijective_transpose {u : M →ₗ[R] N} (hu : Function.Bijective
 end Algebra
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F F' : X.Modules} (f : F ⟶ F') (r : ℕ) (x : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} {F F' : X.Modules} (f : F ⟶ F') (r : ℕ) (x : X)
   [(exteriorPower F (r : ℤ)).IsFinitePresentation]
   [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
   [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
@@ -92,10 +94,11 @@ theorem bijective_stalkHom_detMap_of_surjective_of_ker_le_torsion
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules
+open Scheme.Modules _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F F' : X.Modules} (f : F ⟶ F') (r : ℕ) (x : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} {F F' : X.Modules} (f : F ⟶ F') (r : ℕ) (x : X)
   [(exteriorPower F (r : ℤ)).IsFinitePresentation]
   [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
   [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
@@ -135,3 +138,4 @@ theorem surjective_mapFun_detMap_of_surjective_of_ker_le_torsion
 end AlgebraicGeometry
 
 end
+end Stacks

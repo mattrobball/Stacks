@@ -53,24 +53,24 @@ theorem locallyQuasiFinite_projMap_of_awayMap {B : Type u} [CommRing B] (m : ℕ
       Stacks.ProjectiveCohomology.polyGrading B n)
     (hψ : HomogeneousIdeal.irrelevant (Stacks.ProjectiveCohomology.polyGrading B n) ≤
       HomogeneousIdeal.map ψ (HomogeneousIdeal.irrelevant _))
-    (h : ∀ k : Fin (m + 1), (Away.map ψ (X k)).QuasiFinite) :
+    (h : ∀ k : Fin (m + 1), (Away.map ψ (MvPolynomial.X k)).QuasiFinite) :
     LocallyQuasiFinite (Proj.map ψ hψ) := by
   refine IsZariskiLocalAtTarget.of_iSup_eq_top _ (iSup_basicOpen_X_eq_top (ULift.{u} ℤ) m)
     fun k => ?_
   have hsq := Stacks.AlgebraicGeometry.ProjBaseChange.isPullback_awayι_projMap
     (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) m)
     (Stacks.ProjectiveCohomology.polyGrading B n) ψ hψ Nat.one_pos
-    (X_mem_one (ULift.{u} ℤ) m k) (ψ.map_mem (X_mem_one (ULift.{u} ℤ) m k)) rfl (Away.map ψ (X k))
+    (X_mem_one (ULift.{u} ℤ) m k) (ψ.map_mem (X_mem_one (ULift.{u} ℤ) m k)) rfl (Away.map ψ (MvPolynomial.X k))
     (fun k a ha ha' => Away.map_mk _ _ _ _ _ _)
-  have hSpec : LocallyQuasiFinite (Spec.map (CommRingCat.ofHom (Away.map ψ (X k)))) :=
+  have hSpec : LocallyQuasiFinite (Spec.map (CommRingCat.ofHom (Away.map ψ (MvPolynomial.X k)))) :=
     HasRingHomProperty.Spec_iff.mpr (h k)
   have h1 : LocallyQuasiFinite (hsq.isoPullback.inv ≫
-      Spec.map (CommRingCat.ofHom (Away.map ψ (X k)))) :=
+      Spec.map (CommRingCat.ofHom (Away.map ψ (MvPolynomial.X k)))) :=
     (MorphismProperty.cancel_left_of_respectsIso (P := @LocallyQuasiFinite) _ _).mpr hSpec
   rw [hsq.isoPullback_inv_snd] at h1
   have h2 := (MorphismProperty.arrow_mk_iso_iff (P := @LocallyQuasiFinite)
     (morphismRestrictOpensRange (Proj.map ψ hψ) (Proj.awayι
-      (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) m) (X k)
+      (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) m) (MvPolynomial.X k)
       (X_mem_one (ULift.{u} ℤ) m k) Nat.one_pos))).mpr h1
   rw [Proj.opensRange_awayι] at h2
   exact h2
@@ -129,19 +129,19 @@ theorem locallyQuasiFinite_multiplication : LocallyQuasiFinite (multiplication.{
 
 /-- `ℙ¹ × ℙⁿ` is proper over `Spec ℤ`. -/
 instance : IsProper (terminal.from (Prod.{u} n)) := by
-  have h1 : IsProper (pullback.fst (terminal.from (projectiveSpaceAtUniverse.{u} n))
-      (terminal.from (projectiveSpaceAtUniverse.{u} 1))) :=
-    ProjectiveSpace.instIsProperOver 1 (projectiveSpaceAtUniverse.{u} n)
-  have h2 : IsProper (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
-    ProjectiveSpace.isProper_terminal_from n
+  have h1 : IsProper (pullback.fst (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1))) :=
+    AlgebraicGeometry.ProjectiveSpace.instIsProperOver 1 (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
+  have h2 : IsProper (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
+    AlgebraicGeometry.ProjectiveSpace.isProper_terminal_from n
   rw [show terminal.from (Prod.{u} n) = pullback.fst _ _ ≫
-    terminal.from (projectiveSpaceAtUniverse.{u} n) from terminal.hom_ext _ _]
+    terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) from terminal.hom_ext _ _]
   infer_instance
 
 /-- **The multiplication of binary forms is proper.** -/
 instance isProper_multiplication : IsProper (multiplication.{u} n) := by
-  have h2 : IsProper (terminal.from (projectiveSpaceAtUniverse.{u} (n + 1))) :=
-    ProjectiveSpace.isProper_terminal_from (n + 1)
+  have h2 : IsProper (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) :=
+    AlgebraicGeometry.ProjectiveSpace.isProper_terminal_from (n + 1)
   have : IsProper (multiplication.{u} n ≫ terminal.from _) := by
     rw [show multiplication.{u} n ≫ terminal.from _ = terminal.from (Prod.{u} n) from
       terminal.hom_ext _ _]

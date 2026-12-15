@@ -32,15 +32,17 @@ quotients by open ideals are faithfully flat.
   taut homomorphism with faithfully flat quotient maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness in the Bootstrap sense is invariant under isomorphisms of algebraic spaces over
 `S` with values in `Type (max w u)`, as being locally of finite type is. -/
@@ -55,10 +57,11 @@ instance flatPropertyULift_respectsIso :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -75,7 +78,7 @@ theorem isSurjective_formalSpectrumMap_iff_surjective_stage
     (K : TopologicalRing.WeakIdealOfDefinitionIndex C)
     (hIK : I.val ≤ Ideal.comap φ.toRingHom K.val) :
     IsSurjective B S hS (formalSpectrumMap hA φ) ↔
-      Surjective (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap K.val φ.toRingHom hIK))) := by
   have hsource := bijective_pointsMapULift_formalSpectrumInclusion B S hS hC E K
   have htarget := bijective_pointsMapULift_formalSpectrumInclusion B S hS hA D I
@@ -86,7 +89,7 @@ theorem isSurjective_formalSpectrumMap_iff_surjective_stage
     (Space.pointsMapULift.{u + 1} B S hS _
       (formalSpectrumInclusion D (OrderDual.toDual I)).hom)
     (Space.pointsMapULift.{u + 1} B S hS _
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (φ.stageMap I K hIK))).hom)
     (Space.pointsMapULift.{u + 1} B S hS _ (formalSpectrumMap hA φ).hom)
     hsource htarget fun p ↦ (pointsMapULift_square hspec p).symm).symm.trans
@@ -119,8 +122,8 @@ theorem faithfullyFlat_quotientMap_of_surjective_flat_formalSpectrumMap
     (Ideal.map_le_iff_le_comap.mp subset_closure)).mp hsurj
   have hflatStage := flat_quotientMap_of_flatULift_formalSpectrumMap hA hC D E φ hφ hrep
     hflat I hI
-  exact (flat_and_surjective_SpecMap_iff _).mp
-    ⟨(HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflatStage, hstage⟩
+  exact (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mp
+    ⟨(AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr hflatStage, hstage⟩
 
 /-- Let `f : X ⟶ Y` be a morphism of fppf sheaves over `S` which is representable by
 algebraic spaces, surjective and flat, with `Y` an affine formal algebraic space, let `C` be a
@@ -164,3 +167,4 @@ theorem exists_taut_faithfullyFlatQuotients_of_surjective_flat
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

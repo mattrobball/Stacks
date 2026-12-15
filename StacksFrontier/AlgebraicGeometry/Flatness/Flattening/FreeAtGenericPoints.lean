@@ -57,34 +57,36 @@ along the isomorphism, which leaves their index types unchanged.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A module is free of rank `p` near `x` if its restriction to some open neighbourhood of
 `x` is finite locally free of rank `p`. -/
-abbrev FreeAtPointOfRank {X : Scheme.{u}} (F : X.Modules) (x : X) (p : ℕ) : Prop :=
+abbrev FreeAtPointOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) (p : ℕ) : Prop :=
   ∃ U : X.Opens, x ∈ U ∧
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank
-      ((Scheme.Modules.pullback U.ι).obj F) p
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) p
 
 /-- The standing situation of a smooth morphism with geometrically irreducible fibres and a
 finite type quasi-coherent module on its source. -/
 @[stacks 05MP "the situation"]
 structure FreeAtGenericPointsSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The total space. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The smooth family. -/
   f : X ⟶ S
   /-- The family is smooth. -/
-  [smooth : Smooth f]
+  [smooth : AlgebraicGeometry.Smooth f]
   /-- Every fibre is geometrically irreducible. -/
   geometricallyIrreducibleFibers : ∀ s : S,
-    GeometricallyIrreducible (f.fiberToSpecResidueField s)
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField s)
   /-- The module on the total space. -/
   F : X.Modules
   /-- The module is quasi-coherent. -/
@@ -105,7 +107,7 @@ noncomputable abbrev baseChangeMap (D : FreeAtGenericPointsSituation.{u}) (T : O
 noncomputable abbrev baseChangeModule
     (D : FreeAtGenericPointsSituation.{u}) (T : Over D.S) :
     (pullback D.f T.hom).Modules :=
-  (Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.F
+  (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.F
 
 /-- The module pulled back to `X ×_S T` is free of rank `p` near the generic point of
 every fibre over `T`. -/
@@ -118,16 +120,16 @@ abbrev Condition (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 
 /-- Finite local freeness of a fixed rank is stable under pullback. -/
 private theorem pullback_rank
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules) (p : ℕ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : X.Modules) (p : ℕ)
     [h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p] :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback f).obj M) p := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) p := by
   have : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
   have h' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M p :=
     { exists_isFiniteLocallyFreeOfRankData := h.exists_isFiniteLocallyFreeOfRankData }
   have hres : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback f).obj M) p :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) p :=
     Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData f.base
       f.toRingCatSheafHom M p h'
   exact { exists_isFiniteLocallyFreeOfRankData :=
@@ -136,7 +138,7 @@ private theorem pullback_rank
 /-- Finite local freeness of a fixed rank is invariant under an isomorphism of modules: the
 local generating sections transport along the isomorphism with the same index types. -/
 private theorem rank_of_module_iso
-    {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (p : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (p : ℕ)
     [h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} M p] :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u} N p := by
   obtain ⟨q, hq, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
@@ -182,12 +184,12 @@ private noncomputable def baseChangeModuleIso
     (D : FreeAtGenericPointsSituation.{u}) {T T' : Over D.S}
     (φ : pullback D.f T'.hom ⟶ pullback D.f T.hom)
     (hφ : φ ≫ pullback.fst D.f T.hom = pullback.fst D.f T'.hom) :
-    (Scheme.Modules.pullback φ).obj (D.baseChangeModule T) ≅ D.baseChangeModule T' := by
-  let hobj : ((Scheme.Modules.pullback (φ ≫ pullback.fst D.f T.hom)).obj D.F) =
-      ((Scheme.Modules.pullback (pullback.fst D.f T'.hom)).obj D.F) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback φ).obj (D.baseChangeModule T) ≅ D.baseChangeModule T' := by
+  let hobj : ((AlgebraicGeometry.Scheme.Modules.pullback (φ ≫ pullback.fst D.f T.hom)).obj D.F) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f T'.hom)).obj D.F) :=
     congrArg (fun f : pullback D.f T'.hom ⟶ D.X =>
-      (Scheme.Modules.pullback f).obj D.F) hφ
-  exact (Scheme.Modules.pullbackComp φ (pullback.fst D.f T.hom)).app D.F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj D.F) hφ
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackComp φ (pullback.fst D.f T.hom)).app D.F ≪≫
     eqToIso hobj
 
 /-- The fibrewise generic-point condition is preserved by a further base change. -/
@@ -198,28 +200,28 @@ theorem condition_of_hom (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
   classical
   intro t' ξ' hξ'
   let t := g.left t'
-  let ρ : Spec (T'.left.residueField t') ⟶ Spec (T.left.residueField t) :=
-    Spec.map (Scheme.Hom.residueFieldMap g.left t')
+  let ρ : AlgebraicGeometry.Spec (T'.left.residueField t') ⟶ AlgebraicGeometry.Spec (T.left.residueField t) :=
+    AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.residueFieldMap g.left t')
   let φ : pullback D.f T'.hom ⟶ pullback D.f T.hom := Stacks.BaseChange.transition D.f g
   let ψ : (D.baseChangeMap T').fiber t' ⟶ (D.baseChangeMap T).fiber t :=
     pullback.map _ _ _ _ φ ρ g.left (Stacks.BaseChange.transition_isPullback D.f g).w.symm
-      (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g.left t').symm
-  have hfib := isPullback_fiberToSpecResidueField_of_isPullback
+      (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g.left t').symm
+  have hfib := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (Stacks.BaseChange.transition_isPullback D.f g) t'
-  have hρ : Surjective ρ := by
-    rw [surjective_iff]
+  have hρ : AlgebraicGeometry.Surjective ρ := by
+    rw [AlgebraicGeometry.surjective_iff]
     intro z
     have : Unique (PrimeSpectrum (T'.left.residueField t')) := PrimeSpectrum.instUnique
     have : Unique (PrimeSpectrum (T.left.residueField t)) := PrimeSpectrum.instUnique
     exact ⟨default, Subsingleton.elim _ _⟩
-  have hψ : Surjective ψ := MorphismProperty.of_isPullback hfib.flip hρ
+  have hψ : AlgebraicGeometry.Surjective ψ := MorphismProperty.of_isPullback hfib.flip hρ
   have hξ : IsGenericPoint (ψ ξ') Set.univ :=
     genericPoint_map_of_surjective ψ ψ.continuous hψ.surj hξ'
   have hpoint : φ ((D.baseChangeMap T').fiberι t' ξ') =
       (D.baseChangeMap T).fiberι t (ψ ξ') := by
     have hc : ψ ≫ (D.baseChangeMap T).fiberι t =
         (D.baseChangeMap T').fiberι t' ≫ φ := by
-      dsimp [ψ, φ, Scheme.Hom.fiberι, Scheme.Hom.fiber, pullback.map]
+      dsimp [ψ, φ, AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber, pullback.map]
       simp only [pullback.lift_fst]
     simpa using
       (congrArg (fun k : (D.baseChangeMap T').fiber t' ⟶ pullback D.f T.hom => k ξ') hc).symm
@@ -230,27 +232,27 @@ theorem condition_of_hom (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
     rw [hpoint]
     exact hU
   let k : V.toScheme ⟶ U.toScheme := φ.resLE U V le_rfl
-  have hk : k ≫ U.ι = V.ι ≫ φ := Scheme.Hom.resLE_comp_ι φ le_rfl
-  have : IsOpenImmersion U.ι := inferInstance
-  have : IsOpenImmersion V.ι := inferInstance
+  have hk : k ≫ U.ι = V.ι ≫ φ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι φ le_rfl
+  have : AlgebraicGeometry.IsOpenImmersion U.ι := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion V.ι := inferInstance
   have hLocal : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback k).obj ((Scheme.Modules.pullback U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback k).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj
         (D.baseChangeModule T))) p :=
     pullback_rank k _ p
   have hfst : φ ≫ pullback.fst D.f T.hom = pullback.fst D.f T'.hom :=
     Stacks.BaseChange.transition_comp_fst D.f g
   let eTotal := baseChangeModuleIso D φ hfst
-  have hobj : ((Scheme.Modules.pullback (V.ι ≫ φ)).obj (D.baseChangeModule T)) =
-      ((Scheme.Modules.pullback (k ≫ U.ι)).obj (D.baseChangeModule T)) :=
+  have hobj : ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ φ)).obj (D.baseChangeModule T)) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (k ≫ U.ι)).obj (D.baseChangeModule T)) :=
     congrArg (fun f : V.toScheme ⟶ pullback D.f T.hom =>
-      (Scheme.Modules.pullback f).obj (D.baseChangeModule T)) hk.symm
-  let eRestrict : (Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T') ≅
-      (Scheme.Modules.pullback k).obj ((Scheme.Modules.pullback U.ι).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj (D.baseChangeModule T)) hk.symm
+  let eRestrict : (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T') ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj
         (D.baseChangeModule T)) :=
-    (Scheme.Modules.pullback V.ι).mapIso eTotal.symm ≪≫
-      (Scheme.Modules.pullbackComp V.ι φ).app (D.baseChangeModule T) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback V.ι).mapIso eTotal.symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι φ).app (D.baseChangeModule T) ≪≫
       eqToIso hobj ≪≫
-      ((Scheme.Modules.pullbackComp k U.ι).app (D.baseChangeModule T)).symm
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp k U.ι).app (D.baseChangeModule T)).symm
   exact ⟨V, hV, rank_of_module_iso eRestrict.symm p⟩
 
 /-- The subterminal set-valued functor recording whether the pulled-back module is free of
@@ -268,3 +270,4 @@ noncomputable def freeAtGenericPointsFunctor
 end FreeAtGenericPointsSituation
 
 end AlgebraicGeometry
+end Stacks

@@ -31,13 +31,15 @@ every abelian presheaf on `𝒳` which is a sheaf.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 attribute [local instance] hasPointwiseRightKanExtension_homFunctor
@@ -53,11 +55,11 @@ variable (hf : AlgebraicStacks.IsSmooth B S hS f)
 pointwise right Kan extension. -/
 theorem hasPointwiseRightKanExtension_subsiteFunctor_ab :
     ∀ G : (LisseEtale.{u, w} B S hS 𝒳)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).op.HasPointwiseRightKanExtension G :=
   fun _ Y => by
   have := hasLimitsOfShape_of_essentiallySmall.{u + 1}
-    (StructuredArrow Y (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    (StructuredArrow Y (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)).op)
     AddCommGrpCat.{u + 1}
   infer_instance
@@ -78,7 +80,7 @@ attribute [local instance] hasPointwiseRightKanExtension_subsiteFunctor_ab
 two inclusions is invertible at every abelian presheaf on `𝒳` which is a sheaf. -/
 theorem isIso_ranBaseChange_app_of_isSheaf (G : (𝒳.val.val.obj)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
     (hG : Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale) G) :
-    IsIso ((SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    IsIso ((CategoryTheory.SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
       (smoothObject_map.{u, w} B S hS f hf)).ranBaseChange.app G) := by
   have hG' : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
       (G ⋙ forget AddCommGrpCat.{u + 1}) :=
@@ -101,11 +103,11 @@ variable (hf : AlgebraicStacks.IsFlat B S hS f)
 pointwise right Kan extension. -/
 theorem hasPointwiseRightKanExtension_subsiteFunctor_ab :
     ∀ G : (FlatFppf B S hS 𝒳)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
         (flatObject_map B S hS f hf)).op.HasPointwiseRightKanExtension G :=
   fun _ Y => by
   have := hasLimitsOfShape_of_essentiallySmall.{u + 1}
-    (StructuredArrow Y (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    (StructuredArrow Y (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (objectProperty B S hS 𝒳) (flatObject_map B S hS f hf)).op)
     AddCommGrpCat.{u + 1}
   infer_instance
@@ -122,7 +124,7 @@ attribute [local instance] hasPointwiseRightKanExtension_subsiteFunctor_ab
 two inclusions is invertible at every abelian presheaf on `𝒳` which is a sheaf. -/
 theorem isIso_ranBaseChange_app_of_isSheaf (G : (𝒳.val.val.obj)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
     (hG : Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf) G) :
-    IsIso ((SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
+    IsIso ((CategoryTheory.SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
       (flatObject_map B S hS f hf)).ranBaseChange.app G) := by
   have hG' : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
       (G ⋙ forget AddCommGrpCat.{u + 1}) :=
@@ -135,3 +137,4 @@ theorem isIso_ranBaseChange_app_of_isSheaf (G : (𝒳.val.val.obj)ᵒᵖ ⥤ Add
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

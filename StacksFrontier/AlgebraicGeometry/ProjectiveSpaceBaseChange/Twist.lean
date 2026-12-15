@@ -76,11 +76,13 @@ the same term elaborate at once, and the final isomorphism is then assembled aft
 * [Stacks Project, Tag 08A4](https://stacks.math.columbia.edu/tag/08A4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,8 +106,8 @@ public theorem projectiveTwist_eq (n : ℕ)
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(((projectiveSpaceOverRing n (.of R)).toSheafedSpace)).presheaf,
             (((projectiveSpaceOverRing n (.of R)).toSheafedSpace)).IsSheaf⟩))).obj
-        (F, (Scheme.Modules.pullback
-          (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+        (F, (AlgebraicGeometry.Scheme.Modules.pullback
+          (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
           (projectiveSpaceAtUniverseTwistingSheaf n d)) :=
   rfl
 
@@ -114,16 +116,16 @@ sheaf of `ℙⁿ_S`: both are pulled back from the integral model, and the base-
 identity on the integral model. -/
 public noncomputable def twistingSheafPullbackIso
     (f : CommRingCat.of R ⟶ CommRingCat.of S) (n : ℕ) (d : ℤ) :
-    (Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
-        ((Scheme.Modules.pullback
-          (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
           (projectiveSpaceAtUniverseTwistingSheaf n d)) ≅
-      (Scheme.Modules.pullback
-          (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of S)))).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback
+          (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of S)))).obj
         (projectiveSpaceAtUniverseTwistingSheaf n d) :=
-  (Scheme.Modules.pullbackComp (projectiveSpaceOverRingMap n f)
-      (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n (Spec.map f))).app _
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverRingMap n f)
+      (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n (AlgebraicGeometry.Spec.map f))).app _
 
 /-- The tensor-product step of `AlgebraicGeometry.projectiveTwistPullbackIso`, stated in the
 bifunctor spelling so that no unfolding of `projectiveTwist` is needed: the pair at which the
@@ -135,26 +137,26 @@ public noncomputable def projectiveTwistPullbackCoreIso
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨(((projectiveSpaceOverRing n (.of S)).toSheafedSpace)).presheaf,
           (((projectiveSpaceOverRing n (.of S)).toSheafedSpace)).IsSheaf⟩))).obj
-      ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F,
-        (Scheme.Modules.pullback
-          (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of S)))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F,
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of S)))).obj
           (projectiveSpaceAtUniverseTwistingSheaf n d)) ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(((projectiveSpaceOverRing n (.of R)).toSheafedSpace)).presheaf,
               (((projectiveSpaceOverRing n (.of R)).toSheafedSpace)).IsSheaf⟩))).obj
-          (F, (Scheme.Modules.pullback
-            (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+          (F, (AlgebraicGeometry.Scheme.Modules.pullback
+            (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
             (projectiveSpaceAtUniverseTwistingSheaf n d))) :=
   ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(((projectiveSpaceOverRing n (.of S)).toSheafedSpace)).presheaf,
         (((projectiveSpaceOverRing n (.of S)).toSheafedSpace)).IsSheaf⟩))).mapIso
-      (Iso.prod (Iso.refl ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F))
+      (Iso.prod (Iso.refl ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F))
         (twistingSheafPullbackIso f n d).symm) ≪≫
     ((Stacks.RingedSpace.comparisonBifunctorIso
         (projectiveSpaceOverRingMap n f).toLRSHom.toShHom).app
-      (F, (Scheme.Modules.pullback
-        (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+      (F, (AlgebraicGeometry.Scheme.Modules.pullback
+        (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
         (projectiveSpaceAtUniverseTwistingSheaf n d))).symm
 
 /-- **Twisting on projective space commutes with base change of the coefficient ring:**
@@ -163,8 +165,8 @@ public noncomputable def projectiveTwistPullbackIso
     (f : CommRingCat.of R ⟶ CommRingCat.of S) (n : ℕ) (d : ℤ)
     (F : (projectiveSpaceOverRing n (.of R)).Modules) :
     projectiveTwist n
-        ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F) d ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F) d ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
         (projectiveTwist n F d) := by
   rw [projectiveTwist_eq n _ d, projectiveTwist_eq n F d]
   exact projectiveTwistPullbackCoreIso f n d F
@@ -176,9 +178,9 @@ public theorem isZero_Hgroup_projectiveTwist_pullback_iff
     (F : (projectiveSpaceOverRing n (.of R)).Modules) (d : ℤ) (i : ℕ) :
     IsZero (Hgroup (projectiveSpaceOverRing n (.of S)).ringCatSheaf ⊤ i
         (projectiveTwist n
-          ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F) d)) ↔
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj F) d)) ↔
       IsZero (Hgroup (projectiveSpaceOverRing n (.of S)).ringCatSheaf ⊤ i
-        ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverRingMap n f)).obj
           (projectiveTwist n F d))) :=
   ((Hfunctor (projectiveSpaceOverRing n (.of S)).ringCatSheaf ⊤ i).mapIso
     (projectiveTwistPullbackIso f n d F)).isZero_iff
@@ -188,18 +190,18 @@ public theorem isZero_Hgroup_projectiveTwist_pullback_iff
 degrees `1 ≤ i ≤ n`. Tag 08A4 is therefore equivalent to flat base change for those cohomology
 groups, and nothing else; the tag is not proved here. -/
 public theorem isMRegular_pullback_iff_forall_isZero (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent]
+    [Algebra k K] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (m : ℤ) :
-    letI : IsLocallyNoetherian (projectiveSpaceOverRing n (.of K)) :=
-      projectiveSpaceOver_isLocallyNoetherian n (Spec (.of K))
-    letI : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k K n)).obj F).IsCoherent :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of K)) :=
+      projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of K))
+    letI : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k K n)).obj F)) :=
       isCoherent_pullback (projectiveSpaceFieldExtensionMap k K n) F
     IsMRegular K n
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m ↔
       ∀ i : ℕ, 1 ≤ i → i ≤ n →
         IsZero (Hgroup (projectiveSpaceOverRing n (.of K)).ringCatSheaf ⊤ i
-          ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
             (projectiveTwist n F (m - i)))) := by
   refine forall_congr' fun i => forall_congr' fun _ => forall_congr' fun _ => ?_
   exact isZero_Hgroup_projectiveTwist_pullback_iff
@@ -208,3 +210,4 @@ public theorem isMRegular_pullback_iff_forall_isZero (k K : Type u) [Field k] [F
 end AlgebraicGeometry
 
 end
+end Stacks

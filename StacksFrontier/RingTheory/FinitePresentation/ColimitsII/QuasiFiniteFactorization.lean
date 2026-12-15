@@ -48,9 +48,10 @@ closed point of the open subset it cuts out in the fibre, a finite type scheme o
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Stacks 034Z -/
 
@@ -62,7 +63,7 @@ private theorem finiteType_and_isJacobsonRing_fiber {R S : Type*} [CommRing R] [
     unfold Ideal.Fiber; infer_instance
   exact ⟨this, isJacobsonRing_of_finiteType (A := p.ResidueField)⟩
 
-open PrimeSpectrum in
+open _root_.PrimeSpectrum in
 /-- Let `R → S` be of finite type, `p` a prime of `R` and `W ⊆ Spec S` an open set meeting the
 fibre over `p`. Then `W` contains a prime `q` over `p` which is maximal among the primes of `S`
 over `p`: the fibre is the spectrum of the Jacobson ring `κ(p) ⊗_R S`, so its nonempty open
@@ -90,7 +91,7 @@ theorem PrimeSpectrum.exists_mem_forall_eq_of_le_of_comap_eq {R S : Type*} [Comm
     PrimeSpectrum.ext (hmax.eq_of_le (e (⟨Q, hQ⟩ : F)).isPrime.ne_top hle')
   exact congrArg Subtype.val (e.injective heq).symm
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `A` be a Cohen–Macaulay Noetherian local ring and `φ : S → A` a ring map such that every
 element of `A` is a unit multiple of an element of the image of `φ`, e.g. a localization of a
 quotient of `S`. Then there are `a₁, …, a_d ∈ S` whose images lie in the maximal ideal of `A`,
@@ -146,7 +147,7 @@ theorem Module.IsMaximalCohenMacaulay.exists_isRegular_map_ringKrullDim_quotient
   have := WithTop.add_right_cancel (ENat.natCast_ne_top _) h'
   rw [this]; rfl
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `q` be a prime of an `R`-algebra `S` over `𝔭 = R ∩ q` and let `a₁, …, a_d ∈ S` be such
 that the quotient of the fibre ring `S_q/𝔭S_q` by the images of the `aᵢ` has dimension `0`. Then
 `q` is the only prime `Q ⊆ q` of `S` containing `𝔭S` and all the `aᵢ`. The fibre ring is spelled
@@ -205,7 +206,7 @@ private theorem isLocalization_primeCompl_map_quotient_mk {S : Type*} [CommRing 
   exact Ideal.algebraMapSubmonoid_primeCompl_of_liesOver_surjective
     (q.map (Ideal.Quotient.mk I)) q Ideal.Quotient.mk_surjective ▸ inferInstance
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `q` be a prime of an `R`-algebra `S` over `𝔭 = R ∩ q`. A sequence of elements of `S`
 which is regular in the fibre ring `S_q/𝔭S_q`, spelled as the localization of `S/𝔭S` at the image
 of `q` (Lemma 00RH), is regular in `S_q/𝔪S_q`, `𝔪` the maximal ideal of `R_𝔭` (Lemma 00MG). -/
@@ -250,7 +251,7 @@ theorem RingTheory.Sequence.IsRegular.map_quotient_maximalIdeal_localization {R 
     Function.comp_apply]
   rw [he]
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `R` be Noetherian, `S` a flat `R`-algebra of finite type and `q` a prime of `S` over
 `𝔭 = R ∩ q`. If `a₁, …, a_d ∈ S` map to a regular sequence in `S_q/𝔪S_q`, `𝔪` the maximal ideal
 of `R_𝔭`, then `S_q/(a₁, …, a_d)` is flat over `R_𝔭`. This is Lemma 00MG. -/
@@ -304,7 +305,7 @@ theorem Module.Flat.localizedModule_quotient_ofList {R S : Type*} [CommRing R] [
   have : Module.Flat R T := Module.Flat.trans R (Localization.AtPrime (q.under R)) T
   exact Module.Flat.of_linearEquiv (e.restrictScalars R)
 
-open PrimeSpectrum in
+open _root_.PrimeSpectrum in
 /-- Let `R → S` be of finite type and `q` a prime of `S` which is both maximal and minimal among
 the primes of `S` with the same image in `Spec R`. Then `R → S` is quasi-finite at `q`: the point
 `q` is closed and stable under generalization in its fibre, the spectrum of the Noetherian
@@ -389,7 +390,7 @@ theorem Localization.Away.flat_and_quasiFinite_of_forall {R T : Type*} [CommRing
       (X := PrimeSpectrum.comap (algebraMap R (Localization.Away g)) ⁻¹' {p})
     exact Set.toFinite _
 
-open PrimeSpectrum IsLocalRing in
+open _root_.PrimeSpectrum _root_.IsLocalRing in
 /-- Let `R` be Noetherian, `R → S` flat of finite presentation and `𝔭` a prime of `R` in the image
 of `Spec S → Spec R`. Then there is an `S`-algebra `S'` which is quasi-finite, flat and of finite
 presentation over `R` and whose spectrum has `𝔭` in its image. This is the local step of Lemma
@@ -492,7 +493,7 @@ theorem Algebra.exists_quasiFinite_flat_finitePresentation_mem_range {R S : Type
   rw [IsScalarTower.algebraMap_eq R (S ⧸ J) (Localization.Away g), comap_comp_apply, h1,
     hcomap, hq''c, hqp]
 
-open PrimeSpectrum in
+open _root_.PrimeSpectrum in
 /-- Lemma 034Z over a Noetherian base: a faithfully flat ring map `R → S` of finite presentation
 with `R` Noetherian factors through `R → S'` quasi-finite, faithfully flat and of finite
 presentation; `S'` is a finite product of the rings of
@@ -551,3 +552,4 @@ theorem Algebra.exists_quasiFinite_faithfullyFlat_finitePresentation
   have : IsScalarTower R S (R ⊗[R₀] T₀) := .of_algebraMap_eq fun r => (φ.commutes r).symm
   exact ⟨R ⊗[R₀] T₀, inferInstance, inferInstance, inferInstance, this, inferInstance,
     inferInstance, inferInstance⟩
+end Stacks

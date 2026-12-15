@@ -81,6 +81,7 @@ makes that canonical map injective, which forces injectivity here.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w
 
 namespace Deformation.Examples
@@ -133,7 +134,7 @@ public noncomputable def kernelModule (π : Q →ₐ[k] P) (hsurj : Function.Sur
 
 end
 
-open TensorProduct TrivSqZeroExt
+open _root_.TensorProduct TrivSqZeroExt
 
 section FirstOrder
 
@@ -338,7 +339,7 @@ private theorem firstOrderConormalHom_conormalCompare (hπa : IsFirstOrderReduct
     (hker : ∀ x : Q, π x = 0 → x ∈ kerIdeal k V • (⊤ : Submodule (TrivSqZeroExt k V) Q))
     (z : ↥(kerIdeal k V) ⊗[TrivSqZeroExt k V] Q) :
     firstOrderConormalHom π hπ (conormalCompare π hπa z)
-      = (kerIdeal k V).tensorSMulHom Q z := by
+      = (Ideal.tensorSMulHom (kerIdeal k V) Q z) := by
   induction z with
   | tmul i q =>
     change firstOrderConormalHom π hπ (π q ⊗ₜ[k] (i : TrivSqZeroExt k V).snd)
@@ -355,14 +356,14 @@ public theorem injective_firstOrderConormalHom [Module.Flat (TrivSqZeroExt k V) 
     (hπa : IsFirstOrderReduction V π) (hπ : Function.Surjective π)
     (hker : ∀ x : Q, π x = 0 → x ∈ kerIdeal k V • (⊤ : Submodule (TrivSqZeroExt k V) Q)) :
     Function.Injective (firstOrderConormalHom (V := V) π hπ) := by
-  have hτ : Function.Injective ((kerIdeal k V).tensorSMulHom Q) :=
-    ((kerIdeal k V).injective_tensorSMulHom_iff Q).2
+  have hτ : Function.Injective ((Ideal.tensorSMulHom (kerIdeal k V) Q)) :=
+    ((Ideal.injective_tensorSMulHom_iff (kerIdeal k V) Q)).2
       (Module.Flat.rTensor_preserves_injective_linearMap (M := Q)
         (kerIdeal k V).subtype Subtype.val_injective)
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
   obtain ⟨z, rfl⟩ := conormalCompare_surjective π hπa hπ x
   rw [firstOrderConormalHom_conormalCompare π hπa hπ hker] at hx
-  have hz0 : (kerIdeal k V).tensorSMulHom Q z = (kerIdeal k V).tensorSMulHom Q 0 := by
+  have hz0 : (Ideal.tensorSMulHom (kerIdeal k V) Q z) = (Ideal.tensorSMulHom (kerIdeal k V) Q 0) := by
     rw [hx, map_zero]
   rw [hτ hz0, map_zero]
 
@@ -373,8 +374,8 @@ public theorem exists_firstOrderConormalHom_eq (hπa : IsFirstOrderReduction V �
     (hπ : Function.Surjective π)
     (hker : ∀ x : Q, π x = 0 → x ∈ kerIdeal k V • (⊤ : Submodule (TrivSqZeroExt k V) Q))
     {y : Q} (hy : π y = 0) : ∃ x, firstOrderConormalHom (V := V) π hπ x = y := by
-  have hmem : y ∈ LinearMap.range ((kerIdeal k V).tensorSMulHom Q) := by
-    rw [(kerIdeal k V).range_tensorSMulHom Q]
+  have hmem : y ∈ LinearMap.range ((Ideal.tensorSMulHom (kerIdeal k V) Q)) := by
+    rw [(Ideal.range_tensorSMulHom (kerIdeal k V) Q)]
     exact hker y hy
   obtain ⟨z, hz⟩ := hmem
   exact ⟨conormalCompare π hπa z,
@@ -383,3 +384,4 @@ public theorem exists_firstOrderConormalHom_eq (hπa : IsFirstOrderReduction V �
 end FirstOrder
 
 end Deformation.Examples
+end Stacks

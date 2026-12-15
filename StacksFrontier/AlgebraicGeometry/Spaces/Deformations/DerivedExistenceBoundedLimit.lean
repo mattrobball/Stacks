@@ -37,6 +37,7 @@ In Situation [Stacks, Tag 0DIK] let
 * [Stacks Project, Tag 0DIL](https://stacks.math.columbia.edu/tag/0DIL)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -46,12 +47,13 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The statements below read `D(𝒪_X)` at the standard model `spaceHasDerivedCategory`. The
 small-Hom model `ChaoticComparison.sheafOfModules_hasDerivedCategory`, reachable in this import
@@ -69,22 +71,22 @@ has a derived limit `L = R lim_{D(𝒪_X)} Kₙ`. For every coherator `DQ_X` and
 above some degree. Every derived limit of the tower in `D_QCoh(𝒪_X)` lies in `D⁻_QCoh(𝒪_X)`. -/
 theorem derivedLimit_isBoundedAbove :
     (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.spaceTower L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L) ∧
     (∀ (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
           D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K →
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj K) :=
@@ -121,7 +123,7 @@ abbrev quasicoherentLimit :
 /-- `K` is a derived limit of the tower `(Rjₙ,* Kₙ)` in `D_QCoh(𝒪_X)`. -/
 theorem isDerivedLimit_quasicoherentLimit :
     ∃ _ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩,
-      IsDerivedLimit D.quasicoherentTower D.quasicoherentLimit :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower D.quasicoherentLimit :=
   (D.derivedLimit_isBoundedAbove.2.2.1 D.coherator D.coheratorAdjunction D.derivedLimit
     D.isDerivedLimit_derivedLimit).1
 
@@ -151,22 +153,22 @@ sheaves vanish above some degree. Every derived limit of the tower in `D_QCoh(�
   choice of coherator and of derived limits"]
 theorem derivedLimit_isBoundedAbove :
     (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.toSeparated.spaceTower L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.spaceTower L) ∧
     (∀ (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
           D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.toSeparated.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.spaceTower L →
         (∃ _ : HasProduct fun n : ℕ => D.toSeparated.quasicoherentTower.obj ⟨n⟩,
-          IsDerivedLimit D.toSeparated.quasicoherentTower (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.quasicoherentTower (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.toSeparated.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.toSeparated.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.quasicoherentTower K →
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B (limitBase D.system) D.containsLimitBase
           D.X.left c ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj K) :=
@@ -177,3 +179,4 @@ end DerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,15 +32,17 @@ is well-nigh affine, with chart `Q ⟶ 𝒰''`.
 * `AlgebraicGeometry.Stack.exists_openSubstack_isWellNighAffine_of_mem`: the shrinking step.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An open substack contains a field-valued point exactly when its point set contains the
 class of that point**: one direction is the definition of the point set, the other is that the
@@ -69,7 +71,7 @@ theorem preimage_le_of_subspaceOfOpens_preimage_le {V W : BigFppfOver B S hS} (s
   have hmem : i ≫ s ∈ (Space.subspaceOfOpens B S hS W Z).obj (op _) := by
     rw [Space.mem_subspaceOfOpens_iff]
     intro y
-    rw [Functor.map_comp, hi, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, hi, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact y.property
   have ht : i ∈ ((Space.subspaceOfOpens B S hS W Z).preimage (yoneda.map t)).obj (op _) :=
     h (op _) (show i ∈ ((Space.subspaceOfOpens B S hS W Z).preimage (yoneda.map s)).obj (op _)
@@ -78,29 +80,29 @@ theorem preimage_le_of_subspaceOfOpens_preimage_le {V W : BigFppfOver B S hS} (s
   rw [Space.mem_subspaceOfOpens_iff] at ht
   obtain ⟨y, rfl⟩ : x ∈ Set.range O.ι := by rwa [O.range_ι]
   have := ht y
-  rwa [Functor.map_comp, hi, Scheme.Hom.comp_apply] at this
+  rwa [Functor.map_comp, hi, AlgebraicGeometry.Scheme.Hom.comp_apply] at this
 
 /-- In a groupoid scheme with affine objects and finite locally free source and target, a point
 of an invariant open `Z` has an invariant affine open neighbourhood contained in `Z`: its orbit is
 finite and lies in `Z`, so it lies in a basic open of the objects inside `Z` (Properties, Lemma
 01ZY), and Groupoids, Lemma 03JE, applies inside that basic open. -/
 private theorem exists_isInvariantOpen_isAffineOpen_mem_le_of_mem
-    {X : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme X) [IsAffine G.objects.left]
+    {X : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme X) [AlgebraicGeometry.IsAffine G.objects.left]
     [Stacks.Morphisms.IsFiniteLocallyFree G.source.left]
     [Stacks.Morphisms.IsFiniteLocallyFree G.target.left] (Z : G.objects.left.Opens)
     (hZ : Stacks.Groupoids.IsInvariantOpen G Z) (w : G.objects.left) (hw : w ∈ Z) :
     ∃ Q : G.objects.left.Opens,
-      Stacks.Groupoids.IsInvariantOpen G Q ∧ IsAffineOpen Q ∧ w ∈ Q ∧ Q ≤ Z := by
+      Stacks.Groupoids.IsInvariantOpen G Q ∧ AlgebraicGeometry.IsAffineOpen Q ∧ w ∈ Q ∧ Q ≤ Z := by
   have hT : G.target.left.base '' (G.source.left.base ⁻¹' {w}) ⊆ (Z : Set G.objects.left) := by
     rintro _ ⟨r, hr, rfl⟩
     exact hZ r (show G.source.left.base r ∈ (Z : Set G.objects.left) from hr ▸ hw)
-  have : IsFinite G.source.left :=
+  have : AlgebraicGeometry.IsFinite G.source.left :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       G.source.left).mp inferInstance).1
-  obtain ⟨r, hrT, hrZ⟩ := (isAffineOpen_top G.objects.left).exists_basicOpen_subset_of_finite
-    ((G.source.left.finite_preimage_singleton w).image _) (fun x _ => trivial) Z hT
+  obtain ⟨r, hrT, hrZ⟩ := (IsAffineOpen.exists_basicOpen_subset_of_finite (AlgebraicGeometry.isAffineOpen_top G.objects.left)
+    ((G.source.left.finite_preimage_singleton w).image _) (fun x _ => trivial) Z hT)
   obtain ⟨Q, hQinv, hQaff, hwQ, hQr⟩ := GroupoidScheme.exists_isInvariantOpen_isAffineOpen_mem_le
-    G w _ ((isAffineOpen_top G.objects.left).basicOpen r) hrT
+    G w _ ((AlgebraicGeometry.isAffineOpen_top G.objects.left).basicOpen r) hrT
   exact ⟨Q, hQinv, hQaff, hwQ, hQr.trans hrZ⟩
 
 /-- **A point of an open substack of a well-nigh affine algebraic stack has a well-nigh affine
@@ -123,10 +125,10 @@ theorem exists_openSubstack_isWellNighAffine_of_mem (𝒰 : AlgebraicStacks.{u, 
   classical
   obtain ⟨W, hW, f, hsurj, hflat, hfin, hfp⟩ := h𝒰
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS W).val.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS).obj ⋙
           typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver W
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   obtain ⟨V, eR, s, t, c, hG, hs, ht, hsF, htF, ⟨hE⟩⟩ :=
     exists_flatChartPresentation 𝒰 f eU hsurj hflat hfin hfp
   -- the invariant open `Z = f⁻¹(𝒰')` of `W` (Stacks 0507)
@@ -171,14 +173,14 @@ theorem exists_openSubstack_isWellNighAffine_of_mem (𝒰 : AlgebraicStacks.{u, 
     ((BigFppfOver.toScheme B S hS).mapIso (eqToIso pz.over) ≪≫ pz.isSpec).inv.base
       (IsLocalRing.closedPoint pz.carrier)
   have hτ : ∀ y : (BigFppfOver.toScheme B S hS).obj pz.obj.left, y = τ := fun y =>
-    (Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).mapIso (eqToIso pz.over) ≪≫
+    (AlgebraicGeometry.Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).mapIso (eqToIso pz.over) ≪≫
       pz.isSpec)).injective (Subsingleton.elim _ _)
   let w : G.objects.left := ((BigFppfOver.toScheme B S hS).map pz.obj.hom).base τ
   rw [← hz₀] at hv
   have hwZ : w ∈ Z :=
     (hchar pz.obj).1 ((OpenSubstack.property_iff_pointClass_mem_pointSet 𝒰' _).2 hv) τ
   -- the orbit of `w` lies in `Z`; an invariant affine open `Q ∋ w` inside `Z`
-  have : IsAffine G.objects.left := hW
+  have : AlgebraicGeometry.IsAffine G.objects.left := hW
   obtain ⟨Q, hQinv, hQaff, hwQ, hQZ⟩ :=
     exists_isInvariantOpen_isAffineOpen_mem_le_of_mem G
       (show G.objects.left.Opens from Z) hZinv w hwZ
@@ -211,3 +213,4 @@ theorem exists_openSubstack_isWellNighAffine_of_mem (𝒰 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

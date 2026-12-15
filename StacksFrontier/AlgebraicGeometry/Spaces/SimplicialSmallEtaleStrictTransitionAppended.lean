@@ -28,7 +28,7 @@ inverted and read through the composition isomorphisms of Stacks 0D6D and the id
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
-open CategoryTheory.SimplicialSiteSituation in
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
 attribute [local instance]
   componentModulesRestriction_additive
   componentModulesRestriction_preservesFiniteColimits
@@ -54,7 +54,7 @@ an object `N` isomorphic by `cb` to an object `QX` where everything is computed,
 through `ρ_k : G_k ≅ R_k`, a comparison `CI₁ : G_m ⋙ L ⟶ H` and three maps `CI₂, Iσ⁻¹, CI₃⁻¹` at
 `N`. The hypotheses say how each factor composes with the comparisons `c` to the computed objects;
 `hU` is the remaining identity between the computed maps. -/
-theorem transition_eq_of_comparisons {𝒯 : Type*} {_ : Category 𝒯} {𝒞m : Type*}
+theorem _root_.Stacks.CategoryTheory.transition_eq_of_comparisons {𝒯 : Type*} {_ : Category 𝒯} {𝒞m : Type*}
     {_ : Category 𝒞m} {𝒞n : Type*} {_ : Category 𝒞n} (L : 𝒞m ⥤ 𝒞n) {Rm Gm : 𝒯 ⥤ 𝒞m}
     {Rn Gn H : 𝒯 ⥤ 𝒞n}
     (ρm : Gm ≅ Rm) (ρn : Gn ≅ Rn) (t : Rm ⋙ L ⟶ Rn) (CI₁ : Gm ⋙ L ⟶ H)
@@ -106,7 +106,7 @@ theorem transition_eq_of_comparisons {𝒯 : Type*} {_ : Category 𝒯} {𝒞m :
 
 /-- If `t = A ≫ m ≫ ρ`, `m = p ≫ u` and `u = q ≫ σ⁻¹ ≫ c`, then
 `t ≫ ρ⁻¹ ≫ c⁻¹ ≫ σ = A ≫ p ≫ q`. -/
-theorem comp_inv_comp_inv_comp_hom_eq {𝒞 : Type*} [Category* 𝒞] {P Q R G H K K' : 𝒞}
+theorem _root_.Stacks.CategoryTheory.comp_inv_comp_inv_comp_hom_eq {𝒞 : Type*} [Category* 𝒞] {P Q R G H K K' : 𝒞}
     {t : P ⟶ R} {A : P ⟶ Q} {m : Q ⟶ G} {ρh : G ⟶ R} {ρi : R ⟶ G} {p : Q ⟶ H} {u : H ⟶ G}
     {q : H ⟶ K} {σh : K' ⟶ K} {σi : K ⟶ K'} {ch : K' ⟶ G} {ci : G ⟶ K'}
     (hρ : ρh ≫ ρi = 𝟙 G) (hc : ch ≫ ci = 𝟙 K') (hσ : σi ≫ σh = 𝟙 K)
@@ -116,7 +116,7 @@ theorem comp_inv_comp_inv_comp_hom_eq {𝒞 : Type*} [Category* 𝒞] {P Q R G H
   simp only [Category.assoc, reassoc_of% hρ, reassoc_of% hc, hσ, Category.comp_id]
 
 /-- Images under a functor of a four-fold and a three-fold composite that agree upstairs. -/
-theorem map_comp_comp_comp_eq_of_eq {𝒞 : Type*} [Category* 𝒞] {𝒟 : Type*} [Category* 𝒟]
+theorem _root_.Stacks.CategoryTheory.map_comp_comp_comp_eq_of_eq {𝒞 : Type*} [Category* 𝒞] {𝒟 : Type*} [Category* 𝒟]
     (Q : 𝒞 ⥤ 𝒟) {X₀ X₁ X₂ X₃ X₄ Y₁ Y₂ : 𝒞} {a : X₀ ⟶ X₁} {b : X₁ ⟶ X₂} {c : X₂ ⟶ X₃}
     {d : X₃ ⟶ X₄} {e : X₀ ⟶ Y₁} {f : Y₁ ⟶ Y₂} {g : Y₂ ⟶ X₄}
     (h : a ≫ b ≫ c ≫ d = e ≫ f ≫ g) :
@@ -125,7 +125,7 @@ theorem map_comp_comp_comp_eq_of_eq {𝒞 : Type*} [Category* 𝒞] {𝒟 : Type
 
 /-- A four-fold and a three-fold composite of maps of complexes agree in a degree when their
 components there are given maps whose composites agree. -/
-theorem comp_comp_comp_f_eq_of_eq {V : Type*} [Category* V] [Preadditive V] {ι : Type*}
+theorem _root_.Stacks.CategoryTheory.comp_comp_comp_f_eq_of_eq {V : Type*} [Category* V] [Preadditive V] {ι : Type*}
     {c : ComplexShape ι} {K₀ K₁ K₂ K₃ K₄ L₁ L₂ : HomologicalComplex V c} (a : K₀ ⟶ K₁)
     (b : K₁ ⟶ K₂) (c' : K₂ ⟶ K₃) (d : K₃ ⟶ K₄) (e : K₀ ⟶ L₁) (f : L₁ ⟶ L₂) (g : L₂ ⟶ K₄)
     (i : ι) {a' : K₀.X i ⟶ K₁.X i} {b' : K₁.X i ⟶ K₂.X i} {c'' : K₂.X i ⟶ K₃.X i}
@@ -139,7 +139,7 @@ theorem comp_comp_comp_f_eq_of_eq {V : Type*} [Category* V] [Preadditive V] {ι 
 functors and transformations at free variables, an identity between the transition `τ` read
 through `e_n⁻¹, c₃⁻¹, σ` and the composite of `e_m⁻¹, c₁⁻¹, c₂⁻¹`, holding at every `B M`, holds on
 homotopy categories at every `K(B) P`. -/
-theorem mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq {ι : Type*}
+theorem _root_.Stacks.CategoryTheory.mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq {ι : Type*}
     (c : ComplexShape ι) {𝒵 : Type*} {_ : Category 𝒵} {_ : Preadditive 𝒵} {𝒯 : Type*}
     {_ : Category 𝒯} {_ : Preadditive 𝒯} {𝒞m : Type*} {_ : Category 𝒞m} {_ : Preadditive 𝒞m}
     {𝒞n : Type*} {_ : Category 𝒞n} {_ : Preadditive 𝒞n} (B : 𝒵 ⥤ 𝒯) {Rm Gm : 𝒯 ⥤ 𝒞m}
@@ -152,7 +152,7 @@ theorem mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq {ι : Type*
         σ.hom.app M =
       Fφ.map (em.symm.hom.app (B.obj M)) ≫ c₁.symm.hom.app (B.obj M) ≫ c₂.symm.hom.app M)
     (P : HomotopyCategory 𝒵 c) :
-    (mapHomotopyCategoryTransition c Rm Fφ Rn τ).app ((B.mapHomotopyCategory c).obj P) ≫
+    (Stacks.CategoryTheory.mapHomotopyCategoryTransition c Rm Fφ Rn τ).app ((B.mapHomotopyCategory c).obj P) ≫
         (NatTrans.mapHomotopyCategory en.symm.hom c).app ((B.mapHomotopyCategory c).obj P) ≫
         (Functor.mapHomotopyCategoryCompIso c₃.symm c).hom.app P ≫
         (NatTrans.mapHomotopyCategory σ.hom c).app P =
@@ -160,9 +160,9 @@ theorem mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq {ι : Type*
           ((NatTrans.mapHomotopyCategory em.symm.hom c).app ((B.mapHomotopyCategory c).obj P)) ≫
         (Functor.mapHomotopyCategoryCompIso c₁.symm c).hom.app ((B.mapHomotopyCategory c).obj P) ≫
         (Functor.mapHomotopyCategoryCompIso c₂.symm c).hom.app P := by
-  rw [mapHomotopyCategoryTransition_app, mapHomotopyCategoryCompIso_hom_app,
-    mapHomotopyCategoryCompIso_hom_app, mapHomotopyCategoryCompIso_hom_app]
-  refine map_comp_comp_comp_eq_of_eq (HomotopyCategory.quotient _ _) ?_
+  rw [Stacks.CategoryTheory.mapHomotopyCategoryTransition_app, Stacks.CategoryTheory.mapHomotopyCategoryCompIso_hom_app,
+    Stacks.CategoryTheory.mapHomotopyCategoryCompIso_hom_app, Stacks.CategoryTheory.mapHomotopyCategoryCompIso_hom_app]
+  refine Stacks.CategoryTheory.map_comp_comp_comp_eq_of_eq (HomotopyCategory.quotient _ _) ?_
   refine HomologicalComplex.hom_ext _ _ (fun i => ?_)
   simp only [HomologicalComplex.comp_f, NatTrans.mapHomologicalComplex_app_f]
   exact h (P.as.X i)
@@ -171,25 +171,25 @@ end CategoryTheory
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-attribute [local instance] hasWeakSheafifyComponent hasSheafifyTotal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent Stacks.CategoryTheory.SimplicialSiteSituation.hasSheafifyTotal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {Z : RingedSite.{u, u, u}}
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J (Type u)]
-  (b : RingedToposHom (S.totalRingedTopos O) Z)
+  (b : Stacks.AlgebraicGeometry.RingedToposHom (S.totalRingedTopos O) Z)
 
 /-- The 2-isomorphism `b ∘ g_n ≅ b ∘ (g_m ∘ f_φ)` of the 2-morphism of Stacks 04IC with `b`
 appended, when that makes it invertible. -/
-abbrev componentAppendedTwoIso {m n : SimplexCategory} (φ : m ⟶ n)
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentAppendedTwoIso {m n : SimplexCategory} (φ : m ⟶ n)
     (h : IsIso ((S.componentRingedTwoMorphism O φ).whiskerRight b).t) :
-    RingedToposHom.TwoIso (b.comp (componentRingedToposHom S O n))
-      (b.comp ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ))) :=
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n))
+      (b.comp ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ))) :=
   ((S.componentRingedTwoMorphism O φ).whiskerRight b).toTwoIso h
 
 omit [HasSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat]
@@ -198,88 +198,88 @@ omit [HasSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat]
 `f_φ^*(b^*M)_m ⟶ (b^*M)_n` between the restrictions, read through the identifications
 `g_k^* ≅ (-)_k`, the composition isomorphisms of Stacks 03D8 and the pullback isomorphism of
 `σ_φ : b ∘ g_n ≅ b ∘ (g_m ∘ f_φ)`, is the composite of the compositors. -/
-theorem componentModulesTransition_app_pullbackModules {m n : SimplexCategory} (φ : m ⟶ n)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesTransition_app_pullbackModules {m n : SimplexCategory} (φ : m ⟶ n)
     (h : IsIso ((S.componentRingedTwoMorphism O φ).whiskerRight b).t)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
     (S.componentModulesTransition O φ).app (b.toModulesHom.pullbackModules.obj M) ≫
-        (componentPullbackModulesRestrictionIso S O n).symm.hom.app
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).symm.hom.app
           (b.toModulesHom.pullbackModules.obj M) ≫
-        (RingedToposHom.pullbackModulesCompIso (componentRingedToposHom S O n) b).symm.hom.app M ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).symm.hom.app M ≫
         (S.componentAppendedTwoIso O b φ h).pullbackModulesIso.hom.app M =
       (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules.map
-          ((componentPullbackModulesRestrictionIso S O m).symm.hom.app
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m).symm.hom.app
             (b.toModulesHom.pullbackModules.obj M)) ≫
-        (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
-          (componentRingedToposHom S O m)).symm.hom.app (b.toModulesHom.pullbackModules.obj M) ≫
-        (RingedToposHom.pullbackModulesCompIso
-          ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).symm.hom.app
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)).symm.hom.app (b.toModulesHom.pullbackModules.obj M) ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).symm.hom.app
             M := by
   simp only [Iso.symm_hom]
-  have h1 := RingedToposHom.TwoMorphism.whiskerLeft_pullbackModulesMap_eq_pullbackModulesIso
+  have h1 := Stacks.AlgebraicGeometry.RingedToposHom.TwoMorphism.whiskerLeft_pullbackModulesMap_eq_pullbackModulesIso
     (S.componentRingedTwoMorphism O φ) b h
   have h2 := congrArg (fun α => α.app M) h1
   simp only [Functor.whiskerLeft_app, NatTrans.comp_app] at h2
   have e1 := S.componentModuleTransition_app_eq_moduleFiberTransition O φ
     (b.toModulesHom.pullbackModules.obj M)
   have e2 : (S.moduleFiberTransition O φ).app (b.toModulesHom.pullbackModules.obj M) =
-      (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
-          (componentRingedToposHom S O m)).inv.app (b.toModulesHom.pullbackModules.obj M) ≫
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)).inv.app (b.toModulesHom.pullbackModules.obj M) ≫
         (S.componentRingedTwoMorphism O φ).pullbackModulesMap.app
           (b.toModulesHom.pullbackModules.obj M) := by
-    rw [moduleFiberTransition, NatTrans.comp_app]
-  exact CategoryTheory.comp_inv_comp_inv_comp_hom_eq (Iso.hom_inv_id_app _ _)
+    rw [Stacks.CategoryTheory.SimplicialSiteSituation.moduleFiberTransition, NatTrans.comp_app]
+  exact Stacks.CategoryTheory.comp_inv_comp_inv_comp_hom_eq (Iso.hom_inv_id_app _ _)
     (Iso.hom_inv_id_app _ _) (Iso.inv_hom_id_app _ _) e1 e2 h2
 
 omit [HasSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify Z.J (Type u)] in
 /-- `CategoryTheory.SimplicialSiteSituation.componentModulesTransition_app_pullbackModules` on
 homotopy categories, at the degreewise pullback along `b` of a complex. -/
-theorem mapHomotopyCategoryTransition_app_pullbackMapHomotopy {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.mapHomotopyCategoryTransition_app_pullbackMapHomotopy {m n : SimplexCategory}
     (φ : m ⟶ n) (h : IsIso ((S.componentRingedTwoMorphism O φ).whiskerRight b).t)
     (P : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
       (ComplexShape.up ℤ)) :
-    (mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
+    (Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
         (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
         (S.componentModulesRestriction O n) (S.componentModulesTransition O φ)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P) ≫
-      (NatTrans.mapHomotopyCategory (componentPullbackModulesRestrictionIso S O n).symm.hom
+      (NatTrans.mapHomotopyCategory (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).symm.hom
         (ComplexShape.up ℤ)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P) ≫
       (Functor.mapHomotopyCategoryCompIso
-        (RingedToposHom.pullbackModulesCompIso (componentRingedToposHom S O n) b).symm
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).symm
         (ComplexShape.up ℤ)).hom.app P ≫
       (NatTrans.mapHomotopyCategory (S.componentAppendedTwoIso O b φ h).pullbackModulesIso.hom
         (ComplexShape.up ℤ)).app P =
     ((S.transitionRingedToposHom O φ).toModulesHom.pullbackModules.mapHomotopyCategory
         (ComplexShape.up ℤ)).map
-        ((NatTrans.mapHomotopyCategory (componentPullbackModulesRestrictionIso S O m).symm.hom
+        ((NatTrans.mapHomotopyCategory (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m).symm.hom
           (ComplexShape.up ℤ)).app
             ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P)) ≫
       (Functor.mapHomotopyCategoryCompIso
-        (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
-          (componentRingedToposHom S O m)).symm (ComplexShape.up ℤ)).hom.app
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)).symm (ComplexShape.up ℤ)).hom.app
             ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P) ≫
       (Functor.mapHomotopyCategoryCompIso
-        (RingedToposHom.pullbackModulesCompIso
-          ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).symm
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).symm
         (ComplexShape.up ℤ)).hom.app P :=
-  mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq (ComplexShape.up ℤ)
+  Stacks.CategoryTheory.mapHomotopyCategoryTransition_app_mapHomotopyCategory_obj_eq (ComplexShape.up ℤ)
     b.toModulesHom.pullbackModules (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
-    (S.componentModulesTransition O φ) (componentPullbackModulesRestrictionIso S O n)
-    (componentPullbackModulesRestrictionIso S O m)
-    (RingedToposHom.pullbackModulesCompIso (componentRingedToposHom S O n) b)
+    (S.componentModulesTransition O φ) (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b)
     (S.componentAppendedTwoIso O b φ h).pullbackModulesIso
-    (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
-      (componentRingedToposHom S O m))
-    (RingedToposHom.pullbackModulesCompIso
-      ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b)
     (S.componentModulesTransition_app_pullbackModules O b φ h) P
 
 end CategoryTheory.SimplicialSiteSituation
 
 namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
-variable {Z : RingedSite.{u, u, u}}
+variable {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Two natural transformations out of the derived category of a ringed topos agree as soon as
@@ -305,25 +305,25 @@ end Stacks.Cohomology.DerivedPullbackOfToposHom
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-attribute [local instance] hasWeakSheafifyComponent hasSheafifyTotal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent Stacks.CategoryTheory.SimplicialSiteSituation.hasSheafifyTotal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {Z : RingedSite.{u, u, u}}
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J (Type u)]
-  (b : RingedToposHom (S.totalRingedTopos O) Z)
+  (b : Stacks.AlgebraicGeometry.RingedToposHom (S.totalRingedTopos O) Z)
 
 /-- **The derived transitions of `Lb^*M` are the derived pullback isomorphisms of `σ_φ`.** If the
 2-morphism `t_φ : g_n ⟶ g_m ∘ f_φ` of Stacks 04IC becomes invertible after `b` is appended, with
 inverse-image 2-isomorphism `σ_φ`, then the derived transition `Lf_φ^*(Lb^*M)_m ⟶ (Lb^*M)_n` of
 Stacks 0D9P is, through `Lg_k^* ≅ (-)_k` and the composition isomorphisms of Stacks 0D6D, the
 inverse of the derived pullback isomorphism of `σ_φ`. -/
-theorem derivedComponentModuleTransition_app_derivedPullback_eq {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentModuleTransition_app_derivedPullback_eq {m n : SimplexCategory}
     (φ : m ⟶ n) (h : IsIso ((S.componentRingedTwoMorphism O φ).whiskerRight b).t)
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) :
     (S.derivedComponentModuleTransition O φ).app ((derivedPullback b).obj M) =
@@ -331,11 +331,11 @@ theorem derivedComponentModuleTransition_app_derivedPullback_eq {m n : SimplexCa
           ((S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O m).inv.app
             ((derivedPullback b).obj M)) ≫
         (derivedPullbackCompComparison (S.transitionRingedToposHom O φ)
-          (componentRingedToposHom S O m)).app ((derivedPullback b).obj M) ≫
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)).app ((derivedPullback b).obj M) ≫
         (derivedPullbackCompComparison
-          ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).app M ≫
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).app M ≫
         (derivedPullbackIsoOfTwoIso (S.componentAppendedTwoIso O b φ h)).inv.app M ≫
-        (derivedPullbackCompIso (componentRingedToposHom S O n) b).inv.app M ≫
+        (derivedPullbackCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).inv.app M ≫
         (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O n).hom.app
           ((derivedPullback b).obj M) := by
   have key : Functor.whiskerLeft (derivedPullback b) (S.derivedComponentModuleTransition O φ) =
@@ -343,78 +343,78 @@ theorem derivedComponentModuleTransition_app_derivedPullback_eq {m n : SimplexCa
           (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O m).inv
           (S.derivedTransitionPullback O φ)) ≫
         Functor.whiskerLeft (derivedPullback b) (derivedPullbackCompComparison
-          (S.transitionRingedToposHom O φ) (componentRingedToposHom S O m)) ≫
+          (S.transitionRingedToposHom O φ) (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)) ≫
         derivedPullbackCompComparison
-          ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b ≫
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b ≫
         (derivedPullbackIsoOfTwoIso (S.componentAppendedTwoIso O b φ h)).inv ≫
-        (derivedPullbackCompIso (componentRingedToposHom S O n) b).inv ≫
+        (derivedPullbackCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).inv ≫
         Functor.whiskerLeft (derivedPullback b)
           (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O n).hom := by
     refine Stacks.Cohomology.DerivedPullbackOfToposHom.natTrans_ext_of_isKFlat (fun P hP => ?_)
     have := isIso_derivedPullbackComparison_app_isKFlat b P hP
     have hσ := derivedPullbackIsoOfTwoIso_hom_fac (S.componentAppendedTwoIso O b φ h) P
     have h₃ := derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
-      (componentRingedToposHom S O n) b P
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b P
     have h₂ := derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
-      ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b P
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b P
     have h₁ := derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
-      (S.transitionRingedToposHom O φ) (componentRingedToposHom S O m)
+      (S.transitionRingedToposHom O φ) (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m)
       ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P)
     have hk := fun k : SimplexCategory =>
       Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso_hom_app _
         (S.componentModulesRestriction O k)
         (derivedPullback (X := S.componentRingedTopos O k) (Y := S.totalRingedTopos O)
-          (componentRingedToposHom S O k))
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O k))
         (derivedPullbackComparison (X := S.componentRingedTopos O k) (Y := S.totalRingedTopos O)
-          (componentRingedToposHom S O k))
-        (componentPullbackModulesRestrictionIso S O k)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O k))
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O k)
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P)
-    have ht := liftedTransition_app_q (S.componentModulesRestriction O m).mapDerivedCategoryFactorsh
+    have ht := Stacks.CategoryTheory.liftedTransition_app_q (S.componentModulesRestriction O m).mapDerivedCategoryFactorsh
       (S.derivedTransitionComparison O φ)
       (S.componentModulesRestriction O n).mapDerivedCategoryFactorsh
-      (mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
+      (Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
         (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
         (S.componentModulesRestriction O n) (S.componentModulesTransition O φ))
       (HomotopyCategory.quasiIso ((S.totalRingedTopos O).Modules) (ComplexShape.up ℤ))
       ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P)
     have hw := (derivedPullbackComparison (X := S.componentRingedTopos O n)
       (Y := S.componentRingedTopos O m) (S.transitionRingedToposHom O φ)).naturality
-      ((NatTrans.mapHomotopyCategory (componentPullbackModulesRestrictionIso S O m).symm.hom
+      ((NatTrans.mapHomotopyCategory (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m).symm.hom
         (ComplexShape.up ℤ)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P))
-    have hU := map_comp_comp_comp_eq_of_eq DerivedCategory.Qh
+    have hU := Stacks.CategoryTheory.map_comp_comp_comp_eq_of_eq DerivedCategory.Qh
       (S.mapHomotopyCategoryTransition_app_pullbackMapHomotopy O b φ h P)
-    exact transition_eq_of_comparisons (S.derivedTransitionPullback O φ)
+    exact Stacks.CategoryTheory.transition_eq_of_comparisons (S.derivedTransitionPullback O φ)
       (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O m)
       (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O n)
       (S.derivedComponentModuleTransition O φ)
       (derivedPullbackCompComparison (S.transitionRingedToposHom O φ)
-        (componentRingedToposHom S O m))
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m))
       (asIso ((derivedPullbackComparison b).app P))
       ((derivedPullbackCompComparison
-        ((componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).app
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O m).comp (S.transitionRingedToposHom O φ)) b).app
           (DerivedCategory.Qh.obj P))
       ((derivedPullbackIsoOfTwoIso (S.componentAppendedTwoIso O b φ h)).app
         (DerivedCategory.Qh.obj P))
-      ((derivedPullbackCompIso (componentRingedToposHom S O n) b).app (DerivedCategory.Qh.obj P))
+      ((derivedPullbackCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).app (DerivedCategory.Qh.obj P))
       _ _ (DerivedCategory.Qh.mapIso ((Stacks.Homology.mapHomotopyCategoryIso
         (S.componentAppendedTwoIso O b φ h).pullbackModulesIso (ComplexShape.up ℤ)).app P)) hσ
       _ (DerivedCategory.Qh.mapIso ((Functor.mapHomotopyCategoryCompIso
-        (RingedToposHom.pullbackModulesCompIso (componentRingedToposHom S O n) b).symm
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n) b).symm
         (ComplexShape.up ℤ)).app P)) h₃
       _ _ h₂ _ _ _ h₁
       _ (DerivedCategory.Qh.mapIso ((Stacks.Homology.mapHomotopyCategoryIso
-        (componentPullbackModulesRestrictionIso S O m).symm (ComplexShape.up ℤ)).app
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m).symm (ComplexShape.up ℤ)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P))) (hk m)
       ((S.componentModulesRestriction O n).mapDerivedCategoryFactorsh.app
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P))
       (DerivedCategory.Qh.mapIso ((Stacks.Homology.mapHomotopyCategoryIso
-        (componentPullbackModulesRestrictionIso S O n).symm (ComplexShape.up ℤ)).app
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).symm (ComplexShape.up ℤ)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P))) (hk n)
       _ _ ht
       ((pullbackOnHomotopy (S.transitionRingedToposHom O φ)).mapIso
         ((Stacks.Homology.mapHomotopyCategoryIso
-          (componentPullbackModulesRestrictionIso S O m).symm (ComplexShape.up ℤ)).app
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O m).symm (ComplexShape.up ℤ)).app
             ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy b).obj P))) hw hU
   exact congr_app key M
 

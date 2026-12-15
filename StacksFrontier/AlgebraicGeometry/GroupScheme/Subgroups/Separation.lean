@@ -36,11 +36,13 @@ the cartesian monoidal category of schemes over `S`, whose tensor product is the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe v u
 
 namespace CategoryTheory.GrpObj
+open scoped _root_.CategoryTheory.GrpObj
 
 /-- If `f : X ⟶ G ⊗ G` composed with `(g, g') ↦ g⁻¹ * g'` is trivial, then its two components
 agree. -/
@@ -76,21 +78,22 @@ theorem diagonal_isPullback_inv_mul
 end CategoryTheory.GrpObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The identity section of a group scheme is a section of its structure morphism. -/
-private lemma one_left_comp_eq_id {S G : Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)] :
+private lemma one_left_comp_eq_id {S G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)] :
     (η[Over.mk f]).left ≫ f = 𝟙 S := by
   simpa using Over.w (η[Over.mk f])
 
 /-- A group scheme is separated over its base if and only if its identity section is a closed
 immersion. -/
 @[stacks 047G "separated_iff_identity_closed", sga "3 VIB 5.1"]
-theorem isSeparated_iff_isClosedImmersion_one {S G : Scheme.{u}} (f : G ⟶ S)
+theorem isSeparated_iff_isClosedImmersion_one {S G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ S)
     [GrpObj (Over.mk f)] :
-    IsSeparated f ↔ IsClosedImmersion (η[Over.mk f]).left := by
+    AlgebraicGeometry.IsSeparated f ↔ AlgebraicGeometry.IsClosedImmersion (η[Over.mk f]).left := by
   refine ⟨fun hf => ?_, fun he => ?_⟩
-  · exact @IsClosedImmersion.of_comp S G S _ f ((one_left_comp_eq_id f).symm ▸ inferInstance) hf
-  · rw [isSeparated_iff]
+  · exact @AlgebraicGeometry.IsClosedImmersion.of_comp S G S _ f ((one_left_comp_eq_id f).symm ▸ inferInstance) hf
+  · rw [AlgebraicGeometry.isSeparated_iff]
     exact MorphismProperty.of_isPullback
       ((CategoryTheory.GrpObj.diagonal_isPullback_inv_mul
         (Over.mk f)).map (Over.forget S)).flip he
@@ -98,16 +101,17 @@ theorem isSeparated_iff_isClosedImmersion_one {S G : Scheme.{u}} (f : G ⟶ S)
 /-- A group scheme is quasi-separated over its base if and only if its identity section is
 quasi-compact. -/
 @[stacks 047G "quasi_separated_iff_identity_quasi_compact"]
-theorem quasiSeparated_iff_quasiCompact_one {S G : Scheme.{u}} (f : G ⟶ S)
+theorem quasiSeparated_iff_quasiCompact_one {S G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ S)
     [GrpObj (Over.mk f)] :
-    QuasiSeparated f ↔ QuasiCompact η[Over.mk f].left := by
+    AlgebraicGeometry.QuasiSeparated f ↔ AlgebraicGeometry.QuasiCompact η[Over.mk f].left := by
   refine ⟨fun h => ?_, fun he => ?_⟩
-  · have : QuasiCompact (η[Over.mk f].left ≫ f) := by
+  · have : AlgebraicGeometry.QuasiCompact (η[Over.mk f].left ≫ f) := by
       rw [one_left_comp_eq_id f]
       exact ⟨fun U hU hUc => by simpa using hUc⟩
-    exact QuasiCompact.of_comp _ f
+    exact AlgebraicGeometry.QuasiCompact.of_comp _ f
   · exact ⟨MorphismProperty.of_isPullback
       ((CategoryTheory.GrpObj.diagonal_isPullback_inv_mul
         (Over.mk f)).map (Over.forget S)).flip he⟩
 
 end AlgebraicGeometry
+end Stacks

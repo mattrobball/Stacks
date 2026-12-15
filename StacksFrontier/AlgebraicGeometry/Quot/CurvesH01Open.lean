@@ -48,13 +48,15 @@ its fibres over fields, so `f_*𝒪 = 𝒪` for it (Stacks 0E6B (a),
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -62,7 +64,7 @@ attribute [local instance] Space.pointTopology
 vanish in the field. -/
 theorem Spec.map_closedPoint_mem_basicOpen_iff {R : CommRingCat.{u}} {k : Type u} [Field k]
     (φ : R ⟶ CommRingCat.of k) (h : R) :
-    (show PrimeSpectrum R from Spec.map φ (IsLocalRing.closedPoint k)) ∈
+    (show PrimeSpectrum R from AlgebraicGeometry.Spec.map φ (IsLocalRing.closedPoint k)) ∈
       PrimeSpectrum.basicOpen h ↔ φ h ≠ 0 := by
   change h ∉ Ideal.comap φ.hom (IsLocalRing.maximalIdeal k) ↔ _
   rw [Ideal.mem_comap, IsLocalRing.maximalIdeal_eq_bot, Ideal.mem_bot]
@@ -81,7 +83,7 @@ abbrev affineOpenToBase :
 /-- The restriction `X_W` of a family of curves to an affine open `W = Spec A` of its base, an
 algebraic space over `Spec A`. -/
 abbrev restrictAffineOpen :
-    (BigFppfOver B (Spec Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, W.val))
+    (BigFppfOver B (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, W.val))
       (Space.contains_spec_affineOpen B integerBase hZ X.base W))ᵒᵖ ⥤ Type u :=
   Space.restrictedFibre B integerBase hZ X.toBase.hom
     (Space.contains_spec_affineOpen B integerBase hZ X.base W) (affineOpenToBase X W)
@@ -97,15 +99,15 @@ theorem isAlgebraicSpace_restrictAffineOpen :
 
 /-- **The fibre over a field-valued point factoring through an affine open is a fibre of the
 restriction.** -/
-theorem isH0BijectiveAt_mk_iff {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
+theorem isH0BijectiveAt_mk_iff {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (t : B.obj hk ⟶ B.obj hZ)
     (m : B.obj hk ⟶ B.obj (Space.contains_spec_affineOpen B integerBase hZ X.base W))
     (ht : m ≫ affineOpenToBase X W = t)
     (val : (Over.mk t : BigFppfOver B integerBase hZ) ⟶ X.base)
     (hval : val = Over.homMk m ht ≫ Space.affineOpenSpecSiteHom B integerBase hZ X.base W) :
     X.IsH0BijectiveAt { carrier := k, contained := hk, toBase := t.hom, value := val } ↔
-      Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk
-        ((OverShriek.relocalizeRestrict m).obj (restrictAffineOpen X W)))) := by
+      Function.Bijective (algebraMap k (Space.globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk
+        ((CategoryTheory.OverShriek.relocalizeRestrict m).obj (restrictAffineOpen X W)))) := by
   let p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj :=
     { carrier := k, contained := hk, toBase := t.hom, value := val }
   subst hval ht
@@ -113,7 +115,7 @@ theorem isH0BijectiveAt_mk_iff {k : Type u} [Field k] (hk : B.Contains (Spec (.o
     (schemeSpace X.base).property hk (m ≫ affineOpenToBase X W)
     ((yoneda.obj X.base).map (Over.homMk m rfl).op
       (Space.affineOpenSpecSiteHom B integerBase hZ X.base W))
-  have hG := isAlgebraicSpace_relocalizeRestrict B (Spec (.of k)) _ hk
+  have hG := isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of k)) _ hk
     (Space.contains_spec_affineOpen B integerBase hZ X.base W) m _
     (isAlgebraicSpace_restrictAffineOpen X W)
   obtain ⟨e⟩ := Space.nonempty_restrictedFibre_iso_relocalizeRestrict B integerBase hZ
@@ -131,20 +133,20 @@ theorem exists_factor_isH0BijectiveAt_iff
     ∃ m : B.obj q.contained ⟶ B.obj (Space.contains_spec_affineOpen B integerBase hZ X.base W),
       m.hom ≫ W.property.fromSpec = (BigFppfOver.toScheme B integerBase hZ).map q.value ∧
       (X.IsH0BijectiveAt q ↔ Function.Bijective (algebraMap q.carrier
-        (Space.globalFunctions B (Spec (.of q.carrier)) q.contained
-          ((OverShriek.relocalizeRestrict m).obj (restrictAffineOpen X W))))) := by
+        (Space.globalFunctions B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
+          ((CategoryTheory.OverShriek.relocalizeRestrict m).obj (restrictAffineOpen X W))))) := by
   rcases q with ⟨k, hk, t, val⟩
   have := W.property.isOpenImmersion_fromSpec
-  let σ : Spec (.of k) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj X.base :=
+  let σ : AlgebraicGeometry.Spec (.of k) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj X.base :=
     (BigFppfOver.toScheme B integerBase hZ).map val
   have hσ : Set.range σ ⊆ Set.range W.property.fromSpec := by
     rintro _ ⟨y, rfl⟩
-    have : Subsingleton (Spec (CommRingCat.of k)) :=
+    have : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
       inferInstanceAs (Subsingleton (PrimeSpectrum k))
     obtain rfl : y = IsLocalRing.closedPoint k := Subsingleton.elim _ _
     exact W.property.range_fromSpec.symm.subset hq
-  let m' := IsOpenImmersion.lift W.property.fromSpec σ hσ
-  have hm' : m' ≫ W.property.fromSpec = σ := IsOpenImmersion.lift_fac W.property.fromSpec σ hσ
+  let m' := AlgebraicGeometry.IsOpenImmersion.lift W.property.fromSpec σ hσ
+  have hm' : m' ≫ W.property.fromSpec = σ := AlgebraicGeometry.IsOpenImmersion.lift_fac W.property.fromSpec σ hσ
   let m : B.obj hk ⟶ B.obj (Space.contains_spec_affineOpen B integerBase hZ X.base W) :=
     ObjectProperty.homMk m'
   have ht : m ≫ affineOpenToBase X W = ⟨t⟩ := by
@@ -169,14 +171,14 @@ theorem exists_isOpen_forall_isH0BijectiveAt
           q.class B integerBase hZ _ ∈ Ω → X.IsH0BijectiveAt q := by
   let Xs := (BigFppfOver.toScheme B integerBase hZ).obj X.base
   obtain ⟨U, hU, hxU, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-    (Scheme.isBasis_affineOpens Xs))
+    (AlgebraicGeometry.Scheme.isBasis_affineOpens Xs))
     (show Space.schemePoint B integerBase hZ X.base p ∈ (⊤ : Xs.Opens) from trivial)
   let W : Xs.affineOpens := ⟨U, hU⟩
   let hA := Space.contains_spec_affineOpen B integerBase hZ X.base W
   have := W.property.isOpenImmersion_fromSpec
   let fA := (Space.isTerminal_yoneda_obj_base B _ hA).from (restrictAffineOpen X W)
   obtain ⟨mp, hmp, hpiff⟩ := exists_factor_isH0BijectiveAt_iff X W p hxU
-  let : Algebra Γ(Xs, U) p.carrier := (Spec.preimage mp.hom).hom.toAlgebra
+  let : Algebra Γ(Xs, U) p.carrier := (AlgebraicGeometry.Spec.preimage mp.hom).hom.toAlgebra
   obtain ⟨h, hh, hnear⟩ :=
     Space.exists_away_bijective_algebraMap_globalFunctions_relocalizeRestrict
       (isAlgebraicSpace_restrictAffineOpen X W) fA
@@ -187,7 +189,7 @@ theorem exists_isOpen_forall_isH0BijectiveAt
       (Space.isFinitePresentation_restrictedFibre B integerBase hZ X.toBase.hom hA _ _
           X.total.property
         (schemeSpace X.base).property X.finitePresentation)
-      p.carrier p.contained mp (Spec.map_preimage mp.hom).symm (hpiff.1 hp)
+      p.carrier p.contained mp (AlgebraicGeometry.Spec.map_preimage mp.hom).symm (hpiff.1 hp)
   refine ⟨Space.pointsToScheme B integerBase hZ X.base ⁻¹'
     (W.property.fromSpec '' (PrimeSpectrum.basicOpen h : Set (PrimeSpectrum Γ(Xs, U)))), ?_, ?_, ?_⟩
   · refine (Space.isOpen_pointTopology_yoneda_iff_isOpen_image B integerBase hZ X.base _).2 ?_
@@ -195,23 +197,23 @@ theorem exists_isOpen_forall_isH0BijectiveAt
         h).isOpen using 1
     exact Set.image_preimage_eq _ (Space.surjective_pointsToScheme B integerBase hZ X.base)
   · refine ⟨mp.hom (IsLocalRing.closedPoint p.carrier), ?_, ?_⟩
-    · rw [← Spec.map_preimage mp.hom]
+    · rw [← AlgebraicGeometry.Spec.map_preimage mp.hom]
       exact (Spec.map_closedPoint_mem_basicOpen_iff _ h).2 hh
-    · exact (Scheme.Hom.comp_apply _ _ _).symm.trans
-        (congrArg (fun φ : Spec (.of p.carrier) ⟶ Xs => φ (IsLocalRing.closedPoint p.carrier)) hmp)
+    · exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans
+        (congrArg (fun φ : AlgebraicGeometry.Spec (.of p.carrier) ⟶ Xs => φ (IsLocalRing.closedPoint p.carrier)) hmp)
   · rintro q ⟨y, hy, hyq⟩
     have hxq : Space.schemePoint B integerBase hZ X.base q ∈ (W.val : Set Xs) := by
       rw [← W.property.range_fromSpec]
       exact ⟨y, hyq⟩
     obtain ⟨mq, hmq, hqiff⟩ := exists_factor_isH0BijectiveAt_iff X W q hxq
-    let : Algebra Γ(Xs, U) q.carrier := (Spec.preimage mq.hom).hom.toAlgebra
-    refine hqiff.2 (hnear q.carrier q.contained mq (Spec.map_preimage mq.hom).symm ?_)
+    let : Algebra Γ(Xs, U) q.carrier := (AlgebraicGeometry.Spec.preimage mq.hom).hom.toAlgebra
+    refine hqiff.2 (hnear q.carrier q.contained mq (AlgebraicGeometry.Spec.map_preimage mq.hom).symm ?_)
     refine isUnit_iff_ne_zero.2 ((Spec.map_closedPoint_mem_basicOpen_iff _ h).1 ?_)
     have hy' : mq.hom (IsLocalRing.closedPoint q.carrier) = y :=
-      W.property.fromSpec.isOpenEmbedding.injective <| ((Scheme.Hom.comp_apply _ _ _).symm.trans
-        (congrArg (fun φ : Spec (.of q.carrier) ⟶ Xs => φ (IsLocalRing.closedPoint q.carrier))
+      W.property.fromSpec.isOpenEmbedding.injective <| ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans
+        (congrArg (fun φ : AlgebraicGeometry.Spec (.of q.carrier) ⟶ Xs => φ (IsLocalRing.closedPoint q.carrier))
           hmq)).trans hyq.symm
-    rwa [Spec.map_preimage, hy']
+    rwa [AlgebraicGeometry.Spec.map_preimage, hy']
 
 /-- A morphism of algebraic spaces whose base change along the identity induces a bijection on
 global functions induces one itself. -/
@@ -259,3 +261,4 @@ theorem isOpenCurvesLocus_isH01CurveFamily {B : BigFppfSite.{u}} {hZ : B.Contain
 end AlgebraicGeometry
 
 end
+end Stacks

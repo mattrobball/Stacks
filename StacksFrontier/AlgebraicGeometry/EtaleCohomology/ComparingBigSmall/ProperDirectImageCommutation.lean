@@ -45,18 +45,20 @@ the integer `n` is positive.
 * [Stacks Project, Tag 0F0C](https://stacks.math.columbia.edu/tag/0F0C)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open Stacks.Cohomology.ZModSheaf (zmodRingSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {T S : B.Scheme} (f : T ⟶ S)
 
@@ -65,7 +67,7 @@ variable (B : BigEtaleSite.{u}) {T S : B.Scheme} (f : T ⟶ S)
 of sets on `(Sch/S)_étale`: the canonical base change map
 `AlgebraicGeometry.bigSmallEtaleBaseChange` is an isomorphism. -/
 @[stacks 0DDJ "(1)"]
-public theorem isIso_bigSmallEtaleBaseChange_of_isProper [IsProper (B.inclusion.map f)] :
+public theorem isIso_bigSmallEtaleBaseChange_of_isProper [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     IsIso (bigSmallEtaleBaseChange B (Type (u + 1)) f (bigEtaleProjectionAdjunction B T)
       (bigEtaleProjectionAdjunction B S)) :=
   isIso_bigSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange B f
@@ -101,7 +103,7 @@ sheaves are torsion: the canonical base change map
 `Rf_{big,*}` are any right derived functors of the direct images of abelian sheaves along `f`. -/
 @[stacks 0DDJ "(2)"]
 public theorem isIso_bigSmallEtaleDerivedBaseChange_app_of_isProper
-    [IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
     (K : DerivedCategory (Sheaf (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1}))
     (n : ℤ) (hK : K.IsGE n)
     (hT : Stacks.Torsion.torsionCohomologyProperty.{u + 1}
@@ -117,7 +119,7 @@ canonical base change map `AlgebraicGeometry.bigSmallEtaleDerivedBaseChange` is 
 the underlying abelian complex of `K`. -/
 @[stacks 0DDJ "(3)"]
 public theorem isIso_bigSmallEtaleDerivedBaseChange_app_toSheaf_of_isProper_zmod
-    [IsProper (B.inclusion.map f)] {n : ℕ} (hn : 0 < n)
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] {n : ℕ} (hn : 0 < n)
     (E : DerivedCategory (SheafOfModules.{u + 1} (zmodRingSheaf.{u + 1}
       (SmallEtale.topology B T.obj T.property) n))) :
     IsIso ((bigSmallEtaleDerivedBaseChange B f RfSmall RfBig αSmall αBig).app
@@ -136,3 +138,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,9 +28,10 @@ underlying object of `C` unchanged.
   `x : h_W ⟶ G` is `Λ x` read through the tautological identification `h_{j W} ≅ Λ h_W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -220,3 +221,4 @@ lemma relocalizeChart_hom (A : CostructuredArrow yoneda G) :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

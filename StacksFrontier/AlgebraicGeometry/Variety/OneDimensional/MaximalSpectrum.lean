@@ -14,9 +14,11 @@ equivalence between the maximal spectra.
 * `MaximalSpectrum.congr` is the equivalence of maximal spectra induced by a ring isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MaximalSpectrum
+open scoped _root_.MaximalSpectrum
 
 /-- A ring isomorphism induces an equivalence of maximal spectra, by pushing forward and
 pulling back maximal ideals along it. -/
@@ -37,3 +39,4 @@ public theorem congr_asIdeal {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+
 end MaximalSpectrum
 
 end
+end Stacks

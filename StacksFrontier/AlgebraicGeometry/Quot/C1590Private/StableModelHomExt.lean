@@ -32,18 +32,20 @@ through `Z` (Stacks 03MB), that is `u = v`.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms agreeing after a morphism with `𝒪_D ≅ c_*𝒪_A` agree.** Let `c : A ⟶ D` be a
 morphism of algebraic spaces whose structure map `c♯ : 𝒪_D ⟶ c_*𝒪_A` is an isomorphism, and let
@@ -52,12 +54,12 @@ morphism of algebraic spaces whose structure map `c♯ : 𝒪_D ⟶ c_*𝒪_A` i
 theorem eq_of_comp_eq_of_isIso_structureSharp {A D T U : AlgebraicSpaces B S hS} (c : A ⟶ D)
     (hc : IsIso (Space.structureSharp B S hS c)) {u v : D ⟶ T} (t : T ⟶ U)
     (ht : Space.IsSeparated B S hS t.hom) (hut : u ≫ t = v ≫ t) (hcu : c ≫ u = c ≫ v) : u = v := by
-  let l : D.obj ⟶ pullback t.hom t.hom := pullback.lift u.hom v.hom (congrArg (·.hom) hut)
-  let p : pullback l (pullback.diagonal t.hom) ⟶ D.obj := pullback.fst _ _
+  let l : D.obj ⟶ Limits.pullback t.hom t.hom := pullback.lift u.hom v.hom (congrArg (·.hom) hut)
+  let p : Limits.pullback l (pullback.diagonal t.hom) ⟶ D.obj := pullback.fst _ _
   have hp : Space.IsClosedImmersion B S hS p :=
     (Space.isClosedImmersion_isStableUnderBaseChange B S hS).of_isPullback
       (IsPullback.of_hasPullback l (pullback.diagonal t.hom)).flip ht
-  have hE : IsAlgebraicSpace B S hS (pullback l (pullback.diagonal t.hom)) :=
+  have hE : IsAlgebraicSpace B S hS (Limits.pullback l (pullback.diagonal t.hom)) :=
     isAlgebraicSpace_pullback B S hS l _ D.property T.property
       (isAlgebraicSpace_pullback B S hS t.hom t.hom T.property T.property U.property)
   let Z : Space.ClosedSubspaces B S hS D.obj :=
@@ -75,7 +77,7 @@ theorem eq_of_comp_eq_of_isIso_structureSharp {A D T U : AlgebraicSpaces B S hS}
     · rw [Category.assoc, Category.assoc, pullback.diagonal_fst, Category.comp_id, hlf]
     · rw [Category.assoc, Category.assoc, pullback.diagonal_snd, Category.comp_id, hls]
       exact (congrArg (·.hom) hcu).symm
-  let c' : A.obj ⟶ pullback l (pullback.diagonal t.hom) := pullback.lift c.hom _ hcl
+  let c' : A.obj ⟶ Limits.pullback l (pullback.diagonal t.hom) := pullback.lift c.hom _ hcl
   let g : A ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) :=
     ObjectProperty.homMk (c' ≫ Subfunctor.toRange p)
   have hg : g ≫ ObjectProperty.homMk Z.val.ι = c := by
@@ -137,3 +139,4 @@ theorem IsStableModel.hom_ext {g : ℕ} {X Y₁ Y₂ : CurveFamily B hZ} {b₁ :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

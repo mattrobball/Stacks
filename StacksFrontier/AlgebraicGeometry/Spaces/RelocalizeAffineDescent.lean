@@ -41,9 +41,10 @@ The descent itself is `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjective
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -219,10 +220,11 @@ theorem isPullback_relocalizeOfRestricted {P F : (Over A)ᵒᵖ ⥤ Type v}
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+variable (B : BigFppfSite.{u}) {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **An fppf sheaf over `S` whose lower-shriek extension along `g : S ⟶ S'` is cartesian over a
@@ -238,17 +240,17 @@ extension is represented by an object is represented over `S` by the same scheme
 (`CategoryTheory.OverShriek.exists_iso_yoneda_of_relocalize_iso`). -/
 theorem isAffineSpace_of_isPullback_relocalize {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    {a c v : BigFppfOver B S' hS'} (ha : IsAffine ((BigFppfOver.toScheme B S' hS').obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S' hS').obj c))
-    (hv : IsAffine ((BigFppfOver.toScheme B S' hS').obj v))
-    (q : c ⟶ a) (hqs : Surjective ((BigFppfOver.toScheme B S' hS').map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S' hS').map q))
-    (f : (OverShriek.relocalizePresheafFunctor g).obj F ⟶ yoneda.obj a)
-    (m : yoneda.obj v ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) (r : v ⟶ c)
+    {a c v : BigFppfOver B S' hS'} (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj c))
+    (hv : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj v))
+    (q : c ⟶ a) (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S' hS').map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S' hS').map q))
+    (f : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ⟶ yoneda.obj a)
+    (m : yoneda.obj v ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) (r : v ⟶ c)
     (sq : IsPullback m (yoneda.map r) f (yoneda.map q)) :
     IsAffineSpace B S hS F := by
   have hFs : Presheaf.IsSheaf (BigFppfOver.topology B S' hS')
-      ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
     isSheaf_relocalize B (B.obj hS) (B.obj hS') g F hF
   have hYs : Presheaf.IsSheaf (BigFppfOver.topology B S' hS') (yoneda.obj a) :=
     (isSheaf_iff_isSheaf_of_type _ _).2 (BigFppfOver.isSheaf_of_type_yoneda_obj a)
@@ -266,18 +268,19 @@ theorem isAffineSpace_of_isPullback_relocalize {F : (BigFppfOver B S hS)ᵒᵖ �
   have hYa : AlgebraicGeometry.IsAffineHom
       ((BigFppfOver.toScheme B S' hS').map (hres.rep.snd (𝟙 (yoneda.obj a)))) :=
     hres.property_snd _
-  have hY : IsAffine ((BigFppfOver.toScheme B S' hS').obj Y) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S' hS').map (hres.rep.snd _))
+  have hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj Y) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S' hS').map (hres.rep.snd _))
   have h1 : IsIso (hres.rep.fst (𝟙 (yoneda.obj a))) := hpb.isIso_fst_of_isIso
   have h2 : IsIso (pullback.fst f (𝟙 (yoneda.obj a))) :=
     (IsPullback.of_hasPullback f (𝟙 _)).isIso_fst_of_isIso
-  obtain ⟨T, hT, ⟨eT⟩⟩ := OverShriek.exists_iso_yoneda_of_relocalize_iso g
+  obtain ⟨T, hT, ⟨eT⟩⟩ := CategoryTheory.OverShriek.exists_iso_yoneda_of_relocalize_iso g
     ((asIso (hres.rep.fst (𝟙 (yoneda.obj a)) ≫ pullback.fst f (𝟙 _))).symm)
   refine ⟨T, ?_, ⟨eT⟩⟩
-  change IsAffine (B.inclusion.obj T.left)
+  change AlgebraicGeometry.IsAffine (B.inclusion.obj T.left)
   rw [hT]
   exact hY
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

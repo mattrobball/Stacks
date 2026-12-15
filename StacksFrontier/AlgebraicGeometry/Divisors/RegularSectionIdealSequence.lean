@@ -84,9 +84,10 @@ of the two invertibility predicates, crossed once through
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -220,3 +221,4 @@ theorem shortExact_zeroScheme_ideal_of_isRegularSection (s : L.sections)
 end AlgebraicGeometry
 
 end
+end Stacks

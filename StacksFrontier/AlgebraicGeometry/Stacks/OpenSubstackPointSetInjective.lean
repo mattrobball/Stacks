@@ -34,15 +34,17 @@ quantified over the open substacks containing the finite subfamily.
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open substack is the locus of its own point set.** An object of `𝒳` all of whose
 field-valued points lie in an open substack `V` is an object of `V`. -/
@@ -85,3 +87,4 @@ theorem exists_finset_le_of_isQuasiCompactStack_unconditional {𝒳 : AlgebraicS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

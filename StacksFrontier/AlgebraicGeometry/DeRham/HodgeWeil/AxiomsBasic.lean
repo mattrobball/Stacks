@@ -63,7 +63,7 @@ canonical morphism is one, since `Γ(Spec A, 𝒪) = A`.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Stacks.WeilCohomology
 open Stacks.WeilCohomology.SmoothProjectiveScheme
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 
 universe u
 
@@ -249,7 +249,7 @@ theorem hodge_pullbackAxiom : (hodgeFirstChernClassData k).PullbackAxiom := by
   refine (tateTwistCoordinates_map (F := k) (L := k) (LinearEquiv.refl k k) 1
     (hodgePullbackOf f).toLinearMap _).trans ?_
   have e : ∀ (W : (SmoothProjectiveScheme k).FullSubcategory)
-      (c : ((toScheme k).obj W).picardGroup),
+      (c : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj W))),
       Stacks.DeRhamWeil.untwist (k := k) (hodgeAlgebraOf W) 1 (hodgeFirstChernClassTw W c) =
       DirectSum.of (hodgePiece (formsAlgebras W.obj.hom)) 2 (hodgeFirstChernClassPiece W c) :=
     fun W _ => (Stacks.DeRhamWeil.untwist (k := k) (hodgeAlgebraOf W) 1).apply_symm_apply _

@@ -44,9 +44,10 @@ site with sections in `max u v w`, and the descent along `a` does not need the p
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.FreeAlgebra
 open Stacks.Sites.Conormal
 
@@ -90,3 +91,4 @@ instance isLocallySurjective_frontAlgebra :
 end Deformation.ToposThickening.FirstOrderLiftDiagram
 
 end
+end Stacks

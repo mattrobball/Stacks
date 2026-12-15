@@ -53,14 +53,16 @@ Picard group is trivial, and applies [Stacks, Tag 0C20] to the one-dimensional c
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Picard (ofScheme)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
@@ -77,28 +79,28 @@ This is the composite of the base-change step
 `AlgebraicGeometry.picardTorsion_bound_of_baseChange_algebraicClosure` and the reduction step
 `AlgebraicGeometry.picardTorsion_bound_of_reduction`; what it leaves is exactly
 [Stacks, Tag 0C20] for the connected components of `Y_red`. -/
-theorem picardTorsion_bound_of_reducedBaseChange (k : Type u) [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim (X : Type u) ≤ 1)
+theorem picardTorsion_bound_of_reducedBaseChange (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim (X : Type u) ≤ 1)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
     (hfin : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy
-      (ofScheme (pullback g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).reduction) (ℓ : ℤ)))
+      (ofScheme (AlgebraicGeometry.Scheme.reduction (Limits.pullback g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))) (ℓ : ℤ)))
     (hbound : Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy
-        (ofScheme (pullback g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).reduction)
+        (ofScheme (AlgebraicGeometry.Scheme.reduction (Limits.pullback g
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))
           (ℓ : ℤ)) ≤
-      genus ((pullback g
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).reductionι ≫
-          pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) +
-        geometricGenus (AlgebraicClosure k) ((pullback g
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).reductionι ≫
+      genus ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback g
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) ≫
+          pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) +
+        geometricGenus (AlgebraicClosure k) ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback g
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) ≫
           pullback.snd g
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
         genus g + geometricGenus k g := by
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) with ha
-  have hdimY : topologicalKrullDim ((pullback g a : Scheme.{u}) : Type u) ≤ 1 := by
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) with ha
+  have hdimY : topologicalKrullDim ((Limits.pullback g a : AlgebraicGeometry.Scheme.{u}) : Type u) ≤ 1 := by
     rw [topologicalKrullDim_baseChange k (AlgebraicClosure k) (pullback.fst g a)
       (pullback.snd g a) g (IsPullback.of_hasPullback g a)]
     exact hdim
@@ -111,3 +113,4 @@ theorem picardTorsion_bound_of_reducedBaseChange (k : Type u) [Field k] {X : Sch
 end AlgebraicGeometry
 
 end
+end Stacks

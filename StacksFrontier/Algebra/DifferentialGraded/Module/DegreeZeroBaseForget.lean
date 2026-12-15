@@ -29,9 +29,10 @@ restriction of scalars along* `algebraMap R R`, and that restriction is the iden
   modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory DifferentialGradedAlgebra
+open _root_.CategoryTheory DifferentialGradedAlgebra
 
 universe u
 
@@ -55,3 +56,4 @@ noncomputable def degreeZeroTotalForgetSelfIso (R : Type u) [CommRing R] :
 end DifferentialGradedModule
 
 end
+end Stacks

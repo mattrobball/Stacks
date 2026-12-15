@@ -77,6 +77,7 @@ no nontriviality hypothesis on the stalks, enters.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -84,6 +85,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The presentation of a retract of a finite free sheaf of modules -/
 
@@ -393,3 +395,4 @@ end Main
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -93,10 +93,10 @@ This is property (C) for `f`, Stacks Project Tag 04DW
 integral and is a homeomorphism onto a closed subset, so Tag 04DW applies to it, and the
 surjection it produces hits the given point. -/
 theorem isCoverDense_smallEtaleBaseChange_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] :
+    [AlgebraicGeometry.UniversalHomeomorphism f] :
     (smallEtaleBaseChange f).IsCoverDense (smallEtaleTopology X) := by
   have hint : IsIntegralHom f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).1 ‹_›).1
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).1 ‹_›).1
   have hce : Topology.IsClosedEmbedding f.base :=
     (isHomeomorph_base_of_universalHomeomorphism f).isClosedEmbedding
   refine (isCoverDense_smallEtaleBaseChange_iff f).2 fun U u => ?_
@@ -120,7 +120,7 @@ cover-density is
 `Stacks.EtaleCohomology.isCoverDense_smallEtaleBaseChange_of_universalHomeomorphism`, i.e.
 Tag 04DW. -/
 @[sga "4½ Th_finitude 2.7" "partial"]
-theorem isDenseSubsite_of_universalHomeomorphism (f : X ⟶ Y) [UniversalHomeomorphism f] :
+theorem isDenseSubsite_of_universalHomeomorphism (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     (smallEtaleBaseChange f).IsDenseSubsite (smallEtaleTopology Y) (smallEtaleTopology X) :=
   have := isCoverDense_smallEtaleBaseChange_of_universalHomeomorphism f
   isDenseSubsite_of_universalHomeomorphism_of_isCoverDense f
@@ -134,7 +134,7 @@ functor is cover-dense for any topology, so no further input is needed. This rou
 `Stacks.EtaleCohomology.isDenseSubsite_of_universalHomeomorphism`, which needs no hypothesis at
 all; it is retained because it records that essential surjectivity is the stronger statement. -/
 theorem isDenseSubsite_of_universalHomeomorphism_of_essSurj (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [(smallEtaleBaseChange f).EssSurj] :
+    [AlgebraicGeometry.UniversalHomeomorphism f] [(smallEtaleBaseChange f).EssSurj] :
     (smallEtaleBaseChange f).IsDenseSubsite (smallEtaleTopology Y) (smallEtaleTopology X) :=
   have := isCoverDense_of_essSurj f
   isDenseSubsite_of_universalHomeomorphism_of_isCoverDense f
@@ -147,7 +147,7 @@ This is the shape in which the étale cohomology of universal homeomorphisms con
 hypothesis; the conclusion is now available unconditionally as
 `Stacks.EtaleCohomology.isDenseSubsite_of_universalHomeomorphism`. -/
 theorem isDenseSubsite_of_universalHomeomorphism_of_isEquivalence (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [(smallEtaleBaseChange f).IsEquivalence] :
+    [AlgebraicGeometry.UniversalHomeomorphism f] [(smallEtaleBaseChange f).IsEquivalence] :
     (smallEtaleBaseChange f).IsDenseSubsite (smallEtaleTopology Y) (smallEtaleTopology X) :=
   isDenseSubsite_of_universalHomeomorphism_of_essSurj f
 

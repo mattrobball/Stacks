@@ -46,22 +46,24 @@ cover `Spec A` is therefore the spectrum of a free `d`-dimensional structure.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
 namespace Module.Basis
+open scoped _root_.Module _root_.Module.Basis
 
 variable {ι R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Fintype ι] [DecidableEq ι]
 
 /-- The determinant, in a basis `b`, of the family obtained from `b` by replacing its `i`-th
 vector by `x` is the `i`-th coordinate of `x`. -/
-theorem det_update (b : Basis ι R M) (i : ι) (x : M) :
+theorem det_update (b : Module.Basis ι R M) (i : ι) (x : M) :
     b.det (Function.update (b : ι → M) i x) = b.repr x i := by
-  rw [Basis.det_apply, Basis.toMatrix_update, Basis.toMatrix_self]
+  rw [Module.Basis.det_apply, Module.Basis.toMatrix_update, Module.Basis.toMatrix_self]
   have h : (fun k => ∑ j, (b.repr x) j • (1 : Matrix ι ι R) k j) = ⇑(b.repr x) := by
     funext k
     simp [Matrix.one_apply]
@@ -70,25 +72,26 @@ theorem det_update (b : Basis ι R M) (i : ι) (x : M) :
 
 /-- The basis obtained from `b` by replacing its `i`-th vector by an element whose `i`-th
 coordinate is invertible. -/
-noncomputable def updateOfIsUnit (b : Basis ι R M) (i : ι) (x : M)
-    (hx : IsUnit (b.repr x i)) : Basis ι R M :=
-  Basis.mk (v := Function.update (b : ι → M) i x)
+noncomputable def updateOfIsUnit (b : Module.Basis ι R M) (i : ι) (x : M)
+    (hx : IsUnit (b.repr x i)) : Module.Basis ι R M :=
+  Module.Basis.mk (v := Function.update (b : ι → M) i x)
     (b.is_basis_iff_det.mpr (by rwa [det_update])).1
     (b.is_basis_iff_det.mpr (by rwa [det_update])).2.ge
 
 /-- The updated basis is the updated family. -/
-theorem updateOfIsUnit_apply (b : Basis ι R M) (i : ι) (x : M) (hx : IsUnit (b.repr x i))
+theorem updateOfIsUnit_apply (b : Module.Basis ι R M) (i : ι) (x : M) (hx : IsUnit (b.repr x i))
     (j : ι) : updateOfIsUnit b i x hx j = Function.update (b : ι → M) i x j :=
-  Basis.mk_apply _ _ _
+  Module.Basis.mk_apply _ _ _
 
 /-- The `i`-th vector of the updated basis is the new vector. -/
-theorem updateOfIsUnit_self (b : Basis ι R M) (i : ι) (x : M) (hx : IsUnit (b.repr x i)) :
+theorem updateOfIsUnit_self (b : Module.Basis ι R M) (i : ι) (x : M) (hx : IsUnit (b.repr x i)) :
     updateOfIsUnit b i x hx i = x := by
   rw [updateOfIsUnit_apply, Function.update_self]
 
 end Module.Basis
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {d : ℕ} [NeZero d]
 
@@ -112,7 +115,7 @@ theorem span_range_repr_one_eq_top (b : Module.Basis (Fin d) R A) :
 invertible: replace the vector at that index by the unit and transpose that index with `0`. -/
 noncomputable def basisOne (b : Module.Basis (Fin d) R A) (i : Fin d)
     (hi : IsUnit (b.repr 1 i)) : Module.Basis (Fin d) R A :=
-  (b.updateOfIsUnit i 1 hi).reindex (Equiv.swap 0 i)
+  ((Module.Basis.updateOfIsUnit b i 1 hi)).reindex (Equiv.swap 0 i)
 
 /-- The first vector of `AlgebraicGeometry.FiniteFreeAlgebra.basisOne` is the unit. -/
 theorem basisOne_zero (b : Module.Basis (Fin d) R A) (i : Fin d) (hi : IsUnit (b.repr 1 i)) :
@@ -208,3 +211,4 @@ theorem exists_structure_algEquiv_localizationAway (b : Module.Basis (Fin d) R A
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

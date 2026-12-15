@@ -166,9 +166,10 @@ repointing this family at the twin would change the statement of the tagged
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open CategoryTheory.SemiRepresentable
 
@@ -456,7 +457,7 @@ theorem isFlatMapULift_of_isIso {C : Type i} [Category.{j} C]
     (hf : IsIso f) : IsFlatMapULift.{z, i, j} f := by
   have := hf
   have : HasSheafify J AddCommGrpCat.{max z i j} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max z i j, j, i} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max z i j, j, i} J
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max z i j} :=
     wEqualsLocallyBijective_addCommGrpCat.{max z i j, i, j} J
   exact isFlatMap_of_isIso ((sheafULift.{z, i, j} J).map f)
@@ -538,3 +539,4 @@ theorem totalRingedAugmentation_isFlat (X : AlgebraicGeometry.RingedSite.{u, v, 
 end CategoryTheory.SemiRepresentable.Simplicial
 
 end
+end Stacks

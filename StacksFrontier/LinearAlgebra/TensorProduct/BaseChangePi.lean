@@ -35,6 +35,7 @@ the stalk of the pullback of `G` at a lift.
 * `TensorProduct.tensorPiBaseChangeEquiv_tmul`: the equivalence on pure tensors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -78,3 +79,4 @@ end Pi
 end TensorProduct
 
 end
+end Stacks

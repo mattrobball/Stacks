@@ -34,7 +34,7 @@ attached to a ring transport, `Stacks.UniverseLift.RingTransport.sheafEquivalenc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite DerivedCategoryB
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.DerivedCategoryB
 
 universe w₁ w₂ m v₁ v₂ u₁ u₂ r₁ r₂
 
@@ -56,7 +56,7 @@ theorem derivedCategoryB_mapDerivedCategory_obj_iff (F : A ⥤ B) [F.Additive]
     derivedCategoryB P' (F.mapDerivedCategory.obj K) ↔ derivedCategoryB P K := by
   refine forall_congr' fun n ↦ ?_
   rw [← h]
-  exact P'.prop_iff_of_iso ((F.mapDerivedCategoryHomologyIso n).app K)
+  exact P'.prop_iff_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K)
 
 variable (E : A ≌ B) [E.functor.Additive] [E.inverse.Additive]
   (P : ObjectProperty A) (P' : ObjectProperty B) [P'.IsClosedUnderIsomorphisms]
@@ -114,7 +114,7 @@ noncomputable def derivedHomologyIso (n : ℤ) :
     (T.derivedEquivalence : DerivedCategory (SheafOfModules.{m} R) ≌ _).functor ⋙
         DerivedCategory.homologyFunctor (SheafOfModules.{m} R') n ≅
       DerivedCategory.homologyFunctor (SheafOfModules.{m} R) n ⋙ T.sheafFunctor :=
-  T.sheafFunctor.mapDerivedCategoryHomologyIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso T.sheafFunctor n)
 
 end RingTransport
 

@@ -48,15 +48,17 @@ one through the symmetry of the fibre product. For the syntomic topology both cl
 * [Stacks Project, Tag 06ER](https://stacks.math.columbia.edu/tag/06ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -124,7 +126,7 @@ local on the source for the counterpart of `τ` on schemes, then the associated 
 morphisms of algebraic spaces over `S` of Stacks 03MJ is local on the source for `τ`. -/
 @[stacks 06ER]
 theorem Topology.isLocalAtSource_holdsOnEveryEtaleChart (τ : Topology)
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
     (hlocal : P.IsLocalAtSource τ.schemePrecoverage) :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
@@ -137,3 +139,4 @@ theorem Topology.isLocalAtSource_holdsOnEveryEtaleChart (τ : Topology)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -77,7 +77,7 @@ theorem normalHeightOneSymbol_eq_localTameSymbol (p : HeightOnePrime A)
     (a b : nonZeroDivisors A) :
     normalHeightOneSymbol p (toLocalizationNonZeroDivisor p.val.asIdeal a)
         (toLocalizationNonZeroDivisor p.val.asIdeal b) =
-      localTameSymbol (A := A) (K := FractionRing A) (heightOnePrimeEquivIdeal p)
+      AlgebraicGeometry.localTameSymbol (A := A) (K := FractionRing A) (heightOnePrimeEquivIdeal p)
         (regularFractionUnit a) (regularFractionUnit b) := by
   have hdvr : IsDiscreteValuationRing (Localization.AtPrime p.val.asIdeal) :=
     isDiscreteValuationRing_localization_of_height_eq_one p.val.asIdeal p.property
@@ -87,7 +87,7 @@ theorem normalHeightOneSymbol_eq_localTameSymbol (p : HeightOnePrime A)
       dvrRegularTameSymbol (A := Localization.AtPrime p.val.asIdeal)
         (Classical.choose_spec (IsDiscreteValuationRing.exists_irreducible
           (Localization.AtPrime p.val.asIdeal))) := rfl
-  have hloc : localTameSymbol (A := A) (K := FractionRing A)
+  have hloc : AlgebraicGeometry.localTameSymbol (A := A) (K := FractionRing A)
         (heightOnePrimeEquivIdeal p) (regularFractionUnit a) (regularFractionUnit b) =
       AlgebraicGeometry.tameSymbol (A := Localization.AtPrime p.val.asIdeal)
         (K := FractionRing A) hone

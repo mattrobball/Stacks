@@ -47,13 +47,13 @@ private theorem opens_ι_apply_mem {X : Scheme.{u}} (U : X.Opens) (t : U) : U.ι
 
 section Abstract
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (Q F : Subfunctor G)
-  {Pd W : BigFppfOver B S hS} (RQ : Q.toFunctor.RepresentableBy Pd)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (Q F : Subfunctor G)
+  {Pd W : AlgebraicGeometry.BigFppfOver B S hS} (RQ : Q.toFunctor.RepresentableBy Pd)
   (RF : F.toFunctor.RepresentableBy W) (U : Pd.left.obj.Opens)
-  (hU : ∀ {T : BigFppfOver B S hS} (m : T ⟶ Pd),
+  (hU : ∀ {T : AlgebraicGeometry.BigFppfOver B S hS} (m : T ⟶ Pd),
     (RQ.homEquiv m).val ∈ F.obj (op T) ↔
-      ∀ t, (BigFppfOver.toScheme B S hS).map m t ∈ U)
+      ∀ t, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m t ∈ U)
   (j : W ⟶ Pd) (hj : (RQ.homEquiv j).val = (RF.homEquiv (𝟙 W)).val)
 
 include hU hj in
@@ -62,19 +62,19 @@ include hU hj in
 open `U ⊆ Pd`, and `j : W ⟶ Pd` classifies the universal point of `F`, then `j` is an isomorphism
 `W ≅ U` followed by the inclusion of `U`. -/
 theorem exists_isIso_comp_openSubHom :
-    ∃ a : W ⟶ BigFppfOver.openSubObj B S hS Pd U,
-      IsIso a ∧ a ≫ BigFppfOver.openSubHom B S hS Pd U = j := by
-  have hjU : Set.range ⇑((BigFppfOver.toScheme B S hS).map j) ⊆ (U : Set Pd.left.obj) := by
+    ∃ a : W ⟶ AlgebraicGeometry.BigFppfOver.openSubObj B S hS Pd U,
+      IsIso a ∧ a ≫ AlgebraicGeometry.BigFppfOver.openSubHom B S hS Pd U = j := by
+  have hjU : Set.range ⇑((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) ⊆ (U : Set Pd.left.obj) := by
     rintro _ ⟨t, rfl⟩
     exact (hU j).1 (hj ▸ (RF.homEquiv (𝟙 W)).property) t
-  let ιU := BigFppfOver.openSubHom B S hS Pd U
+  let ιU := AlgebraicGeometry.BigFppfOver.openSubHom B S hS Pd U
   let a := AlgebraicGeometry.Space.openSubObjLift B S hS Pd U j hjU
   have ha : a ≫ ιU = j := AlgebraicGeometry.Space.openSubObjLift_comp_openSubHom B S hS Pd U j hjU
-  have hιU : (RQ.homEquiv ιU).val ∈ F.obj (op (BigFppfOver.openSubObj B S hS Pd U)) := by
+  have hιU : (RQ.homEquiv ιU).val ∈ F.obj (op (AlgebraicGeometry.BigFppfOver.openSubObj B S hS Pd U)) := by
     refine (hU ιU).2 fun t => ?_
     rw [AlgebraicGeometry.Space.openSubHom_toScheme]
     exact opens_ι_apply_mem U t
-  let b : BigFppfOver.openSubObj B S hS Pd U ⟶ W := RF.homEquiv.symm ⟨_, hιU⟩
+  let b : AlgebraicGeometry.BigFppfOver.openSubObj B S hS Pd U ⟶ W := RF.homEquiv.symm ⟨_, hιU⟩
   have hb : (RF.homEquiv b).val = (RQ.homEquiv ιU).val :=
     congrArg Subtype.val (RF.homEquiv.apply_symm_apply ⟨_, hιU⟩)
   have hmono : Mono ιU := AlgebraicGeometry.Space.mono_openSubHom B S hS Pd U
@@ -100,15 +100,15 @@ end Abstract
 
 /-- The form of `Stacks.AbelMap.exists_isIso_comp_openSubHom` for a represented presheaf rather
 than a represented subfunctor. -/
-theorem exists_isIso_comp_openSubHom' {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (F : Subfunctor G)
-    {P W : BigFppfOver B S hS} (RG : G.RepresentableBy P)
+theorem exists_isIso_comp_openSubHom' {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (F : Subfunctor G)
+    {P W : AlgebraicGeometry.BigFppfOver B S hS} (RG : G.RepresentableBy P)
     (RF : F.toFunctor.RepresentableBy W) (U : P.left.obj.Opens)
-    (hU : ∀ {T : BigFppfOver B S hS} (m : T ⟶ P),
-      RG.homEquiv m ∈ F.obj (op T) ↔ ∀ t, (BigFppfOver.toScheme B S hS).map m t ∈ U)
+    (hU : ∀ {T : AlgebraicGeometry.BigFppfOver B S hS} (m : T ⟶ P),
+      RG.homEquiv m ∈ F.obj (op T) ↔ ∀ t, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m t ∈ U)
     (j : W ⟶ P) (hj : RG.homEquiv j = (RF.homEquiv (𝟙 W)).val) :
-    ∃ a : W ⟶ BigFppfOver.openSubObj B S hS P U,
-      IsIso a ∧ a ≫ BigFppfOver.openSubHom B S hS P U = j := by
+    ∃ a : W ⟶ AlgebraicGeometry.BigFppfOver.openSubObj B S hS P U,
+      IsIso a ∧ a ≫ AlgebraicGeometry.BigFppfOver.openSubHom B S hS P U = j := by
   let RQ : (⊤ : Subfunctor G).toFunctor.RepresentableBy P :=
     { homEquiv := RG.homEquiv.trans
         { toFun := fun z => ⟨z, trivial⟩, invFun := fun z => z.val,
@@ -120,15 +120,15 @@ section Curve
 
 open Stacks.PicardFunctor Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable]
-  (H : BigFppfOver B (Spec (.of k)) hk)
+  (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
-    (Over.mk (B.inclusion.map H.hom)) (genus (B.inclusion.map f)))
+    (Over.mk (B.inclusion.map H.hom)) (AlgebraicGeometry.genus (B.inclusion.map f)))
 
 /-- **`γ_g` is an open immersion on the open `W ⊂ Hilb^g_{X/k}` of [Stacks, Tag 0B9X].** -/
 theorem isOpenImmersion_normalizedOpen_ι_comp_curveAbelMap :
@@ -136,7 +136,7 @@ theorem isOpenImmersion_normalizedOpen_ι_comp_curveAbelMap :
       B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) := by
   have := isSeparated_of_isCurve B hX hk f
   have := isNoetherian_of_isCurve B hX hk f
-  let d : ℤ := (genus (B.inclusion.map f) : ℕ)
+  let d : ℤ := (AlgebraicGeometry.genus (B.inclusion.map f) : ℕ)
   let Q := degreeSubfunctor B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) d
   let RQ := degreeComponentRepresentableBy B hX hk f σ hσ d
   let F := curveNormalized B hX hk f σ hσ
@@ -145,11 +145,11 @@ theorem isOpenImmersion_normalizedOpen_ι_comp_curveAbelMap :
   let ξ := (RQ.homEquiv (𝟙 Pd)).val
   let U := normalizedLocus B hX hk f σ hσ (isIso_c_of_isCurve B hX hk f σ hσ)
     (topologicalKrullDim_le_one_of_isCurve B hX hk f) Pd ξ
-  let j := BigFppfOver.openSubHom B _ hk H (normalizedOpen B hX hk f σ hσ H hH) ≫
+  let j := AlgebraicGeometry.BigFppfOver.openSubHom B _ hk H (normalizedOpen B hX hk f σ hσ H hH) ≫
     curveAbelMap B hX hk f σ hσ H hH
-  have hU : ∀ {T : BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ Pd),
+  have hU : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ Pd),
       (RQ.homEquiv m).val ∈ F.obj (op T) ↔
-        ∀ t, (BigFppfOver.toScheme B (Spec (.of k)) hk).map m t ∈ U := by
+        ∀ t, (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map m t ∈ U := by
     intro T m
     have e : (RQ.homEquiv m).val = (picardFunctor B hX hk f).map m.op ξ := by
       rw [← Category.comp_id m, RQ.homEquiv_comp]
@@ -160,17 +160,17 @@ theorem isOpenImmersion_normalizedOpen_ι_comp_curveAbelMap :
   have hj : (RQ.homEquiv j).val = (RF.homEquiv (𝟙 _)).val := by
     have h := homEquiv_comp_abelMap B hX hk f
       (isDegreeComponent_degreeSubfunctor B hX hk f σ hσ d) H hH RQ
-      (BigFppfOver.openSubHom B _ hk H (normalizedOpen B hX hk f σ hσ H hH))
+      (AlgebraicGeometry.BigFppfOver.openSubHom B _ hk H (normalizedOpen B hX hk f σ hσ H hH))
     refine (congrArg Subtype.val h).trans ?_
     change familyClass B hX hk f _ _ = (picardFunctor B hX hk f).map
-      (𝟙 _ ≫ BigFppfOver.openSubHom B _ hk H _).op (universalClass B hX hk f H hH)
+      (𝟙 _ ≫ AlgebraicGeometry.BigFppfOver.openSubHom B _ hk H _).op (universalClass B hX hk f H hH)
     rw [Category.id_comp]
     exact familyClass_family B hX hk f H hH _
   obtain ⟨a, ha, haj⟩ := exists_isIso_comp_openSubHom Q F RQ RF U hU j hj
   have e : (normalizedOpen B hX hk f σ hσ H hH).ι ≫
       B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left =
-        (BigFppfOver.toScheme B _ hk).map a ≫ U.ι := by
-    have h := congrArg (BigFppfOver.toScheme B _ hk).map haj
+        (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).map a ≫ U.ι := by
+    have h := congrArg (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).map haj
     rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Space.openSubHom_toScheme,
       AlgebraicGeometry.Space.openSubHom_toScheme] at h
     exact h.symm
@@ -183,13 +183,13 @@ open immersion on `W`, `Hilb^g_{X/k}` is a variety, and `Pic^g_{X/k}` is irreduc
 of `γ_g` ([Stacks, Tag 0BA0], clause (5)). -/
 theorem isBirational_curveAbelMap_of_nonempty
     (hW : ((normalizedOpen B hX hk f σ hσ H hH : Set H.left.obj)).Nonempty) :
-    IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) := by
+    AlgebraicGeometry.IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) := by
   have hgeo := (Stacks.Hilbert.Curve.hilbertScheme_geometry (B.inclusion.map f)
-    (genus (B.inclusion.map f))).2 _ hH
-  have : IsVariety k (Over.mk (B.inclusion.map H.hom)).hom := hgeo.2.2.1
-  have : IsIntegral (B.inclusion.obj H.left) := this.toIsIntegral
+    (AlgebraicGeometry.genus (B.inclusion.map f))).2 _ hH
+  have : AlgebraicGeometry.IsVariety k (Over.mk (B.inclusion.map H.hom)).hom := hgeo.2.2.1
+  have : AlgebraicGeometry.IsIntegral (B.inclusion.obj H.left) := this.toIsIntegral
   have : IrreducibleSpace (B.inclusion.obj
-      (picardSchemeDegreeComponent B hX hk f σ hσ (genus (B.inclusion.map f) : ℕ)).left) :=
+      (picardSchemeDegreeComponent B hX hk f σ hσ (AlgebraicGeometry.genus (B.inclusion.map f) : ℕ)).left) :=
     Function.Surjective.irreducibleSpace
       (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left).continuous
       (surjective_curveAbelMap B hX hk f σ hσ H hH le_rfl).surj
@@ -207,23 +207,23 @@ of `Hilb^g_{X/k}` it classifies lies in `W`. -/
 theorem nonempty_normalizedOpen (htw : TwistToNormalized B hX hk f) :
     ((normalizedOpen B hX hk f σ hσ H hH : Set H.left.obj)).Nonempty := by
   let T := baseObj B hk
-  obtain ⟨t⟩ : Nonempty ((BigFppfOver.toScheme B _ hk).obj T) :=
+  obtain ⟨t⟩ : Nonempty ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T) :=
     inferInstanceAs (Nonempty (Spec (.of k)))
   obtain ⟨g, hg⟩ := exists_translate_mem_curveNormalizedLocus B hX hk f σ hσ htw T 0 t
-  have hsub : Subsingleton ((BigFppfOver.toScheme B _ hk).obj T) :=
+  have hsub : Subsingleton ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T) :=
     inferInstanceAs (Subsingleton (Spec (.of k)))
-  have hmem : (translate B hX hk f g).hom.app (op T) 0 ∈
+  have hmem : (PicardFunctor.translate B hX hk f g).hom.app (op T) 0 ∈
       (curveNormalized B hX hk f σ hσ).obj (op T) := fun t' => by
     rwa [Subsingleton.elim t' t]
   let m := (normalizedRepresentableBy B hX hk f σ hσ H hH).homEquiv.symm ⟨_, hmem⟩
-  refine ⟨(normalizedOpen B hX hk f σ hσ H hH).ι ((BigFppfOver.toScheme B _ hk).map m t), ?_⟩
+  refine ⟨(normalizedOpen B hX hk f σ hσ H hH).ι ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).map m t), ?_⟩
   exact opens_ι_apply_mem _ _
 
 include σ hσ in
 /-- **`γ_g` is birational** ([Stacks, Tag 0BA0], clause (6)), given the conclusion of
 [Stacks, Tag 0B9Y]. -/
 theorem isBirational_curveAbelMap_of_twistToNormalized (htw : TwistToNormalized B hX hk f) :
-    IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) :=
+    AlgebraicGeometry.IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) :=
   isBirational_curveAbelMap_of_nonempty B hX hk f σ hσ H hH
     (nonempty_normalizedOpen B hX hk f σ hσ H hH htw)
 
@@ -233,10 +233,10 @@ section LocallyFiniteType
 
 open Stacks.PicardFunctor Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable]
 
@@ -244,9 +244,9 @@ include σ hσ in
 /-- **The Picard scheme is covered by copies of the open `W ⊂ Hilb^g_{X/k}` of
 [Stacks, Tag 0B9X]**: the translates, by `k`-points, of the open of normalized classes. -/
 theorem exists_cover_iso_normalizedOpen (htw : TwistToNormalized B hX hk f)
-    (H : BigFppfOver B (Spec (.of k)) hk)
+    (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
-      (Over.mk (B.inclusion.map H.hom)) (genus (B.inclusion.map f))) :
+      (Over.mk (B.inclusion.map H.hom)) (AlgebraicGeometry.genus (B.inclusion.map f))) :
     ∃ U : (picardFunctor B hX hk f).obj (op (baseObj B hk)) →
         (picardSchemeOver B hX hk f).left.obj.Opens, iSup U = ⊤ ∧
       ∀ g, ∃ e : ((normalizedOpen B hX hk f σ hσ H hH : Scheme.{u})) ≅ (U g : Scheme.{u}),
@@ -260,22 +260,22 @@ theorem exists_cover_iso_normalizedOpen (htw : TwistToNormalized B hX hk f)
   let RG := (picardFunctor B hX hk f).representableBy
   let ξ := universalPoint B hX hk f
   let Ug : (picardFunctor B hX hk f).obj (op (baseObj B hk)) → P.left.obj.Opens := fun g =>
-    normalizedLocus B hX hk f σ hσ hOiso hdim P ((translate B hX hk f g).hom.app (op P) ξ)
+    normalizedLocus B hX hk f σ hσ hOiso hdim P ((PicardFunctor.translate B hX hk f g).hom.app (op P) ξ)
   refine ⟨Ug, eq_top_iff.2 fun p _ => ?_, fun g => ?_⟩
   · obtain ⟨g, hg⟩ := exists_translate_mem_curveNormalizedLocus B hX hk f σ hσ htw P ξ p
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨g, hg⟩
-  let RF := Subfunctor.preimageIsoRepresentableBy _ (translate B hX hk f g)
+  let RF := CategoryTheory.Subfunctor.preimageIsoRepresentableBy _ (PicardFunctor.translate B hX hk f g)
     (normalizedRepresentableBy B hX hk f σ hσ H hH)
-  have hU : ∀ {T : BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ P),
+  have hU : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ P),
       RG.homEquiv m ∈ (translateSubfunctor B hX hk f σ hσ hOiso g).obj (op T) ↔
-        ∀ t, (BigFppfOver.toScheme B (Spec (.of k)) hk).map m t ∈ Ug g := by
+        ∀ t, (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map m t ∈ Ug g := by
     intro T m
     rw [show RG.homEquiv m = (picardFunctor B hX hk f).map m.op ξ from
       picardHomEquiv_eq_map B hX hk f m]
     exact map_mem_translateSubfunctor_iff B hX hk f σ hσ hOiso hdim g m ξ
   obtain ⟨a, ha, -⟩ := exists_isIso_comp_openSubHom' _ RG RF (Ug g) hU
     (RG.homEquiv.symm (RF.homEquiv (𝟙 _)).val) (RG.homEquiv.apply_symm_apply _)
-  exact ⟨asIso ((BigFppfOver.toScheme B _ hk).map a),
+  exact ⟨asIso ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).map a),
     congrArg (fun z => B.inclusion.map z) (Over.w a)⟩
 
 include σ hσ in
@@ -301,21 +301,21 @@ include σ hσ in
 /-- **The Picard scheme of the curve is smooth of relative dimension `g` over `k`**: it is covered
 by copies of an open of `Hilb^g_{X/k}`, which is smooth of relative dimension `g`. -/
 theorem smoothOfRelativeDimension_picardScheme (htw : TwistToNormalized B hX hk f) :
-    SmoothOfRelativeDimension (genus (B.inclusion.map f))
+    SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f))
       (B.inclusion.map (picardSchemeOver B hX hk f).hom) := by
   obtain ⟨H, ⟨hH⟩⟩ := exists_hilbertScheme B hX hk f
-  have : SmoothOfRelativeDimension (genus (B.inclusion.map f)) (B.inclusion.map H.hom) :=
+  have : SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)) (B.inclusion.map H.hom) :=
     Stacks.Hilbert.Curve.smoothOfRelativeDimension_of_represents (B.inclusion.map f) _ _ hH
-  have _ : IsZariskiLocalAtSource (@SmoothOfRelativeDimension (genus (B.inclusion.map f))) :=
+  have _ : IsZariskiLocalAtSource (@SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f))) :=
     HasRingHomProperty.instIsZariskiLocalAtSource
-      (P := @SmoothOfRelativeDimension (genus (B.inclusion.map f)))
+      (P := @SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)))
   obtain ⟨U, hU, he⟩ := exists_cover_iso_normalizedOpen B hX hk f σ hσ htw H hH
   refine IsZariskiLocalAtSource.of_iSup_eq_top U hU fun g => ?_
   obtain ⟨e, he⟩ := he g
   rw [e.eq_inv_comp.2 he]
-  have h1 := smoothOfRelativeDimension_comp (n := 0) (m := genus (B.inclusion.map f))
+  have h1 := smoothOfRelativeDimension_comp (n := 0) (m := AlgebraicGeometry.genus (B.inclusion.map f))
     (normalizedOpen B hX hk f σ hσ H hH).ι (B.inclusion.map H.hom)
-  have h2 := smoothOfRelativeDimension_comp (n := 0) (m := 0 + genus (B.inclusion.map f)) e.inv
+  have h2 := smoothOfRelativeDimension_comp (n := 0) (m := 0 + AlgebraicGeometry.genus (B.inclusion.map f)) e.inv
     ((normalizedOpen B hX hk f σ hσ H hH).ι ≫ B.inclusion.map H.hom)
   simpa using h2
 

@@ -93,7 +93,7 @@ private copy.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing LocalCompleteIntersection
+open CategoryTheory AlgebraicGeometry IsLocalRing _root_.Stacks.LocalCompleteIntersection
 open RingTheory.Sequence
 
 universe u
@@ -147,7 +147,7 @@ private theorem exists_isRegular_ofList_eq_ker_of_isCompleteIntersectionRing {X 
     [IsNoetherianRing C] [IsAdicComplete (maximalIdeal C) C]
     (hX : IsCompleteIntersectionRing X) (e : AdicCompletion (maximalIdeal X) X ≃+* C)
     (T : Type u) [CommRing T] [IsRegularLocalRing T] (f : T →+* C) (hf : Function.Surjective f) :
-    ∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker f := by
+    ∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker f := by
   obtain ⟨T', iT, hT, h, hh, _, rs, hrs, hker⟩ := hX
   refine (forall_regularPresentation_iff_exists C).mpr
     ⟨T', iT, hT, e.toRingHom.comp h, e.surjective.comp hh, rs, hrs, ?_⟩ T f hf
@@ -164,7 +164,7 @@ private theorem exists_isRegular_ofList_eq_ker_of_isCompleteIntersectionRing_quo
     (f : T →+* AdicCompletion (maximalIdeal B) B ⧸
       I₀.map (algebraMap B (AdicCompletion (maximalIdeal B) B)))
     (hf : Function.Surjective f) :
-    ∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker f := by
+    ∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker f := by
   set Fh := AdicCompletion (maximalIdeal (B ⧸ I₀)) (B ⧸ I₀)
   set C := AdicCompletion (maximalIdeal B) B ⧸
     I₀.map (algebraMap B (AdicCompletion (maximalIdeal B) B))
@@ -211,7 +211,7 @@ theorem isCompleteIntersectionRing_of_flat {A B : Type u} [CommRing A] [CommRing
   set mR : Ideal S := (maximalIdeal R).map (algebraMap R S) with hmR
   have hmRg : mR = Ideal.map g (maximalIdeal R) := by
     rw [hmR, RingHom.algebraMap_toAlgebra]
-  have hJ : ∃ rs : List S, IsRegular S rs ∧
+  have hJ : ∃ rs : List S, RingTheory.Sequence.IsRegular S rs ∧
       Ideal.ofList rs = RingHom.ker (algebraMap S Bh) := by
     exact exists_isRegular_ofList_eq_ker_of_isCompleteIntersectionRing hB (RingEquiv.refl _) S
       (algebraMap S Bh) hqB
@@ -225,7 +225,7 @@ theorem isCompleteIntersectionRing_of_flat {A B : Type u} [CommRing A] [CommRing
     obtain ⟨y, rfl⟩ := (Ideal.Quotient.mk_surjective.comp hqB) z
     exact ⟨Ideal.Quotient.mk mR y, rfl⟩
   have : IsRegularLocalRing (S ⧸ mR) := hmRg ▸ hSbarreg
-  have hJbar : ∃ rs : List (S ⧸ mR), IsRegular (S ⧸ mR) rs ∧
+  have hJbar : ∃ rs : List (S ⧸ mR), RingTheory.Sequence.IsRegular (S ⧸ mR) rs ∧
       Ideal.ofList rs = (RingHom.ker (algebraMap S Bh)).map (Ideal.Quotient.mk mR) := by
     obtain ⟨rs, hrs, hker⟩ :=
       exists_isRegular_ofList_eq_ker_of_isCompleteIntersectionRing_quotient I₀ hfib (S ⧸ mR) _
@@ -314,17 +314,17 @@ This is the syntomic one of the lemma's three cases; the étale case is
 `Stacks.Etale.etale_of_comp_surjective_etale` and the smooth case is
 `Stacks.Smooth.smooth_of_comp_surjective_smooth`. -/
 @[stacks 02KM "syntomic_case"]
-theorem syntomic_of_comp (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] (hf : Syntomic f)
-    (hcomp : Syntomic (f ≫ q)) : Syntomic q :=
-  syntomic_of_comp_surjective_syntomic f q hf hcomp
+theorem syntomic_of_comp (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] (hf : AlgebraicGeometry.Syntomic f)
+    (hcomp : AlgebraicGeometry.Syntomic (f ≫ q)) : AlgebraicGeometry.Syntomic q :=
+  AlgebraicGeometry.syntomic_of_comp_surjective_syntomic f q hf hcomp
 
 /-- **Stacks Project, Tag 02K3.** Let `X ⟶ Y ⟶ S` be morphisms of schemes with `X ⟶ Y`
 surjective and syntomic and the composite `X ⟶ S` syntomic. If `Y ⟶ S` is locally of finite
 presentation, then `Y ⟶ S` is syntomic. -/
 @[stacks 02K3]
 theorem syntomic_of_comp_of_locallyOfFinitePresentation (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f]
-    (hf : Syntomic f) (hcomp : Syntomic (f ≫ q)) [LocallyOfFinitePresentation q] :
-    Syntomic q :=
+    (hf : AlgebraicGeometry.Syntomic f) (hcomp : AlgebraicGeometry.Syntomic (f ≫ q)) [LocallyOfFinitePresentation q] :
+    AlgebraicGeometry.Syntomic q :=
   syntomic_of_comp f q hf hcomp
 
 end Stacks.Syntomic

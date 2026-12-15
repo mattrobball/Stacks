@@ -25,15 +25,17 @@ it out for the base ring `ℤ`; nothing in it depends on the base ring.
 * [Stacks Project, Tag 0FQE](https://stacks.math.columbia.edu/tag/0FQE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s o
 
@@ -114,17 +116,17 @@ theorem exists_coneTriangle_leftOrthogonal_isoOver
       (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal T.obj₃ ∧
       Nonempty (Δ ≅
         (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q.mapTriangle.obj T) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
       (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal).HasLeftResolutions :=
     fun Y => by
       obtain ⟨P, hP, f, hf⟩ :=
         exists_quasiIso_leftOrthogonal_acyclic_repOver.{u, v, w, t, s, o} X R K Y
       exact ⟨{ X₁ := ⟨P, hP⟩, w := f, hw := hf }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal
   have : ((acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal.ι ⋙
@@ -132,7 +134,7 @@ theorem exists_coneTriangle_leftOrthogonal_isoOver
       ((quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).inverseImage
         (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
         (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
         (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal)
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q
@@ -161,7 +163,7 @@ theorem exists_coneTriangle_leftOrthogonal_isoOver
 quasi-coherent, quasi-coherence is a weak Serre class and `hqcsum`, a direct sum of
 quasi-coherent `O`-modules is quasi-coherent. -/
 theorem derivedCategoryB_tensorWithComplexDerived_obj_of_hqcsumOver
-    [ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
+    [CategoryTheory.ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
     (hqcsum : ∀ {ι : Type (max u v w t s)} (Mf : ι → TensorModO.{u, v, w, t, s} X)
       (c : Cofan Mf), IsColimit c →
       (∀ i, tensorModOQuasicoherent.{u, v, w, t, s} X (Mf i)) →
@@ -257,12 +259,12 @@ attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHom
 
 /-- The standard model of the derived category of the ambient modules on the site of opens of a
 scheme. -/
-local instance hasDerivedCategorySchemeRingedSiteOver (Y : Scheme.{u}) :
+local instance hasDerivedCategorySchemeRingedSiteOver (Y : AlgebraicGeometry.Scheme.{u}) :
     HasDerivedCategory.{u + 1, u, u + 1} (TensorModO.{u, u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) :=
   HasDerivedCategory.standard _
 
-variable (Y : Scheme.{u}) (R : Type o) [CommRing R]
+variable (Y : AlgebraicGeometry.Scheme.{u}) (R : Type o) [CommRing R]
   [Linear R (TensorModO.{u, u, u, u, u}
     (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y))]
   [ScalarSections.{u, u, u, u, u, o}
@@ -296,3 +298,4 @@ end Scheme
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

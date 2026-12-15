@@ -138,8 +138,8 @@ theorem mapHomologicalComplexHomologyIso_shift {C₁ C₂ : Type*} [Category* C�
         (((F.mapHomologicalComplex (ComplexShape.up ℤ)).commShiftIso s).hom.app M) ≫
       ((HomologicalComplex.homologyFunctor C₂ (ComplexShape.up ℤ) 0).shiftIso s n n' h).hom.app
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
-      (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n').hom.app M =
-    (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app (M⟦s⟧) ≫
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n')).hom.app M =
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app (M⟦s⟧) ≫
       F.map (((HomologicalComplex.homologyFunctor C₁ (ComplexShape.up ℤ) 0).shiftIso
         s n n' h).hom.app M) := by
   have e₁ : ((HomologicalComplex.homologyFunctor C₂ (ComplexShape.up ℤ) 0).shiftIso s n n'
@@ -221,14 +221,14 @@ theorem mapDerivedCategoryHomologyIso_shift_Q {C₁ C₂ : Type*} [Category* C�
         ((F.mapDerivedCategory.commShiftIso s).hom.app (DerivedCategory.Q.obj M)) ≫
       ((DerivedCategory.homologyFunctor C₂ 0).shiftIso s n n' h).hom.app
         (F.mapDerivedCategory.obj (DerivedCategory.Q.obj M)) ≫
-      (F.mapDerivedCategoryHomologyIso n').hom.app (DerivedCategory.Q.obj M) =
-    (F.mapDerivedCategoryHomologyIso n).hom.app ((DerivedCategory.Q.obj M)⟦s⟧) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n')).hom.app (DerivedCategory.Q.obj M) =
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app ((DerivedCategory.Q.obj M)⟦s⟧) ≫
       F.map (((DerivedCategory.homologyFunctor C₁ 0).shiftIso s n n' h).hom.app
         (DerivedCategory.Q.obj M)) := by
   have hφ := NatTrans.shift_app_comm F.mapDerivedCategoryFactors.hom s M
   simp only [Functor.commShiftIso_comp_hom_app] at hφ
-  have h1 := Functor.mapDerivedCategoryHomologyIso_hom_app_Q F n' M
-  have h2 := Functor.mapDerivedCategoryHomologyIso_hom_app_Q F n (M⟦s⟧)
+  have h1 := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q F n' M
+  have h2 := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q F n (M⟦s⟧)
   have h3 := CochainComplex.HomComplex.shiftIso_hom_app_Q_obj
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) s n n' h
   have h4 := CochainComplex.HomComplex.shiftIso_hom_app_Q_obj M s n n' h
@@ -243,7 +243,7 @@ theorem mapDerivedCategoryHomologyIso_shift_Q {C₁ C₂ : Type*} [Category* C�
         (F.mapDerivedCategoryFactors.inv.app M)⟦s⟧' := by
     rw [← reassoc_of% hφ, ← Functor.map_comp, Iso.hom_inv_id_app]
     simp
-  have hn := (F.mapDerivedCategoryHomologyIso n).hom.naturality
+  have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.naturality
     ((DerivedCategory.Q.commShiftIso s).hom.app M)
   have hs := ((DerivedCategory.homologyFunctor C₂ 0).shiftIso s n n' h).hom.naturality
     (F.mapDerivedCategoryFactors.inv.app M)
@@ -308,8 +308,8 @@ theorem mapDerivedCategoryHomologyIso_shift {C₁ C₂ : Type*} [Category* C₁]
         ((F.mapDerivedCategory.commShiftIso s).hom.app Y) ≫
       ((DerivedCategory.homologyFunctor C₂ 0).shiftIso s n n' h).hom.app
         (F.mapDerivedCategory.obj Y) ≫
-      (F.mapDerivedCategoryHomologyIso n').hom.app Y =
-    (F.mapDerivedCategoryHomologyIso n).hom.app (Y⟦s⟧) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n')).hom.app Y =
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (Y⟦s⟧) ≫
       F.map (((DerivedCategory.homologyFunctor C₁ 0).shiftIso s n n' h).hom.app Y) := by
   let e := DerivedCategory.Q.objObjPreimageIso Y
   let Hn := DerivedCategory.homologyFunctor C₂ n
@@ -317,11 +317,11 @@ theorem mapDerivedCategoryHomologyIso_shift {C₁ C₂ : Type*} [Category* C₁]
     (Hn.map ((F.mapDerivedCategory.commShiftIso s).hom.app Y))
     (((DerivedCategory.homologyFunctor C₂ 0).shiftIso s n n' h).hom.app
       (F.mapDerivedCategory.obj Y))
-    ((F.mapDerivedCategoryHomologyIso n').hom.app Y)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n')).hom.app Y)
     (Hn.map ((F.mapDerivedCategory.commShiftIso s).hom.app _))
     (((DerivedCategory.homologyFunctor C₂ 0).shiftIso s n n' h).hom.app
       (F.mapDerivedCategory.obj _))
-    ((F.mapDerivedCategoryHomologyIso n').hom.app _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n')).hom.app _)
     (Hn.map ((F.mapDerivedCategory.map e.hom)⟦s⟧'))
     ((DerivedCategory.homologyFunctor C₂ n').map (F.mapDerivedCategory.map e.hom))
     (F.map ((DerivedCategory.homologyFunctor C₁ n').map e.hom))
@@ -329,15 +329,15 @@ theorem mapDerivedCategoryHomologyIso_shift {C₁ C₂ : Type*} [Category* C₁]
       (F.mapDerivedCategory.commShiftIso_hom_naturality e.hom s)).trans (Hn.map_comp _ _)))
     (((DerivedCategory.homologyFunctor C₂ 0).shiftIso_hom_naturality s n n' h
       (F.mapDerivedCategory.map e.hom)))
-    ((F.mapDerivedCategoryHomologyIso n').hom.naturality e.hom)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n')).hom.naturality e.hom)
   have hR := paste_two (Hn.map (F.mapDerivedCategory.map (e.hom⟦s⟧')))
-    ((F.mapDerivedCategoryHomologyIso n).hom.app (Y⟦s⟧))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (Y⟦s⟧))
     (F.map (((DerivedCategory.homologyFunctor C₁ 0).shiftIso s n n' h).hom.app Y))
-    ((F.mapDerivedCategoryHomologyIso n).hom.app (_⟦s⟧))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (_⟦s⟧))
     (F.map (((DerivedCategory.homologyFunctor C₁ 0).shiftIso s n n' h).hom.app _))
     (F.map ((DerivedCategory.homologyFunctor C₁ n).map (e.hom⟦s⟧')))
     (F.map ((DerivedCategory.homologyFunctor C₁ n').map e.hom))
-    ((F.mapDerivedCategoryHomologyIso n).hom.naturality (e.hom⟦s⟧'))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.naturality (e.hom⟦s⟧'))
     ((F.map_comp _ _).symm.trans ((congrArg F.map
       ((DerivedCategory.homologyFunctor C₁ 0).shiftIso_hom_naturality s n n' h e.hom)).trans
         (F.map_comp _ _)))
@@ -522,7 +522,7 @@ def realizationTrans :
         (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
           AddCommGrpCat.{u}).rightDerivedFunctorPlus :=
   (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (Functor.mapCochainComplexPlusDerivedUnit
+    Functor.whiskerRight (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (SheafOfModules.toSheaf (structureSheafRing X)))
       (sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom ≫
@@ -606,7 +606,7 @@ instance natTransCommShift_boundedSectionsUnitPlus :
     NatTrans.CommShift (boundedSectionsUnitPlus X U) ℤ := by
   have : NatTrans.CommShift (sectionsOverOpen X U).rightDerivedFunctorPlusUnith ℤ :=
     CategoryTheory.Functor.natTransCommShiftRightDerivedFunctorPlusUnit _
-  refine NatTrans.commShift_of_eq_conj (sectionsPresentationIso X U)
+  refine CategoryTheory.NatTrans.commShift_of_eq_conj (sectionsPresentationIso X U)
     (Functor.associator _ _ _).symm
     (Functor.whiskerRight (sectionsOverOpen X U).rightDerivedFunctorPlusUnith
       DerivedCategory.Plus.ι) ?_
@@ -641,7 +641,7 @@ instance natTransCommShift_boundedSectionsUnitBig :
   have : NatTrans.CommShift eG.hom ℤ := by
     simp only [eG, Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom]
     infer_instance
-  refine NatTrans.commShift_of_eq_conj (Iso.refl _) eG
+  refine CategoryTheory.NatTrans.commShift_of_eq_conj (Iso.refl _) eG
     (Functor.whiskerLeft (HomotopyCategory.Plus.ι _) (derivedSectionsOverOpenUnit X U)) ?_
   ext K
   simp only [boundedSectionsUnitBig, eG, plusQhCompιIso, ObjectProperty.liftCompιIso, Iso.refl_hom,
@@ -714,7 +714,7 @@ instance natTransCommShift_forgetUnbUnit : NatTrans.CommShift (forgetUnbUnit R) 
 /-- The transformation `forgetPlusUnit R` is an isomorphism, since `forget : Mod(R) ⥤ Ab` is
 exact. -/
 instance isIso_forgetPlusUnit : IsIso (forgetPlusUnit R) := by
-  have := Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  have := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
     (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})
   dsimp only [forgetPlusUnit]
   infer_instance
@@ -882,12 +882,12 @@ complexes, is invertible. -/
 instance isIso_mapCochainComplexPlusDerivedUnit {A₁ A₂ : Type*} [Category* A₁] [Category* A₂]
     [Abelian A₁] [Abelian A₂] [HasDerivedCategory A₁] [HasDerivedCategory A₂] [EnoughInjectives A₁]
     (T : A₁ ⥤ A₂) [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] :
-    IsIso (Functor.mapCochainComplexPlusDerivedUnit T) := by
-  have : ∀ K, IsIso ((Functor.mapCochainComplexPlusDerivedUnit T).app K) := fun K => by
+    IsIso (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T) := by
+  have : ∀ K, IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app K) := fun K => by
     have hu : IsIso (T.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient A₁).obj K)) := by
-      have h₀ := T.isIso_totalRightDerivedUnit_app_of_rightAcyclic K.obj K.property
-        (fun n => Functor.rightAcyclic_of_exact T _)
+      have h₀ := (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic T K.obj K.property
+        (fun n => CategoryTheory.Functor.rightAcyclic_of_exact T _))
       have h₂ := (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
         ((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
           DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A₁))
@@ -907,7 +907,7 @@ instance isIso_mapCochainComplexPlusDerivedUnit {A₁ A₂ : Type*} [Category* A
         (T.mapCochainComplexPlus.obj K)) := inferInstance
     have h₃ : IsIso (T.rightDerivedFunctorPlus.map
         ((DerivedCategory.Plus.quotientCompQhIso A₁).hom.app K)) := inferInstance
-    rw [Functor.mapCochainComplexPlusDerivedUnit_app]
+    rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ (@IsIso.comp_isIso _ _ _ _ _ _ _ hu h₃)
   exact NatIso.isIso_of_isIso_app _
 
@@ -934,8 +934,8 @@ def realizationIsoAt (N : CochainComplex.Plus (SheafOfModules.{u} (structureShea
         ((DerivedCategory.homologyFunctor _ n).obj
           ((derivedSectionsOverOpen X ⊤).obj (DerivedCategory.Q.obj N.obj))) :=
   (DerivedCategory.homologyFunctor _ n).mapIso (asIso ((realizationTotal X).app N)) ≪≫
-    ((forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).app _
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}) n)).app _
 
 /-- **The realization comparison of Stacks 01F1 commutes with the shift identifications**: it
 carries the identification `Hⁿ(X, 𝒦^•[s]) ≅ Hⁿ⁺ˢ(X, 𝒦^•)` of abelian sheaves to the one of
@@ -959,8 +959,8 @@ theorem realizationIsoAt_shift (N : CochainComplex.Plus (SheafOfModules.{u} (str
     (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u})
     (((CochainComplex.Plus.ι (SheafOfModules.{u} (structureSheafRing X)) ⋙ DerivedCategory.Q) ⋙
       derivedSectionsOverOpen X ⊤).obj N) s n n' h
-  have e₄ := ((forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).hom.naturality
+  have e₄ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}) n)).hom.naturality
     ((((CochainComplex.Plus.ι (SheafOfModules.{u} (structureSheafRing X)) ⋙ DerivedCategory.Q) ⋙
       derivedSectionsOverOpen X ⊤).commShiftIso s).hom.app N)
   simp only [Functor.comp_map] at e₄
@@ -975,8 +975,8 @@ theorem realizationIsoAt_shift (N : CochainComplex.Plus (SheafOfModules.{u} (str
           ((CochainComplex.Plus.ι (SheafOfModules.{u} (structureSheafRing X)) ⋙
             DerivedCategory.Q) ⋙ derivedSectionsOverOpen X ⊤) N s n n' h).hom =
       ((DerivedCategory.homologyFunctor _ n).map ((realizationTotal X).app (N⟦s⟧)) ≫
-        ((forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-          AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+          AddCommGrpCat.{u}) n)).hom.app
           (((CochainComplex.Plus.ι (SheafOfModules.{u} (structureSheafRing X)) ⋙
             DerivedCategory.Q) ⋙ derivedSectionsOverOpen X ⊤).obj (N⟦s⟧))) ≫
         (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u}).map
@@ -1006,8 +1006,8 @@ theorem realizationIsoAt_naturality
           ((DerivedCategory.homologyFunctor _ n).map
             ((derivedSectionsOverOpen X ⊤).map (DerivedCategory.Q.map g.hom))) := by
   have e₁ := (realizationTotal X).naturality g
-  have e₂ := ((forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).hom.naturality
+  have e₂ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}) n)).hom.naturality
     ((derivedSectionsOverOpen X ⊤).map (DerivedCategory.Q.map g.hom))
   simp only [Functor.comp_map] at e₁ e₂
   let H := DerivedCategory.homologyFunctor AddCommGrpCat.{u} n

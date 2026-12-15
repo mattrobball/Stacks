@@ -41,16 +41,18 @@ pairs over a common point `g : U ⟶ B` are pairs of modules on `X_U`.
 * [Stacks Project, Tag 0DLY](https://stacks.math.columbia.edu/tag/0DLY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of the structure morphism transfers along an isomorphism of algebraic spaces
 over `U`.** If `P` respects isomorphisms, the presheaves `G` and `F` on the big fppf site of `U`
@@ -84,8 +86,8 @@ theorem prop_algebraicSpaceMap_of_uliftIso
   have : IsIso j.hom := j.isIso_hom
   exact (P.cancel_left_of_respectsIso j.hom _).1 h
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-  (𝒴 : CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+  (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
   (f : 𝒳.val ⥤ᵇ 𝒴.val)
 
 /-- **The relative diagonal over a category fibred in sets is read on isomorphism sheaves.** Let
@@ -105,7 +107,7 @@ theorem exists_isRepresentable_and_prop_relativeDiagonal_of_faithful [𝒴.val.p
         ∃ (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
           (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
           Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-            ((Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf x x') ⋙
+            ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x x')) ⋙
               uliftFunctor.{u, v}) ∧
           P (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩))) :
@@ -117,10 +119,10 @@ theorem exists_isRepresentable_and_prop_relativeDiagonal_of_faithful [𝒴.val.p
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
             (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f f).val.p y
             (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
@@ -129,7 +131,7 @@ theorem exists_isRepresentable_and_prop_relativeDiagonal_of_faithful [𝒴.val.p
   have hq := 𝒴.isFiberedInGroupoids
   have key : ∀ (U : BigFppfOver B S hS)
       (Y : BigFppfOver B U.left.obj U.left.property ⥤
-        TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.toFunctor f.toFunctor)
+        CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.toFunctor f.toFunctor)
       (hY : Y ⋙ RelProdP 𝒳.val.p 𝒴.val.p f.toFunctor = Over.map U.hom),
       ∃ (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
@@ -140,14 +142,14 @@ theorem exists_isRepresentable_and_prop_relativeDiagonal_of_faithful [𝒴.val.p
               ⟨G, hG⟩)) := by
     intro U Y hY
     have hv := isHomLift_vertical_iso hY (Over.mk (𝟙 U.left))
-    rw [Functor.overMap_obj_mkId U] at hv
+    rw [CategoryTheory.Functor.overMap_obj_mkId U] at hv
     obtain ⟨G, hG, ⟨e⟩, hP⟩ := h U
-      (Functor.sliceValue 𝒳.val.p U (Y₁' Y) (h1' hY))
-      (Functor.sliceValue 𝒳.val.p U (Y₂' Y) (h2' hY))
+      (CategoryTheory.Functor.sliceValue 𝒳.val.p U (Y₁' Y) (h1' hY))
+      (CategoryTheory.Functor.sliceValue 𝒳.val.p U (Y₂' Y) (h2' hY))
       ⟨(Y.obj (Over.mk (𝟙 U.left))).iso.hom, hv⟩
     exact ⟨G, hG, ⟨(Functor.isoWhiskerRight
       ((relVertHomPresheafIsoOfFaithful hq hp hY f.w).trans
-        (Functor.vertHomPresheafIsoIsomPresheafOfFunctors 𝒳.val.p hp U (Y₁' Y) (Y₂' Y)
+        (CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfFunctors 𝒳.val.p hp U (Y₁' Y) (Y₂' Y)
           (h1' hY) (h2' hY))) uliftFunctor.{u, v}).trans e.symm⟩, hP⟩
   refine ⟨fun U Y hY => ?_, fun U Y hY F hF hE => ?_⟩
   · obtain ⟨G, hG, hi, -⟩ := key U Y hY
@@ -159,3 +161,4 @@ theorem exists_isRepresentable_and_prop_relativeDiagonal_of_faithful [𝒴.val.p
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

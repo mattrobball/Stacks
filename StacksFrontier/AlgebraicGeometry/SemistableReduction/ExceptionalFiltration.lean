@@ -59,6 +59,7 @@ independence of the monomials gives by a leading-form computation
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
@@ -703,3 +704,4 @@ public theorem isRegularLocalRing : IsRegularLocalRing A := by
 end MonomialFiltration
 
 end AlgebraicGeometry.SemistableReduction
+end Stacks

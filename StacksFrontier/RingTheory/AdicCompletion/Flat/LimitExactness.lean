@@ -49,6 +49,7 @@ towers of modules to be injective, surjective or right exact.
 * `adicCompletion_shortExact`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -118,7 +119,7 @@ theorem adicCompletion_shortExact {R : Type u} [CommRing R] [IsNoetherianRing R]
 
 section FlatLimit
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- Tensor a tower levelwise with a fixed module. -/
 private abbrev tensorTower {A : Type u} [CommRing A]
@@ -690,3 +691,4 @@ private theorem limMap_injective_of_prozero_image
 end FlatLimit
 
 end
+end Stacks

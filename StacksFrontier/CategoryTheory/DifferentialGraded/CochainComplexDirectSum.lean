@@ -51,11 +51,13 @@ definitionally the zero object of `B` and the vanishing of the homogeneous morph
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex
 
@@ -117,3 +119,4 @@ noncomputable def dgDirectSumAxiomA (B : Type u) [Category.{v} B] [Preadditive B
   binaryBiproduct x y := ⟨dgBinaryBiproductData x y⟩
 
 end CochainComplex
+end Stacks

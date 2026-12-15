@@ -47,7 +47,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 equivalent to `α` intersects every `β i` properly. -/
 def IsMovableOff (α : CycleGroup C sX k) : Prop :=
   ∃ α' : CycleGroup C sX k, RationallyEquivalent C sX k α' α ∧
-    ∀ i, AlgebraicCycle.IntersectProperly α'.val (β i)
+    ∀ i, AlgebraicGeometry.AlgebraicCycle.IntersectProperly α'.val (β i)
 
 variable {C sX k β}
 
@@ -67,7 +67,7 @@ public theorem IsMovableOff.add {α₁ α₂ : CycleGroup C sX k} (h₁ : IsMova
     (h₂ : IsMovableOff C sX k β α₂) : IsMovableOff C sX k β (α₁ + α₂) := by
   obtain ⟨α₁', hr₁, hp₁⟩ := h₁
   obtain ⟨α₂', hr₂, hp₂⟩ := h₂
-  refine ⟨α₁' + α₂', ?_, fun i ↦ AlgebraicCycle.intersectProperly_add_left (hp₁ i) (hp₂ i)⟩
+  refine ⟨α₁' + α₂', ?_, fun i ↦ AlgebraicGeometry.AlgebraicCycle.intersectProperly_add_left (hp₁ i) (hp₂ i)⟩
   have h := (rationalEquivalences C sX k).add_mem hr₁ hr₂
   rwa [show α₁' - α₁ + (α₂' - α₂) = α₁' + α₂' - (α₁ + α₂) by abel] at h
 
@@ -77,7 +77,7 @@ public theorem IsMovableOff.neg {α : CycleGroup C sX k} (h : IsMovableOff C sX 
   obtain ⟨α', hr, hp⟩ := h
   refine ⟨-α', ?_, fun i ↦ ?_⟩
   swap
-  · have h := AlgebraicCycle.intersectProperly_zsmul_left (-1) (hp i)
+  · have h := AlgebraicGeometry.AlgebraicCycle.intersectProperly_zsmul_left (-1) (hp i)
     rwa [neg_one_zsmul] at h
   have h := (rationalEquivalences C sX k).neg_mem hr
   rwa [show -(α' - α) = -α' - -α by abel] at h
@@ -92,7 +92,7 @@ public theorem IsMovableOff.sub {α₁ α₂ : CycleGroup C sX k} (h₁ : IsMova
 public theorem IsMovableOff.zsmul {α : CycleGroup C sX k} (n : ℤ) (h : IsMovableOff C sX k β α) :
     IsMovableOff C sX k β (n • α) := by
   obtain ⟨α', hr, hp⟩ := h
-  refine ⟨n • α', ?_, fun i ↦ AlgebraicCycle.intersectProperly_zsmul_left n (hp i)⟩
+  refine ⟨n • α', ?_, fun i ↦ AlgebraicGeometry.AlgebraicCycle.intersectProperly_zsmul_left n (hp i)⟩
   have h := (rationalEquivalences C sX k).zsmul_mem hr n
   rwa [smul_sub] at h
 
@@ -107,7 +107,7 @@ public theorem IsMovableOff.of_rationallyEquivalent {α₁ α₂ : CycleGroup C 
 
 /-- A cycle which itself intersects every `β i` properly is movable. -/
 public theorem IsMovableOff.of_intersectProperly {α : CycleGroup C sX k}
-    (h : ∀ i, AlgebraicCycle.IntersectProperly α.val (β i)) : IsMovableOff C sX k β α :=
+    (h : ∀ i, AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val (β i)) : IsMovableOff C sX k β α :=
   ⟨α, rationallyEquivalent_self _, h⟩
 
 /-- The induction behind `isMovableOff_of_forall_pointCycle`, on the size of the support. -/

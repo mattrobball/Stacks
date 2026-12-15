@@ -42,7 +42,9 @@ from the finiteness of `π` itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -57,22 +59,22 @@ transcendental extension of `κ(s)`, and if `f` is locally of finite presentatio
 finite presentation. -/
 @[stacks 052E]
 theorem exists_finite_over_smooth_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) (n : ℕ)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (n : ℕ)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) :
-    ∃ (Y : Scheme.{u}) (h : Y ⟶ S) (N : EtaleNeighborhood X x) (π : N.scheme ⟶ Y),
-      SmoothOfRelativeDimension n h ∧ N.IsElementary ∧ IsFinite π ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ S) (N : EtaleNeighborhood X x) (π : N.scheme ⟶ Y),
+      AlgebraicGeometry.SmoothOfRelativeDimension n h ∧ N.IsElementary ∧ AlgebraicGeometry.IsFinite π ∧
       {z : N.scheme | π z = π N.point} = {N.point} ∧
       N.toBase ≫ f = π ≫ h ∧
       (∃ hy : h (π N.point) = f x,
         letI : Algebra (S.residueField (f x)) (Y.residueField (π N.point)) :=
           (((S.residueFieldCongr hy).inv ≫ h.residueFieldMap (π N.point)).hom).toAlgebra
         PurelyTranscendental (S.residueField (f x)) (Y.residueField (π N.point))) ∧
-      (LocallyOfFinitePresentation f → FinitePresentation π) := by
+      (AlgebraicGeometry.LocallyOfFinitePresentation f → FinitePresentation π) := by
   obtain ⟨X₀, Y₀, ι, π₀, hY, x₀, hιopen, hιx, hsmooth, hπft, hisol, hsq, hy₀, hpt₀⟩ :=
     exists_quasiFinite_over_affineSpace f x n hdim
-  have _ : IsOpenImmersion ι := hιopen
-  have _ : SmoothOfRelativeDimension n hY := hsmooth
-  have _ : LocallyOfFiniteType π₀ := hπft
+  have _ : AlgebraicGeometry.IsOpenImmersion ι := hιopen
+  have _ : AlgebraicGeometry.SmoothOfRelativeDimension n hY := hsmooth
+  have _ : AlgebraicGeometry.LocallyOfFiniteType π₀ := hπft
   obtain ⟨⟨W, hWelem, V, hspec⟩⟩ :=
     Stacks.Flatness.exists_etaleNeighborhood_finiteAt π₀ x₀ hisol
   obtain ⟨hVfin, ⟨v, hv, hvuniq⟩, hvrest⟩ := hspec
@@ -83,20 +85,20 @@ theorem exists_finite_over_smooth_of_locallyOfFiniteType
   have hgXv : gX v = x := by
     change ι ((V.ι ≫ pullback.fst π₀ W.toBase) v) = x
     exact (congrArg (fun z : ↥X₀ => ι z) hvx).trans hιx
-  have _ : Etale (V.ι ≫ pullback.fst π₀ W.toBase) := by infer_instance
-  have hgXetale : Etale gX := by
+  have _ : AlgebraicGeometry.Etale (V.ι ≫ pullback.fst π₀ W.toBase) := by infer_instance
+  have hgXetale : AlgebraicGeometry.Etale gX := by
     rw [hgX]
     infer_instance
   set N : EtaleNeighborhood X x :=
     { scheme := V.toScheme, point := v, toBase := gX, etale_toBase := hgXetale,
       map_point := hgXv }
-  have hsmoothm : SmoothOfRelativeDimension n hm :=
+  have hsmoothm : AlgebraicGeometry.SmoothOfRelativeDimension n hm :=
     SmoothOfRelativeDimension.etale_comp n W.toBase hY
   have hNelem : N.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     change IsIso (gX.residueFieldMap v)
     have h₁ : ∀ z : ↥X₀, IsIso (ι.residueFieldMap z) := fun _ => inferInstance
-    rw [hgX, Scheme.residueFieldMap_comp (f := V.ι ≫ pullback.fst π₀ W.toBase) ι v]
+    rw [hgX, AlgebraicGeometry.Scheme.residueFieldMap_comp (f := V.ι ≫ pullback.fst π₀ W.toBase) ι v]
     exact IsIso.comp_isIso' (h₁ _) hvres
   have hpre : {z : V.toScheme | π z = π v} = {v} := by
     ext z
@@ -129,7 +131,7 @@ theorem exists_finite_over_smooth_of_locallyOfFiniteType
             (hY.residueFieldMap (W.toBase (π v)) ((S.residueFieldCongr hym).inv z)) :=
         congrArg (fun m : S.residueField (hm (π v)) ⟶ W.scheme.residueField (π v) =>
           m ((S.residueFieldCongr hym).inv z))
-            (Scheme.residueFieldMap_comp (f := W.toBase) hY (π v))
+            (AlgebraicGeometry.Scheme.residueFieldMap_comp (f := W.toBase) hY (π v))
       change (W.scheme.residueFieldCongr hv.symm).hom
         (W.residueFieldMap (@algebraMap _ _ _ _ inst₀ z)) = _
       rw [EtaleNeighborhood.residueFieldMap_def]
@@ -141,11 +143,12 @@ theorem exists_finite_over_smooth_of_locallyOfFiniteType
     exact @purelyTranscendental_of_ringEquiv _ _ _ _ _ _ _ _ inst₀ inst₁ (.refl _) E hcompat hpt₀
   · -- the finite presentation clause
     intro hfp
-    have _ : IsFinite π := hVfin
-    have hcomp : LocallyOfFinitePresentation (π ≫ hm) := by
+    have _ : AlgebraicGeometry.IsFinite π := hVfin
+    have hcomp : AlgebraicGeometry.LocallyOfFinitePresentation (π ≫ hm) := by
       rw [← hsquare]
       infer_instance
-    have _ : Smooth hm := SmoothOfRelativeDimension.smooth n hm
+    have _ : AlgebraicGeometry.Smooth hm := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n hm
     exact ⟨locallyOfFinitePresentation_of_comp π hm, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -28,23 +28,25 @@ representing objects, and reflects representability.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w w' v u
 
 open CategoryTheory Opposite
 
 namespace CategoryTheory.FunctorToTypes
+open scoped _root_.CategoryTheory.FunctorToTypes
 
 variable {C : Type u} [Category.{v} C] (G : Cᵒᵖ ⥤ Type w') [FunctorToTypes.Small.{w} G]
 
 /-- The shrunk presheaf acts on a morphism `g` by conjugating `G.map g` with `equivShrink`. -/
-theorem shrink_map_apply {X Y : Cᵒᵖ} (g : X ⟶ Y) (x : (shrink.{w} G).obj X) :
-    (shrink.{w} G).map g x = equivShrink _ (G.map g ((equivShrink _).symm x)) :=
+theorem shrink_map_apply {X Y : Cᵒᵖ} (g : X ⟶ Y) (x : (FunctorToTypes.shrink.{w} G).obj X) :
+    (FunctorToTypes.shrink.{w} G).map g x = equivShrink _ (G.map g ((equivShrink _).symm x)) :=
   rfl
 
 /-- **The shrunk presheaf of a sheaf is a sheaf.** -/
 theorem isSheaf_shrink {J : GrothendieckTopology C} (hG : Presieve.IsSheaf J G) :
-    Presieve.IsSheaf J (shrink.{w} G) := by
-  have e : shrink.{w} G ⋙ uliftFunctor.{max w w'} ≅ G ⋙ uliftFunctor.{max w w'} :=
+    Presieve.IsSheaf J (FunctorToTypes.shrink.{w} G) := by
+  have e : FunctorToTypes.shrink.{w} G ⋙ uliftFunctor.{max w w'} ≅ G ⋙ uliftFunctor.{max w w'} :=
     NatIso.ofComponents (fun X => Equiv.toIso (Equiv.ulift.trans ((equivShrink _).symm.trans
       Equiv.ulift.symm))) (fun {X Y} g => by
         ext x
@@ -56,13 +58,13 @@ theorem isSheaf_shrink {J : GrothendieckTopology C} (hG : Presieve.IsSheaf J G) 
     (Presieve.isSheaf_iso J e.symm ((Presieve.isSheaf_comp_uliftFunctor_iff J).2 hG))
 
 /-- A subfunctor of `G`, as a subfunctor of the shrunk presheaf. -/
-def shrinkSubfunctor (F : Subfunctor G) : Subfunctor (shrink.{w} G) where
+def shrinkSubfunctor (F : Subfunctor G) : Subfunctor (FunctorToTypes.shrink.{w} G) where
   obj X := (equivShrink _).symm ⁻¹' F.obj X
   map {X Y} g x hx := by simpa [shrink_map_apply] using F.map g hx
 
 /-- An element of the shrunk presheaf lies in `shrinkSubfunctor G F` if and only if its preimage
 under `equivShrink` lies in `F`. -/
-theorem mem_shrinkSubfunctor_iff (F : Subfunctor G) {X : Cᵒᵖ} (x : (shrink.{w} G).obj X) :
+theorem mem_shrinkSubfunctor_iff (F : Subfunctor G) {X : Cᵒᵖ} (x : (FunctorToTypes.shrink.{w} G).obj X) :
     x ∈ (shrinkSubfunctor.{w} G F).obj X ↔ (equivShrink _).symm x ∈ F.obj X :=
   Iff.rfl
 
@@ -91,7 +93,7 @@ def shrinkSubfunctorRepresentableBy (F : Subfunctor G) {Y : C}
     rfl
 
 /-- **An object representing the shrunk presheaf represents `G`.** -/
-def representableByOfShrink {Y : C} (e : (shrink.{w} G).RepresentableBy Y) :
+def representableByOfShrink {Y : C} (e : (FunctorToTypes.shrink.{w} G).RepresentableBy Y) :
     G.RepresentableBy Y where
   homEquiv {X} := e.homEquiv.trans (equivShrink _).symm
   homEquiv_comp {X X'} g h := by
@@ -102,6 +104,7 @@ def representableByOfShrink {Y : C} (e : (shrink.{w} G).RepresentableBy Y) :
 end CategoryTheory.FunctorToTypes
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {G G' : Cᵒᵖ ⥤ Type w'}
 
@@ -120,3 +123,4 @@ def preimageIsoRepresentableBy (F : Subfunctor G) (α : G' ≅ G) {Y : C}
     exact ConcreteCategory.congr_hom (α.inv.naturality g.op) (e.homEquiv h).val
 
 end CategoryTheory.Subfunctor
+end Stacks

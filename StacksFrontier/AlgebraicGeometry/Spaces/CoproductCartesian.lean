@@ -147,8 +147,8 @@ that the direct-sum clause is no longer an input to the colimit clause.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -207,7 +207,7 @@ private noncomputable abbrev sectionsFunctorAt (W : C) :
 the site is a colimit cofan of abelian groups.  This is Stacks 0935, part (2), applied to the
 given colimit cofan. -/
 private noncomputable def isColimitSectionsCofan (c : Cofan G) (hc : IsColimit c)
-    (W : C) (hW : J.IsQuasiCompactObject W) :
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     IsColimit (Cofan.mk ((sectionsFunctorAt (J := J) (R := R) W).obj c.pt)
       (fun i => (sectionsFunctorAt (J := J) (R := R) W).map (c.inj i))) :=
   haveI := sheafOfModules_sections_preserves_coproducts J R W hW ι
@@ -223,7 +223,7 @@ projections of the colimit cofan and surjectivity by the quotient of the section
 neither construction leaves the universe of the sections, which is what the direct sum itself
 does.  See the implementation notes. -/
 theorem bijective_coproductSectionsMap [DecidableEq ι] (c : Cofan G) (hc : IsColimit c)
-    (W : C) (hW : J.IsQuasiCompactObject W) :
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     Function.Bijective (coproductSectionsMap c (op W)) := by
   classical
   have hcof := isColimitSectionsCofan c hc W hW
@@ -287,8 +287,8 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **The base change comparison of a coproduct of `𝒪_F`-modules between two affine charts is
 bijective as soon as the comparisons of the summands are.**
@@ -300,54 +300,54 @@ comparison of the coproduct becomes the direct sum of the base change comparison
 summands: the tensor product distributes over a direct sum by
 `TensorProduct.directSumRight`, and restriction of sections commutes with the coproduct
 injections by naturality.  No cohomological input is used. -/
-theorem bijective_sectionsBaseChange_coproduct {ι : Type w}
-    {G : ι → Modules.{u, m} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
-    (hG : ∀ i, Function.Bijective (sectionsBaseChange (G i) f)) :
-    Function.Bijective (sectionsBaseChange c.pt f) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_coproduct {ι : Type w}
+    {G : ι → Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    (hG : ∀ i, Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f)) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange c.pt f) := by
   classical
-  let _ := chartAlgebra (hF := hF) f
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
   let eU := LinearEquiv.ofBijective (Stacks.Sites.coproductSectionsMap c (op U))
     (Stacks.Sites.bijective_coproductSectionsMap c hc U
-      (isQuasiCompactObject_of_isAffine B S hS F U hU))
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine B S hS F U hU))
   let eV := LinearEquiv.ofBijective (Stacks.Sites.coproductSectionsMap c (op V))
     (Stacks.Sites.bijective_coproductSectionsMap c hc V
-      (isQuasiCompactObject_of_isAffine B S hS F V hV))
-  let t2 := TensorProduct.directSumRight (chartRing B S hS F hF U) (chartRing B S hS F hF V)
-    (chartRing B S hS F hF V) (fun i => ((G i).val.obj (op U) : Type m))
-  let t3 := DirectSum.lmap (R := chartRing B S hS F hF V)
-    (fun i => sectionsBaseChange (G i) f)
-  let t1 := LinearEquiv.lTensor (chartRing B S hS F hF V) eU
-  have key : ∀ z, sectionsBaseChange c.pt f (t1 z) = eV (t3 (t2 z)) := by
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine B S hS F V hV))
+  let t2 := TensorProduct.directSumRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+    (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (fun i => ((G i).val.obj (op U) : Type m))
+  let t3 := DirectSum.lmap (R := Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+    (fun i => Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f)
+  let t1 := LinearEquiv.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) eU
+  have key : ∀ z, Stacks.AlgebraicGeometry.Space.sectionsBaseChange c.pt f (t1 z) = eV (t3 (t2 z)) := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul b y =>
       induction y using DirectSum.induction_on with
       | zero => simp only [TensorProduct.tmul_zero, map_zero]
       | of i x =>
-        rw [← DirectSum.lof_eq_of (chartRing B S hS F hF U)]
+        rw [← DirectSum.lof_eq_of (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)]
         have h1 : t1 (TensorProduct.tmul _ b
-            (DirectSum.lof (chartRing B S hS F hF U) ι _ i x)) =
-            TensorProduct.tmul _ b (eU (DirectSum.lof (chartRing B S hS F hF U) ι _ i x)) := rfl
-        have h2 : eU (DirectSum.lof (chartRing B S hS F hF U) ι _ i x) =
+            (DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) ι _ i x)) =
+            TensorProduct.tmul _ b (eU (DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) ι _ i x)) := rfl
+        have h2 : eU (DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) ι _ i x) =
             ((c.inj i).val.app (op U)).hom x :=
           Stacks.Sites.coproductSectionsMap_lof c (op U) i x
         have h3 : t2 (TensorProduct.tmul _ b
-            (DirectSum.lof (chartRing B S hS F hF U) ι _ i x)) =
-            DirectSum.lof (chartRing B S hS F hF V) ι _ i (TensorProduct.tmul _ b x) :=
-          TensorProduct.directSumRight_tmul_lof (chartRing B S hS F hF U)
-            (chartRing B S hS F hF V) (M₁' := chartRing B S hS F hF V)
+            (DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) ι _ i x)) =
+            DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ι _ i (TensorProduct.tmul _ b x) :=
+          TensorProduct.directSumRight_tmul_lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (M₁' := Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
             (M₂ := fun i => ((G i).val.obj (op U) : Type m)) b i x
-        rw [h1, h2, h3, chartBaseChange_tmul, DirectSum.lmap_lof]
-        have h4 : eV (DirectSum.lof (chartRing B S hS F hF V) ι _ i
-            (sectionsBaseChange (G i) f (TensorProduct.tmul _ b x))) =
+        rw [h1, h2, h3, Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul, DirectSum.lmap_lof]
+        have h4 : eV (DirectSum.lof (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ι _ i
+            (Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f (TensorProduct.tmul _ b x))) =
             ((c.inj i).val.app (op V)).hom
-              (sectionsBaseChange (G i) f (TensorProduct.tmul _ b x)) :=
+              (Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f (TensorProduct.tmul _ b x)) :=
           Stacks.Sites.coproductSectionsMap_lof c (op V) i _
-        rw [h4, chartBaseChange_tmul,
-          map_smul ((c.inj i).val.app (op V)).hom b (chartRestrictLinear (G i) f x)]
+        rw [h4, Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul,
+          map_smul ((c.inj i).val.app (op V)).hom b (Stacks.AlgebraicGeometry.Space.chartRestrictLinear (G i) f x)]
         exact congrArg (fun z => b • z)
           (PresheafOfModules.naturality_apply (c.inj i).val f.op x).symm
       | add y₁ y₂ h₁ h₂ =>
@@ -357,7 +357,7 @@ theorem bijective_sectionsBaseChange_coproduct {ι : Type w}
     refine eV.bijective.comp (Function.Bijective.comp ?_ t2.bijective)
     exact ⟨(DirectSum.lmap_injective _).2 fun i => (hG i).1,
       (DirectSum.lmap_surjective _).2 fun i => (hG i).2⟩
-  have hfun : ⇑(sectionsBaseChange c.pt f) = (fun z => eV (t3 (t2 z))) ∘ t1.symm := by
+  have hfun : ⇑(Stacks.AlgebraicGeometry.Space.sectionsBaseChange c.pt f) = (fun z => eV (t3 (t2 z))) ∘ t1.symm := by
     funext y
     have h := key (t1.symm y)
     rw [t1.apply_symm_apply] at h
@@ -372,13 +372,13 @@ This is `AlgebraicGeometry.Space.bijective_sectionsBaseChange_coproduct` at ever
 charts.  Unlike `AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isColimit_cofan`, which is
 about the coproducts of copies of `𝒪_F` appearing in a global presentation, the summands here are
 an arbitrary family. -/
-theorem isCartesianOnAffineCharts_coproduct {ι : Type w}
-    {G : ι → Modules.{u, m} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, IsCartesianOnAffineCharts (G i)) :
-    IsCartesianOnAffineCharts c.pt := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_coproduct {ι : Type w}
+    {G : ι → Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
+    (hG : ∀ i, Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (G i)) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts c.pt := by
   classical
   exact fun U V hU hV f =>
-    bijective_sectionsBaseChange_coproduct B S hS F hF c hc f hU hV fun i => hG i U V hU hV f
+    Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_coproduct B S hS F hF c hc f hU hV fun i => hG i U V hU hV f
 
 /-- **A coproduct of `𝒪_F`-modules cartesian on affine charts is quasi-coherent on the small
 étale site of the algebraic space**, unconditionally.
@@ -391,12 +391,12 @@ It is *not* the direct-sum clause of Stacks 03M1: that clause assumes the summan
 quasi-coherent, and the passage from quasi-coherence to the base change criterion is the
 unavailable implication of Descent, Proposition 03DX(2).  See
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_coproduct_of_h03DX`. -/
-theorem isQuasicoherentOnSite_coproduct_of_isCartesian {ι : Type w}
-    {G : ι → Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, IsCartesianOnAffineCharts (G i)) :
-    c.pt.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isCartesianOnAffineCharts c.pt
-    (isCartesianOnAffineCharts_coproduct B S hS F hF c hc hG)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_coproduct_of_isCartesian {ι : Type w}
+    {G : ι → Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
+    (hG : ∀ i, Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (G i)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts c.pt
+    (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_coproduct B S hS F hF c hc hG)
 
 /-- **The direct-sum clause of Stacks 03M1, for one coproduct, on the single hypothesis
 `h03DX`.**  A coproduct of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted the
@@ -408,13 +408,13 @@ quasi-coherent by `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianO
 The index type of the family is arbitrary and no refinement of coverings is involved, which is
 what the presentation route could not achieve: a Grothendieck topology is closed under binary
 intersections only, so infinitely many coverings have no common refinement. -/
-theorem isQuasicoherentOnSite_coproduct_of_h03DX
-    (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
-    {ι : Type w} {G : ι → Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_coproduct_of_isCartesian B S hS F hF c hc fun i => h03DX _ (hG i)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_coproduct_of_h03DX
+    (h03DX : ∀ G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF,
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    {ι : Type w} {G : ι → Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
+    (hG : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_coproduct_of_isCartesian B S hS F hF c hc fun i => h03DX _ (hG i)
 
 /-- **The direct-sum clause of Stacks 03M1 as a closure property of the quasi-coherent modules,
 on the single hypothesis `h03DX`.**
@@ -425,19 +425,19 @@ property is by construction a chosen colimit `colimit F` of a diagram `F : Discr
 identified with the coproduct of the family `fun i ↦ F.obj ⟨i⟩` by
 `CategoryTheory.Limits.HasColimit.isoOfNatIso` and
 `CategoryTheory.Discrete.natIsoFunctor`, and quasi-coherence transports along that isomorphism. -/
-theorem isClosedUnderColimitsOfShape_discrete_quasicoherent_of_h03DX
-    (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
-    (ι : Type w) [HasColimitsOfShape (Discrete ι) (Modules.{u, u} B S hS F hF)] :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_discrete_quasicoherent_of_h03DX
+    (h03DX : ∀ G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF,
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (ι : Type w) [HasColimitsOfShape (Discrete ι) (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)] :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderColimitsOfShape (Discrete ι) := by
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderColimitsOfShape (Discrete ι) := by
   apply ObjectProperty.IsClosedUnderColimitsOfShape.mk'
   rintro _ ⟨D, hD⟩
-  have h : (∐ fun i => D.obj ⟨i⟩).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_coproduct_of_h03DX B S hS F hF h03DX _
+  have h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (∐ fun i => D.obj ⟨i⟩)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_coproduct_of_h03DX B S hS F hF h03DX _
       (coproductIsCoproduct fun i => D.obj ⟨i⟩) fun i => hD ⟨i⟩
-  exact SheafOfModules.IsQuasicoherentOnSite.of_iso
+  exact Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
     (HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := D))).symm h
 
 /-- **The colimit clause of Stacks 03M1 with its direct-sum hypothesis traded for the cited input
@@ -455,18 +455,18 @@ colimit clause.  The
 shape of the diagram has its objects and its morphisms in independent universes, as in the
 source; the module universe is `u` rather than free, because `h03DX` and
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts` are stated there. -/
-theorem isQuasicoherent_colimit_of_h03DX {K : Type w} [Category.{w'} K]
-    [HasCoproducts.{max w w'} (Modules.{u, u} B S hS F hF)]
-    (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
-    (hcoker : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherent_colimit_of_h03DX {K : Type w} [Category.{w'} K]
+    [HasCoproducts.{max w w'} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)]
+    (h03DX : ∀ G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF,
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hcoker : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels)
-    (D : K ⥤ Modules.{u, u} B S hS F hF) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (Limits.colimit D).IsQuasicoherentOnSite :=
-  isQuasicoherent_colimit B S hS F hF
-    (fun I => isClosedUnderColimitsOfShape_discrete_quasicoherent_of_h03DX B S hS F hF h03DX I)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels)
+    (D : K ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) [HasColimit D]
+    (hD : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Limits.colimit D)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherent_colimit B S hS F hF
+    (fun I => Stacks.AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_discrete_quasicoherent_of_h03DX B S hS F hF h03DX I)
     hcoker D hD
 
 end AlgebraicGeometry.Space

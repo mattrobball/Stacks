@@ -24,7 +24,8 @@ a pushout of schemes.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -70,3 +71,4 @@ theorem isPushout_of_flat_baseChange
     (Scheme.Hom.app_surjective iV ⊤ (isAffineOpen_top VX'))
 
 end Deformation.Artin
+end Stacks

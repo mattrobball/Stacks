@@ -269,7 +269,7 @@ def twistTensorPowerIso (n : ℤ) :
           ((projSiteSheaf 𝒮))⟩).obj (F)).obj
         ((Stacks.SheafOfModules.TensorPower.tensorPower (projSiteRing 𝒮) (projSiteSheaf 𝒮)
           (twist 𝒮 (d : ℤ)) n))) ≅
-      twistSheafOfModules 𝒮 F ((d : ℤ) * n) :=
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((d : ℤ) * n) :=
   Stacks.SheafOfModules.tensorSheafMapIso _ _ (Iso.refl F) (thetaSectionPower 𝒮 hcover d n)
 
 /-- `Stacks.AlgebraicGeometry.ThetaGlobal.twistTensorPowerIso` with the twist degree spelled as
@@ -281,9 +281,9 @@ def twistTensorPowerIsoNat (m : ℕ) :
           ((projSiteSheaf 𝒮))⟩).obj (F)).obj
         ((Stacks.SheafOfModules.TensorPower.tensorPower (projSiteRing 𝒮) (projSiteSheaf 𝒮)
           (twist 𝒮 (d : ℤ)) (m : ℤ)))) ≅
-      twistSheafOfModules 𝒮 F ((d * m : ℕ) : ℤ) :=
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((d * m : ℕ) : ℤ) :=
   twistTensorPowerIso 𝒮 hcover d F (m : ℤ) ≪≫
-    eqToIso (congrArg (twistSheafOfModules 𝒮 F) (Nat.cast_mul d m).symm)
+    eqToIso (congrArg (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F) (Nat.cast_mul d m).symm)
 
 /-- **The open `⊤` is the categorical terminal object of `Opens X`**, up to the unique
 isomorphism between two terminal objects. Tag 03GM's twisted global sections are taken over `⊤`
@@ -346,7 +346,7 @@ def twistSectionsEquiv (m : ℕ) :
         (op (⊤_ (Opens (AlgebraicGeometry.Proj 𝒮).toRingedSpace.toPresheafedSpace))) ≃+
       twistSections 𝒮 F (d * m) :=
   (sectionsEquivOfIso (twistTensorPowerIsoNat 𝒮 hcover d F m) _).trans
-    (sectionsEquivOfSiteIso (twistSheafOfModules 𝒮 F ((d * m : ℕ) : ℤ)).val
+    (sectionsEquivOfSiteIso (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((d * m : ℕ) : ℤ)).val
       (topIsoTerminal 𝒮))
 
 /-- **A twisted global section of degree `d m` of Tag 03GM, as a homogeneous element of degree

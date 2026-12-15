@@ -109,24 +109,24 @@ faithfulness over the colimit `colim_𝓥 Coh(𝒪_V)`, is
 public theorem isCompletionEquivalence_of_two_lt_depth_add_dimClosure (k : Type u) [Field k]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsProper f] [IsLocallyNoetherian X] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (_hample : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       ((2 : ℕ) : WithBot ℕ∞) < localDepthAddDimClosure X x)
-    (hff : CompletionFullyFaithfulOnFiniteLocallyFree X (zeroScheme X L s))
-    (halgebraize : ∀ F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s),
+    (hff : CompletionFullyFaithfulOnFiniteLocallyFree X (AlgebraicGeometry.zeroScheme X L s))
+    (halgebraize : ∀ F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s),
       (∀ n : ℕ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (F.obj.obj (op n))) →
-      (∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+      (∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
         ((2 : ℕ) : WithBot ℕ∞) < localDepthAddDimClosure X x) →
       ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf,
-        Nonempty (((completionFunctor X (zeroScheme X L s)).obj G).obj ≅ F.obj) ∧
-          ∀ y ∈ ((zeroScheme X L s).support : Set X),
+        Nonempty (((completionFunctor X (AlgebraicGeometry.zeroScheme X L s)).obj G).obj ≅ F.obj) ∧
+          ∀ y ∈ ((AlgebraicGeometry.zeroScheme X L s).support : Set X),
             ∃ (U : X.Opens) (_ : y ∈ U) (ρ : Type u) (_ : Finite ρ),
               Nonempty (Scheme.Modules.restrict G.obj U.ι ≅ SheafOfModules.free.{u} ρ)) :
-    IsCompletionEquivalenceOnFiniteLocallyFree X (zeroScheme X L s) := by
+    IsCompletionEquivalenceOnFiniteLocallyFree X (AlgebraicGeometry.zeroScheme X L s) := by
   refine ⟨hff, fun F hF => ?_⟩
   obtain ⟨G, hG, hstalk⟩ := halgebraize F hF hdepth
   obtain ⟨V, hV, hfreeV⟩ :=
     exists_isOpen_isFiniteLocallyFree_of_forall_mem G.obj
-      ((zeroScheme X L s).support : Set X) hstalk
+      ((AlgebraicGeometry.zeroScheme X L s).support : Set X) hstalk
   exact ⟨G, hG, V, hV, hfreeV⟩
 
 end Stacks.Algebraization

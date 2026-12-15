@@ -60,9 +60,10 @@ either order to the transition maps, so that they are mutually inverse pro-morph
 * [Stacks Project, Tag 0H1E](https://stacks.math.columbia.edu/tag/0H1E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -165,6 +166,7 @@ theorem regularModuleDegreeZeroIso_hom_f_zero :
 end DifferentialGradedAlgebra
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open DifferentialGradedAlgebra
 
@@ -185,7 +187,7 @@ theorem map_mem_cohomologicalGrade {𝒜 : ℕ → Submodule R A} {ℬ : ℕ →
   · rw [eq_zero_of_mem_cohomologicalGrade_of_pos _ hn ha, map_zero]
     exact Submodule.zero_mem _
 
-variable {S : Type u} [CommRing S] [Algebra R S] (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
+variable {S : Type u} [CommRing S] [Algebra R S] (𝒜 : ℕ → Submodule R A) [_root_.GradedAlgebra 𝒜]
   (d : A →ₗ[R] A) [IsDifferentialGradedAlgebra 𝒜 d] (ε : A →ₐ[R] S)
 
 /-- **The augmentation of a nonnegatively graded resolution is a quasi-isomorphism of cochain
@@ -246,7 +248,7 @@ end Regraded
 
 section KoszulAugmentation
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 variable {r : ℕ}
 
@@ -355,6 +357,7 @@ end Koszul
 /-! ### One factorization as differential graded algebras -/
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 namespace KoszulTateFactorization
 
@@ -377,12 +380,12 @@ def toDGA (s : KoszulTateFactorization f n) : DifferentialGradedAlgebra.{u, u} R
 
 /-- The map `K_N → A` of a factorization, as a homomorphism of differential graded algebras. -/
 def upHom (s : KoszulTateFactorization f n) : Koszul.powAlgebra f s.topPower ⟶ s.toDGA :=
-  Hom.mk s.up (fun _ _ hx => map_mem_cohomologicalGrade (𝒜 := exteriorGrade R (Fin r → R))
+  Stacks.DifferentialGradedAlgebra.Hom.mk s.up (fun _ _ hx => map_mem_cohomologicalGrade (𝒜 := exteriorGrade R (Fin r → R))
     s.up s.up_grade hx) s.up_d
 
 /-- The map `A → K_n` of a factorization, as a homomorphism of differential graded algebras. -/
 def downHom (s : KoszulTateFactorization f n) : s.toDGA ⟶ Koszul.powAlgebra f n :=
-  Hom.mk s.down (fun _ _ ha => map_mem_cohomologicalGrade (ℬ := exteriorGrade R (Fin r → R))
+  Stacks.DifferentialGradedAlgebra.Hom.mk s.down (fun _ _ ha => map_mem_cohomologicalGrade (ℬ := exteriorGrade R (Fin r → R))
     s.down s.down_grade ha) s.down_d
 
 /-- The augmentation `A → R/(f₁^N, …, f_r^N)` of a factorization, as a homomorphism of
@@ -449,7 +452,7 @@ theorem koszulPowerAugmentation_down (s : KoszulTateFactorization f n) (a : s.A.
 the composite `A' → K → A` through the Koszul algebra resolved by the lower one. -/
 def proTransitionHom (t : KoszulTateFactorization f m') (s : KoszulTateFactorization f m)
     (h : m' = s.topPower) : t.toDGA ⟶ s.toDGA :=
-  Hom.mk (t.proTransition s) (fun _ _ ha => map_mem_cohomologicalGrade (t.proTransition s)
+  Stacks.DifferentialGradedAlgebra.Hom.mk (t.proTransition s) (fun _ _ ha => map_mem_cohomologicalGrade (t.proTransition s)
     (t.proTransition_grade s) ha) (t.proTransition_d s h)
 
 /-- The underlying algebra homomorphism of `proTransitionHom` is `proTransition`. -/
@@ -575,6 +578,7 @@ theorem powQuotientSeq_succ (f : Fin r → R) :
 end Koszul
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open DifferentialGradedAlgebra KoszulTateFactorization
 
@@ -739,3 +743,4 @@ theorem koszulTateUp_app_koszulTateDown_app (i : ℕ) :
 end DividedPowers.TateResolution
 
 end
+end Stacks

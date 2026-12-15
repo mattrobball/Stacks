@@ -83,9 +83,10 @@ moved to a diagram category.  Nothing about derived categories is therefore clai
 `StacksFrontier.Homology.ConstMapHomologicalComplexKFlat`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal
 
 universe v₁ u₁ v₂ u₂
@@ -205,6 +206,7 @@ end CategoryTheory
 /-! ### K-flat objects of the homotopy category -/
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   [MonoidalCategory D] [MonoidalPreadditive D]
@@ -234,3 +236,4 @@ theorem kFlatObjects_constMapHomotopyCategory (X : HomotopyCategory D (ComplexSh
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

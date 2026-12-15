@@ -26,6 +26,7 @@ factors through a stage, essentially uniquely
 * `ModuleCat.BimoduleHom.preservesFilteredColimits`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -33,6 +34,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v' v u u'
 
 namespace ModuleCat.BimoduleHom
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [Ring R] {S : Type u'} [Ring S] {N : Type w} [AddCommGroup N] [Module R N]
   [Module Sᵐᵒᵖ N] [SMulCommClass Sᵐᵒᵖ R N]
@@ -144,3 +146,4 @@ instance preservesFilteredColimits [Finite R] [Finite N] [Small.{w} S] :
 end ModuleCat.BimoduleHom
 
 end
+end Stacks

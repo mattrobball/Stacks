@@ -31,17 +31,19 @@ and `ξ : Δ_*𝒪_X ⟶ L pr₁^*K|_W`. Write `Φ(ζ)` for the map
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,7 +51,7 @@ attribute [local instance 2000] Stacks.Topology.SheafTensorAdditiveOnOpens.sheaf
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 
 /-- **A map defining an isomorphism is a generator.** If `ξ` defines an isomorphism
 `Δ_*𝒪_X ⟶ R SheafHom(Δ_*𝒪_X, L pr₁^*K|_W)`, every `ζ : Δ_*𝒪_X ⟶ L pr₁^*K|_W` is `x ≫ ξ` for some
@@ -58,7 +60,7 @@ theorem isPostcompGenerator_of_isIso_diagonalAction
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) (h : IsIso (D.diagonalAction K ξ)) :
     Dualizing.IsPostcompGenerator ξ := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   intro ζ
   obtain ⟨a, ha, -⟩ := D.existsUnique_eq_smul_of_isIso_diagonalAction h ζ
   refine ⟨a • 𝟙 _, ?_⟩
@@ -72,7 +74,7 @@ theorem isIso_diagonalAction_of_isPostcompGenerator
     (h : Nonempty (D.diagonalExactSupport K ≅ structureSingle X))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) (hξ : Dualizing.IsPostcompGenerator ξ) :
     IsIso (D.diagonalAction K ξ) := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   obtain ⟨τ⟩ := D.nonempty_diagonalObject_iso_derivedSheafHom K h
   obtain ⟨ζ₁, hgen₁, huniq₁⟩ := D.exists_diagonalObject_generator K h
   refine D.isIso_diagonalAction_of_iso_of_generator K τ ξ (fun ζ => ?_) ?_
@@ -98,3 +100,4 @@ theorem isIso_diagonalAction_of_isPostcompGenerator
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

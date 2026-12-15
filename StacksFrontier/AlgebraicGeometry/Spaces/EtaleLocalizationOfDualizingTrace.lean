@@ -149,15 +149,17 @@ it needs Stacks 04HL for algebraic spaces.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Evaluation of the dual at a global section -/
@@ -504,3 +506,4 @@ theorem etaleModulePullback_map_dualizingTrace {Z : AlgebraicSpaces B S hS} (π 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

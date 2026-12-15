@@ -75,7 +75,7 @@ theorem cap_firstChernClassCapChow (c : BivariantChowClass C sX' sX f hf p) {T :
   set D := Stacks.Divisors.zeroScheme T L 0 with hD
   set L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L with hL'
   set s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L 0 with hs'
-  set E := Stacks.Divisors.zeroScheme (pullback f g) L' s' with hE
+  set E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s' with hE
   -- Stacks 02T9 on `T`, for the zero section
   rw [← GenuineChern.properChowPushforward_gysinChowOfInvertible C (g ≫ sX) k L 0
     (properPushforwardFactorsThroughRationalEquivalence_of_isProper C _ _ _ _ k) α]

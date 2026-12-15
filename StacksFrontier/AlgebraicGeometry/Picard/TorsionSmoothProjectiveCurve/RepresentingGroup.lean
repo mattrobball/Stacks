@@ -64,12 +64,12 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The Cartesian monoidal structure on the big fppf category over `S`, the slice category over
 `S` of the underlying category of the site, by fibre products over `S`. -/
-abbrev bigFppfOverCartesianMonoidal : CartesianMonoidalCategory (BigFppfOver B S hS) :=
+abbrev bigFppfOverCartesianMonoidal : CartesianMonoidalCategory (AlgebraicGeometry.BigFppfOver B S hS) :=
   haveI : HasPullbacks B.Schemes := AlgebraicGeometry.Space.schemeCutoff_hasPullbacks B
   Over.cartesianMonoidalCategory (B.obj hS)
 
@@ -84,20 +84,20 @@ def picardFunctorIsoPicardGrpFunctor :
 variable {B hX hS f}
 
 /-- A representation of the Picard functor is a representation of the Picard functor in groups. -/
-def representableByPicardGrpFunctor {P : BigFppfOver B S hS}
+def representableByPicardGrpFunctor {P : AlgebraicGeometry.BigFppfOver B S hS}
     (R : (picardFunctor B hX hS f).RepresentableBy P) :
     (picardGrpFunctor B hX hS f ⋙ forget GrpCat).RepresentableBy P :=
   R.ofIso (picardFunctorIsoPicardGrpFunctor B hX hS f)
 
 /-- **The group-object structure on a scheme representing the Picard functor.** -/
-abbrev grpObjOfRepresentableBy {P : BigFppfOver B S hS}
+abbrev grpObjOfRepresentableBy {P : AlgebraicGeometry.BigFppfOver B S hS}
     (R : (picardFunctor B hX hS f).RepresentableBy P) : GrpObj P :=
   GrpObj.ofRepresentableBy P (picardGrpFunctor B hX hS f) (representableByPicardGrpFunctor R)
 
 /-- **The representing bijection is multiplicative into the Picard group**: the product of two
 `T`-points of `P` corresponds to the sum of the corresponding Picard classes. -/
-theorem RepresentableBy.homEquiv_mul {P : BigFppfOver B S hS}
-    (R : (picardFunctor B hX hS f).RepresentableBy P) {T : BigFppfOver B S hS} (a b : T ⟶ P) :
+theorem RepresentableBy.homEquiv_mul {P : AlgebraicGeometry.BigFppfOver B S hS}
+    (R : (picardFunctor B hX hS f).RepresentableBy P) {T : AlgebraicGeometry.BigFppfOver B S hS} (a b : T ⟶ P) :
     letI := grpObjOfRepresentableBy R
     R.homEquiv (a * b) = R.homEquiv a + R.homEquiv b := by
   let := grpObjOfRepresentableBy R
@@ -118,7 +118,7 @@ theorem RepresentableBy.homEquiv_mul {P : BigFppfOver B S hS}
 
 variable (B hS) in
 /-- The functor from the big fppf category over `S` to schemes over `S` preserves finite limits. -/
-theorem preservesFiniteLimits_toOver : PreservesFiniteLimits (BigFppfOver.toOver B S hS) := by
+theorem preservesFiniteLimits_toOver : PreservesFiniteLimits (AlgebraicGeometry.BigFppfOver.toOver B S hS) := by
   have : HasPullbacks B.Schemes := AlgebraicGeometry.Space.schemeCutoff_hasPullbacks B
   have : HasFiniteLimits B.Schemes := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have : PreservesFiniteLimits B.inclusion :=
@@ -128,15 +128,15 @@ theorem preservesFiniteLimits_toOver : PreservesFiniteLimits (BigFppfOver.toOver
 variable (B hS) in
 /-- The functor from the big fppf category over `S` to schemes over `S` is monoidal for the
 Cartesian structures, preserving finite products. -/
-abbrev toOverMonoidal : (BigFppfOver.toOver B S hS).Monoidal :=
+abbrev toOverMonoidal : (AlgebraicGeometry.BigFppfOver.toOver B S hS).Monoidal :=
   haveI := preservesFiniteLimits_toOver B hS
-  Functor.Monoidal.ofChosenFiniteProducts (BigFppfOver.toOver B S hS)
+  Functor.Monoidal.ofChosenFiniteProducts (AlgebraicGeometry.BigFppfOver.toOver B S hS)
 
 attribute [local instance] toOverMonoidal
 
 variable (B hS) in
 /-- The functor from the big fppf category over `S` to schemes over `S` is fully faithful. -/
-def fullyFaithfulToOver : (BigFppfOver.toOver B S hS).FullyFaithful :=
+def fullyFaithfulToOver : (AlgebraicGeometry.BigFppfOver.toOver B S hS).FullyFaithful :=
   haveI : (Over.post (X := B.obj hS) B.inclusion).Full := inferInstance
   haveI : (Over.post (X := B.obj hS) B.inclusion).Faithful := inferInstance
   Functor.FullyFaithful.ofFullyFaithful (Over.post (X := B.obj hS) B.inclusion)
@@ -154,23 +154,23 @@ def homMulEquivOfIso {C : Type*} [Category C] [CartesianMonoidalCategory C] {A A
 /-- **The scheme over `S` underlying a representing object of the Picard functor**, with its group
 structure (`Stacks.PicardFunctor.grpObjOfRepresentableBy`, carried along the monoidal functor
 `BigFppfOver.toOver`). -/
-abbrev representingGrpObj {P : BigFppfOver B S hS}
+abbrev representingGrpObj {P : AlgebraicGeometry.BigFppfOver B S hS}
     (R : (picardFunctor B hX hS f).RepresentableBy P) :
-    GrpObj ((BigFppfOver.toOver B S hS).obj P) :=
+    GrpObj ((AlgebraicGeometry.BigFppfOver.toOver B S hS).obj P) :=
   letI := grpObjOfRepresentableBy R
   Functor.grpObjObj
 
 /-- **The `S`-points of a scheme representing the Picard functor are `Pic_{X/S}(S)`, as groups.**
 The group structure on the left is the one of `Stacks.PicardFunctor.representingGrpObj`. -/
-def representingPointsAddEquiv {P : BigFppfOver B S hS}
+def representingPointsAddEquiv {P : AlgebraicGeometry.BigFppfOver B S hS}
     (R : (picardFunctor B hX hS f).RepresentableBy P) :
     letI := representingGrpObj R
-    Additive (𝟙_ (Over S) ⟶ (BigFppfOver.toOver B S hS).obj P) ≃+
+    Additive (𝟙_ (Over S) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B S hS).obj P) ≃+
       (picardFunctor B hX hS f).obj (op (terminalTest B hS)) :=
   letI := grpObjOfRepresentableBy R
   letI := representingGrpObj R
   have hid : B.inclusion.map (𝟙 (B.obj hS)) = 𝟙 S := CategoryTheory.Functor.map_id _ _
-  let eT : 𝟙_ (Over S) ≅ (BigFppfOver.toOver B S hS).obj (terminalTest B hS) :=
+  let eT : 𝟙_ (Over S) ≅ (AlgebraicGeometry.BigFppfOver.toOver B S hS).obj (terminalTest B hS) :=
     { hom := Over.homMk (𝟙 _) (by
         change 𝟙 S ≫ B.inclusion.map (𝟙 (B.obj hS)) = 𝟙 S
         rw [hid, Category.comp_id])
@@ -179,7 +179,7 @@ def representingPointsAddEquiv {P : BigFppfOver B S hS}
         rw [hid, Category.comp_id])
       hom_inv_id := Over.OverMorphism.ext (Category.comp_id _)
       inv_hom_id := Over.OverMorphism.ext (Category.comp_id _) }
-  let m : (terminalTest B hS ⟶ P) ≃* (𝟙_ (Over S) ⟶ (BigFppfOver.toOver B S hS).obj P) :=
+  let m : (terminalTest B hS ⟶ P) ≃* (𝟙_ (Over S) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B S hS).obj P) :=
     ((fullyFaithfulToOver B hS).homMulEquiv).trans (homMulEquivOfIso eT)
   (MulEquiv.toAdditive m.symm).trans
     { toEquiv := R.homEquiv
@@ -188,18 +188,18 @@ def representingPointsAddEquiv {P : BigFppfOver B S hS}
 /-- **The section attached to an `S`-point of the representing scheme.** The image of an `S`-point
 `x` under `Stacks.PicardFunctor.representingPointsAddEquiv` is `R.homEquiv xB` for a morphism
 `xB : S ⟶ P` of the site with the same underlying morphism of schemes as `x`. -/
-theorem exists_representingPointsAddEquiv_eq {P : BigFppfOver B S hS}
+theorem exists_representingPointsAddEquiv_eq {P : AlgebraicGeometry.BigFppfOver B S hS}
     (R : (picardFunctor B hX hS f).RepresentableBy P) :
     letI := representingGrpObj R
-    ∀ x : 𝟙_ (Over S) ⟶ (BigFppfOver.toOver B S hS).obj P,
+    ∀ x : 𝟙_ (Over S) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B S hS).obj P,
       ∃ xB : terminalTest B hS ⟶ P,
-        (BigFppfOver.toScheme B S hS).map xB = x.left ∧
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map xB = x.left ∧
           representingPointsAddEquiv R (Additive.ofMul x) = R.homEquiv xB := by
   let := grpObjOfRepresentableBy R
   let := representingGrpObj R
   intro x
   have hid : B.inclusion.map (𝟙 (B.obj hS)) = 𝟙 S := CategoryTheory.Functor.map_id _ _
-  let eT : 𝟙_ (Over S) ≅ (BigFppfOver.toOver B S hS).obj (terminalTest B hS) :=
+  let eT : 𝟙_ (Over S) ≅ (AlgebraicGeometry.BigFppfOver.toOver B S hS).obj (terminalTest B hS) :=
     { hom := Over.homMk (𝟙 _) (by
         change 𝟙 S ≫ B.inclusion.map (𝟙 (B.obj hS)) = 𝟙 S
         rw [hid, Category.comp_id])
@@ -215,17 +215,17 @@ theorem exists_representingPointsAddEquiv_eq {P : BigFppfOver B S hS}
 section Curve
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {hk : B.Contains (Spec (.of k))}
-  (g : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map g)]
-  [IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+  (g : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
 
 /-- **The Picard group of a smooth projective curve over an algebraically closed field is the
 group of `k`-points of a scheme representing its Picard functor**, with the group law of
 `Stacks.PicardFunctor.representingGrpObj`. -/
-def ofSchemeAddEquivRepresentingPoints {P : BigFppfOver B (Spec (.of k)) hk}
+def ofSchemeAddEquivRepresentingPoints {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) :
     letI := representingGrpObj R
     Stacks.Picard.ofScheme X ≃+
-      Additive (𝟙_ (Over (Spec (.of k))) ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj P) :=
+      Additive (𝟙_ (Over (Spec (.of k))) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P) :=
   letI := representingGrpObj R
   (ofSchemeAddEquivPicardFunctorOfCurve B hX k g).trans (representingPointsAddEquiv R).symm
 
@@ -260,8 +260,8 @@ def addSubgroupAddEquivPointsOfMono {C : Type*} [Category C] [CartesianMonoidalC
 section Curve
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {hk : B.Contains (Spec (.of k))}
-  (g : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map g)]
-  [IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+  (g : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
 
 /-- **`Pic⁰(X)` is the group of `k`-points of an open subgroup scheme of the Picard scheme whose
 `k`-points are the classes of degree zero.** Let `P` represent the Picard functor of a smooth
@@ -269,12 +269,12 @@ projective curve `X` over an algebraically closed field `k`, with the group law 
 `Stacks.PicardFunctor.representingGrpObj`, and let `H` be an open subgroup scheme of it such that
 a `k`-point of `P` factors through `H` exactly when the corresponding Picard class has degree
 zero. Then `Pic⁰(X) = ker deg` is isomorphic to the group of `k`-points of `H`. -/
-def kerOfSchemeDegreeAddEquivPointsOfOpenSubgroupScheme {P : BigFppfOver B (Spec (.of k)) hk}
+def kerOfSchemeDegreeAddEquivPointsOfOpenSubgroupScheme {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) (hdim : topologicalKrullDim X ≤ 1)
     (H : letI := representingGrpObj R
-      OpenSubgroupScheme (Grp.mk ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P)))
+      AlgebraicGeometry.OpenSubgroupScheme (Grp.mk ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P)))
     (hH : letI := representingGrpObj R
-      ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj P,
+      ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P,
         (∃ y, y ≫ H.ι.hom.hom = x) ↔
           Stacks.Picard.ofSchemeDegree k (B.inclusion.map g) hdim
             ((ofSchemeAddEquivRepresentingPoints k g R).symm (Additive.ofMul x)) = 0) :

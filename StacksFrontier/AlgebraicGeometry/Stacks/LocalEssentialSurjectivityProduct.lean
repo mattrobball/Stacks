@@ -60,16 +60,18 @@ The universes are pinned at `CatFiberedInGroupoids.{u, u, u + 1, u + 1}`, which 
 * [Stacks Project, Tag 06MB](https://stacks.math.columbia.edu/tag/06MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoFibreProductOver
+open _root_.CategoryTheory CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒯₁ 𝒯₂ 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒯₁ 𝒯₂ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **A product of two locally essentially surjective 1-morphisms is locally essentially
 surjective.** For 1-morphisms `x : 𝒯₁ ⟶ 𝒳` and `y : 𝒯₂ ⟶ 𝒳` of categories fibred in groupoids
@@ -86,20 +88,20 @@ theorem localEssSurj_productMap (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
     (hx : ∀ (U : BigFppfOver B S hS) (t : 𝒳.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒯₁.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor x).obj z ⟶ t.val,
+          ∃ z : 𝒯₁.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor x).obj z ⟶ t.val,
             𝒳.val.p.IsHomLift k φ)
     (hy : ∀ (U : BigFppfOver B S hS) (t : 𝒳.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒯₂.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor y).obj z ⟶ t.val,
+          ∃ z : 𝒯₂.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor y).obj z ⟶ t.val,
             𝒳.val.p.IsHomLift k φ) :
-    ∀ (U : BigFppfOver B S hS) (t : (CatFiberedInGroupoids.product 𝒳 𝒳).val.p.Fiber U),
+    ∀ (U : BigFppfOver B S hS) (t : (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : (CatFiberedInGroupoids.product 𝒯₁ 𝒯₂).val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor
-                (CatFiberedInGroupoids.productMap x y)).obj z ⟶ t.val,
-              (CatFiberedInGroupoids.product 𝒳 𝒳).val.p.IsHomLift k φ := by
+          ∃ z : (CategoryTheory.CatFiberedInGroupoids.product 𝒯₁ 𝒯₂).val.obj,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
+                (CategoryTheory.CatFiberedInGroupoids.productMap x y)).obj z ⟶ t.val,
+              (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p.IsHomLift k φ := by
   intro U t
   obtain ⟨T, hT⟩ := t
   subst hT
@@ -130,3 +132,4 @@ theorem localEssSurj_productMap (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

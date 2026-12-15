@@ -115,7 +115,7 @@ open Polynomial
 `R[x]` and `φ p * t` lies in the image of `φ` for some monic `p ∈ R[x]`, then there is a `q ∈ R[x]`
 such that `t - φ q` is integral over `R`, integrality over `R` being integrality with respect to
 `φ.comp Polynomial.C`. -/
-public alias RingHom.exists_isIntegralElem_sub_of_isIntegralElem_of_mul_mem_range :=
+public alias _root_.Stacks.RingHom.exists_isIntegralElem_sub_of_isIntegralElem_of_mul_mem_range :=
     Stacks.RingTheory.IntegralSubPolynomial.solution
 
 end
@@ -249,7 +249,7 @@ the constants is integrally closed in `S`, and let `J` be the conductor ideal
 `{g ∈ S | g * S ⊆ im φ}` of `φ`, spelled as the conductor of `φ x` over `φ(R)`. If `u ∈ S` and
 `p ∈ R[x]` satisfy `φ p * u ∈ J`, then `φ a ^ m * u ∈ J` for some `m ≥ 0`, where `a` is the leading
 coefficient of `p`. -/
-public alias RingHom.exists_leadingCoeff_pow_mul_mem_conductor :=
+public alias _root_.Stacks.RingHom.exists_leadingCoeff_pow_mul_mem_conductor :=
     Stacks.RingTheory.ConductorLeadingCoeff.solution
 
 end
@@ -381,7 +381,7 @@ open Polynomial
 the constants is integrally closed in `S`, and let `J` be the conductor ideal
 `{g ∈ S | g * S ⊆ Im φ}` of `φ`, spelled as the conductor of `φ x` over `φ(R)`. If `u ∈ S` and
 `p ∈ R[x]` satisfy `φ p * u ∈ √J`, then `φ a * u ∈ √J` for every coefficient `a` of `p`. -/
-public alias RingHom.coeff_mul_mem_radical_conductor :=
+public alias _root_.Stacks.RingHom.coeff_mul_mem_radical_conductor :=
     Stacks.RingTheory.ConductorRadicalCoeffs.solution
 
 end
@@ -427,7 +427,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 /-- If the away-localization map of a ring hom `f : A →+* B` at `g : A` is bijective, then the
 restriction of `comap f` to the basic open `D(f g) ⊆ Spec B` is an open topological embedding
 (onto `D(g) ⊆ Spec A`). -/
-private theorem restrict_comap_isOpenEmbedding {A B : Type*} [CommRing A] [CommRing B]
+private theorem _root_.Stacks.restrict_comap_isOpenEmbedding {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (g : A)
     (hbij : Function.Bijective (Localization.awayMap f g)) :
     IsOpenEmbedding
@@ -461,7 +461,7 @@ private theorem restrict_comap_isOpenEmbedding {A B : Type*} [CommRing A] [CommR
 
 /-- If every point of `Spec B` lies in a basic open `D(f g)` with `A_g → B_g` bijective, then
 `comap f : Spec B → Spec A` is an open embedding. -/
-theorem isOpenEmbedding_comap_of_forall_exists_awayMap_bijective {A B : Type*} [CommRing A]
+theorem _root_.Stacks.isOpenEmbedding_comap_of_forall_exists_awayMap_bijective {A B : Type*} [CommRing A]
     [CommRing B] (f : A →+* B)
     (H : ∀ q : PrimeSpectrum B, ∃ g : A, f g ∉ q.asIdeal ∧
       Function.Bijective (Localization.awayMap f g)) :
@@ -470,16 +470,16 @@ theorem isOpenEmbedding_comap_of_forall_exists_awayMap_bijective {A B : Type*} [
   · rw [isLocalHomeomorph_iff_isOpenEmbedding_restrict]
     intro q
     obtain ⟨g, hg, hgb⟩ := H q
-    exact ⟨_, PrimeSpectrum.isOpen_basicOpen.mem_nhds hg, restrict_comap_isOpenEmbedding f g hgb⟩
+    exact ⟨_, PrimeSpectrum.isOpen_basicOpen.mem_nhds hg, Stacks.restrict_comap_isOpenEmbedding f g hgb⟩
   · obtain ⟨g, hg, hgb⟩ := H q₁
     have hg₂ : f g ∉ q₂.asIdeal := fun hc ↦
       hg (show g ∈ (PrimeSpectrum.comap f q₁).asIdeal by rw [heq]; exact hc)
     exact Subtype.ext_iff.mp
-      ((restrict_comap_isOpenEmbedding f g hgb).injective (a₁ := ⟨q₁, hg⟩) (a₂ := ⟨q₂, hg₂⟩) heq)
+      ((Stacks.restrict_comap_isOpenEmbedding f g hgb).injective (a₁ := ⟨q₁, hg⟩) (a₂ := ⟨q₂, hg₂⟩) heq)
 
 /-- If `A_g → B_g` is surjective, then for every `x : B` there are `y : A` and `K M : ℕ` with
 `f g ^ K * x = f g ^ M * f y`. -/
-theorem exists_pow_mul_eq_of_awayMap_surjective {A B : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.exists_pow_mul_eq_of_awayMap_surjective {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (g : A) (hsurj : Function.Surjective (Localization.awayMap f g)) (x : B) :
     ∃ (y : A) (K M : ℕ), f g ^ K * x = f g ^ M * f y := by
   obtain ⟨z, hz⟩ := hsurj (algebraMap B (Localization.Away (f g)) x)
@@ -494,7 +494,7 @@ theorem exists_pow_mul_eq_of_awayMap_surjective {A B : Type*} [CommRing A] [Comm
 
 /-- A linear map `l` induces a surjection on localizations at `T` as soon as every element of the
 target is, up to a unit of `T`, in the image of `l`. -/
-theorem LocalizedModule.map_surjective_of_forall_exists_smul_eq {R M N : Type*} [CommRing R]
+theorem _root_.Stacks.LocalizedModule.map_surjective_of_forall_exists_smul_eq {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (T : Submonoid R)
     (l : M →ₗ[R] N) (h : ∀ b : N, ∃ (a : M) (t : T), (t : R) • b = l a) :
     Function.Surjective (LocalizedModule.map T l) := by
@@ -512,7 +512,7 @@ theorem LocalizedModule.map_surjective_of_forall_exists_smul_eq {R M N : Type*} 
 /-- Let `f : A →+* B` be injective and suppose every point of `Spec B` lies in a basic open
 `D(f r)` with `A_r → B_r` bijective. If `D(g) ⊆ Spec A` lies in the image of `comap f`, then
 `A_g → B_g` is bijective. -/
-theorem awayMap_bijective_of_basicOpen_subset_range {A B : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.awayMap_bijective_of_basicOpen_subset_range {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (hf : Function.Injective f)
     (H : ∀ q : PrimeSpectrum B, ∃ r : A, f r ∉ q.asIdeal ∧
       Function.Bijective (Localization.awayMap f r))
@@ -534,7 +534,7 @@ theorem awayMap_bijective_of_basicOpen_subset_range {A B : Type*} [CommRing A] [
   apply bijective_of_localized_maximal
   intro J hJ
   refine ⟨LocalizedModule.map_injective J.primeCompl _ hφ_inj,
-    LocalizedModule.map_surjective_of_forall_exists_smul_eq _ _ fun b ↦ ?_⟩
+    Stacks.LocalizedModule.map_surjective_of_forall_exists_smul_eq _ _ fun b ↦ ?_⟩
   have := hJ.isPrime
   have hgJ : algA g ∉ J := fun hc ↦
     hJ.ne_top (Ideal.eq_top_of_isUnit_mem _ hc (IsLocalization.Away.algebraMap_isUnit g))
@@ -544,7 +544,7 @@ theorem awayMap_bijective_of_basicOpen_subset_range {A B : Type*} [CommRing A] [
   have hg'J : algA g' ∉ J := fun hc ↦
     hg'Q (show g' ∈ (PrimeSpectrum.comap f Q).asIdeal by rw [hQ]; exact hc)
   obtain ⟨n, x, hbeq⟩ := IsLocalization.Away.surj (f g) b
-  obtain ⟨y, K, M, hy⟩ := exists_pow_mul_eq_of_awayMap_surjective f g' hg'bij.surjective x
+  obtain ⟨y, K, M, hy⟩ := Stacks.exists_pow_mul_eq_of_awayMap_surjective f g' hg'bij.surjective x
   refine ⟨algA g' ^ M * algA y,
     ⟨algA g' ^ K * algA g ^ n, J.primeCompl.mul_mem (pow_mem hg'J K) (pow_mem hgJ n)⟩, ?_⟩
   change φ (algA g' ^ K * algA g ^ n) * b = φ (algA g' ^ M * algA y)
@@ -554,7 +554,7 @@ theorem awayMap_bijective_of_basicOpen_subset_range {A B : Type*} [CommRing A] [
 
 /-- For every prime `q` of `S` there is `g` in the integral closure `S'` with `g ∉ q` and
 `S'_g → S_g` bijective. -/
-theorem exists_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
+theorem _root_.Stacks.exists_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
     [Algebra.QuasiFinite R S] (q : PrimeSpectrum S) :
     ∃ g : integralClosure R S, (g : S) ∉ q.asIdeal ∧
       Function.Bijective (Localization.awayMap (integralClosure R S).val.toRingHom g) :=
@@ -565,28 +565,28 @@ theorem exists_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
 /-- The map on spectra `Spec(S) → Spec(S')` induced by the inclusion `S' ↪ S` is an open
 topological embedding: a homeomorphism of `Spec(S)` onto an open subset of `Spec(S')`. -/
 @[stacks 00QB "(1)"]
-theorem quasiFinite_comap_integralClosure_isOpenEmbedding
+theorem _root_.Stacks.quasiFinite_comap_integralClosure_isOpenEmbedding
     [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] :
     IsOpenEmbedding (PrimeSpectrum.comap (integralClosure R S).val.toRingHom) :=
-  isOpenEmbedding_comap_of_forall_exists_awayMap_bijective _
-    exists_awayMap_integralClosure_bijective
+  Stacks.isOpenEmbedding_comap_of_forall_exists_awayMap_bijective _
+    Stacks.exists_awayMap_integralClosure_bijective
 
 /-- For every `g ∈ S'` such that the basic open `D(g) ⊆ Spec(S')` is contained in the image of
 `Spec(S) → Spec(S')`, the natural ring homomorphism `S'_g → S_g` induced by `S' ↪ S` is
 bijective. -/
 @[stacks 00QB "(2)"]
-theorem quasiFinite_awayMap_integralClosure_bijective
+theorem _root_.Stacks.quasiFinite_awayMap_integralClosure_bijective
     [Algebra.FiniteType R S] [Algebra.QuasiFinite R S]
     (g : integralClosure R S)
     (hg : (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum (integralClosure R S)))
       ⊆ Set.range (PrimeSpectrum.comap (integralClosure R S).val.toRingHom)) :
     Function.Bijective (Localization.awayMap (integralClosure R S).val.toRingHom g) :=
-  awayMap_bijective_of_basicOpen_subset_range _ Subtype.val_injective
-    exists_awayMap_integralClosure_bijective g hg
+  Stacks.awayMap_bijective_of_basicOpen_subset_range _ Subtype.val_injective
+    Stacks.exists_awayMap_integralClosure_bijective g hg
 
 /-- If `S''` contains `gi` and for every algebra generator `s` of `S` there are `y ∈ S''` and
 `K M` with `gi^K s = gi^M y` in `S`, then the away map `S''_{gi} → S_{gi}` is surjective. -/
-private theorem st2_surj_lemma (S'' : Subalgebra R S) (gi : S'')
+private theorem _root_.Stacks.st2_surj_lemma (S'' : Subalgebra R S) (gi : S'')
     (gens : Finset S) (hgens : Algebra.adjoin R (gens : Set S) = ⊤)
     (hwit : ∀ s ∈ gens, ∃ (y : S'') (K M : ℕ),
         (gi : S) ^ K * s = (gi : S) ^ M * (y : S)) :
@@ -626,13 +626,13 @@ private theorem st2_surj_lemma (S'' : Subalgebra R S) (gi : S'')
 
 /-- There are finitely many `t ∈ S'` with `S'_t → S_t` bijective whose basic opens `D(t)` cover
 `Spec S`. -/
-theorem exists_finset_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
+theorem _root_.Stacks.exists_finset_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
     [Algebra.QuasiFinite R S] :
     ∃ T : Finset (integralClosure R S),
       (∀ t ∈ T, Function.Bijective (Localization.awayMap (integralClosure R S).val.toRingHom t)) ∧
       ∀ q : PrimeSpectrum S, ∃ t ∈ T, (t : S) ∉ q.asIdeal := by
   classical
-  choose G hGq hGbij using exists_awayMap_integralClosure_bijective (R := R) (S := S)
+  choose G hGq hGbij using Stacks.exists_awayMap_integralClosure_bijective (R := R) (S := S)
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
     (fun q ↦ (PrimeSpectrum.basicOpen (G q : S) : Set (PrimeSpectrum S)))
     (fun _ ↦ PrimeSpectrum.isOpen_basicOpen) fun q _ ↦ Set.mem_iUnion.2 ⟨q, hGq q⟩
@@ -642,7 +642,7 @@ theorem exists_finset_awayMap_integralClosure_bijective [Algebra.FiniteType R S]
 
 /-- Given finitely many `t ∈ S'` with `S'_t → S_t` bijective, there is a module-finite
 `R`-subalgebra `S'' ⊆ S'` containing every `t` with `S''_t → S_t` still bijective. -/
-theorem exists_finite_subalgebra_awayMap_bijective [Algebra.FiniteType R S]
+theorem _root_.Stacks.exists_finite_subalgebra_awayMap_bijective [Algebra.FiniteType R S]
     (T : Finset (integralClosure R S))
     (hT : ∀ t ∈ T,
       Function.Bijective (Localization.awayMap (integralClosure R S).val.toRingHom t)) :
@@ -652,7 +652,7 @@ theorem exists_finite_subalgebra_awayMap_bijective [Algebra.FiniteType R S]
   classical
   obtain ⟨gens, hgens⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra R S).FG)
   choose y K M hy using fun (t : T) (s : gens) ↦
-    exists_pow_mul_eq_of_awayMap_surjective _ _ (hT t t.property).surjective (s : S)
+    Stacks.exists_pow_mul_eq_of_awayMap_surjective _ _ (hT t t.property).surjective (s : S)
   set gset : Set S := Set.range (fun t : T ↦ ((t : integralClosure R S) : S)) ∪
     Set.range (fun p : T × gens ↦ (y p.1 p.2 : S))
   have hint : gset ⊆ integralClosure R S := by
@@ -662,7 +662,7 @@ theorem exists_finite_subalgebra_awayMap_bijective [Algebra.FiniteType R S]
       hint, fun t ht ↦ ⟨Algebra.subset_adjoin (Or.inl ⟨⟨t, ht⟩, rfl⟩), ?_, ?_⟩⟩
   · unfold Localization.awayMap IsLocalization.Away.map
     exact IsLocalization.map_injective_of_injective _ _ _ Subtype.val_injective
-  · exact st2_surj_lemma _ _ gens hgens fun s hs ↦
+  · exact Stacks.st2_surj_lemma _ _ gens hgens fun s hs ↦
       ⟨⟨y ⟨t, ht⟩ ⟨s, hs⟩, Algebra.subset_adjoin (Or.inr ⟨(⟨t, ht⟩, ⟨s, hs⟩), rfl⟩)⟩,
         K ⟨t, ht⟩ ⟨s, hs⟩, M ⟨t, ht⟩ ⟨s, hs⟩, hy ⟨t, ht⟩ ⟨s, hs⟩⟩
 
@@ -677,21 +677,21 @@ map. -/
   ega "III 4.4.6" "special case",
   ega "IV 8.12.9" "Affine case",
   sga "1 VIII 6.4" "affine case"]
-theorem quasiFinite_exists_finite_subalgebra
+theorem _root_.Stacks.quasiFinite_exists_finite_subalgebra
     [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] :
     ∃ S'' : Subalgebra R S, S'' ≤ integralClosure R S ∧ Module.Finite R S'' ∧
       IsOpenEmbedding (PrimeSpectrum.comap S''.val.toRingHom) ∧
       ∀ g : S'', (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum S'')) ⊆
           Set.range (PrimeSpectrum.comap S''.val.toRingHom) →
         Function.Bijective (Localization.awayMap S''.val.toRingHom g) := by
-  obtain ⟨T, hTbij, hTcov⟩ := exists_finset_awayMap_integralClosure_bijective (R := R) (S := S)
-  obtain ⟨S'', hle, hfin, hS''⟩ := exists_finite_subalgebra_awayMap_bijective T hTbij
+  obtain ⟨T, hTbij, hTcov⟩ := Stacks.exists_finset_awayMap_integralClosure_bijective (R := R) (S := S)
+  obtain ⟨S'', hle, hfin, hS''⟩ := Stacks.exists_finite_subalgebra_awayMap_bijective T hTbij
   have H : ∀ q : PrimeSpectrum S, ∃ r : S'', S''.val.toRingHom r ∉ q.asIdeal ∧
       Function.Bijective (Localization.awayMap S''.val.toRingHom r) := fun q ↦ by
     obtain ⟨t, htT, htq⟩ := hTcov q
     obtain ⟨ht, hbij⟩ := hS'' t htT
     exact ⟨⟨t, ht⟩, htq, hbij⟩
-  exact ⟨S'', hle, hfin, isOpenEmbedding_comap_of_forall_exists_awayMap_bijective _ H,
-    awayMap_bijective_of_basicOpen_subset_range _ Subtype.val_injective H⟩
+  exact ⟨S'', hle, hfin, Stacks.isOpenEmbedding_comap_of_forall_exists_awayMap_bijective _ H,
+    Stacks.awayMap_bijective_of_basicOpen_subset_range _ Subtype.val_injective H⟩
 
 end

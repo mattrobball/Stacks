@@ -64,7 +64,7 @@ no dimension data, so it could not have been used for the inequality as stated.
 
 namespace Stacks.Spectrum.LocalDimension
 
-open Order PrimeSpectrum TopologicalSpace
+open Order _root_.PrimeSpectrum _root_.TopologicalSpace
 
 section Spectrum
 
@@ -118,7 +118,7 @@ public lemma exists_isMaximal_mem [IsJacobsonRing R] {U : Set (PrimeSpectrum R)}
     by simpa [zeroLocus_asIdeal] using hm₁, hm₂⟩
 
 /-- A minimal prime ideal is the ideal of a minimal point of `Spec R`. -/
-private lemma exists_isMin_asIdeal_eq {I : Ideal R} (hI : I ∈ minimalPrimes R) :
+private lemma exists_isMin_asIdeal_eq {I : _root_.Ideal R} (hI : I ∈ minimalPrimes R) :
     ∃ q : PrimeSpectrum R, IsMin q ∧ q.asIdeal = I :=
   ⟨⟨I, hI.1.1⟩, isMin_iff.mpr hI, rfl⟩
 
@@ -218,7 +218,7 @@ public lemma coheight_le_height (k : Type u) [Field k] {S : Type v} [CommRing S]
 minimal prime below `x`. -/
 public lemma localKrullDim_eq_iSup_coheight (k : Type u) [Field k] {S : Type v} [CommRing S]
     [Algebra k S] [Algebra.FiniteType k S] (x : PrimeSpectrum S) :
-    localKrullDim (PrimeSpectrum S) x =
+    TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
       ⨆ q ∈ {q : PrimeSpectrum S | IsMin q ∧ q ≤ x}, (coheight q : WithBot ℕ∞) := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   have : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := k) (B := S)
@@ -242,7 +242,7 @@ public lemma localKrullDim_eq_iSup_coheight (k : Type u) [Field k] {S : Type v} 
 coheight of a minimal prime below `x`. -/
 public lemma iInf_height_eq_iSup_coheight (k : Type u) [Field k] {S : Type v} [CommRing S]
     [Algebra k S] [Algebra.FiniteType k S] (x : PrimeSpectrum S) :
-    (⨅ 𝔪 ∈ {𝔪 : Ideal S | 𝔪.IsMaximal ∧ x.asIdeal ≤ 𝔪}, (𝔪.height : WithBot ℕ∞)) =
+    (⨅ 𝔪 ∈ {𝔪 : _root_.Ideal S | 𝔪.IsMaximal ∧ x.asIdeal ≤ 𝔪}, (𝔪.height : WithBot ℕ∞)) =
       ⨆ q ∈ {q : PrimeSpectrum S | IsMin q ∧ q ≤ x}, (coheight q : WithBot ℕ∞) := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   have : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := k) (B := S)
@@ -270,7 +270,7 @@ public theorem solution
     (TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
         ⨆ Z ∈ {Z ∈ irreducibleComponents (PrimeSpectrum S) | x ∈ Z}, topologicalKrullDim Z) ∧
       (TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
-        ⨅ 𝔪 ∈ {𝔪 : Ideal S | 𝔪.IsMaximal ∧ x.asIdeal ≤ 𝔪}, (𝔪.height : WithBot ℕ∞)) :=
+        ⨅ 𝔪 ∈ {𝔪 : _root_.Ideal S | 𝔪.IsMaximal ∧ x.asIdeal ≤ 𝔪}, (𝔪.height : WithBot ℕ∞)) :=
   ⟨(localKrullDim_eq_iSup_coheight k x).trans (iSup_irreducibleComponents_eq x).symm,
     (localKrullDim_eq_iSup_coheight k x).trans (iInf_height_eq_iSup_coheight k x).symm⟩
 
@@ -378,12 +378,12 @@ dimensions `dim S_𝔪 = height 𝔪` over the maximal ideals `𝔪 ⊇ 𝔭`. -
 `dim(S_𝔪)` is `𝔪.height`; the components are `irreducibleComponents` and their dimension is
 `topologicalKrullDim`, and the source's `max`/`min` are `iSup`/`iInf` in `WithBot ℕ∞`. See the
 module docstring."]
-public theorem localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height
+public theorem _root_.Stacks.PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height
     (k : Type u) [Field k] {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (x : PrimeSpectrum S) :
-    (TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
+    (Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
         ⨆ Z ∈ {Z ∈ irreducibleComponents (PrimeSpectrum S) | x ∈ Z}, topologicalKrullDim Z) ∧
-      (TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
+      (Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
         ⨅ 𝔪 ∈ {𝔪 : Ideal S | 𝔪.IsMaximal ∧ x.asIdeal ≤ 𝔪}, (𝔪.height : WithBot ℕ∞)) :=
   Stacks.Spectrum.LocalDimension.solution k x
 
@@ -448,7 +448,7 @@ namespace Stacks.Spectrum.LocalDimensionFormula
 
 
 
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 /-! ### Chains of covering pairs realizing a height -/
 
@@ -679,7 +679,7 @@ public theorem solution
     TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
       ((x.asIdeal.height + Cardinal.toENat (Algebra.trdeg k x.asIdeal.ResidueField) : ℕ∞) :
         WithBot ℕ∞) := by
-  obtain ⟨hOT1, hOT2⟩ := localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k x
+  obtain ⟨hOT1, hOT2⟩ := Stacks.PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k x
   refine le_antisymm (hOT1.trans_le (iSup₂_le fun Z hZ => ?_))
     (hOT2.trans_ge (le_iInf₂ fun 𝔪 h𝔪 => ?_))
   · -- the components through `x` are the `V(𝔮)` for `𝔮` a minimal prime contained in `𝔭`
@@ -780,10 +780,10 @@ degree over `k` of the residue field `κ(𝔭)`. -/
 @[stacks 00P1 "`dim_x X` is `TopologicalSpace.localKrullDim`, Definition 0055 (4); `dim(S_𝔭)` is
 `𝔭.height`, `κ(𝔭)` is `Ideal.ResidueField`, and the transcendence degree is compared through
 `Cardinal.toENat`. See the module docstring.", ega "IV 17.15.8" "special case"]
-public theorem localKrullDim_eq_height_add_trdeg_residueField
+public theorem _root_.Stacks.PrimeSpectrum.localKrullDim_eq_height_add_trdeg_residueField
     (k : Type u) [Field k] {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (x : PrimeSpectrum S) :
-    TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
+    Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x =
       ((x.asIdeal.height + Cardinal.toENat (Algebra.trdeg k x.asIdeal.ResidueField) : ℕ∞) :
         WithBot ℕ∞) :=
   Stacks.Spectrum.LocalDimensionFormula.solution k x

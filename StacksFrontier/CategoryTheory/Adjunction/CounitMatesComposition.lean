@@ -32,7 +32,9 @@ without unfolding them.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 section Mates
 
@@ -45,12 +47,12 @@ theorem leftAdjointUniq_ofNatIsoRight_hom_app_comp_counit {F F' : D ⥤ C} {G G'
     F.map (tp.inv.app A) ≫ adj₁.counit.app A =
       (adj₁.leftAdjointUniq (adj₂.ofNatIsoRight tp.symm)).hom.app (G'.obj A) ≫
         adj₂.counit.app A := by
-  have h := Adjunction.leftAdjointUniq_hom_app_counit adj₁ (adj₂.ofNatIsoRight tp.symm) A
+  have h := CategoryTheory.Adjunction.leftAdjointUniq_hom_app_counit adj₁ (adj₂.ofNatIsoRight tp.symm) A
   have hn := (adj₁.leftAdjointUniq (adj₂.ofNatIsoRight tp.symm)).hom.naturality (tp.inv.app A)
-  simp only [Adjunction.ofNatIsoRight_counit, NatTrans.comp_app, Functor.whiskerRight_app,
-    Iso.symm_inv] at h
-  rw [← h, ← Category.assoc, hn, Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
-    CategoryTheory.Functor.map_id, Category.id_comp]
+  simp only [CategoryTheory.Adjunction.ofNatIsoRight_counit, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Iso.symm_inv] at h
+  rw [← h, ← CategoryTheory.Category.assoc, hn, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app,
+    CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
 
 /-- **Composing mates.** If the compositor `pm` of left adjoints is the mate of the compositor
 `pc` of right adjoints (`k`), and `T` is the mate of `tp` (`ht`), then `pm⁻¹ ≪≫ T` is the mate
@@ -68,24 +70,24 @@ theorem counit_mates_trans {fs : C ⥤ D} {gs : D ⥤ E} {cs hs : C ⥤ E} {fp :
   subst hc
   have kA := k A
   have hn := pm.inv.naturality (tp.inv.app A)
-  simp only [Functor.comp_map] at hn
-  simp only [CategoryTheory.Functor.map_comp, Category.assoc] at kA
-  simp only [Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app, CategoryTheory.Functor.map_comp,
-    Category.assoc]
+  simp only [CategoryTheory.Functor.comp_map] at hn
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] at kA
+  simp only [CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.symm_inv, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.map_comp,
+    CategoryTheory.Category.assoc]
   rw [kA, reassoc_of% hn, ht]
 
 /-- The counit form of a mates identity `conjugateEquiv (ag.comp af) ac pm.hom = pc.inv`. -/
 theorem counit_comp_of_conjugateEquiv {fs : C ⥤ D} {gs : D ⥤ E} {cs : C ⥤ E} {fp : D ⥤ C}
     {gp : E ⥤ D} {cp : E ⥤ C} (af : fp ⊣ fs) (ag : gp ⊣ gs) (ac : cp ⊣ cs) (pm : cp ≅ gp ⋙ fp)
-    (pc : cs ≅ fs ⋙ gs) (h : conjugateEquiv (ag.comp af) ac pm.hom = pc.inv) (A : C) :
+    (pc : cs ≅ fs ⋙ gs) (h : CategoryTheory.conjugateEquiv (ag.comp af) ac pm.hom = pc.inv) (A : C) :
     fp.map (gp.map (pc.hom.app A) ≫ ag.counit.app (fs.obj A)) ≫ af.counit.app A =
       pm.inv.app (cs.obj A) ≫ ac.counit.app A := by
-  have he : conjugateIsoEquiv (ag.comp af) ac pm = pc.symm := Iso.ext h
-  have h1 : (conjugateEquiv ac (ag.comp af)).symm pc.hom = pm.inv :=
-    (Equiv.symm_apply_eq _).2 (congrArg Iso.inv he).symm
-  have h2 := conjugateEquiv_counit_symm ac (ag.comp af) pc.hom A
+  have he : CategoryTheory.conjugateIsoEquiv (ag.comp af) ac pm = pc.symm := CategoryTheory.Iso.ext h
+  have h1 : (CategoryTheory.conjugateEquiv ac (ag.comp af)).symm pc.hom = pm.inv :=
+    (Equiv.symm_apply_eq _).2 (congrArg CategoryTheory.Iso.inv he).symm
+  have h2 := CategoryTheory.conjugateEquiv_counit_symm ac (ag.comp af) pc.hom A
   rw [h1] at h2
-  simpa [Adjunction.comp_counit_app] using h2
+  simpa [CategoryTheory.Adjunction.comp_counit_app] using h2
 
 /-- The counit form of a compositor of left adjoints defined as a uniqueness isomorphism:
 if `pm = leftAdjointUniq (ac.ofNatIsoRight pc) (ag.comp af)`, then `pm` is the mate of `pc`. -/
@@ -112,8 +114,8 @@ end Mates
 
 section Complexes
 
-variable {V W U : Type*} [Category* V] [Preadditive V] [Category* W] [Preadditive W]
-  [Category* U] [Preadditive U]
+variable {V W U : Type*} [Category* V] [CategoryTheory.Preadditive V] [Category* W] [CategoryTheory.Preadditive W]
+  [Category* U] [CategoryTheory.Preadditive U]
 
 /-- `counit_mates_trans` on cochain complexes, degreewise. -/
 theorem mapHomologicalComplex_counit_mates {fs : V ⥤ W} {gs : W ⥤ U} {cs hs : V ⥤ U}
@@ -128,19 +130,19 @@ theorem mapHomologicalComplex_counit_mates {fs : V ⥤ W} {gs : W ⥤ U} {cs hs 
     (K : CochainComplex V ℤ) :
     (fp.mapHomologicalComplex (ComplexShape.up ℤ)).map
         ((gp.mapHomologicalComplex (ComplexShape.up ℤ)).map
-            ((Functor.mapHomologicalComplexCompIso c (ComplexShape.up ℤ)).inv.app K) ≫
-          (NatTrans.mapHomologicalComplex ag.counit (ComplexShape.up ℤ)).app
+            ((CategoryTheory.Functor.mapHomologicalComplexCompIso c (ComplexShape.up ℤ)).inv.app K) ≫
+          (CategoryTheory.NatTrans.mapHomologicalComplex ag.counit (ComplexShape.up ℤ)).app
             ((fs.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-        (NatTrans.mapHomologicalComplex af.counit (ComplexShape.up ℤ)).app K =
-      (Functor.mapHomologicalComplexCompIso (pm.symm ≪≫ T) (ComplexShape.up ℤ)).hom.app
+        (CategoryTheory.NatTrans.mapHomologicalComplex af.counit (ComplexShape.up ℤ)).app K =
+      (CategoryTheory.Functor.mapHomologicalComplexCompIso (pm.symm ≪≫ T) (ComplexShape.up ℤ)).hom.app
           ((hs.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        (NatTrans.mapHomologicalComplex ah.counit (ComplexShape.up ℤ)).app K := by
+        (CategoryTheory.NatTrans.mapHomologicalComplex ah.counit (ComplexShape.up ℤ)).app K := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   have h := counit_mates_trans af ag ac ah pc pm tp T c hc k ht (K.X n)
-  simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    NatTrans.mapHomologicalComplex_app_f, Functor.mapHomologicalComplexCompIso_inv_app_f,
-    Functor.mapHomologicalComplexCompIso_hom_app_f, Iso.symm_hom, Iso.trans_hom,
-    NatTrans.comp_app, Category.assoc] at h ⊢
+  simp only [HomologicalComplex.comp_f, CategoryTheory.Functor.mapHomologicalComplex_map_f,
+    CategoryTheory.NatTrans.mapHomologicalComplex_app_f, CategoryTheory.Functor.mapHomologicalComplexCompIso_inv_app_f,
+    CategoryTheory.Functor.mapHomologicalComplexCompIso_hom_app_f, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.trans_hom,
+    CategoryTheory.NatTrans.comp_app, CategoryTheory.Category.assoc] at h ⊢
   exact h
 
 end Complexes
@@ -155,8 +157,8 @@ identifications `hAF`, `hAG`, `hAH`, `he'` with the images of the degreewise dat
 concrete instance the identifications are supplied as hypotheses and no two elaborations of the
 same object have to be compared. -/
 theorem mapHomotopyCategory_counit_mates_of_eq {V : Type u₁} {W : Type u₂} {U : Type u₃}
-    {cV : Category.{v₁} V} {cW : Category.{v₂} W} {cU : Category.{v₃} U}
-    {pV : Preadditive V} {pW : Preadditive W} {pU : Preadditive U}
+    {cV : CategoryTheory.Category.{v₁} V} {cW : CategoryTheory.Category.{v₂} W} {cU : CategoryTheory.Category.{v₃} U}
+    {pV : CategoryTheory.Preadditive V} {pW : CategoryTheory.Preadditive W} {pU : CategoryTheory.Preadditive U}
     {fs : V ⥤ W} {gs : W ⥤ U} {cs hs : V ⥤ U} {fp : W ⥤ V} {gp : U ⥤ W} {cp hp : U ⥤ V}
     {hfs : fs.Additive} {hgs : gs.Additive} {hhs : hs.Additive} {hfp : fp.Additive}
     {hgp : gp.Additive} {hcp : cp.Additive} {hhp : hp.Additive}
@@ -169,17 +171,17 @@ theorem mapHomotopyCategory_counit_mates_of_eq {V : Type u₁} {W : Type u₂} {
     {AF : fp.mapHomotopyCategory (ComplexShape.up ℤ) ⊣ fs.mapHomotopyCategory (ComplexShape.up ℤ)}
     {AG : gp.mapHomotopyCategory (ComplexShape.up ℤ) ⊣ gs.mapHomotopyCategory (ComplexShape.up ℤ)}
     {AH : hp.mapHomotopyCategory (ComplexShape.up ℤ) ⊣ hs.mapHomotopyCategory (ComplexShape.up ℤ)}
-    (hAF : AF = af.mapHomotopyCategory (ComplexShape.up ℤ))
-    (hAG : AG = ag.mapHomotopyCategory (ComplexShape.up ℤ))
-    (hAH : AH = ah.mapHomotopyCategory (ComplexShape.up ℤ))
+    (hAF : AF = (mapHomotopyCategory af (ComplexShape.up ℤ)))
+    (hAG : AG = (mapHomotopyCategory ag (ComplexShape.up ℤ)))
+    (hAH : AH = (mapHomotopyCategory ah (ComplexShape.up ℤ)))
     {e' : gp.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ fp.mapHomotopyCategory (ComplexShape.up ℤ) ≅
       hp.mapHomotopyCategory (ComplexShape.up ℤ)}
-    (he' : e' = Functor.mapHomotopyCategoryCompIso pm.symm (ComplexShape.up ℤ) ≪≫
+    (he' : e' = CategoryTheory.Functor.mapHomotopyCategoryCompIso pm.symm (ComplexShape.up ℤ) ≪≫
       Stacks.Homology.mapHomotopyCategoryIso T (ComplexShape.up ℤ))
     (K : HomotopyCategory V (ComplexShape.up ℤ)) :
     (fp.mapHomotopyCategory (ComplexShape.up ℤ)).map
         ((gp.mapHomotopyCategory (ComplexShape.up ℤ)).map
-            ((Functor.mapHomotopyCategoryCompIso c (ComplexShape.up ℤ)).inv.app K) ≫
+            ((CategoryTheory.Functor.mapHomotopyCategoryCompIso c (ComplexShape.up ℤ)).inv.app K) ≫
           AG.counit.app ((fs.mapHomotopyCategory (ComplexShape.up ℤ)).obj K)) ≫
         AF.counit.app K =
       e'.hom.app ((hs.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫ AH.counit.app K := by
@@ -193,3 +195,4 @@ theorem mapHomotopyCategory_counit_mates_of_eq {V : Type u₁} {W : Type u₂} {
 end Homotopy
 
 end CategoryTheory.Adjunction
+end Stacks

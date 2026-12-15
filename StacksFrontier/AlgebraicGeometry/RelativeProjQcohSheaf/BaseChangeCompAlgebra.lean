@@ -67,8 +67,8 @@ law is the value of the unit over the whole space together with naturality.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
-open SheafOfModules.GradedAlgebra
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 

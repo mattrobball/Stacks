@@ -59,29 +59,31 @@ other three conditions of Stacks 03ZQ which do not require descent along a cover
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A property `Q` of scheme morphisms *holds on the affine base changes* of a morphism
 `f : X ⟶ Y` of presheaves on the big fppf site of `S` when, for every object `Z` of the site
 with affine underlying scheme and every morphism `g` from `yoneda.obj Z` to `Y`, the base
 change of `f` along `g` is represented by an object `W` of the site with affine underlying
 scheme whose projection to `Z` has `Q`. -/
-abbrev HoldsOnAffineBaseChange (Q : MorphismProperty Scheme.{u})
+abbrev HoldsOnAffineBaseChange (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ (Z : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
     ∀ (g : yoneda.obj Z ⟶ Y),
       ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z) (q : yoneda.obj W ⟶ X),
         IsPullback q (yoneda.map p) f g ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
           Q ((BigFppfOver.toScheme B S hS).map p)
 
 variable {B S hS}
@@ -108,33 +110,33 @@ theorem isFinite_iff_holdsOnAffineBaseChange
 
 /-- An integral morphism of schemes has affine source over an affine target. -/
 @[ega "II 6.1.2" "affine base"]
-theorem isAffine_of_isIntegralHom {Z W : Scheme.{u}} (p : W ⟶ Z)
-    (hp : _root_.AlgebraicGeometry.IsIntegralHom p) (hZ : IsAffine Z) : IsAffine W :=
-  isAffine_of_isAffineHom p
+theorem isAffine_of_isIntegralHom {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hp : _root_.AlgebraicGeometry.IsIntegralHom p) (hZ : AlgebraicGeometry.IsAffine Z) : AlgebraicGeometry.IsAffine W :=
+  AlgebraicGeometry.isAffine_of_isAffineHom p
 
 /-- A finite morphism of schemes has affine source over an affine target. -/
-theorem isAffine_of_isFinite {Z W : Scheme.{u}} (p : W ⟶ Z)
-    (hp : _root_.AlgebraicGeometry.IsFinite p) (hZ : IsAffine Z) : IsAffine W :=
-  isAffine_of_isAffineHom p
+theorem isAffine_of_isFinite {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hp : _root_.AlgebraicGeometry.IsFinite p) (hZ : AlgebraicGeometry.IsAffine Z) : AlgebraicGeometry.IsAffine W :=
+  AlgebraicGeometry.isAffine_of_isAffineHom p
 
 /-- Integrality of a morphism of schemes is Zariski local at the target. -/
 @[sga "4 IV 8.5.5" "special case"]
 theorem isZariskiLocalAtTarget_isIntegralHom :
-    IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsIntegralHom.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsIntegralHom.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
     _root_.AlgebraicGeometry.IsIntegralHom.hasAffineProperty
 
 /-- Finiteness of a morphism of schemes is Zariski local at the target. -/
 @[ega "II 6.3.10"]
 theorem isZariskiLocalAtTarget_isFinite :
-    IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsFinite.{u}) := by
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsFinite.{u}) := by
   rw [_root_.AlgebraicGeometry.IsFinite.eq_inf]
   have h₁ := isZariskiLocalAtTarget_isIntegralHom.{u}
-  have h₂ : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
+  have h₂ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
   exact .inf _ _
 
-variable {Q : MorphismProperty Scheme.{u}} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The general affine-base-change pattern is stable under base change: if `f'` is the base
 change of `f` along an arbitrary morphism of presheaves, in the sense that it sits in a
@@ -153,7 +155,7 @@ theorem HoldsOnAffineBaseChange.of_isPullback
 representable and all of its represented base changes have `Q`, then `Q` holds on the affine
 base changes of `f`. -/
 theorem HoldsOnAffineBaseChange.of_presheaf
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     {f : X ⟶ Y}
     (hf : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf f) :
     HoldsOnAffineBaseChange B S hS Q f := fun _ hZ g ↦
@@ -165,9 +167,9 @@ surjective étale morphism from a representable presheaf onto the target. -/
 theorem HoldsOnAffineBaseChange.exists_etaleChart {f : X ⟶ Y}
     (hY : IsAlgebraicSpace B S hS Y) (hf : HoldsOnAffineBaseChange B S hS Q f) :
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g ∧
       HoldsOnAffineBaseChange B S hS Q (pullback.snd f g) := by
   obtain ⟨U, g, hsurj, hetale⟩ := hY.exists_atlas
@@ -195,21 +197,21 @@ theorem HoldsOnAffineBaseChange.exists_affine_coproduct_atlas {f : X ⟶ Y}
       (W : I → BigFppfOver B S hS) (j : ∀ i, W i ⟶ U)
       (e : (∐ fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) ≅
         (BigFppfOver.toScheme B S hS).obj U),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
       (∀ i, Sigma.ι (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) i ≫ e.hom =
         (BigFppfOver.toScheme B S hS).map (j i)) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (j i))) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (j i) ≫ g)) ∧
       HoldsOnAffineBaseChange B S hS Q (pullback.snd f g) ∧
       ∀ i, ∃ (V : BigFppfOver B S hS) (p : V ⟶ W i) (q : yoneda.obj V ⟶ X),
         IsPullback q (yoneda.map p) f (yoneda.map (j i) ≫ g) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         Q ((BigFppfOver.toScheme B S hS).map p) := by
   obtain ⟨U, g, I, W, j, e, hgS, hgE, hWaff, hje, hjimm, hjetale, -⟩ :=
     IsAlgebraicSpace.exists_affine_coproduct_atlas B S hS Y hY
@@ -220,3 +222,4 @@ theorem HoldsOnAffineBaseChange.exists_affine_coproduct_atlas {f : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

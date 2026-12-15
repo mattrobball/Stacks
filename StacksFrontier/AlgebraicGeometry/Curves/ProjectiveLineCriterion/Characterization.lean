@@ -80,84 +80,84 @@ genus `0` with an invertible module of degree `1`; or `H⁰(X, 𝒪_X) = k`, the
 there is an invertible module of degree `1`; or `H¹(X, 𝒪_X) = 0` and there is an invertible
 module of degree `1`; or `H¹(X, 𝒪_X) = 0` and there are closed points with normal local rings
 whose residue degrees have greatest common divisor `1`. -/
-theorem projectiveLine_tfae_of_degree_one [IsProper f] [IsCurve k f] :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveLineCriterion.projectiveLine_tfae_of_degree_one [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f] :
     List.TFAE
       [Nonempty (Over.mk f ≅
-          Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))),
-        GeometricallyIntegral f ∧ genus f = 0 ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+          Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))),
+        GeometricallyIntegral f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+        IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
+        IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
           ∃ (n : ℕ) (x : Fin n → X), (∀ i, IsClosed ({x i} : Set X)) ∧
-            (∀ i, IsNormalRing (X.presheaf.stalk (x i))) ∧
+            (∀ i, Stacks.IsNormalRing (X.presheaf.stalk (x i))) ∧
             Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
                 ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
               Module.finrank k (X.residueField (x i))) = 1] := by
   have hdim : topologicalKrullDim X ≤ 1 :=
-    le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))
+    le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))
   -- positions in the list: 1 ↦ (1), 2 ↦ (5), 3 ↦ (6), 4 ↦ (7), 5 ↦ (8)
   tfae_have 1 → 2 := by
     rintro ⟨e⟩
-    exact ⟨geometricallyIntegral_of_iso_projectiveLine e, genus_of_iso_projectiveLine e,
-      exists_invertibleCurveDegree_eq_one_of_iso_projectiveLine e hdim⟩
+    exact ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.geometricallyIntegral_of_iso_projectiveLine e, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_invertibleCurveDegree_eq_one_of_iso_projectiveLine e hdim⟩
   tfae_have 2 → 3 := by
     rintro ⟨hgi, hg, hL⟩
-    exact ⟨isIso_globalSections_of_geometricallyIntegral k f, hg, hL⟩
+    exact ⟨Stacks.AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k f, hg, hL⟩
   tfae_have 3 → 1 := by
     rintro ⟨hiso, hg, L, hL, hdeg⟩
-    exact exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one f hdim hg L hdeg
+    exact Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one f hdim hg L hdeg
   tfae_have 1 → 4 := by
     rintro ⟨e⟩
-    exact ⟨isZero_cohomologyOverField_one_of_iso_projectiveLine e,
-      exists_invertibleCurveDegree_eq_one_of_iso_projectiveLine e hdim⟩
+    exact ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isZero_cohomologyOverField_one_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_invertibleCurveDegree_eq_one_of_iso_projectiveLine e hdim⟩
   tfae_have 4 → 3 := by
     rintro ⟨h1, L, hL, hdeg⟩
-    exact ⟨isIso_globalSections_of_invertibleCurveDegree_eq_one f hdim L hdeg,
-      (genus_eq_zero_iff_isZero f).mpr h1, L, hL, hdeg⟩
+    exact ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isIso_globalSections_of_invertibleCurveDegree_eq_one f hdim L hdeg,
+      (Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_eq_zero_iff_isZero f).mpr h1, L, hL, hdeg⟩
   tfae_have 1 → 5 := by
     rintro ⟨e⟩
-    exact ⟨isZero_cohomologyOverField_one_of_iso_projectiveLine e,
-      exists_normalPoints_gcd_eq_one_of_iso_projectiveLine e⟩
+    exact ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isZero_cohomologyOverField_one_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_normalPoints_gcd_eq_one_of_iso_projectiveLine e⟩
   tfae_have 5 → 4 := by
     rintro ⟨h1, n, x, hx, hnorm, hgcd⟩
-    exact ⟨h1, exists_invertibleCurveDegree_eq_one_of_gcd f hdim x hx hnorm hgcd⟩
+    exact ⟨h1, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_invertibleCurveDegree_eq_one_of_gcd f hdim x hx hnorm hgcd⟩
   tfae_finish
 
 /-- **Condition (1) of [Stacks, Tag 0C6U] implies conditions (2), (3) and (4).** A scheme
 isomorphic over `k` to `𝐏¹_k` is smooth and geometrically irreducible, geometrically integral
 and Gorenstein, has `H⁰(X, 𝒪_X) = k` and genus `0`, and carries an invertible module of odd
 degree. -/
-theorem cond_two_three_four_of_iso_projectiveLine [IsProper f] [IsCurve k f]
-    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
-    (Smooth f ∧ GeometricallyIrreducible f ∧ genus f = 0 ∧
-        ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-          Odd (invertibleCurveDegree k f
-            (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L)) ∧
-      (GeometricallyIntegral f ∧ genus f = 0 ∧ IsGorenstein X ∧
-        ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-          Odd (invertibleCurveDegree k f
-            (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L)) ∧
-      (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧ IsGorenstein X ∧
-        ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-          Odd (invertibleCurveDegree k f
-            (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L)) := by
-  have hodd := exists_invertibleCurveDegree_odd_of_iso_projectiveLine e
-    (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
-  exact ⟨⟨smooth_of_iso_projectiveLine e, geometricallyIrreducible_of_iso_projectiveLine e,
-      genus_of_iso_projectiveLine e, hodd⟩,
-    ⟨geometricallyIntegral_of_iso_projectiveLine e, genus_of_iso_projectiveLine e,
-      isGorenstein_of_iso_projectiveLine e, hodd⟩,
-    ⟨isIso_globalSections_of_iso_projectiveLine e, genus_of_iso_projectiveLine e,
-      isGorenstein_of_iso_projectiveLine e, hodd⟩⟩
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveLineCriterion.cond_two_three_four_of_iso_projectiveLine [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f]
+    (e : Over.mk f ≅ Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
+    (Smooth f ∧ GeometricallyIrreducible f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+        ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+          Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+            (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L)) ∧
+      (GeometricallyIntegral f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧ Stacks.AlgebraicGeometry.IsGorenstein X ∧
+        ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+          Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+            (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L)) ∧
+      (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧ Stacks.AlgebraicGeometry.IsGorenstein X ∧
+        ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+          Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+            (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L)) := by
+  have hodd := Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_invertibleCurveDegree_odd_of_iso_projectiveLine e
+    (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
+  exact ⟨⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.smooth_of_iso_projectiveLine e, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.geometricallyIrreducible_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_of_iso_projectiveLine e, hodd⟩,
+    ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.geometricallyIntegral_of_iso_projectiveLine e, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isGorenstein_of_iso_projectiveLine e, hodd⟩,
+    ⟨Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isIso_globalSections_of_iso_projectiveLine e, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_of_iso_projectiveLine e,
+      Stacks.AlgebraicGeometry.ProjectiveLineCriterion.isGorenstein_of_iso_projectiveLine e, hodd⟩⟩
 
 /-- **Stacks Project, Tag 0C6U (characterization of the projective line).** For a proper curve
 `X` over a field `k` the following are equivalent:
@@ -174,63 +174,63 @@ theorem cond_two_three_four_of_iso_projectiveLine [IsProper f] [IsCurve k f]
 8. `H¹(X, 𝒪_X) = 0` and `X` has closed points `x₁, …, xₙ` with normal local rings `𝒪_{X,xᵢ}`
    and `gcd [κ(xᵢ) : k] = 1`. -/
 @[stacks 0C6U]
-theorem projectiveLine_tfae [IsProper f] [IsCurve k f] :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveLineCriterion.projectiveLine_tfae [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f] :
     List.TFAE
       [Nonempty (Over.mk f ≅
-          Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))),
-        Smooth f ∧ GeometricallyIrreducible f ∧ genus f = 0 ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            Odd (invertibleCurveDegree k f
-              (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L),
-        GeometricallyIntegral f ∧ genus f = 0 ∧ IsGorenstein X ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            Odd (invertibleCurveDegree k f
-              (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L),
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧ IsGorenstein X ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            Odd (invertibleCurveDegree k f
-              (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) L),
-        GeometricallyIntegral f ∧ genus f = 0 ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+          Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))),
+        Smooth f ∧ GeometricallyIrreducible f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+              (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L),
+        GeometricallyIntegral f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧ Stacks.AlgebraicGeometry.IsGorenstein X ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+              (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L),
+        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧ Stacks.AlgebraicGeometry.IsGorenstein X ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Odd (Stacks.AlgebraicGeometry.invertibleCurveDegree k f
+              (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) L),
+        GeometricallyIntegral f ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = 0 ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ Stacks.AlgebraicGeometry.genus f = 0 ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
-          ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
-            invertibleCurveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f)))
+        IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
+          ∃ (L : X.Modules) (_ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
+            Stacks.AlgebraicGeometry.invertibleCurveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)))
               L = 1,
-        IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
+        IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) ∧
           ∃ (n : ℕ) (x : Fin n → X), (∀ i, IsClosed ({x i} : Set X)) ∧
-            (∀ i, IsNormalRing (X.presheaf.stalk (x i))) ∧
+            (∀ i, Stacks.IsNormalRing (X.presheaf.stalk (x i))) ∧
             Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
                 ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
               Module.finrank k (X.residueField (x i))) = 1] := by
   have hdim : topologicalKrullDim X ≤ 1 :=
-    le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))
-  have h := projectiveLine_tfae_of_degree_one k f
-  tfae_have 1 → 2 := fun ⟨e⟩ => (cond_two_three_four_of_iso_projectiveLine k f e).1
-  tfae_have 1 → 3 := fun ⟨e⟩ => (cond_two_three_four_of_iso_projectiveLine k f e).2.1
-  tfae_have 1 → 4 := fun ⟨e⟩ => (cond_two_three_four_of_iso_projectiveLine k f e).2.2
+    le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))
+  have h := Stacks.AlgebraicGeometry.ProjectiveLineCriterion.projectiveLine_tfae_of_degree_one k f
+  tfae_have 1 → 2 := fun ⟨e⟩ => (Stacks.AlgebraicGeometry.ProjectiveLineCriterion.cond_two_three_four_of_iso_projectiveLine k f e).1
+  tfae_have 1 → 3 := fun ⟨e⟩ => (Stacks.AlgebraicGeometry.ProjectiveLineCriterion.cond_two_three_four_of_iso_projectiveLine k f e).2.1
+  tfae_have 1 → 4 := fun ⟨e⟩ => (Stacks.AlgebraicGeometry.ProjectiveLineCriterion.cond_two_three_four_of_iso_projectiveLine k f e).2.2
   tfae_have 2 → 3 := by
     rintro ⟨hsm, hgi, hg, hL⟩
-    obtain ⟨hint, hgor⟩ := geometricallyIntegral_and_isGorenstein_of_smooth f
+    obtain ⟨hint, hgor⟩ := Stacks.AlgebraicGeometry.geometricallyIntegral_and_isGorenstein_of_smooth f
     exact ⟨hint, hg, hgor, hL⟩
   tfae_have 3 → 4 := by
     rintro ⟨hgi, hg, hgor, hL⟩
-    exact ⟨isIso_globalSections_of_geometricallyIntegral k f, hg, hgor, hL⟩
+    exact ⟨Stacks.AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k f, hg, hgor, hL⟩
   tfae_have 4 → 6 := by
     rintro ⟨hiso, hg, hgor, L, hL, hodd⟩
-    have hdim1 : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (f := f)
-    have := connectedSpace_of_isIso_globalSections k f
-    have := isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim1
-    have hω : invertibleCurveDegree k f hdim (Stacks.Duality.dualizingSheafOverField f) = -2 := by
-      have := AlgebraicGeometry.invertibleCurveDegree_dualizingSheafOverField k f hdim1
+    have hdim1 : topologicalKrullDim X = 1 := Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)
+    have := Stacks.AlgebraicGeometry.connectedSpace_of_isIso_globalSections k f
+    have := Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim1
+    have hω : Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim (Stacks.Duality.dualizingSheafOverField f) = -2 := by
+      have := Stacks.AlgebraicGeometry.invertibleCurveDegree_dualizingSheafOverField k f hdim1
       rw [hg] at this
       simpa using this
-    exact ⟨hiso, hg, exists_invertibleCurveDegree_eq_one_of_odd f hdim L hodd _ hω⟩
+    exact ⟨hiso, hg, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_invertibleCurveDegree_eq_one_of_odd f hdim L hodd _ hω⟩
   tfae_have 1 ↔ 5 := h.out 1 2 rfl rfl
   tfae_have 1 ↔ 6 := h.out 1 3 rfl rfl
   tfae_have 1 ↔ 7 := h.out 1 4 rfl rfl
@@ -240,11 +240,11 @@ theorem projectiveLine_tfae [IsProper f] [IsCurve k f] :
 /-- **A smooth proper curve of genus zero with `H⁰(X, 𝒪_X) = k` and a rational point is the
 projective line.** The rational point is a closed point with a normal local ring and residue
 degree `1`, which is condition (8) of [Stacks, Tag 0C6U]. -/
-theorem nonempty_iso_projectiveLine_of_section [IsProper f] [IsCurve k f] [Smooth f]
-    (hgenus : genus f = 0) (s : Spec (.of k) ⟶ X) (hs : s ≫ f = 𝟙 _) :
-    Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :=
-  ((projectiveLine_tfae_of_degree_one k f).out 5 1 rfl rfl).mp
-    ⟨(genus_eq_zero_iff_isZero f).mp hgenus, exists_normalPoints_gcd_eq_one_of_section f s hs⟩
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveLineCriterion.nonempty_iso_projectiveLine_of_section [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+    (hgenus : Stacks.AlgebraicGeometry.genus f = 0) (s : Spec (.of k) ⟶ X) (hs : s ≫ f = 𝟙 _) :
+    Nonempty (Over.mk f ≅ Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :=
+  ((Stacks.AlgebraicGeometry.ProjectiveLineCriterion.projectiveLine_tfae_of_degree_one k f).out 5 1 rfl rfl).mp
+    ⟨(Stacks.AlgebraicGeometry.ProjectiveLineCriterion.genus_eq_zero_iff_isZero f).mp hgenus, Stacks.AlgebraicGeometry.ProjectiveLineCriterion.exists_normalPoints_gcd_eq_one_of_section f s hs⟩
 
 end AlgebraicGeometry.ProjectiveLineCriterion
 

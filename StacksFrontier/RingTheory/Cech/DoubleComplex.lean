@@ -85,6 +85,7 @@ propositionally. Both transports are isolated in `Cech.lof_splitCongr` and
   cohomological dimension, for which this is the complex-level input.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Finset
@@ -290,7 +291,7 @@ noncomputable def pairReindexEquiv (f : Fin r → R) (g : Fin m → R) (n : ℕ)
 the total complex.** The summand indexed by an index set `u` of the concatenated family is the
 summand indexed by the pair `(leftPart u, rightPart u)`, by `Cech.appendModEquiv`. -/
 noncomputable def pairTermEquiv (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
-    cechTerm (Fin.append f g) M n ≃ₗ[R] pairTerm M f g n :=
+    Root.Cech.cechTerm (Fin.append f g) M n ≃ₗ[R] pairTerm M f g n :=
   (appendTermEquiv M f g n).trans (pairReindexEquiv M f g n)
 
 /-- **The degreewise identification acts summandwise**, in the index-set-primary spelling. -/
@@ -656,12 +657,12 @@ noncomputable def pairComplex (f : Fin r → R) (g : Fin m → R) :
 `(p, q) ↦ C^p(f; C^q(g; M))`.** Degreewise this is `Cech.pairTermEquiv`, and the compatibility
 with the differentials is `Cech.pairTermEquiv_comp_cechD`. -/
 noncomputable def cechComplexAppendIso (f : Fin r → R) (g : Fin m → R) :
-    cechComplex (Fin.append f g) M ≅ pairComplex M f g :=
+    Root.Cech.cechComplex (Fin.append f g) M ≅ pairComplex M f g :=
   HomologicalComplex.Hom.isoOfComponents (fun n => (pairTermEquiv M f g n).toModuleIso)
     (by
       intro i j hij
       obtain rfl : i + 1 = j := hij
-      simp only [cechComplex, pairComplex, CochainComplex.of_d]
+      simp only [Root.Cech.cechComplex, pairComplex, CochainComplex.of_d]
       apply ModuleCat.hom_ext
       simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearEquiv.toModuleIso_hom]
       exact (pairTermEquiv_comp_cechD M f g i).symm)
@@ -669,3 +670,4 @@ noncomputable def cechComplexAppendIso (f : Fin r → R) (g : Fin m → R) :
 end Cech
 
 end
+end Stacks

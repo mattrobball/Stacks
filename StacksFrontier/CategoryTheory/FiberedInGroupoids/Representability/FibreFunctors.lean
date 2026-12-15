@@ -91,7 +91,7 @@ equivalent over the base `𝒟` to a slice category `Over X` (`𝒟/X`) for some
 i.e. when it is the fibration represented by `X`. -/
 def IsRepresentableCFG {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟]
     (s : 𝒮 ⥤ 𝒟) : Prop :=
-  ∃ (X : 𝒟) (E : 𝒮 ⥤ Over X), IsFibredEquivalence s (Over.forget X) E
+  ∃ (X : 𝒟) (E : 𝒮 ⥤ Over X), CategoryTheory.IsFibredEquivalence s (Over.forget X) E
 
 /-- A category fibred in groupoids which is representable in the sense of Stacks 02Y3 — that is,
 equivalent over the base to a slice category — is representable in the sense of
@@ -103,27 +103,27 @@ the base is cartesian. -/
 theorem isRepresentableCFG_of_isRepresentable {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟]
     (s : 𝒮 ⥤ 𝒟) (hs : StacksRepresentableCFG.IsRepresentable s) : IsRepresentableCFG s := by
   obtain ⟨X, ⟨e⟩⟩ := hs
-  have hsg : s.IsFiberedInGroupoids :=
+  have hsg : (CategoryTheory.Functor.IsFiberedInGroupoids s) :=
     (((StacksRepresentableCFG.representable_iff s).1 ⟨X, ⟨e⟩⟩).1).isFiberedInGroupoids
-  have hslice : (Over.forget X).IsFiberedInGroupoids :=
+  have hslice : (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget X)) :=
     (StacksRepresentableCFG.over_isFiberedInSetoids X).isFiberedInGroupoids
   refine ⟨X, e.hom.functor, ⟨⟨e.hom.w, ?_⟩, e.inv.functor, ⟨e.inv.w, ?_⟩,
     ⟨e.counitIso, ?_⟩, ⟨e.unitIso.symm, ?_⟩⟩⟩
   · intro _ _ _ _ f φ _ _
     have : (Over.forget X).IsHomLift f (e.hom.functor.map φ) :=
-      Functor.isHomLift_map_of_comp_eq e.hom.w f φ
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w f φ
     have := hslice.isStronglyCartesian_homLift f (e.hom.functor.map φ)
     infer_instance
   · intro _ _ _ _ f φ _ _
     have : s.IsHomLift f (e.inv.functor.map φ) :=
-      Functor.isHomLift_map_of_comp_eq e.inv.w f φ
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq e.inv.w f φ
     have := hsg.isStronglyCartesian_homLift f (e.inv.functor.map φ)
     infer_instance
   · intro w
     have happ := congrArg (fun (n : _) => n.app w) e.counit_over
     simp only [Functor.whiskerRight_app, eqToHom_app] at happ
     exact ⟨_, happ⟩
-  · refine NatTrans.IsOver.inv s e.unitIso ?_
+  · refine CategoryTheory.NatTrans.IsOver.inv s e.unitIso ?_
     intro a
     have happ := congrArg (fun (n : _) => n.app a) e.unit_over
     simp only [Functor.whiskerRight_app, eqToHom_app] at happ
@@ -141,7 +141,7 @@ specialises to the source's notion. -/
 @[stacks 02Y7]
 def IsRepresentableMorphism (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) : Prop :=
   ∀ (U : 𝒞) (G : Over U ⥤ 𝒴), G ⋙ q = Over.forget U →
-    IsRepresentableCFG (TwoFibreProductOver.fst (Over.forget U) p q G F)
+    IsRepresentableCFG (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p q G F)
 
 /-!
 ### Reduction of `F_U` faithfulness to faithfulness of `F` on fibre morphisms
@@ -272,14 +272,14 @@ theorem bridge {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s 
 /-- The inverse of an over-the-base natural iso is itself over the base. -/
 theorem hominv_over {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (X : 𝒟)
     (G : Over X ⥤ 𝒮) (E : 𝒮 ⥤ Over X) (η : G ⋙ E ≅ 𝟭 (Over X))
-    (hη : NatTrans.IsOver (Over.forget X) η.hom) (w : Over X) :
+    (hη : CategoryTheory.NatTrans.IsOver (Over.forget X) η.hom) (w : Over X) :
     ∃ h, (Over.forget X).map (η.inv.app w) = eqToHom h :=
-  NatTrans.IsOver.inv (Over.forget X) η hη w
+  CategoryTheory.NatTrans.IsOver.inv (Over.forget X) η hη w
 
 /-- `E.map (ε.hom.app a)` is over the identity (the counit is over the base). -/
 theorem emap_eps_over {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s : 𝒮 ⥤ 𝒟)
     (X : 𝒟) (E : 𝒮 ⥤ Over X) (G : Over X ⥤ 𝒮) (hcomm : E ⋙ Over.forget X = s)
-    (ε : E ⋙ G ≅ 𝟭 𝒮) (hε : NatTrans.IsOver s ε.hom) (a : 𝒮) :
+    (ε : E ⋙ G ≅ 𝟭 𝒮) (hε : CategoryTheory.NatTrans.IsOver s ε.hom) (a : 𝒮) :
     ∃ h, (Over.forget X).map (E.map (ε.hom.app a)) = eqToHom h := by
   obtain ⟨hh3, he3⟩ := hε a
   have hcg := Functor.congr_hom hcomm (ε.hom.app a)
@@ -292,8 +292,8 @@ theorem emap_eps_over {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category �
 lift of `f` after applying `E`. -/
 theorem core_lift {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s : 𝒮 ⥤ 𝒟)
     (X : 𝒟) (E : 𝒮 ⥤ Over X) (hcomm : E ⋙ Over.forget X = s)
-    (G : Over X ⥤ 𝒮) (η : G ⋙ E ≅ 𝟭 (Over X)) (hη : NatTrans.IsOver (Over.forget X) η.hom)
-    (ε : E ⋙ G ≅ 𝟭 𝒮) (hε : NatTrans.IsOver s ε.hom)
+    (G : Over X ⥤ 𝒮) (η : G ⋙ E ≅ 𝟭 (Over X)) (hη : CategoryTheory.NatTrans.IsOver (Over.forget X) η.hom)
+    (ε : E ⋙ G ≅ 𝟭 𝒮) (hε : CategoryTheory.NatTrans.IsOver s ε.hom)
     {V U : 𝒟} (f : V ⟶ U) (a : 𝒮) (y' : Over X) (φ' : y' ⟶ E.obj a)
     (hφ' : (Over.forget X).IsHomLift f φ') :
     (Over.forget X).IsHomLift f (E.map (G.map φ' ≫ ε.hom.app a)) := by
@@ -325,7 +325,7 @@ theorem core_lift {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] 
 
 /-- Build the quasi-inverse equivalence `𝒮 ≌ Over X` from `IsFibredEquivalence`. -/
 theorem isEquivalence_of_isEquivalenceOver {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟]
-    (s : 𝒮 ⥤ 𝒟) (X : 𝒟) (E : 𝒮 ⥤ Over X) (hE : IsFibredEquivalence s (Over.forget X) E) :
+    (s : 𝒮 ⥤ 𝒟) (X : 𝒟) (E : 𝒮 ⥤ Over X) (hE : CategoryTheory.IsFibredEquivalence s (Over.forget X) E) :
     E.IsEquivalence := by
   obtain ⟨G, hGcart, ⟨η, hη⟩, ⟨ε, hε⟩⟩ := hE.exists_inverse
   exact (CategoryTheory.Equivalence.mk E G ε.symm η).isEquivalence_functor
@@ -333,7 +333,7 @@ theorem isEquivalence_of_isEquivalenceOver {𝒮 : Type*} [Category 𝒮] {𝒟 
 /-- `unique_lift` for `s`, transferred from `Over.forget X` along the equivalence `E`. -/
 theorem s_unique_lift {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s : 𝒮 ⥤ 𝒟)
     (X : 𝒟) (E : 𝒮 ⥤ Over X) (hcomm : E ⋙ Over.forget X = s) [E.IsEquivalence]
-    (hfgU : (Over.forget X).IsFiberedInGroupoids)
+    (hfgU : (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget X)))
     {x y z : 𝒮} (φ : y ⟶ x) (ψ : z ⟶ x) (f : s.obj z ⟶ s.obj y)
     (hf : f ≫ s.map φ = s.map ψ) :
     ∃! χ, s.map χ = f ∧ χ ≫ φ = ψ := by
@@ -399,7 +399,7 @@ namespace ClassifyingFunctor
 unique vertical `χ` with `χ ≫ β = α`, and `fiber_isThin` forces `χ = 𝟙`, whence `α = β`. -/
 theorem map_injective_of_isFiberedInSetoids
     {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s : 𝒮 ⥤ 𝒟)
-    [hs : s.IsFiberedInSetoids] {a b : 𝒮} (α β : a ⟶ b)
+    [hs : (CategoryTheory.Functor.IsFiberedInSetoids s)] {a b : 𝒮} (α β : a ⟶ b)
     (h : s.map α = s.map β) : α = β := by
   -- factor: f := 𝟙 (s.obj a), φ := β, ψ := α
   have hf : 𝟙 (s.obj a) ≫ s.map β = s.map α := by rw [Category.id_comp, h]
@@ -425,25 +425,25 @@ action on a morphism `h : W ⟶ W'` is the unique vertical-over-`h.left` morphis
 provided by `hq.unique_lift`. -/
 
 /-- The chosen pullback object of `y₀` along `W.hom`. -/
-noncomputable def classifyingObj (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+noncomputable def classifyingObj (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) : 𝒴 :=
   (hq.exists_lift W.hom y₀ hy₀).choose
 
 /-- The structural morphism `classifyingObj W ⟶ y₀` lying over `W.hom`. -/
-noncomputable def classifyingStr (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+noncomputable def classifyingStr (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) :
     classifyingObj q hq U y₀ hy₀ W ⟶ y₀ :=
   (hq.exists_lift W.hom y₀ hy₀).choose_spec.choose
 
 /-- The structural morphism lies over `W.hom` (this is the canonical
 `IsHomLift` witness packaged by `exists_lift`). -/
-theorem classifyingStr_isHomLift (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingStr_isHomLift (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) :
     q.IsHomLift W.hom (classifyingStr q hq U y₀ hy₀ W) :=
   (hq.exists_lift W.hom y₀ hy₀).choose_spec.choose_spec
 
 /-- The chosen pullback object lies over `W.left`. -/
-theorem classifyingHobj (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingHobj (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) :
     q.obj (classifyingObj q hq U y₀ hy₀ W) = W.left :=
   have := classifyingStr_isHomLift q hq U y₀ hy₀ W
@@ -452,7 +452,7 @@ theorem classifyingHobj (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 /-- The explicit base-level form of `classifyingStr_isHomLift`: `q` sends the structural morphism
 to `W.hom`, conjugated by the `eqToHom`s identifying its source with `W.left` and its target with
 `U`. This is the shape needed to feed `unique_lift` in `classifyingMap`. -/
-theorem classifyingStr_spec (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingStr_spec (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) :
     q.map (classifyingStr q hq U y₀ hy₀ W)
       = eqToHom (classifyingHobj q hq U y₀ hy₀ W) ≫ W.hom ≫ eqToHom hy₀.symm := by
@@ -460,7 +460,7 @@ theorem classifyingStr_spec (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
   rw [IsHomLift.fac' q W.hom (classifyingStr q hq U y₀ hy₀ W)]
 
 /-- The base-level factoring condition feeding `existsUnique_factor`. -/
-theorem map_cond (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem map_cond (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     (eqToHom (classifyingHobj q hq U y₀ hy₀ W) ≫ h.left
         ≫ eqToHom (classifyingHobj q hq U y₀ hy₀ W').symm)
@@ -471,7 +471,7 @@ theorem map_cond (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
   rw [← Category.assoc h.left, hw]
 
 /-- The functorial action on a morphism `h : W ⟶ W'`. -/
-noncomputable def classifyingMap (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+noncomputable def classifyingMap (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     classifyingObj q hq U y₀ hy₀ W ⟶ classifyingObj q hq U y₀ hy₀ W' :=
   (hq.unique_lift (classifyingStr q hq U y₀ hy₀ W') (classifyingStr q hq U y₀ hy₀ W)
@@ -480,7 +480,7 @@ noncomputable def classifyingMap (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoid
     (map_cond q hq U y₀ hy₀ h)).exists.choose
 
 /-- The `unique_lift` specification that defines `classifyingMap`. -/
-private theorem classifyingMap_spec (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+private theorem classifyingMap_spec (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     q.map (classifyingMap q hq U y₀ hy₀ h)
         = eqToHom (classifyingHobj q hq U y₀ hy₀ W) ≫ h.left
@@ -496,7 +496,7 @@ private theorem classifyingMap_spec (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroup
 `classifyingMap … h` to `h.left`, conjugated by `eqToHom`s. First half of the `unique_lift`
 specification that defines `classifyingMap`, and what makes `classifyingFunctor ⋙ q` equal to
 `Over.forget U`. -/
-theorem classifyingMap_map (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingMap_map (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     q.map (classifyingMap q hq U y₀ hy₀ h)
       = eqToHom (classifyingHobj q hq U y₀ hy₀ W) ≫ h.left
@@ -506,7 +506,7 @@ theorem classifyingMap_map (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 /-- The chosen pullbacks are compatible with the structural morphisms: `classifyingMap … h`
 followed by the structural morphism of `W'` is the structural morphism of `W`. Second half of the
 `unique_lift` specification defining `classifyingMap`. -/
-theorem classifyingMap_comp_str (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingMap_comp_str (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     classifyingMap q hq U y₀ hy₀ h ≫ classifyingStr q hq U y₀ hy₀ W'
       = classifyingStr q hq U y₀ hy₀ W :=
@@ -515,7 +515,7 @@ theorem classifyingMap_comp_str (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids
 /-- `classifyingMap … h` is the *only* morphism over `h.left` compatible with the structural
 morphisms. Uniqueness is what makes the construction functorial: `classifyingMap_id` and
 `classifyingMap_comp` are proved by checking that `𝟙` and a composite meet this specification. -/
-theorem classifyingMap_unique (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingMap_unique (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W')
     (χ : classifyingObj q hq U y₀ hy₀ W ⟶ classifyingObj q hq U y₀ hy₀ W')
     (hmap : q.map χ = eqToHom (classifyingHobj q hq U y₀ hy₀ W) ≫ h.left
@@ -530,7 +530,7 @@ theorem classifyingMap_unique (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 
 /-- The identity of `W` acts as the identity on the chosen pullback, because `𝟙` itself satisfies
 the specification of `classifyingMap_unique`. The `map_id` field of `classifyingFunctor`. -/
-theorem classifyingMap_id (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingMap_id (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) (W : Over U) :
     classifyingMap q hq U y₀ hy₀ (𝟙 W) = 𝟙 (classifyingObj q hq U y₀ hy₀ W) := by
   symm
@@ -541,7 +541,7 @@ theorem classifyingMap_id (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 /-- The action on a composite `h ≫ h'` is the composite of the actions, since that composite lies
 over `h.left ≫ h'.left` and is compatible with the structural morphisms, hence is the morphism
 characterised by `classifyingMap_unique`. The `map_comp` field of `classifyingFunctor`. -/
-theorem classifyingMap_comp (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem classifyingMap_comp (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' W'' : Over U} (h : W ⟶ W') (h' : W' ⟶ W'') :
     classifyingMap q hq U y₀ hy₀ (h ≫ h')
       = classifyingMap q hq U y₀ hy₀ h ≫ classifyingMap q hq U y₀ hy₀ h' := by
@@ -555,7 +555,7 @@ theorem classifyingMap_comp (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 
 /-- The classifying functor `G : Over U ⥤ 𝒴`. -/
 @[implicit_reducible]
-noncomputable def classifyingFunctor (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+noncomputable def classifyingFunctor (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) : Over U ⥤ 𝒴 where
   obj W := classifyingObj q hq U y₀ hy₀ W
   map h := classifyingMap q hq U y₀ hy₀ h
@@ -565,13 +565,13 @@ noncomputable def classifyingFunctor (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGrou
 /-- The classifying functor `classifyingFunctor q hq U y₀ hy₀` sends a morphism `h` of `Over U`
 to `classifyingMap q hq U y₀ hy₀ h`. -/
 @[simp]
-lemma classifyingFunctor_map (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+lemma classifyingFunctor_map (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) {W W' : Over U} (h : W ⟶ W') :
     (classifyingFunctor q hq U y₀ hy₀).map h = classifyingMap q hq U y₀ hy₀ h := rfl
 
 /-- Factorisation in a groupoid fibration: two morphisms `m1, m2` into a common target,
 both lying over the same `g`, are connected by a unique vertical morphism. -/
-theorem factor (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem factor (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {U V : 𝒞} (g : V ⟶ U) {s1 s2 t : 𝒴} (m1 : s1 ⟶ t) (m2 : s2 ⟶ t)
     (hm1 : q.IsHomLift g m1) (hm2 : q.IsHomLift g m2) :
     ∃! χ : s1 ⟶ s2, q.map χ = eqToHom (CategoryTheory.IsHomLift.domain_eq q g m1)
@@ -583,7 +583,7 @@ theorem factor (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
   rw [hfdef, CategoryTheory.IsHomLift.fac' q g m1, CategoryTheory.IsHomLift.fac' q g m2]; simp
 
 /-- The vertical isomorphism produced by `factor`. -/
-noncomputable def vertIso (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+noncomputable def vertIso (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {U V : 𝒞} (g : V ⟶ U) {s1 s2 t : 𝒴} (m1 : s1 ⟶ t) (m2 : s2 ⟶ t)
     (hm1 : q.IsHomLift g m1) (hm2 : q.IsHomLift g m2) : s1 ≅ s2 :=
   let χ := (factor q hq g m1 m2 hm1 hm2).exists.choose
@@ -606,7 +606,7 @@ noncomputable def vertIso (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 /-- `vertIso … m1 m2` factors `m1` through `m2`: its forward component composed with `m2` is `m1`.
 This is the triangle that identifies the pullback objects of `m1` and `m2` compatibly, and it is
 what supplies the coherence `w` field of the categorical-pullback morphisms in the main proof. -/
-theorem vertIso_comp (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem vertIso_comp (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {U V : 𝒞} (g : V ⟶ U) {s1 s2 t : 𝒴} (m1 : s1 ⟶ t) (m2 : s2 ⟶ t)
     (hm1 : q.IsHomLift g m1) (hm2 : q.IsHomLift g m2) :
     (vertIso q hq g m1 m2 hm1 hm2).hom ≫ m2 = m1 :=
@@ -615,7 +615,7 @@ theorem vertIso_comp (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 
 /-- `vertIso … m1 m2` is *vertical*: its forward component lies over `𝟙 V`, because `factor`
 produces it over the `eqToHom` identifying the two domains, and both domains sit over `V`. -/
-theorem vertIso_isHomLift (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem vertIso_isHomLift (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {U V : 𝒞} (g : V ⟶ U) {s1 s2 t : 𝒴} (m1 : s1 ⟶ t) (m2 : s2 ⟶ t)
     (hm1 : q.IsHomLift g m1) (hm2 : q.IsHomLift g m2) :
     q.IsHomLift (𝟙 V) (vertIso q hq g m1 m2 hm1 hm2).hom := by
@@ -630,7 +630,7 @@ theorem vertIso_isHomLift (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
 `U`, there is a 1-morphism `G : Over U ⥤ 𝒴` over `𝒞` together with a vertical iso
 `G.obj (Over.mk (𝟙 U)) ≅ y₀`: the "object over `U` ⇒ classifying functor" construction,
 where `G` sends `(T ⟶ U)` to a cartesian pullback of `y₀`. -/
-theorem exists_classifying_functor (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids)
+theorem exists_classifying_functor (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (U : 𝒞) (y₀ : 𝒴) (hy₀ : q.obj y₀ = U) :
     ∃ (G : Over U ⥤ 𝒴) (_ : G ⋙ q = Over.forget U)
       (ξ : G.obj (Over.mk (𝟙 U)) ≅ y₀), q.IsHomLift (𝟙 U) ξ.hom := by
@@ -659,7 +659,7 @@ along the equivalence `E` over `𝒟`; and each fibre `s.Fiber V` is thin becaus
 `(Over X).Fiber V` is already pinned by the triangle it commutes over `V`. -/
 theorem isFiberedInSetoids_of_isRepresentableCFG
     {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟] (s : 𝒮 ⥤ 𝒟)
-    (hs : IsRepresentableCFG s) : s.IsFiberedInSetoids := by
+    (hs : IsRepresentableCFG s) : (CategoryTheory.Functor.IsFiberedInSetoids s) := by
   -- Unpack the slice `Over X` and the equivalence `E : 𝒮 ⥤ Over X` over `𝒟`.
   obtain ⟨X, E, hE⟩ := hs
   have hcomm : E ⋙ Over.forget X = s := hE.isCartesianFunctor.comm
@@ -669,7 +669,7 @@ theorem isFiberedInSetoids_of_isRepresentableCFG
     SliceEquivalence.isEquivalence_of_isEquivalenceOver s X E hE
   obtain ⟨G, hGcart, ⟨η, hη⟩, ⟨ε, hε⟩⟩ := hE.exists_inverse
   -- `Over.forget X` is fibred in groupoids: the groupoid half of Stacks 02Y3 for the slice.
-  have hfgU : (Over.forget X).IsFiberedInGroupoids :=
+  have hfgU : (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget X)) :=
     (StacksRepresentableCFG.over_isFiberedInSetoids X).isFiberedInGroupoids
   refine { isFiberedInGroupoids := { exists_lift := ?_, unique_lift := ?_ }, fiber_isThin := ?_ }
   · -- Transfer existence of lifts from `Over.forget X` to `s` along `E`.
@@ -692,9 +692,9 @@ then `Φ = Φ'` (Stacks 02Y4); reading off the `𝒳`-component gives `φ = φ'`
 This is steps 3–5 of the argument for Stacks 02Y8; the hypothesis on `π₁` is what representability
 of `F` supplies, through `isFiberedInSetoids_of_isRepresentableCFG`. -/
 theorem fiberHom_injective_of_fst_isFiberedInSetoids
-    (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (hq : q.IsFiberedInGroupoids) (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ q = p)
+    (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ q = p)
     (U : 𝒞) (G : Over U ⥤ 𝒴) (hGq : G ⋙ q = Over.forget U)
-    (hsetoid : (TwoFibreProductOver.fst (Over.forget U) p q G F).IsFiberedInSetoids)
+    (hsetoid : (CategoryTheory.Functor.IsFiberedInSetoids (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p q G F)))
     {x x' : 𝒳} (hxU : p.obj x = U) (hx'U : p.obj x' = U)
     (ξ : G.obj (Over.mk (𝟙 U)) ≅ F.obj x') (hξ : q.IsHomLift (𝟙 U) ξ.hom)
     (φ φ' : x ⟶ x') (hφ : F.map φ = F.map φ') : φ = φ' := by
@@ -706,11 +706,11 @@ theorem fiberHom_injective_of_fst_isFiberedInSetoids
     simp [Functor.comp_map, hφ]
   have hlift_φ : p.IsHomLift g φ := IsHomLift.of_fac' p g φ hxU hx'U (by simp [hg])
   have hlift_φ' : p.IsHomLift g φ' := IsHomLift.of_fac' p g φ' hxU hx'U (by simp [hg, hpmap])
-  have hlift_Fφ : q.IsHomLift g (F.map φ) := Functor.isHomLift_map_of_comp_eq hF g φ
+  have hlift_Fφ : q.IsHomLift g (F.map φ) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hF g φ
   set β : Over.mk g ⟶ Over.mk (𝟙 U) := Over.homMk g (by simp) with hβ
   have hlift_β : (Over.forget U).IsHomLift g β :=
     IsHomLift.of_fac' (Over.forget U) g β rfl rfl (by simp [hβ])
-  have hlift_Gβ : q.IsHomLift g (G.map β) := Functor.isHomLift_map_of_comp_eq hGq g β
+  have hlift_Gβ : q.IsHomLift g (G.map β) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hGq g β
   have hlift_m₁ : q.IsHomLift g (G.map β ≫ ξ.hom) :=
     IsHomLift.comp_lift_id_right q g (G.map β) ξ.hom
   -- The vertical comparison isomorphism `G(g) ≅ F(x)` factoring `G β ≫ ξ` through `F φ`.
@@ -720,11 +720,11 @@ theorem fiberHom_injective_of_fst_isFiberedInSetoids
     ClassifyingFunctor.vertIso_comp q hq g (G.map β ≫ ξ.hom) (F.map φ) hlift_m₁ hlift_Fφ
   -- The two objects of the 2-fibre product over `𝒞`: both lie over the base object `U`, and both
   -- comparison isomorphisms are vertical, which is what that product requires.
-  set P : TwoFibreProductOver (Over.forget U) p q G F :=
+  set P : CategoryTheory.TwoFibreProductOver (Over.forget U) p q G F :=
     { base := U, x := Over.mk g, y := x, hx := rfl, hy := hxU, iso := Piso
       vertical := ClassifyingFunctor.vertIso_isHomLift q hq g (G.map β ≫ ξ.hom) (F.map φ)
         hlift_m₁ hlift_Fφ } with hP
-  set Q : TwoFibreProductOver (Over.forget U) p q G F :=
+  set Q : CategoryTheory.TwoFibreProductOver (Over.forget U) p q G F :=
     { base := U, x := Over.mk (𝟙 U), y := x', hx := rfl, hy := hx'U, iso := ξ
       vertical := hξ } with hQ
   -- The two parallel morphisms with common `𝒞/U`-component `β`; the coherence square is the flip
@@ -734,9 +734,9 @@ theorem fiberHom_injective_of_fst_isFiberedInSetoids
   set Φ' : P ⟶ Q :=
     { hbase := g, a := β, b := φ', ha := hlift_β, hb := hlift_φ'
       w := hφ ▸ hPisocomp.symm } with hΦ'
-  exact congrArg TwoFibreProductOver.Hom.b
+  exact congrArg CategoryTheory.TwoFibreProductOver.Hom.b
     (ClassifyingFunctor.map_injective_of_isFiberedInSetoids
-      (TwoFibreProductOver.fst (Over.forget U) p q G F) Φ Φ' rfl)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p q G F) Φ Φ' rfl)
 
 /-- **Injectivity of `F` on fibre morphisms (the representability step).** Under the groupoid and
 representability hypotheses, `F` is injective on morphisms of `𝒳` lying over `𝟙 U`: parallel
@@ -750,7 +750,7 @@ fibred in groupoids, hence fibred in setoids by `isFiberedInSetoids_of_isReprese
 (steps 3–5). -/
 theorem fiberHom_injective_of_isRepresentableMorphism
     (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞)
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ q = p)
     (hrep : IsRepresentableMorphism p q F) (U : 𝒞)
     {a b : p.Fiber U}
@@ -769,7 +769,7 @@ here. -/
 @[stacks 02Y8]
 theorem inducedFiberFunctor_faithful_of_isRepresentableMorphism
     (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞)
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ q = p)
     (hrep : IsRepresentableMorphism p q F) (U : 𝒞) :
     (inducedFiberFunctor p q F hF U).Faithful := by

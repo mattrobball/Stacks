@@ -31,15 +31,17 @@ and reading `α : 𝒜 ⟶ x_* 𝒪_Z` at `V` along `Z ⟶ V` gives a ring map `
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PointEval
 
@@ -233,3 +235,4 @@ end UniversalMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

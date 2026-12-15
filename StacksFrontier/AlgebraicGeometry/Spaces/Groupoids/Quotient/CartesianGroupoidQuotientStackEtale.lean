@@ -48,15 +48,17 @@ unique preimage `(r, r₂')`, `r` being the unique arrow `u₂ ⟶ u₁` of `G` 
 * [Stacks Project, Tag 0DU3](https://stacks.math.columbia.edu/tag/0DU3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B} (φ : Hom G G')
 
 /-! ### The auxiliary structure morphism -/
@@ -165,10 +167,11 @@ theorem isOpenImmersion_auxGroupoidPreRelation_of_full_of_faithful
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G H : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- **The étaleness argument of Stacks 0DU2, in the generality of an arbitrary morphism of
@@ -193,7 +196,7 @@ theorem hasRelativeProperty_etale_quotientStackMap_of_auxGroupoid (φ : Hom G H)
   let G'' := auxGroupoidOverTargetObjects φ
   let X : AlgebraicSpaces C S hS := quotientSheafSpace G'' hflat hlfp hopen
   let Q := auxQuotientSquareFibredSwap φ
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_auxQuotientSquareFibredSwap φ
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_auxQuotientSquareFibredSwap φ
   have hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u + 1} C S hS _ _ _
       (quotientStackMapCFGHom φ) (quotientStackProjectionHom H) Q hQ hrep
@@ -218,12 +221,12 @@ theorem hasRelativeProperty_etale_quotientStackMap_of_auxGroupoid (φ : Hom G H)
     exact Space.isEtale_quotientSheafToBase_of_isOpenImmersion hflat hlfp hopen
   exact hasRelativeProperty_of_baseChange.{u, u + 1, u + 1, u} C S hS _ _ _
     (Space.etaleMorphisms C S hS) (quotientStackMapCFGHom φ) (quotientStackProjectionHom H)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
     hrep (localEssSurj_quotientStackProjectionHom H)
     (hasRelativeProperty_fst_of_isTwoFibreProduct_representingMap C S hS
       (Space.etaleMorphisms C S hS)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
       hQ _ hQfst a (isRepresentableByAlgebraicSpaces_associatedMap _) p q α X.obj H.objects.obj
       X.property H.objects.property (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) hprop)
@@ -257,3 +260,4 @@ theorem hasRelativeProperty_etale_quotientStackMap_of_full_of_faithful (φ : Hom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

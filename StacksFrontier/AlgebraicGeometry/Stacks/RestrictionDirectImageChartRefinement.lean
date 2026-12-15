@@ -59,23 +59,25 @@ and its target being étale over `F`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (f : 𝒳 ⥤ 𝒴)
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   (ha : schemeChartFunctor B S hS F p eF ⋙ f ≅
@@ -222,7 +224,7 @@ theorem exists_chartDiagramRefine (W₁ W₂ : SmallEtale B S hS F)
   set u₁ := chartDiagramArrowHom B S hS F G hF hG fSpace d₁ with hu₁
   set u₂ := chartDiagramArrowHom B S hS F G hF hG fSpace d₂ with hu₂
   have hpre : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u₁ :=
     presheaf_etale_of_isEtale B S hS (isEtale_chartDiagramArrowHom B S hS F G hF hG fSpace d₁)
   set r := hpre.rep with hr
@@ -395,3 +397,4 @@ theorem fMap_app_congr_of_comparisonChartHom_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

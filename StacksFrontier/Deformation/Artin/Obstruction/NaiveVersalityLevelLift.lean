@@ -59,9 +59,10 @@ field `k`, which in the application is `Cardinal.mk_residueField_le_max`.
 * [Stacks Project, Tag 0CXK](https://stacks.math.columbia.edu/tag/0CXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -73,8 +74,8 @@ universe u v w
 
 section Contains
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- An object of the fibred category lies over a scheme the site contains. -/
 public theorem contains_of_post_eq {Z : Over S} {Xf : F}
@@ -119,9 +120,9 @@ end Contains
 
 section LevelLift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   {Λ A k : Type u} [CommRing Λ] [CommRing A] [Field k]
   [Algebra Λ A] [Algebra Λ k] [Algebra A k]
   (iΛ : Spec (CommRingCat.of Λ) ⟶ S) [Mono iΛ]
@@ -359,3 +360,4 @@ end LevelLift
 end Deformation.Artin
 
 end
+end Stacks

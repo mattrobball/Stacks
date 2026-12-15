@@ -11,9 +11,10 @@ Results about the objects of
 those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -67,3 +68,4 @@ public def rightDerivedObjIsoAtModel
 end CategoryTheory
 
 end
+end Stacks

@@ -57,9 +57,10 @@ read off from the explicit description of its elements.
 * [Stacks Project, Tag 0BG2](https://stacks.math.columbia.edu/tag/0BG2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace PrimeSpectrum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.PrimeSpectrum _root_.AlgebraicGeometry.PrimeSpectrum
 
 universe u
 
@@ -1187,3 +1188,4 @@ theorem exists_nonsingularFormalArc_of_pointBlowupSequence
 end AlgebraicGeometry
 
 end
+end Stacks

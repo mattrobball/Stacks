@@ -52,9 +52,10 @@ restrictions of the K-injective representatives are K-injective by Stacks 08FI.
 * [Stacks Project, Lemma 20.47.3 (Tag 08FI)](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -354,3 +355,4 @@ theorem isIso_derivedTensorHomDiagonal_of_isPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

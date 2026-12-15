@@ -82,17 +82,19 @@ said in the derived category.
   complex of a morphism of algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {U V X Y : AlgebraicSpaces B S hS}
 
 /-- `NL_{p⁻¹𝒪_X / p⁻¹f⁻¹𝒪_Y}`: the naive cotangent complex, on the small étale site of `U`, of
@@ -211,3 +213,4 @@ theorem naiveCotangentEtaleLocalisationIso_hom {p : U ⟶ X} {f : X ⟶ Y} {g : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

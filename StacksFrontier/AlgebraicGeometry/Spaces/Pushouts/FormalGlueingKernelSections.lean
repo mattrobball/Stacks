@@ -54,9 +54,10 @@ re-synthesized here.
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -141,8 +142,9 @@ theorem isPullbackTypeEquiv_apply (x : K) :
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- Sections over an étale chart `W` of `X` of the value at a glueing triple `t`, as a functor on
@@ -150,14 +152,14 @@ the functors from glueing triples to `𝒪_X`-modules.  Its type is left to be i
 the target ring out changes the ring instance of the modules of sections. -/
 def sectionsAt (t : D.moduleGlueingComma) (W : SmallEtale B S hS D.spaceX.obj) :=
   (evaluation D.moduleGlueingComma (Modules.{u, u} B S hS D.spaceX.obj D.spaceX.property)).obj t ⋙
-    SheafOfModules.evaluation.{u} (structureRingSheaf B S hS D.spaceX) (op W)
+    _root_.SheafOfModules.evaluation.{u} (structureRingSheaf B S hS D.spaceX) (op W)
 
 /-- `sectionsAt t W` preserves finite limits. -/
 theorem preservesFiniteLimits_sectionsAt
     (t : D.moduleGlueingComma) (W : SmallEtale B S hS D.spaceX.obj) :
     PreservesFiniteLimits (D.sectionsAt t W) :=
   inferInstanceAs (PreservesFiniteLimits ((evaluation _ _).obj t ⋙
-    SheafOfModules.evaluation.{u} (structureRingSheaf B S hS D.spaceX) (op W)))
+    _root_.SheafOfModules.evaluation.{u} (structureRingSheaf B S hS D.spaceX) (op W)))
 
 attribute [local instance]
   AlgebraicGeometry.Space.FormalGlueingSituation.preservesFiniteLimits_sectionsAt
@@ -195,18 +197,18 @@ glueing triple `t = (H, G, φ)` and an étale chart `W` of `X`, the sections ove
 theorem exists_glueingKernelSectionsEquiv :
     ∃ e : (D.sectionsAt t W).obj D.glueingKernelDiagram
         ≃ₗ[(structureRingSheaf B S hS D.spaceX).obj.obj (op W)]
-      moduleFibreProduct ((D.sectionsAt t W).map D.restrictionOverlapMap)
+      CategoryTheory.Limits.moduleFibreProduct ((D.sectionsAt t W).map D.restrictionOverlapMap)
         ((D.sectionsAt t W).map D.ambientOverlapMap),
       ∀ x, (e x).val = (((D.sectionsAt t W).map D.glueingKernelFst).hom x,
         ((D.sectionsAt t W).map D.glueingKernelSnd).hom x) :=
-  ⟨isPullbackFibreProductEquiv (D.isPullback_glueingKernel_sections t W), fun _ => rfl⟩
+  ⟨CategoryTheory.Limits.isPullbackFibreProductEquiv (D.isPullback_glueingKernel_sections t W), fun _ => rfl⟩
 
 /-- The sections over `W` of the module of Stacks 0AEX at `t`, as a type, are the fibre product
 of the sections of `j_*H` and of `f_*G` over `W` over the sections of `(f ∘ j')_*(G|_V)`; the
 forward map is the pair of the two projections (`CategoryTheory.Limits.isPullbackTypeEquiv_apply`),
 and it is linear by `exists_glueingKernelSectionsEquiv`. -/
 def glueingKernelSectionsTypeEquiv :=
-  isPullbackTypeEquiv (D.isPullback_glueingKernel_sections t W)
+  CategoryTheory.Limits.isPullbackTypeEquiv (D.isPullback_glueingKernel_sections t W)
 
 /-- The first projection on sections is natural in the glueing triple. -/
 theorem glueingKernelFst_sections_naturality {s : D.moduleGlueingComma} (a : t ⟶ s)
@@ -236,3 +238,4 @@ theorem glueingKernelFunctor_obj_sections (t : D.moduleGlueingData) :
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

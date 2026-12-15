@@ -28,15 +28,17 @@ smooth, so the dimension of Stacks 0AFN of the substack at a point is that of th
 * [Stacks Project, Tag 0AFN](https://stacks.math.columbia.edu/tag/0AFN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A closed substack of the stack of a scheme `U` containing a point `γ : V ⟶ U` holds at every
 object**, as soon as every closed immersion into `U` through which `γ` factors is an
@@ -102,7 +104,7 @@ theorem isSmooth_fullSubcategoryInclusion_of_forall (𝒳 : AlgebraicStacks.{u, 
     Bicategory.InducedBicategory.mkHom ⟨P.lift (𝟭 _) hall, rfl⟩
   have hι : (P.ι : P.FullSubcategory ⥤ 𝒳.val.val.obj).IsEquivalence :=
     { essSurj := ⟨fun z => ⟨⟨z, hall z⟩, ⟨Iso.refl _⟩⟩⟩ }
-  have hs : (CatFiberedInGroupoids.homFunctor s).IsEquivalence := by
+  have hs : (CategoryTheory.CatFiberedInGroupoids.homFunctor s).IsEquivalence := by
     have : (P.lift (𝟭 _) hall ⋙ P.ι).IsEquivalence :=
       Functor.isEquivalence_of_iso (P.liftCompιIso (𝟭 _) hall).symm
     exact Functor.isEquivalence_of_comp_right (P.lift (𝟭 _) hall) P.ι
@@ -130,3 +132,4 @@ theorem dimensionAtPoint_fullSubcategory_eq_of_forall (𝒳 : AlgebraicStacks.{u
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

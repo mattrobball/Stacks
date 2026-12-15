@@ -28,7 +28,7 @@ sheaves of the notation preceding [Tag 03VH](https://stacks.math.columbia.edu/ta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.ConstantSheaf
 open scoped Stacks.DiscreteModuleTopology
 
@@ -40,19 +40,19 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {r r' : ℕ}
 
 section Res
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : AlgebraicGeometry.GeometricPoint X.obj}
   (e : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory)
+      (topology B X.obj X.property)).FullSubcategory ≌
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).FullSubcategory)
   [e.functor.Additive]
   (e' : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
-        (EtaleFundamentalGroup X.obj x')).FullSubcategory)
+      (topology B X.obj X.property)).FullSubcategory ≌
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+        (AlgebraicGeometry.EtaleFundamentalGroup X.obj x')).FullSubcategory)
   [e'.functor.Additive]
-  (φ : EtaleFundamentalGroup X.obj x' →ₜ* EtaleFundamentalGroup X.obj x)
-  (β : ContinuousGAddCommGrp.resIsFinite φ ⋙ e'.inverse ≅ e.inverse)
-  {τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ : Continuous τ)
+  (φ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x' →ₜ* AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+  (β : CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ ⋙ e'.inverse ≅ e.inverse)
+  {τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ : Continuous τ)
 
 include β
 
@@ -79,17 +79,17 @@ public def representationLevelScalarsResInv (k : ℕ) :
           (levelModule.{u + 1, u + 1} τ hτ k)).map a)) }
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **`ℱ_τ → ℱ_{τ ∘ φ}`**, levelwise the components of `β⁻¹`. -/
 public def representationLAdicSheafResHom :
     representationLAdicSheaf B X x e τ hτ ⟶
       representationLAdicSheaf B X x' e' (τ.comp φ.toMonoidHom) (hτ.comp φ.continuous) where
-  app n := (scalarActionToModuleSheaf (SmallEtale.topology B X.obj X.property)
+  app n := (CategoryTheory.scalarActionToModuleSheaf (topology B X.obj X.property)
       (ZMod (ℓ ^ (n + 1)))).map
     (representationLevelScalarsResHom B X e e' φ β hτ (n + 1))
   naturality n := by
@@ -101,7 +101,7 @@ public def representationLAdicSheafResHom :
 public def representationLAdicSheafResInv :
     representationLAdicSheaf B X x' e' (τ.comp φ.toMonoidHom) (hτ.comp φ.continuous) ⟶
       representationLAdicSheaf B X x e τ hτ where
-  app n := (scalarActionToModuleSheaf (SmallEtale.topology B X.obj X.property)
+  app n := (CategoryTheory.scalarActionToModuleSheaf (topology B X.obj X.property)
       (ZMod (ℓ ^ (n + 1)))).map
     (representationLevelScalarsResInv B X e e' φ β hτ (n + 1))
   naturality n := by
@@ -127,7 +127,7 @@ public def representationLAdicSheafResIso :
 /-- **The isomorphism `ℱ_τ ≅ ℱ_{τ ∘ φ}` is natural in intertwiners**: it commutes with the
 morphisms induced by `A τ₁(g) = τ₂(g) A`. -/
 public theorem representationLAdicSheafResIso_hom_naturality
-    {τ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hτ' : Continuous τ')
+    {τ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hτ' : Continuous τ')
     (A : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (τ g).val = (τ' g).val * A) :
     (representationLAdicSheafResIso B X e e' φ β hτ).hom ≫
         representationLAdicSheafMap B X x' e' (hτ.comp φ.continuous) (hτ'.comp φ.continuous) A
@@ -143,19 +143,19 @@ end Res
 
 section BasePoint
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : AlgebraicGeometry.GeometricPoint X.obj}
 
 /-- **Tag 0DV5 (2) at two base points, on the inverse functors**:
 `res_{φ_t} ⋙ E_{x̄'}⁻¹ ≅ E_{x̄}⁻¹`, the conjugate of
 `Stacks.EtaleCohomology.finiteLocallyConstantAbelianSheafEquivalenceBasePointIso`. -/
 public def canonicalFiniteLocallyConstantAbelianSheafEquivalenceBasePointInverseIso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
-    ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupBasePointHom t) ⋙
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x') :
+    CategoryTheory.ContinuousGAddCommGrp.resIsFinite (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) ⋙
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x').inverse ≅
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x).inverse :=
   let EX := canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
   let EY := canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x'
-  let α : EX.functor ⋙ ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupBasePointHom t) ≅
+  let α : EX.functor ⋙ CategoryTheory.ContinuousGAddCommGrp.resIsFinite (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) ≅
       𝟭 _ ⋙ EY.functor := finiteLocallyConstantAbelianSheafEquivalenceBasePointIso B X t
   (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight EX.counitIso.symm _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft EX.inverse
@@ -164,24 +164,24 @@ public def canonicalFiniteLocallyConstantAbelianSheafEquivalenceBasePointInverse
         Functor.leftUnitor _) ≪≫ Functor.rightUnitor _
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **`ℱ_τ` at `x̄` is `ℱ_{τ ∘ φ_t}` at `x̄'`** for an isomorphism `t : F_x̄ ≅ F_x̄'` of geometric
 fibre functors, as ℓ-adic sheaves; it is natural in intertwiners
 (`Stacks.EtaleCohomology.representationLAdicSheafResIso_hom_naturality`). -/
 public def representationLAdicSheafBasePointIso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x')
-    {τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ : Continuous τ) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x')
+    {τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ : Continuous τ) :
     representationLAdicSheaf B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
         τ hτ ≅
       representationLAdicSheaf B X x' (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x')
-        (τ.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom)
-        (hτ.comp (etaleFundamentalGroupBasePointHom t).continuous) :=
-  representationLAdicSheafResIso B X _ _ (etaleFundamentalGroupBasePointHom t)
+        (τ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)
+        (hτ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).continuous) :=
+  representationLAdicSheafResIso B X _ _ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)
     (canonicalFiniteLocallyConstantAbelianSheafEquivalenceBasePointInverseIso B X t) hτ
 
 end BasePoint

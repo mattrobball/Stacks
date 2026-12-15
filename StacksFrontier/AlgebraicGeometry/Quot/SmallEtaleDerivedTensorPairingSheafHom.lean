@@ -65,14 +65,16 @@ that no rewriting happens across the two spellings of the modules on an algebrai
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D]
 
@@ -144,6 +146,7 @@ theorem tensorPairing_eq_comp_homEquiv_symm {O Pm G : C} {OD : D} (u : F.obj O �
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -153,7 +156,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 /-- **The structure sheaf on the left of `⊗^L`**, `K ≅ 𝒪_X ⊗^L K` on an algebraic space: the
 inverse of the unit law `K ⊗^L 𝒪_X ≅ K` followed by the commutativity constraint of Tag 0FPT. -/
@@ -190,7 +193,7 @@ theorem smallEtaleDerivedPullbackTensorIso_structureIso (h : X' ⟶ X) (K : topo
             ((smallEtaleDerivedModulePullback B S hS h).obj K) =
       (smallEtaleDerivedTensorStructureIso X'
         ((smallEtaleDerivedModulePullback B S hS h).obj K)).hom :=
-  Functor.map_unitBraiding_comp_tensorComparison _ _ (smallEtaleDerivedPullbackTensorIso h)
+  CategoryTheory.Functor.map_unitBraiding_comp_tensorComparison _ _ (smallEtaleDerivedPullbackTensorIso h)
     (smallEtaleDerivedModulePullbackUnitIso h) (smallEtaleDerivedTensorProduct B S hS X).unitNatIso
     (smallEtaleDerivedTensorProduct B S hS X').unitNatIso
     (smallEtaleDerivedTensorProduct B S hS X).braiding
@@ -209,7 +212,7 @@ theorem smallEtaleDerivedTensorPairing_eq_homEquiv_symm (h : X' ⟶ X)
     (α : (smallEtaleDerivedModulePullback B S hS h).obj (structureDerived X) ⟶
       (smallEtaleDerivedModulePullback B S hS h).obj
         (((smallEtaleDerivedSheafHom B S hS X).obj (op Pm)).obj G)) :
-    Functor.tensorPairing (smallEtaleDerivedTensor B S hS X)
+    CategoryTheory.Functor.tensorPairing (smallEtaleDerivedTensor B S hS X)
         (smallEtaleDerivedModulePullback B S hS h) (smallEtaleDerivedTensor B S hS X')
         (fun M N => (smallEtaleDerivedPullbackTensorIso h).app (M, N))
         (R := ((smallEtaleDerivedSheafHom B S hS X).obj (op Pm)).obj G)
@@ -222,16 +225,16 @@ theorem smallEtaleDerivedTensorPairing_eq_homEquiv_symm (h : X' ⟶ X)
           ((smallEtaleDerivedModulePullbackUnitIso h).inv ≫ α ≫
             smallEtaleDerivedPullbackSheafHomMap h Pm G) := by
   have e : smallEtaleDerivedPullbackSheafHomMap h Pm G =
-      PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
+      CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
         (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso h)
         (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS X')
         (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
         (smallEtaleDerivedTensorSheafHomAdjunction B S hS X') Pm G := by
     rw [smallEtaleDerivedPullbackSheafHomMap_eq_homEquiv_counit]
-    unfold PullbackInternalHom.pullbackHomMap
+    unfold CategoryTheory.PullbackInternalHom.pullbackHomMap
     congr 1
   rw [e]
-  exact Functor.tensorPairing_eq_comp_homEquiv_symm (TC := smallEtaleDerivedTensor B S hS X)
+  exact CategoryTheory.Functor.tensorPairing_eq_comp_homEquiv_symm (TC := smallEtaleDerivedTensor B S hS X)
     (TD := smallEtaleDerivedTensor B S hS X') (F := smallEtaleDerivedModulePullback B S hS h)
     (HC := smallEtaleDerivedSheafHom B S hS X) (HD := smallEtaleDerivedSheafHom B S hS X')
     (smallEtaleDerivedPullbackTensorIso h)
@@ -249,10 +252,10 @@ variable {I : Type*} [Category I] {π : I ⥤ AlgebraicSpaces B S hS}
 `Lh^*Π ⟶ Lh^*G` adjoint, through `Lh^*Π ≅ 𝒪_{X_i} ⊗^L Lh^*Π`, to
 `𝒪_{X_i} ≅ Lh^*𝒪_X ⟶ Lh^*R𝓗om(Π, G) ⟶ R𝓗om(Lh^*Π, Lh^*G)`. -/
 theorem relHomTensorPairing_smallEtale_app (hP : (toposDerivedPullbackData B S hS).IsCoherent)
-    (κ : PullbackData.ConeTo π X) (Pm G : toposDerived B S hS X) (i : I)
+    (κ : CategoryTheory.PullbackData.ConeTo π X) (Pm G : toposDerived B S hS X) (i : I)
     (α : (toposDerivedPullbackData B S hS).relHomObj κ (structureDerived X)
       (((smallEtaleDerivedSheafHom B S hS X).obj (op Pm)).obj G) i) :
-    (PullbackData.relHomTensorPairing (smallEtaleDerivedTensorCompatibility B S hS) hP κ
+    (CategoryTheory.PullbackData.relHomTensorPairing (smallEtaleDerivedTensorCompatibility B S hS) hP κ
         (smallEtaleDerivedTensorStructureIso X Pm).hom
         ((smallEtaleDerivedTensorSheafHomAdjunction B S hS X Pm).counit.app G)).app (op i) α =
       (smallEtaleDerivedTensorStructureIso (π.obj i)
@@ -266,3 +269,4 @@ theorem relHomTensorPairing_smallEtale_app (hP : (toposDerivedPullbackData B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -101,7 +101,7 @@ theorem isZero_higherDirectImage_toSheaf_succAtMorphismUniverse (q : ℕ) :
       (q + 1)).obj ((SheafOfModules.toSheaf R).obj I)) :=
   IsZero.of_iso
     (Functor.map_isZero (presheafToSheaf J AddCommGrpCat.{max v₁ t})
-      (Functor.isZero_of_isZero_obj _ fun V ↦
+      (CategoryTheory.Functor.isZero_of_isZero_obj _ fun V ↦
         IsZero.of_iso
           (isZero_rightDerived_sections_toSheaf_succAtMorphismUniverse.{t} K R I
             (u.obj V.unop) q)
@@ -116,134 +116,134 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-! ### The abelian direct image preserves injectives -/
 
 /-- The direct image of abelian sheaves along base change on the small étale sites, at the
 coefficient universe `u` of the structure sheaves. -/
-abbrev smallEtalePushforwardAb :
-    Sheaf (topology B X.obj X.property) AddCommGrpCat.{u} ⥤
-      Sheaf (topology B Y.obj Y.property) AddCommGrpCat.{u} :=
-  (smallEtaleBaseChange B a).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (topology B Y.obj Y.property) (topology B X.obj X.property)
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u} :=
+  (Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).sheafPushforwardContinuous AddCommGrpCat.{u}
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- Base change, read on the `Type u` models of the two small étale sites. -/
-abbrev smallModelBaseChange :
-    SmallModel.{u} (SmallEtale B Y.obj Y.property) ⥤
-      SmallModel.{u} (SmallEtale B X.obj X.property) :=
-  (smallModelEquiv B Y.obj Y.property).inverse ⋙ smallEtaleBaseChange B a ⋙
-    (smallModelEquiv B X.obj X.property).functor
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.smallModelBaseChange :
+    SmallModel.{u} (Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) ⥤
+      SmallModel.{u} (Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B Y.obj Y.property).inverse ⋙ Stacks.AlgebraicGeometry.smallEtaleBaseChange B a ⋙
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B X.obj X.property).functor
 
 /-- Base change of small étale sites is representably flat. -/
-instance representablyFlat_smallEtaleBaseChange :
-    RepresentablyFlat (smallEtaleBaseChange B a) :=
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.representablyFlat_smallEtaleBaseChange :
+    RepresentablyFlat (Stacks.AlgebraicGeometry.smallEtaleBaseChange B a) :=
   flat_of_preservesFiniteLimits _
 
 /-- Base change on the `Type u` models of the small étale sites is representably flat. -/
-instance representablyFlat_smallModelBaseChange :
-    RepresentablyFlat (smallModelBaseChange B a) :=
-  inferInstanceAs (RepresentablyFlat ((smallModelEquiv B Y.obj Y.property).inverse ⋙
-    smallEtaleBaseChange B a ⋙ (smallModelEquiv B X.obj X.property).functor))
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.representablyFlat_smallModelBaseChange :
+    RepresentablyFlat (Stacks.AlgebraicGeometry.SmallEtale.smallModelBaseChange B a) :=
+  inferInstanceAs (RepresentablyFlat ((Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B Y.obj Y.property).inverse ⋙
+    Stacks.AlgebraicGeometry.smallEtaleBaseChange B a ⋙ (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B X.obj X.property).functor))
 
 /-- The underlying presheaf of the direct image along base change of an injective abelian sheaf
 is injective, at the coefficient universe `u`. -/
 @[sga "4½ Arcata 2.3.3"]
-theorem injective_smallEtalePushforwardAb_obj
-    (I : Sheaf (topology B X.obj X.property) AddCommGrpCat.{u}) [Injective I] :
-    Injective ((smallEtalePushforwardAb B a).obj I).obj := by
-  let eₓ := smallModelEquiv B X.obj X.property
-  let eᵧ := smallModelEquiv B Y.obj Y.property
-  let F' := smallModelBaseChange B a
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.injective_smallEtalePushforwardAb_obj
+    (I : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) [Injective I] :
+    Injective ((Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).obj I).obj := by
+  let eₓ := Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B X.obj X.property
+  let eᵧ := Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B Y.obj Y.property
+  let F' := Stacks.AlgebraicGeometry.SmallEtale.smallModelBaseChange B a
   let preₓ := (Functor.whiskeringLeft _ _ AddCommGrpCat.{u}).obj eₓ.inverse.op
   let preᵧ := (Functor.whiskeringLeft _ _ AddCommGrpCat.{u}).obj eᵧ.inverse.op
   have : Injective I.obj :=
-    (sheafificationAdjunction (topology B X.obj X.property) AddCommGrpCat.{u}).map_injective I
+    (sheafificationAdjunction (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}).map_injective I
       inferInstance
   have : Injective (preₓ.obj I.obj) :=
     (preₓ.asEquivalence.map_injective_iff I.obj).2 inferInstance
   have hlan : Injective (F'.op ⋙ preₓ.obj I.obj) :=
     (F'.op.lanAdjunction AddCommGrpCat.{u}).map_injective (preₓ.obj I.obj) inferInstance
-  have e : F'.op ⋙ preₓ.obj I.obj ≅ preᵧ.obj ((smallEtalePushforwardAb B a).obj I).obj :=
-    Functor.isoWhiskerLeft (eᵧ.inverse.op ⋙ (smallEtaleBaseChange B a).op)
+  have e : F'.op ⋙ preₓ.obj I.obj ≅ preᵧ.obj ((Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).obj I).obj :=
+    Functor.isoWhiskerLeft (eᵧ.inverse.op ⋙ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).op)
       (Functor.isoWhiskerRight eₓ.op.unitIso.symm I.obj)
   exact (preᵧ.asEquivalence.map_injective_iff _).1 (Injective.of_iso e hlan)
 
 /-- The direct image of abelian sheaves along base change on the small étale sites preserves
 injectives, at the coefficient universe `u`. -/
-theorem injective_smallEtalePushforwardAb
-    (I : Sheaf (topology B X.obj X.property) AddCommGrpCat.{u}) [Injective I] :
-    Injective ((smallEtalePushforwardAb B a).obj I) :=
-  (sheafificationAdjunction (topology B Y.obj Y.property)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.injective_smallEtalePushforwardAb
+    (I : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) [Injective I] :
+    Injective ((Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).obj I) :=
+  (sheafificationAdjunction (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       AddCommGrpCat.{u}).injective_of_map_injective _
-    (injective_smallEtalePushforwardAb_obj B a I)
+    (Stacks.AlgebraicGeometry.SmallEtale.injective_smallEtalePushforwardAb_obj B a I)
 
 /-- The abelian direct image along base change preserves injective objects. -/
-instance preservesInjectiveObjects_smallEtalePushforwardAb :
-    (smallEtalePushforwardAb B a).PreservesInjectiveObjects where
-  injective_obj _ := injective_smallEtalePushforwardAb B a _
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesInjectiveObjects_smallEtalePushforwardAb :
+    (Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).PreservesInjectiveObjects where
+  injective_obj _ := Stacks.AlgebraicGeometry.SmallEtale.injective_smallEtalePushforwardAb B a _
 
 /-! ### The direct image of an injective module has no higher cohomology over any object -/
 
-variable (I : SheafOfModules.{u} (structureSheaf B X.obj X.property)) [Injective I]
+variable (I : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)) [Injective I]
 
 /-- The underlying abelian sheaf of an injective module on `X_étale` is acyclic for the abelian
 direct image along base change. -/
-theorem isZero_rightDerived_smallEtalePushforwardAb_toSheaf (n : ℕ) (hn : 0 < n) :
-    IsZero (((smallEtalePushforwardAb B a).rightDerived n).obj
-      ((SheafOfModules.toSheaf (structureSheaf B X.obj X.property)).obj I)) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_smallEtalePushforwardAb_toSheaf (n : ℕ) (hn : 0 < n) :
+    IsZero (((Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).rightDerived n).obj
+      ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)).obj I)) := by
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one.2 hn
   open Stacks.Cohomology.InjectiveModuleSheafAcyclicity in
   exact isZero_higherDirectImage_toSheaf_succAtMorphismUniverse.{u}
-    (topology B Y.obj Y.property) (topology B X.obj X.property) (smallEtaleBaseChange B a)
-    (structureSheaf B X.obj X.property) I q
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.smallEtaleBaseChange B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property) I q
 
 /-- The abelian cohomology over an object `W` of `Y_étale` of the direct image of the underlying
 abelian sheaf of an injective module vanishes in positive degrees. -/
-theorem isZero_rightDerived_sections_smallEtalePushforwardAb_toSheaf
-    (W : SmallEtale B Y.obj Y.property) (n : ℕ) (hn : 0 < n) :
-    IsZero ((((sheafSections (topology B Y.obj Y.property) AddCommGrpCat.{u}).obj
-      (op W)).rightDerived n).obj ((smallEtalePushforwardAb B a).obj
-        ((SheafOfModules.toSheaf (structureSheaf B X.obj X.property)).obj I))) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_sections_smallEtalePushforwardAb_toSheaf
+    (W : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) (n : ℕ) (hn : 0 < n) :
+    IsZero ((((sheafSections (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u}).obj
+      (op W)).rightDerived n).obj ((Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a).obj
+        ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)).obj I))) := by
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one.2 hn
-  refine IsZero.of_iso ?_ (Stacks.RightDerivedComp.objIso (smallEtalePushforwardAb B a)
-      (injectiveResolution ((SheafOfModules.toSheaf (structureSheaf B X.obj X.property)).obj I))
-      (isZero_rightDerived_smallEtalePushforwardAb_toSheaf B a I)
-      ((sheafSections (topology B Y.obj Y.property) AddCommGrpCat.{u}).obj (op W))
+  refine IsZero.of_iso ?_ (Stacks.RightDerivedComp.objIso (Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAb B a)
+      (injectiveResolution ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)).obj I))
+      (Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_smallEtalePushforwardAb_toSheaf B a I)
+      ((sheafSections (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u}).obj (op W))
       (q + 1)).symm
   open Stacks.Cohomology.InjectiveModuleSheafAcyclicity in
   exact isZero_rightDerived_sections_toSheaf_succAtMorphismUniverse.{u}
-    (topology B X.obj X.property) (structureSheaf B X.obj X.property) I
-    ((smallEtaleBaseChange B a).obj W) q
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property) I
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).obj W) q
 
 /-- The derived module-valued sections over an object of `Y_étale` of the direct image along
 `ε_a` of an injective module vanish in positive degrees. -/
-theorem isZero_rightDerived_evaluation_pushforward_of_injective
-    (W : SmallEtale B Y.obj Y.property) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation (structureSheaf B Y.obj Y.property) (op W)).rightDerived
-      n).obj ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj I)) := by
-  have h : IsZero ((forget₂ (ModuleCat.{u} ((structureSheaf B Y.obj Y.property).obj.obj (op W)))
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_evaluation_pushforward_of_injective
+    (W : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) (n : ℕ) (hn : 0 < n) :
+    IsZero (((SheafOfModules.evaluation (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property) (op W)).rightDerived
+      n).obj ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj I)) := by
+  have h : IsZero ((forget₂ (ModuleCat.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property).obj.obj (op W)))
       AddCommGrpCat.{u}).obj
-        (((SheafOfModules.evaluation (structureSheaf B Y.obj Y.property) (op W)).rightDerived
-          n).obj ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj I))) :=
-    IsZero.of_iso (isZero_rightDerived_sections_smallEtalePushforwardAb_toSheaf B a I W n hn)
-      (((Functor.rightDerivedCompIso
-          (SheafOfModules.evaluation (structureSheaf B Y.obj Y.property) (op W))
-          (forget₂ (ModuleCat.{u} ((structureSheaf B Y.obj Y.property).obj.obj (op W)))
+        (((SheafOfModules.evaluation (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property) (op W)).rightDerived
+          n).obj ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj I))) :=
+    IsZero.of_iso (Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_sections_smallEtalePushforwardAb_toSheaf B a I W n hn)
+      (((Stacks.CategoryTheory.Functor.rightDerivedCompIso
+          (SheafOfModules.evaluation (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property) (op W))
+          (forget₂ (ModuleCat.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property).obj.obj (op W)))
             AddCommGrpCat.{u}) n).app _).symm ≪≫
-        (rightDerivedSectionsToSheafIso B Y.obj Y.property W n).app _)
+        (Stacks.AlgebraicGeometry.SmallEtale.rightDerivedSectionsToSheafIso B Y.obj Y.property W n).app _)
   exact ModuleCat.isZero_iff_subsingleton.2 (AddCommGrpCat.subsingleton_of_isZero h)
 
 /-- The direct image along `ε_a` of an injective module is acyclic for `ε_*`: its higher direct
 images along the comparison `ε : Y_étale ⟶ Y_Zar` vanish in positive degrees. -/
-theorem acyclic_restrictModule_pushforward_of_injective :
-    Stacks.RightDerivedComp.acyclic (restrictModule B Y.obj Y.property)
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj I) := fun p hp ↦
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.acyclic_restrictModule_pushforward_of_injective :
+    Stacks.RightDerivedComp.acyclic (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property)
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj I) := fun p hp ↦
   Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve
-    (opensToSmallEtale B Y.obj Y.property) _ _ (structureMap B Y.obj Y.property) p _ fun V ↦
-      ⟨affineOpensPresieve Y.obj V, generate_affineOpensPresieve_mem Y.obj V, fun W _ _ ↦
-        isZero_rightDerived_evaluation_pushforward_of_injective B a I
-          ((opensToSmallEtale B Y.obj Y.property).obj W) p hp⟩
+    (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B Y.obj Y.property) _ _ (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property) p _ fun V ↦
+      ⟨Stacks.AlgebraicGeometry.affineOpensPresieve Y.obj V, Stacks.AlgebraicGeometry.generate_affineOpensPresieve_mem Y.obj V, fun W _ _ ↦
+        Stacks.AlgebraicGeometry.SmallEtale.isZero_rightDerived_evaluation_pushforward_of_injective B a I
+          ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B Y.obj Y.property).obj W) p hp⟩
 
 end AlgebraicGeometry.SmallEtale
 

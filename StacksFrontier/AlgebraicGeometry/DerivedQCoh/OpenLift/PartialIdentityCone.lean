@@ -50,7 +50,7 @@ categories. They are identified by `AlgebraicGeometry.RingedSpace.derivedRestric
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u
@@ -66,7 +66,7 @@ variable {C D : Type*} [Category C] [HasZeroObject C] [Preadditive C] [HasShift 
 distinguished triangle of `C`, and suppose `A ⊞ B` is identified with both `R.obj E₁` and
 `R.obj E` in such a way that `R.map α` becomes the partial identity `diag(𝟙_A, 0)`. Then
 `R.obj Z ≅ B ⊞ B⟦1⟧`. -/
-theorem nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero (R : C ⥤ D) [R.CommShift ℤ]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero (R : C ⥤ D) [R.CommShift ℤ]
     [R.IsTriangulated] {A B : D} {E₁ E Z : C} (α : E₁ ⟶ E) (g : E ⟶ Z)
     (h : Z ⟶ E₁⟦(1 : ℤ)⟧) (hT : Triangle.mk α g h ∈ distTriang C)
     (a : A ⊞ B ≅ R.obj E₁) (b : A ⊞ B ≅ R.obj E)
@@ -75,7 +75,7 @@ theorem nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero (R : C ⥤ D) [R.
   have hT' : Triangle.mk (R.map α) (R.map g)
       (R.map h ≫ (R.commShiftIso (1 : ℤ)).hom.app E₁) ∈ distTriang D :=
     R.map_distinguished _ hT
-  refine nonempty_iso_biprod_shift_of_cone_biprod_map_id_zero (b.hom ≫ R.map g)
+  refine Stacks.CategoryTheory.Pretriangulated.nonempty_iso_biprod_shift_of_cone_biprod_map_id_zero (b.hom ≫ R.map g)
     ((R.map h ≫ (R.commShiftIso (1 : ℤ)).hom.app E₁) ≫ a.inv⟦(1 : ℤ)⟧')
     (isomorphic_distinguished _ hT' _
       (Triangle.isoMk _ _ a b (Iso.refl _) hα.symm (Category.comp_id _) ?_))
@@ -117,7 +117,7 @@ theorem exists_isPerfectComplex_restrict_iso_biprod_shift_of_partialId
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₃_of_distinguished _ hT hE₁ hE
   obtain ⟨e⟩ : Nonempty ((B ⊞ B⟦(1 : ℤ)⟧) ≅
       (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj Z) :=
-    nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero
+    CategoryTheory.Pretriangulated.nonempty_iso_biprod_shift_of_map_eq_biprod_map_id_zero
       (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U) α g h hT a b hα
   exact ⟨P, hP, ⟨e ≪≫
     ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).mapIso i).symm ≪≫

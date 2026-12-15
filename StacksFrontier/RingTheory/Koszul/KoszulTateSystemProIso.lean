@@ -34,7 +34,8 @@ over the site `Stacks.LiftedNat`, and the Tate system as a sheaf of differential
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite DifferentialGradedAlgebra
+namespace Stacks
+open _root_.CategoryTheory Opposite DifferentialGradedAlgebra
 
 universe u
 
@@ -91,6 +92,7 @@ def powQuotientSeqProIso (f : Fin r → R) (e : ℕ → ℕ) (he : Monotone e)
 end Koszul
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
   (proregular : Koszul.IsWeaklyProregular f)
@@ -136,6 +138,7 @@ def liftedKoszulTateSheafAlgebra :
 end DividedPowers.TateResolution
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open Stacks
 
@@ -204,3 +207,4 @@ theorem isQuasiIso_liftedKoszulTateAugHom
   Stacks.ChaoticSite.isQuasiIso_systemAlgebraHom _ (quasiIso_liftedKoszulTateAug_app f proregular)
 
 end DividedPowers.TateResolution
+end Stacks

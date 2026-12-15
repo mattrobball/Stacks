@@ -44,7 +44,7 @@ change map `Stacks.Duality.refinementBaseChange` of the square is invertible at 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,35 +54,35 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k : CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
 
 /-- **[Stacks, Tag 0A9P] for the square of an interior-preserving refinement**: the base change
 map of [Stacks, Tag 0AA6] for the cartesian square of `g` is invertible at every object of
 `D_QCoh(𝒪_{X̄₂})` whose cohomology is bounded below. -/
-theorem isIso_refinementBaseChange_app (hg : CompactificationOf.PreservesInterior g)
+theorem isIso_refinementBaseChange_app (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g)
     (M : quasiCoherentDerivedCategory k.space) (hM : DerivedCategoryB.IsBoundedBelow M.obj) :
     IsIso ((refinementBaseChange f g hg).app M) :=
-  let := CompactificationOf.isProper_homMap g
+  let := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   @isIso_twistedInverseImageBaseChangeMap_app_of_isProper.{u}
     X.left j.space X.left k.space
-    j.immersion (𝟙 X.left) (CompactificationOf.Hom.map g) k.immersion
+    j.immersion (𝟙 X.left) (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.immersion)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs k.immersion)
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id X.left
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
-    (CompactificationOf.isPullback_of_preservesInterior g hg).flip
+    (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior g hg).flip
     (isIso_refinementXi f g hg) inferInstance inferInstance inferInstance inferInstance M hM
 
 /-- **The base change map of the square of an interior-preserving refinement is invertible on
 `ā_k(D^+_QCoh(𝒪_Y))`.** This is the instance argument of `Stacks.Duality.refinementIso` that
 [Stacks, Tag 0A9P] supplies; [Stacks, Tag 0A9I] places the values of `ā_k` on
 `D^+_QCoh(𝒪_Y)` in `D^+_QCoh(𝒪_{X̄₂})`. -/
-instance isIso_refinementBaseChangePlus (hg : CompactificationOf.PreservesInterior g) :
+instance isIso_refinementBaseChangePlus (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g) :
     IsIso (refinementBaseChangePlus f g hg) := by
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun K => ?_
   let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward k.toBase

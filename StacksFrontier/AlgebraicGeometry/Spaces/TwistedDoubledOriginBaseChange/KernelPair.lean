@@ -14,13 +14,15 @@ This is part of `StacksFrontier.AlgebraicGeometry.Spaces.TwistedDoubledOriginBas
 module docstring describes the whole argument.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -32,7 +34,7 @@ variable [FiniteDimensional k K] [IsGalois k K]
 is `AlgebraicGeometry.TwistedDoubledOrigin.coproductPullback_isPullback` with the two chosen
 fibre products replaced by arbitrary Cartesian squares over the same morphism, transported
 along the two comparison isomorphisms. -/
-private theorem isPullback_coprod_desc {T W X₀ X₁ P₀ P₁ : Scheme.{u}} (f₀ : X₀ ⟶ T)
+private theorem isPullback_coprod_desc {T W X₀ X₁ P₀ P₁ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ T)
     (f₁ : X₁ ⟶ T) (e : W ⟶ T)
     {a₀ : P₀ ⟶ X₀} {b₀ : P₀ ⟶ W} {a₁ : P₁ ⟶ X₁} {b₁ : P₁ ⟶ W}
     (h₀ : IsPullback a₀ b₀ f₀ e) (h₁ : IsPullback a₁ b₁ f₁ e) :
@@ -109,7 +111,7 @@ theorem isPullback_doubledChartsToGlued :
 
 /-- The permutation of a four-fold coproduct regrouping the summands `(A ⨿ D) ⨿ (B ⨿ C)` as
 `(A ⨿ B) ⨿ (C ⨿ D)`. -/
-private def coprodShuffle (A B C D : Scheme.{u}) : (A ⨿ D) ⨿ (B ⨿ C) ≅ (A ⨿ B) ⨿ (C ⨿ D) where
+private def coprodShuffle (A B C D : AlgebraicGeometry.Scheme.{u}) : (A ⨿ D) ⨿ (B ⨿ C) ≅ (A ⨿ B) ⨿ (C ⨿ D) where
   hom := coprod.desc (coprod.desc (coprod.inl ≫ coprod.inl) (coprod.inr ≫ coprod.inr))
     (coprod.desc (coprod.inr ≫ coprod.inl) (coprod.inl ≫ coprod.inr))
   inv := coprod.desc (coprod.desc (coprod.inl ≫ coprod.inl) (coprod.inl ≫ coprod.inr))
@@ -371,3 +373,4 @@ theorem isIso_pullbackLift_doubledRelation (hdegree : Module.finrank k K = 2) (�
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

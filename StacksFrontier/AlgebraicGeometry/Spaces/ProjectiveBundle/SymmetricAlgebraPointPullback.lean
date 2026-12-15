@@ -30,15 +30,17 @@ generator is an isomorphism in every degree.
 * [Stacks Project, Tag 01CF](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (T : BigFppfOver B S hS)
   (g : yoneda.obj T ⟶ X.obj)
 
@@ -92,3 +94,4 @@ theorem symmetricAlgebraGen_comp_symmetricAlgebraPointPullbackHom_app_one :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

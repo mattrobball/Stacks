@@ -58,7 +58,7 @@ theorem rightDerivedCompIso_eq_refl_trans (n : ℕ) :
     Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G H e n =
       Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G (F ⋙ G)
           (Iso.refl (F ⋙ G)) n ≪≫
-        Functor.rightDerivedIsoOfNatIso e n :=
+        CategoryTheory.Functor.rightDerivedIsoOfNatIso e n :=
   Iso.ext (NatTrans.ext (funext fun M =>
     rightDerivedCompIso_hom_app_eq_refl_trans F G H e n M))
 
@@ -66,7 +66,7 @@ theorem rightDerivedCompIso_eq_refl_trans (n : ℕ) :
 general comparison, componentwise. -/
 theorem moduleComparison_rightDerivedCompIso_hom_app (n : ℕ) (M : C) :
     (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G H e n).hom.app M =
-      (F.rightDerivedCompIso G n).inv.app M ≫ (NatTrans.rightDerived e.hom n).app M := by
+      ((CategoryTheory.Functor.rightDerivedCompIso F G n)).inv.app M ≫ (NatTrans.rightDerived e.hom n).app M := by
   rw [rightDerivedCompIso_hom_app_eq_refl_trans F G H e n M,
     moduleComparison_rightDerivedCompIso_refl_app F G n M]
 

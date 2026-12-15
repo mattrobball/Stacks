@@ -708,14 +708,14 @@ variable {X : Scheme.{u}}
 `𝒪_{X,y'}`. -/
 public abbrev completedStalkLocalization (J : X.IdealSheafData) (y' : X)
     (q : PrimeSpectrum (X.presheaf.stalk y'))
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal) :=
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal) :=
   Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal
 
 /-- The adic ideal `ℐ(𝒪_{X,y'}^∧)_𝔮` of that localization, the extension of
 `ℐ𝒪_{X,y'}^∧`. -/
 public abbrev completedStalkLocalizationIdeal (J : X.IdealSheafData) (y' : X)
     (q : PrimeSpectrum (X.presheaf.stalk y'))
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal) :
     Ideal (completedStalkLocalization J y' q hq) :=
   (completedLocalIdeal J y').map
     (algebraMap (completedLocalRing J y') (completedStalkLocalization J y' q hq))
@@ -725,7 +725,7 @@ public abbrev completedStalkLocalizationIdeal (J : X.IdealSheafData) (y' : X)
 public abbrev completedStalkLocalizedModule (J : X.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems J) (y' : X)
     (q : PrimeSpectrum (X.presheaf.stalk y'))
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal) :=
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal) :=
   LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl (completedStalk J G y')
 
 /-! ### The reduction of Tag 0EJA to the base change of the completed stalk -/
@@ -745,8 +745,8 @@ private theorem completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes_aux
     [IsLocallyNoetherian X] (J : X.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems J) {y y' : X} (h : y ⤳ y')
     (q : PrimeSpectrum (X.presheaf.stalk y'))
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal)
-    (hJmax : IdealSheafData.stalk J y' ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y'))
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal)
+    (hJmax : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y'))
     (hcat : Ring.IsUniversallyCatenary (completedLocalRing J y'))
     (hCM : IsPRing Stacks.AdicCompletionFibre.cohenMacaulayRingMapProperty.{u}
       (completedLocalRing J y'))
@@ -773,10 +773,10 @@ private theorem completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes_aux
         ringKrullDim (completedLocalRing J y' ⧸
           (PrimeSpectrum.comap (completedLocalRingSpecializes J h) p).asIdeal) := by
   have _ : IsNoetherianRing (completedLocalRing J y') :=
-    AdicCompletion.isNoetherianRing (IdealSheafData.stalk J y')
+    AdicCompletion.isNoetherianRing (AlgebraicGeometry.IdealSheafData.stalk J y')
   have _ : IsLocalRing (completedLocalRing J y') :=
     Stacks.AdicCompletionDimension.isLocalRing_adicCompletion_of_le_maximalIdeal
-      (IdealSheafData.stalk J y') hJmax
+      (AlgebraicGeometry.IdealSheafData.stalk J y') hJmax
   have _ : Module.Finite (completedLocalRing J y') (completedStalk J G y') :=
     finite_completedStalk J G y'
   have hdim : ringKrullDim (completedLocalRing J y' ⧸
@@ -818,7 +818,7 @@ isomorphism composed with the specialization map agrees there with the structure
 public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoetherian X]
     (J : X.IdealSheafData) {y y' : X} (h : y ⤳ y')
     (q : PrimeSpectrum (X.presheaf.stalk y')) (hqy : X.fromSpecStalk y' q = y)
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal) :
     ∃ e : completedLocalRing J y ≃+*
         AdicCompletion (completedStalkLocalizationIdeal J y' q hq)
           (completedStalkLocalization J y' q hq),
@@ -829,7 +829,7 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
               (completedStalkLocalization J y' q hq))
             (algebraMap (completedLocalRing J y')
               (completedStalkLocalization J y' q hq) b) := by
-  have hfg : (IdealSheafData.stalk J y').FG := Ideal.fg_of_isNoetherianRing _
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk J y').FG := Ideal.fg_of_isNoetherianRing _
   let : Algebra (X.presheaf.stalk y') (X.presheaf.stalk y) :=
     (X.presheaf.stalkSpecializes h).hom.toAlgebra
   let : Algebra (X.presheaf.stalk y') (completedStalkLocalization J y' q hq) :=
@@ -837,11 +837,11 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
       (algebraMap (X.presheaf.stalk y') (completedLocalRing J y'))).toAlgebra
   obtain ⟨e₀⟩ := nonempty_algEquiv_completedLocalRing_of_specializes J h hfg q hqy hq
     (completedStalkLocalization J y' q hq)
-  have hKeq : (IdealSheafData.stalk J y').map
+  have hKeq : (AlgebraicGeometry.IdealSheafData.stalk J y').map
       (algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq)) =
       completedStalkLocalizationIdeal J y' q hq := by
     rw [show completedStalkLocalizationIdeal J y' q hq =
-        ((IdealSheafData.stalk J y').map
+        ((AlgebraicGeometry.IdealSheafData.stalk J y').map
             (algebraMap (X.presheaf.stalk y') (completedLocalRing J y'))).map
           (algebraMap (completedLocalRing J y') (completedStalkLocalization J y' q hq)) from rfl,
       Ideal.map_map]
@@ -856,7 +856,7 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
           (completedStalkLocalization J y' q hq))).comp
       ((algebraMap (completedLocalRing J y') (completedStalkLocalization J y' q hq)).comp
         (algebraMap (X.presheaf.stalk y') (completedLocalRing J y'))) with hρ
-  have hmapn : ∀ n : ℕ, ((IdealSheafData.stalk J y') ^ n).map ρ =
+  have hmapn : ∀ n : ℕ, ((AlgebraicGeometry.IdealSheafData.stalk J y') ^ n).map ρ =
       ((completedStalkLocalizationIdeal J y' q hq) ^ n).map
         (algebraMap (completedStalkLocalization J y' q hq)
           (AdicCompletion (completedStalkLocalizationIdeal J y' q hq)
@@ -864,7 +864,7 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
     intro n
     rw [Ideal.map_pow, Ideal.map_pow, hρ,
       show completedStalkLocalizationIdeal J y' q hq =
-        ((IdealSheafData.stalk J y').map
+        ((AlgebraicGeometry.IdealSheafData.stalk J y').map
             (algebraMap (X.presheaf.stalk y') (completedLocalRing J y'))).map
           (algebraMap (completedLocalRing J y') (completedStalkLocalization J y' q hq)) from rfl,
       Ideal.map_map, Ideal.map_map]
@@ -874,13 +874,13 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
     (AdicCompletion.isAdicComplete (Ideal.fg_of_isNoetherianRing _)).toIsHausdorff
   have hsep : ∀ t : AdicCompletion (completedStalkLocalizationIdeal J y' q hq)
       (completedStalkLocalization J y' q hq),
-      (∀ n : ℕ, t ∈ ((IdealSheafData.stalk J y') ^ n).map ρ) → t = 0 := by
+      (∀ n : ℕ, t ∈ ((AlgebraicGeometry.IdealSheafData.stalk J y') ^ n).map ρ) → t = 0 := by
     intro t ht
     refine hcomplete.haus t fun n => ?_
     rw [SModEq.sub_mem, sub_zero, Ideal.smul_top_eq_map, Submodule.restrictScalars_mem]
     have hn := ht n
     rwa [hmapn n] at hn
-  have key := ringHom_eq_of_comp_algebraMap_eq (IdealSheafData.stalk J y') hfg ρ hsep
+  have key := ringHom_eq_of_comp_algebraMap_eq (AlgebraicGeometry.IdealSheafData.stalk J y') hfg ρ hsep
     ((adicCompletionCongr hKeq).toRingHom.comp
       ((e₀ : completedLocalRing J y ≃+* _).toRingHom.comp (completedLocalRingSpecializes J h)))
     ((algebraMap (completedStalkLocalization J y' q hq)
@@ -897,11 +897,11 @@ public theorem exists_ringEquiv_completedLocalRing_of_specializes [IsLocallyNoet
     have h2 : (e₀ : completedLocalRing J y ≃+* _)
           (algebraMap (X.presheaf.stalk y') (completedLocalRing J y) r) =
         algebraMap (X.presheaf.stalk y')
-          (AdicCompletion ((IdealSheafData.stalk J y').map
+          (AdicCompletion ((AlgebraicGeometry.IdealSheafData.stalk J y').map
             (algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq)))
             (completedStalkLocalization J y' q hq)) r := e₀.commutes r
     have h3 : algebraMap (X.presheaf.stalk y')
-          (AdicCompletion ((IdealSheafData.stalk J y').map
+          (AdicCompletion ((AlgebraicGeometry.IdealSheafData.stalk J y').map
             (algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq)))
             (completedStalkLocalization J y' q hq)) r =
         algebraMap (completedStalkLocalization J y' q hq) _
@@ -946,8 +946,8 @@ public theorem completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes
     [IsLocallyNoetherian X] (J : X.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems J) {y y' : X} (h : y ⤳ y')
     (q : PrimeSpectrum (X.presheaf.stalk y')) (hqy : X.fromSpecStalk y' q = y)
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal)
-    (hJmax : IdealSheafData.stalk J y' ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y'))
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal)
+    (hJmax : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y'))
     (hcat : Ring.IsUniversallyCatenary (completedLocalRing J y'))
     (hCM : IsPRing Stacks.AdicCompletionFibre.cohenMacaulayRingMapProperty.{u}
       (completedLocalRing J y'))
@@ -994,7 +994,7 @@ public theorem completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes
         algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq) r := fun r =>
     IsLocalization.lift_eq hunits r
   -- the two spellings of the adic ideal of `C`
-  have hKRB : (IdealSheafData.stalk J y').map
+  have hKRB : (AlgebraicGeometry.IdealSheafData.stalk J y').map
       (algebraMap (X.presheaf.stalk y') (completedStalkLocalization J y' q hq)) =
       completedStalkLocalizationIdeal J y' q hq := by
     rw [completedStalkLocalizationIdeal, completedLocalIdeal, Ideal.map_map,
@@ -1036,13 +1036,13 @@ public theorem completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes
     intro t
     exact DFunLike.congr_fun hext t
   -- the adic ideal of `𝒪_{X,y}` extends to that of `C`
-  have hKf : (IdealSheafData.stalk J y).map f = completedStalkLocalizationIdeal J y' q hq := by
+  have hKf : (AlgebraicGeometry.IdealSheafData.stalk J y).map f = completedStalkLocalizationIdeal J y' q hq := by
     rw [← hKRB, Chow.idealStalk_eq_map_stalkSpecializes J h, Ideal.map_map]
     congr 1
     exact RingHom.ext fun r => hf r
   have hφ : ∀ (a : completedLocalRing J y) (m : completedStalk J G y),
       φ (a • m) = e a • φ m := fun a m =>
-    semilinear_of_adicCompletion (IdealSheafData.stalk J y) (Ideal.fg_of_isNoetherianRing _) f
+    semilinear_of_adicCompletion (AlgebraicGeometry.IdealSheafData.stalk J y) (Ideal.fg_of_isNoetherianRing _) f
       hKf φ hφS e heS a m
   exact completedStalkDepth_add_ringKrullDim_succ_eq_of_specializes_aux J G h q hq hJmax hcat
     hCM hone p e he φ hφ

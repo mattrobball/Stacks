@@ -41,7 +41,7 @@ instance coherentModules_inclusion_preservesFiniteLimits
     {X : Type u} [TopologicalSpace X]
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
     PreservesFiniteLimits (ObjectProperty.ι (coherentModules R)) :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of coherent modules preserves finite colimits. -/
 @[stacks 01BY "coherent_inclusion_exact"]
@@ -49,6 +49,6 @@ instance coherentModules_inclusion_preservesFiniteColimits
     {X : Type u} [TopologicalSpace X]
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
     PreservesFiniteColimits (ObjectProperty.ι (coherentModules R)) :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 end Stacks.SheafOfModules

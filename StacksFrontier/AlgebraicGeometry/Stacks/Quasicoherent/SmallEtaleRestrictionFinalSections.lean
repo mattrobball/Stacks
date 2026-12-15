@@ -48,13 +48,15 @@ the final object.
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t s m
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] {T : C}
 
@@ -86,7 +88,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x : 𝒳)
 
 /-- The final object `U / U` of the small étale site of the scheme `U` below an object `x` of a
@@ -160,8 +162,8 @@ noncomputable def restrictModuleToSmallEtaleFinalIso (τ : GrothendieckTopology 
 small étale site of the scheme `U` below `x` of the restriction of Stacks 06W1 of a presheaf of
 sets `F` on `𝒳` are the sections of `F` at `x`. -/
 noncomputable def globalSectionsRestrictToSmallEtaleEquiv (F : 𝒳ᵒᵖ ⥤ Type t) :
-    Presheaf.globalSections (restrictToSmallEtale B E h S hS p hp x F) ≃ F.obj (op x) :=
-  (Presheaf.globalSectionsEquivObjOfIsTerminal
+    CategoryTheory.Presheaf.globalSections (restrictToSmallEtale B E h S hS p hp x F) ≃ F.obj (op x) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivObjOfIsTerminal
     (SmallEtale.finalIsTerminal E (p.obj x).left.obj (contains_base B E h S hS p x))
     (restrictToSmallEtale B E h S hS p hp x F)).trans
       (restrictToSmallEtaleFinalIso B E h S hS p hp x F).toEquiv
@@ -169,3 +171,4 @@ noncomputable def globalSectionsRestrictToSmallEtaleEquiv (F : 𝒳ᵒᵖ ⥤ Ty
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

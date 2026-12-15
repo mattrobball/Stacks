@@ -75,9 +75,10 @@ both are tagged where they are constructed.
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 open ModuleSystemRlimTensor
@@ -93,7 +94,7 @@ variable {R : Type u} [CommRing R]
 /-- K-flatness as a predicate on cochain complexes, spelled once so that every appeal to the
 descent lemmas of `ModuleSystemRlimTensor` uses the same resolving class. -/
 private abbrev kFlatProp (R : Type u) [CommRing R] :
-    CochainComplex (ModuleCat.{u} R) ℤ → Prop := fun L => L.KFlat
+    CochainComplex (ModuleCat.{u} R) ℤ → Prop := fun L => (Stacks.CochainComplex.KFlat L)
 
 /-- Every cochain complex of `R`-modules has a K-flat resolution: [stacks 06Y4], in the shape
 the descent lemmas of `ModuleSystemRlimTensor` ask for. -/
@@ -127,7 +128,7 @@ lemma natTransOfResolutions_app_of_prop {B D : Type*} [Category* B] [Abelian B]
 /-- On a pair of K-flat complexes both derived tensor products are computed by the ordinary
 total tensor product, so they agree there. -/
 noncomputable def kFlatDerivedTensorIso (K L : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((canonicalDerivedTensorProduct R).tensor.obj (DerivedCategory.Q.obj K)).obj
         (DerivedCategory.Q.obj L) ≅
       (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).tensor.obj
@@ -138,7 +139,7 @@ noncomputable def kFlatDerivedTensorIso (K L : CochainComplex (ModuleCat.{u} R) 
 /-- The K-flat comparison of the two derived tensor products is natural in both variables. -/
 private lemma kFlatDerivedTensorIso_naturality
     {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ} (f : K ⟶ K') (g : L ⟶ L')
-    (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     ((canonicalDerivedTensorProduct R).tensor.map (DerivedCategory.Q.map f)).app
           (DerivedCategory.Q.obj L) ≫
         ((canonicalDerivedTensorProduct R).tensor.obj (DerivedCategory.Q.obj K')).map
@@ -163,7 +164,7 @@ variable. -/
 @[reassoc]
 private lemma kFlatDerivedTensorIso_naturality_left
     {K K' : CochainComplex (ModuleCat.{u} R) ℤ} (L : CochainComplex (ModuleCat.{u} R) ℤ)
-    (f : K ⟶ K') (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) :
+    (f : K ⟶ K') (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((canonicalDerivedTensorProduct R).tensor.map (DerivedCategory.Q.map f)).app
           (DerivedCategory.Q.obj L) ≫ (kFlatDerivedTensorIso K' L hK' hL).hom =
       (kFlatDerivedTensorIso K L hK hL).hom ≫
@@ -178,7 +179,7 @@ variable. -/
 @[reassoc]
 private lemma kFlatDerivedTensorIso_naturality_right
     (K : CochainComplex (ModuleCat.{u} R) ℤ) {L L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : L ⟶ L') (hK : K.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (g : L ⟶ L') (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     ((canonicalDerivedTensorProduct R).tensor.obj (DerivedCategory.Q.obj K)).map
           (DerivedCategory.Q.map g) ≫ (kFlatDerivedTensorIso K L' hK hL').hom =
       (kFlatDerivedTensorIso K L hK hL).hom ≫
@@ -191,7 +192,7 @@ private lemma kFlatDerivedTensorIso_naturality_right
 /-- The comparison of the two derived tensor products in the second variable, descended from
 K-flat complexes to all of `D(R)`, with the first variable a K-flat complex. -/
 private noncomputable def tensorNatTransRight (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) :
     (canonicalDerivedTensorProduct R).tensor.obj (DerivedCategory.Q.obj K) ⟶
       (curry.obj (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).tensor).obj
         (DerivedCategory.Q.obj K) :=
@@ -203,7 +204,7 @@ private noncomputable def tensorNatTransRight (K : CochainComplex (ModuleCat.{u}
     (fun _L _L' hL hL' g => kFlatDerivedTensorIso_naturality_right K g hK hL hL')
 
 /-- The component formula for the second-variable descent. -/
-private lemma tensorNatTransRight_app (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+private lemma tensorNatTransRight_app (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (X : DerivedCategory (ModuleCat.{u} R)) :
     (tensorNatTransRight K hK).app X =
       ((canonicalDerivedTensorProduct R).tensor.obj (DerivedCategory.Q.obj K)).map
@@ -222,7 +223,7 @@ private lemma tensorNatTransRight_app (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
 /-- The second-variable descent is the K-flat comparison at a K-flat second complex. -/
 private lemma tensorNatTransRight_app_kFlat (K L : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (tensorNatTransRight K hK).app (DerivedCategory.Q.obj L) =
       (kFlatDerivedTensorIso K L hK hL).hom :=
   natTransOfResolutions_app_of_prop (kFlatProp R) exists_kFlat
@@ -234,14 +235,14 @@ private lemma tensorNatTransRight_app_kFlat (K L : CochainComplex (ModuleCat.{u}
 
 /-- Every component of the second-variable descent is an isomorphism. -/
 private instance tensorNatTransRight_app_isIso (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) (X : DerivedCategory (ModuleCat.{u} R)) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (X : DerivedCategory (ModuleCat.{u} R)) :
     IsIso ((tensorNatTransRight K hK).app X) := by
   rw [tensorNatTransRight_app]
   infer_instance
 
 /-- The second-variable descent is an isomorphism of functors. -/
 private instance tensorNatTransRight_isIso (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) : IsIso (tensorNatTransRight K hK) :=
+    (hK : (Stacks.CochainComplex.KFlat K)) : IsIso (tensorNatTransRight K hK) :=
   NatIso.isIso_of_isIso_app _
 
 /-- The second-variable descents are natural in chain maps between K-flat first complexes:
@@ -249,7 +250,7 @@ checked componentwise, where the resolution isomorphism of the component cancels
 first-variable K-flat naturality. -/
 @[reassoc]
 private lemma tensorNatTransRight_naturality {K K' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K ⟶ K') (hK : K.KFlat) (hK' : K'.KFlat) :
+    (f : K ⟶ K') (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) :
     (canonicalDerivedTensorProduct R).tensor.map (DerivedCategory.Q.map f) ≫
         tensorNatTransRight K' hK' =
       tensorNatTransRight K hK ≫
@@ -294,7 +295,7 @@ private lemma tensorNatTrans_app (X : DerivedCategory (ModuleCat.{u} R)) :
 
 /-- The first-variable descent is the second-variable descent at a K-flat first complex. -/
 private lemma tensorNatTrans_app_kFlat (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) :
     (tensorNatTrans R).app (DerivedCategory.Q.obj K) = tensorNatTransRight K hK :=
   natTransOfResolutions_app_of_prop (kFlatProp R) exists_kFlat
     (canonicalDerivedTensorProduct R).tensor
@@ -326,7 +327,7 @@ K-flat characterizations, `Dualizing.derivedHomAdjunctionTensorNatIso_hom_app_kF
 
 /-- The bifunctorial comparison is the K-flat comparison on a pair of K-flat complexes. -/
 lemma derivedHomAdjunctionTensorNatIso_hom_app_kFlat
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (derivedHomAdjunctionTensorNatIso R).hom.app
         (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) =
       (kFlatDerivedTensorIso K L hK hL).hom := by
@@ -340,3 +341,4 @@ lemma derivedHomAdjunctionTensorNatIso_hom_app_kFlat
 end Dualizing
 
 end
+end Stacks

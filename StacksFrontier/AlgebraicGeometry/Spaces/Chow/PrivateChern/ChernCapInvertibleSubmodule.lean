@@ -51,16 +51,18 @@ and the relation is
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -70,9 +72,9 @@ section Subbundle
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.obj X.property}
-  [hE : E.IsQuasicoherentOnSite] [hF : F.IsQuasicoherentOnSite]
+  [hE : (SheafOfModules.IsQuasicoherentOnSite E)] [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
   (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V)) (i : L ⟶ E)
@@ -83,7 +85,7 @@ include hE hF hq in
 `AlgebraicGeometry.Space.PrivateChern.exists_iso_subbundleZeroScheme` lies over `X`, and the
 restriction of `𝒪_{𝐏(ℰ)}(1)` to `Z(σ)` is the pullback of `𝒪_{𝐏(ℱ)}(1)` along `e⁻¹`. -/
 theorem exists_iso_subbundleZeroScheme_twist (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite) :
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L)) :
     ∃ e : projectiveBundle F hfreeF ≅ (⟨(subbundleZeroScheme hfreeE i hL).val.toFunctor,
         (subbundleZeroScheme hfreeE i hL).property.1⟩ : AlgebraicSpaces B S hS),
       (subbundleZeroScheme hfreeE i hL).val.ι ≫ (projectiveBundleProj E hfreeE).hom =
@@ -119,7 +121,7 @@ twist. A caller names these at its own spelling of the same objects and proves b
 makes Lean compare them inside its conclusion, which times out. The bundle of `ℰ` is split into
 `PE₁` and `hPE₁` so that the conclusion spells `Z(σ)` and its inclusion over `PE₁` itself. -/
 theorem exists_iso_subbundleZeroScheme_twist_of_eq (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L))
     {PE₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hPE₁ : IsAlgebraicSpace B S hS PE₁}
     {Y : ClosedSubspaces B S hS PE₁} {πE : PE₁ ⟶ X.obj} {ME : Modules.{u, u} B S hS PE₁ hPE₁}
     (hPE : (⟨PE₁, hPE₁, Y, πE, ME⟩ : Σ' (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -183,10 +185,10 @@ theorem segreCap_vanishingLocusDatum_subbundle
     (T : ShortComplex (Modules.{u, u} D.site D.base D.base_mem X hX.1)) (hT : T.ShortExact)
     (h₁ : IsInvertibleModule (goodSpace hX) T.X₁) (d : ℕ)
     (h₂ : IsFiniteLocallyFreeOfRank D sX hX T.X₂ (d + 2))
-    (h₃ : IsFiniteLocallyFreeOfRank D sX hX T.X₃ (d + 1)) [T.X₂.IsQuasicoherentOnSite]
-    [T.X₃.IsQuasicoherentOnSite] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite T.X₂)
+    (h₃ : IsFiniteLocallyFreeOfRank D sX hX T.X₃ (d + 1)) [(SheafOfModules.IsQuasicoherentOnSite T.X₂)]
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₃)] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite T.X₂)
     (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite T.X₃)
-    (hLq : T.X₁.IsQuasicoherentOnSite)
+    (hLq : (SheafOfModules.IsQuasicoherentOnSite T.X₁))
     (hq : ∀ V : SmallEtale D.site D.base D.base_mem (goodSpace hX).obj,
       Epi (chartModuleMap (X := goodSpace hX) T.g V))
     (hA : IsInvertibleModule (projectiveBundle (X := goodSpace hX) T.X₂ hfreeE)
@@ -240,7 +242,7 @@ theorem segreCapOfModule_succ_of_shortExact
   let := isQuasicoherentOnSite_of_rank T.X₃ h₃
   have hfreeE := isFiniteLocallyFreeOnSite_of_rank T.X₂ h₂
   have hfreeF := isFiniteLocallyFreeOnSite_of_rank T.X₃ h₃
-  have hLq : T.X₁.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_rank (sX := sX) (hX := hX)
+  have hLq : (SheafOfModules.IsQuasicoherentOnSite T.X₁) := isQuasicoherentOnSite_of_rank (sX := sX) (hX := hX)
     T.X₁ (isFiniteLocallyFreeOfRank_one_of_isInvertibleModule (goodSpace hX) h₁)
   have hq := epi_chartModuleMap (X := goodSpace hX) T.g T.f T.zero hT hLq
   have hE := isRelativeEffectiveCartierDivisor_subbundleZeroScheme (X := goodSpace hX) hfreeE
@@ -354,3 +356,4 @@ theorem chernCap_succ_eq_of_shortComplex {X : D.Ambient} {sX : X ⟶ D.space} (h
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

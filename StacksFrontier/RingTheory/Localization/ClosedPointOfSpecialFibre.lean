@@ -55,6 +55,7 @@ A prime `q ⊆ R[x_1, …, x_n]` is in *good position* if `q ⊔ 𝔪_R R[x_1, �
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 universe u v
 
@@ -850,3 +851,4 @@ theorem isLocalizationOfQuotientMap_iff {B S : Type*} [CommRing B] [CommRing S]
         g = f.comp (Ideal.Quotient.mk I) ∧
           (letI : Algebra (B ⧸ I) S := f.toAlgebra; IsLocalization T S) :=
   Iff.rfl
+end Stacks

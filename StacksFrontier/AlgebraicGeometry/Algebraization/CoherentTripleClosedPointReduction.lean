@@ -139,7 +139,7 @@ public theorem isClosed_singleton_closedPoint_closedFibre :
 point**, the subobject the induction step of [Stacks, Tag 0F27] divides out. -/
 public abbrev CoherentTriple.closedPointSubmodule (T : CoherentTriple A f) :
     _root_.SheafOfModules.Submodule T.F₀ :=
-  Scheme.Modules.supportedSectionsSubmodule
+  AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule
     ({IsLocalRing.closedPoint (A ⧸ Ideal.span {f})} : Set (closedFibre A f)) T.F₀
 
 /-- The sections supported at the closed point form a quasi-coherent submodule, by
@@ -156,7 +156,7 @@ public theorem CoherentTriple.isQuasicoherent_closedPointSubmodule (T : Coherent
 /-- The sections supported at the closed point form a coherent submodule, being a quasi-coherent
 submodule of a coherent module on a locally Noetherian scheme ([Stacks, Tag 01Y1]). -/
 public theorem CoherentTriple.isCoherent_closedPointSubmodule (T : CoherentTriple A f) :
-    T.closedPointSubmodule.toSheafOfModules.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent T.closedPointSubmodule.toSheafOfModules) := by
   have := T.coherent_F₀
   have := T.isQuasicoherent_closedPointSubmodule
   exact @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent
@@ -207,7 +207,7 @@ public def CoherentTriple.closedPointTriple (hf : f ∈ maximalIdeal A) (T : Coh
   F₀ := T.closedPointSubmodule.toSheafOfModules
   coherent_F := by
     have := T.coherent_F
-    exact _root_.SheafOfModules.cokernel_isCoherent (𝟙 T.F)
+    exact SheafOfModules.cokernel_isCoherent (𝟙 T.F)
   coherent_F₀ := T.isCoherent_closedPointSubmodule
   torsionFree := isFTorsionFree_of_isZero A f (isZero_cokernel_of_epi (𝟙 T.F))
   alpha := (isZero_obj_of_isZero _ (isZero_cokernel_of_epi (𝟙 T.F))).iso
@@ -245,7 +245,7 @@ public def CoherentTriple.quotientTriple (hf : f ∈ maximalIdeal A) (T : Cohere
   coherent_F₀ := by
     have := T.isCoherent_closedPointSubmodule
     have := T.coherent_F₀
-    exact _root_.SheafOfModules.cokernel_isCoherent T.closedPointSubmodule.ι
+    exact SheafOfModules.cokernel_isCoherent T.closedPointSubmodule.ι
   torsionFree := T.torsionFree
   alpha := T.alpha ≪≫ T.quotientPullbackIso hf
 
@@ -283,7 +283,7 @@ public theorem CoherentTriple.shortExact_closedPointReduction (hf : f ∈ maxima
            zero_closedFibre := cokernel.condition _
            punctured := ShortComplex.ShortExact.mk' ?_ ⟨fun g h _ => hZ.eq_of_tgt g h⟩
              (inferInstanceAs (Epi (𝟙 T.F)))
-           closedFibre := ShortComplex.shortExact_mk_cokernel_π T.closedPointSubmodule.ι }
+           closedFibre := CategoryTheory.ShortComplex.shortExact_mk_cokernel_π T.closedPointSubmodule.ι }
   exact (ShortComplex.exact_iff_mono _ (hZ.eq_of_src _ _)).2 (inferInstanceAs (Mono (𝟙 T.F)))
 
 /-- **The opening reduction of the induction step of [Stacks, Tag 0F27], as the existence

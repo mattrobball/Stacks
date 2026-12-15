@@ -30,7 +30,7 @@ together force `L_p` to be trivial.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.AlgebraicGeometry.ProperFlatGlobalSections AlgebraicGeometry.DescentLocusComparison
+open Stacks.AlgebraicGeometry.ProperFlatGlobalSections _root_.Stacks.AlgebraicGeometry.DescentLocusComparison
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk grpGerm grpStalk ringGerm)
 
 universe u
@@ -47,7 +47,7 @@ semicontinuity of `h⁰` ([Stacks, Tag 0BDN]) in the form needed here, obtained 
 of `M`, which is a perfect complex of flat modules computing `RΓ` after every base change. -/
 theorem exists_away_subsingleton_sections {A : Type u} [CommRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [IsProper f] [LocallyOfFinitePresentation f]
-    (M : X.Modules) [M.IsFinitePresentation] (hM : IsFlatOver f.toLRSHom.toShHom M)
+    (M : X.Modules) [M.IsFinitePresentation] (hM : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom M)
     (p : Ideal A) [p.IsPrime] {X₀ : Scheme.{u}} {g₀ : X₀ ⟶ X}
     {f₀ : X₀ ⟶ Spec (.of p.ResidueField)}
     (hsq₀ : IsPullback g₀ f₀ f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))
@@ -96,7 +96,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 trivialize `L ⊗ N` on an integral locally noetherian scheme `Y`, with `L` and `N` invertible.
 Nonzero global sections `m` of `L` and `n` of `N` have nonzero germs at the generic point, whose
 stalks are lines over the function field; their product is therefore nonzero there. -/
-theorem tensorPairing_ne_zero_of_isIntegral {Y : Scheme.{u}} [IsIntegral Y]
+theorem tensorPairing_ne_zero_of_isIntegral {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] {L N : Y.Modules}
     [Stacks.Ample.IsInvertibleModule Y L] [Stacks.Ample.IsInvertibleModule Y N]
     (ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -127,7 +127,7 @@ fibre is trivial.** Let `g : Y ⟶ X` with `Y` integral, locally noetherian, wit
 the pullbacks of `L` and of `L^{⊗ -1}` both have nonzero global sections, their product is a
 nonzero constant, hence a unit, and a section pairing to a unit trivializes `g^* L`. -/
 theorem nonempty_iso_unit_of_ne_zero_of_ne_zero {K : Type u} [Field K] {X Y : Scheme.{u}}
-    [IsIntegral Y] [IsLocallyNoetherian Y] {π : Y ⟶ Spec (.of K)}
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {π : Y ⟶ Spec (.of K)}
     (hΓ : Function.Bijective (Stacks.Cech.globalRingHom π).hom) (g : Y ⟶ X) (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {m : Γ((Scheme.Modules.pullback g).obj L, ⊤)}
@@ -173,9 +173,9 @@ variable {A : Type u} [CommRing A] {P : Scheme.{u}} (h : P ⟶ Spec (.of A))
 noetherian, and has `Γ(𝒪) = κ`. -/
 theorem fibre_isIntegral_and [IsProper h] [Flat h] [LocallyOfFinitePresentation h]
     [GeometricallyIntegral h] (q : Ideal A) [q.IsPrime] :
-    IsIntegral (pullback h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))) ∧
+    AlgebraicGeometry.IsIntegral (Limits.pullback h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))) ∧
       IsLocallyNoetherian
-        (pullback h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))) ∧
+        (Limits.pullback h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))) ∧
       Function.Bijective (Stacks.Cech.globalRingHom
         (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).hom :=
   ⟨GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd h _),
@@ -199,12 +199,12 @@ theorem nonempty_iso_unit_fibre_of_forall_away [IsProper h] [Flat h]
       Nonempty ((Scheme.Modules.pullback
         (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).obj L ≅
           _root_.SheafOfModules.unit
-            (pullback h
+            (Limits.pullback h
               (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))).ringCatSheaf)) :
     Nonempty ((Scheme.Modules.pullback
       (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).obj L ≅
         _root_.SheafOfModules.unit
-          (pullback h
+          (Limits.pullback h
             (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).ringCatSheaf) := by
   classical
   have hLag : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L :=
@@ -219,14 +219,14 @@ theorem nonempty_iso_unit_fibre_of_forall_away [IsProper h] [Flat h]
   have : N.IsFinitePresentation :=
     Stacks.SheafOfModules.isFinitePresentation_of_isInvertible_ringedSpace P.toRingedSpace N
       inferInstance
-  have hLf : IsFlatOver h.toLRSHom.toShHom L := isFlatOver_of_isInvertible h L
-  have hNf : IsFlatOver h.toLRSHom.toShHom N := isFlatOver_of_isInvertible h N
+  have hLf : AlgebraicGeometry.IsFlatOver h.toLRSHom.toShHom L := isFlatOver_of_isInvertible h L
+  have hNf : AlgebraicGeometry.IsFlatOver h.toLRSHom.toShHom N := isFlatOver_of_isInvertible h N
   -- on the fibres over the nearby primes both modules have nonzero sections
   have hnear : ∀ (q : Ideal A) [q.IsPrime],
       Nonempty ((Scheme.Modules.pullback
         (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).obj L ≅
           _root_.SheafOfModules.unit
-            (pullback h
+            (Limits.pullback h
               (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))).ringCatSheaf) →
       ¬ Subsingleton Γ((Scheme.Modules.pullback
         (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).obj L, ⊤) ∧
@@ -236,7 +236,7 @@ theorem nonempty_iso_unit_fibre_of_forall_away [IsProper h] [Flat h]
     intro q _ ⟨e⟩
     obtain ⟨-, -, hΓ⟩ := fibre_isIntegral_and h q
     have hΓ' := bijective_baseRingHom_of_eq_top _ rfl hΓ
-    have hnt : Nontrivial Γ(pullback h
+    have hnt : Nontrivial Γ(Limits.pullback h
         (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))), ⊤) := by
       refine ⟨⟨1, 0, fun h10 => one_ne_zero (hΓ.1 ?_)⟩⟩
       rw [map_one, map_zero]
@@ -252,11 +252,11 @@ theorem nonempty_iso_unit_fibre_of_forall_away [IsProper h] [Flat h]
         TensorProduct.tmul_zero, map_zero] at hmn
       exact zero_ne_one hmn
   -- semicontinuity at `p`
-  have hfar : ∀ (M : P.Modules) [M.IsFinitePresentation], IsFlatOver h.toLRSHom.toShHom M →
+  have hfar : ∀ (M : P.Modules) [M.IsFinitePresentation], AlgebraicGeometry.IsFlatOver h.toLRSHom.toShHom M →
       (∀ (q : Ideal A) [q.IsPrime],
         Nonempty ((Scheme.Modules.pullback
           (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).obj L ≅
-            _root_.SheafOfModules.unit (pullback h
+            _root_.SheafOfModules.unit (Limits.pullback h
               (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField)))).ringCatSheaf) →
         ¬ Subsingleton Γ((Scheme.Modules.pullback
           (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap A q.ResidueField))))).obj M,

@@ -107,7 +107,7 @@ argument would silently elaborate at that model and the statements would say not
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open StacksDraft.DerivedModel
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe w z u
 
@@ -284,7 +284,7 @@ theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_qcqs
         ((@derivedPushforward X Y f hX hY).obj K.obj)).IsQuasicoherent) :
     (@quasiCoherentDerivedPushforward X Y f hX hY hpush).IsLeftAdjoint :=
   isLeftAdjoint_quasiCoherentDerivedPushforward_of_model f
-    (Scheme.Modules.hasDerivedCategory X) (Scheme.Modules.hasDerivedCategory Y) hX hY
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) hX hY
     (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs f) hpush
     (Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs f)
 

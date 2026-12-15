@@ -38,6 +38,7 @@ The symbol `{-1}` is singled out as `milnorKNegOne k`. It is killed by `2` and i
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 variable {k : Type u} [Field k]
@@ -228,3 +229,4 @@ theorem milnorKNegOne_mul_comm (x : MilnorKRing k) :
       rw [map_mul, ← mul_assoc, ha, mul_assoc, hb, ← mul_assoc]
   | add a b ha hb =>
       rw [map_add, mul_add, add_mul, ha, hb]
+end Stacks

@@ -46,17 +46,19 @@ an étale map is open.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A weighting has locally constant weighted fibre sum on a finite open piece of an étale base
 change. -/
-private lemma isLocallyConstant_fiberSum_of_isFinite_opens {X Y Z : Scheme.{u}} {f : X ⟶ Y}
-    {w : X → ℤ} (hw : IsWeighting f w) (g : Z ⟶ Y) [Etale g] (V : (pullback f g).Opens)
-    (hfin : IsFinite (V.ι ≫ pullback.snd f g)) :
+private lemma isLocallyConstant_fiberSum_of_isFinite_opens {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    {w : X → ℤ} (hw : IsWeighting f w) (g : Z ⟶ Y) [AlgebraicGeometry.Etale g] (V : (pullback f g).Opens)
+    (hfin : AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd f g)) :
     IsLocallyConstant (separableDegreeWeightedFiberSum (V.ι ≫ pullback.snd f g)
       (w ∘ (V.ι ≫ pullback.fst f g))) := by
   have hcomm : (V.ι ≫ pullback.fst f g) ≫ f = (V.ι ≫ pullback.snd f g) ≫ g := by
@@ -70,14 +72,14 @@ private lemma isLocallyConstant_fiberSum_of_isFinite_opens {X Y Z : Scheme.{u}} 
 
 /-- Every point of the source of a locally quasi-finite morphism with a positive weighting has
 an open neighbourhood on which the weighting is bounded by its value at that point. -/
-private lemma exists_isOpen_weight_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (w : X → ℤ)
+private lemma exists_isOpen_weight_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (w : X → ℤ)
     (hw : IsWeighting f w) (hpos : ∀ x, 0 < w x) (x : X) :
     ∃ N : Set X, IsOpen N ∧ x ∈ N ∧ ∀ z ∈ N, w z ≤ w x := by
   classical
   obtain ⟨U, m, D, a, hdata, hcover⟩ := exists_finite_opens_chart_at_point f x
   obtain ⟨p, hpf, hpu⟩ :=
-    Scheme.Pullback.exists_preimage_pullback x U.point U.map_point.symm
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x U.point U.map_point.symm
   obtain ⟨j₀, hj₀⟩ := hcover p hpu hpf
   let V := D j₀
   let fst : pullback f U.toBase ⟶ X := pullback.fst f U.toBase
@@ -85,7 +87,7 @@ private lemma exists_isOpen_weight_le {X Y : Scheme.{u}} (f : X ⟶ Y)
   let g := V.ι ≫ π
   let j := V.ι ≫ fst
   obtain ⟨hfinite, hfiber, hsource, ⟨ha, hpure⟩⟩ := hdata j₀
-  have : IsFinite g := hfinite
+  have : AlgebraicGeometry.IsFinite g := hfinite
   have hax : j (a j₀) = x := hsource
   have hcenter : separableDegreeWeightedFiberSum g (w ∘ j) U.point = w x := by
     rw [separableDegreeWeightedFiberSum_eq_of_fiber_singleton g (w ∘ j) U.point (a j₀)
@@ -109,8 +111,8 @@ private lemma exists_isOpen_weight_le {X Y : Scheme.{u}} (f : X ⟶ Y)
 upper semicontinuous on its source. -/
 @[stacks 0F3I]
 theorem IsWeighting.upperSemicontinuous
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] {w : X → ℤ}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyQuasiFinite f] {w : X → ℤ}
     (hw : IsWeighting f w) (hpos : ∀ x, 0 < w x) :
     UpperSemicontinuous w := by
   rw [upperSemicontinuous_iff_isOpen_preimage]
@@ -123,8 +125,8 @@ theorem IsWeighting.upperSemicontinuous
 separated, locally quasi-finite morphism with finite fibres is lower semicontinuous. -/
 @[stacks 0F3J, ega "IV 18.2.8" "semicontinuity of n(y)"]
 theorem lowerSemicontinuous_separableDegreeWeightedFiberSum
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f]
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfinite : ∀ y, (f ⁻¹' {y}).Finite) (w : X → ℤ)
     (hw : IsWeighting f w) (hpos : ∀ x, 0 < w x) :
     LowerSemicontinuous (separableDegreeWeightedFiberSum f w) := by
@@ -205,3 +207,4 @@ theorem lowerSemicontinuous_separableDegreeWeightedFiberSum
     _ = separableDegreeWeightedFiberSum f w (U.toBase u) := (hbasechange u).symm
 
 end AlgebraicGeometry
+end Stacks

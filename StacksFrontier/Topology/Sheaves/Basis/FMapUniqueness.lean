@@ -49,6 +49,7 @@ extends uniquely to a sheaf morphism `G ⟶ f_*F` (i.e. an `f`-map `G ⟶ F`).
 
 @[expose] public section
 
+namespace Stacks
 universe v w u
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -95,3 +96,4 @@ theorem fMap_basis_unique_extension
   refine CategoryTheory.Sheaf.hom_ext <|
     TopCat.Sheaf.hom_ext G.obj F' hB fun i => ?_
   exact (hψ i).trans (TopCat.Sheaf.extend_hom_app G.obj F' hB φ i).symm
+end Stacks

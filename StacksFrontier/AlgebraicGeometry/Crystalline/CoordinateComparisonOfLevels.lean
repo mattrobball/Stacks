@@ -31,6 +31,7 @@ off the Taylor expansion, the sign coming from `ξ_c = x_c ⊗ 1 - 1 ⊗ x_c ↦
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w uI
 
@@ -144,3 +145,5 @@ end Expansion
 end Crystalline
 
 end
+end
+end Stacks

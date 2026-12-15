@@ -46,7 +46,8 @@ As in Situation 0DIB the derived categories are taken at the standard model.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -54,6 +55,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : DerivedExistenceSituation.{u})
 
@@ -79,3 +81,4 @@ theorem exists_isPseudoCoherent_derivedPullback_iso :
     S.limitProjection_comp_towerTransition S.isIso_restrictionMap
 
 end AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+end Stacks

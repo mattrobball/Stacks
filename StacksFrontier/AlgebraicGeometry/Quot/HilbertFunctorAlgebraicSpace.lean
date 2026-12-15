@@ -69,15 +69,17 @@ the same morphism, which is the source's argument and applies verbatim to the in
 * [Stacks Project, Tag 0CZY](https://stacks.math.columbia.edu/tag/0CZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A model of the Hilbert presheaf built from a model of the Quot presheaf has the same
 morphism to the base.** The two models share their presheaf, and the morphism to the base is read
@@ -129,3 +131,4 @@ theorem exists_hilbertPresheafModel_isAlgebraicSpace {X : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,7 +31,7 @@ definitionally.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
 
 universe u

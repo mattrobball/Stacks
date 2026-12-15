@@ -54,6 +54,7 @@ extension of `k`" means a ring isomorphism `σ : ResidueField R' ≃+* K` with
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open IsLocalRing
@@ -1313,3 +1314,4 @@ noncomputable def freeRingColimEquivDirectLimit [IsDirected ι (· ≤ ·)] [Non
     rw [freeRingColimLift_apply_of, Ring.DirectLimit.lift_of]
 
 end FreeRingColim
+end Stacks

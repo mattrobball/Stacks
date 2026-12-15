@@ -56,15 +56,17 @@ the functor is an equivalence of categories.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Bicategory Opposite
 
 /-! ### Descent data whose transition morphism is given as an isomorphism -/
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-open LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 universe w₃ w₄ w₁ w₂
 
@@ -82,6 +84,7 @@ instance isIso_pullHom {X₁ X₂ : C} {M₁ : F.obj (.mk (op X₁))} {M₂ : F.
     by simp [pullHom, ← reassoc_of% Cat.Hom₂.comp_app, ← Cat.Hom₂.comp_app]⟩
 
 namespace DescentData'
+open scoped _root_.CategoryTheory.Pseudofunctor.DescentData'
 
 universe w₅
 
@@ -96,7 +99,7 @@ variable {ι : Type w₅} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
 theorem isIso_pullHom' (hiso : ∀ i j, IsIso (hom i j)) ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q := by cat_disch)
     (hf₂ : f₂ ≫ f i₂ = q := by cat_disch) :
-    IsIso (pullHom' hom q f₁ f₂ hf₁ hf₂) :=
+    IsIso (Pseudofunctor.DescentData'.pullHom' hom q f₁ f₂ hf₁ hf₂) :=
   have := hiso i₁ i₂
   isIso_pullHom (hom i₁ i₂) _ _ _ _ _
 
@@ -104,14 +107,14 @@ theorem isIso_pullHom' (hiso : ∀ i j, IsIso (hom i j)) ⦃Y : C⦄ (q : Y ⟶ 
 satisfying the cocycle condition restricts to the identity on the diagonal. -/
 theorem pullHom'_hom_self_of_isIso (hiso : ∀ i j, IsIso (hom i j))
     (hom_comp : ∀ i₁ i₂ i₃ : ι,
-      pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₂ ≫
-        pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂ (sq₃ i₁ i₂ i₃).p₃ =
-        pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₃)
-    (i : ι) : pullHom' hom (f i) (𝟙 (X i)) (𝟙 (X i)) = 𝟙 _ := by
+      Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₂ ≫
+        Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂ (sq₃ i₁ i₂ i₃).p₃ =
+        Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₃)
+    (i : ι) : Pseudofunctor.DescentData'.pullHom' hom (f i) (𝟙 (X i)) (𝟙 (X i)) = 𝟙 _ := by
   have := isIso_pullHom' hom hiso (f i) (𝟙 (X i)) (𝟙 (X i))
-  have h := comp_pullHom'' hom hom_comp (f i) (𝟙 (X i)) (𝟙 (X i)) (𝟙 (X i))
+  have h := Pseudofunctor.DescentData'.comp_pullHom'' hom hom_comp (f i) (𝟙 (X i)) (𝟙 (X i)) (𝟙 (X i))
     (by simp) (by simp) (by simp)
-  rw [← cancel_mono (pullHom' hom (f i) (𝟙 (X i)) (𝟙 (X i))), h]
+  rw [← cancel_mono (Pseudofunctor.DescentData'.pullHom' hom (f i) (𝟙 (X i)) (𝟙 (X i))), h]
   exact (Category.id_comp _).symm
 
 /-- **Descent data in the shape the Stacks Project uses**: a family of objects together with
@@ -119,9 +122,9 @@ transition *isomorphisms* satisfying the cocycle condition. The normalisation al
 diagonal that `CategoryTheory.Pseudofunctor.DescentData'` asks for in addition is automatic. -/
 noncomputable def mk' (hiso : ∀ i j, IsIso (hom i j))
     (hom_comp : ∀ i₁ i₂ i₃ : ι,
-      pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₂ ≫
-        pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂ (sq₃ i₁ i₂ i₃).p₃ =
-        pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₃) :
+      Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₂ ≫
+        Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂ (sq₃ i₁ i₂ i₃).p₃ =
+        Pseudofunctor.DescentData'.pullHom' hom (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁ (sq₃ i₁ i₂ i₃).p₃) :
     F.DescentData' sq sq₃ where
   obj := obj
   hom := hom
@@ -150,8 +153,9 @@ end CategoryTheory.Pseudofunctor
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-- **The pullback of the sheaf system is the small étale inverse image.** The one-morphism
@@ -266,3 +270,4 @@ end
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

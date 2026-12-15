@@ -36,13 +36,15 @@ irreducible; its derivative `2X - 1` is nonzero in every characteristic (its con
 * [Stacks Project, Tag 0CDK](https://stacks.math.columbia.edu/tag/0CDK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Polynomial
+open _root_.Polynomial
 
 universe u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- For a uniformizer `π` of `R`, the polynomial `X² - X - π⁻¹` has no root in the fraction
 field `K`. -/
@@ -113,3 +115,4 @@ theorem exists_finiteDimensional_isSeparable_finrank_eq_two (R : Type u) (K : Ty
 end IsDiscreteValuationRing
 
 end
+end Stacks

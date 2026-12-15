@@ -27,6 +27,7 @@ dimension, that is, any two irreducible components have equal `topologicalKrullD
 
 @[expose] public section
 
+namespace Stacks
 /-- A topological space `X` is *equidimensional* if every irreducible component of `X` has the same
 dimension, i.e. the same topological Krull dimension as a subspace. -/
 @[stacks 0058, ega "0 14.1.3"]
@@ -62,3 +63,4 @@ theorem IsPreirreducible.equidimensional {X : Type*} [TopologicalSpace X] {s : S
     (hs : IsPreirreducible s) : TopologicalSpace.Equidimensional s :=
   have := Subtype.preirreducibleSpace hs
   .of_preirreducibleSpace s
+end Stacks

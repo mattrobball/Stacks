@@ -168,9 +168,10 @@ the sheaves of `Λ`-modules are taken at `ModuleSheaf.{u, u + 1, u}` with `Λ : 
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -242,6 +243,7 @@ public theorem NatTrans.mapDerivedCategory_whiskerLeft
 end CategoryTheory
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v t r
 
@@ -361,7 +363,7 @@ end ModPullback
 section FShriekMod
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The `Λ`-linear direct image with compact support has a right adjoint: it preserves all
 colimits, forgetting the module structure both preserving and reflecting them and `f_!`
@@ -384,7 +386,7 @@ end FShriekMod
 section ModuleTrace
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (modPull : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B X Λ)
   (hpull : modPull ⋙ forgetModuleSheaf.{u, v, r} B X Λ ≅
     forgetModuleSheaf.{u, v, r} B Y Λ ⋙ abPullback.{u, max v r} B f)
@@ -530,7 +532,7 @@ end ModuleTrace
 section Derived
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (modPull : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B X Λ)
   (hpull : modPull ⋙ forgetModuleSheaf.{u, v, r} B X Λ ≅
     forgetModuleSheaf.{u, v, r} B Y Λ ⋙ abPullback.{u, max v r} B f)
@@ -551,7 +553,7 @@ map `Tr_{f, w, K} : f_! f^{-1}K ⟶ K`. -/
 public def derivedWeightedTrace :
     modPull.mapDerivedCategory ⋙ (fShriekMod.{u, v, r} B Λ f).mapDerivedCategory ⟶
       𝟭 (DerivedCategory (ModuleSheaf.{u, v, r} B Y Λ)) :=
-  NatTrans.mapDerivedCategoryCompToId modPull (fShriekMod.{u, v, r} B Λ f)
+  CategoryTheory.NatTrans.mapDerivedCategoryCompToId modPull (fShriekMod.{u, v, r} B Λ f)
     (weightedTraceModNatTrans.{u, v, r} B Λ f modPull hpull w τ hτ)
 
 /-- **Functoriality of the derived trace in the object of `D(Y_étale, Λ)`**, which is part of
@@ -595,7 +597,7 @@ public theorem derivedWeightedTrace_app_Q
                 (ComplexShape.up ℤ)).app P) ≫
             (𝟭 (ModuleSheaf.{u, v, r} B Y Λ)).mapDerivedCategoryFactors.inv.app P) ≫
           (Functor.mapDerivedCategoryIdIso _).hom.app (DerivedCategory.Q.obj P) :=
-  NatTrans.mapDerivedCategoryCompToId_app_Q modPull (fShriekMod.{u, v, r} B Λ f) _ P
+  CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q modPull (fShriekMod.{u, v, r} B Λ f) _ P
 
 end Derived
 
@@ -608,8 +610,8 @@ attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y X' Y' : B.Scheme}
   (f' : X' ⟶ Y') (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
   (modPullF : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B X Λ)
   (modPullF' : ModuleSheaf.{u, v, r} B Y' Λ ⥤ ModuleSheaf.{u, v, r} B X' Λ)
   (modPullG : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B Y' Λ)
@@ -655,7 +657,7 @@ public theorem derivedWeightedTrace_baseChange
             bcMod epsMod).hom ≫
         NatTrans.mapDerivedCategory (Functor.whiskerLeft modPullG trF') =
       NatTrans.mapDerivedCategory (Functor.whiskerRight trF modPullG) := by
-  rw [← NatTrans.mapDerivedCategory_comp, hbc]
+  rw [← CategoryTheory.NatTrans.mapDerivedCategory_comp, hbc]
 
 omit [modPullP.Additive] [PreservesFiniteLimits modPullP] [PreservesFiniteColimits modPullP]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, v, r} B X Λ)]
@@ -687,9 +689,9 @@ public theorem derivedWeightedTrace_baseChange_whisker
           modPullG.mapDerivedCategory ≫
         (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
           (𝟭 (ModuleSheaf.{u, v, r} B Y Λ)) modPullG).inv := by
-  have hL := NatTrans.mapDerivedCategory_whiskerLeft modPullG
+  have hL := CategoryTheory.NatTrans.mapDerivedCategory_whiskerLeft modPullG
     (modPullF' ⋙ fShriekMod.{u, v, r} B Λ f') (𝟭 (ModuleSheaf.{u, v, r} B Y' Λ)) trF'
-  have hR := NatTrans.mapDerivedCategory_whiskerRight
+  have hR := CategoryTheory.NatTrans.mapDerivedCategory_whiskerRight
     (modPullF ⋙ fShriekMod.{u, v, r} B Λ f) (𝟭 (ModuleSheaf.{u, v, r} B Y Λ)) trF modPullG
   rw [Iso.inv_comp_eq] at hL hR
   rw [← hL, ← hR]
@@ -707,8 +709,8 @@ attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
   (sq : IsPullback p f' f g)
   (modPullF : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B X Λ)
   (hpullF : modPullF ⋙ forgetModuleSheaf.{u, v, r} B X Λ ≅
@@ -848,9 +850,9 @@ end Tagged
 section Transport
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- Mutually inverse morphisms of abelian sheaves on `X` induce mutually inverse maps on the
 direct sum of the stalks over a geometric fibre of `f`. -/
 public theorem fiberStalksMap_comp_eq_id (s : GeometricPoint Y.obj)
@@ -950,8 +952,8 @@ section ModBaseChange
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
   (sq : IsPullback p f' f g)
   (modPullF : ModuleSheaf.{u, u + 1, u} B Y Λ ⥤ ModuleSheaf.{u, u + 1, u} B X Λ)
   (hpullF : modPullF ⋙ forgetModuleSheaf.{u, u + 1, u} B X Λ ≅
@@ -1223,3 +1225,4 @@ end AlgebraicGeometry.SmallEtale
 
 end
 
+end Stacks

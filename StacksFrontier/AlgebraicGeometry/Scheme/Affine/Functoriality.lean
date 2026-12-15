@@ -25,6 +25,7 @@ a module map is the localized map, and the same holds on global sections and on 
 * [Stacks Project, Tag 01HV](https://stacks.math.columbia.edu/tag/01HV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,16 +43,17 @@ add_to_stacks 01HV "tilde_exact"
 universe u
 
 namespace AlgebraicGeometry.tilde
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.tilde
 
 section Helpers
 
 open TopologicalSpace TopCat.Presheaf
 
-private noncomputable def schemeStalkMap {X : Scheme.{u}} {F G : X.Modules}
+private noncomputable def schemeStalkMap {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (α : F ⟶ G) (x : X) : F.presheaf.stalk x → G.presheaf.stalk x :=
   (TopCat.Presheaf.stalkFunctor Ab x).map α.mapPresheaf
 
-private theorem schemeStalkMap_ringSmul {X : Scheme.{u}} (F G : X.Modules)
+private theorem schemeStalkMap_ringSmul {X : AlgebraicGeometry.Scheme.{u}} (F G : X.Modules)
     (α : F ⟶ G) (x : X) (a : X.presheaf.stalk x) (m : F.presheaf.stalk x) :
     schemeStalkMap α x (a • m) = a • schemeStalkMap α x m := by
   obtain ⟨U, hxU, r, rfl⟩ := X.presheaf.exists_germ_eq a
@@ -80,52 +82,52 @@ private theorem schemeStalkMap_ringSmul {X : Scheme.{u}} (F G : X.Modules)
   rw [hG, hnat]
 
 private theorem schemeStalkMap_smul {R : CommRingCat.{u}} (M N : ModuleCat R)
-    (f : M ⟶ N) (x : PrimeSpectrum.Top (↑R)) (r : R)
-    (m : (tilde M).presheaf.stalk x) :
-    schemeStalkMap (tilde.map f) x (r • m) = r • schemeStalkMap (tilde.map f) x m := by
-  let : Module ((structurePresheafInCommRingCat (↑R)).stalk x)
-      ((tilde M).presheaf.stalk x) :=
-    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde M) x
-  let : Module ((structurePresheafInCommRingCat (↑R)).stalk x)
-      ((tilde N).presheaf.stalk x) :=
-    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde N) x
-  change schemeStalkMap (tilde.map f) x
-      (CommRingCat.Hom.hom (StructureSheaf.toStalk (↑R) x) r • m) =
-    CommRingCat.Hom.hom (StructureSheaf.toStalk (↑R) x) r • schemeStalkMap (tilde.map f) x m
-  exact schemeStalkMap_ringSmul (tilde M) (tilde N) (tilde.map f) x
-    (CommRingCat.Hom.hom (StructureSheaf.toStalk (↑R) x) r) m
+    (f : M ⟶ N) (x : AlgebraicGeometry.PrimeSpectrum.Top (↑R)) (r : R)
+    (m : (AlgebraicGeometry.tilde M).presheaf.stalk x) :
+    schemeStalkMap (AlgebraicGeometry.tilde.map f) x (r • m) = r • schemeStalkMap (AlgebraicGeometry.tilde.map f) x m := by
+  let : Module ((AlgebraicGeometry.structurePresheafInCommRingCat (↑R)).stalk x)
+      ((AlgebraicGeometry.tilde M).presheaf.stalk x) :=
+    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde M) x
+  let : Module ((AlgebraicGeometry.structurePresheafInCommRingCat (↑R)).stalk x)
+      ((AlgebraicGeometry.tilde N).presheaf.stalk x) :=
+    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde N) x
+  change schemeStalkMap (AlgebraicGeometry.tilde.map f) x
+      (CommRingCat.Hom.hom (AlgebraicGeometry.StructureSheaf.toStalk (↑R) x) r • m) =
+    CommRingCat.Hom.hom (AlgebraicGeometry.StructureSheaf.toStalk (↑R) x) r • schemeStalkMap (AlgebraicGeometry.tilde.map f) x m
+  exact schemeStalkMap_ringSmul (AlgebraicGeometry.tilde M) (AlgebraicGeometry.tilde N) (AlgebraicGeometry.tilde.map f) x
+    (CommRingCat.Hom.hom (AlgebraicGeometry.StructureSheaf.toStalk (↑R) x) r) m
 
 /-- The section of `M̃` over `⊤` attached to `y : M` is carried by `tilde.map f` to the section
 attached to `f y`. -/
 private theorem tildeTopSection_map {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
     (f : M ⟶ N) (y : M) :
-    (tilde.map f).app (⊤ : (Spec R).Opens)
-      (StructureSheaf.toOpenₗ (↑R) (↑M) (⊤ : Opens (PrimeSpectrum.Top ↑R)) y) =
-    StructureSheaf.toOpenₗ (↑R) (↑N) (⊤ : Opens (PrimeSpectrum.Top ↑R)) (f.hom y) :=
-  StructureSheaf.comapₗ_const (R := (↑R : Type u)) (S := (↑R : Type u))
+    (AlgebraicGeometry.tilde.map f).app (⊤ : (AlgebraicGeometry.Spec R).Opens)
+      (AlgebraicGeometry.StructureSheaf.toOpenₗ (↑R) (↑M) (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top ↑R)) y) =
+    AlgebraicGeometry.StructureSheaf.toOpenₗ (↑R) (↑N) (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top ↑R)) (f.hom y) :=
+  AlgebraicGeometry.StructureSheaf.comapₗ_const (R := (↑R : Type u)) (S := (↑R : Type u))
     (σ := RingHom.id (↑R : Type u)) (M := (↑M : Type u)) (N := (↑N : Type u))
-    (ModuleCat.Hom.hom f) (⊤ : Opens (PrimeSpectrum.Top ↑R))
-    (⊤ : Opens (PrimeSpectrum.Top ↑R)) (fun p hp => hp) y 1 (by simp)
+    (ModuleCat.Hom.hom f) (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top ↑R))
+    (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top ↑R)) (fun p hp => hp) y 1 (by simp)
 
 /-- The map induced on stalks by `tilde.map f` carries the canonical image of `y : M` to the
 canonical image of `f y`. -/
 private theorem tildeStalkMap_toStalk {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
-    (f : M ⟶ N) (x : PrimeSpectrum.Top R) (y : M) :
+    (f : M ⟶ N) (x : AlgebraicGeometry.PrimeSpectrum.Top R) (y : M) :
     ((TopCat.Presheaf.stalkFunctor Ab x).map
-      (Scheme.Modules.Hom.mapPresheaf (tilde.map f))) ((tilde.toStalk M x).hom y) =
-    (tilde.toStalk N x).hom (f.hom y) := by
+      (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map f))) ((AlgebraicGeometry.tilde.toStalk M x).hom y) =
+    (AlgebraicGeometry.tilde.toStalk N x).hom (f.hom y) := by
   have hgerm := TopCat.Presheaf.stalkFunctor_map_germ_apply
-    (C := Ab) (F := (tilde M).presheaf) (G := (tilde N).presheaf)
-    (⊤ : (Spec R).Opens) x (by trivial)
-    (Scheme.Modules.Hom.mapPresheaf (tilde.map f))
-    (StructureSheaf.toOpenₗ (↑R) (↑M) ⊤ y)
-  have hsection : (Scheme.Modules.Hom.mapPresheaf (tilde.map f)).app
-        (Opposite.op (⊤ : (Spec R).Opens))
-        (StructureSheaf.toOpenₗ (↑R) (↑M) ⊤ y) =
-      StructureSheaf.toOpenₗ (↑R) (↑N) ⊤ (f.hom y) :=
+    (C := Ab) (F := (AlgebraicGeometry.tilde M).presheaf) (G := (AlgebraicGeometry.tilde N).presheaf)
+    (⊤ : (AlgebraicGeometry.Spec R).Opens) x (by trivial)
+    (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map f))
+    (AlgebraicGeometry.StructureSheaf.toOpenₗ (↑R) (↑M) ⊤ y)
+  have hsection : (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map f)).app
+        (Opposite.op (⊤ : (AlgebraicGeometry.Spec R).Opens))
+        (AlgebraicGeometry.StructureSheaf.toOpenₗ (↑R) (↑M) ⊤ y) =
+      AlgebraicGeometry.StructureSheaf.toOpenₗ (↑R) (↑N) ⊤ (f.hom y) :=
     tildeTopSection_map f y
   exact hgerm.trans (congrArg
-    ((tilde N).presheaf.germ (⊤ : (Spec R).Opens) x (by trivial)) hsection)
+    ((AlgebraicGeometry.tilde N).presheaf.germ (⊤ : (AlgebraicGeometry.Spec R).Opens) x (by trivial)) hsection)
 
 /-- A linear map between localized modules that is compatible with a map `φ` on the unlocalized
 modules is the induced map `IsLocalizedModule.map`. -/
@@ -145,28 +147,28 @@ over a standard open induced by a module map is its localization. -/
 @[stacks 01HV "functorial_identifications"]
 theorem basicOpen_map {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
     (f : M ⟶ N) (a : R) (m : LocalizedModule.Away (R := R) a M) :
-    ((modulesSpecToSheaf.map (tilde.map f)).hom.app
+    ((AlgebraicGeometry.modulesSpecToSheaf.map (AlgebraicGeometry.tilde.map f)).hom.app
         (.op (PrimeSpectrum.basicOpen a)))
       ((IsLocalizedModule.iso (Submonoid.powers a)
-        (tilde.toOpen M (PrimeSpectrum.basicOpen a)).hom) m) =
+        (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen a)).hom) m) =
       (IsLocalizedModule.iso (Submonoid.powers a)
-        (tilde.toOpen N (PrimeSpectrum.basicOpen a)).hom)
+        (AlgebraicGeometry.tilde.toOpen N (PrimeSpectrum.basicOpen a)).hom)
         (IsLocalizedModule.map (Submonoid.powers a)
           (LocalizedModule.mkLinearMap (Submonoid.powers a) M)
           (LocalizedModule.mkLinearMap (Submonoid.powers a) N) f.hom m) := by
   let U := PrimeSpectrum.basicOpen a
   let S := Submonoid.powers a
-  let iM := IsLocalizedModule.iso S (tilde.toOpen M U).hom
-  let iN := IsLocalizedModule.iso S (tilde.toOpen N U).hom
-  let q := ((modulesSpecToSheaf.map (tilde.map f)).hom.app (.op U)).hom
+  let iM := IsLocalizedModule.iso S (AlgebraicGeometry.tilde.toOpen M U).hom
+  let iN := IsLocalizedModule.iso S (AlgebraicGeometry.tilde.toOpen N U).hom
+  let q := ((AlgebraicGeometry.modulesSpecToSheaf.map (AlgebraicGeometry.tilde.map f)).hom.app (.op U)).hom
   have hmaps := eq_map_of_comp_apply (S := S) (LocalizedModule.mkLinearMap S M)
     (LocalizedModule.mkLinearMap S N) f.hom (iN.symm.toLinearMap ∘ₗ q ∘ₗ iM.toLinearMap)
     (fun y => by
-      have hnat : q ((tilde.toOpen M U).hom y) = (tilde.toOpen N U).hom (f.hom y) :=
-        congrArg (fun g : M ⟶ _ => g.hom y) (tilde.toOpen_map_app f U)
-      have h1 : iM (LocalizedModule.mk y 1) = (tilde.toOpen M U).hom y :=
+      have hnat : q ((AlgebraicGeometry.tilde.toOpen M U).hom y) = (AlgebraicGeometry.tilde.toOpen N U).hom (f.hom y) :=
+        congrArg (fun g : M ⟶ _ => g.hom y) (AlgebraicGeometry.tilde.toOpen_map_app f U)
+      have h1 : iM (LocalizedModule.mk y 1) = (AlgebraicGeometry.tilde.toOpen M U).hom y :=
         IsLocalizedModule.iso_mk_one S _ y
-      have h2 : iN (LocalizedModule.mk (f.hom y) 1) = (tilde.toOpen N U).hom (f.hom y) :=
+      have h2 : iN (LocalizedModule.mk (f.hom y) 1) = (AlgebraicGeometry.tilde.toOpen N U).hom (f.hom y) :=
         IsLocalizedModule.iso_mk_one S _ _
       change iN.symm (q (iM (LocalizedModule.mk y 1))) = LocalizedModule.mk (f.hom y) 1
       rw [h1, hnat, ← h2, LinearEquiv.symm_apply_apply])
@@ -177,22 +179,23 @@ theorem basicOpen_map {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
 localization at a prime is natural in the module. -/
 @[stacks 01HV "functorial_identifications"]
 theorem toStalk_map {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
-    (f : M ⟶ N) (x : PrimeSpectrum.Top R)
-    (m : (tilde M).presheaf.stalk x) :
+    (f : M ⟶ N) (x : AlgebraicGeometry.PrimeSpectrum.Top R)
+    (m : (AlgebraicGeometry.tilde M).presheaf.stalk x) :
     ((TopCat.Presheaf.stalkFunctor Ab x).map
-      (Scheme.Modules.Hom.mapPresheaf (tilde.map f))) m =
+      (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map f))) m =
       IsLocalizedModule.map x.asIdeal.primeCompl
-        (tilde.toStalk M x).hom (tilde.toStalk N x).hom f.hom m := by
+        (AlgebraicGeometry.tilde.toStalk M x).hom (AlgebraicGeometry.tilde.toStalk N x).hom f.hom m := by
   let stalkMap := (TopCat.Presheaf.stalkFunctor Ab x).map
-    (Scheme.Modules.Hom.mapPresheaf (tilde.map f))
-  let lhs : (tilde M).presheaf.stalk x →ₗ[R] (tilde N).presheaf.stalk x := {
+    (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map f))
+  let lhs : (AlgebraicGeometry.tilde M).presheaf.stalk x →ₗ[R] (AlgebraicGeometry.tilde N).presheaf.stalk x := {
     toFun := stalkMap
     map_add' := by intros; exact stalkMap.hom.map_add _ _
     map_smul' := schemeStalkMap_smul M N f x }
   exact congrArg (fun g : _ →ₗ[R] _ => g m)
-    (eq_map_of_comp_apply (S := x.asIdeal.primeCompl) (tilde.toStalk M x).hom
-      (tilde.toStalk N x).hom f.hom lhs (tildeStalkMap_toStalk f x))
+    (eq_map_of_comp_apply (S := x.asIdeal.primeCompl) (AlgebraicGeometry.tilde.toStalk M x).hom
+      (AlgebraicGeometry.tilde.toStalk N x).hom f.hom lhs (tildeStalkMap_toStalk f x))
 
 end AlgebraicGeometry.tilde
 
 end
+end Stacks

@@ -298,7 +298,7 @@ theorem exists_noetherianModel {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g]
     (hdim : ∀ y : Y, topologicalKrullDim (g.fiber y) ≤ (d : WithBot ℕ∞))
     (G : X.Modules) [G.IsFinitePresentation] :
     ∃ (X₀ S₀ : Scheme.{u}) (g₀ : X₀ ⟶ S₀) (_ : IsProper g₀)
-      (_ : AlgebraicGeometry.FinitePresentation g₀) (_ : IsAffine S₀) (_ : IsNoetherian S₀),
+      (_ : AlgebraicGeometry.FinitePresentation g₀) (_ : IsAffine S₀) (_ : AlgebraicGeometry.IsNoetherian S₀),
       (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) ∧
         ∃ (G₀ : X₀.Modules) (_ : G₀.IsFinitePresentation) (u : Y ⟶ S₀) (p : X ⟶ X₀),
           IsPullback p g g₀ u ∧ Nonempty (G ≅ (Scheme.Modules.pullback p).obj G₀) := by
@@ -309,7 +309,7 @@ theorem exists_noetherianModel {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g]
   set D := DD.system
   set c := DD.limitCone
   have hc : IsLimit c := DD.isLimit
-  have hnoeth : ∀ i : Jᵒᵖ, IsNoetherian (D.obj i) := fun i => DD.noetherian i.unop
+  have hnoeth : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i => DD.noetherian i.unop
   have htraff : ∀ {i j : Jᵒᵖ} (t : i ⟶ j), IsAffineHom (D.map t) :=
     DD.transition_affine
   have hcpt : ∀ i : Jᵒᵖ, CompactSpace (D.obj i) := fun i => have := hnoeth i; inferInstance

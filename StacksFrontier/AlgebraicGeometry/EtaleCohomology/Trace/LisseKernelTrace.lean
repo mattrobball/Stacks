@@ -28,7 +28,7 @@ lisse sheaf.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.Frobenius
 
 open scoped Matrix
@@ -37,24 +37,24 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **An isogeny is bijective on rational stalks**: if `φ ≫ ψ` and `ψ ≫ φ` are multiplication by
 `ℓᴺ`, the map of rational stalks of `φ` has inverse `ℓ⁻ᴺ` times that of `ψ`. -/
 theorem LAdicSheaf.bijective_rationalStalkMap_of_isogeny {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     (φ : F ⟶ G) (ψ : G ⟶ F) (N : ℕ) (h₁ : φ ≫ ψ = (ℓ ^ N) • 𝟙 F)
-    (h₂ : ψ ≫ φ = (ℓ ^ N) • 𝟙 G) (s : GeometricPoint X.obj) :
+    (h₂ : ψ ≫ φ = (ℓ ^ N) • 𝟙 G) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     Function.Bijective (LAdicSheaf.rationalStalkMap φ s) := by
   have hc : ((ℓ ^ N : ℕ) : ℚ_[ℓ]) ≠ 0 :=
     Nat.cast_ne_zero.2 (pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero)
@@ -74,7 +74,7 @@ theorem LAdicSheaf.bijective_rationalStalkMap_of_isogeny {F G : LAdicSheaf.{u, u
 
 /-- The rational stalk of a sheaf with trivialised ℓ-adic stalk is `ℚ_ℓ^r`. -/
 def LAdicSheaf.LevelTrivialization.rationalStalkEquiv {F : LAdicSheaf.{u, u + 1} B X ℓ}
-    {s : GeometricPoint X.obj} {r : ℕ} (T : LAdicSheaf.LevelTrivialization F s r) :
+    {s : AlgebraicGeometry.GeometricPoint X.obj} {r : ℕ} (T : LAdicSheaf.LevelTrivialization F s r) :
     LAdicSheaf.rationalStalkLeft B X ℓ F s ≃ₗ[ℚ_[ℓ]] (Fin r → ℚ_[ℓ]) :=
   (T.stalkEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] _ _).trans
     (TensorProduct.piScalarRight ℤ_[ℓ] ℚ_[ℓ] ℚ_[ℓ] (Fin r))
@@ -82,7 +82,7 @@ def LAdicSheaf.LevelTrivialization.rationalStalkEquiv {F : LAdicSheaf.{u, u + 1}
 /-- A map of ℓ-adic stalks which is multiplication by an integral matrix `M` in trivialisations is
 multiplication by `M` over `ℚ_ℓ` on the rational stalks. -/
 theorem LAdicSheaf.LevelTrivialization.rationalStalkEquiv_rationalStalkMap
-    {F G : LAdicSheaf.{u, u + 1} B X ℓ} {s : GeometricPoint X.obj} {r r' : ℕ}
+    {F G : LAdicSheaf.{u, u + 1} B X ℓ} {s : AlgebraicGeometry.GeometricPoint X.obj} {r r' : ℕ}
     (T : LAdicSheaf.LevelTrivialization F s r) (T' : LAdicSheaf.LevelTrivialization G s r')
     (Φ : F ⟶ G) (M : Matrix (Fin r') (Fin r) ℤ_[ℓ])
     (hM : ∀ v, T'.stalkEquiv (LAdicSheaf.stalkMap Φ s v) = M *ᵥ T.stalkEquiv v)
@@ -133,7 +133,7 @@ theorem LAdicSheaf.exists_isLisse_trace_rationalStalkFrobenius_pow_eq_add
   · exact ⟨A, hA, fun y => (hne ⟨y⟩).elim⟩
   obtain ⟨y₀⟩ := hne
   set x := geometricPointAt X.obj y₀.val
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   obtain ⟨rA, ρA, hρA, φA, ψA, NA, hA₁, hA₂⟩ :=
     LAdicSheaf.exists_representationSheaf_isogeny_of_isLisse (B := B) (X := X) (ℓ := ℓ) (x := x)
       (F := A) (hF := hA)
@@ -144,9 +144,9 @@ theorem LAdicSheaf.exists_isLisse_trace_rationalStalkFrobenius_pow_eq_add
   obtain ⟨M, hM, hMst⟩ := exists_intertwiner_stalkEquiv_stalkMap B X x
     (continuous_integralModel ρA hρA) (continuous_integralModel ρF hρF) (Iso.refl _) Φ
   set TA := representationLevelTrivialization B X x (integralModel ρA hρA)
-    (continuous_integralModel ρA hρA) (Iso.refl (finiteEtaleFiberFunctor x))
+    (continuous_integralModel ρA hρA) (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))
   set TF := representationLevelTrivialization B X x (integralModel ρF hρF)
-    (continuous_integralModel ρF hρF) (Iso.refl (finiteEtaleFiberFunctor x))
+    (continuous_integralModel ρF hρF) (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))
   have hΦ : Function.Surjective (LAdicSheaf.rationalStalkMap Φ x) := by
     have hcomp : LAdicSheaf.rationalStalkMap Φ x = LAdicSheaf.rationalStalkMap φF x ∘ₗ
         LAdicSheaf.rationalStalkMap φ x ∘ₗ LAdicSheaf.rationalStalkMap ψA x := by
@@ -163,8 +163,8 @@ theorem LAdicSheaf.exists_isLisse_trace_rationalStalkFrobenius_pow_eq_add
       (TA.rationalStalkEquiv_rationalStalkMap TF Φ M hMst v).symm⟩
   set PA := (exists_conj_integral ρA hρA).choose
   set PF := (exists_conj_integral ρF hρF).choose
-  have hσ : ∀ {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
-      (hρ : Continuous ρ) (g : EtaleFundamentalGroup X.obj x),
+  have hσ : ∀ {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+      (hρ : Continuous ρ) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x),
       (integralModel ρ hρ g).val.map ((↑) : ℤ_[ℓ] → ℚ_[ℓ]) =
         (exists_conj_integral ρ hρ).choose⁻¹.val * (ρ g).val *
           (exists_conj_integral ρ hρ).choose.val := fun ρ hρ g => by

@@ -168,9 +168,9 @@ def groupHomologyCompactDualIso (i : ℕ) :
       (continuousGroupCohomologyFunctor.{u, v} G i).op ⋙ addCommGrpDual.{max u v} :=
   letI := HasDerivedCategory.standard (ContinuousGModule.{u, max u v} G)
   letI := HasDerivedCategory.standard AddCommGrpCat.{max u v}
-  (compactDualEquivalence.{u, max u v} G).leftDerivedCompRightDerivedPlusIsoOfAntiEquivalence
+  (CategoryTheory.Equivalence.leftDerivedCompRightDerivedPlusIsoOfAntiEquivalence (compactDualEquivalence.{u, max u v} G)
     (continuousGModuleInvariants.{u, max u v} G) (compactCoinvariantsFunctor.{u, max u v} G)
-    addCommGrpDual.{max u v} (compactDualCoinvariantsIso.{u, max u v} G) i
+    addCommGrpDual.{max u v}) (compactDualCoinvariantsIso.{u, max u v} G) i
 
 /-- The objectwise form of the trivial duality: `H_i(G, M^∧) ≅ Hⁱ(G, M)^∧` for a discrete
 `G`-module `M`. -/

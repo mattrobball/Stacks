@@ -154,8 +154,8 @@ public theorem support_idealOnOpen_withIdeal (hrad : J.radical = S.I.radical) :
 /-- Some positive power of `I𝒪_U` lies in `J𝒪_U`. -/
 public theorem exists_pow_idealOnOpen_le_withIdeal (hrad : J.radical = S.I.radical) :
     ∃ c : ℕ, 1 ≤ c ∧ idealOnOpen S ^ c ≤ idealOnOpen (S.withIdeal J (le_a_of_le_I S hJI)) := by
-  have : IsNoetherian S.U.toScheme := ⟨⟩
-  obtain ⟨c, -, hc, -, hcJ, -⟩ := Scheme.IdealSheafData.exists_pos_pow_le_and_pow_le_of_support_eq
+  have : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
+  obtain ⟨c, -, hc, -, hcJ, -⟩ := AlgebraicGeometry.Scheme.IdealSheafData.exists_pos_pow_le_and_pow_le_of_support_eq
     (support_idealOnOpen_withIdeal S hJI hrad).symm
   exact ⟨c, hc, hcJ⟩
 
@@ -168,7 +168,7 @@ variable (hrad : J.radical = S.I.radical) {c : ℕ}
 /-- The transfer of `(ℱₙ)` to `Coh(U, J𝒪_U)`. -/
 public abbrev transferToWithIdeal :
     Stacks.Coherent.CoherentAdicSystems (idealOnOpen (S.withIdeal J (le_a_of_le_I S hJI))) :=
-  haveI : IsNoetherian S.U.toScheme := ⟨⟩
+  haveI : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
   (Stacks.Coherent.transferFunctor (idealOnOpen S)
     (idealOnOpen (S.withIdeal J (le_a_of_le_I S hJI))) c hc).obj F
 
@@ -186,7 +186,7 @@ include hrad in
 theorem depthAddDistance_withIdeal (y : S.U.toScheme) (z' : (S.withIdeal J (le_a_of_le_I S hJI)).Y)
     (z : S.Y) (hz : S.Yι.base z = (S.withIdeal J (le_a_of_le_I S hJI)).Yι.base z')
     (p : PrimeSpectrum (completedLocalRing (idealOnOpen (S.withIdeal J (le_a_of_le_I S hJI))) y)) :
-    haveI : IsNoetherian S.U.toScheme := ⟨⟩
+    haveI : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
     depthAddDistance (S.withIdeal J (le_a_of_le_I S hJI)) (transferToWithIdeal S hJI hc F) y z' p =
         depthAddDistance S F y z
           (transferPrime hc (idealOnOpen_withIdeal_le S hJI) y p) ∧
@@ -194,7 +194,7 @@ theorem depthAddDistance_withIdeal (y : S.U.toScheme) (z' : (S.withIdeal J (le_a
           y z' p =
         depthAddDimAddDistance S F y z
           (transferPrime hc (idealOnOpen_withIdeal_le S hJI) y p) := by
-  have : IsNoetherian S.U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
   have hdist := AlgebraizationSituation.distanceToZ_withIdeal S J (le_a_of_le_I S hJI) hrad z' z
     hz.symm
   have hdepth := completedStalkDepth_transfer hc (idealOnOpen_withIdeal_le S hJI) F y p
@@ -211,7 +211,7 @@ public theorem satisfiesDepthInequalities_withIdeal {a b : ℤ}
     (h : SatisfiesDepthInequalities S F a b) :
     SatisfiesDepthInequalities (S.withIdeal J (le_a_of_le_I S hJI))
       (transferToWithIdeal S hJI hc F) a b := by
-  have : IsNoetherian S.U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
   intro y z' hyz' p hp
   obtain ⟨z, hz⟩ := AlgebraizationSituation.exists_Yι_eq_of_withIdeal S J (le_a_of_le_I S hJI)
     hrad z'
@@ -244,7 +244,7 @@ public theorem depthAddDimAddDistance_gt_withIdeal {b : ℤ}
           p.asIdeal →
         depthAddDimAddDistance (S.withIdeal J (le_a_of_le_I S hJI))
           (transferToWithIdeal S hJI hc F) y z p > (b : EInt) := by
-  have : IsNoetherian S.U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
   intro y z' hyz' p hp
   obtain ⟨z, hz⟩ := AlgebraizationSituation.exists_Yι_eq_of_withIdeal S J (le_a_of_le_I S hJI)
     hrad z'
@@ -267,7 +267,7 @@ public theorem extendsToX_of_withIdeal (hc1 : 1 ≤ c)
     (h : ExtendsToX (S.withIdeal J (le_a_of_le_I S hJI))
       (toKerSystem (S.withIdeal J (le_a_of_le_I S hJI)) (transferToWithIdeal S hJI hc F))) :
     ExtendsToX S (toKerSystem S F) := by
-  have : IsNoetherian S.U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
   obtain ⟨G, ⟨e⟩⟩ := h
   have e' : G.obj ⋙ Scheme.Modules.restrictFunctor S.U.ι ≅
       Stacks.Coherent.transferSystem (idealOnOpen (S.withIdeal J (le_a_of_le_I S hJI))) c F.obj :=

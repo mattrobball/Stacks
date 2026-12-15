@@ -38,21 +38,21 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (Λ : Type r) [Ring Λ] (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (Λ : Type r) [Ring Λ] (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
 
 /-- **The `Λ`-module stalk of the transport of an étale sheaf of `Λ`-modules is the abelian stalk
 of its underlying abelian sheaf.** Forgetting the `Λ`-structure commutes with colimits, and the
 abelian stalks in the two models agree (`AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb`). -/
-def etaleStalkForgetIsoSmallEtaleStalkAb (t : GeometricPoint X)
+def etaleStalkForgetIsoSmallEtaleStalkAb (t : AlgebraicGeometry.GeometricPoint X)
     (F : Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)) :
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).obj
-        (etaleStalk B X hX t
-          ((SmallEtale.sheafEquiv B X hX (ModuleCat.{u + 1} Λ)).inverse.obj F).obj) ≅
+        (AlgebraicGeometry.etaleStalk B X hX t
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX (ModuleCat.{u + 1} Λ)).inverse.obj F).obj) ≅
       (smallEtaleStalkAb t.hom).obj
         ((sheafCompose X.smallEtaleTopology
           (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj F) :=
   preservesColimitIso (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) _ ≪≫
-    etaleStalkIsoSmallEtaleStalkAb B hX t
+    AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb B hX t
       ((sheafCompose X.smallEtaleTopology
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj F)
 

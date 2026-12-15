@@ -26,21 +26,23 @@ with arbitrary base change.
 * [Stacks Project, Tag 0CSD](https://stacks.math.columbia.edu/tag/0CSD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
-open AlgebraicGeometry.ProperFlatBaseChange (singleDegreeComplex)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatBaseChange (singleDegreeComplex)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The unit constraint `E ⊗^L_{𝒪_X} 𝒪_X ≅ E`** of [Stacks, Tag 0FPT], with `𝒪_X` the complex
 `𝒪_X` in degree zero. -/
@@ -55,8 +57,8 @@ private def derivedTensorStructureComplexIso (E : DerivedCategory X.Modules) :
 /-- **The pseudo-coherence half of [Stacks, Tag 0CSD].** If `f : X ⟶ S` is flat, proper and of
 finite presentation and `E ∈ D(𝒪_X)` is pseudo-coherent, then `Rf_*E` is pseudo-coherent: this is
 [Stacks, Tag 0CSC] at `𝒢^• = 𝒪_X` in degree zero, followed by the unit constraint. -/
-theorem isPseudoCoherent_derivedPushforward_of_flat_of_isProper [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f]
+theorem isPseudoCoherent_derivedPushforward_of_flat_of_isProper [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj E) :=
@@ -74,12 +76,12 @@ presentation and let `E ∈ D(𝒪_X)` be pseudo-coherent. Then `Rf_*E` is a pse
 `X' = X ×_S S'` the base change map `Lg^*Rf_*E ⟶ Rf'_*L(g')^*E` of [Stacks, Tag 08HY] is an
 isomorphism. -/
 @[stacks 0CSD]
-theorem isPseudoCoherent_derivedPushforward_and_isIso_derivedBaseChangeMap [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f]
+theorem isPseudoCoherent_derivedPushforward_and_isIso_derivedBaseChangeMap [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).obj E) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g),
         IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
           g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w) E) :=
@@ -90,3 +92,4 @@ theorem isPseudoCoherent_derivedPushforward_and_isIso_derivedBaseChangeMap [Flat
 end AlgebraicGeometry
 
 end
+end Stacks

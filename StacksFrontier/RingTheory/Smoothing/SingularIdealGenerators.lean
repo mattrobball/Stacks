@@ -66,8 +66,8 @@ variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
 
 /-- An algebra of finite presentation admits a presentation: a polynomial ring in finitely many
 variables modulo a finite family of relations. -/
-theorem nonempty_of_finitePresentation [Algebra.FinitePresentation R A] :
-    Nonempty (Presentation R A) := by
+theorem _root_.Stacks.Presentation.nonempty_of_finitePresentation [Algebra.FinitePresentation R A] :
+    Nonempty (Stacks.Presentation R A) := by
   classical
   obtain ⟨n, φ, hsurj, hfg⟩ := ‹Algebra.FinitePresentation R A›.out
   obtain ⟨s, hs⟩ := hfg
@@ -85,23 +85,23 @@ theorem nonempty_of_finitePresentation [Algebra.FinitePresentation R A] :
       (Ideal.quotientEquivAlgOfEq R hker)⟩⟩
 
 /-- `lift` is multiplicative. -/
-theorem lift_mul (P : Presentation R A) (p q : MvPolynomial (Fin P.n) R) :
+theorem _root_.Stacks.Presentation.lift_mul (P : Stacks.Presentation R A) (p q : MvPolynomial (Fin P.n) R) :
     P.lift (p * q) = P.lift p * P.lift q := by
-  simp only [Presentation.lift, map_mul]
+  simp only [Stacks.Presentation.lift, map_mul]
 
 /-- `lift` is additive. -/
-theorem lift_sub (P : Presentation R A) (p q : MvPolynomial (Fin P.n) R) :
+theorem _root_.Stacks.Presentation.lift_sub (P : Stacks.Presentation R A) (p q : MvPolynomial (Fin P.n) R) :
     P.lift (p - q) = P.lift p - P.lift q := by
-  simp only [Presentation.lift, map_sub]
+  simp only [Stacks.Presentation.lift, map_sub]
 
 /-- A polynomial represents `0` exactly when it is a relation. -/
-theorem lift_eq_zero_iff (P : Presentation R A) (p : MvPolynomial (Fin P.n) R) :
+theorem _root_.Stacks.Presentation.lift_eq_zero_iff (P : Stacks.Presentation R A) (p : MvPolynomial (Fin P.n) R) :
     P.lift p = 0 ↔ p ∈ P.relIdeal :=
   (map_eq_zero_iff _ P.iso.symm.injective).trans Ideal.Quotient.eq_zero_iff_mem
 
 /-- Permuting the variables and the relations does not change the relation ideal, up to the
 induced automorphism of the polynomial ring. -/
-theorem span_range_renameEquiv_comp (P : Presentation R A) (e : Fin P.n ≃ Fin P.n)
+theorem _root_.Stacks.Presentation.span_range_renameEquiv_comp (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n)
     (σ : Fin P.m ≃ Fin P.m) :
     Ideal.span (Set.range fun j => MvPolynomial.renameEquiv R e (P.f (σ j))) =
       Ideal.map (MvPolynomial.renameEquiv R e).toRingHom (Ideal.span (Set.range P.f)) := by
@@ -116,8 +116,8 @@ theorem span_range_renameEquiv_comp (P : Presentation R A) (e : Fin P.n ≃ Fin 
 
 /-- The presentation obtained from `P` by permuting the variables by `e` and the relations
 by `σ`. -/
-noncomputable def relabel (P : Presentation R A) (e : Fin P.n ≃ Fin P.n)
-    (σ : Fin P.m ≃ Fin P.m) : Presentation R A :=
+noncomputable def _root_.Stacks.Presentation.relabel (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n)
+    (σ : Fin P.m ≃ Fin P.m) : Stacks.Presentation R A :=
   ⟨P.n, P.m, fun j => MvPolynomial.renameEquiv R e (P.f (σ j)),
     P.iso.trans (Ideal.quotientEquivAlg (Ideal.span (Set.range P.f))
       (Ideal.span (Set.range fun j => MvPolynomial.renameEquiv R e (P.f (σ j))))
@@ -125,22 +125,22 @@ noncomputable def relabel (P : Presentation R A) (e : Fin P.n ≃ Fin P.n)
 
 /-- Relabelling a presentation does not change its number of variables. -/
 @[simp]
-theorem relabel_n (P : Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m) :
+theorem _root_.Stacks.Presentation.relabel_n (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m) :
     (P.relabel e σ).n = P.n := rfl
 
 /-- Relabelling a presentation does not change its number of relations. -/
 @[simp]
-theorem relabel_m (P : Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m) :
+theorem _root_.Stacks.Presentation.relabel_m (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m) :
     (P.relabel e σ).m = P.m := rfl
 
 /-- The `j`-th relation of the relabelled presentation is the `σ j`-th relation of `P` with its
 variables renamed by `e`. -/
-theorem relabel_f (P : Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
+theorem _root_.Stacks.Presentation.relabel_f (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
     (j : Fin P.m) : (P.relabel e σ).f j = MvPolynomial.rename e (P.f (σ j)) := rfl
 
 /-- The relabelled presentation represents the same elements of `A`, after renaming the
 variables. -/
-theorem relabel_lift (P : Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
+theorem _root_.Stacks.Presentation.relabel_lift (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
     (p : MvPolynomial (Fin P.n) R) :
     (P.relabel e σ).lift (MvPolynomial.rename e p) = P.lift p := by
   let J : Ideal (MvPolynomial (Fin P.n) R) := Ideal.span (Set.range P.f)
@@ -158,7 +158,7 @@ theorem relabel_lift (P : Presentation R A) (e : Fin P.n ≃ Fin P.n) (σ : Fin 
 
 /-- The relation ideal of the relabelled presentation is the image of the relation ideal of `P`
 under the renaming of the variables by `e`. -/
-theorem relabel_relIdeal (P : Presentation R A) (e : Fin P.n ≃ Fin P.n)
+theorem _root_.Stacks.Presentation.relabel_relIdeal (P : Stacks.Presentation R A) (e : Fin P.n ≃ Fin P.n)
     (σ : Fin P.m ≃ Fin P.m) :
     (P.relabel e σ).relIdeal =
       Ideal.map (MvPolynomial.renameEquiv R e).toRingHom P.relIdeal :=
@@ -166,7 +166,7 @@ theorem relabel_relIdeal (P : Presentation R A) (e : Fin P.n ≃ Fin P.n)
 
 /-- The first `c` relations of the relabelled presentation are the chosen relations of `P`,
 renamed. -/
-private theorem relabel_f_castLE (P : Presentation R A) (c : ℕ) (hcm : c ≤ P.m)
+private theorem _root_.Stacks.Presentation.relabel_f_castLE (P : Stacks.Presentation R A) (c : ℕ) (hcm : c ≤ P.m)
     (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
     (V : Finset (Fin P.m)) (hV : V.card = c)
     (hσ : ∀ j : Fin c, σ (Fin.castLE hcm j) = (V.orderIsoOfFin hV j : Fin P.m)) (j : Fin c) :
@@ -178,7 +178,7 @@ private theorem relabel_f_castLE (P : Presentation R A) (c : ℕ) (hcm : c ≤ P
 /-- If `e` carries the chosen `c` variables onto the first `c` and `σ` carries the first `c`
 relations onto the chosen ones, the principal minor of the relabelled presentation is the chosen
 minor of `P`, renamed. -/
-theorem relabel_jacobianMinorPrincipal (P : Presentation R A) (c : ℕ) (hcn : c ≤ P.n)
+theorem _root_.Stacks.Presentation.relabel_jacobianMinorPrincipal (P : Stacks.Presentation R A) (c : ℕ) (hcn : c ≤ P.n)
     (hcm : c ≤ P.m) (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
     (U : Finset (Fin P.n)) (hU : U.card = c) (V : Finset (Fin P.m)) (hV : V.card = c)
     (he : ∀ i : Fin c, e (U.orderIsoOfFin hU i : Fin P.n) = Fin.castLE hcn i)
@@ -197,13 +197,13 @@ theorem relabel_jacobianMinorPrincipal (P : Presentation R A) (c : ℕ) (hcn : c
       Matrix.det ((MvPolynomial.rename (R := R) e).toRingHom.mapMatrix
         (fun (j i : Fin c) => pderiv ((U.orderIsoOfFin hU i : Fin P.n))
           (P.f ((V.orderIsoOfFin hV j : Fin P.m))))) :=
-    congrArg Matrix.det (funext fun j => funext fun i => hmat j i)
+    congrArg Matrix.det (_root_.funext fun j => _root_.funext fun i => hmat j i)
   rw [hstep]
   exact (RingHom.map_det _ _).symm
 
 /-- Under the same relabelling, the ideal of the first `c` relations of the relabelled
 presentation is the ideal of the chosen relations of `P`, renamed. -/
-theorem relabel_firstRelIdeal (P : Presentation R A) (c : ℕ) (hcm : c ≤ P.m)
+theorem _root_.Stacks.Presentation.relabel_firstRelIdeal (P : Stacks.Presentation R A) (c : ℕ) (hcm : c ≤ P.m)
     (e : Fin P.n ≃ Fin P.n) (σ : Fin P.m ≃ Fin P.m)
     (V : Finset (Fin P.m)) (hV : V.card = c)
     (hσ : ∀ j : Fin c, σ (Fin.castLE hcm j) = (V.orderIsoOfFin hV j : Fin P.m)) :

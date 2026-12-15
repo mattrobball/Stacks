@@ -16,11 +16,12 @@ data (`presentationPullbackDescendedIso`, Stacks 03M3), and the same along a mor
 Projs (`RelativeProjPoints.pullbackAlongDescendedIso`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -39,7 +40,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (hY : presentationAtlas P'' ≫ h = representedSpaceMap B S hS yU ≫ presentationAtlas P)
   (hta : P''.target ≫ yU = yR ≫ P.target) (hsb : yR ≫ P.source = P''.source ≫ yU)
   (T : QuasicoherentSheaves.{u, u} B S hS X.obj X.property)
-  (hT : T.obj.IsQuasicoherentOnSite)
+  (hT : (SheafOfModules.IsQuasicoherentOnSite T.obj))
   {M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory}
   (τ : quasicoherentPullbackObj B S hS P.target M ⟶ quasicoherentPullbackObj B S hS P.source M)
@@ -194,7 +195,7 @@ theorem presentationAtlas_comp_homMk_of_liesOverAlong :
   ObjectProperty.hom_ext _ hyU.2.symm
 
 variable (T : QuasicoherentSheaves.{u, u} B S hS PA hP)
-  (hT : T.obj.IsQuasicoherentOnSite)
+  (hT : (SheafOfModules.IsQuasicoherentOnSite T.obj))
   {M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj (dA.fibre Px.U Px.toSpace)).ringCatSheaf).FullSubcategory}
   (τ : quasicoherentPullbackObj B S hS (dA.spaceTarget Px hP) M ⟶
@@ -294,3 +295,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

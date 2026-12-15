@@ -44,10 +44,11 @@ maximal ideal, the maps `alpha i` are injective, and `N` is moreover free over `
 * [Stacks Project, Tag 0593](https://stacks.math.columbia.edu/tag/0593)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
-open scoped DirectSum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
+open scoped _root_.DirectSum
 
 universe u v w
 
@@ -56,14 +57,14 @@ universe u v w
 `R`-module. -/
 public theorem Algebra.projective_of_smooth_of_geometricallyIrreducible (R B : Type u)
     [CommRing R] [CommRing B] [Algebra R B] [Algebra.Smooth R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] :
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] :
     Module.Projective R B := by
   have : AlgebraicGeometry.Smooth (Spec.map (ofHom (algebraMap R B))) :=
     (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).2
       (RingHom.smooth_algebraMap.2 inferInstance)
-  have : GeometricallyReduced (Spec.map (ofHom (algebraMap R B))) :=
-    geometricallyReduced_of_smooth _
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap R B))) :=
+  have : AlgebraicGeometry.GeometricallyReduced (Spec.map (ofHom (algebraMap R B))) :=
+    AlgebraicGeometry.geometricallyReduced_of_smooth _
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R B))) :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
   exact Algebra.projective_of_flat_of_geometricallyIntegral_of_isConstructible
     (fun R₀ S₀ _ _ _ _ _ _ =>
@@ -122,6 +123,7 @@ public theorem Module.flat_coker_of_flat_of_projective_finsupp
   rwa [hrange] at key
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
@@ -247,3 +249,4 @@ public theorem free_of_flat [IsLocalRing R] [Module.Flat R N] (D : CompleteDevis
 end Module.CompleteDevissage
 
 end
+end Stacks

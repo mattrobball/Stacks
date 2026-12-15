@@ -154,7 +154,7 @@ theorem proper_graph_closedImmersion {S U Y : Scheme.{u}}
     (V : Y.Opens) (p : V.toScheme ⟶ U) [IsProper p]
     (h : p ≫ f = V.ι ≫ q) :
     IsClosedImmersion (pullback.lift p V.ι h) := by
-  let m : V.toScheme ⟶ pullback f q := pullback.lift p V.ι h
+  let m : V.toScheme ⟶ Limits.pullback f q := pullback.lift p V.ι h
   have : IsProper (m ≫ pullback.fst f q) := by
     rw [show m ≫ pullback.fst f q = p from pullback.lift_fst _ _ _]
     infer_instance
@@ -171,13 +171,13 @@ theorem proper_graph_restrict_closedImmersion {S U Y : Scheme.{u}}
     (f : U ⟶ S) (q : Y ⟶ S) [IsSeparated q]
     (V : Y.Opens) (p : V.toScheme ⟶ U) [IsProper p]
     (h : p ≫ f = V.ι ≫ q) (T : Y.Opens) :
-    ∃ g : (V.ι ⁻¹ᵁ T).toScheme ⟶ pullback f (T.ι ≫ q),
+    ∃ g : (V.ι ⁻¹ᵁ T).toScheme ⟶ Limits.pullback f (T.ι ≫ q),
       IsClosedImmersion g ∧
       g ≫ pullback.fst f (T.ι ≫ q) = (V.ι ⁻¹ᵁ T).ι ≫ p ∧
       g ≫ pullback.snd f (T.ι ≫ q) = V.ι ∣_ T := by
-  let m : V.toScheme ⟶ pullback f q := pullback.lift p V.ι h
+  let m : V.toScheme ⟶ Limits.pullback f q := pullback.lift p V.ι h
   have : IsClosedImmersion m := proper_graph_closedImmersion f q V p h
-  let R : (pullback f q).Opens := (pullback.snd f q) ⁻¹ᵁ T
+  let R : (Limits.pullback f q).Opens := (pullback.snd f q) ⁻¹ᵁ T
   have hEq : m ⁻¹ᵁ R = V.ι ⁻¹ᵁ T := by
     ext x
     change (m ≫ pullback.snd f q).base x ∈ (T : Set Y) ↔
@@ -185,10 +185,10 @@ theorem proper_graph_restrict_closedImmersion {S U Y : Scheme.{u}}
     rw [show m ≫ pullback.snd f q = V.ι from pullback.lift_snd _ _ _]
   let β : (V.ι ⁻¹ᵁ T).toScheme ≅ (m ⁻¹ᵁ R).toScheme :=
     (V.toScheme).isoOfEq hEq.symm
-  let α : pullback f (T.ι ≫ q) ≅ R.toScheme :=
+  let α : Limits.pullback f (T.ι ≫ q) ≅ R.toScheme :=
     (pullbackLeftPullbackSndIso f q T.ι).symm ≪≫
       pullbackRestrictIsoRestrict (pullback.snd f q) T
-  let g : (V.ι ⁻¹ᵁ T).toScheme ⟶ pullback f (T.ι ≫ q) :=
+  let g : (V.ι ⁻¹ᵁ T).toScheme ⟶ Limits.pullback f (T.ι ≫ q) :=
     β.hom ≫ (m ∣_ R) ≫ α.inv
   have : IsClosedImmersion g := by dsimp [g]; infer_instance
   refine ⟨g, inferInstance, ?_, ?_⟩
@@ -198,7 +198,7 @@ theorem proper_graph_restrict_closedImmersion {S U Y : Scheme.{u}}
       simp only [Category.assoc,
         pullbackLeftPullbackSndIso_hom_fst]
       simpa only [Category.assoc] using congrArg
-        (fun z : R.toScheme ⟶ pullback f q => z ≫ pullback.fst f q)
+        (fun z : R.toScheme ⟶ Limits.pullback f q => z ≫ pullback.fst f q)
         (pullbackRestrictIsoRestrict_inv_fst (pullback.snd f q) T)
     calc
       g ≫ pullback.fst f (T.ι ≫ q) =
@@ -225,7 +225,7 @@ diagonal along the graph of the section. -/
 theorem section_closedImmersion_of_isSeparated {T U : Scheme.{u}}
     (p : T ⟶ U) [IsSeparated p] (s : U ⟶ T)
     (hs : s ≫ p = 𝟙 U) : IsClosedImmersion s := by
-  let graph : U ⟶ pullback (s ≫ p) p :=
+  let graph : U ⟶ Limits.pullback (s ≫ p) p :=
     pullback.lift (𝟙 U) s (Category.id_comp (s ≫ p))
   have hgraph : IsClosedImmersion graph := by infer_instance
   have : IsIso (pullback.snd (s ≫ p) p) := by rw [hs]; infer_instance
@@ -427,7 +427,7 @@ theorem section_closedImmersion_away_from_boundary {U Y : Scheme.{u}}
 
 /-- The source of a proper morphism to a Noetherian scheme is Noetherian. -/
 theorem isNoetherian_of_isProper {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsNoetherian S] [IsProper f] : IsNoetherian X := by
+    (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsProper f] : AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   exact ⟨⟩
@@ -634,13 +634,13 @@ theorem isImmersion_fiberProduct_of_proper_open_extensions
       (pullback.lift
         (pullback.fst p₁ p₂ ≫ V₁.ι)
         (pullback.snd p₁ p₂ ≫ V₂.ι) h) := by
-  let a : pullback p₁ p₂ ⟶ pullback Q₁ Q₂ :=
+  let a : Limits.pullback p₁ p₂ ⟶ Limits.pullback Q₁ Q₂ :=
     pullback.lift (pullback.fst p₁ p₂ ≫ V₁.ι)
       (pullback.snd p₁ p₂ ≫ V₂.ι) h
-  let m : pullback p₁ p₂ ⟶ pullback (p₁ ≫ f) (p₂ ≫ f) :=
+  let m : Limits.pullback p₁ p₂ ⟶ Limits.pullback (p₁ ≫ f) (p₂ ≫ f) :=
     pullback.mapDesc p₁ p₂ f
   let e := pullback.congrHom hbase₁ hbase₂
-  let n : pullback (V₁.ι ≫ Q₁) (V₂.ι ≫ Q₂) ⟶ pullback Q₁ Q₂ :=
+  let n : Limits.pullback (V₁.ι ≫ Q₁) (V₂.ι ≫ Q₂) ⟶ Limits.pullback Q₁ Q₂ :=
     pullback.map (V₁.ι ≫ Q₁) (V₂.ι ≫ Q₂) Q₁ Q₂
       V₁.ι V₂.ι (𝟙 S) (by simp) (by simp)
   have : IsClosedImmersion m := by dsimp [m]; infer_instance
@@ -779,7 +779,7 @@ theorem exists_fiberProduct_point_over_section
     {U X Y : Scheme.{u}} (p : X ⟶ U) (q : Y ⟶ U)
     (T : U.Opens) (e : T.toScheme ⟶ Y) (he : e ≫ q = T.ι)
     (x : X) (hx : p.base x ∈ T) :
-    ∃ z : pullback (C := Scheme.{u}) p q,
+    ∃ z : Limits.pullback (C := Scheme.{u}) p q,
       (pullback.fst p q).base z = x ∧
       (pullback.snd p q).base z = e.base ⟨p.base x, hx⟩ := by
   let y : Y := e.base ⟨p.base x, hx⟩
@@ -796,7 +796,7 @@ theorem disjoint_boundaries_from_fiberProduct
     (p₁ : V₁.toScheme ⟶ U) (p₂ : V₂.toScheme ⟶ U)
     (U₁ U₂ : U.Opens) (hcover : U₁ ⊔ U₂ = ⊤)
     (e₂ : U₂.toScheme ⟶ V₂.toScheme) (he₂ : e₂ ≫ p₂ = U₂.ι)
-    (a : pullback p₁ p₂ ⟶ Z) (P₁ : Z ⟶ Y₁) (P₂ : Z ⟶ Y₂)
+    (a : Limits.pullback p₁ p₂ ⟶ Z) (P₁ : Z ⟶ Y₁) (P₂ : Z ⟶ Y₂)
     (ha₁ : a ≫ P₁ = pullback.fst p₁ p₂ ≫ V₁.ι)
     (ha₂ : a ≫ P₂ = pullback.snd p₁ p₂ ≫ V₂.ι)
     (N : Y₁.Opens) (B : Set Y₁) (C D : Set Y₂)

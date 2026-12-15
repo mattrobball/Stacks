@@ -33,15 +33,17 @@ on `F` are the quasi-coherent sheaves of modules on that ringed site.
 * [Stacks Project, Tag 04KH](https://stacks.math.columbia.edu/tag/04KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The small étale site of the algebraic space `F`, endowed with its structure sheaf of
@@ -90,3 +92,4 @@ noncomputable abbrev QuasicoherentSheaves (hF : IsAlgebraicSpace B S hS F) :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

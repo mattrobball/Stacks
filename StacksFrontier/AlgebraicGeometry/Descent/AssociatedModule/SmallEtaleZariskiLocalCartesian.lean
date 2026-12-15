@@ -35,22 +35,24 @@ after restriction to the slice of `S_étale` at each member of a family of opens
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Locality
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine opens of a scheme cover the final object of its small Zariski site. -/
 public theorem coversTop_affineOpens :
     (Opens.grothendieckTopology ↥S).CoversTop (fun U : S.affineOpens ↦ (U : S.Opens)) :=
-  (Opens.coversTop_iff ↥S _).2 (iSup_affineOpens_eq_top S)
+  (Opens.coversTop_iff ↥S _).2 (AlgebraicGeometry.iSup_affineOpens_eq_top S)
 
 /-- Quasi-coherence on the small étale site of `S` is Zariski-local on `S`: a sheaf of modules
 on `S_étale` whose restriction to the slice at each member of a Zariski covering of `S` is
@@ -58,8 +60,8 @@ quasi-coherent is quasi-coherent. -/
 public theorem isQuasicoherentOnSite_of_coversTop_opens
     (G : SheafOfModules.{u} (structureSheaf B S hS)) {I : Type u} (V : I → S.Opens)
     (hV : (Opens.grothendieckTopology ↥S).CoversTop V)
-    (hG : ∀ i, (G.over ((opensToSmallEtale B S hS).obj (V i))).IsQuasicoherentOnSite) :
-    G.IsQuasicoherentOnSite :=
+    (hG : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over ((opensToSmallEtale B S hS).obj (V i))))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite G).2
     ⟨ULift.{u + 1} I, fun i ↦ (opensToSmallEtale B S hS).obj (V i.down),
       coversTop_opensToSmallEtale_ulift B S hS V hV, fun i ↦ hG i.down⟩
@@ -69,8 +71,8 @@ quasi-coherent is quasi-coherent. -/
 public theorem isQuasicoherentOnSite_of_forall_affineOpens
     (G : SheafOfModules.{u} (structureSheaf B S hS))
     (hG : ∀ U : S.affineOpens,
-      (G.over ((opensToSmallEtale B S hS).obj (U : S.Opens))).IsQuasicoherentOnSite) :
-    G.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over ((opensToSmallEtale B S hS).obj (U : S.Opens))))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   isQuasicoherentOnSite_of_coversTop_opens B S hS G (fun U : S.affineOpens ↦ (U : S.Opens))
     (coversTop_affineOpens S) hG
 
@@ -80,7 +82,7 @@ including those not lying over any single member of the covering. -/
 public theorem isCartesianOnAffines_of_coversTop_opens
     (G : SheafOfModules.{u} (structureSheaf B S hS)) {I : Type u} (V : I → S.Opens)
     (hV : (Opens.grothendieckTopology ↥S).CoversTop V)
-    (hG : ∀ i, (G.over ((opensToSmallEtale B S hS).obj (V i))).IsQuasicoherentOnSite) :
+    (hG : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over ((opensToSmallEtale B S hS).obj (V i))))) :
     IsCartesianOnAffines B S hS G :=
   isCartesianOnAffines_of_isQuasicoherentOnSite B S hS G
     (isQuasicoherentOnSite_of_coversTop_opens B S hS G V hV hG)
@@ -90,7 +92,7 @@ slice of `S_étale` at each affine open of `S` is quasi-coherent. -/
 public theorem isCartesianOnAffines_of_forall_affineOpens
     (G : SheafOfModules.{u} (structureSheaf B S hS))
     (hG : ∀ U : S.affineOpens,
-      (G.over ((opensToSmallEtale B S hS).obj (U : S.Opens))).IsQuasicoherentOnSite) :
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over ((opensToSmallEtale B S hS).obj (U : S.Opens))))) :
     IsCartesianOnAffines B S hS G :=
   isCartesianOnAffines_of_isQuasicoherentOnSite B S hS G
     (isQuasicoherentOnSite_of_forall_affineOpens B S hS G hG)
@@ -99,7 +101,7 @@ public theorem isCartesianOnAffines_of_forall_affineOpens
 an object is quasi-coherent. -/
 public theorem isQuasicoherentOnSite_over_of_isCartesianOnAffines
     (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : IsCartesianOnAffines B S hS G)
-    (U : SmallEtale B S hS) : (G.over U).IsQuasicoherentOnSite :=
+    (U : SmallEtale B S hS) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over U)) :=
   Stacks.SheafOfModules.isQuasicoherent_over G
     (isQuasicoherentOnSite_of_isCartesianOnAffines B S hS G hG) U
 
@@ -109,7 +111,7 @@ public theorem isCartesianOnAffines_iff_coversTop_opens
     (G : SheafOfModules.{u} (structureSheaf B S hS)) {I : Type u} (V : I → S.Opens)
     (hV : (Opens.grothendieckTopology ↥S).CoversTop V) :
     IsCartesianOnAffines B S hS G ↔
-      ∀ i, (G.over ((opensToSmallEtale B S hS).obj (V i))).IsQuasicoherentOnSite :=
+      ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.over ((opensToSmallEtale B S hS).obj (V i)))) :=
   ⟨fun hG _ ↦ isQuasicoherentOnSite_over_of_isCartesianOnAffines B S hS G hG _,
     isCartesianOnAffines_of_coversTop_opens B S hS G V hV⟩
 
@@ -126,9 +128,9 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_of_coversTop_opens
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (n : ℕ)
     {I : Type u} (V : I → Y.obj.Opens)
     (hV : (Opens.grothendieckTopology ↥Y.obj).CoversTop V)
-    (hloc : ∀ i, ((((SheafOfModules.pushforward.{u}
+    (hloc : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-      ((opensToSmallEtale B Y.obj Y.property).obj (V i))).IsQuasicoherentOnSite) :
+      ((opensToSmallEtale B Y.obj Y.property).obj (V i))))) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕) :=
@@ -139,9 +141,9 @@ objects as soon as its restriction to the slice of `Y_étale` at each affine ope
 quasi-coherent. -/
 public theorem isCartesianOnAffines_rightDerived_pushforward_of_forall_affineOpens
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (n : ℕ)
-    (hloc : ∀ U : Y.obj.affineOpens, ((((SheafOfModules.pushforward.{u}
+    (hloc : ∀ U : Y.obj.affineOpens, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-      ((opensToSmallEtale B Y.obj Y.property).obj (U : Y.obj.Opens))).IsQuasicoherentOnSite) :
+      ((opensToSmallEtale B Y.obj Y.property).obj (U : Y.obj.Opens))))) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕) :=
@@ -160,3 +162,4 @@ restricted higher direct image is the higher direct image along the base-changed
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

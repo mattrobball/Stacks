@@ -24,9 +24,10 @@ arbitrary base change.
 * [Stacks Project, Tag 0A1H](https://stacks.math.columbia.edu/tag/0A1H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -34,12 +35,13 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- **The perfectness half of [Stacks, Tag 0A1H] over an affine base.** -/
-theorem isPerfect_derivedPushforward_tensor_of_isAffine {X S : Scheme.{u}} [IsAffine S]
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+theorem isPerfect_derivedPushforward_tensor_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (G : CochainComplex X.Modules ℤ) (hG : FlatProperSupportFinitelyPresented f G) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
@@ -52,21 +54,21 @@ theorem isPerfect_derivedPushforward_tensor_of_isAffine {X S : Scheme.{u}} [IsAf
       (isProperOver_of_le f (show (⟨SheafOfModules.supp M, _⟩ : Closeds X) ≤ Z from hMZ) hZ)
 
 /-- **The perfectness half of [Stacks, Tag 0A1H].** -/
-theorem isPerfect_derivedPushforward_tensor {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isPerfect_derivedPushforward_tensor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : FinitePresentation f) (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (G : CochainComplex X.Modules ℤ)
-    (hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f G) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   refine isPerfect_of_forall_isAffineOpen _ fun W hW => ?_
-  have : IsAffine W.toScheme := hW
-  have sq := (isPullback_morphismRestrict f W).flip
-  have : LocallyOfFinitePresentation (f ∣_ W) := MorphismProperty.of_isPullback sq inferInstance
-  have : QuasiCompact (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiCompact
-  have : QuasiSeparated (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiSeparated
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have sq := (AlgebraicGeometry.isPullback_morphismRestrict f W).flip
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ W) := MorphismProperty.of_isPullback sq inferInstance
+  have : AlgebraicGeometry.QuasiCompact (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiSeparated
   have := isIso_tensorFlatBaseChangeMap_of_isPullback f W.ι (f ∣_ W) (f ⁻¹ᵁ W).ι sq
     hf.quasiCompact hf.quasiSeparated (comp_toShHom_of_comm sq.w) E
     (fun n => PerfectApproximation.isQuasicoherent_homology_of_isPerfect X E hE n) G hG.minus
@@ -85,18 +87,18 @@ arbitrary base change: for every cartesian square the canonical map
 `Lg^*Rf_*(E ⊗^L 𝒢^•) ⟶ Rf'_*(L(g')^*E ⊗^L (g')^*𝒢^•)` of
 `AlgebraicGeometry.tensorFlatBaseChangeMap` is an isomorphism. -/
 @[stacks 0A1H]
-theorem isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap {X S : Scheme.{u}}
+theorem isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (hf : FinitePresentation f) (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (G : CochainComplex X.Modules ℤ)
-    (hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f G) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).obj
           (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),
         IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E G) :=
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   ⟨isPerfect_derivedPushforward_tensor f hf E hE G hG, fun g f' g' hsq =>
     isIso_tensorFlatBaseChangeMap_of_isPullback f g f' g' hsq hf.quasiCompact hf.quasiSeparated _
       E (fun n => PerfectApproximation.isQuasicoherent_homology_of_isPerfect X E hE n) G
@@ -105,3 +107,4 @@ theorem isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap {X
 end AlgebraicGeometry
 
 end
+end Stacks

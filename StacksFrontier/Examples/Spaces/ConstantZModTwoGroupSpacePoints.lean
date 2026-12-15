@@ -51,17 +51,17 @@ universe u
 
 namespace Stacks.Examples
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} (hS : 𝒞.Contains S)
+variable {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} (hS : 𝒞.Contains S)
 
 /-- The constant group algebraic space `(ℤ/2)_S = S ⊔ S` over `S`. For `S` the affine line over a
 field this is `Stacks.Examples.constantZ2GroupSpace`. -/
 abbrev constantZModTwoGroup :
-    Space.GroupAlgebraicSpace 𝒞 S hS (Space.terminalSpace 𝒞 S hS).obj
-      (Space.terminalSpace 𝒞 S hS).property :=
+    AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (AlgebraicGeometry.Space.terminalSpace 𝒞 S hS).obj
+      (AlgebraicGeometry.Space.terminalSpace 𝒞 S hS).property :=
   (trivialDoubleCover S).groupSpace hS (contains_trivialDoubleCover_total hS)
 
 /-- The scheme `S ⊔ S` underlying `(ℤ/2)_S`, as an object of the big fppf site over `S`. -/
-abbrev constantZModTwoObj : BigFppfOver 𝒞 S hS :=
+abbrev constantZModTwoObj : AlgebraicGeometry.BigFppfOver 𝒞 S hS :=
   (trivialDoubleCover S).siteObject hS (contains_trivialDoubleCover_total hS)
 
 /-- The label of the copy of `S` in `S ⊔ S` corresponding to an element of `ℤ/2`: `0` is the
@@ -94,76 +94,76 @@ variable {hS}
 
 /-- The points of `(ℤ/2)_S` with values in an object `T` of the site are the morphisms over `S`
 from `T` to `S ⊔ S`, as groups. -/
-def constantZModTwoPointMulEquiv (T : BigFppfOver 𝒞 S hS) :
+def constantZModTwoPointMulEquiv (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
     (constantZModTwoGroup hS).SitePoint T ≃*
-      (Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj).obj
+      (AlgebraicGeometry.Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj).obj
         (Opposite.op T) :=
-  Space.GroupAlgebraicSpace.pointsMulEquiv 𝒞 S hS _ _ T _
+  AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsMulEquiv 𝒞 S hS _ _ T _
 
 /-- The points of `(ℤ/2)_S` with values in an object `T` of the site are the morphisms of the site
 from `T` to the object `S ⊔ S`. -/
-def constantZModTwoPointEquiv (T : BigFppfOver 𝒞 S hS) :
+def constantZModTwoPointEquiv (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
     (constantZModTwoGroup hS).SitePoint T ≃ (T ⟶ constantZModTwoObj hS) :=
   (constantZModTwoPointMulEquiv T).toEquiv.trans
-    (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+    (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
       (trivialDoubleCover S).grpObj).homEquiv.symm
 
 /-- The identification of the functor of points of `S ⊔ S` on the site with the morphisms of the
 site is the action of `AlgebraicGeometry.Space.toSchemeOver` on morphisms. -/
-lemma pointsOnSiteRepresentableBy_homEquiv_apply {T : BigFppfOver 𝒞 S hS}
+lemma pointsOnSiteRepresentableBy_homEquiv_apply {T : AlgebraicGeometry.BigFppfOver 𝒞 S hS}
     (f : T ⟶ constantZModTwoObj hS) :
-    (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+    (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
       (trivialDoubleCover S).grpObj).homEquiv f =
-      (Space.toSchemeOver 𝒞 S hS).map f :=
+      (AlgebraicGeometry.Space.toSchemeOver 𝒞 S hS).map f :=
   rfl
 
 /-- Reading back a morphism of the site as a point and then as a morphism over `S`. -/
-lemma constantZModTwoPointMulEquiv_symm_apply {T : BigFppfOver 𝒞 S hS}
+lemma constantZModTwoPointMulEquiv_symm_apply {T : AlgebraicGeometry.BigFppfOver 𝒞 S hS}
     (f : T ⟶ constantZModTwoObj hS) :
     constantZModTwoPointMulEquiv T ((constantZModTwoPointEquiv T).symm f) =
-      (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+      (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
         (trivialDoubleCover S).grpObj).homEquiv f :=
   (constantZModTwoPointMulEquiv T).apply_symm_apply _
 
 /-- The identification of points with morphisms over `S` is natural: pulling a point back along
 `m : T' ⟶ T` precomposes the morphism over `S` with `m`. -/
-lemma constantZModTwoPointMulEquiv_pullback {T T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+lemma constantZModTwoPointMulEquiv_pullback {T T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (x : (constantZModTwoGroup hS).SitePoint T) :
     constantZModTwoPointMulEquiv T'
-        (Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m x) =
-      (Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj ⋙
+        (AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m x) =
+      (AlgebraicGeometry.Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj ⋙
         forget GrpCat).map m.op (constantZModTwoPointMulEquiv T x) := by
-  change yonedaEquiv ((Space.GroupAlgebraicSpace.toBaseHom m ≫ x).left ≫ prod.snd) =
-    (Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj ⋙
+  change yonedaEquiv ((AlgebraicGeometry.Space.GroupAlgebraicSpace.toBaseHom m ≫ x).left ≫ prod.snd) =
+    (AlgebraicGeometry.Space.pointsOnSite 𝒞 S hS (constantZModTwoObj hS) (trivialDoubleCover S).grpObj ⋙
       forget GrpCat).map m.op (yonedaEquiv (x.left ≫ prod.snd))
   rw [Over.comp_left]
   exact (congrArg yonedaEquiv (Category.assoc _ _ _)).trans (yonedaEquiv_naturality _ _).symm
 
 /-- Reading a point as a morphism of the site and then as a morphism over `S`. -/
-lemma homEquiv_constantZModTwoPointEquiv {T : BigFppfOver 𝒞 S hS}
+lemma homEquiv_constantZModTwoPointEquiv {T : AlgebraicGeometry.BigFppfOver 𝒞 S hS}
     (x : (constantZModTwoGroup hS).SitePoint T) :
-    (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+    (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
       (trivialDoubleCover S).grpObj).homEquiv
         (constantZModTwoPointEquiv T x) =
       constantZModTwoPointMulEquiv T x :=
-  (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+  (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
     (trivialDoubleCover S).grpObj).homEquiv.apply_symm_apply _
 
 /-- The identification of points with morphisms of the site is natural: pulling a point back
 along `m : T' ⟶ T` precomposes with `m`. -/
-lemma constantZModTwoPointEquiv_pullback {T T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+lemma constantZModTwoPointEquiv_pullback {T T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (x : (constantZModTwoGroup hS).SitePoint T) :
     constantZModTwoPointEquiv T'
-        (Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m x) =
+        (AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m x) =
       m ≫ constantZModTwoPointEquiv T x := by
-  apply (Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
+  apply (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 S hS (constantZModTwoObj hS)
     (trivialDoubleCover S).grpObj).homEquiv.injective
   rw [Functor.RepresentableBy.homEquiv_comp, homEquiv_constantZModTwoPointEquiv,
     homEquiv_constantZModTwoPointEquiv]
   exact constantZModTwoPointMulEquiv_pullback m x
 
 /-- The morphism of the site from `X` to `S ⊔ S` through the copy of `S` labelled `b`. -/
-def constantHom (X : BigFppfOver 𝒞 S hS) (b : Bool) : X ⟶ constantZModTwoObj hS :=
+def constantHom (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : Bool) : X ⟶ constantZModTwoObj hS :=
   Over.homMk (ObjectProperty.homMk (X.hom.hom ≫ (trivialDoubleCover S).chart b)) (by
     ext
     change (X.hom.hom ≫ (trivialDoubleCover S).chart b) ≫ (trivialDoubleCover S).proj = X.hom.hom
@@ -171,14 +171,14 @@ def constantHom (X : BigFppfOver 𝒞 S hS) (b : Bool) : X ⟶ constantZModTwoOb
 
 /-- The underlying morphism of schemes of `Stacks.Examples.constantHom` is the structure morphism
 followed by the coprojection labelled `b`. -/
-lemma toScheme_map_constantHom (X : BigFppfOver 𝒞 S hS) (b : Bool) :
-    (BigFppfOver.toScheme 𝒞 S hS).map (constantHom X b) =
+lemma toScheme_map_constantHom (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : Bool) :
+    (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (constantHom X b) =
       X.hom.hom ≫ (trivialDoubleCover S).chart b :=
   rfl
 
 /-- The morphisms through a fixed copy of `S` are compatible with precomposition. -/
 @[reassoc (attr := simp)]
-lemma comp_constantHom {X Y : BigFppfOver 𝒞 S hS} (m : X ⟶ Y) (b : Bool) :
+lemma comp_constantHom {X Y : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : X ⟶ Y) (b : Bool) :
     m ≫ constantHom Y b = constantHom X b := by
   refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ ?_)
   change m.left.hom ≫ Y.hom.hom ≫ _ = X.hom.hom ≫ _
@@ -186,8 +186,8 @@ lemma comp_constantHom {X Y : BigFppfOver 𝒞 S hS} (m : X ⟶ Y) (b : Bool) :
   exact (Category.assoc _ _ _).symm
 
 /-- `Stacks.Examples.constantHom`, read as a morphism over `S`, is the section labelled `b`. -/
-lemma toSchemeOver_map_constantHom (X : BigFppfOver 𝒞 S hS) (b : Bool) :
-    (Space.toSchemeOver 𝒞 S hS).map (constantHom X b) =
+lemma toSchemeOver_map_constantHom (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : Bool) :
+    (AlgebraicGeometry.Space.toSchemeOver 𝒞 S hS).map (constantHom X b) =
       overUnit _ ≫ (trivialDoubleCover S).partHom b :=
   Over.OverMorphism.ext rfl
 
@@ -202,7 +202,7 @@ lemma overUnit_partHom_mul (X : CategoryTheory.Over S) (b c : Bool) :
 /-- **The constant points of `(ℤ/2)_S`.** For an object `T` of the site, the group homomorphism
 `ℤ/2 → (ℤ/2)_S(T)` sending `b` to the point `T ⟶ S ⟶ S ⊔ S` through the copy of `S` labelled `b`
 (`0` is the copy labelled `false`, `1` the copy labelled `true`). -/
-def constantPoint (T : BigFppfOver 𝒞 S hS) :
+def constantPoint (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
     Multiplicative (ZMod 2) →* (constantZModTwoGroup hS).SitePoint T :=
   MonoidHom.mk' (fun a => (constantZModTwoPointEquiv T).symm
       (constantHom T (zmodTwoToBool (Multiplicative.toAdd a)))) (by
@@ -218,16 +218,16 @@ def constantPoint (T : BigFppfOver 𝒞 S hS) :
 
 /-- A constant point, read as a morphism of the site, is the morphism through the copy of `S`
 with the corresponding label. -/
-lemma constantZModTwoPointEquiv_constantPoint (T : BigFppfOver 𝒞 S hS)
+lemma constantZModTwoPointEquiv_constantPoint (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS)
     (a : Multiplicative (ZMod 2)) :
     constantZModTwoPointEquiv T (constantPoint T a) =
       constantHom T (zmodTwoToBool (Multiplicative.toAdd a)) :=
   (constantZModTwoPointEquiv T).apply_symm_apply _
 
 /-- **Constant points are stable under pullback.** -/
-theorem pullback_constantPoint {T T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+theorem pullback_constantPoint {T T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (a : Multiplicative (ZMod 2)) :
-    Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m (constantPoint T a) =
+    AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) m (constantPoint T a) =
       constantPoint T' a := by
   apply (constantZModTwoPointEquiv T').injective
   rw [constantZModTwoPointEquiv_pullback, constantZModTwoPointEquiv_constantPoint,
@@ -237,53 +237,53 @@ theorem pullback_constantPoint {T T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
 
 /-- The object `T ×_S G^n` of the site, for `G = (ℤ/2)_S`: the iterated binary product
 `(⋯(T ⨯ G) ⨯ ⋯) ⨯ G` in the big fppf site over `S`. -/
-def powerObj (T : BigFppfOver 𝒞 S hS) : ℕ → BigFppfOver 𝒞 S hS
+def powerObj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) : ℕ → AlgebraicGeometry.BigFppfOver 𝒞 S hS
   | 0 => T
   | n + 1 => powerObj T n ⨯ constantZModTwoObj hS
 
 /-- The projection `T ×_S G^n ⟶ T`. -/
-def powerObjProj (T : BigFppfOver 𝒞 S hS) : (n : ℕ) → (powerObj T n ⟶ T)
+def powerObjProj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) : (n : ℕ) → (powerObj T n ⟶ T)
   | 0 => 𝟙 T
   | n + 1 => prod.fst ≫ powerObjProj T n
 
 /-- The `i`-th coordinate `T ×_S G^n ⟶ G`, as a morphism of the site to `S ⊔ S`. -/
-def powerObjCoord (T : BigFppfOver 𝒞 S hS) :
+def powerObjCoord (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
     (n : ℕ) → Fin n → (powerObj T n ⟶ constantZModTwoObj hS)
   | 0 => fun i => i.elim0
   | n + 1 => fun i => Fin.lastCases (motive := fun _ => powerObj T (n + 1) ⟶ _)
       prod.snd (fun j => prod.fst ≫ powerObjCoord T n j) i
 
 /-- The `i`-th universal point of `G` on `T ×_S G^n`. -/
-def powerObjPoint (T : BigFppfOver 𝒞 S hS) (n : ℕ) (i : Fin n) :
+def powerObjPoint (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (i : Fin n) :
     (constantZModTwoGroup hS).SitePoint (powerObj T n) :=
   (constantZModTwoPointEquiv (powerObj T n)).symm (powerObjCoord T n i)
 
 /-- The morphism to `T ×_S G^n` with prescribed projection to `T` and prescribed coordinates. -/
-def powerObjLift (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T) :
+def powerObjLift (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) {T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T) :
     (n : ℕ) → (Fin n → (T' ⟶ constantZModTwoObj hS)) → (T' ⟶ powerObj T n)
   | 0, _ => m
   | n + 1, g => prod.lift (powerObjLift T m n fun i => g i.castSucc) (g (Fin.last n))
 
 /-- The projection of `T ×_S G^(n+1)` is the first projection followed by that of
 `T ×_S G^n`. -/
-lemma powerObjProj_succ (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
+lemma powerObjProj_succ (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) :
     powerObjProj T (n + 1) = prod.fst ≫ powerObjProj T n :=
   rfl
 
 /-- The last coordinate of `T ×_S G^(n+1)` is the second projection. -/
-lemma powerObjCoord_last (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
+lemma powerObjCoord_last (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) :
     powerObjCoord T (n + 1) (Fin.last n) = prod.snd := by
   unfold powerObjCoord
   exact Fin.lastCases_last
 
 /-- The earlier coordinates of `T ×_S G^(n+1)` are those of `T ×_S G^n`. -/
-lemma powerObjCoord_castSucc (T : BigFppfOver 𝒞 S hS) (n : ℕ) (j : Fin n) :
+lemma powerObjCoord_castSucc (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (j : Fin n) :
     powerObjCoord T (n + 1) j.castSucc = prod.fst ≫ powerObjCoord T n j :=
   Fin.lastCases_castSucc (motive := fun _ => powerObj T (n + 1) ⟶ constantZModTwoObj hS) j
 
 /-- The lift has the prescribed projection. -/
 @[reassoc (attr := simp)]
-lemma powerObjLift_proj (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+lemma powerObjLift_proj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) {T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (n : ℕ) (g : Fin n → (T' ⟶ constantZModTwoObj hS)) :
     powerObjLift T m n g ≫ powerObjProj T n = m := by
   induction n with
@@ -295,7 +295,7 @@ lemma powerObjLift_proj (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS}
 
 /-- The lift has the prescribed coordinates. -/
 @[reassoc (attr := simp)]
-lemma powerObjLift_coord (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+lemma powerObjLift_coord (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) {T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (n : ℕ) (g : Fin n → (T' ⟶ constantZModTwoObj hS)) (i : Fin n) :
     powerObjLift T m n g ≫ powerObjCoord T n i = g i := by
   induction n with
@@ -311,7 +311,7 @@ lemma powerObjLift_coord (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS
       rw [prod.lift_fst_assoc, ih]
 
 /-- A morphism to `T ×_S G^n` is determined by its projection and its coordinates. -/
-lemma eq_powerObjLift (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
+lemma eq_powerObjLift (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) {T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (m : T' ⟶ T)
     (n : ℕ) (g : Fin n → (T' ⟶ constantZModTwoObj hS)) (k : T' ⟶ powerObj T n)
     (hk : k ≫ powerObjProj T n = m) (hg : ∀ i, k ≫ powerObjCoord T n i = g i) :
     k = powerObjLift T m n g := by
@@ -330,24 +330,24 @@ lemma eq_powerObjLift (T : BigFppfOver 𝒞 S hS) {T' : BigFppfOver 𝒞 S hS} (
 
 /-- Pulling back a universal point of `T ×_S G^n` along `k` gives the point whose morphism of the
 site is `k` followed by the corresponding coordinate. -/
-lemma constantZModTwoPointEquiv_pullback_powerObjPoint (T : BigFppfOver 𝒞 S hS) (n : ℕ)
-    {T' : BigFppfOver 𝒞 S hS} (k : T' ⟶ powerObj T n) (i : Fin n) :
+lemma constantZModTwoPointEquiv_pullback_powerObjPoint (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ)
+    {T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS} (k : T' ⟶ powerObj T n) (i : Fin n) :
     constantZModTwoPointEquiv T'
-        (Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
+        (AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
           (powerObjPoint T n i)) =
       k ≫ powerObjCoord T n i := by
   rw [constantZModTwoPointEquiv_pullback, powerObjPoint, Equiv.apply_symm_apply]
 
 /-- **The universal property of `T ×_S G^n`.** A morphism to `T ×_S G^n` is the same as a morphism
 to `T` together with `n` points of `G`. -/
-theorem existsUnique_powerObj (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
-    ∀ (T' : BigFppfOver 𝒞 S hS) (m : T' ⟶ T) (g : Fin n → (constantZModTwoGroup hS).SitePoint T'),
+theorem existsUnique_powerObj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) :
+    ∀ (T' : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (m : T' ⟶ T) (g : Fin n → (constantZModTwoGroup hS).SitePoint T'),
       ∃! k : T' ⟶ powerObj T n, k ≫ powerObjProj T n = m ∧
-        ∀ i, Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
+        ∀ i, AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
           (powerObjPoint T n i) = g i := by
   intro T' m g
   have key (k : T' ⟶ powerObj T n) (i : Fin n) :
-      Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
+      AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
           (powerObjPoint T n i) = g i ↔
         k ≫ powerObjCoord T n i = constantZModTwoPointEquiv T' (g i) := by
     rw [← constantZModTwoPointEquiv_pullback_powerObjPoint, Equiv.apply_eq_iff_eq]
@@ -359,52 +359,52 @@ theorem existsUnique_powerObj (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
 
 /-- The image under `AlgebraicGeometry.BigFppfOver.toScheme` of a binary product with `S ⊔ S` is
 the fibre product over `S`. -/
-lemma isPullback_toScheme_prod (X : BigFppfOver 𝒞 S hS) :
-    IsPullback ((BigFppfOver.toScheme 𝒞 S hS).map (prod.fst : X ⨯ constantZModTwoObj hS ⟶ X))
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
+lemma isPullback_toScheme_prod (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prod.fst : X ⨯ constantZModTwoObj hS ⟶ X))
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
       X.hom.hom (trivialDoubleCover S).proj := by
-  have h := (BigFppfOver.toScheme 𝒞 S hS).map_isPullback
+  have h := (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map_isPullback
     (IsPullback.of_is_product' (prodIsProd X (constantZModTwoObj hS))
-      (isTerminal_mkId_bigFppfOver 𝒞 S hS))
-  have hX (Y : BigFppfOver 𝒞 S hS) :
-      (BigFppfOver.toScheme 𝒞 S hS).map ((isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y) =
+      (AlgebraicGeometry.isTerminal_mkId_bigFppfOver 𝒞 S hS))
+  have hX (Y : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+      (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map ((AlgebraicGeometry.isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y) =
         Y.hom.hom := by
     have h' := (Category.comp_id _).symm.trans
-      (Over.w ((isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y))
-    change ((isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y).left.hom = Y.hom.hom
+      (Over.w ((AlgebraicGeometry.isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y))
+    change ((AlgebraicGeometry.isTerminal_mkId_bigFppfOver 𝒞 S hS).from Y).left.hom = Y.hom.hom
     rw [h']
   rw [hX, hX] at h
   exact h
 
 /-- The projection `T ×_S G^(n+1) ⟶ T ×_S G^n` is affine on underlying schemes. -/
-lemma isAffineHom_toScheme_prod_fst (X : BigFppfOver 𝒞 S hS) :
-    IsAffineHom ((BigFppfOver.toScheme 𝒞 S hS).map
+lemma isAffineHom_toScheme_prod_fst (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
       (prod.fst : X ⨯ constantZModTwoObj hS ⟶ X)) :=
   MorphismProperty.of_isPullback (P := @IsAffineHom) (isPullback_toScheme_prod X).flip
     (inferInstanceAs (IsAffineHom (trivialDoubleCover S).proj))
 
 /-- **`T ×_S G^n` is affine when `T` is.** -/
-theorem isAffineOver_powerObj (T : BigFppfOver 𝒞 S hS) (n : ℕ)
-    (hT : IsAffineOver 𝒞 S hS T) : IsAffineOver 𝒞 S hS (powerObj T n) := by
+theorem isAffineOver_powerObj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ)
+    (hT : AlgebraicGeometry.IsAffineOver 𝒞 S hS T) : AlgebraicGeometry.IsAffineOver 𝒞 S hS (powerObj T n) := by
   induction n with
   | zero => exact hT
   | succ n ih =>
-    have hA : IsAffine ((BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T n)) := ih
+    have hA : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T n)) := ih
     exact @isAffine_of_isAffineHom _ _ _ (isAffineHom_toScheme_prod_fst (powerObj T n)) hA
 
 /-- The section `X ⟶ X ⨯ (S ⊔ S)` through the copy of `S` labelled `b`. -/
-def prodSection (X : BigFppfOver 𝒞 S hS) (b : Bool) : X ⟶ X ⨯ constantZModTwoObj hS :=
+def prodSection (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : Bool) : X ⟶ X ⨯ constantZModTwoObj hS :=
   prod.lift (𝟙 X) (constantHom X b)
 
 /-- The section through the copy labelled `b` is the base change of the coprojection labelled
 `b`. -/
-lemma isPullback_prodSection (X : BigFppfOver 𝒞 S hS) (b : Bool) :
-    IsPullback ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X b)) X.hom.hom
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
+lemma isPullback_prodSection (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : Bool) :
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X b)) X.hom.hom
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
       ((trivialDoubleCover S).chart b) := by
   refine IsPullback.of_right ?_ ?_ (isPullback_toScheme_prod X)
-  · have h₁ : (BigFppfOver.toScheme 𝒞 S hS).map (prodSection X b) ≫
-        (BigFppfOver.toScheme 𝒞 S hS).map (prod.fst : X ⨯ constantZModTwoObj hS ⟶ X) = 𝟙 _ := by
+  · have h₁ : (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X b) ≫
+        (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prod.fst : X ⨯ constantZModTwoObj hS ⟶ X) = 𝟙 _ := by
       rw [← Functor.map_comp, prodSection, prod.lift_fst, CategoryTheory.Functor.map_id]
     have h₂ : (trivialDoubleCover S).chart b ≫ (trivialDoubleCover S).proj = 𝟙 S :=
       (trivialDoubleCover S).chart_comp_proj b
@@ -414,22 +414,22 @@ lemma isPullback_prodSection (X : BigFppfOver 𝒞 S hS) (b : Bool) :
 
 /-- **`X ×_S (S ⊔ S)` is the disjoint union of two copies of `X`**, embedded by the two sections
 `Stacks.Examples.prodSection`. -/
-lemma isIso_coprodDesc_prodSection (X : BigFppfOver 𝒞 S hS) :
-    IsIso (coprod.desc ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true))) := by
+lemma isIso_coprodDesc_prodSection (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    IsIso (coprod.desc ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true))) := by
   have hvk := FinitaryExtensive.van_kampen' (BinaryCofan.mk (coprod.inl : S ⟶ S ⨿ S) coprod.inr)
     (coprodIsCoprod S S)
   have hc := ((BinaryCofan.isVanKampen_iff _).1 hvk
-    (BinaryCofan.mk ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)))
+    (BinaryCofan.mk ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)))
     X.hom.hom X.hom.hom
-    ((BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
+    ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prod.snd : X ⨯ constantZModTwoObj hS ⟶ _))
     (isPullback_prodSection X false).w.symm (isPullback_prodSection X true).w.symm).2
     ⟨isPullback_prodSection X false, isPullback_prodSection X true⟩
   obtain ⟨hc⟩ := hc
   let e := (coprodIsCoprod _ _).coconePointUniqueUpToIso hc
-  have he : e.hom = coprod.desc ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)) := by
+  have he : e.hom = coprod.desc ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false))
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)) := by
     refine coprod.hom_ext ?_ ?_
     · exact (IsColimit.comp_coconePointUniqueUpToIso_hom (coprodIsCoprod _ _) hc ⟨.left⟩).trans
         (coprod.inl_desc _ _).symm
@@ -440,32 +440,32 @@ lemma isIso_coprodDesc_prodSection (X : BigFppfOver 𝒞 S hS) :
 
 /-- **Global functions on `X ×_S (S ⊔ S)`** are pairs of global functions on `X`, by pullback
 along the two sections. -/
-lemma bijective_prodSection_appTop (X : BigFppfOver 𝒞 S hS) :
+lemma bijective_prodSection_appTop (X : AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
     Function.Bijective (RingHom.prod
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false)).appTop.hom
-      ((BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)).appTop.hom) := by
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X false)).appTop.hom
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (prodSection X true)).appTop.hom) := by
   have := isIso_coprodDesc_prodSection X
-  exact bijective_prod_appTop _ _
+  exact AlgebraicGeometry.bijective_prod_appTop _ _
 
 /-- For `σ : Fin n → ℤ/2`, the section of `T ×_S G^n ⟶ T` whose `i`-th coordinate is the constant
 point `σ i`: the unique morphism of `Stacks.Examples.existsUnique_powerObj` for the identity of `T`
 and the constant points `σ i` (`Stacks.Examples.powerObjSection_proj`,
 `Stacks.Examples.pullback_powerObjSection_powerObjPoint` and
 `Stacks.Examples.eq_powerObjSection`). -/
-def powerObjSection (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2) :
+def powerObjSection (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2) :
     T ⟶ powerObj T n :=
   powerObjLift T (𝟙 T) n fun i => constantHom T (zmodTwoToBool (σ i))
 
 /-- The section `powerObjSection T n σ` is a section of the projection to `T`. -/
 @[reassoc (attr := simp)]
-lemma powerObjSection_proj (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2) :
+lemma powerObjSection_proj (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2) :
     powerObjSection T n σ ≫ powerObjProj T n = 𝟙 T :=
   powerObjLift_proj T _ n _
 
 /-- The coordinates of `powerObjSection T n σ` are the constant points `σ i`. -/
-theorem pullback_powerObjSection_powerObjPoint (T : BigFppfOver 𝒞 S hS) (n : ℕ)
+theorem pullback_powerObjSection_powerObjPoint (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ)
     (σ : Fin n → ZMod 2) (i : Fin n) :
-    Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS)
+    AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS)
         (powerObjSection T n σ) (powerObjPoint T n i) =
       constantPoint T (Multiplicative.ofAdd (σ i)) := by
   apply (constantZModTwoPointEquiv T).injective
@@ -475,9 +475,9 @@ theorem pullback_powerObjSection_powerObjPoint (T : BigFppfOver 𝒞 S hS) (n : 
 
 /-- `powerObjSection T n σ` is the unique morphism `k` with `k ≫ powerObjProj T n = 𝟙 T` whose
 coordinates are the constant points `σ i`. -/
-theorem eq_powerObjSection (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2)
+theorem eq_powerObjSection (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n → ZMod 2)
     (k : T ⟶ powerObj T n) (hk : k ≫ powerObjProj T n = 𝟙 T)
-    (hpt : ∀ i, Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
+    (hpt : ∀ i, AlgebraicGeometry.Space.GroupAlgebraicSpace.SitePoint.pullback (constantZModTwoGroup hS) k
       (powerObjPoint T n i) = constantPoint T (Multiplicative.ofAdd (σ i))) :
     k = powerObjSection T n σ :=
   (existsUnique_powerObj T n T (𝟙 T) fun i => constantPoint T (Multiplicative.ofAdd (σ i))).unique
@@ -485,7 +485,7 @@ theorem eq_powerObjSection (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin n →
 
 /-- The section for `σ : Fin (n+1) → ℤ/2` is the section for its first `n` values followed by the
 section through the copy of `S` labelled by its last value. -/
-lemma powerObjSection_succ (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin (n + 1) → ZMod 2) :
+lemma powerObjSection_succ (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin (n + 1) → ZMod 2) :
     powerObjSection T (n + 1) σ =
       powerObjSection T n (Fin.init σ) ≫
         prodSection (powerObj T n) (zmodTwoToBool (σ (Fin.last n))) := by
@@ -498,39 +498,39 @@ lemma powerObjSection_succ (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin (n + 
 /-- The restriction of a global function on `T ×_S G^(n+1)` to the copy indexed by `σ` is its
 restriction along the section labelled by the last value of `σ`, then to the copy of `T` indexed
 by the first `n` values. -/
-lemma powerObjSection_succ_appTop (T : BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin (n + 1) → ZMod 2)
-    (r : Γ((BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T (n + 1)), ⊤)) :
-    ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T (n + 1) σ)).appTop.hom r =
-      ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n (Fin.init σ))).appTop.hom
-        (((BigFppfOver.toScheme 𝒞 S hS).map
+lemma powerObjSection_succ_appTop (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) (σ : Fin (n + 1) → ZMod 2)
+    (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T (n + 1)), ⊤)) :
+    ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T (n + 1) σ)).appTop.hom r =
+      ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n (Fin.init σ))).appTop.hom
+        (((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
           (prodSection (powerObj T n) (zmodTwoToBool (σ (Fin.last n))))).appTop.hom r) :=
-  (congrArg (fun f => ((BigFppfOver.toScheme 𝒞 S hS).map f).appTop.hom r)
+  (congrArg (fun f => ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map f).appTop.hom r)
     (powerObjSection_succ T n σ)).trans
-    ((congrArg (fun f => f.appTop.hom r) ((BigFppfOver.toScheme 𝒞 S hS).map_comp
+    ((congrArg (fun f => f.appTop.hom r) ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map_comp
       (powerObjSection T n (Fin.init σ))
       (prodSection (powerObj T n) (zmodTwoToBool (σ (Fin.last n)))))).trans
       (congrArg (fun f => CommRingCat.Hom.hom f r) (Scheme.Hom.comp_appTop
-        ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n (Fin.init σ)))
-        ((BigFppfOver.toScheme 𝒞 S hS).map
+        ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n (Fin.init σ)))
+        ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
           (prodSection (powerObj T n) (zmodTwoToBool (σ (Fin.last n))))))))
 
 /-- **Global functions on `T ×_S G^n` are the families of global functions on the `2^n` copies of
 `T`.** Mathematically `T ×_S G^n` is the disjoint union of copies of `T` indexed by
 `σ : Fin n → ℤ/2`, the copy indexed by `σ` being the image of `powerObjSection T n σ`; so
 restricting a global function to these copies is a bijection. -/
-theorem bijective_powerObjSection_appTop (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
+theorem bijective_powerObjSection_appTop (T : AlgebraicGeometry.BigFppfOver 𝒞 S hS) (n : ℕ) :
     Function.Bijective
-      (fun (r : Γ((BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T n), ⊤))
+      (fun (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T n), ⊤))
           (σ : Fin n → ZMod 2) =>
-        ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n σ)).appTop.hom r) := by
+        ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n σ)).appTop.hom r) := by
   induction n with
   | zero =>
-    have h0 (σ : Fin 0 → ZMod 2) (r : Γ((BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T 0), ⊤)) :
-        ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T 0 σ)).appTop.hom r = r := by
-      change ((BigFppfOver.toScheme 𝒞 S hS).map (𝟙 T)).appTop.hom r = r
-      exact (congrArg (fun f => f.appTop.hom r) ((BigFppfOver.toScheme 𝒞 S hS).map_id T)).trans
+    have h0 (σ : Fin 0 → ZMod 2) (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T 0), ⊤)) :
+        ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T 0 σ)).appTop.hom r = r := by
+      change ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (𝟙 T)).appTop.hom r = r
+      exact (congrArg (fun f => f.appTop.hom r) ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map_id T)).trans
         (congrArg (fun f => CommRingCat.Hom.hom f r)
-          (Scheme.Hom.id_appTop (X := (BigFppfOver.toScheme 𝒞 S hS).obj T)))
+          (Scheme.Hom.id_appTop (X := (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj T)))
     refine ⟨fun r r' h => ?_, fun φ => ⟨φ finZeroElim, ?_⟩⟩
     · have := congrFun h finZeroElim
       simp only [h0] at this
@@ -538,26 +538,26 @@ theorem bijective_powerObjSection_appTop (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
     · funext σ
       exact (h0 σ _).trans (congrArg φ (funext fun i => i.elim0))
   | succ n ih =>
-    have hsnoc (r : Γ((BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T (n + 1)), ⊤))
+    have hsnoc (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).obj (powerObj T (n + 1)), ⊤))
         (τ : Fin n → ZMod 2) (a : ZMod 2) :
-        ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T (n + 1) (Fin.snoc τ a))).appTop.hom
+        ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T (n + 1) (Fin.snoc τ a))).appTop.hom
             r =
-          ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n τ)).appTop.hom
-            (((BigFppfOver.toScheme 𝒞 S hS).map
+          ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n τ)).appTop.hom
+            (((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
               (prodSection (powerObj T n) (zmodTwoToBool a))).appTop.hom r) :=
       (powerObjSection_succ_appTop T n (Fin.snoc τ a) r).trans
         (congrArg₂ (fun (τ' : Fin n → ZMod 2) (a' : ZMod 2) =>
-          ((BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n τ')).appTop.hom
-            (((BigFppfOver.toScheme 𝒞 S hS).map
+          ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map (powerObjSection T n τ')).appTop.hom
+            (((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
               (prodSection (powerObj T n) (zmodTwoToBool a'))).appTop.hom r))
           (Fin.init_snoc (α := fun _ => ZMod 2) (p := τ) (x := a))
           (Fin.snoc_last (α := fun _ => ZMod 2) (p := τ) (x := a)))
     have hpair := bijective_prodSection_appTop (powerObj T n)
     refine ⟨fun r r' h => hpair.1 ?_, fun φ => ?_⟩
     · have hb (a : ZMod 2) :
-          ((BigFppfOver.toScheme 𝒞 S hS).map
+          ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
               (prodSection (powerObj T n) (zmodTwoToBool a))).appTop.hom r =
-            ((BigFppfOver.toScheme 𝒞 S hS).map
+            ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
               (prodSection (powerObj T n) (zmodTwoToBool a))).appTop.hom r' := by
         exact ih.1 (funext fun τ =>
           (hsnoc r τ a).symm.trans ((congrFun h (Fin.snoc τ a)).trans (hsnoc r' τ a)))
@@ -570,11 +570,11 @@ theorem bijective_powerObjSection_appTop (T : BigFppfOver 𝒞 S hS) (n : ℕ) :
         ⟨Fin.init σ, σ (Fin.last n), (Fin.snoc_init_self σ).symm⟩
       refine (hsnoc r τ a).trans ?_
       rcases zmodTwo_eq_zero_or_eq_one a with rfl | rfl
-      · have : ((BigFppfOver.toScheme 𝒞 S hS).map
+      · have : ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
             (prodSection (powerObj T n) false)).appTop.hom r = u₀ := congrArg Prod.fst hr
         rw [zmodTwoToBool_zero, this]
         exact congrFun hu₀ τ
-      · have : ((BigFppfOver.toScheme 𝒞 S hS).map
+      · have : ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 S hS).map
             (prodSection (powerObj T n) true)).appTop.hom r = u₁ := congrArg Prod.snd hr
         rw [zmodTwoToBool_one, this]
         exact congrFun hu₁ τ

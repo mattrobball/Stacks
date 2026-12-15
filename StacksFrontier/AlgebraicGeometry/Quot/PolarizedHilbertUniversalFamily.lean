@@ -86,15 +86,17 @@ when this file was written:
 * [Stacks Project, Tag 0E96](https://stacks.math.columbia.edu/tag/0E96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (n : ℕ) (P : Polynomial ℚ)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (n : ℕ) (P : Polynomial ℚ)
   (U₀ : BigFppfOver B S hS)
   (eH : yoneda.obj U₀ ⋙ uliftFunctor.{u + 1} ≅
     (BigFppfOver.toScheme B S hS).op ⋙ ProjectiveQuot.hilbertFunctor.{u} n 1 P)
@@ -118,9 +120,9 @@ finite presentation over `U₀`.** This is
 `AlgebraicGeometry.ProjectiveQuot.exists_isClosedImmersion_flat_finitePresentation_of_mem` at the
 universal element. -/
 theorem exists_isClosedImmersion_flat_finitePresentation_universalHilbertFamily :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U₀.left)),
-      IsClosedImmersion i ∧
-        Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left)) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U₀.left)),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left)) ∧
           FinitePresentation
             (i ≫ (projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left)) :=
   ProjectiveQuot.exists_isClosedImmersion_flat_finitePresentation_of_mem
@@ -144,3 +146,4 @@ theorem exists_polarizedFamily_base_eq_universalHilbertFamily :
 end AlgebraicGeometry
 
 end
+end Stacks

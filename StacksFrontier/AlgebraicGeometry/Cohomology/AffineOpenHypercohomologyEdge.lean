@@ -48,9 +48,10 @@ and only the second has the unbounded theorem 0BKZ attached to it.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -58,8 +59,9 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.HypercohomologyEdge.evaluation_additive
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (E : DerivedCategory X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules)
 
 /-- **The hypercohomology edge morphism over an affine open of a scheme is invertible**, at an
 object of `D(𝒪_X)` whose cohomology sheaves are all quasi-coherent, in every degree and with no
@@ -96,3 +98,4 @@ def affineOpenHypercohomologyIso
 end AlgebraicGeometry
 
 end
+end Stacks

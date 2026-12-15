@@ -104,9 +104,9 @@ def milnorKTwo : MilnorKTheory K 2 →+ MilnorKTheory (ResidueField A) 1 :=
 
 /-- The descended tame symbol sends the pure symbol `{f, g}` to `∂_A(f, g)`. -/
 theorem milnorKTwo_pureSymbol (f g : Kˣ) :
-    symb.milnorKTwo (milnorKTwoPureSymbol K f g) =
+    symb.milnorKTwo (AlgebraicGeometry.milnorKTwoPureSymbol K f g) =
       (milnorKTheoryOneAddEquiv (ResidueField A)).symm (Additive.ofMul (symb f g)) := by
-  simp only [milnorKTwo, milnorKTwoPureSymbol, AddMonoidHom.coe_comp, Function.comp_apply,
+  simp only [milnorKTwo, AlgebraicGeometry.milnorKTwoPureSymbol, AddMonoidHom.coe_comp, Function.comp_apply,
     LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     AddEquiv.coe_toAddMonoidHom, Submodule.liftQ_apply, tensor_tmul]
 
@@ -135,7 +135,7 @@ def formulaMilnorKTwoTameSymbol : MilnorKTheory K 2 →+ MilnorKTheory (ResidueF
 omit [IsDomain A] in
 /-- The tame symbol of Stacks 0EAQ on `K^M_2` sends `{f, g}` to `∂_A(f, g)`. -/
 theorem formulaMilnorKTwoTameSymbol_pureSymbol (f g : Kˣ) :
-    formulaMilnorKTwoTameSymbol (K := K) hdim (milnorKTwoPureSymbol K f g) =
+    formulaMilnorKTwoTameSymbol (K := K) hdim (AlgebraicGeometry.milnorKTwoPureSymbol K f g) =
       (milnorKTheoryOneAddEquiv (ResidueField A)).symm
         (Additive.ofMul (formulaTameSymbol hdim K f g)) :=
   (formulaTameSymbol hdim K).milnorKTwo_pureSymbol f g
@@ -143,12 +143,12 @@ theorem formulaMilnorKTwoTameSymbol_pureSymbol (f g : Kˣ) :
 /-- **On `K^M_2` the tame symbol of Stacks 0EAQ is the symbol `d_A` of Stacks 02Q1**, both
 descended along the presentation of Milnor K-theory. -/
 theorem formulaMilnorKTwoTameSymbol_eq_milnorKTwoTameSymbol :
-    formulaMilnorKTwoTameSymbol (K := K) hdim = milnorKTwoTameSymbol (K := K) hdim := by
+    formulaMilnorKTwoTameSymbol (K := K) hdim = AlgebraicGeometry.milnorKTwoTameSymbol (K := K) hdim := by
   refine AddMonoidHom.ext fun α ↦ ?_
-  refine milnorKTwo_induction (P := fun α ↦ formulaMilnorKTwoTameSymbol (K := K) hdim α =
-    milnorKTwoTameSymbol (K := K) hdim α) (fun f g ↦ ?_)
+  refine AlgebraicGeometry.milnorKTwo_induction (P := fun α ↦ formulaMilnorKTwoTameSymbol (K := K) hdim α =
+    AlgebraicGeometry.milnorKTwoTameSymbol (K := K) hdim α) (fun f g ↦ ?_)
     (fun a b ha hb ↦ by rw [map_add, map_add, ha, hb]) α
-  rw [formulaMilnorKTwoTameSymbol_pureSymbol, milnorKTwoTameSymbol_pureSymbol,
+  rw [formulaMilnorKTwoTameSymbol_pureSymbol, AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol,
     formulaTameSymbol_apply_eq_tameSymbol]
 
 end Formula
@@ -157,7 +157,7 @@ end Formula
 
 section Stalk
 
-variable {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K)
 
 /-- **The tame symbol of Section 42.5 at a one-dimensional point of `W`**: the symbol of Stacks
@@ -184,7 +184,7 @@ end Stalk
 
 attribute [local instance] isIntegral_integralComponentAt
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : DimensionFunction X)
+variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : TopologicalSpace.DimensionFunction X)
 
 /-- **The degree-two local component, from the tame symbol of Section 42.5**: the symbol of
 Stacks 0EAQ of the one-dimensional local ring `𝒪_{closure {x}, x'}` on `K^M_2(κ(x))`, read in

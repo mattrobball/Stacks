@@ -81,7 +81,7 @@ universe u
 
 /-- The kernel ideal sheaf of a base change of a closed immersion is the inverse image of the
 kernel ideal sheaf of that closed immersion. -/
-theorem AlgebraicGeometry.ker_eq_comap_ker_of_isPullback {W X Y Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ker_eq_comap_ker_of_isPullback {W X Y Z : Scheme.{u}}
     {a : W ⟶ X} {b : W ⟶ Z} {f : X ⟶ Y} {i : Z ⟶ Y} [IsClosedImmersion i]
     (h : IsPullback a b f i) : a.ker = i.ker.comap f := by
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion i f, ← h.isoPullback_hom_fst,
@@ -107,7 +107,7 @@ def integralAffineZeroSection :
 
 /-- The point `0` of `ℙ¹_ℤ` is the point `0` of `𝔸¹_ℤ`, read in the first chart. -/
 theorem integralAffineZeroSection_comp_projectiveLineXChart :
-    integralAffineZeroSection.{u} ≫ projectiveLineXChart (ULift.{u} ℤ) =
+    integralAffineZeroSection.{u} ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ) =
       integralZeroSection.{u} := by
   rw [integralAffineZeroSection, integralZeroSection, Category.assoc]
 
@@ -162,7 +162,7 @@ def affineLineConstantSection (S : Scheme.{u})
 theorem affineLineConstantSection_comp_affineChart (S : Scheme.{u})
     (e : (⊤_ Scheme.{u}) ⟶ Spec (.of (Polynomial (ULift.{u} ℤ)))) :
     affineLineConstantSection S e ≫ affineChart S =
-      lineConstantSection S (e ≫ projectiveLineXChart (ULift.{u} ℤ)) := by
+      lineConstantSection S (e ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, affineChart, pullback.lift_fst, affineLineConstantSection,
       pullback.lift_fst, lineConstantSection, pullback.lift_fst]
@@ -224,7 +224,7 @@ theorem zeroDivisor_ideal_comap_affineChart (S : Scheme.{u})
 /-- Cutting `X ×_S ℙ¹_S` with the image of a constant section of `ℙ¹_S ⟶ S` gives a closed
 subscheme of `X`: that image is isomorphic to `S`, so the intersection is `X ×_S S = X`. -/
 theorem isClosedImmersion_comap_lineConstantSection_ker_comp_fst {X S : Scheme.{u}}
-    (sX : X ⟶ S) (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (sX : X ⟶ S) (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsClosedImmersion
       (((lineConstantSection S e).ker.comap
             (pullback.snd sX (relativeProjectiveLine S ↘ S))).subschemeι ≫
@@ -248,7 +248,7 @@ theorem isClosedImmersion_comap_lineConstantSection_ker_comp_fst {X S : Scheme.{
 /-- Cutting a closed subscheme of `X ×_S ℙ¹_S` with the image of a constant section of
 `ℙ¹_S ⟶ S` gives a closed subscheme of `X`. -/
 theorem isClosedImmersion_comap_lineConstantSection_ker_comp {X S Z : Scheme.{u}}
-    (sX : X ⟶ S) (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+    (sX : X ⟶ S) (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
     (i : Z ⟶ projectiveLineProduct sX) [IsClosedImmersion i] :
     IsClosedImmersion
       (((lineConstantSection S e).ker.comap

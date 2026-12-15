@@ -214,7 +214,7 @@ def cechLocInclusion (p : ℕ) (S : ExtendedAlternatingCech.Idx r p) :
     cechLocPresheaf R f hf S.val ⟶ cechPresheafTerm R f hf p where
   app V := by
     change ModuleCat.of (R.obj V) (Cech.cechMod (f V) (R.obj V) S.val) ⟶
-      ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) p)
+      ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) p)
     exact ModuleCat.ofHom (DirectSum.lof (R.obj V) (ExtendedAlternatingCech.Idx r p)
       (fun s => Cech.cechMod (f V) (R.obj V) s.val) S)
   naturality {V W} a := by
@@ -226,7 +226,7 @@ component of the direct sum indexed by `S`. -/
 def cechLocProjection (p : ℕ) (S : ExtendedAlternatingCech.Idx r p) :
     cechPresheafTerm R f hf p ⟶ cechLocPresheaf R f hf S.val where
   app V := by
-    change ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) p) ⟶
+    change ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) p) ⟶
       ModuleCat.of (R.obj V) (Cech.cechMod (f V) (R.obj V) S.val)
     exact ModuleCat.ofHom (DirectSum.component (R.obj V) (ExtendedAlternatingCech.Idx r p)
       (fun s => Cech.cechMod (f V) (R.obj V) s.val) S)

@@ -41,15 +41,17 @@ lives on the original site, its ideal being `f^*𝒞_{Y₀/Y}`.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Cardinal
+open _root_.CategoryTheory Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An open of an étale chart over the identity chart of a scheme**: for `g : X ⟶ T`, an open
 `V` of an étale chart `U` of `X` and the identity chart of `T`, joined by the composite
@@ -68,7 +70,7 @@ def chartOpensSelfChartDiagram {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S
 private theorem mk_sections_chartOpens_le_size {X : AlgebraicSpaces B S hS}
     (U : SmallEtale B S hS X.obj) (V : (chartScheme U).affineOpens) :
     #((smallEtaleRingedTopos B S hS X).O.obj.obj (op ((chartOpens B S hS U).obj V.val))) ≤
-      (chartScheme U).size :=
+      (AlgebraicGeometry.Scheme.size (chartScheme U)) :=
   (Scheme.mk_sections_coe_opens (chartScheme U) V.val).trans_le
     (Scheme.mk_sections_le_size (chartScheme U) V)
 
@@ -77,15 +79,15 @@ bounded.** For `g : X ⟶ T` with `T` affine and `ℳ` quasi-coherent on `T`, th
 over an affine open `V` of an étale chart `U` are `𝒪_X(V) ⊗_{Γ(T)} ℳ(T)` (Stacks 083K), of
 cardinality at most `max ℵ₀ (max (size U) #ℳ(T))`. -/
 theorem mk_modulePullback_chartOpens_le {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
     (M : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    (hM : M.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (U : SmallEtale B S hS X.obj)
     (V : (chartScheme U).affineOpens) :
     #(((modulePullback B S hS g).obj M).val.obj (op ((chartOpens B S hS U).obj V.val))) ≤
-      max ℵ₀ (max (chartScheme U).size #(M.val.obj (op (selfChart B S hS T)))) := by
+      max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme U)) #(M.val.obj (op (selfChart B S hS T)))) := by
   let d := chartOpensSelfChartDiagram g U V.val
   let := chartDiagramAlgebra B S hS g d
-  have haU : IsAffine (V.val : Scheme.{u}) := V.property
+  have haU : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
   refine (Cardinal.mk_congr (Equiv.ofBijective _
       (bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS g M hM d haU
         hT))).symm.trans_le
@@ -101,12 +103,12 @@ affine scheme with small sections.** If `ℐ ≅ g^*ℳ` for `g : X ⟶ T`, `T` 
 quasi-coherent with `#ℳ(T)` below the cutoff, every chart thickening `U'` lies in the site: the
 sections of `𝒜` over the affine opens of `U` are bounded by `max ℵ₀ (max (size U) #ℳ(T))`. -/
 theorem contains_chartRealizedScheme_of_iso_modulePullback {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
     (M : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    (hM : M.IsQuasicoherentOnSite) (hMB : #(M.val.obj (op (selfChart B S hS T))) < B.cutoff)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hMB : #(M.val.obj (op (selfChart B S hS T))) < B.cutoff)
     (eI : E.I ≅ (modulePullback B S hS g).obj M) (U : SmallEtale B S hS X.obj) :
     B.Contains (E.chartRealizedScheme U) := by
-  have hκ : max ℵ₀ (max (chartScheme U).size #(M.val.obj (op (selfChart B S hS T)))) <
+  have hκ : max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme U)) #(M.val.obj (op (selfChart B S hS T)))) <
       B.cutoff :=
     max_lt B.aleph0_lt_cutoff (max_lt U.obj.left.left.property hMB)
   refine E.contains_chartRealizedScheme_of_mk_le U hκ fun V => (E.mk_A_le_mk_mul _).trans ?_
@@ -115,7 +117,7 @@ theorem contains_chartRealizedScheme_of_iso_modulePullback {T : BigFppfOver B S 
       fun x => congrArg (fun φ => (φ.val.app (op ((chartOpens B S hS U).obj V.val))).hom x)
         eI.hom_inv_id
   have hO : #((smallEtaleRingedTopos B S hS X).O.obj.obj (op ((chartOpens B S hS U).obj V.val))) ≤
-      max ℵ₀ (max (chartScheme U).size #(M.val.obj (op (selfChart B S hS T)))) :=
+      max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme U)) #(M.val.obj (op (selfChart B S hS T)))) :=
     (mk_sections_chartOpens_le_size U V).trans ((le_max_left _ _).trans (le_max_right _ _))
   exact (mul_le_mul' hO ((Cardinal.mk_le_of_injective hinj).trans
     (mk_modulePullback_chartOpens_le hT g M hM U V))).trans
@@ -125,9 +127,9 @@ theorem contains_chartRealizedScheme_of_iso_modulePullback {T : BigFppfOver B S 
 realized on the given site** (Stacks 05ZT): the site contains the chart thickenings of any
 presentation, so the thickened quotient `X' = U'/R'` is an algebraic space of the site. -/
 theorem nonempty_realization_of_iso_modulePullback {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : X ⟶ schemeSpace T)
     (M : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    (hM : M.IsQuasicoherentOnSite) (hMB : #(M.val.obj (op (selfChart B S hS T))) < B.cutoff)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hMB : #(M.val.obj (op (selfChart B S hS T))) < B.cutoff)
     (eI : E.I ≅ (modulePullback B S hS g).obj M) :
     Nonempty (ToposRealization E) :=
   E.nonempty_realization_of_contains_chartRealizedScheme
@@ -141,3 +143,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

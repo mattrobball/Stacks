@@ -87,16 +87,18 @@ representability itself, not the production of a family satisfying its hypothesi
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A generating family in the sense of [Stacks, Tag 0GYG] for `D_QCoh(𝒪_X)`, indexed by a
 `Type u`, from a comparison with the affine site.** Let `X` be a scheme and suppose
@@ -111,11 +113,11 @@ hypothesis at all, and the transport is
 `CategoryTheory.exists_generating_family_of_adjunction`. The index type is a `Type u` because
 the affine site is packaged as a `RingedSite.{u, u, u}`; that is what makes the conclusion the
 shape the 0A9E statement binds. -/
-theorem exists_generating_family_quasiCoherentDerivedCategory_of_adjunction (X : Scheme.{u})
-    {Λ : (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory ⥤
+theorem exists_generating_family_quasiCoherentDerivedCategory_of_adjunction (X : AlgebraicGeometry.Scheme.{u})
+    {Λ : (qcohCohomologyProperty.{u} (AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory ⥤
         Stacks.Duality.quasiCoherentDerivedCategory X}
     {Ψ : Stacks.Duality.quasiCoherentDerivedCategory X ⥤
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory}
+        (qcohCohomologyProperty.{u} (AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory}
     (adj : Λ ⊣ Ψ) [Ψ.PreservesZeroMorphisms]
     [PreservesColimitsOfShape (Discrete ℕ) Ψ] [PreservesColimitsOfShape (Discrete ℕ) Λ]
     (hcons : ∀ K : Stacks.Duality.quasiCoherentDerivedCategory X, IsZero (Ψ.obj K) → IsZero K) :
@@ -144,14 +146,14 @@ the generating family of [Stacks, Tag 0GYG] is no longer a hypothesis: it is pro
 hypothesis, on the `Type u`-small affine site, and transported across the comparison. Two
 hypotheses remain, Tag 08DZ and the comparison; see the note of this file. -/
 theorem isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward_of_affineSiteAdjunction
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y]
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α)
       (Stacks.Duality.quasiCoherentDerivedPushforward f
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs f))]
-    {Λ : (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory ⥤
+    {Λ : (qcohCohomologyProperty.{u} (AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory ⥤
         Stacks.Duality.quasiCoherentDerivedCategory X}
     {Ψ : Stacks.Duality.quasiCoherentDerivedCategory X ⥤
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory}
+        (qcohCohomologyProperty.{u} (AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory}
     (adj : Λ ⊣ Ψ) [Ψ.PreservesZeroMorphisms]
     [PreservesColimitsOfShape (Discrete ℕ) Ψ] [PreservesColimitsOfShape (Discrete ℕ) Λ]
     (hcons : ∀ K : Stacks.Duality.quasiCoherentDerivedCategory X, IsZero (Ψ.obj K) → IsZero K) :
@@ -164,3 +166,4 @@ theorem isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward_of_affineSiteAdjunctio
 end AlgebraicGeometry
 
 end
+end Stacks

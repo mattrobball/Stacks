@@ -59,13 +59,15 @@ containment of the image of `Z'` in the latter locus is surjectivity of the base
 * [Stacks Project, Tag 05X3](https://stacks.math.columbia.edu/tag/05X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -87,7 +89,7 @@ private theorem isOpen_setOf_forall_eq_imp_mem_range {P Y Z : Type*} [Topologica
   rw [hset, isOpen_compl_iff]
   exact hv _ hu.isOpen_range.isClosed_compl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -108,7 +110,7 @@ variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 second map. -/
 private theorem range_pointsMap_pullback_fst {Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : X ⟶ Z) (g : Z' ⟶ Z) :
-    Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) =
+    Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) =
       pointsMap B S hS X p ⁻¹' Set.range (pointsMap B S hS Z' g) := by
   rw [← Set.image_univ, ← Set.image_univ,
     preimage_image_pointsMap_of_isPullback B S hS (IsPullback.of_hasPullback p g).flip Set.univ,
@@ -152,7 +154,7 @@ theorem exists_isOpenSubspace_iff_isFlat_baseChange
     exact hsub ⟨_, rfl⟩ ⟨_, hbad, (pointsMap_apply_comm B S hS
       (IsPullback.of_hasPullback p g).flip.w x').symm⟩
   · rintro hall _ ⟨z', rfl⟩ ⟨x, hxbad, hx⟩
-    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) := by
+    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) := by
       rw [range_pointsMap_pullback_fst]
       exact ⟨z', hx.symm⟩
     exact hxbad (hx' ▸ (hAbc Z' hZ' g x').mp (hall x'))
@@ -177,13 +179,13 @@ theorem isSurjective_baseChangeOverBase_iff (f : X ⟶ Y) (p : X ⟶ Z) (q : Y �
     obtain ⟨t, ht₁, -⟩ := exists_points_of_isPullback B S hS
       (IsPullback.of_hasPullback q g) y z' hy
     obtain ⟨w, hw⟩ := hsurj t
-    refine ⟨pointsMap B S hS (pullback p g) (pullback.fst p g) w, ?_⟩
+    refine ⟨pointsMap B S hS (Limits.pullback p g) (pullback.fst p g) w, ?_⟩
     rw [pointsMap_apply_comm B S hS hbc.w w, hw, ht₁]
   · intro hsub t
     have hcompat : pointsMap B S hS Y q
-        (pointsMap B S hS (pullback q g) (pullback.fst q g) t) =
+        (pointsMap B S hS (Limits.pullback q g) (pullback.fst q g) t) =
         pointsMap B S hS Z' g
-          (pointsMap B S hS (pullback q g) (pullback.snd q g) t) :=
+          (pointsMap B S hS (Limits.pullback q g) (pullback.snd q g) t) :=
       pointsMap_apply_comm B S hS (pullback.condition (f := q) (g := g)) t
     obtain ⟨x, hx⟩ := hsub ⟨_, rfl⟩ _ hcompat
     obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS hbc x t hx
@@ -222,9 +224,9 @@ theorem exists_isOpenSubspace_iff_isSurjective_isFlat_baseChange
   obtain ⟨W₀, hW₀, hW₀flat⟩ := exists_isOpenSubspace_iff_isFlat_baseChange B S hS hX hY hZ
     f p q hfq hp hpflat hpc hq
   set fW := baseChangeOverBase B S hS f p q hfq W₀.ι
-  have hPX : IsAlgebraicSpace B S hS (pullback p W₀.ι) :=
+  have hPX : IsAlgebraicSpace B S hS (Limits.pullback p W₀.ι) :=
     isAlgebraicSpace_pullback B S hS p W₀.ι hX hW₀.1 hZ
-  have hPY : IsAlgebraicSpace B S hS (pullback q W₀.ι) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback q W₀.ι) :=
     isAlgebraicSpace_pullback B S hS q W₀.ι hY hW₀.1 hZ
   have hbcW : IsPullback (pullback.fst p W₀.ι) fW f (pullback.fst q W₀.ι) :=
     isPullback_baseChangeOverBase B S hS f p q hfq W₀.ι
@@ -240,12 +242,12 @@ theorem exists_isOpenSubspace_iff_isSurjective_isFlat_baseChange
       (universallyOpen_of_isFlat_of_isLocallyOfFinitePresentation B S hS hPX hPY fW
         hfWflat hfWfp)
   have hcompOpen : IsOpenMap
-      (pointsMap B S hS (pullback p W₀.ι) (pullback.fst p W₀.ι ≫ f)) := by
+      (pointsMap B S hS (Limits.pullback p W₀.ι) (pullback.fst p W₀.ι ≫ f)) := by
     rw [hbcW.w, pointsMap_comp]
     exact (isOpenMap_pointsMap_of_presheafEtale B S hS (pullback.fst q W₀.ι) hπQetale).comp
       hfWopen
   set A : Set (points B S hS Z) := {z | ∀ y, pointsMap B S hS Y q y = z →
-    y ∈ Set.range (pointsMap B S hS (pullback p W₀.ι) (pullback.fst p W₀.ι ≫ f))}
+    y ∈ Set.range (pointsMap B S hS (Limits.pullback p W₀.ι) (pullback.fst p W₀.ι ≫ f))}
   have hAopen : IsOpen A := isOpen_setOf_forall_eq_imp_mem_range hcompOpen hqc
   set R₀ := Set.range (pointsMap B S hS W₀.toFunctor W₀.ι)
   obtain ⟨W, hWopen, hWrange⟩ := exists_isOpenSubspace_range_pointsMap_eq B S hS hZ (A ∩ R₀)
@@ -255,11 +257,11 @@ theorem exists_isOpenSubspace_iff_isSurjective_isFlat_baseChange
     intro z hz
     refine ⟨fun h y hy => ?_, fun h y hy => ?_⟩
     · obtain ⟨u, hu⟩ := h y hy
-      exact ⟨pointsMap B S hS (pullback p W₀.ι) (pullback.fst p W₀.ι) u, by
+      exact ⟨pointsMap B S hS (Limits.pullback p W₀.ι) (pullback.fst p W₀.ι) u, by
         rw [← pointsMap_comp_apply, hu]⟩
     · obtain ⟨x, hx⟩ := h y hy
       obtain ⟨u, hu⟩ : x ∈ Set.range
-          (pointsMap B S hS (pullback p W₀.ι) (pullback.fst p W₀.ι)) := by
+          (pointsMap B S hS (Limits.pullback p W₀.ι) (pullback.fst p W₀.ι)) := by
         rw [range_pointsMap_pullback_fst, Set.mem_preimage, ← hfq, pointsMap_comp_apply, hx, hy]
         exact hz
       exact ⟨u, by rw [pointsMap_comp_apply, hu, hx]⟩
@@ -280,3 +282,4 @@ theorem exists_isOpenSubspace_iff_isSurjective_isFlat_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

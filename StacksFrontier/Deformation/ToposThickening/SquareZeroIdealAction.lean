@@ -34,9 +34,10 @@ by the ideal is recognised as an extension of complexes of `O₀`-modules.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u u'
 
@@ -189,3 +190,4 @@ theorem isIso_reductionMapComplex_of_idealActionComplex
 end Deformation.ComplexLift
 
 end
+end Stacks

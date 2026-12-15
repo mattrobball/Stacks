@@ -95,8 +95,8 @@ transport to a second presentation of the same morphism, so a tag would double-c
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
-attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 
 @[expose] public noncomputable section
 
@@ -143,73 +143,73 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of the small étale site with its model, on sheaves of modules -/
 
 /-- The comparison of sites is continuous for the two topologies read through the ringed
 topoi. -/
-public theorem isContinuous_smallModelEquiv_functor_ringedTopos :
-    (smallModelEquiv B S hS).functor.IsContinuous
-      (ringedTopos B S hS).J (smallModelRingedTopos B S hS).J :=
-  inferInstanceAs ((smallModelEquiv B S hS).functor.IsContinuous
-    (topology B S hS) (smallModelTopology B S hS))
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_functor_ringedTopos :
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).J (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).J :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).functor.IsContinuous
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.smallModelTopology B S hS))
 
 attribute [local instance]
-  AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_functor_ringedTopos
+  Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_functor_ringedTopos
 
 /-- The comparison of sites, read backwards, is continuous for the two topologies read through
 the ringed topoi. -/
-public theorem isContinuous_smallModelEquiv_inverse_ringedTopos :
-    (smallModelEquiv B S hS).inverse.IsContinuous
-      (smallModelRingedTopos B S hS).J (ringedTopos B S hS).J :=
-  inferInstanceAs ((smallModelEquiv B S hS).inverse.IsContinuous
-    (smallModelTopology B S hS) (topology B S hS))
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_inverse_ringedTopos :
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).J (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).J :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).inverse.IsContinuous
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelTopology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS))
 
 attribute [local instance]
-  AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_inverse_ringedTopos
+  Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_inverse_ringedTopos
 
 /-- Continuity of the comparison at the `symm` spelling, which
 `Stacks.SheafOfModules.SiteEquivalence.restrictEquivalence` demands. -/
-public theorem isContinuous_smallModelEquiv_symm_functor :
-    (smallModelEquiv B S hS).symm.functor.IsContinuous
-      (smallModelRingedTopos B S hS).J (ringedTopos B S hS).J :=
-  isContinuous_smallModelEquiv_inverse_ringedTopos B S hS
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_functor :
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).symm.functor.IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).J (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).J :=
+  Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_inverse_ringedTopos B S hS
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_functor
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_functor
 
 /-- Continuity of the comparison, read backwards, at the `symm` spelling. -/
-public theorem isContinuous_smallModelEquiv_symm_inverse :
-    (smallModelEquiv B S hS).symm.inverse.IsContinuous
-      (ringedTopos B S hS).J (smallModelRingedTopos B S hS).J :=
-  isContinuous_smallModelEquiv_functor_ringedTopos B S hS
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_inverse :
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).symm.inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).J (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).J :=
+  Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_functor_ringedTopos B S hS
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_inverse
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isContinuous_smallModelEquiv_symm_inverse
 
 /-- **Transport of sheaves of modules to the model is an equivalence** `Mod(𝒪) ≌ Mod(𝒪_model)`.
 Its functor is the pushforward along `AlgebraicGeometry.SmallEtale.fromEtaleHom` — restriction of
 sections to the model — and its inverse the pushforward along
 `AlgebraicGeometry.SmallEtale.toEtaleHom`. -/
-public def modelModulesEquiv :
-    _root_.SheafOfModules.{u} (structureSheaf B S hS) ≌
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv :
+    _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) ≌
       _root_.SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallModelRingedTopos B S hS).O) :=
-  Stacks.SheafOfModules.SiteEquivalence.restrictEquivalence (smallModelEquiv B S hS).symm
-    (smallModelRingedTopos B S hS).J (ringedTopos B S hS).J
-    (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos B S hS).O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).O) :=
+  Stacks.SheafOfModules.SiteEquivalence.restrictEquivalence (Stacks.AlgebraicGeometry.SmallEtale.smallModelEquiv B S hS).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS).J (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).J
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O)
 
 /-- The functor of `AlgebraicGeometry.SmallEtale.modelModulesEquiv` is the pushforward of sheaves
 of modules along `AlgebraicGeometry.SmallEtale.fromEtaleHom`, whose structure map is the
 identity. -/
 @[simp]
-public theorem modelModulesEquiv_functor :
-    (modelModulesEquiv B S hS).functor = (fromEtaleHom B S hS).pushforwardTopos := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv_functor :
+    (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor = (Stacks.AlgebraicGeometry.SmallEtale.fromEtaleHom B S hS).pushforwardTopos := rfl
 
 /-- The inverse of `AlgebraicGeometry.SmallEtale.modelModulesEquiv` is the pushforward of sheaves
 of modules along `AlgebraicGeometry.SmallEtale.toEtaleHom`. -/
 @[simp]
-public theorem modelModulesEquiv_inverse :
-    (modelModulesEquiv B S hS).inverse = (toEtaleHom B S hS).pushforwardTopos := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv_inverse :
+    (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).inverse = (Stacks.AlgebraicGeometry.SmallEtale.toEtaleHom B S hS).pushforwardTopos := rfl
 
 /-! ### `ε^*` on the small étale site, at the two spellings -/
 
@@ -217,8 +217,8 @@ public theorem modelModulesEquiv_inverse :
 adjoints of the direct image along `ε`; this is
 `AlgebraicGeometry.RingedSite.HomGeneral.pullbackModulesToposIsoGeneral` read at `ε`, exactly as
 `AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule` reads it. -/
-public def assocIso : toZariskiModulePullback B S hS ≅ associatedModule B S hS :=
-  RingedSite.HomGeneral.pullbackModulesToposIsoGeneral (toZariskiRingedSiteHom B S hS)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.assocIso : Stacks.AlgebraicGeometry.SmallEtale.toZariskiModulePullback B S hS ≅ Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS :=
+  Stacks.AlgebraicGeometry.RingedSite.HomGeneral.pullbackModulesToposIsoGeneral (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS)
 
 /-- **The zero-detection assertion of Stacks 08H8, at the associated-module spelling of `ε^*`.**
 If `𝓕^a = 0` then `𝓕 = 0`, for an arbitrary sheaf of `𝒪_S`-modules `𝓕`.
@@ -226,22 +226,22 @@ If `𝓕^a = 0` then `𝓕 = 0`, for an arbitrary sheaf of `𝒪_S`-modules `�
 This is
 `AlgebraicGeometry.SmallEtale.isZero_of_isZero_toZariskiModulePullback` read through
 `AlgebraicGeometry.SmallEtale.assocIso`. -/
-public theorem isZero_of_isZero_associatedModule_general
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule_general
     (F : _root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
-    (h : IsZero ((associatedModule B S hS).obj F)) : IsZero F :=
-  isZero_of_isZero_toZariskiModulePullback B S hS F (h.of_iso ((assocIso B S hS).app F))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
+    (h : IsZero ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F)) : IsZero F :=
+  Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_toZariskiModulePullback B S hS F (h.of_iso ((Stacks.AlgebraicGeometry.SmallEtale.assocIso B S hS).app F))
 
 /-! ### `ε` read on the model -/
 
 /-- **`ε_model_*` is transport to the small étale site followed by `ε_*`.**  `ε_model` is by
 definition the composite of `ε` with the comparison of the model, and the pushforward of sheaves
 of modules along a composite is the composite of the pushforwards. -/
-public def pushCompIso :
-    (toEtaleHom B S hS).pushforwardTopos ⋙ (toZariskiRingedToposHom B S hS).pushforwardTopos ≅
-      (toZariskiSmallModelHom B S hS).pushforwardTopos :=
-  _root_.SheafOfModules.pushforwardComp (toZariskiRingedToposHom B S hS).fSharpRing
-    (toEtaleHom B S hS).fSharpRing
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.pushCompIso :
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleHom B S hS).pushforwardTopos ⋙ (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposHom B S hS).pushforwardTopos ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pushforwardTopos :=
+  _root_.SheafOfModules.pushforwardComp (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposHom B S hS).fSharpRing
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleHom B S hS).fSharpRing
 
 /-- **The factorization `ε_model^* ≅ ε^* ⋙ (transport to the model)`.**
 
@@ -249,39 +249,39 @@ public def pushCompIso :
 `AlgebraicGeometry.SmallEtale.pushCompIso`; `ε^*` is left adjoint to `ε_*` and transport to the
 model is left adjoint to `(toEtaleHom)_*`, being the inverse of an equivalence.  So the two
 composites are left adjoints of isomorphic functors. -/
-public def pullbackToposIsoAssociatedModel :
-    (toZariskiSmallModelHom B S hS).pullbackTopos ≅
-      associatedModule B S hS ⋙ (modelModulesEquiv B S hS).functor :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackToposIsoAssociatedModel :
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos ≅
+      Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS ⋙ (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor :=
   Adjunction.leftAdjointUniq
-    ((toZariskiSmallModelHom B S hS).pullbackPushforwardAdjunctionTopos)
-    ((((toZariskiRingedToposHom B S hS).pullbackPushforwardAdjunctionToposGeneral).comp
-      (modelModulesEquiv B S hS).toAdjunction).ofNatIsoRight (pushCompIso B S hS))
+    ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackPushforwardAdjunctionTopos)
+    ((((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposHom B S hS).pullbackPushforwardAdjunctionToposGeneral).comp
+      (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).toAdjunction).ofNatIsoRight (Stacks.AlgebraicGeometry.SmallEtale.pushCompIso B S hS))
 
 /-- **The exactness assertion of Stacks 08H8 for `ε` read on the model**, left exactness: the
 pullback of sheaves of modules along `ε_model` preserves finite limits.
 
 `ε^*` is left exact by `AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule` and
 transport to the model is an equivalence. -/
-public instance preservesFiniteLimits_pullbackTopos_toZariskiSmallModelHom :
-    PreservesFiniteLimits (toZariskiSmallModelHom B S hS).pullbackTopos := by
-  have h1 : PreservesFiniteLimits (associatedModule B S hS) :=
-    preservesFiniteLimits_associatedModule B S hS
-  have h2 : PreservesLimitsOfSize.{0, 0} (modelModulesEquiv B S hS).functor :=
-    Adjunction.rightAdjoint_preservesLimits (modelModulesEquiv B S hS).symm.toAdjunction
-  have h2' : PreservesFiniteLimits (modelModulesEquiv B S hS).functor :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_pullbackTopos_toZariskiSmallModelHom :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos := by
+  have h1 : PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS) :=
+    Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule B S hS
+  have h2 : PreservesLimitsOfSize.{0, 0} (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor :=
+    Adjunction.rightAdjoint_preservesLimits (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).symm.toAdjunction
+  have h2' : PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor :=
     @PreservesLimitsOfSize.preservesFiniteLimits _ _ _ _ _ h2
   have hcomp : PreservesFiniteLimits
-      (associatedModule B S hS ⋙ (modelModulesEquiv B S hS).functor) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS ⋙ (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor) :=
     @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ h1 h2'
   exact @preservesFiniteLimits_of_natIso _ _ _ _ _ _
-    (pullbackToposIsoAssociatedModel B S hS).symm hcomp
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackToposIsoAssociatedModel B S hS).symm hcomp
 
 /-- Right exactness of `ε_model^*`, which needs no input: it is a left adjoint. -/
-public theorem preservesFiniteColimits_pullbackTopos_toZariskiSmallModelHom :
-    PreservesFiniteColimits (toZariskiSmallModelHom B S hS).pullbackTopos :=
-  have : PreservesColimitsOfSize.{0, 0} (toZariskiSmallModelHom B S hS).pullbackTopos :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_pullbackTopos_toZariskiSmallModelHom :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos :=
+  have : PreservesColimitsOfSize.{0, 0} (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos :=
     Adjunction.leftAdjoint_preservesColimits
-      (toZariskiSmallModelHom B S hS).pullbackPushforwardAdjunctionTopos
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackPushforwardAdjunctionTopos
   PreservesColimitsOfSize.preservesFiniteColimits _
 
 /-- **The zero-detection assertion of Stacks 08H8 for `ε` read on the model.**  If the pullback
@@ -290,15 +290,15 @@ of a sheaf of `𝒪_S`-modules along `ε_model` vanishes then the sheaf vanishes
 Along the factorization, that pullback is `𝓕^a` transported to the model; transport is an
 equivalence, so it reflects the zero object, and `𝓕^a = 0` forces `𝓕 = 0` by
 `AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule_general`. -/
-public theorem isZero_of_isZero_pullbackTopos_toZariskiSmallModelHom
-    (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
-    (h : IsZero ((toZariskiSmallModelHom B S hS).pullbackTopos.obj F)) : IsZero F := by
-  refine isZero_of_isZero_associatedModule_general B S hS F ?_
-  have h' : IsZero ((modelModulesEquiv B S hS).functor.obj
-      ((associatedModule B S hS).obj F)) :=
-    h.of_iso ((pullbackToposIsoAssociatedModel B S hS).app F).symm
-  exact (Functor.map_isZero (modelModulesEquiv B S hS).inverse h').of_iso
-    ((modelModulesEquiv B S hS).unitIso.app _)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_pullbackTopos_toZariskiSmallModelHom
+    (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
+    (h : IsZero ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos.obj F)) : IsZero F := by
+  refine Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule_general B S hS F ?_
+  have h' : IsZero ((Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).functor.obj
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F)) :=
+    h.of_iso ((Stacks.AlgebraicGeometry.SmallEtale.pullbackToposIsoAssociatedModel B S hS).app F).symm
+  exact (Functor.map_isZero (Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).inverse h').of_iso
+    ((Stacks.AlgebraicGeometry.SmallEtale.modelModulesEquiv B S hS).unitIso.app _)
 
 end AlgebraicGeometry.SmallEtale
 

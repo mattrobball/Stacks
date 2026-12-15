@@ -78,7 +78,7 @@ generating set of the image `p / I = Ideal.map (Quotient.mk I) p`). This is the
 "a regular system of parameters of the base maps to part of one upstairs, and a
 regular system of parameters of the closed fibre lifts to the rest" content of
 the Stacks 031E argument, isolated as an elementary ring-theoretic fact. -/
-theorem spanFinrank_le_add_spanFinrank_map_quotient
+theorem _root_.Stacks.spanFinrank_le_add_spanFinrank_map_quotient
     {R : Type*} [CommRing R] [IsNoetherianRing R] {I p : Ideal R} (h : I ≤ p) :
     p.spanFinrank ≤ I.spanFinrank + (Ideal.map (Ideal.Quotient.mk I) p).spanFinrank := by
   classical
@@ -163,7 +163,7 @@ base and regular closed fibre: if `A → B` is flat and local, `A` is a regular 
   ega "IV 7.5.1.1" "special case",
   ega "IV 7.5.3" "more general",
   ega "IV 7.5.4" "(iii), special case", sga "1 I 9.1" "ascent", sga "6 X 7.7" "special case"]
-theorem isRegularLocalRing_of_flat_of_regular_closedFibre
+theorem _root_.Stacks.isRegularLocalRing_of_flat_of_regular_closedFibre
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [IsNoetherianRing A] [IsNoetherianRing B]
     [IsLocalRing A] [IsLocalRing B] [Module.Flat A B]
@@ -198,7 +198,7 @@ theorem isRegularLocalRing_of_flat_of_regular_closedFibre
   have hsub : (IsLocalRing.maximalIdeal B).spanFinrank ≤
       I.spanFinrank
         + (Ideal.map (Ideal.Quotient.mk I) (IsLocalRing.maximalIdeal B)).spanFinrank :=
-    spanFinrank_le_add_spanFinrank_map_quotient hIle
+    Stacks.spanFinrank_le_add_spanFinrank_map_quotient hIle
   -- spanFinrank(I) ≤ spanFinrank(𝔪_A), since `I` is the image of `𝔪_A`.
   have hIspan : I.spanFinrank ≤ (IsLocalRing.maximalIdeal A).spanFinrank := by
     rw [hI]
@@ -249,7 +249,7 @@ is isomorphic, as an `S`-algebra, to the quotient `Sₚ ⧸ pSₚ` where
 `Sₚ = Localization (algebraMapSubmonoid S p.primeCompl)`. Adapted from the
 `Ideal.Fiber.algEquivQuotient` development in Mathlib's
 `RingTheory.LocalRing.ResidueField.Fiber`. -/
-noncomputable def fibreAlgEquivAux₁
+noncomputable def _root_.Stacks.fibreAlgEquivAux₁
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime] :
     letI Sp := Localization (algebraMapSubmonoid S p.primeCompl)
     letI pS := p.map (algebraMap R S)
@@ -297,7 +297,7 @@ open Algebra TensorProduct in
 ring `S ⊗_R κ(p)`, the localization `(S ⊗_R κ(p))_{q'}` is isomorphic, as an
 `R`-algebra, to the closed fibre `S_r ⧸ p S_r`, where `r = q' ∩ S`. Adapted from
 `Ideal.Fiber.algEquivAux₂`. -/
-noncomputable def fibreAlgEquivAux₂
+noncomputable def _root_.Stacks.fibreAlgEquivAux₂
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
     (q' : Ideal (S ⊗[R] IsLocalRing.ResidueField (Localization.AtPrime p))) [q'.IsPrime]
     (r : Ideal S) [r.IsPrime]
@@ -313,7 +313,7 @@ noncomputable def fibreAlgEquivAux₂
   haveI hr : r.IsPrime := Ideal.IsPrime.comap _
   letI Sr := Localization.AtPrime r
   letI e₁ : (S ⊗[R] IsLocalRing.ResidueField (Localization.AtPrime p)) ≃ₐ[S]
-      Sp ⧸ pS.map (algebraMap S Sp) := fibreAlgEquivAux₁ p
+      Sp ⧸ pS.map (algebraMap S Sp) := Stacks.fibreAlgEquivAux₁ p
   letI q'' : Ideal (Sp ⧸ pS.map (algebraMap S Sp)) := q'.comap e₁.symm.toRingHom
   haveI : q''.IsPrime := Ideal.IsPrime.comap _
   haveI hloR : q''.LiesOver r := by
@@ -349,7 +349,7 @@ noncomputable def fibreAlgEquivAux₂
       (Sr ⧸ pS.map (algebraMap S Sr))).restrictScalars R)
 
 /-- The extension of the maximal ideal of `R_p` to a ring `B` over it is the extension of `p`. -/
-private theorem map_maximalIdeal_atPrime_eq_map
+private theorem _root_.Stacks.map_maximalIdeal_atPrime_eq_map
     {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] (p : Ideal R) [p.IsPrime]
     [Algebra (Localization.AtPrime p) B] [IsScalarTower R (Localization.AtPrime p) B] :
     (IsLocalRing.maximalIdeal (Localization.AtPrime p)).map
@@ -365,13 +365,13 @@ property `(R_k)`. -/
   ega "IV 6.5.3" "(ii), affine case",
   ega "IV 17.5.8" "(iii)",
   ega "IV 7.3.8" "(v_n), special case", sga "6 X 7.7" "special case"]
-theorem property_Rk_of_flat_of_fibre_of_base
+theorem _root_.Stacks.property_Rk_of_flat_of_fibre_of_base
     (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
     (k : ℕ)
-    (hfib : ∀ (p : Ideal R) [p.IsPrime], HasPropertyRk (fibreRing R S p) k)
-    (hR : HasPropertyRk R k) :
-    HasPropertyRk S k := by
+    (hfib : ∀ (p : Ideal R) [p.IsPrime], Stacks.HasPropertyRk (Stacks.fibreRing R S p) k)
+    (hR : Stacks.HasPropertyRk R k) :
+    Stacks.HasPropertyRk S k := by
   -- Flatness gives going-down, the hypothesis of the dimension formula.
   have : Algebra.HasGoingDown R S := Algebra.HasGoingDown.of_flat
   -- Unwind `(R_k)` at a single prime `q` of `S` of height `≤ k`.
@@ -446,7 +446,7 @@ theorem property_Rk_of_flat_of_fibre_of_base
       rw [hcomp]
       exact hP
     -- (2) The localization of the fibre ring at q' is the closed fibre S_q ⧸ p S_q.
-    have hiso := fibreAlgEquivAux₂ p q' q hrq
+    have hiso := Stacks.fibreAlgEquivAux₂ p q' q hrq
     -- (3) Height of `q'` is `≤ k`, via the closed-fibre dimension.
     -- `B = S_q ⧸ p S_q` is the localization of `S/pS` at the fibre prime `q̄`.
     set pS : Ideal S := Ideal.map (algebraMap R S) p with hpS_def
@@ -531,10 +531,10 @@ theorem property_Rk_of_flat_of_fibre_of_base
       Ideal.map (algebraMap (Localization.AtPrime p) (Localization.AtPrime q))
         (IsLocalRing.maximalIdeal (Localization.AtPrime p))
       = Ideal.map (algebraMap S (Localization.AtPrime q)) (Ideal.map (algebraMap R S) p) := by
-    rw [map_maximalIdeal_atPrime_eq_map, IsScalarTower.algebraMap_eq R S (Localization.AtPrime q),
+    rw [Stacks.map_maximalIdeal_atPrime_eq_map, IsScalarTower.algebraMap_eq R S (Localization.AtPrime q),
       ← Ideal.map_map]
   rw [← hidealeq] at hClosedFibreReg
-  exact isRegularLocalRing_of_flat_of_regular_closedFibre
+  exact Stacks.isRegularLocalRing_of_flat_of_regular_closedFibre
     (Localization.AtPrime p) (Localization.AtPrime q) hRp hClosedFibreReg
 
 /-!
@@ -606,7 +606,7 @@ Serre condition, depth, Krull dimension, flat ring map, fibre ring, ascent, Noet
 
 namespace Stacks.Serre.DepthConditionAscent
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing RingTheory.Sequence
 
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
 
@@ -651,7 +651,7 @@ public lemma min_le_depth_self_of_flat {A B : Type*} [CommRing A] [CommRing B] [
       ((maximalIdeal B).map (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A B)))).height :=
     Ideal.height_le_height_add_of_liesOver _ _
   rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim] at hA ⊢
-  rw [ringKrullDim_quotient_eq_height_map_maximalIdeal hItop] at hfib
+  rw [IsLocalRing.ringKrullDim_quotient_eq_height_map_maximalIdeal hItop] at hfib
   rw [hdepth]
   have key : min (k : ℕ∞) (maximalIdeal B).height ≤
       Module.depth A (maximalIdeal A) A +
@@ -866,21 +866,21 @@ of `k` and the dimension of that localization. The inequalities are read in `Wit
   See the module docstring.",
   ega "IV 6.4.1" "(ii), affine E=O,F=O",
   ega "IV 12.1.5" "(i), F=O_X, G=O_Y"]
-public theorem min_le_depth_atPrime_of_flat {R : Type u} {S : Type v} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.min_le_depth_atPrime_of_flat {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S] {k : ℕ}
     (hfibre : ∀ (p : Ideal R) [p.IsPrime] (Q : Ideal (p.Fiber S)) [Q.IsPrime],
       min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime Q)) ≤
-        (Module.depth (Localization.AtPrime Q)
+        (Stacks.Module.depth (Localization.AtPrime Q)
           (IsLocalRing.maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q) :
             WithBot ℕ∞))
     (hR : ∀ (p : Ideal R) [p.IsPrime],
       min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime p)) ≤
-        (Module.depth (Localization.AtPrime p)
+        (Stacks.Module.depth (Localization.AtPrime p)
           (IsLocalRing.maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p) :
             WithBot ℕ∞)) :
     ∀ (q : Ideal S) [q.IsPrime],
       min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime q)) ≤
-        (Module.depth (Localization.AtPrime q)
+        (Stacks.Module.depth (Localization.AtPrime q)
           (IsLocalRing.maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) :
             WithBot ℕ∞) := Stacks.Serre.DepthConditionAscent.solution (R := R) hfibre hR
 

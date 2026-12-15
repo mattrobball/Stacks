@@ -57,6 +57,7 @@ Kuhlmann calls the "largest perfect subfield".
 
 @[expose] public section
 
+namespace Stacks
 variable (F : Type*) [Field F] (p : ℕ) [ExpChar F p]
 
 /-- The perfect core `⋂_{n ≥ 1} F ^ (p ^ n)` of a field `F` of exponential characteristic `p`,
@@ -427,3 +428,4 @@ theorem isSeparable_of_mem_perfectCore_of_surjective {k l K L : Type*} [Field k]
     (mem_perfectCore_ringEquiv_iff
       (RingEquiv.ofBijective (algebraMap l L) ⟨(algebraMap l L).injective, hsurj⟩) y).mp hx
   exact isSeparable_algebraMap_tower_top K (hcore y hy)
+end Stacks

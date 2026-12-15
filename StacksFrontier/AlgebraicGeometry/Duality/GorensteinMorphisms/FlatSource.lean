@@ -110,9 +110,9 @@ of the scheme-theoretic fibre. -/
 public theorem isGorensteinLocalRing_fiberStalk_of_flat
     (h : ClosedFibreGorensteinOfFlat.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y)
     [AlgebraicGeometry.IsGorenstein X] [IsLocallyNoetherian Y] [Flat f] (x : X) :
-    letI : IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber f (f x)
+    letI : IsLocallyNoetherian (f.fiber (f x)) := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
     Dualizing.IsGorensteinLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
-  let : IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber f (f x)
+  let : IsLocallyNoetherian (f.fiber (f x)) := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
   let R := Y.presheaf.stalk (f x)
   let A := X.presheaf.stalk x
   let : Algebra R A := (f.stalkMap x).hom.toAlgebra
@@ -131,7 +131,7 @@ public theorem isGorensteinLocalRing_fiberStalk_of_flat
   let : IsNoetherianRing (A ⧸ I) := Ideal.Quotient.isNoetherianRing I
   have hI : I = Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal R) := rfl
   exact Dualizing.isGorensteinLocalRing_of_ringEquiv
-    (((Ideal.quotEquivOfEq hI).trans (quotientStalkEquivFiberStalk f x)).symm)
+    (((Ideal.quotEquivOfEq hI).trans (AlgebraicGeometry.quotientStalkEquivFiberStalk f x)).symm)
     (h R A (AlgebraicGeometry.IsGorenstein.isGorensteinLocalRing x))
 
 end Stacks.Duality
@@ -144,11 +144,11 @@ Gorenstein source is a Gorenstein morphism.**
 Local Noetherianity of the fibres is not an extra assumption: it follows from local
 Noetherianity of the source, so it is packaged existentially, as the Gorenstein-morphism
 predicate requires a proof of it. -/
-public theorem isGorenstein_of_flat (h : Stacks.Duality.ClosedFibreGorensteinOfFlat.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsGorenstein X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorenstein_of_flat (h : Stacks.Duality.ClosedFibreGorensteinOfFlat.{u})
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Stacks.AlgebraicGeometry.IsGorenstein X]
     [IsLocallyNoetherian Y] [Flat f] :
-    ∃ hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y), IsGorenstein f hf :=
-  ⟨isLocallyNoetherian_fiber f, fun x =>
+    ∃ hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y), Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein f hf :=
+  ⟨Stacks.Root.AlgebraicGeometry.isLocallyNoetherian_fiber f, fun x =>
     ⟨AlgebraicGeometry.Flat.stalkMap f x,
       Stacks.Duality.isGorensteinLocalRing_fiberStalk_of_flat h f x⟩⟩
 

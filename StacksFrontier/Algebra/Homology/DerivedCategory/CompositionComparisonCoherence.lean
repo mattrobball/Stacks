@@ -30,9 +30,11 @@ properties of `t` used to paste derived comparison maps:
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Abelian C] [Abelian D] [Abelian E]
@@ -155,3 +157,4 @@ theorem rightDerivedFunctorPlusComp_paste {F₁ : C ⥤ D} {G₁ : D ⥤ E} {H�
 end Coherence
 
 end CategoryTheory.Functor
+end Stacks

@@ -104,7 +104,7 @@ and give the bijection of
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open HomogeneousLocalization (Away)
 open Stacks.Ample (IsInvertibleModule)
@@ -122,7 +122,7 @@ open Stacks.AlgebraicGeometry.ProjChartSectionPullback (pullbackNatTensorPowIso_
 open Stacks.AlgebraicGeometry.ProjSectionsUnique (Pair)
 open Stacks.AlgebraicGeometry.ProjTripleFunctorLaws (unitorPow_hom_app_pullSection_one)
 open Stacks.AlgebraicGeometry.ProjTriplePullback (pullbackSections)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.PullbackUnitSection (unitPullbackHom pullbackSectionHom_app)
 open Stacks.TensorPowerTrivialize (resTop)
@@ -166,9 +166,9 @@ def pullbackTwistComp (h : Y' ⟶ Y) (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (
     pullbackTwist 𝒜 (h ≫ φ) c ≅ (Scheme.Modules.pullback h).obj (pullbackTwist 𝒜 φ c) :=
   eqToIso (congrArg
       (fun m : Y' ⟶ AlgebraicGeometry.Proj 𝒜 =>
-        (Scheme.Modules.pullback m).obj (twistingSheaf 𝒜 c))
+        (Scheme.Modules.pullback m).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 c))
       (Category.assoc h φ (degreeOpen 𝒜 d).ι)) ≪≫
-    ((pullbackCompIso h (toProj 𝒜 φ)).app (twistingSheaf 𝒜 c)).symm
+    ((pullbackCompIso h (toProj 𝒜 φ)).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 c)).symm
 
 /-- **The degree-`d` section of `f` pulled back along a composite is its pullback along `φ`,
 pulled back along `h`**, through `pullbackTwistComp`. This is
@@ -181,14 +181,14 @@ theorem pullbackTwistComp_hom_app_pullbackDegreeSection (h : Y' ⟶ Y)
           (pullbackDegreeSection 𝒜 φ f) :=
   Eq.trans
     (congrArg
-      (fun z : Γ((Scheme.Modules.pullback (h ≫ toProj 𝒜 φ)).obj (twistingSheaf 𝒜 (d : ℤ)), ⊤) =>
+      (fun z : Γ((Scheme.Modules.pullback (h ≫ toProj 𝒜 φ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)), ⊤) =>
         Scheme.Modules.Hom.app
-          ((pullbackCompIso h (toProj 𝒜 φ)).app (twistingSheaf 𝒜 (d : ℤ))).inv ⊤ z)
+          ((pullbackCompIso h (toProj 𝒜 φ)).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))).inv ⊤ z)
       (pullbackSectionHom_congr (Category.assoc h φ (degreeOpen 𝒜 d).ι)
-        (twistingSheaf 𝒜 (d : ℤ))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 d f)))
     (Stacks.AlgebraicGeometry.ProjTripleFunctorLaws.pullbackSectionHom_comp h (toProj 𝒜 φ)
-      (twistingSheaf 𝒜 (d : ℤ))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))
       (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 d f)).symm
 
 /-- **A local identity between pulled-back sections of the tensor powers.** If over an open `W`

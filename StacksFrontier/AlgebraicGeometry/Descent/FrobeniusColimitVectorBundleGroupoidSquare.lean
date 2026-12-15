@@ -45,16 +45,18 @@ first is an equivalence as soon as the second is.
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v₂ u₂ u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -73,7 +75,7 @@ def frobeniusVectorBundleGroupoidInclusion (U : BigHOver B S hS) :
 /-- **The groupoid fibre of Stacks Tag 0EXE is the core of the category of finite locally free
 modules.** -/
 theorem isCoreInclusion_frobeniusVectorBundleGroupoidInclusion (U : BigHOver B S hS) :
-    (frobeniusVectorBundleGroupoidInclusion B S hS p hpS U).IsCoreInclusion where
+    (CategoryTheory.Functor.IsCoreInclusion (frobeniusVectorBundleGroupoidInclusion B S hS p hpS U)) where
   faithful := ⟨fun {_ _} _ _ h ↦
     ObjectProperty.hom_ext _ (Core.hom_ext (congrArg (fun k ↦ k.hom) h))⟩
   isIso_map {_ _} g :=
@@ -300,7 +302,7 @@ omit hpS in
 /-- The square comparison of a commutative square of schemes, on a sheaf of modules: the
 composition comparison along the first route, the transport along the square, and the inverse of
 the composition comparison along the second route. -/
-lemma frobeniusColimitPullbackSquareIso_hom_app_eq_comp_eqToHom_comp {X X' Z E : Scheme.{u}}
+lemma frobeniusColimitPullbackSquareIso_hom_app_eq_comp_eqToHom_comp {X X' Z E : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z) (hX : IsInCharacteristic X p)
     (hX' : IsInCharacteristic X' p) (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
     (hw : q ≫ b = e ≫ z) (N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) :
@@ -381,7 +383,7 @@ def frobeniusVectorBundleGroupoidTwoFibreProductInclusion {X' Z E : BigHOver B S
         (frobeniusColimitVectorBundlesPullback p ((BigHOver.toScheme B S hS).map d)
           (isInCharacteristic_bigHOver B S hS p hpS E)
           (isInCharacteristic_bigHOver B S hS p hpS X')) :=
-  CategoricalPullback.map
+  CategoryTheory.Limits.CategoricalPullback.map
     ((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).map e.op.toLoc).toFunctor
     ((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).map d.op.toLoc).toFunctor
     (frobeniusVectorBundleGroupoidInclusion B S hS p hpS Z)
@@ -498,7 +500,7 @@ lemma frobeniusVectorBundleGroupoid_squareComparison_iso_hom_hom
       ((BigHOver.pseudofunctorSquareIso (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS)
         b z d e hw).hom.app M).hom.iso.hom := by
   simp only [frobeniusVectorBundleGroupoidTwoFibreProductInclusion,
-    CategoricalPullback.map_obj_iso_hom, ObjectProperty.FullSubcategory.comp_hom]
+    CategoryTheory.Limits.CategoricalPullback.map_obj_iso_hom, ObjectProperty.FullSubcategory.comp_hom]
   exact (Category.id_comp _).trans ((Category.comp_id _).trans rfl)
 
 variable {B S hS p} in
@@ -662,11 +664,11 @@ theorem isEquivalence_pseudofunctorSquareComparison_frobeniusVectorBundleGroupoi
     (BigHOver.pseudofunctorSquareComparison
       (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) b z d e hw).IsEquivalence := by
   have := (isCoreInclusion_frobeniusVectorBundleGroupoidInclusion B S hS p hpS E).faithful
-  have hv : (frobeniusVectorBundleGroupoidTwoFibreProductInclusion hpS d e).IsIsoWide :=
-    CategoricalPullback.isIsoWide_map
+  have hv : (CategoryTheory.Functor.IsIsoWide (frobeniusVectorBundleGroupoidTwoFibreProductInclusion hpS d e)) :=
+    CategoryTheory.Limits.CategoricalPullback.isIsoWide_map
       (isCoreInclusion_frobeniusVectorBundleGroupoidInclusion B S hS p hpS Z).toIsIsoWide
       (isCoreInclusion_frobeniusVectorBundleGroupoidInclusion B S hS p hpS X').toIsIsoWide
-  exact Functor.isEquivalence_of_isCoreInclusion
+  exact CategoryTheory.Functor.isEquivalence_of_isCoreInclusion
     (E := frobeniusColimitVectorBundlesComparison p ((BigHOver.toScheme B S hS).map b)
         ((BigHOver.toScheme B S hS).map z) ((BigHOver.toScheme B S hS).map d)
         ((BigHOver.toScheme B S hS).map e) (isInCharacteristic_bigHOver B S hS p hpS X)
@@ -703,3 +705,4 @@ theorem isEquivalence_twoFibreProductComparison_frobeniusVectorBundleGroupoidFib
 end AlgebraicGeometry
 
 end
+end Stacks

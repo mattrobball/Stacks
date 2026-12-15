@@ -116,6 +116,7 @@ the forms and therefore lies in `pⁿ Ω^{i+2}` as soon as `d η` lies in `pⁿ 
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -125,7 +126,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v w uI
 
@@ -138,13 +139,13 @@ variable {J : Ideal B} (hJ : DividedPowers J)
 
 /-- **The `p`-adic completion `D` of `B`.** -/
 public abbrev completedDividedPowerRing : Type v :=
-  AdicCompletion (pAdicIdeal (A := B) p) B
+  AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B
 
 /-- **The module `Ω^i_D`**, the `p`-adic completion of the divided power differential forms
 `Ω^i_{B/A,δ}` of [Stacks, Tag 07HZ].  The completion is taken along `(p) ⊆ B`, which is what
 makes it a module over `D`. -/
 public abbrev completedDividedPowerForms (i : ℕ) : Type v :=
-  AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentialForms (A := A) hJ i)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) (dividedPowerDifferentialForms (A := A) hJ i)
 
 /-! ### The universal differential of the completion -/
 
@@ -175,8 +176,8 @@ public noncomputable def completedFormsDifferential :
 /-- The universal differential of the completion extends the uncompleted one. -/
 @[simp] public theorem completedFormsDifferential_of (b : B) :
     completedFormsDifferential p A hJ
-        (AdicCompletion.of (pAdicIdeal (A := B) p) B b) =
-      AdicCompletion.of (pAdicIdeal (A := B) p)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p)
         (dividedPowerDifferentialForms (A := A) hJ 1) (dividedPowerOneForm A hJ b) :=
   PAdicCompletion.mapAddHom_of p B B (dividedPowerOneForm A hJ) b
 
@@ -204,9 +205,9 @@ public noncomputable def completedDividedPowerWedge (i : ℕ) :
     (omega : dividedPowerDifferentialForms (A := A) hJ i)
     (eta : dividedPowerDifferentialForms (A := A) hJ 1) :
     completedDividedPowerWedge p A hJ i
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega)
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ eta) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerWedge hJ i omega eta) :=
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ eta) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (dividedPowerWedge hJ i omega eta) :=
   PAdicCompletion.mapBilinear_of_of p B (dividedPowerWedge hJ i) omega eta
 
 /-- The value of the wedge product of completed forms at the level `pⁿ`. -/
@@ -244,9 +245,9 @@ public noncomputable def completedDividedPowerWedgeMul (i j : ℕ) :
     (omega : dividedPowerDifferentialForms (A := A) hJ i)
     (eta : dividedPowerDifferentialForms (A := A) hJ j) :
     completedDividedPowerWedgeMul p A hJ i j
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega)
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ eta) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (exteriorPower.wedgeMul i j omega eta) := by
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ eta) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (exteriorPower.wedgeMul i j omega eta) := by
   rw [completedDividedPowerWedgeMul, PAdicCompletion.mapBilinear_of_of]
 
 /-- The value of the bigraded wedge product of completed forms at the level `pⁿ`. -/
@@ -271,13 +272,13 @@ proved for one is an identity for the other.  It is the completion of
 public theorem completedDividedPowerWedge_eq_wedgeMul (i : ℕ)
     (x : completedDividedPowerForms p A hJ i) (y : completedDividedPowerForms p A hJ 1) :
     completedDividedPowerWedge p A hJ i x y =
-      AdicCompletion.map (pAdicIdeal (A := B) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := B) p)
         (exteriorPower.degCongr (R := B) (M := dividedPowerDifferentials (A := A) hJ)
           (Nat.add_comm 1 i)).toLinearMap
         (completedDividedPowerWedgeMul p A hJ 1 i y x) := by
   change PAdicCompletion.mapBilinear p B (dividedPowerWedge hJ i) x y = _
   refine (PAdicCompletion.mapBilinear_eq_of_val p B (dividedPowerWedge hJ i)
-    (fun u v ↦ AdicCompletion.map (pAdicIdeal (A := B) p)
+    (fun u v ↦ AdicCompletion.map (DividedPowers.pAdicIdeal (A := B) p)
       (exteriorPower.degCongr (R := B) (M := dividedPowerDifferentials (A := A) hJ)
         (Nat.add_comm 1 i)).toLinearMap
       (completedDividedPowerWedgeMul p A hJ 1 i v u)) ?_ x y).symm
@@ -298,8 +299,8 @@ public noncomputable def completedDividedPowerDeRham (i : ℕ) :
 @[simp] public theorem completedDividedPowerDeRham_of (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) hJ i) :
     completedDividedPowerDeRham p A hJ i
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerDeRham hJ i omega) :=
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (dividedPowerDeRham hJ i omega) :=
   PAdicCompletion.mapAddHom_of p B B (dividedPowerDeRhamHom hJ i) omega
 
 /-- The value of the de Rham differential of the completed forms at the level `pⁿ`. -/
@@ -317,7 +318,7 @@ public theorem completedDividedPowerDeRham_val (i n : ℕ)
 
 /-- Every level `pⁿ` of an element of a `p`-adic completion is the class of some element. -/
 private theorem exists_val_eq_mk {M : Type*} [AddCommGroup M] [Module B M]
-    (x : AdicCompletion (pAdicIdeal (A := B) p) M) (n : ℕ) :
+    (x : AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) M) (n : ℕ) :
     ∃ m : M, x.val n = Submodule.Quotient.mk m :=
   (Submodule.Quotient.mk_surjective _ (x.val n)).imp fun _ h ↦ h.symm
 
@@ -343,10 +344,10 @@ public theorem isGradedLeibniz_completedDividedPower :
   have hR2 := completedDividedPowerWedge_val p A hJ i n omega
     (completedFormsDifferential p A hJ f) w (dividedPowerOneForm A hJ b) hw hdiff
   have hbs : (Submodule.Quotient.mk b :
-        B ⧸ (pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B B)) •
+        B ⧸ (DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B B)) •
       (Submodule.Quotient.mk (dividedPowerDeRham hJ i w) :
         dividedPowerDifferentialForms (A := A) hJ (i + 1) ⧸
-          (pAdicIdeal (A := B) p ^ n • ⊤ :
+          (DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ :
             Submodule B (dividedPowerDifferentialForms (A := A) hJ (i + 1)))) =
       Submodule.Quotient.mk (b • dividedPowerDeRham hJ i w) :=
     (Submodule.Quotient.mk_smul _ b _).symm
@@ -395,7 +396,7 @@ public theorem isGradedExterior_completedDividedPower :
     obtain ⟨w, hw⟩ := exists_val_eq_mk p omega n
     obtain ⟨e, he⟩ := exists_val_eq_mk p eta n
     have hcl : dividedPowerDeRham hJ 1 e ∈
-        (pAdicIdeal (A := B) p ^ n • ⊤ :
+        (DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ :
           Submodule B (dividedPowerDifferentialForms (A := A) hJ (1 + 1))) := by
       have := completedDividedPowerDeRham_val p A hJ 1 n eta e he
       rw [hclosed] at this
@@ -453,7 +454,7 @@ public theorem completedDividedPowerWedgeMul_degCongr_val (i j k n : ℕ) (h : i
     (omega : dividedPowerDifferentialForms (A := A) hJ i)
     (eta : dividedPowerDifferentialForms (A := A) hJ j)
     (hx : x.val n = Submodule.Quotient.mk omega) (hy : y.val n = Submodule.Quotient.mk eta) :
-    (AdicCompletion.map (pAdicIdeal (A := B) p)
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := B) p)
         (exteriorPower.degCongr (R := B) (M := dividedPowerDifferentials (A := A) hJ)
           h).toLinearMap
         (completedDividedPowerWedgeMul p A hJ i j x y)).val n =
@@ -491,13 +492,13 @@ public theorem completedDividedPowerDeRham_wedgeMul (i j : ℕ)
     (x : completedDividedPowerForms p A hJ i) (y : completedDividedPowerForms p A hJ j) :
     completedDividedPowerDeRham p A hJ (i + j)
         (completedDividedPowerWedgeMul p A hJ i j x y) =
-      AdicCompletion.map (pAdicIdeal (A := B) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := B) p)
           (exteriorPower.degCongr (R := B) (M := dividedPowerDifferentials (A := A) hJ)
             (Nat.succ_add i j)).toLinearMap
           (completedDividedPowerWedgeMul p A hJ (i + 1) j
             (completedDividedPowerDeRham p A hJ i x) y) +
         (-1 : completedDividedPowerRing p (B := B)) ^ i •
-          AdicCompletion.map (pAdicIdeal (A := B) p)
+          AdicCompletion.map (DividedPowers.pAdicIdeal (A := B) p)
             (exteriorPower.degCongr (R := B) (M := dividedPowerDifferentials (A := A) hJ)
               (Nat.add_succ i j)).toLinearMap
             (completedDividedPowerWedgeMul p A hJ i (j + 1) x
@@ -550,12 +551,12 @@ literally.  The two agree wherever both are defined, by
 `Crystalline.completedFormsDifferential_of`. -/
 public noncomputable def completedDividedPowerDifferentialOnRing (b : B) :
     completedDividedPowerForms p A hJ 1 :=
-  completedFormsDifferential p A hJ (AdicCompletion.of (pAdicIdeal (A := B) p) B b)
+  completedFormsDifferential p A hJ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b)
 
 /-- The universal differential of the ring is the completion of the uncompleted one-form. -/
 @[simp] public theorem completedDividedPowerDifferentialOnRing_eq (b : B) :
     completedDividedPowerDifferentialOnRing p A hJ b =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerOneForm A hJ b) :=
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (dividedPowerOneForm A hJ b) :=
   completedFormsDifferential_of p A hJ b
 
 /-- **The universal differential of the ring is additive.**  This is the hypothesis `hd'add` of
@@ -618,12 +619,12 @@ public theorem isGradedLeibniz_completedDividedPowerOnRing :
       (completedDividedPowerDifferentialOnRing p A hJ) := by
   intro i b omega
   have hsc : algebraMap B (completedDividedPowerRing p (B := B)) b =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B b := AdicCompletion.algebraMap_apply _ _
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b := AdicCompletion.algebraMap_apply _ _
   have h := isGradedLeibniz_completedDividedPower p A hJ i
-    (AdicCompletion.of (pAdicIdeal (A := B) p) B b) omega
-  have hs1 : AdicCompletion.of (pAdicIdeal (A := B) p) B b • omega = b • omega := by
+    (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b) omega
+  have hs1 : AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b • omega = b • omega := by
     rw [← hsc]; exact algebraMap_smul _ b omega
-  have hs2 : AdicCompletion.of (pAdicIdeal (A := B) p) B b •
+  have hs2 : AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b •
         completedDividedPowerDeRham p A hJ i omega =
       b • completedDividedPowerDeRham p A hJ i omega := by
     rw [← hsc]; exact algebraMap_smul _ b _
@@ -694,14 +695,14 @@ variable {C : Type*} [CommRing C] [Algebra A C] {K : Ideal C} (epsilon : Divided
 /-- The ideal `(p) ⊆ B` maps **onto** the ideal `(p) ⊆ C` along any ring map, both being
 generated by the image of the integer `p`. -/
 public theorem pAdicIdeal_map_ringHom (g : B →+* C) :
-    (pAdicIdeal (A := B) p).map g = pAdicIdeal (A := C) p := by
-  rw [pAdicIdeal, pAdicIdeal, Ideal.map_span, Set.image_singleton, map_natCast]
+    (DividedPowers.pAdicIdeal (A := B) p).map g = DividedPowers.pAdicIdeal (A := C) p := by
+  rw [DividedPowers.pAdicIdeal, DividedPowers.pAdicIdeal, Ideal.map_span, Set.image_singleton, map_natCast]
 
 /-- The ideal `(p) ⊆ B` maps into the ideal `(p) ⊆ C`.  This is what
 `Crystalline.adicCompletionMapₛₗ` needs in order to complete a semilinear map along a ring
 map that is not the identity. -/
 public theorem pAdicIdeal_map_ringHom_le (g : B →+* C) :
-    (pAdicIdeal (A := B) p).map g ≤ pAdicIdeal (A := C) p :=
+    (DividedPowers.pAdicIdeal (A := B) p).map g ≤ DividedPowers.pAdicIdeal (A := C) p :=
   le_of_eq (pAdicIdeal_map_ringHom p g)
 
 /-- **The comparison `Ω̂^i_B → Ω̂^i_C` of the `p`-adically completed divided power differential
@@ -727,8 +728,8 @@ uncompleted forms is `p`-adically dense, so this and locality at the levels pin 
 @[simp] public theorem completedMapDifferentialForms_of (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) hJ i) :
     completedMapDifferentialForms p A hJ epsilon f hf i
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega) =
-      AdicCompletion.of (pAdicIdeal (A := C) p) _
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := C) p) _
         (mapDifferentialFormsOfDPMorphism (A := A) (J := J) (delta := hJ) epsilon f hf i omega) :=
   adicCompletionMapₛₗ_of _ _ omega
 
@@ -839,9 +840,9 @@ the completions of the uncompleted universal differentials, so this is
 `Crystalline.mapDifferentialFormsOfDPMorphism_oneForm` carried across the completion. -/
 public theorem completedMapDifferentialForms_completedFormsDifferential_of (b : B) :
     completedMapDifferentialForms p A hJ epsilon f hf 1
-        (completedFormsDifferential p A hJ (AdicCompletion.of (pAdicIdeal (A := B) p) B b)) =
+        (completedFormsDifferential p A hJ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b)) =
       completedFormsDifferential p A epsilon
-        (AdicCompletion.of (pAdicIdeal (A := C) p) C (f b)) := by
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := C) p) C (f b)) := by
   rw [completedFormsDifferential_of, completedMapDifferentialForms_of,
     mapDifferentialFormsOfDPMorphism_oneForm, completedFormsDifferential_of]
 
@@ -850,3 +851,4 @@ end Comparison
 end Crystalline
 
 end
+end Stacks

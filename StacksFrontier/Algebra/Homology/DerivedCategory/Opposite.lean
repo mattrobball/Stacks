@@ -106,6 +106,7 @@ asserted, the factorizations that produce it depending on no choice.
 * `Mathlib/CategoryTheory/Localization/Opposite.lean`, the opposite of a localization functor
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
@@ -113,6 +114,7 @@ universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 open CategoryTheory Limits
 
 namespace CategoryTheory.Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Triangulated.TStructure
 
 /-- **`τ_{≥ n} X` recognized by its universal property.** An object `Y` which is `≥ n` and receives
 a map `u` from `X` through which every map from `X` to an object `≥ n` factors uniquely *is* the
@@ -159,6 +161,7 @@ public lemma exists_isoTruncLE {𝒟 : Type u₃} [Category.{v₃} 𝒟] [Preadd
 end CategoryTheory.Triangulated.TStructure
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
@@ -304,6 +307,7 @@ private lemma isLocalization_inverse_comp_op {D : Type u₂} [Category.{v₂} D]
 end CochainComplex
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
@@ -345,6 +349,7 @@ public noncomputable def opQuotientCompHomotopyOpEquivalenceFunctorIso :
 end HomotopyCategory
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory C]
 
@@ -451,19 +456,19 @@ composite in `D(𝒜)`, and `truncLE` is characterized by the fact that
 `- ≫ (truncLEι m).app X` is injective on morphisms out of an object which is `≤ m`
 (`TStructure.to_truncLE_obj_ext`). -/
 public lemma cancel_functor_map_op_truncLEι (m : ℤ) (X W : DerivedCategory C)
-    [TStructure.t.IsLE W m]
+    [_root_.DerivedCategory.TStructure.t.IsLE W m]
     {f g : (derivedOpEquivalence (C := C)).functor.obj
-        (Opposite.op ((TStructure.t.truncLE m).obj X)) ⟶
+        (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncLE m).obj X)) ⟶
       (derivedOpEquivalence (C := C)).functor.obj (Opposite.op W)}
-    (h : (derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncLEι m).app X).op ≫ f =
-      (derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncLEι m).app X).op ≫ g) :
+    (h : (derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op ≫ f =
+      (derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op ≫ g) :
     f = g := by
   obtain ⟨f', rfl⟩ := (derivedOpEquivalence (C := C)).functor.map_surjective f
   obtain ⟨g', rfl⟩ := (derivedOpEquivalence (C := C)).functor.map_surjective g
   rw [← Functor.map_comp, ← Functor.map_comp] at h
   have h' := Quiver.Hom.op_inj ((derivedOpEquivalence (C := C)).functor.map_injective h)
   congr 1
-  exact Quiver.Hom.unop_inj (TStructure.t.to_truncLE_obj_ext h')
+  exact Quiver.Hom.unop_inj (_root_.DerivedCategory.TStructure.t.to_truncLE_obj_ext h')
 
 /-- **The truncation exchange.** Under the duality `D(𝒜)ᵒᵖ ≌ D(𝒜ᵒᵖ)`, the transport of
 `τ_{≤ m} X ⟶ X` is `X' ⟶ τ_{≥ -m} X'`: there is an isomorphism identifying the transported
@@ -479,33 +484,33 @@ are identities by the two extensionality lemmas, `TStructure.from_truncGE_obj_ex
 `cancel_functor_map_op_truncLEι` on the other. -/
 public lemma exists_truncOpIso (m : ℤ) (X : DerivedCategory C) :
     ∃ θ : (derivedOpEquivalence (C := C)).functor.obj
-          (Opposite.op ((TStructure.t.truncLE m).obj X)) ≅
-        (TStructure.t.truncGE (-m)).obj
+          (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncLE m).obj X)) ≅
+        (_root_.DerivedCategory.TStructure.t.truncGE (-m)).obj
           ((derivedOpEquivalence (C := C)).functor.obj (Opposite.op X)),
-      (derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncLEι m).app X).op ≫ θ.hom =
-        (TStructure.t.truncGEπ (-m)).app
+      (derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op ≫ θ.hom =
+        (_root_.DerivedCategory.TStructure.t.truncGEπ (-m)).app
           ((derivedOpEquivalence (C := C)).functor.obj (Opposite.op X)) := by
-  have hX' : TStructure.t.IsGE ((derivedOpEquivalence (C := C)).functor.obj
-      (Opposite.op ((TStructure.t.truncLE m).obj X))) (-m) :=
-    (isGE_derivedOpEquivalence_functor_obj_iff ((TStructure.t.truncLE m).obj X) m).2 inferInstance
-  refine Triangulated.TStructure.exists_isoTruncGE TStructure.t (-m)
-    ((derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncLEι m).app X).op)
+  have hX' : _root_.DerivedCategory.TStructure.t.IsGE ((derivedOpEquivalence (C := C)).functor.obj
+      (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncLE m).obj X))) (-m) :=
+    (isGE_derivedOpEquivalence_functor_obj_iff ((_root_.DerivedCategory.TStructure.t.truncLE m).obj X) m).2 inferInstance
+  refine CategoryTheory.Triangulated.TStructure.exists_isoTruncGE _root_.DerivedCategory.TStructure.t (-m)
+    ((derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op)
     (fun Z hZ g ↦ ?_)
-  have : TStructure.t.IsGE ((𝟭 (DerivedCategory Cᵒᵖ)).obj Z) (-m) := hZ
+  have : _root_.DerivedCategory.TStructure.t.IsGE ((𝟭 (DerivedCategory Cᵒᵖ)).obj Z) (-m) := hZ
   -- `Z` comes from an object of `D(𝒜)` which is `≤ m`
-  have hZ₀ : TStructure.t.IsLE ((derivedOpEquivalence (C := C)).inverse.obj Z).unop m :=
+  have hZ₀ : _root_.DerivedCategory.TStructure.t.IsLE ((derivedOpEquivalence (C := C)).inverse.obj Z).unop m :=
     (isGE_derivedOpEquivalence_functor_obj_iff _ m).1
-      (TStructure.t.isGE_of_iso ((derivedOpEquivalence (C := C)).counitIso.app Z).symm (-m))
+      (_root_.DerivedCategory.TStructure.t.isGE_of_iso ((derivedOpEquivalence (C := C)).counitIso.app Z).symm (-m))
   set ζ := (derivedOpEquivalence (C := C)).counitIso.app Z with hζ
   -- the morphism of `D(𝒜)` corresponding to `g`, factored through `τ_{≤ m} X`
   set q := (derivedOpEquivalence (C := C)).functor.preimage (g ≫ ζ.inv) with hq
   set w := (derivedOpEquivalence (C := C)).functor.map
-    (TStructure.t.liftTruncLE q.unop m).op ≫ ζ.hom with hw
+    (_root_.DerivedCategory.TStructure.t.liftTruncLE q.unop m).op ≫ ζ.hom with hw
   have hwg : (derivedOpEquivalence (C := C)).functor.map
-      ((TStructure.t.truncLEι m).app X).op ≫ w = g := by
+      ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op ≫ w = g := by
     rw [hw, ← Category.assoc, ← Functor.map_comp,
-      show ((TStructure.t.truncLEι m).app X).op ≫ (TStructure.t.liftTruncLE q.unop m).op =
-        q from Quiver.Hom.unop_inj (TStructure.t.liftTruncLE_ι q.unop m),
+      show ((_root_.DerivedCategory.TStructure.t.truncLEι m).app X).op ≫ (_root_.DerivedCategory.TStructure.t.liftTruncLE q.unop m).op =
+        q from Quiver.Hom.unop_inj (_root_.DerivedCategory.TStructure.t.liftTruncLE_ι q.unop m),
       hq, Functor.map_preimage, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   refine ⟨w, hwg, fun v hv ↦ ?_⟩
   refine (cancel_mono ζ.inv).1 (cancel_functor_map_op_truncLEι m X
@@ -527,19 +532,19 @@ public lemma isLE_derivedOpEquivalence_functor_obj_iff (X : DerivedCategory C) (
 that comes from the duality: the dual of `cancel_functor_map_op_truncLEι`, resting on
 `TStructure.from_truncGE_obj_ext`. -/
 public lemma cancel_functor_map_op_truncGEπ (m : ℤ) (X W : DerivedCategory C)
-    [TStructure.t.IsGE W m]
+    [_root_.DerivedCategory.TStructure.t.IsGE W m]
     {f g : (derivedOpEquivalence (C := C)).functor.obj (Opposite.op W) ⟶
       (derivedOpEquivalence (C := C)).functor.obj
-        (Opposite.op ((TStructure.t.truncGE m).obj X))}
-    (h : f ≫ (derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncGEπ m).app X).op =
-      g ≫ (derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncGEπ m).app X).op) :
+        (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncGE m).obj X))}
+    (h : f ≫ (derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op =
+      g ≫ (derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op) :
     f = g := by
   obtain ⟨f', rfl⟩ := (derivedOpEquivalence (C := C)).functor.map_surjective f
   obtain ⟨g', rfl⟩ := (derivedOpEquivalence (C := C)).functor.map_surjective g
   rw [← Functor.map_comp, ← Functor.map_comp] at h
   have h' := Quiver.Hom.op_inj ((derivedOpEquivalence (C := C)).functor.map_injective h)
   congr 1
-  exact Quiver.Hom.unop_inj (TStructure.t.from_truncGE_obj_ext h')
+  exact Quiver.Hom.unop_inj (_root_.DerivedCategory.TStructure.t.from_truncGE_obj_ext h')
 
 /-- **The truncation exchange, the other side.** Under the duality `D(𝒜)ᵒᵖ ≌ D(𝒜ᵒᵖ)`, the transport
 of `X ⟶ τ_{≥ m} X` is `τ_{≤ -m} X' ⟶ X'`. Dual to `exists_truncOpIso`, and again only the
@@ -548,33 +553,33 @@ factorizations in `D(𝒜)` and `Triangulated.TStructure.exists_isoTruncLE` turn
 isomorphism. -/
 public lemma exists_truncOpIso' (m : ℤ) (X : DerivedCategory C) :
     ∃ θ : (derivedOpEquivalence (C := C)).functor.obj
-          (Opposite.op ((TStructure.t.truncGE m).obj X)) ≅
-        (TStructure.t.truncLE (-m)).obj
+          (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncGE m).obj X)) ≅
+        (_root_.DerivedCategory.TStructure.t.truncLE (-m)).obj
           ((derivedOpEquivalence (C := C)).functor.obj (Opposite.op X)),
-      θ.hom ≫ (TStructure.t.truncLEι (-m)).app
+      θ.hom ≫ (_root_.DerivedCategory.TStructure.t.truncLEι (-m)).app
           ((derivedOpEquivalence (C := C)).functor.obj (Opposite.op X)) =
         (derivedOpEquivalence (C := C)).functor.map
-          ((TStructure.t.truncGEπ m).app X).op := by
-  have hX' : TStructure.t.IsLE ((derivedOpEquivalence (C := C)).functor.obj
-      (Opposite.op ((TStructure.t.truncGE m).obj X))) (-m) :=
-    (isLE_derivedOpEquivalence_functor_obj_iff ((TStructure.t.truncGE m).obj X) m).2 inferInstance
-  refine Triangulated.TStructure.exists_isoTruncLE TStructure.t (-m)
-    ((derivedOpEquivalence (C := C)).functor.map ((TStructure.t.truncGEπ m).app X).op)
+          ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op := by
+  have hX' : _root_.DerivedCategory.TStructure.t.IsLE ((derivedOpEquivalence (C := C)).functor.obj
+      (Opposite.op ((_root_.DerivedCategory.TStructure.t.truncGE m).obj X))) (-m) :=
+    (isLE_derivedOpEquivalence_functor_obj_iff ((_root_.DerivedCategory.TStructure.t.truncGE m).obj X) m).2 inferInstance
+  refine CategoryTheory.Triangulated.TStructure.exists_isoTruncLE _root_.DerivedCategory.TStructure.t (-m)
+    ((derivedOpEquivalence (C := C)).functor.map ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op)
     (fun Z hZ g ↦ ?_)
-  have : TStructure.t.IsLE ((𝟭 (DerivedCategory Cᵒᵖ)).obj Z) (-m) := hZ
+  have : _root_.DerivedCategory.TStructure.t.IsLE ((𝟭 (DerivedCategory Cᵒᵖ)).obj Z) (-m) := hZ
   -- `Z` comes from an object of `D(𝒜)` which is `≥ m`
-  have hZ₀ : TStructure.t.IsGE ((derivedOpEquivalence (C := C)).inverse.obj Z).unop m :=
+  have hZ₀ : _root_.DerivedCategory.TStructure.t.IsGE ((derivedOpEquivalence (C := C)).inverse.obj Z).unop m :=
     (isLE_derivedOpEquivalence_functor_obj_iff _ m).1
-      (TStructure.t.isLE_of_iso ((derivedOpEquivalence (C := C)).counitIso.app Z).symm (-m))
+      (_root_.DerivedCategory.TStructure.t.isLE_of_iso ((derivedOpEquivalence (C := C)).counitIso.app Z).symm (-m))
   set ζ := (derivedOpEquivalence (C := C)).counitIso.app Z with hζ
   set q := (derivedOpEquivalence (C := C)).functor.preimage (ζ.hom ≫ g) with hq
   set w := ζ.inv ≫ (derivedOpEquivalence (C := C)).functor.map
-    (TStructure.t.descTruncGE q.unop m).op with hw
+    (_root_.DerivedCategory.TStructure.t.descTruncGE q.unop m).op with hw
   have hwg : w ≫ (derivedOpEquivalence (C := C)).functor.map
-      ((TStructure.t.truncGEπ m).app X).op = g := by
+      ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op = g := by
     rw [hw, Category.assoc, ← Functor.map_comp,
-      show (TStructure.t.descTruncGE q.unop m).op ≫ ((TStructure.t.truncGEπ m).app X).op =
-        q from Quiver.Hom.unop_inj (TStructure.t.π_descTruncGE q.unop m),
+      show (_root_.DerivedCategory.TStructure.t.descTruncGE q.unop m).op ≫ ((_root_.DerivedCategory.TStructure.t.truncGEπ m).app X).op =
+        q from Quiver.Hom.unop_inj (_root_.DerivedCategory.TStructure.t.π_descTruncGE q.unop m),
       hq, Functor.map_preimage, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
   refine ⟨w, hwg, fun v hv ↦ ?_⟩
   refine (cancel_epi ζ.hom).1 (cancel_functor_map_op_truncGEπ m X
@@ -590,6 +595,7 @@ The machinery relating a left Kan extension along `L` to a right Kan extension a
 shared by the developments that read a derived functor on the opposite category. -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Invertibility of a morphism is unchanged by composing with isomorphisms on either side. -/
 public lemma isIso_iff_of_eq_comp {H : Type u₃} [Category.{v₃} H] {X Y Z T : H} (u : X ≅ Y)
@@ -617,11 +623,11 @@ attribute [local simp] opCounit_app
 /-- A unit `β : F.op ⟶ L.op ⋙ G` read as a counit `L ⋙ G.unop ⟶ F`. -/
 public def unopUnit {L : C ⥤ D} {F : C ⥤ H} (G : Dᵒᵖ ⥤ Hᵒᵖ) (β : F.op ⟶ L.op ⋙ G) :
     L ⋙ G.unop ⟶ F :=
-  NatTrans.removeOp (β ≫ whiskerLeft L.op G.unopOpIso.inv)
+  NatTrans.removeOp (β ≫ Functor.whiskerLeft L.op G.unopOpIso.inv)
 
 public lemma opCounit_unopUnit {L : C ⥤ D} {F : C ⥤ H} (G : Dᵒᵖ ⥤ Hᵒᵖ)
     (β : F.op ⟶ L.op ⋙ G) :
-    opCounit G.unop (unopUnit G β) = β ≫ whiskerLeft L.op G.unopOpIso.inv := by
+    opCounit G.unop (unopUnit G β) = β ≫ Functor.whiskerLeft L.op G.unopOpIso.inv := by
   ext X; simp [opCounit, unopUnit]
 
 /-- Two morphisms into a functor whose opposite is a left Kan extension agree as soon as they
@@ -632,7 +638,7 @@ declaration rather than as a `variable` of the section: in a `variable` binder t
 `opCounit LF α` of the private definition `opCounit` does not elaborate. -/
 public lemma hom_ext_of_op {L : C ⥤ D} {F : C ⥤ H} (LF : D ⥤ H) (α : L ⋙ LF ⟶ F)
     [LF.op.IsLeftKanExtension (opCounit LF α)] {G : D ⥤ H} (γ₁ γ₂ : G ⟶ LF)
-    (h : whiskerLeft L γ₁ ≫ α = whiskerLeft L γ₂ ≫ α) : γ₁ = γ₂ := by
+    (h : Functor.whiskerLeft L γ₁ ≫ α = Functor.whiskerLeft L γ₂ ≫ α) : γ₁ = γ₂ := by
   have key : NatTrans.op γ₁ = NatTrans.op γ₂ := by
     refine LF.op.hom_ext_of_isLeftKanExtension (opCounit LF α) _ _ ?_
     ext X
@@ -681,7 +687,7 @@ public lemma isLeftKanExtension_op {L : C ⥤ D} {F : C ⥤ H} (LF : D ⥤ H) (�
         have h := LF.liftOfIsRightKanExtension_fac_app α e.right.unop
           (unopUnit e.right e.hom) X.unop
         dsimp [unopUnit] at h ⊢
-        simp only [unopOpIso_hom_app, unopOpIso_inv_app, Category.id_comp,
+        simp only [Functor.unopOpIso_hom_app, Functor.unopOpIso_inv_app, Category.id_comp,
           unop_id] at h ⊢
         exact h))
     (fun e m => by
@@ -694,27 +700,27 @@ public lemma isLeftKanExtension_op {L : C ⥤ D} {F : C ⥤ H} (LF : D ⥤ H) (�
         ext x
         have h2 := NatTrans.congr_app hm (Opposite.op x)
         dsimp [unopUnit] at h2 ⊢
-        simp only [unopOpIso_inv_app, unop_id, Category.id_comp] at h2 ⊢
+        simp only [Functor.unopOpIso_inv_app, unop_id, Category.id_comp] at h2 ⊢
         rw [← h2]
         exact rfl
       ext X
       have h3 := NatTrans.congr_app key X.unop
       dsimp at h3 ⊢
-      simp only [unopOpIso_inv_app, unopOpIso_hom_app, unop_id, Category.id_comp] at h3 ⊢
+      simp only [Functor.unopOpIso_inv_app, Functor.unopOpIso_hom_app, unop_id, Category.id_comp] at h3 ⊢
       rw [← h3])⟩
 
 /-- A right Kan extension along `L` exists as soon as a left Kan extension along `L.op` does. -/
 public lemma hasRightKanExtension_of_op {L : C ⥤ D} {Φ : C ⥤ H}
-    (h : HasLeftKanExtension L.op Φ.op) : HasRightKanExtension L Φ := by
+    (h : Functor.HasLeftKanExtension L.op Φ.op) : Functor.HasRightKanExtension L Φ := by
   have := h
-  let G : Dᵒᵖ ⥤ Hᵒᵖ := leftKanExtension L.op Φ.op
-  let β : Φ.op ⟶ L.op ⋙ G := leftKanExtensionUnit L.op Φ.op
-  have h2 : (G.unop).op.IsLeftKanExtension (β ≫ whiskerLeft L.op G.unopOpIso.inv) :=
-    isLeftKanExtension_of_iso G.unopOpIso.symm β _ rfl
+  let G : Dᵒᵖ ⥤ Hᵒᵖ := Functor.leftKanExtension L.op Φ.op
+  let β : Φ.op ⟶ L.op ⋙ G := Functor.leftKanExtensionUnit L.op Φ.op
+  have h2 : (G.unop).op.IsLeftKanExtension (β ≫ Functor.whiskerLeft L.op G.unopOpIso.inv) :=
+    Functor.isLeftKanExtension_of_iso G.unopOpIso.symm β _ rfl
   rw [← opCounit_unopUnit G β] at h2
   have := h2
   have := isRightKanExtension_of_op (G.unop) (unopUnit G β)
-  exact HasRightKanExtension.mk (G.unop) (unopUnit G β)
+  exact Functor.HasRightKanExtension.mk (G.unop) (unopUnit G β)
 
 /-- Transport of the existence of a left Kan extension along equivalences of the source, of the
 target of `L`, and of the target of `Φ`. -/
@@ -723,15 +729,15 @@ public lemma hasLeftKanExtension_of_equivalence {C₁ C₂ D₁ D₂ H₁ H₂ :
     (eC : C₁ ≌ C₂) (eD : D₁ ≌ D₂) (eH : H₁ ≌ H₂)
     {L : C₁ ⥤ D₁} {Φ : C₁ ⥤ H₁} {L' : C₂ ⥤ D₂} {Φ' : C₂ ⥤ H₂}
     (ia : eC.inverse ⋙ L ⋙ eD.functor ≅ L') (ib : eC.inverse ⋙ Φ ⋙ eH.functor ≅ Φ')
-    (h : HasLeftKanExtension L' Φ') : HasLeftKanExtension L Φ := by
-  have h1 : HasLeftKanExtension (eC.functor ⋙ L') (eC.functor ⋙ Φ') :=
-    (LeftExtension.precomp L' Φ' eC.functor).asEquivalence.hasInitial_iff.mp h
-  rw [hasLeftExtension_iff_of_iso₁
+    (h : Functor.HasLeftKanExtension L' Φ') : Functor.HasLeftKanExtension L Φ := by
+  have h1 : Functor.HasLeftKanExtension (eC.functor ⋙ L') (eC.functor ⋙ Φ') :=
+    (Functor.LeftExtension.precomp L' Φ' eC.functor).asEquivalence.hasInitial_iff.mp h
+  rw [Functor.hasLeftExtension_iff_of_iso₁
     (Functor.isoWhiskerLeft eC.functor ia.symm ≪≫ eC.funInvIdAssoc _)] at h1
-  rw [hasLeftExtension_iff_of_iso₂ _
+  rw [Functor.hasLeftExtension_iff_of_iso₂ _
     (Functor.isoWhiskerLeft eC.functor ib.symm ≪≫ eC.funInvIdAssoc _)] at h1
-  rw [hasLeftExtension_iff_postcomp₁ (G := eD.functor) (Iso.refl (L ⋙ eD.functor))] at h1
-  exact (LeftExtension.postcompose₂ L Φ eH.functor).asEquivalence.hasInitial_iff.mpr h1
+  rw [Functor.hasLeftExtension_iff_postcomp₁ (G := eD.functor) (Iso.refl (L ⋙ eD.functor))] at h1
+  exact (Functor.LeftExtension.postcompose₂ L Φ eH.functor).asEquivalence.hasInitial_iff.mpr h1
 
 end Op
 
@@ -744,8 +750,9 @@ The comparison isomorphisms between the two dualities `K(A)ᵒᵖ ≌ K(Aᵒᵖ)
 and the transport of a left derived functor and its unit across them. -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
-open ZeroObject HomotopyCategory DerivedCategory
+open ZeroObject HomotopyCategory _root_.HomotopyCategory DerivedCategory _root_.DerivedCategory
 
 /-- An equivalence's inverse undoes its functor up to conjugation by the unit isomorphism, so any
 functor inverts `e.inverse.map (e.functor.map f)` exactly when it inverts `f`. -/
@@ -1008,3 +1015,4 @@ end Transport
 end CategoryTheory.Functor
 
 end
+end Stacks

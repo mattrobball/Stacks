@@ -28,14 +28,16 @@ points, and — on a locally Noetherian scheme — exactly when it has no associ
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of a zero sheaf of modules over any open form a subsingleton. -/
-private lemma sections_subsingleton_of_isZero {X : Scheme.{u}} (F : X.Modules) (hF : IsZero F)
+private lemma sections_subsingleton_of_isZero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (hF : IsZero F)
     (U : X.Opens) : Subsingleton Γ(F, U) :=
   AddCommGrpCat.subsingleton_of_isZero
     (Functor.map_isZero ((evaluation _ _).obj (Opposite.op U))
@@ -44,7 +46,7 @@ private lemma sections_subsingleton_of_isZero {X : Scheme.{u}} (F : X.Modules) (
 
 /-- A quasi-coherent sheaf of modules is zero if and only if it has no weakly associated points. -/
 @[stacks 05AP]
-theorem isZero_iff_weaklyAssociatedPoints_eq_empty {X : Scheme.{u}} (F : X.Modules)
+theorem isZero_iff_weaklyAssociatedPoints_eq_empty {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] : IsZero F ↔ Stacks.Divisors.weaklyAssociatedPoints F = ∅ := by
   refine ⟨fun hF ↦ Set.eq_empty_of_forall_notMem fun x hx ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨_, ⟨U : X.Opens, hU, rfl⟩, hxU, -⟩ :=
@@ -69,7 +71,7 @@ theorem isZero_iff_weaklyAssociatedPoints_eq_empty {X : Scheme.{u}} (F : X.Modul
               change (hV.isoSpec.inv ≫ hV.isoSpec.hom) ⟨p, hp.isPrime⟩ = _
               rw [hV.isoSpec.inv_hom_id]
               rfl
-            simpa [IsAffineOpen.primeIdealOf, y] using congrArg (fun q => q.asIdeal) hi
+            simpa [AlgebraicGeometry.IsAffineOpen.primeIdealOf, y] using congrArg (fun q => q.asIdeal) hi
           have hy : y.val ∈ Stacks.Divisors.weaklyAssociatedPoints F :=
             (isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint F V hV y y.property).mp
               (hpy ▸ hp)
@@ -80,22 +82,23 @@ theorem isZero_iff_weaklyAssociatedPoints_eq_empty {X : Scheme.{u}} (F : X.Modul
       have hsub : Subsingleton (F.presheaf.stalk x) :=
         ⟨fun s t ↦ (hzero s).trans (hzero t).symm⟩
       exact AddCommGrpCat.isZero_of_subsingleton _
-    have hsheaf : IsZero (⟨F.presheaf, Scheme.Modules.isSheaf F⟩ : TopCat.Sheaf Ab X) :=
+    have hsheaf : IsZero (⟨F.presheaf, AlgebraicGeometry.Scheme.Modules.isSheaf F⟩ : TopCat.Sheaf Ab X) :=
       (TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero _).mpr hstalk
     have hp : IsZero F.presheaf := Functor.map_isZero (TopCat.Sheaf.forget Ab X) hsheaf
     let f := (isZero_zero _).from_ F
-    have hiso : IsIso ((Scheme.Modules.toPresheaf X).map f) := isIso_of_source_target_iso_zero _
-      hp.isoZero (Functor.map_isZero (Scheme.Modules.toPresheaf X) (isZero_zero _)).isoZero
-    have : IsIso f := isIso_of_reflects_iso f (Scheme.Modules.toPresheaf X)
+    have hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f) := isIso_of_source_target_iso_zero _
+      hp.isoZero (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheaf X) (isZero_zero _)).isoZero
+    have : IsIso f := isIso_of_reflects_iso f (AlgebraicGeometry.Scheme.Modules.toPresheaf X)
     exact (isZero_zero _).of_iso (asIso f)
 
 /-- A quasi-coherent module on a locally Noetherian scheme is zero if and only if its set of
 associated points is empty. -/
 @[stacks 05AG]
-theorem isZero_iff_associatedPoints_eq_empty (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isZero_iff_associatedPoints_eq_empty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] :
     IsZero F ↔ Stacks.Divisors.associatedPoints F = ∅ := by
   simpa only [associatedPoints_eq_weaklyAssociatedPoints] using
     isZero_iff_weaklyAssociatedPoints_eq_empty F
 
 end AlgebraicGeometry
+end Stacks

@@ -79,8 +79,8 @@ def PolarizedIsoSectionBijection : Prop :=
     [IsProper f] [Flat f] [QuasiCompact f] [QuasiSeparated f]
     [IsProper g] [Flat g] [QuasiCompact g] [QuasiSeparated g]
     [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M] [IsAffine S],
-    _root_.AlgebraicGeometry.FinitePresentation f →
-    _root_.AlgebraicGeometry.FinitePresentation g →
+    FinitePresentation f →
+    FinitePresentation g →
     Stacks.RelativeAmple.IsRelativelyAmple f L → Stacks.RelativeAmple.IsRelativelyAmple g M →
     ∀ (d₀ : ℕ) (hd₀ : 0 < d₀),
     ∃ e : PolarizedIsoOver f g L M ≃

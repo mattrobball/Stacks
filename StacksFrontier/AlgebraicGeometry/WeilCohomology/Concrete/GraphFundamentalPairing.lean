@@ -94,8 +94,8 @@ attribute [local instance] isClosedImmersion_graphMorphism
 /-- **The transposed graph is the class of the transposed graph**: for `X`, `Y` of constant
 dimensions `d`, `e`, the identification `Corr^{d-e}(Y, X) = CH_e(Y × X) ⊗ ℚ` carries
 `[Γ_f]ᵗ` to the class of `y ↦ (y, f y)`. -/
-theorem corrEquivCorrespondence_transposeGraphCorr (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
+theorem corrEquivCorrespondence_transposeGraphCorr (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
     corrEquivCorrespondence k sY sX hY hX ((d : ℤ) - e) (transposeGraphCorr k sX sY f hf d e) =
       (1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
         (prodBase sY sX) (graphMorphism sX sY f hf ≫ (pullbackSymmetry sX sY).hom)
@@ -297,11 +297,11 @@ variable {X Y P : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
   [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [LocallyOfFiniteType sP]
   [Smooth sX] [Smooth sY] [Smooth sP] [IsSeparated sX] [IsSeparated sY] [IsSeparated sP]
   [IsProper sX] [IsProper sY]
-  (φ : Y ⟶ X) (hφ : φ ≫ sX = sY) {d e : ℕ} (hX : RelativeDimension sX d)
-  (hY : RelativeDimension sY e) (hP : RelativeDimension sP 0)
-  (hXY : RelativeDimension (prodBase sX sY) (d + e))
-  (hXX : RelativeDimension (prodBase sX sX) (d + d))
-  (hYY : RelativeDimension (prodBase sY sY) (e + e))
+  (φ : Y ⟶ X) (hφ : φ ≫ sX = sY) {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+  (hY : AlgebraicGeometry.RelativeDimension sY e) (hP : AlgebraicGeometry.RelativeDimension sP 0)
+  (hXY : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (d + e))
+  (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX) (d + d))
+  (hYY : AlgebraicGeometry.RelativeDimension (prodBase sY sY) (e + e))
 
 attribute [local instance] isClosedImmersion_graphMorphism isClosedImmersion_topPairingMap
   isClosedImmersion_bottomPairingMap isClosedImmersion_pointPairingMap
@@ -523,11 +523,11 @@ end Compositions
 section Pieces
 
 variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d)
-  (hY : RelativeDimension Y.obj.hom e)
-  (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
-  (hXX : RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d))
-  (hYY : RelativeDimension (prodBase Y.obj.hom Y.obj.hom) (e + e)) (f : Y ⟶ X)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+  (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+  (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
+  (hXX : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d))
+  (hYY : AlgebraicGeometry.RelativeDimension (prodBase Y.obj.hom Y.obj.hom) (e + e)) (f : Y ⟶ X)
 
 attribute [local instance] isClosedImmersion_graphMorphism isClosedImmersion_unitSectionEmbedding
   isClosedImmersion_pointPairingMap
@@ -735,8 +735,8 @@ end Pieces
 section Category
 
 variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d)
-  (hY : RelativeDimension Y.obj.hom e)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+  (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
 
 attribute [local instance] isClosedImmersion_pointPairingMap
 
@@ -788,11 +788,11 @@ theorem graph_tensor_diagonal_fundamental_comm (f : Y ⟶ X) :
       CorrespondenceCategory.tensorHom (𝟙 (GradedCompositionData.Obj.mk X :
           CorrespondenceCategory k)) (transposeGraphHom f d e) ≫
         diagonalGraphHom X ≫ fundamentalClassHom hX := by
-  have hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
+  have hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
     (Nat.add_comm e d) ▸ relativeDimension_prodBase k X.obj.hom Y.obj.hom hX hY
-  have hXX : RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
+  have hXX : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
-  have hYY : RelativeDimension (prodBase Y.obj.hom Y.obj.hom) (e + e) :=
+  have hYY : AlgebraicGeometry.RelativeDimension (prodBase Y.obj.hom Y.obj.hom) (e + e) :=
     relativeDimension_prodBase k Y.obj.hom Y.obj.hom hY hY
   rw [GradedCompositionData.id_eq, GradedCompositionData.id_eq,
     show (canonicalCorrespondenceCompositionData k).diagonal X =

@@ -78,9 +78,10 @@ is a surjective `Aₙ`-algebra map `A⟨x⟩ → Aₙ[x₁, …, x_r]` with kern
 * [Stacks Project, Tag 0AJS](https://stacks.math.columbia.edu/tag/0AJS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra
+open _root_.Algebra
 
 namespace Rig
 
@@ -172,3 +173,4 @@ end CompletedPolynomialPresentation
 end Rig
 
 end
+end Stacks

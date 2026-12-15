@@ -128,11 +128,11 @@ theorem topologicalKrullDim_fiber_toSpec_le {t : ℕ} (g : Fin t → R)
     specAffineBlowupι I (r : R) r.property
   have : IsOpenImmersion j :=
       inferInstanceAs (IsOpenImmersion (specAffineBlowupι I (r : R) r.property))
-  have hx : x ∈ Set.range (fiberCompι j (toSpec I) s).base := by
-    rwa [range_fiberCompι]
+  have hx : x ∈ Set.range (AlgebraicGeometry.fiberCompι j (toSpec I) s).base := by
+    rwa [AlgebraicGeometry.range_fiberCompι]
   obtain ⟨x', rfl⟩ := hx
-  have := isOpenImmersion_fiberCompι j (toSpec I) s
-  refine ((fiberCompι j (toSpec I) s).isOpenEmbedding.topologicalKrullDimAt_eq x').le.trans ?_
+  have := AlgebraicGeometry.isOpenImmersion_fiberCompι j (toSpec I) s
+  refine ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (AlgebraicGeometry.fiberCompι j (toSpec I) s).isOpenEmbedding x')).le.trans ?_
   refine (topologicalKrullDimAt_le_topologicalKrullDim _).trans ?_
   have hj : j ≫ toSpec I =
       Spec.map (CommRingCat.ofHom (algebraMap R (affineBlowup I (r : R)))) :=
@@ -227,11 +227,11 @@ theorem topologicalKrullDim_fiber_toSpec_le_sub_one {t : ℕ} (g : Fin t → R)
   let j : Spec (CommRingCat.of (affineBlowup I (g k))) ⟶ blowUpSpec I :=
     specAffineBlowupι I (g k) (hgI k)
   have : IsOpenImmersion j := inferInstanceAs (IsOpenImmersion (specAffineBlowupι I _ (hgI k)))
-  have hx : x ∈ Set.range (fiberCompι j (toSpec I) s).base := by
-    rwa [range_fiberCompι]
+  have hx : x ∈ Set.range (AlgebraicGeometry.fiberCompι j (toSpec I) s).base := by
+    rwa [AlgebraicGeometry.range_fiberCompι]
   obtain ⟨x', rfl⟩ := hx
-  have := isOpenImmersion_fiberCompι j (toSpec I) s
-  refine ((fiberCompι j (toSpec I) s).isOpenEmbedding.topologicalKrullDimAt_eq x').le.trans ?_
+  have := AlgebraicGeometry.isOpenImmersion_fiberCompι j (toSpec I) s
+  refine ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (AlgebraicGeometry.fiberCompι j (toSpec I) s).isOpenEmbedding x')).le.trans ?_
   refine (topologicalKrullDimAt_le_topologicalKrullDim _).trans ?_
   have hj : j ≫ toSpec I =
       Spec.map (CommRingCat.ofHom (algebraMap R (affineBlowup I (g k)))) :=

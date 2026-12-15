@@ -40,32 +40,33 @@ site.
 * [Stacks Project, Tag 06JE](https://stacks.math.columbia.edu/tag/06JE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace Deformation.Artin.LiftClassSheaf
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on global sections induced by a morphism of affine objects of the site over `S`. -/
-abbrev ringMap {V W : BigAffineFppf B S hS} (f : V ⟶ W) :=
-  ((BigAffineFppf.toScheme B S hS).map f).appTop
+abbrev ringMap {V W : AlgebraicGeometry.BigAffineFppf B S hS} (f : V ⟶ W) :=
+  ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
 
-variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-  {U U' : BigAffineFppf B S hS} (i : U ⟶ U') (x : 𝒳.val.val.obj)
-  (hx : 𝒳.val.val.p.obj x = (BigAffineFppf.inclusion B S hS).obj U)
+variable (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+  {U U' : AlgebraicGeometry.BigAffineFppf B S hS} (i : U ⟶ U') (x : 𝒳.val.val.obj)
+  (hx : 𝒳.val.val.p.obj x = (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U)
 
 /-- The restriction `x|_{B' ⊗_{A'} A}` of the object of a deformation situation `i : U ⟶ U'` to an
 affine `W = Spec B'` over `U' = Spec A'`: an affine object of the site presenting
 `Spec (B' ⊗_{A'} A)`, its two structure maps, and the strongly cartesian arrow exhibiting an
 object of the stack over it as the restriction of `x`. -/
 structure Restriction
-    (_hx : 𝒳.val.val.p.obj x = (BigAffineFppf.inclusion B S hS).obj U) (W : Over U') where
+    (_hx : 𝒳.val.val.p.obj x = (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U) (W : Over U') where
   /-- The affine object of the site presenting `Spec (B' ⊗_{A'} A)`. -/
-  base : BigAffineFppf B S hS
+  base : AlgebraicGeometry.BigAffineFppf B S hS
   /-- Its projection to `W = Spec B'`. -/
   toCover : base ⟶ W.left
   /-- Its projection to `U = Spec A`. -/
@@ -81,7 +82,7 @@ structure Restriction
   hom : obj ⟶ x
   /-- The arrow to `x` is strongly cartesian over `Spec (B' ⊗_{A'} A) → Spec A`. -/
   isCartesian :
-    𝒳.val.val.p.IsStronglyCartesian ((BigAffineFppf.inclusion B S hS).map toDef) hom
+    𝒳.val.val.p.IsStronglyCartesian ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map toDef) hom
 
 /-- An object of the category `Lift(x|_{B' ⊗_{A'} A}, B')` of lifts: an object of the stack
 over `W = Spec B'` together with a strongly cartesian arrow from the restriction
@@ -93,7 +94,7 @@ structure InfinitesimalLift {W : Over U'} (r : Restriction B S hS 𝒳 i x hx W)
   hom : r.obj ⟶ obj
   /-- The arrow from the restriction is strongly cartesian. -/
   isCartesian :
-    𝒳.val.val.p.IsStronglyCartesian ((BigAffineFppf.inclusion B S hS).map r.toCover) hom
+    𝒳.val.val.p.IsStronglyCartesian ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover) hom
 
 /-- Two lifts are isomorphic in the category of lifts: there is an isomorphism of the
 underlying objects lying over the identity of `W = Spec B'` and commuting with the two
@@ -101,7 +102,7 @@ arrows from the restriction of `x`. -/
 def InfinitesimalLift.Isomorphic {W : Over U'} {r : Restriction B S hS 𝒳 i x hx W}
     (l m : InfinitesimalLift B S hS 𝒳 i x hx r) : Prop :=
   ∃ φ : l.obj ⟶ m.obj, IsIso φ ∧
-    𝒳.val.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj W.left)) φ ∧
+    𝒳.val.val.p.IsHomLift (𝟙 ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W.left)) φ ∧
       l.hom ≫ φ = m.hom
 
 /-- The base-change relation on lifts: `m` is a restriction of `l` along `g : W₂ ⟶ W₁`.
@@ -114,8 +115,8 @@ def InfinitesimalLift.IsRestrictionAlong {W₁ W₂ : Over U'}
     Prop :=
   ∃ (b : r₂.base ⟶ r₁.base) (ψ : r₂.obj ⟶ r₁.obj) (φ : m.obj ⟶ l.obj),
     b ≫ r₁.toCover = r₂.toCover ≫ g.left ∧ b ≫ r₁.toDef = r₂.toDef ∧
-      𝒳.val.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map b) ψ ∧ ψ ≫ r₁.hom = r₂.hom ∧
-      𝒳.val.val.p.IsStronglyCartesian ((BigAffineFppf.inclusion B S hS).map g.left) φ ∧
+      𝒳.val.val.p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map b) ψ ∧ ψ ≫ r₁.hom = r₂.hom ∧
+      𝒳.val.val.p.IsStronglyCartesian ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g.left) φ ∧
       m.hom ≫ φ = ψ ≫ l.hom
 
 /-- The functor `F : B' ↦ {lifts of x|_{B' ⊗_{A'} A} to B'}/isomorphism` of Stacks 0DNS on the
@@ -148,3 +149,4 @@ structure LiftClassPresheaf where
 end Deformation.Artin.LiftClassSheaf
 
 end
+end Stacks

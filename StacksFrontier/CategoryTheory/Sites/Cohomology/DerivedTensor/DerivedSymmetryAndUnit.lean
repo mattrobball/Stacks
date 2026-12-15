@@ -81,7 +81,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -115,18 +115,18 @@ the ordinary total tensor complex; there the isomorphism is the Koszul symmetry
   monoidal structure and not its coherence axioms"]
 def braidingIso (A B : DerivedModules X.O) :
     (T.tensor.obj A).obj B ≅ (T.tensor.obj B).obj A :=
-  ((T.tensor.mapIso (RingedSite.kFlatModelIso X A)).app B).symm ≪≫
-    ((T.tensor.obj (DerivedCategory.Q.obj (RingedSite.kFlatModel X A))).mapIso
-      (RingedSite.kFlatModelIso X B)).symm ≪≫
-    T.comparison (RingedSite.kFlatModel X A) (RingedSite.kFlatModel X B)
-      (RingedSite.isKFlat_kFlatModel X A) (RingedSite.isKFlat_kFlatModel X B) ≪≫
+  ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).app B).symm ≪≫
+    ((T.tensor.obj (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.kFlatModel X A))).mapIso
+      (AlgebraicGeometry.RingedSite.kFlatModelIso X B)).symm ≪≫
+    T.comparison (AlgebraicGeometry.RingedSite.kFlatModel X A) (AlgebraicGeometry.RingedSite.kFlatModel X B)
+      (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A) (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X B) ≪≫
     DerivedCategory.Q.mapIso (Stacks.SheafOfModules.Tensor.tensorComplexFlipIso X.O
-      (RingedSite.kFlatModel X A) (RingedSite.kFlatModel X B)) ≪≫
-    (T.comparison (RingedSite.kFlatModel X B) (RingedSite.kFlatModel X A)
-      (RingedSite.isKFlat_kFlatModel X B) (RingedSite.isKFlat_kFlatModel X A)).symm ≪≫
-    (T.tensor.obj (DerivedCategory.Q.obj (RingedSite.kFlatModel X B))).mapIso
-      (RingedSite.kFlatModelIso X A) ≪≫
-    (T.tensor.mapIso (RingedSite.kFlatModelIso X B)).app A
+      (AlgebraicGeometry.RingedSite.kFlatModel X A) (AlgebraicGeometry.RingedSite.kFlatModel X B)) ≪≫
+    (T.comparison (AlgebraicGeometry.RingedSite.kFlatModel X B) (AlgebraicGeometry.RingedSite.kFlatModel X A)
+      (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X B) (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A)).symm ≪≫
+    (T.tensor.obj (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.kFlatModel X B))).mapIso
+      (AlgebraicGeometry.RingedSite.kFlatModelIso X A) ≪≫
+    (T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X B)).app A
 
 /-- **[Stacks, Tag 0FPT], the unit constraint on the right.** The structure sheaf in degree zero
 is a unit for the derived tensor product: `A ⊗^L_𝒪 𝒪 ≅ A`.
@@ -138,12 +138,12 @@ ordinary unit law `Stacks.SheafOfModules.tensorComplexUnitIso`. -/
   monoidal structure and not its coherence axioms"]
 def rightUnitIso (A : DerivedModules X.O) :
     (T.tensor.obj A).obj (unitObject X) ≅ A :=
-  ((T.tensor.mapIso (RingedSite.kFlatModelIso X A)).app (unitObject X)).symm ≪≫
-    T.comparisonRight (RingedSite.kFlatModel X A) (unitComplex X)
+  ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).app (unitObject X)).symm ≪≫
+    T.comparisonRight (AlgebraicGeometry.RingedSite.kFlatModel X A) (unitComplex X)
       (Stacks.SheafOfModules.isKFlat_single_unit X.O) ≪≫
     DerivedCategory.Q.mapIso
-      (Stacks.SheafOfModules.tensorComplexUnitIso X.O (RingedSite.kFlatModel X A)) ≪≫
-    RingedSite.kFlatModelIso X A
+      (Stacks.SheafOfModules.tensorComplexUnitIso X.O (AlgebraicGeometry.RingedSite.kFlatModel X A)) ≪≫
+    AlgebraicGeometry.RingedSite.kFlatModelIso X A
 
 /-- **[Stacks, Tag 0FPT], the unit constraint on the left.** The structure sheaf in degree zero
 is a unit for the derived tensor product on the other side too: `𝒪 ⊗^L_𝒪 A ≅ A`.

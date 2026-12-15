@@ -56,13 +56,15 @@ object is already contained in the equalizer or image sieve the local condition 
 `CategoryTheory.GrothendieckTopology.superset_covering` finishes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v' u' v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Preadditive A] [CategoryWithHomology A]
   {B : Type u'} [Category.{v'} B] [Preadditive B] [CategoryWithHomology B]
@@ -76,12 +78,12 @@ This is the naturality of `CategoryTheory.ShortComplex.mapHomologyIso`, the comp
 homology of the image of a short complex with the image of its homology, at the short complex
 cut out of the two complexes in that degree. -/
 theorem quasiIsoAt_map_iff_isIso_map_homologyMap (i : ι) :
-    QuasiIsoAt ((F.mapHomologicalComplex cs).map φ) i ↔ IsIso (F.map (homologyMap φ i)) := by
+    QuasiIsoAt ((F.mapHomologicalComplex cs).map φ) i ↔ IsIso (F.map (_root_.HomologicalComplex.homologyMap φ i)) := by
   rw [quasiIsoAt_iff_isIso_homologyMap]
   exact (MorphismProperty.isomorphisms B).arrow_mk_iso_iff
-    (Arrow.isoMk (ShortComplex.mapHomologyIso ((shortComplexFunctor A cs i).obj K) F)
-      (ShortComplex.mapHomologyIso ((shortComplexFunctor A cs i).obj L) F)
-      (ShortComplex.mapHomologyIso_hom_naturality ((shortComplexFunctor A cs i).map φ) F).symm)
+    (Arrow.isoMk (ShortComplex.mapHomologyIso ((_root_.HomologicalComplex.shortComplexFunctor A cs i).obj K) F)
+      (ShortComplex.mapHomologyIso ((_root_.HomologicalComplex.shortComplexFunctor A cs i).obj L) F)
+      (ShortComplex.mapHomologyIso_hom_naturality ((_root_.HomologicalComplex.shortComplexFunctor A cs i).map φ) F).symm)
 
 section Extend
 
@@ -95,22 +97,22 @@ zero is the map of homology objects of the original complex**, read through
 `HomologicalComplex.extendHomologyIso`; so a functor inverts one exactly when it inverts the
 other. -/
 theorem isIso_map_homologyMap_extendMap_iff {n : ι} {n' : ι'} (hn : emb.f n = n') :
-    IsIso (G.map (homologyMap (extendMap ψ emb) n')) ↔ IsIso (G.map (homologyMap ψ n)) :=
+    IsIso (G.map (_root_.HomologicalComplex.homologyMap (_root_.HomologicalComplex.extendMap ψ emb) n')) ↔ IsIso (G.map (_root_.HomologicalComplex.homologyMap ψ n)) :=
   (MorphismProperty.isomorphisms B).arrow_mk_iso_iff
     (Arrow.isoMk (G.mapIso (K.extendHomologyIso emb hn))
       (G.mapIso (L.extendHomologyIso emb hn))
       (by
-        have h := extendHomologyIso_hom_naturality ψ emb hn
+        have h := _root_.HomologicalComplex.extendHomologyIso_hom_naturality ψ emb hn
         dsimp
         rw [← G.map_comp, ← G.map_comp, h]))
 
 /-- **Outside the image of the embedding the extension by zero is exact**, so a functor inverts
 the map of homology objects there for any reason at all. -/
 theorem isIso_map_homologyMap_extendMap (n' : ι') (hn' : ∀ n, emb.f n ≠ n') :
-    IsIso (G.map (homologyMap (extendMap ψ emb) n')) := by
-  have : QuasiIsoAt (extendMap ψ emb) n' :=
-    (quasiIsoAt_iff_exactAt _ _ (extend_exactAt _ _ _ hn')).2 (extend_exactAt _ _ _ hn')
-  have : IsIso (homologyMap (extendMap ψ emb) n') := by
+    IsIso (G.map (_root_.HomologicalComplex.homologyMap (_root_.HomologicalComplex.extendMap ψ emb) n')) := by
+  have : QuasiIsoAt (_root_.HomologicalComplex.extendMap ψ emb) n' :=
+    (quasiIsoAt_iff_exactAt _ _ (_root_.HomologicalComplex.extend_exactAt _ _ _ hn')).2 (_root_.HomologicalComplex.extend_exactAt _ _ _ hn')
+  have : IsIso (_root_.HomologicalComplex.homologyMap (_root_.HomologicalComplex.extendMap ψ emb) n') := by
     rwa [← quasiIsoAt_iff_isIso_homologyMap]
   infer_instance
 
@@ -119,6 +121,7 @@ end Extend
 end HomologicalComplex
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {D : Type u'} [Category.{v'} D] {FD : D → D → Type*} {CD : D → Type w}
@@ -130,7 +133,7 @@ object is locally injective.** -/
 theorem isLocallyInjective_of_exists_mem_sieve
     (h : ∀ V : C, ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃Y : C⦄ (a : Y ⟶ V), S a →
       Function.Injective (φ.app (op Y))) :
-    IsLocallyInjective J φ where
+    CategoryTheory.Presheaf.IsLocallyInjective J φ where
   equalizerSieve_mem {X} x y hxy := by
     obtain ⟨S, hS, hinj⟩ := h X.unop
     refine J.superset_covering (fun Y a ha => ?_) hS
@@ -143,7 +146,7 @@ object is locally surjective.** -/
 theorem isLocallySurjective_of_exists_mem_sieve
     (h : ∀ V : C, ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃Y : C⦄ (a : Y ⟶ V), S a →
       Function.Surjective (φ.app (op Y))) :
-    IsLocallySurjective J φ where
+    CategoryTheory.Presheaf.IsLocallySurjective J φ where
   imageSieve_mem {X} s := by
     obtain ⟨S, hS, hsurj⟩ := h X
     exact J.superset_covering (fun Y a ha => hsurj a ha (F₂.map a.op s)) hS
@@ -151,6 +154,7 @@ theorem isLocallySurjective_of_exists_mem_sieve
 end CategoryTheory.Presheaf
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R₀ : Cᵒᵖ ⥤ RingCat.{u}} {R : Sheaf J RingCat.{u}} (α : R₀ ⟶ R.obj)
@@ -165,33 +169,33 @@ class of maps sheafification inverts; and a map of sheaves of modules is inverti
 its underlying map of sheaves of abelian groups is. -/
 theorem isIso_sheafification_map_of_exists_mem_sieve {M N : PresheafOfModules.{v} R₀} (u : M ⟶ N)
     (h : ∀ V : C, ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃Y : C⦄ (a : Y ⟶ V), S a → IsIso (u.app (op Y))) :
-    IsIso ((sheafification.{v} α).map u) := by
-  have hinj : Presheaf.IsLocallyInjective J ((toPresheaf.{v} R₀).map u) :=
-    Presheaf.isLocallyInjective_of_exists_mem_sieve J _ fun V => (h V).imp fun _ ⟨hS, hiso⟩ =>
+    IsIso ((_root_.PresheafOfModules.sheafification.{v} α).map u) := by
+  have hinj : Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf.{v} R₀).map u) :=
+    CategoryTheory.Presheaf.isLocallyInjective_of_exists_mem_sieve J _ fun V => (h V).imp fun _ ⟨hS, hiso⟩ =>
       ⟨hS, fun _ a ha => ((ConcreteCategory.isIso_iff_bijective _).1 (hiso a ha)).1⟩
-  have hsurj : Presheaf.IsLocallySurjective J ((toPresheaf.{v} R₀).map u) :=
-    Presheaf.isLocallySurjective_of_exists_mem_sieve J _ fun V => (h V).imp fun _ ⟨hS, hiso⟩ =>
+  have hsurj : Presheaf.IsLocallySurjective J ((_root_.PresheafOfModules.toPresheaf.{v} R₀).map u) :=
+    CategoryTheory.Presheaf.isLocallySurjective_of_exists_mem_sieve J _ fun V => (h V).imp fun _ ⟨hS, hiso⟩ =>
       ⟨hS, fun _ a ha => ((ConcreteCategory.isIso_iff_bijective _).1 (hiso a ha)).2⟩
   rw [← isIso_iff_of_reflects_iso _ (SheafOfModules.toSheaf.{v} R)]
-  exact (J.W_iff _).mp (J.W_of_isLocallyBijective ((toPresheaf.{v} R₀).map u))
+  exact (J.W_iff _).mp (J.W_of_isLocallyBijective ((_root_.PresheafOfModules.toPresheaf.{v} R₀).map u))
 
 variable [HasSheafify J AddCommGrpCat.{v}]
 
 /-- Sheafification of presheaves of modules is additive, being a left adjoint. -/
-instance additive_sheafification : (sheafification.{v} α).Additive :=
-  (sheafificationAdjunction.{v} α).left_adjoint_additive
+instance additive_sheafification : (_root_.PresheafOfModules.sheafification.{v} α).Additive :=
+  (_root_.PresheafOfModules.sheafificationAdjunction.{v} α).left_adjoint_additive
 
 /-- Sheafification of presheaves of modules preserves finite colimits, being a left adjoint. -/
 instance preservesFiniteColimits_sheafification :
-    PreservesFiniteColimits (sheafification.{v} α) :=
-  have : PreservesColimitsOfSize.{0, 0} (sheafification.{v} α) :=
-    (sheafificationAdjunction.{v} α).leftAdjoint_preservesColimits
+    PreservesFiniteColimits (_root_.PresheafOfModules.sheafification.{v} α) :=
+  have : PreservesColimitsOfSize.{0, 0} (_root_.PresheafOfModules.sheafification.{v} α) :=
+    (_root_.PresheafOfModules.sheafificationAdjunction.{v} α).leftAdjoint_preservesColimits
   inferInstance
 
 /-- **Sheafification of presheaves of modules preserves homology**, being exact: it preserves
 finite limits because sheafification is left exact, and finite colimits because it is a left
 adjoint. -/
-instance preservesHomology_sheafification : (sheafification.{v} α).PreservesHomology :=
+instance preservesHomology_sheafification : (_root_.PresheafOfModules.sheafification.{v} α).PreservesHomology :=
   Functor.preservesHomologyOfExact _
 
 /-- **Sheafification carries a map of complexes of presheaves of modules whose homology
@@ -205,7 +209,7 @@ theorem quasiIso_sheafification_map_of_exists_mem_sieve {ι : Type*} {cs : Compl
     {K L : HomologicalComplex (PresheafOfModules.{v} R₀) cs} (φ : K ⟶ L)
     (h : ∀ (n : ι) (V : C), ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃Y : C⦄ (a : Y ⟶ V), S a →
       IsIso ((HomologicalComplex.homologyMap φ n).app (op Y))) :
-    QuasiIso (((sheafification.{v} α).mapHomologicalComplex cs).map φ) := by
+    QuasiIso (((_root_.PresheafOfModules.sheafification.{v} α).mapHomologicalComplex cs).map φ) := by
   rw [quasiIso_iff]
   intro n
   rw [HomologicalComplex.quasiIsoAt_map_iff_isIso_map_homologyMap]
@@ -217,9 +221,10 @@ is exact. -/
 theorem isIso_homologyMap_app_iff {ι : Type*} {cs : ComplexShape ι}
     {K L : HomologicalComplex (PresheafOfModules.{v} R₀) cs} (φ : K ⟶ L) (n : ι) (V : Cᵒᵖ) :
     IsIso ((HomologicalComplex.homologyMap φ n).app V) ↔
-      QuasiIsoAt (((evaluation.{v} R₀ V).mapHomologicalComplex cs).map φ) n :=
-  (HomologicalComplex.quasiIsoAt_map_iff_isIso_map_homologyMap φ (evaluation.{v} R₀ V) n).symm
+      QuasiIsoAt (((_root_.PresheafOfModules.evaluation.{v} R₀ V).mapHomologicalComplex cs).map φ) n :=
+  (HomologicalComplex.quasiIsoAt_map_iff_isIso_map_homologyMap φ (_root_.PresheafOfModules.evaluation.{v} R₀ V) n).symm
 
 end PresheafOfModules
 
 end
+end Stacks

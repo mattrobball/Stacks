@@ -68,9 +68,10 @@ in the namespace `Crystalline.Pushout`.
 * [Stacks Project, Tag 07HV](https://stacks.math.columbia.edu/tag/07HV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open DividedPowerRing
 
@@ -582,3 +583,4 @@ public theorem diagonalKernel_isSubDPIdeal
 end Crystalline
 
 end
+end Stacks

@@ -71,7 +71,7 @@ theorem isFinitePresentation_biprod (A B : _root_.SheafOfModules.{u} R) [HasBina
     (Classical.choice z.2.2.property).1 (qA.presentation z.1)
   let Q (z : I) := Stacks.SheafOfModules.LocalKernel.presentationOver
     (Classical.choice z.2.2.property).2 (qB.presentation z.2.1)
-  let T (z : I) := (P z).biprod (Q z)
+  let T (z : I) := (Presentation.biprod (P z) (Q z))
   have hcov : J.CoversTop Y := fun W =>
     J.transitive (qA.coversTop W) (Sieve.ofObjects Y W) (by
       intro V f hf

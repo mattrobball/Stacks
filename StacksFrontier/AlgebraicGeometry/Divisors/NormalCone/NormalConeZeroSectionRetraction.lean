@@ -149,7 +149,7 @@ theorem retractionSection_comp_vectorBundleToTotalSpace :
       conormalZeroSection D :=
   (Stacks.RelativeSpec.retractionSection_comp_relativeSpectrumMapOfAlgebraHom
       (conormalSituation D).relativeSpecSituation
-      (Scheme.Modules.symmetricAlgebraSheaf (conormalSituation D).X (conormalSituation D).L)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf (conormalSituation D).X (conormalSituation D).L)
       (conormalSituation D).isQuasicoherent_symmetricAlgebraSheaf
       (conormalSituation D).algebraSheafIsoSymmetricAlgebraSheaf.hom
       (normalBundleAlgebraRetraction D) (hom_comp_normalBundleAlgebraRetraction D)).trans

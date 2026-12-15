@@ -19,14 +19,16 @@ ever sees `μ` computes the tensorator.
 * `CategoryTheory.Functor.ι_mu_mapHomologicalComplex`: its value on the summands of its source.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -81,3 +83,4 @@ end
 end CategoryTheory.Functor
 
 end
+end Stacks

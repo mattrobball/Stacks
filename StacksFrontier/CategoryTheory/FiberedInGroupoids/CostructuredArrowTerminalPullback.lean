@@ -47,7 +47,8 @@ file records the two facts about such terminal arrows that are read off in `𝒞
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -59,7 +60,7 @@ variable {𝒞 : Type u₀} [Category.{v₀} 𝒞] {𝒳 : Type u₁} [Category.
 /-- Every morphism of the base into the image of an object lifts, up to identifying its source
 with the image of the lifted source. -/
 theorem Functor.IsFiberedInGroupoids.exists_lift_eqToHom {p : 𝒳 ⥤ 𝒞}
-    (hp : p.IsFiberedInGroupoids) {T : 𝒞} (x : 𝒳) (a : T ⟶ p.obj x) :
+    (hp : (IsFiberedInGroupoids p)) {T : 𝒞} (x : 𝒳) (a : T ⟶ p.obj x) :
     ∃ (z : 𝒳) (hz : p.obj z = T) (α : z ⟶ x), p.map α = eqToHom hz ≫ a := by
   obtain ⟨z, α, hα⟩ := hp.exists_lift a x rfl
   refine ⟨z, IsHomLift.domain_eq p a α, α, ?_⟩
@@ -71,8 +72,8 @@ variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
 between categories fibred in groupoids, `φ : y ⟶ y'` an arrow of `𝒴`, and `t`, `t'` terminal
 objects of `CostructuredArrow f y` and `CostructuredArrow f y'`. The arrow `k : t.left ⟶ t'.left`
 induced by terminality of `t'` lies over the base change of `p(φ)` along `p(t')`. -/
-theorem isPullback_map_of_isTerminal_costructuredArrow (hp𝒳 : p𝒳.IsFiberedInGroupoids)
-    (hp𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) {y y' : 𝒴} (φ : y ⟶ y')
+theorem isPullback_map_of_isTerminal_costructuredArrow (hp𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
+    (hp𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) {y y' : 𝒴} (φ : y ⟶ y')
     {t : CostructuredArrow f y} (ht : IsTerminal t) {t' : CostructuredArrow f y'}
     (ht' : IsTerminal t') :
     IsPullback (p𝒴.map (f.map (ht'.from (CostructuredArrow.mk (t.hom ≫ φ))).left))
@@ -139,8 +140,8 @@ def isTerminalCostructuredArrowMkOfIsTerminal {x₀ : 𝒳} (hx : IsTerminal x�
 categories fibred in groupoids with terminal objects `x_⊤` and `y_⊤`. If `𝒞` has fibre products,
 then for every `y` the comma category `CostructuredArrow f y` has a terminal object, lying over
 the fibre product `p(y) ×_{p(y_⊤)} p(f x_⊤)`. -/
-theorem exists_isTerminal_costructuredArrow [HasPullbacks 𝒞] (hp𝒳 : p𝒳.IsFiberedInGroupoids)
-    (hp𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) {x₀ : 𝒳} (hx : IsTerminal x₀)
+theorem exists_isTerminal_costructuredArrow [HasPullbacks 𝒞] (hp𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
+    (hp𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) {x₀ : 𝒳} (hx : IsTerminal x₀)
     {y₀ : 𝒴} (hy : IsTerminal y₀) (y : 𝒴) :
     ∃ t : CostructuredArrow f y, Nonempty (IsTerminal t) := by
   subst hf
@@ -189,3 +190,4 @@ theorem exists_isTerminal_costructuredArrow [HasPullbacks 𝒞] (hp𝒳 : p𝒳.
     exact (U c).unique ⟨hpm, hx.hom_ext _ _⟩ (U c).exists.choose_spec
 
 end CategoryTheory
+end Stacks

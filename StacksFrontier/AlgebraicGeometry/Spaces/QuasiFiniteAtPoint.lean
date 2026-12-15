@@ -68,15 +68,17 @@ condition (1) to it; the tag itself is carried by the complete nine-way equivale
 * [Stacks Project, Tag 040Y](https://stacks.math.columbia.edu/tag/040Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The top subfunctor as an open subspace -/
 
@@ -120,7 +122,7 @@ end Top
 
 section Near
 
-variable (P : MorphismProperty Scheme.{u})
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A property `P` of scheme morphisms *holds on every étale chart near* a point `x` of
@@ -154,8 +156,8 @@ theorem holdsOnEveryEtaleChartNear_of_holdsOnEveryEtaleChart
 
 /-- The every-étale-chart condition near a point is monotone in the tested property of
 scheme morphisms. -/
-theorem holdsOnEveryEtaleChartNear_mono {P P' : MorphismProperty Scheme.{u}}
-    (hPP' : ∀ {Z W : Scheme.{u}} (g : Z ⟶ W), P g → P' g)
+theorem holdsOnEveryEtaleChartNear_mono {P P' : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hPP' : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ W), P g → P' g)
     {f : X ⟶ Y} {x : points B S hS X}
     (hf : HoldsOnEveryEtaleChartNear B S hS P f x) :
     HoldsOnEveryEtaleChartNear B S hS P' f x := by
@@ -193,3 +195,4 @@ end AtPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

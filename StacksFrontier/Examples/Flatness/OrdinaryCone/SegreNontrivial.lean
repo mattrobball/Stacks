@@ -36,7 +36,7 @@ open MvPolynomial
 /-- Over a field `F`, if `γ B² = A² - A B` for polynomials `A` and `B ≠ 0` in finitely many
 variables, then `γ = u² - u` for some `u ∈ F`: the field `F` is closed under solutions of
 `h² - h = γ` in the field of rational functions over it. -/
-theorem MvPolynomial.exists_eq_sq_sub_of_mul_sq_eq {F σ : Type*} [Field F] [Finite σ] {γ : F}
+theorem _root_.Stacks.MvPolynomial.exists_eq_sq_sub_of_mul_sq_eq {F σ : Type*} [Field F] [Finite σ] {γ : F}
     {A B : MvPolynomial σ F} (hB : B ≠ 0) (h : C γ * B ^ 2 = A ^ 2 - A * B) :
     ∃ u : F, γ = u ^ 2 - u := by
   set K := FractionRing (MvPolynomial σ F)

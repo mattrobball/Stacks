@@ -40,23 +40,25 @@ axioms for `𝒮_F` translate into conditions on `F` (Stacks 07XZ):
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category fibred in sets attached to a presheaf which is a sheaf for a topology `J` is a
 stack in groupoids for `J`, at every descent universe (axiom [0] of Stacks 07XZ). -/
 theorem isStackInGroupoids_fibredCategory_of_isSheaf
     {J : GrothendieckTopology (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Presheaf.IsSheaf J F) :
-    (fibredCategory B S hS F).val.p.IsStackInGroupoids.{w} J :=
-  (PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection F J hF
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (fibredCategory B S hS F).val.p J) :=
+  (CategoryTheory.PresheafOfCategories.isStackInSetoids_of_equivalenceOver_discreteProjection F J hF
     (StacksRepresentableCFG.EquivalenceOver.refl _)).isStack.isStackInGroupoids
     (fibredCategory B S hS F).isFiberedInGroupoids
 
@@ -66,11 +68,11 @@ it induces. -/
 theorem eq_associatedMap_natTransOfBasedFunctor {G F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (θ : (fibredCategory B S hS G).val ⥤ᵇ (fibredCategory B S hS F).val) :
     θ = (associatedMap B S hS
-      (PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)).val.hom := by
-  have : (fibredCategory B S hS F).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection F).IsFiberedInSets
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq
+      (CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)).val.hom := by
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS F).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection F))
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     (fibredCategory B S hS G).val.p (fibredCategory B S hS F).val.p _ _
     θ.w (associatedMap B S hS _).val.hom.w (fun x => ?_)
   exact (obj_eq_mk_natTransOfBasedFunctor θ x).trans (associatedMap_obj B S hS _ x).symm
@@ -81,10 +83,10 @@ theorem isRepresentableByAlgebraicSpaces_of_natTransOfBasedFunctor
     {G F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (θ : (fibredCategory B S hS G).val ⥤ᵇ (fibredCategory B S hS F).val)
     (h : Space.IsRepresentableByAlgebraicSpaces B S hS
-      (PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)) :
+      (CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)) :
     IsRepresentableByAlgebraicSpaces B S hS θ := by
   have key := eq_associatedMap_natTransOfBasedFunctor B S hS θ
-  generalize PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w = a at h key
+  generalize CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w = a at h key
   subst key
   exact (isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS a).1 h
 
@@ -95,7 +97,7 @@ theorem isRepresentableFromSchemes_fibredCategory {F : (BigFppfOver B S hS)ᵒ�
     (hdiag : Space.IsRepresentableByAlgebraicSpaces B S hS (diag F)) :
     IsRepresentableFromSchemes B S hS (fibredCategory B S hS F) := by
   intro U x
-  let e := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let e := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   have : Functor.IsEquivalence
       (⟨e.inv.functor, e.inv.w⟩ : (fibredCategory B S hS (yoneda.obj U)).val ⥤ᵇ
         (schemeFibredCategory B S hS U).val).toFunctor :=
@@ -153,7 +155,7 @@ theorem eq_map_of_isHomLift_fibredCategory {V W : BigFppfOver B S hS} (f : V ⟶
     {s : F.obj (op V)} {t : F.obj (op W)}
     (φ : (⟨V, Discrete.mk s⟩ : (fibredCategory B S hS F).val.obj) ⟶ ⟨W, Discrete.mk t⟩)
     [(fibredCategory B S hS F).val.p.IsHomLift f φ] : s = F.map f.op t :=
-  PresheafOfCategories.elementOf_eq_map (P := F) (X := ⟨V, Discrete.mk s⟩)
+  CategoryTheory.PresheafOfCategories.elementOf_eq_map (P := F) (X := ⟨V, Discrete.mk s⟩)
     (Y := ⟨W, Discrete.mk t⟩) (V := V) (W := W) rfl rfl f φ
     (inferInstanceAs ((fibredCategory B S hS F).val.p.IsHomLift f φ))
 
@@ -165,7 +167,7 @@ theorem isLimitPreserving_fibredCategory
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS (fibredCategory B S hS F) := by
   intro I _ _ D c hc
   let : (fibredCategory B S hS F).val.p.IsFibered := (fibredCategory B S hS F).property.isFibered
-  have hp : (fibredCategory B S hS F).val.p.IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (fibredCategory B S hS F).val.p) :=
     (fibredCategory B S hS F).property
   let D' := D ⋙ BigAffineFppf.inclusion B S hS
   let c' := (BigAffineFppf.inclusion B S hS).mapCone c
@@ -244,3 +246,4 @@ end LimitPreserving
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

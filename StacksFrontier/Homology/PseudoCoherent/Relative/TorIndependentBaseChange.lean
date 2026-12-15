@@ -37,7 +37,8 @@ The base-changed algebra is written `R' ⊗[R] A`; it is identified with `A ⊗[
 * [The Stacks Project, Lemma 15.82.7 (067A)](https://stacks.math.columbia.edu/tag/067A)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
@@ -334,3 +335,4 @@ public theorem derivedExtensionScalars_preserves_relativelyPseudoCoherent_of_tor
         isPseudoCoherentFrom_of_iso hP' (asIso (comparison.2.val.app K))⟩
   exact ⟨hfrom, fun hK m ↦ hfrom m (hK m)⟩
 end PseudoCoherence
+end Stacks

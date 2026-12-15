@@ -166,7 +166,7 @@ private theorem isCohenMacaulayLocalRing_stalk_of_comp {A B C : Scheme.{u}}
 /-- The scheme-theoretic intersection `Y ∩ Z = Y ×_X Z` sits inside the product `Y ×_k Z` over
 the base field. -/
 def intersectionToProduct (p : X ⟶ Spec (.of k)) (i : Y ⟶ X) (j : Z ⟶ X) :
-    (pullback i j : Scheme.{u}) ⟶ (pullback (i ≫ p) (j ≫ p) : Scheme.{u}) :=
+    (Limits.pullback i j : Scheme.{u}) ⟶ (Limits.pullback (i ≫ p) (j ≫ p) : Scheme.{u}) :=
   pullback.lift (pullback.fst i j) (pullback.snd i j)
     (by rw [← Category.assoc, ← Category.assoc, pullback.condition])
 
@@ -187,7 +187,7 @@ theorem intersectionToProduct_snd (p : X ⟶ Spec (.of k)) (i : Y ⟶ X) (j : Z 
 /-- The scheme `X ×_{Δ, X ×_k X} (Y ×_k Z)`: the source of the Gysin class of the diagonal of
 `p : X ⟶ Spec k` evaluated on the product `Y ×_k Z`. -/
 abbrev diagonalPullback (p : X ⟶ Spec (.of k)) (i : Y ⟶ X) (j : Z ⟶ X) : Scheme.{u} :=
-  pullback (pullback.diagonal p)
+  Limits.pullback (pullback.diagonal p)
     (pullback.map (i ≫ p) (j ≫ p) p p i j (𝟙 _) (Category.comp_id _) (Category.comp_id _))
 
 /-- **Stacks Project, Tag 0FFD.** The scheme-theoretic identification
@@ -196,14 +196,14 @@ class as the intersection. It is the pullback square of Stacks 01KR expressing t
 `Y ×_X Z ⟶ Y ×_k Z` is the base change of the diagonal along `Y ×_k Z ⟶ X ×_k X`. -/
 @[stacks 0FFD "the scheme-theoretic identification `Y ∩ Z = X ×_{Δ, X ×_k X} (Y ×_k Z)`"]
 def diagonalPullbackIso (p : X ⟶ Spec (.of k)) (i : Y ⟶ X) (j : Z ⟶ X) :
-    (diagonalPullback p i j) ≅ (pullback i j : Scheme.{u}) :=
+    (diagonalPullback p i j) ≅ (Limits.pullback i j : Scheme.{u}) :=
   pullbackDiagonalMapIdIso i j p
 
 /-- The dimension of `X ×_{Δ, X ×_k X} (Y ×_k Z)` is the dimension of the scheme-theoretic
 intersection `Y ∩ Z`, because the two schemes are isomorphic. -/
 theorem topologicalKrullDim_diagonalPullback (p : X ⟶ Spec (.of k)) (i : Y ⟶ X) (j : Z ⟶ X) :
     topologicalKrullDim ↑(diagonalPullback p i j) =
-      topologicalKrullDim ↑(pullback i j) :=
+      topologicalKrullDim ↑(Limits.pullback i j) :=
   IsHomeomorph.topologicalKrullDim_eq _
     (Scheme.homeoOfIso (diagonalPullbackIso p i j)).isHomeomorph
 
@@ -214,7 +214,7 @@ def CohenMacaulayAtIntersection (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     [IsClosedImmersion j] (d : ℤ) : Prop :=
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
   letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (j ≫ p)
-  ∀ ζ : ↑(pullback i j),
+  ∀ ζ : ↑(Limits.pullback i j),
     relativeDimension (fieldDimensionFunction k) (pullback.fst i j ≫ i ≫ p) ζ = d →
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.fst i j).base ζ)) ∧
         IsCohenMacaulayLocalRing (Z.presheaf.stalk ((pullback.snd i j).base ζ))
@@ -227,13 +227,13 @@ def ProductStalkCohenMacaulay (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     [IsClosedImmersion j] : Prop :=
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
   letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (j ≫ p)
-  letI : IsLocallyNoetherian ↑(pullback (i ≫ p) (j ≫ p)) :=
+  letI : IsLocallyNoetherian ↑(Limits.pullback (i ≫ p) (j ≫ p)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ p) (j ≫ p) ≫ i ≫ p)
-  ∀ ζ : ↑(pullback (i ≫ p) (j ≫ p)),
+  ∀ ζ : ↑(Limits.pullback (i ≫ p) (j ≫ p)),
     IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.fst (i ≫ p) (j ≫ p)).base ζ)) →
       IsCohenMacaulayLocalRing (Z.presheaf.stalk ((pullback.snd (i ≫ p) (j ≫ p)).base ζ)) →
         IsCohenMacaulayLocalRing
-          ((pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk ζ)
+          ((Limits.pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk ζ)
 
 /-- **Hypotheses (2), (3) and (4) of Stacks Project, Tag 0FEA**, instantiated as the source of
 Stacks 0FFD does: the closed subscheme is the diagonal `Δ ⟶ X ×_k X`, the morphism locally of
@@ -246,15 +246,15 @@ The three clauses are: the product `Y ×_k Z` has dimension `dY + dZ`; the sourc
 def GysinFormulaHypotheses (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) [Smooth p] (i : Y ⟶ X) [IsClosedImmersion i] (j : Z ⟶ X)
     [IsClosedImmersion j] (dY dZ d : ℕ) : Prop :=
-  letI : IsLocallyNoetherian ↑(pullback (i ≫ p) (j ≫ p)) :=
+  letI : IsLocallyNoetherian ↑(Limits.pullback (i ≫ p) (j ≫ p)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ p) (j ≫ p) ≫ i ≫ p)
-  topologicalKrullDim ↑(pullback (i ≫ p) (j ≫ p)) =
+  topologicalKrullDim ↑(Limits.pullback (i ≫ p) (j ≫ p)) =
       (dY : WithBot ℕ∞) + (dZ : WithBot ℕ∞) ∧
     topologicalKrullDim ↑(diagonalPullback p i j) ≤ (d : WithBot ℕ∞) ∧
-      ∀ ζ : ↑(pullback i j),
+      ∀ ζ : ↑(Limits.pullback i j),
         relativeDimension (fieldDimensionFunction k) (pullback.fst i j ≫ i ≫ p) ζ = (d : ℤ) →
           IsCohenMacaulayLocalRing
-            ((pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk
+            ((Limits.pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk
               ((intersectionToProduct p i j).base ζ))
 
 /-- **Stacks Project, Tag 0FFD.** Let `k` be a field, let `X` be an integral scheme smooth over
@@ -285,15 +285,15 @@ with the diagonal pullback, and hypotheses (2), (3) and (4) of 0FEA at the diago
 X → Spec k. Neither the conclusion [Y]·[Z] = [Y ∩ Z]_d nor 0FEA itself is stated; carries \
 ProductStalkCohenMacaulay for Stacks 045J. The docstring says what is covered in full"]
 theorem gysinFormulaHypotheses_of_cohenMacaulayAtIntersection (k : Type u) [Field k]
-    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [IsIntegral X]
-    (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y]
-    (j : Z ⟶ X) [IsClosedImmersion j] [IsIntegral Z]
+    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [AlgebraicGeometry.IsIntegral X]
+    (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y]
+    (j : Z ⟶ X) [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral Z]
     (dX dY dZ d : ℕ)
     (_hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hYdim : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (hZdim : topologicalKrullDim Z = (dZ : WithBot ℕ∞))
     (_hd : dY + dZ = dX + d)
-    (hIntDim : topologicalKrullDim ↑(pullback i j) ≤ (d : WithBot ℕ∞))
+    (hIntDim : topologicalKrullDim ↑(Limits.pullback i j) ≤ (d : WithBot ℕ∞))
     (hCM : CohenMacaulayAtIntersection k p i j (d : ℤ))
     (hAscent : ProductStalkCohenMacaulay k p i j) :
     GysinFormulaHypotheses k p i j dY dZ d := by
@@ -323,17 +323,17 @@ private theorem isCohenMacaulayLocalRing_stalk_of_isCohenMacaulayAt {W V : Schem
     (f : W ⟶ V) [IsLocallyNoetherian W] [IsLocallyNoetherian V]
     (hf : ∀ v : V, IsLocallyNoetherian (f.fiber v)) (w : W)
     (hV : IsCohenMacaulayLocalRing (V.presheaf.stalk (f.base w)))
-    (h : Scheme.Hom.IsCohenMacaulayAt f hf w) :
+    (h : AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf w) :
     IsCohenMacaulayLocalRing (W.presheaf.stalk w) := by
   have := hf (f.base w)
-  change IsFlatAt f.toLRSHom.toShHom w ∧
+  change AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom w ∧
     IsCohenMacaulayLocalRing ((f.fiber (f.base w)).presheaf.stalk (f.asFiber w)) at h
   let A := V.presheaf.stalk (f.base w)
   let B := W.presheaf.stalk w
   let I : Ideal B := Ideal.map (f.stalkMap w).hom (IsLocalRing.maximalIdeal A)
   let Q := B ⧸ I
   let e : Q ≃+* (f.fiber (f.base w)).presheaf.stalk (f.asFiber w) :=
-    quotientStalkEquivFiberStalk f w
+    AlgebraicGeometry.quotientStalkEquivFiberStalk f w
   let _ : Algebra A B := (f.stalkMap w).hom.toAlgebra
   have : IsLocalHom (algebraMap A B) := by
     rw [RingHom.algebraMap_toAlgebra]
@@ -359,13 +359,13 @@ are the source itself, because the residue field inclusions of `Spec k` are isom
 private theorem isCohenMacaulayAt_of_isCohenMacaulayLocalRing_stalk_over_field
     {W : Scheme.{u}} [IsLocallyNoetherian W] (f : W ⟶ Spec (.of k)) (w : W)
     (hW : IsCohenMacaulayLocalRing (W.presheaf.stalk w)) :
-    Scheme.Hom.IsCohenMacaulayAt f (isLocallyNoetherian_fiber f) w := by
-  have := isLocallyNoetherian_fiber f (f.base w)
-  change IsFlatAt f.toLRSHom.toShHom w ∧
+    AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f (Root.AlgebraicGeometry.isLocallyNoetherian_fiber f) w := by
+  have := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f.base w)
+  change AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom w ∧
     IsCohenMacaulayLocalRing ((f.fiber (f.base w)).presheaf.stalk (f.asFiber w))
   refine ⟨(Flat.iff_flat_stalkMap f).mp inferInstance w, ?_⟩
   have hiso : IsIso (f.fiberι (f.base w)) :=
-    isIso_fiberι_of_isIso_fromSpecResidueField f _ (isIso_fromSpecResidueField_of_field k _)
+    AlgebraicGeometry.isIso_fiberι_of_isIso_fromSpecResidueField f _ (AlgebraicGeometry.isIso_fromSpecResidueField_of_field k _)
   have : IsIso ((f.fiberι (f.base w)).stalkMap (f.asFiber w)) :=
     ((isIso_iff_isIso_stalkMap (f.fiberι (f.base w))).mp hiso).2 _
   exact (isCohenMacaulayLocalRing_iff_of_ringEquiv
@@ -389,12 +389,12 @@ public theorem productStalkCohenMacaulay (k : Type u) [Field k] {X Y Z : Scheme.
     ProductStalkCohenMacaulay k p i j := by
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
   let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (j ≫ p)
-  let : IsLocallyNoetherian ↑(pullback (i ≫ p) (j ≫ p)) :=
+  let : IsLocallyNoetherian ↑(Limits.pullback (i ≫ p) (j ≫ p)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ p) (j ≫ p) ≫ i ≫ p)
   intro ζ hY hZ
   exact isCohenMacaulayLocalRing_stalk_of_isCohenMacaulayAt
     (pullback.snd (i ≫ p) (j ≫ p)) _ ζ hZ
-    (isCohenMacaulayAt_pullback (i ≫ p) (j ≫ p) (isLocallyNoetherian_fiber (i ≫ p)) ζ
+    (AlgebraicGeometry.isCohenMacaulayAt_pullback (i ≫ p) (j ≫ p) (Root.AlgebraicGeometry.isLocallyNoetherian_fiber (i ≫ p)) ζ
       (isCohenMacaulayAt_of_isCohenMacaulayLocalRing_stalk_over_field (i ≫ p) _ hY))
 
 /-- **Stacks Project, Tag 0FFD.** Let `k` be a field, let `X` be an integral scheme smooth over
@@ -423,15 +423,15 @@ of 0FEA at the diagonal of X → Spec k. Nothing is carried. Neither the conclus
 [Y]·[Z] = [Y ∩ Z]_d nor 0FEA itself is stated, and hypothesis (1) of 0FEA, about the virtual \
 normal sheaf, is not among the clauses. The docstring says what is covered in full"]
 public theorem gysinFormulaHypotheses_of_cohenMacaulayAtIntersection' (k : Type u) [Field k]
-    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [IsIntegral X]
-    (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y]
-    (j : Z ⟶ X) [IsClosedImmersion j] [IsIntegral Z]
+    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [AlgebraicGeometry.IsIntegral X]
+    (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y]
+    (j : Z ⟶ X) [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral Z]
     (dX dY dZ d : ℕ)
     (hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hYdim : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (hZdim : topologicalKrullDim Z = (dZ : WithBot ℕ∞))
     (hd : dY + dZ = dX + d)
-    (hIntDim : topologicalKrullDim ↑(pullback i j) ≤ (d : WithBot ℕ∞))
+    (hIntDim : topologicalKrullDim ↑(Limits.pullback i j) ≤ (d : WithBot ℕ∞))
     (hCM : CohenMacaulayAtIntersection k p i j (d : ℤ)) :
     GysinFormulaHypotheses k p i j dY dZ d :=
   gysinFormulaHypotheses_of_cohenMacaulayAtIntersection k p i j dX dY dZ d hXdim hYdim hZdim hd

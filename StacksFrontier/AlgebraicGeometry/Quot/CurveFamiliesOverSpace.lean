@@ -72,15 +72,17 @@ The functor reading a scheme of the big fppf site over the base as an algebraic 
 * [Stacks Project, Tag 0D54](https://stacks.math.columbia.edu/tag/0D54)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (hZ : B.Contains integerBase)
 
@@ -122,7 +124,7 @@ theorem bigFppfOver_eq_of_left_eq {X Y : BigFppfOver B integerBase hZ} (h : X.le
   obtain ⟨y, yr, yh⟩ := Y
   dsimp only [Over.left] at h
   subst h
-  have hh : xh = yh := B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _)
+  have hh : xh = yh := B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   subst hh
   cases xr
   cases yr
@@ -136,9 +138,9 @@ The comparison 2-cell is the identity, which is the only vertical one because th
 the square is the identity. -/
 def toTwoFibreProduct (A : AlgebraicSpaces B integerBase hZ) :
     CurveFamilyOver B hZ A ⥤
-      TwoFibreProductOver (curvesProjection B hZ) (schemesOverSpaceProjection B integerBase hZ A)
+      CategoryTheory.TwoFibreProductOver (curvesProjection B hZ) (schemesOverSpaceProjection B integerBase hZ A)
         (𝟭 B.Schemes) (curvesProjection B hZ) (schemesOverSpaceProjection B integerBase hZ A) :=
-  TwoFibreProductOver.lift (curvesProjection B hZ)
+  CategoryTheory.TwoFibreProductOver.lift (curvesProjection B hZ)
     (schemesOverSpaceProjection B integerBase hZ A) (𝟭 B.Schemes) (curvesProjection B hZ)
     (schemesOverSpaceProjection B integerBase hZ A) (curvesOverSpaceProjection B hZ A)
     (CostructuredArrow.proj (curveBaseSpace B hZ) A)
@@ -148,7 +150,7 @@ def toTwoFibreProduct (A : AlgebraicSpaces B integerBase hZ) :
 /-- The comparison respects the first projection on the nose: the family of curves underlying the
 image of an object of `CurveFamilyOver` is that object's family of curves. -/
 theorem toTwoFibreProduct_comp_fst (A : AlgebraicSpaces B integerBase hZ) :
-    toTwoFibreProduct B hZ A ⋙ TwoFibreProductOver.fst (curvesProjection B hZ)
+    toTwoFibreProduct B hZ A ⋙ CategoryTheory.TwoFibreProductOver.fst (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) (𝟭 B.Schemes) (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) =
       CostructuredArrow.proj (curveBaseSpace B hZ) A := by
@@ -157,7 +159,7 @@ theorem toTwoFibreProduct_comp_fst (A : AlgebraicSpaces B integerBase hZ) :
 /-- The comparison respects the second projection on the nose: the scheme over `A` underlying the
 image of an object of `CurveFamilyOver` is that object's base scheme with its morphism to `A`. -/
 theorem toTwoFibreProduct_comp_snd (A : AlgebraicSpaces B integerBase hZ) :
-    toTwoFibreProduct B hZ A ⋙ TwoFibreProductOver.snd (curvesProjection B hZ)
+    toTwoFibreProduct B hZ A ⋙ CategoryTheory.TwoFibreProductOver.snd (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) (𝟭 B.Schemes) (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) =
       CostructuredArrow.pre (curvesProjectionOver B hZ)
@@ -166,7 +168,7 @@ theorem toTwoFibreProduct_comp_snd (A : AlgebraicSpaces B integerBase hZ) :
 
 /-- The comparison is a functor over the big fppf site of schemes, on the nose. -/
 theorem toTwoFibreProduct_comp_structureFunctor (A : AlgebraicSpaces B integerBase hZ) :
-    toTwoFibreProduct B hZ A ⋙ TwoFibreProductOver.structureFunctor (curvesProjection B hZ)
+    toTwoFibreProduct B hZ A ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) (𝟭 B.Schemes) (curvesProjection B hZ)
         (schemesOverSpaceProjection B integerBase hZ A) =
       curvesOverSpaceProjection B hZ A := by
@@ -182,7 +184,7 @@ theorem isEquivalence_toTwoFibreProduct (A : AlgebraicSpaces B integerBase hZ) :
     constructor
     intro X Y f g h
     apply CostructuredArrow.hom_ext
-    exact congrArg (fun q => TwoFibreProductOver.Hom.a q) h
+    exact congrArg (fun q => CategoryTheory.TwoFibreProductOver.Hom.a q) h
   have hfull : (toTwoFibreProduct B hZ A).Full := by
     constructor
     intro X Y m
@@ -202,7 +204,7 @@ theorem isEquivalence_toTwoFibreProduct (A : AlgebraicSpaces B integerBase hZ) :
     · change (curveBaseSpace B hZ).map m.a ≫ Y.hom = X.hom
       rw [hspace]
       exact m.b.w
-    · apply TwoFibreProductOver.Hom.ext'
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext'
       · rfl
       · exact CostructuredArrow.hom_ext _ _ hbase
   have hessSurj : (toTwoFibreProduct B hZ A).EssSurj := by
@@ -246,14 +248,14 @@ theorem isEquivalence_toTwoFibreProduct (A : AlgebraicSpaces B integerBase hZ) :
       rw [hvertical, hbmap]
       exact (eqToHom_trans _ _).trans rfl
     let f : (toTwoFibreProduct B hZ A).obj Z ⟶ P :=
-      TwoFibreProductOver.Hom.mk' (𝟙 P.x) bIso.hom hbaseMap hw
+      CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 P.x) bIso.hom hbaseMap hw
     have hIsoA : IsIso f.a := by
       change IsIso (𝟙 P.x)
       infer_instance
     have hIsoB : IsIso f.b := by
       change IsIso bIso.hom
       infer_instance
-    have : IsIso f := TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ f hIsoA hIsoB
+    have : IsIso f := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ f hIsoA hIsoB
     exact ⟨Z, ⟨asIso f⟩⟩
   have := hfaithful
   have := hfull
@@ -265,3 +267,4 @@ end CurveFamilyOver
 end AlgebraicGeometry
 
 end
+end Stacks

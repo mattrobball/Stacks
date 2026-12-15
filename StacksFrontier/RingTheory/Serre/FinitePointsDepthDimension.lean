@@ -414,19 +414,19 @@ open Stacks.Serre.DepthDimension
 read in `WithBot ℕ∞`.  Then only finitely many primes `𝔭` of `R` satisfy
 
 `depth(M_𝔭) = k` and `dim Supp(M_𝔭) > k`. -/
-public theorem finite_setOf_depth_eq_and_lt_supportDim_localization {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.finite_setOf_depth_eq_and_lt_supportDim_localization {R : Type u} [CommRing R]
     [IsNoetherianRing R] (ω : DerivedCategory (ModuleCat.{u} R))
-    (hω : Dualizing.IsDualizingComplex ω) (k : ℕ)
+    (hω : Stacks.Dualizing.IsDualizingComplex ω) (k : ℕ)
     (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
     (hM : ∀ p : PrimeSpectrum R,
       min (k : WithBot ℕ∞)
           (Module.supportDim (Localization.AtPrime p.asIdeal)
             (LocalizedModule.AtPrime p.asIdeal M)) ≤
-        (Module.depth (Localization.AtPrime p.asIdeal)
+        (Stacks.Module.depth (Localization.AtPrime p.asIdeal)
           (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
           (LocalizedModule.AtPrime p.asIdeal M) : WithBot ℕ∞)) :
     {p : PrimeSpectrum R |
-        Module.depth (Localization.AtPrime p.asIdeal)
+        Stacks.Module.depth (Localization.AtPrime p.asIdeal)
             (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
             (LocalizedModule.AtPrime p.asIdeal M) = (k : ℕ∞) ∧
           (k : WithBot ℕ∞) < Module.supportDim (Localization.AtPrime p.asIdeal)

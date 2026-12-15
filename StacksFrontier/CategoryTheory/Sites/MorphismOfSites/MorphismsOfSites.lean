@@ -94,13 +94,15 @@ fail for a functor that is only continuous.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 section
 
 universe u v u₂
-open CategoryTheory Limits
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace Stacks.Sites.ImageCoversTop
 
@@ -226,13 +228,14 @@ public theorem coversTop_obj_of_preservesTerminal_sheafPullback {C : Type u} [Sm
     K.CoversTop u.obj := by
   intro V
   exact
-    ofObjects_mem_of_isLocallySurjective K (K.toSheafify (ofObjectsPresheaf u.obj))
-      exists_nonempty_hom_of_ofObjectsPresheaf
-      (nonempty_sheafify_obj_of_isTerminal_sheafify K (lanConstToOfObjectsPresheaf u)
-          (isTerminalSheafifyLanConst u J K) (op V)).some
+    Stacks.Sites.ImageCoversTop.ofObjects_mem_of_isLocallySurjective K (K.toSheafify (Stacks.Sites.ImageCoversTop.ofObjectsPresheaf u.obj))
+      Stacks.Sites.ImageCoversTop.exists_nonempty_hom_of_ofObjectsPresheaf
+      (Stacks.Sites.ImageCoversTop.nonempty_sheafify_obj_of_isTerminal_sheafify K (Stacks.Sites.ImageCoversTop.lanConstToOfObjectsPresheaf u)
+          (Stacks.Sites.ImageCoversTop.isTerminalSheafifyLanConst u J K) (op V)).some
 
 end
 
 end
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

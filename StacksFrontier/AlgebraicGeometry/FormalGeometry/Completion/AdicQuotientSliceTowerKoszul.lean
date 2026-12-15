@@ -112,13 +112,13 @@ attribute [local instance]
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite
 open Stacks.SheafOfModules (opensRingedSite)
-open AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal derivedCompletion
+open _root_.Stacks.AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal derivedCompletion
   derivedCompletionUnit generatedIdealSheaf globalSectionOfSection koszulTopDeg_eq)
 open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -130,14 +130,14 @@ attribute [local instance] Stacks.Cohomology.SiteModules.site_hasSheafify_addCom
 attribute [local instance] Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules)
-  [ℱ.IsCoherent]
+  [(Root.SheafOfModules.IsCoherent ℱ)]
 
 attribute [local instance]
   isRightAdjoint_ι_isDerivedComplete_overIdeal_idealSheafSiteSubmodule
 
 /-! ### The uniqueness carried by the restricted tower -/
 
-omit [IsLocallyNoetherian X] [_root_.SheafOfModules.IsCoherent ℱ] in
+omit [IsLocallyNoetherian X] [Root.SheafOfModules.IsCoherent ℱ] in
 /-- **The restriction of a term `(ℱ/𝓘ⁿℱ)[0]` of the adic quotient tower is derived complete along
 `𝓘|_V`.** The term itself is derived complete along `𝓘` — a local section of `𝓘` acts on it
 through its `n`-th power, which is zero
@@ -165,7 +165,7 @@ theorem isDerivedComplete_restrict_single_adicQuotientSystem_obj (V : X.Opens) (
     (isDerivedComplete_single_adicQuotientSystem_obj I ℱ n)
   exact h
 
-omit [_root_.SheafOfModules.IsCoherent ℱ] in
+omit [Root.SheafOfModules.IsCoherent ℱ] in
 /-- **`Stacks.Algebraization.restrictCompletionToAdicQuotient` is the only map out of `(ℱ|_V)^∧`
 restricting along the completion unit of the slice to the restriction of the quotient projection
 `ℱ ⟶ ℱ/𝓘ⁿℱ`.** The restricted term is derived complete along `𝓘|_V`
@@ -207,7 +207,7 @@ theorem eq_restrictCompletionToAdicQuotient (V : X.Opens) (n : ℕ)
 
 /-! ### The slice's own canonical maps, pinned -/
 
-omit [_root_.SheafOfModules.IsCoherent ℱ] in
+omit [Root.SheafOfModules.IsCoherent ℱ] in
 /-- **The slice's canonical map `(ℱ|_V)^∧ ⟶ ((ℱ|_V)/(𝓘|_V)ⁿ(ℱ|_V))[0]`, pinned.** Composing it
 with the completion unit of the slice gives the comparison
 `((ℱ|_V)[0]) ≅ (ℱ[0])|_V` of [Stacks, Tag 0942] followed by the quotient projection

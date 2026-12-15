@@ -94,12 +94,12 @@ theorem isIso_of_isIso_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : 
 algebra carries the constants to the pullback of functions along the projection.** -/
 theorem vectorBundleSections_algebraMap {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     {V : X.Opens} (hV : IsAffineOpen V) (r : Γ(X, V)) :
-    vectorBundleSections F hV (algebraMap _ _ r) = ((vectorBundleToBase X F).app V).hom r := by
-  change ((vectorBundlePushforwardIso X (F := F)).inv.right.hom.app (op V)).hom
+    AlgebraicGeometry.Scheme.Modules.vectorBundleSections F hV (algebraMap _ _ r) = ((AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X F).app V).hom r := by
+  change ((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := F)).inv.right.hom.app (op V)).hom
       (Stacks.SymAlgSections.symSectionsRingEquiv F hV (algebraMap _ _ r)) = _
   rw [Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap]
   have h := NatTrans.congr_app (Stacks.RelativeSpec.AlgebraSheaf.hom_comp_right_hom
-    (vectorBundlePushforwardIso X (F := F)).inv) (op V)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := F)).inv) (op V)
   exact ConcreteCategory.congr_hom h r
 
 variable {A σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -108,7 +108,7 @@ variable {A σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 /-! ### The comparison morphism -/
 
 /-- The twisting sheaf `𝒪_P(1)` on `P = Proj A`. -/
-abbrev twistOne : (AlgebraicGeometry.Proj 𝒜).Modules := twistingSheaf 𝒜 ((1 : ℕ) : ℤ)
+abbrev twistOne : (AlgebraicGeometry.Proj 𝒜).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 : ℕ) : ℤ)
 
 /-- `𝒪_P(1)` is quasi-coherent. -/
 instance isQuasicoherent_twistOne : (twistOne 𝒜).IsQuasicoherent :=
@@ -117,47 +117,47 @@ instance isQuasicoherent_twistOne : (twistOne 𝒜).IsQuasicoherent :=
 /-- **The morphism `L ⟶ 𝐕(𝒪_P(1))` over `P`** classified, by the universal property of the
 vector bundle, by the degree-one inclusion `𝒪_P(1) ⟶ π_* 𝒪_L`. -/
 def coneToVectorBundle :
-    Over.mk (pi 𝒜) ⟶ vectorBundleOver (AlgebraicGeometry.Proj 𝒜) (F := twistOne 𝒜) :=
-  (vectorBundleHomEquiv (twistOne 𝒜) (Over.mk (pi 𝒜))).symm (ProjConeTwist.coneTwistHom 𝒜 1)
+    Over.mk (ProjAndSpecTruncation.pi 𝒜) ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver (AlgebraicGeometry.Proj 𝒜) (F := twistOne 𝒜) :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (twistOne 𝒜) (Over.mk (ProjAndSpecTruncation.pi 𝒜))).symm (ProjConeTwist.coneTwistHom 𝒜 1)
 
 /-- The module morphism classifying `coneToVectorBundle` is the degree-one inclusion. -/
 theorem vectorBundleHomEquiv_coneToVectorBundle :
-    vectorBundleHomEquiv (twistOne 𝒜) _ (coneToVectorBundle 𝒜) =
+    AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (twistOne 𝒜) _ (coneToVectorBundle 𝒜) =
       ProjConeTwist.coneTwistHom 𝒜 1 :=
   Equiv.apply_symm_apply _ _
 
 /-- The comparison lies over `P`. -/
 @[reassoc]
 theorem coneToVectorBundle_left_comp :
-    (coneToVectorBundle 𝒜).left ≫ vectorBundleToBase _ (twistOne 𝒜) = pi 𝒜 :=
+    (coneToVectorBundle 𝒜).left ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) = ProjAndSpecTruncation.pi 𝒜 :=
   Over.w (coneToVectorBundle 𝒜)
 
 /-- The part of `L` over an open `U` of `P` is the inverse image of the part of `𝐕(𝒪_P(1))`
 over `U`. -/
 theorem preimage_coneToVectorBundle (U : (AlgebraicGeometry.Proj 𝒜).Opens) :
-    (coneToVectorBundle 𝒜).left ⁻¹ᵁ (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ U) =
-      pi 𝒜 ⁻¹ᵁ U := by
+    (coneToVectorBundle 𝒜).left ⁻¹ᵁ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ U) =
+      ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, coneToVectorBundle_left_comp]
 
 /-- The degree-one inclusion `Γ(V, 𝒪_P(1)) ⟶ Γ(π⁻¹V, 𝒪_L)` on sections. -/
 def coneSection (V : (AlgebraicGeometry.Proj 𝒜).Opens) (s : Γ(twistOne 𝒜, V)) :
-    Γ(AlgebraicGeometry.Proj (grading 𝒜), pi 𝒜 ⁻¹ᵁ V) :=
+    Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V) :=
   ((ProjConeTwist.coneTwistHom 𝒜 1).val.app (op V)).hom s
 
 /-- The comparison on sections over an affine open `V` of `P`, read on the symmetric algebra
 `Sym(Γ(V, 𝒪_P(1)))`. -/
 def sectionsHom {V : (AlgebraicGeometry.Proj 𝒜).Opens} (hV : IsAffineOpen V) :
     SymmetricAlgebra Γ(AlgebraicGeometry.Proj 𝒜, V) Γ(twistOne 𝒜, V) →+*
-      Γ(AlgebraicGeometry.Proj (grading 𝒜), pi 𝒜 ⁻¹ᵁ V) :=
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V) :=
   ((coneToVectorBundle 𝒜).left.appLE _ _ (preimage_coneToVectorBundle 𝒜 V).ge).hom.comp
-    (vectorBundleSections (twistOne 𝒜) hV)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleSections (twistOne 𝒜) hV)
 
 /-- On constants the comparison on sections is the pullback of functions along `π`. -/
 theorem sectionsHom_algebraMap {V : (AlgebraicGeometry.Proj 𝒜).Opens} (hV : IsAffineOpen V)
     (r : Γ(AlgebraicGeometry.Proj 𝒜, V)) :
-    sectionsHom 𝒜 hV (algebraMap _ _ r) = ((pi 𝒜).app V).hom r := by
+    sectionsHom 𝒜 hV (algebraMap _ _ r) = ((ProjAndSpecTruncation.pi 𝒜).app V).hom r := by
   have h1 := Scheme.Hom.comp_appLE (coneToVectorBundle 𝒜).left
-    (vectorBundleToBase _ (twistOne 𝒜)) V (pi 𝒜 ⁻¹ᵁ V) (preimage_coneToVectorBundle 𝒜 V).ge
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜)) V (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V) (preimage_coneToVectorBundle 𝒜 V).ge
   have h2 := appLE_eq_app_of_eq (coneToVectorBundle_left_comp 𝒜) V
     (preimage_coneToVectorBundle 𝒜 V).ge
   exact (congrArg ((coneToVectorBundle 𝒜).left.appLE _ _ (preimage_coneToVectorBundle 𝒜 V).ge).hom
@@ -171,30 +171,30 @@ theorem sectionsHom_ι {V : (AlgebraicGeometry.Proj 𝒜).Opens} (hV : IsAffineO
   have hp := pushforwardAlgebraMap_app (coneToVectorBundle 𝒜) V
     (preimage_coneToVectorBundle 𝒜 V).ge
   have hc := Stacks.RelativeSpec.ungradedToGradedRight_ungradedAlgebraSheafIncl
-    (AlgebraicGeometry.Proj 𝒜) (symmetricAlgebra (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜))
-    (symmetricAlgebra_mul_comm _ _) 1 V
-    ((symmetricAlgebraGen (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜)).val.app (op V) s)
+    (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜))
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm _ _) 1 V
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜)).val.app (op V) s)
   have hι := Stacks.SymAlgSections.symSectionsRingEquiv_ι_eq_ungradedIncl (twistOne 𝒜) hV s
-  have e1 : coneSection 𝒜 V s = (((vectorBundleHomEquiv (twistOne 𝒜) (Over.mk (pi 𝒜))
+  have e1 : coneSection 𝒜 V s = (((AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (twistOne 𝒜) (Over.mk (ProjAndSpecTruncation.pi 𝒜))
       (coneToVectorBundle 𝒜)).val.app (op V)).hom s) :=
     (congrArg (fun φ => (φ.val.app (op V)).hom s)
       (vectorBundleHomEquiv_coneToVectorBundle 𝒜)).symm
   have e2 := congrArg (fun φ => (φ.val.app (op V)).hom s)
-    (vectorBundleHomEquiv_apply (twistOne 𝒜) (Over.mk (pi 𝒜)) (coneToVectorBundle 𝒜))
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_apply (twistOne 𝒜) (Over.mk (ProjAndSpecTruncation.pi 𝒜)) (coneToVectorBundle 𝒜))
   have key : ((coneToVectorBundle 𝒜).left.appLE _ _ (preimage_coneToVectorBundle 𝒜 V).ge).hom
-      (((vectorBundlePushforwardIso (AlgebraicGeometry.Proj 𝒜)
+      (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso (AlgebraicGeometry.Proj 𝒜)
           (F := twistOne 𝒜)).inv.right.hom.app (op V)).hom
-        (((symmetricAlgebraSheafComparison (twistOne 𝒜)).hom.right.hom.app (op V)).hom
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison (twistOne 𝒜)).hom.right.hom.app (op V)).hom
           (Stacks.RelativeSpec.ungradedAlgebraSheafIncl _ _ _ 1 V
-            ((symmetricAlgebraGen (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜)).val.app
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen (AlgebraicGeometry.Proj 𝒜) (twistOne 𝒜)).val.app
               (op V) s)))) = coneSection 𝒜 V s :=
     (ConcreteCategory.congr_hom hp.symm _).trans (e2.symm.trans e1.symm)
   refine Eq.trans ?_ key
   refine (congrArg (fun y => ((coneToVectorBundle 𝒜).left.appLE _ _
-    (preimage_coneToVectorBundle 𝒜 V).ge).hom (((vectorBundlePushforwardIso
+    (preimage_coneToVectorBundle 𝒜 V).ge).hom (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso
       (AlgebraicGeometry.Proj 𝒜) (F := twistOne 𝒜)).inv.right.hom.app (op V)).hom y)) hι).trans ?_
   exact congrArg (fun y => ((coneToVectorBundle 𝒜).left.appLE _ _
-    (preimage_coneToVectorBundle 𝒜 V).ge).hom (((vectorBundlePushforwardIso
+    (preimage_coneToVectorBundle 𝒜 V).ge).hom (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso
       (AlgebraicGeometry.Proj 𝒜) (F := twistOne 𝒜)).inv.right.hom.app (op V)).hom y)) hc.symm
 
 /-! ### The chart over `D₊(cb)` with `deg c = deg b + 1` -/
@@ -211,18 +211,18 @@ def chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hg : g ∈ 𝒜 (2 * m + 1)) :
 /-- The degree-one inclusion sends the generator to the fibre coordinate. -/
 theorem coneSection_chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hg : g ∈ 𝒜 (2 * m + 1)) :
     coneSection 𝒜 (AlgebraicGeometry.Proj.basicOpen 𝒜 g) (chartGenerator hc hg) =
-      (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+      (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 g (2 * m + 1) hg (Nat.succ_pos _))).op
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)).hom
           (RatioChart.coordinate hc hg)) := by
   have h1 := congrArg (fun φ => φ.hom (chartGenerator hc hg))
     (ProjConeTwist.coneTwistHom_app 𝒜 1 hg (Nat.succ_pos (2 * m)))
   refine h1.trans ?_
   exact congrArg (fun y : awayGrading 𝒜 (2 * m + 1) hg 1 =>
-    (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+    (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
       (eqToHom (pi_preimage_basicOpen 𝒜 g (2 * m + 1) hg (Nat.succ_pos _))).op
-      ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)).hom
-        (y : Away (grading 𝒜) (psi 𝒜 g))))
+      ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)).hom
+        (y : Away (Truncation.grading 𝒜) (psi 𝒜 g))))
     ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg (Nat.succ_pos _) 1).symm_apply_apply _)
 
 /-- **`Γ(D₊(cb), 𝒪_P(1))` is free of rank one on `chartGenerator`.** -/
@@ -234,13 +234,13 @@ theorem bijective_smul_chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜
   have hsmul : ∀ z : Away 𝒜 g,
       ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm
           ((AlgebraicGeometry.Proj.awayToSection 𝒜 g).hom z • chartGenerator hc hg) :
-        Away (grading 𝒜) (psi 𝒜 g)) =
+        Away (Truncation.grading 𝒜) (psi 𝒜 g)) =
         Away.map (psi 𝒜) g z * RatioChart.coordinate hc hg := by
     intro z
     refine (awayGradingEquivSectionsTwist_symm_smul 𝒜 (2 * m + 1) hg hd 1 z
       (chartGenerator hc hg)).trans ?_
     exact congrArg (fun y : awayGrading 𝒜 (2 * m + 1) hg 1 =>
-      Away.map (psi 𝒜) g z * (y : Away (grading 𝒜) (psi 𝒜 g)))
+      Away.map (psi 𝒜) g z * (y : Away (Truncation.grading 𝒜) (psi 𝒜 g)))
       ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm_apply_apply _)
   have hsurj : Function.Surjective (AlgebraicGeometry.Proj.awayToSection 𝒜 g).hom :=
     ProjConeTwist.awayToSection_surjective 𝒜 hg hd
@@ -248,7 +248,7 @@ theorem bijective_smul_chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜
   · obtain ⟨z₁, rfl⟩ := hsurj r₁
     obtain ⟨z₂, rfl⟩ := hsurj r₂
     have h' := congrArg (fun s => ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm s :
-      Away (grading 𝒜) (psi 𝒜 g))) h
+      Away (Truncation.grading 𝒜) (psi 𝒜 g))) h
     simp only [hsmul] at h'
     have h'' := congrArg (awayToLocalization 𝒜) h'
     rw [map_mul, map_mul, RatioChart.awayToLocalization_awayMap_psi hg,
@@ -265,26 +265,26 @@ theorem bijective_smul_chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜
 /-- **Over `D₊(cb)` the chart of the cone is the polynomial ring in the image of the generator**:
 `Γ(D₊(cb), 𝒪_P)[X] ⟶ Γ(π⁻¹D₊(cb), 𝒪_L)`, `X ↦ coneSection chartGenerator`, is bijective. -/
 theorem bijective_eval₂_coneSection (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) (hcb : c * b = g) :
-    Function.Bijective (eval₂RingHom ((pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
+    Function.Bijective (eval₂RingHom ((ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
       (coneSection 𝒜 _ (chartGenerator hc (DegreeOneUnitAway.mul_mem hc hb hcb)))) := by
   have hg := DegreeOneUnitAway.mul_mem hc hb hcb
   have hd : 0 < 2 * m + 1 := Nat.succ_pos _
   have hκ : IsIso (AlgebraicGeometry.Proj.awayToSection 𝒜 g) := by
     rw [← AlgebraicGeometry.Proj.basicOpenIsoAway_hom 𝒜 g hg hd]; infer_instance
-  have hlam : IsIso (AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)) := by
-    rw [← AlgebraicGeometry.Proj.basicOpenIsoAway_hom (grading 𝒜) (psi 𝒜 g)
+  have hlam : IsIso (AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)) := by
+    rw [← AlgebraicGeometry.Proj.basicOpenIsoAway_hom (Truncation.grading 𝒜) (psi 𝒜 g)
       ((psi 𝒜).map_mem hg) hd]
     infer_instance
   let κ : Away 𝒜 g ≃+* Γ(AlgebraicGeometry.Proj 𝒜, AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
     (asIso (AlgebraicGeometry.Proj.awayToSection 𝒜 g)).commRingCatIsoToRingEquiv
-  let ρ := (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+  let ρ := (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
     (eqToHom (pi_preimage_basicOpen 𝒜 g (2 * m + 1) hg hd)).op
-  let lam : Away (grading 𝒜) (psi 𝒜 g) →+*
-      Γ(AlgebraicGeometry.Proj (grading 𝒜), pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
-    ρ.hom.comp (AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)).hom
+  let lam : Away (Truncation.grading 𝒜) (psi 𝒜 g) →+*
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
+    ρ.hom.comp (AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)).hom
   have hlambij : Function.Bijective lam :=
     (ConcreteCategory.bijective_of_isIso ρ).comp (ConcreteCategory.bijective_of_isIso _)
-  have hcomp : (eval₂RingHom ((pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
+  have hcomp : (eval₂RingHom ((ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
       (coneSection 𝒜 _ (chartGenerator hc hg))).comp
         (Polynomial.mapRingHom (κ : Away 𝒜 g →+* _)) = lam.comp (RatioChart.polyHom hc hg) := by
     refine Polynomial.ringHom_ext (fun z => ?_) ?_
@@ -339,7 +339,7 @@ theorem bijective_sectionsHom (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) (hcb
     Function.Bijective (sectionsHom 𝒜 hV) := by
   have hcomp : (sectionsHom 𝒜 hV).comp
       ((chartPolynomialEquiv hc hb hcb).symm : _ →+* _) =
-      eval₂RingHom ((pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
+      eval₂RingHom ((ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).hom
         (coneSection 𝒜 _ (chartGenerator hc (DegreeOneUnitAway.mul_mem hc hb hcb))) := by
     refine Polynomial.ringHom_ext (fun r => ?_) ?_
     · have h := (chartPolynomialEquiv hc hb hcb).symm.commutes r
@@ -359,30 +359,30 @@ degree `m + 1` and `b` homogeneous of degree `m`. -/
 theorem isIso_morphismRestrict_basicOpen_mul (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m)
     (hcb : c * b = g) :
     IsIso ((coneToVectorBundle 𝒜).left ∣_
-      (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)) := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)) := by
   have hg := DegreeOneUnitAway.mul_mem hc hb hcb
   have hV : IsAffineOpen (AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
     AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 g hg (Nat.succ_pos _)
   have hU : IsAffineOpen
-      (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
-    isAffineOpen_preimage_vectorBundleToBase _ _ ⟨_, hV⟩
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) :=
+    AlgebraicGeometry.Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase _ _ ⟨_, hV⟩
   have hsrc : IsAffineOpen ((coneToVectorBundle 𝒜).left ⁻¹ᵁ
-      (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)) := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)) := by
     rw [preimage_coneToVectorBundle, pi_preimage_basicOpen 𝒜 g _ hg (Nat.succ_pos _)]
     exact AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ ((psi 𝒜).map_mem hg) (Nat.succ_pos _)
-  have : IsAffine (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ
+  have : IsAffine (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ
       AlgebraicGeometry.Proj.basicOpen 𝒜 g).toScheme := hU
   have hbij : Function.Bijective ((coneToVectorBundle 𝒜).left.appLE _ _
       (preimage_coneToVectorBundle 𝒜 (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).ge).hom :=
-    (Function.Bijective.of_comp_iff _ (vectorBundleSections_bijective _ hV)).mp
+    (Function.Bijective.of_comp_iff _ (AlgebraicGeometry.Scheme.Modules.vectorBundleSections_bijective _ hV)).mp
       (bijective_sectionsHom hc hb hcb hV)
   have hiso : IsIso ((coneToVectorBundle 𝒜).left.appLE _ _
       (preimage_coneToVectorBundle 𝒜 (AlgebraicGeometry.Proj.basicOpen 𝒜 g)).ge) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij
   have := hiso
-  have hsrc' : IsAffineOpen (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) := by
+  have hsrc' : IsAffineOpen (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) := by
     rw [← preimage_coneToVectorBundle]; exact hsrc
-  have : IsAffine (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g).toScheme := hsrc'
+  have : IsAffine (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g).toScheme := hsrc'
   rw [← Scheme.Hom.resLE_eq_morphismRestrict, ← MorphismProperty.isomorphisms.iff]
   refine (Scheme.Hom.resLE_congr _ le_rfl rfl (preimage_coneToVectorBundle 𝒜 _)
     (MorphismProperty.isomorphisms Scheme)).mpr ?_
@@ -396,7 +396,7 @@ theorem isIso_morphismRestrict_basicOpen_mul (hc : c ∈ 𝒜 (m + 1)) (hb : b �
 variable (𝒜) in
 /-- The zero section of the cone, as a morphism of schemes over `P`. -/
 def zeroSectionOver :
-    Over.mk (𝟙 (AlgebraicGeometry.Proj 𝒜)) ⟶ Over.mk (pi 𝒜) :=
+    Over.mk (𝟙 (AlgebraicGeometry.Proj 𝒜)) ⟶ Over.mk (ProjAndSpecTruncation.pi 𝒜) :=
   Over.homMk (zeroSection 𝒜) (zeroSection_comp_pi 𝒜)
 
 variable (𝒜) in
@@ -405,13 +405,13 @@ the vector bundle**: the zero section of the cone is its vertex, so the module m
 composite is zero. -/
 theorem zeroSection_comp_coneToVectorBundle :
     zeroSection 𝒜 ≫ (coneToVectorBundle 𝒜).left =
-      (vectorBundleOverZeroSection (twistOne 𝒜)).left := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection (twistOne 𝒜)).left := by
   have h : zeroSectionOver 𝒜 ≫ coneToVectorBundle 𝒜 =
-      vectorBundleOverZeroSection (twistOne 𝒜) := by
-    apply (vectorBundleHomEquiv (twistOne 𝒜) _).injective
-    refine (vectorBundleHomEquiv_comp (twistOne 𝒜) (zeroSectionOver 𝒜)
+      AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection (twistOne 𝒜) := by
+    apply (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (twistOne 𝒜) _).injective
+    refine (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp (twistOne 𝒜) (zeroSectionOver 𝒜)
       (coneToVectorBundle 𝒜)).trans ?_
-    refine Eq.trans ?_ (vectorBundleHomEquiv_vectorBundleOverZeroSection (twistOne 𝒜)).symm
+    refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_vectorBundleOverZeroSection (twistOne 𝒜)).symm
     refine (congrArg (· ≫ _) (vectorBundleHomEquiv_coneToVectorBundle 𝒜)).trans ?_
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext
       (LinearMap.ext fun s => ?_))
@@ -428,18 +428,18 @@ nonzerodivisor**: the image of `chartGenerator`, which corresponds to the fibre 
 theorem ker_zeroSection_appLE_basicOpen_mul (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m)
     (hcb : c * b = g) :
     _root_.IsRegular (coneSection 𝒜 _ (chartGenerator hc (DegreeOneUnitAway.mul_mem hc hb hcb))) ∧
-      RingHom.ker ((zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)
+      RingHom.ker ((zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g)
         (AlgebraicGeometry.Proj.basicOpen 𝒜 g)
         (ProjConeTwist.le_zeroSection_preimage_pi_preimage 𝒜 _)).hom =
         Ideal.span {coneSection 𝒜 _ (chartGenerator hc (DegreeOneUnitAway.mul_mem hc hb hcb))} := by
   set V := AlgebraicGeometry.Proj.basicOpen 𝒜 g
   set t := coneSection 𝒜 _ (chartGenerator hc (DegreeOneUnitAway.mul_mem hc hb hcb))
-  set F := eval₂RingHom ((pi 𝒜).app V).hom t
+  set F := eval₂RingHom ((ProjAndSpecTruncation.pi 𝒜).app V).hom t
   have hF : Function.Bijective F := bijective_eval₂_coneSection hc hb hcb
-  set z := (zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ V) V
+  set z := (zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V) V
     (ProjConeTwist.le_zeroSection_preimage_pi_preimage 𝒜 _)
-  have hzpi : ∀ r, z.hom (((pi 𝒜).app V).hom r) = r := fun r =>
-    appLE_app_of_comp_eq_id (zeroSection 𝒜) (pi 𝒜) (zeroSection_comp_pi 𝒜) V
+  have hzpi : ∀ r, z.hom (((ProjAndSpecTruncation.pi 𝒜).app V).hom r) = r := fun r =>
+    appLE_app_of_comp_eq_id (zeroSection 𝒜) (ProjAndSpecTruncation.pi 𝒜) (zeroSection_comp_pi 𝒜) V
       (ProjConeTwist.le_zeroSection_preimage_pi_preimage 𝒜 _) r
   have hzt : z.hom t = 0 :=
     ProjConeTwist.zeroSection_appLE_coneIota_eq_zero 𝒜 ((1 : ℕ) : ℤ) (by norm_num) V _

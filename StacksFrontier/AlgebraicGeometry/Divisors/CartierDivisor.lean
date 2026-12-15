@@ -60,13 +60,15 @@ exact because sheafification preserves finite limits and finite colimits.
 * [Stacks Project, Tag 01X4](https://stacks.math.columbia.edu/tag/01X4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -161,32 +163,33 @@ theorem shortExact_unitGroupSheaf {F G : TopCat.Sheaf CommRingCat.{u} X} (f : F 
 /-- **Stacks 02AR part (6).** The structure sheaf of a scheme is a subsheaf of its sheaf of
 total quotient rings. -/
 @[stacks 02AR "unit_sheaf_sequence"]
-theorem Scheme.mono_toTotalQuotientSheaf (Y : Scheme.{u}) :
-    Mono Y.toTotalQuotientSheaf :=
-  _root_.AlgebraicGeometry.mono_toTotalQuotientSheaf Y.sheaf
+theorem Scheme.mono_toTotalQuotientSheaf (Y : AlgebraicGeometry.Scheme.{u}) :
+    Mono (toTotalQuotientSheaf Y) :=
+  AlgebraicGeometry.mono_toTotalQuotientSheaf Y.sheaf
 
 /-- **Stacks 02AR part (6).** The sequence `0 ⟶ 𝒪_X^* ⟶ 𝒦_X^* ⟶ 𝒦_X^*/𝒪_X^* ⟶ 0` of
 unit-group sheaves of a scheme is short exact. -/
 @[stacks 02AR "unit_sheaf_sequence"]
-theorem Scheme.shortExact_unitGroupSheaf (Y : Scheme.{u}) :
-    (ShortComplex.mk (unitGroupSheafMap Y.toTotalQuotientSheaf)
-      (unitGroupQuotientMap Y.toTotalQuotientSheaf) (by
+theorem Scheme.shortExact_unitGroupSheaf (Y : AlgebraicGeometry.Scheme.{u}) :
+    (ShortComplex.mk (unitGroupSheafMap (toTotalQuotientSheaf Y))
+      (unitGroupQuotientMap (toTotalQuotientSheaf Y)) (by
         change (presheafToSheaf (Opens.grothendieckTopology Y.toPresheafedSpace)
-            AddCommGrpCat.{u}).map (unitGroupMap Y.toTotalQuotientSheaf) ≫
+            AddCommGrpCat.{u}).map (unitGroupMap (toTotalQuotientSheaf Y)) ≫
           (presheafToSheaf (Opens.grothendieckTopology Y.toPresheafedSpace)
             AddCommGrpCat.{u}).map
-            (cokernel.π (unitGroupMap Y.toTotalQuotientSheaf)) = 0
+            (cokernel.π (unitGroupMap (toTotalQuotientSheaf Y))) = 0
         rw [← Functor.map_comp]
         simp)).ShortExact :=
-  have := Y.mono_toTotalQuotientSheaf
-  _root_.AlgebraicGeometry.shortExact_unitGroupSheaf Y.toTotalQuotientSheaf
+  have := (AlgebraicGeometry.Scheme.mono_toTotalQuotientSheaf Y)
+  AlgebraicGeometry.shortExact_unitGroupSheaf (toTotalQuotientSheaf Y)
 
 /-- **Stacks 02AR part (7).** A Cartier divisor on a scheme is a global section of the quotient
 sheaf `𝒦_X^*/𝒪_X^*`. -/
 @[stacks 02AR "cartier_divisor"]
-abbrev Scheme.CartierDivisor (Y : Scheme.{u}) : Type u :=
-  (unitGroupQuotientSheaf Y.toTotalQuotientSheaf).obj.obj (op ⊤)
+abbrev Scheme.CartierDivisor (Y : AlgebraicGeometry.Scheme.{u}) : Type u :=
+  (unitGroupQuotientSheaf (toTotalQuotientSheaf Y)).obj.obj (op ⊤)
 
 end AlgebraicGeometry
 
 end
+end Stacks

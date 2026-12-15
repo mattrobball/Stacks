@@ -21,7 +21,8 @@ Let `(R, 𝔪)` be a local ring and `Rh` a henselization of `R` with residue fie
 
 @[expose] public section
 
-open Cardinal IsLocalRing CategoryTheory
+namespace Stacks
+open Cardinal _root_.IsLocalRing CategoryTheory
 
 universe u v
 
@@ -133,3 +134,4 @@ theorem cardinalMk_le_max [IsHenselization R L Rh] :
   exact eq_of_presents (hc r) (h ▸ hc r')
 
 end IsLocalRing.IsHenselization
+end Stacks

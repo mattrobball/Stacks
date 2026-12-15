@@ -72,11 +72,13 @@ single hypothesis of Tag 09ZR.
 * [Stacks Project, Tag 0CNS](https://stacks.math.columbia.edu/tag/0CNS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -96,19 +98,19 @@ produces a realisation of `f` all of whose stage morphisms are proper; Tag 0CNS 
 `F`. -/
 theorem eventually_isProper_morphismAt_of_isProper_model [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY)
     (GX' : GoodDiagram D pX) (GY' : GoodDiagram D pY)
-    (hi : GX'.index = GY'.index) (m : GX'.W ⟶ GY'.W) [IsProper m]
+    (hi : GX'.index = GY'.index) (m : GX'.W ⟶ GY'.W) [AlgebraicGeometry.IsProper m]
     (hm : m ≫ GY'.modelMap = GX'.modelMap ≫ D.system.map (eqToHom (congrArg op hi)))
     (ht : GX'.toModel ≫ m = f ≫ GY'.toModel) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) := by
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) := by
   classical
   -- the realisation of `f` with proper stage morphisms, from the proper model
   obtain ⟨i₁, hx₁, hy₁, F', hF'⟩ :=
@@ -136,7 +138,7 @@ theorem eventually_isProper_morphismAt_of_isProper_model [FinallySmall.{u} I]
   refine ⟨i₃, hc₀.trans hc₃, fun j hj => ?_⟩
   -- transport along an equality of stages, which is where the two tails are matched
   have transport : ∀ {o o' : Over (op i₀)}, o = o' →
-      IsProper (F.maps.app o) → IsProper (F.maps.app o') := by
+      AlgebraicGeometry.IsProper (F.maps.app o) → AlgebraicGeometry.IsProper (F.maps.app o') := by
     rintro _ _ rfl h
     exact h
   have hcj : c ≤ unop j.left := hc₃.trans hj
@@ -150,11 +152,11 @@ theorem eventually_isProper_morphismAt_of_isProper_model [FinallySmall.{u} I]
     ⟨⟨Φ'.maps.app j', (hΦ₀ _).1, (hΦ₀ _).2⟩⟩
   have hΘiso : IsIso (Θ.maps.app j') :=
     ⟨⟨Θ'.maps.app j', (hΘ₀ _).1, (hΘ₀ _).2⟩⟩
-  change IsProper (Fc.maps.app j')
-  refine (MorphismProperty.cancel_right_of_respectsIso (P := @IsProper) _
+  change AlgebraicGeometry.IsProper (Fc.maps.app j')
+  refine (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsProper) _
     (Θ.maps.app j')).mp ?_
   rw [hnat j' hj]
-  exact (MorphismProperty.cancel_left_of_respectsIso (P := @IsProper) _
+  exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper) _
     (F'c.maps.app j')).mpr (hF' _)
 
 /-- **Tag 0CNV, reduced to one input.** The conclusion of Tag 0CNV for a given morphism of image
@@ -165,19 +167,19 @@ This is the statement of the tag with the one step of its Stacks proof that is n
 isolated as `hmodel`; see the module documentation. -/
 theorem eventually_isProper_morphismAt_of_exists_model [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY)
     (hmodel : ∃ (GX' : GoodDiagram D pX) (GY' : GoodDiagram D pY)
-      (hi : GX'.index = GY'.index) (m : GX'.W ⟶ GY'.W) (_ : IsProper m),
+      (hi : GX'.index = GY'.index) (m : GX'.W ⟶ GY'.W) (_ : AlgebraicGeometry.IsProper m),
       m ≫ GY'.modelMap = GX'.modelMap ≫ D.system.map (eqToHom (congrArg op hi)) ∧
         GX'.toModel ≫ m = f ≫ GY'.toModel) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) := by
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) := by
   obtain ⟨GX', GY', hi, m, _, hm, ht⟩ := hmodel
   exact eventually_isProper_morphismAt_of_isProper_model D f hf GX GY i₀ hX hY F GX' GY' hi m hm ht
 
@@ -186,3 +188,4 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

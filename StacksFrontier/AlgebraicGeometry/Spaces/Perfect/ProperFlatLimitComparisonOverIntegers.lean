@@ -31,6 +31,7 @@ without it, and Stacks 0D3F itself: the canonical map induces an isomorphism fro
 * [Stacks Project, Tag 0CR4](https://stacks.math.columbia.edu/tag/0CR4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -41,17 +42,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 -- `CategoryTheory.HasDerivedCategory.standard`, supplied by `letI` inside the statements and the
 -- proofs rather than as a local instance.
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- **The canonical map of Stacks 0D3F, for `f` proper, flat and of finite presentation.** Let
@@ -65,7 +67,7 @@ with the descent of perfect objects
 theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isProper_unconditional
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -93,7 +95,7 @@ the descent of perfect objects `AlgebraicGeometry.Space.perfectObjectsDescend_ov
 theorem isIso_coherator_map_single_limitComparison_of_isProper_unconditional
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -126,7 +128,7 @@ The source's `Spec(R)` is the affine object `T` of the site with `R = Γ(T, 𝒪
 theorem isIso_homEquiv_single_limitComparison_baseRingTensorModule_of_isProper
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op)) :
     letI : ∀ (C : Type (u + 1)) [Category.{u + 1} C] [Abelian C], HasDerivedCategory.{u + 1} C :=
@@ -156,3 +158,4 @@ theorem isIso_homEquiv_single_limitComparison_baseRingTensorModule_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

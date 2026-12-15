@@ -74,20 +74,22 @@ identifications are involved:
 * [Stacks Project, Tag 00RT](https://stacks.math.columbia.edu/tag/00RT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct TopologicalSpace
+open _root_.CategoryTheory _root_.TensorProduct _root_.TopologicalSpace
 open Stacks.RelativeDifferentialStalkMap
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local Krull dimension is monotone under generalization: if `y` specializes to `z` then
 every open neighbourhood of `z` is an open neighbourhood of `y`, so the infimum defining the
 local dimension at `y` runs over at least the neighbourhoods appearing at `z`. -/
 private theorem localKrullDim_le_of_specializes {T : Type*} [TopologicalSpace T] {y z : T}
-    (h : y ⤳ z) : localKrullDim T y ≤ localKrullDim T z :=
+    (h : y ⤳ z) : Stacks.TopologicalSpace.localKrullDim T y ≤ Stacks.TopologicalSpace.localKrullDim T z :=
   le_iInf fun W => le_iInf fun hW => le_iInf fun hzW =>
     iInf_le_of_le W (iInf_le_of_le hW (iInf_le _ (h.mem_open hW hzW)))
 
@@ -119,7 +121,7 @@ private theorem isSmoothAt_of_forall_mem_freeLocus {F A : Type*} [Field F] [Perf
   have hsmoothp : Algebra.IsSmoothAt F p := Algebra.FormallySmooth.of_perfectField
   have hdimp : (Module.finrank pt.asIdeal.ResidueField
       (pt.asIdeal.ResidueField ⊗[A] Ω[A⁄F]) : WithBot ℕ∞) =
-      localKrullDim (PrimeSpectrum A) pt :=
+      Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum A) pt :=
     ((Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing (k := F) (S := A) pt
       (Localization.AtPrime p)).1.out 1 3).mp hsmoothp
   have hle : pt ≤ q := (PrimeSpectrum.asIdeal_le_asIdeal pt q).mp hpq
@@ -139,20 +141,20 @@ private theorem isSmoothAt_of_forall_mem_freeLocus {F A : Type*} [Field F] [Perf
 /-- Every prime of the ring of sections of an affine open is the prime of a point of that open:
 `AlgebraicGeometry.IsAffineOpen.primeIdealOf` is the action on points of the isomorphism
 `AlgebraicGeometry.IsAffineOpen.isoSpec`, hence surjective. -/
-private theorem exists_primeIdealOf_eq {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
-    (w : ↥(Spec Γ(X, V))) : ∃ z : ↥V, hV.primeIdealOf z = w := by
+private theorem exists_primeIdealOf_eq {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (w : ↥(AlgebraicGeometry.Spec Γ(X, V))) : ∃ z : ↥V, hV.primeIdealOf z = w := by
   refine ⟨hV.isoSpec.inv w, ?_⟩
   have h : (hV.isoSpec.inv ≫ hV.isoSpec.hom) w = w := by
     rw [Iso.inv_hom_id]
     rfl
-  exact (Scheme.Hom.comp_apply hV.isoSpec.inv hV.isoSpec.hom w).symm.trans h
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply hV.isoSpec.inv hV.isoSpec.hom w).symm.trans h
 
 /-- The stalk at a point of the sheaf of relative differentials of a morphism with locally free
 relative differentials is a free module over the local ring of the source at that point, in the
 spelling `Ω[𝒪_{X,z}⁄𝒪_{S,f z}]` of the Kähler differentials of the stalk map. -/
 private theorem free_kaehlerDifferential_stalkMap_of_isLocallyFree
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} f.relativeDifferentials) (z : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (z : X) :
     let _ := algebraStalkMap f z
     Module.Free (ToType (X.sheaf.presheaf.stalk z))
       (KaehlerDifferential (ToType (S.presheaf.stalk (f z)))
@@ -160,7 +162,7 @@ private theorem free_kaehlerDifferential_stalkMap_of_isLocallyFree
   classical
   let := algebraStalkMap f z
   exact (Stacks.StalkFreeBridge.free_stalk_of_isLocallyFree.{u}
-    f.relativeDifferentials z).of_equiv (relativeDifferentialsStalkKaehlerEquiv f z)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) z).of_equiv (relativeDifferentialsStalkKaehlerEquiv f z)
 
 /-- The stalk map of a morphism from a reduced scheme locally of finite type over a perfect field
 with locally free relative differentials is formally smooth at every point.
@@ -171,33 +173,33 @@ the module `Ω[𝒪_{X,z}⁄F]` is free, being the stalk of a locally free sheaf
 localization of `Ω_{A/F}` at `𝔴`; so every prime of `A` lies in the free locus of `Ω_{A/F}` and
 `isSmoothAt_of_forall_mem_freeLocus` applies. -/
 private theorem formallySmooth_stalkMap_of_isLocallyFree_of_perfectField
-    {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsReduced X] [LocallyOfFiniteType f]
-    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} f.relativeDifferentials) (x : X) :
+    {k : Type u} [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) (x : X) :
     (f.stalkMap x).hom.FormallySmooth := by
   classical
   obtain ⟨_, ⟨V, hVmem, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have hV : IsAffineOpen V := hVmem
-  let U : (Spec (.of k)).Opens := ⊤
-  have hU : IsAffineOpen U := isAffineOpen_top _
+  have hV : AlgebraicGeometry.IsAffineOpen V := hVmem
+  let U : (AlgebraicGeometry.Spec (.of k)).Opens := ⊤
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_top _
   have hVU : V ≤ f ⁻¹ᵁ U := fun _ _ => trivial
-  let F := ToType Γ(Spec (.of k), U)
+  let F := ToType Γ(AlgebraicGeometry.Spec (.of k), U)
   let A := ToType Γ(X, V)
-  let eF := (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
+  let eF := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
   let : Field F := (eF.toMulEquiv.isField (Field.toIsField k)).toField
   have : PerfectField F := PerfectField.of_ringEquiv eF.symm
   let : Algebra F A := (f.appLE U V hVU).hom.toAlgebra
   have : Algebra.FiniteType F A :=
     RingHom.finiteType_algebraMap.mp (f.finiteType_appLE hU hV hVU)
-  have : _root_.IsReduced A := IsReduced.component_reduced V
+  have : _root_.IsReduced A := AlgebraicGeometry.IsReduced.component_reduced V
   have hfree : ∀ w : PrimeSpectrum A, w ∈ Module.freeLocus A Ω[A⁄F] := by
     intro w
     obtain ⟨z, hw⟩ := exists_primeIdealOf_eq hV w
     let Sz := ToType (X.sheaf.presheaf.stalk z.val)
-    let T := ToType ((Spec (.of k)).presheaf.stalk (f z.val))
+    let T := ToType ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f z.val))
     let p := hU.primeIdealOf ⟨f z.val, trivial⟩
-    let : Algebra F T := ((Spec (.of k)).presheaf.germ U (f z.val) trivial).hom.toAlgebra
+    let : Algebra F T := ((AlgebraicGeometry.Spec (.of k)).presheaf.germ U (f z.val) trivial).hom.toAlgebra
     have : IsLocalization.AtPrime T p.asIdeal := hU.isLocalization_stalk ⟨f z.val, trivial⟩
     let : Algebra T Sz := algebraStalkMap f z.val
     let : Algebra F Sz := ((algebraMap T Sz).comp (algebraMap F T)).toAlgebra
@@ -205,9 +207,9 @@ private theorem formallySmooth_stalkMap_of_isLocallyFree_of_perfectField
     let : Algebra A Sz := (X.presheaf.germ V z.val z.property).hom.toAlgebra
     have : IsLocalization.AtPrime Sz w.asIdeal := hw ▸ hV.isLocalization_stalk z
     have hcompat : f.appLE U V hVU ≫ X.presheaf.germ V z.val z.property =
-        (Spec (.of k)).presheaf.germ U (f z.val) trivial ≫ f.stalkMap z.val := by
-      rw [Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res (homOfLE hVU) z.val z.property]
-      exact (Scheme.Hom.germ_stalkMap f U z.val trivial).symm
+        (AlgebraicGeometry.Spec (.of k)).presheaf.germ U (f z.val) trivial ≫ f.stalkMap z.val := by
+      rw [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res (homOfLE hVU) z.val z.property]
+      exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f U z.val trivial).symm
     have : IsScalarTower F A Sz := IsScalarTower.of_algebraMap_eq fun a =>
       (DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hcompat) a).symm
     have : IsLocalizedModule w.asIdeal.primeCompl (KaehlerDifferential.map F F A Sz) :=
@@ -218,7 +220,7 @@ private theorem formallySmooth_stalkMap_of_isLocallyFree_of_perfectField
       (KaehlerDifferential.map F F A Sz)).mpr
       (hfreeT.of_equiv (LinearEquiv.ofBijective (KaehlerDifferential.map F T Sz Sz)
         (omega_localization_base F Sz p.asIdeal.primeCompl T)).symm)
-  exact (formallySmooth_stalkMap_iff U hU V hV hVU hxV).mpr
+  exact (AlgebraicGeometry.formallySmooth_stalkMap_iff U hU V hV hVU hxV).mpr
     (isSmoothAt_of_forall_mem_freeLocus hfree (hV.primeIdealOf ⟨x, hxV⟩))
 
 /-- **Stacks Project, Tag 04QP.** A reduced scheme locally of finite type over a perfect field
@@ -228,14 +230,15 @@ is smooth if its sheaf of relative differentials is locally free. -/
   sga "1 II 5.7" "k perfect, X reduced",
   sga "1 II 5.5" "(ii)=>(i), X reduced"]
 theorem smooth_of_isLocallyFree_relativeDifferentials_of_perfectField
-    {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsReduced X] [LocallyOfFiniteType f]
-    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} f.relativeDifferentials) :
-    Smooth f :=
+    {k : Type u} [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hΩ : _root_.SheafOfModules.IsLocallyFree.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :
+    AlgebraicGeometry.Smooth f :=
   f.smoothLocus_eq_top_iff.mp (top_le_iff.mp fun x _ =>
-    Scheme.Hom.mem_smoothLocus.mpr
+    AlgebraicGeometry.Scheme.Hom.mem_smoothLocus.mpr
       (formallySmooth_stalkMap_of_isLocallyFree_of_perfectField f hΩ x))
 
 end AlgebraicGeometry
 
 end
+end Stacks

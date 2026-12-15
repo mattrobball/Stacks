@@ -35,7 +35,9 @@ divisor of the Gysin map of `R² g_!` in the reduction of the weight bound of We
 
 @[expose] public section
 
+namespace Stacks
 namespace Derivation
+open scoped _root_.Derivation
 
 variable {K R M : Type*} [CommRing K] [CommRing R] [Algebra K R] [AddCommGroup M] [Module R M]
   [Module K M] [IsScalarTower K R M]
@@ -46,7 +48,7 @@ omit [IsScalarTower K R M] in
 @[ega "0 21.1.5" "(i)"]
 private theorem map_pow_charP (D : Derivation K R M) (p : ℕ) [CharP R p] (s : R) :
     D (s ^ p) = 0 := by
-  rw [leibniz_pow, ← Nat.cast_smul_eq_nsmul R, CharP.cast_eq_zero, zero_smul]
+  rw [_root_.Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul R, CharP.cast_eq_zero, zero_smul]
 
 omit [IsScalarTower K R M] in
 /-- **An element with nonvanishing differential at finitely many incomparable primes**, in
@@ -73,7 +75,7 @@ theorem exists_forall_ne_zero_of_charP (D : Derivation K R M) (p : ℕ) [CharP R
   refine ⟨∑ Q ∈ S, s Q ^ p * x Q, fun P hP => ?_⟩
   have hterm : ∀ P Q, ℓ P (D (s Q ^ p * x Q)) = algebraMap R _ (s Q) ^ p * ℓ P (D (x Q)) :=
     fun P Q => by
-      rw [leibniz, map_pow_charP D p, smul_zero, add_zero, LinearMap.map_smul, Algebra.smul_def,
+      rw [_root_.Derivation.leibniz, map_pow_charP D p, smul_zero, add_zero, LinearMap.map_smul, Algebra.smul_def,
         map_pow]
   simp only [map_sum, hterm]
   rw [Finset.sum_eq_single_of_mem P hP fun Q hQ hQP => ?_]
@@ -87,7 +89,7 @@ open TensorProduct in
 /-- **A separating element at every minimal prime**, in characteristic `p`: if `R` is a noetherian
 `K`-algebra of characteristic `p` whose differentials do not vanish at any minimal prime `P`
 (`κ(P) ⊗ Ω[R/K] ≠ 0`), some `u ∈ R` has `du ≠ 0` in `κ(P) ⊗ Ω[R/K]` at every minimal prime. -/
-theorem _root_.KaehlerDifferential.exists_forall_minimalPrimes_ne_zero (K R : Type*) [CommRing K]
+theorem _root_.Stacks.KaehlerDifferential.exists_forall_minimalPrimes_ne_zero (K R : Type*) [CommRing K]
     [CommRing R] [Algebra K R] [IsNoetherianRing R] (p : ℕ) [CharP R p] [NeZero p]
     (h : ∀ P : PrimeSpectrum R, P.asIdeal ∈ minimalPrimes R →
       Nontrivial (P.asIdeal.ResidueField ⊗[R] Ω[R⁄K])) :
@@ -140,3 +142,4 @@ theorem _root_.KaehlerDifferential.exists_forall_minimalPrimes_ne_zero (K R : Ty
   rw [hzero, map_zero]
 
 end Derivation
+end Stacks

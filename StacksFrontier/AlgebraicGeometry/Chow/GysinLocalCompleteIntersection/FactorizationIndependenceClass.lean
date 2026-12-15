@@ -141,7 +141,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S)
 `s^! ∘ p̄^* = 1` (Stacks 0FF1). -/
 theorem SmoothFactorization.gysinMap_eq_of_refines_of_regularImmersionCompositionCase
     (hcomp : RegularImmersionCompositionCase C) {F F' : SmoothFactorization f}
-    (h : F'.Refines F) (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (h : F'.Refines F) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     F'.gysinMap C sX sY hf hlci = F.gysinMap C sX sY hf hlci := by
   obtain ⟨p, hpsm, hp, hpg⟩ := h
   have : Smooth p := hpsm
@@ -238,7 +238,7 @@ is unchanged by refinement
 (`Stacks.Chow.SmoothFactorization.gysinMap_eq_of_refines_of_regularImmersionCompositionCase`). -/
 theorem SmoothFactorization.gysinMap_eq_of_regularImmersionCompositionCase
     (hcomp : RegularImmersionCompositionCase C) (F F' : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     F.gysinMap C sX sY hf hlci = F'.gysinMap C sX sY hf hlci :=
   SmoothFactorization.eq_of_refines_invariant F F' (fun F ↦ F.gysinMap C sX sY hf hlci)
     fun _ _ h ↦
@@ -249,7 +249,7 @@ theorem SmoothFactorization.gysinMap_eq_of_regularImmersionCompositionCase
 immersion followed by a smooth morphism is the Gysin map `f^!` of Stacks 0FF3. -/
 theorem SmoothFactorization.gysinMap_eq_lciGysinMap_of_regularImmersionCompositionCase
     (hcomp : RegularImmersionCompositionCase C) (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
     F.gysinMap C sX sY hf hlci = lciGysinMap C sX sY hf hlci h :=
   SmoothFactorization.gysinMap_eq_of_regularImmersionCompositionCase C sX sY hf hcomp F _ hlci
 

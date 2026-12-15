@@ -88,9 +88,10 @@ definition.
 * [EGA IV, Chapter IV (6.15.1)][EGA4]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
@@ -142,7 +143,7 @@ public structure HenselizationData (R : Type u) [CommRing R] [IsLocalRing R] whe
   [algebra : Algebra R carrier]
   [isLocalRing : IsLocalRing carrier]
   [isLocalHom : IsLocalHom (algebraMap R carrier)]
-  [isHenselization : IsHenselization R (ResidueField R) carrier]
+  [isHenselization : Stacks.IsLocalRing.IsHenselization R (ResidueField R) carrier]
   /-- The henselization has the same residue field as the original local ring. -/
   residueFieldMap_bijective : Function.Bijective (ResidueField.map (algebraMap R carrier))
 
@@ -150,11 +151,11 @@ public structure HenselizationData (R : Type u) [CommRing R] [IsLocalRing R] whe
 public theorem henselizationData_nonempty (R : Type u) [CommRing R] [IsLocalRing R] :
     Nonempty (HenselizationData R) := by
   obtain ⟨Rh, hCommRing, hAlgebra, hLocalRing, hLocalHom, hhens, hind, -, hres⟩ :=
-    exists_henselization R
+    Stacks.IsLocalRing.exists_henselization R
   let _ := hCommRing; let _ := hAlgebra; let _ := hLocalRing; let _ := hLocalHom
   let hEquiv : ResidueField R ≃+* ResidueField Rh :=
     RingEquiv.ofBijective (ResidueField.map (algebraMap R Rh)) hres
-  let hHenselization : IsHenselization R (ResidueField R) Rh :=
+  let hHenselization : Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh :=
     { henselian := hhens
       ind_etale := (CommAlgCat.etale R).ind.prop_of_iso
         (CommAlgCat.isoMk (ULift.algEquiv : ULift.{u} _ ≃ₐ[R] _).symm) hind
@@ -189,7 +190,7 @@ public noncomputable instance henselizationDataIsLocalHom (R : Type u) [CommRing
 /-- The fixed representative has the characterizing properties of a henselization. -/
 public noncomputable instance henselizationDataIsHenselization (R : Type u) [CommRing R]
     [IsLocalRing R] :
-    IsHenselization R (ResidueField R) (henselizationData R).carrier :=
+    Stacks.IsLocalRing.IsHenselization R (ResidueField R) (henselizationData R).carrier :=
   (henselizationData R).isHenselization
 
 /-- A chosen strict henselization of a local ring, packaged with its characterizing property. -/
@@ -199,7 +200,7 @@ public structure StrictHenselizationData (R : Type u) [CommRing R] [IsLocalRing 
   [commRing : CommRing carrier]
   [algebra : Algebra R carrier]
   [isLocalRing : IsLocalRing carrier]
-  [isHenselization : IsHenselization R (SeparableClosure (ResidueField R)) carrier]
+  [isHenselization : Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) carrier]
 
 /-- Every local ring admits a strict henselization. -/
 public theorem strictHenselizationData_nonempty (R : Type u) [CommRing R] [IsLocalRing R] :
@@ -207,14 +208,14 @@ public theorem strictHenselizationData_nonempty (R : Type u) [CommRing R] [IsLoc
   let D := henselizationData R; let Rh := D.carrier
   let : CommRing Rh := D.commRing; let : Algebra R Rh := D.algebra
   let : IsLocalRing Rh := D.isLocalRing
-  let : IsHenselization R (ResidueField R) Rh := D.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh := D.isHenselization
   let : IsLocalHom (algebraMap R Rh) := D.isLocalHom
   obtain ⟨Rsh, hCommRing, hLocalRing, hAlgebraR, -, -, -, hhens, -, hind, -, he⟩ :=
-    exists_strictHenselization R Rh
-      (IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R) (Rh := Rh))
+    Stacks.IsLocalRing.exists_strictHenselization R Rh
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R) (Rh := Rh))
       D.residueFieldMap_bijective.2 (SeparableClosure (ResidueField R))
   let _ := hCommRing; let _ := hLocalRing; let _ := hAlgebraR
-  let hHenselization : IsHenselization R (SeparableClosure (ResidueField R)) Rsh :=
+  let hHenselization : Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) Rsh :=
     { henselian := hhens
       ind_etale := (CommAlgCat.etale R).ind.prop_of_iso
         (CommAlgCat.isoMk (ULift.algEquiv : ULift.{u} _ ≃ₐ[R] _).symm) hind
@@ -244,7 +245,7 @@ public noncomputable instance strictHenselizationDataIsLocalRing (R : Type u) [C
 /-- The fixed representative has the characterizing properties of a strict henselization. -/
 public noncomputable instance strictHenselizationDataIsHenselization (R : Type u) [CommRing R]
     [IsLocalRing R] :
-    IsHenselization R (SeparableClosure (ResidueField R))
+    Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R))
       (strictHenselizationData R).carrier :=
   (strictHenselizationData R).isHenselization
 
@@ -279,6 +280,7 @@ public theorem numberOfGeometricBranchesOfLocalRing_eq_encard_minimalPrimes
   rfl
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is unibranch at a point if its local ring there is unibranch. -/
 @[stacks 0BQ2 "unibranch at a point", ega "IV 6.15.1"] public abbrev IsUnibranchAt
@@ -352,16 +354,16 @@ private lemma ringHom_isPurelyInseparable_iff
 /-- The library's unibranch predicate agrees with the one defined here. -/
 public theorem isUnibranch_iff_isUnibranchRing
     (R : Type u) [CommRing R] [IsLocalRing R] :
-    _root_.IsUnibranch R ↔ IsUnibranchRing R := by
-  rw [_root_.IsUnibranch, IsUnibranchRing]
+    Stacks.IsUnibranch R ↔ IsUnibranchRing R := by
+  rw [Stacks.IsUnibranch, IsUnibranchRing]
   constructor <;> rintro ⟨hred, hlocal⟩ <;> exact ⟨hred, hlocal⟩
 
 /-- The library's geometrically unibranch predicate agrees with the one defined here. -/
 public theorem isGeometricallyUnibranch_iff_isGeometricallyUnibranchRing
     (R : Type u) [CommRing R] [IsLocalRing R] :
-    _root_.IsGeometricallyUnibranch R ↔
+    Stacks.IsGeometricallyUnibranch R ↔
       IsGeometricallyUnibranchRing R := by
-  rw [_root_.IsGeometricallyUnibranch, IsGeometricallyUnibranchRing]
+  rw [Stacks.IsGeometricallyUnibranch, IsGeometricallyUnibranchRing]
   constructor
   · rintro ⟨⟨hred, hlocal⟩, h⟩
     refine ⟨hred, hlocal, ?_⟩
@@ -485,7 +487,7 @@ end AlgebraicGeometry
 public theorem numberOfBranchesOfLocalRing_eq_one_iff (R : Type u) [CommRing R]
     [IsLocalRing R] :
     numberOfBranchesOfLocalRing R = 1 ↔ IsUnibranchRing R := by
-  change _root_.numberOfBranches R (henselizationData R).carrier = 1 ↔ _
+  change Stacks.numberOfBranches R (henselizationData R).carrier = 1 ↔ _
   rw [(numberOfBranches_characterizations R (henselizationData R).carrier
     (strictHenselizationData R).carrier
     (SeparableClosure (IsLocalRing.ResidueField R))).2.1]
@@ -496,7 +498,7 @@ unibranch. -/
 public theorem numberOfGeometricBranchesOfLocalRing_eq_one_iff (R : Type u) [CommRing R]
     [IsLocalRing R] :
     numberOfGeometricBranchesOfLocalRing R = 1 ↔ IsGeometricallyUnibranchRing R := by
-  change _root_.numberOfGeometricBranches R (SeparableClosure (IsLocalRing.ResidueField R))
+  change numberOfGeometricBranches R (SeparableClosure (IsLocalRing.ResidueField R))
     (strictHenselizationData R).carrier = 1 ↔ _
   rw [(numberOfBranches_characterizations R (henselizationData R).carrier
     (strictHenselizationData R).carrier
@@ -504,17 +506,18 @@ public theorem numberOfGeometricBranchesOfLocalRing_eq_one_iff (R : Type u) [Com
   exact AlgebraicGeometry.isGeometricallyUnibranch_iff_isGeometricallyUnibranchRing _
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme has exactly one branch at a point if and only if it is unibranch at that point. -/
 @[stacks 0C39 "part (1)"]
-public theorem numberOfBranches_eq_one_iff (X : Scheme.{u}) (x : X) :
+public theorem numberOfBranches_eq_one_iff (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfBranches X x = 1 ↔ IsUnibranchAt X x :=
   numberOfBranchesOfLocalRing_eq_one_iff _
 
 /-- A scheme has exactly one geometric branch at a point if and only if it is geometrically
 unibranch at that point. -/
 @[stacks 0C39 "part (2)"]
-public theorem numberOfGeometricBranches_eq_one_iff (X : Scheme.{u}) (x : X) :
+public theorem numberOfGeometricBranches_eq_one_iff (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfGeometricBranches X x = 1 ↔ IsGeometricallyUnibranchAt X x :=
   numberOfGeometricBranchesOfLocalRing_eq_one_iff _
 
@@ -568,10 +571,11 @@ private theorem isGeometricallyUnibranchRing_of_normal
   ega "IV 6.15.6" "k' = k",
   sga "4 IX 2.14.1",
   sga "4 XVII 6.2.6" "more general"]
-public theorem isGeometricallyUnibranch_of_isNormal {X : Scheme.{u}}
+public theorem isGeometricallyUnibranch_of_isNormal {X : AlgebraicGeometry.Scheme.{u}}
     [IsNormal X] : IsGeometricallyUnibranch X :=
   fun x => isGeometricallyUnibranchRing_of_normal (IsNormal.stalk_normal x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

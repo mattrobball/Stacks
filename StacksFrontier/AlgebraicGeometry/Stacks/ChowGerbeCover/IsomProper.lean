@@ -52,15 +52,17 @@ algebraic space are discrete.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor.Fiber
+open _root_.CategoryTheory _root_.CategoryTheory.Functor.Fiber
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -137,10 +139,10 @@ noncomputable def isomStackOfSpace (x₁ x₂ : algebraicSpaceStack.{u, w} B S h
       w := isomStackObjOfSection_w B S hS Z hZ x₁ x₂ g.base.op Q.fiber.as P.fiber.as
         (Discrete.eq_of_hom g.fiber) }
   map_id P := by
-    refine ObjectProperty.hom_ext _ (TwoFibreProductOver.Hom.ext' ?_ ?_) <;>
+    refine ObjectProperty.hom_ext _ (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_) <;>
       exact Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl (by apply Discrete.hom_eq)
   map_comp f g := by
-    refine ObjectProperty.hom_ext _ (TwoFibreProductOver.Hom.ext' ?_ ?_) <;>
+    refine ObjectProperty.hom_ext _ (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_) <;>
       exact Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl (by apply Discrete.hom_eq)
   w := rfl
 
@@ -185,7 +187,7 @@ instance full_isomStackOfSpace (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z 
       rw [ha, hb] at hw
       exact hw.symm
     refine ⟨⟨k.hom.hbase, Discrete.eqToHom hs⟩, ?_⟩
-    exact ObjectProperty.hom_ext _ (TwoFibreProductOver.Hom.ext' ha.symm hb.symm)
+    exact ObjectProperty.hom_ext _ (CategoryTheory.TwoFibreProductOver.Hom.ext' ha.symm hb.symm)
 
 /-- `AlgebraicGeometry.Stack.isomStackOfSpace` is essentially surjective: an object of
 `Isom_𝒳(x₁, x₂)` is a point `z` of `Z` over `W` on both factors together with a vertical
@@ -204,7 +206,7 @@ instance essSurj_isomStackOfSpace (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS
         pointFiber B S hS Z hZ x₁ W₀ z ⟶ pointFiber B S hS Z hZ x₂ W₀ z)
         (isIso_fiberHom B S hS 𝒳 _)) = e := Iso.ext rfl
     refine ObjectProperty.FullSubcategory.ext ?_
-    change TwoFibreProductOver.mk W₀ _ _ rfl rfl _ _ = TwoFibreProductOver.mk W₀ _ _ rfl ht' e he
+    change CategoryTheory.TwoFibreProductOver.mk W₀ _ _ rfl rfl _ _ = CategoryTheory.TwoFibreProductOver.mk W₀ _ _ rfl ht' e he
     simp only [this]
     rfl
 
@@ -221,7 +223,7 @@ over the big fppf site of `S`, written without the instance and representability
 algebraic space representing the base change of `f` along a scheme-valued point of its target has
 structural morphism with `P`. `AlgebraicGeometry.Stack.IsProper` is this at properness. -/
 abbrev RelativePropertyHolds (P : MorphismProperty (AlgebraicSpaces B S hS))
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (c : 𝒜 ⟶ 𝒞) :
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (c : 𝒜 ⟶ 𝒞) :
     Prop :=
   ∀ (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒞.val.obj)
@@ -229,9 +231,9 @@ abbrev RelativePropertyHolds (P : MorphismProperty (AlgebraicSpaces B S hS))
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒞.val.p y
-          (CatFiberedInGroupoids.homFunctor c))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒞.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -251,9 +253,9 @@ def isomStackIsoOfHomEq {𝒵 : AlgebraicStacks.{u, w} B S hS}
   inv := ObjectProperty.homMk
     ⟨𝟙 W, 𝟙 t, 𝟙 t, IsHomLift.id ht, IsHomLift.id ht, by simp [h]⟩
   hom_inv_id := ObjectProperty.hom_ext _
-    (TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _))
+    (CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _))
   inv_hom_id := ObjectProperty.hom_ext _
-    (TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _))
+    (CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _))
 
 /-- **The square comparing the two readings of the map on isomorphism sheaves.** Read through
 `AlgebraicGeometry.Stack.isomStackOfSpace`, the map `Isom_𝒳(x₁, x₂) ⟶ Isom_𝒴(f x₁, f x₂)` of
@@ -273,7 +275,7 @@ noncomputable def isomStackOfSpaceCompIsomMapIso (f : 𝒳 ⟶ 𝒴)
     (NatIso.ofComponents
       (fun P => isomStackIsoOfHomEq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) P.base
         (spacePoint.{u, w} B S hS Z hZ P.base P.fiber.as.1) rfl _ _ _ _ rfl)
-      (fun {P Q} g => ObjectProperty.hom_ext _ (TwoFibreProductOver.Hom.ext'
+      (fun {P Q} g => ObjectProperty.hom_ext _ (CategoryTheory.TwoFibreProductOver.Hom.ext'
         ((Category.comp_id _).trans (Category.id_comp _).symm)
         ((Category.comp_id _).trans (Category.id_comp _).symm))))
     (fun _ => IsHomLift.of_fac' _ _ _ rfl rfl (by
@@ -341,7 +343,7 @@ determined by any 2-morphism `α : x₁ ≫ f ⟶ x₂ ≫ f`. -/
 theorem isomSpaceOverSpaceProj_comp_twistedSection (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     isomSpaceOverSpaceProj B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) ≫
         twistedSection B S hS Z hZ f x₁ x₂ α = 𝟙 _ :=
-  Functor.presheafHom_ext fun _ s =>
+  CategoryTheory.Functor.presheafHom_ext fun _ s =>
     (isomSection_mk_eq_iff B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) s.1 _ s.2.property).mpr
       (algebraicSpaceStack_fiber_hom_eq.{u, w} B S hS hY _ _)
 
@@ -358,7 +360,7 @@ morphism to `Z` followed by the section named by a 2-morphism. -/
 theorem isomSpaceOverSpaceMap_eq_proj_comp_twistedSection (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     isomSpaceOverSpaceMap B S hS Z hZ f x₁ x₂ =
       isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂ ≫ twistedSection B S hS Z hZ f x₁ x₂ α :=
-  Functor.presheafHom_ext fun _ s =>
+  CategoryTheory.Functor.presheafHom_ext fun _ s =>
     (isomSection_mk_eq_iff B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) s.1 _ _).mpr
       (algebraicSpaceStack_fiber_hom_eq.{u, w} B S hS hY _ _)
 
@@ -385,8 +387,9 @@ end SpaceTarget
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CPL (2), for the isomorphism sheaf over an algebraic space.** Let
 `f : 𝒳 ⟶ Y` be a separated 1-morphism from an algebraic stack to an algebraic space over `S`,
@@ -410,3 +413,4 @@ theorem isProper_isomSpaceOverSpaceProj_of_isSeparated {Y : (BigFppfOver B S hS)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

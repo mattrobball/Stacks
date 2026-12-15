@@ -37,60 +37,62 @@ or presentations over a covering.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the restriction of `M̃` to an open `U` containing a standard open `D(f)` has finitely many
 generating sections, then the localization `M_f` is a finite `R_f`-module. -/
 private theorem module_finite_localization_of_localGenerators
     {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (f : R)
-    (U : (Spec R).Opens)
-    (G : ((tilde M).over U).GeneratingSections) (hG : G.IsFiniteType)
+    (U : (AlgebraicGeometry.Spec R).Opens)
+    (G : ((AlgebraicGeometry.tilde M).over U).GeneratingSections) (hG : G.IsFiniteType)
     (hU : PrimeSpectrum.basicOpen f ≤ U) :
     Module.Finite (Localization.Away f)
       (LocalizedModule (Submonoid.powers f) M) := by
   classical
-  let F := tilde M
-  let V : (Spec R).Opens := PrimeSpectrum.basicOpen f
-  let i := (Spec R).homOfLE hU
-  have : IsOpenImmersion i := AlgebraicGeometry.instIsOpenImmersionHomOfLE (Spec R) hU
+  let F := AlgebraicGeometry.tilde M
+  let V : (AlgebraicGeometry.Spec R).Opens := PrimeSpectrum.basicOpen f
+  let i := (AlgebraicGeometry.Spec R).homOfLE hU
+  have : AlgebraicGeometry.IsOpenImmersion i := AlgebraicGeometry.instIsOpenImmersionHomOfLE (AlgebraicGeometry.Spec R) hU
   let j := U.ι
-  let eU := U.sheafOfModulesEquivOver ((Spec R).ringCatSheaf)
+  let eU := U.sheafOfModulesEquivOver ((AlgebraicGeometry.Spec R).ringCatSheaf)
   let hpresU := eU.toAdjunction.leftAdjoint_preservesColimits
-  let etaU := TopologicalSpace.Opens.sheafOfModulesEquivOverUnit U ((Spec R).ringCatSheaf)
+  let etaU := TopologicalSpace.Opens.sheafOfModulesEquivOverUnit U ((AlgebraicGeometry.Spec R).ringCatSheaf)
   let GU := @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
     G eU.functor hpresU etaU
-  let GU' := GU.equivOfIso ((Scheme.Modules.overFunctorEquiv U).app F)
-  let hpresI := (Scheme.Modules.restrictAdjunction i).leftAdjoint_preservesColimits
+  let GU' := GU.equivOfIso ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app F)
+  let hpresI := (AlgebraicGeometry.Scheme.Modules.restrictAdjunction i).leftAdjoint_preservesColimits
   let GV := @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
-    GU' (Scheme.Modules.restrictFunctor i) hpresI (Scheme.Modules.restrictUnitIso i).symm
+    GU' (AlgebraicGeometry.Scheme.Modules.restrictFunctor i) hpresI (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i).symm
   let e := AlgebraicGeometry.basicOpenIsoSpecAway f
-  have : IsOpenImmersion e.inv := inferInstance
-  let hpresE := (Scheme.Modules.restrictAdjunction e.inv).leftAdjoint_preservesColimits
+  have : AlgebraicGeometry.IsOpenImmersion e.inv := inferInstance
+  let hpresE := (AlgebraicGeometry.Scheme.Modules.restrictAdjunction e.inv).leftAdjoint_preservesColimits
   let GS := @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
-    GV (Scheme.Modules.restrictFunctor e.inv) hpresE (Scheme.Modules.restrictUnitIso e.inv).symm
+    GV (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv) hpresE (AlgebraicGeometry.Scheme.Modules.restrictUnitIso e.inv).symm
   let a : R ⟶ CommRingCat.of (Localization.Away f) :=
     CommRingCat.ofHom (algebraMap R (Localization.Away f))
-  let ψ := Spec.map a
+  let ψ := AlgebraicGeometry.Spec.map a
   have hij : i ≫ j = V.ι := by
     dsimp [i, j, V]
-    exact Scheme.homOfLE_ι (Spec R) hU
+    exact AlgebraicGeometry.Scheme.homOfLE_ι (AlgebraicGeometry.Spec R) hU
   have hi : e.inv ≫ i ≫ j = ψ := by
     have hm : e.hom ≫ ψ = V.ι := by simp [e, ψ, a, V]
     rw [hij, ← hm]
     simp [e]
-  let ecomp : (Scheme.Modules.restrictFunctor ψ).obj F ≅
-      (((Scheme.Modules.restrictFunctor e.inv).obj
-        ((Scheme.Modules.restrictFunctor i).obj
-          ((Scheme.Modules.restrictFunctor j).obj F)))) :=
-    (Scheme.Modules.restrictFunctorCongr hi.symm).app F ≪≫
-      (Scheme.Modules.restrictFunctorComp (e.inv ≫ i) j).app F ≪≫
-      (Scheme.Modules.restrictFunctorComp e.inv i).app ((Scheme.Modules.restrictFunctor j).obj F)
+  let ecomp : (AlgebraicGeometry.Scheme.Modules.restrictFunctor ψ).obj F ≅
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj F)))) :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hi.symm).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (e.inv ≫ i) j).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.inv i).app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj F)
   let GN := GS.equivOfIso ecomp.symm
-  let N := (Scheme.Modules.restrictFunctor ψ).obj F
+  let N := (AlgebraicGeometry.Scheme.Modules.restrictFunctor ψ).obj F
   have : N.IsQuasicoherent := inferInstance
   have hGN : Finite GN.I := hG.finite
   have hN := @Stacks.AlgebraicGeometry.CoherentTFAE.finite_moduleSpecΓ_of_generatingSections
@@ -110,13 +112,13 @@ private theorem module_finite_localization_of_localGenerators
       have h1 : (F.restrictAppIso ψ ⊤).hom
           ((algebraMap R (Localization.Away f) r) • x) =
           r • (F.restrictAppIso ψ ⊤).hom x :=
-        Scheme.Modules.restrictAppIso_smul_Spec (f := a) r x
+        AlgebraicGeometry.Scheme.Modules.restrictAppIso_smul_Spec (f := a) r x
       change F.presheaf.map (eqToHom (by simp [ψ, a]; rfl)).op
           ((F.restrictAppIso ψ ⊤).hom ((algebraMap R (Localization.Away f) r) • x)) =
         r • F.presheaf.map (eqToHom (by simp [ψ, a]; rfl)).op
           ((F.restrictAppIso ψ ⊤).hom x)
       rw [h1]
-      exact Scheme.Modules.map_smul_Spec
+      exact AlgebraicGeometry.Scheme.Modules.map_smul_Spec
         (hUV := (eqToHom (by simp [ψ, a]; rfl)).op) r
         ((F.restrictAppIso ψ ⊤).hom x) }
   let secLin : qS ≃ₗ[R] p := LinearEquiv.ofBijective secMap
@@ -140,7 +142,7 @@ private theorem module_finite_localization_of_localGenerators
 sections is finite over `R`. -/
 @[stacks 01PB, ega "II 1.4.5" "affine base, B = O_Y"]
 theorem tilde_isFiniteType_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
-    (tilde M).IsFiniteType ↔ Module.Finite R M := by
+    (AlgebraicGeometry.tilde M).IsFiniteType ↔ Module.Finite R M := by
   constructor
   · intro h
     classical
@@ -148,8 +150,8 @@ theorem tilde_isFiniteType_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
     let : q.IsFiniteType := hq
     have hcoverPS : (⨆ i, q.X i) =
         (⊤ : TopologicalSpace.Opens (PrimeSpectrum (↑R))) := by
-      change (⨆ i, q.X i) = (⊤ : (Spec R).Opens)
-      exact (Opens.coversTop_iff (Spec R) q.X).mp q.coversTop
+      change (⨆ i, q.X i) = (⊤ : (AlgebraicGeometry.Spec R).Opens)
+      exact (Opens.coversTop_iff (AlgebraicGeometry.Spec R) q.X).mp q.coversTop
     obtain ⟨n, g, a, hgcover, hgle⟩ :=
         PrimeSpectrum.exists_finite_basicOpen_refinement
         (R := (↑R)) (f := (1 : ↑R)) q.X (by
@@ -167,14 +169,14 @@ theorem tilde_isFiniteType_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
     let S : Set M := Set.range s
     have hS : Submodule.span R S = ⊤ := hs
     let L : (S →₀ R) →ₗ[R] M := Finsupp.linearCombination R fun x : S => x.val
-    let P : (tilde M).Presentation :=
-      presentationTilde M S hS (LinearMap.ker L) (Submodule.span_eq _)
+    let P : (AlgebraicGeometry.tilde M).Presentation :=
+      AlgebraicGeometry.presentationTilde M S hS (LinearMap.ker L) (Submodule.span_eq _)
     let G := P.generators
     have hG : Finite G.I := (Set.finite_range s).to_subtype
     let : G.IsFiniteType := ⟨hG⟩
-    let Q : (tilde M).LocalGeneratorsData.{u} := G.localGeneratorsData
-    change SheafOfModules.IsFiniteType (M := tilde M)
-    refine SheafOfModules.IsFiniteType.mk (M := tilde M) ⟨Q, ?_⟩
+    let Q : (AlgebraicGeometry.tilde M).LocalGeneratorsData.{u} := G.localGeneratorsData
+    change SheafOfModules.IsFiniteType (M := AlgebraicGeometry.tilde M)
+    refine SheafOfModules.IsFiniteType.mk (M := AlgebraicGeometry.tilde M) ⟨Q, ?_⟩
     constructor
     intro i
     exact ⟨by change Finite G.I; exact hG⟩
@@ -182,8 +184,8 @@ theorem tilde_isFiniteType_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
 
 /-- A finite presentation of `M̃` makes `M̃` a sheaf of finite presentation. -/
 private lemma finitePresentation_of_presentation {R : CommRingCat.{u}}
-    (M : ModuleCat.{u} R) (p : (tilde M).Presentation) [p.IsFinite] :
-    (tilde M).IsFinitePresentation := by
+    (M : ModuleCat.{u} R) (p : (AlgebraicGeometry.tilde M).Presentation) [p.IsFinite] :
+    (AlgebraicGeometry.tilde M).IsFinitePresentation := by
   refine SheafOfModules.IsFinitePresentation.mk.{u, u, u} ⟨p.quasicoherentData, ?_⟩
   constructor
   intro i
@@ -198,10 +200,10 @@ private lemma finitePresentation_of_presentation {R : CommRingCat.{u}}
 presentation if and only if `M` is a finitely presented module. -/
 @[stacks 01PC]
 theorem tilde_isFinitePresentation_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
-    (tilde M).IsFinitePresentation ↔ Module.FinitePresentation R M := by
+    (AlgebraicGeometry.tilde M).IsFinitePresentation ↔ Module.FinitePresentation R M := by
   constructor
   · intro h
-    have hft : SheafOfModules.IsFiniteType.{u, u, u} (tilde M) := by
+    have hft : SheafOfModules.IsFiniteType.{u, u, u} (AlgebraicGeometry.tilde M) := by
       obtain ⟨q, hq⟩ := h.exists_quasicoherentData
       let : q.IsFinitePresentation.{u, u, u, u} := hq
       have hdata : q.localGeneratorsData.IsFiniteType.{u, u, u, u} := by
@@ -210,7 +212,7 @@ theorem tilde_isFinitePresentation_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} 
         change (q.presentation i).generators.IsFiniteType
         exact (hq.isFinite_presentation i).isFiniteType_generators
       exact SheafOfModules.IsFiniteType.mk.{u, u, u}
-        (show ∃ σ : SheafOfModules.LocalGeneratorsData.{u, u, u, u} (tilde M),
+        (show ∃ σ : SheafOfModules.LocalGeneratorsData.{u, u, u, u} (AlgebraicGeometry.tilde M),
           σ.IsFiniteType from ⟨q.localGeneratorsData, hdata⟩)
     have hM : Module.Finite R M :=
       (tilde_isFiniteType_iff M).mp hft
@@ -218,48 +220,48 @@ theorem tilde_isFinitePresentation_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} 
     let f : (Fin n →₀ R) →ₗ[R] M := Finsupp.linearCombination R g
     have hf : Function.Surjective f := by
       rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination, hg]
-    have : SheafOfModules.IsFinitePresentation.{u, u, u} (tilde M) := h
+    have : SheafOfModules.IsFinitePresentation.{u, u, u} (AlgebraicGeometry.tilde M) := h
     have : SheafOfModules.IsFinitePresentation.{u, u, u}
-        ((tilde.functor R).obj M) := by simpa using h
+        ((AlgebraicGeometry.tilde.functor R).obj M) := by simpa using h
     have hsource : SheafOfModules.IsFiniteType.{u, u, u}
-        (tilde (ModuleCat.of R (Fin n →₀ R))) :=
+        (AlgebraicGeometry.tilde (ModuleCat.of R (Fin n →₀ R))) :=
       (tilde_isFiniteType_iff (ModuleCat.of R (Fin n →₀ R))).2 inferInstance
     have : SheafOfModules.IsFiniteType.{u, u, u}
-        ((tilde.functor R).obj (ModuleCat.of R (Fin n →₀ R))) := by simpa using hsource
-    have : Functor.PreservesEpimorphisms (tilde.functor R) :=
-      Functor.preservesEpimorphisms_of_adjunction (tilde.adjunction (R := R))
+        ((AlgebraicGeometry.tilde.functor R).obj (ModuleCat.of R (Fin n →₀ R))) := by simpa using hsource
+    have : Functor.PreservesEpimorphisms (AlgebraicGeometry.tilde.functor R) :=
+      Functor.preservesEpimorphisms_of_adjunction (AlgebraicGeometry.tilde.adjunction (R := R))
     have : Epi (ModuleCat.ofHom f) := (ModuleCat.epi_iff_surjective _).mpr hf
     let fc := ModuleCat.ofHom f
-    let φ := (tilde.functor R).map fc
-    have hφ : Epi φ := Functor.map_epi (tilde.functor R) fc
+    let φ := (AlgebraicGeometry.tilde.functor R).map fc
+    have hφ : Epi φ := Functor.map_epi (AlgebraicGeometry.tilde.functor R) fc
     have hker : SheafOfModules.IsFiniteType.{u, u, u} (kernel φ) :=
       @Stacks.SheafOfModules.LocalKernel.kernel_isFiniteType_of_epi_from_finiteType
         _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ‹_› ‹_› φ hφ
     let : (kernel φ).IsFiniteType := hker
-    have htildeKer : (tilde (ModuleCat.of R (LinearMap.ker f))).IsFiniteType := by
-      let e : tilde (ModuleCat.of R (LinearMap.ker f)) ≅ kernel φ :=
-        ((tilde.functor R).mapIso (ModuleCat.kernelIsoKer fc)).symm ≪≫
-          PreservesKernel.iso (tilde.functor R) fc
+    have htildeKer : (AlgebraicGeometry.tilde (ModuleCat.of R (LinearMap.ker f))).IsFiniteType := by
+      let e : AlgebraicGeometry.tilde (ModuleCat.of R (LinearMap.ker f)) ≅ kernel φ :=
+        ((AlgebraicGeometry.tilde.functor R).mapIso (ModuleCat.kernelIsoKer fc)).symm ≪≫
+          PreservesKernel.iso (AlgebraicGeometry.tilde.functor R) fc
       rcases hker.exists_localGeneratorsData with ⟨σ, hσ⟩
       let : σ.IsFiniteType.{u, u, u, u} := hσ
       let data : SheafOfModules.LocalGeneratorsData.{u, u, u, u}
-          (tilde (ModuleCat.of R (LinearMap.ker f))) := {
+          (AlgebraicGeometry.tilde (ModuleCat.of R (LinearMap.ker f))) := {
         I := σ.I
         X := σ.X
         coversTop := σ.coversTop
         generators i := by
-          let F := SheafOfModules.overFunctor (Spec R).ringCatSheaf (σ.X i)
+          let F := SheafOfModules.overFunctor (AlgebraicGeometry.Spec R).ringCatSheaf (σ.X i)
           exact (σ.generators i).equivOfIso (F.mapIso e.symm)
       }
       have hdata : data.IsFiniteType.{u, u, u, u} := by
         constructor
         intro i
         change ((σ.generators i).equivOfIso
-          ((SheafOfModules.overFunctor (Spec R).ringCatSheaf (σ.X i)).mapIso e.symm)).IsFiniteType
+          ((SheafOfModules.overFunctor (AlgebraicGeometry.Spec R).ringCatSheaf (σ.X i)).mapIso e.symm)).IsFiniteType
         exact ⟨(hσ.isFiniteType i).finite⟩
       exact SheafOfModules.IsFiniteType.mk.{u, u, u}
         (show ∃ σ : SheafOfModules.LocalGeneratorsData.{u, u, u, u}
-          (tilde (ModuleCat.of R (LinearMap.ker f))), σ.IsFiniteType from ⟨data, hdata⟩)
+          (AlgebraicGeometry.tilde (ModuleCat.of R (LinearMap.ker f))), σ.IsFiniteType from ⟨data, hdata⟩)
     have hK : Module.Finite R (LinearMap.ker f) :=
       (tilde_isFiniteType_iff
         (ModuleCat.of R (LinearMap.ker f))).mp htildeKer
@@ -282,21 +284,22 @@ theorem tilde_isFinitePresentation_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} 
 /-- The global sections of a finitely presented quasi-coherent module on an affine scheme form
 a finitely presented module. -/
 public theorem finitePresentation_sections_of_affine
-    {R : CommRingCat.{u}} (F : (Spec R).Modules)
+    {R : CommRingCat.{u}} (F : (AlgebraicGeometry.Spec R).Modules)
     [F.IsQuasicoherent] [F.IsFinitePresentation] :
-    Module.FinitePresentation R ((modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)) :=
+    Module.FinitePresentation R ((AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)) :=
   (AlgebraicGeometry.tilde_isFinitePresentation_iff _).mp
-    ((SheafOfModules.isFinitePresentation (Spec R).ringCatSheaf).prop_of_iso
+    ((SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
       (asIso F.fromTildeΓ).symm inferInstance)
 
 /-- The associated sheaf of a finitely presented module admits a finite global presentation. -/
 public theorem tilde_has_finite_presentation
     {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     [Module.FinitePresentation R M] :
-    ∃ P : (tilde M).Presentation, P.IsFinite := by
+    ∃ P : (AlgebraicGeometry.tilde M).Presentation, P.IsFinite := by
   obtain ⟨s, hs, hker⟩ := Module.FinitePresentation.out (R := R) (M := M)
   obtain ⟨t, ht⟩ := hker
-  let P := presentationTilde M (s : Set M) hs (t : Set (s →₀ R)) ht
+  let P := AlgebraicGeometry.presentationTilde M (s : Set M) hs (t : Set (s →₀ R)) ht
   exact ⟨P, ⟨⟨by change Finite s; infer_instance⟩, ⟨by change Finite t; infer_instance⟩⟩⟩
 
 end AlgebraicGeometry
+end Stacks

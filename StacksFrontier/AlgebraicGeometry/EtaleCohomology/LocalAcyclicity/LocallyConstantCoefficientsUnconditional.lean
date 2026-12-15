@@ -138,7 +138,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Stalk
 
-variable {X : Scheme.{u}} (x : GeometricPoint X) (n : ℤ)
+variable {X : Scheme.{u}} (x : AlgebraicGeometry.GeometricPoint X) (n : ℤ)
 
 /-- **The stalk side of the canonical map, on constant coefficients and in a single degree.**
 The stalk functor is exact, so it carries a sheaf placed in degree zero to its stalk placed in
@@ -333,26 +333,26 @@ See the module docstring for why this is not phrased as preservation of filtered
 @[stacks 03Q5 "for the canonical map of Tag 0GJN at a variety of vanishing cycles, in the \
 unbounded derived category: the locus where the map is invertible on constant coefficients is \
 closed under filtered colimits of the coefficient group"]
-theorem isIso_vanishingCyclesFibreMap_app_constantComplex_of_isColimit
-    (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-    (f : X ⟶ S) (x : GeometricPoint X)
-    (t : GeometricPoint (strictHenselization B S hS (x.map f)))
+theorem _root_.Stacks.AlgebraicGeometry.isIso_vanishingCyclesFibreMap_app_constantComplex_of_isColimit
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+    (f : X ⟶ S) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)))
     {I : Type (u + 1)} [SmallCategory I] [IsFiltered I] (N : I ⥤ Ab.{u + 1})
     (c : Cocone N) (hc : IsColimit c)
-    (hi : ∀ i, IsIso ((vanishingCyclesFibreMap B hX hS f x t).app
+    (hi : ∀ i, IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
       (smallEtaleConstantComplexAb X (N.obj i)))) :
-    IsIso ((vanishingCyclesFibreMap B hX hS f x t).app
+    IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
       (smallEtaleConstantComplexAb X c.pt)) := by
   rw [DerivedCategory.isIso_iff]
   intro n
   set η := Functor.whiskerRight
     (Functor.whiskerLeft (smallEtaleConstantComplexFunctor X)
-      (vanishingCyclesFibreMap B hX hS f x t))
+      (Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t))
     (DerivedCategory.homologyFunctor Ab.{u + 1} n)
   have hiη : ∀ i, IsIso (η.app (N.obj i)) := fun i => by
     have := hi i
     exact inferInstanceAs (IsIso ((DerivedCategory.homologyFunctor Ab.{u + 1} n).map
-      ((vanishingCyclesFibreMap B hX hS f x t).app
+      ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
         (smallEtaleConstantComplexAb X (N.obj i)))))
   have : PreservesColimitsOfShape I
       ((smallEtaleConstantComplexFunctor X ⋙ smallEtaleDerivedStalkAb x.hom) ⋙
@@ -360,15 +360,15 @@ theorem isIso_vanishingCyclesFibreMap_app_constantComplex_of_isColimit
     preservesColimitsOfShape_constantStalkHomology x n I
   rcases lt_or_ge n 0 with hn | hn
   · exact IsZero.isIso (isZero_constantStalkHomology x n (by omega) c.pt)
-      (isZero_constantSectionsHomology (vanishingCyclesFibreToSource B hX hS f x t) n hn c.pt) _
+      (isZero_constantSectionsHomology (Stacks.AlgebraicGeometry.vanishingCyclesFibreToSource B hX hS f x t) n hn c.pt) _
   · obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     have : PreservesColimitsOfShape I
         ((smallEtaleConstantComplexFunctor X ⋙
-            (smallEtaleDerivedPullbackAb (vanishingCyclesFibreToSource B hX hS f x t) ⋙
-              smallEtaleDerivedGlobalSections (vanishingCyclesFibre B hX hS f x t))) ⋙
+            (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.vanishingCyclesFibreToSource B hX hS f x t) ⋙
+              smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t))) ⋙
           DerivedCategory.homologyFunctor Ab.{u + 1} (p : ℤ)) :=
       preservesColimitsOfShape_constantSectionsHomology
-        (vanishingCyclesFibreToSource B hX hS f x t) p I
+        (Stacks.AlgebraicGeometry.vanishingCyclesFibreToSource B hX hS f x t) p I
     have : ∀ i, IsIso ((Functor.whiskerLeft N η).app i) := hiη
     have : IsIso (Functor.whiskerLeft N η) := NatIso.isIso_of_isIso_app _
     exact isIso_app_coconePt_of_preservesColimit N η c hc
@@ -397,25 +397,25 @@ the variety of vanishing cycles, and neither is additivity of `RΓ` there, which
 `AlgebraicGeometry.isLocallyAcyclicRelative_of_isLocallyConstant` is the same statement with
 those four facts taken as hypotheses. -/
 @[stacks 0GJR]
-theorem isLocallyAcyclicRelative_of_isLocallyConstant_unconditional
-    (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyAcyclicRelative_of_isLocallyConstant_unconditional
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
     (f : X ⟶ S)
     (F : Sheaf X.smallEtaleTopology Ab.{u + 1})
     (hFlc : Stacks.ConstantSheaf.IsLocallyConstant X.smallEtaleTopology F)
-    (hFtors : ∀ (x : GeometricPoint X) (a : (smallEtaleStalkAb x.hom).obj F),
+    (hFtors : ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X) (a : (smallEtaleStalkAb x.hom).obj F),
       ∃ n : ℕ, 0 < n ∧
         (ringChar x.residueField = 0 ∨ Nat.Coprime n (ringChar x.residueField)) ∧ n • a = 0)
-    (hf : IsLocallyAcyclic B hX hS f) :
-    IsLocallyAcyclicRelative B hX hS f
+    (hf : Stacks.AlgebraicGeometry.IsLocallyAcyclic B hX hS f) :
+    Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative B hX hS f
       ((DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology Ab.{u + 1}) 0).obj F) := by
   intro x t
-  rw [isIso_vanishingCyclesFibreMap_app_iff_of_derivedPullbackIso B hX hS f x t _ _
-    (strictHenselizationDerivedPullbackConstantComplexIso B hX x F hFlc)]
+  rw [Stacks.AlgebraicGeometry.isIso_vanishingCyclesFibreMap_app_iff_of_derivedPullbackIso B hX hS f x t _ _
+    (Stacks.AlgebraicGeometry.strictHenselizationDerivedPullbackConstantComplexIso B hX x F hFlc)]
   exact isIso_app_of_torsion
     (Functor.whiskerLeft (smallEtaleConstantComplexFunctor X)
-      (vanishingCyclesFibreMap B hX hS f x t))
+      (Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t))
     (fun N c hc hi =>
-      isIso_vanishingCyclesFibreMap_app_constantComplex_of_isColimit B hX hS f x t N c hc hi)
+      Stacks.AlgebraicGeometry.isIso_vanishingCyclesFibreMap_app_constantComplex_of_isColimit B hX hS f x t N c hc hi)
     (fun n hn hcop => hf x n hn hcop t)
     ((smallEtaleStalkAb x.hom).obj F) (hFtors x)
 

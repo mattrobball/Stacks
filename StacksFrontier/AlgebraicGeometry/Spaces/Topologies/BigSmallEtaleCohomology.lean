@@ -51,15 +51,17 @@ section functors, together with its image under degree-`n` homology.
 * [Stacks Project, Tag 0DGB](https://stacks.math.columbia.edu/tag/0DGB)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -93,7 +95,7 @@ variable {X Y : T.Spaces} (f : Y ⟶ X)
 being essentially small. -/
 theorem bigEtaleSheaf_isGrothendieckAbelian (X : T.Spaces) :
     IsGrothendieckAbelian.{u + 1} (Sheaf (T.bigEtaleTopology X) Ab.{u + 1}) :=
-  Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u + 1, u + 2,
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u + 1, u + 2,
     u + 1} (T.bigEtaleTopology X) Ab.{u + 1}
 
 /-- Abelian sheaves on the spaces-étale site of `X` form a Grothendieck abelian category, the
@@ -101,7 +103,7 @@ site being essentially small. -/
 theorem spacesEtaleSheaf_isGrothendieckAbelian (X : T.Spaces) :
     IsGrothendieckAbelian.{u + 1}
       (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1}) :=
-  Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u + 1, u + 2,
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{u + 1, u + 1, u + 1, u + 2,
     u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1}
 
 /-- Sections over the object `f : Y ⟶ X` of the big étale site of `X` have a total right
@@ -424,3 +426,4 @@ end OverX
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

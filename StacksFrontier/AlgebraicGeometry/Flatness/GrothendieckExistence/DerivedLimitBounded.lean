@@ -130,13 +130,14 @@ say nothing about it until then.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Duality Stacks.Duality.Coherator
 
 universe u
@@ -164,9 +165,9 @@ derived-limit triangle of `(Kₙ)` to the derived-limit triangle of `(DQ_X(Kₙ)
 theorem isDerivedLimit_coherator_obj (adj : quasiCoherentι X ⊣ DQ) [DQ.CommShift ℤ]
     [adj.IsTriangulated] (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules)
     [HasProduct fun n : ℕ => L.obj ⟨n⟩] (K : DerivedCategory X.Modules)
-    (hK : IsDerivedLimit L K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit L K) :
     ∃ h : HasProduct fun n : ℕ => DQ.obj (L.obj ⟨n⟩),
-      @IsDerivedLimit (quasiCoherentDerivedCategory X) _ _ _ _ _ _ (L ⋙ DQ) h (DQ.obj K) :=
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (quasiCoherentDerivedCategory X) _ _ _ _ _ _ (L ⋙ DQ) h (DQ.obj K) :=
   have : DQ.IsRightAdjoint := adj.isRightAdjoint
   have : DQ.IsTriangulated := inferInstance
   Stacks.Injectives.isDerivedLimit_map_rightAdjoint DQ L K hK
@@ -185,7 +186,7 @@ are the limit of the sections. This is the hypothesis of [Stacks, Tag 08U1] for
 instance preservesCountableProducts_sectionsFunctor (U : X.Opens) :
     PreservesLimitsOfShape (Discrete ℕ) (Stacks.Cohomology.sectionsFunctor X U) :=
   inferInstanceAs (PreservesLimitsOfShape (Discrete ℕ)
-    (SheafOfModules.evaluation X.ringCatSheaf (op U)))
+    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op U)))
 
 /-- **[Stacks, Tag 0D60], first assertion, for `RΓ(U, -)` at the locally small model.** If `K` is a
 derived limit of an inverse system `(Kₙ)` in `D(𝒪_X)`, then `RΓ(U, K)` is a derived limit of the
@@ -203,9 +204,9 @@ for module-valued derived sections over the base ring at `HasDerivedCategory.sta
   over an open at the locally small model"]
 theorem isDerivedLimit_map_derivedSectionsLocallySmall (U : X.Opens)
     (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules) [HasProduct fun n : ℕ => L.obj ⟨n⟩]
-    (K : DerivedCategory X.Modules) (hK : IsDerivedLimit L K) :
+    (K : DerivedCategory X.Modules) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit L K) :
     ∃ h : HasProduct fun n : ℕ => (derivedSectionsLocallySmall X U).obj (L.obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (ModuleCat.{u} Γ(X, U))) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (ModuleCat.{u} Γ(X, U))) _ _ _ _ _ _
         (L ⋙ derivedSectionsLocallySmall X U) h ((derivedSectionsLocallySmall X U).obj K) := by
   obtain ⟨p, δ, hT⟩ := hK
   obtain ⟨h, δ', hT'⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor
@@ -243,7 +244,7 @@ zero. The one degree lost at the top is the `R¹lim` term, which can be nonzero 
 even though every `H^{b+1}(U, Kₙ)` vanishes. -/
 theorem affineAmplitudeIn_of_isDerivedLimit (X : Scheme.{u})
     (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules) [HasProduct fun n : ℕ => L.obj ⟨n⟩]
-    (K : DerivedCategory X.Modules) (hK : IsDerivedLimit L K) (a b : ℤ)
+    (K : DerivedCategory X.Modules) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit L K) (a b : ℤ)
     (hL : ∀ n : ℕ, AffineAmplitudeIn X a b (L.obj ⟨n⟩)) :
     AffineAmplitudeIn X a (b + 1) K := by
   intro U m hm
@@ -265,3 +266,4 @@ theorem affineAmplitudeIn_of_isDerivedLimit (X : Scheme.{u})
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

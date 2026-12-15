@@ -45,13 +45,15 @@ instance `ExistenceSituation.instLocallyOfFinitePresentationXHom`.
 * [Stacks Project, Tag 0GES](https://stacks.math.columbia.edu/tag/0GES)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ExistenceSituation.{u}}
 
@@ -62,9 +64,9 @@ to `A = lim Aₙ`: relatively pseudo-coherent ([Stacks, Tag 09UI]) for the struc
 `X ⟶ Spec A`. Stated at the standard model. -/
 @[stacks 0CTF]
 theorem DerivedLimitQCoh.isPseudoCoherent (d : S.DerivedLimitQCoh) :
-    S.X.hom.IsPseudoCoherent d.K :=
-  have : QuasiCompact S.X.hom := S.finitePresentation.2.1
-  have : IsSeparated S.X.hom := S.separated
+    (Scheme.Hom.IsPseudoCoherent S.X.hom d.K) :=
+  have : AlgebraicGeometry.QuasiCompact S.X.hom := S.finitePresentation.2.1
+  have : AlgebraicGeometry.IsSeparated S.X.hom := S.separated
   isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPerfect S.X.hom d.K d.quasicoherent
     fun E hE => (StacksDraft.Perfect.isPseudoCoherent_of_isPerfect _
       (DerivedLimitQCoh.isPerfect_globalSectionsTensor S d E hE)).of_iso
@@ -77,3 +79,4 @@ theorem DerivedLimitQCoh.isPseudoCoherent (d : S.DerivedLimitQCoh) :
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

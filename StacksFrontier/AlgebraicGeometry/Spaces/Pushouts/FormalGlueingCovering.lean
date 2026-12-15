@@ -52,54 +52,56 @@ set of points.
 * [Stacks Project, Tag 0AF1](https://stacks.math.columbia.edu/tag/0AF1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The stalk map of the canonical morphism from the spectrum of a local ring of a scheme is
 bijective at every point of that spectrum. -/
 @[ega "I 2.4.2"]
-private theorem fromSpecStalk_stalkMap_bijective (X : Scheme.{u}) (x : X)
-    (p : Spec (X.presheaf.stalk x)) :
+private theorem fromSpecStalk_stalkMap_bijective (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    (p : AlgebraicGeometry.Spec (X.presheaf.stalk x)) :
     Function.Bijective ((X.fromSpecStalk x).stalkMap p).hom := by
   have := flat_fromSpecStalk X x
   let f : X.presheaf.stalk ((X.fromSpecStalk x) p) →+*
-      (Spec (X.presheaf.stalk x)).presheaf.stalk p :=
+      (AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.stalk p :=
     ((X.fromSpecStalk x).stalkMap p).hom
-  have hf : f.Flat := Flat.stalkMap _ _
+  have hf : f.Flat := AlgebraicGeometry.Flat.stalkMap _ _
   have hinj : Function.Injective f := by
     let _ := f.toAlgebra
     have : Module.Flat (X.presheaf.stalk ((X.fromSpecStalk x) p))
-        ((Spec (X.presheaf.stalk x)).presheaf.stalk p) := hf
+        ((AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.stalk p) := hf
     have : IsLocalHom (algebraMap (X.presheaf.stalk ((X.fromSpecStalk x) p))
-        ((Spec (X.presheaf.stalk x)).presheaf.stalk p)) := by
+        ((AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.stalk p)) := by
       change IsLocalHom ((X.fromSpecStalk x).stalkMap p).hom
       infer_instance
     have : Module.FaithfullyFlat (X.presheaf.stalk ((X.fromSpecStalk x) p))
-        ((Spec (X.presheaf.stalk x)).presheaf.stalk p) :=
+        ((AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.stalk p) :=
       Module.FaithfullyFlat.of_flat_of_isLocalHom
     exact (show f.FaithfullyFlat from this).injective
   exact ⟨hinj, (X.fromSpecStalk x).stalkMap_surjective p⟩
 
 /-- Flatness of the stalk map at a point propagates to every point specializing to it: the point
 lies in the image of the spectrum of the local ring at the specialization. -/
-private theorem flatAt_of_specializes {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem flatAt_of_specializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {x y : X} (hxy : x ⤳ y) (hy : (f.stalkMap y).hom.Flat) :
     (f.stalkMap x).hom.Flat := by
-  have : Flat (Spec.map (f.stalkMap y)) := Flat.SpecMap_iff.mpr hy
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (f.stalkMap y)) := AlgebraicGeometry.Flat.SpecMap_iff.mpr hy
   have := flat_fromSpecStalk Y (f y)
-  have hcomp : Flat (X.fromSpecStalk y ≫ f) := by
-    rw [← Scheme.SpecMap_stalkMap_fromSpecStalk]
+  have hcomp : AlgebraicGeometry.Flat (X.fromSpecStalk y ≫ f) := by
+    rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
     infer_instance
   obtain ⟨p, hp⟩ := (show x ∈ Set.range (X.fromSpecStalk y) by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hxy)
-  have hstalk := @Flat.stalkMap _ _ (X.fromSpecStalk y ≫ f) hcomp p
-  rw [Scheme.Hom.stalkMap_comp] at hstalk
+  have hstalk := @AlgebraicGeometry.Flat.stalkMap _ _ (X.fromSpecStalk y ≫ f) hcomp p
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hstalk
   have := (RingHom.Flat.comp_iff_of_bijective_left
     (fromSpecStalk_stalkMap_bijective X y p)).mp hstalk
   change (f.stalkMap ((X.fromSpecStalk y) p)).hom.Flat at this
@@ -109,16 +111,16 @@ private theorem flatAt_of_specializes {X Y : Scheme.{u}} (f : X ⟶ Y)
 ideal specializes to a point of that closed set. -/
 private theorem localization_point_generizes_closed
     {A : Type u} [CommRing A] (I : Ideal A)
-    (p : PrimeSpectrum (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))) :
+    (p : PrimeSpectrum (ProEtale.localizationRing I (1 : A))) :
     ∃ q : PrimeSpectrum A, q ∈ PrimeSpectrum.zeroLocus (I : Set A) ∧
       PrimeSpectrum.comap
-        (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))) p ⤳ q := by
+        (algebraMap A (ProEtale.localizationRing I (1 : A))) p ⤳ q := by
   have hp : PrimeSpectrum.comap
-      (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))) p ∈
+      (algebraMap A (ProEtale.localizationRing I (1 : A))) p ∈
         Set.range (PrimeSpectrum.comap
-          (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A)))) :=
+          (algebraMap A (ProEtale.localizationRing I (1 : A)))) :=
     ⟨p, rfl⟩
-  rw [_root_.AlgebraicGeometry.ProEtale.localization_comap_range I (1 : A)] at hp
+  rw [ProEtale.localization_comap_range I (1 : A)] at hp
   rcases hp with ⟨q, hq, hspec⟩
   exact ⟨q, hq.1, hspec⟩
 
@@ -127,45 +129,45 @@ of the ring along that closed set. -/
 private theorem localization_closed_point_lifts
     {A : Type u} [CommRing A] (I : Ideal A) (q : PrimeSpectrum A)
     (hq : q ∈ PrimeSpectrum.zeroLocus (I : Set A)) :
-    ∃ p : PrimeSpectrum (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A)),
+    ∃ p : PrimeSpectrum (ProEtale.localizationRing I (1 : A)),
       PrimeSpectrum.comap
-        (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))) p = q := by
-  have hloc : q ∈ _root_.AlgebraicGeometry.ProEtale.locallyClosedPoints I (1 : A) := by
+        (algebraMap A (ProEtale.localizationRing I (1 : A))) p = q := by
+  have hloc : q ∈ ProEtale.locallyClosedPoints I (1 : A) := by
     constructor
     · simpa [PrimeSpectrum.mem_zeroLocus] using hq
     · intro hone
       exact q.isPrime.ne_top (q.asIdeal.eq_top_of_isUnit_mem hone isUnit_one)
   have hq' : q ∈ {p : PrimeSpectrum A |
-      ∃ q ∈ _root_.AlgebraicGeometry.ProEtale.locallyClosedPoints I (1 : A), p ⤳ q} :=
+      ∃ q ∈ ProEtale.locallyClosedPoints I (1 : A), p ⤳ q} :=
     ⟨q, hloc, specializes_refl q⟩
-  rw [← _root_.AlgebraicGeometry.ProEtale.localization_comap_range I (1 : A)] at hq'
+  rw [← ProEtale.localization_comap_range I (1 : A)] at hq'
   exact hq'
 
 /-- A composite is flat when its first factor is flat and its second factor is flat at the image
 of every point of the source. -/
-private theorem flat_comp_of_flatAt_source {X Y Z : Scheme.{u}}
-    (g : X ⟶ Y) (f : Y ⟶ Z) [Flat g]
-    (h : ∀ x : X, _root_.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom (g x)) :
-    Flat (g ≫ f) := by
+private theorem flat_comp_of_flatAt_source {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Y) (f : Y ⟶ Z) [AlgebraicGeometry.Flat g]
+    (h : ∀ x : X, AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom (g x)) :
+    AlgebraicGeometry.Flat (g ≫ f) := by
   rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
-  intro x; rw [Scheme.Hom.stalkMap_comp]
-  exact RingHom.Flat.comp (h x) (Flat.stalkMap g x)
+  intro x; rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
+  exact RingHom.Flat.comp (h x) (AlgebraicGeometry.Flat.stalkMap g x)
 
 /-- Precomposing a morphism from an affine scheme with the localization along a closed subset of
 the source makes it flat, provided it is flat at every point of that closed subset. -/
 private theorem flat_selectedLocalization_comp
-    {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : Spec (.of A) ⟶ X) (I : Ideal A)
+    {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ X) (I : Ideal A)
     (hf : ∀ q ∈ PrimeSpectrum.zeroLocus (I : Set A),
       (f.stalkMap q).hom.Flat) :
-    Flat (Spec.map (CommRingCat.ofHom
-      (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A)))) ≫ f) := by
-  have : Flat (Spec.map (CommRingCat.ofHom
-      (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))))) := by
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap A (ProEtale.localizationRing I (1 : A)))) ≫ f) := by
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap A (ProEtale.localizationRing I (1 : A))))) := by
     rw [AlgebraicGeometry.Flat.SpecMap_iff]
     exact RingHom.flat_algebraMap_iff.mpr
-      (IsLocalization.flat (S := _root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))
-        (p := _root_.AlgebraicGeometry.ProEtale.localizationSubmonoid I (1 : A)))
+      (IsLocalization.flat (S := ProEtale.localizationRing I (1 : A))
+        (p := ProEtale.localizationSubmonoid I (1 : A)))
   refine flat_comp_of_flatAt_source _ _ fun p => ?_
   obtain ⟨q, hq, hpq⟩ := localization_point_generizes_closed I p
   exact flatAt_of_specializes f hpq (hf q hq)
@@ -173,14 +175,14 @@ private theorem flat_selectedLocalization_comp
 /-- A finite family of flat quasi-compact morphisms which is jointly surjective on points is an
 fpqc covering. -/
 private theorem mem_fpqcPrecoverage_of_finite_quasiCompact
-    {X : Scheme.{u}} {J : Type v} [Finite J]
-    (V : J → Scheme.{u}) (g : ∀ j, V j ⟶ X)
-    (hqc : ∀ j, QuasiCompact (g j))
-    (hg : ∀ j, Flat (g j)) (hcover : ∀ x, ∃ j y, g j y = x) :
-    Presieve.ofArrows V g ∈ Scheme.fpqcPrecoverage X := by
-  have : ∀ j, QuasiCompact (g j) := hqc
-  refine ⟨?_, (Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mpr ⟨hcover, hg⟩⟩
-  apply (Scheme.presieve₀_mem_qcPrecoverage_iff (E := ⟨J, V, g⟩)).mpr
+    {X : AlgebraicGeometry.Scheme.{u}} {J : Type v} [Finite J]
+    (V : J → AlgebraicGeometry.Scheme.{u}) (g : ∀ j, V j ⟶ X)
+    (hqc : ∀ j, AlgebraicGeometry.QuasiCompact (g j))
+    (hg : ∀ j, AlgebraicGeometry.Flat (g j)) (hcover : ∀ x, ∃ j y, g j y = x) :
+    Presieve.ofArrows V g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X := by
+  have : ∀ j, AlgebraicGeometry.QuasiCompact (g j) := hqc
+  refine ⟨?_, (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mpr ⟨hcover, hg⟩⟩
+  apply (AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff (E := ⟨J, V, g⟩)).mpr
   constructor
   intro W hW
   apply IsCompactOpenCovered.of_finite id
@@ -196,9 +198,9 @@ private theorem mem_fpqcPrecoverage_of_finite_quasiCompact
 
 /-- A compact open of a scheme is the union of finitely many affine opens. -/
 private theorem exists_finite_affine_opens_of_isCompact
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsCompact (U : Set X)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (hU : IsCompact (U : Set X)) :
     ∃ (J : Type u) (_ : Finite J) (V : J → X.Opens),
-      (∀ j, IsAffineOpen (V j)) ∧ (⨆ j, V j) = U := by
+      (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧ (⨆ j, V j) = U := by
   obtain ⟨Vs, hVs, hfinite, hsup⟩ := X.isBasis_affineOpens.exists_finite_of_isCompact hU
   refine ⟨Vs, hfinite.to_subtype, Subtype.val, fun j => hVs j.property, ?_⟩
   simpa only [sSup_eq_iSup, iSup_subtype] using hsup.symm
@@ -208,22 +210,22 @@ whose image covers a closed subset `Z` of `X`, and let the complement of `Z` be 
 opens of `X`. Then `X` has a finite affine fpqc covering each of whose members factors either
 through one of those opens or through `f`. -/
 private theorem exists_affine_fpqcCovering_of_closed_locus
-    {A : Type u} [CommRing A] {X : Scheme.{u}} [IsAffine X]
-    (f : Spec (.of A) ⟶ X) (I : Ideal A) (Z : Set X)
+    {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ X) (I : Ideal A) (Z : Set X)
     (hZ : ∀ x ∈ Z, ∃ q ∈ PrimeSpectrum.zeroLocus (I : Set A), f q = x)
     (hf : ∀ q ∈ PrimeSpectrum.zeroLocus (I : Set A), (f.stalkMap q).hom.Flat)
     (J : Type u) [Finite J] (U : J → X.Opens)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcover : ∀ x ∉ Z, ∃ j, x ∈ U j) :
-    ∃ (K : Type u) (_ : Finite K) (V : K → Scheme.{u}) (g : ∀ k, V k ⟶ X),
-      (∀ k, IsAffine (V k)) ∧
-      (∀ k, (V k).size ≤ max (Spec (.of A)).size X.size) ∧
-      Presieve.ofArrows V g ∈ Scheme.fpqcPrecoverage X ∧
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcover : ∀ x ∉ Z, ∃ j, x ∈ U j) :
+    ∃ (K : Type u) (_ : Finite K) (V : K → AlgebraicGeometry.Scheme.{u}) (g : ∀ k, V k ⟶ X),
+      (∀ k, AlgebraicGeometry.IsAffine (V k)) ∧
+      (∀ k, (AlgebraicGeometry.Scheme.size (V k)) ≤ max (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) (AlgebraicGeometry.Scheme.size X)) ∧
+      Presieve.ofArrows V g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X ∧
       ∀ k, (∃ (j : J) (a : V k ⟶ (U j).toScheme), a ≫ (U j).ι = g k) ∨
-        (∃ b : V k ⟶ Spec (.of A), b ≫ f = g k) := by
-  let L := Spec (.of (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A)))
-  let l : L ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom
-    (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))))
-  let V : Option J → Scheme.{u} := fun k =>
+        (∃ b : V k ⟶ AlgebraicGeometry.Spec (.of A), b ≫ f = g k) := by
+  let L := AlgebraicGeometry.Spec (.of (ProEtale.localizationRing I (1 : A)))
+  let l : L ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+    (algebraMap A (ProEtale.localizationRing I (1 : A))))
+  let V : Option J → AlgebraicGeometry.Scheme.{u} := fun k =>
     match k with
     | none => L
     | some j => (U j).toScheme
@@ -231,12 +233,12 @@ private theorem exists_affine_fpqcCovering_of_closed_locus
     match k with
     | none => l ≫ f
     | some j => (U j).ι
-  have hV : ∀ k, IsAffine (V k) := by
+  have hV : ∀ k, AlgebraicGeometry.IsAffine (V k) := by
     intro k
     cases k with
     | none => dsimp [V, L]; infer_instance
     | some j => exact hU j
-  have hg : ∀ k, Flat (g k) := by
+  have hg : ∀ k, AlgebraicGeometry.Flat (g k) := by
     intro k
     cases k with
     | none => exact flat_selectedLocalization_comp f I hf
@@ -248,18 +250,18 @@ private theorem exists_affine_fpqcCovering_of_closed_locus
       obtain ⟨p, hp⟩ := localization_closed_point_lifts I q hq
       refine ⟨none, p, ?_⟩
       change f (PrimeSpectrum.comap
-        (algebraMap A (_root_.AlgebraicGeometry.ProEtale.localizationRing I (1 : A))) p) = x
+        (algebraMap A (ProEtale.localizationRing I (1 : A))) p) = x
       rw [hp, hqx]
     · obtain ⟨j, hj⟩ := hcover x hx
       exact ⟨some j, ⟨x, hj⟩, rfl⟩
-  let : ∀ k, IsAffine (V k) := hV
-  have hsize : ∀ k, (V k).size ≤ max (Spec (.of A)).size X.size := by
+  let : ∀ k, AlgebraicGeometry.IsAffine (V k) := hV
+  have hsize : ∀ k, (AlgebraicGeometry.Scheme.size (V k)) ≤ max (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) (AlgebraicGeometry.Scheme.size X) := by
     intro k
     cases k with
     | none =>
-      have : IsPreimmersion l := IsPreimmersion.of_isLocalization
-        (_root_.AlgebraicGeometry.ProEtale.localizationSubmonoid I (1 : A))
-      have : QuasiCompact l := inferInstance
+      have : AlgebraicGeometry.IsPreimmersion l := AlgebraicGeometry.IsPreimmersion.of_isLocalization
+        (ProEtale.localizationSubmonoid I (1 : A))
+      have : AlgebraicGeometry.QuasiCompact l := inferInstance
       exact (Scheme.size_le_of_mono_quasiCompact l).trans (le_max_left _ _)
     | some j =>
       exact (Scheme.size_coe_opens_le X (U j)).trans (le_max_right _ _)
@@ -275,16 +277,16 @@ private theorem exists_affine_fpqcCovering_of_closed_locus
 /-- The same conclusion as `exists_affine_fpqcCovering_of_closed_locus` for a morphism out of an
 affine scheme, with the closed locus given inside the source rather than as an ideal. -/
 private theorem exists_affine_fpqcCovering_of_affine_closed_locus
-    {W X : Scheme.{u}} [IsAffine W] [IsAffine X]
+    {W X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine X]
     (f : W ⟶ X) (Z : Set X) (C : Set W) (hC : IsClosed C)
     (hZ : ∀ x ∈ Z, ∃ w ∈ C, f w = x)
     (hf : ∀ w ∈ C, (f.stalkMap w).hom.Flat)
     (J : Type u) [Finite J] (U : J → X.Opens)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcover : ∀ x ∉ Z, ∃ j, x ∈ U j) :
-    ∃ (K : Type u) (_ : Finite K) (V : K → Scheme.{u}) (g : ∀ k, V k ⟶ X),
-      (∀ k, IsAffine (V k)) ∧
-      (∀ k, (V k).size ≤ max W.size X.size) ∧
-      Presieve.ofArrows V g ∈ Scheme.fpqcPrecoverage X ∧
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcover : ∀ x ∉ Z, ∃ j, x ∈ U j) :
+    ∃ (K : Type u) (_ : Finite K) (V : K → AlgebraicGeometry.Scheme.{u}) (g : ∀ k, V k ⟶ X),
+      (∀ k, AlgebraicGeometry.IsAffine (V k)) ∧
+      (∀ k, (AlgebraicGeometry.Scheme.size (V k)) ≤ max (AlgebraicGeometry.Scheme.size W) (AlgebraicGeometry.Scheme.size X)) ∧
+      Presieve.ofArrows V g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X ∧
       ∀ k, (∃ (j : J) (a : V k ⟶ (U j).toScheme), a ≫ (U j).ι = g k) ∨
         (∃ b : V k ⟶ W, b ≫ f = g k) := by
   let e := W.isoSpec
@@ -310,12 +312,12 @@ private theorem exists_affine_fpqcCovering_of_affine_closed_locus
     have hw : e.inv q ∈ C := hI.ge hq
     have hcomp : ((e.inv ≫ f).stalkMap q : _ ⟶ _) =
         f.stalkMap (e.inv q) ≫ e.inv.stalkMap q :=
-      Scheme.Hom.stalkMap_comp e.inv f q
+      AlgebraicGeometry.Scheme.Hom.stalkMap_comp e.inv f q
     rw [hcomp]
-    exact RingHom.Flat.comp (hf _ hw) (Flat.stalkMap e.inv q)
+    exact RingHom.Flat.comp (hf _ hw) (AlgebraicGeometry.Flat.stalkMap e.inv q)
   obtain ⟨K, hK, V, g, hV, hsize, hg, hfactor⟩ :=
     exists_affine_fpqcCovering_of_closed_locus (e.inv ≫ f) I Z hcoverZ hflat J U hU hcover
-  have hsize' : ∀ k, (V k).size ≤ max W.size X.size := by
+  have hsize' : ∀ k, (AlgebraicGeometry.Scheme.size (V k)) ≤ max (AlgebraicGeometry.Scheme.size W) (AlgebraicGeometry.Scheme.size X) := by
     intro k
     rw [Scheme.size_congr e]
     exact hsize k
@@ -325,13 +327,13 @@ private theorem exists_affine_fpqcCovering_of_affine_closed_locus
 /-- A morphism of the big fppf site whose underlying morphism of schemes is flat induces a flat
 morphism of algebraic spaces, by the representable chart criterion of Stacks 03MJ. -/
 private theorem flat_yoneda_map
-    (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+    (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     {U V : BigFppfOver site S hS} (f : U ⟶ V)
-    (hf : Flat ((BigFppfOver.toScheme site S hS).map f)) :
+    (hf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme site S hS).map f)) :
     IsFlat site S hS (yoneda.map f) := by
-  change HoldsOnEveryEtaleChart site S hS (@Flat) (yoneda.map f)
+  change HoldsOnEveryEtaleChart site S hS (@AlgebraicGeometry.Flat) (yoneda.map f)
   rw [holdsOnEveryEtaleChart_iff_representable
-    (B := site) (S := S) (hS := hS) (P := @Flat)
+    (B := site) (S := S) (hS := hS) (P := @AlgebraicGeometry.Flat)
     (hP := Flat.isEtaleLocalOnSourceAndTarget)
     (F := yoneda.obj U) (G := yoneda.obj V)]
   let e := yoneda.preimage (yoneda.obj U).reprW.hom
@@ -348,23 +350,23 @@ private theorem flat_yoneda_map
     Functor.map_isIso _ e
   let : IsIso ((BigFppfOver.toScheme site S hS).map b) :=
     Functor.map_isIso _ b
-  have he : Flat ((BigFppfOver.toScheme site S hS).map e) := inferInstance
-  have hb : Flat ((BigFppfOver.toScheme site S hS).map b) := inferInstance
+  have he : AlgebraicGeometry.Flat ((BigFppfOver.toScheme site S hS).map e) := inferInstance
+  have hb : AlgebraicGeometry.Flat ((BigFppfOver.toScheme site S hS).map b) := inferInstance
   simpa [e, b] using
-    MorphismProperty.comp_mem (@Flat) _ _ (MorphismProperty.comp_mem (@Flat) _ _ he hf) hb
+    MorphismProperty.comp_mem (@AlgebraicGeometry.Flat) _ _ (MorphismProperty.comp_mem (@AlgebraicGeometry.Flat) _ _ he hf) hb
 
 /-- **A family of objects of the big fppf site over `Y` whose underlying family of schemes is
 an fpqc covering represents an fpqc covering of Stacks 03MQ** of the algebraic space
 represented by `Y`. -/
 theorem represented_fpqc_family
-    (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+    (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     {Y : BigFppfOver site S hS}
     (I : Type v) (X : I → BigFppfOver site S hS)
     (f : ∀ i, X i ⟶ Y)
     (hcover : Presieve.ofArrows
       (fun i => (BigFppfOver.toScheme site S hS).obj (X i))
       (fun i => (BigFppfOver.toScheme site S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme site S hS).obj Y)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme site S hS).obj Y)) :
     IsFpqcCovering site S hS (fun i => yoneda.map (f i)) := by
   classical
   let SOver := Y
@@ -379,7 +381,7 @@ theorem represented_fpqc_family
   constructor
   · intro i
     exact flat_yoneda_map site S hS (f i)
-      (((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp hcover.2).2 i)
+      (((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp hcover.2).2 i)
   · intro T h
     let TOver : BigFppfOver site S hS := Tinc.obj T
     let tOver : TOver ⟶ SOver := yoneda.preimage h
@@ -388,29 +390,29 @@ theorem represented_fpqc_family
     let Tsch := TschFunctor.obj T
     let t : Tsch ⟶ Base := OverScheme.map tOver
     have hT : site.Contains Tsch := (TOver.left).property
-    let P (i : I) : Scheme.{u} := pullback (fs i) t
+    let P (i : I) : AlgebraicGeometry.Scheme.{u} := Limits.pullback (fs i) t
     let p₁ (i : I) : P i ⟶ Tsch := pullback.snd (fs i) t
     let p₂ (i : I) : P i ⟶ Xs i := pullback.fst (fs i) t
     have hP (i : I) : site.Contains (P i) := by
-      change (P i).size < site.cutoff
+      change (AlgebraicGeometry.Scheme.size (P i)) < site.cutoff
       exact Scheme.size_pullback_lt (κ := site.cutoff) (fs i) t (hX i) hT
-    have hsiteCover : Presieve.ofArrows P p₁ ∈ Scheme.fpqcPrecoverage Tsch := by
-      let : Precoverage.IsStableUnderBaseChange Scheme.fpqcPrecoverage := inferInstance
+    have hsiteCover : Presieve.ofArrows P p₁ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Tsch := by
+      let : Precoverage.IsStableUnderBaseChange AlgebraicGeometry.Scheme.fpqcPrecoverage := inferInstance
       exact Precoverage.mem_coverings_of_isPullback fs hcover t p₁ p₂
         fun i => (IsPullback.of_hasPullback (fs i) t).flip
-    have : IsAffine Tsch := BigAffineFppf.isAffine_toScheme_obj site S hS T
+    have : AlgebraicGeometry.IsAffine Tsch := BigAffineFppf.isAffine_toScheme_obj site S hS T
     let E : PreZeroHypercover.{v} Tsch := ⟨I, P, p₁⟩
-    let : QuasiCompactCover E := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hsiteCover.1
+    let : AlgebraicGeometry.QuasiCompactCover E := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hsiteCover.1
     obtain ⟨n, idx, V, hVaff, hVcover⟩ :=
-      QuasiCompactCover.exists_isAffineOpen_of_isCompact (𝒰 := E) (U := ⊤)
+      AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact (𝒰 := E) (U := ⊤)
         (isCompact_univ : IsCompact ((⊤ : Tsch.Opens) : Set Tsch))
-    let Z (j : Fin n) : Scheme.{u} := (V j).toScheme
+    let Z (j : Fin n) : AlgebraicGeometry.Scheme.{u} := (V j).toScheme
     let v (j : Fin n) : Z j ⟶ P (idx j) := (V j).ι
     let q (j : Fin n) : Z j ⟶ Tsch := v j ≫ p₁ (idx j)
     have hZ (j : Fin n) : site.Contains (Z j) := by
-      change (Z j).size < site.cutoff
+      change (AlgebraicGeometry.Scheme.size (Z j)) < site.cutoff
       exact Scheme.size_lt_of_isOpenImmersion (v j) (hP (idx j))
-    have hZaffine (j : Fin n) : IsAffine (Z j) := hVaff j
+    have hZaffine (j : Fin n) : AlgebraicGeometry.IsAffine (Z j) := hVaff j
     let qsite (j : Fin n) : site.obj (hZ j) ⟶ TOver.left :=
       site.inclusion.preimage
         (show site.inclusion.obj (site.obj (hZ j)) ⟶ site.inclusion.obj TOver.left from q j)
@@ -446,16 +448,16 @@ theorem represented_fpqc_family
     have hpi (j : J) : Tinc.map (pi j) = lift₂ j.down :=
       Tinc.map_preimage (show Tinc.obj (Paff j) ⟶ Tinc.obj T from lift₂ j.down)
     have hUcover :
-        Presieve.map TschFunctor U.presieve₀ ∈ Scheme.fpqcPrecoverage Tsch := by
-      have hflat : ∀ j : J, Flat (q j.down) := by
+        Presieve.map TschFunctor U.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Tsch := by
+      have hflat : ∀ j : J, AlgebraicGeometry.Flat (q j.down) := by
         intro j
-        have hpflat : Flat (p₁ (idx j.down)) :=
-          ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp hsiteCover.2).2
+        have hpflat : AlgebraicGeometry.Flat (p₁ (idx j.down)) :=
+          ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp hsiteCover.2).2
             (idx j.down)
-        have hvflat : Flat (v j.down) := by
+        have hvflat : AlgebraicGeometry.Flat (v j.down) := by
           dsimp [v, Z]
           infer_instance
-        exact MorphismProperty.comp_mem @Flat _ _ hvflat hpflat
+        exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ hvflat hpflat
       have hsurj : ∀ x : Tsch, ∃ j : J, ∃ y : Z j.down, q j.down y = x := by
         intro x
         have hx : x ∈ ⋃ j : Fin n, p₁ (idx j) '' (V j : Set (P (idx j))) := by
@@ -505,38 +507,38 @@ theorem represented_fpqc_family
 
 /-- Flatness of the germ morphism induced by a morphism of schemes at a point is flatness of the
 morphism of ringed spaces at that point. -/
-theorem flatAt_of_isFlat_germ {A T : Scheme.{u}} (f : A ⟶ T) (a : A)
-    (h : MorphismOfGerms.IsFlat (_root_.AlgebraicGeometry.MorphismOfGerms.ofSchemeHom f a)) :
-    _root_.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom a := by
+theorem flatAt_of_isFlat_germ {A T : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ T) (a : A)
+    (h : MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom f a)) :
+    AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom a := by
   obtain ⟨r, hr, hflat⟩ := h
-  let r₀ : _root_.AlgebraicGeometry.MorphismOfGerms.Representative
+  let r₀ : MorphismOfGerms.Representative
       ⟨A, a⟩ ⟨T, f a⟩ := {
     source := ⊤
     mem_source := by simp
     hom := A.topIso.hom ≫ f
     map_point := rfl
   }
-  have hrr₀ : _root_.AlgebraicGeometry.MorphismOfGerms.mk r =
-      _root_.AlgebraicGeometry.MorphismOfGerms.mk r₀ := hr.trans (by rfl)
+  have hrr₀ : MorphismOfGerms.mk r =
+      MorphismOfGerms.mk r₀ := hr.trans (by rfl)
   obtain ⟨W, haW, hWr, hWr₀, hEq⟩ :=
-    (_root_.AlgebraicGeometry.MorphismOfGerms.mk_eq_mk_iff).mp hrr₀
+    (MorphismOfGerms.mk_eq_mk_iff).mp hrr₀
   let k : W.toScheme ⟶ r.source.toScheme := A.homOfLE hWr
   let j : W.toScheme ⟶ (⊤ : A.Opens).toScheme := A.homOfLE hWr₀
   let w : W.toScheme := ⟨a, haW⟩
   have hwk : k w = ⟨a, r.mem_source⟩ := by
-    simpa [k, w] using (Scheme.homOfLE_apply' hWr a haW)
+    simpa [k, w] using (AlgebraicGeometry.Scheme.homOfLE_apply' hWr a haW)
   have hwj : j w = ⟨a, by simp⟩ := by
-    simpa [j, w] using (Scheme.homOfLE_apply' hWr₀ a haW)
+    simpa [j, w] using (AlgebraicGeometry.Scheme.homOfLE_apply' hWr₀ a haW)
   have hkflat : (k.stalkMap w).hom.Flat := by
-    change _root_.AlgebraicGeometry.IsFlatAt k.toLRSHom.toShHom w
-    exact Flat.stalkMap k w
+    change AlgebraicGeometry.IsFlatAt k.toLRSHom.toShHom w
+    exact AlgebraicGeometry.Flat.stalkMap k w
   have hjbij : Function.Bijective (j.stalkMap w).hom :=
     ConcreteCategory.bijective_of_isIso (j.stalkMap w)
   have hkcomp : ((k ≫ r.hom).stalkMap w).hom.Flat := by
     have hrflat : (r.hom.stalkMap (k w)).hom.Flat := by
       rw [hwk]
       exact hflat
-    have heq := Scheme.Hom.stalkMap_comp k r.hom w
+    have heq := AlgebraicGeometry.Scheme.Hom.stalkMap_comp k r.hom w
     rw [heq]
     change RingHom.Flat ((k.stalkMap w).hom.comp (r.hom.stalkMap (k w)).hom)
     exact RingHom.Flat.comp hrflat hkflat
@@ -545,7 +547,7 @@ theorem flatAt_of_isFlat_germ {A T : Scheme.{u}} (f : A ⟶ T) (a : A)
     rw [hEq] at hleft
     exact hleft
   have hr₀flat : (r₀.hom.stalkMap (j w)).hom.Flat := by
-    have hright := Scheme.Hom.stalkMap_comp j r₀.hom w
+    have hright := AlgebraicGeometry.Scheme.Hom.stalkMap_comp j r₀.hom w
     rw [hright] at hrightFlat
     change RingHom.Flat ((j.stalkMap w).hom.comp (r₀.hom.stalkMap (j w)).hom) at hrightFlat
     exact (RingHom.Flat.comp_iff_of_bijective_left hjbij).mp hrightFlat
@@ -556,7 +558,7 @@ theorem flatAt_of_isFlat_germ {A T : Scheme.{u}} (f : A ⟶ T) (a : A)
   rw [hjp] at hr₀flat
   have hcompFlat :
       ((f.stalkMap (A.topIso.hom p₀) ≫ A.topIso.hom.stalkMap p₀).hom).Flat := by
-    rw [← Scheme.Hom.stalkMap_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     change ((r₀.hom.stalkMap p₀).hom).Flat
     exact hr₀flat
   have hcompRingFlat :
@@ -570,13 +572,13 @@ theorem flatAt_of_isFlat_germ {A T : Scheme.{u}} (f : A ⟶ T) (a : A)
 /-- Flatness of a morphism of algebraic spaces at a point transfers to the stalk map of a pointed
 pair of étale charts for it. -/
 private theorem flatAt_chart_of_factor
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS)
     (W T C : BigFppfOver B S hS)
     (a : yoneda.obj W ⟶ D.Y) (b : yoneda.obj T ⟶ D.X) (h : W ⟶ T)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ D.f)
     (c : C ⟶ W) (r : yoneda.obj C ⟶ (D.Z.preimage D.f).toFunctor)
@@ -638,13 +640,13 @@ private theorem exists_lift_to_preimage_of_comm
 /-- In a formal glueing situation, the morphism of charts induced by an étale chart of `X` and an
 étale chart of `Y ×_X T` has flat stalk map at every point lying over `f⁻¹(Z)`. -/
 private theorem flatAt_on_closed_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS)
     (W T : BigFppfOver B S hS)
     (a : yoneda.obj W ⟶ D.Y) (b : yoneda.obj T ⟶ D.X) (h : W ⟶ T)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ D.f) :
     ∀ w ∈ Set.range ((BigFppfOver.toScheme B S hS).map
@@ -662,22 +664,22 @@ private theorem flatAt_on_closed_chart
 
 /-- Étaleness after every representable base change is stable under base change. -/
 private theorem presheafEtale_of_isPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : F ⟶ G} {b : F ⟶ H} {c : G ⟶ K} {d : H ⟶ K}
     (h : IsPullback a b c d)
-    (hc : (MorphismProperty.inverseImage (@Etale.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c) :
-    (MorphismProperty.inverseImage (@Etale.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b := by
   let G := BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u}) G
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) G
   let : PreservesLimitsOfShape WalkingCospan G := by
     apply comp_preservesLimitsOfShape
   let : P.IsStableUnderBaseChange := ⟨by
     intro X₁ X₂ X₃ Y₁ f₁ f₂ g₁ g₂ hs hg
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u})) (hs.map G) hg⟩
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (hs.map G) hg⟩
   let : P.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback h hc
@@ -685,12 +687,12 @@ private theorem presheafEtale_of_isPullback
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
 private local instance (priority := high) hasPullbacks_presheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 private local instance (priority := high) hasPullback_presheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf B S hS).has_limit _
@@ -699,18 +701,18 @@ private local instance (priority := high) hasPullback_presheaf
 chart of its base change to `Y`, whose composite to `Y` is again étale after every
 representable base change. -/
 private theorem exists_affine_source_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS)
     (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ D.X)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hb : (MorphismProperty.inverseImage (@Etale.{u})
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ (W : BigFppfOver B S hS)
-      (a' : yoneda.obj W ⟶ pullback D.f b),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (a' : yoneda.obj W ⟶ Limits.pullback D.f b),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a' ∧
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
         (a' ≫ pullback.fst D.f b) := by
   have hAlg := isAlgebraicSpace_pullback B S hS D.f b
@@ -719,13 +721,13 @@ private theorem exists_affine_source_chart
   have hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T) := by
     have := hT
     exact isQuasiCompactSpace_yoneda_obj B S hS inferInstance
-  have hqc : IsQuasiCompactSpace B S hS (pullback D.f b) :=
+  have hqc : IsQuasiCompactSpace B S hS (Limits.pullback D.f b) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry b D.f)
       (D.quasiCompact_f (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) hTqc b)
   obtain ⟨W, a', hW, hs, he⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover
       B S hS _ hAlg).mp hqc
-  have ha : (MorphismProperty.inverseImage (@Etale.{u})
+  have ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a' := by
     simpa only [Category.id_comp] using he W (𝟙 _) (presheaf_etale_id B S hS W)
   refine ⟨W, a', hW, hs, presheafEtale_comp B S hS ha ?_⟩
@@ -734,13 +736,13 @@ private theorem exists_affine_source_chart
 /-- An algebraic space over `S` has an fpqc covering by representable presheaves with affine
 underlying schemes which are étale over it. -/
 private theorem exists_affine_etale_fpqc_cover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     ∃ (I : Type u) (T : I → BigFppfOver B S hS)
       (b : ∀ i, yoneda.obj (T i) ⟶ F),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u})
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (b i)) ∧
       IsFpqcCovering B S hS b := by
   classical
@@ -748,7 +750,7 @@ private theorem exists_affine_etale_fpqc_cover
     exists_zariski_cover_affine_etale_atlas B S hS F hF
   choose T a V ha hs he hV hb using H
   let b : ∀ i, yoneda.obj (T i) ⟶ F := fun i => a i ≫ (U i).ι
-  have hbi : ∀ i, (MorphismProperty.inverseImage (@Etale.{u})
+  have hbi : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (b i) := by
     intro i
     apply presheafEtale_comp B S hS (he i)
@@ -783,11 +785,11 @@ private theorem exists_affine_etale_fpqc_cover
 /-- To produce an fpqc covering of `X` refining a given pair of morphisms it suffices to produce
 one over every affine étale chart of `X`: fpqc coverings compose. -/
 private theorem exists_fpqc_refinement_of_affine_charts
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS)
     (H : ∀ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ D.X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      (MorphismProperty.inverseImage (@Etale.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       ∃ (J : Type u) (V : J → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (g : ∀ j, V j ⟶ yoneda.obj T),
@@ -816,8 +818,8 @@ private theorem exists_fpqc_refinement_of_affine_charts
 /-- The complement of the image of a closed immersion of finite presentation into an affine scheme
 is compact, being a retrocompact constructible set. -/
 private theorem isCompact_compl_range_closedImmersion
-    {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y)
-    [_root_.AlgebraicGeometry.IsClosedImmersion f] [LocallyOfFinitePresentation f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [_root_.AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsCompact (Set.range f)ᶜ := by
   have hc : Topology.IsConstructible (Set.range f) := by
     simpa only [Set.image_univ] using
@@ -827,7 +829,7 @@ private theorem isCompact_compl_range_closedImmersion
 /-- A morphism to `X` whose image on points misses a closed subspace factors through the open
 complement of that subspace. -/
 private theorem factorsThrough_openComplement_of_range_disjoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Z : Subfunctor F) (hZ : IsClosedSubspace B S hS Z)
     (T A : BigFppfOver B S hS) (b : yoneda.obj T ⟶ F) (d : A ⟶ T)
@@ -865,11 +867,11 @@ private theorem factorsThrough_openComplement_of_range_disjoint
 /-- The image of the chosen chart of `Y ×_X T` covers the part of the affine chart `T` lying over
 the closed subspace `Z`. -/
 private theorem closed_chart_range_covered
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS)
     (T W : BigFppfOver B S hS) (b : yoneda.obj T ⟶ D.X)
-    (a' : yoneda.obj W ⟶ pullback D.f b)
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u})
+    (a' : yoneda.obj W ⟶ Limits.pullback D.f b)
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a')
     (h : W ⟶ T) (hh : yoneda.map h = a' ≫ pullback.snd D.f b) :
     ∀ x ∈ Set.range ((BigFppfOver.toScheme B S hS).map
@@ -890,12 +892,12 @@ private theorem closed_chart_range_covered
     rw [Category.assoc, Category.assoc, ← Subfunctor.fromPreimage_ι,
       IsIso.inv_hom_id_assoc]
     exact R.w b
-  let t : yoneda.obj ZT ⟶ pullback D.f b := pullback.lift y (yoneda.map i) hy
+  let t : yoneda.obj ZT ⟶ Limits.pullback D.f b := pullback.lift y (yoneda.map i) hy
   let P := hs.1.pullback t
   let p : P ⟶ ZT := hs.1.snd t
   let q : P ⟶ W := yoneda.preimage (hs.1.fst t)
   have hq : yoneda.map q = hs.1.fst t := by simp [q]
-  have hp : Surjective (G.map p) := hs.2 t (hs.1.fst t) p (hs.1.isPullback t)
+  have hp : AlgebraicGeometry.Surjective (G.map p) := hs.2 t (hs.1.fst t) p (hs.1.isPullback t)
   have hpq : q ≫ h = p ≫ i := by
     apply yoneda.map_injective
     rw [Functor.map_comp, Functor.map_comp, hh, hq, ← Category.assoc, hs.1.w t]
@@ -923,7 +925,7 @@ private theorem closed_chart_range_covered
 /-- A factorization of the underlying morphism of schemes through another morphism of the site
 lifts to a factorization in the site. -/
 private theorem exists_overHom_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A W T : BigFppfOver B S hS} (d : A ⟶ T) (h : W ⟶ T)
     (k : (BigFppfOver.toScheme B S hS).obj A ⟶
       (BigFppfOver.toScheme B S hS).obj W)
@@ -948,7 +950,7 @@ private theorem exists_overHom_of_comp
 covering refinement. -/
 @[stacks 0AF1]
 theorem exists_fpqcCovering_refining_openComplement_and_source
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : FormalGlueingSituation B S hS) :
     ∃ (I : Type u)
       (Xi : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -979,9 +981,9 @@ theorem exists_fpqcCovering_refining_openComplement_and_source
   have hsquare : IsPullback z (yoneda.map i) D.Z.ι b :=
     D.closed_Z.2.1.isPullback b
   have hi : _root_.AlgebraicGeometry.IsClosedImmersion (G.map i) := D.closed_Z.2.2 b z i hsquare
-  have hz : (MorphismProperty.inverseImage (@Etale.{u}) G).presheaf z :=
+  have hz : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) G).presheaf z :=
     presheafEtale_of_isPullback B S hS hsquare.flip hb
-  have hfp : LocallyOfFinitePresentation (G.map i) :=
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (G.map i) :=
     D.finitePresentation_Z.1 ZT T z b i hz hb hsquare.w.symm
   let _ := hT
   let _ := hW
@@ -1014,7 +1016,7 @@ theorem exists_fpqcCovering_refining_openComplement_and_source
   let d (k : K) : A k ⟶ T := Over.homMk (sg k)
   have hd (k : K) : G.map (d k) = g k := B.inclusion.map_preimage _
   have hcover' : Presieve.ofArrows (fun k => G.obj (A k)) (fun k => G.map (d k)) ∈
-      Scheme.fpqcPrecoverage (G.obj T) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj T) := by
     simp only [hd]
     exact hg
   refine ⟨K, (fun k => yoneda.obj (A k)), (fun k => yoneda.map (d k)),
@@ -1035,3 +1037,4 @@ theorem exists_fpqcCovering_refining_openComplement_and_source
 end AlgebraicGeometry.Space
 
 end
+end Stacks

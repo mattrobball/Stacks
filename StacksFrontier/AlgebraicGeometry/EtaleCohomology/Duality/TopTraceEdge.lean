@@ -66,7 +66,7 @@ separably closed residue field is a flat `ℤ/N`-module. -/
 def FlatFibres {S : Scheme.{u}} (G : EtaleModules.{u, 0} (ZMod N) S) : Prop :=
   ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ S),
     Module.Flat (ZMod N)
-      ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod N))).obj G)
 
 /-- **Free sheaves have flat fibres**: the fibre of `Λ[P]` is the free module on the fibre of
@@ -75,12 +75,12 @@ theorem flatFibres_free {S : Scheme.{u}} (P : Sheaf S.smallEtaleTopology (Type (
     FlatFibres ((etaleModuleFree (ZMod N) S).obj P) := by
   intro Ω _ _ s
   have : Module.Flat (ZMod N) ((ModuleCat.freeSplit.{u + 1, 0} (ZMod N)).obj
-      ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber (A := Type (u + 1))).obj P)) :=
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber (A := Type (u + 1))).obj P)) :=
     Module.Flat.of_free
-  have h2 : Module.Flat (ZMod N) ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+  have h2 : Module.Flat (ZMod N) ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
       (A := Type (u + 1)) ⋙ ModuleCat.freeSplit.{u + 1, 0} (ZMod N)).obj P) := this
   exact Module.Flat.of_linearEquiv
-    (((((Scheme.pointSmallEtale s).ulift.{u + 1}).freeSheafFiberIso (ZMod N)).app P)).toLinearEquiv
+    ((((CategoryTheory.GrothendieckTopology.Point.freeSheafFiberIso ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))) (ZMod N))).app P)).toLinearEquiv
 
 /-- Flat fibres pass to inverse images. -/
 theorem FlatFibres.inverseImage {S T : Scheme.{u}} (g : T ⟶ S)
@@ -146,7 +146,7 @@ theorem inverseImageSingleIso_hom_naturality {A A' : EtaleModules.{u, 0} (ZMod N
           ((etaleModuleInverseImage.{u, 0} (ZMod N) p).map φ)) :=
   (inverseImageSingleNatIso p).hom.naturality φ
 
-variable (c : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
+variable (c : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
 
 /-- **The action of `c` on a sheaf with flat fibres**, read as a morphism `U F[0] ⟶ U F[2]` of the
 derived category of abelian sheaves. -/

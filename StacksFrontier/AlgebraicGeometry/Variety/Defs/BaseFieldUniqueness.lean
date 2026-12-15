@@ -58,13 +58,15 @@ connectedness of the scheme makes it empty.
 * [Stacks Project, Tag 04MI](https://stacks.math.columbia.edu/tag/04MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A subgroup of a finitely generated commutative group is finitely generated, because such a
 group is a Noetherian `ℤ`-module. -/
@@ -201,41 +203,41 @@ of the integral closure of `k` in them form a finitely generated abelian group.
 
 That closure is a field by Tag 04MI and is integrally closed in the global sections, so the
 scheme is locally of finite type over it and condition (1) of Tag 04L7 holds for it. -/
-private theorem fg_units_quotient_integralClosure (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [ConnectedSpace X] [IsReduced X]
+private theorem fg_units_quotient_integralClosure (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [ConnectedSpace X] [AlgebraicGeometry.IsReduced X]
     [CompactSpace X] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
       ((integralClosure k Γ(X, ⊤)).toSubring.subtype).toMonoidHom).range) := by
-  let fk := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let fk := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
   let _ : Algebra k Γ(X, ⊤) := fk.toAlgebra
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : NoetherianSpace X := noetherianSpace_of_isLocallyNoetherianSpace X
     (isLocallyNoetherianSpace_of_isLocallyNoetherian X)
   let A : Subalgebra k Γ(X, ⊤) := integralClosure k Γ(X, ⊤)
   let _ : Field ↥A := (integralClosure_globalSections_isField k X f).toField
   let φ : ↥A →+* Γ(X, ⊤) := A.val
-  let g : X ⟶ Spec (.of ↥A) :=
-    ΓSpec.adjunction.homEquiv X (Opposite.op (.of ↥A)) (CommRingCat.ofHom φ).op
-  have hg : (Scheme.ΓSpecIso (.of ↥A)).inv ≫ g.appTop = CommRingCat.ofHom φ :=
-    ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (CommRingCat.ofHom φ)
-  have hmap : ((Scheme.ΓSpecIso (.of ↥A)).inv ≫ g.appTop).hom = φ :=
+  let g : X ⟶ AlgebraicGeometry.Spec (.of ↥A) :=
+    AlgebraicGeometry.ΓSpec.adjunction.homEquiv X (Opposite.op (.of ↥A)) (CommRingCat.ofHom φ).op
+  have hg : (AlgebraicGeometry.Scheme.ΓSpecIso (.of ↥A)).inv ≫ g.appTop = CommRingCat.ofHom φ :=
+    AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (CommRingCat.ofHom φ)
+  have hmap : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of ↥A)).inv ≫ g.appTop).hom = φ :=
     congrArg CommRingCat.Hom.hom hg
-  let q : Spec (.of ↥A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k ↥A))
+  let q : AlgebraicGeometry.Spec (.of ↥A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ↥A))
   have hfactor : g ≫ q = f := by
     apply AlgebraicGeometry.ext_to_Spec
-    change (Scheme.ΓSpecIso (.of k)).inv ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap k ↥A))).appTop ≫ g.appTop = _
-    rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ↥A))).appTop ≫ g.appTop = _
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (algebraMap k ↥A)), Category.assoc, hg]
     change CommRingCat.ofHom (φ.comp (algebraMap k ↥A)) =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
     apply CommRingCat.Hom.ext
     ext x
     change (algebraMap k Γ(X, ⊤)) x = fk x
     rfl
-  have : LocallyOfFiniteType (g ≫ q) := hfactor ▸ (inferInstance : LocallyOfFiniteType f)
-  have : LocallyOfFiniteType g := locallyOfFiniteType_of_comp g q
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ q) := hfactor ▸ (inferInstance : AlgebraicGeometry.LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_comp g q
   let _ : Algebra ↥A Γ(X, ⊤) := φ.toAlgebra
   have hclosed : integralClosure ↥A Γ(X, ⊤) = ⊥ := by
     change integralClosure ↥(integralClosure k Γ(X, ⊤)) Γ(X, ⊤) = ⊥
@@ -251,14 +253,14 @@ private theorem fg_units_quotient_integralClosure (k : Type u) [Field k] (X : Sc
 /-- In a locally Noetherian space every point has a quasi-compact connected open neighbourhood:
 a Noetherian neighbourhood has finitely many connected components, so the one containing the point
 is open, and it is quasi-compact because the neighbourhood is Noetherian. -/
-private theorem exists_isCompact_isConnected_opens_mem (Y : Scheme.{u})
-    (hY : IsLocallyNoetherianSpace Y) (y : Y) :
+private theorem exists_isCompact_isConnected_opens_mem (Y : AlgebraicGeometry.Scheme.{u})
+    (hY : TopologicalSpace.IsLocallyNoetherianSpace Y) (y : Y) :
     ∃ V : Y.Opens, y ∈ V ∧ IsCompact (V : Set Y) ∧ _root_.IsConnected (V : Set Y) := by
   obtain ⟨W, hWopen, hyW, hWnoeth⟩ := hY y
   have : NoetherianSpace W := hWnoeth
-  have : Finite (ConnectedComponents W) := NoetherianSpace.finite_connectedComponents W
+  have : Finite (ConnectedComponents W) := TopologicalSpace.NoetherianSpace.finite_connectedComponents W
   have hC : IsClopen (connectedComponent (⟨y, hyW⟩ : W)) :=
-    isClopen_connectedComponent_of_finite_connectedComponents _
+    TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents _
   have hmem : y ∈ Subtype.val '' connectedComponent (⟨y, hyW⟩ : W) :=
     ⟨⟨y, hyW⟩, mem_connectedComponent, rfl⟩
   refine ⟨(⟨Subtype.val '' connectedComponent (⟨y, hyW⟩ : W), ?_⟩ : Y.Opens), hmem, ?_, ?_⟩
@@ -269,11 +271,11 @@ private theorem exists_isCompact_isConnected_opens_mem (Y : Scheme.{u})
 
 /-- The structure map on the global sections of an open subscheme is the restriction of the
 structure map of the ambient scheme. -/
-private theorem appTop_opens_structureMap {k : Type u} [CommRing k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (V : X.Opens) :
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (V.ι ≫ f).appTop).hom
-      = V.ι.appTop.hom.comp ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  simp only [Scheme.Hom.comp_appTop]
+private theorem appTop_opens_structureMap {k : Type u} [CommRing k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (V : X.Opens) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (V.ι ≫ f).appTop).hom
+      = V.ι.appTop.hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- A polynomial with coefficients in `R` evaluated at an element integral over `R` is again
@@ -296,14 +298,14 @@ of the intersection are finitely generated, so the first closure is finite — i
 integral — over the intersection by the Hilbert Nullstellensatz.  The second closure is
 integrally closed in the global sections, so it absorbs the first. -/
 private theorem isIntegralElem_of_isIntegralElem_of_compactSpace
-    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : Scheme.{u})
-    (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [IsReduced X] [ConnectedSpace X]
+    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : AlgebraicGeometry.Scheme.{u})
+    (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.IsReduced X] [ConnectedSpace X]
     [CompactSpace X] (s : Γ(X, ⊤))
-    (hs : ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
-    ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
-  let _ : Algebra k₁ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
-  let _ : Algebra k₂ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
+    (hs : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
+  let _ : Algebra k₁ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
+  let _ : Algebra k₂ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
   let S₁ : Subring Γ(X, ⊤) := (integralClosure k₁ Γ(X, ⊤)).toSubring
   let S₂ : Subring Γ(X, ⊤) := (integralClosure k₂ Γ(X, ⊤)).toSubring
   have hS₁ : IsField ↥S₁ := integralClosure_globalSections_isField k₁ X a
@@ -335,7 +337,7 @@ private theorem isIntegralElem_of_isIntegralElem_of_compactSpace
 /-- A global section of a connected reduced scheme which near every point restricts either to zero
 or to a unit, and which restricts to zero on some nonempty open, is zero: its nonvanishing locus
 is then clopen and misses a point. -/
-private theorem eq_zero_of_forall_locally_eq_zero_or_isUnit {X : Scheme.{u}} [IsReduced X]
+private theorem eq_zero_of_forall_locally_eq_zero_or_isUnit {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     [ConnectedSpace X] (q : Γ(X, ⊤))
     (hloc : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
       (V.ι.appTop.hom q = 0 ∨ IsUnit (V.ι.appTop.hom q)))
@@ -344,13 +346,13 @@ private theorem eq_zero_of_forall_locally_eq_zero_or_isUnit {X : Scheme.{u}} [Is
   have hzero : ∀ V : X.Opens, V.ι.appTop.hom q = 0 → ∀ x ∈ V, x ∉ X.basicOpen q := by
     intro V hV x hxV hx
     have hpre := V.ι.preimage_basicOpen_top q
-    rw [hV, Scheme.basicOpen_zero] at hpre
+    rw [hV, AlgebraicGeometry.Scheme.basicOpen_zero] at hpre
     have hxmem : (⟨x, hxV⟩ : V.toScheme) ∈ V.ι ⁻¹ᵁ X.basicOpen q := hx
     rwa [hpre] at hxmem
   have hunit : ∀ V : X.Opens, IsUnit (V.ι.appTop.hom q) → ∀ x ∈ V, x ∈ X.basicOpen q := by
     intro V hV x hxV
     have hpre := V.ι.preimage_basicOpen_top q
-    rw [Scheme.basicOpen_of_isUnit _ hV] at hpre
+    rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hV] at hpre
     have hxmem : (⟨x, hxV⟩ : V.toScheme) ∈ V.ι ⁻¹ᵁ X.basicOpen q := by
       rw [hpre]
       trivial
@@ -372,14 +374,14 @@ private theorem eq_zero_of_forall_locally_eq_zero_or_isUnit {X : Scheme.{u}} [Is
       rw [huniv]
       trivial
     exact hzero U hU x₀ hx₀ hmemset
-  exact (basicOpen_eq_bot_iff q).mp hbot
+  exact (AlgebraicGeometry.basicOpen_eq_bot_iff q).mp hbot
 
 /-- Evaluating a polynomial over the base field at a global section commutes with restriction to
 an open subscheme. -/
-private theorem appTop_opens_eval₂ {k : Type u} [CommRing k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (V : X.Opens) (s : Γ(X, ⊤)) (P : Polynomial k) :
-    V.ι.appTop.hom (Polynomial.eval₂ ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom s P) =
-      Polynomial.eval₂ ((Scheme.ΓSpecIso (.of k)).inv ≫ (V.ι ≫ f).appTop).hom
+private theorem appTop_opens_eval₂ {k : Type u} [CommRing k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (V : X.Opens) (s : Γ(X, ⊤)) (P : Polynomial k) :
+    V.ι.appTop.hom (Polynomial.eval₂ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom s P) =
+      Polynomial.eval₂ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (V.ι ≫ f).appTop).hom
         (V.ι.appTop.hom s) P := by
   rw [appTop_opens_structureMap]
   exact Polynomial.hom_eval₂ P _ V.ι.appTop.hom s
@@ -387,13 +389,13 @@ private theorem appTop_opens_eval₂ {k : Type u} [CommRing k] {X : Scheme.{u}}
 /-- A global section integral over `k₁` restricts, on a quasi-compact connected open, to a section
 integral over `k₂`, by the quasi-compact case. -/
 private theorem isIntegralElem_restrict
-    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : Scheme.{u})
-    (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [IsReduced X]
+    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : AlgebraicGeometry.Scheme.{u})
+    (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.IsReduced X]
     (V : X.Opens) (hVc : IsCompact (V : Set X)) (hVconn : _root_.IsConnected (V : Set X))
     (s : Γ(X, ⊤))
-    (hs : ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
-    ((Scheme.ΓSpecIso (.of k₂)).inv ≫ (V.ι ≫ b).appTop).hom.IsIntegralElem
+    (hs : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ (V.ι ≫ b).appTop).hom.IsIntegralElem
       (V.ι.appTop.hom s) := by
   let _ : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hVc
   let _ : ConnectedSpace V.toScheme := isConnected_iff_connectedSpace.mp hVconn
@@ -407,29 +409,29 @@ section integral over `k₁` is either zero or a unit: by the quasi-compact case
 integral over `k₂` there, so the value lies in the integral closure of `k₂`, a field by Tag
 04MI. -/
 private theorem eval₂_restrict_eq_zero_or_isUnit
-    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : Scheme.{u})
-    (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [IsReduced X]
+    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : AlgebraicGeometry.Scheme.{u})
+    (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.IsReduced X]
     (V : X.Opens) (hVc : IsCompact (V : Set X)) (hVconn : _root_.IsConnected (V : Set X))
     (s : Γ(X, ⊤))
-    (hs : ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s)
+    (hs : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s)
     (P : Polynomial k₂) :
     V.ι.appTop.hom
-        (Polynomial.eval₂ ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P) = 0 ∨
+        (Polynomial.eval₂ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P) = 0 ∨
       IsUnit (V.ι.appTop.hom
-        (Polynomial.eval₂ ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P)) := by
+        (Polynomial.eval₂ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P)) := by
   classical
   let _ : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hVc
   let _ : ConnectedSpace V.toScheme := isConnected_iff_connectedSpace.mp hVconn
   have hsV := isIntegralElem_restrict k₁ k₂ X a b V hVc hVconn s hs
   let _ : Algebra k₂ Γ(V.toScheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k₂)).inv ≫ (V.ι ≫ b).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ (V.ι ≫ b).appTop).hom.toAlgebra
   let Sv : Subring Γ(V.toScheme, ⊤) := (integralClosure k₂ Γ(V.toScheme, ⊤)).toSubring
   have hfield : IsField ↥Sv :=
     integralClosure_globalSections_isField k₂ V.toScheme (V.ι ≫ b)
   let _ : Field ↥Sv := hfield.toField
   have hmemSv : V.ι.appTop.hom
-      (Polynomial.eval₂ ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P) ∈ Sv := by
+      (Polynomial.eval₂ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom s P) ∈ Sv := by
     rw [appTop_opens_eval₂]
     exact eval₂_mem_integralClosure _ hsV P
   by_cases hz : (⟨_, hmemSv⟩ : ↥Sv) = 0
@@ -443,15 +445,15 @@ A monic polynomial over `k₂` killing the section on one quasi-compact connecte
 the quasi-compact case — kills it everywhere: near every point its value is zero or a unit, so the
 nonvanishing locus of that value is clopen, and connectedness makes it empty. -/
 private theorem isIntegralElem_of_isIntegralElem
-    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : Scheme.{u})
-    (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [IsReduced X] [ConnectedSpace X]
+    (k₁ k₂ : Type u) [Field k₁] [Field k₂] (X : AlgebraicGeometry.Scheme.{u})
+    (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.IsReduced X] [ConnectedSpace X]
     (s : Γ(X, ⊤))
-    (hs : ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
-    ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
+    (hs : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.IsIntegralElem s) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.IsIntegralElem s := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian a
-  have hlocn : IsLocallyNoetherianSpace X := isLocallyNoetherianSpace_of_isLocallyNoetherian X
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian a
+  have hlocn : TopologicalSpace.IsLocallyNoetherianSpace X := isLocallyNoetherianSpace_of_isLocallyNoetherian X
   obtain ⟨V₀, hx₀V₀, hV₀c, hV₀conn⟩ :=
     exists_isCompact_isConnected_opens_mem X hlocn (Classical.arbitrary X)
   obtain ⟨P, hPmonic, hPeval⟩ := isIntegralElem_restrict k₁ k₂ X a b V₀ hV₀c hV₀conn s hs
@@ -476,16 +478,17 @@ globally, since its value is everywhere locally zero or a unit — the closures 
 04MI — so its nonvanishing locus is clopen and `X` is connected. -/
 @[stacks 04MK]
 theorem integralClosure_baseField_toSubring_eq (k₁ k₂ : Type u) [Field k₁] [Field k₂]
-    (X : Scheme.{u}) (a : X ⟶ Spec (.of k₁)) (b : X ⟶ Spec (.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [IsReduced X] [ConnectedSpace X] :
-    letI : Algebra k₁ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
-    letI : Algebra k₂ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
+    (X : AlgebraicGeometry.Scheme.{u}) (a : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (b : X ⟶ AlgebraicGeometry.Spec (.of k₂))
+    [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyOfFiniteType b] [AlgebraicGeometry.IsReduced X] [ConnectedSpace X] :
+    letI : Algebra k₁ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
+    letI : Algebra k₂ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
     (integralClosure k₁ Γ(X, ⊤)).toSubring = (integralClosure k₂ Γ(X, ⊤)).toSubring := by
-  let _ : Algebra k₁ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
-  let _ : Algebra k₂ Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
+  let _ : Algebra k₁ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₁)).inv ≫ a.appTop).hom.toAlgebra
+  let _ : Algebra k₂ Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k₂)).inv ≫ b.appTop).hom.toAlgebra
   exact le_antisymm (fun x hx => isIntegralElem_of_isIntegralElem k₁ k₂ X a b x hx)
     (fun x hx => isIntegralElem_of_isIntegralElem k₂ k₁ X b a x hx)
 
 end AlgebraicGeometry
 
 end
+end Stacks

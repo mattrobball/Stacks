@@ -35,6 +35,7 @@ along an isomorphism of algebraic spaces.
   isomorphism of algebraic spaces.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullbackEquivalenceOfIso_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -71,8 +73,8 @@ theorem isZero_mapDerivedCategory_etaleModulePullback_iff {X Y : AlgebraicSpaces
         ((DerivedCategory.homologyFunctor _ n).obj E)) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun n => ⟨fun h => h.of_iso ?_, fun h => h.of_iso ?_⟩
-  · exact (((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryHomologyIso n).app E).symm
-  · exact ((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryHomologyIso n).app E
+  · exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS f hf) n)).app E).symm
+  · exact ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS f hf) n)).app E
 
 /-- Étale pullback along the two sides of a commutative square of étale morphisms agree. -/
 def etaleModulePullbackSquareIso {X Y Y' Z : AlgebraicSpaces B S hS} {a : X ⟶ Y} {b : Y ⟶ Z}
@@ -98,7 +100,7 @@ private theorem isZero_mapDerivedCategory_etaleModulePullback_comp_of_square
   intro n
   exact IsZero.of_iso ((etaleModulePullback.{u, u} B S hS c hc).map_isZero (hE n))
     (((etaleModulePullback.{u, u} B S hS a ha).mapIso
-      (((etaleModulePullback.{u, u} B S hS b hb).mapDerivedCategoryHomologyIso n).app E)) ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS b hb) n)).app E)) ≪≫
       (etaleModulePullbackSquareIso B S hS ha hb hc hd h).app
         ((DerivedCategory.homologyFunctor _ n).obj E))
 
@@ -167,7 +169,7 @@ theorem exists_supportedGenerator_of_iso {W V Y' Y : AlgebraicSpaces B S hS} (r 
     have hΦE : Φ.functor.obj E = E' := rfl
     have hE' : qcohDerivedProp B S hS W E' := fun n =>
       SheafOfModules.IsQuasicoherentOnSite.of_iso
-        (((etaleModulePullback.{u, u} B S hS r.hom hr).mapDerivedCategoryHomologyIso n).app E).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS r.hom hr) n)).app E).symm
         (isQuasicoherentOnSite_etaleModulePullback B S hS r.hom hr _ (hE n))
     have hE'Y := isZero_mapDerivedCategory_etaleModulePullback_comp_of_square B S hS hi' hr hs hi
       hsq'' E hEY
@@ -184,21 +186,21 @@ theorem exists_supportedGenerator_of_iso {W V Y' Y : AlgebraicSpaces B S hS} (r 
         simpa only [Functor.FullyFaithful.map_preimage, Functor.map_zero] using
           congrArg Φ.functor.map
             (hEK n (Φ.fullyFaithfulFunctor.preimage (α.inv ≫ g ≫ eqToHom hΦE.symm)))
-      exact eq_zero_of_iso_comp_comp_iso_eq_zero α.symm g (eqToIso hΦE.symm) hz
+      exact CategoryTheory.Limits.eq_zero_of_iso_comp_comp_iso_eq_zero α.symm g (eqToIso hΦE.symm) hz
     exact IsZero.of_iso (Φ.inverse.map_isZero (hΦE ▸ hK'gen E' hE' hE'Y hE'K)) (Φ.unitIso.app E)
 
 /-- **The object of the big fppf site with scheme `Spec Γ(T)`.** An object `T` of the big fppf
 site with affine underlying scheme is isomorphic to the object whose underlying scheme is
 literally `Spec Γ(T, 𝒪_T)`. -/
 theorem exists_iso_mk_spec (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (CommRingCat.of A)))
-      (p : Spec (CommRingCat.of A) ⟶ S), Nonempty (T ≅ BigFppfOver.mk B S hS hA p) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+      (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S), Nonempty (T ≅ BigFppfOver.mk B S hS hA p) := by
   let X := (BigFppfOver.toScheme B S hS).obj T
-  let e : X ≅ Spec (CommRingCat.of Γ(X, ⊤)) := X.isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of Γ(X, ⊤))) :=
+  let e : X ≅ AlgebraicGeometry.Spec (CommRingCat.of Γ(X, ⊤)) := X.isoSpec
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, ⊤))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) T.left.property
-  let p : Spec (CommRingCat.of Γ(X, ⊤)) ⟶ S := e.inv ≫ B.inclusion.map T.hom
+  let p : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, ⊤)) ⟶ S := e.inv ≫ B.inclusion.map T.hom
   refine ⟨Γ(X, ⊤), inferInstance, hA, p, ⟨?_⟩⟩
   let f : T ⟶ BigFppfOver.mk B S hS hA p :=
     BigFppfOver.homMk B S hS hA p e.hom (by simp [p])
@@ -259,7 +261,7 @@ theorem exists_isPerfect_isZero_restrict_generator_of_isAffineSpace {V Y : Algeb
   have hj : IsEtale B S hS (representedSpaceMap B S hS j).hom :=
     isEtale_of_presheaf_etale B S hS
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) j).2 inferInstance)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) j).2 inferInstance)
   -- The image of `T'` is a quasi-compact open `⋃ D(f_i)` of `Spec A`.
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T') :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS (IsQuasiCompactSpace.of_iso B S hS hY
@@ -272,7 +274,7 @@ theorem exists_isPerfect_isZero_restrict_generator_of_isAffineSpace {V Y : Algeb
   obtain ⟨r', f, hf⟩ := Stacks.Duality.Supported.exists_coe_openComplement_eq_compl
     (A := A) (Set.range ((BigFppfOver.toScheme B S hS).map j).base)ᶜ hopen.isClosed_compl hcpt
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map j).base =
-      (Stacks.Koszul.Truncation.openComplement f : Set (Spec (CommRingCat.of A))) := by
+      (Stacks.Koszul.Truncation.openComplement f : Set (AlgebraicGeometry.Spec (CommRingCat.of A))) := by
     rw [hf, compl_compl]
     rfl
   exact exists_supportedGenerator_of_iso B S hS r s (representedSpaceMap B S hS j) i hj _ hsq
@@ -284,3 +286,4 @@ theorem exists_isPerfect_isZero_restrict_generator_of_isAffineSpace {V Y : Algeb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

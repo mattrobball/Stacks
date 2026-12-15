@@ -22,15 +22,17 @@ let `U ⊆ X` be a quasi-compact open subspace.  Tag 086C asserts that if `b : X
 * [Stacks Project, Tag 0860](https://stacks.math.columbia.edu/tag/0860)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X X' X'' : AlgebraicSpaces B S hS}
 
 /-- Let `S` be a scheme, let `X` be a quasi-compact and quasi-separated algebraic space over `S`
@@ -46,7 +48,7 @@ needed and is omitted. -/
 @[stacks 086C]
 theorem isAdmissibleBlowup_comp_of_isQuasiCompactSpace
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U : OpenSubspaces B S hS X.obj) {b : X' ⟶ X} {c : X'' ⟶ X'}
     (hb : IsAdmissibleBlowup B S hS U b)
@@ -59,3 +61,4 @@ theorem isAdmissibleBlowup_comp_of_isQuasiCompactSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

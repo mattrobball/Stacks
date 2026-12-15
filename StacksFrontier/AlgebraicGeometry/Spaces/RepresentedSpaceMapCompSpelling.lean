@@ -15,13 +15,15 @@ the equality once, so that it is rewritten rather than unified inside larger ter
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite of represented morphisms, with the category structure of `AlgebraicSpaces`, is the
 composite with the category structure of the full subcategory. -/
@@ -49,3 +51,4 @@ theorem representedSpaceMap_comp_eq_of_comp_eq {V W W' Z : BigFppfOver B S hS} {
         (representedSpaceMap_comp B S hS c d)).symm)
 
 end AlgebraicGeometry.Space
+end Stacks

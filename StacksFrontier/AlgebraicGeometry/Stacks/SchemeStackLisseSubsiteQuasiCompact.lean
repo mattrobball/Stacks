@@ -34,21 +34,23 @@ Stacks 07B3 (1).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The lisse-étale site of the stack of a scheme `U` has a terminal object**, the identity
 of `U`: it is terminal in `(Sch/U)` and it is a smooth object. -/
 noncomputable def isTerminalSmoothObjectSchemeStackId :
     IsTerminal (⟨Over.mk (𝟙 U), smoothObject_schemeStack_id.{u, w} B S hS U⟩ :
       (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).FullSubcategory) :=
-  (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).isTerminalFullSubcategory
-    Over.mkIdTerminal _
+  (CategoryTheory.ObjectProperty.isTerminalFullSubcategory (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U))
+    Over.mkIdTerminal _)
 
 namespace LisseEtale
 
@@ -56,7 +58,7 @@ namespace LisseEtale
 smooth. -/
 private theorem smooth_map_hom_of_smoothObject
     (x : (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).FullSubcategory) :
-    Smooth ((BigFppfOver.toScheme B S hS).map x.obj.hom) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map x.obj.hom) :=
   (smoothObject_schemeStack_iff.{u, w} B S hS U x.obj).1 x.property
 
 /-- **The terminal object `U/U` of the lisse-étale site of the stack of a quasi-compact scheme
@@ -67,20 +69,20 @@ quasi-compactness descends to the lisse-étale site along the inclusion, which i
 continuous and cocontinuous (Stacks 0788 (1)). -/
 theorem isQuasiCompactObject_schemeStack_id
     (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) :
-    (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U)).IsQuasiCompactObject
-      ⟨Over.mk (𝟙 U), smoothObject_schemeStack_id.{u, w} B S hS U⟩ := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U))
+      ⟨Over.mk (𝟙 U), smoothObject_schemeStack_id.{u, w} B S hS U⟩) := by
   have := isContinuous_inclusion'.{u, w} B S hS (schemeStack.{u, w} B S hS U)
   have := isCocontinuous_inclusion'.{u, w} B S hS (schemeStack.{u, w} B S hS U)
-  refine (smoothObject.{u, w} B S hS
-    (schemeStack.{u, w} B S hS U)).ι.isQuasiCompactObject_of_isCocontinuous
+  refine (CategoryTheory.Functor.isQuasiCompactObject_of_isCocontinuous (smoothObject.{u, w} B S hS
+    (schemeStack.{u, w} B S hS U)).ι)
     (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U))
     (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
     (CoverPreserving.of_isContinuous _ _ _) _ ?_
-  change (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p
-    (etaleTopology B)).IsQuasiCompactObject (Over.mk (𝟙 U))
+  change (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p
+    (etaleTopology B)) (Over.mk (𝟙 U)))
   rw [associatedTopology_schemeStack]
-  exact GrothendieckTopology.isQuasiCompactObject_over _ (Over.mk (𝟙 U))
-    (GrothendieckTopology.isQuasiCompactObject_over _ U
+  exact CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ (Over.mk (𝟙 U))
+    (CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ U
       (B.isQuasiCompactObject_etaleTopology_of_compactSpace U.left hU))
 
 /-- **Every object of the lisse-étale site of the stack of a scheme is covered by objects with
@@ -92,7 +94,7 @@ theorem generate_isAffine_mem_inclusionTopology_schemeStack
     (x : (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).FullSubcategory) :
     Sieve.generate (fun (Z : (smoothObject.{u, w} B S hS
         (schemeStack.{u, w} B S hS U)).FullSubcategory) (_ : Z ⟶ x) =>
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) ∈
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) ∈
         inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U) x := by
   have := isCocontinuous_inclusion'.{u, w} B S hS (schemeStack.{u, w} B S hS U)
   choose Vi ui hu hrange hVaff using
@@ -105,7 +107,7 @@ theorem generate_isAffine_mem_inclusionTopology_schemeStack
       hu V
     have hx := smooth_map_hom_of_smoothObject.{u, w} B S hS U x
     rw [smoothObject_schemeStack_iff]
-    change Smooth ((BigFppfOver.toScheme B S hS).map (ui V ≫ x'.hom))
+    change AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (ui V ≫ x'.hom))
     rw [Functor.map_comp]
     infer_instance
   have hR' : Sieve.ofArrows W w ∈ (((etaleTopology B).over (B.obj hS)).over U) x' := by
@@ -115,12 +117,12 @@ theorem generate_isAffine_mem_inclusionTopology_schemeStack
     rw [etaleTopology_eq_comap]
     apply Precoverage.generate_mem_toGrothendieck
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun V => ?_⟩
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun V => ?_⟩
     swap
     · have : _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (ui V).left) := hu V
       infer_instance
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj x'.left).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨V, hV⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     refine ⟨V, ?_⟩
     change y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ui V))
@@ -142,21 +144,21 @@ flat.** The structure sheaf of the lisse-étale site is `Z ↦ Γ(Z)` (Stacks 07
 map `Z ⟶ U/U` lies over the structure morphism of `Z`, which is smooth (Stacks 0787), hence
 flat, and a flat morphism of affine schemes induces a flat map on global functions. -/
 theorem flat_structureSheaf_map_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (Z : (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).FullSubcategory)
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) :
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) :
     ((ringedTopos'.{u, w} B S hS (schemeStack.{u, w} B S hS U)).O.obj.map
       ((isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U).from Z).op).hom.Flat := by
   have hsmooth := smooth_map_hom_of_smoothObject.{u, w} B S hS U Z
   have hleft : ((isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U).from Z).hom.left =
       Z.obj.hom := by
     simpa using Over.w ((isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U).from Z).hom
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     ((isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U).from Z).hom.left).op).hom.Flat
-  rw [hleft, Scheme.Γ_map_op]
+  rw [hleft, AlgebraicGeometry.Scheme.Γ_map_op]
   have := hU
   have := hZ
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)
     (f := (BigFppfOver.toScheme B S hS).map Z.obj.hom)).1 inferInstance
 
 section FreeResolution
@@ -195,20 +197,20 @@ and `H` is a sheaf of modules on the lisse-étale site of `(Sch/U)_{fppf}` with 
 presentation (Stacks 03DE), there are a bounded above complex `F` whose terms are direct sums of
 copies of the structure sheaf and a quasi-isomorphism `F ⟶ H[0]`. -/
 theorem exists_quasiIso_isFree_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (H : SheafOfModules.{u} (Stacks.TensorByBaseModule.ringSheaf
       (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U))
       (ringedTopos'.{u, w} B S hS (schemeStack.{u, w} B S hS U)).O))
-    (hH : H.IsPresentedByGlobalSections) :
+    (hH : (SheafOfModules.IsPresentedByGlobalSections H)) :
     ∃ (F : CochainComplex (SheafOfModules.{u} (Stacks.TensorByBaseModule.ringSheaf
         (inclusionTopology.{u, w} B S hS (schemeStack.{u, w} B S hS U))
         (ringedTopos'.{u, w} B S hS (schemeStack.{u, w} B S hS U)).O)) ℤ)
       (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H),
-      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (F.X n).IsFree :=
+      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (SheafOfModules.IsFree (F.X n)) :=
   Stacks.TerminalFreeResolution.exists_quasiIso_isFree_of_isPresentedByGlobalSections
     (ringedTopos'.{u, w} B S hS (schemeStack.{u, w} B S hS U)).O
     (isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U)
-    (fun Z => IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
+    (fun Z => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
     (generate_isAffine_mem_inclusionTopology_schemeStack.{u, w} B S hS U)
     (fun Z hZ => flat_structureSheaf_map_schemeStack.{u, w} B S hS U hU Z hZ)
     (isQuasiCompactObject_schemeStack_id.{u, w} B S hS U (by
@@ -220,3 +222,4 @@ end FreeResolution
 end LisseEtale
 
 end AlgebraicGeometry.Stack
+end Stacks

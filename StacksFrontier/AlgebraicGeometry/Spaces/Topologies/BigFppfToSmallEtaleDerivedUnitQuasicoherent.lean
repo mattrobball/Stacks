@@ -38,6 +38,7 @@ underived unit) followed by `Rπ_{X,*}` of the first map
 * `AlgebraicGeometry.BigFppfSpaceSite.isIso_derivedUnits_of_quasicoherent`: **Stacks 0DGR**.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtale_has
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 open Stacks.Cohomology.DerivedPullbackCompositionOnTopoi
@@ -89,11 +90,11 @@ theorem isIso_derivedUnits_of_kFlatModel
       ∀ K : DerivedCategory (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O)),
-      (∀ q, ((DerivedCategory.homologyFunctor _ q).obj K).IsQuasicoherentOnSite) →
+      (∀ q, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj K))) →
       ∃ C : CochainComplex (SheafOfModules.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O)) ℤ,
-        (∀ n, (C.X n).IsQuasicoherentOnSite) ∧
+        (∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))) ∧
         (letI := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u + 1, u + 1, u + 1, u + 1,
             u + 1} (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O;
           @CochainComplex.KFlatBifunctor.KFlat
@@ -120,7 +121,7 @@ theorem isIso_derivedUnits_of_kFlatModel
     (X : T.Spaces)
     (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h X)).O)))
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherentOnSite) :
+    (hK : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj K))) :
     IsIso ((derivedAdjunction (epsilonHom T E h X)
         (fppfToBigEtaleRingedHom T E h X).isMorphismOfSites).unit.app
           ((derivedPullback (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
@@ -184,7 +185,7 @@ theorem isIso_derivedUnits_of_quasicoherent
     (X : T.Spaces)
     (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h X)).O)))
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherentOnSite) :
+    (hK : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj K))) :
     IsIso ((derivedAdjunction (epsilonHom T E h X)
         (fppfToBigEtaleRingedHom T E h X).isMorphismOfSites).unit.app
           ((derivedPullback (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
@@ -206,3 +207,4 @@ theorem isIso_derivedUnits_of_quasicoherent
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

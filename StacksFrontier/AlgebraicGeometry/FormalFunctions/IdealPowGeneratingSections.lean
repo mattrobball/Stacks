@@ -32,9 +32,10 @@ over an affine open `V` are the ideal `𝓘(V)ⁿ`.
 * [Stacks Project, Tag 01AO](https://stacks.math.columbia.edu/tag/01AO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.AlgebraicGeometry TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
@@ -124,3 +125,4 @@ public def idealPowGeneratingSections (J : X.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,11 +43,12 @@ soon as it is surjective on the automorphisms of `x₀[k]`, the dual-number push
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uG vG uF vF u₁ v₁
 
@@ -343,3 +344,4 @@ end SquareZero
 end Deformation
 
 end
+end Stacks

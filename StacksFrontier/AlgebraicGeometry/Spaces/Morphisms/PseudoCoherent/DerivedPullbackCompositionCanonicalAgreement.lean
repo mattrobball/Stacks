@@ -38,22 +38,24 @@ composite as left adjoints of the transported direct image, and
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The direct image of modules along the 2-isomorphism of Stacks 03G8 is the transport
@@ -71,7 +73,7 @@ of the transported direct image. -/
 theorem pullbackModulesIso_compTwoIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     (smallEtaleRingedToposHom_compTwoIso B S hS f g).pullbackModulesIso =
       pullbackModulesCompTransport B S hS f g := by
-  refine (Adjunction.leftAdjointUniq_ofNatIsoRight_left _ _
+  refine (CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_left _ _
     (smallEtaleRingedToposHom_compTwoIso B S hS f g).pushforwardModulesIso.symm).trans ?_
   rw [pushforwardModulesIso_compTwoIso]
   rfl
@@ -86,7 +88,7 @@ theorem DerivedPullbackComposition.canonical_iso_eq_triangle_symm
     (DerivedPullbackComposition.canonical B S hS).iso f g k h =
       ((smallEtaleDerivedPullbackData B S hS).triangle h).symm := by
   subst h
-  rw [PullbackData.triangle_rfl, smallEtaleDerivedPullbackData_compIso_eq B S hS f g,
+  rw [CategoryTheory.PullbackData.triangle_rfl, smallEtaleDerivedPullbackData_compIso_eq B S hS f g,
     smallEtaleDerivedModulePullbackCompIso_eq]
   ext M
   simp [DerivedPullbackComposition.canonical, smallEtaleDerivedPullbackFactorIso]
@@ -95,3 +97,4 @@ theorem DerivedPullbackComposition.canonical_iso_eq_triangle_symm
 end AlgebraicGeometry.Space
 
 end
+end Stacks

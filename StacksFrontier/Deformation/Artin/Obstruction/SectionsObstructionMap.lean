@@ -425,9 +425,10 @@ Accordingly no `Deformation.Artin.ObstructionTheory` is assembled.
 * [Stacks Project, Tag 01FA](https://stacks.math.columbia.edu/tag/01FA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -574,3 +575,4 @@ end ObstructionMap
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

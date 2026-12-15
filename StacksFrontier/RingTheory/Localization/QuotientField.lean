@@ -15,6 +15,7 @@ uniquely through it, the factorization sending `a / b` to `φ a * (φ b)⁻¹` (
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- **Stacks 09FJ** (quotient fields). For a domain `A`, the fraction field `F = FractionRing A`
@@ -51,3 +52,4 @@ theorem fractionRing_isField_and_lift_unique (A : Type u) [CommRing A] [IsDomain
   refine ⟨⟨IsFractionRing.lift hφ, hlift, fun ψ hψ => ?_⟩, fun ψ hψ a b => ?_⟩
   · exact IsLocalization.ringHom_ext (nonZeroDivisors A) (hψ.trans hlift.symm)
   · rw [map_div₀, ← RingHom.comp_apply, ← RingHom.comp_apply, hψ, div_eq_mul_inv]
+end Stacks

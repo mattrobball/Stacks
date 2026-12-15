@@ -59,6 +59,7 @@ following the conventions on graded rings of Stacks tag 00JL.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-! ### The inverse limit of the quotient rings `A/Iⁿ` -/
@@ -1007,3 +1008,4 @@ theorem main_theorem (D : GradedCompletionData)
     rw [D.limGdIncl_phiD d m, hm]
 
 end GradedCompletionData
+end Stacks

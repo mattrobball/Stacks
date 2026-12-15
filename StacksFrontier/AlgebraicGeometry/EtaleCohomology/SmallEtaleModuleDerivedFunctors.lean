@@ -113,9 +113,9 @@ instance moduleCat_hasSheafify {C : Type s} [SmallCategory C] (J : GrothendieckT
     [Small.{s} Λ] : HasSheafify J (ModuleCat.{s} Λ) := by
   let : PreservesColimits (forget₂ (ModuleCat.{s} Λ) AddCommGrpCat.{s}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{s, r, s, s} Λ
-  let : PreservesFilteredColimits (forget (ModuleCat.{s} Λ)) :=
+  let : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{s} Λ)) :=
     comp_preservesFilteredColimits
-      (forget₂ (ModuleCat.{s} Λ) AddCommGrpCat) (forget AddCommGrpCat)
+      (forget₂ (ModuleCat.{s} Λ) AddCommGrpCat) (CategoryTheory.forget AddCommGrpCat)
   exact HasSheafify.mk' _ _ (plusPlusAdjunction J (ModuleCat.{s} Λ))
 
 end Coefficients
@@ -177,7 +177,7 @@ instance etaleModuleDirectImage_additive {X Y : Scheme.{u}} (f : X ⟶ Y) :
 composition with `j`, so that `(j^{-1} G)(V) = G(V)` for `V` étale over the source. -/
 abbrev etaleModuleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     EtaleModules.{u, r} Λ X ⥤ EtaleModules.{u, r} Λ U :=
-  (Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous
     (ModuleCat.{max (u + 1) r} Λ) U.smallEtaleTopology X.smallEtaleTopology
 
 /-- Restriction of sheaves of modules along an étale morphism is additive. -/
@@ -189,7 +189,7 @@ instance etaleModuleRestriction_additive {U X : Scheme.{u}} (j : U ⟶ X) [Etale
 restriction, realised as the sheafified left Kan extension along composition with `j`. -/
 abbrev etaleModuleExtensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     EtaleModules.{u, r} Λ U ⥤ EtaleModules.{u, r} Λ X :=
-  Functor.sheafPullbackConstruction.sheafPullback (Scheme.Etale.smallEtaleCompose j)
+  Functor.sheafPullbackConstruction.sheafPullback (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     (ModuleCat.{max (u + 1) r} Λ) U.smallEtaleTopology X.smallEtaleTopology
 
 /-- Extension by zero is left adjoint to restriction, on sheaves of modules. -/

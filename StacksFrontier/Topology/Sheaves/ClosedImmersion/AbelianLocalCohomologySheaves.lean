@@ -74,9 +74,10 @@ higher degrees is still open.
 * [Stacks Project, Lemma 20.34.8 (Tag 0G74)](https://stacks.math.columbia.edu/tag/0G74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopCat TopologicalSpace
 
 universe u
 
@@ -153,3 +154,4 @@ theorem isZero_localCohomologySheafFunctor_obj_injective_succ (n : ℕ)
 end ClosedImmersionSheaves
 
 end
+end Stacks

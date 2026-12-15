@@ -36,15 +36,17 @@ All names below are in the namespace `AlgebraicGeometry.Space.QuasiCoherentDesce
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -120,7 +122,7 @@ include hcd in
 are cover dense admits a quasi-coherent `𝒪_X`-module `M` and a family of isomorphisms
 `τ i : (f i)^*M ≅ D.F i` whose readings agree over the charts of the pairwise fibre products. -/
 theorem exists_memberReading (D : DescentDatum B S hS Yi f) :
-    ∃ (M : Modules.{u, u} B S hS X.obj X.property) (_ : M.IsQuasicoherentOnSite)
+    ∃ (M : Modules.{u, u} B S hS X.obj X.property) (_ : (SheafOfModules.IsQuasicoherentOnSite M))
       (τ : ∀ i, (etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M ≅ D.F i),
       ∀ (i j : I) (Z : SmallEtale B S hS (pair B S hS Yi f i j).obj)
         (σ : M.val.obj (Opposite.op ((smallEtalePostcomp B S hS (f i) (hf i)).obj
@@ -177,3 +179,4 @@ theorem isEtaleEffective_and_fullyFaithful_of_isZariskiCovering
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

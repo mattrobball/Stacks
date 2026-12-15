@@ -37,7 +37,7 @@ hypothesis.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -48,7 +48,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
 
 omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsAlgClosed kbar] in
@@ -56,7 +56,7 @@ omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsAlg
 `X_k̄`. -/
 theorem isZero_etaleRestriction_underlyingAbelian_reduction_fieldBaseChange_extensionByZero
     (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X)
-    {V : Scheme.{u}} (v : V ⟶ pullback j.toBase (specAlgebraMap k kbar)) [IsOpenImmersion v]
+    {V : Scheme.{u}} (v : V ⟶ Limits.pullback j.toBase (specAlgebraMap k kbar)) [IsOpenImmersion v]
     (hv : Disjoint (Set.range v)
       (Set.range (compactificationFieldBaseChangeImmersion f j kbar))) :
     IsZero ((etaleRestriction.{u, 0} v).obj
@@ -99,7 +99,7 @@ theorem isZero_homology_derivedDirectImageSections_reduction_of_topologicalKrull
     infer_instance
   have : QuasiCompact (compactificationFieldBaseChangeImmersion f j kbar) :=
     QuasiCompact.of_comp _ (pullback.snd j.toBase (specAlgebraMap k kbar))
-  have hXk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
+  have hXk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
     topologicalKrullDim_pullback_le_of_fiber f d
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans hdim) _
   exact subsingleton_sheafH_of_isZero_etaleRestriction_of_disjoint
@@ -117,7 +117,7 @@ omit [Fintype k] [IsSeparated f] in
 dimension at most `d`, granted that the cohomology of the reduction `((j_! F)|_{X̄_k̄})[p]` is
 finite. -/
 theorem isPerfect_compactSupportFrobeniusCohomology_single_of_powExact
-    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : PowExact p m F) (d : ℕ)
+    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : CategoryTheory.Abelian.PowExact p m F) (d : ℕ)
     (hdim : topologicalKrullDim X ≤ d)
     (hf : ∀ i, Module.Finite (ZMod p)
       ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod p)) i).obj
@@ -142,14 +142,14 @@ theorem exists_topologicalKrullDim_le_of_compactification :
   · rw [not_isEmpty_iff] at hX
     have : IsProper j.toBase := j.property.2
     have hne : Nonempty (j.obj.right.left : Scheme.{u}) := ⟨j.immersion hX.some⟩
-    obtain ⟨d, hd⟩ := exists_topologicalKrullDim_eq_natCast_of_isProper k j.toBase hne
+    obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isProper k j.toBase hne
     exact ⟨d, hd ▸ j.immersion.isOpenEmbedding.isInducing.topologicalKrullDim_le⟩
 
 omit [Fintype k] [IsSeparated f] in
 /-- **Perfectness of `RΓ_c(X_k̄, F)` for a flat sheaf `F` of `ℤ/pᵐℤ`-modules**, granted that the
 cohomology of the reduction `((j_! F)|_{X̄_k̄})[p]` is finite. -/
 theorem isPerfect_compactSupportFrobeniusCohomology_single_of_powExact_of_finite
-    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : PowExact p m F)
+    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : CategoryTheory.Abelian.PowExact p m F)
     (hf : ∀ i, Module.Finite (ZMod p)
       ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod p)) i).obj
         (derivedDirectImageSections (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))
@@ -164,24 +164,24 @@ theorem isPerfect_compactSupportFrobeniusCohomology_single_of_powExact_of_finite
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 local notation "model" F => LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBound F)

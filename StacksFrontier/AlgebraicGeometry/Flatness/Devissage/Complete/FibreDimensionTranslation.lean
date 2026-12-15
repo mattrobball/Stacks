@@ -32,9 +32,10 @@ complete dévissage at a point into an algebraic one, on global sections and the
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -120,6 +121,7 @@ public theorem PointedDevissageChain.fibresHaveRelativeDimension_toPointedComple
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A complete dévissage of `ℱ/X/S` at `x` gives a complete dévissage of
 `Γ(ℱ, ⊤)/Γ(X, ⊤)/Γ(S, ⊤)` at the prime of `x` whose stages have fibres of their relative
@@ -223,3 +225,4 @@ public theorem exists_completeDevissageAt_fibresHaveRelativeDimension_of_spec (A
 end AlgebraicGeometry
 
 end
+end Stacks

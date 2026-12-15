@@ -107,9 +107,10 @@ at `Type u` and `DifferentialGradedAlgebra.{u, u}`.
   [Tag 09LS](https://stacks.math.columbia.edu/tag/09LS).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -188,7 +189,7 @@ def baseChange : Bimodule A (A.baseChange R') := regular (A.toBaseChange R')
 /-- Base change of differential graded modules on homotopy categories,
 `K(A, d) ⥤ K(A', d)`, `M ↦ M ⊗_R R'`. -/
 abbrev baseChangeHomotopyFunctor :
-    HomotopyCategory A ⥤ HomotopyCategory (A.baseChange R') :=
+    DifferentialGradedModule.HomotopyCategory A ⥤ DifferentialGradedModule.HomotopyCategory (A.baseChange R') :=
   tensorHomotopyFunctor (baseChange A R')
 
 /-- The derived base change `- ⊗_A^𝐋 A' : D(A, d) ⥤ D(A', d)`. -/
@@ -229,3 +230,4 @@ theorem derivedBaseChangeFunctor_isLeftDerivedFunctor :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

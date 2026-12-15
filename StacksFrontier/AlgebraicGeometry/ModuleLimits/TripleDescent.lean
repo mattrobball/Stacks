@@ -183,7 +183,7 @@ theorem exists_stage_iso_of_pullback_iso (hc : IsLimit c)
       (@asIso _ _ _ _ ((Scheme.Modules.pullback (D.map g)).map ψ) hg) ≪≫
       canIso (D.map g) (D.map e) (D.map (g ≫ e)) hcomp G, ?_⟩
   -- The pentagon at `F` and at `G`, and the naturality of the canonical identification.
-  have hP := canHom_comp (c.π.app l) (D.map g) (D.map e) (c.π.app k) (D.map (g ≫ e))
+  have hP := Stacks.AlgebraicGeometry.ModuleLimits.canHom_comp (c.π.app l) (D.map g) (D.map e) (c.π.app k) (D.map (g ≫ e))
     (c.π.app j) (c.w g) hcomp (c.w e) (c.w (g ≫ e))
   have hN := canHom_naturality (c.π.app l) (D.map g) (c.π.app k) (c.w g) ψ
   have hinv : (canIso (D.map g) (D.map e) (D.map (g ≫ e)) hcomp F).inv ≫

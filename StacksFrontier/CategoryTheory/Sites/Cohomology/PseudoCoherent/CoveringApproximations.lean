@@ -40,9 +40,10 @@ independent parameters and both stay free, as they do for
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w m
 
@@ -84,3 +85,4 @@ public theorem exists_coversTop_isStrictlyPerfect_of_isPseudoCoherentComplexFrom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

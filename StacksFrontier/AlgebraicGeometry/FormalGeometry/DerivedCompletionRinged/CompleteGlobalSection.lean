@@ -101,31 +101,31 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] linearCatCenterRingSheaf
-  isMulCommutative_over overCatCenterLinear
-  overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  hasProductsOfShape_nat_derivedCategory_over
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.linearCatCenterRingSheaf
+  Stacks.AlgebraicGeometry.RingedSite.isMulCommutative_over Stacks.AlgebraicGeometry.RingedSite.overCatCenterLinear
+  Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- **Every object of a site covers the final object.** The sieve which the family of all objects
 generates at an object already contains that object's identity, so it is the maximal sieve. This
 is the covering of the top at which the locality of invertibility in `D(𝒪)` turns a condition
 holding on every slice into one holding on `𝒞`. -/
-theorem coversTop_id : X.J.CoversTop (id : X.C → X.C) := fun W ↦
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.coversTop_id : X.J.CoversTop (id : X.C → X.C) := fun W ↦
   X.J.superset_covering (fun Z _ _ ↦ ⟨Z, ⟨𝟙 Z⟩⟩) (X.J.top_mem W)
 
 variable [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] hasProductsOfShape_nat_derivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory
 
 section Global
 
-variable (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (h : Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **Derived restriction to a slice site matches the global and the local multiplication
 operator.** The functor induced on derived categories by restriction to `𝒞/U` carries
@@ -138,27 +138,27 @@ of the Milnor condition consume: `isDerivedCompleteAt_of_forall_isDerivedComplet
 below reads it through `isIso_map_oneSubSmulShift_of_isDerivedCompleteAt`, and
 `isDerivedCompleteAtSection_of_isDerivedCompleteAt` through
 `isDerivedCompleteAt_map_of_smul_id`. -/
-theorem overFunctor_mapDerivedCategory_map_smul_id (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_smul_id (U : X.C)
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         U).mapDerivedCategory.map
         ((Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-            (awayFamily X h) :
+            (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h) :
           CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) • 𝟙 L) =
-      (overTerminalRingHom X U (globalSectionVal h (op U)) :
+      (Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U)) :
           CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))) •
         𝟙 ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           U).mapDerivedCategory.obj L) := by
   let G := SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
   let a : CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-      (awayFamily X h)
+      (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h)
   let aU : CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
-    overTerminalRingHom X U (globalSectionVal h (op U))
+    Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U))
   have hmap : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
       G.map (a.asHom.app M) = aU.asHom.app (G.obj M) :=
     Stacks.SheafOfModules.overFunctor_map_globalSectionToEnd
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U (awayFamily X h)
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h)
   exact Stacks.SheafOfModules.DerivedRestrictScalars.mapDerivedCategory_map_smul_id
     G a aU
     (fun Z ↦ Stacks.SemilinearFunctor.map_smul_id_mapHomologicalComplex G a aU
@@ -176,22 +176,22 @@ invertibility in `D(𝒪)` is local on the site
 (`Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory`, the locality step of
 [Stacks, Tag 08JJ]); the family of all objects of `𝒞` covers the final object, and at the member
 `U` the image of the Milnor difference is invertible because `T(K|_U, h|_U) = 0`. -/
-theorem isDerivedCompleteAt_of_forall_isDerivedCompleteAtSection
-    (hh : ∀ U : X.C, IsDerivedCompleteAtSection X K U (globalSectionVal h (op U))) :
-    IsDerivedCompleteAt K
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_of_forall_isDerivedCompleteAtSection
+    (hh : ∀ U : X.C, Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K U (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U))) :
+    Stacks.IsDerivedCompleteAt K
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X h) :
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h) :
         CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
-  change IsIso (oneSubSmulShift K
+  change IsIso (Stacks.oneSubSmulShift K
     (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-        (awayFamily X h) :
+        (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h) :
       CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-  exact Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory (coversTop_id X) _ fun U ↦ by
-    have := preservesProducts_mapDerivedCategory_overFunctor X U
-    exact isIso_map_oneSubSmulShift_of_isDerivedCompleteAt
+  exact Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory (Stacks.AlgebraicGeometry.RingedSite.coversTop_id X) _ fun U ↦ by
+    have := Stacks.AlgebraicGeometry.RingedSite.preservesProducts_mapDerivedCategory_overFunctor X U
+    exact Stacks.AlgebraicGeometry.RingedSite.isIso_map_oneSubSmulShift_of_isDerivedCompleteAt
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         U).mapDerivedCategory
-      (overFunctor_mapDerivedCategory_map_smul_id X h U K) (hh U)
+      (Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_smul_id X h U K) (hh U)
 
 /-- **Derived completeness at a global section passes to every slice**, which is the converse of
 `isDerivedCompleteAt_of_forall_isDerivedCompleteAtSection` and the direction that needs no
@@ -203,60 +203,60 @@ Derived restriction to the slice is additive, preserves the countable products o
 categories (`preservesProducts_mapDerivedCategory_overFunctor`) and carries multiplication by
 `h` to multiplication by `h|_U` (`overFunctor_mapDerivedCategory_map_smul_id`); such a functor
 transports the Milnor condition by `isDerivedCompleteAt_map_of_smul_id`. -/
-theorem isDerivedCompleteAtSection_of_isDerivedCompleteAt
-    (hK : IsDerivedCompleteAt K
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAtSection_of_isDerivedCompleteAt
+    (hK : Stacks.IsDerivedCompleteAt K
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X h) :
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h) :
         CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (U : X.C) :
-    IsDerivedCompleteAtSection X K U (globalSectionVal h (op U)) := by
-  have := preservesProducts_mapDerivedCategory_overFunctor X U
-  exact isDerivedCompleteAt_map_of_smul_id
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K U (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U)) := by
+  have := Stacks.AlgebraicGeometry.RingedSite.preservesProducts_mapDerivedCategory_overFunctor X U
+  exact Stacks.isDerivedCompleteAt_map_of_smul_id
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       U).mapDerivedCategory
-    (overFunctor_mapDerivedCategory_map_smul_id X h U K) hK
+    (Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_smul_id X h U K) hK
 
 /-- **[Stacks, Tag 0999] gives derived completeness at a global section of the ideal sheaf.** If
 `K` is derived complete along `ℐ` and every restriction of the global section `h` is a section of
 `ℐ`, then `K` is derived complete at multiplication by `h`. -/
-theorem isDerivedCompleteAt_awayFamily_of_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_awayFamily_of_isDerivedComplete
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hI : ∀ U : X.C, globalSectionVal h (op U) ∈ I.toSubmodule.obj (op U))
-    (hK : IsDerivedComplete.{u, u, u, u} X I K) :
-    IsDerivedCompleteAt K
+    (hI : ∀ U : X.C, Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U) ∈ I.toSubmodule.obj (op U))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I K) :
+    Stacks.IsDerivedCompleteAt K
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X h) :
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X h) :
         CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
-  isDerivedCompleteAt_of_forall_isDerivedCompleteAtSection X K h
-    fun U ↦ (isDerivedComplete_iff_forall_isDerivedCompleteAtSection X K I).1 hK U
-      (globalSectionVal h (op U)) (hI U)
+  Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_of_forall_isDerivedCompleteAtSection X K h
+    fun U ↦ (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection X K I).1 hK U
+      (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal h (op U)) (hI U)
 
 end Global
 
 section Prod
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Multiplication by `f_S` splits off multiplication by one generator.** For `i ∈ S` the
 central endomorphism given by `f_S = ∏_{j ∈ S} f_j` is the product of the one given by
 `f_{S \ {i}}` and the one given by `f_i`. -/
-theorem globalSectionToEnd_awayFamily_prodGlobalSection_erase
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.globalSectionToEnd_awayFamily_prodGlobalSection_erase
     {S : Finset (Fin r)} {i : Fin r} (hi : i ∈ S) :
     (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-        (awayFamily X (prodGlobalSection f S)) :
+        (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)) :
           CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) =
       Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X (prodGlobalSection f (S.erase i))) *
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (S.erase i))) *
         Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X (f i)) :=
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (f i)) :=
   Stacks.SheafOfModules.globalSectionToEnd_mul_of_val (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       _ _ _ fun U ↦ by
-    change globalSectionVal (prodGlobalSection f S) U =
-      globalSectionVal (prodGlobalSection f (S.erase i)) U * globalSectionVal (f i) U
-    rw [globalSectionVal_prodGlobalSection, globalSectionVal_prodGlobalSection]
-    exact (Finset.prod_erase_mul S (fun j ↦ globalSectionVal (f j) U) hi).symm
+    change Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S) U =
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (S.erase i)) U * Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U
+    rw [Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_prodGlobalSection, Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_prodGlobalSection]
+    exact (Finset.prod_erase_mul S (fun j ↦ Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f j) U) hi).symm
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Derived completeness at one generator gives it at every subproduct containing that
@@ -266,18 +266,18 @@ derived complete at multiplication by `f_S = ∏_{j ∈ S} f_j`.
 In particular every non-empty `S` is reached from any one of its elements. The condition is
 closed under multiplication by an arbitrary central endomorphism (`isDerivedCompleteAt_smul`),
 and `f_S` is itself a *global* section, so no multiplicativity of a sheaf of ideals is needed. -/
-theorem isDerivedCompleteAt_prodGlobalSection_of_mem
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_prodGlobalSection_of_mem
     {S : Finset (Fin r)} {i : Fin r} (hi : i ∈ S)
-    (hfi : IsDerivedCompleteAt K
+    (hfi : Stacks.IsDerivedCompleteAt K
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (awayFamily X (f i)) :
+          (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (f i)) :
         CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
-    IsDerivedCompleteAt K
+    Stacks.IsDerivedCompleteAt K
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-        (awayFamily X (prodGlobalSection f S)) :
+        (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)) :
           CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
-  rw [globalSectionToEnd_awayFamily_prodGlobalSection_erase X f hi]
-  exact isDerivedCompleteAt_smul _ hfi
+  rw [Stacks.AlgebraicGeometry.RingedSite.globalSectionToEnd_awayFamily_prodGlobalSection_erase X f hi]
+  exact Stacks.isDerivedCompleteAt_smul _ hfi
 
 /-- **A derived-complete `K` is right orthogonal to every non-empty subproduct.** If `K` is
 derived complete along a sheaf of ideals `ℐ` all of whose slices contain the restrictions of the
@@ -290,18 +290,18 @@ the generator-to-subproduct passage `isDerivedCompleteAt_prodGlobalSection_of_me
 equivalence of conditions (1) and (3) of [Stacks, Tag 0997],
 `memVanishingIdeal_iff_isDerivedCompleteAt`. Emptiness of `S` is excluded because `f_∅ = 1` is a
 unit, for which the vanishing is false; `S` non-empty supplies the index `i`. -/
-theorem memVanishingIdeal_prodGlobalSection_of_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.memVanishingIdeal_prodGlobalSection_of_isDerivedComplete
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hI : ∀ (i : Fin r) (U : X.C),
-      globalSectionVal (f i) (op U) ∈ I.toSubmodule.obj (op U))
-    (hK : IsDerivedComplete.{u, u, u, u} X I K)
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op U) ∈ I.toSubmodule.obj (op U))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I K)
     {S : Finset (Fin r)} (hS : S.Nonempty) :
-    MemVanishingIdeal X K (prodGlobalSection f S) := by
+    Stacks.AlgebraicGeometry.RingedSite.MemVanishingIdeal X K (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S) := by
   obtain ⟨i, hi⟩ := hS
-  exact (memVanishingIdeal_iff_isDerivedCompleteAt X (prodGlobalSection f S) K).2 <|
-    isDerivedCompleteAt_prodGlobalSection_of_mem X K f hi
-      (isDerivedCompleteAt_awayFamily_of_isDerivedComplete X K (f i) I (hI i) hK)
+  exact (Stacks.AlgebraicGeometry.RingedSite.memVanishingIdeal_iff_isDerivedCompleteAt X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S) K).2 <|
+    Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_prodGlobalSection_of_mem X K f hi
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_awayFamily_of_isDerivedComplete X K (f i) I (hI i) hK)
 
 end Prod
 

@@ -86,10 +86,10 @@ presheaves of modules, one of which is an identity, and `AlgebraicGeometry.tilde
 that identity into the identity of the sheaf before the two unfold to the same term. -/
 public theorem tildeTensorSheafMap_id_left (M : ModuleCat.{u} R) {N N' : ModuleCat.{u} R}
     (g : N ⟶ N') :
-    tildeTensorSheafMap R (𝟙 M) g =
+    AlgebraicGeometry.tildeTensorSheafMap R (𝟙 M) g =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u}
         (AlgebraicGeometry.specCommRingSheaf R)).obj (tilde M)).map (tilde.map g) := by
-  unfold tildeTensorSheafMap Stacks.SheafOfModules.Tensor.sheafTensor
+  unfold AlgebraicGeometry.tildeTensorSheafMap Stacks.SheafOfModules.Tensor.sheafTensor
   rw [tilde.map_id]
   rfl
 
@@ -152,10 +152,10 @@ public theorem tildeRowIso_hom_naturality {N N' : ModuleCat.{u} R} (g : N ⟶ N'
           (AlgebraicGeometry.tildeComplexMod P) (tilde.map g) := by
   apply HomologicalComplex.hom_ext
   intro p
-  refine Eq.trans (congrArg (fun z => tilde.map z ≫ (tildeTensorIso R (P.X p) N').hom)
+  refine Eq.trans (congrArg (fun z => tilde.map z ≫ (AlgebraicGeometry.tildeTensorIso R (P.X p) N').hom)
     (MonoidalCategory.id_tensorHom (P.X p) g).symm) ?_
-  refine Eq.trans (tildeTensorIso_natural R (𝟙 (P.X p)) g) ?_
-  exact congrArg (fun z => (tildeTensorIso R (P.X p) N).hom ≫ z)
+  refine Eq.trans (AlgebraicGeometry.tildeTensorIso_natural R (𝟙 (P.X p)) g) ?_
+  exact congrArg (fun z => (AlgebraicGeometry.tildeTensorIso R (P.X p) N).hom ≫ z)
     (tildeTensorSheafMap_id_left R (P.X p) g)
 
 end Stacks.Algebraization

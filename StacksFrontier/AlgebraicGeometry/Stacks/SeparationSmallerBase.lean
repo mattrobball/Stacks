@@ -92,9 +92,10 @@ quasi-compactness transfers. They are not stated here.
 * [Stacks Project, Tag 050N](https://stacks.math.columbia.edu/tag/050N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -275,9 +276,9 @@ lemma absoluteFibreFunctor_comp_diagonal
     exact (congrArg (fun k => (Over.iteratedSliceBackward (Over.mk (𝟙 S'))).map
         ((Over.map g).map k)) hpre).trans
       ((congrArg (Over.iteratedSliceBackward (Over.mk (𝟙 S'))).map
-        (Functor.map_id (Over.map g) (p.obj A))).trans
-        (Functor.map_id (Over.iteratedSliceBackward (Over.mk (𝟙 S'))) _))
-  refine Functor.ext hobj (fun A B f => Hom.ext' ?_ ?_)
+        (CategoryTheory.Functor.map_id (Over.map g) (p.obj A))).trans
+        (CategoryTheory.Functor.map_id (Over.iteratedSliceBackward (Over.mk (𝟙 S'))) _))
+  refine CategoryTheory.Functor.ext hobj (fun A B f => Hom.ext' ?_ ?_)
   all_goals simp only [comp_a, comp_b, eqToHom_a, eqToHom_b, diagonal_map_a, diagonal_map_b]
   all_goals exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
@@ -339,10 +340,11 @@ end TwoFibreProductOver
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Quasi-separatedness over a larger base implies quasi-separatedness over the base.** If
@@ -366,12 +368,12 @@ theorem isQuasiSeparatedOver_of_isQuasiSeparatedOver_changeBase
   refine (isQuasiSeparated_iff_forall B S hS
     (Stack.structureMorphism B S hS 𝒳)).2 fun U y hy F hF he => ?_
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_absolute
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_absolute
     𝒳.val.val.p g U
     (Stack.structureMorphism B S hS 𝒳).hom.hom.w
     (Stack.structureMorphism B S' hS'
       (Stack.changeBaseAlgebraicStack B S S' hS hS' g 𝒳)).hom.hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := (isQuasiSeparated_iff_forall B S' hS' (Stack.structureMorphism B S' hS'
     (Stack.changeBaseAlgebraicStack B S S' hS hS' g 𝒳))).1 h𝒳
     (Over.mk (U.hom ≫ g)) y' hy' F hF he'
@@ -388,12 +390,13 @@ Construction A, so this is
 at `S' = Spec ℤ`. -/
 @[stacks 050N "quasi_separated_base"]
 theorem isQuasiSeparatedOver_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsAbsolutelyQuasiSeparated B S hS hZ 𝒳) :
     Stack.IsQuasiSeparatedOver B S hS 𝒳 :=
-  isQuasiSeparatedOver_of_isQuasiSeparatedOver_changeBase B S (⊤_ Scheme.{u}) hS hZ
+  isQuasiSeparatedOver_of_isQuasiSeparatedOver_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 h𝒳
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

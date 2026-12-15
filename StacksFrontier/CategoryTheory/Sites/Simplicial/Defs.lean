@@ -36,9 +36,10 @@ lie in `max u v`.
 * [Stacks Project, Tag 09WD](https://stacks.math.columbia.edu/tag/09WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -54,6 +55,7 @@ def topologyOfCoverings {C : Type u} [Category.{v} C]
     Precoverage C).toGrothendieck
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The object `P` represents the functor sending `T` to pairs of maps `T ⟶ U` and
 `F.obj T ⟶ W` whose images in `V` agree. This is the relative pullback
@@ -87,3 +89,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

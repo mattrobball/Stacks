@@ -51,10 +51,11 @@ changes only the quotient identification.
 * [Stacks Project, Tag 0GCM](https://stacks.math.columbia.edu/tag/0GCM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TopologicalRing Rig.CompletedPolynomialPresentation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -474,3 +475,4 @@ end Descent
 end Rig
 
 end
+end Stacks

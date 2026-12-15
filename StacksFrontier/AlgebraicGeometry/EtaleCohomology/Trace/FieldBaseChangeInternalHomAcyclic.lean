@@ -59,7 +59,7 @@ injective sheaf of `ℤ/n`-modules and `G` with the underlying abelian sheaf of 
 theorem subsingleton_H_fieldStage_etaleHomOp {n : ℕ} (G : EtaleModules.{u, 0} Λ Y.left)
     (G' L : EtaleModules.{u, 0} (ZMod n) Y.left) [Injective L]
     (e : Stacks.AbelianInternalHom.toAb _ G ≅ Stacks.AbelianInternalHom.toAb _ G')
-    (i : FExt k kbar) (q : ℕ) (hq : 0 < q) :
+    (i : AlgebraicGeometry.FExt k kbar) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian _ Λᵐᵒᵖ).obj
       ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldStageSystem Y kbar |>.obj (op i)).hom).obj
         ((etaleHomOp Λ Y.left G).obj (Stacks.AbelianInternalHom.toAb _ L)))) q) := by
@@ -84,9 +84,9 @@ theorem rightAcyclic_fieldBaseChange_etaleHomOp
     [HasDerivedCategory.{w₄} (ModuleCat.{u + 1} Λᵐᵒᵖ)] {n : ℕ} (G : EtaleModules.{u, 0} Λ Y.left)
     (G' L : EtaleModules.{u, 0} (ZMod n) Y.left) [Injective L]
     (e : Stacks.AbelianInternalHom.toAb _ G ≅ Stacks.AbelianInternalHom.toAb _ G') :
-    (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange Y kbar)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange Y kbar))
       ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj Y kbar)).obj
-        ((etaleHomOp Λ Y.left G).obj (Stacks.AbelianInternalHom.toAb _ L))) :=
+        ((etaleHomOp Λ Y.left G).obj (Stacks.AbelianInternalHom.toAb _ L)))) :=
   (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun q hq =>
     isZero_rightDerived_fieldBaseChange_of_stage Λᵐᵒᵖ Y kbar _
       (fun i q hq => subsingleton_H_fieldStage_etaleHomOp Λ Y kbar G G' L e i q hq) q hq

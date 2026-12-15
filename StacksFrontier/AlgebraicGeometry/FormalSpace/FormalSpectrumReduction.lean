@@ -83,9 +83,10 @@ are Stacks 0AMW and are already available: it is a weak ideal of definition
 * [Stacks Project, Tag 0AI9](https://stacks.math.columbia.edu/tag/0AI9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -121,11 +122,11 @@ into presheaves is the universe-lifted Yoneda embedding. -/
 private noncomputable def sheafifiedYonedaCompSheafToPresheafIso
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     letI := bigFppfOver_subcanonical B S hS
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
         sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   letI := bigFppfOver_subcanonical B S hS
-  Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
+  Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
@@ -140,14 +141,14 @@ private theorem relative_uliftYoneda_of_relative_sheafifiedYoneda
     (P : MorphismProperty (BigFppfOver B S hS)) [P.RespectsIso]
     {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     (h : MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
     MorphismProperty.relative (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)) P f.hom := by
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
   let ε := sheafifiedYonedaCompSheafToPresheafIso B S hS
   apply MorphismProperty.relative.of_exists
   intro a g
-  let g' : (Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
+  let g' : (CategoryTheory.Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
   obtain ⟨b, snd, fst, sq⟩ := h.rep g'
   refine ⟨b, (ε.app b).inv ≫ fst.hom, snd, ?_, h.property g' fst snd sq⟩
   exact (sq.map (sheafToPresheaf JT (Type (u + 1)))).of_iso
@@ -229,7 +230,7 @@ private theorem relative_isThickening_formalSpectrumInclusion
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     (D : QuotientSystem B S hS A) :
     MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))
@@ -262,14 +263,14 @@ private theorem relative_isThickening_formalSpectrumInclusion
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJL)))
     exact isThickening_specMap_quotientFactor hJL
   let H := BigAffineFppf.inclusion B S hS
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let K₀ := formalSpectrumDiagram D
   let K := d ⋙ H ⋙ G
   have hw : eI.functor ⋙ K ≅ K₀ := by
     dsimp [K, K₀, d, d₀, H, G]
     exact Functor.isoWhiskerRight eI.unitIso.symm
       (d₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
   let eCol := HasColimit.isoOfEquivalence eI hw
   let j := OrderDual.toDual J
   let i : I := ULift.up j
@@ -300,7 +301,7 @@ private theorem exists_app_eq_of_isReduced
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {Xr Xt : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {m : Xr ⟶ Xt}
     (hm : Space.IsRepresentableThickeningULift.{u + 1} B S hS m)
-    {T : BigFppfOver B S hS} (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (v : Xt.obj (op T)) : ∃ a : Xr.obj (op T), m.app (op T) a = v := by
   obtain ⟨b, snd, fst, sq⟩ := hm.rep (uliftYonedaEquiv.{u + 1}.symm v)
   obtain ⟨hclosed, hsurj⟩ := hm.property _ fst snd sq
@@ -399,7 +400,7 @@ private theorem existsUnique_comp_eq_of_hasEtaleLocalProperty
     (hm : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom)
     (U : FppfSheaf B S hS)
     (hUred : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS U.obj
-      (fun T : Scheme.{u} ↦ IsReduced T))
+      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
     (f : U ⟶ X) : ∃! g : U ⟶ Xred, g ≫ i = f := by
   classical
   obtain ⟨W, p, hpsurj, hpetale, hWred⟩ := hUred
@@ -484,13 +485,13 @@ public theorem isReduction_formalSpectrum
     (relative_isThickening_formalSpectrumInclusion N D)
   have hreduced : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS
       ((formalSpectrumDiagram D).obj (OrderDual.toDual N)).obj
-      (fun T : Scheme.{u} ↦ IsReduced T) := by
+      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) := by
     refine ⟨U₀, hatlas.hom, ?_, ?_, ?_⟩
     · exact hasSchemePropertyULift_of_iso _
         (fun _ _ f hf ↦ by have := hf; infer_instance) hatlas
     · exact hasSchemePropertyULift_of_iso _
         (fun _ _ f hf ↦ by have := hf; infer_instance) hatlas
-    · change IsReduced (Spec (CommRingCat.of (A ⧸ topologicalNilradical A)))
+    · change AlgebraicGeometry.IsReduced (Spec (CommRingCat.of (A ⧸ topologicalNilradical A)))
       have : _root_.IsReduced (A ⧸ topologicalNilradical A) :=
         TopologicalRing.isReduced_quotient_topologicalNilradical
       infer_instance
@@ -506,3 +507,4 @@ public theorem isReduction_formalSpectrum
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

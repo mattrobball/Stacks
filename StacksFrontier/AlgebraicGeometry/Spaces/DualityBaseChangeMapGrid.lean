@@ -53,19 +53,21 @@ the identifications `L(k ∘ k')^* = L(k')^* ∘ Lk^*` and `c = a ∘ b` of Stac
 * [Stacks Project, Tag 0E5F](https://stacks.math.columbia.edu/tag/0E5F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 section Vertical
 
@@ -95,7 +97,7 @@ def quasicoherentDerivedRightAdjointBaseChangeMapPasteVert :
             (isQuasiCompactSpace_of_isPullback hZ sqt hXqc hYqs hY'qc)
             (isAbsolutelyQuasiSeparated_of_isPullback hZ sqt hXqs hY'qs) hY'qs) :=
   Functor.whiskerRight
-      (RightAdjointBaseChange.rightAdjointCompIso (squareAdjF hZ hXqc hXqs hYqs)
+      (CategoryTheory.RightAdjointBaseChange.rightAdjointCompIso (squareAdjF hZ hXqc hXqs hYqs)
         (squareAdjF hZ hYqc hYqs hZqs) (squareAdjF hZ hXqc hXqs hZqs)
         (quasicoherentDerivedPushforwardCompIso f g
           (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hXqc f.hom)
@@ -109,7 +111,7 @@ def quasicoherentDerivedRightAdjointBaseChangeMapPasteVert :
     quasicoherentDerivedRightAdjointBaseChangeMap hZ (sqt.paste_vert sqb) hXqc hXqs hZqs
       hZ'qc hZ'qs (torIndependent_rectangle_vertical sqb hTt hTb) ≫
     Functor.whiskerLeft (quasicoherentDerivedModulePullback m)
-      (RightAdjointBaseChange.rightAdjointCompIso
+      (CategoryTheory.RightAdjointBaseChange.rightAdjointCompIso
         (squareAdjF' hZ sqt hXqc hXqs hYqs hY'qc hY'qs)
         (squareAdjF' hZ sqb hYqc hYqs hZqs hZ'qc hZ'qs)
         (squareAdjF' hZ (sqt.paste_vert sqb) hXqc hXqs hZqs hZ'qc hZ'qs)
@@ -305,3 +307,4 @@ end Grid
 end AlgebraicGeometry.Space
 
 end
+end Stacks

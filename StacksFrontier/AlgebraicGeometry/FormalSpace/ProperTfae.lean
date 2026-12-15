@@ -52,15 +52,17 @@ stated that way in `StacksFrontier.AlgebraicGeometry.FormalSpace.ProperFormalAtl
 * [Stacks Project, Tag 0ART](https://stacks.math.columbia.edu/tag/0ART)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ART, conditions (1), (2), (3) and (4) are equivalent.** For a morphism of fppf
 sheaves on the big fppf site of `S`: being proper, having every base change along a scheme of
@@ -116,3 +118,4 @@ theorem isProper_tfae_of_isFormalAlgebraicSpace {X Y : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

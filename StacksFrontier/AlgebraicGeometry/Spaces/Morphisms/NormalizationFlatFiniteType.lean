@@ -40,13 +40,15 @@ the statement of Stacks 0BB1 and in the comparisons of Tag 0BAQ.
 * [Stacks Project, Tag 0GMD](https://stacks.math.columbia.edu/tag/0GMD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0GMD.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is flat and
 locally of finite type, and assume `Y` satisfies the equivalent conditions of Stacks 0BB1. Then
@@ -54,7 +56,7 @@ locally of finite type, and assume `Y` satisfies the equivalent conditions of St
 `f x` has codimension zero in `Y`. -/
 @[stacks 0GMD]
 theorem hasLocallyFiniteIrreducibleComponents_and_codimensionZero_of_isFlat_of_isLocallyOfFiniteType
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsFlat B S hS f)
     (hft : IsLocallyOfFiniteType B S hS f)
@@ -69,3 +71,4 @@ theorem hasLocallyFiniteIrreducibleComponents_and_codimensionZero_of_isFlat_of_i
 end AlgebraicGeometry.Space
 
 end
+end Stacks

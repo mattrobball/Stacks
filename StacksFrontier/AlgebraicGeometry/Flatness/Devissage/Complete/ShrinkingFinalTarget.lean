@@ -49,29 +49,31 @@ what the statement quantifies over.
 * [Stacks Project, Tag 05HM](https://stacks.math.columbia.edu/tag/05HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The last stage of a chain -/
 
 /-- The smooth scheme of the last stage of a pointed dévissage chain. -/
-def finalTargetScheme {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+def finalTargetScheme {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
-    (P : PointedDevissageChain s X f F hl hq ht x chain) : Scheme.{u} :=
+    (P : PointedDevissageChain s X f F hl hq ht x chain) : AlgebraicGeometry.Scheme.{u} :=
   match P with
   | .last _ stage _ _ => stage.oneStep.Y
   | .more _ _ _ _ _ _ _ tail => finalTargetScheme tail
 
 /-- The distinguished point of the smooth scheme of the last stage of a pointed dévissage
 chain. -/
-def finalTargetPoint {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+def finalTargetPoint {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) : finalTargetScheme P :=
   match P with
@@ -82,12 +84,12 @@ def finalTargetPoint {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
 `W` cut down to the inverse image of the new base: at the last stage the range of the open
 immersion of smooth schemes is `W ⊓ g_n ⁻¹ᵁ V`, and at an earlier stage the assertion is the one
 for the rest of the chain. -/
-inductive FinalTargetIsBaseRestriction {S S' : Scheme.{u}} {s : S} {s' : S'} (jS : S' ⟶ S)
+inductive FinalTargetIsBaseRestriction {S S' : AlgebraicGeometry.Scheme.{u}} {s : S} {s' : S'} (jS : S' ⟶ S)
     (V : S.Opens) :
-    {X : Scheme.{u}} → {f : X ⟶ S} → {F : X.Modules} → {hl : LocallyOfFiniteType f} →
+    {X : AlgebraicGeometry.Scheme.{u}} → {f : X ⟶ S} → {F : X.Modules} → {hl : AlgebraicGeometry.LocallyOfFiniteType f} →
       {hq : F.IsQuasicoherent} → {ht : F.IsFiniteType} →
-      {X' : Scheme.{u}} → {f' : X' ⟶ S'} → {F' : X'.Modules} →
-      {hl' : LocallyOfFiniteType f'} → {hq' : F'.IsQuasicoherent} → {ht' : F'.IsFiniteType} →
+      {X' : AlgebraicGeometry.Scheme.{u}} → {f' : X' ⟶ S'} → {F' : X'.Modules} →
+      {hl' : AlgebraicGeometry.LocallyOfFiniteType f'} → {hq' : F'.IsQuasicoherent} → {ht' : F'.IsFiniteType} →
       {jX : X' ⟶ X} → {x : X} → {x' : X'} →
       {chain : DevissageChain s X f F hl hq ht} →
       {chain' : DevissageChain s' X' f' F' hl' hq' ht'} →
@@ -96,9 +98,9 @@ inductive FinalTargetIsBaseRestriction {S S' : Scheme.{u}} {s : S} {s' : S'} (jS
       PointedChainIsStandardRestriction jS jX P P' → (W : (finalTargetScheme P).Opens) →
       Prop where
   /-- At the last stage the range of the open immersion of smooth schemes is `W ⊓ g ⁻¹ᵁ V`. -/
-  | last {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : Scheme.{u}} {f' : X' ⟶ S'}
-      {F' : X'.Modules} [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
-      [ht : F.IsFiniteType] [hl' : LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
+  | last {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
+      {F' : X'.Modules} [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
+      [ht : F.IsFiniteType] [hl' : AlgebraicGeometry.LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
       [ht' : F'.IsFiniteType] {jX : X' ⟶ X} {x : X} {x' : X'}
       {D : @DevissageStage X S f F s hl hq ht}
       {D' : @DevissageStage X' S' f' F' s' hl' hq' ht'}
@@ -112,15 +114,15 @@ inductive FinalTargetIsBaseRestriction {S S' : Scheme.{u}} {s : S} {s' : S'} (jS
       FinalTargetIsBaseRestriction jS V (.last x D hz P) (.last x' D' hz' P')
         (.last hstage hpoint) W
   /-- At an earlier stage the assertion is the one for the rest of the chain. -/
-  | more {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : Scheme.{u}} {f' : X' ⟶ S'}
-      {F' : X'.Modules} [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
-      [ht : F.IsFiniteType] [hl' : LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
+  | more {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
+      {F' : X'.Modules} [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
+      [ht : F.IsFiniteType] [hl' : AlgebraicGeometry.LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
       [ht' : F'.IsFiniteType] {jX : X' ⟶ X} {x : X} {x' : X'}
       {D : @DevissageStage X S f F s hl hq ht}
       {D' : @DevissageStage X' S' f' F' s' hl' hq' ht'}
       {hqC : D.coker.IsQuasicoherent} {htC : D.coker.IsFiniteType}
-      {hlY : LocallyOfFiniteType D.oneStep.g} {hqC' : D'.coker.IsQuasicoherent}
-      {htC' : D'.coker.IsFiniteType} {hlY' : LocallyOfFiniteType D'.oneStep.g}
+      {hlY : AlgebraicGeometry.LocallyOfFiniteType D.oneStep.g} {hqC' : D'.coker.IsQuasicoherent}
+      {htC' : D'.coker.IsFiniteType} {hlY' : AlgebraicGeometry.LocallyOfFiniteType D'.oneStep.g}
       {tail : DevissageChain s D.oneStep.Y D.oneStep.g D.coker hlY hqC htC}
       {tail' : DevissageChain s' D'.oneStep.Y D'.oneStep.g D'.coker hlY' hqC' htC'}
       {P : @PointedDevissageStage X S f F s x hl hq ht D}
@@ -142,8 +144,8 @@ inductive FinalTargetIsBaseRestriction {S S' : Scheme.{u}} {s : S} {s' : S'} (jS
 are shrunk over the same base `S'`, the smooth open of each stage is the source open of the
 next, and the smooth open of the last stage is the prescribed open `W` cut down to the inverse
 image of `S'`. -/
-def ShrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+def ShrinkingPlan {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) (S' : S.Opens) (X' : X.Opens)
     (W : (finalTargetScheme P).Opens) : Type u :=
@@ -154,8 +156,8 @@ def ShrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
       (A : D.oneStep.ShrinkingOpens x p.y S' X') × ShrinkingPlan tail S' A.Y' W
 
 /-- The distinguished point of a pointed stage lies over the image of the source point. -/
-lemma pointedStage_map_y {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+lemma pointedStage_map_y {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : DevissageStage f F (f x)) (P : PointedDevissageStage f F (f x) x D) :
     D.oneStep.g P.y = f x := by
   cases D with
@@ -168,8 +170,8 @@ lemma pointedStage_map_y {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X
 
 /-- A principal open neighbourhood of the distinguished point of a pointed stage is the smooth
 open of a choice of four opens, cut down to the base. -/
-private lemma exists_shrinkingOpens_of_pointedStage {X S : Scheme.{u}} {f : X ⟶ S}
-    {F : X.Modules} {x : X} [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+private lemma exists_shrinkingOpens_of_pointedStage {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {F : X.Modules} {x : X} [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : DevissageStage f F (f x)) (P : PointedDevissageStage f F (f x) x D)
     (W : D.oneStep.Y.Opens) (a : Γ(D.oneStep.Y, ⊤)) (hW : W = D.oneStep.Y.basicOpen a)
     (hy : P.y ∈ W) :
@@ -185,8 +187,8 @@ private lemma exists_shrinkingOpens_of_pointedStage {X S : Scheme.{u}} {f : X �
 
 /-- The base and source opens of the first stage of a plan are principal and contain the two
 points, and the source open lies over the base open. -/
-lemma ShrinkingPlan.exists_sections {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+lemma ShrinkingPlan.exists_sections {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     {P : PointedDevissageChain s X f F hl hq ht x chain} {S' : S.Opens} {X' : X.Opens}
     {W : (finalTargetScheme P).Opens} (A : ShrinkingPlan P S' X' W) :
@@ -201,8 +203,8 @@ lemma ShrinkingPlan.exists_sections {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F 
       A.1.mem_base, A.1.mem_source, A.1.source_over_base⟩
 
 /-- Cutting a plan down to a smaller principal open of the base. -/
-def ShrinkingPlan.restrict {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+def ShrinkingPlan.restrict {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) {S' : S.Opens} {X' : X.Opens}
     {W : (finalTargetScheme P).Opens} (A : ShrinkingPlan P S' X' W) (hfx : f x = s)
@@ -225,8 +227,8 @@ def ShrinkingPlan.restrict {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modul
 
 /-- **Stacks 05HM (2), first pass.** A prescribed principal open neighbourhood of the
 distinguished point of the last smooth scheme occurs as the last smooth open of a plan. -/
-lemma exists_shrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+lemma exists_shrinkingPlan {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) (hfx : f x = s)
     (W : (finalTargetScheme P).Opens) (a : Γ(finalTargetScheme P, ⊤))
@@ -255,8 +257,8 @@ lemma exists_shrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modul
 
 /-- **Stacks 05HM (2), second pass.** A plan is realised by an actual stagewise standard
 restriction of the chain, whose last smooth open is the prescribed one. -/
-lemma realizes_shrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+lemma realizes_shrinkingPlan {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) {S' : S.Opens} {X' : X.Opens}
     {W : (finalTargetScheme P).Opens} (A : ShrinkingPlan P S' X' W) (hfx : f x = s)
@@ -303,15 +305,15 @@ lemma realizes_shrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Mod
     have eC : D''.coker ≅ D.coker.restrict A.Y'.ι := by
       refine (cokernelIsoOfStageIsStandardRestriction R hcart).symm ≪≫ ?_
       rw [hjY']
-      exact ((Scheme.Modules.restrictFunctorIsoPullback A.Y'.ι).app D.coker).symm
+      exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback A.Y'.ι).app D.coker).symm
     have hqC' : D''.coker.IsQuasicoherent :=
       SheafOfModules.isQuasicoherent_of_iso eC.symm
         (inferInstanceAs ((D.coker.restrict A.Y'.ι).IsQuasicoherent))
     have htC' : D''.coker.IsFiniteType :=
       have := htC
-      SheafOfModules.isFiniteType_of_iso eC.symm
+      Root.SheafOfModules.isFiniteType_of_iso eC.symm
         (Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict A.Y'.ι D.coker)
-    have hlY' : LocallyOfFiniteType D''.oneStep.g :=
+    have hlY' : AlgebraicGeometry.LocallyOfFiniteType D''.oneStep.g :=
       locallyOfFiniteType_resLE D.oneStep.g S' A.Y' A.smooth_over_base
     obtain ⟨tail', pt', hrest, hfin⟩ := ih At (pointedStage_map_y D p) hs A.mem_smooth
       A.smooth_over_base D''.coker eC
@@ -336,8 +338,8 @@ distinguished point of the smooth scheme of the last stage of a complete déviss
 `x`. Then there is a standard shrinking of the dévissage whose last smooth open is `W` cut down
 to the inverse image of the new base. -/
 @[stacks 05HM "final_target_shrinking"]
-theorem exists_standardShrinking_finalTarget {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
-    (x : X) [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem exists_standardShrinking_finalTarget {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    (x : X) [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : NonemptyCompleteDevissageAt f F x) (W : (finalTargetScheme D.pointed).Opens)
     (a : Γ(finalTargetScheme D.pointed, ⊤))
     (hW : W = (finalTargetScheme D.pointed).basicOpen a)
@@ -355,7 +357,7 @@ theorem exists_standardShrinking_finalTarget {X S : Scheme.{u}} (f : X ⟶ S) (F
   have hft : (F.restrict X'.ι).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict X'.ι F
   have hpt : f.resLE S' X' hXS ⟨x, hx⟩ = (⟨f x, hs⟩ : S'.toScheme) :=
-    Subtype.ext (Scheme.Hom.coe_resLE_apply f hXS ⟨x, hx⟩)
+    Subtype.ext (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hXS ⟨x, hx⟩)
   obtain ⟨chain', P', h, hfin⟩ :
       ∃ chain' : DevissageChain (f.resLE S' X' hXS ⟨x, hx⟩) X'.toScheme (f.resLE S' X' hXS)
         (F.restrict X'.ι) hlf hqc hft,
@@ -385,3 +387,4 @@ theorem exists_standardShrinking_finalTarget {X S : Scheme.{u}} (f : X ⟶ S) (F
 end AlgebraicGeometry
 
 end
+end Stacks

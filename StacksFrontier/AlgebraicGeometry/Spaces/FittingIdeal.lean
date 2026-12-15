@@ -53,19 +53,22 @@ needed to speak of an `Ideal` is recovered by `change`-ing to the `CommRingCat`-
 * [Stacks Project, Tag 07Z9](https://stacks.math.columbia.edu/tag/07Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
 /-! ### Sections of an infimum of sheaf submodules -/
 
 namespace Submodule
+open scoped _root_.SheafOfModules.Submodule
 
 /-- An infimum of submodules of a sheaf of modules is computed sectionwise: a section lies in
 it exactly when it lies in each member. -/
@@ -79,8 +82,9 @@ end Submodule
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The Fitting ideal on one chart -/
@@ -120,7 +124,7 @@ noncomputable def fittingIdealOnChart
       (((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)).obj.obj (op U))
       (G.val.obj (op U)) := finiteInst
-  exact _root_.fittingIdeal (M := G.val.obj (op U)) (r : ℤ)
+  exact Stacks.fittingIdeal (M := G.val.obj (op U)) (r : ℤ)
 
 /-! ### The Fitting ideal sheaf -/
 
@@ -136,7 +140,7 @@ noncomputable def fittingIdeal (G : Modules.{u, m} B S hS F hF) (r : ℕ) :
         (smallEtaleRingedSite B S hS F hF).O))).Submodule := by
   classical
   exact sInf { I | ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ a, (if h : Module.Finite
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS F hF).O)).obj.obj (op U))
@@ -153,7 +157,7 @@ theorem fittingIdeal_le (G : Modules.{u, m} B S hS F hF) (r : ℕ)
     {I : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule}
     (hI : ∀ V : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
       ∀ (b : ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)).obj.obj (op V))
         (_ : Module.Finite
@@ -172,7 +176,7 @@ theorem fittingIdeal_le (G : Modules.{u, m} B S hS F hF) (r : ℕ)
 Fitting ideal sheaf over that chart. -/
 theorem mem_fittingIdeal_of_mem_fittingIdealOnChart (G : Modules.{u, m} B S hS F hF) (r : ℕ)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     [Module.Finite
       (((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)).obj.obj (op U))
@@ -201,7 +205,7 @@ theorem mem_fittingIdeal_iff (G : Modules.{u, m} B S hS F hF) (r : ℕ)
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS F hF).O))).Submodule,
         (∀ V : SmallEtale B S hS F,
-          IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
           ∀ (b : ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS F hF).O)).obj.obj (op V))
             (_ : Module.Finite
@@ -218,3 +222,4 @@ theorem mem_fittingIdeal_iff (G : Modules.{u, m} B S hS F hF) (r : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

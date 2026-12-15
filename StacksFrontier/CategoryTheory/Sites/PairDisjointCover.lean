@@ -24,9 +24,10 @@ object is exactly a pair of sections over the two pieces.
   prescribed as, a pair of sections over the two members.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -68,8 +69,8 @@ theorem Presieve.IsSheaf.existsUnique_section_of_pair {P : Cᵒᵖ ⥤ Type w}
     (hdisj : ∀ {Z : C} (g : Z ⟶ A) (g' : Z ⟶ A'), g ≫ a = g' ≫ a' → (⊥ : Sieve Z) ∈ J Z)
     (s : P.obj (op A)) (t : P.obj (op A')) :
     ∃! x : P.obj (op V), P.map a.op x = s ∧ P.map a'.op x = t := by
-  obtain ⟨x, hx, hu⟩ := hP.existsUnique_section_of_disjoint_arrows (pairHom a a') hcov
-    (by rintro (_ | _) <;> assumption) (pairHom_disjoint a a' hdisj) (fun i ↦ Bool.rec t s i)
+  obtain ⟨x, hx, hu⟩ := (existsUnique_section_of_disjoint_arrows hP (pairHom a a') hcov
+    (by rintro (_ | _) <;> assumption) (pairHom_disjoint a a' hdisj) (fun i ↦ Bool.rec t s i))
   refine ⟨x, ⟨hx true, hx false⟩, fun y hy ↦ hu y ?_⟩
   rintro (_ | _)
   exacts [hy.2, hy.1]
@@ -77,3 +78,4 @@ theorem Presieve.IsSheaf.existsUnique_section_of_pair {P : Cᵒᵖ ⥤ Type w}
 end CategoryTheory
 
 end
+end Stacks

@@ -182,7 +182,7 @@ theorem hasGlobalPresentation_of_functor
         max u₁ v₁ u₂ v₂ r m, max u₁ v₁ r} N) ≅
       SheafOfModules.uliftForPresentation.{u₂, v₂, r,
         max u₁ v₁ u₂ v₂ r m, max u₂ v₂ r} (F.obj N))
-    (h : N.HasGlobalPresentation) : (F.obj N).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation N)) : (Stacks.SheafOfModules.HasGlobalPresentation (F.obj N)) := by
   classical
   have := hF
   have := hF₀
@@ -236,8 +236,8 @@ theorem hasGlobalPresentation_pushforward {G : D ⥤ C} [G.IsContinuous K J]
     (M : SheafOfModules.{m} R)
     (hF : PreservesColimitsOfSize.{max u₁ v₁ u₂ v₂ r m, max u₁ v₁ u₂ v₂ r m}
       (SheafOfModules.pushforward.{max u₁ v₁ u₂ v₂ r m} φ))
-    (hM : M.HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{m} φ).obj M).HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{m} φ).obj M)) := by
   have hunit : IsIso (SheafOfModules.unitToPushforwardObjUnit φ) := by
     have : IsIso ((sheafToPresheaf K AddCommGrpCat.{r}).map
         ((SheafOfModules.toSheaf R').map (SheafOfModules.unitToPushforwardObjUnit φ))) := by
@@ -249,8 +249,8 @@ theorem hasGlobalPresentation_pushforward {G : D ⥤ C} [G.IsContinuous K J]
     exact isIso_of_reflects_iso _ (SheafOfModules.toSheaf R')
   have hzero : (SheafOfModules.pushforward.{max u₁ v₁ u₂ v₂ r m} φ).PreservesZeroMorphisms :=
     ⟨fun _ _ ↦ by ext X x; rfl⟩
-  have hN : (SheafOfModules.uliftForPresentation.{u₁, v₁, r, m,
-      max u₁ v₁ u₂ v₂ r m} M).HasGlobalPresentation :=
+  have hN : (Stacks.SheafOfModules.HasGlobalPresentation (SheafOfModules.uliftForPresentation.{u₁, v₁, r, m,
+      max u₁ v₁ u₂ v₂ r m} M)) :=
     SheafOfModules.hasGlobalPresentation_uliftForPresentation'.{u₁, v₁, r, m,
       max u₁ v₁ u₂ v₂ r m} hM
   have hres := hasGlobalPresentation_of_functor.{u₁, v₁, u₂, v₂, r, m}
@@ -270,17 +270,17 @@ namespace Crystalline.GlobalCrystallineSituation
 
 universe u
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 namespace Thickening
 
 section Pullbacks
 
-variable (A : Thickening S) {V W Z : A.thickening.target.scheme.Opens}
+variable (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) {V W Z : A.thickening.target.scheme.Opens}
 
 /-- The restriction functor sends the two inclusions of an intersection into a commuting square,
 both composites being the restriction to the intersection of the two opens. -/
-theorem restrictOpenFunctor_map_inf_comm (f : V ⟶ Z) (g : W ⟶ Z) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenFunctor_map_inf_comm (f : V ⟶ Z) (g : W ⟶ Z) :
     A.restrictOpenFunctor.map (homOfLE (inf_le_left : V ⊓ W ≤ V)) ≫
         A.restrictOpenFunctor.map f =
       A.restrictOpenFunctor.map (homOfLE (inf_le_right : V ⊓ W ≤ W)) ≫
@@ -291,7 +291,7 @@ theorem restrictOpenFunctor_map_inf_comm (f : V ⟶ Z) (g : W ⟶ Z) :
 /-- The intersection of two opens of a scheme is their fibre product over any open containing
 both: the opens of a scheme form a complete lattice, where a pullback is an infimum and all
 morphisms between two objects are equal. -/
-noncomputable def isLimitPullbackConeOpens (f : V ⟶ Z) (g : W ⟶ Z) :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isLimitPullbackConeOpens (f : V ⟶ Z) (g : W ⟶ Z) :
     IsLimit (PullbackCone.mk (homOfLE (inf_le_left : V ⊓ W ≤ V))
       (homOfLE (inf_le_right : V ⊓ W ≤ W)) (Subsingleton.elim _ _ :
         homOfLE (inf_le_left : V ⊓ W ≤ V) ≫ f = homOfLE inf_le_right ≫ g)) :=
@@ -302,15 +302,15 @@ noncomputable def isLimitPullbackConeOpens (f : V ⟶ Z) (g : W ⟶ Z) :
 /-- **The two legs of a cone on the restrictions to two opens agree after composition with the
 structure morphisms.**  Both composites are the morphism to the object itself through the
 restriction to the open containing both. -/
-theorem comp_restrictOpenHom_eq_of_pullbackCone_condition (f : V ⟶ Z) (g : W ⟶ Z)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.comp_restrictOpenHom_eq_of_pullbackCone_condition (f : V ⟶ Z) (g : W ⟶ Z)
     (s : PullbackCone (A.restrictOpenFunctor.map f) (A.restrictOpenFunctor.map g)) :
     s.snd ≫ A.restrictOpenHom W = s.fst ≫ A.restrictOpenHom V := by
   have h : s.fst ≫ A.restrictOpenFunctor.map f = s.snd ≫ A.restrictOpenFunctor.map g :=
     s.condition
   have e₁ : A.restrictOpenFunctor.map f ≫ A.restrictOpenHom Z = A.restrictOpenHom V :=
-    restrictOpenLE_restrictOpenHom A (leOfHom f)
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenHom A (leOfHom f)
   have e₂ : A.restrictOpenFunctor.map g ≫ A.restrictOpenHom Z = A.restrictOpenHom W :=
-    restrictOpenLE_restrictOpenHom A (leOfHom g)
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenHom A (leOfHom g)
   exact (congrArg (fun t ↦ s.snd ≫ t) e₂.symm).trans
     ((Category.assoc s.snd _ _).symm.trans
       ((congrArg (fun t ↦ t ≫ A.restrictOpenHom Z) h.symm).trans
@@ -323,24 +323,24 @@ morphism into the object itself whose ambient image lies in both opens; it there
 uniquely through the restriction to the intersection, by
 `Crystalline.GlobalCrystallineSituation.Thickening.liftRestrictOpen` and the fact that the
 structure morphism of a restriction is a monomorphism. -/
-noncomputable def isLimitPullbackConeRestrictOpen (f : V ⟶ Z) (g : W ⟶ Z) :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isLimitPullbackConeRestrictOpen (f : V ⟶ Z) (g : W ⟶ Z) :
     IsLimit (PullbackCone.mk (A.restrictOpenFunctor.map (homOfLE (inf_le_left : V ⊓ W ≤ V)))
       (A.restrictOpenFunctor.map (homOfLE (inf_le_right : V ⊓ W ≤ W)))
-      (restrictOpenFunctor_map_inf_comm A f g)) := by
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenFunctor_map_inf_comm A f g)) := by
   refine PullbackCone.IsLimit.mk _
-    (fun s ↦ liftRestrictOpen (s.fst ≫ A.restrictOpenHom V) (V ⊓ W) (fun y ↦
-      ⟨targetHom_base_mem_of_comp_restrictOpenHom V s.fst _ rfl y,
-        targetHom_base_mem_of_comp_restrictOpenHom W s.snd _
-          (comp_restrictOpenHom_eq_of_pullbackCone_condition A f g s) y⟩))
-    (fun s ↦ restrictOpenLE_comp_eq inf_le_left _ _ (liftRestrictOpen_comp _ _ _) s.fst rfl)
-    (fun s ↦ restrictOpenLE_comp_eq inf_le_right _ _ (liftRestrictOpen_comp _ _ _) s.snd
-      (comp_restrictOpenHom_eq_of_pullbackCone_condition A f g s))
+    (fun s ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.liftRestrictOpen (s.fst ≫ A.restrictOpenHom V) (V ⊓ W) (fun y ↦
+      ⟨Stacks.Crystalline.GlobalCrystallineSituation.Thickening.targetHom_base_mem_of_comp_restrictOpenHom V s.fst _ rfl y,
+        Stacks.Crystalline.GlobalCrystallineSituation.Thickening.targetHom_base_mem_of_comp_restrictOpenHom W s.snd _
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.comp_restrictOpenHom_eq_of_pullbackCone_condition A f g s) y⟩))
+    (fun s ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_comp_eq inf_le_left _ _ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.liftRestrictOpen_comp _ _ _) s.fst rfl)
+    (fun s ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_comp_eq inf_le_right _ _ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.liftRestrictOpen_comp _ _ _) s.snd
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.comp_restrictOpenHom_eq_of_pullbackCone_condition A f g s))
     (fun s m h₁ _ ↦ ?_)
   refine (cancel_mono (A.restrictOpenHom (V ⊓ W))).1
-    (Eq.trans ?_ (liftRestrictOpen_comp _ _ _).symm)
+    (Eq.trans ?_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.liftRestrictOpen_comp _ _ _).symm)
   have e : A.restrictOpenFunctor.map (homOfLE (inf_le_left : V ⊓ W ≤ V)) ≫
       A.restrictOpenHom V = A.restrictOpenHom (V ⊓ W) :=
-    restrictOpenLE_restrictOpenHom A inf_le_left
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenHom A inf_le_left
   exact (congrArg (fun t ↦ m ≫ t) e.symm).trans
     ((Category.assoc m _ _).symm.trans
       (congrArg (fun t ↦ t ≫ A.restrictOpenHom V) h₁))
@@ -349,14 +349,14 @@ end Pullbacks
 
 /-- **The restrictions to the opens of the ambient scheme preserve pullbacks.**  Every cospan of
 opens is isomorphic to the cospan of its two legs, whose pullback is the intersection. -/
-instance preservesLimitsOfShape_walkingCospan_restrictOpenFunctor (A : Thickening S) :
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesLimitsOfShape_walkingCospan_restrictOpenFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
     PreservesLimitsOfShape WalkingCospan A.restrictOpenFunctor := by
   constructor
   intro G
   have _ : PreservesLimit (cospan (G.map WalkingCospan.Hom.inl) (G.map WalkingCospan.Hom.inr))
       A.restrictOpenFunctor :=
-    preservesLimit_of_preserves_limit_cone (isLimitPullbackConeOpens A _ _)
-      ((isLimitMapConePullbackConeEquiv _ _).symm (isLimitPullbackConeRestrictOpen A _ _))
+    preservesLimit_of_preserves_limit_cone (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isLimitPullbackConeOpens A _ _)
+      ((isLimitMapConePullbackConeEquiv _ _).symm (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isLimitPullbackConeRestrictOpen A _ _))
   exact preservesLimit_of_iso_diagram _ (diagramIsoCospan G).symm
 
 /-- **The localisation of the restriction functor** at an open `V` of the ambient scheme and at
@@ -365,7 +365,7 @@ the restriction of the object to `V`.  This is `Over.post` of
 codomain is the slice over the restriction of the object rather than the slice over the image of
 `V` under the restriction functor; the two are the same category, but only the first is the one
 the restricted structure sheaf and the restricted module are stated over. -/
-noncomputable def restrictOpenOverFunctor (A : Thickening S)
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens) :
     Over V ⥤ Over (A.restrictOpen V) :=
   Over.post (X := V) A.restrictOpenFunctor
@@ -373,41 +373,41 @@ noncomputable def restrictOpenOverFunctor (A : Thickening S)
 /-- **The localisation of the restriction functor is continuous.**  This is the half of
 [Stacks, Tag 03CF] that the localisation of a morphism of sites needs, available here because the
 opens of the ambient scheme have pullbacks and the restriction functor preserves them. -/
-instance isContinuous_restrictOpenOverFunctor (A : Thickening S)
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_restrictOpenOverFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens) :
-    (restrictOpenOverFunctor A V).IsContinuous
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor A V).IsContinuous
       ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
-      ((topology S).over (A.restrictOpen V)) :=
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpen V)) :=
+  Stacks.CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
 
 /-- **The localisation of the restriction functor is cocontinuous**, the restriction functor
 being so. -/
-instance isCocontinuous_restrictOpenOverFunctor (A : Thickening S)
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isCocontinuous_restrictOpenOverFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens) :
-    (restrictOpenOverFunctor A V).IsCocontinuous
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor A V).IsCocontinuous
       ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
-      ((topology S).over (A.restrictOpen V)) :=
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpen V)) :=
   inferInstanceAs ((Over.post (X := V) A.restrictOpenFunctor).IsCocontinuous
     ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
-    ((topology S).over (A.restrictOpenFunctor.obj V)))
+    ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpenFunctor.obj V)))
 
 /-- **The comparison of structure sheaves on the localised sites is the identity.**  The
 restriction of `𝒪_{X/S}` to the opens of the ambient scheme of an object is by definition its
 restriction along `Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenFunctor`, and
 localising at an open `V` and at the restriction of the object to `V` turns that into the
 restriction along the localised functor of the localisation of `𝒪_{X/S}`. -/
-noncomputable def restrictOpenOverStructureHom (A : Thickening S)
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverStructureHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens) :
     (A.ringRestrictionSheaf).over V ⟶
-      ((restrictOpenOverFunctor A V).sheafPushforwardContinuous RingCat.{u}
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor A V).sheafPushforwardContinuous RingCat.{u}
         ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
-        ((topology S).over (A.restrictOpen V))).obj
-          ((crystallineStructureSheaf S).over (A.restrictOpen V)) :=
+        ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpen V))).obj
+          ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over (A.restrictOpen V)) :=
   𝟙 _
 
 /-- The comparison `restrictOpenOverStructureHom A V` of structure sheaves is an isomorphism. -/
-instance isIso_restrictOpenOverStructureHom (A : Thickening S)
-    (V : A.thickening.target.scheme.Opens) : IsIso (restrictOpenOverStructureHom A V) :=
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_restrictOpenOverStructureHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (V : A.thickening.target.scheme.Opens) : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverStructureHom A V) :=
   inferInstanceAs (IsIso (𝟙 ((A.ringRestrictionSheaf).over V)))
 
 /-- Restriction of sheaves of modules along the localisation of the restriction functor preserves
@@ -417,27 +417,27 @@ mentions only the universe `u + 1`, rather than in the proof of
 `Crystalline.GlobalCrystallineSituation.hasGlobalPresentation_moduleRestrictionSheaf_over`: in
 that proof instances of the same two classes at the module universe `u` are also in play, and two
 candidate instances at an unresolved value universe make the universe constraints unsolvable. -/
-theorem preservesColimitsOfSize_pushforward_restrictOpenOverStructureHom (A : Thickening S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_pushforward_restrictOpenOverStructureHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens) :
     PreservesColimitsOfSize.{u + 1, u + 1}
-      (show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over (A.restrictOpen V)) ⥤
+      (show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over (A.restrictOpen V)) ⥤
           SheafOfModules.{u + 1} ((A.ringRestrictionSheaf).over V) from
-        SheafOfModules.pushforward.{u + 1} (restrictOpenOverStructureHom A V)) := by
-  have _ : HasSheafify ((topology S).over (A.restrictOpen V)) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
-  have _ : ((topology S).over (A.restrictOpen V)).WEqualsLocallyBijective
+        SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverStructureHom A V)) := by
+  have _ : HasSheafify ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpen V)) AddCommGrpCat.{u + 1} :=
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  have _ : ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (A.restrictOpen V)).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify
       ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       ((Opens.grothendieckTopology ↥A.thickening.target.scheme).over V)
       AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
   exact Stacks.SheafOfModules.pushforward_preservesColimits.{u, u, u + 1, u + 1, u, u}
-    (restrictOpenOverFunctor A V) (restrictOpenOverStructureHom A V)
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor A V) (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverStructureHom A V)
 
 end Thickening
 
@@ -452,17 +452,17 @@ structure sheaf and the restricted module are, on the localised sites, the pushf
 therefore the identity, and the transport is
 `Stacks.SheafOfModules.MixedObjectUniverse.hasGlobalPresentation_pushforward`, whose index
 universes are allowed to differ. -/
-theorem hasGlobalPresentation_moduleRestrictionSheaf_over
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (A : Thickening S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.hasGlobalPresentation_moduleRestrictionSheaf_over
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
     (V : A.thickening.target.scheme.Opens)
-    (h : (M.over (A.restrictOpen V)).HasGlobalPresentation) :
-    ((Thickening.moduleRestrictionSheaf M A).over V).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (A.restrictOpen V)))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A).over V)) :=
   Stacks.SheafOfModules.MixedObjectUniverse.hasGlobalPresentation_pushforward.{u + 1,
-    u, u, u, u, u} (G := Thickening.restrictOpenOverFunctor A V)
-    (R := (crystallineStructureSheaf S).over (A.restrictOpen V))
+    u, u, u, u, u} (G := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor A V)
+    (R := (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over (A.restrictOpen V))
     (R' := (A.ringRestrictionSheaf).over V)
-    (Thickening.restrictOpenOverStructureHom A V) (M.over (A.restrictOpen V))
-    (Thickening.preservesColimitsOfSize_pushforward_restrictOpenOverStructureHom A V) h
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverStructureHom A V) (M.over (A.restrictOpen V))
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_pushforward_restrictOpenOverStructureHom A V) h
 
 /-- **Stacks Project, Tag 07IT, the implication (1) ⇒ (2)(a): a quasi-coherent sheaf of
 `𝒪_{X/S}`-modules on the big crystalline site is locally quasi-coherent.**
@@ -487,18 +487,18 @@ of `StacksFrontier.AlgebraicGeometry.Crystalline.SmallSite.QuasicoherentImpliesL
   locally quasi-coherent.  The same implication on the small site Cris(X/S), and the other half
   (1) ⇒ (2)(b) that a quasi-coherent module is a crystal, on each of the two sites, carry this tag
   separately.  The converse (2) ⇒ (1) is a separate statement"]
-theorem isLocallyQuasiCoherent_of_isQuasicoherentOnSite
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (hM : M.IsQuasicoherentOnSite) :
-    IsLocallyQuasiCoherent M := by
-  choose V hxV hV using exists_hasGlobalPresentation_restrictOpen M hM
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.isLocallyQuasiCoherent_of_isQuasicoherentOnSite
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.IsLocallyQuasiCoherent M := by
+  choose V hxV hV using Stacks.Crystalline.GlobalCrystallineSituation.exists_hasGlobalPresentation_restrictOpen M hM
   intro A
-  refine ⟨(Thickening.moduleRestrictionSheaf M A).isSheaf, ⟨fun W ↦ ?_⟩⟩
+  refine ⟨(Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A).isSheaf, ⟨fun W ↦ ?_⟩⟩
   refine ⟨↥W, fun i ↦ V A i.val ⊓ W, fun _ ↦ homOfLE inf_le_right, ?_, fun i ↦ ?_⟩
   · intro x hx
     exact ⟨V A x ⊓ W, homOfLE inf_le_right,
       Sieve.ofArrows_mk (fun i : ↥W ↦ V A i.val ⊓ W) (fun _ ↦ homOfLE inf_le_right) ⟨x, hx⟩,
       ⟨hxV A x, hx⟩⟩
-  · exact hasGlobalPresentation_moduleRestrictionSheaf_over M A _
+  · exact Stacks.Crystalline.GlobalCrystallineSituation.hasGlobalPresentation_moduleRestrictionSheaf_over M A _
       (Stacks.SheafOfModules.GlobalPresentationTransport.hasGlobalPresentation_overMap M
         (A.restrictOpenLE (inf_le_left : V A i.val ⊓ W ≤ V A i.val)) (hV A i.val))
 

@@ -38,15 +38,17 @@ multiplication by a section killing `M`. These are the inputs of
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,7 +87,7 @@ theorem tensorShortExact_distinguished :
         (tensorShortExactδ X K hS) ∈
       distTriang
         (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) := by
-  refine isomorphic_distinguished _
+  refine Pretriangulated.isomorphic_distinguished _
     (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj K).map_distinguished _
       hS.singleTriangle_distinguished) _
     (Triangle.isoMk _ _ (Iso.refl _)
@@ -269,3 +271,5 @@ theorem adicQuotientReduction_comp_eq_zero
 end Reduction
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

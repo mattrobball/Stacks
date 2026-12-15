@@ -196,7 +196,7 @@ theorem preservesFiniteColimits_overPullback (X : C)
     [HasSheafify J AddCommGrpCat.{w}] [HasSheafify (J.over X) AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     PreservesFiniteColimits (J.overPullback AddCommGrpCat.{w} X) :=
-  Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (Over.forget X) (J.over X) J
     (isAlmostCocontinuous_of_isCocontinuous (Over.forget X) (J.over X) J)
 
@@ -207,7 +207,7 @@ theorem preservesFiniteColimits_overMapPullback {X Y : C} (f : X ⟶ Y)
     [HasSheafify (J.over X) AddCommGrpCat.{w}] [HasSheafify (J.over Y) AddCommGrpCat.{w}]
     [(J.over Y).WEqualsLocallyBijective AddCommGrpCat.{w}] :
     PreservesFiniteColimits (J.overMapPullback AddCommGrpCat.{w} f) :=
-  Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (Over.map f) (J.over X) (J.over Y)
     (isAlmostCocontinuous_of_isCocontinuous (Over.map f) (J.over X) (J.over Y))
 

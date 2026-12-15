@@ -81,9 +81,10 @@ itself is proved in
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace Crystalline
 
@@ -93,14 +94,14 @@ variable (p : ℕ) [Fact p.Prime]
 
 /-! ### The `ℤ_(p)`-algebra structures the universal property asks for -/
 
-attribute [local instance] padicIntAlgebraAtPrime
+attribute [local instance] DividedPowers.padicIntAlgebraAtPrime
 
 /-- The `ℤ_(p)`-algebra structure on the divided power envelope `D_{P, γ}(J)`, through its
 structure map from the base `A = ℤ_[p]`. -/
 @[instance_reducible]
 def envelopeIntegersAtPrimeAlgebra :
-    Algebra (IntegersAtPrime p) ((envelope p).object : Type) :=
-  ((envelope p).structureMap.toRingHom.comp (algebraMap (IntegersAtPrime p) ℤ_[p])).toAlgebra
+    Algebra (DividedPowers.IntegersAtPrime p) ((envelope p).object : Type) :=
+  ((envelope p).structureMap.toRingHom.comp (algebraMap (DividedPowers.IntegersAtPrime p) ℤ_[p])).toAlgebra
 
 attribute [local instance] envelopeIntegersAtPrimeAlgebra
 
@@ -247,3 +248,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

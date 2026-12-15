@@ -55,9 +55,10 @@ which is what part (1) asserts.
 * [Stacks Project, Tag 06Z7](https://stacks.math.columbia.edu/tag/06Z7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -77,7 +78,7 @@ closed under kernels, cokernels and extensions, which is the characterisation of
 subcategory of [Stacks, Tag 0754]. -/
 @[stacks 06Z7 "part (1), the image of i is a weak Serre subcategory"]
 public instance adequate_isWeakSerreClass :
-    (adequate.{u, u, u} A).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, u, u} A)) where
 
 /-- **Stacks Project, Tag 06Z7**, part (1), in full and at one instantiation: the inclusion `i`
 of the adequate module-valued functors into all module-valued functors on `Alg_A` is fully
@@ -96,7 +97,7 @@ public theorem adequateInclusion_fullyFaithful_exact_isWeakSerreClass :
     (adequate.{u, u, u} A).ι.Full ∧ (adequate.{u, u, u} A).ι.Faithful ∧
       PreservesFiniteLimits (adequate.{u, u, u} A).ι ∧
       PreservesFiniteColimits (adequate.{u, u, u} A).ι ∧
-      (adequate.{u, u, u} A).IsWeakSerreClass :=
+      (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, u, u} A)) :=
   ⟨(fullyFaithful_adequateInclusion.{u, u, u} A).full,
     (fullyFaithful_adequateInclusion.{u, u, u} A).faithful,
     preservesFiniteLimits_adequateInclusion.{u, u, u} A,
@@ -106,3 +107,4 @@ public theorem adequateInclusion_fullyFaithful_exact_isWeakSerreClass :
 end AdequateFunctor
 
 end
+end Stacks

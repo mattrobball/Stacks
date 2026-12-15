@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
 /-- The underlying scheme of an abelian variety is irreducible. -/
 instance irreducibleSpace_left_of_isAbelianVariety [AlgebraicGeometry.IsAbelianVariety k A] :
     IrreducibleSpace A.left :=
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   inferInstance
 
 /-- Multiplication by a nonzero integer on an abelian variety fixes the generic point: it is
@@ -53,7 +53,7 @@ surjective, so every point is a specialization of the image of the generic point
 theorem zpow_id_left_genericPoint [AlgebraicGeometry.IsAbelianVariety k A] (n : ℤ)
     (hn : n ≠ 0) :
     ((𝟙 A : A ⟶ A) ^ n).left (genericPoint A.left) = genericPoint A.left := by
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   have hsurj := (surjective_zpow_id k A n hn).surj
   set f : A.left ⟶ A.left := ((𝟙 A : A ⟶ A) ^ n).left
   have hgen : IsGenericPoint (f (genericPoint A.left)) (⊤ : Set A.left) := by

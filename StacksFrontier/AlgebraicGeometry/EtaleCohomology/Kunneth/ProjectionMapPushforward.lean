@@ -106,7 +106,7 @@ def swapComparison :
 in the first factor, for the bifunctors with their variables interchanged. -/
 theorem adjunctionTensorMapSnd_eq_adjunctionTensorMap_swap (H : C) (G : D) :
     adjunctionTensorMapSnd adj A B α H G =
-      adjunctionTensorMap adj (CategoryTheory.Prod.swap C C ⋙ A)
+      CategoryTheory.adjunctionTensorMap adj (CategoryTheory.Prod.swap C C ⋙ A)
         (CategoryTheory.Prod.swap D D ⋙ B) (swapComparison A B α) G H :=
   rfl
 
@@ -207,7 +207,7 @@ def tensorUnitShiftIso (X : Scheme.{u}) (s : ℤ) :
       (ringedTopos Λ X)
       (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct (ringedTopos Λ X).O)
       ((unit Λ X)⟦s⟧) ≪≫
-    Functor.flipObjShiftIsoOfUnitor (tensor Λ X) (unit Λ X)
+    CategoryTheory.Functor.flipObjShiftIsoOfUnitor (tensor Λ X) (unit Λ X)
       (Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.rightUnitorNatIso
         (ringedTopos Λ X)
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct (ringedTopos Λ X).O)) s
@@ -258,7 +258,7 @@ theorem projectionFormulaMap_eq_adjunctionTensorMap (E : DerivedModules Λ X)
     (K : DerivedModules Λ Y) :
     Stacks.Cohomology.ProjectionFormulaOnRingedTopoi.projectionFormulaMap (ringedToposHom Λ f)
         (isMorphismOfSites_ringedToposHom Λ f) E K =
-      adjunctionTensorMap (adjunction Λ f) (Functor.uncurry.obj (tensor Λ Y))
+      CategoryTheory.adjunctionTensorMap (adjunction Λ f) (Functor.uncurry.obj (tensor Λ Y))
         (Functor.uncurry.obj (tensor Λ X)) (pullbackTensorIso Λ f).hom E K :=
   rfl
 

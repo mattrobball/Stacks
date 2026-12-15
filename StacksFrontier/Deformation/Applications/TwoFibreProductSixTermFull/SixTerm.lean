@@ -19,17 +19,18 @@ It contains the boundary map
 * [Stacks Project, Tag 06L5](https://stacks.math.columbia.edu/tag/06L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### The six-term sequence -/
 
 
 section SixTerm
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -49,7 +50,7 @@ public noncomputable def infBoundaryLinearMap
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) :
@@ -95,9 +96,9 @@ public theorem exact_infLegDiff_infBoundaryLinearMap
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x))
@@ -351,9 +352,9 @@ public theorem twoFibreProduct_sixTermExact
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x))
@@ -394,3 +395,4 @@ end SixTerm
 end Deformation
 
 end
+end Stacks

@@ -54,15 +54,17 @@ objects controlled: every `Xᵢ` has an atlas of countable size.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space of finite presentation over an affine scheme of the site has an affine
 étale atlas no larger than that scheme.** The space is quasi-compact (Stacks 06G5), so it has an
@@ -70,14 +72,14 @@ affine étale atlas (Stacks 03H6); the atlas is locally of finite presentation o
 base, hence of finite type and quasi-compact over it, and Stacks 04T7 bounds its size. -/
 theorem exists_atlas_size_le_of_isFinitePresentation
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (f : X ⟶ yoneda.obj V) (hf : IsFinitePresentation B S hS f) :
     ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) p ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) p ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) p ∧
-      ((BigFppfOver.toScheme B S hS).obj U).size ≤ ((BigFppfOver.toScheme B S hS).obj V).size := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) p ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) := by
   have hqc : IsQuasiCompactSpace B S hS X :=
     isQuasiCompactSpace_of_isFinitePresentation B S hS f (isAlgebraicSpace_yoneda B S hS V)
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS V inferInstance) hf
@@ -88,22 +90,22 @@ theorem exists_atlas_size_le_of_isFinitePresentation
       (isAlgebraicSpace_yoneda B S hS V) p f (isLocallyOfFinitePresentation_of_isEtale B S hS hpe)
       hf.1
   let m : U ⟶ V := yoneda.preimage (p ≫ f)
-  have hm : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map m) := by
+  have hm : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map m) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget m).1 ?_
     rwa [Functor.map_preimage]
   have := hU
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map m) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map m) := inferInstance
   exact ⟨U, p, hps, (isEtale_iff_presheaf_of_yoneda B S hS p).1 hpe,
     Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((BigFppfOver.toScheme B S hS).map m)⟩
 
 /-- A stage `Spec ℤ[j]` of a ring is a countable scheme. -/
-theorem size_finsetStage_le (hZ : B.Contains (⊤_ Scheme.{u})) (R : Type u) [CommRing R]
+theorem size_finsetStage_le (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (R : Type u) [CommRing R]
     (j : (Finset R)ᵒᵖ) :
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
-      ((BigAffineFppf.inclusion _ _ hZ).obj (finsetStage hZ R j))).size ≤ ℵ₀ := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
+      ((BigAffineFppf.inclusion _ _ hZ).obj (finsetStage hZ R j)))) ≤ ℵ₀ := by
   have := countable_adjoinFinset R j.unop
-  change (Spec (CommRingCat.of (Algebra.adjoin ℤ ((j.unop : Finset R) : Set R)))).size ≤ ℵ₀
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ ((j.unop : Finset R) : Set R))))) ≤ ℵ₀
   rw [Scheme.size_Spec]
   exact max_le le_rfl Cardinal.mk_le_aleph0
 
@@ -114,8 +116,8 @@ on the source. -/
 theorem locallyOfFinitePresentation_of_isColimit_cofan {I : Type u}
     {T : I → BigFppfOver B S hS} {V : BigFppfOver B S hS} {c : ∀ i, T i ⟶ V}
     (hV : IsColimit (Cofan.mk V c))
-    (hT : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (T i).hom)) :
-    LocallyOfFinitePresentation (B.inclusion.map V.hom) := by
+    (hT : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (T i).hom)) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) := by
   obtain ⟨hV'⟩ := nonempty_isColimit_cofan_toScheme hV
   let e := (colimit.isColimit (Discrete.functor fun i => (BigFppfOver.toScheme B S hS).obj (T i))
     ).coconePointUniqueUpToIso hV'
@@ -123,7 +125,7 @@ theorem locallyOfFinitePresentation_of_isColimit_cofan {I : Type u}
       (BigFppfOver.toScheme B S hS).map (c i) := fun i =>
     IsColimit.comp_coconePointUniqueUpToIso_hom _ hV' ⟨i⟩
   have hdesc : e.hom ≫ B.inclusion.map V.hom =
-      Sigma.desc fun i => B.inclusion.map (T i).hom := by
+      Limits.Sigma.desc fun i => B.inclusion.map (T i).hom := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [Sigma.ι_comp_desc]
     calc Sigma.ι (fun i => (BigFppfOver.toScheme B S hS).obj (T i)) i ≫ e.hom ≫
@@ -133,19 +135,19 @@ theorem locallyOfFinitePresentation_of_isColimit_cofan {I : Type u}
       _ = B.inclusion.map (T i).hom :=
           (Functor.map_comp B.inclusion (c i).left V.hom).symm.trans
             (congrArg B.inclusion.map (Over.w (c i)))
-  have _ : IsZariskiLocalAtSource (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation)
-  have _ : LocallyOfFinitePresentation (Sigma.desc fun i => B.inclusion.map (T i).hom) :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation) fun i => hT i
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (Limits.Sigma.desc fun i => B.inclusion.map (T i).hom) :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation) fun i => hT i
   rw [(Iso.eq_inv_comp e).2 hdesc]
   infer_instance
 
 /-- An object of the big fppf site over `Spec ℤ` is a *coproduct of affines* when it is the point
 of a coproduct cofan of objects with affine underlying schemes. -/
-def IsCoproductOfAffines {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-    (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ) : Prop :=
-  ∃ (K : Type u) (W : K → BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (_ : ∀ k, IsAffine ((BigFppfOver.toScheme B _ hZ).obj (W k))) (c : ∀ k, W k ⟶ V₀),
+def IsCoproductOfAffines {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) : Prop :=
+  ∃ (K : Type u) (W : K → BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (_ : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj (W k))) (c : ∀ k, W k ⟶ V₀),
     Nonempty (IsColimit (Cofan.mk V₀ c))
 
 /-- **The gluing step of Stacks 09DS.** Over `Spec ℤ`, let `f : X ⟶ Y` be separated and of finite
@@ -161,33 +163,33 @@ models is separated, of finite presentation, with target locally of finite prese
 `ℤ`, and `f` is its base change along `V ⟶ ∐ Spec ℤ[jᵢ]`, which is checked summand by summand
 over the universal coproduct `V`. -/
 theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
-    (hZ : B.Contains (⊤_ Scheme.{u})) {I : Type u} (hI : #I < B.cutoff)
-    (T : I → BigAffineFppf B (⊤_ Scheme.{u}) hZ) {V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {I : Type u} (hI : #I < B.cutoff)
+    (T : I → BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     (c : ∀ i, (BigAffineFppf.inclusion _ _ hZ).obj (T i) ⟶ V) (hV : IsColimit (Cofan.mk V c))
-    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ) (eY : D.Y.obj ≅ yoneda.obj V)
+    (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (eY : D.Y.obj ≅ yoneda.obj V)
     (hsep : IsSeparated B _ hZ D.f.hom)
-    (hbase : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
+    (hbase : ∀ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
       IsCoproductOfAffines V₀ →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ),
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         D₀.Y = (schemeSpaceFunctor B _ hZ).obj V₀ →
         IsSeparated B _ hZ D₀.f.hom →
         Stack.IsAlgebraicStack.{u, w} B _ hZ D₀.coherentCFG.val) :
     Stack.IsAlgebraicStack.{u, w} B _ hZ D.coherentCFG.val := by
   classical
-  let J := BigFppfOver.topology B (⊤_ Scheme.{u}) hZ
+  let J := BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have : J.Subcanonical := BigFppfOver.subcanonical B _ hZ
   have : HasSheafify J (Type u) := bigFppfOver_hasSheafify B _ hZ
   have : HasLimitsOfShape WalkingCospan (Sheaf J (Type u)) := inferInstance
   have : ∀ {X Y Z : Sheaf J (Type u)} (f : X ⟶ Z) (g : Y ⟶ Z), HasPullback f g :=
     fun _ _ => HasLimitsOfShape.has_limit _
   have : HasColimitsOfShape (Discrete I) (Sheaf J (Type u)) := inferInstance
-  let incl := BigAffineFppf.inclusion B (⊤_ Scheme.{u}) hZ
+  let incl := BigAffineFppf.inclusion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   -- the target, as a coproduct of representable sheaves
   have hcG : IsColimit (Cofan.mk (J.yoneda.obj V) fun i => J.yoneda.map (c i)) :=
     isColimit_yoneda_of_isColimit_toScheme B _ hZ (fun i => incl.obj (T i)) V c
       (nonempty_isColimit_cofan_toScheme hV).some
-  have hGu := isUniversalColimit_of_isColimit_sheafOfTypes J hcG
+  have hGu := CategoryTheory.isUniversalColimit_of_isColimit_sheafOfTypes J hcG
   -- the source as a sheaf, and the structure morphism
   let Xsh : Sheaf J (Type u) := ⟨D.X.obj, D.X.property.isSheaf⟩
   let a : Xsh ⟶ J.yoneda.obj V := ObjectProperty.homMk (D.f.hom ≫ eY.hom)
@@ -199,7 +201,7 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
       D.finitePresentation
   have hsepa : IsSeparated B _ hZ a.hom := isSeparated_of_isPullback B _ hZ hsqa hsep
   -- the pieces `X ×_V Tᵢ` and their models at a stage
-  let P : I → Sheaf J (Type u) := fun i => pullback a (J.yoneda.map (c i))
+  let P : I → Sheaf J (Type u) := fun i => Limits.pullback a (J.yoneda.map (c i))
   have hsqP : ∀ i, IsPullback (pullback.fst a (J.yoneda.map (c i))).hom
       (pullback.snd a (J.yoneda.map (c i))).hom a.hom (yoneda.map (c i)) := fun i =>
     isPullback_hom_of_sheaf (IsPullback.of_hasPullback a (J.yoneda.map (c i)))
@@ -207,7 +209,7 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
     isAlgebraicSpace_of_iso B _ hZ (hsqP i).isoPullback.symm
       (isAlgebraicSpace_pullback B _ hZ a.hom (yoneda.map (c i)) D.X.property
         (isAlgebraicSpace_yoneda B _ hZ _) hYV)
-  let Di : I → CoherentSituation B (⊤_ Scheme.{u}) hZ := fun i =>
+  let Di : I → CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := fun i =>
     { X := ⟨(P i).obj, hPalg i⟩
       Y := (schemeSpaceFunctor B _ hZ).obj (incl.obj (T i))
       f := ObjectProperty.homMk (pullback.snd a (J.yoneda.map (c i))).hom
@@ -218,34 +220,34 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
   choose j Xj fj k hXj hfj hsepj hsqj using fun i =>
     exists_stageModelSE hZ (T i) (Di i) (Iso.refl _) (hsepi i)
   -- the stages and the maps to them
-  let St : I → BigFppfOver B (⊤_ Scheme.{u}) hZ := fun i =>
+  let St : I → BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := fun i =>
     incl.obj (finsetStage hZ (affineRing hZ (T i)) (j i))
   let p : ∀ i, incl.obj (T i) ⟶ St i := fun i =>
     incl.map ((finsetStageCone hZ (T i)).π.app (j i))
-  have hStaff : ∀ i, IsAffine ((BigFppfOver.toScheme B _ hZ).obj (St i)) := fun i =>
+  have hStaff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj (St i)) := fun i =>
     (finsetStage hZ (affineRing hZ (T i)) (j i)).property
   -- the glued base `V₀ = ∐ Spec ℤ[jᵢ]`
   let μ : Cardinal.{u} := max ℵ₀ #I
   have hℵ : ℵ₀ ≤ μ := le_max_left _ _
   have hμ : μ < B.cutoff := max_lt B.aleph0_lt_cutoff hI
   have hIμ : #I ≤ μ := le_max_right _ _
-  have hStμ : ∀ i, ((BigFppfOver.toScheme B _ hZ).obj (St i)).size ≤ μ := fun i =>
+  have hStμ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B _ hZ).obj (St i))) ≤ μ := fun i =>
     (size_finsetStage_le hZ _ (j i)).trans hℵ
-  obtain ⟨V₀, c₀, ⟨hV₀⟩⟩ : ∃ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ) (c₀ : ∀ i, St i ⟶ V₀),
+  obtain ⟨V₀, c₀, ⟨hV₀⟩⟩ : ∃ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (c₀ : ∀ i, St i ⟶ V₀),
       Nonempty (IsColimit (Cofan.mk V₀ c₀)) :=
     BigFppfOver.exists_isColimit_cofan_of_size_le B _ hZ St hℵ hμ hIμ hStμ
   have hcG₀ : IsColimit (Cofan.mk (J.yoneda.obj V₀) fun i => J.yoneda.map (c₀ i)) :=
     isColimit_yoneda_of_isColimit_toScheme B _ hZ St V₀ c₀
       (nonempty_isColimit_cofan_toScheme hV₀).some
-  have hV₀lfp : LocallyOfFinitePresentation (B.inclusion.map V₀.hom) :=
+  have hV₀lfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) :=
     locallyOfFinitePresentation_of_isColimit_cofan hV₀ fun i => by
-      have : LocallyOfFiniteType (terminal.from
+      have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from
           ((specAdjoinFinsetDiagram (affineRing hZ (T i))).obj (j i))) :=
         locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj _ (j i)
-      have e : (show (specAdjoinFinsetDiagram (affineRing hZ (T i))).obj (j i) ⟶ ⊤_ Scheme.{u}
+      have e : (show (specAdjoinFinsetDiagram (affineRing hZ (T i))).obj (j i) ⟶ ⊤_ AlgebraicGeometry.Scheme.{u}
           from B.inclusion.map (St i).hom) = terminal.from _ := terminal.hom_ext _ _
-      change LocallyOfFinitePresentation (show (specAdjoinFinsetDiagram (affineRing hZ (T i))).obj
-        (j i) ⟶ ⊤_ Scheme.{u} from B.inclusion.map (St i).hom)
+      change AlgebraicGeometry.LocallyOfFinitePresentation (show (specAdjoinFinsetDiagram (affineRing hZ (T i))).obj
+        (j i) ⟶ ⊤_ AlgebraicGeometry.Scheme.{u} from B.inclusion.map (St i).hom)
       rw [e]
       infer_instance
   -- the glued source `X₀ = ∐ Xᵢ`
@@ -261,11 +263,11 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
   -- the glued morphism, cartesian over each summand
   let fj' : ∀ i, Xj i ⟶ yoneda.obj (St i) := fj
   let fs : ∀ i, Xs i ⟶ J.yoneda.obj (St i) := fun i => ObjectProperty.homMk (fj' i)
-  let f₀s : X₀s ⟶ J.yoneda.obj V₀ := Sigma.desc fun i => fs i ≫ J.yoneda.map (c₀ i)
+  let f₀s : X₀s ⟶ J.yoneda.obj V₀ := Limits.Sigma.desc fun i => fs i ≫ J.yoneda.map (c₀ i)
   let yc : ∀ i, yoneda.obj (St i) ⟶ yoneda.obj V₀ := fun i => yoneda.map (c₀ i)
   have hsq₀ : ∀ i, IsPullback (Sigma.ι Xs i).hom (fj' i) f₀s.hom (yc i) := fun i =>
-    isPullback_hom_of_sheaf (IsVanKampenColimit.isPullback_inj hX₀
-      (isVanKampenColimit_of_isColimit_sheafOfTypes J hcG₀) fs f₀s
+    isPullback_hom_of_sheaf (CategoryTheory.IsVanKampenColimit.isPullback_inj hX₀
+      (CategoryTheory.isVanKampenColimit_of_isColimit_sheafOfTypes J hcG₀) fs f₀s
       (fun i => Sigma.ι_comp_desc _ i) i)
   have hmono₀ : ∀ i, Mono (yc i) := fun i =>
     Sheaf.mono_hom_cofan_inj (fun i => J.yoneda.map (c₀ i)) hcG₀ i
@@ -300,7 +302,7 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
   -- the comparison `V ⟶ V₀` and the square, checked over each summand of `V`
   let q : V ⟶ V₀ := Cofan.IsColimit.desc hV fun i => p i ≫ c₀ i
   have hq : ∀ i, c i ≫ q = p i ≫ c₀ i := fun i => Cofan.IsColimit.fac hV _ i
-  have hXcolim := hGu.isColimitCofanPullback a
+  have hXcolim := (CategoryTheory.IsUniversalColimit.isColimitCofanPullback hGu a)
   let κs : Xsh ⟶ X₀s := Cofan.IsColimit.desc hXcolim fun i =>
     (ObjectProperty.homMk (k i ≫ (Sigma.ι Xs i).hom) : P i ⟶ X₀s)
   have hκ : ∀ i, pullback.fst a (J.yoneda.map (c i)) ≫ κs =
@@ -326,13 +328,13 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
     intro i
     rw [hκ]
     exact isPullback_sheaf_of_hom (hsqi i)
-  have hPs := hGu.isPullback_of_forall_isPullback κs a f₀s (J.yoneda.map q) hw hi
+  have hPs := (CategoryTheory.IsUniversalColimit.isPullback_of_forall_isPullback hGu κs a f₀s (J.yoneda.map q) hw hi)
   have hPp : IsPullback κs.hom a.hom f₀s.hom (yoneda.map q) := isPullback_hom_of_sheaf hPs
   have hP' : IsPullback κs.hom D.f.hom f₀s.hom (eY.hom ≫ yoneda.map q) :=
     hPp.of_iso (Iso.refl _) (Iso.refl _) eY.symm (Iso.refl _) (by simp) (by simp [a]) (by simp)
       (by simp)
   -- the glued situation and the conclusion, as in the affine case
-  let D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ :=
+  let D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     { X := ⟨X₀s.obj, hX₀alg⟩
       Y := (schemeSpaceFunctor B _ hZ).obj V₀
       f := ObjectProperty.homMk f₀s.hom
@@ -359,13 +361,13 @@ as its base change `Coh_{X_V/V}` is
 (`AlgebraicGeometry.Space.CoherentSituation.isAlgebraicStack_of_baseChange`), and the latter is
 `AlgebraicGeometry.Space.isAlgebraicStack_of_coproductAffine`. -/
 theorem isAlgebraicStack_of_overIntegers {B : BigFppfSite.{u}}
-    (hZ : B.Contains (⊤_ Scheme.{u})) (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hsep : IsSeparated B _ hZ D.f.hom)
     (hdiag : Stack.HasRepresentableDiagonal B _ hZ D.coherentCFG)
-    (hbase : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
+    (hbase : ∀ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
       IsCoproductOfAffines V₀ →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ),
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         D₀.Y = (schemeSpaceFunctor B _ hZ).obj V₀ →
         IsSeparated B _ hZ D₀.f.hom →
         Stack.IsAlgebraicStack.{u, w} B _ hZ D₀.coherentCFG.val) :
@@ -394,14 +396,14 @@ the finiteness of tangent spaces (Stacks 08W8), the effectivity of formal object
 and of square-zero systems (from Flatness on Spaces, Theorem 0CXB), `Coh_{X/Y}` is an algebraic
 stack. -/
 theorem isAlgebraicStack_overIntegers_of_artinInputs {B : BigFppfSite.{u}}
-    (hZ : B.Contains (⊤_ Scheme.{u})) (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hsep : IsSeparated B _ hZ D.f.hom)
-    (hdiag : ∀ D : CoherentSituation B (⊤_ Scheme.{u}) hZ,
+    (hdiag : ∀ D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ,
       Stack.HasRepresentableDiagonal B _ hZ D.coherentCFG)
-    (hinputs : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
+    (hinputs : ∀ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
       IsCoproductOfAffines V₀ →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) hZ),
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         D₀.Y = (schemeSpaceFunctor B _ hZ).obj V₀ → IsSeparated B _ hZ D₀.f.hom →
         Stack.IsSizeBounded B _ hZ D₀.coherentCFG ∧
         Stack.HasFiniteDimensionalTangentSpaces B _ hZ D₀.coherentCFG ∧
@@ -420,3 +422,4 @@ theorem isAlgebraicStack_overIntegers_of_artinInputs {B : BigFppfSite.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

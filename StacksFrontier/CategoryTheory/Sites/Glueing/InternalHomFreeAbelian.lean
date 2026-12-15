@@ -72,9 +72,10 @@ the pointwise addition.
 * [Stacks Project, Tag 0D86](https://stacks.math.columbia.edu/tag/0D86)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -89,6 +90,7 @@ private theorem congr_app_apply {I D : Type*} [Category I] [Category D] {FD : D 
   ConcreteCategory.congr_hom (NatTrans.congr_app h i) x
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 
@@ -562,7 +564,7 @@ def abelianSheafHomPrimeDiagram (F : Sheaf J AddCommGrpCat.{u}) :
   map f := (AbelianSheafReading.endofunctorNatTrans J
     (SheafHomAdj.sheafHomContraMap ((presheafToSheaf J (Type u)).map f.unop))).app F
   map_id P := by
-    rw [unop_id, Functor.map_id, SheafHomAdj.sheafHomContraMap_id,
+    rw [unop_id, CategoryTheory.Functor.map_id, SheafHomAdj.sheafHomContraMap_id,
       AbelianSheafReading.endofunctorNatTrans_id]
     rfl
   map_comp f g := by
@@ -632,3 +634,4 @@ end SheafHomPrime
 end CategoryTheory
 
 end
+end Stacks

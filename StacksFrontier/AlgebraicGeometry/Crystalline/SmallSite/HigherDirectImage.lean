@@ -73,6 +73,7 @@ universe-general Kan extension exactness of
 * [Stacks Project, Tag 07IK](https://stacks.math.columbia.edu/tag/07IK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,7 +83,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -97,7 +98,7 @@ def opensMapMorphismOfTopoi {X Y : TopCat.{u}} (g : X ⟶ Y) :
       (Sheaf (Opens.grothendieckTopology Y) (Type (u + 1))) :=
   haveI : PreservesFiniteLimits ((Opens.map g).op.lan :
       ((Opens Y)ᵒᵖ ⥤ Type (u + 1)) ⥤ (Opens X)ᵒᵖ ⥤ Type (u + 1)) :=
-    lan_preservesFiniteLimits_of_representablyFlat.{u, u, u + 1, u, u} (Opens.map g)
+    CategoryTheory.lan_preservesFiniteLimits_of_representablyFlat.{u, u, u + 1, u, u} (Opens.map g)
   { pushforward := (Opens.map g).sheafPushforwardContinuous (Type (u + 1))
       (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)
     inverseImage := (Opens.map g).sheafPullback (Type (u + 1))
@@ -159,10 +160,10 @@ variable (S S' : GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X �
 
 /-- The divided power scheme `T = S ×_{S'} T'` of [Stacks, Tag 07MJ], the fibre product of the
 divided power base `S` and the ambient divided power scheme of `(U', T', δ')` over `S'`. -/
-abbrev pullbackBase : DividedPowerScheme.{u} := pullback fS A'.obj.toBase
+abbrev pullbackBase : DividedPowerScheme.{u} := Limits.pullback fS A'.obj.toBase
 
 /-- The scheme `U = X ×_{X'} U'` of [Stacks, Tag 07MJ]. -/
-abbrev pullbackSource : Scheme.{u} := pullback fX A'.obj.toX
+abbrev pullbackSource : Scheme.{u} := Limits.pullback fX A'.obj.toX
 
 /-- The structure morphism `U ⟶ S₀` of `U` over the closed fibre of `S`, through `U ⟶ X`. -/
 abbrev pullbackSourceToClosedFiber : pullbackSource S S' fX A' ⟶ closedFiber S.S :=
@@ -330,3 +331,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

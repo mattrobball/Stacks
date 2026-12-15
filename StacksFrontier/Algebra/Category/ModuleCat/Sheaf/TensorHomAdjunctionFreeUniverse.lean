@@ -116,10 +116,10 @@ theorem sheafTensorHomEquiv_apply
         (((((sheafTensorHomEquiv R F G H b).val.app (Opposite.op U)).hom x).app
           (Opposite.op (Over.mk q))).hom (FreeUniverse.restrSection R.obj G.val U q y)) =
       FreeUniverse.globalTensorHom R.obj F.val G.val H.val
-        ((sheafificationForgetAdjunction R).homEquiv (F.val.tensorObj G.val) H b) T
+        ((sheafificationForgetAdjunction R).homEquiv ((PresheafOfModules.tensorObj F.val G.val)) H b) T
         (F.val.restrictₛₗ q.op x ⊗ₜ y) :=
   FreeUniverse.presheafTensorHomEquiv_apply R.obj F.val G.val H.val
-    ((sheafificationForgetAdjunction R).homEquiv (F.val.tensorObj G.val) H b) U x q y
+    ((sheafificationForgetAdjunction R).homEquiv ((PresheafOfModules.tensorObj F.val G.val)) H b) U x q y
 
 end Stacks.SheafOfModules.InternalHom.FreeUniverse
 

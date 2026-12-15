@@ -18,11 +18,13 @@ extensions of fibres of `p₁, p₂`.
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 universe u
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- **Exactness on the fibres gives exactness after every base change.** For two maps
@@ -54,3 +56,4 @@ theorem EqualizerTensorExact.of_residueField_of_algebra {A C D : Type u} [CommRi
     (by rw [Algebra.algebraMap_self, Ideal.comap_id]) (h _)
 
 end AlgHom
+end Stacks

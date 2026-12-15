@@ -46,6 +46,7 @@ file only assembles them into the equivalence:
 * [Stacks Project, Tag 05BD](https://stacks.math.columbia.edu/tag/05BD)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -54,20 +55,21 @@ open Stacks.AlgebraicGeometry.Tag05JXGeneral
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 05JX.** A quasi-compact morphism is universally closed precisely when all of its
 locally finitely presented base changes are closed, or equivalently when its
 base changes to all finite-dimensional affine spaces are closed. -/
 @[stacks 05JX]
-theorem universallyClosed_tfae {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] :
+theorem universallyClosed_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] :
     List.TFAE
-      [UniversallyClosed f,
-       ∀ (S' : Scheme.{u}) (g : S' ⟶ S),
-         LocallyOfFinitePresentation g → IsClosedMap (pullback.snd f g),
-       ∀ n : ℕ, IsClosedMap (AffineSpace.map (ULift.{u} (Fin n)) f)] := by
+      [AlgebraicGeometry.UniversallyClosed f,
+       ∀ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S),
+         AlgebraicGeometry.LocallyOfFinitePresentation g → IsClosedMap (pullback.snd f g),
+       ∀ n : ℕ, IsClosedMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f)] := by
   tfae_have 1 → 3 := fun hf n =>
-    hf.universally_isClosedMap _ _ _ (AffineSpace.isPullback_map f)
+    hf.universally_isClosedMap _ _ _ (AlgebraicGeometry.AffineSpace.isPullback_map f)
   tfae_have 3 → 2 := fun h S' g _ =>
     isClosedMap_pullbackSnd_of_forall_isClosedMap_affineSpaceMap f h S' g
   tfae_have 2 → 1 := fun h =>
@@ -77,3 +79,4 @@ theorem universallyClosed_tfae {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

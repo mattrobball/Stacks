@@ -59,16 +59,18 @@ isomorphism, the category being abelian.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A topological space made into a ringed space by the constant sheaf of rings on the
 one-element ring. It carries no information beyond the space itself, and serves only to let
 results stated for a ringed space be applied to a sheaf of rings on a bare space. -/
-private def auxiliaryRingedSpace (X : TopCat.{u}) : RingedSpace.{u + 1, u} where
+private def auxiliaryRingedSpace (X : TopCat.{u}) : AlgebraicGeometry.RingedSpace.{u + 1, u} where
   carrier := X
   presheaf := (Functor.const (Opens X)ᵒᵖ).obj (CommRingCat.of PUnit.{u + 2})
   IsSheaf := by
@@ -82,7 +84,7 @@ private def auxiliaryRingedSpace (X : TopCat.{u}) : RingedSpace.{u + 1, u} where
 becomes an epimorphism after restriction to `W`. For a section of the target over an open of
 `Over W`, the opens on which it lifts cover that open, which is local surjectivity for the
 topology induced on `Over W`. -/
-private lemma epi_over_of_locallySurjOn {Y : RingedSpace.{u + 1, u}}
+private lemma epi_over_of_locallySurjOn {Y : AlgebraicGeometry.RingedSpace.{u + 1, u}}
     {R : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}}
     {F G : SheafOfModules.{u} R} (φ : G ⟶ F) (W : Opens Y)
     (h : Stacks.SheafOfModules.LocallySurjective.LocallySurjOn (X := Y) φ W) :
@@ -157,7 +159,7 @@ which is bijective on the stalk at a point is an isomorphism after restriction t
 neighbourhood of that point. -/
 @[stacks 01Y3 "part (4)"]
 public theorem exists_isIso_over_of_stalk_isIso {F G : SheafOfModules.{u} R}
-    [F.IsCoherent] [G.IsFiniteType] (φ : G ⟶ F) (x : X)
+    [(Root.SheafOfModules.IsCoherent F)] [G.IsFiniteType] (φ : G ⟶ F) (x : X)
     (hx : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf R.obj).map φ.val))) :
     ∃ U : Opens X, x ∈ U ∧ IsIso (φ.over U) := by
@@ -167,7 +169,7 @@ public theorem exists_isIso_over_of_stalk_isIso {F G : SheafOfModules.{u} R}
     (ConcreteCategory.isIso_iff_bijective _).1 hx
   obtain ⟨U, hxU, hmono⟩ :=
     Stacks.SheafOfModules.exists_isMono_over_of_stalk_injective φ x hbij.1
-  have := SheafOfModules.IsCoherent.isFiniteType (M := F)
+  have := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
   obtain ⟨V, hxV, hV⟩ := exists_nbhd_forall_le_epi_over φ x hbij.2
   refine ⟨U ⊓ V, ⟨hxU, hxV⟩, ?_⟩
   have := mono_over_of_le φ (inf_le_left : U ⊓ V ≤ U) hmono
@@ -175,3 +177,4 @@ public theorem exists_isIso_over_of_stalk_isIso {F G : SheafOfModules.{u} R}
   exact isIso_of_mono_of_epi _
 
 end AlgebraicGeometry
+end Stacks

@@ -98,9 +98,10 @@ match up.
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₂ u₂ v₁ u₁ vI uI r v u
 
@@ -109,6 +110,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- **The hypothesis of part (4) of Stacks 0738 is satisfiable.** On the trivial topology the only
 covering sieve of `U` is the maximal one, which is refined by the one-member family `{𝟙 U}`; its
@@ -119,12 +121,12 @@ only fibre product is `U` itself, and every object of the trivial site is quasi-
 degenerate topology either: on the discrete topology every sieve covers, and the empty family
 refines the empty sieve.) -/
 public theorem hasFiniteQuasiCompactCoverings_bot (U : C) :
-    (⊥ : GrothendieckTopology C).HasFiniteQuasiCompactCoverings U := by
+    (HasFiniteQuasiCompactCoverings (⊥ : GrothendieckTopology C) U) := by
   intro S hS
   refine ⟨{ I₀ := PUnit, X := fun _ => U, f := fun _ => 𝟙 U }, inferInstance, ?_, ?_, ?_⟩
-  · rw [bot_covering, ← Sieve.id_mem_iff_eq_top]
+  · rw [GrothendieckTopology.bot_covering, ← Sieve.id_mem_iff_eq_top]
     exact Sieve.ofArrows_mk _ _ PUnit.unit
-  · rw [bot_covering.1 hS]
+  · rw [GrothendieckTopology.bot_covering.1 hS]
     exact le_top
   · exact fun _ _ => ⟨U, 𝟙 U, 𝟙 U, IsPullback.of_horiz_isIso ⟨by simp⟩,
       isQuasiCompactObject_bot U⟩
@@ -132,6 +134,7 @@ public theorem hasFiniteQuasiCompactCoverings_bot (U : C) :
 end GrothendieckTopology
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable (J : GrothendieckTopology C)
 
@@ -214,7 +217,7 @@ The underlying map of sets is the comparison map for sheaves of sets, which is b
 (4) of Stacks 0738; forgetting the module structure commutes with the colimit by the previous
 statement, and the forgetful functor reflects isomorphisms. -/
 public theorem preservesFilteredColimitsOfSize_sheafSections_moduleCat
-    (R : Type r) [Ring R] {U : C} (H : J.HasFiniteQuasiCompactCoverings U) :
+    (R : Type r) [Ring R] {U : C} (H : (GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) :
     PreservesFilteredColimitsOfSize.{max u v, max u v}
       ((sheafSections J (ModuleCat.{max u v} R)).obj (op U)) := by
   let := hasWeakSheafify_moduleCat.{r, v, u} J R
@@ -254,9 +257,9 @@ is `CategoryTheory.Sheaf.composeAndSheafify`, the left adjoint of
 `sheafCompose J (forget (ModuleCat R))`, applied to a finitely presentable object, and that
 adjoint's right adjoint preserves filtered colimits. -/
 public theorem isFinitelyPresentable_composeAndSheafify_free_sheafifiedYoneda
-    (R : Type max u v) [Ring R] {U : C} (H : J.HasFiniteQuasiCompactCoverings U) :
+    (R : Type max u v) [Ring R] {U : C} (H : (GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) :
     IsFinitelyPresentable.{max u v}
-      ((composeAndSheafify J (ModuleCat.free R)).obj ((sheafifiedYoneda J).obj U)) := by
+      ((CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj ((sheafifiedYoneda J).obj U)) := by
   let := hasWeakSheafify_moduleCat.{max u v, v, u} J R
   let := isFinitelyPresentable_sheafifiedYoneda J H
   let : (sheafCompose J (forget (ModuleCat.{max u v} R))).IsFinitelyAccessible.{max u v} :=
@@ -272,14 +275,14 @@ variable (R : Type max u v) [Ring R] [HasWeakSheafify J (ModuleCat.{max u v} R)]
 coverings are refined by finite coverings with quasi-compact fibre products, is finitely
 presentable. -/
 public theorem isFinitelyPresentable_sigma_composeAndSheafify_free_sheafifiedYoneda
-    {k : ℕ} (W : Fin k → C) (hW : ∀ i, J.HasFiniteQuasiCompactCoverings (W i))
+    {k : ℕ} (W : Fin k → C) (hW : ∀ i, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (W i)))
     [HasColimitsOfShape (Discrete (Fin k)) (Sheaf J (ModuleCat.{max u v} R))] :
     IsFinitelyPresentable.{max u v}
-      (∐ fun i ↦ (composeAndSheafify J (ModuleCat.free R)).obj
+      (∐ fun i ↦ (CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj
         ((sheafifiedYoneda J).obj (W i))) := by
   have : ∀ j : Discrete (Fin k),
       IsFinitelyPresentable.{max u v}
-        ((Discrete.functor fun i ↦ (composeAndSheafify J (ModuleCat.free R)).obj
+        ((Discrete.functor fun i ↦ (CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj
           ((sheafifiedYoneda J).obj (W i))).obj j) := by
     rintro ⟨i⟩
     exact isFinitelyPresentable_composeAndSheafify_free_sheafifiedYoneda J R (hW i)
@@ -295,13 +298,13 @@ ring on a quasi-compact quasi-separated scheme, and hence the step of the module
 **Stacks 09Z4** that does not depend on the geometry of the small étale site. -/
 public theorem isFinitelyPresentable_coequalizer_sigma_composeAndSheafify_free
     {n m : ℕ} (U : Fin n → C) (V : Fin m → C)
-    (hU : ∀ i, J.HasFiniteQuasiCompactCoverings (U i))
-    (hV : ∀ j, J.HasFiniteQuasiCompactCoverings (V j))
+    (hU : ∀ i, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (U i)))
+    (hV : ∀ j, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (V j)))
     [HasColimitsOfShape (Discrete (Fin n)) (Sheaf J (ModuleCat.{max u v} R))]
     [HasColimitsOfShape (Discrete (Fin m)) (Sheaf J (ModuleCat.{max u v} R))]
-    (f g : (∐ fun j ↦ (composeAndSheafify J (ModuleCat.free R)).obj
+    (f g : (∐ fun j ↦ (CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj
           ((sheafifiedYoneda J).obj (V j))) ⟶
-        ∐ fun i ↦ (composeAndSheafify J (ModuleCat.free R)).obj
+        ∐ fun i ↦ (CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj
           ((sheafifiedYoneda J).obj (U i)))
     [HasColimit (parallelPair f g)] :
     IsFinitelyPresentable.{max u v} (coequalizer f g) := by
@@ -331,3 +334,4 @@ end Sheaf
 end CategoryTheory
 
 end
+end Stacks

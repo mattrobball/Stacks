@@ -99,7 +99,7 @@ basic open of `U` around the point is
 `Stacks.SheafOfModules.StalkEpiMono.epi_of_exists_sections`.
 
 The source is arbitrary: nothing is assumed of `M`. -/
-public theorem epi_of_forall_exists_surjective_app_affineOpen {X : Scheme.{u}} {M N : X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.epi_of_forall_exists_surjective_app_affineOpen {X : Scheme.{u}} {M N : X.Modules}
     [N.IsQuasicoherent] (φ : M ⟶ N)
     (h : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧
       ∀ t : Γ(N, U), ∃ s : Γ(M, U), φ.app U s = t) :

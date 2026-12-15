@@ -67,6 +67,7 @@ with a retract that is not a biproduct projection, which is exactly what Stacks 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -74,15 +75,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
   [HasDerivedCategory.{d} (Modules.{u, u} B S hS X.obj X.property)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -148,3 +150,4 @@ theorem hasTorAmplitude_iff_forall_modulePullback (f : X ⟶ Y) (het : IsEtale B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

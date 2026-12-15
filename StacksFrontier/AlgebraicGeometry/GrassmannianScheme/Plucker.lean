@@ -41,14 +41,16 @@ costs nothing and saves the bookkeeping of ordered subsets.
 * [Stacks Project, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SectionsToProjectiveSpace Stacks.ProjGlobalSectionsAppTop
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Maximal minors -/
 
@@ -146,34 +148,34 @@ variable {k n}
 
 /-- The coordinates of a chart, as global sections. -/
 def chartCoords (ι : Fin (n - k) ↪ Fin n) :
-    ChartIndex.{u} ι → Γ(Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))), ⊤) :=
-  AffineSpace.toSpecMvPolyIntEquiv _ (𝟙 _)
+    ChartIndex.{u} ι → Γ(AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))), ⊤) :=
+  AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ (𝟙 _)
 
 /-- **The Plücker coordinates of a scheme mapping to a chart**: the maximal minors of the
 pulled back chart matrix, indexed by the coordinates of `ℙᴺ`. -/
-def pluckerSections {T : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
+def pluckerSections {T : AlgebraicGeometry.Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     Fin (pluckerDim k n + 1) → Γ(T, ⊤) :=
-  fun t => plucker (chartMatrix ι (AffineSpace.toSpecMvPolyIntEquiv _ g))
+  fun t => plucker (chartMatrix ι (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ g))
     ((pluckerIndexEquiv k n).symm t)
 
 /-- The Plücker coordinate indexed by the chart's own embedding `ι` is `1`. -/
-theorem pluckerSections_self {T : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
+theorem pluckerSections_self {T : AlgebraicGeometry.Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     pluckerSections ι g (pluckerIndexEquiv k n ι) = 1 := by
   rw [pluckerSections, Equiv.symm_apply_apply, plucker_chartMatrix_self]
 
 /-- The Plücker coordinates of a scheme mapping to a chart generate the unit ideal. -/
-theorem span_pluckerSections {T : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
+theorem span_pluckerSections {T : AlgebraicGeometry.Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     Ideal.span (Set.range (pluckerSections ι g)) = ⊤ :=
   Ideal.eq_top_of_isUnit_mem _
     (Ideal.subset_span ⟨pluckerIndexEquiv k n ι, rfl⟩)
     (by rw [pluckerSections_self]; exact isUnit_one)
 
 /-- The Plücker sections pull back. -/
-theorem appTop_pluckerSections {T T' : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n) (f : T' ⟶ T)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
+theorem appTop_pluckerSections {T T' : AlgebraicGeometry.Scheme.{u}} (ι : Fin (n - k) ↪ Fin n) (f : T' ⟶ T)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
     (t : Fin (pluckerDim k n + 1)) :
     f.appTop (pluckerSections ι g t) = pluckerSections ι (f ≫ g) t := by
   rw [pluckerSections, pluckerSections, ← plucker_map]
@@ -183,14 +185,14 @@ theorem appTop_pluckerSections {T T' : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n) 
 
 /-- **The Plücker morphism of a chart.** -/
 def chartPluckerMap (ι : Fin (n - k) ↪ Fin n) :
-    Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))) ⟶
+    AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))) ⟶
       projectiveSpaceAtUniverse.{u} (pluckerDim k n) :=
   toProjectiveSpaceAtUniverse (pluckerSections ι (𝟙 _)) (span_pluckerSections ι (𝟙 _))
 
 /-- A morphism into a chart followed by the chart's Plücker morphism is the morphism of the
 pulled back Plücker sections. -/
-theorem comp_chartPluckerMap {T : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
+theorem comp_chartPluckerMap {T : AlgebraicGeometry.Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     g ≫ chartPluckerMap ι =
       toProjectiveSpaceAtUniverse (pluckerSections ι g) (span_pluckerSections ι g) := by
   have hg : Ideal.span (Set.range fun t => g.appTop (pluckerSections ι (𝟙 _) t)) = ⊤ := by
@@ -201,9 +203,9 @@ theorem comp_chartPluckerMap {T : Scheme.{u}} (ι : Fin (n - k) ↪ Fin n)
     (funext fun t => by rw [appTop_pluckerSections, Category.comp_id]) _ _
 
 /-- **The chart Plücker morphisms agree where two charts meet.** -/
-theorem chartPluckerMap_compat {T : Scheme.{u}} {ι κ : Fin (n - k) ↪ Fin n}
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
-    (h : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
+theorem chartPluckerMap_compat {T : AlgebraicGeometry.Scheme.{u}} {ι κ : Fin (n - k) ↪ Fin n}
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
+    (h : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
     (hgh : g ≫ chart k n ι = h ≫ chart k n κ) :
     g ≫ chartPluckerMap ι = h ≫ chartPluckerMap κ := by
   obtain ⟨E, hE, hM⟩ := exists_isUnit_det_chartMatrix_eq_mul g h hgh
@@ -233,3 +235,4 @@ theorem chart_comp_pluckerMap (ι : Fin (n - k) ↪ Fin n) :
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

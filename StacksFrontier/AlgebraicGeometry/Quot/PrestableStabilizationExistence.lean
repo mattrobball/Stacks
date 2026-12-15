@@ -40,13 +40,15 @@ because every field-valued point lifts to a member of the covering over the same
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,7 +79,7 @@ over `S` satisfying conditions (1) and (2) of Stacks 0E8A. -/
 theorem exists_stabilization_of_etale
     {X : CurveFamily B hZ} (hX : IsPrestableCurveFamily B hZ X) {g : ℕ} (hg : 2 ≤ g)
     (hgen : X.HasFibresOfGenus g) {ι : Type u} {W : ι → BigFppfOver B integerBase hZ}
-    (φ : ∀ i, W i ⟶ X.base) (hφ : ∀ i, Etale ((𝒯).map (φ i)))
+    (φ : ∀ i, W i ⟶ X.base) (hφ : ∀ i, AlgebraicGeometry.Etale ((𝒯).map (φ i)))
     (hsurj : ∀ x : (𝒯).obj X.base, ∃ i, x ∈ Set.range ((𝒯).map (φ i)))
     (hlift : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
       ∃ i, ∃ p' : Space.FieldValuedPoint B integerBase hZ (schemeSpace (W i)).obj,
@@ -142,3 +144,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,9 +56,9 @@ theorem nbhdHomComparisonOn_bijective_of_forall
     (G F : AlgebraicGeometry.SheafOfModules.CoherentModules V.openSet.toScheme.ringCatSheaf)
     (hdim : AssociatedPointsClosureDimensionBoundOn V F.obj) :
     Function.Bijective (nbhdHomComparisonOn V G F) := by
-  have : IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
   obtain ⟨F', ⟨eF₀⟩, -, hF'⟩ := exists_extension_associatedPointsClosureDimensionBound V F.obj hdim
-  obtain ⟨G₀, hG₀, ⟨eG₀⟩, -⟩ := exists_isCoherent_extension_associatedPoints_subset V.openSet G.obj
+  obtain ⟨G₀, hG₀, ⟨eG₀⟩, -⟩ := AlgebraicGeometry.exists_isCoherent_extension_associatedPoints_subset V.openSet G.obj
   let G' : AlgebraicGeometry.SheafOfModules.CoherentModules
       (complementZeroLocus A a : Scheme).ringCatSheaf := ⟨G₀, hG₀⟩
   let eG : restrictCoherentModules V.openSet.ι G' ≅ G := ObjectProperty.isoMk _ eG₀
@@ -128,8 +128,8 @@ theorem completionFullyFaithful_finiteLocallyFree_on (hIa : I ≤ a)
           krullDimToEInt (closureLocalDimension A p z))
     (V : OpensNearVanishing A I a)
     (G F : AlgebraicGeometry.SheafOfModules.CoherentModules V.openSet.toScheme.ringCatSheaf)
-    (_hG : Scheme.Modules.IsFiniteLocallyFree G.obj)
-    (hF : Scheme.Modules.IsFiniteLocallyFree F.obj) :
+    (_hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj)
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F.obj) :
     Function.Bijective (nbhdHomComparisonOn V G F) :=
   nbhdHomComparisonOn_bijective hIa hcomplete hdualizing V G F
     (associatedPointsClosureDimensionBoundOn_of_isFiniteLocallyFree V F.obj hF hdim)

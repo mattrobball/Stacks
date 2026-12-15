@@ -19,18 +19,20 @@ lying over the restriction of `y` form a functor on `P`. It is the functor on wh
 * `AlgebraicGeometry.Space.ChartGlue.algFunctor`: the functor `C ↦ {g ∈ X(Spec C) | f g = y}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
   (P : ObjectProperty (CommAlgCat.{u} (ringOf B S hS T')))
-  (hP : ∀ C : P.FullSubcategory, B.Contains (Spec (CommRingCat.of C.obj)))
+  (hP : ∀ C : P.FullSubcategory, B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C.obj)))
 
 /-- The spectrum of an algebra of `P`, as an object of the site. -/
 abbrev specP (C : P.FullSubcategory) : BigFppfOver B S hS := specObj B S hS T' C.obj (hP C)
@@ -67,3 +69,4 @@ def algFunctor : P.FullSubcategory ⥤ Type u where
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

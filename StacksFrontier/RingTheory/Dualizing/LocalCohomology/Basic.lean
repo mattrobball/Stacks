@@ -28,7 +28,8 @@ only names the right adjoint it produces.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -46,3 +47,4 @@ noncomputable def localCohomologyFunctor
   (localCohomologyRightAdjoint A I hI).1
 
 end Dualizing
+end Stacks

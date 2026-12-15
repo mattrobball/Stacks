@@ -57,6 +57,7 @@ Stacks 0DDJ: for `f` finite it is an isomorphism on the whole unbounded derived 
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
@@ -64,13 +65,14 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open Opposite
 open Stacks.Cohomology.ZModSheaf (zmodRingSheaf)
 
 universe u v w₁ w₂ w₃ w₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -110,8 +112,8 @@ public theorem isIso_of_forall_isIso_bigEtaleRestriction_mapDerivedCategory_map
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_forall_isIso_bigEtaleRestriction_map B AddCommGrpCat.{u + 1} _ fun U ↦ ?_
-  exact ((bigEtaleRestriction B AddCommGrpCat.{u + 1} S U).isIso_mapDerivedCategory_map_iff
-    ψ).1 (h U) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (bigEtaleRestriction B AddCommGrpCat.{u + 1} S U)
+    ψ)).1 (h U) n
 
 end Restriction
 
@@ -189,7 +191,7 @@ private theorem isIso_app_of_forall_isKInjective_iso {A : Type (u + 2)} [Categor
 Here `Rf_{small,*}` and `Rf_{big,*}` are any right derived functors, on the unbounded derived
 categories, of the direct images of abelian sheaves along `f` on the small and the big étale
 sites. -/
-public theorem isIso_bigSmallEtaleDerivedBaseChange_of_isFinite [IsFinite (B.inclusion.map f)] :
+public theorem isIso_bigSmallEtaleDerivedBaseChange_of_isFinite [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     IsIso (bigSmallEtaleDerivedBaseChange B f RfSmall RfBig αSmall αBig) := by
   have := smallEtaleSheaf_isGrothendieckAbelian B T
   have := bigEtaleSheaf_isGrothendieckAbelian B T
@@ -207,7 +209,7 @@ public theorem isIso_bigSmallEtaleDerivedBaseChange_of_isFinite [IsFinite (B.inc
   have : IsIso ((NatTrans.mapHomologicalComplex (bigSmallEtaleBaseChange B AddCommGrpCat.{u + 1} f
       (bigEtaleAbelianProjectionAdjunction B T) (bigEtaleAbelianProjectionAdjunction B S))
       (ComplexShape.up ℤ)).app I) := by
-    refine ⟨⟨(NatTrans.mapHomologicalComplex (inv (bigSmallEtaleBaseChange B AddCommGrpCat.{u + 1}
+    refine ⟨⟨(NatTrans.mapHomologicalComplex (CategoryTheory.inv (bigSmallEtaleBaseChange B AddCommGrpCat.{u + 1}
       f (bigEtaleAbelianProjectionAdjunction B T) (bigEtaleAbelianProjectionAdjunction B S)))
       (ComplexShape.up ℤ)).app I, ?_, ?_⟩⟩ <;> ext n <;> simp
   have : ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -229,7 +231,7 @@ open Stacks.EtaleCohomology
 
 /-- The comparison `derivedBaseChangeMapUnit` for the base change data of a square of schemes and
 a transformation `θ`, written out. -/
-private theorem derivedBaseChangeMapUnit_app_etaleAbelian {X X' Y Y' : Scheme.{u}}
+private theorem derivedBaseChangeMapUnit_app_etaleAbelian {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (θ : etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ⟶
       etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f')
@@ -259,7 +261,7 @@ private theorem derivedBaseChangeMapUnit_app_etaleAbelian {X X' Y Y' : Scheme.{u
 `Stacks.EtaleCohomology.etaleAbelianDerivedBaseChange` `g⁻¹ Rf_* ⟶ Rf'_* (g')⁻¹` of a commutative
 square of schemes is `Stacks.Cohomology.UnboundedComplexes.derivedBaseChangeMap` of the underived
 comparison `Stacks.EtaleCohomology.etaleAbelianBaseChange`. -/
-public theorem etaleAbelianDerivedBaseChange_eq_derivedBaseChangeMap {X X' Y Y' : Scheme.{u}}
+public theorem etaleAbelianDerivedBaseChange_eq_derivedBaseChangeMap {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y') (h : g' ≫ f = f' ≫ g) :
     etaleAbelianDerivedBaseChange.{u, v} f g g' f' h =
       Stacks.Cohomology.UnboundedComplexes.derivedBaseChangeMap
@@ -665,14 +667,14 @@ public theorem isIso_derivedBaseChangeMap_bounded_app_of_cohomologyCommutesWithB
     (Ψ.mapDerivedCategoryFactorsh.app _).symm ≪≫ Ψ.mapDerivedCategory.mapIso e
   have hE : (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       ((Ψ.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))).IsGE n := by
-    have := Functor.isGE_obj_mapDerivedCategory Ψ K n hK
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory Ψ K n hK
     rw [DerivedCategory.isGE_iff] at this ⊢
     exact fun i hi ↦ (this i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso eE)
   have hTE : Stacks.Torsion.torsionCohomologyProperty.{u + 1} X.obj.smallEtaleTopology
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         ((Ψ.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) := fun i ↦
     (Stacks.Torsion.torsionSheafProperty _).prop_of_iso
-      (((Ψ.mapDerivedCategoryHomologyIso i).app K).symm ≪≫
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ i)).app K).symm ≪≫
         (DerivedCategory.homologyFunctor _ i).mapIso eE.symm)
       (SmallEtale.torsionSheafProperty_sheafEquiv_functor_obj B X _ (hT i))
   exact isIso_etaleAbelianDerivedBaseChange_of_cohomologyCommutesWithBaseChange h095T sq _ n hE hTE
@@ -713,7 +715,7 @@ underlying abelian complex of `K`.
 sheaf of rings `ℤ/nℤ`; as in Stacks 0F0C, the base change maps are maps of abelian complexes,
 applied to the underlying abelian complex. -/
 public theorem isIso_bigSmallEtaleDerivedBaseChange_app_toSheaf_of_zmod {n : ℕ}
-    (h0F0C : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
+    (h0F0C : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' (B.inclusion.map f) g)
       (E : DerivedCategory (SheafOfModules.{u + 1}
         (zmodRingSheaf.{u + 1} T.obj.smallEtaleTopology n))),
@@ -757,3 +759,4 @@ end Reduction
 end AlgebraicGeometry
 
 end
+end Stacks

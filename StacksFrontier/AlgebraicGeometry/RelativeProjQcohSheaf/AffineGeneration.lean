@@ -72,7 +72,7 @@ lives over `f⁻¹S` rather than over `T`. Both are already carried by
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace Stacks.PullbackTensorCoherence
-open Stacks.SheafOfModules.TensorPower RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules.TensorPower _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

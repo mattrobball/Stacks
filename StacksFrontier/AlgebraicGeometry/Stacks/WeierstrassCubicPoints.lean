@@ -76,11 +76,13 @@ morphisms into the plane cubic can be rewritten.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial HomogeneousLocalization
+namespace Stacks
+open CategoryTheory _root_.MvPolynomial _root_.HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -131,8 +133,8 @@ theorem map_irrelevant_eq_top_of_isUnit {S : Type*} [CommRing S] (κ : coordRing
 homomorphism `κ` out of `R[x, y, z]/(F)` under which the coordinates generate the unit ideal. -/
 def specPoint {S : Type u} [CommRing S] (κ : coordRingOf W →+* S)
     (hκ : (HomogeneousIdeal.irrelevant (gradingOf W)).toIdeal.map κ = ⊤) :
-    Spec (CommRingCat.of S) ⟶ projOf W :=
-  Proj.fromOfGlobalSections (gradingOf W) ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ)
+    AlgebraicGeometry.Spec (CommRingCat.of S) ⟶ projOf W :=
+  AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf W) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ)
     (by rw [← Ideal.map_map, hκ, Ideal.map_top])
 
 /-- `specPoint` depends only on the ring homomorphism, not on the proof that it generates. -/
@@ -155,12 +157,12 @@ theorem zeroOf_eq_specPoint : zeroOf W = specPoint W (evalZeroOf W)
 `S'` obtained by composing the homogeneous coordinates with `S → S'`. -/
 theorem SpecMap_specPoint {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
     (κ : coordRingOf W →+* S) (hκ) (hκ') :
-    Spec.map (CommRingCat.ofHom φ) ≫ specPoint W κ hκ = specPoint W (φ.comp κ) hκ' := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ specPoint W κ hκ = specPoint W (φ.comp κ) hκ' := by
   refine (Proj.comp_fromOfGlobalSections _ _ _ _ ?_).trans
     (Proj.fromOfGlobalSections_congr ?_ _ _)
   · rw [← Ideal.map_map, ← Ideal.map_map, hκ, Ideal.map_top, Ideal.map_top]
   · refine RingHom.ext fun a => ?_
-    exact congr($(Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ)).hom (κ a)).symm
+    exact congr($(AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ)).hom (κ a)).symm
 
 /-- A ring homomorphism out of `R[x, y, z]/(F)` is the evaluation of polynomials at the images of
 the coordinates. -/
@@ -176,7 +178,7 @@ theorem specPoint_congr_unit {S : Type u} [CommRing S] (κ κ' : coordRingOf W �
     (hX : ∀ i, κ' (coordOf W i) = w * κ (coordOf W i)) (hκ hκ') :
     specPoint W κ hκ = specPoint W κ' hκ' := by
   refine Proj.fromOfGlobalSections_congr_unit (gradingOf W) _ _
-    (Units.map (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.toMonoidHom w) ?_ _ _
+    (Units.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.toMonoidHom w) ?_ _ _
   intro d a ha
   obtain ⟨P, hP, rfl⟩ := (Stacks.HomogeneousIdeal.mem_quotientGrading_iff _ a).mp ha
   rw [mem_homogeneousSubmodule] at hP
@@ -184,7 +186,7 @@ theorem specPoint_congr_unit {S : Type u} [CommRing S] (κ κ' : coordRingOf W �
     have h1 := congr($(comp_mk_eq_eval₂Hom W κ) P)
     have h2 := congr($(comp_mk_eq_eval₂Hom W κ') P)
     simp only [RingHom.comp_apply] at h1 h2
-    rw [h1, h2, coe_eval₂Hom, coe_eval₂Hom, ← hP.eval₂_const_mul]
+    rw [h1, h2, coe_eval₂Hom, coe_eval₂Hom, ← (Stacks.MvPolynomial.IsHomogeneous.eval₂_const_mul hP)]
     congr 1
     · exact RingHom.ext fun a => hC a
     · exact funext hX
@@ -194,16 +196,16 @@ theorem specPoint_congr_unit {S : Type u} [CommRing S] (κ κ' : coordRingOf W �
 /-- A point with values in `S` lies over `Spec S ⟶ Spec R` given by the coefficients. -/
 theorem specPoint_projectionOf {S : Type u} [CommRing S] (κ : coordRingOf W →+* S) (hκ) :
     specPoint W κ hκ ≫ projectionOf W =
-      Spec.map (CommRingCat.ofHom (κ.comp (algebraMap R (coordRingOf W)))) := by
-  change Proj.fromOfGlobalSections _ _ _ ≫ Proj.toSpecZero (gradingOf W) ≫
-    Spec.map (CommRingCat.ofHom (toGradingZeroOf W)) = _
-  rw [Proj.fromOfGlobalSections_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  have : (((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ).comp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (κ.comp (algebraMap R (coordRingOf W)))) := by
+  change AlgebraicGeometry.Proj.fromOfGlobalSections _ _ _ ≫ AlgebraicGeometry.Proj.toSpecZero (gradingOf W) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf W)) = _
+  rw [AlgebraicGeometry.Proj.fromOfGlobalSections_toSpecZero_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+  have : (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ).comp
       (algebraMap (gradingOf W 0) (coordRingOf W))).comp (toGradingZeroOf W) =
-      (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp (κ.comp (algebraMap R (coordRingOf W))) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp (κ.comp (algebraMap R (coordRingOf W))) :=
     RingHom.ext fun _ => rfl
-  rw [this, CommRingCat.ofHom_comp, Spec.map_comp, CommRingCat.ofHom_hom, ← Category.assoc,
-    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.id_comp]
+  rw [this, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, CommRingCat.ofHom_hom, ← Category.assoc,
+    AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.id_comp]
 
 /-- The induced homomorphism `(A_t)₀ → S` of a ring homomorphism `κ` with `κ t = 1` sends the
 fraction `p / tᵏ` to `κ p`. -/
@@ -240,30 +242,30 @@ the standard chart of that section.** If `κ t = 1` for `t` homogeneous of posit
 `(A_t)₀ → S`, `p / tᵏ ↦ κ p`, followed by `AlgebraicGeometry.Proj.awayι`. -/
 theorem fromOfGlobalSections_eq_SpecMap_awayι {S : Type u} [CommRing S] (κ : A →+* S) {t : A}
     {d : ℕ} (hd : t ∈ 𝒜 d) (h0d : 0 < d) (h : κ t = 1) (hκ) :
-    Proj.fromOfGlobalSections 𝒜 ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ) hκ =
-      Spec.map (CommRingCat.ofHom ((Localization.awayLift κ t (h ▸ isUnit_one)).comp
-        (algebraMap (Away 𝒜 t) (Localization.Away t)))) ≫ Proj.awayι 𝒜 t hd h0d := by
-  let X := Spec (CommRingCat.of S)
-  let f := (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ
+    AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ) hκ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Localization.awayLift κ t (h ▸ isUnit_one)).comp
+        (algebraMap (Away 𝒜 t) (Localization.Away t)))) ≫ AlgebraicGeometry.Proj.awayι 𝒜 t hd h0d := by
+  let X := AlgebraicGeometry.Spec (CommRingCat.of S)
+  let f := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.comp κ
   have hf1 : f t = 1 := by simp [f, h]
-  have hU : X.basicOpen (f t) = ⊤ := by rw [hf1, Scheme.basicOpen_one]
+  have hU : X.basicOpen (f t) = ⊤ := by rw [hf1, AlgebraicGeometry.Scheme.basicOpen_one]
   have : IsIso (X.basicOpen (f t)).ι := by
-    rw [hU, ← Scheme.topIso_hom]; infer_instance
+    rw [hU, ← AlgebraicGeometry.Scheme.topIso_hom]; infer_instance
   refine (cancel_epi (X.basicOpen (f t)).ι).mp ?_
   rw [Stacks.ProjGlobalSectionsAppTop.ι_comp_fromOfGlobalSections _ _ _ h0d hd,
-    ← Proj.basicOpenIsoSpec_inv_ι]
-  suffices e : Proj.toBasicOpenOfGlobalSections 𝒜 f rfl h0d hd ≫
-      (Proj.basicOpenIsoSpec 𝒜 t hd h0d).hom = (X.basicOpen (f t)).ι ≫
-        Spec.map (CommRingCat.ofHom ((Localization.awayLift κ t (h ▸ isUnit_one)).comp
+    ← AlgebraicGeometry.Proj.basicOpenIsoSpec_inv_ι]
+  suffices e : AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 f rfl h0d hd ≫
+      (AlgebraicGeometry.Proj.basicOpenIsoSpec 𝒜 t hd h0d).hom = (X.basicOpen (f t)).ι ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Localization.awayLift κ t (h ▸ isUnit_one)).comp
           (algebraMap (Away 𝒜 t) (Localization.Away t)))) by
     rw [← reassoc_of% e, Iso.hom_inv_id_assoc]
   rw [Stacks.ProjGlobalSectionsAppTop.toBasicOpenOfGlobalSections_basicOpenIsoSpec_hom]
   have hι : (X.basicOpen (f t)).ι = (X.basicOpen (f t)).toSpecΓ ≫
-      Spec.map (X.presheaf.map (homOfLE le_top).op) ≫
-        Spec.map (Scheme.ΓSpecIso (CommRingCat.of S)).inv := by
-    rw [← Category.assoc, Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top, Category.assoc,
-      toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  rw [hι, Category.assoc, Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE le_top).op) ≫
+        AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S)).inv := by
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top, Category.assoc,
+      AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  rw [hι, Category.assoc, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   refine CommRingCat.hom_ext (Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext _ hd
     fun k p hp => ?_)
@@ -279,15 +281,15 @@ theorem fromOfGlobalSections_eq_SpecMap_awayι {S : Type u} [CommRing S] (κ : A
 end General
 
 /-- The open immersion `Spec R[x, y, z]/(F)_{(tᵢ)} ⟶ E` of the standard chart `D₊(tᵢ)`. -/
-def awayιOf (i : Fin 3) : Spec (CommRingCat.of (Away (gradingOf W) (coordOf W i))) ⟶ projOf W :=
-  Proj.awayι (gradingOf W) (coordOf W i) (coordOf_mem W i) one_pos
+def awayιOf (i : Fin 3) : AlgebraicGeometry.Spec (CommRingCat.of (Away (gradingOf W) (coordOf W i))) ⟶ projOf W :=
+  AlgebraicGeometry.Proj.awayι (gradingOf W) (coordOf W i) (coordOf_mem W i) one_pos
 
 /-- The chart `awayιOf W i` is an open immersion. -/
-instance (i : Fin 3) : IsOpenImmersion (awayιOf W i) :=
-  inferInstanceAs (IsOpenImmersion (Proj.awayι (gradingOf W) (coordOf W i) _ one_pos))
+instance (i : Fin 3) : AlgebraicGeometry.IsOpenImmersion (awayιOf W i) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Proj.awayι (gradingOf W) (coordOf W i) _ one_pos))
 
 /-- The standard open `D₊(f)` of the plane cubic, for `f` in its homogeneous coordinate ring. -/
-def basicOpenOf (f : coordRingOf W) : (projOf W).Opens := Proj.basicOpen (gradingOf W) f
+def basicOpenOf (f : coordRingOf W) : (projOf W).Opens := AlgebraicGeometry.Proj.basicOpen (gradingOf W) f
 
 /-- A point lies in `D₊(f)` when `f` is not in its homogeneous prime. -/
 theorem mem_basicOpenOf (f : coordRingOf W) (p : projOf W) :
@@ -296,13 +298,13 @@ theorem mem_basicOpenOf (f : coordRingOf W) (p : projOf W) :
 
 /-- The image of the chart `awayιOf W i` is `D₊(tᵢ)`. -/
 theorem opensRange_awayιOf (i : Fin 3) : (awayιOf W i).opensRange = basicOpenOf W (coordOf W i) :=
-  Proj.opensRange_awayι (gradingOf W) (coordOf W i) _ one_pos
+  AlgebraicGeometry.Proj.opensRange_awayι (gradingOf W) (coordOf W i) _ one_pos
 
 /-- **A point whose `i`-th homogeneous coordinate is `1` factors through the standard chart
 `D₊(tᵢ)`**, as `Spec` of the ring homomorphism `awayLiftOf` followed by `awayιOf`. -/
 theorem specPoint_eq_awayι {S : Type u} [CommRing S] (κ : coordRingOf W →+* S) (i : Fin 3)
     (h : κ (coordOf W i) = 1) (hκ) :
-    specPoint W κ hκ = Spec.map (CommRingCat.ofHom (awayLiftOf W κ i h)) ≫ awayιOf W i :=
+    specPoint W κ hκ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (awayLiftOf W κ i h)) ≫ awayιOf W i :=
   fromOfGlobalSections_eq_SpecMap_awayι _ κ (coordOf_mem W i) one_pos h _
 
 /-! ### Dehomogenization -/
@@ -363,7 +365,7 @@ theorem eval₂_awayCoord (i : Fin 3) {P : MvPolynomial (Fin 3) R} {k : ℕ} (hP
     simp only [Function.comp_apply, HomogeneousLocalization.algebraMap_apply, awayCoord,
       HomogeneousLocalization.Away.val_mk, u, ← Localization.mk_one_eq_algebraMap,
       Localization.mk_mul, one_mul, mul_one, pow_one]
-  rw [hv, hP.eval₂_const_mul, HomogeneousLocalization.Away.val_mk]
+  rw [hv, (Stacks.MvPolynomial.IsHomogeneous.eval₂_const_mul hP), HomogeneousLocalization.Away.val_mk]
   have hc : (algebraMap (Away (gradingOf W) (coordOf W i)) (Localization.Away (coordOf W i))).comp
       (awayConst W i) = (algebraMap (coordRingOf W) (Localization.Away (coordOf W i))).comp
         ((Ideal.Quotient.mk _).comp MvPolynomial.C) := RingHom.ext fun a => by
@@ -426,3 +428,4 @@ theorem awayLiftOf_bijective {S : Type*} [CommRing S] (κ : coordRingOf W →+* 
   exact eval₂_awayCoord W i hP hp
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

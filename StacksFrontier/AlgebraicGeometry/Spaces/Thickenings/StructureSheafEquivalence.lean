@@ -129,7 +129,7 @@ isomorphic: precompose with `e.inverse` and cancel `e.inverse ⋙ e.functor`.
 The resulting isomorphism is pinned down by
 `CategoryTheory.Equivalence.cancelCompLeft_hom_app`: at an object in the image of `e.functor` it
 is the given isomorphism. -/
-noncomputable def cancelCompLeft (e : E ≌ F) {P Q : F ⥤ Gr}
+noncomputable def _root_.Stacks.CategoryTheory.Equivalence.cancelCompLeft (e : E ≌ F) {P Q : F ⥤ Gr}
     (c : e.functor ⋙ P ≅ e.functor ⋙ Q) : P ≅ Q :=
   (e.invFunIdAssoc P).symm ≪≫ Functor.isoWhiskerLeft e.inverse c ≪≫ e.invFunIdAssoc Q
 
@@ -139,14 +139,14 @@ isomorphism `CategoryTheory.Equivalence.cancelCompLeft` is the one it was cancel
 The two counits which cancellation introduces are the image under `e.functor` of the unit, by
 the triangle identity `CategoryTheory.Equivalence.functor_unit_comp`, so naturality of `c` along
 that unit removes them. -/
-theorem cancelCompLeft_hom_app (e : E ≌ F) {P Q : F ⥤ Gr}
+theorem _root_.Stacks.CategoryTheory.Equivalence.cancelCompLeft_hom_app (e : E ≌ F) {P Q : F ⥤ Gr}
     (c : e.functor ⋙ P ≅ e.functor ⋙ Q) (X : E) :
-    (e.cancelCompLeft c).hom.app (e.functor.obj X) = c.hom.app X := by
+    ((Stacks.CategoryTheory.Equivalence.cancelCompLeft e c)).hom.app (e.functor.obj X) = c.hom.app X := by
   have hunit : e.functor.map (e.unit.app X) = e.counitInv.app (e.functor.obj X) :=
     (e.counitInv_app_functor X).symm
   have hnat := c.hom.naturality (e.unit.app X)
   dsimp only [Functor.comp_map] at hnat
-  simp only [cancelCompLeft, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
+  simp only [Stacks.CategoryTheory.Equivalence.cancelCompLeft, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, invFunIdAssoc_inv_app,
     invFunIdAssoc_hom_app]
   rw [← hunit, reassoc_of% hnat, ← Functor.map_comp, e.functor_unit_comp,
@@ -178,8 +178,8 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X' : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
 
 /-! ### The equivalence of small étale topoi at the universe of the structure rings -/
 
@@ -194,24 +194,24 @@ subsite of that of `X` (`AlgebraicGeometry.Space.thickeningChartBaseChange_isDen
 restriction along it is an equivalence by the comparison lemma; and that restriction *is* the
 direct image, by Stacks 03G8 for a representable morphism
 (`AlgebraicGeometry.Space.smallEtaleRingedToposHom_representable`). -/
-theorem isEquivalence_smallEtaleDirectImage_of_isThickening (hG : IsThickening B S hS X' G) :
-    (smallToposMorphismTypeU B S hS
-      (IsThickening.inclusion B S hS hG)).pushforward.IsEquivalence := by
-  let := isContinuous_smallBaseChange B S hS (IsThickening.inclusion B S hS hG)
-    (isClosedImmersion_inclusion_of_isThickening B S hS hG).rep
-  let := thickeningChartBaseChange_isDenseSubsite B S hS hG
-  let : ∀ W : (SmallEtale B S hS (IsThickening.space B S hS hG).obj)ᵒᵖ,
-      HasLimitsOfShape (StructuredArrow W (thickeningChartBaseChange B S hS hG).op) (Type u) :=
-    fun W => hasLimitsOfShape_structuredArrow_smallBaseChange_op B S hS
-      (IsThickening.inclusion B S hS hG)
-      (isClosedImmersion_inclusion_of_isThickening B S hS hG).rep W
-  have hE : ((thickeningChartBaseChange B S hS hG).sheafPushforwardContinuous (Type u)
-      (SmallEtale.topology B S hS X'.obj)
-      (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj)).IsEquivalence :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEquivalence_smallEtaleDirectImage_of_isThickening (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+      (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.IsEquivalence := by
+  let := Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening B S hS hG).rep
+  let := Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange_isDenseSubsite B S hS hG
+  let : ∀ W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG).obj)ᵒᵖ,
+      HasLimitsOfShape (StructuredArrow W (Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG).op) (Type u) :=
+    fun W => Stacks.AlgebraicGeometry.Space.hasLimitsOfShape_structuredArrow_smallBaseChange_op B S hS
+      (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)
+      (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening B S hS hG).rep W
+  have hE : ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange B S hS hG).sheafPushforwardContinuous (Type u)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG).obj)).IsEquivalence :=
     inferInstance
   exact Functor.isEquivalence_of_iso
-    (smallEtaleRingedToposHom_representable B S hS (IsThickening.inclusion B S hS hG)
-      (isClosedImmersion_inclusion_of_isThickening B S hS hG).rep).symm
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_representable B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)
+      (Stacks.AlgebraicGeometry.Space.isClosedImmersion_inclusion_of_isThickening B S hS hG).rep).symm
 
 /-- **The equivalence of small étale sheaf topoi of a thickening**, at the universe of the
 structure rings: the sheaves of sets on the small étale site of the closed subspace `X` of a
@@ -221,25 +221,25 @@ image of the inclusion.
 This is `AlgebraicGeometry.Space.spacesEtaleSheafEquiv_of_isThickening` presented so that the
 equivalence is the geometric direct image itself, which is what lets it be cancelled from a
 composite of direct images. -/
-noncomputable def smallEtaleToposEquivOfIsThickening (hG : IsThickening B S hS X' G) :
-    Sheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj) (Type u) ≌
-      Sheaf (SmallEtale.topology B S hS X'.obj) (Type u) :=
-  letI := isEquivalence_smallEtaleDirectImage_of_isThickening B S hS hG
-  (smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward.asEquivalence
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG).obj) (Type u) ≌
+      Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj) (Type u) :=
+  letI := Stacks.AlgebraicGeometry.Space.isEquivalence_smallEtaleDirectImage_of_isThickening B S hS hG
+  (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.asEquivalence
 
 /-- The functor of `AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening` is the direct
 image of sheaves of sets along the inclusion of the thickening. -/
 @[simp]
-lemma smallEtaleToposEquivOfIsThickening_functor (hG : IsThickening B S hS X' G) :
-    (smallEtaleToposEquivOfIsThickening B S hS hG).functor =
-      (smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward := rfl
+lemma _root_.Stacks.AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening_functor (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening B S hS hG).functor =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward := rfl
 
 /-! ### Two morphisms agreeing on the closed subspace -/
 
 section Restrict
 
-variable {Y' : AlgebraicSpaces B S hS} (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
-  (h : IsThickening.inclusion B S hS hG ≫ a' = IsThickening.inclusion B S hS hG ≫ b')
+variable {Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
+  (h : Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ a' = Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ b')
 
 /-- The two direct images `(a')_*` and `(b')_*` become isomorphic after precomposition with the
 direct image of the inclusion `i : X ⟶ X'` of the thickening: by functoriality of the direct
@@ -248,14 +248,14 @@ composites are the direct image of `i ≫ a' = i ≫ b'`.
 
 No thickening hypothesis is used here; what the thickening supplies is that `i_*` is an
 equivalence, so that this precomposition may be cancelled. -/
-noncomputable def smallEtaleCompPushforwardIsoOfRestrictEq :
-    (smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward ⋙
-        (smallToposMorphismTypeU B S hS a').pushforward ≅
-      (smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward ⋙
-        (smallToposMorphismTypeU B S hS b').pushforward :=
-  smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) a' ≪≫
-    eqToIso (congrArg (fun k => (smallToposMorphismTypeU B S hS k).pushforward) h) ≪≫
-    (smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) b').symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward ⋙
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a').pushforward ≅
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward ⋙
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward :=
+  Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a' ≪≫
+    eqToIso (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward) h) ≪≫
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b').symm
 
 /-- **Two morphisms out of a thickening which agree on its closed subspace have isomorphic
 direct images of sheaves of sets.**  For a thickening `G ⊂ X'` with inclusion `i : X ⟶ X'` and
@@ -267,11 +267,11 @@ The comparison is pinned down by
 image `i_*F` it is `AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq`, which is
 nothing but functoriality of the direct image and the hypothesis.  Since `i_*` is an
 equivalence, that determines it. -/
-noncomputable def smallEtalePushforwardIsoOfRestrictEq :
-    (smallToposMorphismTypeU B S hS a').pushforward ≅
-      (smallToposMorphismTypeU B S hS b').pushforward :=
-  (smallEtaleToposEquivOfIsThickening B S hS hG).cancelCompLeft
-    (smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a').pushforward ≅
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward :=
+  (Stacks.CategoryTheory.Equivalence.cancelCompLeft (Stacks.AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening B S hS hG)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h))
 
 /-- **The comparison of the two direct images is functoriality of the direct image.**  On a
 sheaf of the form `i_*F`, for `i` the inclusion of the thickening, the comparison
@@ -282,13 +282,13 @@ isomorphism of Stacks 03G2 part (3) followed by the hypothesis `i ≫ a' = i ≫
 This is the characterising property of the comparison: it says what the isomorphism *is*, and
 since `i_*` is an equivalence every sheaf is of that form, so nothing is left unsaid.  It is
 `CategoryTheory.Equivalence.cancelCompLeft_hom_app`. -/
-theorem smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward
-    (F : Sheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj) (Type u)) :
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-        ((smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward.obj F) =
-      (smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app F :=
-  (smallEtaleToposEquivOfIsThickening B S hS hG).cancelCompLeft_hom_app
-    (smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h) F
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space B S hS hG).obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app F :=
+  (Stacks.CategoryTheory.Equivalence.cancelCompLeft_hom_app (Stacks.AlgebraicGeometry.Space.smallEtaleToposEquivOfIsThickening B S hS hG)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h) F)
 
 /-- **The same comparison for the inverse images.**  Two morphisms out of a thickening agreeing
 on its closed subspace have isomorphic inverse images of sheaves of sets.
@@ -296,12 +296,12 @@ on its closed subspace have isomorphic inverse images of sheaves of sets.
 This is uniqueness of left adjoints: `(a')^{-1}` and `(b')^{-1}` are both left adjoint to
 `(a')_*`, the second after transporting its adjunction along
 `AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq`. -/
-noncomputable def smallEtaleInverseImageIsoOfRestrictEq :
-    (smallToposMorphismTypeU B S hS a').inverseImage ≅
-      (smallToposMorphismTypeU B S hS b').inverseImage :=
-  Adjunction.leftAdjointUniq (smallToposMorphismTypeU B S hS a').adj
-    ((smallToposMorphismTypeU B S hS b').adj.ofNatIsoRight
-      (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).symm)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageIsoOfRestrictEq :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a').inverseImage ≅
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').inverseImage :=
+  Adjunction.leftAdjointUniq (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a').adj
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').adj.ofNatIsoRight
+      (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).symm)
 
 /-! ### The structure sheaf -/
 
@@ -322,11 +322,11 @@ It is what lets the structure maps `(a')^♯` and `(b')^♯` be compared, and so
 @[stacks 05ZM "the structure sheaf transported across the equivalence of étale topoi of a \
 thickening: the direct image of the structure sheaf of the ambient space depends only on the \
 restriction of the morphism to the closed subspace"]
-noncomputable def structureRingSheafDirectImageIsoOfRestrictEq :
-    structureRingSheafDirectImage B S hS a' ≅ structureRingSheafDirectImage B S hS b' :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq :
+    Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS a' ≅ Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS b' :=
   pullbackRingSheafIsoOfNatIso.{u, u, u, u + 1, u, u + 1}
-    (SmallEtale.topology B S hS Y'.obj) (structureRingSheaf B S hS X')
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
 
 /-- **The structure-sheaf half of [Stacks Project, Tag 05ZM] for sheaves of commutative
 rings.**  This is the spelling in which the structure map `fSharp` of
@@ -334,16 +334,16 @@ rings.**  This is the spelling in which the structure map `fSharp` of
 @[stacks 05ZM "the structure sheaf transported across the equivalence of étale topoi of a \
 thickening, for sheaves of commutative rings: the direct image functor of sheaves of \
 commutative rings depends only on the restriction of the morphism to the closed subspace"]
-noncomputable def pushforwardCommRingFunctorIsoOfRestrictEq :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq :
     pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-        (smallToposMorphismTypeU B S hS a') ≅
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a') ≅
       pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-        (smallToposMorphismTypeU B S hS b') :=
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b') :=
   pullbackCommRingSheafFunctorIsoOfNatIso.{u, u, u, u + 1, u, u + 1}
-    (SmallEtale.topology B S hS Y'.obj)
-    (Φ := (smallToposMorphismTypeU B S hS a').pushforward)
-    (Φ' := (smallToposMorphismTypeU B S hS b').pushforward)
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+    (Φ := (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a').pushforward)
+    (Φ' := (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
 
 /-- **On underlying sheaves of sets the ring comparison is the set comparison.**  Forgetting the
 ring structure in `AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq` gives
@@ -354,31 +354,31 @@ sheaves of sets, with the ring operations carried along.  In particular whatever
 the values of the comparison of sheaves of sets — notably
 `AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward` — is known
 about it. -/
-theorem forget_structureRingSheafDirectImageIsoOfRestrictEq :
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
-        (structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom =
-      (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-        ((sheafCompose (SmallEtale.topology B S hS X'.obj) (forget RingCat.{u})).obj
-          (structureRingSheaf B S hS X')) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget_structureRingSheafDirectImageIsoOfRestrictEq :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
+        (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom =
+      (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+        ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj) (forget RingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')) :=
   ringSheafMap_pullbackRingSheafMapOfNatTrans.{u, u, u, u + 1, u, u + 1}
-    (SmallEtale.topology B S hS Y'.obj) (structureRingSheaf B S hS X')
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom
 
 /-- The same for the comparison of sheaves of commutative rings: on underlying sheaves of sets
 `AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq` is again
 `AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq`.  So the commutative and the
 non-commutative comparisons are the same comparison. -/
-theorem forget_pushforwardCommRingFunctorIsoOfRestrictEq :
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget CommRingCat.{u})).map
-        ((pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          (smallEtaleRingedTopos B S hS X').O) =
-      (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-        ((sheafCompose (SmallEtale.topology B S hS X'.obj) (forget CommRingCat.{u})).obj
-          (smallEtaleRingedTopos B S hS X').O) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget_pushforwardCommRingFunctorIsoOfRestrictEq :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (forget CommRingCat.{u})).map
+        ((Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O) =
+      (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+        ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj) (forget CommRingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O) :=
   pullbackCommRingSheafIsoOfNatIso_hom_forget.{u, u, u, u + 1, u, u + 1}
-    (SmallEtale.topology B S hS Y'.obj)
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
-    (smallEtaleRingedTopos B S hS X').O
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O
 
 /-- **The structure map of `a'`, read into the direct image along `b'`.**  Through
 `AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq` the structure map
@@ -388,10 +388,10 @@ theorem forget_pushforwardCommRingFunctorIsoOfRestrictEq :
 This pair of parallel homomorphisms of sheaves of rings on the small étale site of `Y'` is what
 [Stacks Project, Tag 0618] takes the difference of, and the identification which puts them in
 parallel is the structure-sheaf half of [Stacks Project, Tag 05ZM]. -/
-noncomputable def structureSharpOfRestrictEq :
-    structureRingSheaf B S hS Y' ⟶ structureRingSheafDirectImage B S hS b' :=
-  structureSharp B S hS a' ≫
-    (structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.structureSharpOfRestrictEq :
+    Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y' ⟶ Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS b' :=
+  Stacks.AlgebraicGeometry.Space.structureSharp B S hS a' ≫
+    (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom
 
 end Restrict
 

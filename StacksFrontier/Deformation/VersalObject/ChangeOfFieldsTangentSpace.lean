@@ -86,7 +86,8 @@ supplied as named local instances rather than being sought by synthesis.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w y z
 
@@ -905,7 +906,7 @@ private theorem associatedClassesChangeOfFields_naturality
   let incB := (changeOfFieldsFiberInclusion S 𝓕.p B).obj a
   let oldFiberOp : 𝓕.p.op.Fiber (Opposite.op (comp.obj B)) :=
     ⟨Opposite.op a.val, congrArg Opposite.op a.property⟩
-  let oldPBop := 𝓕.p.op.pullbackFiber oldFiberOp (comp.map f).op
+  let oldPBop := (CategoryTheory.Functor.pullbackFiber 𝓕.p.op oldFiberOp (comp.map f).op)
   let a' : 𝓕.p.Fiber (comp.obj C) :=
     ⟨Opposite.unop oldPBop.val, congrArg Opposite.unop oldPBop.property⟩
   let oldArrow := (Functor.IsPreFibered.pullbackMap oldFiberOp.property
@@ -959,7 +960,7 @@ private theorem associatedClassesChangeOfFields_naturality
   let : q.op.IsFibered := hq.cofibered.isFibered
   let newFiberOp : q.op.Fiber (Opposite.op B) :=
     ⟨Opposite.op incB.val, congrArg Opposite.op incB.property⟩
-  let newPBop := q.op.pullbackFiber newFiberOp f.op
+  let newPBop := (CategoryTheory.Functor.pullbackFiber q.op newFiberOp f.op)
   let b : q.Fiber C :=
     ⟨Opposite.unop newPBop.val, congrArg Opposite.unop newPBop.property⟩
   let newArrow := (Functor.IsPreFibered.pullbackMap newFiberOp.property f.op).unop
@@ -985,12 +986,12 @@ private theorem associatedClassesChangeOfFields_naturality
       classOf_eq 𝓖 hq.cofibered
         ((changeOfFieldsFiberInclusion S 𝓕.p C).obj a')]
     let incC := (changeOfFieldsFiberInclusion S 𝓕.p C).obj a'
-    have hPB : q.op.isoClassPresheaf.map f.op.op (q.op.isoClassMk newFiberOp) =
-        q.op.isoClassMk newPBop :=
-      Functor.isoClassPresheaf_map_isoClassMk (p := q.op) f.op newFiberOp
-    have hWA' : q.op.isoClassMk newPBop = q.op.isoClassMk
+    have hPB : (CategoryTheory.Functor.isoClassPresheaf q.op).map f.op.op ((CategoryTheory.Functor.isoClassMk q.op newFiberOp)) =
+        (CategoryTheory.Functor.isoClassMk q.op newPBop) :=
+      CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk (p := q.op) f.op newFiberOp
+    have hWA' : (CategoryTheory.Functor.isoClassMk q.op newPBop) = (CategoryTheory.Functor.isoClassMk q.op
         (⟨Opposite.op incC.val, congrArg Opposite.op incC.property⟩ :
-          q.op.Fiber (Opposite.op C)) := by
+          q.op.Fiber (Opposite.op C))) := by
       exact hPB.symm.trans hWA
     have hClassRep : Quotient.mk (isIsomorphicSetoid (q.Fiber C)) b =
         Quotient.mk (isIsomorphicSetoid (q.Fiber C)) incC := by
@@ -1018,10 +1019,10 @@ private theorem associatedClassesChangeOfFields_naturality
             _ = _ := rfl }
       have hHom : q.IsHomLift (𝟙 C) i'.hom := by
         let : q.op.IsHomLift (𝟙 (Opposite.op C)) i.inv.val := i.inv.property
-        simpa [i'] using isHomLift_unop q (𝟙 (Opposite.op C)) i.inv.val
+        simpa [i'] using CategoryTheory.isHomLift_unop q (𝟙 (Opposite.op C)) i.inv.val
       have hInv : q.IsHomLift (𝟙 C) i'.inv := by
         let : q.op.IsHomLift (𝟙 (Opposite.op C)) i.hom.val := i.hom.property
-        simpa [i'] using isHomLift_unop q (𝟙 (Opposite.op C)) i.hom.val
+        simpa [i'] using CategoryTheory.isHomLift_unop q (𝟙 (Opposite.op C)) i.hom.val
       let := hHom
       let := hInv
       let j : b ≅ incC := {
@@ -1928,3 +1929,4 @@ public theorem tangentSpaceChangeOfFields_tmul_one
   rfl
 
 end Deformation
+end Stacks

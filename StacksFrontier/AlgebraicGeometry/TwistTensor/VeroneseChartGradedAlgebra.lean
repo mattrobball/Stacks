@@ -133,8 +133,8 @@ cancellation, not a computation.
 universe u
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AmpleFiniteAvoidance (grading)
 open Stacks.AlgebraicGeometry.GoodOpenIntTwist (goodOpen twist theta)
@@ -332,17 +332,17 @@ by the comparison of [Stacks, Tag 01CD].  This is the source algebra of `twistCo
 def pbTwistMul (n m : ℤ) :
     pbTwist L hL n ⊗ pbTwist L hL m ⟶ pbTwist L hL (n + m) :=
   (pullbackTensorModulesIso (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)
-      (twistingSheaf (grading L) n) (twistingSheaf (grading L) m)).inv ≫
+      (twistingSheaf (AmpleFiniteAvoidance.grading L) n) (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).inv ≫
     (Scheme.Modules.pullback (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)).map
-      (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (grading L) n m)
+      (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (AmpleFiniteAvoidance.grading L) n m)
 
 /-- The source multiplication, unfolded. -/
 theorem pbTwistMul_eq (n m : ℤ) :
     pbTwistMul L hL n m =
       (pullbackTensorModulesIso (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)
-          (twistingSheaf (grading L) n) (twistingSheaf (grading L) m)).inv ≫
+          (twistingSheaf (AmpleFiniteAvoidance.grading L) n) (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).inv ≫
         (Scheme.Modules.pullback (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)).map
-          (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (grading L) n m) :=
+          (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (AmpleFiniteAvoidance.grading L) n m) :=
   rfl
 
 /-- **The multiplication isomorphism of the twists on `W₁`, unfolded.**
@@ -351,11 +351,11 @@ the restriction of the multiplication map of [Stacks, Tag 01MO]; this names that
 `goodTwistMul_eq` below is a congruence under one pullback rather than one defeq of the whole
 composite. -/
 private theorem twistMulIso_hom_unfold (n m : ℤ) :
-    (Stacks.AlgebraicGeometry.GoodOpenIntTwist.twistMulIso (grading L) n m).hom =
-      (pullbackTensorModulesIso (goodOpen (grading L)).ι (twistingSheaf (grading L) n)
-          (twistingSheaf (grading L) m)).inv ≫
-        (Scheme.Modules.pullback (goodOpen (grading L)).ι).map
-          (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (grading L) n m) :=
+    (Stacks.AlgebraicGeometry.GoodOpenIntTwist.twistMulIso (AmpleFiniteAvoidance.grading L) n m).hom =
+      (pullbackTensorModulesIso (goodOpen (AmpleFiniteAvoidance.grading L)).ι (twistingSheaf (AmpleFiniteAvoidance.grading L) n)
+          (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).inv ≫
+        (Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).map
+          (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (AmpleFiniteAvoidance.grading L) n m) :=
   rfl
 
 /-- The multiplication of the pullbacks along the lift through `W₁`, unfolded as the
@@ -365,19 +365,19 @@ restricted multiplication conjugated by [Stacks, Tag 01CD]; this is that composi
 theorem goodTwistMul_eq (n m : ℤ) :
     goodTwistMul L hL n m =
       (pullbackTensorModulesIso (goodLift L hL)
-          ((Scheme.Modules.pullback (goodOpen (grading L)).ι).obj
-            (twistingSheaf (grading L) n))
-          ((Scheme.Modules.pullback (goodOpen (grading L)).ι).obj
-            (twistingSheaf (grading L) m))).inv ≫
+          ((Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).obj
+            (twistingSheaf (AmpleFiniteAvoidance.grading L) n))
+          ((Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).obj
+            (twistingSheaf (AmpleFiniteAvoidance.grading L) m))).inv ≫
         (Scheme.Modules.pullback (goodLift L hL)).map
-          ((pullbackTensorModulesIso (goodOpen (grading L)).ι (twistingSheaf (grading L) n)
-              (twistingSheaf (grading L) m)).inv ≫
-            (Scheme.Modules.pullback (goodOpen (grading L)).ι).map
-              (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (grading L) n m)) :=
+          ((pullbackTensorModulesIso (goodOpen (AmpleFiniteAvoidance.grading L)).ι (twistingSheaf (AmpleFiniteAvoidance.grading L) n)
+              (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).inv ≫
+            (Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).map
+              (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (AmpleFiniteAvoidance.grading L) n m)) :=
   congrArg (fun z ↦ (pullbackTensorModulesIso (goodLift L hL)
-      ((Scheme.Modules.pullback (goodOpen (grading L)).ι).obj (twistingSheaf (grading L) n))
-      ((Scheme.Modules.pullback (goodOpen (grading L)).ι).obj
-        (twistingSheaf (grading L) m))).inv ≫
+      ((Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) n))
+      ((Scheme.Modules.pullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι).obj
+        (twistingSheaf (AmpleFiniteAvoidance.grading L) m))).inv ≫
     (Scheme.Modules.pullback (goodLift L hL)).map z) (twistMulIso_hom_unfold L n m)
 
 /-- The forward map of the first structural leg, unfolded: a transport along
@@ -390,11 +390,11 @@ written as `eqToHom _ ≫ (_).inv` the kernel compares them by evaluating the co
 pullback on sections. -/
 theorem pbTwistIsoGood_hom (c : ℤ) :
     (pbTwistIsoGood L hL c).hom =
-      (eqToIso (congrArg (fun χ : X ⟶ AlgebraicGeometry.Proj (grading L) ↦
-          (Scheme.Modules.pullback χ).obj (twistingSheaf (grading L) c))
+      (eqToIso (congrArg (fun χ : X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) ↦
+          (Scheme.Modules.pullback χ).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) c))
         (goodLift_comp_ι L hL).symm) ≪≫
-        ((Scheme.Modules.pullbackComp (goodLift L hL) (goodOpen (grading L)).ι).app
-          (twistingSheaf (grading L) c)).symm).hom :=
+        ((Scheme.Modules.pullbackComp (goodLift L hL) (goodOpen (AmpleFiniteAvoidance.grading L)).ι).app
+          (twistingSheaf (AmpleFiniteAvoidance.grading L) c)).symm).hom :=
   rfl
 
 /-! ### The remaining structural leg -/
@@ -412,9 +412,9 @@ theorem pbTwistIsoGood_mul (n m : ℤ) :
         goodTwistMul L hL n m :=
   Stacks.Monoidal.square_transfer_free (pbTwistMul_eq L hL n m) (goodTwistMul_eq L hL n m)
     (pbTwistIsoGood_hom L hL n) (pbTwistIsoGood_hom L hL m) (pbTwistIsoGood_hom L hL (n + m))
-    (Stacks.Monoidal.pullbackComp_mul_eqToIso (goodLift L hL) (goodOpen (grading L)).ι
+    (Stacks.Monoidal.pullbackComp_mul_eqToIso (goodLift L hL) (goodOpen (AmpleFiniteAvoidance.grading L)).ι
       (goodLift_comp_ι L hL).symm
-      (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (grading L) n m))
+      (Stacks.AlgebraicGeometry.TwistTensor.twistMulModules (AmpleFiniteAvoidance.grading L) n m))
 
 /-! ### The five legs, pasted -/
 
@@ -422,10 +422,10 @@ theorem pbTwistIsoGood_mul (n m : ℤ) :
 theorem twistComparison_eq (c : ℤ) :
     twistComparison L hL c =
       ((pbTwistIsoGood L hL c).hom ≫
-          (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) c).inv ≫
-          (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) c).hom ≫
+          (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) c).inv ≫
+          (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) c).hom ≫
           (tensorPowModuleIsoOfIsoInt X
-            ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+            ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
             (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm c).hom) ≫
         (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) c).hom :=
   rfl
@@ -439,56 +439,56 @@ of `𝒪_{W₁}(1)`; and [Stacks, Tag 01CU]'s addition law for the tensor powers
 theorem twistComparison_mul_aux (n m : ℤ) :
     pbTwistMul L hL n m ≫
         ((pbTwistIsoGood L hL (n + m)).hom ≫
-            (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) (n + m)).inv ≫
-            (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) (n + m)).hom ≫
+            (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) (n + m)).inv ≫
+            (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) (n + m)).hom ≫
             (tensorPowModuleIsoOfIsoInt X
-              ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+              ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
               (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm (n + m)).hom) ≫
           (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) (n + m)).hom =
       (((pbTwistIsoGood L hL n).hom ≫
-              (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) n).inv ≫
-              (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) n).hom ≫
+              (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) n).inv ≫
+              (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) n).hom ≫
               (tensorPowModuleIsoOfIsoInt X
-                ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+                ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
                 (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm n).hom) ≫
             (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) n).hom ⊗ₘ
           ((pbTwistIsoGood L hL m).hom ≫
-              (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) m).inv ≫
-              (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) m).hom ≫
+              (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) m).inv ≫
+              (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) m).hom ≫
               (tensorPowModuleIsoOfIsoInt X
-                ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+                ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
                 (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm m).hom) ≫
             (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) m).hom) ≫
         (tensorPowModuleAddIso X L n m).hom :=
   Stacks.Monoidal.paste5_free (pbTwistMul L hL n m) (goodTwistMul L hL n m)
-    (pullbackPowMulIso (goodLift L hL) (twist (grading L) 1) n m).hom
+    (pullbackPowMulIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) n m).hom
     (tensorPowModuleAddIso X
-      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1)) n m).hom
+      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1)) n m).hom
     (tensorPowModuleAddIso X (pbTwist L hL 1) n m).hom
     (tensorPowModuleAddIso X L n m).hom
     (pbTwistIsoGood L hL n).hom (pbTwistIsoGood L hL m).hom (pbTwistIsoGood L hL (n + m)).hom
-    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) n).inv)
-    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) m).inv)
-    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) (n + m)).inv)
-    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) n).hom
-    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) m).hom
-    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) (n + m)).hom
+    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) n).inv)
+    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) m).inv)
+    ((Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) (n + m)).inv)
+    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) n).hom
+    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) m).hom
+    (pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) (n + m)).hom
     (tensorPowModuleIsoOfIsoInt X
-      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
       (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm n).hom
     (tensorPowModuleIsoOfIsoInt X
-      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
       (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm m).hom
     (tensorPowModuleIsoOfIsoInt X
-      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
       (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm (n + m)).hom
     (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) n).hom
     (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) m).hom
     (tensorPowModuleIsoOfIsoInt X (pbTwist L hL 1) L (degreeOneIso L hL) (n + m)).hom
     (pbTwistIsoGood_mul L hL n m) (pullbackTheta_mul L hL n m)
-    (pullbackTensorPowModuleIntIso_mul (goodLift L hL) (twist (grading L) 1) n m)
+    (pullbackTensorPowModuleIntIso_mul (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) n m)
     (tensorPowModuleIsoOfIsoInt_mul
-      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) 1))
+      ((Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) 1))
       (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm n m)
     (tensorPowModuleIsoOfIsoInt_mul (pbTwist L hL 1) L (degreeOneIso L hL) n m)
 

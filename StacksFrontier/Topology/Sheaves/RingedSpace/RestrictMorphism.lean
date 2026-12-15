@@ -68,15 +68,17 @@ two spellings of one and the same base map; consumers want the module-level form
 instead, and that is built from `restrictOpensIso` directly.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
 
 /-- The underlying continuous map of the restriction of `i : Z ⟶ X` to `i⁻¹U ⟶ U`: it sends
 `z ∈ i⁻¹U` to `i(z) ∈ U`. -/
@@ -132,7 +134,7 @@ sheaves is `restrictPresheafedSpaceHom`. -/
 public def restrictHom :
     Z.restrict ((Opens.map i.hom.base).obj U).isOpenEmbedding ⟶
       X.restrict U.isOpenEmbedding :=
-  SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage (restrictPresheafedSpaceHom i U)
+  AlgebraicGeometry.SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage (restrictPresheafedSpaceHom i U)
 
 /-- `i|_V` is the presheafed-space morphism `restrictPresheafedSpaceHom` with the sheaf
 conditions carried along.
@@ -183,3 +185,4 @@ public theorem isClosedEmbedding_restrictHom (hi : Topology.IsClosedEmbedding i.
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

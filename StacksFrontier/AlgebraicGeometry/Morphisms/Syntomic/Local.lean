@@ -27,8 +27,9 @@ flatness, and complete-intersection conditions on local rings. The fibre ring
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -492,3 +493,4 @@ theorem syntomicAt_tfae {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
   syntomicAt_tfae_proof f x V _hxV
 
 end AlgebraicGeometry
+end Stacks

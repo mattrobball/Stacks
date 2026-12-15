@@ -154,15 +154,17 @@ input this file uses.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### A morphism of charts, restricted to an open of the target and its preimage -/
@@ -211,8 +213,8 @@ theorem chartOpensRestrict_naturality {U V : SmallEtale B S hS F} (g : V ⟶ U)
   change (chartScheme V).homOfLE ((Opens.map (chartSchemeMap g).base).map i).le ≫
       (chartSchemeMap g ∣_ O') =
     (chartSchemeMap g ∣_ O) ≫ (chartScheme U).homOfLE i.le
-  rw [← cancel_mono O'.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
-    Scheme.homOfLE_ι, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
+  rw [← cancel_mono O'.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- **The transition natural transformation of the index functors of the chart restriction.**
 For a morphism `g : V ⟶ U` of étale charts of `F`, the Zariski opens of the larger chart's
@@ -383,3 +385,4 @@ def AlgebraSheaf.restrictToChartSchemeTransitionNatTrans
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,11 +41,13 @@ it as an instance parameter.  "The maximal open where `f` is an isomorphism" is 
 * [Stacks Project, Tag 0AB6](https://stacks.math.columbia.edu/tag/0AB6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,7 +56,7 @@ universe u
 /-- At a generic point of an irreducible component of its source, a birational morphism induces
 an algebraic — indeed surjective — extension of residue fields. -/
 public theorem residueField_isAlgebraic_of_isBirational
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (hf : IsBirational f) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (hf : IsBirational f) (η : Y)
     (hη : η ∈ genericPoints Y) :
     letI := (f.residueFieldMap η).hom.toAlgebra
     Algebra.IsAlgebraic (X.residueField (f η)) (Y.residueField η) := by
@@ -70,7 +72,7 @@ public theorem residueField_isAlgebraic_of_isBirational
 /-- **A proper birational morphism has a finite fibre over every point whose local ring is
 Noetherian of dimension at most one.** -/
 public theorem finite_preimage_singleton_of_isBirational_of_ringKrullDim_stalk_le_one
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsProper f] (hf : IsBirational f) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] (hf : IsBirational f) (x : X)
     [IsNoetherianRing (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1) :
     (f ⁻¹' {x}).Finite := by
@@ -78,14 +80,14 @@ public theorem finite_preimage_singleton_of_isBirational_of_ringKrullDim_stalk_l
   rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
   rintro ⟨y, rfl⟩
   rw [← (f.fiberHomeo (f y)).symm.isOpen_image, Set.image_singleton]
-  exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp
+  exact AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp
     (quasiFiniteAt_of_target_stalk_dimension_le_one f (f y) inferInstance hdim
       (Or.inl (residueField_isAlgebraic_of_isBirational f hf)) y rfl).2
 
 /-- **A proper birational morphism with reduced source is an isomorphism over a neighbourhood of
 every point whose local ring is a discrete valuation ring.** -/
 public theorem exists_isIso_restrict_of_isDiscreteValuationRing
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hf : IsBirational f) (x : X) [IsDomain (X.presheaf.stalk x)]
     [IsDiscreteValuationRing (X.presheaf.stalk x)] :
     ∃ U : X.Opens, x ∈ U ∧ IsIso (f ∣_ U) :=
@@ -99,7 +101,7 @@ discrete valuation ring. Such a point has codimension one on `X`, the dimension 
 valuation ring being one. -/
 @[stacks 0BFP "item (2): a codimension-one point whose local ring is a discrete valuation ring"]
 public theorem mem_maximal_isomorphism_open_of_isDiscreteValuationRing
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hf : IsBirational f) (U : X.Opens)
     (hU : IsGreatest { V : X.Opens | IsIso (f ∣_ V) } U) (x : X)
     [IsDomain (X.presheaf.stalk x)]
@@ -111,3 +113,4 @@ public theorem mem_maximal_isomorphism_open_of_isDiscreteValuationRing
 end AlgebraicGeometry
 
 end
+end Stacks

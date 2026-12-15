@@ -11,6 +11,7 @@ public import StacksFrontier.RingTheory.IntegrallyClosed.Stability
 public import StacksFrontier.RingTheory.IntegralClosure.Basic
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -294,3 +295,4 @@ theorem isIntegrallyClosed_tfae_of_finite_minimalPrimes {R : Type u} [CommRing R
   tfae_finish
 
 end
+end Stacks

@@ -21,17 +21,19 @@ taken here as the explicit hypothesis `heff` of
 is an intermediate step, not the theorem of Stacks 0GIB.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Contraction from axiom `[4]`.** In Situation 0GH8, suppose the local rings of `S` at finite
 type points are G-rings and `X'`, `W` are separated over `S`. If the formal objects of Artin's
@@ -61,3 +63,4 @@ theorem exists_solution_of_hasEffectiveFormalObjects (c : ContractionSituation B
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

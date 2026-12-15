@@ -45,13 +45,15 @@ so that consumers rewrite with them instead of relying on that defeq, which is n
 the transparency at which `rw` and `simp` match.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Comp
 
@@ -69,8 +71,8 @@ the direct image along `φ` of the morphism attached to `ψ`. -/
 theorem unitToPushforwardObjUnit_comparisonComp_eq_comp
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    unitToPushforwardObjUnit (comparisonComp φ ψ) =
-      unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map (unitToPushforwardObjUnit ψ) :=
+    SheafOfModules.unitToPushforwardObjUnit (comparisonComp φ ψ) =
+      SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforward.{u} φ).map (SheafOfModules.unitToPushforwardObjUnit ψ) :=
   rfl
 
 end Comp
@@ -92,8 +94,8 @@ theorem unitToPushforwardObjUnit_comp_pushforwardCongr₂_hom_app
     (φ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R'} (e : F ≅ G)
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K).app R' = ψ) :
-    unitToPushforwardObjUnit φ ≫ (pushforwardCongr₂ φ e he).hom.app (unit R') =
-      unitToPushforwardObjUnit ψ := by
+    SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforwardCongr₂ φ e he).hom.app (SheafOfModules.unit R') =
+      SheafOfModules.unitToPushforwardObjUnit ψ := by
   subst he
   rfl
 
@@ -102,3 +104,4 @@ end Congr
 end SheafOfModules
 
 end
+end Stacks

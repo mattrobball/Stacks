@@ -49,15 +49,17 @@ descent universe at which algebraicity of the stack of `X` is tested; the two ar
 * [Stacks Project, Tag 0DRI](https://stacks.math.columbia.edu/tag/0DRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism of algebraic stacks induced by a smooth morphism of algebraic spaces over
 `S` is locally of finite type.** A smooth morphism of algebraic spaces is locally of finite type
@@ -81,9 +83,9 @@ theorem dimensionAtPoint_eq_add_relativeDimensionAt_of_isSmooth
     {U X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hX : IsAlgebraicSpace B S hS X)
     (hNU : Space.HasEtaleLocalProperty B S hS U
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (hNX : Space.HasEtaleLocalProperty B S hS X
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (g : U ⟶ X) (hg : Space.IsSmooth B S hS g) (u : Space.points B S hS U) :
     Space.dimensionAtPoint B S hS U hU u =
       Space.dimensionAtPoint B S hS X hX (Space.pointsMap B S hS U g u) +
@@ -101,3 +103,4 @@ theorem dimensionAtPoint_eq_add_relativeDimensionAt_of_isSmooth
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -80,9 +80,10 @@ the same argument is checked in a fraction of a second.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -93,10 +94,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Bridge
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Tt Tt' Ff Ff' : BigFppfOver B S hS} {P L : AlgebraicSpaces B S hS}
 
 /-- `AlgebraicGeometry.Space.modulePullback_map_attachedSource_target_reading_eq` with the
@@ -209,7 +211,7 @@ end AbstractChases
 
 section Bridge
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The square of the source factor of the chart maps, at variables.**  Let
 `J : A^*(r^*𝒯) ≅ (c^*N)^a` and `J' : A₁^*(r^*𝒯) ≅ (c₁^*N')^a` be built as
@@ -320,7 +322,7 @@ theorem chartSourceShaped_square {Tt Ff : BigFppfOver B S hS} {L P : AlgebraicSp
 read in a second spelling of the site: heterogeneously equal leaves give heterogeneously equal
 composites. -/
 theorem modulePullbackRepresentedQuasicoherentIso_hom_comp_map_heq {B₁ B₂ : BigFppfSite.{u}}
-    (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
+    (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
     {hS₂ : B₂.Contains S₂} {T₁ T₁' : BigFppfOver B₁ S₁ hS₁} {τ₁ : T₁' ⟶ T₁}
     {M₁ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B₁ S₁ hS₁).obj T₁).ringCatSheaf).FullSubcategory}
@@ -354,7 +356,7 @@ heterogeneously equal to the data over `B₁`, in the shape of the first hypothe
 `AlgebraicGeometry.Space.pullbackTransportSquare_of_squares` (the factorisation `f ≫ x = x'` taken
 in the full subcategory). -/
 theorem pullbackTransportSquare_source_of_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {T₁ T₁' : BigFppfOver B₁ S₁ hS₁} {τ₁ : T₁' ⟶ T₁} {X₁ : AlgebraicSpaces B₁ S₁ hS₁}
     {x₁ : (⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B₁ S₁ hS₁ T₁⟩ : AlgebraicSpaces B₁ S₁ hS₁) ⟶ X₁}
     {x₁' : (⟨yoneda.obj T₁', isAlgebraicSpace_yoneda B₁ S₁ hS₁ T₁'⟩ : AlgebraicSpaces B₁ S₁ hS₁) ⟶
@@ -413,6 +415,7 @@ end Bridge
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -602,3 +605,4 @@ end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 
 end
+end Stacks

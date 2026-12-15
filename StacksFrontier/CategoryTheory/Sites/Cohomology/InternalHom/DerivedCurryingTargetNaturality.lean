@@ -72,7 +72,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
@@ -86,17 +86,17 @@ variable (X : RingedSite.{u, u, u})
 /-- **The derived currying isomorphism of Stacks 08J9 is natural in its target object.** This is
 `AlgebraicGeometry.RingedSite.derivedCurryIso_natural` at the identity of the first object and
 of the middle one. -/
-theorem derivedCurryIso_natural_target
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural_target
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {Z Z' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (m : Z ⟶ Z') :
-    ((derivedSheafHomBifunctor X).obj (op A)).map
-          (((derivedSheafHomBifunctor X).obj (op B)).map m) ≫
-        (derivedCurryIso X A B Z').hom =
-      (derivedCurryIso X A B Z).hom ≫
-        ((derivedSheafHomBifunctor X).obj
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op A)).map
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).map m) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso X A B Z').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso X A B Z).hom ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
           (op (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).obj B))).map m := by
-  simpa using derivedCurryIso_natural X (𝟙 A) (𝟙 B) m
+  simpa using Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural X (𝟙 A) (𝟙 B) m
 
 /-- **The derived currying isomorphism of Stacks 08J9 is natural in its target object on
 degree-zero global hypercohomology.** This is `derivedCurryIso_natural_target` read on a
@@ -105,62 +105,62 @@ hypercohomology class.
 It is a separate declaration rather than a step of `derivedCurryHomEquiv_naturality_target'`
 below because the elaborator's budget is spent per declaration, and the two halves do not fit
 in one. -/
-private lemma derivedCurryIso_globalSections_natural_target
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_globalSections_natural_target
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {Z Z' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (m : Z ⟶ Z')
     (x : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections X).obj
-        (((derivedSheafHomBifunctor X).obj (op A)).obj
-          (((derivedSheafHomBifunctor X).obj (op B)).obj Z))) : Type u)) :
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op A)).obj
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z))) : Type u)) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-        ((derivedModuleGlobalSections X).map (derivedCurryIso X A B Z').hom)
+        ((derivedModuleGlobalSections X).map (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso X A B Z').hom)
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections X).map
-            (((derivedSheafHomBifunctor X).obj (op A)).map
-              (((derivedSheafHomBifunctor X).obj (op B)).map m))) x) =
+            (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op A)).map
+              (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).map m))) x) =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections X).map
-          (((derivedSheafHomBifunctor X).obj
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
             (op (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).obj B))).map m))
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-          ((derivedModuleGlobalSections X).map (derivedCurryIso X A B Z).hom) x) := by
+          ((derivedModuleGlobalSections X).map (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso X A B Z).hom) x) := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
-    derivedCurryIso_natural_target, Functor.map_comp, Functor.map_comp,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural_target, Functor.map_comp, Functor.map_comp,
     ConcreteCategory.comp_apply]
 
 /-- **Stacks 08J8, naturality in the target variable.** Postcomposing a morphism
 `h : A ⟶ RSheafHom(B, Z)` with the map `RSheafHom(B, Z) ⟶ RSheafHom(B, Z')` induced by
 `m : Z ⟶ Z'` corresponds, under the tensor–internal-Hom bijection, to postcomposing the
 morphism `A ⊗^L_O B ⟶ Z` matched with `h` with `m`. -/
-theorem derivedCurryHomEquiv_naturality_target'
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_target'
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {Z Z' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (m : Z ⟶ Z')
-    (h : A ⟶ ((derivedSheafHomBifunctor X).obj (op B)).obj Z) :
-    derivedCurryHomEquiv X A B Z' (h ≫ ((derivedSheafHomBifunctor X).obj (op B)).map m) =
-      derivedCurryHomEquiv X A B Z h ≫ m := by
-  obtain ⟨x, hx⟩ : ∃ x, derivedSheafHomGlobalSectionsEquiv X A
-      (((derivedSheafHomBifunctor X).obj (op B)).obj Z) x = h :=
-    ⟨_, (derivedSheafHomGlobalSectionsEquiv X A
-      (((derivedSheafHomBifunctor X).obj (op B)).obj Z)).apply_symm_apply h⟩
+    (h : A ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z) :
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X A B Z' (h ≫ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).map m) =
+      Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X A B Z h ≫ m := by
+  obtain ⟨x, hx⟩ : ∃ x, Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv X A
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z) x = h :=
+    ⟨_, (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv X A
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z)).apply_symm_apply h⟩
   subst hx
   -- Every hypothesis is instantiated at its arguments before it is rewritten: a rewrite that
   -- has to match a pattern with metavariables against terms of this size exhausts the
   -- elaborator's budget.
-  have hN := derivedSheafHomGlobalSectionsEquiv_naturality_target X A
-    (((derivedSheafHomBifunctor X).obj (op B)).map m) x
-  have hl := derivedCurryHomEquiv_globalSections_homologyMap X A B Z'
+  have hN := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target X A
+    (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).map m) x
+  have hl := Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap X A B Z'
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
       ((derivedModuleGlobalSections X).map
-        (((derivedSheafHomBifunctor X).obj (op A)).map
-          (((derivedSheafHomBifunctor X).obj (op B)).map m))) x)
-  have hr := derivedCurryHomEquiv_globalSections_homologyMap X A B Z x
-  have hmid := congrArg (fun t => derivedSheafHomGlobalSectionsEquiv X
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op A)).map
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).map m))) x)
+  have hr := Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap X A B Z x
+  have hmid := congrArg (fun t => Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv X
     (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).obj B) Z' t)
-    (derivedCurryIso_globalSections_natural_target X A B m x)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_globalSections_natural_target X A B m x)
   rw [← hN, hl, hmid, hr]
-  exact derivedSheafHomGlobalSectionsEquiv_naturality_target X
+  exact Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target X
     (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).obj B) m _
 
 end AlgebraicGeometry.RingedSite

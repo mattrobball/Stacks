@@ -61,7 +61,7 @@ theorem isIso_complexColimitDesc_iff {I : Type u} [Preorder I] {DX DS : Iᵒᵖ 
     (hι : F.IsPullbackCocone cX ι) :
     IsIso (complexColimitDesc γ q b cS hcS F 𝓕 ι hι) ↔
       IsComplexHigherDirectImageColimit γ q b F cX cS hcS 𝓕 ι :=
-  (SystemLift.isSystemColimit_iff_isIso_colimitDesc _ _
+  (CategoryTheory.Limits.SystemLift.isSystemColimit_iff_isIso_colimitDesc _ _
     (fun x => complexLeg_cocone γ q b F cX cS hcS 𝓕 ι hι x)).symm
 
 /-- A sheaf placed in degree `n` is strictly `≥ B` as soon as `B ≤ n`. -/
@@ -114,7 +114,7 @@ theorem isComplexHigherDirectImageColimit_single_nonneg (B : ℤ) (hB : B ≤ 0)
     have := fun i => isStrictlyGE_single_obj (G.obj i) 0 0 le_rfl
     have := isStrictlyGE_single_obj 𝓖 0 0 le_rfl
     rcases lt_or_ge q 0 with hq | hq
-    · exact IsSystemColimit.of_isZero
+    · exact CategoryTheory.Limits.IsSystemColimit.of_isZero
         (fun i => Functor.map_isZero _ (isZero_homologyAb_derivedPushforwardAb (γ.app i) B 0 q
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj (G.obj i)) hq))
         (isZero_homologyAb_derivedPushforwardAb (limitMorphism γ cX cS hcS) B 0 q
@@ -326,7 +326,7 @@ theorem epi_mono_complexColimitDesc_truncGE (p : ℤ) :
         (F.truncGE (max (p + 2) a)) _ (F.truncGEι ι (max (p + 2) a))
         (hι.truncGE (max (p + 2) a))) := fun q hq =>
       (isIso_complexColimitDesc_iff γ q a cS hcS _ _ _ _).2
-        (IsSystemColimit.of_isZero
+        (CategoryTheory.Limits.IsSystemColimit.of_isZero
           (fun i => Functor.map_isZero _ (isZero_homologyAb_derivedPushforwardAb (γ.app i) a
             (max (p + 2) a) q _ (by omega)))
           (isZero_homologyAb_derivedPushforwardAb _ a (max (p + 2) a) q _ (by omega)))
@@ -398,7 +398,7 @@ theorem isComplexHigherDirectImageColimit (p : ℤ) :
         (HomologicalComplex.ιStupidTrunc 𝓕 (ComplexShape.embeddingUpIntGE a))))) := by
     have := hiso 𝓕
     exact Functor.map_isIso _ _
-  exact (IsSystemColimit.iff_of_isoSystem
+  exact (CategoryTheory.Limits.IsSystemColimit.iff_of_isoSystem
     (fun i => asIso ((smallEtalePullbackAb (cS.π.app i)).map
       (complexHigherDirectImageMap (F := F.truncGE a) (F' := F) γ p a
         (fun i => HomologicalComplex.ιStupidTrunc (F.obj i) (ComplexShape.embeddingUpIntGE a)) i)))

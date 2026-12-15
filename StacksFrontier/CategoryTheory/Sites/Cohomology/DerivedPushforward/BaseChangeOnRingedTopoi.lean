@@ -78,14 +78,14 @@ noncomputable section
 
 section Congr
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Equal morphisms of ringed topoi have isomorphic derived pullbacks. -/
-def derivedPullbackCongr {m₁ m₂ : RingedToposSiteHom X Y} (h : m₁ = m₂)
+def derivedPullbackCongr {m₁ m₂ : AlgebraicGeometry.RingedToposSiteHom X Y} (h : m₁ = m₂)
     [(pullbackOnHomotopy m₁).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ))]
@@ -100,7 +100,7 @@ end Congr
 
 section Square
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -109,8 +109,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y'.J AddCommGrpCat.{u}] [Y'.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g' : RingedToposSiteHom X' X)
-  (f' : RingedToposSiteHom X' Y') (g : RingedToposSiteHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g' : AlgebraicGeometry.RingedToposSiteHom X' X)
+  (f' : AlgebraicGeometry.RingedToposSiteHom X' Y') (g : AlgebraicGeometry.RingedToposSiteHom Y' Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -132,25 +132,25 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
 
 /-- The iterated derived pullback `Lg^* ⋙ L(f')^*`, down the left and along the bottom of the
 square, identified with the derived pullback along the composite `g ∘ f'`. -/
-def derivedPullbackCompIsoLeft (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) :
+def derivedPullbackCompIsoLeft (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) :
     derivedPullback g ⋙ derivedPullback f' ≅ derivedPullback (g.comp f') :=
   derivedPullbackCompIso f' g hmosf' hmosg
 
 /-- The iterated derived pullback `Lf^* ⋙ L(g')^*`, along the top and down the right of the
 square, identified with the derived pullback along the composite `g ∘ f'` through the
 commutativity `g ∘ f' = f ∘ g'` of the square. -/
-def derivedPullbackCompIsoRight (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (h : g.comp f' = f.comp g') :
+def derivedPullbackCompIsoRight (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (h : g.comp f' = f.comp g') :
     derivedPullback f ⋙ derivedPullback g' ≅ derivedPullback (g.comp f') :=
   derivedPullbackCompIso g' f hmosg' hmosf ≪≫ derivedPullbackCongr h.symm
 
 /-- The derived base change morphism of functors `Rf_* ⋙ Lg^* ⟶ L(g')^* ⋙ Rf'_*` attached to a
 commutative square of ringed topoi: the mate, under the derived adjunctions of Stacks 07A6, of
 the comparison of the two iterated derived pullbacks around the square. -/
-def derivedBaseChangeSquare (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g') :
+def derivedBaseChangeSquare (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g') :
     TwoSquare (derivedPushforward f) (derivedPullback g') (derivedPullback g)
       (derivedPushforward f') :=
   Stacks.CategoryTheory.BaseChange.twoSquare (derivedAdjunction f hmosf)
@@ -161,9 +161,9 @@ def derivedBaseChangeSquare (hmosf : f.u.IsMorphismOfSites Y.J X.J)
 square of ringed topoi, at an object `K` of the unbounded derived category of `𝒪_C`-modules. -/
 @[sga "4 XVII 4.1.5" "site-induced morphisms",
   sga "4 XVII 4.1.4"]
-def derivedBaseChangeMap (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+def derivedBaseChangeMap (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPullback g).obj ((derivedPushforward f).obj K) ⟶
       (derivedPushforward f').obj ((derivedPullback g').obj K) :=
@@ -175,9 +175,9 @@ def derivedBaseChangeMap (hmosf : f.u.IsMorphismOfSites Y.J X.J)
 of the derived counit `Lf^* Rf_* K ⟶ K`, transported across the two composition isomorphisms of
 Stacks 0D6D. -/
 @[simp]
-theorem derivedBaseChangeMap_adjoint (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+theorem derivedBaseChangeMap_adjoint (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ((derivedAdjunction f' hmosf').homEquiv
         ((derivedPullback g).obj ((derivedPushforward f).obj K))
@@ -193,9 +193,9 @@ theorem derivedBaseChangeMap_adjoint (hmosf : f.u.IsMorphismOfSites Y.J X.J)
 
 /-- The base change map is the transpose, under `L(f')^* ⊣ Rf'_*`, of the derived pullback along
 `g'` of the derived counit. -/
-theorem derivedBaseChangeMap_eq (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+theorem derivedBaseChangeMap_eq (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     derivedBaseChangeMap f g' f' g hmosf hmosg' hmosf' hmosg h K =
       (derivedAdjunction f' hmosf').homEquiv
@@ -211,9 +211,9 @@ theorem derivedBaseChangeMap_eq (hmosf : f.u.IsMorphismOfSites Y.J X.J)
     (derivedPullbackCompIsoRight f g' f' g hmosf hmosg' h) K
 
 /-- The derived base change map is natural in the object of `D(𝒪_C)`. -/
-theorem derivedBaseChangeMap_naturality (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+theorem derivedBaseChangeMap_naturality (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     {K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (e : K ⟶ L) :
     (derivedPullback g).map ((derivedPushforward f).map e) ≫

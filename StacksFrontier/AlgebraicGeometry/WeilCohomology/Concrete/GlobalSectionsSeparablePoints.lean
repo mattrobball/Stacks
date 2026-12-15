@@ -68,8 +68,8 @@ namespace SmoothProjectiveScheme
 variable (X : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- A smooth projective scheme over a field is reduced. -/
-theorem isReduced_left : IsReduced X.obj.left := by
-  have : GeometricallyReduced X.obj.hom := geometricallyReduced_of_smooth X.obj.hom
+theorem isReduced_left : AlgebraicGeometry.IsReduced X.obj.left := by
+  have : AlgebraicGeometry.GeometricallyReduced X.obj.hom := AlgebraicGeometry.geometricallyReduced_of_smooth X.obj.hom
   exact GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian X.obj.hom
 
 /-- **Separable closed points over every point of the image of `X ⟶ Spec Γ(X, 𝒪_X)`**: there are
@@ -82,7 +82,7 @@ theorem exists_separablePoints_toSpecΓ :
       (_ : ∀ i, HasSeparableResidueField k X.obj.hom (x i)),
       ∀ y : X.obj.left, ∃ i, X.obj.left.toSpecΓ (x i) = X.obj.left.toSpecΓ y := by
   have : IsArtinianRing (globalSections X) := IsArtinianRing.of_finite k _
-  have hD := dense_closedPoints_with_finite_separable_residueField_of_smooth X.obj.hom
+  have hD := AlgebraicGeometry.dense_closedPoints_with_finite_separable_residueField_of_smooth X.obj.hom
   have hpt : ∀ s : Set.range X.obj.left.toSpecΓ, ∃ x : X.obj.left,
       IsClosed ({x} : Set X.obj.left) ∧ HasSeparableResidueField k X.obj.hom x ∧
         X.obj.left.toSpecΓ x = s := by
@@ -129,7 +129,7 @@ variable {X} {x : X.obj.left} (hx : IsClosed ({x} : Set X.obj.left))
 include hx in
 /-- The residue field at a closed point of `X` is a finite extension of `k`. -/
 theorem finite_residueField : Module.Finite k (X.obj.left.residueField x) :=
-  residueField_finite_of_closed_point k X.obj.hom x hx
+  AlgebraicGeometry.residueField_finite_of_closed_point k X.obj.hom x hx
 
 /-- The `k`-algebra map `Γ(X, 𝒪_X) → κ(x)`, evaluation at `x`. -/
 def evaluationAlgHom (x : X.obj.left) : globalSections X →ₐ[k] X.obj.left.residueField x :=

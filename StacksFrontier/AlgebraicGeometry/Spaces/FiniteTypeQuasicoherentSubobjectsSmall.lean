@@ -17,16 +17,18 @@ category needs.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- In a Grothendieck abelian category every full subcategory of the subobjects of an object is
 essentially small: the category is well-powered. -/
@@ -36,7 +38,7 @@ theorem essentiallySmall_fullSubcategory_subobject.{v, w} {C : Type v} [Category
   have : ObjectProperty.Small.{u} P := inferInstance
   infer_instance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- **The finite type quasi-coherent submodules of an `𝒪_X`-module form an essentially small
@@ -51,3 +53,5 @@ theorem essentiallySmall_finiteTypeQuasicoherentSubobject (F : Modules.{u, u} B 
   exact essentiallySmall_fullSubcategory_subobject _
 
 end AlgebraicGeometry.Space
+end
+end Stacks

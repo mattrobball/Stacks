@@ -54,11 +54,11 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 /-- **The abelian sheaf underlying `Ω^p_{𝕃/S}` is right acyclic for the direct image of abelian
 sheaves along the projection from the total space of a line bundle**, in every degree. -/
 theorem Situation.rightAcyclic_abelianPushforward_totalSpaceForms (p : ℕ) :
-    (Stacks.AlgebraicGeometry.HigherDirectImage.abelianPushforward
-        D.totalSpaceToBase).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (Stacks.AlgebraicGeometry.HigherDirectImage.abelianPushforward
+        D.totalSpaceToBase))
       ((_root_.SheafOfModules.toSheaf.{u} D.totalSpace.ringCatSheaf).obj
-        (Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ))) :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.totalSpaceToBase ≫ D.f) (p : ℤ))) :=
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (D.totalSpaceToBase ≫ D.f) p
   Stacks.AlgebraicGeometry.HigherDirectImage.rightAcyclic_abelianPushforward_toSheaf_of_isAffineHom
     _ _
@@ -66,11 +66,11 @@ theorem Situation.rightAcyclic_abelianPushforward_totalSpaceForms (p : ℕ) :
 /-- **Every degree of the `ℤ`-indexed abelian de Rham complex of the total space is right acyclic
 for the direct image of abelian sheaves along `π`.** -/
 theorem Situation.rightAcyclic_abelianPushforward_deRhamTermInt (n : ℤ) :
-    (abelianPushforward.{u, u} D.totalSpaceToBase.base).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (abelianPushforward.{u, u} D.totalSpaceToBase.base)
       ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt
-        (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f)))).X n) := by
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f)))).X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · exact Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
       (HomologicalComplex.isZero_extend_X _ _ n (fun i hi => by
@@ -89,19 +89,19 @@ theorem Situation.isIso_rightDerivedFunctorPlusUnit_deRhamAbelianComplexPlus :
       ((HomotopyCategory.Plus.quotient
           (Stacks.Cohomology.Leray.AbelianSheaf D.totalSpace.toRingedSpace.carrier)).obj
         (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus
-          (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f)))))) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f)))))) :=
   CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _
     D.rightAcyclic_abelianPushforward_deRhamTermInt
 
 /-- **`π_*Ω^•_{𝕃/S} = Rπ_*Ω^•_{𝕃/S}` for the total space of a line bundle**: the comparison
 `AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived` is an isomorphism. -/
 theorem Situation.isIso_deRhamPushforwardToDerived :
-    IsIso (Scheme.Hom.deRhamPushforwardToDerived D.totalSpaceToBase
+    IsIso (AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived D.totalSpaceToBase
       (D.totalSpaceToBase ≫ D.f)) := by
   have := D.isIso_rightDerivedFunctorPlusUnit_deRhamAbelianComplexPlus
-  delta Scheme.Hom.deRhamPushforwardToDerived
+  delta AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived
   infer_instance
 
 /-- **De Rham cohomology is unchanged by passing to the total space of a line bundle, granted
@@ -111,17 +111,17 @@ that the de Rham comparison is inverted in `D⁺`**: if the comparison
 isomorphism in every degree `i`. -/
 theorem Situation.isIso_deRhamCohomologyPullback_of_isIso_derivedComparison
     (hcomparison : IsIso (DerivedCategory.Plus.Q.map
-      (Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
+      (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
         (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp)))
     (i : ℤ) :
-    IsIso (Scheme.Hom.deRhamCohomologyPullback D.totalSpaceToBase D.f
+    IsIso (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback D.totalSpaceToBase D.f
       (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp i) := by
   have := D.isIso_deRhamPushforwardToDerived
-  have : IsIso (Scheme.Hom.deRhamDerivedSectionsPullback D.totalSpaceToBase D.f
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.deRhamDerivedSectionsPullback D.totalSpaceToBase D.f
       (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp) := by
-    delta Scheme.Hom.deRhamDerivedSectionsPullback
+    delta AlgebraicGeometry.Scheme.Hom.deRhamDerivedSectionsPullback
     infer_instance
-  delta Scheme.Hom.deRhamCohomologyPullback
+  delta AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback
   infer_instance
 
 end Stacks.LineBundle

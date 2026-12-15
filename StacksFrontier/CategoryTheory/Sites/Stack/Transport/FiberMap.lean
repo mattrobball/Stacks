@@ -24,15 +24,18 @@ reading and records the full faithfulness of the two functors.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 namespace BasedCategory.Equivalence
+open scoped _root_.CategoryTheory.BasedCategory
 
-variable {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+variable {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
   (e : BasedCategory.Equivalence 𝒳 𝒴)
 
 -- Every declaration below is a statement about `e`, but several mention it only in their proofs.
@@ -54,17 +57,17 @@ set_option backward.isDefEq.respectTransparency false in
 @[implicit_reducible]
 def fiberMapFunctor (U : 𝒞) : 𝒳.p.Fiber U ⥤ 𝒴.p.Fiber U where
   obj x := e.fiberMap x
-  map φ := ⟨e.functor.map (Functor.Fiber.fiberInclusion.map φ),
-    BasedFunctor.preserves_isHomLift (F := e.functor) (𝟙 U) _⟩
-  map_id _ := Functor.Fiber.hom_ext (e.functor.map_id _)
-  map_comp _ _ := Functor.Fiber.hom_ext (e.functor.map_comp _ _)
+  map φ := ⟨e.functor.map (CategoryTheory.Functor.Fiber.fiberInclusion.map φ),
+    CategoryTheory.BasedFunctor.preserves_isHomLift (F := e.functor) (𝟙 U) _⟩
+  map_id _ := CategoryTheory.Functor.Fiber.hom_ext (e.functor.map_id _)
+  map_comp _ _ := CategoryTheory.Functor.Fiber.hom_ext (e.functor.map_comp _ _)
 
 /-- `CategoryTheory.BasedCategory.Equivalence.fiberMapFunctor` acts on morphisms by applying
 `e.functor` to the underlying morphism of `𝒳`. -/
 @[simp]
 lemma fiberInclusion_map_fiberMapFunctor_map {U : 𝒞} {x y : 𝒳.p.Fiber U} (φ : x ⟶ y) :
-    Functor.Fiber.fiberInclusion.map ((e.fiberMapFunctor U).map φ) =
-      e.functor.map (Functor.Fiber.fiberInclusion.map φ) := rfl
+    CategoryTheory.Functor.Fiber.fiberInclusion.map ((e.fiberMapFunctor U).map φ) =
+      e.functor.map (CategoryTheory.Functor.Fiber.fiberInclusion.map φ) := rfl
 
 /-- The forward functor of the inverse equivalence is the inverse functor. -/
 @[simp] lemma symm_functor : e.symm.functor = e.inverse := rfl
@@ -83,3 +86,4 @@ noncomputable def fullyFaithfulInverse : e.inverse.toFunctor.FullyFaithful :=
 end BasedCategory.Equivalence
 
 end CategoryTheory
+end Stacks

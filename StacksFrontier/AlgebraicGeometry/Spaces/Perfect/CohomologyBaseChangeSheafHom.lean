@@ -30,6 +30,7 @@ with support proper over `Y`. Since `R𝓗om(E, 𝒢^•) ≅ E^∨ ⊗^L 𝒢^�
   pullback of the evaluation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,15 +41,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*R𝓗om(E, 𝒢^•)` is perfect when `Rf_*(E^∨ ⊗^L 𝒢^•)` is**, for `E` perfect: the two are
 isomorphic by Stacks 08JJ. With Stacks 0A1P for `E^∨` this is the perfectness part of Stacks
@@ -158,3 +160,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

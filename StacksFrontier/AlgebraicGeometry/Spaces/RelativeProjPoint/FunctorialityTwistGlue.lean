@@ -44,19 +44,21 @@ points are never unfolded.
 `yoneda` instead does not terminate in practice.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
 attribute [local irreducible] CategoryTheory.yoneda
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `AlgebraicGeometry.Space.transitionCommutes_canonicalComparison_of_square`, with the chart
 identification `φ'^*f^*D ≅ C'` written as one composite isomorphism. -/
@@ -524,3 +526,4 @@ end RelativeProjHomPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

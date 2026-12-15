@@ -75,19 +75,21 @@ to agree syntactically.
 * [Stacks Project, Section 26.6 (Tag 01HX)](https://stacks.math.columbia.edu/tag/01HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coordinate ring of the affine plane over `k`. -/
 abbrev affinePlaneRing (k : Type u) [CommRing k] :=
   MvPolynomial (Fin 2) k
 
 /-- The affine plane over `k`. -/
-abbrev affinePlane (k : Type u) [CommRing k] : Scheme.{u} :=
-  Spec (.of (affinePlaneRing k))
+abbrev affinePlane (k : Type u) [CommRing k] : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (affinePlaneRing k))
 
 /-- The origin of the affine plane, defined by evaluation of both coordinates at zero. -/
 noncomputable def affinePlaneOrigin (k : Type u) [Field k] :
@@ -179,10 +181,10 @@ namespace PuncturedAffinePlane
 abbrev R (S : PuncturedAffinePlane) := affinePlaneRing S.k
 
 /-- The affine plane `Spec(k[x, y])` belonging to the situation. -/
-abbrev X (S : PuncturedAffinePlane) : Scheme.{u} := affinePlane S.k
+abbrev X (S : PuncturedAffinePlane) : AlgebraicGeometry.Scheme.{u} := affinePlane S.k
 
 /-- The punctured affine plane as a scheme. -/
-abbrev puncturedScheme (S : PuncturedAffinePlane) : Scheme.{u} := S.U
+abbrev puncturedScheme (S : PuncturedAffinePlane) : AlgebraicGeometry.Scheme.{u} := S.U
 
 /-- The canonical open immersion from the punctured affine plane into the affine plane. -/
 noncomputable def openImmersion (S : PuncturedAffinePlane) :
@@ -192,7 +194,7 @@ noncomputable def openImmersion (S : PuncturedAffinePlane) :
 variable (S : PuncturedAffinePlane.{u})
 
 /-- The inclusion of the punctured affine plane into the affine plane is an open immersion. -/
-local instance : IsOpenImmersion S.openImmersion := by
+local instance : AlgebraicGeometry.IsOpenImmersion S.openImmersion := by
   dsimp [PuncturedAffinePlane.openImmersion]
   infer_instance
 
@@ -234,8 +236,8 @@ theorem xOpen_sup_yOpen : xOpen S ⊔ yOpen S = ⊤ :=
 /-- The preimage of a basic open contained in the punctured plane is affine. -/
 private theorem isAffineOpen_preimage_basicOpen (f : S.R)
     (h : (PrimeSpectrum.basicOpen f : S.X.Opens) ≤ S.U) :
-    IsAffineOpen (S.openImmersion ⁻¹ᵁ (PrimeSpectrum.basicOpen f : S.X.Opens)) :=
-  (IsAffineOpen.Spec_basicOpen _).preimage_of_isOpenImmersion _
+    AlgebraicGeometry.IsAffineOpen (S.openImmersion ⁻¹ᵁ (PrimeSpectrum.basicOpen f : S.X.Opens)) :=
+  (AlgebraicGeometry.IsAffineOpen.Spec_basicOpen _).preimage_of_isOpenImmersion _
     (h.trans_eq S.U.opensRange_ι.symm)
 
 /-- The preimage of a basic open contained in the punctured plane is the spectrum of the
@@ -243,17 +245,17 @@ localization at `f`. -/
 private theorem nonempty_iso_specAway_preimage_basicOpen (f : S.R)
     (h : (PrimeSpectrum.basicOpen f : S.X.Opens) ≤ S.U) :
     Nonempty ((S.openImmersion ⁻¹ᵁ (PrimeSpectrum.basicOpen f : S.X.Opens)).toScheme ≅
-      Spec (.of (Localization.Away f))) :=
-  ⟨Scheme.Opens.isoOfLE h ≪≫ basicOpenIsoSpecAway _⟩
+      AlgebraicGeometry.Spec (.of (Localization.Away f))) :=
+  ⟨AlgebraicGeometry.Scheme.Opens.isoOfLE h ≪≫ AlgebraicGeometry.basicOpenIsoSpecAway _⟩
 
 /-- The first-coordinate member of the standard cover is affine. -/
 @[stacks 01IL "affine_open_cover"]
-theorem isAffineOpen_xOpen : IsAffineOpen (xOpen S) :=
+theorem isAffineOpen_xOpen : AlgebraicGeometry.IsAffineOpen (xOpen S) :=
   isAffineOpen_preimage_basicOpen S _ (basicOpen_X_le_U S 0)
 
 /-- The second-coordinate member of the standard cover is affine. -/
 @[stacks 01IL "affine_open_cover"]
-theorem isAffineOpen_yOpen : IsAffineOpen (yOpen S) :=
+theorem isAffineOpen_yOpen : AlgebraicGeometry.IsAffineOpen (yOpen S) :=
   isAffineOpen_preimage_basicOpen S _ (basicOpen_X_le_U S 1)
 
 /-- The intersection of the two members of the cover is the product standard open. -/
@@ -266,20 +268,20 @@ theorem xOpen_inf_yOpen : xOpen S ⊓ yOpen S = xyOpen S := by
 @[stacks 01IL "affine_open_cover"]
 theorem toScheme_iso_specAway_x :
     Nonempty ((xOpen S).toScheme ≅
-      Spec (.of (Localization.Away (MvPolynomial.X (0 : Fin 2) : S.R)))) :=
+      AlgebraicGeometry.Spec (.of (Localization.Away (MvPolynomial.X (0 : Fin 2) : S.R)))) :=
   nonempty_iso_specAway_preimage_basicOpen S _ (basicOpen_X_le_U S 0)
 
 /-- The second-coordinate standard open has coordinate ring `k[x,y,1/y]`. -/
 @[stacks 01IL "affine_open_cover"]
 theorem toScheme_iso_specAway_y :
     Nonempty ((yOpen S).toScheme ≅
-      Spec (.of (Localization.Away (MvPolynomial.X (1 : Fin 2) : S.R)))) :=
+      AlgebraicGeometry.Spec (.of (Localization.Away (MvPolynomial.X (1 : Fin 2) : S.R)))) :=
   nonempty_iso_specAway_preimage_basicOpen S _ (basicOpen_X_le_U S 1)
 
 /-- The intersection standard open has coordinate ring `k[x,y,1/(xy)]`. -/
 @[stacks 01IL "affine_open_cover"]
 theorem toScheme_iso_specAway_xy :
-    Nonempty ((xyOpen S).toScheme ≅ Spec (.of (Localization.Away
+    Nonempty ((xyOpen S).toScheme ≅ AlgebraicGeometry.Spec (.of (Localization.Away
       (MvPolynomial.X (0 : Fin 2) * MvPolynomial.X (1 : Fin 2) : S.R)))) :=
   nonempty_iso_specAway_preimage_basicOpen S _ ((PrimeSpectrum.basicOpen_mul _ _).le.trans
     (inf_le_left.trans (basicOpen_X_le_U S 0)))
@@ -298,7 +300,7 @@ instance compactSpace : CompactSpace S.puncturedScheme := by
 /-- The punctured affine plane is quasi-affine: it is a quasi-compact open subscheme of an
 affine scheme. -/
 instance isQuasiAffine : S.puncturedScheme.IsQuasiAffine :=
-  Scheme.IsQuasiAffine.of_isImmersion (f := S.openImmersion)
+  AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (f := S.openImmersion)
 
 /-- The punctured affine plane is nonempty: it contains the generic point of `Spec k[x, y]`. -/
 instance nonempty : Nonempty S.puncturedScheme := by
@@ -312,8 +314,8 @@ instance nonempty : Nonempty S.puncturedScheme := by
 
 /-- The punctured affine plane is integral: it is a nonempty open subscheme of the spectrum of
 a polynomial ring over a field. -/
-instance isIntegral : IsIntegral S.puncturedScheme :=
-  isIntegral_of_isOpenImmersion S.openImmersion
+instance isIntegral : AlgebraicGeometry.IsIntegral S.puncturedScheme :=
+  AlgebraicGeometry.isIntegral_of_isOpenImmersion S.openImmersion
 
 end PuncturedAffinePlane
 
@@ -342,3 +344,4 @@ lemma puncturedAffinePlaneOf_U (k : Type u) [Field k] :
 end AlgebraicGeometry
 
 end
+end Stacks

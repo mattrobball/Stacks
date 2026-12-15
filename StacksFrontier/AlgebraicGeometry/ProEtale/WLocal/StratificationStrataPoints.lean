@@ -49,9 +49,11 @@ equal, so the identification is packaged as an equivalence whose round trips hol
 * [Stacks Project, Tag 0974](https://stacks.math.columbia.edu/tag/0974)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -60,24 +62,24 @@ universe u
 variable {A : Type u} [CommRing A]
 
 /-- The points of `Spec R` are the primes of `R`. -/
-def specPointEquiv (R : Type u) [CommRing R] : PrimeSpectrum R ≃ Spec (.of R) where
-  toFun p := OrderDual.ofDual (primeSpectrumOrderIsoSpec R p)
-  invFun x := OrderDual.ofDual (specOrderIsoPrimeSpectrum (.of R) x)
+def specPointEquiv (R : Type u) [CommRing R] : PrimeSpectrum R ≃ AlgebraicGeometry.Spec (.of R) where
+  toFun p := OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec R p)
+  invFun x := OrderDual.ofDual (AlgebraicGeometry.specOrderIsoPrimeSpectrum (.of R) x)
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- Reading points of affine spectra as primes turns `Spec.map` into contraction of primes. -/
 theorem specMap_specPointEquiv {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (p : PrimeSpectrum S) :
-    (Spec.map (CommRingCat.ofHom f)).base (specPointEquiv S p) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).base (specPointEquiv S p) =
       specPointEquiv R (PrimeSpectrum.comap f p) :=
   (specPointEquiv R).injective rfl
 
 /-- The map out of a coproduct of schemes, evaluated on a point of one summand. -/
-theorem sigmaDesc_apply {ι : Type u} (X : ι → Scheme) {Y : Scheme}
+theorem sigmaDesc_apply {ι : Type u} (X : ι → AlgebraicGeometry.Scheme) {Y : AlgebraicGeometry.Scheme}
     (f : ∀ i, X i ⟶ Y) (i : ι) (x : X i) :
     (Sigma.desc f).base (Sigma.ι X i x) = (f i).base x := by
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun g => g x) (Sigma.ι_comp_desc f i)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun g => g x) (Sigma.ι_comp_desc f i)
 
 /-- The coordinate ring of `D(f) ∩ V(I)` has injective contraction of primes into `Spec A`. -/
 theorem locallyClosedCoordinateMap_comap_injective (I : Ideal A) (f : A) :
@@ -94,36 +96,36 @@ prime of the coordinate ring of that stratum. -/
 def closedStrataPoint (E : Finset A) (i : {E' : Finset A // E' ⊆ E})
     (q : PrimeSpectrum (stratumCoordinateRing E i)) : closedStrata E :=
   (Sigma.ι (fun j : {E' : Finset A // E' ⊆ E} =>
-    Spec (.of (stratumCoordinateRing E j))) i).base (specPointEquiv _ q)
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E j))) i).base (specPointEquiv _ q)
 
 /-- Every point of `Z_E` lies in one of the summands, at a prime of its coordinate ring. -/
 theorem exists_closedStrataPoint_eq (E : Finset A) (w : closedStrata E) :
     ∃ (i : {E' : Finset A // E' ⊆ E}) (q : PrimeSpectrum (stratumCoordinateRing E i)),
       closedStrataPoint E i q = w := by
-  obtain ⟨⟨i, x⟩, hx⟩ := (sigmaMk fun j : {E' : Finset A // E' ⊆ E} =>
-    Spec (.of (stratumCoordinateRing E j))).surjective w
+  obtain ⟨⟨i, x⟩, hx⟩ := (AlgebraicGeometry.sigmaMk fun j : {E' : Finset A // E' ⊆ E} =>
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E j))).surjective w
   refine ⟨i, (specPointEquiv _).symm x, ?_⟩
   change (Sigma.ι (fun j : {E' : Finset A // E' ⊆ E} =>
-    Spec (.of (stratumCoordinateRing E j))) i).base x = w
-  exact (sigmaMk_mk (fun j : {E' : Finset A // E' ⊆ E} =>
-    Spec (.of (stratumCoordinateRing E j))) i x).symm.trans hx
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E j))) i).base x = w
+  exact (AlgebraicGeometry.sigmaMk_mk (fun j : {E' : Finset A // E' ⊆ E} =>
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E j))) i x).symm.trans hx
 
 /-- On the summand indexed by `E'`, the map `Z_E ⟶ X_E` is the spectrum of the coordinate map
 of that stratum followed by the `E'`-th projection of the product ring `A_E`. -/
 theorem closedStrataMap_closedStrataPoint (E : Finset A)
     (i : {E' : Finset A // E' ⊆ E}) (q : PrimeSpectrum (stratumCoordinateRing E i)) :
     (closedStrataMap E).base (closedStrataPoint E i q) =
-      (Spec.map (CommRingCat.ofHom (localizationToCoordinateRing (stratumIdeal E i)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (localizationToCoordinateRing (stratumIdeal E i)
             (stratumOpenElement i.val))) ≫
-          Spec.map (CommRingCat.ofHom (Pi.evalRingHom
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom
             (fun j : {E' : Finset A // E' ⊆ E} =>
               localizationRing (stratumIdeal E j) (stratumOpenElement j.val)) i))).base
         (specPointEquiv _ q) :=
   sigmaDesc_apply (fun j : {E' : Finset A // E' ⊆ E} =>
-      Spec (.of (stratumCoordinateRing E j)))
-    (fun j => Spec.map (CommRingCat.ofHom (localizationToCoordinateRing (stratumIdeal E j)
+      AlgebraicGeometry.Spec (.of (stratumCoordinateRing E j)))
+    (fun j => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (localizationToCoordinateRing (stratumIdeal E j)
         (stratumOpenElement j.val))) ≫
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom
         (fun k : {E' : Finset A // E' ⊆ E} =>
           localizationRing (stratumIdeal E k) (stratumOpenElement k.val)) j)))
     i (specPointEquiv _ q)
@@ -132,11 +134,11 @@ theorem closedStrataMap_closedStrataPoint (E : Finset A)
 to along the coordinate map of that stratum. -/
 theorem closedStrataMap_point_formula (E : Finset A) (i : {E' : Finset A // E' ⊆ E})
     (q : PrimeSpectrum (stratumCoordinateRing E i)) :
-    (closedStrataMap E ≫ Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base
+    (closedStrataMap E ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base
         (closedStrataPoint E i q) =
       specPointEquiv A (PrimeSpectrum.comap
         (locallyClosedCoordinateMap (stratumIdeal E i) (stratumOpenElement i.val)) q) := by
-  rw [Scheme.Hom.comp_apply, closedStrataMap_closedStrataPoint, Scheme.Hom.comp_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, closedStrataMap_closedStrataPoint, AlgebraicGeometry.Scheme.Hom.comp_apply]
   simp only [specMap_specPointEquiv]
   refine congrArg (specPointEquiv A) ?_
   rw [← PrimeSpectrum.comap_comp_apply, ← PrimeSpectrum.comap_comp_apply]
@@ -153,7 +155,7 @@ theorem closedStrataMap_mem_component (E : Finset A) (i : {E' : Finset A // E' �
       Set.range (PrimeSpectrum.comap (Pi.evalRingHom
         (fun j : {E' : Finset A // E' ⊆ E} =>
           localizationRing (stratumIdeal E j) (stratumOpenElement j.val)) i)) := by
-  rw [closedStrataMap_closedStrataPoint, Scheme.Hom.comp_apply]
+  rw [closedStrataMap_closedStrataPoint, AlgebraicGeometry.Scheme.Hom.comp_apply]
   simp only [specMap_specPointEquiv]
   exact ⟨PrimeSpectrum.comap (localizationToCoordinateRing (stratumIdeal E i)
     (stratumOpenElement i.val)) q, rfl⟩
@@ -199,7 +201,7 @@ theorem finiteStratumIndex_mem (E : Finset A) (p : PrimeSpectrum A) :
 /-- The closed stratum `Z_E` maps bijectively onto `Spec A`. -/
 theorem bijective_closedStrataMap_comp_algebraMap (E : Finset A) :
     Function.Bijective (closedStrataMap E ≫
-      Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))).base := by
   classical
   constructor
   · intro x y h
@@ -230,8 +232,8 @@ theorem bijective_closedStrataMap_comp_algebraMap (E : Finset A) :
     exact (specPointEquiv A).apply_symm_apply x
 
 /-- The canonical map from the closed stratum `Z_E` to `Spec A`. -/
-def closedStrataToBase (E : Finset A) : closedStrata E ⟶ Spec (.of A) :=
-  closedStrataMap E ≫ Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))
+def closedStrataToBase (E : Finset A) : closedStrata E ⟶ AlgebraicGeometry.Spec (.of A) :=
+  closedStrataMap E ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E))
 
 /-- The image in `Spec A` of a point of the stratum indexed by `E'`. -/
 theorem closedStrataToBase_closedStrataPoint (E : Finset A) (i : {E' : Finset A // E' ⊆ E})
@@ -249,28 +251,28 @@ theorem bijective_closedStrataToBase (E : Finset A) :
 /-- `Spec` of a composite of ring maps is the composite of the `Spec` maps. -/
 private theorem spec_map_ofHom_comp {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     (f : R →+* S) (g : S →+* T) (k : R →+* T) (h : g.comp f = k) :
-    Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) =
-      Spec.map (CommRingCat.ofHom k) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom k) := by
   subst h
-  rw [← Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- The transition morphisms of the closed strata are compatible with their maps to
 `Spec A`. -/
 theorem closedStrataTransition_comp_algebraMap (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
     (closedStrataTransition E₁ E₂ h).val ≫ closedStrataMap E₁ ≫
-        Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E₁)) =
-      closedStrataMap E₂ ≫ Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E₂)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E₁)) =
+      closedStrataMap E₂ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E₂)) := by
   rw [← Category.assoc, (closedStrataTransition E₁ E₂ h).property, Category.assoc,
     stratificationSchemeMap, spec_map_ofHom_comp _ _ _
       (stratificationRingMap_comp_algebraMap E₁ E₂ h)]
 
 /-- The map from `Z` to `Spec A` factors through any finite closed stratum. -/
 theorem inclusion_stage_factor (L : StratificationLimit A) (E : Finset A) :
-    L.inclusion ≫ Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A))) =
+    L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A))) =
       L.closedProjection.app (Opposite.op E) ≫ (L.closedStage E).hom ≫ closedStrataMap E ≫
-        Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E)) := by
-  have hinc : L.inclusion ≫ Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationAlgebraMap E)) := by
+  have hinc : L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) =
       L.closedProjection.app (Opposite.op E) ≫ (L.closedStage E).hom ≫ closedStrataMap E := by
     rw [← L.schemeProjection_spec E]
     exact L.inclusion_spec E
@@ -285,19 +287,20 @@ theorem closedStrataTransition_comp_closedStrataToBase (E₁ E₂ : Finset A) (h
 
 /-- The transition morphisms of the inverse system of finite closed strata are affine. -/
 theorem closedDiagram_hasAffineTransitions (L : StratificationLimit A) :
-    ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), IsAffineHom (L.closedDiagram.map f) := by
+    ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (L.closedDiagram.map f) := by
   intro i j f
-  have : IsAffine (closedStrata i.unop) := closedStrata_isAffine i.unop
-  have : IsAffine (closedStrata j.unop) := closedStrata_isAffine j.unop
-  have : IsAffine (L.closedDiagram.obj i) := IsAffine.of_isIso (L.closedStage i.unop).hom
-  have : IsAffine (L.closedDiagram.obj j) := IsAffine.of_isIso (L.closedStage j.unop).hom
-  exact isAffineHom_of_isAffine (L.closedDiagram.map f)
+  have : AlgebraicGeometry.IsAffine (closedStrata i.unop) := closedStrata_isAffine i.unop
+  have : AlgebraicGeometry.IsAffine (closedStrata j.unop) := closedStrata_isAffine j.unop
+  have : AlgebraicGeometry.IsAffine (L.closedDiagram.obj i) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage i.unop).hom
+  have : AlgebraicGeometry.IsAffine (L.closedDiagram.obj j) := AlgebraicGeometry.IsAffine.of_isIso (L.closedStage j.unop).hom
+  exact AlgebraicGeometry.isAffineHom_of_isAffine (L.closedDiagram.map f)
 
 /-- An isomorphism of schemes is injective on points. -/
-theorem schemeIso_base_injective {X Y : Scheme} (e : X ≅ Y) :
+theorem schemeIso_base_injective {X Y : AlgebraicGeometry.Scheme} (e : X ≅ Y) :
     Function.Injective e.hom.base := fun x y h => by
-  simpa [Scheme.Hom.comp_apply] using congrArg e.inv.base h
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg e.inv.base h
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -67,8 +67,8 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 section GlobalSections
 
@@ -80,19 +80,19 @@ sections.** -/
 theorem module_finite_etaleModuleGlobalSections_of_isConstructibleEtaleModule
     (F : EtaleModules.{u, r} Λ (Spec (.of K))) (hF : IsConstructibleEtaleModule Λ F) :
     Module.Finite Λ ((etaleModuleGlobalSections.{u, r} Λ (Spec (.of K))).obj F) := by
-  let B := BigEtaleSite.containing (Spec (.of K))
-  have hK : B.Contains (Spec (.of K)) := BigEtaleSite.contains_containing _
+  let B := AlgebraicGeometry.BigEtaleSite.containing (Spec (.of K))
+  have hK : B.Contains (Spec (.of K)) := AlgebraicGeometry.BigEtaleSite.contains_containing _
   let FB := (etaleModuleToBoundedSite Λ B hK).obj F
-  have hfg := isFG_etaleStalk_of_isConstructibleModuleSheaf B Λ (B.obj (Spec (.of K)) hK) FB
+  have hfg := AlgebraicGeometry.isFG_etaleStalk_of_isConstructibleModuleSheaf B Λ (B.obj (Spec (.of K)) hK) FB
     ((isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hK F).1 hF)
-    (_root_.AlgebraicGeometry.canonicalGeometricPoint K)
+    (AlgebraicGeometry.canonicalGeometricPoint K)
   rw [ModuleCat.isFG_iff] at hfg
-  let e₁ : etaleStalk B (Spec (.of K)) hK (_root_.AlgebraicGeometry.canonicalGeometricPoint K)
+  let e₁ : AlgebraicGeometry.etaleStalk B (Spec (.of K)) hK (AlgebraicGeometry.canonicalGeometricPoint K)
         FB.obj ≅
-      FB.obj.obj (op (SmallEtale.final B (Spec (.of K)) hK)) :=
+      FB.obj.obj (op (AlgebraicGeometry.SmallEtale.final B (Spec (.of K)) hK)) :=
     colimit.isoColimitCocone ⟨_, colimitOfDiagramTerminal
-      (_root_.AlgebraicGeometry.canonicalPointFiberTerminalIndex B K hK) _⟩
-  let T := (SmallEtale.toEtaleSite B (Spec (.of K)) hK).obj (SmallEtale.final B (Spec (.of K)) hK)
+      (AlgebraicGeometry.canonicalPointFiberTerminalIndex B K hK) _⟩
+  let T := (AlgebraicGeometry.SmallEtale.toEtaleSite B (Spec (.of K)) hK).obj (AlgebraicGeometry.SmallEtale.final B (Spec (.of K)) hK)
   have : IsIso T.hom := by
     change IsIso (B.inclusion.map (𝟙 (B.obj (Spec (.of K)) hK)))
     rw [CategoryTheory.Functor.map_id]
@@ -137,7 +137,7 @@ def homologyEtaleModuleDerivedGlobalSectionsUnboundedIsoOfIsSepClosed
   haveI := isEquivalence_etaleModuleGlobalSections_of_isSepClosed.{u, r} Λ Ω
   (DerivedCategory.homologyFunctor _ i).mapIso
       ((etaleModuleDerivedGlobalSectionsUnboundedIsoOfIsSepClosed.{u, r} Λ Ω).app L) ≪≫
-    ((etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω))).mapDerivedCategoryHomologyIso i).app L
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω))) i)).app L
 
 end DerivedGlobalSections
 
@@ -166,7 +166,7 @@ theorem module_finite_compactlySupportedCohomologyGroupUnbounded
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F))
     (h0GKZ : ∀ (Y : Scheme.{u}) [IsAffine Y]
-      (j : CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
       (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y)),
       IsConstructibleEtaleModule Λ F → IsTorsionEtaleModule Λ 𝔸(ULift.{u} (Fin 1); Y) F →
       IsConstructibleEtaleComplex Λ
@@ -175,7 +175,7 @@ theorem module_finite_compactlySupportedCohomologyGroupUnbounded
             F)))
     (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, u + 1} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, u + 1} Λ X))
     (hK : IsTorsionConstructibleEtaleComplexPlus Λ K ∨
       (IsAddTorsion Λ ∧ IsConstructibleEtaleComplex Λ K)) (i : ℤ) :
     Module.Finite Λ ((compactlySupportedCohomologyGroupUnbounded.{u, u + 1} k f j Λ i).obj K) := by

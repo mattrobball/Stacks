@@ -54,7 +54,7 @@ The comparison is defined with the body used by the level transition maps of
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace CategoryTheory.Adjunction
 
@@ -65,33 +65,33 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 additive functors, the unit at `M` placed in degree `0`, followed by the commutation of `F` with
 `(-)[0]`, is the unit of the induced adjunction on homotopy categories at `M[0]` followed by `F`
 of the commutation of `G` with `(-)[0]`. -/
-theorem singleFunctor_map_unit_comp_mapHomotopyCategorySingleFunctorIso_inv (adj : G ⊣ F)
+theorem _root_.Stacks.CategoryTheory.Adjunction.singleFunctor_map_unit_comp_mapHomotopyCategorySingleFunctorIso_inv (adj : G ⊣ F)
     (M : B) :
     (HomotopyCategory.singleFunctor B 0).map (adj.unit.app M) ≫
-        (F.mapHomotopyCategorySingleFunctorIso 0).inv.app (G.obj M) =
-      (mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
+        ((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso F 0)).inv.app (G.obj M) =
+      (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
           ((HomotopyCategory.singleFunctor B 0).obj M) ≫
         (F.mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((G.mapHomotopyCategorySingleFunctorIso 0).hom.app M) := by
-  have hu := mapHomologicalComplexAdjunction_unit_app_single adj (ComplexShape.up ℤ) 0 M
+          (((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso G 0)).hom.app M) := by
+  have hu := Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction_unit_app_single adj (ComplexShape.up ℤ) 0 M
   have hcx : (HomologicalComplex.single B (ComplexShape.up ℤ) 0).map (adj.unit.app M) ≫
       (HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) 0).inv.app (G.obj M) =
-      (mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app
+      (Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app
           ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj M) ≫
         (F.mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) 0).hom.app M) :=
     (Iso.comp_inv_eq ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ)
       0).app (G.obj M))).2 (hu.symm.trans (Category.assoc _ _ _).symm)
-  have hI : (G.mapHomotopyCategorySingleFunctorIso 0).hom.app M =
+  have hI : ((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso G 0)).hom.app M =
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) 0).hom.app M) :=
-    (Iso.inv_eq_inv ((G.mapHomotopyCategorySingleFunctorIso 0).app M)
+    (Iso.inv_eq_inv (((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso G 0)).app M)
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).mapIso
         ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) 0).app M))).1
-      (G.mapHomotopyCategorySingleFunctorIso_inv_app 0 M)
+      ((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app G 0 M))
   have hq := congrArg (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map hcx
   rw [Functor.map_comp, Functor.map_comp, ← Functor.mapHomotopyCategory_map] at hq
-  refine (congrArg (_ ≫ ·) (F.mapHomotopyCategorySingleFunctorIso_inv_app 0 (G.obj M))).trans
+  refine (congrArg (_ ≫ ·) ((Stacks.CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app F 0 (G.obj M)))).trans
     (hq.trans ?_)
   exact congrArg (fun t => _ ≫ (F.mapHomotopyCategory (ComplexShape.up ℤ)).map t)
     hI.symm
@@ -205,17 +205,17 @@ theorem derivedPullbackSingleComparison_eq (F : SheafOfModules.{u} (structureShe
       (derivedPullback f).map ((DerivedCategory.singleFunctorIsoCompQh _ 0).hom.app F) ≫
         (derivedPullbackComparison f).app ((HomotopyCategory.singleFunctor _ 0).obj F) ≫
         DerivedCategory.Qh.map
-          (((modulePullback f).mapHomotopyCategorySingleFunctorIso 0).hom.app F) ≫
+          (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0)).hom.app F) ≫
         (DerivedCategory.singleFunctorIsoCompQh _ 0).inv.app ((modulePullback f).obj F) := by
-  have hI : ((modulePullback f).mapHomotopyCategorySingleFunctorIso 0).hom.app F =
+  have hI : ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0)).hom.app F =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex (modulePullback f)
           (ComplexShape.up ℤ) 0).hom.app F) :=
-    (Iso.inv_eq_inv (((modulePullback f).mapHomotopyCategorySingleFunctorIso 0).app F)
+    (Iso.inv_eq_inv (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0)).app F)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso
         ((HomologicalComplex.singleMapHomologicalComplex (modulePullback f)
           (ComplexShape.up ℤ) 0).app F))).1
-      ((modulePullback f).mapHomotopyCategorySingleFunctorIso_inv_app 0 F)
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app (modulePullback f) 0 F))
   have hσY : (DerivedCategory.singleFunctorIsoCompQh
       (SheafOfModules.{u} (structureSheafRing Y)) 0).hom.app F ≫
       DerivedCategory.Qh.map ((HomotopyCategory.singleFunctorPostcompQuotientIso
@@ -255,7 +255,7 @@ theorem derivedPullbackSingleComparison_eq (F : SheafOfModules.{u} (structureShe
           (ComplexShape.up ℤ) 0).hom.app F) ≫
       (HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules.{u} (structureSheafRing X)) 0).inv.app ((modulePullback f).obj F) =
-      ((modulePullback f).mapHomotopyCategorySingleFunctorIso 0).hom.app F := by
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0)).hom.app F := by
     have h0 : ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
         ((HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules.{u} (structureSheafRing Y)) 0).hom.app F) = 𝟙 _ :=
@@ -293,7 +293,7 @@ theorem derivedPullbackSingleComparison_eq (F : SheafOfModules.{u} (structureShe
     ((modulePullback f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
     (HomologicalComplex.singleMapHomologicalComplex (StacksDraft.KFlat.modulePullback f)
       (ComplexShape.up ℤ) 0)
-    ((modulePullback f).mapHomotopyCategorySingleFunctorIso 0) F hν hσY hσX hhs
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0)) F hν hσY hσX hhs
 
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -316,10 +316,10 @@ theorem derivedAdjunction_unit_app_single_comp [PreservesFiniteColimits (moduleP
     (modulePullbackPushforwardAdjunction f) (homotopyPullbackPushforwardAdjunction f)
     (derivedPullbackComparison f) (derivedPushforwardUnit f)
     (DerivedCategory.singleFunctorIsoCompQh _ 0) (DerivedCategory.singleFunctorIsoCompQh _ 0)
-    ((modulePullback f).mapHomotopyCategorySingleFunctorIso 0)
-    ((modulePushforward f).mapHomotopyCategorySingleFunctorIso 0) F
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePullback f) 0))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward f) 0)) F
     (derivedAdjunction_unit_fac f _)
-    (Adjunction.singleFunctor_map_unit_comp_mapHomotopyCategorySingleFunctorIso_inv
+    (CategoryTheory.Adjunction.singleFunctor_map_unit_comp_mapHomotopyCategorySingleFunctorIso_inv
       (modulePullbackPushforwardAdjunction f) F)
 end
 

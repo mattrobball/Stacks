@@ -44,38 +44,40 @@ are compared by `Stacks.DerivedIndexing.rightDerivedIso` (`isZero_rightDerived_o
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 /-! ### The two indexings of `R¹` -/
 
 /-- `R¹c_*𝒪_X = 0` reads the same in the two indexings of the right derived functors. -/
-theorem isZero_rightDerived_one_iff {X Y : Scheme.{u}} (c : X ⟶ Y) :
-    IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
+theorem isZero_rightDerived_one_iff {X Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Y) :
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward c).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)) ↔
       IsZero (firstDirectImageStructureSheaf c) := by
   let := HasDerivedCategory.standard X.Modules
   let := HasDerivedCategory.standard Y.Modules
   exact ⟨fun h => h.of_iso
-      ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward c) 1).app _).symm,
+      ((Stacks.DerivedIndexing.rightDerivedIso (AlgebraicGeometry.Scheme.Modules.pushforward c) 1).app _).symm,
     fun h => h.of_iso
-      ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward c) 1).app _)⟩
+      ((Stacks.DerivedIndexing.rightDerivedIso (AlgebraicGeometry.Scheme.Modules.pushforward c) 1).app _)⟩
 
 /-! ### Fibres over a point and their maps -/
 
 section Fibres
 
-variable {S T : Scheme.{u}} (t : T ⟶ S) {X Y : Scheme.{u}} (fX : X ⟶ S) (fY : Y ⟶ S)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ S) {X Y : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (fY : Y ⟶ S)
 
 /-- The morphism `c_t : X_t ⟶ Y_t` of fibres over `t : T ⟶ S` induced by `c : X ⟶ Y` over `S`. -/
-abbrev fibreHom (c : X ⟶ Y) (hc : c ≫ fY = fX) : pullback fX t ⟶ pullback fY t :=
+abbrev fibreHom (c : X ⟶ Y) (hc : c ≫ fY = fX) : Limits.pullback fX t ⟶ Limits.pullback fY t :=
   pullback.map _ _ _ _ c (𝟙 _) (𝟙 _) (by simp [hc]) (by simp)
 
 /-- The map `c_t` followed by the projection `Y_t ⟶ Y` equals the projection `X_t ⟶ X` followed
@@ -100,7 +102,7 @@ theorem isPullback_fibreHom_fst (c : X ⟶ Y) (hc : c ≫ fY = fX) :
   exact IsPullback.of_hasPullback fX t
 
 /-- The map of fibres induced by a composite `c ≫ d` is the composite of the induced maps. -/
-theorem fibreHom_comp {Z : Scheme.{u}} (fZ : Z ⟶ S) (c : X ⟶ Y) (hc : c ≫ fY = fX)
+theorem fibreHom_comp {Z : AlgebraicGeometry.Scheme.{u}} (fZ : Z ⟶ S) (c : X ⟶ Y) (hc : c ≫ fY = fX)
     (d : Y ⟶ Z) (hd : d ≫ fZ = fY) :
     fibreHom t fX fZ (c ≫ d) (by rw [Category.assoc, hd, hc]) =
       fibreHom t fX fY c hc ≫ fibreHom t fY fZ d hd := by
@@ -112,20 +114,20 @@ end Fibres
 
 section Change
 
-variable {S S' T T' : Scheme.{u}} {σ : S' ⟶ S} {t : T ⟶ S} {t' : T' ⟶ S'} {τ : T' ⟶ T}
+variable {S S' T T' : AlgebraicGeometry.Scheme.{u}} {σ : S' ⟶ S} {t : T ⟶ S} {t' : T' ⟶ S'} {τ : T' ⟶ T}
   (hst : t' ≫ σ = τ ≫ t)
 
 include hst
 
 /-- The map of fibres `Y'_{t'} ⟶ Y_t` induced by a morphism `p : Y' ⟶ Y` over `σ`. -/
-abbrev fibreMap {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
-    (hp : fY' ≫ σ = p ≫ fY) : pullback fY' t' ⟶ pullback fY t :=
+abbrev fibreMap {Y Y' : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
+    (hp : fY' ≫ σ = p ≫ fY) : Limits.pullback fY' t' ⟶ Limits.pullback fY t :=
   pullback.map fY' t' fY t p τ σ hp hst
 
 /-- The map `Y'_{t'} ⟶ Y_t` followed by the projection to `Y` equals the projection to `Y'`
 followed by `p`. -/
 @[reassoc (attr := simp)]
-theorem fibreMap_fst {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
+theorem fibreMap_fst {Y Y' : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
     (hp : fY' ≫ σ = p ≫ fY) :
     fibreMap hst fY fY' p hp ≫ pullback.fst fY t = pullback.fst fY' t' ≫ p :=
   pullback.lift_fst _ _ _
@@ -133,14 +135,14 @@ theorem fibreMap_fst {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y
 /-- The map `Y'_{t'} ⟶ Y_t` followed by the projection to `T` equals the projection to `T'`
 followed by `τ`. -/
 @[reassoc (attr := simp)]
-theorem fibreMap_snd {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
+theorem fibreMap_snd {Y Y' : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
     (hp : fY' ≫ σ = p ≫ fY) :
     fibreMap hst fY fY' p hp ≫ pullback.snd fY t = pullback.snd fY' t' ≫ τ :=
   pullback.lift_snd _ _ _
 
 /-- If `Y'` is the base change of `Y` along `σ`, the fibre of `Y'` over `t'` is the base change of
 the fibre of `Y` over `t` along `τ`. -/
-theorem isPullback_fibreMap {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
+theorem isPullback_fibreMap {Y Y' : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S') (p : Y' ⟶ Y)
     (hp : fY' ≫ σ = p ≫ fY) (hY : IsPullback p fY' fY σ) :
     IsPullback (fibreMap hst fY fY' p hp) (pullback.snd fY' t') (pullback.snd fY t) τ := by
   refine IsPullback.of_right ?_ (fibreMap_snd hst fY fY' p hp) (IsPullback.of_hasPullback fY t)
@@ -148,7 +150,7 @@ theorem isPullback_fibreMap {Y Y' : Scheme.{u}} (fY : Y ⟶ S) (fY' : Y' ⟶ S')
   exact (IsPullback.of_hasPullback fY' t').paste_horiz hY
 
 /-- The maps of fibres induced by a base change of `c : X ⟶ Y` form a cartesian square. -/
-theorem isPullback_fibreHom {X Y X' Y' : Scheme.{u}} (fX : X ⟶ S) (fY : Y ⟶ S)
+theorem isPullback_fibreHom {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (fY : Y ⟶ S)
     (fX' : X' ⟶ S') (fY' : Y' ⟶ S') (q : X' ⟶ X) (p : Y' ⟶ Y)
     (hq : fX' ≫ σ = q ≫ fX) (hp : fY' ≫ σ = p ≫ fY) (c : X ⟶ Y) (hc : c ≫ fY = fX)
     (c' : X' ⟶ Y') (hc' : c' ≫ fY' = fX') (hcc : c' ≫ p = q ≫ c)
@@ -166,32 +168,32 @@ end Change
 
 section Conditions
 
-variable {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
 
 /-- **The two fibre conditions pass to a flat base change.** In a cartesian square with `g` flat
 and `f` proper with fibres of dimension at most one, `𝒪 ≅ f_*𝒪` and `R¹f_*𝒪 = 0` pass from `f`
 to `f'`. -/
-theorem fibreConditions_of_isPullback (H : IsPullback g' f' f g) [Flat g] [IsProper f]
+theorem fibreConditions_of_isPullback (H : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit f))
-    (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     IsIso (Scheme.Modules.unitToPushforwardUnit f') ∧
-      IsZero (((Scheme.Modules.pushforward f').rightDerived 1).obj
+      IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f').rightDerived 1).obj
         (SheafOfModules.unit X'.ringCatSheaf)) := by
   obtain ⟨hR', h0'⟩ := isZero_and_isIso_of_isPullback H hdim
     ((isZero_rightDerived_one_iff f).1 hR) h0
   exact ⟨h0', (isZero_rightDerived_one_iff f').2 hR'⟩
 
 /-- **The two fibre conditions descend along a faithfully flat base change.** -/
-theorem fibreConditions_of_isPullback_of_surjective (H : IsPullback g' f' f g) [Flat g]
-    [Surjective g] [IsProper f]
+theorem fibreConditions_of_isPullback_of_surjective (H : IsPullback g' f' f g) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit f'))
-    (hR : IsZero (((Scheme.Modules.pushforward f').rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f').rightDerived 1).obj
       (SheafOfModules.unit X'.ringCatSheaf))) :
     IsIso (Scheme.Modules.unitToPushforwardUnit f) ∧
-      IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
+      IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)) := by
   obtain ⟨hR', h0'⟩ := isZero_and_isIso_of_isPullback_of_surjective H hdim
     ((isZero_rightDerived_one_iff f').1 hR) h0
@@ -202,3 +204,4 @@ end Conditions
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

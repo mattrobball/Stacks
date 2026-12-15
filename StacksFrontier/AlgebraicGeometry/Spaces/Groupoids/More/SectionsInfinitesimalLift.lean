@@ -76,18 +76,20 @@ field `d_app` of Equation (0619).
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
 
@@ -247,9 +249,9 @@ theorem exists_infinitesimalSectionLiftChartSiteHom (δ : InfinitesimalSections 
       (comparisonFunctor C S hS G.arrows).op)
     (jc : StructuredArrow (op (chartBaseChange C S hS δ.val.val m.right.unop))
       (comparisonFunctor C S hS G.objects).op)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.objects.obj).obj V'))] :
     ∃ ψ : (Space.SmallEtale.toOver C S hS G.objects.obj).obj jc.right.unop ⟶
         (Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop,
@@ -298,9 +300,9 @@ theorem comp_source_eq_of_infinitesimalSectionLiftChartSiteHom
       (comparisonFunctor C S hS G.arrows).op)
     (jc : StructuredArrow (op (chartBaseChange C S hS δ.val.val m.right.unop))
       (comparisonFunctor C S hS G.objects).op)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.objects.obj).obj V'))]
     (ψ : (Space.SmallEtale.toOver C S hS G.objects.obj).obj jc.right.unop ⟶
       (Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop)
@@ -427,7 +429,7 @@ theorem comp_restriction_eq_of_infinitesimalSectionLiftChartSiteHom
       (comparisonFunctor C S hS G.arrows).op)
     (jc : StructuredArrow (op (chartBaseChange C S hS δ.val.val m.right.unop))
       (comparisonFunctor C S hS G.objects).op)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop))]
     (ψ : (Space.SmallEtale.toOver C S hS G.objects.obj).obj jc.right.unop ⟶
       (Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop)
@@ -478,9 +480,9 @@ theorem mem_infinitesimalSectionsLiftSheaf_of_infinitesimalSectionLiftChartSiteH
       (comparisonFunctor C S hS G.arrows).op)
     (jc : StructuredArrow (op (chartBaseChange C S hS δ.val.val m.right.unop))
       (comparisonFunctor C S hS G.objects).op)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.objects.obj).obj V'))]
     (ψ : (Space.SmallEtale.toOver C S hS G.objects.obj).obj jc.right.unop ⟶
       (Space.SmallEtale.toOver C S hS G.arrows.obj).obj m.right.unop)
@@ -507,3 +509,4 @@ theorem mem_infinitesimalSectionsLiftSheaf_of_infinitesimalSectionLiftChartSiteH
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

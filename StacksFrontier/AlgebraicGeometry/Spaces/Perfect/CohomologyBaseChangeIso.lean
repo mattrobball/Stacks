@@ -29,6 +29,7 @@ for `𝒢^•` and its degreewise pullback, and passes to `E ⊗^L 𝒢^•`.
 * `AlgebraicGeometry.Space.exists_finiteProjective_model_derivedSections`: Stacks 0A1Q.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
@@ -41,25 +42,26 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Stacks 0A1K for `E ⊗^L 𝒢^•`, with the comparison built from
 `smallEtaleDerivedPullbackQComparison`. -/
 private theorem isIso_baseChangeComp_derivedTensor_pullbackQComparison
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
     (sq : IsPullback g' f' f g) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : QcohDerived B S hS X E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) :
     IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' sq.w
       (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G))
@@ -114,7 +116,7 @@ theorem baseChangeIsoStatement (B : BigFppfSite.{u}) :
 
 section Single
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
 
 /-- **Stacks 0A1K.** For a cartesian square of algebraic spaces with `f` quasi-compact and
@@ -128,7 +130,7 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_derivedTensor
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : QcohDerived B S hS X E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) :
     IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' sq.w
       (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G))
@@ -164,11 +166,11 @@ theorem isIso_smallEtaleDerivedBaseChangeMap_of_isFlat
   have hGz : ∀ i : ℤ, i ≠ 0 → IsZero (G.X i) := fun i hi =>
     HomologicalComplex.isZero_single_obj_X _ _ _ _ hi
   let e₀ : G.X 0 ≅ O := HomologicalComplex.singleObjXSelf _ _ _
-  have hq : ∀ n, (G.X n).IsQuasicoherentOnSite := fun n => by
+  have hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)) := fun n => by
     by_cases hn : n = 0
     · subst hn
       exact SheafOfModules.IsQuasicoherentOnSite.of_iso e₀.symm
-        (SheafOfModules.isQuasicoherentOnSite_unit _)
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
     · exact SheafOfModules.IsQuasicoherentOnSite.of_isZero (hGz n hn)
   have hfl' : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n) := fun n => by
     by_cases hn : n = 0
@@ -220,7 +222,7 @@ end Single
 
 section FinitePresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The perfectness of Stacks 0A1P for one module.** For
 `f : X ⟶ Y` of finite presentation, a perfect `E` and an `𝒪_X`-module `ℳ` of finite presentation,
@@ -313,7 +315,7 @@ end FinitePresentation
 
 section FiniteProjectiveModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0A1Q.** Let `U` have affine underlying scheme `Spec R`, `f : X ⟶ U` of finite
 presentation and `𝒢` an `𝒪_X`-module of finite presentation, flat over `U`, with support proper
@@ -323,7 +325,7 @@ over `U`. There is a bounded complex `M^•` of finite projective `R`-modules (s
 derived extensions of scalars. -/
 @[stacks 0A1Q]
 theorem exists_finiteProjective_model_derivedSections
-    {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    {U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (hf : IsFinitePresentation B S hS f.hom)
     (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
@@ -335,9 +337,9 @@ theorem exists_finiteProjective_model_derivedSections
       M.IsStrictlyGE a ∧ M.IsStrictlyLE b ∧
       (∀ i, Module.Finite Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (M.X i)) ∧
       (∀ i, Module.Projective Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (M.X i)) ∧
-      (∀ {U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+      (∀ {U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
         (g : U' ⟶ U), IsIso ((representedAffineDerivedExtension B S hS g).comparison.app M)) ∧
-      ∃ φ : ∀ {U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+      ∃ φ : ∀ {U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
           (g : U' ⟶ U) {X' : AlgebraicSpaces B S hS}
           (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X),
           IsPullback g' f' f (representedSpaceMap B S hS g) →
@@ -351,8 +353,8 @@ theorem exists_finiteProjective_model_derivedSections
                   (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
                   (ComplexShape.up ℤ) 0).obj G)))) ≅
             (representedAffineDerivedExtension B S hS g).functor.obj (DerivedCategory.Q.obj M)),
-        ∀ {U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-          [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+        ∀ {U' U'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+          [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
           {X' X'' : AlgebraicSpaces B S hS}
           (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩)
           (f'' : X'' ⟶ ⟨yoneda.obj U'', isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
@@ -409,3 +411,5 @@ theorem exists_finiteProjective_model_derivedSections
 end FiniteProjectiveModel
 
 end AlgebraicGeometry.Space
+end
+end Stacks

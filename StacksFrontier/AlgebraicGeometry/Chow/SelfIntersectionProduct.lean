@@ -41,13 +41,13 @@ namespace Stacks.Chow
 
 section SelfIntersection
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (D : ℤ)
   (Dc : BivariantClass C G sW (selfProductStructure C sW) (pullback.diagonal sW)
     (diagonal_comp_selfProductStructure C sW) D)
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sW] in
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sW] in
 /-- The composites of the first projection `W ×_W W ⟶ W` with `sW` and with `𝟙 W ≫ sW`
 agree. -/
 theorem pullback_fst_id_comp_base :

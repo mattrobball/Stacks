@@ -53,15 +53,17 @@ topology, and a continuity datum proved at one is not found by instance search a
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -103,7 +105,7 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
       eqToIso (over_smallBaseChangeModulePushforward_obj B S hS f hf V
         (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.obj X.property)))
   have hunit :
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
           (chartScheme (baseChangeChart B S hS f hf V))
           ((SmallEtale.toOver B S hS X.obj).obj
             (baseChangeChart B S hS f hf V)).left.property).obj
@@ -111,7 +113,7 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
             (chartScheme (baseChangeChart B S hS f hf V)).ringCatSheaf) ≅
         SheafOfModules.unit
           (chartSchemeSiteStructureSheaf B S hS X (baseChangeChart B S hS f hf V)) :=
-    @asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit
+    @asIso _ _ _ _ _ (SmallEtale.isIso_pullbackObjUnitToUnit
       (associatedBigEtaleSite B) (chartScheme (baseChangeChart B S hS f hf V))
       ((SmallEtale.toOver B S hS X.obj).obj (baseChangeChart B S hS f hf V)).left.property)
   have h4 :
@@ -127,7 +129,7 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
           (chartSchemeBaseChangeSharp B S hS f hf V)).obj
           (SheafOfModules.unit
             (chartSchemeSiteStructureSheaf B S hS X (baseChangeChart B S hS f hf V))) ≅
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
             (chartScheme V) ((SmallEtale.toOver B S hS Y.obj).obj V).left.property).obj
           (Stacks.Morphisms.pushforwardStructureSheaf
             ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom))) :=
@@ -141,7 +143,7 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
         (chartSchemeSiteStructureSheaf B S hS X (baseChangeChart B S hS f hf V))
         (isContinuous_chartSchemeBaseChange B S hS f hf V)
         (chartSchemeBaseChangeSharp B S hS f hf V)).mapIso hunit.symm ≪≫
-      @_root_.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso
+      @SmallEtale.pushforwardAssociatedModuleIso
         (associatedBigEtaleSite B) _ _ (baseChangeChartHom B S hS f hf V).left haff
         (SheafOfModules.unit (chartScheme (baseChangeChart B S hS f hf V)).ringCatSheaf)
         inferInstance
@@ -158,7 +160,7 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
             ((smallEtaleRingedSite B S hS X.obj X.property).over
           (baseChangeChart B S hS f hf V)).O))) ≪≫ ?_
   refine h4 ≪≫ ?_
-  refine _root_.AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheafOfModules
+  refine SmallEtale.associatedModuleIsoSectionsSheafOfModules
       (associatedBigEtaleSite B) (chartScheme V)
       ((SmallEtale.toOver B S hS Y.obj).obj V).left.property
       (Stacks.Morphisms.pushforwardStructureSheaf
@@ -175,3 +177,4 @@ def overPushforwardStructureModuleIsoSliceAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

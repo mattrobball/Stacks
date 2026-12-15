@@ -119,11 +119,11 @@ theorem laurent_succIso_comp_app (γ : laurent L ⟶ laurent L') (e : L ⟶ L')
     (hone : γ.app 1 ≫ (oneIsoL L').hom = (oneIsoL L).hom ≫ e) (n : ℤ) :
     (succIso L n).hom ≫ γ.app (n + 1) =
       ((laurent L).piece n ◁ e) ≫ (γ.app n ▷ L') ≫ (succIso L' n).hom := by
-  have h : (mulIso L n 1).hom ≫ γ.app (n + 1) =
-      (γ.app n ⊗ₘ γ.app 1) ≫ (mulIso L' n 1).hom := by
+  have h : (LaurentPullback.mulIso L n 1).hom ≫ γ.app (n + 1) =
+      (γ.app n ⊗ₘ γ.app 1) ≫ (LaurentPullback.mulIso L' n 1).hom := by
     rw [← mulSheaf_laurent, ← mulSheaf_laurent]
     exact mulSheaf_comp_app (laurent L) (laurent L') γ n 1
-  rw [mulIso_one_right, mulIso_one_right, Category.assoc] at h
+  rw [LaurentPullback.mulIso_one_right, LaurentPullback.mulIso_one_right, Category.assoc] at h
   refine (Iso.cancel_iso_hom_left
     (MonoidalCategory.whiskerLeftIso ((laurent L).piece n) (oneIsoL L)) _ _).mp (h.trans ?_)
   rw [MonoidalCategory.whiskerLeftIso_hom, ← MonoidalCategory.whiskerLeft_comp_assoc, ← hone]

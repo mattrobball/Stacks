@@ -22,7 +22,7 @@ characteristic polynomials satisfy a property `Pc` (for instance purity along ev
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -214,20 +214,20 @@ end Integral
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n)
 
 /-- **Weights of `Res_b Y` by dévissage along the grading.**  Let `Pc` be a property of families
@@ -238,15 +238,15 @@ in sight are finite (rationally, and at every finite level).  Then it holds for 
 graded upper-triangular `Y` each of whose diagonal blocks satisfies `Pc`. -/
 public theorem isCharpolyNormMixedOfWeightLE_restrictScalarsRep_of_isGradedUpper
     {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) (i : ℤ)
-    {q : ℕ} {ι : ℚ_[ℓ] →+* ℂ} {w : ℤ} {Ys : Type*} (Fr : Ys → EtaleFundamentalGroup X.obj x)
+    {q : ℕ} {ι : ℚ_[ℓ] →+* ℂ} {w : ℤ} {Ys : Type*} (Fr : Ys → AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
     (Pc : (Ys → Polynomial E) → Prop) (hPc : Pc fun _ => 1)
-    (hFD : ∀ {N : ℕ} (τ : EtaleFundamentalGroup X.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
+    (hFD : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
       FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j
         kbar (LAdicSheaf.representationSheaf B X x τ hτ) i))
-    (hfin : ∀ {N : ℕ} (τ : EtaleFundamentalGroup X.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
+    (hfin : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
       (m : ℕ), Finite ((geometricCompactSupportPadicCohomology B X ℓ f j kbar i).obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.representationSheaf B X x τ hτ) m)))
-    (hbase : ∀ {m : ℕ} (Y' : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+    (hbase : ∀ {m : ℕ} (Y' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
       (hY' : Continuous (restrictScalarsRep b Y'))
       [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j
         kbar (LAdicSheaf.representationSheaf B X x (restrictScalarsRep b Y') hY') i)],
@@ -254,7 +254,7 @@ public theorem isCharpolyNormMixedOfWeightLE_restrictScalarsRep_of_isGradedUpper
       IsCharpolyNormMixedOfWeightLE q ι w
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p n hcard
           (LAdicSheaf.representationSheaf B X x (restrictScalarsRep b Y') hY') i).hom) :
-    ∀ (m : ℕ) (Y : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (δ : Fin m → ℤ)
+    ∀ (m : ℕ) (Y : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (δ : Fin m → ℤ)
       (_ : ∀ g, IsGradedUpper δ (Y g).val) (hY : Continuous (restrictScalarsRep b Y))
       (_ : ∀ t, Pc fun y => ((Y (Fr y)).val.toSquareBlock δ t).charpoly),
       ∃ _ : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ

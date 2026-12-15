@@ -51,15 +51,17 @@ for the small étale ringed site, which is a `RingedSite.{u + 1, u, u}`, that in
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The internal Hom of two coherent `𝒪_F`-modules is quasi-coherent.**  Stacks 03M1(6) asks
@@ -77,10 +79,11 @@ applied by name. -/
 theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isCoherent
     (M N : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) :=
   isQuasicoherentOnSite_smallEtaleInternalHom B S hS F hF M N hN.toIsQuasicoherentOnSite
     (SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite M hM.toIsCoherentOnSite)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -66,15 +66,17 @@ arises. For the same reason the terms of the complex of global sections are read
 * [Stacks Project, Tag 0FUM](https://stacks.math.columbia.edu/tag/0FUM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.AlgebraicGeometry.AffineDifferentialsIso (ringDeRhamComplex)
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -120,13 +122,13 @@ theorem ringDeRhamIso_hom_f_apply (b : ℕ) (m : ↑(K.X b)) :
 
 end Generic
 
-variable {Y S : Scheme.{u}} (g : Y ⟶ S) [IsAffine Y] [IsAffine S]
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
 
 /-- The terms of the complex of global sections of `Ω^•_{Y/S}` are the global sections of the
 `Ω^b_{Y/S}`, read over `Γ(S, 𝒪_S)` through `g^♯`. -/
 def globalSectionsEquiv (b : ℕ) :
     letI := baseModule g (Scheme.Hom.relativeDifferentialForms g (b : ℤ)) ⊤
-    ↑((TopCover.globalComplex g.sectionsDeRhamComplex).X b) ≃ₗ[↑Γ(S, ⊤)]
+    ↑((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).X b) ≃ₗ[↑Γ(S, ⊤)]
       Γ(Scheme.Hom.relativeDifferentialForms g (b : ℤ), ⊤) :=
   letI := baseModule g (Scheme.Hom.relativeDifferentialForms g (b : ℤ)) ⊤
   { toFun := fun x => x
@@ -139,10 +141,10 @@ def globalSectionsEquiv (b : ℕ) :
 /-- The additive identification of global sections of `Ω^b_{Y/S}` with the Kähler forms
 `Ω^b_{A/R}` of `A = Γ(Y, 𝒪_Y)` over `R = Γ(S, 𝒪_S)`. -/
 def globalFormsAddEquiv (b : ℕ) :
-    ↑((TopCover.globalComplex g.sectionsDeRhamComplex).X b) ≃+
+    ↑((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).X b) ≃+
       ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)) where
-  toFun y := formsEquiv g (isAffineOpen_top Y) b (globalSectionsEquiv g b y)
-  invFun ν := (globalSectionsEquiv g b).symm ((formsEquiv g (isAffineOpen_top Y) b).symm ν)
+  toFun y := formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b (globalSectionsEquiv g b y)
+  invFun ν := (globalSectionsEquiv g b).symm ((formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b).symm ν)
   left_inv y := by
     simp only [AddEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
   right_inv ν := by
@@ -152,45 +154,45 @@ def globalFormsAddEquiv (b : ℕ) :
 
 /-- `globalFormsAddEquiv` is `formsEquiv` applied after `globalSectionsEquiv`. -/
 theorem globalFormsAddEquiv_apply (b : ℕ)
-    (y : ↑((TopCover.globalComplex g.sectionsDeRhamComplex).X b)) :
+    (y : ↑((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).X b)) :
     globalFormsAddEquiv g b y =
-      formsEquiv g (isAffineOpen_top Y) b (globalSectionsEquiv g b y) := by
+      formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b (globalSectionsEquiv g b y) := by
   simp only [globalFormsAddEquiv, AddEquiv.coe_mk, Equiv.coe_fn_mk]
 
 /-- `globalFormsAddEquiv` is semilinear for `baseMap g : Γ(S, 𝒪_S) ⟶ Γ(Y, 𝒪_Y)`. -/
 theorem globalFormsAddEquiv_smul (b : ℕ) (r : Γ(S, ⊤))
-    (y : ↑((TopCover.globalComplex g.sectionsDeRhamComplex).X b)) :
+    (y : ↑((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).X b)) :
     globalFormsAddEquiv g b (r • y) = baseMap g r • globalFormsAddEquiv g b y := by
   let := baseModule g (Scheme.Hom.relativeDifferentialForms g (b : ℤ)) ⊤
   rw [globalFormsAddEquiv_apply, globalFormsAddEquiv_apply, map_smul]
-  exact formsEquiv_smul g (isAffineOpen_top Y) b r _
+  exact formsEquiv_smul g (AlgebraicGeometry.isAffineOpen_top Y) b r _
 
 /-- `globalFormsAddEquiv` intertwines the differential of the complex of global sections of
 `Ω^•_{Y/S}` with the exterior derivative `Stacks.KatzOda.dForms` of Kähler forms. -/
 theorem globalFormsAddEquiv_d (b : ℕ)
-    (y : ↑((TopCover.globalComplex g.sectionsDeRhamComplex).X b)) :
+    (y : ↑((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).X b)) :
     globalFormsAddEquiv g (b + 1)
-        (((TopCover.globalComplex g.sectionsDeRhamComplex).d b (b + 1)).hom y) =
+        (((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).d b (b + 1)).hom y) =
       Stacks.KatzOda.dForms (baseMap g) b (globalFormsAddEquiv g b y) := by
   rw [globalFormsAddEquiv_apply, globalFormsAddEquiv_apply]
   have h₁ : globalSectionsEquiv g (b + 1)
-      (((TopCover.globalComplex g.sectionsDeRhamComplex).d b (b + 1)).hom y) =
-      (g.deRhamComplex.d b (b + 1)).val.app (op ⊤) (globalSectionsEquiv g b y) := rfl
+      (((TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).d b (b + 1)).hom y) =
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d b (b + 1)).val.app (op ⊤) (globalSectionsEquiv g b y) := rfl
   rw [h₁]
-  convert formsEquiv_d g (isAffineOpen_top Y) b (globalSectionsEquiv g b y) using 3
+  convert formsEquiv_d g (AlgebraicGeometry.isAffineOpen_top Y) b (globalSectionsEquiv g b y) using 3
 
 /-- **`Γ(Y, Ω^•_{Y/S}) = Ω^•_{A/R}`** for `Y` and `S` affine, `A = Γ(Y, 𝒪_Y)` and
 `R = Γ(S, 𝒪_S)`, as complexes of `R`-modules. -/
 def globalComplexIso :
-    ringDeRhamComplex (baseMap g) ≅ TopCover.globalComplex g.sectionsDeRhamComplex :=
-  (ringDeRhamIso (baseMap g) (TopCover.globalComplex g.sectionsDeRhamComplex)
+    ringDeRhamComplex (baseMap g) ≅ TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) :=
+  (ringDeRhamIso (baseMap g) (TopCover.globalComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g))
     (globalFormsAddEquiv g) (globalFormsAddEquiv_smul g) (globalFormsAddEquiv_d g)).symm
 
 /-- The degree-`b` component of `globalComplexIso` sends a form `ν` to the global section of
 `Ω^b_{Y/S}` corresponding to it under `formsEquiv`. -/
 theorem globalComplexIso_hom_f_apply (b : ℕ) (ν : (ringDeRhamComplex (baseMap g)).X b) :
     ((globalComplexIso g).hom.f b).hom ν =
-      (globalSectionsEquiv g b).symm ((formsEquiv g (isAffineOpen_top Y) b).symm
+      (globalSectionsEquiv g b).symm ((formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b).symm
         (Stacks.KatzOda.Cech.toForms (baseMap g) ν)) :=
   rfl
 
@@ -199,7 +201,7 @@ theorem globalComplexIso_hom_f_apply (b : ℕ) (ν : (ringDeRhamComplex (baseMap
 /-- The cover of `Y` by `Y`. -/
 abbrev topCover : PUnit.{u + 1} → Y.Opens := TopCover.cover
 
-omit [IsAffine Y] in
+omit [AlgebraicGeometry.IsAffine Y] in
 /-- The open `⊤` of `Y` is the union of the opens of `topCover`. -/
 theorem top_eq_iSup_topCover : (⊤ : Y.Opens) = ⨆ i, topCover (Y := Y) i := by
   simp
@@ -207,9 +209,9 @@ theorem top_eq_iSup_topCover : (⊤ : Y.Opens) = ⨆ i, topCover (Y := Y) i := b
 /-- **The comparison of `Ω^•_{A/R}` with the total Čech complex of the cover `{Y}`**: a form is
 sent to the constant Čech `0`-cochain of the corresponding global section of `Ω^•_{Y/S}`. -/
 def affineClassComplexMap :
-    Stacks.KatzOda.ShiftedSum.intComplex (baseMap g) ⟶ cechTot topCover g.sectionsDeRhamComplex :=
+    Stacks.KatzOda.ShiftedSum.intComplex (baseMap g) ⟶ cechTot topCover (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) :=
   HomologicalComplex.extendMap (globalComplexIso g).hom ComplexShape.embeddingUpNat ≫
-    TopCover.incl g.sectionsDeRhamComplex
+    TopCover.incl (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)
 
 /-- **The degree-`b` component of `affineClassComplexMap`**: a form of degree `b` goes, through
 `globalComplexIso`, to the corresponding global section of `Ω^b_{Y/S}`, and then to its constant
@@ -219,8 +221,8 @@ theorem affineClassComplexMap_f (b : ℕ) :
     (affineClassComplexMap g).f b =
       ((ringDeRhamComplex (baseMap g)).extendXIso ComplexShape.embeddingUpNat rfl).hom ≫
         (globalComplexIso g).hom.f b ≫
-          (TopCover.incl₀ g.sectionsDeRhamComplex).f b ≫
-            ((cechTot topCover g.sectionsDeRhamComplex).restrictionXIso
+          (TopCover.incl₀ (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).f b ≫
+            ((cechTot topCover (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).restrictionXIso
               ComplexShape.embeddingUpNat rfl).hom := by
   have h : ComplexShape.embeddingUpNat.f b = (b : ℤ) := rfl
   rw [affineClassComplexMap, HomologicalComplex.comp_f, HomologicalComplex.extendMap_f _ _ h,
@@ -230,10 +232,10 @@ theorem affineClassComplexMap_f (b : ℕ) :
 /-- `affineClassComplexMap` induces isomorphisms on cohomology. -/
 def affineHomologyIso (k : ℤ) :
     (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)).homology k ≅
-      (cechTot topCover g.sectionsDeRhamComplex).homology k :=
+      (cechTot topCover (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).homology k :=
   HomologicalComplex.homologyMapIso
       ((ComplexShape.embeddingUpNat.extendFunctor _).mapIso (globalComplexIso g)) k ≪≫
-    (TopCover.homotopyEquiv g.sectionsDeRhamComplex).symm.toHomologyIso k
+    (TopCover.homotopyEquiv (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g)).symm.toHomologyIso k
 
 /-- The forward map of `affineHomologyIso` is the map on cohomology induced by
 `affineClassComplexMap`. -/
@@ -251,7 +253,7 @@ def affineClassMap (k : ℤ) :
 
 /-- The class map `affineClassMap` is bijective. -/
 theorem bijective_affineClassMap (k : ℤ) : Function.Bijective (affineClassMap g k).hom :=
-  (bijective_classMap g topCover top_eq_iSup_topCover (fun _ => isAffineOpen_top Y) k).comp
+  (bijective_classMap g topCover top_eq_iSup_topCover (fun _ => AlgebraicGeometry.isAffineOpen_top Y) k).comp
     (ConcreteCategory.bijective_of_isIso (affineHomologyIso g k).hom)
 
 /-- **The de Rham cohomology of an affine scheme over an affine base** ([Stacks, Tag 0FLW], in
@@ -285,3 +287,4 @@ theorem cocycleClass_affineClassMap (k : ℤ) {M : ModuleCat.{u} Γ(S, ⊤)}
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

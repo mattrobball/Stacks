@@ -30,11 +30,13 @@ with them.
 * [Stacks Project, Tag 0CMR](https://stacks.math.columbia.edu/tag/0CMR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t v w t₀ u₀ tC uC
 
@@ -98,3 +100,4 @@ lemma stageIsoOfWhisker_compat
 end CategoryTheory.Cat
 
 end
+end Stacks

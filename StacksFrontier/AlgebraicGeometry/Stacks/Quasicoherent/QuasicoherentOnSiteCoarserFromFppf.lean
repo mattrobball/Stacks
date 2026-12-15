@@ -155,9 +155,9 @@ universe u v w
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Taking the inverse image at an object `x` of `𝒳` commutes with reading a sheaf of modules on
 `𝒳` for a coarser inherited topology: the inverse image on `(Sch/U)_τ` of the module read for the
@@ -170,34 +170,34 @@ equivalence of sites `𝒳_τ/x ≌ (Sch/U)_τ` of
 `AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_iff_forall_objectInverseImageKind'` and
 `AlgebraicGeometry.BigFppfOver.isQuasicoherentOnSite_restrictTopology` it reduces the second
 input of Stacks 0EM8 to the big site of a scheme. -/
-theorem objectInverseImageKind_comparisonPushforward (τ : SiteKind) (x : 𝒳)
-    (N : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) :
-    objectInverseImageKind' B S hS p hp τ x
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind_comparisonPushforward (τ : Stacks.AlgebraicGeometry.SiteKind) (x : 𝒳)
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)) :
+    Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind' B S hS p hp τ x
         ((Stacks.SheafOfModules.comparisonPushforward
-          (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
-          (ringStructureSheafCore B S hS p hp .fppf)).obj N) =
-      (BigFppfOver.restrictTopology.{u, u} B (baseScheme' B S hS p x)
-          (contains_baseScheme' B S hS p x) τ).obj
-        (objectInverseImageKind' B S hS p hp .fppf x N) :=
+          (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p τ)
+          (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)).obj N) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology.{u, u} B (Stacks.AlgebraicGeometry.FibredSite.baseScheme' B S hS p x)
+          (Stacks.AlgebraicGeometry.FibredSite.contains_baseScheme' B S hS p x) τ).obj
+        (Stacks.AlgebraicGeometry.FibredSite.objectInverseImageKind' B S hS p hp .fppf x N) :=
   (Stacks.SheafOfModules.comparisonPushforward_reindexEquivalence_inverse
-    (BigFppfOver.baseOverTopology_le_fppf B (baseScheme' B S hS p x)
-      (contains_baseScheme' B S hS p x) τ)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B (Stacks.AlgebraicGeometry.FibredSite.baseScheme' B S hS p x)
+      (Stacks.AlgebraicGeometry.FibredSite.contains_baseScheme' B S hS p x) τ)
     (GrothendieckTopology.le_def.mpr fun Y _ hY =>
-      BigFppfOver.associatedTopology_le_fppf B S hS p τ Y.left hY)
-    (localizationEquivalence' B S hS p hp x)
-    (baseRingStructureSheaf B (baseScheme' B S hS p x)
-      (contains_baseScheme' B S hS p x) .fppf) (N.over x)).symm
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p τ Y.left hY)
+    (Stacks.AlgebraicGeometry.FibredSite.localizationEquivalence' B S hS p hp x)
+    (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (Stacks.AlgebraicGeometry.FibredSite.baseScheme' B S hS p x)
+      (Stacks.AlgebraicGeometry.FibredSite.contains_baseScheme' B S hS p x) .fppf) (N.over x)).symm
 
 end FibredSite
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
-  (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+  (e : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- **The hypothesis `hres` of Stacks 0GQD, with no hypothesis**, at the module universe `u` of
 the schemes: restriction to the small étale site of the algebraic space `X` representing `𝒳`
@@ -210,10 +210,10 @@ its hypothesis supplied by `AlgebraicGeometry.Stack.forallQuasicoherentIsLocally
 **This is not the instance the two carriers of Stacks 0GQD need.**  Their module universe is
 `max (u + 1) w m`, which dominates `u + 1`; the module documentation, section "The module
 universe", explains why the module universe of the proof cannot be raised. -/
-theorem restrictionPreservesQuasicoherent :
-    RestrictionPreservesQuasicoherent.{u, u + 1, u, u} B S hS X p hp e :=
-  restrictionPreservesQuasicoherent_of_forallIsLocallyQuasicoherent.{u, u + 1, u, u} B S hS X p hp e
-    (Stack.forallQuasicoherentIsLocallyQuasicoherent B S hS p hp)
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictionPreservesQuasicoherent :
+    Stacks.AlgebraicGeometry.Space.RestrictionPreservesQuasicoherent.{u, u + 1, u, u} B S hS X p hp e :=
+  Stacks.AlgebraicGeometry.Space.restrictionPreservesQuasicoherent_of_forallIsLocallyQuasicoherent.{u, u + 1, u, u} B S hS X p hp e
+    (Stacks.AlgebraicGeometry.Stack.forallQuasicoherentIsLocallyQuasicoherent B S hS p hp)
 
 end Space
 

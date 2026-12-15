@@ -29,15 +29,17 @@ modules `ℱ` is `(f_*ℱ)(y) = ℱ(G y)`
 * [Stacks Project, Tag 0765](https://stacks.math.columbia.edu/tag/0765)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section SchemeStack
 
@@ -50,7 +52,7 @@ identification of the functor of `f` with postcomposition. -/
 theorem isPullback_schemeStackAdjunction_counit
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) {y' y : Over Y}
     (φ : y' ⟶ y) :
-    IsPullback ((CatFiberedInGroupoids.homFunctor f.hom).map
+    IsPullback ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).map φ)).left
       ((schemeStackAdjunction B S hS f).counit.app y').left
       ((schemeStackAdjunction B S hS f).counit.app y).left φ.left := by
@@ -80,16 +82,16 @@ theorem isPullback_schemeStackAdjunction_counit
 
 /-- Base change along the 1-morphism preserves objects over affine schemes. -/
 private theorem isAffine_toScheme_homFunctor_pullback
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) {y : Over Y}
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj y.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((CatFiberedInGroupoids.homFunctor f.hom).obj
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj y.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
       ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).obj y)).left) := by
   have hw : (schemeStack.{u, t} B S hS Y).val.val.p.obj
       (f.hom.hom.obj ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).obj y)) =
         ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).obj y).left := f.hom.hom.w_obj _
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj ((schemeStack.{u, t} B S hS Y).val.val.p.obj
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((schemeStack.{u, t} B S hS Y).val.val.p.obj
     (f.hom.hom.obj ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).obj y))))
   rw [hw]
   exact isAffine_toScheme_pullback B S hS _ _ hy hX hY
@@ -98,7 +100,7 @@ private theorem isAffine_toScheme_homFunctor_pullback
 private theorem isPullback_toScheme_schemeStackAdjunction_counit
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) {y' y : Over Y}
     (φ : y' ⟶ y) :
-    IsPullback ((BigFppfOver.toScheme B S hS).map ((CatFiberedInGroupoids.homFunctor f.hom).map
+    IsPullback ((BigFppfOver.toScheme B S hS).map ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).map φ)).left)
       ((BigFppfOver.toScheme B S hS).map ((schemeStackAdjunction B S hS f).counit.app y').left)
       ((BigFppfOver.toScheme B S hS).map ((schemeStackAdjunction B S hS f).counit.app y).left)
@@ -113,24 +115,24 @@ affine objects whose base change is cartesian.** For `φ : y' ⟶ y` between obj
 affine schemes, the base-change comparison of `f_*ℱ = ℱ ∘ G` along `φ` is bijective as soon as the
 one of `ℱ` along `G φ` is. -/
 theorem bijective_restrictionBaseChange_pushforward_schemeStack
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)))
     {y' y : Over Y} (φ : y' ⟶ y)
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj y'.left))
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj y.left))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj y'.left))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj y.left))
     (hF : Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u + 1}
       (R := (structureSheaf B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
         (etaleTopology_le_topology B)).obj)
       F.val ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).map φ).op).hom) :
     letI := isContinuous_rightAdjoint_of_adjunction B S hS (schemeStack.{u, t} B S hS Y).val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
       (etaleTopology B)
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u + 1}
@@ -138,7 +140,7 @@ theorem bijective_restrictionBaseChange_pushforward_schemeStack
         (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (etaleTopology B)
         (etaleTopology_le_topology B)).obj)
       ((SheafOfModules.pushforward.{u + 1} (rightAdjointRingMap B S hS
-        (schemeStack.{u, t} B S hS Y).val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+        (schemeStack.{u, t} B S hS Y).val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
         (etaleTopology B) (etaleTopology_le_topology B))).obj F).val φ.op).hom := by
@@ -147,16 +149,16 @@ theorem bijective_restrictionBaseChange_pushforward_schemeStack
     (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (etaleTopology B)
     (etaleTopology_le_topology B)).obj
   let RC := (structureSheaf B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
     (etaleTopology_le_topology B)).obj
   let ψ : RD ⟶ (Over.pullback c).op ⋙ RC :=
     Functor.whiskerRight (NatTrans.op (schemeStackAdjunction B S hS f).counit) RD
   have hpb := isPullback_toScheme_schemeStackAdjunction_counit B S hS f φ
   have hGy := isAffine_toScheme_homFunctor_pullback B S hS hX hY f hy
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (Over.left ((𝟭 (schemeStack.{u, t} B S hS Y).val.val.obj).obj y'))) := hy'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (Over.left ((𝟭 (schemeStack.{u, t} B S hS Y).val.val.obj).obj y))) := hy
   have h0 := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
   have hpo : IsPushout (ψ.app (op y)) (RD.map φ.op) (RC.map ((Over.pullback c).op.map φ.op))
@@ -166,10 +168,10 @@ theorem bijective_restrictionBaseChange_pushforward_schemeStack
 
 /-- Let `P` be a property of morphisms of schemes stable under base change. If an arrow `φ` of
 `Sch/Y` lies over a morphism with `P`, so does its image under `G`. -/
-theorem of_schemeStackAdjunction_map {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+theorem of_schemeStackAdjunction_map {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) {y' y : Over Y}
     (φ : y' ⟶ y) (hφ : P ((BigFppfOver.toScheme B S hS).map φ.left)) :
-    P ((BigFppfOver.toScheme B S hS).map ((CatFiberedInGroupoids.homFunctor f.hom).map
+    P ((BigFppfOver.toScheme B S hS).map ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
       ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).map φ)).left) := by
   exact MorphismProperty.of_isPullback
     (isPullback_toScheme_schemeStackAdjunction_counit B S hS f φ).flip hφ
@@ -177,11 +179,11 @@ theorem of_schemeStackAdjunction_map {P : MorphismProperty Scheme.{u}} [P.IsStab
 /-- Base change along the 1-morphism carries objects over affine schemes to objects over affine
 schemes, `X` and `Y` being affine. -/
 theorem isAffine_schemeStackAdjunction_obj
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) {y : Over Y}
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj y.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((CatFiberedInGroupoids.homFunctor f.hom).obj
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj y.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
       ((Over.pullback (schemeMapOfFunctor B S hS f.hom.hom)).obj y)).left) :=
   isAffine_toScheme_homFunctor_pullback B S hS hX hY f hy
 
@@ -191,34 +193,34 @@ represented by objects lying over affine schemes and `ℱ ∈ LQCoh^fbc`, the mo
 `(f_*ℱ)(y) = ℱ(y ×_Y X)` is locally quasi-coherent and has the flat base change property. -/
 theorem locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack
     (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)))
     (hF : locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val) :
     letI := isContinuous_rightAdjoint_of_adjunction B S hS (schemeStack.{u, t} B S hS Y).val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
       (etaleTopology B)
     locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS (schemeStack.{u, t} B S hS Y).val.val.p
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids
       ((SheafOfModules.pushforward.{u + 1} (rightAdjointRingMap B S hS
-        (schemeStack.{u, t} B S hS Y).val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+        (schemeStack.{u, t} B S hS Y).val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
         (etaleTopology B) (etaleTopology_le_topology B))).obj F).val := by
   let := isContinuous_rightAdjoint_of_adjunction B S hS (schemeStack.{u, t} B S hS Y).val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
     (etaleTopology B)
   let q := (schemeStack.{u, t} B S hS Y).val.val.p
   let hq := (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids
-  let fF := CatFiberedInGroupoids.homFunctor f.hom
+  let fF := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   let hp := isFiberedInGroupoids_homFunctor_comp B S hS f.hom
   let c := schemeMapOfFunctor B S hS f.hom.hom
   let N := (SheafOfModules.pushforward.{u + 1} (rightAdjointRingMap B S hS q fF hp hq
@@ -227,7 +229,7 @@ theorem locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack
   have hfbc' : HasFlatBaseChangePropertySheafUnivLE.{u, u + 1, u, u + 1} B E h S hS (fF ⋙ q) hp F :=
     hfbc F.isSheaf
   have hrbcF : ∀ {x' x : (schemeStack.{u, t} B S hS X).val.val.obj} (g : x' ⟶ x),
-      IsAffine ((fF ⋙ q).obj x').left.obj → IsAffine ((fF ⋙ q).obj x).left.obj →
+      AlgebraicGeometry.IsAffine ((fF ⋙ q).obj x').left.obj → AlgebraicGeometry.IsAffine ((fF ⋙ q).obj x).left.obj →
       IsIso (restrictSheafPullbackComparison B E h S hS (fF ⋙ q) hp g F) →
       Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u + 1}
         (R := (structureSheaf B S hS (fF ⋙ q) hp (etaleTopology B)
@@ -235,8 +237,8 @@ theorem locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack
     (isIso_restrictSheafPullbackComparison_iff_bijective_restrictionBaseChange B E h S hS
       (fF ⋙ q) hp g hx' hx F (hlqc.2 _).2 (hlqc.2 _).2).1 hc
   have hrbcN : ∀ {y' y : (schemeStack.{u, t} B S hS Y).val.val.obj} (φ : y' ⟶ y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)) →
       IsIso (restrictSheafPullbackComparison B E h S hS (fF ⋙ q) hp
         ((Over.pullback c).map φ) F) →
       Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u + 1}
@@ -249,8 +251,8 @@ theorem locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack
     refine isLocallyQuasicoherent_of_bijective_restrictionBaseChange_succ B E h S hS q hq N ?_
     intro y y' g hg hy hy'
     have hgG :
-        Etale ((BigFppfOver.toScheme B S hS).map ((fF.map ((Over.pullback c).map g)).left)) :=
-      of_schemeStackAdjunction_map B S hS (P := @Etale) f g hg
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((fF.map ((Over.pullback c).map g)).left)) :=
+      of_schemeStackAdjunction_map B S hS (P := @AlgebraicGeometry.Etale) f g hg
     exact hrbcN g hy' hy
       (isIso_restrictSheafPullbackComparison_of_etale B E h S hS (fF ⋙ q) hp _ hgG F)
   have hN : HasFlatBaseChangePropertySheafUnivLE.{u, u + 1, u, u + 1} B E h S hS q hq N := by
@@ -258,9 +260,9 @@ theorem locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack
     intro y' y φ hφ hy' hy
     refine (isIso_restrictSheafPullbackComparison_iff_bijective_restrictionBaseChange B E h S hS
       q hq φ hy' hy N (hlqcN.2 y').2 (hlqcN.2 y).2).2 (hrbcN φ hy' hy ?_)
-    have hgG : Flat ((BigFppfOver.toScheme B S hS).map
+    have hgG : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
         ((fF.map ((Over.pullback c).map φ)).left)) :=
-      of_schemeStackAdjunction_map B S hS (P := @Flat) f φ hφ
+      of_schemeStackAdjunction_map B S hS (P := @AlgebraicGeometry.Flat) f φ hφ
     exact hfbc' _ hgG
   exact ⟨hlqcN, N.isSheaf, fun _ => hN⟩
 
@@ -269,3 +271,4 @@ end SchemeStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

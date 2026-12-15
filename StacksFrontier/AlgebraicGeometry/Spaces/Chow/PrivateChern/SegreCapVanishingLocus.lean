@@ -37,13 +37,15 @@ section `σ` whose vanishing locus `i : Q = Z(σ) → P` is a relative effective
 * [Stacks Project, Tag 0EP2](https://stacks.math.columbia.edu/tag/0EP2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 namespace ProjectiveBundleDatum
 
@@ -125,3 +127,4 @@ end ProjectiveBundleDatum
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

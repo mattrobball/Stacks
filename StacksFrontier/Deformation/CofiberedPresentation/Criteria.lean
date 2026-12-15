@@ -85,12 +85,13 @@ field of `Λ` by `Deformation.derivation_eq_zero_of_residueImageField_separable`
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The four conditions -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁
 
@@ -139,7 +140,7 @@ end
 /-! ### Transport along an equivalence over the base -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₂ u₂ v₃ u₃ v₄ u₄
 
@@ -157,7 +158,7 @@ private theorem exists_pushforward_of_equivalenceOver
     (Functor.congr_obj e.inv.w t)
   let _ := hφ
   have h₁ : Q.IsHomLift g (e.hom.functor.map φ) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w g φ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w g φ
   have h₂ : Q.IsHomLift (𝟙 (Q.obj t)) (e.counitIso.hom.app t) :=
     e.isHomLift_counitIso_hom_app t
   let _ := h₂
@@ -190,10 +191,10 @@ private theorem existsUnique_descent_of_equivalenceOver
     rw [hmap α, hmap β, hh']
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [← Category.assoc (Q.map α) h, hh]
-  let _ : P.IsHomLift (P.map (Ψ.map α)) (Ψ.map α) := IsHomLift.map P (Ψ.map α)
+  let _ : P.IsHomLift (P.map (Ψ.map α)) (Ψ.map α) := CategoryTheory.IsHomLift.map P (Ψ.map α)
   let _ : P.IsStronglyCocartesian (P.map (Ψ.map α)) (Ψ.map α) :=
     isStronglyCocartesian_of_isCofiberedInGroupoids hP _ _ inferInstance
-  let _ : P.IsHomLift (P.map (Ψ.map β)) (Ψ.map β) := IsHomLift.map P (Ψ.map β)
+  let _ : P.IsHomLift (P.map (Ψ.map β)) (Ψ.map β) := CategoryTheory.IsHomLift.map P (Ψ.map β)
   obtain ⟨χ', ⟨hχ'lift, hχ'fac⟩, huniq⟩ :=
     Functor.IsStronglyCocartesian.universal_property P (P.map (Ψ.map α)) (Ψ.map α)
       h' (P.map (Ψ.map β)) hfac (Ψ.map β)
@@ -231,7 +232,7 @@ theorem isCofiberedInGroupoids_of_equivalenceOver
     intro V U f x hx
     obtain ⟨t', ψ, hψ⟩ := exists_pushforward_of_equivalenceOver e hP f.unop x.unop
       (congrArg Opposite.unop hx)
-    exact ⟨Opposite.op t', ψ.op, isHomLift_op Q f.unop ψ (inst := hψ)⟩
+    exact ⟨Opposite.op t', ψ.op, CategoryTheory.isHomLift_op Q f.unop ψ (inst := hψ)⟩
   unique_lift := by
     intro x y z φ ψ f hf
     obtain ⟨χ, ⟨hχ1, hχ2⟩, huniq⟩ := existsUnique_descent_of_equivalenceOver e hP
@@ -249,7 +250,7 @@ end
 /-! ### Comparison of the four conditions -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁
 
@@ -654,3 +655,4 @@ a smooth target, which both presentations here supply. No part of Stacks 06TE is
 for the equivalence of the four conditions see \
 Deformation.hasSmoothPresentation_tfae and Deformation.tfae_of_isSeparable"
   Deformation.GroupoidInFunctors.nonempty_iso_of_presentations
+end Stacks

@@ -37,7 +37,7 @@ morphism `L ^⊗ n ⟶ L ^⊗ (k + n)` of `𝒪_X`-modules, applied to the secon
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (unitIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (unitIso)
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf structureRingPresheaf)
 open Stacks.SheafOfModules.TensorPower (tensorPower mulBilinear mulBilinear_app monoidalMulIso
   coherentMulIso)
@@ -63,7 +63,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (hO : Presheaf.IsSheaf J (structureRingPresheaf O))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf O hO))
+  (L : SheafOfModules.{w} (SheafOfModules.TensorSheafification.structureSheaf O hO))
   [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L]
 
 /-- Multiplication by a global section of `L ^⊗ k`, read on a local section of `L ^⊗ n`, is the
@@ -72,7 +72,7 @@ left unitor, the global section `τ` whiskered on the right by `L ^⊗ n`, and t
 multiplication `Stacks.SheafOfModules.TensorPower.monoidalMulIso`; the product on the right is
 `Stacks.SheafOfModules.TensorPower.mulBilinear`, against the local section `τ` names over `U`. -/
 theorem monoidalMulIso_whiskerRight_val_app (k n : ℤ)
-    (τ : 𝟙_ (SheafOfModules.{w} (structureSheaf O hO)) ⟶ tensorPower O hO L k)
+    (τ : 𝟙_ (SheafOfModules.{w} (SheafOfModules.TensorSheafification.structureSheaf O hO)) ⟶ tensorPower O hO L k)
     (U : Cᵒᵖ) (v : (tensorPower O hO L n).val.obj U) :
     ((λ_ (tensorPower O hO L n)).inv ≫ (τ ▷ tensorPower O hO L n) ≫
           (monoidalMulIso O hO L k n).hom).val.app U v

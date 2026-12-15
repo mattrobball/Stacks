@@ -69,13 +69,15 @@ separatedness — all that the cancellation needs — follows from it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S X' : Scheme.{u}} {n : ℕ}
+variable {X S X' : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
 
 /-- **Properness is checked on a Chow modification.** Let `f : X ⟶ S` be separated and locally
 of finite type, let `π : X' ⟶ X` be surjective and let `i : X' ⟶ ℙⁿ_S` be a closed immersion
@@ -85,11 +87,11 @@ Every morphism of the square other than `f` is proper, so the composite `π ≫ 
 closed; since `π` is surjective, `f` is universally closed too, and properness needs nothing
 further. -/
 theorem isProper_of_surjective_of_isClosedImmersion_projectiveSpace (f : X ⟶ S) (π : X' ⟶ X)
-    (i : X' ⟶ ProjectiveSpace n S) [Surjective π] [IsClosedImmersion i] [IsSeparated f]
-    [LocallyOfFiniteType f] (w : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
-    IsProper f :=
-  have : UniversallyClosed (π ≫ f) := by rw [w]; infer_instance
-  have := UniversallyClosed.of_comp_surjective π f
+    (i : X' ⟶ ProjectiveSpace n S) [AlgebraicGeometry.Surjective π] [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (w : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
+    AlgebraicGeometry.IsProper f :=
+  have : AlgebraicGeometry.UniversallyClosed (π ≫ f) := by rw [w]; infer_instance
+  have := AlgebraicGeometry.UniversallyClosed.of_comp_surjective π f
   ⟨⟩
 
 /-- **A Chow modification of a proper morphism immerses as a closed subscheme of projective
@@ -99,11 +101,11 @@ space.** Let `f : X ⟶ S` and `π : X' ⟶ X` be proper and let `i : X' ⟶ ℙ
 The composite `i ≫ (ℙⁿ_S ↘ S)` equals the proper morphism `π ≫ f`, and `ℙⁿ_S ⟶ S` is separated,
 so `i` is proper; a proper immersion is universally closed and hence a closed immersion. -/
 theorem isClosedImmersion_projectiveSpace_of_isProper (f : X ⟶ S) (π : X' ⟶ X)
-    (i : X' ⟶ ProjectiveSpace n S) [IsProper f] [IsProper π] [IsImmersion i]
+    (i : X' ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsImmersion i]
     (w : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
-    IsClosedImmersion i :=
-  have : IsProper (i ≫ (ProjectiveSpace n S ↘ S)) := by rw [← w]; infer_instance
-  have : IsProper i := IsProper.of_comp i (ProjectiveSpace n S ↘ S)
+    AlgebraicGeometry.IsClosedImmersion i :=
+  have : AlgebraicGeometry.IsProper (i ≫ (ProjectiveSpace n S ↘ S)) := by rw [← w]; infer_instance
+  have : AlgebraicGeometry.IsProper i := AlgebraicGeometry.IsProper.of_comp i (ProjectiveSpace n S ↘ S)
   (isClosedImmersion_iff_universallyClosed i).mpr inferInstance
 
 /-- **The properness criterion of [Stacks, Tag 0205] read off the square of Tag 05LZ.** Given a
@@ -111,9 +113,9 @@ commutative square `π ≫ f = i ≫ (ℙⁿ_S ↘ S)` with `π : X' ⟶ X` prop
 an immersion and `f : X ⟶ S` separated and locally of finite type, the morphism `f` is proper if
 and only if `i` is a closed immersion. -/
 theorem isProper_iff_isClosedImmersion_projectiveSpace (f : X ⟶ S) (π : X' ⟶ X)
-    (i : X' ⟶ ProjectiveSpace n S) [IsProper π] [Surjective π] [IsImmersion i] [IsSeparated f]
-    [LocallyOfFiniteType f] (w : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
-    IsProper f ↔ IsClosedImmersion i :=
+    (i : X' ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.Surjective π] [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (w : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
+    AlgebraicGeometry.IsProper f ↔ AlgebraicGeometry.IsClosedImmersion i :=
   ⟨fun h ↦ have := h; isClosedImmersion_projectiveSpace_of_isProper f π i w,
     fun h ↦ have := h; isProper_of_surjective_of_isClosedImmersion_projectiveSpace f π i w⟩
 
@@ -136,10 +138,10 @@ into projective space over `S`.
 Chow's lemma supplies the square with `i` merely an immersion; properness of `f` upgrades it to a
 closed immersion. -/
 @[stacks 05LZ]
-theorem exists_surjective_isClosedImmersion_projectiveSpace_of_isProper (f : X ⟶ S) [IsProper f]
+theorem exists_surjective_isClosedImmersion_projectiveSpace_of_isProper (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     (hf : HasChowModification f) :
-    ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
-      IsProper π ∧ Surjective π ∧ IsClosedImmersion i ∧
+    ∃ (n : ℕ) (X' : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
+      AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧ AlgebraicGeometry.IsClosedImmersion i ∧
         π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) := by
   obtain ⟨n, X'', π, i, hπ, hπsurj, hi, w⟩ := hf
   have := hπ
@@ -147,3 +149,4 @@ theorem exists_surjective_isClosedImmersion_projectiveSpace_of_isProper (f : X �
   exact ⟨n, X'', π, i, hπ, hπsurj, isClosedImmersion_projectiveSpace_of_isProper f π i w, w⟩
 
 end AlgebraicGeometry
+end Stacks

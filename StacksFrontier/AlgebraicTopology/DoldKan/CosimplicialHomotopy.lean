@@ -34,11 +34,13 @@ is a split epimorphism. This gives a section `σ : Q(U) ⟶ s(U)` of `π`, so th
 
 @[expose] public section
 
-open CategoryTheory Limits Simplicial Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Simplicial Opposite
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -96,7 +98,7 @@ complexes. -/
   homotopy is given by its family of components as in 0FKJ and 07KB, and being homotopic is \
   spelled `Relation.EqvGen` of the existence of such a family, as in 019S"]
 public theorem homotopic_normalizedCochainComplex_map
-    (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : alternatingCofaceMapComplex A ⟶ Q)
+    (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : AlgebraicTopology.alternatingCofaceMapComplex A ⟶ Q)
     (hπ₀ : ∀ U : CosimplicialObject A, IsIso ((π.app U).f 0))
     (hπ : ∀ (U : CosimplicialObject A) (n : ℕ),
       ∃ e : cokernel (Sigma.desc (f := fun _ : Fin (n + 1) => U.obj ⦋n⦌)
@@ -119,17 +121,18 @@ public theorem homotopic_normalizedCochainComplex_map
   have : Epi (π.app U) := HomologicalComplex.epi_of_epi_f _ (epi_f_of_cokernel g _ (hπ₀ U) (hπ U))
   have hι : (section_ π₀).app U ≫ π₀.app U = 𝟙 _ := by
     rw [← NatTrans.comp_app, IsSplitEpi.id, NatTrans.id_app]
-  obtain ⟨σ, hσ⟩ : ∃ σ : Q.obj U ⟶ (alternatingCofaceMapComplex A).obj U,
+  obtain ⟨σ, hσ⟩ : ∃ σ : Q.obj U ⟶ (AlgebraicTopology.alternatingCofaceMapComplex A).obj U,
       σ ≫ π.app U = 𝟙 _ := by
     refine ⟨ψ ≫ (section_ π₀).app U, ?_⟩
     calc (ψ ≫ (section_ π₀).app U) ≫ π.app U
         = ψ ≫ (section_ π₀).app U ≫ π₀.app U ≫ φ := by rw [← hφ, Category.assoc]
       _ = ψ ≫ φ := by rw [reassoc_of% hι]
       _ = 𝟙 _ := by rw [← cancel_epi (π.app U), reassoc_of% hψ, hφ, Category.comp_id]
-  have hQ : ∀ c : U ⟶ V, Q.map c = σ ≫ (alternatingCofaceMapComplex A).map c ≫ π.app V :=
+  have hQ : ∀ c : U ⟶ V, Q.map c = σ ≫ (AlgebraicTopology.alternatingCofaceMapComplex A).map c ≫ π.app V :=
     fun c => by rw [π.naturality, reassoc_of% hσ]
   obtain ⟨H⟩ := homotopic_alternatingCofaceMapComplex_map h
   rw [hQ a, hQ b]
   exact ⟨(H.compRight (π.app V)).compLeft _⟩
 
 end AlgebraicTopology
+end Stacks

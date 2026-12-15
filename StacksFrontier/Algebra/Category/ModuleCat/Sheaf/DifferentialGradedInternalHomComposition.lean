@@ -90,13 +90,15 @@ then for the morphisms of the differential graded category through
 * [Stacks Project, Tag 0FRM](https://stacks.math.columbia.edu/tag/0FRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe t a z s w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Composition
 
@@ -147,8 +149,8 @@ O-bilinear and compatible with restriction"]
 noncomputable def sheafHomComp (K : DifferentialGradedModule.{t, a, z} A)
     (L : DifferentialGradedModule.{t, a, s} A) (M : DifferentialGradedModule.{t, a, w} A)
     (m n : ℤ) :
-    BilinearMap ((sheafHomComplex L M).X m) ((sheafHomComplex K L).X n)
-      ((sheafHomComplex K M).X (n + m)) where
+    BilinearMap ((Root.SheafOfModules.sheafHomComplex L M).X m) ((Root.SheafOfModules.sheafHomComplex K L).X n)
+      ((Root.SheafOfModules.sheafHomComplex K M).X (n + m)) where
   app U :=
     { toFun := fun f =>
         { toFun := fun g => LocalHom.comp (U := U.unop) g f rfl
@@ -176,21 +178,21 @@ theorem sheafHomComp_app (K : DifferentialGradedModule.{t, a, z} A)
 d(f ∘ g) = d(f) ∘ g + (-1)^m f ∘ d(g)"]
 theorem sheafHomComp_leibniz (K : DifferentialGradedModule.{t, a, z} A)
     (L : DifferentialGradedModule.{t, a, s} A) (M : DifferentialGradedModule.{t, a, w} A)
-    (m n : ℤ) (U : C) (f : ((sheafHomComplex L M).X m).val.obj (op U))
-    (g : ((sheafHomComplex K L).X n).val.obj (op U)) :
-    ((sheafHomComplex K M).d (n + m) (n + m + 1)).val.app (op U)
+    (m n : ℤ) (U : C) (f : ((Root.SheafOfModules.sheafHomComplex L M).X m).val.obj (op U))
+    (g : ((Root.SheafOfModules.sheafHomComplex K L).X n).val.obj (op U)) :
+    ((Root.SheafOfModules.sheafHomComplex K M).d (n + m) (n + m + 1)).val.app (op U)
         ((sheafHomComp K L M m n).app (op U) f g) =
-      gradedCast (fun q => ((sheafHomComplex K M).X q).val.obj (op U)) (add_assoc n m 1).symm
+      gradedCast (fun q => ((Root.SheafOfModules.sheafHomComplex K M).X q).val.obj (op U)) (add_assoc n m 1).symm
           ((sheafHomComp K L M (m + 1) n).app (op U)
-            (((sheafHomComplex L M).d m (m + 1)).val.app (op U) f) g) +
+            (((Root.SheafOfModules.sheafHomComplex L M).d m (m + 1)).val.app (op U) f) g) +
         (m.negOnePow : ℤ) •
-          gradedCast (fun q => ((sheafHomComplex K M).X q).val.obj (op U)) (add_right_comm n 1 m)
+          gradedCast (fun q => ((Root.SheafOfModules.sheafHomComplex K M).X q).val.obj (op U)) (add_right_comm n 1 m)
             ((sheafHomComp K L M m (n + 1)).app (op U) f
-              (((sheafHomComplex K L).d n (n + 1)).val.app (op U) g)) := by
+              (((Root.SheafOfModules.sheafHomComplex K L).d n (n + 1)).val.app (op U) g)) := by
   rw [sheafHomComplex_d_self, sheafHomComplex_d_self, sheafHomComplex_d_self]
   have hcast : ∀ {p q : ℤ} (e : p = q) {n' m' : ℤ} (g' : LocalHom K L n' U)
       (f' : LocalHom L M m' U) (e₀ : n' + m' = p),
-      gradedCast (fun r => ((sheafHomComplex K M).X r).val.obj (op U)) e (g'.comp f' e₀) =
+      gradedCast (fun r => ((Root.SheafOfModules.sheafHomComplex K M).X r).val.obj (op U)) e (g'.comp f' e₀) =
         g'.comp f' (e₀.trans e) := by
     intro p q e
     subst e
@@ -207,6 +209,7 @@ end Composition
 end SheafOfModules
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Global sections of the internal hom -/
 
@@ -221,8 +224,8 @@ right-linear map `K ⟶ L` of degree `n` is the same thing as a global section o
 `SheafHom^n_A(K, L)`, the section over `U` being the restriction of the map to `K|_U → L|_U`. -/
 @[stacks 0FRN "Hom_{Mod^dg(A)}(K, L) = Γ(C, SheafHom^dg_A(K, L)) in each degree"]
 noncomputable def homogeneousMapSectionsEquiv (K L : DifferentialGradedModule.{u, a, w} A)
-    (n : ℤ) : HomogeneousMap A K L n ≃ ((sheafHomComplex K L).X n).sections where
-  toFun f := ((sheafHomComplex K L).X n).val.sectionsMk (fun U => f.localHom U.unop)
+    (n : ℤ) : HomogeneousMap A K L n ≃ ((Root.SheafOfModules.sheafHomComplex K L).X n).sections where
+  toFun f := ((Root.SheafOfModules.sheafHomComplex K L).X n).val.sectionsMk (fun U => f.localHom U.unop)
     (fun {_ _} q => f.localHom_restrict q.unop)
   invFun σ := LocalHomFamily.cochain
     { hom := fun U => σ.eval (op U)
@@ -249,8 +252,8 @@ theorem homogeneousMapSectionsEquiv_add (φ φ' χ : HomogeneousMap A K L n)
       (homogeneousMapSectionsEquiv K L n φ).eval U +
         (homogeneousMapSectionsEquiv K L n φ').eval U :=
   LocalHom.ext fun i j hij V x => by
-    change homSections (χ.val.v i j hij) (op V.left) x =
-      homSections (φ.val.v i j hij) (op V.left) x + homSections (φ'.val.v i j hij) (op V.left) x
+    change Root.SheafOfModules.homSections (χ.val.v i j hij) (op V.left) x =
+      Root.SheafOfModules.homSections (φ.val.v i j hij) (op V.left) x + Root.SheafOfModules.homSections (φ'.val.v i j hij) (op V.left) x
     rw [hχ, Cochain.add_v, homSections_add]
 
 /-- The identification of homogeneous maps with global sections of the internal hom is linear
@@ -283,11 +286,11 @@ differentials"]
 theorem homogeneousMapSectionsEquiv_delta (φ : HomogeneousMap A K L n)
     (χ : HomogeneousMap A K L (n + 1)) (hχ : χ.val = δ n (n + 1) φ.val) (U : X.C) :
     (homogeneousMapSectionsEquiv K L (n + 1) χ).eval (op U) =
-      ((sheafHomComplex K L).d n (n + 1)).val.app (op U)
+      ((Root.SheafOfModules.sheafHomComplex K L).d n (n + 1)).val.app (op U)
         ((homogeneousMapSectionsEquiv K L n φ).eval (op U)) := by
   rw [sheafHomComplex_d_self]
   refine LocalHom.ext fun i j hij V x => ?_
-  change homSections (χ.val.v i j hij) (op V.left) x = (φ.localHom U).diffAt.app i j hij V x
+  change Root.SheafOfModules.homSections (χ.val.v i j hij) (op V.left) x = (φ.localHom U).diffAt.app i j hij V x
   rw [hχ, homSections_delta_v φ.val i j (i + n) (i + 1) hij (by omega) rfl, LocalHom.diffAt_app,
     Int.negOnePow_succ, Units.val_neg, neg_smul]
   exact (sub_eq_add_neg _ _).symm
@@ -304,9 +307,9 @@ theorem homogeneousMapSectionsEquiv_comp (φ : HomogeneousMap A K L n)
       (sheafHomComp K L M m n).app U ((homogeneousMapSectionsEquiv L M m ψ).eval U)
         ((homogeneousMapSectionsEquiv K L n φ).eval U) :=
   LocalHom.ext fun i j hij V x => by
-    change homSections (χ.val.v i j hij) (op V.left) x =
-      homSections (ψ.val.v (i + n) j (by omega)) (op V.left)
-        (homSections (φ.val.v i (i + n) rfl) (op V.left) x)
+    change Root.SheafOfModules.homSections (χ.val.v i j hij) (op V.left) x =
+      Root.SheafOfModules.homSections (ψ.val.v (i + n) j (by omega)) (op V.left)
+        (Root.SheafOfModules.homSections (φ.val.v i (i + n) rfl) (op V.left) x)
     rw [hχ, Cochain.comp_v _ _ rfl i (i + n) j rfl (by omega), homSections_comp]
 
 /-! ### The same identification in the differential graded category `Mod^dg(A, d)` -/
@@ -319,7 +322,7 @@ differential graded category `Mod^dg(A, d)` itself. -/
 graded category"]
 noncomputable def dgHomSectionsEquiv (K L : DifferentialGradedModule.{u, a, w} A) (n : ℤ) :
     D.category.Hom (moduleObject A D K) (moduleObject A D L) n ≃
-      ((sheafHomComplex K L).X n).sections :=
+      ((Root.SheafOfModules.sheafHomComplex K L).X n).sections :=
   (moduleHomEquiv A D K L n).trans (homogeneousMapSectionsEquiv K L n)
 
 /-- The identification of the morphisms of `Mod^dg(A, d)` with global sections of the internal
@@ -338,7 +341,7 @@ differentials"]
 theorem dgHomSectionsEquiv_d
     (f : D.category.Hom (moduleObject A D K) (moduleObject A D L) n) (U : X.C) :
     (dgHomSectionsEquiv D K L (n + 1) (D.category.d f)).eval (op U) =
-      ((sheafHomComplex K L).d n (n + 1)).val.app (op U)
+      ((Root.SheafOfModules.sheafHomComplex K L).d n (n + 1)).val.app (op U)
         ((dgHomSectionsEquiv D K L n f).eval (op U)) :=
   homogeneousMapSectionsEquiv_delta _ _ (underlyingCochain_d D f) U
 
@@ -360,3 +363,4 @@ end GlobalSections
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

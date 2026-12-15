@@ -50,14 +50,16 @@ asks for.
 * [Stacks Project, Tag 0F8W](https://stacks.math.columbia.edu/tag/0F8W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.Scheme.Modules (restrictFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry.Scheme.Modules (restrictFunctor)
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -85,11 +87,11 @@ end AffineChart
 
 /-- A generator of the ideal of an ideal sheaf on an affine open restricts to a generator of its
 ideal on a smaller affine open. -/
-private theorem ideal_eq_span_map {X : Scheme.{u}} (I : X.IdealSheafData) {U V : X.affineOpens}
+private theorem ideal_eq_span_map {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {U V : X.affineOpens}
     (h : (U : X.Opens) ≤ (V : X.Opens)) {g : Γ(X, (V : X.Opens))}
     (hg : I.ideal V = Ideal.span {g}) :
     I.ideal U = Ideal.span {(X.presheaf.map (homOfLE h).op) g} := by
-  rw [← Scheme.IdealSheafData.map_ideal I h, hg, Ideal.map_span, Set.image_singleton]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal I h, hg, Ideal.map_span, Set.image_singleton]
   rfl
 
 /-- **A chart around every point, inside any prescribed neighbourhood.** Every point `x` of `X`
@@ -172,9 +174,10 @@ theorem exists_chart_isPrincipal_determinantalIdeal_of_notMem_supportSet
     Stacks.CartierAffineLocalConverse.exists_affineOpen_ideal_eq_top S.D hx
   obtain ⟨C, hxC, hCV⟩ := S.exists_chart_mem_le x V.val hxV
   have htop : S.D.ideal C.U = ⊤ := by
-    rw [← Scheme.IdealSheafData.map_ideal S.D (U := C.U) (V := V) hCV, hV, Ideal.map_top]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal S.D (U := C.U) (V := V) hCV, hV, Ideal.map_top]
   exact ⟨C, hxC, fun i => C.isPrincipal_determinantalIdeal_of_ideal_eq_top htop i⟩
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

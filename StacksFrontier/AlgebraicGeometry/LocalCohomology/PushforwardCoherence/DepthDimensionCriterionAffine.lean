@@ -74,8 +74,8 @@ inside a stalk.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
-open IrreducibleClosedsCodim (topCodim topCodim_closureSingleton_map_isOpenEmbedding)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.IrreducibleClosedsCodim (topCodim topCodim_closureSingleton_map_isOpenEmbedding)
 open Stacks.AlgebraicGeometry.DerivedPushforward (isCoherent_rightDerived_transport_iff)
 open Stacks.AlgebraicGeometry.FiniteDirectImageCoherent (isCoherent_pushforward_of_isFinite)
 
@@ -138,14 +138,14 @@ public theorem forall_lt_depth_add_topCodim_transport_iff {W T W' T' : Scheme.{u
   · obtain ⟨x, rfl⟩ : ∃ x : W, a.hom.base x = y := ⟨a.inv.base y, Scheme.inv_hom_apply a y⟩
     obtain ⟨z, rfl⟩ : ∃ z : T, b.hom.base z = w := ⟨b.inv.base w, Scheme.inv_hom_apply b w⟩
     rw [hbase x] at hwy
-    rw [Scheme.Modules.depth_stalk_pushforward_eq a F x, hbase x,
+    rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_pushforward_eq a F x, hbase x,
       topCodim_closureSingleton_map_isOpenEmbedding hemb z (g.base x)]
-    exact hcond x ((Scheme.Modules.mem_supp_pushforward_iso_iff a F x).mp hy) z
+    exact hcond x ((AlgebraicGeometry.Scheme.Modules.mem_supp_pushforward_iso_iff a F x).mp hy) z
       (fun hc => hw ((hrange z).mpr hc)) ((hclos (g.base x) z).mp hwy)
   · have key := hcond (a.hom.base x)
-      ((Scheme.Modules.mem_supp_pushforward_iso_iff a F x).mpr hx) (b.hom.base z)
+      ((AlgebraicGeometry.Scheme.Modules.mem_supp_pushforward_iso_iff a F x).mpr hx) (b.hom.base z)
       (fun hc => hz ((hrange z).mp hc)) (by rw [hbase x]; exact (hclos (g.base x) z).mpr hzx)
-    rw [Scheme.Modules.depth_stalk_pushforward_eq a F x, hbase x,
+    rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_pushforward_eq a F x, hbase x,
       topCodim_closureSingleton_map_isOpenEmbedding hemb z (g.base x)] at key
     exact key
 
@@ -172,7 +172,7 @@ formal fibres at a prime `q` outside the open are those of `𝒪_{T, T.isoSpec.i
 `AlgebraicGeometry.Spec.stalkIso` and the stalk map of `T.isoSpec.inv`. -/
 public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_affine
     {W T : Scheme.{u}} [IsAffine T] [IsLocallyNoetherian T] (g : W ⟶ T) [IsOpenImmersion g]
-    (F : W.Modules) [F.IsCoherent] (n : ℕ) (hT : Scheme.IsUniversallyCatenary T)
+    (F : W.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) (hT : AlgebraicGeometry.Scheme.IsUniversallyCatenary T)
     (hformal : ∀ z : T, z ∉ Set.range g.base →
       Stacks.LocalCohomology.FormalFibersHavePropertySk (T.presheaf.stalk z) n) :
     (∀ x : W, x ∈ SheafOfModules.supp F →
@@ -182,13 +182,13 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_a
                 (F.presheaf.stalk x) +
               topCodim (closureSingleton z) (closureSingleton (g.base x))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward g).rightDerived p).obj F).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj F)) := by
   have hNoeth : IsNoetherianRing Γ(T, (⊤ : T.Opens)) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top T⟩
   have hA : Ring.IsUniversallyCatenary (ToType Γ(T, (⊤ : T.Opens))) :=
-    isUniversallyCatenary_sections_of_affineOpen hT ⟨⊤, isAffineOpen_top T⟩
-  have hGcoh : ((Scheme.Modules.pushforward
-      (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom).obj F).IsCoherent :=
+    AlgebraicGeometry.isUniversallyCatenary_sections_of_affineOpen hT ⟨⊤, isAffineOpen_top T⟩
+  have hGcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+      (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom).obj F)) :=
     isCoherent_pushforward_of_isFinite (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom F
   have := hGcoh
   -- Serre's condition at a point of `Spec Γ(T, ⊤)`, read at `T`

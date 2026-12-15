@@ -199,7 +199,7 @@ variable [HasDerivedCategory (Sheaf J AddCommGrpCat.{max v' t r})]
   [HasDerivedCategory (Sheaf K AddCommGrpCat.{max v' t r})]
 
 attribute [local instance]
-  Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
+  CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
 
 /-- **The underlying abelian sheaf of an injective sheaf of modules is acyclic for the direct
 image** of abelian sheaves along any continuous functor: the higher direct images are the
@@ -208,11 +208,11 @@ sheafifications of higher derived sections, which vanish. -/
 theorem rightAcyclic_sheafPushforwardContinuous_of_injective
     [PreservesFiniteLimits (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K)]
     (I : Sheaf K (ModuleCat.{max v' t r} R)) [Injective I] :
-    (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K)
       ((sheafCompose K (forget₂ (ModuleCat.{max v' t r} R)
-        AddCommGrpCat.{max v' t r})).obj I) := by
-  rw [((F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K)
-    |>.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _).2 inferInstance]
+        AddCommGrpCat.{max v' t r})).obj I)) := by
+  refine ((Stacks.CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K) _).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
   refine IsZero.of_iso ?_ ((Stacks.DerivedIndexing.rightDerivedIso _ q).app _).symm
@@ -235,10 +235,10 @@ three property of Stacks 05T8, the forgetful functor being exact and faithful. -
 theorem rightAcyclic_sheafPushforwardContinuous_of_forget₂
     [PreservesFiniteLimits (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K)]
     (A : Sheaf K (ModuleCat.{max v' t r} R))
-    (hA : (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K).rightAcyclic
+    (hA : (CategoryTheory.Functor.rightAcyclic (F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K)
       ((sheafCompose K (forget₂ (ModuleCat.{max v' t r} R)
-        AddCommGrpCat.{max v' t r})).obj A)) :
-    (F.sheafPushforwardContinuous (ModuleCat.{max v' t r} R) J K).rightAcyclic A := by
+        AddCommGrpCat.{max v' t r})).obj A))) :
+    (CategoryTheory.Functor.rightAcyclic (F.sheafPushforwardContinuous (ModuleCat.{max v' t r} R) J K) A) := by
   let G := F.sheafPushforwardContinuous AddCommGrpCat.{max v' t r} J K
   let V := sheafCompose K (forget₂ (ModuleCat.{max v' t r} R) AddCommGrpCat.{max v' t r})
   let W := sheafCompose J (forget₂ (ModuleCat.{max v' t r} R) AddCommGrpCat.{max v' t r})
@@ -246,13 +246,13 @@ theorem rightAcyclic_sheafPushforwardContinuous_of_forget₂
   have := preservesFiniteColimits_sheafCompose_forget₂.{max v' t, r, v', u'} K R
   have := preservesFiniteLimits_sheafCompose_forget₂.{max v' t, r, v, u} J R
   have := preservesFiniteColimits_sheafCompose_forget₂.{max v' t, r, v, u} J R
-  refine (F.sheafPushforwardContinuous (ModuleCat.{max v' t r} R) J K).le_rightAcyclic
-    (fun M ↦ G.rightAcyclic (V.obj M)) (fun M ↦ ⟨Injective.under M,
+  refine (CategoryTheory.Functor.le_rightAcyclic (F.sheafPushforwardContinuous (ModuleCat.{max v' t r} R) J K)
+    (fun M ↦ (CategoryTheory.Functor.rightAcyclic G (V.obj M))) (fun M ↦ ⟨Injective.under M,
       rightAcyclic_sheafPushforwardContinuous_of_injective.{t, r, v, u, v', u'} F R _,
       Injective.ι M,
-      inferInstance⟩) (fun S hS h₁ h₂ ↦ ?_) A hA
-  obtain ⟨h₃, hmap⟩ := (G.rightAcyclic_and_shortExact_map_of_shortExact (S.map V)
-    (hS.map_of_exact V)).2.1 h₁ h₂
+      inferInstance⟩) (fun S hS h₁ h₂ ↦ ?_) A hA)
+  obtain ⟨h₃, hmap⟩ := ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact G (S.map V)
+    (hS.map_of_exact V))).2.1 h₁ h₂
   exact ⟨h₃, CategoryTheory.ShortExact.reflects_shortExact_of_faithful W hmap⟩
 
 end DirectImage

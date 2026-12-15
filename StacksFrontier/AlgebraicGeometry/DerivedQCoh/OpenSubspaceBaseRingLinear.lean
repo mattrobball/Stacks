@@ -61,7 +61,7 @@ derived functors,
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -78,14 +78,14 @@ the sheaf of rings that `ExtensionByZeroModules.jStar` uses. -/
 @[instance_reducible]
 def linearResRing (X : Scheme.{u}) (U : X.Opens) (φ : A →+* Γ(X, ⊤)) :
     Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) :=
-  Scheme.linearOfRingHom U.toScheme A ((U.ι.appTop).hom.comp φ)
+  AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme A ((U.ι.appTop).hom.comp φ)
 
 /-- **Restriction of modules to an open subspace is `A`-linear.** -/
 theorem jStar_linear (X : Scheme.{u}) (U : X.Opens) (φ : A →+* Γ(X, ⊤)) :
-    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
     letI : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
     Functor.Linear A (jStar U X.ringCatSheaf) := by
-  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
   let : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
   -- `restrictFunctor_linear` carries its own `A`-linear structures on the two module categories,
   -- equal to the ones here only after unfolding, so it is passed to `Functor.linear_of_iso`
@@ -98,10 +98,10 @@ theorem jStar_linear (X : Scheme.{u}) (U : X.Opens) (φ : A →+* Γ(X, ⊤)) :
 derived functor `Stacks.ExtensionByZero.derivedRestriction` induced by
 `ExtensionByZeroModules.jStar`. -/
 theorem derivedRestriction_linear (X : Scheme.{u}) (U : X.Opens) (φ : A →+* Γ(X, ⊤)) :
-    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
     letI : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
     Functor.Linear A (Stacks.ExtensionByZero.derivedRestriction X.ringCatSheaf U) := by
-  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
   let : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
   let : Functor.Linear A (jStar U X.ringCatSheaf) := jStar_linear X U φ
   refine (Localization.functor_linear_iff DerivedCategory.Q
@@ -113,10 +113,10 @@ theorem derivedRestriction_linear (X : Scheme.{u}) (U : X.Opens) (φ : A →+* �
 /-- **The total right derived functor of restriction to an open subspace is `A`-linear.** -/
 theorem derivedRestrictionOpenSubspace_linear (X : Scheme.{u}) (U : X.Opens)
     (φ : A →+* Γ(X, ⊤)) :
-    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+    letI : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
     letI : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
     Functor.Linear A (Stacks.Cohomology.OpenSubspace.derivedRestriction X.ringCatSheaf U) := by
-  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := Scheme.linearOfRingHom X A φ
+  let : Linear A (SheafOfModules.{u} X.ringCatSheaf) := AlgebraicGeometry.Scheme.linearOfRingHom X A φ
   let : Linear A (SheafOfModules.{u} (resRing U X.ringCatSheaf)) := linearResRing X U φ
   exact @Functor.linear_of_iso A _ _ _ _ _ _ _ _ _ _ _
     ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor X U).symm ≪≫

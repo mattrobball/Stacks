@@ -76,23 +76,25 @@ topology on a different category.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_freeActionQuotientChart
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (V : BigFppfOver B S hS) (a : G →* Aut (underlyingOver B hS V))
   (ha : ActsFreelyOnNonemptyPoints (underlyingOver B hS V) G a)
@@ -199,7 +201,7 @@ point of the chart because the chart is surjective on points; the two points the
 point of the fibre product `A ×_{V/G} h_V`, which is an object of the site mapping to `A` and
 to the chart. -/
 theorem splittingSieve_mem_freeActionQuotientChart :
-    splittingSieve (freeActionQuotientChart G B S hS V a ha) A ∈
+    CategoryTheory.splittingSieve (freeActionQuotientChart G B S hS V a ha) A ∈
       SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha) A := by
   classical
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
@@ -218,3 +220,4 @@ theorem splittingSieve_mem_freeActionQuotientChart :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,13 +86,15 @@ quasi-compact and quasi-separated.
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fibre products in a quasi-compact quasi-separated full subcategory -/
 
@@ -102,7 +104,7 @@ quasi-compact quasi-separated condition, of `AlgebraicGeometry.affineCreatesPull
 @[instance_reducible]
 public noncomputable def qcqsCreatesPullbacks
     {C : Type u'} [Category.{v, u'} C] [HasPullbacks C]
-    (G : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan G] :
+    (G : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan G] :
     CreatesLimitsOfShape WalkingCospan
       (ObjectProperty.ι
         (fun X : C => CompactSpace (G.obj X) ∧ QuasiSeparatedSpace (G.obj X))) where
@@ -125,12 +127,12 @@ public noncomputable def qcqsCreatesPullbacks
       (D.map WalkingCospan.Hom.inr)
     obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_pullback
       (G.map (D.map WalkingCospan.Hom.inl)) (G.map (D.map WalkingCospan.Hom.inr))
-    exact ⟨QuasiCompact.compactSpace_of_compactSpace e.hom,
-      quasiSeparatedSpace_of_quasiSeparated e.hom⟩
+    exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e.hom,
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated e.hom⟩
 
 /-! ### The site -/
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The property of a small étale object over `S` that its underlying scheme is quasi-compact
 and quasi-separated. -/
@@ -150,7 +152,7 @@ public abbrev inclusion : SmallQcqsEtale B S hS ⥤ SmallEtale B S hS :=
   (SmallEtale.IsQcqs B S hS).ι
 
 /-- The canonical functor to schemes. -/
-public abbrev toScheme : SmallQcqsEtale B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : SmallQcqsEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ SmallEtale.toScheme B S hS
 
 /-- Every object of the small quasi-compact quasi-separated étale category has quasi-compact
@@ -221,9 +223,9 @@ public def SmallAffineEtale.toQcqsEtale :
     SmallAffineEtale B S hS ⥤ SmallQcqsEtale B S hS :=
   ObjectProperty.lift (SmallEtale.IsQcqs B S hS) (SmallAffineEtale.inclusion B S hS)
     (fun X => by
-      have : IsAffine ((SmallEtale.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj
           ((SmallAffineEtale.inclusion B S hS).obj X)) := X.property
-      exact ⟨inferInstance, quasiSeparatedSpace_of_isAffine _⟩)
+      exact ⟨inferInstance, AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _⟩)
 
 /-- **The factorisation is strict.** The inclusion of the small affine étale category into the
 small étale category is the factorisation through the quasi-compact quasi-separated subsite
@@ -274,3 +276,4 @@ public instance hasFiniteLimits_smallQcqsEtale : HasFiniteLimits (SmallQcqsEtale
 end AlgebraicGeometry
 
 end
+end Stacks

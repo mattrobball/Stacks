@@ -73,24 +73,26 @@ rather than at a morphism of objects, is properness after base change.
 * [Stacks Project, Tag 0EX4](https://stacks.math.columbia.edu/tag/0EX4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Properness of a structure morphism is invariant under isomorphism over the base.** If `X`
 and `Y` are objects of `CategoryTheory.Over S` and `X ≅ Y` there, then `Y.hom` is proper as soon
 as `X.hom` is. -/
-theorem isProper_hom_of_overIso {S : Scheme.{u}} {X Y : Over S} (e : X ≅ Y) [IsProper X.hom] :
-    IsProper Y.hom := by
+theorem isProper_hom_of_overIso {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (e : X ≅ Y) [AlgebraicGeometry.IsProper X.hom] :
+    AlgebraicGeometry.IsProper Y.hom := by
   have hiso : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).mapIso e).hom)
-  have h : IsProper (e.hom.left ≫ Y.hom) := by
+  have h : AlgebraicGeometry.IsProper (e.hom.left ≫ Y.hom) := by
     rw [Over.w e.hom]
     infer_instance
-  exact (MorphismProperty.cancel_left_of_respectsIso @IsProper e.hom.left Y.hom).mp h
+  exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsProper e.hom.left Y.hom).mp h
 
 /-- **Tag 081F's spelling of properness is properness after base change.** For `π : T ⟶ S` and
 `X₀` an object over `S`, the morphism `X₀ ⟶ Over.mk (𝟙 S)` has proper left component after base
@@ -98,10 +100,10 @@ change along `π` exactly when the base change of `X₀` is proper over `T`.
 
 The two differ by the structure morphism of `(Over.pullback π).obj (Over.mk (𝟙 S))`, which is an
 isomorphism because it is a pullback of an identity. -/
-theorem isProper_overPullback_map_left_iff {S T : Scheme.{u}} (π : T ⟶ S) (X₀ : Over S) :
-    IsProper ((Over.pullback π).map
+theorem isProper_overPullback_map_left_iff {S T : AlgebraicGeometry.Scheme.{u}} (π : T ⟶ S) (X₀ : Over S) :
+    AlgebraicGeometry.IsProper ((Over.pullback π).map
         (Over.homMk X₀.hom (Category.comp_id X₀.hom) : X₀ ⟶ Over.mk (𝟙 S))).left ↔
-      IsProper ((Over.pullback π).obj X₀).hom := by
+      AlgebraicGeometry.IsProper ((Over.pullback π).obj X₀).hom := by
   have w := Over.w ((Over.pullback π).map
     (Over.homMk X₀.hom (Category.comp_id X₀.hom) : X₀ ⟶ Over.mk (𝟙 S)))
   have hiso : IsIso ((Over.pullback π).obj (Over.mk (𝟙 S))).hom := by
@@ -113,7 +115,7 @@ theorem isProper_overPullback_map_left_iff {S T : Scheme.{u}} (π : T ⟶ S) (X�
     infer_instance
   · intro h
     rw [← w] at h
-    exact IsProper.of_comp _ ((Over.pullback π).obj (Over.mk (𝟙 S))).hom
+    exact AlgebraicGeometry.IsProper.of_comp _ ((Over.pullback π).obj (Over.mk (𝟙 S))).hom
 
 variable (R : Type u) [CommRing R]
 
@@ -131,16 +133,16 @@ quasi-compactness and quasi-separation of `Xᵢ.hom` over the quasi-compact quas
 @[sga "3 VIB 10.1" "special case"]
 theorem exists_isProper_overPullback_specAdjoinFinsetDiagram
     (i : (Finset R)ᵒᵖ) (Xᵢ : Over ((specAdjoinFinsetDiagram R).obj i))
-    (hXᵢ : FinitePresentation Xᵢ.hom) [IsSeparated Xᵢ.hom]
-    [IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i)).obj Xᵢ).hom] :
+    (hXᵢ : FinitePresentation Xᵢ.hom) [AlgebraicGeometry.IsSeparated Xᵢ.hom]
+    [AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i)).obj Xᵢ).hom] :
     ∃ (j : (Finset R)ᵒᵖ) (hj : j ⟶ i),
-      IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom := by
-  have hlfp : LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
-  have hqc : QuasiCompact Xᵢ.hom := hXᵢ.2.1
-  have hqs : QuasiSeparated Xᵢ.hom := hXᵢ.2.2
-  have hcs : CompactSpace Xᵢ.left := QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
-  have hqss : QuasiSeparatedSpace Xᵢ.left := quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
-  have hmap : IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i)).map
+      AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom := by
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
+  have hqc : AlgebraicGeometry.QuasiCompact Xᵢ.hom := hXᵢ.2.1
+  have hqs : AlgebraicGeometry.QuasiSeparated Xᵢ.hom := hXᵢ.2.2
+  have hcs : CompactSpace Xᵢ.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
+  have hqss : QuasiSeparatedSpace Xᵢ.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
+  have hmap : AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i)).map
       (Over.homMk Xᵢ.hom (Category.comp_id Xᵢ.hom) :
         Xᵢ ⟶ Over.mk (𝟙 ((specAdjoinFinsetDiagram R).obj i)))).left :=
     (isProper_overPullback_map_left_iff _ Xᵢ).mpr ‹_›
@@ -149,8 +151,8 @@ theorem exists_isProper_overPullback_specAdjoinFinsetDiagram
       (Over.mk (𝟙 ((specAdjoinFinsetDiagram R).obj i)))
       (Over.homMk Xᵢ.hom (Category.comp_id Xᵢ.hom))
       hcs hqss (inferInstanceAs (QuasiSeparatedSpace ((specAdjoinFinsetDiagram R).obj i)))
-      (inferInstanceAs (LocallyOfFiniteType Xᵢ.hom)) (inferInstanceAs (IsSeparated Xᵢ.hom))
-      (inferInstanceAs (IsNoetherian ((specAdjoinFinsetDiagram R).obj i))) hmap
+      (inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType Xᵢ.hom)) (inferInstanceAs (AlgebraicGeometry.IsSeparated Xᵢ.hom))
+      (inferInstanceAs (AlgebraicGeometry.IsNoetherian ((specAdjoinFinsetDiagram R).obj i))) hmap
   exact ⟨j, hj, (isProper_overPullback_map_left_iff _ Xᵢ).mp hprop⟩
 
 /-- **A separated finitely presented model of a proper morphism over `Spec R` becomes proper at a
@@ -163,12 +165,12 @@ The isomorphism is the one [Stacks, Tag 01ZM] part (1) delivers; properness cros
 `AlgebraicGeometry.exists_isProper_overPullback_specAdjoinFinsetDiagram`. -/
 @[ega "IV 8.10.5" "(xii), special case", sga "4 VII 5.4" "partial"]
 theorem exists_isProper_model_of_isProper_specAdjoinFinsetDiagram
-    (X : Over (specAdjoinFinsetCone R).pt) [IsProper X.hom]
+    (X : Over (specAdjoinFinsetCone R).pt) [AlgebraicGeometry.IsProper X.hom]
     (i : (Finset R)ᵒᵖ) (Xᵢ : Over ((specAdjoinFinsetDiagram R).obj i))
-    (hXᵢ : FinitePresentation Xᵢ.hom) [IsSeparated Xᵢ.hom]
+    (hXᵢ : FinitePresentation Xᵢ.hom) [AlgebraicGeometry.IsSeparated Xᵢ.hom]
     (e : X ≅ (Over.pullback ((specAdjoinFinsetCone R).π.app i)).obj Xᵢ) :
     ∃ (j : (Finset R)ᵒᵖ) (hj : j ⟶ i),
-      IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom :=
+      AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom :=
   have := isProper_hom_of_overIso e
   exists_isProper_overPullback_specAdjoinFinsetDiagram R i Xᵢ hXᵢ
 
@@ -181,13 +183,13 @@ The hypothesis is the conclusion of [Stacks, Tag 01ZM] part (1) at
 `AlgebraicGeometry.specAdjoinFinsetCone`, strengthened by separatedness of the model — see the
 implementation notes for why that strengthening is not discharged here. -/
 theorem exists_isProper_model_of_finitePresentation_specAdjoinFinsetDiagram
-    (X : Over (specAdjoinFinsetCone R).pt) [IsProper X.hom]
+    (X : Over (specAdjoinFinsetCone R).pt) [AlgebraicGeometry.IsProper X.hom]
     (hmodel : ∃ (i : (Finset R)ᵒᵖ) (Xᵢ : Over ((specAdjoinFinsetDiagram R).obj i)),
-      FinitePresentation Xᵢ.hom ∧ IsSeparated Xᵢ.hom ∧
+      FinitePresentation Xᵢ.hom ∧ AlgebraicGeometry.IsSeparated Xᵢ.hom ∧
         Nonempty (X ≅ (Over.pullback ((specAdjoinFinsetCone R).π.app i)).obj Xᵢ)) :
     ∃ (i j : (Finset R)ᵒᵖ) (Xᵢ : Over ((specAdjoinFinsetDiagram R).obj i)) (hj : j ⟶ i),
       FinitePresentation Xᵢ.hom ∧
-        IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom := by
+        AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hj)).obj Xᵢ).hom := by
   obtain ⟨i, Xᵢ, hXᵢ, _, ⟨e⟩⟩ := hmodel
   obtain ⟨j, hj, hprop⟩ :=
     exists_isProper_model_of_isProper_specAdjoinFinsetDiagram R X i Xᵢ hXᵢ e
@@ -196,3 +198,4 @@ theorem exists_isProper_model_of_finitePresentation_specAdjoinFinsetDiagram
 end AlgebraicGeometry
 
 end
+end Stacks

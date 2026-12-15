@@ -46,10 +46,10 @@ universe u
 degree of a finite locally free sheaf `E` is the multiplicity-weighted sum of its degrees on the
 one-dimensional components. -/
 theorem curveDegree_eq_finsum_componentDegree_of_isIntegral (k : Type u) [Field k]
-    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX1 : topologicalKrullDim (X : Type u) = 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X,
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ := by
@@ -58,7 +58,7 @@ theorem curveDegree_eq_finsum_componentDegree_of_isIntegral (k : Type u) [Field 
     ⟨genericPoint (X : Type u), genericPoint_self_mem_genericPointsOne X hX1⟩
   have : IsIso (reducedComponentι X ξ) := isIso_reducedComponentι_of_isIntegral X ξ rfl
   have : IsProper (reducedComponentι X ξ ≫ f) := isProper_reducedComponentι_comp k f ξ
-  have : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank :=
     isFiniteLocallyFreeOfRank_pullback_reducedComponentι ξ E rank
   exact (curveDegree_pullback k (reducedComponentι X ξ) f
@@ -68,14 +68,14 @@ theorem curveDegree_eq_finsum_componentDegree_of_isIntegral (k : Type u) [Field 
 existential form the tag states: the properness, dimension and rank conditions on the components
 hold, and the component formula holds with respect to them. -/
 theorem exists_curveDegree_eq_finsum_of_isIntegral (k : Type u) [Field k] {X : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ Spec (.of k)) [IsProper f]
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX1 : topologicalKrullDim (X : Type u) = 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     ∃ (hproper : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
       (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
       (hrank : ∀ ξ : genericPointsOne X,
-        _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank),
       curveDegree k f hX E rank =
         ∑ᶠ ξ : genericPointsOne X,

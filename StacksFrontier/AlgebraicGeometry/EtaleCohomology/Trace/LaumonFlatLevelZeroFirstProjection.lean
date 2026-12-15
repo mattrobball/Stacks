@@ -42,8 +42,8 @@ So `Stacks.EtaleCohomology.LaumonFamilyFlatLevelZeroVanishingInput'` reduces to
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.LAdicTower AlgebraicGeometry
-open AlgebraicGeometry.SmallEtale Stacks.ArtinSchreier
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.LAdicTower AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.ArtinSchreier
 
 universe u
 
@@ -53,10 +53,10 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Leray
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} [IsNoetherian U.obj]
-  [IsNoetherian W.obj] (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj]
+  [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)]
   [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)]
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Finite k]
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Finite k]
   (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
@@ -70,11 +70,11 @@ theorem isZero_compactSupportSheafCohomology_one_of_lowerShriekHomology
     (h0 : IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg 0).obj K.obj))
     (h1 : IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg 1).obj K.obj))
     (φ : U.obj ⟶ Spec (.of k)) (hφ : B.inclusion.map g ≫ fW = φ) [LocallyOfFiniteType φ]
-    [QuasiCompact φ] [IsSeparated φ] (jU : CompactificationOf (Over.mk φ)) :
+    [QuasiCompact φ] [IsSeparated φ] (jU : AlgebraicGeometry.CompactificationOf (Over.mk φ)) :
     IsZero ((compactSupportSheafCohomology ℤ_[ℓ] φ jU kbar 1).obj K.obj) := by
   have := Fintype.ofFinite k
   subst hφ
-  obtain ⟨jW⟩ : Nonempty (CompactificationOf (Over.mk fW)) := IsCofiltered.nonempty
+  obtain ⟨jW⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk fW)) := IsCofiltered.nonempty
   obtain ⟨e⟩ := LAdicSheaf.nonempty_compactSupportSheafCohomology_lowerShriekHomology_one_iso B ℓ g
     jg fW jW kbar K h0 jU
   have h₁ : (sheafSingleComplex ℤ_[ℓ] (X := W.obj)).Additive := inferInstance
@@ -92,9 +92,9 @@ end Leray
 
 section Laumon
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
 
 /-- **`pr₁ : Spec k'[x][t] → Spec k'[x]`**, as a morphism of the big étale site. -/
 public abbrev laumonFamilyFirstProjection :
@@ -133,23 +133,23 @@ end Laumon
 
 section LaumonSheaf
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
   {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
   (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E) (n₀ : ℕ) (c : k')
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (p₀ : (finiteEtaleFiberFunctor z).obj
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c))) {m : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **`R⁰pr₁! K'₀ = 0`** for the bottom level `K'₀` of the flat model of Laumon's family sheaf
@@ -157,18 +157,18 @@ variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
 `x`-line and `K'₀` is locally constant of finite type and killed by `ℓ`
 (`Stacks.EtaleCohomology.isZero_lowerShriekHomology_zero_of_isPullback_affineLine`). -/
 theorem isZero_lowerShriekHomology_zero_laumonFamilySheaf_flatModel_firstProjection
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (jg₁ : CompactificationOf
+    (jg₁ : AlgebraicGeometry.CompactificationOf
       (Over.mk (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)))) :
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL))
         jg₁ 0).obj
-      (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+      (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
         (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf)) 0)) := by
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let X := Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS
   let K := (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf
   have sq : IsPullback (B.inclusion.map (laumonFamilyProjection k' B hS hL))
@@ -190,35 +190,35 @@ first projection `pr₁ : 𝔸² → 𝔸¹_x`, read as a sheaf of `ℤ_ℓ`-mod
 constant when `h(x̄) = 0` (no `H¹_c` on the affine line) and a nontrivial Artin–Schreier sheaf
 otherwise (no `Hⁱ_c` at all, `p` being invertible in the coefficients). -/
 public def LaumonFamilyFirstProjectionVanishingInput' : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
     (k' : Type u) [Field k'] [Fintype k']
     (_ : ringChar k' ≠ ℓ)
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
     {E : Type} [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E) (_ : ψ' ≠ 1) (n₀ : ℕ) (c : k')
     (_ : (Polynomial.X ^ n₀ + Polynomial.C c * Polynomial.X : Polynomial k') ≠ 0)
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c))) {m : ℕ}
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (jg₁ : CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)))),
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    (jg₁ : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)))),
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL))
         jg₁ 1).obj
-      (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+      (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
         (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf)) 0))
 
 /-- **The vanishing on the bottom flat level from `R¹pr₁! K'₀ = 0`, for `ℓ ≠ char k'`**
@@ -229,10 +229,10 @@ public theorem laumonFamilyFlatLevelZeroVanishingInput'_of_firstProjection
     (h : LaumonFamilyFirstProjectionVanishingInput'.{u}) :
     LaumonFamilyFlatLevelZeroVanishingInput'.{u} := by
   intro B ℓ _ _ _ _ k' _ _ hℓ hS hL E _ _ _ d b ψ' hψ' n₀ c hh z p₀ m σ₁ hσ₁ jg
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial k'))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial k'))))
   refine ⟨isZero_lowerShriekHomology_zero_laumonFamilySheaf_flatModel k' B hS hL b ψ' n₀ c z p₀
     σ₁ hσ₁ jg, fun kbar _ _ _ jU => ?_⟩
   have : CompactSpace (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj :=
@@ -244,7 +244,7 @@ public theorem laumonFamilyFlatLevelZeroVanishingInput'_of_firstProjection
     (inferInstanceAs (CompactSpace (Spec (.of (Polynomial k')))))
     (inferInstanceAs (QuasiSeparatedSpace (Spec (.of (Polynomial k'))))) inferInstance
     inferInstance inferInstance
-  obtain ⟨jg₁⟩ : Nonempty (CompactificationOf
+  obtain ⟨jg₁⟩ : Nonempty (AlgebraicGeometry.CompactificationOf
       (Over.mk (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)))) := IsCofiltered.nonempty
   have : QuasiCompact (laumonLineStructure k' B hL) := inferInstanceAs (QuasiCompact
     (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))))
@@ -252,7 +252,7 @@ public theorem laumonFamilyFlatLevelZeroVanishingInput'_of_firstProjection
     (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))))
   let K : (IsLPowerTorsion ℓ
       (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj).FullSubcategory :=
-    ⟨towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+    ⟨CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
       (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf)) 0,
       ⟨0 + 1, LAdicSheaf.padicTower_annihilated B _ ℓ _ 0⟩⟩
   exact isZero_compactSupportSheafCohomology_one_of_lowerShriekHomology B ℓ

@@ -30,6 +30,7 @@ of modules of the form `R / f R` if and only if, for every short exact sequence
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x y
 
 /-- `P` is a direct summand of a direct sum `⨁_{i ∈ I} R / f_i R`: there are linear maps
@@ -187,3 +188,4 @@ theorem summand_sum_cyclic_iff_lifting
     have h := LinearMap.congr_fun hφ p
     simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap] at h ⊢
     rw [h, ε.apply_symm_apply]
+end Stacks

@@ -19,9 +19,11 @@ any assumption on infinite coproducts.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Preadditive
+namespace Stacks
+open _root_.CategoryTheory Category Limits Preadditive
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
 
@@ -71,6 +73,7 @@ theorem preservesColimit_discrete_of_finite_support (G : C ⥤ D) [G.Additive] {
 end CategoryTheory.Functor
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {D : Type*} {D' : Type*} [Category D] [Category D']
   [Preadditive D] [Preadditive D']
@@ -87,9 +90,10 @@ theorem isIso_totalMap_of_finite_support
     IsIso (totalMap (c₁₂ := c₁₂) Φ K) := by
   have : ∀ n, IsIso ((totalMap (c₁₂ := c₁₂) Φ K).f n) := fun n => by
     obtain ⟨s, hs⟩ := h n
-    have := Functor.preservesColimit_discrete_of_finite_support Φ
+    have := CategoryTheory.Functor.preservesColimit_discrete_of_finite_support Φ
       (K.toGradedObject.mapObjFun (ComplexShape.π c₁ c₂ c₁₂) n) s hs
     exact isIso_totalMapf_of_preservesColimit (c₁₂ := c₁₂) Φ K n
   exact HomologicalComplex.Hom.isIso_of_components _
 
 end HomologicalComplex₂
+end Stacks

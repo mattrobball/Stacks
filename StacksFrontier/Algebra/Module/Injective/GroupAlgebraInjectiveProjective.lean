@@ -39,11 +39,13 @@ the algebraic input for the perfectness of `RΓ_c(U_k̄, D(A[H]))` in Step 7 of 
 
 @[expose] public section
 
+namespace Stacks
 universe w
 
 open Stacks.ZModPrimePower
 
 namespace MonoidAlgebra
+open scoped _root_.MonoidAlgebra
 
 variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {n : ℕ} {H : Type} [Group H]
 
@@ -55,14 +57,14 @@ theorem smul_eq_zero_of_mul_natCast_eq_zero {a : ℕ} (ha : a ≤ n) {I : Type w
   classical
   have hcoeff : ∀ h : H, ((ℓ : ZMod (ℓ ^ n)) ^ (n - a)) * r.coeff h = 0 := fun h => by
     have := congrArg (fun t : MonoidAlgebra (ZMod (ℓ ^ n)) H => t.coeff h) hr
-    rw [MonoidAlgebra.natCast_def, coeff_mul_single_one, coeff_zero] at this
+    rw [MonoidAlgebra.natCast_def, _root_.MonoidAlgebra.coeff_mul_single_one, _root_.MonoidAlgebra.coeff_zero] at this
     rw [mul_comm]
     simpa using this
-  rw [← sum_coeff_single r, Finsupp.sum, Finset.sum_smul]
+  rw [← _root_.MonoidAlgebra.sum_coeff_single r, Finsupp.sum, Finset.sum_smul]
   refine Finset.sum_eq_zero fun h _ => ?_
   obtain ⟨s, hs⟩ := exists_eq_pow_mul_of_pow_mul_eq_zero ha (hcoeff h)
-  have : single h (r.coeff h) = single h s * ((ℓ ^ a : ℕ) : MonoidAlgebra (ZMod (ℓ ^ n)) H) := by
-    rw [MonoidAlgebra.natCast_def, single_mul_single, mul_one, hs]
+  have : _root_.MonoidAlgebra.single h (r.coeff h) = _root_.MonoidAlgebra.single h s * ((ℓ ^ a : ℕ) : MonoidAlgebra (ZMod (ℓ ^ n)) H) := by
+    rw [MonoidAlgebra.natCast_def, _root_.MonoidAlgebra.single_mul_single, mul_one, hs]
     push_cast
     ring_nf
   rw [this, mul_smul, Nat.cast_smul_eq_nsmul, hx, smul_zero]
@@ -106,49 +108,49 @@ theorem zmod_primePow_isLocalRing [NeZero n] : IsLocalRing (ZMod (ℓ ^ n)) := b
 `A[H]`-module, `A` acting through `A ⟶ A[H]`. -/
 noncomputable def formLift [Fintype H] {A : Type} [CommRing A] {I : Type w} [AddCommGroup I]
     [Module (MonoidAlgebra A H) I] (c : I →+ A)
-    (hc : ∀ (a : A) (x : I), c (single (1 : H) a • x) = a * c x) :
+    (hc : ∀ (a : A) (x : I), c (_root_.MonoidAlgebra.single (1 : H) a • x) = a * c x) :
     I →ₗ[MonoidAlgebra A H] MonoidAlgebra A H where
-  toFun x := ∑ h : H, single h (c (single h⁻¹ (1 : A) • x))
+  toFun x := ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x))
   map_add' x y := by
-    simp only [smul_add, map_add, single_add, Finset.sum_add_distrib]
+    simp only [smul_add, map_add, _root_.MonoidAlgebra.single_add, Finset.sum_add_distrib]
   map_smul' r x := by
-    change ∑ h : H, single h (c (single h⁻¹ (1 : A) • (r • x))) =
-      r * ∑ h : H, single h (c (single h⁻¹ (1 : A) • x))
+    change ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • (r • x))) =
+      r * ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x))
     induction r using MonoidAlgebra.induction_on with
     | of g =>
-      calc ∑ h : H, single h (c (single h⁻¹ (1 : A) • (of A H g • x)))
-          = ∑ h : H, single (g * h) (c (single (g * h)⁻¹ (1 : A) • (of A H g • x))) :=
+      calc ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • (_root_.MonoidAlgebra.of A H g • x)))
+          = ∑ h : H, _root_.MonoidAlgebra.single (g * h) (c (_root_.MonoidAlgebra.single (g * h)⁻¹ (1 : A) • (_root_.MonoidAlgebra.of A H g • x))) :=
             (Fintype.sum_equiv (Equiv.mulLeft g) _ _ fun h => rfl).symm
-        _ = ∑ h : H, of A H g * single h (c (single h⁻¹ (1 : A) • x)) := by
+        _ = ∑ h : H, _root_.MonoidAlgebra.of A H g * _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x)) := by
             refine Finset.sum_congr rfl fun h _ => ?_
-            rw [MonoidAlgebra.of_apply, single_mul_single, one_mul, ← mul_smul, single_mul_single,
+            rw [MonoidAlgebra.of_apply, _root_.MonoidAlgebra.single_mul_single, one_mul, ← mul_smul, _root_.MonoidAlgebra.single_mul_single,
               mul_one, mul_inv_rev, inv_mul_cancel_right]
-        _ = of A H g * ∑ h : H, single h (c (single h⁻¹ (1 : A) • x)) := (Finset.mul_sum ..).symm
+        _ = _root_.MonoidAlgebra.of A H g * ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x)) := (Finset.mul_sum ..).symm
     | add s t hs ht =>
-      simp only [add_smul, smul_add, map_add, single_add, Finset.sum_add_distrib, add_mul, hs, ht]
+      simp only [add_smul, smul_add, map_add, _root_.MonoidAlgebra.single_add, Finset.sum_add_distrib, add_mul, hs, ht]
     | smul a s hs =>
-      have hsm : ∀ y : I, (a • s) • y = single (1 : H) a • (s • y) := fun y => by
+      have hsm : ∀ y : I, (a • s) • y = _root_.MonoidAlgebra.single (1 : H) a • (s • y) := fun y => by
         rw [← mul_smul, Algebra.smul_def]
         rfl
-      have hcomm : ∀ (h : H) (y : I), single h⁻¹ (1 : A) • (single (1 : H) a • y) =
-          single (1 : H) a • (single h⁻¹ (1 : A) • y) := fun h y => by
-        rw [← mul_smul, ← mul_smul, single_mul_single, single_mul_single, one_mul, mul_one,
+      have hcomm : ∀ (h : H) (y : I), _root_.MonoidAlgebra.single h⁻¹ (1 : A) • (_root_.MonoidAlgebra.single (1 : H) a • y) =
+          _root_.MonoidAlgebra.single (1 : H) a • (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • y) := fun h y => by
+        rw [← mul_smul, ← mul_smul, _root_.MonoidAlgebra.single_mul_single, _root_.MonoidAlgebra.single_mul_single, one_mul, mul_one,
           mul_one, one_mul]
       simp only [hsm, hcomm, hc]
       rw [smul_mul_assoc, ← hs, Finset.smul_sum]
       refine Finset.sum_congr rfl fun h _ => ?_
-      rw [smul_single, smul_eq_mul]
+      rw [_root_.MonoidAlgebra.smul_single, smul_eq_mul]
 
 /-- `formLift c hc` sends `x` to `∑_h c(h⁻¹ x) h`. -/
 theorem formLift_apply [Fintype H] {A : Type} [CommRing A] {I : Type w} [AddCommGroup I]
     [Module (MonoidAlgebra A H) I] (c : I →+ A)
-    (hc : ∀ (a : A) (x : I), c (single (1 : H) a • x) = a * c x) (x : I) :
-    formLift c hc x = ∑ h : H, single h (c (single h⁻¹ (1 : A) • x)) := rfl
+    (hc : ∀ (a : A) (x : I), c (_root_.MonoidAlgebra.single (1 : H) a • x) = a * c x) (x : I) :
+    formLift c hc x = ∑ h : H, _root_.MonoidAlgebra.single h (c (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x)) := rfl
 
 /-- The coefficient of `1` in `∑_h c(h⁻¹ x) h` is `c(x)`. -/
 theorem coeff_one_formLift [Fintype H] {A : Type} [CommRing A] {I : Type w} [AddCommGroup I]
     [Module (MonoidAlgebra A H) I] (c : I →+ A)
-    (hc : ∀ (a : A) (x : I), c (single (1 : H) a • x) = a * c x) (x : I) :
+    (hc : ∀ (a : A) (x : I), c (_root_.MonoidAlgebra.single (1 : H) a • x) = a * c x) (x : I) :
     (formLift c hc x).coeff 1 = c x := by
   classical
   rw [formLift_apply, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
@@ -176,7 +178,7 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
   let b := Module.Free.chooseBasis A I
   let S := Module.Free.ChooseBasisIndex A I
   have hc : ∀ (s : S) (a : A) (x : I),
-      (b.coord s).toAddMonoidHom (single (1 : H) a • x) = a * (b.coord s).toAddMonoidHom x :=
+      (b.coord s).toAddMonoidHom (_root_.MonoidAlgebra.single (1 : H) a • x) = a * (b.coord s).toAddMonoidHom x :=
     fun s a x => by
       change b.coord s (a • x) = _
       rw [map_smul, smul_eq_mul]
@@ -184,7 +186,7 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
   let cs : S → (I →+ A) := fun s => (b.coord s).toAddMonoidHom
   have hcs : ∀ (s : S) (y : I), cs s y = b.repr y s := fun _ _ => rfl
   let σf : I → (S →₀ R) := fun x => Finsupp.onFinset
-    (Finset.univ.biUnion fun h : H => (b.repr (single h⁻¹ (1 : A) • x)).support)
+    (Finset.univ.biUnion fun h : H => (b.repr (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • x)).support)
     (fun s => formLift (cs s) (hc s) x) (by
       intro s hs
       by_contra hnot
@@ -192,7 +194,7 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
       rw [formLift_apply]
       refine Finset.sum_eq_zero fun h _ => ?_
       rw [hcs, Finsupp.notMem_support_iff.mp fun hm =>
-        hnot (Finset.mem_biUnion.2 ⟨h, Finset.mem_univ _, hm⟩), single_zero])
+        hnot (Finset.mem_biUnion.2 ⟨h, Finset.mem_univ _, hm⟩), _root_.MonoidAlgebra.single_zero])
   have hσf : ∀ x s, σf x s = formLift (cs s) (hc s) x := fun _ _ => Finsupp.onFinset_apply
   let σ : I →ₗ[R] (S →₀ R) :=
     { toFun := σf
@@ -207,7 +209,7 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
     intro x hx
     refine b.repr.injective (Finsupp.ext fun s => ?_)
     have := congrArg (fun f : S →₀ R => (f s).coeff 1) hx
-    simp only [Finsupp.zero_apply, coeff_zero] at this
+    simp only [Finsupp.zero_apply, _root_.MonoidAlgebra.coeff_zero] at this
     change (σf x s).coeff 1 = 0 at this
     rw [hσf, coeff_one_formLift, hcs] at this
     rw [this, map_zero, Finsupp.zero_apply]
@@ -215,3 +217,4 @@ theorem projective_of_injective_zmod [Finite H] [NeZero n] (I : Type w) [AddComm
   exact Module.Projective.of_split σ ρ hρ
 
 end MonoidAlgebra
+end Stacks

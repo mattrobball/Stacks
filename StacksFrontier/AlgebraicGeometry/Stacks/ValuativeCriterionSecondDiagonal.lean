@@ -100,9 +100,10 @@ goal.
 * [Stacks Project, Tag 0E8L](https://stacks.math.columbia.edu/tag/0E8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 /-- **A setoid category is thin.** All its morphisms are invertible, so it is a groupoid, and
 each of its endomorphism monoids is a subsingleton; `CategoryTheory.Groupoid.isThin_iff` turns
@@ -210,7 +211,7 @@ theorem isSeparated_relativeDiagonal_of_valuativeCriterionUniqueness (f : ùí≥ ‚
       (isAlgebraicSpace_yoneda B U.left.obj U.left.property _) _ hqsW
       (hslice U y hy F hF e (Space.toYonedaId B U.left.obj U.left.property F))
   have _ := isIso_relocalizeToYoneda_yonedaId B U.left.obj S U.left.property hS U.hom
-  have hsepS : Space.IsSeparated B S hS (OverShriek.relocalizeToYoneda U.hom F) := by
+  have hsepS : Space.IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) := by
     rw [‚Üê relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom F]
     refine (MorphismProperty.cancel_right_of_respectsIso (@Space.IsSeparated B S hS) _ _).2 ?_
     exact Space.isSeparated_relocalize B U.left.obj U.left.property hS U.hom hsepW
@@ -240,3 +241,4 @@ theorem isSeparated_relativeDiagonal_of_isSetoidCategory_dottedArrow (f : ùí≥ ‚
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

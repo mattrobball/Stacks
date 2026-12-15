@@ -98,42 +98,42 @@ variable {A : Type u} [CommRing A] {I : Ideal A}
 
 variable (A I) in
 /-- **The ideal of `Sₙ` in `Sₙ₊₁`**, on global sections of `Sₙ₊₁ = Spec (A / I ^ (n + 2))`. -/
-abbrev thickeningIdeal (n : ℕ) : Ideal Γ(adicThickening A I (n + 1), ⊤) :=
-  RingHom.ker (adicThickeningSucc A I n).appTop.hom
+abbrev thickeningIdeal (n : ℕ) : Ideal Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤) :=
+  RingHom.ker (AlgebraicGeometry.adicThickeningSucc A I n).appTop.hom
 
 variable (A I) in
 /-- The ideal of `Sₙ` in `Sₙ₊₁` is finitely generated, the ring of `Sₙ₊₁` being a quotient of
 the Noetherian ring `A`. -/
 theorem fg_thickeningIdeal [IsNoetherianRing A] (n : ℕ) : (thickeningIdeal A I n).FG := by
-  have : IsNoetherianRing Γ(adicThickening A I (n + 1), ⊤) :=
+  have : IsNoetherianRing Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤) :=
     isNoetherianRing_of_ringEquiv _
       (Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I ^ (n + 1 + 1)))).symm.commRingCatIsoToRingEquiv
   exact IsNoetherian.noetherian _
 
 variable (A I) in
 /-- A finite generating set of the ideal of `Sₙ` in `Sₙ₊₁`. -/
-def idealGenerators [IsNoetherianRing A] (n : ℕ) : Finset Γ(adicThickening A I (n + 1), ⊤) :=
+def idealGenerators [IsNoetherianRing A] (n : ℕ) : Finset Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤) :=
   (fg_thickeningIdeal A I n).choose
 
 /-- The chosen generators span the ideal of `Sₙ` in `Sₙ₊₁`. -/
 theorem span_idealGenerators [IsNoetherianRing A] (n : ℕ) :
-    Ideal.span (idealGenerators A I n : Set Γ(adicThickening A I (n + 1), ⊤)) =
+    Ideal.span (idealGenerators A I n : Set Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤)) =
       thickeningIdeal A I n :=
   (fg_thickeningIdeal A I n).choose_spec
 
 /-- Each chosen generator lies in the ideal of `Sₙ` in `Sₙ₊₁`. -/
 theorem mem_thickeningIdeal_of_mem_idealGenerators [IsNoetherianRing A] (n : ℕ)
-    (g : idealGenerators A I n) : (g : Γ(adicThickening A I (n + 1), ⊤)) ∈ thickeningIdeal A I n :=
+    (g : idealGenerators A I n) : (g : Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤)) ∈ thickeningIdeal A I n :=
   span_idealGenerators (A := A) (I := I) n ▸ Ideal.subset_span g.property
 
 variable {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 include hcart in
 /-- A function on `Sₙ₊₁` vanishing on `Sₙ` pulls back to a function on `Xₙ₊₁` vanishing on
 `Xₙ`, the square being commutative. -/
-theorem appTop_transition_eq_zero (n : ℕ) (g : Γ(adicThickening A I (n + 1), ⊤))
+theorem appTop_transition_eq_zero (n : ℕ) (g : Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤))
     (hg : g ∈ thickeningIdeal A I n) : (t n).appTop.hom ((q (n + 1)).appTop.hom g) = 0 := by
   have h := congrArg (fun f => f.appTop.hom g) (hcart n).w
   simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at h
@@ -191,7 +191,7 @@ theorem epi_idealGenerators [IsNoetherianRing A] (n : ℕ) :
   change _ ∈ Ideal.map _ (thickeningIdeal A I n) at hm
   rw [← span_idealGenerators n, Ideal.map_span] at hm
   have key : ∀ y : Γ(Xn (n + 1), U), y ∈ Ideal.span ((Stacks.AdicTower.baseAppLE q n U).hom ''
-      (idealGenerators A I n : Set Γ(adicThickening A I (n + 1), ⊤))) →
+      (idealGenerators A I n : Set Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤))) →
       ∃ m' ∈ Submodule.span Γ(Xn (n + 1), U) (Set.range fun g =>
         (show Γ(Stacks.AdicTower.transitionIdeal t n, U) from
           (idealGeneratorSections q t hcart n g).eval (op (U : (Xn (n + 1)).Opens)))),
@@ -227,7 +227,7 @@ theorem isZero_rightDerived_one_pullback_freeTwist {X₀ X : Scheme.{u}} (j : X�
     (h : IsZero (Hgroup X₀.ringCatSheaf ⊤ 1
       (tensorModules X₀ (Stacks.SectionRingGeometric.unitModule X₀)
         (tensorPowModule X₀ L₀ (d : ℤ))))) :
-    IsZero (((moduleGlobalSections X₀).rightDerived 1).obj ((Scheme.Modules.pullback j).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X₀).rightDerived 1).obj ((Scheme.Modules.pullback j).obj
       (tensorModules X (SheafOfModules.free (R := X.ringCatSheaf) κ)
         (tensorPowModule X L (d : ℤ))))) := by
   have h1 := Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.isZero_Hgroup_tensorModules_free X₀
@@ -238,11 +238,11 @@ theorem isZero_rightDerived_one_pullback_freeTwist {X₀ X : Scheme.{u}} (j : X�
       tensorModules X₀ (tensorModules X₀ (SheafOfModules.free (R := X₀.ringCatSheaf) κ)
         (Stacks.SectionRingGeometric.unitModule X₀)) (tensorPowModule X₀ L₀ (d : ℤ)) :=
     pullbackTensorModulesIso j _ _ ≪≫ tensorModulesMapIso X₀
-      (Scheme.Modules.pullbackFreeIso j κ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso j κ ≪≫
         (Stacks.TensorSheafSpellingIso.tensorModulesRightUnitor X₀ _).symm)
       (pullbackTensorPowModuleIso j L d ≪≫ tensorPowModuleIsoOfIso X₀ _ L₀ ψ d)
   exact (Stacks.Cohomology.Affine.isZero_rightDerived_evaluation_of_isZero_Hgroup
-    X₀.ringCatSheaf ⊤ 1 _ h1).of_iso (((moduleGlobalSections X₀).rightDerived 1).mapIso e)
+    X₀.ringCatSheaf ⊤ 1 _ h1).of_iso (((AlgebraicGeometry.moduleGlobalSections X₀).rightDerived 1).mapIso e)
 
 variable (L : ∀ n, (Xn n).Modules) (hL : ∀ n, Stacks.Ample.IsInvertibleModule (Xn n) (L n))
   (φ : ∀ n, (Scheme.Modules.pullback (t n)).obj (L (n + 1)) ≅ L n)
@@ -284,7 +284,7 @@ theorem exists_uniform_isZero_rightDerived_one_idealSheafTensor [IsNoetherianRin
   have : CompactSpace (Xn 0 : Type u) := QuasiCompact.compactSpace_of_compactSpace (q 0)
   have : AlgebraicGeometry.IsNoetherian (Xn 0) := ⟨⟩
   have : NoetherianSpace (Xn 0 : Type u) := AlgebraicGeometry.IsNoetherian.noetherianSpace
-  have : _root_.SheafOfModules.IsCoherent (Stacks.SectionRingGeometric.unitModule (Xn 0)) :=
+  have : Root.SheafOfModules.IsCoherent (Stacks.SectionRingGeometric.unitModule (Xn 0)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist (q 0)

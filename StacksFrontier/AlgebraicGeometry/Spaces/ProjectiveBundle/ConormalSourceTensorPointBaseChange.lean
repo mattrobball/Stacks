@@ -25,18 +25,20 @@ reading (through the monoidal tensor product and through the tensor product shea
   `zariskiReadingTensorIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 03LU is monoidal**, read on a represented space: the composition comparison
 `f^*g^* ≅ (g ∘ f)^*` intertwines Stacks 03EL for `f`, `g` and `g ∘ f`, after the Zariski
@@ -46,20 +48,20 @@ theorem zariskiReading_map_modulePullbackCompIso_hom_app_tensor {T' : BigFppfOve
     (f : (⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (g : Y ⟶ Z) (F G : Modules.{u, u} B S hS Z.obj Z.property) :
     @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T')
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T')
         ((modulePullback B S hS f).obj ((modulePullback B S hS g).obj (F ⊗ G))) _
         ((modulePullbackCompIso B S hS f g).hom.app (F ⊗ G)) ≫
       @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
         (modulePullbackTensorIso B S hS (f ≫ g) F G).hom =
       @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
         ((modulePullback B S hS f).map (modulePullbackTensorIso B S hS g F G).hom) ≫
       @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
         (modulePullbackTensorIso B S hS f _ _).hom ≫
       @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
         (MonoidalCategory.tensorHom
           (C := Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T'))
           ((modulePullbackCompIso B S hS f g).hom.app F)
@@ -74,10 +76,10 @@ theorem zariskiReading_map_modulePullbackCompIso_hom_app_tensor {T' : BigFppfOve
 presheaf through `monoidalTensorSheafTensorIso`. -/
 theorem zariskiReadingTensorObjIso_hom_naturality_sheafTensor (T' : BigFppfOver B S hS)
     {P P' Q Q' : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
-    (a : P ⟶ P') (b : Q ⟶ Q') (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
-    (hP' : P'.IsQuasicoherentOnSite) (hQ' : Q'.IsQuasicoherentOnSite) :
+    (a : P ⟶ P') (b : Q ⟶ Q') (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
+    (hP' : (SheafOfModules.IsQuasicoherentOnSite P')) (hQ' : (SheafOfModules.IsQuasicoherentOnSite Q')) :
     @CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-        Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
+        AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _
         (MonoidalCategory.tensorHom
           (C := Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')) a b) ≫
       (zariskiReadingTensorObjIso T' P' Q' hP' hQ').hom ≫
@@ -92,7 +94,7 @@ theorem zariskiReadingTensorObjIso_hom_naturality_sheafTensor (T' : BigFppfOver 
               (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf.property⟩).map
           (@CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-            Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _ a)).app
+            AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _ a)).app
           ((zariskiReadingFunctor T').obj Q) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
@@ -101,13 +103,13 @@ theorem zariskiReadingTensorObjIso_hom_naturality_sheafTensor (T' : BigFppfOver 
               ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf.property⟩).obj
           ((zariskiReadingFunctor T').obj P')).map
           (@CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-            Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _ b) :=
+            AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T') _ _ b) :=
   monoidalTensorSheafTensorIso_naturality _ _ _ _ _ _
     (zariskiReadingTensorObjIso_hom_naturality T' a b hP hQ hP' hQ')
 
 /-- The square `R'(d) ≫ Z'' = Z' ≫ F(a', b')` of a naturality of a tensor comparison `Z`, as a
 proposition. -/
-abbrev _root_.CategoryTheory.Functor.BifunctorNaturalitySquare {𝒜 ℬ : Type*} [Category 𝒜]
+abbrev _root_.Stacks.CategoryTheory.Functor.BifunctorNaturalitySquare {𝒜 ℬ : Type*} [Category 𝒜]
     [iℬ : Category ℬ] (R' : 𝒜 ⥤ ℬ) (F : ℬ ⥤ ℬ ⥤ ℬ) {E' E'' : 𝒜} {W₁ W₂ V₁ V₂ : ℬ} (d : E' ⟶ E'')
     (Z' : R'.obj E' ⟶ (F.obj W₁).obj W₂) (a' : W₁ ⟶ V₁) (b' : W₂ ⟶ V₂)
     (Z'' : R'.obj E'' ⟶ (F.obj V₁).obj V₂) : Prop :=
@@ -117,11 +119,11 @@ abbrev _root_.CategoryTheory.Functor.BifunctorNaturalitySquare {𝒜 ℬ : Type*
 `CategoryTheory.Functor.BifunctorNaturalitySquare` for the modules on the scheme. -/
 theorem zariskiReadingTensorObjIso_bifunctorNaturalitySquare (T' : BigFppfOver B S hS)
     {P P' Q Q' : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
-    (a : P ⟶ P') (b : Q ⟶ Q') (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
-    (hP' : P'.IsQuasicoherentOnSite) (hQ' : Q'.IsQuasicoherentOnSite) :
+    (a : P ⟶ P') (b : Q ⟶ Q') (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
+    (hP' : (SheafOfModules.IsQuasicoherentOnSite P')) (hQ' : (SheafOfModules.IsQuasicoherentOnSite Q')) :
     CategoryTheory.Functor.BifunctorNaturalitySquare
       (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (iℬ := Scheme.Modules.instCategory)
+      (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory)
       (zariskiReadingFunctor T')
       (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
@@ -146,7 +148,7 @@ theorem zariskiReadingTensorObjIso_bifunctorNaturalitySquare (T' : BigFppfOver B
   zariskiReadingTensorObjIso_hom_naturality_sheafTensor T' a b hP hQ hP' hQ'
 
 /-- A functor carries `u ≪≫ v ≪≫ w⁻¹` followed by `w` to `u ≪≫ v`. -/
-theorem _root_.CategoryTheory.Functor.mapIso_trans_symm_trans_mapIso_trans {𝒞 𝒟 : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.mapIso_trans_symm_trans_mapIso_trans {𝒞 𝒟 : Type*}
     [Category 𝒞] [Category 𝒟] (R : 𝒞 ⥤ 𝒟) {a b c d : 𝒞} {e : 𝒟} (u : a ≅ b) (v : b ≅ c)
     (w : d ≅ c) (Z : R.obj c ≅ e) :
     R.mapIso (u ≪≫ v ≪≫ w.symm) ≪≫ R.mapIso w ≪≫ Z = R.mapIso (u ≪≫ v) ≪≫ Z := by
@@ -160,8 +162,8 @@ tensor comparison `Stacks.SheafOfModules.pullbackTensorIso` followed by
 theorem zariskiReading_mapIso_modulePullbackTensorIso_trans {T : BigFppfOver B S hS}
     {Y : AlgebraicSpaces B S hS} (f : schemeSpace T ⟶ Y)
     (F G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G))) :
     (zariskiReadingFunctor T).mapIso (modulePullbackTensorIso B S hS f F G) ≪≫
         zariskiReadingTensorObjIso T _ _ hF hG =
       (zariskiReadingFunctor T).mapIso ((modulePullback B S hS f).mapIso
@@ -174,3 +176,4 @@ theorem zariskiReading_mapIso_modulePullbackTensorIso_trans {T : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

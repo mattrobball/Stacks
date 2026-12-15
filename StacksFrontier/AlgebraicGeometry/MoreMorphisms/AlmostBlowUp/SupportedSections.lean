@@ -32,14 +32,16 @@ the open complement, which is quasi-compact exactly when that complement is retr
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section restricts to zero on a smaller open exactly when all its germs there vanish. -/
-public lemma section_map_eq_zero_iff_germs {X : Scheme.{u}} (F : X.Modules)
+public lemma section_map_eq_zero_iff_germs {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (U W : X.Opens) (hWU : W ≤ U) (s : Γ(F, U)) :
     F.presheaf.map (homOfLE hWU).op s = 0 ↔
       ∀ (x : X) (hx : x ∈ W),
@@ -59,15 +61,15 @@ public lemma section_map_eq_zero_iff_germs {X : Scheme.{u}} (F : X.Modules)
 
 /-- A section is supported on a closed set exactly when it restricts to zero on the
 complement. -/
-public lemma supported_iff_restrict_eq_zero {X : Scheme.{u}} (Z : Set X)
+public lemma supported_iff_restrict_eq_zero {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X)
     (hZ : IsClosed Z) (F : X.Modules) (U : X.Opens) (s : Γ(F, U)) :
     s ∈ (Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) ↔
-      ((Scheme.Modules.restrictAdjunction
-        (Scheme.Opens.ι (X := X) ⟨Zᶜ, hZ.isOpen_compl⟩)).unit.app F).app U s = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
+        (AlgebraicGeometry.Scheme.Opens.ι (X := X) ⟨Zᶜ, hZ.isOpen_compl⟩)).unit.app F).app U s = 0 := by
   let V : X.Opens := ⟨Zᶜ, hZ.isOpen_compl⟩
   let j : V.toScheme ⟶ X := V.ι
   rw [Scheme.Modules.mem_supportedSectionsSubmodule_iff,
-    Scheme.Modules.restrictAdjunction_unit_app_app]
+    AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_app]
   let W : X.Opens := j ''ᵁ (j ⁻¹ᵁ U)
   have hW : W ≤ U := j.image_preimage_le U
   change (∀ (x : X) (hx : x ∈ U), x ∉ Z →
@@ -84,15 +86,15 @@ public lemma supported_iff_restrict_eq_zero {X : Scheme.{u}} (Z : Set X)
     fun hs x hxU hxZ ↦ hs x ((hWmem x).2 ⟨hxU, hxZ⟩)⟩
 
 /-- The ideal sheaf of sections of the structure sheaf supported on `Z`. -/
-public noncomputable def supportedSectionsIdeal {X : Scheme.{u}} (Z : Set X) :
+public noncomputable def supportedSectionsIdeal {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) :
     X.IdealSheafData :=
-  Scheme.IdealSheafData.ofIdeals fun U ↦
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals fun U ↦
     (Scheme.Modules.supportedSectionsSubmodule Z
       (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op U.val)
 
 /-- On an affine open, the ideal of supported sections is exactly the ideal of
 sections whose germs vanish away from `Z`. -/
-public theorem supportedSectionsIdeal_ideal {X : Scheme.{u}} (Z : Set X)
+public theorem supportedSectionsIdeal_ideal {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X)
     (hZ : IsClosed Z) (hZc : IsRetrocompact Zᶜ) (U : X.affineOpens) :
     (supportedSectionsIdeal Z).ideal U =
       (Scheme.Modules.supportedSectionsSubmodule Z
@@ -100,7 +102,7 @@ public theorem supportedSectionsIdeal_ideal {X : Scheme.{u}} (Z : Set X)
   classical
   let V : X.Opens := ⟨Zᶜ, hZ.isOpen_compl⟩
   let j : V.toScheme ⟶ X := V.ι
-  have : QuasiCompact j := quasiCompact_iff_isSpectralMap.mpr (by
+  have : AlgebraicGeometry.QuasiCompact j := AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr (by
     change IsSpectralMap (Subtype.val : V → X)
     exact (IsRetrocompact_iff_isSpectralMap_subtypeVal).mp hZc)
   let N := Scheme.Modules.supportedSectionsSubmodule Z
@@ -109,14 +111,15 @@ public theorem supportedSectionsIdeal_ideal {X : Scheme.{u}} (Z : Set X)
       RingHom.ker (j.app U.val).hom := by
     ext s
     exact supported_iff_restrict_eq_zero Z hZ (SheafOfModules.unit X.ringCatSheaf) U.val s
-  change (Scheme.IdealSheafData.ofIdeals
+  change (AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals
       (fun U : X.affineOpens => N.toSubmodule.obj (op U.val))).ideal U =
         N.toSubmodule.obj (op U.val)
   rw [funext hN]
   change j.ker.ideal U = N.toSubmodule.obj (op U.val)
-  rw [Scheme.Hom.ker_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
   exact (hN U).symm
 
 add_to_stacks 0EV6 "almost_blow_up_square" AlgebraicGeometry.supportedSectionsIdeal_ideal
 
 end AlgebraicGeometry
+end Stacks

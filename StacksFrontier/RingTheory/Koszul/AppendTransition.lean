@@ -58,11 +58,12 @@ being reassembled by `Koszul.append_zero_add_zero_append`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -272,3 +273,4 @@ theorem powAppendFromTensor_powTensorTransition_apply (x : (powAlgebra (Fin.appe
 end TensorTransition
 
 end Koszul
+end Stacks

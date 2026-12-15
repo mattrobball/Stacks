@@ -40,7 +40,7 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 section Hom
 
 variable (β : pullbackRingSheaf J Φ O ⟶ pullbackRingSheaf J Φ' O)
-  (hβ : (sheafCompose J (forget RingCat.{ww})).map β = e.app (Sheaf.ringSheaf O))
+  (hβ : (sheafCompose J (forget RingCat.{ww})).map β = e.app (CategoryTheory.Sheaf.ringSheaf O))
   (G : SheafOfModules.{ww'} O)
 
 include hβ
@@ -58,7 +58,7 @@ isomorphism of functors between `pullbackModuleFunctor J Φ O ⋙ restrictScalar
 `pullbackModuleFunctor J Φ'' O ⋙ restrictScalars b`. -/
 noncomputable def pullbackModuleRestrictScalarsIsoOfNatIso {R : Sheaf J RingCat.{ww}}
     (ε : Φ ≅ Φ'') (β : pullbackRingSheaf J Φ O ⟶ pullbackRingSheaf J Φ'' O)
-    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (Sheaf.ringSheaf O))
+    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (CategoryTheory.Sheaf.ringSheaf O))
     (a : R ⟶ pullbackRingSheaf J Φ O) (b : R ⟶ pullbackRingSheaf J Φ'' O) (h : a ≫ β = b) :
     pullbackModuleFunctor J Φ O ⋙ SheafOfModules.restrictScalars a ≅
       pullbackModuleFunctor J Φ'' O ⋙ SheafOfModules.restrictScalars b :=
@@ -79,7 +79,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v'' u'' w''
 
-variable {X : RingedSite.{u, v, w}} {Z : RingedSite.{u'', v'', w''}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

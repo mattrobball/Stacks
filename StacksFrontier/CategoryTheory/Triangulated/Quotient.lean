@@ -137,6 +137,7 @@ statements about the class attached to `P` and about saturation are phrased thro
   and the characterisations of the objects killed by a quotient functor are [Stacks, Tag 05R8].
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' v'' v₁ v₂ u u' u'' u₁ u₂
@@ -146,10 +147,11 @@ universe v v' v'' v₁ v₂ u u' u'' u₁ u₂
 section Saturated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] (P : CategoryTheory.ObjectProperty C)
 
 /-- A property `P` of the objects of a category with zero morphisms is *saturated* if whenever
 a biproduct `X ⊞ Y` is isomorphic to an object satisfying `P`, then both `X` and `Y` are
@@ -168,13 +170,13 @@ public class IsSaturated : Prop where
 /-- A property of objects that is stable under retracts is saturated: a direct summand of an
 object is a retract of it, and a property stable under retracts is closed under isomorphisms,
 so that it coincides with its isomorphism closure. -/
-public lemma IsSaturated.of_isStableUnderRetracts [P.IsStableUnderRetracts] : P.IsSaturated where
+public lemma IsSaturated.of_isStableUnderRetracts [P.IsStableUnderRetracts] : (CategoryTheory.ObjectProperty.IsSaturated P) where
   isoClosure_of_biprod_left h := by
     rw [P.isoClosure_eq_self] at h ⊢
-    exact IsStableUnderRetracts.of_biprod_left P h
+    exact CategoryTheory.ObjectProperty.IsStableUnderRetracts.of_biprod_left P h
   isoClosure_of_biprod_right h := by
     rw [P.isoClosure_eq_self] at h ⊢
-    exact IsStableUnderRetracts.of_biprod_right P h
+    exact CategoryTheory.ObjectProperty.IsStableUnderRetracts.of_biprod_right P h
 
 end CategoryTheory.ObjectProperty
 
@@ -184,7 +186,7 @@ end Saturated
 
 section Retracts
 
-open CategoryTheory Limits ObjectProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits ObjectProperty
 
 variable {C : Type u} [Category.{v} C]
 
@@ -199,7 +201,7 @@ namespace CategoryTheory.ObjectProperty
 /-- A property of objects whose isomorphism closure is stable under retracts is saturated in
 the sense of [Stacks, Tag 05RB], a direct summand of an object being a retract of it. -/
 theorem isSaturated_of_isStableUnderRetracts_isoClosure [HasZeroMorphisms C]
-    (P : ObjectProperty C) [P.isoClosure.IsStableUnderRetracts] : P.IsSaturated where
+    (P : ObjectProperty C) [P.isoClosure.IsStableUnderRetracts] : (CategoryTheory.ObjectProperty.IsSaturated P) where
   isoClosure_of_biprod_left := IsStableUnderRetracts.of_biprod_left _
   isoClosure_of_biprod_right := IsStableUnderRetracts.of_biprod_right _
 
@@ -211,7 +213,7 @@ retract `F (X⟦n⟧)` of `F (Y⟦n⟧)` for every `n : ℤ`, by applying `shift
 private theorem isStableUnderRetracts_homologicalKernel {A : Type u'} [Category.{v'} A]
     [HasShift C ℤ] [HasZeroMorphisms A] (F : C ⥤ A) :
     F.homologicalKernel.IsStableUnderRetracts where
-  of_retract h hY n := (hY n).of_retract (h.map (shiftFunctor C n ⋙ F))
+  of_retract h hY n := (Limits.IsZero.of_retract (hY n) (h.map (shiftFunctor C n ⋙ F)))
 
 end Retracts
 
@@ -219,7 +221,7 @@ end Retracts
 
 section Model
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]
 
@@ -251,7 +253,7 @@ end Model
 
 section KernelExact
 
-open CategoryTheory Limits Pretriangulated ObjectProperty ZeroObject
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated ObjectProperty ZeroObject
 
 section
 
@@ -316,6 +318,7 @@ end
 attribute [local instance] isTriangulated_isZero
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -331,7 +334,7 @@ category, by `CategoryTheory.ObjectProperty.instIsTriangulatedFullSubcategory`. 
 @[stacks 05RC, sga "4½ Etat_0 2.2" "thickness"]
 theorem isTriangulated_and_isSaturated_kernel (F : C ⥤ D) [F.CommShift ℤ]
     [F.IsTriangulated] :
-    F.kernel.IsTriangulated ∧ F.kernel.IsSaturated :=
+    F.kernel.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated F.kernel) :=
   ⟨inferInstance, isSaturated_of_isStableUnderRetracts_isoClosure _⟩
 
 /-- **Definition 05RF (1).** The kernel `Ker(F)` of an exact functor `F : C ⥤ D` of
@@ -342,7 +345,7 @@ pre-triangulated categories is the strictly full saturated (pre-)triangulated su
 subcategory of objects with F(X) = 0 (Mathlib's Functor.kernel; see 05RC)"]
 theorem kernel_isStacksKernel (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] :
     (∀ X, F.kernel X ↔ IsZero (F.obj X)) ∧ F.kernel.IsClosedUnderIsomorphisms ∧
-      F.kernel.IsTriangulated ∧ F.kernel.IsSaturated :=
+      F.kernel.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated F.kernel) :=
   ⟨fun _ ↦ Iff.rfl, inferInstance, isTriangulated_and_isSaturated_kernel F⟩
 
 end CategoryTheory.Functor
@@ -353,9 +356,10 @@ end KernelExact
 
 section KernelHomological
 
-open CategoryTheory Limits Pretriangulated ObjectProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated ObjectProperty
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {A : Type u'} [Category.{v} C] [Category.{v'} A]
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -369,7 +373,7 @@ subcategory as soon as `C` is a triangulated category, by
 `CategoryTheory.ObjectProperty.instIsTriangulatedFullSubcategory`. -/
 @[stacks 05RD, sga "4½ Etat_0 2.4.1" "thickness"]
 theorem isTriangulated_and_isSaturated_homologicalKernel (H : C ⥤ A) [H.IsHomological] :
-    H.homologicalKernel.IsTriangulated ∧ H.homologicalKernel.IsSaturated :=
+    H.homologicalKernel.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated H.homologicalKernel) :=
   have := isStableUnderRetracts_homologicalKernel H
   ⟨inferInstance, IsSaturated.of_isStableUnderRetracts _⟩
 
@@ -382,7 +386,7 @@ subcategory of objects with H(X[n]) = 0 for all n (Mathlib's Functor.homological
 theorem homologicalKernel_isStacksKernel (H : C ⥤ A) [H.IsHomological] :
     (∀ X, H.homologicalKernel X ↔ ∀ n : ℤ, IsZero (H.obj (X⟦n⟧))) ∧
       H.homologicalKernel.IsClosedUnderIsomorphisms ∧
-      H.homologicalKernel.IsTriangulated ∧ H.homologicalKernel.IsSaturated :=
+      H.homologicalKernel.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated H.homologicalKernel) :=
   ⟨fun _ ↦ Iff.rfl, inferInstance, isTriangulated_and_isSaturated_homologicalKernel H⟩
 
 end CategoryTheory.Functor
@@ -393,9 +397,10 @@ end KernelHomological
 
 section KernelsAgree
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [HasShift C ℤ] [HasShift D ℤ]
@@ -427,7 +432,7 @@ end KernelsAgree
 
 section Attached
 
-open CategoryTheory Category Limits Preadditive Pretriangulated Triangulated ZeroObject
+open CategoryTheory _root_.CategoryTheory Category _root_.CategoryTheory.Limits Preadditive Pretriangulated _root_.CategoryTheory.Triangulated ZeroObject
 
 section
 
@@ -508,9 +513,10 @@ end Attached
 
 section AttachedMain
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
@@ -527,7 +533,7 @@ theorem hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
     (hS : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), S f ↔ ∃ (Z : C) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang C ∧ P.isoClosure Z) :
     (S.HasLeftCalculusOfFractions ∧ S.HasRightCalculusOfFractions ∧
-      S.IsCompatibleWithTriangulation) ∧ (S.IsSaturated ↔ P.IsSaturated) := by
+      S.IsCompatibleWithTriangulation) ∧ ((CategoryTheory.MorphismProperty.IsSaturated S) ↔ (CategoryTheory.ObjectProperty.IsSaturated P)) := by
   have hSW : S = P.trW := by
     ext X Y f
     rw [hS f, ← P.trW_isoClosure]
@@ -560,9 +566,10 @@ end AttachedMain
 
 section QuotientCategory
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -591,7 +598,7 @@ end QuotientCategory
 
 section QuotientKernel
 
-open CategoryTheory Limits Pretriangulated ObjectProperty ZeroObject
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated ObjectProperty ZeroObject
 
 section
 
@@ -645,15 +652,15 @@ theorem kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel
     (P : ObjectProperty C) [P.IsTriangulated] (L : C ⥤ D) [L.IsLocalization P.trW] :
     (∀ Z : C, L.kernel Z ↔ ∃ Z' : C, P.isoClosure (Z ⊞ Z')) ∧
       IsLeast {P' : ObjectProperty C | P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧
-        P'.IsSaturated ∧ P ≤ P'} L.kernel := by
+        (CategoryTheory.ObjectProperty.IsSaturated P') ∧ P ≤ P'} L.kernel := by
   obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_kernel P.trW.Q
   have hP : P ≤ P.trW.Q.kernel := le_kernel P P.trW.Q
   have hker : L.kernel = P.trW.Q.kernel := kernel_eq_of_isLocalization P.trW L P.trW.Q
   have := isClosedUnderIsomorphisms_kernel L
   have htriL : L.kernel.IsTriangulated := by rw [hker]; exact htri
-  have hsatL : L.kernel.IsSaturated := by rw [hker]; exact hsat
+  have hsatL : (CategoryTheory.ObjectProperty.IsSaturated L.kernel) := by rw [hker]; exact hsat
   have hle : P ≤ L.kernel := by rw [hker]; exact hP
-  have key : ∀ (P' : ObjectProperty C) [P'.IsClosedUnderIsomorphisms] [P'.IsSaturated],
+  have key : ∀ (P' : ObjectProperty C) [P'.IsClosedUnderIsomorphisms] [(CategoryTheory.ObjectProperty.IsSaturated P')],
       P ≤ P' → ∀ Z : C, (∃ Z' : C, P.isoClosure (Z ⊞ Z')) → P' Z :=
     fun P' _ _ hP' Z ⟨_, hZ'⟩ => P'.isoClosure_eq_self.le _
       (IsSaturated.isoClosure_of_biprod_left (monotone_isoClosure hP' _ hZ'))
@@ -672,7 +679,7 @@ end QuotientKernel
 
 section Correspondence
 
-open CategoryTheory Limits Pretriangulated MorphismProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated _root_.CategoryTheory.MorphismProperty
 
 section
 
@@ -705,7 +712,7 @@ multiplicative system `S` compatible with the triangulated structure is the satu
 `Ŝ = S.invertedClosure` of `S`, i.e. the class of morphisms inverted by `L`. -/
 private theorem trW_kernel_eq_invertedClosure (S : MorphismProperty C)
     [S.HasLeftCalculusOfFractions] [S.IsCompatibleWithTriangulation] (L : C ⥤ D)
-    [L.IsLocalization S] : L.kernel.trW = S.invertedClosure := by
+    [L.IsLocalization S] : L.kernel.trW = (CategoryTheory.MorphismProperty.invertedClosure S) := by
   rw [kernel_eq_of_isLocalization S L S.Q]
   ext X Y f
   rw [trW_kernel_iff_isIso_map S.Q f]
@@ -714,6 +721,7 @@ private theorem trW_kernel_eq_invertedClosure (S : MorphismProperty C)
 end
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -738,8 +746,8 @@ theorem isLeast_trW_kernel_and_kernel_eq_self :
     (∀ (S : MorphismProperty C) [S.HasLeftCalculusOfFractions]
         [S.HasRightCalculusOfFractions] [S.IsCompatibleWithTriangulation]
         (L : C ⥤ D) [L.IsLocalization S],
-      IsLeast {S' : MorphismProperty C | S'.IsSaturated ∧ S ≤ S'} L.kernel.trW) ∧
-    (∀ (P : ObjectProperty C) [P.IsTriangulated] [P.IsClosedUnderIsomorphisms] [P.IsSaturated]
+      IsLeast {S' : MorphismProperty C | (CategoryTheory.MorphismProperty.IsSaturated S') ∧ S ≤ S'} L.kernel.trW) ∧
+    (∀ (P : ObjectProperty C) [P.IsTriangulated] [P.IsClosedUnderIsomorphisms] [(CategoryTheory.ObjectProperty.IsSaturated P)]
         (L : C ⥤ D) [L.IsLocalization P.trW],
       L.kernel = P) := by
   refine ⟨fun S _ _ _ L _ ↦ ?_, fun P _ _ _ L _ ↦ ?_⟩
@@ -787,27 +795,27 @@ theorem isLeast_trW_kernel_and_isLeast_kernel_and_orderIso :
     (∀ (S : MorphismProperty C) [S.HasLeftCalculusOfFractions]
         [S.HasRightCalculusOfFractions] [S.IsCompatibleWithTriangulation]
         (L : C ⥤ D) [L.IsLocalization S],
-      IsLeast {S' : MorphismProperty C | S'.IsSaturated ∧ S ≤ S'} L.kernel.trW) ∧
+      IsLeast {S' : MorphismProperty C | (CategoryTheory.MorphismProperty.IsSaturated S') ∧ S ≤ S'} L.kernel.trW) ∧
     (∀ (P : ObjectProperty C) [P.IsTriangulated] (L : C ⥤ D) [L.IsLocalization P.trW],
       IsLeast {P' : ObjectProperty C | P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧
-        P'.IsSaturated ∧ P ≤ P'} L.kernel) ∧
-    ∃ e : {S : MorphismProperty C // S.IsSaturated ∧ S.IsCompatibleWithTriangulation} ≃o
-        {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧ P.IsSaturated},
+        (CategoryTheory.ObjectProperty.IsSaturated P') ∧ P ≤ P'} L.kernel) ∧
+    ∃ e : {S : MorphismProperty C // (CategoryTheory.MorphismProperty.IsSaturated S) ∧ S.IsCompatibleWithTriangulation} ≃o
+        {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated P)},
       (∀ S, (e S).val = S.val.Q.kernel) ∧ ∀ P, (e.symm P).val = P.val.trW := by
   refine ⟨(isLeast_trW_kernel_and_kernel_eq_self (D := D)).1,
     fun P _ L _ ↦ (kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel P L).2, ?_⟩
   let φ : {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧
-      P.IsSaturated} → {S : MorphismProperty C // S.IsSaturated ∧
+      (CategoryTheory.ObjectProperty.IsSaturated P)} → {S : MorphismProperty C // (CategoryTheory.MorphismProperty.IsSaturated S) ∧
       S.IsCompatibleWithTriangulation} := fun P ↦
     ⟨P.val.trW, by
       have := P.property.1; have := P.property.2.1
       exact ⟨((hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff P.val
           P.val.trW (fun _ _ f ↦ by
-            rw [← P.val.trW_isoClosure, trW_iff]; simp only [exists_prop])).2).2
+            rw [← P.val.trW_isoClosure, CategoryTheory.ObjectProperty.trW_iff]; simp only [exists_prop])).2).2
           P.property.2.2, inferInstance⟩⟩
-  let ψ : {S : MorphismProperty C // S.IsSaturated ∧ S.IsCompatibleWithTriangulation} →
+  let ψ : {S : MorphismProperty C // (CategoryTheory.MorphismProperty.IsSaturated S) ∧ S.IsCompatibleWithTriangulation} →
       {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧
-      P.IsSaturated} := fun S ↦
+      (CategoryTheory.ObjectProperty.IsSaturated P)} := fun S ↦
     ⟨S.val.Q.kernel, by
       have := S.property.1.hasLeftCalculusOfFractions; have := S.property.2
       obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_kernel S.val.Q
@@ -829,7 +837,7 @@ theorem isLeast_trW_kernel_and_isLeast_kernel_and_orderIso :
       map_rel_iff' := fun {P P'} ↦ by
         have := P.property.1; have := P.property.2.1; have := P'.property.1; have := P'.property.2.1
         change P.val.trW ≤ P'.val.trW ↔ P.val ≤ P'.val
-        refine ⟨fun h X hX ↦ ?_, fun h ↦ trW_monotone h⟩
+        refine ⟨fun h X hX ↦ ?_, fun h ↦ CategoryTheory.ObjectProperty.trW_monotone h⟩
         exact (trW_zero_iff P'.val X).1 (h (0 : X ⟶ 0) ((trW_zero_iff P.val X).2 hX)) },
     fun _ ↦ rfl, fun _ ↦ rfl⟩
 
@@ -841,7 +849,7 @@ end Correspondence
 
 section Quasi
 
-open CategoryTheory Limits Pretriangulated ObjectProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated ObjectProperty
 
 section
 
@@ -892,13 +900,14 @@ private theorem isInvertedBy_of_homologicalKernel_trW (H : C ⥤ A) [H.IsHomolog
 lies in `Ker(H)` is, by the membership criterion, the class of morphisms `f` with all `Hⁱ(f)`
 isomorphisms, which is a saturated multiplicative system by [Stacks, Tag 05R5]. -/
 private theorem isSaturated_homologicalKernel_trW (H : C ⥤ A) [H.IsHomological] :
-    H.homologicalKernel.trW.IsSaturated :=
+    (CategoryTheory.MorphismProperty.IsSaturated H.homologicalKernel.trW) :=
   (CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation H
     H.homologicalKernel.trW fun _ _ f => homologicalKernel_trW_iff_isIso_map H f).1
 
 end
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {A : Type u'} {D : Type u''} [Category.{v} C] [Category.{v'} A]
   [Category.{v''} D] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
@@ -919,8 +928,8 @@ theorem isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
     (H : C ⥤ A) [H.IsHomological] (L : C ⥤ D)
     [L.IsLocalization H.homologicalKernel.trW] :
     (H.homologicalKernel.IsClosedUnderIsomorphisms ∧ H.homologicalKernel.IsTriangulated ∧
-        H.homologicalKernel.IsSaturated) ∧
-      (H.homologicalKernel.trW.IsSaturated ∧
+        (CategoryTheory.ObjectProperty.IsSaturated H.homologicalKernel)) ∧
+      ((CategoryTheory.MorphismProperty.IsSaturated H.homologicalKernel.trW) ∧
           H.homologicalKernel.trW.IsCompatibleWithTriangulation ∧
           ∀ ⦃X Y : C⦄ (f : X ⟶ Y),
             H.homologicalKernel.trW f ↔ ∀ i : ℤ, IsIso (H.map (f⟦i⟧'))) ∧
@@ -944,8 +953,8 @@ section
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.Triangulated CategoryTheory.Pretriangulated
-  CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Triangulated CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Limits
 
 namespace StacksBoundedSubcategories
 
@@ -1188,7 +1197,7 @@ section
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.Triangulated CategoryTheory.Pretriangulated Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Triangulated CategoryTheory.Pretriangulated _root_.CategoryTheory.Limits
 
 namespace VerdierQuotientUniversalProperty
 
@@ -1366,3 +1375,4 @@ end VerdierQuotientUniversalProperty
 end
 
 end
+end Stacks

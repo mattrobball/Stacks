@@ -51,11 +51,13 @@ quasi-isomorphism (`Stacks.MayerVietoris.CanonicalMapOfComplexes.quasiIso_cSquar
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
 -- `AlgebraicGeometry.EssImageIffAffineAlmostBlowUpFamilyBigH`
 -- (`StacksFrontier/AlgebraicGeometry/EtaleCohomology/AlmostBlowUp/
@@ -64,7 +66,7 @@ namespace AlgebraicGeometry.BigHOver
 -- `Stacks.MayerVietoris.CanonicalMapOfComplexes.derivedCSquareData`.
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sheafification of abelian sheaves in the module universe
 
@@ -168,3 +170,4 @@ theorem essImage_singleFunctor_perfectionModule
   · exact quasiIso_cSquare_perfectionModule_of_twoGenerator p hSp sq h Rs
 
 end AlgebraicGeometry.BigHOver
+end Stacks

@@ -78,15 +78,17 @@ sub-2-category.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Q U V W : BigFppfOver B S hS} {p : Q ⟶ U} {q : Q ⟶ V} {a : U ⟶ W} {b : V ⟶ W}
 
 /-- The natural isomorphism filling the square of slices attached to a commuting square of the
@@ -109,7 +111,7 @@ theorem overMapSquareIso_hom_app_isHomLift (hcomm : p ≫ a = q ≫ b) (c : Over
 /-- The 2-commutative square of represented categories fibred in groupoids attached to a
 commuting square of the big fppf category of `S`. -/
 def schemeFibredCategorySquare (hcomm : p ≫ a = q ≫ b) :
-    Bicategory.TwoCommSq (schemeFibredCategoryMap B S hS a) (schemeFibredCategoryMap B S hS b)
+    CategoryTheory.Bicategory.TwoCommSq (schemeFibredCategoryMap B S hS a) (schemeFibredCategoryMap B S hS b)
     where
   pt := schemeFibredCategory B S hS Q
   fst := schemeFibredCategoryMap B S hS p
@@ -121,21 +123,21 @@ def schemeFibredCategorySquare (hcomm : p ≫ a = q ≫ b) :
 /-- **A fibre product square of the site gives a 2-fibre product square of the represented
 categories fibred in groupoids.** -/
 noncomputable def isTwoFibreProduct_schemeFibredCategorySquare (h : IsPullback p q a b) :
-    Bicategory.IsTwoFibreProduct (schemeFibredCategorySquare B S hS h.w) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (schemeFibredCategorySquare B S hS h.w) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeFibredCategoryMap B S hS a) (schemeFibredCategoryMap B S hS b))
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeFibredCategoryMap B S hS a) (schemeFibredCategoryMap B S hS b)
       (schemeFibredCategorySquare B S hS h.w))
     (by
-      change (TwoFibreProductOver.slicePullback h).IsEquivalence
+      change (CategoryTheory.TwoFibreProductOver.slicePullback h).IsEquivalence
       infer_instance)
 
 /-- The 2-commutative square of algebraic stacks attached to a commuting square of the big fppf
 category of `S`. -/
 def schemeStackSquare (hcomm : p ≫ a = q ≫ b) :
-    Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS a) (schemeStackMap.{u, w} B S hS b) where
+    CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS a) (schemeStackMap.{u, w} B S hS b) where
   pt := schemeStack.{u, w} B S hS Q
   fst := schemeStackMap.{u, w} B S hS p
   snd := schemeStackMap.{u, w} B S hS q
@@ -145,25 +147,26 @@ def schemeStackSquare (hcomm : p ≫ a = q ≫ b) :
 /-- **A fibre product square of the site gives a 2-fibre product square of the represented
 algebraic stacks.** -/
 noncomputable def isTwoFibreProduct_schemeStackSquare (h : IsPullback p q a b) :
-    Bicategory.IsTwoFibreProduct (schemeStackSquare.{u, w} B S hS h.w) :=
-  Bicategory.isTwoFibreProduct_of_underlying
+    CategoryTheory.Bicategory.IsTwoFibreProduct (schemeStackSquare.{u, w} B S hS h.w) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (isTwoFibreProduct_schemeFibredCategorySquare B S hS h)
 
 /-- **A fibre product square of the site gives a 2-fibre product square of the represented
 categories fibred in groupoids, in the sense of Stacks 003Q**: a final object of the 2-category of
 2-commutative diagrams, with the uniqueness of the 2-isomorphism of Stacks 003P (2). -/
 noncomputable def isFinalTwoCommSq_schemeFibredCategorySquare (h : IsPullback p q a b) :
-    Bicategory.IsFinalTwoCommSq (schemeFibredCategorySquare B S hS h.w) :=
-  CatFiberedInGroupoids.isFinalTwoCommSq_of_isTwoFibreProduct.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsFinalTwoCommSq (schemeFibredCategorySquare B S hS h.w) :=
+  CategoryTheory.CatFiberedInGroupoids.isFinalTwoCommSq_of_isTwoFibreProduct.{u, u, u + 1, u + 1}
     (isTwoFibreProduct_schemeFibredCategorySquare B S hS h)
 
 /-- **A fibre product square of the site gives a 2-fibre product square of the represented
 algebraic stacks, in the sense of Stacks 003Q.** -/
 noncomputable def isFinalTwoCommSq_schemeStackSquare (h : IsPullback p q a b) :
-    Bicategory.IsFinalTwoCommSq (schemeStackSquare.{u, w} B S hS h.w) :=
-  Bicategory.isFinalTwoCommSq_of_underlying
+    CategoryTheory.Bicategory.IsFinalTwoCommSq (schemeStackSquare.{u, w} B S hS h.w) :=
+  CategoryTheory.Bicategory.isFinalTwoCommSq_of_underlying
     (isFinalTwoCommSq_schemeFibredCategorySquare B S hS h)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

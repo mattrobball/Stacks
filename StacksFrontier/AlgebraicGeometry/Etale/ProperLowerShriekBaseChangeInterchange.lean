@@ -49,13 +49,15 @@ and write `γ_A, γ_B, γ_C, γ_D` for the maps of [Stacks, Tag 0F7B] of the fou
 * [Stacks Project, Tag 003F](https://stacks.math.columbia.edu/tag/003F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.DerivedBaseChange
 
@@ -95,22 +97,22 @@ theorem properBaseChangeMap_interchange
     (g'' : Y'' ⟶ Z'') (g' : Y' ⟶ Z') (g : Y ⟶ Z)
     (wA : k' ≫ f' = f'' ≫ l') (wB : k ≫ f = f' ≫ l)
     (wC : l' ≫ g' = g'' ≫ m') (wD : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f'')] [IsProper (B.inclusion.map f')]
-    [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g'')] [IsProper (B.inclusion.map g')]
-    [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k')] [LocallyQuasiFinite (B.inclusion.map k')]
-    [LocallyOfFiniteType (B.inclusion.map k')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l')] [LocallyQuasiFinite (B.inclusion.map l')]
-    [LocallyOfFiniteType (B.inclusion.map l')]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m')] [LocallyQuasiFinite (B.inclusion.map m')]
-    [LocallyOfFiniteType (B.inclusion.map m')]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f'')] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g'')] [AlgebraicGeometry.IsProper (B.inclusion.map g')]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X'' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
@@ -208,22 +210,22 @@ theorem properBaseChangeMap_rectangle_interchange
     (g'' : Y'' ⟶ Z'') (g' : Y' ⟶ Z') (g : Y ⟶ Z)
     (wA : k' ≫ f' = f'' ≫ l') (wB : k ≫ f = f' ≫ l)
     (wC : l' ≫ g' = g'' ≫ m') (wD : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f'')] [IsProper (B.inclusion.map f')]
-    [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g'')] [IsProper (B.inclusion.map g')]
-    [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k')] [LocallyQuasiFinite (B.inclusion.map k')]
-    [LocallyOfFiniteType (B.inclusion.map k')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l')] [LocallyQuasiFinite (B.inclusion.map l')]
-    [LocallyOfFiniteType (B.inclusion.map l')]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m')] [LocallyQuasiFinite (B.inclusion.map m')]
-    [LocallyOfFiniteType (B.inclusion.map m')]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f'')] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g'')] [AlgebraicGeometry.IsProper (B.inclusion.map g')]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X'' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
@@ -316,17 +318,17 @@ theorem properBaseChangeMap_rectangle_interchange
               αF αG αP (Functor.mapHomotopyCategoryCompIso
                 (etalePushforwardModCompIso B Λ f g) (ComplexShape.up ℤ)))).app
         ((etaleModuleLift B Λ (fShriekFunctor.{u, u} B k')).mapDerivedCategory.obj K) =
-    (Functor.whiskerLeft RG'' (Functor.mapDerivedCategoryCompIsoOfCompIso
+    (Functor.whiskerLeft RG'' (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
             (etaleModuleLiftFShriekCompIso B Λ m' m (m' ≫ m) rfl)).hom ≫
           properBaseChangeMap B Λ (l' ≫ l) g'' g (m' ≫ m) (rectangle_comm_horizontal B wC wD)
             RG'' αG'' RG αG ≫
-          Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso
+          Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
             (etaleModuleLiftFShriekCompIso B Λ l' l (l' ≫ l) rfl)).inv RG).app (RF''.obj K) ≫
-      RG.map ((Functor.whiskerLeft RF'' (Functor.mapDerivedCategoryCompIsoOfCompIso
+      RG.map ((Functor.whiskerLeft RF'' (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
             (etaleModuleLiftFShriekCompIso B Λ l' l (l' ≫ l) rfl)).hom ≫
           properBaseChangeMap B Λ (k' ≫ k) f'' f (l' ≫ l) (rectangle_comm_horizontal B wA wB)
             RF'' αF'' RF αF ≫
-          Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso
+          Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
             (etaleModuleLiftFShriekCompIso B Λ k' k (k' ≫ k) rfl)).inv RF).app K) := by
   rw [properBaseChangeMap_rectangle_eq_comp B Λ k' f'' f' l' g'' g' m' wA wC RF'' αF'' RF' αF'
       RG'' αG'' RG' αG' RP'' αP'' RP' αP',
@@ -337,10 +339,10 @@ theorem properBaseChangeMap_rectangle_interchange
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
     Category.assoc, Iso.hom_inv_id_app_assoc, CategoryTheory.Functor.map_comp]
-  rw [← Functor.map_comp_assoc RG ((Functor.mapDerivedCategoryCompIsoOfCompIso
+  rw [← Functor.map_comp_assoc RG ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (etaleModuleLiftFShriekCompIso B Λ l' l (l' ≫ l) rfl)).hom.app (RF''.obj K)),
     Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
-    ← Functor.map_comp RG (RF.map ((Functor.mapDerivedCategoryCompIsoOfCompIso
+    ← Functor.map_comp RG (RF.map ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (etaleModuleLiftFShriekCompIso B Λ k' k (k' ≫ k) rfl)).hom.app K)),
     ← Functor.map_comp RF, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
     CategoryTheory.Functor.map_id]
@@ -351,3 +353,4 @@ theorem properBaseChangeMap_rectangle_interchange
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

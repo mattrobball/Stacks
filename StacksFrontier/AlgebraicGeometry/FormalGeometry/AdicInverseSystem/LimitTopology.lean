@@ -117,7 +117,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry TopologicalSpace
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization.AdicInverseSystem
 
@@ -240,7 +240,7 @@ public theorem limitTopology_eq_adicModuleTopology_of_gradedSplitting
     (S : AdicInverseSystem.{u}) [AlgebraicGeometry.IsNoetherian S.X]
     (f : S.X ⟶ Spec (.of A))
     (_hSI : S.I = Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f)
-    (_hcoh : ∀ n : ℕ, SheafOfModules.IsCoherent.{u} (S.system.obj (op n)))
+    (_hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (S.system.obj (op n)))
     (_hcd : Stacks.LocalCohomology.cohomologicalDimension A I (IsNoetherian.noetherian I) = 1)
     (H : S.X.Modules ⥤ ModuleCat.{u} Γ(S.X, ⊤))
     (hann : ∀ (n : ℕ) (a : Γ(S.X, ⊤)),
@@ -248,13 +248,13 @@ public theorem limitTopology_eq_adicModuleTopology_of_gradedSplitting
       ∀ x : (cohomologySystem S H).obj (op n), a • x = 0)
     (hmilnor : Function.Surjective (limitComparison S H).hom)
     (hexact : ∀ m : ℕ, LinearMap.ker (H.map (limit.π S.system (op m))).hom ≤
-      LinearMap.range (H.map (idealPowerMultiple S.I (m + 1) S.limitModule).ιModules).hom)
+      LinearMap.range (H.map (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (idealPowerMultiple S.I (m + 1) S.limitModule))).hom)
     (r d : ℕ) (hd : 1 ≤ d) (gen : Fin r → A) (hgen : I = Ideal.span (Set.range gen))
     (Ψ : ∀ n : ℕ, {σ : Fin r →₀ ℕ // σ.degree = n} →
-      ((idealPowerMultiple S.I (n * d) S.limitModule).asModules ⟶ S.limitModule))
+      ((AlgebraicGeometry.SheafOfModules.Submodule.asModules (idealPowerMultiple S.I (n * d) S.limitModule)) ⟶ S.limitModule))
     (hsplit : ∀ (n : ℕ)
-        (z : H.obj (idealPowerMultiple S.I (n * d) S.limitModule).asModules),
-      (H.map (idealPowerMultiple S.I (n * d) S.limitModule).ιModules).hom z =
+        (z : H.obj (AlgebraicGeometry.SheafOfModules.Submodule.asModules (idealPowerMultiple S.I (n * d) S.limitModule))),
+      (H.map (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (idealPowerMultiple S.I (n * d) S.limitModule))).hom z =
         ∑ σ : {σ : Fin r →₀ ℕ // σ.degree = n},
           (f.appTop.hom.comp (Scheme.ΓSpecIso (.of A)).inv.hom) (∏ j, gen j ^ σ.val j) •
             (H.map (Ψ n σ)).hom z) :
@@ -296,7 +296,7 @@ public theorem limitTopology_eq_adicModuleTopology_of_gradedSplitting
       (limitComparison_π_apply S H (op (k * d - 1))) ?_
     intro w hw
     have hrange : w ∈ LinearMap.range
-        (H.map (idealPowerMultiple S.I (k * d) S.limitModule).ιModules).hom := by
+        (H.map (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (idealPowerMultiple S.I (k * d) S.limitModule))).hom := by
       have h := hexact (k * d - 1) hw
       rwa [hmd] at h
     obtain ⟨z, rfl⟩ := hrange

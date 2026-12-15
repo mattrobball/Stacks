@@ -554,7 +554,7 @@ direct sum of countably generated `R`-modules. -/
 @[stacks 058X "Being a direct sum of countably generated modules written internally, as in 058W:
   an independent set of submodules with supremum `⊤`, each spanned by a countable set. `P` is a
   direct summand of `M` in the sense of a complement in the submodule lattice of `M`."]
-public theorem exists_sSupIndep_countable_span_of_isCompl {R : Type*} {M : Type*} [Ring R]
+public theorem _root_.Stacks.Submodule.exists_sSupIndep_countable_span_of_isCompl {R : Type*} {M : Type*} [Ring R]
     [AddCommGroup M] [Module R M]
     (hM : ∃ S : Set (Submodule R M), sSupIndep S ∧ sSup S = ⊤ ∧
       ∀ N ∈ S, ∃ t : Set M, t.Countable ∧ span R t = N)

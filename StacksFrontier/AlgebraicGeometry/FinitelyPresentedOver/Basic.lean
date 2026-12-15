@@ -79,7 +79,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- Finite presentation, as a property of the objects of `X.Modules`. -/
 def isFinitePresentationProperty (X : Scheme.{u}) : ObjectProperty X.Modules :=

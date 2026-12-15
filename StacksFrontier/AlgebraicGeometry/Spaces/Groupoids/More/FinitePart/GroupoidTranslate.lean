@@ -82,21 +82,22 @@ spaces instead of a morphism of the site.
 * [Stacks Project, Tag 04RT](https://stacks.math.columbia.edu/tag/04RT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance AlgebraicGeometry.Space.hasPullbacks_presheaf_groupoidTranslate
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high)
     AlgebraicGeometry.Space.hasPullback_presheaf_groupoidTranslate
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -118,12 +119,13 @@ theorem identityArrow_eq (P P' : PointwiseGroupoid source target comp) (x : U) :
 end Deformation.PointwiseGroupoid
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteOpenSubspace
 
 /-- Two pairs of Stacks 04PC over the same algebraic space with the same base morphism and the
 same open subspace are equal. -/
-theorem eq_of_subspace_eq (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem eq_of_subspace_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     {p q : FiniteOpenSubspace B S hS f T} (hb : p.toBase = q.toBase)
     (hz : HEq p.subspace q.subspace) : p = q := by
@@ -141,7 +143,7 @@ morphisms agree after composing with `g`, and the open subspace of `q` is cartes
 
 This is the shape in which Stacks 04PE, part (2), presents the pair named at a point, with `g` a
 morphism of algebraic spaces rather than of the site. -/
-def IsBaseChangeAlong (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsBaseChangeAlong (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : T'.obj ⟶ T.obj)
     (p : FiniteOpenSubspace B S hS f T) (q : FiniteOpenSubspace B S hS f T') : Prop :=
   q.toBase.hom = g ≫ p.toBase.hom ∧
@@ -152,7 +154,7 @@ def IsBaseChangeAlong (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
           q.subspace.ι ≫ pullback.snd q.toBase.hom f.hom
 
 /-- A base change of a pair of Stacks 04PC along a morphism of algebraic spaces is unique. -/
-theorem IsBaseChangeAlong.unique (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem IsBaseChangeAlong.unique (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : T'.obj ⟶ T.obj}
     {p : FiniteOpenSubspace B S hS f T} {q r : FiniteOpenSubspace B S hS f T'}
     (hq : IsBaseChangeAlong B S hS f g p q) (hr : IsBaseChangeAlong B S hS f g p r) : q = r := by
@@ -166,7 +168,7 @@ theorem IsBaseChangeAlong.unique (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end FiniteOpenSubspace
 
 /-- The base-change morphism of ambient fibre products is the identity on the `X` component. -/
-theorem baseChangeAmbientMap_comp_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem baseChangeAmbientMap_comp_snd (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     baseChangeAmbientMap B S hS f a h ≫ pullback.snd a.hom f.hom =
       pullback.snd (h ≫ a).hom f.hom := by
@@ -175,7 +177,7 @@ theorem baseChangeAmbientMap_comp_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
   exact Category.comp_id _
 
 /-- The base-change morphism of ambient fibre products is `h` on the base component. -/
-theorem baseChangeAmbientMap_comp_fst (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem baseChangeAmbientMap_comp_fst (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (a : T ⟶ Y) (h : T' ⟶ T) :
     baseChangeAmbientMap B S hS f a h ≫ pullback.fst a.hom f.hom =
       pullback.fst (h ≫ a).hom f.hom ≫ h.hom := by
@@ -185,7 +187,7 @@ theorem baseChangeAmbientMap_comp_fst (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- The base change of a pair of Stacks 04PC along a morphism of algebraic spaces: its base
 morphism is the composite, and its open subspace is the preimage of the given one under the
 base-change morphism of ambient fibre products. -/
-noncomputable def baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def baseChangePair (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (p : FiniteOpenSubspace B S hS f T) (h : T' ⟶ T) :
     FiniteOpenSubspace B S hS f T' where
@@ -199,33 +201,33 @@ noncomputable def baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
       p.isOpen
   finite_projection :=
     isFinite_of_isPullback B S hS
-      ((Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f p.toBase h)
+      ((CategoryTheory.Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f p.toBase h)
           p.subspace).paste_vert
         (isPullback_baseChangeAmbientMap B S hS f p.toBase h))
       p.finite_projection
 
 /-- The base morphism of the base change of a pair along `h` is `h ≫ p.toBase`. -/
 @[simp]
-theorem baseChangePair_toBase (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem baseChangePair_toBase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (p : FiniteOpenSubspace B S hS f T) (h : T' ⟶ T) :
     (baseChangePair B S hS f p h).toBase = h ≫ p.toBase := rfl
 
 /-- The open subspace of the base change of a pair along `h` is the preimage of the given one under
 the base-change morphism of ambient fibre products. -/
-theorem baseChangePair_subspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem baseChangePair_subspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (p : FiniteOpenSubspace B S hS f T) (h : T' ⟶ T) :
     (baseChangePair B S hS f p h).subspace =
       p.subspace.preimage (baseChangeAmbientMap B S hS f p.toBase h) := rfl
 
 /-- The base change of a pair really is a base change of it. -/
-theorem isBaseChangeAlong_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isBaseChangeAlong_baseChangePair (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (p : FiniteOpenSubspace B S hS f T) (h : T' ⟶ T) :
     FiniteOpenSubspace.IsBaseChangeAlong B S hS f h.hom p (baseChangePair B S hS f p h) := by
   refine ⟨rfl, p.subspace.fromPreimage (baseChangeAmbientMap B S hS f p.toBase h), ?_, ?_⟩
-  · exact ((Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f p.toBase h)
+  · exact ((CategoryTheory.Subfunctor.isPullback_preimage (baseChangeAmbientMap B S hS f p.toBase h)
       p.subspace).paste_vert (isPullback_baseChangeAmbientMap B S hS f p.toBase h)).flip
   · calc p.subspace.fromPreimage (baseChangeAmbientMap B S hS f p.toBase h) ≫
           p.subspace.ι ≫ pullback.snd p.toBase.hom f.hom
@@ -245,7 +247,7 @@ theorem isBaseChangeAlong_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u})
             (baseChangeAmbientMap_comp_snd B S hS f p.toBase h)
 
 /-- Every base change of a pair of Stacks 04PC is the one `baseChangePair` produces. -/
-theorem eq_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem eq_baseChangePair (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T T' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {p : FiniteOpenSubspace B S hS f T} {q : FiniteOpenSubspace B S hS f T'} {h : T' ⟶ T}
     (hq : FiniteOpenSubspace.IsBaseChangeAlong B S hS f h.hom p q) :
@@ -255,20 +257,20 @@ theorem eq_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 
 /-- A morphism from a representable presheaf into an algebraic space, read as a morphism of
 algebraic spaces out of the corresponding scheme of the site. -/
-def schemePointHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def schemePointHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS) (m : yoneda.obj V ⟶ T.obj) :
     schemeSpace V ⟶ T := ObjectProperty.homMk m
 
 /-- The underlying morphism of presheaves of `schemePointHom B S hS V m` is `m`. -/
 @[simp]
-theorem schemePointHom_hom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem schemePointHom_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS) (m : yoneda.obj V ⟶ T.obj) :
     (schemePointHom B S hS V m).hom = m := rfl
 
 /-- **Stacks 04PE, part (2), as a computation.** The pair which a morphism into the finite part
 of `f` names at a scheme-valued point of its source is the base change, along that point, of the
 pair which the morphism names. -/
-theorem sections_eq_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem sections_eq_baseChangePair (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : AlgebraicSpaces B S hS)
     (v : T.obj ⟶ (finiteOpenSubspacePresheaf B S hS f).toFunctor)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ T.obj) :
@@ -279,7 +281,7 @@ theorem sections_eq_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 
 /-- Two morphisms into the finite part of `f` agree as soon as the pairs they name at every
 point agree. -/
-theorem natTrans_ext_of_sections (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem natTrans_ext_of_sections (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (v w : F ⟶ (finiteOpenSubspacePresheaf B S hS f).toFunctor)
@@ -293,8 +295,9 @@ theorem natTrans_ext_of_sections (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
   {T : AlgebraicSpaces C S hS}
 
@@ -398,7 +401,7 @@ groupoid law `w ∘ e(s(w)) = w`. -/
 theorem translateBwd_identityHom {a : T ⟶ G.objects}
     (hzs : (a ≫ identityHom G).hom ≫ G.source.hom = a.hom)
     (hzt : (a ≫ identityHom G).hom ≫ G.target.hom = a.hom) :
-    translateBwd (a ≫ identityHom G) hzs hzt = 𝟙 (pullback a.hom G.source.hom) := by
+    translateBwd (a ≫ identityHom G) hzs hzt = 𝟙 (Limits.pullback a.hom G.source.hom) := by
   have hunit : pullback.snd a.hom G.source.hom ≫ G.source.hom =
       (pullback.snd a.hom G.source.hom ≫ G.source.hom ≫ (identityHom G).hom) ≫
         G.target.hom := by
@@ -546,3 +549,4 @@ theorem baseChangePair_translatePairOf (p : Space.FiniteOpenSubspace C S hS G.so
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

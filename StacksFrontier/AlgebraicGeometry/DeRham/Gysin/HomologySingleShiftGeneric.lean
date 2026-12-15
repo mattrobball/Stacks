@@ -63,10 +63,10 @@ theorem shiftHomologyIsoU_mapDerivedCategory {C : Type*} [Category* C] [HasShift
     [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] (X : C) (s n n' : ℤ)
     (h : s + n = n') :
     (shiftHomologyIsoU (F ⋙ Φ.mapDerivedCategory) X s n n' h).hom ≫
-        (Φ.mapDerivedCategoryHomologyIso n').hom.app (F.obj X) =
-      (Φ.mapDerivedCategoryHomologyIso n).hom.app (F.obj (X⟦s⟧)) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ n')).hom.app (F.obj X) =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ n)).hom.app (F.obj (X⟦s⟧)) ≫
         Φ.map (shiftHomologyIsoU F X s n n' h).hom := by
-  have hn := (Φ.mapDerivedCategoryHomologyIso n).hom.naturality ((F.commShiftIso s).hom.app X)
+  have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ n)).hom.naturality ((F.commShiftIso s).hom.app X)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hn
   refine (congrArg (· ≫ _) (shiftHomologyIsoU_comp_hom F Φ.mapDerivedCategory X s n n' h)).trans ?_
   exact mapDerived_chase _ _ _ _ _ _ _ _ _ hn

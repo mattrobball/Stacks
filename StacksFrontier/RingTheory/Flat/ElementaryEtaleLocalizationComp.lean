@@ -27,6 +27,7 @@ by side, compose to a third.
 * [Stacks Project, Tag 05I1](https://stacks.math.columbia.edu/tag/05I1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x w' x'
@@ -45,6 +46,7 @@ theorem Ideal.ResidueField.map_comp {R : Type u} {S : Type v} {T : Type w} [Comm
   simp
 
 namespace Algebra.ElementaryEtaleLocalization
+open scoped _root_.Algebra
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] {p : Ideal R}
   {q : Ideal S} [p.IsPrime] [q.IsPrime] [q.LiesOver p]
@@ -134,3 +136,4 @@ theorem algebraMap_comp_S' (E : ElementaryEtaleLocalization.{u, v, w, x} R S p q
 end Algebra.ElementaryEtaleLocalization
 
 end
+end Stacks

@@ -69,9 +69,9 @@ smoothness of relative dimension one.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -81,27 +81,27 @@ universe u
 
 namespace Stacks.Duality
 
-open Stacks.AlgebraicGeometry.RegularIdealSheaf AlgebraicGeometry.Scheme.Modules KoszulRegular
+open Stacks.AlgebraicGeometry.RegularIdealSheaf _root_.AlgebraicGeometry.Scheme.Modules KoszulRegular
 
 /-- The normal sheaf of the diagonal of a morphism smooth of relative dimension one has rank
 one. -/
 theorem normalRank_diagonal_eq_one {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
     (hi : IsKoszulRegularImmersion (pullback.diagonal f)) (x : X) :
     normalRank (pullback.diagonal f) hi x = 1 := by
-  have := Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials f
+  have := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials f
   calc normalRank (pullback.diagonal f) hi x =
-        fiberRank (Stacks.Divisors.normalSheaf (pullback.diagonal f)) x :=
+        AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Divisors.normalSheaf (pullback.diagonal f)) x :=
         (@Stacks.Chow.fiberRank_eq_moduleRank X (Stacks.Divisors.normalSheaf (pullback.diagonal f))
           (isFiniteLocallyFree_normalSheaf _ hi) x).symm
-    _ = fiberRank (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) x :=
-        fiberRank_dualSheaf _
+    _ = AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) x :=
+        AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf _
           (isFiniteLocallyFree_conormalSheaf_of_isQuasiRegularImmersion _
             (isQuasiRegularImmersion_of_isH1RegularImmersion _
               (isH1RegularImmersion_of_isKoszulRegularImmersion _ hi))) x
-    _ = fiberRank (Scheme.Hom.relativeDifferentials f) x :=
-        fiberRank_eq_of_iso
+    _ = AlgebraicGeometry.Scheme.Modules.fiberRank (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) x :=
+        AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso
           (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f).symm x
-    _ = 1 := fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ 1 x
+    _ = 1 := AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ 1 x
 
 /-- For a morphism smooth of relative dimension one, the normal sheaf of the diagonal pairs with
 the relative differentials to the structure sheaf: `𝒩 ⊗ Ω_{X/S} ≅ 𝒪_X`. -/
@@ -109,12 +109,12 @@ theorem nonempty_normalSheaf_tensor_relativeDifferentials_iso_unit {X S : Scheme
     [SmoothOfRelativeDimension 1 f] :
     Nonempty (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).obj
       (Stacks.Divisors.normalSheaf (pullback.diagonal f))).obj
-        (Scheme.Hom.relativeDifferentials f) ≅ SheafOfModules.unit X.ringCatSheaf) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≅ SheafOfModules.unit X.ringCatSheaf) := by
   let C : X.Modules := Stacks.Conormal.conormalSheaf (pullback.diagonal f)
   have hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} C 1 :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
       (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f)
-      (Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials f)
+      (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials f)
   have := Stacks.RingedSpace.isInvertible_of_isFiniteLocallyFreeOfRank_one X.toRingedSpace C
   exact ⟨((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       X.toRingedSpace.sheaf).obj _).mapIso
@@ -143,10 +143,10 @@ isomorphisms are `Stacks.Duality.clauseFiveAddEquiv`, and their functoriality is
 theorem exists_natural_addEquiv_hom_dualizingSheafOverField [IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
     ∃ e : ∀ F : X.Modules, F.IsQuasicoherent →
-        ((F ⟶ dualizingSheafOverField f) ≃+ (cohomologyOverField k f F 1 →ₗ[k] k)),
+        ((F ⟶ dualizingSheafOverField f) ≃+ (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k)),
       ∀ (F G : X.Modules) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (u : F ⟶ G)
         (φ : G ⟶ dualizingSheafOverField f),
-        e F hF (u ≫ φ) = (e G hG φ).comp (cohomologyOverFieldMap k f u 1).hom :=
+        e F hF (u ≫ φ) = (e G hG φ).comp (AlgebraicGeometry.cohomologyOverFieldMap k f u 1).hom :=
   ⟨clauseFiveAddEquiv f hdim, clauseFiveAddEquiv_naturality f hdim⟩
 
 /-- **Clause (5) of [Stacks, Tag 0BS2]** for the constructed dualizing sheaf
@@ -160,14 +160,14 @@ functorial in `ℱ`. The `k`-structure on `Hom(ℱ, ω_X)` is the one `X.Modules
 Hom_k(H^1(X, F), k) for F quasi-coherent, at the constructed ω_X = H^{-1}(f^× O_{Spec k})"]
 theorem exists_natural_linearEquiv_hom_dualizingSheafOverField [IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
-    letI := Scheme.linearOver f
+    letI := AlgebraicGeometry.Scheme.linearOver f
     ∃ e : ∀ F : X.Modules, F.IsQuasicoherent →
-        ((F ⟶ dualizingSheafOverField f) ≃ₗ[k] (cohomologyOverField k f F 1 →ₗ[k] k)),
+        ((F ⟶ dualizingSheafOverField f) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k)),
       ∀ (F G : X.Modules) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (u : F ⟶ G)
         (φ : G ⟶ dualizingSheafOverField f),
-        e F hF (u ≫ φ) = (e G hG φ).comp (cohomologyOverFieldMap k f u 1).hom := by
-  let := Scheme.linearOver f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linearOver f
+        e F hF (u ≫ φ) = (e G hG φ).comp (AlgebraicGeometry.cohomologyOverFieldMap k f u 1).hom := by
+  let := AlgebraicGeometry.Scheme.linearOver f
+  let : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linearOver f
   exact ⟨clauseFiveLinearEquiv f hdim, clauseFiveAddEquiv_naturality f hdim⟩
 
 /-- For `f : X ⟶ Spec k` proper and smooth of relative dimension one, the twisted inverse image
@@ -180,7 +180,7 @@ theorem nonempty_twistedInverseImage_diagonal_iso_normalSheaf [IsProper f]
     haveI := quasiSeparatedSpace_of_quasiSeparated (pullback.snd f f)
     Nonempty (((twistedInverseImage (pullback.diagonal f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).obj
-        (DerivedPushforward.derivedStructureSheaf (pullback f f))).obj ≅
+        (DerivedPushforward.derivedStructureSheaf (Limits.pullback f f))).obj ≅
       (DerivedCategory.singleFunctor X.Modules 1).obj
         (Stacks.Divisors.normalSheaf (pullback.diagonal f))) := by
   have := SmoothOfRelativeDimension.smooth 1 f
@@ -197,7 +197,7 @@ theorem nonempty_twistedInverseImage_diagonal_iso_normalSheaf [IsProper f]
       (normalExteriorComplexIsoSingle (pullback.diagonal f) hi 1
         (normalRank_diagonal_eq_one f hi)) ≪≫
       ((DerivedCategory.singleFunctorIsoCompQ X.Modules 1).app _).symm ≪≫
-      (DerivedCategory.singleFunctor X.Modules 1).mapIso (exteriorGeneratorIsoSelf _).symm⟩
+      (DerivedCategory.singleFunctor X.Modules 1).mapIso (AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf _).symm⟩
 
 /-- **Clause (6) of [Stacks, Tag 0BS2]**: if `f : X ⟶ Spec k` is proper and smooth of relative
 dimension one, the dualizing sheaf `ω_X = H^{-1}(f^×(𝒪_{Spec k}))` is isomorphic to the sheaf of
@@ -208,7 +208,7 @@ The proof is that of [Stacks, Tag 0BRT] at `d = 1`; see the module documentation
 at the constructed ω_X = H^{-1}(f^× O_{Spec k})"]
 theorem nonempty_dualizingSheafOverField_iso_relativeDifferentials [IsProper f]
     [SmoothOfRelativeDimension 1 f] :
-    Nonempty (dualizingSheafOverField f ≅ Scheme.Hom.relativeDifferentials f) := by
+    Nonempty (dualizingSheafOverField f ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) := by
   have := SmoothOfRelativeDimension.smooth 1 f
   have := QuasiCompact.compactSpace_of_compactSpace f
   have := quasiSeparatedSpace_of_quasiSeparated f
@@ -218,26 +218,26 @@ theorem nonempty_dualizingSheafOverField_iso_relativeDifferentials [IsProper f]
   obtain ⟨β⟩ := nonempty_twistedInverseImage_diagonal_iso_normalSheaf f
   obtain ⟨pairing⟩ := nonempty_normalSheaf_tensor_relativeDifferentials_iso_unit f
   let N : X.Modules := Stacks.Divisors.normalSheaf (pullback.diagonal f)
-  let Ω : X.Modules := Scheme.Hom.relativeDifferentials f
+  let Ω : X.Modules := AlgebraicGeometry.Scheme.Hom.relativeDifferentials f
   let Eo := ((twistedInverseImage (pullback.diagonal f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).obj
-        (DerivedPushforward.derivedStructureSheaf (pullback f f))).obj
+        (DerivedPushforward.derivedStructureSheaf (Limits.pullback f f))).obj
   let ωo := (dualizingComplexOverField f).obj
   let Go := (DerivedCategory.singleFunctor X.Modules 0).obj Ω
   let U := (DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)
   let T := derivedTensor X
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) Ω :=
-    ⟨(Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f).exists_isFiniteLocallyFreeData⟩
+    ⟨(AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f).exists_isFiniteLocallyFreeData⟩
   have γ : (T.obj Eo).obj Go ≅ U⟦(-1 : ℤ)⟧ :=
     (T.mapIso (β ≪≫ (((DerivedCategory.singleFunctors X.Modules).shiftIso
         (-1) 1 0 (by norm_num)).app N).symm)).app Go ≪≫
       (let := commShiftDerivedTensorFlipObj X Go
        ((T.flip.obj Go).commShiftIso (-1 : ℤ)).app _) ≪≫
       (shiftFunctor _ (-1 : ℤ)).mapIso
-        (derivedTensorSingleSingleIsoOfFlat N Ω (isFlat_of_isFiniteLocallyFree Ω) 0 ≪≫
+        (derivedTensorSingleSingleIsoOfFlat N Ω (AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree Ω) 0 ≪≫
           (DerivedCategory.singleFunctor X.Modules 0).mapIso pairing)
   have α' : (T.obj ωo).obj Eo ≅ U := (ObjectProperty.ι _).mapIso α
-  let M : MonoidalCategory (DerivedCategory X.Modules) := Scheme.Modules.canonicalDerivedMonoidal X
+  let M : MonoidalCategory (DerivedCategory X.Modules) := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   have hT : ∀ A B : DerivedCategory X.Modules, A ⊗ B = (T.obj A).obj B := fun A B => by
     change _ = ((derivedTensor X).obj A).obj B
     rw [← curriedTensor_canonicalDerivedMonoidal_eq]

@@ -124,6 +124,7 @@ proposition as a hypothesis, so it is not clause (1).
 * [Stacks Project, Tag 07JH](https://stacks.math.columbia.edu/tag/07JH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -136,7 +137,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 open Opposite
 
 universe w w' w'' u
@@ -223,8 +224,8 @@ def DirectImageVanishing07MR : Prop :=
     Nonempty ↥(DividedPowerScheme.closedFiber S.S) →
       LocallyOfFinitePresentation S.toClosedFiber → QuasiCompact S.toClosedFiber →
         QuasiSeparated S.toClosedFiber →
-          ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
-            ∀ e : ℕ, S.toClosedFiber.HasEmbeddingDimensionLE e →
+          ∀ F : SheafOfModules.{u} (structureSheaf S), (SheafOfModules.IsQuasicoherentOnSite F) →
+            ∀ e : ℕ, (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
               ∀ j : ℤ, (e : ℤ) < j →
                 IsZero ((higherZariskiDirectImage S j).obj (abelianSheaf F))
 
@@ -297,9 +298,9 @@ def AbelianVanishing07MRClauseOne : Prop :=
     Nonempty ↥(DividedPowerScheme.closedFiber S.S) →
       LocallyOfFinitePresentation S.toClosedFiber → QuasiCompact S.toClosedFiber →
         QuasiSeparated S.toClosedFiber →
-          ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+          ∀ F : SheafOfModules.{u} (structureSheaf S), (SheafOfModules.IsQuasicoherentOnSite F) →
             ∀ d e : ℕ, topologicalKrullDim ↥S.X = (d : WithBot ℕ∞) →
-              S.toClosedFiber.HasEmbeddingDimensionLE e →
+              (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                 ∀ i : ℕ, d + e < i → Subsingleton (cohomology S (abelianSheaf F) i)
 
 /-- **Clause (2) of `...SmallSite.AbelianVanishing07MR`**, verbatim: the `q + e` bound for a
@@ -312,10 +313,10 @@ def AbelianVanishing07MRClauseTwo : Prop :=
     Nonempty ↥(DividedPowerScheme.closedFiber S.S) →
       LocallyOfFinitePresentation S.toClosedFiber → QuasiCompact S.toClosedFiber →
         QuasiSeparated S.toClosedFiber →
-          ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+          ∀ F : SheafOfModules.{u} (structureSheaf S), (SheafOfModules.IsQuasicoherentOnSite F) →
             ∀ q e : ℕ, Scheme.IsSeparated S.X →
               (∃ U : Fin q → S.X.Opens, (∀ k, IsAffineOpen (U k)) ∧ (⨆ k, U k) = ⊤) →
-                S.toClosedFiber.HasEmbeddingDimensionLE e →
+                (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE S.toClosedFiber e) →
                   ∀ i : ℕ, q + e < i → Subsingleton (cohomology S (abelianSheaf F) i)
 
 omit [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
@@ -386,3 +387,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

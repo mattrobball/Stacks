@@ -69,7 +69,7 @@ instance isClosedUnderIsomorphisms_isFiniteTypeLocallyConstantModuleSheaf :
 strict equality of functors, for sheaves with values in any category. -/
 theorem overPullback_eq_comp (A : Type*) [Category A] {U V : C} (f : V ⟶ U) :
     J.overPullback A V = J.overPullback A U ⋙ J.overMapPullback A f :=
-  _root_.inverseImage_eq J f A
+  inverseImage_eq J f A
 
 end Stacks.ConstantSheaf
 

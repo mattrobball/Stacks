@@ -113,10 +113,10 @@ of the crossing. -/
 theorem map_rightDerivedFunctorPlusObjSingleIso_inv
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
-    (X : A) (hX : F.rightAcyclic X) :
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) :
     DerivedCategory.Plus.ι.map (rightDerivedFunctorPlusObjSingleIso F X hX).inv =
-      (Functor.singleCollapseIso F RF αF hres X hX).inv ≫
-        (Functor.boundedDerivedIso F RF αF hres).inv.app
+      (CategoryTheory.Functor.singleCollapseIso F RF αF hres X hX).inv ≫
+        (CategoryTheory.Functor.boundedDerivedIso F RF αF hres).inv.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj X) := by
   refine (Functor.map_comp _ _ _).trans ?_
   erw [Functor.map_comp]
@@ -127,10 +127,10 @@ theorem map_rightDerivedFunctorPlusObjSingleIso_inv
           (Stacks.DerivedIndexing.mapHomotopyCategorySingleFunctor_inv_app (P := F) X).symm))
       (Stacks.DerivedFunctor.comp_boundedDerivedIso_inv_app F RF αF hres
         ((HomotopyCategory.Plus.singleFunctor A 0).obj X)).symm
-      (((Functor.boundedDerivedIso F RF αF hres).inv.naturality
-          ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app X)).symm.trans
+      (((CategoryTheory.Functor.boundedDerivedIso F RF αF hres).inv.naturality
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app X)).symm.trans
         (congrArg (fun z => RF.map z ≫
-            (Functor.boundedDerivedIso F RF αF hres).inv.app
+            (CategoryTheory.Functor.boundedDerivedIso F RF αF hres).inv.app
               ((DerivedCategory.Plus.singleFunctor A 0).obj X))
           (Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_inv_app (C := A) X)))
 
@@ -186,27 +186,27 @@ theorem boundedDerivedIso_hom_app_comp_singleCollapse
               (ComplexShape.up ℤ)).inv.app L) ≫
           αG.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj L) ≫
           RG.map (αF.app L))
-    (X : A) (hX : F.rightAcyclic X) :
-    (Functor.boundedDerivedIso (F ⋙ G) RFG αFG hresA).hom.app
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) :
+    (CategoryTheory.Functor.boundedDerivedIso (F ⋙ G) RFG αFG hresA).hom.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj X) ≫
         θ.app (DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X)) ≫
-          RG.map (Functor.singleCollapse F RF αF hresA X hX) =
-      DerivedCategory.Plus.ι.map ((Functor.rightDerivedFunctorPlusComp F G).app
+          RG.map (CategoryTheory.Functor.singleCollapse F RF αF hresA X hX) =
+      DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app
             ((DerivedCategory.Plus.singleFunctor A 0).obj X)) ≫
         DerivedCategory.Plus.ι.map (G.rightDerivedFunctorPlus.map
             (rightDerivedFunctorPlusObjSingleIso F X hX).hom) ≫
-          (Functor.boundedDerivedIso G RG αG hresB).hom.app
+          (CategoryTheory.Functor.boundedDerivedIso G RG αG hresB).hom.app
             ((DerivedCategory.Plus.singleFunctor B 0).obj (F.obj X)) :=
   chase_assembly
-    (Functor.boundedDerivedIso_hom_app_comp_rightDerivedFunctorPlusComp F G RF αF RG αG RFG αFG
+    (CategoryTheory.Functor.boundedDerivedIso_hom_app_comp_rightDerivedFunctorPlusComp F G RF αF RG αG RFG αFG
       hresA hresB θ hθ ((DerivedCategory.Plus.singleFunctor A 0).obj X))
     ((RG.map_comp _ _).symm.trans (congrArg RG.map
       (map_hom_eq DerivedCategory.Plus.ι (rightDerivedFunctorPlusObjSingleIso F X hX)
-        ((Functor.boundedDerivedIso F RF αF hresA).app
+        ((CategoryTheory.Functor.boundedDerivedIso F RF αF hresA).app
           ((DerivedCategory.Plus.singleFunctor A 0).obj X))
-        (Functor.singleCollapseIso F RF αF hresA X hX)
+        (CategoryTheory.Functor.singleCollapseIso F RF αF hresA X hX)
         (map_rightDerivedFunctorPlusObjSingleIso_inv F RF αF hresA X hX)).symm))
-    ((Functor.boundedDerivedIso G RG αG hresB).hom.naturality
+    ((CategoryTheory.Functor.boundedDerivedIso G RG αG hresB).hom.naturality
       (rightDerivedFunctorPlusObjSingleIso F X hX).hom)
 
 /-- The chase that takes cohomology of the assembly, at variables of an abstract category: the
@@ -240,7 +240,7 @@ The crossing stands on the **left** so that it is never inverted. The left-hand 
 between, and that middle factor is `Hⁿ(Plus.ι.map _)` on the nose,
 `CategoryTheory.DerivedCategory.Plus.homologyFunctor` being `Plus.ι ⋙ homologyFunctor`. -/
 theorem singleCompDerived_hom_app_comp_rightDerivedCollapseIso_hom
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
     (hresA : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
     (hresB : ∀ K : CochainComplex B ℤ, ∃ (I : CochainComplex B ℤ) (f : K ⟶ I),
@@ -252,19 +252,19 @@ theorem singleCompDerived_hom_app_comp_rightDerivedCollapseIso_hom
               (ComplexShape.up ℤ)).inv.app L) ≫
           αG.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj L) ≫
           RG.map (αF.app L))
-    (X : A) (hX : F.rightAcyclic X) (n : ℕ) :
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (n : ℕ) :
     (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (F ⋙ G) RFG αFG
             hresA n).hom.app X ≫
         (rightDerivedCollapseIso F G hFG X hX n).hom =
       (DerivedCategory.homologyFunctor C' (n : ℤ)).map
           (θ.app ((DerivedCategory.singleFunctor A 0).obj X)) ≫
         (DerivedCategory.homologyFunctor C' (n : ℤ)).map
-            (RG.map (Functor.singleCollapse F RF αF hresA X hX)) ≫
+            (RG.map (CategoryTheory.Functor.singleCollapse F RF αF hresA X hX)) ≫
           (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived G RG αG
             hresB n).hom.app (F.obj X) := by
   have hci : (Stacks.Cohomology.DerivedPushforwardSections.compIso F G hFG).hom.app
         ((DerivedCategory.Plus.singleFunctor A 0).obj X) =
-      (Functor.rightDerivedFunctorPlusComp F G).app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app
         ((DerivedCategory.Plus.singleFunctor A 0).obj X) :=
     congr_app (Stacks.Cohomology.DerivedPushforwardSections.compIso_hom F G hFG) _
   refine chase_final
@@ -272,13 +272,13 @@ theorem singleCompDerived_hom_app_comp_rightDerivedCollapseIso_hom
       (F ⋙ G) RFG αFG hresA n X)
     ((Iso.inv_comp_eq
       ((DerivedCategory.homologyFunctor C' (n : ℤ)).mapIso
-        (((Functor.boundedDerivedIso G RG αG hresB).app
+        (((CategoryTheory.Functor.boundedDerivedIso G RG αG hresB).app
           ((DerivedCategory.Plus.singleFunctor B 0).obj (F.obj X))).symm))).2
       (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived_hom_app_boundedDerivedIso
         G RG αG hresB n (F.obj X))).symm ?_
   rw [show (rightDerivedPlusCollapseIso F G hFG X hX (n : ℤ)).hom =
       (DerivedCategory.homologyFunctor C' (n : ℤ)).map (DerivedCategory.Plus.ι.map
-          ((Functor.rightDerivedFunctorPlusComp F G).app
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app
             ((DerivedCategory.Plus.singleFunctor A 0).obj X))) ≫
         (DerivedCategory.homologyFunctor C' (n : ℤ)).map (DerivedCategory.Plus.ι.map
           (G.rightDerivedFunctorPlus.map
@@ -291,7 +291,7 @@ theorem singleCompDerived_hom_app_comp_rightDerivedCollapseIso_hom
         ((DerivedCategory.homologyFunctor C' (n : ℤ)).map_comp _ _))]
   exact map_comp_four (DerivedCategory.homologyFunctor C' (n : ℤ))
     ((Iso.inv_comp_eq
-      ((Functor.boundedDerivedIso (F ⋙ G) RFG αFG hresA).app
+      ((CategoryTheory.Functor.boundedDerivedIso (F ⋙ G) RFG αFG hresA).app
         ((DerivedCategory.Plus.singleFunctor A 0).obj X))).2
       (boundedDerivedIso_hom_app_comp_singleCollapse F RF αF G RG αG RFG αFG θ hresA hresB hθ
         X hX).symm)
@@ -356,7 +356,7 @@ theorem cohomologyIsoPushforward_hom_eq
           (DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(S, ⊤)) (n : ℤ)).map
               (θ.app ((DerivedCategory.singleFunctor X.Modules 0).obj Ff)) ≫
             (DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(S, ⊤)) (n : ℤ)).map
-                (RG.map (Functor.singleCollapse
+                (RG.map (CategoryTheory.Functor.singleCollapse
                   (AlgebraicGeometry.Scheme.Modules.pushforward f) RF αF hresA Ff
                   (rightAcyclic_pushforward_of_isAffineHom f Ff))) ≫
               (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived

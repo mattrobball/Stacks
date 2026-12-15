@@ -105,9 +105,10 @@ stated.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -115,15 +116,16 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_thickeningPushforwardExact
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct image along a dense-subsite chart base change -/
 
@@ -228,10 +230,10 @@ theorem smallEtaleAbelianPushforward_rightDerivedPlus_isZero_of_isThickening
     (F : Sheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj)
       AddCommGrpCat.{u + 1})
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Stacks.Topos.AbelianPushforward.abelianPushforward
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward
       (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj)
       (smallToposMorphism B S hS
-        (IsThickening.inclusion B S hS hG))).rightDerivedPlus p).obj F) :=
+        (IsThickening.inclusion B S hS hG))) p)).obj F) :=
   smallEtaleAbelianPushforward_rightDerivedPlus_isZero B S hS
     (IsThickening.inclusion B S hS hG) (isIntegralHom_ι_of_isThickening B S hS hG)
     (fun _ => smallEtalePushforward_preservesEpimorphisms_of_isThickening B S hS hG) F p hp
@@ -239,3 +241,4 @@ theorem smallEtaleAbelianPushforward_rightDerivedPlus_isZero_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

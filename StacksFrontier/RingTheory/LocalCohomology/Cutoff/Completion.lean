@@ -47,7 +47,7 @@ namespace Stacks.LocalCohomology
 
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The local cohomology cutoff does not decrease along a linear equivalence of modules. -/
 private lemma localCohomologyCutoff_le_of_linearEquiv

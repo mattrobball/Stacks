@@ -56,18 +56,20 @@ is trivial, which needs the algebraic space
 * [Stacks Project, Tag 0GN4](https://stacks.math.columbia.edu/tag/0GN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₀ u₀
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Condition (3) of Stacks 0GN4 for the fppf site, from a condition on pairs of morphisms of
 the site.** Let `V_i` be a finite family of objects of the fppf site of `𝒳` with morphisms
@@ -85,9 +87,9 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_covering
       ∃ T ∈ fppfTopology B S hS 𝒳 y, ∀ ⦃z : 𝒳.val.obj⦄ (g : z ⟶ y), T.arrows g →
         ∃ (i : Fin m) (r : z ⟶ V i), r ≫ p i = g ≫ α ∧ r ≫ q i = g ≫ β) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) :=
-  Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering V p q h
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) :=
+  CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering V p q h
 
 /-- **Condition (4) of Stacks 0GN4 for the fppf site, from a condition on morphisms of the site.**
 Let `a, b : x ⟶ x'` be two morphisms of the fppf site of `𝒳` and let `V_i` be a finite family of
@@ -108,13 +110,14 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_covering
         ∃ (i : Fin m) (r : z ⟶ V i), r ≫ p i = g ≫ α) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-        (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) :=
-  Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b V p hp h
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) :=
+  CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b V p hp h
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

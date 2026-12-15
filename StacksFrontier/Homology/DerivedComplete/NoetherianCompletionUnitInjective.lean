@@ -59,7 +59,8 @@ the unit to factor that map through `η`. Concretely:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -442,3 +443,4 @@ theorem injective_homology_derivedCompletionUnit
   rw [← k1, ← k2, hy]
 
 end AdicCompletionCohomology
+end Stacks

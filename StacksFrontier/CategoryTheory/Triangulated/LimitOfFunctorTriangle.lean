@@ -19,9 +19,11 @@ suppose that `G` is a cone of an endomorphism of `F`: there are natural transfor
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {𝒦 : Type*} [Category 𝒦] {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
   [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -31,17 +33,18 @@ preserves: if `F` carries the maps `π j : P ⟶ x j` to a product diagram, so d
 theorem isIso_lift_map_of_distTriang {J : Type*} [HasProductsOfShape J D]
     {x : J → 𝒦} {P : 𝒦} (π : ∀ j, P ⟶ x j) {F G : 𝒦 ⥤ D} (τ : F ⟶ F) (u : F ⟶ G)
     (δ : G ⟶ F ⋙ shiftFunctor D (1 : ℤ))
-    (hT : ∀ X, Triangle.mk (τ.app X) (u.app X) (δ.app X) ∈ distTriang D)
+    (hT : ∀ X, Pretriangulated.Triangle.mk (τ.app X) (u.app X) (δ.app X) ∈ distTriang D)
     (hF : IsIso (Pi.lift fun j ↦ F.map (π j))) : IsIso (Pi.lift fun j ↦ G.map (π j)) := by
-  let T : J → Triangle D := fun j ↦ Triangle.mk (τ.app (x j)) (u.app (x j)) (δ.app (x j))
-  let φ : ∀ j, Triangle.mk (τ.app P) (u.app P) (δ.app P) ⟶ T j := fun j ↦
+  let T : J → Pretriangulated.Triangle D := fun j ↦ Pretriangulated.Triangle.mk (τ.app (x j)) (u.app (x j)) (δ.app (x j))
+  let φ : ∀ j, Pretriangulated.Triangle.mk (τ.app P) (u.app P) (δ.app P) ⟶ T j := fun j ↦
     { hom₁ := F.map (π j)
       hom₂ := F.map (π j)
       hom₃ := G.map (π j)
       comm₁ := (τ.naturality _).symm
       comm₂ := (u.naturality _).symm
       comm₃ := (δ.naturality _).symm }
-  exact isIso₃_of_isIso₁₂ (productTriangle.lift T φ) (hT P)
-    (productTriangle_distinguished T fun j ↦ hT (x j)) hF hF
+  exact Pretriangulated.isIso₃_of_isIso₁₂ (Pretriangulated.productTriangle.lift T φ) (hT P)
+    (Pretriangulated.productTriangle_distinguished T fun j ↦ hT (x j)) hF hF
 
 end CategoryTheory.Pretriangulated
+end Stacks

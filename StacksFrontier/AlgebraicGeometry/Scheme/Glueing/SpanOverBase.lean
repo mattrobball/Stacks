@@ -84,6 +84,7 @@ that the cover of the glued scheme produced by the colimit development has one m
 well, and the overlap chart factors through the first one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -91,25 +92,26 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.SpanGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {W Y₁ Y₂ : Scheme.{u}} (j₁ : W ⟶ Y₁) (j₂ : W ⟶ Y₂)
-  [IsOpenImmersion j₁] [IsOpenImmersion j₂]
+variable {W Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (j₁ : W ⟶ Y₁) (j₂ : W ⟶ Y₂)
+  [AlgebraicGeometry.IsOpenImmersion j₁] [AlgebraicGeometry.IsOpenImmersion j₂]
 
 /-- The span `Y₁ ⟵ W ⟶ Y₂`, as a diagram of shape `WidePushoutShape Bool`. -/
-def diagram : WidePushoutShape Bool ⥤ Scheme.{u} :=
+def diagram : WidePushoutShape Bool ⥤ AlgebraicGeometry.Scheme.{u} :=
   WidePushoutShape.wideSpan W (fun b => cond b Y₂ Y₁)
     (fun b => match b with | false => j₁ | true => j₂)
 
 /-- Every morphism of the span is an open immersion. -/
 instance isOpenImmersion_diagram_map :
-    ∀ {i j : WidePushoutShape Bool} (f : i ⟶ j), IsOpenImmersion ((diagram j₁ j₂).map f) := by
+    ∀ {i j : WidePushoutShape Bool} (f : i ⟶ j), AlgebraicGeometry.IsOpenImmersion ((diagram j₁ j₂).map f) := by
   intro i j f
   cases f with
-  | id => exact inferInstanceAs (IsOpenImmersion (𝟙 _))
+  | id => exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 _))
   | init b => cases b <;> dsimp [diagram] <;> infer_instance
 
 /-- The scheme obtained by glueing `Y₁` and `Y₂` along the open subscheme `W`. -/
-def glued : Scheme.{u} := colimit (diagram j₁ j₂)
+def glued : AlgebraicGeometry.Scheme.{u} := colimit (diagram j₁ j₂)
 
 /-- The first chart of the glueing. -/
 def ι₁ : Y₁ ⟶ glued j₁ j₂ := colimit.ι (diagram j₁ j₂) (some false)
@@ -118,12 +120,12 @@ def ι₁ : Y₁ ⟶ glued j₁ j₂ := colimit.ι (diagram j₁ j₂) (some fal
 def ι₂ : Y₂ ⟶ glued j₁ j₂ := colimit.ι (diagram j₁ j₂) (some true)
 
 /-- The first chart of the glueing is an open immersion. -/
-instance isOpenImmersion_ι₁ : IsOpenImmersion (ι₁ j₁ j₂) :=
-  inferInstanceAs (IsOpenImmersion (colimit.ι (diagram j₁ j₂) (some false)))
+instance isOpenImmersion_ι₁ : AlgebraicGeometry.IsOpenImmersion (ι₁ j₁ j₂) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (colimit.ι (diagram j₁ j₂) (some false)))
 
 /-- The second chart of the glueing is an open immersion. -/
-instance isOpenImmersion_ι₂ : IsOpenImmersion (ι₂ j₁ j₂) :=
-  inferInstanceAs (IsOpenImmersion (colimit.ι (diagram j₁ j₂) (some true)))
+instance isOpenImmersion_ι₂ : AlgebraicGeometry.IsOpenImmersion (ι₂ j₁ j₂) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (colimit.ι (diagram j₁ j₂) (some true)))
 
 /-- The overlap chart of the glueing factors through the first chart. -/
 theorem ι_none_eq : colimit.ι (diagram j₁ j₂) none = j₁ ≫ ι₁ j₁ j₂ :=
@@ -140,7 +142,7 @@ theorem glue_condition : j₁ ≫ ι₁ j₁ j₂ = j₂ ≫ ι₂ j₁ j₂ :=
 
 /-- The cover of the glued scheme by the span. -/
 def openCover : (glued j₁ j₂).OpenCover :=
-  Scheme.IsLocallyDirected.openCover (diagram j₁ j₂)
+  AlgebraicGeometry.Scheme.IsLocallyDirected.openCover (diagram j₁ j₂)
 
 /-- The morphism of the cover of the glued scheme by the span at an object of the diagram is
 the colimit inclusion at that object. -/
@@ -151,12 +153,12 @@ theorem openCover_f (i : WidePushoutShape Bool) :
 theorem ι_jointly_surjective (x : glued j₁ j₂) :
     (∃ y, ι₁ j₁ j₂ y = x) ∨ ∃ y, ι₂ j₁ j₂ y = x := by
   have key : Set.range ⇑(j₁ ≫ ι₁ j₁ j₂) ⊆ Set.range ⇑(ι₁ j₁ j₂) := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
     exact Set.image_subset_range _ _
   have hn : Set.range ⇑(colimit.ι (diagram j₁ j₂) none) ⊆ Set.range ⇑(ι₁ j₁ j₂) := by
     rw [ι_none_eq j₁ j₂]
     exact key
-  obtain ⟨i, y, hy⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (diagram j₁ j₂) x
+  obtain ⟨i, y, hy⟩ := AlgebraicGeometry.Scheme.IsLocallyDirected.ι_jointly_surjective (diagram j₁ j₂) x
   match i with
   | none => exact Or.inl (hn ⟨y, hy⟩)
   | some false => exact Or.inl ⟨y, hy⟩
@@ -171,7 +173,7 @@ theorem opensRange_ι₁_sup_opensRange_ι₂ :
   · exact Or.inr ⟨y, hy⟩
 
 /-- **A morphism out of the glued scheme is determined by its two restrictions.** -/
-theorem hom_ext {T : Scheme.{u}} {a b : glued j₁ j₂ ⟶ T}
+theorem hom_ext {T : AlgebraicGeometry.Scheme.{u}} {a b : glued j₁ j₂ ⟶ T}
     (h₁ : ι₁ j₁ j₂ ≫ a = ι₁ j₁ j₂ ≫ b) (h₂ : ι₂ j₁ j₂ ≫ a = ι₂ j₁ j₂ ≫ b) : a = b := by
   have key : (j₁ ≫ ι₁ j₁ j₂) ≫ a = (j₁ ≫ ι₁ j₁ j₂) ≫ b := by
     rw [Category.assoc, Category.assoc, h₁]
@@ -186,7 +188,7 @@ theorem hom_ext {T : Scheme.{u}} {a b : glued j₁ j₂ ⟶ T}
 
 section Desc
 
-variable {T : Scheme.{u}} (g₁ : Y₁ ⟶ T) (g₂ : Y₂ ⟶ T) (h : j₁ ≫ g₁ = j₂ ≫ g₂)
+variable {T : AlgebraicGeometry.Scheme.{u}} (g₁ : Y₁ ⟶ T) (g₂ : Y₂ ⟶ T) (h : j₁ ≫ g₁ = j₂ ≫ g₂)
 
 /-- The cocone on the span given by a pair of morphisms agreeing on the common open. -/
 def cocone : Cocone (diagram j₁ j₂) where
@@ -223,21 +225,21 @@ theorem eq_desc {d : glued j₁ j₂ ⟶ T} (h₁ : ι₁ j₁ j₂ ≫ d = g₁
 
 /-- **The glued scheme is flat over the base.** If both pieces are flat over `T`, so is the
 scheme obtained by glueing them along the common open subscheme. -/
-theorem flat_desc [Flat g₁] [Flat g₂] : Flat (desc j₁ j₂ g₁ g₂ h) := by
-  have hloc : IsZariskiLocalAtSource @Flat :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+theorem flat_desc [AlgebraicGeometry.Flat g₁] [AlgebraicGeometry.Flat g₂] : AlgebraicGeometry.Flat (desc j₁ j₂ g₁ g₂ h) := by
+  have hloc : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Flat :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
   have key : ∀ i : WidePushoutShape Bool,
-      Flat (colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h) := by
+      AlgebraicGeometry.Flat (colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h) := by
     intro i
     have e : colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h =
         (cocone j₁ j₂ g₁ g₂ h).ι.app i :=
       colimit.ι_desc (cocone j₁ j₂ g₁ g₂ h) i
     rw [e]
     match i with
-    | none => exact inferInstanceAs (Flat (j₁ ≫ g₁))
-    | some false => exact inferInstanceAs (Flat g₁)
-    | some true => exact inferInstanceAs (Flat g₂)
-  exact IsZariskiLocalAtSource.of_openCover (openCover j₁ j₂) key
+    | none => exact inferInstanceAs (AlgebraicGeometry.Flat (j₁ ≫ g₁))
+    | some false => exact inferInstanceAs (AlgebraicGeometry.Flat g₁)
+    | some true => exact inferInstanceAs (AlgebraicGeometry.Flat g₂)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCover j₁ j₂) key
 
 end Desc
 
@@ -247,7 +249,7 @@ end Desc
 point of `W`. -/
 private theorem exists_eq_of_ι_apply_eq {x : Y₁} {y : Y₂} (hxy : ι₁ j₁ j₂ x = ι₂ j₁ j₂ y) :
     ∃ w : W, j₁ w = x ∧ j₂ w = y := by
-  obtain ⟨k, fi, fj, w, hw₁, hw₂⟩ := (Scheme.IsLocallyDirected.ι_eq_ι_iff (diagram j₁ j₂)).mp
+  obtain ⟨k, fi, fj, w, hw₁, hw₂⟩ := (AlgebraicGeometry.Scheme.IsLocallyDirected.ι_eq_ι_iff (diagram j₁ j₂)).mp
     (show colimit.ι (diagram j₁ j₂) (some false) x = colimit.ι (diagram j₁ j₂) (some true) y
       from hxy)
   cases k with
@@ -268,7 +270,7 @@ theorem exists_eq_iff_mem_range₂ (y : Y₂) :
     exact (exists_eq_of_ι_apply_eq j₁ j₂ hx).imp fun _ hw => hw.2
   · rintro ⟨w, rfl⟩
     refine ⟨j₁ w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glue_condition j₁ j₂]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, glue_condition j₁ j₂]
 
 /-- A point of the first chart lies in the second chart exactly when it comes from the common
 open subscheme. -/
@@ -279,7 +281,7 @@ theorem exists_eq_iff_mem_range₁ (x : Y₁) :
     exact (exists_eq_of_ι_apply_eq j₁ j₂ hy.symm).imp fun _ hw => hw.1
   · rintro ⟨w, rfl⟩
     refine ⟨j₂ w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glue_condition j₁ j₂]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, glue_condition j₁ j₂]
 
 /-- **The common open is the intersection of the two charts**, seen inside the second chart. -/
 theorem preimage_opensRange_ι₁ :
@@ -297,7 +299,7 @@ theorem preimage_opensRange_ι₂ :
 
 /-- The cover of the glued scheme by its two charts. -/
 def chartCover : (glued j₁ j₂).OpenCover :=
-  Scheme.Cover.mkOfCovers Bool (fun b => cond b Y₂ Y₁)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers Bool (fun b => cond b Y₂ Y₁)
     (fun b => match b with | false => ι₁ j₁ j₂ | true => ι₂ j₁ j₂)
     (fun x => by
       rcases ι_jointly_surjective j₁ j₂ x with ⟨y, hy⟩ | ⟨y, hy⟩
@@ -306,21 +308,21 @@ def chartCover : (glued j₁ j₂).OpenCover :=
     (by intro b; cases b <;> dsimp <;> infer_instance)
 
 /-- **A square over the glued scheme is a pullback as soon as it is one over each chart.** -/
-theorem isPullback_of_charts {T Z V : Scheme.{u}} (m : V ⟶ glued j₁ j₂) (n : V ⟶ Z)
+theorem isPullback_of_charts {T Z V : AlgebraicGeometry.Scheme.{u}} (m : V ⟶ glued j₁ j₂) (n : V ⟶ Z)
     (d : glued j₁ j₂ ⟶ T) (t : Z ⟶ T)
     (h₁ : IsPullback (pullback.snd m (ι₁ j₁ j₂)) (pullback.fst m (ι₁ j₁ j₂) ≫ n)
       (ι₁ j₁ j₂ ≫ d) t)
     (h₂ : IsPullback (pullback.snd m (ι₂ j₁ j₂)) (pullback.fst m (ι₂ j₁ j₂) ≫ n)
       (ι₂ j₁ j₂ ≫ d) t) :
     IsPullback m n d t := by
-  refine Scheme.isPullback_of_openCover m n d t (chartCover j₁ j₂) ?_
+  refine AlgebraicGeometry.Scheme.isPullback_of_openCover m n d t (chartCover j₁ j₂) ?_
   intro i
   match i with
   | false => exact h₁
   | true => exact h₂
 
 /-- Pulling back along a chart is compatible with a pullback square over the chart. -/
-private theorem isPullback_pullback_snd_of_isPullback {T Z V Y U A : Scheme.{u}}
+private theorem isPullback_pullback_snd_of_isPullback {T Z V Y U A : AlgebraicGeometry.Scheme.{u}}
     {m : V ⟶ Y} {ι : U ⟶ Y} {f : A ⟶ V} {c : A ⟶ U} (P : IsPullback f c m ι)
     {n : V ⟶ Z} {n' : A ⟶ Z} {d : Y ⟶ T} {g : U ⟶ T} {t : Z ⟶ T}
     (sq : IsPullback c n' g t) (hf : f ≫ n = n') (hg : ι ≫ d = g) :
@@ -333,8 +335,8 @@ private theorem isPullback_pullback_snd_of_isPullback {T Z V Y U A : Scheme.{u}}
 
 section Fibre
 
-variable {W' X₁ X₂ T Z : Scheme.{u}} (k₁ : W' ⟶ X₁) (k₂ : W' ⟶ X₂)
-  [IsOpenImmersion k₁] [IsOpenImmersion k₂]
+variable {W' X₁ X₂ T Z : AlgebraicGeometry.Scheme.{u}} (k₁ : W' ⟶ X₁) (k₂ : W' ⟶ X₂)
+  [AlgebraicGeometry.IsOpenImmersion k₁] [AlgebraicGeometry.IsOpenImmersion k₂]
   (c₁ : X₁ ⟶ Y₁) (c₂ : X₂ ⟶ Y₂) (n₁ : X₁ ⟶ Z) (n₂ : X₂ ⟶ Z)
   (hm : k₁ ≫ (c₁ ≫ ι₁ j₁ j₂) = k₂ ≫ (c₂ ≫ ι₂ j₁ j₂))
 
@@ -350,19 +352,19 @@ theorem preimage_opensRange_ι₁_desc
     rcases ι_jointly_surjective k₁ k₂ x with ⟨a, rfl⟩ | ⟨b, rfl⟩
     · exact ⟨a, rfl⟩
     · have hb : ι₂ j₁ j₂ (c₂ b) ∈ (ι₁ j₁ j₂).opensRange := by
-        rw [← Scheme.Hom.comp_apply, ← ι₂_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm,
-          Scheme.Hom.comp_apply]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← ι₂_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm,
+          AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact hx
       obtain ⟨w, hw⟩ := (exists_eq_iff_mem_range₂ j₁ j₂ (c₂ b)).mp hb
       obtain ⟨v, rfl⟩ : b ∈ k₂.opensRange := by
         rw [← hW₂]
         exact ⟨w, hw⟩
       refine ⟨k₁ v, ?_⟩
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glue_condition k₁ k₂]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, glue_condition k₁ k₂]
   · rintro ⟨a, rfl⟩
     change _ ∈ (ι₁ j₁ j₂).opensRange
     refine ⟨c₁ a, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ι₁_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ι₁_desc]
 
 /-- The second chart of the glued source is exactly the part of it lying over the second chart
 of the glued target. -/
@@ -375,20 +377,20 @@ theorem preimage_opensRange_ι₂_desc
   · intro hx
     rcases ι_jointly_surjective k₁ k₂ x with ⟨a, rfl⟩ | ⟨b, rfl⟩
     · have ha : ι₁ j₁ j₂ (c₁ a) ∈ (ι₂ j₁ j₂).opensRange := by
-        rw [← Scheme.Hom.comp_apply, ← ι₁_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm,
-          Scheme.Hom.comp_apply]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← ι₁_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm,
+          AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact hx
       obtain ⟨w, hw⟩ := (exists_eq_iff_mem_range₁ j₁ j₂ (c₁ a)).mp ha
       obtain ⟨v, rfl⟩ : a ∈ k₁.opensRange := by
         rw [← hW₁]
         exact ⟨w, hw⟩
       refine ⟨k₂ v, ?_⟩
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← glue_condition k₁ k₂]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← glue_condition k₁ k₂]
     · exact ⟨b, rfl⟩
   · rintro ⟨b, rfl⟩
     change _ ∈ (ι₂ j₁ j₂).opensRange
     refine ⟨c₂ b, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ι₂_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ι₂_desc]
 
 variable (g₁ : Y₁ ⟶ T) (g₂ : Y₂ ⟶ T) (h : j₁ ≫ g₁ = j₂ ≫ g₂) (t : Z ⟶ T)
   (hn : k₁ ≫ n₁ = k₂ ≫ n₂)
@@ -398,7 +400,7 @@ of the glued target with the glued source. -/
 theorem isPullback_ι₁_desc (hW₂ : c₂ ⁻¹ᵁ j₂.opensRange = k₂.opensRange) :
     IsPullback (ι₁ k₁ k₂) c₁ (desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm)
       (ι₁ j₁ j₂) :=
-  (IsOpenImmersion.isPullback c₁ (ι₁ k₁ k₂) (ι₁ j₁ j₂) _
+  (AlgebraicGeometry.IsOpenImmersion.isPullback c₁ (ι₁ k₁ k₂) (ι₁ j₁ j₂) _
     (ι₁_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm)
     (preimage_opensRange_ι₁_desc j₁ j₂ k₁ k₂ c₁ c₂ hm hW₂)).flip
 
@@ -407,7 +409,7 @@ chart of the glued target with the glued source. -/
 theorem isPullback_ι₂_desc (hW₁ : c₁ ⁻¹ᵁ j₁.opensRange = k₁.opensRange) :
     IsPullback (ι₂ k₁ k₂) c₂ (desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm)
       (ι₂ j₁ j₂) :=
-  (IsOpenImmersion.isPullback c₂ (ι₂ k₁ k₂) (ι₂ j₁ j₂) _
+  (AlgebraicGeometry.IsOpenImmersion.isPullback c₂ (ι₂ k₁ k₂) (ι₂ j₁ j₂) _
     (ι₂_desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hm)
     (preimage_opensRange_ι₂_desc j₁ j₂ k₁ k₂ c₁ c₂ hm hW₁)).flip
 
@@ -433,3 +435,4 @@ end Fibre
 end AlgebraicGeometry.SpanGlue
 
 end
+end Stacks

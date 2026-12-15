@@ -93,7 +93,7 @@ and they carry their attributes where they are proved.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianSupportedCounit
 open Stacks.Cohomology.AbelianSupportedCounitForget
 open Stacks.Cohomology.ModulePushforwardComparison

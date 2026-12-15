@@ -54,7 +54,7 @@ universe u v w d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 
 variable {Y : AlgebraicGeometry.RingedSite.{w, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}]
@@ -139,7 +139,7 @@ on the nose, and the structure sheaf in degree zero as its unit. The coherence i
 Tag 0FPT, transported by `CategoryTheory.MonoidalCategory.reseat`. -/
 @[instance_reducible]
 def monoidal : MonoidalCategory (DerivedModules.{w, u, u, d} Y) :=
-  @reseat (DerivedModules.{w, u, u, d} Y) _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
+  @CategoryTheory.MonoidalCategory.reseat (DerivedModules.{w, u, u, d} Y) _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
     T.monoidalTensorIso (DerivedMonoidalGeneral.canonicalUnitIso Y.O)
 
 /-- The tensor product of `Stacks.SheafOfModules.DerivedTensorProduct.monoidal` is the bifunctor
@@ -169,11 +169,11 @@ comparison of the two bifunctors**, `CategoryTheory.MonoidalCategory.reseat_asso
 re-seating defining `Stacks.SheafOfModules.DerivedTensorProduct.monoidal`. -/
 theorem associatorGeneral_hom (K L M : DerivedModules.{w, u, u, d} Y) :
     (T.associatorGeneral K L M).hom =
-      ((reseatIso T.monoidalTensorIso ((T.tensor.obj K).obj L) M).inv ≫
-          ((reseatIso T.monoidalTensorIso K L).inv ⊗ₘ 𝟙 M)) ≫
-        (α_ K L M).hom ≫ (𝟙 K ⊗ₘ (reseatIso T.monoidalTensorIso L M).hom) ≫
-          (reseatIso T.monoidalTensorIso K ((T.tensor.obj L).obj M)).hom :=
-  reseat_associator T.monoidalTensorIso (DerivedMonoidalGeneral.canonicalUnitIso Y.O) K L M
+      ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso ((T.tensor.obj K).obj L) M).inv ≫
+          ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso K L).inv ⊗ₘ 𝟙 M)) ≫
+        (α_ K L M).hom ≫ (𝟙 K ⊗ₘ (CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso L M).hom) ≫
+          (CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso K ((T.tensor.obj L).obj M)).hom :=
+  CategoryTheory.MonoidalCategory.reseat_associator T.monoidalTensorIso (DerivedMonoidalGeneral.canonicalUnitIso Y.O) K L M
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (Modules.{w, u, u} Y)] in
@@ -188,7 +188,7 @@ read through the comparison `monoidalTensorIso` of the two bifunctors. -/
 theorem comparison_eq (A B : CochainComplex (Modules.{w, u, u} Y) ℤ) (hA : IsKFlat Y.O A)
     (hB : IsKFlat Y.O B) :
     T.comparison A B hA hB =
-      (reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj A)
+      (CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj A)
         (DerivedCategory.Q.obj B)).symm ≪≫ DerivedMonoidalGeneral.kFlatComparison Y.O hA hB :=
   iso_eq_symm_trans_of_eq (Iso.ext (T.monoidalTensorIso_hom_app_app A B hA hB))
 
@@ -197,23 +197,23 @@ theorem comparison_eq (A B : CochainComplex (Modules.{w, u, u} Y) ℤ) (hA : IsK
 private theorem reseat_kFlatComparison_associator {K L M : CochainComplex (Modules.{w, u, u} Y) ℤ}
     (hK : DerivedMonoidalGeneral.KFlat Y.O K) (hL : DerivedMonoidalGeneral.KFlat Y.O L)
     (hM : DerivedMonoidalGeneral.KFlat Y.O M) :
-    (T.tensor.map ((reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj K)
+    (T.tensor.map ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj L)).symm ≪≫
           DerivedMonoidalGeneral.kFlatComparison Y.O hK hL).hom).app
           (DerivedCategory.Q.obj M) ≫
-        ((reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj (K ⊗ L))
+        ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj (K ⊗ L))
           (DerivedCategory.Q.obj M)).symm ≪≫ DerivedMonoidalGeneral.kFlatComparison Y.O
             (CochainComplex.KFlatMonoidal.kFlat_tensor (Modules.{w, u, u} Y) hK hL) hM).hom ≫
           DerivedCategory.Q.map (α_ K L M).hom =
       (T.associatorGeneral (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
             (DerivedCategory.Q.obj M)).hom ≫
-        (T.tensor.obj (DerivedCategory.Q.obj K)).map ((reseatIso T.monoidalTensorIso
+        (T.tensor.obj (DerivedCategory.Q.obj K)).map ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso
           (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M)).symm ≪≫
             DerivedMonoidalGeneral.kFlatComparison Y.O hL hM).hom ≫
-          ((reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj K)
+          ((CategoryTheory.MonoidalCategory.reseatIso T.monoidalTensorIso (DerivedCategory.Q.obj K)
             (DerivedCategory.Q.obj (L ⊗ M))).symm ≪≫ DerivedMonoidalGeneral.kFlatComparison Y.O hK
               (CochainComplex.KFlatMonoidal.kFlat_tensor (Modules.{w, u, u} Y) hL hM)).hom :=
-  reseat_associativity T.monoidalTensorIso (DerivedMonoidalGeneral.kFlatComparison Y.O hK hL)
+  CategoryTheory.MonoidalCategory.reseat_associativity T.monoidalTensorIso (DerivedMonoidalGeneral.kFlatComparison Y.O hK hL)
     (DerivedMonoidalGeneral.kFlatComparison Y.O
       (CochainComplex.KFlatMonoidal.kFlat_tensor (Modules.{w, u, u} Y) hK hL) hM)
     (DerivedMonoidalGeneral.kFlatComparison Y.O hL hM)

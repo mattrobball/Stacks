@@ -68,7 +68,7 @@ public theorem pieceSectionHom_source_le (n : ℕ) (W : s.base.Opens)
   refine Eq.trans (congrArg ((s'.algebra.piece (n : ℤ)).val.map (homOfLE h').op)
     (pieceSectionHom_apply g Φ n W W₂' h₂ a)) ?_
   refine ((PresheafOfModules.naturality_apply (Φ.app (n : ℤ)).val (homOfLE h').op
-    (Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W₂' h₂ a)).symm).trans ?_
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W₂' h₂ a)).symm).trans ?_
   exact congrArg (fun z => (Φ.app (n : ℤ)).val.app (op W₁') z)
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g
       (s.algebra.piece (n : ℤ)) W W₂' W₁' h₂ h' h₁ a)

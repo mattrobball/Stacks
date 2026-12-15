@@ -52,7 +52,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 variable {X' X Y' Y : Scheme.{u}} {f' : X' ⟶ Y'} {f : X ⟶ Y} (g' : X' ⟶ X) (g : Y' ⟶ Y)
-  (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
   (Λ : Type r) [CommRing Λ]
   [(derivedLowerShriekUnbounded.{u, r} f j Λ).IsLeftAdjoint]
   [(derivedLowerShriekUnbounded.{u, r} f' j' Λ).IsLeftAdjoint]

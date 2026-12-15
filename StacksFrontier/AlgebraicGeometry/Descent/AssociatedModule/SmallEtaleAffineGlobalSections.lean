@@ -27,17 +27,19 @@ final object `S / S` is terminal and the restricted module is cartesian over eve
 * `AlgebraicGeometry.SmallEtale.bijective_val_app_final_of_isCartesianOnAffines`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A sheaf of modules on the small étale site of a scheme which is cartesian between affine
 objects is determined by its sections over an affine terminal object**: evaluation at such an
@@ -109,3 +111,4 @@ theorem exists_sheafOfModules_sections_iso_structureSheaf {t : SmallEtale B S hS
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -84,8 +84,8 @@ statement of Tag 0FIK is proved in `...WeilCohomology.Concrete.TraceUniqueness`.
 
 namespace Stacks.WeilCohomology
 
-open CategoryTheory CategoryTheory.GradedObject CategoryTheory.GradedObject.Monoidal
-open MonoidalCategory ModuleCat
+open _root_.CategoryTheory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
+open MonoidalCategory _root_.ModuleCat
 open scoped TensorProduct
 
 universe uF
@@ -111,20 +111,20 @@ theorem coevContract_eq_sum (s : Finset (X × Y))
 /-- Contracting the coevaluation against the functional `ε(-, x)` returns `x`: this is the first
 triangle identity. -/
 theorem coevContract_flip_pairingU (x : X) :
-    coevContract X Y ((pairingU X Y).flip x) = x := by
+    coevContract X Y ((ModuleCat.pairingU X Y).flip x) = x := by
   obtain ⟨s, hs⟩ := TensorProduct.exists_finset ((η_ X Y).hom (1 : F))
   rw [coevContract_eq_sum X Y s hs]
-  exact .trans (Finset.sum_congr rfl fun _ _ => rfl) (expand_X X Y s hs x)
+  exact .trans (Finset.sum_congr rfl fun _ _ => rfl) (ModuleCat.expand_X X Y s hs x)
 
 /-- Pairing the contraction of the coevaluation against `μ` with the evaluation returns `μ`:
 this is the second triangle identity. -/
 theorem flip_pairingU_coevContract (μ : Y →ₗ[F] F) :
-    (pairingU X Y).flip (coevContract X Y μ) = μ := by
+    (ModuleCat.pairingU X Y).flip (coevContract X Y μ) = μ := by
   obtain ⟨s, hs⟩ := TensorProduct.exists_finset ((η_ X Y).hom (1 : F))
   ext y
-  have h := congrArg μ (expand_Y X Y s hs y)
+  have h := congrArg μ (ModuleCat.expand_Y X Y s hs y)
   rw [map_sum] at h
-  simp only [map_smul, smul_eq_mul, ← pairingU_apply] at h
+  simp only [map_smul, smul_eq_mul, ← ModuleCat.pairingU_apply] at h
   rw [LinearMap.flip_apply, coevContract_eq_sum X Y s hs, map_sum, ← h]
   exact Finset.sum_congr rfl fun x _ => by rw [map_smul, smul_eq_mul, mul_comm]
 
@@ -132,14 +132,14 @@ theorem flip_pairingU_coevContract (μ : Y →ₗ[F] F) :
 `η` against a functional on `Y` is a linear isomorphism `Y^* ≃ X`, inverse to the evaluation
 pairing. -/
 noncomputable def coevEquiv : (Y →ₗ[F] F) ≃ₗ[F] X :=
-  LinearEquiv.ofLinearMap (coevContract X Y) (pairingU X Y).flip
+  LinearEquiv.ofLinearMap (coevContract X Y) (ModuleCat.pairingU X Y).flip
     (LinearMap.ext fun x => coevContract_flip_pairingU X Y x)
     (LinearMap.ext fun μ => flip_pairingU_coevContract X Y μ)
 
 @[simp] theorem coevEquiv_apply (μ : Y →ₗ[F] F) : coevEquiv X Y μ = coevContract X Y μ := rfl
 
 @[simp] theorem coevEquiv_symm_apply (x : X) :
-    (coevEquiv X Y).symm x = (pairingU X Y).flip x := rfl
+    (coevEquiv X Y).symm x = (ModuleCat.pairingU X Y).flip x := rfl
 
 end Ungraded
 
@@ -155,20 +155,20 @@ Read with `V i = H^i(X)`, `W (-i) = H^{2d - i}(X)(d)` and the left-dual structur
 of Tag 0FIJ, whose coevaluation is multiplication by `γ([Δ])`, this is the perfect duality of
 Tag 0FIK. The inverse is the pairing of Tag 0FFV, recorded in `diagonalDuality_symm_apply`. -/
 noncomputable def diagonalDuality (i : ℤ) : (W (-i) →ₗ[F] F) ≃ₗ[F] V i :=
-  letI := exactPairingApply V W i
+  letI := CategoryTheory.GradedObject.Monoidal.exactPairingApply V W i
   coevEquiv (V i) (W (-i))
 
 /-- The duality is contraction against the degree-`i` Künneth component of `γ([Δ])`. -/
 theorem diagonalDuality_apply (i : ℤ) (μ : W (-i) →ₗ[F] F) :
     diagonalDuality V W i μ =
       TensorProduct.rid F (V i)
-        (LinearMap.lTensor (V i) μ ((coevApply V W i).hom (1 : F))) :=
+        (LinearMap.lTensor (V i) μ ((CategoryTheory.GradedObject.Monoidal.coevApply V W i).hom (1 : F))) :=
   rfl
 
 /-- The inverse of the duality defined by `γ([Δ])` is the degreewise pairing whose perfectness
 is Tag 0FFV. -/
 theorem diagonalDuality_symm_apply (i : ℤ) (a : V i) :
-    (diagonalDuality V W i).symm a = (gradedPairing V W i).flip a :=
+    (diagonalDuality V W i).symm a = (CategoryTheory.GradedObject.Monoidal.gradedPairing V W i).flip a :=
   rfl
 
 /-- Two functionals with the same contraction against `γ([Δ])` are equal. -/

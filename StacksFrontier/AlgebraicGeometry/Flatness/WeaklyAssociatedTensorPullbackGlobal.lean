@@ -121,7 +121,7 @@ theorem weaklyAssociatedPoints_tensorPullback_eq_of_localFormula
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (hF : IsFlatOver f.toLRSHom.toShHom F) :
+    (hF : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     weaklyAssociatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
@@ -142,7 +142,7 @@ theorem weaklyAssociatedPoints_tensorPullback_eq_of_formula
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (hF : IsFlatOver f.toLRSHom.toShHom F) :
+    (hF : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     weaklyAssociatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
@@ -170,7 +170,7 @@ tag 05ID. The full tag, with no such hypothesis, is
 theorem weaklyAssociatedPoints_tensorPullback_subset
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-    (hF : IsFlatOver f.toLRSHom.toShHom F)
+    (hF : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F)
     (hfg : ∀ s : S, (IsLocalRing.maximalIdeal (S.presheaf.stalk s)).FG) :
     weaklyAssociatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor

@@ -38,18 +38,20 @@ isomorphism described on the colimit generators.
 * [Stacks Project, Tag 0F6N](https://stacks.math.columbia.edu/tag/0F6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section ProperSupportPresheaf
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The map on proper-support sections induced by a morphism of abelian sheaves on the small
 étale site of `X`, as a morphism of abelian presheaves on the small étale site of `Y`. -/
@@ -80,8 +82,8 @@ end ProperSupportPresheaf
 section Comparison
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max u v})
 
 /-- Base change of supported sections along a morphism `V' ⟶ V` of the small étale site of `Y`,
@@ -98,8 +100,8 @@ variable (hsmall : ∀ V : SmallEtale B Y.obj Y.property, Small.{max u v} (Finit
       ((SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ AddCommGrpCat.{max u v}) //
     FiniteSupportPushforwardSpec B f hsmall P})
 
-omit [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The restriction rule of the finite-support direct image on a colimit generator, with base
 change of supported sections read as a morphism of the diagrams of supported sections. -/
 private lemma map_restrict_diagramBaseChange {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V)
@@ -139,15 +141,15 @@ end Comparison
 section Functorial
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (hsmall : ∀ V : SmallEtale B Y.obj Y.property, Small.{max u v} (FiniteSupport B f V))
   (P : {P : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max u v} ⥤
       ((SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ AddCommGrpCat.{max u v}) //
     FiniteSupportPushforwardSpec B f hsmall P})
 
-omit [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The action of a morphism of abelian sheaves on the finite-support direct image, read on a
 colimit generator through the induced morphism of the diagrams of supported sections. -/
 private lemma map_sheaf_diagramMap
@@ -209,8 +211,8 @@ carrying a supported section goes to the section of `f_!F` which restricts to th
 the canonical open of the support. -/
 @[stacks 0F6N, sga "4 XVII 6.3.16" "colimit formula"]
 public def finiteSupportPushforwardIso (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
     let hsmall : ∀ V : SmallEtale B Y.obj Y.property,
       Small.{max u v} (FiniteSupport B f V) := fun _ => inferInstance
     let P := finiteSupportPushforward.{u, max u v} B f hsmall
@@ -248,3 +250,4 @@ public def finiteSupportPushforwardIso (B : BigEtaleSite.{u}) {X Y : B.Scheme} (
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

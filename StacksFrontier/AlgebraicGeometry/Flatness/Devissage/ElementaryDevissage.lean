@@ -68,14 +68,16 @@ image of the fibre of `i ≫ f` is the image of the support.
 * [Stacks Project, Tag 057S](https://stacks.math.columbia.edu/tag/057S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.AffineBaseChangeIso Stacks.AlgebraicGeometry.AffinePushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 057S.** An *elementary dévissage* of a finite-type quasi-coherent
 module `F` along `f : X ⟶ S` at a point `x` of the support of its fibre: elementary étale
@@ -85,14 +87,14 @@ neighbourhoods `U` of `(X, x)` and `V` of `(S, f x)`, a finitely presented close
 
 The data are recorded as a structure rather than existentially quantified so that later
 statements can refer to one chosen construction. -/
-structure ElementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+structure ElementaryDevissage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) where
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) where
   /-- The relative dimension of the smooth morphism. -/
   n : ℕ
   /-- It is the local dimension of the support of the fibre module at `x`. -/
   dimension : topologicalKrullDimAt
-    (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+    (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
       ⟨f.asFiber x, hx⟩ = n
   /-- The elementary étale neighbourhood of the source. -/
   U : EtaleNeighborhood X x
@@ -101,9 +103,9 @@ structure ElementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (
   elementary_U : U.IsElementary
   elementary_V : V.IsElementary
   /-- The closed subscheme of the source neighbourhood carrying the module. -/
-  Z : Scheme.{u}
+  Z : AlgebraicGeometry.Scheme.{u}
   /-- The smooth scheme over the base neighbourhood. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the source neighbourhood over the base neighbourhood. -/
   toBase : U.scheme ⟶ V.scheme
   /-- The closed immersion. -/
@@ -120,18 +122,18 @@ structure ElementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (
   commutes_closed : i ≫ toBase = π ≫ h
   point_closed : i z = U.point
   point_base : h (π z) = V.point
-  affine_U : IsAffine U.scheme
-  affine_V : IsAffine V.scheme
-  affine_Z : IsAffine Z
-  affine_Y : IsAffine Y
-  closedImmersion : IsClosedImmersion i
+  affine_U : AlgebraicGeometry.IsAffine U.scheme
+  affine_V : AlgebraicGeometry.IsAffine V.scheme
+  affine_Z : AlgebraicGeometry.IsAffine Z
+  affine_Y : AlgebraicGeometry.IsAffine Y
+  closedImmersion : AlgebraicGeometry.IsClosedImmersion i
   finitePresentation : FinitePresentation i
   /-- The direct image of the module is the pullback of `F`. -/
-  sheafIso : (Scheme.Modules.pushforward i).obj G ≅
-    (Scheme.Modules.pullback U.toBase).obj F
+  sheafIso : (AlgebraicGeometry.Scheme.Modules.pushforward i).obj G ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F
   finiteType_G : G.IsFiniteType
   quasicoherent_G : G.IsQuasicoherent
-  finite_π : IsFinite π
+  finite_π : AlgebraicGeometry.IsFinite π
   singleton_fiber : ∀ z' : Z, π z' = π z ↔ z' = z
   /-- The residue field of `Y` at `π z` is purely transcendental over the residue field of the
   base neighbourhood at its point. -/
@@ -140,54 +142,54 @@ structure ElementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (
       ((V.scheme.residueFieldCongr point_base).inv ≫ h.residueFieldMap (π z)).hom.toAlgebra
     PurelyTranscendental (V.scheme.residueField V.point) (Y.residueField (π z))
   /-- The morphism `h : Y ⟶ V` is smooth of relative dimension `n`. -/
-  smooth : SmoothOfRelativeDimension n h
+  smooth : AlgebraicGeometry.SmoothOfRelativeDimension n h
   /-- Every fibre of `h : Y ⟶ V` is geometrically integral. -/
-  integral_fibers : ∀ s' : V.scheme, GeometricallyIntegral (h.fiberToSpecResidueField s')
+  integral_fibers : ∀ s' : V.scheme, AlgebraicGeometry.GeometricallyIntegral (h.fiberToSpecResidueField s')
 
 namespace ElementaryDevissage
 
 /-- A point of the support of the fibre module which is in the image of a closed subscheme whose
 fibre has exactly that image lifts to a point of the closed subscheme. -/
-private theorem exists_point_of_mem_supp {X S Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
+private theorem exists_point_of_mem_supp {X S Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
     (F : X.Modules) (x : X)
     (hRange : Set.range (fun z : (i ≫ f).fiber (f x) => i ((i ≫ f).fiberι (f x) z)) =
       f.fiberι (f x) '' SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (hSupport : f.asFiber x ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
     ∃ z : Z, i z = x ∧ (i ≫ f) z = f x := by
   have hxImage := Set.mem_image_of_mem (f.fiberι (f x)) hSupport
   rw [← hRange] at hxImage
   obtain ⟨w, hw⟩ := hxImage
   have hix : i ((i ≫ f).fiberι (f x) w) = x := by
-    simpa only [Scheme.Hom.fiberι_asFiber] using hw
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hw
   exact ⟨(i ≫ f).fiberι (f x) w, hix, congrArg f hix⟩
 
 /-- The restriction of a morphism locally of finite type to a pair of opens is locally of finite
 type. -/
-private lemma locallyOfFiniteType_resLE {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
-    (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V) [LocallyOfFiniteType f] :
-    LocallyOfFiniteType (f.resLE V U hUV) := by
-  delta Scheme.Hom.resLE
+private lemma locallyOfFiniteType_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+    (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.LocallyOfFiniteType (f.resLE V U hUV) := by
+  delta AlgebraicGeometry.Scheme.Hom.resLE
   infer_instance
 
 /-- The inclusions of open subschemes commute with a restricted morphism on points. -/
-private lemma ι_resLE_apply {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
+private lemma ι_resLE_apply {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) (y : U.toScheme) : V.ι (f.resLE V U hUV y) = f (U.ι y) := by
-  have := congrArg (fun q : U.toScheme ⟶ S => q y) (Scheme.Hom.resLE_comp_ι f (e := hUV))
-  simpa only [Scheme.Hom.comp_apply] using this
+  have := congrArg (fun q : U.toScheme ⟶ S => q y) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f (e := hUV))
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using this
 
 /-- The pullback of a finite-type quasi-coherent module is finite-type and quasi-coherent. -/
-private theorem pullback_isFiniteType_and_isQuasicoherent {X Y : Scheme.{u}} (g : X ⟶ Y)
+private theorem pullback_isFiniteType_and_isQuasicoherent {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (F : Y.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
-    ((Scheme.Modules.pullback g).obj F).IsFiniteType ∧
-      ((Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsFiniteType ∧
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
   ⟨SheafOfModules.pullback_isFiniteType g.toLRSHom.toShHom F,
     @SheafOfModules.modulePullback_isQuasicoherent _ _ g.toLRSHom.toShHom F
       ‹F.IsQuasicoherent›⟩
 
 /-- The base change of a morphism of finite presentation is of finite presentation. -/
-private theorem finitePresentation_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X}
+private theorem finitePresentation_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X}
     {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback fst snd f g)
     (hf : FinitePresentation f) : FinitePresentation snd :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback sq hf.1,
@@ -197,58 +199,58 @@ private theorem finitePresentation_of_isPullback {P X Y Z : Scheme.{u}} {fst : P
 /-- Restricting to affine opens around a point and its image does not change the local
 dimension of the support of the fibre module: the fibre of the restricted morphism is an open
 subspace of the original fibre, and the supports correspond. -/
-private theorem topologicalKrullDimAt_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+private theorem topologicalKrullDimAt_supp_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsFiniteType] (x : X) (U : X.Opens) (V : S.Opens) (hxU : x ∈ U) (hUV : U ≤ f ⁻¹ᵁ V)
     (hx : f.asFiber x ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
     let f' := f.resLE V U hUV
     let x' : U.toScheme := ⟨x, hxU⟩
-    let F' := (Scheme.Modules.pullback U.ι).obj F
+    let F' := (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F
     let T' := SheafOfModules.supp
-      ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F')
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F')
     ∃ hx' : f'.asFiber x' ∈ T',
       topologicalKrullDimAt T' ⟨f'.asFiber x', hx'⟩ =
         topologicalKrullDimAt
-          (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+          (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
           ⟨f.asFiber x, hx⟩ := by
   let jX : U.toScheme ⟶ X := U.ι
   let jS : V.toScheme ⟶ S := V.ι
   let f' : U.toScheme ⟶ V.toScheme := f.resLE V U hUV
   let x' : U.toScheme := ⟨x, hxU⟩
-  let T := SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)
-  let F' := (Scheme.Modules.pullback jX).obj F
+  let T := SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)
+  let F' := (AlgebraicGeometry.Scheme.Modules.pullback jX).obj F
   have : F'.IsFiniteType := SheafOfModules.pullback_isFiniteType jX.toLRSHom.toShHom F
-  let T' := SheafOfModules.supp ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F')
-  have hfac : f' ≫ jS = jX ≫ f := Scheme.Hom.resLE_comp_ι f (e := hUV)
+  let T' := SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F')
+  have hfac : f' ≫ jS = jX ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f (e := hUV)
   have hs : jS (f' x') = f x := ι_resLE_apply f V U hUV x'
   let jSpecMap : S.residueField (f x) ⟶ V.toScheme.residueField (f' x') :=
     (S.residueFieldCongr hs).inv ≫ jS.residueFieldMap (f' x')
   have hjSpecMap : V.toScheme.fromSpecResidueField (f' x') ≫ jS =
-      Spec.map jSpecMap ≫ S.fromSpecResidueField (f x) := by
-    have hres : Spec.map ((S.residueFieldCongr hs).inv) ≫ S.fromSpecResidueField (f x) =
+      AlgebraicGeometry.Spec.map jSpecMap ≫ S.fromSpecResidueField (f x) := by
+    have hres : AlgebraicGeometry.Spec.map ((S.residueFieldCongr hs).inv) ≫ S.fromSpecResidueField (f x) =
         S.fromSpecResidueField (jS (f' x')) := by
-      rw [Scheme.residueFieldCongr_inv]
-      exact Scheme.residueFieldCongr_fromSpecResidueField hs.symm
+      rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv]
+      exact AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hs.symm
     calc
       V.toScheme.fromSpecResidueField (f' x') ≫ jS =
-          Spec.map (jS.residueFieldMap (f' x')) ≫ S.fromSpecResidueField (jS (f' x')) :=
+          AlgebraicGeometry.Spec.map (jS.residueFieldMap (f' x')) ≫ S.fromSpecResidueField (jS (f' x')) :=
         (jS.SpecMap_residueFieldMap_fromSpecResidueField (f' x')).symm
-      _ = Spec.map (jS.residueFieldMap (f' x')) ≫
-            (Spec.map ((S.residueFieldCongr hs).inv) ≫ S.fromSpecResidueField (f x)) := by
+      _ = AlgebraicGeometry.Spec.map (jS.residueFieldMap (f' x')) ≫
+            (AlgebraicGeometry.Spec.map ((S.residueFieldCongr hs).inv) ≫ S.fromSpecResidueField (f x)) := by
         rw [hres]
-      _ = (Spec.map (jS.residueFieldMap (f' x')) ≫
-            Spec.map ((S.residueFieldCongr hs).inv)) ≫ S.fromSpecResidueField (f x) := by
+      _ = (AlgebraicGeometry.Spec.map (jS.residueFieldMap (f' x')) ≫
+            AlgebraicGeometry.Spec.map ((S.residueFieldCongr hs).inv)) ≫ S.fromSpecResidueField (f x) := by
         simp [Category.assoc]
-      _ = Spec.map ((S.residueFieldCongr hs).inv ≫ jS.residueFieldMap (f' x')) ≫
-            S.fromSpecResidueField (f x) := by rw [← Spec.map_comp]
-      _ = Spec.map jSpecMap ≫ S.fromSpecResidueField (f x) := rfl
+      _ = AlgebraicGeometry.Spec.map ((S.residueFieldCongr hs).inv ≫ jS.residueFieldMap (f' x')) ≫
+            S.fromSpecResidueField (f x) := by rw [← AlgebraicGeometry.Spec.map_comp]
+      _ = AlgebraicGeometry.Spec.map jSpecMap ≫ S.fromSpecResidueField (f x) := rfl
   let jFib : f'.fiber (f' x') ⟶ f.fiber (f x) :=
     pullback.map f' (V.toScheme.fromSpecResidueField (f' x')) f (S.fromSpecResidueField (f x))
-      jX (Spec.map jSpecMap) jS hfac hjSpecMap
+      jX (AlgebraicGeometry.Spec.map jSpecMap) jS hfac hjSpecMap
   have hjFib : jFib ≫ f.fiberι (f x) = f'.fiberι (f' x') ≫ jX := by
     change pullback.lift
         (pullback.fst f' (V.toScheme.fromSpecResidueField (f' x')) ≫ jX)
-        (pullback.snd f' (V.toScheme.fromSpecResidueField (f' x')) ≫ Spec.map jSpecMap) _ ≫
+        (pullback.snd f' (V.toScheme.fromSpecResidueField (f' x')) ≫ AlgebraicGeometry.Spec.map jSpecMap) _ ≫
       pullback.fst f (S.fromSpecResidueField (f x)) = _
     exact pullback.lift_fst _ _ _
   let A : Set U.toScheme := f' ⁻¹' {f' x'}
@@ -282,7 +284,7 @@ private theorem topologicalKrullDimAt_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S
     apply Subtype.ext
     change f.fiberι (f x) (jFib y) = jX (f'.fiberι (f' x') y)
     have hh := congrArg (fun q : f'.fiber (f' x') ⟶ X => q y) hjFib
-    simpa only [Scheme.Hom.comp_apply] using hh
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
   have hjFibEmbedding : Topology.IsOpenEmbedding (fun y : f'.fiber (f' x') => jFib y) := by
     rw [hmap]
     exact eGlobal.symm.isOpenEmbedding.comp (hk.comp eLocal.isOpenEmbedding)
@@ -291,13 +293,13 @@ private theorem topologicalKrullDimAt_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S
     have hh := congrArg (fun q : f'.fiber (f' x') ⟶ X => q (f'.asFiber x')) hjFib
     change f.fiberι (f x) (jFib (f'.asFiber x')) =
       jX (f'.fiberι (f' x') (f'.asFiber x')) at hh
-    rw [Scheme.Hom.fiberι_asFiber] at hh
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] at hh
     have hh' : f.fiberι (f x) (jFib (f'.asFiber x')) = x := by simpa [x', jX] using hh
-    simpa [Scheme.Hom.fiberι_asFiber] using hh'
+    simpa [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hh'
   have hT : T' = jFib ⁻¹' T := by
-    change SheafOfModules.supp ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F') =
+    change SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj F') =
       jFib ⁻¹' SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)
     rw [Stacks.Modules.supp_pullback (f'.fiberι (f' x')) F',
       Stacks.Modules.supp_pullback jX F, Stacks.Modules.supp_pullback (f.fiberι (f x)) F]
     ext y
@@ -320,16 +322,16 @@ private theorem topologicalKrullDimAt_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S
         topologicalKrullDimAt (jFib ⁻¹' T) ⟨f'.asFiber x', hmem'⟩ :=
       topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hT) _
     _ = topologicalKrullDimAt T ⟨jFib (f'.asFiber x'), hmem'⟩ :=
-      ((hjFibEmbedding.restrictPreimage T).topologicalKrullDimAt_eq
-        ⟨f'.asFiber x', hmem'⟩).symm
+      ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (hjFibEmbedding.restrictPreimage T)
+        ⟨f'.asFiber x', hmem'⟩)).symm
     _ = topologicalKrullDimAt T ⟨f.asFiber x, hx⟩ :=
       congrArg (topologicalKrullDimAt T) (Subtype.ext hpt)
 
 /-- If the image of the fibre of `i ≫ f` through a closed immersion `i` is the image of a subset
 `T` of the fibre of `f`, then the local dimension of `T` at a point of `T` is the local
 dimension of the fibre of `i ≫ f` at a preimage of that point. -/
-theorem topologicalKrullDimAt_fiber_eq_supp {X S Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
-    [IsClosedImmersion i] (x : X) (T : Set (f.fiber (f x)))
+theorem topologicalKrullDimAt_fiber_eq_supp {X S Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (x : X) (T : Set (f.fiber (f x)))
     (hRange : Set.range (fun z : (i ≫ f).fiber (f x) => i ((i ≫ f).fiberι (f x) z)) =
       f.fiberι (f x) '' T)
     (hx : f.asFiber x ∈ T) (z : Z) (hiz : i z = x) :
@@ -348,7 +350,7 @@ theorem topologicalKrullDimAt_fiber_eq_supp {X S Z : Scheme.{u}} (f : X ⟶ S) (
     constructor
     · rintro ⟨a, rfl⟩
       have hm : i a.val ∈ Set.range (fun w : g.fiber (f x) => i (g.fiberι (f x) w)) :=
-        ⟨(g.fiberHomeo (f x)).symm a, by simp [Scheme.Hom.fiberι_fiberHomeo_symm]⟩
+        ⟨(g.fiberHomeo (f x)).symm a, by simp [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]⟩
       obtain ⟨t, ht, hty⟩ := (Set.mem_image _ _ _).mp (hRange ▸ hm)
       refine ⟨t, ht, ?_⟩
       apply Subtype.ext
@@ -378,7 +380,7 @@ theorem topologicalKrullDimAt_fiber_eq_supp {X S Z : Scheme.{u}} (f : X ⟶ S) (
     have hkz : k a = f.fiberHomeo (f x) (f.asFiber x) := by
       apply Subtype.ext
       change i z = f.fiberι (f x) (f.asFiber x)
-      rw [Scheme.Hom.fiberι_asFiber]
+      rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
       exact hiz
     have he : Homeomorph.setCongr hkRange (hk.toHomeomorph a) = eSupport ⟨f.asFiber x, hx⟩ :=
       Subtype.ext hkz
@@ -392,7 +394,7 @@ theorem topologicalKrullDimAt_fiber_eq_supp {X S Z : Scheme.{u}} (f : X ⟶ S) (
 
 /-- Pure transcendence of the residue field extension at a point transfers along an equality of
 points. -/
-private theorem purelyTranscendental_residueField_congr {V Y : Scheme.{u}} (h : Y ⟶ V) (v : V)
+private theorem purelyTranscendental_residueField_congr {V Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ V) (v : V)
     (z y : Y) (hz : h z = v) (hy : h y = v) (hzy : y = z) :
     letI : Algebra (V.residueField v) (Y.residueField z) :=
       ((V.residueFieldCongr hz).inv ≫ h.residueFieldMap z).hom.toAlgebra
@@ -406,25 +408,25 @@ private theorem purelyTranscendental_residueField_congr {V Y : Scheme.{u}} (h : 
 
 /-- The case of Stacks 057S where the support of the fibre module is the whole fibre: the
 closed immersion is the identity and Stacks 057L gives the rest. -/
-private theorem exists_of_supp_eq_univ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+private theorem exists_of_supp_eq_univ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (hSupp : SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) = Set.univ) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) = Set.univ) :
     Nonempty (ElementaryDevissage f F x hx) := by
   obtain ⟨n, hn, U, V, Y, h, π, hUE, hVE, hcomm, hsmooth, hintegral,
       hfinite, hsingle, hpure, hfp, hVaff, hYaff, hUaff⟩ :=
     exists_finite_over_smooth_affine f x
-  let G := (Scheme.Modules.pullback U.toBase).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F
   obtain ⟨hGft, hGqc⟩ := pullback_isFiniteType_and_isQuasicoherent U.toBase F
-  let e : SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) ≃ₜ
+  let e : SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) ≃ₜ
       f.fiber (f x) := (Homeomorph.setCongr hSupp).trans (Homeomorph.Set.univ _)
   have hpoint : e ⟨f.asFiber x, hx⟩ = f.asFiber x := by
     simp only [e, Homeomorph.trans_apply, Homeomorph.Set.univ_apply]
     rfl
   have hdim : topologicalKrullDimAt
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
       ⟨f.asFiber x, hx⟩ = n := by
     rw [topologicalKrullDimAt_eq_of_homeomorph e, hpoint]
     exact hn
@@ -453,7 +455,7 @@ private theorem exists_of_supp_eq_univ {X S : Scheme.{u}} (f : X ⟶ S) [Locally
            affine_Y := hYaff
            closedImmersion := inferInstance
            finitePresentation := ⟨inferInstance, inferInstance, inferInstance⟩
-           sheafIso := (Scheme.Modules.pushforwardId U.scheme).app G
+           sheafIso := (AlgebraicGeometry.Scheme.Modules.pushforwardId U.scheme).app G
            finiteType_G := hGft
            quasicoherent_G := hGqc
            finite_π := hfinite
@@ -463,31 +465,31 @@ private theorem exists_of_supp_eq_univ {X S : Scheme.{u}} (f : X ⟶ S) [Locally
            integral_fibers := hintegral }⟩
 
 /-- Stacks 057S for a morphism of affine schemes. -/
-private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X] [IsAffine S]
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
+private theorem exists_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
     Nonempty (ElementaryDevissage f F x hx) := by
   classical
   obtain ⟨Z, i, G, eQ, hi, hfp, hGqc, hGft, hRange⟩ :=
     exists_finitePresentation_closedSubscheme_fiber_eq_supp f F (f x)
   have : G.IsFiniteType := hGft
   have : G.IsQuasicoherent := hGqc
-  have : IsClosedImmersion i := hi
-  have : IsAffineHom i := inferInstance
-  have : IsAffine Z := isAffine_of_isAffineHom i
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
+  have : AlgebraicGeometry.IsAffineHom i := inferInstance
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom i
   let g : Z ⟶ S := i ≫ f
-  have : LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   obtain ⟨z, hiz, hgz⟩ := exists_point_of_mem_supp f i F x hRange hx
   subst x
   obtain ⟨n, hn, UZ, V, Y, h, π, hUE, hVE, hcomm, hsmooth, hintegral,
       hfinite, hsingle, hpure, hfpπ, hVaff, hYaff, hUZaff⟩ :=
     exists_finite_over_smooth_affine g z
   have hdim := topologicalKrullDimAt_fiber_eq_supp f i (i z)
-    (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f (i z)))).obj F))
+    (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (i z)))).obj F))
     hRange hx z rfl
   have hdim' : topologicalKrullDimAt
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f (i z)))).obj F))
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (i z)))).obj F))
         ⟨f.asFiber (i z), hx⟩ = n := by
     rw [hdim]
     have hbase : g z = f (i z) := rfl
@@ -495,10 +497,10 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
     let H : g.fiber (g z) ≃ₜ g.fiber (f (i z)) :=
       (g.fiberHomeo (g z)).trans (eSet.trans (g.fiberHomeo (f (i z))).symm)
     have hcoe : (↑(g.fiberHomeo (g z) (g.asFiber z)) : Z) = z := by
-      have h₁ := Scheme.Hom.fiberι_fiberHomeo_symm g (g z)
+      have h₁ := AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm g (g z)
         (g.fiberHomeo (g z) (g.asFiber z))
       rw [Homeomorph.symm_apply_apply] at h₁
-      rw [← h₁, Scheme.Hom.fiberι_asFiber]
+      rw [← h₁, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     have hpt : H (g.asFiber z) = (g.fiberHomeo (f (i z))).symm ⟨z, by simp [hbase]⟩ := by
       rw [Homeomorph.eq_symm_apply]
       simp only [H, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]
@@ -521,10 +523,10 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
     rw [EtaleNeighborhood.isElementary_iff]
     exact (EtaleNeighborhood.isElementary_iff V).mp hVE
   -- the closed immersion base changed to `V`, and its étale lift
-  let X₁ := pullback f V.toBase
+  let X₁ := Limits.pullback f V.toBase
   let x₁ : X₁ ⟶ X := pullback.fst f V.toBase
   let v₁ : X₁ ⟶ V.scheme := pullback.snd f V.toBase
-  let Z₁ := pullback i x₁
+  let Z₁ := Limits.pullback i x₁
   let z₁ : Z₁ ⟶ Z := pullback.fst i x₁
   let i₁ : Z₁ ⟶ X₁ := pullback.snd i x₁
   have x₁sq : IsPullback z₁ i₁ i x₁ := IsPullback.of_hasPullback i x₁
@@ -534,26 +536,26 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
   have hCompat : UZ.toBase ≫ i = uX ≫ x₁ := (pullback.lift_fst (UZ.toBase ≫ i) (π ≫ h) _).symm
   let uZ₁ : UZ.scheme ⟶ Z₁ := pullback.lift UZ.toBase uX hCompat
   have huZ₁ : uZ₁ ≫ z₁ = UZ.toBase := pullback.lift_fst UZ.toBase uX hCompat
-  have huZ₁Etale : Etale uZ₁ := by
-    have : Etale (uZ₁ ≫ z₁) := by simpa [huZ₁] using UZ.etale_toBase
-    exact Etale.of_comp uZ₁ z₁
-  have hX₁aff : IsAffine X₁ := inferInstance
-  have hZ₁aff : IsAffine Z₁ := inferInstance
-  have hi₁ : IsClosedImmersion i₁ := inferInstance
+  have huZ₁Etale : AlgebraicGeometry.Etale uZ₁ := by
+    have : AlgebraicGeometry.Etale (uZ₁ ≫ z₁) := by simpa [huZ₁] using UZ.etale_toBase
+    exact AlgebraicGeometry.Etale.of_comp uZ₁ z₁
+  have hX₁aff : AlgebraicGeometry.IsAffine X₁ := inferInstance
+  have hZ₁aff : AlgebraicGeometry.IsAffine Z₁ := inferInstance
+  have hi₁ : AlgebraicGeometry.IsClosedImmersion i₁ := inferInstance
   obtain ⟨W, w, hWaff, hwEtale, eR, heR⟩ :=
     Stacks.Etale.exists_etale_lift_of_isClosedImmersion i₁ uZ₁
   let wX : W ⟶ X := w ≫ x₁
   let wV : W ⟶ V.scheme := w ≫ v₁
-  let Z₂ := pullback i₁ w
+  let Z₂ := Limits.pullback i₁ w
   let z₂ : Z₂ ⟶ Z₁ := pullback.fst i₁ w
   let i₂ : Z₂ ⟶ W := pullback.snd i₁ w
   have wsq : IsPullback z₂ i₂ i₁ w := IsPullback.of_hasPullback i₁ w
   let e₂ : UZ.scheme ≅ Z₂ := eR
   let z₂pt : Z₂ := e₂.hom UZ.point
   -- the module on the twice base-changed closed subscheme
-  let G₁ : Z₁.Modules := (Scheme.Modules.pullback z₁).obj G
+  let G₁ : Z₁.Modules := (AlgebraicGeometry.Scheme.Modules.pullback z₁).obj G
   obtain ⟨hG₁ft, hG₁qc⟩ := pullback_isFiniteType_and_isQuasicoherent z₁ G
-  let GFinal : Z₂.Modules := (Scheme.Modules.pullback z₂).obj G₁
+  let GFinal : Z₂.Modules := (AlgebraicGeometry.Scheme.Modules.pullback z₂).obj G₁
   obtain ⟨hGFinalft, hGFinalqc⟩ := pullback_isFiniteType_and_isQuasicoherent z₂ G₁
   let πFinal : Z₂ ⟶ Y := e₂.inv ≫ π
   let pointFinal : W := i₂ z₂pt
@@ -583,7 +585,7 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
           _ = z₂ ≫ (z₁ ≫ i) := by rw [hZpull]
           _ = z₂ ≫ z₁ ≫ i := rfl
       _ = i z := by simpa [Category.assoc] using congrArg (fun q => i q) hzpoint
-  have hwFinalEtale : Etale wX := inferInstance
+  have hwFinalEtale : AlgebraicGeometry.Etale wX := inferInstance
   let Ufinal : EtaleNeighborhood X (i z) :=
     { scheme := W
       point := pointFinal
@@ -592,29 +594,29 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
       map_point := hpointFinal }
   have hfp₂ : FinitePresentation i₂ :=
     finitePresentation_of_isPullback wsq (finitePresentation_of_isPullback x₁sq hfp)
-  have hIaffHom : IsAffineHom i := inferInstance
-  have hi₁aff : IsAffineHom i₁ := inferInstance
-  have hPushIso : (Scheme.Modules.pushforward i₂).obj GFinal ≅
-      (Scheme.Modules.pullback wX).obj F := by
+  have hIaffHom : AlgebraicGeometry.IsAffineHom i := inferInstance
+  have hi₁aff : AlgebraicGeometry.IsAffineHom i₁ := inferInstance
+  have hPushIso : (AlgebraicGeometry.Scheme.Modules.pushforward i₂).obj GFinal ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback wX).obj F := by
     have hbc₁ := isIso_baseChangeNatTrans_of_isAffineHom x₁sq G
     have hbc₂ := isIso_baseChangeNatTrans_of_isAffineHom wsq G₁
-    let eBC₁ : (Scheme.Modules.pullback x₁).obj ((Scheme.Modules.pushforward i).obj G) ≅
-        (Scheme.Modules.pushforward i₁).obj G₁ :=
+    let eBC₁ : (AlgebraicGeometry.Scheme.Modules.pullback x₁).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward i₁).obj G₁ :=
       asIso ((baseChangeNatTrans x₁sq.w).app G)
-    let eBC₂ : (Scheme.Modules.pullback w).obj ((Scheme.Modules.pushforward i₁).obj G₁) ≅
-        (Scheme.Modules.pushforward i₂).obj GFinal :=
+    let eBC₂ : (AlgebraicGeometry.Scheme.Modules.pullback w).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i₁).obj G₁) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward i₂).obj GFinal :=
       asIso ((baseChangeNatTrans wsq.w).app G₁)
     calc
-      (Scheme.Modules.pushforward i₂).obj GFinal ≅
-          (Scheme.Modules.pullback w).obj
-            ((Scheme.Modules.pushforward i₁).obj G₁) := eBC₂.symm
-      _ ≅ (Scheme.Modules.pullback w).obj
-            ((Scheme.Modules.pullback x₁).obj ((Scheme.Modules.pushforward i).obj G)) :=
-        (Scheme.Modules.pullback w).mapIso eBC₁.symm
-      _ ≅ (Scheme.Modules.pullback w).obj ((Scheme.Modules.pullback x₁).obj F) :=
-        (Scheme.Modules.pullback w).mapIso ((Scheme.Modules.pullback x₁).mapIso eQ)
-      _ ≅ (Scheme.Modules.pullback wX).obj F := by
-        simpa [wX] using (Scheme.Modules.pullbackComp w x₁).app F
+      (AlgebraicGeometry.Scheme.Modules.pushforward i₂).obj GFinal ≅
+          (AlgebraicGeometry.Scheme.Modules.pullback w).obj
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i₁).obj G₁) := eBC₂.symm
+      _ ≅ (AlgebraicGeometry.Scheme.Modules.pullback w).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback x₁).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) :=
+        (AlgebraicGeometry.Scheme.Modules.pullback w).mapIso eBC₁.symm
+      _ ≅ (AlgebraicGeometry.Scheme.Modules.pullback w).obj ((AlgebraicGeometry.Scheme.Modules.pullback x₁).obj F) :=
+        (AlgebraicGeometry.Scheme.Modules.pullback w).mapIso ((AlgebraicGeometry.Scheme.Modules.pullback x₁).mapIso eQ)
+      _ ≅ (AlgebraicGeometry.Scheme.Modules.pullback wX).obj F := by
+        simpa [wX] using (AlgebraicGeometry.Scheme.Modules.pullbackComp w x₁).app F
   have hToBase : wX ≫ f = wV ≫ V.toBase := by
     calc
       wX ≫ f = w ≫ x₁ ≫ f := by simp [wX, Category.assoc]
@@ -637,8 +639,8 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
       _ = e₂.inv ≫ (uZ₁ ≫ i₁ ≫ v₁) := Category.assoc _ _ _
       _ = e₂.inv ≫ (π ≫ h) := by rw [hClosedBase]
       _ = πFinal ≫ h := (Category.assoc _ _ _).symm
-  have hfiniteFinal : IsFinite πFinal := by
-    have : IsFinite e₂.inv := inferInstance
+  have hfiniteFinal : AlgebraicGeometry.IsFinite πFinal := by
+    have : AlgebraicGeometry.IsFinite e₂.inv := inferInstance
     exact inferInstance
   have hsingleFinal : ∀ z' : Z₂, πFinal z' = πFinal z₂pt ↔ z' = z₂pt := by
     intro z'
@@ -674,24 +676,24 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
           uZ₁ ≫ i₁ ≫ x₁ = (uZ₁ ≫ i₁) ≫ x₁ := by simp [Category.assoc]
           _ = uX ≫ x₁ := by rw [hULift]
       _ = UZ.toBase ≫ i := hCompat.symm
-  have : IsClosedImmersion i₂ := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion i₂ := inferInstance
   have hUE' : IsIso (UZ.toBase.residueFieldMap UZ.point) :=
     (EtaleNeighborhood.isElementary_iff UZ).mp hUE
   have hClosedCompIso : IsIso ((e₂.hom ≫ i₂ ≫ wX).residueFieldMap UZ.point) := by
-    rw [hClosedComp, Scheme.residueFieldMap_comp]
+    rw [hClosedComp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
-      (i.isIso_residueFieldMap_of_surjectiveOnStalks (UZ.toBase UZ.point)) hUE'
+      ((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks i (UZ.toBase UZ.point))) hUE'
   have hUfinalRes : IsIso (wX.residueFieldMap pointFinal) := by
     have hMap : (e₂.hom ≫ i₂ ≫ wX).residueFieldMap UZ.point =
         wX.residueFieldMap pointFinal ≫
           (i₂.residueFieldMap z₂pt ≫ e₂.hom.residueFieldMap UZ.point) := by
-      simp [Scheme.residueFieldMap_comp, pointFinal, z₂pt, e₂, Category.assoc]
+      simp [AlgebraicGeometry.Scheme.residueFieldMap_comp, pointFinal, z₂pt, e₂, Category.assoc]
     have hFactor : IsIso (wX.residueFieldMap pointFinal ≫
         (i₂.residueFieldMap z₂pt ≫ e₂.hom.residueFieldMap UZ.point)) := by
       rw [← hMap]
       exact hClosedCompIso
     have : IsIso (i₂.residueFieldMap z₂pt) :=
-      i₂.isIso_residueFieldMap_of_surjectiveOnStalks z₂pt
+      (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks i₂ z₂pt)
     have : IsIso (e₂.hom.residueFieldMap UZ.point) := inferInstance
     have : IsIso (i₂.residueFieldMap z₂pt ≫ e₂.hom.residueFieldMap UZ.point) := inferInstance
     have : IsIso (wX.residueFieldMap pointFinal ≫
@@ -735,12 +737,12 @@ private theorem exists_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
 
 /-- An étale neighbourhood of a point of an open subscheme is an étale neighbourhood of that
 point of the ambient scheme. -/
-private def overOpen {T : Scheme.{u}} (O : T.Opens) (t : T) (ht : t ∈ O)
+private def overOpen {T : AlgebraicGeometry.Scheme.{u}} (O : T.Opens) (t : T) (ht : t ∈ O)
     (N : EtaleNeighborhood O.toScheme ⟨t, ht⟩) : EtaleNeighborhood T t where
   scheme := N.scheme
   point := N.point
   toBase := N.toBase ≫ O.ι
-  etale_toBase := @Etale.etale_comp _ _ N.toBase _ O.ι N.etale_toBase inferInstance
+  etale_toBase := @AlgebraicGeometry.Etale.etale_comp _ _ N.toBase _ O.ι N.etale_toBase inferInstance
   map_point := by
     change O.ι (N.toBase N.point) = t
     rw [N.map_point]
@@ -748,7 +750,7 @@ private def overOpen {T : Scheme.{u}} (O : T.Opens) (t : T) (ht : t ∈ O)
 
 /-- An étale neighbourhood of a point may be regarded as a neighbourhood of any point equal
 to it. -/
-private def changeBasePoint {T : Scheme.{u}} {s t : T} (N : EtaleNeighborhood T s) (hst : s = t) :
+private def changeBasePoint {T : AlgebraicGeometry.Scheme.{u}} {s t : T} (N : EtaleNeighborhood T s) (hst : s = t) :
     EtaleNeighborhood T t where
   scheme := N.scheme
   point := N.point
@@ -758,7 +760,7 @@ private def changeBasePoint {T : Scheme.{u}} {s t : T} (N : EtaleNeighborhood T 
 
 /-- Changing the base point of an étale neighbourhood along an equality preserves
 elementariness. -/
-private theorem changeBasePoint_isElementary {T : Scheme.{u}} {s t : T}
+private theorem changeBasePoint_isElementary {T : AlgebraicGeometry.Scheme.{u}} {s t : T}
     (N : EtaleNeighborhood T s) (hst : s = t) (hN : N.IsElementary) :
     (changeBasePoint N hst).IsElementary := by
   cases hst
@@ -767,7 +769,7 @@ private theorem changeBasePoint_isElementary {T : Scheme.{u}} {s t : T}
 /-- An elementary étale neighbourhood of a point of an open subscheme is an elementary étale
 neighbourhood of that point of the ambient scheme: an open immersion is an isomorphism on
 residue fields. -/
-private theorem overOpen_isElementary {T : Scheme.{u}} (O : T.Opens) (t : T) (ht : t ∈ O)
+private theorem overOpen_isElementary {T : AlgebraicGeometry.Scheme.{u}} (O : T.Opens) (t : T) (ht : t ∈ O)
     (N : EtaleNeighborhood O.toScheme ⟨t, ht⟩) (hN : N.IsElementary) :
     (overOpen O t ht N).IsElementary := by
   have hBase : IsIso (N.toBase.residueFieldMap N.point) :=
@@ -775,17 +777,17 @@ private theorem overOpen_isElementary {T : Scheme.{u}} (O : T.Opens) (t : T) (ht
   have hOpen : IsIso (O.ι.residueFieldMap (N.toBase N.point)) := inferInstance
   rw [EtaleNeighborhood.isElementary_iff]
   change IsIso ((N.toBase ≫ O.ι).residueFieldMap N.point)
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' hOpen hBase
 
 /-- The fibre of the closed immersion of an elementary dévissage over the distinguished point of
 the source neighbourhood is the distinguished point of the closed subscheme. -/
-theorem preimage_i_singleton {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+theorem preimage_i_singleton {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
     {hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
     (D : ElementaryDevissage f F x hx) :
     D.i ⁻¹' {D.U.point} = {D.z} := by
-  have : IsClosedImmersion D.i := D.closedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
   ext z'
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
   refine ⟨fun hz' ↦ D.i.isClosedEmbedding.injective (hz'.trans D.point_closed.symm), ?_⟩
@@ -794,9 +796,9 @@ theorem preimage_i_singleton {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x
 
 /-- The fibre of the finite morphism of an elementary dévissage over the image of the
 distinguished point is that point. -/
-theorem preimage_π_singleton {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+theorem preimage_π_singleton {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
     {hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
     (D : ElementaryDevissage f F x hx) :
     D.π ⁻¹' {D.π D.z} = {D.z} := by
   ext z'
@@ -808,10 +810,10 @@ open ElementaryDevissage in
 /-- **Stacks Project, Tag 057S.** A finite-type quasi-coherent module admits an elementary
 dévissage at any point of the support of its fibre. -/
 @[stacks 057S]
-theorem exists_elementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+theorem exists_elementaryDevissage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
     Nonempty (ElementaryDevissage f F x hx) := by
   classical
   obtain ⟨_, ⟨V₀, hV, rfl⟩, hsV, _⟩ :=
@@ -823,11 +825,11 @@ theorem exists_elementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFi
   let Vₐ : S.affineOpens := ⟨V₀, hV⟩
   let f' : Uₐ.val.toScheme ⟶ Vₐ.val.toScheme := f.resLE Vₐ.val Uₐ.val hUV
   let x' : Uₐ.val.toScheme := ⟨x, hxU⟩
-  let F' : Uₐ.val.toScheme.Modules := (Scheme.Modules.pullback Uₐ.val.ι).obj F
+  let F' : Uₐ.val.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback Uₐ.val.ι).obj F
   obtain ⟨hx', hdim⟩ := topologicalKrullDimAt_supp_resLE f F x Uₐ.val Vₐ.val hxU hUV hx
-  have : IsAffine Uₐ.val.toScheme := Uₐ.property
-  have : IsAffine Vₐ.val.toScheme := Vₐ.property
-  have : LocallyOfFiniteType f' := locallyOfFiniteType_resLE f Vₐ.val Uₐ.val hUV
+  have : AlgebraicGeometry.IsAffine Uₐ.val.toScheme := Uₐ.property
+  have : AlgebraicGeometry.IsAffine Vₐ.val.toScheme := Vₐ.property
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := locallyOfFiniteType_resLE f Vₐ.val Uₐ.val hUV
   obtain ⟨_, _⟩ := pullback_isFiniteType_and_isQuasicoherent Uₐ.val.ι F
   obtain ⟨d⟩ := exists_of_isAffine f' F' x' hx'
   let Uglobal := overOpen Uₐ.val x hxU d.U
@@ -839,7 +841,7 @@ theorem exists_elementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFi
     changeBasePoint_isElementary d.V hfx d.elementary_V
   let Vglobal := overOpen Vₐ.val (f x) hsV Vlocal
   have hdimension : topologicalKrullDimAt
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
       ⟨f.asFiber x, hx⟩ = d.n := by
     rw [← hdim]
     exact d.dimension
@@ -847,14 +849,14 @@ theorem exists_elementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFi
     change (d.U.toBase ≫ Uₐ.val.ι) ≫ f = d.toBase ≫ (Vlocal.toBase ≫ Vₐ.val.ι)
     calc
       (d.U.toBase ≫ Uₐ.val.ι) ≫ f = d.U.toBase ≫ (Uₐ.val.ι ≫ f) := Category.assoc _ _ _
-      _ = d.U.toBase ≫ (f' ≫ Vₐ.val.ι) := by rw [← Scheme.Hom.resLE_comp_ι f (e := hUV)]
+      _ = d.U.toBase ≫ (f' ≫ Vₐ.val.ι) := by rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f (e := hUV)]
       _ = (d.U.toBase ≫ f') ≫ Vₐ.val.ι := (Category.assoc _ _ _).symm
       _ = (d.toBase ≫ d.V.toBase) ≫ Vₐ.val.ι := by rw [d.commutes_base]
       _ = d.toBase ≫ (Vlocal.toBase ≫ Vₐ.val.ι) := Category.assoc _ _ _
-  have hsheaf : (Scheme.Modules.pushforward d.i).obj d.G ≅
-      (Scheme.Modules.pullback Uglobal.toBase).obj F := by
-    change _ ≅ (Scheme.Modules.pullback (d.U.toBase ≫ Uₐ.val.ι)).obj F
-    simpa [F'] using d.sheafIso ≪≫ (Scheme.Modules.pullbackComp d.U.toBase Uₐ.val.ι).app F
+  have hsheaf : (AlgebraicGeometry.Scheme.Modules.pushforward d.i).obj d.G ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback Uglobal.toBase).obj F := by
+    change _ ≅ (AlgebraicGeometry.Scheme.Modules.pullback (d.U.toBase ≫ Uₐ.val.ι)).obj F
+    simpa [F'] using d.sheafIso ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp d.U.toBase Uₐ.val.ι).app F
   exact ⟨{ n := d.n
            dimension := hdimension
            U := Uglobal
@@ -891,3 +893,4 @@ theorem exists_elementaryDevissage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFi
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -64,6 +64,7 @@ unfolds `ExteriorAlgebra` and exceeds the default heartbeat budget.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,7 +77,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -85,6 +86,7 @@ noncomputable section
 /-! ### Precomposition of presheaves of modules is monoidal -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] (G : C ⥤ D)
   (O : Dᵒᵖ ⥤ CommRingCat.{u})
@@ -93,13 +95,13 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] (G : C ⥤ D)
 tensor product of the precomposed presheaves, definitionally. -/
 theorem pushforward₀OfCommRingCat_obj_tensorObj
     (M N : PresheafOfModules.{u} (O ⋙ forget₂ _ RingCat)) :
-    (pushforward₀OfCommRingCat G O).obj (M ⊗ N) =
-      (pushforward₀OfCommRingCat G O).obj M ⊗ (pushforward₀OfCommRingCat G O).obj N := rfl
+    (_root_.PresheafOfModules.pushforward₀OfCommRingCat G O).obj (M ⊗ N) =
+      (_root_.PresheafOfModules.pushforward₀OfCommRingCat G O).obj M ⊗ (_root_.PresheafOfModules.pushforward₀OfCommRingCat G O).obj N := rfl
 
 /-- Precomposition of presheaves of modules with `G` carries the unit object, `O` as a module
 over itself, to the unit object `G.op ⋙ O`, definitionally. -/
 theorem pushforward₀OfCommRingCat_obj_tensorUnit :
-    (pushforward₀OfCommRingCat G O).obj (𝟙_ (PresheafOfModules.{u} (O ⋙ forget₂ _ RingCat))) =
+    (_root_.PresheafOfModules.pushforward₀OfCommRingCat G O).obj (𝟙_ (PresheafOfModules.{u} (O ⋙ forget₂ _ RingCat))) =
       𝟙_ (PresheafOfModules.{u} ((G.op ⋙ O) ⋙ forget₂ _ RingCat)) := rfl
 
 end PresheafOfModules
@@ -228,3 +230,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

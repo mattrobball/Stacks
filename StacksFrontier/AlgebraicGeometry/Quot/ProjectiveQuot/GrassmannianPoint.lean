@@ -41,14 +41,16 @@ through the cohomology and base change isomorphism of `π_*(𝒬(m))`. This is t
 * [Stacks Project, Tag 089S](https://stacks.math.columbia.edu/tag/089S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.AffinePushforward (baseChangeNatTrans)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ}
 
@@ -63,14 +65,14 @@ variable {P : Polynomial ℚ}
 `𝒪_T^{⊕ N} ≅ π_*(𝒪^{⊕ r}(m)) ⟶ π_*(𝒬(m))`, finite locally free of rank `p`. -/
 def grassmannianPresentation
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     Grassmannian.QuotientPresentation T
       (freeRank.{u} n r (regularityIndex.{u} n r P) - quotRank.{u} n r P)
       (freeRank.{u} n r (regularityIndex.{u} n r P)) where
-  target := (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
+  target := (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
     (twist (regularityIndex.{u} n r P : ℤ) (quotient K))
   map := (pushforwardTwistFreeModuleIso (n := n) (r := r) T (regularityIndex.{u} n r P)).inv ≫
-    (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+    (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
       (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))
   map_epi := @epi_comp _ _ _ _ _ _
     (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_inv (pushforwardTwistFreeModuleIso (n := n) (r := r) T
@@ -82,16 +84,16 @@ def grassmannianPresentation
 /-- **The base-change identification of the targets**:
 `g^* π_*(𝒬(m)) ≅ π'_*(𝒬'(m))` for the base change `K' = baseChange g K`, the cohomology and base
 change isomorphism followed by `(ℙⁿ_g)^*(𝒬(m)) ≅ ((ℙⁿ_g)^* 𝒬)(m) ≅ 𝒬'(m)`. -/
-def grassmannianTargetBaseChangeIso {T' T : Scheme.{u}} (g : T' ⟶ T)
+def grassmannianTargetBaseChangeIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T)
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
-    (Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
         (twist (regularityIndex.{u} n r P : ℤ) (quotient K))) ≅
-      (Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).obj
         (twist (regularityIndex.{u} n r P : ℤ) (quotient (baseChange g K))) :=
   @asIso _ _ _ _ ((baseChangeNatTrans (isPullback_projectiveSpaceOverMap n g).w).app
       (twist (regularityIndex.{u} n r P : ℤ) (quotient K)))
     (isIso_baseChangeNatTrans_twist_quotient hK g _ _ (isPullback_projectiveSpaceOverMap n g)) ≪≫
-    (Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T')).mapIso
       ((twistPullbackIso g (regularityIndex.{u} n r P : ℤ) (quotient K)).symm ≪≫
         (twistFunctor n T' (regularityIndex.{u} n r P : ℤ)).mapIso
           (quotientBaseChangeIso g K).symm)
@@ -122,7 +124,7 @@ along `g : T' ⟶ T` of the presentation of `K` is isomorphic to the presentatio
 `baseChange g K`, through `AlgebraicGeometry.ProjectiveQuot.grassmannianTargetBaseChangeIso`. -/
 theorem grassmannianPresentation_baseChange
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T' T : Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
+    {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
     (Grassmannian.pullbackPresentation g (grassmannianPresentation hp hK)).Isomorphic
       (grassmannianPresentation hp (baseChange_mem_hilbertFamilies g hK)) := by
@@ -134,7 +136,7 @@ theorem grassmannianPresentation_baseChange
   have M2mod := inv_comp_eq_comp_inv_of_hom_comp (freeModulePullbackIso n r g).symm
     (quotientBaseChangeIso g K) _ _ (quotientπ_quotientBaseChangeIso_hom g K).symm
   have M2 : twistMap (regularityIndex.{u} n r P : ℤ)
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (quotientπ K)) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (quotientπ K)) ≫
         (twistFunctor n T' (regularityIndex.{u} n r P : ℤ)).map
           (quotientBaseChangeIso g K).inv =
       twistMap (regularityIndex.{u} n r P : ℤ) (freeModulePullbackIso n r g).hom ≫
@@ -142,7 +144,7 @@ theorem grassmannianPresentation_baseChange
     by
     simp only [twistMap_eq_twistFunctor_map]
     exact map_comp_eq_map_comp _ M2mod.symm
-  have N2 := map_comp_eq_map_comp (Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T'))
+  have N2 := map_comp_eq_map_comp (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T' ↘ T'))
     (comp_eq_comp_of_two _ _ _ _ _ _ _ M1 M2)
   have N1 := (baseChangeNatTrans (isPullback_projectiveSpaceOverMap n g).w).naturality
     (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))
@@ -154,7 +156,7 @@ theorem grassmannianPresentation_baseChange
 /-- **The `T`-point of the Grassmannian `G(N - p, N)` attached to `K ∈ Quot^P(T)`.** -/
 def grassmannianPoint
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     (Grassmannian.functor.{u}
       (freeRank.{u} n r (regularityIndex.{u} n r P) - quotRank.{u} n r P)
       (freeRank.{u} n r (regularityIndex.{u} n r P))).obj (Opposite.op T) :=
@@ -164,7 +166,7 @@ def grassmannianPoint
 along `g : T' ⟶ T` to the point of `baseChange g K`. -/
 theorem functor_map_grassmannianPoint
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T' T : Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
+    {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
     (Grassmannian.functor.{u} _ _).map g.op (grassmannianPoint hp hK) =
       grassmannianPoint hp (baseChange_mem_hilbertFamilies g hK) := by
@@ -185,7 +187,7 @@ theorem functor_map_grassmannianPoint
 representability of the Grassmannian functor by `AlgebraicGeometry.Grassmannian.scheme`. -/
 def toGrassmannian
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     T ⟶ Grassmannian.scheme.{u}
       (freeRank.{u} n r (regularityIndex.{u} n r P) - quotRank.{u} n r P)
       (freeRank.{u} n r (regularityIndex.{u} n r P)) :=
@@ -195,7 +197,7 @@ def toGrassmannian
 `g ≫ toGrassmannian K = toGrassmannian (baseChange g K)`. -/
 theorem comp_toGrassmannian
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T' T : Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
+    {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
     g ≫ toGrassmannian hp hK = toGrassmannian hp (baseChange_mem_hilbertFamilies g hK) := by
   apply (Grassmannian.schemeRepresentableBy _ _).homEquiv.injective
@@ -205,3 +207,4 @@ theorem comp_toGrassmannian
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

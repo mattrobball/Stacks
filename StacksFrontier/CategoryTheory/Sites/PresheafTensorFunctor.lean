@@ -40,16 +40,18 @@ collection of local instances, exactly as in
 needed — that the class of local isomorphisms is monoidal — is stated for it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Enriched.FunctorCategory Opposite
-open scoped TensorProduct CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Enriched.FunctorCategory Opposite
+open scoped _root_.TensorProduct CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
 universe v u₁ u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-! ### Morphisms out of an objectwise tensor product -/
 
@@ -421,3 +423,4 @@ end Functor
 end AddCommGrpCat
 
 end
+end Stacks

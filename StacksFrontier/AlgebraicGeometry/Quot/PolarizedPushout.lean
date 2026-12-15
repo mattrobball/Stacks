@@ -110,13 +110,15 @@ yet.
 * [Stacks Project, Tag 08KU](https://stacks.math.columbia.edu/tag/08KU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒮)
   [p.IsFibered] {R S : 𝒮} (f : R ⟶ S)
@@ -125,62 +127,62 @@ omit [p.IsFibered] in
 /-- An isomorphism of the ambient category lying over an identity of the base is an isomorphism
 of the fibre category. -/
 def fiberIsoMk {V : 𝒮} {a b : p.Fiber V}
-    (e : Fiber.fiberInclusion.obj a ≅ Fiber.fiberInclusion.obj b)
+    (e : Functor.Fiber.fiberInclusion.obj a ≅ Functor.Fiber.fiberInclusion.obj b)
     (he : p.IsHomLift (𝟙 V) e.hom) : a ≅ b where
   hom := ⟨e.hom, he⟩
   inv := ⟨e.inv, haveI := he; IsHomLift.lift_id_inv p V e⟩
-  hom_inv_id := Fiber.hom_ext (by rw [Functor.map_comp, Functor.map_id]; exact e.hom_inv_id)
-  inv_hom_id := Fiber.hom_ext (by rw [Functor.map_comp, Functor.map_id]; exact e.inv_hom_id)
+  hom_inv_id := Functor.Fiber.hom_ext (by rw [Functor.map_comp, CategoryTheory.Functor.map_id]; exact e.hom_inv_id)
+  inv_hom_id := Functor.Fiber.hom_ext (by rw [Functor.map_comp, CategoryTheory.Functor.map_id]; exact e.inv_hom_id)
 
 omit [p.IsFibered] in
 /-- The morphism of the ambient category underlying the isomorphism of a fibre category built
 from an isomorphism lying over an identity is that isomorphism. -/
 @[simp]
 theorem fiberInclusion_map_fiberIsoMk_hom {V : 𝒮} {a b : p.Fiber V}
-    (e : Fiber.fiberInclusion.obj a ≅ Fiber.fiberInclusion.obj b)
+    (e : Functor.Fiber.fiberInclusion.obj a ≅ Functor.Fiber.fiberInclusion.obj b)
     (he : p.IsHomLift (𝟙 V) e.hom) :
-    Fiber.fiberInclusion.map (fiberIsoMk p e he).hom = e.hom :=
+    Functor.Fiber.fiberInclusion.map (fiberIsoMk p e he).hom = e.hom :=
   rfl
 
 /-- The base change along `f : R ⟶ S` of a morphism of the fibre of `p` over `S`, as a morphism
 of the ambient category between the chosen base changes of its source and target: the morphism
 induced by the universal property of the chosen cartesian morphism at the target. -/
 def fiberPullbackMap {a b : p.Fiber S} (φ : a ⟶ b) :
-    IsPreFibered.pullbackObj a.property f ⟶ IsPreFibered.pullbackObj b.property f :=
+    Functor.IsPreFibered.pullbackObj a.property f ⟶ Functor.IsPreFibered.pullbackObj b.property f :=
   haveI : p.IsHomLift (𝟙 S) φ.val := φ.property
-  IsCartesian.map p f (IsPreFibered.pullbackMap b.property f) (IsPreFibered.pullbackMap a.property
+  Functor.IsCartesian.map p f (Functor.IsPreFibered.pullbackMap b.property f) (Functor.IsPreFibered.pullbackMap a.property
       f ≫ φ.val)
 
 /-- The base change of a morphism of a fibre category lies over the identity of the new base. -/
 instance isHomLift_fiberPullbackMap {a b : p.Fiber S} (φ : a ⟶ b) :
     p.IsHomLift (𝟙 R) (fiberPullbackMap p f φ) :=
   haveI : p.IsHomLift (𝟙 S) φ.val := φ.property
-  IsCartesian.map_isHomLift p f (IsPreFibered.pullbackMap b.property f)
-    (IsPreFibered.pullbackMap a.property f ≫ φ.val)
+  Functor.IsCartesian.map_isHomLift p f (Functor.IsPreFibered.pullbackMap b.property f)
+    (Functor.IsPreFibered.pullbackMap a.property f ≫ φ.val)
 
 /-- The base change of a morphism is compatible with the chosen cartesian morphisms. -/
 @[reassoc]
 theorem fiberPullbackMap_fac {a b : p.Fiber S} (φ : a ⟶ b) :
-    fiberPullbackMap p f φ ≫ IsPreFibered.pullbackMap b.property f =
-      IsPreFibered.pullbackMap a.property f ≫ φ.val :=
+    fiberPullbackMap p f φ ≫ Functor.IsPreFibered.pullbackMap b.property f =
+      Functor.IsPreFibered.pullbackMap a.property f ≫ φ.val :=
   have : p.IsHomLift (𝟙 S) φ.val := φ.property
-  IsCartesian.fac p f (IsPreFibered.pullbackMap b.property f)
-    (IsPreFibered.pullbackMap a.property f ≫ φ.val)
+  Functor.IsCartesian.fac p f (Functor.IsPreFibered.pullbackMap b.property f)
+    (Functor.IsPreFibered.pullbackMap a.property f ≫ φ.val)
 
 /-- The base change of an identity morphism is an identity. -/
 theorem fiberPullbackMap_id (a : p.Fiber S) :
-    fiberPullbackMap p f (𝟙 a) = 𝟙 (IsPreFibered.pullbackObj a.property f) := by
-  have h : p.IsHomLift (𝟙 R) (𝟙 (IsPreFibered.pullbackObj a.property f)) :=
-    IsHomLift.id (IsPreFibered.pullbackObj_proj a.property f)
-  refine IsCartesian.ext p f (IsPreFibered.pullbackMap a.property f) _ _ ?_
+    fiberPullbackMap p f (𝟙 a) = 𝟙 (Functor.IsPreFibered.pullbackObj a.property f) := by
+  have h : p.IsHomLift (𝟙 R) (𝟙 (Functor.IsPreFibered.pullbackObj a.property f)) :=
+    IsHomLift.id (Functor.IsPreFibered.pullbackObj_proj a.property f)
+  refine Functor.IsCartesian.ext p f (Functor.IsPreFibered.pullbackMap a.property f) _ _ ?_
   rw [fiberPullbackMap_fac]
-  change IsPreFibered.pullbackMap a.property f ≫ 𝟙 _ = _
+  change Functor.IsPreFibered.pullbackMap a.property f ≫ 𝟙 _ = _
   simp
 
 /-- The base change of a composite is the composite of the base changes. -/
 theorem fiberPullbackMap_comp {a b c : p.Fiber S} (φ : a ⟶ b) (ψ : b ⟶ c) :
     fiberPullbackMap p f (φ ≫ ψ) = fiberPullbackMap p f φ ≫ fiberPullbackMap p f ψ := by
-  refine IsCartesian.ext p f (IsPreFibered.pullbackMap c.property f) _ _ ?_
+  refine Functor.IsCartesian.ext p f (Functor.IsPreFibered.pullbackMap c.property f) _ _ ?_
   rw [Category.assoc, fiberPullbackMap_fac, fiberPullbackMap_fac, ← Category.assoc,
     fiberPullbackMap_fac, Category.assoc]
   rfl
@@ -189,7 +191,7 @@ theorem fiberPullbackMap_comp {a b c : p.Fiber S} (φ : a ⟶ b) (ψ : b ⟶ c) 
 fibre of a fibred category over `S` to its chosen base change in the fibre over `R`. -/
 @[ega "I 3.3.7" "more general"]
 def fiberPullback : p.Fiber S ⥤ p.Fiber R where
-  obj a := ⟨IsPreFibered.pullbackObj a.property f, IsPreFibered.pullbackObj_proj a.property f⟩
+  obj a := ⟨Functor.IsPreFibered.pullbackObj a.property f, Functor.IsPreFibered.pullbackObj_proj a.property f⟩
   map φ := ⟨fiberPullbackMap p f φ, isHomLift_fiberPullbackMap p f φ⟩
   map_id a := Subtype.ext (fiberPullbackMap_id p f a)
   map_comp φ ψ := Subtype.ext (fiberPullbackMap_comp p f φ ψ)
@@ -197,25 +199,25 @@ def fiberPullback : p.Fiber S ⥤ p.Fiber R where
 /-- The morphism of the ambient category underlying the action of the base-change functor on a
 morphism is the base change of that morphism. -/
 theorem fiberInclusion_map_fiberPullback_map {a b : p.Fiber S} (φ : a ⟶ b) :
-    Fiber.fiberInclusion.map ((fiberPullback p f).map φ) = fiberPullbackMap p f φ :=
+    Functor.Fiber.fiberInclusion.map ((fiberPullback p f).map φ) = fiberPullbackMap p f φ :=
   rfl
 
 /-- The cartesian morphism from the base change of `a` along `f` to `a`. -/
 def fiberPullbackHom (a : p.Fiber S) :
-    Fiber.fiberInclusion.obj ((fiberPullback p f).obj a) ⟶ Fiber.fiberInclusion.obj a :=
-  IsPreFibered.pullbackMap a.property f
+    Functor.Fiber.fiberInclusion.obj ((fiberPullback p f).obj a) ⟶ Functor.Fiber.fiberInclusion.obj a :=
+  Functor.IsPreFibered.pullbackMap a.property f
 
 /-- The morphism from the base change of `a` along `f` to `a` is cartesian over `f`. -/
 instance isCartesian_fiberPullbackHom (a : p.Fiber S) :
     p.IsCartesian f (fiberPullbackHom p f a) :=
-  inferInstanceAs (p.IsCartesian f (IsPreFibered.pullbackMap a.property f))
+  inferInstanceAs (p.IsCartesian f (Functor.IsPreFibered.pullbackMap a.property f))
 
 /-- **The base change of a morphism is the morphism induced on the chosen base changes**: it is
 the unique morphism over the identity commuting with the two cartesian morphisms. -/
 @[reassoc (attr := simp)]
 theorem fiberPullback_map_fac {a b : p.Fiber S} (φ : a ⟶ b) :
-    Fiber.fiberInclusion.map ((fiberPullback p f).map φ) ≫ fiberPullbackHom p f b =
-      fiberPullbackHom p f a ≫ Fiber.fiberInclusion.map φ :=
+    Functor.Fiber.fiberInclusion.map ((fiberPullback p f).map φ) ≫ fiberPullbackHom p f b =
+      fiberPullbackHom p f a ≫ Functor.Fiber.fiberInclusion.map φ :=
   fiberPullbackMap_fac p f φ
 
 section Comp
@@ -227,7 +229,7 @@ of a fibred category is cartesian. -/
 instance isCartesian_fiberPullbackHom_comp (a : p.Fiber T) :
     p.IsCartesian (f ≫ g)
       (fiberPullbackHom p f ((fiberPullback p g).obj a) ≫ fiberPullbackHom p g a) :=
-  IsFibered.comp f g (fiberPullbackHom p f ((fiberPullback p g).obj a)) (fiberPullbackHom p g a)
+  Functor.IsFibered.comp f g (fiberPullbackHom p f ((fiberPullback p g).obj a)) (fiberPullbackHom p g a)
 
 /-- The comparison, at one object, of the iterated base change along `f` and `g` with the base
 change along the composite: both are domains of cartesian morphisms over `f ≫ g` with the same
@@ -235,25 +237,25 @@ target. -/
 def fiberPullbackCompIsoApp (a : p.Fiber T) :
     (fiberPullback p f).obj ((fiberPullback p g).obj a) ≅ (fiberPullback p (f ≫ g)).obj a :=
   fiberIsoMk p
-    (IsCartesian.domainUniqueUpToIso p (f ≫ g) (fiberPullbackHom p (f ≫ g) a)
+    (Functor.IsCartesian.domainUniqueUpToIso p (f ≫ g) (fiberPullbackHom p (f ≫ g) a)
       (fiberPullbackHom p f ((fiberPullback p g).obj a) ≫ fiberPullbackHom p g a))
-    (IsCartesian.domainUniqueUpToIso_inv_isHomLift p (f ≫ g) (fiberPullbackHom p (f ≫ g) a)
+    (Functor.IsCartesian.domainUniqueUpToIso_inv_isHomLift p (f ≫ g) (fiberPullbackHom p (f ≫ g) a)
       (fiberPullbackHom p f ((fiberPullback p g).obj a) ≫ fiberPullbackHom p g a))
 
 /-- The comparison of iterated base changes commutes with the cartesian morphisms. -/
 @[reassoc (attr := simp)]
 theorem fiberInclusion_map_fiberPullbackCompIsoApp_hom (a : p.Fiber T) :
-    Fiber.fiberInclusion.map (fiberPullbackCompIsoApp p f g a).hom ≫
+    Functor.Fiber.fiberInclusion.map (fiberPullbackCompIsoApp p f g a).hom ≫
         fiberPullbackHom p (f ≫ g) a =
       fiberPullbackHom p f ((fiberPullback p g).obj a) ≫ fiberPullbackHom p g a :=
-  IsCartesian.fac p (f ≫ g) (fiberPullbackHom p (f ≫ g) a) _
+  Functor.IsCartesian.fac p (f ≫ g) (fiberPullbackHom p (f ≫ g) a) _
 
 /-- **The comparison of an iterated base change with the base change along the composite.** -/
 def fiberPullbackCompIso : fiberPullback p g ⋙ fiberPullback p f ≅ fiberPullback p (f ≫ g) :=
   NatIso.ofComponents (fun a ↦ fiberPullbackCompIsoApp p f g a)
-    (fun {a b} φ ↦ Fiber.hom_ext (by
+    (fun {a b} φ ↦ Functor.Fiber.hom_ext (by
       simp only [Functor.map_comp, Functor.comp_map]
-      refine IsCartesian.ext p (f ≫ g) (fiberPullbackHom p (f ≫ g) b) _ _ ?_
+      refine Functor.IsCartesian.ext p (f ≫ g) (fiberPullbackHom p (f ≫ g) b) _ _ ?_
       simp))
 
 end Comp
@@ -303,6 +305,7 @@ end Square
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -318,7 +321,7 @@ schemes of the big fppf site it takes a polarized family with base `U` to its ba
 base `V`. -/
 def polarizedFiberPullback {V U : B.Schemes} (g : V ⟶ U) :
     (polarizedProjection B).Fiber U ⥤ (polarizedProjection B).Fiber V :=
-  (polarizedProjection B).fiberPullback g
+  (CategoryTheory.Functor.fiberPullback (polarizedProjection B) g)
 
 /-- The base change of a polarized family is the fibre product of total spaces with the
 polarization pulled back, that is `AlgebraicGeometry.PolarizedFamily.stageBaseChange`: both carry
@@ -335,12 +338,12 @@ def polarizedFiberPullbackObjIso (x : PolarizedFamily B) {V : B.Schemes} (g : V 
       (p := polarizedProjection B) g (x.stageBaseChangeHom g)
     inferInstance
   have hchosen : (polarizedProjection B).IsCartesian g
-      (Functor.fiberPullbackHom (polarizedProjection B) g
+      (CategoryTheory.Functor.fiberPullbackHom (polarizedProjection B) g
         (Functor.Fiber.mk (p := polarizedProjection B) rfl)) :=
-    Functor.isCartesian_fiberPullbackHom (polarizedProjection B) g _
+    CategoryTheory.Functor.isCartesian_fiberPullbackHom (polarizedProjection B) g _
   @Functor.IsCartesian.domainUniqueUpToIso _ _ _ _ (polarizedProjection B) _ _ _ _ g
     (x.stageBaseChangeHom g) hcart _
-    (Functor.fiberPullbackHom (polarizedProjection B) g
+    (CategoryTheory.Functor.fiberPullbackHom (polarizedProjection B) g
       (Functor.Fiber.mk (p := polarizedProjection B) rfl)) hchosen
 
 /-- **Stacks 0D44.** For a commutative square `f ≫ h = i ≫ g` of schemes of the big fppf site,
@@ -352,8 +355,9 @@ def polarizedPushoutRestriction {T T' S S' : B.Schemes} (i : T ⟶ T') (f : T �
     (h : S ⟶ S') (hsq : f ≫ h = i ≫ g) :
     (polarizedProjection B).Fiber S' ⥤
       (polarizedFiberPullback B f) ⊡ (polarizedFiberPullback B i) :=
-  (polarizedProjection B).fiberSquareRestriction i f g h hsq
+  (CategoryTheory.Functor.fiberSquareRestriction (polarizedProjection B) i f g h hsq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

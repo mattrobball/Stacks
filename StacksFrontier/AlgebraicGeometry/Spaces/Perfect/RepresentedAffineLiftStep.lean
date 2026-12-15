@@ -35,6 +35,7 @@ supported over `Z`, an isomorphism `c : P ⊕ P[1] ≅ Q|_O` and a morphism `b :
 * [Stacks Project, Tag 08EH](https://stacks.math.columbia.edu/tag/08EH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
@@ -50,7 +51,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -82,7 +83,7 @@ theorem exists_biprod_shift_iso_comp_map_eq {D₀ D₀' D D' : Type*} [Category 
     rw [← Functor.map_comp, hc₀, Functor.map_comp]
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Category.assoc, Functor.map_comp]
   rw [reassoc_of% hσ, reassoc_of% hc, hα]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id, Functor.map_id,
+  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
     ← Functor.map_comp, Category.comp_id]
   have h₁ : biprod.desc (ε'.map biprod.inl) (ε'.map biprod.inr) ≫
       ε'.map (biprod.fst : F₀ ⊞ F₀⟦(1 : ℤ)⟧ ⟶ F₀) = biprod.fst := by
@@ -93,13 +94,14 @@ theorem exists_biprod_shift_iso_comp_map_eq {D₀ D₀' D D' : Type*} [Category 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The derived category of sheaves of modules on a scheme has binary biproducts. -/
-theorem hasBinaryBiproducts_derivedCategory_modules (X : Scheme.{u}) :
+theorem hasBinaryBiproducts_derivedCategory_modules (X : AlgebraicGeometry.Scheme.{u}) :
     HasBinaryBiproducts (DerivedCategory X.Modules) :=
   inferInstance
 
@@ -140,9 +142,9 @@ theorem exists_representedDerivedAssociatedModule_map_eq
     (f : (representedDerivedAssociatedModule B S hS T).obj ω ⟶
       (representedDerivedAssociatedModule B S hS T).obj ω') :
     ∃ g : ω ⟶ ω', (representedDerivedAssociatedModule B S hS T).map g = f := by
-  have := _root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
+  have := SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  let A := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  let A := SmallEtale.associatedModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
   let E := A ⋙ (representedSmallEtaleModuleEquivalence B S hS T).functor
   have : E.Additive :=
@@ -166,9 +168,9 @@ theorem exists_representedDerivedAssociatedModule_map_eq
       (SheafOfModules.isQuasicoherent
         ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)).FullSubcategory :=
     ⟨ω', hω'⟩
-  let F := _root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{u + 1}
+  let F := SmallEtale.derivedAssociatedModule.{u + 1}
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  let ιP := DerivedCategoryB.derivedCategoryB (_root_.AlgebraicGeometry.SmallEtale.qcohOnSite
+  let ιP := DerivedCategoryB.derivedCategoryB (SmallEtale.qcohOnSite
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
   let f₂' : (F.obj ω₀).obj ⟶ (F.obj ω₀').obj := f₂
   let f₃ : F.obj ω₀ ⟶ F.obj ω₀' := (ObjectProperty.fullyFaithfulι ιP).preimage f₂'
@@ -243,7 +245,7 @@ theorem isEtale_representedSpaceMap_openIncl :
     IsEtale B S hS (representedSpaceMap B S hS (openIncl B S hS V₀ O)).hom :=
   (isEtale_iff_presheaf_of_yoneda B S hS _).2
     ((presheaf_yoneda_map_etale_iff B S hS (openIncl B S hS V₀ O)).2
-      (inferInstanceAs (Etale O.ι)))
+      (inferInstanceAs (AlgebraicGeometry.Etale O.ι)))
 
 /-- The points of a represented algebraic space map to the points of the scheme compatibly with
 morphisms of the site. -/
@@ -263,7 +265,7 @@ and `Z ⊆ V₀` closed with quasi-compact complement. For a perfect `P` on `h_O
 `h_{V₀}` supported over `Z`, an isomorphism `c : P ⊕ P[1] ≅ ι^*Q` and `b : Q ⟶ G` with
 `c ≫ ι^*b = pr₁ ≫ α`. -/
 theorem exists_represented_supported_lift_biprod_shift_hom
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
     (hO : IsCompact (O : Set ((BigFppfOver.toScheme B S hS).obj V₀)))
     (Z : Set ((BigFppfOver.toScheme B S hS).obj V₀)) (hZ : IsClosed Z) (hZc : IsCompact Zᶜ)
     (P : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj (openObj B S hS V₀ O))
@@ -294,7 +296,7 @@ theorem exists_represented_supported_lift_biprod_shift_hom
           (isEtale_representedSpaceMap_openIncl B S hS V₀ O)).map b = biprod.fst ≫ α := by
   let ι := openIncl B S hS V₀ O
   let hι := isEtale_representedSpaceMap_openIncl B S hS V₀ O
-  have : Flat ((BigFppfOver.toScheme B S hS).map ι) := inferInstanceAs (Flat O.ι)
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ι) := inferInstanceAs (AlgebraicGeometry.Flat O.ι)
   obtain ⟨G₀, hG₀, ⟨eG⟩⟩ := exists_representedDerivedAssociatedModule_iso B S hS V₀ G hG
   have hPq := derivedCategoryB_of_isPseudoCoherent_unconditional B S hS
     (yoneda.obj (openObj B S hS V₀ O)) (isAlgebraicSpace_yoneda B S hS _) P
@@ -343,3 +345,5 @@ theorem exists_represented_supported_lift_biprod_shift_hom
 end Step
 
 end AlgebraicGeometry.Space
+end
+end Stacks

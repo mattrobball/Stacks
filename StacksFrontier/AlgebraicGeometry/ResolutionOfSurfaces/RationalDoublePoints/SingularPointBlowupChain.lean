@@ -34,55 +34,57 @@ satisfying `P` has a chain ending in a regular scheme. The ordering on multisets
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite sequence of blowups in singular closed points, all of whose stages satisfy `P`,
 indexed by its composite morphism to `X`: either the identity of `X`, for `X` satisfying `P`, or
 the blowup of the last stage of such a sequence at a closed point at which that stage is
 singular, the blowup again satisfying `P`. -/
-inductive SingularPointBlowupChain (P : Scheme.{u} → Prop) (X : Scheme.{u}) :
-    ∀ Y : Scheme.{u}, (Y ⟶ X) → Prop
+inductive SingularPointBlowupChain (P : AlgebraicGeometry.Scheme.{u} → Prop) (X : AlgebraicGeometry.Scheme.{u}) :
+    ∀ Y : AlgebraicGeometry.Scheme.{u}, (Y ⟶ X) → Prop
   | refl (hX : P X) : SingularPointBlowupChain P X X (𝟙 X)
-  | step {W : Scheme.{u}} {h : W ⟶ X} (hh : SingularPointBlowupChain P X W h) (w : W)
+  | step {W : AlgebraicGeometry.Scheme.{u}} {h : W ⟶ X} (hh : SingularPointBlowupChain P X W h) (w : W)
       (hw : IsClosed ({w} : Set W)) (hsing : w ∈ singularLocus W)
-      (hP : P (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
+      (hP : P (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
       SingularPointBlowupChain P X
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
+        (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
 
 namespace SingularPointBlowupChain
 
-variable {P : Scheme.{u} → Prop}
+variable {P : AlgebraicGeometry.Scheme.{u} → Prop}
 
 /-- The first stage of a chain satisfies the property of the chain. -/
-theorem base {X Y : Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) : P X := by
+theorem base {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) : P X := by
   induction h with
   | refl hX => exact hX
   | step _ _ _ _ _ ih => exact ih
 
 /-- The last stage of a chain satisfies the property of the chain. -/
-theorem last {X Y : Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) : P Y := by
+theorem last {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) : P Y := by
   cases h with
   | refl hX => exact hX
   | step _ _ _ _ hP => exact hP
 
 /-- **Prepending a blowup.** A chain of the blowup of `X` at a singular closed point `x`, composed
 with the blowup morphism, is a chain of `X`, provided `X` itself satisfies the property. -/
-theorem prepend {X : Scheme.{u}} (hX : P X) (x : X) (hx : IsClosed ({x} : Set X))
-    (hsing : x ∈ singularLocus X) {Y : Scheme.{u}}
-    {g : Y ⟶ blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩)}
-    (h : SingularPointBlowupChain P (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩))
+theorem prepend {X : AlgebraicGeometry.Scheme.{u}} (hX : P X) (x : X) (hx : IsClosed ({x} : Set X))
+    (hsing : x ∈ singularLocus X) {Y : AlgebraicGeometry.Scheme.{u}}
+    {g : Y ⟶ blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩)}
+    (h : SingularPointBlowupChain P (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩))
       Y g) :
     SingularPointBlowupChain P X Y
-      (g ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩)) := by
+      (g ≫ blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩)) := by
   induction h with
   | refl hB =>
     rw [Category.id_comp, ← Category.comp_id
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩))]
+      (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩))]
     exact step (refl hX) x hx hsing hB
   | step _ w hw hsingw hP ih =>
     rw [Category.assoc]
@@ -98,16 +100,16 @@ obtained from `M W` by replacing one element by finitely many `r`-smaller ones. 
 satisfying `P` has a chain of blowups in singular closed points, with stages satisfying `P`,
 ending in a regular scheme. -/
 theorem exists_singularPointBlowupChain_isRegular_of_wellFounded {α : Type*}
-    {r : α → α → Prop} (hr : WellFounded r) (P : Scheme.{u} → Prop)
-    (M : Scheme.{u} → Multiset α)
-    (hreg : ∀ W : Scheme.{u}, P W → M W = 0 → IsRegular W)
-    (hstep : ∀ W : Scheme.{u}, P W → M W ≠ 0 →
+    {r : α → α → Prop} (hr : WellFounded r) (P : AlgebraicGeometry.Scheme.{u} → Prop)
+    (M : AlgebraicGeometry.Scheme.{u} → Multiset α)
+    (hreg : ∀ W : AlgebraicGeometry.Scheme.{u}, P W → M W = 0 → IsRegular W)
+    (hstep : ∀ W : AlgebraicGeometry.Scheme.{u}, P W → M W ≠ 0 →
       ∃ (w : W) (hw : IsClosed ({w} : Set W)), w ∈ singularLocus W ∧
-        P (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) ∧
-        Relation.CutExpand r (M (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)))
+        P (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) ∧
+        Relation.CutExpand r (M (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)))
           (M W))
-    (X : Scheme.{u}) (hX : P X) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), SingularPointBlowupChain P X Y f ∧ IsRegular Y := by
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : P X) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X), SingularPointBlowupChain P X Y f ∧ IsRegular Y := by
   induction X using (InvImage.wf M hr.cutExpand).induction with
   | _ X ih =>
     by_cases hM : M X = 0
@@ -117,3 +119,4 @@ theorem exists_singularPointBlowupChain_isRegular_of_wellFounded {α : Type*}
       exact ⟨Y, _, hchain.prepend hX w hw hsing, hY⟩
 
 end AlgebraicGeometry
+end Stacks

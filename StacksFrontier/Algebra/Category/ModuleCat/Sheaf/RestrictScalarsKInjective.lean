@@ -45,7 +45,7 @@ left adjoint is `Stacks.Sheaves.ModuleAdjunction.extendScalars`, and the adjunct
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (IsFlatMap IsFlatMapULift)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsFlatMap IsFlatMapULift)
 
 universe u
 

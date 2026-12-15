@@ -58,17 +58,19 @@ asks only for local finite type, which it implies.
 * [Stacks Project, Tag 084X](https://stacks.math.columbia.edu/tag/084X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Criterion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A monomorphism of presheaves of types which is locally surjective for a topology and whose
@@ -107,19 +109,19 @@ end Criterion
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_isoDescent {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance hasPullbacks_presheaf_isoDescent {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_isoDescent {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- The base change `f_i : X_i ⟶ Y_i` of `f₀` to a stage is itself a base change of `f₀`, along
 the projections of `X_i` and `Y_i` to `X₀` and `Y₀`. -/
 private theorem isPullback_mapAt_aux
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (E : MorphismDescentSituation B S hS hZ I)
     (i : I) (hi : E.initial ≤ i) :
     IsPullback (pullback.snd (E.baseAtToInitial i hi) E.sourceToBase) (E.mapAt i hi) E.map₀
@@ -136,8 +138,8 @@ private theorem isPullback_mapAt_aux
 /-- The base change of `f₀` to a later stage is a base change of its base change to an earlier
 one: `X_j = Y_j ×_{Y_i} X_i` for `i ≤ j`. -/
 private theorem exists_isPullback_mapAt_of_le_aux
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (E : MorphismDescentSituation B S hS hZ I)
     {i j : I} (hi : E.initial ≤ i) (hij : i ≤ j) :
     ∃ (α : E.sourceAt j (hi.trans hij) ⟶ E.sourceAt i hi)
@@ -164,8 +166,8 @@ private theorem exists_isPullback_mapAt_of_le_aux
 
 /-- Étaleness of the base change of `f₀` passes from a stage to every later stage. -/
 private theorem isEtale_mapAt_of_le_aux
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (E : MorphismDescentSituation B S hS hZ I)
     {i j : I} (hi : E.initial ≤ i) (hij : i ≤ j)
     (h : IsEtale B S hS (E.mapAt i hi)) : IsEtale B S hS (E.mapAt j (hi.trans hij)) := by
@@ -181,8 +183,8 @@ private theorem isEtale_mapAt_of_le_aux
 /-- Universal injectivity of the base change of `f₀` passes from a stage to every later
 stage. -/
 private theorem universallyInjective_mapAt_of_le_aux
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (E : MorphismDescentSituation B S hS hZ I)
     {i j : I} (hi : E.initial ≤ i) (hij : i ≤ j)
     (h : UniversallyInjective B S hS (E.mapAt i hi)) :
@@ -194,8 +196,8 @@ private theorem universallyInjective_mapAt_of_le_aux
 
 /-- Surjectivity of the base change of `f₀` passes from a stage to every later stage. -/
 private theorem isSurjective_mapAt_of_le_aux
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (E : MorphismDescentSituation B S hS hZ I)
     {i j : I} (hi : E.initial ≤ i) (hij : i ≤ j)
     (h : IsSurjective B S hS (E.mapAt i hi)) :
@@ -205,8 +207,8 @@ private theorem isSurjective_mapAt_of_le_aux
 
 namespace MorphismDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- The base change `f_i : X_i ⟶ Y_i` of `f₀` to a stage is itself a base change of `f₀`, along
@@ -254,8 +256,8 @@ chapter's convention of Section 70.2 (tag 07SD), and is also stated under
 
 namespace MorphismDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- The base change `f_i : X_i ⟶ Y_i` of `f₀` to a stage is itself a base change of `f₀`, along
@@ -350,9 +352,10 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- **Isomorphisms descend to a stage, for an index bounded by the site's cutoff.** For a
@@ -374,3 +377,4 @@ theorem exists_isIso_mapAt (hf : IsIso D.mapLimit)
 end AlgebraicGeometry.Space.MorphismDescentSystem
 
 end
+end Stacks

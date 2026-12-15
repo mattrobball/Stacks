@@ -56,7 +56,7 @@ namespace CategoryTheory.Localization
 
 /-- If `G : D ⥤ D` lifts `F ⋙ L` along a localization functor `L : C ⥤ D`, and both `L` and `F`
 preserve `J`-indexed coproducts, then so does `G`. -/
-theorem preservesColimitsOfShape_of_lifting {C : Type*} [Category C] {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.Localization.preservesColimitsOfShape_of_lifting {C : Type*} [Category C] {D : Type*} [Category D]
     (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] (F : C ⥤ C) (G : D ⥤ D)
     [Localization.Lifting L W (F ⋙ L) G] (J : Type*)
     [HasColimitsOfShape (Discrete J) C]
@@ -79,7 +79,7 @@ end CategoryTheory.Localization
 
 namespace CochainComplex.KFlatMonoidal
 
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -90,16 +90,16 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-attribute [local instance] homotopyMonoidal homotopyBraided
+attribute [local instance] Stacks.CochainComplex.KFlatMonoidal.homotopyMonoidal Stacks.CochainComplex.KFlatMonoidal.homotopyBraided
 
 /-- For a complex `P`, the isomorphism `[P] ⊗ [L] ≅ [P ⊗ L]` in `K(A)`, natural in the complex
 `L`, with components `homotopyMu`. -/
-def homotopyTensorLeftIso (P : CochainComplex A ℤ) :
+def _root_.Stacks.CochainComplex.KFlatMonoidal.homotopyTensorLeftIso (P : CochainComplex A ℤ) :
     HomotopyCategory.quotient A (ComplexShape.up ℤ) ⋙
         tensorLeft ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P) ≅
       tensorLeft P ⋙ HomotopyCategory.quotient A (ComplexShape.up ℤ) :=
-  NatIso.ofComponents (fun L ↦ homotopyMu A P L)
-    (fun {_ _} g ↦ homotopyMu_natural_right A P g)
+  NatIso.ofComponents (fun L ↦ Stacks.CochainComplex.KFlatMonoidal.homotopyMu A P L)
+    (fun {_ _} g ↦ Stacks.CochainComplex.KFlatMonoidal.homotopyMu_natural_right A P g)
 
 section Descent
 
@@ -107,52 +107,52 @@ variable [HasDerivedCategory.{w} A] [BraidedCategory (CochainComplex A ℤ)]
   {P : CochainComplex A ℤ}
 
 /-- For `P` K-flat, `Q ∘ (P ⊗ -)` inverts quasi-isomorphisms. -/
-theorem tensorLeft_comp_Q_inverts
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.tensorLeft_comp_Q_inverts
+    (hP : KFlat (curriedTensor A) P) :
     (HomologicalComplex.quasiIso A (ComplexShape.up ℤ)).IsInvertedBy
       (tensorLeft P ⋙ DerivedCategory.Q) := by
   intro X Y f hf
   have : QuasiIso ((tensorLeft P).map f) :=
-    CochainComplex.KFlatBifunctor.quasiIso_of_kFlatLeft (curriedTensor A) P
-      (kFlatLeft_of_kFlat A hP) f (by simpa using hf)
+    quasiIso_of_kFlatLeft (curriedTensor A) P
+      (Stacks.CochainComplex.KFlatMonoidal.kFlatLeft_of_kFlat A hP) f (by simpa using hf)
   exact inferInstanceAs (IsIso (DerivedCategory.Q.map ((tensorLeft P).map f)))
 
 /-- For `P` K-flat, the functor `D(A) ⥤ D(A)` induced by `Q ∘ (P ⊗ -)`. -/
-def derivedTensorLeftLift (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift (hP : KFlat (curriedTensor A) P) :
     DerivedCategory A ⥤ DerivedCategory A :=
-  Localization.lift (tensorLeft P ⋙ DerivedCategory.Q) (tensorLeft_comp_Q_inverts A hP)
+  Localization.lift (tensorLeft P ⋙ DerivedCategory.Q) (Stacks.CochainComplex.KFlatMonoidal.tensorLeft_comp_Q_inverts A hP)
     DerivedCategory.Q
 
 /-- `derivedTensorLeftLift` lifts `Q ∘ (P ⊗ -)` along `Q`. -/
-instance liftingDerivedTensorLeftLift
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
+instance _root_.Stacks.CochainComplex.KFlatMonoidal.liftingDerivedTensorLeftLift
+    (hP : KFlat (curriedTensor A) P) :
     Localization.Lifting DerivedCategory.Q
       (HomologicalComplex.quasiIso A (ComplexShape.up ℤ))
-      (tensorLeft P ⋙ DerivedCategory.Q) (derivedTensorLeftLift A hP) := by
-  unfold derivedTensorLeftLift
+      (tensorLeft P ⋙ DerivedCategory.Q) (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP) := by
+  unfold Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift
   infer_instance
 
 /-- The composite of `Qh : K(A) ⥤ D(A)` with `derivedTensorLeftLift` is isomorphic to
 `[P] ⊗ -` followed by `Qh`. -/
-def derivedTensorLeftLiftHomotopyIso
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
-    DerivedCategory.Qh (C := A) ⋙ derivedTensorLeftLift A hP ≅
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftHomotopyIso
+    (hP : KFlat (curriedTensor A) P) :
+    DerivedCategory.Qh (C := A) ⋙ Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP ≅
       tensorLeft ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P) ⋙
         DerivedCategory.Qh := by
   letI : Localization.Lifting (HomotopyCategory.quotient A (ComplexShape.up ℤ))
       (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
       (tensorLeft P ⋙ DerivedCategory.Q)
-      (DerivedCategory.Qh (C := A) ⋙ derivedTensorLeftLift A hP) :=
+      (DerivedCategory.Qh (C := A) ⋙ Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP) :=
     ⟨Functor.isoWhiskerRight (DerivedCategory.quotientCompQhIso A) _ ≪≫
       Localization.Lifting.iso DerivedCategory.Q
         (HomologicalComplex.quasiIso A (ComplexShape.up ℤ))
-        (tensorLeft P ⋙ DerivedCategory.Q) (derivedTensorLeftLift A hP)⟩
+        (tensorLeft P ⋙ DerivedCategory.Q) (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP)⟩
   letI : Localization.Lifting (HomotopyCategory.quotient A (ComplexShape.up ℤ))
       (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
       (tensorLeft P ⋙ DerivedCategory.Q)
       (tensorLeft ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P) ⋙
         DerivedCategory.Qh) :=
-    ⟨Functor.isoWhiskerRight (homotopyTensorLeftIso A P) DerivedCategory.Qh ≪≫
+    ⟨Functor.isoWhiskerRight (Stacks.CochainComplex.KFlatMonoidal.homotopyTensorLeftIso A P) DerivedCategory.Qh ≪≫
       Functor.isoWhiskerLeft (tensorLeft P) (DerivedCategory.quotientCompQhIso A)⟩
   exact Localization.liftNatIso (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
@@ -169,10 +169,10 @@ variable [HasDerivedCategory.{w} A] [BraidedCategory (CochainComplex A ℤ)]
 /-- Tensoring in `D(A)` with the image of a K-flat object `U` of `K(A)` lifts `U ⊗ -` along
 `kFlatQ`. -/
 @[instance_reducible]
-def derivedLocalizedTensorLiftingObj (U : (kFlatObjects (curriedTensor A)).FullSubcategory) :
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensorLiftingObj (U : (kFlatObjects (curriedTensor A)).FullSubcategory) :
     Localization.Lifting (kFlatQ (curriedTensor A)) (kFlatQuasiIso (curriedTensor A))
       (tensorLeft U ⋙ kFlatQ (curriedTensor A))
-      ((derivedLocalizedTensor A).obj ((kFlatQ (curriedTensor A)).obj U)) :=
+      ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).obj ((kFlatQ (curriedTensor A)).obj U)) :=
   inferInstanceAs (Localization.Lifting
     (Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor A))
       (kFlatQuasiIso (curriedTensor A)) (Iso.refl ((kFlatQ (curriedTensor A)).obj (𝟙_ _))))
@@ -189,24 +189,24 @@ def derivedLocalizedTensorLiftingObj (U : (kFlatObjects (curriedTensor A)).FullS
 /-- For `P` K-flat, `derivedTensorLeftLift` lifts tensoring with the class of `P` in the full
 monoidal subcategory of K-flat objects of `K(A)` along `kFlatQ`. -/
 @[instance_reducible]
-def derivedTensorLeftLiftKFlatLifting
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftKFlatLifting
+    (hP : KFlat (curriedTensor A) P) :
     Localization.Lifting (kFlatQ (curriedTensor A)) (kFlatQuasiIso (curriedTensor A))
       (tensorLeft (⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P, hP⟩ :
           (kFlatObjects (curriedTensor A)).FullSubcategory) ⋙ kFlatQ (curriedTensor A))
-      (derivedTensorLeftLift A hP) :=
+      (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP) :=
   ⟨Functor.isoWhiskerLeft (kFlatObjects (curriedTensor A)).ι
-    (derivedTensorLeftLiftHomotopyIso A hP) ≪≫ Iso.refl _⟩
+    (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftHomotopyIso A hP) ≪≫ Iso.refl _⟩
 
 /-- For `P` K-flat, the functor `derivedTensorLeftLift` induced by `Q ∘ (P ⊗ -)` is isomorphic to
 tensoring in `D(A)` with the class of `P`. -/
-def derivedTensorLeftLiftIso
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) :
-    derivedTensorLeftLift A hP ≅
-      (derivedLocalizedTensor A).obj ((kFlatQ (curriedTensor A)).obj
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftIso
+    (hP : KFlat (curriedTensor A) P) :
+    Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP ≅
+      (Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).obj ((kFlatQ (curriedTensor A)).obj
         ⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P, hP⟩) :=
-  letI := derivedTensorLeftLiftKFlatLifting A hP
-  letI := derivedLocalizedTensorLiftingObj A
+  letI := Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftKFlatLifting A hP
+  letI := Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensorLiftingObj A
     (⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P, hP⟩ :
       (kFlatObjects (curriedTensor A)).FullSubcategory)
   Localization.liftNatIso (kFlatQ (curriedTensor A)) (kFlatQuasiIso (curriedTensor A))
@@ -217,24 +217,24 @@ def derivedTensorLeftLiftIso
     _ _ (Iso.refl _)
 
 /-- Tensoring in `D(A)` with the class of a K-flat complex preserves `J`-indexed coproducts. -/
-theorem preservesColimitsOfShape_derivedLocalizedTensor_obj_Q
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) (J : Type*)
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.preservesColimitsOfShape_derivedLocalizedTensor_obj_Q
+    (hP : KFlat (curriedTensor A) P) (J : Type*)
     [HasColimitsOfShape (Discrete J) (CochainComplex A ℤ)]
     [PreservesColimitsOfShape (Discrete J) (DerivedCategory.Q (C := A))]
     [PreservesColimitsOfShape (Discrete J) (tensorLeft P)] :
     PreservesColimitsOfShape (Discrete J)
-      ((derivedLocalizedTensor A).obj (DerivedCategory.Q.obj P)) := by
-  let := derivedTensorLeftLiftKFlatLifting A hP
-  have h : PreservesColimitsOfShape (Discrete J) (derivedTensorLeftLift A hP) :=
-    Localization.preservesColimitsOfShape_of_lifting DerivedCategory.Q
+      ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).obj (DerivedCategory.Q.obj P)) := by
+  let := Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftKFlatLifting A hP
+  have h : PreservesColimitsOfShape (Discrete J) (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP) :=
+    Stacks.CategoryTheory.Localization.preservesColimitsOfShape_of_lifting DerivedCategory.Q
       (HomologicalComplex.quasiIso A (ComplexShape.up ℤ)) (tensorLeft P)
-      (derivedTensorLeftLift A hP) J
+      (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP) J
   have h' : PreservesColimitsOfShape (Discrete J)
-      ((derivedLocalizedTensor A).obj (DerivedCategory.Qh.obj
+      ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).obj (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P))) :=
-    preservesColimitsOfShape_of_natIso (derivedTensorLeftLiftIso A hP)
+    preservesColimitsOfShape_of_natIso (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftIso A hP)
   exact preservesColimitsOfShape_of_natIso
-    ((derivedLocalizedTensor A).mapIso (derivedQIso A P))
+    ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).mapIso (Stacks.CochainComplex.KFlatMonoidal.derivedQIso A P))
 
 end Comparison
 
@@ -244,22 +244,22 @@ variable [HasDerivedCategory.{w} A] [BraidedCategory (CochainComplex A ℤ)]
 
 /-- If every complex has a K-flat resolution, then for every `K` in `D(A)` the derived tensor
 product `K ⊗ -` preserves `J`-indexed coproducts. -/
-theorem preservesColimitsOfShape_tensorLeft
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.preservesColimitsOfShape_tensorLeft
     (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-      CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+      KFlat (curriedTensor A) P ∧ QuasiIso f)
     (K : DerivedCategory A) (J : Type*)
     [HasColimitsOfShape (Discrete J) (CochainComplex A ℤ)]
     [PreservesColimitsOfShape (Discrete J) (DerivedCategory.Q (C := A))]
     [∀ P : CochainComplex A ℤ, PreservesColimitsOfShape (Discrete J) (tensorLeft P)] :
     letI := kFlatQ_isLocalization (curriedTensor A) hres
-    letI := derivedMonoidal A hres
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
     PreservesColimitsOfShape (Discrete J) (tensorLeft K) := by
   let := kFlatQ_isLocalization (curriedTensor A) hres
   obtain ⟨P, f, hP, hf⟩ := hres (DerivedCategory.Q.objPreimage K)
   have e : DerivedCategory.Q.obj P ≅ K :=
     asIso (DerivedCategory.Q.map f) ≪≫ DerivedCategory.Q.objObjPreimageIso K
-  have h := preservesColimitsOfShape_derivedLocalizedTensor_obj_Q A hP J
-  exact preservesColimitsOfShape_of_natIso ((derivedLocalizedTensor A).mapIso e)
+  have h := Stacks.CochainComplex.KFlatMonoidal.preservesColimitsOfShape_derivedLocalizedTensor_obj_Q A hP J
+  exact preservesColimitsOfShape_of_natIso ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).mapIso e)
 
 end Coproducts
 
@@ -299,11 +299,11 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-open AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
 
 universe d
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (Mod X.sheaf)]
+variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 /-- On a ringed space `X`, `K ⊗^L_{O_X} -` commutes with direct sums in `D(O_X)`, for the
 monoidal structure of Tag 0FPT and the direct sums of Tag 0A5L. -/

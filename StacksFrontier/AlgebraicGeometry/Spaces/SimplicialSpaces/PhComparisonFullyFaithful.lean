@@ -60,15 +60,17 @@ compared through the constructed sheafified left Kan extensions
 * [Stacks Project, Tag 0DGT](https://stacks.math.columbia.edu/tag/0DGT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 open EtaleComponent
@@ -83,7 +85,7 @@ abbrev phComparisonDegree (b : SimplexCategoryᵒᵖ) :
 variable (A) in
 /-- The inclusion `V/U_b ↦ V/U_b` of the simplicial degree `b` into `(Spaces/U)_total`. -/
 abbrev phDegreeInclusion (b : SimplexCategoryᵒᵖ) : Over (A.left.obj b) ⥤ SpacesTotal A :=
-  Grothendieck.ι (SimplicialOver.slices A.left) b
+  Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b
 
 variable (A) in
 /-- The square formed by the inclusions of the simplicial degree `b` into the total categories of
@@ -93,7 +95,7 @@ def phInclusionSquare (b : SimplexCategoryᵒᵖ) :
     TwoSquare (phComparisonDegree A b)
       (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b)
       (phDegreeInclusion A b) (phComparisonFunctor A) :=
-  TwoSquare.mk _ _ _ _ (Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib
+  TwoSquare.mk _ _ _ _ (CategoryTheory.Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib
     (fun f => phComparisonHom f) phComparisonHom_id (fun f g => phComparisonHom_comp f g) b).inv
 
 /-- The comparison functor of a simplicial degree is full. -/
@@ -141,15 +143,15 @@ realizations. -/
 theorem phComparisonFunctor_map_ιNatTrans_fiber_left {b c : SimplexCategoryᵒᵖ} (f : b ⟶ c)
     (y : EtaleComponent A c.unop) :
     (Grothendieck.Hom.fiber ((phComparisonFunctor A).map
-      ((Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor f).app
+      ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor f).app
         y))).left = comparison f.unop y := by
   have h : (Grothendieck.Hom.fiber ((phComparisonFunctor A).map
-      ((Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor f).app
-        y))).left = Over.Hom.left ((Pseudofunctor.CoGrothendieck.ιNatTrans
+      ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor f).app
+        y))).left = Over.Hom.left ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
           (etaleSimplicialSite A).totalPseudofunctor f).app y).fiber.hom.hom ≫
       comparison f.unop y :=
     phComparisonFunctor_map_fiber_left _
-  have e : Over.Hom.left ((Pseudofunctor.CoGrothendieck.ιNatTrans
+  have e : Over.Hom.left ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
       (etaleSimplicialSite A).totalPseudofunctor f).app y).fiber.hom.hom =
       𝟙 (realize (y.push f.unop)).obj.left := rfl
   exact h.trans ((congrArg (· ≫ comparison f.unop y) e).trans (Category.id_comp _))
@@ -178,7 +180,7 @@ theorem phFactor_comm {b c : SimplexCategoryᵒᵖ} (V : Over (A.left.obj b))
     (k : (Over.map (A.left.map f)).obj V ⟶ (realize y).obj) :
     (phDegreeInclusion A b).map (phFactorLift V y f k) ≫
       (phInclusionSquare A b).app (y.push f.unop) ≫ (phComparisonFunctor A).map
-        ((Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
+        ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
           f).app y) =
       (⟨f, k⟩ : (phDegreeInclusion A b).obj V ⟶
         (phComparisonFunctor A).obj
@@ -218,13 +220,13 @@ instance guitartExact_phInclusionSquare (b : SimplexCategoryᵒᵖ) :
   have comm : (phDegreeInclusion A b).map
       (phFactorLift V Y.fiber g.base g.fiber) ≫
       (phInclusionSquare A b).app (Y.fiber.push g.base.unop) ≫
-        (phComparisonFunctor A).map ((Pseudofunctor.CoGrothendieck.ιNatTrans
+        (phComparisonFunctor A).map ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
           (etaleSimplicialSite A).totalPseudofunctor g.base).app Y.fiber) = g :=
     phFactor_comm V Y.fiber g.base g.fiber
   have hterminal : ∀ Q : (phInclusionSquare A b).StructuredArrowRightwards g,
       Nonempty (Q ⟶ TwoSquare.StructuredArrowRightwards.mk (phInclusionSquare A b) g
         (Y.fiber.push g.base.unop) (phFactorLift V Y.fiber g.base g.fiber)
-        ((Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
+        ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
           g.base).app Y.fiber) comm) := by
     intro Q
     obtain ⟨z, a, β, hcomm, rfl⟩ := TwoSquare.StructuredArrowRightwards.mk_surjective Q
@@ -239,13 +241,13 @@ instance guitartExact_phInclusionSquare (b : SimplexCategoryᵒᵖ) :
       (⟨g.base, β'⟩ : (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor
         b).obj z ⟶ Y)
     have h₁ : (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).map β' ≫
-        (Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
           g.base).app Y.fiber = ⟨g.base, β'⟩ :=
-      Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app _ g.base β'
+      CategoryTheory.Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app _ g.base β'
     let φ := CostructuredArrow.homMk (S := Pseudofunctor.CoGrothendieck.ι
       (etaleSimplicialSite A).totalPseudofunctor b) (T := Y) (f' := CostructuredArrow.mk
         (⟨g.base, β'⟩ : (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor
-          b).obj z ⟶ Y)) (f := CostructuredArrow.mk ((Pseudofunctor.CoGrothendieck.ιNatTrans
+          b).obj z ⟶ Y)) (f := CostructuredArrow.mk ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
             (etaleSimplicialSite A).totalPseudofunctor g.base).app Y.fiber)) β' h₁
     refine ⟨StructuredArrow.homMk φ (CostructuredArrow.hom_ext _ _ ?_)⟩
     exact phFactorLift_unique V Y.fiber g.base g.fiber a β'
@@ -266,18 +268,18 @@ variable (J : GrothendieckTopology (AlgebraicSpaces B S hS))
 /-- The inclusion of a simplicial degree into `(Spaces/U)_total` is continuous. -/
 instance phDegreeInclusion_isContinuous (b : SimplexCategoryᵒᵖ) :
     (phDegreeInclusion A b).IsContinuous (J.over (A.left.obj b))
-      (SimplicialOver.totalTopology J A.left) := by
-  have h := SimplicialSiteSituation.componentFunctor_isContinuous
-    (SimplicialOver.situation J A.left) b.unop
-  rwa [SimplicialOver.componentTopology_eq, SimplicialOver.totalTopology_eq] at h
+      (CategoryTheory.SimplicialOver.totalTopology J A.left) := by
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous
+    (CategoryTheory.SimplicialOver.situation J A.left) b.unop
+  rwa [CategoryTheory.SimplicialOver.componentTopology_eq, CategoryTheory.SimplicialOver.totalTopology_eq] at h
 
 /-- The inclusion of a simplicial degree into `(Spaces/U)_total` is cocontinuous. -/
 instance phDegreeInclusion_isCocontinuous (b : SimplexCategoryᵒᵖ) :
     (phDegreeInclusion A b).IsCocontinuous (J.over (A.left.obj b))
-      (SimplicialOver.totalTopology J A.left) := by
-  have h := SimplicialSiteSituation.componentFunctor_isCocontinuous
-    (SimplicialOver.situation J A.left) b.unop
-  rwa [SimplicialOver.componentTopology_eq, SimplicialOver.totalTopology_eq] at h
+      (CategoryTheory.SimplicialOver.totalTopology J A.left) := by
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isCocontinuous
+    (CategoryTheory.SimplicialOver.situation J A.left) b.unop
+  rwa [CategoryTheory.SimplicialOver.componentTopology_eq, CategoryTheory.SimplicialOver.totalTopology_eq] at h
 
 variable (A) in
 /-- The topology of the degree-`b` component of `U_{spaces, étale}`, on the fibre of the total
@@ -341,13 +343,13 @@ theorem isIso_toSheafify_lan_app_of_isIso_unit (b : SimplexCategoryᵒᵖ)
 instance etaleDegreeInclusion_isContinuous (b : SimplexCategoryᵒᵖ) :
     (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).IsContinuous
       (etaleDegreeTopology A b) (etaleSimplicialSite A).totalTopology :=
-  SimplicialSiteSituation.componentFunctor_isContinuous (etaleSituation A) b.unop
+  CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous (etaleSituation A) b.unop
 
 /-- The inclusion of a simplicial degree into `U_étale` is cocontinuous. -/
 instance etaleDegreeInclusion_isCocontinuous (b : SimplexCategoryᵒᵖ) :
     (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).IsCocontinuous
       (etaleDegreeTopology A b) (etaleSimplicialSite A).totalTopology :=
-  SimplicialSiteSituation.componentFunctor_isCocontinuous (etaleSituation A) b.unop
+  CategoryTheory.SimplicialSiteSituation.componentFunctor_isCocontinuous (etaleSituation A) b.unop
 
 /-- **The sections of the sheafified left Kan extension along the comparison functor**, over the
 objects of the image: if in every degree the unit of `v⁻¹ ⊣ v_*` is invertible, then for every
@@ -363,7 +365,7 @@ theorem isIso_toSheafify_lan_app (b : SimplexCategoryᵒᵖ)
           (J.over (A.left.obj b))).unit.app G))
     (G : Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1)))
     (y : (etaleSimplicialSite A).totalPseudofunctor.obj ⟨op b⟩) :
-    IsIso ((toSheafify (SimplicialOver.totalTopology J A.left)
+    IsIso ((toSheafify (CategoryTheory.SimplicialOver.totalTopology J A.left)
       ((phComparisonFunctor A).op.lan.obj G.obj)).app
         (op ((phDegreeInclusion A b).obj ((phComparisonDegree A b).obj y)))) := by
   let P := (phComparisonFunctor A).op.lan.obj G.obj
@@ -392,16 +394,16 @@ theorem isIso_toSheafify_lan_app (b : SimplexCategoryᵒᵖ)
     exact IsIso.of_isIso_comp_left (θ.app x) _
   have hc' : (toSheafify (J.over (A.left.obj b)) ((phDegreeInclusion A b).op ⋙ P)).app x ≫
       (((phDegreeInclusion A b).pushforwardContinuousSheafificationCompatibility (Type (u + 1))
-        (J.over (A.left.obj b)) (SimplicialOver.totalTopology J A.left)).hom.app P).hom.app x =
-      (toSheafify (SimplicialOver.totalTopology J A.left)
+        (J.over (A.left.obj b)) (CategoryTheory.SimplicialOver.totalTopology J A.left)).hom.app P).hom.app x =
+      (toSheafify (CategoryTheory.SimplicialOver.totalTopology J A.left)
         ((phComparisonFunctor A).op.lan.obj G.obj)).app
           (op ((phDegreeInclusion A b).obj ((phComparisonDegree A b).obj y))) :=
     NatTrans.congr_app ((phDegreeInclusion A b).toSheafify_pullbackSheafificationCompatibility
-      (Type (u + 1)) (J.over (A.left.obj b)) (SimplicialOver.totalTopology J A.left) P) x
+      (Type (u + 1)) (J.over (A.left.obj b)) (CategoryTheory.SimplicialOver.totalTopology J A.left) P) x
   rw [← hc']
   exact IsIso.comp_isIso' h₃ (((sheafToPresheaf _ _).mapIso
     (((phDegreeInclusion A b).pushforwardContinuousSheafificationCompatibility (Type (u + 1))
-      (J.over (A.left.obj b)) (SimplicialOver.totalTopology J A.left)).app P)).app x).isIso_hom
+      (J.over (A.left.obj b)) (CategoryTheory.SimplicialOver.totalTopology J A.left)).app P)).app x).isIso_hom
 
 /-- In simplicial degree `b` the unit of `v⁻¹ ⊣ v_*` is invertible as soon as the inverse image
 along the inclusion `U_{b, spaces, étale} → Spaces/U_b` is fully faithful: the degree-`b` component
@@ -439,21 +441,21 @@ theorem isIso_phComparison_unit
     haveI := phComparisonFunctor_isContinuous (A := A) J
     IsIso (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (phComparisonFunctor A)
       (Type (u + 1)) (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology J A.left)).unit := by
+        (CategoryTheory.SimplicialOver.totalTopology J A.left)).unit := by
   have := phComparisonFunctor_isContinuous (A := A) J
   have key : ∀ G, IsIso ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (phComparisonFunctor A) (Type (u + 1)) (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology J A.left)).unit.app G) := by
+        (CategoryTheory.SimplicialOver.totalTopology J A.left)).unit.app G) := by
     intro G
     have e := map_sheafAdjunctionContinuous_unit_app (phComparisonFunctor A) (Type (u + 1))
-      (etaleSimplicialSite A).totalTopology (SimplicialOver.totalTopology J A.left) G
+      (etaleSimplicialSite A).totalTopology (CategoryTheory.SimplicialOver.totalTopology J A.left) G
     have hp : IsIso ((phComparisonFunctor A).op.lanUnit.app G.obj ≫
         Functor.whiskerLeft (phComparisonFunctor A).op
-          (toSheafify (SimplicialOver.totalTopology J A.left)
+          (toSheafify (CategoryTheory.SimplicialOver.totalTopology J A.left)
             ((phComparisonFunctor A).op.lan.obj G.obj))) := by
       have : ∀ z, IsIso (((phComparisonFunctor A).op.lanUnit.app G.obj ≫
           Functor.whiskerLeft (phComparisonFunctor A).op
-            (toSheafify (SimplicialOver.totalTopology J A.left)
+            (toSheafify (CategoryTheory.SimplicialOver.totalTopology J A.left)
               ((phComparisonFunctor A).op.lan.obj G.obj))).app z) := by
         intro z
         induction z with | op z => ?_
@@ -478,9 +480,9 @@ def fullyFaithfulPhComparisonInverseImage
     (fun b G => isIso_phComparisonDegree_unit J b (hX _) G)
   exact (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (phComparisonFunctor A)
       (Type (u + 1)) (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology J A.left)).fullyFaithfulLOfIsIsoUnit.ofIso
+        (CategoryTheory.SimplicialOver.totalTopology J A.left)).fullyFaithfulLOfIsIsoUnit.ofIso
     (Functor.sheafPullbackConstruction.sheafPullbackIso (phComparisonFunctor A) (Type (u + 1))
-      (etaleSimplicialSite A).totalTopology (SimplicialOver.totalTopology J A.left)).symm
+      (etaleSimplicialSite A).totalTopology (CategoryTheory.SimplicialOver.totalTopology J A.left)).symm
 
 /-- The direct image along the comparison functor of a simplicial degree is a right adjoint, the
 left adjoint being the constructed sheafified left Kan extension. -/
@@ -497,18 +499,18 @@ which is Guitart exact. -/
 def phRestrictInverseImageIso (b : SimplexCategoryᵒᵖ) :
     (phComparisonMorphism A J).inverseImage ⋙
         (phDegreeInclusion A b).sheafPushforwardContinuous (Type (u + 1)) (J.over (A.left.obj b))
-          (SimplicialOver.totalTopology J A.left) ≅
+          (CategoryTheory.SimplicialOver.totalTopology J A.left) ≅
       (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b
           ).sheafPushforwardContinuous (Type (u + 1)) (etaleDegreeTopology A b)
           (etaleSimplicialSite A).totalTopology ⋙
         (phComparisonDegree A b).sheafPullback (Type (u + 1)) (etaleDegreeTopology A b)
           (J.over (A.left.obj b)) :=
   haveI := phComparisonFunctor_isContinuous (A := A) J
-  sheafPullbackContinuousSquareIso (phComparisonDegree A b)
+  CategoryTheory.sheafPullbackContinuousSquareIso (phComparisonDegree A b)
     (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b)
     (phDegreeInclusion A b) (phComparisonFunctor A) (etaleDegreeTopology A b)
     (J.over (A.left.obj b)) (etaleSimplicialSite A).totalTopology
-    (SimplicialOver.totalTopology J A.left) (phInclusionSquare A b)
+    (CategoryTheory.SimplicialOver.totalTopology J A.left) (phInclusionSquare A b)
 
 /-- The restriction of `h⁻¹G` to the simplicial degree `b` is in the essential image of the
 inverse image along `U_{b, spaces, étale} → Spaces/U_b`: it is the inverse image of the
@@ -517,7 +519,7 @@ theorem mem_essImage_phRestrict_inverseImage (b : SimplexCategoryᵒᵖ)
     (G : Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1))) :
     (spacesEtaleComparisonMorphism J (A.left.obj b)).inverseImage.essImage
       (((phDegreeInclusion A b).sheafPushforwardContinuous (Type (u + 1))
-        (J.over (A.left.obj b)) (SimplicialOver.totalTopology J A.left)).obj
+        (J.over (A.left.obj b)) (CategoryTheory.SimplicialOver.totalTopology J A.left)).obj
           ((phComparisonMorphism A J).inverseImage.obj G)) := by
   let E := sheafEquiv (A := A) b.unop (Type (u + 1))
   let h := spacesEtaleComparisonMorphism J (A.left.obj b)
@@ -537,3 +539,4 @@ end FullyFaithful
 end AlgebraicGeometry.Space
 
 end
+end Stacks

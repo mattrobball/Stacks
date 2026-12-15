@@ -226,69 +226,69 @@ variable {k V : Type u} [Field k] [AddCommGroup V] [Module k V] {W : Submodule k
 
 /-- The graded homomorphism attached to the inclusion of a submodule carries the degree-one form
 `w` on `W` to the degree-one form `w` on `V`. -/
-public theorem gradedSymAlgMap_subtype_ι (w : ↥W) :
-    SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w) =
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.gradedSymAlgMap_subtype_ι (w : ↥W) :
+    Stacks.SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w) =
       SymmetricAlgebra.ι k V (w : V) := by
-  simp [SymPow.gradedSymAlgMap_apply, SymPow.symAlgMap_ι]
+  simp [Stacks.SymPow.gradedSymAlgMap_apply, Stacks.SymPow.symAlgMap_ι]
 
 /-- **The comparison of local rings along a linear projection.** For a point `x` of the domain of
 the projection away from the linear subspace cut out by `W`, the local ring of `𝐏(W)` at the
 image of `x` maps to the local ring of `𝐏(V)` at `x`, a homogeneous fraction of forms on `W`
 going to the same fraction read on `V`. -/
-public abbrev projectionLocalRingHom (x : (projectionDomain k V W).toScheme) :
-    localRing ((projection k V W).base x) →+* localRing x.val :=
-  fibreHom (fun n => SymPow.symmetricPower n k ↥W) (fun n => SymPow.symmetricPower n k V)
-    (SymPow.gradedSymAlgMap W.subtype) x
+public abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom (x : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme) :
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.localRing ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x) →+* Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.localRing x.val :=
+  fibreHom (fun n => Stacks.SymPow.symmetricPower n k ↥W) (fun n => Stacks.SymPow.symmetricPower n k V)
+    (Stacks.SymPow.gradedSymAlgMap W.subtype) x
 
 /-- **A linear projection preserves affine coordinates.** The comparison of local rings along the
 projection away from the linear subspace cut out by `W` sends the affine coordinate `w / w₀` at
 the image point to the affine coordinate `w / w₀` at the point, for degree-one forms `w, w₀` on
 `W` read as degree-one forms on `V`. -/
-public theorem projectionLocalRingHom_chartGerm (x : (projectionDomain k V W).toScheme)
-    {w₀ : ↥W} (hw₀ : w₀ ∉ pointSubmodule k ↥W ((projection k V W).base x))
-    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.val) (w : ↥W) :
-    projectionLocalRingHom x (chartGerm ((projection k V W).base x) hw₀ w) =
-      chartGerm x.val hv₀ (w : V) := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom_chartGerm (x : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme)
+    {w₀ : ↥W} (hw₀ : w₀ ∉ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k ↥W ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x))
+    (hv₀ : (w₀ : V) ∉ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V x.val) (w : ↥W) :
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom x (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.chartGerm ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x) hw₀ w) =
+      Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.chartGerm x.val hv₀ (w : V) := by
   apply HomogeneousLocalization.val_injective
-  have h1 : (projectionLocalRingHom x (chartGerm ((projection k V W).base x) hw₀ w)).val =
-      Localization.mk (SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w))
-        ⟨SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w₀),
-          by rw [gradedSymAlgMap_subtype_ι]; exact ι_mem_primeCompl hv₀⟩ := rfl
-  rw [h1, val_chartGerm]
-  simp only [gradedSymAlgMap_subtype_ι]
+  have h1 : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom x (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.chartGerm ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x) hw₀ w)).val =
+      Localization.mk (Stacks.SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w))
+        ⟨Stacks.SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w₀),
+          by rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.gradedSymAlgMap_subtype_ι]; exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.ι_mem_primeCompl hv₀⟩ := rfl
+  rw [h1, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.val_chartGerm]
+  simp only [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.gradedSymAlgMap_subtype_ι]
 
 /-- Transporting a germ to the local ring and back is the identity: the inverse of
 `AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv` is the inverse of Mathlib's
 `AlgebraicGeometry.Proj.stalkIso`. -/
-public theorem stalkRingEquiv_symm_apply (x : projectiveSpaceOfModule k V) (z : localRing x) :
-    (stalkRingEquiv x).symm z =
-      (Proj.stalkIso (fun n => SymPow.symmetricPower n k V) x).inv.hom' z :=
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv_symm_apply (x : Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) (z : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.localRing x) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv x).symm z =
+      (Proj.stalkIso (fun n => Stacks.SymPow.symmetricPower n k V) x).inv.hom' z :=
   rfl
 
 /-- **The stalk map of a linear projection.** Read through the identification of the stalks with
 the local rings, the stalk map of the projection away from the linear subspace cut out by `W` is
 the comparison `projectionLocalRingHom`. -/
-public theorem stalkMap_projection_apply (x : (projectionDomain k V W).toScheme)
-    (z : localRing ((projection k V W).base x)) :
-    (projection k V W).stalkMap x ((stalkRingEquiv ((projection k V W).base x)).symm z) =
-      (projectionDomain k V W).ι.stalkMap x
-        ((stalkRingEquiv x.val).symm (projectionLocalRingHom x z)) :=
-  stalkMap_stalkIso_inv_apply (fun n => SymPow.symmetricPower n k ↥W)
-    (fun n => SymPow.symmetricPower n k V) (SymPow.gradedSymAlgMap W.subtype) x z
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkMap_projection_apply (x : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme)
+    (z : Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.localRing ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).stalkMap x ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x)).symm z) =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι.stalkMap x
+        ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv x.val).symm (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom x z)) :=
+  stalkMap_stalkIso_inv_apply (fun n => Stacks.SymPow.symmetricPower n k ↥W)
+    (fun n => Stacks.SymPow.symmetricPower n k V) (Stacks.SymPow.gradedSymAlgMap W.subtype) x z
 
 /-- **A linear projection preserves affine coordinates, at the level of stalks.** The stalk map
 of the projection away from the linear subspace cut out by `W` sends the germ of the affine
 coordinate `w / w₀` at the image point to the germ of the affine coordinate `w / w₀` at the
 point. -/
-public theorem stalkMap_projection_chartGerm (x : (projectionDomain k V W).toScheme)
-    {w₀ : ↥W} (hw₀ : w₀ ∉ pointSubmodule k ↥W ((projection k V W).base x))
-    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.val) (w : ↥W) :
-    (projection k V W).stalkMap x
-        ((stalkRingEquiv ((projection k V W).base x)).symm
-          (chartGerm ((projection k V W).base x) hw₀ w)) =
-      (projectionDomain k V W).ι.stalkMap x
-        ((stalkRingEquiv x.val).symm (chartGerm x.val hv₀ (w : V))) := by
-  rw [stalkMap_projection_apply, projectionLocalRingHom_chartGerm x hw₀ hv₀ w]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkMap_projection_chartGerm (x : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme)
+    {w₀ : ↥W} (hw₀ : w₀ ∉ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k ↥W ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x))
+    (hv₀ : (w₀ : V) ∉ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V x.val) (w : ↥W) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).stalkMap x
+        ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x)).symm
+          (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.chartGerm ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base x) hw₀ w)) =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι.stalkMap x
+        ((Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkRingEquiv x.val).symm (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.chartGerm x.val hv₀ (w : V))) := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.stalkMap_projection_apply, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionLocalRingHom_chartGerm x hw₀ hv₀ w]
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 

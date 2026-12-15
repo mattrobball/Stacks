@@ -47,17 +47,19 @@ locus over which an invertible module is relatively ample is open.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Assume that every morphism locally of finite type between quasi-compact and quasi-separated
 algebraic spaces over `S` is a closed immersion followed by a morphism of finite presentation
@@ -118,7 +120,7 @@ end General
 
 section Integers
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Assume that every morphism locally of finite type between quasi-compact and quasi-separated
 algebraic spaces over `Spec ℤ` is a closed immersion followed by a morphism of finite presentation
@@ -127,20 +129,20 @@ quasi-compact and quasi-separated. Then `f` is the limit of a directed system of
 of finite presentation `X_i ⟶ Y_i` between algebraic spaces of finite presentation over `Spec ℤ`,
 the systems `X_i` and `Y_i` having affine transition morphisms. -/
 theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_finitePresentationEmbedding
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       IsAlgebraicSpace B _ hZ Y → ∀ (f : X ⟶ Y), IsLocallyOfFiniteType B _ hZ f →
       IsQuasiCompactSpace B _ hZ X → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal X →
       IsQuasiCompactSpace B _ hZ Y → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y →
-      ∃ (X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
+      ∃ (X' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
         IsAlgebraicSpace B _ hZ X' ∧ IsClosedImmersion B _ hZ i ∧
           IsFinitePresentation B _ hZ f' ∧ i ≫ f' = f)
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -159,12 +161,12 @@ an invertible `𝒪_X`-module. There is an open subspace `V ⊆ Y` such that a m
 of algebraic spaces factors through `V` if and only if the pullback of `L` to `X' = Y' ×_Y X` is
 ample on `X'/Y'` (Stacks 0D31). -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_finitePresentationEmbedding
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       IsAlgebraicSpace B _ hZ Y → ∀ (f : X ⟶ Y), IsLocallyOfFiniteType B _ hZ f →
       IsQuasiCompactSpace B _ hZ X → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal X →
       IsQuasiCompactSpace B _ hZ Y → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y →
-      ∃ (X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
+      ∃ (X' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
         IsAlgebraicSpace B _ hZ X' ∧ IsClosedImmersion B _ hZ i ∧
           IsFinitePresentation B _ hZ f' ∧ i ≫ f' = f)
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (hf : IsProper B S hS f.hom)
@@ -187,7 +189,7 @@ end Integers
 
 section Final
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : X ⟶ Y` be a separated morphism of finite type of algebraic spaces over `S`, with `Y`
 quasi-compact and quasi-separated. Then there are a separated morphism of finite presentation
@@ -261,13 +263,13 @@ of finite presentation `X_i ⟶ Y_i` between algebraic spaces of finite presenta
 the systems `X_i` and `Y_i` having affine transition morphisms. -/
 @[stacks 0A0X]
 theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -282,3 +284,4 @@ end FinalIntegers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,7 +67,7 @@ omit [GradedRing 𝒮] in
 /-- A homogeneous element of degree `n` lies in the degree-zero piece of the `n`-th shift of
 the regular graded module. -/
 public theorem mem_twistGrading_zero {n : ℕ} (a : 𝒮 n) :
-    (a : S) ∈ twistGrading (S := S) 𝒮 (n : ℤ) 0 := by
+    (a : S) ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0 := by
   simp
 
 /-- The value at a point of `Proj(S)` of the global section of `𝒪(n)` attached to a homogeneous
@@ -76,20 +76,20 @@ public theorem degreeSection_apply (n : ℕ) (a : 𝒮 n)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
     (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a).val x =
       LocalizedModule.mk (a : S) (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
-  degreeZeroToGlobalSections_apply 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))
+  degreeZeroToGlobalSections_apply 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))
     ⟨(a : S), mem_twistGrading_zero 𝒮 a⟩ x
 
 /-- The germ at a homogeneous prime of the global section of `𝒪(n)` attached to a homogeneous
 element `a` of degree `n` is the fraction `a / 1`. -/
 public theorem degreeSection_stalk (n : ℕ) (a : 𝒮 n) (x : ProjectiveSpectrum.top 𝒮) :
-    ((associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ)) x
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ)) x ⊤
+    ((associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) x
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) x ⊤
         (show x ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from trivial)
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)) :
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ)) x) :
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) x) :
       ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) =
         LocalizedModule.mk (a : S) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl) :=
-  degreeZeroToGlobalSections_stalk 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ)) x
+  degreeZeroToGlobalSections_stalk 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) x
     ⟨(a : S), mem_twistGrading_zero 𝒮 a⟩
 
 end Stacks.AlgebraicGeometry.ProjTwistSections

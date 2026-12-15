@@ -12,6 +12,7 @@ This file formalizes the Stacks project section 001U and section 0021.
 
 @[expose] public section
 
+namespace Stacks
 section
 
 add_to_stacks 001V CategoryTheory.IsPullback
@@ -68,7 +69,7 @@ add_to_stacks 0023
 add_to_stacks 0024
   CategoryTheory.Functor.relativelyRepresentable.diag_iff
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -134,3 +135,4 @@ lemma CategoryTheory.yoneda_relativelyRepresentable_diag_tfae
   tfae_finish
 
 end
+end Stacks

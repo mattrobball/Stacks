@@ -81,7 +81,8 @@ unavailable at `η`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -91,7 +92,7 @@ namespace AlgebraicGeometry
 /-- A torsion-free sheaf on an integral scheme has no associated points away from the generic
 point. -/
 private theorem eq_genericPoint_of_isAssociatedPoint_of_isTorsionFree
-    {X : Scheme.{u}} [IsIntegral X] {G : X.Modules} [G.IsQuasicoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {G : X.Modules} [G.IsQuasicoherent]
     (hG : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree G) {x : X}
     (hx : Stacks.Divisors.IsAssociatedPoint G x) : x = genericPoint X := by
   let : Module (X.presheaf.stalk x)
@@ -178,8 +179,8 @@ alternative (2) of Tag 0AVS as displayed at every point and failing to be an iso
   reduces to through Tag 0AV9, and asked for only at the generic point, the one point of an
   integral base at which a torsion-free target can have an associated point"]
 theorem isIso_of_stalk_isIso_or_depth_two_and_not_associated_of_isTorsionFree
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)]
     (f : F ⟶ G) (hG : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree G)
     (hf : ∀ x : X,
       let : Module (X.presheaf.stalk x)
@@ -212,8 +213,8 @@ This is `isIso_of_stalk_isIso_or_depth_two_and_not_associated_of_isTorsionFree`,
 Tag 0AVS, in the form in which the generic point is handled by `hgeneric` rather than by the
 clause on associated points of alternative (2). -/
 theorem isIso_of_stalk_isIso_or_depth_two_of_isTorsionFree
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)]
     (f : F ⟶ G) (hG : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree G)
     (hgeneric : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
       (genericPoint X)).map
@@ -250,8 +251,8 @@ local ring at the generic point of an integral scheme is the function field, ove
 nonzero module has depth `0`, so alternative (2) is unavailable there. This is therefore less
 general than that theorem, which also covers `F = G = 0`. -/
 theorem isIso_of_stalk_isIso_or_depth_two_of_isTorsionFree_of_nontrivial_genericStalk
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
-    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)]
     (f : F ⟶ G) (hG : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree G)
     (hFgen : Nontrivial
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (genericPoint X)))
@@ -275,7 +276,7 @@ theorem isIso_of_stalk_isIso_or_depth_two_of_isTorsionFree_of_nontrivial_generic
 
 section Counterexample
 
-open CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory.Limits ZeroObject
 
 /-- A sheaf of modules which is a zero object has a subsingleton stalk at every point: the stalk
 is the value at a zero object of two additive forgetful functors followed by the additive stalk
@@ -319,10 +320,10 @@ points of alternative (2) of Tag 0AV8, the lemma the source's proof of Tag 0AVS 
 what rules this configuration out: the generic point of an integral scheme is associated to a
 nonzero torsion-free module. That clause is the form in which
 `isIso_of_stalk_isIso_or_depth_two_and_not_associated_of_isTorsionFree` carries Tag 0AVS. -/
-theorem exists_counterexample_to_displayed_statement_of_tag_0AVS {X : Scheme.{u}} [IsIntegral X]
+theorem exists_counterexample_to_displayed_statement_of_tag_0AVS {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (G : X.Modules) [G.IsQuasicoherent]
     (_hG : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree G) (hG0 : ¬ IsZero G) :
-    ∃ (F : X.Modules) (_ : F.IsQuasicoherent) (_ : F.IsCoherent) (f : F ⟶ G),
+    ∃ (F : X.Modules) (_ : F.IsQuasicoherent) (_ : (Root.SheafOfModules.IsCoherent F)) (f : F ⟶ G),
       (∀ x : X,
         let : Module (X.presheaf.stalk x)
             (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
@@ -334,7 +335,7 @@ theorem exists_counterexample_to_displayed_statement_of_tag_0AVS {X : Scheme.{u}
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) ∧
       ¬ IsIso f := by
-  have hcoh : (0 : X.Modules).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (0 : X.Modules)) :=
     let h := Stacks.SheafOfModules.isCoherent_of_isZero (isZero_zero (X.Modules))
     ⟨h.isFiniteType, h.kernel_isFiniteType⟩
   refine ⟨0, isQuasicoherent_of_isZero (isZero_zero _), hcoh, 0, fun x ↦ Or.inr ?_, ?_⟩
@@ -348,7 +349,7 @@ theorem exists_counterexample_to_displayed_statement_of_tag_0AVS {X : Scheme.{u}
 /-- The structure sheaf of an integral scheme is torsion free: on an affine open its sections are
 the ring of functions there, acting on itself by multiplication, and a ring is torsion free over
 itself. -/
-private theorem isTorsionFree_unit {X : Scheme.{u}} [IsIntegral X] :
+private theorem isTorsionFree_unit {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] :
     Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree
       (SheafOfModules.unit X.ringCatSheaf) := by
   have : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
@@ -378,7 +379,7 @@ quasi-coherent, and `f = 0`. Then alternative (2) of Tag 0AVS as displayed holds
 because every stalk of `F` is the zero module and the depth of the zero module is `⊤`, while `f`
 is not an isomorphism. -/
 theorem exists_counterexample_to_displayed_statement_of_tag_0AVS_specInt :
-    ∃ (F : (Spec (CommRingCat.of ℤ)).Modules) (_ : F.IsQuasicoherent) (_ : F.IsCoherent)
+    ∃ (F : (Spec (CommRingCat.of ℤ)).Modules) (_ : F.IsQuasicoherent) (_ : (Root.SheafOfModules.IsCoherent F))
       (f : F ⟶ SheafOfModules.unit (Spec (CommRingCat.of ℤ)).ringCatSheaf),
       (∀ x : (Spec (CommRingCat.of ℤ) : Scheme.{0}),
         let : Module ((Spec (CommRingCat.of ℤ)).presheaf.stalk x)
@@ -400,3 +401,4 @@ end Counterexample
 
 
 end AlgebraicGeometry
+end Stacks

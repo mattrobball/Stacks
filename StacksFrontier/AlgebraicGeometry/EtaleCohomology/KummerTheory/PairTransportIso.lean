@@ -95,7 +95,7 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] {J₁ : GrothendieckTopology 
   {C₂ : Type u₂} [Category.{v₂} C₂] {J₂ : GrothendieckTopology C₂}
   (O₂ : C₂ᵒᵖ ⥤ CommRingCat.{w}) (hO₂ : Presheaf.IsSheaf J₂ (structureRingPresheaf O₂))
   [J₂.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J₂ AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (structureSheaf O₁ hO₁) ⥤ SheafOfModules.{w} (structureSheaf O₂ hO₂))
+  (F : SheafOfModules.{w} (TensorSheafification.structureSheaf O₁ hO₁) ⥤ SheafOfModules.{w} (TensorSheafification.structureSheaf O₂ hO₂))
 
 /-- **The transported trivializations of two isomorphic pairs are intertwined by the transported
 isomorphism.**  Let `F` carry the structure sheaf to the structure sheaf and tensor products to
@@ -107,10 +107,10 @@ carries the transported trivialization of `(M, bl)` to the transported trivializ
 trivialization and the unit comparison. -/
 theorem transportTriv_congr (hunit : Picard.UnitIso O₁ hO₁ O₂ hO₂ F)
     (hten : Picard.TensorIso O₁ hO₁ O₂ hO₂ F) (hnat : TensorIsoNatural O₁ hO₁ O₂ hO₂ F hten)
-    {L M : SheafOfModules.{w} (structureSheaf O₁ hO₁)}
+    {L M : SheafOfModules.{w} (TensorSheafification.structureSheaf O₁ hO₁)}
     [IsInvertible O₁ hO₁ L] [IsInvertible O₁ hO₁ M] (n : ℕ)
-    (al : tensorPower O₁ hO₁ L (n : ℤ) ≅ SheafOfModules.unit (structureSheaf O₁ hO₁))
-    (bl : tensorPower O₁ hO₁ M (n : ℤ) ≅ SheafOfModules.unit (structureSheaf O₁ hO₁))
+    (al : Invertible.tensorPower O₁ hO₁ L (n : ℤ) ≅ SheafOfModules.unit (TensorSheafification.structureSheaf O₁ hO₁))
+    (bl : Invertible.tensorPower O₁ hO₁ M (n : ℤ) ≅ SheafOfModules.unit (TensorSheafification.structureSheaf O₁ hO₁))
     (e : L ≅ M) (hcompat : powerMapOf O₁ hO₁ e n ≪≫ bl = al) :
     letI := isInvertible_obj O₁ hO₁ O₂ hO₂ F hunit hten L
     letI := isInvertible_obj O₁ hO₁ O₂ hO₂ F hunit hten M
@@ -151,7 +151,7 @@ open Stacks.SheafOfModules.TensorPowerTransport (powerMapOf)
 `Stacks.SheafOfModules.TensorPowerTransport.powerMapOf` are the same, so the induction step is a
 single `congrArg`; the two are not `rfl` at a variable exponent only because each is defined by
 recursion on it. -/
-theorem powerMap_eq_powerMapOf (X : RingedSite.{u₁, v₁, w})
+theorem powerMap_eq_powerMapOf (X : AlgebraicGeometry.RingedSite.{u₁, v₁, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     {L M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -180,22 +180,22 @@ open Stacks.Cohomology.Torsors.Generators (tpow powerMap powerMap_eq_powerMapOf 
 The induction step moves one `CategoryTheory.Iso.trans_assoc`: the scheme-level recursion
 associates its triple composite to the right and
 `Stacks.SheafOfModules.TensorPowerTransport.powerMapOf` to the left. -/
-theorem tensorPowerMap_eq_powerMapOf (S : Scheme.{u}) {L M : SheafOfModules.{u} (ringSheaf S)}
-    [IsInvertible S.presheaf (ringSheafCond S) L]
-    [IsInvertible S.presheaf (ringSheafCond S) M] (e : L ≅ M) :
-    (n : ℕ) → tensorPowerMap S e n = powerMapOf S.presheaf (ringSheafCond S) e n
+theorem _root_.Stacks.AlgebraicGeometry.tensorPowerMap_eq_powerMapOf (S : Scheme.{u}) {L M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ringSheaf S)}
+    [IsInvertible S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) L]
+    [IsInvertible S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) M] (e : L ≅ M) :
+    (n : ℕ) → Stacks.AlgebraicGeometry.tensorPowerMap S e n = powerMapOf S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) e n
   | 0 => rfl
   | n + 1 =>
       (congrArg
-          (fun z : tensorPower S.presheaf (ringSheafCond S) L (n : ℤ) ≅
-              tensorPower S.presheaf (ringSheafCond S) M (n : ℤ) =>
-            (tensorPowerSuccIso S.presheaf (ringSheafCond S) L (n : ℤ)).symm ≪≫
-              tensorProductIso S.presheaf (ringSheafCond S) z e ≪≫
-                tensorPowerSuccIso S.presheaf (ringSheafCond S) M (n : ℤ))
-          (tensorPowerMap_eq_powerMapOf S e n)).trans
+          (fun z : tensorPower S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) L (n : ℤ) ≅
+              tensorPower S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) M (n : ℤ) =>
+            (tensorPowerSuccIso S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) L (n : ℤ)).symm ≪≫
+              tensorProductIso S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) z e ≪≫
+                tensorPowerSuccIso S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) M (n : ℤ))
+          (Stacks.AlgebraicGeometry.tensorPowerMap_eq_powerMapOf S e n)).trans
         (Iso.trans_assoc _ _ _).symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : Stacks.AlgebraicGeometry.SiteKind) (n : ℕ)
 
 /-- The invertibility of the associated module of the invertible sheaf of a pair, at the spelling
 instance search meets it in: the module written as the value of the associated-module functor,
@@ -203,11 +203,11 @@ which is how the tensor power of `AlgebraicGeometry.BigFppfOver.baseAssociatedMo
 presents it, rather than as `AlgebraicGeometry.basePairSheaf`.  The two are the same sheaf of
 modules, but `AlgebraicGeometry.basePairSheaf` does not unfold at instance transparency, so
 `AlgebraicGeometry.basePairSheaf_isInvertible` alone is not found. -/
-local instance basePairSheafObj_isInvertible (P : TrivializedPower S n) :
-    IsInvertible (BigFppfOver.baseRingedSite B S hS τ).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property
-      ((BigFppfOver.baseAssociatedModule B S hS τ).obj P.sheaf) :=
-  basePairSheaf_isInvertible B S hS τ n P
+local instance _root_.Stacks.AlgebraicGeometry.basePairSheafObj_isInvertible (P : Stacks.AlgebraicGeometry.TrivializedPower S n) :
+    IsInvertible (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property
+      ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj P.sheaf) :=
+  Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n P
 
 /-- Sheafification of abelian presheaves on the big `τ`-site of `S`, at the spelling instance
 search meets it in inside `AlgebraicGeometry.trivializationTorsor`: the topology written as the
@@ -217,34 +217,34 @@ functor to schemes and the sheaf condition of the global functions.  That ringed
 projection does not unfold at instance transparency: the sheaf condition carried by
 `AlgebraicGeometry.FibredSite.baseStructureSheaf` is stated for a presheaf that is the composite
 `_.op ⋙ Scheme.Γ` only after unfolding. -/
-local instance baseSchemeFunctions_hasWeakSheafify :
-    HasWeakSheafify (schemeFunctionsRingedSite (BigFppfOver.baseOverTopology B S hS τ)
-      (BigFppfOver.toScheme B S hS)
-      (BigFppfOver.baseRingedSite B S hS τ).O.property).J AddCommGrpCat.{u} :=
-  inferInstanceAs (HasWeakSheafify (BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{u})
+local instance _root_.Stacks.AlgebraicGeometry.baseSchemeFunctions_hasWeakSheafify :
+    HasWeakSheafify (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property).J AddCommGrpCat.{u} :=
+  inferInstanceAs (HasWeakSheafify (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{u})
 
 /-- Weak equivalences of abelian presheaves on the big `τ`-site of `S` are the locally bijective
 maps, at the same spelling. -/
-local instance baseSchemeFunctions_wEqualsLocallyBijective :
-    (schemeFunctionsRingedSite (BigFppfOver.baseOverTopology B S hS τ)
-        (BigFppfOver.toScheme B S hS)
-        (BigFppfOver.baseRingedSite B S hS τ).O.property).J.WEqualsLocallyBijective
+local instance _root_.Stacks.AlgebraicGeometry.baseSchemeFunctions_wEqualsLocallyBijective :
+    (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property).J.WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
-  inferInstanceAs ((BigFppfOver.baseOverTopology B S hS τ).WEqualsLocallyBijective
+  inferInstanceAs ((Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ).WEqualsLocallyBijective
     AddCommGrpCat.{u})
 
 /-- An isomorphism of pairs on `S`, read through the generic tensor power of an isomorphism: the
 compatibility of `AlgebraicGeometry.PairIso` with
 `Stacks.SheafOfModules.TensorPowerTransport.powerMapOf` in place of
 `AlgebraicGeometry.tensorPowerMap`. -/
-theorem pairIso_compatible' (P Q : TrivializedPower S n) (φ : PairIso P Q) :
+theorem _root_.Stacks.AlgebraicGeometry.pairIso_compatible' (P Q : Stacks.AlgebraicGeometry.TrivializedPower S n) (φ : Stacks.AlgebraicGeometry.PairIso P Q) :
     letI := P.invertible
     letI := Q.invertible
-    powerMapOf S.presheaf (ringSheafCond S) φ.sheafIso n ≪≫ Q.trivialization =
+    powerMapOf S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S) φ.sheafIso n ≪≫ Q.trivialization =
       P.trivialization :=
   let := P.invertible
   let := Q.invertible
-  (congrArg (· ≪≫ Q.trivialization) (tensorPowerMap_eq_powerMapOf S φ.sheafIso n).symm).trans
+  (congrArg (· ≪≫ Q.trivialization) (Stacks.AlgebraicGeometry.tensorPowerMap_eq_powerMapOf S φ.sheafIso n).symm).trans
     φ.compatible
 
 /-- **An isomorphism of pairs on `S` carries the transported trivialization of one pair to the
@@ -253,31 +253,31 @@ second construction of Tag 040Q for a pair read on the big site: it is
 `Stacks.SheafOfModules.TensorPowerTransport.transportTriv_congr` at the associated-module functor
 of Descent, Proposition 03DX, whose tensor comparison is natural by
 `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso'_natural`. -/
-theorem basePairTriv_congr (P Q : TrivializedPower S n) (φ : PairIso P Q) :
-    letI := basePairSheaf_isInvertible B S hS τ n P
-    letI := basePairSheaf_isInvertible B S hS τ n Q
-    powerMap (BigFppfOver.baseRingedSite B S hS τ)
-          ((BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso) n ≪≫
-        basePairTriv B S hS τ n Q =
-      basePairTriv B S hS τ n P :=
-  let := basePairSheaf_isInvertible B S hS τ n P
-  let := basePairSheaf_isInvertible B S hS τ n Q
+theorem _root_.Stacks.AlgebraicGeometry.basePairTriv_congr (P Q : Stacks.AlgebraicGeometry.TrivializedPower S n) (φ : Stacks.AlgebraicGeometry.PairIso P Q) :
+    letI := Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n P
+    letI := Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n Q
+    powerMap (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso) n ≪≫
+        Stacks.AlgebraicGeometry.basePairTriv B S hS τ n Q =
+      Stacks.AlgebraicGeometry.basePairTriv B S hS τ n P :=
+  let := Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n P
+  let := Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n Q
   let := P.invertible
   let := Q.invertible
   Iso.ext
     ((eq_whisker (congrArg Iso.hom
-        (powerMap_eq_powerMapOf (BigFppfOver.baseRingedSite B S hS τ)
-          ((BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso) n)) _).trans
+        (powerMap_eq_powerMapOf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso) n)) _).trans
       (congrArg Iso.hom
-        (transportTriv_congr S.presheaf (ringSheafCond S)
-          (BigFppfOver.baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property
-          (BigFppfOver.baseAssociatedModule B S hS τ)
-          (BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ)
-          (BigFppfOver.baseAssociatedModuleTensorIso' B S hS τ)
-          (BigFppfOver.baseAssociatedModuleTensorIso'_natural B S hS τ) n
+        (transportTriv_congr S.presheaf (Stacks.AlgebraicGeometry.ringSheafCond S)
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ)
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ)
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso' B S hS τ)
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso'_natural B S hS τ) n
           P.trivialization Q.trivialization φ.sheafIso
-          (pairIso_compatible' S n P Q φ))))
+          (Stacks.AlgebraicGeometry.pairIso_compatible' S n P Q φ))))
 
 /-- **Isomorphic pairs on `S` have the same isomorphism class of torsors of trivializations on
 the big `τ`-site of `S`**, hence the same class in `H¹((Sch/S)_τ, μ_n)`.  This is part (2) of the
@@ -286,32 +286,32 @@ second construction of Tag 040Q for a pair read on the big site: it is
 `AlgebraicGeometry.basePairTriv_congr`.  The hypothesis that units have local `n`-th roots is
 carried as an argument; it is proved unconditionally by
 `AlgebraicGeometry.localRoots_baseRingedSite_fppf` and its companions. -/
-theorem basePairClass_eq_of_pairIso (hroot : LocalRoots (BigFppfOver.baseRingedSite B S hS τ) n)
-    (P Q : TrivializedPower S n) (φ : PairIso P Q) :
+theorem _root_.Stacks.AlgebraicGeometry.basePairClass_eq_of_pairIso (hroot : LocalRoots (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ) n)
+    (P Q : Stacks.AlgebraicGeometry.TrivializedPower S n) (φ : Stacks.AlgebraicGeometry.PairIso P Q) :
     Quotient.mk
-          (torsorSetoid (rootsOfUnitySheaf (BigFppfOver.baseOverTopology B S hS τ)
-            (BigFppfOver.toScheme B S hS) (unitsPresheaf_isSheaf_base B S hS τ) n))
-          (trivializationTorsor (BigFppfOver.baseOverTopology B S hS τ)
-            (BigFppfOver.toScheme B S hS) (BigFppfOver.baseRingedSite B S hS τ).O.property
-            (unitsPresheaf_isSheaf_base B S hS τ) n
-            (baseRingedSite_isLocallyRinged B S hS τ) hroot (basePairSheaf B S hS τ n P)
-            (basePairSheaf_isInvertible B S hS τ n P) (basePairTriv B S hS τ n P)) =
+          (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+            (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_base B S hS τ) n))
+          (Stacks.AlgebraicGeometry.trivializationTorsor (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+            (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property
+            (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_base B S hS τ) n
+            (Stacks.AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ) hroot (Stacks.AlgebraicGeometry.basePairSheaf B S hS τ n P)
+            (Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n P) (Stacks.AlgebraicGeometry.basePairTriv B S hS τ n P)) =
       Quotient.mk
-        (torsorSetoid (rootsOfUnitySheaf (BigFppfOver.baseOverTopology B S hS τ)
-          (BigFppfOver.toScheme B S hS) (unitsPresheaf_isSheaf_base B S hS τ) n))
-        (trivializationTorsor (BigFppfOver.baseOverTopology B S hS τ)
-          (BigFppfOver.toScheme B S hS) (BigFppfOver.baseRingedSite B S hS τ).O.property
-          (unitsPresheaf_isSheaf_base B S hS τ) n
-          (baseRingedSite_isLocallyRinged B S hS τ) hroot (basePairSheaf B S hS τ n Q)
-          (basePairSheaf_isInvertible B S hS τ n Q) (basePairTriv B S hS τ n Q)) :=
-  trivializationTorsor_class_eq_of_iso' (BigFppfOver.baseOverTopology B S hS τ)
-    (BigFppfOver.toScheme B S hS) (BigFppfOver.baseRingedSite B S hS τ).O.property
-    (unitsPresheaf_isSheaf_base B S hS τ) n (baseRingedSite_isLocallyRinged B S hS τ) hroot
-    (basePairSheaf B S hS τ n P) (basePairSheaf B S hS τ n Q)
-    (basePairSheaf_isInvertible B S hS τ n P) (basePairSheaf_isInvertible B S hS τ n Q)
-    (basePairTriv B S hS τ n P) (basePairTriv B S hS τ n Q)
-    ((BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso)
-    (basePairTriv_congr B S hS τ n P Q φ)
+        (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_base B S hS τ) n))
+        (Stacks.AlgebraicGeometry.trivializationTorsor (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property
+          (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_base B S hS τ) n
+          (Stacks.AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ) hroot (Stacks.AlgebraicGeometry.basePairSheaf B S hS τ n Q)
+          (Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n Q) (Stacks.AlgebraicGeometry.basePairTriv B S hS τ n Q)) :=
+  Stacks.AlgebraicGeometry.trivializationTorsor_class_eq_of_iso' (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property
+    (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_base B S hS τ) n (Stacks.AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ) hroot
+    (Stacks.AlgebraicGeometry.basePairSheaf B S hS τ n P) (Stacks.AlgebraicGeometry.basePairSheaf B S hS τ n Q)
+    (Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n P) (Stacks.AlgebraicGeometry.basePairSheaf_isInvertible B S hS τ n Q)
+    (Stacks.AlgebraicGeometry.basePairTriv B S hS τ n P) (Stacks.AlgebraicGeometry.basePairTriv B S hS τ n Q)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).mapIso φ.sheafIso)
+    (Stacks.AlgebraicGeometry.basePairTriv_congr B S hS τ n P Q φ)
 
 end AlgebraicGeometry
 

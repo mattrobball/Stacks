@@ -60,15 +60,17 @@ its forward map is pullback of functions by definition.
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Chart morphisms over an arbitrary base -/
 
@@ -77,22 +79,22 @@ whose action on global functions is `φ` followed by restriction to the chart. T
 `AlgebraicGeometry.Space.affineChartMap` without the terminality hypothesis, which that
 definition does not use. -/
 def chartMapOfGlobalHom (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (V : SmallEtale B S hS X.obj) :
     (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V) ⟶
       (BigFppfOver.toScheme B S hS).obj T :=
   letI U := (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)
   letI R := (BigFppfOver.toScheme B S hS).obj T
-  ΓSpec.adjunction.homEquiv U (op (CommRingCat.of Γ(R, ⊤)))
+  AlgebraicGeometry.ΓSpec.adjunction.homEquiv U (op (CommRingCat.of Γ(R, ⊤)))
       (CommRingCat.ofHom ((globalFunctionsChartRestriction B S hS X V).comp φ)).op ≫
-    (Scheme.isoSpec R).inv
+    (AlgebraicGeometry.Scheme.isoSpec R).inv
 
 /-- Over a terminal base, the chart morphism is the one of
 `AlgebraicGeometry.Space.affineChartMap`. -/
 lemma affineChartMap_eq_chartMapOfGlobalHom (X : AlgebraicSpaces B S hS)
     (T : BigFppfOver B S hS) (hterminal : IsTerminal S)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (V : SmallEtale B S hS X.obj) :
     affineChartMap B S hS X T hterminal φ V = chartMapOfGlobalHom B S hS X T φ V := rfl
@@ -100,32 +102,32 @@ lemma affineChartMap_eq_chartMapOfGlobalHom (X : AlgebraicSpaces B S hS)
 /-- The action of `AlgebraicGeometry.Space.chartMapOfGlobalHom` on global functions is the
 prescribed homomorphism followed by restriction to the chart. -/
 lemma chartMapOfGlobalHom_appTop (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (V : SmallEtale B S hS X.obj) :
-    Scheme.Hom.appTop (chartMapOfGlobalHom B S hS X T φ V) =
+    AlgebraicGeometry.Scheme.Hom.appTop (chartMapOfGlobalHom B S hS X T φ V) =
       CommRingCat.ofHom ((globalFunctionsChartRestriction B S hS X V).comp φ) := by
   let U := (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)
   let R := (BigFppfOver.toScheme B S hS).obj T
-  change Scheme.Hom.appTop
-    (ΓSpec.adjunction.homEquiv U (op (CommRingCat.of Γ(R, ⊤)))
+  change AlgebraicGeometry.Scheme.Hom.appTop
+    (AlgebraicGeometry.ΓSpec.adjunction.homEquiv U (op (CommRingCat.of Γ(R, ⊤)))
       (CommRingCat.ofHom ((globalFunctionsChartRestriction B S hS X V).comp φ)).op ≫
-      (Scheme.isoSpec R).inv) = _
-  rw [Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
-    ΓSpec_adjunction_homEquiv_eq]
-  change (Scheme.ΓSpecIso Γ(R, ⊤)).inv ≫ (Scheme.ΓSpecIso Γ(R, ⊤)).hom ≫ _ = _
+      (AlgebraicGeometry.Scheme.isoSpec R).inv) = _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
+    AlgebraicGeometry.ΓSpec_adjunction_homEquiv_eq]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso Γ(R, ⊤)).inv ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(R, ⊤)).hom ≫ _ = _
   rw [Iso.inv_hom_id_assoc]
 
 /-- The chart morphisms are compatible with morphisms of charts. -/
 lemma chartMapOfGlobalHom_comp (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     {V W : SmallEtale B S hS X.obj} (g : V ⟶ W) :
     (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map g) ≫
         chartMapOfGlobalHom B S hS X T φ W =
       chartMapOfGlobalHom B S hS X T φ V := by
-  apply ext_of_isAffine
-  rw [Scheme.Hom.comp_appTop, chartMapOfGlobalHom_appTop, chartMapOfGlobalHom_appTop]
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, chartMapOfGlobalHom_appTop, chartMapOfGlobalHom_appTop]
   apply CommRingCat.hom_ext
   have hn := globalFunctionsChartRestriction_naturality B S hS X g
   ext s
@@ -133,23 +135,23 @@ lemma chartMapOfGlobalHom_comp (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S
 
 /-- A ring homomorphism on global functions is determined by its chart morphisms. -/
 lemma eq_of_chartMapOfGlobalHom_eq (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     {φ ψ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj}
     (h : ∀ V, chartMapOfGlobalHom B S hS X T φ V = chartMapOfGlobalHom B S hS X T ψ V) :
     φ = ψ := by
   refine RingHom.ext fun s ↦ Subtype.ext (funext fun V ↦ ?_)
-  have hV := congrArg Scheme.Hom.appTop (h V.unop)
+  have hV := congrArg AlgebraicGeometry.Scheme.Hom.appTop (h V.unop)
   rw [chartMapOfGlobalHom_appTop, chartMapOfGlobalHom_appTop] at hV
   exact congrArg (fun k => k.hom s) hV
 
 /-- For a morphism to an affine object of the site, the chart morphism prescribed by its
 pullback homomorphism is its restriction to the chart. -/
 lemma chartMapOfGlobalHom_pullback (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (f : X ⟶ schemeSpace T) (V : SmallEtale B S hS X.obj) :
     chartMapOfGlobalHom B S hS X T (pullbackToGlobalFunctions B S hS X T f) V =
       (BigFppfOver.toScheme B S hS).map (yoneda.preimage (V.obj.hom ≫ f.hom)) := by
-  apply ext_of_isAffine
+  apply AlgebraicGeometry.ext_of_isAffine
   rw [chartMapOfGlobalHom_appTop]
   apply CommRingCat.hom_ext
   ext s
@@ -158,14 +160,14 @@ lemma chartMapOfGlobalHom_pullback (X : AlgebraicSpaces B S hS) (T : BigFppfOver
 /-- **The condition over the base.** Every chart morphism prescribed by `φ` commutes with the
 structure morphisms to `S`. Over a terminal base it always holds. -/
 def ChartMapsOver (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj) : Prop :=
   ∀ V : SmallEtale B S hS X.obj, chartMapOfGlobalHom B S hS X T φ V ≫ B.inclusion.map T.hom =
     B.inclusion.map ((SmallEtale.toOver B S hS X.obj).obj V).hom
 
 /-- Over a terminal base the condition `AlgebraicGeometry.Space.ChartMapsOver` is automatic. -/
 lemma chartMapsOver_of_isTerminal (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (hterminal : IsTerminal S) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (hterminal : IsTerminal S) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj) :
     ChartMapsOver B S hS X T φ :=
   fun _ => hterminal.hom_ext _ _
@@ -179,7 +181,7 @@ private lemma toScheme_map_comp_inclusion_map_hom {A T : BigFppfOver B S hS} (g 
 /-- The pullback homomorphism of a morphism to an affine object satisfies the condition over
 the base. -/
 lemma chartMapsOver_pullback (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : X ⟶ schemeSpace T) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : X ⟶ schemeSpace T) :
     ChartMapsOver B S hS X T (pullbackToGlobalFunctions B S hS X T f) := by
   intro V
   rw [chartMapOfGlobalHom_pullback]
@@ -187,7 +189,7 @@ lemma chartMapsOver_pullback (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S h
 
 /-- The chart morphism prescribed by `φ`, as a morphism of the site over `S`. -/
 def chartOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (V : SmallEtale B S hS X.obj) :
     (SmallEtale.toOver B S hS X.obj).obj V ⟶ T :=
@@ -196,7 +198,7 @@ def chartOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.chartOverMap`. -/
 lemma toScheme_map_chartOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (V : SmallEtale B S hS X.obj) :
     (BigFppfOver.toScheme B S hS).map (chartOverMap B S hS X T φ h V) =
@@ -208,14 +210,14 @@ lemma toScheme_map_chartOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B 
 /-- The chart morphism prescribed by `φ` on the atlas of a presentation, as a morphism of the
 site over `S`. -/
 def atlasOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (D : AtlasKernelPairData B S hS X) : D.U ⟶ T :=
   chartOverMap B S hS X T φ h (atlasChart B S hS X D)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.atlasOverMap`. -/
 lemma toScheme_map_atlasOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (D : AtlasKernelPairData B S hS X) :
     (BigFppfOver.toScheme B S hS).map (atlasOverMap B S hS X T φ h D) =
@@ -225,7 +227,7 @@ lemma toScheme_map_atlasOverMap (X : AlgebraicSpaces B S hS) (T : BigFppfOver B 
 /-- The chart morphism on the atlas of a presentation descends to a morphism of algebraic
 spaces. -/
 theorem exists_map_of_chartMapsOver (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (D : AtlasKernelPairData B S hS X) :
     ∃ m : X ⟶ schemeSpace T,
@@ -265,7 +267,7 @@ theorem exists_map_of_chartMapsOver (X : AlgebraicSpaces B S hS) (T : BigFppfOve
 /-- A morphism descended from the chart morphisms of `φ` along an atlas restricts to the chart
 morphism of `φ` on *every* étale chart. -/
 lemma toScheme_map_preimage_of_chartMapsOver (X : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) (D : AtlasKernelPairData B S hS X)
     (m : X ⟶ schemeSpace T)
@@ -300,9 +302,9 @@ lemma toScheme_map_preimage_of_chartMapsOver (X : AlgebraicSpaces B S hS)
       (BigFppfOver.toScheme B S hS).map j ≫ chartMapOfGlobalHom B S hS X T φ V :=
     hlocalScheme.trans ((chartMapOfGlobalHom_comp B S hS X T φ iC).trans
       (chartMapOfGlobalHom_comp B S hS X T φ jC).symm)
-  have : Surjective ((BigFppfOver.toScheme B S hS).map j) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) :=
     D.surjective.property V.obj.hom (yoneda.map i) j hp
-  have : Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
   have : Epi ((BigFppfOver.toScheme B S hS).map j) :=
     AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
   exact (cancel_epi ((BigFppfOver.toScheme B S hS).map j)).1 hcomp
@@ -310,7 +312,7 @@ lemma toScheme_map_preimage_of_chartMapsOver (X : AlgebraicSpaces B S hS)
 /-- **A morphism into an affine object of the site is determined by its pullback on global
 functions**, over an arbitrary base. -/
 theorem pullbackToGlobalFunctions_injective (X : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
     Function.Injective (pullbackToGlobalFunctions B S hS X T) := by
   intro f g hfg
   let D := chosenAtlasKernelPair B S hS X
@@ -338,7 +340,7 @@ theorem pullbackToGlobalFunctions_injective (X : AlgebraicSpaces B S hS)
 /-- Every ring homomorphism satisfying the condition over the base is the pullback homomorphism
 of a morphism of algebraic spaces. -/
 theorem exists_pullbackToGlobalFunctions_eq (X : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj)
     (h : ChartMapsOver B S hS X T φ) :
     ∃ m : X ⟶ schemeSpace T, pullbackToGlobalFunctions B S hS X T m = φ := by
@@ -358,13 +360,13 @@ The forward map is pullback of functions on every étale chart of `X`. When `S` 
 the condition over `S` is automatic, by `AlgebraicGeometry.Space.chartMapsOver_of_isTerminal`,
 and this recovers `AlgebraicGeometry.Space.morphismToAffineEquiv`. -/
 def morphismToAffineEquivOfChartMapsOver (X : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
     { e : (X ⟶ schemeSpace T) ≃
         { φ : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* globalFunctions B S hS X.obj //
           ChartMapsOver B S hS X T φ } //
       ∀ (f : X ⟶ schemeSpace T) (U : SmallEtale B S hS X.obj)
         (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)),
-        ((e f).val s).val (op U) = Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+        ((e f).val s).val (op U) = AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (U.obj.hom ≫ f.hom)))) s } :=
   ⟨Equiv.ofBijective
       (fun f => ⟨pullbackToGlobalFunctions B S hS X T f, chartMapsOver_pullback B S hS X T f⟩)
@@ -383,18 +385,18 @@ lemma pullbackToGlobalFunctions_comp_schemeSpaceMap_eq_comp (X : AlgebraicSpaces
     {V W : BigFppfOver B S hS} (w : W ⟶ V) (f : X ⟶ schemeSpace W) :
     pullbackToGlobalFunctions B S hS X V (f ≫ schemeSpaceMap w) =
       (pullbackToGlobalFunctions B S hS X W f).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom := by
   refine RingHom.ext fun s ↦ Subtype.ext (funext fun U ↦ ?_)
   have hpre : yoneda.preimage (U.unop.obj.hom ≫ f.hom ≫ yoneda.map w) =
       yoneda.preimage (U.unop.obj.hom ≫ f.hom) ≫ w := by
     apply yoneda.map_injective
     rw [Functor.map_comp, yoneda.map_preimage, yoneda.map_preimage]
     exact (Category.assoc _ _ _).symm
-  change Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (U.unop.obj.hom ≫ f.hom ≫ yoneda.map w)))) s =
-    Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (U.unop.obj.hom ≫ f.hom))))
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op s)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op s)
   rw [hpre, Functor.map_comp]
   rfl
 
@@ -404,17 +406,17 @@ presheaf, as a compatible family of regular functions on *all* scheme charts of 
 def chartPullbackFunctions (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (T : BigFppfOver B S hS)
     (f : F ⟶ yoneda.obj T) :
     Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+* chartFunctions B S hS F where
-  toFun r := ⟨fun j => (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  toFun r := ⟨fun j => (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (j.unop.hom ≫ f))))).hom r, fun {j j'} g => by
     have hpre : yoneda.preimage (j'.unop.hom ≫ f) =
         g.unop.left ≫ yoneda.preimage (j.unop.hom ≫ f) := by
       apply yoneda.map_injective
       rw [Functor.map_comp, yoneda.map_preimage, yoneda.map_preimage, ← Category.assoc]
       exact congrArg (· ≫ f) (CostructuredArrow.w g.unop).symm
-    change (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g.unop.left))).hom
-        ((Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g.unop.left))).hom
+        ((AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (j.unop.hom ≫ f))))).hom r) =
-      (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (j'.unop.hom ≫ f))))).hom r
     rw [hpre, Functor.map_comp]
     exact gamma_map_comp _ _ r⟩
@@ -452,7 +454,7 @@ lemma chartFunctionsMap_chartPullbackFunctions {F G : (BigFppfOver B S hS)ᵒᵖ
       chartPullbackFunctions B S hS G T (g ≫ f) s := by
   refine Subtype.ext (funext fun j => ?_)
   have h : (j.unop.hom ≫ g) ≫ f = j.unop.hom ≫ g ≫ f := Category.assoc _ _ _
-  change (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage ((j.unop.hom ≫ g) ≫ f))))).hom s = _
   rw [h]
   rfl
@@ -475,17 +477,17 @@ lemma pullbackToGlobalFunctions_comp_left {X X' : AlgebraicSpaces B S hS} (g : X
 /-- A ring homomorphism `Γ(W) →+* Γ(X)` extending the pullback `p^*` along `Γ(V) →+* Γ(W)`
 satisfies the condition over the base: its chart morphisms lie over `V`, hence over `S`. -/
 lemma chartMapsOver_of_comp_eq (X : AlgebraicSpaces B S hS) {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (p : X ⟶ schemeSpace V)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (p : X ⟶ schemeSpace V)
     (φ : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) →+* globalFunctions B S hS X.obj)
-    (hφ : φ.comp (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
+    (hφ : φ.comp (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
       pullbackToGlobalFunctions B S hS X V p) :
     ChartMapsOver B S hS X W φ := by
   intro U
   have h1 : chartMapOfGlobalHom B S hS X W φ U ≫ (BigFppfOver.toScheme B S hS).map w =
       (BigFppfOver.toScheme B S hS).map (yoneda.preimage (U.obj.hom ≫ p.hom)) := by
-    apply ext_of_isAffine
-    rw [Scheme.Hom.comp_appTop, chartMapOfGlobalHom_appTop]
+    apply AlgebraicGeometry.ext_of_isAffine
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, chartMapOfGlobalHom_appTop]
     apply CommRingCat.hom_ext
     ext s
     exact congrArg (fun ψ => (ψ s).val (op U)) hφ
@@ -501,11 +503,11 @@ bijection between the morphisms `f : X ⟶ W` over `V` and the ring homomorphism
 No hypothesis is put on `S`. The bijection is natural in `X` by
 `AlgebraicGeometry.Space.pullbackToGlobalFunctions_comp_left`. -/
 def morphismToAffineOverEquiv (X : AlgebraicSpaces B S hS) {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (p : X ⟶ schemeSpace V) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (p : X ⟶ schemeSpace V) :
     { e : { f : X ⟶ schemeSpace W // f ≫ schemeSpaceMap w = p } ≃
         { φ : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) →+* globalFunctions B S hS X.obj //
-          φ.comp (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
+          φ.comp (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
             pullbackToGlobalFunctions B S hS X V p } //
       ∀ f, (e f).val = pullbackToGlobalFunctions B S hS X W f.val } :=
   ⟨Equiv.ofBijective
@@ -524,3 +526,4 @@ def morphismToAffineOverEquiv (X : AlgebraicSpaces B S hS) {V W : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

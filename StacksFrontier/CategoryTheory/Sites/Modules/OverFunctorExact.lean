@@ -65,11 +65,11 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
 
 /-- Pushforward of sheaves of modules is additive. -/
-instance pushforward_additive : (pushforward.{v} φ).Additive where
+instance _root_.Stacks.Root.SheafOfModules.pushforward_additive : (pushforward.{v} φ).Additive where
   map_add := (fullyFaithfulForget _).map_injective <| by ext : 1; rfl
 
 /-- Pushforward of sheaves of modules preserves monomorphisms. -/
-instance pushforward_preservesMonomorphisms :
+instance _root_.Stacks.SheafOfModules.pushforward_preservesMonomorphisms :
     (pushforward.{v} φ).PreservesMonomorphisms where
   preserves f _ := Functor.mono_of_mono_map (forget S) <| PresheafOfModules.mono_of_injective
     fun ⦃_⦄ _ _ hab => PresheafOfModules.injective_of_mono ((forget R).map f) _ hab
@@ -82,12 +82,12 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   (R : Sheaf J RingCat.{u}) {x y : C} (g : x ⟶ y)
 
 /-- Extension from the slice over `y` to the slice over `x` along `g : x ⟶ y` is additive. -/
-instance overMap_additive : (overMap.{v} R g).Additive :=
+instance _root_.Stacks.SheafOfModules.overMap_additive : (overMap.{v} R g).Additive :=
   inferInstanceAs (pushforward.{v} (F := Over.map g)
     (Sheaf.pushforwardOverMapIso R g).inv).Additive
 
 /-- Extension from the slice over `y` to the slice over `x` preserves monomorphisms. -/
-instance overMap_preservesMonomorphisms : (overMap.{v} R g).PreservesMonomorphisms :=
+instance _root_.Stacks.SheafOfModules.overMap_preservesMonomorphisms : (overMap.{v} R g).PreservesMonomorphisms :=
   inferInstanceAs (pushforward.{v} (F := Over.map g)
     (Sheaf.pushforwardOverMapIso R g).inv).PreservesMonomorphisms
 
@@ -99,11 +99,11 @@ variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C] {J : Grothend
   (R : Sheaf J RingCat.{u}) (x : C)
 
 /-- Restriction to the slice over `x` is a left adjoint. -/
-instance overFunctor_isLeftAdjoint : (overFunctor.{v} R x).IsLeftAdjoint :=
+instance _root_.Stacks.SheafOfModules.overFunctor_isLeftAdjoint : (overFunctor.{v} R x).IsLeftAdjoint :=
   inferInstanceAs (pushforward.{v} (𝟙 (R.over x))).IsLeftAdjoint
 
 /-- Restriction to the slice over `x` preserves monomorphisms. -/
-instance overFunctor_preservesMonomorphisms :
+instance _root_.Stacks.SheafOfModules.overFunctor_preservesMonomorphisms :
     (overFunctor.{v} R x).PreservesMonomorphisms :=
   inferInstanceAs (pushforward.{v} (𝟙 (R.over x))).PreservesMonomorphisms
 
@@ -114,17 +114,17 @@ variable [HasSheafify J AddCommGrpCat.{v}] [J.WEqualsLocallyBijective AddCommGrp
   [(J.over x).WEqualsLocallyBijective AddCommGrpCat.{v}]
 
 /-- Restriction to a slice preserves homology. -/
-noncomputable instance overFunctor_preservesHomology :
+noncomputable instance _root_.Stacks.SheafOfModules.overFunctor_preservesHomology :
     (overFunctor.{v} R x).PreservesHomology :=
   Functor.preservesHomology_of_preservesMonos_and_cokernels _
 
 /-- Restriction to a slice is left exact: it preserves finite limits. -/
-noncomputable instance overFunctor_preservesFiniteLimits :
+noncomputable instance _root_.Stacks.SheafOfModules.overFunctor_preservesFiniteLimits :
     PreservesFiniteLimits (overFunctor.{v} R x) :=
   (overFunctor.{v} R x).preservesFiniteLimits_of_preservesHomology
 
 /-- Restriction to a slice is right exact: it preserves finite colimits. -/
-noncomputable instance overFunctor_preservesFiniteColimits :
+noncomputable instance _root_.Stacks.SheafOfModules.overFunctor_preservesFiniteColimits :
     PreservesFiniteColimits (overFunctor.{v} R x) :=
   have : ∀ (J : Type v), HasColimitsOfShape (Discrete J) (PresheafOfModules.{v} R.obj) :=
     fun J => PresheafOfModules.hasColimitsOfShape R.obj (Discrete J)
@@ -132,7 +132,7 @@ noncomputable instance overFunctor_preservesFiniteColimits :
 
 /-- Restriction to a slice is exact: a short exact sequence of sheaves of `R`-modules stays short
 exact after restricting to the slice site over `x`. -/
-lemma shortExact_map_overFunctor (T : ShortComplex (SheafOfModules.{v} R))
+lemma _root_.Stacks.SheafOfModules.shortExact_map_overFunctor (T : ShortComplex (SheafOfModules.{v} R))
     (hT : T.ShortExact) : (T.map (overFunctor.{v} R x)).ShortExact :=
   hT.map_of_exact (overFunctor.{v} R x)
 
@@ -147,7 +147,7 @@ variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C] {J : Grothend
 
 /-- Restricting a homological complex of sheaves of `R`-modules first to the slice over `y` and
 then to the slice over `x` along `g : x ⟶ y` is restricting it to the slice over `x`. -/
-noncomputable def overFunctorMapHomologicalComplex :
+noncomputable def _root_.Stacks.SheafOfModules.overFunctorMapHomologicalComplex :
     (overFunctor.{v} R y).mapHomologicalComplex c ⋙
         (overMap.{v} R g).mapHomologicalComplex c ≅
       (overFunctor.{v} R x).mapHomologicalComplex c :=
@@ -155,13 +155,13 @@ noncomputable def overFunctorMapHomologicalComplex :
 
 /-- If the restrictions of `α` and `β` to the slice over `y` are homotopic, so are their
 restrictions to the slice over `x`, for any `g : x ⟶ y`. -/
-noncomputable def overFunctorMapHomotopy
+noncomputable def _root_.Stacks.SheafOfModules.overFunctorMapHomotopy
     {E F : HomologicalComplex (SheafOfModules.{v} R) c} {α β : E ⟶ F}
     (H : Homotopy (((overFunctor.{v} R y).mapHomologicalComplex c).map α)
       (((overFunctor.{v} R y).mapHomologicalComplex c).map β)) :
     Homotopy (((overFunctor.{v} R x).mapHomologicalComplex c).map α)
       (((overFunctor.{v} R x).mapHomologicalComplex c).map β) := by
-  have e := overFunctorMapHomologicalComplex.{v} R g c
+  have e := Stacks.SheafOfModules.overFunctorMapHomologicalComplex.{v} R g c
   refine (Homotopy.ofEq ?_).trans ((((((overMap.{v} R g).mapHomotopy H).compLeft
     (e.inv.app E)).compRight (e.hom.app F))).trans (Homotopy.ofEq ?_))
   · have h := e.hom.naturality α

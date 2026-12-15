@@ -38,13 +38,14 @@ implicit-reducible, as in
 otherwise instance search for them exceeds its budget at these concrete ringed topoi.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_toZariskiSmallModel
 
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -59,24 +60,24 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 points, the comparison with the small étale site being a dense subsite inclusion for the
 induced topology. -/
 public theorem hasConservativeFamily_smallModelTopology :
-    (smallModelTopology B S hS).HasConservativeFamily.{u} :=
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (smallModelTopology B S hS)) :=
   have : (smallModelEquiv B S hS).functor.IsDenseSubsite (topology B S hS)
       (smallModelTopology B S hS) := inferInstance
   have : (smallModelEquiv B S hS).functor.IsContinuous (topology B S hS)
       (smallModelTopology B S hS) := inferInstance
   have : (smallModelEquiv B S hS).functor.IsCocontinuous (topology B S hS)
       (smallModelTopology B S hS) := inferInstance
-  hasConservativeFamily_of_denseSubsite.{u + 1, u, u} (topology B S hS)
+  CategoryTheory.hasConservativeFamily_of_denseSubsite.{u + 1, u, u} (topology B S hS)
     (smallModelTopology B S hS) (smallModelEquiv B S hS).functor
     (SmallEtale.hasConservativeFamily B S hS)
 
 /-- Tensoring with a fixed `𝒪_S`-module is additive; named so that instance search does not have
 to rediscover it at the Zariski ringed topos, where the search exceeds its budget. -/
 local instance sheafTensorObjAdditiveZariski
-    (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)) :
-    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.zariskiRingedTopos.O).obj
+    (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)) :
+    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O).obj
       M).Additive :=
-  Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} S.zariskiRingedTopos.O M
+  Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O M
 
 /-- Tensoring with a fixed module on the model is additive; see
 `sheafTensorObjAdditiveZariski`. -/
@@ -92,11 +93,11 @@ local instance sheafTensorObjAdditiveModel
 at `sheafTensorObjAdditiveZariski`. -/
 local instance hasMapBifunctorZariski
     (K₁ K₂ : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)) ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)) ℤ) :
     HomologicalComplex.HasMapBifunctor K₁ K₂
-      (Stacks.SheafOfModules.Tensor.sheafTensor S.zariskiRingedTopos.O)
+      (Stacks.SheafOfModules.Tensor.sheafTensor (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)
       (ComplexShape.up ℤ) :=
-  Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor S.zariskiRingedTopos.O K₁ K₂
+  Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O K₁ K₂
 
 /-- The total tensor complexes of complexes of modules on the model exist. -/
 local instance hasMapBifunctorModel
@@ -111,9 +112,9 @@ local instance hasMapBifunctorModel
 having a conservative family of points. -/
 public theorem kFlat_pullbackTopos_toZariskiSmallModelHom
     (K : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
-      (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.zariskiRingedTopos.O) K) :
+      (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O) K) :
     CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (smallModelRingedTopos B S hS).O)
       (((toZariskiSmallModelHom B S hS).pullbackTopos.mapHomologicalComplex
@@ -127,7 +128,7 @@ tensor products of Stacks 0FPT on `D(𝒪_S)` and on the model: `ε^*` is exact 
 preserves K-flatness (`kFlat_pullbackTopos_toZariskiSmallModelHom`). -/
 @[instance_reducible]
 public def derivedPullbackSmallModelMonoidal :
-    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal S.zariskiRingedTopos.O
+    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (smallModelRingedTopos B S hS).O
     (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived
       (toZariskiSmallModelHom B S hS)).Monoidal :=
@@ -144,3 +145,4 @@ public def derivedPullbackSmallModelIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

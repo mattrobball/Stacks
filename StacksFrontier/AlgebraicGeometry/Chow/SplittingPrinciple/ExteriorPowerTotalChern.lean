@@ -267,10 +267,10 @@ theorem chernTotal_tensorObj_of_eq_prod {ι : Type*} (E Lr : Y.Modules) (s : Fin
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s.card]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Lr 1]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E Lr) s.card]
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E Lr) s.card]
     (y : ι → chernTotalSubring C sY) (hy : ∀ J, (y J : TotalChowClass C sY).IsHomogeneous 1)
     (hE : chernTotal C sY E s.card = ∏ J ∈ s, (1 + y J)) :
-    chernTotal C sY (Scheme.Modules.tensorObj E Lr) s.card =
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E Lr) s.card =
       ∏ J ∈ s, (1 + y J + firstChernTot C sY Lr) := by
   have := Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one Y Lr ‹_›
   refine Subtype.ext ?_
@@ -279,7 +279,7 @@ theorem chernTotal_tensorObj_of_eq_prod {ι : Type*} (E Lr : Y.Modules) (s : Fin
   have h3 : totalChern C sY E s.card =
       ((∏ J ∈ s, (1 + y J) : chernTotalSubring C sY) : TotalChowClass C sY) :=
     congrArg Subtype.val hE
-  change totalChern C sY (Scheme.Modules.tensorObj E Lr) s.card = _
+  change totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E Lr) s.card = _
   refine h1.trans ?_
   rw [h2, h3]
   exact twist_prod_one_add C sY s (firstChernTot C sY Lr) (isHomogeneous_firstChernTot C sY Lr)
@@ -308,8 +308,8 @@ theorem totalChern_exteriorPower_of_hasQuotients : ∀ (r : ℕ) (V : Y.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (L i) 1]
     (h : HasQuotients Y r V L) (k : ℕ),
     letI := isFiniteLocallyFreeOfRank_of_hasQuotients r V L h
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r (k + 1)
-    chernTotal C sY (Scheme.Modules.exteriorPower V ((k + 1 : ℕ) : ℤ)) (r.choose (k + 1)) =
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r (k + 1)
+    chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((k + 1 : ℕ) : ℤ)) (r.choose (k + 1)) =
       ∏ I ∈ powersetCard (k + 1) (univ : Finset (Fin r)),
         (1 + ∑ i ∈ I, firstChernTot C sY (L i)) := by
   classical
@@ -318,10 +318,10 @@ theorem totalChern_exteriorPower_of_hasQuotients : ∀ (r : ℕ) (V : Y.Modules)
   | zero =>
       intro V L _ h k
       let := isFiniteLocallyFreeOfRank_of_hasQuotients 0 V L h
-      let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V 0 (k + 1)
+      let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V 0 (k + 1)
       have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-          (Scheme.Modules.exteriorPower V ((k + 1 : ℕ) : ℤ)) 0 :=
-        Nat.choose_zero_succ k ▸ Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V 0 (k + 1)
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((k + 1 : ℕ) : ℤ)) 0 :=
+        Nat.choose_zero_succ k ▸ AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V 0 (k + 1)
       rw [chernTotal_congr C sY (Iso.refl _) (Nat.choose_zero_succ k),
         powersetCard_eq_empty.2 (by simp), prod_empty]
       exact Subtype.ext (totalChern_of_rank_zero C sY _)
@@ -354,82 +354,82 @@ theorem totalChern_exteriorPower_of_hasQuotients : ∀ (r : ℕ) (V : Y.Modules)
           rfl
       cases k with
       | zero =>
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (0 + 1)
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (0 + 1)
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (0 + 1)
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (0 + 1)
           have hQ1 := ih Q (fun i => L i.castSucc) hQ 0
           have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V (1 + r) :=
             add_comm r 1 ▸ hVr
-          have e1 : chernTotal C sY (Scheme.Modules.exteriorPower V ((0 + 1 : ℕ) : ℤ))
+          have e1 : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((0 + 1 : ℕ) : ℤ))
               ((r + 1).choose (0 + 1)) = chernTotal C sY V (1 + r) :=
-            chernTotal_congr C sY (_root_.SheafOfModules.algebras _ V).exteriorPowerOneIso
+            chernTotal_congr C sY (SheafOfModules.algebras _ V).exteriorPowerOneIso
               (by rw [zero_add, Nat.choose_one_right, add_comm])
-          have e2 : chernTotal C sY (Scheme.Modules.exteriorPower Q ((0 + 1 : ℕ) : ℤ))
+          have e2 : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((0 + 1 : ℕ) : ℤ))
               (r.choose (0 + 1)) = chernTotal C sY Q r :=
-            chernTotal_congr C sY (_root_.SheafOfModules.algebras _ Q).exteriorPowerOneIso
+            chernTotal_congr C sY (SheafOfModules.algebras _ Q).exteriorPowerOneIso
               (by rw [zero_add, Nat.choose_one_right])
           rw [e1, chernTotal_shortExact C sY f g w hS 1 r, hlast, ← e2, hQ1, hsplit 0,
             powersetCard_zero, prod_singleton, sum_empty, zero_add, mul_comm, add_zero]
       | succ k =>
           have hd : k + 1 + 1 = 1 + (k + 1) := by omega
           have h1N : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.exteriorPower N 1) 1 :=
+              (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1) 1 :=
             AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-              (_root_.SheafOfModules.algebras _ N).exteriorPowerOneIso.symm inferInstance
-          obtain ⟨φ, w', hS'⟩ := Scheme.Modules.shortExact_exteriorPower_of_rankOne f g w hS r k
+              (SheafOfModules.algebras _ N).exteriorPowerOneIso.symm inferInstance
+          obtain ⟨φ, w', hS'⟩ := AlgebraicGeometry.Scheme.Modules.shortExact_exteriorPower_of_rankOne f g w hS r k
           set s : Finset (Finset (Fin r)) := powersetCard (k + 1) univ with hs
           have hcard : s.card = r.choose (k + 1) := by
             rw [hs, card_powersetCard, card_univ, Fintype.card_fin]
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (k + 1 + 1)
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1 + 1)
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (k + 1 + 1)
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1 + 1)
           have iQ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) s.card :=
-            hcard ▸ Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1)
+              (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) s.card :=
+            hcard ▸ AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1)
           have iQ' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.exteriorPower Q ((1 + (k + 1) : ℕ) : ℤ)) (r.choose (k + 1 + 1)) :=
-            hd ▸ Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1 + 1)
+              (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((1 + (k + 1) : ℕ) : ℤ)) (r.choose (k + 1 + 1)) :=
+            hd ▸ AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1 + 1)
           have iT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.tensorObj (Scheme.Modules.exteriorPower N 1)
-                (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))) s.card :=
+              (AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)
+                (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))) s.card :=
             isFiniteLocallyFreeOfRank_tensorObj_rankOneLeft _ _ _
           have iT' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.tensorObj (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))
-                (Scheme.Modules.exteriorPower N 1)) s.card :=
+              (AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))
+                (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)) s.card :=
             isFiniteLocallyFreeOfRank_tensorObj_rankOne _ _ _
           have iV : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-              (Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
+              (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
                 (s.card + r.choose (k + 1 + 1)) :=
             hcard ▸ hd ▸ Nat.choose_succ_succ' r (k + 1) ▸
-              Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (k + 1 + 1)
-          have eV : chernTotal C sY (Scheme.Modules.exteriorPower V ((k + 1 + 1 : ℕ) : ℤ))
+              AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V (r + 1) (k + 1 + 1)
+          have eV : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((k + 1 + 1 : ℕ) : ℤ))
               ((r + 1).choose (k + 1 + 1)) =
-                chernTotal C sY (Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
+                chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((1 + (k + 1) : ℕ) : ℤ))
                   (s.card + r.choose (k + 1 + 1)) :=
             chernTotal_congr C sY (eqToIso (by rw [hd]))
               (by rw [hcard, Nat.choose_succ_succ'])
-          have eQ : chernTotal C sY (Scheme.Modules.exteriorPower Q ((1 + (k + 1) : ℕ) : ℤ))
+          have eQ : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((1 + (k + 1) : ℕ) : ℤ))
               (r.choose (k + 1 + 1)) =
-                chernTotal C sY (Scheme.Modules.exteriorPower Q ((k + 1 + 1 : ℕ) : ℤ))
+                chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 + 1 : ℕ) : ℤ))
                   (r.choose (k + 1 + 1)) :=
             chernTotal_congr C sY (eqToIso (by rw [hd])) rfl
-          have eT : chernTotal C sY (Scheme.Modules.tensorObj (Scheme.Modules.exteriorPower N 1)
-                (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))) s.card =
-              chernTotal C sY (Scheme.Modules.tensorObj
-                (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))
-                (Scheme.Modules.exteriorPower N 1)) s.card :=
+          have eT : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)
+                (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))) s.card =
+              chernTotal C sY (AlgebraicGeometry.Scheme.Modules.tensorObj
+                (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))
+                (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)) s.card :=
             chernTotal_congr C sY (tensorObjSwap _ _) rfl
-          have hQk : chernTotal C sY (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) s.card =
+          have hQk : chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) s.card =
               ∏ J ∈ s, (1 + ∑ i ∈ J, x i.castSucc) :=
-            let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1)
+            let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q r (k + 1)
             (chernTotal_congr C sY (Iso.refl _) hcard).trans (ih Q (fun i => L i.castSucc) hQ k)
           have hroots := chernTotal_tensorObj_of_eq_prod C sY
-            (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) (Scheme.Modules.exteriorPower N 1)
+            (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) (AlgebraicGeometry.Scheme.Modules.exteriorPower N 1)
             s (fun J => ∑ i ∈ J, x i.castSucc)
             (fun J => by
               rw [AddSubmonoidClass.coe_finsetSum]
               exact isHomogeneous_sum C sY _ _ fun i _ => isHomogeneous_firstChernTot C sY _)
             hQk
-          rw [firstChernTot_congr C sY (show Scheme.Modules.exteriorPower N 1 ≅ L (Fin.last r) from
-            (_root_.SheafOfModules.algebras _ N).exteriorPowerOneIso ≪≫ eN)] at hroots
+          rw [firstChernTot_congr C sY (show AlgebraicGeometry.Scheme.Modules.exteriorPower N 1 ≅ L (Fin.last r) from
+            (SheafOfModules.algebras _ N).exteriorPowerOneIso ≪≫ eN)] at hroots
           rw [eV, chernTotal_shortExact C sY φ _ w' hS' s.card (r.choose (k + 1 + 1)), eT,
             hroots, eQ, ih Q (fun i => L i.castSucc) hQ (k + 1), hsplit (k + 1), mul_comm]
 

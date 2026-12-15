@@ -30,13 +30,15 @@ and this gives the bounds `size V ≤ 2 ^ 2 ^ size U` and `size V ≤ max (2 ^ #
 
 @[expose] public section
 
-open CategoryTheory Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of the atlas along a representable open subspace.** Let `a : yoneda.obj U ⟶ X`
 be a surjective étale atlas of a presheaf `X` on the big fppf site of `S`, and let
@@ -47,9 +49,9 @@ theorem exists_openImmersion_surjective_etale_of_atlas
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
     (hsurj : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ X} (hg : IsOpenImmersion B S hS g) :
     ∃ (W : BigFppfOver B S hS) (j : W ⟶ U) (p : W ⟶ V),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
@@ -57,13 +59,13 @@ theorem exists_openImmersion_surjective_etale_of_atlas
         _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := by
   have hbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hsq := hsurj.rep.isPullback g
   refine ⟨hsurj.rep.pullback g, hsurj.rep.fst' g, hsurj.rep.snd g, ?_,
     hsurj.property_snd g, hetale.property g (hsurj.rep.fst g) (hsurj.rep.snd g) hsq⟩
   refine MorphismProperty.of_relative_map (P := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)) (F := yoneda) ?_
   change IsOpenImmersion B S hS (yoneda.map (hsurj.rep.fst' g))
   rw [Functor.relativelyRepresentable.map_fst']
@@ -76,13 +78,13 @@ Then `size V ≤ 2 ^ 2 ^ size U`. -/
 theorem size_le_two_pow_two_pow_size_of_atlas {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
     (hsurj : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ X} (hg : IsOpenImmersion B S hS g) :
-    ((BigFppfOver.toScheme B S hS).obj V).size ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        ((BigFppfOver.toScheme B S hS).obj U).size := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   obtain ⟨W, j, p, _, _, _⟩ :=
     exists_openImmersion_surjective_etale_of_atlas B S hS hsurj hetale hg
   exact (Scheme.size_le_two_pow_two_pow_size_of_flat_of_surjective
@@ -98,14 +100,14 @@ theorem size_le_of_isOpenImmersion_of_atlas
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : BigFppfOver B S hS}
     {a : yoneda.obj U ⟶ X}
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {g : yoneda.obj V ⟶ X} (hg : IsOpenImmersion B S hS g) :
-    ((BigFppfOver.toScheme B S hS).obj V).size ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
       max (2 ^ #((BigFppfOver.toScheme B S hS).obj U : Type u))
-        (2 ^ ((BigFppfOver.toScheme B S hS).obj U).size) := by
+        (2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) := by
   obtain ⟨W, j, p, _, _, _⟩ :=
     exists_openImmersion_surjective_etale_of_atlas B S hS hsurj hetale hg
   refine (Scheme.size_le_of_flat_of_surjective
@@ -116,3 +118,4 @@ theorem size_le_of_isOpenImmersion_of_atlas
       (Scheme.size_le_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
 
 end AlgebraicGeometry.Space
+end Stacks

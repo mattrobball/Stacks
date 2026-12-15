@@ -75,10 +75,11 @@ wrong condition and is in general false.
 * [Stacks Project, Tag 07KM](https://stacks.math.columbia.edu/tag/07KM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -170,3 +171,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.CohomologyRestriction
 end
 
 end
+end Stacks

@@ -56,11 +56,12 @@ needed.
 * [Stacks Project, Tag 0H9L](https://stacks.math.columbia.edu/tag/0H9L)
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -174,3 +175,4 @@ end InverseSequence.ProIso
 end
 
 end
+end Stacks

@@ -49,14 +49,16 @@ The first criterion is found by typeclass inference unaided, through Mathlib's
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {H : Type u₃} [Category.{v₃} H] (L : C ⥤ D) (F : C ⥤ H)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {H : Type u₃} [CategoryTheory.Category.{v₃} H] (L : C ⥤ D) (F : C ⥤ H)
 
 /-- Pointwise right Kan extensions along `L : C ⥤ D` exist as soon as the coefficient category has
 limits indexed by the comma categories `StructuredArrow Y L`, whose objects form a
@@ -75,24 +77,24 @@ theorem hasPointwiseLeftKanExtension_of_hasColimitsOfSize [HasColimitsOfSize.{v�
 /-- Pointwise right Kan extensions along `L` exist when every comma category `StructuredArrow Y L`
 is essentially `w`-small and the coefficient category has `w`-small limits. -/
 theorem hasPointwiseRightKanExtension_of_essentiallySmall
-    [∀ Y : D, EssentiallySmall.{w} (StructuredArrow Y L)] [HasLimitsOfSize.{w, w} H] :
+    [∀ Y : D, CategoryTheory.EssentiallySmall.{w} (CategoryTheory.StructuredArrow Y L)] [HasLimitsOfSize.{w, w} H] :
     L.HasPointwiseRightKanExtension F := fun Y ↦
-  have := hasLimitsOfShape_of_essentiallySmall.{w} (StructuredArrow Y L) H
+  have := hasLimitsOfShape_of_essentiallySmall.{w} (CategoryTheory.StructuredArrow Y L) H
   inferInstance
 
 /-- Pointwise left Kan extensions along `L` exist when every comma category `CostructuredArrow L Y`
 is essentially `w`-small and the coefficient category has `w`-small colimits. -/
 theorem hasPointwiseLeftKanExtension_of_essentiallySmall
-    [∀ Y : D, EssentiallySmall.{w} (CostructuredArrow L Y)] [HasColimitsOfSize.{w, w} H] :
+    [∀ Y : D, CategoryTheory.EssentiallySmall.{w} (CategoryTheory.CostructuredArrow L Y)] [HasColimitsOfSize.{w, w} H] :
     L.HasPointwiseLeftKanExtension F := fun Y ↦
-  have := hasColimitsOfShape_of_essentiallySmall.{w} (CostructuredArrow L Y) H
+  have := hasColimitsOfShape_of_essentiallySmall.{w} (CategoryTheory.CostructuredArrow L Y) H
   inferInstance
 
 /-- Pointwise right Kan extensions along a functor `L` from an essentially `w`-small category to a
 locally `w`-small category exist for coefficients with `w`-small limits: the comma categories
 `StructuredArrow Y L` are then essentially `w`-small. -/
 theorem hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
-    [EssentiallySmall.{w} C] [LocallySmall.{w} D] [HasLimitsOfSize.{w, w} H] :
+    [CategoryTheory.EssentiallySmall.{w} C] [CategoryTheory.LocallySmall.{w} D] [HasLimitsOfSize.{w, w} H] :
     L.HasPointwiseRightKanExtension F :=
   hasPointwiseRightKanExtension_of_essentiallySmall.{w} L F
 
@@ -100,8 +102,9 @@ theorem hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
 locally `w`-small category exist for coefficients with `w`-small colimits: the comma categories
 `CostructuredArrow L Y` are then essentially `w`-small. -/
 theorem hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall
-    [EssentiallySmall.{w} C] [LocallySmall.{w} D] [HasColimitsOfSize.{w, w} H] :
+    [CategoryTheory.EssentiallySmall.{w} C] [CategoryTheory.LocallySmall.{w} D] [HasColimitsOfSize.{w, w} H] :
     L.HasPointwiseLeftKanExtension F :=
   hasPointwiseLeftKanExtension_of_essentiallySmall.{w} L F
 
 end CategoryTheory.Functor
+end Stacks

@@ -91,23 +91,25 @@ comparable with `u`.  The two closure results fed to the join are the unconditio
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Kernels, cokernels and the submodule lattice -/
 
 section Lattice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {M N : Modules.{u, u} B S hS F hF}
 
@@ -223,16 +225,16 @@ quasi-coherent.
 This is the join counterpart of
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_inf`, which identifies the meet with a fibre
 product instead. -/
-theorem isQuasicoherentOnSite_sup (hM : M.IsQuasicoherentOnSite) (N₁ N₂ : M.Submodule)
-    (h₁ : N₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (h₂ : N₂.toSheafOfModules.IsQuasicoherentOnSite) :
-    (N₁ ⊔ N₂).toSheafOfModules.IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_sup (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (N₁ N₂ : M.Submodule)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite N₁.toSheafOfModules))
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite N₂.toSheafOfModules)) :
+    (SheafOfModules.IsQuasicoherentOnSite (N₁ ⊔ N₂).toSheafOfModules) := by
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS F hF
   let Q := SheafOfModules.isQuasicoherentOnSite
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
-  have hc₁ : (cokernel N₁.ι).IsQuasicoherentOnSite := ObjectProperty.prop_cokernel Q N₁.ι h₁ hM
-  have hQ : (cokernel (N₂.ι ≫ cokernel.π N₁.ι)).IsQuasicoherentOnSite :=
+  have hc₁ : (SheafOfModules.IsQuasicoherentOnSite (cokernel N₁.ι)) := ObjectProperty.prop_cokernel Q N₁.ι h₁ hM
+  have hQ : (SheafOfModules.IsQuasicoherentOnSite (cokernel (N₂.ι ≫ cokernel.π N₁.ι))) :=
     ObjectProperty.prop_cokernel Q (N₂.ι ≫ cokernel.π N₁.ι) h₂ hc₁
   rw [sup_eq_ker_sumProjection B S hS F hF]
   exact ObjectProperty.prop_of_isLimit_kernelFork Q
@@ -240,7 +242,7 @@ theorem isQuasicoherentOnSite_sup (hM : M.IsQuasicoherentOnSite) (N₁ N₂ : M.
 
 end Lattice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-coherence of the sum of two ideal sheaves -/
 
@@ -256,11 +258,11 @@ assumed beyond quasi-coherence of the two sheaves of ideals.  It is the join cou
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf`. -/
 theorem isQuasicoherentOnSite_idealSup
     (I₁ I₂ : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (h₁ : I₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (h₂ : I₂.toSheafOfModules.IsQuasicoherentOnSite) :
-    (I₁ ⊔ I₂).toSheafOfModules.IsQuasicoherentOnSite :=
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite I₁.toSheafOfModules))
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite I₂.toSheafOfModules)) :
+    (SheafOfModules.IsQuasicoherentOnSite (I₁ ⊔ I₂).toSheafOfModules) :=
   isQuasicoherentOnSite_sup B S hS X.obj X.property
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS X)) I₁ I₂ h₁ h₂
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS X)) I₁ I₂ h₁ h₂
 
 end Quasicoherent
 
@@ -332,3 +334,4 @@ end UnionIntersection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

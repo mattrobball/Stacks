@@ -35,9 +35,11 @@ Noetherian condition.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0255 "relative flat locus of a coherent module"
   AlgebraicGeometry.isOpen_setOf_coherent_flatOverAt
@@ -50,10 +52,10 @@ locally Noetherian scheme is open. -/
   ega "IV 11.1.6" "M = C = B case",
   ega "IV 11.3.1" "Noetherian, F = O_X"]
 theorem isOpen_setOf_isFlatAt_of_isLocallyNoetherian
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsOpen {x : X | IsFlatAt f.toLRSHom.toShHom x} := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.structureSheaf_isCoherent X
   have hset : {x : X | IsFlatAt f.toLRSHom.toShHom x} =
       {x : X | IsFlatOverAt f.toLRSHom.toShHom (SheafOfModules.unit X.ringCatSheaf) x} :=
@@ -62,3 +64,4 @@ theorem isOpen_setOf_isFlatAt_of_isLocallyNoetherian
   exact isOpen_setOf_coherent_flatOverAt f (SheafOfModules.unit X.ringCatSheaf)
 
 end AlgebraicGeometry
+end Stacks

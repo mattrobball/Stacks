@@ -46,15 +46,17 @@ relative finite presentation by Stacks 045C.
 * [Stacks Project, Tag 0DUN](https://stacks.math.columbia.edu/tag/0DUN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -77,7 +79,7 @@ variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳) {U : 
 /-- The canonical base-change square of a chart `x : 𝒮_U ⟶ 𝒳` along `h : 𝒳' ⟶ 𝒳`, in the
 2-category of algebraic stacks. Its apex is `𝒳' ×_𝒳 𝒮_U`, its first leg goes to `𝒳'` and its
 second to `𝒮_U`. -/
-noncomputable abbrev chartBaseChangeSquare : Bicategory.TwoCommSq h x :=
+noncomputable abbrev chartBaseChangeSquare : CategoryTheory.Bicategory.TwoCommSq h x :=
   twoFibreProductSquareAlgebraicStacks B S hS h x
 
 variable (B S hS) in
@@ -88,9 +90,9 @@ theorem isRepresentableByAlgebraicSpaces_chartBaseChangeSquare_snd
     IsRepresentableByAlgebraicSpaces B S hS (chartBaseChangeSquare h x).snd.hom.hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒳'.val 𝒳.val
     (schemeStack.{u, w} B S hS U).val h.hom x.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         h.hom x.hom)) hh
 
 /-- **Stacks 0300 for the base change of a chart.** The apex `𝒳' ×_𝒳 𝒮_U` is represented by an
@@ -114,29 +116,29 @@ and affine by Stacks 0DUN (1). -/
 theorem exists_isAffine_equivalenceOver_chartBaseChange
     (hh : IsRepresentableByAlgebraicSpaces B S hS h.hom.hom)
     (h𝒳' : IsWellNighAffine.{u, w} B S hS 𝒳') (hx : AlgebraicStacks.IsFinite B S hS x) :
-    ∃ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+    ∃ W : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (schemeStack.{u, w} B S hS W).val.val.p (chartBaseChangeSquare h x).pt.val.val.p) := by
   set Q := chartBaseChangeSquare h x with hQ
-  have hQtfp : Bicategory.IsTwoFibreProduct Q :=
+  have hQtfp : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h x
   obtain ⟨F, hF, ⟨eF⟩⟩ := isRepresentableByAlgebraicSpace_chartBaseChangeSquare_pt h x hh
   have haff : AlgebraicStacks.IsAffineHom B S hS Q.fst :=
     AlgebraicStacks.isAffineHom_snd_of_isTwoFibreProduct B S hS Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQtfp)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQtfp)
       (AlgebraicStacks.isAffineHom_of_isFinite B S hS x hx)
   have hwna : IsWellNighAffine.{u, w} B S hS Q.pt :=
     isWellNighAffine_of_isAffineHom B S hS Q.fst haff h𝒳'
   obtain ⟨T, hT, ⟨iT⟩⟩ := isAffineSpace_of_isWellNighAffine B S hS Q.pt hwna F hF eF
-  exact ⟨T, hT, ⟨((PresheafOfCategories.sliceElementsEquivalenceOver T).trans
-    (PresheafOfCategories.equivalenceOverOfIso iT.symm)).trans eF.symm⟩⟩
+  exact ⟨T, hT, ⟨((CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T).trans
+    (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iT.symm)).trans eF.symm⟩⟩
 
 /-- **The base change of a chart is a chart.** If `x : 𝒮_U ⟶ 𝒳` is surjective, flat, finite and
 of finite presentation, then so is the composite `𝒮_W ⟶ 𝒳' ×_𝒳 𝒮_U ⟶ 𝒳'` of any 1-morphism
 whose underlying functor is an equivalence with the projection of the base-change square. -/
 theorem chartBaseChange_properties {W : BigFppfOver B S hS}
     (k : schemeStack.{u, w} B S hS W ⟶ (chartBaseChangeSquare h x).pt)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom))
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom))
     (hsurj : IsSurjective B S hS x) (hflat : AlgebraicStacks.IsFlat B S hS x)
     (hfin : AlgebraicStacks.IsFinite B S hS x)
     (hfp : AlgebraicStacks.IsRelativelyFinitePresentation B S hS x) :
@@ -145,7 +147,7 @@ theorem chartBaseChange_properties {W : BigFppfOver B S hS}
         AlgebraicStacks.IsFinite B S hS (k ≫ (chartBaseChangeSquare h x).fst) ∧
           AlgebraicStacks.IsRelativelyFinitePresentation B S hS
             (k ≫ (chartBaseChangeSquare h x).fst) := by
-  have hQtfp : Bicategory.IsTwoFibreProduct (chartBaseChangeSquare h x) :=
+  have hQtfp : CategoryTheory.Bicategory.IsTwoFibreProduct (chartBaseChangeSquare h x) :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h x
   have hid𝒳' : Functor.IsEquivalence (BasedFunctor.id 𝒳'.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳'.val.val.obj))
@@ -155,8 +157,8 @@ theorem chartBaseChange_properties {W : BigFppfOver B S hS}
   have hrepQ : IsRepresentableByAlgebraicSpaces B S hS (chartBaseChangeSquare h x).fst.hom.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       (schemeStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val x.hom h.hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         h.hom x.hom) hrepx
   have hrepk :
       IsRepresentableByAlgebraicSpaces B S hS (k ≫ (chartBaseChangeSquare h x).fst).hom.hom :=
@@ -167,7 +169,7 @@ theorem chartBaseChange_properties {W : BigFppfOver B S hS}
   refine ⟨?_, ?_, ⟨hrepk, ?_⟩, ⟨hrepk, ?_⟩⟩
   · exact isSurjective_comp_of_isEquivalence B S hS k (chartBaseChangeSquare h x).fst hk
       (isSurjective_of_isTwoFibreProduct B S hS (chartBaseChangeSquare h x).swap
-        (Bicategory.isTwoFibreProduct_swap hQtfp) hsurj)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQtfp) hsurj)
   · exact AlgebraicStacks.isFlat_comp_of_isEquivalence B S hS k (chartBaseChangeSquare h x).fst hk
       (AlgebraicStacks.isFlat_baseChange B S hS x h (chartBaseChangeSquare h x) hQtfp hflat)
   · exact relativeProperty_of_equivalences B S hS
@@ -177,8 +179,8 @@ theorem chartBaseChange_properties {W : BigFppfOver B S hS}
       (relativeProperty_baseChange.{u, u, u + 1} B S hS
         (fun _ _ m => Space.IsFinite B S hS m.hom)
         (schemeStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val x.hom h.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           h.hom x.hom) hfinbody)
   · exact relativeProperty_of_equivalences B S hS
       (fun _ _ m => Space.IsFinitePresentation B S hS m.hom)
@@ -187,8 +189,8 @@ theorem chartBaseChange_properties {W : BigFppfOver B S hS}
       (relativeProperty_baseChange.{u, u, u + 1} B S hS
         (fun _ _ m => Space.IsFinitePresentation B S hS m.hom)
         (schemeStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val x.hom h.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           h.hom x.hom) hfpbody)
 
 end BaseChange
@@ -196,3 +198,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

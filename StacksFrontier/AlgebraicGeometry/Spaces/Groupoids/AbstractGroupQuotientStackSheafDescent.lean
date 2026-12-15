@@ -40,15 +40,17 @@ glues the equivariant maps of a descent datum along the restriction of the glued
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AbstractGroupQuotientStack
 
 universe t z w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z} {ρ : G →* Aut X}
 
@@ -119,13 +121,13 @@ variable (B S hS G) in
 form of Stacks 026F: the torsors under it, with sections in a universe at least that of the
 objects of the site, form a stack. -/
 theorem torsors_isStack :
-    (SheafOfGroups.Torsors.projection :
+    (CategoryTheory.Functor.IsStack (SheafOfGroups.Torsors.projection :
       SheafOfGroups.Torsors.{max (u + 1) t} (bigConstantGroupSheaf B S hS G) ⥤
-        BigFppfOver B S hS).IsStack (BigFppfOver.topology B S hS) := by
+        BigFppfOver B S hS) (BigFppfOver.topology B S hS)) := by
   have : (SheafOfGroups.Torsors.projection :
       SheafOfGroups.Torsors.{max (u + 1) t} (bigConstantGroupSheaf B S hS G) ⥤ _).IsFibered :=
     SheafOfGroups.Torsors.projection_isFiberedInGroupoids.isFibered
-  exact Functor.isStack_of_isStackInGroupoids
+  exact CategoryTheory.Functor.isStack_of_isStackInGroupoids
     (SheafOfGroups.Torsors.projection_isStackInGroupoids.{t, w, u, u + 1, u + 1})
 
 /-- A morphism of torsors lying over a morphism `a` of the site records `a`, conjugated by the
@@ -281,7 +283,7 @@ value at `q`. -/
 lemma glueVal_totalSmul {W : BigFppfOver B S hS} (g : W ⟶ V) (hg : R g) (g' : G)
     (q : y.Total (op W)) (hq : q.1 = g ≫ h) :
     glueVal h x f hf g hg
-      (y.totalSmul (constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g') q)
+      (y.totalSmul (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g') q)
       hq = (ρ g').asIso.hom.app (op W) (glueVal h x f hf g hg q hq) := by
   obtain ⟨p, ⟨hp₁, hp₂⟩, -⟩ := glue_pre h x f hf g hg q hq
   rw [glueVal_eq h x f hf g hg q hq p hp₁ hp₂, ← totalToTarget_totalSmul]
@@ -352,7 +354,7 @@ def glueObj : AbstractGroupQuotientStack.{max (u + 1) t} B S hS G X ρ where
     refine glueVal_congr h x f hf rfl _ _ ?_ _ _
     refine (SheafOfGroups.Torsors.totalMap_totalSmul y k.op _
       (⟨W.unop.hom ≫ h, s⟩ : y.Total (op W.unop.left))).trans ?_
-    rw [constantSheafOfGroupsUnit_naturality]
+    rw [CategoryTheory.constantSheafOfGroupsUnit_naturality]
 
 /-- Over a member `b` of the sieve, the glued map is the local value along `b`. -/
 lemma glueMap_eq {Wo : BigFppfOver B S hS} (b : Wo ⟶ V) (hb : R b)
@@ -440,10 +442,10 @@ lemma hglue_forget (hX : Presieve.IsSheaf (BigFppfOver.topology B S hS) X) :
 of the site, is a stack over `(Sch/S)_fppf`. It is fibred in groupoids by
 `AlgebraicGeometry.AbstractGroupQuotientStack.projection_isFiberedInGroupoids`. -/
 theorem projection_isStack (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X) :
-    (projection : AbstractGroupQuotientStack.{max (u + 1) t} B S hS G X ρ ⥤ _).IsStack
-      (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStack (projection : AbstractGroupQuotientStack.{max (u + 1) t} B S hS G X ρ ⥤ _)
+      (BigFppfOver.topology B S hS)) := by
   have hX' := (isSheaf_iff_isSheaf_of_type _ X).mp hX
-  exact Functor.isStack_of_faithful_of_isSheaf projection_isFiberedInGroupoids
+  exact CategoryTheory.Functor.isStack_of_faithful_of_isSheaf projection_isFiberedInGroupoids
     SheafOfGroups.Torsors.projection_isFiberedInGroupoids forget_comp_projection
     (torsors_isStack B S hS G) (fun _ => inferInstance)
     (fun y _ h R hR _ _ f f' hlf hlf' hloc => forget_hsep hX y h R hR f f' hlf hlf' hloc)
@@ -454,3 +456,4 @@ end Stack
 end AbstractGroupQuotientStack
 
 end AlgebraicGeometry
+end Stacks

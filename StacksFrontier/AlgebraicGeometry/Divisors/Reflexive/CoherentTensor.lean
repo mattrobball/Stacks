@@ -53,9 +53,10 @@ modules are `Stacks.SheafOfModules.Invertible.tensorProductBraiding` and
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive reflexiveHull toDoubleDual)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
@@ -63,14 +64,15 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-attribute [local implicit_reducible] Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 /-! ### Naturality of the currying bijection in the first tensor factor -/
 
 /-- Two morphisms into a sheaf Hom agree as soon as their evaluations at the terminal object of
 every slice site agree. -/
-theorem sheafHom_hom_ext (X : RingedSpace.{u, u})
+theorem sheafHom_hom_ext (X : AlgebraicGeometry.RingedSpace.{u, u})
     {A B H : SheafOfModules.{u} (structureSheafRing X)}
     (c d : A ⟶ Stacks.SheafOfModules.sheafHomSpace X B H)
     (h : ∀ (U : Opens X.carrier) (a : A.val.obj (op U)) (b : B.val.obj (op U)),
@@ -96,7 +98,7 @@ theorem sheafHom_hom_ext (X : RingedSpace.{u, u})
 /-- **Naturality of the currying bijection of [Stacks, Tag 01CN] in the first tensor
 factor.**  Currying a morphism out of `𝒜' ⊗ ℬ` after tensoring `f : 𝒜 ⟶ 𝒜'` with the identity
 is currying followed by `f`. -/
-theorem tensorSheafHomEquiv_natural_left (X : RingedSpace.{u, u})
+theorem tensorSheafHomEquiv_natural_left (X : AlgebraicGeometry.RingedSpace.{u, u})
     {A A' B H : SheafOfModules.{u} (structureSheafRing X)} (f : A ⟶ A')
     (g : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj (A')).obj (B)) ⟶ H) :
@@ -122,7 +124,7 @@ theorem tensorSheafHomEquiv_natural_left (X : RingedSpace.{u, u})
 
 /-! ### The hull tensor product -/
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The ordinary tensor product of two coherent reflexive modules, as a coherent module.  It is
 coherent by [Stacks, Tag 01CE]. -/
@@ -158,7 +160,7 @@ noncomputable def tensorObjComm (F G : CoherentReflexiveModules X) :
       F.obj.obj G.obj.obj))
 
 /-- The braiding of the ordinary tensor product of sheaves of modules is an involution. -/
-theorem tensorProductBraiding_hom_comp (Y : Scheme.{u})
+theorem tensorProductBraiding_hom_comp (Y : AlgebraicGeometry.Scheme.{u})
     (A B : SheafOfModules.{u}
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
           Y.ringCatSheaf.property)) :
@@ -207,3 +209,4 @@ theorem tensorHomEquiv_apply (F G H : CoherentReflexiveModules X)
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

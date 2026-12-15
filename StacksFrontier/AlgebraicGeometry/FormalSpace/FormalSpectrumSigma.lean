@@ -41,17 +41,19 @@ These are statements about the site and about products of rings, not results of 
 project, so they carry no `@[stacks]` registration.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits TopologicalRing.pi_isLinearTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {K : Type u} [Finite K] (A : K → Type u) [∀ k, CommRing (A k)]
   [∀ k, TopologicalSpace (A k)] [∀ k, IsTopologicalRing (A k)]
   [∀ k, IsLinearTopology (A k) (A k)]
@@ -97,7 +99,7 @@ private theorem spec_quotientMap_evalRingHom (k : K)
     (L : TopologicalRing.WeakIdealOfDefinitionIndex (A k))
     (h : J.val ≤ L.val.comap (Pi.evalRingHom A k))
     (hJk : OrderDual.toDual L ⟶ (weakIdealsPiProj A hA k).obj (OrderDual.toDual J)) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) =
       (BigAffineFppf.toScheme B S hS).map ((E k).diagram.map hJk) ≫
         (BigAffineFppf.toScheme B S hS).map (BigAffineFppf.sigmaIncl B S hS
           (fun k ↦ (E k).diagram.obj ((weakIdealsPiProj A hA k).obj (OrderDual.toDual J))) k) ≫
@@ -109,14 +111,14 @@ private theorem spec_quotientMap_evalRingHom (k : K)
       sigmaWeakIdealQuotientIso B S hS A hA _
         (fun k ↦ (E k).weakIdealColimitPresentation.quotientIso) (OrderDual.toDual J) := rfl
   have e3 : (BigAffineFppf.toScheme B S hS).map ((E k).diagram.map hJk) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) := rfl
   have e2 : (BigAffineFppf.toScheme B S hS).map (BigAffineFppf.sigmaIncl B S hS
         (fun k ↦ (E k).diagram.obj ((weakIdealsPiProj A hA k).obj (OrderDual.toDual J))) k) ≫
       (BigAffineFppf.sigmaObjIsoSpecPi B S hS (Equiv.refl K)
         (fun k ↦ .of (A k ⧸ (OrderDual.toDual J).val.map (Pi.evalRingHom A k)))
         (fun k ↦ (E k).weakIdealColimitPresentation.quotientIso
           ((weakIdealsPiProj A hA k).obj (OrderDual.toDual J)))).hom =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom
+      𝟙 _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom
         (fun k ↦ (A k ⧸ (OrderDual.toDual J).val.map (Pi.evalRingHom A k) : Type u)) k)) :=
     BigAffineFppf.toScheme_map_sigmaIncl_sigmaObjIsoSpecPi_hom B S hS
       (Equiv.refl K)
@@ -129,17 +131,17 @@ private theorem spec_quotientMap_evalRingHom (k : K)
           (fun k ↦ (A k ⧸ (OrderDual.toDual J).val.map (Pi.evalRingHom A k) : Type u)) k)).comp
         (quotPiEvalEquiv A (OrderDual.toDual J).val : _ →+* _) :=
     quotientMap_evalRingHom_eq A k (OrderDual.toDual J).val L.val h' hJk'
-  have hlhs : Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h')) := rfl
-  have key : Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h')) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) ≫
-        (𝟙 _ ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom
+  have hlhs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h')) := rfl
+  have key : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h')) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) ≫
+        (𝟙 _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom
           (fun k ↦ (A k ⧸ (OrderDual.toDual J).val.map (Pi.evalRingHom A k) : Type u)) k))) ≫
-        Spec.map (CommRingCat.ofHom (quotPiEvalEquiv A (OrderDual.toDual J).val : _ →+* _)) := by
-    rw [Category.id_comp, hring, CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp,
-      Spec.map_comp, Category.assoc]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotPiEvalEquiv A (OrderDual.toDual J).val : _ →+* _)) := by
+    rw [Category.id_comp, hring, CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp,
+      AlgebraicGeometry.Spec.map_comp, Category.assoc]
   rw [e1, sigmaWeakIdealQuotientIso_hom, e3, hlhs, key, ← e2]
-  exact congrArg (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) ≫ ·)
+  exact congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJk')) ≫ ·)
     (Category.assoc _ _ _)
 
 /-- A morphism of the big affine fppf category over `S` is a morphism over `S`. -/
@@ -158,7 +160,7 @@ theorem piProj_overS (k : K)
     (J : TopologicalRing.WeakIdealOfDefinitionIndex (∀ k, A k))
     (L : TopologicalRing.WeakIdealOfDefinitionIndex (A k))
     (h : J.val ≤ L.val.comap (Pi.evalRingHom A k)) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (Pi.evalRingHom A k) h)) ≫
         (sigmaFormalSpectrumPresentation B S hS A hA E).quotientSystem.overS J =
       (E k).overS L := by
   have hJk : OrderDual.toDual L ⟶ (weakIdealsPiProj A hA k).obj (OrderDual.toDual J) :=
@@ -198,16 +200,16 @@ inclusion is the `k`-th inclusion of the coproduct of affines forming the stage 
 theorem ι_sigmaWeakIdealColimitIso_hom
     (D : ∀ k, WeakIdeals (A k) ⥤ BigAffineFppf B S hS) (Z : K → FppfSheaf B S hS)
     (hZ : ∀ k, Z k ≅ colimit (D k ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (k : K) (J : WeakIdeals (∀ k, A k)) :
     colimit.ι (D k ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ((weakIdealsPiProj A hA k).obj J) ≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ((weakIdealsPiProj A hA k).obj J) ≫
       (hZ k).inv ≫ Sigma.ι Z k ≫ (sigmaWeakIdealColimitIso B S hS A hA D Z hZ).hom =
-    (BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (BigAffineFppf.sigmaIncl B S hS
           (fun k ↦ (D k).obj ((weakIdealsPiProj A hA k).obj J)) k) ≫
       colimit.ι (sigmaWeakIdealDiagram B S hS A hA D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J := by
   let hfin : ∀ k, (weakIdealsPiProj A hA k).Final := final_weakIdealsPiProj A hA
   dsimp only [sigmaWeakIdealColimitIso]
   simp only [Iso.trans_hom, Iso.symm_hom]
@@ -229,7 +231,7 @@ theorem ι_sigmaFormalSpectrumIso_hom (k : K) :
       formalSpectrumMap (TopologicalRing.isWeaklyAdmissible_pi A hA)
         (piProjContinuousHom B S hS A hA E k) := by
   let hfin : ∀ k, (weakIdealsPiProj A hA k).Final := final_weakIdealsPiProj A hA
-  let G := BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   suffices key : ∀ J : WeakIdeals (∀ k, A k),
       formalSpectrumInclusion (E k) ((weakIdealsPiProj A hA k).obj J) ≫
           Sigma.ι (fun k ↦ formalSpectrum (E k)) k ≫ (sigmaFormalSpectrumIso B S hS A hA E).hom =
@@ -281,3 +283,4 @@ theorem ι_sigmaFormalSpectrumIso_hom (k : K) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -59,9 +59,10 @@ stated for.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 open scoped ZeroObject
 
 universe u
@@ -182,8 +183,8 @@ noncomputable local instance componentMorphism_inverseImage_braided (k : Simplex
 with no sheafification. -/
 noncomputable def componentMorphismInverseImageIso (k : SimplexCategory) :
     (componentMorphism S k).inverseImage ≅ S.restrict.{u, u} k :=
-  (S.inclusion k).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type u) (S.componentTopology k) S.totalTopology
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (S.inclusion k)
+    (Type u) (S.componentTopology k) S.totalTopology)
 
 /-- **Stacks 00XR (1).** The abelian inverse image along the component inclusion, read through the
 equivalence with commutative group objects, is `mapCommGrp` of plain restriction. -/
@@ -361,3 +362,4 @@ theorem isCartesianAbSheaf_weakSerre_colimits (S : SimplicialSiteSituation.{u}) 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

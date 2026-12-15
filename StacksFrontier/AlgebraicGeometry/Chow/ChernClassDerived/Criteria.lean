@@ -51,7 +51,7 @@ and so are the three proofs.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -67,7 +67,7 @@ bounded complex of finite locally free `𝒪_Y`-modules, then the Chern classes 
 defined. -/
 @[stacks 0GUE "clause (1): the envelope condition of Tag 0F9E (1) itself"]
 theorem hasDefinedChernClasses_of_envelope {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hf : IsEnvelope f) (E : DerivedCategory X.Modules) (P : CochainComplex Y.Modules ℤ)
+    (hf : AlgebraicGeometry.IsEnvelope f) (E : DerivedCategory X.Modules) (P : CochainComplex Y.Modules ℤ)
     (hP : IsLocallyBoundedFiniteLocallyFree P)
     (hrep : Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       f.toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P)) :
@@ -78,7 +78,7 @@ theorem hasDefinedChernClasses_of_envelope {X Y : Scheme.{u}} (f : Y ⟶ X)
 bounds work on the open `⊤` around every point. -/
 theorem isLocallyBoundedFiniteLocallyFree_of_bounded {X : Scheme.{u}}
     (P : CochainComplex X.Modules ℤ) (hP : CochainComplex.bounded X.Modules P)
-    (hflf : ∀ n : ℤ, SheafOfModules.IsFiniteLocallyFree
+    (hflf : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (R := structureSheafOfRings X.toRingedSpace) (P.X n)) :
     IsLocallyBoundedFiniteLocallyFree P := by
   obtain ⟨lo, hi, hlo, hhi⟩ := (CochainComplex.bounded_iff P).mp hP
@@ -95,11 +95,11 @@ theorem isLocallyBoundedFiniteLocallyFree_of_bounded {X : Scheme.{u}}
 theorem hasDefinedChernClasses_of_bounded_isFiniteLocallyFree {X : Scheme.{u}}
     (E : DerivedCategory X.Modules) (P : CochainComplex X.Modules ℤ)
     (hP : CochainComplex.bounded X.Modules P)
-    (hflf : ∀ n : ℤ, SheafOfModules.IsFiniteLocallyFree
+    (hflf : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (R := structureSheafOfRings X.toRingedSpace) (P.X n))
     (hrep : Nonempty (DerivedCategory.Q.obj P ≅ E)) :
     HasDefinedChernClasses E :=
-  hasDefinedChernClasses_of_envelope (𝟙 X) ⟨inferInstance, isCompletelyDecomposed_id X⟩ E P
+  hasDefinedChernClasses_of_envelope (𝟙 X) ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩ E P
     (isLocallyBoundedFiniteLocallyFree_of_bounded P hP hflf)
     ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app E ≪≫
       hrep.some.symm⟩
@@ -127,7 +127,7 @@ theorem hasDefinedChernClasses_of_derivedPullback {X X' : Scheme.{u}} (g : X ⟶
       p.toLRSHom.toShHom ≫ H.f.toLRSHom.toShHom :=
     congrArg (fun f => f.toLRSHom.toShHom) (pullback.condition (f := H.f) (g := g)).symm
   refine hasDefinedChernClasses_of_envelope q
-    (isEnvelope_isStableUnderBaseChange.of_isPullback
+    (AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback H.f g) H.envelope) E
     (((Scheme.Modules.pullback p).mapHomologicalComplex (ComplexShape.up ℤ)).obj H.P)
     (Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback p H.P H.locallyBounded)

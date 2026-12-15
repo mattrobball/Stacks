@@ -75,12 +75,12 @@ namespace Stacks.Hilbert
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- A smooth curve over a field is smooth of relative dimension one. -/
-theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k f] [Smooth f] :
+theorem smoothOfRelativeDimension_one_of_isCurve [AlgebraicGeometry.IsCurve k f] [Smooth f] :
     SmoothOfRelativeDimension 1 f := by
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f 1 fun x => ?_
   rw [Stacks.AlgebraicGeometry.Refute05M5Heart.topologicalKrullDimAt_fiber_eq_of_subsingleton,
-    ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
-    IsCurve.topologicalKrullDim_eq_one (f := f)]
+    ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
+    AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)]
   rfl
 
 /-- The target of a surjective morphism of schemes with irreducible source is irreducible. -/
@@ -91,14 +91,14 @@ private theorem irreducibleSpace_of_surjective {A B : Scheme.{u}} (e : A ⟶ B) 
 /-- Along the point additions `H_n ×_k X ⟶ H_{n+1}`, which are finite locally free of degree
 `n + 1` and hence surjective, properness (Stacks Tag 03GN) and irreducibility pass from
 `H_n ×_k X` to `H_{n+1}`, starting from `H_0 ≅ Spec k`. -/
-private theorem isProper_and_irreducibleSpace_of_represents [IsCurve k f]
-    [GeometricallyIrreducible f] [Smooth f] [IsProper f] (G : ℕ → Over (Spec (.of k)))
+private theorem isProper_and_irreducibleSpace_of_represents [AlgebraicGeometry.IsCurve k f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] (G : ℕ → Over (Spec (.of k)))
     (hG : ∀ n, RepresentsHilbertFunctorOfRank (Over.mk f) (G n) n) (n : ℕ) :
     IsProper (G n).hom ∧ IrreducibleSpace (G n).left := by
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
   have : IsProper (Over.mk f).hom := inferInstanceAs (IsProper f)
-  have : GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (GeometricallyIrreducible f)
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.GeometricallyIrreducible f)
   have : UniversallyOpen (Over.mk f).hom := inferInstanceAs (UniversallyOpen f)
   induction n with
   | zero =>
@@ -128,7 +128,7 @@ private theorem isProper_and_irreducibleSpace_of_represents [IsCurve k f]
       isSeparated_of_representsHilbertFunctorOfRank _ _ _ (hG (n + 1))
     have : Smooth (G (n + 1)).hom :=
       (smoothOfRelativeDimension_of_represents G hG (n + 1)).smooth
-    refine ⟨isProper_of_comp_surjective p _, ?_⟩
+    refine ⟨AlgebraicGeometry.isProper_of_comp_surjective p _, ?_⟩
     have : IrreducibleSpace (G n ⨯ Over.mk f).left :=
       irreducibleSpace_of_surjective (Over.prodLeftIsoPullback (G n) (Over.mk f)).inv
     exact irreducibleSpace_of_surjective p
@@ -136,12 +136,12 @@ private theorem isProper_and_irreducibleSpace_of_represents [IsCurve k f]
 /-- **Stacks Project, Tag 0B9I, part (1), for a representing scheme.** Let `X` be a
 geometrically irreducible smooth proper curve over `k` whose Hilbert functors are representable.
 A scheme `H` representing `Hilb^d_{X/k}` is a smooth proper variety of dimension `d` over `k`. -/
-theorem isProperVariety_of_represents [IsCurve k f] [GeometricallyIrreducible f] [Smooth f]
+theorem isProperVariety_of_represents [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f]
     [IsProper f]
     (hrep : ∀ n : ℕ,
       Nonempty (Σ H : Over (Spec (.of k)), RepresentsHilbertFunctorOfRank (Over.mk f) H n))
     {d : ℕ} {H : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
-    IsProperVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧
+    AlgebraicGeometry.IsProperVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧
       topologicalKrullDim H.left = d := by
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
@@ -158,24 +158,24 @@ theorem isProperVariety_of_represents [IsCurve k f] [GeometricallyIrreducible f]
   rw [hd] at hprop hirr hsm
   have : Smooth H.hom := hsm.smooth
   have : IsSeparated H.hom := isSeparated_of_representsHilbertFunctorOfRank _ _ _ hH
-  have : IsReduced H.left := isReduced_of_smooth_of_isAffine H.hom
-  have : IsIntegral H.left := isIntegral_of_irreducibleSpace_of_isReduced H.left
-  refine ⟨(isProperVariety_iff k H.hom).mpr ⟨IsVariety.mk, hprop⟩, hsm, ?_⟩
+  have : AlgebraicGeometry.IsReduced H.left := AlgebraicGeometry.isReduced_of_smooth_of_isAffine H.hom
+  have : AlgebraicGeometry.IsIntegral H.left := isIntegral_of_irreducibleSpace_of_isReduced H.left
+  refine ⟨(AlgebraicGeometry.isProperVariety_iff k H.hom).mpr ⟨AlgebraicGeometry.IsVariety.mk, hprop⟩, hsm, ?_⟩
   have hpt (x : H.left) : TopologicalSpace.localKrullDim H.left x = (d : WithBot ℕ∞) := by
     rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
       ← Stacks.AlgebraicGeometry.Refute05M5Heart.topologicalKrullDimAt_fiber_eq_of_subsingleton
         H.hom x]
-    exact fiberDimensionAt_eq_of_smoothOfRelativeDimension H.hom d x
+    exact AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension H.hom d x
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hpt, iSup_const]
 
 /-- **Stacks Project, Tag 0B9I, part (2).** Let `X` be a smooth curve over `k` and let `H`
 represent `Hilb^d_{X/k}`. For a field extension `k'/k`, the `k'`-rational points of `H` are in
 bijection with the effective Cartier divisors of degree `d` on `X_{k'}`. -/
-def rationalPointsEquiv [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
+def rationalPointsEquiv [AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) (k' : Type u) [Field k']
     [Algebra k k'] :
     (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k k'))) ⟶ H) ≃
-      {D : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k')))).IdealSheafData //
+      {D : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k')))).IdealSheafData //
         Stacks.Divisors.IsEffectiveCartierDivisor D ∧
           Stacks.Morphisms.IsFiniteLocallyFreeOfRank
             (D.subschemeι ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) d} :=

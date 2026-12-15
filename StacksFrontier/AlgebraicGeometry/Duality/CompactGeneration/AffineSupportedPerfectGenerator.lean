@@ -50,8 +50,8 @@ closed with `X ∖ ((X ∖ O) ∩ T)` quasi-compact, there is a perfect `K` supp
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ shift, let `P₁`, `P₂` be properties of objects such that every object with `
 object with `P₁`, and suppose `Φ` kills no nonzero morphism out of a shift of `K` into an object
 with `P₁`. If `K` detects the objects with `P₁` (an object with `P₁` receiving no nonzero map from
 any shift of `K` is zero), then `Φ K` detects the objects with `P₂`. -/
-theorem isZero_of_forall_hom_eq_zero_of_functor (Φ : D₁ ⥤ D₂) [Φ.CommShift ℤ]
+theorem _root_.Stacks.CategoryTheory.isZero_of_forall_hom_eq_zero_of_functor (Φ : D₁ ⥤ D₂) [Φ.CommShift ℤ]
     [Φ.PreservesZeroMorphisms] (K : D₁) (P₁ : ObjectProperty D₁) (P₂ : ObjectProperty D₂)
     (hess : ∀ F, P₂ F → ∃ F₁, P₁ F₁ ∧ Nonempty (Φ.obj F₁ ≅ F))
     (hfaith : ∀ F₁, P₁ F₁ → ∀ (n : ℤ) (g : K⟦n⟧ ⟶ F₁), Φ.map g = 0 → g = 0)
@@ -90,7 +90,7 @@ end Transport
 `σ : R₀ ⋙ ε' ≅ ε ⋙ R` and let `A₀`, `G₀` be objects such that `ε` is bijective on
 `A₀ ⟶ G₀`, `ε'` is bijective on `R₀ A₀ ⟶ R₀ G₀` and `R₀` is bijective on `A₀ ⟶ G₀`. Then `R`
 is bijective on `A ⟶ G` for all `A ≅ ε A₀` and `G ≅ ε G₀`. -/
-theorem bijective_map_of_iso_comp {D₀ D₀' D D' : Type*} [Category D₀] [Category D₀']
+theorem _root_.Stacks.CategoryTheory.bijective_map_of_iso_comp {D₀ D₀' D D' : Type*} [Category D₀] [Category D₀']
     [Category D] [Category D'] (ε : D₀ ⥤ D) (ε' : D₀' ⥤ D') (R₀ : D₀ ⥤ D₀') (R : D ⥤ D')
     (σ : R₀ ⋙ ε' ≅ ε ⋙ R) {A₀ G₀ : D₀}
     (hε : Function.Bijective (fun x : A₀ ⟶ G₀ => ε.map x))
@@ -146,7 +146,7 @@ theorem derivedSupported_compl_range_of_isZero (E : DerivedCategory B.Modules)
   obtain ⟨x, rfl⟩ := hy
   have h1 : IsZero ((DerivedCategory.homologyFunctor A.Modules n).obj
       ((derivedRestrict g).obj E)) := (DerivedCategory.homologyFunctor A.Modules n).map_isZero hE
-  exact IsZero.of_iso ((SheafOfModules.stalkAddCommGroupFunctor A.ringCatSheaf x).map_isZero h1)
+  exact IsZero.of_iso ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor A.ringCatSheaf x).map_isZero h1)
     (Stacks.Duality.OpenImmersion.stalkHomologyDerivedRestrictIso g E n x).symm
 
 end Support
@@ -168,7 +168,7 @@ theorem isZero_derivedRestrict_of_derivedSupported {A B : Scheme.{u}} (g : A ⟶
 /-- **Right orthogonality to the shifts of one object, written out.** -/
 theorem rightOrthogonal_singleton_iff {C : Type*} [Category C] [Preadditive C] [HasShift C ℤ]
     (K E : C) :
-    ((singleton K).shiftClosure ℤ).rightOrthogonal E ↔ ∀ (n : ℤ) (g : K⟦n⟧ ⟶ E), g = 0 := by
+    ((CategoryTheory.ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E ↔ ∀ (n : ℤ) (g : K⟦n⟧ ⟶ E), g = 0 := by
   refine ⟨fun h n g => h g ⟨K, n, Iso.refl _, ofObj_apply _ ()⟩, ?_⟩
   rintro h Z g ⟨W, n, e, hW⟩
   rw [singleton_iff] at hW
@@ -239,8 +239,8 @@ theorem exists_isPerfect_detecting_of_isAffine (Y : Scheme.{u}) [IsAffine Y] (C 
   let Ψ := (Stacks.DerivedQCoh.modulesRestrictAlong φ.inv).mapDerivedCategory
   let KS := koszulObject (A := Γ(Y, ⊤)) f
   have hKS : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec Γ(Y, ⊤)).toRingedSpace) KS :=
-    @RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect _
-      (Scheme.Modules.hasDerivedCategory (Spec Γ(Y, ⊤))) _
+    @AlgebraicGeometry.RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect _
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory (Spec Γ(Y, ⊤))) _
       (Stacks.AffineTilde.isStrictlyPerfect_tildeComplex_extend_seqComplex f)
   have hKSs : derivedSupported (Spec Γ(Y, ⊤)).ringCatSheaf (Set.range W.ι.base)ᶜ KS :=
     derivedSupported_compl_range_of_isZero W.ι KS
@@ -291,7 +291,7 @@ theorem derivedSupported_derivedPushforward {Y : Scheme.{u}} (U : Y.Opens) (T : 
     (hE : derivedSupported U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) E) :
     derivedSupported Y.ringCatSheaf T ((Stacks.Duality.derivedPushforward U.ι).obj E) := by
   refine Stacks.DerivedModel.derivedCategoryB_derivedPushforward_of_model U.ι.toLRSHom.toShHom
-    (Scheme.Modules.hasDerivedCategory U.toScheme) (Scheme.Modules.hasDerivedCategory Y)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory U.toScheme) (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     (supportedModules U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T))
     (supportedModules_isClosedUnderIsomorphisms _ _)
@@ -324,7 +324,7 @@ theorem exists_isPerfect_bijective_restrict_of_isAffine (Y : Scheme.{u}) [IsAffi
   obtain ⟨K, hKp, hKs, hKdet⟩ := exists_isPerfect_detecting_of_isAffine Y ((O : Set Y)ᶜ ∩ T)
     (O.isOpen.isClosed_compl.inter hT) hc
   refine ⟨K, hKp, hKs, fun G hGq hGs hG A => ?_⟩
-  have : QuasiCompact O.ι := quasiCompact_opens_ι hO
+  have : QuasiCompact O.ι := AlgebraicGeometry.quasiCompact_opens_ι hO
   let adj := derivedRestrictPushforwardAdjunction O.ι
   obtain ⟨M, v, w, hTr⟩ := distinguished_cocone_triangle (adj.unit.app G)
   have hKO : IsZero ((derivedRestrict O.ι).obj K) :=
@@ -332,7 +332,7 @@ theorem exists_isPerfect_bijective_restrict_of_isAffine (Y : Scheme.{u}) [IsAffi
         hx.1 x.property) K hKs
   have hMO : IsZero ((derivedRestrict O.ι).obj M) :=
     Triangle.isZero₃_of_isIso₁ _ ((derivedRestrict O.ι).map_distinguished _ hTr)
-      (isIso_map_unit_of_isIso_counit adj G inferInstance)
+      (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adj G inferInstance)
   have hMs₁ : derivedSupported Y.ringCatSheaf (Set.range O.ι.base)ᶜ M :=
     derivedSupported_compl_range_of_isZero O.ι M hMO
   have hRs : derivedSupported Y.ringCatSheaf T ((Stacks.Duality.derivedPushforward O.ι).obj
@@ -357,7 +357,7 @@ theorem exists_isPerfect_bijective_restrict_of_isAffine (Y : Scheme.{u}) [IsAffi
     (rightOrthogonal_singleton_iff K M).1
       (ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hTr
         ((rightOrthogonal_singleton_iff K G).2 hG)
-        (ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hKO _))
+        (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hKO _))
   have hη : IsIso (adj.unit.app G) :=
     (Triangle.isZero₃_iff_isIso₁ _ hTr).1 (hKdet M hMq hMs hMK)
   have heq : (fun x : A ⟶ G => (derivedRestrict O.ι).map x) =

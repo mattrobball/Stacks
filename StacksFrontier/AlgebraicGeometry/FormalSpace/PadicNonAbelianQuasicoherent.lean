@@ -145,16 +145,18 @@ algebraic spaces take values one universe higher, so it does not apply here.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u m r s
 
 /-- The affine scheme `Spec ℤ`, with `ℤ` placed in the universe of the schemes of the site. -/
-def intBase : Scheme.{u} := Spec (.of (ULift.{u} ℤ))
+def intBase : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))
 
 /-- A big fppf site containing `Spec ℤ`, chosen once and for all from
 `AlgebraicGeometry.BigFppfSite.exists_contains`. -/
@@ -223,7 +225,7 @@ site and the base scheme it lives over: the completion of `Spec ℤ` along `(p)`
 This is the first of the two halves of Stacks 0ALG; the second, the identification of its
 quasi-coherent modules, is discussed in the module docstring. -/
 theorem exists_isNoetherian_isAffineFormalAlgebraicSpace :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FppfSheaf B S hS),
       IsAffineFormalAlgebraicSpace B S hS X ∧ IsFormalAlgebraicSpace B S hS X ∧
         IsNoetherian B S hS X :=
   ⟨intSite.{u}, intBase.{u}, intSite_contains, spfPadic.{u} 2,
@@ -234,7 +236,7 @@ theorem exists_isNoetherian_isAffineFormalAlgebraicSpace :
 Stacks 0049 for the presheaf of groupoids with discrete values `X.obj ⋙ typeToGrpd`. -/
 def spfPadicFibred (p : ℕ) :
     BasedCategory (BigFppfOver intSite.{u} intBase.{u} intSite_contains) :=
-  presheafOfGroupoids ((spfPadic.{u} p).obj ⋙ typeToGrpd)
+  CategoryTheory.presheafOfGroupoids ((spfPadic.{u} p).obj ⋙ CategoryTheory.typeToGrpd)
 
 /-- The structure functor of the category fibred in groupoids attached to `Spf(ℤ_p)`. -/
 abbrev spfPadicProjection (p : ℕ) :
@@ -244,8 +246,8 @@ abbrev spfPadicProjection (p : ℕ) :
 /-- **Stacks 0049** for `Spf(ℤ_p)`: the attached category is fibred in groupoids over the big
 fppf category of schemes over `Spec ℤ`, so its category of quasi-coherent modules is defined. -/
 theorem isFiberedInGroupoids_spfPadicProjection (p : ℕ) :
-    (spfPadicProjection.{u} p).IsFiberedInGroupoids :=
-  isFiberedInGroupoids_presheafOfGroupoids _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (spfPadicProjection.{u} p)) :=
+  CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
 
 /-- The quasi-coherent modules on `Spf(ℤ_p)` are not abelian as soon as they are equivalent to
 the category of `I`-adically complete `R`-modules for a Noetherian domain `R` which is complete
@@ -280,3 +282,4 @@ theorem not_abelian_quasicoherentModules_spfPadic_of_equivalence (p : ℕ)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

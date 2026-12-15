@@ -34,6 +34,7 @@ where the coefficient universe `u + 1` differs from the universe `u` of the spac
 * [Stacks Project, Tag 094L](https://stacks.math.columbia.edu/tag/094L)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,8 +45,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,7 +80,7 @@ theorem spectralSpace_of_subsingleton_closedFiber
     SpectralSpace ↥S.X :=
   have := compactSpace_of_subsingleton_closedFiber S hsub hqc
   have := quasiSeparatedSpace_of_subsingleton_closedFiber S hsub hqs
-  spectralSpace_of_compactSpace_of_quasiSeparatedSpace S.X
+  AlgebraicGeometry.spectralSpace_of_compactSpace_of_quasiSeparatedSpace S.X
 
 /-! ### The Zariski-side dimension bound -/
 
@@ -101,7 +102,7 @@ theorem subsingleton_zariskiSheafH_of_topologicalKrullDim_le
     haveI := instHasSheafifyOpensAddCommGrpCat S
     Subsingleton (Sheaf.H.{u + 1, u + 1, u, u} G q) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  have : SpectralSpace ↥S.X := spectralSpace_of_compactSpace_of_quasiSeparatedSpace S.X
+  have : SpectralSpace ↥S.X := AlgebraicGeometry.spectralSpace_of_compactSpace_of_quasiSeparatedSpace S.X
   Stacks.CohomologyVanishing.subsingleton_sheafH_of_topologicalKrullDim_le_succ
     d ↥S.X G q hdim hq
 
@@ -122,3 +123,5 @@ theorem isZero_rightDerivedZariskiGlobalSections_of_topologicalKrullDim_le
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

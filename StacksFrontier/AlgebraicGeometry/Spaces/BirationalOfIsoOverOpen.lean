@@ -31,17 +31,19 @@ compatible along `f` through the identity of the chart scheme, so the local-ring
 isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The image of a point of `f⁻¹(V)` in `|Y|` factors through `|f⁻¹(V)| ⟶ |V| ⟶ |Y|`. -/
 theorem pointsMap_preimage_ι_apply {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
@@ -77,7 +79,7 @@ theorem finite_irreducibleComponents_points_of_isOpenSubspace
     t0Space_points_of_isDecentSpace B S hS hY hdecY
   have : Finite (genericPoints (points B S hS V.toFunctor)) :=
     (((genericPoints.finite hfiniteY).preimage hiV.injective.injOn).subset
-      fun w hw => hiV.mem_genericPoints hw).to_subtype
+      fun w hw => (Topology.IsOpenEmbedding.mem_genericPoints hiV hw)).to_subtype
   exact Set.finite_coe_iff.mp
     (Finite.of_equiv _ (genericPoints.equiv (α := points B S hS V.toFunctor)))
 
@@ -103,8 +105,8 @@ theorem bijOn_genericPoints_of_isIso_fromPreimage {X Y : (BigFppfOver B S hS)ᵒ
       pointsMap B S hS X f (pointsMap B S hS P.toFunctor P.ι p) ∈
         genericPoints (points B S hS Y) := by
     intro p
-    rw [hsq, hiP.mem_genericPoints_iff]
-    exact (hj.mem_genericPoints_iff (x := p)).symm
+    rw [hsq, (Topology.IsOpenEmbedding.mem_genericPoints_iff hiP)]
+    exact ((Topology.IsOpenEmbedding.mem_genericPoints_iff hj (x := p))).symm
   refine ⟨fun x hx => ?_, fun x hx x' hx' hxx' => ?_, fun y hy => ?_⟩
   · obtain ⟨p, rfl⟩ := hgenX hx
     exact (hgen p).1 hx
@@ -140,7 +142,7 @@ theorem isBirational_of_isIso_fromPreimage {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤
   refine ⟨hbij, fun x hx => ?_⟩
   obtain ⟨p, rfl⟩ := hgenX hx
   have hvgen : e p ∈ genericPoints (points B S hS V.toFunctor) :=
-    (Homeomorph.mem_genericPoints_iff e p).2 (hiP.mem_genericPoints_of_image hx)
+    (Homeomorph.mem_genericPoints_iff e p).2 ((Topology.IsOpenEmbedding.mem_genericPoints_of_image hiP hx))
   let cV := schematicGenericChart B S hS hV.1
     (hasDenseRepresentableOpenSubspace_of_isDecentSpace B S hS hV.1
       (isDecentSpace_of_isOpenSubspace B S hS hY hdecY hV))
@@ -174,3 +176,4 @@ theorem isBirational_of_isIso_fromPreimage {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

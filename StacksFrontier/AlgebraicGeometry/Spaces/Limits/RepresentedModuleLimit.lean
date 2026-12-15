@@ -35,15 +35,17 @@ modules of finite presentation on the site, together with the other two clauses 
   is, at some stage, the inverse image of a morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {J : Type u} [Category.{u} J] [IsCofiltered J] (E : J ⥤ BigFppfOver B S hS) (c : Cone E)
 
 /-- Affine transition morphisms of `F` give affine transition morphisms of `F ⋙ toScheme`. -/
@@ -64,8 +66,8 @@ theorem exists_descendsAlong_modulePullback_of_isLimit
     [∀ {i j : J} (e : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (E.map e))]
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (i : J)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))]
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj (E.obj i)).ringCatSheaf).FullSubcategory)
     [M.obj.IsFinitePresentation] [N.obj.IsFinitePresentation]
@@ -79,19 +81,19 @@ theorem exists_descendsAlong_modulePullback_of_isLimit
             modulePullback B S hS (schemeSpaceMap (c.π.app j)) ≅
           representedModuleFunctor B S hS (E.obj i) ⋙
             modulePullback B S hS (schemeSpaceMap (c.π.app i)),
-        Functor.DescendsAlong κ φ := by
+        CategoryTheory.Functor.DescendsAlong κ φ := by
   have := @isAffineHom_comp_toScheme_map B S hS J _ E _
-  have : IsAffine ((BigFppfOver.toScheme B S hS).mapCone c).pt :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
-  have : IsAffine ((E ⋙ BigFppfOver.toScheme B S hS).obj i) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).mapCone c).pt :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+  have : AlgebraicGeometry.IsAffine ((E ⋙ BigFppfOver.toScheme B S hS).obj i) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
   let RF := representedModuleFunctorFullyFaithful B S hS c.pt
   let βi := representedModuleFunctorPullbackIso B S hS (c.π.app i)
   obtain ⟨j, e, hZ⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_descendsAlong_pullbackQcoh_of_isLimit
       (E ⋙ BigFppfOver.toScheme B S hS) ((BigFppfOver.toScheme B S hS).mapCone c) hc i M N
       (RF.preimage (βi.inv.app M ≫ φ ≫ βi.hom.app N))
-  exact ⟨j, e, Functor.DescendsAlong.transport RF
+  exact ⟨j, e, CategoryTheory.Functor.DescendsAlong.transport RF
     (representedModuleFunctorPullbackIso B S hS (E.map e))
     (representedModuleFunctorPullbackIso B S hS (c.π.app j)) βi φ hZ⟩
 
@@ -101,7 +103,7 @@ variable {C D C' D' : Type*} [Category C] [Category D] [Category C'] [Category D
 
 /-- Equal images under `G ∘ R` give equal images under `F`, when `G ∘ R ≅ F ∘ R'` with `R'`
 faithful. -/
-theorem _root_.CategoryTheory.Functor.map_eq_of_comp_iso {R : C ⥤ D} {G : D ⥤ D'} {F : C ⥤ C'}
+theorem _root_.Stacks.CategoryTheory.Functor.map_eq_of_comp_iso {R : C ⥤ D} {G : D ⥤ D'} {F : C ⥤ C'}
     {R' : C' ⥤ D'} [R'.Faithful] (β : R ⋙ G ≅ F ⋙ R') {X Y : C} {f g : X ⟶ Y}
     (h : G.map (R.map f) = G.map (R.map g)) : F.map f = F.map g := by
   apply R'.map_injective
@@ -111,7 +113,7 @@ theorem _root_.CategoryTheory.Functor.map_eq_of_comp_iso {R : C ⥤ D} {G : D �
   rw [← cancel_mono (β.inv.app Y), hf, hg, h]
 
 /-- Equal images under `F` give equal images under `G ∘ R`, when `G ∘ R ≅ F ∘ R'`. -/
-theorem _root_.CategoryTheory.Functor.map_map_eq_of_comp_iso {R : C ⥤ D} {G : D ⥤ D'}
+theorem _root_.Stacks.CategoryTheory.Functor.map_map_eq_of_comp_iso {R : C ⥤ D} {G : D ⥤ D'}
     {F : C ⥤ C'} {R' : C' ⥤ D'} (β : R ⋙ G ≅ F ⋙ R') {X Y : C} {f g : X ⟶ Y}
     (h : F.map f = F.map g) : G.map (R.map f) = G.map (R.map g) := by
   have hf := β.hom.naturality f
@@ -128,8 +130,8 @@ of finite presentation on the scheme underlying `U`. -/
 theorem exists_representedModuleFunctor_iso_of_isFinitePresentationOnSite
     (U : BigFppfOver B S hS)
     (G : Modules.{u, u} B S hS (schemeSpace U).obj
-        (schemeSpace U).property) (hG : G.IsQuasicoherentOnSite)
-    (hGfp : G.IsFinitePresentationOnSite) :
+        (schemeSpace U).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hGfp : (SheafOfModules.IsFinitePresentationOnSite G)) :
     ∃ M, M.obj.IsFinitePresentation ∧
       Nonempty ((representedModuleFunctor B S hS U).obj M ≅ G) := by
   obtain ⟨M, ⟨a⟩⟩ := exists_representedModuleFunctor_iso B S hS U G hG
@@ -142,13 +144,14 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {J : Type u} [Category.{u} J] [IsCofiltered J] (E : J ⥤ BigFppfOver B S hS) (c : Cone E)
 
 private theorem exists_pullbackQcoh_iso_aux
@@ -192,10 +195,10 @@ private theorem exists_modulePullback_iso_of_isLimit_aux
     [∀ j, QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (E.obj j))]
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
     (G : Modules.{u, u} B S hS (schemeSpace c.pt).obj (schemeSpace c.pt).property)
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G)) :
     ∃ (i : J) (Gᵢ : Modules.{u, u} B S hS (schemeSpace (E.obj i)).obj
         (schemeSpace (E.obj i)).property),
-      Gᵢ.IsQuasicoherentOnSite ∧ Gᵢ.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite Gᵢ) ∧ (SheafOfModules.IsFinitePresentationOnSite Gᵢ) ∧
         Nonempty ((modulePullback B S hS (schemeSpaceMap (c.π.app i))).obj Gᵢ ≅ G) := by
   have := @isAffineHom_comp_toScheme_map B S hS J _ E _
   have : ∀ j, CompactSpace ((E ⋙ BigFppfOver.toScheme B S hS).obj j) := fun j =>
@@ -217,8 +220,8 @@ private theorem exists_modulePullback_map_eq_of_isLimit_aux
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (i : J)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj (E.obj i))]
     {G H : Modules.{u, u} B S hS (schemeSpace (E.obj i)).obj (schemeSpace (E.obj i)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite) (ψ₁ ψ₂ : G ⟶ H)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H)) (ψ₁ ψ₂ : G ⟶ H)
     (h : (modulePullback B S hS (schemeSpaceMap (c.π.app i))).map ψ₁ =
       (modulePullback B S hS (schemeSpaceMap (c.π.app i))).map ψ₂) :
     ∃ (j : J) (e : j ⟶ i), (modulePullback B S hS (schemeSpaceMap (E.map e))).map ψ₁ =
@@ -239,14 +242,14 @@ private theorem exists_modulePullback_map_eq_of_isLimit_aux
   have h₁ : (modulePullback B S hS (schemeSpaceMap (c.π.app i))).map (R.map f₁) =
       (modulePullback B S hS (schemeSpaceMap (c.π.app i))).map (R.map f₂) := by
     simp only [hf₁, hf₂, Functor.map_comp, h]
-  have hZ := Functor.map_eq_of_comp_iso (R := R)
+  have hZ := CategoryTheory.Functor.map_eq_of_comp_iso (R := R)
     (G := modulePullback B S hS (schemeSpaceMap (c.π.app i)))
     (F := Stacks.Modules.pullbackQcoh ((BigFppfOver.toScheme B S hS).map (c.π.app i)))
     (R' := representedModuleFunctor B S hS c.pt)
     (representedModuleFunctorPullbackIso B S hS (c.π.app i)) h₁
   obtain ⟨j, e, he⟩ := exists_pullbackQcoh_map_eq_aux B S hS E c hc i f₁ f₂ hZ
   refine ⟨j, e, ?_⟩
-  have h₂ := Functor.map_map_eq_of_comp_iso (R := R)
+  have h₂ := CategoryTheory.Functor.map_map_eq_of_comp_iso (R := R)
     (G := modulePullback B S hS (schemeSpaceMap (E.map e)))
     (F := Stacks.Modules.pullbackQcoh ((BigFppfOver.toScheme B S hS).map (E.map e)))
     (R' := representedModuleFunctor B S hS (E.obj j))
@@ -260,18 +263,18 @@ private theorem exists_descendsAlong_modulePullback_of_isLimit_aux'
     [∀ {i j : J} (e : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (E.map e))]
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (i : J)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))]
     {G H : Modules.{u, u} B S hS (schemeSpace (E.obj i)).obj (schemeSpace (E.obj i)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H))
     (φ : (modulePullback B S hS (schemeSpaceMap (c.π.app i))).obj G ⟶
       (modulePullback B S hS (schemeSpaceMap (c.π.app i))).obj H) :
     ∃ (j : J) (e : j ⟶ i),
       ∀ κ : modulePullback B S hS (schemeSpaceMap (E.map e)) ⋙
           modulePullback B S hS (schemeSpaceMap (c.π.app j)) ≅
           modulePullback B S hS (schemeSpaceMap (c.π.app i)),
-        Functor.DescendsAlong κ φ := by
+        CategoryTheory.Functor.DescendsAlong κ φ := by
   obtain ⟨M, hM, ⟨a⟩⟩ :=
     exists_representedModuleFunctor_iso_of_isFinitePresentationOnSite (E.obj i) G hG hGfp
   obtain ⟨N, hN, ⟨b⟩⟩ :=
@@ -280,11 +283,11 @@ private theorem exists_descendsAlong_modulePullback_of_isLimit_aux'
   obtain ⟨j, e, hd⟩ := exists_descendsAlong_modulePullback_of_isLimit B S hS E c hc i M N
     (Fi.map a.hom ≫ φ ≫ Fi.map b.inv)
   refine ⟨j, e, fun κ => ?_⟩
-  exact Functor.DescendsAlong.of_iso (Fe := modulePullback B S hS (schemeSpaceMap (E.map e)))
+  exact CategoryTheory.Functor.DescendsAlong.of_iso (Fe := modulePullback B S hS (schemeSpaceMap (E.map e)))
     (Fj := modulePullback B S hS (schemeSpaceMap (c.π.app j))) (Fi := Fi) κ
     (M := (representedModuleFunctor B S hS (E.obj i)).obj M) (M' := G)
     (N := (representedModuleFunctor B S hS (E.obj i)).obj N) (N' := H) a b (φ := φ)
-    (Functor.DescendsAlong.of_whiskerLeft (representedModuleFunctor B S hS (E.obj i)) κ (hd _))
+    (CategoryTheory.Functor.DescendsAlong.of_whiskerLeft (representedModuleFunctor B S hS (E.obj i)) κ (hd _))
 
 end AlgebraicGeometry.Space
 
@@ -292,13 +295,14 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {J : Type u} [Category.{u} J] [IsCofiltered J] (E : J ⥤ BigFppfOver B S hS) (c : Cone E)
 
 /-- For a cofiltered system of quasi-compact quasi-separated schemes with affine transition
@@ -321,3 +325,4 @@ alias exists_descendsAlong_modulePullback_of_isLimit' :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

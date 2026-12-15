@@ -153,7 +153,7 @@ theorem exists_affine_split_sections (S : ShortComplex X.Modules) (hS : S.ShortE
     ⟨a, fun V h => bijective_smul_congr' S.X₁
       (PresheafOfModules.restrictₛₗ_apply _ _ _) (ha V h)⟩
   obtain ⟨U, hxU, ⟨sp⟩⟩ :=
-    Scheme.Modules.exists_nonempty_splitting_restrict_of_isFiniteLocallyFree S hS x
+    AlgebraicGeometry.Scheme.Modules.exists_nonempty_splitting_restrict_of_isFiniteLocallyFree S hS x
   have hxT' : (⟨x, hxU⟩ : U.toScheme) ∈ U.ι ⁻¹ᵁ T := hxT
   obtain ⟨W', hW', hxW', hW'T⟩ := exists_isAffineOpen_mem_and_subset hxT'
   have hOT : U.ι ''ᵁ W' ≤ T := by

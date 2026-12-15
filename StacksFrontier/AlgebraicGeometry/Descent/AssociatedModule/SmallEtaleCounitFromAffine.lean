@@ -74,17 +74,19 @@ to Stacks 0GZX, registered where that tag is.
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A sheaf of modules on the small étale site of `S` whose restriction to the affine objects
 is quasi-coherent is cartesian between affine objects.**  For a morphism `f : T ⟶ T'` of objects
@@ -97,14 +99,14 @@ raised to the universe in which a global presentation is indexed, Stacks 0H04 fo
 applies, and bijectivity descends back through the universe lift and through the restriction. -/
 public theorem bijective_restrictionBaseChange_of_affineRestriction
     (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : ((smallAffineEtaleModuleRestriction B S hS).obj G).IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj G)))
     {T T' : SmallEtale B S hS}
     (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (hT' : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T'))
     (f : T ⟶ T') :
     Function.Bijective
       (restrictionBaseChange (R := commStructurePresheaf B S hS) G.val f.op) := by
-  have h₂ := _root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hG
+  have h₂ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hG
   have h₃ := isIso_restrictionBaseChange_affineChart_of_isQuasicoherentOnSite.{u, u}
     B S hS _ _ h₂
     ((SmallAffineEtale.inclusion B S hS).preimage
@@ -125,7 +127,7 @@ corresponding affine objects of the small étale site, which is bijective by
 `AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_of_affineRestriction`. -/
 public theorem isQuasicoherent_restrictModule_of_affineRestriction
     (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : ((smallAffineEtaleModuleRestriction B S hS).obj G).IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj G))) :
     _root_.SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj G) := by
   refine Stacks.AlgebraicGeometry.CartesianQuasicoherent.isQuasicoherent_of_bijective_restriction
@@ -148,7 +150,7 @@ belonging to `𝒢` changes input — it is now
 belonging to `𝓕^a` is unchanged, `𝓕^a` being quasi-coherent on the site outright. -/
 public theorem bijective_counit_val_app_of_isAffine_of_affineRestriction
     (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : ((smallAffineEtaleModuleRestriction B S hS).obj G).IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj G)))
     (h : _root_.SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj G))
     {T : SmallEtale B S hS}
@@ -160,8 +162,8 @@ public theorem bijective_counit_val_app_of_isAffine_of_affineRestriction
       (((associatedModuleAdjunction B S hS).counit.app G).val.app (op T)) := by
   classical
   set θ := (associatedModuleAdjunction B S hS).counit.app G with hθ
-  have hqa : ((associatedModule B S hS).obj ((restrictModule B S hS).obj G)
-      ).IsQuasicoherentOnSite :=
+  have hqa : (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS).obj ((restrictModule B S hS).obj G)
+      )) :=
     isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS _ h
   -- the two horizontal base-change comparisons are bijective
   have hG' := bijective_restrictionBaseChange_of_affineRestriction B S hS G hG hT hV g
@@ -205,7 +207,7 @@ small étale site is quasi-coherent there.
 which that statement carries as a second hypothesis, is now a consequence of the first. -/
 public theorem isIso_counit_of_affineRestriction
     (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : ((smallAffineEtaleModuleRestriction B S hS).obj G).IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj G))) :
     IsIso ((associatedModuleAdjunction B S hS).counit.app G) := by
   have h : _root_.SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj G) :=
@@ -255,7 +257,7 @@ small Zariski site of `S`; the isomorphism is the counit of the adjunction.
 under the weaker hypothesis. -/
 public theorem essImage_associatedModuleQcoh_of_affineRestriction
     (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : ((smallAffineEtaleModuleRestriction B S hS).obj G).IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj G))) :
     (associatedModuleQcoh B S hS).essImage G :=
   ⟨⟨(restrictModule B S hS).obj G,
       isQuasicoherent_restrictModule_of_affineRestriction B S hS G hG⟩,
@@ -264,3 +266,4 @@ public theorem essImage_associatedModuleQcoh_of_affineRestriction
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -36,7 +36,8 @@ Both inputs are cited from conceptual modules — 0G9G from `TwoTermComplex/Base
 * [The Stacks Project, Lemma 15.85.8 (0G9H)](https://stacks.math.columbia.edu/tag/0G9H)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplex
 
@@ -55,7 +56,7 @@ public theorem ext_one_annihilated_truncGE_derivedBaseChange
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) i).obj K))
     (φ : R →+* R')
     (hI : ∀ (N : ModuleCat.{max u v} R) (a : R), a ∈ I →
-      ∀ ξ : DerivedCategory.Ext K
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) 1,
         a • ξ = 0)
     (derivedBaseChange : DerivedCategory (ModuleCat.{max u v} R) ⥤
@@ -68,14 +69,14 @@ public theorem ext_one_annihilated_truncGE_derivedBaseChange
     let K' := ((DerivedCategory.TStructure.t (C := ModuleCat.{max u v} R')).truncGE (-1)).obj
       (derivedBaseChange.obj K)
     ∀ (N : ModuleCat.{max u v} R') (a : R'), a ∈ Ideal.map φ I →
-      ∀ ξ : DerivedCategory.Ext K'
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K'
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R') 0).obj N) 1,
         a • ξ = 0 := by
   let K' := ((DerivedCategory.TStructure.t (C := ModuleCat.{max u v} R')).truncGE (-1)).obj
     (derivedBaseChange.obj K)
   let : Algebra R R' := φ.toAlgebra
   change ∀ (N : ModuleCat.{max u v} R') (a : R'), a ∈ Ideal.map φ I →
-    ∀ ξ : DerivedCategory.Ext K'
+    ∀ ξ : CategoryTheory.DerivedCategory.Ext K'
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R') 0).obj N) 1, a • ξ = 0
   obtain ⟨L, hLge, hLle, hLfree, ⟨e⟩, hfac⟩ :=
     (ext_one_annihilated_iff_twoTerm_factorization I K hK).1.mp hI
@@ -141,3 +142,4 @@ public theorem ext_one_annihilated_truncGE_derivedBaseChange
   exact hmap ha
 
 end TwoTermComplex
+end Stacks

@@ -115,8 +115,8 @@ theorem isZero_rightDerived_constantZMod_of_isAlgClosed (L : Type u) [Field L] [
     {S' : Scheme.{u}} (g : Spec (CommRingCat.of L) ⟶ S') (d q : ℕ) (hq : 0 < q) :
     IsZero (((smallEtalePushforwardAb g).rightDerived q).obj
       (constantZMod (Spec (CommRingCat.of L)) d)) := by
-  have : IsNormal (Spec (CommRingCat.of L)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed L)
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of L)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed L)
   have : IsAlgClosed (Spec (CommRingCat.of L)).functionField :=
     IsAlgClosed.of_ringEquiv (CommRingCat.of L) _ (functionFieldSpecEquiv L)
   exact isZero_rightDerived_smallEtalePushforward_constantSheaf g
@@ -126,7 +126,7 @@ theorem isZero_rightDerived_constantZMod_of_isAlgClosed (L : Type u) [Field L] [
 `Spec K(S') ⟶ S'` of an integral scheme `S'` with algebraically closed function field, if the
 base change map `(f')⁻¹R^q(Spec K(S') ⟶ S')_*ℤ/dℤ ⟶ R^q h_*ℤ/dℤ` is an isomorphism in a degree
 `q > 0`, then `R^q h_*ℤ/dℤ = 0`: its source vanishes by [Stacks, Tag 0EZP]. -/
-theorem isZero_rightDerived_constantZMod_of_isIso {S' X' Y : Scheme.{u}} [IsIntegral S']
+theorem isZero_rightDerived_constantZMod_of_isIso {S' X' Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral S']
     [IsAlgClosed S'.functionField] (f' : X' ⟶ S') (h : Y ⟶ X') (e : Y ⟶ Spec S'.functionField)
     (sq : IsPullback h e f' (S'.fromSpecStalk (genericPoint S'))) (d q : ℕ) (hq : 0 < q)
     (hiso : IsIso ((higherBaseChangeMapAb f' (S'.fromSpecStalk (genericPoint S')) h e sq.w q).app
@@ -159,7 +159,7 @@ map `(f')⁻¹R^q(Spec K(S') ⟶ S')_*ℤ/dℤ ⟶ R^q h_*e⁻¹ℤ/dℤ` is an 
 These are the diagrams of [Stacks, Tag 0F1D],
 `Stacks.EtaleCohomology.FirstFailureFunctionField.FunctionFieldFailure`. -/
 def FunctionFieldBaseChange {X S : Scheme.{u}} (f : X ⟶ S) (n : ℤ) : Prop :=
-  ∀ ⦃S' X' Y : Scheme.{u}⦄ (_ : IsAffine S') (_ : IsIntegral S') (_ : IsNormalDomain Γ(S', ⊤))
+  ∀ ⦃S' X' Y : Scheme.{u}⦄ (_ : IsAffine S') (_ : AlgebraicGeometry.IsIntegral S') (_ : IsNormalDomain Γ(S', ⊤))
     (_ : IsAlgClosed S'.functionField) (s : S' ⟶ S) (p : X' ⟶ X) (f' : X' ⟶ S')
     (_ : IsPullback p f' f s) (h : Y ⟶ X') (e : Y ⟶ Spec S'.functionField)
     (sq : IsPullback h e f' (S'.fromSpecStalk (genericPoint S'))) (d : ℕ), (d : ℤ) ∣ n →
@@ -219,12 +219,12 @@ theorem derivedBaseChangeHolds_of_reduction (hSmoothLimitBaseChange : SmoothLimi
     (K : Type u) [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (n : ℤ)
     (hn : IsUnit (n : K))
     (hDegreeZero : BaseChangeHolds
-      ((pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
+      ((Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
         sX).nilradical.subschemeι ≫
           pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) sX)
       n 0)
     (hFunctionField : FunctionFieldBaseChange
-      ((pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
+      ((Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
         sX).nilradical.subschemeι ≫
           pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) sX)
       n) :

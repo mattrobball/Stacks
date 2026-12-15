@@ -115,11 +115,13 @@ the gluing needs them for *one* family: that theorem makes its own existential c
 * [Stacks Project, Lemma 17.23.3 (Tag 0B8L)](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -158,6 +160,7 @@ def mirrorCompIso (G : A ≌ B) {S : B ⥤ C} {P : A ⥤ C} (β : G.functor ⋙ 
 end CategoryTheory.Equivalence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -185,7 +188,7 @@ The sheaf `L'` and the contraction of the two twisted inverse images are
 `CategoryTheory.Equivalence.mirrorCompIso` and the fact that
 `AlgebraicGeometry.pullbackTensorFunctor` is the inclusion of the quasi-coherent modules followed
 by `AlgebraicGeometry.twistedPullback` (`AlgebraicGeometry.pullbackTensorFunctor_eq`). -/
-theorem exists_isInvertible_inverseCompIotaIso {X Y : Scheme.{u}} {V : Y.Opens} {U : X.Opens}
+theorem exists_isInvertible_inverseCompIotaIso {X Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} {U : X.Opens}
     (G : (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).FullSubcategory)
     (f : V.toScheme ≅ U.toScheme) (L : SheafOfModules.{u} V.toScheme.ringCatSheaf)
@@ -199,7 +202,7 @@ theorem exists_isInvertible_inverseCompIotaIso {X Y : Scheme.{u}} {V : Y.Opens} 
           pullbackTensorFunctor f.inv L') := by
   obtain ⟨L', hL', ⟨hfwd⟩, -⟩ := exists_isInvertible_pullbackTensorFunctor_inverse f L hL
   exact ⟨L', hL', ⟨Functor.isoWhiskerLeft G.inverse hfwd.symm ≪≫
-    Equivalence.mirrorCompIso G β (twistedPullback f.inv L')⟩⟩
+    CategoryTheory.Equivalence.mirrorCompIso G β (twistedPullback f.inv L')⟩⟩
 
 /-! ### Both overlap compatibilities for the reconstruction's own charts -/
 
@@ -233,11 +236,11 @@ Each `β i` is an existential choice, so two of them over a common open differ b
 of the chart functor; normalising that difference away is what produces the module, and it
 cannot even be stated unless the family is in hand. -/
 theorem exists_isOpenCover_schemeIso_mirrorOverlapCompatible_of_isAffineOpenCover
-    {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
-    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ (V : ι → Y.Opens)
       (G : ∀ i, (SheafOfModules.isQuasicoherent (U i).toScheme.ringCatSheaf).FullSubcategory ≌
         (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf).FullSubcategory)
@@ -248,7 +251,7 @@ theorem exists_isOpenCover_schemeIso_mirrorOverlapCompatible_of_isAffineOpenCove
       (_β : ∀ i, (G i).functor ⋙
           ObjectProperty.ι (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf) ≅
         pullbackTensorFunctor (f i).hom (L i)),
-      IsOpenCover V ∧ (∀ i, IsAffineOpen (V i)) ∧
+      IsOpenCover V ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
         (∀ i, Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
           (V i).toScheme.ringCatSheaf.property (L i)) ∧
         (∀ i j, Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫ (f i).hom ≫ (U i).ι =
@@ -289,10 +292,10 @@ theorem exists_isOpenCover_schemeIso_mirrorOverlapCompatible_of_isAffineOpenCove
   · have := hL'inv i
     have := hL'inv j
     exact homOfLE_comp_eq_of_chartIso_overlap e.inverse (f i).symm (f j).symm (L' i) (L' j)
-      (Equivalence.mirrorSquareIso e (quasicoherentRestriction (U i).ι)
+      (CategoryTheory.Equivalence.mirrorSquareIso e (quasicoherentRestriction (U i).ι)
         (quasicoherentRestriction (V i).ι) (G i) (hαG i).some)
       (hβ' i).some
-      (Equivalence.mirrorSquareIso e (quasicoherentRestriction (U j).ι)
+      (CategoryTheory.Equivalence.mirrorSquareIso e (quasicoherentRestriction (U j).ι)
         (quasicoherentRestriction (V j).ι) (G j) (hαG j).some)
       (hβ' j).some (hVaff i)
 
@@ -319,11 +322,11 @@ nothing would identify it with the choice `g` was glued from.
 
 The invertible `𝒪_Y`-module that [Stacks, Tag 0GPJ] asserts alongside `g` is *not* produced:
 gluing the per-chart invertible sheaves `L i` is a separate descent problem. -/
-theorem exists_schemeIso_of_quasicoherentEquivalence_of_isAffineOpenCover {X Y : Scheme.{u}}
+theorem exists_schemeIso_of_quasicoherentEquivalence_of_isAffineOpenCover {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
-    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ (g : Y ≅ X) (V : ι → Y.Opens)
       (G : ∀ i, (SheafOfModules.isQuasicoherent (U i).toScheme.ringCatSheaf).FullSubcategory ≌
         (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf).FullSubcategory)
@@ -334,7 +337,7 @@ theorem exists_schemeIso_of_quasicoherentEquivalence_of_isAffineOpenCover {X Y :
       (_β : ∀ i, (G i).functor ⋙
           ObjectProperty.ι (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf) ≅
         pullbackTensorFunctor (f i).hom (L i)),
-      IsOpenCover V ∧ (∀ i, IsAffineOpen (V i)) ∧
+      IsOpenCover V ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
         (∀ i, Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
           (V i).toScheme.ringCatSheaf.property (L i)) ∧
         ∀ i, (V i).ι ≫ g.hom = (f i).hom ≫ (U i).ι := by
@@ -350,15 +353,16 @@ quasi-separated schemes with equivalent categories of quasi-coherent modules are
 This is the statement above with the affine open cover of `X` deleted: `X` is covered by its own
 affine opens, `AlgebraicGeometry.iSup_affineOpens_eq_top`, and that family is indexed by
 `AlgebraicGeometry.Scheme.affineOpens`, a type in the same universe. -/
-theorem exists_schemeIso_of_quasicoherentEquivalence {X Y : Scheme.{u}} [CompactSpace X]
+theorem exists_schemeIso_of_quasicoherentEquivalence {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) :
     Nonempty (Y ≅ X) := by
   obtain ⟨g, -⟩ := exists_schemeIso_of_quasicoherentEquivalence_of_isAffineOpenCover e
-    (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (iSup_affineOpens_eq_top X)
+    (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (AlgebraicGeometry.iSup_affineOpens_eq_top X)
   exact ⟨g⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

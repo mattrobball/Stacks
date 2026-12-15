@@ -31,15 +31,17 @@ base is itself a thickening `Z ⊂ Z' = B` and `Y = Z ×_{Z'} Y'`.
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 section Chase
 
@@ -637,3 +639,4 @@ end Cartesian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

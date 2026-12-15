@@ -79,7 +79,7 @@ namespace Stacks.Intersection.ReductionToDiagonal
 /-! ### The ideal sheaf of the diagonal -/
 
 /-- The kernel of a quasi-compact morphism with reduced source is a radical ideal sheaf. -/
-theorem radical_ker_of_isReduced {X Z : Scheme.{u}} [IsReduced Z] (i : Z ⟶ X)
+theorem radical_ker_of_isReduced {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced Z] (i : Z ⟶ X)
     [QuasiCompact i] : i.ker.radical = i.ker := by
   ext U : 2
   rw [Scheme.IdealSheafData.radical_ideal, Scheme.Hom.ker_apply]
@@ -88,7 +88,7 @@ theorem radical_ker_of_isReduced {X Z : Scheme.{u}} [IsReduced Z] (i : Z ⟶ X)
 /-- **The reduced closure of the image of a generic point is the kernel.** For `i : Z ⟶ X` a
 quasi-compact morphism with `Z` integral, the reduced induced structure on the closure of
 `i(η)` is the closed subscheme cut out by the kernel of `i`. -/
-theorem integralComponentAt_image_genericPoint {X Z : Scheme.{u}} [IsIntegral Z] (i : Z ⟶ X)
+theorem integralComponentAt_image_genericPoint {X Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (i : Z ⟶ X)
     [QuasiCompact i] : integralComponentAt (i.base (genericPoint Z)) = i.ker := by
   have h := (genericPoint_spec Z).image i.continuous
   have hc : Closeds.closure ({i.base (genericPoint Z)} : Set X) = i.ker.support := by
@@ -101,7 +101,7 @@ theorem integralComponentAt_image_genericPoint {X Z : Scheme.{u}} [IsIntegral Z]
 the stalk at `Δ(z)` of the ideal sheaf of the diagonal — the reduced closure of `Δ(η)` — is the
 kernel of the local ring map of `Δ` at `z`. -/
 theorem localIdealAt_diagonal_eq_ker_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f]
-    [IsIntegral X] (z : X) :
+    [AlgebraicGeometry.IsIntegral X] (z : X) :
     AlgebraicGeometry.IdealSheafData.stalk
         (integralComponentAt ((pullback.diagonal f).base (genericPoint X)))
         ((pullback.diagonal f).base z) =
@@ -117,7 +117,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 /-- The ideal sheaf of the product of the reduced closures of two points of `X` inside
 `X ×_k X`: the sum of the inverse images of their vanishing ideal sheaves. -/
 abbrev productIdealAt (f : X ⟶ Spec (CommRingCat.of k)) (a b : X) :
-    (pullback f f : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback f f : Scheme.{u}).IdealSheafData :=
   (integralComponentAt a).comap (pullback.fst f f) ⊔
     (integralComponentAt b).comap (pullback.snd f f)
 
@@ -129,50 +129,50 @@ theorem exteriorProductIdeal_eq_productIdealAt (f : X ⟶ Spec (CommRingCat.of k
 
 /-- The reduced closure of a point of a variety is itself a variety over the base field. -/
 instance isVariety_subschemeι_integralComponentAt (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a : X) : IsVariety k ((integralComponentAt a).subschemeι ≫ f) :=
-  letI : IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
+    [AlgebraicGeometry.IsVariety k f] (a : X) : AlgebraicGeometry.IsVariety k ((integralComponentAt a).subschemeι ≫ f) :=
+  letI : AlgebraicGeometry.IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
   ⟨⟩
 
 /-- The fibre product of the reduced closures of two points of a variety over an algebraically
 closed field is a variety (Tag 05P3). -/
 instance isVariety_pullback_integralComponentAt [IsAlgClosed k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (a b : X) :
-    IsVariety k (pullback.fst ((integralComponentAt a).subschemeι ≫ f)
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (a b : X) :
+    AlgebraicGeometry.IsVariety k (pullback.fst ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f) ≫ ((integralComponentAt a).subschemeι ≫ f)) :=
-  isVariety_pullback k _ _
+  AlgebraicGeometry.isVariety_pullback k _ _
 
 /-- **The product of two closed subvarieties of a variety over an algebraically closed field is
 integral** (Tag 05P3): it is the fibre product of the two, which is again a variety. -/
 instance isIntegral_productIdealAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) : IsIntegral (productIdealAt f a b).subscheme :=
+    [AlgebraicGeometry.IsVariety k f] (a b : X) : AlgebraicGeometry.IsIntegral (productIdealAt f a b).subscheme :=
   IsIntegral.of_isIso
-    (Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
+    (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
       (integralComponentAt b)).symm.hom
 
 /-- The generic point of the product of the reduced closures of two points, as a point of
 `X ×_k X`. -/
-def productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (a b : X) :
-    (pullback f f : Scheme.{u}) :=
+def productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (a b : X) :
+    (Limits.pullback f f : Scheme.{u}) :=
   (productIdealAt f a b).subschemeι.base (genericPoint (productIdealAt f a b).subscheme)
 
 /-- The generic point of the product is the generic point of the ideal sheaf cutting it out, in
 the sense of `Stacks.Chow.genericPointOf`. -/
 theorem productPointAt_eq_genericPointOf [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) :
+    [AlgebraicGeometry.IsVariety k f] (a b : X) :
     productPointAt f a b =
       genericPointOf (productIdealAt f a b) (isIntegral_productIdealAt f a b) :=
   rfl
 
 /-- **The product of two reduced point closures is the reduced closure of its generic point.** -/
 theorem integralComponentAt_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) :
+    [AlgebraicGeometry.IsVariety k f] (a b : X) :
     integralComponentAt (productPointAt f a b) = productIdealAt f a b :=
   integralComponentAt_genericPointOf _ (isIntegral_productIdealAt f a b)
 
 /-- A flat morphism of integral schemes carries the generic point to the generic point: the
 generic point of the target has a generalization in the source above it, and the only point
 generalizing to the generic point of an integral scheme is that point. -/
-theorem genericPoint_map_of_flat {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B] (g : A ⟶ B)
+theorem genericPoint_map_of_flat {A B : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B] (g : A ⟶ B)
     [Flat g] : g.base (genericPoint A) = genericPoint B := by
   have h : genericPoint B ⤳ g.base (genericPoint A) :=
     (genericPoint_spec B).specializes (Set.mem_univ _)
@@ -182,17 +182,17 @@ theorem genericPoint_map_of_flat {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B
   simpa only [he] using hgx
 
 /-- The generic point of the product of the reduced closures of `a` and `b` projects to `a`. -/
-theorem fst_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
+theorem fst_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f]
     (a b : X) : (pullback.fst f f).base (productPointAt f a b) = a := by
-  have : IsIntegral (pullback ((integralComponentAt a).subschemeι ≫ f)
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f) : Scheme.{u}) := inferInstance
   have h := congrArg (fun q : (productIdealAt f a b).subscheme ⟶ X =>
       q.base (genericPoint (productIdealAt f a b).subscheme))
-    (Scheme.IdealSheafData.productSubschemeIso_hom_fst_subschemeι f f (integralComponentAt a)
+    (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso_hom_fst_subschemeι f f (integralComponentAt a)
       (integralComponentAt b))
   simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
   rw [genericPoint_map_of_flat
-      (Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
+      (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
         (integralComponentAt b)).hom,
     genericPoint_map_of_flat (pullback.fst ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f))] at h
@@ -202,17 +202,17 @@ theorem fst_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [
   exact h.symm.trans ha
 
 /-- The generic point of the product of the reduced closures of `a` and `b` projects to `b`. -/
-theorem snd_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
+theorem snd_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f]
     (a b : X) : (pullback.snd f f).base (productPointAt f a b) = b := by
-  have : IsIntegral (pullback ((integralComponentAt a).subschemeι ≫ f)
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f) : Scheme.{u}) := inferInstance
   have h := congrArg (fun q : (productIdealAt f a b).subscheme ⟶ X =>
       q.base (genericPoint (productIdealAt f a b).subscheme))
-    (Scheme.IdealSheafData.productSubschemeIso_hom_snd_subschemeι f f (integralComponentAt a)
+    (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso_hom_snd_subschemeι f f (integralComponentAt a)
       (integralComponentAt b))
   simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
   rw [genericPoint_map_of_flat
-      (Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
+      (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f (integralComponentAt a)
         (integralComponentAt b)).hom,
     genericPoint_map_of_flat (pullback.snd ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f))] at h
@@ -226,20 +226,20 @@ theorem snd_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k)) [
 /-- **The product of two reduced point closures has the sum of the two dimensions** (Tag 0AZM):
 it is the fibre product of the two closures, both varieties over the base field. -/
 theorem topologicalKrullDim_productIdealAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) :
+    [AlgebraicGeometry.IsVariety k f] (a b : X) :
     topologicalKrullDim (productIdealAt f a b).subscheme =
       topologicalKrullDim (integralComponentAt a).subscheme +
         topologicalKrullDim (integralComponentAt b).subscheme := by
   rw [IsHomeomorph.topologicalKrullDim_eq _
-      (Scheme.Hom.homeomorph (Scheme.IdealSheafData.productSubschemeIso f f
+      (Scheme.Hom.homeomorph (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f
         (integralComponentAt a) (integralComponentAt b)).hom).isHomeomorph,
-    topologicalKrullDim_pullback_of_isVariety k ((integralComponentAt a).subschemeι ≫ f)
+    AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety k ((integralComponentAt a).subschemeι ≫ f)
       ((integralComponentAt b).subschemeι ≫ f)]
 
 /-- **The relative dimension of the generic point of a product of two reduced point closures** is
 the sum of the relative dimensions of the two points. -/
 theorem relativeDimension_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) :
+    [AlgebraicGeometry.IsVariety k f] (a b : X) :
     relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f f ≫ f)
         (productPointAt f a b) =
       relativeDimension (fieldChowSituation k).dimensionFunction f a +
@@ -253,11 +253,11 @@ theorem relativeDimension_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRi
     rw [show ((integralComponentAt b).support : Set X) = closure ({b} : Set X) from
       coe_support_integralComponentAt b, topologicalKrullDim_closure_singleton_eq k f b]
   have hvv : topologicalKrullDim ((productIdealAt f a b).support :
-        Set (pullback f f : Scheme.{u})) =
+        Set (Limits.pullback f f : Scheme.{u})) =
       (relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f f ≫ f)
         (productPointAt f a b)).toNat := by
-    rw [show ((productIdealAt f a b).support : Set (pullback f f : Scheme.{u})) =
-          closure ({productPointAt f a b} : Set (pullback f f : Scheme.{u})) from
+    rw [show ((productIdealAt f a b).support : Set (Limits.pullback f f : Scheme.{u})) =
+          closure ({productPointAt f a b} : Set (Limits.pullback f f : Scheme.{u})) from
         support_eq_closure_genericPointOf _ (isIntegral_productIdealAt f a b),
       topologicalKrullDim_closure_singleton_eq k (pullback.fst f f ≫ f) (productPointAt f a b)]
   have hkey := topologicalKrullDim_productIdealAt f a b
@@ -277,7 +277,7 @@ theorem relativeDimension_productPointAt [IsAlgClosed k] (f : X ⟶ Spec (CommRi
 /-- The delta-dimension of the product of two reduced point closures is the sum of the two
 relative dimensions. -/
 theorem schemeDeltaDimension_productIdealAt [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) :
+    [AlgebraicGeometry.IsVariety k f] (a b : X) :
     schemeDeltaDimension (fieldChowSituation k)
         ((productIdealAt f a b).subschemeι ≫ (pullback.fst f f ≫ f)) =
       ((relativeDimension (fieldChowSituation k).dimensionFunction f a +
@@ -293,7 +293,7 @@ theorem schemeDeltaDimension_productIdealAt [IsAlgClosed k] (f : X ⟶ Spec (Com
 is the coefficient at that point of the fundamental cycle of the product. -/
 theorem exteriorProductWeight_eq_cycleAssociatedToClosedSubscheme
     (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] (a b : X)
-    (z : (pullback f f : Scheme.{u})) (j : ℤ) :
+    (z : (Limits.pullback f f : Scheme.{u})) (j : ℤ) :
     exteriorProductWeight (fieldChowSituation k) f f j a b z =
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (pullback.fst f f ≫ f)
         (productIdealAt f a b).subschemeι j).val z :=
@@ -304,7 +304,7 @@ Over an algebraically closed field the product of two closed subvarieties is aga
 subvariety, so its fundamental cycle in the expected dimension is the prime cycle of its generic
 point with coefficient one (Tag 02QU). -/
 theorem exteriorProductWeight_productPointAt [IsAlgClosed k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (a b : X) :
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (a b : X) :
     exteriorProductWeight (fieldChowSituation k) f f
         (relativeDimension (fieldChowSituation k).dimensionFunction f a +
           relativeDimension (fieldChowSituation k).dimensionFunction f b) a b
@@ -316,8 +316,8 @@ theorem exteriorProductWeight_productPointAt [IsAlgClosed k]
 
 /-- **Away from its generic point the product of two reduced point closures has no weight.** -/
 theorem exteriorProductWeight_eq_zero_of_ne [IsAlgClosed k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (a b : X) (j : ℤ)
-    {z : (pullback f f : Scheme.{u})} (hz : z ≠ productPointAt f a b) :
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (a b : X) (j : ℤ)
+    {z : (Limits.pullback f f : Scheme.{u})} (hz : z ≠ productPointAt f a b) :
     exteriorProductWeight (fieldChowSituation k) f f j a b z = 0 := by
   rw [exteriorProductWeight_eq_cycleAssociatedToClosedSubscheme]
   exact cycleAssociatedToClosedSubscheme_integral_apply_of_ne (fieldChowSituation k)

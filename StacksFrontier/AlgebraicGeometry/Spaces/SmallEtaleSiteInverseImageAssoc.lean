@@ -54,15 +54,17 @@ inverse images is the pentagon for the direct images read through conjugation, w
 * [Stacks Project, Tag 0736](https://stacks.math.columbia.edu/tag/0736)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {T X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The associativity pentagon for the direct-image comparison of Stacks 03LU**, as an
@@ -74,12 +76,12 @@ the same way that statement is:  by instantiating the conjugated cocycle law
 theorem ringedDirectImageComp_assoc_iso (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     isoWhiskerLeft (ringedDirectImage f) (ringedDirectImageComp g h) ≪≫
         ringedDirectImageComp f (g ≫ h) =
-      (associator (ringedDirectImage f) (ringedDirectImage g) (ringedDirectImage h)).symm ≪≫
+      (Functor.associator (ringedDirectImage f) (ringedDirectImage g) (ringedDirectImage h)).symm ≪≫
         isoWhiskerRight (ringedDirectImageComp f g) (ringedDirectImage h) ≪≫
         ringedDirectImageComp (f ≫ g) h := by
   rw [ringedDirectImageComp_def f g, ringedDirectImageComp_def (f ≫ g) h,
     ringedDirectImageComp_def g h, ringedDirectImageComp_def f (g ≫ h)]
-  exact compConj_cocycle' (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso h)
+  exact CategoryTheory.Functor.compConj_cocycle' (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso h)
     (ringedDirectImageIso (f ≫ g)) (ringedDirectImageIso (g ≫ h))
     (ringedDirectImageIso (f ≫ g ≫ h)) (pushforwardModulesCompAt B S hS f g)
     (pushforwardModulesCompAt B S hS g h) (pushforwardModulesCompAt B S hS (f ≫ g) h)
@@ -102,7 +104,7 @@ algebraic spaces the two ways of comparing the threefold composite inverse image
 inverse image along the threefold composite agree. -/
 theorem siteInverseImageComp_assoc (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     (isoWhiskerRight (siteInverseImageComp g h).symm (siteInverseImage f)).symm ≪≫
-        associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
+        Functor.associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
         isoWhiskerLeft (siteInverseImage h) (siteInverseImageComp f g).symm ≪≫
         (siteInverseImageComp (f ≫ g) h).symm =
       (siteInverseImageComp f (g ≫ h)).symm := by
@@ -129,7 +131,7 @@ theorem siteInverseImageComp'_assoc (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
     (gh : X ⟶ Z) (hgh : gh = g ≫ h) (fg : T ⟶ Y) (hfg : fg = f ≫ g)
     (fgh : T ⟶ Z) (e₁ : fgh = fg ≫ h) (e₂ : fgh = f ≫ gh) :
     (isoWhiskerRight (siteInverseImageComp' g h gh hgh).symm (siteInverseImage f)).symm ≪≫
-        associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
+        Functor.associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
         isoWhiskerLeft (siteInverseImage h) (siteInverseImageComp' f g fg hfg).symm ≪≫
         (siteInverseImageComp' fg h fgh e₁).symm =
       (siteInverseImageComp' f gh fgh e₂).symm := by
@@ -145,3 +147,4 @@ theorem siteInverseImageComp'_assoc (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

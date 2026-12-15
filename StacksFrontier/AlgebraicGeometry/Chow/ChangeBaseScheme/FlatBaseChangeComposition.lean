@@ -133,7 +133,7 @@ first projection of the chosen fibre product, compatibly with the second project
 private theorem exists_iso_pullback_snd_comp_isoPullback (B : FlatBaseChangeSituation.{u})
     {X Y W : Scheme.{u}} (f : X ⟶ B.base.S) {p : Y ⟶ X} {q : Y ⟶ B.baseChange.S}
     (sq : IsPullback p q f B.g) (ι : W ⟶ X) [IsClosedImmersion ι] :
-    ∃ e : (pullback ι p : Scheme.{u}) ≅ (pullback ι (pullback.fst f B.g) : Scheme.{u}),
+    ∃ e : (Limits.pullback ι p : Scheme.{u}) ≅ (Limits.pullback ι (pullback.fst f B.g) : Scheme.{u}),
       e.hom ≫ pullback.snd ι (pullback.fst f B.g) = pullback.snd ι p ≫ sq.isoPullback.hom :=
   ⟨asIso (pullback.map ι p ι (pullback.fst f B.g) (𝟙 W) sq.isoPullback.hom (𝟙 X)
       ((Category.comp_id ι).trans (Category.id_comp ι).symm)

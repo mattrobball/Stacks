@@ -40,7 +40,7 @@ corresponds, along the comparison `ℙⁿ_R ≅ Proj R[T₀, …, Tₙ]`, to the
 `ℙⁿ_R`. -/
 theorem polynomialComparison_inv_over (n : ℕ) :
     (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison R n).iso.inv ≫
-        (projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
+        (AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
       projSpaceToSpec R (n + 1) := by
   have h := (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison R n).toBase
   rw [← Iso.eq_inv_comp] at h
@@ -63,9 +63,9 @@ theorem polynomialComparison_inv_over (n : ℕ) :
 projective space of positive dimension over `R`**, over `Spec R`. A generating family can be
 padded by zeros, so the dimension can be taken positive. -/
 theorem exists_isClosedImmersion_projectiveSpaceOver_succ (K : Ideal R) (hK : K.FG) :
-    ∃ (m : ℕ) (i : blowUpSpec K ⟶ projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R))),
+    ∃ (m : ℕ) (i : blowUpSpec K ⟶ AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R))),
       IsClosedImmersion i ∧
-        i ≫ (projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
+        i ≫ (AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
           toSpec K := by
   obtain ⟨k, y, hy⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hK
   let x : Fin (k + 2) → R := Fin.cons 0 (Fin.cons 0 y)
@@ -80,7 +80,7 @@ theorem exists_isClosedImmersion_projectiveSpaceOver_succ (K : Ideal R) (hK : K.
 
 /-- **The affine blowup of `Spec R` in a finitely generated ideal is H-projective.** -/
 theorem isProjectiveMorphism_toSpec (K : Ideal R) (hK : K.FG) :
-    IsProjectiveMorphism (toSpec K) := by
+    AlgebraicGeometry.IsProjectiveMorphism (toSpec K) := by
   obtain ⟨m, i, hi, hw⟩ := exists_isClosedImmersion_projectiveSpaceOver_succ K hK
   exact ⟨m + 1, i, hi, hw⟩
 
@@ -90,9 +90,9 @@ theorem exists_isClosedImmersion_projectiveSpaceOver_succ_blowUpToBase (K : Idea
     (hK : K.FG) :
     ∃ (m : ℕ) (i : AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom K)) ⟶
-        projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R))),
+        AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R))),
       IsClosedImmersion i ∧
-        i ≫ (projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
+        i ≫ (AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
           AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
             (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom K)) := by
   obtain ⟨e⟩ := nonempty_over_iso_blowUpToBase R K
@@ -105,10 +105,10 @@ theorem exists_isClosedImmersion_projectiveSpaceOver_succ_blowUpToBase (K : Idea
 /-- **The blowup of `Spec R` in the ideal sheaf of a finitely generated ideal is H-projective.**
 The two blowups agree over `Spec R` (`Stacks.Blowup.nonempty_over_iso_blowUpToBase`). -/
 theorem isProjectiveMorphism_blowUpToBase_ofIdealTop (K : Ideal R) (hK : K.FG) :
-    IsProjectiveMorphism (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
+    AlgebraicGeometry.IsProjectiveMorphism (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom K))) := by
   obtain ⟨e⟩ := nonempty_over_iso_blowUpToBase R K
-  exact IsProjectiveMorphism.of_iso ((Over.forget _).mapIso e) (Iso.refl _)
+  exact AlgebraicGeometry.IsProjectiveMorphism.of_iso ((Over.forget _).mapIso e) (Iso.refl _)
     (by simpa using Over.w e.hom) (isProjectiveMorphism_toSpec K hK)
 
 end Stacks.Blowup

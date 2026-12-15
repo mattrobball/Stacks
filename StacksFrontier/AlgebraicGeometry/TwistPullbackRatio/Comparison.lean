@@ -140,7 +140,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
 
 /-- The `i`-th homogeneous coordinate `Tᵢ`, as a global section of `𝒪(1)` on `ℙⁿ_ℤ`. -/
 def coordGlobalSection (n : ℕ) (i : Fin (n + 1)) : Γ(twistingSheafAtUniverse.{u} n, ⊤) :=
-  degreeSection (coordGrading.{u} n) 1 ⟨MvPolynomial.X i, X_mem_coordGrading_one i⟩
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (coordGrading.{u} n) 1 ⟨MvPolynomial.X i, X_mem_coordGrading_one i⟩
 
 /-- **Every twist is invertible at every point of `ℙⁿ_ℤ`**: the homogeneous coordinate ring is
 generated in degree one, so the open `W₁` of [Stacks, Tag 01MU] is everything. -/
@@ -157,7 +157,7 @@ theorem whereInvertible_coordGrading_eq_top (n : ℕ) :
 at `d = n = 1`, available over all of `ℙⁿ_ℤ` because the coordinate ring is generated in degree
 one. -/
 theorem mem_nonvanishingLocus_coordGlobalSection {n : ℕ} (i : Fin (n + 1))
-    {y : projectiveSpaceAtUniverse.{u} n}
+    {y : AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n}
     (hy : y ∈ AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) :
     y ∈ Stacks.Ample.nonvanishingLocus (twistingSheafAtUniverse.{u} n)
       (coordGlobalSection.{u} n i) :=
@@ -171,17 +171,17 @@ theorem mem_nonvanishingLocus_coordGlobalSection {n : ℕ} (i : Fin (n + 1))
 space. This is the absolute companion of
 `Stacks.TwistInvertibleOverBase.isInvertibleModule_pullback_projectiveSpaceTwistingSheaf`. -/
 instance isInvertibleModule_pullback_twistingSheafAtUniverse {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     Stacks.Ample.IsInvertibleModule X
       ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n)) :=
   Stacks.InvertiblePullback.isInvertibleModule_pullback g (twistingSheafAtUniverse.{u} n)
 
 /-- The pullback along `g : X ⟶ ℙⁿ_ℤ` of the `i`-th homogeneous coordinate, a global section of
 `g ^* 𝒪(1)`. -/
-def pullbackCoordSection {X : Scheme.{u}} {n : ℕ} (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+def pullbackCoordSection {X : Scheme.{u}} {n : ℕ} (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (i : Fin (n + 1)) :
     Γ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n), ⊤) :=
-  pullbackGlobalSections g (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i)
+  AlgebraicGeometry.pullbackGlobalSections g (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i)
 
 /-- **The pullback of a global section does not vanish where the section does not vanish.** This
 is [Stacks, Tag 0H78] with the pullback written at the `AlgebraicGeometry.Scheme.Modules`
@@ -190,8 +190,8 @@ theorem mem_nonvanishingLocus_pullbackGlobalSections {X Y : Scheme.{u}} (f : X �
     (M : Y.Modules) (s : Γ(M, ⊤)) {x : X}
     (hx : f.base x ∈ Stacks.Ample.nonvanishingLocus M s) :
     x ∈ Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback f).obj M)
-      (pullbackGlobalSections f M s) := by
-  have hsec : pullbackGlobalSections f M s =
+      (AlgebraicGeometry.pullbackGlobalSections f M s) := by
+  have hsec : AlgebraicGeometry.pullbackGlobalSections f M s =
       Stacks.NonvanishingPullback.pullbackGlobalSection f M s := by
     change ((Scheme.Modules.pullback f).obj M).presheaf.map
         (eqToHom (show f ⁻¹ᵁ (⊤ : Y.Opens) = ⊤ from rfl)).op
@@ -205,7 +205,7 @@ theorem mem_nonvanishingLocus_pullbackGlobalSections {X Y : Scheme.{u}} (f : X �
 image misses no `Tᵢ`. -/
 theorem nvCover_le_preimage_basicOpen {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     nvCover s i ≤
@@ -227,7 +227,7 @@ frame of `𝒪(1)`, and the nonvanishing locus of a pulled-back section is the p
 nonvanishing locus. -/
 theorem nvCover_le_nonvanishingOpen_pullbackCoordSection {X : Scheme.{u}} {n : ℕ}
     {M : X.Modules} [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     nvCover s i ≤ nvOpen ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n))
@@ -351,7 +351,7 @@ theorem pullbackSectionOn_res {T T' : Y.Opens} (h : T' ≤ T) (t : Γ(F, T)) :
 
 /-- Pulling back a *global* section is `AlgebraicGeometry.pullbackGlobalSections`. -/
 theorem pullbackSectionOn_top (t : Γ(F, ⊤)) :
-    pullbackSectionOn f F ⊤ t = pullbackGlobalSections f F t := by
+    pullbackSectionOn f F ⊤ t = AlgebraicGeometry.pullbackGlobalSections f F t := by
   refine Eq.symm ?_
   change ((Scheme.Modules.pullback f).obj F).presheaf.map
       (eqToHom (show f ⁻¹ᵁ (⊤ : Y.Opens) = ⊤ from rfl)).op (pullbackSectionOn f F ⊤ t) = _
@@ -361,7 +361,7 @@ theorem pullbackSectionOn_top (t : Γ(F, ⊤)) :
 theorem pullbackGlobalSections_res (T' : Y.Opens) (t : Γ(F, ⊤)) :
     pullbackSectionOn f F T' (F.presheaf.map (homOfLE (le_top : T' ≤ ⊤)).op t) =
       ((Scheme.Modules.pullback f).obj F).presheaf.map
-        (homOfLE (le_top : f ⁻¹ᵁ T' ≤ ⊤)).op (pullbackGlobalSections f F t) := by
+        (homOfLE (le_top : f ⁻¹ᵁ T' ≤ ⊤)).op (AlgebraicGeometry.pullbackGlobalSections f F t) := by
   rw [← pullbackSectionOn_top]
   exact pullbackSectionOn_res f F le_top t
 
@@ -455,7 +455,7 @@ morphism of the ratio family out of `sᵢ`, whose `i`-th member is `1`, so the c
 homomorphism sends `Tⱼ/Tᵢ` to `sⱼ/sᵢ`. -/
 theorem appLE_coordFrac_chart {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     g.appLE (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
@@ -506,7 +506,7 @@ pullback--pushforward adjunction, with the resulting scalar computed by
 `Stacks.TwistPullbackPinned.appLE_coordFrac_chart`. -/
 theorem resT_pullbackCoordSection {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     resT (nvCover s i) (pullbackCoordSection.{u} g j) =
@@ -565,7 +565,7 @@ end Div
 section Comparison
 
 variable {X : Scheme.{u}} {n : ℕ} {M : X.Modules} [Stacks.Ample.IsInvertibleModule X M]
-  (s : Fin (n + 1) → Γ(M, ⊤)) (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+  (s : Fin (n + 1) → Γ(M, ⊤)) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
 
 /-- **The chart component of the comparison.** Over an open inside `X_{sᵢ}` every section of
 `g ^* 𝒪(1)` is a unique multiple of `g ^* Tᵢ`, and the comparison sends it to the same multiple
@@ -739,7 +739,7 @@ theorem exists_hom_pullback_twistingSheafAtUniverse_of_generatesStalks
     (hpin : ∀ i, (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     ∃ α : (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n) ⟶ M,
-      ∀ i, α.app ⊤ (pullbackGlobalSections g (twistingSheafAtUniverse.{u} n)
+      ∀ i, α.app ⊤ (AlgebraicGeometry.pullbackGlobalSections g (twistingSheafAtUniverse.{u} n)
         (coordGlobalSection.{u} n i)) = s i :=
   exists_hom_pullback_twistingSheafAtUniverse s g
     (isOpenCover_nvCover_of_generatesStalks s hs) hpin

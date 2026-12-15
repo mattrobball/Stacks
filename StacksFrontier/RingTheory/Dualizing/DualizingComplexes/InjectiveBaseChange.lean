@@ -55,11 +55,13 @@ statement is universe-polymorphic in all three.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped DirectSum TensorProduct
 
 /-- **A Noetherian local ring is no larger than its residue field.** The ring injects into the
@@ -584,3 +586,4 @@ public theorem tensorProduct_injective_of_flat_of_map_comap_eq
   exact (hprime q).trans (IsLocalization.AtPrime.map_eq_maximalIdeal q _)
 
 end Module
+end Stacks

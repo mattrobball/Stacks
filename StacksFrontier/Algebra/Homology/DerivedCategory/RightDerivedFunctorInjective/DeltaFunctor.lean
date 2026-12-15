@@ -56,13 +56,15 @@ that right derived functors move cohomology to the right ([Stacks, Tag 05TC]).
 * [Stacks, Tag 05TC]
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ w₁ w₂ u₁ u₂ u₃
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -444,7 +446,7 @@ set_option maxHeartbeats 1600000 in
 -- The two `δ`-functor structures compared here are stated with different, definitionally equal,
 -- spellings of the functors `R ⁱ F`: `H ⁱ ∘ RF ∘ (·[0])` on this side and `G ⋙ H⁰.shift i` in
 -- [Stacks, Tag 05SR], and the shift sequence of `H ⁰` has to be unfolded to identify them.
-open ShortComplex Pretriangulated in
+open _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.Pretriangulated in
 /-- **The higher right derived functors form a universal `δ`-functor: the enough-injectives
 case** of [Stacks, Tag 05TE]. The tag itself, which assumes only that `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` is
 everywhere defined, is
@@ -470,28 +472,28 @@ public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
     (h : DeltaFunctorStructure C (DerivedCategory.Plus D)
       (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus))
     (δ : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
-      (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁)
+      ((rightDerivedPlus F i)).obj S.X₃ ⟶ ((rightDerivedPlus F (i + 1))).obj S.X₁)
     (hδ : ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ), δ hS i =
       (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
         (Triangle.mk
           ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.f)
           ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.g)
           (h.δ hS)) i (i + 1) rfl) :
-    ((∀ i : ℕ, (F.rightDerivedPlus i).Additive) ∧
-      (∀ {S : ShortComplex C}, S.ShortExact → Mono ((F.rightDerivedPlus 0).map S.f)) ∧
+    ((∀ i : ℕ, ((rightDerivedPlus F i)).Additive) ∧
+      (∀ {S : ShortComplex C}, S.ShortExact → Mono (((rightDerivedPlus F 0)).map S.f)) ∧
       (∀ {S : ShortComplex C} (_ : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.f ≫ (F.rightDerivedPlus i).map S.g = 0,
+        ∃ hz : ((rightDerivedPlus F i)).map S.f ≫ ((rightDerivedPlus F i)).map S.g = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.g ≫ δ hS i = 0,
+        ∃ hz : ((rightDerivedPlus F i)).map S.g ≫ δ hS i = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : δ hS i ≫ (F.rightDerivedPlus (i + 1)).map S.f = 0,
+        ∃ hz : δ hS i ≫ ((rightDerivedPlus F (i + 1))).map S.f = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') (i : ℕ),
-        (F.rightDerivedPlus i).map φ.τ₃ ≫ δ hS' i =
-          δ hS i ≫ (F.rightDerivedPlus (i + 1)).map φ.τ₁)) ∧
-    ((∀ A : C, ∃ (I : C) (u : A ⟶ I), Mono u ∧ F.rightAcyclic I) →
+        ((rightDerivedPlus F i)).map φ.τ₃ ≫ δ hS' i =
+          δ hS i ≫ ((rightDerivedPlus F (i + 1))).map φ.τ₁)) ∧
+    ((∀ A : C, ∃ (I : C) (u : A ⟶ I), Mono u ∧ (rightAcyclic F I)) →
       ∀ (G : ℕ → C ⥤ D) (_ : ∀ i, (G i).Additive)
         (δG : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
           (G i).obj S.X₃ ⟶ (G (i + 1)).obj S.X₁),
@@ -504,8 +506,8 @@ public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
           ∃ hz : δG hS i ≫ (G (i + 1)).map S.f = 0, (ShortComplex.mk _ _ hz).Exact) →
         (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S')
           (i : ℕ), (G i).map φ.τ₃ ≫ δG hS' i = δG hS i ≫ (G (i + 1)).map φ.τ₁) →
-        ∀ t₀ : F.rightDerivedPlus 0 ⟶ G 0,
-          ∃! t : ∀ i : ℕ, F.rightDerivedPlus i ⟶ G i,
+        ∀ t₀ : (rightDerivedPlus F 0) ⟶ G 0,
+          ∃! t : ∀ i : ℕ, (rightDerivedPlus F i) ⟶ G i,
             t 0 = t₀ ∧ ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
               (t i).app S.X₃ ≫ δG hS i = δ hS i ≫ (t (i + 1)).app S.X₁) := by
   -- Part (1): the `δ`-functor structure, [Stacks, Tag 05SR] applied to `H ⁰`.
@@ -520,7 +522,7 @@ public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
   -- Part (2): universality, by Grothendieck's criterion.
   intro heff Gf Gadd δG _ _ Gexl Gexr Gnat t₀
   let E : DeltaFunctor C D :=
-    { obj := fun i => F.rightDerivedPlus i
+    { obj := fun i => (rightDerivedPlus F i)
       additive := hadd
       δ := fun hS i => δ hS i
       exact_δ_left := fun hS i => hexl hS i
@@ -539,7 +541,7 @@ public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
   have h015C := (rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F (Mo A)).1.mp (hacyc A)
   exact (h015C.2 ((n : ℤ) + 1) (by positivity)).eq_zero_of_tgt _
 
-open ShortComplex Pretriangulated in
+open _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.Pretriangulated in
 /-- **The `δ`-functor attached to a `δ`-functor into `D⁺(ℬ)`, and its universality**: the common
 core of [Stacks, Tag 05TE] for any right derived functor. Let `G : 𝒜 ⥤ D⁺(ℬ)` carry a `δ`-functor
 structure `h` with `H ⁻¹(G(A)) = 0` for every `A`, and let `δ` be the connecting morphism
@@ -624,7 +626,7 @@ end CategoryTheory.Functor
 
 namespace StacksDraft.RightDerivedMovesRight
 
-open CategoryTheory Limits CochainComplex
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex
 
 universe v u v' u'
 
@@ -638,7 +640,7 @@ taken at one index `s₀`; but for every index `t` and every morphism `v : s₀ 
 turns the retraction at `s₀` into one at `t`. -/
 private lemma exists_retraction_of_isRightDerivedValueAt (G : C ⥤ H) (W : MorphismProperty C)
     (X : C) (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ G))
-    (hc : G.IsRightDerivedValueAt W X c) :
+    (hc : (Functor.IsRightDerivedValueAt G W X c)) :
     ∃ (s₀ : W.Under ⊤ X) (r : c.pt ⟶ G.obj s₀.right),
       ∀ (t : W.Under ⊤ X) (v : s₀ ⟶ t), (r ≫ G.map v.right) ≫ c.ι.app t = 𝟙 c.pt := by
   obtain ⟨s₀, r, hr, -⟩ := hc
@@ -726,9 +728,9 @@ private lemma isGE_of_isRightDerivedValueAt (K : CochainComplex A ℤ) (a : ℤ)
         ⊤ ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       Under.forget ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh))
-    (hc : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsRightDerivedValueAt
+    (hc : (Functor.IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c)
+      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c))
     (hK : K.IsGE a) : c.pt.IsGE a := by
   obtain ⟨s₀, r, hret⟩ := exists_retraction_of_isRightDerivedValueAt _ _ _ c hc
   have hL₀ : CochainComplex.IsGE (s₀.right.as) a :=
@@ -802,7 +804,7 @@ compatibility at that single square already forces `ψ = r ≫ G(g) ≫ c.ι.app
 private lemma eq_of_comp_ι_app_eq (G : C ⥤ H) (W : MorphismProperty C)
     [W.HasLeftCalculusOfFractions] {X Y : C} (f : X ⟶ Y)
     {d : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ G)}
-    (hd : G.IsRightDerivedValueAt W X d)
+    (hd : (Functor.IsRightDerivedValueAt G W X d))
     {c : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ G)}
     (ψ₁ ψ₂ : d.pt ⟶ c.pt)
     (h₁ : ∀ (s : W.Under ⊤ X) (t : W.Under ⊤ Y) (g : s.right ⟶ t.right),
@@ -858,17 +860,17 @@ private lemma exists_map_and_isIso_homologyFunctor_map (K : CochainComplex A ℤ
         ⊤ ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       Under.forget ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh))
-    (hc : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsRightDerivedValueAt
+    (hc : (Functor.IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c)
+      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c))
     (d : Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) ⋙
         Under.forget ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) ⋙
         F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh))
-    (hd : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsRightDerivedValueAt
+    (hd : (Functor.IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-        ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) d) :
+        ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) d)) :
     ∃ φ : d.pt ⟶ c.pt,
       (∀ ψ : d.pt ⟶ c.pt,
         (∀ (s : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤
@@ -882,7 +884,7 @@ private lemma exists_map_and_isIso_homologyFunctor_map (K : CochainComplex A ℤ
               (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).map g ≫
                 c.ι.app t) ↔ ψ = φ) ∧
       ∀ i ≤ a, IsIso ((DerivedCategory.homologyFunctor B i).map φ) := by
-  have hW : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).IsSaturated :=
+  have hW : (MorphismProperty.IsSaturated (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :=
     (HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Q).2.1.1
   have hcompat :
@@ -920,8 +922,9 @@ end PartTwo
 end StacksDraft.RightDerivedMovesRight
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
-open CochainComplex
+open _root_.CochainComplex
 
 /-- **Right derived functors move to the right**, [StackProject 05TC].
 Let `F : A ⥤ B` be an additive functor between abelian categories, let `K` be a cochain complex
@@ -945,18 +948,18 @@ public theorem isGE_and_isIso_homologyFunctor_map_of_isRightDerivedValueAt
         ⊤ ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       Under.forget ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
       F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh))
-    (hc : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsRightDerivedValueAt
+    (hc : (IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c) :
+      ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) c)) :
     (K.IsGE a → c.pt.IsGE a) ∧
     ∀ (d : Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) ⋙
         Under.forget ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) ⋙
         F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)),
-      (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsRightDerivedValueAt
+      (IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-        ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) d →
+        ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K.truncLE a)) d) →
       ∃ φ : d.pt ⟶ c.pt,
         (∀ ψ : d.pt ⟶ c.pt,
           (∀ (s : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤
@@ -977,3 +980,4 @@ public theorem isGE_and_isIso_homologyFunctor_map_of_isRightDerivedValueAt
 end CategoryTheory.Functor
 
 end
+end Stacks

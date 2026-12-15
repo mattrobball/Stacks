@@ -20,6 +20,7 @@ The statement needs `ModuleCat.Algebra` to be open as a scope, so it is not an i
 * `CochainComplex.HomComplex.Cochain.isScalarTower`: `IsScalarTower A B (Cochain P F n)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -27,6 +28,7 @@ open CategoryTheory
 open scoped ModuleCat.Algebra
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 /-- Cochains between two complexes of `B`-modules form a scalar tower over a base ring `A` of
 `B`: the `A`-action is the `B`-action restricted along `algebraMap A B`. -/
@@ -34,9 +36,10 @@ public theorem Cochain.isScalarTower
     {A : Type*} {B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (P F : CochainComplex (ModuleCat B) ℤ) (n : ℤ) :
     IsScalarTower A B (CochainComplex.HomComplex.Cochain P F n) where
-  smul_assoc a b z := Cochain.ext _ _ fun p q hpq ↦
+  smul_assoc a b z := _root_.CochainComplex.HomComplex.Cochain.ext _ _ fun p q hpq ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ smul_assoc a b ((z.v p q hpq).hom x))
 
 end CochainComplex.HomComplex
 
 end
+end Stacks

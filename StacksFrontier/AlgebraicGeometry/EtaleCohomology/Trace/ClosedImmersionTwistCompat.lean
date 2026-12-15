@@ -394,7 +394,7 @@ variable {k : Type u} [Field k] [Fintype k] {Z Y : Over (Spec (.of k))} (i : Z �
 lemma geometricFrobenius_left_comp (i : Z ⟶ Y) :
     (geometricFrobenius Z p q hcard).left ≫ i.left =
       i.left ≫ (geometricFrobenius Y p q hcard).left :=
-  absoluteFrobeniusPow_naturality i.left p _ _ q
+  AlgebraicGeometry.absoluteFrobeniusPow_naturality i.left p _ _ q
 
 private lemma frobeniusPushChase {D : Type*} [Category* D] {A B C F G : D} {l : A ⟶ B}
     {h : B ⟶ C} {f₁ : C ⟶ B} {f₂ : B ⟶ F} {FV : B ⟶ B} {FW : F ⟶ F} {f₃ : A ⟶ G} {gi : G ⟶ F}
@@ -465,10 +465,10 @@ theorem geometricFrobeniusPushforwardIso_hom_app_directImage (M : EtaleModules.{
   have hγZ := geometricFrobeniusEtaleSiteIso_hom_app_left_fst Z p q hcard
     ((smallEtaleBaseChange i.left).obj W.unop)
   have hγY := geometricFrobeniusEtaleSiteIso_hom_app_left_fst Y p q hcard W.unop
-  have hnat := absoluteFrobeniusPow_naturality (pullback.fst W.unop.hom i.left) p
-    (isInCharacteristic_of_hom ((smallEtaleBaseChange i.left).obj W.unop).hom p
+  have hnat := AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst W.unop.hom i.left) p
+    (AlgebraicGeometry.isInCharacteristic_of_hom ((smallEtaleBaseChange i.left).obj W.unop).hom p
       (Stacks.Frobenius.isInCharacteristic_of_over Z))
-    (isInCharacteristic_of_hom W.unop.hom p (Stacks.Frobenius.isInCharacteristic_of_over Y)) q
+    (AlgebraicGeometry.isInCharacteristic_of_hom W.unop.hom p (Stacks.Frobenius.isInCharacteristic_of_over Y)) q
   have hL := frobeniusPushChase hγZ hnat hmap hγY hinv
   have hR := (compChase
       (smallEtaleBaseChangeComp'_fst_fst (geometricFrobenius Z p q hcard).left i.left

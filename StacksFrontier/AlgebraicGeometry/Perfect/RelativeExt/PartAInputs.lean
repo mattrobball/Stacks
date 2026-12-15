@@ -32,7 +32,7 @@ and the vanishing of the stalks of `𝒢` off `Z` in the form used by the restri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -46,7 +46,7 @@ attribute [local instance] HasDerivedCategory.standard hasSheafifyOpensSpace
 coherent. -/
 def IsBoundedAboveCoherent {X : Scheme.{u}} (E : DStd X) : Prop :=
   @DerivedCategoryB.derivedCategoryBMinus _ _ _ (HasDerivedCategory.standard _)
-    (fun F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace) => F.IsCoherent) E
+    (fun F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace) => (Root.SheafOfModules.IsCoherent F)) E
 
 /-- **A module has vanishing stalks off a closed subset containing its support.** -/
 theorem isZero_stalk_of_supp_subset {X : Scheme.{u}}
@@ -68,7 +68,7 @@ theorem flatProperSupportComplex_restrictComplex {X S : Scheme.{u}} (f : X ⟶ S
     [LocallyOfFiniteType f] [IsLocallyNoetherian X] (V : X.Opens)
     (G : CochainComplex (TModules X.toRingedSpace) ℤ)
     (hG : Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex f G) (Z : Closeds X)
-    (hZ : IsProperOver f Z) (hsub : ∀ i : ℤ, SheafOfModules.supp (G.X i) ⊆ (Z : Set X))
+    (hZ : AlgebraicGeometry.IsProperOver f Z) (hsub : ∀ i : ℤ, SheafOfModules.supp (G.X i) ⊆ (Z : Set X))
     (hZV : (Z : Set X) ⊆ V) :
     Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex (V.ι ≫ f)
       (restrictComplex V.ι G) := by
@@ -106,13 +106,13 @@ def restrictDerivedHomologyIso {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion
 /-- **The restriction of an object of `D^-_{Coh}(𝒪_X)` to a Noetherian open is pseudo-coherent**
 and has quasi-coherent cohomology ([Stacks, Tag 08E8]). -/
 theorem isPseudoCoherent_restrictDerived {X : Scheme.{u}} [IsLocallyNoetherian X] (V : X.Opens)
-    [IsNoetherian V] (E : DStd X) (hE : IsBoundedAboveCoherent E) :
-    RingedSpace.IsPseudoCoherent (X := (V : Scheme.{u}).toRingedSpace)
+    [AlgebraicGeometry.IsNoetherian V] (E : DStd X) (hE : IsBoundedAboveCoherent E) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (V : Scheme.{u}).toRingedSpace)
         ((restrictDerived V.ι).obj E) ∧
       ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj
         ((restrictDerived V.ι).obj E)).IsQuasicoherent := by
-  have hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj
-      ((restrictDerived V.ι).obj E)).IsCoherent := fun i =>
+  have hcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor _ i).obj
+      ((restrictDerived V.ι).obj E))) := fun i =>
     Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_of_iso
       (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app _) ≪≫
         (restrictDerivedHomologyIso V.ι E i).symm)
@@ -123,7 +123,7 @@ theorem isPseudoCoherent_restrictDerived {X : Scheme.{u}} [IsLocallyNoetherian X
       (hcoh i)).1
   refine ⟨?_, hqc⟩
   obtain ⟨n₀, hn₀⟩ := hE.1
-  exact (isPseudoCoherent_iff_boundedAbove_coherent_homology (V : Scheme.{u})
+  exact (AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology (V : Scheme.{u})
     ⟨(restrictDerived V.ι).obj E, hqc⟩).2
       ⟨⟨n₀, fun n hn => (@Functor.map_isZero _ _ _ _ _ _ (modulePullback V.ι.toLRSHom.toShHom)
         (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _ _ (modulePullback_additive _)) _
@@ -133,8 +133,8 @@ theorem isPseudoCoherent_restrictDerived {X : Scheme.{u}} [IsLocallyNoetherian X
 /-- **The restriction of an object of `D^-_{Coh}(𝒪_X)` to a Noetherian open is
 `k`-pseudo-coherent for every `k`.** -/
 theorem isPseudoCoherentFrom_restrictDerived {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (V : X.Opens) [IsNoetherian V] (E : DStd X) (hE : IsBoundedAboveCoherent E) (k : ℤ) :
-    RingedSpace.IsPseudoCoherentFrom (X := (V : Scheme.{u}).toRingedSpace)
+    (V : X.Opens) [AlgebraicGeometry.IsNoetherian V] (E : DStd X) (hE : IsBoundedAboveCoherent E) (k : ℤ) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (V : Scheme.{u}).toRingedSpace)
       ((restrictDerived V.ι).obj E) k :=
   (isPseudoCoherent_restrictDerived V E hE).1.isPseudoCoherentFrom k
 
@@ -149,7 +149,7 @@ theorem isBoundedFlatOver_of_flatProperSupportComplex {X S : Scheme.{u}} {f : X 
 
 /-- **`K ∈ D(𝒪_S)` is perfect**, in the sense of [Stacks, Tag 08CM]. -/
 abbrev IsPerfectObject {S : Scheme.{u}} (K : DStd S) : Prop :=
-  RingedSpace.IsPerfect (X := S.toRingedSpace) K
+  AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) K
 
 section Stage
 
@@ -164,7 +164,7 @@ theorem isPerfectObject_derivedDual {U : Scheme.{u}} (P : DStd U) (hP : IsPerfec
 
 /-- **`P^∨ ⊗^L 𝒢` has coherent, hence quasi-coherent, cohomology** for `P` perfect and `𝒢` a
 bounded complex of coherent modules, flat over a Noetherian base, with proper support. -/
-theorem isDQCoh_stageSource {U S : Scheme.{u}} (g : U ⟶ S) [IsNoetherian S]
+theorem isDQCoh_stageSource {U S : Scheme.{u}} (g : U ⟶ S) [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType g] (P : DStd U) (hP : IsPerfectObject P)
     (G : CochainComplex (TModules U.toRingedSpace) ℤ)
     (hG : Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex g G) :

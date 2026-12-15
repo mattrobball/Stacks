@@ -45,17 +45,19 @@ assumed here gives at the value `1`.
 * [Stacks Project, Tag 0415](https://stacks.math.columbia.edu/tag/0415)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E0D, from the inputs it consumes.**  Let `f = f' ≫ π : X ⟶ Y` be proper, flat,
 of finite presentation, with geometrically reduced fibres, where `π : Y' ⟶ Y` is affine and the
@@ -77,11 +79,11 @@ theorem isFinite_and_isEtale_of_steinFactorization_of_inputs
     (hpush : ∀ {X₀ Y₀ : AlgebraicSpaces B S hS} (g : X₀ ⟶ Y₀),
       IsProper B S hS g.hom → IsFlat B S hS g.hom → IsFinitePresentation B S hS g.hom →
       (∀ y : GeometricPoint B S hS Y₀.obj,
-        HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
           (fibreOverFieldValuedPoint B S hS g.hom y.val)
-          (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) →
+          (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) →
       (∀ y : GeometricPoint B S hS Y₀.obj,
-        ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+        ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
           (fibreOverFieldValuedPoint B S hS g.hom y.val)) →
       IsIso (structureSharp B S hS g) ∧
         ∀ (Y' : AlgebraicSpaces B S hS) (g' : Y' ⟶ Y₀),
@@ -112,3 +114,4 @@ theorem isFinite_and_isEtale_of_steinFactorization_of_inputs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

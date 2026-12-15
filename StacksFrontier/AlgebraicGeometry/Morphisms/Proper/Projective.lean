@@ -92,22 +92,24 @@ file depends on `StacksFrontier.AlgebraicGeometry.SegreProdIso.Main`.
 * [Stacks Project, Tag 0C4Q](https://stacks.math.columbia.edu/tag/0C4Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 01W8 (H-projective).** A morphism `f : X ⟶ S` is H-projective if
 for some `n` there is a closed immersion `X ⟶ ℙⁿ_S` over `S`. -/
 @[stacks 01W8 "H-projective"]
 def IsProjectiveMorphism (f : X ⟶ S) : Prop :=
   ∃ n : ℕ, ∃ i : X ⟶ projectiveSpaceOver n S,
-    IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f
+    AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f
 
 /-- A morphism of schemes is locally H-projective if its base change to every member of some
 open cover of the base is H-projective. This is the hypothesis of Lemma 01WC with clause (1)
@@ -118,14 +120,14 @@ def IsLocallyProjectiveMorphism (f : X ⟶ S) : Prop :=
 /-- Projective space is proper over its base. This is
 `AlgebraicGeometry.ProjectiveSpace.instIsProperOver` transported to the tag-01NF spelling of
 projective space, which is the same scheme. -/
-theorem isProper_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
-    IsProper (projectiveSpaceOver n S ↘ S) :=
+theorem isProper_projectiveSpaceOver (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsProper (projectiveSpaceOver n S ↘ S) :=
   ProjectiveSpace.instIsProperOver n S
 
 /-- **An H-projective morphism is proper.** A closed immersion is finite, hence proper, and
 projective space is proper over its base. -/
 theorem isProper_of_isProjectiveMorphism (f : X ⟶ S) (hf : IsProjectiveMorphism f) :
-    IsProper f := by
+    AlgebraicGeometry.IsProper f := by
   obtain ⟨n, i, hi, rfl⟩ := hf
   have := hi
   have := isProper_projectiveSpaceOver n S
@@ -134,13 +136,13 @@ theorem isProper_of_isProjectiveMorphism (f : X ⟶ S) (hf : IsProjectiveMorphis
 /-- `ℙⁿ_S ×_S T ≅ ℙⁿ_T`, in the tag-01NF spelling of projective space. This is
 `AlgebraicGeometry.ProjectiveSpace.baseChangeIso`; it is restated here so that the proofs
 below stay inside one spelling, which `rw` needs. -/
-noncomputable def projectiveSpaceOverBaseChangeIso (n : ℕ) {S T : Scheme.{u}} (g : T ⟶ S) :
+noncomputable def projectiveSpaceOverBaseChangeIso (n : ℕ) {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     pullback (projectiveSpaceOver n S ↘ S) g ≅ projectiveSpaceOver n T :=
   ProjectiveSpace.baseChangeIso n g
 
 /-- The identification `ℙⁿ_S ×_S T ≅ ℙⁿ_T` is compatible with the two structure morphisms
 down to `T`. -/
-theorem projectiveSpaceOverBaseChangeIso_hom_over (n : ℕ) {S T : Scheme.{u}} (g : T ⟶ S) :
+theorem projectiveSpaceOverBaseChangeIso_hom_over (n : ℕ) {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     (projectiveSpaceOverBaseChangeIso n g).hom ≫ (projectiveSpaceOver n T ↘ T) =
       pullback.snd (projectiveSpaceOver n S ↘ S) g :=
   ProjectiveSpace.baseChangeIso_hom_over n g
@@ -148,8 +150,8 @@ theorem projectiveSpaceOverBaseChangeIso_hom_over (n : ℕ) {S T : Scheme.{u}} (
 namespace IsProjectiveMorphism
 
 /-- A closed immersion into `ℙⁿ_S ×_S T` whose second projection is `f` makes `f` H-projective. -/
-private theorem of_closedImmersion_pullback {A T S : Scheme.{u}} {f : A ⟶ T} {n : ℕ} {g : T ⟶ S}
-    (k : A ⟶ pullback (projectiveSpaceOver n S ↘ S) g) [IsClosedImmersion k]
+private theorem of_closedImmersion_pullback {A T S : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ T} {n : ℕ} {g : T ⟶ S}
+    (k : A ⟶ pullback (projectiveSpaceOver n S ↘ S) g) [AlgebraicGeometry.IsClosedImmersion k]
     (hk : k ≫ pullback.snd (projectiveSpaceOver n S ↘ S) g = f) : IsProjectiveMorphism f :=
   ⟨n, k ≫ (projectiveSpaceOverBaseChangeIso n g).hom, inferInstance, by
     rw [Category.assoc, projectiveSpaceOverBaseChangeIso_hom_over, hk]⟩
@@ -158,7 +160,7 @@ private theorem of_closedImmersion_pullback {A T S : Scheme.{u}} {f : A ⟶ T} {
 immersion `X ⟶ ℙⁿ_S` over `S` base changes to a closed immersion
 `X ×_S T ⟶ ℙⁿ_S ×_S T ≅ ℙⁿ_T` over `T`. -/
 @[stacks 01WF]
-theorem baseChange {f : X ⟶ S} (hf : IsProjectiveMorphism f) {T : Scheme.{u}} (g : T ⟶ S) :
+theorem baseChange {f : X ⟶ S} (hf : IsProjectiveMorphism f) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     IsProjectiveMorphism (pullback.snd f g) := by
   obtain ⟨n, i, hi, rfl⟩ := hf
   have := hi
@@ -171,7 +173,7 @@ theorem baseChange {f : X ⟶ S} (hf : IsProjectiveMorphism f) {T : Scheme.{u}} 
 own identity will do, since H-projectivity is stable under base change. -/
 theorem isLocallyProjectiveMorphism {f : X ⟶ S} (hf : IsProjectiveMorphism f) :
     IsLocallyProjectiveMorphism f :=
-  ⟨Scheme.coverOfIsIso.{u} (P := @IsOpenImmersion) (𝟙 S), fun _ => hf.baseChange _⟩
+  ⟨AlgebraicGeometry.Scheme.coverOfIsIso.{u} (P := @AlgebraicGeometry.IsOpenImmersion) (𝟙 S), fun _ => hf.baseChange _⟩
 
 /-- **Stacks Project, Tag 01WE. A composition of H-projective morphisms is H-projective.**
 
@@ -180,7 +182,7 @@ The identification `ℙⁿ_Z ×_Z Y ≅ ℙⁿ_Y` turns `i` into a closed immers
 `ℙⁿ_Z ×_Z Y`; base changing `j` along `ℙⁿ_Z ⟶ Z` embeds that closed into `ℙⁿ_Z ×_Z ℙᵐ_Z`; and the
 Segre embedding of [Stacks, Tag 01WD] embeds the product closed into `ℙ^{nm+n+m}_Z`. -/
 @[stacks 01WE]
-theorem comp {Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsProjectiveMorphism f)
+theorem comp {Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsProjectiveMorphism f)
     (hg : IsProjectiveMorphism g) : IsProjectiveMorphism (f ≫ g) := by
   obtain ⟨n, i, hi, hif⟩ := hf
   obtain ⟨m, j, hj, hjg⟩ := hg
@@ -191,14 +193,14 @@ theorem comp {Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsProjectiveMo
   obtain ⟨b, hb, hbfst⟩ :
       ∃ b : pullback (projectiveSpaceOver n Z ↘ Z) g ⟶
           pullback (projectiveSpaceOver n Z ↘ Z) (projectiveSpaceOver m Z ↘ Z),
-        IsClosedImmersion b ∧
+        AlgebraicGeometry.IsClosedImmersion b ∧
           b ≫ pullback.fst (projectiveSpaceOver n Z ↘ Z) (projectiveSpaceOver m Z ↘ Z) =
             pullback.fst (projectiveSpaceOver n Z ↘ Z) g := by
-    have : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=
-      ⟨fun a c ha hc => @IsClosedImmersion.comp _ _ _ a c ha hc⟩
+    have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion :=
+      ⟨fun a c ha hc => @AlgebraicGeometry.IsClosedImmersion.comp _ _ _ a c ha hc⟩
     refine ⟨pullback.map _ g _ (projectiveSpaceOver m Z ↘ Z) (𝟙 _) j (𝟙 Z) (by simp)
       (by simpa using hjg.symm), ?_, by simp [pullback.map]⟩
-    exact MorphismProperty.pullbackMap (P := @IsClosedImmersion) inferInstance hj
+    exact MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance hj
       (Category.id_comp _).symm hjg.symm
   have := hb
   have hesnd : (projectiveSpaceOverBaseChangeIso n g).inv ≫
@@ -220,20 +222,20 @@ agree over `S`. The first projection of that fibre product is a base change of `
 separated, and `k` composed with it is `i`; so `k` is a closed immersion by
 `AlgebraicGeometry.IsClosedImmersion.of_comp`. Finally `ℙⁿ_S ×_S Y ≅ ℙⁿ_Y` over `Y`. -/
 @[stacks 0C4Q "H-projective case"]
-theorem of_comp {Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsSeparated g]
+theorem of_comp {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsSeparated g]
     (h : IsProjectiveMorphism (f ≫ g)) : IsProjectiveMorphism f := by
   obtain ⟨n, i, hi, hifg⟩ := h
   have := hi
-  have hsep : IsSeparated (pullback.fst (projectiveSpaceOver n S ↘ S) g) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsSeparated)
-      (IsPullback.of_hasPullback (projectiveSpaceOver n S ↘ S) g).flip ‹IsSeparated g›
+  have hsep : AlgebraicGeometry.IsSeparated (pullback.fst (projectiveSpaceOver n S ↘ S) g) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsSeparated)
+      (IsPullback.of_hasPullback (projectiveSpaceOver n S ↘ S) g).flip ‹AlgebraicGeometry.IsSeparated g›
   have := hsep
-  have hk : IsClosedImmersion (pullback.lift i f hifg) := by
-    have : IsClosedImmersion
+  have hk : AlgebraicGeometry.IsClosedImmersion (pullback.lift i f hifg) := by
+    have : AlgebraicGeometry.IsClosedImmersion
         (pullback.lift i f hifg ≫ pullback.fst (projectiveSpaceOver n S ↘ S) g) := by
       rw [pullback.lift_fst]
       infer_instance
-    exact IsClosedImmersion.of_comp _ (pullback.fst (projectiveSpaceOver n S ↘ S) g)
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (pullback.fst (projectiveSpaceOver n S ↘ S) g)
   have := hk
   exact of_closedImmersion_pullback (pullback.lift i f hifg) (pullback.lift_snd _ _ _)
 
@@ -249,11 +251,12 @@ Lemma 01WC is stated for *locally projective* morphisms, i.e. for clause (3) of 
 `StacksFrontier.AlgebraicGeometry.Morphisms.Proper.LocallyProjective`, which is downstream of
 this file because Lemma 01WB is. -/
 theorem isProper_of_isLocallyProjectiveMorphism (f : X ⟶ S)
-    (hf : IsLocallyProjectiveMorphism f) : IsProper f := by
+    (hf : IsLocallyProjectiveMorphism f) : AlgebraicGeometry.IsProper f := by
   obtain ⟨𝒰, h⟩ := hf
-  exact IsZariskiLocalAtTarget.of_openCover (P := @IsProper) 𝒰 fun i =>
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.IsProper) 𝒰 fun i =>
     isProper_of_isProjectiveMorphism _ (h i)
 
 end AlgebraicGeometry
 
 end
+end Stacks

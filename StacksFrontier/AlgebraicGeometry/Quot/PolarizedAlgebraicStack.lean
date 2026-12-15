@@ -73,16 +73,18 @@ universe of the site; it lies in every big fppf site
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-private instance : IsLocallyNoetherian integerBase.{u} :=
-  isLocallyNoetherian_Spec.mpr (isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm)
+private instance : AlgebraicGeometry.IsLocallyNoetherian integerBase.{u} :=
+  AlgebraicGeometry.isLocallyNoetherian_Spec.mpr (isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm)
 
 variable (B : BigFppfSite.{u})
 
@@ -135,3 +137,4 @@ theorem isAlgebraicStack_polarizedStack :
 end AlgebraicGeometry
 
 end
+end Stacks

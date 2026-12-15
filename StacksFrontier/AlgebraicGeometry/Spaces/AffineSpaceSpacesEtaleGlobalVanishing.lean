@@ -67,16 +67,18 @@ of it.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Sheafification of `AddCommGrpCat.{u}`-valued presheaves on the spaces-étale site, transported
@@ -112,7 +114,7 @@ object of a slice whose structure morphism is an isomorphism is terminal, and th
 site is a full subcategory of the slice. -/
 def isTerminal_comparisonFunctor_representingChart (i : X.obj ≅ yoneda.obj T) :
     IsTerminal ((comparisonFunctor B S hS X).obj (representingChart B S hS X T i)) := by
-  refine ObjectProperty.isTerminal_of_isTerminal_obj _ ?_
+  refine CategoryTheory.ObjectProperty.isTerminal_of_isTerminal_obj _ ?_
   refine IsTerminal.ofIso Over.mkIdTerminal (Over.isoMk (ObjectProperty.isoMk
     (P := IsAlgebraicSpace B S hS) (X := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (Y := X) i.symm) ?_).symm
@@ -155,7 +157,7 @@ This is `AlgebraicGeometry.Space.subsingleton_sheafH_of_isQuasicoherentOnSite` t
 @[sga "4 VII 4.4"]
 theorem subsingleton_sheafH_spacesEtale_of_isQuasicoherentOnSite
     (hX : IsAffineSpace B S hS X.obj) (K : Modules.{u, u} B S hS X.obj X.property)
-    (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       ((spacesEtaleSheafEquiv B S hS X).functor.obj (smallEtaleAbelianSheaf B S hS X K)) q) := by
   obtain ⟨T, hT, ⟨i⟩⟩ := hX
@@ -170,3 +172,4 @@ theorem subsingleton_sheafH_spacesEtale_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

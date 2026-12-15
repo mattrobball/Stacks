@@ -41,13 +41,15 @@ divisor on `P/X`, so that the top power of Stacks 0ERU passes from `Q` to `P`
 * [Stacks Project, Tag 0EPP](https://stacks.math.columbia.edu/tag/0EPP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
@@ -371,3 +373,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

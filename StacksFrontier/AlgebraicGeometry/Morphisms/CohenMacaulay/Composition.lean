@@ -47,12 +47,14 @@ of fibre local rings, which `AlgebraicGeometry.quotientStalkEquivFiberStalk` sup
 
 @[expose] public section
 
-open CategoryTheory
-open RingTheory.Sequence
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.RingTheory.Sequence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Quotienting twice by nested ideals is quotienting once by the larger one. -/
 public noncomputable def quotientQuotientRingEquiv
@@ -152,7 +154,7 @@ private lemma isCohenMacaulayLocalRing_quotientMap_iff
   let E := C ⧸ J
   let F := C ⧸ K
   let γ : D →+* E := algebraMap D E
-  let _ : Module.Flat D E := flat_quotient_map I
+  let _ : Module.Flat D E := Root.flat_quotient_map I
   let _ : IsLocalHom γ := isLocalHom_algebraMap_quotient_map I
   let L := (IsLocalRing.maximalIdeal D).map γ
   have hL : L = K.map (Ideal.Quotient.mk J) := map_maximalIdeal_quotient_map_eq I
@@ -199,23 +201,23 @@ private alias isNoetherianRing_of_flat_local_hom :=
 /-- Extending the maximal ideal of a stalk of `Z` along the stalk maps of `g` and then `f` is
 extending it along the stalk map of `f ≫ g`. -/
 private theorem map_map_stalkMap_maximalIdeal_eq
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     Ideal.map (f.stalkMap x).hom (Ideal.map (g.stalkMap (f x)).hom
       (IsLocalRing.maximalIdeal (Z.presheaf.stalk (g (f x))))) =
     Ideal.map ((f ≫ g).stalkMap x).hom
       (IsLocalRing.maximalIdeal (Z.presheaf.stalk (g (f x)))) := by
   dsimp
-  rw [Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp, Ideal.map_map]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp, Ideal.map_map]
   rfl
 
 /-- If the fibre of `f ≫ g` through `x` is locally Noetherian and `f` is flat at `x`, then the
 local ring of the fibre of `g` at the image of `x` is Noetherian. -/
 private theorem isNoetherianRing_gFiberStalk_of_flatAt_f_compFiber
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
-    (hgf : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)))
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+    (hgf : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)))
     (hflat : IsFlatAt f.toLRSHom.toShHom x) :
     IsNoetherianRing ((g.fiber (g (f x))).presheaf.stalk (g.asFiber (f x))) := by
-  let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf
   let A := Z.presheaf.stalk (g (f x))
   let B := Y.presheaf.stalk (f x)
   let C := X.presheaf.stalk x
@@ -237,17 +239,17 @@ private theorem isNoetherianRing_gFiberStalk_of_flatAt_f_compFiber
   let D := B ⧸ I
   let E := C ⧸ J
   let _ : IsLocalHom (algebraMap D E) := isLocalHom_algebraMap_quotient_map I
-  let _ : Module.Flat D E := flat_quotient_map I
+  let _ : Module.Flat D E := Root.flat_quotient_map I
   let _ : IsNoetherianRing D := isNoetherianRing_of_flat_local_hom D E
   exact isNoetherianRing_of_ringEquiv _ eG
 
 /-- If the fibre of `f ≫ g` through `x` is locally Noetherian, then the local ring of the fibre
 of `f` at `x` is Noetherian. -/
 private theorem isNoetherianRing_fFiberStalk_of_compFiber
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
-    (hgf : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x))) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+    (hgf : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x))) :
     IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
-  let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf
   let A := Z.presheaf.stalk (g (f x))
   let B := Y.presheaf.stalk (f x)
   let C := X.presheaf.stalk x
@@ -269,7 +271,7 @@ private theorem isNoetherianRing_fFiberStalk_of_compFiber
 /-- **Pointwise composition, in unfolded form.** For `f` flat at `x`, the composite is flat at
 `x` with Cohen–Macaulay fibre local ring exactly when both factors are. -/
 private theorem isCohenMacaulayAt_comp_iff_of_flatAt
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     [IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))]
     [IsNoetherianRing ((g.fiber (g (f x))).presheaf.stalk (g.asFiber (f x)))]
     [IsNoetherianRing (((f ≫ g).fiber ((f ≫ g) x)).presheaf.stalk ((f ≫ g).asFiber x))]
@@ -321,38 +323,38 @@ private theorem isCohenMacaulayAt_comp_iff_of_flatAt
   constructor
   · rintro ⟨hflatComp, hCMComp⟩
     change ((f ≫ g).stalkMap x).hom.Flat at hflatComp
-    rw [Scheme.Hom.stalkMap_comp] at hflatComp
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hflatComp
     obtain ⟨hCMBase, hCMFiber⟩ := hCM.mp (hCF.mpr hCMComp)
     exact ⟨⟨hflat, hFF.mp hCMFiber⟩,
       ⟨flat_left_of_flat_comp_of_local_homs α β hflat hflatComp, hGF.mp hCMBase⟩⟩
   · rintro ⟨⟨hflatF, hCMF⟩, ⟨hflatG, hCMG⟩⟩
     have hflatComp : IsFlatAt (f ≫ g).toLRSHom.toShHom x := by
       change ((f ≫ g).stalkMap x).hom.Flat
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       exact RingHom.Flat.comp hflatG hflatF
     exact ⟨hflatComp, hCF.mp (hCM.mpr ⟨hGF.mpr hCMG, hFF.mpr hCMF⟩)⟩
 
 /-- The composite of morphisms Cohen–Macaulay at the relevant points is Cohen–Macaulay at the
 point of the source. -/
 @[stacks 0C0W "part (1)", ega "IV 6.8.3" "(i), Cohen-Macaulay", ega "IV 6.6.1" "a) of (i)"]
-public theorem isCohenMacaulayAt_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
+public theorem isCohenMacaulayAt_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (hg : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian (g.fiber z))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
     (hfx : Scheme.Hom.IsCohenMacaulayAt f hf x)
     (hgy : Scheme.Hom.IsCohenMacaulayAt g hg (f x)) :
     Scheme.Hom.IsCohenMacaulayAt (f ≫ g) hgf x := by
-  let _ : IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
-  let _ : IsLocallyNoetherian (g.fiber (g (f x))) := hg (g (f x))
-  let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (g.fiber (g (f x))) := hg (g (f x))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
   exact (isCohenMacaulayAt_comp_iff_of_flatAt f g x hfx.1).mpr ⟨hfx, hgy⟩
 
 /-- The composite of Cohen–Macaulay morphisms is Cohen–Macaulay. -/
 @[stacks 0C0W "part (2)"]
-public theorem isCohenMacaulay_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
+public theorem isCohenMacaulay_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (hg : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian (g.fiber z))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z))
     (hfm : Scheme.Hom.IsCohenMacaulay f hf)
     (hgm : Scheme.Hom.IsCohenMacaulay g hg) :
     Scheme.Hom.IsCohenMacaulay (f ≫ g) hgf := fun x =>
@@ -361,15 +363,15 @@ public theorem isCohenMacaulay_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y �
 /-- If the composite is Cohen–Macaulay at `x` and `f` is flat at `x`, then `f` is Cohen–Macaulay
 at `x`. -/
 @[stacks 0C0W "part (3), first conclusion"]
-public theorem isCohenMacaulayAt_left_of_comp_of_flatAt {X Y Z : Scheme.{u}}
+public theorem isCohenMacaulayAt_left_of_comp_of_flatAt {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
     (hcomp : Scheme.Hom.IsCohenMacaulayAt (f ≫ g) hgf x)
     (hflat : IsFlatAt f.toLRSHom.toShHom x) :
     Scheme.Hom.IsCohenMacaulayAt f hf x := by
-  let _ : IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
-  let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
   let _ : IsNoetherianRing ((g.fiber (g (f x))).presheaf.stalk (g.asFiber (f x))) :=
     isNoetherianRing_gFiberStalk_of_flatAt_f_compFiber f g x (hgf ((f ≫ g) x)) hflat
   exact ((isCohenMacaulayAt_comp_iff_of_flatAt f g x hflat).mp hcomp).1
@@ -377,41 +379,42 @@ public theorem isCohenMacaulayAt_left_of_comp_of_flatAt {X Y Z : Scheme.{u}}
 /-- If the composite is Cohen–Macaulay at `x` and `f` is flat at `x`, then `g` is Cohen–Macaulay
 at `f x`. -/
 @[stacks 0C0W "part (3), second conclusion"]
-public theorem isCohenMacaulayAt_right_of_comp_of_flatAt {X Y Z : Scheme.{u}}
+public theorem isCohenMacaulayAt_right_of_comp_of_flatAt {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
+    (hg : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian (g.fiber z))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
     (hcomp : Scheme.Hom.IsCohenMacaulayAt (f ≫ g) hgf x)
     (hflat : IsFlatAt f.toLRSHom.toShHom x) :
     Scheme.Hom.IsCohenMacaulayAt g hg (f x) := by
-  let _ : IsLocallyNoetherian (g.fiber (g (f x))) := hg (g (f x))
-  let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (g.fiber (g (f x))) := hg (g (f x))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hgf ((f ≫ g) x)
   let _ : IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
     isNoetherianRing_fFiberStalk_of_compFiber f g x (hgf ((f ≫ g) x))
   exact ((isCohenMacaulayAt_comp_iff_of_flatAt f g x hflat).mp hcomp).2
 
 /-- If the composite is Cohen–Macaulay and `f` is flat, then `f` is Cohen–Macaulay. -/
 @[stacks 0C0W "part (4), first conclusion"]
-public theorem isCohenMacaulay_left_of_comp_of_flat {X Y Z : Scheme.{u}}
+public theorem isCohenMacaulay_left_of_comp_of_flat {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z))
     (hcomp : Scheme.Hom.IsCohenMacaulay (f ≫ g) hgf)
-    (hflat : Flat f) : Scheme.Hom.IsCohenMacaulay f hf := fun x =>
-  isCohenMacaulayAt_left_of_comp_of_flatAt f g hf hgf x (hcomp x) (Flat.stalkMap f x)
+    (hflat : AlgebraicGeometry.Flat f) : Scheme.Hom.IsCohenMacaulay f hf := fun x =>
+  isCohenMacaulayAt_left_of_comp_of_flatAt f g hf hgf x (hcomp x) (AlgebraicGeometry.Flat.stalkMap f x)
 
 /-- If the composite is Cohen–Macaulay and `f` is flat, then `g` is Cohen–Macaulay at every
 point in the image of `f`. -/
 @[stacks 0C0W "part (4), second conclusion",
   ega "IV 6.6.1" "a) of (ii)",
   ega "IV 6.8.3" "(ii), Cohen-Macaulay"]
-public theorem isCohenMacaulayAt_right_of_comp_of_flat {X Y Z : Scheme.{u}}
+public theorem isCohenMacaulayAt_right_of_comp_of_flat {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
-    (hgf : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
+    (hg : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian (g.fiber z))
+    (hgf : ∀ z : Z, AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber z))
     (hcomp : Scheme.Hom.IsCohenMacaulay (f ≫ g) hgf)
-    (hflat : Flat f) (x : X) :
+    (hflat : AlgebraicGeometry.Flat f) (x : X) :
     Scheme.Hom.IsCohenMacaulayAt g hg (f x) :=
-  isCohenMacaulayAt_right_of_comp_of_flatAt f g hg hgf x (hcomp x) (Flat.stalkMap f x)
+  isCohenMacaulayAt_right_of_comp_of_flatAt f g hg hgf x (hcomp x) (AlgebraicGeometry.Flat.stalkMap f x)
 
 end AlgebraicGeometry
+end Stacks

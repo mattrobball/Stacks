@@ -299,7 +299,7 @@ lemma singleTrianglePlus_distinguished (hS : S.ShortExact) :
 /-- **The `δ`-functor structure on `X ↦ X[0] : 𝒜 ⥤ D⁺(𝒜)`** ([Stacks, Tag 0150]): the bounded
 below form of `CategoryTheory.ShortComplex.ShortExact.singleTriangle`. -/
 noncomputable def singleDeltaFunctorStructure :
-    Functor.DeltaFunctorStructure C (DerivedCategory.Plus C)
+    CategoryTheory.Functor.DeltaFunctorStructure C (DerivedCategory.Plus C)
       (DerivedCategory.Plus.singleFunctor C 0) where
   δ hS := singleδPlus hS
   distinguished hS := singleTrianglePlus_distinguished hS
@@ -437,7 +437,7 @@ variable (n : ℤ)
 
 /-- One step of the chain computing the `ℤ`-indexed right derived functor. -/
 noncomputable def zStep₁ :
-    F.rightDerivedPlus n ≅ resPlus ⋙ (DerivedCategory.Plus.Qh ⋙
+    (CategoryTheory.Functor.rightDerivedPlus F n) ≅ resPlus ⋙ (DerivedCategory.Plus.Qh ⋙
       F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor D n) :=
   Functor.isoWhiskerRight (singleIsoResPlusQh (C := C))
     (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor D n)
@@ -482,7 +482,7 @@ end Steps
 /-- **The `ℤ`-indexed right derived functor on an injective resolution.** `R ⁿ F` is the
 degree-`n` homology of `F` applied to the extended chosen injective resolution. -/
 noncomputable def rightDerivedPlusIsoRes (n : ℤ) :
-    F.rightDerivedPlus n ≅
+    (CategoryTheory.Functor.rightDerivedPlus F n) ≅
       resH ⋙ F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         HomotopyCategory.homologyFunctor D (ComplexShape.up ℤ) n :=
   zStep₁ F n ≪≫ zStep₂ F n ≪≫ zStep₃ F n ≪≫ zStep₄ F n ≪≫ zStep₅ F n
@@ -522,7 +522,7 @@ noncomputable def rightDerivedIsoRes (n : ℕ) :
   nStep₁ F n ≪≫ nStep₂ F n
 
 /-- **The comparison of the two indexings of the right derived functors.** -/
-noncomputable def rightDerivedIso (n : ℕ) : F.rightDerived n ≅ F.rightDerivedPlus (n : ℤ) :=
+noncomputable def rightDerivedIso (n : ℕ) : F.rightDerived n ≅ (CategoryTheory.Functor.rightDerivedPlus F (n : ℤ)) :=
   rightDerivedIsoRes F n ≪≫ (rightDerivedPlusIsoRes F (n : ℤ)).symm
 
 
@@ -648,14 +648,14 @@ noncomputable def rightDerivedFunctorPlusNatTrans :
     F₁.rightDerivedFunctorPlus ⟶ F₂.rightDerivedFunctorPlus :=
   Functor.rightDerivedNatTrans _ _ F₁.rightDerivedFunctorPlusUnith
     F₂.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso C)
-    (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh)
+    (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh)
 
 /-- The defining equation of `rightDerivedFunctorPlusNatTrans`: it is compatible with the units
 of right derivation and with `τ` applied degreewise. -/
 theorem rightDerivedFunctorPlusNatTrans_app (P : HomotopyCategory.Plus C) :
     F₁.rightDerivedFunctorPlusUnith.app P ≫
         (rightDerivedFunctorPlusNatTrans τ).app (DerivedCategory.Plus.Qh.obj P) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans τ).app P) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app P) ≫
         F₂.rightDerivedFunctorPlusUnith.app P :=
   Functor.rightDerivedNatTrans_app _ _ _ _ _ _ P
 
@@ -663,7 +663,7 @@ theorem rightDerivedFunctorPlusNatTrans_app (P : HomotopyCategory.Plus C) :
 `R ⁿF₁ ⟶ R ⁿF₂` of higher right derived functors in the indexing of
 `CategoryTheory.Functor.rightDerivedPlus`. -/
 noncomputable def rightDerivedPlusNatTrans (n : ℤ) :
-    F₁.rightDerivedPlus n ⟶ F₂.rightDerivedPlus n :=
+    (CategoryTheory.Functor.rightDerivedPlus F₁ n) ⟶ (CategoryTheory.Functor.rightDerivedPlus F₂ n) :=
   Functor.whiskerLeft (DerivedCategory.Plus.singleFunctor C 0)
     (Functor.whiskerRight (rightDerivedFunctorPlusNatTrans τ)
       (DerivedCategory.Plus.homologyFunctor D n))
@@ -675,7 +675,7 @@ theorem rightDerivedPlusIsoRes_hom_app_naturality (n : ℤ) (X : C) :
   let P := resPlus.obj X
   let Hp := DerivedCategory.Plus.homologyFunctor D n
   let Hz := HomotopyCategory.homologyFunctor D (ComplexShape.up ℤ) n
-  let w := (Functor.mapHomotopyCategoryPlusNatTrans τ).app P
+  let w := (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app P
   let ρ := rightDerivedFunctorPlusNatTrans τ
   let s := (singleIsoResPlusQh (C := C)).hom.app X
   have h₁ : Hp.map (ρ.app ((DerivedCategory.Plus.singleFunctor C 0).obj X)) ≫
@@ -742,14 +742,14 @@ end FunctorNaturality
 
 /-- Vanishing of the `ℕ`-indexed right derived functor is vanishing of the `ℤ`-indexed one. -/
 lemma isZero_rightDerived_obj_iff (n : ℕ) (X : C) :
-    IsZero ((F.rightDerived n).obj X) ↔ IsZero ((F.rightDerivedPlus (n : ℤ)).obj X) :=
+    IsZero ((F.rightDerived n).obj X) ↔ IsZero (((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj X) :=
   ⟨fun h ↦ h.of_iso ((rightDerivedIso F n).app X).symm,
     fun h ↦ h.of_iso ((rightDerivedIso F n).app X)⟩
 
 /-- Vanishing of the `ℤ`-indexed right derived functor in a degree that is a natural number is
 vanishing of Mathlib's `ℕ`-indexed one. -/
 lemma isZero_rightDerivedPlus_obj_iff {m : ℤ} {n : ℕ} (hmn : m = n) (X : C) :
-    IsZero ((F.rightDerivedPlus m).obj X) ↔ IsZero ((F.rightDerived n).obj X) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F m)).obj X) ↔ IsZero ((F.rightDerived n).obj X) := by
   subst hmn
   exact (isZero_rightDerived_obj_iff F n X).symm
 
@@ -771,8 +771,8 @@ It lives here, with the comparison of the two indexings that its proof goes thro
 two modules named above both need it, neither of which imports the other while both already
 import this one. -/
 lemma rightAcyclic_iff_forall_nat [EnoughInjectives C] [PreservesFiniteLimits F] (A : C) :
-    F.rightAcyclic A ↔ ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A) := by
-  rw [(F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus A).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic F A) ↔ ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A) := by
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A)).2 inferInstance]
   refine ⟨fun h n hn => ?_, fun h i hi => ?_⟩
   · exact (isZero_rightDerived_obj_iff F n A).2 (h n (by omega))
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_lt hi)
@@ -784,7 +784,7 @@ end Acyclic
 
 section DerivedDelta
 
-export CategoryTheory.Functor (commShiftRightDerivedFunctorPlus
+export _root_.Stacks.CategoryTheory.Functor (commShiftRightDerivedFunctorPlus
   natTransCommShiftRightDerivedFunctorPlusUnit isTriangulated_rightDerivedFunctorPlus)
 
 attribute [local instance] commShiftRightDerivedFunctorPlus
@@ -794,7 +794,7 @@ attribute [local instance] commShiftRightDerivedFunctorPlus
 applied to `singleDeltaFunctorStructure` and the exact functor `RF`). This is the input that
 [Stacks, Tag 05TE] quantifies over. -/
 noncomputable def derivedDeltaFunctorStructure :
-    Functor.DeltaFunctorStructure C (DerivedCategory.Plus D)
+    CategoryTheory.Functor.DeltaFunctorStructure C (DerivedCategory.Plus D)
       (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus) :=
   (singleDeltaFunctorStructure (C := C)).comp F.rightDerivedFunctorPlus
 
@@ -804,10 +804,10 @@ end DerivedDelta
 
 section LongExactSequence
 
-variable (h : Functor.DeltaFunctorStructure C (DerivedCategory.Plus D)
+variable (h : CategoryTheory.Functor.DeltaFunctorStructure C (DerivedCategory.Plus D)
     (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus))
   (δ : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
-    (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁)
+    ((CategoryTheory.Functor.rightDerivedPlus F i)).obj S.X₃ ⟶ ((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).obj S.X₁)
   (hδ : ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ), δ hS i =
     (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
       (Pretriangulated.Triangle.mk
@@ -820,8 +820,8 @@ part (1) of [Stacks, Tag 05TE] as proved in
 `CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal`, packaged in the
 `CategoryTheory.DeltaFunctor` structure of [Stacks, Tag 010Q]. -/
 noncomputable def rightDerivedPlusDeltaFunctor : CategoryTheory.DeltaFunctor C D :=
-  let H := (Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal F h δ hδ).1
-  { functor := fun n ↦ F.rightDerivedPlus n
+  let H := (CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal F h δ hδ).1
+  { functor := fun n ↦ (CategoryTheory.Functor.rightDerivedPlus F n)
     additive := H.1
     δ := δ
     map_g_δ := fun hS n ↦ (H.2.2.2.1 hS n).choose
@@ -834,7 +834,7 @@ noncomputable def rightDerivedPlusDeltaFunctor : CategoryTheory.DeltaFunctor C D
 
 @[simp]
 lemma rightDerivedPlusDeltaFunctor_functor (n : ℕ) :
-    (rightDerivedPlusDeltaFunctor F h δ hδ).functor n = F.rightDerivedPlus (n : ℤ) := rfl
+    (rightDerivedPlusDeltaFunctor F h δ hδ).functor n = (CategoryTheory.Functor.rightDerivedPlus F (n : ℤ)) := rfl
 
 /-- **Mathlib's `ℕ`-indexed higher right derived functors form a cohomological `δ`-functor**
 ([Stacks, Tag 010Q]): the long sequence
@@ -852,7 +852,7 @@ lemma rightDerivedDeltaFunctor_functor (n : ℕ) :
 the long exact homology sequence of `H ⁰` attaches to the `RF`-image of the distinguished
 triangle of `derivedDeltaFunctorStructure`. -/
 noncomputable def canonicalδ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ) :
-    (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁ :=
+    ((CategoryTheory.Functor.rightDerivedPlus F i)).obj S.X₃ ⟶ ((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).obj S.X₁ :=
   (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
     (Pretriangulated.Triangle.mk
       ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.f)

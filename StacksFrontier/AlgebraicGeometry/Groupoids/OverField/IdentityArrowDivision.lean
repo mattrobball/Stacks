@@ -61,13 +61,15 @@ field.
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids Stacks.Groupoids.GroupoidScheme
 
@@ -78,15 +80,15 @@ whose object scheme is the spectrum of a field, whose arrow scheme is zero-dimen
 pre-relation is unramified, separated, locally of finite type and locally quasi-finite can be
 divided by the piece of its arrow scheme through the identity, and the quotient is the spectrum
 of a field. -/
-theorem exists_division_identityArrowOpens_of_isoSpecField {S : Scheme.{u}}
+theorem exists_division_identityArrowOpens_of_isoSpecField {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (k : Type u) [Field k]
-    (iso : G.objects.left ≅ Spec (.of k))
-    [IsLocallyArtinian G.arrows.left]
-    [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
+    (iso : G.objects.left ≅ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsLocallyArtinian G.arrows.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.source.left] [AlgebraicGeometry.LocallyOfFiniteType G.target.left]
     [Unramified (prod.lift G.target G.source).left]
-    [IsSeparated (prod.lift G.target G.source).left]
-    [LocallyOfFiniteType (prod.lift G.target G.source).left]
-    [LocallyQuasiFinite (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.IsSeparated (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyOfFiniteType (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyQuasiFinite (prod.lift G.target G.source).left]
     (u : G.objects.left) :
     ∃ (P : OpenFiniteSubgroupoid G)
       (D : Division G P.subgroupoid P.inclusion P.objects_eq),
@@ -95,15 +97,15 @@ theorem exists_division_identityArrowOpens_of_isoSpecField {S : Scheme.{u}}
   have : Subsingleton G.objects.left :=
     ⟨fun a b => iso.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
   have : Nonempty G.objects.left := ⟨u⟩
-  have : IsLocallyArtinian G.objects.left := IsLocallyArtinian.of_isImmersion iso.hom
+  have : AlgebraicGeometry.IsLocallyArtinian G.objects.left := AlgebraicGeometry.IsLocallyArtinian.of_isImmersion iso.hom
   have hmono : Mono (prod.lift (identityOpenFiniteSubgroupoid G u).subgroupoid.target
       (identityOpenFiniteSubgroupoid G u).subgroupoid.source) :=
     mono_prodLift_of_unramified (identityArrowOpens G u) (mem_identityArrowOpens G u)
   have hmonoι : Mono (identityOpenFiniteSubgroupoid G u).inclusion.mapArrows :=
     mono_openOverι G.arrows (identityArrowOpens G u)
-  have hsrc : IsFinite (identityOpenFiniteSubgroupoid G u).subgroupoid.source.left :=
+  have hsrc : AlgebraicGeometry.IsFinite (identityOpenFiniteSubgroupoid G u).subgroupoid.source.left :=
     isFinite_openArrowSource_identityArrowOpens G u
-  have htgt : IsFinite (identityOpenFiniteSubgroupoid G u).subgroupoid.target.left :=
+  have htgt : AlgebraicGeometry.IsFinite (identityOpenFiniteSubgroupoid G u).subgroupoid.target.left :=
     isFinite_openArrowTarget_identityArrowOpens G u
   obtain ⟨D, hD⟩ := exists_division_isField_quotient_of_isoSpecField G
     (identityOpenFiniteSubgroupoid G u).subgroupoid
@@ -125,22 +127,22 @@ of `R` lying over `ē`, which is
 **Stacks 047W** at unramifiedness, after flatness and local finite presentation descend from `s`
 to `s̄`.  This is the "after the division" step of the proof of **Stacks 06N0**, at the level of
 groupoid schemes. -/
-theorem exists_division_identityArrowOpens_etale_of_isoSpecField {S : Scheme.{u}}
+theorem exists_division_identityArrowOpens_etale_of_isoSpecField {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (k : Type u) [Field k]
-    (iso : G.objects.left ≅ Spec (.of k))
-    [IsLocallyArtinian G.arrows.left]
-    [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
-    [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]
+    (iso : G.objects.left ≅ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsLocallyArtinian G.arrows.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.source.left] [AlgebraicGeometry.LocallyOfFiniteType G.target.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
     [Unramified (prod.lift G.target G.source).left]
-    [IsSeparated (prod.lift G.target G.source).left]
-    [LocallyOfFiniteType (prod.lift G.target G.source).left]
-    [LocallyQuasiFinite (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.IsSeparated (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyOfFiniteType (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.LocallyQuasiFinite (prod.lift G.target G.source).left]
     (u : G.objects.left) :
     ∃ (P : OpenFiniteSubgroupoid G)
       (D : Division G P.subgroupoid P.inclusion P.objects_eq),
       Set.range P.inclusion.mapArrows.left.base = {G.identity.left.base u} ∧
-        IsField Γ(D.quotient.left, ⊤) ∧ IsOpenImmersion D.descended.identity.left ∧
-          Etale D.descended.source.left ∧ Etale D.descended.target.left := by
+        IsField Γ(D.quotient.left, ⊤) ∧ AlgebraicGeometry.IsOpenImmersion D.descended.identity.left ∧
+          AlgebraicGeometry.Etale D.descended.source.left ∧ AlgebraicGeometry.Etale D.descended.target.left := by
   obtain ⟨P, D, hrange, hfield⟩ :=
     exists_division_identityArrowOpens_of_isoSpecField G k iso u
   let := P.arrows_open
@@ -152,3 +154,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

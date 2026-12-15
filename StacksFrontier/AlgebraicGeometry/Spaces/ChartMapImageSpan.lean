@@ -46,15 +46,17 @@ restrictions of the values over the fixed chart, hence are annihilated by the sa
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **Restriction of sections along a morphism of étale charts commutes with a map of
@@ -73,8 +75,8 @@ The source module being cartesian on affine charts makes the restrictions of its
 carries that span into the span of the restricted values. -/
 theorem val_app_mem_span_range_chartRestrictLinear {M N : Modules.{u, m} B S hS F hF}
     (hM : IsCartesianOnAffineCharts M) (u : M ⟶ N) {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ U) (x : M.val.obj (op V)) :
     u.val.app (op V) x ∈ Submodule.span (chartRing B S hS F hF V)
       (Set.range fun z : M.val.obj (op U) =>
@@ -102,8 +104,8 @@ One inclusion is `AlgebraicGeometry.Space.val_app_mem_span_range_chartRestrictLi
 is naturality, which exhibits each restricted value as a value. -/
 theorem range_val_app_eq_span_range_chartRestrictLinear {M N : Modules.{u, m} B S hS F hF}
     (hM : IsCartesianOnAffineCharts M) (u : M ⟶ N) {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ U) :
     LinearMap.range (u.val.app (op V)).hom =
       Submodule.span (chartRing B S hS F hF V)
@@ -121,3 +123,4 @@ theorem range_val_app_eq_span_range_chartRestrictLinear {M N : Modules.{u, m} B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

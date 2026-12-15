@@ -24,26 +24,26 @@ the absence of punctual sections of `G` at a missing point of a curve into the k
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
-open AlgebraicGeometry.SmallEtale.LAdicSheaf
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) (s : GeometricPoint Y.obj) {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) (s : AlgebraicGeometry.GeometricPoint Y.obj) {ℓ : ℕ}
   [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The stalk of the adjunct of `χ ≫ θ`** is that of `χ` followed by the stalk of `f_* θₙ`. -/
 public theorem levelAdjunctStalkMap_comp_apply (F : LAdicSheaf.{u, u + 1} B Y ℓ)
@@ -52,10 +52,10 @@ public theorem levelAdjunctStalkMap_comp_apply (F : LAdicSheaf.{u, u + 1} B Y �
     (w : finiteLevelStalk B Y ℓ F s n) :
     (levelAdjunctStalkMap f s F F'' (χ ≫ θ) n).hom w =
       (colim.map (Functor.whiskerLeft
-          ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op)
+          ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op)
           ((levelPushforward f n).map (θ.app n)).hom)).hom
         ((levelAdjunctStalkMap f s F F' χ n).hom w) := by
-  let π := (Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op
+  let π := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op
   have e : ((levelAdjunction f n).homEquiv _ _) ((χ ≫ θ).app n) =
       ((levelAdjunction f n).homEquiv _ _) (χ.app n) ≫ (levelPushforward f n).map (θ.app n) :=
     Adjunction.homEquiv_naturality_right _ _ _
@@ -84,7 +84,7 @@ public theorem levelUnitStalkMap_eq_zero_of_levelAdjunctStalkMap_eq_zero
   refine (levelAdjunctStalkMap_comp_apply f s F χ χ' n w).trans ?_
   rw [hw]
   exact map_zero (colim.map (Functor.whiskerLeft
-    ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op)
+    ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op)
     ((levelPushforward f n).map (χ'.app n)).hom)).hom
 
 end Stacks.EtaleCohomology

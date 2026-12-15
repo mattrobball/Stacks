@@ -30,13 +30,15 @@ the source's own hypotheses alone.
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces of finite presentation is decent: it is quasi-separated, and
 quasi-separated morphisms are decent (Stacks 03M5).  This is the footnote of Situation 0CV6. -/
@@ -51,7 +53,7 @@ namespace ModuleMapSituation
 /-- The purity situation of Stacks 0CV6 attached to a situation of Stacks 083F whose morphism and
 target module are of finite presentation: the morphism is of finite type and decent, and the
 module of finite type, because finite presentation gives all three. -/
-abbrev fpTargetPrePureSituation {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev fpTargetPrePureSituation {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ModuleMapSituation.{u, u} B S hS)
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G) (y : points B S hS D.Y.obj) :
@@ -72,7 +74,7 @@ source's hypotheses alone"]
 theorem isClosedSubspace_zeroSubfunctor_of_isPureRelative (D : ModuleMapSituation.{u, u} B S hS)
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hpure : ∀ y : points B S hS D.Y.obj, IsPureRelative (D.fpTargetPrePureSituation hf hGfp y)) :
     IsClosedSubspace B S hS D.zeroSubfunctor :=
   D.isClosedSubspace_zeroSubfunctor_of_devissage hf hGfp
@@ -89,7 +91,7 @@ theorem isFinitePresentation_zeroSubfunctor_ι_of_isPureRelative
     (D : ModuleMapSituation.{u, u} B S hS)
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hpure : ∀ y : points B S hS D.Y.obj, IsPureRelative (D.fpTargetPrePureSituation hf hGfp y))
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F) :
     IsFinitePresentation B S hS D.zeroSubfunctor.ι :=
@@ -103,3 +105,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

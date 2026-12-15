@@ -61,7 +61,7 @@ theorem. -/
 theorem forall_isSchemeTheoreticallyDense_supportCompl :
     ∀ {W : Scheme.{u}} (D : W.IdealSheafData),
       Stacks.Divisors.IsEffectiveCartierDivisor D →
-      Scheme.Opens.IsSchemeTheoreticallyDense (supportCompl D) :=
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (supportCompl D) :=
   fun D hD => isSchemeTheoreticallyDense_supportCompl D hD
 
 /-- **The reduction of [Stacks, Tag 0806] with the density hypothesis gone.** Three results of
@@ -69,12 +69,12 @@ the Stacks proof remain hypotheses: Tag 02OS (2) that the exceptional divisor is
 Cartier divisor on the blowup, Tag 02OS (1) that the blowup morphism is an isomorphism over the
 complement of the centre, and the existence half from Tag 01NS. -/
 theorem nonempty_isTerminal_blowUp_of'' {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hcartier : IsCartierOver I (Over.mk (blowUpToBase I)))
-    (hiso : IsIso (blowUpToBase I ∣_ supportCompl I))
+    (hcartier : IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I)))
+    (hiso : IsIso (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I))
     (hlift : ∀ Y : Over X, IsCartierOver I Y →
-      Nonempty (Y ⟶ Over.mk (blowUpToBase I))) :
-    ∃ h : IsCartierOver I (Over.mk (blowUpToBase I)),
-      Nonempty (IsTerminal (⟨Over.mk (blowUpToBase I), h⟩ : CartierOver I)) :=
+      Nonempty (Y ⟶ Over.mk (AlgebraicGeometry.blowUpToBase I))) :
+    ∃ h : IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I)),
+      Nonempty (IsTerminal (⟨Over.mk (AlgebraicGeometry.blowUpToBase I), h⟩ : CartierOver I)) :=
   nonempty_isTerminal_blowUp_of' I hcartier hiso
     forall_isSchemeTheoreticallyDense_supportCompl hlift
 

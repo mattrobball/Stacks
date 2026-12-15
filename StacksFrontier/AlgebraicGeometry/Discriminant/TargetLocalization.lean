@@ -47,8 +47,8 @@ namespace Stacks.Discriminant
 
 universe u v w x y z t q s
 
-open Topology
-open scoped TensorProduct
+open _root_.Topology
+open scoped _root_.TensorProduct
 
 attribute [local instance] algebraDualModule
 

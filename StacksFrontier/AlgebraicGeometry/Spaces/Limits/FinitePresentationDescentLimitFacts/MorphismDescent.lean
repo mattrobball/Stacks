@@ -21,9 +21,10 @@ private `LimitFacts` form), together with their consequences for isomorphisms, m
 and lifts of pairs of morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,12 +77,12 @@ private theorem exists_etale_chart_pullback {X V Y Z C : (AlgebraicGeometry.BigF
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf q)
     (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf q) :
-    ∃ p : C ⟶ pullback r h, IsPullback b p q (pullback.fst r h) ∧ p ≫ pullback.snd r h = a ∧
+    ∃ p : C ⟶ Limits.pullback r h, IsPullback b p q (pullback.fst r h) ∧ p ≫ pullback.snd r h = a ∧
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p ∧
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p := by
-  let p : C ⟶ pullback r h :=
+  let p : C ⟶ Limits.pullback r h :=
     pullback.lift (b ≫ q) a (by simpa only [Category.assoc] using hC.w.symm)
   have hp : IsPullback b p q (pullback.fst r h) := by
     apply IsPullback.of_bot _ (by simp [p]) (IsPullback.of_hasPullback r h)
@@ -132,7 +133,7 @@ private theorem isFinitePresentation_pullback_snd {X Y Z : (AlgebraicGeometry.Bi
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
     (hZ' : AlgebraicGeometry.IsAlgebraicSpace B S hS Z)
     (hf : AlgebraicGeometry.Space.IsFinitePresentation B S hS f) :
-    AlgebraicGeometry.IsAlgebraicSpace B S hS (pullback f g) ∧
+    AlgebraicGeometry.IsAlgebraicSpace B S hS (Limits.pullback f g) ∧
       AlgebraicGeometry.Space.IsFinitePresentation B S hS (pullback.snd f g) :=
   have hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS f g hX hY hZ'
   ⟨hP, isFinitePresentation_of_isPullback B S hS hP hX hY hZ'
@@ -157,7 +158,7 @@ private theorem eventually_etale_over_affine_chart_of_limitFacts
     i U₀ p₀ hAffine
   let c := affineStageChartConeOfLimitFacts B S hS D
     i U₀ p₀ hAffine U.obj p q hp
-  let : IsConnected (Over i) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
   let F := E ⋙ Over.forget U₀.obj
   let E' := E ⋙ Over.post Q
   let sc := (Over.post Q).mapCone c
@@ -225,7 +226,7 @@ private theorem eventually_eq_on_quasiCompact_source_of_limitFacts
   let U : AlgebraicGeometry.BigAffineFppf B S hS := ⟨U₀, hU₀⟩
   have hh : pullback.snd (limit.π D i) (q₀ ≫ r) ≫ q₀ ≫ f =
       pullback.snd (limit.π D i) (q₀ ≫ r) ≫ q₀ ≫ g := by
-    let k : pullback (limit.π D i) (q₀ ≫ r) ⟶ pullback r (limit.π D i) :=
+    let k : Limits.pullback (limit.π D i) (q₀ ≫ r) ⟶ Limits.pullback r (limit.π D i) :=
       pullback.lift (pullback.snd (limit.π D i) (q₀ ≫ r) ≫ q₀)
       (pullback.fst (limit.π D i) (q₀ ≫ r))
       (by simp only [Category.assoc, pullback.condition])
@@ -253,10 +254,10 @@ private theorem exists_stage_atlas_factorization_of_limitFacts
     {Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZalg : AlgebraicGeometry.IsAlgebraicSpace B S hS Z) (a : Z ⟶ D.obj i)
     (ha : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS a)
-    (f : pullback Y.hom (limit.π D i) ⟶ Z)
+    (f : Limits.pullback Y.hom (limit.π D i) ⟶ Z)
     (hf : f ≫ a = pullback.fst Y.hom (limit.π D i) ≫ Y.hom) :
     ∃ (j : Over i) (U : AlgebraicGeometry.BigAffineFppf B S hS)
-      (p : yoneda.obj U.obj ⟶ pullback Y.hom (D.map j.hom))
+      (p : yoneda.obj U.obj ⟶ Limits.pullback Y.hom (D.map j.hom))
       (g : yoneda.obj U.obj ⟶ Z),
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p ∧
@@ -275,7 +276,7 @@ private theorem exists_stage_atlas_factorization_of_limitFacts
   classical
   obtain ⟨U₀, q₀, hU₀, hs, he⟩ := exists_affine_etale_atlas B S hS Y.left hY hYqc
   let U : AlgebraicGeometry.BigAffineFppf B S hS := ⟨U₀, hU₀⟩
-  let k : pullback (limit.π D i) (q₀ ≫ Y.hom) ⟶ pullback Y.hom (limit.π D i) :=
+  let k : Limits.pullback (limit.π D i) (q₀ ≫ Y.hom) ⟶ Limits.pullback Y.hom (limit.π D i) :=
     pullback.lift (pullback.snd _ _ ≫ q₀) (pullback.fst _ _)
       (by simp only [Category.assoc, pullback.condition])
   obtain ⟨j, g, hg, hgf⟩ := exists_hom_on_affine_chart_of_limitFacts B S hS D hD hAffine
@@ -287,8 +288,8 @@ private theorem exists_stage_atlas_factorization_of_limitFacts
   obtain ⟨p, hp, hpsnd, hps, hpe⟩ := exists_etale_chart_pullback B S hS Y.hom (D.map j.hom) q₀
     C.toStage (yoneda.map C.toChart) C.isPullback hs (represented_etale_of_isEtale B S hS q₀ he)
   refine ⟨j, C.U, p, g, hps, hpe, by rw [reassoc_of% hpsnd]; exact hg, ?_⟩
-  let v : pullback (p ≫ pullback.snd Y.hom (D.map j.hom)) (limit.π D j.left) ⟶
-      pullback (limit.π D i) (q₀ ≫ Y.hom) :=
+  let v : Limits.pullback (p ≫ pullback.snd Y.hom (D.map j.hom)) (limit.π D j.left) ⟶
+      Limits.pullback (limit.π D i) (q₀ ≫ Y.hom) :=
     pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ yoneda.map C.toChart) (by
       simp only [Category.assoc]
       rw [← C.isPullback.w, ← limit.w D j.hom]
@@ -396,7 +397,7 @@ theorem exists_morphism_after_baseChange_aux
   let d := e ≫ j.hom
   let η := iteratedBaseChangeIso (D.map j.hom) (D.map e) (D.map d)
     (D.map_comp e j.hom).symm Yᵢ
-  let raw : pullback Yᵢ.hom (D.map d) ⟶ Zᵢ.left := η.inv.left ≫ gK
+  let raw : Limits.pullback Yᵢ.hom (D.map d) ⟶ Zᵢ.left := η.inv.left ≫ gK
   have hrawa : raw ≫ Zᵢ.hom = pullback.snd Yᵢ.hom (D.map d) ≫ D.map d := by
     dsimp only [raw]
     rw [Category.assoc, hgKa]
@@ -406,21 +407,21 @@ theorem exists_morphism_after_baseChange_aux
     Over.homMk (pullback.lift raw (pullback.snd Yᵢ.hom (D.map d)) hrawa) (by simp)
   let α := iteratedBaseChangeIso (D.map d) (limit.π D k) (limit.π D i) (limit.w D d) Yᵢ
   let β := iteratedBaseChangeIso (D.map d) (limit.π D k) (limit.π D i) (limit.w D d) Zᵢ
-  let m : pullback Yᵢ.hom (limit.π D i) ⟶ pullback Yᵢ.hom (D.map d) :=
+  let m : Limits.pullback Yᵢ.hom (limit.π D i) ⟶ Limits.pullback Yᵢ.hom (D.map d) :=
     pullback.lift (pullback.fst Yᵢ.hom (limit.π D i))
       (pullback.snd Yᵢ.hom (limit.π D i) ≫ limit.π D k)
       (by rw [Category.assoc, limit.w]; exact pullback.condition)
   have hraw : m ≫ raw = f₀ := by
     let A := iteratedBaseChangeIso (D.map j.hom) (limit.π D j.left) (limit.π D i)
       (limit.w D j.hom) Yᵢ
-    let q : pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ pullback Yj.hom (limit.π D j.left) :=
+    let q : Limits.pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ Limits.pullback Yj.hom (limit.π D j.left) :=
       pullback.lift (pullback.fst _ _ ≫ p) (pullback.snd _ _)
         (by simp only [Category.assoc, pullback.condition])
     have hq : IsPullback (pullback.fst (p ≫ Yj.hom) (limit.π D j.left)) q p
         (pullback.fst Yj.hom (limit.π D j.left)) := by
       apply IsPullback.of_bot _ (by simp [q]) (IsPullback.of_hasPullback Yj.hom (limit.π D j.left))
       simpa [q] using IsPullback.of_hasPullback (p ≫ Yj.hom) (limit.π D j.left)
-    let l : pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ yoneda.obj K.U.obj :=
+    let l : Limits.pullback (p ≫ Yj.hom) (limit.π D j.left) ⟶ yoneda.obj K.U.obj :=
       K.isPullback.lift (pullback.snd _ _ ≫ limit.π D k) (pullback.fst _ _)
         (by rw [Category.assoc, limit.w]; exact pullback.condition.symm)
     have hl : q ≫ A.hom.left ≫ m ≫ η.inv.left = l ≫ pK := by
@@ -675,3 +676,4 @@ theorem exists_lift_pair_after_baseChange_of_limitFacts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

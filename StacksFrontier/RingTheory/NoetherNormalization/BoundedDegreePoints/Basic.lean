@@ -33,6 +33,7 @@ finite extension of `R / 𝔪` of degree at most `d`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open IsLocalRing
@@ -241,3 +242,4 @@ theorem Ideal.isMaximal_of_liesOver_of_forall_pow_smul_mem_span {R A : Type*}
   have : Algebra.IsIntegral (R ⧸ 𝔪) (A ⧸ P) := Algebra.IsIntegral.of_finite _ _
   exact Ideal.Quotient.maximal_of_isField P
     (isField_of_isIntegral_of_isField' (R := R ⧸ 𝔪) (Field.toIsField _))
+end Stacks

@@ -45,8 +45,8 @@ exact. The two vanishing and surjectivity inputs are proved at `u + 1` and trans
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -62,14 +62,14 @@ open Stacks.Cohomology.CoefficientLift
 /-- **`H¹(X, 𝐆_m) → H¹(U, 𝐆_m)` is surjective** for a nonempty open `U` of a smooth curve `X` over
 an algebraically closed field, at the étale coefficient universe and in every `Ext` universe. -/
 theorem surjective_etaleCohomologyRestrictionMap_multiplicativeSheaf_opens {k : Type u}
-    [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (U : X.Opens) [Nonempty U]
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     [HasExt.{w} (Sheaf (U : Scheme.{u}).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} U.ι
       (Stacks.Kummer.multiplicativeSheaf.{u, v} X) 1) := by
   have : X.smallEtaleTopology.PreservesSheafification AddCommGrpCat.uliftFunctor.{v, u + 1} :=
-    (etaleUlift_properties.{u, u + 1, v} X).1
+    (AlgebraicGeometry.etaleUlift_properties.{u, u + 1, v} X).1
   have := uliftSheafCompose_preservesFiniteLimits.{u + 1, v} X.smallEtaleTopology
   have := uliftSheafCompose_preservesFiniteColimits.{u + 1, v} X.smallEtaleTopology
   let L := sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{v, u + 1}
@@ -95,20 +95,20 @@ theorem surjective_etaleCohomologyRestrictionMap_multiplicativeSheaf_opens {k : 
   · -- restriction of sections of `⨁_x i_{x,*} 𝐙` from `X` to `U` is surjective
     have hX : IsTerminal (Scheme.Etale.mk (𝟙 X)) := isTerminalEtaleMkId X
     refine surjective_etaleCohomologyRestrictionMap_zero_of_etale U.ι (L.obj S.X₃) hX ?_
-    let W := (Scheme.Etale.smallEtaleCompose U.ι).obj
+    let W := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι).obj
       ((smallEtaleBaseChange U.ι).obj (Scheme.Etale.mk (𝟙 X)))
     have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
-    have : IsNoetherian X := { }
+    have : AlgebraicGeometry.IsNoetherian X := { }
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated g
     have : CompactSpace U := isCompact_iff_compactSpace.mp
       (TopologicalSpace.NoetherianSpace.isCompact _)
     have hsnd : IsIso (pullback.snd (𝟙 X) U.ι) := pullback_snd_iso_of_left_iso (𝟙 X) U.ι
     have hWhom : W.hom = pullback.snd (𝟙 X) U.ι ≫ U.ι := rfl
     have : CompactSpace W.left :=
-      inferInstanceAs (CompactSpace ↥(pullback (𝟙 X) U.ι : Scheme.{u}))
+      inferInstanceAs (CompactSpace ↥(Limits.pullback (𝟙 X) U.ι : Scheme.{u}))
     have : IsLocallyNoetherian W.left := isLocallyNoetherian_etale_left (X := X) W
-    have : IsNoetherian W.left := { }
+    have : AlgebraicGeometry.IsNoetherian W.left := { }
     have hinj : Function.Injective W.hom.base := fun p q h =>
       (ConcreteCategory.bijective_of_isIso (pullback.snd (𝟙 X) U.ι).base).1
         (U.ι.isOpenEmbedding.injective h)
@@ -122,7 +122,7 @@ smooth curve over an algebraically closed field `k`, `ℓ` invertible in `k` and
 sheaf on `X_étale` whose value is cyclic of order `ℓ`. Then `H²(X, F) → H²(U, F)` is surjective
 for every open `U ⊆ X`. -/
 theorem isDegreeTwoOpenRestrictionSurjective_constantSheaf_of_smoothCurve {k : Type u}
-    [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     {ℓ : ℕ} (hℓk : IsUnit (ℓ : k)) (E : AddCommGrpCat.{max (u + 1) v})
     (hE : Nonempty (E ≃+ ZMod ℓ)) :

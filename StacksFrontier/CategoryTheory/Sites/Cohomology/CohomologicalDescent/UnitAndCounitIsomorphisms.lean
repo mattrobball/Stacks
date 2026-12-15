@@ -68,17 +68,19 @@ adjoint to `g` followed by the inverse of the unit at `L`.
 * [Stacks Project, Tag 0D7R](https://stacks.math.columbia.edu/tag/0D7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open Limits ObjectProperty Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.Pretriangulated
 
 section
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
 /-- The objects `K` of the source of the left adjoint of an adjunction `F ⊣ G` at which the
@@ -87,7 +89,7 @@ unit `K ⟶ G (F K)` is invertible. -/
 arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.unitIsIso_saturated_triangulated_fullyFaithful"]
-def unitIsIso : ObjectProperty C := fun K ↦ IsIso (adj.unit.app K)
+def unitIsIso : CategoryTheory.ObjectProperty C := fun K ↦ CategoryTheory.IsIso (adj.unit.app K)
 
 /-- The objects `K` of the source of the right adjoint of an adjunction `F ⊣ G` at which the
 counit `F (G K) ⟶ K` is invertible. -/
@@ -95,37 +97,37 @@ counit `F (G K) ⟶ K` is invertible. -/
 arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.counitIsIso_saturated_triangulated_fullyFaithful"]
-def counitIsIso : ObjectProperty D := fun K ↦ IsIso (adj.counit.app K)
+def counitIsIso : CategoryTheory.ObjectProperty D := fun K ↦ CategoryTheory.IsIso (adj.counit.app K)
 
 /-- **If the unit at `K` is invertible then so is the counit at `F K`**, because `F` of the unit
 at `K` followed by the counit at `F K` is the identity. -/
-lemma isIso_counit_app_obj_of_isIso_unit_app (K : C) (hK : IsIso (adj.unit.app K)) :
-    IsIso (adj.counit.app (F.obj K)) := by
+lemma isIso_counit_app_obj_of_isIso_unit_app (K : C) (hK : CategoryTheory.IsIso (adj.unit.app K)) :
+    CategoryTheory.IsIso (adj.counit.app (F.obj K)) := by
   have := hK
   have heq : F.map (adj.unit.app K) ≫ adj.counit.app (F.obj K) = 𝟙 (F.obj K) :=
     adj.left_triangle_components K
-  have h : IsIso (F.map (adj.unit.app K) ≫ adj.counit.app (F.obj K)) := by
+  have h : CategoryTheory.IsIso (F.map (adj.unit.app K) ≫ adj.counit.app (F.obj K)) := by
     rw [heq]
-    exact (Iso.refl _).isIso_hom
-  exact IsIso.of_isIso_comp_left (F.map (adj.unit.app K)) (adj.counit.app (F.obj K))
+    exact (CategoryTheory.Iso.refl _).isIso_hom
+  exact CategoryTheory.IsIso.of_isIso_comp_left (F.map (adj.unit.app K)) (adj.counit.app (F.obj K))
 
 /-- **The left adjoint carries the unit subcategory into the counit subcategory.** -/
 lemma unitIsIso_le_counitIsIso_inverseImage :
-    adj.unitIsIso ≤ adj.counitIsIso.inverseImage F :=
-  fun _ hK ↦ adj.isIso_counit_app_obj_of_isIso_unit_app _ hK
+    (Adjunction.unitIsIso adj) ≤ (Adjunction.counitIsIso adj).inverseImage F :=
+  fun _ hK ↦ (Adjunction.isIso_counit_app_obj_of_isIso_unit_app adj _ hK)
 
 /-- The unit subcategory is closed under direct summands: a retract of `K` gives a retract of
 the arrow `adj.unit.app K`, and the isomorphisms are stable under retracts of arrows. -/
-instance unitIsIso_isStableUnderRetracts : adj.unitIsIso.IsStableUnderRetracts where
+instance unitIsIso_isStableUnderRetracts : (Adjunction.unitIsIso adj).IsStableUnderRetracts where
   of_retract h hY :=
-    MorphismProperty.of_retract (P := MorphismProperty.isomorphisms C)
-      (NatTrans.retractArrowApp adj.unit h) hY
+    CategoryTheory.MorphismProperty.of_retract (P := CategoryTheory.MorphismProperty.isomorphisms C)
+      (CategoryTheory.NatTrans.retractArrowApp adj.unit h) hY
 
 /-- The counit subcategory is closed under direct summands. -/
-instance counitIsIso_isStableUnderRetracts : adj.counitIsIso.IsStableUnderRetracts where
+instance counitIsIso_isStableUnderRetracts : (Adjunction.counitIsIso adj).IsStableUnderRetracts where
   of_retract h hY :=
-    MorphismProperty.of_retract (P := MorphismProperty.isomorphisms D)
-      (NatTrans.retractArrowApp adj.counit h) hY
+    CategoryTheory.MorphismProperty.of_retract (P := CategoryTheory.MorphismProperty.isomorphisms D)
+      (CategoryTheory.NatTrans.retractArrowApp adj.counit h) hY
 
 /-- **The unit subcategory is strictly full**: it is closed under isomorphisms, by naturality
 of the unit. -/
@@ -133,7 +135,7 @@ of the unit. -/
 the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.unitIsIso_saturated_triangulated_fullyFaithful"]
-lemma isClosedUnderIsomorphisms_unitIsIso : adj.unitIsIso.IsClosedUnderIsomorphisms :=
+lemma isClosedUnderIsomorphisms_unitIsIso : (Adjunction.unitIsIso adj).IsClosedUnderIsomorphisms :=
   Stacks.DerivedCategoryComparisons.isIso_app_isClosedUnderIsomorphisms adj.unit
 
 /-- **The counit subcategory is strictly full**: it is closed under isomorphisms, by naturality
@@ -142,7 +144,7 @@ of the counit. -/
 G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.counitIsIso_saturated_triangulated_fullyFaithful"]
-lemma isClosedUnderIsomorphisms_counitIsIso : adj.counitIsIso.IsClosedUnderIsomorphisms :=
+lemma isClosedUnderIsomorphisms_counitIsIso : (Adjunction.counitIsIso adj).IsClosedUnderIsomorphisms :=
   Stacks.DerivedCategoryComparisons.isIso_app_isClosedUnderIsomorphisms adj.counit
 
 /-- **The unit subcategory is saturated**: a direct summand of an object at which the unit is
@@ -151,8 +153,8 @@ invertible is again such an object. -/
 tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.unitIsIso_saturated_triangulated_fullyFaithful"]
-instance unitIsIso_isSaturated [HasZeroMorphisms C] : adj.unitIsIso.IsSaturated :=
-  IsSaturated.of_isStableUnderRetracts _
+instance unitIsIso_isSaturated [HasZeroMorphisms C] : (ObjectProperty.IsSaturated (Adjunction.unitIsIso adj)) :=
+  ObjectProperty.IsSaturated.of_isStableUnderRetracts _
 
 /-- **The counit subcategory is saturated**: a direct summand of an object at which the counit
 is invertible is again such an object. -/
@@ -160,8 +162,8 @@ is invertible is again such an object. -/
 the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.counitIsIso_saturated_triangulated_fullyFaithful"]
-instance counitIsIso_isSaturated [HasZeroMorphisms D] : adj.counitIsIso.IsSaturated :=
-  IsSaturated.of_isStableUnderRetracts _
+instance counitIsIso_isSaturated [HasZeroMorphisms D] : (ObjectProperty.IsSaturated (Adjunction.counitIsIso adj)) :=
+  ObjectProperty.IsSaturated.of_isStableUnderRetracts _
 
 /-- **The left adjoint is fully faithful on the unit subcategory.** The preimage of
 `g : F K ⟶ F L` is the morphism `K ⟶ G (F L)` adjoint to `g`, followed by the inverse of the
@@ -170,22 +172,22 @@ unit at `L`. -/
 arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.unitIsIso_saturated_triangulated_fullyFaithful"]
-noncomputable def fullyFaithfulιCompLeftAdjoint : (adj.unitIsIso.ι ⋙ F).FullyFaithful where
+noncomputable def fullyFaithfulιCompLeftAdjoint : ((Adjunction.unitIsIso adj).ι ⋙ F).FullyFaithful where
   preimage {K L} g :=
-    letI : IsIso (adj.unit.app L.obj) := L.property
-    homMk (adj.homEquiv K.obj (F.obj L.obj) g ≫ inv (adj.unit.app L.obj))
+    letI : CategoryTheory.IsIso (adj.unit.app L.obj) := L.property
+    homMk (adj.homEquiv K.obj (F.obj L.obj) g ≫ CategoryTheory.inv (adj.unit.app L.obj))
   map_preimage {K L} g := by
-    let : IsIso (adj.unit.app L.obj) := L.property
-    change F.map (adj.homEquiv K.obj (F.obj L.obj) g ≫ inv (adj.unit.app L.obj)) = g
-    simp only [Functor.map_comp, Adjunction.homEquiv_apply]
-    rw [Functor.map_inv, adj.inv_map_unit, ← Functor.comp_map, Category.assoc,
-      adj.counit.naturality, ← Category.assoc, adj.left_triangle_components]
+    let : CategoryTheory.IsIso (adj.unit.app L.obj) := L.property
+    change F.map (adj.homEquiv K.obj (F.obj L.obj) g ≫ CategoryTheory.inv (adj.unit.app L.obj)) = g
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Adjunction.homEquiv_apply]
+    rw [CategoryTheory.Functor.map_inv, adj.inv_map_unit, ← CategoryTheory.Functor.comp_map, CategoryTheory.Category.assoc,
+      adj.counit.naturality, ← CategoryTheory.Category.assoc, adj.left_triangle_components]
     simp
   preimage_map {K L} g := by
-    let : IsIso (adj.unit.app L.obj) := L.property
+    let : CategoryTheory.IsIso (adj.unit.app L.obj) := L.property
     apply hom_ext
-    change adj.homEquiv K.obj (F.obj L.obj) (F.map g.hom) ≫ inv (adj.unit.app L.obj) = g.hom
-    rw [Adjunction.homEquiv_apply, ← Functor.comp_map, ← adj.unit.naturality g.hom]
+    change adj.homEquiv K.obj (F.obj L.obj) (F.map g.hom) ≫ CategoryTheory.inv (adj.unit.app L.obj) = g.hom
+    rw [CategoryTheory.Adjunction.homEquiv_apply, ← CategoryTheory.Functor.comp_map, ← adj.unit.naturality g.hom]
     simp
 
 /-- **The right adjoint is fully faithful on the counit subcategory.** The preimage of
@@ -196,24 +198,24 @@ arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.counitIsIso_saturated_triangulated_fullyFaithful",
   sga "4 I 6.4" "more general"]
-noncomputable def fullyFaithfulιCompRightAdjoint : (adj.counitIsIso.ι ⋙ G).FullyFaithful where
+noncomputable def fullyFaithfulιCompRightAdjoint : ((Adjunction.counitIsIso adj).ι ⋙ G).FullyFaithful where
   preimage {A B} g :=
-    letI : IsIso (adj.counit.app A.obj) := A.property
-    homMk (inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm g)
+    letI : CategoryTheory.IsIso (adj.counit.app A.obj) := A.property
+    homMk (CategoryTheory.inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm g)
   map_preimage {A B} g := by
-    let : IsIso (adj.counit.app A.obj) := A.property
+    let : CategoryTheory.IsIso (adj.counit.app A.obj) := A.property
     change
-      G.map (inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm g) = g
-    rw [Functor.map_comp, Functor.map_inv, adj.inv_counit_map]
+      G.map (CategoryTheory.inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm g) = g
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv, adj.inv_counit_map]
     change (adj.homEquiv (G.obj A.obj) B.obj) ((adj.homEquiv (G.obj A.obj) B.obj).symm g) = g
     exact (adj.homEquiv (G.obj A.obj) B.obj).apply_symm_apply g
   preimage_map {A B} g := by
-    let : IsIso (adj.counit.app A.obj) := A.property
+    let : CategoryTheory.IsIso (adj.counit.app A.obj) := A.property
     apply hom_ext
     change
-      inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm (G.map g.hom) = g.hom
+      CategoryTheory.inv (adj.counit.app A.obj) ≫ (adj.homEquiv (G.obj A.obj) B.obj).symm (G.map g.hom) = g.hom
     rw [adj.homEquiv_counit]
-    change inv (adj.counit.app A.obj) ≫ ((G ⋙ F).map g.hom ≫ adj.counit.app B.obj) = g.hom
+    change CategoryTheory.inv (adj.counit.app A.obj) ≫ ((G ⋙ F).map g.hom ≫ adj.counit.app B.obj) = g.hom
     rw [adj.counit.naturality g.hom]
     simp
 
@@ -227,31 +229,31 @@ comparison of the two inclusions. -/
   sga "4 IV 4.3.5" "partial",
   sga "4 Vbis 2.2.5" "partial",
   sga "4 Vbis 2.4.9" "partial"]
-noncomputable def fullyFaithfulιCompLeftAdjointOfLE {P : ObjectProperty C}
-    (h : P ≤ adj.unitIsIso) : (P.ι ⋙ F).FullyFaithful :=
-  ((ObjectProperty.fullyFaithfulιOfLE h).comp adj.fullyFaithfulιCompLeftAdjoint).ofIso
-    ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-      (ObjectProperty.ιOfLECompιIso h) F)
+noncomputable def fullyFaithfulιCompLeftAdjointOfLE {P : CategoryTheory.ObjectProperty C}
+    (h : P ≤ (Adjunction.unitIsIso adj)) : (P.ι ⋙ F).FullyFaithful :=
+  ((fullyFaithfulιOfLE h).comp (Adjunction.fullyFaithfulιCompLeftAdjoint adj)).ofIso
+    ((CategoryTheory.Functor.associator _ _ _).symm ≪≫ CategoryTheory.Functor.isoWhiskerRight
+      (ιOfLECompιIso h) F)
 
 /-- **The right adjoint is fully faithful on any subcategory of the counit subcategory.**
 `CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjoint` transported along the bound
 `Q ≤ adj.counitIsIso`, exactly as for the left adjoint. -/
 @[sga "4 I 6.4" "more general", sga "4 IV 9.1.1" "partial"]
-noncomputable def fullyFaithfulιCompRightAdjointOfLE {Q : ObjectProperty D}
-    (h : Q ≤ adj.counitIsIso) : (Q.ι ⋙ G).FullyFaithful :=
-  ((ObjectProperty.fullyFaithfulιOfLE h).comp adj.fullyFaithfulιCompRightAdjoint).ofIso
-    ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-      (ObjectProperty.ιOfLECompιIso h) G)
+noncomputable def fullyFaithfulιCompRightAdjointOfLE {Q : CategoryTheory.ObjectProperty D}
+    (h : Q ≤ (Adjunction.counitIsIso adj)) : (Q.ι ⋙ G).FullyFaithful :=
+  ((fullyFaithfulιOfLE h).comp (Adjunction.fullyFaithfulιCompRightAdjoint adj)).ofIso
+    ((CategoryTheory.Functor.associator _ _ _).symm ≪≫ CategoryTheory.Functor.isoWhiskerRight
+      (ιOfLECompιIso h) G)
 
 end
 
 section Triangulated
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
-  [HasShift C ℤ] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated C] [Pretriangulated D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  [HasZeroObject C] [HasZeroObject D] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D]
+  [CategoryTheory.HasShift C ℤ] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated C] [CategoryTheory.Pretriangulated D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.CommShift ℤ] [G.CommShift ℤ]
   [adj.IsTriangulated]
 
@@ -262,7 +264,7 @@ triangle to the third by the five lemma for triangles. -/
 an arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.unitIsIso_saturated_triangulated_fullyFaithful"]
-instance unitIsIso_isTriangulated : adj.unitIsIso.IsTriangulated :=
+instance unitIsIso_isTriangulated : (Adjunction.unitIsIso adj).IsTriangulated :=
   Stacks.DerivedCategoryComparisons.isIso_app_isTriangulated (𝟭 C) (F ⋙ G) adj.unit
 
 /-- **The counit subcategory is triangulated.** -/
@@ -270,7 +272,7 @@ instance unitIsIso_isTriangulated : adj.unitIsIso.IsTriangulated :=
 for an arbitrary adjunction F ⊣ G; the tag, for the
 derived adjunction Lf^* ⊣ Rf_* of a morphism of ringed topoi, is
 Stacks.Cohomology.CohomologicalDescent.counitIsIso_saturated_triangulated_fullyFaithful"]
-instance counitIsIso_isTriangulated : adj.counitIsIso.IsTriangulated :=
+instance counitIsIso_isTriangulated : (Adjunction.counitIsIso adj).IsTriangulated :=
   Stacks.DerivedCategoryComparisons.isIso_app_isTriangulated (G ⋙ F) (𝟭 D)
     adj.counit
 
@@ -279,3 +281,4 @@ end Triangulated
 end CategoryTheory.Adjunction
 
 end
+end Stacks

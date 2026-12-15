@@ -44,7 +44,7 @@ In the namespace `AlgebraicGeometry.Stack.FlatFppf`:
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Stack.FlatFppf.isDenseSubsite_affineInclusion_fppfTopology
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.isDenseSubsite_affineInclusion_fppfTopology
 
 @[expose] public noncomputable section
 
@@ -56,7 +56,7 @@ universe u v w t r m i
 
 /-- Flatness of morphisms of schemes as a `MorphismProperty`, so that instance search finds the
 stability instances of its precoverage. -/
-private abbrev flatSchemeMorphisms : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+private abbrev _root_.Stacks.flatSchemeMorphisms : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   @AlgebraicGeometry.Flat
 
 namespace Stacks.PresheafOfModules
@@ -118,7 +118,7 @@ theorem isSheaf_of_isIso_restrictionBaseChange_flat_of_flat_refinements
     rw [L.map_comp]
     infer_instance
   have h := isSheafFor_of_isIso_restrictionBaseChange R M (E.pullback₂ f).X g
-    (fun k l => pullback (g k) (g l)) (fun k l => pullback.fst (g k) (g l))
+    (fun k l => Limits.pullback (g k) (g l)) (fun k l => pullback.fst (g k) (g l))
     (fun k l => pullback.snd (g k) (g l)) (fun _ _ => pullback.condition)
     (hff (E.pullback₂ f) inferInstance he'')
     (fun k l => hpo (IsPullback.of_hasPullback (g k) (g l))) (fun k => hM _ (hfl k))
@@ -134,31 +134,31 @@ namespace AlgebraicGeometry.Stack.AffineCategory
 
 open Stacks.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u})
-  (hR : R = (toScheme B S hS p).op ⋙ Scheme.Γ)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (R : (Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u})
+  (hR : R = (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p).op ⋙ Scheme.Γ)
 include hR
 
 /-- **A presheaf of modules on the affine subcategory which is cartesian along the arrows lying
 over flat morphisms is a sheaf** for each of the five associated affine topologies of Stacks
 0H0A; `AlgebraicGeometry.Stack.AffineCategory.isSheaf_of_cartesian` asks for all arrows. -/
-theorem isSheaf_of_isIso_restrictionBaseChange_flat (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.isSheaf_of_isIso_restrictionBaseChange_flat (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : Stacks.AlgebraicGeometry.SiteKind)
     (M : PresheafOfModules.{max m u} (R ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {x y : AffineCategory B S hS p} (f : x ⟶ y), Flat ((toScheme B S hS p).map f) →
+    (hM : ∀ {x y : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p} (f : x ⟶ y), Flat ((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p).map f) →
       IsIso (restrictionBaseChange.{v, w, u, m} M f.op)) :
-    Presheaf.IsSheaf (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedAffineTopology B S hS p (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ))
       M.presheaf := by
-  have := hasPullbacks B S hS p hp
-  have := preservesPullbacks_toScheme B S hS p hp
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.hasPullbacks B S hS p hp
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.preservesPullbacks_toScheme B S hS p hp
   refine isSheaf_of_isIso_restrictionBaseChange_flat_of_flat_refinements
-    (toScheme B S hS p) R ?_ ?_ M hM _ ?_
+    (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p) R ?_ ?_ M hM _ ?_
   · intro x E hfin hE
-    exact faithfullyFlat_pi_map B S hS p R hR E hfin hE
+    exact Stacks.AlgebraicGeometry.Stack.AffineCategory.faithfullyFlat_pi_map B S hS p R hR E hfin hE
   · intro _ _ _ _ _ _ _ _ h
-    exact isPushout_map B S hS p R hR hp h
+    exact Stacks.AlgebraicGeometry.Stack.AffineCategory.isPushout_map B S hS p R hR hp h
   · intro x T hT
-    obtain ⟨E, hfin, hE, -, hle⟩ := exists_finite_flat_covering B S hS p hp τ T hT
+    obtain ⟨E, hfin, hE, -, hle⟩ := Stacks.AlgebraicGeometry.Stack.AffineCategory.exists_finite_flat_covering B S hS p hp τ T hT
     exact ⟨E, hfin, hE, hle⟩
 
 end AlgebraicGeometry.Stack.AffineCategory
@@ -196,38 +196,38 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Stack.FlatFppf
 
-attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
-  wEqualsLocallyBijective_fppfAssociatedTopology_succ
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.hasSheafify_fppfAssociatedTopology_succ
+  Stacks.AlgebraicGeometry.Stack.wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
 section SheafFlatBaseChange
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] hasSheafify_fppfTopology_largeSections
-  wEqualsLocallyBijective_fppfTopology_largeSections
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppfTopology_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_largeSections
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 open Stacks.Cohomology.HypercohomologyEdge
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 
-attribute [local instance] isGrothendieckAbelian_ambientModulesSucc
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isGrothendieckAbelian_ambientModulesSucc
 
 -- the small-Hom model of the derived category of presheaves of modules has a free universe,
 -- which instance search cannot solve; the edge morphism is read at the standard model
 attribute [-instance] Stacks.ModulesOnACategory.QuasiCoherentEquivalence.derivedPresheafCategory
 
-variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
 /-! ### Step 1: the base change property forces `D_{LQCoh^fbc}` -/
 
 /-- The adjoint transpose of `f = α ≫ β ≫ G γ` is invertible if `α` and `γ` are and the transpose
 of `β` is. -/
-private theorem isIso_homEquiv_symm_of_eq_comp {C D : Type*} [Category* C] [Category* D]
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_of_eq_comp {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {X Y : C} {Z W : D} (f : X ⟶ G.obj W) (α : X ⟶ Y)
     (β : Y ⟶ G.obj Z) (γ : Z ⟶ W) [IsIso α] [IsIso γ] (hβ : IsIso ((adj.homEquiv _ _).symm β))
     (e : f = α ≫ β ≫ G.map γ) : IsIso ((adj.homEquiv _ _).symm f) := by
@@ -239,50 +239,50 @@ cohomology of `RΓ(-, K)` cartesian**: for `a : x ⟶ x'` over a flat morphism o
 the adjoint transpose `H^q(x', K) ⊗_{𝒪(x')} 𝒪(x) ⟶ H^q(x, K)` of the derived restriction is an
 isomorphism, being `H^q(x', K) ⊗ 𝒪(x) ≅ H^q(RΓ(x', K) ⊗^L 𝒪(x))` (flat base change commutes with
 cohomology) followed by `H^q` of the base change map. -/
-theorem isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    (hK : HasAffineDerivedSectionsBaseChange B S hS 𝒳 K)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    (hK : Stacks.AlgebraicGeometry.Stack.FlatFppf.HasAffineDerivedSectionsBaseChange B S hS 𝒳 K)
     {x x' : 𝒳.val.val.obj} (a : x ⟶ x')
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
-    (hx' : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
+    (hx : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
+    (hx' : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
     (ha : Flat (B.inclusion.map (𝒳.val.val.p.map a).left)) (q : ℤ) :
     haveI : IsGrothendieckAbelian.{u + 1}
-        (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) :=
-      SheafOfModules.isGrothendieckAbelian_of_univLE.{u + 1} _
+        (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)) :=
+      Stacks.SheafOfModules.isGrothendieckAbelian_of_univLE.{u + 1} _
     haveI : PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1}
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom) :=
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom) :=
       Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteLimits _
     haveI : PreservesFiniteColimits (ModuleCat.restrictScalars.{u + 1}
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom) :=
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom) :=
       Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteColimits _
-    IsIso (((moduleBaseChangeAdj.{u, u + 1} ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
+    IsIso (((moduleBaseChangeAdj.{u, u + 1} ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
       ((derivedSectionsRestrictHomology.{_, _, _, u + 1, u + 1}
-        (ambientRingStructureSheaf B S hS 𝒳) a q).app K)) := by
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳) a q).app K)) := by
   have : IsGrothendieckAbelian.{u + 1}
-      (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) :=
-    SheafOfModules.isGrothendieckAbelian_of_univLE.{u + 1} _
-  let O := ambientRingStructureSheaf B S hS 𝒳
+      (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)) :=
+    Stacks.SheafOfModules.isGrothendieckAbelian_of_univLE.{u + 1} _
+  let O := Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳
   have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
     Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteLimits _
   have : PreservesFiniteColimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
     Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteColimits _
   have h := homEquiv_symm_homology_eq.{u, u + 1} (O.obj.map a.op)
-    (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x') (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x') (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)
     ((derivedSections.{_, _, _, u + 1, u + 1} O x').obj K)
     ((derivedSections.{_, _, _, u + 1, u + 1} O x).obj K)
     ((derivedSectionsRestrict.{_, _, _, u + 1, u + 1} O a).app K) q
   have := isIso_baseChangeHomologyComparison_of_flat.{u, u + 1} (O.obj.map a.op)
-    (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x') (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)
-    (flat_structureSheaf_map_of_flat B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x') (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)
+    (Stacks.AlgebraicGeometry.Stack.flat_structureSheaf_map_of_flat B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       B.topology le_rfl a ha hx hx') ((derivedSections.{_, _, _, u + 1, u + 1} O x').obj K) q
   have := hK a hx hx'
   have hbc : IsIso ((DerivedCategory.homologyFunctor _ q).map
-      (((dBaseChangeAdj.{u, u + 1} (O.obj.map a.op) (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
+      (((dBaseChangeAdj.{u, u + 1} (O.obj.map a.op) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
           ((derivedSectionsRestrict.{_, _, _, u + 1, u + 1} O a).app K))) :=
-    Functor.map_isIso _ (derivedSectionsBaseChange B S hS 𝒳 a K)
+    Functor.map_isIso _ (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 a K)
   exact (congrArg IsIso h).mpr inferInstance
 
 /-- **Over an affine object, the base change property of Stacks 0H15 makes hypercohomology the
@@ -297,31 +297,31 @@ subsite is an fppf sheaf (faithfully flat descent,
 `AlgebraicGeometry.Stack.AffineCategory.isSheaf_of_isIso_restrictionBaseChange_flat`), and the
 sheafification unit is invertible there (`Stacks.Sites.isIso_toSheafify_app_of_isSheaf_comp`,
 the affine subsite being dense, Stacks 0H0B). -/
-theorem isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    (hK : HasAffineDerivedSectionsBaseChange B S hS 𝒳 K)
-    (y : 𝒳.val.val.obj) (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    (hK : Stacks.AlgebraicGeometry.Stack.FlatFppf.HasAffineDerivedSectionsBaseChange B S hS 𝒳 K)
+    (y : 𝒳.val.val.obj) (hy : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
     (q : ℤ) :
-    IsIso ((hypercohomologyEdge.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) y
+    IsIso ((hypercohomologyEdge.{_, _, _, u + 1, u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳) y
       q).app K) := by
-  let O := ambientRingStructureSheaf B S hS 𝒳
+  let O := Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳
   let P := (DerivedCategory.homologyFunctor (PresheafOfModules.{u + 1} O.obj) q).obj
     ((derivedSectionsPresheaf.{_, _, _, u + 1, u + 1} O).obj K)
   -- `P` is cartesian along flat arrows between objects lying over affine schemes
   have hcart : ∀ {x x' : 𝒳.val.val.obj} (a : x ⟶ x'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
       Flat (B.inclusion.map (𝒳.val.val.p.map a).left) →
       IsIso (((moduleBaseChangeAdj.{u, u + 1} (O.obj.map a.op)
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)).homEquiv _ _).symm
           ((PresheafOfModules.restriction O.obj a.op).app P)) := by
     intro x x' a hx hx' ha
     have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
       Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteLimits _
     have : PreservesFiniteColimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
       Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteColimits _
-    have hD := isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat B S hS 𝒳 K hK a hx hx'
+    have hD := Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat B S hS 𝒳 K hK a hx hx'
       ha q
     have h1 := sectionsEvaluationIso_restrict.{_, _, _, u + 1, u + 1} O a q K
     have e : (PresheafOfModules.restriction O.obj a.op).app P =
@@ -332,17 +332,17 @@ theorem isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange
       exact ((congrArg (fun m => (PresheafOfModules.restriction O.obj a.op).app P ≫ m)
         ((ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom).map_id _)).trans
           (Category.comp_id _)).symm
-    exact isIso_homEquiv_symm_of_eq_comp _ _ _ _ _ hD e
+    exact Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_of_eq_comp _ _ _ _ _ hD e
   -- so its restriction to the affine subsite is an fppf sheaf
-  have hPs : Presheaf.IsSheaf (affineFppfRingedSite B S hS 𝒳).J
-      ((AffineCategory.inclusion B S hS 𝒳.val.val.p).op ⋙ P.presheaf) :=
-    AffineCategory.isSheaf_of_isIso_restrictionBaseChange_flat B S hS 𝒳.val.val.p
-      (affineStructureCommPresheaf B S hS 𝒳.val.val.p) rfl 𝒳.val.isFiberedInGroupoids .fppf
-      ((PresheafOfModules.pushforward₀ (AffineCategory.inclusion B S hS 𝒳.val.val.p) O.obj).obj P)
+  have hPs : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.FlatFppf.affineFppfRingedSite B S hS 𝒳).J
+      ((Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p).op ⋙ P.presheaf) :=
+    Stacks.AlgebraicGeometry.Stack.AffineCategory.isSheaf_of_isIso_restrictionBaseChange_flat B S hS 𝒳.val.val.p
+      (Stacks.AlgebraicGeometry.Stack.affineStructureCommPresheaf B S hS 𝒳.val.val.p) rfl 𝒳.val.isFiberedInGroupoids .fppf
+      ((PresheafOfModules.pushforward₀ (Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p) O.obj).obj P)
       fun {z z'} f hf => hcart f.hom z.property z'.property hf
   rw [isIso_hypercohomologyEdge_app_iff, cohomologyPresheafUnit_app]
-  have hiso := Stacks.Sites.isIso_toSheafify_app_of_isSheaf_comp (affineFppfRingedSite B S hS 𝒳).J
-    (fppfTopology B S hS 𝒳) (AffineCategory.inclusion B S hS 𝒳.val.val.p) P.presheaf hPs ⟨y, hy⟩
+  have hiso := Stacks.Sites.isIso_toSheafify_app_of_isSheaf_comp (Stacks.AlgebraicGeometry.Stack.FlatFppf.affineFppfRingedSite B S hS 𝒳).J
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p) P.presheaf hPs ⟨y, hy⟩
   have : IsIso ((forget₂ (ModuleCat.{u + 1} (O.obj.obj (op y))) AddCommGrpCat.{u + 1}).map
       ((PresheafOfModules.evaluation O.obj (op y)).map
         ((PresheafOfModules.sheafificationAdjunction (𝟙 O.obj)).unit.app P))) := hiso
@@ -360,17 +360,17 @@ cartesian along flat arrows (`isIso_homEquiv_symm_derivedSectionsRestrictHomolog
 `H^q K` is an fppf, hence étale, sheaf cartesian on flat arrows between affine objects, which is
 membership in `LQCoh^fbc(𝒪_𝒳)`
 (`isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows`). -/
-theorem derivedCategoryB_sheafFlatBaseChangeModulesSucc_of_hasAffineDerivedSectionsBaseChange
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    (hK : HasAffineDerivedSectionsBaseChange B S hS 𝒳 K) :
-    DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedCategoryB_sheafFlatBaseChangeModulesSucc_of_hasAffineDerivedSectionsBaseChange
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    (hK : Stacks.AlgebraicGeometry.Stack.FlatFppf.HasAffineDerivedSectionsBaseChange B S hS 𝒳 K) :
+    Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.Stack.FlatFppf.sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K := by
   intro q
-  let O := ambientRingStructureSheaf B S hS 𝒳
+  let O := Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳
   let F := (DerivedCategory.homologyFunctor (SheafOfModules.{u + 1} O) q).obj K
-  have hsh : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
+  have hsh : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
       F.val.presheaf :=
-    F.isSheaf.of_le (associatedTopology_mono B S hS 𝒳.val.val.p (etaleTopology_le_topology B))
-  refine isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows.{u, u + 1,
+    F.isSheaf.of_le (Stacks.AlgebraicGeometry.Stack.associatedTopology_mono B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))
+  refine Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows.{u, u + 1,
     u, u} B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.val hsh
     fun x x' a ha hx hx' => ?_
   rw [← ConcreteCategory.isIso_iff_bijective]
@@ -378,10 +378,10 @@ theorem derivedCategoryB_sheafFlatBaseChangeModulesSucc_of_hasAffineDerivedSecti
     Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteLimits _
   have : PreservesFiniteColimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
     Stacks.Cohomology.HypercohomologyEdge.restrictScalars_preservesFiniteColimits _
-  have hD := isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat B S hS 𝒳 K hK a hx hx'
+  have hD := Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_derivedSectionsRestrictHomology_of_flat B S hS 𝒳 K hK a hx hx'
     ha q
-  have := isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange B S hS 𝒳 K hK x hx q
-  have := isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange B S hS 𝒳 K hK x'
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange B S hS 𝒳 K hK x hx q
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_hypercohomologyEdge_app_of_hasAffineDerivedSectionsBaseChange B S hS 𝒳 K hK x'
     hx' q
   have hsq := derivedSectionsRestrictHomology_app_comp_hypercohomologyEdge.{_, _, _, u + 1, u + 1}
     O a q K
@@ -390,7 +390,7 @@ theorem derivedCategoryB_sheafFlatBaseChangeModulesSucc_of_hasAffineDerivedSecti
         (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom).map
           ((hypercohomologyEdge O x q).app K) := by
     rw [eq_comm, IsIso.inv_comp_eq, hsq]
-  exact (isIso_homEquiv_symm_of_eq_comp _ _ _ _ _ hD e :)
+  exact (Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_homEquiv_symm_of_eq_comp _ _ _ _ _ hD e :)
 
 end SheafFlatBaseChange
 

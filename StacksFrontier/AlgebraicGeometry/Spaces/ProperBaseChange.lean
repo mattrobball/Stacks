@@ -44,15 +44,17 @@ than to a chosen fibre product.
 * [Stacks Project, Tag 04WP](https://stacks.math.columbia.edu/tag/04WP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-compactness of a morphism of algebraic spaces over `S` is stable under base change. -/
 instance isQuasiCompact_isStableUnderBaseChange :
@@ -169,7 +171,7 @@ instance isProper_isStableUnderBaseChange :
   rintro X Y Y' T f g f' g' hpb ⟨hsep, hft, huc⟩
   let R : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have : (MorphismProperty.presheaf R).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange R
@@ -186,3 +188,4 @@ instance isProper_isStableUnderBaseChange :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

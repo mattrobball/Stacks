@@ -53,17 +53,19 @@ the chart projection of `g^♯(s)` is the pullback of `s`
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor
   commRingImageAdjunction)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 omit hS in
@@ -139,7 +141,7 @@ theorem fSharpInverseImage_inverseImageChartSection (g : X ⟶ Y)
   rw [CategoryTheory.Functor.map_comp] at h2
   have h3 := forget_map_fSharp_app B S hS g (op d.V) s
   have h4 : (smallEtaleDirectImage B S hS g ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op d.V)).map
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op d.V)).map
         ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map ρ)
         (((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map ε).hom.app
           (op d.V) s) = (structureSharpSet B S hS g).hom.app (op d.V) s := by
@@ -161,8 +163,8 @@ defining ideal of `g⁻¹(Z)` over the chart of `X` is a combination of images o
 `g⁻¹𝒪_Y` attached to sections of the defining ideal of `Z`. -/
 theorem exists_sum_fSharpInverseImage_of_mem_definingIdealAt (g : X ⟶ Y)
     (Z : ClosedSubspaces B S hS Y.obj) (d : ChartDiagram B S hS X.obj Y.obj g.hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)]
     (x : ToType ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op d.U)))
     (hx : x ∈ definingIdealAt B S hS X (preimageSubspace B S hS g Z) (op d.U)) :
@@ -188,8 +190,8 @@ open Deformation.ToposThickening.ReductionPresentation in
 theorem exists_sum_ringMapApp_of_mem_definingIdealAt (g : X ⟶ Y)
     (Z : ClosedSubspaces B S hS Y.obj) (W : SmallEtale B S hS X.obj) (V : SmallEtale B S hS Y.obj)
     (q : W.obj.left ⟶ V.obj.left) (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ g.hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
     (x : ToType ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O).obj.obj (op W)))
     (hx : x ∈ definingIdealAt B S hS X (preimageSubspace B S hS g Z) (op W)) :
@@ -253,3 +255,4 @@ theorem kernelGeneratedByImage_preimageSubspace (g : X ⟶ Y) (Z : ClosedSubspac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,9 +75,9 @@ private theorem pullbackSection_pullbackComp_pullbackCongr_trans {S P T : Scheme
     (hτ : V' ≤ τ ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullbackComp c σ).app M ≪≫
         (Scheme.Modules.pullbackCongr hcs).app M ≪≫ ψ).hom.val.app (op V')
-        (Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V' hV
-          (Scheme.Modules.pullbackSection σ M U W hW a))
-      = ψ.hom.val.app (op V') (Scheme.Modules.pullbackSection τ M U V' hτ a) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V' hV
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ M U W hW a))
+      = ψ.hom.val.app (op V') (AlgebraicGeometry.Scheme.Modules.pullbackSection τ M U V' hτ a) := by
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op V') _) ?_
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op V') _) ?_
   exact congrArg (fun z => ψ.hom.val.app (op V') z)
@@ -105,10 +105,10 @@ public theorem pullbackSection_fourComparisons_map {Y P Q C : Scheme.{u}} (c : Y
         (Scheme.Modules.pullbackCongr hcs).app M ≪≫
           ((Scheme.Modules.pullbackComp cm ch).app M).symm ≪≫
             (Scheme.Modules.pullback cm).mapIso ti).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback b).obj M) T W hτ
-          (Scheme.Modules.pullbackSection b M U T hb a))
-      = Scheme.Modules.pullbackSection cm N Tc W hf
-          (ti.hom.val.app (op Tc) (Scheme.Modules.pullbackSection ch M U Tc hc a)) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback b).obj M) T W hτ
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection b M U T hb a))
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection cm N Tc W hf
+          (ti.hom.val.app (op Tc) (AlgebraicGeometry.Scheme.Modules.pullbackSection ch M U Tc hc a)) := by
   have hcc : W ≤ (cm ≫ ch) ⁻¹ᵁ U := hf.trans (cm.preimage_mono hc)
   refine (pullbackSection_pullbackComp_pullbackCongr_trans c b (cm ≫ ch) hcs M
     (((Scheme.Modules.pullbackComp cm ch).app M).symm ≪≫ (Scheme.Modules.pullback cm).mapIso ti)
@@ -117,7 +117,7 @@ public theorem pullbackSection_fourComparisons_map {Y P Q C : Scheme.{u}} (c : Y
   refine Eq.trans (congrArg
     (fun z => ((Scheme.Modules.pullback cm).map ti.hom).val.app (op W) z)
     (pullbackComp_inv_pullbackSection cm ch M U Tc W hc hf hcc a)) ?_
-  exact Scheme.Modules.pullbackSection_naturality cm ti.hom Tc W hf _
+  exact AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality cm ti.hom Tc W hf _
 
 /-- **`Stacks.RelativeProj.chartFactorisationPullbackTwistIso` is
 `…RelativeProj.chartFactorisationTwistIso` followed by the transport along
@@ -192,12 +192,12 @@ public theorem chartFactorisationTwistIso_hom_pullbackSection {Y : Scheme.{u}}
     (W : Y.Opens) (hτ : W ≤ g ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V))
     (hf : W ≤ h ⁻¹ᵁ ⊤) (m : Γ(F, V)) :
     (chartFactorisationTwistIso V hV g h hgh).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((Scheme.Modules.pullback (bundlePresentationIso F).inv).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F)))
           (projectiveBundleToBase X F ⁻¹ᵁ V) W hτ
-          (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F))
             ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -205,8 +205,8 @@ public theorem chartFactorisationTwistIso_hom_pullbackSection {Y : Scheme.{u}}
             ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
               (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-              (unitSection (symGradedBundle F).toBase F V m))))
-      = Scheme.Modules.pullbackSection h
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))))
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection h
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ W hf
@@ -227,9 +227,9 @@ public theorem chartFactorisationTwistIso_hom_pullbackSection {Y : Scheme.{u}}
     ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
         (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
       (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-      (unitSection (symGradedBundle F).toBase F V m))) ?_
+      (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))) ?_
   exact congrArg
-    (Scheme.Modules.pullbackSection h
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection h
       (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         ((schemeSheafGradedAlgebra F
           (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ W hf)
@@ -255,12 +255,12 @@ public theorem chartFactorisationPullbackTwistIso_hom_val_app {Y : Scheme.{u}}
         (localDegreeOne V m₀).val = ⊤) (W : Y.Opens)
     (hτ : W ≤ g ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V)) (m : Γ(F, V)) :
     (chartFactorisationPullbackTwistIso V hV g h hgh hg).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((Scheme.Modules.pullback (bundlePresentationIso F).inv).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F)))
           (projectiveBundleToBase X F ⁻¹ᵁ V) W hτ
-          (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F))
             ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -268,7 +268,7 @@ public theorem chartFactorisationPullbackTwistIso_hom_val_app {Y : Scheme.{u}}
             ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
               (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-              (unitSection (symGradedBundle F).toBase F V m))))
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))))
       = ((chartFactorisationTwistIso V hV g h hgh).hom ≫
           ((Scheme.Modules.pullbackCongr
               (toProj_chartFactor _ (localDegreeOne V m₀).property h hg).symm).app
@@ -276,12 +276,12 @@ public theorem chartFactorisationPullbackTwistIso_hom_val_app {Y : Scheme.{u}}
               ((schemeSheafGradedAlgebra F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1)).hom).val.app (op W)
         (
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((Scheme.Modules.pullback (bundlePresentationIso F).inv).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F)))
           (projectiveBundleToBase X F ⁻¹ᵁ V) W hτ
-          (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F))
             ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -289,7 +289,7 @@ public theorem chartFactorisationPullbackTwistIso_hom_val_app {Y : Scheme.{u}}
             ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
               (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-              (unitSection (symGradedBundle F).toBase F V m))))) :=
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))))) :=
   Stacks.AlgebraicGeometry.ChartCocycleRigidity.app_val_congr
     (chartFactorisationPullbackTwistIso_hom V hV g h hgh hg) (op W) _
 
@@ -313,7 +313,7 @@ public theorem pullbackCongr_hom_pullbackSection_chartDegreeOneSection_resT {Y :
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1)).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection h
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection h
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ W hf
@@ -355,12 +355,12 @@ public theorem chartFactorisationPullbackTwistIso_hom_pullbackSection {Y : Schem
         (localDegreeOne V m₀).val = ⊤) (W : Y.Opens)
     (hτ : W ≤ g ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V)) (m : Γ(F, V)) :
     (chartFactorisationPullbackTwistIso V hV g h hgh hg).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((Scheme.Modules.pullback (bundlePresentationIso F).inv).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F)))
           (projectiveBundleToBase X F ⁻¹ᵁ V) W hτ
-          (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F))
             ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -368,7 +368,7 @@ public theorem chartFactorisationPullbackTwistIso_hom_pullbackSection {Y : Schem
             ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
               (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-              (unitSection (symGradedBundle F).toBase F V m))))
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))))
       = resT W (pullbackDegreeSection _
           (chartFactor _ (localDegreeOne V m₀).property h hg) (localDegreeOne V m)) :=
   have hf : W ≤ h ⁻¹ᵁ ⊤ := le_top.trans (Scheme.Hom.preimage_top h).ge
@@ -395,12 +395,12 @@ public theorem localSectionPullbackTwistIso_hom_pullbackSection (hV : IsAffineOp
         (localDegreeOne V m₀).val = ⊤) (W : V.toScheme.Opens)
     (hτ : W ≤ localSection V q e hV hq ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V)) (m : Γ(F, V)) :
     (localSectionPullbackTwistIso V q e hV hq hg).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection (localSection V q e hV hq)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (localSection V q e hV hq)
           ((Scheme.Modules.pullback (bundlePresentationIso F).inv).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F)))
           (projectiveBundleToBase X F ⁻¹ᵁ V) W hτ
-          (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
               (isQuasicoherentPieces_of_isQuasicoherent F))
             ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -408,7 +408,7 @@ public theorem localSectionPullbackTwistIso_hom_pullbackSection (hV : IsAffineOp
             ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                 (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
               (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-              (unitSection (symGradedBundle F).toBase F V m))))
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V m))))
       = resT W (pullbackDegreeSection _
           (chartFactor _ (localDegreeOne V m₀).property (localChartMap V q e hq) hg)
           (localDegreeOne V m)) :=
@@ -444,9 +444,9 @@ public theorem pullbackSection_compCongrTrans_map {S P T : Scheme.{u}} (c : T �
     (hτ : V' ≤ τ ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullbackComp c σ).app M ≪≫
         (Scheme.Modules.pullbackCongr hcs).app M ≪≫ ψ).hom.val.app (op V')
-        (Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V' hV
-          (Scheme.Modules.pullbackSection σ M U W hW a))
-      = ψ.hom.val.app (op V') (Scheme.Modules.pullbackSection τ M U V' hτ a) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V' hV
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ M U W hW a))
+      = ψ.hom.val.app (op V') (AlgebraicGeometry.Scheme.Modules.pullbackSection τ M U V' hτ a) :=
   pullbackSection_pullbackComp_pullbackCongr_trans c σ τ hcs M ψ U W V' hW hV hτ a
 
 end ChainOfSections
@@ -496,11 +496,11 @@ public theorem restrictChartFactorisationTwistIso_hom_pullbackSection (W : V.toS
     (hWV : W ≤ V.ι ⁻¹ᵁ V) (hσV : V ≤ σ ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V))
     (hτ : W ≤ τ ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V)) (hf : W ≤ h ⁻¹ᵁ ⊤) (x : Γ(F, V)) :
     (restrictChartFactorisationTwistIso V hV σ τ hcs h hgh).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection V.ι
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection V.ι
           ((Scheme.Modules.pullback σ).obj (tautologicalDatumTwist F)) V W hWV
-          (Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
             (projectiveBundleToBase X F ⁻¹ᵁ V) V hσV
-            (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
               (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
                 (isQuasicoherentPieces_of_isQuasicoherent F))
               ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -508,8 +508,8 @@ public theorem restrictChartFactorisationTwistIso_hom_pullbackSection (W : V.toS
               ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                   (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
                 (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-                (unitSection (symGradedBundle F).toBase F V x)))))
-      = Scheme.Modules.pullbackSection h
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V x)))))
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection h
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ W hf
@@ -554,11 +554,11 @@ public theorem restrictChartFactorisationPullbackTwistIso_hom_pullbackSection {m
     (hσV : V ≤ σ ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V))
     (hτ : W ≤ τ ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ V)) (x : Γ(F, V)) :
     (restrictChartFactorisationPullbackTwistIso V hV σ τ hcs h hgh hg).hom.val.app (op W)
-        (Scheme.Modules.pullbackSection V.ι
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection V.ι
           ((Scheme.Modules.pullback σ).obj (tautologicalDatumTwist F)) V W hWV
-          (Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
             (projectiveBundleToBase X F ⁻¹ᵁ V) V hσV
-            (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
               (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
                 (isQuasicoherentPieces_of_isQuasicoherent F))
               ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V)
@@ -566,7 +566,7 @@ public theorem restrictChartFactorisationPullbackTwistIso_hom_pullbackSection {m
               ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                   (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
                 (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-                (unitSection (symGradedBundle F).toBase F V x)))))
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V x)))))
       = resT W (pullbackDegreeSection _
           (chartFactor _ (localDegreeOne V m₀).property h hg) (localDegreeOne V x)) :=
   (Stacks.AlgebraicGeometry.ChartCocycleRigidity.app_val_congr

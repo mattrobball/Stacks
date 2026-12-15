@@ -40,9 +40,10 @@ graded `A`-modules to quasi-isomorphisms.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -169,3 +170,4 @@ def derivedTensorIsoOfLeftPropertyP' (N : Bimodule A B) (hP : LeftPropertyP N) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

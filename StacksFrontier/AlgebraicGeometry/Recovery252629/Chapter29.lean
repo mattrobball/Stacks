@@ -46,7 +46,8 @@ scheme and without a base ring.
 
 @[expose] public section
 
-open CategoryTheory PresheafOfModules TopologicalSpace AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory PresheafOfModules TopologicalSpace _root_.AlgebraicGeometry
 open Opposite
 
 universe u v
@@ -737,3 +738,4 @@ theorem globalSectionsDerivation_bijective {R A : CommRingCat.{u}} (φ : R ⟶ A
   exact basicOpenDerivation_on_algebraMap φ F d 1 a
 
 end AlgebraicGeometry.AffineDerivations
+end Stacks

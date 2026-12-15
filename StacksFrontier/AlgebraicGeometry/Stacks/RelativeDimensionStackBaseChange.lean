@@ -117,11 +117,13 @@ algebraic stack (Stacks 04T2), which is
 * [Stacks Project, Tag 0DRN](https://stacks.math.columbia.edu/tag/0DRN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -134,8 +136,8 @@ variable {A : Type*} [Bicategory A] {x y z : A} {f : x ⟶ z} {g : y ⟶ z}
 /-- **The cone obtained by precomposing the apex of a 2-commutative square of Stacks 003O with a
 1-morphism.** Its two legs are those of the given square preceded by that 1-morphism, and its
 filler is the given one whiskered by it. -/
-private def precomposedSq (W : Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ W.pt) :
-    Bicategory.TwoCommSq f g where
+private def precomposedSq (W : CategoryTheory.Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ W.pt) :
+    CategoryTheory.Bicategory.TwoCommSq f g where
   pt := a
   fst := c ≫ W.fst
   snd := c ≫ W.snd
@@ -145,8 +147,8 @@ private def precomposedSq (W : Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ W.pt
 1-morphism is the one precomposed with, and both of its comparison 2-cells are identities,
 `AlgebraicGeometry.Stack.precomposedSq` having been given exactly the filler that makes the
 compatibility square of Stacks 003O coherence. -/
-private def precomposedPreHom (W : Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ W.pt) :
-    Bicategory.TwoCommSq.PreHom (precomposedSq W c) W where
+private def precomposedPreHom (W : CategoryTheory.Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ W.pt) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (precomposedSq W c) W where
   hom := c
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
@@ -157,7 +159,7 @@ private def precomposedPreHom (W : Bicategory.TwoCommSq f g) {a : A} (c : a ⟶ 
 
 end Precompose
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A smooth chart by an algebraic space above a given point -/
 
@@ -180,10 +182,10 @@ theorem exists_isSmooth_algebraicSpaceStack_hom_pointsMap_eq (𝒯 : AlgebraicSt
             𝒯.val.property a.hom.hom (stackPointOfSpacePoint B S hS U u) = t := by
   obtain ⟨U₀, a, hasm, hasurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
   obtain ⟨e, hesm, hesurj⟩ := exists_smooth_surjective_algebraicSpaceStack_hom.{u, w} B S hS U₀
-  refine ⟨yoneda.obj U₀, isAlgebraicSpace_yoneda B S hS U₀, e ≫ a,
+  refine ⟨CategoryTheory.yoneda.obj U₀, isAlgebraicSpace_yoneda B S hS U₀, e ≫ a,
     AlgebraicStacks.isSmooth_comp B S hS e a hesm hasm, ?_⟩
   obtain ⟨z, hz⟩ := isSurjective_comp B S hS e a hesurj hasurj t
-  obtain ⟨u, hu⟩ := (spacePointMap_id_bijective B S hS (yoneda.obj U₀)).surjective z
+  obtain ⟨u, hu⟩ := (spacePointMap_id_bijective B S hS (CategoryTheory.yoneda.obj U₀)).surjective z
   exact ⟨u, by rw [← hz, ← hu]⟩
 
 /-! ### The chart formula at a recognised fibre over a field-valued point -/
@@ -215,8 +217,8 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
     (hhf : AlgebraicStacks.IsLocallyOfFiniteType B S hS (h ≫ f))
     (u : Space.points B S hS U)
     (p : FieldValuedPoint B S hS 𝒳.val.val)
-    {R : Bicategory.TwoCommSq f.hom (fieldValuedPointMorphism B S hS 𝒳.val p)}
-    (hR : Bicategory.IsTwoFibreProduct R)
+    {R : CategoryTheory.Bicategory.TwoCommSq f.hom (fieldValuedPointMorphism B S hS 𝒳.val p)}
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hRalg : IsAlgebraicStack.{u, w} B S hS R.pt.val)
     (hRN : IsLocallyNoetherianStack.{u, w} B S hS ⟨R.pt, hRalg⟩)
     (y : points B S hS R.pt.val R.pt.property)
@@ -238,9 +240,9 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
   -- the base change of the chart along `ρ`
   set W := twoFibreProductSquareAlgebraicStacks B S hS ρ h with hWdef
   have hW := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ρ h
-  have hWc : Bicategory.IsTwoFibreProduct
-      (Bicategory.TwoCommSq.underlying (F := Subtype.val) W) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hWc : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       R.fst h.hom
   have hWfstsm : AlgebraicStacks.IsSmooth B S hS W.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS h ρ W hW hsm
@@ -248,8 +250,8 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (fibredCategory B S hS U) 𝒳.val (schemeFibredCategory B S hS p.base)
       (h.hom ≫ f.hom) (fieldValuedPointMorphism B S hS 𝒳.val p)
-      (R.swap.paste (Bicategory.TwoCommSq.underlying (F := Subtype.val) W))
-      (Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hR) hWc)
+      (R.swap.paste (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hWc)
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property hUrep _)
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS p.base)
   obtain ⟨E, hE, ⟨eE⟩⟩ := id hWrep
@@ -283,12 +285,12 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
       Category.comp_id, representingMap_id B S hS W.pt.val E eE])
   have hceq : (c.hom).hom.toFunctor.IsEquivalence :=
     (CategoryTheory.Equivalence.mk c.hom.hom.toFunctor c'.hom.hom.toFunctor
-      (CatFiberedInGroupoids.underlyingIso e₁.default).symm
-      (CatFiberedInGroupoids.underlyingIso e₁'.default)).isEquivalence_functor
-  set Q := precomposedSq (Bicategory.TwoCommSq.underlying (F := Subtype.val) W) c.hom with hQdef
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    Bicategory.isTwoFibreProduct_of_isEquivalence_to hWc
-      (precomposedPreHom (Bicategory.TwoCommSq.underlying (F := Subtype.val) W) c.hom) hceq
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁.default).symm
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁'.default)).isEquivalence_functor
+  set Q := precomposedSq (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W) c.hom with hQdef
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to hWc
+      (precomposedPreHom (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W) c.hom) hceq
   set k : algebraicSpaceStack.{u, w} B S hS E hE ⟶ 𝒵 := c ≫ W.fst with hkdef
   have hksm : AlgebraicStacks.IsSmooth B S hS k :=
     AlgebraicStacks.isSmooth_comp B S hS c W.fst hcsm hWfstsm
@@ -328,8 +330,8 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
         (StacksRepresentableCFG.EquivalenceOver.refl _) w₀).symm.trans
       (representedDimensionAtPoint_eq_fieldFibreDimensionAt_of_fst.{u, w} B S hS (h ≫ f)
         hUrep hhf p (P := (R.swap.paste Q).swap)
-        (Bicategory.isTwoFibreProduct_swap
-          (Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hR) hQ))
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+          (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hQ))
         hErep (stackPointOfSpacePoint B S hS E w₀) q₀ (hQsnd.trans hq₀.symm))).trans
       (relativeDimensionAt_eq_fieldFibreDimensionAt B S hS U hU 𝒳 (h ≫ f) hhf u p q₀
         hp hq₀).symm
@@ -358,11 +360,11 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre
   obtain ⟨q₂, hq₂⟩ := exists_point_fieldFibreSquare B S hS h.hom
     (stackPointOfSpacePoint B S hS U u)
     (fieldValuedPointMap B S hS 𝒵.val.val ρ.hom.hom τ) hτ'
-  have hRe := Bicategory.isTwoFibreProduct_reindexSnd
+  have hRe := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd
     (Bicategory.InducedBicategory.isoMk
       (fieldValuedPointMorphism_comp_iso B S hS ρ.hom.hom τ))
-    (Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hQ)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         k.hom (fieldValuedPointMorphism B S hS 𝒵.val τ)))
   have hPptrep : IsRepresentableByAlgebraicSpace B S hS (fieldFibreSquare B S hS k.hom τ).pt :=
     isRepresentableByAlgebraicSpace_fieldFibreSquare.{u, w} B S hS k.hom 𝒵.property hErep τ
@@ -437,10 +439,10 @@ private theorem fieldFibreStackDimensionAt_eq_dimensionSubNat_of_isSmooth
   classical
   refine dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre.{u, w} B S hS f
     hU h hsm hh hhf u p
-    (R := (Bicategory.TwoCommSq.underlying (F := Subtype.val)
+    (R := (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val)
       (fieldFibreStackSquare B S hS f p)).swap)
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldValuedPointMorphism B S hS 𝒳.val p) f.hom))
     (fieldFibreStackSquare B S hS f p).pt.property
     (isLocallyNoetherianStack_fieldFibreStackSquare.{u, w} B S hS f hf p) q
@@ -608,7 +610,7 @@ field-valued point of `𝒳'`, pasted with the square, is a 2-fibre product of `
 field-valued point of `𝒳`. -/
 private theorem fieldFibreStackDimensionAt_fst_eq_dimensionSubNat_of_isSmooth
     {𝒳' 𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒳' ⟶ 𝒳) (f : 𝒯 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hfst : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.fst)
     (t' : points B S hS P.pt.val.val P.pt.val.property)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
@@ -632,23 +634,23 @@ private theorem fieldFibreStackDimensionAt_fst_eq_dimensionSubNat_of_isSmooth
     fieldFibreStackDimensionAt.{u, w} B S hS P.fst hfst p' q' =
       dimensionSubNat (relativeDimensionAt.{u, w} B S hS U hU 𝒳 (h ≫ f) hhf u) d := by
   classical
-  have hPc : Bicategory.IsTwoFibreProduct
-      (Bicategory.TwoCommSq.underlying P) :=
-    Bicategory.isTwoFibreProduct_underlying
+  have hPc : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.Bicategory.TwoCommSq.underlying P) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS g f) hP
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom)
   refine dimensionAtPoint_eq_dimensionSubNat_of_isTwoFibreProduct_fieldFibre.{u, w} B S hS f
     hU h hsm hh hhf u (fieldValuedPointMap B S hS 𝒳'.val.val g.hom.hom p')
-    (R := (((Bicategory.TwoCommSq.underlying P).swap).paste
-      (Bicategory.TwoCommSq.underlying (F := Subtype.val)
+    (R := (((CategoryTheory.Bicategory.TwoCommSq.underlying P).swap).paste
+      (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val)
         (fieldFibreStackSquare B S hS P.fst p')).swap).reindexSnd
       (Bicategory.InducedBicategory.isoMk
         (fieldValuedPointMorphism_comp_iso B S hS g.hom.hom p')))
-    (Bicategory.isTwoFibreProduct_reindexSnd _
-      (Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hPc)
-        (Bicategory.isTwoFibreProduct_swap
-          (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd _
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hPc)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+          (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
             (fieldValuedPointMorphism B S hS 𝒳'.val p') P.fst.hom))))
     (fieldFibreStackSquare B S hS P.fst p').pt.property
     (isLocallyNoetherianStack_fieldFibreStackSquare.{u, w} B S hS P.fst hfst p') q' ?_ ?_ d hd
@@ -695,7 +697,7 @@ elides. -/
 @[stacks 0DRN]
 theorem relativeStackDimensionAt_fst_eq_relativeStackDimensionAt
     {𝒳' 𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒳' ⟶ 𝒳) (f : 𝒯 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (hfst : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.fst)
     (h𝒯' : IsLocallyNoetherianStack.{u, w} B S hS P.pt)
@@ -737,7 +739,7 @@ field-valued point of `𝒳` has to be lifted to `𝒳'`, which is what the sour
 elides. -/
 theorem relativeStackDimension_fst_eq_relativeStackDimension
     {𝒳' 𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒳' ⟶ 𝒳) (f : 𝒯 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (hfst : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.fst)
     (t' : points B S hS P.pt.val.val P.pt.val.property) :
@@ -758,3 +760,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -452,7 +452,7 @@ namespace TopCat.Sheaf
 universe u'
 
 /-- Sheaves of commutative rings on a topological space have images. -/
-instance hasImages (X : TopCat.{u'}) :
+instance _root_.Stacks.TopCat.Sheaf.hasImages (X : TopCat.{u'}) :
     CategoryTheory.Limits.HasImages (TopCat.Sheaf CommRingCat.{u'} X) :=
   inferInstanceAs
     (CategoryTheory.Limits.HasImages

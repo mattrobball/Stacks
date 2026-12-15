@@ -25,15 +25,17 @@ finite presentation part of Stacks 08K6.
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory cohIsFibered
 
@@ -49,7 +51,7 @@ makes its relative Isom functor an algebraic space over `E`, which is the input 
 `AlgebraicGeometry.Space.CoherentSituation.coherentCFG_hasRepresentableDiagonal`. -/
 theorem coherentCFG_hasRepresentableDiagonal_of_finitePresentationHom
     (h08K6 : ∀ (s' : HomSituation B S hS) (hfp' : IsFinitePresentation B S hS s'.f.hom),
-      s'.F.IsFinitePresentationOnSite → s'.G.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite s'.F) → (SheafOfModules.IsFinitePresentationOnSite s'.G) →
       IsFlatOver B S hS s'.X.property s'.f.hom s'.G →
       HasProperSupport B S hS s'.X.property s'.base.property s'.f.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp'.1)
@@ -72,3 +74,4 @@ theorem coherentCFG_hasRepresentableDiagonal_of_finitePresentationHom
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

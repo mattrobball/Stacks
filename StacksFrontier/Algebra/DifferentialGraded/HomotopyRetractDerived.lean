@@ -70,7 +70,8 @@ are made locally reducible, exactly as in
 
 @[expose] public section
 
-open CategoryTheory DifferentialGraded.Bimodule
+namespace Stacks
+open _root_.CategoryTheory DifferentialGraded.Bimodule
 
 universe u
 
@@ -351,3 +352,4 @@ theorem isIso_derived (ρ : HomotopyRetract φ) (ψ : A.Hom B) (χ : A.Hom C)
 end HomotopyRetract
 
 end DifferentialGradedAlgebra
+end Stacks

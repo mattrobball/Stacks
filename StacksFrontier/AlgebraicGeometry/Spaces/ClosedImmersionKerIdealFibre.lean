@@ -104,8 +104,8 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z X : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The kernel ideal, chartwise.** For a representable `i : Z ⟶ X`, a regular function on an
 étale scheme chart `V` of `X` lies in the ideal `ℐ = ker(i♯)` cutting out `Z` exactly when its
@@ -114,13 +114,13 @@ pullback along the cartesian projection `Z ×_X V ⟶ V` vanishes.
 This is `AlgebraicGeometry.Space.ker_structureSharp_eq`, the surjectivity clause of Stacks 03MB,
 together with the identification of pullback to the distinguished chart with pullback along the
 projection. -/
-theorem mem_kerIdeal_structureSharp_iff (i : Z ⟶ X)
-    (hi : yoneda.relativelyRepresentable i.hom) (V : SmallEtale B S hS X.obj)
-    (s : (structureRingSheaf B S hS X).obj.obj (op V)) :
-    s ∈ (SheafOfModules.kerIdeal (structureSharp B S hS i)).obj (op V) ↔
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op).hom s = 0 := by
-  rw [SheafOfModules.mem_kerIdeal, ker_structureSharp_eq B S hS i hi V, RingHom.mem_ker,
-    chartPullbackRingHom_chartBaseChangeArrow]
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_kerIdeal_structureSharp_iff (i : Z ⟶ X)
+    (hi : yoneda.relativelyRepresentable i.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (s : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj (op V)) :
+    s ∈ (Stacks.SheafOfModules.kerIdeal (Stacks.AlgebraicGeometry.Space.structureSharp B S hS i)).obj (op V) ↔
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op).hom s = 0 := by
+  rw [Stacks.SheafOfModules.mem_kerIdeal, Stacks.AlgebraicGeometry.Space.ker_structureSharp_eq B S hS i hi V, RingHom.mem_ker,
+    Stacks.AlgebraicGeometry.Space.chartPullbackRingHom_chartBaseChangeArrow]
   exact Iff.rfl
 
 /-- **The germ formula on a base-changed chart.** The homomorphism of stalk rings of Stacks 05V5
@@ -133,30 +133,30 @@ It is the germ formula
 `AlgebraicGeometry.Space.baseChangeChartDiagram` — the commuting square of charts given by base
 change, from `StacksFrontier/AlgebraicGeometry/Spaces/MeromorphicFunctionsPushforward.lean`; the
 compatibility of the two lifts is that the projection carries the lift of `z̄` back to `q`. -/
-theorem smallEtaleStalkPullbackRingMap_germ_baseChange (i : Z ⟶ X)
-    (hi : yoneda.relativelyRepresentable i.hom) (z : GeometricPoint B S hS Z.obj)
-    (V : SmallEtale B S hS X.obj)
-    (q : GeometricFiber B S hS X.obj (geometricPointMap i.hom z) V)
-    (s : (structurePresheaf B S hS X.obj).obj (op V)) :
-    smallEtaleStalkPullbackRingMap B S hS i z
-        ((etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property).toPresheafFiber V q
-          (smallEtaleRingedTopos B S hS X).O.obj s) =
-      (etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber
-        ((smallBaseChange B S hS i hi).obj V) (smallBaseChangeFiberInv B S hS i hi z V q)
-        (structurePresheaf B S hS Z.obj)
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op s) :=
-  smallEtaleStalkPullbackRingMap_toPresheafFiber B S hS i z
-    (baseChangeChartDiagram B S hS i hi V) (smallBaseChangeFiberInv B S hS i hi z V q) q
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap_germ_baseChange (i : Z ⟶ X)
+    (hi : yoneda.relativelyRepresentable i.hom) (z : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Z.obj)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (q : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) V)
+    (s : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj).obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property).toPresheafFiber V q
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj s) =
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi).obj V) (Stacks.AlgebraicGeometry.Space.smallBaseChangeFiberInv B S hS i hi z V q)
+        (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS Z.obj)
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op s) :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap_toPresheafFiber B S hS i z
+    (Stacks.AlgebraicGeometry.Space.baseChangeChartDiagram B S hS i hi V) (Stacks.AlgebraicGeometry.Space.smallBaseChangeFiberInv B S hS i hi z V q) q
     (congrArg Subtype.val
-      (smallBaseChangeFiberMap_smallBaseChangeFiberInv B S hS i hi z V q)) s
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeFiberMap_smallBaseChangeFiberInv B S hS i hi z V q)) s
 
 /-- Pullback of global regular functions along a composite of morphisms of objects of the big
 fppf site is the composite of the pullbacks. -/
-theorem gamma_toScheme_comp {T₁ T₂ T₃ : BigFppfOver B S hS} (m : T₁ ⟶ T₂) (n : T₂ ⟶ T₃)
-    (t : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₃))) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom t) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom t := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.gamma_toScheme_comp {T₁ T₂ T₃ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : T₁ ⟶ T₂) (n : T₂ ⟶ T₃)
+    (t : Scheme.Γ.obj (op ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₃))) :
+    (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).op).hom
+        ((Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map n).op).hom t) =
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom t := by
   rw [Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp, RingHom.coe_comp,
     Function.comp_apply]
 
@@ -167,37 +167,37 @@ the base change of `W ⟶ V`.
 
 This is the compatibility `AlgebraicGeometry.Space.smallBaseChange_map_snd` of base change with
 the projections, read on regular functions. -/
-theorem gamma_snd_naturality (i : Z ⟶ X) (hi : yoneda.relativelyRepresentable i.hom)
-    {V W : SmallEtale B S hS X.obj} (c : W ⟶ V)
-    (s : (smallEtaleRingedTopos B S hS X).O.obj.obj (op V)) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.snd W.obj.hom)).op).hom
-        ((smallEtaleRingedTopos B S hS X).O.obj.map c.op s) =
-      (structurePresheaf B S hS Z.obj).map ((smallBaseChange B S hS i hi).map c).op
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op).hom s) :=
-  (gamma_toScheme_comp B S hS (hi.snd W.obj.hom) c.hom.left s).trans
-    (((congrArg (fun g ↦ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom s)
-        (smallBaseChange_map_snd B S hS i hi c)).symm).trans
-      (gamma_toScheme_comp B S hS ((smallBaseChange B S hS i hi).map c).hom.left
+theorem _root_.Stacks.AlgebraicGeometry.Space.gamma_snd_naturality (i : Z ⟶ X) (hi : yoneda.relativelyRepresentable i.hom)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (c : W ⟶ V)
+    (s : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op V)) :
+    (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd W.obj.hom)).op).hom
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.map c.op s) =
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS Z.obj).map ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi).map c).op
+        ((Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd V.obj.hom)).op).hom s) :=
+  (Stacks.AlgebraicGeometry.Space.gamma_toScheme_comp B S hS (hi.snd W.obj.hom) c.hom.left s).trans
+    (((congrArg (fun g ↦ (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).op).hom s)
+        (Stacks.AlgebraicGeometry.Space.smallBaseChange_map_snd B S hS i hi c)).symm).trans
+      (Stacks.AlgebraicGeometry.Space.gamma_toScheme_comp B S hS ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi).map c).hom.left
         (hi.snd V.obj.hom) s).symm)
 
 /-- Restriction of regular functions on the small étale site along a composite of chart morphisms
 is the composite of the restrictions. -/
-theorem structurePresheaf_map_comp_apply (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    {A₁ A₂ A₃ : SmallEtale B S hS F} (m : A₁ ⟶ A₂) (n : A₂ ⟶ A₃)
-    (t : (structurePresheaf B S hS F).obj (op A₃)) :
-    (structurePresheaf B S hS F).map (m ≫ n).op t =
-      (structurePresheaf B S hS F).map m.op ((structurePresheaf B S hS F).map n.op t) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.structurePresheaf_map_comp_apply (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    {A₁ A₂ A₃ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (m : A₁ ⟶ A₂) (n : A₂ ⟶ A₃)
+    (t : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).obj (op A₃)) :
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map (m ≫ n).op t =
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map m.op ((Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map n.op t) := by
   rw [op_comp, Functor.map_comp, CategoryTheory.comp_apply]
 
 /-- A regular function restricts to zero along a chart morphism which factors through one along
 which it already restricts to zero. -/
-theorem structurePresheaf_map_eq_zero_of_factor (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    {A₁ A₂ A₃ : SmallEtale B S hS F} (c : A₁ ⟶ A₃) (m : A₁ ⟶ A₂) (n : A₂ ⟶ A₃)
-    (hc : c = m ≫ n) (t : (structurePresheaf B S hS F).obj (op A₃))
-    (ht : (structurePresheaf B S hS F).map n.op t = 0) :
-    (structurePresheaf B S hS F).map c.op t = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.structurePresheaf_map_eq_zero_of_factor (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    {A₁ A₂ A₃ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (c : A₁ ⟶ A₃) (m : A₁ ⟶ A₂) (n : A₂ ⟶ A₃)
+    (hc : c = m ≫ n) (t : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).obj (op A₃))
+    (ht : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map n.op t = 0) :
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F).map c.op t = 0 := by
   subst hc
-  rw [structurePresheaf_map_comp_apply, ht, map_zero]
+  rw [Stacks.AlgebraicGeometry.Space.structurePresheaf_map_comp_apply, ht, map_zero]
 
 /-- **The geometric core: a germ killed by the stalk homomorphism is represented by a function in
 the kernel ideal.** For a closed immersion `i : Z ⟶ X`, a geometric point `z̄` of `Z`, a pointed
@@ -214,48 +214,48 @@ morphism between two base changes is, after a further refinement, itself a base 
 refinement the pullback of the restricted function factors through `W`, hence vanishes, and
 `AlgebraicGeometry.Space.mem_kerIdeal_structureSharp_iff` converts the vanishing into membership
 of `ℐ`. -/
-theorem exists_pointed_refinement_mem_kerIdeal (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (z : GeometricPoint B S hS Z.obj)
-    (V : SmallEtale B S hS X.obj)
-    (q : GeometricFiber B S hS X.obj (geometricPointMap i.hom z) V)
-    (s : (smallEtaleRingedTopos B S hS X).O.obj.obj (op V))
-    (hs : smallEtaleStalkPullbackRingMap B S hS i z
-      ((etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property).toPresheafFiber V q
-        (smallEtaleRingedTopos B S hS X).O.obj s) = 0) :
-    ∃ (V' : SmallEtale B S hS X.obj) (c : V' ⟶ V)
-      (q' : GeometricFiber B S hS X.obj (geometricPointMap i.hom z) V'),
-      (geometricFiber B S hS X.obj (geometricPointMap i.hom z)).map c q' = q ∧
-        (smallEtaleRingedTopos B S hS X).O.obj.map c.op s ∈
-          (SheafOfModules.kerIdeal (structureSharp B S hS i)).obj (op V') := by
-  have hzero : (etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber
-      ((smallBaseChange B S hS i hi.rep).obj V)
-      (smallBaseChangeFiberInv B S hS i hi.rep z V q) (structurePresheaf B S hS Z.obj) 0 = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pointed_refinement_mem_kerIdeal (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (z : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Z.obj)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (q : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) V)
+    (s : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op V))
+    (hs : Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property).toPresheafFiber V q
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj s) = 0) :
+    ∃ (V' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (c : V' ⟶ V)
+      (q' : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) V'),
+      (Stacks.AlgebraicGeometry.Space.geometricFiber B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z)).map c q' = q ∧
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.map c.op s ∈
+          (Stacks.SheafOfModules.kerIdeal (Stacks.AlgebraicGeometry.Space.structureSharp B S hS i)).obj (op V') := by
+  have hzero : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi.rep).obj V)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeFiberInv B S hS i hi.rep z V q) (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS Z.obj) 0 = 0 :=
     map_zero _
-  obtain ⟨W, h, y, hy, heq⟩ := ((etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber_eq_iff'
-    (P := structurePresheaf B S hS Z.obj) ((smallBaseChange B S hS i hi.rep).obj V)
-    (smallBaseChangeFiberInv B S hS i hi.rep z V q)
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd V.obj.hom)).op).hom s) 0).1
-      (((smallEtaleStalkPullbackRingMap_germ_baseChange B S hS i hi.rep z V q s).symm.trans
+  obtain ⟨W, h, y, hy, heq⟩ := ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property).toPresheafFiber_eq_iff'
+    (P := Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS Z.obj) ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi.rep).obj V)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeFiberInv B S hS i hi.rep z V q)
+    ((Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.rep.snd V.obj.hom)).op).hom s) 0).1
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap_germ_baseChange B S hS i hi.rep z V q s).symm.trans
         hs).trans hzero.symm)
   obtain ⟨V₀, ⟨k⟩⟩ :=
-    SmallEtaleNeighborhood.exists_baseChange_hom B S hS i hi z ⟨W, y.val, y.property⟩
-  let hpt : (⟨W, y.val, y.property⟩ : SmallEtaleNeighborhood z) ⟶
-      (SmallEtaleNeighborhood.baseChange B S hS i hi.rep z).obj ⟨V, q.val, q.property⟩ :=
+    Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.exists_baseChange_hom B S hS i hi z ⟨W, y.val, y.property⟩
+  let hpt : (⟨W, y.val, y.property⟩ : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood z) ⟶
+      (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.baseChange B S hS i hi.rep z).obj ⟨V, q.val, q.property⟩ :=
     ⟨h, congrArg Subtype.val hy⟩
-  obtain ⟨W₁, α, β, hab⟩ := SmallEtaleNeighborhood.exists_baseChange_factorization
+  obtain ⟨W₁, α, β, hab⟩ := Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.exists_baseChange_factorization
     B S hS i hi z V₀ ⟨V, q.val, q.property⟩ (k ≫ hpt)
-  have hfac : (smallBaseChange B S hS i hi.rep).map α.hom ≫ (k.hom ≫ h) =
-      (smallBaseChange B S hS i hi.rep).map β.hom :=
-    congrArg SmallEtaleNeighborhood.Hom.hom hab
+  have hfac : (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi.rep).map α.hom ≫ (k.hom ≫ h) =
+      (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi.rep).map β.hom :=
+    congrArg Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.Hom.hom hab
   refine ⟨W₁.chart, β.hom, ⟨W₁.point, W₁.point_comp⟩, Subtype.ext β.point_comp, ?_⟩
-  have ht1 : (structurePresheaf B S hS Z.obj).map (k.hom ≫ h).op
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd V.obj.hom)).op).hom s) = 0 :=
-    structurePresheaf_map_eq_zero_of_factor B S hS Z.obj (k.hom ≫ h) k.hom h rfl _
+  have ht1 : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS Z.obj).map (k.hom ≫ h).op
+      ((Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.rep.snd V.obj.hom)).op).hom s) = 0 :=
+    Stacks.AlgebraicGeometry.Space.structurePresheaf_map_eq_zero_of_factor B S hS Z.obj (k.hom ≫ h) k.hom h rfl _
       (heq.trans (map_zero _))
-  exact (mem_kerIdeal_structureSharp_iff B S hS i hi.rep W₁.chart _).mpr
-    ((gamma_snd_naturality B S hS i hi.rep β.hom s).trans
-      (structurePresheaf_map_eq_zero_of_factor B S hS Z.obj _
-        ((smallBaseChange B S hS i hi.rep).map α.hom) (k.hom ≫ h) hfac.symm _ ht1))
+  exact (Stacks.AlgebraicGeometry.Space.mem_kerIdeal_structureSharp_iff B S hS i hi.rep W₁.chart _).mpr
+    ((Stacks.AlgebraicGeometry.Space.gamma_snd_naturality B S hS i hi.rep β.hom s).trans
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf_map_eq_zero_of_factor B S hS Z.obj _
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi.rep).map α.hom) (k.hom ≫ h) hfac.symm _ ht1))
 
 /-- **The kernel of the stalk homomorphism annihilates the stalk of an annihilated module.** For
 a closed immersion `i : Z ⟶ X` of algebraic spaces, a geometric point `z̄` of `Z` and an
@@ -266,22 +266,22 @@ the stalk of `𝒢` at `x̄ = i ∘ z̄`.
 Both the scalar and the module element are germs over one common pointed chart; the previous
 statement puts the representing regular function into `ℐ` after a further refinement, where the
 sectionwise annihilation hypothesis applies. -/
-theorem smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (z : GeometricPoint B S hS Z.obj)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : AnnihilatedByKerIdeal B S hS i M)
-    (a : Stacks.ringFiber (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-      (smallEtaleRingedTopos B S hS X).O.obj)
-    (ha : a ∈ RingHom.ker (smallEtaleStalkPullbackRingMap B S hS i z))
+theorem _root_.Stacks.AlgebraicGeometry.Space.smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (z : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Z.obj)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M)
+    (a : Stacks.ringFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+    (ha : a ∈ RingHom.ker (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z))
     (m : (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-        (smallEtaleRingedTopos B S hS X).O).obj M) :
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj M) :
     a • m = 0 := by
   refine Stacks.smul_eq_zero_of_exists_refinement
-    (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-    (smallEtaleRingedTopos B S hS X).O.obj M.val a m ?_
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj M.val a m ?_
   intro V q s t hsa htm
-  obtain ⟨V', c, q', hq', hmem⟩ := exists_pointed_refinement_mem_kerIdeal B S hS i hi z V q s
-    ((congrArg (smallEtaleStalkPullbackRingMap B S hS i z) hsa).trans
+  obtain ⟨V', c, q', hq', hmem⟩ := Stacks.AlgebraicGeometry.Space.exists_pointed_refinement_mem_kerIdeal B S hS i hi z V q s
+    ((congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z) hsa).trans
       (RingHom.mem_ker.1 ha))
   exact ⟨V', c, q', hq',
     (PresheafOfModules.map_smul M.val c.op s t).trans (hM (op V') _ hmem _)⟩

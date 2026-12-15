@@ -24,9 +24,11 @@ of `e` and vanishes elsewhere. Mathlib provides the inclusion `HomologicalComple
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
   {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
@@ -38,20 +40,21 @@ lemma stupidTrunc_d_eq [e.IsRelIff] {i j : ι} {i' j' : ι'} (hi : e.f i = i')
     (K.stupidTrunc e).d i' j' = (K.stupidTruncXIso e hi).hom ≫ K.d i' j' ≫
       (K.stupidTruncXIso e hj).inv := by
   subst hi hj
-  rw [stupidTruncXIso_rfl, stupidTruncXIso_rfl]
+  rw [_root_.HomologicalComplex.stupidTruncXIso_rfl, _root_.HomologicalComplex.stupidTruncXIso_rfl]
   exact (K.restriction e).extend_d_eq e rfl rfl
 
 /-- In a degree `i' = e.f i`, the inclusion of the stupid truncation is `stupidTruncXIso`. -/
 lemma ιStupidTrunc_f_eq [e.IsTruncGE] {i : ι} {i' : ι'} (hi' : e.f i = i') :
     (K.ιStupidTrunc e).f i' = (K.stupidTruncXIso e hi').hom := by
   subst hi'
-  rw [ιStupidTrunc_f, ιStupidTruncf_eq, stupidTruncXIso_rfl]
+  rw [_root_.HomologicalComplex.ιStupidTrunc_f, _root_.HomologicalComplex.ιStupidTruncf_eq, _root_.HomologicalComplex.stupidTruncXIso_rfl]
 
 /-- In a degree `i' = e.f i`, the projection onto the stupid truncation is the inverse of
 `stupidTruncXIso`. -/
 lemma πStupidTrunc_f_eq [e.IsTruncLE] {i : ι} {i' : ι'} (hi' : e.f i = i') :
     (K.πStupidTrunc e).f i' = (K.stupidTruncXIso e hi').inv := by
   subst hi'
-  rw [πStupidTrunc_f, πStupidTruncf_eq, stupidTruncXIso_rfl]
+  rw [_root_.HomologicalComplex.πStupidTrunc_f, _root_.HomologicalComplex.πStupidTruncf_eq, _root_.HomologicalComplex.stupidTruncXIso_rfl]
 
 end HomologicalComplex
+end Stacks

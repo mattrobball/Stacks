@@ -30,13 +30,15 @@ identifications `G_n ≅ a_n^* F`, the compositors `U(φ)^* a_m^* F ≅ a_n^* F`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 section Transitions
@@ -56,7 +58,7 @@ def spacesTransition {m n : SimplexCategory} (φ : m ⟶ n) :
     (compEquiv n).functor.map (((situation A).fiberTransition φ).app G)
 
 /-- The transitions of a cartesian sheaf are invertible. -/
-theorem isIso_spacesTransition (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
+theorem isIso_spacesTransition (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
     {m n : SimplexCategory} (φ : m ⟶ n) : IsIso (spacesTransition G φ) := by
   have := hG φ
   exact (((transInvIso φ).app (((situation A).restrict m).obj G)).symm ≪≫
@@ -136,7 +138,7 @@ def inverseImageComponentIso (n : SimplexCategory) :
     spacesComponent ((etaleAugmentationMorphism A).inverseImage.obj F) n ≅
       (spacesEtaleInverseImage B S hS (A.hom.app (op n))).obj F :=
   (compEquiv n).functor.mapIso
-      (SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
         (etaleAugmentation A) F n) ≪≫
     (augInvIso n).app F
 
@@ -149,11 +151,11 @@ theorem inverseImageComponentIso_naturality {F F' : spacesEtaleSheafCat B S hS A
       (inverseImageComponentIso F n).hom ≫
         (spacesEtaleInverseImage B S hS (A.hom.app (op n))).map u := by
   have h₁ : ((situation A).restrict n).map ((etaleAugmentationMorphism A).inverseImage.map u) =
-      (SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
           (etaleAugmentation A) F n).hom ≫ (compAug A n).inverseImage.map u ≫
-        (SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
+        (CategoryTheory.SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
           (etaleAugmentation A) F' n).inv :=
-    SimplicialSiteSituation.Augmentation.restrict_map_inverseImage_map (situation A) _ _
+    CategoryTheory.SimplicialSiteSituation.Augmentation.restrict_map_inverseImage_map (situation A) _ _
       (etaleAugmentation A) F F' u n
   have h₂ := (augInvIso (A := A) n).hom.naturality u
   dsimp only [Functor.comp_obj, Functor.comp_map] at h₂
@@ -175,18 +177,18 @@ theorem spacesTransition_inverseImage {m n : SimplexCategory} (φ : m ⟶ n)
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp] at k2
   have k2' := (k2 =≫ (augInvIso n).inv.app F)
   rw [Category.assoc, Iso.hom_inv_id_app, Category.comp_id] at k2'
-  have hf := SimplicialSiteSituation.Augmentation.fiberTransition_inverseImageSheaf
+  have hf := CategoryTheory.SimplicialSiteSituation.Augmentation.fiberTransition_inverseImageSheaf
     (situation A) _ _ (etaleAugmentation A) F φ
   have hn := (transInvIso φ).inv.naturality
-    (SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.componentRestrictionIso (situation A) _ _
       (etaleAugmentation A) F m).hom
   dsimp only [spacesTransition, inverseImageComponentIso, Iso.trans_hom, Iso.trans_inv,
     Functor.mapIso_hom, Functor.mapIso_inv, Iso.app_hom, Iso.app_inv]
   change (transInvIso φ).inv.app (((situation A).restrict m).obj
-      (SimplicialSiteSituation.Augmentation.inverseImageSheaf (situation A) _ _
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageSheaf (situation A) _ _
         (etaleAugmentation A) F)) ≫
     (compEquiv n).functor.map (((situation A).fiberTransition φ).app
-      (SimplicialSiteSituation.Augmentation.inverseImageSheaf (situation A) _ _
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageSheaf (situation A) _ _
         (etaleAugmentation A) F)) = _
   rw [hf, Functor.map_comp, Functor.map_comp, k2']
   dsimp only [Functor.comp_obj, Functor.comp_map] at hn ⊢
@@ -197,3 +199,4 @@ theorem spacesTransition_inverseImage {m n : SimplexCategory} (φ : m ⟶ n)
 end InverseImage
 
 end AlgebraicGeometry.Space.EtaleComponent
+end Stacks

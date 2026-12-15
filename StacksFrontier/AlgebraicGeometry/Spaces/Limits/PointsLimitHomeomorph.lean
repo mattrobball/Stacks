@@ -28,17 +28,19 @@ topology, `AlgebraicGeometry.Space.pointTopology_limit`, which needs no decency.
 * [Stacks Project, Tag 0CUJ](https://stacks.math.columbia.edu/tag/0CUJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -102,3 +104,4 @@ theorem isHomeomorph_pointsLimitComparison (hSize : #I < B.cutoff.ord.cof)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

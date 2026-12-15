@@ -25,6 +25,7 @@ the integral closure of `A` in an `A`-algebra `A'`, then every decomposition
 * [Stacks: Tag 0EM4](https://stacks.math.columbia.edu/tag/0EM4)
 -/
 
+namespace Stacks
 open Polynomial
 
 universe u v w x
@@ -234,3 +235,4 @@ theorem exists_integralClosure_algEquiv_prod_lift_of_gabber_root_condition
   exact (hπx x).symm.trans (hcomp x)
 
 end
+end Stacks

@@ -43,14 +43,14 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
 /-- **`Φ(C[0]) ≅ H⁰(Φ(C[0]))[0]` for a punctual sheaf `C`**: its cohomology lives in degree `0`. -/
 theorem nonempty_fourierTransform_singleFunctor_iso_of_isPunctual
-    (j : CompactificationOf (Over.mk 𝔸f)) {C : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) {C : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (hC : IsPunctualEtaleModule Λ C) :
     Nonempty ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj C) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj ((DerivedCategory.Plus.homologyFunctor _ 0).obj
@@ -72,8 +72,8 @@ theorem nonempty_fourierTransform_singleFunctor_iso_of_isPunctual
 /-- **`H⁰(Φ(D[0])) = 0` for `D = H⁰(Φ(C[0]))`**, `C` punctual with finite geometric stalks:
 `Φ(D[0]) ≅ Φ(Φ(C[0]))` lives in degree `2`. -/
 theorem isZero_homology_zero_fourierTransform_homology_zero_of_isPunctual (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {C : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (hC : IsPunctualEtaleModule Λ C)
     (hCf : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -92,8 +92,8 @@ theorem isZero_homology_zero_fourierTransform_homology_zero_of_isPunctual (hψ :
 /-- **`H⁰(Φ(C[0]))` has no nonzero punctual subsheaf**, for `C` punctual with finite geometric
 stalks and `H⁰(Φ(C[0]))` with finite geometric stalks. -/
 theorem isZero_of_mono_homology_zero_fourierTransform_of_isPunctual (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {C : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (hC : IsPunctualEtaleModule Λ C)
     (hCf : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj

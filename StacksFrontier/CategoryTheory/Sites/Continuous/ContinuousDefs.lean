@@ -17,6 +17,7 @@ The faithful notion of Stacks 00WV, for sites given by indexed covering families
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksContinuousFunctor
 
 open CategoryTheory Limits
@@ -66,3 +67,4 @@ structure IsContinuous (u : C ⥤ D) (J : Pretopology C) (K : Pretopology D) :
         IsIso (pullbackComparison u g f)
 
 end StacksContinuousFunctor
+end Stacks

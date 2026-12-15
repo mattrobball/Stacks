@@ -318,7 +318,7 @@ theorem exists_isEssentiallyConstantWith_atPrime (hcomplete : CompleteLocalConeH
     (hq : q ∈ S.T) (i : ℤ) (hi : i ≤ S.s) :
     ∃ (j : ℕᵒᵖ) (σ : (Bootstrap.tower.{u, u} (S.atPrime q hq) i).obj j ⟶
         (Bootstrap.cone.{u, u} (S.atPrime q hq) i).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (Bootstrap.tower.{u, u} (S.atPrime q hq) i) (Bootstrap.cone.{u, u} (S.atPrime q hq) i)
         j σ :=
   Bootstrap.isEssentiallyConstantWith_of_eq_closedPoint_of_isLimit (S.atPrime q hq) i

@@ -55,10 +55,11 @@ is an **isomorphism**. This is the first assertion of
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf unitModule stalkMapOfHom dualStalkEquiv
   stalkMapOfHom_germ dualStalkEquiv_germ dualPairing)
 open Stacks.SheafOfModules.SheafHomStalk (internalSheafHom
@@ -335,20 +336,20 @@ section Global
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive toDoubleDual reflexiveHull
   reflexiveHullHomEquiv isFinitePresentation_dualSheaf)
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The tensor product `ℰ^∨ ⊗ ℱ` of coherent modules on a locally Noetherian scheme is
 coherent. -/
-theorem isCoherent_tensorModules_dual (E F : X.Modules) [E.IsCoherent] [F.IsCoherent] :
-    (tensorModules (dualSheaf E) F).IsCoherent :=
+theorem isCoherent_tensorModules_dual (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (tensorModules (dualSheaf E) F)) :=
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace (dualSheaf E) F
     (isCoherent_dualSheaf E) ‹_›
 
 /-- **The canonical map `(ℱ^∨ ⊗ 𝒢)^∨∨ ⟶ ℋom(ℱ, 𝒢)`** of [Stacks, Tag 0EBL]. -/
-noncomputable def dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent] [F.IsCoherent]
+noncomputable def dualTensorHullToSheafHom (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent F)]
     (hF : IsReflexive F) : reflexiveHull (tensorModules (dualSheaf E) F) ⟶ sheafHomModule E F :=
-  have : (tensorModules (dualSheaf E) F).IsCoherent := isCoherent_tensorModules_dual E F
+  have : (Root.SheafOfModules.IsCoherent (tensorModules (dualSheaf E) F)) := isCoherent_tensorModules_dual E F
   have : IsIso (toDoubleDual (dualSheaf (dualSheaf (tensorModules (dualSheaf E) F)))) :=
     isReflexive_reflexiveHull X (tensorModules (dualSheaf E) F)
   have : IsIso (toDoubleDual (sheafHomModule E F)) := sheafHom_isReflexive X E F hF
@@ -357,18 +358,18 @@ noncomputable def dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent] [F.I
 
 /-- **The map of [Stacks, Tag 0EBL] is pinned down**: precomposing it with the canonical map
 `ℱ^∨ ⊗ 𝒢 ⟶ (ℱ^∨ ⊗ 𝒢)^∨∨` gives back the canonical map `ℱ^∨ ⊗ 𝒢 ⟶ ℋom(ℱ, 𝒢)`. -/
-theorem toDoubleDual_comp_dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent]
-    [F.IsCoherent] (hF : IsReflexive F) :
+theorem toDoubleDual_comp_dualTensorHullToSheafHom (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)]
+    [(Root.SheafOfModules.IsCoherent F)] (hF : IsReflexive F) :
     toDoubleDual (tensorModules (dualSheaf E) F) ≫ dualTensorHullToSheafHom E F hF
       = dualTensorToSheafHomModule E F :=
-  have : (tensorModules (dualSheaf E) F).IsCoherent := isCoherent_tensorModules_dual E F
+  have : (Root.SheafOfModules.IsCoherent (tensorModules (dualSheaf E) F)) := isCoherent_tensorModules_dual E F
   have : IsIso (toDoubleDual (dualSheaf (dualSheaf (tensorModules (dualSheaf E) F)))) :=
     isReflexive_reflexiveHull X (tensorModules (dualSheaf E) F)
   have : IsIso (toDoubleDual (sheafHomModule E F)) := sheafHom_isReflexive X E F hF
   (reflexiveHullHomEquiv (tensorModules (dualSheaf E) F) (sheafHomModule E F)).apply_symm_apply
     (dualTensorToSheafHomModule E F)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- If the restriction of a quasi-coherent module `M` to an open `U` is finite locally free, the
 stalk of `M` at every point of `U` is free. -/
 theorem free_stalk_of_isFiniteLocallyFree_restrict (U : X.Opens) (M : X.Modules)
@@ -395,9 +396,9 @@ theorem free_stalk_of_isFiniteLocallyFree_restrict (U : X.Opens) (M : X.Modules)
   have _h₃ := hfree.2 y
   exact Module.Free.of_equiv (restrictStalkSemilinearEquiv U.ι M y)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- The stalk of `ℱ^∨ ⊗ 𝒢` at a point where both stalks are finite free is reflexive. -/
-theorem isReflexive_stalk_tensorModules_dual (E F : X.Modules) [E.IsCoherent] [F.IsCoherent] (y : X)
+theorem isReflexive_stalk_tensorModules_dual (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent F)] (y : X)
     (hE : Module.Free (X.presheaf.stalk y) (E.presheaf.stalk y))
     (hF : Module.Free (X.presheaf.stalk y) (F.presheaf.stalk y)) :
     Module.IsReflexive (X.presheaf.stalk y) ((tensorModules (dualSheaf E) F).presheaf.stalk y) := by
@@ -416,11 +417,11 @@ theorem isReflexive_stalk_tensorModules_dual (E F : X.Modules) [E.IsCoherent] [F
     (stalkModule_eq_moduleStalkPresheaf (tensorModules (dualSheaf E) F) y)
   exact Module.equiv e.symm
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- The internal hom of two coherent modules on a locally Noetherian scheme is coherent
 ([Stacks, Tag 01CQ]). -/
-theorem isCoherent_sheafHomModule (E F : X.Modules) [E.IsCoherent] [F.IsCoherent] :
-    (sheafHomModule E F).IsCoherent :=
+theorem isCoherent_sheafHomModule (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (sheafHomModule E F)) :=
   have : E.IsFinitePresentation := isFinitePresentation_of_isCoherent E
   @Stacks.SheafOfModules.InternalHom.isCoherent_sheafInternalHom'.{u} X inferInstance X.sheaf E F
     ‹_› ‹_›
@@ -434,20 +435,20 @@ reflexive `𝒪_X`-modules. Then the canonical map
 
 is an isomorphism. -/
 @[stacks 0EBL "the comparison (ℋom(ℱ, 𝒪_X) ⊗ 𝒢)^∨∨ → ℋom(ℱ, 𝒢) is an isomorphism"]
-theorem isIso_dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent] [F.IsCoherent]
+theorem isIso_dualTensorHullToSheafHom (E F : X.Modules) [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent F)]
     (hE : IsReflexive E) (hF : IsReflexive F) :
     IsIso (dualTensorHullToSheafHom E F hF) := by
-  have hAcoh : (tensorModules (dualSheaf E) F).IsCoherent := isCoherent_tensorModules_dual E F
+  have hAcoh : (Root.SheafOfModules.IsCoherent (tensorModules (dualSheaf E) F)) := isCoherent_tensorModules_dual E F
   have : E.IsFinitePresentation := isFinitePresentation_of_isCoherent E
   have : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   have : (tensorModules (dualSheaf E) F).IsFinitePresentation :=
     isFinitePresentation_of_isCoherent _
   have : (dualSheaf (tensorModules (dualSheaf E) F)).IsFinitePresentation :=
     isFinitePresentation_dualSheaf _
-  have : (sheafHomModule E F).IsCoherent := isCoherent_sheafHomModule E F
+  have : (Root.SheafOfModules.IsCoherent (sheafHomModule E F)) := isCoherent_sheafHomModule E F
   have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : (reflexiveHull (tensorModules (dualSheaf E) F)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (reflexiveHull (tensorModules (dualSheaf E) F))) :=
     isCoherent_doubleDual _
   obtain ⟨U1, hc1, hlf1, -⟩ :=
     ((isReflexive_isTorsionFree_propertyS2_extension_tfae X E).out 1 3).mp hE
@@ -506,3 +507,4 @@ end Global
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

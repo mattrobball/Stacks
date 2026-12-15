@@ -133,7 +133,7 @@ derived base change map it is about already carries `@[stacks 08HY]` at
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ w₃ w₄ v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -150,7 +150,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w�
 the source followed by the degreewise transformation on the homotopy category.  This is the form
 `CategoryTheory.Functor.leftDerived_ext` consumes, the derived transformation being pinned by it
 as a map into the left derived functor `D(G)`. -/
-theorem NatTrans.mapDerivedCategory_app_Qh (η : F ⟶ G)
+theorem _root_.Stacks.CategoryTheory.NatTrans.mapDerivedCategory_app_Qh (η : F ⟶ G)
     (M : HomotopyCategory C (ComplexShape.up ℤ)) :
     (NatTrans.mapDerivedCategory η).app (DerivedCategory.Qh.obj M) ≫
         G.mapDerivedCategoryFactorsh.hom.app M =
@@ -167,7 +167,7 @@ theorem NatTrans.mapDerivedCategory_app_Qh (η : F ⟶ G)
       DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory η (ComplexShape.up ℤ)).app
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K))
   rw [Functor.mapDerivedCategoryFactorsh_hom_app, Functor.mapDerivedCategoryFactorsh_hom_app,
-    NatTrans.mapDerivedCategory_app_comp_assoc, Iso.inv_hom_id_app_assoc]
+    Stacks.CategoryTheory.NatTrans.mapDerivedCategory_app_comp_assoc, Iso.inv_hom_id_app_assoc]
   have hsq0 : (F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app K ≫
         (NatTrans.mapHomotopyCategory η (ComplexShape.up ℤ)).app
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K) =
@@ -213,7 +213,7 @@ variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
 morphisms in the image of a functor, one naturality square, and a second pair of mutually inverse
 morphisms.  Stated at an arbitrary category with the objects implicit and the morphisms explicit,
 so that it applies by `exact` at the two places it is needed. -/
-private theorem conj_chase {𝒳 : Type*} [Category* 𝒳] {P Q P' Q' W : 𝒳}
+private theorem _root_.Stacks.CategoryTheory.conj_chase {𝒳 : Type*} [Category* 𝒳] {P Q P' Q' W : 𝒳}
     (u : Q ⟶ P) (u' : P ⟶ Q) (x : P ⟶ P') (y : P' ⟶ Q') (z : Q' ⟶ Q) (z' : Q ⟶ Q')
     (t : Q ⟶ W) (hu : u ≫ u' = CategoryStruct.id Q) (hz : z' ≫ z = CategoryStruct.id Q)
     (hnat : u' ≫ z' = x ≫ y) :
@@ -225,7 +225,7 @@ private theorem conj_chase {𝒳 : Type*} [Category* 𝒳] {P Q P' Q' W : 𝒳}
 three factors are the conjugated 2-cell, and the hypotheses of
 `CategoryTheory.mateEquiv_conj_vertical` and `CategoryTheory.mateEquiv_ofNatIsoRight` are stated
 with that bracketing while the hypothesis of `CategoryTheory.mateEquiv_conj` is flat. -/
-private theorem assoc5 {𝒳 : Type*} [Category* 𝒳] {o₁ o₂ o₃ o₄ o₅ o₆ : 𝒳}
+private theorem _root_.Stacks.CategoryTheory.assoc5 {𝒳 : Type*} [Category* 𝒳] {o₁ o₂ o₃ o₄ o₅ o₆ : 𝒳}
     (m : o₁ ⟶ o₂) (n : o₂ ⟶ o₃) (p : o₃ ⟶ o₄) (q : o₄ ⟶ o₅) (r : o₅ ⟶ o₆) :
     m ≫ n ≫ p ≫ q ≫ r = m ≫ (n ≫ p ≫ q) ≫ r := by
   simp only [Category.assoc]
@@ -241,7 +241,7 @@ This is `CategoryTheory.mateEquiv_ofNatIsoLeft`, `CategoryTheory.mateEquiv_conj_
 `CategoryTheory.mateEquiv_ofNatIsoRight` composed.  The comparisons of the right adjoints point
 from the new functor to the old one, which is the direction in which the application that this is
 for — the derived base change of [Stacks, Tag 08HY] — has them. -/
-theorem mateEquiv_conj (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
+theorem _root_.Stacks.CategoryTheory.mateEquiv_conj (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (e₁ : L₁ ≅ L₁') (e₂ : L₂ ≅ L₂') (d₁ : R₁' ≅ R₁) (d₂ : R₂' ≅ R₂)
     (eG : G ≅ G') (eH : H ≅ H')
     (α : TwoSquare G L₁ L₂ H) (α' : TwoSquare G' L₁' L₂' H')
@@ -252,16 +252,16 @@ theorem mateEquiv_conj (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
       Functor.whiskerRight d₁.inv G ≫ Functor.whiskerLeft R₁' eG.hom ≫
         (mateEquiv ((adj₁.ofNatIsoLeft e₁).ofNatIsoRight d₁.symm)
           ((adj₂.ofNatIsoLeft e₂).ofNatIsoRight d₂.symm) α') := by
-  have hstep1 := mateEquiv_ofNatIsoLeft adj₁ adj₂ e₁ e₂ α
+  have hstep1 := Stacks.CategoryTheory.mateEquiv_ofNatIsoLeft adj₁ adj₂ e₁ e₂ α
     (TwoSquare.mk _ _ _ _ (Functor.whiskerLeft G e₂.inv ≫ α ≫
       Functor.whiskerRight e₁.hom H)) (fun a => rfl)
-  have hstep2 := mateEquiv_conj_vertical (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) eG eH
+  have hstep2 := Stacks.CategoryTheory.mateEquiv_conj_vertical (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) eG eH
     (TwoSquare.mk _ _ _ _ (Functor.whiskerLeft G e₂.inv ≫ α ≫
       Functor.whiskerRight e₁.hom H)) α'
-    (fun a => (hα a).trans (assoc5 _ _ _ _ _))
+    (fun a => (hα a).trans (Stacks.CategoryTheory.assoc5 _ _ _ _ _))
     (TwoSquare.mk _ _ _ _ (Functor.whiskerLeft R₁ eG.inv ≫ (mateEquiv adj₁ adj₂ α) ≫
       Functor.whiskerRight eH.hom R₂)) (fun Y => by rw [hstep1]; rfl)
-  have hstep3 := mateEquiv_ofNatIsoRight (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂)
+  have hstep3 := Stacks.CategoryTheory.mateEquiv_ofNatIsoRight (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂)
     d₁.symm d₂.symm α'
     (TwoSquare.mk _ _ _ _ (Functor.whiskerRight d₁.symm.inv G' ≫
       (Functor.whiskerLeft R₁ eG.inv ≫ (mateEquiv adj₁ adj₂ α) ≫
@@ -271,7 +271,7 @@ theorem mateEquiv_conj (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
   ext Y
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Category.assoc]
-  refine (conj_chase (G.map (d₁.inv.app Y)) (G.map (d₁.symm.inv.app Y))
+  refine (Stacks.CategoryTheory.conj_chase (G.map (d₁.inv.app Y)) (G.map (d₁.symm.inv.app Y))
     (eG.hom.app (R₁'.obj Y)) (G'.map (d₁.symm.inv.app Y)) (eG.inv.app (R₁.obj Y))
     (eG.hom.app (R₁.obj Y)) _ ?_ (eG.hom_inv_id_app (R₁.obj Y)) ?_).symm
   · rw [← G.map_comp]
@@ -337,7 +337,7 @@ theorem mapDerivedCategoryIsoOfIso_hom (F G : A ⥤ B) [F.Additive] [G.Additive]
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) _ _ _ ?_
   ext M
   exact (mapDerivedCategoryIsoOfIso_hom_app_Qh F G e M).trans
-    (NatTrans.mapDerivedCategory_app_Qh e.hom M).symm
+    (CategoryTheory.NatTrans.mapDerivedCategory_app_Qh e.hom M).symm
 
 end ChangeOfFunctor
 
@@ -368,8 +368,8 @@ The two ends are identified by `Stacks.Homology.mapDerivedCategoryCompIso_refl_e
 by `Stacks.Homology.mapDerivedCategoryIsoOfIso_hom`. -/
 theorem mapDerivedCategoryTwoSquareOfIso_eq_mapDerivedCategory (α : T ⋙ R ≅ L ⋙ Bo) :
     mapDerivedCategoryTwoSquareOfIso T L R Bo α =
-      (TwoSquare.mk T L R Bo α.hom).mapDerivedCategory := by
-  dsimp only [mapDerivedCategoryTwoSquareOfIso, TwoSquare.mapDerivedCategory, TwoSquare.mk]
+      (CategoryTheory.TwoSquare.mapDerivedCategory (TwoSquare.mk T L R Bo α.hom)) := by
+  dsimp only [mapDerivedCategoryTwoSquareOfIso, CategoryTheory.TwoSquare.mapDerivedCategory, TwoSquare.mk]
   rw [mapDerivedCategoryCompIso_refl_eq T R, mapDerivedCategoryCompIso_refl_eq L Bo,
     mapDerivedCategoryIsoOfIso_hom, Iso.symm_hom, Iso.symm_inv]
 
@@ -402,7 +402,7 @@ square is `CategoryTheory.TwoSquare.mapDerivedCategory` of it.**  The square
 `CategoryTheory.mateEquiv_mapDerivedCategory` speaks of. -/
 theorem mapDerivedCategoryPullbackCompSquare_eq_mapDerivedCategory (w : i ≫ f = g ≫ j) :
     mapDerivedCategoryPullbackCompSquare f i j g w =
-      (pullbackCompSquare f i j g w).mapDerivedCategory :=
+      (CategoryTheory.TwoSquare.mapDerivedCategory (pullbackCompSquare f i j g w)) :=
   Stacks.Homology.mapDerivedCategoryTwoSquareOfIso_eq_mapDerivedCategory (modulePullback j)
     (modulePullback f) (modulePullback g) (modulePullback i) (pullbackCompIso f i j g w)
 
@@ -461,8 +461,8 @@ private theorem mateEquiv_transported_eq (w : i ≫ f = g ≫ j) :
           (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory g)).ofNatIsoRight
         (derivedPushforwardComparisonIso g).symm)
       (mapDerivedCategoryPullbackCompSquare f i j g w) =
-    (TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
-      (modulePushforward g) (pushforwardRestrictMap f i j g w)).mapDerivedCategory := by
+    (CategoryTheory.TwoSquare.mapDerivedCategory (TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
+      (modulePushforward g) (pushforwardRestrictMap f i j g w))) := by
   rw [mapDerivedCategoryPullbackCompSquare_eq_mapDerivedCategory,
     mateEquiv_derivedAdjunction_eq_mapDerivedCategory (i := g) (h := f) (p := j) (q := i),
     pushforwardRestrictMap_eq_mateEquiv]
@@ -501,11 +501,11 @@ theorem derivedBaseChangeSquare_eq_mapDerivedCategory (w : i ≫ f = g ≫ j) :
       Functor.whiskerRight (derivedPushforwardComparisonIso f).inv (derivedPullback j) ≫
           Functor.whiskerLeft (modulePushforward f).mapDerivedCategory
             (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory j).hom ≫
-        ((TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
+        ((CategoryTheory.TwoSquare.mapDerivedCategory (TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
           (modulePushforward g)
-          (pushforwardRestrictMap f i j g w)).mapDerivedCategory) := by
+          (pushforwardRestrictMap f i j g w)))) := by
   rw [DerivedBaseChange.derivedBaseChangeSquare_eq_mateEquiv]
-  refine (mateEquiv_conj (derivedAdjunction f) (derivedAdjunction g)
+  refine (CategoryTheory.mateEquiv_conj (derivedAdjunction f) (derivedAdjunction g)
     (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory f)
     (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory g)
     (derivedPushforwardComparisonIso f) (derivedPushforwardComparisonIso g)
@@ -529,9 +529,9 @@ theorem derivedBaseChangeMap_eq_mapDerivedCategory (w : i ≫ f = g ≫ j)
       (derivedPullback j).map ((derivedPushforwardComparisonIso f).inv.app K) ≫
         (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory j).hom.app
             ((modulePushforward f).mapDerivedCategory.obj K) ≫
-          ((TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
+          ((CategoryTheory.TwoSquare.mapDerivedCategory (TwoSquare.mk (modulePushforward f) (modulePullback i) (modulePullback j)
               (modulePushforward g)
-              (pushforwardRestrictMap f i j g w)).mapDerivedCategory).app K := by
+              (pushforwardRestrictMap f i j g w)))).app K := by
   have h := NatTrans.congr_app (derivedBaseChangeSquare_eq_mapDerivedCategory f i j g w) K
   dsimp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at h
   exact h

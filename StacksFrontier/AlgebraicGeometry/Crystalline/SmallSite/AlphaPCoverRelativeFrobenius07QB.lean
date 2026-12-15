@@ -44,6 +44,7 @@ for a morphism `f : X' ⟶ X` over the situation `X'/S` whose structure morphism
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,13 +57,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w w' u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 /-! ### Kernels and cokernels of maps of abelian groups -/
 
@@ -220,8 +222,8 @@ F_{X/S_0}^* : H^i(Cris(X^{(1)}/S), G) -> H^i(Cris(X/S), F_{X/S_0,cris}^* G) has 
 cokernel annihilated by p^{d(i+1)}"]
 theorem relativeFrobeniusToTwist_isIteratedAlphaPCover_cohomologyBound (d : ℕ)
     [SmoothOfRelativeDimension d T.toClosedFiber] :
-    (IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) ∧
-        HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d)) ∧
+    (AlgebraicGeometry.IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) ∧
+        AlgebraicGeometry.HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d)) ∧
       ∀ (G : SheafOfModules.{u} (structureSheaf (T.frobeniusTwistSituation hp))),
         IsQuasiCoherentCrystal (T.frobeniusTwistSituation hp) G → ∀ i : ℕ,
           ((T.p : ℤ) ^ (d * (i + 1))) • 𝟙 (kernel (crisModuleCohomologyMap T
@@ -244,3 +246,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

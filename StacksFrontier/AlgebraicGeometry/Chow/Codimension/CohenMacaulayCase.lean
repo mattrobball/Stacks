@@ -44,31 +44,31 @@ finite type over the base of a Chow situation is locally equidimensional: at eac
 irreducible components through it have the same relative dimension at their generic points. -/
 @[stacks 0FE3 "cohen_macaulay_case"]
 theorem IsLocallyEquidimensional.of_isCohenMacaulay (B : ChowSituation.{u}) (X : Scheme.{u})
-    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : IsCohenMacaulay X) :
+    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsCohenMacaulay X) :
     IsLocallyEquidimensional (relativeDimension B.dimensionFunction f) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨d, hd⟩ :=
     relativeDimension_isDimensionFunction B.isUniversallyCatenary B.dimensionFunction f
-  obtain ⟨d', hd'⟩ := IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction hX
+  obtain ⟨d', hd'⟩ := AlgebraicGeometry.IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction hX
   intro x
   obtain ⟨U, hU, hxU, hconst⟩ :=
-    (DimensionFunction.isLocallyConstant_sub
-      (isLocallyNoetherianSpace_of_isLocallyNoetherian X) d d').exists_open x
+    (TopologicalSpace.DimensionFunction.isLocallyConstant_sub
+      (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) d d').exists_open x
   refine ⟨d x - d' x, fun C hC hxC ξ hξ ↦ ?_⟩
   have hξU : ξ ∈ U := (hξ.mem_open_set_iff hU).2 ⟨x, hxC, hxU⟩
   have hgen : ξ ∈ genericPoints X := by
     change closure ({ξ} : Set X) ∈ irreducibleComponents X
     rw [hξ.def]
     exact hC
-  have hnegξ : negativeLocalRingDimension X ξ = 0 := by
-    simp [negativeLocalRingDimension, ringKrullDim_stalk_eq_zero_of_mem_genericPoints X ξ hgen]
+  have hnegξ : AlgebraicGeometry.negativeLocalRingDimension X ξ = 0 := by
+    simp [AlgebraicGeometry.negativeLocalRingDimension, AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints X ξ hgen]
   simpa only [hd ξ, hd' ξ, hnegξ, sub_zero] using hconst ξ hξU
 
 /-- **Stacks 0FE3.** A Cohen--Macaulay scheme locally of finite type over the base of a Chow
 situation decomposes into open and closed subschemes of constant relative dimension. -/
 @[stacks 0FE3 "cohen_macaulay_case"]
 theorem HasDimensionDecomposition.of_isCohenMacaulay (B : ChowSituation.{u}) (X : Scheme.{u})
-    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : IsCohenMacaulay X) :
+    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsCohenMacaulay X) :
     HasDimensionDecomposition (relativeDimension B.dimensionFunction f) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   .of_isLocallyEquidimensional (.of_isCohenMacaulay B X f hX)
@@ -77,7 +77,7 @@ theorem HasDimensionDecomposition.of_isCohenMacaulay (B : ChowSituation.{u}) (X 
 finite type over the base of a Chow situation is locally pure dimensional. -/
 @[stacks 0FE3 "cohen_macaulay_case"]
 theorem IsLocallyPureDimensional.of_isCohenMacaulay (B : ChowSituation.{u}) (X : Scheme.{u})
-    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : IsCohenMacaulay X) :
+    (f : X ⟶ B.S) [LocallyOfFiniteType f] (hX : AlgebraicGeometry.IsCohenMacaulay X) :
     IsLocallyPureDimensional (relativeDimension B.dimensionFunction f) :=
   .of_hasDimensionDecomposition (.of_isCohenMacaulay B X f hX)
 

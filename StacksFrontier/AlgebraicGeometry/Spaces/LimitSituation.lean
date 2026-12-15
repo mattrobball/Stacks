@@ -154,13 +154,15 @@ not placed back in the site.
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descending a covering by opens along a limit of schemes -/
 
@@ -176,18 +178,18 @@ morphisms are quasi-compact, and the single-stage case
 `AlgebraicGeometry.exists_map_preimage_eq_map_preimage'` applies there. -/
 @[stacks 01Z4 "(2)"]
 theorem exists_map_preimage_eq_map_preimage_of_preimage_eq {I : Type u} [Category.{v} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] {i i' : I} {U : (D.obj i).Opens}
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] {i i' : I} {U : (D.obj i).Opens}
     {V : (D.obj i').Opens} (hU : IsCompact (U : Set (D.obj i)))
     (hV : IsCompact (V : Set (D.obj i'))) (H : c.π.app i ⁻¹ᵁ U = c.π.app i' ⁻¹ᵁ V) :
     ∃ (j : I) (f : j ⟶ i) (f' : j ⟶ i'), D.map f ⁻¹ᵁ U = D.map f' ⁻¹ᵁ V := by
   obtain ⟨k, g, g', -⟩ := IsCofilteredOrEmpty.cone_objs i i'
   have H' : c.π.app k ⁻¹ᵁ D.map g ⁻¹ᵁ U = c.π.app k ⁻¹ᵁ D.map g' ⁻¹ᵁ V := by
-    simpa only [← Scheme.Hom.comp_preimage, c.w] using H
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w] using H
   obtain ⟨j, f, hj⟩ := exists_map_preimage_eq_map_preimage' D c hc
-    (QuasiCompact.isCompact_preimage _ U.isOpen hU)
-    (QuasiCompact.isCompact_preimage _ V.isOpen hV) H'
-  exact ⟨j, f ≫ g, f ≫ g', by simpa only [Functor.map_comp, Scheme.Hom.comp_preimage] using hj⟩
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ U.isOpen hU)
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ V.isOpen hV) H'
+  exact ⟨j, f ≫ g, f ≫ g', by simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage] using hj⟩
 
 /-- **Stacks 01Z4, part (3).** Let `X = lim X_i` be the limit of a cofiltered inverse system
 of quasi-compact schemes with affine transition morphisms. If a family of opens of a stage
@@ -207,21 +209,21 @@ tag for parts (1) and (2) on `AlgebraicGeometry.exists_preimage_eq` and
 tag, so part (3) is recorded here. -/
 @[stacks 01Z4 "(3)"]
 theorem exists_iSup_map_preimage_eq_top {I : Type u} [Category.{v} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i : I, CompactSpace (D.obj i)]
     {i : I} {ι : Type*} (V : ι → (D.obj i).Opens)
     (hV : (⨆ k, c.π.app i ⁻¹ᵁ V k) = ⊤) :
     ∃ (j : I) (f : j ⟶ i), (⨆ k, D.map f ⁻¹ᵁ V k) = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup] at hV
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup] at hV
   obtain ⟨j, f, hj⟩ := exists_map_eq_top' D c hc (⨆ k, V k) hV
-  exact ⟨j, f, by rwa [Scheme.Hom.preimage_iSup] at hj⟩
+  exact ⟨j, f, by rwa [AlgebraicGeometry.Scheme.Hom.preimage_iSup] at hj⟩
 
 namespace Space
 
 /-! ### Situation 084R -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Situation 084R.** A *limit situation* for a presheaf `X` on the big fppf site of `S`:
 a directed index set with a chosen element, an inverse system of algebraic spaces over `S`
@@ -234,8 +236,8 @@ such a system *is* an algebraic space over `S`, so the situation is not vacuous 
 reason it should not be: `AlgebraicGeometry.Space.LimitSituation.const` builds one for every
 quasi-compact quasi-separated algebraic space. -/
 @[stacks 084R]
-structure LimitSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
+structure LimitSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
   /-- The directed set indexing the system. -/
   I : Type u
   /-- Its order. -/
@@ -381,3 +383,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

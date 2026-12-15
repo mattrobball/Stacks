@@ -224,16 +224,16 @@ affine model `Stacks.Blowup.blowUpSpec 𝔪`, carried along the isomorphism of t
 `Spec A`: the inverse image of `ℱ` is quasi-coherent and globally generated, and cohomology is
 invariant under an isomorphism of schemes. No `@[stacks]` registration: the tag's part (3) is
 registered on the affine model. -/
-theorem isZero_hgroup_one_blowUp_of_generatingSections (hdim : ringKrullDim A = 2)
-    (F : (blowUp (Scheme.IdealSheafData.ofIdealTop
+theorem _root_.Stacks.AlgebraicGeometry.isZero_hgroup_one_blowUp_of_generatingSections (hdim : ringKrullDim A = 2)
+    (F : (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).Modules)
     [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
+    IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).ringCatSheaf
       ⊤ 1 F) := by
   obtain ⟨φ⟩ := Stacks.Blowup.nonempty_over_iso_blowUpToBase A (IsLocalRing.maximalIdeal A)
   let e : Stacks.Blowup.blowUpSpec (IsLocalRing.maximalIdeal A) ≅
-      blowUp (Scheme.IdealSheafData.ofIdealTop
+      Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A))) :=
     (Over.forget _).mapIso φ
   refine (Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff e F 1).1 ?_
@@ -245,11 +245,11 @@ theorem isZero_hgroup_one_blowUp_of_generatingSections (hdim : ringKrullDim A = 
 
 /-- The module-level ideal sheaf of a sheaf of ideals on the blowup of a regular local surface
 which is globally generated has vanishing first cohomology. -/
-private theorem isZero_hgroup_one_kernel_of_generatingSections (hdim : ringKrullDim A = 2)
-    (K : (blowUp (Scheme.IdealSheafData.ofIdealTop
+private theorem _root_.Stacks.AlgebraicGeometry.isZero_hgroup_one_kernel_of_generatingSections (hdim : ringKrullDim A = 2)
+    (K : (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).IdealSheafData)
     (σ : (Stacks.Divisors.Eta.idealSheaf K).GeneratingSections) :
-    IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
+    IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).ringCatSheaf ⊤ 1
       (kernel (SheafOfModules.unitToPushforwardObjUnit K.subschemeι.toRingCatSheafHom))) := by
   have : Stacks.ClosedImmersion.IsClosedImmersion K.subschemeι.toLRSHom.toShHom :=
@@ -258,22 +258,22 @@ private theorem isZero_hgroup_one_kernel_of_generatingSections (hdim : ringKrull
   have hqc := Stacks.ClosedImmersion.isQuasicoherent_idealSheaf _ _ K.subschemeι.toLRSHom
   -- the quasi-coherence is handed over positionally: the two spellings of the sheaf of rings
   -- give `IsQuasicoherent` two instance keys.
-  exact @isZero_hgroup_one_blowUp_of_generatingSections A _ _ hdim _ hqc σ
+  exact @Stacks.AlgebraicGeometry.isZero_hgroup_one_blowUp_of_generatingSections A _ _ hdim _ hqc σ
 
 /-- **`H¹(X, I𝒪_X) = 0`.** Let `(A, 𝔪)` be a regular local ring of dimension two, let `X` be the
 blowup of `Spec A` in its closed point and let `I ⊆ A` be an ideal. Then the first cohomology of
 the ideal sheaf `I𝒪_X` vanishes. This is the first step of the proof of [Stacks, Tag 0AGT]:
 `I𝒪_X` is globally generated, so part (3) of [Stacks, Tag 0AGS] applies. -/
-theorem isZero_hgroup_one_idealSheaf_comap_blowUp (hdim : ringKrullDim A = 2) (I : Ideal A) :
-    IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
+theorem _root_.Stacks.AlgebraicGeometry.isZero_hgroup_one_idealSheaf_comap_blowUp (hdim : ringKrullDim A = 2) (I : Ideal A) :
+    IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).ringCatSheaf ⊤ 1
       (kernel (SheafOfModules.unitToPushforwardObjUnit
         ((Scheme.IdealSheafData.ofIdealTop (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap
-          (blowUpToBase (Scheme.IdealSheafData.ofIdealTop (Ideal.map
+          (Stacks.AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop (Ideal.map
             (Scheme.ΓSpecIso (.of A)).inv.hom
               (IsLocalRing.maximalIdeal A))))).subschemeι.toRingCatSheafHom))) :=
   (Stacks.Divisors.nonempty_generatingSections_idealSheaf_comap _ _).elim
-    (isZero_hgroup_one_kernel_of_generatingSections A hdim _)
+    (Stacks.AlgebraicGeometry.isZero_hgroup_one_kernel_of_generatingSections A hdim _)
 
 /-! ### The strict inequality -/
 
@@ -290,7 +290,7 @@ through `X ⟶ Spec A`.
 
 Unregistered: the tag is registered on the theorem stating all of its assertions, which
 consumes this one. -/
-theorem length_globalSections_lt_length_quotient_blowUp
+theorem _root_.Stacks.AlgebraicGeometry.length_globalSections_lt_length_quotient_blowUp
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
     (ℐ : (Spec (CommRingCat.of A)).IdealSheafData)
     (hℐ : ℐ = Scheme.IdealSheafData.ofIdealTop
@@ -298,23 +298,23 @@ theorem length_globalSections_lt_length_quotient_blowUp
     (I : Ideal A) (n : ℕ) (hnI : IsLocalRing.maximalIdeal A ^ n ≤ I)
     (hIm : I ≤ IsLocalRing.maximalIdeal A) (d : ℕ)
     (hd : (Scheme.IdealSheafData.ofIdealTop (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap
-        (blowUpToBase ℐ) ≤ exceptionalIdeal ℐ ^ d)
+        (Stacks.AlgebraicGeometry.blowUpToBase ℐ) ≤ Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d)
     (hmax : ∀ e : ℕ, (Scheme.IdealSheafData.ofIdealTop
-        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (blowUpToBase ℐ) ≤
-        exceptionalIdeal ℐ ^ e → e ≤ d)
-    (J' : (blowUp ℐ).IdealSheafData)
-    (hJ' : exceptionalIdeal ℐ ^ d * J' = (Scheme.IdealSheafData.ofIdealTop
-        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (blowUpToBase ℐ)) :
+        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ) ≤
+        Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ e → e ≤ d)
+    (J' : (Stacks.AlgebraicGeometry.blowUp ℐ).IdealSheafData)
+    (hJ' : Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d * J' = (Scheme.IdealSheafData.ofIdealTop
+        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ)) :
     letI : Algebra A Γ(J'.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ (J'.subschemeι ≫ blowUpToBase ℐ).appTop).hom.toAlgebra
+      ((Scheme.ΓSpecIso (.of A)).inv ≫ (J'.subschemeι ≫ Stacks.AlgebraicGeometry.blowUpToBase ℐ).appTop).hom.toAlgebra
     Module.length A Γ(J'.subscheme, ⊤) < Module.length A (A ⧸ I) := by
   have hℐr : ℐ = (Stacks.Blowup.residuePoint A).ker :=
-    hℐ.trans (ker_residuePoint_eq_ofIdealTop_map A).symm
-  have hEC : Stacks.Divisors.IsEffectiveCartierDivisor (exceptionalIdeal ℐ ^ d) :=
+    hℐ.trans (Stacks.AlgebraicGeometry.ker_residuePoint_eq_ofIdealTop_map A).symm
+  have hEC : Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d) :=
     Stacks.Divisors.isEffectiveCartierDivisor_pow
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal ℐ) d
-  have hmulJ : J' * exceptionalIdeal ℐ ^ d = (Scheme.IdealSheafData.ofIdealTop
-      (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (blowUpToBase ℐ) := by
+  have hmulJ : J' * Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d = (Scheme.IdealSheafData.ofIdealTop
+      (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ) := by
     rw [mul_comm]; exact hJ'
   have hmono : ∀ {K L : Ideal A}, K ≤ L →
       Scheme.IdealSheafData.ofIdealTop (K.map (Scheme.ΓSpecIso (.of A)).inv.hom) ≤
@@ -323,11 +323,11 @@ theorem length_globalSections_lt_length_quotient_blowUp
   have hJℐ : Scheme.IdealSheafData.ofIdealTop (I.map (Scheme.ΓSpecIso (.of A)).inv.hom) ≤ ℐ :=
     hℐ ▸ hmono hIm
   have hdpos : 0 < d := Stacks.Blowup.Colength.pos_order_of_le_center ℐ _ d hJℐ ⟨hd, hmax⟩
-  have hEtop : exceptionalIdeal ℐ ^ d ≠ ⊤ := by
+  have hEtop : Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d ≠ ⊤ := by
     intro htop
     have hsupp := congrArg Scheme.IdealSheafData.support htop
     rw [Scheme.IdealSheafData.support_pow _ d hdpos.ne', Scheme.IdealSheafData.support_top] at hsupp
-    have hne := (isIrreducible_support_exceptionalIdeal A ℐ hdim hℐr).nonempty
+    have hne := (Stacks.AlgebraicGeometry.isIrreducible_support_exceptionalIdeal A ℐ hdim hℐr).nonempty
     rw [hsupp] at hne
     exact hne.ne_empty rfl
   have hn : n ≠ 0 := by
@@ -341,49 +341,49 @@ theorem length_globalSections_lt_length_quotient_blowUp
     rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul,
       Ideal.Quotient.eq_zero_iff_mem]
     exact I.mul_mem_right b (hnI ha)
-  have hH1 : IsZero (Hgroup (blowUp ℐ).ringCatSheaf ⊤ 1
+  have hH1 : IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.blowUp ℐ).ringCatSheaf ⊤ 1
       (kernel (SheafOfModules.unitToPushforwardObjUnit
-        (J' * exceptionalIdeal ℐ ^ d).subschemeι.toRingCatSheafHom))) := by
+        (J' * Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d).subschemeι.toRingCatSheafHom))) := by
     rw [hmulJ]
     subst hℐ
-    exact isZero_hgroup_one_idealSheaf_comap_blowUp A hdim I
-  have : IsNormalDomain A := isNormalDomain_of_isRegularLocalRing A
-  have hΓ : Function.Surjective ((Scheme.ΓSpecIso (.of A)).inv ≫ (blowUpToBase ℐ).appTop).hom := by
+    exact Stacks.AlgebraicGeometry.isZero_hgroup_one_idealSheaf_comap_blowUp A hdim I
+  have : Stacks.IsNormalDomain A := Stacks.AlgebraicGeometry.isNormalDomain_of_isRegularLocalRing A
+  have hΓ : Function.Surjective ((Scheme.ΓSpecIso (.of A)).inv ≫ (Stacks.AlgebraicGeometry.blowUpToBase ℐ).appTop).hom := by
     subst hℐ
-    have : IsIso (blowUpToBase (Scheme.IdealSheafData.ofIdealTop
+    have : IsIso (Stacks.AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))).appTop :=
-      (isModification_blowUpToBase_maximalIdeal A hdim).isIso_appTop
+      (Stacks.AlgebraicGeometry.isModification_blowUpToBase_maximalIdeal A hdim).isIso_appTop
     exact (ConcreteCategory.bijective_of_isIso _).2
-  have hI : ∀ a ∈ I, ((J' * exceptionalIdeal ℐ ^ d).subschemeι.appTop).hom
-      (((Scheme.ΓSpecIso (.of A)).inv ≫ (blowUpToBase ℐ).appTop).hom a) = 0 :=
-    fun a ha => Scheme.IdealSheafData.appTop_subschemeι_eq_zero_of_mem _ I hmulJ.ge a ha
+  have hI : ∀ a ∈ I, ((J' * Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d).subschemeι.appTop).hom
+      (((Scheme.ΓSpecIso (.of A)).inv ≫ (Stacks.AlgebraicGeometry.blowUpToBase ℐ).appTop).hom a) = 0 :=
+    fun a ha => Stacks.AlgebraicGeometry.Scheme.IdealSheafData.appTop_subschemeι_eq_zero_of_mem _ I hmulJ.ge a ha
   -- the finite support of `J'`
   have hJE : (((Scheme.IdealSheafData.ofIdealTop
-      (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (blowUpToBase ℐ)).support :
-        Set (blowUp ℐ)) ⊆ ((exceptionalIdeal ℐ).support : Set (blowUp ℐ)) := by
+      (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ)).support :
+        Set (Stacks.AlgebraicGeometry.blowUp ℐ)) ⊆ ((Stacks.AlgebraicGeometry.exceptionalIdeal ℐ).support : Set (Stacks.AlgebraicGeometry.blowUp ℐ)) := by
     have hpow : Scheme.IdealSheafData.ofIdealTop
         ((IsLocalRing.maximalIdeal A ^ n).map (Scheme.ΓSpecIso (.of A)).inv.hom) = ℐ ^ n := by
       rw [hℐ, Ideal.map_pow]
       exact map_pow Scheme.IdealSheafData.equivOfIsAffine.symm _ n
-    have hle : exceptionalIdeal ℐ ^ n ≤ (Scheme.IdealSheafData.ofIdealTop
-        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (blowUpToBase ℐ) := by
-      rw [show exceptionalIdeal ℐ ^ n = (ℐ ^ n).comap (blowUpToBase ℐ) from
-        (Stacks.IdealSheaf.comap_pow ℐ (blowUpToBase ℐ) n).symm, ← hpow]
+    have hle : Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ n ≤ (Scheme.IdealSheafData.ofIdealTop
+        (I.map (Scheme.ΓSpecIso (.of A)).inv.hom)).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ) := by
+      rw [show Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ n = (ℐ ^ n).comap (Stacks.AlgebraicGeometry.blowUpToBase ℐ) from
+        (Stacks.IdealSheaf.comap_pow ℐ (Stacks.AlgebraicGeometry.blowUpToBase ℐ) n).symm, ← hpow]
       exact Scheme.IdealSheafData.comap_mono _ (hmono hnI)
     have h := SetLike.coe_subset_coe.2 (Scheme.IdealSheafData.support_antitone hle)
     rwa [Scheme.IdealSheafData.support_pow _ n hn] at h
   have : IsNoetherianRing (CommRingCat.of A) := (inferInstance : IsNoetherianRing A)
-  have : AlgebraicGeometry.IsNoetherian (blowUp ℐ) :=
+  have : AlgebraicGeometry.IsNoetherian (Stacks.AlgebraicGeometry.blowUp ℐ) :=
     Stacks.ResolutionOfSurfaces.isNoetherian_blowUp ℐ
-  obtain ⟨J'', T, hJ'', hT, hTcl⟩ := exists_finite_isClosed_support_of_maximal_order_blowUp A ℐ
+  obtain ⟨J'', T, hJ'', hT, hTcl⟩ := Stacks.AlgebraicGeometry.exists_finite_isClosed_support_of_maximal_order_blowUp A ℐ
     hdim hℐr _ hJE d hd hmax
   have hJ'J'' : J' = J'' :=
     Stacks.Divisors.eq_of_mul_eq_mul_of_isEffectiveCartierDivisor hEC (hJ'.trans hJ''.symm)
   subst hJ'J''
   obtain ⟨t, ht⟩ := Stacks.Blowup.Colength.exists_injective_globalSections_negativeTwist_restrict
-    J' T hT hTcl (blowUpToBase ℐ) (exceptionalIdeal ℐ ^ d) hEC
-  exact Stacks.Blowup.Colength.length_globalSections_lt_length_quotient (blowUpToBase ℐ) I
-    (exceptionalIdeal ℐ ^ d) J' hEC hEtop (Scheme.IdealSheafData.mul_le_right _ _) hfin hH1 hΓ
+    J' T hT hTcl (Stacks.AlgebraicGeometry.blowUpToBase ℐ) (Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d) hEC
+  exact Stacks.Blowup.Colength.length_globalSections_lt_length_quotient (Stacks.AlgebraicGeometry.blowUpToBase ℐ) I
+    (Stacks.AlgebraicGeometry.exceptionalIdeal ℐ ^ d) J' hEC hEtop (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right _ _) hfin hH1 hΓ
     hI t ht
 
 end AlgebraicGeometry

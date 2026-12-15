@@ -42,6 +42,7 @@ The order of the glued operator is obtained from the locality of the order on th
 than reproved, and uniqueness only uses compatibility with restriction of sections.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -169,18 +170,19 @@ theorem existsUnique_globalOp_of_cover (φ : O ⟶ O')
 end DiffOp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Gluing of differential operators on a scheme.** A family of differential operators of
 order at most `k` on `X/Y` defined on the members of an arbitrary open cover of `X`,
 compatible with restriction of sections and agreeing on the opens contained in two members of
 the cover, glues to a unique differential operator of order at most `k` on `X/Y`. -/
-theorem existsUnique_globalDiffOp_of_cover {X Y : Scheme.{u}} (f : X ⟶ Y) (k : ℕ)
+theorem existsUnique_globalDiffOp_of_cover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : ℕ)
     {F G : X.Modules} {ι : Type*} (U : ι → X.Opens) (hU : ⨆ i, U i = ⊤)
     (D : ∀ i, DiffOp.RawOp F G (U i))
-    (hD : ∀ i, DiffOp.IsDiffOpOfOrder f.relativeStructureSheafMap k (D i))
+    (hD : ∀ i, DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k (D i))
     (hagree : DiffOp.AgreeOnCover U D) :
     ∃! E : DiffOp.GlobalOp F G,
-      DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap k E ∧
+      DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k E ∧
         ∀ i, E.restrict (U i) = D i :=
   DiffOp.existsUnique_globalOp_of_cover _ (fun V r s ↦ mul_comm (G := Γ(X, V.unop)) r s) U
     (fun p ↦ Opens.mem_iSup.1 (hU ▸ Opens.mem_top p)) D hD hagree
@@ -188,3 +190,4 @@ theorem existsUnique_globalDiffOp_of_cover {X Y : Scheme.{u}} (f : X ⟶ Y) (k :
 end AlgebraicGeometry
 
 end
+end Stacks

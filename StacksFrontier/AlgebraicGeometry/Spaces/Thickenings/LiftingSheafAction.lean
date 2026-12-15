@@ -249,16 +249,16 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-variable {B X' Y : AlgebraicSpaces C S hS}
+variable (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable {B X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 
 /-- A morphism of schemes factoring a morphism of the site through another one is a morphism of
 the site: its compatibility with the structure morphisms to `S` is inherited. -/
-theorem comp_inclusion_map_hom_of_comp {T W V : BigFppfOver C S hS}
-    (v : (BigFppfOver.toScheme C S hS).obj T ⟶ (BigFppfOver.toScheme C S hS).obj W) (k : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_inclusion_map_hom_of_comp {T W V : Stacks.AlgebraicGeometry.BigFppfOver C S hS}
+    (v : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj T ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj W) (k : W ⟶ V)
     (g : T ⟶ V)
-    (h : v ≫ (BigFppfOver.toScheme C S hS).map k = (BigFppfOver.toScheme C S hS).map g) :
+    (h : v ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map k = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map g) :
     v ≫ C.inclusion.map W.hom = C.inclusion.map T.hom := by
   have hW : C.inclusion.map W.hom = C.inclusion.map k.left ≫ C.inclusion.map V.hom := by
     rw [← Functor.map_comp]
@@ -272,9 +272,9 @@ theorem comp_inclusion_map_hom_of_comp {T W V : BigFppfOver C S hS}
 
 /-- A section of a presheaf represented by an object of the site, read at a test object, is the
 composite of the corresponding morphism of presheaves with the chart. -/
-theorem app_eq_yonedaEquiv_comp {Z : BigFppfOver C S hS}
-    {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (α : yoneda.obj Z ⟶ F)
-    {W₀ : BigFppfOver C S hS} (k : W₀ ⟶ Z) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp {Z : Stacks.AlgebraicGeometry.BigFppfOver C S hS}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (α : yoneda.obj Z ⟶ F)
+    {W₀ : Stacks.AlgebraicGeometry.BigFppfOver C S hS} (k : W₀ ⟶ Z) :
     α.app (op W₀) k = yonedaEquiv (yoneda.map k ≫ α) := by
   rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
 
@@ -287,29 +287,29 @@ morphism, `AlgebraicGeometry.Space.ChartLiftPresentation.baseHom`, and not a fie
 
 No étaleness of the charts `W ⟶ Y` and `V ⟶ B` is required: only affineness of the three
 schemes `U'`, `W` and `V` and the commutativity of the squares are used. -/
-structure ChartLiftPresentation (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) (U' : SmallEtale C S hS X'.obj) where
+structure _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj) where
   /-- sub -/
-  sub : BigFppfOver C S hS
+  sub : Stacks.AlgebraicGeometry.BigFppfOver C S hS
   /-- incl -/
-  incl : sub ⟶ (SmallEtale.toOver C S hS X'.obj).obj U'
+  incl : sub ⟶ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U'
   /-- subChart -/
   subChart : yoneda.obj sub ⟶ X.toFunctor
   /-- isPullback -/
   isPullback : IsPullback (yoneda.map incl) subChart U'.obj.hom X.ι
   /-- squareZero -/
-  squareZero : IsSquareZeroClosedImmersion C S hS incl
+  squareZero : Stacks.AlgebraicGeometry.Space.IsSquareZeroClosedImmersion C S hS incl
   /-- ambient affine -/
   isAffineAmbient :
-    IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U'))
+    IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U'))
   /-- target chart object -/
-  tgt : BigFppfOver C S hS
+  tgt : Stacks.AlgebraicGeometry.BigFppfOver C S hS
   /-- target affine -/
-  isAffineTgt : IsAffine ((BigFppfOver.toScheme C S hS).obj tgt)
+  isAffineTgt : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj tgt)
   /-- base chart object -/
-  bse : BigFppfOver C S hS
+  bse : Stacks.AlgebraicGeometry.BigFppfOver C S hS
   /-- base affine -/
-  isAffineBse : IsAffine ((BigFppfOver.toScheme C S hS).obj bse)
+  isAffineBse : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj bse)
   /-- target chart -/
   tgtChart : yoneda.obj tgt ⟶ Y.obj
   /-- base chart -/
@@ -319,100 +319,100 @@ structure ChartLiftPresentation (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.
   /-- the chart square over `q` -/
   chartSq : yoneda.map chartHom ≫ bseChart = tgtChart ≫ q.hom
   /-- the presentation of the lift -/
-  liftHom : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ tgt
+  liftHom : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ tgt
   /-- the presented morphism is a lift -/
-  isLift : IsChartLift C S hS p q a U' (yoneda.map liftHom ≫ tgtChart)
+  isLift : Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yoneda.map liftHom ≫ tgtChart)
 
 
 namespace ChartLiftPresentation
 
 variable {C S hS} {p : X' ⟶ B} {q : Y ⟶ B} {X : Subfunctor X'.obj} {a : X.toFunctor ⟶ Y.obj}
-  {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a U')
+  {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a U')
 
 /-- The ambient scheme of the chart. -/
-abbrev ambientScheme (_P : ChartLiftPresentation C S hS p q a U') : Scheme.{u} :=
-  (BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U')
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.ambientScheme (_P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a U') : Scheme.{u} :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')
 
 /-- The closed subscheme of the chart. -/
-abbrev subScheme : Scheme.{u} := (BigFppfOver.toScheme C S hS).obj P.sub
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.subScheme : Scheme.{u} := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj P.sub
 
 /-- The target chart as a scheme. -/
-abbrev tgtScheme : Scheme.{u} := (BigFppfOver.toScheme C S hS).obj P.tgt
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.tgtScheme : Scheme.{u} := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj P.tgt
 
 /-- The base chart as a scheme. -/
-abbrev bseScheme : Scheme.{u} := (BigFppfOver.toScheme C S hS).obj P.bse
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.bseScheme : Scheme.{u} := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj P.bse
 
 /-- The thickening of schemes underlying the chart. -/
-abbrev inclScheme : P.subScheme ⟶ P.ambientScheme := (BigFppfOver.toScheme C S hS).map P.incl
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.inclScheme : P.subScheme ⟶ P.ambientScheme := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map P.incl
 
 /-- The chart morphism as a morphism of schemes. -/
-abbrev chartHomScheme : P.tgtScheme ⟶ P.bseScheme := (BigFppfOver.toScheme C S hS).map P.chartHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartHomScheme : P.tgtScheme ⟶ P.bseScheme := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map P.chartHom
 
 /-- The base morphism of the lifting problem: the presented lift followed by the chart
 morphism.  It is not extra data — the lift lies over `B`, so its composite with the chart
 morphism is the only morphism into the base chart the presentation could use. -/
-def baseHom : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.bse := P.liftHom ≫ P.chartHom
+def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.baseHom : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.bse := P.liftHom ≫ P.chartHom
 
 /-- The presented lift lies over the base morphism, by construction. -/
-theorem liftSq : P.liftHom ≫ P.chartHom = P.baseHom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftSq : P.liftHom ≫ P.chartHom = P.baseHom := rfl
 
 /-- The base morphism presents the structure morphism of the chart over `B`. -/
-theorem baseSq : yoneda.map P.baseHom ≫ P.bseChart = U'.obj.hom ≫ p.hom := by
-  rw [baseHom, Functor.map_comp, Category.assoc, P.chartSq, ← Category.assoc]
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.baseSq : yoneda.map P.baseHom ≫ P.bseChart = U'.obj.hom ≫ p.hom := by
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.baseHom, Functor.map_comp, Category.assoc, P.chartSq, ← Category.assoc]
   exact P.isLift.1
 
 /-- The base morphism of the lifting problem, as a morphism of schemes. -/
-abbrev baseHomScheme : P.ambientScheme ⟶ P.bseScheme := (BigFppfOver.toScheme C S hS).map P.baseHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.baseHomScheme : P.ambientScheme ⟶ P.bseScheme := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map P.baseHom
 
 /-- The presented lift, as a morphism of schemes. -/
-abbrev liftHomScheme : P.ambientScheme ⟶ P.tgtScheme := (BigFppfOver.toScheme C S hS).map P.liftHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftHomScheme : P.ambientScheme ⟶ P.tgtScheme := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map P.liftHom
 
 /-- The reduction of the presented lift to the closed subscheme. -/
-abbrev redHomScheme : P.subScheme ⟶ P.tgtScheme :=
-  (BigFppfOver.toScheme C S hS).map (P.incl ≫ P.liftHom)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.redHomScheme : P.subScheme ⟶ P.tgtScheme :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (P.incl ≫ P.liftHom)
 
 /-- The conormal module of the chart thickening: the kernel of its map of global sections. -/
-abbrev conormal : Type u := RingHom.ker P.inclScheme.appTop.hom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.conormal : Type u := RingHom.ker P.inclScheme.appTop.hom
 
 /-- The thickening of schemes underlying the chart is a first-order thickening. -/
-theorem isFirstOrderThickening : Stacks.Thickenings.IsFirstOrderThickening P.inclScheme :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.isFirstOrderThickening : Stacks.Thickenings.IsFirstOrderThickening P.inclScheme :=
   P.squareZero
 
 /-- The reduction of the lift followed by the chart morphism equals the thickening followed by
 the base morphism. -/
-theorem redHomScheme_comp : P.redHomScheme ≫ P.chartHomScheme = P.inclScheme ≫ P.baseHomScheme := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.redHomScheme_comp : P.redHomScheme ≫ P.chartHomScheme = P.inclScheme ≫ P.baseHomScheme := by
   rw [← Functor.map_comp, ← Functor.map_comp, Category.assoc, P.liftSq]
 
 /-- The lift followed by the chart morphism is the base morphism, as morphisms of schemes. -/
-theorem liftHomScheme_comp : P.liftHomScheme ≫ P.chartHomScheme = P.baseHomScheme := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftHomScheme_comp : P.liftHomScheme ≫ P.chartHomScheme = P.baseHomScheme := by
   rw [← Functor.map_comp, P.liftSq]
 
 /-- The thickening followed by the lift is the reduction of the lift. -/
-theorem incl_comp_liftHomScheme : P.inclScheme ≫ P.liftHomScheme = P.redHomScheme :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.incl_comp_liftHomScheme : P.inclScheme ≫ P.liftHomScheme = P.redHomScheme :=
   (Functor.map_comp _ _ _).symm
 
 
 /-- The whole target chart lies over the whole base chart. -/
-theorem tgt_le_preimage : (⊤ : P.tgtScheme.Opens) ≤ P.chartHomScheme ⁻¹ᵁ (⊤ : P.bseScheme.Opens) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.tgt_le_preimage : (⊤ : P.tgtScheme.Opens) ≤ P.chartHomScheme ⁻¹ᵁ (⊤ : P.bseScheme.Opens) :=
   le_top
 
 /-- The reduction of the lift maps the subscheme into the target chart. -/
-theorem sub_le_preimage : (⊤ : P.subScheme.Opens) ≤ P.redHomScheme ⁻¹ᵁ (⊤ : P.tgtScheme.Opens) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.sub_le_preimage : (⊤ : P.subScheme.Opens) ≤ P.redHomScheme ⁻¹ᵁ (⊤ : P.tgtScheme.Opens) :=
   le_top
 
 /-- The base morphism maps the ambient scheme into the base chart. -/
-theorem ambient_le_preimage_bse :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.ambient_le_preimage_bse :
     (⊤ : P.ambientScheme.Opens) ≤ P.baseHomScheme ⁻¹ᵁ (⊤ : P.bseScheme.Opens) :=
   le_top
 
 /-- The presented lift maps the ambient scheme into the target chart. -/
-theorem ambient_le_preimage_tgt :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.ambient_le_preimage_tgt :
     (⊤ : P.ambientScheme.Opens) ≤ P.liftHomScheme ⁻¹ᵁ (⊤ : P.tgtScheme.Opens) :=
   le_top
 
 /-- The derivations acting on the lifts presented by the chart: the `Γ(V, ⊤)`-derivations of
 `Γ(W, ⊤)` with values in the conormal module of the chart thickening. -/
-abbrev Deriv (P : ChartLiftPresentation C S hS p q a U') : Type u :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.Deriv (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a U') : Type u :=
   letI := P.isAffineAmbient
   letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
   letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
@@ -425,7 +425,7 @@ abbrev Deriv (P : ChartLiftPresentation C S hS p q a U') : Type u :=
     P.conormal
 
 /-- The translated structure map `(a')^♯ + d ∘ θ` on global sections of the target chart. -/
-noncomputable def translateHom (δ : P.Deriv) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom (δ : P.Deriv) :
     Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens)) ⟶ Γ(P.ambientScheme, (⊤ : P.ambientScheme.Opens)) :=
   letI := P.isAffineAmbient
   Stacks.Smooth.addDerivationHom P.chartHomScheme P.isFirstOrderThickening P.tgt_le_preimage
@@ -433,48 +433,48 @@ noncomputable def translateHom (δ : P.Deriv) :
 
 /-- The translate of the presented lift, as a morphism of schemes: the morphism whose structure
 map is `(a')^♯ + d ∘ θ`, read back through `Spec`. -/
-noncomputable def translateScheme (δ : P.Deriv) : P.ambientScheme ⟶ P.tgtScheme :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme (δ : P.Deriv) : P.ambientScheme ⟶ P.tgtScheme :=
   letI := P.isAffineTgt
   Stacks.Smooth.homEquivOfIsAffine.symm (P.translateHom δ)
 
 /-- The structure map of the translate is the translated structure map. -/
-theorem translateScheme_appTop (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_appTop (δ : P.Deriv) :
     (P.translateScheme δ).appTop = P.translateHom δ :=
   let := P.isAffineTgt
   Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply (P.translateHom δ)
 
 
 /-- The ambient scheme of the chart is affine. -/
-private instance instIsAffineAmbient : IsAffine P.ambientScheme := P.isAffineAmbient
+private instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instIsAffineAmbient : IsAffine P.ambientScheme := P.isAffineAmbient
 
 /-- The target chart is affine. -/
-private instance instIsAffineTgt : IsAffine P.tgtScheme := P.isAffineTgt
+private instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instIsAffineTgt : IsAffine P.tgtScheme := P.isAffineTgt
 
 /-- The base chart is affine. -/
-private instance instIsAffineBse : IsAffine P.bseScheme := P.isAffineBse
+private instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instIsAffineBse : IsAffine P.bseScheme := P.isAffineBse
 
 /-- The algebra structure of the target chart over the base chart. -/
-private noncomputable instance instAlgebraBseTgt :
+private noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instAlgebraBseTgt :
     Algebra Γ(P.bseScheme, (⊤ : P.bseScheme.Opens)) Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens)) :=
   Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
 
 /-- The conormal module of the chart as a module over the sections of the closed subscheme. -/
-private noncomputable instance instModuleSubConormal :
+private noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instModuleSubConormal :
     Module Γ(P.subScheme, (⊤ : P.subScheme.Opens)) P.conormal :=
   Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
 
 /-- The conormal module of the chart as a module over the sections of the target chart. -/
-private noncomputable instance instModuleTgtConormal :
+private noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instModuleTgtConormal :
     Module Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens)) P.conormal :=
   Stacks.Smooth.moduleOfAppLE P.redHomScheme P.sub_le_preimage P.conormal
 
 /-- The conormal module of the chart as a module over the sections of the base chart. -/
-private noncomputable instance instModuleBseConormal :
+private noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instModuleBseConormal :
     Module Γ(P.bseScheme, (⊤ : P.bseScheme.Opens)) P.conormal :=
   Stacks.Smooth.moduleOfAppLEBase P.chartHomScheme P.redHomScheme P.tgt_le_preimage
     P.sub_le_preimage P.conormal
 
-private noncomputable instance instIsScalarTowerConormal :
+private noncomputable instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instIsScalarTowerConormal :
     IsScalarTower Γ(P.bseScheme, (⊤ : P.bseScheme.Opens)) Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens))
       P.conormal :=
   Stacks.Smooth.isScalarTowerOfAppLEBase P.chartHomScheme P.redHomScheme
@@ -483,14 +483,14 @@ private noncomputable instance instIsScalarTowerConormal :
 
 /-- The translated structure map commutes with the structure maps out of the base chart: a
 derivation kills the image of the base. -/
-theorem chartHom_appLE_comp_translateHom (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartHom_appLE_comp_translateHom (δ : P.Deriv) :
     P.chartHomScheme.appLE (⊤ : P.bseScheme.Opens) ⊤ P.tgt_le_preimage ≫ P.translateHom δ
       = P.baseHomScheme.appLE (⊤ : P.bseScheme.Opens) ⊤ P.ambient_le_preimage_bse := by
   refine CommRingCat.hom_ext (RingHom.ext fun r ↦ ?_)
   rw [CommRingCat.hom_comp, RingHom.comp_apply]
   show (P.translateHom δ).hom
       ((P.chartHomScheme.appLE (⊤ : P.bseScheme.Opens) ⊤ P.tgt_le_preimage).hom r) = _
-  rw [translateHom, Stacks.Smooth.addDerivationHom_apply]
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply]
   have hd : δ ((P.chartHomScheme.appLE (⊤ : P.bseScheme.Opens) ⊤ P.tgt_le_preimage).hom r) = 0 := by
     rw [← RingHom.algebraMap_toAlgebra
       (P.chartHomScheme.appLE (⊤ : P.bseScheme.Opens) ⊤ P.tgt_le_preimage).hom]
@@ -501,32 +501,32 @@ theorem chartHom_appLE_comp_translateHom (δ : P.Deriv) :
 
 /-- The translated structure map reduces to the structure map of the reduction: the derivation
 takes values in the defining ideal of the chart thickening. -/
-theorem translateHom_comp_incl_appTop (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom_comp_incl_appTop (δ : P.Deriv) :
     P.translateHom δ ≫ P.inclScheme.appTop
       = P.redHomScheme.appLE (⊤ : P.tgtScheme.Opens) ⊤ P.sub_le_preimage := by
   refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
   rw [CommRingCat.hom_comp, RingHom.comp_apply]
   show P.inclScheme.appTop.hom ((P.translateHom δ).hom x) = _
-  rw [translateHom, Stacks.Smooth.addDerivationHom_apply, map_add,
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply, map_add,
     RingHom.mem_ker.mp (δ x).property, add_zero, ← CommRingCat.comp_apply,
     Stacks.Smooth.appLE_appTop_of_lift P.incl_comp_liftHomScheme P.ambient_le_preimage_tgt
       P.sub_le_preimage]
 
 
 /-- The translate maps the ambient scheme into the target chart. -/
-theorem ambient_le_preimage_translate (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.ambient_le_preimage_translate (δ : P.Deriv) :
     (⊤ : P.ambientScheme.Opens) ≤ P.translateScheme δ ⁻¹ᵁ (⊤ : P.tgtScheme.Opens) := by
   simp
 
 /-- The sections of the translate over the target chart are the translated structure map. -/
-theorem translateScheme_appLE (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_appLE (δ : P.Deriv) :
     (P.translateScheme δ).appLE (⊤ : P.tgtScheme.Opens) ⊤ (P.ambient_le_preimage_translate δ)
       = P.translateHom δ :=
   (Stacks.Smooth.appLE_top_top (P.translateScheme δ)).trans (P.translateScheme_appTop δ)
 
 /-- **The translate of the presented lift is again a solution of the lifting problem**, at the
 level of the chart: it is a morphism over the base chart restricting to the same reduction. -/
-theorem translateScheme_spec (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_spec (δ : P.Deriv) :
     P.translateScheme δ ≫ P.chartHomScheme = P.baseHomScheme ∧
       P.inclScheme ≫ P.translateScheme δ = P.redHomScheme := by
   obtain ⟨b, hb, hbf, hba, hbφ⟩ := Stacks.Smooth.exists_lift_of_algHom P.chartHomScheme
@@ -540,12 +540,12 @@ theorem translateScheme_spec (δ : P.Deriv) :
   exact ⟨hbf, hba⟩
 
 /-- **The translate is again a morphism over the base chart.** -/
-theorem translateScheme_comp_chartHom (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_comp_chartHom (δ : P.Deriv) :
     P.translateScheme δ ≫ P.chartHomScheme = P.baseHomScheme :=
   (P.translateScheme_spec δ).1
 
 /-- **The translate is again a lift of the reduction.** -/
-theorem incl_comp_translateScheme (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.incl_comp_translateScheme (δ : P.Deriv) :
     P.inclScheme ≫ P.translateScheme δ = P.redHomScheme :=
   (P.translateScheme_spec δ).2
 
@@ -553,29 +553,29 @@ theorem incl_comp_translateScheme (δ : P.Deriv) :
 /-- **The translate of the presented lift, as a morphism of the big fppf site.**  The structure
 map `(a')^♯ + d ∘ δ` is read back as a morphism of schemes by `Spec` — the target chart is
 affine — and that morphism lies over the base chart, hence over `S`. -/
-noncomputable def translate (δ : P.Deriv) :
-    (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt :=
-  BigFppfOver.homOfCompEq C S hS (P.translateScheme δ)
-    (comp_inclusion_map_hom_of_comp C S hS (P.translateScheme δ) P.chartHom P.baseHom
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translate (δ : P.Deriv) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt :=
+  Stacks.AlgebraicGeometry.BigFppfOver.homOfCompEq C S hS (P.translateScheme δ)
+    (Stacks.AlgebraicGeometry.Space.comp_inclusion_map_hom_of_comp C S hS (P.translateScheme δ) P.chartHom P.baseHom
       (P.translateScheme_comp_chartHom δ))
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.ChartLiftPresentation.translate`
 is `AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme`. -/
 @[simp]
-theorem toScheme_map_translate (δ : P.Deriv) :
-    (BigFppfOver.toScheme C S hS).map (P.translate δ) = P.translateScheme δ :=
-  BigFppfOver.toScheme_map_homOfCompEq C S hS _ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.toScheme_map_translate (δ : P.Deriv) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map (P.translate δ) = P.translateScheme δ :=
+  Stacks.AlgebraicGeometry.BigFppfOver.toScheme_map_homOfCompEq C S hS _ _
 
 /-- The translate lies over the base chart, as a morphism of the site. -/
-theorem translate_comp_chartHom (δ : P.Deriv) : P.translate δ ≫ P.chartHom = P.baseHom :=
-  (BigFppfOver.toScheme C S hS).map_injective (by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translate_comp_chartHom (δ : P.Deriv) : P.translate δ ≫ P.chartHom = P.baseHom :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_injective (by
     rw [Functor.map_comp, P.toScheme_map_translate, P.translateScheme_comp_chartHom])
 
 /-- The translate restricts to the closed subscheme as the presented lift does. -/
-theorem incl_comp_translate (δ : P.Deriv) : P.incl ≫ P.translate δ = P.incl ≫ P.liftHom :=
-  (BigFppfOver.toScheme C S hS).map_injective (by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.incl_comp_translate (δ : P.Deriv) : P.incl ≫ P.translate δ = P.incl ≫ P.liftHom :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_injective (by
     rw [Functor.map_comp, Functor.map_comp, P.toScheme_map_translate,
-      P.incl_comp_translateScheme, redHomScheme, Functor.map_comp])
+      P.incl_comp_translateScheme, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.redHomScheme, Functor.map_comp])
 
 
 /-- **The translate of a lift is again a lift.**  This is the assertion that the action lands in
@@ -583,8 +583,8 @@ theorem incl_comp_translate (δ : P.Deriv) : P.incl ≫ P.translate δ = P.incl 
 lies over the base chart, and it agrees with `a` on `X ×_{X'} U'`, because it agrees with the
 original lift after restriction to the closed subscheme of the chart and every test object
 landing in `X` factors through that subscheme. -/
-theorem isChartLift_translate (δ : P.Deriv) :
-    IsChartLift C S hS p q a U' (yoneda.map (P.translate δ) ≫ P.tgtChart) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.isChartLift_translate (δ : P.Deriv) :
+    Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yoneda.map (P.translate δ) ≫ P.tgtChart) := by
   refine ⟨?_, fun W₀ k t hkt => ?_⟩
   · rw [Category.assoc, ← P.chartSq, ← Category.assoc, ← Functor.map_comp,
       P.translate_comp_chartHom, P.baseSq]
@@ -601,7 +601,7 @@ theorem isChartLift_translate (δ : P.Deriv) :
 /-- **The characterising equation of the action.**  The difference of the translate from the
 presented lift, as a derivation with values in the conormal module of the chart thickening, is
 the derivation that was used to translate. -/
-theorem liftDiffDerivation_translate (δ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftDiffDerivation_translate (δ : P.Deriv) :
     letI := P.isAffineAmbient
     letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
     letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
@@ -617,42 +617,42 @@ theorem liftDiffDerivation_translate (δ : P.Deriv) :
         (P.ambient_le_preimage_translate δ) P.ambient_le_preimage_tgt
       = δ := by
   refine Derivation.ext fun x => Subtype.ext ?_
-  rw [Stacks.Smooth.liftDiffDerivation_apply, P.translateScheme_appLE, translateHom,
+  rw [Stacks.Smooth.liftDiffDerivation_apply, P.translateScheme_appLE, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom,
     Stacks.Smooth.addDerivationHom_apply]
   ring
 
 /-- **The zero derivation acts trivially.** -/
-theorem translateScheme_zero : P.translateScheme 0 = P.liftHomScheme := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_zero : P.translateScheme 0 = P.liftHomScheme := by
   have hhom : P.translateHom 0 = P.liftHomScheme.appTop := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
     show (P.translateHom 0).hom x = _
-    rw [translateHom, Stacks.Smooth.addDerivationHom_apply]
+    rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply]
     change (P.liftHomScheme.appLE (⊤ : P.tgtScheme.Opens) ⊤ P.ambient_le_preimage_tgt).hom x
       + ((0 : P.conormal) : Γ(P.ambientScheme, (⊤ : P.ambientScheme.Opens))) = _
     rw [ZeroMemClass.coe_zero, add_zero, Stacks.Smooth.appLE_top_top]
-  rw [translateScheme, hhom]
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme, hhom]
   exact Stacks.Smooth.homEquivOfIsAffine.symm_apply_eq.mpr rfl
 
 /-- The zero derivation acts trivially, as a morphism of the site. -/
-theorem translate_zero : P.translate 0 = P.liftHom :=
-  (BigFppfOver.toScheme C S hS).map_injective (by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translate_zero : P.translate 0 = P.liftHom :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_injective (by
     rw [P.toScheme_map_translate, P.translateScheme_zero])
 
 /-- **The action is free.**  Two derivations with the same translate are equal. -/
-theorem translateScheme_injective : Function.Injective P.translateScheme := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateScheme_injective : Function.Injective P.translateScheme := by
   intro δ₁ δ₂ h
   refine Derivation.ext fun x => Subtype.ext ?_
   have h1 : P.translateHom δ₁ = P.translateHom δ₂ := by
     rw [← P.translateScheme_appTop, ← P.translateScheme_appTop, h]
   have h2 := congr($(h1).hom x)
-  rw [translateHom, translateHom, Stacks.Smooth.addDerivationHom_apply,
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply,
     Stacks.Smooth.addDerivationHom_apply] at h2
   exact add_left_cancel h2
 
 /-- **The action is transitive on the solutions presented by the chart.**  Every morphism of
 schemes which solves the lifting problem at the chart is the translate of the presented lift by
 a derivation. -/
-theorem exists_translateScheme_eq (b : P.ambientScheme ⟶ P.tgtScheme)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.exists_translateScheme_eq (b : P.ambientScheme ⟶ P.tgtScheme)
     (hbf : b ≫ P.chartHomScheme = P.baseHomScheme)
     (hba : P.inclScheme ≫ b = P.redHomScheme)
     (hb : (⊤ : P.ambientScheme.Opens) ≤ b ⁻¹ᵁ (⊤ : P.tgtScheme.Opens)) :
@@ -662,7 +662,7 @@ theorem exists_translateScheme_eq (b : P.ambientScheme ⟶ P.tgtScheme)
     hbf P.liftHomScheme_comp hba P.incl_comp_liftHomScheme hb P.ambient_le_preimage_tgt, ?_⟩
   refine Stacks.Smooth.hom_ext_of_appLE (isAffineOpen_top _)
     (P.ambient_le_preimage_translate _) hb ?_
-  rw [P.translateScheme_appLE, translateHom]
+  rw [P.translateScheme_appLE, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom]
   refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
   rw [Stacks.Smooth.addDerivationHom_apply, Stacks.Smooth.liftDiffDerivation_apply]
   ring
@@ -670,69 +670,69 @@ theorem exists_translateScheme_eq (b : P.ambientScheme ⟶ P.tgtScheme)
 
 /-- The closed subscheme of the chart is affine: it is the source of a closed immersion into an
 affine scheme. -/
-theorem isAffineSub : IsAffine P.subScheme :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.isAffineSub : IsAffine P.subScheme :=
   have : _root_.AlgebraicGeometry.IsClosedImmersion P.inclScheme := P.squareZero.1
   isAffine_of_isAffineHom P.inclScheme
 
 /-- The closed subscheme of the chart is affine. -/
-private instance instIsAffineSub : IsAffine P.subScheme := P.isAffineSub
+private instance _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.instIsAffineSub : IsAffine P.subScheme := P.isAffineSub
 
 /-- The presented lift, as a section of `Y` over the chart. -/
-noncomputable def liftValue : Y.obj.obj (op ((SmallEtale.toOver C S hS X'.obj).obj U')) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftValue : Y.obj.obj (op ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')) :=
   yonedaEquiv (yoneda.map P.liftHom ≫ P.tgtChart)
 
 /-- The translate of the presented lift, as a section of `Y` over the chart. -/
-noncomputable def translateValue (δ : P.Deriv) :
-    Y.obj.obj (op ((SmallEtale.toOver C S hS X'.obj).obj U')) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue (δ : P.Deriv) :
+    Y.obj.obj (op ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')) :=
   yonedaEquiv (yoneda.map (P.translate δ) ≫ P.tgtChart)
 
 /-- The presented lift, as a section of the sheaf of lifts over the chart. -/
-noncomputable def liftSection : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftSection : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
   ⟨P.liftValue, by
-    change IsChartLift C S hS p q a U' (yonedaEquiv.symm P.liftValue)
-    rw [liftValue, Equiv.symm_apply_apply]
+    change Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yonedaEquiv.symm P.liftValue)
+    rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftValue, Equiv.symm_apply_apply]
     exact P.isLift⟩
 
 /-- **The action of the chart derivations on the sheaf of lifts.**  The translate of the
 presented lift by a derivation, as a section of `AlgebraicGeometry.Space.liftsSubfunctor` over
 the chart. -/
-noncomputable def translateSection (δ : P.Deriv) :
-    (liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateSection (δ : P.Deriv) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
   ⟨P.translateValue δ, by
-    change IsChartLift C S hS p q a U' (yonedaEquiv.symm (P.translateValue δ))
-    rw [translateValue, Equiv.symm_apply_apply]
+    change Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yonedaEquiv.symm (P.translateValue δ))
+    rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue, Equiv.symm_apply_apply]
     exact P.isChartLift_translate δ⟩
 
 /-- The zero derivation fixes the presented lift, as a section of the sheaf of lifts. -/
-theorem translateSection_zero : P.translateSection 0 = P.liftSection := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateSection_zero : P.translateSection 0 = P.liftSection := by
   refine Subtype.ext ?_
   change P.translateValue 0 = P.liftValue
-  rw [translateValue, liftValue, P.translate_zero]
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftValue, P.translate_zero]
 
 /-- **The action is free on the sheaf of lifts**, granted that the chart of `Y` is étale.  Two
 derivations whose translates have the same image in `Y` are equal: the two translates restrict
 to the same morphism on the closed subscheme of the chart, so formal étaleness of the chart —
 [Stacks Project, Tag 04AL] — identifies them already in the chart, and the action of the
 derivations in the chart is free. -/
-theorem translateSection_injective
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateSection_injective
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart) :
     Function.Injective P.translateSection := by
   intro δ₁ δ₂ h
   have himg : P.translateValue δ₁ = P.translateValue δ₂ := congrArg Subtype.val h
   have hxy : P.tgtChart.app (op P.sub) (P.incl ≫ P.liftHom)
       = Y.obj.map P.incl.op (P.translateValue δ₁) := by
-    rw [app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ P.liftHom), translateValue,
+    rw [Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ P.liftHom), Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue,
       yonedaEquiv_naturality, ← Category.assoc, ← Functor.map_comp, P.incl_comp_translate]
-  obtain ⟨z, -, huniq⟩ := formallyEtale_of_etale C S hS P.tgtChart hw P.sub
-    ((SmallEtale.toOver C S hS X'.obj).obj U') P.isAffineSub P.isAffineAmbient P.incl P.squareZero
+  obtain ⟨z, -, huniq⟩ := Stacks.AlgebraicGeometry.Space.formallyEtale_of_etale C S hS P.tgtChart hw P.sub
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') P.isAffineSub P.isAffineAmbient P.incl P.squareZero
     (P.incl ≫ P.liftHom) (P.translateValue δ₁) hxy
   have e₁ := huniq (P.translate δ₁)
-    ⟨P.incl_comp_translate δ₁, app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ₁)⟩
+    ⟨P.incl_comp_translate δ₁, Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ₁)⟩
   have e₂ := huniq (P.translate δ₂)
     ⟨P.incl_comp_translate δ₂,
-      (app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ₂)).trans himg.symm⟩
+      (Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ₂)).trans himg.symm⟩
   refine P.translateScheme_injective ?_
   rw [← P.toScheme_map_translate, ← P.toScheme_map_translate, e₁, e₂]
 
@@ -740,7 +740,7 @@ theorem translateSection_injective
 /-- **The action law.**  Translating by a sum is translating the translate: on global sections
 of the target chart, the structure map of the translate by `δ₁ + δ₂` is that of the translate
 by `δ₁` with `δ₂` added. -/
-theorem translateHom_add (δ₁ δ₂ : P.Deriv)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom_add (δ₁ δ₂ : P.Deriv)
     (x : Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens))) :
     letI := P.isAffineAmbient
     letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
@@ -753,14 +753,14 @@ theorem translateHom_add (δ₁ δ₂ : P.Deriv)
     (P.translateHom (δ₁ + δ₂)).hom x
       = (P.translateHom δ₁).hom x
         + ((δ₂ x : P.conormal) : Γ(P.ambientScheme, (⊤ : P.ambientScheme.Opens))) := by
-  simp only [translateHom, Stacks.Smooth.addDerivationHom_apply, add_apply,
+  simp only [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply, add_apply,
     AddMemClass.coe_add]
   ring
 
 /-- **The difference of two translates is the difference of the derivations.**  Together with
 `AlgebraicGeometry.Space.ChartLiftPresentation.liftDiffDerivation_translate` this is the
 cocycle identity for the difference of lifts in the chart. -/
-theorem liftDiffDerivation_translate_translate (δ₁ δ₂ : P.Deriv) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.liftDiffDerivation_translate_translate (δ₁ δ₂ : P.Deriv) :
     letI := P.isAffineAmbient
     letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
     letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
@@ -777,20 +777,20 @@ theorem liftDiffDerivation_translate_translate (δ₁ δ₂ : P.Deriv) :
       = δ₁ - δ₂ := by
   refine Derivation.ext fun x => Subtype.ext ?_
   rw [Stacks.Smooth.liftDiffDerivation_apply, P.translateScheme_appLE, P.translateScheme_appLE]
-  simp only [translateHom, Stacks.Smooth.addDerivationHom_apply, sub_apply,
+  simp only [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateHom, Stacks.Smooth.addDerivationHom_apply, sub_apply,
     AddSubgroupClass.coe_sub]
   ring
 
 
 /-- The translate, as a section of `Y` over the chart, is the image of the translating
 morphism. -/
-theorem translateValue_eq (δ : P.Deriv) :
-    P.translateValue δ = P.tgtChart.app (op ((SmallEtale.toOver C S hS X'.obj).obj U'))
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue_eq (δ : P.Deriv) :
+    P.translateValue δ = P.tgtChart.app (op ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U'))
       (P.translate δ) :=
-  (app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ)).symm
+  (Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.translate δ)).symm
 
 /-- The closed subscheme of the chart lies in `X`: the square of the presentation commutes. -/
-theorem incl_comp_chart : yoneda.map P.incl ≫ U'.obj.hom = P.subChart ≫ X.ι :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.incl_comp_chart : yoneda.map P.incl ≫ U'.obj.hom = P.subChart ≫ X.ι :=
   P.isPullback.w
 
 /-- **Transitivity of the action on the sheaf of lifts**, granted that both charts are étale.
@@ -813,80 +813,80 @@ one, by `AlgebraicGeometry.Space.ChartLiftPresentation.exists_hom_tgtChart_app_e
 `StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.ChartLiftFactorization`, whence the
 hypothesis-free form
 `AlgebraicGeometry.Space.ChartLiftPresentation.exists_translateSection_eq_of_isEtale`. -/
-theorem exists_translateSection_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.exists_translateSection_eq
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
-    (β : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U'))
-    (b : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt)
-    (hb : β.val = P.tgtChart.app (op ((SmallEtale.toOver C S hS X'.obj).obj U')) b) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U'))
+    (b : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt)
+    (hb : β.val = P.tgtChart.app (op ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')) b) :
     ∃ δ : P.Deriv, P.translateSection δ = β := by
-  have hβ : IsChartLift C S hS p q a U' (yonedaEquiv.symm β.val) := β.property
+  have hβ : Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yonedaEquiv.symm β.val) := β.property
   have hsymm : (yonedaEquiv.symm β.val :
-      yoneda.obj ((SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj)
+      yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj)
       = yoneda.map b ≫ P.tgtChart := by
-    rw [hb, app_eq_yonedaEquiv_comp C S hS P.tgtChart b, Equiv.symm_apply_apply]
+    rw [hb, Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart b, Equiv.symm_apply_apply]
   -- the two presentations have the same image in `Y` on the closed subscheme of the chart
   have hsub : P.tgtChart.app (op P.sub) (P.incl ≫ b)
       = P.tgtChart.app (op P.sub) (P.incl ≫ P.liftHom) := by
     have h₁ := hβ.2 P.sub P.incl P.subChart P.incl_comp_chart
     have h₂ := P.isLift.2 P.sub P.incl P.subChart P.incl_comp_chart
     rw [hsymm] at h₁
-    rw [app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ b),
-      app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ P.liftHom), Functor.map_comp,
+    rw [Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ b),
+      Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart (P.incl ≫ P.liftHom), Functor.map_comp,
       Functor.map_comp, Category.assoc, Category.assoc, h₁, h₂]
   -- Stacks 04AL rechooses the presentation so that it restricts as the presented lift does
-  obtain ⟨c', hc'incl, hc'img⟩ := exists_chart_hom_of_restrict_app_eq C S hS P.tgtChart hw
+  obtain ⟨c', hc'incl, hc'img⟩ := Stacks.AlgebraicGeometry.Space.exists_chart_hom_of_restrict_app_eq C S hS P.tgtChart hw
     P.isAffineSub P.isAffineAmbient P.squareZero b P.liftHom hsub
   have hc'comp : yoneda.map c' ≫ P.tgtChart = yoneda.map b ≫ P.tgtChart := by
     refine yonedaEquiv.injective ?_
-    rw [← app_eq_yonedaEquiv_comp C S hS P.tgtChart c',
-      ← app_eq_yonedaEquiv_comp C S hS P.tgtChart b]
+    rw [← Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart c',
+      ← Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.tgtChart b]
     exact hc'img
   -- formal étaleness of the chart of `B` puts the rechosen presentation over the base morphism
   have hbase : c' ≫ P.chartHom = P.baseHom := by
     have hxy : P.bseChart.app (op P.sub) (P.incl ≫ P.baseHom)
         = B.obj.map P.incl.op (yonedaEquiv (U'.obj.hom ≫ p.hom)) := by
-      rw [app_eq_yonedaEquiv_comp C S hS P.bseChart (P.incl ≫ P.baseHom), yonedaEquiv_naturality,
+      rw [Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.bseChart (P.incl ≫ P.baseHom), yonedaEquiv_naturality,
         Functor.map_comp, Category.assoc, P.baseSq]
-    obtain ⟨z, -, huniq⟩ := formallyEtale_of_etale C S hS P.bseChart hv P.sub
-      ((SmallEtale.toOver C S hS X'.obj).obj U') P.isAffineSub P.isAffineAmbient P.incl
+    obtain ⟨z, -, huniq⟩ := Stacks.AlgebraicGeometry.Space.formallyEtale_of_etale C S hS P.bseChart hv P.sub
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') P.isAffineSub P.isAffineAmbient P.incl
       P.squareZero (P.incl ≫ P.baseHom) (yonedaEquiv (U'.obj.hom ≫ p.hom)) hxy
     have e₁ : c' ≫ P.chartHom = z := by
       refine huniq (c' ≫ P.chartHom) ⟨?_, ?_⟩
       · change P.incl ≫ c' ≫ P.chartHom = P.incl ≫ P.baseHom
         rw [← Category.assoc, hc'incl, Category.assoc, P.liftSq]
-      · rw [app_eq_yonedaEquiv_comp C S hS P.bseChart (c' ≫ P.chartHom), Functor.map_comp,
+      · rw [Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.bseChart (c' ≫ P.chartHom), Functor.map_comp,
           Category.assoc, P.chartSq, ← Category.assoc, hc'comp, ← hsymm]
         exact congrArg yonedaEquiv hβ.1
     have e₂ : P.baseHom = z := by
       refine huniq P.baseHom ⟨rfl, ?_⟩
-      rw [app_eq_yonedaEquiv_comp C S hS P.bseChart P.baseHom, P.baseSq]
+      rw [Stacks.AlgebraicGeometry.Space.app_eq_yonedaEquiv_comp C S hS P.bseChart P.baseHom, P.baseSq]
     rw [e₁, e₂]
   -- the chart-level transitivity now applies
-  obtain ⟨δ, hδ⟩ := P.exists_translateScheme_eq ((BigFppfOver.toScheme C S hS).map c')
+  obtain ⟨δ, hδ⟩ := P.exists_translateScheme_eq ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map c')
     (by rw [← Functor.map_comp, hbase])
-    (by rw [← Functor.map_comp, hc'incl, redHomScheme, Functor.map_comp]) le_top
+    (by rw [← Functor.map_comp, hc'incl, Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.redHomScheme, Functor.map_comp]) le_top
   refine ⟨δ, Subtype.ext ?_⟩
   have hct : P.translate δ = c' :=
-    (BigFppfOver.toScheme C S hS).map_injective (by rw [P.toScheme_map_translate, hδ])
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).map_injective (by rw [P.toScheme_map_translate, hδ])
   change P.translateValue δ = β.val
-  rw [translateValue, hct, hc'comp, ← hsymm, Equiv.apply_symm_apply]
+  rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateValue, hct, hc'comp, ← hsymm, Equiv.apply_symm_apply]
 
 
 /-! ### The acting group at the chart, as the sections of the acting sheaf -/
 
 /-- The Zariski pullback `a^*Ω_{W/V}` of the sheaf of differentials of the chart square along
 the reduction of the lift. -/
-noncomputable abbrev chartCotangent : P.subScheme.Modules :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartCotangent : P.subScheme.Modules :=
   Stacks.Smooth.pullbackCotangentSheaf P.chartHomScheme P.redHomScheme
 
 /-- The sections at the chart of the acting sheaf `SheafHom_{𝒪_X}(a^*Ω_{Y/B}, 𝒞_{X/X'})`, in
 their Zariski form: the `Γ(U, ⊤)`-linear maps `Γ(a^*Ω_{W/V}, ⊤) ⟶ 𝒞_{U/U'}`. -/
-abbrev ActionSection (P : ChartLiftPresentation C S hS p q a U') : Type u :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.ActionSection (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a U') : Type u :=
   letI := P.isAffineAmbient
   letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
   Γ(P.chartCotangent, (⊤ : P.subScheme.Opens)) →ₗ[Γ(P.subScheme, (⊤ : P.subScheme.Opens))]
@@ -895,7 +895,7 @@ abbrev ActionSection (P : ChartLiftPresentation C S hS p q a U') : Type u :=
 /-- **The derivation attached to a section of the acting sheaf at the chart**: the section
 composed with the pullback of the universal differential, which is Equation
 [Stacks Project, Tag 0619] read at the chart. -/
-noncomputable def derivOfActionSection (θ : P.ActionSection) : P.Deriv :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection (θ : P.ActionSection) : P.Deriv :=
   letI := P.isAffineAmbient
   letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
   letI := Stacks.Smooth.algebraAppLE P.redHomScheme P.sub_le_preimage
@@ -917,7 +917,7 @@ noncomputable def derivOfActionSection (θ : P.ActionSection) : P.Deriv :=
       P.tgt_le_preimage P.sub_le_preimage)
 
 /-- The value of `AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection`. -/
-theorem derivOfActionSection_apply (θ : P.ActionSection)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection_apply (θ : P.ActionSection)
     (x : Γ(P.tgtScheme, (⊤ : P.tgtScheme.Opens))) :
   letI := P.isAffineAmbient
   letI := Stacks.Smooth.algebraAppLE P.chartHomScheme P.tgt_le_preimage
@@ -945,7 +945,7 @@ map `θ ↦ θ ∘ d` from the `Γ(U, ⊤)`-linear maps `Γ(a^*Ω_{W/V}, ⊤) �
 `Γ(V, ⊤)`-derivations of `Γ(W, ⊤)` with values in `𝒞_{U/U'}` is a bijection.  This is
 `Stacks.Smooth.existsUnique_linearMap_comp_pullbackD_of_module`, the chart-independent
 description of the acting group, read at the presentation. -/
-theorem derivOfActionSection_bijective : Function.Bijective P.derivOfActionSection := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection_bijective : Function.Bijective P.derivOfActionSection := by
   refine ⟨fun θ₁ θ₂ h => ?_, fun δ => ?_⟩
   · obtain ⟨θ, -, huniq⟩ := Stacks.Smooth.existsUnique_linearMap_comp_pullbackD_of_module
       P.chartHomScheme P.redHomScheme P.conormal (isAffineOpen_top _) (isAffineOpen_top _)
@@ -962,35 +962,35 @@ theorem derivOfActionSection_bijective : Function.Bijective P.derivOfActionSecti
 translate of the presented lift by a section `θ` of `SheafHom_{𝒪_X}(a^*Ω_{Y/B}, 𝒞_{X/X'})` at
 the chart, as a section of `AlgebraicGeometry.Space.liftsSubfunctor`.  This is the source's
 `θ · a'`, read over an étale scheme chart. -/
-noncomputable def translateActionSection (θ : P.ActionSection) :
-    (liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateActionSection (θ : P.ActionSection) :
+    (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U') :=
   P.translateSection (P.derivOfActionSection θ)
 
 /-- **The action of the sections of the acting sheaf is free on the sheaf of lifts**, granted
 that the chart of `Y` is étale. -/
-theorem translateActionSection_injective
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateActionSection_injective
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart) :
     Function.Injective P.translateActionSection :=
   (P.translateSection_injective hw).comp P.derivOfActionSection_bijective.1
 
 /-- **The action of the sections of the acting sheaf is transitive on the lifts presented by the
 chart**, granted that both charts are étale. -/
-theorem exists_translateActionSection_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.exists_translateActionSection_eq
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
-    (β : (liftsSubfunctor C S hS p q a).toFunctor.obj (op U'))
-    (b : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt)
-    (hb : β.val = P.tgtChart.app (op ((SmallEtale.toOver C S hS X'.obj).obj U')) b) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
+    (β : (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor.obj (op U'))
+    (b : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ P.tgt)
+    (hb : β.val = P.tgtChart.app (op ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')) b) :
     ∃ θ : P.ActionSection, P.translateActionSection θ = β := by
   obtain ⟨δ, hδ⟩ := P.exists_translateSection_eq hw hv β b hb
   obtain ⟨θ, hθ⟩ := P.derivOfActionSection_bijective.2 δ
-  exact ⟨θ, by rw [translateActionSection, hθ, hδ]⟩
+  exact ⟨θ, by rw [Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.translateActionSection, hθ, hδ]⟩
 
 end ChartLiftPresentation
 
@@ -1012,24 +1012,24 @@ family of affine étale charts, which is the best that can be asked for — by
 `StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.ChartLiftFactorization`, whence
 `AlgebraicGeometry.Space.exists_chartLiftPresentation_liftSection_ofArrows` for a given section of
 `AlgebraicGeometry.Space.liftsSubfunctor`. -/
-theorem exists_chartLiftPresentation (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) (hX : IsFirstOrderThickening C S hS X' X)
-    (U' : SmallEtale C S hS X'.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chartLiftPresentation (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) (hX : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening C S hS X' X)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
     (hU' : IsAffine
-      ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U')))
-    {W V : BigFppfOver C S hS}
-    (hW : IsAffine ((BigFppfOver.toScheme C S hS).obj W))
-    (hV : IsAffine ((BigFppfOver.toScheme C S hS).obj V))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')))
+    {W V : Stacks.AlgebraicGeometry.BigFppfOver C S hS}
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj W))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V))
     (w : yoneda.obj W ⟶ Y.obj) (v : yoneda.obj V ⟶ B.obj) (ψ : W ⟶ V)
     (hsq : yoneda.map ψ ≫ v = w ≫ q.hom)
-    (c : (SmallEtale.toOver C S hS X'.obj).obj U' ⟶ W)
-    (hc : IsChartLift C S hS p q a U' (yoneda.map c ≫ w)) :
-    ∃ P : ChartLiftPresentation C S hS p q a U',
+    (c : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U' ⟶ W)
+    (hc : Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' (yoneda.map c ≫ w)) :
+    ∃ P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a U',
       P.liftValue = yonedaEquiv (yoneda.map c ≫ w) := by
   obtain ⟨T₀, i₀, u₀, hpb, -, -, hsz⟩ :=
-    exists_squareZeroChart_of_isFirstOrderThickening C S hS hX
-      ((SmallEtale.toOver C S hS X'.obj).obj U') U'.obj.hom
-      ((isEtale_iff_presheaf_of_yoneda C S hS U'.obj.hom).2 U'.property) hU'
+    Stacks.AlgebraicGeometry.Space.exists_squareZeroChart_of_isFirstOrderThickening C S hS hX
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') U'.obj.hom
+      ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda C S hS U'.obj.hom).2 U'.property) hU'
   exact
     ⟨{ sub := T₀
        incl := i₀

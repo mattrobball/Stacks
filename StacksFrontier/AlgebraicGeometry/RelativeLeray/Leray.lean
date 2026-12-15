@@ -78,7 +78,7 @@ carries the tag `01F6`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -138,7 +138,7 @@ theorem exists_spectralSequence_relativeLeray
       (∀ n : ℤ, Nonempty (L.X.homology n ≅
         (DerivedCategory.Plus.homologyFunctor (SheafOfModules.{u} (structureSheafRing Z)) n).obj
           ((modulePushforward (f ≫ g)).rightDerivedFunctorPlus.obj K))) ∧
-      L.filtration.IsDegreewiseFinite ∧
+      (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration) ∧
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (L.X.X n))
         (_ : ∀ p n : ℤ, Fil p n = Subobject.mk ((L.filtration.ι.app (op p)).f n))
         (Zc : ∀ (_r _p n : ℤ), Subobject (L.X.X n))
@@ -154,7 +154,7 @@ theorem exists_spectralSequence_relativeLeray
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : Dc r p n ⊓ Zc r p n ≤ Zc r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          ((modulePushforward g).rightDerivedPlus p).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g) p)).obj
             ((DerivedCategory.Plus.homologyFunctor
                 (SheafOfModules.{u} (structureSheafRing Y)) q).obj
               ((modulePushforward f).rightDerivedFunctorPlus.obj K)))) ∧
@@ -185,7 +185,7 @@ theorem homologyFunctor_rightDerivedFunctorPlus_single
         ((modulePushforward f).rightDerivedFunctorPlus.obj
           ((DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj
             F)) =
-      ((modulePushforward f).rightDerivedPlus q).obj F :=
+      ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) q)).obj F :=
   rfl
 
 end Stacks.RelativeLeray

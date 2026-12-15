@@ -97,19 +97,19 @@ theorem pullbackGlobalSections_tensorSectionsAt {X Y : Scheme.{u}} (f : X ⟶ Y)
     (A B : Y.Modules) (a : Γ(A, ⊤)) (b : Γ(B, ⊤)) :
     PresheafOfModules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f A B).hom.val (op ⊤)
-        (pullbackGlobalSections f ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        (AlgebraicGeometry.pullbackGlobalSections f ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨Y.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (Y.sheaf.obj)
               (forget₂ CommRingCat RingCat) (Y.ringCatSheaf.property)⟩).obj (A)).obj (B)))
           (Stacks.SheafOfModules.tensorSectionsAt Y.sheaf.obj Y.ringCatSheaf.property
             (op ⊤) A B a b)) =
       Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
         ((Scheme.Modules.pullback f).obj A) ((Scheme.Modules.pullback f).obj B)
-        (pullbackGlobalSections f A a) (pullbackGlobalSections f B b) := by
+        (AlgebraicGeometry.pullbackGlobalSections f A a) (AlgebraicGeometry.pullbackGlobalSections f B b) := by
   have key : ∀ (M : Y.Modules) (x : Γ(M, ⊤)),
-      pullbackGlobalSections f M x =
+      AlgebraicGeometry.pullbackGlobalSections f M x =
         Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom M (op ⊤) x := fun M x =>
     congrArg (fun φ : Γ(M, ⊤) ⟶ Γ((Scheme.Modules.pullback f).obj M, ⊤) => φ x)
-      (pullbackGlobalSections_eq_unit f M)
+      (AlgebraicGeometry.pullbackGlobalSections_eq_unit f M)
   refine (congrArg _ (key _ _)).trans ?_
   rw [key, key]
   exact Stacks.RingedSpace.comparison_pullbackUnit_unit_tmul f.toLRSHom.toShHom A B (op ⊤) a b
@@ -123,7 +123,7 @@ attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
+  (L : SheafOfModules.{w} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- **`L` is a two-sided tensor inverse of `L^{⊗ -1}`.** The two trivializations are those of
 `Stacks.ProjBundleInverseBaseChange.negOneTensorInverse` read in the other order. -/

@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0BIH trace_eq_finrank_mul_minpoly_nextCoeff
 
 open Finset
@@ -21,3 +22,4 @@ theorem IsGalois.trace_eq_of_zpowers_eq_top
   have := IsCyclic.image_range_orderOf hσ
   rw [trace_eq_sum_automorphisms, ← this, sum_image (by simp [pow_injOn_Iio_orderOf]),
     ← Nat.card_zpowers, (Subgroup.eq_top_iff' _).mpr hσ, Subgroup.card_top]
+end Stacks

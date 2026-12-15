@@ -159,11 +159,11 @@ public def pullbackTwistMultiplication
     {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Proj 𝒮) (n m : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-          (((Scheme.Modules.pullback f).obj (twistingSheaf 𝒮 n)))).obj
-        (((Scheme.Modules.pullback f).obj (twistingSheaf 𝒮 m)))) ⟶
-      (Scheme.Modules.pullback f).obj (twistingSheaf 𝒮 (n + m)) :=
+          (((Scheme.Modules.pullback f).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n)))).obj
+        (((Scheme.Modules.pullback f).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)))) ⟶
+      (Scheme.Modules.pullback f).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + m)) :=
   (Stacks.PullbackTensorIso.pullbackTensorIso f.toLRSHom.toShHom).inv.app
-      (twistingSheaf 𝒮 n, twistingSheaf 𝒮 m) ≫
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) ≫
     (Scheme.Modules.pullback f).map (twistMultiplicationMap 𝒮 n m)
 
 /-- The forward direction of the Tag 01CD comparison is the one the pulled-back multiplication
@@ -172,7 +172,7 @@ of the multiplication map. -/
 public theorem comparison_comp_pullbackTwistMultiplication
     {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Proj 𝒮) (n m : ℤ) :
     (Stacks.PullbackTensorIso.pullbackTensorIso f.toLRSHom.toShHom).hom.app
-          (twistingSheaf 𝒮 n, twistingSheaf 𝒮 m) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) ≫
         pullbackTwistMultiplication 𝒮 f n m =
       (Scheme.Modules.pullback f).map (twistMultiplicationMap 𝒮 n m) :=
   Eq.trans (Category.assoc _ _ _).symm
@@ -180,7 +180,7 @@ public theorem comparison_comp_pullbackTwistMultiplication
       (congrArg (fun k => k ≫ (Scheme.Modules.pullback f).map (twistMultiplicationMap 𝒮 n m))
         (Iso.hom_inv_id_app
           (Stacks.PullbackTensorIso.pullbackTensorIso f.toLRSHom.toShHom)
-          (twistingSheaf 𝒮 n, twistingSheaf 𝒮 m)))
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)))
       (Category.id_comp _))
 
 end Pullback
@@ -205,13 +205,13 @@ maps: the fibre comparison is a ring homomorphism, and both the multiplication m
 comparison are given pointwise. -/
 public theorem twistPushforwardMap_mul_val (ψ : 𝒜 →+*ᵍ ℬ) (n m : ℤ)
     (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (s : (twistingSheaf 𝒜 n).val.obj (.op U)) (t : (twistingSheaf 𝒜 m).val.obj (.op U))
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U)) (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     (((twistPushforwardMap 𝒜 ℬ ψ (n + m)).val.app (.op U)).hom'
         (((twistMultiplicationMap 𝒜 n m).val.app (.op U)).hom
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
             (AlgebraicGeometry.Proj 𝒜).toRingedSpace
-            (twistingSheaf 𝒜 n) (twistingSheaf 𝒜 m) (.op U) (s ⊗ₜ t)))).val z =
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) (.op U) (s ⊗ₜ t)))).val z =
       (((twistPushforwardMap 𝒜 ℬ ψ n).val.app (.op U)).hom' s).val z *
         (((twistPushforwardMap 𝒜 ℬ ψ m).val.app (.op U)).hom' t).val z := by
   refine Eq.trans (twistPushforwardMap_app_val 𝒜 ℬ ψ (n + m) (.op U) _ z) ?_

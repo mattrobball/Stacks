@@ -62,9 +62,10 @@ that is the form [Stacks, Tag 09IM]'s conclusion supplies.
 * [Stacks Project, Tag 09IM](https://stacks.math.columbia.edu/tag/09IM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Category
 open CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
@@ -129,6 +130,7 @@ theorem isoBiprodOfRetraction_hom_comp {P R Z : D} {i : P ⟶ R} (r : R ⟶ P) (
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u
 
@@ -142,9 +144,9 @@ theorem approximatesFrom_comp_iso {P E E' : DerivedCategory C} {α : P ⟶ E} {m
   obtain ⟨hiso, hepi⟩ := h
   refine ⟨fun i hi => ?_, ?_⟩
   · have := hiso i hi
-    rw [(homologyFunctor C i).map_comp]
+    rw [(_root_.DerivedCategory.homologyFunctor C i).map_comp]
     infer_instance
-  · rw [(homologyFunctor C m).map_comp]
+  · rw [(_root_.DerivedCategory.homologyFunctor C m).map_comp]
     infer_instance
 
 /-- **The cone step of [Stacks, Tag 09IN].** Let `φ : Q ⊞ Q' ⟶ P ⊞ Q` restrict on the first
@@ -165,7 +167,7 @@ theorem approximatesFrom_cone_of_biprod_inl_comp [IsTriangulated (DerivedCategor
     (hφ : (biprod.inl : Q ⟶ Q ⊞ Q') ≫ φ = (biprod.inr : Q ⟶ P ⊞ Q))
     {v : P ⊞ Q ⟶ Z} {w : Z ⟶ (Q ⊞ Q')⟦(1 : ℤ)⟧}
     (hT : Triangle.mk φ v w ∈ distTriang (DerivedCategory C))
-    (m : ℤ) (hQ' : ∀ i : ℤ, m < i → IsZero ((homologyFunctor C i).obj Q')) :
+    (m : ℤ) (hQ' : ∀ i : ℤ, m < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj Q')) :
     ApproximatesFrom ((biprod.inl : P ⟶ P ⊞ Q) ≫ v) m := by
   obtain ⟨Z', v', w', hT'⟩ := Pretriangulated.distinguished_cocone_triangle
     ((biprod.inr : Q' ⟶ Q ⊞ Q') ≫ φ ≫ (biprod.fst : P ⊞ Q ⟶ P))
@@ -179,3 +181,4 @@ theorem approximatesFrom_cone_of_biprod_inl_comp [IsTriangulated (DerivedCategor
 end DerivedCategory
 
 end
+end Stacks

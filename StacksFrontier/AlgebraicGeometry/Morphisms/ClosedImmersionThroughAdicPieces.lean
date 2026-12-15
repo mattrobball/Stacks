@@ -31,6 +31,7 @@ of the existence half of [Stacks, Tag 0GI3].
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -38,32 +39,33 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed immersion into `Spec D` through which `D_g` (`g ∈ I`) and `D / I ^ n D` factor is
 an isomorphism**, for `D` flat over a Noetherian ring `R` and an ideal `I ⊆ R`. -/
 theorem isIso_of_isClosedImmersion_of_factors_away_quotient
     {R D : Type u} [CommRing R] [IsNoetherianRing R] [CommRing D] [Algebra R D]
-    [Module.Flat R D] (I : Ideal R) {E : Scheme.{u}} (e : E ⟶ Spec (.of D))
-    [IsClosedImmersion e]
-    (haway : ∀ g ∈ I, ∃ s : Spec (.of (Localization.Away (algebraMap R D g))) ⟶ E,
-      s ≫ e = Spec.map (CommRingCat.ofHom
+    [Module.Flat R D] (I : Ideal R) {E : AlgebraicGeometry.Scheme.{u}} (e : E ⟶ AlgebraicGeometry.Spec (.of D))
+    [AlgebraicGeometry.IsClosedImmersion e]
+    (haway : ∀ g ∈ I, ∃ s : AlgebraicGeometry.Spec (.of (Localization.Away (algebraMap R D g))) ⟶ E,
+      s ≫ e = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap D (Localization.Away (algebraMap R D g)))))
-    (hquot : ∀ n : ℕ, ∃ s : Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))) ⟶ E,
-      s ≫ e = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D))))) :
+    (hquot : ∀ n : ℕ, ∃ s : AlgebraicGeometry.Spec (.of (D ⧸ (I ^ n).map (algebraMap R D))) ⟶ E,
+      s ≫ e = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((I ^ n).map (algebraMap R D))))) :
     IsIso e := by
-  refine IsClosedImmersion.isIso_of_injective_of_isAffine ?_
+  refine AlgebraicGeometry.IsClosedImmersion.isIso_of_injective_of_isAffine ?_
   rw [injective_iff_map_eq_zero]
   intro y hy
   -- transport the kernel element to `D`
-  set x : D := (Scheme.ΓSpecIso (.of D)).hom y with hx
+  set x : D := (AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).hom y with hx
   have hkey : ∀ {T : CommRingCat.{u}} (φ : CommRingCat.of D ⟶ T)
-      (s : Spec T ⟶ E), s ≫ e = Spec.map φ → φ x = 0 := by
+      (s : AlgebraicGeometry.Spec T ⟶ E), s ≫ e = AlgebraicGeometry.Spec.map φ → φ x = 0 := by
     intro T φ s hs
-    have h1 : (Spec.map φ).appTop y = 0 := by
-      rw [← hs, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hy, map_zero]
-    have h2 : (Scheme.ΓSpecIso T).hom ((Spec.map φ).appTop y) = 0 := by rw [h1, map_zero]
+    have h1 : (AlgebraicGeometry.Spec.map φ).appTop y = 0 := by
+      rw [← hs, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hy, map_zero]
+    have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso T).hom ((AlgebraicGeometry.Spec.map φ).appTop y) = 0 := by rw [h1, map_zero]
     rw [← h2, hx, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
-      Scheme.ΓSpecIso_naturality]
+      AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   -- killed by a power of every element of `I`
   let J : Ideal R := (Submodule.span D {x}).annihilator.comap (algebraMap R D)
   have hJ : ∀ a : R, a ∈ J ↔ algebraMap R D a * x = 0 := fun a => by
@@ -79,9 +81,10 @@ theorem isIso_of_isClosedImmersion_of_factors_away_quotient
     intro n
     obtain ⟨s, hs⟩ := hquot n
     exact Ideal.Quotient.eq_zero_iff_mem.mp (hkey _ s hs)
-  simpa [hx] using congrArg (Scheme.ΓSpecIso (.of D)).inv
+  simpa [hx] using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv
     (Ideal.eq_zero_of_mem_map_pow_of_pow_mul_eq_zero I hmem (k := k) fun a ha => (hJ a).mp (hk ha))
 
 end AlgebraicGeometry
 
 end
+end Stacks

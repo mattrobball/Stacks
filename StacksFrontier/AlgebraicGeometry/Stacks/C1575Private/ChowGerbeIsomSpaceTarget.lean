@@ -20,17 +20,19 @@ isomorphisms `φ_{ij} : x_i ⟶ x_j` become sections of `I_{ij}`.
 * `AlgebraicGeometry.Stack.ChowGerbeIsomOver.map_app_eq_iso_hom_of_algebraicSpaceStack`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
+open _root_.CategoryTheory CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack.ChowGerbeIsomOver
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Over an algebraic space every 2-morphism `x₁ ∘ q ⟶ x₂ ∘ q` lies over `α`.** -/
 theorem map_app_eq_iso_hom_of_algebraicSpaceStack {T Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -71,3 +73,4 @@ noncomputable def relVertFamilyOfTwoMorphismOfAlgebraicSpaceStack
 end AlgebraicGeometry.Stack.ChowGerbeIsomOver
 
 end
+end Stacks

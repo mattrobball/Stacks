@@ -46,17 +46,19 @@ morphism from `Spec k` into `E`.
 * [Stacks Project, Tag 0EN9](https://stacks.math.columbia.edu/tag/0EN9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hFint : IsIntegralSpace B S hS F) (p : FieldValuedPoint B S hS F)
 
@@ -71,7 +73,7 @@ theorem exists_affine_etaleChart_factor_of_isDenseOpenSubspace
     (hD : IsDenseOpenSubspace B S hS hF D) :
     ∃ (V : SmallEtale B S hS F) (τ : yoneda.obj V.obj.left ⟶ D.toFunctor)
       (g : p.siteObject B S hS F ⟶ V.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ τ ≫ D.ι = V.obj.hom ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ τ ≫ D.ι = V.obj.hom ∧
         yoneda.map g ≫ V.obj.hom = fieldMorphism B S hS F p := by
   obtain ⟨j, hj⟩ := exists_genericLift B S hS hF hFint p hp hD
   have hDalg : IsAlgebraicSpace B S hS D.toFunctor := hD.1.1
@@ -126,10 +128,10 @@ def genericFieldPointChartDiagram (V : SmallEtale B S hS F)
 
 /-- The identity chart of the field spectrum of a field-valued point is affine. -/
 theorem isAffine_idEtaleChart_siteObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (yoneda.obj (p.siteObject B S hS F))).obj
         (idEtaleChart B S hS (p.siteObject B S hS F)))) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
 
 /-- **Stacks 0EN9, part (1), along a representative of the generic point.** Pullbacks of
 meromorphic functions are defined along the morphism presented by any field-valued
@@ -153,3 +155,4 @@ theorem pullbacksMeromorphicSections_fieldMorphism_of_class_eq_genericPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,16 +32,16 @@ This file registers the section's tag on the five declarations, which together c
 -/
 
 add_to_stacks 0B5B "equation (0BRX): deg(E) = χ(X, E) - rank(E) χ(X, O_X)"
-  AlgebraicGeometry.curveDegree
+  Stacks.AlgebraicGeometry.curveDegree
 
 add_to_stacks 0B5B "equation (0BRY): deg(E) = deg(c_1(E) ∩ [X]_1)"
-  AlgebraicGeometry.curveDegree_eq_chowDegree_firstChernCapOnCycles_fundamental
+  Stacks.AlgebraicGeometry.curveDegree_eq_chowDegree_firstChernCapOnCycles_fundamental
 
 add_to_stacks 0B5B "equation (0BRZ): the first version of Riemann-Roch"
-  AlgebraicGeometry.eulerCharacteristic_eq_chowDegree_firstChernCapOnCycles_add
+  Stacks.AlgebraicGeometry.eulerCharacteristic_eq_chowDegree_firstChernCapOnCycles_add
 
 add_to_stacks 0B5B "equation (0BS0): (L · X) = deg(L)"
-  AlgebraicGeometry.eq_invertibleCurveDegree_of_isSelfIntersectionNumber
+  Stacks.AlgebraicGeometry.eq_invertibleCurveDegree_of_isSelfIntersectionNumber
 
 add_to_stacks 0B5B "equation (0BS1): deg_L(X) = (L · X)"
-  AlgebraicGeometry.isSelfIntersectionNumber_one_iff_of_topologicalKrullDim_eq_one
+  Stacks.AlgebraicGeometry.isSelfIntersectionNumber_one_iff_of_topologicalKrullDim_eq_one

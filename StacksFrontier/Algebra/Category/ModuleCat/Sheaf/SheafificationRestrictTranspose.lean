@@ -101,7 +101,7 @@ theorem homEquiv_sheafificationCompRestrictIso_inv_app_comp
         ((sheafificationCompRestrictIso.{v} w JX JY OY).inv.app M ≫ φ) =
       ((PresheafOfModules.sheafificationAdjunction.{v} (𝟙 OY.obj)).comp
         (RestrictRan.sheafAdjunction.{v} w JX JY OY)).homEquiv M N φ :=
-  Adjunction.homEquiv_eq_of_eq_leftAdjointUniq_inv_app_comp _ _ _
+  CategoryTheory.Adjunction.homEquiv_eq_of_eq_leftAdjointUniq_inv_app_comp _ _ _
     (sheafificationCompRestrictIso_eq.{v} w JX JY OY) M φ
 
 /-- **That transpose, on underlying presheaves of abelian groups.** It is

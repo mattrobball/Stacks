@@ -33,18 +33,20 @@ small étale site of a simplicial algebraic space need.
 * [Stacks Project, Tag 041F](https://stacks.math.columbia.edu/tag/041F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big étale site of algebraic spaces over a big fppf site of schemes**: its auxiliary big
 fppf site of schemes is `B`, its big étale site of schemes is the one on the same schemes, and it
 has no initial coverings and the covering bound of Stacks 000X. -/
-abbrev bigEtaleSpaceSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+abbrev bigEtaleSpaceSite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     BigEtaleSpaceSite S :=
   let h := exists_covBounded_isSite_of_univ.{_, _, u + 2}
     (Space.IsEtaleCoveringFamily B S hS)
@@ -64,10 +66,11 @@ abbrev bigEtaleSpaceSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
     covering_representative := h.choose_spec.choose_spec.2.2.2 }
 
 /-- The auxiliary big fppf site of schemes of `B.bigEtaleSpaceSite S hS` is `B`. -/
-theorem bigEtaleSpaceSite_fppfSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+theorem bigEtaleSpaceSite_fppfSite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (B.bigEtaleSpaceSite S hS).fppfSite = B :=
   rfl
 
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

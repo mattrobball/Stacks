@@ -40,7 +40,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasInjectiveResolution
 isomorphism. -/
 instance isIso_edge_of_exact (n : ℕ) : IsIso (RightDerivedEdge.edge P Q n) := by
   have : ∀ X : A, IsIso ((RightDerivedEdge.edge P Q n).app X) := fun X ↦
-    isIso_edge_app P Q X n fun q hq _ ↦ P.isZero_rightDerived_of_exact X q hq
+    isIso_edge_app P Q X n fun q hq _ ↦ (CategoryTheory.Functor.isZero_rightDerived_of_exact P X q hq)
   exact NatIso.isIso_of_isIso_app _
 
 /-- **The edge morphism along an exact functor preserving injectives is an isomorphism**:
@@ -61,7 +61,7 @@ variable {D' : Type u₄} [Category.{v₄} D'] [Abelian D'] (F : A ⥤ D') [F.Ad
 preserves injectives, `E` is exact and `P ⋙ Q ≅ F ⋙ E`, then `P ⋙ Rⁿ Q ≅ Rⁿ F ⋙ E`, naturally. -/
 def rightDerivedIsoOfExactOfIso (e : P ⋙ Q ≅ F ⋙ E) (n : ℕ) :
     P ⋙ Q.rightDerived n ≅ F.rightDerived n ⋙ E :=
-  edgeIsoOfExact P Q n ≪≫ Functor.rightDerivedIsoOfNatIso e n ≪≫ Functor.rightDerivedCompIso F E n
+  edgeIsoOfExact P Q n ≪≫ CategoryTheory.Functor.rightDerivedIsoOfNatIso e n ≪≫ CategoryTheory.Functor.rightDerivedCompIso F E n
 
 end Stacks.Cohomology.RightDerivedEdgeIso
 

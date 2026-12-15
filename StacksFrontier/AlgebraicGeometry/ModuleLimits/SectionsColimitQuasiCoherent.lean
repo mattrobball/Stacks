@@ -80,40 +80,42 @@ and the tag asserts nothing more.
 * [Stacks Project, Tag 086P](https://stacks.math.columbia.edu/tag/086P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.FiniteTypeKernel (sectionsEquivOfTerminal)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A filtered colimit of modules computed on global sections -/
 
 section Sections
 
-variable {T Z : Scheme.{u}} [CompactSpace ↥T] [QuasiSeparatedSpace ↥T] (p : T ⟶ Z)
+variable {T Z : AlgebraicGeometry.Scheme.{u}} [CompactSpace ↥T] [QuasiSeparatedSpace ↥T] (p : T ⟶ Z)
   {Λ : Type u} [SmallCategory Λ] [IsFiltered Λ] {D : Λ ⥤ Z.Modules} {F : Z.Modules}
   {φ : D ⟶ (Functor.const Λ).obj F}
 
 /-- A global section of the pullback of a filtered colimit of modules comes from a stage of the
 colimit, over a quasi-compact quasi-separated scheme. -/
 private theorem exists_sectionsMap_eq (hcol : IsColimit (Cocone.mk F φ))
-    (s : ((Scheme.Modules.pullback p).obj F).sections) :
-    ∃ (l : Λ) (y : ((Scheme.Modules.pullback p).obj (D.obj l)).sections),
-      SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (φ.app l)) y = s := by
-  have hpb : IsColimit ((Scheme.Modules.pullback p).mapCocone (Cocone.mk F φ)) :=
-    isColimitOfPreserves (Scheme.Modules.pullback p) hcol
+    (s : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F).sections) :
+    ∃ (l : Λ) (y : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (D.obj l)).sections),
+      SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (φ.app l)) y = s := by
+  have hpb : IsColimit ((AlgebraicGeometry.Scheme.Modules.pullback p).mapCocone (Cocone.mk F φ)) :=
+    isColimitOfPreserves (AlgebraicGeometry.Scheme.Modules.pullback p) hcol
   obtain ⟨l, t, ht⟩ := Stacks.AlgebraicGeometry.ModuleLimits.exists_section_of_isColimit
     hpb ⊤ (by simpa using isCompact_univ (X := ↥T)) (s.val (op ⊤))
   refine ⟨l, (sectionsEquivOfTerminal _ (isTerminalTop (α := T.Opens))).symm t, ?_⟩
-  refine (sectionsEquivOfTerminal ((Scheme.Modules.pullback p).obj F)
+  refine (sectionsEquivOfTerminal ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)
     (isTerminalTop (α := T.Opens))).injective ?_
-  change (SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (φ.app l)) _).val (op ⊤)
+  change (SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (φ.app l)) _).val (op ⊤)
     = s.val (op ⊤)
   rw [Scheme.Modules.sectionsMap_val,
-    show ((sectionsEquivOfTerminal ((Scheme.Modules.pullback p).obj (D.obj l))
+    show ((sectionsEquivOfTerminal ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (D.obj l))
         (isTerminalTop (α := T.Opens))).symm t).val (op ⊤) = t from
       (sectionsEquivOfTerminal _ (isTerminalTop (α := T.Opens))).apply_symm_apply t]
   exact ht
@@ -122,22 +124,22 @@ private theorem exists_sectionsMap_eq (hcol : IsColimit (Cocone.mk F φ))
 image in the pullback of the colimit have equal images at some later stage, over a quasi-compact
 quasi-separated scheme. -/
 private theorem exists_hom_sectionsMap_eq (hcol : IsColimit (Cocone.mk F φ)) {l₁ l₂ : Λ}
-    (y₁ : ((Scheme.Modules.pullback p).obj (D.obj l₁)).sections)
-    (y₂ : ((Scheme.Modules.pullback p).obj (D.obj l₂)).sections)
-    (h : SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (φ.app l₁)) y₁
-      = SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (φ.app l₂)) y₂) :
+    (y₁ : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (D.obj l₁)).sections)
+    (y₂ : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (D.obj l₂)).sections)
+    (h : SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (φ.app l₁)) y₁
+      = SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (φ.app l₂)) y₂) :
     ∃ (m : Λ) (g₁ : l₁ ⟶ m) (g₂ : l₂ ⟶ m),
-      SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (D.map g₁)) y₁
-        = SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (D.map g₂)) y₂ := by
-  have hpb : IsColimit ((Scheme.Modules.pullback p).mapCocone (Cocone.mk F φ)) :=
-    isColimitOfPreserves (Scheme.Modules.pullback p) hcol
+      SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (D.map g₁)) y₁
+        = SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (D.map g₂)) y₂ := by
+  have hpb : IsColimit ((AlgebraicGeometry.Scheme.Modules.pullback p).mapCocone (Cocone.mk F φ)) :=
+    isColimitOfPreserves (AlgebraicGeometry.Scheme.Modules.pullback p) hcol
   obtain ⟨m, g₁, g₂, hg⟩ := Stacks.AlgebraicGeometry.ModuleLimits.exists_map_eq_of_isColimit
     hpb ⊤ (by simpa using isCompact_univ (X := ↥T)) (y₁.val (op ⊤)) (y₂.val (op ⊤))
-    (congrArg (fun z : ((Scheme.Modules.pullback p).obj F).sections => z.val (op ⊤)) h)
-  refine ⟨m, g₁, g₂, (sectionsEquivOfTerminal ((Scheme.Modules.pullback p).obj (D.obj m))
+    (congrArg (fun z : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F).sections => z.val (op ⊤)) h)
+  refine ⟨m, g₁, g₂, (sectionsEquivOfTerminal ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (D.obj m))
     (isTerminalTop (α := T.Opens))).injective ?_⟩
-  change (SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (D.map g₁)) y₁).val (op ⊤)
-    = (SheafOfModules.sectionsMap ((Scheme.Modules.pullback p).map (D.map g₂)) y₂).val (op ⊤)
+  change (SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (D.map g₁)) y₁).val (op ⊤)
+    = (SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback p).map (D.map g₂)) y₂).val (op ⊤)
   rw [Scheme.Modules.sectionsMap_val, Scheme.Modules.sectionsMap_val]
   exact hg
 
@@ -147,7 +149,7 @@ end Sections
 
 open Stacks.AlgebraicGeometry.ModuleLimits
 
-variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α] (E : αᵒᵖ ⥤ Scheme.{u})
+variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α] (E : αᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
 
 omit [IsDirected α (· ≤ ·)] [Nonempty α] in
 /-- **The transition map of Stacks 01Z0 is natural in the coefficient module.**  This is
@@ -155,12 +157,12 @@ omit [IsDirected α (· ≤ ·)] [Nonempty α] in
 `Sⱼ ⟶ Sᵢ ⟶ S₀` that `AlgebraicGeometry.stagePullbackSectionTransition` is built from. -/
 theorem sectionsMap_stagePullbackSectionTransition {a₀ a b : α} (ha : a₀ ≤ a) (hb : a₀ ≤ b)
     (hab : a ≤ b) {F F' : (E.obj (op a₀)).Modules} (ψ : F ⟶ F')
-    (x : ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F).sections) :
-    SheafOfModules.sectionsMap ((Scheme.Modules.pullback (E.map (homOfLE hb).op)).map ψ)
+    (x : ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F).sections) :
+    SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE hb).op)).map ψ)
           (stagePullbackSectionTransition E ha hb hab F x)
       = stagePullbackSectionTransition E ha hb hab F'
           (SheafOfModules.sectionsMap
-            ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).map ψ) x) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).map ψ) x) :=
   sectionsMap_canHom_modulePullbackSection_naturality (E.map (homOfLE hab).op)
     (E.map (homOfLE ha).op) (E.map (homOfLE hb).op) (map_homOfLE_op_comp E ha hb hab) ψ x
 
@@ -170,12 +172,12 @@ omit [IsDirected α (· ≤ ·)] [Nonempty α] in
 `S ⟶ Sᵢ ⟶ S₀` that `AlgebraicGeometry.stagePullbackSectionProjection` is built from. -/
 theorem sectionsMap_stagePullbackSectionProjection {a₀ a : α} (ha : a₀ ≤ a)
     {F F' : (E.obj (op a₀)).Modules} (ψ : F ⟶ F') (c : Cone E)
-    (x : ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F).sections) :
-    SheafOfModules.sectionsMap ((Scheme.Modules.pullback (c.π.app (op a₀))).map ψ)
+    (x : ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F).sections) :
+    SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app (op a₀))).map ψ)
           (stagePullbackSectionProjection E ha F c x)
       = stagePullbackSectionProjection E ha F' c
           (SheafOfModules.sectionsMap
-            ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).map ψ) x) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).map ψ) x) :=
   sectionsMap_canHom_modulePullbackSection_naturality (c.π.app (op a))
     (E.map (homOfLE ha).op) (c.π.app (op a₀)) (c.w (homOfLE ha).op) ψ x
 
@@ -197,7 +199,7 @@ dropped — `Stacks.LimitSectionsIdentification.not_card_01Z0` refutes the state
 set one universe up, so a `u`-small directed index set is exactly the source's "directed set". -/
 @[stacks 01Z0, ega "IV 8.5.4"]
 theorem isStagesColimit_stagePullbackSection_of_isQuasicoherent
-    [∀ {i j : αᵒᵖ} (f : i ⟶ j), IsAffineHom (E.map f)]
+    [∀ {i j : αᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (E.map f)]
     [∀ i : αᵒᵖ, CompactSpace (E.obj i)] [∀ i : αᵒᵖ, QuasiSeparatedSpace (E.obj i)]
     (c : Cone E) (hc : IsLimit c) (a₀ : α) (F₀ : (E.obj (op a₀)).Modules)
     (hF₀ : F₀.IsQuasicoherent) :
@@ -209,8 +211,8 @@ theorem isStagesColimit_stagePullbackSection_of_isQuasicoherent
   have hcpt : CompactSpace ↥c.pt := Scheme.compactSpace_of_isLimit' E c hc
   have hqs : QuasiSeparatedSpace ↥c.pt := by
     obtain ⟨i⟩ : Nonempty αᵒᵖ := inferInstance
-    have : IsAffineHom (c.π.app i) := isAffineHom_π_app' E c hc i
-    exact quasiSeparatedSpace_of_quasiSeparated (c.π.app i)
+    have : AlgebraicGeometry.IsAffineHom (c.π.app i) := isAffineHom_π_app' E c hc i
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app i)
   obtain ⟨Λ, _, _, D, φ, hfp, ⟨hcol⟩⟩ :=
     exists_filtered_diagram_of_isFinitePresentation (E.obj (op a₀)) F₀
   refine
@@ -228,9 +230,9 @@ theorem isStagesColimit_stagePullbackSection_of_isQuasicoherent
     obtain ⟨a, x, hx⟩ := (isStagesColimit_stagePullbackSection_of_isFinitePresentation E c hc a₀
       (D.obj l) (hfp l)).exists_stage y
     refine ⟨a, SheafOfModules.sectionsMap
-      ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map (φ.app l)) x, ?_⟩
+      ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map (φ.app l)) x, ?_⟩
     have hstep := congrArg (SheafOfModules.sectionsMap
-      ((Scheme.Modules.pullback (c.π.app (op a₀))).map (φ.app l : D.obj l ⟶ F₀))) hx
+      ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app (op a₀))).map (φ.app l : D.obj l ⟶ F₀))) hx
     exact (sectionsMap_stagePullbackSectionProjection E a.property (F := D.obj l) (F' := F₀)
       (φ.app l) c x).symm.trans (hstep.trans hy)
   · intro a x y hxy
@@ -253,24 +255,24 @@ theorem isStagesColimit_stagePullbackSection_of_isQuasicoherent
       (D.obj m) (hfp m)).exists_trans_eq a _ _ hmid
     refine ⟨b, hab, ?_⟩
     have hcomp : ∀ {l' : Λ} (g : l' ⟶ m)
-        (z : ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).obj (D.obj l')).sections),
+        (z : ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).obj (D.obj l')).sections),
         SheafOfModules.sectionsMap
-            ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
               (φ.app m : D.obj m ⟶ F₀))
             (SheafOfModules.sectionsMap
-              ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map (D.map g)) z)
+              ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map (D.map g)) z)
           = SheafOfModules.sectionsMap
-            ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
               (φ.app l' : D.obj l' ⟶ F₀)) z := by
       intro l' g z
       refine (SheafOfModules.sectionsMap_comp _ _ z).symm.trans
         (congrArg (fun w => SheafOfModules.sectionsMap w z) ?_)
-      exact ((Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map_comp
+      exact ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map_comp
         (D.map g) (φ.app m)).symm.trans
-        (congrArg (Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
+        (congrArg (AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE a.property).op)).map
           ((Cocone.mk F₀ φ).w g))
     have hgoal := congrArg (SheafOfModules.sectionsMap
-      ((Scheme.Modules.pullback (E.map (homOfLE b.property).op)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE b.property).op)).map
         (φ.app m : D.obj m ⟶ F₀))) hb
     refine Eq.trans (congrArg (stagePullbackSectionTransition E a.property b.property
       (Subtype.coe_le_coe.mpr hab) F₀) ((hcomp g₁ x₁).trans hx₁).symm) ?_
@@ -285,3 +287,4 @@ theorem isStagesColimit_stagePullbackSection_of_isQuasicoherent
 end AlgebraicGeometry
 
 end
+end Stacks

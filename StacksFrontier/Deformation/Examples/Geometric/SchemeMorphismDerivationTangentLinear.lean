@@ -36,7 +36,8 @@ class of a lift.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -234,3 +235,4 @@ theorem liftClass_eq_tangentModuleMapAt_of_trivialMap
 end Examples
 
 end Deformation
+end Stacks

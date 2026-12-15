@@ -42,6 +42,7 @@ preserve those projections.
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -49,8 +50,9 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 /-- **The opens contained in some member of an open covering form a basis of the topology.** -/
 lemma isBasis_setOf_exists_le {α : Type*} [TopologicalSpace α] {J : Type*} (U : J → Opens α)
@@ -62,7 +64,7 @@ lemma isBasis_setOf_exists_le {α : Type*} [TopologicalSpace α] {J : Type*} (U 
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
   {D E : DescentData f}
 
 /-- The map induced on the sources of the gluing isomorphisms by a family of morphisms of the
@@ -239,3 +241,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

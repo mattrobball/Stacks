@@ -71,13 +71,14 @@ its right dual to an exact pairing (`CategoryTheory.ExactPairing.map`).
 * [Stacks Project, Tag 0FNY](https://stacks.math.columbia.edu/tag/0FNY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory MonoidalCategory _root_.AlgebraicGeometry
 
 universe u
 
@@ -164,9 +165,9 @@ def modulePullbackDualIso (f : X ⟶ Y) (E : Modules.{u, u} B S hS Y.obj Y.prope
     RingedSite.modulesBraided (smallEtaleRingedSite B S hS Y.obj Y.property)
   letI := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS Y.obj Y.property E hE
   letI := modulePullbackMonoidal f
-  letI := ExactPairing.map (modulePullback B S hS f) E Eᘁ
-  (modulePullback B S hS f).mapIso (rightDualIsoIhomUnit E Eᘁ).symm ≪≫
-    rightDualIsoIhomUnit _ _
+  letI := CategoryTheory.ExactPairing.map (modulePullback B S hS f) E Eᘁ
+  (modulePullback B S hS f).mapIso (CategoryTheory.rightDualIsoIhomUnit E Eᘁ).symm ≪≫
+    CategoryTheory.rightDualIsoIhomUnit _ _
 
 /-- **The inverse image of the dual of a finite locally free module has the rank of the inverse
 image of the module**: if `f^*ℰ` has rank `r`, so has `f^*(ℰ^∨) ≅ (f^*ℰ)^∨`. -/
@@ -183,3 +184,4 @@ theorem isFiniteLocallyFreeOfRank_modulePullback_dual (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

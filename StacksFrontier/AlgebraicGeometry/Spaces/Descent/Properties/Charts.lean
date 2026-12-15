@@ -36,43 +36,45 @@ application of the lemma serves the situations in which they are available and t
 they are not.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale chart `b` of the target of a morphism `f` of algebraic spaces over `S` lifts to an
 étale chart `a` of the source together with a morphism `h` of the site making the square
 commute. The chart `a` is surjective as soon as `b` is, and `h` is surjective as a morphism of
 schemes as soon as `f` is surjective on points. -/
 theorem exists_etale_chart_square_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y)
-    (hbE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hbE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (h : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       yoneda.map h ≫ b = a ≫ f ∧
-      ((MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf b →
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a) ∧
-      (IsSurjective B S hS f → Surjective ((BigFppfOver.toScheme B S hS).map h)) := by
+      (IsSurjective B S hS f → AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h)) := by
   let T := BigFppfOver.toScheme B S hS
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
-  let R := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
+  let R := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : E.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have : R.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
   have : E.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : R.IsStableUnderBaseChange := inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : E.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition E
@@ -111,3 +113,4 @@ theorem exists_etale_chart_square_over
 end AlgebraicGeometry.Space
 
 end
+end Stacks

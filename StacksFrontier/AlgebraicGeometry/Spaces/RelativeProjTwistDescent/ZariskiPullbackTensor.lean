@@ -144,10 +144,10 @@ variable {X : AlgebraicGeometry.RingedSite.{uX, vX, wX}}
   (φ₂ : RingedToposHom X Y₂) (ψ₂ : RingedToposHom Y₂ Z) (χ : RingedToposHom X Z)
   (τ₁ : φ₁.toToposHom.pushforward ⋙ ψ₁.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₁ : fSharpSetComp φ₁ ψ₁ ≫
-    τ₁.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₁.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   (τ₂ : φ₂.toToposHom.pushforward ⋙ ψ₂.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₂ : fSharpSetComp φ₂ ψ₂ ≫
-    τ₂.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₂.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   {Lφ₁ : _root_.SheafOfModules.{wA} (Tensor.ringSheaf Y₁.O) ⥤
     _root_.SheafOfModules.{wX} (Tensor.ringSheaf X.O)}
   {Lψ₁ : _root_.SheafOfModules.{wZ} (Tensor.ringSheaf Z.O) ⥤
@@ -453,13 +453,13 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- The diagonal `X_étale ⟶ Y_Zar` of the square of `a`: the morphism `ε_X` of Stacks 070R
 followed by the Zariski morphism of ringed topoi of the underlying morphism of schemes. -/
-abbrev zariskiSquareHom :=
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.comp.{u, u, u + 1, u, u, u, u}
-    (schemeHom B a).zariskiRingedToposModulesHom (toZariskiRingedToposModulesHom B X.obj X.property)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
 
 /-- **The geometric direct images of the two routes round the square of `a` agree.**  On sheaves
 of sets on the small étale site of `X`, the direct image along small étale base change followed
@@ -469,54 +469,54 @@ of `AlgebraicGeometry.SmallEtale.zariskiSquareHom`.
 
 Both routes are restriction along a continuous functor, and the two functors agree by
 `AlgebraicGeometry.SmallEtale.baseChangeOpensIso`: the base change of an open is its preimage. -/
-def zariskiSquareDirectImageIso :
-    (baseChangeRingedToposModulesHom B a).toToposHom.pushforward ⋙
-        (toZariskiRingedToposModulesHom B Y.obj Y.property).toToposHom.pushforward ≅
-      (zariskiSquareHom B a).toToposHom.pushforward :=
-  Functor.sheafPushforwardContinuousComp' (baseChangeOpensIso B a).symm _ _ _ _ ≪≫
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso :
+    (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a).toToposHom.pushforward ⋙
+        (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property).toToposHom.pushforward ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a).toToposHom.pushforward :=
+  Functor.sheafPushforwardContinuousComp' (Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a).symm _ _ _ _ ≪≫
     (Functor.sheafPushforwardContinuousComp _ _ _ _ _ _).symm
 
 /-- On sections over an open `V` of `S`, the structure map of `ε` is the identification of the
 sections of `𝒪_S` over `V` with the global functions of the open subscheme `V`. -/
-private theorem fSharpSet_toZariskiRingedToposModulesHom_apply (S : Scheme.{u}) (hS : B.Contains S)
-    (V : S.zariskiRingedSite.toRingedTopos.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor S.zariskiRingedSite.toRingedTopos.J V).obj
-      (Sheaf.ringSheaf
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O))) :
-    (Sheaf.sectionsFunctor S.zariskiRingedSite.toRingedTopos.J V).map
-        (fSharpSet (toZariskiRingedToposModulesHom B S hS)) x =
-      (commRingStructureMap B S hS).hom.app V x :=
-  congrArg (fun f => (Sheaf.sectionsFunctor _ V).map f x)
-    (show fSharpSet (toZariskiRingedToposModulesHom B S hS) = _ from
-      AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u, u} _)
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_toZariskiRingedToposModulesHom_apply (S : Scheme.{u}) (hS : B.Contains S)
+    (V : (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.J V).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.J V).map
+        (fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)) x =
+      (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureMap B S hS).hom.app V x :=
+  congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ V).map f x)
+    (show fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS) = _ from
+      Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u, u} _)
 
 /-- On sections over an open `V` of `Y`, the structure map of the Zariski morphism of the
 underlying morphism of schemes is pullback of functions along it. -/
-private theorem fSharpSet_zariskiRingedToposModulesHom_apply
-    (V : Y.obj.zariskiRingedSite.toRingedTopos.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y.obj.zariskiRingedSite.toRingedTopos.J V).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-        Y.obj.zariskiRingedSite.toRingedTopos.O))) :
-    (Sheaf.sectionsFunctor Y.obj.zariskiRingedSite.toRingedTopos.J V).map
-        (fSharpSet (schemeHom B a).zariskiRingedToposModulesHom) x =
-      (schemeHom B a).c.app V x :=
-  congrArg (fun f => (Sheaf.sectionsFunctor _ V).map f x)
-    (show fSharpSet (schemeHom B a).zariskiRingedToposModulesHom = _ from
-      AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u, u, u, u, u} _)
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_zariskiRingedToposModulesHom_apply
+    (V : (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.J V).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.O))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.J V).map
+        (fSharpSet (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))) x =
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).c.app V x :=
+  congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ V).map f x)
+    (show fSharpSet (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) = _ from
+      Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u, u, u, u, u} _)
 
 /-- On sections over an étale `W / Y`, the structure map of small étale base change is pullback
 of functions along the base-change projection. -/
-private theorem fSharpSet_baseChangeRingedToposModulesHom_apply
-    (W : (smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor (smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.J W).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.O))) :
-    (Sheaf.sectionsFunctor (smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.J W).map
-        (fSharpSet (baseChangeRingedToposModulesHom B a)) x =
-      (smallEtaleStructureMapRing B a).hom.app W x :=
-  congrArg (fun f => (Sheaf.sectionsFunctor _ W).map f x)
-    (show fSharpSet (baseChangeRingedToposModulesHom B a) = _ from
-      AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_baseChangeRingedToposModulesHom_apply
+    (W : (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.J W).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.O))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property).toRingedTopos.J W).map
+        (fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)) x =
+      (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a).hom.app W x :=
+  congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ W).map f x)
+    (show fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a) = _ from
+      Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
 
 /-- **The comparison of direct images of the square of `a` carries the composite structure map of
 the lower route to the structure map of the diagonal.**  The structure map of `ε_Y` followed by
@@ -527,57 +527,57 @@ direct images that `Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso` as
 
 Over an open `V` of `Y` both sides send a section of `𝒪_Y` to a function on `r⁻¹(V)`: this is
 `AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso` read on sections. -/
-theorem fSharpSetComp_zariskiSquareDirectImageIso :
-    fSharpSetComp (baseChangeRingedToposModulesHom B a)
-        (toZariskiRingedToposModulesHom B Y.obj Y.property) ≫
-      (zariskiSquareDirectImageIso B a).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) =
-      fSharpSet (zariskiSquareHom B a) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso :
+    fSharpSetComp (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+        (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) =
+      fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) := by
   refine Eq.trans ?_ (RingedToposHom.fSharpSetComp_comp.{u, u, u + 1, u, u, u, u}
-    (schemeHom B a).zariskiRingedToposModulesHom
-    (toZariskiRingedToposModulesHom B X.obj X.property))
-  refine Sheaf.hom_ext_sections fun V x ↦ ?_
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property))
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun V x ↦ ?_
   have k := ConcreteCategory.congr_hom (NatTrans.congr_app
-    (congrArg (·.hom) (structureMap_comp_baseChangeOpensIso B a)) V) x
-  have h1 := fSharpSet_toZariskiRingedToposModulesHom_apply B Y.obj Y.property V x
-  have h2 := fSharpSet_baseChangeRingedToposModulesHom_apply B a
-    ((opensToSmallEtale B Y.obj Y.property).op.obj V)
-    ((commRingStructureMap B Y.obj Y.property).hom.app V x)
-  have h3 := fSharpSet_zariskiRingedToposModulesHom_apply B a V x
-  have h4 := fSharpSet_toZariskiRingedToposModulesHom_apply B X.obj X.property
-    ((TopologicalSpace.Opens.map (schemeHom B a).base).op.obj V) ((schemeHom B a).c.app V x)
-  refine ((congrArg (fun y => (Sheaf.sectionsFunctor Y.obj.zariskiRingedSite.toRingedTopos.J V).map
-      ((zariskiSquareDirectImageIso B a).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)))
-      ((Sheaf.sectionsFunctor Y.obj.zariskiRingedSite.toRingedTopos.J V).map
-        ((toZariskiRingedToposModulesHom B Y.obj Y.property).toToposHom.pushforward.map
-          (fSharpSet (baseChangeRingedToposModulesHom B a))) y)) h1).trans
-    ((congrArg (fun y => (Sheaf.sectionsFunctor Y.obj.zariskiRingedSite.toRingedTopos.J V).map
-      ((zariskiSquareDirectImageIso B a).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B X.obj X.property).toRingedTopos.O))) y) h2).trans
+    (congrArg (·.hom) (Stacks.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso B a)) V) x
+  have h1 := Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_toZariskiRingedToposModulesHom_apply B Y.obj Y.property V x
+  have h2 := Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_baseChangeRingedToposModulesHom_apply B a
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B Y.obj Y.property).op.obj V)
+    ((Stacks.AlgebraicGeometry.SmallEtale.commRingStructureMap B Y.obj Y.property).hom.app V x)
+  have h3 := Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_zariskiRingedToposModulesHom_apply B a V x
+  have h4 := Stacks.AlgebraicGeometry.SmallEtale.fSharpSet_toZariskiRingedToposModulesHom_apply B X.obj X.property
+    ((TopologicalSpace.Opens.map (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).base).op.obj V) ((Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).c.app V x)
+  refine ((congrArg (fun y => (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.J V).map
+      ((Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)))
+      ((Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.J V).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property).toToposHom.pushforward.map
+          (fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a))) y)) h1).trans
+    ((congrArg (fun y => (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y.obj).toRingedTopos.J V).map
+      ((Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property).toRingedTopos.O))) y) h2).trans
       (k.trans ?_)))
-  refine Eq.trans ?_ (congrArg (fun y => (Sheaf.sectionsFunctor
-      X.obj.zariskiRingedSite.toRingedTopos.J
-        ((TopologicalSpace.Opens.map (schemeHom B a).base).op.obj V)).map
-      (fSharpSet (toZariskiRingedToposModulesHom B X.obj X.property)) y) h3).symm
+  refine Eq.trans ?_ (congrArg (fun y => (Stacks.CategoryTheory.Sheaf.sectionsFunctor
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X.obj).toRingedTopos.J
+        ((TopologicalSpace.Opens.map (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).base).op.obj V)).map
+      (fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)) y) h3).symm
   exact h4.symm
 
 /-- The structure map of `AlgebraicGeometry.SmallEtale.zariskiSquareHom` is the composite
 structure map of the upper route
 (`Stacks.Sheaves.RingedToposModules.RingedToposHom.fSharpSetComp_comp`). -/
-theorem fSharpSetComp_zariskiSquareHom :
-    fSharpSetComp (toZariskiRingedToposModulesHom B X.obj X.property)
-        (schemeHom B a).zariskiRingedToposModulesHom ≫
-      (Iso.refl ((toZariskiRingedToposModulesHom B X.obj X.property).toToposHom.pushforward ⋙
-        (schemeHom B a).zariskiRingedToposModulesHom.toToposHom.pushforward)).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) =
-      fSharpSet (zariskiSquareHom B a) :=
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom :
+    fSharpSetComp (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) ≫
+      (Iso.refl ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property).toToposHom.pushforward ⋙
+        (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).toToposHom.pushforward)).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) =
+      fSharpSet (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) :=
   RingedToposHom.fSharpSetComp_comp.{u, u, u + 1, u, u, u, u}
-    (schemeHom B a).zariskiRingedToposModulesHom (toZariskiRingedToposModulesHom B X.obj X.property)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
 
 /-- **Stacks 03EL is compatible with the square of `a`.**  For `𝒪_Y`-modules `F, G` on the
 small Zariski site of `Y`, the comparison of Stacks 03EL for the Zariski morphism of the
@@ -596,23 +596,23 @@ Scheme.Modules.pullback r ⋙ (-)^a ≅
 The statement is that of
 `Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso` at the square
 of `a`; it is written through `type_of%` so that it is that statement verbatim. -/
-theorem zariskiSquare_pullbackTensorIsoTransport (F G : Y.obj.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackTensorIsoTransport (F G : Y.obj.Modules) :
     type_of% (Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso
-      (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)
-      (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-      (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property) F G) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property) F G) :=
   Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso
-    (toZariskiRingedToposModulesHom B X.obj X.property)
-    (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-    (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-    (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-    (fSharpSetComp_zariskiSquareDirectImageIso B a)
-    (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-    (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property) F G
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property) F G
 
 /-- **Stacks 03EL is compatible with the square of `a`, with the comparison for the morphism of
 schemes written as Stacks 01CD.**  This is
@@ -624,26 +624,26 @@ along `r`, replaced by `Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso 
 Written through `type_of%` of
 `Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso_of_eq`, so that
 the identification is substituted in a closed term and never rewritten inside the square. -/
-theorem zariskiSquare_pullbackTensorIso (F G : Y.obj.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackTensorIso (F G : Y.obj.Modules) :
     type_of%
     (Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso_of_eq
-      (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)
-      (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-      (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property) F G
-      ((schemeHom B a).pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits F G)) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property) F G
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) F G))) :=
   Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationTransportIso_of_eq
-    (toZariskiRingedToposModulesHom B X.obj X.property)
-    (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-    (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-    (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-    (fSharpSetComp_zariskiSquareDirectImageIso B a)
-    (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-    (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property) F G
-    ((schemeHom B a).pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits F G)
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property) F G
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) F G))
 
 
 section DirectImages
@@ -661,12 +661,12 @@ restriction along `baseChangeOpensIso B a`, which is what
 `AlgebraicGeometry.SmallEtale.pushforwardSquareIso_hom_app_eq_zariskiSquare` records. -/
 
 variable (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) (V : Y.obj.Opensᵒᵖ)
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property).toRingedTopos.O)) (V : Y.obj.Opensᵒᵖ)
 
 /-- A morphism of sheaves of modules equal on sections to six morphisms applied in turn is their
 composite.  Stated at a variable ringed site, so that the composite is split where composition
 in the category of sheaves of modules is composition in a variable category. -/
-private theorem eq_comp_of_val_app_apply {C : Type*} [Category C] {J : GrothendieckTopology C}
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.eq_comp_of_val_app_apply {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {M₀ M₁ M₂ M₃ M₄ M₅ M₆ : _root_.SheafOfModules.{u} R}
     (s : M₀ ⟶ M₆) (f₁ : M₀ ⟶ M₁) (f₂ : M₁ ⟶ M₂) (f₃ : M₂ ⟶ M₃) (f₄ : M₃ ⟶ M₄)
     (f₅ : M₄ ⟶ M₅) (f₆ : M₅ ⟶ M₆)
@@ -678,54 +678,54 @@ private theorem eq_comp_of_val_app_apply {C : Type*} [Category C] {J : Grothendi
 
 /-- The identification of the pushforward of modules along small étale base change, read after the
 restriction to the small Zariski site of `Y`, is the identity on sections. -/
-private theorem pushforward_map_pushforwardModulesToposIsoGeneral_inv_val_app_baseChange
-    (x : ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
-      SheafOfModules.pushforward.{u} (structureMap B Y.obj Y.property)).obj N).val.obj V) :
-    ((SheafOfModules.pushforward.{u} (structureMap B Y.obj Y.property)).map
-      ((smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral.inv.app N)).val.app V x =
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforward_map_pushforwardModulesToposIsoGeneral_inv_val_app_baseChange
+    (x : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) ⋙
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property)).obj N).val.obj V) :
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property)).map
+      ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral.inv.app N)).val.app V x =
       x :=
-  (smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral_inv_app_val_app N _ x
+  (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral_inv_app_val_app N _ x
 
 /-- The identification of the pushforward of modules along `ε_Y` is the identity on sections. -/
-private theorem pushforwardModulesToposIsoGeneral_inv_val_app_toZariski (y) :
-    ((toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral.inv.app
-      ((pushforwardModules (baseChangeRingedToposModulesHom B a)).obj N)).val.app V y = y :=
-  (toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral_inv_app_val_app
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesToposIsoGeneral_inv_val_app_toZariski (y) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral.inv.app
+      ((pushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)).obj N)).val.app V y = y :=
+  (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral_inv_app_val_app
     _ V y
 
 /-- The comparison of composite pushforwards for the lower route is restriction along
 `baseChangeOpensIso B a` on sections. -/
-private theorem pushforwardModulesCompIso_hom_val_app_zariskiSquareDirectImageIso (y) :
-    ((pushforwardModulesCompIso (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a)
-      (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)).hom.app N).val.app V y =
-      N.val.map ((baseChangeOpensIso B a).hom.app V.unop).op y :=
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesCompIso_hom_val_app_zariskiSquareDirectImageIso (y) :
+    ((pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)).hom.app N).val.app V y =
+      N.val.map ((Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a).hom.app V.unop).op y :=
   rfl
 
 /-- The comparison of composite pushforwards for the upper route is the identity on sections. -/
-private theorem pushforwardModulesCompIso_inv_val_app_zariskiSquareHom (y) :
-    ((pushforwardModulesCompIso (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a)).inv.app N).val.app V y = y :=
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesCompIso_inv_val_app_zariskiSquareHom (y) :
+    ((pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a)).inv.app N).val.app V y = y :=
   rfl
 
 /-- The identification of the pushforward of modules along the Zariski morphism of `r` is the
 identity on sections. -/
-private theorem zariskiPushforwardModulesIso_hom_val_app_schemeHom (y) :
-    ((schemeHom B a).zariskiPushforwardModulesIso.hom.app
-      ((pushforwardModules (toZariskiRingedToposModulesHom B X.obj X.property)).obj N)).val.app
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiPushforwardModulesIso_hom_val_app_schemeHom (y) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).hom.app
+      ((pushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)).obj N)).val.app
         V y = y :=
-  (schemeHom B a).zariskiRingedSiteHom.pushforwardModulesToposIsoGeneral_hom_app_val_app
+  (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).pushforwardModulesToposIsoGeneral_hom_app_val_app
     _ V y
 
 /-- The identification of the pushforward of modules along `ε_X`, read after the pushforward along
 `r`, is the identity on sections. -/
-private theorem pushforward_map_pushforwardModulesToposIsoGeneral_hom_val_app_toZariski (y) :
-    ((SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom).map
-      ((toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral.hom.app
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforward_map_pushforwardModulesToposIsoGeneral_hom_val_app_toZariski (y) :
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom).map
+      ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral.hom.app
         N)).val.app V y = y :=
-  (toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral_hom_app_val_app
+  (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral_hom_app_val_app
     N _ y
 
 /-- **The comparison of the composite direct images of `associatedModuleBaseChangeIso` is the
@@ -733,37 +733,37 @@ composite of the comparisons that build `factorizationTransportIso` at the squar
 hypothesis `hσ` of `Stacks.SheafOfModules.whiskered_leftAdjointUniq_eq_leftAdjointUniq` at the
 square of `a`: on sections over an open `V` of `Y` both sides are restriction from the base change
 `X ×_Y V` to the preimage `r⁻¹(V)`, every other factor being the identity there. -/
-theorem pushforwardSquareIso_hom_app_eq_zariskiSquare :
-    (SheafOfModules.pushforwardSquareIso.{u} (schemeHom B a).toRingCatSheafHom
-      (structureMap B X.obj X.property) (structureMap B Y.obj Y.property)
-      (smallEtaleStructureMapRing B a) (baseChangeOpensIso B a)
-      (structureMap_comp_baseChangeOpensIso B a)).hom.app N =
-    (SheafOfModules.pushforward.{u} (structureMap B Y.obj Y.property)).map
-        ((smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral.inv.app N) ≫
-      (toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral.inv.app
-        ((pushforwardModules (baseChangeRingedToposModulesHom B a)).obj N) ≫
-      (pushforwardModulesCompIso (baseChangeRingedToposModulesHom B a)
-        (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a)
-        (zariskiSquareDirectImageIso B a)
-        (fSharpSetComp_zariskiSquareDirectImageIso B a)).hom.app N ≫
-      (pushforwardModulesCompIso (toZariskiRingedToposModulesHom B X.obj X.property)
-        (schemeHom B a).zariskiRingedToposModulesHom (zariskiSquareHom B a) (Iso.refl _)
-        (fSharpSetComp_zariskiSquareHom B a)).inv.app N ≫
-      (schemeHom B a).zariskiPushforwardModulesIso.hom.app
-        ((pushforwardModules (toZariskiRingedToposModulesHom B X.obj X.property)).obj N) ≫
-      (SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom).map
-        ((toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral.hom.app
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardSquareIso_hom_app_eq_zariskiSquare :
+    (Stacks.Root.SheafOfModules.pushforwardSquareIso.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom
+      (Stacks.AlgebraicGeometry.SmallEtale.structureMap B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso B a)).hom.app N =
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property)).map
+        ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral.inv.app N) ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral.inv.app
+        ((pushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)).obj N) ≫
+      (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+        (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a)
+        (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+        (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)).hom.app N ≫
+      (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+        (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a)).inv.app N ≫
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).hom.app
+        ((pushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)).obj N) ≫
+      (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral.hom.app
           N) := by
-  refine eq_comp_of_val_app_apply _ _ _ _ _ _ _ (fun V x => ?_)
+  refine Stacks.AlgebraicGeometry.SmallEtale.eq_comp_of_val_app_apply _ _ _ _ _ _ _ (fun V x => ?_)
   refine Eq.trans ?_
-    (pushforward_map_pushforwardModulesToposIsoGeneral_hom_val_app_toZariski B a N V _).symm
-  refine Eq.trans ?_ (zariskiPushforwardModulesIso_hom_val_app_schemeHom B a N V _).symm
-  refine Eq.trans ?_ (pushforwardModulesCompIso_inv_val_app_zariskiSquareHom B a N V _).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.pushforward_map_pushforwardModulesToposIsoGeneral_hom_val_app_toZariski B a N V _).symm
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.SmallEtale.zariskiPushforwardModulesIso_hom_val_app_schemeHom B a N V _).symm
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesCompIso_inv_val_app_zariskiSquareHom B a N V _).symm
   refine Eq.trans ?_
-    (pushforwardModulesCompIso_hom_val_app_zariskiSquareDirectImageIso B a N V _).symm
-  refine Eq.trans ?_ (congrArg (N.val.map ((baseChangeOpensIso B a).hom.app V.unop).op)
-    ((pushforwardModulesToposIsoGeneral_inv_val_app_toZariski B a N V _).trans
-      (pushforward_map_pushforwardModulesToposIsoGeneral_inv_val_app_baseChange B a N V x))).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesCompIso_hom_val_app_zariskiSquareDirectImageIso B a N V _).symm
+  refine Eq.trans ?_ (congrArg (N.val.map ((Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a).hom.app V.unop).op)
+    ((Stacks.AlgebraicGeometry.SmallEtale.pushforwardModulesToposIsoGeneral_inv_val_app_toZariski B a N V _).trans
+      (Stacks.AlgebraicGeometry.SmallEtale.pushforward_map_pushforwardModulesToposIsoGeneral_inv_val_app_baseChange B a N V x))).symm
   rfl
 
 end DirectImages
@@ -777,41 +777,41 @@ Both are comparisons of composite left adjoints by uniqueness, so this is
 `Stacks.SheafOfModules.whiskered_leftAdjointUniq_eq_leftAdjointUniq`, whose hypothesis on the
 comparisons of right adjoints is
 `AlgebraicGeometry.SmallEtale.pushforwardSquareIso_hom_app_eq_zariskiSquare`. -/
-theorem factorizationTransportIso_zariskiSquare :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare :
     Stacks.SheafOfModules.factorizationTransportIso
-      (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)
-      (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-      (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property) =
-      associatedModuleBaseChangeIso B a :=
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property) =
+      Stacks.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso B a :=
   Stacks.SheafOfModules.whiskered_leftAdjointUniq_eq_leftAdjointUniq
-    (pullbackAdjPushforwardModules (zariskiSquareHom B a))
-    (pullbackAdjPushforwardModules (schemeHom B a).zariskiRingedToposModulesHom)
-    (pullbackAdjPushforwardModules (toZariskiRingedToposModulesHom B X.obj X.property))
-    (pullbackAdjPushforwardModules (toZariskiRingedToposModulesHom B Y.obj Y.property))
-    (pullbackAdjPushforwardModules (baseChangeRingedToposModulesHom B a))
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (schemeHom B a).toRingCatSheafHom)
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B X.obj X.property))
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B Y.obj Y.property))
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B a))
-    (pushforwardModulesCompIso (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a))
-    (pushforwardModulesCompIso (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a)
-      (zariskiSquareDirectImageIso B a) (fSharpSetComp_zariskiSquareDirectImageIso B a))
-    (schemeHom B a).zariskiPushforwardModulesIso
-    (toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral
-    (toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral
-    (smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral
-    (SheafOfModules.pushforwardSquareIso.{u} (schemeHom B a).toRingCatSheafHom
-      (structureMap B X.obj X.property) (structureMap B Y.obj Y.property)
-      (smallEtaleStructureMapRing B a) (baseChangeOpensIso B a)
-      (structureMap_comp_baseChangeOpensIso B a))
-    (pushforwardSquareIso_hom_app_eq_zariskiSquare B a)
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a))
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom)
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B X.obj X.property))
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property))
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a))
+    (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a))
+    (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a) (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B X.obj X.property).pushforwardModulesToposIsoGeneral
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B Y.obj Y.property).pushforwardModulesToposIsoGeneral
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom B a).pushforwardModulesToposIsoGeneral
+    (Stacks.Root.SheafOfModules.pushforwardSquareIso.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom
+      (Stacks.AlgebraicGeometry.SmallEtale.structureMap B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.structureMap B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso B a))
+    (Stacks.AlgebraicGeometry.SmallEtale.pushforwardSquareIso_hom_app_eq_zariskiSquare B a)
 
 
 end AlgebraicGeometry.SmallEtale
@@ -820,39 +820,39 @@ namespace AlgebraicGeometry.SmallEtale
 
 section TensorTranspose
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse of `AlgebraicGeometry.SmallEtale.restrictModuleTensorIso`, unfolded: the unit of
 the associated-module adjunction followed by the restriction of Stacks 03EL at `ε` (read through
 `AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso`) and of the two counits. -/
-theorem restrictModuleTensorIso_inv_eq (M N : SheafOfModules.{u} (structureSheaf B S hS))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (restrictModuleTensorIso B S hS M N hM hN).inv =
-      (associatedModuleAdjunction B S hS).unit.app _ ≫ (restrictModule B S hS).map
-        ((Stacks.SheafOfModules.pullbackTensorIsoTransport (toZariskiRingedToposModulesHom B S hS)
-            (pullbackModulesToZariskiIso B S hS) ((restrictModule B S hS).obj M)
-            ((restrictModule B S hS).obj N)).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_eq (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B S hS M N hM hN).inv =
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app _ ≫ (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).map
+        ((Stacks.SheafOfModules.pullbackTensorIsoTransport (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)
+            (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M)
+            ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N)).hom ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-            (smallEtaleRingedSite B S hS).toRingedTopos.O).obj
-              ((associatedModule B S hS).obj ((restrictModule B S hS).obj M))).map
-            ((associatedModuleAdjunction B S hS).counit.app N) ≫
+            (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).obj
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M))).map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app N) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-            (smallEtaleRingedSite B S hS).toRingedTopos.O).map
-              ((associatedModuleAdjunction B S hS).counit.app M)).app N) :=
+            (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).map
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app M)).app N) :=
   rfl
 
 /-- `AlgebraicGeometry.SmallEtale.restrictModuleTensorIso` is the transpose of Stacks 03EL at `ε`
 along the associated-module adjunction, in the sense of
 `Stacks.SheafOfModules.IsTensorTranspose`. -/
-theorem isTensorTranspose_restrictModuleTensorIso
-    (M N : SheafOfModules.{u} (structureSheaf B S hS))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    Stacks.SheafOfModules.IsTensorTranspose (X := (smallEtaleRingedSite B S hS).toRingedTopos)
-      (Z := S.zariskiRingedSite.toRingedTopos) (toZariskiRingedToposModulesHom B S hS)
-      (associatedModuleAdjunction B S hS) (pullbackModulesToZariskiIso B S hS) M N
-      (restrictModuleTensorIso B S hS M N hM hN) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isTensorTranspose_restrictModuleTensorIso
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    Stacks.SheafOfModules.IsTensorTranspose (X := (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos)
+      (Z := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos) (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS) M N
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B S hS M N hM hN) := by
   unfold Stacks.SheafOfModules.IsTensorTranspose
-  refine (restrictModuleTensorIso_inv_eq B S hS M N hM hN).trans ?_
+  refine (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_eq B S hS M N hM hN).trans ?_
   congr 1
 
 /-- **The tensor product of two quasi-coherent modules on the small étale site is quasi-coherent.**
@@ -860,44 +860,44 @@ It is the associated module of the tensor product of the two restrictions
 (`AlgebraicGeometry.SmallEtale.associatedModuleTensorIso` and the counits, which are isomorphisms
 at quasi-coherent modules by `AlgebraicGeometry.SmallEtale.isIso_counit`), and that tensor product
 is quasi-coherent by Stacks 01CE. -/
-theorem isQuasicoherentOnSite_sheafTensor (M N : SheafOfModules.{u} (structureSheaf B S hS))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedSite B S hS).toRingedTopos.O).obj M).obj N).IsQuasicoherentOnSite :=
-  have hM₀ : SheafOfModules.IsQuasicoherent ((restrictModule B S hS).obj M) :=
-    isQuasicoherent_restrictModule B S hS M hM
-  have hN₀ : SheafOfModules.IsQuasicoherent ((restrictModule B S hS).obj N) :=
-    isQuasicoherent_restrictModule B S hS N hN
-  SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (associatedModuleTensorIso B S hS _ _ ≪≫
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).obj M).obj N)) :=
+  have hM₀ : SheafOfModules.IsQuasicoherent ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M) :=
+    Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule B S hS M hM
+  have hN₀ : SheafOfModules.IsQuasicoherent ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N) :=
+    Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule B S hS N hN
+  Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleTensorIso B S hS _ _ ≪≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS).toRingedTopos.O).mapIso
-          (@asIso _ _ _ _ _ (isIso_counit B S hS M hM hM₀))).app _ ≪≫
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).mapIso
+          (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.isIso_counit B S hS M hM hM₀))).app _ ≪≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS).toRingedTopos.O).obj M).mapIso
-          (@asIso _ _ _ _ _ (isIso_counit B S hS N hN hN₀)))
-    (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS _
-      (isQuasicoherent_tensorSheaf_of_isQuasicoherent S _ _ hM₀ hN₀))
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).obj M).mapIso
+          (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.isIso_counit B S hS N hN hN₀)))
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS _
+      (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_tensorSheaf_of_isQuasicoherent S _ _ hM₀ hN₀))
 
 end TensorTranspose
 
 section RestrictPullbackTensor
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- `AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso` is the transpose of
 `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso` along the associated-module
 adjunctions, in the sense of `Stacks.SheafOfModules.IsSquareTranspose`; this is
 `AlgebraicGeometry.SmallEtale.associatedModule_map_restrictModulePullbackObjIso_hom`, with the
 pullback along `r` spelled as the ringed-space pullback the square uses. -/
-theorem isSquareTranspose_restrictModulePullbackObjIso
-    (N : SheafOfModules.{u} (structureSheaf B Y.obj Y.property)) (hN : N.IsQuasicoherentOnSite) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     Stacks.SheafOfModules.IsSquareTranspose
-      (Lψ₁ := Stacks.RingedSpace.pullbackFunctor (schemeHom B a).toLRSHom.toShHom)
-      (associatedModuleAdjunction B X.obj X.property)
-      (associatedModuleAdjunction B Y.obj Y.property) (associatedModuleBaseChangeIso B a) N
-      (restrictModulePullbackObjIso B a N hN).hom :=
-  associatedModule_map_restrictModulePullbackObjIso_hom B a N hN
+      (Lψ₁ := Stacks.RingedSpace.pullbackFunctor (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toLRSHom.toShHom)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso B a) N
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a N hN).hom :=
+  Stacks.AlgebraicGeometry.SmallEtale.associatedModule_map_restrictModulePullbackObjIso_hom B a N hN
 
 /-- **Restriction to the small Zariski sites carries Stacks 03EL for small étale base change to
 Stacks 03EL for the morphism of schemes.**  For `a : X ⟶ Y` of a big étale site with underlying
@@ -926,71 +926,71 @@ whose comparison of the two routes is `AlgebraicGeometry.SmallEtale.associatedMo
 by `AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare`; the statement is
 written through `type_of%` of that instance, so that it is that statement verbatim (the pullback
 along `r` reads as `Stacks.RingedSpace.pullbackFunctor`, which is `Scheme.Modules.pullback r`). -/
-theorem pullbackTensorIso_restrictModulePullbackObjIso
-    (N₁ N₂ : SheafOfModules.{u} (structureSheaf B Y.obj Y.property))
-    (h₁ : N₁.IsQuasicoherentOnSite) (h₂ : N₂.IsQuasicoherentOnSite) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackTensorIso_restrictModulePullbackObjIso
+    (N₁ N₂ : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property))
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₂)) :
     type_of% (Stacks.SheafOfModules.pullbackTensorIsoTransport_square_transpose
-      (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)
-      (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-      (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property)
-      (associatedModuleAdjunction B X.obj X.property)
-      (associatedModuleAdjunction B Y.obj Y.property) (factorizationTransportIso_zariskiSquare B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare B a)
       N₁ N₂
-      ((schemeHom B a).pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits
-        ((restrictModule B Y.obj Y.property).obj N₁) ((restrictModule B Y.obj Y.property).obj N₂))
-      (restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
-      (isTensorTranspose_restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
-      (restrictModuleTensorIso B X.obj X.property
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₁)
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₂)
-        (isQuasicoherentOnSite_pullback B a N₁ h₁) (isQuasicoherentOnSite_pullback B a N₂ h₂))
-      (isTensorTranspose_restrictModuleTensorIso B X.obj X.property
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₁)
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₂)
-        (isQuasicoherentOnSite_pullback B a N₁ h₁) (isQuasicoherentOnSite_pullback B a N₂ h₂))
-      (restrictModulePullbackObjIso B a N₁ h₁).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a N₁ h₁)
-      (restrictModulePullbackObjIso B a N₂ h₂).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a N₂ h₂)
-      (restrictModulePullbackObjIso B a _
-        (isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂)).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a _
-        (isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂))) :=
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)
+        ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).obj N₁) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).obj N₂)))
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.isTensorTranspose_restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B X.obj X.property
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₁)
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₂)
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₁ h₁) (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₂ h₂))
+      (Stacks.AlgebraicGeometry.SmallEtale.isTensorTranspose_restrictModuleTensorIso B X.obj X.property
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₁)
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₂)
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₁ h₁) (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₂ h₂))
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a N₁ h₁).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a N₁ h₁)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a N₂ h₂).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a N₂ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a _
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂)).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a _
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂))) :=
   Stacks.SheafOfModules.pullbackTensorIsoTransport_square_transpose
-      (toZariskiRingedToposModulesHom B X.obj X.property)
-      (schemeHom B a).zariskiRingedToposModulesHom (baseChangeRingedToposModulesHom B a)
-      (toZariskiRingedToposModulesHom B Y.obj Y.property) (zariskiSquareHom B a) (Iso.refl _)
-      (fSharpSetComp_zariskiSquareHom B a) (zariskiSquareDirectImageIso B a)
-      (fSharpSetComp_zariskiSquareDirectImageIso B a)
-      (pullbackModulesToZariskiIso B X.obj X.property) (schemeHom B a).zariskiPullbackModulesIso
-      (pullbackModulesBaseChangeIso B a) (pullbackModulesToZariskiIso B Y.obj Y.property)
-      (associatedModuleAdjunction B X.obj X.property)
-      (associatedModuleAdjunction B Y.obj Y.property) (factorizationTransportIso_zariskiSquare B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B X.obj X.property)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) (Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareHom B a) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareHom B a) (Stacks.AlgebraicGeometry.SmallEtale.zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.fSharpSetComp_zariskiSquareDirectImageIso B a)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B X.obj X.property) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a))
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso B a) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare B a)
       N₁ N₂
-      ((schemeHom B a).pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits
-        ((restrictModule B Y.obj Y.property).obj N₁) ((restrictModule B Y.obj Y.property).obj N₂))
-      (restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
-      (isTensorTranspose_restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
-      (restrictModuleTensorIso B X.obj X.property
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₁)
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₂)
-        (isQuasicoherentOnSite_pullback B a N₁ h₁) (isQuasicoherentOnSite_pullback B a N₂ h₂))
-      (isTensorTranspose_restrictModuleTensorIso B X.obj X.property
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₁)
-        ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N₂)
-        (isQuasicoherentOnSite_pullback B a N₁ h₁) (isQuasicoherentOnSite_pullback B a N₂ h₂))
-      (restrictModulePullbackObjIso B a N₁ h₁).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a N₁ h₁)
-      (restrictModulePullbackObjIso B a N₂ h₂).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a N₂ h₂)
-      (restrictModulePullbackObjIso B a _
-        (isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂)).hom
-      (isSquareTranspose_restrictModulePullbackObjIso B a _
-        (isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)
+        ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).obj N₁) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).obj N₂)))
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.isTensorTranspose_restrictModuleTensorIso B Y.obj Y.property N₁ N₂ h₁ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B X.obj X.property
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₁)
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₂)
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₁ h₁) (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₂ h₂))
+      (Stacks.AlgebraicGeometry.SmallEtale.isTensorTranspose_restrictModuleTensorIso B X.obj X.property
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₁)
+        ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj N₂)
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₁ h₁) (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback B a N₂ h₂))
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a N₁ h₁).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a N₁ h₁)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a N₂ h₂).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a N₂ h₂)
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso B a _
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂)).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.isSquareTranspose_restrictModulePullbackObjIso B a _
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor B Y.obj Y.property N₁ N₂ h₁ h₂))
 
 end RestrictPullbackTensor
 

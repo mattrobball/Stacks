@@ -54,7 +54,7 @@ theorem ΓNatIsoSheafSections_inv_app_comp_ΓRes {C : Type*} [Category C]
     {T : C} (hT : IsTerminal T) (F : Sheaf J A) (U : Cᵒᵖ) :
     (Sheaf.ΓNatIsoSheafSections J A hT).inv.app F ≫ F.ΓRes U =
       F.obj.map (hT.from U.unop).op := by
-  rw [← F.ΓRes_map (hT.from U.unop).op, ← Sheaf.ΓNatIsoSheafSections_hom_app_general hT,
+  rw [← F.ΓRes_map (hT.from U.unop).op, ← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT,
     Iso.inv_hom_id_app_assoc]
 
 /-- The identification `Γ(Y, g_* N) ≅ Γ(X, N)` followed by restriction to `U` is restriction to the
@@ -79,7 +79,7 @@ theorem etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes {X Y : Schem
   have h2 := ΓNatIsoSheafSections_inv_app_comp_ΓRes
     (J := Y.smallEtaleTopology) (A := ModuleCat.{max (u + 1) r} Λ)
     (isTerminalOfIsIsoHom (Scheme.Etale.mk (𝟙 Y))) ((etaleModuleDirectImage.{u, r} Λ g).obj N) U
-  have h3 := Sheaf.ΓNatIsoSheafSections_hom_app_general (J := X.smallEtaleTopology)
+  have h3 := CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general (J := X.smallEtaleTopology)
     (A := ModuleCat.{max (u + 1) r} Λ)
     (isTerminalSmallEtaleBaseChangeObj g (isTerminalOfIsIsoHom (Scheme.Etale.mk (𝟙 Y)))) N
   rw [e, Category.comp_id]
@@ -98,7 +98,7 @@ theorem etaleModuleDirectImageCompGlobalSections_triangle {Y Z : Scheme.{u}} (π
       (etaleModuleDirectImageCompGlobalSections.{u, r} Λ π).inv.app N ≫
         (etaleModuleDirectImageCompGlobalSections.{u, r} Λ g).inv.app
           ((etaleModuleDirectImage.{u, r} Λ π).obj N) := by
-  refine Sheaf.hom_ext_of_ΓRes fun U => ?_
+  refine CategoryTheory.Sheaf.hom_ext_of_ΓRes fun U => ?_
   have h4 := etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes Λ g
     ((etaleModuleDirectImage.{u, r} Λ π).obj N) U
   have h5 := etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes Λ π N

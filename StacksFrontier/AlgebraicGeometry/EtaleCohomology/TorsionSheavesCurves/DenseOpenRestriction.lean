@@ -170,8 +170,8 @@ family of universes in which étale cohomology of such a scheme is computed.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -467,7 +467,7 @@ theorem curveCohomologyStatements_X₂_iff_X₁_of_shortExact {k : Type u} [Fiel
     CurveCohomologyStatements.{u, v, w} f π l p constructible S.X₂ ↔
       CurveCohomologyStatements.{u, v, w} f π l p constructible S.X₁ := by
   have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.wEqualsLocallyBijective_smallEtaleTopology X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology X
   have hfin : ∀ q : ℕ, Finite (Sheaf.H.{w} S.X₃ q) := by
     intro q
     rcases Nat.eq_zero_or_pos q with rfl | hq

@@ -45,6 +45,7 @@ inclusion with the `j`-th retraction lands back in the `j`-th summand.
 * [Stacks Project, Tag 0F4L](https://stacks.math.columbia.edu/tag/0F4L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -87,6 +88,7 @@ public theorem exists_list_sum_of_isColimit {J : Type*} [Category J]
 end CategoryTheory.Limits
 
 namespace AddMonoidHom
+open scoped _root_.AddMonoidHom
 
 /-- Let `f i : A i →+ M` be a family of maps into an abelian group, let `g : M →+ N`, and let
 `r i : N →+ A i` be retractions in the sense that `r i ∘ g ∘ f i` is the identity and that
@@ -152,10 +154,11 @@ public def Adjunction.transposeNatTrans {E : C ⥤ D} {R : D ⥤ C} (adj : E ⊣
 transformation `𝟭 C ⟶ P ⋙ R` it came from. -/
 public theorem Adjunction.unit_comp_map_transposeNatTrans {E : C ⥤ D} {R : D ⥤ C}
     (adj : E ⊣ R) (P : C ⥤ D) (η : 𝟭 C ⟶ P ⋙ R) (F : C) :
-    adj.unit.app F ≫ R.map ((adj.transposeNatTrans P η).app F) = η.app F := by
+    adj.unit.app F ≫ R.map (((transposeNatTrans adj P η)).app F) = η.app F := by
   simp [transposeNatTrans]
 
 namespace Functor.sheafPullbackConstruction
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.sheafPullbackConstruction
 
 /-- For a continuous functor of sites `G`, the unit of the sheaf pullback adjunction is the
 unit of the left Kan extension along `G.op` followed by sheafification of that extension. -/
@@ -193,3 +196,4 @@ end Functor.sheafPullbackConstruction
 end CategoryTheory
 
 end
+end Stacks

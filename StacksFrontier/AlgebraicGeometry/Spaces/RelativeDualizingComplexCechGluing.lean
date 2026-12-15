@@ -33,6 +33,7 @@ of the proof of Stacks 0E61.
   the restriction `ω|_{U_0} ≅ ω_0` is compatible with the descent isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
 attribute [local instance]
@@ -46,11 +47,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -82,6 +84,7 @@ theorem Iso.eq_comp_comp_hom_app_of_eq {C D : Type*} [Category* C] [Category* D]
 end CategoryTheory
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale sites; at low
 -- priority the standard model chooses nothing where a global one exists.
@@ -92,7 +95,7 @@ attribute [local instance 5000] Space.SmallEtale.instHasSheafify
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.CategoryTheory.Hypercovering
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
 
 /-- The augmentation `U_0 ⟶ X` of `n ↦ V_n ×_Y X` is étale and relatively representable when
 `b₀` is. -/
@@ -125,7 +128,7 @@ augmentation `a_0 : U_0 ⟶ X` of `n ↦ V_n ×_Y X` and a relative dualizing co
 `ι(La_0^* ω) ≅ La_0^*(ι ω) ≅ La_0^* K ≅ ι ω_0`.
 -/
 theorem exists_iso_smallEtaleDerivedModulePullback_cechOverPullback
-    (hZ : T.schemeSite.Contains (⊤_ Scheme.{u})) (hb₀ : etaleRepresentable T b₀)
+    (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hb₀ : etaleRepresentable T b₀)
     (hsurj : Space.IsSurjective T.schemeSite S T.scheme_mem b₀.hom)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
@@ -189,11 +192,11 @@ theorem exists_iso_smallEtaleDerivedModulePullback_cechOverPullback
       SheafOfModules.IsQuasicoherentOnSite.of_iso
         ((DerivedCategory.homologyFunctor _ n).mapIso i).symm (hB' n)
   -- `obtain` on this existence statement re-checks the large goal; `Exists.choose` does not.
-  have hε := ι₀.exists_iso_map_hom_eq_of_bijective
+  have hε := (CategoryTheory.Functor.exists_iso_map_hom_eq_of_bijective ι₀
     (Space.bijective_toSpacesEtaleDerivedModules_map _ _ _ _ A D₀.ω hB)
     (Space.bijective_toSpacesEtaleDerivedModules_map _ _ _ _ D₀.ω A hA)
     (Space.bijective_toSpacesEtaleDerivedModules_map _ _ _ _ A A hA).1
-    (Space.bijective_toSpacesEtaleDerivedModules_map _ _ _ _ D₀.ω D₀.ω hB).1 i
+    (Space.bijective_toSpacesEtaleDerivedModules_map _ _ _ _ D₀.ω D₀.ω hB).1 i)
   exact ⟨ω, hdesc.choose_spec.1, eω, hε.choose, hε.choose_spec⟩
 /-- An augmentation component `a_n` is étale and relatively representable when `a_m` and the
 transition `W(φ)` are, by the simplicial identity `W(φ) ≫ a_m = a_n`. -/
@@ -217,11 +220,11 @@ theorem etaleRepresentable_cechOver_delta (hb₀ : etaleRepresentable T b₀) (n
   let A : SimplicialObject.Augmented T.Spaces :=
     { left := cechOver b₀ ⋙ Over.forget Y, right := Y
       hom := overAugmentation (cechOver b₀) }
-  have hA : (etaleRepresentable T).IsHypercovering A :=
+  have hA : (CategoryTheory.MorphismProperty.IsHypercovering (etaleRepresentable T) A) :=
     { map_zero := (hs _).1 h.1
       map_one := (hs _).1 h.2.1
       matching := fun n hn => (hs _).1 (h.2.2 n hn) }
-  exact MorphismProperty.IsHypercovering.face_mem _ hA n i
+  exact CategoryTheory.MorphismProperty.IsHypercovering.face_mem _ hA n i
 
 /-- The augmentation `V_0 ⟶ Y` of the Čech nerve of `b₀` is étale and relatively representable
 when `b₀` is. -/
@@ -289,7 +292,7 @@ theorem cechOverSmallEtaleTransitionIso_comparison (hb₀ : etaleRepresentable T
     (etaleRepresentable_cechOver_augmentation_zero b₀ hb₀)
     (etaleRepresentable_cechOver_delta b₀ hb₀ 0 i)
     (etaleRepresentable_cechOver_augmentation_one b₀ hb₀) M
-  exact Iso.eq_comp_comp_hom_app_of_eq hθ
+  exact CategoryTheory.Iso.eq_comp_comp_hom_app_of_eq hθ
     (eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq key) (by heq_congr))))
 /-- **Descent of morphisms along the Čech nerve of `b₀`, on the small étale sites.** Let
 `M, N ∈ D(𝒪_{Y_étale})` with `N` in `D_QCoh`, and assume that morphisms
@@ -329,7 +332,7 @@ theorem exists_hom_smallEtaleDerivedModulePullback_cechOver_eq (hb₀ : etaleRep
         (cechOverSmallEtaleTransitionIso b₀ 1).hom.app N) :
     ∃ φ : M ⟶ N, (Space.smallEtaleDerivedModulePullback T.schemeSite S T.scheme_mem
         ((overAugmentation (cechOver b₀)).app (op ⦋0⦌))).map φ = φ₀ :=
-  exists_map_eq_of_descent_of_comparison
+  CategoryTheory.exists_map_eq_of_descent_of_comparison
     (smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso T _
       (etaleRepresentable_cechOver_augmentation_zero b₀ hb₀).1)
     (smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso T _
@@ -384,7 +387,7 @@ theorem etaleRepresentable_cechOver_augmentation (hb₀ : etaleRepresentable T b
 `L b_n^* Rf_* ω ≅ Rf_{n*} L a_n^* ω` (flat base change, Stacks 08IR) and `L a_n^* ω` is the base
 change of `ω_0` to `U_n`, a relative dualizing complex (Stacks 0E6C), so Stacks 0E5Y applies. -/
 theorem isLE_smallEtaleDerivedModulePullback_derivedModulePushforward_cechOver
-    (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+    (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
     (hfp : Space.IsFinitePresentation T.schemeSite S T.scheme_mem f.hom)
@@ -421,7 +424,7 @@ theorem isLE_smallEtaleDerivedModulePullback_derivedModulePushforward_cechOver
 hypothesis of Stacks 0DL9 for the gluing of the trace in Stacks 0E61): `L b_n^*` of these objects
 are `ι(L b_n^* Rf_* ω)` and `ι 𝒪_{V_n}` (through `N`), `ι` is bijective on morphisms into
 `D_QCoh` and commutes with shifts, and `L b_n^* Rf_* ω ∈ D^{≤ 0}` while `𝒪_{V_n}[i] ∈ D^{≥ 1}`. -/
-theorem hom_shift_eq_zero_derivedPullback_cechOver (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem hom_shift_eq_zero_derivedPullback_cechOver (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hb₀ : etaleRepresentable T b₀)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
@@ -470,11 +473,11 @@ theorem hom_shift_eq_zero_derivedPullback_cechOver (hZ : T.schemeSite.Contains (
       ((overAugmentation (cechOver b₀)).app (op n))).symm ≪≫
     (smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso T _ hbn.1).app
       (Space.derivedStructureSheaf T.schemeSite S T.scheme_mem Y.obj Y.property).obj
-  exact ιn.eq_zero_of_hom_shift_eq_zero_of_surjective eA eB i
+  exact (CategoryTheory.Functor.eq_zero_of_hom_shift_eq_zero_of_surjective ιn eA eB i
     (Space.bijective_toSpacesEtaleDerivedModules_map T.schemeSite S T.scheme_mem _ A (B⟦i⟧)
       (Space.qcohDerived_shift B i
         (Space.derivedStructureSheaf T.schemeSite S T.scheme_mem _ _).property)).2
-    hA g
+    hA g)
 /-- The augmentation `U_1 ⟶ X` of `n ↦ V_n ×_Y X` is étale and relatively representable when
 `b₀` is. -/
 theorem etaleRepresentable_cechOverPullback_augmentation_one (hb₀ : etaleRepresentable T b₀) :
@@ -533,7 +536,7 @@ theorem cechOverPullbackSmallEtaleTransitionIso_comparison (hb₀ : etaleReprese
     (etaleRepresentable_cechOverPullback_augmentation_zero b₀ f hb₀)
     (etaleRepresentable_cechOverPullback_delta b₀ f hb₀ 0 i)
     (etaleRepresentable_cechOverPullback_augmentation_one b₀ f hb₀) M
-  exact Iso.eq_comp_comp_hom_app_of_eq hθ
+  exact CategoryTheory.Iso.eq_comp_comp_hom_app_of_eq hθ
     (eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq key) (by heq_congr))))
 
 /-- **The restriction of the glued complex is compatible with the descent isomorphism** (the
@@ -541,7 +544,7 @@ compatibility of `ι_0 : ω|_{U_0} ≅ ω_0` with `ι_{δ¹₀}`, `ι_{δ¹₁}`
 with `κ_i : L a_1^* ω ≅ L U(δ¹ᵢ)^* L a_0^* ω ≅ L U(δ¹ᵢ)^* ω_0`, `κ_1 ≫ α = κ_0`. It is read through
 `ι` from the compatibility of Stacks 0DLA on the spaces-étale sites. -/
 theorem cechOverPullbackSmallEtaleTransitionIso_inv_comp_map_comp
-    (hZ : T.schemeSite.Contains (⊤_ Scheme.{u})) (hb₀ : etaleRepresentable T b₀)
+    (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hb₀ : etaleRepresentable T b₀)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
     (hfp : Space.IsFinitePresentation T.schemeSite S T.scheme_mem f.hom)
@@ -597,7 +600,7 @@ theorem cechOverPullbackSmallEtaleTransitionIso_inv_comp_map_comp
         (Space.smallEtaleDerivedModulePullback T.schemeSite S T.scheme_mem
           ((cechOverPullback b₀ f ⋙ Over.forget X).map (SimplexCategory.δ (0 : Fin 2)).op)).map
           ε.hom :=
-  comp_eq_of_descent_of_comparison
+  CategoryTheory.comp_eq_of_descent_of_comparison
     (smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso T _
       (etaleRepresentable_cechOverPullback_augmentation_zero b₀ f hb₀).1)
     (smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso T _
@@ -621,3 +624,4 @@ theorem cechOverPullbackSmallEtaleTransitionIso_inv_comp_map_comp
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

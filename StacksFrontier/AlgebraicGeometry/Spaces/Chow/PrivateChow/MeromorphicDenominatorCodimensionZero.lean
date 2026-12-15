@@ -19,23 +19,25 @@ In the namespace `AlgebraicGeometry.Space`:
 * `geometricLength_meromorphicQuotients_eq_zero_of_localRingDimension_eq_zero`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
-  (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+  (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
   (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
   (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
   (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule X L)
@@ -48,14 +50,14 @@ zero.** -/
 theorem geometricLength_meromorphicQuotients_eq_zero_of_localRingDimension_eq_zero
     (xbar : GeometricPoint B S hS X.obj) (hx : localRingDimension B S hS xbar.image = 0) :
     haveI : Fact (HasEtaleLocalProperty B S hS X.obj
-        (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :=
+        (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :=
       ⟨hN⟩
     geometricLength B S hS X xbar (meromorphicNumeratorQuotient B S hS X L t
         (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL)) = 0 ∧
       geometricLength B S hS X xbar (meromorphicDenominatorQuotient B S hS X L t
         (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL)) = 0 := by
   have hL' := Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL
-  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :=
     ⟨hN⟩
   obtain ⟨V, hV, v, e, hc, hf, -, -, -, hv, hcu, -⟩ :=
     exists_affine_chart_isUnit_chartRatio B S hS X hwa hfin L L hL hL t ht t ht xbar.image
@@ -70,10 +72,10 @@ theorem geometricLength_meromorphicQuotients_eq_zero_of_localRingDimension_eq_ze
   have hQ₂ : IsCoherent B S hS X.obj X.property (meromorphicNumeratorQuotient B S hS X L t hL') :=
     isCoherent_cokernel B S hS X.obj X.property hIc hLc _
   -- the local ring of the chart at `v`, a localization of the ring of the chart
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   let : Algebra Γ(chartScheme V, ⊤) ((chartScheme V).presheaf.stalk v) :=
     ((chartScheme V).presheaf.germ ⊤ v trivial).hom.toAlgebra
-  have hU : IsAffineOpen (⊤ : (chartScheme V).Opens) := isAffineOpen_top _
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : (chartScheme V).Opens) := AlgebraicGeometry.isAffineOpen_top _
   have hloc₀ : IsLocalization.AtPrime ((chartScheme V).presheaf.stalk v)
       (hU.primeIdealOf ⟨v, trivial⟩).asIdeal :=
     hU.isLocalization_stalk ⟨v, trivial⟩
@@ -136,8 +138,8 @@ theorem geometricLength_meromorphicQuotients_eq_zero_of_localRingDimension_eq_ze
       IsUnit (algebraMap (chartRing B S hS X.obj X.property V)
           ((chartScheme V).presheaf.stalk v) a) :=
     fun a ha => IsArtinianRing.isUnit_of_mem_nonZeroDivisors
-      ((chartScheme V).nonZeroDivisors_le_comap_germ_top v ha)
-  have key : ∀ (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+      ((AlgebraicGeometry.Scheme.nonZeroDivisors_le_comap_germ_top (chartScheme V) v ha))
+  have key : ∀ (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
       (J : Ideal (chartRing B S hS X.obj X.property V))
       (eJ : F.val.obj (op V) ≃ₗ[chartRing B S hS X.obj X.property V] chartRing B S hS X.obj
           X.property V ⧸ J)
@@ -158,3 +160,4 @@ theorem geometricLength_meromorphicQuotients_eq_zero_of_localRingDimension_eq_ze
 end AlgebraicGeometry.Space
 
 end
+end Stacks

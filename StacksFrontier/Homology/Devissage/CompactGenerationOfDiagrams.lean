@@ -55,9 +55,10 @@ Tag 08QA], `AddCommGrpCat.{u}` and `ModuleCat.{u} B`.
 * [Stacks Project, Tag 08QA](https://stacks.math.columbia.edu/tag/08QA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe uD u
 
@@ -71,9 +72,9 @@ theorem isCompactlyGenerated_derivedCategory_diagrams
     [IsGrothendieckAbelian.{u} D] [HasProductsOfShape ℕ D]
     [HasExactLimitsOfShape (Discrete ℕ) D] [HasDerivedCategory.{u} (Cᵒᵖ ⥤ D)]
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating) :
-    Pretriangulated.IsCompactlyGenerated.{u} (DerivedCategory (Cᵒᵖ ⥤ D)) := by
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (DerivedCategory (Cᵒᵖ ⥤ D)) := by
   classical
   have hproj : ∀ p : C × ι, Projective (Presheaf.freeYoneda p.1 (S p.2)) := fun p ↦
     Stacks.CategoryHomology.freeYonedaProjective p.1 (S p.2)
@@ -82,10 +83,11 @@ theorem isCompactlyGenerated_derivedCategory_diagrams
     Presheaf.isSeparating C hS
   refine ⟨C × ι, fun p ↦ (DerivedCategory.singleFunctor (Cᵒᵖ ⥤ D) 0).obj
     (Presheaf.freeYoneda p.1 (S p.2)), fun p ↦ ?_, ?_⟩
-  · have := Presheaf.isCompactObject_freeYoneda.{u} p.1 (S p.2) (hcomp p.2)
+  · have := CategoryTheory.Presheaf.isCompactObject_freeYoneda.{u} p.1 (S p.2) (hcomp p.2)
     exact StacksDraft.Perfect.isCompactObject_derived_single _ 0
   · exact Stacks.Cohomology.isWeakTriangulatedGenerator_single_of_projective_separating _ hsep
 
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

@@ -38,7 +38,7 @@ The equalities of ideal sheaves are checked on four affine charts covering the s
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.Examples.HironakaConicChart Stacks.Examples.HironakaNotProjective
 
@@ -61,11 +61,11 @@ theorem isEffectiveCartierDivisor_idealSheafSpec_span_singleton {R : Type u} [Co
 variable (k : Type u) [Field k]
 
 /-- The blow-up morphism of the first blow-up is separated. -/
-instance : IsSeparated (blowUpToBase (centreIdeal k)) :=
+instance : IsSeparated (AlgebraicGeometry.blowUpToBase (centreIdeal k)) :=
   Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
 
 /-- The blow-up morphism of the second blow-up is separated. -/
-instance : IsSeparated (blowUpToBase (strictCurve k)) :=
+instance : IsSeparated (AlgebraicGeometry.blowUpToBase (strictCurve k)) :=
   Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
 
 /-- The origin `Spec k ⟶ Spec k[x, y, z]` is a closed immersion. -/
@@ -81,10 +81,10 @@ theorem ker_modelKPoint_zero : (modelKPoint k 0).ker = originIdealSheaf k := by
 
 /-- The fibre `T_O` of the tower over the origin. -/
 abbrev originFibre : Scheme.{u} :=
-  pullback (strictTower (centreIdeal k) (curveIdeal k)) (modelKPoint k 0)
+  Limits.pullback (strictTower (centreIdeal k) (curveIdeal k)) (modelKPoint k 0)
 
 /-- The inclusion of `T_O` into the source of the tower. -/
-abbrev originFibreι : originFibre k ⟶ blowUp (strictCurve k) := pullback.fst _ _
+abbrev originFibreι : originFibre k ⟶ AlgebraicGeometry.blowUp (strictCurve k) := pullback.fst _ _
 
 /-- The structure morphism of `T_O`. -/
 abbrev originFibreToPoint : originFibre k ⟶ Spec (.of k) := pullback.snd _ _
@@ -96,10 +96,10 @@ theorem ker_originFibreι : (originFibreι k).ker = towerFibreIdeal k := by
 /-! ### The component `A`: the strict transform of the fibre of the first blow-up -/
 
 /-- The fibre `(B₁)_O` of the first blow-up over the origin. -/
-abbrev firstFibre : Scheme.{u} := pullback (blowUpToBase (centreIdeal k)) (modelKPoint k 0)
+abbrev firstFibre : Scheme.{u} := Limits.pullback (AlgebraicGeometry.blowUpToBase (centreIdeal k)) (modelKPoint k 0)
 
 /-- The inclusion of `(B₁)_O` into the first blow-up. -/
-abbrev firstFibreι : firstFibre k ⟶ blowUp (centreIdeal k) := pullback.fst _ _
+abbrev firstFibreι : firstFibre k ⟶ AlgebraicGeometry.blowUp (centreIdeal k) := pullback.fst _ _
 
 /-- The structure morphism of `(B₁)_O`. -/
 abbrev firstFibreToPoint : firstFibre k ⟶ Spec (.of k) := pullback.snd _ _
@@ -109,34 +109,34 @@ def lineX : Ring3 k →ₐ[k] Polynomial k := aeval ![Polynomial.X, 0, 0]
 
 /-- The coordinate line `lineX k` is surjective. -/
 theorem lineX_surjective : Function.Surjective (lineX k) := by
-  have h : (lineX k).comp (Polynomial.aeval (X 0 : Ring3 k)) = AlgHom.id k (Polynomial k) :=
+  have h : (lineX k).comp (Polynomial.aeval (MvPolynomial.X 0 : Ring3 k)) = AlgHom.id k (Polynomial k) :=
     Polynomial.algHom_ext (by simp [lineX])
-  exact fun f ↦ ⟨Polynomial.aeval (X 0 : Ring3 k) f,
+  exact fun f ↦ ⟨Polynomial.aeval (MvPolynomial.X 0 : Ring3 k) f,
     congrArg (fun φ : Polynomial k →ₐ[k] Polynomial k ↦ φ f) h⟩
 
 /-- The kernel of the coordinate line `lineX k` is `(y, z)`. -/
 theorem ker_lineX :
-    RingHom.ker (lineX k : Ring3 k →+* Polynomial k) = Ideal.span {X 1, X 2} := by
-  set P : Ideal (Ring3 k) := Ideal.span {X 1, X 2}
+    RingHom.ker (lineX k : Ring3 k →+* Polynomial k) = Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2} := by
+  set P : Ideal (Ring3 k) := Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2}
   refine le_antisymm (fun f hf ↦ ?_) ?_
-  · have hσ : (Polynomial.aeval (X 0 : Ring3 k)).comp (lineX k) =
-        aeval ![X 0, (0 : Ring3 k), 0] := by
+  · have hσ : (Polynomial.aeval (MvPolynomial.X 0 : Ring3 k)).comp (lineX k) =
+        aeval ![MvPolynomial.X 0, (0 : Ring3 k), 0] := by
       apply MvPolynomial.algHom_ext
       intro j
       fin_cases j <;> simp [lineX]
-    have hsub : f - aeval ![X 0, (0 : Ring3 k), 0] f ∈ P := sub_aeval_mem P ![X 0, 0, 0]
+    have hsub : f - aeval ![MvPolynomial.X 0, (0 : Ring3 k), 0] f ∈ P := sub_aeval_mem P ![MvPolynomial.X 0, 0, 0]
       (fun j ↦ by
         fin_cases j
-        · change X 0 - X 0 ∈ P
+        · change MvPolynomial.X 0 - MvPolynomial.X 0 ∈ P
           rw [sub_self]
           exact P.zero_mem
-        · change X 1 - 0 ∈ P
+        · change MvPolynomial.X 1 - 0 ∈ P
           rw [sub_zero]
           exact Ideal.subset_span (Set.mem_insert _ _)
-        · change X 2 - 0 ∈ P
+        · change MvPolynomial.X 2 - 0 ∈ P
           rw [sub_zero]
           exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl)) f
-    have h0 : aeval ![X 0, (0 : Ring3 k), 0] f = 0 := by
+    have h0 : aeval ![MvPolynomial.X 0, (0 : Ring3 k), 0] f = 0 := by
       rw [← hσ, AlgHom.comp_apply, show lineX k f = 0 from hf, map_zero]
     rwa [h0, sub_zero] at hsub
   · rw [Ideal.span_le]
@@ -161,10 +161,10 @@ theorem isPullback_lineX :
     refine le_antisymm ?_ ?_
     · rw [ker_lineX, Ideal.span_le]
       rintro _ (rfl | rfl)
-      · have h1 : (chartHom k 1 : Ring3 k →+* Ring3 k) (X 1) = X 1 := by simp [chartHom]
+      · have h1 : (chartHom k 1 : Ring3 k →+* Ring3 k) (MvPolynomial.X 1) = MvPolynomial.X 1 := by simp [chartHom]
         rw [← h1]
         exact Ideal.mem_map_of_mem _ (by simp [RingHom.mem_ker])
-      · have h2 : (chartHom k 1 : Ring3 k →+* Ring3 k) (X 2) = X 2 := by simp [chartHom]
+      · have h2 : (chartHom k 1 : Ring3 k →+* Ring3 k) (MvPolynomial.X 2) = MvPolynomial.X 2 := by simp [chartHom]
         rw [← h2]
         exact Ideal.mem_map_of_mem _ (by simp [RingHom.mem_ker])
     · rw [Ideal.map_le_iff_le_comap]
@@ -190,7 +190,7 @@ theorem isPullback_firstFibreChart :
       (Spec.map (CommRingCat.ofHom (lineX k : Ring3 k →+* Polynomial k)))
       (firstFibreι k) (chartι k 1) := by
   refine IsPullback.of_right (h₁₂ := firstFibreToPoint k) (v₁₃ := modelKPoint k 0)
-    (h₂₂ := blowUpToBase (centreIdeal k)) ?_ (pullback.lift_fst _ _ _)
+    (h₂₂ := AlgebraicGeometry.blowUpToBase (centreIdeal k)) ?_ (pullback.lift_fst _ _ _)
     (IsPullback.of_hasPullback _ _).flip
   rw [firstFibreChart, pullback.lift_snd, chartι_comp_blowUpToBase]
   exact (isPullback_lineX k).flip
@@ -209,8 +209,8 @@ theorem comap_lineX_chartι_strictCurve :
   refine (comap_specMap_idealSheafSpec (lineX k : Ring3 k →+* Polynomial k) _).trans ?_
   congr 1
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
-  have h0 : (lineX k : Ring3 k →+* Polynomial k) (X 0 - X 1) = Polynomial.X := by simp [lineX]
-  have h2 : (lineX k : Ring3 k →+* Polynomial k) (X 2) = 0 := by simp [lineX]
+  have h0 : (lineX k : Ring3 k →+* Polynomial k) (MvPolynomial.X 0 - MvPolynomial.X 1) = Polynomial.X := by simp [lineX]
+  have h2 : (lineX k : Ring3 k →+* Polynomial k) (MvPolynomial.X 2) = 0 := by simp [lineX]
   rw [h0, h2, Set.pair_comm, Ideal.span_insert_zero]
 
 /-- The restriction of `J'` to `(B₁)_O` is an effective Cartier divisor. -/
@@ -234,30 +234,30 @@ theorem isEffectiveCartierDivisor_comap_firstFibreι :
 
 /-- The inclusion `(B₁)_O ⟶ B₁` lifts to the second blow-up. -/
 theorem exists_strictLift :
-    ∃ g : firstFibre k ⟶ blowUp (strictCurve k),
-      g ≫ blowUpToBase (strictCurve k) = firstFibreι k :=
+    ∃ g : firstFibre k ⟶ AlgebraicGeometry.blowUp (strictCurve k),
+      g ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = firstFibreι k :=
   Stacks.Blowup.exists_hom_blowUp_of_isEffectiveCartierDivisor _ _
     (isEffectiveCartierDivisor_comap_firstFibreι k)
 
 /-- **The strict transform `A` of `(B₁)_O`**: the lift of `(B₁)_O ⟶ B₁` to the second blow-up
 (the universal property of blowing up, [Stacks, Tag 0806]). -/
-def strictLift : firstFibre k ⟶ blowUp (strictCurve k) := (exists_strictLift k).choose
+def strictLift : firstFibre k ⟶ AlgebraicGeometry.blowUp (strictCurve k) := (exists_strictLift k).choose
 
 /-- The strict lift lies over the inclusion `(B₁)_O ⟶ B₁`. -/
-theorem strictLift_comp : strictLift k ≫ blowUpToBase (strictCurve k) = firstFibreι k :=
+theorem strictLift_comp : strictLift k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = firstFibreι k :=
   (exists_strictLift k).choose_spec
 
 /-- The blow-up morphism of the second blow-up is separated ([Stacks, Tag 01O2]). -/
 theorem sb3b_isSeparated_blowUpToBase_strictCurve :
-    IsSeparated (blowUpToBase (strictCurve k)) :=
+    IsSeparated (AlgebraicGeometry.blowUpToBase (strictCurve k)) :=
   Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
 
 /-- The strict lift `(B₁)_O ⟶ B₂` is a closed immersion. -/
 instance : IsClosedImmersion (strictLift k) := by
-  have : IsClosedImmersion (strictLift k ≫ blowUpToBase (strictCurve k)) := by
+  have : IsClosedImmersion (strictLift k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k)) := by
     rw [strictLift_comp]
     infer_instance
-  exact IsClosedImmersion.of_comp (strictLift k) (blowUpToBase (strictCurve k))
+  exact IsClosedImmersion.of_comp (strictLift k) (AlgebraicGeometry.blowUpToBase (strictCurve k))
 
 /-- The line `v ↦ (v, 0, 0)` of the chart `U₂₁` lies over the line `x₁ ↦ (x₁, 0, 0)` of `U₂`. -/
 theorem sb3b_lineX_comp_chartOneMap_comp_shiftHom :
@@ -275,7 +275,7 @@ line `v ↦ (v, 0, 0)` (uniqueness of lifts to the blow-up, [Stacks, Tag 0806]).
 theorem sb3b_firstFibreChart_comp_strictLift :
     firstFibreChart k ≫ strictLift k =
       Spec.map (CommRingCat.ofHom (lineX k : Ring3 k →+* Polynomial k)) ≫ towerChartOne k := by
-  refine Stacks.Blowup.eq_of_comp_eq (blowUpToBase (strictCurve k))
+  refine Stacks.Blowup.eq_of_comp_eq (AlgebraicGeometry.blowUpToBase (strictCurve k))
     (V := (strictCurve k).support.compl)
     (f := Spec.map (CommRingCat.ofHom (lineX k : Ring3 k →+* Polynomial k)) ≫ chartι k 1)
     ?_ _ _ ?_ ?_
@@ -288,7 +288,7 @@ theorem sb3b_firstFibreChart_comp_strictLift :
 
 /-- On the chart `U₂₁`, the ideal sheaf of `A` is contained in `(X 1, X 2)`. -/
 theorem comap_towerChartOne_ker_strictLift :
-    (strictLift k).ker.comap (towerChartOne k) ≤ idealSheafOf k (Ideal.span {X 1, X 2}) := by
+    (strictLift k).ker.comap (towerChartOne k) ≤ idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2}) := by
   refine (comap_ker_le_ker_of_comp_eq (strictLift k) (towerChartOne k) (firstFibreChart k)
     _ (sb3b_firstFibreChart_comp_strictLift k)).trans_eq ?_
   rw [ker_specMap_ofHom, ker_lineX]
@@ -298,22 +298,22 @@ of `T_O`. -/
 theorem comap_towerBasicChart_ker_strictLift (f : Ring3 k) (hf : f ∈ strictSpan k) :
     (strictLift k).ker.comap (towerBasicChart k f hf) ≤
       (towerFibreIdeal k).comap (towerBasicChart k f hf) := by
-  let ψ : pullback (towerBasicChart k f hf) (originFibreι k) ⟶ firstFibre k :=
-    pullback.lift (pullback.snd _ _ ≫ originFibreι k ≫ blowUpToBase (strictCurve k))
+  let ψ : Limits.pullback (towerBasicChart k f hf) (originFibreι k) ⟶ firstFibre k :=
+    pullback.lift (pullback.snd _ _ ≫ originFibreι k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k))
       (pullback.snd _ _ ≫ originFibreToPoint k) (by
         simp only [Category.assoc]
         rw [← pullback.condition])
   have htop : (pullback.fst (towerBasicChart k f hf) (originFibreι k) ≫
-      towerBasicChart k f hf ≫ blowUpToBase (strictCurve k)) ⁻¹ᵁ
+      towerBasicChart k f hf ≫ AlgebraicGeometry.blowUpToBase (strictCurve k)) ⁻¹ᵁ
         (strictCurve k).support.compl = ⊤ := by
     rw [towerBasicChart_comp]
     exact eq_top_iff.2 fun x _ => range_firstBasicι_subset k f hf ⟨_, rfl⟩
   have hψ : ψ ≫ strictLift k =
       pullback.fst (towerBasicChart k f hf) (originFibreι k) ≫ towerBasicChart k f hf := by
-    refine Stacks.Blowup.eq_of_comp_eq (blowUpToBase (strictCurve k))
+    refine Stacks.Blowup.eq_of_comp_eq (AlgebraicGeometry.blowUpToBase (strictCurve k))
       (V := (strictCurve k).support.compl)
       (f := pullback.fst (towerBasicChart k f hf) (originFibreι k) ≫
-        towerBasicChart k f hf ≫ blowUpToBase (strictCurve k)) ?_ _ _ ?_ ?_
+        towerBasicChart k f hf ≫ AlgebraicGeometry.blowUpToBase (strictCurve k)) ?_ _ _ ?_ ?_
     · rw [htop]
       intro V
       rw [show V.ι ⁻¹ᵁ ⊤ = ⊤ by simp]
@@ -333,38 +333,38 @@ theorem exists_iso_projectiveLine_firstFibre :
 /-! ### The component `B`: the exceptional fibre over `o'` -/
 
 /-- The point `o'` of the first blow-up lies over the origin. -/
-theorem chartLinePoint_zero_comp : chartLinePoint k 0 ≫ blowUpToBase (centreIdeal k) =
+theorem chartLinePoint_zero_comp : chartLinePoint k 0 ≫ AlgebraicGeometry.blowUpToBase (centreIdeal k) =
     modelKPoint k 0 :=
   chartLinePoint_comp_blowUpToBase k 0 0 (by simp) (by simp) (by simp)
 
 /-- The point `o'` is a closed immersion into the first blow-up. -/
 instance : IsClosedImmersion (chartLinePoint k 0) := by
-  have : IsClosedImmersion (chartLinePoint k 0 ≫ blowUpToBase (centreIdeal k)) := by
+  have : IsClosedImmersion (chartLinePoint k 0 ≫ AlgebraicGeometry.blowUpToBase (centreIdeal k)) := by
     rw [chartLinePoint_zero_comp]
     infer_instance
-  exact IsClosedImmersion.of_comp _ (blowUpToBase (centreIdeal k))
+  exact IsClosedImmersion.of_comp _ (AlgebraicGeometry.blowUpToBase (centreIdeal k))
 
 /-- The fibre of the second blow-up over `o'`. -/
 abbrev exceptionalFibre : Scheme.{u} :=
-  pullback (blowUpToBase (strictCurve k)) (chartLinePoint k 0)
+  Limits.pullback (AlgebraicGeometry.blowUpToBase (strictCurve k)) (chartLinePoint k 0)
 
 /-- The inclusion of the fibre over `o'` into the second blow-up. -/
-abbrev exceptionalFibreι : exceptionalFibre k ⟶ blowUp (strictCurve k) := pullback.fst _ _
+abbrev exceptionalFibreι : exceptionalFibre k ⟶ AlgebraicGeometry.blowUp (strictCurve k) := pullback.fst _ _
 
 /-- The structure morphism of the fibre over `o'`. -/
 abbrev exceptionalFibreToPoint : exceptionalFibre k ⟶ Spec (.of k) := pullback.snd _ _
 
 /-- On a chart of the source of the tower over `U₂`, the fibre over `o'` contains the closed
 subscheme `V(K)` as soon as `V(K)` maps to the point `x₁ = y = z = 0`. -/
-theorem comap_ker_exceptionalFibreι_le (g : Spec (.of (Ring3 k)) ⟶ blowUp (strictCurve k))
+theorem comap_ker_exceptionalFibreι_le (g : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k))
     (ψ : Ring3 k →+* Ring3 k)
-    (hg : g ≫ blowUpToBase (strictCurve k) = Spec.map (CommRingCat.ofHom ψ) ≫ chartι k 1)
+    (hg : g ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = Spec.map (CommRingCat.ofHom ψ) ≫ chartι k 1)
     (K : Ideal (Ring3 k))
     (hK : (Ideal.Quotient.mk K).comp ψ =
       (algebraMap k (Ring3 k ⧸ K)).comp (MvPolynomial.eval ![0, 0, 0])) :
     (exceptionalFibreι k).ker.comap g ≤ idealSheafOf k K := by
   have hlift : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫ g) ≫
-      blowUpToBase (strictCurve k) =
+      AlgebraicGeometry.blowUpToBase (strictCurve k) =
         Spec.map (CommRingCat.ofHom (algebraMap k (Ring3 k ⧸ K))) ≫ chartLinePoint k 0 := by
     rw [Category.assoc, hg, chartLinePoint, modelKPoint]
     simp only [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hK]
@@ -375,10 +375,10 @@ theorem comap_ker_exceptionalFibreι_le (g : Spec (.of (Ring3 k)) ⟶ blowUp (st
 /-- Variant of `comap_ker_exceptionalFibreι_le` for an algebra map `φ` sending each variable
 into `P`. -/
 private theorem comap_ker_exceptionalFibreι_le_of_mem
-    (g : Spec (.of (Ring3 k)) ⟶ blowUp (strictCurve k)) (φ : Ring3 k →ₐ[k] Ring3 k)
-    (hg : g ≫ blowUpToBase (strictCurve k) =
+    (g : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k)) (φ : Ring3 k →ₐ[k] Ring3 k)
+    (hg : g ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
       Spec.map (CommRingCat.ofHom (φ : Ring3 k →+* Ring3 k)) ≫ chartι k 1)
-    (P : Ideal (Ring3 k)) (hP : ∀ i, φ (X i) ∈ P) :
+    (P : Ideal (Ring3 k)) (hP : ∀ i, φ (MvPolynomial.X i) ∈ P) :
     (exceptionalFibreι k).ker.comap g ≤ idealSheafOf k P := by
   refine comap_ker_exceptionalFibreι_le k g _ hg P
     (MvPolynomial.ringHom_ext (fun c => ?_) fun i => ?_)
@@ -390,22 +390,22 @@ private theorem comap_ker_exceptionalFibreι_le_of_mem
 /-- On the chart `U₂₁`, the ideal sheaf of `B` is contained in `(X 1, X 0)`. -/
 theorem comap_towerChartOne_ker_exceptionalFibreι :
     (exceptionalFibreι k).ker.comap (towerChartOne k) ≤
-      idealSheafOf k (Ideal.span {X 1, X 0}) := by
+      idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 0}) := by
   refine comap_ker_exceptionalFibreι_le_of_mem k _ _ (towerChartOne_comp_blowUpToBase k) _
     fun i => ?_
-  have h0 : (X 0 : Ring3 k) ∈ Ideal.span {X 1, X 0} := Ideal.subset_span (by simp)
-  have h1 : (X 1 : Ring3 k) ∈ Ideal.span {X 1, X 0} := Ideal.subset_span (by simp)
+  have h0 : (MvPolynomial.X 0 : Ring3 k) ∈ Ideal.span {MvPolynomial.X 1, MvPolynomial.X 0} := Ideal.subset_span (by simp)
+  have h1 : (MvPolynomial.X 1 : Ring3 k) ∈ Ideal.span {MvPolynomial.X 1, MvPolynomial.X 0} := Ideal.subset_span (by simp)
   fin_cases i <;> simp [shiftHom, blowupChartMap, h1, Ideal.add_mem _ h0 h1,
     Ideal.mul_mem_right _ _ h0]
 
 /-- On the chart `towerChartTwo k`, the ideal sheaf of `B` is contained in `(X 1, X 2)`. -/
 theorem comap_towerChartTwo_ker_exceptionalFibreι :
     (exceptionalFibreι k).ker.comap (towerChartTwo k) ≤
-      idealSheafOf k (Ideal.span {X 1, X 2}) := by
+      idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2}) := by
   refine comap_ker_exceptionalFibreι_le_of_mem k _ _ (towerChartTwo_comp_blowUpToBase k) _
     fun i => ?_
-  have h1 : (X 1 : Ring3 k) ∈ Ideal.span {X 1, X 2} := Ideal.subset_span (by simp)
-  have h2 : (X 2 : Ring3 k) ∈ Ideal.span {X 1, X 2} := Ideal.subset_span (by simp)
+  have h1 : (MvPolynomial.X 1 : Ring3 k) ∈ Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2} := Ideal.subset_span (by simp)
+  have h2 : (MvPolynomial.X 2 : Ring3 k) ∈ Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2} := Ideal.subset_span (by simp)
   fin_cases i <;> simp [shiftHom, blowupChartMap, h1, h2,
     Ideal.add_mem _ (Ideal.mul_mem_right _ _ h2) h1]
 
@@ -508,8 +508,8 @@ theorem componentA_inf_componentB : componentA k ⊓ componentB k = ⊥ := by
       (Scheme.IdealSheafData.map_gc (originFibreι k)).u_inf, componentA, componentB,
       Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.map_ker, componentAι_fst,
       componentBι_fst]
-  rw [← Scheme.IdealSheafData.comap_map_of_isClosedImmersion (componentA k ⊓ componentB k)
-    (originFibreι k), hmap, Scheme.IdealSheafData.comap_map_of_isClosedImmersion]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion (componentA k ⊓ componentB k)
+    (originFibreι k), hmap, AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion]
 
 /-- The node `A ∩ B`, as a `k`-point of `(B₁)_O`. -/
 def nodePoint : Spec (.of k) ⟶ firstFibre k :=
@@ -549,7 +549,7 @@ theorem isPullback_nodePoint :
       (s.snd ≫ exceptionalFibreToPoint k) ≫ nodePoint k = s.fst := by
     intro s
     have hc := s.condition
-    have h1 := congrArg (· ≫ originFibreι k ≫ blowUpToBase (strictCurve k)) hc
+    have h1 := congrArg (· ≫ originFibreι k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k)) hc
     have h2 := congrArg (· ≫ originFibreToPoint k) hc
     simp only [Category.assoc, componentAι_fst_assoc, componentBι_fst_assoc, strictLift_comp,
       componentAι_snd, componentBι_snd] at h1 h2
@@ -572,7 +572,7 @@ the node. -/
 theorem componentA_sup_componentB :
     componentA k ⊔ componentB k = (nodePoint k ≫ componentAι k).ker := by
   refine le_antisymm (sup_le (Scheme.Hom.le_ker_comp _ _) ?_)
-    (ker_le_ker_comp_of_isPullback (isPullback_nodePoint k))
+    (AlgebraicGeometry.ker_le_ker_comp_of_isPullback (isPullback_nodePoint k))
   rw [(isPullback_nodePoint k).w]
   exact Scheme.Hom.le_ker_comp _ _
 
@@ -623,11 +623,11 @@ theorem exists_iso_componentA :
 /-- `B` is isomorphic to every fibre `F'` of the exceptional divisor of the second blow-up over
 `o'`, compatibly with the maps to the second blow-up and to `Spec k`. -/
 theorem exists_iso_componentB {F' : Scheme.{u}}
-    (q' : F' ⟶ exceptionalDivisor (strictCurve k)) (g' : F' ⟶ Spec (.of k))
+    (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCurve k)) (g' : F' ⟶ Spec (.of k))
     (h : IsPullback q' g' (Stacks.AlgebraicGeometry.exceptionalSubschemeMap (strictCurve k))
       (strictLinePoint k 0)) :
     ∃ e : (componentB k).subscheme ≅ F',
-      e.hom ≫ q' ≫ (exceptionalIdeal (strictCurve k)).subschemeι =
+      e.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal (strictCurve k)).subschemeι =
           (componentB k).subschemeι ≫ originFibreι k ∧
         e.hom ≫ g' = (componentB k).subschemeι ≫ originFibreToPoint k := by
   unfold componentB
@@ -635,9 +635,9 @@ theorem exists_iso_componentB {F' : Scheme.{u}}
   have h' := (Stacks.AlgebraicGeometry.isPullback_blowUpToBase_comp_subschemeι_iff
     (strictCurve k) (strictLinePoint k 0) q' g').mpr h
   rw [strictLinePoint_subschemeι] at h'
-  let e₂ := (IsPullback.of_hasPullback (blowUpToBase (strictCurve k))
+  let e₂ := (IsPullback.of_hasPullback (AlgebraicGeometry.blowUpToBase (strictCurve k))
     (chartLinePoint k 0)).isoIsPullback _ _ h'
-  have he₁ : e₂.hom ≫ q' ≫ (exceptionalIdeal (strictCurve k)).subschemeι = exceptionalFibreι k :=
+  have he₁ : e₂.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal (strictCurve k)).subschemeι = exceptionalFibreι k :=
     IsPullback.isoIsPullback_hom_fst _ _ _ _
   have he₂ : e₂.hom ≫ g' = exceptionalFibreToPoint k := IsPullback.isoIsPullback_hom_snd _ _ _ _
   refine ⟨e₀ ≪≫ e₂, ?_, ?_⟩
@@ -656,12 +656,12 @@ theorem nodal_originFibre :
       ∃ o' : Spec (.of k) ⟶
           (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)).subscheme,
         ∀ {F' : Scheme.{u}}
-          (q' : F' ⟶ exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+          (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
           (g' : F' ⟶ Spec (.of k)),
           IsPullback q' g' (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
             (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))) o' →
           ∃ e : IB.subscheme ≅ F',
-            e.hom ≫ q' ≫ (exceptionalIdeal
+            e.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal
               (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).subschemeι =
                 IB.subschemeι ≫ qO ∧
               e.hom ≫ g' = IB.subschemeι ≫ gO :=

@@ -73,13 +73,15 @@ library proves.
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
@@ -108,7 +110,7 @@ public theorem isZero_homology_of_isPerfect {R : Type u} [Ring R]
 
 section Objective
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
   [HasSheafify (Opens.grothendieckTopology X.toPresheafedSpace.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.toPresheafedSpace.carrier).WEqualsLocallyBijective
     AddCommGrpCat.{u}]
@@ -127,8 +129,8 @@ private theorem isZero_homology_mapDerivedCategory_of_isPerfect
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategory.obj M)) := by
   obtain ⟨a, ha⟩ := isZero_homology_of_isPerfect hM
   refine ⟨a, fun i hi => ?_⟩
-  have hiso := ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso
-    i).app M
+  have hiso := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u})
+    i)).app M
   exact hiso.isZero_iff.2
     (Functor.map_isZero (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}) (ha i hi))
 
@@ -149,8 +151,8 @@ equivalence with conditions (3) and (2) gives the two assertions.
 `Spec(A)`-perfectness of `K`, the conclusion of Stacks 0GET, is
 `AlgebraicGeometry.Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_tensor`. -/
 public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f] [QuasiCompact f] [Flat f]
-    [LocallyOfFinitePresentation f]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hqc : CompactSpace X) (hqs : QuasiSeparatedSpace X)
     (G K : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G)
@@ -168,11 +170,11 @@ public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect
           Nonempty ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
               (((derivedTensor X.sheaf).obj K).obj E) ≅
             (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategory.obj M)) :
-    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G K i)) ∧
+    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G K i)) ∧
       ∃ N : ℤ, ∀ i ≤ N, Subsingleton (G⟦-i⟧ ⟶ K) := by
   obtain ⟨M, hM, ⟨e⟩⟩ := hperf (derivedDual X.sheaf G) hGdual
   obtain ⟨a, ha⟩ := isZero_homology_mapDerivedCategory_of_isPerfect hM
-  have hext : ∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G K i) :=
+  have hext : ∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G K i) :=
     (eventually_subsingleton_ext_iff_isZero_homology_derivedTensorDual
         hqc hqs G K hG hgen hK h08I1).2
       ⟨a - 1, fun n hn =>
@@ -185,3 +187,4 @@ end Objective
 end AlgebraicGeometry
 
 end
+end Stacks

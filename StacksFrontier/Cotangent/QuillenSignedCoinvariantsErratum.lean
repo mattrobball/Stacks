@@ -115,20 +115,20 @@ end Stacks.SignedTensorPower
 namespace Ideal
 
 /-- `I = ker(ℤ[x] → ℤ)` is the principal ideal `(x)`. -/
-public theorem ker_evalRingHom_zero_int :
+public theorem _root_.Stacks.Ideal.ker_evalRingHom_zero_int :
     RingHom.ker (Polynomial.evalRingHom (0 : ℤ)) = Ideal.span {Polynomial.X} := by
   simpa using Polynomial.ker_evalRingHom (0 : ℤ)
 
 /-- Membership in `I²` for `I = ker(ℤ[x] → ℤ)`: the first two coefficients vanish. -/
-public theorem mem_sq_ker_evalRingHom_zero_int {p : Polynomial ℤ} :
+public theorem _root_.Stacks.Ideal.mem_sq_ker_evalRingHom_zero_int {p : Polynomial ℤ} :
     p ∈ RingHom.ker (Polynomial.evalRingHom (0 : ℤ)) ^ 2 ↔ ∀ d < 2, p.coeff d = 0 := by
-  rw [ker_evalRingHom_zero_int, Ideal.span_singleton_pow, Ideal.mem_span_singleton,
+  rw [Stacks.Ideal.ker_evalRingHom_zero_int, Ideal.span_singleton_pow, Ideal.mem_span_singleton,
     Polynomial.X_pow_dvd_iff]
 
 /-- **`I/I² = ℤ` for `I = ker(ℤ[x] → ℤ)`**, the ideal `(x)` of polynomials vanishing at `0`: the
 conormal module of the surjection `ℤ[x] → ℤ`, `x ↦ 0`, is free of rank one on the class of `x`,
 and the coordinate is the coefficient of `x`. -/
-public def cotangentIntEquivKerEvalZero :
+public def _root_.Stacks.Ideal.cotangentIntEquivKerEvalZero :
     ℤ ≃+ (RingHom.ker (Polynomial.evalRingHom (0 : ℤ))).Cotangent :=
   AddEquiv.ofBijective
     (zmultiplesHom _ (Ideal.toCotangent (RingHom.ker (Polynomial.evalRingHom (0 : ℤ)))
@@ -139,7 +139,7 @@ public def cotangentIntEquivKerEvalZero :
         rw [map_zsmul, sub_smul, ← zmultiplesHom_apply, ← zmultiplesHom_apply, hmn, sub_self]
       rw [Ideal.toCotangent_eq_zero] at h0
       have h1 : ∀ d < 2, ((m - n) • (Polynomial.X : Polynomial ℤ)).coeff d = 0 :=
-        mem_sq_ker_evalRingHom_zero_int.mp (by simpa using h0)
+        Stacks.Ideal.mem_sq_ker_evalRingHom_zero_int.mp (by simpa using h0)
       have h2 := h1 1 (by norm_num)
       simp only [AddMonoidAlgebra.coeff_smul_apply, Polynomial.coeff_X_one, smul_eq_mul,
         mul_one] at h2
@@ -151,7 +151,7 @@ public def cotangentIntEquivKerEvalZero :
         simpa [Polynomial.coeff_zero_eq_eval_zero] using hp
       refine ⟨(p : Polynomial ℤ).coeff 1, ?_⟩
       rw [zmultiplesHom_apply, ← map_zsmul, Ideal.toCotangent_eq]
-      refine mem_sq_ker_evalRingHom_zero_int.mpr fun d hd => ?_
+      refine Stacks.Ideal.mem_sq_ker_evalRingHom_zero_int.mpr fun d hd => ?_
       interval_cases d <;> simp [hp0])
 
 end Ideal

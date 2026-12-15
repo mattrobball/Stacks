@@ -29,15 +29,17 @@ whose evaluated functors are full and faithful.
   `AlgebraicGeometry.Space.representedRealizationHom_evaluation_faithful`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U R : BigFppfOver B S hS} (s t : R ⟶ U)
   (c : Deformation.composableArrows (yoneda.obj U) (yoneda.obj R)
     (yoneda.map s) (yoneda.map t) ⟶ yoneda.obj R)
@@ -55,7 +57,7 @@ theorem contains_representedGroupoidScheme_arrows :
 /-- The scheme of composable pairs of the groupoid scheme of a represented groupoid lies in the
 site. -/
 theorem contains_representedGroupoidScheme_pullback :
-    B.Contains (pullback (representedGroupoidScheme s t c hG).source
+    B.Contains (Limits.pullback (representedGroupoidScheme s t c hG).source
       (representedGroupoidScheme s t c hG).target).left :=
   BigFppfSite.contains_pullback_left B _ _ R.left.property R.left.property
 
@@ -171,3 +173,4 @@ theorem representedRealizationHom_evaluation_full (T : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,6 +82,7 @@ property.  Neither is done here or anywhere else in the library, and no tag attr
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -91,7 +92,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 universe u v w uN
 
@@ -134,14 +135,14 @@ induced by a morphism `K ⟶ Const(R)`: the row `b` of that morphism, read throu
 For the crystalline double complex the morphism `K ⟶ Const(R)` is the one the codiagonal
 `ε_b : D(b) → D` supplies, by `Crystalline.CosimplicialDoubleComplex.constHom`. -/
 public def rowDeRhamComparison
-    (rho : W.doubleComplex ⟶ constantCosimplicialCochainComplex.obj R) (b : ℕ) :
+    (rho : W.doubleComplex ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R) (b : ℕ) :
     W.degreeDeRhamComplex b ⟶ R :=
   (W.rowDeRhamIso b).inv ≫ cosimplicialRowMap rho b
 
 /-- The row `b` of `rho` is `Crystalline.CosimplicialCompletedPair.rowDeRhamComparison` read back
 through `Crystalline.CosimplicialCompletedPair.rowDeRhamIso`. -/
 public theorem cosimplicialRowMap_eq_rowDeRhamComparison
-    (rho : W.doubleComplex ⟶ constantCosimplicialCochainComplex.obj R) (b : ℕ) :
+    (rho : W.doubleComplex ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R) (b : ℕ) :
     cosimplicialRowMap rho b = (W.rowDeRhamIso b).hom ≫ W.rowDeRhamComparison rho b :=
   (Iso.hom_inv_id_assoc (W.rowDeRhamIso b) (cosimplicialRowMap rho b)).symm
 
@@ -158,7 +159,7 @@ cosimplicial degree `b`: a map `iotaRow b : R ⟶ M(b) ⊗^∧_{D(b)} Ω^*_{D(b)
 The conclusion is the hypothesis `hrows` of `...SmallSite.computes07LG_of_doubleComplex` verbatim.
 The rows indexed by a negative integer need no hypothesis, both sides vanishing there. -/
 public theorem quasiIso_flipMap_of_deRhamHomotopyEquiv
-    (rho : W.doubleComplex ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : W.doubleComplex ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (iotaRow : ∀ b : ℕ, R ⟶ W.degreeDeRhamComplex b)
     (piRow : ∀ b : ℕ, W.degreeDeRhamComplex b ⟶ R)
     (hh : ∀ b i : ℕ, (W.degreeDeRhamComplex b).X (i + 1) ⟶ (W.degreeDeRhamComplex b).X i)
@@ -202,7 +203,7 @@ two contraction identities.
 The conclusion is the hypothesis `hrows` of `...SmallSite.computes07LG_of_doubleComplex`
 verbatim. -/
 public theorem quasiIso_flipMap_of_deRhamDegreewiseHomotopyEquiv
-    (rho : W.doubleComplex ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : W.doubleComplex ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (iotaDeg : ∀ b i : ℕ, R.X i ⟶ (W.degreeDeRhamComplex b).X i)
     (piDeg : ∀ b i : ℕ, (W.degreeDeRhamComplex b).X i ⟶ R.X i)
     (hDeg : ∀ b i : ℕ, (W.degreeDeRhamComplex b).X (i + 1) ⟶ (W.degreeDeRhamComplex b).X i)
@@ -276,7 +277,7 @@ public theorem quasiIso_flipMap_of_deRhamAddHomHomotopyEquiv
     (N : ℕ → Type (max v w)) [∀ i, AddCommGroup (N i)] (dL : ∀ i, N i →+ N (i + 1))
     (hdL : ∀ (i : ℕ) (x : N i), dL (i + 1) (dL i x) = 0)
     (rho : W.doubleComplex ⟶
-      constantCosimplicialCochainComplex.obj (deRhamComparisonTarget N dL hdL))
+      AlgebraicTopology.constantCosimplicialCochainComplex.obj (deRhamComparisonTarget N dL hdL))
     (iotaDeg : ∀ (b i : ℕ), N i →+ W.toCosimplicialCompletedModule.obj i b)
     (piDeg : ∀ (b i : ℕ), W.toCosimplicialCompletedModule.obj i b →+ N i)
     (hDeg : ∀ (b i : ℕ), W.toCosimplicialCompletedModule.obj (i + 1) b →+
@@ -318,3 +319,4 @@ end CosimplicialCompletedPair
 end Crystalline
 
 end
+end Stacks

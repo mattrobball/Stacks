@@ -56,7 +56,7 @@ end Naturality
 section Degree
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {A B : Scheme.{u}} (qA : A ⟶ Spec (.of K))
-  (qB : B ⟶ Spec (.of K)) [IsCurve K qA] [Smooth qA] [IsProper qA] [IsCurve K qB] [Smooth qB]
+  (qB : B ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K qA] [Smooth qA] [IsProper qA] [AlgebraicGeometry.IsCurve K qB] [Smooth qB]
   [IsProper qB] (π : B ⟶ A) (w : π ≫ qA = qB) (hnc : ¬ ∃ a : A, ∀ b : B, π.base b = a)
   {n : ℕ} (hn : IsUnit (n : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
@@ -65,17 +65,17 @@ include w in
 over an algebraically closed field. -/
 theorem etaleConstantCohomologyPullback_curveFundamentalClass :
     etaleConstantCohomologyPullback π (ZMod n) 2 (curveFundamentalClass qA hn hζ) =
-      (@degreeOver B A π inferInstance inferInstance
-          (locallyOfFiniteType_of_isCurve_comp K qB qA π w)
-          (isDominant_of_not_constant K qB qA π hnc)) • curveFundamentalClass qB hn hζ := by
+      (@AlgebraicGeometry.degreeOver B A π inferInstance inferInstance
+          (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp K qB qA π w)
+          (AlgebraicGeometry.isDominant_of_not_constant K qB qA π hnc)) • curveFundamentalClass qB hn hζ := by
   have hn0 := Stacks.Kummer.neZero_of_isUnit hn
-  have hdimA : topologicalKrullDim A ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := qA)).le
-  have hdimB : topologicalKrullDim B ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := qB)).le
+  have hdimA : topologicalKrullDim A ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := qA)).le
+  have hdimB : topologicalKrullDim B ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := qB)).le
   have key : curveConstantTrace qB hn hζ
       (etaleConstantCohomologyPullback π (ZMod n) 2 (curveFundamentalClass qA hn hζ)) =
-      ((@degreeOver B A π inferInstance inferInstance
-          (locallyOfFiniteType_of_isCurve_comp K qB qA π w)
-          (isDominant_of_not_constant K qB qA π hnc) : ℕ) : ℤ) •
+      ((@AlgebraicGeometry.degreeOver B A π inferInstance inferInstance
+          (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp K qB qA π w)
+          (AlgebraicGeometry.isDominant_of_not_constant K qB qA π hnc) : ℕ) : ℤ) •
         curveConstantTrace qA hn hζ (curveFundamentalClass qA hn hζ) := by
     change Stacks.Kummer.smoothProperCurveTrace qB hn
         (sheafHRootsOfUnityConstantAddEquiv qB hζ hn0 2
@@ -97,9 +97,9 @@ killed by `n` and `π : B ⟶ A` a nonconstant morphism of smooth proper curves 
 algebraically closed field in which `n` is invertible. -/
 theorem etaleConstantCohomologyPullback_two_eq_zero_of_dvd {E : Type} [AddCommGroup E] [Finite E]
     (hE : ∀ a : E, n • a = 0)
-    (hd : n ∣ @degreeOver B A π inferInstance inferInstance
-      (locallyOfFiniteType_of_isCurve_comp K qB qA π w)
-      (isDominant_of_not_constant K qB qA π hnc))
+    (hd : n ∣ @AlgebraicGeometry.degreeOver B A π inferInstance inferInstance
+      (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp K qB qA π w)
+      (AlgebraicGeometry.isDominant_of_not_constant K qB qA π hnc))
     (x : Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} A E) 2) :
     etaleConstantCohomologyPullback π E 2 x = 0 := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn

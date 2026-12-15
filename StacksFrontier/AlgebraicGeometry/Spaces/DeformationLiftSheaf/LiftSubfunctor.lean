@@ -24,16 +24,18 @@ spaces-étale site, defines the thickening `X ×_{X'} U'` of an algebraic space 
 proves that this subfunctor is a sheaf, and reconciles the two readings of `U = X ×_{X'} U'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-! ### Morphisms into a fixed algebraic space form a sheaf on the spaces-étale site -/
 
@@ -291,3 +293,4 @@ end Lifts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

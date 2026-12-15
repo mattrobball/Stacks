@@ -71,15 +71,17 @@ hypotheses — converts its module-level conclusion into flatness of a morphism.
 * [Stacks Project, Tag 01OG](https://stacks.math.columbia.edu/tag/01OG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData)
 
 /-- **The two strict transforms of `X` along the two constructions of the blowup are flat
 together.** `AlgebraicGeometry.strictTransformToBlowUp` is the structure morphism of the strict
@@ -90,16 +92,16 @@ are identified over `S` by `Stacks.Blowup.strictTransformIso`, compatibly with t
 the blowup through `AlgebraicGeometry.blowUpIso`, so each is the other conjugated by
 isomorphisms. -/
 theorem flat_strictTransformMap_iff_flat_strictTransformToBlowUp :
-    Flat (Stacks.Blowup.strictTransformMap f I) ↔ Flat (strictTransformToBlowUp f I) := by
-  have _ : MorphismProperty.RespectsIso (@Flat.{u}) :=
+    AlgebraicGeometry.Flat (Stacks.Blowup.strictTransformMap f I) ↔ AlgebraicGeometry.Flat (strictTransformToBlowUp f I) := by
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have key : (Stacks.Blowup.strictTransformIso f I).hom ≫ Stacks.Blowup.strictTransformMap f I =
       strictTransformToBlowUp f I ≫ (blowUpIso I).hom :=
     (Stacks.Blowup.strictTransformIso_hom_strictTransformMap f I).trans
       (Category.assoc _ _ _).symm
-  rw [← MorphismProperty.cancel_left_of_respectsIso @Flat
+  rw [← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Flat
     (Stacks.Blowup.strictTransformIso f I).hom (Stacks.Blowup.strictTransformMap f I), key,
-    MorphismProperty.cancel_right_of_respectsIso @Flat (strictTransformToBlowUp f I)
+    MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.Flat (strictTransformToBlowUp f I)
       (blowUpIso I).hom]
 
 /-- **The affine case of the flatness assertion of [Stacks, Tag 0815] for the structure sheaf**,
@@ -115,9 +117,9 @@ the full statement from it, and
 `StacksFrontier.AlgebraicGeometry.Flatness.Flattening.GenericFibreFreeBlowup0811` proves it from
 [Stacks, Tag 0811]. -/
 def FinitePresentationHasAffineChartFlatteningCentre : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) [CompactSpace X] [CompactSpace S]
-    [QuasiSeparatedSpace S] [LocallyOfFinitePresentation f], IsCompact (U : Set S) →
-    Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → AffineChartFlatteningCentre f X.unitModule U
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens) [CompactSpace X] [CompactSpace S]
+    [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFinitePresentation f], IsCompact (U : Set S) →
+    AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U
 
 /-- **Stacks 0815 from its affine case.** Granted the affine case of the flatness assertion for
 the structure sheaf, `AlgebraicGeometry.FinitePresentationHasFlatteningBlowup` holds in full.
@@ -143,7 +145,7 @@ theorem finitePresentationHasFlatteningBlowup_of_affineChartFlatteningCentre
   have _ := hqsS
   have _ := hlfp
   obtain ⟨I, hIfp, hIdisj, -, hIflat⟩ :=
-    AffineChartFlatteningCentre.exists_isAdmissibleBlowup_isFlatOver f X.unitModule U
+    AffineChartFlatteningCentre.exists_isAdmissibleBlowup_isFlatOver f (AlgebraicGeometry.Scheme.unitModule X) U
       hUcpt (@H X S f U hX hS hqsS hlfp hUcpt hflat)
   exact ⟨I, hIfp, hIdisj,
     (flat_strictTransformMap_iff_flat_strictTransformToBlowUp f I).mpr
@@ -152,3 +154,4 @@ theorem finitePresentationHasFlatteningBlowup_of_affineChartFlatteningCentre
 end AlgebraicGeometry
 
 end
+end Stacks

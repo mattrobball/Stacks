@@ -61,7 +61,7 @@ def twistCohomologyZeroIsoSections (n : ℕ) (d : ℤ) :
     twistCohomology R n d 0 ≅
       (ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
         ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) :=
   (ModuleCat.restrictScalars.{u} (coeffScalar R n)).mapIso
     ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
       ⊤).rightDerivedZeroIsoSelf.app _)
@@ -74,8 +74,8 @@ def projectiveLineTwistSectionsBasis (d : ℤ) (hd : 0 ≤ d) :
     Module.Basis (Fin (d.toNat + 1)) R
       ((ModuleCat.restrictScalars.{u} (coeffScalar R 1)).obj
         ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R 1)) ⊤).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d))) :=
-  (homogeneousBinaryBasis R d.toNat).map
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d))) :=
+  (MvPolynomial.homogeneousBinaryBasis R d.toNat).map
     (((twistCohomologyIsoHomogeneous R 1 d hd).symm ≪≫
       twistCohomologyZeroIsoSections R 1 d).toLinearEquiv)
 

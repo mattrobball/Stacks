@@ -45,10 +45,11 @@ tensor order of Stacks 08MT.
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe v u w v' u' vS uS wS vS' uS' wS' e
@@ -591,7 +592,7 @@ noncomputable abbrev kernelPushforwardι :
 `π : ℱ' ⟶ i_*ℱ`, as the fibre product of `i_*𝒦 ⟶ i_*ℱ` and `π`. -/
 noncomputable abbrev quotientLiftPreimage :
     SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O) :=
-  pullback (kernelPushforwardι i F' K) (i.pullbackAdjPushforwardModulesViaComparison.unit.app F')
+  Limits.pullback (kernelPushforwardι i F' K) (i.pullbackAdjPushforwardModulesViaComparison.unit.app F')
 
 /-- The inclusion `π⁻¹(𝒦) ⟶ ℱ'`. -/
 noncomputable abbrev quotientLiftPreimageι :
@@ -1254,3 +1255,4 @@ end QuotientLift
 end Deformation.ToposThickening
 
 end
+end Stacks

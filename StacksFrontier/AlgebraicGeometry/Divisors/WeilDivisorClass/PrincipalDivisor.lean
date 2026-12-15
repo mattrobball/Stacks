@@ -38,15 +38,17 @@ of rational maps from `X` to the affine line, and are identified with the functi
 * [Stacks Project, Tag 02RP](https://stacks.math.columbia.edu/tag/02RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The prime divisors along which an element of the function field has nonzero order form a
 locally finite collection, so its orders of vanishing are the coefficients of a Weil divisor. -/
@@ -75,7 +77,7 @@ theorem principalDivisor_apply (f : (Stacks.Chow.rationalFunctions X)ˣ) (Z : Pr
       X.ord ((Stacks.Chow.rationalFunctionsEquivFunctionField X).val f) Z.genericPoint :=
   rfl
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- An invertible rational function is nonzero in the function field. -/
 private theorem equivFunctionField_unit_ne_zero (f : (Stacks.Chow.rationalFunctions X)ˣ) :
     (Stacks.Chow.rationalFunctionsEquivFunctionField X).val f ≠ 0 :=
@@ -105,3 +107,4 @@ theorem principalDivisor_inv (f : (Stacks.Chow.rationalFunctions X)ˣ) :
 end AlgebraicGeometry
 
 end
+end Stacks

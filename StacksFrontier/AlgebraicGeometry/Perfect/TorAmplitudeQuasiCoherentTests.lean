@@ -79,7 +79,7 @@ make `j_*` along `j : U → X` preserve quasi-coherence (Stacks 01LC) and hence
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.TorAmplitude
 

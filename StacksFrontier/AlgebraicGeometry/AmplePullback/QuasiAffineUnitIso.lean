@@ -104,7 +104,7 @@ criterion are all absent from this repository, so no part of the converse is rea
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v u w
 
@@ -132,8 +132,8 @@ The library's form of Tag 0891, `Stacks.RelativeAmple.isRelativelyAmple_unitModu
 `AlgebraicGeometry.isQuasiAffineHom_iff` is what identifies that quantifier with the class. -/
 theorem isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) (L : X.Modules)
     [IsInvertibleModule X L] (e : L ≅ unitModule X) :
-    IsRelativelyAmple f L ↔ IsQuasiAffineHom f := by
-  rw [isQuasiAffineHom_iff]
+    IsRelativelyAmple f L ↔ AlgebraicGeometry.IsQuasiAffineHom f := by
+  rw [AlgebraicGeometry.isQuasiAffineHom_iff]
   have key (V : S.Opens) (hV : IsAffineOpen V) := isQuasiAffine_iff_isAmple_of_iso_unitModule _ _
     (modulePullbackIsoUnitModule (f ⁻¹ᵁ V).ι L e)
   exact ⟨fun h V hV => (key V hV).mpr (h.2 V hV), fun h =>
@@ -141,7 +141,7 @@ theorem isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) (
 
 /-- A unit-isomorphic invertible module on the source of a quasi-affine morphism is relatively
 ample. -/
-theorem isRelativelyAmple_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) [IsQuasiAffineHom f]
+theorem isRelativelyAmple_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) [AlgebraicGeometry.IsQuasiAffineHom f]
     (L : X.Modules) [IsInvertibleModule X L] (e : L ≅ unitModule X) :
     IsRelativelyAmple f L :=
   (isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule f L e).mpr inferInstance
@@ -150,7 +150,7 @@ theorem isRelativelyAmple_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) [I
 
 /-- A unit-isomorphic invertible module on the source of a quasi-affine morphism into a scheme with
 an ample unit-isomorphic invertible module is ample. -/
-private theorem isAmple_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) [IsQuasiAffineHom f]
+private theorem isAmple_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S) [AlgebraicGeometry.IsQuasiAffineHom f]
     (M : S.Modules) [IsInvertibleModule S M] (eM : M ≅ unitModule S) (hM : IsAmple S M)
     (N : X.Modules) [IsInvertibleModule X N] (eN : N ≅ unitModule X) : IsAmple X N := by
   have hS : S.IsQuasiAffine := (isQuasiAffine_iff_isAmple_of_iso_unitModule S M eM).mpr hM
@@ -165,14 +165,14 @@ quasi-affine scheme has quasi-affine source
 (`Stacks.QuasiAffineSource.isQuasiAffine_of_isQuasiAffineHom`); and the pullback is again
 unit-isomorphic, so Tag 01QE reads back. -/
 theorem isAmple_modulePullback_of_isQuasiAffineHom_of_iso_unitModule (f : X ⟶ S)
-    [IsQuasiAffineHom f] (M : S.Modules) [IsInvertibleModule S M] (e : M ≅ unitModule S)
+    [AlgebraicGeometry.IsQuasiAffineHom f] (M : S.Modules) [IsInvertibleModule S M] (e : M ≅ unitModule S)
     (hM : IsAmple S M) :
     IsAmple X ((modulePullback f.toLRSHom.toShHom).obj M) := by
   exact isAmple_of_isQuasiAffineHom_of_iso_unitModule f M e hM _ (modulePullbackIsoUnitModule f M e)
 
 /-- **Stacks Tag 0892 part (2) for the structure sheaf.** The pullback of `𝒪_S` along a
 quasi-affine morphism is ample as soon as `𝒪_S` is. -/
-theorem isAmple_modulePullback_unitModule_of_isQuasiAffineHom (f : X ⟶ S) [IsQuasiAffineHom f]
+theorem isAmple_modulePullback_unitModule_of_isQuasiAffineHom (f : X ⟶ S) [AlgebraicGeometry.IsQuasiAffineHom f]
     (hS : IsAmple S (unitModule S)) :
     IsAmple X ((modulePullback f.toLRSHom.toShHom).obj (unitModule S)) :=
   isAmple_modulePullback_of_isQuasiAffineHom_of_iso_unitModule f _ (Iso.refl _) hS
@@ -270,7 +270,7 @@ theorem isAmple_tensorPullbackPow_of_iso_unitModule (hL : IsRelativelyAmple f L)
     (hM : IsAmple S M) (a : ℤ) :
     letI := isInvertibleModule_tensorPullbackPow f L M eL eM a
     IsAmple X (tensorPullbackPow f L M a) := by
-  have hf : IsQuasiAffineHom f :=
+  have hf : AlgebraicGeometry.IsQuasiAffineHom f :=
     (isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule f L eL).mp hL
   have := isInvertibleModule_tensorPullbackPow f L M eL eM a
   exact isAmple_of_isQuasiAffineHom_of_iso_unitModule f M eM hM _

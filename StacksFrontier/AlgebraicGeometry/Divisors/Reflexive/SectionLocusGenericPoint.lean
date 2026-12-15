@@ -52,27 +52,29 @@ linear over the local ring.
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The structure sheaf of `X` as a module over itself, at the spelling in which it is the
 source of the morphism `𝒪_X ⟶ ℱ` attached to a section of `ℱ`.  This is `unitModule X` of
 `StacksFrontier/AlgebraicGeometry/ReflexiveHull/StructureSheaf.lean` with `X.ringCatSheaf` in place
 of the definitionally equal `structureSheaf X.sheaf`; the two spellings have syntactically
 different types, so rewriting needs this one. -/
-private abbrev unitMod (X : Scheme.{u}) : X.Modules := SheafOfModules.unit X.ringCatSheaf
+private abbrev unitMod (X : AlgebraicGeometry.Scheme.{u}) : X.Modules := SheafOfModules.unit X.ringCatSheaf
 
 /-- The germ at `x` of the unit section of the structure sheaf viewed as a module over itself. -/
-private def unitGerm (X : Scheme.{u}) (x : X) : (unitMod X).presheaf.stalk x :=
+private def unitGerm (X : AlgebraicGeometry.Scheme.{u}) (x : X) : (unitMod X).presheaf.stalk x :=
   (unitMod X).presheaf.germ ⊤ x trivial (1 : Γ(X, (⊤ : X.Opens)))
 
 /-- Every germ of `𝒪_X` as a module over itself is a multiple of the germ of the unit section:
@@ -102,7 +104,7 @@ private theorem stalkMapOfHom_unitGerm (F : X.Modules) (s : F.sections) (x : X) 
   have hg : stalkMapOfHom (F.unitHomEquiv.symm s) x
       ((unitMod X).presheaf.germ ⊤ x trivial (1 : Γ(X, (⊤ : X.Opens)))) =
       F.presheaf.germ ⊤ x trivial
-        (Scheme.Modules.Hom.app (F.unitHomEquiv.symm s) ⊤ (1 : Γ(X, (⊤ : X.Opens)))) :=
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (F.unitHomEquiv.symm s) ⊤ (1 : Γ(X, (⊤ : X.Opens)))) :=
     stalkMapOfHom_germ (F.unitHomEquiv.symm s) x ⊤ trivial (1 : Γ(X, (⊤ : X.Opens)))
   exact hg.trans (congrArg (F.presheaf.germ ⊤ x trivial) happ.symm)
 
@@ -110,14 +112,14 @@ private theorem stalkMapOfHom_unitGerm (F : X.Modules) (s : F.sections) (x : X) 
 locally Noetherian scheme trivializes it at the generic point.**  This supplies, from the two
 hypotheses of [Stacks, Tag 0EBP] that the codimension argument never otherwise uses, the fact
 that the complement of the locus of [Stacks, Tag 0EBN] misses the generic point. -/
-theorem mem_sectionIsomorphismLocus_genericPoint [IsIntegral X] [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem mem_sectionIsomorphismLocus_genericPoint [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1) (s : F.sections)
     (hs : s.eval (op (⊤ : X.Opens)) ≠ 0) :
     genericPoint X ∈ sectionIsomorphismLocus F s := by
   let _ : Field (X.presheaf.stalk (genericPoint X)) :=
     inferInstanceAs (Field X.functionField)
-  have _ : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have _ : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hinj := injective_generic_germ_of_isTorsionFree F (isTorsionFree_of_isReflexive F hF)
     (U := ⊤) (Opens.mem_top (genericPoint X))
@@ -153,3 +155,4 @@ theorem mem_sectionIsomorphismLocus_genericPoint [IsIntegral X] [IsLocallyNoethe
 end AlgebraicGeometry
 
 end
+end Stacks

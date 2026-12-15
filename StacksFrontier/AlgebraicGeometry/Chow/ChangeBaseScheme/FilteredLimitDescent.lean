@@ -152,7 +152,7 @@ def isLimitStageSchemeConeOverX : IsLimit s.stageSchemeConeOverX :=
 symmetry of the fibre product followed by base change along the identification of the vertex of
 the limit cone with `S'`. -/
 def stageLimitSchemeIso :
-    s.stageSchemeConeOverX.pt ≅ pullback s.X.hom s.limitBaseChange.g :=
+    s.stageSchemeConeOverX.pt ≅ Limits.pullback s.X.hom s.limitBaseChange.g :=
   pullbackSymmetry (s.limitIdentification.hom ≫ s.limitBaseChange.g) s.X.hom ≪≫
     asIso (pullback.map s.X.hom (s.limitIdentification.hom ≫ s.limitBaseChange.g) s.X.hom
       s.limitBaseChange.g (𝟙 _) s.limitIdentification.hom (𝟙 _)
@@ -162,7 +162,7 @@ def stageLimitSchemeIso :
 /-- The inverse system `i ↦ S_i ×_S X` of base changes of `X`, with `X'` as the vertex of the
 cone. -/
 @[reducible] def stageSchemeCone : Cone s.stageSchemeDiagram where
-  pt := pullback s.X.hom s.limitBaseChange.g
+  pt := Limits.pullback s.X.hom s.limitBaseChange.g
   π.app i := s.stageLimitSchemeIso.inv ≫ s.stageSchemeConeOverX.π.app i
   π.naturality _ _ f := by simp [s.stageSchemeConeOverX.w f]
 
@@ -174,7 +174,7 @@ def isLimit_stageSchemeCone : IsLimit s.stageSchemeCone :=
 /-- The object of the inverse system at a stage is the base change `X_i`, up to the symmetry of
 the fibre product. -/
 def stageSchemeObjectIso (i : I) :
-    s.stageSchemeDiagram.obj i ≅ pullback s.X.hom (s.stageToBase i) :=
+    s.stageSchemeDiagram.obj i ≅ Limits.pullback s.X.hom (s.stageToBase i) :=
   pullbackSymmetry (s.stageToBase i) s.X.hom
 
 /-- The inverse of `Stacks.Chow.FilteredBaseChangeSystem.stageLimitSchemeIso` followed by the
@@ -298,9 +298,9 @@ theorem stageProjection_comp_stageSchemeObjectIso_inv (i : I) :
 /-! ### Descent of a closed subscheme -/
 
 /-- A closed subscheme of `X'` descends to a closed subscheme of `X_i` at a finite stage. -/
-theorem exists_closedImmersion_model (Z' : Over (pullback s.X.hom s.limitBaseChange.g))
+theorem exists_closedImmersion_model (Z' : Over (Limits.pullback s.X.hom s.limitBaseChange.g))
     [IsClosedImmersion Z'.hom] :
-    ∃ (i : I) (Zᵢ : Over (pullback s.X.hom (s.stageToBase i))), IsClosedImmersion Zᵢ.hom ∧
+    ∃ (i : I) (Zᵢ : Over (Limits.pullback s.X.hom (s.stageToBase i))), IsClosedImmersion Zᵢ.hom ∧
       Nonempty (Z' ≅ (Over.pullback (s.stageProjection i)).obj Zᵢ) := by
   let _ {i j : I} (f : i ⟶ j) : IsAffineHom (s.stageSchemeDiagram.map f) :=
     s.stageSchemeTransition_isAffineHom f
@@ -325,10 +325,10 @@ finite stage: a closed model exists by
 `Stacks.Chow.FilteredBaseChangeSystem.exists_closedImmersion_model`, and replacing it by the
 scheme-theoretic image of `Z' ⟶ X_i` makes it integral without changing its base change. -/
 theorem exists_integral_closedImmersion_model
-    (Z' : Over (pullback s.X.hom s.limitBaseChange.g))
-    [IsClosedImmersion Z'.hom] [IsIntegral Z'.left] :
-    ∃ (i : I) (Zᵢ : Over (pullback s.X.hom (s.stageToBase i))) (_ : IsClosedImmersion Zᵢ.hom),
-      IsIntegral Zᵢ.left ∧ Nonempty (Z' ≅ (Over.pullback (s.stageProjection i)).obj Zᵢ) := by
+    (Z' : Over (Limits.pullback s.X.hom s.limitBaseChange.g))
+    [IsClosedImmersion Z'.hom] [AlgebraicGeometry.IsIntegral Z'.left] :
+    ∃ (i : I) (Zᵢ : Over (Limits.pullback s.X.hom (s.stageToBase i))) (_ : IsClosedImmersion Zᵢ.hom),
+      AlgebraicGeometry.IsIntegral Zᵢ.left ∧ Nonempty (Z' ≅ (Over.pullback (s.stageProjection i)).obj Zᵢ) := by
   obtain ⟨i, W, hclosed, ⟨e⟩⟩ := s.exists_closedImmersion_model Z'
   have : IsClosedImmersion W.hom := hclosed
   have := s.isAffineHom_stageProjection i
@@ -342,9 +342,9 @@ theorem exists_integral_closedImmersion_model
 /-- The delta-dimension of an integral scheme over the base is unchanged by composing its
 structure morphism with an isomorphism. -/
 private theorem schemeDeltaDimension_comp_iso (C : ChowSituation.{u}) {X Y : Scheme.{u}}
-    [IsIntegral X] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (e : X ≅ Y) :
+    [AlgebraicGeometry.IsIntegral X] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (e : X ≅ Y) :
     schemeDeltaDimension C (e.hom ≫ g) = schemeDeltaDimension C g := by
-  have : IsIntegral Y := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsIntegral Y := IsIntegral.of_isIso e.hom
   rw [schemeDeltaDimension_eq_genericPoint, schemeDeltaDimension_eq_genericPoint]
   exact congrArg (fun d : ℤ => (d : EInt))
     ((relativeDimension_comp_closedImmersion C.dimensionFunction e.hom g (genericPoint X)).trans
@@ -353,10 +353,10 @@ private theorem schemeDeltaDimension_comp_iso (C : ChowSituation.{u}) {X Y : Sch
 /-- A closed subscheme of `X'` which is the base change of a closed subscheme `Z_i ⊆ X_i` is the
 base change of `Z_i` along the projection `S' ⟶ S_i`. -/
 private theorem integralModel_baseChangeIso (i : I)
-    (Zᵢ : Over (pullback s.X.hom (s.stageToBase i)))
-    (Z' : Over (pullback s.X.hom s.limitBaseChange.g))
+    (Zᵢ : Over (Limits.pullback s.X.hom (s.stageToBase i)))
+    (Z' : Over (Limits.pullback s.X.hom s.limitBaseChange.g))
     (e : Z' ≅ (Over.pullback (s.stageProjection i)).obj Zᵢ) :
-    ∃ a : Z'.left ≅ pullback (Zᵢ.hom ≫ pullback.snd s.X.hom (s.stageToBase i))
+    ∃ a : Z'.left ≅ Limits.pullback (Zᵢ.hom ≫ pullback.snd s.X.hom (s.stageToBase i))
         (s.limitProjection i),
       a.hom ≫ pullback.snd (Zᵢ.hom ≫ pullback.snd s.X.hom (s.stageToBase i))
           (s.limitProjection i) =
@@ -365,7 +365,7 @@ private theorem integralModel_baseChangeIso (i : I)
   have hsq1 : IsPullback (e.hom.left ≫ pullback.fst Zᵢ.hom (s.stageProjection i)) Z'.hom
       Zᵢ.hom (s.stageProjection i) := by
     refine IsPullback.of_iso_pullback ⟨?_⟩
-      ((Over.forget (pullback s.X.hom s.limitBaseChange.g)).mapIso e) rfl heSnd
+      ((Over.forget (Limits.pullback s.X.hom s.limitBaseChange.g)).mapIso e) rfl heSnd
     rw [Category.assoc, pullback.condition, ← Category.assoc, heSnd]
   have h := hsq1.paste_vert (s.isPullback_stageProjection i)
   exact ⟨h.isoPullback, h.isoPullback_hom_snd⟩
@@ -374,13 +374,13 @@ private theorem integralModel_baseChangeIso (i : I)
 subscheme of `X'` of delta-dimension `m` is the base change of an integral closed subscheme of
 `X_i` of delta-dimension `m`, for some finite stage `i`. -/
 theorem exists_integral_closedSubscheme_model
-    (Z' : Over (pullback s.X.hom s.limitBaseChange.g))
-    [IsClosedImmersion Z'.hom] [IsIntegral Z'.left] (m : ℤ)
+    (Z' : Over (Limits.pullback s.X.hom s.limitBaseChange.g))
+    [IsClosedImmersion Z'.hom] [AlgebraicGeometry.IsIntegral Z'.left] (m : ℤ)
     (hm : schemeDeltaDimension s.limitBaseChange.baseChange
       (Z'.hom ≫ pullback.snd s.X.hom s.limitBaseChange.g) = (m : EInt)) :
-    ∃ (i : I) (Zᵢ : Over (pullback s.X.hom (s.stageToBase i)))
+    ∃ (i : I) (Zᵢ : Over (Limits.pullback s.X.hom (s.stageToBase i)))
       (hclosed : IsClosedImmersion Zᵢ.hom),
-      IsIntegral Zᵢ.left ∧
+      AlgebraicGeometry.IsIntegral Zᵢ.left ∧
       @schemeDeltaDimension (s.stageSituation i) Zᵢ.left
         (Zᵢ.hom ≫ pullback.snd s.X.hom (s.stageToBase i))
         (by
@@ -399,23 +399,23 @@ theorem exists_integral_closedSubscheme_model
     schemeDeltaDimension_eq_genericPoint (s.stageSituation i) f
   obtain ⟨e⟩ := hmodel
   obtain ⟨a, ha⟩ := s.integralModel_baseChangeIso i Zᵢ Z' e
-  have : IsIntegral (pullback f p : Scheme.{u}) := IsIntegral.of_isIso a.hom
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback f p : Scheme.{u}) := IsIntegral.of_isIso a.hom
   have hlft : LocallyOfFiniteType (pullback.snd f p) :=
     AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f p) hft
-  let W : irreducibleComponents (pullback f p : Scheme.{u}) :=
+  let W : irreducibleComponents (Limits.pullback f p : Scheme.{u}) :=
     ⟨Set.univ, by simp [irreducibleComponents_eq_singleton]⟩
-  let _ : Subsingleton (irreducibleComponents (pullback f p : Scheme.{u})) := by
+  let _ : Subsingleton (irreducibleComponents (Limits.pullback f p : Scheme.{u})) := by
     rw [irreducibleComponents_eq_singleton]
     infer_instance
   have hdim := @deltaDimension_component_baseChange (s.stageToLimitBaseChange i) Zᵢ.left f hft
     hintegral k hk W
   have hdim₀ : deltaDimension s.limitBaseChange.baseChange (pullback.snd f p)
       ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
-        (W : Set (pullback f p : Scheme.{u})) W.property⟩ = k := by
+        (W : Set (Limits.pullback f p : Scheme.{u})) W.property⟩ = k := by
     change deltaDimension s.limitBaseChange.baseChange (pullback.snd f p)
       ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
-        (W : Set (pullback f p : Scheme.{u})) W.property⟩ = k + 0 at hdim
+        (W : Set (Limits.pullback f p : Scheme.{u})) W.property⟩ = k + 0 at hdim
     simpa only [add_zero] using hdim
   have hdim' : schemeDeltaDimension s.limitBaseChange.baseChange (pullback.snd f p) =
       (k : EInt) := by

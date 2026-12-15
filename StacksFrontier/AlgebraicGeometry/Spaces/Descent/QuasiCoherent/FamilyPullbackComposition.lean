@@ -56,15 +56,17 @@ and never in the arguments of `CategoryTheory.CategoryStruct.comp`, which is a p
 * [Stacks Project, Tag 00VT](https://stacks.math.columbia.edu/tag/00VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v' v''
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A pairwise isomorphism read on a test space depends on the morphism to the pairwise fibre
 product only through its two composites.**  Replacing that morphism by an equal one leaves the
@@ -127,7 +129,7 @@ variable {U V W : AlgebraicSpaces B S hS} {𝒰 : PreZeroHypercover.{v} U}
 
 /-- The first projection of the composite of the two induced morphisms of pairwise fibre
 products is the first projection of the source followed by the `h₀` of the composite. -/
-theorem familyPairMap_comp_fst (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h) (hk : g ≫ h = k)
+theorem familyPairMap_comp_fst (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h)) (hk : g ≫ h = k)
     (i j : 𝒰.I₀) :
     (familyPairMap B S hS Φ Φ i j ≫
           familyPairMap B S hS Ψ Ψ (Φ.s₀ i) (Φ.s₀ j)) ≫
@@ -139,7 +141,7 @@ theorem familyPairMap_comp_fst (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver �
 
 /-- The second projection of the composite of the two induced morphisms of pairwise fibre
 products is the second projection of the source followed by the `h₀` of the composite. -/
-theorem familyPairMap_comp_snd (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h) (hk : g ≫ h = k)
+theorem familyPairMap_comp_snd (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h)) (hk : g ≫ h = k)
     (i j : 𝒰.I₀) :
     (familyPairMap B S hS Φ Φ i j ≫
           familyPairMap B S hS Ψ Ψ (Φ.s₀ i) (Φ.s₀ j)) ≫
@@ -152,7 +154,7 @@ theorem familyPairMap_comp_snd (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver �
 /-- **The induced morphisms of pairwise fibre products compose.**  The morphism of pairwise fibre
 products induced by a composite of morphisms of families is the composite of the two induced
 morphisms, both being determined by their two projections. -/
-theorem familyPairMap_comp (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h) (hk : g ≫ h = k)
+theorem familyPairMap_comp (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h)) (hk : g ≫ h = k)
     (i j : 𝒰.I₀) :
     familyPairMap B S hS (Φ.comp Ψ hk) (Φ.comp Ψ hk) i j =
       familyPairMap B S hS Φ Φ i j ≫
@@ -168,7 +170,7 @@ theorem familyPairMap_comp (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h)
 pullback along `Φ` of the pullback along `Ψ` is the iterated inverse image along `Φ.h₀ i` and
 `Ψ.h₀ (Φ.s₀ i)`, and the `i`-th component of the pullback along the composite is the inverse
 image along the composite of those two morphisms. -/
-def pullbackDatumCompComparison (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h) (hk : g ≫ h = k)
+def pullbackDatumCompComparison (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h)) (hk : g ≫ h = k)
     (D : DescentDatum B S hS 𝒲.X 𝒲.f) (i : 𝒰.I₀) :
     (modulePullback B S hS (Φ.h₀ i)).obj
         ((modulePullback B S hS (Ψ.h₀ (Φ.s₀ i))).obj (D.F (Ψ.s₀ (Φ.s₀ i)))) ≅
@@ -178,7 +180,7 @@ def pullbackDatumCompComparison (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver �
 
 /-- The comparison of the component modules, written through the comparison of iterated inverse
 images of Stacks 03LU. -/
-theorem pullbackDatumCompComparison_eq (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h)
+theorem pullbackDatumCompComparison_eq (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h))
     (hk : g ≫ h = k) (D : DescentDatum B S hS 𝒲.X 𝒲.f) (i : 𝒰.I₀) :
     pullbackDatumCompComparison B S hS Φ Ψ hk D i =
       (modulePullbackCompIso B S hS (Φ.h₀ i) (Ψ.h₀ (Φ.s₀ i))).app
@@ -188,7 +190,7 @@ theorem pullbackDatumCompComparison_eq (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.Hom
 /-- **The comparison of the component modules of the two pullbacks commutes with the pairwise
 isomorphisms of Stacks 04W3.**  Stated as an equality of isomorphisms, which is the form
 `AlgebraicGeometry.Space.QuasiCoherentDescent.DescentDatum.isoMkOfTransitionEq` consumes. -/
-theorem pullbackDatumCompComparison_transition (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h)
+theorem pullbackDatumCompComparison_transition (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h))
     (hk : g ≫ h = k) (D : DescentDatum B S hS 𝒲.X 𝒲.f) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
           (pullbackDatumCompComparison B S hS Φ Ψ hk D i) ≪≫
@@ -249,7 +251,7 @@ is the composite of the two pullbacks.**  This is the pseudofunctoriality in the
 families of the pullback of Stacks 04W4, and it carries no hypothesis: the associativity
 coherence of the comparison of inverse images of Stacks 03LU that the compatibility rests on is
 `AlgebraicGeometry.Space.modulePullbackCompIsoAssoc`. -/
-def pullbackDatumCompIso (Φ : 𝒰.HomOver 𝒱 g) (Ψ : 𝒱.HomOver 𝒲 h) (hk : g ≫ h = k)
+def pullbackDatumCompIso (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒲 h)) (hk : g ≫ h = k)
     (D : DescentDatum B S hS 𝒲.X 𝒲.f) :
     pullbackDatum B S hS Φ (pullbackDatum B S hS Ψ D) ≅
       pullbackDatum B S hS (Φ.comp Ψ hk) D :=
@@ -265,3 +267,4 @@ end FamilyComp
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

@@ -50,23 +50,25 @@ they are proportional, i.e. when `u v' = u' v`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R B : Type u} [CommRing R] [CommRing B] (f : R →+* B)
 
 /-! ### Points of the charts -/
 
 /-- The point `x = t` of the first chart of `ℙ¹_R`. -/
-abbrev projectiveLineXPoint (t : B) : Spec (.of B) ⟶ projectiveLine R :=
-  Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ projectiveLineXChart R
+abbrev projectiveLineXPoint (t : B) : AlgebraicGeometry.Spec (.of B) ⟶ projectiveLine R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ projectiveLineXChart R
 
 /-- The point `y = t` of the second chart of `ℙ¹_R`. -/
-abbrev projectiveLineYPoint (t : B) : Spec (.of B) ⟶ projectiveLine R :=
-  Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ projectiveLineYChart R
+abbrev projectiveLineYPoint (t : B) : AlgebraicGeometry.Spec (.of B) ⟶ projectiveLine R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ projectiveLineYChart R
 
 /-- Composing evaluation at `t` with a ring map `φ` is evaluation at `φ t`. -/
 theorem eval₂RingHom_comp {C : Type u} [CommRing C] (φ : B →+* C) (t : B) :
@@ -76,14 +78,14 @@ theorem eval₂RingHom_comp {C : Type u} [CommRing C] (φ : B →+* C) (t : B) :
 /-- The point `x = t` pulled back along `Spec C ⟶ Spec B` is the point `x = φ t`. -/
 @[reassoc]
 theorem Spec_map_comp_projectiveLineXPoint {C : Type u} [CommRing C] (φ : B →+* C) (t : B) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineXPoint f t =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineXPoint f t =
       projectiveLineXPoint (φ.comp f) (φ t) := by
   rw [← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom, eval₂RingHom_comp]
 
 /-- The point `y = t` pulled back along `Spec C ⟶ Spec B` is the point `y = φ t`. -/
 @[reassoc]
 theorem Spec_map_comp_projectiveLineYPoint {C : Type u} [CommRing C] (φ : B →+* C) (t : B) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineYPoint f t =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineYPoint f t =
       projectiveLineYPoint (φ.comp f) (φ t) := by
   rw [← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom, eval₂RingHom_comp]
 
@@ -109,11 +111,11 @@ theorem projectiveLineXPoint_eq_projectiveLineYPoint {t t' : B} (h : t * t' = 1)
   exact congrArg (_ ≫ ·) (isPullback_projectiveLineCharts R).w
 
 /-- The point `x = t` of a chart `c` which is a monomorphism determines `t`. -/
-private theorem injective_Spec_map_eval₂RingHom_comp {Y : Scheme.{u}} (c : Spec (.of R[X]) ⟶ Y)
-    [Mono c] : Function.Injective fun t : B ↦ Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ c :=
+private theorem injective_Spec_map_eval₂RingHom_comp {Y : AlgebraicGeometry.Scheme.{u}} (c : AlgebraicGeometry.Spec (.of R[X]) ⟶ Y)
+    [Mono c] : Function.Injective fun t : B ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom f t)) ≫ c :=
   fun t t' h ↦ by
-  have h' := Spec.map_injective ((cancel_mono c).1 h)
-  have := congrArg (fun φ : CommRingCat.of R[X] ⟶ CommRingCat.of B ↦ φ.hom X) h'
+  have h' := AlgebraicGeometry.Spec.map_injective ((cancel_mono c).1 h)
+  have := congrArg (fun φ : CommRingCat.of R[X] ⟶ CommRingCat.of B ↦ φ.hom Polynomial.X) h'
   simpa using this
 
 /-- The point `x = t` of the first chart determines `t`. -/
@@ -138,20 +140,20 @@ theorem span_projectiveLinePairFamily {u v : B} (h : IsCoprime u v) :
     (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨false, rfl⟩))
 
 /-- The point `x = u / v` of the first chart over `D(v)`. -/
-def projectiveLineHomogeneousPointPieceX (u v : B) : Spec (.of (Localization.Away v)) ⟶
+def projectiveLineHomogeneousPointPieceX (u v : B) : AlgebraicGeometry.Spec (.of (Localization.Away v)) ⟶
     projectiveLine R :=
   projectiveLineXPoint ((algebraMap B (Localization.Away v)).comp f)
     (algebraMap B (Localization.Away v) u * IsLocalization.Away.invSelf v)
 
 /-- The point `y = v / u` of the second chart over `D(u)`. -/
-def projectiveLineHomogeneousPointPieceY (u v : B) : Spec (.of (Localization.Away u)) ⟶
+def projectiveLineHomogeneousPointPieceY (u v : B) : AlgebraicGeometry.Spec (.of (Localization.Away u)) ⟶
     projectiveLine R :=
   projectiveLineYPoint ((algebraMap B (Localization.Away u)).comp f)
     (algebraMap B (Localization.Away u) v * IsLocalization.Away.invSelf u)
 
 /-- The two local descriptions of `[u : v]`, indexed by `Bool`. -/
 def projectiveLineHomogeneousPointPiece (u v : B) :
-    (b : Bool) → Spec (.of (Localization.Away (projectiveLinePairFamily u v b))) ⟶
+    (b : Bool) → AlgebraicGeometry.Spec (.of (Localization.Away (projectiveLinePairFamily u v b))) ⟶
       projectiveLine R
   | false => projectiveLineHomogeneousPointPieceX f u v
   | true => projectiveLineHomogeneousPointPieceY f u v
@@ -166,7 +168,7 @@ with `t φ(v) = φ(u)`. -/
 theorem Spec_map_comp_projectiveLineHomogeneousPointPieceX (u v : B) {C : Type u} [CommRing C]
     (φ : Localization.Away v →+* C) (t : C)
     (ht : t * φ (algebraMap B (Localization.Away v) v) = φ (algebraMap B (Localization.Away v) u)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
       projectiveLineXPoint ((φ.comp (algebraMap B (Localization.Away v))).comp f) t := by
   rw [projectiveLineHomogeneousPointPieceX, Spec_map_comp_projectiveLineXPoint, RingHom.comp_assoc,
     map_mul, ← ht, mul_assoc, mul_comm (φ (algebraMap B _ v)), map_invSelf_mul, mul_one]
@@ -176,7 +178,7 @@ with `t φ(u) = φ(v)`. -/
 theorem Spec_map_comp_projectiveLineHomogeneousPointPieceY (u v : B) {C : Type u} [CommRing C]
     (φ : Localization.Away u →+* C) (t : C)
     (ht : t * φ (algebraMap B (Localization.Away u) u) = φ (algebraMap B (Localization.Away u) v)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceY (R := R) f u v =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceY (R := R) f u v =
       projectiveLineYPoint ((φ.comp (algebraMap B (Localization.Away u))).comp f) t := by
   rw [projectiveLineHomogeneousPointPieceY, Spec_map_comp_projectiveLineYPoint, RingHom.comp_assoc,
     map_mul, ← ht, mul_assoc, mul_comm (φ (algebraMap B _ u)), map_invSelf_mul, mul_one]
@@ -186,8 +188,8 @@ point. -/
 theorem projectiveLineHomogeneousPointPieceX_compat (u v : B) {C : Type u} [CommRing C]
     (φ ψ : Localization.Away v →+* C)
     (h : φ.comp (algebraMap B _) = ψ.comp (algebraMap B _)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
-      Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceX f u v := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceX f u v := by
   rw [IsLocalization.ringHom_ext (Submonoid.powers v) h]
 
 /-- Two ring maps `B[1/u] ⟶ C` agreeing on `B` pull the point `y = v / u` back to the same
@@ -195,8 +197,8 @@ point. -/
 theorem projectiveLineHomogeneousPointPieceY_compat (u v : B) {C : Type u} [CommRing C]
     (φ ψ : Localization.Away u →+* C)
     (h : φ.comp (algebraMap B _) = ψ.comp (algebraMap B _)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceY (R := R) f u v =
-      Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceY f u v := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceY (R := R) f u v =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceY f u v := by
   rw [IsLocalization.ringHom_ext (Submonoid.powers u) h]
 
 /-- Ring maps `B[1/v] ⟶ C` and `B[1/u] ⟶ C` agreeing on `B` pull the points `x = u / v` and
@@ -204,8 +206,8 @@ theorem projectiveLineHomogeneousPointPieceY_compat (u v : B) {C : Type u} [Comm
 theorem projectiveLineHomogeneousPointPieceX_compat_Y (u v : B) {C : Type u} [CommRing C]
     (φ : Localization.Away v →+* C) (ψ : Localization.Away u →+* C)
     (h : φ.comp (algebraMap B _) = ψ.comp (algebraMap B _)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
-      Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceY f u v := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPointPieceX (R := R) f u v =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ projectiveLineHomogeneousPointPieceY f u v := by
   have e : ∀ b, φ (algebraMap B _ b) = ψ (algebraMap B _ b) := fun b ↦
     congrArg (fun g : B →+* C ↦ g b) h
   have hφ := map_invSelf_mul (x := v) φ
@@ -237,7 +239,7 @@ theorem awayCompatible_projectiveLineHomogeneousPointPiece (u v : B) :
 /-- **The point `[u : v]` of `ℙ¹_R` defined by a unimodular pair `(u, v)` of elements of an
 `R`-algebra `B`**: on `D(v)` the point `x = u / v` of the first chart, on `D(u)` the point
 `y = v / u` of the second. -/
-def projectiveLineHomogeneousPoint (u v : B) (h : IsCoprime u v) : Spec (.of B) ⟶
+def projectiveLineHomogeneousPoint (u v : B) (h : IsCoprime u v) : AlgebraicGeometry.Spec (.of B) ⟶
     projectiveLine R :=
   Spec.glueAway (span_projectiveLinePairFamily h)
       (awayCompatible_projectiveLineHomogeneousPointPiece f u v)
@@ -247,7 +249,7 @@ variable {f}
 /-- **The point `[u : v]` where `v` is invertible** is the point `x = u / v` of the first chart. -/
 theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right {u v : B} (h : IsCoprime u v)
     {C : Type u} [CommRing C] (φ : B →+* C) (hv : IsUnit (φ v)) (t : C) (ht : t * φ v = φ u) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
       projectiveLineXPoint (φ.comp f) t := by
   rw [projectiveLineHomogeneousPoint, Spec.map_comp_glueAway_of_isUnit _ _ φ false hv,
     projectiveLineHomogeneousPointPiece]
@@ -258,7 +260,7 @@ theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right {u v : B} (
 chart. -/
 theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left {u v : B} (h : IsCoprime u v)
     {C : Type u} [CommRing C] (φ : B →+* C) (hu : IsUnit (φ u)) (t : C) (ht : t * φ u = φ v) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
       projectiveLineYPoint (φ.comp f) t := by
   rw [projectiveLineHomogeneousPoint, Spec.map_comp_glueAway_of_isUnit _ _ φ true hu,
     projectiveLineHomogeneousPointPiece]
@@ -267,12 +269,12 @@ theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left {u v : B} (h
 
 /-- Morphisms out of `Spec B` are determined on the two basic opens `D(u)` and `D(v)` of a
 unimodular pair. -/
-theorem hom_ext_of_isCoprime {u v : B} (h : IsCoprime u v) {Y : Scheme.{u}}
-    {g₁ g₂ : Spec (.of B) ⟶ Y}
+theorem hom_ext_of_isCoprime {u v : B} (h : IsCoprime u v) {Y : AlgebraicGeometry.Scheme.{u}}
+    {g₁ g₂ : AlgebraicGeometry.Spec (.of B) ⟶ Y}
     (hu : ∀ {C : Type u} [CommRing C] (φ : B →+* C), IsUnit (φ u) →
-      Spec.map (CommRingCat.ofHom φ) ≫ g₁ = Spec.map (CommRingCat.ofHom φ) ≫ g₂)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ g₁ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ g₂)
     (hv : ∀ {C : Type u} [CommRing C] (φ : B →+* C), IsUnit (φ v) →
-      Spec.map (CommRingCat.ofHom φ) ≫ g₁ = Spec.map (CommRingCat.ofHom φ) ≫ g₂) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ g₁ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ g₂) :
     g₁ = g₂ := by
   refine Spec.hom_ext_of_isUnit (span_projectiveLinePairFamily h) fun i ↦ ?_
   cases i
@@ -287,7 +289,7 @@ theorem mul_isUnit_unit_inv_mul {C : Type u} [CommRing C] {w : C} (hw : IsUnit w
 /-- **The point `[u : v]` where `v` is invertible**, with the coordinate `φ u / φ v`. -/
 private theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right_unit {u v : B}
     (h : IsCoprime u v) {C : Type u} [CommRing C] (φ : B →+* C) (hv : IsUnit (φ v)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
       projectiveLineXPoint (φ.comp f) (φ u * ↑(IsUnit.unit hv)⁻¹) :=
   Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right h φ hv _
     (mul_isUnit_unit_inv_mul _ _)
@@ -295,7 +297,7 @@ private theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right_uni
 /-- **The point `[u : v]` where `u` is invertible**, with the coordinate `φ v / φ u`. -/
 private theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left_unit {u v : B}
     (h : IsCoprime u v) {C : Type u} [CommRing C] (φ : B →+* C) (hu : IsUnit (φ u)) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
       projectiveLineYPoint (φ.comp f) (φ v * ↑(IsUnit.unit hu)⁻¹) :=
   Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left h φ hu _
     (mul_isUnit_unit_inv_mul _ _)
@@ -304,7 +306,7 @@ private theorem Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left_unit
 theorem Spec_map_comp_projectiveLineHomogeneousPoint {u v : B} (h : IsCoprime u v)
     {C : Type u} [CommRing C]
     (φ : B →+* C) :
-    Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ projectiveLineHomogeneousPoint f u v h =
       projectiveLineHomogeneousPoint (φ.comp f) (φ u) (φ v) (h.map φ) := by
   refine hom_ext_of_isCoprime (h.map φ) (fun ψ hu ↦ ?_) (fun ψ hv ↦ ?_)
   · rw [← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom,
@@ -358,9 +360,9 @@ theorem projectiveLineHomogeneousPoint_eq_of_mul_eq_mul {u v u' v' : B} (h : IsC
   exact this.symm
 
 /-- Evaluation at `0` is the origin of the affine line composed with `Spec B ⟶ Spec R`. -/
-private theorem Spec_map_eval₂RingHom_zero (c : Spec (.of R[X]) ⟶ projectiveLine R) :
-    Spec.map (CommRingCat.ofHom (eval₂RingHom f (0 : B))) ≫ c =
-      Spec.map (CommRingCat.ofHom f) ≫ affineLineOriginHom R ≫ c := by
+private theorem Spec_map_eval₂RingHom_zero (c : AlgebraicGeometry.Spec (.of R[X]) ⟶ projectiveLine R) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom f (0 : B))) ≫ c =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ affineLineOriginHom R ≫ c := by
   rw [affineLineOriginHom, ← Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom]
   congr 3
   exact Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
@@ -369,26 +371,26 @@ private theorem Spec_map_eval₂RingHom_zero (c : Spec (.of R[X]) ⟶ projective
 `Spec B ⟶ Spec R`. -/
 theorem projectiveLineYPoint_zero :
     projectiveLineYPoint f (0 : B) =
-      Spec.map (CommRingCat.ofHom f) ≫ projectiveLineInfinitySection R :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ projectiveLineInfinitySection R :=
   Spec_map_eval₂RingHom_zero _
 
 /-- The point `x = 0` of the first chart over `B` is the section `0` composed with
 `Spec B ⟶ Spec R`. -/
 theorem projectiveLineXPoint_zero :
     projectiveLineXPoint f (0 : B) =
-      Spec.map (CommRingCat.ofHom f) ≫ projectiveLineZeroSection R :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ projectiveLineZeroSection R :=
   Spec_map_eval₂RingHom_zero _
 
 /-- A point of a scheme `Y` over `Spec C`, with `C` nontrivial, on the origin of a chart `c`
 is not in the range of the chart, if `c` is the complement of the section `s`. -/
 private theorem false_of_comp_eq_comp {C : Type u} [CommRing C] [Nontrivial C]
-    {Z W Y P : Scheme.{u}} (g : Spec (.of C) ⟶ Z) (l : Z ⟶ W) (c : W ⟶ P) (a : Spec (.of C) ⟶ Y)
+    {Z W Y P : AlgebraicGeometry.Scheme.{u}} (g : AlgebraicGeometry.Spec (.of C) ⟶ Z) (l : Z ⟶ W) (c : W ⟶ P) (a : AlgebraicGeometry.Spec (.of C) ⟶ Y)
     (s : Y ⟶ P) (hc : Set.range c.base = (Set.range s.base)ᶜ) (e : g ≫ l ≫ c = a ≫ s) : False := by
-  obtain ⟨p⟩ : Nonempty (Spec (CommRingCat.of C)) := inferInstance
+  obtain ⟨p⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of C)) := inferInstance
   have h1 : (g ≫ l ≫ c).base p ∈ Set.range c.base :=
-    ⟨(g ≫ l).base p, by rw [← Scheme.Hom.comp_apply, Category.assoc]⟩
+    ⟨(g ≫ l).base p, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc]⟩
   rw [e, hc] at h1
-  exact h1 ⟨_, (Scheme.Hom.comp_apply _ _ p).symm⟩
+  exact h1 ⟨_, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ p).symm⟩
 
 /-- A non-unit `x` of a unimodular pair `(x, y)` vanishes in a nontrivial ring where `y` is a
 unit. -/
@@ -410,7 +412,7 @@ private theorem exists_hom_isUnit_of_not_isUnit {x y : B} (h : IsCoprime x y) (h
 
 /-- **If a point `[u : v]` lands in the first chart, then `v` is a unit.** -/
 theorem isUnit_of_projectiveLineHomogeneousPoint_eq {u v : B} (h : IsCoprime u v)
-    (l : Spec (.of B) ⟶ Spec (.of R[X]))
+    (l : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of R[X]))
     (hl : projectiveLineHomogeneousPoint f u v h = l ≫ projectiveLineXChart R) : IsUnit v := by
   by_contra hv
   obtain ⟨C, _, _, π, hπv, hπu⟩ := exists_hom_isUnit_of_not_isUnit h.symm hv
@@ -421,7 +423,7 @@ theorem isUnit_of_projectiveLineHomogeneousPoint_eq {u v : B} (h : IsCoprime u v
 
 /-- **If a point `[u : v]` lands in the second chart, then `u` is a unit.** -/
 theorem isUnit_of_projectiveLineHomogeneousPoint_eq_YChart {u v : B} (h : IsCoprime u v)
-    (l : Spec (.of B) ⟶ Spec (.of R[X]))
+    (l : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of R[X]))
     (hl : projectiveLineHomogeneousPoint f u v h = l ≫ projectiveLineYChart R) : IsUnit u := by
   by_contra hu
   obtain ⟨C, _, _, π, hπu, hπv⟩ := exists_hom_isUnit_of_not_isUnit h hu
@@ -483,8 +485,8 @@ theorem projectiveLineHomogeneousPoint_eq_iff {u v u' v' : B} (h : IsCoprime u v
 /-- **The point `[u : v]` lies over `Spec B ⟶ Spec R`.** -/
 @[reassoc (attr := simp)]
 theorem projectiveLineHomogeneousPoint_comp_structureMorphism {u v : B} (h : IsCoprime u v) :
-    projectiveLineHomogeneousPoint f u v h ≫ (projectiveLine R ↘ Spec (.of R)) =
-      Spec.map (CommRingCat.ofHom f) := by
+    projectiveLineHomogeneousPoint f u v h ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) := by
   refine hom_ext_of_isCoprime h (fun φ hu ↦ ?_) (fun φ hv ↦ ?_)
   · rw [← Category.assoc,
       Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left_unit h φ hu, Category.assoc,
@@ -532,31 +534,31 @@ theorem projectiveLineHomogeneousPoint_comp_projectiveLineMap {R' : Type u} [Com
 variable (R)
 
 /-- Precomposition with `Spec` of the identity ring map is the identity. -/
-theorem Spec_map_id_comp {Y : Scheme.{u}} (g : Spec (.of B) ⟶ Y) :
-    Spec.map (CommRingCat.ofHom (RingHom.id B)) ≫ g = g := by
-  rw [CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
+theorem Spec_map_id_comp {Y : AlgebraicGeometry.Scheme.{u}} (g : AlgebraicGeometry.Spec (.of B) ⟶ Y) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id B)) ≫ g = g := by
+  rw [CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- Evaluating `R[X]` at `X` along `C` is the identity. -/
 private theorem eval₂RingHom_comp_id_C_X :
-    eval₂RingHom ((RingHom.id R[X]).comp C) X = RingHom.id R[X] :=
+    eval₂RingHom ((RingHom.id R[X]).comp C) Polynomial.X = RingHom.id R[X] :=
   Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
 
 /-- **The first chart is the point `[x : 1]`.** -/
 theorem projectiveLineHomogeneousPoint_X_one :
-    projectiveLineHomogeneousPoint (C : R →+* R[X]) X 1 isCoprime_one_right =
+    projectiveLineHomogeneousPoint (C : R →+* R[X]) Polynomial.X 1 isCoprime_one_right =
         projectiveLineXChart R := by
   rw [← Spec_map_id_comp (projectiveLineHomogeneousPoint _ _ _ _),
-    Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right (u := (X : R[X])) (v := 1) _
-      (RingHom.id _) isUnit_one X (by simp), projectiveLineXPoint]
+    Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_right (u := (Polynomial.X : R[X])) (v := 1) _
+      (RingHom.id _) isUnit_one Polynomial.X (by simp), projectiveLineXPoint]
   rw [eval₂RingHom_comp_id_C_X, Spec_map_id_comp]
 
 /-- **The second chart is the point `[1 : y]`.** -/
 theorem projectiveLineHomogeneousPoint_one_X :
-    projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 X isCoprime_one_left =
+    projectiveLineHomogeneousPoint (C : R →+* R[X]) 1 Polynomial.X isCoprime_one_left =
         projectiveLineYChart R := by
   rw [← Spec_map_id_comp (projectiveLineHomogeneousPoint _ _ _ _),
-    Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left (u := 1) (v := (X : R[X])) _
-      (RingHom.id _) isUnit_one X (by simp), projectiveLineYPoint]
+    Spec_map_comp_projectiveLineHomogeneousPoint_of_isUnit_left (u := 1) (v := (Polynomial.X : R[X])) _
+      (RingHom.id _) isUnit_one Polynomial.X (by simp), projectiveLineYPoint]
   rw [eval₂RingHom_comp_id_C_X, Spec_map_id_comp]
 
 /-- **The section `∞` is the point `[1 : 0]`.** -/
@@ -580,3 +582,4 @@ theorem projectiveLineZeroSection_eq_projectiveLineHomogeneousPoint :
     projectiveLineXPoint_zero, Spec_map_id_comp]
 
 end AlgebraicGeometry
+end Stacks

@@ -48,12 +48,12 @@ public theorem smoothAt_fiberToSpecResidueField_of_smoothAt
   obtain ⟨U, hxU, hU⟩ := (InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp f x).mp h
   have hfib : Smooth ((U.ι ≫ f).fiberToSpecResidueField (f x)) :=
     inferInstanceAs (Smooth (pullback.snd (U.ι ≫ f) (S.fromSpecResidueField (f x))))
-  rw [← Scheme.Hom.fiberMapOfComp_fiberToSpecResidueField U.ι f (f x)] at hfib
-  obtain ⟨z, hz⟩ : f.asFiber x ∈ Set.range (Scheme.Hom.fiberMapOfComp U.ι f (f x)) := by
-    rwa [Scheme.Hom.range_fiberMapOfComp, Set.mem_preimage, f.fiberι_asFiber x,
+  rw [← AlgebraicGeometry.Scheme.Hom.fiberMapOfComp_fiberToSpecResidueField U.ι f (f x)] at hfib
+  obtain ⟨z, hz⟩ : f.asFiber x ∈ Set.range (AlgebraicGeometry.Scheme.Hom.fiberMapOfComp U.ι f (f x)) := by
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberMapOfComp, Set.mem_preimage, f.fiberι_asFiber x,
       Scheme.Opens.range_ι]
   rw [← hz]
-  exact InfinitesimalLifting.smoothAt_of_smooth_comp (Scheme.Hom.fiberMapOfComp U.ι f (f x))
+  exact InfinitesimalLifting.smoothAt_of_smooth_comp (AlgebraicGeometry.Scheme.Hom.fiberMapOfComp U.ι f (f x))
     (f.fiberToSpecResidueField (f x)) hfib z
 
 /-- Condition (1) of Tag 01V9 implies condition (2): a morphism smooth at a point has flat

@@ -70,9 +70,10 @@ spaces, where no transport is needed.
 * [Stacks Project, Tag 08UP](https://stacks.math.columbia.edu/tag/08UP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial TensorProduct
+open _root_.CategoryTheory Opposite Simplicial TensorProduct
 
 universe u v
 
@@ -121,6 +122,7 @@ theorem Algebra.Extension.cotangentSpace_hom_ext {R S : Type*} [CommRing R] [Com
     rw [map_smul, map_smul, hx]
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -303,3 +305,4 @@ theorem naiveCotangentComparison_faceSum :
 end CommAlgCat
 
 end
+end Stacks

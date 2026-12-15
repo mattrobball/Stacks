@@ -46,6 +46,7 @@ The global bridge from pointwise unramifiedness to the morphism property
 * [Stacks Project, Tag 04FF](https://stacks.math.columbia.edu/tag/04FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -53,28 +54,29 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A chart of a flat morphism on which the sections are unramified is formally étale.** For
 `f : X ⟶ S` flat, `V` an affine open of `S` and `U` an affine open of `X` with `U ≤ f ⁻¹ᵁ V`, if
 `Γ(S, V) ⟶ Γ(X, U)` is an unramified ring map then it is formally étale. This is
 `Stacks.FormallyEtale.formallyEtale_of_flat` at one chart, the flatness coming from
 `AlgebraicGeometry.Flat.flat_appLE`. -/
-theorem formallyEtale_appLE_of_unramified {f : X ⟶ S} [Flat f] {V : S.Opens} {U : X.Opens}
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+theorem formallyEtale_appLE_of_unramified {f : X ⟶ S} [AlgebraicGeometry.Flat f] {V : S.Opens} {U : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (h : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.Unramified Γ(S, V) Γ(X, U)) :
     (f.appLE V U e).hom.FormallyEtale := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   let : Algebra.Unramified Γ(S, V) Γ(X, U) := h
-  let : Module.Flat Γ(S, V) Γ(X, U) := Flat.flat_appLE f hV hU e
+  let : Module.Flat Γ(S, V) Γ(X, U) := AlgebraicGeometry.Flat.flat_appLE f hV hU e
   exact Stacks.FormallyEtale.formallyEtale_of_flat
 
 /-- A chart of a flat morphism on which the sections are unramified is formally smooth: a formally
 étale algebra is formally smooth. -/
-theorem formallySmooth_appLE_of_unramified {f : X ⟶ S} [Flat f] {V : S.Opens} {U : X.Opens}
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+theorem formallySmooth_appLE_of_unramified {f : X ⟶ S} [AlgebraicGeometry.Flat f] {V : S.Opens} {U : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (h : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.Unramified Γ(S, V) Γ(X, U)) :
     (f.appLE V U e).hom.FormallySmooth := by
@@ -85,8 +87,8 @@ theorem formallySmooth_appLE_of_unramified {f : X ⟶ S} [Flat f] {V : S.Opens} 
 /-- **A flat unramified morphism is formally étale on charts.** Every point of the source of a
 flat unramified morphism `f : X ⟶ S` has an affine open neighbourhood `U` lying over an affine
 open `V` of `S` such that `Γ(S, V) ⟶ Γ(X, U)` is formally étale. -/
-theorem exists_formallyEtale_appLE (f : X ⟶ S) [Unramified f] [Flat f] (x : X) :
-    ∃ (U : X.Opens) (V : S.Opens) (_ : IsAffineOpen U) (_ : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+theorem exists_formallyEtale_appLE (f : X ⟶ S) [Unramified f] [AlgebraicGeometry.Flat f] (x : X) :
+    ∃ (U : X.Opens) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
       x ∈ U ∧ (f.appLE V U e).hom.FormallyEtale := by
   obtain ⟨U, hU, hx, V, hV, e, h⟩ := Unramified.unramifiedAt (f := f) x
   exact ⟨U, V, hU, hV, e, hx, formallyEtale_appLE_of_unramified hV hU e h⟩
@@ -94,8 +96,8 @@ theorem exists_formallyEtale_appLE (f : X ⟶ S) [Unramified f] [Flat f] (x : X)
 /-- **A flat unramified morphism is formally smooth on charts.** Every point of the source of a
 flat unramified morphism `f : X ⟶ S` has an affine open neighbourhood `U` lying over an affine
 open `V` of `S` such that `Γ(S, V) ⟶ Γ(X, U)` is formally smooth. -/
-theorem exists_formallySmooth_appLE (f : X ⟶ S) [Unramified f] [Flat f] (x : X) :
-    ∃ (U : X.Opens) (V : S.Opens) (_ : IsAffineOpen U) (_ : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+theorem exists_formallySmooth_appLE (f : X ⟶ S) [Unramified f] [AlgebraicGeometry.Flat f] (x : X) :
+    ∃ (U : X.Opens) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
       x ∈ U ∧ (f.appLE V U e).hom.FormallySmooth := by
   obtain ⟨U, hU, hx, V, hV, e, h⟩ := Unramified.unramifiedAt (f := f) x
   exact ⟨U, V, hU, hV, e, hx, formallySmooth_appLE_of_unramified hV hU e h⟩
@@ -103,3 +105,4 @@ theorem exists_formallySmooth_appLE (f : X ⟶ S) [Unramified f] [Flat f] (x : X
 end AlgebraicGeometry
 
 end
+end Stacks

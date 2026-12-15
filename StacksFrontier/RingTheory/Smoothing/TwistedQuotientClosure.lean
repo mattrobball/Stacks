@@ -130,7 +130,7 @@ theorem twistedQuotientSmoothFactorization : TwistedQuotientSmoothFactorization.
     intro z
     rw [halgΛ₀D', hb'cc, hsubtype_aD]
   -- `Λ₀ → D'` is essentially smooth, which is the ind-smoothness input of item (25)
-  obtain ⟨hefp, hD⟩ : (cc.comp aD).IsEssentiallySmooth := isEssentiallySmooth_comp hess hess'
+  obtain ⟨hefp, hD⟩ : (RingHom.IsEssentiallySmooth (cc.comp aD)) := isEssentiallySmooth_comp hess hess'
   obtain ⟨B₀, _, _, _, M, _, _, _⟩ := hefp
   -- the map `A → D'` of item (9), through the image of `A` in `D`
   let fAD : A →+* D := RingHom.codRestrict

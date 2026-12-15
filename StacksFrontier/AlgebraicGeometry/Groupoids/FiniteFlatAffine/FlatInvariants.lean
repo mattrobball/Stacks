@@ -22,10 +22,11 @@ base-changed groupoid is an isomorphism.
 * [Stacks Project, Tag 03BK](https://stacks.math.columbia.edu/tag/03BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Groupoids
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -192,3 +193,4 @@ theorem canonicalMapToInvariantFunctions_bijective_of_flat {S : Scheme.{u}}
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

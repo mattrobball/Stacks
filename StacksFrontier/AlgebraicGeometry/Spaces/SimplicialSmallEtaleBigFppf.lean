@@ -26,9 +26,10 @@ big fppf site `(Spaces/U_n)_{fppf}` followed by the inclusion of that degree int
 * `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal_isContinuous`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
@@ -91,22 +92,23 @@ theorem overMap_fiber_left_congr_simplicialSmallEtaleBigFppf
 end CategoryTheory.SimplicialOver
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
 
 /-- **The functor `u : U_{spaces,étale} ⥤ (Spaces/U)_{fppf,total}`** of the proof of Stacks 0DH5:
 an algebraic space `V` étale over `U_n` goes to `V/U_n` in simplicial degree `n`, and a morphism
 `(φ, f)` over `U(φ)` to the morphism `(φ, f)` of the total category. -/
 def toBigFppfTotal :
     SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U ⥤
-      Grothendieck (SimplicialOver.slices U) where
+      Grothendieck (CategoryTheory.SimplicialOver.slices U) where
   obj V := ⟨op V.degree, V.obj.obj⟩
   map g := ⟨g.base.op, Over.homMk g.hom g.w⟩
-  map_id V := SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U rfl
-    (SimplicialOver.overMap_id_fiber_left_simplicialSmallEtaleBigFppf U
+  map_id V := CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U rfl
+    (CategoryTheory.SimplicialOver.overMap_id_fiber_left_simplicialSmallEtaleBigFppf U
         ⟨op V.degree, V.obj.obj⟩).symm
-  map_comp {X Y Z} f g := SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U rfl
-    (SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
+  map_comp {X Y Z} f g := CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U rfl
+    (CategoryTheory.SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
       (A := ⟨op X.degree, X.obj.obj⟩) (A' := ⟨op Y.degree, Y.obj.obj⟩)
           (A'' := ⟨op Z.degree, Z.obj.obj⟩)
       ⟨f.base.op, Over.homMk f.hom f.w⟩ ⟨g.base.op, Over.homMk g.hom g.w⟩).symm
@@ -122,8 +124,8 @@ theorem toBigFppfTotal_map_fiber_left
 
 /-- The inclusion `(Spaces/U_n)_{fppf} ⥤ (Spaces/U)_{fppf,total}` of the component of degree
 `n`. -/
-def slicesι (n : SimplexCategory) : Over (U.obj (op n)) ⥤ Grothendieck (SimplicialOver.slices U) :=
-  Grothendieck.ι (SimplicialOver.slices U) (op n)
+def slicesι (n : SimplexCategory) : Over (U.obj (op n)) ⥤ Grothendieck (CategoryTheory.SimplicialOver.slices U) :=
+  Grothendieck.ι (CategoryTheory.SimplicialOver.slices U) (op n)
 
 /-- In degree `n`, the functor `u` is the inclusion of `(U_n)_{spaces,étale}` into
 `(Spaces/U_n)_{fppf}` followed by the inclusion of the component of degree `n`; the
@@ -132,53 +134,53 @@ def degreeInclusionCompToBigFppfTotalIso (n : SimplexCategory) :
     degreeInclusion U n ⋙ toBigFppfTotal U ≅
       SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op n)) ⋙ slicesι U n :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun {V W} g ↦
-    (Category.comp_id _).trans ((SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
+    (Category.comp_id _).trans ((CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
       (f := (degreeInclusion U n ⋙ toBigFppfTotal U).map g)
       (g := (SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op n)) ⋙
         slicesι U n).map g) rfl
-      (SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) (X := V.obj)
+      (CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) (X := V.obj)
         (Y := W.obj) g.hom).symm).trans
         (Category.id_comp _).symm))
 
 /-- The component inclusion of degree `n` is continuous for the big fppf topology of `U_n`. -/
 theorem slicesι_isContinuous (n : SimplexCategory) :
     (slicesι U n).IsContinuous
-      (BigFppfSpaceOver.topology T (U.obj (op n))) (SimplicialOver.totalTopology T.topology U) := by
-  have h := SimplicialSiteSituation.componentFunctor_isContinuous
-    (SimplicialOver.situation T.topology U) n
-  rwa [SimplicialOver.componentTopology_eq] at h
+      (BigFppfSpaceOver.topology T (U.obj (op n))) (CategoryTheory.SimplicialOver.totalTopology T.topology U) := by
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous
+    (CategoryTheory.SimplicialOver.situation T.topology U) n
+  rwa [CategoryTheory.SimplicialOver.componentTopology_eq] at h
 
 /-- The component inclusion of degree `n` is cocontinuous for the big fppf topology of `U_n`. -/
 theorem slicesι_isCocontinuous (n : SimplexCategory) :
     (slicesι U n).IsCocontinuous
-      (BigFppfSpaceOver.topology T (U.obj (op n))) (SimplicialOver.totalTopology T.topology U) := by
-  have h := SimplicialSiteSituation.componentFunctor_isCocontinuous
-    (SimplicialOver.situation T.topology U) n
-  rwa [SimplicialOver.componentTopology_eq] at h
+      (BigFppfSpaceOver.topology T (U.obj (op n))) (CategoryTheory.SimplicialOver.totalTopology T.topology U) := by
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isCocontinuous
+    (CategoryTheory.SimplicialOver.situation T.topology U) n
+  rwa [CategoryTheory.SimplicialOver.componentTopology_eq] at h
 
 /-- **The functor `u` is continuous**: a covering of `U_{spaces,étale}` is an étale covering in a
 single degree `n`, which `u` carries to an fppf covering in degree `n` of the total site. -/
 instance toBigFppfTotal_isContinuous :
-    (toBigFppfTotal U).IsContinuous (topology U) (SimplicialOver.totalTopology T.topology U) where
+    (toBigFppfTotal U).IsContinuous (topology U) (CategoryTheory.SimplicialOver.totalTopology T.topology U) where
   op_comp_isSheaf_of_types G := by
     rw [Presieve.isSheaf_coverage]
     rintro V R ⟨E, hE, rfl⟩
-    refine Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
+    refine CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
       (degreeInclusion U V.degree) _ E.X E.f ?_
     have := slicesι_isContinuous U V.degree
     have : (SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op V.degree)) ⋙
         slicesι U V.degree).IsContinuous
         (SpacesEtale.topology T.schemeSite S T.scheme_mem _)
-        (SimplicialOver.totalTopology T.topology U) :=
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U) :=
       Functor.isContinuous_comp _ _ _ (BigFppfSpaceOver.topology T (U.obj (op V.degree))) _
     have : (degreeInclusion U V.degree ⋙ toBigFppfTotal U).IsContinuous
         (SpacesEtale.topology T.schemeSite S T.scheme_mem _)
-        (SimplicialOver.totalTopology T.topology U) :=
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U) :=
       Functor.isContinuous_of_iso (degreeInclusionCompToBigFppfTotalIso U V.degree).symm _ _
     have hG := ((isSheaf_iff_isSheaf_of_type _ _).1 ((Functor.sheafPushforwardContinuous
       (degreeInclusion U V.degree ⋙ toBigFppfTotal U) (Type (u + 1))
       (SpacesEtale.topology T.schemeSite S T.scheme_mem _)
-      (SimplicialOver.totalTopology T.topology U)).obj G).property) _
+      (CategoryTheory.SimplicialOver.totalTopology T.topology U)).obj G).property) _
       (Precoverage.generate_mem_toGrothendieck
         ((SpacesEtale.mem_precoverage_iff T.schemeSite S T.scheme_mem _).2 ⟨E, rfl, hE⟩))
     exact (Presieve.isSheafFor_iff_generate _).2 hG
@@ -192,11 +194,11 @@ theorem toBigFppfTotal_map_degreeInclusion {n : SimplexCategory}
     (toBigFppfTotal U).map ((degreeInclusion U n).map f) =
       (slicesι U n).map
         ((SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op n))).map f) :=
-  SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
+  CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
     (f := (toBigFppfTotal U).map ((degreeInclusion U n).map f))
     (g := (slicesι U n).map
       ((SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op n))).map f)) rfl
-    (SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) (X := V.obj)
+    (CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) (X := V.obj)
       (Y := W.obj) f.hom).symm
 
 /-- The inclusion of the spaces-étale site of `U_n` into `(Spaces/U_n)_{fppf}` preserves finite
@@ -246,17 +248,17 @@ abbrev reducedArrow (d : StructuredArrow ((slicesι U m).obj W) (toBigFppfTotal 
 theorem reducedHom_w (d : StructuredArrow ((slicesι U m).obj W) (toBigFppfTotal U)) :
     (slicesι U m).map (reducedHom d) ≫
       (toBigFppfTotal U).map (cartesianFst d.right d.hom.base.unop) = d.hom :=
-  SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
+  CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U
     (f := (slicesι U m).map (reducedHom d) ≫
       (toBigFppfTotal U).map (cartesianFst d.right d.hom.base.unop)) (g := d.hom)
     (Category.id_comp _)
-    ((SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
+    ((CategoryTheory.SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
       (A := (slicesι U m).obj W) (A' := ⟨op m, (cartesianObj d.right d.hom.base.unop).obj⟩)
       (A'' := ⟨op d.right.degree, d.right.obj.obj⟩)
       ((slicesι U m).map (reducedHom d))
       ((toBigFppfTotal U).map (cartesianFst d.right d.hom.base.unop))).trans
       ((congrArg (· ≫ pullback.fst _ _)
-        (SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
+        (CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
           (X := W) (Y := (cartesianObj d.right d.hom.base.unop).obj) (reducedHom d))).trans
         (pullback.lift_fst _ _ _)))
 
@@ -277,13 +279,13 @@ theorem exists_eq_map_comp_reducedArrowHom
     congrArg Quiver.Hom.unop ((Category.id_comp _).symm.trans (congrArg Grothendieck.Hom.base sw))
   have sw₁ : c.hom.left ≫ s.right.hom = (Grothendieck.Hom.fiber d.hom).left :=
     ((congrArg (· ≫ s.right.hom)
-      (SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
+      (CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
         (X := W) (Y := c.right.obj) c.hom)).symm.trans
-      (SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
+      (CategoryTheory.SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U
         (A := (slicesι U m).obj W) (A' := ⟨op m, c.right.obj⟩)
         (A'' := ⟨op d.right.degree, d.right.obj.obj⟩)
         ((slicesι U m).map c.hom) ((toBigFppfTotal U).map s.right)).symm).trans
-      (SimplicialOver.overMap_fiber_left_congr_simplicialSmallEtaleBigFppf U sw)
+      (CategoryTheory.SimplicialOver.overMap_fiber_left_congr_simplicialSmallEtaleBigFppf U sw)
   have l₁ : (cartesianLift s.right hk).hom.left ≫
       pullback.fst d.right.obj.obj.hom (U.map d.hom.base.unop.op) = s.right.hom :=
     pullback.lift_fst _ _ _
@@ -317,7 +319,7 @@ end ToBigFppfTotal
 
 /-- The fibre of an object `A` of `(Spaces/U)_{fppf,total}`, as an object of `Spaces/U_m` for
 `m` the degree of `A`; the object `A` is its image under the component inclusion. -/
-def fiberOver (A : Grothendieck (SimplicialOver.slices U)) : Over (U.obj (op A.base.unop)) :=
+def fiberOver (A : Grothendieck (CategoryTheory.SimplicialOver.slices U)) : Over (U.obj (op A.base.unop)) :=
   A.fiber
 
 /-- **The functor `u` of Stacks 0DH5 is representably flat**: the arrows from `W/U_m` to `u`
@@ -337,15 +339,15 @@ instance toBigFppfTotal_representablyFlat : RepresentablyFlat (toBigFppfTotal U)
 `(Spaces/U)_{fppf,total} → U_{spaces,étale}`: its inverse image on sheaves of sets is exact. -/
 theorem toBigFppfTotal_isMorphismOfSites :
     IsMorphismOfSites.{u + 1} (toBigFppfTotal U) (topology U)
-      (SimplicialOver.totalTopology T.topology U) := by
+      (CategoryTheory.SimplicialOver.totalTopology T.topology U) := by
   refine ⟨Functor.sheafPullbackConstruction.sheafPullback (toBigFppfTotal U) (Type (u + 1))
-    (topology U) (SimplicialOver.totalTopology T.topology U),
+    (topology U) (CategoryTheory.SimplicialOver.totalTopology T.topology U),
     ⟨Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (toBigFppfTotal U) (Type (u + 1)) (topology U)
-      (SimplicialOver.totalTopology T.topology U)⟩, ?_⟩
+      (CategoryTheory.SimplicialOver.totalTopology T.topology U)⟩, ?_⟩
   let : PreservesFiniteLimits ((toBigFppfTotal U).op.lan :
       ((SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U)ᵒᵖ ⥤ Type (u + 1)) ⥤
-        (Grothendieck (SimplicialOver.slices U))ᵒᵖ ⥤ Type (u + 1)) :=
+        (Grothendieck (CategoryTheory.SimplicialOver.slices U))ᵒᵖ ⥤ Type (u + 1)) :=
     Stacks.Topology.lan_preservesFiniteLimits_of_flat (E := Type (u + 1)) (FE := TypeCat.Fun)
       (toBigFppfTotal U) (fun _ ↦ inferInstance)
   exact inferInstance
@@ -353,10 +355,11 @@ theorem toBigFppfTotal_isMorphismOfSites :
 /-- **The morphism of topoi `h : Sh((Spaces/U)_{fppf,total}) ⟶ Sh(U_{spaces,étale})`** of the
 proof of Stacks 0DH5, given by the morphism of sites of the functor `u`, `V/U_n ↦ V/U_n`. -/
 noncomputable def bigFppfTotalToposHom :
-    MorphismOfTopoi (Sheaf (SimplicialOver.totalTopology T.topology U) (Type (u + 1)))
+    MorphismOfTopoi (Sheaf (CategoryTheory.SimplicialOver.totalTopology T.topology U) (Type (u + 1)))
       (Sheaf (topology U) (Type (u + 1))) :=
   (toBigFppfTotal_isMorphismOfSites U).morphismOfTopoi
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

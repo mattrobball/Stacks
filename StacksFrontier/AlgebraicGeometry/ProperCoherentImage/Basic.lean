@@ -90,10 +90,11 @@ either label here would record as proved something that is not. The docstrings p
 * [Stacks Project, Tag 01BV](https://stacks.math.columbia.edu/tag/01BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -110,9 +111,9 @@ its gluing hypothesis discharged by `AlgebraicGeometry.Modules.isCoherent_of_res
 hypothesis on `f`, on `F` or on the base is used. -/
 theorem isCoherent_higherDirectImage_of_cover {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (p : ℕ) {I : Type u} (V : I → S.Opens) (hV : iSup V = ⊤)
-    (h : ∀ i, (((Scheme.Modules.pushforward (f ∣_ V i)).rightDerivedPlus (p : ℤ)).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V i)) (p : ℤ))).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
   ProjectiveCoherentImage.isCoherent_higherDirectImage_of_cover f F p V hV
     (fun _ M _ W hW hh => Modules.isCoherent_of_restrict M W hW hh) h
 
@@ -127,12 +128,12 @@ It is included here because [Stacks, Tag 02O4] is what [Stacks, Tag 02O5] consum
 affine base, so a caller discharging `HigherDirectImageIsCoherentOverAffineBase` wants this
 form rather than the four-hypothesis one. -/
 theorem isCoherent_higherDirectImage_of_locallyProjective {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (p : ℕ) [F.IsCoherent]
+    (F : X.Modules) (p : ℕ) [(Root.SheafOfModules.IsCoherent F)]
     (Proj : ∀ {A B : Scheme.{u}}, (A ⟶ B) → Prop)
     (hf : ∃ 𝒰 : Scheme.OpenCover.{u} S, ∀ j : 𝒰.I₀, Proj (f ∣_ (𝒰.f j).opensRange))
-    (hproj : ∀ V : S.Opens, Proj (f ∣_ V) → ∀ G : (f ⁻¹ᵁ V).toScheme.Modules, G.IsCoherent →
-      (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj G).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
+    (hproj : ∀ V : S.Opens, Proj (f ∣_ V) → ∀ G : (f ⁻¹ᵁ V).toScheme.Modules, (Root.SheafOfModules.IsCoherent G) →
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj G))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
   ProjectiveCoherentImage.isCoherent_higherDirectImage_of_locallyProjective f F p Proj hf
     (fun _ M _ W hW hh => Modules.isCoherent_of_restrict M W hW hh)
     (fun _ M hM U => @Modules.isCoherent_restrict _ M hM U) hproj
@@ -142,8 +143,8 @@ locally Noetherian scheme and every coherent module on its source, every higher 
 nonnegative degree is coherent. -/
 def HigherDirectImageIsCoherent : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsLocallyNoetherian S → IsProper f →
-    ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F))
 
 /-- **The affine-base case of [Stacks, Tag 02O5]'s first assertion**: the same statement, with
 the base required to be affine. This is the single statement to which this file reduces the whole
@@ -151,8 +152,8 @@ tag, and it is the point at which the source's own argument begins — Chow's le
 projective case of [Stacks, Tag 02O4] are applied over an affine Noetherian base. -/
 def HigherDirectImageIsCoherentOverAffineBase : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsAffine S → IsLocallyNoetherian S → IsProper f →
-    ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F))
 
 /-- **[Stacks, Tag 02O5]'s first assertion follows from its affine-base case.** Cover `S` by its
 affine opens. Properness restricts to each of them by
@@ -185,8 +186,8 @@ Conditional on `HigherDirectImageIsCoherentOverAffineBase`; see [Stacks, Tag 02O
 for this assertion is unconditional and is therefore **not** attached to this declaration. -/
 theorem isCoherent_higherDirectImage_of_isProper
     (haff : HigherDirectImageIsCoherentOverAffineBase.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent :=
+    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F)) :=
   higherDirectImageIsCoherent_of_overAffineBase haff X S f ‹_› ‹_› F ‹_› i
 
 /-- **The "ordinary direct image" assertion of Tag 02O5, verbatim, from the affine-base case.** The
@@ -198,11 +199,12 @@ Conditional on `HigherDirectImageIsCoherentOverAffineBase`; see [Stacks, Tag 02O
 for this assertion is unconditional and is therefore **not** attached to this declaration. -/
 theorem isCoherent_pushforward_of_isProper
     (haff : HigherDirectImageIsCoherentOverAffineBase.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   (CoherentAbelian.isCoherent_higherDirectImage_zero_iff f F).mp
     (isCoherent_higherDirectImage_of_isProper haff f F 0)
 
 end AlgebraicGeometry.ProperCoherentImage
 
 end
+end Stacks

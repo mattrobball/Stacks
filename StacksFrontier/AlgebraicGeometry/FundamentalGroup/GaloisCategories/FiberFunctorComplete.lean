@@ -38,9 +38,10 @@ module is also imported with `import all`, as its module docstring asks.
 * [Stacks Project, Tag 0BNB](https://stacks.math.columbia.edu/tag/0BNB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,3 +64,4 @@ instance finiteEtaleFiberFunctor_isGaloisCategory (X : Scheme.{u}) [ConnectedSpa
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,6 +34,7 @@ duality is then applied.
 * `AlgebraicGeometry.Space.CoherentSituation.exists_isPseudoCoherentFrom_extEquiv`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -44,11 +45,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -59,7 +61,7 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- The module of an object of `Coh_{X/Y}` placed in degree zero, as a one-term complex. -/
 abbrev singleComplex (x : CoherentObject D) :
@@ -82,32 +84,32 @@ abbrev baseRing (x : CoherentObject D) : CommRingCat.{u} :=
 /-- The base change of an object of `Coh_{X/Y}` over a Noetherian affine test scheme is
 étale-locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_space (x : CoherentObject D)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj x.T.left, ⊤)] :
     HasEtaleLocalProperty B S hS (D.space x.T).obj
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := by
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := by
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj x.T.left) :=
-    isLocallyNoetherian_of_affine_cover
-      (S := fun _ : Unit ↦ ⟨⊤, isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj x.T.left)⟩)
+    AlgebraicGeometry.isLocallyNoetherian_of_affine_cover
+      (S := fun _ : Unit ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj x.T.left)⟩)
       (by simp) fun _ ↦ inferInstance
   exact hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_schemeSpace x.T.left
     (D.projection x.T) x.properSupport.choose
 
 /-- The module of an object of `Coh_{X/Y}` over a Noetherian affine test scheme is coherent. -/
 theorem isCoherent_F_of_isNoetherianRing (x : CoherentObject D)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj x.T.left, ⊤)] :
     IsCoherent B S hS (D.space x.T).obj (D.space x.T).property x.F := by
   have : Fact (HasEtaleLocalProperty B S hS (D.space x.T).obj
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨D.hasEtaleLocalProperty_isLocallyNoetherian_space x⟩
   exact (isCoherent_iff_isFinitePresentationOnSite B S hS _ _ x.F).2 x.finitePresentation
 
 /-- The one-term complex of an object of `Coh_{X/Y}` over a Noetherian affine test scheme
 satisfies the hypotheses of Stacks 08JR on `𝒢^•`. -/
 theorem flatProperSupportComplex_singleComplex (x : CoherentObject D)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj x.T.left, ⊤)] :
     FlatProperSupportComplex B S hS (D.baseProjection x) x.properSupport.choose
       (D.singleComplex x) := by
@@ -140,7 +142,7 @@ abbrev singleObject (x : CoherentObject D) :
 /-- The module of an object of `Coh_{X/Y}` over a Noetherian affine test scheme, in degree zero,
 has coherent cohomology sheaves. -/
 theorem isCoherent_homology_singleObject (x : CoherentObject D)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj x.T.left, ⊤)] (q : ℤ) :
     IsCoherent B S hS (D.space x.T).obj (D.space x.T).property
       ((DerivedCategory.homologyFunctor _ q).obj (D.singleObject x)) := by
@@ -163,7 +165,7 @@ the `R`-module `N` and carrying composition with the class of a short exact sequ
 `0 → ℱ ⊗ f^*Ñ₁ → ℱ ⊗ f^*Ñ₂ → ℱ ⊗ f^*Ñ₃ → 0`. This is part (B) of Stacks 08JR at `E = ℱ[0]`,
 `𝒢^• = ℱ`, read in `D(R)`. -/
 theorem exists_isPseudoCoherentFrom_extEquiv (x : CoherentObject D)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj x.T.left, ⊤)] :
     ∃ (L : DerivedCategory (ModuleCat.{u} (D.baseRing x))),
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom L (-3) ∧
@@ -229,3 +231,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

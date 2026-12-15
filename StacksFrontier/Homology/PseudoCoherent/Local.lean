@@ -64,7 +64,8 @@ distinguished triangle (Stacks 064R) then propagates the conclusion back.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 
 -- We use the standard construction of the derived category of an abelian category, which
@@ -313,7 +314,7 @@ private theorem finite_topHomology_of_baseChange
         (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u, v, w} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K))) :=
-    _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ n (hK.mono hmn) hvanish
+    PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ n (hK.mono hmn) hvanish
   exact Module.Finite.equiv
     (derivedHomology_extendScalarsIso f hf.flat K n).toLinearEquiv
 
@@ -495,13 +496,13 @@ private theorem exists_cone_descent_step
   have hDK : IsPseudoCoherentFrom (D.obj (DerivedCategory.Q.obj K)) m :=
     hK.ofIso (F.mapDerivedCategoryFactors.app K).symm
   have hDL : IsPseudoCoherentFrom (D.obj (DerivedCategory.Q.obj L)) m :=
-    _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m (D.mapTriangle.obj T)
+    PseudoCoherence.isPseudoCoherent_of_distinguished_one m (D.mapTriangle.obj T)
       (D.map_distinguished T hT) hDE hDK
   exact ⟨L, hDL.ofIso (F.mapDerivedCategoryFactors.app L),
     fun i hi => isZero_derivedHomology_baseChange f hf.flat _ i
       (isZero_homology_mappingCone_of_single K n P α
         (fun j hj => isZero_derivedHomology_of_isZero_baseChange f hf K j (hvanish j hj)) i hi),
-    _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+    PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
       (isPseudoCoherentFrom_of_boundedFiniteFree E hE (Iso.refl _) m)⟩
 
 /-- Faithfully flat descent of `m`-pseudo-coherence, given a bound on the range in which the
@@ -591,3 +592,4 @@ theorem isPseudoCoherentFrom_and_isPseudoCoherent_of_localization
         ((localizationAwayFunctorAux.{u, v} (f i)).obj K)).1 (h i) n))
 
 end StacksDraft.PseudoCoherence
+end Stacks

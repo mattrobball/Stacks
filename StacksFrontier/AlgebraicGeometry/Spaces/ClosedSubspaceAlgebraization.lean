@@ -31,6 +31,7 @@ full faithfulness of completion, Stacks 08B9, lifts the projections `𝒪_W ⟶ 
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000]
   AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
@@ -45,22 +46,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
 
 /-- **The quotient of `𝒪_W` by the ideal of a closed subspace proper over the base has support
 proper over the base.** -/
 theorem hasProperSupport_cokernel_definingIdealSheaf_of_isAlgebraicSpace
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
-    {Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
+    {Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
     (f : W.obj ⟶ Y) (hf : IsLocallyOfFiniteType B _ hS f) (Z : ClosedSubspaces B _ hS W.obj)
     (hZ : IsProper B _ hS (Z.val.ι ≫ f)) :
     HasProperSupport B _ hS W.property hY f hf ((SheafOfModules.toSheaf
@@ -76,8 +78,8 @@ theorem hasProperSupport_cokernel_definingIdealSheaf_of_isAlgebraicSpace
 /-- **A closed subspace whose structure sheaf has support proper over the base is proper over
 the base**: the support is the point set of the subspace, and Stacks 0CZC. -/
 theorem isProper_of_hasProperSupport_cokernel_definingIdealSheaf
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
-    {Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
+    {Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
     (f : W.obj ⟶ Y) (hf : IsLocallyOfFiniteType B _ hS f) (Z : ClosedSubspaces B _ hS W.obj)
     (hZ : HasProperSupport B _ hS W.property hY f hf ((SheafOfModules.toSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -93,7 +95,7 @@ theorem isProper_of_hasProperSupport_cokernel_definingIdealSheaf
 
 /-- A sheaf submodule `P ≤ Q` dies in the quotient by `Q`. -/
 private theorem submodule_ι_comp_cokernel_π_eq_zero_of_le
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
     {M : Modules.{u, u} B _ hS W.obj W.property} {P Q : M.Submodule} (h : P ≤ Q) :
     P.ι ≫ cokernel.π Q.ι = 0 := by
   ext U x
@@ -102,7 +104,7 @@ private theorem submodule_ι_comp_cokernel_π_eq_zero_of_le
 /-- A factorisation `a ≫ b = c` of sheaf maps sends sections killed by `a` to sections killed
 by `c`. -/
 private theorem app_eq_zero_of_comp_eq
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
     {M N P : Modules.{u, u} B _ hS W.obj W.property} {a : M ⟶ N} {b : N ⟶ P} {c : M ⟶ P}
     (h : a ≫ b = c) (U) (x) (hx : a.val.app U x = 0) : c.val.app U x = 0 := by
   rw [← h]
@@ -111,7 +113,7 @@ private theorem app_eq_zero_of_comp_eq
 
 /-- The projections `𝒪_W / 𝓘^{n+1} ⟶ 𝒪_W / 𝒥_n` commute with the transition maps. -/
 private theorem idealPowerQuotientMapOfLE_comp_cokernel_desc
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
     (𝓘 : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
     (𝒥 : ℕ → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -137,11 +139,11 @@ private theorem idealPowerQuotientMapOfLE_comp_cokernel_desc
 the system `(𝒪_W / 𝒥_n)_n` is the completion of a coherent `𝒢` with support proper over `Spec A`,
 through a map `φ : 𝒪_W ⟶ 𝒢` reducing modulo `I^{n+1}` to the projection onto `𝒪_W / 𝒥_n`. -/
 theorem exists_completion_iso_idealQuotient [IsNoetherianRing A] [IsAdicComplete I A]
-    (W : AlgebraicSpaces B (Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
     (hft : IsFiniteType B _ hS f.hom) (hsep : IsSeparated B _ hS f.hom)
     (𝒥 : ℕ → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
-    (hq : ∀ n, (𝒥 n).toSheafOfModules.IsQuasicoherentOnSite)
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (𝒥 n).toSheafOfModules))
     (h𝒥 : ∀ n, 𝒥 n = 𝒥 (n + 1) ⊔ C1573.baseIdealSubmodule W.obj W.property (I ^ (n + 1)))
     (hE0 : HasProperSupport B _ hS W.property (schemeSpace (baseObject A B hS)).property f.hom hft.1
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -163,7 +165,7 @@ theorem exists_completion_iso_idealQuotient [IsNoetherianRing A] [IsAdicComplete
     ⟨⟨_, isCoherentAdicSystem_structureQuotientTower I 𝒥 hq h𝒥⟩, hE0⟩
   -- Stacks 08BE
   have := isEquivalence_completionFunctorProperOver I W f hft hsep
-  let Φ := completionFunctorProperOver B (Spec (.of A)) hS W.obj
+  let Φ := completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hS W.obj
     (schemeSpace (baseObject A B hS)).obj W.property (schemeSpace
         (baseObject A B hS)).property f.hom hft.1 𝓘 hI
   let G := Φ.objPreimage E
@@ -216,7 +218,7 @@ with support proper over `Spec A` whose reductions modulo the `I^{n+1}` are, up 
 the projections onto the `𝒪_W / 𝒥_n` is an epimorphism: the completion of its cokernel vanishes,
 and completion is faithful (Stacks 08B9). -/
 theorem epi_of_reduction_iso_idealQuotient [IsNoetherianRing A] [IsAdicComplete I A]
-    (W : AlgebraicSpaces B (Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
     (hft : IsFiniteType B _ hS f.hom)
     (𝒥 : ℕ → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
@@ -271,7 +273,7 @@ theorem epi_of_reduction_iso_idealQuotient [IsNoetherianRing A] [IsAdicComplete 
 
 /-- **The kernel of the lift lies in every `𝒥_n`.** -/
 theorem ker_le_of_reduction_iso_idealQuotient
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
     (J : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
     {𝒢 : Modules.{u, u} B _ hS W.obj W.property} (φ : SheafOfModules.unit _ ⟶ 𝒢) (n : ℕ)
@@ -291,7 +293,7 @@ theorem ker_le_of_reduction_iso_idealQuotient
 /-- **`𝒥_n ⊆ 𝒦 + I^{n+1} 𝒪_W` for the kernel `𝒦` of the lift.** The projection of `𝒪_W` onto
 `𝒪_W / (𝒦 + I^{n+1} 𝒪_W)` factors through `φ`, hence through `𝒢 / I^{n+1} 𝒢 ≅ 𝒪_W / 𝒥_n`. -/
 theorem le_ker_sup_of_reduction_iso_idealQuotient
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
     (J : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
     {𝒢 : Modules.{u, u} B _ hS W.obj W.property} (φ : SheafOfModules.unit _ ⟶ 𝒢) [Epi φ] (n : ℕ)
@@ -338,14 +340,14 @@ theorem le_ker_sup_of_reduction_iso_idealQuotient
 /-- **The kernel of an epimorphism from `𝒪_W` is quasi-coherent, and `𝒪_W` modulo it is the
 target.** -/
 theorem ker_isQuasicoherentOnSite_and_cokernel_iso
-    (W : AlgebraicSpaces B (Spec (.of A)) hS)
-    {𝒢 : Modules.{u, u} B _ hS W.obj W.property} (hG : 𝒢.IsQuasicoherentOnSite)
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS)
+    {𝒢 : Modules.{u, u} B _ hS W.obj W.property} (hG : (SheafOfModules.IsQuasicoherentOnSite 𝒢))
     (φ : SheafOfModules.unit _ ⟶ 𝒢) [Epi φ] :
-    (SheafOfModules.Submodule.ker φ).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker φ).toSheafOfModules) ∧
       Nonempty (cokernel (SheafOfModules.Submodule.ker φ).ι ≅ 𝒢) := by
-  have : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B _ hS W.obj W.property).O)).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
+  have : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+      (smallEtaleRingedSite B _ hS W.obj W.property).O))) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
   exact ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
       (SheafOfModules.Submodule.kerIsoKernel φ).symm
       (isQuasicoherentOnSite_kernel_of_quasicoherent B _ hS W.obj W.property φ),
@@ -358,18 +360,18 @@ complete and `W` separated of finite type over `Spec A`. A tower of quasi-cohere
 one quasi-coherent ideal `𝒦`: `𝒥_n = 𝒦 + I^{n+1} 𝒪_W`, and `𝒪_W / 𝒦` has support proper over
 `Spec A`. -/
 theorem exists_ideal_eq_sup_baseIdealSubmodule [IsNoetherianRing A] [IsAdicComplete I A]
-    (W : AlgebraicSpaces B (Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
     (hft : IsFiniteType B _ hS f.hom) (hsep : IsSeparated B _ hS f.hom)
     (𝒥 : ℕ → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule)
-    (hq : ∀ n, (𝒥 n).toSheafOfModules.IsQuasicoherentOnSite)
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (𝒥 n).toSheafOfModules))
     (h𝒥 : ∀ n, 𝒥 n = 𝒥 (n + 1) ⊔ C1573.baseIdealSubmodule W.obj W.property (I ^ (n + 1)))
     (hE0 : HasProperSupport B _ hS W.property (schemeSpace (baseObject A B hS)).property f.hom hft.1
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B _ hS W.obj W.property).O)).obj (cokernel (𝒥 0).ι))) :
     ∃ 𝒦 : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B _ hS W.obj W.property).O)).Submodule,
-      𝒦.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite 𝒦.toSheafOfModules) ∧
       (∀ n, 𝒦 ≤ 𝒥 n) ∧ (∀ n, 𝒥 n ≤ 𝒦 ⊔ C1573.baseIdealSubmodule W.obj W.property (I ^ (n + 1))) ∧
       HasProperSupport B _ hS W.property (schemeSpace (baseObject A B hS)).property f.hom hft.1
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -391,7 +393,7 @@ and of finite type over `Spec A`, with adic fibres `W_n`. A family of closed sub
 `Γ_n ⊆ W` with `Γ_n = Γ_{n+1} ∩ W_n` and `Γ_0` proper over `Spec A` is the family of
 intersections `Z ∩ W_n` of one closed subspace `Z ⊆ W`, proper over `Spec A`. -/
 theorem exists_closedSubspace_inf_adicFibreSubspace_eq [IsNoetherianRing A] [IsAdicComplete I A]
-    (W : AlgebraicSpaces B (Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
+    (W : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS) (f : W ⟶ schemeSpace (baseObject A B hS))
     (hft : IsFiniteType B _ hS f.hom) (hsep : IsSeparated B _ hS f.hom)
     (Γ : ℕ → ClosedSubspaces B _ hS W.obj)
     (hΓ : ∀ n, (Γ n).val = (Γ (n + 1)).val ⊓ (adicFibreSubspace A I B hS hSn W f.hom n).val)
@@ -431,3 +433,4 @@ theorem exists_closedSubspace_inf_adicFibreSubspace_eq [IsNoetherianRing A] [IsA
 end AlgebraicGeometry.Space
 
 end
+end Stacks

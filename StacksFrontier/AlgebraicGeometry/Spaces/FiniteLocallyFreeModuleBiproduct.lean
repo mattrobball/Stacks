@@ -38,15 +38,17 @@ the general statement collapses the finite free model of Stacks 03DE (2) onto th
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Modules on the small étale site of an algebraic space have binary biproducts: they are the
 binary products, which exist because sheaves of modules on a site have all limits. -/
@@ -68,3 +70,4 @@ theorem isFiniteLocallyFreeOnSite_biprod {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

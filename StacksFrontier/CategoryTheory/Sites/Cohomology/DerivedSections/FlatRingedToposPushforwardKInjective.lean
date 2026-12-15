@@ -80,13 +80,15 @@ universes for their sites.
 * [Stacks Project, Tag 093Y](https://stacks.math.columbia.edu/tag/093Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
 
 universe v u v' u' w
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -135,3 +137,4 @@ theorem pushforwardModules_isKInjective_of_isFlat
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

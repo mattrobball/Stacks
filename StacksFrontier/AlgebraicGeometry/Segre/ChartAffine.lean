@@ -95,44 +95,44 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The standard open of a homogeneous coordinate is an affine open of `ℙⁿ_ℤ`: it is
 `Spec` of the degree-zero part of the localization, the coordinate having degree one. -/
-theorem isAffineOpen_basicOpen_X (n : ℕ) (i : Fin (n + 1)) :
-    IsAffineOpen (Proj.basicOpen (coordinateGrading.{u} n) (MvPolynomial.X i)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Segre.isAffineOpen_basicOpen_X (n : ℕ) (i : Fin (n + 1)) :
+    IsAffineOpen (Proj.basicOpen (Stacks.AlgebraicGeometry.Segre.coordinateGrading.{u} n) (MvPolynomial.X i)) :=
   Proj.isAffineOpen_basicOpen _ _ (Stacks.ProjectiveChart.X_mem_degree_one _ i) Nat.one_pos
 
 /-- **Every Segre chart is an affine open of `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ`.** It is
 `pr₁⁻¹D₊(Xᵢ) ⊓ pr₂⁻¹D₊(Yⱼ)` by
 `AlgebraicGeometry.Segre.nonvanishingChart_segreSections_eq_inf_basicOpen`, the two standard
 opens are affine, and the base is the terminal scheme, which is affine. -/
-theorem isAffineOpen_nonvanishingChart_segreSections (n m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Segre.isAffineOpen_nonvanishingChart_segreSections (n m : ℕ)
     (k : Fin (n * m + n + m + 1)) :
-    IsAffineOpen (Stacks.ProjectiveSpaceSections.nonvanishingChart (segreModule.{u} n m)
-      (segreSections.{u} n m k)) := by
-  rw [nonvanishingChart_segreSections_eq_inf_basicOpen.{u} n m k]
+    IsAffineOpen (Stacks.ProjectiveSpaceSections.nonvanishingChart (Stacks.AlgebraicGeometry.Segre.segreModule.{u} n m)
+      (Stacks.AlgebraicGeometry.Segre.segreSections.{u} n m k)) := by
+  rw [Stacks.AlgebraicGeometry.Segre.nonvanishingChart_segreSections_eq_inf_basicOpen.{u} n m k]
   exact Stacks.AlgebraicGeometry.isAffineOpen_pullback_inf _ _
-    (isAffineOpen_basicOpen_X.{u} n (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).1)
-    (isAffineOpen_basicOpen_X.{u} m (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).2)
+    (Stacks.AlgebraicGeometry.Segre.isAffineOpen_basicOpen_X.{u} n (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).1)
+    (Stacks.AlgebraicGeometry.Segre.isAffineOpen_basicOpen_X.{u} m (Stacks.ProductFamilyTwist.segreIndexEquiv n m k).2)
 
 /-- **`Mono (segreMorphism n m)` from the single hypothesis that the chart ring homomorphism is
 surjective**: the affineness hypothesis of
 `AlgebraicGeometry.Segre.mono_segreMorphism_of_chart` is now a theorem. -/
-theorem mono_segreMorphism_of_chartHom_surjective (n m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Segre.mono_segreMorphism_of_chartHom_surjective (n m : ℕ)
     (hsurj : ∀ k, Function.Surjective
-      (Stacks.ProjectiveSpaceSections.chartHom (segreModule.{u} n m)
-        (segreSections.{u} n m) k)) :
-    CategoryTheory.Mono (segreMorphism.{u} n m) :=
-  mono_segreMorphism_of_chart.{u} n m
-    (fun k => isAffineOpen_nonvanishingChart_segreSections.{u} n m k) hsurj
+      (Stacks.ProjectiveSpaceSections.chartHom (Stacks.AlgebraicGeometry.Segre.segreModule.{u} n m)
+        (Stacks.AlgebraicGeometry.Segre.segreSections.{u} n m) k)) :
+    CategoryTheory.Mono (Stacks.AlgebraicGeometry.Segre.segreMorphism.{u} n m) :=
+  Stacks.AlgebraicGeometry.Segre.mono_segreMorphism_of_chart.{u} n m
+    (fun k => Stacks.AlgebraicGeometry.Segre.isAffineOpen_nonvanishingChart_segreSections.{u} n m k) hsurj
 
 /-- **Chow's lemma over a Noetherian base, dense-open clause included, from the single
 hypothesis that the Segre chart ring homomorphisms are surjective**: this feeds
 `AlgebraicGeometry.hasDenseChowModification_of_hasSegreMonoZ`. -/
-theorem hasSegreMonoZ_of_chartHom_surjective
+theorem _root_.Stacks.AlgebraicGeometry.Segre.hasSegreMonoZ_of_chartHom_surjective
     (hsurj : ∀ (n m : ℕ) k, Function.Surjective
-      (Stacks.ProjectiveSpaceSections.chartHom (segreModule.{u} n m)
-        (segreSections.{u} n m) k)) :
-    HasSegreMonoZ.{u} :=
-  hasSegreMonoZ_of_mono.{u} fun n m =>
-    mono_segreMorphism_of_chartHom_surjective.{u} n m (hsurj n m)
+      (Stacks.ProjectiveSpaceSections.chartHom (Stacks.AlgebraicGeometry.Segre.segreModule.{u} n m)
+        (Stacks.AlgebraicGeometry.Segre.segreSections.{u} n m) k)) :
+    Stacks.AlgebraicGeometry.HasSegreMonoZ.{u} :=
+  Stacks.AlgebraicGeometry.Segre.hasSegreMonoZ_of_mono.{u} fun n m =>
+    Stacks.AlgebraicGeometry.Segre.mono_segreMorphism_of_chartHom_surjective.{u} n m (hsurj n m)
 
 end AlgebraicGeometry.Segre
 

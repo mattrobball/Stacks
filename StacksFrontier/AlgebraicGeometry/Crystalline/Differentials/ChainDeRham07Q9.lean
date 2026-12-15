@@ -52,6 +52,7 @@ mapping cone (`Crystalline.CompletedDeRham.ConeKilledNat07Q9.homology`).
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,8 +62,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Preadditive Pretriangulated DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Category Limits Preadditive Pretriangulated _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -683,7 +684,7 @@ completed base change is the base change map**, up to isomorphism of arrows: for
 structure of `D̂(0) → D̂'(0)` given by `g`, if `F.app 0` exhibits `M'(0)` as
 `(D̂'(0) ⊗_{D̂(0)} M(0))^∧`, then `F.degreeDeRhamMap 0` is isomorphic to the base change map
 `Crystalline.CompletedDeRham.baseChangeComplexHom` along `g` with `ψ = g.formsMap`. -/
-def degreeDeRhamMapArrowIso07Q9 [IsAdicComplete (pAdicIdeal (A := E'.completedRing p 0) p)
+def degreeDeRhamMapArrowIso07Q9 [IsAdicComplete (Stacks.DividedPowers.pAdicIdeal (A := E'.completedRing p 0) p)
       (W'.carrier 0)]
     (hsq' : letI := (g.completedRingMap p 0).toAlgebra
       IsSquareZero p (E'.completedRing p 0) (fun i ↦ E'.forms p i 0) (E'.wedge p 0)
@@ -733,8 +734,8 @@ variable (p : ℕ) (A : Type u) [CommRing A] {B : Type u} [CommRing B] [Algebra 
 completion `B̂`**, the comparison of completed forms along the completion map. -/
 abbrev completionFormsMap07Q9 (i : ℕ) :
     completedDividedPowerForms p A hJ i →ₛₗ[(completionDPAlgHom (A := A) (B := B) p).toRingHom]
-      completedDividedPowerForms p A (completedDividedPowers J hJ p hp).val i :=
-  completedMapDifferentialForms p A hJ (completedDividedPowers J hJ p hp).val
+      completedDividedPowerForms p A (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val i :=
+  completedMapDifferentialForms p A hJ (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val
     (completionDPAlgHom (A := A) (B := B) p) (completionDPAlgHom_isDPMorphism (A := A) _ hJ p hp) i
 
 /-- Two additive maps out of a `p`-adic completion into a `p`-adic completion agree pointwise as
@@ -742,9 +743,9 @@ soon as they agree on the image of the module. -/
 private theorem adicCompletion_addMonoidHom_apply_eq_of_of (p : ℕ) {R : Type*} [CommRing R]
     {X : Type*} [AddCommGroup X] [Module R X] {S : Type*} [CommRing S] {Y : Type*}
     [AddCommGroup Y] [Module S Y]
-    {f g : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) Y}
+    {f g : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := S) p) Y}
     (h : ∀ t : X, f (AdicCompletion.of _ X t) = g (AdicCompletion.of _ X t))
-    (c : AdicCompletion (pAdicIdeal (A := R) p) X) : f c = g c :=
+    (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) p) X) : f c = g c :=
   DFunLike.congr_fun (adicCompletion_addMonoidHom_ext_of_of p h) c
 
 /-- **The comparison of the completed forms of `B` and of `B̂` is linear over `B̂`**, the forms
@@ -759,12 +760,12 @@ theorem completionFormsMap07Q9_smul (i : ℕ) (c : completedDividedPowerRing p (
       (LinearMap.toSpanSingleton (completedDividedPowerRing p (B := B)) _ ω).toAddMonoidHom)
     (g := (LinearMap.toSpanSingleton (completedDividedPowerRing p (B := B)) _
       (completionFormsMap07Q9 p A hJ hp i ω)).toAddMonoidHom) (fun b ↦ ?_) c
-  · change completionFormsMap07Q9 p A hJ hp i (AdicCompletion.of (pAdicIdeal (A := B) p) B b • ω) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B b • completionFormsMap07Q9 p A hJ hp i ω
-    have hb : AdicCompletion.of (pAdicIdeal (A := B) p) B b • ω = b • ω := by
-      have h1 : AdicCompletion.of (pAdicIdeal (A := B) p) B b =
+  · change completionFormsMap07Q9 p A hJ hp i (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b • ω) =
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b • completionFormsMap07Q9 p A hJ hp i ω
+    have hb : AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b • ω = b • ω := by
+      have h1 : AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b =
           algebraMap B (completedDividedPowerRing p (B := B)) b :=
-        (AdicCompletion.algebraMap_apply (S := B) (pAdicIdeal (A := B) p) b).symm
+        (AdicCompletion.algebraMap_apply (S := B) (Stacks.DividedPowers.pAdicIdeal (A := B) p) b).symm
       rw [h1, algebraMap_smul]
     rw [hb, map_smulₛₗ]
     rfl
@@ -774,13 +775,13 @@ differential of `B̂` read over `B̂` itself**: both sides are additive and agre
 `B`. -/
 theorem completionFormsMap07Q9_differential (c : completedDividedPowerRing p (B := B)) :
     completionFormsMap07Q9 p A hJ hp 1 (completedFormsDifferential p A hJ c) =
-      completedDividedPowerDifferentialOnRing p A (completedDividedPowers J hJ p hp).val c := by
+      completedDividedPowerDifferentialOnRing p A (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val c := by
   refine adicCompletion_addMonoidHom_apply_eq_of_of p
     (f := AddMonoidHom.mk'
       (fun c ↦ completionFormsMap07Q9 p A hJ hp 1 (completedFormsDifferential p A hJ c))
       (fun c c' ↦ by rw [completedFormsDifferential_add, map_add]))
     (g := AddMonoidHom.mk' (fun c ↦ completedDividedPowerDifferentialOnRing p A
-        (completedDividedPowers J hJ p hp).val c)
+        (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val c)
       (fun c c' ↦ completedDividedPowerDifferentialOnRing_add p A _ c c'))
     (fun b ↦ ?_) c
   exact completedMapDifferentialForms_completedFormsDifferential_of p A hJ _ _ _ b
@@ -1188,3 +1189,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

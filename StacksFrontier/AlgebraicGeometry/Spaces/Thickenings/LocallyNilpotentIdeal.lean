@@ -47,15 +47,17 @@ one in which `𝓘` is a sheaf, and through Equation 05ZL it is the same as that
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- **Section 05ZJ: the ideal of a thickening is locally nilpotent.** Let `G ⊂ X` be a
@@ -81,7 +83,7 @@ theorem exists_sieve_isNilpotent_of_mem_definingIdealAt (hG : IsThickening B S h
   refine ⟨_, (AffineEtale.inclusion B S hS X.obj).is_cover_of_isCoverDense
     (SmallEtale.topology B S hS X.obj) U, ?_⟩
   rintro V f ⟨⟨A, l, m, rfl⟩⟩
-  have hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       ((AffineEtale.inclusion B S hS X.obj).obj A)) := A.property
   have hmem := definingIdealAt_map B S hS X ⟨G, hG.1⟩ m.op s hs
   have hnil := isNilpotent_of_mem_definingIdealAt_of_isThickening B S hS hG _ hA _ hmem
@@ -101,3 +103,4 @@ i_X^{-1}O_{X'} -> O_X (stated for every closed immersion)"
 end AlgebraicGeometry.Space
 
 end
+end Stacks

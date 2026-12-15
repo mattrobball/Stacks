@@ -28,36 +28,40 @@ contains the ideal sheaf of `f`, whose support is the image of `f`.
 
 noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace IsClosedImmersion
+open scoped _root_.AlgebraicGeometry.IsClosedImmersion
 
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Z) [IsClosedImmersion f] (g : Y ⟶ Z) [IsReduced Y]
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion f] (g : Y ⟶ Z) [AlgebraicGeometry.IsReduced Y]
 
 /-- For `Y` reduced and the image of `g` inside the image of the closed immersion `f`, the ideal
 sheaf of `f` is contained in the kernel of `g`. -/
 theorem ker_le_ker_of_range_subset (h : Set.range g ⊆ Set.range f) : f.ker ≤ g.ker := by
-  rw [← Scheme.IdealSheafData.map_bot g, ← Scheme.nilradical_eq_bot (X := Y),
-    ← Scheme.IdealSheafData.vanishingIdeal_top, Scheme.IdealSheafData.map_vanishingIdeal,
-    ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
-  rw [← SetLike.coe_subset_coe, Scheme.Hom.support_ker]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_bot g, ← AlgebraicGeometry.Scheme.nilradical_eq_bot (X := Y),
+    ← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top, AlgebraicGeometry.Scheme.IdealSheafData.map_vanishingIdeal,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
+  rw [← SetLike.coe_subset_coe, AlgebraicGeometry.Scheme.Hom.support_ker]
   simpa using closure_mono h
 
 /-- For `Y` reduced and the image of `g` inside the image of the closed immersion `f`, the
 morphism `Y ⟶ X` through which `g` factors. -/
 @[ega "I 5.2.2", sga "3 VIB 7.1" "partial"]
 def liftOfReduced (h : Set.range g ⊆ Set.range f) : Y ⟶ X :=
-  IsClosedImmersion.lift f g (ker_le_ker_of_range_subset f g h)
+  AlgebraicGeometry.IsClosedImmersion.lift f g (ker_le_ker_of_range_subset f g h)
 
 /-- The composite of `liftOfReduced f g h` with the closed immersion `f` is `g`. -/
 @[reassoc (attr := simp)]
 theorem liftOfReduced_fac (h : Set.range g ⊆ Set.range f) : liftOfReduced f g h ≫ f = g :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 end IsClosedImmersion
 
 end AlgebraicGeometry
+end Stacks

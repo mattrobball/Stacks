@@ -96,7 +96,7 @@ namespace AlgebraicGeometry
 
 /-- For a surjective ring homomorphism `f : R →+* S`, the length of `S` as an `R`-module through
 `f` is the length of `R ⧸ ker f`. -/
-theorem length_quotient_ker_eq_length {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.AlgebraicGeometry.length_quotient_ker_eq_length {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Surjective f) :
     letI : Module R S := Module.compHom S f
     Module.length R (R ⧸ RingHom.ker f) = Module.length R S := by
@@ -119,7 +119,7 @@ theorem length_quotient_ker_eq_length {R S : Type*} [CommRing R] [CommRing S]
 
 /-- A ring `R` regarded as a module over itself through a homomorphism that is the identity has
 the same length as any ring `S` isomorphic to it, regarded as a module over itself. -/
-theorem length_self_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.AlgebraicGeometry.length_self_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* R) (hf : f = RingHom.id R) (e : R ≃+* S) :
     @Module.length R R _ _ (Module.compHom R f) = Module.length S S := by
   let : Module R R := Module.compHom R f
@@ -143,7 +143,7 @@ theorem length_self_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
 
 /-- Localizing `R ⧸ (0)` at a prime gives the localization of `R` at that prime, so the two have
 the same length over it. -/
-theorem length_localizedModule_quotientBot {R : Type*} [CommRing R] (p : PrimeSpectrum R) :
+theorem _root_.Stacks.AlgebraicGeometry.length_localizedModule_quotientBot {R : Type*} [CommRing R] (p : PrimeSpectrum R) :
     Module.length (Localization.AtPrime p.asIdeal)
         (LocalizedModule p.asIdeal.primeCompl (R ⧸ (⊥ : Ideal R))) =
       Module.length (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal) :=
@@ -155,7 +155,7 @@ theorem length_localizedModule_quotientBot {R : Type*} [CommRing R] (p : PrimeSp
 /-- **Stacks 02QG**, in the form used for cycles. For a nonzerodivisor `a` of a one-dimensional
 Noetherian local ring `R` of finite colength, the colength of `(a)` is the sum over the minimal
 primes `p` of `R` of the length of `R_p` times the colength of `(a, p)`. -/
-theorem natCast_length_quotient_span_eq_sum_minimalPrimes {R : Type*} [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.natCast_length_quotient_span_eq_sum_minimalPrimes {R : Type*} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] (a : R) (ha : IsSMulRegular R a)
     (hdim : ringKrullDim R = 1)
     (hfinite : Module.length R (R ⧸ Ideal.span {a}) ≠ ⊤) :
@@ -169,11 +169,11 @@ theorem natCast_length_quotient_span_eq_sum_minimalPrimes {R : Type*} [CommRing 
     (Ideal.finite_minimalPrimes_of_isNoetherianRing R ⊥).preimage
       (fun p _ q _ h => PrimeSpectrum.ext h)
   let : Fintype {p : PrimeSpectrum R // p.asIdeal ∈ minimalPrimes R} := hfin.fintype
-  have h := length_quotient_span_sup_eq_sum_minimalPrimes a ⊥
+  have h := Stacks.AlgebraicGeometry.length_quotient_span_sup_eq_sum_minimalPrimes a ⊥
     (((AlgEquiv.quotientBot R R).toLinearEquiv.isSMulRegular_congr a).mpr ha)
     ((RingEquiv.quotientBot R).ringKrullDim.trans hdim)
   rw [sup_bot_eq, ← finsum_set_coe_eq_finsum_mem] at h
-  simp_rw [length_localizedModule_quotientBot] at h
+  simp_rw [Stacks.AlgebraicGeometry.length_localizedModule_quotientBot] at h
   change Module.length R (R ⧸ Ideal.span {a}) =
     ∑ᶠ p : {p : PrimeSpectrum R // p.asIdeal ∈ minimalPrimes R},
       Module.length R (R ⧸ (Ideal.span {a} ⊔ p.val.asIdeal)) *
@@ -199,15 +199,15 @@ theorem natCast_length_quotient_span_eq_sum_minimalPrimes {R : Type*} [CommRing 
 /-! ### Stalks of ideal sheaves -/
 
 /-- The stalk of a supremum of quasi-coherent ideal sheaves is the supremum of the stalks. -/
-theorem IdealSheafData.stalk_sup {Y : Scheme.{u}} (I J : Y.IdealSheafData) (x : Y) :
-    IdealSheafData.stalk (I ⊔ J) x =
-      IdealSheafData.stalk I x ⊔ IdealSheafData.stalk J x := by
-  unfold IdealSheafData.stalk
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_sup {Y : Scheme.{u}} (I J : Y.IdealSheafData) (x : Y) :
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (I ⊔ J) x =
+      Stacks.AlgebraicGeometry.IdealSheafData.stalk I x ⊔ Stacks.AlgebraicGeometry.IdealSheafData.stalk J x := by
+  unfold Stacks.AlgebraicGeometry.IdealSheafData.stalk
   simp [Scheme.IdealSheafData.ideal_sup, Ideal.map_sup, iSup_sup_eq]
 
 /-- The part of a closed subscheme lying over an affine open `U` is exactly the image of the
 member of `Scheme.IdealSheafData.subschemeCover` indexed by `U`. -/
-theorem range_ι_preimage_eq_range_subschemeCover {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.range_ι_preimage_eq_range_subschemeCover {X : Scheme.{u}} (I : X.IdealSheafData)
     (U : X.affineOpens) :
     Set.range ((I.subschemeι ⁻¹ᵁ U.val).ι) = Set.range (I.subschemeCover.f U) := by
   have : IsOpenImmersion (I.subschemeCover.f U) := I.subschemeCover.map_prop U
@@ -221,7 +221,7 @@ theorem range_ι_preimage_eq_range_subschemeCover {X : Scheme.{u}} (I : X.IdealS
 /-- The canonical morphism `Spec 𝒪_{X, x} ⟶ X` is an isomorphism on stalks at every prime: it
 factors as the spectrum of a localization map followed by an open immersion. -/
 @[ega "I 1.6.2" "special case"]
-theorem isIso_stalkMap_fromSpecStalk {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stalkMap_fromSpecStalk {X : Scheme.{u}} (x : X)
     (p : PrimeSpectrum (X.presheaf.stalk x)) :
     IsIso ((X.fromSpecStalk x).stalkMap p) := by
   let U : X.Opens := (X.affineCover.f (X.affineCover.idx x)).opensRange
@@ -272,9 +272,9 @@ theorem isIso_stalkMap_fromSpecStalk {X : Scheme.{u}} (x : X)
 /-- The stalk at `x` of the vanishing ideal of an irreducible component through `x` is a minimal
 prime of the local ring at `x`: on an affine chart it is the localization of the prime of the
 component, which is a minimal prime of the ring of sections. -/
-theorem stalk_vanishingIdeal_mem_minimalPrimes {Y : Scheme.{u}} (x : Y)
+theorem _root_.Stacks.AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes {Y : Scheme.{u}} (x : Y)
     (W : irreducibleComponents Y) (hxW : x ∈ (W : Set Y)) :
-    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         ⟨(W : Set Y), isClosed_of_mem_irreducibleComponents W.val W.property⟩) x ∈
       minimalPrimes (Y.presheaf.stalk x) := by
   classical
@@ -316,12 +316,12 @@ theorem stalk_vanishingIdeal_mem_minimalPrimes {Y : Scheme.{u}} (x : Y)
       (⊥ : Ideal Γ(Y, U)).minimalPrimes
     rw [IsLocalization.under_map_of_isPrime_disjoint p.asIdeal.primeCompl A hq hdisj]
     exact hqmin
-  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
+  rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
   exact hmapmin
 
 /-- Every irreducible component through `x` is the closure of the image of a minimal prime of the
 local ring at `x` under `Spec 𝒪_{X, x} ⟶ X`. -/
-theorem exists_mem_minimalPrimes_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
     (W : irreducibleComponents X) (hxW : x ∈ (W : Set X)) :
     ∃ p : PrimeSpectrum (X.presheaf.stalk x),
       p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x) ∧
@@ -348,7 +348,7 @@ theorem exists_mem_minimalPrimes_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
 
 /-- Every minimal prime of the local ring at `x` maps to the generic point of an irreducible
 component through `x`. -/
-theorem exists_irreducibleComponents_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.exists_irreducibleComponents_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
     (p : PrimeSpectrum (X.presheaf.stalk x))
     (hp : p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x)) :
     ∃ W : irreducibleComponents X, x ∈ (W : Set X) ∧
@@ -360,7 +360,7 @@ theorem exists_irreducibleComponents_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
     (closure ({X.fromSpecStalk x p} : Set X)) isIrreducible_singleton.closure
   let W' : irreducibleComponents X := ⟨W, hW⟩
   have hxW : x ∈ (W' : Set X) := hsub hpx.mem_closure
-  obtain ⟨q, hq, heq⟩ := exists_mem_minimalPrimes_fromSpecStalk_eq x W' hxW
+  obtain ⟨q, hq, heq⟩ := Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W' hxW
   have hqp : q ≤ p := by
     refine (PrimeSpectrum.le_iff_specializes q p).mpr ?_
     refine (X.fromSpecStalk x).isEmbedding.isInducing.specializes_iff.mp ?_
@@ -372,7 +372,7 @@ theorem exists_irreducibleComponents_fromSpecStalk_eq {X : Scheme.{u}} (x : X)
 /-- **The irreducible components of a scheme through a point correspond to the minimal primes of
 its local ring there.** A component is sent to the minimal prime whose image under
 `Spec 𝒪_{X, x} ⟶ X` is its generic point. -/
-def irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X) :
+def _root_.Stacks.AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X) :
     {W : irreducibleComponents X // x ∈ (W : Set X)} ≃
       {p : PrimeSpectrum (X.presheaf.stalk x) //
         p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x)} := by
@@ -380,10 +380,10 @@ def irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X) :
   let g : {W : irreducibleComponents X // x ∈ (W : Set X)} →
       {p : PrimeSpectrum (X.presheaf.stalk x) //
         p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x)} := fun W =>
-    ⟨(exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose,
-      (exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.1⟩
+    ⟨(Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose,
+      (Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.1⟩
   have hg (W) : X.fromSpecStalk x (g W).val = (genericPoints.ofComponent W.val : X) :=
-    (exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.2
+    (Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.2
   refine Equiv.ofBijective g ⟨?_, ?_⟩
   · intro W V h
     have hη : (genericPoints.ofComponent W.val : X) = (genericPoints.ofComponent V.val : X) :=
@@ -395,34 +395,34 @@ def irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X) :
       ((congrArg (fun z : X => closure ({z} : Set X)) hη).trans
         (genericPoints.isGenericPoint_ofComponent V.val))
   · intro p
-    obtain ⟨W, hxW, hpW⟩ := exists_irreducibleComponents_fromSpecStalk_eq x p.val p.property
+    obtain ⟨W, hxW, hpW⟩ := Stacks.AlgebraicGeometry.exists_irreducibleComponents_fromSpecStalk_eq x p.val p.property
     exact ⟨⟨W, hxW⟩, Subtype.ext
       ((X.fromSpecStalk x).isEmbedding.injective ((hg ⟨W, hxW⟩).trans hpW.symm))⟩
 
 /-- The minimal prime attached to an irreducible component by
 `AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes` maps to its generic point. -/
-theorem fromSpecStalk_irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.fromSpecStalk_irreducibleComponentsEquivMinimalPrimes {X : Scheme.{u}} (x : X)
     (W : {W : irreducibleComponents X // x ∈ (W : Set X)}) :
-    X.fromSpecStalk x (irreducibleComponentsEquivMinimalPrimes x W).val =
+    X.fromSpecStalk x (Stacks.AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val =
       (genericPoints.ofComponent W.val : X) :=
-  (exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.2
+  (Stacks.AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W.val W.property).choose_spec.2
 
 /-- A minimal prime of the local ring at `x` whose image is a point of the component `W` is the
 stalk at `x` of the vanishing ideal of `W`. -/
-theorem stalk_vanishingIdeal_eq_of_mem_minimalPrimes {X : Scheme.{u}} (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.stalk_vanishingIdeal_eq_of_mem_minimalPrimes {X : Scheme.{u}} (x : X)
     (W : irreducibleComponents X) (hxW : x ∈ (W : Set X))
     (p : PrimeSpectrum (X.presheaf.stalk x))
     (hp : p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x))
     (hpW : X.fromSpecStalk x p ∈ (W : Set X)) :
-    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
       ⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩) x = p.asIdeal := by
-  have hmin := stalk_vanishingIdeal_mem_minimalPrimes x W hxW
+  have hmin := Stacks.AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x W hxW
   apply le_antisymm ?_ (hp.2 ⟨hmin.1.1, bot_le⟩ ?_)
   all_goals
     let U : X.affineOpens :=
       ⟨(X.affineCover.f (X.affineCover.idx x)).opensRange, isAffineOpen_opensRange _⟩
     have hxU : x ∈ U.val := X.affineCover.covers x
-    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
+    rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
     refine Ideal.map_le_iff_le_comap.mpr fun a ha => ?_
     refine (PrimeSpectrum.mem_vanishingIdeal _ _).mp ha
       (PrimeSpectrum.comap (X.presheaf.germ U.val x hxU).hom p) ?_
@@ -434,36 +434,36 @@ theorem stalk_vanishingIdeal_eq_of_mem_minimalPrimes {X : Scheme.{u}} (x : X)
 
 /-- The identification of the stalk of the structure sheaf, read as a module over itself, with
 the local ring sends the germ of a function to itself. -/
-theorem structureSheafStalkLinearEquiv_germ {X : Scheme.{u}} (x : X) (U : X.Opens) (hx : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.structureSheafStalkLinearEquiv_germ {X : Scheme.{u}} (x : X) (U : X.Opens) (hx : x ∈ U)
     (a : Γ(X, U)) :
-    structureSheafStalkLinearEquiv X x
+    Stacks.AlgebraicGeometry.structureSheafStalkLinearEquiv X x
         (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-          (structureSheafModule X).val.presheaf U x hx a) =
+          (Stacks.AlgebraicGeometry.structureSheafModule X).val.presheaf U x hx a) =
       (X.presheaf.germ U x hx).hom a := by
-  change SemilinearStalk.commStalkRingEquiv X.presheaf x
-    (LocallyFreeRank.unitStalkLEquiv (X.presheaf ⋙ forget₂ CommRingCat RingCat) x
+  change Stacks.SemilinearStalk.commStalkRingEquiv X.presheaf x
+    (Stacks.LocallyFreeRank.unitStalkLEquiv (X.presheaf ⋙ forget₂ CommRingCat RingCat) x
       (TopCat.Presheaf.germ
         (PresheafOfModules.unit (X.presheaf ⋙ forget₂ CommRingCat RingCat)).presheaf U x hx a))
     = _
-  rw [LocallyFreeRank.unitStalkLEquiv_germ, commStalkRingEquiv_germ]
+  rw [Stacks.LocallyFreeRank.unitStalkLEquiv_germ, Stacks.AlgebraicGeometry.commStalkRingEquiv_germ]
 
 /-- Multiplication by a global section `s` of a module `L`, read on stalks, is multiplication of
 the germ of `s` by the scalar corresponding to a germ of the structure sheaf. -/
-theorem stalkLMap_unitHomEquiv_symm_apply {X : Scheme.{u}} (L : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply {X : Scheme.{u}} (L : X.Modules)
     (s : L.sections) (x : X)
     (r : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-      (structureSheafModule X).val.presheaf x) :
-    LocallyFreeRank.stalkLMap (L.unitHomEquiv.symm s).val x r =
-      structureSheafStalkLinearEquiv X x r •
+      (Stacks.AlgebraicGeometry.structureSheafModule X).val.presheaf x) :
+    Stacks.LocallyFreeRank.stalkLMap (L.unitHomEquiv.symm s).val x r =
+      Stacks.AlgebraicGeometry.structureSheafStalkLinearEquiv X x r •
         TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) L.val.presheaf ⊤ x trivial
           (s.eval (.op ⊤)) := by
   let : Module (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) L.val.presheaf x) :=
     L.val.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier x
   obtain ⟨U, hx, a, rfl⟩ := TopCat.Presheaf.exists_germ_eq
-    (C := AddCommGrpCat.{u}) (structureSheafModule X).val.presheaf r
-  rw [structureSheafStalkLinearEquiv_germ x U hx a,
-    ← commStalkRingEquiv_germ X.presheaf x U hx a]
+    (C := AddCommGrpCat.{u}) (Stacks.AlgebraicGeometry.structureSheafModule X).val.presheaf r
+  rw [Stacks.AlgebraicGeometry.structureSheafStalkLinearEquiv_germ x U hx a,
+    ← Stacks.AlgebraicGeometry.commStalkRingEquiv_germ X.presheaf x U hx a]
   change (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map (L.unitHomEquiv.symm s).val)
       (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
@@ -480,7 +480,7 @@ theorem stalkLMap_unitHomEquiv_symm_apply {X : Scheme.{u}} (L : X.Modules)
     s.eval (.op U) at hs
   rw [← hs, TopCat.Presheaf.germ_res_apply L.val.presheaf
     (homOfLE (show U ≤ ⊤ from le_top)) x hx (s.eval (.op ⊤))]
-  exact (SheafOfModules.commStalk_smul_eq X.presheaf x L.val
+  exact (Stacks.AlgebraicGeometry.SheafOfModules.commStalk_smul_eq X.presheaf x L.val
     (TopCat.Presheaf.germ (C := RingCat.{u})
       (X.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}) U x hx a)
     (TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) L.val.presheaf ⊤ x trivial
@@ -499,7 +499,7 @@ theorem stalk_zeroScheme_eq_span_germ {Y : Scheme.{u}} (L : Y.Modules)
     (s : Γ(L, ⊤)) (U : Y.affineOpens) (e : Γ(L, U.val) ≃ₗ[Γ(Y, U.val)] Γ(Y, U.val))
     (a : Γ(Y, U.val)) (he : e (L.presheaf.map (homOfLE le_top).op s) = a)
     (x : Y) (hx : x ∈ U.val) :
-    IdealSheafData.stalk (zeroScheme Y L s) x =
+    AlgebraicGeometry.IdealSheafData.stalk (zeroScheme Y L s) x =
       Ideal.span {(Y.presheaf.germ U.val x hx).hom a} := by
   rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hx,
     zeroScheme_ideal_of_trivialization Y L s U e a he, Ideal.map_span, Set.image_singleton]
@@ -672,7 +672,7 @@ theorem deltaDimension_eq_succ_of_isSMulRegular (C : ChowSituation.{u}) {X : Sch
     (W : irreducibleComponents X) (hxW : x ∈ (W : Set X)) :
     deltaDimension C f ⟨W.val, W.property.1, isClosed_of_mem_irreducibleComponents W.val W.property⟩
         = k + 1 := by
-  obtain ⟨p, hp, hpW⟩ := exists_mem_minimalPrimes_fromSpecStalk_eq x W hxW
+  obtain ⟨p, hp, hpW⟩ := AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq x W hxW
   have hηne : (genericPoints.ofComponent W : X) ≠ x := by
     intro heq
     have hpclosed : p = IsLocalRing.closedPoint (X.presheaf.stalk x) :=
@@ -700,7 +700,7 @@ theorem componentMultiplicity_eq_length_quotient_ker {X Z : Scheme.{u}} (i : Z �
         (X.presheaf.stalk (i ξ.val) ⧸ RingHom.ker (i.stalkMap ξ.val).hom)).toNat := by
   classical
   dsimp only [componentMultiplicity]
-  rw [length_quotient_ker_eq_length _ (i.stalkMap_surjective ξ.val)]
+  rw [AlgebraicGeometry.length_quotient_ker_eq_length _ (i.stalkMap_surjective ξ.val)]
 
 /-- **Stacks 02QU.** The multiplicity of an irreducible component of a closed subscheme is the
 colength of the stalk of its ideal sheaf at the component's generic point. -/
@@ -709,10 +709,10 @@ theorem componentMultiplicity_eq_length_quotient_stalk {X Z : Scheme.{u}} (i : Z
     (hx : i ξ.val ∈ U) :
     componentMultiplicity i ξ =
       (Module.length (X.presheaf.stalk (i ξ.val))
-        (X.presheaf.stalk (i ξ.val) ⧸ IdealSheafData.stalk i.ker (i ξ.val))).toNat := by
+        (X.presheaf.stalk (i ξ.val) ⧸ AlgebraicGeometry.IdealSheafData.stalk i.ker (i ξ.val))).toNat := by
   classical
   rw [componentMultiplicity_eq_length_quotient_ker,
-    stalk_ker_eq_of_affine_target i ξ.val U hU hx]
+    AlgebraicGeometry.stalk_ker_eq_of_affine_target i ξ.val U hU hx]
 
 /-- The multiplicity of an irreducible component of `X`, as a component of `X` itself, is the
 length of the localization of the local ring at the corresponding minimal prime. -/
@@ -724,7 +724,7 @@ theorem componentMultiplicity_id_eq_length_localization {X : Scheme.{u}} (x : X)
         (Localization.AtPrime p.asIdeal)).toNat := by
   let η := (genericPoints.ofComponent W : X)
   let A := X.presheaf.stalk η
-  have : IsIso ((X.fromSpecStalk x).stalkMap p) := isIso_stalkMap_fromSpecStalk x p
+  have : IsIso ((X.fromSpecStalk x).stalkMap p) := AlgebraicGeometry.isIso_stalkMap_fromSpecStalk x p
   let e : A ≃+* Localization.AtPrime p.asIdeal :=
     ((((X.presheaf.stalkCongr (Inseparable.of_eq hp)).symm).commRingCatIsoToRingEquiv).trans
         (asIso ((X.fromSpecStalk x).stalkMap p)).commRingCatIsoToRingEquiv).trans
@@ -734,7 +734,7 @@ theorem componentMultiplicity_id_eq_length_localization {X : Scheme.{u}} (x : X)
     dsimp only [fId, A]
     simp only [Scheme.Hom.stalkMap_id]
     rfl
-  have hlen := length_self_eq_of_ringEquiv fId hId e
+  have hlen := AlgebraicGeometry.length_self_eq_of_ringEquiv fId hId e
   change @Module.length A A _ _ (Module.compHom A fId) = _ at hlen
   unfold componentMultiplicity
   change ((@Module.length A A _ _ (Module.compHom A fId)).toNat : ℤ) = _
@@ -761,8 +761,8 @@ theorem cycleAssociatedToClosedSubscheme_sup_apply_eq_length (C : ChowSituation.
     (x : Y) (hxI : x ∈ I.support) (hxD : x ∈ D.support)
     (hxdim : relativeDimension C.dimensionFunction f x = k)
     (U : Y.affineOpens) (hxU : x ∈ U.val) (a : Γ(Y, U.val))
-    (haD : IdealSheafData.stalk D x = Ideal.span {(Y.presheaf.germ U.val x hxU).hom a})
-    (p : PrimeSpectrum (Y.presheaf.stalk x)) (haI : IdealSheafData.stalk I x = p.asIdeal) :
+    (haD : AlgebraicGeometry.IdealSheafData.stalk D x = Ideal.span {(Y.presheaf.germ U.val x hxU).hom a})
+    (p : PrimeSpectrum (Y.presheaf.stalk x)) (haI : AlgebraicGeometry.IdealSheafData.stalk I x = p.asIdeal) :
     (cycleAssociatedToClosedSubscheme C f ((I ⊔ D).subschemeι) k).val x =
       (Module.length (Y.presheaf.stalk x)
         (Y.presheaf.stalk x ⧸
@@ -784,7 +784,7 @@ theorem cycleAssociatedToClosedSubscheme_sup_apply_eq_length (C : ChowSituation.
   have hcycle := cycleAssociatedToClosedSubscheme_apply C f (I ⊔ D).subschemeι k ξ hxdim
   have hmult :=
       componentMultiplicity_eq_length_quotient_stalk (I ⊔ D).subschemeι ξ U.val U.property hxU
-  rw [Scheme.IdealSheafData.ker_subschemeι, IdealSheafData.stalk_sup, haI, haD] at hmult
+  rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.IdealSheafData.stalk_sup, haI, haD] at hmult
   rw [hcycle, hmult, sup_comm p.asIdeal]
 
 /-- The coefficient of the fundamental cycle `[Y]_{k + 1}` at the generic point of a component of
@@ -825,7 +825,7 @@ theorem length_quotient_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u
     (x : Y) (hxD : x ∈ D.support)
     (hxdim : relativeDimension C.dimensionFunction f x = k)
     (U : Y.affineOpens) (hxU : x ∈ U.val) (a : Γ(Y, U.val))
-    (haD : IdealSheafData.stalk D x = Ideal.span {(Y.presheaf.germ U.val x hxU).hom a})
+    (haD : AlgebraicGeometry.IdealSheafData.stalk D x = Ideal.span {(Y.presheaf.germ U.val x hxU).hom a})
     (ha : IsSMulRegular (Y.presheaf.stalk x) ((Y.presheaf.germ U.val x hxU).hom a))
     (ham : (Y.presheaf.germ U.val x hxU).hom a ∈
       IsLocalRing.maximalIdeal (Y.presheaf.stalk x))
@@ -859,7 +859,7 @@ theorem length_quotient_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u
       simpa only [zero_add, add_comm] using add_le_add_right
         (ringKrullDim_nonneg_of_nontrivial (R := R ⧸ Ideal.span {b})) 1).trans
       (ringKrullDim_quotient_succ_le_of_nonZeroDivisor hb)
-  rw [natCast_length_quotient_span_eq_sum_minimalPrimes b ha hdim hfinite]
+  rw [AlgebraicGeometry.natCast_length_quotient_span_eq_sum_minimalPrimes b ha hdim hfinite]
   let T := {W : irreducibleComponents Y //
     deltaDimension C f
       ⟨W.val, W.property.1, isClosed_of_mem_irreducibleComponents W.val W.property⟩ = k + 1}
@@ -900,14 +900,14 @@ theorem length_quotient_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u
       exact hxI
   change _ = ∑ᶠ W : T, F W
   rw [hrestrict]
-  let E := e.trans (irreducibleComponentsEquivMinimalPrimes x)
+  let E := e.trans (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x)
   refine (finsum_eq_of_bijective E E.bijective ?_).symm
   intro W
   let p := (E W).val
   have hp : p.asIdeal ∈ minimalPrimes R := (E W).property
   have hpW : Y.fromSpecStalk x p = (genericPoints.ofComponent W.val.val : Y) :=
-    fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x (e W)
-  have hI := stalk_vanishingIdeal_eq_of_mem_minimalPrimes x W.val.val W.property p hp
+    AlgebraicGeometry.fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x (e W)
+  have hI := AlgebraicGeometry.stalk_vanishingIdeal_eq_of_mem_minimalPrimes x W.val.val W.property p hp
     (hpW ▸ (genericPoints.isGenericPoint_ofComponent W.val.val).mem)
   have hcoef := cycleAssociatedToClosedSubscheme_sup_apply_eq_length C f
     (Scheme.IdealSheafData.vanishingIdeal
@@ -973,16 +973,16 @@ theorem zeroCycle_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u}}
     obtain ⟨U, eU, hxU, -⟩ := Stacks.Divisors.exists_affine_frame_subset Y L x ⊤ trivial
     set eΓ := Stacks.Divisors.frameSections Y L eU with heΓ
     set a : Γ(Y, U.val) := eΓ (L.presheaf.map (homOfLE le_top).op (s.eval (op ⊤))) with hadef
-    have hDstalk : IdealSheafData.stalk D x =
+    have hDstalk : AlgebraicGeometry.IdealSheafData.stalk D x =
         Ideal.span {(Y.presheaf.germ U.val x hxU).hom a} :=
       Stacks.Divisors.stalk_zeroScheme_eq_span_germ L (s.eval (op ⊤)) U eΓ a rfl x hxU
     have hkerD : RingHom.ker ((D.subschemeι.stalkMap ξ.val).hom) =
         Ideal.span {(Y.presheaf.germ U.val (D.subschemeι ξ.val)
           (by simpa [hξx] using hxU)).hom a} := by
-      have hker := stalk_ker_eq_of_affine_target D.subschemeι ξ.val U.val U.property
+      have hker := AlgebraicGeometry.stalk_ker_eq_of_affine_target D.subschemeι ξ.val U.val U.property
         (by simpa [hξx] using hxU)
       have hker' : RingHom.ker ((D.subschemeι.stalkMap ξ.val).hom) =
-          IdealSheafData.stalk D (D.subschemeι ξ.val) := by
+          AlgebraicGeometry.IdealSheafData.stalk D (D.subschemeι ξ.val) := by
         simpa [hDdef] using hker.symm
       cases hξx
       exact hker'.trans hDstalk
@@ -995,8 +995,8 @@ theorem zeroCycle_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u}}
         (LocallyFreeRank.stalkLMap (L.unitHomEquiv.symm s).val x₀) := hinjective
     have hinjmul : Function.Injective (fun r : Y.presheaf.stalk x₀ =>
         LocallyFreeRank.stalkLMap (L.unitHomEquiv.symm s).val x₀
-          ((structureSheafStalkLinearEquiv Y x₀).symm r)) := fun r t hrt =>
-      (structureSheafStalkLinearEquiv Y x₀).symm.injective (hstalkinj hrt)
+          ((AlgebraicGeometry.structureSheafStalkLinearEquiv Y x₀).symm r)) := fun r t hrt =>
+      (AlgebraicGeometry.structureSheafStalkLinearEquiv Y x₀).symm.injective (hstalkinj hrt)
     have hsU : L.presheaf.map (homOfLE le_top).op (s.eval (op ⊤)) = a • eΓ.symm 1 := by
       refine eΓ.injective ?_
       calc
@@ -1020,10 +1020,10 @@ theorem zeroCycle_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u}}
       intro r hr
       refine hinjmul ?_
       dsimp only
-      rw [stalkLMap_unitHomEquiv_symm_apply L s x₀
-          ((structureSheafStalkLinearEquiv Y x₀).symm r),
-        stalkLMap_unitHomEquiv_symm_apply L s x₀
-          ((structureSheafStalkLinearEquiv Y x₀).symm (0 : Y.presheaf.stalk x₀)),
+      rw [AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply L s x₀
+          ((AlgebraicGeometry.structureSheafStalkLinearEquiv Y x₀).symm r),
+        AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply L s x₀
+          ((AlgebraicGeometry.structureSheafStalkLinearEquiv Y x₀).symm (0 : Y.presheaf.stalk x₀)),
         LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply, hsx, smul_smul, zero_smul,
         show r * (Y.presheaf.germ U.val x₀ hxU).hom a = 0 from (mul_comm _ _).trans hr, zero_smul]
     have ham : (Y.presheaf.germ U.val x₀ hxU).hom a ∈
@@ -1032,7 +1032,7 @@ theorem zeroCycle_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u}}
         (RingHom.ker_ne_top (D.subschemeι.stalkMap ξ.val).hom) ?_
       rw [hkerD]
       exact Ideal.subset_span (Set.mem_singleton _)
-    have hfin := isFiniteLength_stalk_of_isGenericPoint_component C f D.subschemeι
+    have hfin := AlgebraicGeometry.isFiniteLength_stalk_of_isGenericPoint_component C f D.subschemeι
       (genericPoints.component ξ).val (genericPoints.component ξ).property ξ.val
       (genericPoints.isGenericPoint ξ)
     let : Module (Y.presheaf.stalk x₀) (D.subscheme.presheaf.stalk ξ.val) :=
@@ -1040,7 +1040,7 @@ theorem zeroCycle_eq_sum_components (C : ChowSituation.{u}) {Y : Scheme.{u}}
     have hfinite : Module.length (Y.presheaf.stalk x₀)
         (Y.presheaf.stalk x₀ ⧸
           Ideal.span {(Y.presheaf.germ U.val x₀ hxU).hom a}) ≠ ⊤ := by
-      rw [← hkerD, length_quotient_ker_eq_length _ (D.subschemeι.stalkMap_surjective ξ.val)]
+      rw [← hkerD, AlgebraicGeometry.length_quotient_ker_eq_length _ (D.subschemeι.stalkMap_surjective ξ.val)]
       exact Module.length_ne_top_iff.mpr hfin
     exact length_quotient_eq_sum_components C f D k hY hD x₀
       (by

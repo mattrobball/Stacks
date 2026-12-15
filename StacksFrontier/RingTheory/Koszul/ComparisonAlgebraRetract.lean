@@ -25,6 +25,7 @@ propagated to a sequence.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
@@ -51,3 +52,4 @@ def comparisonHomotopyRetract (f : R) {N t : ℕ} (h : t ≤ N) :
   htp_eq a := comparisonHomotopy_eq f N t a
 
 end Koszul
+end Stacks

@@ -66,7 +66,7 @@ hypothesis is read the same way, as in Tag 0FYQ's `AlgebraicGeometry.IsFourierMu
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -95,8 +95,8 @@ endofunctor of `D_perf(𝒪_X)` it induces is isomorphic to the identity. -/
 def RepresentsIdentityOnPerfect {X S : Scheme.{u}} (f : X ⟶ S)
     (K : DerivedCategory (Limits.pullback f f).Modules) : Prop :=
   ∃ hΦ : ∀ M : (perfectDerivedObjects X).FullSubcategory,
-      perfectDerivedObjects X ((fourierMukai f f K).obj M.obj),
-    Nonempty (fourierMukaiOn f f K (perfectDerivedObjects X) (perfectDerivedObjects X) hΦ ≅ 𝟭 _)
+      perfectDerivedObjects X ((AlgebraicGeometry.fourierMukai f f K).obj M.obj),
+    Nonempty (AlgebraicGeometry.fourierMukaiOn f f K (perfectDerivedObjects X) (perfectDerivedObjects X) hΦ ≅ 𝟭 _)
 
 end Stacks.Duality
 

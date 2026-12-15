@@ -42,6 +42,7 @@ compactness passes to the third vertex of a distinguished triangle.
 * [Stacks Project, Tag 08GV](https://stacks.math.columbia.edu/tag/08GV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
@@ -58,18 +59,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every perfect object of `D(𝒪_W)` is compact relative to `D_QCoh(𝒪_W)`. -/
 def PerfectIsQcohCompact (W : AlgebraicSpaces B S hS) : Prop :=
@@ -126,21 +128,21 @@ compact objects. -/
 theorem isCompactObject_obj_of_adjunction {D E : Type*} [Category D] [Preadditive D]
     [Category E] [Preadditive E] {L : D ⥤ E} {G : E ⥤ D} [L.Additive] [G.Additive]
     (adj : L ⊣ G) [∀ I : Type u, PreservesColimitsOfShape (Discrete I) G] (K : D)
-    (hK : IsCompactObject.{u} K) : IsCompactObject.{u} (L.obj K) := by
+    (hK : CategoryTheory.IsCompactObject.{u} K) : CategoryTheory.IsCompactObject.{u} (L.obj K) := by
   classical
   refine ⟨@fun I _ A _ => ?_⟩
   have hc : IsColimit (Cofan.mk (G.obj (∐ A)) fun i => G.map (Sigma.ι A i)) :=
     (isColimitMapCoconeCofanMkEquiv G A (Sigma.ι A))
       (isColimitOfPreserves G (coproductIsCoproduct A))
   exact (bijective_cofanMap_map_iff_of_adjunction adj K (Sigma.ι A)).1
-    (bijective_cofanMap K hK _ hc)
+    (CategoryTheory.bijective_cofanMap K hK _ hc)
 
 /-- **`Lf^*` preserves compact objects of `D_QCoh`** along a quasi-compact quasi-separated
 morphism of algebraic spaces. -/
 theorem isCompactObject_quasicoherentDerivedModulePullback {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) (hE : IsCompactObject.{u} E) :
-    IsCompactObject.{u} ((quasicoherentDerivedModulePullback f).obj E) := by
+    (E : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) (hE : CategoryTheory.IsCompactObject.{u} E) :
+    CategoryTheory.IsCompactObject.{u} ((quasicoherentDerivedModulePullback f).obj E) := by
   have := fun I : Type u => preservesCoproducts_quasicoherentDerivedPushforward B S hS f hfqc hfqs I
   have : (quasicoherentDerivedModulePullback (B := B) (S := S) (hS := hS) f).Additive :=
     (quasicoherentDerivedModuleAdjunction B S hS f hfqc hfqs).left_adjoint_additive
@@ -158,24 +160,24 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- The image of a compact object of `D_QCoh` of a represented affine algebraic space under the
 inverse of the equivalence with the derived category of modules is perfect. -/
 private theorem isPerfect_inverse_obj_of_isCompactObject_yoneda (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
-    (hE : IsCompactObject.{u} E) :
+    (hE : CategoryTheory.IsCompactObject.{u} E) :
     StacksDraft.Perfect.IsPerfect
       ((representedAffineDerivedEquivalence B S hS U).inverse.obj E) := by
   let e := representedAffineDerivedEquivalence B S hS U
   have : e.inverse.Additive := Functor.additive_of_preserves_binary_products _
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact (StacksDraft.Perfect.isPerfect_iff_isCompactObject _).2
-    ((isCompactObject_iff_isCompactObject_obj e.inverse E).1 hE)
+    ((CategoryTheory.isCompactObject_iff_isCompactObject_obj e.inverse E).1 hE)
 
 /-- **Compact objects of `D_QCoh` of a represented affine algebraic space are perfect.** -/
 theorem isPerfect_of_isCompactObject_yoneda (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
-    (hE : IsCompactObject.{u} E) :
+    (hE : CategoryTheory.IsCompactObject.{u} E) :
     (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).IsPerfect
       E.obj := by
   have hP := isPerfect_inverse_obj_of_isCompactObject_yoneda U E hE
@@ -187,10 +189,10 @@ theorem isPerfect_of_isCompactObject_yoneda (U : BigFppfOver B S hS)
 /-- Compact objects of `D_QCoh` of a represented affine algebraic space have a strictly perfect
 model. -/
 theorem hasStrictlyPerfectModel_of_isCompactObject_yoneda (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
-    (hE : IsCompactObject.{u} E) :
+    (hE : CategoryTheory.IsCompactObject.{u} E) :
     HasStrictlyPerfectModel B S hS (Y := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       E.obj := by
   have hP := isPerfect_inverse_obj_of_isCompactObject_yoneda U E hE
@@ -204,7 +206,7 @@ end Affine
 theorem isPerfect_of_isCompactObject_of_isAffineSpace (X : AlgebraicSpaces B S hS)
     (hX : IsAffineSpace B S hS X.obj) (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj
         X.property)
-    (hE : IsCompactObject.{u} E) :
+    (hE : CategoryTheory.IsCompactObject.{u} E) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj := by
   have hZ := B.contains_terminal
   obtain ⟨T₀, hT₀, ⟨i⟩⟩ := hX
@@ -237,13 +239,13 @@ theorem isPerfect_of_isCompactObject_of_isAffineSpace (X : AlgebraicSpaces B S h
 object of `D_QCoh` is perfect. -/
 theorem isPerfect_of_isCompactObject (X : AlgebraicSpaces B S hS)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hE : IsCompactObject.{u} E) :
+    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hE : CategoryTheory.IsCompactObject.{u} E) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj := by
   have hZ := B.contains_terminal
   refine isPerfect_of_hasStrictlyPerfectModel_chart E.obj fun U =>
     ⟨fun W _ => IsAffineChart B S hS X.obj W, generate_isAffineChart_mem_topology B S hS X U,
       fun V g hV => ?_⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) := hV
   let p := chartToSpace B S hS X V
   have hpqc : IsQuasiCompact B S hS p.hom :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.property hqs
@@ -260,3 +262,4 @@ theorem isPerfect_of_isCompactObject (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

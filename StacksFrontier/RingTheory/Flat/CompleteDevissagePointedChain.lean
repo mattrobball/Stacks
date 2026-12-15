@@ -68,11 +68,13 @@ same type and nothing more is needed.
 * [Stacks Project, Tag 05HZ](https://stacks.math.columbia.edu/tag/05HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- A complete dévissage of `N/S/R` over a prime `r` of `R` whose stages carry the pointed data
 of Stacks 05HZ, compatible with a prime `q` of `S`.
@@ -172,3 +174,4 @@ end PointedCompleteDevissage
 end Module
 
 end
+end Stacks

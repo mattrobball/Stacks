@@ -19,6 +19,7 @@ of presheaves of modules is short exact, as soon as this holds at every object o
   short exact as soon as it is short exact at every object of the site.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -26,6 +27,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w w' v₁ u₁
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {E : Type u₁} [Category.{v₁} E] {R : Eᵒᵖ ⥤ RingCat.{w'}}
 
@@ -41,11 +43,11 @@ theorem isZero_iff_forall_isZero_obj (M : PresheafOfModules.{w} R) :
 /-- A short complex of presheaves of modules is short exact as soon as it is short exact at
 every object of the site. -/
 theorem shortExact_of_objectwise (S : ShortComplex (PresheafOfModules.{w} R))
-    (h : ∀ X, (S.map (evaluation R X)).ShortExact) : S.ShortExact where
+    (h : ∀ X, (S.map (_root_.PresheafOfModules.evaluation R X)).ShortExact) : S.ShortExact where
   exact := by
     rw [ShortComplex.exact_iff_isZero_homology, isZero_iff_forall_isZero_obj]
     intro X
-    exact (S.mapHomologyIso (evaluation R X)).isZero_iff.mp
+    exact (S.mapHomologyIso (_root_.PresheafOfModules.evaluation R X)).isZero_iff.mp
       ((ShortComplex.exact_iff_isZero_homology _).mp (h X).exact)
   mono_f := PresheafOfModules.mono_of_injective (f := S.f) fun {X} =>
     (ModuleCat.mono_iff_injective _).1 (h X).mono_f
@@ -55,3 +57,4 @@ theorem shortExact_of_objectwise (S : ShortComplex (PresheafOfModules.{w} R))
 end PresheafOfModules
 
 end
+end Stacks

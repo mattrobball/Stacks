@@ -59,9 +59,10 @@ specified by their projections at every level together with formulas on universa
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -821,3 +822,4 @@ public theorem exists_dividedPowerDifferentialsCompletionEquiv
 end Crystalline
 
 end
+end Stacks

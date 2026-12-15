@@ -105,21 +105,23 @@ hypothesis of Stacks 0CVL — gets it by `and_comm`.
 * [Stacks Project, Tag 03XF](https://stacks.math.columbia.edu/tag/03XF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Let `S` be a scheme, let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is
@@ -148,18 +150,18 @@ further hypothesis. -/
 theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finiteType (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] [G.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] [(SheafOfModules.IsQuasicoherentOnSite G)]
     (x : points B S hS X.obj)
     (hflat : IsFlatOverAtPoint B S hS X.property f.hom F x) :
     IsWeaklyAssociatedPoint B S hS X (F ⊗ (modulePullback B S hS f).obj G) x ↔
       (IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.obj f.hom x) ∧
         x ∈ relativeWeaklyAssociatedPoints B S hS f F) := by
   obtain ⟨d, w, rfl⟩ := exists_chartDiagram_chartSchemeToPoints_eq B S hS f x
-  have : (F ⊗ (modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ (modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_tensorObj_modulePullback_of_isQuasicoherentOnSite B S hS f F G
   obtain ⟨cmp⟩ := nonempty_restrictToChart_tensor_modulePullback_chartDiagram B S hS f F G
     inferInstance inferInstance inferInstance d
-  have : LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (chartDiagramSchemeMap B S hS f d) :=
     locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
   have : (chartDiagramRestrictSource B S hS f F d).IsQuasicoherent :=
     isQuasicoherent_restrictToChart B S hS X F inferInstance d.U
@@ -173,7 +175,7 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finiteType (f : X �
       IsRelativeWeaklyAssociatedPoint B S hS f F (chartSchemeToPoints B S hS X.obj d.U w) := by
     refine ⟨isRelativeWeaklyAssociatedPoint_of_mem_relativeAssassin_chartDiagram B S hS f F
       inferInstance d w, fun hx => ?_⟩
-    rw [← _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints_eq_relativeAssassin
+    rw [← relativeWeaklyAssociatedPoints_eq_relativeAssassin
       (chartDiagramSchemeMap B S hS f d) (chartDiagramRestrictSource B S hS f F d)]
     exact mem_relativeWeaklyAssociatedPoints_chartDiagram B S hS f F inferInstance d w hx
   exact isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram B S hS f F G d w cmp
@@ -185,3 +187,4 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_finiteType (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

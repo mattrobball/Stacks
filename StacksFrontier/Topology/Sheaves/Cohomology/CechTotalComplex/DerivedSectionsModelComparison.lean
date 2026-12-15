@@ -83,7 +83,7 @@ the proof of the statements that use both, and not the statement of a tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.GlobalKunneth
@@ -104,7 +104,7 @@ theorem isIso_derivedSectionsOverOpenUnit_app_of_isKInjective
     IsIso ((derivedSectionsOverOpenUnit X U).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1}
       (homotopySectionsOverOpen X U) (exists_quasiIso_isKInjective X)).2
     DerivedCategory.Qh (derivedSectionsOverOpen X U) (derivedSectionsOverOpenUnit X U) I hI

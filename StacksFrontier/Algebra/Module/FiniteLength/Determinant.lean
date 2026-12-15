@@ -67,6 +67,7 @@ exact-sequence laws are proved once, for the triple of invariants
 * [Stacks Project, Tag 0GT0](https://stacks.math.columbia.edu/tag/0GT0)
 -/
 
+namespace Stacks
 namespace FiniteLengthEndomorphism
 
 /-! ### The residue-field invariants of a stable composition series -/
@@ -1345,3 +1346,4 @@ open scoped TensorProduct
 end
 
 end FiniteLengthEndomorphism
+end Stacks

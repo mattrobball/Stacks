@@ -81,11 +81,12 @@ smooth, and formal smoothness for the adic topology passes to the completion.
 * [Stacks Project, Tag 06SM](https://stacks.math.columbia.edu/tag/06SM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe m t u v w uF vF
 
@@ -2012,3 +2013,4 @@ end Existence
 end Deformation
 
 end
+end Stacks

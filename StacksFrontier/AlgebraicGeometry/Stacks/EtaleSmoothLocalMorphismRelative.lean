@@ -114,15 +114,17 @@ tag's covering set. The key `"representable morphism"` is carried by the equival
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative property implies the existential étale-smooth diagram test, Stacks 0CIF.**
 Let `P` be a property of morphisms of algebraic spaces over `S` stable under base change and
@@ -154,14 +156,14 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
   obtain ⟨V, hV, b₀, hbsm, hbsu⟩ :=
     exists_isAlgebraicSpace_smooth_surjectiveOnObjects_presentation B S hS 𝒴.property
   -- the canonical 2-fibre product square over `(b₀, f)`, in both orders of its two factors
-  set R : Bicategory.TwoCommSq b₀ f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b₀ f.hom
-  set R' : Bicategory.TwoCommSq f.hom b₀ :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₀
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b₀ f.hom
-  have hR' : Bicategory.IsTwoFibreProduct R' :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₀
+  set R : CategoryTheory.Bicategory.TwoCommSq b₀ f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b₀ f.hom
+  set R' : CategoryTheory.Bicategory.TwoCommSq f.hom b₀ :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₀
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b₀ f.hom
+  have hR' : CategoryTheory.Bicategory.IsTwoFibreProduct R' :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₀
   -- the projection to the slice is the base change of `f`, so it has the relative property
   have hRfstRep : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒳.val 𝒴.val
@@ -179,16 +181,16 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
       (fibredCategory B S hS V) 𝒴.val 𝒳.val b₀ f.hom R' hR' hbsm.1 hbsm.2
   let sw := twoFibreProductSwapMap B S hS f.hom b₀
   have hswEquiv : Functor.IsEquivalence sw.hom.toFunctor := by
-    change Functor.IsEquivalence (TwoFibreProductOver.swap _ _ _ _ _)
+    change Functor.IsEquivalence (CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _)
     infer_instance
   have he : ∀ (V : BigFppfOver B S hS)
       (y : BigFppfOver B V.left.obj V.left.property ⥤
           𝒳.val.val.obj), y ⋙ 𝒳.val.val.p = Over.map V.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) R.pt.val.p 𝒳.val.val.p y
-          (CatFiberedInGroupoids.homFunctor R.snd))
-        (TwoFibreProductOver.fst (Over.map V.hom) R'.pt.val.p 𝒳.val.val.p y
-          (CatFiberedInGroupoids.homFunctor R'.fst))) :=
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) R.pt.val.p 𝒳.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor R.snd))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) R'.pt.val.p 𝒳.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor R'.fst))) :=
     fun V y hy => nonempty_equivalenceOver_fst_of_equivalence_source B S hS sw.hom R'.fst.hom
       V y hy
   have hreprsnd : IsRepresentableByAlgebraicSpaces B S hS R.snd.hom :=
@@ -198,7 +200,7 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
     relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS
       (Space.smoothMorphismProperty B S hS) R'.fst R.snd he hsmfst'
   have hsusnd : IsSurjectiveOnObjects B S hS R.pt.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor R.snd) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor R.snd) :=
     isSurjectiveOnObjects_twoFibreProductSnd.{u, u, u} B S hS
       (fibredCategory B S hS V) 𝒴.val 𝒳.val b₀ f.hom hbsu
   -- Stacks 0300: the apex of the square is representable by an algebraic space
@@ -206,7 +208,7 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
     (fibredCategory B S hS V) 𝒳.val b₀.hom f.hom.hom hf
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV)
   let eU : StacksRepresentableCFG.EquivalenceOver R.pt.val.p
-    (presheafOfCategories (U ⋙ typeToCat)).p := eU₀
+    (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p := eU₀
   let aInv : fibredCategory B S hS U ⟶ R.pt := equivalenceOverInvMap B S hS U eU
   -- the left vertical 1-morphism of the diagram
   let a₀ : fibredCategory B S hS U ⟶ 𝒳.val := aInv ≫ R.snd
@@ -214,10 +216,10 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
     isRelativelySmooth_comp B S hS aInv R.snd
       (isRelativelySmooth_equivalenceOverInvMap (𝒳 := R.pt) B S hS U hU eU) ⟨hreprsnd, hsmsnd⟩
   have hasu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor a₀) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS U).val.p R.pt.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor aInv) (CatFiberedInGroupoids.homFunctor R.snd)
-      (CatFiberedInGroupoids.homFunctor_comp_p R.snd)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor aInv) (CategoryTheory.CatFiberedInGroupoids.homFunctor R.snd)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p R.snd)
       (isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := R.pt) B S hS U eU) hsusnd
   -- the top horizontal morphism of algebraic spaces, from Stacks 04SW
   set hTop := representingMap B S hS (fibredCategory B S hS U)
@@ -253,7 +255,7 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
     Bicategory.whiskerRightIso eIso b₀ ≪≫ Bicategory.associator aInv R.fst b₀ ≪≫
       Bicategory.whiskerLeftIso aInv R.iso ≪≫ (Bicategory.associator aInv R.snd f.hom).symm
   -- the comparison of the diagram's cone with the canonical 2-fibre product
-  let k₁ : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a₀ b₀ hTop η) R :=
+  let k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a₀ b₀ hTop η) R :=
     { hom := aInv
       isoFst := eIso
       isoSnd := Iso.refl a₀
@@ -265,8 +267,8 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
     change Functor.IsEquivalence eU.inv.functor
     exact eU.toEquivalence.symm.isEquivalence_functor
   -- so the cone is itself a 2-fibre product
-  have hdiag : Bicategory.IsTwoFibreProduct (diagramCone B S hS f.hom a₀ b₀ hTop η) :=
-    Bicategory.isTwoFibreProduct_of_isEquivalence_to hR k₁ haInvEquiv
+  have hdiag : CategoryTheory.Bicategory.IsTwoFibreProduct (diagramCone B S hS f.hom a₀ b₀ hTop η) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to hR k₁ haInvEquiv
   refine ⟨U, V, hU, hV, Bicategory.InducedBicategory.mkHom a₀,
     Bicategory.InducedBicategory.mkHom b₀, hTop, η, ?_, hbsm, ?_, hPTop⟩
   · exact (pointsMap_surjective_iff_isRelativelySurjective.{u, w, u + 1} B S hS
@@ -278,10 +280,11 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_of_hasRelativeProperty
   obtain ⟨eQ'⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     Q.pt.isFiberedInGroupoids R.pt.isFiberedInGroupoids
     (Quotient.out (hR.from Q)).hom.hom.toFunctor (Quotient.out (hR.from Q)).hom.hom.w
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hR (Quotient.out (hR.from Q)))
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hR (Quotient.out (hR.from Q)))
   exact isRelativelyEtale_preHom_of_isTwoFibreProduct B S hS hdiag hQ k
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU) ⟨U, hU, ⟨eQ'.trans eU⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

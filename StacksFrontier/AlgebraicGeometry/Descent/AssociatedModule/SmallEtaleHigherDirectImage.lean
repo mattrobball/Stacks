@@ -46,19 +46,21 @@ affine objects, which cover every object; it is therefore locally bijective.
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section AffineLocal
 
@@ -160,6 +162,7 @@ end Cohomology
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section HigherDirectImage
 
@@ -237,9 +240,9 @@ def higherDirectImageAssociatedSheafIsoOfZariski (𝓕 : X.obj.Modules) [𝓕.Is
       (((sheafSections (Opens.grothendieckTopology
           ↥(objScheme B X.obj X.property ((smallEtaleBaseChange B a).obj V.obj)))
           AddCommGrpCat.{u}).obj (op ⊤)).rightDerived p).obj
-        ((SheafOfModules.toSheaf _).obj ((Scheme.Modules.pullback
+        ((SheafOfModules.toSheaf _).obj ((AlgebraicGeometry.Scheme.Modules.pullback
           (objHom B X.obj X.property ((smallEtaleBaseChange B a).obj V.obj))).obj 𝓕)) ≅
-        AddCommGrpCat.of Γ((Scheme.Modules.pullback ((toOver B Y.obj Y.property).obj V.obj).hom).obj
+        AddCommGrpCat.of Γ((AlgebraicGeometry.Scheme.Modules.pullback ((toOver B Y.obj Y.property).obj V.obj).hom).obj
           G, ⊤))
     (hΘ : ∀ {V₁ V₂ : SmallAffineEtale B Y.obj Y.property} (g : V₁ ⟶ V₂),
       objPullbackCohomologyMap ((smallEtaleBaseChange B a).map
@@ -272,3 +275,5 @@ def higherDirectImageAssociatedSheafIsoOfZariski (𝓕 : X.obj.Modules) [𝓕.Is
 
 end HigherDirectImage
 end AlgebraicGeometry.SmallEtale
+end
+end Stacks

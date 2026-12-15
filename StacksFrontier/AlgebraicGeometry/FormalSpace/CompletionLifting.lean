@@ -34,21 +34,23 @@ points over `v` (Tag 02HX).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of the site from `Spec D`, with structure morphism `t`, to an object `V`, given
 by a morphism of schemes `α : Spec D ⟶ V` over `S`. -/
-def affineOverHom {D : Type u} [CommRing D] (hD : B.Contains (Spec (.of D)))
-    (t : Spec (.of D) ⟶ S) {V : BigFppfOver B S hS}
-    (α : Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
+def affineOverHom {D : Type u} [CommRing D] (hD : B.Contains (AlgebraicGeometry.Spec (.of D)))
+    (t : AlgebraicGeometry.Spec (.of D) ⟶ S) {V : BigFppfOver B S hS}
+    (α : AlgebraicGeometry.Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
     (hα : α ≫ ((Over.post B.inclusion).obj V : Over S).hom = t) :
     affineOver B S hS hD t ⟶ V :=
   Over.homMk (ObjectProperty.homMk α) (by
@@ -57,9 +59,9 @@ def affineOverHom {D : Type u} [CommRing D] (hD : B.Contains (Spec (.of D)))
 
 /-- The underlying morphism of schemes of `affineOverHom B S hS hD t α hα` is `α`. -/
 @[simp]
-theorem toScheme_map_affineOverHom {D : Type u} [CommRing D] (hD : B.Contains (Spec (.of D)))
-    (t : Spec (.of D) ⟶ S) {V : BigFppfOver B S hS}
-    (α : Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
+theorem toScheme_map_affineOverHom {D : Type u} [CommRing D] (hD : B.Contains (AlgebraicGeometry.Spec (.of D)))
+    (t : AlgebraicGeometry.Spec (.of D) ⟶ S) {V : BigFppfOver B S hS}
+    (α : AlgebraicGeometry.Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
     (hα : α ≫ ((Over.post B.inclusion).obj V : Over S).hom = t) :
     (BigFppfOver.toScheme B S hS).map (affineOverHom B S hS hD t α hα) = α := rfl
 
@@ -73,23 +75,23 @@ def LiftsAtCompletion (V : BigFppfOver B S hS)
     (g : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ W)
     (v : ((Over.post B.inclusion).obj V : Over S).left) : Prop :=
   ∀ ⦃D' D : CommRingCat.{u}⦄ (φ : D' ⟶ D), InfinitesimalLifting.IsSmallExtension φ →
-    ∀ [IsLocalRing D] (hD : B.Contains (Spec (.of D))) (hD' : B.Contains (Spec (.of D')))
-      (s : Spec (.of D') ⟶ S)
-      (α : Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
-      (hα : α ≫ ((Over.post B.inclusion).obj V : Over S).hom = Spec.map φ ≫ s),
+    ∀ [IsLocalRing D] (hD : B.Contains (AlgebraicGeometry.Spec (.of D))) (hD' : B.Contains (AlgebraicGeometry.Spec (.of D')))
+      (s : AlgebraicGeometry.Spec (.of D') ⟶ S)
+      (α : AlgebraicGeometry.Spec (.of D) ⟶ ((Over.post B.inclusion).obj V : Over S).left)
+      (hα : α ≫ ((Over.post B.inclusion).obj V : Over S).hom = AlgebraicGeometry.Spec.map φ ≫ s),
       α.base (IsLocalRing.closedPoint D) = v →
       (α.residueFieldMap (IsLocalRing.closedPoint D)).hom.Finite →
       ∀ (ha : Space.HasImageIn B S hS (yoneda.obj V) Z
-          (affineOver B S hS hD (Spec.map φ ≫ s)) (affineOverHom B S hS hD _ α hα))
+          (affineOver B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s)) (affineOverHom B S hS hD _ α hα))
         (z : W.obj.obj (op (affineOver B S hS hD' s))),
-        W.obj.map (affineOverHom B S hS hD (Spec.map φ ≫ s) (V := affineOver B S hS hD' s)
-          (Spec.map φ) rfl).op z =
+        W.obj.map (affineOverHom B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s) (V := affineOver B S hS hD' s)
+          (AlgebraicGeometry.Spec.map φ) rfl).op z =
           g.hom.app _ (presheafSection B S hS _ ha) →
-        ∃ (β : Spec (.of D') ⟶ ((Over.post B.inclusion).obj V : Over S).left)
+        ∃ (β : AlgebraicGeometry.Spec (.of D') ⟶ ((Over.post B.inclusion).obj V : Over S).left)
           (hβ : β ≫ ((Over.post B.inclusion).obj V : Over S).hom = s)
           (hb : Space.HasImageIn B S hS (yoneda.obj V) Z
             (affineOver B S hS hD' s) (affineOverHom B S hS hD' s β hβ)),
-          Spec.map φ ≫ β = α ∧ g.hom.app _ (presheafSection B S hS _ hb) = z
+          AlgebraicGeometry.Spec.map φ ≫ β = α ∧ g.hom.app _ (presheafSection B S hS _ hb) = z
 
 /-- A section has point-set image in the inverse image of `T` exactly when its image under the
 morphism has point-set image in `T`. -/
@@ -116,17 +118,17 @@ theorem hasImageIn_preimage_iff {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (
 
 /-- The spectrum of an Artinian local ring has only its closed point. -/
 theorem eq_closedPoint_of_isArtinianRing (D : CommRingCat.{u}) [IsLocalRing D] [IsArtinianRing D]
-    (y : Spec D) : y = IsLocalRing.closedPoint D := by
+    (y : AlgebraicGeometry.Spec D) : y = IsLocalRing.closedPoint D := by
   have := y.isPrime
   exact PrimeSpectrum.ext
     (IsLocalRing.eq_maximalIdeal (IsArtinianRing.isMaximal_of_isPrime y.asIdeal))
 
 /-- Followed by an open immersion, a morphism with finite residue field map at a point still has
 a finite residue field map there. -/
-private theorem finite_residueFieldMap_comp_of_isOpenImmersion {X Y Z : Scheme.{u}} (α : X ⟶ Y)
-    (f : Y ⟶ Z) [IsOpenImmersion f] (x : X) (h : (α.residueFieldMap x).hom.Finite) :
+private theorem finite_residueFieldMap_comp_of_isOpenImmersion {X Y Z : AlgebraicGeometry.Scheme.{u}} (α : X ⟶ Y)
+    (f : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion f] (x : X) (h : (α.residueFieldMap x).hom.Finite) :
     ((α ≫ f).residueFieldMap x).hom.Finite := by
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact RingHom.Finite.comp h (RingHom.Finite.of_surjective _
     (ConcreteCategory.bijective_of_isIso (f.residueFieldMap (α.base x))).2)
 
@@ -134,24 +136,24 @@ private theorem finite_residueFieldMap_comp_of_isOpenImmersion {X Y Z : Scheme.{
 then the image of `β'` lies in the image of `f`. -/
 private theorem range_subset_range_of_isArtinianRing {D' D : CommRingCat.{u}} [IsLocalRing D']
     [IsArtinianRing D'] [IsLocalRing D] (φ : D' ⟶ D) (hφ : Function.Surjective φ.hom)
-    {X Y : Scheme.{u}} (β' : Spec D' ⟶ X) (α : Spec D ⟶ Y) (f : Y ⟶ X)
-    (h : Spec.map φ ≫ β' = α ≫ f) : Set.range β'.base ⊆ Set.range f.base := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (β' : AlgebraicGeometry.Spec D' ⟶ X) (α : AlgebraicGeometry.Spec D ⟶ Y) (f : Y ⟶ X)
+    (h : AlgebraicGeometry.Spec.map φ ≫ β' = α ≫ f) : Set.range β'.base ⊆ Set.range f.base := by
   rintro _ ⟨y, rfl⟩
-  have hy : y = (Spec.map φ).base (IsLocalRing.closedPoint D) := by
+  have hy : y = (AlgebraicGeometry.Spec.map φ).base (IsLocalRing.closedPoint D) := by
     rw [eq_closedPoint_of_isArtinianRing D' y]
     have : IsLocalHom φ.hom := IsLocalHom.of_surjective φ.hom hφ
-    exact (Spec_closedPoint (f := φ)).symm
+    exact (AlgebraicGeometry.Spec_closedPoint (f := φ)).symm
   refine ⟨α.base (IsLocalRing.closedPoint D), ?_⟩
   rw [hy]
   change (α ≫ f).base (IsLocalRing.closedPoint D) =
-    (Spec.map φ ≫ β').base (IsLocalRing.closedPoint D)
+    (AlgebraicGeometry.Spec.map φ ≫ β').base (IsLocalRing.closedPoint D)
   rw [h]
 
 /-- **The lifting property passes to the completion of an open subscheme.** For an open
 immersion `j : U ⟶ V` of the site, if `G : V_{/Z} ⟶ W` has the lifting property at `j(u)`, then
 `G` precomposed with `j_{/Z} : U_{/j⁻¹Z} ⟶ V_{/Z}` has it at `u`. -/
 theorem liftsAtCompletion_comp_completionSheafMap {U V : BigFppfOver B S hS} (j : U ⟶ V)
-    [IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
+    [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (Z : Set (Space.points B S hS (yoneda.obj V))) (W : FppfSheaf B S hS)
     (G : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ W)
     (u : ((Over.post B.inclusion).obj U : Over S).left)
@@ -161,12 +163,12 @@ theorem liftsAtCompletion_comp_completionSheafMap {U V : BigFppfOver B S hS} (j 
   intro D' D φ hφ _ hD hD' s α hα hpt hfin ha z hz
   let jS : ((Over.post B.inclusion).obj U : Over S).left ⟶
       ((Over.post B.inclusion).obj V : Over S).left := ((Over.post B.inclusion).map j).left
-  have : IsOpenImmersion jS :=
-    inferInstanceAs (IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
+  have : AlgebraicGeometry.IsOpenImmersion jS :=
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
   have hj : jS ≫ ((Over.post B.inclusion).obj V : Over S).hom =
       ((Over.post B.inclusion).obj U : Over S).hom := Over.w ((Over.post B.inclusion).map j)
   have hα' : (α ≫ jS) ≫
-      ((Over.post B.inclusion).obj V : Over S).hom = Spec.map φ ≫ s :=
+      ((Over.post B.inclusion).obj V : Over S).hom = AlgebraicGeometry.Spec.map φ ≫ s :=
     (Category.assoc _ _ _).trans ((congrArg (α ≫ ·) hj).trans hα)
   have hpt' : (α ≫ jS).base (IsLocalRing.closedPoint D) =
       jS u := by
@@ -175,16 +177,16 @@ theorem liftsAtCompletion_comp_completionSheafMap {U V : BigFppfOver B S hS} (j 
   have hfin' : ((α ≫ jS).residueFieldMap (IsLocalRing.closedPoint D)).hom.Finite :=
     finite_residueFieldMap_comp_of_isOpenImmersion α jS _ hfin
   have ha' := (hasImageIn_preimage_iff B S hS (yoneda.map j) Z _ _).mp ha
-  have hz' : W.obj.map (affineOverHom B S hS hD (Spec.map φ ≫ s) (V := affineOver B S hS hD' s)
-      (Spec.map φ) rfl).op z = G.hom.app _ (presheafSection B S hS _ ha') := by
+  have hz' : W.obj.map (affineOverHom B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s) (V := affineOver B S hS hD' s)
+      (AlgebraicGeometry.Spec.map φ) rfl).op z = G.hom.app _ (presheafSection B S hS _ ha') := by
     rw [hz]
     exact congrArg (G.hom.app _)
       (completionSheafMap_presheafSection B S hS (yoneda.map j) Z _ ha ha')
   obtain ⟨β', hβ', hb', h1', h2'⟩ := hG φ hφ hD hD' s _ hα' hpt' hfin' ha' z hz'
   obtain ⟨_, -, _, -, hsurj, -⟩ := hφ
-  let β := IsOpenImmersion.lift jS β'
+  let β := AlgebraicGeometry.IsOpenImmersion.lift jS β'
     (range_subset_range_of_isArtinianRing φ hsurj β' α jS h1')
-  have hβj : β ≫ jS = β' := IsOpenImmersion.lift_fac _ _ _
+  have hβj : β ≫ jS = β' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hβ : β ≫ ((Over.post B.inclusion).obj U : Over S).hom = s := by
     rw [← hj, ← Category.assoc, hβj, hβ']
   have hcompb : affineOverHom B S hS hD' s β hβ ≫ j = affineOverHom B S hS hD' s β' hβ' := by
@@ -206,3 +208,4 @@ theorem liftsAtCompletion_comp_completionSheafMap {U V : BigFppfOver B S hS} (j 
     exact congrArg (G.hom.app _) (by congr 1)
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

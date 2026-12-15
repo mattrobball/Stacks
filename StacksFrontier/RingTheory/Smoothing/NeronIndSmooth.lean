@@ -82,7 +82,7 @@ namespace Stacks.Smoothing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Separability of a field extension passes to a subextension: if `L/k` is separable and `K`
 embeds into `L` over `k`, then `K/k` is separable. -/

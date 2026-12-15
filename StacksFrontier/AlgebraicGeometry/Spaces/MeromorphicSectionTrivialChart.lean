@@ -69,7 +69,7 @@ and `AlgebraicGeometry.Space.siteChart` converts to the other.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
@@ -110,45 +110,45 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] chartMeromorphicAlgebra
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- An étale scheme chart of `F`, read as an object of the underlying category of the small
 étale ringed site. -/
-abbrev siteChart (V : SmallEtale B S hS F) : (smallEtaleRingedSite B S hS F hF).C := V
+abbrev _root_.Stacks.AlgebraicGeometry.Space.siteChart (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C := V
 
 /-- **A rank-one trivialization over a chart, as a linear isomorphism of the sections.** Let `L`
 be a sheaf of `𝒪_F`-modules which over the slice at an étale scheme chart `V` is the colimit of a
 cofan of one copy of the structure sheaf. Then every chart `W` over `V` carries a section `e` of
 `L`, compatibly with restriction, which is the image of `1` under a linear isomorphism
 `𝒪_F(W) ≅ L(W)`. -/
-theorem exists_generator_linearEquiv_of_isColimit (L : Modules.{u, u} B S hS F hF)
-    (V : SmallEtale B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generator_linearEquiv_of_isColimit (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     (ι : ∀ _ : Fin 1, SheafOfModules.unit
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over
-          (siteChart B S hS F hF V)) ⟶
-      L.over (siteChart B S hS F hF V))
-    (hc : IsColimit (Cofan.mk (L.over (siteChart B S hS F hF V)) ι)) :
-    ∃ e : (W : SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
-      (∀ (W W' : SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over
+          (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ⟶
+      L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V))
+    (hc : IsColimit (Cofan.mk (L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ι)) :
+    ∃ e : (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
+      (∀ (W W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
           (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
-      ∀ (W : SmallEtale B S hS F) (k : W ⟶ V),
-        ∃ ψ : chartRing B S hS F hF W ≃ₗ[chartRing B S hS F hF W] L.val.obj (op W),
+      ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V),
+        ∃ ψ : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W ≃ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W] L.val.obj (op W),
           ψ 1 = e W k := by
-  have hiso : IsIso (ι default) := isIso_cofanInj_of_unique ι hc
-  refine ⟨fun W k ↦ ((L.over (siteChart B S hS F hF V)).unitHomEquiv
+  have hiso : IsIso (ι default) := Stacks.CategoryTheory.Limits.isIso_cofanInj_of_unique ι hc
+  refine ⟨fun W k ↦ ((L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)).unitHomEquiv
       (ι default)).val (op (Over.mk k)), ?_, ?_⟩
   · intro W W' k g
     exact PresheafOfModules.sections_property
-      (M := (L.over (siteChart B S hS F hF V)).val)
-      ((L.over (siteChart B S hS F hF V)).unitHomEquiv (ι default))
+      (M := (L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)).val)
+      ((L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)).unitHomEquiv (ι default))
       (Over.homMk (V := Over.mk k) g rfl : Over.mk (g ≫ k) ⟶ Over.mk k).op
   · intro W k
     exact ⟨((SheafOfModules.evaluation.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over
-        (siteChart B S hS F hF V)) (op (Over.mk k))).mapIso
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over
+        (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) (op (Over.mk k))).mapIso
       (asIso (ι default))).toLinearEquiv, rfl⟩
 
 /-- **A rank-one trivialization over a chart, read on meromorphic sections.** Let `L` be a
@@ -156,22 +156,22 @@ sheaf of `𝒪_F`-modules which over the slice at an étale scheme chart `V` is 
 cofan of one copy of the structure sheaf. Then every chart `W` over `V` carries a section `e` of
 `L`, compatibly with restriction, such that `a ↦ a ⊗ e` is a bijection of the meromorphic
 functions `𝒦_F(W)` onto the meromorphic sections `𝒦_F(W) ⊗_{𝒪_F(W)} L(W)` of Stacks 0EN5. -/
-theorem exists_generator_of_isColimit (L : Modules.{u, u} B S hS F hF)
-    (V : SmallEtale B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generator_of_isColimit (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     (ι : ∀ _ : Fin 1, SheafOfModules.unit
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over
-          (siteChart B S hS F hF V)) ⟶
-      L.over (siteChart B S hS F hF V))
-    (hc : IsColimit (Cofan.mk (L.over (siteChart B S hS F hF V)) ι)) :
-    ∃ e : (W : SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
-      (∀ (W W' : SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over
+          (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ⟶
+      L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V))
+    (hc : IsColimit (Cofan.mk (L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ι)) :
+    ∃ e : (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
+      (∀ (W W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
           (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
-      ∀ (W : SmallEtale B S hS F) (k : W ⟶ V),
-        Function.Bijective fun x : (meromorphicChartSheaf B S hS F hF).obj.obj (op W) ↦
-          (x ⊗ₜ[chartRing B S hS F hF W] e W k :
-            (meromorphicSectionModule B S hS F hF L).obj (op W)) := by
+      ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V),
+        Function.Bijective fun x : (Stacks.AlgebraicGeometry.Space.meromorphicChartSheaf B S hS F hF).obj.obj (op W) ↦
+          (x ⊗ₜ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W] e W k :
+            (Stacks.AlgebraicGeometry.Space.meromorphicSectionModule B S hS F hF L).obj (op W)) := by
   obtain ⟨e, hcompat, hequiv⟩ :=
-    exists_generator_linearEquiv_of_isColimit B S hS F hF L V ι hc
+    Stacks.AlgebraicGeometry.Space.exists_generator_linearEquiv_of_isColimit B S hS F hF L V ι hc
   refine ⟨e, hcompat, fun W k ↦ ?_⟩
   obtain ⟨ψ, hψ⟩ := hequiv W k
   rw [← hψ]
@@ -181,20 +181,20 @@ theorem exists_generator_of_isColimit (L : Modules.{u, u} B S hS F hF)
 `AlgebraicGeometry.Space.exists_generator_of_isColimit` the generator `e` over a chart `W` over
 `V` generates `L(W)` freely over the regular functions: `r ↦ r • e` is a bijection of `𝒪_F(W)`
 onto `L(W)`. -/
-theorem exists_generator_smul_of_isColimit (L : Modules.{u, u} B S hS F hF)
-    (V : SmallEtale B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generator_smul_of_isColimit (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     (ι : ∀ _ : Fin 1, SheafOfModules.unit
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over
-          (siteChart B S hS F hF V)) ⟶
-      L.over (siteChart B S hS F hF V))
-    (hc : IsColimit (Cofan.mk (L.over (siteChart B S hS F hF V)) ι)) :
-    ∃ e : (W : SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
-      (∀ (W W' : SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over
+          (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ⟶
+      L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V))
+    (hc : IsColimit (Cofan.mk (L.over (Stacks.AlgebraicGeometry.Space.siteChart B S hS F hF V)) ι)) :
+    ∃ e : (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) → (W ⟶ V) → L.val.obj (op W),
+      (∀ (W W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V) (g : W' ⟶ W),
           (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
-      ∀ (W : SmallEtale B S hS F) (k : W ⟶ V),
-        Function.Bijective fun r : chartRing B S hS F hF W ↦ r • e W k := by
+      ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (k : W ⟶ V),
+        Function.Bijective fun r : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W ↦ r • e W k := by
   obtain ⟨e, hcompat, hequiv⟩ :=
-    exists_generator_linearEquiv_of_isColimit B S hS F hF L V ι hc
+    Stacks.AlgebraicGeometry.Space.exists_generator_linearEquiv_of_isColimit B S hS F hF L V ι hc
   refine ⟨e, hcompat, fun W k ↦ ?_⟩
   obtain ⟨ψ, hψ⟩ := hequiv W k
   convert ψ.bijective using 1
@@ -204,28 +204,28 @@ theorem exists_generator_smul_of_isColimit (L : Modules.{u, u} B S hS F hF)
 /-- **The sheafification map of the meromorphic sections is locally surjective.** Every section
 of the sheaf `𝒦_F(L)` of Stacks 0EN5 over a chart is, on a covering of that chart, the image of
 a section of the presheaf `L ⊗_{𝒪_F} 𝒦_F`. -/
-theorem isLocallySurjective_toSheafify_meromorphicSectionModuleUp
-    (M : Modules.{u, u} B S hS F hF) :
-    Presheaf.IsLocallySurjective (SmallEtale.topology B S hS F)
-      (toSheafify (SmallEtale.topology B S hS F)
-        (meromorphicSectionModuleUp B S hS F hF M)) :=
-  ((SmallEtale.topology B S hS F).W_toSheafify _).isLocallySurjective
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySurjective_toSheafify_meromorphicSectionModuleUp
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+      (toSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+        (Stacks.AlgebraicGeometry.Space.meromorphicSectionModuleUp B S hS F hF M)) :=
+  ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).W_toSheafify _).isLocallySurjective
 
 /-- **A section of `𝒦_F(L)` over a chart is a meromorphic section on a covering of that
 chart.** For a section `t` of the sheaf of meromorphic sections of Stacks 0EN5 over a chart `V`
 there is a covering sieve `T` of `V` such that over every member `W ⟶ V` of `T` the restriction
 of `t` is the image of an element of `L(W) ⊗_{𝒪_F(W)} 𝒦_F(W)`. -/
-theorem exists_eval_toMeromorphicSectionSheaf_sieve_mem (M : Modules.{u, u} B S hS F hF)
-    (V : SmallEtale B S hS F)
-    (t : (meromorphicSectionSheaf.{u, u} B S hS F hF M).val.obj (op V)) :
-    ∃ T : Sieve V, T ∈ SmallEtale.topology B S hS F V ∧
-      ∀ ⦃W : SmallEtale B S hS F⦄ (k : W ⟶ V), T k →
-        ∃ y : (meromorphicSectionModule B S hS F hF M).obj (op W),
-          toMeromorphicSectionSheaf B S hS F hF M W y =
-            ((meromorphicSectionSheaf.{u, u} B S hS F hF M).val.map k.op).hom t := by
-  refine ⟨Presheaf.imageSieve (toSheafify (SmallEtale.topology B S hS F)
-      (meromorphicSectionModuleUp B S hS F hF M)) t,
-    (isLocallySurjective_toSheafify_meromorphicSectionModuleUp B S hS F hF M).imageSieve_mem t,
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_eval_toMeromorphicSectionSheaf_sieve_mem (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (t : (Stacks.AlgebraicGeometry.Space.meromorphicSectionSheaf.{u, u} B S hS F hF M).val.obj (op V)) :
+    ∃ T : Sieve V, T ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F V ∧
+      ∀ ⦃W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F⦄ (k : W ⟶ V), T k →
+        ∃ y : (Stacks.AlgebraicGeometry.Space.meromorphicSectionModule B S hS F hF M).obj (op W),
+          Stacks.AlgebraicGeometry.Space.toMeromorphicSectionSheaf B S hS F hF M W y =
+            ((Stacks.AlgebraicGeometry.Space.meromorphicSectionSheaf.{u, u} B S hS F hF M).val.map k.op).hom t := by
+  refine ⟨Presheaf.imageSieve (toSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.meromorphicSectionModuleUp B S hS F hF M)) t,
+    (Stacks.AlgebraicGeometry.Space.isLocallySurjective_toSheafify_meromorphicSectionModuleUp B S hS F hF M).imageSieve_mem t,
     ?_⟩
   intro W k hk
   obtain ⟨y, hy⟩ := hk
@@ -233,54 +233,54 @@ theorem exists_eval_toMeromorphicSectionSheaf_sieve_mem (M : Modules.{u, u} B S 
 
 section Invertible
 
-variable (X : AlgebraicSpaces B S hS)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **An invertible module is, over a covering family of every chart, free of rank one with a
 generator compatible with restriction.** Let `L` be an invertible module on `X`. Every chart `U`
 of `X` has a covering family `V i ⟶ U` such that over every chart `W` over a member `V i` there
 is a section `e` of `L`, compatible with restriction, for which `a ↦ a ⊗ e` is a bijection of the
 meromorphic functions `𝒦_X(W)` onto the meromorphic sections `𝒦_X(W) ⊗_{𝒪_X(W)} L(W)`. -/
-theorem exists_generator_cover_of_isInvertible (L : Modules.{u, u} B S hS X.obj X.property)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L)
-    (U : SmallEtale B S hS X.obj) :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V a ∈ SmallEtale.topology B S hS X.obj U ∧
-      ∀ i, ∃ e : (W : SmallEtale B S hS X.obj) → (W ⟶ V i) → L.val.obj (op W),
-        (∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V i) (g : W' ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generator_cover_of_isInvertible (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
+      Sieve.ofArrows V a ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj U ∧
+      ∀ i, ∃ e : (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) → (W ⟶ V i) → L.val.obj (op W),
+        (∀ (W W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : W ⟶ V i) (g : W' ⟶ W),
             (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
-        ∀ (W : SmallEtale B S hS X.obj) (k : W ⟶ V i),
-          Function.Bijective fun x : (meromorphicChartSheaf B S hS X.obj
+        ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : W ⟶ V i),
+          Function.Bijective fun x : (Stacks.AlgebraicGeometry.Space.meromorphicChartSheaf B S hS X.obj
               X.property).obj.obj (op W) ↦
-            (x ⊗ₜ[chartRing B S hS X.obj X.property W] e W k :
-              (meromorphicSectionModule B S hS X.obj X.property L).obj (op W)) := by
+            (x ⊗ₜ[Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W] e W k :
+              (Stacks.AlgebraicGeometry.Space.meromorphicSectionModule B S hS X.obj X.property L).obj (op W)) := by
   obtain ⟨I, V, a, hcov, hfree⟩ :=
-    isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L hL U
+    Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L hL U
   refine ⟨I, V, a, hcov, fun i ↦ ?_⟩
   obtain ⟨ι, ⟨hc⟩⟩ := hfree i
-  exact exists_generator_of_isColimit B S hS X.obj X.property L (V i) ι hc
+  exact Stacks.AlgebraicGeometry.Space.exists_generator_of_isColimit B S hS X.obj X.property L (V i) ι hc
 
 /-- **An invertible module is, over a covering family of every chart, free of rank one with a
 generator compatible with restriction, read on regular functions.** Let `L` be an invertible
 module on `X`. Every chart `U` of `X` has a covering family `V i ⟶ U` such that over every chart
 `W` over a member `V i` there is a section `e` of `L`, compatible with restriction, for which
 `r ↦ r • e` is a bijection of `𝒪_X(W)` onto `L(W)`. -/
-theorem exists_generator_cover_smul_of_isInvertible (L : Modules.{u, u} B S hS X.obj X.property)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L)
-    (U : SmallEtale B S hS X.obj) :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V a ∈ SmallEtale.topology B S hS X.obj U ∧
-      ∀ i, ∃ e : (W : SmallEtale B S hS X.obj) → (W ⟶ V i) → L.val.obj (op W),
-        (∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V i) (g : W' ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generator_cover_smul_of_isInvertible (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
+      Sieve.ofArrows V a ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj U ∧
+      ∀ i, ∃ e : (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) → (W ⟶ V i) → L.val.obj (op W),
+        (∀ (W W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : W ⟶ V i) (g : W' ⟶ W),
             (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
-        ∀ (W : SmallEtale B S hS X.obj) (k : W ⟶ V i),
-          Function.Bijective fun r : chartRing B S hS X.obj X.property W ↦ r • e W k := by
+        ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : W ⟶ V i),
+          Function.Bijective fun r : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W ↦ r • e W k := by
   obtain ⟨I, V, a, hcov, hfree⟩ :=
-    isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L hL U
+    Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L hL U
   refine ⟨I, V, a, hcov, fun i ↦ ?_⟩
   obtain ⟨ι, ⟨hc⟩⟩ := hfree i
-  exact exists_generator_smul_of_isColimit B S hS X.obj X.property L (V i) ι hc
+  exact Stacks.AlgebraicGeometry.Space.exists_generator_smul_of_isColimit B S hS X.obj X.property L (V i) ι hc
 
 end Invertible
 

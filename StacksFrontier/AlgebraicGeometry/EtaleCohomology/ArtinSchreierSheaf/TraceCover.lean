@@ -41,16 +41,16 @@ variable {X : Scheme.{u}} [ConnectedSpace X] {K₁ K₂ : Type*} [AddCommGroup K
 
 /-- **An equivariant morphism of torsor covers along `τ : K₁ →+ K₂` maps the character to its
 image under `τ`.** -/
-public theorem character_eq_of_hom_addMonoidHom {T₁ : TorsorCover X K₁} {T₂ : TorsorCover X K₂}
+public theorem _root_.Stacks.AlgebraicGeometry.TorsorCover.character_eq_of_hom_addMonoidHom {T₁ : Stacks.AlgebraicGeometry.TorsorCover X K₁} {T₂ : Stacks.AlgebraicGeometry.TorsorCover X K₂}
     (τ : K₁ →+ K₂) (h : T₁.cover ⟶ T₂.cover) (hh : ∀ a, T₁.τ a ≫ h = h ≫ T₂.τ (τ a))
-    (x : GeometricPoint X) (p₀ : (finiteEtaleFiberFunctor x).obj T₁.cover)
-    (σ : EtaleFundamentalGroup X x) :
-    T₂.character x ((finiteEtaleFiberFunctor x).map h p₀) σ =
+    (x : Stacks.AlgebraicGeometry.GeometricPoint X) (p₀ : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T₁.cover)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    T₂.character x ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map h p₀) σ =
       Multiplicative.ofAdd (τ (Multiplicative.toAdd (T₁.character x p₀ σ))) := by
   apply Multiplicative.toAdd.injective
   rw [toAdd_ofAdd]
-  refine T₂.character_eq_of_smul x _ σ ((finiteEtaleFiberFunctor x).map h p₀) ?_
-  have hσ : σ • (finiteEtaleFiberFunctor x).map h p₀ = (finiteEtaleFiberFunctor x).map h (σ • p₀) :=
+  refine T₂.character_eq_of_smul x _ σ ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map h p₀) ?_
+  have hσ : σ • (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map h p₀ = (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map h (σ • p₀) :=
     (ConcreteCategory.congr_hom (σ.asIso.hom.naturality h) p₀)
   rw [hσ, T₁.smul_eq_character x p₀ σ p₀, ← Functor.map_comp_apply, hh, Functor.map_comp_apply]
 
@@ -166,12 +166,12 @@ public theorem coverTranslate_comp_coverTraceHom (a : κ) :
 /-- **The character of the `k`-Artin–Schreier cover is the trace of the character of the
 `κ`-Artin–Schreier cover.** -/
 public theorem torsorCover_character_coverTraceHom [ConnectedSpace (Spec (.of A))]
-    (x : GeometricPoint (Spec (.of A))) (p₀ : (finiteEtaleFiberFunctor x).obj (cover κ A g))
-    (σ : EtaleFundamentalGroup (Spec (.of A)) x) :
-    (torsorCover k A g).character x ((finiteEtaleFiberFunctor x).map (coverTraceHom k κ g) p₀) σ =
+    (x : AlgebraicGeometry.GeometricPoint (Spec (.of A))) (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover κ A g))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A)) x) :
+    (torsorCover k A g).character x ((AlgebraicGeometry.finiteEtaleFiberFunctor x).map (coverTraceHom k κ g) p₀) σ =
       Multiplicative.ofAdd (Algebra.trace k κ
         (Multiplicative.toAdd ((torsorCover κ A g).character x p₀ σ))) :=
-  TorsorCover.character_eq_of_hom_addMonoidHom (T₁ := torsorCover κ A g) (T₂ := torsorCover k A g)
+  AlgebraicGeometry.TorsorCover.character_eq_of_hom_addMonoidHom (T₁ := torsorCover κ A g) (T₂ := torsorCover k A g)
     (Algebra.trace k κ).toAddMonoidHom (coverTraceHom k κ g)
     (coverTranslate_comp_coverTraceHom k κ g) x p₀ σ
 

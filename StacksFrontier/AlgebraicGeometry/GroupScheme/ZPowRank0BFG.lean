@@ -85,7 +85,7 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] (G : C) [Gr
 
 /-- The `e`-th power of the identity of a group object followed by the `d`-th power of the
 identity is the `(e * d)`-th power of the identity. -/
-theorem zpow_id_comp_zpow_id (d e : ℤ) :
+theorem _root_.Stacks.CategoryTheory.GrpObj.zpow_id_comp_zpow_id (d e : ℤ) :
     ((𝟙 G) ^ e) ≫ ((𝟙 G) ^ d) = (𝟙 G) ^ (e * d) := by
   rw [GrpObj.comp_zpow, Category.comp_id, zpow_mul]
 
@@ -110,7 +110,7 @@ underlying schemes. -/
 theorem zpow_id_left_comp (d e : ℤ) :
     ((𝟙 A : A ⟶ A) ^ e).left ≫ ((𝟙 A : A ⟶ A) ^ d).left =
       ((𝟙 A : A ⟶ A) ^ (e * d)).left := by
-  rw [← Over.comp_left, GrpObj.zpow_id_comp_zpow_id]
+  rw [← Over.comp_left, CategoryTheory.GrpObj.zpow_id_comp_zpow_id]
 
 /-- Multiplication by `d` followed by the structure morphism is the structure morphism. -/
 theorem zpow_id_left_comp_hom (d : ℤ) :

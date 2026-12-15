@@ -75,23 +75,25 @@ change along `Spec K' ⟶ Spec R'`.
 * [Stacks Project, Tag 09E8](https://stacks.math.columbia.edu/tag/09E8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData)
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point over `L` gives a section of the base change to `L`.** A morphism `t : Spec L ⟶ X`
 over `Spec K` lifts to a section of the projection `X_L ⟶ Spec L`. -/
 theorem exists_section_pullback_of_comp_eq {K L : Type u} [Field K] [Field L] [Algebra K L]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) (t : Spec (.of L) ⟶ X)
-    (ht : t ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    ∃ s : Spec (.of L) ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L))),
-      s ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K L))) = 𝟙 _ :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) (t : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (ht : t ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) :
+    ∃ s : AlgebraicGeometry.Spec (.of L) ⟶ Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))),
+      s ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) = 𝟙 _ :=
   ⟨pullback.lift t (𝟙 _) (by rw [ht, Category.id_comp]), pullback.lift_snd _ _ _⟩
 
 /-- **A smooth plane conic has a point over a separable quadratic extension.** Let `R` be a
@@ -102,11 +104,11 @@ infinite) `Z` has a closed point whose residue field `κ` is separable over `K` 
 extension of `K`. Then `X` has an `L`-point over `K`. -/
 theorem exists_quadratic_point_of_planeConic (R K : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [Smooth f] (P : PlaneCurveData K)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Smooth f] (P : PlaneCurveData K)
     (hdeg : P.deg = 2) (e : X ≅ P.Z) (he : e.hom ≫ P.toSpec = f) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L),
       FiniteDimensional K L ∧ Algebra.IsSeparable K L ∧ Module.finrank K L = 2 ∧
-        ∃ t : Spec (.of L) ⟶ X, t ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+        ∃ t : AlgebraicGeometry.Spec (.of L) ⟶ X, t ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
   have := P.isClosedImmersion
   have := P.nonempty
   have hKinf : Infinite K := by
@@ -117,7 +119,7 @@ theorem exists_quadratic_point_of_planeConic (R K : Type u) [CommRing R] [IsDoma
     exact Infinite.of_injective (algebraMap R K) (IsFractionRing.injective R K)
   have hfe : e.inv ≫ f = P.i ≫ projToSpecCoeff K 2 := by
     rw [← he, Iso.inv_hom_id_assoc]; rfl
-  have hsm : Smooth (P.i ≫ projToSpecCoeff K 2) := by
+  have hsm : AlgebraicGeometry.Smooth (P.i ≫ projToSpecCoeff K 2) := by
     rw [← hfe]
     infer_instance
   obtain ⟨z₀⟩ := P.nonempty
@@ -127,13 +129,13 @@ theorem exists_quadratic_point_of_planeConic (R K : Type u) [CommRing R] [IsDoma
       P.span_eq ⟨z₀, InfinitesimalLifting.smoothAt_of_smooth _ z₀⟩
   set M := P.Z.residueField z
   let : Algebra K M :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (P.i ≫ projToSpecCoeff K 2).appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (P.i ≫ projToSpecCoeff K 2).appTop ≫
       P.Z.Γevaluation z).hom.toAlgebra
   obtain ⟨hMfin, hMsep, hMdeg⟩ := hz
   have hMdeg' : Module.finrank K M ≤ 2 := hMdeg.trans (by rw [← P.deg_eq_totalDegree, hdeg])
   have hMpos : 0 < Module.finrank K M := Module.finrank_pos
   have hpt : P.Z.fromSpecResidueField z ≫ P.i ≫ projToSpecCoeff K 2 =
-      Spec.map (CommRingCat.ofHom (algebraMap K M)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K M)) :=
     fromSpecResidueField_comp_eq_Spec_map_algebraMap K (P.i ≫ projToSpecCoeff K 2) z
   -- an extension `L` of degree two together with a `K`-embedding of `M`
   obtain ⟨L, _, _, hLfin, hLsep, hLdeg, φ, hφ⟩ :
@@ -153,11 +155,11 @@ theorem exists_quadratic_point_of_planeConic (R K : Type u) [CommRing R] [IsDoma
       rw [RingEquiv.symm_apply_apply]
     · exact ⟨M, inferInstance, inferInstance, hMfin, hMsep, h2, RingHom.id M, by simp⟩
   refine ⟨L, inferInstance, inferInstance, hLfin, hLsep, hLdeg,
-    Spec.map (CommRingCat.ofHom φ) ≫ P.Z.fromSpecResidueField z ≫ e.inv, ?_⟩
-  rw [Category.assoc, Category.assoc, hfe, hpt, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hφ]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ P.Z.fromSpecResidueField z ≫ e.inv, ?_⟩
+  rw [Category.assoc, Category.assoc, hfe, hpt, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hφ]
 
 /-- The inverse of `𝐏¹_S ×_S T ≅ 𝐏¹_T` is compatible with the projections to `T`. -/
-private theorem projectiveSpaceOverBaseChangeIso_inv_comp_snd {S T : Scheme.{u}} (g : T ⟶ S) :
+private theorem projectiveSpaceOverBaseChangeIso_inv_comp_snd {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     (projectiveSpaceOverBaseChangeIso 1 g).inv ≫ pullback.snd (projectiveSpaceOver 1 S ↘ S) g =
       projectiveSpaceOver 1 T ↘ T := by
   rw [Iso.inv_comp_eq]
@@ -171,15 +173,15 @@ theorem projectiveSpace_integralClosure (R K K' : Type u) [CommRing R] [IsDomain
     [Field K] [Algebra R K] [IsFractionRing R K] [Field K'] [Algebra K K'] [Algebra R K']
     [IsScalarTower R K K'] [FiniteDimensional K K'] :
     IsFractionRing (integralClosure R K') K' ∧
-      Smooth (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      IsProjective (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      Nonempty (Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K')) ≅
-        Over.mk (pullback.snd (C := Scheme.{u})
-          (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-            Spec (.of (integralClosure R K')))
-          (Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) :=
+      AlgebraicGeometry.Smooth (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      IsProjective (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      Nonempty (Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K')) ↘ AlgebraicGeometry.Spec (.of K')) ≅
+        Over.mk (pullback.snd (C := AlgebraicGeometry.Scheme.{u})
+          (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+            AlgebraicGeometry.Spec (.of (integralClosure R K')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) :=
   ⟨integralClosure.isFractionRing_of_finite_extension K K', inferInstance,
     IsProjectiveMorphism.isProjective (isProjectiveMorphism_projectiveSpaceOver 1 _),
     ⟨Over.isoMk (projectiveSpaceOverBaseChangeIso 1 _).symm
@@ -193,14 +195,14 @@ model of `C'` over `A`, and it is at-worst-nodal of relative dimension one, bein
 relative dimension one ([Stacks, Tag 0CD7]). This is the last paragraph of section 0CDK. -/
 theorem hasGoodReduction_and_hasSemistableReduction_of_iso_projectiveLine (A K' : Type u)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Field K'] [Algebra A K']
-    [IsFractionRing A K'] {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K')) [IsCurve K' c']
-    [Smooth c'] (hproj : IsProjective c') [IsIso ((Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
-    (e : Over.mk c' ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) :
+    [IsFractionRing A K'] {C' : AlgebraicGeometry.Scheme.{u}} (c' : C' ⟶ AlgebraicGeometry.Spec (.of K')) [IsCurve K' c']
+    [AlgebraicGeometry.Smooth c'] (hproj : IsProjective c') [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
+    (e : Over.mk c' ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K')) ↘ AlgebraicGeometry.Spec (.of K'))) :
     Stacks.Models.HasGoodReduction A c' hproj ∧
       Stacks.Models.HasSemistableReduction A c' hproj := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap A K'))
-  set p := projectiveSpaceOver 1 (Spec (.of A)) ↘ Spec (.of A)
-  let e' : C' ≅ pullback p g :=
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K'))
+  set p := projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)
+  let e' : C' ≅ Limits.pullback p g :=
     (Over.forget _).mapIso e ≪≫ (projectiveSpaceOverBaseChangeIso 1 g).symm
   have he' : e'.hom ≫ pullback.snd p g = c' := by
     simp only [e', Iso.trans_hom, Functor.mapIso_hom, Over.forget_map, Iso.symm_hom,
@@ -218,10 +220,10 @@ the integral closure at a maximal ideal.** For any ring `R` with an algebra map 
 projective curve over `K'` with `H⁰ = K'` and isomorphic to `𝐏¹_{K'}` has semistable reduction
 over `R'_𝔪` for every maximal ideal `𝔪` of the integral closure `R'` of `R` in `K'`. -/
 theorem hasSemistableReductionAtMaximalIdeals_of_iso_projectiveLine (R K' : Type u)
-    [CommRing R] [Field K'] [Algebra R K'] {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K'))
-    [IsCurve K' c'] [Smooth c'] (hproj : IsProjective c')
-    [IsIso ((Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
-    (e : Over.mk c' ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) :
+    [CommRing R] [Field K'] [Algebra R K'] {C' : AlgebraicGeometry.Scheme.{u}} (c' : C' ⟶ AlgebraicGeometry.Spec (.of K'))
+    [IsCurve K' c'] [AlgebraicGeometry.Smooth c'] (hproj : IsProjective c')
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)]
+    (e : Over.mk c' ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K')) ↘ AlgebraicGeometry.Spec (.of K'))) :
     Stacks.Models.HasSemistableReductionAtMaximalIdeals R K' c' hproj :=
   fun _ _ A _ _ _ _ _ _ _ _ =>
     (hasGoodReduction_and_hasSemistableReduction_of_iso_projectiveLine A K' c' hproj e).2
@@ -235,33 +237,33 @@ Tag 0C6U). Then there is a separable extension `K'/K` of degree `2` with `C_{K'}
 `C_{K'}` is the generic fibre of the smooth projective `𝐏¹_{R'}` over the integral closure `R'`
 of `R` in `K'`. -/
 theorem genusZero_splitting_of_planeConic_of_projectiveLine
-    (hconic : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
-      [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
+    (hconic : ∀ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+      [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
       genus f = 0 → ∃ P : PlaneCurveData k, P.deg = 2 ∧ ∃ e : X ≅ P.Z, e.hom ≫ P.toSpec = f)
-    (hline : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
-      [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
-      genus f = 0 → (∃ s : Spec (.of k) ⟶ X, s ≫ f = 𝟙 _) →
-        Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))))
+    (hline : ∀ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+      [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
+      genus f = 0 → (∃ s : AlgebraicGeometry.Spec (.of k) ⟶ X, s ≫ f = 𝟙 _) →
+        Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))))
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K]
-    [Algebra R K] [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hgenus : genus c = 0) :
+    [Algebra R K] [IsFractionRing R K] {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ AlgebraicGeometry.Spec (.of K))
+    [IsCurve K c] [AlgebraicGeometry.Smooth c] (hc : IsProjective c)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hgenus : genus c = 0) :
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'),
       FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧ Module.finrank K K' = 2 ∧
-      Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
-        Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) ∧
+      Nonempty (Over.mk (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
+        Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K')) ↘ AlgebraicGeometry.Spec (.of K'))) ∧
       IsFractionRing (integralClosure R K') K' ∧
-      Smooth (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      IsProjective (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
-        Over.mk (pullback.snd (C := Scheme.{u})
-          (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-            Spec (.of (integralClosure R K')))
-          (Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) := by
-  have : IsProper c := hc.isProper
+      AlgebraicGeometry.Smooth (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      IsProjective (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      Nonempty (Over.mk (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
+        Over.mk (pullback.snd (C := AlgebraicGeometry.Scheme.{u})
+          (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+            AlgebraicGeometry.Spec (.of (integralClosure R K')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) := by
+  have : AlgebraicGeometry.IsProper c := hc.isProper
   obtain ⟨P, hdeg, e, he⟩ := hconic K c hgenus
   obtain ⟨K', _, _, hfin, hsep, hdeg2, t, ht⟩ :=
     exists_quadratic_point_of_planeConic R K c P hdeg e he
@@ -269,7 +271,7 @@ theorem genusZero_splitting_of_planeConic_of_projectiveLine
   have : IsScalarTower R K K' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hgenus' := genus_baseChange K K' _ _ c (IsPullback.of_hasPullback _ _)
   obtain ⟨hfrac, hsmooth, hproj, ⟨eP⟩⟩ := projectiveSpace_integralClosure R K K'
-  have ⟨eC⟩ := hline K' (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
+  have ⟨eC⟩ := hline K' (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K'))))
     (hgenus'.trans hgenus) (exists_section_pullback_of_comp_eq c t ht)
   exact ⟨K', inferInstance, inferInstance, inferInstance, inferInstance, hfin, hsep, hdeg2,
     ⟨eC⟩, hfrac, hsmooth, hproj, ⟨eC ≪≫ eP⟩⟩
@@ -285,24 +287,24 @@ integral closure is `integralClosure R K'`, and the generic fibre is the base ch
 `𝐏¹_{R'} ⟶ Spec R'` along `Spec K' ⟶ Spec R'`; both isomorphisms are over `K'`. -/
 @[stacks 0CDN "(1), genus zero"]
 theorem genusZero_splitting (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [Field K] [Algebra R K] [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hgenus : genus c = 0) :
+    [Field K] [Algebra R K] [IsFractionRing R K] {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ AlgebraicGeometry.Spec (.of K))
+    [IsCurve K c] [AlgebraicGeometry.Smooth c] (hc : IsProjective c)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hgenus : genus c = 0) :
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'),
       FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧ Module.finrank K K' = 2 ∧
-      Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
-        Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) ∧
+      Nonempty (Over.mk (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
+        Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K')) ↘ AlgebraicGeometry.Spec (.of K'))) ∧
       IsFractionRing (integralClosure R K') K' ∧
-      Smooth (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      IsProjective (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-        Spec (.of (integralClosure R K'))) ∧
-      Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
-        Over.mk (pullback.snd (C := Scheme.{u})
-          (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
-            Spec (.of (integralClosure R K')))
-          (Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) := by
+      AlgebraicGeometry.Smooth (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      IsProjective (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.Spec (.of (integralClosure R K'))) ∧
+      Nonempty (Over.mk (pullback.snd c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
+        Over.mk (pullback.snd (C := AlgebraicGeometry.Scheme.{u})
+          (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of (integralClosure R K'))) ↘
+            AlgebraicGeometry.Spec (.of (integralClosure R K')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K'))))) := by
   refine genusZero_splitting_of_planeConic_of_projectiveLine ?_ ?_ R K c hc hgenus
   · intro k _ X f _ _ _ _ hg
     have := ProjectiveLineCriterion.isGorenstein_of_smooth f
@@ -314,3 +316,4 @@ theorem genusZero_splitting (R K : Type u) [CommRing R] [IsDomain R] [IsDiscrete
 end AlgebraicGeometry.SemistableReduction
 
 end
+end Stacks

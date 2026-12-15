@@ -119,19 +119,21 @@ rather than stated as library results about affine space.
 * [Stacks Project, Tag 0CFS](https://stacks.math.columbia.edu/tag/0CFS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Submersive and universally submersive morphisms -/
 
 section Defs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0412, part (1).** A morphism of algebraic spaces over `S` is *submersive* when the
@@ -160,7 +162,7 @@ section Comparisons
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a morphism of presheaves on the big fppf site of `S` becomes, after precomposition with
 an isomorphism, a morphism whose map on points is a quotient map, then its own map on points is
@@ -232,7 +234,7 @@ section Permanence
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A universally submersive morphism of algebraic spaces over `S` is submersive: it is the
@@ -294,7 +296,7 @@ section Fpqc
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A base change of a flat morphism of algebraic spaces over `S` is flat. -/
@@ -322,7 +324,7 @@ private theorem isOpen_preimage_pointsMap_of_isAffine
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hflat : IsFlat B S hS f) (hqc : IsQuasiCompact B S hS f) (hsurj : IsSurjective B S hS f)
     {T : Set (points B S hS Y)} (hT : IsOpen (pointsMap B S hS X f ⁻¹' T))
-    (A : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
+    (A : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
     (g : yoneda.obj A ⟶ Y) :
     IsOpen (pointsMap B S hS (yoneda.obj A) g ⁻¹' T) := by
   have hA : IsAlgebraicSpace B S hS (yoneda.obj A) := isAlgebraicSpace_yoneda B S hS A
@@ -335,13 +337,13 @@ private theorem isOpen_preimage_pointsMap_of_isAffine
   have hfstflat := isFlat_pullback_fst B S hS hX hY hA f g hflat
   obtain ⟨e, he⟩ : ∃ e : W ⟶ A, yoneda.map e = i ≫ pullback.fst g f :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
-  have : Flat ((BigFppfOver.toScheme B S hS).map e) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map e) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget e).mp
       (he ▸ isFlat_comp B S hS (isAlgebraicSpace_yoneda B S hS W) hP hA i (pullback.fst g f)
         (isFlat_of_isEtale B S hS hiEtale) hfstflat)
-  have : Surjective ((BigFppfOver.toScheme B S hS).map e) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map e) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ e).mp
       ((surjective_yonedaMap_iff_surjective_pointsMap B S hS e).mpr
         (he ▸ isSurjective_comp B S hS (isSurjective_of_presheafSurjective B S hS i hiSurj)
@@ -384,7 +386,7 @@ theorem isOpen_iff_isOpen_preimage_pointsMap
   obtain ⟨A', u, huimm, hurange, huaff⟩ :=
     BigFppfOver.exists_affineOpen_restrict B S hS A ⟨U, hU⟩
   have := huimm
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A') := huaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') := huaff
   have hpre : (BigFppfOver.toScheme B S hS).map u ⁻¹'
       ((schemePointsHomeomorph B S hS A).symm ⁻¹'
         (pointsMap B S hS (yoneda.obj A) a ⁻¹' T)) =
@@ -465,38 +467,38 @@ section AffineSpaceTests
 open Opposite
 
 /-- Reindexing affine space along a map of index types is an affine morphism. -/
-private lemma isAffineHom_reindex {I J : Type u} (i : J → I) (X : Scheme.{u}) :
-    AlgebraicGeometry.IsAffineHom (AffineSpace.reindex i X) := by
-  have : AlgebraicGeometry.IsAffineHom (AffineSpace.reindex i X ≫ 𝔸(J; X) ↘ X) := by
-    rw [AffineSpace.reindex_over]; infer_instance
+private lemma isAffineHom_reindex {I J : Type u} (i : J → I) (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.AffineSpace.reindex i X) := by
+  have : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.AffineSpace.reindex i X ≫ 𝔸(J; X) ↘ X) := by
+    rw [AlgebraicGeometry.AffineSpace.reindex_over]; infer_instance
   exact AlgebraicGeometry.IsAffineHom.of_comp _ (𝔸(J; X) ↘ X)
 
 /-- Reindexing twice is reindexing along the composite. -/
-private lemma reindex_comp_fun {I J K : Type u} (i : J → I) (j : K → J) (X : Scheme.{u}) :
-    AffineSpace.reindex i X ≫ AffineSpace.reindex j X =
-      AffineSpace.reindex (i ∘ j) X := by
+private lemma reindex_comp_fun {I J K : Type u} (i : J → I) (j : K → J) (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.AffineSpace.reindex i X ≫ AlgebraicGeometry.AffineSpace.reindex j X =
+      AlgebraicGeometry.AffineSpace.reindex (i ∘ j) X := by
   simpa only [types_comp, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk] using
-    (AffineSpace.reindex_comp (TypeCat.ofHom j) (TypeCat.ofHom i) X).symm
+    (AlgebraicGeometry.AffineSpace.reindex_comp (TypeCat.ofHom j) (TypeCat.ofHom i) X).symm
 
 /-- The diagram of the affine spaces over `X` indexed by the finite subsets of `I`, with the
 reindexing morphisms between them. -/
-private noncomputable abbrev affineSpaceFiniteDiagram (I : Type u) (X : Scheme.{u}) :
-    (Finset I)ᵒᵖ ⥤ Scheme.{u} where
+private noncomputable abbrev affineSpaceFiniteDiagram (I : Type u) (X : AlgebraicGeometry.Scheme.{u}) :
+    (Finset I)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj J := 𝔸(J.unop; X)
-  map {J K} h := AffineSpace.reindex (fun i : K.unop =>
+  map {J K} h := AlgebraicGeometry.AffineSpace.reindex (fun i : K.unop =>
     (⟨i.val, (leOfHom h.unop) i.property⟩ : J.unop)) X
   map_id J := by
-    apply AffineSpace.hom_ext <;> simp
+    apply AlgebraicGeometry.AffineSpace.hom_ext <;> simp
   map_comp h k := by
     rw [reindex_comp_fun]
     congr 1
 
 /-- Affine space on `I` is a cone over `AlgebraicGeometry.Space.affineSpaceFiniteDiagram`. -/
-private noncomputable abbrev affineSpaceFiniteCone (I : Type u) (X : Scheme.{u}) :
+private noncomputable abbrev affineSpaceFiniteCone (I : Type u) (X : AlgebraicGeometry.Scheme.{u}) :
     Cone (affineSpaceFiniteDiagram I X) where
   pt := 𝔸(I; X)
   π := {
-    app J := AffineSpace.reindex (Subtype.val : J.unop → I) X
+    app J := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J.unop → I) X
     naturality {J K} h := by
       dsimp [affineSpaceFiniteDiagram]
       simp only [Category.id_comp]
@@ -505,67 +507,67 @@ private noncomputable abbrev affineSpaceFiniteCone (I : Type u) (X : Scheme.{u})
 /-- Affine space on `I` is the limit of the affine spaces on the finite subsets of `I`: a
 morphism into it is the same thing as its value on the empty subset together with one
 coordinate function for each element of `I`. -/
-private noncomputable abbrev affineSpaceFiniteConeIsLimit (I : Type u) (X : Scheme.{u}) :
+private noncomputable abbrev affineSpaceFiniteConeIsLimit (I : Type u) (X : AlgebraicGeometry.Scheme.{u}) :
     IsLimit (affineSpaceFiniteCone I X) := by
   classical
   refine {
-    lift := fun c => AffineSpace.homOfVector
+    lift := fun c => AlgebraicGeometry.AffineSpace.homOfVector
       (c.π.app (op ∅) ≫ 𝔸((∅ : Finset I); X) ↘ X)
-      (fun i => (c.π.app (op {i})).appTop (AffineSpace.coord X ⟨i, by simp⟩))
+      (fun i => (c.π.app (op {i})).appTop (AlgebraicGeometry.AffineSpace.coord X ⟨i, by simp⟩))
     fac := ?_
     uniq := ?_ }
   · intro c J
-    apply AffineSpace.hom_ext
+    apply AlgebraicGeometry.AffineSpace.hom_ext
     · have h := c.w ((homOfLE (Finset.empty_subset J.unop)).op)
       have h' := congrArg (fun f => f ≫ 𝔸((∅ : Finset I); X) ↘ X) h
       simpa [affineSpaceFiniteCone, affineSpaceFiniteDiagram] using h'.symm
     · intro i
       have h := c.w ((homOfLE (Finset.singleton_subset_iff.mpr i.property)).op)
-      have h' := congrArg (fun f => f.appTop (AffineSpace.coord X
+      have h' := congrArg (fun f => f.appTop (AlgebraicGeometry.AffineSpace.coord X
         (⟨i.val, by simp⟩ : ({i.val} : Finset I)))) h
       change
-        (AffineSpace.homOfVector
+        (AlgebraicGeometry.AffineSpace.homOfVector
           (c.π.app (op ∅) ≫ 𝔸((∅ : Finset I); X) ↘ X)
-          (fun i => (c.π.app (op {i})).appTop (AffineSpace.coord X ⟨i, by simp⟩)) ≫
-          AffineSpace.reindex (Subtype.val : J.unop → I) X).appTop
-          (AffineSpace.coord X i) =
-        (c.π.app J).appTop (AffineSpace.coord X i)
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-        AffineSpace.reindex_appTop_coord, AffineSpace.homOfVector_appTop_coord]
+          (fun i => (c.π.app (op {i})).appTop (AlgebraicGeometry.AffineSpace.coord X ⟨i, by simp⟩)) ≫
+          AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J.unop → I) X).appTop
+          (AlgebraicGeometry.AffineSpace.coord X i) =
+        (c.π.app J).appTop (AlgebraicGeometry.AffineSpace.coord X i)
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+        AlgebraicGeometry.AffineSpace.reindex_appTop_coord, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
       change
         (c.π.app J ≫
             (affineSpaceFiniteDiagram I X).map
               ((homOfLE (Finset.singleton_subset_iff.mpr i.property)).op)).appTop
-            (AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) =
+            (AlgebraicGeometry.AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) =
           (c.π.app (op {i.val})).appTop
-            (AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) at h'
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-        AffineSpace.reindex_appTop_coord] at h'
+            (AlgebraicGeometry.AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) at h'
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+        AlgebraicGeometry.AffineSpace.reindex_appTop_coord] at h'
       exact h'.symm
   · intro c m hm
     dsimp only [affineSpaceFiniteCone] at m hm ⊢
-    apply AffineSpace.hom_ext
+    apply AlgebraicGeometry.AffineSpace.hom_ext
     · have h := congrArg (fun f => f ≫ 𝔸((∅ : Finset I); X) ↘ X) (hm (op ∅))
-      rw [Category.assoc, AffineSpace.reindex_over] at h
-      rw [AffineSpace.homOfVector_over]; exact h
+      rw [Category.assoc, AlgebraicGeometry.AffineSpace.reindex_over] at h
+      rw [AlgebraicGeometry.AffineSpace.homOfVector_over]; exact h
     · intro i
       have h := hm (op {i})
-      change m ≫ AffineSpace.reindex (Subtype.val : ({i} : Finset I) → I) X = _ at h
-      have h' := congrArg (fun f => f.appTop (AffineSpace.coord X
+      change m ≫ AlgebraicGeometry.AffineSpace.reindex (Subtype.val : ({i} : Finset I) → I) X = _ at h
+      have h' := congrArg (fun f => f.appTop (AlgebraicGeometry.AffineSpace.coord X
         (⟨i, by simp⟩ : ({i} : Finset I)))) h
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-        AffineSpace.reindex_appTop_coord] at h'
-      rw [AffineSpace.homOfVector_appTop_coord]; exact h'
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+        AlgebraicGeometry.AffineSpace.reindex_appTop_coord] at h'
+      rw [AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]; exact h'
 
 /-- A quasi-compact open of affine space on `I` comes from a finite subset of `I`. -/
-private lemma exists_finite_preimage_open (I : Type u) (X : Scheme.{u})
+private lemma exists_finite_preimage_open (I : Type u) (X : AlgebraicGeometry.Scheme.{u})
     (U : (𝔸(I; X)).Opens) (hU : IsCompact (U : Set (𝔸(I; X)))) :
     ∃ (J : Finset I) (V : (𝔸(J; X)).Opens),
-      (AffineSpace.reindex (Subtype.val : J → I) X) ⁻¹ᵁ V = U := by
+      (AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X) ⁻¹ᵁ V = U := by
   let D := affineSpaceFiniteDiagram I X
   let {i j : (Finset I)ᵒᵖ} (f : i ⟶ j) : AlgebraicGeometry.IsAffineHom (D.map f) :=
     isAffineHom_reindex _ X
-  obtain ⟨J, V, _, h⟩ := exists_preimage_eq D (affineSpaceFiniteCone I X)
+  obtain ⟨J, V, _, h⟩ := AlgebraicGeometry.exists_preimage_eq D (affineSpaceFiniteCone I X)
     (affineSpaceFiniteConeIsLimit I X) U hU
   exact ⟨J.unop, V, h⟩
 
@@ -580,27 +582,27 @@ private lemma mk_iUnion_finset_lt {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < �
 
 /-- A supremum of opens of affine space on `I`, each coming from a subset `F a` of `I`, comes
 from the union of these subsets. -/
-private lemma exists_preimage_iSup_eq {A : Sort*} {I : Type u} (X : Scheme.{u})
+private lemma exists_preimage_iSup_eq {A : Sort*} {I : Type u} (X : AlgebraicGeometry.Scheme.{u})
     (U : A → (𝔸(I; X)).Opens) (F : A → Set I)
     (hU : ∀ a, ∃ V : (𝔸(F a; X)).Opens,
-      AffineSpace.reindex (Subtype.val : F a → I) X ⁻¹ᵁ V = U a) :
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : F a → I) X ⁻¹ᵁ V = U a) :
     ∃ V : (𝔸(⋃ a, F a; X)).Opens,
-      AffineSpace.reindex (Subtype.val : (⋃ a, F a : Set I) → I) X ⁻¹ᵁ V = ⨆ a, U a := by
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : (⋃ a, F a : Set I) → I) X ⁻¹ᵁ V = ⨆ a, U a := by
   choose V hV using hU
   let inc (a : A) : F a → (⋃ a, F a : Set I) := fun x => ⟨x.val, Set.mem_iUnion.mpr ⟨a, x.property⟩⟩
-  refine ⟨⨆ a, AffineSpace.reindex (inc a) X ⁻¹ᵁ V a, ?_⟩
-  rw [Scheme.Hom.preimage_iSup]
+  refine ⟨⨆ a, AlgebraicGeometry.AffineSpace.reindex (inc a) X ⁻¹ᵁ V a, ?_⟩
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup]
   refine iSup_congr fun a => ?_
-  rw [← Scheme.Hom.comp_preimage, reindex_comp_fun]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, reindex_comp_fun]
   exact hV a
 
 /-- A supremum of fewer than `κ` quasi-compact opens of affine space on `I` comes from a subset
 of `I` of cardinality less than `κ`. -/
 private lemma exists_small_preimage_iSup {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ)
-    {A I : Type u} (hA : Cardinal.mk A < κ) (X : Scheme.{u}) (U : A → (𝔸(I; X)).Opens)
+    {A I : Type u} (hA : Cardinal.mk A < κ) (X : AlgebraicGeometry.Scheme.{u}) (U : A → (𝔸(I; X)).Opens)
     (hU : ∀ a, IsCompact (U a : Set (𝔸(I; X)))) :
     ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = ⨆ a, U a := by
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = ⨆ a, U a := by
   classical
   choose F V hV using fun a => exists_finite_preimage_open I X (U a) (hU a)
   exact ⟨_, mk_iUnion_finset_lt hκ hA F, exists_preimage_iSup_eq X U (fun a => (F a : Set I))
@@ -610,13 +612,13 @@ private lemma exists_small_preimage_iSup {κ : Cardinal.{u}} (hκ : Cardinal.ale
 a scheme of size less than `κ` contains one coming from a subset of `I` of cardinality less
 than `κ` which still contains that image. -/
 private lemma exists_small_preimage_open_of_quasiCompact {κ : Cardinal.{u}}
-    (hκ : Cardinal.aleph0 < κ) (I : Type u) (X : Scheme.{u})
-    {Z Z₀ : Scheme.{u}} (p : Z ⟶ Z₀) [QuasiCompact p]
-    (hZ : Z₀.size < κ) (r : Z ⟶ 𝔸(I; X)) (W : (𝔸(I; X)).Opens)
+    (hκ : Cardinal.aleph0 < κ) (I : Type u) (X : AlgebraicGeometry.Scheme.{u})
+    {Z Z₀ : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Z₀) [AlgebraicGeometry.QuasiCompact p]
+    (hZ : (AlgebraicGeometry.Scheme.size Z₀) < κ) (r : Z ⟶ 𝔸(I; X)) (W : (𝔸(I; X)).Opens)
     (hr : ∀ z, r z ∈ W) :
     ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      (∀ z, r z ∈ AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V) ∧
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V ≤ W := by
+      (∀ z, r z ∈ AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V) ∧
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V ≤ W := by
   classical
   let A := { U : (𝔸(I; X)).affineOpens // U.val ≤ W }
   have hcov : ∀ z : Z, ∃ U : A, r z ∈ U.val.val := by
@@ -626,7 +628,7 @@ private lemma exists_small_preimage_open_of_quasiCompact {κ : Cardinal.{u}}
     exact ⟨⟨⟨U, hU⟩, hUW⟩, hz⟩
   have hf (U : Z₀.affineOpens) : ∃ F : Finset A,
       (p ⁻¹' (U.val : Set Z₀)) ⊆ ⋃ a ∈ F, r ⁻¹' (a.val.val : Set (𝔸(I; X))) :=
-    (QuasiCompact.isCompact_preimage (f := p) _ U.val.is_open'
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := p) _ U.val.is_open'
         U.property.isCompact).elim_finite_subcover
       _ (fun a => a.val.val.isOpen.preimage r.continuous) fun z _ => Set.mem_iUnion.mpr (hcov z)
   choose F hF using hf
@@ -649,7 +651,7 @@ private lemma exists_small_preimage_open_of_quasiCompact {κ : Cardinal.{u}}
 /-- Affine space on an index type of cardinality less than `κ` over a scheme of size less than
 `κ` has size less than `κ`. -/
 private lemma size_affineSpace_lt {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ) {I : Type u}
-    (hI : Cardinal.mk I < κ) {X : Scheme.{u}} (hX : X.size < κ) : (𝔸(I; X)).size < κ := by
+    (hI : Cardinal.mk I < κ) {X : AlgebraicGeometry.Scheme.{u}} (hX : (AlgebraicGeometry.Scheme.size X) < κ) : (AlgebraicGeometry.Scheme.size (𝔸(I; X))) < κ := by
   apply Scheme.size_pullback_lt _ _ hX
   rw [Scheme.size_Spec]
   refine max_lt hκ (MvPolynomial.cardinalMk_le_max.trans_lt ?_)
@@ -658,31 +660,31 @@ private lemma size_affineSpace_lt {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < �
 /-- Reindexing affine space along an injection is surjective: a vector indexed by the smaller
 type extends by zero. -/
 private lemma surjective_reindex {I J : Type u} (i : J → I) (hi : Function.Injective i)
-    (X : Scheme.{u}) : Function.Surjective (AffineSpace.reindex i X) := by
+    (X : AlgebraicGeometry.Scheme.{u}) : Function.Surjective (AlgebraicGeometry.AffineSpace.reindex i X) := by
   classical
-  let s : 𝔸(J; X) ⟶ 𝔸(I; X) := AffineSpace.homOfVector (𝔸(J; X) ↘ X)
-    (Function.extend i (AffineSpace.coord X) 0)
-  have hs : s ≫ AffineSpace.reindex i X = 𝟙 _ := by
-    apply AffineSpace.hom_ext
+  let s : 𝔸(J; X) ⟶ 𝔸(I; X) := AlgebraicGeometry.AffineSpace.homOfVector (𝔸(J; X) ↘ X)
+    (Function.extend i (AlgebraicGeometry.AffineSpace.coord X) 0)
+  have hs : s ≫ AlgebraicGeometry.AffineSpace.reindex i X = 𝟙 _ := by
+    apply AlgebraicGeometry.AffineSpace.hom_ext
     · simp [s]
     · intro j
-      change (s ≫ AffineSpace.reindex i X).appTop (AffineSpace.coord X j) =
-        AffineSpace.coord X j
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-        AffineSpace.reindex_appTop_coord]
-      simpa [s] using congrFun (Function.extend_comp hi (AffineSpace.coord X) 0) j
+      change (s ≫ AlgebraicGeometry.AffineSpace.reindex i X).appTop (AlgebraicGeometry.AffineSpace.coord X j) =
+        AlgebraicGeometry.AffineSpace.coord X j
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+        AlgebraicGeometry.AffineSpace.reindex_appTop_coord]
+      simpa [s] using congrFun (Function.extend_comp hi (AlgebraicGeometry.AffineSpace.coord X) 0) j
   exact fun x => ⟨s x, by simpa using congrArg (fun t : 𝔸(J; X) ⟶ 𝔸(J; X) => t x) hs⟩
 
 /-- A countable supremum of opens of affine space on `I`, each coming from a subset of `I` of
 cardinality less than `κ`, comes from such a subset, provided the cofinality of `κ` is
 uncountable. -/
 private lemma exists_small_preimage_iSup_nat {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ)
-    (hcof : Cardinal.aleph0 < κ.ord.cof) {I : Type u} (X : Scheme.{u})
+    (hcof : Cardinal.aleph0 < κ.ord.cof) {I : Type u} (X : AlgebraicGeometry.Scheme.{u})
     (U : ℕ → (𝔸(I; X)).Opens)
     (hU : ∀ n, ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U n) :
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U n) :
     ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = ⨆ n, U n := by
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = ⨆ n, U n := by
   classical
   choose F hF V hV using hU
   refine ⟨⋃ n : ULift.{u} ℕ, F n.down, ?_, ?_⟩
@@ -694,60 +696,60 @@ private lemma exists_small_preimage_iSup_nat {κ : Cardinal.{u}} (hκ : Cardinal
       fun n => ⟨V n.down, hV n.down⟩
 
 /-- Taking affine space on `I` preserves cartesian squares. -/
-private lemma isPullback_affineSpace_map (I : Type u) {W X Y Z : Scheme.{u}} {p : W ⟶ X}
+private lemma isPullback_affineSpace_map (I : Type u) {W X Y Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X}
     {q : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g) :
-    IsPullback (AffineSpace.map I p) (AffineSpace.map I q)
-      (AffineSpace.map I f) (AffineSpace.map I g) := by
-  have hw : AffineSpace.map I p ≫ AffineSpace.map I f =
-      AffineSpace.map I q ≫ AffineSpace.map I g := by
-    rw [← AffineSpace.map_comp, ← AffineSpace.map_comp, sq.w]
-  apply (IsPullback.paste_vert_iff (AffineSpace.isPullback_map g) hw).mp
-  simpa only [AffineSpace.map_over] using
-    (AffineSpace.isPullback_map p).paste_vert sq
+    IsPullback (AlgebraicGeometry.AffineSpace.map I p) (AlgebraicGeometry.AffineSpace.map I q)
+      (AlgebraicGeometry.AffineSpace.map I f) (AlgebraicGeometry.AffineSpace.map I g) := by
+  have hw : AlgebraicGeometry.AffineSpace.map I p ≫ AlgebraicGeometry.AffineSpace.map I f =
+      AlgebraicGeometry.AffineSpace.map I q ≫ AlgebraicGeometry.AffineSpace.map I g := by
+    rw [← AlgebraicGeometry.AffineSpace.map_comp, ← AlgebraicGeometry.AffineSpace.map_comp, sq.w]
+  apply (IsPullback.paste_vert_iff (AlgebraicGeometry.AffineSpace.isPullback_map g) hw).mp
+  simpa only [AlgebraicGeometry.AffineSpace.map_over] using
+    (AlgebraicGeometry.AffineSpace.isPullback_map p).paste_vert sq
 
 /-- One step of the saturation construction: an open `U` of affine space on `I` coming from a
 small subset of `I` and contained in `W` is enlarged, inside `W` and still coming from a small
 subset, so as to contain the `q`-image of the `p`-preimage of `U`, where `p, q : R ⟶ X` is the
 pair of projections of a fibre product of size less than `κ`. -/
 private lemma exists_small_open_relation_step {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ)
-    (I : Type u) {R X : Scheme.{u}} (hR : R.size < κ) (p q : R ⟶ X)
+    (I : Type u) {R X : AlgebraicGeometry.Scheme.{u}} (hR : (AlgebraicGeometry.Scheme.size R) < κ) (p q : R ⟶ X)
     (W U : (𝔸(I; X)).Opens)
-    (hW : AffineSpace.map I p ⁻¹ᵁ W ≤ AffineSpace.map I q ⁻¹ᵁ W)
+    (hW : AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ W ≤ AlgebraicGeometry.AffineSpace.map I q ⁻¹ᵁ W)
     (hUW : U ≤ W)
     (hU : ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U) :
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U) :
     ∃ (V : (𝔸(I; X)).Opens), V ≤ W ∧
-      (AffineSpace.map I p ⁻¹ᵁ U ≤ AffineSpace.map I q ⁻¹ᵁ V) ∧
+      (AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ U ≤ AlgebraicGeometry.AffineSpace.map I q ⁻¹ᵁ V) ∧
       ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V₀ : (𝔸(J; X)).Opens,
-        AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V := by
+        AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V := by
   obtain ⟨J, hJ, V, rfl⟩ := hU
-  let jR := AffineSpace.reindex (Subtype.val : J → I) R
-  let T : (𝔸(J; R)).Opens := AffineSpace.map J p ⁻¹ᵁ V
+  let jR := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) R
+  let T : (𝔸(J; R)).Opens := AlgebraicGeometry.AffineSpace.map J p ⁻¹ᵁ V
   let Z : (𝔸(I; R)).Opens := jR ⁻¹ᵁ T
-  have hZ : Z = AffineSpace.map I p ⁻¹ᵁ
-      (AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V) := by
+  have hZ : Z = AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ
+      (AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V) := by
     dsimp [Z, T, jR]
-    rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage,
-      AffineSpace.map_reindex]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage,
+      AlgebraicGeometry.AffineSpace.map_reindex]
   let a := jR ∣_ T
   have : AlgebraicGeometry.IsAffineHom a :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @AlgebraicGeometry.IsAffineHom) (isPullback_morphismRestrict jR T).flip
+      (P := @AlgebraicGeometry.IsAffineHom) (AlgebraicGeometry.isPullback_morphismRestrict jR T).flip
       (isAffineHom_reindex _ R)
-  have hT : T.toScheme.size < κ :=
+  have hT : (AlgebraicGeometry.Scheme.size T.toScheme) < κ :=
     (Scheme.size_coe_opens_le _ T).trans_lt (size_affineSpace_lt hκ hJ hR)
-  let r : Z.toScheme ⟶ 𝔸(I; X) := Z.ι ≫ AffineSpace.map I q
+  let r : Z.toScheme ⟶ 𝔸(I; X) := Z.ι ≫ AlgebraicGeometry.AffineSpace.map I q
   have hr : ∀ z, r z ∈ W := by
     intro z
     apply hW
-    apply (AffineSpace.map I p).preimage_mono hUW
-    change z.val ∈ AffineSpace.map I p ⁻¹ᵁ
-      (AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V)
+    apply (AlgebraicGeometry.AffineSpace.map I p).preimage_mono hUW
+    change z.val ∈ AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ
+      (AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V)
     rw [← hZ]
     exact z.property
   obtain ⟨K, hK, O, hO, hOW⟩ :=
     exists_small_preimage_open_of_quasiCompact hκ I X a hT r W hr
-  refine ⟨AffineSpace.reindex (Subtype.val : K → I) X ⁻¹ᵁ O, hOW, ?_,
+  refine ⟨AlgebraicGeometry.AffineSpace.reindex (Subtype.val : K → I) X ⁻¹ᵁ O, hOW, ?_,
     K, hK, O, rfl⟩
   intro z hz
   have hz' : z ∈ Z := by simpa only [hZ] using hz
@@ -757,20 +759,20 @@ private lemma exists_small_open_relation_step {κ : Cardinal.{u}} (hκ : Cardina
 saturates `U` for the relation induced by `p, q : R ⟶ X`: the resulting open still comes from a
 subset of `I` of cardinality less than `κ`, by the uncountable cofinality of `κ`. -/
 private lemma exists_small_open_saturated {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ)
-    (hcof : Cardinal.aleph0 < κ.ord.cof) (I : Type u) {R X : Scheme.{u}} (hR : R.size < κ)
+    (hcof : Cardinal.aleph0 < κ.ord.cof) (I : Type u) {R X : AlgebraicGeometry.Scheme.{u}} (hR : (AlgebraicGeometry.Scheme.size R) < κ)
     (p q : R ⟶ X) (W U : (𝔸(I; X)).Opens)
-    (hW : AffineSpace.map I p ⁻¹ᵁ W ≤ AffineSpace.map I q ⁻¹ᵁ W)
+    (hW : AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ W ≤ AlgebraicGeometry.AffineSpace.map I q ⁻¹ᵁ W)
     (hUW : U ≤ W)
     (hU : ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U) :
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V = U) :
     ∃ (V : (𝔸(I; X)).Opens), U ≤ V ∧ V ≤ W ∧
-      (AffineSpace.map I p ⁻¹ᵁ V ≤ AffineSpace.map I q ⁻¹ᵁ V) ∧
+      (AlgebraicGeometry.AffineSpace.map I p ⁻¹ᵁ V ≤ AlgebraicGeometry.AffineSpace.map I q ⁻¹ᵁ V) ∧
       ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V₀ : (𝔸(J; X)).Opens,
-        AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V := by
+        AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V := by
   classical
   let D := { V : (𝔸(I; X)).Opens // V ≤ W ∧
     ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V₀ : (𝔸(J; X)).Opens,
-      AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V }
+      AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V }
   have hstep (V : D) := exists_small_open_relation_step hκ I hR p q W V.val
     hW V.property.1 V.property.2
   choose next hnext using hstep
@@ -779,72 +781,72 @@ private lemma exists_small_open_saturated {κ : Cardinal.{u}} (hκ : Cardinal.al
   let V : (𝔸(I; X)).Opens := ⨆ n, (seq n).val
   refine ⟨V, le_iSup (fun n => (seq n).val) 0, iSup_le (fun n => (seq n).property.1), ?_, ?_⟩
   · dsimp [V]
-    rw [Scheme.Hom.preimage_iSup, Scheme.Hom.preimage_iSup]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup, AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     exact iSup_le fun n => (hnext (seq n)).2.1.trans
-      (le_iSup (fun m => AffineSpace.map I q ⁻¹ᵁ (seq m).val) (n + 1))
+      (le_iSup (fun m => AlgebraicGeometry.AffineSpace.map I q ⁻¹ᵁ (seq m).val) (n + 1))
   · exact exists_small_preimage_iSup_nat hκ hcof X (fun n => (seq n).val)
       (fun n => (seq n).property.2)
 
 /-- The square comparing affine space on `I` with affine space on `J` along a morphism of
 schemes is cartesian. -/
-private lemma isPullback_affineSpace_reindex {I J : Type u} (i : J → I) {X Y : Scheme.{u}}
+private lemma isPullback_affineSpace_reindex {I J : Type u} (i : J → I) {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) :
-    IsPullback (AffineSpace.map I f) (AffineSpace.reindex i X)
-      (AffineSpace.reindex i Y) (AffineSpace.map J f) := by
-  apply (IsPullback.paste_vert_iff (AffineSpace.isPullback_map (n := J) f)
-    (AffineSpace.map_reindex i f)).mp
-  simpa using AffineSpace.isPullback_map (n := I) f
+    IsPullback (AlgebraicGeometry.AffineSpace.map I f) (AlgebraicGeometry.AffineSpace.reindex i X)
+      (AlgebraicGeometry.AffineSpace.reindex i Y) (AlgebraicGeometry.AffineSpace.map J f) := by
+  apply (IsPullback.paste_vert_iff (AlgebraicGeometry.AffineSpace.isPullback_map (n := J) f)
+    (AlgebraicGeometry.AffineSpace.map_reindex i f)).mp
+  simpa using AlgebraicGeometry.AffineSpace.isPullback_map (n := I) f
 
 /-- The preimage under `AffineSpace.map I f` of a set is saturated for the relation
 `X ×_Y X`. -/
-private lemma map_fst_preimage_le_map_snd_preimage {I : Type u} {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {A : Set (𝔸(I; Y))} (hA : IsOpen (AffineSpace.map I f ⁻¹' A)) :
-    AffineSpace.map I (pullback.fst f f) ⁻¹ᵁ ⟨AffineSpace.map I f ⁻¹' A, hA⟩ ≤
-      AffineSpace.map I (pullback.snd f f) ⁻¹ᵁ ⟨AffineSpace.map I f ⁻¹' A, hA⟩ := by
+private lemma map_fst_preimage_le_map_snd_preimage {I : Type u} {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {A : Set (𝔸(I; Y))} (hA : IsOpen (AlgebraicGeometry.AffineSpace.map I f ⁻¹' A)) :
+    AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) ⁻¹ᵁ ⟨AlgebraicGeometry.AffineSpace.map I f ⁻¹' A, hA⟩ ≤
+      AlgebraicGeometry.AffineSpace.map I (pullback.snd f f) ⁻¹ᵁ ⟨AlgebraicGeometry.AffineSpace.map I f ⁻¹' A, hA⟩ := by
   intro z hz
-  change AffineSpace.map I f (AffineSpace.map I (pullback.snd f f) z) ∈ A
-  change AffineSpace.map I f (AffineSpace.map I (pullback.fst f f) z) ∈ A at hz
+  change AlgebraicGeometry.AffineSpace.map I f (AlgebraicGeometry.AffineSpace.map I (pullback.snd f f) z) ∈ A
+  change AlgebraicGeometry.AffineSpace.map I f (AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) z) ∈ A at hz
   have h := congrArg (fun t : 𝔸(I; pullback f f) ⟶ 𝔸(I; Y) => t z)
-    (show AffineSpace.map I (pullback.fst f f) ≫ AffineSpace.map I f =
-        AffineSpace.map I (pullback.snd f f) ≫ AffineSpace.map I f by
-      rw [← AffineSpace.map_comp, ← AffineSpace.map_comp, pullback.condition])
+    (show AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) ≫ AlgebraicGeometry.AffineSpace.map I f =
+        AlgebraicGeometry.AffineSpace.map I (pullback.snd f f) ≫ AlgebraicGeometry.AffineSpace.map I f by
+      rw [← AlgebraicGeometry.AffineSpace.map_comp, ← AlgebraicGeometry.AffineSpace.map_comp, pullback.condition])
   exact h ▸ hz
 
 /-- An open of affine space on a subset `J ⊆ I` whose preimage in affine space on `I` is
 saturated for the relation `X ×_Y X` is saturated for `AffineSpace.map J f`. -/
-private lemma preimage_image_affineSpace_map_eq {I : Type u} {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma preimage_image_affineSpace_map_eq {I : Type u} {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (J : Set I) (V : (𝔸(I; X)).Opens) (VJ : (𝔸(J; X)).Opens)
-    (hVJ : AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ VJ = V)
-    (hVsat : AffineSpace.map I (pullback.fst f f) ⁻¹ᵁ V ≤
-      AffineSpace.map I (pullback.snd f f) ⁻¹ᵁ V) :
-    AffineSpace.map J f ⁻¹' (AffineSpace.map J f '' (VJ : Set (𝔸(J; X)))) =
+    (hVJ : AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ VJ = V)
+    (hVsat : AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) ⁻¹ᵁ V ≤
+      AlgebraicGeometry.AffineSpace.map I (pullback.snd f f) ⁻¹ᵁ V) :
+    AlgebraicGeometry.AffineSpace.map J f ⁻¹' (AlgebraicGeometry.AffineSpace.map J f '' (VJ : Set (𝔸(J; X)))) =
       (VJ : Set (𝔸(J; X))) := by
-  let jX := AffineSpace.reindex (Subtype.val : J → I) X
-  let jR := AffineSpace.reindex (Subtype.val : J → I) (pullback f f)
+  let jX := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X
+  let jR := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) (pullback f f)
   refine subset_antisymm ?_ (Set.subset_preimage_image _ _)
   rintro a ⟨b, hb, hab⟩
-  obtain ⟨z, hzp, hzq⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨z, hzp, hzq⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     (isPullback_affineSpace_map J (IsPullback.of_hasPullback f f)) b a hab
   obtain ⟨z', hz'⟩ :=
     surjective_reindex (Subtype.val : J → I) Subtype.val_injective (pullback f f) z
-  have hc (t : pullback f f ⟶ X) : jX (AffineSpace.map I t z') = AffineSpace.map J t z := by
+  have hc (t : pullback f f ⟶ X) : jX (AlgebraicGeometry.AffineSpace.map I t z') = AlgebraicGeometry.AffineSpace.map J t z := by
     have h := congrArg (fun k : 𝔸(I; pullback f f) ⟶ 𝔸(J; X) => k z')
-      (AffineSpace.map_reindex (Subtype.val : J → I) t)
-    change jX (AffineSpace.map I t z') = AffineSpace.map J t (jR z') at h
+      (AlgebraicGeometry.AffineSpace.map_reindex (Subtype.val : J → I) t)
+    change jX (AlgebraicGeometry.AffineSpace.map I t z') = AlgebraicGeometry.AffineSpace.map J t (jR z') at h
     rwa [hz'] at h
-  have hp : AffineSpace.map I (pullback.fst f f) z' ∈ V := by
+  have hp : AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) z' ∈ V := by
     rw [← hVJ]
-    change jX (AffineSpace.map I (pullback.fst f f) z') ∈ VJ
+    change jX (AlgebraicGeometry.AffineSpace.map I (pullback.fst f f) z') ∈ VJ
     rwa [hc (pullback.fst f f), hzp]
   have hq := hVsat hp
   rw [← hVJ] at hq
-  change jX (AffineSpace.map I (pullback.snd f f) z') ∈ VJ at hq
+  change jX (AlgebraicGeometry.AffineSpace.map I (pullback.snd f f) z') ∈ VJ at hq
   rwa [hc (pullback.snd f f), hzq] at hq
 
 /-- A base change of a surjective morphism of schemes is surjective. -/
-private lemma surjective_of_isPullback {W X Y Z : Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
-    {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g) [Surjective g] : Surjective p :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective) sq.flip inferInstance
+private lemma surjective_of_isPullback {W X Y Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
+    {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g) [AlgebraicGeometry.Surjective g] : AlgebraicGeometry.Surjective p :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective) sq.flip inferInstance
 
 /-- The size-cutoff step. A surjective morphism of schemes `f : X ⟶ Y` with `X` of size less
 than `κ` induces a quotient map on affine space over an arbitrary index type `I` as soon as it
@@ -855,13 +857,13 @@ An open of affine space on `I` saturated for the equivalence relation `X ×_Y X`
 subset of `I`, where the hypothesis applies. -/
 private lemma quotientMap_affineSpace_map_of_small {κ : Cardinal.{u}}
     (hκ : Cardinal.aleph0 < κ) (hcof : Cardinal.aleph0 < κ.ord.cof)
-    (I : Type u) {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f] (hX : X.size < κ)
+    (I : Type u) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Surjective f] (hX : (AlgebraicGeometry.Scheme.size X) < κ)
     (hQ : ∀ J : Set I, Cardinal.mk J < κ →
-      Topology.IsQuotientMap (AffineSpace.map J f)) :
-    Topology.IsQuotientMap (AffineSpace.map I f) := by
+      Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map J f)) :
+    Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map I f) := by
   classical
-  let F := AffineSpace.map I f
-  have hsurj : Surjective F := surjective_of_isPullback (AffineSpace.isPullback_map (n := I) f)
+  let F := AlgebraicGeometry.AffineSpace.map I f
+  have hsurj : AlgebraicGeometry.Surjective F := surjective_of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map (n := I) f)
   refine ⟨Topology.IsCoinducing.of_isOpen_preimage_iff_isOpen ?_, hsurj.surj⟩
   intro A
   refine ⟨fun hA => ?_, fun hA => hA.preimage F.continuous⟩
@@ -879,9 +881,9 @@ private lemma quotientMap_affineSpace_map_of_small {κ : Cardinal.{u}}
     exists_small_open_saturated hκ hcof I (Scheme.size_pullback_lt f f hX hX)
       (pullback.fst f f) (pullback.snd f f) W U (map_fst_preimage_le_map_snd_preimage f hA) hUW
       ⟨J₀, (Cardinal.lt_aleph0_of_finite J₀).trans hκ, V₀, hV₀⟩
-  let jX := AffineSpace.reindex (Subtype.val : J → I) X
-  let jY := AffineSpace.reindex (Subtype.val : J → I) Y
-  let FJ := AffineSpace.map J f
+  let jX := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) X
+  let jY := AlgebraicGeometry.AffineSpace.reindex (Subtype.val : J → I) Y
+  let FJ := AlgebraicGeometry.AffineSpace.map J f
   have hsat : FJ ⁻¹' (FJ '' (VJ : Set (𝔸(J; X)))) = (VJ : Set (𝔸(J; X))) :=
     preimage_image_affineSpace_map_eq f J V VJ hVJ hVsat
   have hopen : IsOpen (FJ '' (VJ : Set (𝔸(J; X)))) :=
@@ -890,7 +892,7 @@ private lemma quotientMap_affineSpace_map_of_small {κ : Cardinal.{u}}
     hopen.preimage jY.continuous, ?_⟩
   · intro z hz
     obtain ⟨a, ha, haz⟩ := hz
-    obtain ⟨b, hb₁, hb₂⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨b, hb₁, hb₂⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       (isPullback_affineSpace_reindex (Subtype.val : J → I) f) z a haz.symm
     have hb : b ∈ V := by
       rw [← hVJ]
@@ -903,66 +905,66 @@ private lemma quotientMap_affineSpace_map_of_small {κ : Cardinal.{u}}
     rw [← hVJ] at hxV
     refine ⟨jX x, hxV, ?_⟩
     have h := congrArg (fun t : 𝔸(I; X) ⟶ 𝔸(J; Y) => t x)
-      (AffineSpace.map_reindex (Subtype.val : J → I) f)
+      (AlgebraicGeometry.AffineSpace.map_reindex (Subtype.val : J → I) f)
     change jY (F x) = FJ (jX x) at h
     rw [hxy] at h
     exact h.symm
 
 /-- A base change of a quotient map of schemes along a closed immersion is a quotient map. -/
-private lemma quotientMap_of_isPullback_closedImmersion {W X Y Z : Scheme.{u}} {p : W ⟶ X}
+private lemma quotientMap_of_isPullback_closedImmersion {W X Y Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X}
     {q : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
     [AlgebraicGeometry.IsClosedImmersion f] (hg : Topology.IsQuotientMap g) :
     Topology.IsQuotientMap p := by
-  have : Surjective g := ⟨hg.surjective⟩
+  have : AlgebraicGeometry.Surjective g := ⟨hg.surjective⟩
   have := surjective_of_isPullback sq
   have : AlgebraicGeometry.IsClosedImmersion q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.IsClosedImmersion) sq inferInstance
   rw [Topology.isQuotientMap_iff_isClosed]
-  refine ⟨Surjective.surj (f := p), fun A => ⟨fun hA => hA.preimage p.continuous, ?_⟩⟩
+  refine ⟨AlgebraicGeometry.Surjective.surj (f := p), fun A => ⟨fun hA => hA.preimage p.continuous, ?_⟩⟩
   intro hA
   apply f.isClosedEmbedding.isClosed_iff_image_isClosed.mpr
   apply (Topology.isQuotientMap_iff_isClosed.mp hg).2 (f '' A) |>.mpr
-  rw [← Scheme.image_preimage_eq_of_isPullback sq]
+  rw [← AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback sq]
   exact q.isClosedEmbedding.isClosedMap _ hA
 
 /-- A base change of a quotient map of schemes along an open immersion is a quotient map. -/
-private lemma quotientMap_of_isPullback_openImmersion {W X Y Z : Scheme.{u}} {p : W ⟶ X}
+private lemma quotientMap_of_isPullback_openImmersion {W X Y Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X}
     {q : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
     [AlgebraicGeometry.IsOpenImmersion f] (hg : Topology.IsQuotientMap g) :
     Topology.IsQuotientMap p := by
-  have : Surjective g := ⟨hg.surjective⟩
+  have : AlgebraicGeometry.Surjective g := ⟨hg.surjective⟩
   have := surjective_of_isPullback sq
   have : AlgebraicGeometry.IsOpenImmersion q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.IsOpenImmersion) sq inferInstance
-  refine ⟨Topology.IsCoinducing.of_isOpen_preimage_iff_isOpen ?_, Surjective.surj (f := p)⟩
+  refine ⟨Topology.IsCoinducing.of_isOpen_preimage_iff_isOpen ?_, AlgebraicGeometry.Surjective.surj (f := p)⟩
   intro A
   refine ⟨fun hA => ?_, fun hA => hA.preimage p.continuous⟩
   apply f.isOpenEmbedding.isOpen_iff_image_isOpen.mpr
   apply hg.isCoinducing.isOpen_preimage.mp
-  rw [← Scheme.image_preimage_eq_of_isPullback sq]
+  rw [← AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback sq]
   exact q.isOpenEmbedding.isOpenMap _ hA
 
 /-- A base change of `g : Y ⟶ Z` along a morphism `f : X ⟶ Z` between affine schemes is a
 quotient map as soon as every base change of `g` to an affine space over `Z` is: `f` factors as
 a closed immersion into affine space on the global sections of `X` followed by the projection,
 and `AlgebraicGeometry.Space.quotientMap_of_isPullback_closedImmersion` applies. -/
-private lemma quotientMap_of_affineSpace_tests_of_isAffine {W X Y Z : Scheme.{u}} [IsAffine X]
-    [IsAffine Z] {p : W ⟶ X} {q : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
-    (hg : ∀ I : Type u, Topology.IsQuotientMap (AffineSpace.map I g)) :
+private lemma quotientMap_of_affineSpace_tests_of_isAffine {W X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Z] {p : W ⟶ X} {q : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
+    (hg : ∀ I : Type u, Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map I g)) :
     Topology.IsQuotientMap p := by
   let I := Γ(X, ⊤)
-  let c : X ⟶ 𝔸(I; Z) := AffineSpace.homOfVector f id
+  let c : X ⟶ 𝔸(I; Z) := AlgebraicGeometry.AffineSpace.homOfVector f id
   have : AlgebraicGeometry.IsClosedImmersion c :=
     AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine c
-    (fun x => ⟨AffineSpace.coord Z x, AffineSpace.homOfVector_appTop_coord f id x⟩)
-  let r := pullback.fst c (AffineSpace.map I g)
-  let t := pullback.snd c (AffineSpace.map I g) ≫ (𝔸(I; Y) ↘ Y)
+    (fun x => ⟨AlgebraicGeometry.AffineSpace.coord Z x, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord f id x⟩)
+  let r := pullback.fst c (AlgebraicGeometry.AffineSpace.map I g)
+  let t := pullback.snd c (AlgebraicGeometry.AffineSpace.map I g) ≫ (𝔸(I; Y) ↘ Y)
   have hrt : r ≫ f = t ≫ g := by
     dsimp [r, t]
-    rw [← AffineSpace.homOfVector_over f id, ← Category.assoc,
-      pullback.condition, Category.assoc, AffineSpace.map_over, Category.assoc]
+    rw [← AlgebraicGeometry.AffineSpace.homOfVector_over f id, ← Category.assoc,
+      pullback.condition, Category.assoc, AlgebraicGeometry.AffineSpace.map_over, Category.assoc]
   let m := sq.lift r t hrt
   have hr : Topology.IsQuotientMap r :=
     quotientMap_of_isPullback_closedImmersion (IsPullback.of_hasPullback c _) (hg I)
@@ -979,13 +981,13 @@ Quotient maps are Zariski local on the target and detected after restriction to 
 source, so the statement reduces to the case of an affine open of `X` mapping into an affine
 open of `Z`, which is
 `AlgebraicGeometry.Space.quotientMap_of_affineSpace_tests_of_isAffine`. -/
-private lemma quotientMap_of_affineSpace_tests {W X Y Z : Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
+private lemma quotientMap_of_affineSpace_tests {W X Y Z : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g) (hg : Topology.IsQuotientMap g)
-    (hA : ∀ I : Type u, Topology.IsQuotientMap (AffineSpace.map I g)) :
+    (hA : ∀ I : Type u, Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map I g)) :
     Topology.IsQuotientMap p := by
-  have : Surjective g := ⟨hg.surjective⟩
+  have : AlgebraicGeometry.Surjective g := ⟨hg.surjective⟩
   have := surjective_of_isPullback sq
-  refine ⟨Topology.IsCoinducing.of_isOpen_preimage_iff_isOpen ?_, Surjective.surj (f := p)⟩
+  refine ⟨Topology.IsCoinducing.of_isOpen_preimage_iff_isOpen ?_, AlgebraicGeometry.Surjective.surj (f := p)⟩
   intro A
   refine ⟨fun hpre => ?_, fun h => h.preimage p.continuous⟩
   rw [isOpen_iff_forall_mem_open]
@@ -997,15 +999,15 @@ private lemma quotientMap_of_affineSpace_tests {W X Y Z : Scheme.{u}} {p : W ⟶
     X.isBasis_affineOpens.exists_subset_of_mem_open
       (show x ∈ f ⁻¹' (U : Set Z) from hxU) (U.isOpen.preimage f.continuous)
   change X.Opens at V
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let gU := pullback.fst U.ι g
   let fV := f.resLE U V hVU
-  have hAU (I : Type u) : Topology.IsQuotientMap (AffineSpace.map I gU) := by
-    have : AlgebraicGeometry.IsOpenImmersion (AffineSpace.map I U.ι) :=
+  have hAU (I : Type u) : Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map I gU) := by
+    have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.AffineSpace.map I U.ι) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @AlgebraicGeometry.IsOpenImmersion)
-        (AffineSpace.isPullback_map U.ι).flip inferInstance
+        (AlgebraicGeometry.AffineSpace.isPullback_map U.ι).flip inferInstance
     exact quotientMap_of_isPullback_openImmersion
       (isPullback_affineSpace_map I (IsPullback.of_hasPullback U.ι g)) (hA I)
   let r := pullback.fst fV gU
@@ -1037,7 +1039,7 @@ section Representable
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves all of whose represented base changes satisfy `P` has, for each
 represented base change, *all* of its own base changes inside the source category satisfying
@@ -1072,15 +1074,15 @@ an object of the site with a base inside the cutoff is itself inside the cutoff,
 comes from a square of the site. -/
 private theorem quotientMap_of_small_baseChange {U V : BigFppfOver B S hS} (s : V ⟶ U)
     (hs : (MorphismProperty.inverseImage
-      (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).universally s)
-    {V' U' : Scheme.{u}}
+    {V' U' : AlgebraicGeometry.Scheme.{u}}
     (i₁ : V' ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (i₂ : U' ⟶ (BigFppfOver.toScheme B S hS).obj U) (s' : V' ⟶ U')
     (hs' : IsPullback s' i₁ i₂ ((BigFppfOver.toScheme B S hS).map s))
     (hU' : B.Contains U') : Topology.IsQuotientMap s' := by
   have hV' : B.Contains V' := by
-    change V'.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size V') < B.cutoff
     rw [Scheme.size_congr hs'.isoPullback]
     exact Scheme.size_pullback_lt _ _ hU' V.left.property
   let UB : B.Schemes := B.obj hU'
@@ -1124,12 +1126,12 @@ restriction. No algebraicity hypothesis on `X` or `Y` is needed, only representa
 theorem presheaf_universallySubmersive_iff_universallySubmersive (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-        ((topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally)
+        ((AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).universally)
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       UniversallySubmersive B S hS f := by
   classical
   set T := BigFppfOver.toScheme B S hS
-  set P : MorphismProperty Scheme.{u} := topologically @Topology.IsQuotientMap
+  set P : MorphismProperty AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.topologically @Topology.IsQuotientMap
   constructor
   · intro hleft Z hZ g
     obtain ⟨U, a, haSurj, haEtale⟩ := hZ.exists_atlas
@@ -1157,12 +1159,12 @@ theorem presheaf_universallySubmersive_iff_universallySubmersive (f : X ⟶ Y)
           exact isQuotientMap_of_isPullback_yoneda B S hS f hright g' k' t ht⟩).2 g k s hpb
     have hsQuot : Topology.IsQuotientMap ⇑(T.map s) :=
       isQuotientMap_of_isPullback_yoneda B S hS f hright g k s hpb
-    have : Surjective (T.map s) := ⟨hsQuot.surjective⟩
-    have hAffine (I : Type u) : Topology.IsQuotientMap (AffineSpace.map I (T.map s)) :=
+    have : AlgebraicGeometry.Surjective (T.map s) := ⟨hsQuot.surjective⟩
+    have hAffine (I : Type u) : Topology.IsQuotientMap (AlgebraicGeometry.AffineSpace.map I (T.map s)) :=
       quotientMap_affineSpace_map_of_small B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof I
         (T.map s) V.left.property fun J hJ => quotientMap_of_small_baseChange B S hS s hbounded
-        (AffineSpace.over J (T.obj V)).hom (AffineSpace.over J (T.obj U)).hom
-        (AffineSpace.map J (T.map s)) (AffineSpace.isPullback_map (T.map s))
+        (AlgebraicGeometry.AffineSpace.over J (T.obj V)).hom (AlgebraicGeometry.AffineSpace.over J (T.obj U)).hom
+        (AlgebraicGeometry.AffineSpace.map J (T.map s)) (AlgebraicGeometry.AffineSpace.isPullback_map (T.map s))
         (size_affineSpace_lt B.aleph0_lt_cutoff hJ U.left.property)
     intro U' V' i₁ i₂ s' hs'
     exact quotientMap_of_affineSpace_tests hs' hsQuot hAffine
@@ -1172,3 +1174,4 @@ end Representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

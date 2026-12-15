@@ -35,9 +35,9 @@ which is the content of [Stacks, Tag 0C10].
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,8 +49,8 @@ namespace Stacks.Duality
 
 open DerivedPushforward
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The relative dualizing sheaf `ω_{X/Y} = H^{-d}(f^!𝒪_Y)` of a morphism of `FTS S` in
 relative dimension `d`, with `f^!` computed at the compactification `j`. -/
@@ -60,19 +60,19 @@ abbrev relativeDualizingSheaf (d : ℕ) : X.left.Modules :=
 /-- For a Cohen–Macaulay morphism of relative dimension `d` the cohomology sheaves of `f^!𝒪_Y`
 vanish outside degree `-d`. -/
 theorem isZero_homology_relativeDualizingComplexObj_of_ne
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (i : ℤ) (hi : i ≠ -(d : ℤ)) :
     IsZero ((DerivedCategory.homologyFunctor X.left.Modules i).obj
       (relativeDualizingComplexObj f j)) := by
-  have h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+  have h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
   have : Flat f.left := h.1
   have := locallyOfFinitePresentation_left f
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun x => ?_
-  have hx : x ∈ relativeDimensionOpen f.left h.2 d := by
-    rw [mem_relativeDimensionOpen]
-    exact_mod_cast (relativeDimensionFunction_apply f.left h.2 x).symm.trans (hd x)
+  have hx : x ∈ AlgebraicGeometry.relativeDimensionOpen f.left h.2 d := by
+    rw [AlgebraicGeometry.mem_relativeDimensionOpen]
+    exact_mod_cast (AlgebraicGeometry.relativeDimensionFunction_apply f.left h.2 x).symm.trans (hd x)
   exact Stacks.AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict _ _ x hx
     (isZero_restrict_homology_relativeDimensionOpen (upperShriekStructureSheafCharts f j) hCM h.2
       d i hi)
@@ -83,7 +83,7 @@ complex in degree `0` is chosen, and `M` is then identified with `H⁰(L) = ω_{
 cohomology of that same isomorphism, so the composite `L ≅ H⁰(L)[0]` induces the identity on
 `H⁰`. -/
 def relativeDualizingComplexObjIsoShift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞)) :
     relativeDualizingComplexObj f j ≅
@@ -112,7 +112,7 @@ def relativeDualizingComplexObjIsoShift
 /-- **`f^!𝒪_Y ≅ ω_{X/Y}[d]`** for a Cohen–Macaulay morphism of relative dimension `d`: the
 complex `f^!𝒪_Y` is concentrated in degree `-d`. -/
 theorem nonempty_relativeDualizingComplexObj_iso_shift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞)) :
     Nonempty (relativeDualizingComplexObj f j ≅
@@ -123,7 +123,7 @@ theorem nonempty_relativeDualizingComplexObj_iso_shift
 /-- `ω_{X/Y}[d]` as an object of `D_QCoh(𝒪_X)`, for a Cohen–Macaulay morphism of relative
 dimension `d`; its cohomology is quasi-coherent because it is isomorphic to `f^!𝒪_Y`. -/
 def relativeDualizingSheafShift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞)) :
     quasiCoherentDerivedCategory X.left :=
@@ -137,7 +137,7 @@ def relativeDualizingSheafShift
 /-- The isomorphism `f^!𝒪_Y ≅ ω_{X/Y}[d]` in `D_QCoh(𝒪_X)`, from
 `relativeDualizingComplexObjIsoShift`. -/
 def upperShriekStructureSheafIsoRelativeDualizingSheafShift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞)) :
     (upperShriek f j).obj (derivedStructureSheaf Y.left) ≅
@@ -146,7 +146,7 @@ def upperShriekStructureSheafIsoRelativeDualizingSheafShift
 
 /-- `f^!𝒪_Y ≅ ω_{X/Y}[d]` in `D_QCoh(𝒪_X)`. -/
 theorem nonempty_upperShriek_structureSheaf_iso_relativeDualizingSheafShift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞)) :
     Nonempty ((upperShriek f j).obj (derivedStructureSheaf Y.left) ≅
@@ -158,7 +158,7 @@ morphism of relative dimension `d`, the inverse of a given isomorphism
 `μ : Lf^*K ⊗ᴸ f^!𝒪_Y ≅ f^!K` (the map `μ_{f,K}` of [Stacks, Tag 0B6U] (e)) followed by
 `Lf^*K ⊗ᴸ -` applied to `upperShriekStructureSheafIsoRelativeDualizingSheafShift`. -/
 def upperShriekIsoPullbackTensorShiftOfIso
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (K : quasiCoherentDerivedCategory Y.left)
@@ -177,7 +177,7 @@ def upperShriekIsoPullbackTensorShiftOfIso
 morphism of relative dimension `d`, an isomorphism `Lf^*K ⊗ᴸ f^!𝒪_Y ≅ f^!K` (the map `μ_{f,K}`
 of [Stacks, Tag 0B6U] (e)) composed with `f^!𝒪_Y ≅ ω_{X/Y}[d]`. -/
 theorem nonempty_upperShriek_iso_pullback_tensor_shift_of_iso
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (K : quasiCoherentDerivedCategory Y.left)
@@ -195,11 +195,11 @@ theorem nonempty_upperShriek_iso_pullback_tensor_shift_of_iso
 `(f ≫ πY)^! ≅ f^! ∘ πY^!` on `D⁺_QCoh` at `ω_T`, followed by
 `upperShriekIsoPullbackTensorShiftOfIso`. -/
 def upperShriekCompIsoPullbackTensorShiftOfIso
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     (μ : ((quasiCoherentDerivedTensor X.left).obj
         ((quasiCoherentDerivedPullback' f.left).obj ((upperShriek πY jY).obj ωT))).obj
@@ -219,11 +219,11 @@ be morphisms of `FTS S` with `f ≫ πY = πX`, let `ω_T ∈ D⁺_QCoh(𝒪_T)`
 isomorphism `μ : Lf^*ω_Y ⊗ᴸ f^!𝒪_Y ≅ f^!ω_Y` gives `ω_X ≅ Lf^*ω_Y ⊗ᴸ ω_{X/Y}[d]`, through the
 composition isomorphism `(f ≫ πY)^! ≅ f^! ∘ πY^!` on `D⁺_QCoh`. -/
 theorem nonempty_upperShriek_comp_iso_pullback_tensor_shift_of_iso
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     (μ : ((quasiCoherentDerivedTensor X.left).obj
         ((quasiCoherentDerivedPullback' f.left).obj ((upperShriek πY jY).obj ωT))).obj
@@ -269,7 +269,7 @@ Cohen–Macaulay of relative dimension `d`, `ω_Y` a dualizing complex on a conn
 `Y`, and `ω_X ≅ Lf^*ω_Y ⊗ᴸ ω_{X/Y}[d]`. Then `ω_Y` and `ω_X` are concentrated in single degrees
 `m` and `m - d`, and their cohomology sheaves there satisfy `ω_X ≅ f^*ω_Y ⊗ ω_{X/Y}`. -/
 theorem exists_homology_iso_pullback_tensor_of_iso_shift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (ωY : quasiCoherentDerivedCategory Y.left) (ωX : quasiCoherentDerivedCategory X.left)
@@ -289,11 +289,11 @@ theorem exists_homology_iso_pullback_tensor_of_iso_shift
             ((DerivedCategory.homologyFunctor Y.left.Modules m).obj ωY.obj))).obj
           (relativeDualizingSheaf f j d)) := by
   obtain ⟨m, -, -, ⟨eY⟩⟩ := exists_coherent_cohenMacaulay_iso_single_of_connected _ hωY hY
-  have h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+  have h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
   have : Flat f.left := h.1
   let M := (DerivedCategory.homologyFunctor Y.left.Modules m).obj ωY.obj
   let W := relativeDualizingSheaf f j d
-  have hW : IsFlatOver f.left.toLRSHom.toShHom W :=
+  have hW : AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom W :=
     isFlatOver_homology_of_isCohenMacaulay (upperShriekStructureSheafCharts f j) hCM _
   obtain ⟨eT⟩ := nonempty_derivedTensor_derivedPullback_single_iso f.left m M W hW
   let B := (DerivedCategory.singleFunctor X.left.Modules 0).obj W
@@ -323,11 +323,11 @@ connected and Cohen–Macaulay and that `ω_Y^• = πY^! ω_T` is a dualizing c
 `m` the complex `ω_Y^•` is concentrated in degree `m`, the complex `ω_X^• = πX^! ω_T` is
 concentrated in degree `m - d`, and `H^{m-d}(ω_X^•) ≅ f^*H^m(ω_Y^•) ⊗_{𝒪_X} ω_{X/Y}`. -/
 theorem exists_homology_upperShriek_comp_iso_pullback_tensor_of_iso
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj)
     [ConnectedSpace Y.left] (hY : AlgebraicGeometry.IsCohenMacaulay Y.left)
     (hωY : IsDualizingComplex ((upperShriek πY jY).obj ωT).obj)

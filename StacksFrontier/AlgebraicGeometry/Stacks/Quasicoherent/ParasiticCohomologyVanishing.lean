@@ -50,12 +50,14 @@ have in any form.
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
@@ -66,7 +68,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   wEqualsLocallyBijective_fppf_addCommGrpCat hasSheafify_associatedTopology_ab
   wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
   [HasExt.{t} (fppfModules B S hS 𝒳)] [HasExt.{t} (flatFppfModules B S hS 𝒳)]
 
@@ -103,3 +105,4 @@ abbrev flatFppfModuleCohomology (i : ℕ) : flatFppfModules B S hS 𝒳 ⥤ AddC
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

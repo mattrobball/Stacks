@@ -42,7 +42,8 @@ off the image of `f` vanishes, the image being closed (Stacks 00AE).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction Stacks.Cohomology.ExtensionByZeroBaseChange
 
 universe u
@@ -164,3 +165,4 @@ def modulePushforwardExtensionRestrictionIso :
 
 end ExtensionByZeroModules
 
+end Stacks

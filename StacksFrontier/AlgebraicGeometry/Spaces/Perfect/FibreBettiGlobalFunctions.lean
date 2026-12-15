@@ -31,6 +31,7 @@ nonzero `K`-linear map `K = Γ(𝒪) ⟶ Γ(f_*𝒪_Z)` into a space of dimensio
   for `Z` without points, `Γ(U₀, f_*𝒪_Z) = 0`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
 attribute [local instance]
@@ -42,20 +43,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- Global sections on an affine represented space reflect isomorphisms of quasi-coherent
 modules. -/
 theorem isIso_of_isIso_representedAffineSections_map
     {M N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
-    (g : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (g : M ⟶ N) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     [IsIso ((representedAffineSections B S hS U).map g)] : IsIso g := by
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
@@ -73,7 +75,7 @@ theorem isIso_of_isIso_representedAffineSections_map
 /-- Global sections on an affine represented space are faithful on quasi-coherent modules. -/
 theorem eq_zero_of_representedAffineSections_map_eq_zero
     {M N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
-    (g : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (g : M ⟶ N) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hg : (representedAffineSections B S hS U).map g = 0) : g = 0 := by
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
@@ -178,7 +180,7 @@ end Nontrivial
 
 section FieldBase
 
-variable {B S hS} (U₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+variable {B S hS} (U₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
   {Z : AlgebraicSpaces B S hS} (f : Z ⟶ (schemeSpaceFunctor B S hS).obj U₀)
 
 /-- **Over the spectrum of a field, a direct image of the structure sheaf with at most
@@ -187,7 +189,7 @@ point, `f_*𝒪_Z` is quasi-coherent and its module of global sections is finite
 most one, then `𝒪_{U₀} ⟶ f_*𝒪_Z` is an isomorphism. -/
 theorem isIso_structureSharp_of_finrank_le_one
     (hK : IsField Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤)) (x : points B S hS Z.obj)
-    (hq : ((modulePushforward B S hS f).obj (structureModule Z)).IsQuasicoherentOnSite)
+    (hq : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj (structureModule Z))))
     (hfin : Module.Finite Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤)
       ((representedAffineSections B S hS U₀).obj
         ((modulePushforward B S hS f).obj (structureModule Z))))
@@ -206,7 +208,7 @@ theorem isIso_structureSharp_of_finrank_le_one
       rw [hmap, ModuleCat.hom_ext h0 (g := 0)]
       exact Limits.comp_zero
     have hu : u = 0 := eq_zero_of_representedAffineSections_map_eq_zero B S hS U₀ u
-      (SheafOfModules.isQuasicoherentOnSite_unit _) hq h2
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hq h2
     have hs := subsingleton_globalFunctions'_of_structureSharp_eq_zero U₀ f
       (fun a => SheafOfModules.app_eq_zero_of_unitToRestrictScalarsObjUnit_eq_zero _ hu _ a)
     have := nontrivial_globalFunctions'_of_point Z.property x
@@ -218,7 +220,7 @@ theorem isIso_structureSharp_of_finrank_le_one
     rw [hmap]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_hom e) hℓi
   have : IsIso u := isIso_of_isIso_representedAffineSections_map B S hS U₀ u
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hq
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hq
   exact isIso_structureSharp_of_isIso_structureModuleToModulePushforward f
 
 /-- **Over the spectrum of a field, an invertible structure map gives one-dimensional global
@@ -261,3 +263,5 @@ theorem subsingleton_representedAffineSections_modulePushforward_of_isEmpty
 end FieldBase
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -130,13 +130,13 @@ degree `0` and the `i`-th Chern class is homogeneous of degree `i`, the `p`-th p
 homogeneous of degree `p`. -/
 theorem isHomogeneous_newtonPowerSum {r : TotalChowClass C sY} (hr : r.IsHomogeneous 0)
     {c : ℕ+ → TotalChowClass C sY} (hc : ∀ i : ℕ+, (c i).IsHomogeneous i) (p : ℕ) :
-    (newtonPowerSum r c p).IsHomogeneous p := by
+    (AlgebraicGeometry.newtonPowerSum r c p).IsHomogeneous p := by
   induction p using Nat.strong_induction_on with
   | _ p ih =>
     cases p with
-    | zero => rw [newtonPowerSum_zero]; exact hr
+    | zero => rw [AlgebraicGeometry.newtonPowerSum_zero]; exact hr
     | succ p =>
-      rw [newtonPowerSum_succ]
+      rw [AlgebraicGeometry.newtonPowerSum_succ]
       refine IsHomogeneous.add (isHomogeneous_sum _ _ fun j hj ↦ ?_) ?_
       · have hjp := Finset.mem_range.mp hj
         refine (((isHomogeneous_neg_one_pow j).mul (hc _)).mul
@@ -201,7 +201,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 theorem moduleChernCharacter_tensorObj (E F : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] :
-    moduleChernCharacter C sX (Scheme.Modules.tensorObj E F) =
+    moduleChernCharacter C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) =
       moduleChernCharacter C sX E * moduleChernCharacter C sX F := by
   refine toRationalPowerSeries_injective ?_
   rw [toRationalPowerSeries_mul]
@@ -210,38 +210,38 @@ theorem moduleChernCharacter_tensorObj (E F : X.Modules)
 
 /-- `𝒪_X` is finite locally free of rank `1`. -/
 instance isFiniteLocallyFreeOfRank_unitModule :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.unitModule X) 1 :=
-  SheafOfModules.isFiniteLocallyFreeOfRank_unit X
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.unitModule X) 1 :=
+  AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X
 
 /-- `𝒪_X` is finite locally free. -/
 instance isFiniteLocallyFree_unitModule :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (Scheme.unitModule X) :=
-  isFiniteLocallyFree_unit X
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (AlgebraicGeometry.Scheme.unitModule X) :=
+  AlgebraicGeometry.isFiniteLocallyFree_unit X
 
 /-- The total Chern class of `𝒪_X` is `1`, by Stacks 02SP. -/
-theorem totalChern_unitModule : totalChern C sX (Scheme.unitModule X) 1 = 1 := by
+theorem totalChern_unitModule : totalChern C sX (AlgebraicGeometry.Scheme.unitModule X) 1 = 1 := by
   refine TotalChowClass.ext_op fun g _ ↦ ?_
-  let := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank (Scheme.unitModule X) 1 g
+  let := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.unitModule X) 1 g
   refine (op_totalChern C sX _ 1 g).trans ?_
   rw [TotalChowClass.op_one]
   exact GenuineChern.chernFamily_eq_one_of_iso_unit C (g ≫ sX) _
-    (Scheme.Modules.pullbackUnitIso g)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
 
 /-- The power sums of `𝒪_X`: `P_0(𝒪_X) = 1` and `P_p(𝒪_X) = 0` for `p > 0`. -/
 theorem modulePowerSumArbitraryRank_unitModule (p : ℕ) :
-    modulePowerSumArbitraryRank C sX (Scheme.unitModule X) p = if p = 0 then 1 else 0 := by
+    modulePowerSumArbitraryRank C sX (AlgebraicGeometry.Scheme.unitModule X) p = if p = 0 then 1 else 0 := by
   rw [modulePowerSumArbitraryRank_eq_modulePowerSum C sX _ 1
     (isFiniteLocallyFreeOfRank_unitModule (X := X))]
   unfold modulePowerSum
   rw [totalChern_unitModule]
   split_ifs with hp
   · subst hp
-    rw [newtonPowerSum_zero, Nat.cast_one, one_smul]
-  · rw [newtonPowerSum_eq_of_pos _ 0 _ p (Nat.pos_of_ne_zero hp), TotalChowClass.newtonPowerSum_one]
+    rw [AlgebraicGeometry.newtonPowerSum_zero, Nat.cast_one, one_smul]
+  · rw [AlgebraicGeometry.newtonPowerSum_eq_of_pos _ 0 _ p (Nat.pos_of_ne_zero hp), TotalChowClass.newtonPowerSum_one]
 
 /-- **`ch(𝒪_X) = 1`** in `∏_{i ≥ 0} A^i(X) ⊗ 𝐐`. -/
 theorem moduleChernCharacter_unitModule :
-    moduleChernCharacter C sX (Scheme.unitModule X) = 1 := by
+    moduleChernCharacter C sX (AlgebraicGeometry.Scheme.unitModule X) = 1 := by
   refine toRationalPowerSeries_injective ?_
   rw [toRationalPowerSeries_one]
   ext p
@@ -287,11 +287,11 @@ theorem moduleChernCharacterOrZero_of_not (M : X.Modules)
 /-- The Chern character map exists and is unique: the extension of `[ℰ] ↦ ch(ℰ)` to a ring map
 on `K_0(Vect(X))`. -/
 theorem existsUnique_chernCharacterRingHom :
-    ∃! φ : VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX,
+    ∃! φ : AlgebraicGeometry.VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX,
       ∀ M : X.Modules, Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u}
-        (R := X.ringCatSheaf) M → φ (VectorBundleKZero.classOf X M) =
+        (R := X.ringCatSheaf) M → φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
           moduleChernCharacterOrZero C sX M := by
-  refine VectorBundleKZero.existsUnique_ringHom_of_tensorMultiplicative X
+  refine AlgebraicGeometry.VectorBundleKZero.existsUnique_ringHom_of_tensorMultiplicative X
     (moduleChernCharacterOrZero C sX) (moduleChernCharacterOrZero_of_not C sX) ?_ ?_ ?_
   · intro E F G f g w hE hF hG hf hg hex
     simp only [moduleChernCharacterOrZero_of_isFiniteLocallyFree]
@@ -301,28 +301,28 @@ theorem existsUnique_chernCharacterRingHom :
     have := @AlgebraicGeometry.isFiniteLocallyFree_tensorObj X M N hM hN
     simp only [moduleChernCharacterOrZero_of_isFiniteLocallyFree]
     exact moduleChernCharacter_tensorObj C sX M N
-  · exact (moduleChernCharacterOrZero_of_isFiniteLocallyFree C sX (Scheme.unitModule X)).trans
+  · exact (moduleChernCharacterOrZero_of_isFiniteLocallyFree C sX (AlgebraicGeometry.Scheme.unitModule X)).trans
       (moduleChernCharacter_unitModule C sX)
 
 /-- **Stacks 0FEM.** The Chern character map
 `ch : K_0(Vect(X)) ⟶ ∏_{i ≥ 0} A^i(X) ⊗ 𝐐`, a ring homomorphism sending `[ℰ]` to `ch(ℰ)`. -/
 def chernCharacterRingHom :
-    VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX :=
+    AlgebraicGeometry.VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX :=
   (existsUnique_chernCharacterRingHom C sX).exists.choose
 
 /-- **The value on a generator**: `ch([ℰ]) = ch(ℰ)`. -/
 theorem chernCharacterRingHom_classOf (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    chernCharacterRingHom C sX (VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E :=
+    chernCharacterRingHom C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E :=
   ((existsUnique_chernCharacterRingHom C sX).exists.choose_spec E inferInstance).trans
     (moduleChernCharacterOrZero_of_isFiniteLocallyFree C sX E)
 
 /-- **The map is canonical**: a ring homomorphism sending every `[ℰ]` to `ch(ℰ)` is the Chern
 character map. -/
 theorem eq_chernCharacterRingHom
-    (φ : VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX)
+    (φ : AlgebraicGeometry.VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX)
     (hφ : ∀ (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E],
-      φ (VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E) :
+      φ (AlgebraicGeometry.VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E) :
     φ = chernCharacterRingHom C sX := by
   refine (existsUnique_chernCharacterRingHom C sX).unique (fun M hM ↦ ?_)
     ((existsUnique_chernCharacterRingHom C sX).exists.choose_spec)
@@ -345,12 +345,12 @@ ring map by Stacks 0F9D (`Stacks.Chow.moduleChernCharacter_tensorObj`). -/
 @[stacks 0FEM]
 theorem chernCharacterRingHom_spec :
     (∀ (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E],
-      chernCharacterRingHom C sX (VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E ∧
-        ∀ p : ℕ, chernCharacterRingHom C sX (VectorBundleKZero.classOf X E) p =
+      chernCharacterRingHom C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E ∧
+        ∀ p : ℕ, chernCharacterRingHom C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) p =
           ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] modulePowerSumComponentArbitraryRank C sX E p) ∧
-    (∀ φ : VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX,
+    (∀ φ : AlgebraicGeometry.VectorBundleKZero X →+* fullRationalChowCohomology C (gysinSystemOfInvertible C) sX,
       (∀ (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E],
-        φ (VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E) →
+        φ (AlgebraicGeometry.VectorBundleKZero.classOf X E) = moduleChernCharacter C sX E) →
       φ = chernCharacterRingHom C sX) :=
   ⟨fun E _ ↦ ⟨chernCharacterRingHom_classOf C sX E, fun p ↦ by
       rw [chernCharacterRingHom_classOf]; rfl⟩,

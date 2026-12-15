@@ -263,9 +263,9 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_flat (A B : Type u) [CommR
     (hdepth : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
     (V : (Spec (.of B)).Opens)
     (hV₁ : ∀ q : PrimeSpectrum B, q.asIdeal.comap (algebraMap A B) ≠ maximalIdeal A → q ∈ V) :
-    Nonempty (finiteEtaleBaseChange V.ι).FullyFaithful := by
-  have : IsNoetherian (Spec (.of B)) := inferInstance
-  exact fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange V.ι).FullyFaithful := by
+  have : AlgebraicGeometry.IsNoetherian (Spec (.of B)) := inferInstance
+  exact AlgebraicGeometry.fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
     (Spec (.of B)) V (dense_of_forall_comap_ne_maximalIdeal_mem A B hdepth V hV₁) fun x hx =>
       isConnectedPuncturedStrictHenselization_of_two_le_depth _
         (two_le_depth_stalk_of_notMem_of_flat A B hdepth V hV₁ x hx)
@@ -295,8 +295,8 @@ public theorem isEquivalence_finiteEtaleBaseChange_of_formallySmoothNAdic (A B :
     (hV₂ : ∀ q : PrimeSpectrum B,
       q.asIdeal = Ideal.map (algebraMap A B) (maximalIdeal A) → q ∈ V)
     (hflat : Module.Flat A B)
-    (hessSurj : (finiteEtaleBaseChange V.ι).EssSurj) :
-    (finiteEtaleBaseChange V.ι).IsEquivalence := by
+    (hessSurj : (AlgebraicGeometry.finiteEtaleBaseChange V.ι).EssSurj) :
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).IsEquivalence := by
   -- The formal smoothness hypothesis, the dimension hypothesis and the tag's condition (2) are
   -- consumed by the proofs of `hflat` and `hessSurj` in `FormallySmoothPurity`.
   have : RingHom.FormallySmoothNAdic.{u} (algebraMap A B) (maximalIdeal B) := hsmooth

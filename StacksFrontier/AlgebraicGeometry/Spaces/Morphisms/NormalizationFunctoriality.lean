@@ -40,15 +40,17 @@ Tag 07TD for a smooth morphism of schemes.
 * [Stacks Project, Tag 0BB4](https://stacks.math.columbia.edu/tag/0BB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace NormalizationData
 
@@ -103,10 +105,10 @@ private theorem exists_chart_pullback_snd_of_isSmooth
       (e : ((BigFppfOver.toScheme B S hS).obj Wν) ≅
         Scheme.normalizationScheme ((BigFppfOver.toScheme B S hS).obj W) hW),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) b ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) b ∧
       (BigFppfOver.toScheme B S hS).map pW =
         e.hom ≫ Scheme.normalization ((BigFppfOver.toScheme B S hS).obj W) hW ∧
@@ -196,23 +198,23 @@ theorem isIso_pullbackLift_of_isSmooth {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     fun hG U a ha z hz =>
       (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS hG _).mpr
         ⟨U, a, _, ha, chartPoint_pointsToScheme B S hS U a z, hz⟩
-  have hBijNorm : ∀ (X : Scheme.{u})
+  have hBijNorm : ∀ (X : AlgebraicGeometry.Scheme.{u})
       (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite),
-      Set.BijOn (X.normalization hX) (genericPoints (X.normalizationScheme hX))
+      Set.BijOn ((AlgebraicGeometry.Scheme.normalization X hX)) (genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme X hX)))
         (genericPoints X) := by
     intro X hX
-    obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
-    have hred : IsReduced X.nilradical.subscheme := by
-      simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+    obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hX)
+    have hred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+      simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
         Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
     have hsurj : Function.Surjective X.nilradical.subschemeι := fun x ↦
-      Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
+      Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
     refine (((Homeomorph.bijOn_genericPoints
         (X.nilradical.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective
           hsurj)).comp
-      (X.nilradical.subscheme.isBirational_normalization
-        (X.finite_irreducibleComponents_reduction hX)).bijOn).comp
-      (Homeomorph.bijOn_genericPoints (Scheme.Hom.homeomorph e.hom))).congr
+      ((AlgebraicGeometry.Scheme.isBirational_normalization X.nilradical.subscheme
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)))).bijOn).comp
+      (Homeomorph.bijOn_genericPoints (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom))).congr
       fun x _ => ?_
     rw [← he]
     rfl
@@ -226,7 +228,7 @@ theorem isIso_pullbackLift_of_isSmooth {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     exists_chart_pullback_snd_of_isSmooth D' hF hG hf
   have hP : IsAlgebraicSpace B S hS (pullback D'.hom f) :=
     isAlgebraicSpace_pullback B S hS D'.hom f D'.isAlgebraicSpace hF hG
-  have hbc : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange],
+  have hbc : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange],
       (MorphismProperty.presheaf (MorphismProperty.inverseImage P
         (BigFppfOver.toScheme B S hS))) b →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage P
@@ -236,8 +238,8 @@ theorem isIso_pullbackLift_of_isSmooth {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
   have hgWs := hbc _ hbs
   have hgWe := hbc _ hbe
   have hPnormal : HasEtaleLocalProperty B S hS (pullback D'.hom f)
-      (fun Y : Scheme.{u} => IsNormal Y) :=
-    ⟨Wν, gW, hgWs, hgWe, @_root_.AlgebraicGeometry.isNormal_of_iso _ _ e
+      (fun Y : AlgebraicGeometry.Scheme.{u} => IsNormal Y) :=
+    ⟨Wν, gW, hgWs, hgWe, @isNormal_of_iso _ _ e
       (Scheme.isNormal_normalizationScheme _ hW)⟩
   -- the projection to `F` preserves codimension zero, read on the chart `W`
   have hsnd : ∀ z : points B S hS (pullback D'.hom f), localRingDimension B S hS z = 0 →
@@ -251,7 +253,7 @@ theorem isIso_pullbackLift_of_isSmooth {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
         (genericPoints ((BigFppfOver.toScheme B S hS).obj Wν))
         (genericPoints ((BigFppfOver.toScheme B S hS).obj W)) := by
       refine ((hBijNorm _ hW).comp
-        (Homeomorph.bijOn_genericPoints (Scheme.Hom.homeomorph e.hom))).congr fun x _ => ?_
+        (Homeomorph.bijOn_genericPoints (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom))).congr fun x _ => ?_
       rw [hpW]
       rfl
     have hWgen : pointsToScheme B S hS W
@@ -290,3 +292,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

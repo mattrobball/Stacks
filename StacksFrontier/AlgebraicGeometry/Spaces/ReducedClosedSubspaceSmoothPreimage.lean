@@ -41,17 +41,19 @@ of **Stacks 03IQ**, `AlgebraicGeometry.Space.eq_reducedClosedSubspace`, then ide
 * [Stacks Project, Tag 0509](https://stacks.math.columbia.edu/tag/0509)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduced closed subspace is stable under smooth inverse image.** For a smooth morphism
 `f : Y ⟶ X` of algebraic spaces over `S` and a closed set `T` of points of `X`, the inverse image
@@ -72,7 +74,7 @@ theorem preimage_reducedClosedSubspace_of_isSmooth
   refine eq_reducedClosedSubspace B S hS Y hY _ _ (Z.preimage f) hPc ?_ ?_
   · rw [range_pointsMap_preimage_ι B S hS f Z, hZdef,
       range_pointsMap_ι_reducedClosedSubspace B S hS X hX T hT]
-  · have hsq := Subfunctor.isPullback_preimage f Z
+  · have hsq := CategoryTheory.Subfunctor.isPullback_preimage f Z
     let X' : AlgebraicSpaces B S hS := ⟨X, hX⟩
     let Y' : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     let Z' : AlgebraicSpaces B S hS := ⟨Z.toFunctor, hZc.1⟩
@@ -94,3 +96,4 @@ theorem preimage_reducedClosedSubspace_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

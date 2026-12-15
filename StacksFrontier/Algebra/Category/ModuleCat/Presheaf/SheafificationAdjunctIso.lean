@@ -16,6 +16,7 @@ surjective on underlying abelian presheaves.
 * `PresheafOfModules.isIso_sheafificationAdjunction_homEquiv_symm_iff`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' u u'
@@ -23,6 +24,7 @@ universe v v' u u'
 open CategoryTheory
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R₀ : Cᵒᵖ ⥤ RingCat.{u}} {R : Sheaf J RingCat.{u}} (α : R₀ ⟶ R.obj)
@@ -34,22 +36,23 @@ a map `c : P ⟶ G` from a presheaf of modules to a sheaf of modules is an isomo
 `c` is locally injective and locally surjective on underlying abelian presheaves. -/
 theorem isIso_sheafificationAdjunction_homEquiv_symm_iff {P : PresheafOfModules.{v} R₀}
     {G : SheafOfModules.{v} R}
-    (c : P ⟶ (restrictScalars α).obj ((SheafOfModules.forget _).obj G)) :
-    IsIso (((sheafificationAdjunction α).homEquiv P G).symm c) ↔
-      Presheaf.IsLocallyInjective J ((toPresheaf R₀).map c) ∧
-        Presheaf.IsLocallySurjective J ((toPresheaf R₀).map c) := by
+    (c : P ⟶ (PresheafOfModules.restrictScalars α).obj ((SheafOfModules.forget _).obj G)) :
+    IsIso (((PresheafOfModules.sheafificationAdjunction α).homEquiv P G).symm c) ↔
+      Presheaf.IsLocallyInjective J ((PresheafOfModules.toPresheaf R₀).map c) ∧
+        Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf R₀).map c) := by
   rw [Adjunction.homEquiv_counit, ← GrothendieckTopology.W_iff_isLocallyBijective,
     GrothendieckTopology.W_iff]
   constructor
   · intro h
-    have h₁ : IsIso ((sheafification α).map c) :=
-      IsIso.of_isIso_comp_right _ ((sheafificationAdjunction α).counit.app G)
-    exact (inferInstance : IsIso ((SheafOfModules.toSheaf _).map ((sheafification α).map c)))
+    have h₁ : IsIso ((PresheafOfModules.sheafification α).map c) :=
+      IsIso.of_isIso_comp_right _ ((PresheafOfModules.sheafificationAdjunction α).counit.app G)
+    exact (inferInstance : IsIso ((SheafOfModules.toSheaf _).map ((PresheafOfModules.sheafification α).map c)))
   · intro h
-    have : IsIso ((SheafOfModules.toSheaf _).map ((sheafification α).map c)) := h
-    have : IsIso ((sheafification α).map c) := isIso_of_reflects_iso _ (SheafOfModules.toSheaf _)
+    have : IsIso ((SheafOfModules.toSheaf _).map ((PresheafOfModules.sheafification α).map c)) := h
+    have : IsIso ((PresheafOfModules.sheafification α).map c) := isIso_of_reflects_iso _ (SheafOfModules.toSheaf _)
     infer_instance
 
 end PresheafOfModules
 
 end
+end Stacks

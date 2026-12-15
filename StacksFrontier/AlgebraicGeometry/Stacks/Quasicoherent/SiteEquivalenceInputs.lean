@@ -125,17 +125,19 @@ an arbitrary `𝒳` and are not narrowed by anything here.
 * [Stacks Project, Tag 0H0E](https://stacks.math.columbia.edu/tag/0H0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The first input of Stacks 0EM8 for a fibred category, from the same statement at the big
 `τ` site of a scheme.**  Granted that every quasi-coherent module on the big `τ` site of a
@@ -150,13 +152,13 @@ quasi-coherent on `(Sch/U)_τ` by
 hypothesis applies to it at the scheme `U = p(x)`; the equivalence of sites
 `𝒳_fppf/x ≌ (Sch/U)_fppf` carries the sheaf condition back. -/
 public theorem isSheafFppfOfQuasicoherentOnSite_of_base (τ : SiteKind)
-    (hbase : ∀ (T : Scheme.{u}) (hT : B.Contains T)
+    (hbase : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
       (G : SheafOfModules.{u} (baseRingStructureSheaf B T hT τ)),
-      G.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite G) →
         Presheaf.IsSheaf (BigFppfOver.topology B T hT) G.val.presheaf) :
     IsSheafFppfOfQuasicoherentOnSite B S hS p hp τ := by
   intro M hM
-  refine SiteGlueing.isSheaf_of_isSheaf_over'
+  refine CategoryTheory.SiteGlueing.isSheaf_of_isSheaf_over'
     (BigFppfOver.associatedTopology B S hS p .fppf) M.val.presheaf fun x => ?_
   have : (localizationEquivalence B S hS p hp x).functor.IsDenseSubsite
       (localizedTopologyKind B S hS p .fppf x)
@@ -187,10 +189,10 @@ and at `.fppf` respectively, and on the slice at `x` reading a module for the co
 is `AlgebraicGeometry.BigFppfOver.restrictTopology` at the scheme `U = p(x)`: the underlying
 presheaf of modules is the same on both sides, so the two readings of `x^*𝓕` are equal. -/
 public theorem quasicoherentOnSiteOfLeFppf_of_base (τ : SiteKind)
-    (hbase : ∀ (T : Scheme.{u}) (hT : B.Contains T)
+    (hbase : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
       (N : SheafOfModules.{u} (BigFppfOver.structureSheaf B T hT)),
-      N.IsQuasicoherentOnSite →
-        ((BigFppfOver.restrictTopology B T hT τ).obj N).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite N) →
+        (SheafOfModules.IsQuasicoherentOnSite ((BigFppfOver.restrictTopology B T hT τ).obj N))) :
     QuasicoherentOnSiteOfLeFppf B S hS p hp τ := by
   intro M hM
   refine (isQuasicoherentOnSite_iff_forall_objectInverseImageKind B S hS p hp τ
@@ -209,7 +211,7 @@ module is `𝓕^a` for a quasi-coherent `𝒪_T`-module `𝓕`, the two readings
 underlying presheaf of modules by Stacks 0GNE, and `𝓕^a` on `(Sch/T)_τ` is quasi-coherent by
 Descent, Lemma 03DV (1), which this library proves at every `AlgebraicGeometry.SiteKind`. -/
 public theorem quasicoherentOnSiteOfLeFppf_of_surjective (τ : SiteKind)
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     QuasicoherentOnSiteOfLeFppf B S hS p hp τ :=
   quasicoherentOnSiteOfLeFppf_of_base B S hS p hp τ fun T hT N hN => by
@@ -224,3 +226,4 @@ public theorem quasicoherentOnSiteOfLeFppf_of_surjective (τ : SiteKind)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

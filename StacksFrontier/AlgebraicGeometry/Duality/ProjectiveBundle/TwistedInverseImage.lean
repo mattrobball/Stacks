@@ -40,14 +40,14 @@ through these isomorphisms.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjectiveBundleCohomology (bundle bundlePushforward negTwist)
 
 universe u
@@ -61,13 +61,13 @@ section Comparison
 variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (E : S.Modules)
   [E.IsQuasicoherent] (hqc : Stacks.SymGraded.IsQuasicoherentPieces E)
   (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) {n : ℕ}
-  (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+  (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 
 include hfree in
 omit [CompactSpace S] [QuasiSeparatedSpace S] [E.IsQuasicoherent] in
 /-- The projection of the projective bundle of a finite locally free module is proper. -/
 theorem isProper_proj : IsProper (proj E hqc) :=
-  have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
   Stacks.ProjectiveBundle.isProper_toBase E hqc n
 
 include hfree in
@@ -167,7 +167,7 @@ theorem chartPolyMap_comp_projToSpecCoeff :
           ⟨V, hV⟩) :=
     (Iso.eq_comp_inv hV.isoSpec).mp (Category.assoc _ _ _).symm
   rw [hRHS]
-  simp only [Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff, Proj.map_toSpecZero_assoc,
+  simp only [Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff, AlgebraicGeometry.Proj.map_toSpecZero_assoc,
     ← Spec.map_comp]
   refine congrArg (fun φ => Proj.toSpecZero _ ≫ Spec.map φ) ?_
   refine CommRingCat.hom_ext (RingHom.ext fun r => Subtype.ext ?_)
@@ -318,7 +318,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (E : S.Modules)
   [E.IsQuasicoherent] (hqc : Stacks.SymGraded.IsQuasicoherentPieces E)
   (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) {n : ℕ}
-  (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) {V : S.Opens}
+  (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) {V : S.Opens}
   (hV : IsAffineOpen V) (b : Module.Basis (Fin (n + 1)) Γ(S, V) Γ(E, V))
   (eL : (Scheme.Modules.restrictFunctor V.ι).obj (det E n) ≅
     SheafOfModules.unit V.toScheme.ringCatSheaf)
@@ -353,11 +353,11 @@ theorem isIso_restrict_dualizingComparison :
     IsIso ((OpenImmersion.restrictedDerivedRestrict (polyChart E hqc hV b)).map
       (dualizingComparison E hqc D hfree)) := by
   have := isProper_proj E hqc hfree
-  have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
   have := Stacks.ProjectiveBundle.smooth_toBase E hqc n
   have : CompactSpace (bundle E hqc) := QuasiCompact.compactSpace_of_compactSpace (proj E hqc)
   have : QuasiSeparatedSpace (bundle E hqc) := quasiSeparatedSpace_of_quasiSeparated (proj E hqc)
-  have := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (proj E hqc)
+  have := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (proj E hqc)
   have : CompactSpace (AlgebraicGeometry.Proj
       (Stacks.ProjectiveCohomology.polyGrading Γ(S, V) n)) :=
     QuasiCompact.compactSpace_of_compactSpace
@@ -390,7 +390,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (E : S.Modules)
   [E.IsQuasicoherent] (hqc : Stacks.SymGraded.IsQuasicoherentPieces E)
   (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) {n : ℕ}
-  (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+  (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 
 include hfree in
 omit [CompactSpace S] [QuasiSeparatedSpace S] [E.IsQuasicoherent] in

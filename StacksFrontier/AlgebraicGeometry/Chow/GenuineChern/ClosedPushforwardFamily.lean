@@ -174,7 +174,7 @@ include hG in
 the operation `c_j(ℰ) ∩ -` of Stacks 02U5 at `[W]` is the `j`-th member of the family of Chern
 class cap products of `[W]` characterized by Stacks 02U6. -/
 theorem chernCapOnCycles_integral_cycle_eq_bundleChernCapFamily (k : ℤ) (j : Fin (n + 1 + 1))
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = (k : EInt)) :
     chernCapOnCycles C sX E (n + 1) k j (cycleAssociatedToClosedSubscheme C sX W.subschemeι k) =
       bundleChernCapFamily E n C sX k
@@ -196,7 +196,7 @@ delta-dimension `k` and `ℰ` of rank `r`, `c_j(ℰ) ∩ [W]` (Stacks 02U5) is t
 family of Chern class cap products of `[W]` (Stacks 02U6). -/
 theorem chernCapOnCycles_integral_cycle_eq_chernCapFamilyOfRank (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ)
-    (j : Fin (r + 1)) (hW : IsIntegral W.subscheme)
+    (j : Fin (r + 1)) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = (k : EInt)) :
     chernCapOnCycles C sX E r k j (cycleAssociatedToClosedSubscheme C sX W.subschemeι k) =
       chernCapFamilyOfRank E r C sX k

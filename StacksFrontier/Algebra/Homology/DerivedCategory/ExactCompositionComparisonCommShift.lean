@@ -31,13 +31,15 @@ shift-compatible (`Stacks.Triangulated.natTransCommShift_rightDerivedDesc`).
 * [Stacks Project, Tag 05T2](https://stacks.math.columbia.edu/tag/05T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe w w' w'' v v' v'' u u' u''
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -61,12 +63,12 @@ public theorem natTransCommShift_rightDerivedFunctorPlusNatIso {F G : A ⥤ B} [
     rw [mapHomotopyCategoryPlusNatIso_hom]
     exact Stacks.Cohomology.BaseChange.natTransCommShift_mapPlus e.hom
   have h₁ : NatTrans.CommShift
-      (isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom ℤ :=
+      (Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom ℤ :=
     inferInstanceAs (NatTrans.CommShift
       (Functor.whiskerRight (mapHomotopyCategoryPlusNatIso e).hom DerivedCategory.Plus.Qh) ℤ)
   have h₂ : NatTrans.CommShift G.rightDerivedFunctorPlusUnith ℤ := inferInstance
   have h₃ : NatTrans.CommShift
-      ((isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom ≫
+      ((Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom ≫
         G.rightDerivedFunctorPlusUnith) ℤ := NatTrans.CommShift.comp _ _ ℤ
   exact Stacks.Triangulated.natTransCommShift_rightDerivedDesc _ _
     (HomotopyCategory.Plus.quasiIso A) ℤ _ _
@@ -91,7 +93,7 @@ isomorphism of `c`, each of which commutes with the shift. -/
 public theorem natTransCommShift_rightDerivedFunctorPlusCompIsoOfExact :
     NatTrans.CommShift (rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom ℤ := by
   have h₁ : NatTrans.CommShift (rightDerivedFunctorPlusCompIsoOfRightAcyclic U₁ U₂
-      (fun I _ => U₂.rightAcyclic_of_exact (U₁.obj I))).hom ℤ :=
+      (fun I _ => (rightAcyclic_of_exact U₂ (U₁.obj I)))).hom ℤ :=
     natTransCommShift_rightDerivedFunctorPlusComp U₁ U₂
   have h₂ := natTransCommShift_rightDerivedFunctorPlusNatIso c
   rw [rightDerivedFunctorPlusCompIsoOfExact_hom]
@@ -102,3 +104,4 @@ end Exact
 end CategoryTheory.Functor
 
 end
+end Stacks

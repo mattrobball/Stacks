@@ -69,7 +69,7 @@ theorem isLocallySurjective_reesGradedPullbackHom_app_of_isAffine [IsAffine X] (
   · constructor
     intro W s
     refine (Opens.grothendieckTopology (Z : TopCat)).superset_covering
-      ((Sieve.generate_le_iff _ _).2 fun V ι hV => ?_) (generate_affineOpensPresieve_mem Z W)
+      ((Sieve.generate_le_iff _ _).2 fun V ι hV => ?_) (AlgebraicGeometry.generate_affineOpensPresieve_mem Z W)
     exact surjective_reesGradedPullbackHom_app_val_app_of_isAffine g I n hn hV
       (((reesGradedAlgebra (I.comap g)).piece n).val.map ι.op s)
 

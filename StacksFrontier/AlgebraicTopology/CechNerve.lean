@@ -62,7 +62,7 @@ variable (U : SimplicialObject C) {X : C}
 /-- Every component of an augmentation `ε : U ⟶ (const C).obj X` is its degree `0` component
 composed with the map induced by a vertex, since the faces of the constant simplicial object
 are identities. -/
-private lemma app_eq_map_const_op_comp_app_zero (ε : U ⟶ (SimplicialObject.const C).obj X)
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.app_eq_map_const_op_comp_app_zero (ε : U ⟶ (SimplicialObject.const C).obj X)
     (i : SimplexCategoryᵒᵖ) :
     ε.app i = U.map (SimplexCategory.const ⦋0⦌ i.unop 0).op ≫ ε.app (op ⦋0⦌) := by
   simp
@@ -74,7 +74,7 @@ include h
 /-- If `ε₀ : U_0 ⟶ X` equalizes the two face maps `U_1 ⟶ U_0`, then it is unchanged by the map
 induced by any vertex `a` of `i`, compared with the vertex `0`: the two vertices are the ends of
 the edge `SimplexCategory.mkOfLe 0 a`. -/
-private lemma map_const_op_comp_eq_map_const_zero_op_comp (i : SimplexCategory)
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.map_const_op_comp_eq_map_const_zero_op_comp (i : SimplexCategory)
     (a : Fin (i.len + 1)) :
     U.map (SimplexCategory.const ⦋0⦌ i a).op ≫ ε₀ =
       U.map (SimplexCategory.const ⦋0⦌ i 0).op ≫ ε₀ := by
@@ -89,11 +89,11 @@ private lemma map_const_op_comp_eq_map_const_zero_op_comp (i : SimplexCategory)
 
 /-- The hypothesis of `CategoryTheory.SimplicialObject.augment` follows from its single instance
 at `⦋1⦌`: every `g : ⦋0⦌ ⟶ i` is the constant map at the vertex `g 0`. -/
-private lemma map_op_comp_eq (i : SimplexCategory) (g₁ g₂ : ⦋0⦌ ⟶ i) :
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.map_op_comp_eq (i : SimplexCategory) (g₁ g₂ : ⦋0⦌ ⟶ i) :
     U.map g₁.op ≫ ε₀ = U.map g₂.op ≫ ε₀ := by
   rw [SimplexCategory.eq_const_of_zero g₁, SimplexCategory.eq_const_of_zero g₂]
-  exact (map_const_op_comp_eq_map_const_zero_op_comp U ε₀ h i _).trans
-    (map_const_op_comp_eq_map_const_zero_op_comp U ε₀ h i _).symm
+  exact (Stacks.CategoryTheory.SimplicialObject.map_const_op_comp_eq_map_const_zero_op_comp U ε₀ h i _).trans
+    (Stacks.CategoryTheory.SimplicialObject.map_const_op_comp_eq_map_const_zero_op_comp U ε₀ h i _).symm
 
 end
 
@@ -103,7 +103,7 @@ extends to a unique augmentation of `U` towards `X`, i.e. to a unique morphism
 `U.δ 0 ≫ ε₀ = U.δ 1 ≫ ε₀`. -/
 @[stacks 018H "restriction to degree 0 is a bijection from augmentations of U towards X \
   onto the morphisms ε₀ : U_0 ⟶ X with ε₀ ∘ d^1_0 = ε₀ ∘ d^1_1"]
-public theorem existsUnique_hom_const_app_zero_eq_iff (U : SimplicialObject C) (X : C)
+public theorem _root_.Stacks.CategoryTheory.SimplicialObject.existsUnique_hom_const_app_zero_eq_iff (U : SimplicialObject C) (X : C)
     (ε₀ : U _⦋0⦌ ⟶ X) :
     (∃! ε : U ⟶ (const C).obj X, ε.app (op ⦋0⦌) = ε₀) ↔ U.δ 0 ≫ ε₀ = U.δ 1 ≫ ε₀ := by
   constructor
@@ -113,11 +113,11 @@ public theorem existsUnique_hom_const_app_zero_eq_iff (U : SimplicialObject C) (
     simp only [Functor.const_obj_map] at h0 h1
     rw [U.δ_def 0, U.δ_def 1, h0, h1]
   · intro h
-    refine ⟨(U.augment X ε₀ (map_op_comp_eq U ε₀ h)).hom, U.augment_hom_zero X ε₀ _,
+    refine ⟨(U.augment X ε₀ (Stacks.CategoryTheory.SimplicialObject.map_op_comp_eq U ε₀ h)).hom, U.augment_hom_zero X ε₀ _,
       fun ε hε => ?_⟩
     ext i
-    rw [app_eq_map_const_op_comp_app_zero U ε i, hε,
-      app_eq_map_const_op_comp_app_zero U (U.augment X ε₀ (map_op_comp_eq U ε₀ h)).hom i,
+    rw [Stacks.CategoryTheory.SimplicialObject.app_eq_map_const_op_comp_app_zero U ε i, hε,
+      Stacks.CategoryTheory.SimplicialObject.app_eq_map_const_op_comp_app_zero U (U.augment X ε₀ (Stacks.CategoryTheory.SimplicialObject.map_op_comp_eq U ε₀ h)).hom i,
       U.augment_hom_zero X ε₀ _]
     rfl
 
@@ -178,7 +178,7 @@ open CategoryTheory SimplicialObject Limits Opposite
 
 /-- Two morphisms into a wide pullback over a nonempty family of legs agree as soon as all their
 projections agree; the base leg is then automatic. -/
-lemma CategoryTheory.Limits.WidePullback.hom_ext_of_π {C : Type*} [Category C] {J : Type*}
+lemma _root_.Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π {C : Type*} [Category C] {J : Type*}
     [Nonempty J] {B : C} {objs : J → C} {arrows : ∀ j : J, objs j ⟶ B}
     [HasWidePullback B objs arrows] {T : C} (g g' : T ⟶ widePullback B objs arrows)
     (h : ∀ j : J, g ≫ WidePullback.π arrows j = g' ≫ WidePullback.π arrows j) : g = g' :=
@@ -195,38 +195,38 @@ variable {C : Type u} [Category.{v} C]
 /-- Every `1`-truncated simplicial object of `C` has a right Kan extension along
 `(SimplexCategory.Truncated.inclusion 1).op`; equivalently the `1`-coskeleton functor `cosk₁` on
 `C` and its adjunction with `sk₁` exist. -/
-class HasCosk₁ (C : Type u) [Category.{v} C] : Prop where
+class _root_.Stacks.CategoryTheory.SimplicialObject.HasCosk₁ (C : Type u) [Category.{v} C] : Prop where
   /-- Every `1`-truncated simplicial object `F` of `C` has a right Kan extension along
   `(SimplexCategory.Truncated.inclusion 1).op`. -/
   has : ∀ (F : (SimplexCategory.Truncated 1)ᵒᵖ ⥤ C),
     (SimplexCategory.Truncated.inclusion 1).op.HasRightKanExtension F
 
-attribute [instance] HasCosk₁.has
+attribute [instance] Stacks.CategoryTheory.SimplicialObject.HasCosk₁.has
 
 /-- The object `[0]` of `SimplexCategory.Truncated 1`. -/
-abbrev tr0 : (SimplexCategory.Truncated 1) := ⟨SimplexCategory.mk 0, by norm_num⟩
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.tr0 : (SimplexCategory.Truncated 1) := ⟨SimplexCategory.mk 0, by norm_num⟩
 
 /-- The structure maps of the `1`-truncation of `V` are the structure maps of `V` along
 `(SimplexCategory.Truncated.inclusion 1).op`. -/
-lemma truncation_obj_map (V : SimplicialObject C) {X Z : (SimplexCategory.Truncated 1)ᵒᵖ}
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.truncation_obj_map (V : SimplicialObject C) {X Z : (SimplexCategory.Truncated 1)ᵒᵖ}
     (θ : X ⟶ Z) :
     ((truncation 1).obj V).map θ = V.map ((SimplexCategory.Truncated.inclusion 1).op.map θ) :=
   rfl
 
 /-- The `1`-truncation of `V` is its restriction along
 `(SimplexCategory.Truncated.inclusion 1).op`. -/
-lemma truncation_obj_eq (V : SimplicialObject C) :
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.truncation_obj_eq (V : SimplicialObject C) :
     (truncation 1).obj V = (SimplexCategory.Truncated.inclusion 1).op ⋙ V := by
   rw [truncation, Functor.whiskeringLeft_obj_obj]
 
 /-- Morphisms `sk₁ V ⟶ sk₁ W` are the natural transformations between the restrictions of `V` and
 `W` along `(SimplexCategory.Truncated.inclusion 1).op`. -/
-def truncationHomEquiv (V W : SimplicialObject C) :
+def _root_.Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv (V W : SimplicialObject C) :
     ((truncation 1).obj V ⟶ (truncation 1).obj W) ≃
       ((SimplexCategory.Truncated.inclusion 1).op ⋙ V ⟶
         (SimplexCategory.Truncated.inclusion 1).op ⋙ W) :=
-  (CategoryTheory.eqToIso (truncation_obj_eq V)).homCongr
-    (CategoryTheory.eqToIso (truncation_obj_eq W))
+  (CategoryTheory.eqToIso (Stacks.CategoryTheory.SimplicialObject.truncation_obj_eq V)).homCongr
+    (CategoryTheory.eqToIso (Stacks.CategoryTheory.SimplicialObject.truncation_obj_eq W))
 
 end CategoryTheory.SimplicialObject
 
@@ -238,24 +238,24 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The wide pullbacks `Y ×_X ⋯ ×_X Y` of `Fin (n + 1)` copies of `f : Y ⟶ X`, that is the terms
 of the Čech nerve of `f`, all exist. -/
-class HasCechPullbacks (f : Arrow C) : Prop where
+class _root_.Stacks.CategoryTheory.Arrow.HasCechPullbacks (f : Arrow C) : Prop where
   has : ∀ (n : ℕ), HasWidePullback f.right (fun _ : Fin (n + 1) => f.left) (fun _ => f.hom)
 
-attribute [instance] HasCechPullbacks.has
+attribute [instance] Stacks.CategoryTheory.Arrow.HasCechPullbacks.has
 
 section
 
-variable (f : Arrow C) [HasCechPullbacks f]
+variable (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f]
 
 /-- The projection `U₀ ⟶ Y` out of the degree-`0` term of the Čech nerve of `f : Y ⟶ X`, which is
 the wide pullback of a single copy of `f`. -/
-noncomputable def π₀ :
+noncomputable def _root_.Stacks.CategoryTheory.Arrow.π₀ :
     (cechNerve f).obj (op (SimplexCategory.mk 0)) ⟶ f.left :=
   WidePullback.π (fun _ : Fin 1 => f.hom) 0
 
 /-- A structure map of the Čech nerve `U` followed by the `j`-th projection is the projection
 indexed by the image of `j`. -/
-lemma cechNerve_map_π {X Z : SimplexCategoryᵒᵖ} (g : X ⟶ Z) (j : Fin (Z.unop.len + 1)) :
+lemma _root_.Stacks.CategoryTheory.Arrow.cechNerve_map_π {X Z : SimplexCategoryᵒᵖ} (g : X ⟶ Z) (j : Fin (Z.unop.len + 1)) :
     (cechNerve f).map g ≫ WidePullback.π (fun _ : Fin (Z.unop.len + 1) => f.hom) j
       = WidePullback.π (fun _ : Fin (X.unop.len + 1) => f.hom)
           (SimplexCategory.Hom.toOrderHom g.unop j) := by
@@ -263,13 +263,13 @@ lemma cechNerve_map_π {X Z : SimplexCategoryᵒᵖ} (g : X ⟶ Z) (j : Fin (Z.u
 
 /-- The structure map of the Čech nerve `U` along the vertex `j` of `[n]`, followed by
 `π₀ : U₀ ⟶ Y`, is the `j`-th projection `U_n ⟶ Y`. -/
-lemma cechNerve_map_const_π₀ {n : SimplexCategory} (j : Fin (n.len + 1)) :
-    (cechNerve f).map (SimplexCategory.const (SimplexCategory.mk 0) n j).op ≫ π₀ f
+lemma _root_.Stacks.CategoryTheory.Arrow.cechNerve_map_const_π₀ {n : SimplexCategory} (j : Fin (n.len + 1)) :
+    (cechNerve f).map (SimplexCategory.const (SimplexCategory.mk 0) n j).op ≫ Stacks.CategoryTheory.Arrow.π₀ f
       = WidePullback.π (fun _ : Fin (n.len + 1) => f.hom) j := by
-  rw [π₀, cechNerve_map_π, Quiver.Hom.unop_op, SimplexCategory.const_apply]
+  rw [Stacks.CategoryTheory.Arrow.π₀, Stacks.CategoryTheory.Arrow.cechNerve_map_π, Quiver.Hom.unop_op, SimplexCategory.const_apply]
 
 /-- A structure map of the Čech nerve `U` followed by the map to `X` is the map to `X`. -/
-lemma cechNerve_map_base {X Z : SimplexCategoryᵒᵖ} (g : X ⟶ Z) :
+lemma _root_.Stacks.CategoryTheory.Arrow.cechNerve_map_base {X Z : SimplexCategoryᵒᵖ} (g : X ⟶ Z) :
     (cechNerve f).map g ≫ WidePullback.base (fun _ : Fin (Z.unop.len + 1) => f.hom)
       = WidePullback.base (fun _ : Fin (X.unop.len + 1) => f.hom) := by
   rw [Arrow.cechNerve_map, WidePullback.lift_base]
@@ -278,40 +278,40 @@ end
 
 /-- If `g₀ : V₀ ⟶ Y` satisfies `f ∘ g₀ ∘ d¹₀ = f ∘ g₀ ∘ d¹₁`, then `f ∘ g₀ ∘ V(const i)` does not
 depend on the vertex `i` of a `1`-truncated simplex. -/
-lemma map_const_comp_eq (f : Arrow C) {V : SimplicialObject C}
+lemma _root_.Stacks.CategoryTheory.Arrow.map_const_comp_eq (f : Arrow C) {V : SimplicialObject C}
     {g₀ : V.obj (op (SimplexCategory.mk 0)) ⟶ f.left}
     (hg : V.δ (0 : Fin 2) ≫ g₀ ≫ f.hom = V.δ (1 : Fin 2) ≫ g₀ ≫ f.hom) :
     ∀ (X : SimplexCategory.Truncated 1) (i : Fin (X.obj.len + 1)),
       (V.map (SimplexCategory.const (SimplexCategory.mk 0) X.obj i).op ≫ g₀) ≫ f.hom
         = V.map (SimplexCategory.const (SimplexCategory.mk 0) X.obj 0).op ≫ g₀ ≫ f.hom :=
   fun X i => (Category.assoc _ _ _).trans
-    (map_const_op_comp_eq_map_const_zero_op_comp V (g₀ ≫ f.hom) hg X.obj i)
+    (Stacks.CategoryTheory.SimplicialObject.map_const_op_comp_eq_map_const_zero_op_comp V (g₀ ≫ f.hom) hg X.obj i)
 
 /-- The degree-`0` component `V₀ ⟶ Y` of a morphism `sk₁ V ⟶ sk₁ U` of `1`-truncated simplicial
 objects, namely its component at `[0]` followed by the projection `π₀ : U₀ ⟶ Y`. -/
-noncomputable def deg0Component {f : Arrow C} [HasCechPullbacks f] {V : SimplicialObject C}
+noncomputable def _root_.Stacks.CategoryTheory.Arrow.deg0Component {f : Arrow C} [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] {V : SimplicialObject C}
     (g : (truncation 1).obj V ⟶ (truncation 1).obj (cechNerve f)) :
     V.obj (op (SimplexCategory.mk 0)) ⟶ f.left :=
-  (truncationHomEquiv V _ g).app (op tr0) ≫ π₀ f
+  (Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _ g).app (op Stacks.CategoryTheory.SimplicialObject.tr0) ≫ Stacks.CategoryTheory.Arrow.π₀ f
 
 /-- The degree-`0` component of a morphism `sk₁ V ⟶ sk₁ U` satisfies the cocycle condition
 `f ∘ g₀ ∘ d¹₀ = f ∘ g₀ ∘ d¹₁`. -/
-lemma deg0Component_cocycle {f : Arrow C} [HasCechPullbacks f] {V : SimplicialObject C}
+lemma _root_.Stacks.CategoryTheory.Arrow.deg0Component_cocycle {f : Arrow C} [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] {V : SimplicialObject C}
     (g : (truncation 1).obj V ⟶ (truncation 1).obj (cechNerve f)) :
-    V.δ (0 : Fin 2) ≫ deg0Component g ≫ f.hom
-      = V.δ (1 : Fin 2) ≫ deg0Component g ≫ f.hom := by
+    V.δ (0 : Fin 2) ≫ Stacks.CategoryTheory.Arrow.deg0Component g ≫ f.hom
+      = V.δ (1 : Fin 2) ≫ Stacks.CategoryTheory.Arrow.deg0Component g ≫ f.hom := by
   have step : ∀ (i : Fin 2),
-      V.δ i ≫ deg0Component g ≫ f.hom
-        = (truncationHomEquiv V _ g).app
+      V.δ i ≫ Stacks.CategoryTheory.Arrow.deg0Component g ≫ f.hom
+        = (Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _ g).app
             (op ⟨SimplexCategory.mk 1, by norm_num⟩ : (SimplexCategory.Truncated 1)ᵒᵖ) ≫
             WidePullback.base (fun _ : Fin 2 => f.hom) := fun i => by
-    have hnat := (truncationHomEquiv V _ g).naturality
-      (Quiver.Hom.op (⟨SimplexCategory.δ i⟩ : (tr0 ⟶ ⟨SimplexCategory.mk 1, by norm_num⟩)))
+    have hnat := (Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _ g).naturality
+      (Quiver.Hom.op (⟨SimplexCategory.δ i⟩ : (Stacks.CategoryTheory.SimplicialObject.tr0 ⟶ ⟨SimplexCategory.mk 1, by norm_num⟩)))
     rw [Functor.comp_map, Functor.op_map, Quiver.Hom.unop_op, ObjectProperty.ι_map] at hnat
-    rw [deg0Component, Category.assoc, π₀, WidePullback.π_arrow, ← Category.assoc, δ_def, hnat,
+    rw [Stacks.CategoryTheory.Arrow.deg0Component, Category.assoc, Stacks.CategoryTheory.Arrow.π₀, WidePullback.π_arrow, ← Category.assoc, δ_def, hnat,
       Category.assoc]
     congr 1
-    exact cechNerve_map_base f _
+    exact Stacks.CategoryTheory.Arrow.cechNerve_map_base f _
   rw [step 0, step 1]
 
 /-- The functor `(SimplexCategory.Truncated.inclusion 1).op : Δ_{≤1}ᵒᵖ ⥤ Δᵒᵖ`. -/
@@ -319,17 +319,17 @@ local notation "L₁" => Functor.op (SimplexCategory.Truncated.inclusion 1)
 
 /-- The vertex `i` of `[m]`, as the object `[0] ⟶ [m]` of the comma category
 `StructuredArrow (op [m]) (SimplexCategory.Truncated.inclusion 1).op`. -/
-abbrev vertexArrow (M : SimplexCategory) (i : Fin (M.len + 1)) :
+abbrev _root_.Stacks.CategoryTheory.Arrow.vertexArrow (M : SimplexCategory) (i : Fin (M.len + 1)) :
     StructuredArrow (op M) (SimplexCategory.Truncated.inclusion 1).op :=
-  StructuredArrow.mk (Y := op tr0)
+  StructuredArrow.mk (Y := op Stacks.CategoryTheory.SimplicialObject.tr0)
     (Quiver.Hom.op (SimplexCategory.const (SimplexCategory.mk 0) M i))
 
 /-- For each object `op [m]` of `Δᵒᵖ`, the canonical cone with apex `U_m` over the comma diagram
 `StructuredArrow.proj (op [m]) L ⋙ (L ⋙ cechNerve f)` of `L = (Truncated.inclusion 1).op` is a
 limit cone; that is, `RightExtension.mk (cechNerve f) (𝟙 _)` is a pointwise right Kan extension
 at `op [m]`. -/
-noncomputable def cechNerveIsPointwiseRanAt
-    (f : Arrow C) [HasCechPullbacks f]
+noncomputable def _root_.Stacks.CategoryTheory.Arrow.cechNerveIsPointwiseRanAt
+    (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f]
     (Y : SimplexCategoryᵒᵖ) :
     (Functor.RightExtension.mk (cechNerve f)
         (𝟙 ((SimplexCategory.Truncated.inclusion 1).op ⋙ cechNerve
@@ -338,27 +338,27 @@ noncomputable def cechNerveIsPointwiseRanAt
   have key : ∀ (s : Cone (StructuredArrow.proj (op M) L₁ ⋙ (L₁ ⋙ cechNerve f)))
       (g : StructuredArrow (op M) L₁) (j : Fin ((g.right.unop).obj.len + 1)),
       s.π.app g ≫ WidePullback.π (fun _ : Fin ((g.right.unop).obj.len + 1) => f.hom) j
-        = s.π.app (vertexArrow M ((SimplexCategory.Hom.toOrderHom g.hom.unop) j))
+        = s.π.app (Stacks.CategoryTheory.Arrow.vertexArrow M ((SimplexCategory.Hom.toOrderHom g.hom.unop) j))
             ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0 := by
     intro s g j
-    let α : g ⟶ vertexArrow M ((SimplexCategory.Hom.toOrderHom g.hom.unop) j) :=
+    let α : g ⟶ Stacks.CategoryTheory.Arrow.vertexArrow M ((SimplexCategory.Hom.toOrderHom g.hom.unop) j) :=
       StructuredArrow.homMk
         (Quiver.Hom.op
           (⟨SimplexCategory.const (SimplexCategory.mk 0) (g.right.unop).obj j⟩ :
-            (tr0 ⟶ g.right.unop)))
+            (Stacks.CategoryTheory.SimplicialObject.tr0 ⟶ g.right.unop)))
         (Quiver.Hom.unop_inj.eq_iff.mp (SimplexCategory.Hom.ext_zero_left _ _ rfl))
-    have hπ : (cechNerve f).map ((L₁).map α.right) ≫ π₀ f
+    have hπ : (cechNerve f).map ((L₁).map α.right) ≫ Stacks.CategoryTheory.Arrow.π₀ f
         = WidePullback.π (fun _ : Fin ((g.right.unop).obj.len + 1) => f.hom) j := by
       simp only [α, StructuredArrow.homMk_right, Functor.op_map, Quiver.Hom.unop_op,
         ObjectProperty.ι_map]
-      exact cechNerve_map_const_π₀ f j
-    rw [← hπ, ← Category.assoc, π₀]
+      exact Stacks.CategoryTheory.Arrow.cechNerve_map_const_π₀ f j
+    rw [← hπ, ← Category.assoc, Stacks.CategoryTheory.Arrow.π₀]
     exact congrArg (· ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) (s.w α)
   have hvtxπ : ∀ i : Fin (M.len + 1),
-      (cechNerve f).map (vertexArrow M i).hom ≫ π₀ f
+      (cechNerve f).map (Stacks.CategoryTheory.Arrow.vertexArrow M i).hom ≫ Stacks.CategoryTheory.Arrow.π₀ f
         = WidePullback.π (fun _ : Fin (M.len + 1) => f.hom) i := fun i => by
     rw [StructuredArrow.mk_hom_eq_self]
-    exact cechNerve_map_const_π₀ f i
+    exact Stacks.CategoryTheory.Arrow.cechNerve_map_const_π₀ f i
   have legπ : ∀ (g : StructuredArrow (op M) L₁),
       ((Functor.RightExtension.mk (cechNerve f) (𝟙 (L₁ ⋙ cechNerve f))).coneAt
           (op M)).π.app g
@@ -378,8 +378,8 @@ noncomputable def cechNerveIsPointwiseRanAt
   refine IsLimit.mk ?lift ?fac ?uniq
   · intro s
     refine (WidePullback.lift
-      ((s.π.app (vertexArrow M 0) ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫ f.hom)
-      (fun i => s.π.app (vertexArrow M i) ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) ?_)
+      ((s.π.app (Stacks.CategoryTheory.Arrow.vertexArrow M 0) ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫ f.hom)
+      (fun i => s.π.app (Stacks.CategoryTheory.Arrow.vertexArrow M i) ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) ?_)
     intro i
     have k₁ := key s (edge i) 1
     have k₀ := key s (edge i) 0
@@ -389,36 +389,36 @@ noncomputable def cechNerveIsPointwiseRanAt
     simp
   · intro s j
     rw [legπ]
-    refine WidePullback.hom_ext_of_π _ _ (fun i => ?_)
+    refine Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π _ _ (fun i => ?_)
     rw [Category.assoc]
-    refine (congrArg (_ ≫ ·) (cechNerve_map_π f j.hom i)).trans ?_
+    refine (congrArg (_ ≫ ·) (Stacks.CategoryTheory.Arrow.cechNerve_map_π f j.hom i)).trans ?_
     rw [WidePullback.lift_π]
     exact (key s j i).symm
   · intro s mm hmm
-    refine WidePullback.hom_ext_of_π _ _ (fun i => ?_)
+    refine Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π _ _ (fun i => ?_)
     rw [WidePullback.lift_π]
-    have hm := hmm (vertexArrow M i)
+    have hm := hmm (Stacks.CategoryTheory.Arrow.vertexArrow M i)
     rw [legπ] at hm
-    rw [← hvtxπ i, ← Category.assoc, hm, π₀]
+    rw [← hvtxπ i, ← Category.assoc, hm, Stacks.CategoryTheory.Arrow.π₀]
 
 /-- The Čech nerve `U` of `f` is the right Kan extension of its own `1`-truncation
 `(SimplexCategory.Truncated.inclusion 1).op ⋙ U` along
 `(SimplexCategory.Truncated.inclusion 1).op`, with the identity as comparison map. -/
-theorem cechNerve_isRightKanExtension (f : Arrow C) [HasCechPullbacks f] :
+theorem _root_.Stacks.CategoryTheory.Arrow.cechNerve_isRightKanExtension (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] :
     (cechNerve f).IsRightKanExtension
       (𝟙 ((SimplexCategory.Truncated.inclusion 1).op ⋙ cechNerve f)) :=
   Functor.RightExtension.IsPointwiseRightKanExtension.isRightKanExtension
-    (E := Functor.RightExtension.mk (cechNerve f) _) (cechNerveIsPointwiseRanAt f)
+    (E := Functor.RightExtension.mk (cechNerve f) _) (Stacks.CategoryTheory.Arrow.cechNerveIsPointwiseRanAt f)
 
 /-- For a simplicial object `V` and the Čech nerve `U` of `f : Y ⟶ X`,
 the map `Mor(V, U) → Mor(sk₁ V, sk₁ U)`, `g ↦ sk₁ g`, induced by the `1`-truncation functor, is a
 bijection. -/
 @[stacks 018I "(1)"]
-theorem truncation_bijective_into_cechNerve
-    (f : Arrow C) [HasCechPullbacks f] (V : SimplicialObject C) :
+theorem _root_.Stacks.CategoryTheory.Arrow.truncation_bijective_into_cechNerve
+    (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] (V : SimplicialObject C) :
     Function.Bijective
       (fun g : V ⟶ cechNerve f => (truncation 1).map g) := by
-  have := cechNerve_isRightKanExtension f
+  have := Stacks.CategoryTheory.Arrow.cechNerve_isRightKanExtension f
   have key : ⇑((cechNerve f).homEquivOfIsRightKanExtension
       (𝟙 ((SimplexCategory.Truncated.inclusion 1).op ⋙ cechNerve f)) V)
         = fun g => Functor.whiskerLeft (SimplexCategory.Truncated.inclusion 1).op g := by
@@ -434,24 +434,24 @@ correspond bijectively to the morphisms `g₀ : V₀ ⟶ Y` satisfying
 `f ∘ g₀ ∘ d¹₀ = f ∘ g₀ ∘ d¹₁`, the bijection sending `g` to its degree-`0` component
 `deg0Component g`. -/
 @[stacks 018I "(2)"]
-theorem truncated_mor_equiv_setOf
-    (f : Arrow C) [HasCechPullbacks f] (V : SimplicialObject C) :
+theorem _root_.Stacks.CategoryTheory.Arrow.truncated_mor_equiv_setOf
+    (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] (V : SimplicialObject C) :
     ∃ e : ((truncation 1).obj V ⟶ (truncation 1).obj (cechNerve f)) ≃
         { g₀ : V.obj (op (SimplexCategory.mk 0)) ⟶ f.left //
             V.δ (0 : Fin 2) ≫ g₀ ≫ f.hom = V.δ (1 : Fin 2) ≫ g₀ ≫ f.hom },
-      ∀ g, (e g : V.obj (op (SimplexCategory.mk 0)) ⟶ f.left) = deg0Component g := by
+      ∀ g, (e g : V.obj (op (SimplexCategory.mk 0)) ⟶ f.left) = Stacks.CategoryTheory.Arrow.deg0Component g := by
   have vtxComp : ∀ (g : (SimplexCategory.Truncated.inclusion 1).op ⋙ V ⟶
         (SimplexCategory.Truncated.inclusion 1).op ⋙ cechNerve f)
       (Z : (SimplexCategory.Truncated 1)ᵒᵖ) (j : Fin (Z.unop.obj.len+1)),
       V.map (SimplexCategory.const (SimplexCategory.mk 0) Z.unop.obj j).op
-          ≫ deg0Component ((truncationHomEquiv V _).symm g)
+          ≫ Stacks.CategoryTheory.Arrow.deg0Component ((Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _).symm g)
         = g.app Z ≫ WidePullback.π (fun _ : Fin (Z.unop.obj.len+1) => f.hom) j := by
     intro g Z j
     have hnat := g.naturality
-      (Quiver.Hom.op (⟨SimplexCategory.const (SimplexCategory.mk 0) Z.unop.obj j⟩ : tr0 ⟶ Z.unop))
+      (Quiver.Hom.op (⟨SimplexCategory.const (SimplexCategory.mk 0) Z.unop.obj j⟩ : Stacks.CategoryTheory.SimplicialObject.tr0 ⟶ Z.unop))
     simp only [Functor.comp_map, Functor.op_map, Quiver.Hom.unop_op, ObjectProperty.ι_map] at hnat
-    rw [deg0Component, Equiv.apply_symm_apply, ← Category.assoc, hnat, Category.assoc]
-    exact congrArg (g.app Z ≫ ·) (cechNerve_map_const_π₀ f j)
+    rw [Stacks.CategoryTheory.Arrow.deg0Component, Equiv.apply_symm_apply, ← Category.assoc, hnat, Category.assoc]
+    exact congrArg (g.app Z ≫ ·) (Stacks.CategoryTheory.Arrow.cechNerve_map_const_π₀ f j)
   let mkApp : ∀ (g₀ : V.obj (op (SimplexCategory.mk 0)) ⟶ f.left),
       (∀ (X : SimplexCategory.Truncated 1) (i : Fin (X.obj.len + 1)),
         (V.map (SimplexCategory.const (SimplexCategory.mk 0) X.obj i).op ≫ g₀) ≫ f.hom
@@ -473,7 +473,7 @@ theorem truncated_mor_equiv_setOf
         = WidePullback.π (fun _ : Fin (X.unop.obj.len+1) => f.hom)
             (SimplexCategory.Hom.toOrderHom
               ((SimplexCategory.Truncated.inclusion 1).op.map θ).unop j) :=
-    fun _ _ θ j => cechNerve_map_π f ((SimplexCategory.Truncated.inclusion 1).op.map θ) j
+    fun _ _ θ j => Stacks.CategoryTheory.Arrow.cechNerve_map_π f ((SimplexCategory.Truncated.inclusion 1).op.map θ) j
   have mkNat : ∀ (g₀) (hcoc) (X Y : (SimplexCategory.Truncated 1)ᵒᵖ) (θ : X ⟶ Y),
       ((SimplexCategory.Truncated.inclusion 1).op ⋙ V).map θ ≫ mkApp g₀ hcoc Y
         = mkApp g₀ hcoc X ≫ ((SimplexCategory.Truncated.inclusion 1).op ⋙ cechNerve f).map θ := by
@@ -491,22 +491,22 @@ theorem truncated_mor_equiv_setOf
                 ((SimplexCategory.Truncated.inclusion 1).op.map θ).unop).op from rfl,
         SimplexCategory.const_comp _ _ j]
       rfl
-    exact WidePullback.hom_ext_of_π _ _ natπ
-  refine ⟨(truncationHomEquiv V _).trans {
-    toFun := fun g => ⟨deg0Component ((truncationHomEquiv V _).symm g), deg0Component_cocycle _⟩
+    exact Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π _ _ natπ
+  refine ⟨(Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _).trans {
+    toFun := fun g => ⟨Stacks.CategoryTheory.Arrow.deg0Component ((Stacks.CategoryTheory.SimplicialObject.truncationHomEquiv V _).symm g), Stacks.CategoryTheory.Arrow.deg0Component_cocycle _⟩
     invFun := fun ⟨g₀, hg⟩ =>
-      { app := mkApp g₀ (map_const_comp_eq f hg)
-        naturality := mkNat g₀ (map_const_comp_eq f hg) }
+      { app := mkApp g₀ (Stacks.CategoryTheory.Arrow.map_const_comp_eq f hg)
+        naturality := mkNat g₀ (Stacks.CategoryTheory.Arrow.map_const_comp_eq f hg) }
     left_inv := ?_
     right_inv := ?_ }, ?_⟩
-  · exact fun g => NatTrans.ext (funext fun Z => WidePullback.hom_ext_of_π _ _ fun j =>
-      (mkAppπ _ (map_const_comp_eq f (deg0Component_cocycle _)) Z j).trans (vtxComp g Z j))
+  · exact fun g => NatTrans.ext (funext fun Z => Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π _ _ fun j =>
+      (mkAppπ _ (Stacks.CategoryTheory.Arrow.map_const_comp_eq f (Stacks.CategoryTheory.Arrow.deg0Component_cocycle _)) Z j).trans (vtxComp g Z j))
   · rintro ⟨g₀, hg⟩
     apply Subtype.ext
     dsimp only
-    rw [deg0Component, Equiv.apply_symm_apply, π₀]
-    refine (mkAppπ g₀ (map_const_comp_eq f hg) (op tr0) 0).trans ?_
-    have hid : SimplexCategory.const (SimplexCategory.mk 0) (op tr0).unop.obj 0
+    rw [Stacks.CategoryTheory.Arrow.deg0Component, Equiv.apply_symm_apply, Stacks.CategoryTheory.Arrow.π₀]
+    refine (mkAppπ g₀ (Stacks.CategoryTheory.Arrow.map_const_comp_eq f hg) (op Stacks.CategoryTheory.SimplicialObject.tr0) 0).trans ?_
+    have hid : SimplexCategory.const (SimplexCategory.mk 0) (op Stacks.CategoryTheory.SimplicialObject.tr0).unop.obj 0
         = 𝟙 (SimplexCategory.mk 0) := SimplexCategory.const_eq_id
     rw [hid, op_id, V.map_id, Category.id_comp]
   · intro g
@@ -515,18 +515,18 @@ theorem truncated_mor_equiv_setOf
 /-- The Čech nerve `U` is `1`-coskeletal: the unit
 `U ⟶ cosk₁ (sk₁ U)` of the `sk₁`/`cosk₁` adjunction is an isomorphism. -/
 @[stacks 018I "(3)"]
-theorem cechNerve_isCoskeletal
-    (f : Arrow C) [HasCechPullbacks f] [HasCosk₁ C] :
+theorem _root_.Stacks.CategoryTheory.Arrow.cechNerve_isCoskeletal
+    (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] [Stacks.CategoryTheory.SimplicialObject.HasCosk₁ C] :
     IsIso ((coskAdj (C := C) 1).unit.app (cechNerve f)) :=
-  (isCoskeletal_iff_isIso (cechNerve f) 1).mp ⟨cechNerve_isRightKanExtension f⟩
+  (isCoskeletal_iff_isIso (cechNerve f) 1).mp ⟨Stacks.CategoryTheory.Arrow.cechNerve_isRightKanExtension f⟩
 
 /-- The isomorphism `U ≅ cosk₁ (sk₁ U)` between the Čech nerve of `f` and the `1`-coskeleton of
 its `1`-truncation, given by the unit of the `sk₁`/`cosk₁` adjunction. -/
-noncomputable def cechNerveIsoCosk
-    (f : Arrow C) [HasCechPullbacks f] [HasCosk₁ C] :
+noncomputable def _root_.Stacks.CategoryTheory.Arrow.cechNerveIsoCosk
+    (f : Arrow C) [Stacks.CategoryTheory.Arrow.HasCechPullbacks f] [Stacks.CategoryTheory.SimplicialObject.HasCosk₁ C] :
     cechNerve f ≅ (cosk 1).obj (cechNerve f) :=
   have : IsIso ((coskAdj (C := C) 1).unit.app (cechNerve f)) :=
-    cechNerve_isCoskeletal f
+    Stacks.CategoryTheory.Arrow.cechNerve_isCoskeletal f
   asIso ((coskAdj (C := C) 1).unit.app (cechNerve f))
 
 end CategoryTheory.Arrow
@@ -578,29 +578,29 @@ variable (f : Arrow C)
 /-- The `i`th projection of the degree `n` component of a morphism `g` from a simplicial object `V`
 into the Čech nerve of an arrow `f` is `V(α_i)` followed by the degree `0` component of `g`
 projected to `f.left`, where `α_i : ⦋0⦌ ⟶ ⦋n⦌` is the vertex `i`. -/
-private lemma app_comp_π (g : V ⟶ f.cechNerve) (n : SimplexCategoryᵒᵖ)
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.app_comp_π (g : V ⟶ f.cechNerve) (n : SimplexCategoryᵒᵖ)
     (i : Fin (n.unop.len + 1)) :
     g.app n ≫ WidePullback.π _ i =
       V.map (SimplexCategory.const ⦋0⦌ n.unop i).op ≫ g.app (op ⦋0⦌) ≫ WidePullback.π _ 0 := by
-  have : f.HasCechPullbacks := ⟨inferInstance⟩
-  rw [← f.cechNerve_map_const_π₀ i, ← Category.assoc,
+  have : (Stacks.CategoryTheory.Arrow.HasCechPullbacks f) := ⟨inferInstance⟩
+  rw [← (Stacks.CategoryTheory.Arrow.cechNerve_map_const_π₀ f i), ← Category.assoc,
     ← g.naturality (SimplexCategory.const ⦋0⦌ n.unop i).op, Category.assoc]
   rfl
 
 /-- A morphism from a simplicial object into the Čech nerve of an arrow `f` is determined by the
 composite of its degree `0` component with the projection to `f.left`. -/
-private lemma hom_ext_of_app_zero_comp_π (g g' : V ⟶ f.cechNerve)
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.hom_ext_of_app_zero_comp_π (g g' : V ⟶ f.cechNerve)
     (h : g.app (op ⦋0⦌) ≫ WidePullback.π _ 0 = g'.app (op ⦋0⦌) ≫ WidePullback.π _ 0) : g = g' := by
   ext n : 2
-  refine WidePullback.hom_ext_of_π _ _ fun j => ?_
-  rw [app_comp_π f g, app_comp_π f g', h]
+  refine Stacks.CategoryTheory.Limits.WidePullback.hom_ext_of_π _ _ fun j => ?_
+  rw [Stacks.CategoryTheory.SimplicialObject.app_comp_π f g, Stacks.CategoryTheory.SimplicialObject.app_comp_π f g', h]
 
 end
 
 /-- The morphism `W.left ⟶ F.cechNerve` that the Čech adjunction produces from
 `h : Augmented.toArrow.obj W ⟶ F` recovers `h.left` in degree `0`: its degree `0` component
 composed with the projection to `F.left` is `h.left` again. -/
-private lemma equivalenceLeftToRight_left_app_zero_comp_π [HasFiniteWidePullbacks C]
+private lemma _root_.Stacks.CategoryTheory.SimplicialObject.equivalenceLeftToRight_left_app_zero_comp_π [HasFiniteWidePullbacks C]
     (W : SimplicialObject.Augmented C) (F : Arrow C)
     (h : SimplicialObject.Augmented.toArrow.obj W ⟶ F) :
     (SimplicialObject.equivalenceLeftToRight W F h).left.app (op ⦋0⦌) ≫ WidePullback.π _ 0 =
@@ -614,13 +614,13 @@ product `V_0 ×_X ⋯ ×_X V_0`. Then there is exactly one morphism `V ⟶ U` wh
 is the canonical isomorphism `V_0 ≅ V_0 ×_X X`. -/
 @[stacks 018J "the canonical morphism V ⟶ U, pinned as the unique morphism to the Čech nerve \
   of ε₀ which is the identity of V_0 in degree 0"]
-public theorem existsUnique_hom_cechNerve_app_zero_comp_π_eq_id [HasFiniteWidePullbacks C]
+public theorem _root_.Stacks.CategoryTheory.SimplicialObject.existsUnique_hom_cechNerve_app_zero_comp_π_eq_id [HasFiniteWidePullbacks C]
     (V : SimplicialObject C) (X : C) (ε : V ⟶ (const C).obj X) :
     ∃! g : V ⟶ (Arrow.mk (ε.app (op ⦋0⦌) : V _⦋0⦌ ⟶ X)).cechNerve,
       g.app (op ⦋0⦌) ≫ WidePullback.π _ 0 = 𝟙 (V _⦋0⦌) := by
-  have key := equivalenceLeftToRight_left_app_zero_comp_π
+  have key := Stacks.CategoryTheory.SimplicialObject.equivalenceLeftToRight_left_app_zero_comp_π
     (⟨V, X, ε⟩ : SimplicialObject.Augmented C) (Arrow.mk (ε.app (op ⦋0⦌))) (𝟙 _)
-  exact ⟨_, key, fun g hg => hom_ext_of_app_zero_comp_π _ g _ (hg.trans key.symm)⟩
+  exact ⟨_, key, fun g hg => Stacks.CategoryTheory.SimplicialObject.hom_ext_of_app_zero_comp_π _ g _ (hg.trans key.symm)⟩
 
 end CategoryTheory.SimplicialObject
 

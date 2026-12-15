@@ -39,10 +39,12 @@ over `R` rather than over `S`.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing TensorProduct
+namespace Stacks
+open CategoryTheory _root_.IsLocalRing _root_.TensorProduct
 universe u u₁ u₂ u₃ u₄
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 section SMulOfTensor
 
@@ -173,7 +175,7 @@ over `R`, let `𝔪` be the maximal ideal of `R`, and let `u : M → N` be a map
 finite over `S`, `N` of finite presentation over `S` and `N` flat over `R`. If
 `ū : M/𝔪M → N/𝔪N` is injective, then `N/u(M)` is flat over `R`. -/
 public theorem flat_quotient_range_of_injective_mapQ_maximalIdeal [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N)
     (hu :
       Function.Injective
         (Submodule.mapQ (maximalIdeal R • (⊤ : Submodule R M))
@@ -305,7 +307,7 @@ public theorem injective_and_flat_quotient_range_of_fg_ker_of_injective_mapQ_max
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     [Module.FinitePresentation S M] [Module.FinitePresentation S N] [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N)
     (hu :
       Function.Injective
         (Submodule.mapQ (maximalIdeal R • (⊤ : Submodule R M))
@@ -328,3 +330,4 @@ public lemma CategoryTheory.isLocalHom_map_of_isLocalHom_app {Λ : Type u} [Preo
   have h2 : (ρ.app j).hom ((A.map h).hom a) = (ρ.app i).hom a := by
     rw [← hnat]; rfl
   exact (hρ i).map_nonunit a (h2 ▸ ha.map (ρ.app j).hom)
+end Stacks

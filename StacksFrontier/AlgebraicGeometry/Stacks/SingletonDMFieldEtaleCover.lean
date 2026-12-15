@@ -92,25 +92,27 @@ composite is passed to the next step as an opaque argument.
 * [Stacks Project, Tag 0CIL](https://stacks.math.columbia.edu/tag/0CIL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] AlgebraicGeometry.Space.isFlat_isLocalAtTarget_fppf
   AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange
   AlgebraicGeometry.Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ v₂ v₃ w₁ w₂ w₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transport
 
-variable {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒴' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-  {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+  {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
 
 /-- **Stacks 0457 across an equivalence of targets.** A 1-morphism composed with an equivalence
 over the site has the relative property of **Stacks 03YK** at `P` as soon as the 1-morphism
@@ -128,8 +130,8 @@ theorem relativeProperty_comp_of_equivalence_target
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴'.val.p y f'.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴'.val.p y f'.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -138,15 +140,15 @@ theorem relativeProperty_comp_of_equivalence_target
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
           (BasedFunctor.comp f' b).toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   relativeProperty_of_equivalences_symm B S hS P f' (BasedFunctor.comp f' b)
     (BasedFunctor.id 𝒳.val) b (Iso.refl _) hP'
 
-variable {𝒳' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- **Stacks 0457 across an equivalence of sources.** An equivalence over the site composed with
 a 1-morphism has the relative property of **Stacks 03YK** at `P` as soon as the 1-morphism does.
@@ -163,8 +165,8 @@ theorem relativeProperty_comp_of_equivalence_source
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -173,9 +175,9 @@ theorem relativeProperty_comp_of_equivalence_source
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴.val.p y
           (BasedFunctor.comp a f).toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   relativeProperty_of_equivalences B S hS P (BasedFunctor.comp a f) f a
@@ -187,7 +189,7 @@ section Projection
 
 variable {G : Stacks.Groupoids.GroupoidScheme S}
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (hP : B.Contains (pullback G.source G.target).left)
+  (hP : B.Contains (Limits.pullback G.source G.target).left)
   (𝒵 : AlgebraicStacks.{u, w} B S hS)
   (b : (quotientStack (G.realization B hS hU hR hP)) ⥤ᵇ 𝒵.val.val)
 
@@ -211,7 +213,7 @@ two transports of **Stacks 0457** carry that verdict across the equivalence with
 universe lift of the source; a 1-morphism of algebraic stacks representable by algebraic spaces
 and étale in the sense of Stacks 04XB is étale in the sense of **Stacks 0CIL**. -/
 theorem isEtale_quotientProjectionSchemeStackMap
-    (hb : Functor.IsEquivalence b.toFunctor) (hs : Etale G.source.left) :
+    (hb : Functor.IsEquivalence b.toFunctor) (hs : AlgebraicGeometry.Etale G.source.left) :
     IsEtale B S hS (quotientProjectionSchemeStackMap B S hS hU hR hP 𝒵 b) := by
   have := hb
   have hπ := Stacks.Groupoids.GroupoidScheme.isRelativelyEtale_quotientStackProjection_realization
@@ -235,7 +237,7 @@ variable {Gs Hsub : Stacks.Groupoids.GroupoidScheme S}
   {i : Stacks.Groupoids.GroupoidScheme.Hom Hsub Gs} {hobj : Hsub.objects = Gs.objects}
   (D : GroupoidScheme.Division Gs Hsub i hobj)
   (hU : B.Contains Gs.objects.left) (hR : B.Contains Gs.arrows.left)
-  (hP : B.Contains (pullback Gs.source Gs.target).left)
+  (hP : B.Contains (Limits.pullback Gs.source Gs.target).left)
   (𝒵 : AlgebraicStacks.{u, w} B S hS)
   (b : (quotientStack (Gs.realization B hS hU hR hP)) ⥤ᵇ 𝒵.val.val)
 
@@ -276,13 +278,13 @@ The field spectrum is the quotient of the division, which is affine by the fourt
 theorem exists_isEtale_fieldSpectrum_cover_of_division
     (hb : Functor.IsEquivalence b.toFunctor)
     (hfield : IsField Γ(D.quotient.left, ⊤))
-    (hetS : Etale D.descended.source.left) :
+    (hetS : AlgebraicGeometry.Etale D.descended.source.left) :
     ∃ (F₀ : FieldSpectrum B S hS) (f : schemeStack.{u, w} B S hS F₀.base ⟶ 𝒵),
       IsEtale B S hS f := by
   classical
   obtain ⟨c, hc⟩ :=
     nonempty_basedFunctor_isEquivalence_descended_of_division B S hS D hU hR hP 𝒵 b hb
-  have : IsAffine D.quotient.left := D.quotient_affine
+  have : AlgebraicGeometry.IsAffine D.quotient.left := D.quotient_affine
   let : Field Γ(D.quotient.left, ⊤) := hfield.toField
   refine ⟨{ carrier := Γ(D.quotient.left, ⊤)
             base := Space.schemeSiteObject B hS (D.contains_descended_objects B hU)
@@ -297,7 +299,7 @@ end Division
 
 section Cover
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The hypothesis of Stacks 04WY at a field-valued point which is surjective, flat and locally
 of finite presentation.** Every algebraic space representing a base change of `ξ` along a
@@ -319,10 +321,10 @@ theorem relativeProperty_surjective_flat_locallyOfFinitePresentation_of_fieldSpe
       (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B T.left.obj T.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map T.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
           (schemeStack.{u, w} B S hS W).val.val.p 𝒵.val.val.p y
-          (CatFiberedInGroupoids.homFunctor ξ.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor ξ.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let a := algebraicSpaceMap B S hS T
         ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)
       Space.IsSurjective B S hS a.hom ∧ Space.IsFlat B S hS a.hom ∧
@@ -355,7 +357,7 @@ theorem nonempty_basedFunctor_isEquivalence_realization_derealization
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable]
     (hU : B.Contains (GroupoidInAlgebraicSpaces.derealization G).objects.left)
     (hR : B.Contains (GroupoidInAlgebraicSpaces.derealization G).arrows.left)
-    (hP : B.Contains (pullback (GroupoidInAlgebraicSpaces.derealization G).source
+    (hP : B.Contains (Limits.pullback (GroupoidInAlgebraicSpaces.derealization G).source
       (GroupoidInAlgebraicSpaces.derealization G).target).left)
     {𝒵 : AlgebraicStacks.{u, w} B S hS} (a : (quotientStack G) ⥤ᵇ 𝒵.val.val)
     (ha : Functor.IsEquivalence a.toFunctor) :
@@ -381,7 +383,7 @@ theorem nonempty_basedFunctor_isEquivalence_canonicalMap_pointGroupoid
     (Rsp : AlgebraicSpaces B S hS)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-      (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
     (hsurj : IsSurjective B S hS ξ)
     (hflat : AlgebraicStacks.IsFlat B S hS ξ)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS ξ) :
@@ -425,7 +427,7 @@ theorem exists_isEtale_fieldSpectrum_cover_of_flat_fieldSpectrum_cover
   let Rsp : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-      (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p := eR₀
   -- the two auxiliary hypotheses of the division
   have hqDM : IsQuasiDMOver B S hS 𝒵 :=
     AlgebraicStacks.isQuasiDM_of_isDM B S hS (f := structureMorphism B S hS 𝒵) hDM
@@ -445,7 +447,7 @@ theorem exists_isEtale_fieldSpectrum_cover_of_flat_fieldSpectrum_cover
         hlft).arrows.left :=
     Space.contains_representingScheme B hS
       (SelfIntersection.pointGroupoid B S hS F.base ξ Rsp eR).arrows.obj
-  have hP : B.Contains (pullback
+  have hP : B.Contains (Limits.pullback
       (SelfIntersection.pointGroupoidScheme_fieldSpectrum B S hS F ξ Rsp eR hZ hqDM hlft).source
       (SelfIntersection.pointGroupoidScheme_fieldSpectrum B S hS F ξ Rsp eR hZ hqDM
         hlft).target).left :=
@@ -468,3 +470,4 @@ end Cover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

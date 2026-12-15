@@ -50,8 +50,9 @@ finite-dimensional by Tag 06IC under the chapter's standing assumption `Module.F
 
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 namespace Deformation
 
@@ -784,3 +785,4 @@ public theorem finiteDimensional_tangentSpace_of_versal_bijectiveDifferential
 
 
 end Deformation
+end Stacks

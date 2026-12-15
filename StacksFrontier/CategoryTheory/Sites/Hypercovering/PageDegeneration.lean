@@ -52,7 +52,7 @@ variable {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
 
 /-- **Every element of a page is the class of a cycle of the previous page**, through the
 identification `E_{r+1}^{pq} ≅ Ker(d_r)/Im(d_r)` of `CategoryTheory.SpectralSequence.iso`. -/
-theorem exists_cycles_homologyπ_eq (E : SpectralSequence AddCommGrpCat.{v} c r₀)
+theorem _root_.Stacks.CategoryTheory.SpectralSequence.exists_cycles_homologyπ_eq (E : SpectralSequence AddCommGrpCat.{v} c r₀)
     (r r' : ℤ) (pq : κ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (hr' : r₀ ≤ r')
     (x : ToType ((E.page r' hr').X pq)) :
     ∃ z : ToType ((E.page r hr).cycles pq),
@@ -62,7 +62,7 @@ theorem exists_cycles_homologyπ_eq (E : SpectralSequence AddCommGrpCat.{v} c r�
 
 /-- **A morphism of spectral sequences kills an element of the `(r+1)`-st page as soon as it kills
 a cycle representing it on the `r`-th page.** -/
-theorem page_apply_eq_zero_of_cycles_apply_eq_zero
+theorem _root_.Stacks.CategoryTheory.SpectralSequence.page_apply_eq_zero_of_cycles_apply_eq_zero
     {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (ψ : E ⟶ E')
     (r r' : ℤ) (pq : κ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (hr' : r₀ ≤ r')
     (x : ToType ((E.page r' hr').X pq)) (z : ToType ((E.page r hr).cycles pq))
@@ -194,14 +194,14 @@ theorem exists_hypercovering_map_pageAdd_eq_zero
     exact exists_hypercovering_map_pageTwo_eq_zero X J F q hq p K x
   | succ n ih =>
     intro hr p K x
-    obtain ⟨z, hz⟩ := _root_.CategoryTheory.SpectralSequence.exists_cycles_homologyπ_eq
+    obtain ⟨z, hz⟩ := CategoryTheory.SpectralSequence.exists_cycles_homologyπ_eq
       ((hypercoveringSpectralSequence X J).obj (K, F)) (2 + (n : ℤ)) (2 + ((n + 1 : ℕ) : ℤ))
       (p, q) (by omega) (by omega) hr x
     obtain ⟨L, g, hw⟩ := ih (by omega) p K
       (ConcreteCategory.hom ((((hypercoveringSpectralSequence X J).obj (K, F)).page
         (2 + (n : ℤ)) (by omega)).iCycles (p, q)) z)
     exact ⟨L, g,
-      _root_.CategoryTheory.SpectralSequence.page_apply_eq_zero_of_cycles_apply_eq_zero
+      CategoryTheory.SpectralSequence.page_apply_eq_zero_of_cycles_apply_eq_zero
         ((hypercoveringSpectralSequence X J).map (g ×ₘ 𝟙 F)) _ _ (p, q) _ _ _ x z hz hw⟩
 
 /-- **For `q > 0` and every page `r ≥ 2`, every element of `E_r^{p,q}` dies after a refinement of

@@ -58,9 +58,10 @@ naturality, and its compatibility with the local pure tensors is in
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -142,3 +143,4 @@ theorem totalCochainEvaluation_val_app_tensorTotalSectionAt
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

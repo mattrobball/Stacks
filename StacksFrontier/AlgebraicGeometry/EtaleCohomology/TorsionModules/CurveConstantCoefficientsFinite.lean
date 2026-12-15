@@ -72,13 +72,13 @@ theorem curveTorsionCohomologyStatement_holds : CurveTorsionCohomologyStatement.
   have h : CurveStatements.{u, r, max (u + 1) r} π F :=
     curveStatements_of_torsionSheafProperty_max.{max (u + 1) r, r, u} π hdim
       (curveStatementsConstantOnSmoothCurves_zmod k) F hF
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r}
-    (BigEtaleSite.containing X)
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} (BigEtaleSite.containing X)
+  have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r}
+    (AlgebraicGeometry.BigEtaleSite.containing X)
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} (AlgebraicGeometry.BigEtaleSite.containing X)
   have : CharP k (ringChar k) := ringChar.charP k
   exact ⟨h.vanishing, h.affineVanishing, h.primePowerVanishing (ringChar k),
-    h.finite_of_isPrimeToCharacteristicTorsion _ (BigEtaleSite.contains_containing X),
-    fun hc hπ q => h.finite_of_isProper _ (BigEtaleSite.contains_containing X) hπ hc q,
+    h.finite_of_isPrimeToCharacteristicTorsion _ (AlgebraicGeometry.BigEtaleSite.contains_containing X),
+    fun hc hπ q => h.finite_of_isProper _ (AlgebraicGeometry.BigEtaleSite.contains_containing X) hπ hc q,
     fun k' _ _ _ htors q => h.bijective_of_isPrimeToCharacteristicTorsion htors k' q,
     fun hπ k' _ _ _ q => h.bijective_of_isProper hπ k' q, fun U => h.surjective U⟩
 

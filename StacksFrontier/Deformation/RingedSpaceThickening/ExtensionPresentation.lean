@@ -50,9 +50,10 @@ surjective; writing `𝒥` for its kernel, `𝖭𝖫(α) = (𝒥/𝒥² ⟶ Ω_{
 * [Stacks Project, Tag 08TL](https://stacks.math.columbia.edu/tag/08TL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction conormalDesc
   conormalSheaf kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf
@@ -99,7 +100,7 @@ structure AlgebraSquareZeroExtension (f : X ⟶ S)
   ideal : IdealRestriction.{u, u, u, u} reduction G
 
 /-- The presentation `f⁻¹𝒪_S[ℰ] ⟶ 𝒪_X` of a prescribed family of generators `α : ℰ ⟶ 𝒪_X`. -/
-abbrev generatorsPresentation (f : X ⟶ S) (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+abbrev generatorsPresentation (f : X ⟶ S) (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) :
     freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E ⟶
       X.sheaf :=
@@ -109,7 +110,7 @@ abbrev generatorsPresentation (f : X ⟶ S) (E : Functor (Opens X.carrier)ᵒᵖ
 /-- If every section of `𝒪_X` is locally of the form `α(x)`, then `f⁻¹𝒪_S[ℰ] ⟶ 𝒪_X` is
 surjective. -/
 instance generatorsPresentation_isLocallySurjective (f : X ⟶ S)
-    (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+    (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
     [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier) α] :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
@@ -125,7 +126,7 @@ maps on sections, linear over `𝒪_{X'}` acting through the reduction. -/
 structure PresentedSquareZeroExtension (f : X ⟶ S)
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (J := Opens.grothendieckTopology X.carrier) X.sheaf))
-    (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+    (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) where
   /-- The extended structure sheaf `𝒪_{X'}`. -/
   sheaf : Sheaf (Opens.grothendieckTopology X.carrier) CommRingCat.{u}
@@ -150,7 +151,7 @@ namespace PresentedSquareZeroExtension
 variable {f : X ⟶ S}
   {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   (P : PresentedSquareZeroExtension f G E α)
 
@@ -310,7 +311,7 @@ variable {f : X ⟶ S}
   (P : AlgebraSquareZeroExtension f G)
 
 /-- The sheaf of sets `ℰ` of the source: the one underlying `𝒪_{X'}`. -/
-abbrev generators : Functor (Opens X.carrier)ᵒᵖ (Type u) :=
+abbrev generators : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u) :=
   underlyingPresheaf (Opens.grothendieckTopology X.carrier) P.sheaf
 
 /-- The map `α : ℰ ⟶ 𝒪_X` of the source: the reduction, read on underlying sets. -/
@@ -416,3 +417,4 @@ end AlgebraSquareZeroExtension
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

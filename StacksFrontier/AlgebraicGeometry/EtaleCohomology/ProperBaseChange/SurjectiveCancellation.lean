@@ -101,12 +101,12 @@ proper; properness is not used here and is therefore not assumed.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -224,7 +224,7 @@ monomorphic there, so it factors, and the factorisation is the inverse. -/
 private lemma isIso_etaleAbelianBaseChange_app_of_mono_cokernel
     {A B : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}} (u : A ⟶ B) (hu : Mono u)
     (hB : IsIso ((etaleAbelianBaseChange.{u, v} g c d g' sq₁).app B))
-    (hC : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (hC : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Mono ((etaleAbelianBaseChange.{u, v} g c d g' sq₁).app (cokernel u))) :
     IsIso ((etaleAbelianBaseChange.{u, v} g c d g' sq₁).app A) :=
   by
@@ -310,7 +310,7 @@ public theorem isIso_etaleAbelianBaseChange_of_mono_unit
     (c : Z' ⟶ Z) (d : Y' ⟶ Y) (g' : Y' ⟶ Z') (e : X' ⟶ X) (f' : X' ⟶ Y')
     (q : X' ⟶ Z') (hq : q = f' ≫ g')
     (sq₁ : d ≫ g = g' ≫ c) (sq₂ : e ≫ f = f' ≫ d) (hyp : e ≫ gf = q ≫ c)
-    (hunit : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hunit : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ A : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v},
       Mono ((etaleAbelianInverseImageDirectImageAdj.{u, v} f).unit.app A))
     (h₁ : ∀ F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v},

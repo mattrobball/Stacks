@@ -55,13 +55,15 @@ ring has Krull dimension at most one.
 * [Stacks Project, Tag 0ETT](https://stacks.math.columbia.edu/tag/0ETT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.Topology TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A submersive morphism cannot isolate the fibre over a non-open closed point.** If
 `g : W ⟶ S` is submersive, `W` is a Noetherian scheme and `s : S` is a point whose singleton is
@@ -72,7 +74,7 @@ If it did not, that fibre would be stable under generalization. It is closed, an
 space a closed set is constructible — its complement is open and compact — so Stacks 0542 would
 make it open; submersiveness is the statement that a subset of `S` whose preimage is open is
 itself open, so `{s}` would be open. -/
-theorem exists_specializes_of_submersive {W S : Scheme.{u}} {g : W ⟶ S} (hg : Submersive g)
+theorem exists_specializes_of_submersive {W S : AlgebraicGeometry.Scheme.{u}} {g : W ⟶ S} (hg : Submersive g)
     [NoetherianSpace W] {s : S} (hclosed : IsClosed ({s} : Set S))
     (hopen : ¬ IsOpen ({s} : Set S)) :
     ∃ w w' : W, g.base w = s ∧ g.base w' ≠ s ∧ w' ⤳ w := by
@@ -103,27 +105,27 @@ the maximal ideal of `A` to be zero, which a discrete valuation ring forbids. So
 `AlgebraicGeometry.exists_specializes_of_submersive` applies, and the point it produces outside
 the closed fibre lies over the generic point because a discrete valuation ring has no primes
 besides zero and its maximal ideal. -/
-theorem exists_specializes_closedPoint_of_universallySubmersive {W X : Scheme.{u}} (g : W ⟶ X)
-    [LocallyOfFiniteType g] [QuasiCompact g] (hg : UniversallySubmersive g) (A : Type u)
-    [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] (a : Spec (CommRingCat.of A) ⟶ X) :
-    ∃ w w' : (pullback g a : Scheme.{u}),
+theorem exists_specializes_closedPoint_of_universallySubmersive {W X : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] (hg : UniversallySubmersive g) (A : Type u)
+    [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] (a : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ X) :
+    ∃ w w' : (pullback g a : AlgebraicGeometry.Scheme.{u}),
       (pullback.snd g a).base w = IsLocalRing.closedPoint A ∧
-        (pullback.snd g a).base w' = genericPoint (Spec (CommRingCat.of A)) ∧ w' ⤳ w := by
+        (pullback.snd g a).base w' = genericPoint (AlgebraicGeometry.Spec (CommRingCat.of A)) ∧ w' ⤳ w := by
   have _ : UniversallySubmersive.{u}.IsStableUnderBaseChange := by
     rw [universallySubmersive_eq]; infer_instance
   have hsub : Submersive (pullback.snd g a) :=
     submersive_of_universallySubmersive
       (MorphismProperty.of_isPullback (IsPullback.of_hasPullback g a) hg)
-  have _ : IsLocallyNoetherian (pullback g a : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g a)
-  have _ : CompactSpace (pullback g a : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.snd g a)
-  have _ : IsNoetherian (pullback g a : Scheme.{u}) := ⟨⟩
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (pullback g a : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g a)
+  have _ : CompactSpace (pullback g a : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd g a)
+  have _ : AlgebraicGeometry.IsNoetherian (pullback g a : AlgebraicGeometry.Scheme.{u}) := ⟨⟩
   -- the closed point of `Spec A` is closed but not open
   have hclosed : IsClosed ({IsLocalRing.closedPoint A} :
-      Set (Spec (CommRingCat.of A))) := IsLocalRing.isClosed_singleton_closedPoint A
+      Set (AlgebraicGeometry.Spec (CommRingCat.of A))) := IsLocalRing.isClosed_singleton_closedPoint A
   have hnotopen : ¬ IsOpen ({IsLocalRing.closedPoint A} :
-      Set (Spec (CommRingCat.of A))) := by
+      Set (AlgebraicGeometry.Spec (CommRingCat.of A))) := by
     intro hop
     have hmem : (⊥ : PrimeSpectrum A) ∈ ({IsLocalRing.closedPoint A} : Set _) :=
       ((PrimeSpectrum.le_iff_specializes _ _).mp bot_le).mem_open hop rfl
@@ -132,9 +134,10 @@ theorem exists_specializes_closedPoint_of_universallySubmersive {W X : Scheme.{u
   obtain ⟨w, w', hw, hw', hspec⟩ := exists_specializes_of_submersive hsub hclosed hnotopen
   refine ⟨w, w', hw, ?_, hspec⟩
   rcases IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top ((pullback.snd g a).base w') with h | h
-  · rw [h, genericPoint_eq_bot_of_affine]
+  · rw [h, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   · exact absurd h hw'
 
 end AlgebraicGeometry
 
 end
+end Stacks

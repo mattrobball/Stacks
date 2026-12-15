@@ -45,11 +45,11 @@ theorem ringHom_ulift_int_ext {L : Type*} [Ring L] (f g : ULift.{u} ℤ →+* L)
 /-- The chart ring `ℤ[c₁/c₀, …, c_{n+1}/c₀]` of `ℙⁿ⁺¹_ℤ`. -/
 abbrev targetChart : Type u :=
   Away (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1))
-    (X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
+    (MvPolynomial.X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
 
 /-- The form `a₀ + t · 0`, image of `c₀` under the substitution. -/
 abbrev ellX : MvPolynomial (Fin (n + 1)) (chartRing.{u} 0) :=
-  mulHom n 1 coordT (X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
+  mulHom n 1 coordT (MvPolynomial.X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
 
 /-- The form `ellX` is homogeneous of degree one. -/
 theorem ellX_mem : ellX.{u} n ∈ Stacks.ProjectiveCohomology.polyGrading (chartRing.{u} 0) n 1 :=
@@ -61,7 +61,7 @@ abbrev sourceChart : Type u :=
 
 /-- The chart map of the multiplication at `c₀`. -/
 abbrev chartMap : targetChart.{u} n →+* sourceChart.{u} n :=
-  Away.map (mulHom n 1 coordT) (X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
+  Away.map (mulHom n 1 coordT) (MvPolynomial.X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
 
 /-- The chart coordinate `c_j / c₀` is the affine coordinate `tau`. -/
 theorem chartCoord_eq_tau (j : {j : Fin (n + 2) // j ≠ 0}) :
@@ -119,7 +119,7 @@ def lineEval : chartRing.{u} 0 →+* L :=
 
 /-- The map `lineEval x` sends the coordinate `t` to `x`. -/
 theorem lineEval_coordT : lineEval x coordT = x := by
-  have h : (chartEquiv (ULift.{u} ℤ) 1 0).symm coordT = X ⟨1, by decide⟩ := by
+  have h : (chartEquiv (ULift.{u} ℤ) 1 0).symm coordT = MvPolynomial.X ⟨1, by decide⟩ := by
     rw [RingEquiv.symm_apply_eq, chartEquiv_apply, chartHom_X]
     rfl
   simp only [lineEval, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, h,
@@ -223,13 +223,13 @@ theorem exists_comap_chartMap_eq_bot :
 
 /-- **The image of the multiplication contains a point whose closure is everything.** -/
 theorem exists_dense_point_mem_range :
-    ∃ y, closure {y} = (Set.univ : Set (projectiveSpaceAtUniverse.{u} (n + 1))) ∧
+    ∃ y, closure {y} = (Set.univ : Set (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) ∧
       y ∈ Set.range (multiplication.{u} n) := by
   set R := targetChart.{u} n
   obtain ⟨p, hp⟩ := exists_comap_chartMap_eq_bot.{u} n
   set bot : PrimeSpectrum R := ⟨⊥, Ideal.isPrime_bot⟩
   set ιR := Proj.awayι (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) (n + 1))
-    (X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ)) (X_mem_one (ULift.{u} ℤ) (n + 1) 0)
+    (MvPolynomial.X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ)) (X_mem_one (ULift.{u} ℤ) (n + 1) 0)
     Nat.one_pos
   set ιS := Proj.awayι (Stacks.ProjectiveCohomology.polyGrading (chartRing.{u} 0) n)
     (ellX.{u} n) (ellX_mem n) Nat.one_pos
@@ -247,7 +247,7 @@ theorem exists_dense_point_mem_range :
     exact Set.eq_univ_of_univ_subset
       (hdense.closure_eq ▸ closure_minimal hrange isClosed_closure)
   · have hsq := Proj.awayι_comp_map (mulHom n 1 coordT) (irrelevant_le_map_mulHom_one_left n coordT)
-      Nat.one_pos (X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
+      Nat.one_pos (MvPolynomial.X 0 : MvPolynomial (Fin (n + 2)) (ULift.{u} ℤ))
       (X_mem_one (ULift.{u} ℤ) (n + 1) 0)
     have h1 : mulMapX.{u} n coordT (ιS p) = ιR bot := by
       rw [← hp]

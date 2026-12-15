@@ -72,14 +72,14 @@ below any cardinal below which the sizes of the two factors lie.
 
 A product in the slice is a fibre product over `S` in schemes, and the size cutoffs are
 closed under fibre products. -/
-theorem Scheme.size_prod_left_lt {κ : Cardinal.{u}} {S : Scheme.{u}} (U V : Over S)
-    (hU : U.left.size < κ) (hV : V.left.size < κ) : (U ⨯ V : Over S).left.size < κ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.size_prod_left_lt {κ : Cardinal.{u}} {S : Scheme.{u}} (U V : Over S)
+    (hU : (Stacks.AlgebraicGeometry.Scheme.size U.left) < κ) (hV : (Stacks.AlgebraicGeometry.Scheme.size V.left) < κ) : (Stacks.AlgebraicGeometry.Scheme.size (U ⨯ V : Over S).left) < κ := by
   have h : IsPullback (prod.fst (X := U) (Y := V)).left (prod.snd (X := U) (Y := V)).left
       U.hom V.hom :=
     Over.isPullback_of_binaryFan_isLimit
       (BinaryFan.mk (prod.fst (X := U) (Y := V)) prod.snd) (prodIsProd U V)
-  rw [Scheme.size_congr h.isoPullback]
-  exact Scheme.size_pullback_lt _ _ hU hV
+  rw [Stacks.AlgebraicGeometry.Scheme.size_congr h.isoPullback]
+  exact Stacks.AlgebraicGeometry.Scheme.size_pullback_lt _ _ hU hV
 
 namespace BigFppfSite
 
@@ -88,16 +88,16 @@ that site.
 
 Nothing is assumed of the monomorphism: the cutoff of a big fppf site is a strong prelimit
 cardinal, and that is what the unconditional bound of Stacks 000R (8) asks for. -/
-theorem contains_of_mono (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [Mono f]
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_of_mono (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [Mono f]
     (hY : B.Contains Y) : B.Contains X :=
-  Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit f hY
+  Stacks.AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit f hY
 
 /-- The scheme underlying a product in the slice over `S` of two `S`-schemes contained in a
 big fppf site is contained in that site. -/
-theorem contains_prod_left (B : BigFppfSite.{u}) {S : Scheme.{u}} (U V : Over S)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_prod_left (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (U V : Over S)
     (hU : B.Contains U.left) (hV : B.Contains V.left) :
     B.Contains (U ⨯ V : Over S).left :=
-  Scheme.size_prod_left_lt U V hU hV
+  Stacks.AlgebraicGeometry.Scheme.size_prod_left_lt U V hU hV
 
 end BigFppfSite
 
@@ -114,7 +114,7 @@ A relation, as opposed to a pre-relation, is a monomorphism `R ⟶ U ×_S U`, an
 needs are unconditional: the product is contained in the site because the cutoff is closed
 under fibre products, and the source of a monomorphism into it because the cutoff is closed
 under powersets. -/
-theorem contains_left_of_mono (B : BigFppfSite.{u}) {R U : Over S} (j : PreRelation R U)
+theorem contains_left_of_mono (B : AlgebraicGeometry.BigFppfSite.{u}) {R U : Over S} (j : PreRelation R U)
     [Mono j] (hU : B.Contains U.left) : B.Contains R.left :=
   B.contains_of_mono j.left (B.contains_prod_left U U hU hU)
 
@@ -126,8 +126,8 @@ This is the form the proof of Stacks 0265 consumes: its relation scheme is an ar
 object of the site. An étale equivalence relation is monic, and the underlying scheme of an
 object of the big fppf site of `S` is contained in the site by the defining property of the
 site's underlying category. -/
-theorem contains_left_of_isEtaleEquivalenceRelation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (U : BigFppfOver B S hS) {R : Over S}
+theorem contains_left_of_isEtaleEquivalenceRelation (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS) {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U)) [IsEtaleEquivalenceRelation j] :
     B.Contains R.left :=
   have : Mono j :=

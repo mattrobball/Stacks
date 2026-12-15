@@ -40,12 +40,12 @@ built from an integral conjugate of `ρ`, which differs from `ρ'` by a matrix `
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.ConstantSheaf Stacks.GroupCohomology Stacks.ZModPrimePower
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology Matrix
 
@@ -57,19 +57,19 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 section Scalars
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (e : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory)
+      (topology B X.obj X.property)).FullSubcategory ≌
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).FullSubcategory)
   [e.functor.Additive] {r : ℕ}
-  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ' : Continuous ρ')
+  {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ' : Continuous ρ')
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- The morphism induced by an intertwiner depends only on the underlying matrix. -/
 private theorem representationLAdicSheafMap_congr {A A' : Matrix (Fin r) (Fin r) ℤ_[ℓ]}
@@ -140,34 +140,34 @@ public theorem exists_isIntegralMatrix_pow_smul {r : ℕ} (A : Matrix (Fin r) (F
 
 section Stalk
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj]
+variable [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
 /-- **The stalk transition of an ℓ-adic sheaf, on underlying abelian groups, is the map of
 abelian stalks induced by the transition of underlying abelian sheaves.** -/
 public theorem forget₂_finiteLevelStalkTransition (F : LAdicSheaf.{u, u + 1} B X ℓ)
-    (s : GeometricPoint X.obj) (n : ℕ) :
+    (s : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) :
     (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1)))) AddCommGrpCat.{u + 1}).map
         (finiteLevelStalkTransition B X ℓ F s n) ≫
         (etaleStalkForget₂Iso B X.obj X.property s (ZMod (ℓ ^ (n + 1))) (F.level n)).hom =
       (etaleStalkForget₂Iso B X.obj X.property s (ZMod (ℓ ^ (n + 1 + 1))) (F.level (n + 1))).hom ≫
-        (abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property s).map
+        (AlgebraicGeometry.abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property s).map
           (underlyingLAdicTransition B X ℓ F n) := by
-  let π := (Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op
+  let π := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op
   let f₁ := forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1)))) AddCommGrpCat.{u + 1}
   let f₀ := forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) AddCommGrpCat.{u + 1}
   let res := ModuleCat.restrictScalars.{u + 1} (finiteLevelRingHom ℓ n)
@@ -198,20 +198,20 @@ end Stalk
 
 section TorsionFree
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj]
+variable [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -223,7 +223,7 @@ variable (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF : F.IsLisse)
 finite locally constant abelian sheaf. -/
 public def lisseTorsionFreeLevel (n : ℕ) :
     (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory :=
+      (topology B X.obj X.property)).FullSubcategory :=
   ⟨underlyingLAdicLevel B X ℓ (torsionFreeModel F (torsionBound F)) n,
     isFiniteLocallyConstant_underlyingLAdicLevel_torsionFreeModel F hF _ n⟩
 
@@ -235,8 +235,8 @@ public def lisseTorsionFreeTransition (n : ℕ) :
 /-- The finite `π₁(X, x̄)`-module attached by Tag 0DV5 to the level `n` of the torsion-free
 model. -/
 public abbrev lisseTorsionFreeFibre (n : ℕ) :
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
-        (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+        (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).FullSubcategory :=
   (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x).functor.obj
     (lisseTorsionFreeLevel F hF n)
 
@@ -251,10 +251,10 @@ the level, as abelian groups. -/
 public def lisseTorsionFreeStalkIso (n : ℕ) :
     (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) AddCommGrpCat.{u + 1}).obj
         (finiteLevelStalk B X ℓ (torsionFreeModel F (torsionBound F)) x n) ≅
-      (ContinuousGAddCommGrp.forget _).obj (lisseTorsionFreeFibre x F hF n).obj :=
+      (CategoryTheory.ContinuousGAddCommGrp.forget _).obj (lisseTorsionFreeFibre x F hF n).obj :=
   etaleStalkForget₂Iso B X.obj X.property x (ZMod (ℓ ^ (n + 1)))
       ((torsionFreeModel F (torsionBound F)).level n) ≪≫
-    (finiteLocallyConstantAbelianStalkIso B X (Iso.refl (finiteEtaleFiberFunctor x))).app
+    (finiteLocallyConstantAbelianStalkIso B X (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))).app
       (lisseTorsionFreeLevel F hF n)
 
 /-- The stalk transition is the transition of the `π₁(X, x̄)`-modules. -/
@@ -268,17 +268,17 @@ public theorem lisseTorsionFreeStalkIso_transition (n : ℕ)
     (forget₂_finiteLevelStalkTransition (torsionFreeModel F (torsionBound F)) x n) y
   have h2 := ConcreteCategory.congr_hom
     ((finiteLocallyConstantAbelianStalkIso B X
-      (Iso.refl (finiteEtaleFiberFunctor x))).hom.naturality (lisseTorsionFreeTransition F hF n))
+      (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))).hom.naturality (lisseTorsionFreeTransition F hF n))
     ((etaleStalkForget₂Iso B X.obj X.property x (ZMod (ℓ ^ (n + 1 + 1)))
       ((torsionFreeModel F (torsionBound F)).level (n + 1))).hom y)
-  change (finiteLocallyConstantAbelianStalkIso B X (Iso.refl (finiteEtaleFiberFunctor x))).hom.app
+  change (finiteLocallyConstantAbelianStalkIso B X (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))).hom.app
       (lisseTorsionFreeLevel F hF
           n) ((etaleStalkForget₂Iso B X.obj X.property x (ZMod (ℓ ^ (n + 1)))
         ((torsionFreeModel F (torsionBound F)).level n)).hom
           ((forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1)))) AddCommGrpCat.{u + 1}).map
             (finiteLevelStalkTransition B X ℓ (torsionFreeModel F (torsionBound F)) x n) y)) = _
   exact (congrArg (ConcreteCategory.hom ((finiteLocallyConstantAbelianStalkIso B X
-    (Iso.refl (finiteEtaleFiberFunctor x))).hom.app (lisseTorsionFreeLevel F hF n))) h1).trans h2
+    (Iso.refl (AlgebraicGeometry.finiteEtaleFiberFunctor x))).hom.app (lisseTorsionFreeLevel F hF n))) h1).trans h2
 
 omit [ConnectedSpace X.obj] in
 /-- The finite-level stalks of the torsion-free model are flat. -/
@@ -329,7 +329,7 @@ public theorem lisseTorsionFreeCoordinates_transition (n : ℕ)
 of `π₁(X, x̄)` on the inverse limit of the finite-level stalks at `x̄` of its torsion-free model,
 in compatible bases. -/
 public abbrev lisseRepresentation :
-    EtaleFundamentalGroup X.obj x →* GL (Fin (lisseRank x F)) ℤ_[ℓ] :=
+    AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin (lisseRank x F)) ℤ_[ℓ] :=
   trivializationRepresentation (lisseTorsionFreeFibre x F hF)
     (lisseTorsionFreeFibreTransition x F hF) (lisseTorsionFreeCoordinates x F hF)
     (lisseTorsionFreeCoordinates_transition x F hF)
@@ -472,7 +472,7 @@ include hF in
 /-- **The torsion-free model of a lisse ℓ-adic sheaf on a connected scheme comes from a continuous
 `ℤ_ℓ`-representation of `π₁`**: `ℓᴺ F ≅ ℱ_{ρ'}` for a continuous `ρ' : π₁(X, x̄) → GL_r(ℤ_ℓ)`. -/
 public theorem exists_torsionFreeModel_iso_representationLAdicSheaf :
-    ∃ (r : ℕ) (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ),
+    ∃ (r : ℕ) (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ),
       Nonempty (torsionFreeModel F (torsionBound F) ≅ representationLAdicSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ) :=
   ⟨_, _, _, ⟨lisseTorsionFreeIso x F hF⟩⟩
@@ -492,17 +492,17 @@ sheaves").
 built from the integral conjugate `σ = P⁻¹ ρ P`; then `ℓᵇ P⁻¹ : ℱ_{ρ'} → ℱ_σ` and
 `ℓᵃ P : ℱ_σ → ℱ_{ρ'}` are integral intertwiners with products `ℓᵃ⁺ᵇ`. -/
 public theorem exists_representationSheaf_isogeny_of_isLisse :
-    ∃ (r : ℕ) (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    ∃ (r : ℕ) (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
       (φ : F ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
       (ψ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ F) (N : ℕ),
       φ ≫ ψ = (ℓ ^ N) • 𝟙 _ ∧ ψ ≫ φ = (ℓ ^ N) • 𝟙 _ := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   set e := canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
   set N := torsionBound F
   set ρZ := lisseRepresentation x F hF
   have hρZ : Continuous ρZ := continuous_lisseRepresentation x F hF
   set I := lisseTorsionFreeIso x F hF
-  let ρQ : EtaleFundamentalGroup X.obj x →* GL (Fin (lisseRank x F)) ℚ_[ℓ] :=
+  let ρQ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin (lisseRank x F)) ℚ_[ℓ] :=
     (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))).comp ρZ
   have hcoe : Continuous ((↑) : ℤ_[ℓ] → ℚ_[ℓ]) := PadicInt.isOpenEmbedding_coe.continuous
   have hρQ : Continuous ρQ := by

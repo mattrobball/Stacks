@@ -61,6 +61,7 @@ that the index categories are small enough for their limits to exist in `Type w`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
@@ -71,6 +72,7 @@ add_to_stacks 00XF "`u^p : PSh(D) ⥤ PSh(C)` sends `G` to `G ∘ u`"
 namespace CategoryTheory
 
 namespace CostructuredArrow
+open scoped _root_.CategoryTheory.CostructuredArrow
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (S : C ⥤ D) (T : D)
 
@@ -87,11 +89,11 @@ def objEquiv : CostructuredArrow S T ≃ Σ U : C, (S.obj U ⟶ T) where
 
 /-- `objEquiv` sends `mk ψ` to the pair `⟨U, ψ⟩`. -/
 @[simp]
-lemma objEquiv_mk {U : C} (ψ : S.obj U ⟶ T) : objEquiv S T (mk ψ) = ⟨U, ψ⟩ := rfl
+lemma objEquiv_mk {U : C} (ψ : S.obj U ⟶ T) : objEquiv S T (CategoryTheory.CostructuredArrow.mk ψ) = ⟨U, ψ⟩ := rfl
 
 /-- The inverse of `objEquiv` sends a pair `⟨U, ψ⟩` to `mk ψ`. -/
 @[simp]
-lemma objEquiv_symm_apply (p : Σ U : C, (S.obj U ⟶ T)) : (objEquiv S T).symm p = mk p.2 := rfl
+lemma objEquiv_symm_apply (p : Σ U : C, (S.obj U ⟶ T)) : (objEquiv S T).symm p = CategoryTheory.CostructuredArrow.mk p.2 := rfl
 
 variable {S T}
 
@@ -101,8 +103,8 @@ variable {S T}
 `ψ = ψ' ∘ u(α)`"]
 def homEquiv (X Y : CostructuredArrow S T) :
     (X ⟶ Y) ≃ { α : X.left ⟶ Y.left // S.map α ≫ Y.hom = X.hom } where
-  toFun β := ⟨β.left, w β⟩
-  invFun α := homMk α.val α.property
+  toFun β := ⟨β.left, CategoryTheory.CostructuredArrow.w β⟩
+  invFun α := CategoryTheory.CostructuredArrow.homMk α.val α.property
   left_inv _ := by
     ext
     rfl
@@ -117,11 +119,12 @@ lemma homEquiv_apply_coe {X Y : CostructuredArrow S T} (β : X ⟶ Y) :
 @[simp]
 lemma homEquiv_symm_apply {X Y : CostructuredArrow S T}
     (α : { α : X.left ⟶ Y.left // S.map α ≫ Y.hom = X.hom }) :
-    (homEquiv X Y).symm α = homMk α.val α.property := rfl
+    (homEquiv X Y).symm α = CategoryTheory.CostructuredArrow.homMk α.val α.property := rfl
 
 end CostructuredArrow
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
 
@@ -143,7 +146,7 @@ functors `u_p, u^p, {}_pu` form an adjoint triple. -/
   sga "4 V 7.1.0" "more general"]
 noncomputable def lanRanAdjunctionTriple [HasLimitsOfSize.{v₁, max u₁ v₂} A]
     [HasColimitsOfSize.{v₁, max u₁ v₂} A] :
-    Adjunction.Triple u.op.lan ((whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op) u.op.ran :=
+    Adjunction.Triple u.op.lan ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op) u.op.ran :=
   ⟨u.op.lanAdjunction A, u.op.ranAdjunction A⟩
 
 variable [HasLimitsOfSize.{v₁, max u₁ v₂} A]
@@ -165,7 +168,7 @@ the counit of `u^p ⊣ {}_pu`. -/
 limit"]
 lemma ranObjIsoLimitCostructuredArrow_hom_π (F : Cᵒᵖ ⥤ A) (V : D)
     (X : CostructuredArrow u V) :
-    (u.ranObjIsoLimitCostructuredArrow F V).hom ≫ limit.π _ (op X) =
+    ((Functor.ranObjIsoLimitCostructuredArrow u F V)).hom ≫ limit.π _ (op X) =
       (u.op.ran.obj F).map X.hom.op ≫ (u.op.ranCounit.app F).app (op X.left) := by
   rw [ranObjIsoLimitCostructuredArrow, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   refine (congrArg _ ((HasLimit.isoOfEquivalence_inv_π _ _ _).trans (Category.comp_id _))).trans ?_
@@ -187,7 +190,7 @@ noncomputable def ranObjEquivCompatibleFamilies :
     (u.op.ran.obj F).obj (op V) ≃
       { s : ∀ X : CostructuredArrow u V, F.obj (op X.left) //
         ∀ ⦃X Y : CostructuredArrow u V⦄ (β : X ⟶ Y), F.map β.left.op (s Y) = s X } :=
-  (u.ranObjIsoLimitCostructuredArrow F V).toEquiv.trans <|
+  ((Functor.ranObjIsoLimitCostructuredArrow u F V)).toEquiv.trans <|
     (Types.limitEquivSections _).trans
       { toFun x := ⟨fun X ↦ x.val (op X), fun _ _ β ↦ x.property β.op⟩
         invFun s := ⟨fun X ↦ s.val X.unop, fun {_ _} β ↦ s.property β.unop⟩
@@ -199,9 +202,9 @@ noncomputable def ranObjEquivCompatibleFamilies :
 @[stacks 00XF "the correspondence is given by `s ↦ s_{(U, ψ)} = c(ψ)(s)`"]
 lemma ranObjEquivCompatibleFamilies_apply (s : (u.op.ran.obj F).obj (op V))
     (X : CostructuredArrow u V) :
-    (u.ranObjEquivCompatibleFamilies F V s).val X =
+    ((Functor.ranObjEquivCompatibleFamilies u F V s)).val X =
       limit.π ((CostructuredArrow.proj u V).op ⋙ F) (op X)
-        ((u.ranObjIsoLimitCostructuredArrow F V).hom s) :=
+        (((Functor.ranObjIsoLimitCostructuredArrow u F V)).hom s) :=
   rfl
 
 /-- The component `s_{(U, ψ)}` of `s ∈ {}_pu F (V)` is the image of `s` under the restriction
@@ -209,18 +212,18 @@ along `ψ : u U ⟶ V` followed by the canonical map `{}_pu F (u U) ⟶ F(U)`. -
 @[simp]
 lemma ranObjEquivCompatibleFamilies_apply_eq (s : (u.op.ran.obj F).obj (op V))
     (X : CostructuredArrow u V) :
-    (u.ranObjEquivCompatibleFamilies F V s).val X =
+    ((Functor.ranObjEquivCompatibleFamilies u F V s)).val X =
       (u.op.ranCounit.app F).app (op X.left) ((u.op.ran.obj F).map X.hom.op s) := by
   rw [ranObjEquivCompatibleFamilies_apply]
-  exact ConcreteCategory.congr_hom (u.ranObjIsoLimitCostructuredArrow_hom_π F V X) s
+  exact ConcreteCategory.congr_hom ((Functor.ranObjIsoLimitCostructuredArrow_hom_π u F V X)) s
 
 /-- The restriction mapping `{}_pu F (V) ⟶ {}_pu F (V')` along `g : V' ⟶ V` sends a collection
 `s` to the collection `(U, ψ') ↦ s_{(U, g ∘ ψ')}`. -/
 @[stacks 00XF "the restriction mappings `{}_pu F (V) ⟶ {}_pu F (V')` along `V' ⟶ V`"]
 lemma ranObjEquivCompatibleFamilies_map {V' : D} (g : V' ⟶ V) (s : (u.op.ran.obj F).obj (op V))
     (X : CostructuredArrow u V') :
-    (u.ranObjEquivCompatibleFamilies F V' ((u.op.ran.obj F).map g.op s)).val X =
-      (u.ranObjEquivCompatibleFamilies F V s).val ((CostructuredArrow.map g).obj X) := by
+    ((Functor.ranObjEquivCompatibleFamilies u F V' ((u.op.ran.obj F).map g.op s))).val X =
+      ((Functor.ranObjEquivCompatibleFamilies u F V s)).val ((CostructuredArrow.map g).obj X) := by
   simp only [ranObjEquivCompatibleFamilies_apply_eq, CostructuredArrow.map_obj_left,
     CostructuredArrow.map_obj_hom, op_comp, Functor.map_comp_apply]
 
@@ -229,8 +232,8 @@ lemma ranObjEquivCompatibleFamilies_map {V' : D} (g : V' ⟶ V) (s : (u.op.ran.o
 @[stacks 00XF "a map of presheaves `F ⟶ F'` gives the map `{}_pu F ⟶ {}_pu F'` componentwise"]
 lemma ranObjEquivCompatibleFamilies_ran_map {F' : Cᵒᵖ ⥤ Type w} (φ : F ⟶ F')
     (s : (u.op.ran.obj F).obj (op V)) (X : CostructuredArrow u V) :
-    (u.ranObjEquivCompatibleFamilies F' V ((u.op.ran.map φ).app (op V) s)).val X =
-      φ.app (op X.left) ((u.ranObjEquivCompatibleFamilies F V s).val X) := by
+    ((Functor.ranObjEquivCompatibleFamilies u F' V ((u.op.ran.map φ).app (op V) s))).val X =
+      φ.app (op X.left) (((Functor.ranObjEquivCompatibleFamilies u F V s)).val X) := by
   simp only [ranObjEquivCompatibleFamilies_apply_eq]
   rw [← NatTrans.naturality_apply]
   exact ConcreteCategory.congr_hom (congr_app (u.op.ranCounit.naturality φ) (op X.left)) _
@@ -240,3 +243,4 @@ end Types
 end Functor
 
 end CategoryTheory
+end Stacks

@@ -56,17 +56,19 @@ which make that identification once, for a variable module.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The chart of `yoneda.obj T` cut out by the top open of the scheme underlying `T`, read through
 the identification of the two small étale sites.  The global sections of the reading of a module
@@ -436,19 +438,19 @@ theorem selfOpensStructureMap_top_apply (T : BigFppfOver B S hS)
     (show (representedStructureRingSheaf B S hS T).obj.obj (op (readingTopChart T)) from
       ((BigFppfOver.toScheme B S hS).map (readingTopChartMap T)).appTop c) := by
   have h1 : (representedSmallEtaleEquivalence B S hS T).counit.app
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⊤) = 𝟙 _ :=
-    @Subsingleton.elim _ (_root_.AlgebraicGeometry.SmallEtale.subsingleton_hom_opensToSmallEtale
+    @Subsingleton.elim _ (AlgebraicGeometry.SmallEtale.subsingleton_hom_opensToSmallEtale
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property _ ⊤)
       _ _
   change (representedSchemeStructureSheaf B S hS T).obj.map
       ((representedSmallEtaleEquivalence B S hS T).counit.app
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⊤)).op
-      ((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso ⊤).inv c) = _
+      ((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso ⊤).inv c) = _
   have h2 : (representedSchemeStructureSheaf B S hS T).obj.map
       ((representedSmallEtaleEquivalence B S hS T).counit.app
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⊤)).op = 𝟙 _ :=
     (congrArg (fun k => (representedSchemeStructureSheaf B S hS T).obj.map
           (Quiver.Hom.op k)) h1).trans
@@ -456,10 +458,10 @@ theorem selfOpensStructureMap_top_apply (T : BigFppfOver B S hS)
         ((representedSchemeStructureSheaf B S hS T).obj.map_id _))
   refine (congrArg (fun k => RingCat.Hom.hom k
     (ConcreteCategory.hom ((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-      (Scheme.Opens.topIso ⊤).inv) c)) h2).trans ?_
-  change (Scheme.Opens.topIso ⊤).inv c =
+      (AlgebraicGeometry.Scheme.Opens.topIso ⊤).inv) c)) h2).trans ?_
+  change (AlgebraicGeometry.Scheme.Opens.topIso ⊤).inv c =
     ((BigFppfOver.toScheme B S hS).map (readingTopChartMap T)).appTop c
-  rw [toScheme_map_readingTopChartMap, Scheme.Opens.ι_appTop]
+  rw [toScheme_map_readingTopChartMap, AlgebraicGeometry.Scheme.Opens.ι_appTop]
   exact congrArg (fun k => ((BigFppfOver.toScheme B S hS).obj T).presheaf.map k c)
     (Subsingleton.elim _ _)
 
@@ -511,3 +513,4 @@ theorem chartSectionsReadingEquiv_smul (N : Modules.{u, u} B S hS Y.obj Y.proper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

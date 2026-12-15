@@ -83,9 +83,10 @@ the chain from `DifferentialGraded.Bimodule.TensorDGFunctorData` and is not deci
   [Tag 09LM](https://stacks.math.columbia.edu/tag/09LM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -268,7 +269,7 @@ def ordinaryTensorNatTrans {N N' : Bimodule A B} (f : N ⟶ N') :
 
 /-- The component of `1 ⊗ f` with localized target is the image under the localization of its
 component on the homotopy categories. -/
-theorem ordinaryTensorNatTrans_app {N N' : Bimodule A B} (f : N ⟶ N') (X : HomotopyCategory A) :
+theorem ordinaryTensorNatTrans_app {N N' : Bimodule A B} (f : N ⟶ N') (X : Stacks.DifferentialGradedModule.HomotopyCategory A) :
     (ordinaryTensorNatTrans f).app X =
       (quasiIsomorphisms' B).Q.map ((tensorHomotopyNatTrans f).app X) := rfl
 
@@ -317,7 +318,7 @@ theorem derivedTensorNatTrans_counit {N N' : Bimodule A B} (f : N ⟶ N') :
 /-- The component of `1 ⊗ f` at the image of an object of `K(A, d)`, modulo the two comparisons
 of Tag 09LS: it is ordinary tensoring with `f`. -/
 theorem derivedTensorNatTrans_app_comp_counit {N N' : Bimodule A B} (f : N ⟶ N')
-    (X : HomotopyCategory A) :
+    (X : Stacks.DifferentialGradedModule.HomotopyCategory A) :
     (derivedTensorNatTrans f).app ((quasiIsomorphisms' A).Q.obj X) ≫
         (derivedTensorFunctorCounit N').app X =
       (derivedTensorFunctorCounit N).app X ≫ (ordinaryTensorNatTrans f).app X :=
@@ -367,7 +368,7 @@ theorem isIso_derivedTensorNatTrans_of_propertyP {N N' : Bimodule A B} (f : N �
     IsIso (derivedTensorNatTrans f) := by
   have : ∀ M : Bimodule A B, (tensorFunctorToDerivedCategory M).HasPointwiseLeftDerivedFunctor
       (quasiIsomorphisms' A) := fun M =>
-    Functor.hasPointwiseLeftDerivedFunctor_of_resolutions (quasiIsomorphisms' A)
+    CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_resolutions (quasiIsomorphisms' A)
       (tensorFunctorToDerivedCategory M) (exists_resolution_map_bijective A)
   have := Localization.essSurj (quasiIsomorphisms' A).Q (quasiIsomorphisms' A)
   have happ : ∀ Y : derivedCategory' A, IsIso ((derivedTensorNatTrans f).app Y) := by
@@ -377,9 +378,9 @@ theorem isIso_derivedTensorNatTrans_of_propertyP {N N' : Bimodule A B} (f : N �
     have hb := bijective_q_map_of_leftOrthogonal (leftOrthogonal_acyclic_of_propertyP F)
     have hc : ∀ M : Bimodule A B,
         IsIso ((derivedTensorFunctorCounit M).app ((toHomotopyCategory A).obj P)) := fun M =>
-      (Functor.RightExtension.mk _ (derivedTensorFunctorCounit M)).isIso_hom_app_of_bijective
+      (CategoryTheory.Functor.RightExtension.isIso_hom_app_of_bijective (Functor.RightExtension.mk _ (derivedTensorFunctorCounit M))
         (Functor.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor
-          (derivedTensorFunctor M) (derivedTensorFunctorCounit M) (quasiIsomorphisms' A) _) hb
+          (derivedTensorFunctor M) (derivedTensorFunctorCounit M) (quasiIsomorphisms' A) _) hb)
     have h3 : IsIso ((ordinaryTensorNatTrans f).app ((toHomotopyCategory A).obj P)) := h P ⟨F⟩
     have hcomp : IsIso ((derivedTensorNatTrans f).app
         ((quasiIsomorphisms' A).Q.obj ((toHomotopyCategory A).obj P)) ≫
@@ -405,3 +406,4 @@ theorem isIso_derivedTensorNatTrans_of_propertyP {N N' : Bimodule A B} (f : N �
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

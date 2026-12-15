@@ -69,13 +69,15 @@ proper pushforward `p_*α` on `Y`, which is how Stacks 0ESG defines it before pa
 * [Stacks Project, Tag 0EMX](https://stacks.math.columbia.edu/tag/0EMX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -119,7 +121,7 @@ theorem cycleResidueDegree_eq_finrank_globalFunctions
     {p : X ⟶ Y} (hbase : p ≫ sY = sX)
     (hpt : Subsingleton (points D.site D.base D.base_mem Y))
     (hYred : HasEtaleLocalProperty D.site D.base D.base_mem Y
-      (fun T : Scheme.{u} => IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hδ : ∀ y : points D.site D.base D.base_mem Y, D.deltaValue sY y = 0)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
     (hZdim : deltaDimension D sX Z = 0) :
@@ -194,7 +196,7 @@ theorem cycleDegree_eq_finsum_finrank (sX : X ⟶ D.space) (hX : D.IsGood sX) (s
     (hp : IsProper D.site D.base D.base_mem p)
     (hpt : Subsingleton (points D.site D.base D.base_mem Y))
     (hYred : HasEtaleLocalProperty D.site D.base D.base_mem Y
-      (fun T : Scheme.{u} => IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hδ : ∀ y : points D.site D.base D.base_mem Y, D.deltaValue sY y = 0)
     (W : IntegralClosedSubspace D.site D.base D.base_mem Y) (α : CycleGroup D sX 0) :
     cycleDegree D sX hX sY hY hbase hp W α =
@@ -228,7 +230,7 @@ theorem cycleDegree_eq_sum_finrank (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY :
     (hp : IsProper D.site D.base D.base_mem p)
     (hpt : Subsingleton (points D.site D.base D.base_mem Y))
     (hYred : HasEtaleLocalProperty D.site D.base D.base_mem Y
-      (fun T : Scheme.{u} => IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hδ : ∀ y : points D.site D.base D.base_mem Y, D.deltaValue sY y = 0)
     (W : IntegralClosedSubspace D.site D.base D.base_mem Y) (α : CycleGroup D sX 0)
     {J : Type v} [Fintype J] (Z : J → IntegralClosedSubspace D.site D.base D.base_mem X)
@@ -254,3 +256,4 @@ theorem cycleDegree_eq_sum_finrank (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,12 +25,12 @@ cohomology sheaves are coherent by [Stacks, Tag 0B6U].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StacksDraft.TorAmplitude
+open _root_.Stacks.StacksDraft.TorAmplitude
 
 universe u
 
@@ -48,7 +48,7 @@ section Flat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **The derived stalk of `f^!𝒪_Y` is flat in degree zero over the base.** For `f` flat and
@@ -76,7 +76,7 @@ theorem hasTorAmplitudeCanonical_stalk_relativeDualizingComplexObj [Flat f.left]
       f.left ⟨V, hV⟩ ⟨U, hU⟩ hUV w hw).symm.trans_le
         ((topologicalKrullDimAt_le_topologicalKrullDim _).trans
           (topologicalKrullDim_fiber_le_zero_of_locallyQuasiFinite _ _))
-  exact BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso (Iso.refl _) _ _
+  exact AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso (Iso.refl _) _ _
     ((hasTorAmplitudeIn_canonicalCertified_iff _ _ _ _).1
       (Dualizing.upperShriekFunctor_hasTorAmplitude_of_relativeDimension_le p 0 hdim))
 
@@ -95,7 +95,7 @@ theorem flat_modulesStalk_of_hasTorAmplitudeCanonical {X Y : Scheme.{u}} (f : X 
   let F := Stacks.Duality.modulesStalkFunctor x
   let G := ModuleCat.restrictScalars.{u} (f.stalkMap x).hom
   refine ((hasTorDimensionLECanonical_iff_hasFlatRepresentative _ _ 0).2).1 ?_
-  refine BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ 0 0 ht
+  refine AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ 0 0 ht
   exact G.mapDerivedCategory.mapIso (F.mapDerivedCategory.mapIso e ≪≫
       (F.mapDerivedCategorySingleFunctor 0).app ω) ≪≫
     (G.mapDerivedCategorySingleFunctor 0).app (F.obj ω)
@@ -107,7 +107,7 @@ theorem isFlatOverAt_of_flat_modulesStalk {X Y : Scheme.{u}} (f : X ⟶ Y) (F : 
     (hF : Module.Flat (Y.presheaf.stalk (f.base x))
       ((ModuleCat.restrictScalars (f.stalkMap x).hom).obj
         ((Stacks.Duality.modulesStalkFunctor x).obj F))) :
-    IsFlatOverAt f.toLRSHom.toShHom F x := by
+    AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x := by
   let : Module (Y.presheaf.stalk (f x)) (F.presheaf.stalk x) :=
     Module.compHom _ (f.stalkMap x).hom
   let e : F.presheaf.stalk x ≃ₗ[Y.presheaf.stalk (f x)]
@@ -128,7 +128,7 @@ end Flat
 
 section QuasiFinite
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **Stacks Project, Tag 0BV7 (Lemma 48.21.6).** In Situation 48.16.1 let `f : X ⟶ Y` be a
@@ -139,8 +139,8 @@ The fibres are discrete, so by [Stacks, Tag 0BV6] `f^!𝒪_Y` is concentrated in
 has Tor amplitude `[0, 0]` over `Y`; its cohomology sheaves are coherent by the chart models. -/
 @[stacks 0BV7]
 theorem exists_isCoherent_isFlatOver_iso_single [Flat f.left] [LocallyQuasiFinite f.left] :
-    ∃ ω : X.left.Modules, _root_.SheafOfModules.IsCoherent ω ∧
-      IsFlatOver f.left.toLRSHom.toShHom ω ∧
+    ∃ ω : X.left.Modules, Root.SheafOfModules.IsCoherent ω ∧
+      AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom ω ∧
       Nonempty (relativeDualizingComplexObj f j ≅
         (DerivedCategory.singleFunctor X.left.Modules 0).obj ω) := by
   have := locallyOfFinitePresentation_left f

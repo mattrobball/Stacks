@@ -50,15 +50,17 @@ covering the final object have a global property (Stacks 03DN).  The two directi
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallFlatSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-! ### Coverings of the final object -/
 
@@ -131,8 +133,8 @@ theorem isLocallyGeneratedByOnSite_lowerShriek_iff
   (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_iff_exists_cover_generators
       (ringedSite B S hS κ) 𝓝 r).trans <|
     (exists_cover_iff_lowerShriek B S hS κ
-      (fun _ M ↦ M.IsGeneratedByGlobalSectionsOfCard r)
-      (fun _ M ↦ M.IsGeneratedByGlobalSectionsOfCard r)
+      (fun _ M ↦ (Stacks.SheafOfModules.IsGeneratedByGlobalSectionsOfCard M r))
+      (fun _ M ↦ (Stacks.SheafOfModules.IsGeneratedByGlobalSectionsOfCard M r))
       (fun V M ↦ Stacks.Sheaves.GlobalTypeComparison.isGeneratedByGlobalSectionsOfCard_iff
         (overLowerShriek B S hS κ V) (overLowerShriekUnitIso B S hS κ V) M r)
       (fun _ _ _ e h ↦ Stacks.SheafOfModules.Intrinsic.isGeneratedByGlobalSectionsOfCard_of_iso
@@ -266,25 +268,26 @@ localized sites being essentially small, and presentations travel across the loc
 shriek in both directions. -/
 theorem isQuasicoherentOnSite_lowerShriek_iff
     (𝓝 : SheafOfModules.{u} (ringStructureSheaf B S hS κ)) :
-    𝓝.IsQuasicoherentOnSite ↔ ((lowerShriek B S hS κ).obj 𝓝).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓝) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite ((lowerShriek B S hS κ).obj 𝓝)) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation 𝓝).trans <|
     (exists_cover_iff_lowerShriek B S hS κ
-      (fun _ M ↦ M.HasGlobalPresentation)
-      (fun _ M ↦ M.HasGlobalPresentation)
+      (fun _ M ↦ (Stacks.SheafOfModules.HasGlobalPresentation M))
+      (fun _ M ↦ (Stacks.SheafOfModules.HasGlobalPresentation M))
       (fun V _ ↦ ⟨fun h ↦
-          ((Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some.map
+          (Stacks.SheafOfModules.Presentation.hasGlobalPresentation ((Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some.map
             (overLowerShriek B S hS κ V) (overLowerShriekUnitIso B S hS κ V).symm
-            ).hasGlobalPresentation,
-        fun h ↦ (Stacks.SheafOfModules.presentationOfMap (overLowerShriek B S hS κ V)
+            )),
+        fun h ↦ (Stacks.SheafOfModules.Presentation.hasGlobalPresentation (Stacks.SheafOfModules.presentationOfMap (overLowerShriek B S hS κ V)
             (overLowerShriekUnitIso B S hS κ V).symm
             (Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some
-            ).hasGlobalPresentation⟩)
+            ))⟩)
       (fun _ _ _ e h ↦
-        ((Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some.ofIsIso
-          e.hom).hasGlobalPresentation)
+        (Stacks.SheafOfModules.Presentation.hasGlobalPresentation ((Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some.ofIsIso
+          e.hom)))
       (fun f M h ↦ Stacks.SheafOfModules.hasGlobalPresentation_overMap M f h) 𝓝).trans <|
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation _).symm
 
 end AlgebraicGeometry.SmallFlatSite
 
 end
+end Stacks

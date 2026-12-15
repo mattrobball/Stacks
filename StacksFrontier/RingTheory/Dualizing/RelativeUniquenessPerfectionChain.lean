@@ -43,9 +43,10 @@ the two tensor units, are identified.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -148,3 +149,4 @@ theorem exists_iso_single_of_maximalFibre_finrank
 end Dualizing
 
 end
+end Stacks

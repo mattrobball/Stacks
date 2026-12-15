@@ -75,17 +75,19 @@ equivalence of (1) with (2), and by the implication (2) ⟹ (3), which feeds it 
 * [Stacks Project, Tag 03E4](https://stacks.math.columbia.edu/tag/03E4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hI : IsCartesianOnAffineCharts I.toSheafOfModules)
@@ -142,7 +144,7 @@ theorem isQuasiCompactSpace_of_hasFiniteTypeQuasicoherentIdealZeroLocus
   have hA : Function.Surjective (pointsMap B S hS
       (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj A)) A.obj.hom) :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property W p).1 hpsurj
-  have _ : IsAffine (chartScheme A) := hWaff
+  have _ : AlgebraicGeometry.IsAffine (chartScheme A) := hWaff
   have hcompact : IsCompact
       (((idealSheafDataOfChart B S hS X J hJcart A).support.compl : (chartScheme A).Opens) :
         Set (chartScheme A)) :=
@@ -158,3 +160,4 @@ theorem isQuasiCompactSpace_of_hasFiniteTypeQuasicoherentIdealZeroLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,11 +28,13 @@ naturality of the sheafification unit at the components of the comparison `eFG`,
 the `eFG.hom`/`eFG.inv` pair of the statement cancels.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u
 
@@ -59,19 +61,19 @@ theorem pushforwardContinuousSheafificationCompatibility_comp' (P : C₃ᵒᵖ �
         (F.pushforwardContinuousSheafificationCompatibility A J₁ J₂).hom.app (G.op ⋙ P) ≫
           (F.sheafPushforwardContinuous A J₁ J₂).map
               ((G.pushforwardContinuousSheafificationCompatibility A J₂ J₃).hom.app P) ≫
-            (sheafPushforwardContinuousComp' eFG A J₁ J₂ J₃).hom.app
+            (Functor.sheafPushforwardContinuousComp' eFG A J₁ J₂ J₃).hom.app
               ((presheafToSheaf J₃ A).obj P) := by
   let : (F ⋙ G).IsContinuous J₁ J₃ := Functor.isContinuous_comp F G J₁ J₂ J₃
   refine Sheaf.hom_ext (sheafify_hom_ext J₁ _ _
     ((FG.sheafPushforwardContinuous A J₁ J₃).obj ((presheafToSheaf J₃ A).obj P)).property ?_)
   refine Eq.trans (FG.toSheafify_pullbackSheafificationCompatibility A J₁ J₃ P) ?_
   simp only [ObjectProperty.FullSubcategory.comp_hom,
-    pushforwardContinuousSheafificationCompatibility_hom_app_hom]
+    Functor.pushforwardContinuousSheafificationCompatibility_hom_app_hom]
   rw [← toSheafify_naturality_assoc]
   refine Eq.trans ?_ (whisker_eq _
     (toSheafify_sheafifyLift_assoc J₁
       (Functor.whiskerLeft F.op (toSheafify J₂ (G.op ⋙ P))) _ _)).symm
-  have hcomp : ((sheafPushforwardContinuousComp' eFG A J₁ J₂ J₃).hom.app
+  have hcomp : ((Functor.sheafPushforwardContinuousComp' eFG A J₁ J₂ J₃).hom.app
         ((presheafToSheaf J₃ A).obj P)).hom =
       Functor.whiskerRight (NatTrans.op eFG.inv) (sheafify J₃ P) :=
     (Category.id_comp (((Functor.sheafPushforwardContinuousNatTrans eFG.inv A J₁ J₃).app
@@ -119,3 +121,4 @@ theorem pushforwardContinuousSheafificationCompatibility_comp' (P : C₃ᵒᵖ �
 end CategoryTheory.Functor
 
 end
+end Stacks

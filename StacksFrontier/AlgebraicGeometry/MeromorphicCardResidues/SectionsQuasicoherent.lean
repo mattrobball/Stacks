@@ -93,7 +93,7 @@ rings is quasi-coherent over that sheaf of rings.
 
 `hext` is a hypothesis the tag does not carry, so this is not a covering set for the tag. -/
 theorem isQuasicoherent_meromorphicSections_of_noEmbeddedPoints [IsLocallyNoetherian X]
-    (hX : _root_.AlgebraicGeometry.HasNoEmbeddedPoints X) (F : X.Modules)
+    (hX : HasNoEmbeddedPoints X) (F : X.Modules)
     (hext : (meromorphicSectionSheaf X.sheaf F).IsQuasicoherent) :
     (meromorphicSections X F).IsQuasicoherent :=
   (isQuasicoherent_meromorphicSections_iff X
@@ -107,7 +107,7 @@ of total quotient rings is quasi-coherent over that sheaf of rings.
 
 `hext` is a hypothesis the tag does not carry, so this is not a covering set for the tag. -/
 @[ega "II 6.4.10" "partial"]
-theorem isQuasicoherent_meromorphicSections_of_isReduced [IsReduced X]
+theorem isQuasicoherent_meromorphicSections_of_isReduced [AlgebraicGeometry.IsReduced X]
     (hfinite : GenericPointProduct.FiniteComponentsOnCompactOpens X) (F : X.Modules)
     (hext : (meromorphicSectionSheaf X.sheaf F).IsQuasicoherent) :
     (meromorphicSections X F).IsQuasicoherent :=

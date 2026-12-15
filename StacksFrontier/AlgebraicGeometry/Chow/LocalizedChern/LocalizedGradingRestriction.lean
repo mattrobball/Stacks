@@ -513,7 +513,7 @@ theorem localizedGradingRestriction_localizedGradingCutoffMul {p q r : ℕ} (hr 
 
 /-- **Restriction of classes supported on `Z` along an envelope is injective** (Stacks 0GUC): it
 is the restriction of Stacks 0F9Z along an envelope, read against an equal structure morphism. -/
-theorem supportedRestriction_injective_of_isEnvelope (hf : IsEnvelope f) {p : ℤ} :
+theorem supportedRestriction_injective_of_isEnvelope (hf : AlgebraicGeometry.IsEnvelope f) {p : ℤ} :
     Function.Injective (supportedRestriction C sZ sX i hi f (p := p)) := fun _ _ hab =>
   bivariantRestrictionAddHom_injective_of_isEnvelope' C _ sZ sX i hi f p
     (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) hf
@@ -522,7 +522,7 @@ theorem supportedRestriction_injective_of_isEnvelope (hf : IsEnvelope f) {p : �
 
 /-- **Restriction of the localized grading along an envelope is injective** (Stacks 0GUC): on
 each component it is the restriction of Stacks 0B7F, resp. of Stacks 0F9Z, along an envelope. -/
-theorem localizedGradingRestriction_injective_of_isEnvelope (hf : IsEnvelope f) {p : ℕ} :
+theorem localizedGradingRestriction_injective_of_isEnvelope (hf : AlgebraicGeometry.IsEnvelope f) {p : ℕ} :
     Function.Injective (localizedGradingRestriction C sZ sX i hi f (p := p)) := by
   intro a b hab
   refine Prod.ext (funext fun n => ?_) (funext fun n => ?_)

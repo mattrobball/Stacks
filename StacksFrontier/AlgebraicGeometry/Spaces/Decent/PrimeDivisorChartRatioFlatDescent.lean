@@ -27,27 +27,29 @@ hypothesis of Stacks 0EPX. Then the ratio `t / e`, read as a rational function o
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order
+open _root_.CategoryTheory Opposite _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] nonempty_top_chartScheme
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (hdec : IsDecentSpace B S hS X.obj)
     (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- A ring map `A → D` carrying nonzerodivisors to nonzerodivisors extends to a ring map from any
 fraction ring `K` of `A` to the fraction ring of `D`. -/
@@ -73,8 +75,8 @@ theorem ord_chartRatio_eq_zero_of_forall_isUnit_canonicalGenericRatio
     (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
     (V : SmallEtale B S hS X.obj)
     [AlgebraicGeometry.IsIntegral (chartScheme V)]
-    [IsLocallyNoetherian (chartScheme V)]
-    (hV : IsAffine (chartScheme V))
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -125,18 +127,18 @@ theorem ord_chartRatio_eq_zero_of_forall_isUnit_canonicalGenericRatio
     (K := (chartScheme V).functionField)
     ((Z.genericStalkBaseChangeSchemeMap B S hS hdec V ι).stalkMap q).hom
     fun _ hy ↦ mem_nonZeroDivisors_algebraMap_of_flat hy
-  have hQaff' : IsAffine (chartScheme Q) := hQaff
+  have hQaff' : AlgebraicGeometry.IsAffine (chartScheme Q) := hQaff
   let algOQ : Algebra ↥Γ(chartScheme Q, ⊤) ↥((chartScheme Q).presheaf.stalk q) :=
     TopCat.Presheaf.algebra_section_stalk (chartScheme Q).presheaf
       (⟨q, trivial⟩ : (⊤ : (chartScheme Q).Opens))
   have hlocQ : IsLocalization.AtPrime ↥((chartScheme Q).presheaf.stalk q)
-      ((isAffineOpen_top (chartScheme Q)).primeIdealOf
+      ((AlgebraicGeometry.isAffineOpen_top (chartScheme Q)).primeIdealOf
         (⟨q, trivial⟩ : (⊤ : (chartScheme Q).Opens))).asIdeal :=
-    (isAffineOpen_top (chartScheme Q)).isLocalization_stalk
+    (AlgebraicGeometry.isAffineOpen_top (chartScheme Q)).isLocalization_stalk
       (⟨q, trivial⟩ : (⊤ : (chartScheme Q).Opens))
   have hOQflat : Module.Flat ↥Γ(chartScheme Q, ⊤) ↥((chartScheme Q).presheaf.stalk q) :=
     IsLocalization.flat ↥((chartScheme Q).presheaf.stalk q)
-      ((isAffineOpen_top (chartScheme Q)).primeIdealOf
+      ((AlgebraicGeometry.isAffineOpen_top (chartScheme Q)).primeIdealOf
         (⟨q, trivial⟩ : (⊤ : (chartScheme Q).Opens))).asIdeal.primeCompl
   have hfracQ : IsFractionRing
       ↥((structurePresheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj).obj (op Q))
@@ -167,8 +169,9 @@ theorem ord_chartRatio_eq_zero_of_forall_isUnit_canonicalGenericRatio
   obtain ⟨a, ha, haeq⟩ := exists_isUnit_eq_algebraMap_of_isUnit_of_faithfullyFlat fV hfV
     (hw.map ((chartScheme Q).presheaf.germ ⊤ q trivial).hom) hc
   rw [← hqz, haeq]
-  exact Scheme.ord_algebraMap_eq_zero_of_isUnit ha
+  exact AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_of_isUnit ha
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

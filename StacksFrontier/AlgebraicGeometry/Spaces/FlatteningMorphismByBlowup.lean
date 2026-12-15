@@ -64,15 +64,17 @@ by the defining ideal sheaf of a closed subspace.
 * [Stacks Project, Tag 0873](https://stacks.math.columbia.edu/tag/0873)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -103,11 +105,11 @@ theorem nonempty_modulePullback_restrictOverι_pushforwardStructureSheaf_iso
       (subspaceInclusion B S hS Y W) (restrictOverι g U) :=
     IsPullback.of_map (ObjectProperty.ι _)
       (ObjectProperty.hom_ext _ (Subfunctor.fromPreimage_ι W.val (restrictOverι g U).hom))
-      (Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val)
+      (CategoryTheory.Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val)
   have h1 := isIso_moduleBaseChangeMap_app_of_isAffineHom sq
     (isAffineHom_of_isClosedImmersion B S hS _ W.property.2)
     (SheafOfModules.unit (structureRingSheaf B S hS ⟨W.val.toFunctor, W.property.1⟩))
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   let e₁ := @asIso _ _ _ _ _ h1
   let e₂ := (modulePushforward B S hS (subspaceInclusion B S hS (restrictOver g U) W')).mapIso
     (modulePullbackUnitIso B S hS gW)
@@ -136,7 +138,7 @@ transform of `i_*𝒪_W` is `k_*𝒪_{W'}` for the closed immersion `k : W' ⟶ 
 transform `W'` of `W`; and flatness and finite presentation of `k_*𝒪_{W'}` are flatness and local
 finite presentation of `W' ⟶ A'`. -/
 theorem exists_isBlowupAlong_isFlat_strictTransformSpaceToBlowUp_of_closedSubspace
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h07VR : ∀ {X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X' ⟶ Y'),
       IsAlgebraicSpace B S hS X' → IsAlgebraicSpace B S hS Y' → IsFinite B S hS g →
       IsQuasiCompactSpace B S hS Y' →
@@ -164,9 +166,9 @@ theorem exists_isBlowupAlong_isFlat_strictTransformSpaceToBlowUp_of_closedSubspa
   have hYqc : IsQuasiCompactSpace B S hS Y.obj :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS A.property hAqc hg.2.1
   -- the module `F = i_*𝒪_W` on `Y`
-  have hFqc : (pushforwardStructureSheaf B S hS Y W).IsQuasicoherentOnSite :=
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureSheaf B S hS Y W)) :=
     isQuasicoherentOnSite_pushforwardStructureSheaf B S hS Y W
-  have hFft : (pushforwardStructureSheaf B S hS Y W).IsFiniteTypeOnSite := by
+  have hFft : (SheafOfModules.IsFiniteTypeOnSite (pushforwardStructureSheaf B S hS Y W)) := by
     exact @isFiniteTypeOnSite_of_epi B S hS Y.obj Y.property _ _ (structureProjection B S hS Y W)
       (epi_structureProjection B S hS Y W) (isFiniteTypeOnSite_unit_structureRingSheaf B S hS Y)
   -- its restriction over `U` is `i_*𝒪_{W_U}`, of finite presentation and flat over `U`
@@ -183,8 +185,8 @@ theorem exists_isBlowupAlong_isFlat_strictTransformSpaceToBlowUp_of_closedSubspa
     ((isFinitePresentation_iff_isLocallyOfFinitePresentation B S hS
       (subspaceInclusion B S hS (restrictOver g U) WU) WU.property.2).2 hincl)
   rw [kernelIdealSheaf_eq_definingIdealSheaf] at hker
-  have hFUfp : ((modulePullback B S hS (restrictOverι g U)).obj
-      (pushforwardStructureSheaf B S hS Y W)).IsFinitePresentationOnSite :=
+  have hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι g U)).obj
+      (pushforwardStructureSheaf B S hS Y W))) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso eU.symm
       (isFinitePresentationOnSite_pushforwardStructureSheaf B S hS _ WU hker)
   have hFUflat : IsFlatOver B S hS (restrictOver g U).property (restrictOverHom g U).hom
@@ -200,7 +202,7 @@ theorem exists_isBlowupAlong_isFlat_strictTransformSpaceToBlowUp_of_closedSubspa
   obtain ⟨-, e, -⟩ := exists_modulePushforward_strictTransformSheaf_iso_unconditional B S hS
     (subspaceInclusion B S hS Y W) g b Z
     (SheafOfModules.unit (structureRingSheaf B S hS ⟨W.val.toFunctor, W.property.1⟩))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hb
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hb
     (isAffineHom_of_isClosedImmersion B S hS _ W.property.2)
   obtain ⟨e₀⟩ := nonempty_strictTransformSheaf_unit_iso (subspaceInclusion B S hS Y W ≫ g) b hb
   set i' := strictTransformPullbackMap B S hS (subspaceInclusion B S hS Y W) g b with hi'
@@ -258,7 +260,7 @@ strict transform of `X` is flat and of finite presentation over `A'`.
 
 See the module documentation for the argument. -/
 theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToBlowUp
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h07VR : ∀ {X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X' ⟶ Y'),
       IsAlgebraicSpace B S hS X' → IsAlgebraicSpace B S hS Y' → IsFinite B S hS g →
       IsQuasiCompactSpace B S hS Y' →
@@ -334,9 +336,9 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToB
       W.val.fromPreimage (restrictOverι g U).hom ≫ W.val.ι :=
     (Subfunctor.fromPreimage_ι W.val (restrictOverι g U).hom).symm
   have hu : u.hom ≫ f.hom = W.val.ι ≫ g.hom := congrArg (fun k => k.hom) hcomm
-  have hXU : IsAlgebraicSpace B S hS (pullback f.hom U.val.ι) :=
+  have hXU : IsAlgebraicSpace B S hS (Limits.pullback f.hom U.val.ι) :=
     isAlgebraicSpace_pullback B S hS f.hom U.val.ι X.property U.property.1 A.property
-  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ pullback f.hom U.val.ι :=
+  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ Limits.pullback f.hom U.val.ι :=
     pullback.lift (W.val.fromPreimage (restrictOverι g U).hom ≫ u.hom)
       ((W.val.preimage (restrictOverι g U).hom).ι ≫ (restrictOverHom g U).hom) (by
         rw [Category.assoc, hu, ← Category.assoc, ← hfst, Category.assoc, hsqg.w,
@@ -350,7 +352,7 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToB
     have houter : IsPullback (t ≫ pullback.snd f.hom U.val.ι)
         (W.val.fromPreimage (restrictOverι g U).hom) U.val.ι (u.hom ≫ f.hom) := by
       rw [ht_snd, hu]
-      exact (Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
+      exact (CategoryTheory.Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
         hsqg.flip
     exact IsPullback.of_right houter (pullback.lift_fst _ _ _)
       (IsPullback.of_hasPullback f.hom U.val.ι).flip
@@ -390,3 +392,4 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToB
 end AlgebraicGeometry.Space
 
 end
+end Stacks

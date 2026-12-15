@@ -89,11 +89,11 @@ generate the rest, and a homogeneous element of large enough degree has its homo
 coefficients deep enough in `𝒮₊` to annihilate every generator. -/
 theorem exists_forall_eq_zero_of_degreeSection_eq_zero [IsNoetherianRing S]
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤) :
-    ∃ n₀ : ℕ, ∀ q : ℕ, n₀ ≤ q → ∀ b : 𝒮 q, degreeSection 𝒮 q b = 0 → (b : S) = 0 := by
+    ∃ n₀ : ℕ, ∀ q : ℕ, n₀ ≤ q → ∀ b : 𝒮 q, ProjectiveSpectrum.Proj.degreeSection 𝒮 q b = 0 → (b : S) = 0 := by
   classical
   obtain ⟨r, x, d, hx, hx0, hspan⟩ := exists_homogeneous_generators 𝒮
   choose N hN using fun j : Fin r =>
-    exists_irrelevant_pow_le_annihilator_of_degreeSection_eq_zero 𝒮 hgen ⟨x j, hx j⟩ (hx0 j)
+    ProjectiveSpectrum.Proj.exists_irrelevant_pow_le_annihilator_of_degreeSection_eq_zero 𝒮 hgen ⟨x j, hx j⟩ (hx0 j)
   refine ⟨Finset.univ.sup fun j => d j + N j, fun q hq b hb => ?_⟩
   have hbound : ∀ j : Fin r, d j + N j ≤ q := fun j =>
     le_trans (Finset.le_sup (f := fun j => d j + N j) (Finset.mem_univ j)) hq
@@ -103,7 +103,7 @@ theorem exists_forall_eq_zero_of_degreeSection_eq_zero [IsNoetherianRing S]
   rw [ha]
   refine Finset.sum_eq_zero fun j _ => ?_
   have h1 : (a j : S) ∈ (HomogeneousIdeal.irrelevant 𝒮).toIdeal ^ (q - d j) :=
-    mem_irrelevant_pow_of_mem 𝒮 hgen _ (a j).property
+    ProjectiveSpectrum.Proj.mem_irrelevant_pow_of_mem 𝒮 hgen _ (a j).property
   have h2 : (a j : S) ∈ (HomogeneousIdeal.irrelevant 𝒮).toIdeal ^ N j :=
     Ideal.pow_le_pow_right (by have := hbound j; omega) h1
   simpa [smul_eq_mul] using

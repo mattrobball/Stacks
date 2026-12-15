@@ -39,7 +39,7 @@ The hypothesis `h` is the algebraicity of `Curves` (Stacks 0D5A), and `hU` is th
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation.Examples
+open CategoryTheory _root_.Stacks.Deformation.Examples
 
 universe w u
 
@@ -65,8 +65,8 @@ end Stacks.Curves
 
 namespace AlgebraicGeometry.curvesSmall
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-  (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
+  (h : Stacks.AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B Stacks.AlgebraicGeometry.integerBase hZ (Stacks.AlgebraicGeometry.curvesFiberedCategory B hZ).val)
 
 /-- **At a stable curve over an algebraically closed field, `Aut(X)` is unramified.** Let
 `Curves` be algebraic (`h`, Stacks 0D5A), `k` algebraically closed and `X` proper over `k` of
@@ -74,18 +74,18 @@ dimension at most one, at-worst-nodal of dimension one, with `k = H⁰(X, 𝒪_X
 two and without rational tails or bridges. Then the automorphism group algebraic space of the
 point `Spec k → Curves` classifying `X` is unramified (Stacks 0BY5, 0E69, 0E6G). -/
 theorem
-    isUnramifiedAutomorphismGroupSpace_curveFieldPoint_of_hasGenusTwoNoRationalTailNoRationalBridge
+    _root_.Stacks.AlgebraicGeometry.curvesSmall.isUnramifiedAutomorphismGroupSpace_curveFieldPoint_of_hasGenusTwoNoRationalTailNoRationalBridge
     {k : Type u} [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
     (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (hnodal : letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left)
     (hdim1 : topologicalKrullDim X.left = 1)
     (hH0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop))
-    (hstab : HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
-    Stack.IsUnramifiedAutomorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h)
-      (curveFieldPoint X hk hdim h) :=
-  isUnramifiedAutomorphismGroupSpace_curveFieldPoint_of_stable h
-    isSeparated_relocalizeToYoneda_isomSpace
+    (hstab : Stacks.AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
+    Stacks.AlgebraicGeometry.Stack.IsUnramifiedAutomorphismGroupSpace B Stacks.AlgebraicGeometry.integerBase hZ (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h)
+      (Stacks.AlgebraicGeometry.curvesSmall.curveFieldPoint X hk hdim h) :=
+  Stacks.AlgebraicGeometry.curvesSmall.isUnramifiedAutomorphismGroupSpace_curveFieldPoint_of_stable h
+    Stacks.AlgebraicGeometry.curvesSmall.isSeparated_relocalizeToYoneda_isomSpace
     Stacks.Curves.subsingleton_sheafDerivation_of_hasAtWorstNodalSingularities X hk hdim hnodal
     hdim1 hH0 hstab
 
@@ -95,31 +95,31 @@ be algebraic (`h`, Stacks 0D5A), let `𝒲 = Curves^{DM}` be a largest DM open s
 point `Spec k → Curves` of a proper scheme `X` over an algebraically closed field `k` lies in `𝒰`
 only if `X` satisfies condition (b) of Stacks 0E76 (2) (`hU`). Then `𝓜̄` and `𝓜̄_g` are open
 substacks of `Curves^{DM}`, are DM (Stacks 050D) and are Deligne–Mumford stacks (Stacks 03YO). -/
-theorem le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stableFieldPoints
-    (W : Stack.OpenSubstack (curvesAlgebraicStack B hZ h))
-    (hW : ∀ V : Stack.OpenSubstack (curvesAlgebraicStack B hZ h),
-      Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+theorem _root_.Stacks.AlgebraicGeometry.curvesSmall.le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stableFieldPoints
+    (W : Stacks.AlgebraicGeometry.Stack.OpenSubstack (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h))
+    (hW : ∀ V : Stacks.AlgebraicGeometry.Stack.OpenSubstack (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h),
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
           V.toAlgebraicStack →
         V.property ≤ W.property)
-    (U V : Stack.OpenSubstack (curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
+    (U V : Stacks.AlgebraicGeometry.Stack.OpenSubstack (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
     (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
       (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
-      U.property (curveFieldPoint X hk hdim h).obj →
+      U.property (Stacks.AlgebraicGeometry.curvesSmall.curveFieldPoint X hk hdim h).obj →
         (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
           Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
         topologicalKrullDim X.left = 1 ∧
         IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
-        HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
+        Stacks.AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
     (U.property ≤ W.property ∧
-      Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
         U.toAlgebraicStack ∧
-      Stack.IsDeligneMumfordStack.{u, w} B integerBase hZ U.toAlgebraicStack.val.val) ∧
+      Stacks.AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B Stacks.AlgebraicGeometry.integerBase hZ U.toAlgebraicStack.val.val) ∧
     (V.property ≤ W.property ∧
-      Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
         V.toAlgebraicStack ∧
-      Stack.IsDeligneMumfordStack.{u, w} B integerBase hZ V.toAlgebraicStack.val.val) :=
-  le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stable h
-    isSeparated_relocalizeToYoneda_isomSpace
+      Stacks.AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B Stacks.AlgebraicGeometry.integerBase hZ V.toAlgebraicStack.val.val) :=
+  Stacks.AlgebraicGeometry.curvesSmall.le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stable h
+    Stacks.AlgebraicGeometry.curvesSmall.isSeparated_relocalizeToYoneda_isomSpace
     Stacks.Curves.subsingleton_sheafDerivation_of_hasAtWorstNodalSingularities W hW U V hVU hU
 
 /-- **Stacks 0E7A from the algebraicity of `Curves` and part (2) of Stacks 0E76, with
@@ -128,31 +128,31 @@ theorem le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stableFieldPoints
 an open substack `Curves^{DM}` of `Curves`, cutting out the Deligne–Mumford locus and DM
 (Stacks 0DSW (1)), such that `𝓜̄` and `𝓜̄_g` are open substacks of it, DM (Stacks 050D) and
 Deligne–Mumford stacks (Stacks 03YO). -/
-theorem exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stableFieldPoints
-    (U V : Stack.OpenSubstack (curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
+theorem _root_.Stacks.AlgebraicGeometry.curvesSmall.exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stableFieldPoints
+    (U V : Stacks.AlgebraicGeometry.Stack.OpenSubstack (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
     (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
       (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
-      U.property (curveFieldPoint X hk hdim h).obj →
+      U.property (Stacks.AlgebraicGeometry.curvesSmall.curveFieldPoint X hk hdim h).obj →
         (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
           Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
         topologicalKrullDim X.left = 1 ∧
         IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
-        HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
-    ∃ W : Stack.OpenSubstack (curvesAlgebraicStack B hZ h),
+        Stacks.AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
+    ∃ W : Stacks.AlgebraicGeometry.Stack.OpenSubstack (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h),
       W.property =
-        Stack.dmLocus B integerBase hZ B.contains_terminal (curvesAlgebraicStack B hZ h) ∧
-      Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+        Stacks.AlgebraicGeometry.Stack.dmLocus B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal (Stacks.AlgebraicGeometry.curvesAlgebraicStack B hZ h) ∧
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
         W.toAlgebraicStack ∧
       (U.property ≤ W.property ∧
-        Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
           U.toAlgebraicStack ∧
-        Stack.IsDeligneMumfordStack.{u, w} B integerBase hZ U.toAlgebraicStack.val.val) ∧
+        Stacks.AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B Stacks.AlgebraicGeometry.integerBase hZ U.toAlgebraicStack.val.val) ∧
       (V.property ≤ W.property ∧
-        Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyDM B Stacks.AlgebraicGeometry.integerBase hZ B.contains_terminal
           V.toAlgebraicStack ∧
-        Stack.IsDeligneMumfordStack.{u, w} B integerBase hZ V.toAlgebraicStack.val.val) :=
-  exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stable h
-    isSeparated_relocalizeToYoneda_isomSpace
+        Stacks.AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B Stacks.AlgebraicGeometry.integerBase hZ V.toAlgebraicStack.val.val) :=
+  Stacks.AlgebraicGeometry.curvesSmall.exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stable h
+    Stacks.AlgebraicGeometry.curvesSmall.isSeparated_relocalizeToYoneda_isomSpace
     Stacks.Curves.subsingleton_sheafDerivation_of_hasAtWorstNodalSingularities U V hVU hU
 
 end AlgebraicGeometry.curvesSmall

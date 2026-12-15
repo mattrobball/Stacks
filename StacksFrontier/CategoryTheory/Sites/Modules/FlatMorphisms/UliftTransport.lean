@@ -36,9 +36,10 @@ modules known to be objectwise flat.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w u v
 
@@ -77,7 +78,7 @@ abbrev IsFlatULift.{w', u', v'} {C : Type u'} [Category.{v'} C] {J : Grothendiec
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max w' u' v'}
         ((sheafULift.{w', u', v'} J).obj O))) : Prop := by
   letI : HasSheafify J AddCommGrpCat.{max w' u' v'} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max w' u' v', v', u'} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max w' u' v', v', u'} J
   letI : J.WEqualsLocallyBijective AddCommGrpCat.{max w' u' v'} :=
     wEqualsLocallyBijective_addCommGrpCat.{max w' u' v', u', v'} J
   exact IsFlat.{v', u', max w' u' v', max w' u' v'} M
@@ -100,7 +101,7 @@ theorem isFlatMapULift_of_isFlatULift_of_iso (f : O ⟶ O')
     (hM : IsFlatULift.{w, u, v} M) (e : M ≅ uliftRestrictedUnit.{w, u, v} f) :
     IsFlatMapULift.{w, u, v} f := by
   let : HasSheafify J AddCommGrpCat.{max w u v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v} :=
     wEqualsLocallyBijective_addCommGrpCat.{max w u v, u, v} J
   exact Stacks.SheafOfModules.FlatRetract.isFlat_of_iso _ e hM
@@ -108,3 +109,4 @@ theorem isFlatMapULift_of_isFlatULift_of_iso (f : O ⟶ O')
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

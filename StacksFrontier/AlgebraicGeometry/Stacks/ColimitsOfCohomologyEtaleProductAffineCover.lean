@@ -103,9 +103,10 @@ hypothesis, and could be re-derived from them.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -125,14 +126,15 @@ local instance {C : Type u₀} [Category.{v₀} C] (J : GrothendieckTopology C) 
   Sheaf.instHasColimitsOfSize
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Dictionary
 
-variable (𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (τ : GrothendieckTopology B.Schemes)
 
 variable {x x' : 𝒞.val.obj}
@@ -167,11 +169,11 @@ theorem isLocallySurjective_prodLift_associatedTopology_of_exists_quadruple_domi
             (c : z ⟶ quadObj B S hS 𝒞 P'), c ≫ quadMap B S hS 𝒞 ψ = g) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
       prod.lift
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
           (quadFst B S hS 𝒞 Q))
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
           (quadSnd B S hS 𝒞 Q))) := by
-  refine Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering
     (fun _ : Fin 1 => quadObj B S hS 𝒞 Q) (fun _ => quadFst B S hS 𝒞 Q)
     (fun _ => quadSnd B S hS 𝒞 Q) fun y α β => ?_
   obtain ⟨P, e, -, hα, hβ⟩ := exists_quadruple_of_hom_pair B S hS 𝒞 y α β
@@ -214,9 +216,9 @@ theorem isLocallySurjective_prodLift_associatedTopology_of_exists_quadruple_domi
             𝒞.val.p.IsHomLift k (quadMap B S hS 𝒞 ψ)) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
       prod.lift
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
           (quadFst B S hS 𝒞 Q))
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒞.val.p τ)).map
           (quadSnd B S hS 𝒞 Q))) := by
   classical
   refine isLocallySurjective_prodLift_associatedTopology_of_exists_quadruple_dominating
@@ -229,9 +231,9 @@ theorem isLocallySurjective_prodLift_associatedTopology_of_exists_quadruple_domi
   choose P' ψ χ hψ using hch
   refine ⟨Sieve.ofArrows (fun i => quadObj B S hS 𝒞 (P' i))
     (fun i => quadMap B S hS 𝒞 (ψ i)), ?_, ?_⟩
-  · rw [associatedTopology, Functor.inheritedTopology_eq]
+  · rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒞.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     refine (τ.over (B.obj hS)).superset_covering ?_ hR
@@ -292,7 +294,7 @@ theorem exists_quadruple_dominating_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (a : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∃ Q : twoFibreProductObjects B S hS 𝒳.val y y',
       IsAffineObject B S hS 𝒳.val.val.p (quadObj B S hS 𝒳.val Q) ∧
@@ -310,14 +312,14 @@ theorem exists_quadruple_dominating_associatedTopology
   have hsm : AlgebraicStacks.IsSmooth B S hS f :=
     hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty.{u, w, u} B S hS
       (fun _ _ h => Space.IsSmooth B S hS h) 𝒬.property f.hom hfrep hrel
-  set F := CatFiberedInGroupoids.homFunctor f.hom
+  set F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   have hw : F ⋙ 𝒬.val.val.p = (schemeFibredCategory B S hS U₀).val.p := f.hom.hom.w
   -- The dominating quadruple is the image of the terminal object of the slice over `U₀`.
   refine ⟨F.obj (Over.mk (𝟙 U₀)), ?_, ?_⟩
   · have hproj : 𝒳.val.val.p.obj (quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀)))) = U₀ :=
       (obj_quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀)))).trans
         (Functor.congr_obj hw (Over.mk (𝟙 U₀)))
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj (quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀))))))
     rw [hproj]
     exact hU₀
@@ -352,7 +354,7 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (a : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ U ∈ affineObjects B S hS 𝒳.val, ∀ U' ∈ affineObjects B S hS 𝒳.val,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.val.obj),
@@ -360,9 +362,9 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
               prod.lift
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p τ)).map (p i))
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p τ)).map (q i))) := by
   intro U hU U' hU'
   obtain ⟨Q, hQaff, hQ⟩ := exists_quadruple_dominating_associatedTopology B S hS 𝒳 τ
@@ -403,9 +405,9 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_etale
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
               prod.lift
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i))
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (q i))) :=
   exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology B S hS 𝒳
     (etaleTopology B) hqsS h𝒳
@@ -438,14 +440,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isQuasiSeparated
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) Ab.{u + 1}) :
@@ -461,3 +463,4 @@ end AffineQuadruple
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -76,8 +76,8 @@ theorem isTranscendentalSeparable_residueField_normalization_of_isNodalAlgebra
         ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
           X.presheaf.germ ⊤ x trivial).hom.toAlgebra
       IsNodalAlgebra k (X.presheaf.stalk x)) :
-    let Xnorm := normalizationSchemeOverField k f
-    let ν := normalizationOverField k f
+    let Xnorm := AlgebraicGeometry.normalizationSchemeOverField k f
+    let ν := AlgebraicGeometry.normalizationOverField k f
     ∀ x' : Xnorm, ν x' = x →
       letI : Algebra k (Xnorm.residueField x') :=
         ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫
@@ -85,15 +85,15 @@ theorem isTranscendentalSeparable_residueField_normalization_of_isNodalAlgebra
       Algebra.IsTranscendentalSeparable k (Xnorm.residueField x') := by
   intro Xnorm ν x' hx'
   subst hx'
-  set hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
+  set hX := AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k f
   set x := ν.base x'
   set A := X.presheaf.stalk x
   let : Algebra k A :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let : Algebra k (Xnorm.residueField x') :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫ Xnorm.Γevaluation x').hom.toAlgebra
-  have hred : IsReduced A := hnodal.2.1
-  have hNag : IsNagataRing A := isNagataRing_stalk_of_locallyOfFiniteType k f x
+  have hred : _root_.IsReduced A := hnodal.2.1
+  have hNag : IsNagataRing A := AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k f x
   -- `fractionRingReductionAlgEquiv` commutes with the algebra map of the local instance below,
   -- stated with that map so that `AlgEquiv.ofCommutes` rebuilds it over the local instance
   have hFrac (r : A) : fractionRingReductionAlgEquiv A hred (reductionFractionRingHom A r) =
@@ -108,8 +108,8 @@ theorem isTranscendentalSeparable_residueField_normalization_of_isNodalAlgebra
     (normalizationStalkAlgEquivIntegralClosureFractionRing X hX x).trans
       (AlgEquiv.ofCommutes (fractionRingReductionAlgEquiv A hred :
         FractionRing (A ⧸ nilradical A) ≃+* FractionRing A) hFrac).mapIntegralClosure
-  obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
-  let y : {z : Scheme.normalizationScheme X hX // Scheme.normalization X hX z = x} := ⟨x', rfl⟩
+  obtain ⟨fiberEquiv, fiberResidue⟩ := AlgebraicGeometry.normalizationFiberEquivMaximalSpectrum X hX x
+  let y : {z : AlgebraicGeometry.Scheme.normalizationScheme X hX // AlgebraicGeometry.Scheme.normalization X hX z = x} := ⟨x', rfl⟩
   obtain ⟨e, -, he2⟩ := fiberResidue y
   -- the matching maximal ideal of the integral closure
   let m : MaximalSpectrum ↥(integralClosure A (FractionRing A)) :=

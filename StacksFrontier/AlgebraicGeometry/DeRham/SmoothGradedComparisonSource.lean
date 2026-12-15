@@ -79,18 +79,18 @@ pullback `f^*Ω^k_{Y/S}` of the sheaf of relative `k`-forms of the target**:
 The two first factors are identified by [Stacks, Tag 01CI]
 (`AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso`), applied in the first slot of the
 tensor bifunctor with the identity in the second. -/
-def relativeDifferentialsPullbackExteriorIso (k m : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackExteriorIso (k m : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
-        ((Scheme.Modules.pullback f).obj (relativeDifferentialForms g (k : ℤ)),
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ≅
+        ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)),
+          (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₁).exteriorPower k)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) :=
+          ((Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k)).obj
+        ((Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).mapIso
-    (Scheme.Modules.exteriorPowerPullbackIso f (relativeDifferentials g) (k : ℤ))).app _
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) (k : ℤ))).app _
 
 /-- **The comparison of [Stacks, Section 0FMK], at the pullback source**: for
 `f : X ⟶ Y` smooth over a base `S` and `n = k + 1 + m`,
@@ -99,30 +99,30 @@ def relativeDifferentialsPullbackExteriorIso (k m : ℕ) :
 
 It is `AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedComparison` precomposed
 with the identification of Tag 01CI. -/
-def relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
-        ((Scheme.Modules.pullback f).obj (relativeDifferentialForms g (k : ℤ)),
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
-      relativeDifferentialsExteriorGraded f g k m :=
-  (relativeDifferentialsPullbackExteriorIso f g k m).hom ≫
-    relativeDifferentialsExteriorGradedComparison f g k m
+        ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)),
+          (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGraded f g k m :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackExteriorIso f g k m).hom ≫
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedComparison f g k m
 
 /-- **The comparison at the pullback source is an epimorphism**, for `f` smooth. -/
-theorem epi_relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
-    Epi (relativeDifferentialsPullbackGradedComparison f g k m) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.epi_relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
+    Epi (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison f g k m) :=
   Stacks.CategoryTheory.epi_isoHom_comp _ _
-    (epi_relativeDifferentialsExteriorGradedComparison f g k m)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.epi_relativeDifferentialsExteriorGradedComparison f g k m)
 
 /-- **[Stacks, Section 0FMK] at the pullback source: the comparison
 
 `f^*Ω^k_{Y/S} ⊗_{𝒪_X} Ω^{m+1}_{X/Y} ⟶ gr^kΩ^n_{X/S}`
 
 is an isomorphism**, for every smooth `f` and `n = k + 1 + m`. -/
-theorem isIso_relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
-    IsIso (relativeDifferentialsPullbackGradedComparison f g k m) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsPullbackGradedComparison [Smooth f] (k m : ℕ) :
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison f g k m) :=
   Stacks.CategoryTheory.isIso_isoHom_comp _ _
-    (isIso_relativeDifferentialsExteriorGradedComparison f g k m)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsExteriorGradedComparison f g k m)
 
 end AlgebraicGeometry.Scheme.Hom
 

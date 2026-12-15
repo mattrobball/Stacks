@@ -43,6 +43,7 @@ adic and being topologically of finite type is preserved by this base change.
 * [Stacks Project, Tag 0GBY](https://stacks.math.columbia.edu/tag/0GBY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -51,7 +52,7 @@ section
 
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -242,3 +243,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

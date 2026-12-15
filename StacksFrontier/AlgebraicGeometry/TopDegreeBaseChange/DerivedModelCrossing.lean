@@ -35,13 +35,13 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -61,7 +61,7 @@ theorem isZero_homologyFunctor_obj_of_isZero_rightDerivedPlus (F : A ⥤ B) [F.A
       DerivedCategory.Qh ⋙ R)
     (hβ : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
-    (M : A) (i : ℤ) (h : IsZero ((F.rightDerivedPlus i).obj M)) :
+    (M : A) (i : ℤ) (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus F i)).obj M)) :
     IsZero ((homologyFunctor B i).obj (R.obj ((singleFunctor A 0).obj M))) := by
   have hE : ((DerivedCategory.Plus.singleFunctor A 0).obj M).obj.IsGE 0 := by
     change ((singleFunctor A 0).obj M).IsGE 0
@@ -77,7 +77,7 @@ above `d`.** Here `f : X ⟶ Y` is a morphism of ringed spaces and `Rf_*` is
 `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f`. -/
 theorem isLE_derivedPushforward_singleFunctor {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (M : SheafOfModules.{u} (structureSheafRing X)) (d : ℤ)
-    (hvan : ∀ i : ℤ, d < i → IsZero (((modulePushforward f).rightDerivedPlus i).obj M)) :
+    (hvan : ∀ i : ℤ, d < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) i)).obj M)) :
     TStructure.t.IsLE ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f).obj
       ((singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj M)) d := by
   refine (DerivedCategory.isLE_iff _ _).2 ?_

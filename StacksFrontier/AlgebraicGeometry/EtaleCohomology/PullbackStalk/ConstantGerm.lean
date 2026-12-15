@@ -39,15 +39,17 @@ topology, that germ map is a bijection `E ≃ P_s`; in particular the stalk is f
 * [Stacks Project, Section 0GJ2](https://stacks.math.columbia.edu/tag/0GJ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : SmallEtale B S hS} {E : Type (u + 1)} {P : (SmallEtale B S hS)ᵒᵖ ⥤ Type (u + 1)}
 
 /-- The germ at a geometric point `s`, through a lift `x` of `s` to `U`, of the section of `P`
@@ -152,3 +154,4 @@ public theorem bijective_specializationMapOnStalks_of_constantGerm {s : Geometri
 end AlgebraicGeometry
 
 end
+end Stacks

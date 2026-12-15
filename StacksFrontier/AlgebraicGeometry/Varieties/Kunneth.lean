@@ -46,22 +46,24 @@ as `AlgebraicGeometry.KunnethDerivedData`.
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
-open scoped DirectSum TensorProduct
+open _root_.CategoryTheory Limits
+open scoped _root_.DirectSum TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 /-- **Every cochain complex of vector spaces over a field is K-flat.** Each truncation is a
 bounded above complex of flat modules, and K-flatness passes to the filtered colimit. -/
 theorem kFlat_of_field {k : Type u} [Field k] (C : CochainComplex (ModuleCat.{u} k) ℤ) :
-    C.KFlat := by
-  have h : (colimit (CochainComplex.KFlat.truncLESequence C)).KFlat :=
+    (KFlat C) := by
+  have h : (KFlat (colimit (CochainComplex.KFlat.truncLESequence C))) :=
     CochainComplex.KFlat.kFlat_colimit (CochainComplex.KFlat.truncLESequence C) (fun n ↦
       CochainComplex.KFlat.kFlat_of_flat (C.truncLE (n : ℤ)) n)
   let e := (colimit.isColimit (CochainComplex.KFlat.truncLESequence C)).coconePointUniqueUpToIso
@@ -335,21 +337,22 @@ theorem nonempty_derivedTensorHomologyNatIso {k : Type u} [Field k]
 end CochainComplex.Kunneth
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Opposite TopologicalSpace
 
 /-- The external tensor product `pr₁^*F ⊗ pr₂^*G` of two modules on the factors of the fibre
 product `X ×_k Y`. -/
 @[ega "I 9.1.2" "special case", ega "II 4.3.1" "partial"]
-def externalTensorSheaf {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (g : Y ⟶ Spec (.of k)) (F : X.Modules) (G : Y.Modules) : (pullback f g).Modules :=
-  ((Stacks.SheafOfModules.Tensor.sheafTensor ((pullback f g).sheaf)).obj ((Scheme.Modules.pullback
-    (pullback.fst f g)).obj F)).obj ((Scheme.Modules.pullback (pullback.snd f g)).obj G)
+def externalTensorSheaf {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (G : Y.Modules) : (pullback f g).Modules :=
+  ((Stacks.SheafOfModules.Tensor.sheafTensor ((pullback f g).sheaf)).obj ((AlgebraicGeometry.Scheme.Modules.pullback
+    (pullback.fst f g)).obj F)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)
 
 /-- Complexes of `k`-vector spaces computing `RΓ(X, F)` and `RΓ(Y, G)` whose derived tensor
 product computes `RΓ(X ×_k Y, pr₁^*F ⊗ pr₂^*G)`. -/
-structure KunnethDerivedData (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (F : X.Modules) (G : Y.Modules) where
+structure KunnethDerivedData (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (G : Y.Modules) where
   /-- The object of the derived category of `k` computing the cohomology of `F` on `X`. -/
   left : DerivedCategory (ModuleCat.{u} k)
   /-- The object of the derived category of `k` computing the cohomology of `G` on `Y`. -/
@@ -384,8 +387,8 @@ datum `AlgebraicGeometry.KunnethDerivedData` of derived global sections.
 This is not the library's form of [Stacks, Tag 0BEF]: that is
 `AlgebraicGeometry.KunnethQcqs.isIso_kunnethMap`, which proves the canonical Künneth map an
 isomorphism under the tag's own assumptions, with no such datum. -/
-theorem nonempty_kunnethIso (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+theorem nonempty_kunnethIso (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (n : ℕ)
     (d : KunnethDerivedData k f g F G) :
@@ -410,3 +413,4 @@ theorem nonempty_kunnethIso (k : Type u) [Field k] {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -123,9 +123,10 @@ factorisation of `f` composed with that isomorphism.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
@@ -165,14 +166,14 @@ theorem universallyInjective_of_isSurjective_comp
     (hfq : UniversallyInjective B S hS (f ≫ q)) (hf : IsSurjective B S hS f) :
     UniversallyInjective B S hS q := by
   intro W hW k
-  have hR : IsAlgebraicSpace B S hS (pullback k (f ≫ q)) :=
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback k (f ≫ q)) :=
     isAlgebraicSpace_pullback B S hS k (f ≫ q) hW hX hT
-  have hP : IsAlgebraicSpace B S hS (pullback k q) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback k q) :=
     isAlgebraicSpace_pullback B S hS k q hW hY hT
   have hcomm : pullback.fst k (f ≫ q) ≫ k = (pullback.snd k (f ≫ q) ≫ f) ≫ q := by
     rw [Category.assoc]
     exact pullback.condition
-  set r : pullback k (f ≫ q) ⟶ pullback k q :=
+  set r : Limits.pullback k (f ≫ q) ⟶ Limits.pullback k q :=
     pullback.lift (pullback.fst k (f ≫ q)) (pullback.snd k (f ≫ q) ≫ f) hcomm
   have hrfst : r ≫ pullback.fst k q = pullback.fst k (f ≫ q) := pullback.lift_fst _ _ _
   have hrsnd : r ≫ pullback.snd k q = pullback.snd k (f ≫ q) ≫ f := pullback.lift_snd _ _ _
@@ -180,8 +181,8 @@ theorem universallyInjective_of_isSurjective_comp
     IsPullback.of_right (by rw [hrfst]; exact IsPullback.of_hasPullback k (f ≫ q)) hrsnd
       (IsPullback.of_hasPullback k q)
   have hsurj : IsSurjective B S hS r := by
-    let Rₐ : AlgebraicSpaces B S hS := ⟨pullback k (f ≫ q), hR⟩
-    let Pₐ : AlgebraicSpaces B S hS := ⟨pullback k q, hP⟩
+    let Rₐ : AlgebraicSpaces B S hS := ⟨Limits.pullback k (f ≫ q), hR⟩
+    let Pₐ : AlgebraicSpaces B S hS := ⟨Limits.pullback k q, hP⟩
     let Xₐ : AlgebraicSpaces B S hS := ⟨X, hX⟩
     let Yₐ : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     have hA : IsPullback
@@ -193,7 +194,7 @@ theorem universallyInjective_of_isSurjective_comp
         (ObjectProperty.hom_ext _ hsquare.flip.w) hsquare.flip
     exact isSurjective_of_isPullback B S hS hA hf
   have hgoal : Function.Injective
-      (pointsMap B S hS (pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
+      (pointsMap B S hS (Limits.pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
     rw [hrfst]
     exact hfq W hW k
   rw [pointsMap_comp] at hgoal
@@ -351,9 +352,9 @@ theorem isImmersion_right_of_isClosedImmersion_into_openSubspace
     isFiniteOrderThickening_preimage B S hS M.Y (ObjectProperty.homMk V'.ι : V'sp ⟶ M.Y')
       M.targetFiniteOrder
   have hA : IsPullback (V'.fromPreimage M.Y.ι) (V'.preimage M.Y.ι).ι V'.ι M.Y.ι :=
-    Subfunctor.isPullback_preimage M.Y.ι V'
+    CategoryTheory.Subfunctor.isPullback_preimage M.Y.ι V'
   have hB : IsPullback (M.Y.fromPreimage V'.ι) W.ι M.Y.ι V'.ι :=
-    Subfunctor.isPullback_preimage V'.ι M.Y
+    CategoryTheory.Subfunctor.isPullback_preimage V'.ι M.Y
   let e : (V'.preimage M.Y.ι).toFunctor ≅ W.toFunctor := hA.flip.isoIsPullback _ _ hB
   have he_fst : e.hom ≫ M.Y.fromPreimage V'.ι = (V'.preimage M.Y.ι).ι :=
     hA.flip.isoIsPullback_hom_fst _ _ hB
@@ -431,3 +432,4 @@ end CartesianFiniteOrderMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

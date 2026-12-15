@@ -74,7 +74,8 @@ sections of the skyscraper module, including its pushforward along a morphism of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
 
 universe u
 
@@ -529,6 +530,7 @@ open TopologicalSpace Opposite AlgebraicGeometry
 universe v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Restriction of scalars does not change the underlying additive group. -/
 theorem forget₂_restrictScalars_obj {R S : Type u} [Ring R] [Ring S] (φ : R →+* S)
@@ -552,13 +554,14 @@ theorem addCommGrpCat_of_restrictScalars_obj {R S : Type u} [Ring R] [Ring S] (�
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- The underlying presheaf of abelian groups of a pushforward of a presheaf of modules is
 the precomposition of the underlying presheaf of abelian groups. -/
 theorem pushforward_presheaf {C : Type u} [Category.{v} C] {D : Type w} [Category.{v} D]
     {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}} (φ : S ⟶ F.op ⋙ R)
     (M : PresheafOfModules.{u} R) :
-    ((pushforward φ).obj M).presheaf = F.op ⋙ M.presheaf := rfl
+    ((_root_.PresheafOfModules.pushforward φ).obj M).presheaf = F.op ⋙ M.presheaf := rfl
 
 end PresheafOfModules
 
@@ -834,3 +837,4 @@ end Pushforward
 end OXModule
 
 end SkyscraperSections
+end Stacks

@@ -122,14 +122,14 @@ abbrev structureToPushforwardAddSheaf {X' X : Scheme.{u}} (f : X' ⟶ X) :
 /-- The sections of the additive skyscraper at `x` over an open set containing `x` are the ground
 field. -/
 theorem skyscraperAddSheaf_obj_eq {k : Type u} [Field k] (X : Scheme.{u}) (x : X) {U : X.Opens}
-    (hx : x ∈ U) : (skyscraperAddSheaf (k := k) X x).obj.obj (op U) = AddCommGrpCat.of k :=
+    (hx : x ∈ U) : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U) = AddCommGrpCat.of k :=
   ite_eq_left hx
 
 /-- A scalar, read as a section of the additive skyscraper at `x` over an open set containing
 `x`. -/
 def skyscraperAddSheafMk {k : Type u} [Field k] (X : Scheme.{u}) (x : X) {U : X.Opens}
-    (hx : x ∈ U) (c : k) : (skyscraperAddSheaf (k := k) X x).obj.obj (op U) := by
-  simpa only [skyscraperAddSheaf, skyscraperSheaf, skyscraperPresheaf, ite_eq_left hx] using c
+    (hx : x ∈ U) (c : k) : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U) := by
+  simpa only [AlgebraicGeometry.skyscraperAddSheaf, skyscraperSheaf, skyscraperPresheaf, ite_eq_left hx] using c
 
 /-- Transport of an element of an additive group along an equality of objects is a cast. -/
 private theorem addCommGrp_eqToHom_apply {A B : AddCommGrpCat.{u}} (e : A = B) (x : A) :
@@ -161,11 +161,11 @@ theorem skyscraperAddSheafMk_zero {k : Type u} [Field k] (X : Scheme.{u}) (x : X
 
 /-- The additive skyscraper has no sections beyond zero over an open missing its point. -/
 theorem skyscraperAddSheaf_eq_zero {k : Type u} [Field k] (X : Scheme.{u}) (x : X)
-    (U : X.Opens) (hx : x ∉ U) (s : (skyscraperAddSheaf (k := k) X x).obj.obj (op U)) :
+    (U : X.Opens) (hx : x ∉ U) (s : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U)) :
     s = 0 := by
   classical
-  have hsub : Subsingleton ((skyscraperAddSheaf (k := k) X x).obj.obj (op U)) := by
-    dsimp only [skyscraperAddSheaf, skyscraperSheaf, skyscraperPresheaf]
+  have hsub : Subsingleton ((AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U)) := by
+    dsimp only [AlgebraicGeometry.skyscraperAddSheaf, skyscraperSheaf, skyscraperPresheaf]
     rw [ite_eq_right hx]
     exact AddCommGrpCat.subsingleton_of_isZero terminalIsTerminal.isZero
   exact hsub.elim _ _
@@ -186,7 +186,7 @@ theorem shortExact_of_isSquishingTangentVector {k : Type u} [Field k] [IsAlgClos
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ) :
-    ∃ (ψ : pushforwardAddSheaf f ⟶ skyscraperAddSheaf (k := k) X
+    ∃ (ψ : pushforwardAddSheaf f ⟶ AlgebraicGeometry.skyscraperAddSheaf (k := k) X
         ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))))
       (hzero : structureToPushforwardAddSheaf f ≫ ψ = 0),
       (ShortComplex.mk (structureToPushforwardAddSheaf f) ψ hzero).ShortExact ∧
@@ -195,7 +195,7 @@ theorem shortExact_of_isSquishingTangentVector {k : Type u} [Field k] [IsAlgClos
           (s : Γ(X', f ⁻¹ᵁ U)),
           ψ.hom.app (op U) s =
             skyscraperAddSheafMk X ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) hx
-              (epsilonCoefficientAt θ (f ⁻¹ᵁ U) (by exact hx) s) := by
+              (AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U) (by exact hx) s) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, ψ, hzero, hexact, hψ⟩ := h
   exact ⟨ψ, hzero, hexact, hψ⟩
 
@@ -214,7 +214,7 @@ def sectionsToDualNumber {k : Type u} [Field k] {X : Scheme.{u}}
 theorem snd_sectionsToDualNumber {k : Type u} [Field k] {X : Scheme.{u}}
     (θ : Spec (.of (DualNumber k)) ⟶ X) (U : X.Opens)
     (hθ : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U) (s : Γ(X, U)) :
-    (sectionsToDualNumber θ U hθ s).snd = epsilonCoefficientAt θ U hθ s :=
+    (sectionsToDualNumber θ U hθ s).snd = AlgebraicGeometry.epsilonCoefficientAt θ U hθ s :=
   rfl
 
 /-- Restriction along a dual-number-valued point is compatible with restriction of sections to a
@@ -253,7 +253,7 @@ theorem epsilonLogDeriv_eq {k : Type u} [Field k] {X : Scheme.{u}}
     (θ : Spec (.of (DualNumber k)) ⟶ X) (U : X.Opens)
     (hθ : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U) (u : Γ(X, U)ˣ) :
     epsilonLogDeriv θ U hθ u =
-      epsilonCoefficientAt θ U hθ (u : Γ(X, U)) /
+      AlgebraicGeometry.epsilonCoefficientAt θ U hθ (u : Γ(X, U)) /
         (sectionsToDualNumber θ U hθ (u : Γ(X, U))).fst :=
   rfl
 
@@ -285,7 +285,7 @@ term of a unit being invertible. -/
 theorem epsilonLogDeriv_eq_zero_iff {k : Type u} [Field k] {X : Scheme.{u}}
     (θ : Spec (.of (DualNumber k)) ⟶ X) (U : X.Opens)
     (hθ : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U) (u : Γ(X, U)ˣ) :
-    epsilonLogDeriv θ U hθ u = 0 ↔ epsilonCoefficientAt θ U hθ (u : Γ(X, U)) = 0 := by
+    epsilonLogDeriv θ U hθ u = 0 ↔ AlgebraicGeometry.epsilonCoefficientAt θ U hθ (u : Γ(X, U)) = 0 := by
   rw [epsilonLogDeriv_eq, div_eq_zero_iff, or_iff_left (fst_sectionsToDualNumber_ne_zero θ U hθ u)]
 
 /-- The logarithmic `ε`-derivative is unchanged by restricting a unit to a smaller open set still
@@ -370,7 +370,7 @@ def epsilonLogDerivSheafHom {k : Type u} [Field k] {X' X : Scheme.{u}} (f : X' �
     (θ : Spec (.of (DualNumber k)) ⟶ X') :
     (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f.base).obj
         (Stacks.Cohomology.Generators.unitsSheaf X'.toLocallyRingedSpace.toRingedSpace) ⟶
-      skyscraperAddSheaf (k := k) X
+      AlgebraicGeometry.skyscraperAddSheaf (k := k) X
         ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) := by
   classical
   change (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f.base).obj
@@ -453,7 +453,7 @@ theorem epsilonLogDeriv_eq_zero_of_isProper_of_isReduced
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ)
-    [IsProper (X' ↘ Spec (.of k))] [IsReduced X'] (u : Γ(X', ⊤)ˣ) :
+    [IsProper (X' ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X'] (u : Γ(X', ⊤)ˣ) :
     epsilonLogDeriv θ ⊤ (Opens.mem_top _) u = 0 := by
   rw [epsilonLogDeriv_eq_zero_iff]
   exact Stacks.SquishPicard.epsilonCoefficientAt_unit_eq_zero_of_isProper_of_isReduced f θ h u

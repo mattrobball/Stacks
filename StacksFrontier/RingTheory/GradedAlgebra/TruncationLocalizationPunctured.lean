@@ -223,19 +223,19 @@ theorem puncturedToLocalization_symm_apply (hf : f ∈ 𝒜 d) (z : Localization
 /-- The product of two homogeneous elements of `A` is homogeneous of the sum of the degrees, in
 the grading extended to `ℤ` by zero. -/
 private theorem mul_mem_integerGrading_add {i j : ℤ} {a b : A}
-    (ha : a ∈ integerGrading 𝒜 i) (hb : b ∈ integerGrading 𝒜 j) :
-    a * b ∈ integerGrading 𝒜 (i + j) := by
+    (ha : a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 i) (hb : b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 j) :
+    a * b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 (i + j) := by
   rcases lt_or_ge i 0 with hi | hi
-  · rw [integerGrading_neg 𝒜 i hi, Submodule.mem_bot] at ha
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg 𝒜 i hi, Submodule.mem_bot] at ha
     simp [ha]
   rcases lt_or_ge j 0 with hj | hj
-  · rw [integerGrading_neg 𝒜 j hj, Submodule.mem_bot] at hb
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg 𝒜 j hj, Submodule.mem_bot] at hb
     simp [hb]
   obtain ⟨p, rfl⟩ : ∃ p : ℕ, i = (p : ℤ) := ⟨i.toNat, by omega⟩
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, j = (q : ℤ) := ⟨j.toNat, by omega⟩
-  rw [integerGrading_natCast, mem_homogeneousSubmodule] at ha hb
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at ha hb
   rw [show (p : ℤ) + (q : ℤ) = ((p + q : ℕ) : ℤ) from by push_cast; ring,
-    integerGrading_natCast, mem_homogeneousSubmodule]
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   exact SetLike.mul_mem_graded ha hb
 
 /-- The `ℤ`-grading of `A[1/f]` is multiplicative: two fractions with homogeneous numerators
@@ -274,7 +274,7 @@ instance instGradedMonoidPuncturedGrading (hf : f ∈ 𝒜 d) :
     refine (Stacks.ProjectiveCohomology.mem_awayGrading 𝒜).mpr
       ⟨0, 1, ?_, (awayFrac_one f).symm⟩
     rw [show ((0 * d : ℕ) : ℤ) + (0 : ℤ) = ((0 : ℕ) : ℤ) from by push_cast; ring,
-      integerGrading_natCast, mem_homogeneousSubmodule]
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     exact SetLike.one_mem_graded 𝒜
   mul_mem := @fun m n x y hx hy => by
     rw [mem_puncturedGrading_iff, map_mul]
@@ -365,7 +365,7 @@ theorem mem_awayGrading_natCast_iff (hf : f ∈ 𝒜 d) (m : ℕ) (z : Localizat
     z ∈ Stacks.ProjectiveCohomology.awayGrading 𝒜 hf (m : ℤ) ↔ z ∈ awayPiece 𝒜 d hf m := by
   have hcast (k : ℕ) : ((k * d : ℕ) : ℤ) + (m : ℤ) = ((m + k * d : ℕ) : ℤ) := by push_cast; ring
   simp only [Stacks.ProjectiveCohomology.mem_awayGrading, mem_awayPiece_iff, hcast,
-    integerGrading_natCast, mem_homogeneousSubmodule]
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   rfl
 
 /-- For `m ≥ 0`, the degree-`m` piece `Stacks.Truncation.awayPiece` of `Localization.Away f` is
@@ -386,7 +386,7 @@ def awayPieceEquivAwayGrading (hf : f ∈ 𝒜 d) (m : ℕ) :
 sections of O_P(m) over D₊(f), for m ≥ 0"]
 def awayGradingEquivSectionsTwist (hf : f ∈ 𝒜 d) (hd : 0 < d) (m : ℕ) :
     awayGrading 𝒜 d hf m ≃+
-      (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) :=
   ((awayGradingEquivAwayPiece 𝒜 d hf m).trans (awayPieceEquivAwayGrading 𝒜 d hf m)).trans
     (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd (m : ℤ)).symm
 
@@ -396,7 +396,7 @@ sheaf `𝒪_P(m)` over `D₊(f)`, for every integer `m`. -/
 module of sections of O_P(m) over D₊(f), for every integer m"]
 def puncturedGradingEquivSectionsTwist (hf : f ∈ 𝒜 d) (hd : 0 < d) (m : ℤ) :
     puncturedGrading 𝒜 d hf m ≃+
-      (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) :=
   (puncturedGradingEquivAwayGrading 𝒜 d hf m).trans
     (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m).symm
 
@@ -405,7 +405,7 @@ pieces of `(B[1/ψ f])₀` is the direct sum of the sections of the nonnegative 
 `D₊(f)`, summand by summand. -/
 def awayDirectSumEquivSectionsTwist (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (⨁ m : ℕ, ↥(awayGrading 𝒜 d hf m)) ≃+
-      (⨁ m : ℕ, ↥((twistingSheaf 𝒜 (m : ℤ)).val.obj
+      (⨁ m : ℕ, ↥((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) :=
   DFinsupp.mapRange.addEquiv fun m => awayGradingEquivSectionsTwist 𝒜 d hf hd m
 
@@ -414,7 +414,7 @@ of `(B[1/σ f · ψ f])₀` is the direct sum of the sections of all the twistin
 summand by summand. -/
 def puncturedDirectSumEquivSectionsTwist (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (⨁ m : ℤ, ↥(puncturedGrading 𝒜 d hf m)) ≃+
-      (⨁ m : ℤ, ↥((twistingSheaf 𝒜 m).val.obj
+      (⨁ m : ℤ, ↥((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) :=
   DFinsupp.mapRange.addEquiv fun m => puncturedGradingEquivSectionsTwist 𝒜 d hf hd m
 

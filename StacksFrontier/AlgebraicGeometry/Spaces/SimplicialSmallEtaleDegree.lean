@@ -31,15 +31,17 @@ restriction to the degree. The morphisms of ringed topoi of Stacks 0DE7 restrict
 * [Stacks Project, Tag 0FN1](https://stacks.math.columbia.edu/tag/0FN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : SimplicialObject (AlgebraicSpaces B S hS)}
 
 section Generic
@@ -92,7 +94,7 @@ def degreeToposHom (n : SimplexCategory) :
     MorphismOfTopoi (Sheaf (SpacesEtale.topology B S hS (X.obj (op n))) (Type (u + 1)))
       (Sheaf (topology X) (Type (u + 1))) :=
   haveI := hasPointwiseRightKanExtension_degreeInclusion X n
-  Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1} (degreeInclusion X n)
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1} (degreeInclusion X n)
     (SpacesEtale.topology B S hS (X.obj (op n))) (topology X)
 
 variable (X) in
@@ -326,3 +328,4 @@ def augmentationDegreeTwoIso (a : X ⟶ (Functor.const _).obj Z) (n : SimplexCat
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

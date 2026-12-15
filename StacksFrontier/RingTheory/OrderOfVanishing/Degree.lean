@@ -915,7 +915,7 @@ the maximal ideal of `A` the sum over the maximal ideals `𝔪` of `B` of
 @[stacks 02MM "`ord` is `Ring.ord`, valued in `ℕ∞`, applied to the image of `x : A`; the residue
 degrees are `Ideal.inertiaDeg`; semi-locality is `Finite (MaximalSpectrum B)`; the sum is a
 `finsum`. See the module docstring."]
-public theorem Ring.finite_maximalSpectrum_and_sum_inertiaDeg_mul_ord_le_and_eq_iff_finite
+public theorem _root_.Stacks.Ring.finite_maximalSpectrum_and_sum_inertiaDeg_mul_ord_le_and_eq_iff_finite
     {A B : Type*} [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A]
     [Ring.KrullDimLE 1 A] [CommRing B] [IsDomain B] [Algebra A B] [FaithfulSMul A B]
     [Algebra.FiniteType A B] {K L : Type*} [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
@@ -936,7 +936,7 @@ public theorem Ring.finite_maximalSpectrum_and_sum_inertiaDeg_mul_ord_le_and_eq_
 /-- The localisation `B_𝔭` of a finite extension `B` of a domain `A` of Krull dimension at most
 one, at a prime `𝔭`, has Krull dimension at most one: `B` is integral over `A`, so it has
 dimension at most one, and localising does not raise the dimension. -/
-theorem Ring.krullDimLE_one_localization_atPrime_of_finite (A B : Type*) [CommRing A]
+theorem _root_.Stacks.Ring.krullDimLE_one_localization_atPrime_of_finite (A B : Type*) [CommRing A]
     [IsDomain A] [Ring.KrullDimLE 1 A] [CommRing B] [IsDomain B] [Algebra A B]
     [Module.Finite A B] (p : Ideal B) [p.IsPrime] :
     Ring.KrullDimLE 1 (Localization.AtPrime p) := by
@@ -963,7 +963,7 @@ localisation of `B` at the larger submonoid `B ∖ {0}`, so that `L` is its frac
 sum is a `finsum` over `MaximalSpectrum B`; `[κ(𝔪ᵢ) : κ(𝔪_A)]` is `Ideal.inertiaDeg 𝔪ᵢ A`, the
 degree of the residue field of `𝔪ᵢ` over that of `𝔪ᵢ ∩ A = 𝔪_A`; `ord` is `ordInt`. The source's
 `dim A = 1` is `Ring.KrullDimLE 1 A`, which also admits the field case."]
-theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
+theorem _root_.Stacks.finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
     (A B : Type*) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsNoetherianRing A] [IsLocalRing A] [Ring.KrullDimLE 1 A]
     [Algebra A B] [Module.Finite A B] (hAB : Function.Injective (algebraMap A B))
@@ -972,8 +972,8 @@ theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
     [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] :
     Finite (MaximalSpectrum B) ∧
       ∀ (y : L) (hy : y ≠ 0),
-        haveI : Module.Finite K L := finiteDimensional_fractionRing_of_finite A B K L hAB
-        ordInt A (Algebra.norm K y) (Algebra.norm_ne_zero_iff.mpr hy) =
+        haveI : Module.Finite K L := Stacks.finiteDimensional_fractionRing_of_finite A B K L hAB
+        Stacks.ordInt A (Algebra.norm K y) (Algebra.norm_ne_zero_iff.mpr hy) =
           ∑ᶠ v : MaximalSpectrum B, (v.asIdeal.inertiaDeg A : ℤ) *
             letI : Algebra (Localization.AtPrime v.asIdeal) L :=
               IsLocalization.localizationAlgebraOfSubmonoidLe _ _ v.asIdeal.primeCompl
@@ -984,8 +984,8 @@ theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
             haveI : IsFractionRing (Localization.AtPrime v.asIdeal) L :=
               IsFractionRing.isFractionRing_of_isDomain_of_isLocalization v.asIdeal.primeCompl _ _
             haveI : IsNoetherianRing B := IsNoetherianRing.of_finite A B
-            haveI := Ring.krullDimLE_one_localization_atPrime_of_finite A B v.asIdeal
-            ordInt (Localization.AtPrime v.asIdeal) y hy := by
+            haveI := Stacks.Ring.krullDimLE_one_localization_atPrime_of_finite A B v.asIdeal
+            Stacks.ordInt (Localization.AtPrime v.asIdeal) y hy := by
   classical
   have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr hAB
   have : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
@@ -993,7 +993,7 @@ theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
   have hfin : Finite (MaximalSpectrum B) :=
     Stacks.OrderOfVanishing.DegreeInequality.finite_maximalSpectrum (A := A)
   refine ⟨hfin, fun y hy => ?_⟩
-  have : Module.Finite K L := finiteDimensional_fractionRing_of_finite A B K L hAB
+  have : Module.Finite K L := Stacks.finiteDimensional_fractionRing_of_finite A B K L hAB
   have : IsNoetherianRing B := IsNoetherianRing.of_finite A B
   have : Fintype (MaximalSpectrum B) := Fintype.ofFinite _
   let algL : ∀ v : MaximalSpectrum B, Algebra (Localization.AtPrime v.asIdeal) L := fun v =>
@@ -1005,8 +1005,8 @@ theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
   have fracL : ∀ v : MaximalSpectrum B, IsFractionRing (Localization.AtPrime v.asIdeal) L :=
     fun v => IsFractionRing.isFractionRing_of_isDomain_of_isLocalization v.asIdeal.primeCompl _ _
   have kdL : ∀ v : MaximalSpectrum B, Ring.KrullDimLE 1 (Localization.AtPrime v.asIdeal) :=
-    fun v => Ring.krullDimLE_one_localization_atPrime_of_finite A B v.asIdeal
-  rw [ord_norm_eq_sum_inertiaDeg_mul_ord A B K L hAB y hy _ rfl
+    fun v => Stacks.Ring.krullDimLE_one_localization_atPrime_of_finite A B v.asIdeal
+  rw [Stacks.ord_norm_eq_sum_inertiaDeg_mul_ord A B K L hAB y hy _ rfl
     (Algebra.norm_ne_zero_iff.mpr hy), finsum_eq_sum_of_fintype]
 
 end

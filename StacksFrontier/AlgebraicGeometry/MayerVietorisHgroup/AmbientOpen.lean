@@ -93,7 +93,7 @@ of modules induces a morphism of the two sequences with no further work, by
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.AbsoluteMayerVietoris
 
@@ -152,7 +152,7 @@ public theorem isIso_biprod_map {A B : C} (φ : A ⟶ B)
     (biprod.snd : G₁ ⊞ G₂ ⟶ G₂).app B ≫ inv (G₂.map φ) ≫
       (biprod.inr : G₂ ⟶ G₁ ⊞ G₂).app A, ?_, ?_⟩
   all_goals
-    rw [Functor.biprod_map_eq]
+    rw [CategoryTheory.Functor.biprod_map_eq]
     simp only [Preadditive.add_comp, Preadditive.comp_add, Category.assoc,
       reassoc_of% biprod_inl_fst_app G₁ G₂, reassoc_of% biprod_inl_snd_app G₁ G₂,
       reassoc_of% biprod_inr_fst_app G₁ G₂, reassoc_of% biprod_inr_snd_app G₁ G₂,
@@ -282,7 +282,7 @@ include hUV in
 /-- **The Mayer--Vietoris short complex is exact in the middle**: a pair of sections over `U`
 and `V` whose restrictions to `U ⊓ V` agree glues to a section over `W`. -/
 public theorem exact_ambientShortComplex_app :
-    (NatTrans.appShortComplex (ambientToCover O W U V hU hV) (ambientToIntersection O U V)
+    (CategoryTheory.NatTrans.appShortComplex (ambientToCover O W U V hU hV) (ambientToIntersection O U V)
       (ambientToCover_comp_ambientToIntersection O W U V hU hV) M).Exact := by
   apply (ShortComplex.ab_exact_iff _).2
   intro x hx
@@ -334,7 +334,7 @@ include hUV in
 /-- **The Mayer--Vietoris short complex of sections functors over the ambient open `W` is short
 exact at every injective sheaf of modules.** -/
 public theorem ambientShortExact_on_injectives (hM : Injective M) :
-    (NatTrans.appShortComplex (ambientToCover O W U V hU hV) (ambientToIntersection O U V)
+    (CategoryTheory.NatTrans.appShortComplex (ambientToCover O W U V hU hV) (ambientToIntersection O U V)
       (ambientToCover_comp_ambientToIntersection O W U V hU hV) M).ShortExact :=
   ShortComplex.ShortExact.mk' (exact_ambientShortComplex_app O W U V hU hV hUV M)
     (mono_ambientToCover_app O W U V hU hV hUV M)
@@ -354,23 +354,23 @@ variable (W U V : Opens X) (hU : U ≤ W) (hV : V ≤ W)
 /-- **The first map of the Mayer--Vietoris sequence**, `Hⁿ(W,-) ⟶ Hⁿ(U,-) ⊞ Hⁿ(V,-)`. -/
 public def ambientFirst (n : ℕ) : Hfunctor O W n ⟶ Hfunctor O U n ⊞ Hfunctor O V n :=
   NatTrans.rightDerived (ambientToCover O W U V hU hV) n ≫
-    (Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).hom
+    (CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).hom
 
 /-- The biproduct comparison followed by the derived difference map is the pair of restrictions
 to the intersection. It is stated directly about the composite so that
 `Stacks.Cohomology.AbsoluteMayerVietoris.mvSecond` can serve as the second map of the sequence. -/
 private theorem biprodIso_inv_comp_rightDerived_ambientToIntersection (n : ℕ) :
-    (Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).inv ≫
+    (CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).inv ≫
         NatTrans.rightDerived (ambientToIntersection O U V) n =
       biprod.desc (HrestrictNT O (inf_le_left : U ⊓ V ≤ U) n)
         (-HrestrictNT O (inf_le_right : U ⊓ V ≤ V) n) := by
   refine biprod.hom_ext' _ _ ?_ ?_
-  · rw [biprod.inl_desc, Functor.rightDerivedBiprodIso_inv, ← Category.assoc, biprod.inl_desc,
+  · rw [biprod.inl_desc, CategoryTheory.Functor.rightDerivedBiprodIso_inv, ← Category.assoc, biprod.inl_desc,
       ← NatTrans.rightDerived_comp]
     dsimp only [ambientToIntersection]
     rw [biprod.inl_desc]
     rfl
-  · rw [biprod.inr_desc, Functor.rightDerivedBiprodIso_inv, ← Category.assoc, biprod.inr_desc,
+  · rw [biprod.inr_desc, CategoryTheory.Functor.rightDerivedBiprodIso_inv, ← Category.assoc, biprod.inr_desc,
       ← NatTrans.rightDerived_comp]
     dsimp only [ambientToIntersection]
     rw [biprod.inr_desc, natTrans_rightDerived_neg]
@@ -380,7 +380,7 @@ private theorem biprodIso_inv_comp_rightDerived_ambientToIntersection (n : ℕ) 
 unfolding of the deleted `Stacks.Cohomology.AbsoluteMayerVietoris.mvSecond`. -/
 private theorem rightDerived_ambientToIntersection_eq (n : ℕ) :
     NatTrans.rightDerived (ambientToIntersection O U V) n =
-      (Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).hom ≫
+      (CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).hom ≫
         Stacks.Cohomology.AbsoluteMayerVietoris.mvSecond O U V n := by
   rw [Stacks.Cohomology.AbsoluteMayerVietoris.mvSecond_eq,
     ← biprodIso_inv_comp_rightDerived_ambientToIntersection, ← Category.assoc,
@@ -391,7 +391,7 @@ maps.** -/
 public theorem ambientFirst_eq (n : ℕ) :
     ambientFirst O W U V hU hV n = biprod.lift (HrestrictNT O hU n) (HrestrictNT O hV n) := by
   refine biprod.hom_ext _ _ ?_ ?_ <;>
-    simp only [ambientFirst, ambientToCover, Category.assoc, Functor.rightDerivedBiprodIso_hom,
+    simp only [ambientFirst, ambientToCover, Category.assoc, CategoryTheory.Functor.rightDerivedBiprodIso_hom,
       biprod.lift_fst, biprod.lift_snd, ← NatTrans.rightDerived_comp] <;> rfl
 
 variable (hUV : U ⊔ V = W)
@@ -423,8 +423,8 @@ public theorem mayerVietorisAmbient_exact (n : ℕ) (F : SheafOfModules.{u} O) :
       (injectiveResolution F) n
   refine ComposableArrows.exact_of_iso ?_ hraw
   refine ComposableArrows.isoMk₅ (Iso.refl _)
-    ((Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).app F) (Iso.refl _)
-    (Iso.refl _) ((Functor.rightDerivedBiprodIso (secF O U) (secF O V) (n + 1)).app F)
+    ((CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) n).app F) (Iso.refl _)
+    (Iso.refl _) ((CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) (n + 1)).app F)
     (Iso.refl _) ?_ ?_ ?_ ?_ ?_
   · exact (Category.id_comp _).symm
   · refine (Category.comp_id _).trans ?_
@@ -473,11 +473,11 @@ public theorem mono_ambientFirst_zero (F : SheafOfModules.{u} O) :
       (ambientToIntersection O U V)
       (ambientToCover_comp_ambientToIntersection O W U V hU hV)
       (fun M hM => ambientShortExact_on_injectives O W U V hU hV hUV M hM) F
-  have h₂ : IsIso ((Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).hom.app F) :=
+  have h₂ : IsIso ((CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).hom.app F) :=
     inferInstanceAs
-      (IsIso ((Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).app F).hom)
+      (IsIso ((CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).app F).hom)
   change Mono ((NatTrans.rightDerived (ambientToCover O W U V hU hV) 0).app F ≫
-    (Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).hom.app F)
+    (CategoryTheory.Functor.rightDerivedBiprodIso (secF O U) (secF O V) 0).hom.app F)
   infer_instance
 
 /-! ### The five-lemma chase on the ambient open -/

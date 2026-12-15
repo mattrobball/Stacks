@@ -68,7 +68,7 @@ theorem isZero_homology_mapDerivedCategory_restrictScalars_iff
         ((_root_.SheafOfModules.restrictScalars.{u} α).mapDerivedCategory.obj X)) ↔
       IsZero ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} R') i).obj X) :=
   Iff.trans
-    (((_root_.SheafOfModules.restrictScalars.{u} α).mapDerivedCategoryHomologyIso i).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (_root_.SheafOfModules.restrictScalars.{u} α) i)).app
       X).isZero_iff
     (isZero_restrictScalars_iff α _)
 

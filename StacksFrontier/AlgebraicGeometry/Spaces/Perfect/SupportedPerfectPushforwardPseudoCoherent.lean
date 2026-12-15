@@ -42,6 +42,7 @@ is `AlgebraicGeometry.Space.isPseudoCoherent_derivedModulePushforward_of_noether
   which is proper over `Y`, through the module `𝒪_W = 𝒪_X / 𝓘_W`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -55,11 +56,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
@@ -68,14 +70,14 @@ attribute [local instance] pointTopology
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
 /-- **The relocalization of derived categories preserves pseudo-coherence.** -/
 theorem isPseudoCoherent_relocalizeDerivedFunctor_obj
     [HasDerivedCategory (Modules.{u, u} B T hT X hX)]
-    [HasDerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    [HasDerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX))]
     (K : DerivedCategory (Modules.{u, u} B T hT X hX))
     (hK : (smallEtaleRingedSite B T hT X hX).IsPseudoCoherent K) :
@@ -114,7 +116,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section RelocalizeSupport
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -128,8 +130,8 @@ theorem cohomologySupportedOn_relocalizeDerivedFunctor_obj (Z : Set (points B T 
       ((relocalizeDerivedFunctor B hT hS g X hX).obj K) := by
   intro i
   refine (supportOfSheaf_eq_of_iso B S hS ⟨_, isAlgebraicSpace_relocalize' B hT hS g X hX⟩
-    (((relocalizeModulesEquivalence B hT hS g X hX).functor.mapDerivedCategoryHomologyFunctorIso
-      i).app K)).trans_subset ?_
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (relocalizeModulesEquivalence B hT hS g X hX).functor
+      i)).app K)).trans_subset ?_
   exact (le_of_eq (supportOfSheaf_relocalizeModulesEquivalence_functor_obj B hT hS g X hX _)).trans
     (Set.image_mono (hK i))
 
@@ -137,47 +139,47 @@ end RelocalizeSupport
 
 section SpecBase
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **The direct image of a perfect object with support in a module of proper support, over the
 spectrum of a ring.** Let `f : X ⟶ Spec A` be flat and of finite presentation, `ℱ` an
 `𝒪_X`-module of finite presentation with support proper over `Spec A`, and `P` a perfect object
 of `D(𝒪_X)` supported on the support of `ℱ`. Then `Rf_*P` is pseudo-coherent. -/
 theorem isPseudoCoherent_derivedModulePushforward_of_specBase
-    {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (Over.mk (𝟙 (B.obj hA))))
-    (hf : IsFinitePresentation B (Spec (.of A)) hA f.hom)
-    (hfl : IsFlat B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hF : F.IsFinitePresentation)
-    (hsupp : HasProperSupport B (Spec (.of A)) hA X.property
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (f : X ⟶ schemeSpace (Over.mk (𝟙 (B.obj hA))))
+    (hf : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (hfl : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (hF : F.IsFinitePresentation)
+    (hsupp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property
       f.hom (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hf.1)
       ((SheafOfModules.toSheaf _).obj F))
-    (P : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X.obj X.property))
-    (hP : (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).IsPerfect P)
-    (hPs : CohomologySupportedOn B (Spec (.of A)) hA X.obj X.property
-      (supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F)) P) :
-    (smallEtaleRingedSite B (Spec (.of A)) hA (schemeSpace (Over.mk (𝟙 (B.obj hA)))).obj
+    (P : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property))
+    (hP : (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
+      (supportOfSheaf B (AlgebraicGeometry.Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F)) P) :
+    (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA (schemeSpace (Over.mk (𝟙 (B.obj hA)))).obj
         (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property).IsPseudoCoherent
-      ((derivedModulePushforward B (Spec (.of A)) hA f).obj P) := by
+      ((derivedModulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).obj P) := by
   obtain ⟨A₀, _, _, _, hA₀, g, hg, Y₀, y, X₀, f₀, hf₀, F₀, a, hY₀a, hY₀N, hfl₀, hF₀fp, hF₀q, -,
     hF₀supp, hpb, ⟨eF⟩⟩ := exists_flatNoetherianProductModel B X.property f.hom hf hfl F hF hsupp
   let bh := relocalizeBaseHom B hA hA₀ g
   let y₁ := bh ≫ schemeSpaceMap y
   have hst : relocalizeHom B hA hA₀ g f ≫ bh =
-      ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj) :=
+      ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g X.obj) :=
     ObjectProperty.hom_ext _ (relocalizeHom_comp_relocalizeBaseHom B hA hA₀ g X.property f)
   have hsq₀ : IsPullback (𝟙 _) (relocalizeHom B hA hA₀ g f)
-      (ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj)) bh :=
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g X.obj)) bh :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hst]⟩
   have sq₁ : IsPullback a (relocalizeHom B hA hA₀ g f) f₀ y₁ := by
     simpa only [Category.id_comp] using hsq₀.paste_horiz hpb
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A₀)) hA₀).obj (Over.mk g)) :=
-    inferInstanceAs (IsAffine (Spec (.of A)))
-  have hY₁ : IsAffineSpace B (Spec (.of A₀)) hA₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀).obj (Over.mk g)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
+  have hY₁ : IsAffineSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀
       (relocalizeSpace B hA hA₀ g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).obj :=
     (isAffineSpace_yoneda B _ hA₀ (Over.mk g) inferInstance).of_iso
       ((ObjectProperty.ι _).mapIso (asIso bh).symm)
-  have hY₀ : IsAffineSpace B (Spec (.of A₀)) hA₀ (schemeSpace Y₀).obj :=
+  have hY₀ : IsAffineSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ (schemeSpace Y₀).obj :=
     isAffineSpace_yoneda B _ hA₀ Y₀ hY₀a
   obtain ⟨hcl₀, hp₀⟩ := hF₀supp
   have hF₀ft := isFiniteTypeOnSite_of_isFinitePresentation F₀ hF₀fp
@@ -207,8 +209,8 @@ end SpecBase
 
 section SchemeBase
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
-  {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **The direct image of a perfect object with support in a module of proper support, over the
 spectrum of a ring of the site.** Let `f : X ⟶ h_{(Spec A, g)}` be flat and of finite
@@ -290,7 +292,7 @@ end SchemeBase
 
 section Main
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The derived direct image of a perfect object supported in a module of proper support is
 pseudo-coherent.** Let `f : X ⟶ Y` be a flat morphism of finite presentation of algebraic spaces
@@ -312,7 +314,7 @@ theorem isPseudoCoherent_derivedModulePushforward_of_isAffineSpace {X Y : Algebr
       ((derivedModulePushforward B S hS f).obj P) := by
   obtain ⟨V, hV, ⟨i⟩⟩ := hY
   let W := (BigFppfOver.toScheme B S hS).obj V
-  have hA : B.Contains (Spec (.of Γ(W, ⊤))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of Γ(W, ⊤))) :=
     lt_of_eq_of_lt (Scheme.size_congr W.isoSpec).symm V.left.property
   let g : B.obj hA ⟶ B.obj hS := (ObjectProperty.isoMk _ W.isoSpec.symm).hom ≫ V.hom
   -- `Y ≅ h_{(Spec Γ(V), g)}`
@@ -395,3 +397,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

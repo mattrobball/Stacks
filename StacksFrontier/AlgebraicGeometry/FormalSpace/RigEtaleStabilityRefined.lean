@@ -32,18 +32,20 @@ and under base change by adic morphisms, and satisfy cancellation.
   adic morphism is rig-étale.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The transfer to formal algebraic spaces drawn in **Stacks 0GBP**: whenever a local property
 `P` of arrows of `WAdm^{Noeth}` has the cancellation property, condition (1) of Stacks 0ANG
 passes from a composite with `P` and a second factor with `P` to the first factor. -/
-abbrev TransfersCancellationOnAffineEtaleDiagrams' (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev TransfersCancellationOnAffineEtaleDiagrams' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
       [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop),
@@ -60,7 +62,7 @@ abbrev TransfersCancellationOnAffineEtaleDiagrams' (B : BigFppfSite.{u}) (S : Sc
 /-- **Stacks 0GD2.** The composite of two rig-étale morphisms of locally Noetherian formal
 algebraic spaces over `S` is rig-étale: if `f : X ⟶ Y` and `g : Y ⟶ Z` are rig-étale, then so
 is `g ∘ f`. -/
-theorem isRigEtale_comp' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRigEtale_comp' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian'.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
         [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] (φ : B →+* A) ↦
@@ -81,7 +83,7 @@ theorem isRigEtale_comp' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 /-- **Stacks 0GD3.** Rig-étaleness of morphisms of locally Noetherian formal algebraic spaces
 over `S` cancels on the right: if `g ∘ f` and `g` are rig-étale, for `f : X ⟶ Y` and
 `g : Y ⟶ Z`, then `f` is rig-étale. -/
-theorem isRigEtale_of_comp' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRigEtale_of_comp' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian'.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
         [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] (φ : B →+* A) ↦
@@ -101,7 +103,7 @@ theorem isRigEtale_of_comp' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
 /-- **Stacks 0GD1.** The base change of a rig-étale morphism of locally Noetherian formal
 algebraic spaces over `S` by an adic morphism is rig-étale: if `f : X ⟶ Y` is rig-étale and
 `g : Z ⟶ Y` is adic, then `X ×_Y Z ⟶ Z` is rig-étale. -/
-theorem isRigEtale_pullback_snd_of_isAdicMorphism' (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigEtale_pullback_snd_of_isAdicMorphism' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian'.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
@@ -129,3 +131,4 @@ theorem isRigEtale_pullback_snd_of_isAdicMorphism' (B : BigFppfSite.{u}) (S : Sc
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -34,9 +34,10 @@ changes are `A'` and `A₁`.
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace BeauvilleLaszlo
 
@@ -276,3 +277,4 @@ end CartesianDatum
 end BeauvilleLaszlo
 
 end
+end Stacks

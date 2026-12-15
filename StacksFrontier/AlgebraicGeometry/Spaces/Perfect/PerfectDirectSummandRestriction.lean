@@ -43,6 +43,7 @@ that perfectness is preserved) and commute with restriction
 * [Stacks Project, Tag 09IV](https://stacks.math.columbia.edu/tag/09IV)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -52,13 +53,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedModel
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.DerivedModel
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -132,3 +134,4 @@ theorem exists_isPerfect_restrict_iso_biprod_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

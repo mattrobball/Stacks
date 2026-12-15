@@ -45,6 +45,7 @@ property, hence the submodule is everything.
   the category of differential graded modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -218,3 +219,4 @@ theorem tensorObj_linearMap_ext (N : Bimodule A B) (M : DifferentialGradedModule
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

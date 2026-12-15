@@ -41,15 +41,17 @@ the category of algebraic spaces over `S`, given by a predicate on its objects.
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism from a category fibred in groupoids to the
 category attached to an algebraic space `Y` is a *categorical moduli space* when every
@@ -58,7 +60,7 @@ morphism `Y ⟶ W` of algebraic spaces, the factorization holding up to an inver
 2-morphism. -/
 @[stacks 0DUG "part (1)"]
 abbrev IsCategoricalModuliSpace
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (Y : AlgebraicSpaces B S hS)
     (f : 𝒳 ⟶ fibredCategory B S hS Y.obj) : Prop :=
   ∀ (W : AlgebraicSpaces B S hS)
@@ -71,13 +73,13 @@ of algebraic spaces, given by any 2-fibre product of the cospan, is again a cate
 space. -/
 @[stacks 0DUG "part (2)"]
 abbrev IsUniformCategoricalModuliSpace
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (Y : AlgebraicSpaces B S hS)
     (f : 𝒳 ⟶ fibredCategory B S hS Y.obj) : Prop :=
   ∀ (Y' : AlgebraicSpaces B S hS) (a : Y' ⟶ Y),
     Space.IsFlat B S hS a.hom →
-      ∀ (P : Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f),
-        Bicategory.IsTwoFibreProduct P →
+      ∀ (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f),
+        CategoryTheory.Bicategory.IsTwoFibreProduct P →
           IsCategoricalModuliSpace B S hS Y' P.fst
 
 /-- The universal factorization property with the target algebraic spaces restricted to the full
@@ -85,7 +87,7 @@ subcategory selected by the object predicate `C`, which `Y` is required to meet.
 @[stacks 0DUG "part (3)"]
 abbrev IsCategoricalModuliSpaceIn
     (C : AlgebraicSpaces B S hS → Prop)
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (Y : AlgebraicSpaces B S hS)
     (f : 𝒳 ⟶ fibredCategory B S hS Y.obj) : Prop :=
   C Y ∧
@@ -100,25 +102,25 @@ again a categorical moduli space in `C`. -/
 @[stacks 0DUG "part (4)"]
 abbrev IsUniformCategoricalModuliSpaceIn
     (C : AlgebraicSpaces B S hS → Prop)
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (Y : AlgebraicSpaces B S hS)
     (f : 𝒳 ⟶ fibredCategory B S hS Y.obj) : Prop :=
   C Y ∧
     ∀ (Y' : AlgebraicSpaces B S hS), C Y' →
       ∀ (a : Y' ⟶ Y), Space.IsFlat B S hS a.hom →
-        ∀ (P : Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f),
-          Bicategory.IsTwoFibreProduct P →
+        ∀ (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f),
+          CategoryTheory.Bicategory.IsTwoFibreProduct P →
             IsCategoricalModuliSpaceIn B S hS C Y' P.fst
 
 /-! ### Consequences of the universal property -/
 
 section Uniqueness
 
-variable {𝒳 𝒳' 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒳' 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- Composing a 2-isomorphism `A ≅ N ≫ B` with a factorization `B ≫ k ≅ G` gives
 `A ≫ k ≅ N ≫ G`. -/
-private theorem nonempty_iso_comp_of_iso {𝒜 ℬ 𝒞 𝒟 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+private theorem nonempty_iso_comp_of_iso {𝒜 ℬ 𝒞 𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS)} {A : 𝒜 ⟶ 𝒞} {N : 𝒜 ⟶ ℬ} {X : ℬ ⟶ 𝒞} {k : 𝒞 ⟶ 𝒟} {G : ℬ ⟶ 𝒟}
     (e : A ≅ N ≫ X) (hk : Nonempty (X ≫ k ≅ G)) : Nonempty (A ≫ k ≅ N ≫ G) :=
   hk.elim fun hk ↦ ⟨Bicategory.whiskerRightIso e k ≪≫ Bicategory.whiskerLeftIso N hk⟩
@@ -157,14 +159,14 @@ theorem categoricalFactorization_comp {Y Y' W : AlgebraicSpaces B S hS}
 2-fibre product of a cospan whose first leg is attached to an algebraic space `Y` has first
 projection a categorical moduli space of `Y`, so does every other. -/
 theorem isCategoricalModuliSpace_of_isTwoFibreProduct {Y : AlgebraicSpaces B S hS}
-    {a : fibredCategory B S hS Y.obj ⟶ 𝒵} {f : 𝒳 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq a f}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {a : fibredCategory B S hS Y.obj ⟶ 𝒵} {f : 𝒳 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq a f}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hc : IsCategoricalModuliSpace B S hS Y Q.fst) :
     IsCategoricalModuliSpace B S hS Y P.fst := by
   classical
-  let L := Bicategory.twoFibreProductPreHom hQ P
-  let M := Bicategory.twoFibreProductPreHom hP Q
-  obtain ⟨e, -⟩ := Bicategory.twoFibreProductPreHom_rel hP (L.comp M) (.id P)
+  let L := CategoryTheory.Bicategory.twoFibreProductPreHom hQ P
+  let M := CategoryTheory.Bicategory.twoFibreProductPreHom hP Q
+  obtain ⟨e, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hP (L.comp M) (.id P)
   intro W g
   obtain ⟨k, ⟨hk⟩, hu⟩ := hc W (M.hom ≫ g)
   exact ⟨k, (nonempty_iso_comp_of_iso B S hS L.isoFst ⟨hk⟩).map
@@ -176,3 +178,4 @@ end Uniqueness
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

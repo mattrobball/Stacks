@@ -28,15 +28,17 @@ quasi-isomorphism by [Stacks, Tag 095T].
 * `CategoryTheory.Functor.isPerfect_rightDerived_of_quasiIso_map_iff`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {R : Type u} [Ring R] {C C' D : Type u₁} [Category.{v₁} C] [Category.{v₁} C']
   [Category.{v₁} D] [Abelian C] [Abelian C'] [Abelian D] [EnoughInjectives C]
@@ -316,3 +318,4 @@ end NatTrans
 end CategoryTheory.Functor
 
 end
+end Stacks

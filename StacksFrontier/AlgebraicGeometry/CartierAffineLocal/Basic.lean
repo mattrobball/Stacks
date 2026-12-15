@@ -119,7 +119,7 @@ one". That descent step is proved, as
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -302,7 +302,7 @@ No `@[stacks 07ZU]` attribute is attached: Tag 07ZU has two assertions, and the 
 @[ega "IV 20.2.9" "special case"]
 theorem isSchemeTheoreticallyDense_supportCompl
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) :
-    Scheme.Opens.IsSchemeTheoreticallyDense I.support.compl :=
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense I.support.compl :=
   isSchemeTheoreticallyDense_supportCompl_of_nonZeroDivisor I
     (exists_affineOpen_nonZeroDivisor I hI)
 

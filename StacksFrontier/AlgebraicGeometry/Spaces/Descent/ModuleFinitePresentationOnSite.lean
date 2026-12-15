@@ -33,12 +33,12 @@ instances, and deduces the on-site form of Stacks 060V for algebraic spaces from
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over_over
 
 @[expose] public noncomputable section
 
@@ -82,7 +82,7 @@ object by `Stacks.SheafOfModules.exists_finitePresentation_of_overOver`, hence a
 presentation by `SheafOfModules.HasFiniteGlobalPresentation.of_presentation'`.  The family
 covers `U` because it covers the final object of the slice over `U`. -/
 theorem isFinitePresentationOnSite_of_isFinitePresentation (M : _root_.SheafOfModules.{w} R)
-    (hM : M.IsFinitePresentation) : M.IsFinitePresentationOnSite := by
+    (hM : M.IsFinitePresentation) : (SheafOfModules.IsFinitePresentationOnSite M) := by
   refine ⟨fun U => ?_⟩
   have hMU := isFinitePresentation_over M hM U
   obtain ⟨q, hq⟩ := _root_.SheafOfModules.IsFinitePresentation.exists_quasicoherentData
@@ -99,7 +99,7 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation (M : _root_.SheafOfMo
     exact (Category.comp_id g).symm.trans (Over.w a).symm
   · have := hq.isFinite_presentation k.down
     obtain ⟨P, hP⟩ := exists_finitePresentation_of_overOver M U (q.X k.down) (q.presentation k.down)
-    exact _root_.SheafOfModules.HasFiniteGlobalPresentation.of_presentation' P hP
+    exact HasFiniteGlobalPresentation.of_presentation' P hP
 
 end Stacks.SheafOfModules
 
@@ -107,7 +107,7 @@ namespace AlgebraicGeometry.Space
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 060V, for finite presentation on the site.**  Let `F` be a quasi-coherent
 `𝒪_X`-module on an algebraic space `X` and let `{f i : X i ⟶ X}` be an fpqc covering such that
@@ -118,15 +118,15 @@ The two renderings of Stacks 03DL(7) are equivalent on the small étale site of 
 space, by `SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite'` and
 `Stacks.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation`, so this is
 `AlgebraicGeometry.Space.isFinitePresentation_of_pullback_fpqc` read through them. -/
-theorem isFinitePresentationOnSite_of_pullback_fpqc {I : Type v} {X : AlgebraicSpaces B S hS}
-    (Xᵢ : I → AlgebraicSpaces B S hS) (f : ∀ i, Xᵢ i ⟶ X)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
-    (hfp : ∀ i, ((modulePullback B S hS (f i)).obj F).IsFinitePresentationOnSite) :
-    F.IsFinitePresentationOnSite :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_of_pullback_fpqc {I : Type v} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (Xᵢ : I → Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (f : ∀ i, Xᵢ i ⟶ X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hf : Stacks.AlgebraicGeometry.Space.IsFpqcCovering B S hS fun i ↦ (f i).hom)
+    (hfp : ∀ i, (Stacks.SheafOfModules.IsFinitePresentationOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f i)).obj F))) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite F) :=
   Stacks.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation F
-    (isFinitePresentation_of_pullback_fpqc B S hS Xᵢ f F hF hf fun i ↦
-      _root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _ (hfp i))
+    (Stacks.AlgebraicGeometry.Space.isFinitePresentation_of_pullback_fpqc B S hS Xᵢ f F hF hf fun i ↦
+      Stacks.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _ (hfp i))
 
 end AlgebraicGeometry.Space
 

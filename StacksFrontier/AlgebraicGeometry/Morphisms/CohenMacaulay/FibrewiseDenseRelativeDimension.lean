@@ -47,19 +47,21 @@ with Cohen–Macaulay fibres.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Applying a point map to a composite is applying the two maps in turn. -/
-private theorem source_comp_apply_explicit {X Y S : Scheme.{u}}
+private theorem source_comp_apply_explicit {X Y S : AlgebraicGeometry.Scheme.{u}}
     (j : X ⟶ Y) (f : Y ⟶ S) (x : X) : (j ≫ f) x = f (j x) :=
   rfl
 
 /-- The morphism of fibres sends the canonical fibre point of `x` to that of `j x`. -/
-private theorem fiberMapOfSourceHom_asFiber {X Y S : Scheme.{u}}
+private theorem fiberMapOfSourceHom_asFiber {X Y S : AlgebraicGeometry.Scheme.{u}}
     (j : X ⟶ Y) (f : Y ⟶ S) (x : X) :
     fiberMapOfSourceHom j f (f (j x))
       ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
@@ -81,28 +83,28 @@ private theorem fiberMapOfSourceHom_asFiber {X Y S : Scheme.{u}}
       ((fiberIsoOfEq (j ≫ f) (source_comp_apply_explicit j f x)).hom
         ((j ≫ f).asFiber x))) = _
   rw [hpoint]
-  simp [Scheme.Hom.fiberι_asFiber]
+  simp [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
 
 /-- Cohen–Macaulayness of a stalk is invariant under an open immersion. -/
-private theorem isCohenMacaulayLocalRing_stalk_iff_of_isOpenImmersion {A B : Scheme.{u}}
-    [IsLocallyNoetherian A] [IsLocallyNoetherian B] (J : A ⟶ B) [IsOpenImmersion J] (z : A) :
+private theorem isCohenMacaulayLocalRing_stalk_iff_of_isOpenImmersion {A B : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian A] [AlgebraicGeometry.IsLocallyNoetherian B] (J : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion J] (z : A) :
     IsCohenMacaulayLocalRing ↑(B.presheaf.stalk (J z)) ↔
       IsCohenMacaulayLocalRing ↑(A.presheaf.stalk z) :=
-  have : IsIso (J.stalkMap z) := (IsOpenImmersion.iff_isIso_stalkMap.mp ‹_›).2 z
+  have : IsIso (J.stalkMap z) := (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp ‹_›).2 z
   isCohenMacaulayLocalRing_iff_of_ringEquiv (asIso (J.stalkMap z)).commRingCatIsoToRingEquiv
 
 /-- Cohen–Macaulayness at a point is preserved by restricting the source along an open
 immersion. -/
-public theorem cohenMacaulayAt_of_openImmersion_source {X Y S : Scheme.{u}}
-    (j : X ⟶ Y) [IsOpenImmersion j] (f : Y ⟶ S)
-    (hf : ∀ y : S, IsLocallyNoetherian (f.fiber y))
-    (he : ∀ y : S, IsLocallyNoetherian ((j ≫ f).fiber y)) (x : X)
+public theorem cohenMacaulayAt_of_openImmersion_source {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] (f : Y ⟶ S)
+    (hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (he : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian ((j ≫ f).fiber y)) (x : X)
     (h : Scheme.Hom.IsCohenMacaulayAt f hf (j x)) :
     Scheme.Hom.IsCohenMacaulayAt (j ≫ f) he x := by
   have hy : (j ≫ f) x = f (j x) := source_comp_apply_explicit j f x
   have := he (f (j x))
   have := hf (f (j x))
-  have : IsOpenImmersion (fiberMapOfSourceHom j f (f (j x))) :=
+  have : AlgebraicGeometry.IsOpenImmersion (fiberMapOfSourceHom j f (f (j x))) :=
     MorphismProperty.of_isPullback (fiberMapOfSourceHom_isPullback j f (f (j x))).flip inferInstance
   let J := (fiberIsoOfEq (j ≫ f) hy).hom ≫ fiberMapOfSourceHom j f (f (j x))
   have hpoint : J ((j ≫ f).asFiber x) = f.asFiber (j x) := fiberMapOfSourceHom_asFiber j f x
@@ -111,20 +113,20 @@ public theorem cohenMacaulayAt_of_openImmersion_source {X Y S : Scheme.{u}}
       IsCohenMacaulayLocalRing ↑((f.fiber (f (j x))).presheaf.stalk (f.asFiber (j x))) at h
   refine ⟨?_, ?_⟩
   · change RingHom.Flat ((j ≫ f).stalkMap x).hom
-    simp only [Scheme.Hom.stalkMap_comp]
+    simp only [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact (RingHom.Flat.comp_iff_of_bijective_left
       (ConcreteCategory.bijective_of_isIso (j.stalkMap x))).mpr h.1
   · exact (isCohenMacaulayLocalRing_stalk_iff_of_isOpenImmersion J _).mp (by rw [hpoint]; exact h.2)
 
 /-- Having constant relative dimension `d` is invariant under an isomorphism of sources. -/
-private theorem relativeDimension_sourceIso_iff {X Y S : Scheme.{u}}
-    (e : X ≅ Y) (f : Y ⟶ S) [LocallyOfFiniteType (e.hom ≫ f)]
-    [LocallyOfFiniteType f] (d : ℕ) :
+private theorem relativeDimension_sourceIso_iff {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (e : X ≅ Y) (f : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType (e.hom ≫ f)]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     RelativeDimension (e.hom ≫ f) d ↔ RelativeDimension f d := by
   rw [relativeDimension_iff, relativeDimension_iff]
   have key {A B : Type u} [TopologicalSpace A] [TopologicalSpace B] (h : A ≃ₜ B)
-      (hB : Equidimensional B ∧ topologicalKrullDim B = (d : WithBot ℕ∞)) :
-      Equidimensional A ∧ topologicalKrullDim A = (d : WithBot ℕ∞) :=
+      (hB : Stacks.TopologicalSpace.Equidimensional B ∧ topologicalKrullDim B = (d : WithBot ℕ∞)) :
+      Stacks.TopologicalSpace.Equidimensional A ∧ topologicalKrullDim A = (d : WithBot ℕ∞) :=
     ⟨.of_homeomorph h hB.1, (IsHomeomorph.topologicalKrullDim_eq _ h.isHomeomorph).trans hB.2⟩
   constructor
   · intro h s hs
@@ -136,12 +138,12 @@ private theorem relativeDimension_sourceIso_iff {X Y S : Scheme.{u}}
 
 /-- Restricting a flat morphism locally of finite presentation to an open contained in its
 Cohen–Macaulay locus gives Cohen–Macaulay fibres. -/
-private theorem isCohenMacaulay_fiber_of_forall_isCohenMacaulayAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] (hf : ∀ s : S, IsLocallyNoetherian (f.fiber s))
+private theorem isCohenMacaulay_fiber_of_forall_isCohenMacaulayAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (hf : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s))
     (U : X.Opens) (hU : ∀ x : U, Scheme.Hom.IsCohenMacaulayAt f hf (U.ι x)) (s : S) :
     IsCohenMacaulay ((U.ι ≫ f).fiber s) := by
-  let g : (U : Scheme) ⟶ S := U.ι ≫ f
-  let hg : ∀ s : S, IsLocallyNoetherian (g.fiber s) := fun s =>
+  let g : (U : AlgebraicGeometry.Scheme) ⟶ S := U.ι ≫ f
+  let hg : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (g.fiber s) := fun s =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation g s
   have hchar := isCohenMacaulayAt_set_eq_fiberLocalRing g
   apply ((isCohenMacaulay_tfae_stalk (g.fiber s)).out 1 2).mpr
@@ -161,7 +163,7 @@ private theorem isCohenMacaulay_fiber_of_forall_isCohenMacaulayAt {X S : Scheme.
     apply (g.fiberι s).isEmbedding.injective
     change (E.hom ≫ g.fiberι s) (g.asFiber x) = g.fiberι s w
     rw [fiberIsoOfEq_hom_fiberι]
-    simp [x, Scheme.Hom.fiberι_asFiber]
+    simp [x, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   have := hg s
   have := hg (g x)
   have hlocal' := (isCohenMacaulayLocalRing_stalk_iff_of_isOpenImmersion E.hom _).mpr hlocal
@@ -169,33 +171,33 @@ private theorem isCohenMacaulay_fiber_of_forall_isCohenMacaulayAt {X S : Scheme.
   exact ⟨inferInstance, hlocal'⟩
 
 /-- The images of a cover of an open subscheme `C` cover `C`. -/
-private theorem iSup_ι_image_eq_of_iSup_eq_top {X : Scheme.{u}} (C : X.Opens) {ι : Type*}
-    (V : ι → (C : Scheme).Opens) (hV : iSup V = ⊤) : (⨆ i, C.ι ''ᵁ V i) = C := by
+private theorem iSup_ι_image_eq_of_iSup_eq_top {X : AlgebraicGeometry.Scheme.{u}} (C : X.Opens) {ι : Type*}
+    (V : ι → (C : AlgebraicGeometry.Scheme).Opens) (hV : iSup V = ⊤) : (⨆ i, C.ι ''ᵁ V i) = C := by
   apply le_antisymm
-  · exact iSup_le fun i => Scheme.Opens.ι_image_le C (V i)
+  · exact iSup_le fun i => AlgebraicGeometry.Scheme.Opens.ι_image_le C (V i)
   · intro x hx
-    let xc : (C : Scheme) := ⟨x, hx⟩
+    let xc : (C : AlgebraicGeometry.Scheme) := ⟨x, hx⟩
     have hxV : xc ∈ ⨆ i, V i := by
       rw [hV]
       simp
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hxV
     exact Opens.mem_iSup.mpr
-      ⟨i, (Scheme.Opens.mem_ι_image_iff (U := C) (x := xc) (V := V i)).2 hi⟩
+      ⟨i, (AlgebraicGeometry.Scheme.Opens.mem_ι_image_iff (U := C) (x := xc) (V := V i)).2 hi⟩
 
 /-- **Stacks Project, Tag 054T.** A flat morphism locally of finite presentation admits open
 pieces of every nonnegative relative dimension whose union is dense in every fibre. -/
 @[stacks 054T]
 public theorem exists_open_relativeDimension_fiberwise_dense
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ∃ U : ℕ → X.Opens,
       (∀ s : S, Dense ((f.fiberι s) ⁻¹' (((iSup U : X.Opens) : Set X)))) ∧
         (∀ d : ℕ, RelativeDimension ((U d).ι ≫ f) d) := by
   classical
-  let hf : ∀ s : S, IsLocallyNoetherian (f.fiber s) := fun s =>
+  let hf : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := fun s =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f s
   let C : X.Opens :=
     ⟨{x | Scheme.Hom.IsCohenMacaulayAt f hf x}, isOpen_setOf_isCohenMacaulayAt f⟩
-  let g : (C : Scheme) ⟶ S := C.ι ≫ f
+  let g : (C : AlgebraicGeometry.Scheme) ⟶ S := C.ι ≫ f
   have hCM : ∀ s : S, IsCohenMacaulay (g.fiber s) :=
     isCohenMacaulay_fiber_of_forall_isCohenMacaulayAt f hf C fun x => x.property
   obtain ⟨V, hVcl, hVcover, hVpair, hVdim⟩ :=
@@ -208,11 +210,11 @@ public theorem exists_open_relativeDimension_fiberwise_dense
     rw [hcoverX]
     exact dense_cohenMacaulayAt_fiber f s
   · intro d
-    let E : (V d : Scheme) ≅ (U d : Scheme) :=
-      IsOpenImmersion.isoOfRangeEq ((V d).ι ≫ C.ι) (U d).ι (by
+    let E : (V d : AlgebraicGeometry.Scheme) ≅ (U d : AlgebraicGeometry.Scheme) :=
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((V d).ι ≫ C.ι) (U d).ι (by
         simp [U, Set.range_comp])
     have hfac : E.hom ≫ (U d).ι = (V d).ι ≫ C.ι :=
-      IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
     have hmor : E.hom ≫ ((U d).ι ≫ f) = (V d).ι ≫ g := by
       simpa only [Category.assoc, g] using congrArg (fun k => k ≫ f) hfac
     have hsource : RelativeDimension (E.hom ≫ ((U d).ι ≫ f)) d := by
@@ -220,3 +222,4 @@ public theorem exists_open_relativeDimension_fiberwise_dense
     exact (relativeDimension_sourceIso_iff E ((U d).ι ≫ f) d).mp hsource
 
 end AlgebraicGeometry
+end Stacks

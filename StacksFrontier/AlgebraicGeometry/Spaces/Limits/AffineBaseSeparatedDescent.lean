@@ -96,11 +96,13 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 0851](https://stacks.math.columbia.edu/tag/0851)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -155,18 +157,18 @@ end Squares
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_AffineBaseSeparatedDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_AffineBaseSeparatedDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section KernelPairCriterion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
     (f : X ⟶ yoneda.obj Y₀) (φ : yoneda.obj T ⟶ X) (τ : T ⟶ Y₀) (hτ : φ ≫ f = yoneda.map τ)
 
@@ -181,7 +183,7 @@ private theorem isPullback_yonedaSelfPullback :
 
 /-- **The chart of `X ×_{h_{Y₀}} X` attached to a chart `φ : h_T ⟶ X`.** Its source is the
 representable presheaf of the self-fibre product `T ×_{Y₀} T`, formed in the site. -/
-private noncomputable def selfProdChart : yoneda.obj (pullback τ τ) ⟶ pullback f f :=
+private noncomputable def selfProdChart : yoneda.obj (Limits.pullback τ τ) ⟶ Limits.pullback f f :=
   pullback.lift (yoneda.map (pullback.fst τ τ) ≫ φ) (yoneda.map (pullback.snd τ τ) ≫ φ)
     (by rw [Category.assoc, Category.assoc, hτ, ← yoneda.map_comp, ← yoneda.map_comp,
       pullback.condition])
@@ -202,7 +204,7 @@ private theorem selfProdChart_eq :
 
 /-- The chart of the self-fibre product inherits every relative property of the chart whose
 tested property of morphisms of schemes is stable under composition. -/
-private theorem presheaf_selfProdChart (Q : MorphismProperty Scheme.{u})
+private theorem presheaf_selfProdChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.IsStableUnderComposition]
     (hφ : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf φ) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
@@ -225,7 +227,7 @@ private theorem isPullback_kernelPairLift_diagonal
       (pullback.diagonal f) (selfProdChart B S hS f φ τ hτ) := by
   have hsq := isPullback_yonedaSelfPullback B S hS f φ τ hτ
   refine (pullback_map_diagonal_isPullback φ φ f).of_iso hpq.isoPullback.symm (Iso.refl X)
-    hsq.isoPullback.symm (Iso.refl (pullback f f)) ?_ ?_ (by simp) ?_
+    hsq.isoPullback.symm (Iso.refl (Limits.pullback f f)) ?_ ?_ (by simp) ?_
   · simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom, Iso.eq_inv_comp,
       hpq.isoPullback_hom_fst_assoc]
   · refine (Iso.comp_inv_eq _).2 (pullback.hom_ext ?_ ?_)
@@ -260,30 +262,30 @@ the atlas `h_{T ×_{Y₀} T} ⟶ X ×_{h_{Y₀}} X` induced by `φ`; that atlas 
 because `φ` is, and the base change of the diagonal along it is the kernel pair by
 `CategoryTheory.Limits.pullback_map_diagonal_isPullback`. -/
 theorem isSeparated_iff_isClosedImmersion_kernelPairLift (hX : IsAlgebraicSpace B S hS X)
-    (hφS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hφS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
-    (hφE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hpq : IsPullback (yoneda.map p) (yoneda.map q) φ φ) (hc : p ≫ τ = q ≫ τ) :
     IsSeparated B S hS f ↔
       _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (pullback.lift p q hc)) := by
   have : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun g₁ g₂ h₁ h₂ ↦ by have := h₁; have := h₂; infer_instance⟩
   have : MorphismProperty.IsLocalAtTarget
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   have hdiag : yoneda.relativelyRepresentable (pullback.diagonal f) :=
     relativelyRepresentable_pullbackDiagonal B S hS f hX
   set ch := selfProdChart B S hS f φ τ hτ with hch
   rw [show IsSeparated B S hS f = (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) from rfl,
     presheaf_inverseImage_iff_atlas_snd B S hS
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) (pullback.diagonal f) hdiag
-      (pullback τ τ) ch
+      (Limits.pullback τ τ) ch
       (hch ▸ presheaf_selfProdChart B S hS f φ τ hτ _ hφS)
       (hch ▸ presheaf_selfProdChart B S hS f φ τ hτ _ hφE),
     ← BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
@@ -303,9 +305,9 @@ comparison morphism `j : R ⟶ Pr` given by its two components; this is the form
 a base change of the self-fibre product needs, since that base change is only isomorphic to, not
 literally, the chosen fibre product. -/
 theorem isSeparated_iff_isClosedImmersion_kernelPair (hX : IsAlgebraicSpace B S hS X)
-    (hφS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hφS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
-    (hφE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     {Pr : BigFppfOver B S hS} {π₁ π₂ : Pr ⟶ T} (hPr : IsPullback π₁ π₂ τ τ)
     (hpq : IsPullback (yoneda.map p) (yoneda.map q) φ φ)
@@ -333,7 +335,7 @@ end KernelPairCriterion
 
 section StageBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Ti Tj Vs Rp : BigFppfOver B S hS} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
@@ -341,12 +343,12 @@ attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 variable (qa : Vs ⟶ Ti) (m : Tj ⟶ Ti)
 
 /-- The first projection of `(V ×_{T_i} V) ×_{T_i} T_j` onto `V ×_{T_i} T_j`. -/
-private noncomputable def selfProdProj₁ : pullback (pullback.fst qa qa ≫ qa) m ⟶ pullback qa m :=
+private noncomputable def selfProdProj₁ : Limits.pullback (pullback.fst qa qa ≫ qa) m ⟶ Limits.pullback qa m :=
   pullback.map (pullback.fst qa qa ≫ qa) m qa m (pullback.fst qa qa) (𝟙 Tj) (𝟙 Ti)
     (Category.comp_id _) (by rw [Category.comp_id, Category.id_comp])
 
 /-- The second projection of `(V ×_{T_i} V) ×_{T_i} T_j` onto `V ×_{T_i} T_j`. -/
-private noncomputable def selfProdProj₂ : pullback (pullback.fst qa qa ≫ qa) m ⟶ pullback qa m :=
+private noncomputable def selfProdProj₂ : Limits.pullback (pullback.fst qa qa ≫ qa) m ⟶ Limits.pullback qa m :=
   pullback.map (pullback.fst qa qa ≫ qa) m qa m (pullback.snd qa qa) (𝟙 Tj) (𝟙 Ti)
     (by rw [Category.comp_id]; exact pullback.condition)
     (by rw [Category.comp_id, Category.id_comp])
@@ -373,13 +375,13 @@ private theorem isPullback_selfProdProj :
 variable {κ₁ κ₂ : Rp ⟶ Vs} (hκ : κ₁ ≫ qa = κ₂ ≫ qa)
 
 /-- The first projection of `R ×_{T_i} T_j` onto `V ×_{T_i} T_j`. -/
-private noncomputable def stageKernelProj₁ : pullback (κ₁ ≫ qa) m ⟶ pullback qa m :=
+private noncomputable def stageKernelProj₁ : Limits.pullback (κ₁ ≫ qa) m ⟶ Limits.pullback qa m :=
   pullback.map (κ₁ ≫ qa) m qa m κ₁ (𝟙 Tj) (𝟙 Ti) (Category.comp_id _)
     (by rw [Category.comp_id, Category.id_comp])
 
 include hκ in
 /-- The second projection of `R ×_{T_i} T_j` onto `V ×_{T_i} T_j`. -/
-private noncomputable def stageKernelProj₂ : pullback (κ₁ ≫ qa) m ⟶ pullback qa m :=
+private noncomputable def stageKernelProj₂ : Limits.pullback (κ₁ ≫ qa) m ⟶ Limits.pullback qa m :=
   pullback.map (κ₁ ≫ qa) m qa m κ₂ (𝟙 Tj) (𝟙 Ti) (by rw [Category.comp_id]; exact hκ)
     (by rw [Category.comp_id, Category.id_comp])
 
@@ -387,7 +389,7 @@ include hκ in
 /-- The base change along `m` of the comparison `R ⟶ V ×_{T_i} V` of the kernel pair of the
 chart with the self-fibre product of the chart. -/
 private noncomputable def stageKernelLift :
-    pullback (κ₁ ≫ qa) m ⟶ pullback (pullback.fst qa qa ≫ qa) m :=
+    Limits.pullback (κ₁ ≫ qa) m ⟶ Limits.pullback (pullback.fst qa qa ≫ qa) m :=
   pullback.map (κ₁ ≫ qa) m (pullback.fst qa qa ≫ qa) m (pullback.lift κ₁ κ₂ hκ) (𝟙 Tj) (𝟙 Ti)
     (by rw [Category.comp_id, ← Category.assoc, pullback.lift_fst])
     (by rw [Category.comp_id, Category.id_comp])
@@ -437,7 +439,7 @@ end StageBaseChange
 
 section StageCriterion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Ti Tj Vs Rp : BigFppfOver B S hS} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
@@ -454,9 +456,9 @@ This is the whole geometric content of the descent: the right-hand side is a pro
 cofiltered system applies to it directly. -/
 private theorem isSeparated_baseChange_iff_isClosedImmersion_stageKernelLift
     (hZalg : IsAlgebraicSpace B S hS Z) (z : Z ⟶ yoneda.obj Ti) (a : yoneda.obj Vs ⟶ Z)
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haEt : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (qa : Vs ⟶ Ti) (hqa : yoneda.map qa = a ≫ z)
     {κ₁ κ₂ : Rp ⟶ Vs} (hst : IsPullback (yoneda.map κ₁) (yoneda.map κ₂) a a)
@@ -479,7 +481,7 @@ end StageCriterion
 
 section OverComparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {A₁ A₂ Ti Tj : BigFppfOver B S hS}
 
 /-- **The base change in the site of a morphism over `T_i` and its base change in the category
@@ -490,7 +492,7 @@ the scheme-level descent of Stacks 01ZP, which is stated on
 It generalizes `CategoryTheory.prop_overPullback_map_left_iff_pullback_snd` of
 `StacksFrontier.AlgebraicGeometry.Spaces.Limits.DescendingMorphismProperties`, which is the case
 where the target of the morphism being base changed is the base object itself. -/
-private theorem prop_pullbackMapId_iff_overPullback (P : MorphismProperty Scheme.{u})
+private theorem prop_pullbackMapId_iff_overPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] (v : A₁ ⟶ A₂) (β : A₂ ⟶ Ti) (α : A₁ ⟶ Ti) (hα : α = v ≫ β) (m : Tj ⟶ Ti)
     (t : (BigFppfOver.toScheme B S hS).obj Tj ⟶ (BigFppfOver.toScheme B S hS).obj Ti)
     (ht : t = (BigFppfOver.toScheme B S hS).map m) :
@@ -528,7 +530,7 @@ end OverComparison
 
 section AffineBaseDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) {c : Cone D}
 
@@ -581,7 +583,7 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
   -- the affine surjective étale chart of `Z`
   obtain ⟨Vs, a, hVsAff, haSurj, haEt⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Z hZalg).mp hqc
-  have ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a :=
     (isEtale_iff_presheaf_of_yoneda B S hS a).mp haEt
   obtain ⟨qa, hqa⟩ : ∃ qa : Vs ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i),
@@ -594,11 +596,11 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
     rw [yoneda.map_comp, yoneda.map_comp, hqa, ← Category.assoc, ← Category.assoc, hst.w]
   set jR := pullback.lift (ha.rep.fst' a) (ha.rep.snd a) hκ with hjR
   -- affineness of the base, of the chart and of the self-fibre product of the chart
-  have hTiAff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hTiAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) := (D.obj i).property
   have := hVsAff
-  have hPAff : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback qa qa)) :=
-    IsAffine.of_isIso ((((IsPullback.of_hasPullback qa qa).map
+  have hPAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback qa qa)) :=
+    AlgebraicGeometry.IsAffine.of_isIso ((((IsPullback.of_hasPullback qa qa).map
       (BigFppfOver.toScheme B S hS)).isoPullback).hom)
   -- the comparison is locally of finite type, being a mono onto the self-fibre product whose
   -- composite with the first projection is étale
@@ -630,8 +632,8 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
       (relativelyRepresentable_pullbackDiagonal B S hS z hZalg) hqs).property
       (selfProdChart B S hS z a qa hqa.symm) _ jR
       (isPullback_kernelPairLift_diagonal B S hS z a qa hqa.symm hst hκ)
-  have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (pullback qa qa)) :=
-    Scheme.compactSpace_of_isAffine _
+  have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (Limits.pullback qa qa)) :=
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have := hjRqc
   have hRcompact : CompactSpace ((BigFppfOver.toScheme B S hS).obj (ha.rep.pullback a)) :=
     _root_.AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
@@ -652,7 +654,7 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
           (BigFppfOver.toScheme B S hS).map (pullback.fst qa qa ≫ qa) =
         (BigFppfOver.toScheme B S hS).map (ha.rep.fst' a ≫ qa)
       rw [← Functor.map_comp, hjR, ← Category.assoc, pullback.lift_fst]) with hf₀
-  have hEaff : ∀ k : I, IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj k) := fun k ↦
+  have hEaff : ∀ k : I, AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj k) := fun k ↦
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj k)
   have : ∀ {k l : I} (g : k ⟶ l),
       _root_.AlgebraicGeometry.IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map g) := by
@@ -660,12 +662,12 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
     have := hEaff k
     have := hEaff l
     exact _root_.AlgebraicGeometry.isAffineHom_of_isAffine _
-  have : IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := hEaff i
+  have : AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := hEaff i
   have : CompactSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have : QuasiSeparatedSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := inferInstance
-  have : IsAffine Y₀.left := hPAff
-  have : CompactSpace Y₀.left := Scheme.compactSpace_of_isAffine _
+  have : AlgebraicGeometry.IsAffine Y₀.left := hPAff
+  have : CompactSpace Y₀.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have : QuasiSeparatedSpace Y₀.left := inferInstance
   have : CompactSpace X₀.left := hRcompact
   have : QuasiSeparatedSpace X₀.left := hRqs
@@ -681,7 +683,7 @@ theorem exists_isSeparated_baseChange_of_isSeparated_limit
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((Over.pullback (((BigAffineFppf.toScheme B S hS).mapCone c).π.app i)).map f₀).left :=
     (key ((BigAffineFppf.inclusion B S hS).map (c.π.app i))).mp hsep
-  obtain ⟨j, g, hj⟩ := _root_.AlgebraicGeometry.exists_isClosedImmersion_baseChange_of_isLimit
+  obtain ⟨j, g, hj⟩ := exists_isClosedImmersion_baseChange_of_isLimit
     (D ⋙ BigAffineFppf.toScheme B S hS) ((BigAffineFppf.toScheme B S hS).mapCone c) hc i
     X₀ Y₀ f₀
   exact ⟨j, g, (key ((BigAffineFppf.inclusion B S hS).map (D.map g))).mpr hj⟩
@@ -732,3 +734,4 @@ end AffineBaseDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

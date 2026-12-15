@@ -43,11 +43,13 @@ invertibly, which is what `smulUnitEquiv` records.
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Base change on the left and on the right commute. -/
 private theorem rTensor_comp_lTensor_comm {R : Type*} [CommSemiring R]
@@ -445,3 +447,4 @@ theorem universallyInjective_of_injective_mod_maximalIdeal
   exact sub_eq_zero.mp hz0
 
 end AlgebraicGeometry
+end Stacks

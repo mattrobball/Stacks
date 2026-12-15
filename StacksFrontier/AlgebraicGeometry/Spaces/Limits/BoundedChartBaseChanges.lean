@@ -37,15 +37,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Monotonicity of `2 ^ ·` on cardinals. -/
 private theorem two_pow_le_two_pow {a b : Cardinal.{u}} (h : a ≤ b) :
@@ -60,24 +62,24 @@ theorem size_le_of_isPullback_of_etaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ �
     {g : X ⟶ Y} {U₀ W V : BigFppfOver B S hS} {f₀ : yoneda.obj U₀ ⟶ Y}
     {p : yoneda.obj W ⟶ X} {q : yoneda.obj W ⟶ yoneda.obj U₀} (hpq : IsPullback p q g f₀)
     {v : yoneda.obj V ⟶ X}
-    (hvE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hvE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v)
-    (hvS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hvS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v) :
-    ((BigFppfOver.toScheme B S hS).obj W).size ≤
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        max ((BigFppfOver.toScheme B S hS).obj U₀).size ((BigFppfOver.toScheme B S hS).obj V).size)
-        (max ((BigFppfOver.toScheme B S hS).obj U₀).size
-          ((BigFppfOver.toScheme B S hS).obj V).size) := by
+        max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)))
+        (max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V))) := by
   set H := BigFppfOver.toScheme B S hS
-  set m := max (H.obj U₀).size (H.obj V).size
+  set m := max (AlgebraicGeometry.Scheme.size (H.obj U₀)) (AlgebraicGeometry.Scheme.size (H.obj V))
   have hr := hvE.rep
   set P := hr.pullback p
   set snd := hr.snd p
   set fst' := hr.fst' p
   have hP : IsPullback (yoneda.map fst') (yoneda.map snd) v p := hr.isPullback' p
-  have : Etale (H.map snd) := hvE.property p _ snd hP
-  have : Surjective (H.map snd) := hvS.property p _ snd hP
+  have : AlgebraicGeometry.Etale (H.map snd) := hvE.property p _ snd hP
+  have : AlgebraicGeometry.Surjective (H.map snd) := hvS.property p _ snd hP
   set q' := yoneda.preimage q
   have hq' : yoneda.map q' = q := Functor.map_preimage _ _
   set e : P ⟶ U₀ ⨯ V := prod.lift (snd ≫ q') fst'
@@ -97,8 +99,8 @@ theorem size_le_of_isPullback_of_etaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ �
     exact yoneda.map_injective (hP.hom_ext (by rw [← Functor.map_comp, ← Functor.map_comp, h2])
       (by rw [← Functor.map_comp, ← Functor.map_comp, h3]))
   have : Mono (H.map e) := Functor.map_mono H e
-  have hprod : (H.obj (U₀ ⨯ V)).size ≤ m := size_toScheme_obj_prod_le B S hS U₀ V
-  have hPsize : (H.obj P).size ≤ max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ m) m :=
+  have hprod : (AlgebraicGeometry.Scheme.size (H.obj (U₀ ⨯ V))) ≤ m := size_toScheme_obj_prod_le B S hS U₀ V
+  have hPsize : (AlgebraicGeometry.Scheme.size (H.obj P)) ≤ max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ m) m :=
     (Scheme.size_le_of_mono (H.map e)).trans (max_le_max
       (two_pow_le_two_pow ((Scheme.mk_le_two_pow_size _).trans (two_pow_le_two_pow hprod))) hprod)
   exact (Scheme.size_le_two_pow_two_pow_size_of_flat_of_surjective (H.map snd)).trans
@@ -114,15 +116,15 @@ theorem hasBoundedBaseChanges_of_etaleCharts {I : Type u} [Category.{u} I] (i₀
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hOver : #(Over i₀) < B.cutoff)
     {ν : Cardinal.{u}} (hν : ν < B.cutoff)
     (hcharts : ∀ j : Over i₀, ∃ (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ D.obj j.left),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ ν) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ ν) :
     HasBoundedBaseChanges B S hS i₀ D := by
   intro U₀ f₀
   set H := BigFppfOver.toScheme B S hS
-  set m := max (H.obj ((BigAffineFppf.inclusion B S hS).obj U₀)).size ν
+  set m := max (AlgebraicGeometry.Scheme.size (H.obj ((BigAffineFppf.inclusion B S hS).obj U₀))) ν
   have hsl := B.cutoff_isStrongPrelimit
   have hm' : m < B.cutoff := max_lt ((BigAffineFppf.inclusion B S hS).obj U₀).left.property hν
   have hn : max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ m) m < B.cutoff :=
@@ -131,7 +133,7 @@ theorem hasBoundedBaseChanges_of_etaleCharts {I : Type u} [Category.{u} I] (i₀
       max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ m) m),
     max_lt hOver (hsl (hsl hn)), le_max_left _ _, fun j W p q hpq => ?_⟩
   obtain ⟨V, v, hvE, hvS, hV⟩ := hcharts j
-  have hle : max (H.obj ((BigAffineFppf.inclusion B S hS).obj U₀)).size (H.obj V).size ≤ m :=
+  have hle : max (AlgebraicGeometry.Scheme.size (H.obj ((BigAffineFppf.inclusion B S hS).obj U₀))) (AlgebraicGeometry.Scheme.size (H.obj V)) ≤ m :=
     max_le_max le_rfl hV
   exact (size_le_of_isPullback_of_etaleChart B S hS hpq hvE hvS).trans
     (le_max_of_le_right (two_pow_le_two_pow (two_pow_le_two_pow
@@ -140,3 +142,4 @@ theorem hasBoundedBaseChanges_of_etaleCharts {I : Type u} [Category.{u} I] (i₀
 end AlgebraicGeometry.Space
 
 end
+end Stacks

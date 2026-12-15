@@ -39,17 +39,19 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `isIntegralHom_universallyInjective_isSurjective_of_isThickeningHom`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
@@ -65,10 +67,10 @@ private theorem isPullback_chart_inr_of_thickeningAffineAtlas
     (A : ThickeningAffineAtlas B S hS i f) {b : Y ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hb₀ : A.q ≫ b.hom = yoneda.map A.b ≫ qm) :
     IsPullback (yoneda.map A.b) A.q qm b.hom := by
@@ -80,13 +82,13 @@ private theorem isPullback_chart_inr_of_thickeningAffineAtlas
   have hbRT : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map A.bR) :=
     isThickening_inr_of_isPushout _ _ A.isThickening_kR A.isPushout_relation
   -- the two first projections are étale
-  have hEs : Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
+  have hEs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
     have h : (relation B S hS A.s A.t).source = (Over.post B.inclusion).map A.s :=
       prod.lift_snd _ _
     have hrel := A.etaleRelation.etale_source
     rw [h] at hrel
     exact hrel
-  have hEsY : Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
+  have hEsY : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
     A.etale_q.property A.q (yoneda.map A.tY) A.sY A.kernelPair_Y.flip
   -- the relation square over the first projections is cartesian
   have hcartScheme : IsPullback ((BigFppfOver.toScheme B S hS).map A.bR)
@@ -115,7 +117,7 @@ private theorem isPullback_chart_inl_of_thickeningAffineAtlas
     (A : ThickeningAffineAtlas B S hS i f) (hi : IsThickeningHom B S hS i)
     {aY : X' ⟶ E} {bY : Y ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hback : i.hom ≫ aY.hom = f.hom ≫ bY.hom)
     (hbot : IsPullback (yoneda.map A.b) A.q qm bY.hom)
@@ -131,7 +133,7 @@ private theorem isPullback_chart_inl_of_thickeningAffineAtlas
   have hcomm : yoneda.map A.a ≫ qm = A.p' ≫ aY.hom := ha₀.symm
   have hW : IsPullback (pullback.fst qm aY.hom) (pullback.snd qm aY.hom) qm aY.hom :=
     IsPullback.of_hasPullback _ _
-  have hWalg : IsAlgebraicSpace B S hS (pullback qm aY.hom) :=
+  have hWalg : IsAlgebraicSpace B S hS (Limits.pullback qm aY.hom) :=
     isAlgebraicSpace_pullback B S hS qm aY.hom (isAlgebraicSpace_yoneda B S hS A.P)
       X'.property E.property
   have hc₁ : pullback.lift (yoneda.map A.a) A.p' hcomm ≫ pullback.fst qm aY.hom =
@@ -140,7 +142,7 @@ private theorem isPullback_chart_inl_of_thickeningAffineAtlas
     pullback.lift_snd _ _ _
   -- `P ×_{Y'} X' ⟶ X'` is étale, being a base change of the chart `P ⟶ Y'`
   have hbc : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hsndE : IsEtale B S hS (pullback.snd qm aY.hom) :=
@@ -209,10 +211,10 @@ theorem exists_pushout_chart_of_thickeningAffineAtlas
       IsPushout i f aY bY ∧
       IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) qm ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) qm ∧
       IsPullback (yoneda.map A.a) A.p' qm aY.hom ∧
       IsPullback (yoneda.map A.b) A.q qm bY.hom := by
@@ -334,3 +336,4 @@ theorem isIntegralHom_universallyInjective_isSurjective_of_isThickeningHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

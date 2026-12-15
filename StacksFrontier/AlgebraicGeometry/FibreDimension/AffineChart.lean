@@ -86,7 +86,7 @@ namespace AlgebraicGeometry
 specializes to every point, and a point of an open set is specialized to only from inside that
 open set. -/
 @[ega "0 2.1.4" "partial"]
-public theorem genericPoint_mem_of_isOpen {α : Type*} [TopologicalSpace α] [QuasiSober α]
+public theorem _root_.Stacks.AlgebraicGeometry.genericPoint_mem_of_isOpen {α : Type*} [TopologicalSpace α] [QuasiSober α]
     [IrreducibleSpace α] {U : Set α} (hU : IsOpen U) (hne : U.Nonempty) : genericPoint α ∈ U :=
   (genericPoint_specializes hne.some).mem_open hU hne.some_mem
 
@@ -97,17 +97,17 @@ nonempty, the ring map `Γ(S, U) ⟶ Γ(X, V)` is injective.
 Both germ maps at the generic point `ξ` of `X` are injective because `X` and `S` are integral,
 and `f.stalkMap ξ` is injective because `f ξ` is the generic point of `S`, so that its stalk is
 the function field of `S`. -/
-public theorem injective_appLE_of_isDominant {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X]
+public theorem _root_.Stacks.AlgebraicGeometry.injective_appLE_of_isDominant {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X]
     [IsIntegral S] [IsDominant f] {U : S.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
     (hne : (V : Set X).Nonempty) : Function.Injective (f.appLE U V hVU).hom := by
-  have hξV : genericPoint X ∈ V := genericPoint_mem_of_isOpen V.isOpen hne
+  have hξV : genericPoint X ∈ V := Stacks.AlgebraicGeometry.genericPoint_mem_of_isOpen V.isOpen hne
   have hfξ : f (genericPoint X) ∈ U := hVU hξV
   -- The germ of a section of `U` at the generic point determines it, on both schemes.
   have hgermS : Function.Injective (S.presheaf.germ U (f (genericPoint X)) hfξ).hom :=
     germ_injective_of_isIntegral S _ hfξ
   -- The stalk of `S` at `f ξ` is the function field of `S`, hence a field.
   have hfield : IsField (S.presheaf.stalk (f (genericPoint X))) := by
-    rw [apply_genericPoint_eq_genericPoint f]
+    rw [Stacks.AlgebraicGeometry.apply_genericPoint_eq_genericPoint f]
     exact Field.toIsField S.functionField
   let : Field (S.presheaf.stalk (f (genericPoint X))) := hfield.toField
   -- The square of germs commutes.
@@ -125,7 +125,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Divisors
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- If the ideal cut out by an ideal sheaf on an affine open `W` is principal, then so is the
 ideal it cuts out on any smaller affine open: the latter is the extension of the former along the
@@ -148,8 +148,8 @@ ideal sheaf on `X` and let `x` be a point of `X`. Then there are affine opens `U
 Since `X` and `S` are integral and `U` and `V` are nonempty, `Γ(S, U)` and `Γ(X, V)` are domains;
 so this is the source's condition (1), "`A ⊆ B` is a finitely generated extension of domains",
 together with the equation `I|_V = (g)`. -/
-public theorem exists_affineOpens_appLE {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X]
-    [IsIntegral S] [IsDominant f] [LocallyOfFiniteType f] {I : X.IdealSheafData}
+public theorem exists_affineOpens_appLE {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral S] [IsDominant f] [LocallyOfFiniteType f] {I : X.IdealSheafData}
     (hI : IsLocallyPrincipal I) (x : X) :
     ∃ (U : S.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
       f x ∈ U.val ∧ x ∈ V.val ∧ (∃ g : Γ(X, V.val), I.ideal V = Ideal.span {g}) ∧
@@ -163,7 +163,7 @@ public theorem exists_affineOpens_appLE {X S : Scheme.{u}} (f : X ⟶ S) [IsInte
   have hVW : (⟨V, hV⟩ : X.affineOpens) ≤ W := fun y hy => (hVsub hy).1
   have hVU : V ≤ f ⁻¹ᵁ U.val := fun y hy => (hVsub hy).2
   exact ⟨U, ⟨V, hV⟩, hVU, hxU, hxV, exists_span_eq_ideal_of_le I hVW hW,
-    injective_appLE_of_isDominant f hVU ⟨x, hxV⟩,
+    AlgebraicGeometry.injective_appLE_of_isDominant f hVU ⟨x, hxV⟩,
     f.finiteType_appLE U.property hV hVU⟩
 
 /-- **Non-vacuity.** The hypothesis set of `Stacks.Divisors.exists_affineOpens_appLE` is
@@ -171,7 +171,7 @@ satisfiable, so the chart it produces is not produced from contradictory hypothe
 of `Spec ℤ` is a dominant morphism of integral schemes, locally of finite type, and the zero ideal
 sheaf is locally principal. -/
 public theorem exists_isDominant_locallyOfFiniteType_isLocallyPrincipal :
-    ∃ (X S : Scheme.{u}) (f : X ⟶ S) (_ : IsIntegral X) (_ : IsIntegral S) (_ : IsDominant f)
+    ∃ (X S : Scheme.{u}) (f : X ⟶ S) (_ : AlgebraicGeometry.IsIntegral X) (_ : AlgebraicGeometry.IsIntegral S) (_ : IsDominant f)
       (_ : LocallyOfFiniteType f) (I : X.IdealSheafData), IsLocallyPrincipal I := by
   exact ⟨Spec (.of (ULift.{u} ℤ)), Spec (.of (ULift.{u} ℤ)), 𝟙 _, inferInstance, inferInstance,
     inferInstance, inferInstance, ⊥, isLocallyPrincipal_bot⟩

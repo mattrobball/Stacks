@@ -29,15 +29,17 @@ through `s ∘ e`) differ by that transport, and the reindexing computation
 * [Stacks Project, Tag 044S](https://stacks.math.columbia.edu/tag/044S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.CategoryTheory Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The two composites of the unit with the target and with the source agree. -/
@@ -118,7 +120,7 @@ theorem reindexTarget_comparisonMorphism_identityArrow
   refine (Category.id_comp _).trans ?_
   rfl
 
-variable (F : QuotientStackModules G) (hF : F.IsQuasicoherentOnSite)
+variable (F : QuotientStackModules G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 include hF in
 /-- **The comparison map through `s ∘ a` is an isomorphism** for a quasi-coherent module on
@@ -166,3 +168,4 @@ theorem groupoidPullbackTransition_quotientStackTransition_identityArrow :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

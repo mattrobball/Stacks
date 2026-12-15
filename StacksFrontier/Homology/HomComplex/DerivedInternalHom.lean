@@ -47,11 +47,12 @@ composition and the diagonal are functorial in each of their three variables.
 * [Stacks Project, Tag 0A65](https://stacks.math.columbia.edu/tag/0A65)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedHom
 
@@ -369,3 +370,4 @@ end DerivedInternalHom.Model
 end StacksDraft.DerivedHom
 
 end
+end Stacks

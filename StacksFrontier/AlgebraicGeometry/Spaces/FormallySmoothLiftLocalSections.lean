@@ -90,15 +90,17 @@ Nor does it trivialise anything: that is [Stacks Project, Tag 03AJ] with the van
 * [Stacks Project, Tag 061K](https://stacks.math.columbia.edu/tag/061K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T T' : BigFppfOver B S hS}
 
 /-! ### Charts of the ambient space of the thickening -/
@@ -109,14 +111,14 @@ morphism of schemes becomes the relatively representable property by
 `CategoryTheory.MorphismProperty.relative_map` carries it to the Yoneda image, the inverse image
 property being stable under base change. -/
 theorem isEtaleChart_mk_yoneda_map {U : BigFppfOver B S hS} (j : U ⟶ T')
-    (hj : Etale ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j)) :
     IsEtaleChart B S hS (liftingProblemAmbient B S hS T').obj
       (CostructuredArrow.mk (yoneda.map j)) := by
   have := inverseImage_isStableUnderBaseChange B S hS
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   exact MorphismProperty.relative_map
     (show MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) j from hj)
 
 /-- The identity of a representable presheaf is an étale chart. -/
@@ -129,7 +131,7 @@ theorem isEtaleChart_mk_id (T' : BigFppfOver B S hS) :
 /-- The étale chart of the algebraic space `T'` represents named by an étale morphism of the
 site. -/
 abbrev liftingProblemChart {U : BigFppfOver B S hS} (j : U ⟶ T')
-    (hj : Etale ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j)) :
     SmallEtale B S hS (liftingProblemAmbient B S hS T').obj :=
   ⟨CostructuredArrow.mk (yoneda.map j), isEtaleChart_mk_yoneda_map B S hS j hj⟩
 
@@ -141,7 +143,7 @@ abbrev liftingProblemTopChart (T' : BigFppfOver B S hS) :
 
 /-- The arrow from an étale chart named by a morphism of the site to the chart `T'` itself. -/
 abbrev liftingProblemChartHom {U : BigFppfOver B S hS} (j : U ⟶ T')
-    (hj : Etale ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j)) :
     liftingProblemChart B S hS j hj ⟶ liftingProblemTopChart B S hS T' :=
   ObjectProperty.homMk (CostructuredArrow.homMk j (Category.comp_id _))
 
@@ -195,7 +197,7 @@ lifts.**  Over the chart named by an affine étale `j : U' ⟶ T'`, a section `z
 theorem isChartLift_of_formallySmoothEtaleLocally (i : T ⟶ T')
     (hi : IsSquareZeroClosedImmersion B S hS i) (x : F.obj (op T)) (y : G.obj (op T'))
     {U : BigFppfOver B S hS} (j : U ⟶ T')
-    (hj : Etale ((BigFppfOver.toScheme B S hS).map j)) (z : F.obj (op U))
+    (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j)) (z : F.obj (op U))
     (hz : f.app (op U) z = G.map j.op y)
     (hzx : ∀ (W : BigFppfOver B S hS) (p : W ⟶ T) (q : W ⟶ U),
       p ≫ i = q ≫ j → F.map p.op x = F.map q.op z) :
@@ -280,8 +282,8 @@ affine étale neighbourhood carrying a solution, by
 site is covering exactly when its arrows are jointly surjective on points. -/
 theorem liftingProblemLiftSieve_mem_topology_topChart
     (hfse : FormallySmoothEtaleLocally B S hS f)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i) (x : F.obj (op T))
     (y : G.obj (op T')) (hxy : f.app (op T) x = G.map i.op y) :
     liftingProblemLiftSieve B S hS hF hG f i hi x y (liftingProblemTopChart B S hS T') ∈
@@ -306,8 +308,8 @@ arbitrary chart `A` contains the pullback of that one along the arrow `A ⟶ T'`
 by stability of the topology under pullback. -/
 theorem exists_covering_nonempty_liftingProblemLifts
     (hfse : FormallySmoothEtaleLocally B S hS f)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i) (x : F.obj (op T))
     (y : G.obj (op T')) (hxy : f.app (op T) x = G.map i.op y)
     (A : SmallEtale B S hS (liftingProblemAmbient B S hS T').obj) :
@@ -324,3 +326,4 @@ theorem exists_covering_nonempty_liftingProblemLifts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

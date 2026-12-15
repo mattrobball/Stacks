@@ -85,7 +85,7 @@ adjoint the composite `Rj^{-1} ∘ R(fbar)^!` of right adjoints of its two facto
 `Rf^! = Ubar ⋙ Uj` for any such pair.  The hypothesis on `Ubar` is the only non-formal input,
 and for `f` separated of finite type it is supplied by Stacks Tag 0G2C. -/
 def derivedLowerShriekAdjunctionOfFactors {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {Uj : DerivedCategory.Plus (EtaleModules.{u, r} Λ j.space) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (adjImmersion : etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion ⊣ Uj)
@@ -117,7 +117,7 @@ adjoints. -/
 def derivedUpperShriekBaseChange {X' X Y' Y : Scheme.{u}}
     (g' : X' ⟶ X) {f' : X' ⟶ Y'} {f : X ⟶ Y} (g : Y' ⟶ Y)
     (_sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
     (Λ : Type r) [Ring Λ]
     {Uf : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}

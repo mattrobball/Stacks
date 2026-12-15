@@ -94,12 +94,14 @@ results below are in the same file as the attribute block.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u u₁ u₂ w
 
@@ -134,7 +136,7 @@ theorem presheafModulePushforward_isRightAdjoint_of_essentiallySmall
 
 namespace Stack.FlatFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- On the fppf site of an algebraic stack, the sheafification equivalences for
@@ -197,3 +199,4 @@ end Stack.FlatFppf
 end AlgebraicGeometry
 
 end
+end Stacks

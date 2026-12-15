@@ -48,10 +48,10 @@ equivalence `C/V ≌ (C/X)/(V/X)`, which reflects quasi-coherence. -/
 theorem isQuasicoherentOnSite_over_of_pushforward_overMap_quasicoherenceOverMapDescent
     (R : Sheaf (J.over X) RingCat.{w})
     (M : SheafOfModules.{w} R) {V : C} (f : V ⟶ X)
-    (hM : ((SheafOfModules.pushforward.{w} (F := Over.map f)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (F := Over.map f)
       (𝟙 (((Over.map f).sheafPushforwardContinuous RingCat.{w} (J.over V) (J.over X)).obj
-        R))).obj M).IsQuasicoherentOnSite) :
-    (M.over (Over.mk f)).IsQuasicoherentOnSite := by
+        R))).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over (Over.mk f))) := by
   let e : Over V ≌ Over (Over.mk f) := (Over.mk f).iteratedSliceEquiv.symm
   have : e.functor.IsContinuous (J.over V) ((J.over X).over (Over.mk f)) :=
     inferInstanceAs ((Over.mk f).iteratedSliceBackward.IsContinuous (J.over (Over.mk f).left) _)
@@ -80,10 +80,10 @@ theorem isQuasicoherentOnSite_of_pushforward_overMap_quasicoherenceOverMapDescen
     (R : Sheaf (J.over X) RingCat.{w})
     (M : SheafOfModules.{w} R) {I : Type (max u v)} {V : I → C} (f : ∀ i, V i ⟶ X)
     (hf : (J.over X).CoversTop (fun i ↦ Over.mk (f i)))
-    (hM : ∀ i, ((SheafOfModules.pushforward.{w} (F := Over.map (f i))
+    (hM : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (F := Over.map (f i))
       (𝟙 (((Over.map (f i)).sheafPushforwardContinuous RingCat.{w} (J.over (V i))
-        (J.over X)).obj R))).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        (J.over X)).obj R))).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   (isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite M).2
     ⟨I, fun i ↦ Over.mk (f i), hf,
       fun i ↦ isQuasicoherentOnSite_over_of_pushforward_overMap_quasicoherenceOverMapDescent R M
@@ -95,8 +95,8 @@ theorem isQuasicoherentOnSite_of_restrictScalars_of_isIso_quasicoherenceOverMapD
     {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R S : Sheaf J RingCat.{w}} (α : R ⟶ S) [IsIso α]
     (M : SheafOfModules.{w} S)
-    (hM : ((SheafOfModules.restrictScalars.{w} α).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{w} α).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((Stacks.Sheaves.RingedPoint.sheafRestrictScalarsCompIsoId α (inv α)
       (IsIso.inv_hom_id α)).app M)
@@ -110,14 +110,14 @@ theorem isQuasicoherentOnSite_pushforward_of_comp_eq_quasicoherenceOverMapDescen
     {E : Type*} [Category* E] {L : GrothendieckTopology E}
     (R : Sheaf J RingCat.{w}) (G₁ : D ⥤ E) (G₂ : E ⥤ C) (G : D ⥤ C) [G₁.IsContinuous K L]
     [G₂.IsContinuous L J] [G.IsContinuous K J] (hG : G₁ ⋙ G₂ = G) (M : SheafOfModules.{w} R)
-    (hM : ((SheafOfModules.pushforward.{w} (F := G₁)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (F := G₁)
       (𝟙 ((G₁.sheafPushforwardContinuous RingCat.{w} K L).obj
         ((G₂.sheafPushforwardContinuous RingCat.{w} L J).obj R)))).obj
         ((SheafOfModules.pushforward.{w} (F := G₂)
           (𝟙 ((G₂.sheafPushforwardContinuous RingCat.{w} L J).obj R))).obj
-            M)).IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{w} (F := G)
-      (𝟙 ((G.sheafPushforwardContinuous RingCat.{w} K J).obj R))).obj M).IsQuasicoherentOnSite := by
+            M)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (F := G)
+      (𝟙 ((G.sheafPushforwardContinuous RingCat.{w} K J).obj R))).obj M)) := by
   subst hG
   exact hM
 

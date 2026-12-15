@@ -23,9 +23,10 @@ ringed site of an algebraic space, an `AlgebraicGeometry.RingedSite.{u + 1, u, u
 equi-universe model, an `AlgebraicGeometry.RingedSite.{u, u, u}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u v u' v' w m
 
@@ -79,3 +80,4 @@ def pushforwardUnitIsoHet [IsIso ψ] (W : Y.C) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

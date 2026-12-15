@@ -45,15 +45,17 @@ the source's appeal to Stacks 03KO in the form that needs no separate graph.
 * [Stacks Project, Tag 0AGC](https://stacks.math.columbia.edu/tag/0AGC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -108,13 +110,13 @@ theorem exists_projectiveSpaceImmersion_of_isClosedImmersion
     Over.homMk (ObjectProperty.homMk (i ≫ projectiveSpaceOverMap n T.hom.hom)) (by ext1; exact hk)
   let base0 : X.obj ⟶ yoneda.obj (baseSiteObj B S hS) := hT.from X.obj
   let PX : AlgebraicSpaces B S hS :=
-    ⟨pullback base0 (yoneda.map toB), isAlgebraicSpace_pullback B S hS _ _ X.property
+    ⟨Limits.pullback base0 (yoneda.map toB), isAlgebraicSpace_pullback B S hS _ _ X.property
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)⟩
-  let immh : yoneda.obj Z ⟶ pullback base0 (yoneda.map toB) :=
+  let immh : yoneda.obj Z ⟶ Limits.pullback base0 (yoneda.map toB) :=
     pullback.lift q.hom (yoneda.map k) (hT.hom_ext _ _)
   -- The closed immersion.
-  let Q := pullback (yoneda.map tB) (yoneda.map toB)
-  let m : pullback base0 (yoneda.map toB) ⟶ Q :=
+  let Q := Limits.pullback (yoneda.map tB) (yoneda.map toB)
+  let m : Limits.pullback base0 (yoneda.map toB) ⟶ Q :=
     pullback.lift (pullback.fst base0 (yoneda.map toB) ≫ f.hom)
       (pullback.snd base0 (yoneda.map toB)) (hT.hom_ext _ _)
   have hm1 : m ≫ pullback.fst (yoneda.map tB) (yoneda.map toB) =
@@ -140,7 +142,7 @@ theorem exists_projectiveSpaceImmersion_of_isClosedImmersion
       (isSeparated_pullback B S hS f.hom _ hf)
   have hcomp : IsClosedImmersion B S hS (immh ≫ m) := by
     have w : ψ ≫ tB = k ≫ toB := (Over.mkIdTerminal (X := B.obj hS)).hom_ext _ _
-    let L : Z ⟶ pullback tB toB := pullback.lift ψ k w
+    let L : Z ⟶ Limits.pullback tB toB := pullback.lift ψ k w
     have hPt : IsPullback (yoneda.map (pullback.fst tB toB)) (yoneda.map (pullback.snd tB toB))
         (yoneda.map tB) (yoneda.map toB) :=
       (IsPullback.of_hasPullback tB toB).map yoneda
@@ -164,7 +166,7 @@ theorem exists_projectiveSpaceImmersion_of_isClosedImmersion
         (projectiveSpaceOverMap n T.hom.hom) ((BigFppfOver.toScheme B S hS).map tB)
         ((BigFppfOver.toScheme B S hS).map toB) :=
       (isPullback_projectiveSpaceOverMap n T.hom.hom).flip
-    obtain ⟨e, he1, he2⟩ : ∃ e : (BigFppfOver.toScheme B S hS).obj (pullback tB toB) ≅
+    obtain ⟨e, he1, he2⟩ : ∃ e : (BigFppfOver.toScheme B S hS).obj (Limits.pullback tB toB) ≅
         projectiveSpaceOver n T₀,
         e.hom ≫ pullback.fst (terminal.from T₀) (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
           (BigFppfOver.toScheme B S hS).map (pullback.fst tB toB) ∧
@@ -199,3 +201,4 @@ theorem exists_projectiveSpaceImmersion_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,6 +57,7 @@ variables, and instantiated through
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -71,11 +72,12 @@ attribute [local instance high]
 
 universe v₃ v₄ u₃ u₄ u
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 noncomputable section
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section
 
@@ -91,12 +93,12 @@ its adjoint transpose, a map from the pullback along `η` of the presheaf of mod
 one on `C₁`. -/
 def comparisonOfNatTrans {P : C₁ ⥤ C₂} {LA : C₂ ⥤ D} {LB : C₁ ⥤ D} (η : P ⋙ LA ⟶ LB)
     (R : Dᵒᵖ ⥤ RingCat.{u}) (M : PresheafOfModules.{u} R) :
-    (pullback (F := P) (Functor.whiskerRight (NatTrans.op η) R)).obj
-        ((pushforward₀ LB R).obj M) ⟶
-      (pushforward₀ LA R).obj M :=
-  ((pullbackPushforwardAdjunction.{u} (F := P)
-      (Functor.whiskerRight (NatTrans.op η) R)).homEquiv ((pushforward₀ LB R).obj M)
-    ((pushforward₀ LA R).obj M)).symm (pushforwardOfNatTrans η R M)
+    (_root_.PresheafOfModules.pullback (F := P) (Functor.whiskerRight (NatTrans.op η) R)).obj
+        ((_root_.PresheafOfModules.pushforward₀ LB R).obj M) ⟶
+      (_root_.PresheafOfModules.pushforward₀ LA R).obj M :=
+  ((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{u} (F := P)
+      (Functor.whiskerRight (NatTrans.op η) R)).homEquiv ((_root_.PresheafOfModules.pushforward₀ LB R).obj M)
+    ((_root_.PresheafOfModules.pushforward₀ LA R).obj M)).symm (pushforwardOfNatTrans η R M)
 
 /-- **The comparison morphism of a natural transformation is unchanged by precomposing the
 coefficients with a functor**, on the nose: the comparison morphism of `η` for the presheaf of
@@ -104,7 +106,7 @@ modules obtained from `M` by precomposition with `G` is the comparison morphism 
 `Functor.whiskerRight η G` for `M` itself. -/
 theorem comparisonOfNatTrans_pushforward₀ {P : C₁ ⥤ C₂} {LA : C₂ ⥤ D} {LB : C₁ ⥤ D}
     (η : P ⋙ LA ⟶ LB) (G : D ⥤ E) (R : Eᵒᵖ ⥤ RingCat.{u}) (M : PresheafOfModules.{u} R) :
-    comparisonOfNatTrans η (G.op ⋙ R) ((pushforward₀ G R).obj M) =
+    comparisonOfNatTrans η (G.op ⋙ R) ((_root_.PresheafOfModules.pushforward₀ G R).obj M) =
       comparisonOfNatTrans (LA := LA ⋙ G) (LB := LB ⋙ G) (Functor.whiskerRight η G) R M :=
   rfl
 
@@ -117,10 +119,10 @@ theorem isLocallySurjective_comparisonOfNatTrans_pushforward₀ {P : C₁ ⥤ C�
     (hA : LA ⋙ G = LA') (hB : LB ⋙ G = LB')
     (hη : HEq (Functor.whiskerRight η G) η') (J : GrothendieckTopology C₂)
     (hs : Presheaf.IsLocallySurjective J
-      ((toPresheaf (LA'.op ⋙ R)).map (comparisonOfNatTrans η' R M))) :
+      ((_root_.PresheafOfModules.toPresheaf (LA'.op ⋙ R)).map (comparisonOfNatTrans η' R M))) :
     Presheaf.IsLocallySurjective J
-      ((toPresheaf (LA.op ⋙ (G.op ⋙ R))).map
-        (comparisonOfNatTrans η (G.op ⋙ R) ((pushforward₀ G R).obj M))) := by
+      ((_root_.PresheafOfModules.toPresheaf (LA.op ⋙ (G.op ⋙ R))).map
+        (comparisonOfNatTrans η (G.op ⋙ R) ((_root_.PresheafOfModules.pushforward₀ G R).obj M))) := by
   subst hA hB
   obtain rfl : Functor.whiskerRight η G = η' := eq_of_heq hη
   exact hs
@@ -236,3 +238,5 @@ theorem exists_smallExtendRestriction_of_vanishingHypotheses
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

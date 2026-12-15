@@ -127,9 +127,10 @@ chart is separated, which is what replaces affineness across the recursion.
 * [Stacks Project, Tag 09YB](https://stacks.math.columbia.edu/tag/09YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -180,12 +181,12 @@ theorem exists_notMem_range_toScheme_map_pullback_snd_of_notMem_range
   obtain ⟨z, hz1, -⟩ := exists_points_of_isPullback B S hS (hΨ.isPullback' ξ) a t hat
   refine ⟨pointsEquivScheme B S hS (hΨ.pullback ξ) z, ?_⟩
   rintro ⟨b, hb⟩
-  set z' := (pointsEquivScheme B S hS (pullback σ (hΨ.fst' ξ))).symm b with hz'
-  have hzz : pointsMap B S hS (yoneda.obj (pullback σ (hΨ.fst' ξ)))
+  set z' := (pointsEquivScheme B S hS (Limits.pullback σ (hΨ.fst' ξ))).symm b with hz'
+  have hzz : pointsMap B S hS (yoneda.obj (Limits.pullback σ (hΨ.fst' ξ)))
       (yoneda.map (pullback.snd σ (hΨ.fst' ξ))) z' = z := by
     refine (pointsEquivScheme B S hS (hΨ.pullback ξ)).injective ?_
     rwa [pointsEquivScheme_pointsMap_yoneda, hz', Equiv.apply_symm_apply]
-  refine ha ⟨pointsMap B S hS (yoneda.obj (pullback σ (hΨ.fst' ξ)))
+  refine ha ⟨pointsMap B S hS (yoneda.obj (Limits.pullback σ (hΨ.fst' ξ)))
     (yoneda.map (pullback.fst σ (hΨ.fst' ξ))) z', ?_⟩
   rw [← pointsMap_comp_apply, ← Functor.map_comp, pullback.condition,
     Functor.map_comp, pointsMap_comp_apply, hzz, hz1]
@@ -230,7 +231,7 @@ private theorem exists_isPullback_isFiniteLocallyFreeOfRank_le_of_iso_pullback
       IsPullback c (yoneda.map q) (j ≫ π) ζ →
         ∃ r : ℕ, r ≤ d ∧
           IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) r)
-    (eP : yoneda.obj P ≅ pullback (j ≫ π) π)
+    (eP : yoneda.obj P ≅ Limits.pullback (j ≫ π) π)
     (hΨ : yoneda.relativelyRepresentable (eP.hom ≫ pullback.snd (j ≫ π) π)) :
     ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS)
       (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
@@ -242,7 +243,7 @@ private theorem exists_isPullback_isFiniteLocallyFreeOfRank_le_of_iso_pullback
   intro k hk T eT ξ
   have ht : IsPullback (eP.hom ≫ pullback.fst (j ≫ π) π) (eP.hom ≫ pullback.snd (j ≫ π) π)
       (j ≫ π) π :=
-    (IsPullback.of_hasPullback (j ≫ π) π).isoVertex eP
+    (CategoryTheory.IsPullback.isoVertex (IsPullback.of_hasPullback (j ≫ π) π) eP)
   obtain ⟨r, hrd, hrank⟩ := hd k hk T eT (ξ ≫ π) (hΨ.pullback ξ) (hΨ.snd ξ)
     (yoneda.map (hΨ.fst' ξ) ≫ eP.hom ≫ pullback.fst (j ≫ π) π)
     (IsPullback.paste_horiz (hΨ.isPullback' ξ) ht)
@@ -306,19 +307,19 @@ theorem exists_graphComplement_isEtale_isFiniteLocallyFreeOfRank_lt
   obtain ⟨C, hCo, hCc, -, -, -, -, hCpt⟩ :=
     exists_graphComplement_decomposition B S hS hU hY hX j π hjEt hp hπsep
   -- both the fibre product and the complementary summand are schemes
-  have hPrep : (pullback (j ≫ π) π).IsRepresentable :=
+  have hPrep : (Limits.pullback (j ≫ π) π).IsRepresentable :=
     isRepresentable_pullback_of_isIntegralHom B S hS j π hU hY hX hπ
       (inferInstanceAs (Functor.IsRepresentable (yoneda.obj U)))
   have hCrep : C.toFunctor.IsRepresentable :=
     isRepresentable_graphComplement B S hS j π hU hY hX hπ
       (inferInstanceAs (Functor.IsRepresentable (yoneda.obj U))) C hCc
-  set eP : yoneda.obj (pullback (j ≫ π) π).reprX ≅ pullback (j ≫ π) π :=
-    (pullback (j ≫ π) π).reprW
+  set eP : yoneda.obj (Limits.pullback (j ≫ π) π).reprX ≅ Limits.pullback (j ≫ π) π :=
+    (Limits.pullback (j ≫ π) π).reprW
   set eW : yoneda.obj C.toFunctor.reprX ≅ C.toFunctor := C.toFunctor.reprW
-  set σ : C.toFunctor.reprX ⟶ (pullback (j ≫ π) π).reprX :=
+  set σ : C.toFunctor.reprX ⟶ (Limits.pullback (j ≫ π) π).reprX :=
     yoneda.preimage (eW.hom ≫ C.ι ≫ eP.inv)
   have hmapσ : yoneda.map σ = eW.hom ≫ C.ι ≫ eP.inv := yoneda.map_preimage _
-  set Ψ : yoneda.obj (pullback (j ≫ π) π).reprX ⟶ Y :=
+  set Ψ : yoneda.obj (Limits.pullback (j ≫ π) π).reprX ⟶ Y :=
     eP.hom ≫ pullback.snd (j ≫ π) π with hΨdef
   -- the inclusion of the summand is an open immersion of schemes
   have hσsp : IsOpenImmersion B S hS (yoneda.map σ) := by
@@ -467,3 +468,4 @@ theorem exists_isOpenSubspace_chart_isFiniteLocallyFreeOfRank_lt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

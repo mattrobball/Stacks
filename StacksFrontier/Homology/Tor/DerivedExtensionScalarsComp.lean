@@ -62,9 +62,10 @@ naturality transports invertibility along it.
 * [Stacks Project, Tag 08HW](https://stacks.math.columbia.edu/tag/08HW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars CochainComplex.KFlat
 
 namespace StacksDraft.DerivedExtensionScalarsComp
@@ -134,11 +135,11 @@ instance isIso_derivedExtensionScalarsCompHom :
     IsIso (derivedExtensionScalarsCompHom f g) := by
   have key (X : DerivedCategory (ModuleCat.{u} R)) :
       IsIso ((derivedExtensionScalarsCompHom f g).app X) := by
-    have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+    have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
         IsIso ((derivedExtensionScalarsCompHom f g).app (DerivedCategory.Q.obj P)) := by
       have hD := (totalDerivedExtensionScalars.{u, u, u} (g.comp f)).comparison_isIso_of_kFlat P hP
       have hfP := (totalDerivedExtensionScalars.{u, u, u} f).comparison_isIso_of_kFlat P hP
-      have hbase : ((CochainComplex.extendScalars f).obj P).KFlat := kFlat_baseChange f P hP
+      have hbase : (Stacks.CochainComplex.KFlat ((CochainComplex.extendScalars f).obj P)) := kFlat_baseChange f P hP
       have hgP := (totalDerivedExtensionScalars.{u, u, u} g).comparison_isIso_of_kFlat
         (((ModuleCat.extendScalars f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) hbase
       have hm : IsIso ((totalDerivedExtensionScalars.{u, u, u} g).functor.map
@@ -264,3 +265,4 @@ end Transport
 end StacksDraft.DerivedExtensionScalarsComp
 
 end
+end Stacks

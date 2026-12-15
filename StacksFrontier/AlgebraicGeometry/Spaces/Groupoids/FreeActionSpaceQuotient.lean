@@ -128,15 +128,17 @@ is the graph of the action rather than the kernel pair of a chart.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G : Type u} [Group G]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [∀ T, MulAction G (X.obj T)]
 
@@ -181,13 +183,13 @@ end Action
 /-- Being surjective after every representable base change, for a morphism of presheaves on the
 big fppf site of `S`. -/
 abbrev IsChartSurjective : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
-  (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
 
 /-- Being étale after every representable base change, for a morphism of presheaves on the big
 fppf site of `S`. -/
 abbrev IsChartEtale : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
-  (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
 
 section Twist
@@ -239,20 +241,20 @@ theorem twistObj_w (g : G) (T : BigFppfOver B S hS) (r : T ⟶ twistObj hnat φ 
 
 /-- The second projection of a twisted relation is étale when the chart is. -/
 theorem etale_twistSource (hetale : IsChartEtale φ) (g : G) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (twistSource hnat φ hrep g) :=
   hetale.property (twistedChart hnat φ g) _ _ (isPullback_twistObj hnat φ hrep g)
 
 /-- The first projection of a twisted relation is étale when the chart is. -/
 theorem etale_twistTarget (hetale : IsChartEtale φ) (g : G) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (twistTarget hnat φ hrep g) :=
   (isChartEtale_twistedChart hnat φ hetale g).property φ _ _
     (isPullback_twistObj hnat φ hrep g).flip
 
 /-- The second projection of a twisted relation is surjective when the chart is. -/
 theorem surjective_twistSource (hsurj : IsChartSurjective φ) (g : G) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (twistSource hnat φ hrep g) :=
   hsurj.property (twistedChart hnat φ g) _ _ (isPullback_twistObj hnat φ hrep g)
 
@@ -333,17 +335,17 @@ theorem eq_of_common_twistPoint (hfree : IsFreeOnNonemptyPoints B S hS G X) {g g
 
 /-- The underlying scheme of an object of the site, in the `Over S` idiom used by the
 pre-relations. -/
-abbrev postScheme (V : BigFppfOver B S hS) : Scheme.{u} :=
+abbrev postScheme (V : BigFppfOver B S hS) : AlgebraicGeometry.Scheme.{u} :=
   ((Over.post B.inclusion).obj V).left
 
 /-- A morphism of schemes out of a scheme presented as an object of the site, compatible with
 the structure morphisms, as a morphism of site objects. -/
-private def siteHom {Y : Scheme.{u}} (hY : B.Contains Y) (σ : Y ⟶ S)
+private def siteHom {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (σ : Y ⟶ S)
     {V : BigFppfOver B S hS} (h : Y ⟶ postScheme V)
     (w : h ≫ ((Over.post B.inclusion).obj V).hom = σ) : BigFppfOver.mk B S hS hY σ ⟶ V :=
   Over.homMk (ObjectProperty.homMk h) (by apply ObjectProperty.hom_ext; exact w)
 
-private theorem left_map_siteHom {Y : Scheme.{u}} (hY : B.Contains Y) (σ : Y ⟶ S)
+private theorem left_map_siteHom {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (σ : Y ⟶ S)
     {V : BigFppfOver B S hS} (h : Y ⟶ postScheme V)
     (w : h ≫ ((Over.post B.inclusion).obj V).hom = σ) :
     ((Over.post B.inclusion).map (siteHom hY σ h w)).left = h := rfl
@@ -351,7 +353,7 @@ private theorem left_map_siteHom {Y : Scheme.{u}} (hY : B.Contains Y) (σ : Y �
 /-- Two points of the twisted relations with a common monomorphic source over `U ×_S U` have
 the same index, when the source is nonempty. -/
 private theorem eq_of_mono_cospan (hfree : IsFreeOnNonemptyPoints B S hS G X) {g g' : G}
-    {A : Scheme.{u}} (hA : Nonempty A)
+    {A : AlgebraicGeometry.Scheme.{u}} (hA : Nonempty A)
     (p : A ⟶ postScheme (twistObj hnat φ hrep g)) (q : A ⟶ postScheme (twistObj hnat φ hrep g'))
     (hp : Mono p)
     (hpq : p ≫ (twistPre hnat φ hrep g).left = q ≫ (twistPre hnat φ hrep g').left) :
@@ -387,7 +389,7 @@ theorem disjoint_range_twistPre (hfree : IsFreeOnNonemptyPoints B S hS G X) {g g
     (hne : g ≠ g') :
     Disjoint (Set.range (twistPre hnat φ hrep g).left.base)
       (Set.range (twistPre hnat φ hrep g').left.base) := by
-  rw [← Scheme.isEmpty_pullback_iff]
+  rw [← AlgebraicGeometry.Scheme.isEmpty_pullback_iff]
   refine ⟨fun w => hne ?_⟩
   have hm' : Mono ((twistPre hnat φ hrep g').left) :=
     Over.mono_left_of_mono (twistPre hnat φ hrep g')
@@ -403,9 +405,9 @@ a base change of the chart. -/
 theorem nonempty_twistObj (hsurj : IsChartSurjective φ) (hU : Nonempty (postScheme U)) (g : G) :
     Nonempty (postScheme (twistObj hnat φ hrep g)) := by
   obtain ⟨x⟩ := hU
-  have : Surjective ((BigFppfOver.toScheme B S hS).map (twistSource hnat φ hrep g)) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (twistSource hnat φ hrep g)) :=
     surjective_twistSource hnat φ hrep hsurj g
-  obtain ⟨y, -⟩ := Scheme.Hom.surjective
+  obtain ⟨y, -⟩ := AlgebraicGeometry.Scheme.Hom.surjective
     ((BigFppfOver.toScheme B S hS).map (twistSource hnat φ hrep g)) x
   exact ⟨y⟩
 
@@ -439,7 +441,7 @@ theorem mk_le_of_isFreeOnNonemptyPoints (hfree : IsFreeOnNonemptyPoints B S hS G
 /-! ### The relation `R = ∐_{g ∈ G} R g` inside the site -/
 
 /-- The ambient product `V ×_S V` of the twisted relations on `V`, as a scheme. -/
-noncomputable abbrev twistProd (V : BigFppfOver B S hS) : Scheme.{u} :=
+noncomputable abbrev twistProd (V : BigFppfOver B S hS) : AlgebraicGeometry.Scheme.{u} :=
   ((Over.post B.inclusion).obj V ⨯ (Over.post B.inclusion).obj V : Over S).left
 
 /-- The index set of the relation of Tag 071S: the group elements whose twisted relation is
@@ -474,11 +476,11 @@ theorem exists_twistRelation (hfree : IsFreeOnNonemptyPoints B S hS G X) :
           (Set.range ((BigFppfOver.toScheme B S hS).map (c k')))) ∧
       (∀ z : postScheme R, ∃ k,
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (c k))) := by
-  have hP : (twistProd
-      U).size < B.cutoff := B.contains_prod_left _ _ U.left.property U.left.property
+  have hP : (AlgebraicGeometry.Scheme.size (twistProd
+      U)) < B.cutoff := B.contains_prod_left _ _ U.left.property U.left.property
   obtain ⟨R, c, hoi, hne, hcov⟩ := BigFppfOver.exists_coproduct_of_size_le B S hS
     (fun k : twistSupport hnat φ hrep => twistObj hnat φ hrep k.val)
-    (μ := max (2 ^ Cardinal.mk (twistProd U)) (twistProd U).size)
+    (μ := max (2 ^ Cardinal.mk (twistProd U)) (AlgebraicGeometry.Scheme.size (twistProd U)))
     (le_max_of_le_right (Scheme.aleph0_le_size _))
     (Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit hP)
     ((mk_twistSupport_le hnat φ hrep hfree).trans (le_max_of_le_left (Cardinal.cantor _).le))
@@ -597,8 +599,8 @@ theorem twistRelationIncl_source (k : twistSupport hnat φ hrep) :
 
 /-- The twisted relations as an open cover of the relation of Tag 071S. -/
 noncomputable def twistRelationCover :
-    Scheme.OpenCover ((BigFppfOver.toScheme B S hS).obj (twistRelation hnat φ hrep hfree)) :=
-  Scheme.Cover.mkOfCovers (twistSupport hnat φ hrep)
+    AlgebraicGeometry.Scheme.OpenCover ((BigFppfOver.toScheme B S hS).obj (twistRelation hnat φ hrep hfree)) :=
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers (twistSupport hnat φ hrep)
     (fun k => (BigFppfOver.toScheme B S hS).obj (twistObj hnat φ hrep k.val))
     (fun k => (BigFppfOver.toScheme B S hS).map (twistRelationIncl hnat φ hrep hfree k))
     (fun z => by
@@ -609,18 +611,18 @@ noncomputable def twistRelationCover :
 /-- A morphism out of the relation of Tag 071S is étale when it is étale on each twisted
 relation. -/
 private theorem etale_twistRelation_of_incl (f : twistRelation hnat φ hrep hfree ⟶ U)
-    (h : ∀ k : twistSupport hnat φ hrep, Etale ((BigFppfOver.toScheme B S hS).map
+    (h : ∀ k : twistSupport hnat φ hrep, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (twistRelationIncl hnat φ hrep hfree k) ≫ (BigFppfOver.toScheme B S hS).map f)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f := by
-  have : IsZariskiLocalAtSource @Etale.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  exact IsZariskiLocalAtSource.of_openCover (twistRelationCover hnat φ hrep hfree) h
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (twistRelationCover hnat φ hrep hfree) h
 
 /-- **Both projections of the relation of Tag 071S are étale**, being étale on each twisted
 relation, where they are the projections of a base change of the chart. -/
 theorem etale_twistRelationSource (hetale : IsChartEtale φ) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (twistRelationSource hnat φ hrep hfree) :=
   etale_twistRelation_of_incl hnat φ hrep hfree _ fun k => by
     rw [← Functor.map_comp, twistRelationIncl_source]
@@ -628,7 +630,7 @@ theorem etale_twistRelationSource (hetale : IsChartEtale φ) :
 
 /-- The target map of the relation of Tag 071S is étale when the chart is. -/
 theorem etale_twistRelationTarget (hetale : IsChartEtale φ) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (twistRelationTarget hnat φ hrep hfree) :=
   etale_twistRelation_of_incl hnat φ hrep hfree _ fun k => by
     rw [← Functor.map_comp, twistRelationIncl_target]
@@ -642,7 +644,7 @@ theorem hom_ext_of_isEmpty {W Y : BigFppfOver B S hS}
     (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj W)) (a b : W ⟶ Y) : a = b := by
   have := hW
   exact (BigFppfOver.toScheme B S hS).map_injective
-    ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).hom_ext _ _)
+    ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).hom_ext _ _)
 
 /-- There is a morphism of the site out of an object with empty underlying scheme into any
 object: the initial morphism of schemes is compatible with the structure morphisms. -/
@@ -650,8 +652,8 @@ theorem nonempty_hom_of_isEmpty {W Y : BigFppfOver B S hS}
     (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj W)) : Nonempty (W ⟶ Y) := by
   have := hW
   obtain ⟨ψ, -⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X := W) (Y := Y)
-    ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).to _)
-    ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).hom_ext _ _)
+    ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).to _)
+    ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj W)).hom_ext _ _)
   exact ⟨ψ⟩
 
 /-- The base change of an open immersion of the site along any morphism is again an open
@@ -680,9 +682,9 @@ theorem mem_range_pullbackFst {T Y Z : BigFppfOver B S hS} (r : T ⟶ Z) (c : Y 
   have h : ((BigFppfOver.toScheme B S hS).map (pullback.fst r c)).opensRange =
       (BigFppfOver.toScheme B S hS).map r ⁻¹ᵁ
         ((BigFppfOver.toScheme B S hS).map c).opensRange := by
-    rw [← Scheme.Hom.opensRange_pullbackFst ((BigFppfOver.toScheme B S hS).map c)
+    rw [← AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst ((BigFppfOver.toScheme B S hS).map c)
       ((BigFppfOver.toScheme B S hS).map r)]
-    simpa only [hp.isoPullback_hom_fst] using Scheme.Hom.opensRange_comp_of_isIso
+    simpa only [hp.isoPullback_hom_fst] using AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso
       hp.isoPullback.hom (pullback.fst ((BigFppfOver.toScheme B S hS).map r)
         ((BigFppfOver.toScheme B S hS).map c))
   exact SetLike.ext_iff.mp h x
@@ -965,11 +967,11 @@ theorem isEtaleEquivalenceRelation_twistRelation (hetale : IsChartEtale φ) :
     rw [htgt, hsrc]
     exact isEquivalenceRelation_of_isPullback B S hS (twistQuotientChart hnat φ) _ _
       (isPullback_twistRelation hnat φ hrep hfree)
-  have : Etale (relation B S hS (twistRelationSource hnat φ hrep hfree)
+  have : AlgebraicGeometry.Etale (relation B S hS (twistRelationSource hnat φ hrep hfree)
       (twistRelationTarget hnat φ hrep hfree)).source.left := by
     rw [hsrc]
     exact etale_twistRelationSource hnat φ hrep hfree hetale
-  have : Etale (relation B S hS (twistRelationSource hnat φ hrep hfree)
+  have : AlgebraicGeometry.Etale (relation B S hS (twistRelationSource hnat φ hrep hfree)
       (twistRelationTarget hnat φ hrep hfree)).target.left := by
     rw [htgt]
     exact etale_twistRelationTarget hnat φ hrep hfree hetale
@@ -1041,9 +1043,9 @@ theorem isAlgebraicSpace_orbitQuotientSheaf_of_isFreeOnNonemptyPoints
     isLocallySurjective_of_surjective_etale B S hS _
       (quotientMap_surjective_unconditional B S hS s t)
       (quotientMap_etale_unconditional B S hS s t)
-  have hcq := Sheaf.isColimitCoforkOfKernelPair tf sf qf hwq
+  have hcq := CategoryTheory.Sheaf.isColimitCoforkOfKernelPair tf sf qf hwq
     (fun V x y hxy => Limits.Types.exists_of_isPullback (hsq.app (Opposite.op V)) x y hxy) hlocq
-  have hcp := Sheaf.isColimitCoforkOfKernelPair tf sf pf hwp
+  have hcp := CategoryTheory.Sheaf.isColimitCoforkOfKernelPair tf sf pf hwp
     (fun V x y hxy => Limits.Types.exists_of_isPullback (hsq'.app (Opposite.op V)) x y hxy) hlocp
   exact isAlgebraicSpace_of_iso B S hS
     ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type u)).mapIso
@@ -1055,3 +1057,4 @@ end Tag071S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

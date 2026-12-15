@@ -67,13 +67,15 @@ and the second page of the spectral sequence of the second filtration is the ite
 * [Stacks, Tag 012M](https://stacks.math.columbia.edu/tag/012M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughInjectives C]
   [HasDerivedCategory.{max u v} C]
@@ -82,12 +84,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughInjectives C]
 transport to `AddCommGrpCat.{max u v}` and a shift of the starting page, abutment to `Ext`. -/
 private theorem abutsTo_ext_shiftStart (K : CochainComplex C ℤ) (hK : CochainComplex.minus C K)
     (F : C) {E : CohomologicalSpectralSequence AddCommGrpCat.{v} 0} {r₁ : ℤ} (h : 0 ≤ r₁)
-    (hAbuts : SpectralSequence.AbutsTo E (fun n ↦
+    (hAbuts : CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦
       (homBicomplexTotal K (injectiveResolutionSingle F).cocomplex hK
         (injectiveResolutionSingle F).boundedBelow).homology n)) :
-    SpectralSequence.AbutsTo ((E.map AddCommGrpCat.uliftFunctor.{max u v, v}).shiftStart h)
+    CategoryTheory.SpectralSequence.AbutsTo
+      (CategoryTheory.SpectralSequence.shiftStart
+        (CategoryTheory.SpectralSequence.map (E := E) AddCommGrpCat.uliftFunctor.{max u v, v}) h)
       (fun n ↦ AddCommGrpCat.of
-        (DerivedCategory.Ext (DerivedCategory.Q.obj K)
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K)
           ((DerivedCategory.singleFunctor C 0).obj F) n)) :=
   ((hAbuts.map AddCommGrpCat.uliftFunctor.{max u v, v}).of_iso (fun n ↦
     (AddEquiv.ulift.trans (homBicomplexTotalHomologyAddEquivExt K F hK n)).toAddCommGrpIso
@@ -106,10 +110,10 @@ public theorem exists_cohomologyExtSpectralSequence (K : CochainComplex C ℤ)
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{max u v} 2,
       (∀ i j : ℤ, Nonempty
         ((E.page 2).X (i, j) ≅
-          AddCommGrpCat.of (Abelian.zExt (K.homology (-j)) F i))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦
+          AddCommGrpCat.of (CategoryTheory.Abelian.zExt (K.homology (-j)) F i))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦
         AddCommGrpCat.of
-          (DerivedCategory.Ext (DerivedCategory.Q.obj K)
+          (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K)
             ((DerivedCategory.singleFunctor C 0).obj F) n)) := by
   classical
   let I := (injectiveResolutionSingle F).cocomplex
@@ -119,14 +123,14 @@ public theorem exists_cohomologyExtSpectralSequence (K : CochainComplex C ℤ)
   let : B.HasTotal (ComplexShape.up ℤ) :=
     HomologicalComplex₂.hasTotal_of_finite B (ComplexShape.up ℤ) hfin
   let U := AddCommGrpCat.uliftFunctor.{max u v, v}
-  let E := CochainComplex.filteredSpectralSequence B.totalFiltration₂
+  let E := CochainComplex.filteredSpectralSequence (HomologicalComplex₂.totalFiltration₂ B)
   obtain ⟨e, -, hδ, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    B.totalFiltration₂ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  obtain ⟨-, -, hE2⟩ := B.exists_iso_pages_totalFiltration₂ _ (fun _ _ => rfl) _
-    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) E e hδ
+    (HomologicalComplex₂.totalFiltration₂ B) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  obtain ⟨-, -, hE2⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ B _ (fun _ _ => rfl) _
+    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) E e hδ)
   have hAbuts := CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite'
-    B.totalFiltration₂ (B.isDegreewiseFinite_totalFiltration₂ hfin)
-  refine ⟨(E.map U).shiftStart zero_le_two, fun i j => ?_, ?_⟩
+    (HomologicalComplex₂.totalFiltration₂ B) ((HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ B hfin))
+  refine ⟨(CategoryTheory.SpectralSequence.shiftStart ((CategoryTheory.SpectralSequence.map (E := E) U)) zero_le_two), fun i j => ?_, ?_⟩
   · obtain ⟨h₂⟩ := hE2 i j
     exact ⟨U.mapIso h₂ ≪≫ (AddEquiv.ulift.trans
       (HomBicomplex.homologyHomologyAddEquivZExt K I F hf i j)).toAddCommGrpIso⟩
@@ -144,10 +148,10 @@ public theorem exists_termwiseExtSpectralSequence (K : CochainComplex C ℤ)
     (hK : CochainComplex.minus C K) (F : C) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{max u v} 1,
       (∀ i j : ℤ, Nonempty
-        ((E.page 1).X (i, j) ≅ AddCommGrpCat.of (Abelian.zExt (K.X (-i)) F j))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦
+        ((E.page 1).X (i, j) ≅ AddCommGrpCat.of (CategoryTheory.Abelian.zExt (K.X (-i)) F j))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦
         AddCommGrpCat.of
-          (DerivedCategory.Ext (DerivedCategory.Q.obj K)
+          (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K)
             ((DerivedCategory.singleFunctor C 0).obj F) n)) := by
   classical
   let I := (injectiveResolutionSingle F).cocomplex
@@ -157,14 +161,14 @@ public theorem exists_termwiseExtSpectralSequence (K : CochainComplex C ℤ)
   let : B.HasTotal (ComplexShape.up ℤ) :=
     HomologicalComplex₂.hasTotal_of_finite B (ComplexShape.up ℤ) hfin
   let U := AddCommGrpCat.uliftFunctor.{max u v, v}
-  let E := CochainComplex.filteredSpectralSequence B.totalFiltration₁
+  let E := CochainComplex.filteredSpectralSequence (HomologicalComplex₂.totalFiltration₁ B)
   obtain ⟨e, -, hδ, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    B.totalFiltration₁ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  obtain ⟨-, ⟨β, -⟩, -⟩ := B.exists_iso_pages_totalFiltration₁ _ (fun _ _ => rfl) _
-    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) E e hδ
+    (HomologicalComplex₂.totalFiltration₁ B) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  obtain ⟨-, ⟨β, -⟩, -⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₁ B _ (fun _ _ => rfl) _
+    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) E e hδ)
   have hAbuts := CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite'
-    B.totalFiltration₁ (B.isDegreewiseFinite_totalFiltration₁ hfin)
-  refine ⟨(E.map U).shiftStart zero_le_one, fun i j => ?_, ?_⟩
+    (HomologicalComplex₂.totalFiltration₁ B) ((HomologicalComplex₂.isDegreewiseFinite_totalFiltration₁ B hfin))
+  refine ⟨(CategoryTheory.SpectralSequence.shiftStart ((CategoryTheory.SpectralSequence.map (E := E) U)) zero_le_one), fun i j => ?_, ?_⟩
   · exact ⟨U.mapIso (β i j) ≪≫ (AddEquiv.ulift.trans
       (HomBicomplex.rowHomologyAddEquivZExt K I F hf i j)).toAddCommGrpIso⟩
   · exact abutsTo_ext_shiftStart K hK F zero_le_one hAbuts
@@ -172,3 +176,4 @@ public theorem exists_termwiseExtSpectralSequence (K : CochainComplex C ℤ)
 end CochainComplex
 
 end
+end Stacks

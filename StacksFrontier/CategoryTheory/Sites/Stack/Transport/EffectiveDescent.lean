@@ -21,17 +21,20 @@ file proves that if every descent datum in `𝒳` relative to a covering sieve i
 -- arguments are only found after unfolding the composite; each of them that needs this carries
 -- `set_option backward.isDefEq.respectTransparency false in`.
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 namespace BasedCategory.Equivalence
+open scoped _root_.CategoryTheory.BasedCategory
 
-variable {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+variable {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
   (e : BasedCategory.Equivalence 𝒳 𝒴)
 
 -- Every declaration below is a statement about `e`, but several mention it only in their proofs.
@@ -49,7 +52,7 @@ instance isHomLift_counitInv (y : 𝒴.obj) : 𝒴.p.IsHomLift (𝟙 (𝒴.p.obj
   e.counitIso.inv.app_isHomLift y
 
 /-- Each component of the inverse of the counit of an equivalence over `𝒞` is an isomorphism. -/
-instance isIso_counitInv (y : 𝒴.obj) : IsIso (e.counitInv y) := by
+instance isIso_counitInv (y : 𝒴.obj) : CategoryTheory.IsIso (e.counitInv y) := by
   refine ⟨e.counitIso.hom.toNatTrans.app y, ?_, ?_⟩
   · change (e.counitIso.inv ≫ e.counitIso.hom).toNatTrans.app y = _
     rw [e.counitIso.inv_hom_id]; rfl
@@ -64,10 +67,10 @@ lemma counitInv_naturality {y y' : 𝒴.obj} (m : y ⟶ y') :
 set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 026F (3) transports along an equivalence over `𝒞`.** If every descent datum in `𝒳`
 relative to a covering sieve of `J` is effective, then so is every descent datum in `𝒴`. -/
-theorem hasEffectiveDescent [𝒳.p.IsFibered] [𝒴.p.IsFibered] (J : GrothendieckTopology 𝒞)
-    (h : HasEffectiveDescent 𝒳.p J) : HasEffectiveDescent 𝒴.p J := by
+theorem hasEffectiveDescent [𝒳.p.IsFibered] [𝒴.p.IsFibered] (J : CategoryTheory.GrothendieckTopology 𝒞)
+    (h : Functor.HasEffectiveDescent 𝒳.p J) : Functor.HasEffectiveDescent 𝒴.p J := by
   intro U R hR D
-  obtain ⟨x, ζ, hζcart, hglue⟩ := h R hR (SieveDescentDatum.mapEquiv e.symm D)
+  obtain ⟨x, ζ, hζcart, hglue⟩ := h R hR (Functor.SieveDescentDatum.mapEquiv e.symm D)
   refine ⟨e.fiberMap x, fun V f hf => e.counitInv (D.obj f hf).val ≫ e.functor.map (ζ f hf), ?_, ?_⟩
   · intro V f hf
     have := hζcart f hf
@@ -80,44 +83,45 @@ theorem hasEffectiveDescent [𝒳.p.IsFibered] [𝒴.p.IsFibered] (J : Grothendi
       IsStronglyCartesian.of_isIso 𝒴.p (𝟙 V) _
     have hcomp : 𝒴.p.IsStronglyCartesian (𝟙 V ≫ f)
         (e.counitInv (D.obj f hf).val ≫ e.functor.map (ζ f hf)) := IsStronglyCartesian.comp 𝒴.p
-    rw [Category.id_comp] at hcomp
+    rw [CategoryTheory.Category.id_comp] at hcomp
     exact inferInstance
   · intro V W Z f hf g hg ε ε' heq
     have hg' := (e.symm.pullbackFiberFunctorIso (D.obj f hf) ε).hom ≫= hglue hf hg ε ε' heq
-    simp only [SieveDescentDatum.mapEquiv_iso, SieveDescentDatum.mapEquiv_obj, Iso.trans_hom,
-      Iso.symm_hom, Functor.mapIso_hom, Functor.map_comp, Category.assoc,
+    simp only [Functor.SieveDescentDatum.mapEquiv_iso, Functor.SieveDescentDatum.mapEquiv_obj, CategoryTheory.Iso.trans_hom,
+      CategoryTheory.Iso.symm_hom, mapIso_hom, map_comp, CategoryTheory.Category.assoc,
       fiberInclusion_map_pullbackFiberFunctorFiberIso_hom,
       fiberInclusion_map_pullbackFiberFunctorFiberIso_inv, fiberInclusion_map_fiberMapFunctor_map,
-      Iso.hom_inv_id_assoc, symm_functor, pullbackFiberFunctorIso_hom_fac_assoc] at hg'
-    calc Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+      CategoryTheory.Iso.hom_inv_id_assoc, symm_functor, pullbackFiberFunctorIso_hom_fac_assoc] at hg'
+    calc Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
             IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫
             (e.counitInv (D.obj g hg).val ≫ e.functor.map (ζ g hg))
-        = (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+        = (Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
             IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫
             e.counitInv (D.obj g hg).val) ≫ e.functor.map (ζ g hg) := by
-          simp [Category.assoc]
+          simp [CategoryTheory.Category.assoc]
       _ = (e.counitInv (Functor.pullbackFiber 𝒴.p (D.obj f hf) ε).val ≫
-            e.functor.map (e.inverse.map (Functor.Fiber.fiberInclusion.map
+            e.functor.map (e.inverse.map (Fiber.fiberInclusion.map
               (D.iso hf hg ε ε' heq).hom ≫
               IsPreFibered.pullbackMap (D.obj g hg).property ε'))) ≫ e.functor.map (ζ g hg) := by
-          rw [← Category.assoc, e.counitInv_naturality]
+          rw [← CategoryTheory.Category.assoc, e.counitInv_naturality]
           rfl
       _ = e.counitInv (Functor.pullbackFiber 𝒴.p (D.obj f hf) ε).val ≫
-            e.functor.map (e.inverse.map (Functor.Fiber.fiberInclusion.map
+            e.functor.map (e.inverse.map (Fiber.fiberInclusion.map
               (D.iso hf hg ε ε' heq).hom ≫
               IsPreFibered.pullbackMap (D.obj g hg).property ε') ≫ ζ g hg) := by
-          rw [Category.assoc, ← Functor.map_comp]
+          rw [CategoryTheory.Category.assoc, ← map_comp]
       _ = e.counitInv (Functor.pullbackFiber 𝒴.p (D.obj f hf) ε).val ≫
             e.functor.map (e.inverse.map (IsPreFibered.pullbackMap (D.obj f hf).property ε) ≫
               ζ f hf) := by
           congr 2
-          rw [Functor.map_comp, Category.assoc]
+          rw [map_comp, CategoryTheory.Category.assoc]
           exact hg'
       _ = IsPreFibered.pullbackMap (D.obj f hf).property ε ≫
             (e.counitInv (D.obj f hf).val ≫ e.functor.map (ζ f hf)) := by
-          rw [Functor.map_comp, ← Category.assoc, ← e.counitInv_naturality]
-          simp [Category.assoc]
+          rw [map_comp, ← CategoryTheory.Category.assoc, ← e.counitInv_naturality]
+          simp [CategoryTheory.Category.assoc]
 
 end BasedCategory.Equivalence
 
 end CategoryTheory
+end Stacks

@@ -24,6 +24,7 @@ of `ξ_c` in the Taylor expansion over `D(1)`, and `D(1) → D ⊕ Ω` sends `ξ
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe uA u v w uI
@@ -156,3 +157,4 @@ def coordinateComparison
 end Crystalline
 
 end
+end Stacks

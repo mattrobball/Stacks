@@ -63,7 +63,7 @@ variable {s : A ⊗[F] A} {μ : A →ₗ[F] F}
 
 /-- The triangle identity written out on a representation `s = ∑_l x_l ⊗ y_l`. -/
 theorem sum_smul_eq_of_contractRight {m : ℕ} {x y : Fin m → A}
-    (hI : ∀ a, contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a)
+    (hI : ∀ a, DiagonalExpansion.contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a)
       (∑ l, x l ⊗ₜ[F] y l)) = a) (a : A) :
     ∑ l, μ (y l * a) • x l = a := by
   simpa [map_sum] using hI a
@@ -74,7 +74,7 @@ variable (𝒜 : ℤ → Submodule F A) [_root_.GradedAlgebra 𝒜] {n : ℤ}
 `a = (id ⊗ μ)(s ∪ (1 ⊗ a))` for all `a`, then a homogeneous `a` of degree `k` with
 `μ(b ∪ a) = 0` for every `b` of degree `j = n - k` is zero. -/
 theorem eq_zero_of_forall_mul_right
-    (hI : ∀ a, contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
+    (hI : ∀ a, DiagonalExpansion.contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
     (hμ : ∀ x, μ x = μ (decompose 𝒜 x n : A)) {j k : ℤ} (hjk : j + k = n) {a : A}
     (ha : a ∈ 𝒜 k) (h : ∀ b ∈ 𝒜 j, μ (b * a) = 0) : a = 0 := by
   obtain ⟨m, x, y, rfl⟩ := exists_sum_tmul_eq s
@@ -90,7 +90,7 @@ private theorem eq_zero_of_units_zsmul_eq_zero {M : Type*} [AddCommGroup M] (u :
 
 /-- **The pairing has no left kernel**, by graded commutativity. -/
 theorem eq_zero_of_forall_mul_left
-    (hI : ∀ a, contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
+    (hI : ∀ a, DiagonalExpansion.contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
     (hμ : ∀ x, μ x = μ (decompose 𝒜 x n : A))
     (hc : ∀ (i j : ℤ) (a b : A), a ∈ 𝒜 i → b ∈ 𝒜 j → a * b = (Int.negOnePow (i * j) : ℤ) • (b * a))
     {j k : ℤ} (hjk : j + k = n) {a : A} (ha : a ∈ 𝒜 k) (h : ∀ b ∈ 𝒜 j, μ (a * b) = 0) :
@@ -102,7 +102,7 @@ theorem eq_zero_of_forall_mul_left
 
 /-- The pairing has no left kernel on all of `A`: `μ(z ∪ a) = 0` for all `a` gives `z = 0`. -/
 theorem eq_zero_of_forall_mul
-    (hI : ∀ a, contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
+    (hI : ∀ a, DiagonalExpansion.contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
     (hμ : ∀ x, μ x = μ (decompose 𝒜 x n : A))
     (hc : ∀ (i j : ℤ) (a b : A), a ∈ 𝒜 i → b ∈ 𝒜 j → a * b = (Int.negOnePow (i * j) : ℤ) • (b * a))
     {z : A} (h : ∀ a, μ (z * a) = 0) : z = 0 := by
@@ -118,8 +118,8 @@ theorem eq_zero_of_forall_mul
 /-- **Remark 0FIK, algebraic form.** Two maps `μ`, `μ'` vanishing off degree `n`, each satisfying
 the triangle identity for the same `s`, are equal. -/
 theorem eq_of_contractRight {μ' : A →ₗ[F] F}
-    (hI : ∀ a, contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
-    (hI' : ∀ a, contractRight μ' (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
+    (hI : ∀ a, DiagonalExpansion.contractRight μ (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
+    (hI' : ∀ a, DiagonalExpansion.contractRight μ' (LinearMap.lTensor A (LinearMap.mulRight F a) s) = a)
     (_hμ : ∀ x, μ x = μ (decompose 𝒜 x n : A)) (hμ' : ∀ x, μ' x = μ' (decompose 𝒜 x n : A))
     (hc : ∀ (i j : ℤ) (a b : A), a ∈ 𝒜 i → b ∈ 𝒜 j → a * b = (Int.negOnePow (i * j) : ℤ) • (b * a))
     (z : A) : μ' z = μ z := by
@@ -173,7 +173,7 @@ theorem trace_eq_untwistTrace (d : ℕ)
     projGrade_coe, LinearEquiv.symm_apply_apply]
 
 variable {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
 
 end Weil
 

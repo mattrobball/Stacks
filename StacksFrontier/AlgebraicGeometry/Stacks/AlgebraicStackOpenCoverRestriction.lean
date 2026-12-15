@@ -45,29 +45,31 @@ the 1-morphism of a morphism of the site and its smoothness is Stacks 03ZF for t
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The final object `S/S` of the big fppf site of `S`. -/
 abbrev topOver : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The 1-morphism `𝒳 ⟶ (Sch/S)_fppf` of a category fibred in groupoids over the big fppf site
 of `S` to the stack represented by the final object `S/S`: an object over `T` goes to `T/S`. -/
-def toTopOver (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+def toTopOver (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     𝒳 ⟶ schemeFibredCategory B S hS (topOver B S hS) :=
   Bicategory.InducedBicategory.mkHom
     { toFunctor := 𝒳.val.p ⋙ Over.iteratedSliceBackward (topOver B S hS)
       w := by
         change (𝒳.val.p ⋙ Over.iteratedSliceBackward (topOver B S hS)) ⋙
           Over.forget (topOver B S hS) = 𝒳.val.p
-        rw [Functor.assoc, Over.iteratedSliceBackward_forget_id, Functor.comp_id] }
+        rw [Functor.assoc, CategoryTheory.Over.iteratedSliceBackward_forget_id, Functor.comp_id] }
 
 /-- The structure morphism of an object of the big fppf site of `S`, as a morphism to `S/S`. -/
 def homTopOver (U : BigFppfOver B S hS) : U ⟶ topOver B S hS :=
@@ -76,16 +78,16 @@ def homTopOver (U : BigFppfOver B S hS) : U ⟶ topOver B S hS :=
 /-- **The restriction `𝒳 ×_{(Sch/S)_fppf} (Sch/U)_fppf` of `𝒳` to a scheme `U` over `S`**, as
 the canonical 2-fibre product square of the cospan `𝒳 ⟶ (Sch/S)_fppf ⟵ (Sch/U)_fppf`. Its first
 projection is the 1-morphism to `𝒳`. -/
-def restrictSquare (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+def restrictSquare (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (U : BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (toTopOver B S hS 𝒳)
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (toTopOver B S hS 𝒳)
     (schemeFibredCategoryMap B S hS (homTopOver B S hS U))
 
 /-- **The restriction of `𝒳` to an open of `S` maps to `𝒳` by a smooth 1-morphism**: it is the
 base change of the open immersion `(Sch/U)_fppf ⟶ (Sch/S)_fppf` (Stacks 045C). -/
 theorem isRelativelySmooth_restrictSquare_fst
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (U : BigFppfOver B S hS) (hU : IsOpenImmersion (B.inclusion.map U.hom)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (U : BigFppfOver B S hS) (hU : _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom)) :
     IsRelativelySmooth B S hS (restrictSquare B S hS 𝒳 U).fst := by
   let j := schemeFibredCategoryMap B S hS (homTopOver B S hS U)
   have hj := isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS
@@ -95,30 +97,30 @@ theorem isRelativelySmooth_restrictSquare_fst
     refine hasRelativeProperty_schemeFibredCategoryMap B S hS
       (Space.smoothMorphismProperty B S hS) _ ?_
     apply Space.isSmooth_yoneda_map
-    change Smooth (B.inclusion.map U.hom)
+    change AlgebraicGeometry.Smooth (B.inclusion.map U.hom)
     infer_instance
   exact ⟨_, hasRelativeProperty_baseChange.{u, u, u} B S hS
     (Space.smoothMorphismProperty B S hS) _ _ _ j (toTopOver B S hS 𝒳)
     (restrictSquare B S hS 𝒳 U)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
     hj hPj⟩
 
 /-- **A field-valued object of `𝒳` whose point lies in an open `U` of `S` comes from the
 restriction of `𝒳` to `U`.** -/
 theorem exists_restrictSquare_obj
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (U : BigFppfOver B S hS) [IsOpenImmersion (B.inclusion.map U.hom)] (y : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (U : BigFppfOver B S hS) [_root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom)] (y : 𝒳.val.obj)
     (hmem : ∀ v, B.inclusion.map (𝒳.val.p.obj y).hom v ∈
       Set.range (B.inclusion.map U.hom)) :
     ∃ d : (restrictSquare B S hS 𝒳 U).pt.val.obj,
       (restrictSquare B S hS 𝒳 U).pt.val.p.obj d = 𝒳.val.p.obj y ∧
-        (CatFiberedInGroupoids.homFunctor (restrictSquare B S hS 𝒳 U).fst).obj d = y := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (restrictSquare B S hS 𝒳 U).fst).obj d = y := by
   let V := 𝒳.val.p.obj y
   have hrange : Set.range (B.inclusion.map V.hom) ⊆ Set.range (B.inclusion.map U.hom) :=
     Set.range_subset_iff.2 hmem
-  let ℓ := IsOpenImmersion.lift (B.inclusion.map U.hom) (B.inclusion.map V.hom) hrange
+  let ℓ := AlgebraicGeometry.IsOpenImmersion.lift (B.inclusion.map U.hom) (B.inclusion.map V.hom) hrange
   have hℓ : ℓ ≫ B.inclusion.map U.hom = B.inclusion.map V.hom :=
-    IsOpenImmersion.lift_fac _ _ hrange
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
   let ℓ' : V ⟶ U := Over.homMk (ObjectProperty.homMk ℓ) (ObjectProperty.hom_ext _ hℓ)
   have hhom : ((toTopOver B S hS 𝒳).hom.toFunctor.obj y).hom =
       ((Over.map (homTopOver B S hS U)).obj (Over.mk ℓ')).hom :=
@@ -142,11 +144,11 @@ open immersions, and they are jointly surjective on field objects because a fiel
 lies over a point of `S`, which lies in some `U i`; so
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_boundedCharts` applies. -/
 theorem isAlgebraicStack_of_restrictSquare_openCover
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     {ι : Type u} (U : ι → BigFppfOver B S hS)
-    (hopen : ∀ i, IsOpenImmersion (B.inclusion.map (U i).hom))
+    (hopen : ∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (U i).hom))
     (hcover : ∀ s : S, ∃ i, s ∈ Set.range (B.inclusion.map (U i).hom))
     (hatlas : ∀ i, ∃ (W : BigFppfOver B S hS)
       (c : schemeFibredCategory B S hS W ⟶ (restrictSquare B S hS 𝒳 (U i)).pt),
@@ -154,11 +156,11 @@ theorem isAlgebraicStack_of_restrictSquare_openCover
       (∃ hc : IsRepresentableByAlgebraicSpaces B S hS c.hom,
         HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS)
           c hc) ∧
-      LocallyOfFiniteType (B.inclusion.map W.hom))
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map W.hom))
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = Spec (.of k) →
-        Cardinal.mk k ≤ S.size →
-        Cardinal.lift.{u, u + 1} (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber V)))) ≤
+      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = AlgebraicGeometry.Spec (.of k) →
+        Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size S) →
+        Cardinal.lift.{u, u + 1} (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber V)))) ≤
           Cardinal.lift.{u + 1, u} κ) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   choose W c hsm hsu hlft using hatlas
@@ -178,7 +180,7 @@ theorem isAlgebraicStack_of_restrictSquare_openCover
     intro z
     have hz : z = eV.inv (IsLocalRing.closedPoint K) := by
       have h1 : eV.inv (eV.hom z) = z := by
-        rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
       rw [← h1, Subsingleton.elim (eV.hom z) (IsLocalRing.closedPoint K)]
     rw [hz]
     exact hi
@@ -194,3 +196,4 @@ theorem isAlgebraicStack_of_restrictSquare_openCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

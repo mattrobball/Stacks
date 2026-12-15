@@ -54,8 +54,8 @@ images, and applies Stacks 095G and Stacks 09BH (2) there.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -66,7 +66,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Constructibility of an abelian sheaf on Mathlib's small étale site.** An abelian sheaf `F`
 on `AlgebraicGeometry.Scheme.smallEtaleTopology X` is constructible, relative to a big étale site
@@ -74,28 +74,28 @@ on `AlgebraicGeometry.Scheme.smallEtaleTopology X` is constructible, relative to
 Stacks 021B is constructible in the sense of Stacks 03RW. -/
 public abbrev IsConstructibleEtaleSheaf {X : Scheme.{u}} (hX : B.Contains X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) : Prop :=
-  IsConstructibleAbelianSheaf B (B.obj X hX)
-    ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.obj F)
+  AlgebraicGeometry.IsConstructibleAbelianSheaf B (B.obj X hX)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.obj F)
 
 /-- **Constructibility descends along a finite direct image.** For a finite morphism `f : X ⟶ Y`
 with `X` Noetherian and an abelian sheaf `F` on the small étale site of `X`, if `f_* F` is
 constructible then so is `F`: it is a quotient of the constructible sheaf `f^{-1} f_* F`. -/
 public theorem isConstructibleEtaleSheaf_of_smallEtaleDirectImageAb {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsFinite f] [IsNoetherian X] (hX : B.Contains X) (hY : B.Contains Y)
+    (f : X ⟶ Y) [IsFinite f] [AlgebraicGeometry.IsNoetherian X] (hX : B.Contains X) (hY : B.Contains Y)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : IsConstructibleEtaleSheaf B hY ((smallEtaleDirectImageAb f).obj F)) :
     IsConstructibleEtaleSheaf B hX F := by
   let fB : B.obj X hX ⟶ B.obj Y hY := ObjectProperty.homMk f
-  let EX := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
-  let EY := SmallEtale.sheafEquiv B Y hY AddCommGrpCat.{u + 1}
+  let EX := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let EY := AlgebraicGeometry.SmallEtale.sheafEquiv B Y hY AddCommGrpCat.{u + 1}
   let LB := B.smallInverseImage fB AddCommGrpCat.{u + 1}
   -- the counit of the inverse-image/direct-image adjunction on Mathlib's site is surjective
   have hc : Epi ((smallEtaleAdjunctionAb f).counit.app F) :=
-    (smallEtalePushforwardAb_properties_of_hasPropertyA f (hasPropertyA_of_isIntegralHom f)).2.2.1 F
+    (smallEtalePushforwardAb_properties_of_hasPropertyA f (AlgebraicGeometry.hasPropertyA_of_isIntegralHom f)).2.2.1 F
   -- the inverse images of the two presentations agree
   let e : EY.functor ⋙ (Stacks.EtaleCohomology.smallEtaleBaseChange f).sheafPullback
         AddCommGrpCat.{u + 1} Y.smallEtaleTopology X.smallEtaleTopology ≅ LB ⋙ EX.functor :=
-    SmallEtale.sheafEquivPullbackBaseChangeIso B fB AddCommGrpCat.{u + 1}
+    AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B fB AddCommGrpCat.{u + 1}
       (smallEtaleAdjunctionAb f)
       (B.smallPullbackAdjunction fB AddCommGrpCat.{u + 1})
   let G := EY.inverse.obj ((smallEtaleDirectImageAb f).obj F)
@@ -106,12 +106,12 @@ public theorem isConstructibleEtaleSheaf_of_smallEtaleDirectImageAb {X Y : Schem
         Y.smallEtaleTopology X.smallEtaleTopology).map (EY.counitIso.hom.app _) ≫
       (smallEtaleAdjunctionAb f).counit.app F
   have hp : Epi p := epi_comp' inferInstance (epi_comp' inferInstance hc)
-  exact isConstructibleAbelianSheaf_of_epi B (B.obj X hX)
-    (smallEtaleUnderlyingSetCommutes B (B.obj X hX))
-    (representableIsConstructibleSetSheaf B (B.obj X hX))
-    (hasFiniteRepresentableCover B (B.obj X hX))
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_epi B (B.obj X hX)
+    (AlgebraicGeometry.smallEtaleUnderlyingSetCommutes B (B.obj X hX))
+    (AlgebraicGeometry.representableIsConstructibleSetSheaf B (B.obj X hX))
+    (AlgebraicGeometry.hasFiniteRepresentableCover B (B.obj X hX))
     (EX.unitIso.hom.app (LB.obj G) ≫ EX.inverse.map p)
-    (isConstructibleFiniteSheaf_pullback B fB G hF)
+    (AlgebraicGeometry.isConstructibleFiniteSheaf_pullback B fB G hF)
 
 end Stacks.EtaleCohomology
 

@@ -12,15 +12,17 @@ Stacks 03LU, and shows that the fibres, their sections and their base changes al
 projective bundle lie over the expected points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The identification of inverse images along equal morphisms followed by the comparison of
 Stacks 03LU, for two spellings of the source space. -/
@@ -41,14 +43,14 @@ theorem eqToHom_comp_modulePullbackCompIso_app_symm_hom_heq {Y Y₀ X₁ X₀ : 
 /-- Transporting the identification of the module along the Zariski reading of an isomorphism
 `N₁ ≅ N₂` preserves the equivalence of the quotient carried by `k` with the Zariski reading of an
 invertible quotient. -/
-theorem overQuotient_mapIso_trans_isEquivalent {T : BigFppfOver B S hS} {Y : Scheme.{u}}
+theorem overQuotient_mapIso_trans_isEquivalent {T : BigFppfOver B S hS} {Y : AlgebraicGeometry.Scheme.{u}}
     {F : Y.Modules} [F.IsQuasicoherent] {f : (BigFppfOver.toScheme B S hS).obj T ⟶ Y}
     (D : Stacks.RelativeProj.TautologicalDatum Y F)
     {N₁ N₂ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN₁ : N₁.IsQuasicoherentOnSite) (hN₂ : N₂.IsQuasicoherentOnSite)
+    (hN₁ : (SheafOfModules.IsQuasicoherentOnSite N₁)) (hN₂ : (SheafOfModules.IsQuasicoherentOnSite N₂))
     [((zariskiReadingFunctor T).obj N₁).IsQuasicoherent]
     [((zariskiReadingFunctor T).obj N₂).IsQuasicoherent]
-    (φ : N₁ ≅ N₂) (e : (zariskiReadingFunctor T).obj N₂ ≅ (Scheme.Modules.pullback f).obj F)
+    (φ : N₁ ≅ N₂) (e : (zariskiReadingFunctor T).obj N₂ ≅ (AlgebraicGeometry.Scheme.Modules.pullback f).obj F)
     (k : (BigFppfOver.toScheme B S hS).obj T ⟶ Stacks.RelativeProj.projectiveBundle Y F)
     (hk : k ≫ Stacks.RelativeProj.projectiveBundleToBase Y F = f)
     (Q₀ : InvertibleQuotient (yonedaSpace B S hS T) N₂)
@@ -80,7 +82,7 @@ theorem pointTwoSpaceCompIso_eq_pointCompIso {Z : BigFppfOver B S hS} (f' : Z �
   · exact HEq.rfl
   · exact HEq.rfl
 
-variable (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
 
 include hvh in
@@ -462,3 +464,4 @@ theorem pointBundleSection_twoSpace_comp_projectiveBundleBaseChange_comp_toBase 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

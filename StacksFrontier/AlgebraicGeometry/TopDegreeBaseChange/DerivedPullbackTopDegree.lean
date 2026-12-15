@@ -13,7 +13,7 @@ public import
 import StacksFrontier.AlgebraicGeometry.Perfect.DerivedStalk.DerivedPullback
 import StacksCore.Tactic.EgaSgaAttribute
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 /-!
 # The top cohomology of a derived pullback is the pullback of the top cohomology
@@ -187,13 +187,13 @@ reachable from (a) and this comparison alone.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -213,7 +213,7 @@ def truncGEIsoSingleHomology (K : DerivedCategory C) (d : ℤ)
     (TStructure.t.isLE_iff_isIso_truncLTι_app d (d + 1) rfl K).1 hK
   ((TStructure.t.truncGE d).mapIso
       (asIso ((TStructure.t.truncLTι (d + 1)).app K))).symm ≪≫
-    (truncGELTIsoHomologyFunctorCompSingleFunctor d).app K
+    (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor d).app K
 
 end Truncation
 
@@ -570,7 +570,7 @@ def derivedToOrdinaryPullbackSingle (M : SheafOfModules.{u} (structureSheafRing 
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
       ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj M) ≫
     DerivedCategory.Qh.map
-      ((Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app M) ≫
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app M) ≫
     (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) d).inv.app
       ((modulePullback f).obj M)
 

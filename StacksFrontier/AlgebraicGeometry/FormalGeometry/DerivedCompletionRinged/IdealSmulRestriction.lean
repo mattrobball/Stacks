@@ -62,15 +62,17 @@ equal, so a goal mentioning both is not type-correct at the transparency `rw` bu
 * [Stacks Project, Tag 03DI](https://stacks.math.columbia.edu/tag/03DI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.additive_restrictModulesToSlice
 attribute [local instance]
   AlgebraicGeometry.RingedSite.preservesColimitsOfSize_restrictModulesToSlice
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ omit [HasWeakSheafify (X.J.over V) AddCommGrpCat.{u}]
   [(X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The largest submodule restricts to the largest submodule.** -/
 theorem overSubmodule_top {M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))} :
-    (⊤ : M.Submodule).over V = ⊤ :=
+    (Stacks.SheafOfModules.Submodule.over (⊤ : M.Submodule) V) = ⊤ :=
   top_unique (SheafOfModules.Submodule.le_iff.2 fun _ s _ =>
     Stacks.SheafOfModules.mem_top_obj (M := M) s)
 
@@ -97,8 +99,8 @@ omit [HasWeakSheafify (X.J.over V) AddCommGrpCat.{u}]
 /-- **The product of a sheaf of ideals with a submodule commutes with restriction to a slice
 site**: `(ℐ𝒩)|_V = (ℐ|_V)(𝒩|_V)`. -/
 theorem overSubmodule_idealSmul :
-    (Stacks.Sites.idealSmul (O := X.O) I N).over V =
-      Stacks.Sites.idealSmul (O := (X.over V).O) (overIdeal I V) (N.over V) :=
+    (Stacks.SheafOfModules.Submodule.over (Stacks.Sites.idealSmul (O := X.O) I N) V) =
+      Stacks.Sites.idealSmul (O := (X.over V).O) (overIdeal I V) ((Stacks.SheafOfModules.Submodule.over N V)) :=
   le_antisymm
     (SheafOfModules.Submodule.le_iff.2 fun W s hs => by
       obtain ⟨S, hS, hx⟩ :=
@@ -116,10 +118,10 @@ omit [HasWeakSheafify (X.J.over V) AddCommGrpCat.{u}]
 /-- **The product of a power of a sheaf of ideals with a submodule commutes with restriction to a
 slice site**: `(ℐⁿ𝒩)|_V = (ℐ|_V)ⁿ(𝒩|_V)`. -/
 theorem overSubmodule_idealPowSmul (n : ℕ) :
-    (Stacks.Sites.idealPowSmul (O := X.O) I n N).over V =
-      Stacks.Sites.idealPowSmul (O := (X.over V).O) (overIdeal I V) n (N.over V) :=
+    (Stacks.SheafOfModules.Submodule.over (Stacks.Sites.idealPowSmul (O := X.O) I n N) V) =
+      Stacks.Sites.idealPowSmul (O := (X.over V).O) (overIdeal I V) n ((Stacks.SheafOfModules.Submodule.over N V)) :=
   (overSubmodule_idealSmul X V (Stacks.Sites.idealPow (O := X.O) I n) N).trans
-    (congrArg (fun K => Stacks.Sites.idealSmul (O := (X.over V).O) K (N.over V))
+    (congrArg (fun K => Stacks.Sites.idealSmul (O := (X.over V).O) K ((Stacks.SheafOfModules.Submodule.over N V)))
       (overIdeal_idealPow X V I n))
 
 /-! ### The quotient by a submodule, restricted -/
@@ -129,14 +131,14 @@ modules.** `AlgebraicGeometry.RingedSite.cokernelOverIso` of `StrictAdicRestrict
 is the same statement for a submodule of the structure sheaf; restriction preserves colimits, so
 the proof is the same. -/
 def cokernelOverSubmoduleIso :
-    (restrictModulesToSlice X V).obj (cokernel N.ι) ≅ cokernel ((N.over V).ι) :=
+    (restrictModulesToSlice X V).obj (cokernel N.ι) ≅ cokernel (((Stacks.SheafOfModules.Submodule.over N V)).ι) :=
   PreservesCokernel.iso (restrictModulesToSlice X V) N.ι
 
 /-- The identification of the restricted quotient respects the quotient projections. -/
 @[reassoc]
 theorem π_comp_cokernelOverSubmoduleIso :
     (restrictModulesToSlice X V).map (cokernel.π N.ι) ≫ (cokernelOverSubmoduleIso X V N).hom =
-      cokernel.π ((N.over V).ι) :=
+      cokernel.π (((Stacks.SheafOfModules.Submodule.over N V)).ι) :=
   PreservesCokernel.π_iso_hom _ _
 
 variable {N}
@@ -145,20 +147,20 @@ variable {N' : ((restrictModulesToSlice X V).obj M).Submodule}
 /-- `AlgebraicGeometry.RingedSite.cokernelOverSubmoduleIso` with the restricted submodule named by
 an equation, which is how a consumer meets it: the submodule downstairs is presented not as a
 literal restriction but as something *equal* to one. -/
-def cokernelOverSubmoduleIsoOfEq (h : N.over V = N') :
+def cokernelOverSubmoduleIsoOfEq (h : (Stacks.SheafOfModules.Submodule.over N V) = N') :
     (restrictModulesToSlice X V).obj (cokernel N.ι) ≅ cokernel N'.ι :=
   h ▸ cokernelOverSubmoduleIso X V N
 
 /-- At the restricted submodule itself the comparison is
 `AlgebraicGeometry.RingedSite.cokernelOverSubmoduleIso`. -/
 theorem cokernelOverSubmoduleIsoOfEq_rfl :
-    cokernelOverSubmoduleIsoOfEq X V (rfl : N.over V = N.over V) =
+    cokernelOverSubmoduleIsoOfEq X V (rfl : (Stacks.SheafOfModules.Submodule.over N V) = (Stacks.SheafOfModules.Submodule.over N V)) =
       cokernelOverSubmoduleIso X V N :=
   rfl
 
 /-- The comparison for a presented submodule respects the quotient projections. -/
 @[reassoc]
-theorem π_comp_cokernelOverSubmoduleIsoOfEq (h : N.over V = N') :
+theorem π_comp_cokernelOverSubmoduleIsoOfEq (h : (Stacks.SheafOfModules.Submodule.over N V) = N') :
     (restrictModulesToSlice X V).map (cokernel.π N.ι) ≫
         (cokernelOverSubmoduleIsoOfEq X V h).hom = cokernel.π N'.ι := by
   subst h
@@ -167,3 +169,4 @@ theorem π_comp_cokernelOverSubmoduleIsoOfEq (h : N.over V = N') :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

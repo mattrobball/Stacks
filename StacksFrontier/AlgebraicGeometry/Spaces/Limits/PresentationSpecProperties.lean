@@ -43,13 +43,15 @@ ring-homomorphism property.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
 
@@ -57,7 +59,7 @@ variable {A : Type u} [CommRing A] {n : ℕ} (g : Fin n → MvPolynomial (Fin n)
 determinant makes the quotient an étale algebra, by the recognition half of Stacks 00U9, and an
 étale algebra is flat. -/
 theorem module_flat_presentationAlgebra
-    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g))) :
+    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g))) :
     Module.Flat A (presentationAlgebra g) := by
   have := Algebra.etale_mvPolynomialQuotient_of_isUnit_det g hΔ
   infer_instance
@@ -65,11 +67,11 @@ theorem module_flat_presentationAlgebra
 /-- **The spectrum of a standard-étale presentation is flat over the spectrum of the base
 ring.** -/
 theorem flat_Spec_map_presentationStructureHom
-    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g))) :
+    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g))) :
     AlgebraicGeometry.Flat
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
   rw [← algebraMap_eq_presentationStructureHom g]
-  exact (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat.{u})).mpr
+  exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat.{u})).mpr
     (RingHom.flat_algebraMap_iff.mpr (module_flat_presentationAlgebra g hΔ))
 
 /-- **The spectrum of a standard-étale presentation is surjective over the spectrum of the base
@@ -79,10 +81,11 @@ theorem surjective_Spec_map_presentationStructureHom
     (hsurj : Function.Surjective
       (PrimeSpectrum.comap (algebraMap A (presentationAlgebra g)))) :
     AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := by
   rw [← algebraMap_eq_presentationStructureHom g]
   exact ⟨hsurj⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

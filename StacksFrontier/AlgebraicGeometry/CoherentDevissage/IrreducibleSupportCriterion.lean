@@ -113,8 +113,8 @@ cokernels, biproducts and extensions. Coherence is declared twice on this branch
 is registered for the second predicate, so it is transported along
 `Stacks.AlgebraicGeometry.ProperMapping.isCoherent_iff`, which says the two agree. -/
 local instance isWeakSerreClass_isCoherent {X : Scheme.{u}} :
-    ObjectProperty.IsWeakSerreClass (fun M : X.Modules => M.IsCoherent) := by
-  have h : (fun M : X.Modules => M.IsCoherent) =
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) := by
+  have h : (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) =
       fun M : X.Modules => Stacks.SheafOfModules.IsCoherent M :=
     funext fun M => propext (ProperMapping.isCoherent_iff M)
   rw [h]
@@ -130,11 +130,11 @@ Apply the two-out-of-three condition to the short exact sequence `0 → G → G 
 public theorem property_terminal_of_property
     (X : Scheme.{u}) (P : X.Modules → Prop)
     (hexact : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    {G : X.Modules} (hG : G.IsCoherent) (hP : P G) :
+    {G : X.Modules} (hG : (Root.SheafOfModules.IsCoherent G)) (hP : P G) :
     P (⊤_ X.Modules) := by
   let Z : X.Modules := ⊤_ X.Modules
   let hZ : IsZero Z := IsTerminal.isZero terminalIsTerminal
@@ -158,7 +158,7 @@ private alias property_of_iso :=
 /-- **A quasi-coherent ideal on an integral scheme is either zero or the whole structure sheaf
 near the generic point.** A nonzero section generates the structure sheaf on the basic open it
 defines, which contains the generic point. -/
-private lemma ideal_eq_zero_or_iso_near_genericPoint {Z : Scheme.{u}} [IsIntegral Z]
+private lemma ideal_eq_zero_or_iso_near_genericPoint {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule) :
     IsZero H.toSheafOfModules ∨ ∃ U : Z.Opens, genericPoint Z ∈ U ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map H.ι) := by
@@ -237,9 +237,9 @@ private alias mem_supp_of_stalk_surjective :=
 
 /-- **A nonzero coherent ideal on an integral scheme is supported everywhere.** Its support is
 closed and contains the generic point, whose closure is the whole space. -/
-private lemma supp_ideal_eq_univ_of_not_isZero {Z : Scheme.{u}} [IsIntegral Z]
+private lemma supp_ideal_eq_univ_of_not_isZero {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hH : H.toSheafOfModules.IsCoherent) (hne : ¬ IsZero H.toSheafOfModules) :
+    (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules)) (hne : ¬ IsZero H.toSheafOfModules) :
     SheafOfModules.supp H.toSheafOfModules = Set.univ := by
   have hft := hH.isFiniteType
   obtain ⟨U, hU, hi⟩ := (ideal_eq_zero_or_iso_near_genericPoint H).resolve_left hne
@@ -263,9 +263,9 @@ private alias mem_supp_pushforward_iff :=
 /-- **The direct image of a nonzero coherent ideal on an integral closed subscheme is supported
 exactly on that subscheme.** -/
 private lemma supp_pushforward_ideal {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z]
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hH : H.toSheafOfModules.IsCoherent) (hne : ¬ IsZero H.toSheafOfModules) :
+    (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules)) (hne : ¬ IsZero H.toSheafOfModules) :
     SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) =
       Set.range i.base := by
   apply (supp_pushforward_subset_range i H.toSheafOfModules).antisymm
@@ -513,9 +513,9 @@ intersection is the pullback of the two inclusions, hence the kernel of a map ou
 biproduct, and coherent modules are closed under kernels and biproducts. -/
 @[ega "0 5.3.4" "intersection clause"]
 private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
-    (H K : M.Submodule) (hH : H.toSheafOfModules.IsCoherent)
-    (hK : K.toSheafOfModules.IsCoherent) (hM : M.IsCoherent) :
-    (H ⊓ K).toSheafOfModules.IsCoherent := by
+    (H K : M.Submodule) (hH : (Root.SheafOfModules.IsCoherent H.toSheafOfModules))
+    (hK : (Root.SheafOfModules.IsCoherent K.toSheafOfModules)) (hM : (Root.SheafOfModules.IsCoherent M)) :
+    (Root.SheafOfModules.IsCoherent (H ⊓ K).toSheafOfModules) := by
   let : Mono H.ι := SheafOfModules.Submodule.instMonoι H
   let : Mono K.ι := SheafOfModules.Submodule.instMonoι K
   let : Mono (H ⊓ K).ι := SheafOfModules.Submodule.instMonoι (H ⊓ K)
@@ -530,7 +530,7 @@ private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
     intro U s
     constructor
     · exact ((pullback.fst H.ι K.ι).val.app U s).property
-    · have e := congrArg (fun f : pullback H.ι K.ι ⟶ M => (f.val.app U).hom s)
+    · have e := congrArg (fun f : Limits.pullback H.ι K.ι ⟶ M => (f.val.app U).hom s)
         (pullback.condition (f := H.ι) (g := K.ι))
       rw [e]
       exact ((pullback.snd H.ι K.ι).val.app U s).property
@@ -570,10 +570,10 @@ private lemma coherent_submodule_inf {X : Scheme.{u}} {M : X.Modules}
         Category.assoc _ _ _
       have h₂ : r ≫ l ≫ pullback.snd H.ι K.ι = r ≫ b := congrArg (fun g => r ≫ g) hl₂
       exact h₁.trans (h₂.trans (hr₂.trans (Category.id_comp (pullback.snd H.ι K.ι)).symm))
-  let e : (H ⊓ K).toSheafOfModules ≅ pullback H.ι K.ι := ⟨l, r, hlr, hrl⟩
+  let e : (H ⊓ K).toSheafOfModules ≅ Limits.pullback H.ι K.ι := ⟨l, r, hlr, hrl⟩
   let : HasBinaryBiproducts X.Modules := HasBinaryBiproducts.of_hasBinaryProducts
-  let C : ObjectProperty X.Modules := fun M => M.IsCoherent
-  have hpb : (pullback H.ι K.ι : X.Modules).IsCoherent :=
+  let C : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  have hpb : (Root.SheafOfModules.IsCoherent (Limits.pullback H.ι K.ι : X.Modules)) :=
     C.prop_of_isLimit_kernelFork
       (Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct H.ι K.ι)
       (C.prop_biprod hH hK) hM
@@ -625,22 +625,22 @@ private alias property_of_support_subset :=
 
 /-- A quasi-coherent ideal on a scheme with a closed immersion into a Noetherian scheme is
 coherent. -/
-private lemma isCoherent_ideal_of_isClosedImmersion {X Z : Scheme.{u}} [IsNoetherian X]
+private lemma isCoherent_ideal_of_isClosedImmersion {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (i : Z ⟶ X) [IsClosedImmersion i]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    [H.toSheafOfModules.IsQuasicoherent] : H.toSheafOfModules.IsCoherent := by
+    [H.toSheafOfModules.IsQuasicoherent] : (Root.SheafOfModules.IsCoherent H.toSheafOfModules) := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     CoherenceCriteria.structureSheaf_isCoherent Z
   exact CoherentSubquotients.isCoherent_of_mono H.ι
 
 /-- The property holds on the direct image of a zero ideal, given it on the zero module. -/
-private lemma property_pushforward_of_isZero {X Z : Scheme.{u}} [IsNoetherian X]
+private lemma property_pushforward_of_isZero {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (i : Z ⟶ X) [IsClosedImmersion i]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     [H.toSheafOfModules.IsQuasicoherent] (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
     (hHz : IsZero H.toSheafOfModules) :
     P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) :=
@@ -651,18 +651,18 @@ private lemma property_pushforward_of_isZero {X Z : Scheme.{u}} [IsNoetherian X]
 /-- **Every coherent module supported inside a proper closed part of `Z₀` has the property.**
 Its dévissage quotients are direct images of ideals on integral closed subschemes whose range
 is contained in that part, hence strictly inside `Z₀`. -/
-private theorem property_of_proper_support {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_of_proper_support {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (Z₀ T : Set X) (hTZ : T ⊂ Z₀)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [H.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules)) :
-    ∀ (F : X.Modules), F.IsCoherent → SheafOfModules.supp F ⊆ T → P F := by
+    ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ T → P F := by
   intro F hF hFT
   apply property_of_support_subset P T hzero hext ?_ F hF hFT
   intro Z i hi hZ H hH hFsupp
@@ -679,18 +679,18 @@ private theorem property_of_proper_support {X : Scheme.{u}} [IsNoetherian X]
 /-- **A coherent module supported inside `Z₀` but not at its generic point has the property.**
 Its support is then a closed set strictly smaller than `Z₀`. -/
 private theorem property_of_support_avoiding_generic
-    {X : Scheme.{u}} [IsNoetherian X] (P : X.Modules → Prop)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (P : X.Modules → Prop)
     (Z₀ : Set X) (_hZ₀ : IsClosed Z₀) (ξ : X) (hξ : IsGenericPoint ξ Z₀)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂)
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [H.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules))
-    (Q : X.Modules) (hQ : Q.IsCoherent)
+    (Q : X.Modules) (hQ : (Root.SheafOfModules.IsCoherent Q))
     (hQT : SheafOfModules.supp Q ⊆ Z₀)
     (hQξ : ξ ∉ SheafOfModules.supp Q) : P Q := by
   let T := SheafOfModules.supp Q
@@ -704,43 +704,43 @@ supported on the given irreducible closed subset if it holds on proper
 integral closed subschemes and on one generically simple sheaf of full support. -/
 @[stacks 01YH]
 public theorem property_of_irreducible_support
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (Z₀ : Set X) (hZ₀ : IsClosed Z₀) (_hZ₀irr : IsIrreducible Z₀)
     (ξ : X) (hξ : IsGenericPoint ξ Z₀)
     (P : X.Modules → Prop)
     (hexact : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hgeneric : ∃ G : X.Modules,
-      G.IsCoherent ∧ SheafOfModules.supp G = Z₀ ∧
+      (Root.SheafOfModules.IsCoherent G) ∧ SheafOfModules.supp G = Z₀ ∧
       Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
       (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) G.val ξ
        Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
       P G) :
-    ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ → P F := by
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ → P F := by
   classical
   rcases hgeneric with ⟨G, hGc, hGs, hGann, hGlen, hGP⟩
   have hzero : P (⊤_ X.Modules) :=
     property_terminal_of_property X P hexact hGc hGP
   have hGξ : ξ ∈ SheafOfModules.supp G := hGs ▸ hξ.mem
   have hext : ∀ (S : ShortComplex X.Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       P S.X₁ → P S.X₃ → P S.X₂ := fun S hS h1 h2 h3 hp1 hp3 =>
     (hexact S hS h1 h2 h3).2.1 ⟨hp1, hp3⟩
-  have hsmall : ∀ Q : X.Modules, Q.IsCoherent →
+  have hsmall : ∀ Q : X.Modules, (Root.SheafOfModules.IsCoherent Q) →
       SheafOfModules.supp Q ⊆ Z₀ → ξ ∉ SheafOfModules.supp Q → P Q := fun Q hQ hQT hQξ =>
     property_of_support_avoiding_generic P Z₀ hZ₀ ξ hξ hzero hext hproper Q hQ hQT hQξ
   have hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
+      [AlgebraicGeometry.IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) ⊆ Z₀ →
       P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) := by
@@ -772,9 +772,9 @@ public theorem property_of_irreducible_support
         Stacks.ClosedImmersion.exists_idealCoproduct_pushforward_mono_isIso_near_genericPoint
           i η (genericPoint_spec Z) G hGann'
       let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-      let : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+      let : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
         CoherenceCriteria.structureSheaf_isCoherent Z
-      let : A.toSheafOfModules.IsCoherent := hAc
+      let : (Root.SheafOfModules.IsCoherent A.toSheafOfModules) := hAc
       let : A.toSheafOfModules.IsQuasicoherent :=
         isQuasicoherent_of_isCoherent A.toSheafOfModules
       have hψst := stalk_isIso_of_restrict_isIso ψ U (i η) hU
@@ -857,7 +857,7 @@ public theorem property_of_irreducible_support
       have hsurj : Function.Surjective (((TopCat.Presheaf.stalkFunctor Ab (i η)).map
           (Scheme.Modules.Hom.mapPresheaf f)).hom) := by
         simpa only [stalkLinearMap, TopCat.Presheaf.stalk] using hbij.2
-      have hiff : ∀ {F G : X.Modules} (g : F ⟶ G) [Mono g], F.IsCoherent → G.IsCoherent →
+      have hiff : ∀ {F G : X.Modules} (g : F ⟶ G) [Mono g], (Root.SheafOfModules.IsCoherent F) → (Root.SheafOfModules.IsCoherent G) →
           SheafOfModules.supp G ⊆ Z₀ → Function.Surjective
             (((TopCat.Presheaf.stalkFunctor Ab (i η)).map
               (Scheme.Modules.Hom.mapPresheaf g)).hom) → (P F ↔ P G) := by
@@ -879,7 +879,7 @@ public theorem property_of_irreducible_support
       obtain ⟨UH, hUH, hHiso⟩ :=
         (ideal_eq_zero_or_iso_near_genericPoint H).resolve_left hHz
       let B := H ⊓ A
-      have hBc : B.toSheafOfModules.IsCoherent :=
+      have hBc : (Root.SheafOfModules.IsCoherent B.toSheafOfModules) :=
         coherent_submodule_inf H A hHc hAc (CoherenceCriteria.structureSheaf_isCoherent Z)
       have hBq : B.toSheafOfModules.IsQuasicoherent :=
         isQuasicoherent_of_isCoherent B.toSheafOfModules

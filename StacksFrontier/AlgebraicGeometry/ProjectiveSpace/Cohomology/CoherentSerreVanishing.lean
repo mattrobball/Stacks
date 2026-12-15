@@ -100,7 +100,7 @@ theorem adjoin_range_one_polyGrading :
 `H^m(ℙⁿ_R, 𝒪(e)) = 0` for `m > 0` and `e ≥ 0`. -/
 theorem isZero_Hgroup_twistingSheaf_of_pos (e : ℤ) (he : 0 ≤ e) (m : ℕ) (hm : 0 < m) :
     IsZero (Hgroup (projRingSheaf (polyGrading R n)) ⊤ m
-      (twistingSheaf (polyGrading R n) e)) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e)) := by
   have h0 : IsZero (twistCohomology R n e m) :=
     isZero_twistCohomology R n e m (by
       rintro (⟨hm0, -⟩ | ⟨-, hlt⟩)
@@ -108,12 +108,12 @@ theorem isZero_Hgroup_twistingSheaf_of_pos (e : ℤ) (he : 0 ≤ e) (m : ℕ) (h
       · omega)
   have h1 : IsZero (((Stacks.Cohomology.sectionsFunctor
       (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).rightDerived m).obj
-      (twistingSheaf (polyGrading R n) e)) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e)) := by
     have hs : Subsingleton (twistCohomology R n e m) := ModuleCat.subsingleton_of_isZero h0
     rw [ModuleCat.isZero_iff_subsingleton]
     exact hs
   exact (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
-    (projRingSheaf (polyGrading R n)) ⊤ m (twistingSheaf (polyGrading R n) e)).mp h1
+    (projRingSheaf (polyGrading R n)) ⊤ m (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e)).mp h1
 
 /-- **Serre vanishing for the twisting sheaves of `ℙⁿ_R`.** For every `k` the higher cohomology
 of `𝒪(k)(d)` vanishes once `d ≥ -k`, because `𝒪(k)(d) ≅ 𝒪(k + d)`. -/
@@ -121,8 +121,8 @@ theorem hasEventuallyAcyclicTwists_polyGrading :
     HasEventuallyAcyclicTwists (polyGrading R n) ⊤ := by
   intro k
   refine ⟨-k, fun d hd m hm => ?_⟩
-  have hiso : twistSheafOfModules (polyGrading R n) (twistingSheaf (polyGrading R n) k) d ≅
-      twistingSheaf (polyGrading R n) (k + d) :=
+  have hiso : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) k) d ≅
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (k + d) :=
     @asIso _ _ _ _
       (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap
         (polyGrading R n) k d)
@@ -134,7 +134,7 @@ theorem hasEventuallyAcyclicTwists_polyGrading :
 /-- `𝒪(1)` is invertible on `ℙⁿ_R`, in the class the ampleness theory uses. -/
 instance isInvertibleModule_twistingSheaf_one :
     Stacks.Ample.IsInvertibleModule
-      (AlgebraicGeometry.Proj (polyGrading R n)) (twistingSheaf (polyGrading R n) 1) :=
+      (AlgebraicGeometry.Proj (polyGrading R n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 1) :=
   Stacks.AlgebraicGeometry.Tag0B5QAmpleRoute.isInvertibleModule_twistingSheaf_of_adjoin_degree_one
     (polyGrading R n) (adjoin_range_one_polyGrading R n) 1
 
@@ -142,11 +142,11 @@ instance isInvertibleModule_twistingSheaf_one :
 negative tensor powers of the ample sheaf `𝒪(1)`. -/
 theorem isQuotientOfNegativeTwists_twistingSheaf_one :
     Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj (polyGrading R n)) (twistingSheaf (polyGrading R n) 1) :=
+      (AlgebraicGeometry.Proj (polyGrading R n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 1) :=
   Stacks.AmpleLocalGeneration.isQuotientOfNegativeTwists_of_isAmple
-    (X := AlgebraicGeometry.Proj (polyGrading R n)) (twistingSheaf (polyGrading R n) 1)
+    (X := AlgebraicGeometry.Proj (polyGrading R n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 1)
     (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple
-      (AlgebraicGeometry.Proj (polyGrading R n)) (twistingSheaf (polyGrading R n) 1)
+      (AlgebraicGeometry.Proj (polyGrading R n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 1)
       (Stacks.ProjAmple.isAmple_twistingModule_one_polyGrading R n))
 
 /-- **A coherent sheaf on `ℙⁿ_R` is a quotient of a finite direct sum of twists of the structure
@@ -155,9 +155,9 @@ sheaf**: there are `r ≥ 0`, integers `d₁, …, d_r` and an epimorphism
 are the twists `𝒪(d)`. -/
 theorem exists_epi_coproduct_twistingSheaf
     (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf (polyGrading R n) (d j)) ⟶ F, Epi φ :=
+      ∃ φ : (∐ fun j : Fin r => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (d j)) ⟶ F, Epi φ :=
   exists_epi_coproduct_twistingSheaf_of_isCoherent_of_adjoin (polyGrading R n)
     (adjoin_one_polyGrading R n) (isQuotientOfNegativeTwists_twistingSheaf_one R n) F hF
 
@@ -166,7 +166,7 @@ consumes. -/
 theorem hasTwistQuotients_polyGrading : HasTwistQuotients (polyGrading R n) := by
   intro F hF
   obtain ⟨r, d, φ, hφ⟩ := exists_epi_coproduct_twistingSheaf R n F hF
-  let _ : HasBiproduct (fun j : Fin r => twistingSheaf (polyGrading R n) (d j)) :=
+  let _ : HasBiproduct (fun j : Fin r => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (d j)) :=
     HasBiproduct.of_hasCoproduct _
   refine ⟨r, d, biproduct.bicone _, biproduct.isBilimit _,
     (biproduct.isoCoproduct _).hom ≫ φ, ?_⟩
@@ -177,7 +177,7 @@ theorem hasTwistQuotients_polyGrading : HasTwistQuotients (polyGrading R n) := b
 `R`-module there. -/
 theorem moduleFinite_cohomology_of_dim_lt
     (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (q : ℕ) (hq : n < q) :
+    (hF : Root.SheafOfModules.IsCoherent F) (q : ℕ) (hq : n < q) :
     Module.Finite R
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
           (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff R n).appTop).hom).obj
@@ -200,7 +200,7 @@ theorem moduleFinite_cohomology_twistingSheaf (d : ℤ) (q : ℕ) :
           (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff R n).appTop).hom).obj
         (((Stacks.Cohomology.AffineBase.moduleGlobalSections
             (AlgebraicGeometry.Proj (polyGrading R n))).rightDerived q).obj
-          (twistingSheaf (polyGrading R n) d))) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))) :=
   Stacks.ProjectiveSpace.Cohomology.moduleFinite_twistCohomology R n d q
 
 /-- **[Stacks, Tag 01YS] clause (3).** Let `R` be a Noetherian ring, `n ≥ 0` and `ℱ` a coherent
@@ -216,7 +216,7 @@ finite modules over the Noetherian ring `R`. -/
   ega "III 2.2.2" "clause (i), special case"]
 theorem moduleFinite_cohomology_of_isCoherent [IsNoetherianRing R]
     (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (q : ℕ) :
+    (hF : Root.SheafOfModules.IsCoherent F) (q : ℕ) :
     Module.Finite R
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
           (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff R n).appTop).hom).obj
@@ -224,9 +224,9 @@ theorem moduleFinite_cohomology_of_isCoherent [IsNoetherianRing R]
           (AlgebraicGeometry.Proj (polyGrading R n))).rightDerived q).obj F)) :=
   AlgebraicGeometry.forall_moduleFinite_cohomology_ringBase_of_epi_coproduct_of_le R
     (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff R n)
-    (fun d : ℤ => twistingSheaf (polyGrading R n) d) (n + 1)
+    (fun d : ℤ => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (n + 1)
     (fun G hG p hp => moduleFinite_cohomology_of_dim_lt R n G hG p (by omega))
-    (fun d => isCoherent_twistingSheaf_polyGrading R n d)
+    (fun d => AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf_polyGrading R n d)
     (fun d p => moduleFinite_cohomology_twistingSheaf R n d p)
     (fun G hG => exists_epi_coproduct_twistingSheaf R n G hG) F hF q
 
@@ -242,14 +242,14 @@ which everything vanishes. -/
 @[stacks 01YS "(4) eventual vanishing of the higher cohomology of the twists"]
 theorem exists_isZero_Hgroup_twist_of_isCoherent [IsNoetherianRing R] (i : ℕ) (hi : 0 < i)
     (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       IsZero (Hgroup (projRingSheaf (polyGrading R n)) ⊤ i
-        (twistSheafOfModules (polyGrading R n) F d)) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) F d)) :=
   exists_isZero_hgroup_twist_of_presentation_of_adjoin_degree_one (polyGrading R n)
     (adjoin_range_one_polyGrading R n)
     (hasCoherentTwistPresentation_of_hasTwistQuotients (polyGrading R n)
-      (hasTwistQuotients_polyGrading R n) (isCoherent_twistingSheaf_polyGrading R n))
+      (hasTwistQuotients_polyGrading R n) (AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf_polyGrading R n))
     (hasEventuallyAcyclicTwists_polyGrading R n) i hi F hF
 
 end Stacks.ProjectiveSpace.SerreVanishing

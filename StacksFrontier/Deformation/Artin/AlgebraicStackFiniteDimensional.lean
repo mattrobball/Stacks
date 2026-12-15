@@ -62,9 +62,10 @@ representability and states smoothness and surjectivity for the representable 1-
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u w
 
@@ -114,35 +115,35 @@ end Deformation
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth surjective presentation of the self 2-fibre product of a presentation.** If
 `(Sch/U) ⟶ 𝒳` is smooth and surjective, the 2-fibre product `(Sch/U) ×_𝒳 (Sch/U)` has a smooth
 surjective presentation by a scheme which is smooth over `U`, hence locally of finite type over
 `S` when `U` is. -/
 theorem exists_presentation_twoFibreProductAlgebraicStack
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsurj : Stack.IsSurjective B S hS a) (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a) :
-    ∃ (V : BigFppfOver B S hS) (_ : LocallyOfFiniteType (B.inclusion.map V.hom))
-      (c : Stack.schemeStack.{u, w} B S hS V ⟶ Stack.twoFibreProductAlgebraicStack B S hS a a),
-      Stack.IsSurjective B S hS c ∧ Stack.AlgebraicStacks.IsSmooth B S hS c := by
-  let P := Stack.twoFibreProductSquareAlgebraicStacks B S hS a a
-  have hP : Bicategory.IsTwoFibreProduct P :=
-    Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a a
-  have hPsurj : Stack.IsSurjective B S hS P.fst :=
-    Stack.isSurjective_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsurj
-  have hPsm : Stack.AlgebraicStacks.IsSmooth B S hS P.fst :=
-    Stack.AlgebraicStacks.isSmooth_baseChange B S hS a a P hP hsm
-  obtain ⟨V, c, hcsm, hcsurj⟩ := Stack.exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
-  have hwsurj : Stack.IsSurjective B S hS (c ≫ P.fst) :=
-    Stack.isSurjective_comp B S hS c P.fst hcsurj hPsurj
-  have hwsm : Stack.AlgebraicStacks.IsSmooth B S hS (c ≫ P.fst) :=
-    Stack.AlgebraicStacks.isSmooth_comp B S hS c P.fst hcsm hPsm
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsurj : AlgebraicGeometry.Stack.IsSurjective B S hS a) (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a) :
+    ∃ (V : AlgebraicGeometry.BigFppfOver B S hS) (_ : LocallyOfFiniteType (B.inclusion.map V.hom))
+      (c : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS V ⟶ AlgebraicGeometry.Stack.twoFibreProductAlgebraicStack B S hS a a),
+      AlgebraicGeometry.Stack.IsSurjective B S hS c ∧ AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS c := by
+  let P := AlgebraicGeometry.Stack.twoFibreProductSquareAlgebraicStacks B S hS a a
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
+    AlgebraicGeometry.Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a a
+  have hPsurj : AlgebraicGeometry.Stack.IsSurjective B S hS P.fst :=
+    AlgebraicGeometry.Stack.isSurjective_of_isTwoFibreProduct B S hS P.swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsurj
+  have hPsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS P.fst :=
+    AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_baseChange B S hS a a P hP hsm
+  obtain ⟨V, c, hcsm, hcsurj⟩ := AlgebraicGeometry.Stack.exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
+  have hwsurj : AlgebraicGeometry.Stack.IsSurjective B S hS (c ≫ P.fst) :=
+    AlgebraicGeometry.Stack.isSurjective_comp B S hS c P.fst hcsurj hPsurj
+  have hwsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS (c ≫ P.fst) :=
+    AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_comp B S hS c P.fst hcsm hPsm
   obtain ⟨q, hqsm, -, -⟩ :=
-    Stack.exists_schemeMap_of_isSurjective_isSmooth B S hS (c ≫ P.fst) hwsurj hwsm
+    AlgebraicGeometry.Stack.exists_schemeMap_of_isSurjective_isSmooth B S hS (c ≫ P.fst) hwsurj hwsm
   have hV : LocallyOfFiniteType (B.inclusion.map V.hom) := by
     have : Smooth (B.inclusion.map q.left) := hqsm
     rw [← Over.w q, Functor.map_comp]
@@ -159,10 +160,10 @@ automorphisms, and `𝓡` is an algebraic stack (Tag 04TF) with a presentation b
 locally of finite type over `S`. -/
 theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
     [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsurj : Stack.IsSurjective B S hS a) (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsurj : AlgebraicGeometry.Stack.IsSurjective B S hS a) (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a)
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] [Module.Finite Λ l]
     (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
@@ -171,10 +172,10 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
     (hu₀ : (Over.forget U ⋙ Over.post B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
     (hxₗ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj
-        ((CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ)) :
     let D := predeformationCategory iΛ (𝒳.val.val.p ⋙ Over.post B.inclusion)
-      ((CatFiberedInGroupoids.homFunctor a.hom).obj u₀) hxₗ
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀) hxₗ
     letI := D.category
     let hD : IsDeformationCategory D.projection :=
       isDeformationCategory_predeformationCategory_of_isAlgebraicStack B S hS 𝒳 iΛ _ hxₗ
@@ -186,11 +187,11 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
         FiniteDimensional l (localizedAutomorphismFunctorTangent P) := by
   intro D hD y hy P
   let := D.category
-  let pU := (Stack.schemeStack.{u, w} B S hS U).val.val.p
+  let pU := (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
   let pX := 𝒳.val.val.p
-  let Φ := CatFiberedInGroupoids.homFunctor a.hom
-  have hΦ : Φ ⋙ pX = pU := CatFiberedInGroupoids.homFunctor_comp_p a.hom
-  let w₀ : TwoFibreProductOver pU pU pX Φ Φ :=
+  let Φ := CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom
+  have hΦ : Φ ⋙ pX = pU := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom
+  let w₀ : CategoryTheory.TwoFibreProductOver pU pU pX Φ Φ :=
     { base := pU.obj u₀
       x := u₀
       y := u₀
@@ -198,11 +199,11 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
       hy := rfl
       iso := Iso.refl _
       vertical := CategoryTheory.IsHomLift.id (Functor.congr_obj hΦ u₀) }
-  have hw₀base : (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙
+  have hw₀base : (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙
       Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) := hu₀
   -- the tangent space of `𝓡 = (Sch/U) ×_𝒳 (Sch/U)` at `w₀` is finite dimensional
-  let R := Stack.twoFibreProductAlgebraicStack B S hS a a
+  let R := AlgebraicGeometry.Stack.twoFibreProductAlgebraicStack B S hS a a
   obtain ⟨V, hV, c, hcsurj, hcsm⟩ :=
     exists_presentation_twoFibreProductAlgebraicStack B S hS 𝒳 U a hsurj hsm
   have := hV
@@ -214,41 +215,41 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
   let hF : Φ ⋙ pX ⋙ Over.post B.inclusion = pU ⋙ Over.post B.inclusion :=
     congrArg (fun H => H ⋙ Over.post B.inclusion) hΦ
   let hX := imageBasePoint (qY := pU ⋙ Over.post B.inclusion) iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
-    (TwoFibreProductOver.fst pU pU pX Φ Φ) hA w₀ hw₀base
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
+    (CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ) hA w₀ hw₀base
   let hZ := imageBasePoint (qY := pU ⋙ Over.post B.inclusion) iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
-    (TwoFibreProductOver.snd pU pU pX Φ Φ) hB w₀ hw₀base
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
+    (CategoryTheory.TwoFibreProductOver.snd pU pU pX Φ Φ) hB w₀ hw₀base
   let D𝒲 := predeformationCategory iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion) w₀ hw₀base
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion) w₀ hw₀base
   let D𝒳 := predeformationCategory iΛ (pU ⋙ Over.post B.inclusion)
-    ((TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
+    ((CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
   let D𝒵 := predeformationCategory iΛ (pU ⋙ Over.post B.inclusion)
-    ((TwoFibreProductOver.snd pU pU pX Φ Φ).obj w₀) hZ
+    ((CategoryTheory.TwoFibreProductOver.snd pU pU pX Φ Φ).obj w₀) hZ
   let := D𝒲.category
   let := D𝒳.category
   let := D𝒵.category
   let mA := mapPredeformationCategory iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
-    (pU ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst pU pU pX Φ Φ) hA w₀ hw₀base
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
+    (pU ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ) hA w₀ hw₀base
   let mB := mapPredeformationCategory iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
-    (pU ⋙ Over.post B.inclusion) (TwoFibreProductOver.snd pU pU pX Φ Φ) hB w₀ hw₀base
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
+    (pU ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.snd pU pU pX Φ Φ) hB w₀ hw₀base
   let mF := mapPredeformationCategory iΛ (pU ⋙ Over.post B.inclusion)
-    (pX ⋙ Over.post B.inclusion) Φ hF ((TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
+    (pX ⋙ Over.post B.inclusion) Φ hF ((CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
   let data := fibreProductOfPredeformationCategoriesOfEssSurj iΛ
-    (TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pU pU pX Φ Φ ⋙ Over.post B.inclusion)
     (pU ⋙ Over.post B.inclusion) (pU ⋙ Over.post B.inclusion)
-    (pX ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst pU pU pX Φ Φ)
-    (TwoFibreProductOver.snd pU pU pX Φ Φ) Φ Φ hA hB hF
-    (TwoFibreProductOver.psiIso pU pU pX Φ Φ) w₀ hw₀base hF
+    (pX ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ)
+    (CategoryTheory.TwoFibreProductOver.snd pU pU pX Φ Φ) Φ Φ hA hB hF
+    (CategoryTheory.TwoFibreProductOver.psiIso pU pU pX Φ Φ) w₀ hw₀base hF
     (isHomLift_psiIso_post B S hS pU pX pU Φ Φ)
     (exists_liftPost_iso_over_base B S hS pU pX pU Φ Φ)
     (isEquivalence_liftPost B S hS pU pX pU Φ Φ)
   let hY := imageBasePoint (qY := pX ⋙ Over.post B.inclusion) iΛ
-    (pU ⋙ Over.post B.inclusion) Φ hF ((TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
+    (pU ⋙ Over.post B.inclusion) Φ hF ((CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀) hX
   let D𝒴 := predeformationCategory iΛ (pX ⋙ Over.post B.inclusion)
-    (Φ.obj ((TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀)) hY
+    (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst pU pU pX Φ Φ).obj w₀)) hY
   let := D𝒴.category
   let hD𝒴 : IsDeformationCategory D𝒴.projection :=
     isDeformationCategory_predeformationCategory_of_isAlgebraicStack B S hS 𝒳 iΛ _ hY
@@ -258,10 +259,10 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
       hfinite hqc
   let hD𝒳 : IsDeformationCategory D𝒳.projection :=
     isDeformationCategory_predeformationCategory_of_isAlgebraicStack B S hS
-      (Stack.schemeStack.{u, w} B S hS U) iΛ _ hX hfinite hqc
+      (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U) iΛ _ hX hfinite hqc
   let hD𝒵 : IsDeformationCategory D𝒵.projection :=
     isDeformationCategory_predeformationCategory_of_isAlgebraicStack B S hS
-      (Stack.schemeStack.{u, w} B S hS U) iΛ _ hZ hfinite hqc
+      (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U) iΛ _ hZ hfinite hqc
   let hA' : mA.toFunctor ⋙ (mF.toFunctor ⋙ D𝒴.projection) = D𝒲.projection :=
     (congrArg (mA.toFunctor ⋙ ·) mF.projection_comm).trans mA.projection_comm
   let hB' : mB.toFunctor ⋙ (data.rightFunctor ⋙ D𝒴.projection) = D𝒲.projection :=
@@ -269,7 +270,7 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
   let hH' : IsDeformationCategory (mF.toFunctor ⋙ D𝒴.projection) := mF.projection_comm ▸ hD𝒳
   let hG' : IsDeformationCategory (data.rightFunctor ⋙ D𝒴.projection) :=
     data.rightFunctor_projection ▸ hD𝒵
-  let hlift' : (TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
+  let hlift' : (CategoryTheory.TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
       (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor data.rightFunctor
       D𝒲.projection mA.toFunctor mB.toFunctor hA' hB' data.filler
       data.filler_vertical).IsEquivalence :=
@@ -296,10 +297,10 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_chartPoint
   let PF' := Deformation.chosenPushforwardsAtOfCofiberedInGroupoids
     hD𝒴.predeformation.cofibered (data.rightFunctor.obj (mB.toFunctor.obj w₀'.val))
   let PL := Deformation.transportChosenPushforwardsAt
-    (TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
+    (CategoryTheory.TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
       (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor data.rightFunctor
       D𝒲.projection mA.toFunctor mB.toFunctor hA' hB' data.filler data.filler_vertical)
-    (TwoFibreProductOver.lift_comp_structureFunctor ..) w₀'.val PW
+    (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..) w₀'.val PW
   let := Deformation.naturalLocalizedTangentAddCommGroup QH hH'.satisfiesRS
   let := Deformation.naturalLocalizedTangentModule QH hH'.satisfiesRS
   let := Deformation.naturalLocalizedTangentAddCommGroup QG hG'.satisfiesRS
@@ -349,10 +350,10 @@ which `Spec k ⟶ S` factors with `Λ ⟶ k` finite — the tangent space `T𝓕
 infinitesimal automorphisms `Inf(𝓕)` are finite dimensional over `k`. -/
 @[stacks 07X1]
 theorem isFiniteDimensionalDeformationCategory_of_isAlgebraicStack [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsurj : Stack.IsSurjective B S hS a) (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsurj : AlgebraicGeometry.Stack.IsSurjective B S hS a) (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     (x₀ : 𝒳.val.val.obj)
@@ -390,8 +391,8 @@ theorem isFiniteDimensionalDeformationCategory_of_isAlgebraicStack [IsLocallyNoe
   let T : ChangeOfFieldsSituation.{u, u, u} := ⟨Λ, k, l⟩
   obtain ⟨hfinl, hqcl⟩ := locallyOfFiniteType_quasiCompact_extendedPoint S T iΛ hfinite hqc
   let p := 𝒳.val.val.p
-  let hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
-  let xₗ := (CatFiberedInGroupoids.homFunctor a.hom).obj u₀
+  let hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
+  let xₗ := (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀
   let Dₗ := predeformationCategory iΛ (p ⋙ Over.post B.inclusion) xₗ hxₗ
   let := Dₗ.category
   have hDₗ : IsDeformationCategory Dₗ.projection :=
@@ -426,3 +427,4 @@ theorem isFiniteDimensionalDeformationCategory_of_isAlgebraicStack [IsLocallyNoe
 end Deformation.Artin
 
 end
+end Stacks

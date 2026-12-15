@@ -58,29 +58,31 @@ All declarations below are in the namespace `AlgebraicGeometry.Space.SpacesEtale
 * [Stacks Project, Tag 0728](https://stacks.math.columbia.edu/tag/0728)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An additive equivalence carries a subsingleton to a subsingleton. -/
 theorem subsingleton_of_addEquiv {α β : Type*} [Add α] [Add β] (e : α ≃+ β)
     (h : Subsingleton β) : Subsingleton α :=
   e.toEquiv.subsingleton_congr.mpr h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The coefficient class**: the abelian sheaves on the spaces-étale site of
 `Y` isomorphic to the underlying abelian sheaf of a quasi-coherent `𝒪_Y`-module. -/
 def IsQuasicoherentAbelian (Y : AlgebraicSpaces B S hS)
     (F : Sheaf (topology B S hS Y) AddCommGrpCat.{u + 1}) : Prop :=
   ∃ M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Y),
-    M.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite M) ∧
       Nonempty (F ≅ (SheafOfModules.toSheaf.{u + 1} (spacesEtaleRing B S hS Y)).obj M)
 
 /-- **The positive-degree vanishing on an affine algebraic space**: the cohomology of the
@@ -88,7 +90,7 @@ spaces-étale site of an affine algebraic space with coefficients in a quasi-coh
 vanishes in positive degrees.  This is the clause of [Stacks, Tag 03DW] in positive degrees. -/
 def AffineSerreVanishing : Prop :=
   ∀ (Y : AlgebraicSpaces B S hS), IsAffineSpace B S hS Y.obj →
-    ∀ M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Y), M.IsQuasicoherentOnSite →
+    ∀ M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Y), (SheafOfModules.IsQuasicoherentOnSite M) →
       ∀ q : ℕ, 0 < q →
         Subsingleton (Sheaf.H.{u + 1, u + 1}
           ((SheafOfModules.toSheaf.{u + 1} (spacesEtaleRing B S hS Y)).obj M) q)
@@ -123,14 +125,14 @@ theorem isQuasicoherentAbelian_characterTwistTensor (Y : AlgebraicSpaces B S hS)
     (F : Sheaf (topology B S hS Y) AddCommGrpCat.{u + 1})
     (hF : IsQuasicoherentAbelian B S hS Y F)
     (hL : IsLocallyFreeOfRankOne B S hS Y
-      (characterTwist W act χ (topology B S hS Y))) :
+      (CategoryTheory.characterTwist W act χ (topology B S hS Y))) :
     IsQuasicoherentAbelian B S hS Y
-      (characterTwistTensor F.obj act χ (topology B S hS Y)) := by
+      (CategoryTheory.characterTwistTensor F.obj act χ (topology B S hS Y)) := by
   obtain ⟨M, hM, ⟨eM⟩⟩ := hF
   refine ⟨Stacks.SheafOfModules.tensorAbelianModule M
-      (characterTwist W act χ (topology B S hS Y)).obj,
+      (CategoryTheory.characterTwist W act χ (topology B S hS Y)).obj,
     isQuasicoherentOnSite_tensorAbelianModule B S hS Y _ hL M hM, ⟨?_⟩⟩
-  exact ((characterTwistFunctor W act χ (topology B S hS Y)).mapIso eM).trans
+  exact ((CategoryTheory.characterTwistFunctor W act χ (topology B S hS Y)).mapIso eM).trans
     (Stacks.SheafOfModules.toSheafTensorAbelianModuleCharacterTwistIso M act χ).symm
 
 variable (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X)
@@ -155,7 +157,7 @@ theorem isQuasicoherentAbelian_diagonalComplementQuotientRestriction (n : ℕ)
 theorem isLocallyFreeOfRankOne_diagonalComplementCharacterTwist (n : ℕ)
     (χ : ULift.{u} (Equiv.Perm (Fin n)) →* ℤˣ) :
     IsLocallyFreeOfRankOne B S hS (diagonalComplementQuotient B S hS X U n hsep)
-      (characterTwist (diagonalComplementEtaleSource B S hS X U n hsep)
+      (CategoryTheory.characterTwist (diagonalComplementEtaleSource B S hS X U n hsep)
         (diagonalComplementQuotientAut B S hS X U n hsep) χ
         (topology B S hS (diagonalComplementQuotient B S hS X U n hsep))) :=
   ⟨finalHypercover B S hS
@@ -166,7 +168,7 @@ theorem isLocallyFreeOfRankOne_diagonalComplementCharacterTwist (n : ℕ)
         (underlying B S hS X (diagonalComplement B S hS X U n hsep)).property
         (isFreeOnNonemptyPoints_diagonalComplement B S hS X U n hsep) x
       exact ⟨PUnit.unit, y, hy⟩,
-    fun _ => ⟨(characterTwistOverIso (isTorsorObject_diagonalComplement B S hS X U n hsep)
+    fun _ => ⟨(CategoryTheory.characterTwistOverIso (isTorsorObject_diagonalComplement B S hS X U n hsep)
       χ).symm⟩⟩
 
 /-- **The twisted coefficients `ℱ|_{U_p} ⊗_ℤ ℤ(χ_p)` stay in the class**. -/
@@ -189,19 +191,19 @@ theorem isZero_zExt_koszulComplex_X_of_subsingleton_sheafH (p q : ℕ)
     (h : Subsingleton (Sheaf.H.{u + 1, u + 1}
       (diagonalComplementTwistedRestriction B S hS X U hsep p F) q)) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) := by
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) := by
   obtain ⟨g⟩ := nonempty_zExtKoszulSignTwistAddEquiv B S hS X U hsep p q F
   have hH : Subsingleton (Sheaf.H.{u + 2, u + 1}
       (diagonalComplementTwistedRestriction B S hS X U hsep p F) q) :=
     subsingleton_of_addEquiv
       Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv.{u + 2, u + 1} h
-  have hz : Subsingleton (Abelian.zExt
+  have hz : Subsingleton (CategoryTheory.Abelian.zExt
       (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
       (diagonalComplementTwistedRestriction B S hS X U hsep p F) (q : ℤ)) :=
     subsingleton_of_addEquiv
       (sheafHIsoZExt B S hS _ (diagonalComplementTwistedRestriction B S hS X U hsep p F)
         q).addCommGroupIsoToAddEquiv.symm hH
-  have : Subsingleton (Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ)) :=
+  have : Subsingleton (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ)) :=
     subsingleton_of_addEquiv g hz
   exact AddCommGrpCat.isZero_of_subsingleton _
 
@@ -213,7 +215,7 @@ theorem isZero_zExt_koszulComplex_X_of_isAffineSpace_quotient
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (hF : IsQuasicoherentAbelian B S hS X F) (q : ℕ) (hq : 0 < q) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) := by
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) := by
   obtain ⟨N, hN, ⟨eN⟩⟩ :=
     isQuasicoherentAbelian_diagonalComplementTwistedRestriction B S hS X U hsep p F hF
   exact isZero_zExt_koszulComplex_X_of_subsingleton_sheafH B S hS X U hsep p q F
@@ -223,3 +225,4 @@ theorem isZero_zExt_koszulComplex_X_of_isAffineSpace_quotient
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

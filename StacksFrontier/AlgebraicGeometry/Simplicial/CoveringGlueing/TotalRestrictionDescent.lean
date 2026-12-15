@@ -22,6 +22,7 @@ restriction of an object of `D(O_X)`.
   objects with cartesian cohomology are restrictions.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.CoveringGlueing.cechTotalRestriction_additive
 attribute [local instance]
@@ -40,7 +41,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -119,9 +120,9 @@ the derived category of modules on the total site is the restriction of an objec
 theorem exists_cechTotalRestriction_iso (hf : Presieve.ofArrows U f ∈ P X)
     (M : DerivedCategory ((situation (overRingedSite P OC (X := X)).J
       (cechObject P OC f)).totalRingedTopos
-        (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))).Modules)
+        (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f))).Modules)
     (hM : (situation (overRingedSite P OC (X := X)).J (cechObject P OC f)).IsCartesianDerivedModule
-      (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) M)
+      (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) M)
     (hb : DerivedCategoryB.IsBoundedBelow M) :
     ∃ N : LocalDerivedCategory.{0} (pretopologyRingedSite P OC) X,
       Nonempty ((cechTotalRestriction P OC f).mapDerivedCategory.obj N ≅ M) := by
@@ -133,7 +134,7 @@ theorem exists_cechTotalRestriction_iso (hf : Presieve.ofArrows U f ∈ P X)
       (fun _ _ => cech_transitionRingedToposHom_isFlat P OC f _) M).1 hM'
   have h2 : IsIso _ := isIso_derivedCounit_structureSheafAugmentation
     (isHypercovering_cechObject P OC f hf) M ⟨hb, fun q ↦
-      SimplicialSiteSituation.isModuleFiberTransitionIso_of_isCartesianModule _ _ _ (hc q)⟩
+      CategoryTheory.SimplicialSiteSituation.isModuleFiberTransitionIso_of_isCartesianModule _ _ _ (hc q)⟩
   exact ⟨_, ⟨(derivedPullbackIsoTotalRestriction P (cechObject P OC f) OC).symm.app _ ≪≫
     @asIso _ _ _ _ ((AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp
       (structureSheafAugmentation P (cechObject P OC f) OC).totalRingedHom).counit.app M) h2⟩⟩
@@ -141,3 +142,4 @@ theorem exists_cechTotalRestriction_iso (hf : Presieve.ofArrows U f ∈ P X)
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

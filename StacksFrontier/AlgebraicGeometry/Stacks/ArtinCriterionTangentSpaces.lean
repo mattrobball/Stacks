@@ -34,9 +34,10 @@ models are `k`-linearly equivalent by `Deformation.tangentSpaceArtinianLinearEqu
 * [Stacks Project, Tag 07XJ](https://stacks.math.columbia.edu/tag/07XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -50,7 +51,7 @@ for every field `k`, every factorization `Spec(k) ⟶ Spec(Λ) ⟶ S` of finite 
 deformation category with finite-dimensional tangent space and infinitesimal automorphisms, then
 `𝒳` satisfies the tangent-space hypothesis of Artin's criterion. -/
 theorem hasFiniteDimensionalTangentSpaces_of_isFiniteDimensionalDeformationCategory
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
     (h : ∀ (k : Type u) [Field k] (Λ : Type u) [CommRing Λ] [Algebra Λ k]
       (iΛ : Spec (.of Λ) ⟶ S) (x₀ : 𝒳.val.obj)
       (hx₀ : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -80,3 +81,4 @@ theorem hasFiniteDimensionalTangentSpaces_of_isFiniteDimensionalDeformationCateg
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

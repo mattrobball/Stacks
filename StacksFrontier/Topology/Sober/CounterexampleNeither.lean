@@ -24,6 +24,7 @@ being carried by the classes `IndiscreteTopology`, `Nontrivial` and `Infinite`; 
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 0B34.** The disjoint union of an indiscrete space with at least two points and
 an infinite set with the cofinite topology is not Kolmogorov. -/
 @[stacks 0B34]
@@ -60,3 +61,4 @@ theorem not_quasiSober_sum_cofiniteTopology (X : Type*) [TopologicalSpace X]
     Set.infinite_range_of_injective Sum.inr_injective
   rw [← hzeq] at hCinf
   exact hCinf (Set.finite_singleton _)
+end Stacks

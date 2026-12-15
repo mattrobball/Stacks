@@ -89,15 +89,17 @@ and it lies over that section of `Y` because its component at the chosen stage d
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : AlgebraicSpaces B S hS}
 
 /-! ### Functoriality of the points over the base -/
@@ -230,7 +232,7 @@ end System
 section Limit
 
 variable (B S hS)
-variable {I : Type u} [Category.{u} I] [IsPreconnected I]
+variable {I : Type u} [Category.{u} I] [CategoryTheory.IsPreconnected I]
 variable (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (τ : D ⟶ (Functor.const I).obj Y.obj) (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
 
@@ -330,7 +332,7 @@ end Limit
 section Predicate
 
 variable (B S hS)
-variable {I : Type u} [Category.{u} I] [IsPreconnected I]
+variable {I : Type u} [Category.{u} I] [CategoryTheory.IsPreconnected I]
 variable (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (τ : D ⟶ (Functor.const I).obj Y.obj) (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
 
@@ -363,3 +365,4 @@ end Predicate
 end AlgebraicGeometry.Space
 
 end
+end Stacks

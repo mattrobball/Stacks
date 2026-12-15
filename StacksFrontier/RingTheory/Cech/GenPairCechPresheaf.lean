@@ -107,7 +107,7 @@ nose. -/
 def cechTermPre (r : ℕ) (n : ℕ) : GenPairModule.{u} r where
   obj X :=
     ModuleCat.of (X.unop.unop).ring
-      (Cech.cechTerm (X.unop.unop).elts (X.unop.unop).ring n)
+      (Root.Cech.cechTerm (X.unop.unop).elts (X.unop.unop).ring n)
   map {X Y} f :=
     (Cech.cechGenRingMap (GenPair.Hom.toRingHom f.unop.unop) (X.unop.unop).elts
       (Y.unop.unop).elts id (exists_dvd_elts f.unop.unop)).f n
@@ -125,7 +125,7 @@ def cechTermPre (r : ℕ) (n : ℕ) : GenPairModule.{u} r where
 theorem cechTermPre_obj (n : ℕ) (X : (GenPair.{u} r)ᵒᵖᵒᵖ) :
     (cechTermPre.{u} r n).obj X =
       ModuleCat.of (X.unop.unop).ring
-        (Cech.cechTerm (X.unop.unop).elts (X.unop.unop).ring n) := rfl
+        (Root.Cech.cechTerm (X.unop.unop).elts (X.unop.unop).ring n) := rfl
 
 /-- The restriction maps of `cechTermPre r n` are the change-of-rings maps of the Čech term. -/
 theorem cechTermPre_map (n : ℕ) {X Y : (GenPair.{u} r)ᵒᵖᵒᵖ} (f : X ⟶ Y) :
@@ -185,17 +185,17 @@ object's family.** Both complexes have the same terms and the same differentials
 identification is the identity in each degree. -/
 def evalCechIso (P : GenPair.{u} r) :
     ((evaluation P).mapHomologicalComplex (ComplexShape.up ℕ)).obj (cechComplexPre.{u} r) ≅
-      Cech.cechComplex P.elts P.ring :=
+      Root.Cech.cechComplex P.elts P.ring :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) fun i j hij => by
     obtain rfl : i + 1 = j := hij
     have h1 : (evaluation P).map (cechDiffPre.{u} r i) =
         ModuleCat.ofHom (Cech.cechD P.elts P.ring i) := rfl
     have hd : (((evaluation P).mapHomologicalComplex (ComplexShape.up ℕ)).obj
           (cechComplexPre.{u} r)).d i (i + 1) =
-        (Cech.cechComplex P.elts P.ring).d i (i + 1) :=
+        (Root.Cech.cechComplex P.elts P.ring).d i (i + 1) :=
       ((congrArg (fun w => (evaluation P).map w)
         (cechComplexPre_d.{u} (r := r) i)).trans h1).trans
-        (Cech.cechComplex_d P.elts P.ring i).symm
+        (Root.Cech.cechComplex_d P.elts P.ring i).symm
     refine (Category.id_comp _).trans ?_
     exact hd.symm.trans (Category.comp_id _).symm
 
@@ -210,7 +210,7 @@ theorem exists_dvd_fam_theGen (P : GenPair.{u} r) (k : Fin (famCard (single P.th
 /-- **The comparison from the Čech complex of the chosen family onto the Čech complex of the
 product family of the singleton index on it.** -/
 def cechLeg (P : GenPair.{u} r) :
-    Cech.cechComplex P.elts P.ring ⟶ Cech.cechComplex (fam (single P.theGen)) P.ring :=
+    Root.Cech.cechComplex P.elts P.ring ⟶ Root.Cech.cechComplex (fam (single P.theGen)) P.ring :=
   Cech.cechGenMap P.elts (fam (single P.theGen)) (singleIdx P.theGen)
     (exists_dvd_fam_theGen P) P.ring
 
@@ -237,7 +237,7 @@ theorem quasiIso_cechLeg (P : GenPair.{u} r) : QuasiIso (cechLeg P) := by
 /-- **The comparison of the Čech complex of the chosen family with the sections of the filtered
 colimit at one object.** -/
 def cechCompare (P : GenPair.{u} r) :
-    Cech.cechComplex P.elts P.ring ⟶ sectionsNat P :=
+    Root.Cech.cechComplex P.elts P.ring ⟶ sectionsNat P :=
   cechLeg P ≫ sectionsLegNat P (single P.theGen)
 
 /-- **The comparison at one object is a quasi-isomorphism.** -/
@@ -329,7 +329,7 @@ end Naturality
 
 /-- The comparison at one object, degreewise. -/
 abbrev cechCompareTerm (P : GenPair.{u} r) (n : ℕ) :
-    (Cech.cechComplex P.elts P.ring).X n ⟶ (sectionsNat P).X n :=
+    (Root.Cech.cechComplex P.elts P.ring).X n ⟶ (sectionsNat P).X n :=
   (cechCompare P).f n
 
 /-- The degree-`n` comparison is the degree-`n` component of `cechLeg P` followed by the colimit
@@ -346,14 +346,14 @@ theorem cechCompareTerm_comm (P : GenPair.{u} r) (n : ℕ) :
   refine ((congrArg (fun w => cechCompareTerm P n ≫ w) (sectionsNat_d P n).symm).trans
     ((cechCompare P).comm n (n + 1))).trans ?_
   exact congrArg (fun w => w ≫ cechCompareTerm P (n + 1))
-    (Cech.cechComplex_d P.elts P.ring n)
+    (Root.Cech.cechComplex_d P.elts P.ring n)
 
 /-- **The naturality of the comparison in the ring**, read on elements. The one step with
 content is `Stacks.GenPairSite.singleIdx_comp`, the comparison of the two reindexings; the rest
 is the two absorption laws of the Čech comparison maps together with the fact that a colimit leg
 is unchanged by composing with a transition of the diagram. -/
 theorem cechCompareTerm_naturality_apply {P Q : GenPair.{u} r} (u : P ⟶ Q) (n : ℕ)
-    (x : Cech.cechTerm P.elts P.ring n) :
+    (x : Root.Cech.cechTerm P.elts P.ring n) :
     (colimit.ι (GenSetCech.cechTermDiagram Q.ring (ideal Q) n) (single Q.theGen)).hom
         (((cechLeg Q).f n).hom
           (Cech.genRingTerm (GenPair.Hom.toRingHom u) P.elts Q.elts id

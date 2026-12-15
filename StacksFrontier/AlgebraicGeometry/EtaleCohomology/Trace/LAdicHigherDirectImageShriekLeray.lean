@@ -43,8 +43,8 @@ of `Stacks.EtaleCohomology.LAdicSheaf.isCharpolyNormMixedOfWeightLE_higherDirect
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u v
 
@@ -153,8 +153,8 @@ section LerayComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
     CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
 
@@ -192,22 +192,22 @@ section Leray
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   {k : Type u} [Field k] [Fintype k] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
-  [QuasiCompact fW] [IsSeparated fW] (jW : CompactificationOf (Over.mk fW))
+  [QuasiCompact fW] [IsSeparated fW] (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -337,7 +337,7 @@ theorem LAdicSheaf.isCharpolyNormMixedOfWeightLE_lerayGradedTower
 
 /-- The comparison `Hⁱ_c(U_k̄, G'ₘ) ≅ Hⁱ_c(W_k̄, C G'ₘ)` along the levels of the flat model. -/
 def LAdicSheaf.lerayCompactSupportTowerIso
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) (G : LAdicSheaf B U ℓ)
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) (G : LAdicSheaf B U ℓ)
     (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
     (φ : LAdicSheaf.torsionCompactSupport B ℓ g fW kbar jU ≅
@@ -356,7 +356,7 @@ omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.ma
 /-- The isomorphism `LAdicSheaf.lerayCompactSupportTowerIso` intertwines the Frobenius of `U` with
 that of `W`, given a comparison `φ` compatible with the Frobenius. -/
 theorem LAdicSheaf.lerayCompactSupportTowerIso_hom_frobenius
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) (G : LAdicSheaf B U ℓ)
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) (G : LAdicSheaf B U ℓ)
     (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
     (φ : LAdicSheaf.torsionCompactSupport B ℓ g fW kbar jU ≅
@@ -381,12 +381,12 @@ theorem LAdicSheaf.lerayCompactSupportTowerIso_hom_frobenius
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj]
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
@@ -413,7 +413,7 @@ omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.ma
 /-- **The `U` side of the Leray weight implication**: a weight bound on `Hⁱ_c(W_k̄, τ_{≥ 0} C G'ₘ)`
 gives the same bound on `Hⁱ_c(U_k̄, G ⊗ ℚ_ℓ)`. -/
 theorem LAdicSheaf.isCharpolyNormMixedOfWeightLE_of_lerayTruncTower
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
     (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
     (ψ : C ⋙ DerivedCategory.Plus.Q ≅ LAdicSheaf.torsionLowerShriek B ℓ g jg)
@@ -495,7 +495,7 @@ theorem LAdicSheaf.isCharpolyNormMixedOfWeightLE_of_lerayComplex
       IsBigSiteConstructibleEtaleModule.{u, 0} B W ℤ_[ℓ] F → IsLPowerTorsion ℓ W.obj F →
         ∀ a, Finite ((compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar a).obj F))
     (hfinW : LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar W fW)
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
     (C : (IsLPowerTorsion ℓ U.obj).FullSubcategory ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] W.obj))
     (ψ : C ⋙ DerivedCategory.Plus.Q ≅ LAdicSheaf.torsionLowerShriek B ℓ g jg)
@@ -554,8 +554,8 @@ killed by a power of `ℓ`, every `H^a_c(X_k̄, F)` is finite. -/
 def LAdicSheaf.TorsionCompactSupportFinitenessInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p], Fintype.card k = p ^ q →
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
-      [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
+      [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
       (F : EtaleModules.{u, 0} ℤ_[ℓ] X.obj), IsBigSiteConstructibleEtaleModule.{u, 0} B X ℤ_[ℓ] F →
       IsLPowerTorsion ℓ X.obj F →
         ∀ a : ℤ, Finite ((compactSupportSheafCohomology ℤ_[ℓ] f j kbar a).obj F)
@@ -570,11 +570,11 @@ of `Rᵠ g_!` (Tag 0GL0), and the finiteness of compactly supported cohomology (
 theorem LAdicSheaf.lerayWeightInput_higherDirectImageShriekFamily
     (hLFC : ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
       [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-      ℓ ≠ p → ∀ (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+      ℓ ≠ p → ∀ (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
         [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-        [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+        [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
         (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW],
-        ∀ jW : CompactificationOf (Over.mk fW),
+        ∀ jW : AlgebraicGeometry.CompactificationOf (Over.mk fW),
           LAdicSheaf.LerayFrobeniusComparison B ℓ g jg fW jW kbar p q hcard)
     (hT : LowerShriekConstructibilityInput B)
     (hfin : LAdicSheaf.FiniteCompactSupportCohomologyInput B ℓ)
@@ -582,7 +582,7 @@ theorem LAdicSheaf.lerayWeightInput_higherDirectImageShriekFamily
     LAdicSheaf.LerayWeightInput (LAdicSheaf.higherDirectImageShriekFamily B ℓ) := by
   intro k _ _ kbar _ _ _ p q _ _ hcard hℓ ι U W _ _ g _ _ _ jg fW _ _ _ G b hR
   -- a compactification of `W` over `k` exists (Nagata, Tag 0F41)
-  let jW : CompactificationOf (Over.mk fW) := (IsCofiltered.nonempty (C := CompactificationOf
+  let jW : AlgebraicGeometry.CompactificationOf (Over.mk fW) := (IsCofiltered.nonempty (C := AlgebraicGeometry.CompactificationOf
     (Over.mk fW))).some
   obtain ⟨jU, C, ψ, φ, hφ⟩ := hLFC k kbar p q hcard hℓ U W g jg fW jW
   exact ⟨jU, fun i _ => LAdicSheaf.isCharpolyNormMixedOfWeightLE_of_lerayComplex g jg fW jW kbar

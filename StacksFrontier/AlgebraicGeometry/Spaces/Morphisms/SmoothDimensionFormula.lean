@@ -54,13 +54,15 @@ Tag 0AFF for `α`.
 * [Stacks Project, Tag 04N5](https://stacks.math.columbia.edu/tag/04N5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AFI.** Let `f : X ⟶ Y` be a smooth morphism of locally Noetherian algebraic
 spaces over `S`. For every point `x` of `X` with image `y` in `Y` we have
@@ -68,11 +70,11 @@ spaces over `S`. For every point `x` of `X` with image `y` in `Y` we have
 at `x` in the sense of Tag 04NM. -/
 @[stacks 0AFI]
 public theorem dimensionAtPoint_eq_add_of_isSmooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (_hNX : HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (_hNX : HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (f : X ⟶ Y) (hf : IsSmooth B S hS f) {d : ℕ∞} (x : points B S hS X)
     (hd : HasRelativeDimensionAt d B S hS f x) :
     dimensionAtPoint B S hS X hX x =
@@ -82,12 +84,12 @@ public theorem dimensionAtPoint_eq_add_of_isSmooth
   obtain ⟨V, b, hbSurj, hbEtale, hVnoeth⟩ := hNY
   obtain ⟨U, a, α, hsq, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have _ : IsLocallyNoetherian (T.obj V) := hVnoeth
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) := hVnoeth
   have _ : _root_.AlgebraicGeometry.Smooth (T.map α) :=
     hf U V a b α haEtale hbEtale hsq.symm
-  have _ : LocallyOfFiniteType (T.map α) := inferInstance
-  have _ : IsLocallyNoetherian (T.obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map α)
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := inferInstance
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map α)
   -- a field-valued representative of `x` on the chart, and its image on the target chart
   obtain ⟨z, hz⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS X hX U a).mp haSurj x
   obtain ⟨p, hpz⟩ := Quot.exists_rep z
@@ -115,11 +117,11 @@ public theorem dimensionAtPoint_eq_add_of_isSmooth
 morphism of locally Noetherian algebraic spaces always exists, so the formula is a genuine
 computation of the dimension of the source at a point. -/
 public theorem exists_hasRelativeDimensionAt_and_dimensionAtPoint_eq_add_of_isSmooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNX : HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (f : X ⟶ Y) (hf : IsSmooth B S hS f) (x : points B S hS X) :
     ∃ d : ℕ∞, HasRelativeDimensionAt d B S hS f x ∧
       dimensionAtPoint B S hS X hX x =
@@ -130,3 +132,4 @@ public theorem exists_hasRelativeDimensionAt_and_dimensionAtPoint_eq_add_of_isSm
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,8 +58,8 @@ generators, so reindexing the relations does not move the module `I/I²`.
 
 namespace Stacks.Smooth.JacobianCriterion
 
-open Algebra Matrix
-open scoped TensorProduct
+open _root_.Algebra _root_.Matrix
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 /-- A spanning family contains a basis, as a subfamily: if `v : ι → V` spans `V` and `V` has a
 basis indexed by `σ`, there is an injection `e : σ ↪ ι` such that `v ∘ e` is a basis of `V`. -/
@@ -85,9 +85,9 @@ submatrix of `M` on the rows `e` has invertible determinant. -/
 public lemma exists_isUnit_det_submatrix_of_span_eq_top {K : Type*} [Field K] {ι σ : Type*}
     [Fintype σ] [DecidableEq σ] (M : Matrix ι σ K)
     (h : Submodule.span K (Set.range M.row) = ⊤) :
-    ∃ e : σ ↪ ι, IsUnit (M.submatrix e id).det := by
+    ∃ e : σ ↪ ι, IsUnit (M.submatrix e _root_.id).det := by
   obtain ⟨e, hli, hsp⟩ := exists_embedding_basis_comp (Pi.basisFun K σ) M.row h
-  have hdet : (Pi.basisFun K σ).det (M.row ∘ e) = (M.submatrix e id).det := by
+  have hdet : (Pi.basisFun K σ).det (M.row ∘ e) = (M.submatrix e _root_.id).det := by
     rw [Module.Basis.det_apply, ← Matrix.det_transpose]
     rfl
   exact ⟨e, hdet ▸ ((Pi.basisFun K σ).is_basis_iff_det).mp ⟨hli, hsp⟩⟩
@@ -100,7 +100,7 @@ Modulo the maximal ideal the rows of `M` still span, and over the residue field 
 basis. -/
 public lemma exists_isUnit_det_submatrix_of_mul_eq_one {T : Type*} [CommRing T] [IsLocalRing T]
     {ι σ : Type*} [Fintype ι] [Fintype σ] [DecidableEq σ] (M : Matrix ι σ T) (N : Matrix σ ι T)
-    (h : N * M = 1) : ∃ e : σ ↪ ι, IsUnit (M.submatrix e id).det := by
+    (h : N * M = 1) : ∃ e : σ ↪ ι, IsUnit (M.submatrix e _root_.id).det := by
   have hspan : Submodule.span (IsLocalRing.ResidueField T)
       (Set.range (M.map (IsLocalRing.residue T)).row) = ⊤ := by
     rw [← range_vecMulLinear, LinearMap.range_eq_top]
@@ -130,7 +130,7 @@ private lemma exists_basis_cotangent {R S : Type*} [CommRing R] [CommRing S] [Al
       span_range_relation_eq_ker := by
         rw [← P.span_range_relation_eq_ker, Set.range_comp, f.symm.range_eq_univ, Set.image_univ] }
   have hQrel : ∀ j, Q.relation j = P.relation (f.symm j) := fun _ ↦ rfl
-  have : Q.IsRelativeGlobalCompleteIntersection :=
+  have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q) :=
     ⟨fun p _ hp ↦ by rw [Nat.card_fin]; exact hP p hp⟩
   obtain ⟨b, hb⟩ := Algebra.Presentation.exists_basis_cotangent_relation Q
   refine ⟨b.reindex f.symm, fun j ↦ ?_⟩
@@ -147,7 +147,7 @@ private lemma jacobian_eq_det_submatrix_toMatrix {R S : Type*} [CommRing R] [Com
     (e : σ ↪ ι) :
     (Algebra.PreSubmersivePresentation.mk P e e.injective).jacobian =
       ((LinearMap.toMatrix bC P.cotangentSpaceBasis P.toExtension.cotangentComplex).submatrix
-        e id).det := by
+        e _root_.id).det := by
   rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, RingHom.map_det,
     RingHom.mapMatrix_apply]
   congr 1
@@ -383,7 +383,7 @@ hypothesis is placed on the given presentation `P`, not on the class
 verbatim the condition that class asserts of its chosen presentation. Index types are arbitrary
 finite ones rather than `Fin n`, `Fin c`, and smoothness at `q` is `Algebra.IsSmoothAt`
 (00TB). See the module docstring."]
-public theorem Algebra.Presentation.isSmoothAt_iff_exists_jacobian_notMem {R S : Type*}
+public theorem _root_.Stacks.Algebra.Presentation.isSmoothAt_iff_exists_jacobian_notMem {R S : Type*}
     [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ)
     (hP : ∀ (p : Ideal R) [p.IsPrime], Nontrivial (p.Fiber S) →

@@ -92,9 +92,10 @@ from a scheme and the catenarity of the source, none of which this repository ha
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -145,28 +146,29 @@ theorem GeneralizingMap.exists_specializes_lift {A B : Type*} [TopologicalSpace 
   exact ⟨w', w, hw'w, fun h => hne (by rw [← hw', h, hw]), hw', hw⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The transcendence degree of the residue-field extension of a morphism of schemes at a
 point of its source, as an extended natural number. -/
-private def schemeTrdegE {W V : Scheme.{u}} (q : W ⟶ V) (w : W) : ℕ∞ :=
+private def schemeTrdegE {W V : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V) (w : W) : ℕ∞ :=
   letI := (q.residueFieldMap w).hom.toAlgebra
   Cardinal.toENat (Algebra.trdeg (V.residueField (q w)) (W.residueField w))
 
 /-- The transcendence degree of the residue-field extension of a morphism of schemes at a
 point of its source, as a natural number. -/
-private def schemeTrdeg {W V : Scheme.{u}} (q : W ⟶ V) (w : W) : ℕ :=
+private def schemeTrdeg {W V : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V) (w : W) : ℕ :=
   (schemeTrdegE q w).toNat
 
 /-- The relative dimension of Stacks 02JW at a point is the value of the base dimension function
 at the image plus the transcendence degree of the residue-field extension there. -/
-private theorem relativeDimension_eq_add_schemeTrdeg {W V : Scheme.{u}}
-    (δ : DimensionFunction V) (q : W ⟶ V) (w : W) :
+private theorem relativeDimension_eq_add_schemeTrdeg {W V : AlgebraicGeometry.Scheme.{u}}
+    (δ : Stacks.TopologicalSpace.DimensionFunction V) (q : W ⟶ V) (w : W) :
     Stacks.Chow.relativeDimension δ q w = δ (q w) + (schemeTrdeg q w : ℤ) := by
   simp only [Stacks.Chow.relativeDimension, schemeTrdeg, schemeTrdegE, Cardinal.toNat_toENat]
 
 /-- The transcendence degree of a morphism of schemes at a point only depends on the residue-field
 extension up to compatible isomorphisms of the two fields. -/
-private theorem schemeTrdeg_eq_of_ringEquiv {W V W' V' : Scheme.{u}} (q : W ⟶ V) (q' : W' ⟶ V')
+private theorem schemeTrdeg_eq_of_ringEquiv {W V W' V' : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V) (q' : W' ⟶ V')
     (w : W) (w' : W') (eK : V.residueField (q w) ≃+* V'.residueField (q' w'))
     (eL : W.residueField w ≃+* W'.residueField w')
     (h : ∀ a, eL ((q.residueFieldMap w).hom a) = (q'.residueFieldMap w').hom (eK a)) :
@@ -178,39 +180,40 @@ private theorem schemeTrdeg_eq_of_ringEquiv {W V W' V' : Scheme.{u}} (q : W ⟶ 
 
 /-- Postcomposing with a morphism whose residue-field map at the image point is invertible —
 for instance an open immersion — does not change the transcendence degree. -/
-private theorem schemeTrdeg_comp_right {W V₀ V : Scheme.{u}} (g : W ⟶ V₀) (j : V₀ ⟶ V)
+private theorem schemeTrdeg_comp_right {W V₀ V : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ V₀) (j : V₀ ⟶ V)
     (w : W) (hj : IsIso (j.residueFieldMap (g w))) :
     schemeTrdeg (g ≫ j) w = schemeTrdeg g w :=
   schemeTrdeg_eq_of_ringEquiv _ _ w w (asIso (j.residueFieldMap (g w))).commRingCatIsoToRingEquiv
     (RingEquiv.refl _) fun a => by
-    simp only [Scheme.residueFieldMap_comp]
+    simp only [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     rfl
 
 /-- Precomposing with a morphism whose residue-field map is invertible — for instance an open
 immersion — reads the transcendence degree at the image point. -/
-private theorem schemeTrdeg_comp_left {W₀ W V : Scheme.{u}} (i : W₀ ⟶ W) (q : W ⟶ V)
+private theorem schemeTrdeg_comp_left {W₀ W V : AlgebraicGeometry.Scheme.{u}} (i : W₀ ⟶ W) (q : W ⟶ V)
     (u : W₀) (hi : IsIso (i.residueFieldMap u)) :
     schemeTrdeg (i ≫ q) u = schemeTrdeg q (i u) :=
   schemeTrdeg_eq_of_ringEquiv _ _ u (i u) (RingEquiv.refl _)
     (asIso (i.residueFieldMap u)).commRingCatIsoToRingEquiv.symm fun a => by
-    simp only [Scheme.residueFieldMap_comp]
+    simp only [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact RingEquiv.symm_apply_apply _ _
 
 /-- Restricting a morphism of schemes to the preimage of an open does not change the
 transcendence degree. -/
-private theorem schemeTrdeg_morphismRestrict {W V : Scheme.{u}} (q : W ⟶ V) (O : V.Opens)
+private theorem schemeTrdeg_morphismRestrict {W V : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V) (O : V.Opens)
     (z : (q ⁻¹ᵁ O).toScheme) : schemeTrdeg (q ∣_ O) z = schemeTrdeg q ((q ⁻¹ᵁ O).ι z) := by
   rw [← schemeTrdeg_comp_right (q ∣_ O) O.ι z inferInstance,
-    morphismRestrict_ι q O,
+    AlgebraicGeometry.morphismRestrict_ι q O,
     schemeTrdeg_comp_left (q ⁻¹ᵁ O).ι q z inferInstance]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The value at a point of a scheme chart of a function on the points of an algebraic
 space. -/
@@ -232,7 +235,7 @@ antitone function along an étale scheme chart: Stacks 03K5 keeps the two image 
 distinct. -/
 private theorem chartValue_lt_of_specializes {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ Y) (hφ : IsEtale B S hS φ)
     {v v' : (BigFppfOver.toScheme B S hS).obj V} (hvv' : v ⤳ v') (hne : v ≠ v') :
     chartValue B S hS δ φ v' < chartValue B S hS δ φ v :=
@@ -244,7 +247,7 @@ private theorem chartValue_lt_of_specializes {Y : (BigFppfOver B S hS)ᵒᵖ ⥤
 function along an étale scheme chart. -/
 private theorem chartValue_le_of_specializes {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ Y) (hφ : IsEtale B S hS φ)
     {v v' : (BigFppfOver.toScheme B S hS).obj V} (hvv' : v ⤳ v') :
     chartValue B S hS δ φ v' ≤ chartValue B S hS δ φ v := by
@@ -256,9 +259,9 @@ private theorem chartValue_le_of_specializes {Y : (BigFppfOver B S hS)ᵒᵖ ⥤
 dimension function drops at least as much as any dimension function on `O`. -/
 private theorem sub_le_chartValue_sub_of_specializes {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ Y) (hφ : IsEtale B S hS φ)
-    (O : ((BigFppfOver.toScheme B S hS).obj V).Opens) (δ₀ : DimensionFunction O.toScheme)
+    (O : ((BigFppfOver.toScheme B S hS).obj V).Opens) (δ₀ : Stacks.TopologicalSpace.DimensionFunction O.toScheme)
     {o o' : O.toScheme} (h : o' ⤳ o) :
     δ₀ o' - δ₀ o ≤ chartValue B S hS δ φ (O.ι o') - chartValue B S hS δ φ (O.ι o) :=
   δ₀.sub_le_sub_of_lt_of_specializes (fun o => chartValue B S hS δ φ (O.ι o))
@@ -271,14 +274,14 @@ private theorem sub_le_chartValue_sub_of_specializes {Y : (BigFppfOver B S hS)�
 an étale chart of the target plus the transcendence degree of the chart morphism there. -/
 private theorem inducedDimensionValue_pointsMap_eq {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y))
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f) {W V : BigFppfOver B S hS}
     (ψ : yoneda.obj W ⟶ X) (φ : yoneda.obj V ⟶ Y) (α : W ⟶ V)
     (hψetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hφetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hcomm : ψ ≫ f = yoneda.map α ≫ φ) (w : (BigFppfOver.toScheme B S hS).obj W) :
     inducedDimensionValue B S hS δ f
@@ -305,23 +308,23 @@ private theorem inducedDimensionValue_pointsMap_eq {X Y : (BigFppfOver B S hS)�
 /-- An affine open of a scheme locally of finite type over the scheme of an object of the big
 fppf site of `S` satisfies the site's size cutoff: it is quasi-compact, so Stacks 04T7 bounds
 its size by that of the object. -/
-private theorem contains_coe_affineOpens {V : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [LocallyOfFiniteType z]
-    (W : Z.affineOpens) : B.Contains (W.val : Scheme.{u}) :=
-  have : IsAffine (W.val : Scheme.{u}) := W.property
+private theorem contains_coe_affineOpens {V : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [AlgebraicGeometry.LocallyOfFiniteType z]
+    (W : Z.affineOpens) : B.Contains (W.val : AlgebraicGeometry.Scheme.{u}) :=
+  have : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
   (Scheme.size_le_of_locallyOfFiniteType (W.val.ι ≫ z)).trans_lt V.left.property
 
 /-- An affine open of a scheme locally of finite type over the scheme of an object `V` of the
 big fppf site of `S`, regarded again as an object of that site over `V`. -/
-private noncomputable def affineOpensObj {V : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [LocallyOfFiniteType z]
+private noncomputable def affineOpensObj {V : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [AlgebraicGeometry.LocallyOfFiniteType z]
     (W : Z.affineOpens) : BigFppfOver B S hS :=
   Over.mk (⟨(W.val.ι ≫ z) ≫ V.hom.hom⟩ :
     B.obj (contains_coe_affineOpens B S hS z W) ⟶ B.obj hS)
 
 /-- The canonical morphism of the site from an affine open of `Z` to `V`. -/
-private noncomputable def affineOpensHom {V : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [LocallyOfFiniteType z]
+private noncomputable def affineOpensHom {V : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [AlgebraicGeometry.LocallyOfFiniteType z]
     (W : Z.affineOpens) : affineOpensObj B S hS z W ⟶ V :=
   Over.homMk ⟨W.val.ι ≫ z⟩ rfl
 
@@ -329,12 +332,12 @@ private noncomputable def affineOpensHom {V : BigFppfOver B S hS} {Z : Scheme.{u
 schemes underlying it is the inclusion of the affine open followed by the given morphism, and
 being locally of finite type is étale local on the source and target. -/
 private theorem isLocallyOfFiniteType_yoneda_map_affineOpensHom {V : BigFppfOver B S hS}
-    {Z : Scheme.{u}} (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [LocallyOfFiniteType z]
+    {Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) [AlgebraicGeometry.LocallyOfFiniteType z]
     (W : Z.affineOpens) :
     IsLocallyOfFiniteType B S hS (yoneda.map (affineOpensHom B S hS z W)) :=
   (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget (affineOpensHom B S hS z W)).mpr
-    (show LocallyOfFiniteType (W.val.ι ≫ z) from inferInstance)
+    (show AlgebraicGeometry.LocallyOfFiniteType (W.val.ι ≫ z) from inferInstance)
 
 /-- **The scheme notion of universal catenarity on an étale chart.** Let `Y` be a universally
 catenary algebraic space over `S` in the sense of Stacks 0ED7 and let `φ : h_V ⟶ Y` be an
@@ -354,13 +357,13 @@ theorem isUniversallyCatenary_chart_of_isUniversallyCatenary
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYcat : IsUniversallyCatenary B S hS Y) (V : BigFppfOver B S hS)
     (φ : yoneda.obj V ⟶ Y) (hφ : IsEtale B S hS φ)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] :
     Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj V) := by
   intro Z z hz
   refine (CatenaryTopologicalSpace.isCatenary_iff_hasOpenCoveringByCatenarySpaces Z).mpr
     ⟨Z.affineOpens, fun W => (W.val : Set Z), fun W => W.val.isOpen, ?_, fun W => ?_⟩
   · exact Set.eq_univ_of_forall fun x => Set.mem_iUnion.mpr
-      (TopologicalSpace.Opens.mem_iSup.mp ((iSup_affineOpens_eq_top Z).ge (Set.mem_univ x)))
+      (TopologicalSpace.Opens.mem_iSup.mp ((AlgebraicGeometry.iSup_affineOpens_eq_top Z).ge (Set.mem_univ x)))
   · -- The affine open, as an object of the site, is locally of finite type over `Y`.
     have hlft : IsLocallyOfFiniteType B S hS
         (yoneda.map (affineOpensHom B S hS z W) ≫ φ) :=
@@ -370,14 +373,14 @@ theorem isUniversallyCatenary_chart_of_isUniversallyCatenary
         (isLocallyOfFiniteType_yoneda_map_affineOpensHom B S hS z W)
         (isLocallyOfFiniteType_of_isEtale B S hS hY hφ)
     -- Universal catenarity of `Y` therefore makes it catenary.
-    have hcat : IrreducibleClosedsCodim.IsCatenarySpace (W.val : Scheme.{u}) :=
+    have hcat : IrreducibleClosedsCodim.IsCatenarySpace (W.val : AlgebraicGeometry.Scheme.{u}) :=
       CatenaryTopologicalSpace.isCatenary_of_homeomorph
         (schemePointsHomeomorph B S hS (affineOpensObj B S hS z W))
         (hYcat (yoneda.obj (affineOpensObj B S hS z W))
           (isAlgebraicSpace_yoneda B S hS _) (isDecentSpace_yoneda B S hS _) _ hlft)
     exact CatenaryTopologicalSpace.isCatenary_of_homeomorph
       (W.val.ι.isOpenEmbedding.isEmbedding.toHomeomorph.trans
-        (Homeomorph.setCongr (Scheme.Opens.range_ι (U := W.val)))) hcat
+        (Homeomorph.setCongr (AlgebraicGeometry.Scheme.Opens.range_ι (U := W.val)))) hcat
 
 /-- On an étale chart of a decent space that is locally Noetherian and universally catenary,
 the value of the pulled-back function plus the transcendence degree of a morphism locally of
@@ -385,11 +388,11 @@ finite type into the chart drops strictly along a nontrivial specialization. -/
 private theorem chartValue_add_schemeTrdeg_lt_of_specializes
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y)) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ Y) (hφ : IsEtale B S hS φ)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (hVcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj V))
-    {W : Scheme.{u}} (q : W ⟶ (BigFppfOver.toScheme B S hS).obj V) [LocallyOfFiniteType q]
+    {W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ (BigFppfOver.toScheme B S hS).obj V) [AlgebraicGeometry.LocallyOfFiniteType q]
     {w w' : W} (hw'w : w' ⤳ w) (hwne : w' ≠ w) :
     chartValue B S hS δ φ (q w) + (schemeTrdeg q w : ℤ) <
       chartValue B S hS δ φ (q w') + (schemeTrdeg q w' : ℤ) := by
@@ -398,7 +401,7 @@ private theorem chartValue_add_schemeTrdeg_lt_of_specializes
     (isCatenarySpace_iff_locally_dimensionFunction ((BigFppfOver.toScheme B S hS).obj V)).mp
       (hVcat.isCatenarySpace (𝟙 _)) (q w)
   let O : ((BigFppfOver.toScheme B S hS).obj V).Opens := ⟨O₀, hO₀open⟩
-  have δ₀' : DimensionFunction O.toScheme := δ₀
+  have δ₀' : Stacks.TopologicalSpace.DimensionFunction O.toScheme := δ₀
   let u : (q ⁻¹ᵁ O).toScheme := ⟨w, hO₀mem⟩
   let u' : (q ⁻¹ᵁ O).toScheme := ⟨w', (hw'w.map q.continuous).mem_open hO₀open hO₀mem⟩
   have hiu : (q ⁻¹ᵁ O).ι u = w := rfl
@@ -409,7 +412,7 @@ private theorem chartValue_add_schemeTrdeg_lt_of_specializes
   have hrestrict : ∀ z : (q ⁻¹ᵁ O).toScheme,
       O.ι ((q ∣_ O) z) = q ((q ⁻¹ᵁ O).ι z) := fun z =>
     congrArg (fun m : (q ⁻¹ᵁ O).toScheme ⟶ (BigFppfOver.toScheme B S hS).obj V => m z)
-      (morphismRestrict_ι q O)
+      (AlgebraicGeometry.morphismRestrict_ι q O)
   have hd₀value : ∀ z : (q ⁻¹ᵁ O).toScheme,
       d₀ z = δ₀' ((q ∣_ O) z) + (schemeTrdeg q ((q ⁻¹ᵁ O).ι z) : ℤ) := fun z => by
     rw [hd₀ z, relativeDimension_eq_add_schemeTrdeg δ₀' (q ∣_ O) z, schemeTrdeg_morphismRestrict]
@@ -436,16 +439,16 @@ theorem lt_inducedDimensionValue_of_specializes_of_chart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (δ : DimensionFunction (points B S hS Y))
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
     (V : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ Y)
     (hφsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hφetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (hVcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj V))
     ⦃x y : points B S hS X⦄ (hxy : x ⤳ y) (hne : x ≠ y) :
     inducedDimensionValue B S hS δ f y < inducedDimensionValue B S hS δ f x := by
@@ -453,7 +456,7 @@ theorem lt_inducedDimensionValue_of_specializes_of_chart
     exists_surjective_etale_presentation_lift B S hS hX hY f V φ hφsurj hφetale
   set T := BigFppfOver.toScheme B S hS
   set q := T.map α
-  have hlft : LocallyOfFiniteType q := hf W V ψ φ α hψetale hφetale hcomm.symm
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType q := hf W V ψ φ α hψetale hφetale hcomm.symm
   set g : T.obj W → points B S hS X := fun w =>
     pointsMap B S hS (yoneda.obj W) ψ ((pointsEquivScheme B S hS W).symm w)
   have hgsurj : Function.Surjective g :=
@@ -466,7 +469,7 @@ theorem lt_inducedDimensionValue_of_specializes_of_chart
   have hvalue : ∀ w : T.obj W, inducedDimensionValue B S hS δ f (g w) =
       chartValue B S hS δ φ (q w) + (schemeTrdeg q w : ℤ) :=
     inducedDimensionValue_pointsMap_eq B S hS hX hY δ f hf ψ φ α hψetale hφetale hcomm
-  obtain ⟨w', w, hw'w, hwne, hw', hw⟩ := hggen.exists_specializes_lift hgsurj hxy hne
+  obtain ⟨w', w, hw'w, hwne, hw', hw⟩ := (Stacks.GeneralizingMap.exists_specializes_lift hggen hgsurj hxy hne)
   rw [← hw, ← hw', hvalue w, hvalue w']
   exact chartValue_add_schemeTrdeg_lt_of_specializes B S hS hY hYdec δ φ
     (isEtale_of_presheaf_etale B S hS hφetale) hVcat q hw'w hwne
@@ -480,16 +483,16 @@ theorem lt_inducedDimensionValue_of_specializes
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hYdec : IsDecentSpace B S hS Y)
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hYcat : IsUniversallyCatenary B S hS Y)
-    (δ : DimensionFunction (points B S hS Y))
+    (δ : Stacks.TopologicalSpace.DimensionFunction (points B S hS Y))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
     ⦃x y : points B S hS X⦄ (hxy : x ⤳ y) (hne : x ≠ y) :
     inducedDimensionValue B S hS δ f y < inducedDimensionValue B S hS δ f x := by
   obtain ⟨V, φ, hφsurj, hφetale⟩ := hY.exists_atlas
-  have hnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hY).mp hYnoeth V φ hφetale
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hY).mp hYnoeth V φ hφetale
   exact lt_inducedDimensionValue_of_specializes_of_chart B S hS hX hXdec hY hYdec δ f hf
     V φ hφsurj hφetale
     (isUniversallyCatenary_chart_of_isUniversallyCatenary B S hS hY hYcat V φ
@@ -498,3 +501,4 @@ theorem lt_inducedDimensionValue_of_specializes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

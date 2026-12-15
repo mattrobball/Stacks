@@ -92,17 +92,17 @@ theorem subsingleton_twistTopSections_of_neg (hn : 0 < n) {d : ℤ} (hd : d < 0)
 by zero to all integer degrees. -/
 def homogeneousAddEquivIntegerGrading (k : ℕ) :
     MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R k ≃+
-      integerGrading (S := MvPolynomial (Fin (n + 1)) R)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin (n + 1)) R)
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (k : ℤ) :=
   (show MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R k ≃+
-      homogeneousSubmodule (S := MvPolynomial (Fin (n + 1)) R)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule (S := MvPolynomial (Fin (n + 1)) R)
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k from
     { toFun := fun a => ⟨a.val, a.property⟩
       invFun := fun a => ⟨a.val, a.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl }).trans
-    (LinearEquiv.ofEq _ _ (integerGrading_natCast
+    (LinearEquiv.ofEq _ _ (AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast
       (S := MvPolynomial (Fin (n + 1)) R)
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k).symm).toAddEquiv
 
@@ -110,7 +110,7 @@ def homogeneousAddEquivIntegerGrading (k : ℕ) :
 degree `d ≥ 0` through the canonical section map, and in degree `d < 0` both sides vanish. -/
 theorem nonempty_twistTopSections_addEquiv_integerGrading (hn : 0 < n) (d : ℤ) :
     Nonempty (twistTopSections R n d ≃+
-      integerGrading (S := MvPolynomial (Fin (n + 1)) R)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin (n + 1)) R)
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d) := by
   rcases le_or_gt 0 d with hd | hd
   · lift d to ℕ using hd
@@ -119,9 +119,9 @@ theorem nonempty_twistTopSections_addEquiv_integerGrading (hn : 0 < n) (d : ℤ)
       (bijective_degreeSection_mvPolynomial R n) d).symm.trans
         (homogeneousAddEquivIntegerGrading R n d)⟩
   · have := subsingleton_twistTopSections_of_neg R n hn hd
-    have : Subsingleton (integerGrading (S := MvPolynomial (Fin (n + 1)) R)
+    have : Subsingleton (AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin (n + 1)) R)
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d) := by
-      rw [integerGrading_neg _ _ hd]
+      rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ hd]
       infer_instance
     exact ⟨{ toFun := 0
              invFun := 0
@@ -145,14 +145,14 @@ theorem projectivePlane_exists_iso_twistingSheaf_and_sections (k : Type u) [Fiel
         (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k)).Modules,
       Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj
           (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k)).presheaf
-        (AlgebraicGeometry.Proj
-          (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k)).ringCatIsSheaf L →
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj
+          (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k))) L →
       ∃ m : ℤ, Nonempty
-        (L ≅ twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k) m)) ∧
+        (L ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k) m)) ∧
     (∀ n : ℕ, Function.Bijective
-      (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k) n)) ∧
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k) n)) ∧
     (∀ n : ℤ, Nonempty (twistTopSections k 2 n ≃+
-      integerGrading (S := MvPolynomial (Fin (2 + 1)) k)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin (2 + 1)) k)
         (MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k) n)) :=
   ⟨fun L hL => Stacks.PicardUFD.exists_iso_twistingSheaf_general k 2 L hL,
     bijective_degreeSection_mvPolynomial k 2,

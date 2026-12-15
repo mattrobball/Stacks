@@ -63,8 +63,8 @@ the abelian-group-valued one by
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -117,10 +117,10 @@ private lemma isZero_homology_derivedSectionsLocallySmall_single (X : Scheme.{u}
 limit to a derived limit: `RΓ(U, R lim Kₙ) = R lim RΓ(U, Kₙ)`. -/
 private lemma isDerivedLimit_map_derivedSectionsLocallySmall (X : Scheme.{u}) (U : X.Opens)
     (K : ℕᵒᵖ ⥤ DerivedCategory X.Modules) [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (L : DerivedCategory X.Modules) (hL : IsDerivedLimit K L) :
+    (L : DerivedCategory X.Modules) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct fun n : ℕ ↦ (derivedSectionsLocallySmall X U).obj (K.obj ⟨n⟩),
       letI := h
-      IsDerivedLimit (K ⋙ derivedSectionsLocallySmall X U)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (K ⋙ derivedSectionsLocallySmall X U)
         ((derivedSectionsLocallySmall X U).obj L) := by
   have := preservesProducts_sectionsFunctor X U
   obtain ⟨p, δ, hT⟩ := hL
@@ -142,7 +142,7 @@ theorem affineAmplitudeIn_of_isDerivedLimit_single (X : Scheme.{u}) (𝓕 : ℕ�
     (hqc : ∀ n : ℕ, (𝓕.obj ⟨n⟩).IsQuasicoherent)
     [HasProduct fun n : ℕ ↦ (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩]
     (L : DerivedCategory X.Modules)
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
     AffineAmplitudeIn X 0 1 L := by
   intro U i hi
   have hi0 : i ≠ 0 := by rcases hi with h | h <;> omega
@@ -166,10 +166,10 @@ theorem affineAmplitudeIn_of_isDerivedLimit_single (X : Scheme.{u}) (𝓕 : ℕ�
       ((𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) ⋙ derivedSectionsLocallySmall X U.val)
       ((derivedSectionsLocallySmall X U.val).obj L) hRL
   obtain ⟨e, ι, q, w, -, -, -, hShortExact⟩ := hdeg i
-  refine isZero_X₂_of_shortExact hShortExact ?_ ?_
-  · exact isZero_cokernel_of_isZero
-      (isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
-  · exact isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i hi0
+  refine CategoryTheory.Limits.isZero_X₂_of_shortExact hShortExact ?_ ?_
+  · exact CategoryTheory.Limits.isZero_cokernel_of_isZero
+      (CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
+  · exact CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i hi0
 
 /-- **[Stacks, Tag 0CSB].** Let `X` be a quasi-compact and quasi-separated scheme, let `DQ` be a
 coherator of `X` and let `L` be a derived limit in `D(𝒪_X)` of an inverse system `(𝓕ₙ)` of
@@ -190,7 +190,7 @@ theorem exists_isGE_isLE_coherator_obj_of_isDerivedLimit_single (X : Scheme.{u})
     (𝓕 : ℕᵒᵖ ⥤ X.Modules) (hqc : ∀ n : ℕ, (𝓕.obj ⟨n⟩).IsQuasicoherent)
     [HasProduct fun n : ℕ ↦ (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩]
     (L : DerivedCategory X.Modules)
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
     ∃ N : ℤ, ((quasiCoherentι X).obj (DQ.obj L)).IsGE 0 ∧
       ((quasiCoherentι X).obj (DQ.obj L)).IsLE (1 + N) :=
   have ⟨N, hN⟩ := exists_isGE_isLE_coherator_obj_of_qcqs X DQ adj
@@ -212,7 +212,7 @@ theorem exists_coherator_isGE_isLE_obj_of_isDerivedLimit_single (X : Scheme.{u})
     (𝓕 : ℕᵒᵖ ⥤ X.Modules) (hqc : ∀ n : ℕ, (𝓕.obj ⟨n⟩).IsQuasicoherent)
     [HasProduct fun n : ℕ ↦ (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩]
     (L : DerivedCategory X.Modules)
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor X.Modules 0) L) :
     ∃ (DQ : DerivedCategory X.Modules ⥤ quasiCoherentDerivedCategory X)
       (adj : quasiCoherentι X ⊣ DQ) (_ : DQ.CommShift ℤ) (_ : adj.IsTriangulated) (N : ℤ),
       ((quasiCoherentι X).obj (DQ.obj L)).IsGE 0 ∧

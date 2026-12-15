@@ -37,21 +37,23 @@ compatible family, and the overlap hypothesis gives its compatibility.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map between fibre products induced by a morphism over the base. -/
-noncomputable def baseChangeHom {X Y Z S : Scheme.{u}} (a : X ⟶ Y) (d : X ⟶ Z) (c : Y ⟶ Z)
+noncomputable def baseChangeHom {X Y Z S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (d : X ⟶ Z) (c : Y ⟶ Z)
     (s : S ⟶ Z) (ha : a ≫ c = d) : pullback d s ⟶ pullback c s :=
   pullback.lift (pullback.fst d s ≫ a) (pullback.snd d s) (by
     rw [Category.assoc, ha]
     exact pullback.condition)
 
 /-- The cofork obtained after base change from two maps with the same composite. -/
-noncomputable def baseChangeCofork {X Y Z S : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶ Z)
+noncomputable def baseChangeCofork {X Y Z S : AlgebraicGeometry.Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶ Z)
     (h : a ≫ c = b ≫ c) (s : S ⟶ Z) :
     Cofork (baseChangeHom a (a ≫ c) c s rfl)
       (baseChangeHom b (a ≫ c) c s h.symm) :=
@@ -62,9 +64,9 @@ noncomputable def baseChangeCofork {X Y Z S : Scheme.{u}} (a b : X ⟶ Y) (c : Y
 /-- **Stacks Project, Tag 0BMN.** A coequalizer of schemes can be checked after an fpqc
 covering provided it is also a coequalizer on every pairwise overlap. -/
 @[stacks 0BMN]
-theorem isColimit_cofork_of_fpqc {X Y Z : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶ Z)
-    (h : a ≫ c = b ≫ c) {I : Type v} (Z' : I → Scheme.{u}) (f : ∀ i, Z' i ⟶ Z)
-    (hfpqc : Presieve.ofArrows Z' f ∈ Scheme.fpqcPrecoverage Z)
+theorem isColimit_cofork_of_fpqc {X Y Z : AlgebraicGeometry.Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶ Z)
+    (h : a ≫ c = b ≫ c) {I : Type v} (Z' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, Z' i ⟶ Z)
+    (hfpqc : Presieve.ofArrows Z' f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Z)
     (hlocal : ∀ i, Nonempty (IsColimit (baseChangeCofork a b c h (f i))))
     (hoverlap : ∀ i j, Nonempty (IsColimit
       (baseChangeCofork a b c h (pullback.fst (f i) (f j) ≫ f i)))) :
@@ -73,8 +75,8 @@ theorem isColimit_cofork_of_fpqc {X Y Z : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶
   · intro T
     let q : Y ⟶ T.pt := T.π
     have hq : a ≫ q = b ≫ q := Cofork.condition T
-    have hsheaf : ∀ {W : Scheme.{u}} (R : Presieve W),
-        Sieve.generate R ∈ Scheme.fpqcTopology W → Presieve.IsSheafFor (yoneda.obj T.pt) R :=
+    have hsheaf : ∀ {W : AlgebraicGeometry.Scheme.{u}} (R : Presieve W),
+        Sieve.generate R ∈ AlgebraicGeometry.Scheme.fpqcTopology W → Presieve.IsSheafFor (yoneda.obj T.pt) R :=
       fun R hR => (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _).isSheafFor R hR
     have hs := hsheaf _ (Precoverage.generate_mem_toGrothendieck hfpqc)
     let κ : ∀ i, Cofork (baseChangeHom a (a ≫ c) c (f i) rfl)
@@ -120,7 +122,7 @@ theorem isColimit_cofork_of_fpqc {X Y Z : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶
     have hzuniq : ∀ y, (∀ i, (ConcreteCategory.hom ((yoneda.obj T.pt).map (f i).op)) y = φ i) →
         y = z := fun y hy => (Classical.choose_spec hex).2 y hy
     have hsY := hsheaf (Sieve.pullback c (Sieve.ofArrows Z' f)).arrows (by
-      simpa only [Sieve.generate_sieve] using Scheme.fpqcTopology.pullback_stable c
+      simpa only [Sieve.generate_sieve] using AlgebraicGeometry.Scheme.fpqcTopology.pullback_stable c
         (Precoverage.generate_mem_toGrothendieck hfpqc))
     have hEq : c ≫ z = q := by
       apply hsY.isSeparatedFor.ext
@@ -154,3 +156,4 @@ theorem isColimit_cofork_of_fpqc {X Y Z : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶
       rw [← Category.assoc, ← pullback.condition, Category.assoc, hm', (hfac i).symm]
 
 end AlgebraicGeometry
+end Stacks

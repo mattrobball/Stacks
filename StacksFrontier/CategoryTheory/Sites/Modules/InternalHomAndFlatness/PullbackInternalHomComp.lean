@@ -127,8 +127,8 @@ end Reassociation
 
 section ToposPullbackCalculus
 
-variable {X Y : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
 
 /-- `Stacks.SheafOfModules.InternalHom.toposPullback_tensorEvaluation` with a fourth morphism
 `k` after it: tensoring `φ^* a` into the first variable, then `toposPullbackEvaluation φ F' G'`
@@ -151,34 +151,34 @@ end ToposPullbackCalculus
 
 section Comp
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
 
 /-- The composite `ψ ∘ φ` of two morphisms of ringed topoi between the topoi of ringed sites. -/
 abbrev toposCompHom
-    (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
-    (ψ : RingedToposHom (RingedSite.ringedTopos Y) (RingedSite.ringedTopos Z)) :
-    RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Z) :=
+    (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
+    (ψ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y) (AlgebraicGeometry.RingedSite.ringedTopos Z)) :
+    AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Z) :=
   AlgebraicGeometry.RingedToposHom.comp
-    (X := RingedSite.ringedTopos X) (Y := RingedSite.ringedTopos Y)
-    (Z := RingedSite.ringedTopos Z) ψ φ
+    (X := AlgebraicGeometry.RingedSite.ringedTopos X) (Y := AlgebraicGeometry.RingedSite.ringedTopos Y)
+    (Z := AlgebraicGeometry.RingedSite.ringedTopos Z) ψ φ
 
-variable (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
-  (ψ : RingedToposHom (RingedSite.ringedTopos Y) (RingedSite.ringedTopos Z))
+variable (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
+  (ψ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y) (AlgebraicGeometry.RingedSite.ringedTopos Z))
 
 /-- The comparison `(ψ ∘ φ)^* ≅ ψ^* ⋙ φ^*` of pullbacks of sheaves of modules along a
 composite of morphisms of ringed topoi. -/
 abbrev toposPullbackCompIso :
     toposPullback (toposCompHom φ ψ) ≅ toposPullback ψ ⋙ toposPullback φ :=
   Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom ψ.toModulesHom
-    (toposCompHom φ ψ).toModulesHom (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-    (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)
+    (toposCompHom φ ψ).toModulesHom (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+    (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)
 
 /-- **Stacks 03EL for a morphism of ringed topoi between the topoi of two ringed sites.** The
 comparison `φ^*(F ⊗_{O_Y} G) ≅ φ^*F ⊗_{O_X} φ^*G` of `Stacks.SheafOfModules.pullbackTensorIso`,
 read with `toposPullback` and with the sites and structure sheaves of the two ringed sites in
 place of those of the ringed topoi they determine. -/
 def toposPullbackTensorIso
-    (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y)) :
+    (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y)) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)) ⋙
         toposPullback φ ≅
       Functor.prod (toposPullback φ) (toposPullback φ) ⋙
@@ -198,18 +198,18 @@ theorem pullbackTensorIso_inv_app_toposCompHom
             ((pullbackTensorIso ψ.toModulesHom).inv.app (F, G)) ≫
           (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
               ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-              (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-              (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
+              (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+              (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
             (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Z.O))).obj (F, G)) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O))).map
           (((Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
                 ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-                (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-                (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app F,
+                (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+                (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app F,
             (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
                 ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-                (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-                (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app G) :
+                (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+                (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app G) :
             (((φ.toModulesHom.pullbackModules).obj
                 ((ψ.toModulesHom.pullbackModules).obj F),
               (φ.toModulesHom.pullbackModules).obj
@@ -221,8 +221,8 @@ theorem pullbackTensorIso_inv_app_toposCompHom
         (pullbackTensorIso (toposCompHom φ ψ).toModulesHom).inv.app (F, G) :=
   pullbackTensorIso_inv_app_comp φ.toModulesHom ψ.toModulesHom
     (toposCompHom φ ψ).toModulesHom
-    (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-    (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ) F G
+    (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+    (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ) F G
 
 /-- **The comparison of pullbacks is natural, past a morphism into the middle pullback.**
 Pulling back `p ≫ ψ^*h` along `φ` and then comparing with the pullback along the composite is

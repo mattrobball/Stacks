@@ -101,7 +101,7 @@ object `W` of the small étale site of `X` is universally open, so its image is 
 `U₀` of `X`; reading `U₀` in the small étale site along `opensToEtale`, there is a morphism
 `W ⟶ U₀` of the site whose underlying map of spaces is surjective. -/
 public theorem exists_opensToEtale_hom_surjective (W : X.Etale) :
-    ∃ (U₀ : X.Opens) (g : W ⟶ (opensToEtale X).obj U₀), Function.Surjective g.left.base := by
+    ∃ (U₀ : X.Opens) (g : W ⟶ (AlgebraicGeometry.opensToEtale X).obj U₀), Function.Surjective g.left.base := by
   have : Etale (W.hom : W.left ⟶ X) := W.prop
   let U₀ : X.Opens :=
     ⟨Set.range (W.hom : W.left ⟶ X).base, (Scheme.Hom.isOpenMap _).isOpen_range⟩
@@ -121,7 +121,7 @@ the small étale site of `X` and an object `W` of that site, there is an open su
 injective. This is the injectivity input of Tag 09ZF. -/
 public theorem exists_injective_smallEtaleSheafMap_opensToEtale
     (F : Sheaf (Scheme.smallEtaleTopology X) (Type w)) (W : X.Etale) :
-    ∃ (U₀ : X.Opens) (g : W ⟶ (opensToEtale X).obj U₀),
+    ∃ (U₀ : X.Opens) (g : W ⟶ (AlgebraicGeometry.opensToEtale X).obj U₀),
       Function.Injective (F.obj.map g.op) := by
   obtain ⟨U₀, g, hg⟩ := exists_opensToEtale_hom_surjective W
   exact ⟨U₀, g, injective_smallEtaleSheafMap_of_surjective F g hg⟩

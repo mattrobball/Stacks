@@ -137,7 +137,7 @@ section Log
 variable {R : Type*} [Ring R]
 
 /-- **The Euler operator** `∑ a_n t^n ↦ ∑ n a_n t^n`. -/
-def eulerOperator (f : R⟦X⟧) : R⟦X⟧ := mk fun n ↦ n • coeff n f
+def eulerOperator (f : R⟦X⟧) : R⟦X⟧ := PowerSeries.mk fun n ↦ n • coeff n f
 
 /-- The `n`-th coefficient of `eulerOperator f` is `n` times the `n`-th coefficient of `f`. -/
 theorem coeff_eulerOperator (f : R⟦X⟧) (n : ℕ) : coeff n (eulerOperator f) = n • coeff n f :=
@@ -156,7 +156,7 @@ theorem eulerOperator_mul (f g : R⟦X⟧) :
 /-- **The power-sum series** `Q(σ) = ∑_{p ≥ 1} (-1)^{p-1} P_p(σ) t^p` of a power series, the
 power sums being taken of its coefficients in positive degree. -/
 def newtonSeries (f : R⟦X⟧) : R⟦X⟧ :=
-  mk fun m ↦
+  PowerSeries.mk fun m ↦
     ((-1 : ℤ) ^ (m + 1)) • AlgebraicGeometry.newtonPowerSum 0 (fun i : ℕ+ ↦ coeff (i : ℕ) f) m
 
 /-- The `m`-th coefficient of `newtonSeries f` is `(-1)^(m+1)` times the `m`-th Newton power sum

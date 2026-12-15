@@ -61,9 +61,10 @@ No tag attribute is placed: this is the homological-algebra step inside the proo
 * [Stacks Project, Tag 0130](https://stacks.math.columbia.edu/tag/0130)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u
 
@@ -127,3 +128,4 @@ public def cosimplicialDoubleComplexRowZeroHomologyIso
 end Crystalline
 
 end
+end Stacks

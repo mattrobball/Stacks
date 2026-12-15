@@ -46,6 +46,7 @@ function, and `List.ofFn` is its inverse on that pair.
 * [Stacks Project, Equation 10.69.0.1 (Tag 061N)](https://stacks.math.columbia.edu/tag/061N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence
@@ -134,3 +135,4 @@ theorem isQuasiregularSeq_iff_isQuasiRegular (f : Fin r → R) :
 end Quasiregular
 
 end
+end Stacks

@@ -58,17 +58,19 @@ Cohen--Macaulay ([Stacks, Tag 0C00]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper f]
 
 /-! ### Clause (2) -/
 
@@ -85,8 +87,8 @@ The proof is the source's: `deg(ω_X) = χ(X, ω_X) - χ(X, 𝒪_X)` and
 public theorem curveDegree_dualizingSheafOverField_eq_neg_two_mul_of_isGorenstein
     (hG : IsGorenstein X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : (Stacks.Ample.unitModule X).IsCoherent :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    letI : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
     letI := (Stacks.Duality.isInvertible_dualizingSheafOverField_of_isGorenstein f hG hequi
       hdim).2
@@ -113,7 +115,7 @@ public theorem eulerCharacteristic_eq_curveDegree_sub_half_of_isGorenstein
     (hG : IsGorenstein X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (E : X.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    letI : E.IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent E) :=
       Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f E r
     letI := (Stacks.Duality.isInvertible_dualizingSheafOverField_of_isGorenstein f hG hequi
       hdim).2
@@ -122,10 +124,10 @@ public theorem eulerCharacteristic_eq_curveDegree_sub_half_of_isGorenstein
         1 / 2 * (r : ℚ) *
           (curveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) 1 : ℚ) := by
   have h2 := curveDegree_dualizingSheafOverField_eq_neg_two_mul_of_isGorenstein f hG hequi hdim
-  let : E.IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f E r
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : (Stacks.Ample.unitModule X).IsCoherent :=
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   have hE : curveDegree k f hdim.le E r =
       eulerCharacteristic k f E - (r : ℤ) * eulerCharacteristic k f (Stacks.Ample.unitModule X) :=
@@ -181,7 +183,7 @@ public theorem eulerCharacteristic_eq_and_finrank_cohomology_eq_of_isGorenstein
     (hG : IsGorenstein X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (E : X.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    letI : E.IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent E) :=
       Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f E r
     letI := (Stacks.Duality.isInvertible_dualizingSheafOverField_of_isGorenstein f hG hequi
       hdim).2
@@ -203,3 +205,4 @@ public theorem eulerCharacteristic_eq_and_finrank_cohomology_eq_of_isGorenstein
 end AlgebraicGeometry
 
 end
+end Stacks

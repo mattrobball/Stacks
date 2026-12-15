@@ -79,13 +79,15 @@ sieve of the coproduct is pulled back along that isomorphism instead.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v u
 
 namespace CategoryTheory.Sieve
+open scoped _root_.CategoryTheory.Sieve
 
 /-- A family of morphisms indexed by an empty type generates the empty sieve. -/
 theorem ofArrows_of_isEmpty {C : Type u} [Category.{v} C] {X : C} {I : Type w} [IsEmpty I]
@@ -100,6 +102,7 @@ private theorem bot_mem_over_topology {C : Type u} [Category.{v} C] (J : Grothen
   rwa [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A family of morphisms of a big fppf site whose image in schemes is an fppf covering family
 generates a covering sieve.**  No bound on the index type is asked for, although the chosen
@@ -110,7 +113,7 @@ family generates is therefore contained in the sieve the given family generates.
 theorem ofArrows_mem_topology (B : BigFppfSite.{u}) (T : B.Schemes)
     {I : Type w} (X : I → B.Schemes) (f : ∀ i, X i ⟶ T)
     (hf : Presieve.ofArrows (fun i => B.inclusion.obj (X i))
-        (fun i => B.inclusion.map (f i)) ∈ Scheme.fppfPrecoverage (B.inclusion.obj T)) :
+        (fun i => B.inclusion.map (f i)) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T)) :
     Sieve.ofArrows X f ∈ B.topology T := by
   obtain ⟨V, hV, htaut⟩ := exists_isCovering_tautologicallyEquivalent_of_sources_iso B T
     ⟨I, fun i => B.inclusion.obj (X i), fun i => B.inclusion.map (f i)⟩ hf
@@ -127,8 +130,9 @@ theorem ofArrows_mem_topology (B : BigFppfSite.{u}) (T : B.Schemes)
 end AlgebraicGeometry.BigFppfSite
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A family of morphisms of the big fppf category over `S` whose image in schemes is an fppf
 covering family generates a covering sieve** for the localized fppf topology.  The correspondence
@@ -138,7 +142,7 @@ theorem ofArrows_mem_baseOverTopology {T : BigFppfOver B S hS} {I : Type w}
     (X : I → BigFppfOver B S hS) (f : ∀ i, X i ⟶ T)
     (hf : Presieve.ofArrows (fun i => (toScheme B S hS).obj (X i))
         (fun i => (toScheme B S hS).map (f i)) ∈
-      Scheme.fppfPrecoverage ((toScheme B S hS).obj T)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((toScheme B S hS).obj T)) :
     Sieve.ofArrows X f ∈ baseOverTopology B S hS .fppf T := by
   change Sieve.ofArrows X f ∈ (B.topology.over (B.obj hS)) T
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
@@ -154,40 +158,41 @@ theorem bot_mem_baseOverTopology (T : BigFppfOver B S hS)
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **A family of morphisms of a category fibred in groupoids whose image generates a covering
 sieve generates a covering sieve** for the inherited fppf topology.  Every morphism of a category
 fibred in groupoids is strongly cartesian over its image, so the characterisation
 `CategoryTheory.Functor.IsInheritedTopology` applies to every family. -/
-theorem ofArrows_mem_associatedTopology (hp : p.IsFiberedInGroupoids) {W : 𝒳} {I : Type w'}
+theorem ofArrows_mem_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {W : 𝒳} {I : Type w'}
     (y : I → 𝒳) (φ : ∀ i, y i ⟶ W)
     (h : Sieve.ofArrows (fun i => p.obj (y i)) (fun i => p.map (φ i)) ∈
       BigFppfOver.baseOverTopology B S hS .fppf (p.obj W)) :
     Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .fppf W := by
   have hfib : p.IsFibered := hp.isFibered
-  exact (Functor.isInheritedTopology_inheritedTopology p
+  exact (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
     (BigFppfOver.baseOverTopology B S hS .fppf) y φ
     (fun i => hp.isStronglyCartesian (φ i))).2 h
 
 /-- **The empty sieve covers an object of the associated fppf site whose underlying scheme is
 empty.** -/
-theorem bot_mem_associatedTopology (hp : p.IsFiberedInGroupoids) (W : 𝒳)
+theorem bot_mem_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳)
     (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj (p.obj W))) :
     (⊥ : Sieve W) ∈ BigFppfOver.associatedTopology B S hS p .fppf W := by
   have h := ofArrows_mem_associatedTopology B S hS p hp (W := W)
     (fun i : PEmpty.{1} => (i.elim : 𝒳)) (fun i => i.elim) ?_
-  · rwa [Sieve.ofArrows_of_isEmpty] at h
-  · rw [Sieve.ofArrows_of_isEmpty]
+  · rwa [CategoryTheory.Sieve.ofArrows_of_isEmpty] at h
+  · rw [CategoryTheory.Sieve.ofArrows_of_isEmpty]
     exact BigFppfOver.bot_mem_baseOverTopology B S hS (p.obj W) hW
 
 /-- **The empty sieve covers an object of a slice of the associated fppf site whose underlying
 scheme is empty.**  This is the hypothesis under which a presheaf of modules has only the zero
 section over an object, and so the form in which disjointness of a family of subobjects is
 expressed at the level of a site. -/
-theorem bot_mem_associatedTopology_over (hp : p.IsFiberedInGroupoids) (x : 𝒳) (W : Over x)
+theorem bot_mem_associatedTopology_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) (W : Over x)
     (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj (p.obj W.left))) :
     (⊥ : Sieve W) ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W := by
   exact bot_mem_over_topology _ W (bot_mem_associatedTopology B S hS p hp W.left hW)
@@ -232,12 +237,12 @@ jointly surjective, hence an fppf covering family, and
 `AlgebraicGeometry.BigFppfSite.ofArrows_mem_topology` makes them a covering family of the site with
 no cardinality hypothesis; and a scheme mapping to two distinct components of a coproduct is empty,
 whence the empty sieve covers the object it lies under. -/
-theorem nonempty_finiteDisjointUnion (hp : p.IsFiberedInGroupoids) (x : 𝒳) {ι : Type u} [Finite ι]
+theorem nonempty_finiteDisjointUnion (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) {ι : Type u} [Finite ι]
     (Y : ι → Over x) (haff : ∀ i, IsAffineOver B S hS (p.obj (Y i).left)) :
     Nonempty (FiniteDisjointUnion B S hS p x Y) := by
   classical
   set Zb : ι → B.Schemes := fun i => (p.obj (Y i).left).left with hZb
-  set Zs : ι → Scheme.{u} := fun i => B.inclusion.obj (Zb i) with hZs
+  set Zs : ι → AlgebraicGeometry.Scheme.{u} := fun i => B.inclusion.obj (Zb i) with hZs
   have hDsize : B.Contains (∐ Zs) :=
     Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       Cardinal.mk_le_aleph0 Zs fun i => (Zb i).property
@@ -285,12 +290,12 @@ theorem nonempty_finiteDisjointUnion (hp : p.IsFiberedInGroupoids) (x : 𝒳) {�
     obtain ⟨c, -, huniq⟩ := hp.unique_lift (γ i) (a ≫ γ i) (p.map a) (by rw [← p.map_comp])
     exact (huniq a ⟨rfl, rfl⟩).trans (huniq b ⟨hpab.symm, hab.symm⟩).symm
   have hfppf : Presieve.ofArrows Zs (fun i => Sigma.ι Zs i) ∈
-      Scheme.fppfPrecoverage (∐ Zs) := by
-    refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage (∐ Zs) := by
+    refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun z => ?_, fun i => inferInstance⟩
-    obtain ⟨⟨i, y⟩, hzy⟩ := (sigmaMk Zs).surjective z
-    exact ⟨i, y, by rw [← hzy]; exact (sigmaMk_mk Zs i y).symm⟩
+    obtain ⟨⟨i, y⟩, hzy⟩ := (AlgebraicGeometry.sigmaMk Zs).surjective z
+    exact ⟨i, y, by rw [← hzy]; exact (AlgebraicGeometry.sigmaMk_mk Zs i y).symm⟩
   have hcovD : Sieve.ofArrows (fun i => p.obj (Y i).left) ιO ∈
       BigFppfOver.baseOverTopology B S hS .fppf Dover :=
     BigFppfOver.ofArrows_mem_baseOverTopology B S hS _ _ hfppf
@@ -325,12 +330,13 @@ theorem nonempty_finiteDisjointUnion (hp : p.IsFiberedInGroupoids) (x : 𝒳) {�
     refine bot_mem_associatedTopology_over B S hS p hp x Z ?_
     have h4 := congrArg (BigFppfOver.toScheme B S hS).map h3
     rw [Functor.map_comp, Functor.map_comp] at h4
-    exact isEmpty_of_commSq_sigmaι_of_ne (g := Zs) ⟨h4⟩ hij
-  · change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj u))
+    exact AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne (g := Zs) ⟨h4⟩ hij
+  · change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj u))
     rw [hdom]
-    have haff' : ∀ i, IsAffine (Zs i) := fun i => haff i
-    exact (inferInstance : IsAffine (∐ Zs))
+    have haff' : ∀ i, AlgebraicGeometry.IsAffine (Zs i) := fun i => haff i
+    exact (inferInstance : AlgebraicGeometry.IsAffine (∐ Zs))
 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

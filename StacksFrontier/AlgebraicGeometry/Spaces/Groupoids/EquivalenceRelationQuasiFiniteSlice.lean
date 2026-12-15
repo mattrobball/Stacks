@@ -82,49 +82,51 @@ Both `R` and `U` are objects of the site, as in the source, and so are the produ
 * [Stacks Project, Tag 02VH](https://stacks.math.columbia.edu/tag/02VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04N0** in the shape the slicing argument consumes: the affine slice together with
 the three properties of its reach map `h : U' ×_{g, U, t} R ⟶ U`. -/
-private theorem exists_affine_slice_reach {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem exists_affine_slice_reach {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) (hu : AlgebraicGeometry.IsFiniteTypePoint u)
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left]
-    (hs : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.source.left.fiber y),
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
+    (hs : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.source.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.source.left hf)
-    (ht : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.target.left.fiber y),
+    (ht : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.target.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.target.left hf)
-    [LocallyQuasiFinite (stabilizer G).hom] :
+    [AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom] :
     ∃ (U' : Over S) (g : U' ⟶ G.objects) (u' : U'.left), g.left u' = u ∧
-      IsAffine U'.left ∧ IsImmersion g.left ∧ LocallyOfFinitePresentation g.left ∧
-      (Flat (GroupoidScheme.restrictionReachMap G g).left ∧
-        LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left ∧
-        LocallyQuasiFinite (GroupoidScheme.restrictionReachMap G g).left) := by
+      AlgebraicGeometry.IsAffine U'.left ∧ AlgebraicGeometry.IsImmersion g.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation g.left ∧
+      (AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g).left ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left ∧
+        AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrictionReachMap G g).left) := by
   obtain ⟨U', g, u', hgu, hrest⟩ :=
     exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint G u hu hs ht
   exact ⟨U', g, u', hgu, hrest.1, hrest.2.1, hrest.2.2.1, hrest.2.2.2.1⟩
 
-private theorem relation_mono {S : Scheme.{u}} {R U : Over S}
+private theorem relation_mono {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
     (j : Stacks.Groupoids.PreRelation R U)
     [IsEquivalenceRelation j.target j.source] : Mono j :=
   ((Stacks.Groupoids.isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation j).mp
     inferInstance).1
 
-private noncomputable abbrev relationGroupoid {S : Scheme.{u}} {R U : Over S}
+private noncomputable abbrev relationGroupoid {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
     (j : Stacks.Groupoids.PreRelation R U) [IsEquivalenceRelation j.target j.source] :
     Stacks.Groupoids.GroupoidScheme S := by
   let e : EquivalenceRelation j.target j.source :=
     Classical.choice IsEquivalenceRelation.nonempty_equivalenceRelation
-  let k : pullback j.source j.target ⟶ e.c.pt :=
+  let k : Limits.pullback j.source j.target ⟶ e.c.pt :=
     PullbackCone.IsLimit.lift e.isLimit (pullback.fst _ _) (pullback.snd _ _)
       pullback.condition
-  let m : pullback j.source j.target ⟶ R := k ≫ e.t
+  let m : Limits.pullback j.source j.target ⟶ R := k ≫ e.t
   exact
     { objects := U
       arrows := R
@@ -179,14 +181,14 @@ private noncomputable abbrev relationGroupoid {S : Scheme.{u}} {R U : Over S}
             PullbackCone.IsLimit.lift_fst_assoc, PullbackCone.IsLimit.lift_snd_assoc,
             pullback.lift_fst_assoc, pullback.lift_snd_assoc] }
 
-private theorem relationGroupoid_relation {S : Scheme.{u}} {R U : Over S}
+private theorem relationGroupoid_relation {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
     (j : Stacks.Groupoids.PreRelation R U) [IsEquivalenceRelation j.target j.source] :
     groupoidPreRelation (relationGroupoid j) = j := by
   apply prod.hom_ext <;>
     simp [groupoidPreRelation, Stacks.Groupoids.PreRelation.target,
       Stacks.Groupoids.PreRelation.source, relationGroupoid]
 
-private theorem groupoid_stabilizer_isIso_of_mono {S : Scheme.{u}}
+private theorem groupoid_stabilizer_isIso_of_mono {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S)
     (hpre : Mono (groupoidPreRelation G)) :
     IsIso (stabilizer G).hom := by
@@ -199,7 +201,7 @@ private theorem groupoid_stabilizer_isIso_of_mono {S : Scheme.{u}}
       simp [sourceTarget, diagonal,
         G.source_identity, G.target_identity]
   let e : G.objects ⟶
-      pullback (sourceTarget G) (diagonal G) :=
+      Limits.pullback (sourceTarget G) (diagonal G) :=
     pullback.lift G.identity (𝟙 G.objects) hdiag
   let Q := (Over.map G.objects.hom).obj p
   let q : Q ⟶ G.objects := Over.homMk p.hom rfl
@@ -236,7 +238,7 @@ private theorem groupoid_stabilizer_isIso_of_mono {S : Scheme.{u}}
     change (pullback.lift G.identity (𝟙 G.objects) hdiag ≫
       pullback.fst (sourceTarget G) (diagonal G)).left = _
     rw [pullback.lift_fst]
-  let α : Q ⟶ pullback (sourceTarget G) (diagonal G) :=
+  let α : Q ⟶ Limits.pullback (sourceTarget G) (diagonal G) :=
     Over.homMk (𝟙 p.left) (by
       simp [Q, p, stabilizer])
   have hαe : α = q ≫ e := by
@@ -265,8 +267,8 @@ private theorem groupoid_stabilizer_isIso_of_mono {S : Scheme.{u}}
     simpa [α, Q, q, p, stabilizer, Over.comp_left] using (congrArg Over.Hom.left hαe).symm
   exact ⟨⟨e.left, hp, by simpa [p, stabilizer] using hesnd⟩⟩
 
-private theorem schemePoints_card_le_two_pow_size (X : Scheme.{u}) :
-    Cardinal.mk X ≤ (2 : Cardinal.{u}) ^ X.size := by
+private theorem schemePoints_card_le_two_pow_size (X : AlgebraicGeometry.Scheme.{u}) :
+    Cardinal.mk X ≤ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X) := by
   let F : X → Set X.affineOpens := fun x => {V | x ∈ (V : X.Opens)}
   have hF : Function.Injective F := by
     intro x y hxy
@@ -283,28 +285,28 @@ private theorem schemePoints_card_le_two_pow_size (X : Scheme.{u}) :
   calc
     Cardinal.mk X ≤ Cardinal.mk (Set X.affineOpens) := Cardinal.mk_le_of_injective hF
     _ = (2 : Cardinal.{u}) ^ Cardinal.mk X.affineOpens := Cardinal.mk_set
-    _ ≤ (2 : Cardinal.{u}) ^ X.size := Cardinal.power_le_power_left
+    _ ≤ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X) := Cardinal.power_le_power_left
       two_ne_zero (Scheme.mk_affineOpens_le_size X)
 
 private theorem coproduct_small_of_bounded_by_base (B : AlgebraicGeometry.BigFppfSite.{u})
-    {X : Scheme.{u}} (hX : B.Contains X) {I : Type u}
-    (f : I → X) (hf : Function.Injective f) (Y : I → Scheme.{u})
-    (hY : ∀ i, (Y i).size ≤ X.size) :
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) {I : Type u}
+    (f : I → X) (hf : Function.Injective f) (Y : I → AlgebraicGeometry.Scheme.{u})
+    (hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) ≤ (AlgebraicGeometry.Scheme.size X)) :
     B.Contains (∐ Y) := by
-  let κ := (2 : Cardinal.{u}) ^ X.size
-  have hcoprod : (∐ Y).size ≤ κ :=
+  let κ := (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X)
+  have hcoprod : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ κ :=
     AlgebraicGeometry.schemeSize_coproduct_le Y κ
-      (X.aleph0_le_size.trans (Cardinal.cantor X.size).le)
+      ((AlgebraicGeometry.Scheme.aleph0_le_size X).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size X)).le)
       ((Cardinal.mk_le_of_injective hf).trans (schemePoints_card_le_two_pow_size X))
-      (fun i => (hY i).trans (Cardinal.cantor X.size).le)
+      (fun i => (hY i).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size X)).le)
   exact hcoprod.trans_lt (B.cutoff_isStrongPrelimit hX)
 
-private noncomputable def overPullbackLeftIsoAux {S : Scheme.{u}}
+private noncomputable def overPullbackLeftIsoAux {S : AlgebraicGeometry.Scheme.{u}}
     {X Y Z : Over S} (f : X ⟶ Z) (g : Y ⟶ Z) :
-    (pullback f g).left ≅ pullback f.left g.left :=
+    (Limits.pullback f g).left ≅ Limits.pullback f.left g.left :=
   ((IsPullback.of_hasPullback f g).map (Over.forget S)).isoPullback
 
-private theorem restriction_mono {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+private theorem restriction_mono {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     [Mono (groupoidPreRelation G)] {V : Over S} {g : V ⟶ G.objects}
     (H : GroupoidScheme.Restriction G g) :
     Mono (groupoidPreRelation H.groupoid) := by
@@ -334,10 +336,10 @@ private theorem restriction_mono {S : Scheme.{u}} (G : Stacks.Groupoids.Groupoid
   let hFully : F.FullyFaithful := Classical.choice (H.evaluation_fullyFaithful T)
   exact congrArg Stacks.Groupoids.GroupoidScheme.EvaluationHom.arrow (hFully.map_injective hff)
 
-private theorem restrictedGroupoid_stabilizer_locallyQuasiFinite {S : Scheme.{u}}
+private theorem restrictedGroupoid_stabilizer_locallyQuasiFinite {S : AlgebraicGeometry.Scheme.{u}}
     {R U U' : Over S} (j : Stacks.Groupoids.PreRelation R U)
     [IsEquivalenceRelation j.target j.source] (g : U' ⟶ U) :
-    LocallyQuasiFinite
+    AlgebraicGeometry.LocallyQuasiFinite
       (stabilizer
         (AlgebraicGeometry.GroupoidScheme.restrict (relationGroupoid j) g).groupoid).hom := by
   let G := relationGroupoid j
@@ -350,17 +352,17 @@ private theorem restrictedGroupoid_stabilizer_locallyQuasiFinite {S : Scheme.{u}
   infer_instance
 
 /-- A morphism property respecting isomorphisms is unchanged by composing with isomorphisms. -/
-private theorem property_left_comp_iso {S : Scheme.{u}} (P : MorphismProperty Scheme.{u})
+private theorem property_left_comp_iso {S : AlgebraicGeometry.Scheme.{u}} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {X Y X' Y' : Over S} (a : X' ⟶ X) (f : X ⟶ Y) (b : Y ⟶ Y')
     [IsIso a] [IsIso b] (hf : P f.left) : P (a ≫ f ≫ b).left := by
   have : IsIso a.left := (Over.forget S).map_isIso _
   have : IsIso b.left := (Over.forget S).map_isIso _
   simpa only [Over.comp_left, P.cancel_left_of_respectsIso, P.cancel_right_of_respectsIso] using hf
 
-private theorem restriction_source_property_of_reach {S : Scheme.{u}}
+private theorem restriction_source_property_of_reach {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {V : Over S} (g : V ⟶ G.objects)
     (H : GroupoidScheme.Restriction G g)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (hP : P (GroupoidScheme.restrictionReachMap G g).left) : P H.groupoid.source.left := by
   have sq := (IsPullback.of_hasPullback
     (pullback.snd g G.target) (pullback.fst G.source g)).paste_vert
@@ -370,7 +372,7 @@ private theorem restriction_source_property_of_reach {S : Scheme.{u}}
   rw [H.source_eq]
   exact property_left_comp_iso P _ _ _ hp
 
-private theorem groupoid_inverse_isIso {S : Scheme.{u}}
+private theorem groupoid_inverse_isIso {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) [Mono (groupoidPreRelation G)] :
     IsIso G.inverse := by
   have hi : G.inverse ≫ G.inverse = 𝟙 G.arrows := by
@@ -380,9 +382,9 @@ private theorem groupoid_inverse_isIso {S : Scheme.{u}}
         G.source_inverse, G.target_inverse]
   exact ⟨⟨G.inverse, hi, hi⟩⟩
 
-private theorem groupoid_target_property {S : Scheme.{u}}
+private theorem groupoid_target_property {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) [Mono (groupoidPreRelation G)]
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hs : P G.source.left) : P G.target.left := by
   have := groupoid_inverse_isIso G
   have : IsIso G.inverse.left := (Over.forget S).map_isIso G.inverse
@@ -390,12 +392,12 @@ private theorem groupoid_target_property {S : Scheme.{u}}
     congrArg Over.Hom.left G.source_inverse
   rwa [← he, P.cancel_left_of_respectsIso]
 
-private theorem reach_property_of_coproduct {S : Scheme.{u}}
+private theorem reach_property_of_coproduct {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {I : Type u} (V : I → Over S)
     (g : ∀ i, V i ⟶ G.objects) (Z : Over S)
     (hZ : Z.left = ∐ fun i => (V i).left) (q : Z ⟶ G.objects)
-    (hq : q.left = eqToHom hZ ≫ Sigma.desc (fun i => (g i).left))
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+    (hq : q.left = eqToHom hZ ≫ Limits.Sigma.desc (fun i => (g i).left))
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
     (hp : ∀ i, P (GroupoidScheme.restrictionReachMap G (g i)).left) :
     P (GroupoidScheme.restrictionReachMap G q).left := by
   have hreach {V : Over S} (k : V ⟶ G.objects) :
@@ -415,31 +417,31 @@ private theorem reach_property_of_coproduct {S : Scheme.{u}}
   cases hZ
   simp only [eqToHom_refl, Category.id_comp] at hq
   rw [hq]
-  let c := Scheme.IsLocallyDirected.openCover (Discrete.functor (fun i : I => (V i).left))
-  apply IsZariskiLocalAtSource.of_openCover
-    (c.pullback₂ (pullback.fst (Sigma.desc fun i => (g i).left) G.target.left))
+  let c := AlgebraicGeometry.Scheme.IsLocallyDirected.openCover (Discrete.functor (fun i : I => (V i).left))
+  apply AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover
+    (c.pullback₂ (pullback.fst (Limits.Sigma.desc fun i => (g i).left) G.target.left))
   rintro ⟨i⟩
   change P (pullback.snd _ _ ≫ pullback.snd _ _ ≫ G.source.left)
   have sq := (IsPullback.of_hasPullback (Sigma.ι (fun i => (V i).left) i)
-    (pullback.fst (Sigma.desc fun i => (g i).left) G.target.left)).paste_vert
-    (IsPullback.of_hasPullback (Sigma.desc fun i => (g i).left) G.target.left)
+    (pullback.fst (Limits.Sigma.desc fun i => (g i).left) G.target.left)).paste_vert
+    (IsPullback.of_hasPullback (Limits.Sigma.desc fun i => (g i).left) G.target.left)
   simp only [Sigma.ι_comp_desc] at sq
   have hsnd := sq.isoPullback_hom_snd
   rw [← Category.assoc]
   change P ((pullback.snd (Sigma.ι (fun i => (V i).left) i)
-    (pullback.fst (Sigma.desc fun i => (g i).left) G.target.left) ≫
-    pullback.snd (Sigma.desc fun i => (g i).left) G.target.left) ≫ G.source.left)
+    (pullback.fst (Limits.Sigma.desc fun i => (g i).left) G.target.left) ≫
+    pullback.snd (Limits.Sigma.desc fun i => (g i).left) G.target.left) ≫ G.source.left)
   rw [← hsnd, Category.assoc, P.cancel_left_of_respectsIso]
   exact hpi i
 
-private theorem reach_surjective_of_finiteTypePoints {S : Scheme.{u}}
+private theorem reach_surjective_of_finiteTypePoints {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {V : Over S} (g : V ⟶ G.objects)
-    [Flat (GroupoidScheme.restrictionReachMap G g).left]
-    [LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left]
+    [AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g).left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left]
     (hg : ∀ x : G.objects.left, AlgebraicGeometry.IsFiniteTypePoint x →
-      x ∈ Set.range g.left) : Surjective (GroupoidScheme.restrictionReachMap G g).left := by
+      x ∈ Set.range g.left) : AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap G g).left := by
   let h := GroupoidScheme.restrictionReachMap G g
-  let l : V ⟶ pullback g G.target :=
+  let l : V ⟶ Limits.pullback g G.target :=
     pullback.lift (𝟙 V) (g ≫ G.identity) (by simp [G.target_identity])
   have hl : l ≫ h = g := by
     simp only [l, h, GroupoidScheme.restrictionReachMap, pullback.lift_snd_assoc]
@@ -457,7 +459,7 @@ private theorem reach_surjective_of_finiteTypePoints {S : Scheme.{u}}
   exact hy (hfinite hfin)
 
 private theorem exists_site_object (B : AlgebraicGeometry.BigFppfSite.{u})
-    {S : Scheme.{u}} (hS : B.Contains S) (X : Over S) (hX : B.Contains X.left) :
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (X : Over S) (hX : B.Contains X.left) :
     ∃ Y : AlgebraicGeometry.BigFppfOver B S hS, Nonempty ((Over.post B.inclusion).obj Y ≅ X) := by
   let Y : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (B.inclusion.preimage (X := B.obj hX) (Y := B.obj hS) X.hom)
@@ -468,31 +470,31 @@ private theorem exists_site_object (B : AlgebraicGeometry.BigFppfSite.{u})
   exact (B.inclusion.map_preimage (X := B.obj hX) (Y := B.obj hS) X.hom).symm
 
 private theorem singleton_mem_fppf_topology (B : AlgebraicGeometry.BigFppfSite.{u})
-    {S : Scheme.{u}} (hS : B.Contains S)
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     {X Y : AlgebraicGeometry.BigFppfOver B S hS} (f : X ⟶ Y)
-    [Flat ((Over.post B.inclusion).map f).left]
-    [LocallyOfFinitePresentation ((Over.post B.inclusion).map f).left]
-    [Surjective ((Over.post B.inclusion).map f).left] :
+    [AlgebraicGeometry.Flat ((Over.post B.inclusion).map f).left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).map f).left]
+    [AlgebraicGeometry.Surjective ((Over.post B.inclusion).map f).left] :
     Sieve.generate (Presieve.singleton f) ∈ AlgebraicGeometry.BigFppfOver.topology B S hS Y := by
-  have : Flat (B.inclusion.map f.left) := ‹Flat ((Over.post B.inclusion).map f).left›
-  have : LocallyOfFinitePresentation (B.inclusion.map f.left) :=
-    ‹LocallyOfFinitePresentation ((Over.post B.inclusion).map f).left›
-  have : Surjective (B.inclusion.map f.left) :=
-    ‹Surjective ((Over.post B.inclusion).map f).left›
+  have : AlgebraicGeometry.Flat (B.inclusion.map f.left) := ‹AlgebraicGeometry.Flat ((Over.post B.inclusion).map f).left›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f.left) :=
+    ‹AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).map f).left›
+  have : AlgebraicGeometry.Surjective (B.inclusion.map f.left) :=
+    ‹AlgebraicGeometry.Surjective ((Over.post B.inclusion).map f).left›
   let E : Covering B.Schemes := ⟨Y.left, PreZeroHypercover.singleton f.left⟩
   have hE : IsFppfCovering E := by
     change (PreZeroHypercover.singleton f.left).presieve₀.map B.inclusion ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj Y.left)
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj Y.left)
     rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
-    exact (Scheme.singleton_mem_precoverage_iff _ _).2
-      ⟨Scheme.Hom.surjective _, inferInstance, inferInstance⟩
+    exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff _ _).2
+      ⟨AlgebraicGeometry.Scheme.Hom.surjective _, inferInstance, inferInstance⟩
   obtain ⟨E', hE', hEquiv⟩ := B.fppf_has_representative E hE
   have hpre : E.2.presieve₀ ∈ B.precoverage Y.left := by
     rcases E' with ⟨Z, E'⟩
     obtain ⟨hY, hComb⟩ := hEquiv
     dsimp [E] at hY
     subst Z
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E', rfl, hE'⟩
   have hb : Sieve.generate (Presieve.singleton f.left) ∈ B.topology Y.left := by
     simpa [E, PreZeroHypercover.presieve₀_singleton] using
@@ -503,22 +505,22 @@ private theorem singleton_mem_fppf_topology (B : AlgebraicGeometry.BigFppfSite.{
     Sieve.generate_sieve, Presieve.map_singleton, Over.forget_map] using hb
 
 private theorem restriction_quotient_isIso (B : AlgebraicGeometry.BigFppfSite.{u})
-    {S : Scheme.{u}} (hS : B.Contains S)
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     (G : Stacks.Groupoids.GroupoidScheme S) {V : Over S} (g : V ⟶ G.objects)
     (H : GroupoidScheme.Restriction G g)
     (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
     (hV : B.Contains V.left)
-    [Flat (GroupoidScheme.restrictionReachMap G g).left]
-    [LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left]
-    [Surjective (GroupoidScheme.restrictionReachMap G g).left] :
+    [AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g).left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left]
+    [AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap G g).left] :
     IsIso (GroupoidScheme.restrictionQuotientMap
       (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) G g H) := by
-  have hP : B.Contains (pullback g G.target).left := by
-    change (pullback g G.target).left.size < B.cutoff
+  have hP : B.Contains (Limits.pullback g G.target).left := by
+    change (AlgebraicGeometry.Scheme.size (Limits.pullback g G.target).left) < B.cutoff
     rw [Scheme.size_congr (overPullbackLeftIsoAux g G.target)]
     exact (Scheme.size_pullback_le g.left G.target.left).trans_lt (max_lt hV hR)
-  obtain ⟨X, ⟨eX⟩⟩ := exists_site_object B hS (pullback g G.target) hP
+  obtain ⟨X, ⟨eX⟩⟩ := exists_site_object B hS (Limits.pullback g G.target) hP
   obtain ⟨Y, ⟨eY⟩⟩ := exists_site_object B hS G.objects hU
   let F : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   have : F.Full := inferInstanceAs (Over.post B.inclusion).Full
@@ -527,13 +529,13 @@ private theorem restriction_quotient_isIso (B : AlgebraicGeometry.BigFppfSite.{u
     F.map_preimage _
   have : IsIso eX.hom.left := (Over.forget S).map_isIso _
   have : IsIso eY.inv.left := (Over.forget S).map_isIso _
-  have : Flat (F.map a).left := by
+  have : AlgebraicGeometry.Flat (F.map a).left := by
     rw [ha, Over.comp_left, Over.comp_left]
     infer_instance
-  have : LocallyOfFinitePresentation (F.map a).left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (F.map a).left := by
     rw [ha, Over.comp_left, Over.comp_left]
     infer_instance
-  have : Surjective (F.map a).left := by
+  have : AlgebraicGeometry.Surjective (F.map a).left := by
     rw [ha, Over.comp_left, Over.comp_left]
     infer_instance
   exact AlgebraicGeometry.GroupoidScheme.isIso_restrictionQuotientMap_of_reach_cover
@@ -544,17 +546,17 @@ private theorem restriction_quotient_isIso (B : AlgebraicGeometry.BigFppfSite.{u
       simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id])
     (singleton_mem_fppf_topology B hS a)
 
-private theorem restriction_arrows_size_le {S : Scheme.{u}}
+private theorem restriction_arrows_size_le {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {V : Over S} (g : V ⟶ G.objects)
     (H : GroupoidScheme.Restriction G g) :
-    H.groupoid.arrows.left.size ≤ max V.left.size G.arrows.left.size := by
-  have hsize : H.groupoid.arrows.left.size =
-      (restrictionArrows G g).left.size :=
+    (AlgebraicGeometry.Scheme.size H.groupoid.arrows.left) ≤ max (AlgebraicGeometry.Scheme.size V.left) (AlgebraicGeometry.Scheme.size G.arrows.left) := by
+  have hsize : (AlgebraicGeometry.Scheme.size H.groupoid.arrows.left) =
+      (AlgebraicGeometry.Scheme.size (restrictionArrows G g).left) :=
     congrArg Scheme.size
       (congrArg (fun X : Over S => X.left) H.arrows_eq)
   rw [hsize]
-  change (pullback (pullback.snd g G.target)
-    (pullback.fst G.source g)).left.size ≤ _
+  change (AlgebraicGeometry.Scheme.size (Limits.pullback (pullback.snd g G.target)
+    (pullback.fst G.source g)).left) ≤ _
   have hOuter := Scheme.size_congr
     (overPullbackLeftIsoAux (pullback.snd g G.target)
       (pullback.fst G.source g))
@@ -563,24 +565,24 @@ private theorem restriction_arrows_size_le {S : Scheme.{u}}
   have hsecond := Scheme.size_pullback_le g.left G.target.left
   have hthird := Scheme.size_pullback_le G.source.left g.left
   have hfirst :
-      (pullback (pullback.snd g G.target).left
-        (pullback.fst G.source g).left).size ≤
-      max (pullback g.left G.target.left).size
-        (pullback G.source.left g.left).size := by
+      (AlgebraicGeometry.Scheme.size (Limits.pullback (pullback.snd g G.target).left
+        (pullback.fst G.source g).left)) ≤
+      max (AlgebraicGeometry.Scheme.size (Limits.pullback g.left G.target.left))
+        (AlgebraicGeometry.Scheme.size (Limits.pullback G.source.left g.left)) := by
     rw [← hSecond, ← hThird]
     exact Scheme.size_pullback_le _ _
   calc
-    _ = (pullback (pullback.snd g G.target).left
-        (pullback.fst G.source g).left).size := hOuter
-    _ ≤ max (pullback (g.left) G.target.left).size
-        (pullback G.source.left g.left).size := hfirst
-    _ ≤ max (max V.left.size G.arrows.left.size)
-        (max G.arrows.left.size V.left.size) :=
+    _ = (AlgebraicGeometry.Scheme.size (Limits.pullback (pullback.snd g G.target).left
+        (pullback.fst G.source g).left)) := hOuter
+    _ ≤ max (AlgebraicGeometry.Scheme.size (Limits.pullback (g.left) G.target.left))
+        (AlgebraicGeometry.Scheme.size (Limits.pullback G.source.left g.left)) := hfirst
+    _ ≤ max (max (AlgebraicGeometry.Scheme.size V.left) (AlgebraicGeometry.Scheme.size G.arrows.left))
+        (max (AlgebraicGeometry.Scheme.size G.arrows.left) (AlgebraicGeometry.Scheme.size V.left)) :=
       max_le (hsecond.trans (le_max_left _ _)) (hthird.trans (le_max_right _ _))
-    _ = max V.left.size G.arrows.left.size := by
+    _ = max (AlgebraicGeometry.Scheme.size V.left) (AlgebraicGeometry.Scheme.size G.arrows.left) := by
       simp [max_comm]
 
-private theorem equivalenceRelation_transport {S : Scheme.{u}}
+private theorem equivalenceRelation_transport {S : AlgebraicGeometry.Scheme.{u}}
     {R U R' U' : Over S} (j : Stacks.Groupoids.PreRelation R U)
     [IsEquivalenceRelation j.target j.source] (eR : R' ≅ R) (eU : U' ≅ U) :
     let j' : Stacks.Groupoids.PreRelation R' U' := eR.hom ≫ j ≫ prod.map eU.inv eU.inv
@@ -609,7 +611,7 @@ private theorem equivalenceRelation_transport {S : Scheme.{u}}
     fun {x y} hxy => (heq y x).2 (h.symm ((heq x y).1 hxy)),
     fun {x y z} hxy hyz => (heq x z).2 (h.trans ((heq x y).1 hxy) ((heq y z).1 hyz))⟩
 
-private theorem quotientSheafMap_comp {S : Scheme.{u}} {C : Type*} [Category C]
+private theorem quotientSheafMap_comp {S : AlgebraicGeometry.Scheme.{u}} {C : Type*} [Category C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over S)
     {R₁ U₁ R₂ U₂ R₃ U₃ : Over S}
     (j₁ : Stacks.Groupoids.PreRelation R₁ U₁) (j₂ : Stacks.Groupoids.PreRelation R₂ U₂)
@@ -631,7 +633,7 @@ private theorem quotientSheafMap_comp {S : Scheme.{u}} {C : Type*} [Category C]
   simp [Stacks.Groupoids.quotientPresheafMap, Stacks.Groupoids.toQuotientPresheaf,
     Functor.whiskerLeft_comp, Functor.map_comp, Category.assoc]
 
-private theorem quotientSheafMap_id {S : Scheme.{u}} {C : Type*} [Category C]
+private theorem quotientSheafMap_id {S : AlgebraicGeometry.Scheme.{u}} {C : Type*} [Category C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over S)
     {R U : Over S} (j : Stacks.Groupoids.PreRelation R U)
     (hs : 𝟙 R ≫ j.source = j.source ≫ 𝟙 U)
@@ -646,7 +648,7 @@ private theorem quotientSheafMap_id {S : Scheme.{u}} {C : Type*} [Category C]
   rw [he]
   exact (presheafToSheaf J (Type u)).map_id _
 
-private theorem quotientSheafMap_isIso {S : Scheme.{u}} {C : Type*} [Category C]
+private theorem quotientSheafMap_isIso {S : AlgebraicGeometry.Scheme.{u}} {C : Type*} [Category C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over S)
     {R U R' U' : Over S} (j : Stacks.Groupoids.PreRelation R U)
     (j' : Stacks.Groupoids.PreRelation R' U') (r : R ⟶ R') (f : U ⟶ U')
@@ -666,38 +668,38 @@ private theorem quotientSheafMap_isIso {S : Scheme.{u}} {C : Type*} [Category C]
     simp only [IsIso.inv_hom_id]
     exact quotientSheafMap_id J F j' _ _
 
-private theorem cohenMacaulay_reach_properties {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [Flat G.source.left] [Flat G.target.left]
-    [LocallyOfFinitePresentation G.source.left] [LocallyOfFinitePresentation G.target.left] :
+private theorem cohenMacaulay_reach_properties {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     let W := cohenMacaulayOpen G
     let g : Over.mk (W.ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk W.ι
-    Flat (GroupoidScheme.restrictionReachMap G g).left ∧
-    LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left ∧
-    Surjective (GroupoidScheme.restrictionReachMap G g).left := by
+    AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g).left ∧
+    AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g).left ∧
+    AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap G g).left := by
   intro W g
-  have : IsOpenImmersion (pullback.snd g G.target).left :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.snd g G.target).left :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback g G.target).map (Over.forget S))
-      (show IsOpenImmersion g.left from inferInstanceAs (IsOpenImmersion W.ι))
+      (show AlgebraicGeometry.IsOpenImmersion g.left from inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι))
   refine ⟨?_, ?_, ?_⟩
-  · change Flat ((pullback.snd g G.target).left ≫ G.source.left)
+  · change AlgebraicGeometry.Flat ((pullback.snd g G.target).left ≫ G.source.left)
     infer_instance
-  · change LocallyOfFinitePresentation ((pullback.snd g G.target).left ≫ G.source.left)
+  · change AlgebraicGeometry.LocallyOfFinitePresentation ((pullback.snd g G.target).left ≫ G.source.left)
     infer_instance
   · -- `W ×_{g, U, t} R` and `t⁻¹(W)` are pullbacks of the same cospan, hence agree over `R`.
     have h₁ : IsPullback (pullback.fst g G.target).left (pullback.snd g G.target).left
         g.left G.target.left :=
       (IsPullback.of_hasPullback g G.target).map (Over.forget S)
     have h₂ : IsPullback (G.target.left ∣_ W) (G.target.left ⁻¹ᵁ W).ι g.left G.target.left :=
-      isPullback_morphismRestrict G.target.left W
+      AlgebraicGeometry.isPullback_morphismRestrict G.target.left W
     have he : (h₁.isoIsPullback _ _ h₂).hom ≫ (G.target.left ⁻¹ᵁ W).ι =
         (pullback.snd g G.target).left := h₁.isoIsPullback_hom_snd _ _ h₂
-    change Surjective ((pullback.snd g G.target).left ≫ G.source.left)
+    change AlgebraicGeometry.Surjective ((pullback.snd g G.target).left ≫ G.source.left)
     rw [← he, Category.assoc]
     have := AlgebraicGeometry.source_from_target_surjective G
     infer_instance
 
-private theorem quotientSheafMap_isIso_congr_target {S : Scheme.{u}}
+private theorem quotientSheafMap_isIso_congr_target {S : AlgebraicGeometry.Scheme.{u}}
     {C : Type*} [Category C] (J : GrothendieckTopology C)
     [HasSheafify J (Type u)] (F : C ⥤ Over S)
     {R₁ U₁ R₂ U₂ : Over S} (j₁ : Stacks.Groupoids.PreRelation R₁ U₁)
@@ -720,14 +722,14 @@ quasi-finite, together with a morphism `g` of object schemes and a morphism `r`
 of arrow schemes over it, inducing an isomorphism of fppf quotient sheaves. -/
 @[stacks 0489]
 public theorem exists_slice_locallyQuasiFinite
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R U : AlgebraicGeometry.BigFppfOver B S hS}
     (j : Stacks.Groupoids.PreRelation (S := S) ((Over.post B.inclusion).obj R)
       ((Over.post B.inclusion).obj U))
     [IsEquivalenceRelation j.target j.source]
-    [Flat j.source.left] [LocallyOfFinitePresentation j.source.left]
-    [Flat j.target.left] [LocallyOfFinitePresentation j.target.left] :
+    [AlgebraicGeometry.Flat j.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation j.source.left]
+    [AlgebraicGeometry.Flat j.target.left] [AlgebraicGeometry.LocallyOfFinitePresentation j.target.left] :
     ∃ (U' R' : AlgebraicGeometry.BigFppfOver B S hS)
       (j' : Stacks.Groupoids.PreRelation (S := S) ((Over.post B.inclusion).obj R')
         ((Over.post B.inclusion).obj U'))
@@ -737,60 +739,60 @@ public theorem exists_slice_locallyQuasiFinite
       (ht : (Over.post B.inclusion).map r ≫ j.target =
         j'.target ≫ (Over.post B.inclusion).map g),
       IsEquivalenceRelation j'.target j'.source ∧
-        Flat j'.source.left ∧ LocallyOfFinitePresentation j'.source.left ∧
-        LocallyQuasiFinite j'.source.left ∧
-        Flat j'.target.left ∧ LocallyOfFinitePresentation j'.target.left ∧
-        LocallyQuasiFinite j'.target.left ∧
+        AlgebraicGeometry.Flat j'.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation j'.source.left ∧
+        AlgebraicGeometry.LocallyQuasiFinite j'.source.left ∧
+        AlgebraicGeometry.Flat j'.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation j'.target.left ∧
+        AlgebraicGeometry.LocallyQuasiFinite j'.target.left ∧
       IsIso (Stacks.Groupoids.quotientSheafMap
           (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j' j
           ((Over.post B.inclusion).map r) ((Over.post B.inclusion).map g)
           hs ht) := by
   classical
   let G := relationGroupoid j
-  have : Flat G.source.left := inferInstanceAs (Flat j.source.left)
-  have : LocallyOfFinitePresentation G.source.left :=
-    inferInstanceAs (LocallyOfFinitePresentation j.source.left)
-  have : Flat G.target.left := inferInstanceAs (Flat j.target.left)
-  have : LocallyOfFinitePresentation G.target.left :=
-    inferInstanceAs (LocallyOfFinitePresentation j.target.left)
+  have : AlgebraicGeometry.Flat G.source.left := inferInstanceAs (AlgebraicGeometry.Flat j.source.left)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.source.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation j.source.left)
+  have : AlgebraicGeometry.Flat G.target.left := inferInstanceAs (AlgebraicGeometry.Flat j.target.left)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.target.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation j.target.left)
   let W := cohenMacaulayOpen G
   let U0 : Over S := Over.mk (W.ι ≫ G.objects.hom)
   let g0 : U0 ⟶ G.objects := Over.homMk W.ι (by simp [U0])
   let H := AlgebraicGeometry.GroupoidScheme.restrict G g0
   have hCMsource : ∃ hf : ∀ y : H.groupoid.objects.left,
-      IsLocallyNoetherian (H.groupoid.source.left.fiber y),
+      AlgebraicGeometry.IsLocallyNoetherian (H.groupoid.source.left.fiber y),
       Scheme.Hom.IsCohenMacaulay H.groupoid.source.left hf := by
     simpa [H, U0, g0] using AlgebraicGeometry.restricted_source_cohenMacaulay G
   have hCMtarget : ∃ hf : ∀ y : H.groupoid.objects.left,
-      IsLocallyNoetherian (H.groupoid.target.left.fiber y),
+      AlgebraicGeometry.IsLocallyNoetherian (H.groupoid.target.left.fiber y),
       Scheme.Hom.IsCohenMacaulay H.groupoid.target.left hf := by
     simpa [H, U0, g0] using AlgebraicGeometry.restricted_target_cohenMacaulay G
-  have : LocallyOfFinitePresentation H.groupoid.source.left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation H.groupoid.source.left := by
     simpa [H, U0, g0] using AlgebraicGeometry.restricted_source_locallyOfFinitePresentation G
-  have : LocallyOfFinitePresentation H.groupoid.target.left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation H.groupoid.target.left := by
     simpa [H, U0, g0] using AlgebraicGeometry.restricted_target_locallyOfFinitePresentation G
-  have : LocallyQuasiFinite (stabilizer H.groupoid).hom :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (stabilizer H.groupoid).hom :=
     restrictedGroupoid_stabilizer_locallyQuasiFinite j g0
   let I : Type u := {x : H.groupoid.objects.left //
     AlgebraicGeometry.IsFiniteTypePoint x}
   have hLocalSlice (i : I) :=
     exists_affine_slice_reach H.groupoid i.val i.property hCMsource hCMtarget
   choose Ui gi ui hui hAffine hImm hLfp hSlice using hLocalSlice
-  have hUiSize (i : I) : (Ui i).left.size ≤ H.groupoid.objects.left.size := by
-    have : IsImmersion (gi i).left := hImm i
-    have : LocallyOfFinitePresentation (gi i).left := hLfp i
+  have hUiSize (i : I) : (AlgebraicGeometry.Scheme.size (Ui i).left) ≤ (AlgebraicGeometry.Scheme.size H.groupoid.objects.left) := by
+    have : AlgebraicGeometry.IsImmersion (gi i).left := hImm i
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (gi i).left := hLfp i
     exact Scheme.size_le_of_mono_locallyOfFinitePresentation (gi i).left
-  let X : Scheme := ∐ fun i : I => (Ui i).left
-  let pS : X ⟶ S := Sigma.desc fun i => (Ui i).hom
-  have hGsize : G.objects.left.size < B.cutoff := by
-    change ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).size < B.cutoff
+  let X : AlgebraicGeometry.Scheme := ∐ fun i : I => (Ui i).left
+  let pS : X ⟶ S := Limits.Sigma.desc fun i => (Ui i).hom
+  have hGsize : (AlgebraicGeometry.Scheme.size G.objects.left) < B.cutoff := by
+    change (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)) < B.cutoff
     exact U.left.property
   have hU0size : B.Contains U0.left :=
     (Scheme.size_coe_opens_le G.objects.left W).trans_lt hGsize
   have hXbase : B.Contains H.groupoid.objects.left := by
-    have hsize : H.groupoid.objects.left.size = U0.left.size :=
+    have hsize : (AlgebraicGeometry.Scheme.size H.groupoid.objects.left) = (AlgebraicGeometry.Scheme.size U0.left) :=
       Scheme.size_congr ((Over.forget S).mapIso (eqToIso H.objects_eq))
-    change H.groupoid.objects.left.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size H.groupoid.objects.left) < B.cutoff
     rw [hsize]
     exact hU0size
   have hXsize : B.Contains X :=
@@ -806,8 +808,8 @@ public theorem exists_slice_locallyQuasiFinite
     change (B.inclusion.preimage pS').hom = pS
     simpa [pS'] using (B.inclusion.map_preimage pS')
   let gall : Uall ⟶ H.groupoid.objects := Over.homMk
-    (Sigma.desc fun i => (gi i).left) (by
-      change (Sigma.desc fun i => (gi i).left) ≫ H.groupoid.objects.hom = Uall.hom
+    (Limits.Sigma.desc fun i => (gi i).left) (by
+      change (Limits.Sigma.desc fun i => (gi i).left) ≫ H.groupoid.objects.hom = Uall.hom
       rw [hUallMap]
       apply Sigma.hom_ext
       intro i
@@ -868,34 +870,34 @@ public theorem exists_slice_locallyQuasiFinite
     rw [show F.map r = eR.hom ≫ H'.hom.mapArrows ≫ H.hom.mapArrows from F.map_preimage _,
       show F.map g = gOver from F.map_preimage _, ← ho]
     exact ht0
-  let : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  let : IsZariskiLocalAtSource (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  let : IsZariskiLocalAtSource (@LocallyQuasiFinite : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  have hReach (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  have hReach (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
       (hp : ∀ i, P (GroupoidScheme.restrictionReachMap H.groupoid (gi i)).left) :
       P (GroupoidScheme.restrictionReachMap H.groupoid gall).left :=
     reach_property_of_coproduct H.groupoid Ui gi Uall rfl gall rfl P hp
-  have hReachFlat := hReach (@Flat) fun i => (hSlice i).1
-  have hReachLfp := hReach (@LocallyOfFinitePresentation) fun i => (hSlice i).2.1
-  have hReachLqf := hReach (@LocallyQuasiFinite) fun i => (hSlice i).2.2
-  have : Surjective (GroupoidScheme.restrictionReachMap H.groupoid gall).left :=
+  have hReachFlat := hReach (@AlgebraicGeometry.Flat) fun i => (hSlice i).1
+  have hReachLfp := hReach (@AlgebraicGeometry.LocallyOfFinitePresentation) fun i => (hSlice i).2.1
+  have hReachLqf := hReach (@AlgebraicGeometry.LocallyQuasiFinite) fun i => (hSlice i).2.2
+  have : AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap H.groupoid gall).left :=
     reach_surjective_of_finiteTypePoints H.groupoid gall (by
       intro x hx
       let i : I := ⟨x, hx⟩
       refine ⟨(Sigma.ι (fun i => (Ui i).left) i) (ui i), ?_⟩
-      change (Sigma.ι (fun i => (Ui i).left) i ≫ Sigma.desc (fun i => (gi i).left)) (ui i) = x
+      change (Sigma.ι (fun i => (Ui i).left) i ≫ Limits.Sigma.desc (fun i => (gi i).left)) (ui i) = x
       rw [Sigma.ι_comp_desc]
       exact hui i)
-  have hKsource (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have hKsource (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       (hp : P (GroupoidScheme.restrictionReachMap H.groupoid gall).left) :
       P j'.source.left := by
     have hsource := restriction_source_property_of_reach H.groupoid gall H' P hp
     rw [hs']
     exact property_left_comp_iso P _ _ _ hsource
-  have hKtarget (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have hKtarget (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       (hp : P (GroupoidScheme.restrictionReachMap H.groupoid gall).left) :
       P j'.target.left := by
     have hsource := restriction_source_property_of_reach H.groupoid gall H' P hp
@@ -907,9 +909,9 @@ public theorem exists_slice_locallyQuasiFinite
     hKtarget _ hReachFlat, hKtarget _ hReachLfp, hKtarget _ hReachLqf, ?_⟩
   let J := AlgebraicGeometry.BigFppfOver.topology B S hS
   have hCMreach := cohenMacaulay_reach_properties G
-  have : Flat (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.1
-  have : LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.2.1
-  have : Surjective (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.2.2
+  have : AlgebraicGeometry.Flat (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.2.1
+  have : AlgebraicGeometry.Surjective (GroupoidScheme.restrictionReachMap G g0).left := hCMreach.2.2
   have := restriction_quotient_isIso B hS G g0 H hGsize hRsize hU0size
   have := restriction_quotient_isIso B hS H.groupoid gall H' hXbase hHsize hXsize
   have hsE : eR.hom ≫ jK.source = j'.source ≫ eU.hom := by
@@ -942,3 +944,4 @@ public theorem exists_slice_locallyQuasiFinite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -110,6 +110,7 @@ site.  The base change `X' = Y' ×_Y X` is any algebraic space completing a cart
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -117,13 +118,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### Sections over an object covered by objects with no sections -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **A sheaf has a zero group of sections over an object covered by objects over which it has
 zero sections.**  The zero family on a covering sieve has a unique amalgamation, and both the
@@ -144,6 +146,7 @@ theorem isZero_obj_of_mem_of_forall_isZero {C : Type*} [Category* C]
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
@@ -154,7 +157,7 @@ attribute [local instance] etaleModulePullback_additive
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -237,9 +240,9 @@ def rightDerivedRestrictPushPushforwardIso {Y : AlgebraicSpaces B S hS} (j : Y �
         ((etaleModulePullback.{u, u} B S hS j hj).obj F) :=
   have := preservesInjectiveObjects_etaleModulePullback B S hS j hj
   have := modulePushforward_additive B S hS (j ≫ h)
-  (Functor.rightDerivedIsoOfNatIso e n).app F ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso e n).app F ≪≫
     Stacks.RightDerivedComp.objIso (etaleModulePullback.{u, u} B S hS j hj)
-      (injectiveResolution F) (fun m hm => Functor.isZero_rightDerived_of_exact _ F m hm)
+      (injectiveResolution F) (fun m hm => CategoryTheory.Functor.isZero_rightDerived_of_exact _ F m hm)
       (modulePushforward B S hS (j ≫ h)) n
 
 /-- **Mayer–Vietoris vanishing for higher direct images.**  Let `(U ⊆ W, j_V : V ⟶ W)` be an
@@ -299,7 +302,7 @@ quasi-compact target. -/
 def IsUniformHigherDirectImageBound {W Y : AlgebraicSpaces B S hS} (k : W ⟶ Y) (N : ℕ) :
     Prop :=
   ∀ (Y' W' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y) (i : W' ⟶ W) (k' : W' ⟶ Y'),
-    IsPullback i k' k g → ∀ F : Modules.{u, u} B S hS W'.obj W'.property, F.IsQuasicoherentOnSite →
+    IsPullback i k' k g → ∀ F : Modules.{u, u} B S hS W'.obj W'.property, (SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ q : ℕ, N ≤ q → IsZero (((modulePushforward B S hS k').rightDerived q).obj F)
 
 namespace IsUniformHigherDirectImageBound
@@ -357,7 +360,7 @@ theorem isUniformHigherDirectImageBound_of_eds {W : AlgebraicSpaces B S hS}
   let iU : edsOpen B S hS hsq' ⟶ edsOpen B S hS hsq := ObjectProperty.homMk (Uo.fromPreimage i.hom)
   have sqU : IsPullback iU (edsOpenHom B S hS hsq') (edsOpenHom B S hS hsq) i :=
     IsPullback.of_map_of_faithful (F := ObjectProperty.ι _)
-      (Subfunctor.isPullback_preimage i.hom Uo)
+      (CategoryTheory.Subfunctor.isPullback_preimage i.hom Uo)
   let iV : edsEtale B S hS hsq' ⟶ edsEtale B S hS hsq :=
     ObjectProperty.homMk (pullback.fst fV i.hom)
   have sqV : IsPullback iV (edsEtaleHom B S hS hsq') (edsEtaleHom B S hS hsq) i :=
@@ -517,10 +520,11 @@ theorem exists_forall_isZero_rightDerived_modulePushforward_of_qcqs {X Y : Algeb
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) :
     ∃ N : ℕ, ∀ (Y' X' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y) (i' : X' ⟶ X) (f' : X' ⟶ Y'),
       IsPullback i' f' f g →
-      ∀ F' : Modules.{u, u} B S hS X'.obj X'.property, F'.IsQuasicoherentOnSite → ∀ q : ℕ, N ≤ q →
+      ∀ F' : Modules.{u, u} B S hS X'.obj X'.property, (SheafOfModules.IsQuasicoherentOnSite F') → ∀ q : ℕ, N ≤ q →
         IsZero (((modulePushforward B S hS f').rightDerived q).obj F') :=
   exists_isUniformHigherDirectImageBound B S hS f hfqc hfqs hYqc
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

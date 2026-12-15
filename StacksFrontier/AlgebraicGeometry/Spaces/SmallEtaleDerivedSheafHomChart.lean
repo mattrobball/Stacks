@@ -40,15 +40,15 @@ restriction to that slice.
 * [Stacks Project, Tag 08DH](https://stacks.math.columbia.edu/tag/08DH)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.sliceEquivTransport_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport_additive
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
+  Stacks.AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -174,398 +174,398 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
-  (A : SmallEtale B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+  (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
 
 /-- The slice of the small étale site of `X` at `A`, transported to the slice of the model. -/
-abbrev chartModelSlicePost :
-    Over A ≌ Over ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) :=
-  Over.postEquiv A (smallEtaleModelEquivalence B S hS X.obj).symm
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartModelSlicePost :
+    Over A ≌ Over ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) :=
+  Over.postEquiv A (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).symm
 
 /-- The functor of `chartModelSlicePost` is a dense subsite. -/
-instance chartModelSlicePost_functor_isDenseSubsite :
-    (chartModelSlicePost B S hS X A).functor.IsDenseSubsite
-      ((SmallEtale.topology B S hS X.obj).over A)
-      ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
-  haveI : (smallEtaleModelEquivalence B S hS X.obj).symm.functor.IsDenseSubsite
-      (SmallEtale.topology B S hS X.obj) (smallEtaleModelTopology B S hS X.obj) :=
-    smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS X.obj
+instance _root_.Stacks.AlgebraicGeometry.Space.chartModelSlicePost_functor_isDenseSubsite :
+    (Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A).functor.IsDenseSubsite
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
+  haveI : (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).symm.functor.IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj) :=
+    Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS X.obj
   Stacks.SheafOfModules.ModelFinitePresentation.isDenseSubsite_overPost
-    (smallEtaleModelEquivalence B S hS X.obj).symm A
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).symm A
 
 /-- The inverse of `chartModelSlicePost` is a dense subsite. -/
-instance chartModelSlicePost_inverse_isDenseSubsite :
-    (chartModelSlicePost B S hS X A).inverse.IsDenseSubsite
-      ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-      ((SmallEtale.topology B S hS X.obj).over A) :=
-  haveI : (chartModelSlicePost B S hS X A).symm.inverse.IsDenseSubsite
-      ((SmallEtale.topology B S hS X.obj).over A)
-      ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
-    chartModelSlicePost_functor_isDenseSubsite B S hS X A
-  inferInstanceAs ((chartModelSlicePost B S hS X A).symm.functor.IsDenseSubsite _ _)
+instance _root_.Stacks.AlgebraicGeometry.Space.chartModelSlicePost_inverse_isDenseSubsite :
+    (Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A).inverse.IsDenseSubsite
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A) :=
+  haveI : (Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A).symm.inverse.IsDenseSubsite
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
+    Stacks.AlgebraicGeometry.Space.chartModelSlicePost_functor_isDenseSubsite B S hS X A
+  inferInstanceAs ((Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A).symm.functor.IsDenseSubsite _ _)
 
 /-- **The small étale site of a chart, read on the models, is the slice of the model of `X` at the
 chart** (Stacks 04M0): the model of the chart is its small étale site, which is the slice of the
 small étale site of `X` at the chart, which is the slice of the model of `X`. -/
-def chartModelSliceEquivalence :
-    (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property).C ≌
-      ((smallEtaleModelRingedSite B S hS X.obj X.property).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).C :=
-  (smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj).trans
-    ((SmallEtale.chartLocalizationEquivalence B S hS X.obj A).trans
-        (chartModelSlicePost B S hS X A))
+def _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).C ≌
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).C :=
+  (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj).trans
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).trans
+        (Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A))
 
 /-- The comparison of Stacks 04M0 followed by the slice equivalence of the model. -/
-abbrev chartModelSliceTail :
-    SmallEtale B S hS (chartSpace B S hS X A).obj ≌
-      Over ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) :=
-  (SmallEtale.chartLocalizationEquivalence B S hS X.obj A).trans (chartModelSlicePost B S hS X A)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceTail :
+    Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj ≌
+      Over ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) :=
+  (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).trans (Stacks.AlgebraicGeometry.Space.chartModelSlicePost B S hS X A)
 
 /-- The functor of `chartModelSliceTail` is continuous. -/
-theorem chartModelSliceTail_functor_isContinuous :
-    (chartModelSliceTail B S hS X A).functor.IsContinuous
-      (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-      ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceTail_functor_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceTail B S hS X A).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-    ((SmallEtale.topology B S hS X.obj).over A)
-    ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-    (isContinuous_chartLocalization_chartSpace B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X A)
     (@Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
-      (chartModelSlicePost_functor_isDenseSubsite B S hS X A))
+      (Stacks.AlgebraicGeometry.Space.chartModelSlicePost_functor_isDenseSubsite B S hS X A))
 
 /-- The inverse of `chartModelSliceTail` is continuous. -/
-theorem chartModelSliceTail_inverse_isContinuous :
-    (chartModelSliceTail B S hS X A).inverse.IsContinuous
-      ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-      (SmallEtale.topology B S hS (chartSpace B S hS X A).obj) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceTail_inverse_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceTail B S hS X A).inverse.IsContinuous
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-    ((SmallEtale.topology B S hS X.obj).over A)
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
     (@Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
-      (chartModelSlicePost_inverse_isDenseSubsite B S hS X A))
-    (isContinuous_chartLocalizationEquivalence_inverse_chartSpace B S hS X A)
+      (Stacks.AlgebraicGeometry.Space.chartModelSlicePost_inverse_isDenseSubsite B S hS X A))
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalizationEquivalence_inverse_chartSpace B S hS X A)
 
 /-- The functor of `chartModelSliceEquivalence` is continuous for the topology of the slice ringed
 site. -/
-theorem chartModelSliceEquivalence_functor_isContinuous :
-    (chartModelSliceEquivalence B S hS X A).functor.IsContinuous
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).J
-      ((smallEtaleModelRingedSite B S hS X.obj X.property).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    (smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-    ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-    (smallEtaleModelEquivalence_functor_isContinuous B S hS _)
-    (chartModelSliceTail_functor_isContinuous B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isContinuous B S hS _)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceTail_functor_isContinuous B S hS X A)
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous
 
 /-- The functor of `chartModelSliceEquivalence` is continuous for the slice topology of the model
 of `X`. -/
-theorem chartModelSliceEquivalence_functor_isContinuous' :
-    (chartModelSliceEquivalence B S hS X A).functor.IsContinuous
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).J
-      ((smallEtaleModelRingedSite B S hS X.obj X.property).J.over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
-  chartModelSliceEquivalence_functor_isContinuous B S hS X A
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous' :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).J.over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)) :=
+  Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous B S hS X A
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous'
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous'
 
 /-- The inverse of `chartModelSliceEquivalence` is continuous. -/
-theorem chartModelSliceEquivalence_inverse_isContinuous :
-    (chartModelSliceEquivalence B S hS X A).inverse.IsContinuous
-      ((smallEtaleModelRingedSite B S hS X.obj X.property).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).J :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_inverse_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).inverse.IsContinuous
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-    (smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (chartModelSliceTail_inverse_isContinuous B S hS X A)
-    (smallEtaleModelEquivalence_inverse_isContinuous B S hS _)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceTail_inverse_isContinuous B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_inverse_isContinuous B S hS _)
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelSliceEquivalence_inverse_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_inverse_isContinuous
 
 /-- The chart site, read through the slice of the model, followed by the slice projection and the
 model equivalence of `X`, is postcomposition with the chart, up to the counit of the model. -/
-def chartModelSliceForgetIso :
-    (chartModelSliceEquivalence B S hS X A).functor ⋙
-        Over.forget ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) ⋙
-          (smallEtaleModelEquivalence B S hS X.obj).functor ≅
-      (smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj).functor ⋙
-        smallEtalePostcomp B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A) :=
-  Functor.isoWhiskerLeft ((smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj).functor ⋙
-      smallEtalePostcomp B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A))
-      (smallEtaleModelEquivalence B S hS X.obj).counitIso ≪≫ Functor.rightUnitor _
+def _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceForgetIso :
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor ⋙
+        Over.forget ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) ⋙
+          (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).functor ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj).functor ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A) :=
+  Functor.isoWhiskerLeft ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj).functor ⋙
+      Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).counitIso ≪≫ Functor.rightUnitor _
 
 /-- The functor of `chartModelSliceEquivalence`, followed by the slice projection and the model
 equivalence of `X`, is continuous. -/
-theorem chartModelSliceForget_isContinuous :
-    ((chartModelSliceEquivalence B S hS X A).functor ⋙
-        Over.forget ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) ⋙
-          (smallEtaleModelEquivalence B S hS X.obj).functor).IsContinuous
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).J
-      (smallEtaleRingedSite B S hS X.obj X.property).J :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceForget_isContinuous :
+    ((Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor ⋙
+        Over.forget ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A) ⋙
+          (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).functor).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    (smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    ((smallEtaleModelTopology B S hS X.obj).over
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
-    (SmallEtale.topology B S hS X.obj)
-    (chartModelSliceEquivalence_functor_isContinuous B S hS X A)
-    (@Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ (smallEtaleModelTopology B S hS X.obj) _
-      inferInstance (smallEtaleModelEquivalence_functor_isContinuous B S hS _))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj).over
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A))
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous B S hS X A)
+    (@Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj) _
+      inferInstance (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isContinuous B S hS _))
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelSliceForget_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelSliceForget_isContinuous
 
 /-- The model equivalence of the chart followed by postcomposition with the chart is continuous. -/
-theorem chartSpaceModelPostcomp_isContinuous :
-    ((smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj).functor ⋙
-        smallEtalePostcomp B S hS (chartToSpace B S hS X A)
-          (isEtale_chartToSpace B S hS X A)).IsContinuous
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).J
-      (smallEtaleRingedSite B S hS X.obj X.property).J :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSpaceModelPostcomp_isContinuous :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj).functor ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A)).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _
-    (smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-    (SmallEtale.topology B S hS X.obj)
-    (smallEtaleModelEquivalence_functor_isContinuous B S hS _)
-    (smallEtalePostcomp_isContinuous B S hS _ _)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isContinuous B S hS _)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_isContinuous B S hS _ _)
 
-attribute [local instance] AlgebraicGeometry.Space.chartSpaceModelPostcomp_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartSpaceModelPostcomp_isContinuous
 
 /-- The structure map of the equivalence of ringed sites between the model of a chart and the slice
 of the model of `X` at the chart: the counit of the model equivalence of `X` on functions. -/
-def chartModelSliceRingMap :
+def _root_.Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap :
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-          (chartSpace B S hS X A).property).O) ⟶
-      ((chartModelSliceEquivalence B S hS X A).functor.sheafPushforwardContinuous RingCat.{u}
-        (smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-            (chartSpace B S hS X A).property).J
-        ((smallEtaleModelRingedSite B S hS X.obj X.property).over
-          ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+          (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).O) ⟶
+      ((Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor.sheafPushforwardContinuous RingCat.{u}
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+            (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).over
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).J).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            ((smallEtaleModelRingedSite B S hS X.obj X.property).over
-          ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).O) :=
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property).over
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)).O) :=
   Stacks.SheafOfModules.ChartTransport.ringMap
-    (JCU := smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (KU := (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property).J)
-    (KX := (smallEtaleRingedSite B S hS X.obj X.property).J)
-    (JM := smallEtaleModelTopology B S hS X.obj)
+    (JCU := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (KU := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J)
+    (KX := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J)
+    (JM := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj)
     (RU := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj (chartSpace B S hS X A).property).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).O))
     (RX := (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O))
-    (hU := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hp := smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
-    (hX := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hG := chartModelSliceEquivalence_functor_isContinuous B S hS X A)
-    (smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj)
-    (smallEtalePostcomp B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A))
-    (smallEtaleModelEquivalence B S hS X.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+    (hU := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hp := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
+    (hX := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hG := Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj)
     (𝟙 _)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A).functor
-    (chartModelSliceForgetIso B S hS X A)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceForgetIso B S hS X A)
 
 /-- **Restriction to a chart, read on the models, is restriction to the slice of the model at the
 chart followed by the equivalence of ringed sites.** -/
-def chartModelModuleIso :
-    etaleModulePullback B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A) ⋙
-        (smallEtaleModelModulesEquivalence B S hS (chartSpace B S hS X A)).functor ≅
-      (smallEtaleModelModulesEquivalence B S hS X).functor ⋙
-        RingedSite.sliceEquivTransport (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-          (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-            (chartSpace B S hS X A).property)
-          ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-          (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A) :=
+def _root_.Stacks.AlgebraicGeometry.Space.chartModelModuleIso :
+    Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A) ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A)).functor ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence B S hS X).functor ⋙
+        Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+            (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+          (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A) :=
   Stacks.SheafOfModules.ChartTransport.moduleIso
-    (JCU := smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (KU := (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property).J)
-    (KX := (smallEtaleRingedSite B S hS X.obj X.property).J)
-    (JM := smallEtaleModelTopology B S hS X.obj)
+    (JCU := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (KU := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J)
+    (KX := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J)
+    (JM := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj)
     (RU := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj (chartSpace B S hS X A).property).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).O))
     (RX := (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O))
-    (hU := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hU' := smallEtaleRingedSite_inverse_isContinuous B S hS _ _)
-    (hp := smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
-    (hX := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hX' := smallEtaleRingedSite_inverse_isContinuous B S hS _ _)
-    (hG := chartModelSliceEquivalence_functor_isContinuous' B S hS X A)
-    (smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj)
-    (smallEtalePostcomp B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A))
-    (smallEtaleModelEquivalence B S hS X.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+    (hU := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hU' := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous B S hS _ _)
+    (hp := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
+    (hX := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hX' := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous B S hS _ _)
+    (hG := Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous' B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj)
     (𝟙 _)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A).functor
-    (chartModelSliceForgetIso B S hS X A)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceForgetIso B S hS X A)
 
 /-- The structure map of the chart slice is invertible. -/
-theorem isIso_chartModelSliceRingMap : IsIso (chartModelSliceRingMap B S hS X A) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_chartModelSliceRingMap : IsIso (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A) :=
   Stacks.SheafOfModules.ChartTransport.isIso_ringMap
-    (JCU := smallEtaleModelTopology B S hS (chartSpace B S hS X A).obj)
-    (KU := (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property).J)
-    (KX := (smallEtaleRingedSite B S hS X.obj X.property).J)
-    (JM := smallEtaleModelTopology B S hS X.obj)
+    (JCU := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (KU := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).J)
+    (KX := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J)
+    (JM := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS X.obj)
     (RU := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS (chartSpace B S hS X A).obj (chartSpace B S hS X A).property).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).O))
     (RX := (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O))
-    (hU := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hp := smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
-    (hX := smallEtaleRingedSite_functor_isContinuous B S hS _ _)
-    (hG := chartModelSliceEquivalence_functor_isContinuous' B S hS X A)
-    (smallEtaleModelEquivalence B S hS (chartSpace B S hS X A).obj)
-    (smallEtalePostcomp B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A))
-    (smallEtaleModelEquivalence B S hS X.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+    (hU := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hp := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS _ _)
+    (hX := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous B S hS _ _)
+    (hG := Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence_functor_isContinuous' B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj)
     (𝟙 _)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A).functor
-    (chartModelSliceForgetIso B S hS X A) (hρ := IsIso.id _)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A).functor
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceForgetIso B S hS X A) (hρ := IsIso.id _)
 
-attribute [local instance] AlgebraicGeometry.Space.isIso_chartModelSliceRingMap
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isIso_chartModelSliceRingMap
 
 /-- Restriction of `𝒪_X`-modules to the chart `A`, in the spelling of `D(𝒪_X)`. -/
-abbrev chartModules :
-    SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X) ⥤
-      SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X A)) :=
-  etaleModulePullback B S hS (chartToSpace B S hS X A) (isEtale_chartToSpace B S hS X A)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartModules :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A)) :=
+  Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A)
 
 /-- Restriction of modules to the chart is additive. -/
-instance chartModules_additive : (chartModules B S hS X A).Additive :=
-  etaleModulePullback_additive B S hS _ _
+instance _root_.Stacks.AlgebraicGeometry.Space.chartModules_additive : (Stacks.AlgebraicGeometry.Space.chartModules B S hS X A).Additive :=
+  Stacks.AlgebraicGeometry.Space.etaleModulePullback_additive B S hS _ _
 
 /-- Restriction of modules to the chart preserves finite limits. -/
-instance chartModules_preservesFiniteLimits : PreservesFiniteLimits (chartModules B S hS X A) :=
-  preservesFiniteLimits_etaleModulePullback B S hS _ _
+instance _root_.Stacks.AlgebraicGeometry.Space.chartModules_preservesFiniteLimits : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.chartModules B S hS X A) :=
+  Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_etaleModulePullback B S hS _ _
 
 /-- Restriction of modules to the chart preserves finite colimits. -/
-instance chartModules_preservesFiniteColimits :
-    PreservesFiniteColimits (chartModules B S hS X A) :=
-  preservesFiniteColimits_etaleModulePullback B S hS _ _
+instance _root_.Stacks.AlgebraicGeometry.Space.chartModules_preservesFiniteColimits :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.chartModules B S hS X A) :=
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_etaleModulePullback B S hS _ _
 
 /-- Restriction to the slice of the model at the chart, transported to the model of the chart. -/
-abbrev chartModelTransport :=
-  RingedSite.sliceEquivTransport (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-    (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartModelTransport :=
+  Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A)
 
 /-- `chartModelTransport` is additive. -/
-theorem chartModelTransport_additive : (chartModelTransport B S hS X A).Additive :=
-  RingedSite.sliceEquivTransport_additive (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-    (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelTransport_additive : (Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A).Additive :=
+  Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport_additive (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A)
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelTransport_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelTransport_additive
 
 /-- `chartModelTransport` preserves finite limits. -/
-theorem chartModelTransport_preservesFiniteLimits :
-    PreservesFiniteLimits (chartModelTransport B S hS X A) :=
-  RingedSite.sliceEquivTransport_preservesFiniteLimits
-    (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-    (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelTransport_preservesFiniteLimits :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A) :=
+  Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport_preservesFiniteLimits
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A)
     (hl := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits _)
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelTransport_preservesFiniteLimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelTransport_preservesFiniteLimits
 
 /-- `chartModelTransport` preserves finite colimits. -/
-theorem chartModelTransport_preservesFiniteColimits :
-    PreservesFiniteColimits (chartModelTransport B S hS X A) :=
-  RingedSite.sliceEquivTransport_preservesFiniteColimits
-    (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-    (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-        (chartSpace B S hS X A).property)
-    ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-    (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelTransport_preservesFiniteColimits :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A) :=
+  Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransport_preservesFiniteColimits
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+    (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+    (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A)
     (hc := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits.{u, u, u, u} _)
 
-attribute [local instance] AlgebraicGeometry.Space.chartModelTransport_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartModelTransport_preservesFiniteColimits
 
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
 /-- The module equivalence of the model of `X` followed by `chartModelTransport` is additive. -/
-theorem chartModelTransport_comp_additive :
-    ((smallEtaleModelModulesEquivalence B S hS X).functor ⋙
-      chartModelTransport B S hS X A).Additive :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModelTransport_comp_additive :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence B S hS X).functor ⋙
+      Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A).Additive :=
   Functor.instAdditiveComp _ _
 
 /-- **Restriction to a chart on derived categories, read on the models.** -/
-def chartModelDerivedIso :
-    (chartModules B S hS X A).mapDerivedCategory ⋙
-        (smallEtaleModelDerivedEquivalence B S hS (chartSpace B S hS X A)).functor ≅
-      (smallEtaleModelDerivedEquivalence B S hS X).functor ⋙
-        (chartModelTransport B S hS X A).mapDerivedCategory :=
+def _root_.Stacks.AlgebraicGeometry.Space.chartModelDerivedIso :
+    (Stacks.AlgebraicGeometry.Space.chartModules B S hS X A).mapDerivedCategory ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelDerivedEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A)).functor ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelDerivedEquivalence B S hS X).functor ⋙
+        (Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A).mapDerivedCategory :=
   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm ≪≫
     @Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ _ _ _ _ _ _ _ _
       inferInstance inferInstance inferInstance
-      (chartModelTransport_comp_additive B S hS X A) inferInstance inferInstance
-      (chartModelModuleIso B S hS X A) ≪≫
+      (Stacks.AlgebraicGeometry.Space.chartModelTransport_comp_additive B S hS X A) inferInstance inferInstance
+      (Stacks.AlgebraicGeometry.Space.chartModelModuleIso B S hS X A) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
 
 /-- **The derived internal Hom of an algebraic space commutes with restriction to an étale chart.**
 For an étale chart `A` of `X`, with structure morphism `φ : U ⟶ X`, and `K`, `L` in `D(𝒪_X)`,
 `Lφ^* R𝓗om(K, L) ≅ R𝓗om(Lφ^* K, Lφ^* L)`. -/
-def smallEtaleDerivedSheafHomChartIso
-    (K L : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
-    (smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X A)).obj
-        (((smallEtaleDerivedSheafHom B S hS X).obj (op K)).obj L) ≅
-      ((smallEtaleDerivedSheafHom B S hS (chartSpace B S hS X A)).obj
-        (op ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X A)).obj K))).obj
-          ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X A)).obj L) :=
-  let P := smallEtaleDerivedModulePullbackIsoEtale B S hS (chartToSpace B S hS X A)
-    (isEtale_chartToSpace B S hS X A)
-  let eU := smallEtaleModelDerivedEquivalence B S hS (chartSpace B S hS X A)
-  let eX := smallEtaleModelDerivedEquivalence B S hS X
-  let D := chartModelDerivedIso B S hS X A
-  let T := (chartModelTransport B S hS X A).mapDerivedCategory
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedSheafHomChartIso
+    (K L : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)).obj
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedSheafHom B S hS X).obj (op K)).obj L) ≅
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedSheafHom B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A)).obj
+        (op ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)).obj K))).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)).obj L) :=
+  let P := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackIsoEtale B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)
+    (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X A)
+  let eU := Stacks.AlgebraicGeometry.Space.smallEtaleModelDerivedEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A)
+  let eX := Stacks.AlgebraicGeometry.Space.smallEtaleModelDerivedEquivalence B S hS X
+  let D := Stacks.AlgebraicGeometry.Space.chartModelDerivedIso B S hS X A
+  let T := (Stacks.AlgebraicGeometry.Space.chartModelTransport B S hS X A).mapDerivedCategory
   P.app _ ≪≫ eU.unitIso.app _ ≪≫ eU.inverse.mapIso (D.app _) ≪≫
     eU.inverse.mapIso (T.mapIso (eX.counitIso.app _)) ≪≫
     eU.inverse.mapIso
-      (RingedSite.sliceEquivTransportDerivedSheafHomIso
-        (X := smallEtaleModelRingedSite B S hS X.obj X.property)
-        (Y := smallEtaleModelRingedSite B S hS (chartSpace B S hS X A).obj
-            (chartSpace B S hS X A).property)
-        ((smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
-        (chartModelSliceEquivalence B S hS X A) (chartModelSliceRingMap B S hS X A)
+      (Stacks.AlgebraicGeometry.RingedSite.sliceEquivTransportDerivedSheafHomIso
+        (X := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS X.obj X.property)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj
+            (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property)
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS X.obj).inverse.obj A)
+        (Stacks.AlgebraicGeometry.Space.chartModelSliceEquivalence B S hS X A) (Stacks.AlgebraicGeometry.Space.chartModelSliceRingMap B S hS X A)
         (hl := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits _)
         (hc :=
           Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits.{u, u, u, u} _)
         (eX.functor.obj K) (eX.functor.obj L)) ≪≫
     eU.inverse.mapIso
-      ((((RingedSite.derivedSheafHomBifunctor _).mapIso
+      ((((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor _).mapIso
         (eU.functor.mapIso (P.app K) ≪≫ D.app K).op).app _) ≪≫
-       ((RingedSite.derivedSheafHomBifunctor _).obj _).mapIso
+       ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor _).obj _).mapIso
         ((D.app L).symm ≪≫ eU.functor.mapIso (P.app L).symm))
 
 end AlgebraicGeometry.Space

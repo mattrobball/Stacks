@@ -44,7 +44,8 @@ universe containing both themselves and the site.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SheafOfModules
 
@@ -112,7 +113,7 @@ sections into a universe containing the site. -/
 abbrev IsFlatMapULift.{w, u, v} {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {O O' : Sheaf J CommRingCat.{w}} (f : O ⟶ O') : Prop := by
   letI : HasSheafify J AddCommGrpCat.{max w u v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max w u v, v, u} J
   letI : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v} :=
     wEqualsLocallyBijective_addCommGrpCat.{max w u v, u, v} J
   exact IsFlatMap.{v, u, max w u v} ((sheafULift.{w, u, v} J).map f)
@@ -143,3 +144,4 @@ abbrev IsFlat.{u, w} {X Y : RingedSite.{u, u, w}} (f : Hom X Y) : Prop :=
   SheafOfModules.IsFlatMapULift (fsharpPullbackULift f)
 
 end AlgebraicGeometry.RingedSite.Hom
+end Stacks

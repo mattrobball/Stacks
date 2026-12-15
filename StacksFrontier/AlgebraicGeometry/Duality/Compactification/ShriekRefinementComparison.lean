@@ -96,7 +96,7 @@ by `StacksFrontier.AlgebraicGeometry.Duality.TwistedInverseImage.BaseChangeConju
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -152,8 +152,8 @@ theorem twistedInverseImageCongrIso_self {W Z : Scheme.{u}} {h : W ⟶ Z}
     twistedInverseImageCongrIso hph hph' e = Iso.refl _ :=
   rfl
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k : CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
 
 /-! ### The twisted inverse image of a morphism of compactifications -/
 
@@ -162,37 +162,37 @@ morphism `g : j ⟶ k` of compactifications.  `G` is proper, so [Stacks, Tag 08D
 [Stacks, Tag 0A9E] are available for it. -/
 def refinementTwisted :
     quasiCoherentDerivedCategory k.space ⥤ quasiCoherentDerivedCategory j.space :=
-  letI := CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-    (CompactificationOf.Hom.map g)
-  twistedInverseImage (CompactificationOf.Hom.map g)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+    (AlgebraicGeometry.CompactificationOf.Hom.map g)
+  twistedInverseImage (AlgebraicGeometry.CompactificationOf.Hom.map g)
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
 
 /-- **The comparison `ā₁ ≅ ā₂ ⋙ c̄` of [Stacks, Tag 0ATX]** for a morphism of compactifications:
 the structure morphism of the source factors as `j.toBase = G ≫ k.toBase`, and the twisted
 inverse image of a composite is the composite of the twisted inverse images in the other order. -/
 def refinementTwistedCompIso :
     compactificationTwisted f j ≅ compactificationTwisted f k ⋙ refinementTwisted f g :=
-  letI := CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   @twistedInverseImageCongrIso j.space Y.left j.toBase
-      (CompactificationOf.Hom.map g ≫ k.toBase)
+      (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ k.toBase)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        (CompactificationOf.Hom.map g ≫ k.toBase))
+        (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ k.toBase))
       (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase)
       (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-        (CompactificationOf.Hom.map g ≫ k.toBase))
-      (CompactificationOf.homMap_comp_toBase g).symm ≪≫
-    @twistedInverseImageCompIso j.space k.space Y.left (CompactificationOf.Hom.map g) k.toBase
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+        (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ k.toBase))
+      (AlgebraicGeometry.CompactificationOf.homMap_comp_toBase g).symm ≪≫
+    @twistedInverseImageCompIso j.space k.space Y.left (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
       (isQuasicoherent_homology_derivedPushforward_of_qcqs k.toBase)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        (CompactificationOf.Hom.map g ≫ k.toBase))
+        (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ k.toBase))
       (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-        (CompactificationOf.Hom.map g))
+        (AlgebraicGeometry.CompactificationOf.Hom.map g))
       (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward k.toBase)
       (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-        (CompactificationOf.Hom.map g ≫ k.toBase))
+        (AlgebraicGeometry.CompactificationOf.Hom.map g ≫ k.toBase))
 
 /-! ### The base change map of the cartesian square -/
 
@@ -200,7 +200,7 @@ def refinementTwistedCompIso :
 interior-preserving morphism of compactifications.**  Its invertibility, which is the assertion
 of Tag 0A9K (the instance `Stacks.Duality.isIso_refinementXi`), is what makes the base change
 map of [Stacks, Tag 0AA6] exist. -/
-abbrev refinementXi (hg : CompactificationOf.PreservesInterior g) :
+abbrev refinementXi (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g) :
     twistedInverseImage (𝟙 X.left)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)) ⋙
         quasiCoherentDerivedPushforward j.immersion
@@ -208,40 +208,40 @@ abbrev refinementXi (hg : CompactificationOf.PreservesInterior g) :
       quasiCoherentDerivedPushforward k.immersion
           (isQuasicoherent_homology_derivedPushforward_of_qcqs k.immersion) ⋙
         refinementTwisted f g :=
-  letI := CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   @twistedInverseImagePushforwardBaseChange X.left j.space X.left k.space
-    j.immersion (𝟙 X.left) (CompactificationOf.Hom.map g) k.immersion
+    j.immersion (𝟙 X.left) (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.immersion)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs k.immersion)
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id X.left
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
-    (CompactificationOf.isPullback_of_preservesInterior g hg).flip
+    (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior g hg).flip
 
 /-- **The base change map `c̄ ∘ j₁^* ⟶ j₂^* ∘ (𝟙_X)^×` of [Stacks, Tag 0AA6]** for the cartesian
 square of an interior-preserving morphism of compactifications.  Its invertibility is
 [Stacks, Tag 0A9P]. -/
-abbrev refinementBaseChange (hg : CompactificationOf.PreservesInterior g)
+abbrev refinementBaseChange (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g)
     [IsIso (refinementXi f g hg)] :
     refinementTwisted f g ⋙ compactificationRestrict f j ⟶
       compactificationRestrict f k ⋙
         twistedInverseImage (𝟙 X.left)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)) :=
-  letI := CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   @twistedInverseImageBaseChangeMap X.left j.space X.left k.space
-    j.immersion (𝟙 X.left) (CompactificationOf.Hom.map g) k.immersion
+    j.immersion (𝟙 X.left) (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.immersion)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs k.immersion)
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id X.left
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
-    (CompactificationOf.isPullback_of_preservesInterior g hg).flip
+    (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior g hg).flip
     (inferInstanceAs (IsIso (refinementXi f g hg)))
 
 /-- **The base change map of [Stacks, Tag 0AA6] read on the bounded-below part**, that is,
@@ -251,7 +251,7 @@ transformation of functors `D⁺_QCoh(𝒪_{X̄₂}) ⥤ D⁺_QCoh(𝒪_X)`, and
 `D⁺_QCoh(𝒪_Y)` into `D⁺_QCoh(𝒪_{X̄₂})` by [Stacks, Tag 0A9I].  This, and not invertibility on
 the whole of `D_QCoh(𝒪_{X̄₂})` — which is [Stacks, Tag 0A9N] part (2) — is the instance argument
 of `Stacks.Duality.refinementIso`. -/
-abbrev refinementBaseChangePlus (hg : CompactificationOf.PreservesInterior g)
+abbrev refinementBaseChangePlus (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g)
     [IsIso (refinementXi f g hg)] :
     compactificationTwistedPlus f k ⋙ refinementTwisted f g ⋙ compactificationRestrict f j ⟶
       compactificationTwistedPlus f k ⋙ compactificationRestrict f k ⋙
@@ -270,14 +270,14 @@ inverse image of `𝟙_X` with the identity functor.
 The two instance arguments are [Stacks, Tag 0A9K] and [Stacks, Tag 0A9P], the latter in the
 bounded-below form `Stacks.Duality.refinementBaseChangePlus` that the tag actually asserts; see
 the module documentation. -/
-def refinementIso (hg : CompactificationOf.PreservesInterior g) [IsIso (refinementXi f g hg)]
+def refinementIso (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g) [IsIso (refinementXi f g hg)]
     [IsIso (refinementBaseChangePlus f g hg)] :
     compactificationUpperShriek f j ≅ compactificationUpperShriek f k :=
   isoWhiskerRight
       (isoWhiskerLeft (ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Y.left))
         (refinementTwistedCompIso f g))
       (compactificationRestrict f j) ≪≫
-    associator (compactificationTwistedPlus f k) (refinementTwisted f g)
+    Functor.associator (compactificationTwistedPlus f k) (refinementTwisted f g)
       (compactificationRestrict f j) ≪≫
     asIso (refinementBaseChangePlus f g hg) ≪≫
     isoWhiskerLeft (compactificationTwistedPlus f k)

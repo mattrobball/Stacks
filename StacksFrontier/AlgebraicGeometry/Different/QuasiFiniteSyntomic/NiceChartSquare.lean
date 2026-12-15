@@ -31,31 +31,33 @@ square.
 * [Stacks Project, Tag 0FLA](https://stacks.math.columbia.edu/tag/0FLA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction `f.resLE U V e : V ⟶ U` of a morphism `f : Y ⟶ X` to opens with
 `V ≤ f⁻¹ U`, together with the inclusion of `V`, maps `V` by an open immersion into the fibre
 product `Y ×_X U`. -/
-theorem Scheme.Hom.isOpenImmersion_lift_resLE {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem Scheme.Hom.isOpenImmersion_lift_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {U : X.Opens} {V : Y.Opens} (e : V ≤ f ⁻¹ᵁ U) :
-    IsOpenImmersion (pullback.lift V.ι (f.resLE U V e) (Scheme.Hom.resLE_comp_ι f e).symm) := by
-  have : IsOpenImmersion
-      (pullback.lift V.ι (f.resLE U V e) (Scheme.Hom.resLE_comp_ι f e).symm ≫
+    AlgebraicGeometry.IsOpenImmersion (pullback.lift V.ι (f.resLE U V e) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e).symm) := by
+  have : AlgebraicGeometry.IsOpenImmersion
+      (pullback.lift V.ι (f.resLE U V e) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e).symm ≫
         pullback.fst f U.ι) := by
     rw [pullback.lift_fst]
     infer_instance
-  exact IsOpenImmersion.of_comp _ (pullback.fst f U.ι)
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (pullback.fst f U.ι)
 
 /-- A point `x` of an affine open `V` lies in `D(r)` when `r` is not in its prime ideal. -/
-private theorem IsAffineOpen.mem_basicOpen_of_notMem_primeIdealOf {X : Scheme.{u}}
-    {V : X.Opens} (hV : IsAffineOpen V) (x : V) {r : Γ(X, V)}
+private theorem IsAffineOpen.mem_basicOpen_of_notMem_primeIdealOf {X : AlgebraicGeometry.Scheme.{u}}
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (x : V) {r : Γ(X, V)}
     (hr : r ∉ (hV.primeIdealOf x).asIdeal) :
     x.val ∈ X.basicOpen r := by
   have h1 : hV.primeIdealOf x ∈ hV.fromSpec ⁻¹ᵁ X.basicOpen r := by
@@ -65,7 +67,7 @@ private theorem IsAffineOpen.mem_basicOpen_of_notMem_primeIdealOf {X : Scheme.{u
   rwa [hV.fromSpec_primeIdealOf x] at h2
 
 /-- For a pullback square, the induced map into the chosen pullback is an isomorphism. -/
-private theorem _root_.CategoryTheory.IsPullback.isIso_lift {C : Type*} [Category C]
+private theorem _root_.Stacks.CategoryTheory.IsPullback.isIso_lift {C : Type*} [Category C]
     {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g]
     (hP : IsPullback fst snd f g) : IsIso (pullback.lift fst snd hP.w) := by
   have : pullback.lift fst snd hP.w = hP.isoPullback.hom := by
@@ -80,40 +82,40 @@ private theorem _root_.CategoryTheory.IsPullback.isIso_lift {C : Type*} [Categor
 /-- For affine opens `V ≤ f⁻¹ U` and a cocartesian square of rings `R → Γ(X, U)`, `R → L`,
 `Γ(X, U) → Γ(Y, V) ← L` whose map `Γ(X, U) → Γ(Y, V)` is `f.appLE`, the square of spectra formed by
 `f.resLE U V e` is cartesian. -/
-private theorem Scheme.Hom.isPullback_resLE_of_isPushout {X Y : Scheme.{u}} (f : Y ⟶ X)
-    {U : X.Opens} {V : Y.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
+private theorem Scheme.Hom.isPullback_resLE_of_isPushout {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    {U : X.Opens} {V : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
     {R L : Type u} [CommRing R] [CommRing L] [Algebra R Γ(X, U)] [Algebra R L]
     [Algebra Γ(X, U) Γ(Y, V)] [Algebra L Γ(Y, V)] [Algebra R Γ(Y, V)]
     [IsScalarTower R Γ(X, U) Γ(Y, V)]
     [IsScalarTower R L Γ(Y, V)] [Algebra.IsPushout R Γ(X, U) L Γ(Y, V)]
     (happ : f.appLE U V e = CommRingCat.ofHom (algebraMap Γ(X, U) Γ(Y, V))) :
-    IsPullback (hV.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L Γ(Y, V))))
-      (f.resLE U V e) (Spec.map (CommRingCat.ofHom (algebraMap R L)))
-      (hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U)))) := by
-  refine (isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_of_isPushout
+    IsPullback (hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Γ(Y, V))))
+      (f.resLE U V e) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)))
+      (hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U)))) := by
+  refine (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_of_isPushout
     R Γ(X, U) L Γ(Y, V))).flip.of_iso hV.isoSpec.symm (Iso.refl _) hU.isoSpec.symm (Iso.refl _)
     ?_ ?_ ?_ ?_
   · simp
   · rw [Iso.symm_hom, Iso.symm_hom, Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq, ← happ]
-    exact Scheme.Opens.toSpecΓ_SpecMap_appLE f U _ e
+    exact AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE f U _ e
   · simp
   · simp
 
 /-- Given affine opens `V ≤ f⁻¹ U` and a cocartesian square of rings `R → Γ(X, U)`, `R → B`,
 `Γ(X, U) → Γ(Y, V) ← B` whose map `Γ(X, U) → Γ(Y, V)` is `f.appLE`, for `h ∈ B` with image `h̄`
 the square of spectra formed by `f.resLE` on `D(h̄)` and `Spec B[1/h] ⟶ Spec R` is cartesian. -/
-private theorem Scheme.Hom.exists_isPullback_resLE_basicOpen {X Y : Scheme.{u}} (f : Y ⟶ X)
-    {U : X.Opens} {V : Y.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+private theorem Scheme.Hom.exists_isPullback_resLE_basicOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    {U : X.Opens} {V : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     {R B : Type u} [CommRing R] [CommRing B] [Algebra R B] [Algebra R Γ(X, U)]
     [Algebra Γ(X, U) Γ(Y, V)] [Algebra B Γ(Y, V)] [Algebra R Γ(Y, V)]
     [IsScalarTower R Γ(X, U) Γ(Y, V)] [IsScalarTower R B Γ(Y, V)]
     [Algebra.IsPushout R B Γ(X, U) Γ(Y, V)]
     (hf : f.appLE U V hVU = CommRingCat.ofHom (algebraMap Γ(X, U) Γ(Y, V))) (h : B)
     (e : Y.basicOpen (algebraMap B Γ(Y, V) h) ≤ f ⁻¹ᵁ U) :
-    ∃ b : (Y.basicOpen (algebraMap B Γ(Y, V) h)).toScheme ⟶ Spec (.of (Localization.Away h)),
-      IsPullback b (f.resLE U _ e) (Spec.map (CommRingCat.ofHom
+    ∃ b : (Y.basicOpen (algebraMap B Γ(Y, V) h)).toScheme ⟶ AlgebraicGeometry.Spec (.of (Localization.Away h)),
+      IsPullback b (f.resLE U _ e) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (Localization.Away h))))
-        (hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U)))) := by
+        (hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U)))) := by
   let hb : Γ(Y, V) := algebraMap B Γ(Y, V) h
   -- the cocartesian square of the localizations at `h` and `h̄`
   have hloc : IsLocalization.Away hb Γ(Y, Y.basicOpen hb) := hV.isLocalization_basicOpen hb
@@ -151,7 +153,7 @@ private theorem Scheme.Hom.exists_isPullback_resLE_basicOpen {X Y : Scheme.{u}} 
   have : Algebra.IsPushout R Γ(X, U) (Localization.Away h) Γ(Y, Y.basicOpen hb) :=
     ((Algebra.IsPushout.comp_iff R B Γ(X, U) (T := Localization.Away h) (S' := Γ(Y, V))
       (T' := Γ(Y, Y.basicOpen hb))).mpr hpo).symm
-  refine ⟨_, f.isPullback_resLE_of_isPushout hU (hV.basicOpen hb) e ?_⟩
+  refine ⟨_, (isPullback_resLE_of_isPushout f hU (hV.basicOpen hb) e) ?_⟩
   rw [← f.appLE_map hVU (homOfLE (Y.basicOpen_le hb)).op, hf]
   rfl
 
@@ -162,19 +164,19 @@ such that `B₀[1/h]` is a domain, quasi-finite and syntomic over `A₀`, in whi
 determinant of `P₀` is nonzero, and morphisms `a : U ⟶ Spec A₀` and `b : V ⟶ Spec B₀[1/h]`
 for which the square formed by `f.resLE`, `a`, `b` and `Spec B₀[1/h] ⟶ Spec A₀` is cartesian:
 `V ≅ U ×_{Spec A₀} Spec B₀[1/h]`. -/
-theorem exists_niceChartSquare {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [LocallyQuasiFinite f] (hf : Syntomic f) (y : Y) :
+theorem exists_niceChartSquare {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (hf : Syntomic f) (y : Y) :
     ∃ (U : X.affineOpens) (V : Y.affineOpens) (e : V.val ≤ f ⁻¹ᵁ U.val) (σ B₀ : Type u)
       (_ : CommRing B₀) (_ : Algebra (MvPolynomial σ ℤ) B₀) (n : ℕ)
       (P₀ : Algebra.Presentation (MvPolynomial σ ℤ) B₀ (Fin n) (Fin n)) (h : B₀)
-      (a : U.val.toScheme ⟶ Spec (.of (MvPolynomial σ ℤ)))
-      (b : V.val.toScheme ⟶ Spec (.of (Localization.Away h)))
-      (w : b ≫ Spec.map (CommRingCat.ofHom
+      (a : U.val.toScheme ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial σ ℤ)))
+      (b : V.val.toScheme ⟶ AlgebraicGeometry.Spec (.of (Localization.Away h)))
+      (w : b ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (MvPolynomial σ ℤ) (Localization.Away h))) =
         f.resLE U.val V.val e ≫ a),
-      y ∈ V.val ∧ IsOpenImmersion (pullback.lift b (f.resLE U.val V.val e) w) ∧
+      y ∈ V.val ∧ AlgebraicGeometry.IsOpenImmersion (pullback.lift b (f.resLE U.val V.val e) w) ∧
       IsDomain (Localization.Away h) ∧
-      algebraMap B₀ (Localization.Away h) P₀.relationJacobiMatrix.det ≠ 0 ∧
+      algebraMap B₀ (Localization.Away h) (Stacks.Algebra.Presentation.relationJacobiMatrix P₀).det ≠ 0 ∧
       Algebra.QuasiFinite (MvPolynomial σ ℤ) (Localization.Away h) ∧
       Algebra.Syntomic (MvPolynomial σ ℤ) (Localization.Away h) := by
   -- a square presentation `Γ(Y, V₁) = Γ(X, U)[x_1, …, x_n]/(g_1, …, g_n)` with `n > 0`
@@ -183,7 +185,7 @@ theorem exists_niceChartSquare {X Y : Scheme.{u}} (f : Y ⟶ X)
       (hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_syntomic ‹_› hf) y
   let _ : Algebra Γ(X, U.val) Γ(Y, V₁.val) := (f.appLE U.val V₁.val hVU).hom.toAlgebra
   have : Algebra.QuasiFinite Γ(X, U.val) Γ(Y, V₁.val) :=
-    (HasRingHomProperty.iff_appLE (P := @LocallyQuasiFinite) (Q := RingHom.QuasiFinite)).mp
+    (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite) (Q := RingHom.QuasiFinite)).mp
       ‹_› U V₁ hVU
   -- the nice universal chart at the point of `Spec Γ(Y, V₁)` corresponding to `y`
   obtain ⟨σ, B₀, _, _, P₀, φ, hφ, h, hdom, hjac, hqf, hsyn, hq⟩ :=
@@ -193,7 +195,7 @@ theorem exists_niceChartSquare {X Y : Scheme.{u}} (f : Y ⟶ X)
   let _ : Algebra (MvPolynomial σ ℤ) Γ(Y, V₁.val) :=
     ((algebraMap Γ(X, U.val) Γ(Y, V₁.val)).comp φ).toAlgebra
   have : IsScalarTower (MvPolynomial σ ℤ) Γ(X, U.val) Γ(Y, V₁.val) := .of_algebraMap_eq fun _ ↦ rfl
-  let E := P₀.tensorEquivOfRelation P hφ
+  let E := (Stacks.Algebra.Presentation.tensorEquivOfRelation P₀ P hφ)
   let _ : Algebra B₀ Γ(Y, V₁.val) := (E.toRingHom.comp (Algebra.TensorProduct.includeRight
     (R := MvPolynomial σ ℤ) (A := Γ(X, U.val)) (B := B₀)).toRingHom).toAlgebra
   have : IsScalarTower (MvPolynomial σ ℤ) B₀ Γ(Y, V₁.val) := .of_algebraMap_eq fun x ↦ by
@@ -207,17 +209,18 @@ theorem exists_niceChartSquare {X Y : Scheme.{u}} (f : Y ⟶ X)
       Algebra.IsPushout (MvPolynomial σ ℤ) Γ(X, U.val) B₀ Γ(Y, V₁.val)).symm
   -- the basic open `V = D(h̄)`
   let hb : Γ(Y, V₁.val) := algebraMap B₀ Γ(Y, V₁.val) h
-  have hyV : y ∈ Y.basicOpen hb := V₁.property.mem_basicOpen_of_notMem_primeIdealOf ⟨y, hyV₁⟩ hq
+  have hyV : y ∈ Y.basicOpen hb := (AlgebraicGeometry.IsAffineOpen.mem_basicOpen_of_notMem_primeIdealOf V₁.property ⟨y, hyV₁⟩ hq)
   have e : Y.basicOpen hb ≤ f ⁻¹ᵁ U.val := (Y.basicOpen_le hb).trans hVU
   obtain ⟨b,
-      hP⟩ := f.exists_isPullback_resLE_basicOpen (R := MvPolynomial σ ℤ) U.property V₁.property hVU
+      hP⟩ := (AlgebraicGeometry.Scheme.Hom.exists_isPullback_resLE_basicOpen f (R := MvPolynomial σ ℤ) U.property V₁.property hVU)
     (by exact rfl) h e
   refine ⟨U, ⟨Y.basicOpen hb, V₁.property.basicOpen hb⟩, e, σ, B₀, inferInstance,
       inferInstance, n, P₀,
     h, _, b, hP.w, hyV, ?_, hdom, hjac, hqf, hsyn⟩
-  have := hP.isIso_lift
+  have := (CategoryTheory.IsPullback.isIso_lift hP)
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

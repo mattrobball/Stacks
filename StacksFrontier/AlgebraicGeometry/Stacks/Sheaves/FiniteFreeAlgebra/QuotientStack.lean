@@ -113,42 +113,44 @@ changes.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {d : ℕ} [NeZero d] {laws : ConjugationPreservesAlgebraLaws.{u} d}
 
 /-- The action-groupoid presheaf `T ↦ (X(T), G(T) × X(T))` of **Stacks 05YP**, read on the big
 fppf site over `S` by restriction along `AlgebraicGeometry.BigFppfOver.forget`. The groupoids are
 unchanged: over a scheme `T` over `S` the objects are still the points `T ⟶ X` and the arrows
 still the unit-fixing matrices carrying one to another. -/
-noncomputable abbrev actionGroupoidOver (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable abbrev actionGroupoidOver (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) : (BigFppfOver B S hS)ᵒᵖ ⥤ Grpd.{u, u} :=
   (BigFppfOver.forget B S hS).op ⋙ P.toFunctor
 
 /-- The pointwise groupoid fibration presenting `[X/G]`, with its morphisms lifted to the
 universe needed by stackification. Its base remains the big fppf site over `S`. -/
-noncomputable abbrev freeAlgebraQuotientPrestack (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable abbrev freeAlgebraQuotientPrestack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) : BasedCategory (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor
-    ((ULiftHom.down : ULiftHom.{u + 1} (presheafOfGroupoids (actionGroupoidOver S hS P)).obj ⥤
-      (presheafOfGroupoids (actionGroupoidOver S hS P)).obj) ⋙
-      (presheafOfGroupoids (actionGroupoidOver S hS P)).p)
+    ((ULiftHom.down : ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (actionGroupoidOver S hS P)).obj ⥤
+      (CategoryTheory.presheafOfGroupoids (actionGroupoidOver S hS P)).obj) ⋙
+      (CategoryTheory.presheafOfGroupoids (actionGroupoidOver S hS P)).p)
 
 /-- The presentation of `[X/G]` is fibred in groupoids. -/
-theorem isFiberedInGroupoids_freeAlgebraQuotientPrestack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isFiberedInGroupoids_freeAlgebraQuotientPrestack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
-    (freeAlgebraQuotientPrestack S hS P).p.IsFiberedInGroupoids :=
-  Stack.isFiberedInGroupoids_uliftHom _ (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (freeAlgebraQuotientPrestack S hS P).p) :=
+  Stack.isFiberedInGroupoids_uliftHom _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
 
 /-- The presentation of `[X/G]` is a fibred category. -/
-instance isFibered_freeAlgebraQuotientPrestack (S : Scheme.{u}) (hS : B.Contains S)
+instance isFibered_freeAlgebraQuotientPrestack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
     (freeAlgebraQuotientPrestack S hS P).p.IsFibered :=
   (isFiberedInGroupoids_freeAlgebraQuotientPrestack S hS P).isFibered
@@ -162,64 +164,64 @@ This is the object the source's proof of Stacks 05YQ names when it says that `[X
 stackification of the presheaf in groupoids `(X(T), G(T) × X(T), s, t, c)`", and the
 stackification is the same three-stage construction of Stacks 02ZN that
 `AlgebraicGeometry.Stack.quotientStack`, part (1) of Stacks 044Q, uses. -/
-noncomputable def freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def freeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) : BasedCategory (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor
-    ((freeAlgebraQuotientPrestack S hS P).p.stageThreeProj (BigFppfOver.topology B S hS))
+    ((CategoryTheory.Functor.stageThreeProj (freeAlgebraQuotientPrestack S hS P).p (BigFppfOver.topology B S hS)))
 
 /-- `[X/G]` is a fibred category. -/
-instance isFibered_freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+instance isFibered_freeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
     (freeAlgebraQuotientStack S hS P).p.IsFibered :=
-  Functor.isFibered_stageThreeProj _ _
+  CategoryTheory.Functor.isFibered_stageThreeProj _ _
 
 /-- The canonical 1-morphism from the presentation of `[X/G]` to `[X/G]`. -/
-noncomputable def toFreeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def toFreeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
     (freeAlgebraQuotientPrestack S hS P).obj ⥤ (freeAlgebraQuotientStack S hS P).obj :=
-  (freeAlgebraQuotientPrestack S hS P).p.toStageThree (BigFppfOver.topology B S hS)
+  (CategoryTheory.Functor.toStageThree (freeAlgebraQuotientPrestack S hS P).p (BigFppfOver.topology B S hS))
 
 /-- The canonical map to `[X/G]` is a 1-morphism over the big fppf site over `S`. -/
-theorem isFibredOneMorphism_toFreeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isFibredOneMorphism_toFreeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
-    (freeAlgebraQuotientPrestack S hS P).p.IsFibredOneMorphism
-      (freeAlgebraQuotientStack S hS P).p (toFreeAlgebraQuotientStack S hS P) :=
-  Functor.isFibredOneMorphism_toStageThree _ _
+    (CategoryTheory.Functor.IsFibredOneMorphism (freeAlgebraQuotientPrestack S hS P).p
+      (freeAlgebraQuotientStack S hS P).p (toFreeAlgebraQuotientStack S hS P)) :=
+  CategoryTheory.Functor.isFibredOneMorphism_toStageThree _ _
 
 /-- **`[X/G]` satisfies descent for the fppf topology over `S`.** -/
-theorem isStack_freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isStack_freeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
-    (freeAlgebraQuotientStack S hS P).p.IsStack (BigFppfOver.topology B S hS) :=
-  Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
+    (CategoryTheory.Functor.IsStack (freeAlgebraQuotientStack S hS P).p (BigFppfOver.topology B S hS)) :=
+  CategoryTheory.Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
 
 /-- `[X/G]` sheafifies the morphism presheaves of its presentation: clause (1) of Stacks 02ZN
 for this witness. -/
-theorem isLocallyBijective_toFreeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isLocallyBijective_toFreeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws)
     (U : BigFppfOver B S hS) (x y : (freeAlgebraQuotientPrestack S hS P).p.Fiber U) :
     Presheaf.IsLocallyInjective ((BigFppfOver.topology B S hS).over U)
         ((isFibredOneMorphism_toFreeAlgebraQuotientStack S hS P).morPresheafMap x y) ∧
       Presheaf.IsLocallySurjective ((BigFppfOver.topology B S hS).over U)
         ((isFibredOneMorphism_toFreeAlgebraQuotientStack S hS P).morPresheafMap x y) :=
-  Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ U x y
+  CategoryTheory.Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ U x y
 
 /-- Every object of `[X/G]` over `T` is, locally on `T` for the fppf topology, the image of a
 `T`-point of `X`: clause (2) of Stacks 02ZN for this witness. -/
-theorem essImage_toFreeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem essImage_toFreeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws)
     (U : BigFppfOver B S hS) (x : (freeAlgebraQuotientStack S hS P).p.Fiber U) :
     ∃ R ∈ BigFppfOver.topology B S hS U,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_toFreeAlgebraQuotientStack S hS P).comp_eq V).essImage
-          (Functor.pullbackFiber (freeAlgebraQuotientStack S hS P).p x f) :=
-  Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ U x
+          (CategoryTheory.Functor.pullbackFiber (freeAlgebraQuotientStack S hS P).p x f) :=
+  CategoryTheory.Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ U x
 
 /-- **`[X/G]` is fibred in groupoids.** -/
-theorem isFiberedInGroupoids_freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isFiberedInGroupoids_freeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
-    (freeAlgebraQuotientStack S hS P).p.IsFiberedInGroupoids :=
-  Functor.Stackification.isFiberedInGroupoids_of_isStackification
+    (CategoryTheory.Functor.IsFiberedInGroupoids (freeAlgebraQuotientStack S hS P).p) :=
+  CategoryTheory.Functor.Stackification.isFiberedInGroupoids_of_isStackification
     (isFiberedInGroupoids_freeAlgebraQuotientPrestack S hS P)
     (isStack_freeAlgebraQuotientStack S hS P)
     (isFibredOneMorphism_toFreeAlgebraQuotientStack S hS P)
@@ -229,9 +231,9 @@ theorem isFiberedInGroupoids_freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.C
 /-- **`[X/G]` is a stack in groupoids over the big fppf site over `S`**, in the sense of Stacks
 02ZI: the structure functor really is the morphism `[X/G] ⟶ (Sch/S)_{fppf}` that Section 97.13
 names. -/
-theorem isStackInGroupoids_freeAlgebraQuotientStack (S : Scheme.{u}) (hS : B.Contains S)
+theorem isStackInGroupoids_freeAlgebraQuotientStack (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : ActionGroupoidPresheaf B d laws) :
-    Functor.IsStackInGroupoids (freeAlgebraQuotientStack S hS P).p
+    CategoryTheory.Functor.IsStackInGroupoids (freeAlgebraQuotientStack S hS P).p
       (BigFppfOver.topology B S hS) :=
   (isStack_freeAlgebraQuotientStack S hS P).isStackInGroupoids
     (isFiberedInGroupoids_freeAlgebraQuotientStack S hS P)
@@ -246,7 +248,7 @@ first of the two reductions the source's proof of Stacks 05YQ makes: that proof 
 stackification of `FA_d` too. The remaining conjuncts are the ones Stacks 05YP carries, read over
 `S`: the isomorphism is the representing identification of Stacks 05YM on objects, and inverse
 matrices on arrows, which is what the forward-algebra-map convention of Stacks 05YN forces. -/
-theorem exists_presheafOver_iso_actionGroupoidOver (S : Scheme.{u}) (hS : B.Contains S)
+theorem exists_presheafOver_iso_actionGroupoidOver (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Presheaf B d) :
     ∃ (laws : ConjugationPreservesAlgebraLaws.{u} d)
       (P : ActionGroupoidPresheaf B d laws)
@@ -266,3 +268,4 @@ theorem exists_presheafOver_iso_actionGroupoidOver (S : Scheme.{u}) (hS : B.Cont
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

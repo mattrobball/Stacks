@@ -35,13 +35,15 @@ Mathlib's site. Both comparisons are equivalences or fully faithful, so no infor
 `ρ` is lost.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
@@ -59,7 +61,7 @@ public def representationSheaf :
     (@SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ) _
       (Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize.{u, u, r, max (u + 1) r} Λ)).functor
 
-variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+variable {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
 
 /-- **The restriction of `ℱ_ρ` to the base change `X_K = X ×_k K`.** It is the inverse image of
 `AlgebraicGeometry.representationSheaf` along the projection `X_K ⟶ X`, for sheaves of
@@ -76,3 +78,4 @@ public def geometricRepresentationSheaf :
 end AlgebraicGeometry
 
 end
+end Stacks

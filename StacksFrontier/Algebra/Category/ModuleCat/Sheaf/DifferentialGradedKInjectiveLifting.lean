@@ -118,11 +118,13 @@ graded modules is available only at a module universe containing the universes o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -655,3 +657,4 @@ theorem exists_acyclic_monomorphisms_isKInjective_gradedInjective_iff
 end Detection
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

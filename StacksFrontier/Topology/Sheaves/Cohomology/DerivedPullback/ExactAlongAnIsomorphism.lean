@@ -26,7 +26,7 @@ functor is the derived pullback `Le.hom^*`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedPullbackAlongIso
 

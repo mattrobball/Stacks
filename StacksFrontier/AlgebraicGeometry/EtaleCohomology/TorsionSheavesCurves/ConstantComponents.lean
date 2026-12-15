@@ -86,8 +86,8 @@ theorem IsConstructibleSmallEtaleSheaf.etaleRestriction_of_isClosed {X U : Schem
     ((etaleAbelianInverseImageRestrictionIso.{u, u + 1} ι).app F) hB⟩
 
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
-theorem isNoetherian_opens {Y : Scheme.{u}} [IsNoetherian Y] (V : Y.Opens) :
-    IsNoetherian (V : Scheme.{u}) :=
+theorem isNoetherian_opens {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (V : Y.Opens) :
+    AlgebraicGeometry.IsNoetherian (V : Scheme.{u}) :=
   have : CompactSpace (V : Scheme.{u}) :=
     isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact (V : Set Y))
   { }
@@ -121,7 +121,7 @@ theorem ncard_irreducibleComponents_inter_lt {α : Type*} [TopologicalSpace α]
   have hsub : {Z | Z ∈ irreducibleComponents α ∧ (Z ∩ W).Nonempty} ⊆
       {Z | Z ∈ irreducibleComponents α ∧ (Z ∩ V).Nonempty} :=
     fun Z hZ => ⟨hZ.1, hZ.2.mono (Set.inter_subset_inter_right _ hW)⟩
-  refine Set.ncard_lt_ncard ((Set.ssubset_iff_of_subset hsub).mpr ⟨irreducibleComponent x,
+  refine Set.ncard_lt_ncard ((Set.ssubset_iff_of_subset hsub).mpr ⟨_root_.irreducibleComponent x,
     ⟨irreducibleComponent_mem_irreducibleComponents x, x, mem_irreducibleComponent, hW' hx⟩,
     fun hZ => ?_⟩) (hfin.subset fun Z hZ => hZ.1)
   obtain ⟨y, -, hyW⟩ := (isIrreducible_irreducibleComponent (x := x)).isPreirreducible _ _
@@ -136,7 +136,7 @@ variable {k : Type u} [Field k]
 open immersions with complementary images, and `F` constructible and killed by a prime `ℓ`. If
 the eight assertions hold for `F|_U` over `U` and for `F|_V` over `V`, they hold for `F` over
 `X`. -/
-theorem of_isClopen {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsNoetherian X]
+theorem of_isClopen {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsNoetherian X]
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] {ℓ : ℕ} (hℓ : ℓ.Prime)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hF : IsConstructibleSmallEtaleSheaf F)
     (hℓF : ℓ • 𝟙 F = 0) {U V : Scheme.{u}} (ιU : U ⟶ X) (ιV : V ⟶ X) [IsOpenImmersion ιU]
@@ -169,9 +169,9 @@ theorem of_isClopen {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsNoetherian X]
 /-- **The constant sheaf over a clopen decomposition.** If the eight assertions hold for `Z/ℓ`
 over `U` and over `V`, for open immersions `U ⟶ X` and `V ⟶ X` with complementary images, then
 they hold for `Z/ℓ` over `X`. -/
-theorem constantZModAb_of_isClopen {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsNoetherian X]
+theorem constantZModAb_of_isClopen {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsNoetherian X]
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] {ℓ : ℕ} (hℓ : ℓ.Prime)
-    {U V : Scheme.{u}} [IsNoetherian U] [IsNoetherian V] (ιU : U ⟶ X) (ιV : V ⟶ X)
+    {U V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian U] [AlgebraicGeometry.IsNoetherian V] (ιU : U ⟶ X) (ιV : V ⟶ X)
     [IsOpenImmersion ιU] [IsOpenImmersion ιV] (hUV : Set.range ιV.base = (Set.range ιU.base)ᶜ)
     [HasExt.{u + 1} (Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf V.smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -189,7 +189,7 @@ eight assertions hold for `Z/ℓ` over every connected open, they hold for `Z/�
 open. A disconnected open splits into two disjoint opens, each meeting fewer irreducible
 components of `Y`, and `constantZModAb_of_isClopen` glues. -/
 theorem constantZModAb_opens_of_isConnected {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of k))
-    [IsNoetherian Y] {ℓ : ℕ} (hℓ : ℓ.Prime)
+    [AlgebraicGeometry.IsNoetherian Y] {ℓ : ℕ} (hℓ : ℓ.Prime)
     (hconn : ∀ V : Y.Opens, _root_.IsConnected (V : Set Y) →
       TorsionCurveAssertions (V.ι ≫ pY) (StrongTorsionCurveAssertions.constantZModAb V ℓ))
     (V : Y.Opens) :
@@ -284,35 +284,35 @@ scheme, hence integral; one of dimension zero is finite over `k`
 (`TorsionCurveAssertions.of_isFinite`), one of dimension one is a curve, regular by Tag 0BX2 and
 so smooth over the perfect field `k`. -/
 theorem constantZModAb_of_smoothCurve {ℓ : ℕ} (hℓ : ℓ.Prime)
-    (hsm : ∀ (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [IsCurve k pC] [Smooth pC],
+    (hsm : ∀ (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC] [Smooth pC],
       TorsionCurveAssertions pC (StrongTorsionCurveAssertions.constantZModAb C ℓ))
     {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of k)) [IsSeparated pY] [LocallyOfFiniteType pY]
     [QuasiCompact pY] [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
-    (hdim : topologicalKrullDim Y ≤ 1) (hN : IsNormal Y) :
+    (hdim : topologicalKrullDim Y ≤ 1) (hN : AlgebraicGeometry.IsNormal Y) :
     TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Y ℓ) := by
-  have : IsNoetherian Y := isNoetherian_of_finiteType pY
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_finiteType pY
   have hconn : ∀ V : Y.Opens, _root_.IsConnected (V : Set Y) →
       TorsionCurveAssertions (V.ι ≫ pY) (StrongTorsionCurveAssertions.constantZModAb V ℓ) := by
     intro V hV
     have := isNoetherian_opens V
     have : ConnectedSpace (V : Scheme.{u}) := isConnected_iff_connectedSpace.mp hV
     have : IrreducibleSpace (V : Scheme.{u}) :=
-      irreducibleSpace_of_isNormal_of_connectedSpace (V : Scheme.{u}) inferInstance
-    have : IsIntegral (V : Scheme.{u}) := isIntegral_of_irreducibleSpace_of_isReduced _
+      AlgebraicGeometry.irreducibleSpace_of_isNormal_of_connectedSpace (V : Scheme.{u}) inferInstance
+    have : AlgebraicGeometry.IsIntegral (V : Scheme.{u}) := isIntegral_of_irreducibleSpace_of_isReduced _
     have hdimV : topologicalKrullDim (V : Scheme.{u}) ≤ 1 :=
       (Topology.IsInducing.topologicalKrullDim_le
         V.ι.isOpenEmbedding.isEmbedding.isInducing).trans hdim
     have h0 : 0 ≤ topologicalKrullDim (V : Scheme.{u}) := by
       have : Nonempty (IrreducibleCloseds (V : Scheme.{u})) :=
-        ⟨irreducibleClosedsOfPoint (Classical.arbitrary _)⟩
+        ⟨AlgebraicGeometry.irreducibleClosedsOfPoint (Classical.arbitrary _)⟩
       exact Order.krullDim_nonneg
     by_cases hz : topologicalKrullDim (V : Scheme.{u}) = 0
-    · have : IsFinite (V.ι ≫ pY) := isFinite_of_finiteType_of_dimension_zero k _ hz
+    · have : IsFinite (V.ι ≫ pY) := AlgebraicGeometry.isFinite_of_finiteType_of_dimension_zero k _ hz
       exact of_isFinite _ _
     · have h1 := topologicalKrullDim_eq_one_of_ne_zero h0 hdimV hz
-      have : IsCurve k (V.ι ≫ pY) := { topologicalKrullDim_eq_one := h1 }
-      have : Smooth (V.ι ≫ pY) := smooth_of_isRegular_of_perfectField k _
-        (isRegular_of_isNormal_of_topologicalKrullDim_le_one _ hdimV)
+      have : AlgebraicGeometry.IsCurve k (V.ι ≫ pY) := { topologicalKrullDim_eq_one := h1 }
+      have : Smooth (V.ι ≫ pY) := AlgebraicGeometry.smooth_of_isRegular_of_perfectField k _
+        (AlgebraicGeometry.isRegular_of_isNormal_of_topologicalKrullDim_le_one _ hdimV)
       exact hsm _ _
   have htop := constantZModAb_opens_of_isConnected pY hℓ hconn ⊤
   have := isNoetherian_opens (⊤ : Y.Opens)

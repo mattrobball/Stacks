@@ -329,19 +329,19 @@ variable {d : ℕ} {a : A}
 /-- The chart map of the base change, as a homomorphism of `𝒜 0`-algebras. -/
 public def awayAlgMap (ha : a ∈ 𝒜 d) :
     Away 𝒜 a →ₐ[𝒜 0] Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) :=
-  { awayMap 𝒜 S a with
+  { ProjBaseChange.awayMap 𝒜 S a with
     commutes' := fun c => by
       have hc : (c : A) ∈ 𝒜 (0 • d) := by rw [zero_nsmul]; exact c.property
       rw [← awayMk_zero_eq_algebraMap 𝒜 ha c hc]
-      change awayMap 𝒜 S a (Away.mk 𝒜 ha 0 (c : A) hc) = _
-      rw [awayMap_mk 𝒜 S ha 0 (c : A) hc]
+      change ProjBaseChange.awayMap 𝒜 S a (Away.mk 𝒜 ha 0 (c : A) hc) = _
+      rw [ProjBaseChange.awayMap_mk 𝒜 S ha 0 (c : A) hc]
       exact awayMk_zero_eq_algebraMap (grading 𝒜 S) (tmul_one_mem 𝒜 S ha)
         (gradedZeroMap 𝒜 S c) _ }
 
 /-- The underlying map of `awayAlgMap` is `awayMap`. -/
 @[simp]
 public theorem awayAlgMap_apply (ha : a ∈ 𝒜 d) (z : Away 𝒜 a) :
-    awayAlgMap 𝒜 S ha z = awayMap 𝒜 S a z := rfl
+    awayAlgMap 𝒜 S ha z = ProjBaseChange.awayMap 𝒜 S a z := rfl
 
 /-- The chart comparison map `(S ⊗[R] 𝒜) 0 ⊗_{𝒜 0} Away 𝒜 a ⟶ Away (S ⊗[R] 𝒜) (1 ⊗ₜ a)`,
 `s ⊗ z ↦ s · awayMap z`, the `(S ⊗[R] 𝒜) 0`-algebra map extending
@@ -355,12 +355,12 @@ public def chartMap (ha : a ∈ 𝒜 d) :
 /-- The chart comparison map sends `s ⊗ z` to `s • awayMap z`. -/
 @[simp]
 public theorem chartMap_tmul (ha : a ∈ 𝒜 d) (s : grading 𝒜 S 0) (z : Away 𝒜 a) :
-    chartMap 𝒜 S ha (s ⊗ₜ[𝒜 0] z) = s • awayMap 𝒜 S a z := rfl
+    chartMap 𝒜 S ha (s ⊗ₜ[𝒜 0] z) = s • ProjBaseChange.awayMap 𝒜 S a z := rfl
 
 /-- The chart comparison map is surjective. -/
 public theorem chartMap_surjective (ha : a ∈ 𝒜 d) :
     Function.Surjective (chartMap 𝒜 S ha) := by
-  have hle : Submodule.span (grading 𝒜 S 0) (Set.range (awayMap 𝒜 S a)) ≤
+  have hle : Submodule.span (grading 𝒜 S 0) (Set.range (ProjBaseChange.awayMap 𝒜 S a)) ≤
       LinearMap.range (chartMap 𝒜 S ha).toLinearMap := by
     rw [Submodule.span_le]
     rintro _ ⟨z, rfl⟩
@@ -380,7 +380,7 @@ public theorem chartMap_lTensor_mkLin (ha : a ∈ 𝒜 d) (n : ℕ)
   | tmul s x =>
       have hx := one_tmul_mem_grading 𝒜 S (n • d) x
       rw [LinearMap.lTensor_tmul, chartMap_tmul, mkLin_apply,
-        awayMap_mk 𝒜 S ha n (x : A) ((mem_piece₀ 𝒜 (n • d) _).mp x.property)]
+        ProjBaseChange.awayMap_mk 𝒜 S ha n (x : A) ((mem_piece₀ 𝒜 (n • d) _).mp x.property)]
       exact (awayMk_smul_zero (grading 𝒜 S) (tmul_one_mem 𝒜 S ha) n s
         ((1 : S) ⊗ₜ[R] (x : A)) (num 𝒜 S (n • d) (s ⊗ₜ[𝒜 0] x)) hx hv rfl).symm
   | add w₁ w₂ h₁ h₂ =>
@@ -431,7 +431,7 @@ public def chartEquiv (ha : a ∈ 𝒜 d) :
 /-- The chart-level base-change isomorphism sends `s ⊗ z` to `s • awayMap z`. -/
 @[simp]
 public theorem chartEquiv_tmul (ha : a ∈ 𝒜 d) (s : grading 𝒜 S 0) (z : Away 𝒜 a) :
-    chartEquiv 𝒜 S ha (s ⊗ₜ[𝒜 0] z) = s • awayMap 𝒜 S a z := rfl
+    chartEquiv 𝒜 S ha (s ⊗ₜ[𝒜 0] z) = s • ProjBaseChange.awayMap 𝒜 S a z := rfl
 
 end Chart
 

@@ -34,7 +34,7 @@ side `det(1 - φ(C(d, g)) T) = det(1 - φ(g) T ^ d)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Matrix PowerSeries
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v v' w w'
 

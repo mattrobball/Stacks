@@ -76,9 +76,10 @@ this chapter is taken with respect to coproducts indexed by `Type u`, so the com
   out of a resolution.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -329,7 +330,7 @@ theorem exists_isCompactObject_and_isWeakGenerator_of_derivedEquivalence
     (E : derivedCategory' A ≌ derivedCategory' B) [E.functor.Additive]
     [E.functor.Linear R] [E.functor.CommShift ℤ] :
     ∃ P : derivedCategory' B,
-      IsCompactObject.{u} P ∧
+      CategoryTheory.IsCompactObject.{u} P ∧
       (∀ N : derivedCategory' B, (∀ (i : ℤ) (f : P ⟶ N⟦i⟧), f = 0) → IsZero N) ∧
       (∀ i : ℤ, i ≠ 0 → ∀ f : P ⟶ P⟦i⟧, f = 0) ∧
       Nonempty (A.A ≃ₐ[R] End P) ∧
@@ -337,16 +338,17 @@ theorem exists_isCompactObject_and_isWeakGenerator_of_derivedEquivalence
         ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)) ≅ P) := by
   refine ⟨E.functor.obj ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
     (regularModule A)), ?_, ?_, ?_, ?_, ⟨Iso.refl _⟩⟩
-  · exact (isCompactObject_iff_isCompactObject_obj E.functor _).1 inferInstance
-  · exact (ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
-      (isWeakTriangulatedGenerator_obj_of_equivalence E _
+  · exact (CategoryTheory.isCompactObject_iff_isCompactObject_obj E.functor _).1 inferInstance
+  · exact (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
+      (CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_obj_of_equivalence E _
         (isWeakTriangulatedGenerator_q_regularModule A))
   · intro i hi f
     exact (cohomologyEquivShiftHomFunctorObjRegularModule E i).symm.injective
       (@Subsingleton.elim _ (A.subsingleton_cohomology hA hi) _ _)
   · exact ⟨(regularEndAlgEquiv A hA).trans
-      (E.fullyFaithfulFunctor.algEquivEndOfFullyFaithful (R := R) _)⟩
+      ((CategoryTheory.Functor.FullyFaithful.algEquivEndOfFullyFaithful E.fullyFaithfulFunctor (R := R) _))⟩
 
 end DifferentialGradedModule
 
 end
+end Stacks

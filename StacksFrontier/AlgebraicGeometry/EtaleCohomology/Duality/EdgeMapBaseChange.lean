@@ -47,7 +47,7 @@ variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* 
 /-- **The edge of a class under base change.** For `c : L₁ a ⟶ b` with adjoint
 `c♭ = η_a ≫ R₁ c`, the image `G c♭` followed by the mate of `α` is the adjoint of the moved
 class `α_a ≫ H c`. -/
-theorem map_homEquiv_comp_mateEquiv_app (α : TwoSquare G L₁ L₂ H) {a : A} {b : B}
+theorem _root_.Stacks.CategoryTheory.map_homEquiv_comp_mateEquiv_app (α : TwoSquare G L₁ L₂ H) {a : A} {b : B}
     (c : L₁.obj a ⟶ b) :
     G.map (adj₁.homEquiv a b c) ≫ (mateEquiv adj₁ adj₂ α).app b =
       adj₂.homEquiv (G.obj a) (H.obj b) (α.app a ≫ H.map c) := by
@@ -65,11 +65,11 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- **Morphisms out of a projective object in degree `0` are morphisms into `H⁰`**: for `A`
 projective and any `E` in `D(C)`, `H⁰` is a bijection `(A[0] ⟶ E) → (H⁰(A[0]) ⟶ H⁰(E))`. -/
-theorem bijective_homologyFunctor_map_singleFunctor_of_projective (A : C) [Projective A]
+theorem _root_.Stacks.DerivedCategory.bijective_homologyFunctor_map_singleFunctor_of_projective (A : C) [Projective A]
     (E : DerivedCategory C) :
     Function.Bijective
       (fun x : (singleFunctor C 0).obj A ⟶ E => (homologyFunctor C 0).map x) := by
-  refine bijective_homologyFunctor_map_singleFunctor A ⊤ (fun _ _ _ => trivial)
+  refine Stacks.DerivedCategory.bijective_homologyFunctor_map_singleFunctor A ⊤ (fun _ _ _ => trivial)
     (fun _ _ => trivial) (fun X _ hX f => ?_) E trivial
   obtain ⟨K, hK, ⟨e⟩⟩ := X.exists_iso_Q_obj_of_isLE (-1)
   have h0 := from_singleFunctor_obj_eq_zero_of_projective (P := A) (L := K) (i := 0)
@@ -83,7 +83,7 @@ end DerivedCategory
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (Ω : Type u) [Field Ω] [IsSepClosed Ω]
 

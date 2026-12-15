@@ -68,15 +68,17 @@ that half has to produce.
 * [Stacks Project, Tag 0845](https://stacks.math.columbia.edu/tag/0845)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The value on an étale chart of a global regular function on an algebraic space. -/
 noncomputable def unitSectionValue (X : AlgebraicSpaces B S hS)
@@ -100,7 +102,7 @@ noncomputable def vanishingSubfunctor (X : AlgebraicSpaces B S hS) {r : ℕ}
     Subfunctor X.obj :=
   sInf {Z | ∃ hZ : IsClosedSubspace B S hS Z,
     ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X ⟨Z, hZ⟩ (op U) ≤ vanishingIdealAt B S hS X f U}
 
 /-- `V(f₁, …, f_r)` is a closed subspace of `X`: it is an intersection of closed subspaces. -/
@@ -122,7 +124,7 @@ theorem vanishingSubfunctor_le (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) ≤ vanishingIdealAt B S hS X f U) :
     vanishingSubfunctor B S hS X f ≤ Z.val :=
   sInf_le ⟨Z.property, h⟩
@@ -134,7 +136,7 @@ theorem le_vanishingSubfunctor (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       vanishingIdealAt B S hS X f U ≤ definingIdealAt B S hS X Z (op U)) :
     Z.val ≤ vanishingSubfunctor B S hS X f := by
   refine le_sInf ?_
@@ -148,7 +150,7 @@ theorem vanishingSubfunctor_eq (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = vanishingIdealAt B S hS X f U) :
     vanishingSubfunctor B S hS X f = Z.val :=
   le_antisymm (vanishingSubfunctor_le B S hS X f Z fun U hU => (h U hU).le)
@@ -161,9 +163,9 @@ subspace, and that subspace is `V(f₁, …, f_r)`. -/
 theorem exists_vanishingSubfunctor_eq_of_isQuasicoherentOnSite (X : AlgebraicSpaces B S hS)
     {r : ℕ} (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (hmatch : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       N.obj (op U) = vanishingIdealAt B S hS X f U) :
     ∃ Z : ClosedSubspaces B S hS X.obj,
       vanishingSubfunctor B S hS X f = Z.val ∧ definingIdealSheaf B S hS X Z = N := by
@@ -231,3 +233,4 @@ theorem vanishingSubfunctor_eq_zeroSchemeSubfunctor (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

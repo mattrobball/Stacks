@@ -35,16 +35,18 @@ of Stacks Tags 0EXB and 0EXE live) and consumed for the first.  This file suppli
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -64,7 +66,7 @@ def frobeniusVectorBundleGroupoidFiberInclusion (a : LocallyDiscrete (BigHOver B
 of the fibre of the pseudofunctor of finite locally free modules. -/
 theorem isCoreInclusion_frobeniusVectorBundleGroupoidFiberInclusion
     (a : LocallyDiscrete (BigHOver B S hS)ᵒᵖ) :
-    (frobeniusVectorBundleGroupoidFiberInclusion B S hS p hpS a).IsCoreInclusion where
+    (CategoryTheory.Functor.IsCoreInclusion (frobeniusVectorBundleGroupoidFiberInclusion B S hS p hpS a)) where
   faithful := ⟨fun h => ObjectProperty.hom_ext _ (Core.hom_ext (congrArg (·.hom) h))⟩
   isIso_map g :=
     ⟨ObjectProperty.homMk g.hom.iso.inv,
@@ -82,7 +84,7 @@ the modules. -/
 def frobeniusVectorBundleGroupoidInclusionTrans :
     (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).StrongTrans
       (frobeniusVectorBundlePseudofunctor B S hS p hpS) :=
-  catStrongTransOfIsLocallyDiscrete _ _
+  CategoryTheory.Pseudofunctor.catStrongTransOfIsLocallyDiscrete _ _
     (frobeniusVectorBundleGroupoidFiberInclusion B S hS p hpS)
     (fun {_ _} _ => NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl))
     (fun _ _ => ObjectProperty.hom_ext _ (Category.id_comp _))
@@ -116,7 +118,7 @@ the fibre of the groupoid pseudofunctor as the maximal subgroupoid of the catego
 locally free modules. -/
 lemma isCoreInclusion_frobeniusVectorBundleGroupoidInclusionTrans_app
     (a : LocallyDiscrete (BigHOver B S hS)ᵒᵖ) :
-    ((frobeniusVectorBundleGroupoidInclusionTrans B S hS p hpS).app a).toFunctor.IsCoreInclusion :=
+    (CategoryTheory.Functor.IsCoreInclusion ((frobeniusVectorBundleGroupoidInclusionTrans B S hS p hpS).app a).toFunctor) :=
   isCoreInclusion_frobeniusVectorBundleGroupoidFiberInclusion B S hS p hpS a
 
 /-- **The groupoid pseudofunctor of Stacks Tag 0EXE is a stack along every presieve along which
@@ -125,25 +127,25 @@ theorem isStackFor_frobeniusVectorBundleGroupoidPseudofunctor_of_isStackFor
     {U : BigHOver B S hS} (R : Presieve U)
     (h : (frobeniusVectorBundlePseudofunctor B S hS p hpS).IsStackFor R) :
     (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).IsStackFor R :=
-  (frobeniusVectorBundleGroupoidInclusionTrans B S hS p hpS).isStackFor_of_isCoreInclusion
-    (isCoreInclusion_frobeniusVectorBundleGroupoidInclusionTrans_app B S hS p hpS) R h
+  (CategoryTheory.Pseudofunctor.StrongTrans.isStackFor_of_isCoreInclusion (frobeniusVectorBundleGroupoidInclusionTrans B S hS p hpS)
+    (isCoreInclusion_frobeniusVectorBundleGroupoidInclusionTrans_app B S hS p hpS) R h)
 
 /-- **Condition (2) of Stacks 0EX9 for the structure functor of Stacks Tag 0EXE**, from effective
 descent of finite locally free Frobenius-colimit modules along every surjective flat proper
 morphism of finite presentation onto an affine object of `(Sch/S)_h`. -/
 theorem isAffineFlatProperFinitePresentationDescent_frobeniusVectorBundleGroupoidFibration_of
     (h : ∀ {X Y : BigHOver B S hS} (f : X ⟶ Y),
-      IsAffine ((BigHOver.toScheme B S hS).obj Y) →
-      Flat ((BigHOver.toScheme B S hS).map f) →
-      IsProper ((BigHOver.toScheme B S hS).map f) →
-      Surjective ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
       FinitePresentation ((BigHOver.toScheme B S hS).map f) →
       (frobeniusVectorBundlePseudofunctor B S hS p hpS).IsStackFor (Presieve.singleton f)) :
     BigHOver.IsAffineFlatProperFinitePresentationDescent B S hS
       (frobeniusVectorBundleGroupoidFibration B S hS p hpS) := by
   intro Y X f hY hfl hpr hsu hfp
   rw [← Pseudofunctor.isStackFor_ofArrows_iff, Presieve.ofArrows_pUnit]
-  exact (CoGrothendieck.isStackFor_forget_iff.{u, u + 1, u, u + 1}
+  exact (CategoryTheory.Pseudofunctor.CoGrothendieck.isStackFor_forget_iff.{u, u + 1, u, u + 1}
     (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) (Presieve.singleton f)).2
     (isStackFor_frobeniusVectorBundleGroupoidPseudofunctor_of_isStackFor B S hS p hpS _
       (h f hY hfl hpr hsu hfp))
@@ -151,3 +153,4 @@ theorem isAffineFlatProperFinitePresentationDescent_frobeniusVectorBundleGroupoi
 end AlgebraicGeometry
 
 end
+end Stacks

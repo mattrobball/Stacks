@@ -80,9 +80,10 @@ in the morphism universe of the site.
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe u v w
 
@@ -873,3 +874,4 @@ theorem exists_isInvertible_not_isFiniteLocallyFreeOfRank_one :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

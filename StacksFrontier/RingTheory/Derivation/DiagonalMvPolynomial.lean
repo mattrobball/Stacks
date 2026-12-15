@@ -55,6 +55,7 @@ type would have to carry a finitely supported family instead.
 * [Stacks Project, Tag 0FCW](https://stacks.math.columbia.edu/tag/0FCW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -156,3 +157,4 @@ theorem tmul_one_sub_one_tmul_mem_span_diagonalGen [Finite σ] (f : MvPolynomial
 end StacksDraft.Diagonal
 
 end
+end Stacks

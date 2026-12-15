@@ -6,6 +6,7 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.Bases
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Topology.Algebra.AdicTopology.ScalarContinuity
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -230,3 +231,4 @@ theorem exists_isLinearTopology_not_exists_isOpen_ideal_smul_mem :
 end TopologicalModule.Nonuniform
 
 end
+end Stacks

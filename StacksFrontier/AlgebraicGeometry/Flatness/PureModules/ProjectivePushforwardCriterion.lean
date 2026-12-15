@@ -40,11 +40,12 @@ biconditionals of Tag 05MD are stated. Its argument runs through Tags 05KW, 05L4
 * [Stacks Project, Tag 05MD](https://stacks.math.columbia.edu/tag/05MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,9 +62,9 @@ is purity along it with the étale and elementary hypotheses on the base change 
 @[stacks 05MD "the implication from local projectivity of the direct image to relative purity,
 in the scheme form", sga "3 VIB 6.9" "6.9 a)"]
 theorem isPureRelative_of_isLocallyProjective_pushforward
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
-    (hF : Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pushforward f).obj F)) :
+    (hF : Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)) :
     IsPureRelative f F :=
   fun s D _ _ => isUniversallyPureRelative_of_pushforward_isLocallyProjective f F hF s D
 
@@ -72,8 +73,8 @@ theorem isPureRelative_of_isLocallyProjective_pushforward
 an instance for a `Spec.map`, which the statement of the ring form below needs. -/
 public instance specMap_algebraMap_locallyOfFiniteType (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B] [Algebra.FiniteType A B] :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
 /-- **Stacks Project, Tag 05MD**, the ring specialization of the implication from (1) to (2).
@@ -92,8 +93,8 @@ theorem isPureRelative_tilde_of_projective
     [AddCommGroup N] [Module A N] [Module B N] [IsScalarTower A B N]
     [Algebra.FinitePresentation A B] [Module.FinitePresentation B N]
     (hproj : Module.Projective A N) :
-    IsPureRelative (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      (tilde (ModuleCat.of (CommRingCat.of B) N)) := by
+    IsPureRelative (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of B) N)) := by
   let φ : CommRingCat.of A ⟶ CommRingCat.of B := CommRingCat.ofHom (algebraMap A B)
   let M : ModuleCat.{u} (CommRingCat.of B) := ModuleCat.of (CommRingCat.of B) N
   let NA : ModuleCat.{u} (CommRingCat.of A) := (ModuleCat.restrictScalars φ.hom).obj M
@@ -107,14 +108,15 @@ theorem isPureRelative_tilde_of_projective
       map_smul' := fun r n =>
         (IsScalarTower.algebraMap_smul (A := B) (M := N) r n).symm }
   have hprojNA : Module.Projective (CommRingCat.of A) NA := Module.Projective.of_equiv e
-  have hNA : Scheme.Modules.IsLocallyProjective (tilde NA) :=
+  have hNA : Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.tilde NA) :=
     (isLocallyProjective_tilde_iff_projective (CommRingCat.of A) NA).2 hprojNA
   have hpush : Scheme.Modules.IsLocallyProjective
-      ((Scheme.Modules.pushforward (Spec.map φ)).obj (tilde M)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M)) :=
     Scheme.Modules.isLocallyProjective_of_iso
       ((pushforwardTildeIso (CommRingCat.of A) (CommRingCat.of B) φ).app M).symm hNA
-  exact isPureRelative_of_isLocallyProjective_pushforward (Spec.map φ) (tilde M) hpush
+  exact isPureRelative_of_isLocallyProjective_pushforward (AlgebraicGeometry.Spec.map φ) (AlgebraicGeometry.tilde M) hpush
 
 end AlgebraicGeometry
 
 end
+end Stacks

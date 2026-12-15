@@ -31,8 +31,8 @@ isogeny between the two models.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -41,23 +41,23 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W U' V : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] [IsNoetherian U'.obj]
-  [IsNoetherian V.obj] (g : U ⟶ W)
+  {U W U' V : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
+  [AlgebraicGeometry.IsNoetherian V.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (g' : U' ⟶ V) [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-  [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g')))
+  [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
   (jU : U' ⟶ U) (jV : V ⟶ W)
   (hpb : IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
     (B.inclusion.map jV))
@@ -80,7 +80,7 @@ def lowerShriekHomologyTorsionBaseChangeIso (r : ℤ) :
 /-- An isomorphism `P.ι ⋙ F₁ ⋙ F₂ ≅ P.ι ⋙ G₁ ⋙ G₂` of functors on a full subcategory, read
 along a functor `T` with values in the subcategory: the isomorphism
 `(T ⋙ F₁) ⋙ F₂ ≅ (T ⋙ G₁) ⋙ G₂` through the associators and the lift of `T`. -/
-def _root_.CategoryTheory.ObjectProperty.liftWhiskerIso {C C₁ C₂ D J : Type*} [Category* C]
+def _root_.Stacks.CategoryTheory.ObjectProperty.liftWhiskerIso {C C₁ C₂ D J : Type*} [Category* C]
     [Category* C₁] [Category* C₂] [Category* D] [Category* J] (P : ObjectProperty C) (T : J ⥤ C)
     (hT : ∀ j, P (T.obj j)) {F₁ : C ⥤ C₁} {F₂ : C₁ ⥤ D} {G₁ : C ⥤ C₂} {G₂ : C₂ ⥤ D}
     (β : P.ι ⋙ F₁ ⋙ F₂ ≅ P.ι ⋙ G₁ ⋙ G₂) : (T ⋙ F₁) ⋙ F₂ ≅ (T ⋙ G₁) ⋙ G₂ :=
@@ -102,10 +102,10 @@ def LAdicSheaf.lowerShriekTowerBaseChangeIso (r : ℤ) :
         lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g') jg' r ≅
       LAdicSheaf.lowerShriekTower B ℓ g jg K r ⋙
         etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jV) :=
-  (IsLPowerTorsion ℓ U.obj).liftWhiskerIso
+  (CategoryTheory.ObjectProperty.liftWhiskerIso (IsLPowerTorsion ℓ U.obj)
     (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ K))
     (fun m => ⟨m.unop + 1, LAdicSheaf.padicTower_annihilated B U ℓ _ m.unop⟩)
-    (lowerShriekHomologyTorsionBaseChangeIso B ℓ g jg g' jg' jU jV hpb r)
+    (lowerShriekHomologyTorsionBaseChangeIso B ℓ g jg g' jg' jU jV hpb r))
 
 /-- **The base change map of the towers `n ↦ R^r g_! K'ₙ`**: restricted to `V`, the tower of the
 torsion-free model `K'` of `K` maps to the tower of the torsion-free model of `K|_{U'}`, through

@@ -43,16 +43,18 @@ sections are `𝒪(Vᵢ) ⊗_R ℱ₀(V₀)` by the chart bijectivity of Stacks 
 * [Stacks Project, Tag 01Z0](https://stacks.math.columbia.edu/tag/01Z0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {V₀ : BigAffineFppf B S hS}
   {e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V₀) ⟶ A.system.obj (op A.base)}
@@ -60,11 +62,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (he₀ : IsEtaleChart B S hS (A.system.obj (op A.base)) (CostructuredArrow.mk e₀))
 
 /-- Global sections of a composite, elementwise. -/
-private theorem appTop_hom_comp_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private theorem appTop_hom_comp_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) {h : X ⟶ Z} (e : f ≫ g = h) (x : Γ(Z, ⊤)) :
     f.appTop.hom (g.appTop.hom x) = h.appTop.hom x := by
   subst e
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The chosen index, as a stage. -/
@@ -174,10 +176,11 @@ theorem isStagesColimit_chartRing_rTensor (LE : AffineChartSystem.LimitBridge E)
   exact Stacks.LimitHomDescent.isStagesColimit_rTensor
     (fun i j h => A.chartStageRestrictLinear E he₀ (i := i) (j := j) h)
     (fun i => A.chartLimitRestrictLinear E he₀ LE hX i)
-    (fun i x => (congrArg (fun φ => (Scheme.Hom.appTop φ).hom x)
+    (fun i x => (congrArg (fun φ => (AlgebraicGeometry.Scheme.Hom.appTop φ).hom x)
       ((stagesSchemeDiagram A E).map_id (op i))).trans rfl)
     (fun i j k h h' x => A.chartStageRestrict_comp E he₀ h h' x) hG M
 
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

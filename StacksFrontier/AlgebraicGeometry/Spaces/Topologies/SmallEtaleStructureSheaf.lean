@@ -132,17 +132,17 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space.SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A fibre product of two étale charts of an algebraic space is again an étale chart: the
 projection to the first factor is a base change of an étale morphism between charts, and an
 étale morphism of schemes followed by an étale chart is an étale chart. -/
-theorem isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan
-    (_hF : IsAlgebraicSpace B S hS F) :
-    (IsEtaleChart B S hS F).IsClosedUnderLimitsOfShape WalkingCospan := by
-  set P := IsEtaleChart B S hS F with hP
-  set G := BigFppfOver.toScheme B S hS with hG
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan
+    (_hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).IsClosedUnderLimitsOfShape WalkingCospan := by
+  set P := Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F with hP
+  set G := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS with hG
   let _ : P.IsClosedUnderIsomorphisms := by
     let _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         G).presheaf.RespectsIso :=
@@ -151,7 +151,7 @@ theorem isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan
     change ((MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       G).presheaf.costructuredArrowObj yoneda (X := F)).IsClosedUnderIsomorphisms
     infer_instance
-  set K := CostructuredArrow.proj (yoneda : BigFppfOver B S hS ⥤ _) F ⋙ G with hK
+  set K := CostructuredArrow.proj (yoneda : Stacks.AlgebraicGeometry.BigFppfOver B S hS ⥤ _) F ⋙ G with hK
   let _ : PreservesLimitsOfShape WalkingCospan G := by
     rw [hG]; apply comp_preservesLimitsOfShape
   let _ : PreservesLimitsOfShape WalkingCospan K := by
@@ -164,7 +164,7 @@ theorem isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan
       (G.map (D.map WalkingCospan.Hom.inr).left) :=
     IsPullback.of_isLimit_cone (isLimitOfPreserves K (limit.isLimit D))
   have hr : Etale (G.map (D.map WalkingCospan.Hom.inr).left) :=
-    etale_of_etale_charts B S hS
+    Stacks.AlgebraicGeometry.Space.etale_of_etale_charts B S hS
       (D.obj WalkingCospan.right).hom (D.obj WalkingCospan.one).hom
       (hD WalkingCospan.right) (hD WalkingCospan.one)
       (D.map WalkingCospan.Hom.inr).left (D.map WalkingCospan.Hom.inr).w
@@ -177,24 +177,24 @@ theorem isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan
   rw [show (limit D).hom =
       yoneda.map (limit.π D WalkingCospan.left).left ≫ (D.obj WalkingCospan.left).hom by
     simp]
-  exact etale_comp_of_scheme B S hS (limit.π D WalkingCospan.left).left
+  exact Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS (limit.π D WalkingCospan.left).left
     (D.obj WalkingCospan.left).hom hpl (hD WalkingCospan.left)
 
 /-- The small étale site of an algebraic space has fibre products. -/
-theorem hasPullbacks (hF : IsAlgebraicSpace B S hS F) :
-    HasPullbacks (SmallEtale B S hS F) := by
-  let _ := isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan B S hS F hF
-  change HasPullbacks (IsEtaleChart B S hS F).FullSubcategory
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.hasPullbacks (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    HasPullbacks (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) := by
+  let _ := Stacks.AlgebraicGeometry.Space.SmallEtale.isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan B S hS F hF
+  change HasPullbacks (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).FullSubcategory
   infer_instance
 
 /-- The fibre products of the small étale site of an algebraic space are the fibre products of
 the underlying schemes. -/
-theorem preservesPullbacks_toScheme (hF : IsAlgebraicSpace B S hS F) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.preservesPullbacks_toScheme (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
     PreservesLimitsOfShape WalkingCospan
-      (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS) := by
-  let _ := isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan B S hS F hF
-  let _ : PreservesLimitsOfShape WalkingCospan (inclusion B S hS F) := by
-    change PreservesLimitsOfShape WalkingCospan (IsEtaleChart B S hS F).ι
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) := by
+  let _ := Stacks.AlgebraicGeometry.Space.SmallEtale.isEtaleChart_isClosedUnderLimitsOfShape_walkingCospan B S hS F hF
+  let _ : PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.SmallEtale.inclusion B S hS F) := by
+    change PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS F).ι
     infer_instance
   apply comp_preservesLimitsOfShape
 

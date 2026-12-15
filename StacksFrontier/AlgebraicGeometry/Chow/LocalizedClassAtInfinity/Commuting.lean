@@ -299,7 +299,7 @@ theorem bivariantCommute_localizedChernClassAtInfinity (hQ : HasDefinedChernClas
 /-- `P'_p(Q)` commutes with every bivariant class `c ∈ A^r(Y ⟶ X)`, in the sense of
 Remark 0FA2. -/
 theorem bivariantCommute_localizedPowerSumAtInfinity
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q)
     (hT : ∀ w : modificationFibreAtInfinity f b,
       (modificationProjectionAtInfinity f b).base w ∉ Set.range iZ.base → w ∈ Set.range iT.base)
@@ -310,7 +310,7 @@ theorem bivariantCommute_localizedPowerSumAtInfinity
   rw [localizedPowerSumClassAtInfinity_eq C f b hA iZ Q iT perfect hQ p hT hzero]
   exact bivariantCommute_localizedClassAtInfinityOf C f b hA iZ fY c iT hT p _
     (fun g _ _ c' ↦ TotalChowClass.commutesWith_perfectPowerSumTotal C _ g c' _ _ rfl
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
         (preimageInclusion f b iZ).toLRSHom.toShHom _
         (isPerfect_restrictionAtInfinity C f b perfect)) _) _
     (perfectPowerSumTotal_apply C _ _ p).symm _
@@ -331,7 +331,7 @@ second composite is read on `Z ×_X Y` through the canonical isomorphism and in 
 The bivariant classes are those of Stacks 0B76, `Stacks.Chow.BivariantChowClass`. -/
 @[stacks 0FAW "the classes P'_p: P'_p(Q) ∘ c = c ∘ P'_p(Q) for every bivariant class c"]
 theorem localizedPowerSumAtInfinity_comp_comm
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q)
     (hT : ∀ w : modificationFibreAtInfinity f b,
       (modificationProjectionAtInfinity f b).base w ∉ Set.range iZ.base → w ∈ Set.range iT.base)
@@ -364,7 +364,7 @@ where `c'_p(Q) ∈ A^p(Z ⟶ X)` is the class of Stacks 0F9K, the composites bei
 `Stacks.Chow.GysinAtInfinity.localizedPowerSumAtInfinity_comp_comm`. -/
 @[stacks 0FAW "the classes c'_p: c'_p(Q) ∘ c = c ∘ c'_p(Q) for every bivariant class c"]
 theorem localizedChernClassAtInfinity_comp_comm
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q)
     (hT : ∀ w : modificationFibreAtInfinity f b,
       (modificationProjectionAtInfinity f b).base w ∉ Set.range iZ.base → w ∈ Set.range iT.base)

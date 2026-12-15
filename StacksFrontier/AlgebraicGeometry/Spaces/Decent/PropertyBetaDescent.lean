@@ -53,15 +53,17 @@ field-valued points, as in
 * [Stacks Project, Tag 03PC](https://stacks.math.columbia.edu/tag/03PC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03L2, property `(β)`.** Let `f : X ⟶ Y` be a quasi-compact étale morphism of
 algebraic spaces over `S` which is surjective on points. If `X` has property `(β)` of
@@ -77,7 +79,7 @@ theorem hasFiniteRelationFibersAtEveryPoint_of_surjective_isEtale
   classical
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   intro y
   obtain ⟨x, hxy⟩ := hs y
@@ -95,7 +97,7 @@ theorem hasFiniteRelationFibersAtEveryPoint_of_surjective_isEtale
     rw [hpYdef, ← pointsMap_class, hpclass, hxy]
   have hcomp : gY = gX ≫ f := fieldMorphism_map B S hS X f p
   have heV : (BigFppfOver.toScheme B S hS).obj pY.siteObject ≅
-      Spec (CommRingCat.of pY.carrier) := Iso.refl _
+      AlgebraicGeometry.Spec (CommRingCat.of pY.carrier) := Iso.refl _
   -- the fibre of `f` over the field point is a finite disjoint union of spectra of fields
   obtain ⟨U, eF, v, I, hI, K, hKfield, hKalg, hKfin, hKsep, eU, heFfst, heUmap⟩ :=
     exists_finite_coproduct_spectra_fibre_of_isEtale_isQuasiCompact B S hS hX hY f he hq
@@ -144,37 +146,37 @@ theorem hasFiniteRelationFibersAtEveryPoint_of_surjective_isEtale
     ((BigFppfOver.toScheme B S hS).map mR ≫ eU.hom)
   -- so the first projection of the self-intersection is étale, and its source is quasi-compact
   have hprojFactor : eSub.hom ≫ Sigma.desc (fun j : J ↦
-      Spec.map (CommRingCat.ofHom (algebraMap pY.carrier (K j.val)))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap pY.carrier (K j.val)))) =
       (BigFppfOver.toScheme B S hS).map r₁ ≫ heV.hom := by
     have hdesc : Sigma.desc (fun j : J ↦ Sigma.ι
-          (fun i : I ↦ Spec (CommRingCat.of (K i))) j.val) ≫
-        Sigma.desc (fun i : I ↦ Spec.map
+          (fun i : I ↦ AlgebraicGeometry.Spec (CommRingCat.of (K i))) j.val) ≫
+        Sigma.desc (fun i : I ↦ AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap pY.carrier (K i)))) =
-        Sigma.desc (fun j : J ↦ Spec.map
+        Sigma.desc (fun j : J ↦ AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap pY.carrier (K j.val)))) :=
       Sigma.hom_ext _ _ fun j ↦ by simp
     rw [← hdesc, ← Category.assoc, heSub, Category.assoc, heUmap, ← Category.assoc,
       ← Functor.map_comp, hmRv]
   have hr₁Et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r₁) :=
     (MorphismProperty.cancel_right_of_respectsIso
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) _ heV.hom).1
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ heV.hom).1
       ((AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable pY.carrier
           ((BigFppfOver.toScheme B S hS).map r₁ ≫ heV.hom)).2
         ⟨J, (fun j : J ↦ K j.val), (fun j ↦ hKfield j.val), (fun j ↦ hKalg j.val),
           (fun j ↦ hKfin j.val), (fun j ↦ hKsep j.val), eSub, hprojFactor⟩)
   have hRcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj R) := by
-    have _ : CompactSpace ↥(∐ fun j : J ↦ Spec (CommRingCat.of (K j.val))) :=
-      (AlgebraicGeometry.sigmaMk fun j : J ↦ Spec (CommRingCat.of (K j.val))).compactSpace
-    exact (Scheme.homeoOfIso eSub.symm).compactSpace
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj pY.siteObject) :=
-    IsAffine.of_isIso heV.hom
+    have _ : CompactSpace ↥(∐ fun j : J ↦ AlgebraicGeometry.Spec (CommRingCat.of (K j.val))) :=
+      (AlgebraicGeometry.sigmaMk fun j : J ↦ AlgebraicGeometry.Spec (CommRingCat.of (K j.val))).compactSpace
+    exact (AlgebraicGeometry.Scheme.homeoOfIso eSub.symm).compactSpace
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj pY.siteObject) :=
+    AlgebraicGeometry.IsAffine.of_isIso heV.hom
   have _ := hVaff
   have hr₁QC : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map r₁) :=
     quasiCompact_of_compactSpace_of_isAffine _ inferInstance hRcpt
   -- both projections therefore have the property asked of a field-valued representative
-  set Qscheme : MorphismProperty Scheme.{u} :=
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) with hQscheme
+  set Qscheme : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) with hQscheme
   set Qsite : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage Qscheme (BigFppfOver.toScheme B S hS) with hQsite
   have _ : MorphismProperty.IsStableUnderBaseChange Qscheme := by
@@ -183,7 +185,7 @@ theorem hasFiniteRelationFibersAtEveryPoint_of_surjective_isEtale
   have _ : MorphismProperty.RespectsIso Qscheme :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : Qsite.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS) Qscheme
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS) Qscheme
   have _ : Qsite.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   have _ : Qsite.presheaf.RespectsIso := inferInstance
   have hpreFst : Qsite.presheaf (pullback.fst gY gY) :=
@@ -201,3 +203,4 @@ theorem hasFiniteRelationFibersAtEveryPoint_of_surjective_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

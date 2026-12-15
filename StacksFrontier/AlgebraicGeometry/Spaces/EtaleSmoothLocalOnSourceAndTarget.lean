@@ -43,11 +43,13 @@ and the point condition.
 * [Stacks Project, Tag 0CFZ](https://stacks.math.columbia.edu/tag/0CFZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,7 +59,7 @@ change, and holds exactly when it holds on an étale neighbourhood over a smooth
 neighbourhood of every point of the source. -/
 @[stacks 0CFZ]
 structure IsEtaleSmoothLocalOnSourceAndTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS)) : Prop where
   /-- Étale precomposition preserves the property. -/
   precomp_of_etale :
@@ -90,3 +92,4 @@ structure IsEtaleSmoothLocalOnSourceAndTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

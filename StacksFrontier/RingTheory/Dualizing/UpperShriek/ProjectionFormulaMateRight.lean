@@ -72,9 +72,10 @@ covers no tag.
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
 open Stacks.DerivedHom.BaseChange
@@ -462,3 +463,4 @@ theorem homEquiv_homRestrictComponent_of_presentations (φ : A →+* B)
 end Dualizing.ProjectionFormula
 
 end
+end Stacks

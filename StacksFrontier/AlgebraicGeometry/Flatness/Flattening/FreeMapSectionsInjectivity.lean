@@ -62,9 +62,10 @@ The geometric integrality that [Stacks, Tag 05IA] needs is the instance
 * [Stacks Project, Tag 05CM](https://stacks.math.columbia.edu/tag/05CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.AssociatedPointsMono
 open Stacks.AlgebraicGeometry.AssociatedPointPrime
@@ -72,6 +73,7 @@ open Stacks.AlgebraicGeometry.AssociatedPointPrime
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Universal injectivity of the free map over the base: Stacks 05IA and 05CL -/
 
@@ -96,7 +98,7 @@ arranged flatness. -/
 private theorem universallyInjective_localizedMap_atPrime_of_flat_generic
     {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))]
     [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime] (p : Ideal S) [p.IsPrime] (hpr : p.under R = r)
     {n : ℕ} (a : (Fin n → S) →ₗ[S] N)
@@ -124,7 +126,7 @@ bijectivity of `a` over `κ(rS)` make `a` localized at `r` universally injective
 private theorem universallyInjective_localizedMap_under_of_flat_generic
     {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))]
     [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] [Module.Finite S N]
     (q : Ideal S) [q.IsPrime] {n : ℕ} (a : (Fin n → S) →ₗ[S] N)
     (hbij : ∀ hp : ((q.under R).map (algebraMap R S)).IsPrime,
@@ -242,7 +244,7 @@ private theorem universallyInjective_of_forall_primeUnder_localized
       ∀ (Q : Type u) [AddCommGroup Q] [Module R Q],
         Function.Injective (((LocalizedModule.map (q.under R).primeCompl
           (f.restrictScalars R)).restrictScalars R).rTensor Q)) :
-    _root_.UniversallyInjective (f.restrictScalars R) := by
+    UniversallyInjective (f.restrictScalars R) := by
   intro Q _ _
   have key : Function.Injective (TensorProduct.AlgebraTensorModule.rTensor R Q f) := by
     apply injective_of_localized_maximal
@@ -262,7 +264,7 @@ injective as a map of `R`-modules. -/
 private theorem universallyInjective_freeMap_of_flat_genericPoints
     {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))]
     [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] [Module.Finite S N]
     {n : ℕ} (a : (Fin n → S) →ₗ[S] N)
     (hbij : ∀ (q : Ideal S) [q.IsPrime]
@@ -273,7 +275,7 @@ private theorem universallyInjective_freeMap_of_flat_genericPoints
       (hp : ((q.under R).map (algebraMap R S)).IsPrime),
       Module.Flat R (LocalizedModule
         (@Ideal.primeCompl S _ ((q.under R).map (algebraMap R S)) hp) N)) :
-    _root_.UniversallyInjective (a.restrictScalars R) :=
+    UniversallyInjective (a.restrictScalars R) :=
   universallyInjective_of_forall_primeUnder_localized a fun q _ =>
     universallyInjective_localizedMap_under_of_flat_generic q a (hbij q) (hflat q)
 
@@ -283,43 +285,43 @@ private theorem universallyInjective_freeMap_of_flat_genericPoints
 has geometrically integral fibres.** The morphism of spectra attached to the map of global
 sections is isomorphic to `f` itself, through `AlgebraicGeometry.Scheme.isoSpec`. -/
 private theorem geometricallyIntegral_specMap_appTop
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [GeometricallyIntegral f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.GeometricallyIntegral f] :
     letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
-    GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
-  let fSpec : Spec (.of Γ(X, ⊤)) ⟶ Spec (.of Γ(S, ⊤)) :=
-    Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))
+  let fSpec : AlgebraicGeometry.Spec (.of Γ(X, ⊤)) ⟶ AlgebraicGeometry.Spec (.of Γ(S, ⊤)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))
   let eSpec : Arrow.mk f ≅ Arrow.mk fSpec :=
-    Arrow.isoMk X.isoSpec S.isoSpec (Scheme.isoSpec_hom_naturality f)
-  have : MorphismProperty.RespectsIso (@GeometricallyIntegral : MorphismProperty Scheme.{u}) :=
+    Arrow.isoMk X.isoSpec S.isoSpec (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact (MorphismProperty.arrow_mk_iso_iff
-    (P := (@GeometricallyIntegral : MorphismProperty Scheme.{u})) eSpec).mp inferInstance
+    (P := (@AlgebraicGeometry.GeometricallyIntegral : MorphismProperty AlgebraicGeometry.Scheme.{u})) eSpec).mp inferInstance
 
-private lemma appLE_top_top' {X S : Scheme.{u}} (f : X ⟶ S)
+private lemma appLE_top_top' {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens)) : f.appLE ⊤ ⊤ hUV = f.appTop :=
   Stacks.AffineAlgebraEquivalence.appLE_top_top f hUV
 
 /-- `AlgebraicGeometry.geometricallyIntegral_specMap_appTop`, with the map of global sections
 read as `Scheme.Hom.appLE`, which is the spelling the chart hypotheses below use. -/
 private theorem geometricallyIntegral_specMap_appLE
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [GeometricallyIntegral f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.GeometricallyIntegral f]
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens)) :
     letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
-    GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) := by
   rw [appLE_top_top' f hUV]
   exact geometricallyIntegral_specMap_appTop f
 
 
 
 /-- Specialization of the points of an affine open at two nested primes of its sections. -/
-private theorem specializes_fromSpec_of_le {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+private theorem specializes_fromSpec_of_le {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {y z : PrimeSpectrum Γ(X, U)} (h : y ≤ z) :
     hU.fromSpec y ⤳ hU.fromSpec z :=
   ((PrimeSpectrum.le_iff_specializes y z).mp h).map hU.fromSpec.continuous
 
 /-- The prime of the point of an affine open attached to a prime of its sections. -/
-private theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+private theorem primeIdealOf_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (y : PrimeSpectrum Γ(X, U)) (hy : hU.fromSpec y ∈ U) :
     hU.primeIdealOf ⟨hU.fromSpec y, hy⟩ = y :=
   IsAffineOpen.primeIdealOf_fromSpec hU y hy
@@ -328,27 +330,27 @@ private theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAff
 prime `y` of the global chart of `X` is contained in every prime over the same prime of the
 base, then the point of `X` at `y` lies in every open surjecting onto `S`. -/
 private theorem fromSpec_mem_of_surjective_on_base
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens))
     (W : X.Opens) (hW : Function.Surjective (W.ι ≫ f).base)
     (y : PrimeSpectrum Γ(X, ⊤))
     (hy : ∀ z : PrimeSpectrum Γ(X, ⊤),
       z.comap (f.appLE ⊤ ⊤ hUV).hom = y.comap (f.appLE ⊤ ⊤ hUV).hom → y ≤ z) :
-    (isAffineOpen_top X).fromSpec y ∈ W := by
-  obtain ⟨w, hw⟩ := hW ((isAffineOpen_top S).fromSpec (y.comap (f.appLE ⊤ ⊤ hUV).hom))
-  have hw' : f (W.ι w) = (isAffineOpen_top S).fromSpec
+    (AlgebraicGeometry.isAffineOpen_top X).fromSpec y ∈ W := by
+  obtain ⟨w, hw⟩ := hW ((AlgebraicGeometry.isAffineOpen_top S).fromSpec (y.comap (f.appLE ⊤ ⊤ hUV).hom))
+  have hw' : f (W.ι w) = (AlgebraicGeometry.isAffineOpen_top S).fromSpec
       (y.comap (f.appLE ⊤ ⊤ hUV).hom) := by
-    simpa only [Scheme.Hom.comp_apply] using hw
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hw
   have hmem : (W.ι w) ∈ (⊤ : X.Opens) := trivial
-  have hcomap := IsAffineOpen.comap_primeIdealOf_appLE (f := f) ⊤ (isAffineOpen_top S) ⊤
-    (isAffineOpen_top X) hUV hmem
-  have hbase : (isAffineOpen_top S).primeIdealOf ⟨f (W.ι w), hUV hmem⟩ =
+  have hcomap := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := f) ⊤ (AlgebraicGeometry.isAffineOpen_top S) ⊤
+    (AlgebraicGeometry.isAffineOpen_top X) hUV hmem
+  have hbase : (AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨f (W.ι w), hUV hmem⟩ =
       y.comap (f.appLE ⊤ ⊤ hUV).hom := by
     rw [hw']
-    exact primeIdealOf_fromSpec (isAffineOpen_top S) _ _
-  have hle := hy ((isAffineOpen_top X).primeIdealOf ⟨W.ι w, hmem⟩) (hcomap.trans hbase)
-  refine (specializes_fromSpec_of_le (isAffineOpen_top X) hle).mem_open W.isOpen ?_
-  rw [IsAffineOpen.fromSpec_primeIdealOf]
+    exact primeIdealOf_fromSpec (AlgebraicGeometry.isAffineOpen_top S) _ _
+  have hle := hy ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨W.ι w, hmem⟩) (hcomap.trans hbase)
+  refine (specializes_fromSpec_of_le (AlgebraicGeometry.isAffineOpen_top X) hle).mem_open W.isOpen ?_
+  rw [AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf]
   exact w.property
 
 
@@ -356,8 +358,8 @@ private theorem fromSpec_mem_of_surjective_on_base
 stalk is the localization of the sections over an affine open at the prime of the point, so
 flatness of the module over the base at `z` is flatness of that localization over `Γ(S, V)`. -/
 theorem flat_localizedModule_sections_of_isFlatOverAt
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
-    {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hUV : U ≤ f ⁻¹ᵁ V) {z : X} (hz : z ∈ U)
     (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F z) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
@@ -385,48 +387,48 @@ theorem flat_localizedModule_sections_of_isFlatOverAt
 
 
 /-- Pulling back along an isomorphism of schemes reflects isomorphisms of modules. -/
-private theorem isIso_of_isIso_pullback_iso {X Y : Scheme.{u}} (e : X ≅ Y) {M N : Y.Modules}
-    (β : M ⟶ N) (h : IsIso ((Scheme.Modules.pullback e.hom).map β)) : IsIso β := by
-  have h2 : IsIso ((Scheme.Modules.pullback e.inv).map
-      ((Scheme.Modules.pullback e.hom).map β)) :=
+private theorem isIso_of_isIso_pullback_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {M N : Y.Modules}
+    (β : M ⟶ N) (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).map β)) : IsIso β := by
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback e.inv).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).map β)) :=
     have := h
     Functor.map_isIso _ _
-  exact (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp e.inv e.hom ≪≫
-    Scheme.Modules.pullbackCongr e.inv_hom_id ≪≫ Scheme.Modules.pullbackId Y) β).mp h2
+  exact (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e.hom ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr e.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackId Y) β).mp h2
 
 
 
 /-- An isomorphism of pullbacks of quasi-coherent modules on an affine scheme is one for the
 associated sheaves of the maps of global sections. -/
-private theorem isIso_pullback_map_tilde_of_isIso {A : CommRingCat.{u}} {Z : Scheme.{u}}
-    (h : Z ⟶ Spec A) {G' F' : (Spec A).Modules} [G'.IsQuasicoherent] [F'.IsQuasicoherent]
-    (β : G' ⟶ F') (hβ : IsIso ((Scheme.Modules.pullback h).map β)) :
-    IsIso ((Scheme.Modules.pullback h).map
-      ((moduleSpecΓFunctor ⋙ tilde.functor A).map β)) := by
-  have : IsIso (Scheme.Modules.fromTildeΓNatTrans.app G') :=
+private theorem isIso_pullback_map_tilde_of_isIso {A : CommRingCat.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
+    (h : Z ⟶ AlgebraicGeometry.Spec A) {G' F' : (AlgebraicGeometry.Spec A).Modules} [G'.IsQuasicoherent] [F'.IsQuasicoherent]
+    (β : G' ⟶ F') (hβ : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map β)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map
+      ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor A).map β)) := by
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app G') :=
     (inferInstance : IsIso G'.fromTildeΓ)
-  have : IsIso (Scheme.Modules.fromTildeΓNatTrans.app F') :=
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app F') :=
     (inferInstance : IsIso F'.fromTildeΓ)
-  have h1 : IsIso ((Scheme.Modules.pullback h).map
-      (Scheme.Modules.fromTildeΓNatTrans.app G')) := Functor.map_isIso _ _
-  have h2 : IsIso ((Scheme.Modules.pullback h).map
-      (Scheme.Modules.fromTildeΓNatTrans.app F')) := Functor.map_isIso _ _
-  have key : (Scheme.Modules.pullback h).map
-        ((moduleSpecΓFunctor ⋙ tilde.functor A).map β) ≫
-      (Scheme.Modules.pullback h).map (Scheme.Modules.fromTildeΓNatTrans.app F') =
-      (Scheme.Modules.pullback h).map (Scheme.Modules.fromTildeΓNatTrans.app G') ≫
-        (Scheme.Modules.pullback h).map β := by
+  have h1 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map
+      (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app G')) := Functor.map_isIso _ _
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map
+      (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app F')) := Functor.map_isIso _ _
+  have key : (AlgebraicGeometry.Scheme.Modules.pullback h).map
+        ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor A).map β) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback h).map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app F') =
+      (AlgebraicGeometry.Scheme.Modules.pullback h).map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app G') ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback h).map β := by
     rw [← Functor.map_comp, ← Functor.map_comp,
-      Scheme.Modules.fromTildeΓNatTrans.naturality β]
+      AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality β]
     rfl
-  have h3 : IsIso ((Scheme.Modules.pullback h).map
-        ((moduleSpecΓFunctor ⋙ tilde.functor A).map β) ≫
-      (Scheme.Modules.pullback h).map (Scheme.Modules.fromTildeΓNatTrans.app F')) := by
+  have h3 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map
+        ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor A).map β) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback h).map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app F')) := by
     rw [key]
     have := hβ
     infer_instance
   exact IsIso.of_isIso_comp_right _
-    ((Scheme.Modules.pullback h).map (Scheme.Modules.fromTildeΓNatTrans.app F'))
+    ((AlgebraicGeometry.Scheme.Modules.pullback h).map (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app F'))
 
 
 /-- Right tensoring with a module takes an isomorphism of modules to a bijection. -/
@@ -441,22 +443,22 @@ tensoring with `K`. -/
 private theorem bijective_rTensor_of_isIso_pullback_tilde
     (R K : Type u) [CommRing R] [CommRing K] (f : R →+* K)
     (M N : ModuleCat.{u} R) (g : M ⟶ N)
-    (hg : IsIso ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f))).map
-      ((tilde.functor (CommRingCat.of R)).map g))) :
+    (hg : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g))) :
     letI : Algebra R K := f.toAlgebra
     Function.Bijective (LinearMap.rTensor K g.hom) := by
   let : Algebra R K := f.toAlgebra
-  have h1 : IsIso ((tilde.functor (.of K)).map
+  have h1 : IsIso ((AlgebraicGeometry.tilde.functor (.of K)).map
       ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)) :=
     (NatIso.isIso_map_iff
       (AlgebraicGeometry.pullbackTildeIso (.of R) (.of K)
         (CommRingCat.ofHom f)) g).mp hg
   have h2 : IsIso ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g) := by
-    have h3 : IsIso ((tilde.functor (.of K) ⋙ moduleSpecΓFunctor).map
+    have h3 : IsIso ((AlgebraicGeometry.tilde.functor (.of K) ⋙ AlgebraicGeometry.moduleSpecΓFunctor).map
         ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)) :=
       have := h1
-      Functor.map_isIso moduleSpecΓFunctor _
-    exact (NatIso.isIso_map_iff (tilde.toTildeΓNatIso (R := .of K))
+      Functor.map_isIso AlgebraicGeometry.moduleSpecΓFunctor _
+    exact (NatIso.isIso_map_iff (AlgebraicGeometry.tilde.toTildeΓNatIso (R := .of K))
       ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)).mpr h3
   rw [ConcreteCategory.isIso_iff_bijective] at h2
   change Function.Bijective (LinearMap.baseChange K g.hom) at h2
@@ -467,32 +469,32 @@ private theorem bijective_rTensor_of_isIso_pullback_tilde
 /-- Bijectivity over the residue field at a prime of an affine scheme, from an isomorphism of
 the pullback to that residue field. -/
 private theorem bijective_rTensor_residueField_of_isIso_pullback
-    (B : CommRingCat.{u}) {G' F' : (Spec B).Modules}
+    (B : CommRingCat.{u}) {G' F' : (AlgebraicGeometry.Spec B).Modules}
     [G'.IsQuasicoherent] [F'.IsQuasicoherent] (β : G' ⟶ F')
     (p : Ideal B) [hp : p.IsPrime]
-    (hβ : IsIso ((Scheme.Modules.pullback
-      ((Spec B).fromSpecResidueField ⟨p, hp⟩)).map β)) :
-    Function.Bijective (LinearMap.rTensor p.ResidueField (moduleSpecΓFunctor.map β).hom) := by
-  set x : (Spec B : Scheme.{u}) := ⟨p, hp⟩
-  have hβx : IsIso ((Scheme.Modules.pullback ((Spec B).fromSpecResidueField x)).map β) := hβ
-  have h3 : IsIso ((Scheme.Modules.pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))).map β) := by
-    rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField] at hβx
-    have hβ' := (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp
-      (Spec.map (Scheme.Spec.residueFieldIso B x).inv)
-      (Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))) β).mpr hβx
+    (hβ : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      ((AlgebraicGeometry.Spec B).fromSpecResidueField ⟨p, hp⟩)).map β)) :
+    Function.Bijective (LinearMap.rTensor p.ResidueField (AlgebraicGeometry.moduleSpecΓFunctor.map β).hom) := by
+  set x : (AlgebraicGeometry.Spec B : AlgebraicGeometry.Scheme.{u}) := ⟨p, hp⟩
+  have hβx : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ((AlgebraicGeometry.Spec B).fromSpecResidueField x)).map β) := hβ
+  have h3 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))).map β) := by
+    rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField] at hβx
+    have hβ' := (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp
+      (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso B x).inv)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))) β).mpr hβx
     exact isIso_of_isIso_pullback_iso
-      (asIso (Spec.map (Scheme.Spec.residueFieldIso B x).inv)) _ hβ'
-  have h4 : IsIso ((Scheme.Modules.pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))).map
-      ((moduleSpecΓFunctor ⋙ tilde.functor B).map β)) :=
+      (asIso (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso B x).inv)) _ hβ'
+  have h4 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B p.ResidueField)))).map
+      ((AlgebraicGeometry.moduleSpecΓFunctor ⋙ AlgebraicGeometry.tilde.functor B).map β)) :=
     isIso_pullback_map_tilde_of_isIso _ β h3
   have hm : @Algebra.toModule B p.ResidueField _ _
         (algebraMap B p.ResidueField).toAlgebra =
       (inferInstance : Module B p.ResidueField) :=
     Module.ext' _ _ fun b x => (Algebra.smul_def b x).symm
   have h5 := bijective_rTensor_of_isIso_pullback_tilde B p.ResidueField
-    (algebraMap B p.ResidueField) _ _ (moduleSpecΓFunctor.map β) h4
+    (algebraMap B p.ResidueField) _ _ (AlgebraicGeometry.moduleSpecΓFunctor.map β) h4
   rwa [hm] at h5
 
 
@@ -502,35 +504,35 @@ point of `X` attached to a prime `p` of the sections over an affine open `U` lie
 the map of sections of `α` over `U` becomes bijective after tensoring with the residue field
 of `p`. -/
 private theorem bijective_rTensor_residueField_of_isIso_on_open
-    {X : Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
-    (α : G ⟶ F) {U : X.Opens} (hU : IsAffineOpen U)
-    (W : X.Opens) (hαW : IsIso ((Scheme.Modules.pullback W.ι).map α))
+    {X : AlgebraicGeometry.Scheme.{u}} {G F : X.Modules} [G.IsQuasicoherent] [F.IsQuasicoherent]
+    (α : G ⟶ F) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (W : X.Opens) (hαW : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α))
     (p : Ideal Γ(X, U)) [hp : p.IsPrime] (hpW : hU.fromSpec ⟨p, hp⟩ ∈ W) :
     Function.Bijective (LinearMap.rTensor p.ResidueField (schemeAppLinearMap α U)) := by
-  set x : (Spec Γ(X, U) : Scheme.{u}) := ⟨p, hp⟩ with hxdef
-  have hoi : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  have hk : IsIso ((Scheme.Modules.pullback
-      ((Spec Γ(X, U)).fromSpecResidueField x ≫ hU.fromSpec)).map α) := by
+  set x : (AlgebraicGeometry.Spec Γ(X, U) : AlgebraicGeometry.Scheme.{u}) := ⟨p, hp⟩ with hxdef
+  have hoi : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have hk : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      ((AlgebraicGeometry.Spec Γ(X, U)).fromSpecResidueField x ≫ hU.fromSpec)).map α) := by
     refine isIso_pullback_map_of_range_le α W hαW _ ?_
     rintro _ ⟨y, rfl⟩
-    change hU.fromSpec (((Spec Γ(X, U)).fromSpecResidueField x) y) ∈ W
-    rw [Scheme.fromSpecResidueField_apply]
+    change hU.fromSpec (((AlgebraicGeometry.Spec Γ(X, U)).fromSpecResidueField x) y) ∈ W
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
     exact hpW
-  have h2 : IsIso ((Scheme.Modules.pullback
-      ((Spec Γ(X, U)).fromSpecResidueField x)).map
-      ((Scheme.Modules.pullback hU.fromSpec).map α)) :=
-    (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp
-      ((Spec Γ(X, U)).fromSpecResidueField x) hU.fromSpec) α).mpr hk
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
+      ((AlgebraicGeometry.Spec Γ(X, U)).fromSpecResidueField x)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α)) :=
+    (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.pullbackComp
+      ((AlgebraicGeometry.Spec Γ(X, U)).fromSpecResidueField x) hU.fromSpec) α).mpr hk
   have h5 := bijective_rTensor_residueField_of_isIso_pullback Γ(X, U)
-    ((Scheme.Modules.pullback hU.fromSpec).map α) p h2
+    ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α) p h2
   have hrw : ModuleCat.ofHom (schemeAppLinearMap α U) =
       (pullbackFromSpecSectionsIso G U hU).inv ≫
-        moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map α) ≫
+        AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α) ≫
         (pullbackFromSpecSectionsIso F U hU).hom := by
     rw [pullbackFromSpecSectionsIso_naturality α U hU, Iso.inv_hom_id_assoc]
   have hcomp : (schemeAppLinearMap α U) =
       ((pullbackFromSpecSectionsIso F U hU).hom.hom.comp
-          (moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map α)).hom).comp
+          (AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map α)).hom).comp
         (pullbackFromSpecSectionsIso G U hU).inv.hom := by
     have h := congrArg ModuleCat.Hom.hom hrw
     simpa only [ModuleCat.hom_ofHom, ModuleCat.hom_comp, LinearMap.comp_assoc] using h
@@ -543,65 +545,65 @@ private theorem bijective_rTensor_residueField_of_isIso_on_open
 
 /-- The sections over an affine open of a finite coproduct of copies of the structure sheaf
 are the finite free module of that rank over the sections of the structure sheaf. -/
-private noncomputable def freeSectionsIso {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U)
+private noncomputable def freeSectionsIso {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (r : ℕ) :
     ModuleCat.of Γ(X, U)
         Γ((∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules), U) ≅
       ModuleCat.of Γ(X, U) (Fin r → Γ(X, U)) := by
-  have hoi : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  let P := Scheme.Modules.pullback hU.fromSpec
+  have hoi : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  let P := AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec
   let eu : P.obj (SheafOfModules.unit X.ringCatSheaf) ≅
-      SheafOfModules.unit (Spec Γ(X, U)).ringCatSheaf :=
-    ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app _).symm ≪≫
-      Scheme.Modules.restrictUnitIso hU.fromSpec
+      SheafOfModules.unit (AlgebraicGeometry.Spec Γ(X, U)).ringCatSheaf :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app _).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictUnitIso hU.fromSpec
   let ef : P.obj (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf) ≅
-      ∐ fun _ : Fin r => SheafOfModules.unit (Spec Γ(X, U)).ringCatSheaf :=
+      ∐ fun _ : Fin r => SheafOfModules.unit (AlgebraicGeometry.Spec Γ(X, U)).ringCatSheaf :=
     PreservesCoproduct.iso P _ ≪≫ Sigma.mapIso fun _ => eu
   exact (pullbackFromSpecSectionsIso _ U hU).symm ≪≫
-    moduleSpecΓFunctor.mapIso (ef ≪≫ freeTildeIso Γ(X, U) r) ≪≫
-    (tilde.toTildeΓNatIso.app (ModuleCat.of Γ(X, U) (Fin r → Γ(X, U)))).symm
+    AlgebraicGeometry.moduleSpecΓFunctor.mapIso (ef ≪≫ freeTildeIso Γ(X, U) r) ≪≫
+    (AlgebraicGeometry.tilde.toTildeΓNatIso.app (ModuleCat.of Γ(X, U) (Fin r → Γ(X, U)))).symm
 
 
 /-- A module which a map from a finite free module turns into an isomorphism on an open is
 flat over the base on that open: its stalk there is isomorphic to the free stalk of the
 coproduct, hence free, and a free stalk is flat over a flat base. -/
 private theorem isFlatOverAt_pullback_of_isIso_freeMap
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] {F : X.Modules} {r : ℕ}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] {F : X.Modules} {r : ℕ}
     (α : (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ F)
-    (W : X.Opens) (hαW : IsIso ((Scheme.Modules.pullback W.ι).map α)) (w : W.toScheme) :
+    (W : X.Opens) (hαW : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α)) (w : W.toScheme) :
     AlgebraicGeometry.IsFlatOverAt (W.ι ≫ f).toLRSHom.toShHom
-      ((Scheme.Modules.pullback W.ι).obj F) w := by
-  have hiso : IsIso ((Scheme.Modules.pullback W.ι).map α) := hαW
+      ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj F) w := by
+  have hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α) := hαW
   have hG : Module.Free (W.toScheme.presheaf.stalk w)
-      (((Scheme.Modules.pullback W.ι).obj
+      (((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj
         (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules)).presheaf.stalk w) :=
     Stacks.StalkFreeBridge.free_stalk_pullback W.ι
       (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules) w
       (Stacks.StalkFreeBridge.free_stalk_coproductUnit r (W.ι w))
-  exact isFlatOverAt_of_free_stalk (W.ι ≫ f) ((Scheme.Modules.pullback W.ι).obj F) w
+  exact isFlatOverAt_of_free_stalk (W.ι ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj F) w
     (Module.Free.of_equiv
-      (schemeStalkLinearEquiv (@asIso _ _ _ _ ((Scheme.Modules.pullback W.ι).map α) hiso) w))
+      (schemeStalkLinearEquiv (@asIso _ _ _ _ ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α) hiso) w))
 
 /-- A module isomorphic to a finite free module on an open is flat over a flat base at every
 point of that open. -/
 private theorem isFlatOverAt_of_isIso_freeMap_on_open
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] {F : X.Modules} {r : ℕ}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] {F : X.Modules} {r : ℕ}
     (α : (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ F)
-    (W : X.Opens) (hαW : IsIso ((Scheme.Modules.pullback W.ι).map α))
+    (W : X.Opens) (hαW : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α))
     (z : X) (hz : z ∈ W) :
     AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F z :=
   (AlgebraicGeometry.isFlatOverAt_iff_modulePullback_isFlatOverAt W.ι f F ⟨z, hz⟩
-      ((Flat.iff_flat_stalkMap W.ι).mp inferInstance ⟨z, hz⟩)).mpr
+      ((AlgebraicGeometry.Flat.iff_flat_stalkMap W.ι).mp inferInstance ⟨z, hz⟩)).mpr
     (isFlatOverAt_pullback_of_isIso_freeMap f α W hαW ⟨z, hz⟩)
 
 /-- A finite coproduct of copies of the structure sheaf is of finite type. -/
-instance isFiniteType_coproductUnit {X : Scheme.{u}} (r : ℕ) :
+instance isFiniteType_coproductUnit {X : AlgebraicGeometry.Scheme.{u}} (r : ℕ) :
     (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules).IsFiniteType :=
   Stacks.SheafOfModules.isFiniteType_of_iso.{u}
     (Stacks.StalkFreeBridge.coproductUnitIsoFree (X := X) r).symm
 
 /-- A finite coproduct of copies of the structure sheaf is quasi-coherent. -/
-instance isQuasicoherent_coproductUnit {X : Scheme.{u}} (r : ℕ) :
+instance isQuasicoherent_coproductUnit {X : AlgebraicGeometry.Scheme.{u}} (r : ℕ) :
     (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules).IsQuasicoherent := by
   let e : (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules) ≅
       (SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin r)) : X.Modules) :=
@@ -620,12 +622,12 @@ This is the conjunction of Stacks 05IA — flatness of `F` at the generic point 
 makes the localization of `α` universally injective there — and Stacks 05CL, which assembles
 those local statements. -/
 theorem universallyInjective_schemeApp_of_isIso_on_open
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyIntegral f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyIntegral f]
     {F : X.Modules} [F.IsQuasicoherent] [F.IsFiniteType]
     {r : ℕ} (α : (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ F)
     (W : X.Opens) (hWsurj : Function.Surjective (W.ι ≫ f).base)
-    (hαW : IsIso ((Scheme.Modules.pullback W.ι).map α))
+    (hαW : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).map α))
     (hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens)) :
     letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
     letI : Module Γ(S, ⊤)
@@ -637,7 +639,7 @@ theorem universallyInjective_schemeApp_of_isIso_on_open
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     haveI : IsScalarTower Γ(S, ⊤) Γ(X, ⊤) Γ(F, ⊤) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    _root_.UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤)) := by
+    UniversallyInjective ((schemeAppLinearMap α ⊤).restrictScalars Γ(S, ⊤)) := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
   let : Module Γ(S, ⊤)
       Γ((∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules), ⊤) :=
@@ -649,17 +651,17 @@ theorem universallyInjective_schemeApp_of_isIso_on_open
   have : IsScalarTower Γ(S, ⊤) Γ(X, ⊤) Γ(F, ⊤) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have hfp : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-    f.finitePresentation_appLE (isAffineOpen_top S) (isAffineOpen_top X) hUV
+    f.finitePresentation_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) hUV
   have hflatalg : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-    f.flat_appLE (isAffineOpen_top S) (isAffineOpen_top X) hUV
+    f.flat_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) hUV
   have hfin : Module.Finite Γ(X, ⊤) Γ(F, ⊤) :=
-    finite_sections_of_isAffineOpen F ⊤ (isAffineOpen_top X)
-  set e := freeSectionsIso (X := X) ⊤ (isAffineOpen_top X) r
+    finite_sections_of_isAffineOpen F ⊤ (AlgebraicGeometry.isAffineOpen_top X)
+  set e := freeSectionsIso (X := X) ⊤ (AlgebraicGeometry.isAffineOpen_top X) r
   set a : (Fin r → Γ(X, ⊤)) →ₗ[Γ(X, ⊤)] Γ(F, ⊤) :=
     (schemeAppLinearMap α ⊤).comp e.inv.hom with ha
   have hmem : ∀ (q : Ideal Γ(X, ⊤)) [q.IsPrime]
       (hp : ((q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤))).IsPrime),
-      (isAffineOpen_top X).fromSpec
+      (AlgebraicGeometry.isAffineOpen_top X).fromSpec
         ⟨(q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤)), hp⟩ ∈ W := by
     intro q hq hp
     refine fromSpec_mem_of_surjective_on_base f hUV W hWsurj _ fun z hz => ?_
@@ -672,7 +674,7 @@ theorem universallyInjective_schemeApp_of_isIso_on_open
       Function.Bijective (a.rTensor (@Ideal.ResidueField Γ(X, ⊤) _
         ((q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤))) hp)) := by
     intro q hq hp
-    have hb := bijective_rTensor_residueField_of_isIso_on_open α (isAffineOpen_top X) W hαW
+    have hb := bijective_rTensor_residueField_of_isIso_on_open α (AlgebraicGeometry.isAffineOpen_top X) W hαW
       ((q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤))) (hmem q hp)
     rw [ha, LinearMap.rTensor_comp]
     simp only [LinearMap.coe_comp]
@@ -682,16 +684,16 @@ theorem universallyInjective_schemeApp_of_isIso_on_open
       Module.Flat Γ(S, ⊤) (LocalizedModule (@Ideal.primeCompl Γ(X, ⊤) _
         ((q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤))) hp) Γ(F, ⊤)) := by
     intro q hq hp
-    have hkey := flat_localizedModule_sections_of_isFlatOverAt f F (isAffineOpen_top S)
-      (isAffineOpen_top X) hUV (Set.mem_univ _ : _ ∈ (⊤ : X.Opens))
+    have hkey := flat_localizedModule_sections_of_isFlatOverAt f F (AlgebraicGeometry.isAffineOpen_top S)
+      (AlgebraicGeometry.isAffineOpen_top X) hUV (Set.mem_univ _ : _ ∈ (⊤ : X.Opens))
       (isFlatOverAt_of_isIso_freeMap_on_open f α W hαW _ (hmem q hp))
-    rwa [show (isAffineOpen_top X).primeIdealOf
-        ⟨(isAffineOpen_top X).fromSpec
+    rwa [show (AlgebraicGeometry.isAffineOpen_top X).primeIdealOf
+        ⟨(AlgebraicGeometry.isAffineOpen_top X).fromSpec
           ⟨(q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤)), hp⟩, Set.mem_univ _⟩ =
         ⟨(q.under Γ(S, ⊤)).map (algebraMap Γ(S, ⊤) Γ(X, ⊤)), hp⟩ from
-      primeIdealOf_fromSpec (isAffineOpen_top X) _ _] at hkey
-  have : GeometricallyIntegral
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) :=
+      primeIdealOf_fromSpec (AlgebraicGeometry.isAffineOpen_top X) _ _] at hkey
+  have : AlgebraicGeometry.GeometricallyIntegral
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)))) :=
     geometricallyIntegral_specMap_appLE f hUV
   exact universallyInjective_of_linearEquiv
     ((e.toLinearEquiv.symm).restrictScalars Γ(S, ⊤))
@@ -700,3 +702,4 @@ theorem universallyInjective_schemeApp_of_isIso_on_open
 end AlgebraicGeometry
 
 end
+end Stacks

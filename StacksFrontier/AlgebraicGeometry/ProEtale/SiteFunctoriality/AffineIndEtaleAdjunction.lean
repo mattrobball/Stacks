@@ -60,8 +60,9 @@ Making the factors implicit-reducible lets the elaborator perform them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -112,8 +113,8 @@ private theorem appTop_map_comp_eq {S T W : B.Scheme} (f : S ⟶ T) (g : T ⟶ W
 
 /-- On global sections, base change along `i` is compatible with the first projections of the
 two fibre products. -/
-theorem affineIndEtaleBaseChange_map_comp_fst_appTop (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChange_map_comp_fst_appTop (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     (B.inclusion.map (pullback.fst V.obj.obj.hom i)).appTop ≫
         Under.Hom.right ((rebaseIndEtaleAlongIso (affineClosedImmersionRingData B i).2).map
@@ -125,8 +126,8 @@ theorem affineIndEtaleBaseChange_map_comp_fst_appTop (i : Z ⟶ X) [IsAffine X.o
 
 /-- On global sections, base change along `i` is compatible with the second projections of the
 two fibre products. -/
-theorem affineIndEtaleBaseChange_map_comp_snd_appTop (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChange_map_comp_snd_appTop (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     (B.inclusion.map (pullback.snd V.obj.obj.hom i)).appTop ≫
         Under.Hom.right ((rebaseIndEtaleAlongIso (affineClosedImmersionRingData B i).2).map
@@ -139,8 +140,8 @@ theorem affineIndEtaleBaseChange_map_comp_snd_appTop (i : Z ⟶ X) [IsAffine X.o
 
 /-- The inverse of the comparison isomorphism for base change composed with it is the identity
 of underlying rings. -/
-theorem affineIndEtaleBaseChangeSiteRingIso_right_inv_hom_id (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChangeSiteRingIso_right_inv_hom_id (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).symm.hom.hom ≫
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).hom.hom = 𝟙 _ :=
@@ -151,8 +152,8 @@ theorem affineIndEtaleBaseChangeSiteRingIso_right_inv_hom_id (i : Z ⟶ X) [IsAf
       (affineIndEtaleBaseChangeSiteRingIso B i U)).inv_hom_id
 
 /-- The first pushout branch of the naturality of the base-change comparison. -/
-theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inl (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inl (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     pushout.inl (B.inclusion.map V.obj.obj.hom).appTop
         (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) ≫
@@ -186,8 +187,8 @@ theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inl (i : Z ⟶ X) [IsAffi
   exact Category.assoc _ _ _
 
 /-- The second pushout branch of the naturality of the base-change comparison. -/
-theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inr (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inr (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     pushout.inr (B.inclusion.map V.obj.obj.hom).appTop
         (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) ≫
@@ -220,8 +221,8 @@ theorem affineIndEtaleBaseChangeSiteRingIso_naturality_inr (i : Z ⟶ X) [IsAffi
 
 /-- Quotient base change of a morphism is conjugate, through the base-change comparison, to
 base change of that morphism on global sections. -/
-theorem affineIndEtaleBaseChangeSiteRing_map_eq (i : Z ⟶ X) [IsAffine X.obj] [IsAffine Z.obj]
-    [IsClosedImmersion (B.inclusion.map i)] {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
+theorem affineIndEtaleBaseChangeSiteRing_map_eq (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     Under.Hom.right ((indEtaleQuotientBaseChange Γ(X.obj, ⊤)
         (affineClosedImmersionRingData B i).1).map
           ((affineIndEtaleGlobalSections B X).map f).unop).hom =
@@ -234,8 +235,8 @@ theorem affineIndEtaleBaseChangeSiteRing_map_eq (i : Z ⟶ X) [IsAffine X.obj] [
     (affineIndEtaleBaseChangeSiteRingIso_naturality_inr B i f)
 
 /-- The comparison isomorphism for base change is natural, on underlying rings. -/
-theorem affineIndEtaleBaseChangeSiteRingIso_naturality (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+theorem affineIndEtaleBaseChangeSiteRingIso_naturality (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : AffineIndEtaleProetale B X} (f : U ⟶ V) :
     Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i V).symm.hom.hom ≫
       Under.Hom.right ((indEtaleQuotientBaseChange Γ(X.obj, ⊤)
@@ -260,8 +261,8 @@ theorem affineIndEtaleBaseChangeSiteRingIso_naturality (i : Z ⟶ X) [IsAffine X
 
 /-- The comparison isomorphism for base change, read in the opposite category, where the
 lifting adjunction lives. -/
-def affineIndEtaleBaseChangeSiteRingIsoOp (i : Z ⟶ X) [IsAffine X.obj] [IsAffine Z.obj]
-    [IsClosedImmersion (B.inclusion.map i)] (U : AffineIndEtaleProetale B X) :
+def affineIndEtaleBaseChangeSiteRingIsoOp (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (U : AffineIndEtaleProetale B X) :
     (affineIndEtaleGlobalSections B X ⋙ (indEtaleQuotientBaseChange Γ(X.obj, ⊤)
       (affineClosedImmersionRingData B i).1).op).obj U ≅
       (affineIndEtaleBaseChange B i ⋙ affineIndEtaleGlobalSections B Z ⋙
@@ -277,7 +278,7 @@ def affineIndEtaleBaseChangeSiteRingIsoOp (i : Z ⟶ X) [IsAffine X.obj] [IsAffi
 
 /-- Reading an object of the affine ind-étale site of `S` as an ind-étale algebra is fully
 faithful. -/
-def affineIndEtaleGlobalSections_fullyFaithful (S : B.Scheme) [IsAffine S.obj] :
+def affineIndEtaleGlobalSections_fullyFaithful (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     (affineIndEtaleGlobalSections B S).FullyFaithful := by
   letI : (affineIndEtaleGlobalSections B S).Full := affineIndEtaleGlobalSections_full B S
   letI : (affineIndEtaleGlobalSections B S).Faithful :=
@@ -286,11 +287,12 @@ def affineIndEtaleGlobalSections_fullyFaithful (S : B.Scheme) [IsAffine S.obj] :
 
 /-- Reading an object of the affine ind-étale site of `Z` as an ind-étale `Γ(X, ⊤)`-algebra
 through the closed immersion `i` is fully faithful. -/
-def affineIndEtaleGlobalSectionsRebase_fullyFaithful (i : Z ⟶ X) [IsAffine X.obj]
-    [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+def affineIndEtaleGlobalSectionsRebase_fullyFaithful (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj]
+    [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (affineIndEtaleGlobalSections B Z ⋙
       rebaseIndEtaleAlongIso (affineClosedImmersionRingData B i).2).FullyFaithful :=
   (affineIndEtaleGlobalSections_fullyFaithful B Z).comp
     (rebaseIndEtaleAlongIso_fullyFaithful (affineClosedImmersionRingData B i).2)
 
 end AlgebraicGeometry.ProEtale
+end Stacks

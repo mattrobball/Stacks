@@ -29,7 +29,7 @@ by `x` with `dx ∈ IᵐP ∩ dP ⊆ d(IⁿP)` for `m` large, so modulo `Iⁿ` i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory LiftAcyclic CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.LiftAcyclic _root_.Stacks.CochainComplex.KFlatBifunctor
 open scoped TensorProduct
 
 universe u

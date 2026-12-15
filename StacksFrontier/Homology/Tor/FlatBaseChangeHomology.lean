@@ -13,6 +13,7 @@ public import StacksFrontier.Homology.Tor.ChangeOfRingsSystem
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalars
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -56,12 +57,13 @@ read on derived categories, which commutes with cohomology.
 * [The Stacks Project, Tag 08HW](https://stacks.math.columbia.edu/tag/08HW)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open scoped TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -107,7 +109,7 @@ private def derivedExtensionCompIso
   let α := D.functor.leftDerivedLift D.comparison
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ)) _
     (derivedExtensionCompComparison f g)
-  have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+  have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
       IsIso (α.app (DerivedCategory.Q.obj P)) := by
     have hD := D.comparison_isIso_of_kFlat P hP
     have hfP : IsIso ((totalDerivedExtensionScalars.{u, u, u} f).comparison.app P) :=
@@ -263,3 +265,4 @@ public def derivedBaseChangeHomologyIso_of_flat
 end RingTheory.TorIndependence
 
 end
+end Stacks

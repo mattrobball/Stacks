@@ -84,9 +84,10 @@ even typecheck as isomorphisms between functors of the same pair of categories.
 * [Stacks Project, Tag 0E2I](https://stacks.math.columbia.edu/tag/0E2I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -111,7 +112,7 @@ through which they agree (`derivedSheafHomPushforwardModelComparison_uniq`). -/
 def derivedSheafHomPushforwardModelComparison :
     (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
       S.derivedHomSheafFromPushforwardStructureSheaf :=
   S.derivedSheafHomExactSupportPushforwardNatIso.symm ≪≫
     S.derivedModulePushforwardDerivedSheafHomExactSupportIso
@@ -139,7 +140,7 @@ isomorphism of their targets intertwining them is determined. -/
 theorem derivedSheafHomPushforwardModelComparison_uniq
     (e : (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
       S.derivedHomSheafFromPushforwardStructureSheaf)
     (he : S.derivedSheafHomExactSupportPushforwardNatIso.hom ≫ e.hom =
       S.derivedModulePushforwardDerivedSheafHomExactSupportIso.hom) :
@@ -152,7 +153,7 @@ forms of that tag agree. -/
 theorem existsUnique_derivedSheafHomPushforwardModelComparison :
     ∃! e : (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ≅
       S.derivedHomSheafFromPushforwardStructureSheaf,
       S.derivedSheafHomExactSupportPushforwardNatIso.hom ≫ e.hom =
         S.derivedModulePushforwardDerivedSheafHomExactSupportIso.hom :=
@@ -169,7 +170,7 @@ factors through, by `bifunctorEvaluationAtOne_uniq`. -/
 def bifunctorEvaluationAtOne :
     (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ⟶
       𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :=
   S.derivedSheafHomPushforwardModelComparison.hom ≫ S.derivedEvaluationAtOne
 
@@ -205,7 +206,7 @@ theorem derivedSheafHomExactSupportPushforwardNatIso_hom_app_comp_bifunctorEvalu
 theorem bifunctorEvaluationAtOne_uniq
     (t : (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) ⟶
       𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))))
     (ht : S.derivedSheafHomExactSupportPushforwardNatIso.hom ≫ t =
       S.derivedModulePushforwardSheafHomExactSupportAdjunction.counit) :
@@ -217,3 +218,4 @@ theorem bifunctorEvaluationAtOne_uniq
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

@@ -37,17 +37,19 @@ subspaces of `X` and open subsets of `|X|` and through Stacks 03E4.
 * [Stacks Project, Tag 0EMK](https://stacks.math.columbia.edu/tag/0EMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point set of a quasi-compact open subspace is a compact subset of the point space. -/
 theorem isCompact_range_of_isQuasiCompactSpace {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -94,3 +96,4 @@ theorem isQuasiCompactSpace_preimage_of_isQuasiCompact {X Y : (BigFppfOver B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

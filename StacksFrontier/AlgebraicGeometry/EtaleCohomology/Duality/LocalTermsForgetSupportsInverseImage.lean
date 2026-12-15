@@ -37,7 +37,7 @@ forgetting of supports in Poincaré duality on an affine curve over `k̄`, in th
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory
-  AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+  AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 open Stacks.EtaleCohomology.ExtensionTorsor
 
 universe u
@@ -86,7 +86,7 @@ of the unit `F ≅ j^{-1} j_! F`. -/
 theorem extMap_comp_etaleModuleExtensionByZeroToDirectImage
     [HasExt.{u + 1} (EtaleModules.{u, 0} Λ Y)] [HasExt.{u + 1} (EtaleModules.{u, 0} Λ U)]
     (A : EtaleModules.{u, 0} Λ Y) (F : EtaleModules.{u, 0} Λ U) (n : ℕ)
-    (w : Ext.{u + 1} A ((etaleModuleExtensionByZero.{u, 0} Λ j).obj F) n) :
+    (w : Abelian.Ext.{u + 1} A ((etaleModuleExtensionByZero.{u, 0} Λ j).obj F) n) :
     Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} Λ j) A F n
         (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ j).app F))
           (add_zero n)) =
@@ -103,12 +103,12 @@ theorem injective_mapExactFunctor_inverseImage_of_iso
     [HasExt.{u + 1} (EtaleModules.{u, 0} Λ Y)] [HasExt.{u + 1} (EtaleModules.{u, 0} Λ U)]
     {G T : EtaleModules.{u, 0} Λ Y} (A : EtaleModules.{u, 0} Λ U)
     (e : G ≅ (etaleModuleExtensionByZero.{u, 0} Λ j).obj A) (i : ℕ) :
-    Function.Injective (fun y : Ext.{u + 1} G T i =>
+    Function.Injective (fun y : Abelian.Ext.{u + 1} G T i =>
       y.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ j)) := by
   intro y₁ y₂ h
   let R := etaleModuleRestriction.{u, 0} Λ j
   let ι := etaleModuleInverseImageRestrictionIso.{u, 0} Λ j
-  have hR : ∀ y : Ext.{u + 1} G T i, y.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ j) =
+  have hR : ∀ y : Abelian.Ext.{u + 1} G T i, y.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ j) =
       (Ext.mk₀ (ι.hom.app G)).comp ((y.mapExactFunctor R).comp (Ext.mk₀ (ι.inv.app T))
         (add_zero i)) (zero_add i) := fun y => by
     rw [← Ext.comp_assoc_of_third_deg_zero,
@@ -144,23 +144,23 @@ theorem mapUnit_bounds_of_forgetSupports
     [HasExt.{u + 1} (EtaleModules.{u, 0} (ZMod N) U)]
     (G : EtaleModules.{u, 0} (ZMod N) U) (M : EtaleModules.{u, 0} (ZMod N) Y)
     (e : M ≅ (etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) (c₁ c₂ n : ℕ)
-    (h₁ : ∀ w : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
+    (h₁ : ∀ w : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) n,
       Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod N) j) _ _ n
         (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G))
           (add_zero n)) = 0 → c₁ • w = 0)
-    (h₂ : ∀ x : Ext.{u + 1}
+    (h₂ : ∀ x : Abelian.Ext.{u + 1}
         ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))) G n,
-      ∃ w : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
+      ∃ w : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) n,
         Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod N) j) _ _ n
           (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G))
             (add_zero n)) = c₂ • x) :
-    (∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
+    (∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
       Stacks.ExtCup.mapUnit (etaleModuleInverseImage.{u, 0} (ZMod N) j) a = 0 → c₁ • a = 0) ∧
-    ∀ z : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) U))
+    ∀ z : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) U))
         ((etaleModuleInverseImage.{u, 0} (ZMod N) j).obj M) n,
-      ∃ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
+      ∃ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
         Stacks.ExtCup.mapUnit (etaleModuleInverseImage.{u, 0} (ZMod N) j) a = c₂ • z := by
   let R := etaleModuleRestriction.{u, 0} (ZMod N) j
   let Φ := etaleModuleInverseImage.{u, 0} (ZMod N) j
@@ -175,18 +175,18 @@ theorem mapUnit_bounds_of_forgetSupports
   have : IsIso c := by
     dsimp only [c, η]
     infer_instance
-  let β : Ext.{u + 1} (R.obj (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))) G n →+
-      Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) U)) (Φ.obj M) n :=
+  let β : Abelian.Ext.{u + 1} (R.obj (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))) G n →+
+      Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) U)) (Φ.obj M) n :=
     ((Ext.mk₀ d).precomp _ (zero_add n)).comp ((Ext.mk₀ c).postcomp _ (add_zero n))
   have hβ : Function.Bijective β :=
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso d n).comp
       (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso c n)
-  let fg := fun w : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
+  let fg := fun w : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) n =>
     Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod N) j) _ _ n
       (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G))
         (add_zero n))
-  have key : ∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
+  have key : ∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) M n,
       Stacks.ExtCup.mapUnit Φ a = β (fg (a.comp (Ext.mk₀ e.hom) (add_zero n))) := by
     intro a
     have hι := Stacks.ExtFunctorial.mk₀_comp_mapExactFunctor ι.hom
@@ -206,7 +206,7 @@ theorem mapUnit_bounds_of_forgetSupports
       Ext.comp_assoc_of_second_deg_zero, ← Ext.comp_assoc_of_third_deg_zero, hι,
       Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.hom_inv_id_app, Ext.comp_mk₀_id]
   have hinv : ∀ {X X' : EtaleModules.{u, 0} (ZMod N) Y} (e : X ≅ X')
-      (w : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) X n),
+      (w : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) X n),
       (w.comp (Ext.mk₀ e.hom) (add_zero n)).comp (Ext.mk₀ e.inv) (add_zero n) = w :=
     fun e w => by
     rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.hom_inv_id, Ext.comp_mk₀_id]

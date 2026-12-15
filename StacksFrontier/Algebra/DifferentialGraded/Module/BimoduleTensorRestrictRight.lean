@@ -99,9 +99,10 @@ following the encoding of Tag 09JJ used throughout this chapter.
   the canonical map `c_M : M ⊗_R R' → M ⊗_A A'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -251,3 +252,4 @@ def baseChangeTensorNatIso :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

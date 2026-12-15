@@ -70,14 +70,16 @@ the existence of a `SheafOfModules.GeneratingSections`.
 * [Stacks Project, Tag 0BS3](https://stacks.math.columbia.edu/tag/0BS3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -86,8 +88,8 @@ variable (k : Type u) [Field k]
 /-- **A globally generated invertible module on a proper integral curve has nonnegative
 degree.** Some member of a generating family does not vanish at a given point, so it is a
 nonzero global section, and [Stacks, Tag 0B40] part (1) applies. -/
-theorem invertibleCurveDegree_nonneg_of_generatingSections {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X]
+theorem invertibleCurveDegree_nonneg_of_generatingSections {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (σ : L.GeneratingSections) :
@@ -101,8 +103,8 @@ theorem invertibleCurveDegree_nonneg_of_generatingSections {X : Scheme.{u}}
 
 /-- The degree of the restriction of an integral tensor power is the power times the degree
 of the restriction: pullback commutes with the integral tensor powers. -/
-private theorem invertibleCurveDegree_modulePullback_tensorPower_eq_mul {X Y : Scheme.{u}}
-    (i : Y ⟶ X) (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
+private theorem invertibleCurveDegree_modulePullback_tensorPower_eq_mul {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ)
     [hP : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       ((RingedSpaceModuleAdjunction.modulePullback i.toLRSHom.toShHom).obj
@@ -126,8 +128,8 @@ private theorem invertibleCurveDegree_modulePullback_tensorPower_eq_mul {X Y : S
 
 /-- A negative power of an invertible module whose restriction to a proper curve has nonnegative
 degree has nonpositive degree on that curve. -/
-private theorem invertibleCurveDegree_modulePullback_tensorPower_nonpos {X Y : Scheme.{u}}
-    (i : Y ⟶ X) (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
+private theorem invertibleCurveDegree_modulePullback_tensorPower_nonpos {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {n : ℤ}
     (hn : n ≤ 0)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
@@ -145,8 +147,8 @@ private theorem invertibleCurveDegree_modulePullback_tensorPower_nonpos {X Y : S
 
 /-- **The restriction of a globally generated invertible module to a proper integral curve
 has nonnegative degree**: generating sections pull back to generating sections. -/
-theorem invertibleCurveDegree_modulePullback_nonneg_of_generatingSections {X Y : Scheme.{u}}
-    (i : Y ⟶ X) (g : Y ⟶ Spec (.of k)) [IsProper g] [IsIntegral Y]
+theorem invertibleCurveDegree_modulePullback_nonneg_of_generatingSections {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsIntegral Y]
     (hdim : topologicalKrullDim Y ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (σ : L.GeneratingSections)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
@@ -161,7 +163,7 @@ restriction of `ℒ` to a proper integral curve has nonnegative degree**: the re
 `ℒ^{⊗ m}` has nonnegative degree, and that degree is `m` times the degree of the restriction
 of `ℒ`. -/
 theorem invertibleCurveDegree_modulePullback_nonneg_of_generatingSections_tensorPower
-    {X Y : Scheme.{u}} (i : Y ⟶ X) (g : Y ⟶ Spec (.of k)) [IsProper g] [IsIntegral Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsIntegral Y]
     (hdim : topologicalKrullDim Y ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {m : ℤ} (hm : 0 < m)
     (σ : (tensorPower X.presheaf X.ringCatSheaf.property L m).GeneratingSections)
@@ -182,16 +184,16 @@ over `k` is globally generated, then `ℒ` has nonnegative degree on every ratio
 is the step of [Stacks, Tag 0E6Y] by which global generation of a power of the dualizing sheaf
 excludes rational tails, on which the dualizing sheaf has negative degree. -/
 theorem IsRationalTail.invertibleCurveDegree_nonneg_of_generatingSections_tensorPower
-    {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
+    {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim X ≤ 1) {C : X.IdealSheafData} (hC : IsRationalTail k X C)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {m : ℤ}
     (hm : 0 < m) (σ : (tensorPower X.presheaf X.ringCatSheaf.property L m).GeneratingSections) :
     haveI := RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme C.subschemeι L
-    0 ≤ invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k)))
+    0 ≤ invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
       ((StacksTag09NX.topologicalKrullDim_le_of_isClosedImmersion C.subschemeι).trans hdim)
       ((RingedSpaceModuleAdjunction.modulePullback C.subschemeι.toLRSHom.toShHom).obj L) := by
   have := RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme C.subschemeι L
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   exact invertibleCurveDegree_modulePullback_nonneg_of_generatingSections_tensorPower k
     C.subschemeι _ _ L hm σ
 
@@ -200,22 +202,22 @@ theorem IsRationalTail.invertibleCurveDegree_nonneg_of_generatingSections_tensor
 /-- **An invertible module of nonpositive degree on every irreducible component and of
 negative degree has no nonzero global sections.** By [Stacks, Tag 0E22] it either has no
 nonzero global sections or is trivial, and a trivial module has degree zero. -/
-theorem subsingleton_globalSections_of_invertibleCurveDegree_neg {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X] [ConnectedSpace X]
+theorem subsingleton_globalSections_of_invertibleCurveDegree_neg {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced X] [ConnectedSpace X]
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : ∀ (C : Set X) (hC : C ∈ irreducibleComponents X),
       haveI := RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι L
       invertibleCurveDegree k
-          ((Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι ≫ f)
           ((StacksTag09NX.topologicalKrullDim_le_of_isClosedImmersion
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι).trans hdim.le)
           ((RingedSpaceModuleAdjunction.modulePullback
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι.toLRSHom.toShHom).obj
             L) ≤ 0)
     (hneg : invertibleCurveDegree k f hdim.le L < 0) :
@@ -232,8 +234,8 @@ reduced, connected and equidimensional of dimension one, let `ℒ^{⊗ m}`, `m >
 generated and `deg(ℒ) > 0`. For `n < 0` the restriction of `ℒ^{⊗ n}` to an irreducible
 component `C` has degree `n · deg(ℒ|_C) ≤ 0`, because `deg(ℒ|_C) ≥ 0`, and `ℒ^{⊗ n}` has degree
 `n · deg(ℒ) < 0`. -/
-theorem subsingleton_globalSections_tensorPower_of_generatingSections {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X] [ConnectedSpace X]
+theorem subsingleton_globalSections_tensorPower_of_generatingSections {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced X] [ConnectedSpace X]
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {m : ℤ}
     (hm : 0 < m) (σ : (tensorPower X.presheaf X.ringCatSheaf.property L m).GeneratingSections)
@@ -243,9 +245,9 @@ theorem subsingleton_globalSections_tensorPower_of_generatingSections {X : Schem
   have := tensorPower_isInvertible X.presheaf X.ringCatSheaf.property L n
   refine subsingleton_globalSections_of_invertibleCurveDegree_neg k f hequi hdim _
     (fun C hC => ?_) ?_
-  · let Z := Scheme.IdealSheafData.vanishingIdeal
+  · let Z := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩
-    have : IsIntegral Z.subscheme :=
+    have : AlgebraicGeometry.IsIntegral Z.subscheme :=
       StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible _
         hC.1
     have := RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme Z.subschemeι L
@@ -270,7 +272,7 @@ variable (S : CohenMacaulayCurveSituation.{u})
 field `k`, which has no nontrivial idempotents. -/
 theorem connectedSpace : ConnectedSpace S.X := by
   have : IsIso S.f.appTop :=
-    (IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of S.k)).inv S.f.appTop :)
+    (IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S.k)).inv S.f.appTop :)
   exact Stacks.AmpleSectionConnected.connectedSpace_of_bijective_appTop S.f
     (ConcreteCategory.bijective_of_isIso S.f.appTop)
 
@@ -285,7 +287,7 @@ global sections ([Stacks, Tag 0E22]); by duality
 
 This is the vanishing in the genus `≥ 2` case of the proof of [Stacks, Tag 0E6Y], where
 `deg(ω_X) = 2g - 2 > 0`. -/
-theorem isZero_cohomologyOverField_one_dualizingSheafOverField_tensorPower [IsReduced S.X]
+theorem isZero_cohomologyOverField_one_dualizingSheafOverField_tensorPower [AlgebraicGeometry.IsReduced S.X]
     (hequi : TopologicalSpace.Equidimensional S.X)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField S.f)]
@@ -309,9 +311,9 @@ theorem isZero_cohomologyOverField_one_dualizingSheafOverField_tensorPower [IsRe
   have hH0 : Subsingleton Γ(tensorPower S.X.presheaf S.X.ringCatSheaf.property M (-1), ⊤) := by
     refine subsingleton_globalSections_of_invertibleCurveDegree_neg S.k S.f hequi
       S.dimension_one _ (fun C hC => ?_) ?_
-    · let Z := Scheme.IdealSheafData.vanishingIdeal
+    · let Z := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩
-      have : IsIntegral Z.subscheme :=
+      have : AlgebraicGeometry.IsIntegral Z.subscheme :=
         StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible _
           hC.1
       have := RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme Z.subschemeι ω
@@ -348,10 +350,11 @@ theorem isZero_cohomologyOverField_one_dualizingSheafOverField_tensorPower [IsRe
         (m - 1) ≪≫
       eqToIso (by rw [show (1 : ℤ) + (m - 1) = m by omega]; rfl)
   exact hH1.of_iso ((ModuleCat.restrictScalars _).mapIso
-    (((SheafOfModules.evaluation S.X.ringCatSheaf (op ⊤)).rightDerived 1).mapIso e.symm))
+    (((_root_.SheafOfModules.evaluation S.X.ringCatSheaf (op ⊤)).rightDerived 1).mapIso e.symm))
 
 end CohenMacaulayCurveSituation
 
 end AlgebraicGeometry
 
 end
+end Stacks

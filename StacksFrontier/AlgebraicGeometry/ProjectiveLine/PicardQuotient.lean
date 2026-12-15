@@ -99,9 +99,9 @@ theorem exists_iso_pullback_twistingSheaf
     (L : (Proj.basicOpen (grading k) f).toScheme.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible
       (Proj.basicOpen (grading k) f).toScheme.presheaf
-      (Proj.basicOpen (grading k) f).toScheme.ringCatIsSheaf L) :
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Proj.basicOpen (grading k) f).toScheme) L) :
     ∃ m : ℤ, Nonempty (L ≅ (Scheme.Modules.pullback (Proj.basicOpen (grading k) f).ι).obj
-      (twistingSheaf (grading k) m)) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m)) := by
   have := isLocallyNoetherian_proj k
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (Proj.basicOpen (grading k) f).toScheme.sheaf.obj
@@ -113,16 +113,16 @@ theorem exists_iso_pullback_twistingSheaf
   exact ⟨m, ⟨e ≪≫ (Scheme.Modules.pullback _).mapIso e'⟩⟩
 
 /-- The class in `Pic(ℙ¹_k ∖ V₊(f))` of the twist `𝒪(m)`. -/
-def complementTwistClass (m : ℤ) : (Proj.basicOpen (grading k) f).toScheme.picardGroup :=
+def complementTwistClass (m : ℤ) : (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) :=
   Stacks.SheafOfModules.pullbackPicardClass (Proj.basicOpen (grading k) f).ι
-    (twistingSheaf (grading k) m) (Stacks.PicardUFD.isInvertible_twistingSheaf k 1 m)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m) (Stacks.PicardUFD.isInvertible_twistingSheaf k 1 m)
 
 /-- **The map `ℤ → Pic(ℙ¹_k ∖ V₊(f))` is surjective.** -/
 theorem surjective_complementTwistClass : Function.Surjective (complementTwistClass f) := by
   intro c
   obtain ⟨L, hL, hLc⟩ := Stacks.SheafOfModules.exists_picardClass_eq
     (Proj.basicOpen (grading k) f).toScheme.presheaf
-    (Proj.basicOpen (grading k) f).toScheme.ringCatIsSheaf c
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (Proj.basicOpen (grading k) f).toScheme) c
   obtain ⟨m, ⟨e⟩⟩ := exists_iso_pullback_twistingSheaf f L hL
   refine ⟨m, ?_⟩
   rw [← hLc]
@@ -134,12 +134,12 @@ theorem complementTwistClass_add (m m' : ℤ) :
   have hm := Stacks.PicardUFD.isInvertible_twistingSheaf k 1 m
   have hm' := Stacks.PicardUFD.isInvertible_twistingSheaf k 1 m'
   have htens := Stacks.SheafOfModules.isInvertible_schemeTensor
-    (AlgebraicGeometry.Proj (grading k)) (twistingSheaf (grading k) m)
-    (twistingSheaf (grading k) m') hm hm'
+    (AlgebraicGeometry.Proj (grading k)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m') hm hm'
   have h1 : complementTwistClass f m + complementTwistClass f m' =
       Stacks.SheafOfModules.pullbackPicardClass (Proj.basicOpen (grading k) f).ι
         (Stacks.SheafOfModules.schemeTensor (AlgebraicGeometry.Proj (grading k))
-          (twistingSheaf (grading k) m) (twistingSheaf (grading k) m')) htens :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) m')) htens :=
     (Stacks.SheafOfModules.pullbackPicardClass_tensorSheaf _ _ _ hm hm' htens).symm
   rw [h1]
   exact Stacks.SheafOfModules.pullbackPicardClass_congr _ _ _ _ htens
@@ -152,13 +152,13 @@ theorem complementTwistClass_mul_degree {d : ℕ} (hf : f ∈ grading k d) (n : 
     complementTwistClass f (n * d) = 0 :=
   (Stacks.SheafOfModules.pullbackPicardClass_eq_zero_iff _ _ _).mpr
     ⟨((Scheme.Modules.restrictFunctorIsoPullback
-        (Proj.basicOpen (grading k) f).ι).app (twistingSheaf (grading k) (n * d))).symm ≪≫
+        (Proj.basicOpen (grading k) f).ι).app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) (n * d))).symm ≪≫
       Stacks.AlgebraicGeometry.ProjInvertibleLocus.restrictIsoUnitOfOverIsoUnit _ _
         (Stacks.AlgebraicGeometry.ProjTrivialization.twistingSheafOverBasicOpenIsoUnit
           (grading k) hf n)⟩
 
 /-- **The homomorphism `ℤ → Pic(ℙ¹_k ∖ V₊(f))`**, `m ↦ 𝒪(m)|_X`. -/
-def complementTwistHom : ℤ →+ (Proj.basicOpen (grading k) f).toScheme.picardGroup :=
+def complementTwistHom : ℤ →+ (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) :=
   AddMonoidHom.mk' (complementTwistClass f) (complementTwistClass_add f)
 
 /-- The homomorphism `ℤ → Pic(X)` sends `m` to the class of `𝒪(m)|_X`. -/
@@ -168,8 +168,8 @@ theorem complementTwistHom_apply (m : ℤ) :
 
 /-- **The restriction homomorphism `Pic(ℙ¹_k) → Pic(X)`** for `X = ℙ¹_k ∖ V₊(f)`, defined
 through the isomorphism `ℤ ≃ Pic(ℙ¹_k)` of [Stacks, Tag 0BXJ]. -/
-def complementRestrictHom : (AlgebraicGeometry.Proj (grading k)).picardGroup →+
-    (Proj.basicOpen (grading k) f).toScheme.picardGroup :=
+def complementRestrictHom : (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.Proj (grading k))) →+
+    (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) :=
   (complementTwistHom f).comp
     (Stacks.PicardUFD.twistPicardAddEquiv k 1 Nat.one_pos).symm.toAddMonoidHom
 
@@ -186,12 +186,12 @@ theorem complementRestrictHom_twistPicardHom (m : ℤ) :
 `𝒪_{ℙ¹}`-module to the class of its restriction to `X = ℙ¹_k ∖ V₊(f)`. -/
 theorem complementRestrictHom_picardClass (L : (AlgebraicGeometry.Proj (grading k)).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj (grading k)).presheaf
-      (AlgebraicGeometry.Proj (grading k)).ringCatIsSheaf L) :
-    complementRestrictHom f ((AlgebraicGeometry.Proj (grading k)).picardClass L hL) =
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj (grading k))) L) :
+    complementRestrictHom f ((AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (grading k)) L hL)) =
       Stacks.SheafOfModules.pullbackPicardClass (Proj.basicOpen (grading k) f).ι L hL := by
   obtain ⟨m, ⟨e⟩⟩ := Stacks.PicardUFD.exists_iso_twistingSheaf_general k 1 L hL
   have hm := Stacks.PicardUFD.isInvertible_twistingSheaf k 1 m
-  have h1 : (AlgebraicGeometry.Proj (grading k)).picardClass L hL =
+  have h1 : (AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (grading k)) L hL) =
       Stacks.PicardUFD.twistPicardHom k 1 m :=
     (AlgebraicGeometry.Scheme.picardClass_eq_iff _ _ _ hL hm).mpr ⟨e⟩
   rw [h1, complementRestrictHom_twistPicardHom]
@@ -209,7 +209,7 @@ theorem surjective_complementRestrictHom : Function.Surjective (complementRestri
 
 /-- **`Pic(X)` is killed by `d = deg f`.** -/
 theorem nsmul_degree_eq_zero {d : ℕ} (hf : f ∈ grading k d)
-    (c : (Proj.basicOpen (grading k) f).toScheme.picardGroup) : d • c = 0 := by
+    (c : (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme)) : d • c = 0 := by
   obtain ⟨m, rfl⟩ := surjective_complementTwistClass f c
   have h2 : d • complementTwistClass f m = complementTwistClass f (m * d) := by
     change d • complementTwistHom f m = complementTwistHom f (m * d)
@@ -221,7 +221,7 @@ theorem nsmul_degree_eq_zero {d : ℕ} (hf : f ∈ grading k d)
 /-- **The homomorphism `ℤ/dℤ → Pic(X)`** induced by `ℤ → Pic(X)`, for `X = ℙ¹_k ∖ V₊(f)` and
 `d = deg f`. -/
 def complementZModHom {d : ℕ} (hf : f ∈ grading k d) :
-    ZMod d →+ (Proj.basicOpen (grading k) f).toScheme.picardGroup :=
+    ZMod d →+ (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) :=
   ZMod.lift d ⟨complementTwistHom f, by simpa using complementTwistClass_mul_degree f hf 1⟩
 
 /-- The homomorphism `ℤ/dℤ → Pic(X)` sends the class of `m` to the class of `𝒪(m)|_X`. -/
@@ -247,7 +247,7 @@ theorem nsmul_finrank_residueField_eq_zero {d : ℕ} {f : MvPolynomial (Fin 2) k
     (hf : f.IsHomogeneous d) (hirr : Irreducible f)
     (hX : ¬ MvPolynomial.X (1 : Fin 2) ∣ f)
     [(Ideal.span {dehomogenize k f}).IsPrime]
-    (c : (Proj.basicOpen (grading k) f).toScheme.picardGroup) :
+    (c : (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme)) :
     Module.finrank k (Ideal.span {dehomogenize k f}).ResidueField • c = 0 := by
   rw [finrank_residueField_span_dehomogenize hf hirr hX]
   exact nsmul_degree_eq_zero f (mem_grading hf) c
@@ -264,14 +264,14 @@ theorem dvd_of_complementTwistClass_natCast_eq_zero {d m : ℕ} {f : MvPolynomia
   · obtain ⟨e0⟩ := (Stacks.SheafOfModules.pullbackPicardClass_eq_zero_iff _ _ _).mp hzero
     have erest : Scheme.Modules.restrict
           (show (AlgebraicGeometry.Proj (grading k)).Modules from
-            twistingSheaf (grading k) (m : ℤ))
+            AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) (m : ℤ))
           (Proj.basicOpen (grading k) f).ι ≅
         SheafOfModules.unit (Proj.basicOpen (grading k) f).toScheme.ringCatSheaf :=
       (Scheme.Modules.restrictFunctorIsoPullback (Proj.basicOpen (grading k) f).ι).app _ ≪≫ e0
     have s := Stacks.SheafOfModules.generatorOfOverIso _
       (Stacks.AlgebraicGeometry.TwistMapsInvertible.overIsoUnitOfRestrictIsoUnit
         (show (AlgebraicGeometry.Proj (grading k)).Modules from
-          twistingSheaf (grading k) (m : ℤ))
+          AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading k) (m : ℤ))
         (Proj.basicOpen (grading k) f) erest)
     obtain ⟨n, hh, hhmem, hdvd⟩ :=
       exists_dvd_of_generatorSections (mem_grading hf) hdpos (m : ℤ) s
@@ -328,7 +328,7 @@ irreducible form `f` of degree `d`, and let `X = ℙ¹_k ∖ {t}`. The surjectio
 `ℤ/dℤ ≃+ Pic(X)` induced by the displayed surjection, `d = deg f = [κ(t) : k]`"]
 def complementZModEquiv {d : ℕ} {f : MvPolynomial (Fin 2) k}
     (hf : f.IsHomogeneous d) (hirr : Irreducible f) :
-    ZMod d ≃+ (Proj.basicOpen (grading k) f).toScheme.picardGroup :=
+    ZMod d ≃+ (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) :=
   AddEquiv.ofBijective (complementZModHom f (mem_grading hf))
     ⟨injective_complementZModHom hf hirr, surjective_complementZModHom f (mem_grading hf)⟩
 
@@ -339,7 +339,7 @@ degree `d > 1`, equivalently is not a `k`-rational point, then the Picard group 
 when `d = [κ(t) : k] > 1`; this is what makes the example a counterexample to Tag 0CC5"]
 theorem nontrivial_picardGroup_basicOpen {d : ℕ} {f : MvPolynomial (Fin 2) k}
     (hf : f.IsHomogeneous d) (hirr : Irreducible f) (hd : 2 ≤ d) :
-    Nontrivial (Proj.basicOpen (grading k) f).toScheme.picardGroup := by
+    Nontrivial (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme) := by
   refine ⟨⟨complementTwistClass f 1, 0, fun hcon => ?_⟩⟩
   have hdvd : (d : ℤ) ∣ 1 := dvd_of_complementTwistClass_eq_zero hf hirr hcon
   have := Int.le_of_dvd one_pos hdvd
@@ -352,7 +352,7 @@ theorem card_eq_finrank_residueField {d : ℕ} {f : MvPolynomial (Fin 2) k}
     (hX : ¬ MvPolynomial.X (1 : Fin 2) ∣ f)
     [(Ideal.span {dehomogenize k f}).IsPrime] :
     Nonempty (ZMod (Module.finrank k (Ideal.span {dehomogenize k f}).ResidueField) ≃+
-      (Proj.basicOpen (grading k) f).toScheme.picardGroup) :=
+      (AlgebraicGeometry.Scheme.picardGroup (Proj.basicOpen (grading k) f).toScheme)) :=
   ⟨finrank_residueField_span_dehomogenize hf hirr hX ▸ complementZModEquiv hf hirr⟩
 
 end Stacks.ProjectiveLine

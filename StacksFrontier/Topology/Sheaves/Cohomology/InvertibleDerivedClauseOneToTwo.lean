@@ -31,12 +31,12 @@ to clause (2).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open Opposite TopologicalSpace StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open Opposite TopologicalSpace _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.Cohomology.MonoidalDerived
 
 universe u d
@@ -48,10 +48,10 @@ variable (X : RingedSpace.{u, u})
 attribute [local instance] HasDerivedCategory.standard in
 /-- **A tensor inverse in `D(𝒪_X)` restricts to a derived tensor pairing of local strictly perfect
 representatives.** -/
-public def localDerivedPairing [HasDerivedCategory.{d} (Mod X.sheaf)] (W : Opens X.carrier)
+public def localDerivedPairing [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (W : Opens X.carrier)
     (M N : DerivedModules X.sheaf)
     (e : letI := derivedCategoryMonoidalCategory X; M ⊗ N ≅ 𝟙_ (DerivedModules X.sheaf))
-    (P P' : CochainComplex (Mod (X.restrict W.isOpenEmbedding).sheaf) ℤ)
+    (P P' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf) ℤ)
     (hP : IsStrictlyPerfect P) (hP' : IsStrictlyPerfect P')
     (φ : DerivedCategory.Q.obj P ≅
       (LeftDualPerfect.restrictMod X W).mapDerivedCategory.obj M)
@@ -65,8 +65,8 @@ public def localDerivedPairing [HasDerivedCategory.{d} (Mod X.sheaf)] (W : Opens
   letI := derivedCategoryMonoidalCategory (X.restrict W.isOpenEmbedding)
   letI := LeftDualPerfect.restrictDerivedMonoidal X W
   ((symmetricMonoidalDerivedCategory (X.restrict W.isOpenEmbedding)).comparison P P'
-      (RingedSpace.KFlatDerivedPullback.kFlat_of_isStrictlyPerfect P hP)
-      (RingedSpace.KFlatDerivedPullback.kFlat_of_isStrictlyPerfect P' hP')).symm ≪≫
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.kFlat_of_isStrictlyPerfect P hP)
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.kFlat_of_isStrictlyPerfect P' hP')).symm ≪≫
     tensorIso φ φ' ≪≫ Functor.Monoidal.μIso _ M N ≪≫
     (LeftDualPerfect.restrictMod X W).mapDerivedCategory.mapIso e ≪≫
     (Functor.Monoidal.εIso _).symm ≪≫
@@ -74,7 +74,7 @@ public def localDerivedPairing [HasDerivedCategory.{d} (Mod X.sheaf)] (W : Opens
 
 /-- A complex of `𝒪_Y`-modules, in the spelling of the module category over the ring sheaf. -/
 public abbrev modComplex {Y : RingedSpace.{u, u}} (K : CochainComplex (OXMod.{u} Y) ℤ) :
-    CochainComplex (Mod.{u} Y.sheaf) ℤ :=
+    CochainComplex (SheafOfModules.DerivedMonoidal.Mod.{u} Y.sheaf) ℤ :=
   K
 
 variable {X} in
@@ -83,20 +83,20 @@ isomorphic in the derived category to the restriction of the complex to `W`. -/
 public def localFactorIso {U W : Opens X.carrier} (h : W ≤ U)
     (E : CochainComplex (OXMod.{u} X) ℤ)
     (P : CochainComplex (OXMod.{u} (X.restrict U.isOpenEmbedding)) ℤ)
-    (f : P ⟶ ((RingedSpace.restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)
+    (f : P ⟶ ((AlgebraicGeometry.RingedSpace.restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)
     (hf : QuasiIso f) :
     DerivedCategory.Q.obj
-        (modComplex.{u} (((X.restrictModulesOfLE h).mapHomologicalComplex
+        (modComplex.{u} ((((AlgebraicGeometry.RingedSpace.restrictModulesOfLE X h)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P)) ≅
       DerivedCategory.Q.obj
         (((LeftDualPerfect.restrictMod X W).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E) :=
-  (_root_.CochainComplex.derivedIsoOfQuasiIso
-      (((X.restrictModulesOfLE h).mapHomologicalComplex (ComplexShape.up ℤ)).map f)
+  (Stacks.CochainComplex.derivedIsoOfQuasiIso
+      ((((AlgebraicGeometry.RingedSpace.restrictModulesOfLE X h)).mapHomologicalComplex (ComplexShape.up ℤ)).map f)
       (@HomologicalComplex.quasiIso_map_of_preservesHomology _ _ _ _ _ _ _ _ _ _ f
-        (X.restrictModulesOfLE h) _ _ _ _ _ _ hf) ≪≫
+        ((AlgebraicGeometry.RingedSpace.restrictModulesOfLE X h)) _ _ _ _ _ _ hf) ≪≫
     DerivedCategory.Q.mapIso
-      ((NatIso.mapHomologicalComplex (X.restrictModulesOfLECompIso h)
+      ((NatIso.mapHomologicalComplex ((AlgebraicGeometry.RingedSpace.restrictModulesOfLECompIso X h))
         (ComplexShape.up ℤ)).app E) :)
 
 variable {X} in
@@ -110,10 +110,10 @@ public def homologyIsoOfDerivedIso {W : Opens X.carrier}
         (ComplexShape.up ℤ)).obj E)) (k : ℤ) :
     (restrictModules X W).obj (E.homology k) ≅ (modComplex.{u} P).homology k :=
   (restrictModulesHomologyIso E W k).symm ≪≫
-    ((DerivedCategory.homologyFunctorFactors (Mod (X.restrict W.isOpenEmbedding).sheaf) k).app
+    ((DerivedCategory.homologyFunctorFactors (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf) k).app
       _).symm ≪≫
-    (DerivedCategory.homologyFunctor (Mod (X.restrict W.isOpenEmbedding).sheaf) k).mapIso ψ.symm ≪≫
-    (DerivedCategory.homologyFunctorFactors (Mod (X.restrict W.isOpenEmbedding).sheaf) k).app
+    (DerivedCategory.homologyFunctor (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf) k).mapIso ψ.symm ≪≫
+    (DerivedCategory.homologyFunctorFactors (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf) k).app
       (modComplex.{u} P)
 
 /-- **The implication `(1) ⟹ (2)` of Stacks 0FPG.** If `M` is an invertible object of `D(𝒪_X)`,
@@ -122,7 +122,7 @@ there is a locally finite direct product decomposition `𝒪_X = ∏ 𝒪_n` and
 @[stacks 0FPG "clause (1) implies clause (2): an invertible object of D(𝒪_X) has a locally finite \
 invertible module decomposition"]
 public theorem hasInvertibleModuleDecomposition_of_isInvertibleObject
-    [inst : HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hM : IsInvertibleObject M) : HasInvertibleModuleDecomposition X M := by
   classical
   let := derivedCategoryMonoidalCategory X
@@ -146,9 +146,9 @@ public theorem hasInvertibleModuleDecomposition_of_isInvertibleObject
     let W := U i ⊓ U' j
     let ψ := localFactorIso (inf_le_left : W ≤ U i) E (P i) (f i) (hf i)
     let ψ' := localFactorIso (inf_le_right : W ≤ U' j) E' (P' j) (f' j) (hf' j)
-    have hPw := RingedSpace.isStrictlyPerfect_restrictModulesOfLE (inf_le_left : W ≤ U i) (hP i)
+    have hPw := AlgebraicGeometry.RingedSpace.isStrictlyPerfect_restrictModulesOfLE (inf_le_left : W ≤ U i) (hP i)
     have hPw' :=
-      RingedSpace.isStrictlyPerfect_restrictModulesOfLE (inf_le_right : W ≤ U' j) (hP' j)
+      AlgebraicGeometry.RingedSpace.isStrictlyPerfect_restrictModulesOfLE (inf_le_right : W ≤ U' j) (hP' j)
     let ρ := (LeftDualPerfect.restrictMod X W).mapDerivedCategory
     let φ := fun {E₀ : CochainComplex (OXMod.{u} X) ℤ} {M₀ : DerivedModules X.sheaf}
         (e₀ : (DerivedCategory.Q.obj E₀ : DerivedCategory.{d} (OXMod.{u} X)) ≅ M₀)
@@ -178,7 +178,7 @@ to
 3. there is an open covering `X = ⋃ U_i` and for each `i` an integer `n_i` such that `M|_{U_i}` is
    represented by an invertible `𝒪_{U_i}`-module placed in degree `n_i`. -/
 @[stacks 0FPG]
-public theorem isInvertibleObject_tfae [inst : HasDerivedCategory.{d} (Mod X.sheaf)]
+public theorem isInvertibleObject_tfae [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
     (M : DerivedModules X.sheaf) :
     [IsInvertibleObject M, HasInvertibleModuleDecomposition X M].TFAE ∧
       (IsInvertibleObject M → @Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} X inst M) ∧

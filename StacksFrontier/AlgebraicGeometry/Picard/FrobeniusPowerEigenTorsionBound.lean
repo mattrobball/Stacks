@@ -28,8 +28,8 @@ of an open curve are bounded: a power `F^m` fixes the finitely many points at in
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ whose degree is divisible by `m`. The class descends to a finite stage `E₁`, s
 `E₁ ⊔ E`, and `F^j` fixes `E`, so `[E : k] ∣ j` and `m ∣ j`. -/
 theorem galoisTwist_fixed_of_frobenius_pow_fixed (X : Over (Spec (.of k)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left] (m : ℕ)
-    (x : ofScheme (SchemeOver.baseChange k K X))
+    (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X))
     (hx : schemePullbackClass
       (galoisTwist k K X (FiniteField.frobeniusAlgEquivOfAlgebraic k K ^ m)) x = x)
     (E : IntermediateField k K) [FiniteDimensional k E] (hm : m ∣ Module.finrank k E)
@@ -134,9 +134,9 @@ private theorem natCard_ker_torsionByRestrict_sub_id_le {A : Type*} [AddCommGrou
     exact Subtype.ext (Subtype.ext (congrArg Subtype.val h :))
 
 variable {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k)))
-  [IsProper Y.hom] [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [IsCurve k Y.hom]
+  [IsProper Y.hom] [Smooth Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] [AlgebraicGeometry.IsCurve k Y.hom]
 
-omit [Fintype k] [IsProper Y.hom] [GeometricallyIrreducible Y.hom] in
+omit [Fintype k] [IsProper Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] in
 /-- For `m ≠ 0` there is a finite intermediate field `E` of `k̄/k` of degree divisible by `m` over
 which `Y` has a rational point. -/
 private theorem exists_intermediateField_dvd_finrank_section [Finite k] (m : ℕ) [NeZero m] :
@@ -159,7 +159,7 @@ private theorem exists_intermediateField_dvd_finrank_section [Finite k] (m : ℕ
   have : FiniteDimensional k E' := LinearEquiv.finiteDimensional ψ.equivFieldRange.toLinearEquiv
   -- a closed point and the finite stage containing `E'` it is rational over
   obtain ⟨x, -, hx⟩ := (isClosed_univ (X := Y.left)).exists_closed_singleton Set.univ_nonempty
-  let : Algebra k (Y.left.residueField x) := (fieldToResidue Y.hom x).hom.toAlgebra
+  let : Algebra k (Y.left.residueField x) := (AlgebraicGeometry.fieldToResidue Y.hom x).hom.toAlgebra
   have : Module.Finite k (Y.left.residueField x) :=
     Module.finite_of_finrank_pos (Stacks.EtaleCohomology.residueDegree_pos Y.hom x hx)
   let φ : Y.left.residueField x →ₐ[k] K := IsAlgClosed.lift
@@ -171,7 +171,7 @@ private theorem exists_intermediateField_dvd_finrank_section [Finite k] (m : ℕ
   let φE : Y.left.residueField x →ₐ[k] E :=
     φ.codRestrict E.toSubalgebra fun a => (le_sup_left : φ.fieldRange ≤ E) ⟨a, rfl⟩
   let σE : Y.left.residueField x ⟶ CommRingCat.of E := CommRingCat.ofHom φE.toRingHom
-  have hσE : fieldToResidue Y.hom x ≫ σE = CommRingCat.ofHom (algebraMap k E) := by
+  have hσE : AlgebraicGeometry.fieldToResidue Y.hom x ≫ σE = CommRingCat.ofHom (algebraMap k E) := by
     ext c
     exact congrArg Subtype.val (φE.commutes c)
   let pt : Spec (.of E) ⟶ (stageOver Y E).left :=
@@ -180,11 +180,11 @@ private theorem exists_intermediateField_dvd_finrank_section [Finite k] (m : ℕ
         Y.hom E x σE).2 hσE])
   exact ⟨pt, pullback.lift_snd _ _ _⟩
 
-omit [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [IsCurve k Y.hom] in
+omit [Smooth Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] [AlgebraicGeometry.IsCurve k Y.hom] in
 /-- An `F^m`-fixed class of `Pic(Y_{k̄})`, carried to `Pic((Y_E)_{k̄})`, is fixed by `Gal(k̄/E)`
 whenever `m ∣ [E : k]`. -/
 private theorem schemePullbackClass_stageBaseChangeIso_inv_mem_galoisFixedClasses (m : ℕ)
-    (z : ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y))
+    (z : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y))
     (hz : schemePullbackClass (galoisTwist k (AlgebraicClosure k) Y
       (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k) ^ m)) z = z)
     (E : IntermediateField k (AlgebraicClosure k)) [FiniteDimensional k E]
@@ -215,8 +215,8 @@ theorem finite_setOf_frobenius_pow_fixed_isOfFinAddOrder (m : ℕ) [NeZero m] :
   have : IsGalois k K := inferInstance
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
   have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
-  have : GeometricallyReduced Y.hom := geometricallyReduced_of_smooth Y.hom
-  have : GeometricallyIntegral Y.hom :=
+  have : AlgebraicGeometry.GeometricallyReduced Y.hom := AlgebraicGeometry.geometricallyReduced_of_smooth Y.hom
+  have : AlgebraicGeometry.GeometricallyIntegral Y.hom :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible Y.hom
   obtain ⟨E, _, hmE, pt, hpt⟩ := exists_intermediateField_dvd_finrank_section Y m
   have : Finite E := Module.finite_of_finite k
@@ -224,29 +224,29 @@ theorem finite_setOf_frobenius_pow_fixed_isOfFinAddOrder (m : ℕ) [NeZero m] :
   have : CompactSpace (stageOver Y E).left := compactSpace_stage Y E
   have : QuasiSeparatedSpace (stageOver Y E).left := quasiSeparatedSpace_stage Y E
   have hbij := bijOn_schemePullbackClass_galoisFixedClasses E K (stageOver Y E)
-    (isIso_appTop_stage Y (isIso_globalSections_of_geometricallyIntegral k Y.hom) E) pt hpt
+    (isIso_appTop_stage Y (AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k Y.hom) E) pt hpt
   -- the stage is a smooth proper curve over the finite field `E`
   set pE : (stageOver Y E).left ⟶ Spec (.of E) := (stageOver Y E).hom
-  have : IsProper pE := inferInstanceAs (IsProper (pullback.snd Y.hom (spectrumMap k E)))
-  have : Smooth pE := inferInstanceAs (Smooth (pullback.snd Y.hom (spectrumMap k E)))
-  have : GeometricallyIntegral pE :=
-    inferInstanceAs (GeometricallyIntegral (pullback.snd Y.hom (spectrumMap k E)))
-  have : IsIntegral (stageOver Y E).left := GeometricallyIntegral.isIntegral_of_subsingleton pE
-  have : IsCurve E pE :=
+  have : IsProper pE := inferInstanceAs (IsProper (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : Smooth pE := inferInstanceAs (Smooth (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : AlgebraicGeometry.GeometricallyIntegral pE :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyIntegral (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : AlgebraicGeometry.IsIntegral (stageOver Y E).left := GeometricallyIntegral.isIntegral_of_subsingleton pE
+  have : AlgebraicGeometry.IsCurve E pE :=
     { topologicalKrullDim_eq_one :=
-        (topologicalKrullDim_baseChange k E (pullback.fst Y.hom (spectrumMap k E)) pE Y.hom
-          (IsPullback.of_hasPullback Y.hom (spectrumMap k E))).trans
-          (IsCurve.topologicalKrullDim_eq_one Y.hom) }
+        (AlgebraicGeometry.topologicalKrullDim_baseChange k E (pullback.fst Y.hom (AlgebraicGeometry.spectrumMap k E)) pE Y.hom
+          (IsPullback.of_hasPullback Y.hom (AlgebraicGeometry.spectrumMap k E))).trans
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one Y.hom) }
   -- the comparison `Y_K ≅ (Y_E)_K`
   set e := stageBaseChangeIso Y E
   refine ((finite_setOf_isOfFinAddOrder pE).image fun w => schemePullbackClass e.hom
-    (schemePullbackClass (pullback.fst (stageOver Y E).hom (spectrumMap E K)) w)).subset ?_
+    (schemePullbackClass (pullback.fst (stageOver Y E).hom (AlgebraicGeometry.spectrumMap E K)) w)).subset ?_
   rintro z ⟨hzσ, hz⟩
   set u := schemePullbackClass e.inv z
   have hu : u ∈ galoisFixedClasses E K (stageOver Y E) :=
     schemePullbackClass_stageBaseChangeIso_inv_mem_galoisFixedClasses Y m z hzσ E hmE
   obtain ⟨w, -, hw⟩ := hbij.surjOn hu
-  let pr := pullback.fst (stageOver Y E).hom (spectrumMap E K)
+  let pr := pullback.fst (stageOver Y E).hom (AlgebraicGeometry.spectrumMap E K)
   have hinj : Function.Injective (schemePullbackClassHom pr) :=
     fun a b h => hbij.injOn (Set.mem_univ a) (Set.mem_univ b) h
   refine ⟨w, ?_, ?_⟩
@@ -263,10 +263,10 @@ theorem finite_setOf_frobenius_pow_fixed_isOfFinAddOrder (m : ℕ) [NeZero m] :
   · change schemePullbackClass e.hom (schemePullbackClass pr w) = z
     rw [hw, schemePullbackClass_comp, Iso.hom_inv_id, schemePullbackClass_id]
 
-omit [IsProper Y.hom] [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [IsCurve k Y.hom] in
+omit [IsProper Y.hom] [Smooth Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] [AlgebraicGeometry.IsCurve k Y.hom] in
 /-- **The twist by `F^m` is the `m`-th iterate of the Frobenius on `Pic(Y_{k̄})`.** -/
 theorem schemePullbackClass_galoisTwist_frobenius_pow (m : ℕ)
-    (z : ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) :
+    (z : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) :
     schemePullbackClass (galoisTwist k (AlgebraicClosure k) Y
       (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k) ^ m)) z =
         (frobeniusPicardHom Y)^[m] z := by
@@ -284,23 +284,23 @@ theorem schemePullbackClass_galoisTwist_frobenius_pow (m : ℕ)
 lies in the finite set of `F^m`-fixed torsion classes. -/
 theorem exists_forall_encard_torsion_eigen_frobenius_pow_le (ℓ : ℕ) (hℓ : ℓ ≠ 0)
     (hfin : ∀ n : ℕ, Finite (Submodule.torsionBy ℤ
-      (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n)))
+      (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n)))
     (hunit : ∀ n : ℕ, IsUnit ((Fintype.card k : ℤ) : ZMod (ℓ ^ n)))
     (hWeil : ∀ n : ℕ, ∃ e : Submodule.torsionBy ℤ
-        (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n) →+
+        (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n) →+
         Submodule.torsionBy ℤ
-          (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n) →+
+          (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n) →+
           ZMod (ℓ ^ n),
       (∀ a, (∀ b, e a b = 0) → a = 0) ∧
         ∀ a b, e (torsionByRestrict (frobeniusPicardHom Y) _ a)
           (torsionByRestrict (frobeniusPicardHom Y) _ b) = (Fintype.card k : ℤ) • e a b)
     (m : ℕ) [NeZero m] :
-    ∃ C : ℕ, ∀ n : ℕ, {w : ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y) |
+    ∃ C : ℕ, ∀ n : ℕ, {w : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y) |
       ((ℓ : ℤ) ^ n) • w = 0 ∧ schemePullbackClass (galoisTwist k (AlgebraicClosure k) Y
         (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k) ^ m)) w =
           ((Fintype.card k : ℤ) ^ m) • w}.encard ≤ C := by
   classical
-  let P := ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)
+  let P := ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)
   let σm : P →+ P := schemePullbackClassHom (galoisTwist k (AlgebraicClosure k) Y
     (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k) ^ m))
   let S := {z : P | σm z = z ∧ IsOfFinAddOrder z}

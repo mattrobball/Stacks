@@ -83,6 +83,7 @@ that the final paragraph of the source proof uses.
 * [Stacks Project, Tag 031B](https://stacks.math.columbia.edu/tag/031B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open RestrictedPowerSeries
@@ -330,3 +331,4 @@ end CompletedPolynomial
 end Rig.PerturbedPresentation
 
 end
+end Stacks

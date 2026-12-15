@@ -49,13 +49,15 @@ fpqc separated.
 * [Stacks Project, Tag 022H](https://stacks.math.columbia.edu/tag/022H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalRing
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### McQuillan's formal spectrum as a McQuillan formal scheme -/
 
@@ -71,7 +73,7 @@ admissible ring is its own affine formal chart in
 theorem isMcQuillanFormalScheme_spfwLTRS (hA : IsWeaklyAdmissible A) :
     IsMcQuillanFormalScheme (spfwLTRS A hA.1) := fun _ =>
   ⟨⊤, trivial, TopCommRingCat.of A, inferInstance, hA,
-    ⟨PresheafedSpace.restrictTopIso _⟩⟩
+    ⟨AlgebraicGeometry.PresheafedSpace.restrictTopIso _⟩⟩
 
 /-- McQuillan's formal spectrum of a weakly admissible topological ring as an object of the
 category of McQuillan formal schemes. -/
@@ -90,14 +92,14 @@ Lemma 87.2.2, already available as
 `AlgebraicGeometry.isSeparated_fpqcTopology_mcQuillanFormalSchemePoints`. -/
 theorem isSheafFor_singleton_of_exists_amalgamation_mcQuillanFormalSchemePoints
     (X : McQuillanFormalScheme.{u}) {R S : CommRingCat.{u}} (φ : R ⟶ S)
-    (hflat : Flat (Spec.map φ)) (hsurj : Surjective (Spec.map φ))
+    (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ)) (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ))
     (hex : ∀ x : Presieve.FamilyOfElements (mcQuillanFormalSchemePoints X)
-        (Presieve.singleton (Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
-    Presieve.IsSheafFor (mcQuillanFormalSchemePoints X) (Presieve.singleton (Spec.map φ)) := by
+        (Presieve.singleton (AlgebraicGeometry.Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
+    Presieve.IsSheafFor (mcQuillanFormalSchemePoints X) (Presieve.singleton (AlgebraicGeometry.Spec.map φ)) := by
   refine Presieve.IsSeparatedFor.isSheafFor ?_ hex
   rw [Presieve.isSeparatedFor_iff_generate]
   exact isSeparated_fpqcTopology_mcQuillanFormalSchemePoints X _
-    (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) (Spec.map φ) hflat)
+    (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) (AlgebraicGeometry.Spec.map φ) hflat)
 
 /-- **The fpqc sheaf condition for the functor of points of a McQuillan formal scheme, reduced to
 one affine descent.** This is Stacks 022H applied to `AlgebraicGeometry.Scheme.fpqcTopology`,
@@ -107,13 +109,13 @@ a single surjective flat morphism of affines. The Zariski half is
 `AlgebraicGeometry.isSheaf_zariskiTopology_mcQuillanFormalSchemePoints`. -/
 theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_of_affine
     (X : McQuillanFormalScheme.{u})
-    (haff : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), Flat (Spec.map φ) →
-      Surjective (Spec.map φ) →
-      Presieve.IsSheafFor (mcQuillanFormalSchemePoints X) (Presieve.singleton (Spec.map φ))) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) :=
-  have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  (isSheaf_type_propQCTopology_iff (P := (@Flat : MorphismProperty Scheme.{u}))
+    (haff : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) →
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) →
+      Presieve.IsSheafFor (mcQuillanFormalSchemePoints X) (Presieve.singleton (AlgebraicGeometry.Spec.map φ))) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  (AlgebraicGeometry.isSheaf_type_propQCTopology_iff (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (mcQuillanFormalSchemePoints X)).mpr
       ⟨isSheaf_zariskiTopology_mcQuillanFormalSchemePoints X, fun φ hf hs => haff φ hf hs⟩
 
@@ -125,11 +127,11 @@ faithfully flat morphism `Spec S ⟶ Spec R` of affine schemes, a compatible fam
 `AlgebraicGeometry.isSheaf_zariskiTopology_mcQuillanFormalSchemePoints`. -/
 theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_of_exists_affine
     (X : McQuillanFormalScheme.{u})
-    (hex : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), Flat (Spec.map φ) →
-      Surjective (Spec.map φ) →
+    (hex : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) →
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) →
       ∀ x : Presieve.FamilyOfElements (mcQuillanFormalSchemePoints X)
-        (Presieve.singleton (Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) :=
+        (Presieve.singleton (AlgebraicGeometry.Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) :=
   isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_of_affine X fun φ hf hs =>
     isSheafFor_singleton_of_exists_amalgamation_mcQuillanFormalSchemePoints X φ hf hs (hex φ hf hs)
 
@@ -149,12 +151,12 @@ case, which is `AlgebraicGeometry.isSheaf_zariskiTopology_mcQuillanFormalSchemeP
 with descent along one faithfully flat morphism of affine schemes, which is
 `AlgebraicGeometry.exists_comp_eq_of_flat_surjective_spfwLTRS`. -/
 theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_spfw (hA : IsWeaklyAdmissible A) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u}
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u}
       (mcQuillanFormalSchemePoints (spfwMcQuillanFormalScheme A hA)) := by
   refine isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_of_exists_affine _
     fun {R S} φ hflat hsurj x hx => ?_
   rw [Presieve.FamilyOfElements.compatible_singleton_iff] at hx
-  have hbridge : ∀ {Z W : Scheme.{u}} (p : Z ⟶ W),
+  have hbridge : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ W),
       (schemeToMcQuillanFormalScheme.map p).hom = schemeToLTRS.map p := fun _ => rfl
   obtain ⟨t, ht⟩ := exists_comp_eq_of_flat_surjective_spfwLTRS A hA φ hflat hsurj
     (x _ ⟨⟩).hom fun {Z} p₁ p₂ hp => by
@@ -162,7 +164,7 @@ theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints_spfw (hA : IsWeaklyAdmi
       exact congrArg InducedCategory.Hom.hom (hx p₁ p₂ hp)
   refine ⟨ObjectProperty.homMk t, (Presieve.FamilyOfElements.isAmalgamation_singleton_iff
     _ _ _).2 (InducedCategory.hom_ext ?_)⟩
-  exact (congrArg (· ≫ t) (hbridge (Spec.map φ))).trans ht
+  exact (congrArg (· ≫ t) (hbridge (AlgebraicGeometry.Spec.map φ))).trans ht
 
 end SpfwSheaf
 
@@ -178,21 +180,21 @@ theorem exists_isAmalgamation_of_range_subset_weakChart {X : McQuillanFormalSche
     (U : Opens X.obj)
     (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : IsWeaklyAdmissible A) (χ : X.obj.restrict U ≅ spfwLTRS A hA.1)
-    {T : Scheme.{u}} {S : Sieve T} (hS : S ∈ Scheme.fpqcTopology.{u} T)
+    {T : AlgebraicGeometry.Scheme.{u}} {S : Sieve T} (hS : S ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} T)
     {x : Presieve.FamilyOfElements (mcQuillanFormalSchemePoints X) S.arrows} (hx : x.Compatible)
-    (hrange : ∀ ⦃Z : Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f),
+    (hrange : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f),
       Set.range (x f hf).hom.toHom.base ⊆ Set.range (X.obj.ofRestrict U).toHom.base) :
     ∃ t, x.IsAmalgamation t := by
   let ι : spfwMcQuillanFormalScheme A hA ⟶ X := ObjectProperty.homMk (χ.inv ≫ X.obj.ofRestrict U)
   let y : Presieve.FamilyOfElements
       (mcQuillanFormalSchemePoints (spfwMcQuillanFormalScheme A hA)) S.arrows :=
     fun _ f hf => ObjectProperty.homMk (liftToRestrict U (x f hf).hom (hrange f hf) ≫ χ.hom)
-  have hyι : ∀ ⦃Z : Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f), y f hf ≫ ι = x f hf := fun Z f hf =>
+  have hyι : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f), y f hf ≫ ι = x f hf := fun Z f hf =>
     InducedCategory.hom_ext (by
       change (liftToRestrict U (x f hf).hom (hrange f hf) ≫ χ.hom) ≫ χ.inv ≫ X.obj.ofRestrict U
         = (x f hf).hom
       rw [Category.assoc, Iso.hom_inv_id_assoc, liftToRestrict_comp_ofRestrict])
-  have hcancel : ∀ {W : Scheme.{u}}
+  have hcancel : ∀ {W : AlgebraicGeometry.Scheme.{u}}
       (a b : schemeToMcQuillanFormalScheme.obj W ⟶ spfwMcQuillanFormalScheme A hA),
       a ≫ ι = b ≫ ι → a = b := by
     intro W a b h
@@ -201,7 +203,7 @@ theorem exists_isAmalgamation_of_range_subset_weakChart {X : McQuillanFormalSche
     have h'' : (a.hom ≫ χ.inv) ≫ X.obj.ofRestrict U = (b.hom ≫ χ.inv) ≫ X.obj.ofRestrict U :=
       (Category.assoc _ _ _).trans (h'.trans (Category.assoc _ _ _).symm)
     have : Mono (X.obj.toPresheafedSpace.ofRestrict U.isOpenEmbedding) :=
-      PresheafedSpace.ofRestrict_mono _ _ _
+      AlgebraicGeometry.PresheafedSpace.ofRestrict_mono _ _ _
     have h2 : (a.hom ≫ χ.inv).toHom = (b.hom ≫ χ.inv).toHom :=
       (cancel_mono (X.obj.toPresheafedSpace.ofRestrict U.isOpenEmbedding)).1
         (congrArg LocallyTopologicallyRingedSpace.Hom.toHom h'')
@@ -240,16 +242,16 @@ glue because the functor of points is a Zariski sheaf
 @[stacks 0AI3 "the counterpart of Lemma 87.2.2: the functor of points of a McQuillan \
 formal scheme on all schemes is a sheaf for the fpqc topology"]
 theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints (X : McQuillanFormalScheme.{u}) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) := by
   intro T S hS
   refine (isSeparated_fpqcTopology_mcQuillanFormalSchemePoints X S hS).isSheafFor fun x hx => ?_
-  let z : Presieve.FamilyOfElements (continuousMapPresheaf (T := X.obj)) S.arrows :=
+  let z : Presieve.FamilyOfElements (AlgebraicGeometry.continuousMapPresheaf (T := X.obj)) S.arrows :=
     fun _ f hf => (x f hf).hom.toHom.base.hom
   have hz : z.Compatible := fun Y₁ Y₂ Z g₁ g₂ f₁ f₂ h₁ h₂ comm =>
     congrArg (fun m : schemeToMcQuillanFormalScheme.obj Z ⟶ X => m.hom.toHom.base.hom)
       (hx g₁ g₂ h₁ h₂ comm)
-  have hC : Presieve.IsSheaf Scheme.fpqcTopology.{u} (continuousMapPresheaf (T := X.obj)) :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_fpqcTopology_continuousMapPresheaf _)
+  have hC : Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (AlgebraicGeometry.continuousMapPresheaf (T := X.obj)) :=
+    (isSheaf_iff_isSheaf_of_type _ _).1 (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf _)
   obtain ⟨(g : C(T, X.obj)), hg, -⟩ := hC S hS z hz
   choose U hxU A hlin hdata using X.property
   let V : T → T.Opens := fun p =>
@@ -258,7 +260,7 @@ theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints (X : McQuillanFormalSch
     Opens.ext (Set.eq_univ_iff_forall.2 fun p => by
       rw [Opens.coe_iSup]
       exact Set.mem_iUnion.2 ⟨p, hxU (g p)⟩)
-  refine Presieve.exists_isAmalgamation_of_locally
+  refine CategoryTheory.Presieve.exists_isAmalgamation_of_locally
     (isSheaf_zariskiTopology_mcQuillanFormalSchemePoints X)
     (isSeparated_fpqcTopology_mcQuillanFormalSchemePoints X) hS hx
     (Precoverage.generate_mem_toGrothendieck (T.openCoverOfIsOpenCover V hV).mem₀) ?_
@@ -266,7 +268,7 @@ theorem isSheaf_fpqcTopology_mcQuillanFormalSchemePoints (X : McQuillanFormalSch
   have := hlin (g p)
   refine exists_isAmalgamation_of_range_subset_weakChart (U (g p)) (A (g p)).α (hdata (g p)).1
     (ltrsIsoOfPresheafedSpaceIso (hdata (g p)).2.some)
-    (Scheme.fpqcTopology.pullback_stable _ hS) (hx.pullback _) ?_
+    (AlgebraicGeometry.Scheme.fpqcTopology.pullback_stable _ hS) (hx.pullback _) ?_
   rintro Z f hf _ ⟨w, rfl⟩
   refine ⟨⟨_, ?_⟩, rfl⟩
   have hw' : (x _ hf).hom.toHom.base w = g ((f ≫ k ≫ (T.openCoverOfIsOpenCover V hV).f p) w) :=
@@ -287,7 +289,7 @@ compatible on all schemes, and
 formal scheme on the schemes of size below the cutoff is a sheaf for the fpqc topology"]
 theorem isSheafFor_mcQuillanFormalSchemeFunctorOfPoints {κ : Cardinal.{u}}
     (X : McQuillanFormalScheme.{u}) {T : (schemeCutoff κ).FullSubcategory} {R : Presieve T}
-    (covering : R ∈ Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
+    (covering : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
     Presieve.IsSheafFor ((mcQuillanFormalSchemeFunctorOfPoints κ).obj X) R := by
   obtain ⟨J, S, u, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at covering
@@ -315,3 +317,4 @@ theorem isSheafFor_mcQuillanFormalSchemeFunctorOfPoints {κ : Cardinal.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

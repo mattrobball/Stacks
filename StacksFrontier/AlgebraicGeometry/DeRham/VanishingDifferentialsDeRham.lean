@@ -37,7 +37,8 @@ sequence of [Stacks, Section 0FM6].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.Cech.Hypercohomology
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing)
@@ -48,6 +49,7 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] AlgebraicGeometry.SheafOfModules.sectionCommRingTopCat
 
@@ -138,10 +140,10 @@ theorem restrictScalars_map_smulHom_inverseImage
     (F : X.Modules) :
     (_root_.SheafOfModules.restrictScalars
         (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap p))).map
-        (smulHom (X := X.toRingedSpace)
+        (Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace)
           (((SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap p)).hom.app
             (op ⊤)).hom t) F) =
-      smulHom (X := SheafOfModules.baseRingedSpace (X := X.toRingedSpace)
+      Cohomology.InvertibleDerived.smulHom (X := SheafOfModules.baseRingedSpace (X := X.toRingedSpace)
           ((TopCat.Sheaf.pullback CommRingCat.{u} p.base).obj S.sheaf)) t
         ((_root_.SheafOfModules.restrictScalars
           (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap p))).obj F) := by
@@ -178,7 +180,7 @@ theorem restrictScalarsCechEquiv_formsZero_smul (q : ℕ)
   have h1 := restrictScalarsCechEquiv_hypercohomologyMap
     (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap p))
     (relativeDifferentialForms p 0) 0
-    (smulHom (X := X.toRingedSpace)
+    (Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace)
       (((SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap p)).hom.app
         (op ⊤)).hom t) (relativeDifferentialForms p 0))
     hF' hF hF' hF q x
@@ -359,3 +361,4 @@ theorem isZero_deRhamCohomologyBaseModule_of_neg (k : ℤ) (hk : k < 0) :
   @ModuleCat.isZero_of_subsingleton _ _ (deRhamCohomologyBaseModule p k) this
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

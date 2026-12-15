@@ -17,15 +17,17 @@ Results complementing
 `StacksFrontier.AlgebraicGeometry.MoreMorphisms.PerfectMorphism.AffineSchemeTorDimension`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.TorAmplitude
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -51,7 +53,7 @@ hypothesis `hA` is `AlgebraicGeometry.exists_tildeComplex_iso`, that is, quasi-c
 cohomology of `B`. -/
 @[sga "5 III 6.3" "special case"]
 theorem hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_of_torAmplitude
-    {Z W : Scheme.{u}} [IsAffine Z] [IsAffine W] (h : Z ⟶ W)
+    {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (h : Z ⟶ W)
     (hφ : letI : Algebra Γ(W, ⊤) Γ(Z, ⊤) := (h.appLE ⊤ ⊤ (by simp)).hom.toAlgebra
       ∃ c d : ℤ, HasTorAmplitudeCanonical Γ(W, ⊤)
         ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(W, ⊤)) 0).obj
@@ -59,23 +61,24 @@ theorem hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_of_torAmplitu
             (ModuleCat.of Γ(Z, ⊤) Γ(Z, ⊤)))) c d)
     (B : DerivedCategory Z.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Z.Modules i).obj B).IsQuasicoherent)
-    (hTor : HasFiniteTorDimension Z.toRingedSpace B) :
-    HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward h).obj B) := by
+    (hTor : Cohomology.TorAmplitude.HasFiniteTorDimension Z.toRingedSpace B) :
+    Cohomology.TorAmplitude.HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward h).obj B) := by
   have hle : (⊤ : Z.Opens) ≤ h ⁻¹ᵁ ⊤ := by simp
-  have hAqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(Z, ⊤)).Modules i).obj
-      ((Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B)).IsQuasicoherent :=
+  have hAqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec Γ(Z, ⊤)).Modules i).obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B)).IsQuasicoherent :=
     isQuasicoherent_homology_restrictFunctor_mapDerivedCategory Z.isoSpec.inv hqc
-  have hAtor : HasFiniteTorDimension (Spec Γ(Z, ⊤)).toRingedSpace
-      ((Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B) := by
+  have hAtor : Cohomology.TorAmplitude.HasFiniteTorDimension (AlgebraicGeometry.Spec Γ(Z, ⊤)).toRingedSpace
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B) := by
     obtain ⟨a, b, hab⟩ := hTor
     exact ⟨a, b, (hasTorAmplitude_restrictFunctor_iso_iff Z.isoSpec.symm B a b).2 hab⟩
   obtain ⟨a, b, hab⟩ := hasFiniteTorDimension_schemeDerivedPushforward_specMap
     (h.appLE ⊤ ⊤ hle) hφ _ (exists_tildeComplex_iso Γ(Z, ⊤) _ hAqc) hAtor
   refine ⟨a, b, (hasTorAmplitude_restrictFunctor_iso_iff W.isoSpec.symm _ a b).1 ?_⟩
-  exact FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec Γ(W, ⊤)).toRingedSpace) hab
-    (schemeDerivedPushforwardRestrictOpenIso h W.isoSpec.inv (Spec.map (h.appLE ⊤ ⊤ hle))
+  exact FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec Γ(W, ⊤)).toRingedSpace) hab
+    (schemeDerivedPushforwardRestrictOpenIso h W.isoSpec.inv (AlgebraicGeometry.Spec.map (h.appLE ⊤ ⊤ hle))
       Z.isoSpec.inv (isPullback_isoSpec h hle) B)
 
 end AlgebraicGeometry
 
 end
+end Stacks

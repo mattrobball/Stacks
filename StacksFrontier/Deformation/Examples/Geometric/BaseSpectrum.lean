@@ -42,7 +42,8 @@ coincide, so `residueSpecMap` is stated in that case.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u v w
 
@@ -95,3 +96,4 @@ theorem residueSpecMap_naturality {Λ k : Type u} [CommRing Λ] [Field k] [Algeb
   rw [← Spec.map_comp, hring]
 
 end Deformation.Examples
+end Stacks

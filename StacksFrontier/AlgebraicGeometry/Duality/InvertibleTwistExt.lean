@@ -117,7 +117,7 @@ synthesized.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf)
 
 universe w v u
@@ -186,7 +186,7 @@ end Site
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (L : X.Modules) [IsInvertible X.presheaf X.ringCatSheaf.property L]
 
@@ -218,7 +218,7 @@ instance tensorModuleFunctor_isEquivalence : (tensorModuleFunctor L).IsEquivalen
 
 /-- Tensoring by an invertible `𝒪_X`-module is additive, being an equivalence. -/
 instance tensorModuleFunctor_additive : (tensorModuleFunctor L).Additive :=
-  Functor.additive_of_isEquivalence _
+  CategoryTheory.Functor.additive_of_isEquivalence _
 
 end Scheme
 
@@ -235,26 +235,26 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertible X.presheaf X.ringCatShea
 invertible `ℒ`. Tensoring by `ℒ` is an equivalence of `X.Modules`, so it acts on the derived
 category by an equivalence, and an equivalence is bijective on the Hom groups which are the
 `Ext` groups. -/
-def extTensorInvertibleAddEquiv (K K' : DerivedCategory X.Modules) (i : ℤ) :
-    DerivedCategory.Ext K K' i ≃+
-      DerivedCategory.Ext ((tensorModuleFunctor L).mapDerivedCategory.obj K)
+def _root_.Stacks.AlgebraicGeometry.extTensorInvertibleAddEquiv (K K' : DerivedCategory X.Modules) (i : ℤ) :
+    Stacks.CategoryTheory.DerivedCategory.Ext K K' i ≃+
+      Stacks.CategoryTheory.DerivedCategory.Ext ((tensorModuleFunctor L).mapDerivedCategory.obj K)
         ((tensorModuleFunctor L).mapDerivedCategory.obj K') i :=
-  DerivedCategory.Ext.mapAddEquiv (tensorModuleFunctor L) K K' i
+  Stacks.CategoryTheory.DerivedCategory.Ext.mapAddEquiv (tensorModuleFunctor L) K K' i
 
 /-- **`Ext^i(ℱ, 𝒢) ≅ Ext^i(ℱ ⊗ ℒ, 𝒢 ⊗ ℒ)` for `𝒪_X`-modules placed in a single degree**, for an
 invertible `ℒ`. This is `extTensorInvertibleAddEquiv` at the degree-zero objects, with the
 degreewise action of the tensor functor on a complex concentrated in degree zero identified with
 the degree-zero complex of the twisted module. -/
-def zExtTensorInvertibleAddEquiv (F G : X.Modules) (i : ℤ) :
-    Abelian.zExt F G i ≃+
-      Abelian.zExt (C := X.Modules)
+def _root_.Stacks.AlgebraicGeometry.zExtTensorInvertibleAddEquiv (F G : X.Modules) (i : ℤ) :
+    Stacks.CategoryTheory.Abelian.zExt F G i ≃+
+      Stacks.CategoryTheory.Abelian.zExt (C := X.Modules)
         (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf
             (forget₂ CommRingCat RingCat) X.ringCatSheaf.property⟩).obj F).obj L)
         (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf
             (forget₂ CommRingCat RingCat) X.ringCatSheaf.property⟩).obj G).obj L) i :=
-  Abelian.zExt.mapAddEquiv (tensorModuleFunctor L) F G i
+  Stacks.CategoryTheory.Abelian.zExt.mapAddEquiv (tensorModuleFunctor L) F G i
 
 /-- **`Ext^i(ℒ^{⊗ -1}, 𝒢) ≅ Ext^i(𝒪_X, 𝒢 ⊗ ℒ)`**, for an invertible `𝒪_X`-module `ℒ` and an
 arbitrary `𝒪_X`-module `𝒢`: tensoring by `ℒ` identifies the two groups, and it carries
@@ -262,10 +262,10 @@ arbitrary `𝒪_X`-module `𝒢`: tensoring by `ℒ` identifies the two groups, 
 
 This is the identification by which a vanishing statement about `Ext^i(ℒ^{⊗ -1}, 𝒢)` becomes one
 about `Ext^i(𝒪_X, 𝒢 ⊗ ℒ)`, which is the cohomology `H^i(X, 𝒢 ⊗ ℒ)`. -/
-def zExtInverseTensorAddEquiv (G : X.Modules) (i : ℤ) :
-    Abelian.zExt (C := X.Modules)
+def _root_.Stacks.AlgebraicGeometry.zExtInverseTensorAddEquiv (G : X.Modules) (i : ℤ) :
+    Stacks.CategoryTheory.Abelian.zExt (C := X.Modules)
         (tensorPower X.presheaf X.ringCatSheaf.property L (-1)) G i ≃+
-      Abelian.zExt (C := X.Modules)
+      Stacks.CategoryTheory.Abelian.zExt (C := X.Modules)
         (SheafOfModules.unit (structureSheaf X.presheaf X.ringCatSheaf.property))
         (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf
@@ -277,8 +277,8 @@ def zExtInverseTensorAddEquiv (G : X.Modules) (i : ℤ) :
               (tensorPower X.presheaf X.ringCatSheaf.property L (-1))).obj L)
       (SheafOfModules.unit (structureSheaf X.presheaf X.ringCatSheaf.property)) :=
     inverseTensorSelfIso X.presheaf X.ringCatSheaf.property L
-  (zExtTensorInvertibleAddEquiv L _ G i).trans
-    (Abelian.zExt.congrAddEquiv e (Iso.refl _) i)
+  (Stacks.AlgebraicGeometry.zExtTensorInvertibleAddEquiv L _ G i).trans
+    (Stacks.CategoryTheory.Abelian.zExt.congrAddEquiv e (Iso.refl _) i)
 
 end AlgebraicGeometry
 

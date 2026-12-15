@@ -45,15 +45,17 @@ the kernel ideal sheaf to vanish — holds and is not needed below.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed subspace of a representable presheaf on the big fppf site is the range of a
 morphism of the site which is a closed immersion of schemes.** The base change of its inclusion
@@ -91,7 +93,7 @@ inclusion of a quasi-compact morphism's source into its scheme-theoretic image. 
 @[ega "IV 11.10.3" "(iv)"]
 theorem schemeTheoreticImageSubfunctor_eq_top_of_isSchemeTheoreticallyDominant
     {A V : BigFppfOver B S hS} (f : A ⟶ V)
-    (hdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f)) :
+    (hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f)) :
     schemeTheoreticImageSubfunctor B S hS (yoneda.map f) = ⊤ := by
   obtain ⟨R, j, hj, heq⟩ := exists_closedImmersion_range B S hS
     (schemeTheoreticImageSubfunctor B S hS (yoneda.map f))
@@ -109,11 +111,11 @@ theorem schemeTheoreticImageSubfunctor_eq_top_of_isSchemeTheoreticallyDominant
       rw [show (BigFppfOver.toScheme B S hS).map f =
         (BigFppfOver.toScheme B S hS).map l ≫ (BigFppfOver.toScheme B S hS).map j by
           rw [← Functor.map_comp, hl]]
-      exact Scheme.Hom.le_ker_comp _ _
+      exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
     rw [hdom.ker_eq_bot] at hle
     exact le_antisymm hle bot_le
   have hJiso : IsIso ((BigFppfOver.toScheme B S hS).map j) := by
-    rw [IsClosedImmersion.isIso_iff_ker_eq_bot]
+    rw [AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot]
     exact hkerJ
   have hrefl : (BigFppfOver.toScheme B S hS).ReflectsIsomorphisms := inferInstance
   have : IsIso j := (isIso_iff_of_reflects_iso j (BigFppfOver.toScheme B S hS)).mp hJiso
@@ -123,3 +125,4 @@ theorem schemeTheoreticImageSubfunctor_eq_top_of_isSchemeTheoreticallyDominant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

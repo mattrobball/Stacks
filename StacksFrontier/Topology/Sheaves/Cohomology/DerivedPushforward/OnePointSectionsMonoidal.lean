@@ -74,7 +74,7 @@ an isomorphism.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.GlobalKunneth
@@ -114,7 +114,7 @@ abbrev onePointPresheafOfModules :=
 sealed `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, whose left adjoint is the last
 factor of `sheafTensor`. -/
 abbrev onePointSheafificationAdjunction :=
-  sheafificationAdjunction ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩
+  Stacks.SheafOfModules.Tensor.sheafificationAdjunction ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩
 
 /-- **Sheafification of presheaves of modules on the one-point ringed space is trivial.**  Every
 presheaf of modules there is a sheaf, so the unit of the sheafification adjunction is an
@@ -163,7 +163,7 @@ abbrev onePointSectionsOfTensor :
 tensor product of sheaves of modules, written on pairs. -/
 def onePointSheafifyPresheafTensorIso :
     onePointPresheafTensor R ⋙
-        sheafification ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩ ≅
+        Stacks.SheafOfModules.Tensor.sheafification ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩ ≅
       (Functor.uncurry.obj
           (sheafTensor ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩) :
         SheafOfModules.{u} (structureSheafRing (onePointRingedSpace R)) ×
@@ -171,7 +171,7 @@ def onePointSheafifyPresheafTensorIso :
           SheafOfModules.{u} (structureSheafRing (onePointRingedSpace R))) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦ by
     simp only [Iso.refl_hom]
-    exact (sheafification
+    exact (Stacks.SheafOfModules.Tensor.sheafification
       ⟨(onePointRingedSpace R).presheaf, (onePointRingedSpace R).IsSheaf⟩).map_comp _ _
 
 /-- **The canonical map from the tensor product of sections to the sections of the tensor

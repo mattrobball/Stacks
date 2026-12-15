@@ -41,15 +41,17 @@ consumer which only needs the point in its image does not need more.
 * [Stacks Project, Tag 06G2](https://stacks.math.columbia.edu/tag/06G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A point of an algebraic stack with discrete space of points is a finite type point.** The
 singleton of the point is open, hence locally closed and nonempty, so it meets the set of finite
@@ -91,3 +93,4 @@ theorem exists_isClosed_smoothChart_of_discreteTopology (𝒳 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

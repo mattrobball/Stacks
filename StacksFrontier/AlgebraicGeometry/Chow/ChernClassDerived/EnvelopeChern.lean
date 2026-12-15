@@ -80,7 +80,7 @@ envelope and let `c'` be a total class of `Y` whose restrictions along the two p
 `Y ×_X Y ⟶ Y` agree. Then there is a unique total class of `X` restricting to `c'` along `f`.
 This is Stacks 0GUC for the identity of `X`, in every degree. -/
 theorem existsUnique_res_eq_of_isEnvelope (f : Y ⟶ X) [LocallyOfFiniteType f]
-    (envelope : IsEnvelope f) (hs : f ≫ sX = sY) (c' : TotalChowClass C sY)
+    (envelope : AlgebraicGeometry.IsEnvelope f) (hs : f ≫ sX = sY) (c' : TotalChowClass C sY)
     (hc' : res (pullback.fst f f) rfl c' =
       res (pullback.snd f f) (pullbackSnd_comp_eq_pullbackFst_comp f hs) c') :
     ∃! c : TotalChowClass C sX, res f hs c = c' := by
@@ -104,7 +104,7 @@ theorem existsUnique_res_eq_of_isEnvelope (f : Y ⟶ X) [LocallyOfFiniteType f]
 
 /-- **Restriction of total classes along an envelope is injective.** -/
 theorem res_injective_of_isEnvelope (f : Y ⟶ X) [LocallyOfFiniteType f]
-    (envelope : IsEnvelope f) (hs : f ≫ sX = sY) :
+    (envelope : AlgebraicGeometry.IsEnvelope f) (hs : f ≫ sX = sY) :
     Function.Injective (res (C := C) f hs) := by
   subst hs
   intro c d hcd
@@ -220,8 +220,8 @@ theorem res_perfectChernClass (hE : HasDefinedChernClasses E) (H : EnvelopePrese
   have hc₀ : TotalChowClass.res H₀.f rfl (perfectChernClass C sX hE) =
       complexChern C (H₀.f ≫ sX) H₀.locallyBounded :=
     (existsUnique_res_eq_complexChern C sX H₀).exists.choose_spec
-  have hπ : IsEnvelope (pullback.snd H₀.f H.f) :=
-    isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
+  have hπ : AlgebraicGeometry.IsEnvelope (pullback.snd H₀.f H.f) :=
+    AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
       H₀.envelope
   have e := (pullback.condition (f := H₀.f) (g := H.f)).symm
   refine TotalChowClass.res_injective_of_isEnvelope (pullback.snd H₀.f H.f) hπ rfl ?_

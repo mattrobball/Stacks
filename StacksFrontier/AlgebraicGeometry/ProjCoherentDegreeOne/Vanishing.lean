@@ -82,7 +82,7 @@ positive cohomological degree: `H^p(X, 𝒪(q)) = 0` for `p > 0` and `q ≥ q₀
 theorem exists_forall_isZero_Hgroup_twistingSheaf :
     ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → ∀ p : ℕ, 0 < p →
       IsZero (Hgroup (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ p
-        (twistingSheaf 𝒜 (q : ℤ))) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (q : ℤ))) := by
   have := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
   have := finiteType 𝒜 x hgen
   have hnoeth : IsLocallyNoetherian (Spec (CommRingCat.of (𝒜 0))) :=
@@ -91,7 +91,7 @@ theorem exists_forall_isZero_Hgroup_twistingSheaf :
     Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.twistAcyclicityOverAffineBase
       (AlgebraicGeometry.Proj 𝒜) (Spec (CommRingCat.of (𝒜 0)))
       (AlgebraicGeometry.Proj.toSpecZero 𝒜) inferInstance hnoeth inferInstance
-      (twistingSheaf 𝒜 1) (isAmple_twistingSheaf_one 𝒜 x hx hgen)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) (isAmple_twistingSheaf_one 𝒜 x hx hgen)
   refine ⟨q₀, fun q hq p hp => (hq₀ q hq p hp).of_iso ?_⟩
   exact (Hfunctor (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ p).mapIso
     (Stacks.AlgebraicGeometry.ProjTwistPowers.tensorPowModuleIsoTwistingSheaf 𝒜
@@ -107,8 +107,8 @@ theorem hasEventuallyAcyclicTwists : HasEventuallyAcyclicTwists 𝒜 ⊤ := by
   refine ⟨(q₀ : ℤ) - k, fun d hd m hm => ?_⟩
   have hkd : ((k + d).toNat : ℤ) = k + d := Int.toNat_of_nonneg (by omega)
   have hle : q₀ ≤ (k + d).toNat := by omega
-  have hiso : twistSheafOfModules 𝒜 (twistingSheaf 𝒜 k) d ≅
-      twistingSheaf 𝒜 (((k + d).toNat : ℕ) : ℤ) := by
+  have hiso : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k) d ≅
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (((k + d).toNat : ℕ) : ℤ) := by
     refine @asIso _ _ _ _
       (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap 𝒜 k d)
       (Stacks.AlgebraicGeometry.ProjRepresentsF1.isIso_twistMultiplicationMap_of_adjoin 𝒜
@@ -121,7 +121,7 @@ omit [IsNoetherianRing ↥(𝒜 0)] in
 theorem hasTwistQuotients : HasTwistQuotients 𝒜 := by
   intro F hF
   obtain ⟨r, d, φ, hφ⟩ := exists_epi_coproduct_twistingSheaf 𝒜 x hx hgen F hF
-  let _ : HasBiproduct (fun j : Fin r => twistingSheaf 𝒜 (d j)) :=
+  let _ : HasBiproduct (fun j : Fin r => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) :=
     HasBiproduct.of_hasCoproduct _
   refine ⟨r, d, biproduct.bicone _, biproduct.isBilimit _,
     (biproduct.isoCoproduct _).hom ≫ φ, ?_⟩
@@ -136,9 +136,9 @@ theorem hasCoherentTwistPresentation : HasCoherentTwistPresentation 𝒜 :=
 /-- **Assertion (3) of [Stacks, Tag 0AG6].** For `p > 0` and `ℱ` coherent on `X = Proj A`, the
 cohomology `H^p(X, ℱ(d))` vanishes for all `d` large enough. -/
 theorem exists_isZero_Hgroup_twist_of_isCoherent (p : ℕ) (hp : 0 < p)
-    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F d)) :=
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) :=
   have := isNoetherianRing 𝒜 x hgen
   exists_isZero_hgroup_twist_of_presentation_of_adjoin_degree_one 𝒜
     (by

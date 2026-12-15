@@ -42,9 +42,10 @@ valuation rings.
 * [Stacks Project, Tag 02XZ](https://stacks.math.columbia.edu/tag/02XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -65,11 +66,12 @@ theorem valuativeCriterionUniqueness_iff_forall_nonempty_iso (f : 𝒳 ⟶ 𝒴)
     ValuativeCriterion.Uniqueness B S hS f ↔
       ∀ (D : ValuativeDiagram B S hS 𝒳 𝒴 f)
         (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ), Nonempty (a ≅ b) := by
-  have hfaith : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+  have hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f.hom hf
   exact ⟨fun h D => (h D).2,
-    fun h D => ⟨isSetoidCategory_dottedArrow_of_faithful, h D⟩⟩
+    fun h D => ⟨CategoryTheory.isSetoidCategory_dottedArrow_of_faithful, h D⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

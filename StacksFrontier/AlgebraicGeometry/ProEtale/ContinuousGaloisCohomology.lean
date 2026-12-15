@@ -45,7 +45,8 @@ is of abelian groups, after the universe lift.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe t t' u r w
 
@@ -448,3 +449,4 @@ def rightDerivedProfiniteSheafIso (i : ℕ) :
 end Profinite
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

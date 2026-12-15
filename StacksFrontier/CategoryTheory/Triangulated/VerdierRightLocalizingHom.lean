@@ -28,9 +28,11 @@ is bijective. The object `M` itself is not assumed to lie in `A`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -55,15 +57,15 @@ theorem map_bijective_of_leftOrthogonal_inf (L : C ⥤ D) [L.IsLocalization B.tr
   refine ⟨fun f₁ f₂ hf => ?_, fun g => ?_⟩
   · rw [MorphismProperty.map_eq_iff_postcomp L B.trW] at hf
     obtain ⟨Z, s, hs, eq⟩ := hf
-    obtain ⟨Z', s', b, -, hs', fac⟩ := IsVerdierRightLocalizing.fac' s hH hs
-    exact (A ⊓ B).leftOrthogonal_cancel_trW hM hs'
-      (by rw [← fac, reassoc_of% eq])
+    obtain ⟨Z', s', b, -, hs', fac⟩ := ObjectProperty.IsVerdierRightLocalizing.fac' s hH hs
+    exact (leftOrthogonal_cancel_trW (A ⊓ B) hM hs'
+      (by rw [← fac, reassoc_of% eq]))
   · obtain ⟨φ, hφ⟩ := Localization.exists_leftFraction L B.trW g
-    obtain ⟨Z, s', b, -, hs', fac⟩ := IsVerdierRightLocalizing.fac' φ.s hH φ.hs
+    obtain ⟨Z, s', b, -, hs', fac⟩ := ObjectProperty.IsVerdierRightLocalizing.fac' φ.s hH φ.hs
     obtain ⟨Y, g', h', hT, hY⟩ := ((A ⊓ B).trW_iff s').1 hs'
     obtain ⟨m, hm⟩ := (Triangle.mk s' g' h').coyoneda_exact₂ hT (φ.f ≫ b) (hM _ hY)
     refine ⟨m, ?_⟩
-    have hs'B : B.trW s' := trW_monotone inf_le_right _ hs'
+    have hs'B : B.trW s' := ObjectProperty.trW_monotone inf_le_right _ hs'
     have : IsIso (L.map φ.s) := Localization.inverts L B.trW _ φ.hs
     have : IsIso (L.map s') := Localization.inverts L B.trW _ hs'B
     have : IsIso (L.map b) := by
@@ -74,3 +76,4 @@ theorem map_bijective_of_leftOrthogonal_inf (L : C ⥤ D) [L.IsLocalization B.tr
     exact congrArg L.map hm.symm
 
 end CategoryTheory.ObjectProperty
+end Stacks

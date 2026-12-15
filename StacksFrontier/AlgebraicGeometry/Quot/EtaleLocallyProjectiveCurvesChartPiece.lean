@@ -57,8 +57,8 @@ theorem exists_elementaryEtaleNeighborhood_finite_piece (g : W ⟶ S) [Flat g]
     (z : Z.subscheme) (hz : Z.subschemeι z = w) (hqf : (Z.subschemeι ≫ g).QuasiFiniteAt z) :
     ∃ V : W.Opens, w ∈ V ∧ IsAffineOpen V ∧
       IsRelativeEffectiveCartierDivisor (V.ι ≫ g) (Z.comap V.ι) ∧
-      ∃ (U : EtaleNeighborhood S (g w)) (_ : U.IsElementary) (P : Scheme.{u})
-        (j : P ⟶ pullback ((Z.comap V.ι).subschemeι ≫ V.ι ≫ g) U.toBase) (v : P),
+      ∃ (U : AlgebraicGeometry.EtaleNeighborhood S (g w)) (_ : U.IsElementary) (P : Scheme.{u})
+        (j : P ⟶ Limits.pullback ((Z.comap V.ι).subschemeι ≫ V.ι ≫ g) U.toBase) (v : P),
         IsOpenImmersion j ∧ IsClosedImmersion j ∧
         IsFinite (j ≫ pullback.snd ((Z.comap V.ι).subschemeι ≫ V.ι ≫ g) U.toBase) ∧
         (j ≫ pullback.fst _ _ ≫ (Z.comap V.ι).subschemeι ≫ V.ι) v = w ∧
@@ -68,7 +68,7 @@ theorem exists_elementaryEtaleNeighborhood_finite_piece (g : W ⟶ S) [Flat g]
     exists_isRelativeEffectiveCartierDivisor_of_ideal_isPrincipal g Z w hw hprin hfib
   refine ⟨V, hwV, hV, hrel, ?_⟩
   set Z₀ := Z.comap V.ι
-  have hsq := Scheme.IdealSheafData.isPullback_comap_subschemeι Z V.ι
+  have hsq := AlgebraicGeometry.Scheme.IdealSheafData.isPullback_comap_subschemeι Z V.ι
   -- the point of `Z ∩ V` over `z`
   obtain ⟨z₀, hz₀⟩ : ∃ z₀ : Z₀.subscheme,
       Z₀.subschemeι z₀ = (⟨w, hwV⟩ : V.toScheme) ∧
@@ -97,7 +97,7 @@ theorem exists_elementaryEtaleNeighborhood_finite_piece (g : W ⟶ S) [Flat g]
     simp only [f]
     infer_instance
   obtain ⟨U, hU, P, j, hjo, hjc, hiP, v, hfin, hvx, hfibre, hres, hnone⟩ :=
-    exists_elementaryEtaleNeighborhood_decomposition f (g w) 1 ![z₀]
+    AlgebraicGeometry.exists_elementaryEtaleNeighborhood_decomposition f (g w) 1 ![z₀]
       (fun i => by fin_cases i; exact hfz) (Function.injective_of_subsingleton _)
       (fun i => by fin_cases i; exact hiso)
   refine ⟨U, hU, P (some 0), j (some 0), v 0, hjo _, hjc _, hfin 0, ?_, hfibre 0⟩
@@ -111,9 +111,9 @@ end Stacks.Divisors
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 open Stacks.Divisors in
 /-- **A finite piece of a relative divisor on a chart, in the big fppf site.** Let
@@ -123,7 +123,7 @@ and quasi-finite over `S₀` at a point `z` over `w`. Then there are an affine s
 with an étale morphism `φ : U ⟶ S₀` through `g(w)`, and a scheme `P` of the site with a closed
 immersion `j : P ⟶ W ×_{S₀} U`, finite and flat over `U`, whose points over the point `u` of `U`
 all lie over `w`. -/
-theorem exists_etale_finite_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W ⟶ S₀)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_etale_finite_piece_of_chart {S₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (gW : W ⟶ S₀)
     [Flat ((𝒯).map gW)] [LocallyOfFinitePresentation ((𝒯).map gW)] [IsAffine ((𝒯).obj W)]
     (Z : ((𝒯).obj W).IdealSheafData) (w : (𝒯).obj W) (hw : w ∈ Z.support)
     (hprin : ∃ V : ((𝒯).obj W).affineOpens, w ∈ (V : ((𝒯).obj W).Opens) ∧ (Z.ideal V).IsPrincipal)
@@ -131,7 +131,7 @@ theorem exists_etale_finite_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W
       IsEffectiveCartierDivisor ((Z.comap (((𝒯).map gW).fiberι ((𝒯).map gW w))).comap V.ι))
     (z : Z.subscheme) (hz : Z.subschemeι z = w)
     (hqf : (Z.subschemeι ≫ (𝒯).map gW).QuasiFiniteAt z) :
-    ∃ (U P : BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U) (j : P ⟶ pullback gW φ),
+    ∃ (U P : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U) (j : P ⟶ pullback gW φ),
       Etale ((𝒯).map φ) ∧ IsAffine ((𝒯).obj U) ∧ (𝒯).map φ u = (𝒯).map gW w ∧
       _root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map j) ∧
       _root_.AlgebraicGeometry.IsFinite ((𝒯).map (j ≫ pullback.snd gW φ)) ∧
@@ -146,9 +146,9 @@ theorem exists_etale_finite_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W
     (U := ⊤) trivial
   have : IsAffine (U₁ : Scheme.{u}) := hU₁
   have hcU : B.Contains (U₁ : Scheme.{u}) :=
-    BigFppfSite.contains_of_locallyOfFinitePresentation B (U₁.ι ≫ Ue.toBase) S₀.left.property
-  let U : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
-  let φ : U ⟶ S₀ := BigFppfOver.siteMapOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
+    Stacks.AlgebraicGeometry.BigFppfSite.contains_of_locallyOfFinitePresentation B (U₁.ι ≫ Ue.toBase) S₀.left.property
+  let U : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
+  let φ : U ⟶ S₀ := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
   let u : (𝒯).obj U := (⟨Ue.point, hpt⟩ : (U₁ : Scheme.{u}))
   -- the piece over `U₁`
   let q₀ : P₀ ⟶ Ue.scheme := j₀ ≫ pullback.snd f Ue.toBase
@@ -158,7 +158,7 @@ theorem exists_etale_finite_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W
   have : Flat q₀ := inferInstance
   let b : (q₀ ⁻¹ᵁ U₁ : Scheme.{u}) ⟶ (U₁ : Scheme.{u}) := q₀ ∣_ U₁
   have hcP : B.Contains (q₀ ⁻¹ᵁ U₁ : Scheme.{u}) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact b hcU
+    Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact b hcU
   let a : (q₀ ⁻¹ᵁ U₁ : Scheme.{u}) ⟶ (𝒯).obj W :=
     (q₀ ⁻¹ᵁ U₁).ι ≫ j₀ ≫ pullback.fst f Ue.toBase ≫ Z₀.subschemeι ≫ V.ι
   have hP := (IsPullback.of_hasPullback gW φ).map (𝒯)
@@ -170,8 +170,8 @@ theorem exists_etale_finite_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W
   obtain ⟨m, hm₁, hm₂⟩ : ∃ m : (q₀ ⁻¹ᵁ U₁ : Scheme.{u}) ⟶ (𝒯).obj (pullback gW φ),
       m ≫ (𝒯).map (pullback.fst gW φ) = a ∧ m ≫ (𝒯).map (pullback.snd gW φ) = b :=
     ⟨hP.lift a b hab, hP.lift_fst _ _ _, hP.lift_snd _ _ _⟩
-  let P : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS (pullback gW φ) hcP m
-  let j : P ⟶ pullback gW φ := BigFppfOver.siteMapOver B S hS (pullback gW φ) hcP m
+  let P : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (pullback gW φ) hcP m
+  let j : P ⟶ pullback gW φ := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (pullback gW φ) hcP m
   have hjm : (𝒯).map j = m := rfl
   have hjs : (𝒯).map (j ≫ pullback.snd gW φ) = b := (Functor.map_comp _ _ _).trans hm₂
   have hjf : (𝒯).map (j ≫ pullback.fst gW φ) = a := (Functor.map_comp _ _ _).trans hm₁

@@ -27,11 +27,13 @@ direct image of a homomorphism along a continuous functor of sites.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a v u v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Unital
 
@@ -106,3 +108,4 @@ noncomputable def Iso.pushforward {A B : GradedAlgebra.{t, a} R} (e : A ≅ B) :
 end Pushforward
 
 end SheafOfModules.GradedAlgebra
+end Stacks

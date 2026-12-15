@@ -49,9 +49,10 @@ is a quasi-isomorphism.
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 open scoped Simplicial
 
 universe u
@@ -199,3 +200,4 @@ def totalComparisonHomologyIso (m : ℤ) :
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

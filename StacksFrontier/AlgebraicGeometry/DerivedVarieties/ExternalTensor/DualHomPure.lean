@@ -81,9 +81,10 @@ of the two pullback pairings out of which the exact pairing is built.
 * [Stacks Project, Tag 0G0A](https://stacks.math.columbia.edu/tag/0G0A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.FiniteLocallyFree Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe v u
@@ -239,6 +240,7 @@ theorem coevaluation_congrRight_tensor_comp_whiskerRight_tensorHom {X₁ X₂ Y�
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
 
@@ -248,17 +250,17 @@ attribute [local instance] onSpaceModulesMonoidal
 
 /-- **`Hom(P, ℱ) ≃ Γ(W, ℱ ⊗ P^∨)` is `q ↦ η ≫ q ▷ P^∨`**: the coevaluation of the canonical
 pairing between `P` and `P^∨` followed by `q` tensored with the identity of `P^∨`. -/
-theorem dualTensorHomEquiv_eq_coevaluation_comp (W : Scheme.{u}) (P F : W.Modules)
+theorem dualTensorHomEquiv_eq_coevaluation_comp (W : AlgebraicGeometry.Scheme.{u}) (P F : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P) (q : P ⟶ F) :
     dualTensorHomEquiv W P F hP q =
       @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal W) P (dualSheaf P)
           (dualSheafExactPairing W P hP) ≫
         MonoidalCategory.whiskerRight q (dualSheaf P) := by
   rw [dualTensorHomEquiv_apply]
-  exact (@coevaluation_comp_whiskerRight_eq_tensorRightHomEquiv W.Modules _
+  exact (@CategoryTheory.coevaluation_comp_whiskerRight_eq_tensorRightHomEquiv W.Modules _
     (onSpaceModulesMonoidal W) P (dualSheaf P) F (dualSheafExactPairing W P hP) q).symm
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **`Hom(ℰ ⊠ 𝒢, ℱ) ≃ Γ(X ×_S Y, ℱ ⊗ (ℰ^∨ ⊠ 𝒢^∨))` is `q ↦ η ≫ q ▷ (ℰ^∨ ⊠ 𝒢^∨)`**, the
 coevaluation now being that of `AlgebraicGeometry.externalTensorProductExactPairing`. -/
@@ -278,7 +280,7 @@ theorem externalTensorDualTensorHomEquiv_eq_coevaluation_comp (E : X.Modules) (G
         (isFiniteLocallyFree_externalTensorProduct f g E G hE hG) q ≫
       MonoidalCategory.whiskerLeft F (externalTensorProductDualIso f g E G hE hG).hom = _
   rw [dualTensorHomEquiv_eq_coevaluation_comp]
-  exact @coevaluation_comp_whiskerRight_comp_whiskerLeft_rightDualIso _ _
+  exact @CategoryTheory.coevaluation_comp_whiskerRight_comp_whiskerLeft_rightDualIso _ _
     (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
     (dualSheafExactPairing (Limits.pullback f g) (externalTensorProduct f g E G)
       (isFiniteLocallyFree_externalTensorProduct f g E G hE hG))
@@ -291,17 +293,17 @@ coevaluation of `pr₁^*ℰ` read through the base-change comparison `pr₁^*(�
 theorem externalTensorProductFirstPairing_coevaluation (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
     @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
         (externalTensorProductFirstPairing f g E hE) =
       @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
-          (dualSheaf ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+          (dualSheaf ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E))
           (dualSheafExactPairing (Limits.pullback f g)
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
             (isFiniteLocallyFree_pullback (Limits.pullback.fst f g) E hE)) ≫
         MonoidalCategory.whiskerLeft
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
           (pullbackDualSheafIso (Limits.pullback.fst f g) E hE).inv :=
   rfl
 
@@ -309,18 +311,18 @@ theorem externalTensorProductFirstPairing_coevaluation (E : X.Modules)
 theorem externalTensorProductFirstPairing_evaluation (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
     @ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
         (externalTensorProductFirstPairing f g E hE) =
       @MonoidalCategory.whiskerRight _ _
           (onSpaceModulesMonoidal (Limits.pullback f g)).toMonoidalCategoryStruct _ _
           (pullbackDualSheafIso (Limits.pullback.fst f g) E hE).hom
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E) ≫
         @ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
-          (dualSheaf ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+          (dualSheaf ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E))
           (dualSheafExactPairing (Limits.pullback f g)
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj E)
             (isFiniteLocallyFree_pullback (Limits.pullback.fst f g) E hE)) :=
   rfl
 
@@ -329,17 +331,17 @@ coevaluation of `pr₂^*𝒢` read through the base-change comparison `pr₂^*(�
 theorem externalTensorProductSecondPairing_coevaluation (G : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
     @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-        ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
-        ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
         (externalTensorProductSecondPairing f g G hG) =
       @ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-          ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
-          (dualSheaf ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+          (dualSheaf ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G))
           (dualSheafExactPairing (Limits.pullback f g)
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
             (isFiniteLocallyFree_pullback (Limits.pullback.snd f g) G hG)) ≫
         MonoidalCategory.whiskerLeft
-          ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
           (pullbackDualSheafIso (Limits.pullback.snd f g) G hG).inv :=
   rfl
 
@@ -347,18 +349,18 @@ theorem externalTensorProductSecondPairing_coevaluation (G : Y.Modules)
 theorem externalTensorProductSecondPairing_evaluation (G : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
     @ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-        ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
-        ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))
         (externalTensorProductSecondPairing f g G hG) =
       @MonoidalCategory.whiskerRight _ _
           (onSpaceModulesMonoidal (Limits.pullback f g)).toMonoidalCategoryStruct _ _
           (pullbackDualSheafIso (Limits.pullback.snd f g) G hG).hom
-          ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G) ≫
         @ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g))
-          ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
-          (dualSheaf ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+          (dualSheaf ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G))
           (dualSheafExactPairing (Limits.pullback f g)
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G)
             (isFiniteLocallyFree_pullback (Limits.pullback.snd f g) G hG)) :=
   rfl
 
@@ -375,7 +377,7 @@ theorem externalTensorProductExactPairing_coevaluation (E : X.Modules) (G : Y.Mo
         (externalTensorProduct f g E G)
         (externalTensorProduct f g (dualSheaf E) (dualSheaf G))
         (externalTensorProductExactPairing f g E G hE hG) =
-      @nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
+      @CategoryTheory.nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
             (externalTensorProductFirstPairing f g E hE))
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
@@ -384,13 +386,13 @@ theorem externalTensorProductExactPairing_coevaluation (E : X.Modules) (G : Y.Mo
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv :=
-  (@exactPairingCongrRight_coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv :=
+  (@CategoryTheory.exactPairingCongrRight_coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _
     (@ExactPairing.tensor _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
       (externalTensorProductFirstPairing f g E hE)
       (externalTensorProductSecondPairing f g G hG)) _).trans
-    (congrArg (· ≫ _) (@ExactPairing.tensor_coevaluation_eq _ _
+    (congrArg (· ≫ _) (@CategoryTheory.ExactPairing.tensor_coevaluation_eq _ _
       (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
       (externalTensorProductFirstPairing f g E hE) (externalTensorProductSecondPairing f g G hG)))
 
@@ -409,10 +411,10 @@ theorem externalTensorProductExactPairing_evaluation (E : X.Modules) (G : Y.Modu
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).hom
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).hom
           (externalTensorProduct f g E G) ≫
-        @nestedTensorPairing _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
+        @CategoryTheory.nestedTensorPairing _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
           (@ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
             (externalTensorProductFirstPairing f g E hE))
           (@ExactPairing.evaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
@@ -474,7 +476,7 @@ theorem whiskerLeft_comp_tensorSheafBraiding_hom (W : AlgebraicGeometry.RingedSp
           (unitSection W U r)) =
         tensorObjTmul W M B U ((t.val.app U).hom (unitSection W U 1)) (r • b) :=
       sheaf_comp3_app_apply_of W (ρ_ B).hom (λ_ B).inv (t ▷ B) U _ (rightUnitor_tmul W B U b r)
-        (leftUnitor_inv_apply W B U (r • b)) (whiskerRight_tmul W t B U _ (r • b))
+        (Stacks.SheafOfModules.OnSpace.leftUnitor_inv_apply W B U (r • b)) (whiskerRight_tmul W t B U _ (r • b))
     refine hl.trans (Eq.trans ?_ hr.symm)
     have hone : (unitSection W U r) = r • (unitSection W U 1) := by
       change r = r • (1 : W.presheaf.obj U)
@@ -494,11 +496,11 @@ theorem externalTensorProductMap_eq_tensorHom {E E₂ : X.Modules} {G G₂ : Y.M
     externalTensorProductMap f g a b =
       @MonoidalCategory.tensorHom _ _
         (onSpaceModulesMonoidal (Limits.pullback f g)).toMonoidalCategoryStruct
-        _ _ _ _ ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
-        ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b) :=
+        _ _ _ _ ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).map b) :=
   (Stacks.SheafOfModules.OnSpace.tensorHom_eq_tensorSheafMap (Limits.pullback f g).toRingedSpace
-    ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
-    ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)).symm
 
 /-- **The value of the duality bijection at a pure map `a ⊠ b`.** For `a : ℰ ⟶ ℰ₂` and
 `b : 𝒢 ⟶ 𝒢₂` between finite locally free modules, the bijection
@@ -515,39 +517,39 @@ theorem externalTensorDualTensorHomEquiv_externalTensorProductMap
     (a : E ⟶ E₂) (b : G ⟶ G₂) :
     externalTensorDualTensorHomEquiv f g E G (externalTensorProduct f g E₂ G₂) hE hG
         (externalTensorProductMap f g a b) =
-      @nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
+      @CategoryTheory.nestedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
               (externalTensorProductFirstPairing f g E hE) ≫
             MonoidalCategory.whiskerRight
-              ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
-              ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E)))
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E)))
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
               (externalTensorProductSecondPairing f g G hG) ≫
             MonoidalCategory.whiskerRight
-              ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)
-              ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))) ≫
         MonoidalCategory.whiskerLeft (externalTensorProduct f g E₂ G₂)
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv := by
   rw [externalTensorDualTensorHomEquiv_eq_coevaluation_comp,
     externalTensorProductMap_eq_tensorHom]
   -- The lemma is stated at the monoidal products `pr₁^*ℰ ⊗ pr₂^*𝒢`, the goal at `ℰ ⊠ 𝒢`; the two
   -- `rfl`s match these spellings (equal by `monoidal_tensorObj`), which unifying them directly
   -- against the goal does not do in reasonable time.
-  refine Eq.trans ?_ ((@coevaluation_congrRight_tensor_comp_whiskerRight_tensorHom _ _
+  refine Eq.trans ?_ ((@CategoryTheory.coevaluation_congrRight_tensor_comp_whiskerRight_tensorHom _ _
     (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _ _ _ _
     (externalTensorProductFirstPairing f g E hE)
     (externalTensorProductSecondPairing f g G hG)
     (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-      ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-      ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G)))
-    ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
-    ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)).trans ?_) <;> rfl
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)).trans ?_) <;> rfl
 
 /-- **The value of the duality bijection at a pure map `a ⊠ b`, as a product of the two factor
 sections.**  The nested section of
@@ -564,38 +566,39 @@ theorem externalTensorDualTensorHomEquiv_externalTensorProductMap_swapped
     (a : E ⟶ E₂) (b : G ⟶ G₂) :
     externalTensorDualTensorHomEquiv f g E G (externalTensorProduct f g E₂ G₂) hE hG
         (externalTensorProductMap f g a b) =
-      @swappedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
+      @CategoryTheory.swappedTensorSection _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
             ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
                   (⟨(Limits.pullback f g).toRingedSpace.presheaf,
                       (Limits.pullback f g).toRingedSpace.IsSheaf⟩ :
                     Sheaf (JX (Limits.pullback f g).toRingedSpace) CommRingCat.{u})).obj
-                ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G₂)).obj
-              ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))))).hom
+                ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj G₂)).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))))).hom
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
               (externalTensorProductFirstPairing f g E hE) ≫
             MonoidalCategory.whiskerRight
-              ((Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
-              ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E)))
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).map a)
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E)))
           (@ExactPairing.coevaluation _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
               (externalTensorProductSecondPairing f g G hG) ≫
             MonoidalCategory.whiskerRight
-              ((Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)
-              ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).map b)
+              ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))) ≫
         MonoidalCategory.whiskerLeft (externalTensorProduct f g E₂ G₂)
           (Stacks.SheafOfModules.tensorSheafBraiding
             (Limits.pullback f g).toRingedSpace.presheaf
             (structureSheafRing (Limits.pullback f g).toRingedSpace).property
-            ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
-            ((Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj (dualSheaf E))
+            ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd f g)).obj (dualSheaf G))).inv := by
   rw [externalTensorDualTensorHomEquiv_externalTensorProductMap]
-  exact congrArg (· ≫ _) (@nestedTensorSection_eq_swappedTensorSection _ _
+  exact congrArg (· ≫ _) (@CategoryTheory.nestedTensorSection_eq_swappedTensorSection _ _
     (onSpaceModulesMonoidal (Limits.pullback f g)) _ _ _ _ _ _ _
     (whiskerLeft_comp_tensorSheafBraiding_hom _ _ _ _))
 
 end AlgebraicGeometry
 
 end
+end Stacks

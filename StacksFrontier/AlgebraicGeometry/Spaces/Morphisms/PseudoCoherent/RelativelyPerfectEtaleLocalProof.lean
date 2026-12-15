@@ -64,6 +64,7 @@ registered on `AlgebraicGeometry.Space.isPerfectRelativeToCanonical_tfae_chartDi
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -77,7 +78,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pull
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derivedModuleFiber
   hasTorAmplitudeCanonical_derivedModuleFiber_over_iff
@@ -86,6 +87,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derive
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -108,7 +110,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Étale morphisms do not change the stalk rings -/
 
@@ -436,7 +438,7 @@ theorem locallyHasFiniteTorDimension_of_isEtale_family {ι : Type*}
       (smallEtaleRingedSite B S hS (Xi i).obj (Xi i).property).J (smallEtaleRingedSite B S hS X.obj
           X.property).J :=
     fun i => smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS (ai i) (ha i)
-  have hcov' := GrothendieckTopology.coversTop_sigma_subtype
+  have hcov' := CategoryTheory.GrothendieckTopology.coversTop_sigma_subtype
     (fun i => smallEtaleRingedSitePostcomp B S hS (ai i) (ha i))
     (fun i => (smallEtaleRingedSite B S hS (Xi i).obj (Xi i).property).J)
     (smallEtaleRingedSite B S hS X.obj X.property).J hcov p hp
@@ -555,3 +557,4 @@ theorem etaleLocalRelativelyPerfect : EtaleLocalRelativelyPerfect B S hS := by
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,15 +34,17 @@ The rings `A[π^(1/n)]` and fields `K[π^(1/n)]` are the canonical Kummer models
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y z
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open Polynomial
+open _root_.Polynomial
 
 /-- In a tower `R / S / T / U`, if `R / S / T`, `S / T / U` and `R / T / U` are scalar towers, then
 so is `R / S / U`. -/
@@ -501,8 +503,8 @@ def HasUnramifiedKummerOverfield
                   (Ideal.Quotient.algebraOfLiesOver m
                     (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π e)))
 
-open Polynomial
-open scoped TensorProduct
+open _root_.Polynomial
+open scoped _root_.TensorProduct
 
 theorem exists_separable_tensor_factor
     (K : Type u) (L : Type v) (F : Type w)
@@ -635,7 +637,7 @@ theorem exists_large_unit_multiple
   obtain ⟨n, hn, hun⟩ := h
   exact ⟨n * e, by nlinarith, by simpa using hun.mul hu, dvd_mul_left e n⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 theorem unram_transport {R S M : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S]
     [CommRing M] [Algebra R M] [Algebra S M] (σ : R ≃+* S)
@@ -703,3 +705,4 @@ theorem unram_transport {R S M : Type*} [CommRing R] [CommRing S]
 end
 
 end IsDiscreteValuationRing
+end Stacks

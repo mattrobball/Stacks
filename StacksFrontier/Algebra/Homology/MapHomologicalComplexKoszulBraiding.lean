@@ -19,11 +19,13 @@ is `μ` followed by `F` of the summand inclusion commutes with the Koszul braidi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits MonoidalCategory ComplexShape
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [MonoidalCategory C]
   [MonoidalCategory D] [Preadditive C] [Preadditive D] [MonoidalPreadditive C]
@@ -71,3 +73,4 @@ lemma mapHomologicalComplex_koszulBraiding_of_ι (F : C ⥤ D) [F.Additive]
   rfl
 
 end CategoryTheory.Functor
+end Stacks

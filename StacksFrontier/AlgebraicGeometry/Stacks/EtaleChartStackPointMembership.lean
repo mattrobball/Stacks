@@ -97,24 +97,26 @@ claimed, its registration sitting on
 * [Stacks Project, Theorem 101.21.6 (Tag 06N3)](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 /-! ### The clause -/
 
@@ -257,9 +259,9 @@ theorem exists_siteObject_isRelativelyEtale_chart_of_fibreIsUnramifiedNear_mem_r
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map z) ∧
         IsRelativelyEtale B S hS c.hom ∧
           x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-            ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
               (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+                (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   obtain ⟨V, hV, het, hmem⟩ :=
     exists_isOpenSubspace_isEtale_mem_range_pointsMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp eF
       hflat hfp hg xF hx
@@ -268,3 +270,4 @@ theorem exists_siteObject_isRelativelyEtale_chart_of_fibreIsUnramifiedNear_mem_r
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

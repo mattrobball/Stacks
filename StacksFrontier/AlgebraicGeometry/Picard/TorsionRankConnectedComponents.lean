@@ -75,14 +75,16 @@ decomposition proved here.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Picard (ofScheme)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
@@ -104,18 +106,18 @@ input at the normalization supplied from clause (1) of [Stacks, Tag 0C1Z] by
 `AlgebraicGeometry.rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus`),
 or its dimension is at most zero and its Picard group is trivial. -/
 theorem picardTorsion_bound_of_connectedComponents (K : Type u) [Field K] [IsAlgClosed K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [IsProper q] [IsReduced Y]
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q] [AlgebraicGeometry.IsReduced Y]
     (hdim : topologicalKrullDim (Y : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : K)) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) ≤
         genus q + geometricGenus K q := by
   classical
-  have : IsNoetherian Y :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+  have : AlgebraicGeometry.IsNoetherian Y :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
   have : NoetherianSpace (Y : Type u) := inferInstance
   have : Finite (_root_.ConnectedComponents (Y : Type u)) :=
-    NoetherianSpace.finite_connectedComponents (Y : Type u)
+    TopologicalSpace.NoetherianSpace.finite_connectedComponents (Y : Type u)
   let : Fintype (_root_.ConnectedComponents (Y : Type u)) := Fintype.ofFinite _
   -- The connected components, as clopen opens of `Y`.
   obtain ⟨U, hUclopen, hUmem, hUmk⟩ :
@@ -124,27 +126,27 @@ theorem picardTorsion_bound_of_connectedComponents (K : Type u) [Field K] [IsAlg
           (∀ x : Y, x ∈ U (_root_.ConnectedComponents.mk x)) ∧
           ∀ (c) (x : Y), x ∈ U c → _root_.ConnectedComponents.mk x = c :=
     ⟨fun c ↦ ⟨connectedComponent c.out,
-        (isClopen_connectedComponent_of_finite_connectedComponents c.out).2⟩,
-      fun c ↦ isClopen_connectedComponent_of_finite_connectedComponents c.out,
+        (TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents c.out).2⟩,
+      fun c ↦ TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents c.out,
       fun _ ↦ _root_.ConnectedComponents.coe_eq_coe'.mp (Quotient.out_eq _).symm,
       fun c _ hx ↦ (_root_.ConnectedComponents.coe_eq_coe'.mpr hx).trans (Quotient.out_eq c)⟩
   -- The inclusions of the components are closed as well as open immersions.
-  have hci : ∀ c, IsClosedImmersion (U c).ι := fun c ↦
-    IsClosedImmersion.of_isPreimmersion (U c).ι (by
-      rw [Scheme.Opens.range_ι]; exact (hUclopen c).1)
-  have hpi : ∀ c, IsProper ((U c).ι ≫ q) := fun _ ↦ inferInstance
-  have hred : ∀ c, IsReduced (U c).toScheme := fun c ↦ isReduced_of_isOpenImmersion (U c).ι
+  have hci : ∀ c, AlgebraicGeometry.IsClosedImmersion (U c).ι := fun c ↦
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (U c).ι (by
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact (hUclopen c).1)
+  have hpi : ∀ c, AlgebraicGeometry.IsProper ((U c).ι ≫ q) := fun _ ↦ inferInstance
+  have hred : ∀ c, AlgebraicGeometry.IsReduced (U c).toScheme := fun c ↦ AlgebraicGeometry.isReduced_of_isOpenImmersion (U c).ι
   have hUdim : ∀ c, topologicalKrullDim ((U c).toScheme : Type u) ≤ 1 := fun c ↦
     (U c).ι.isOpenEmbedding.isEmbedding.isInducing.topologicalKrullDim_le.trans hdim
   -- The cover by the components is an open cover, pairwise disjoint, in both spellings.
   have hcover : IsOpenCover U := by
     refine eq_top_iff.mpr fun x _ ↦ ?_
     exact Opens.mem_iSup.mpr ⟨_root_.ConnectedComponents.mk x, hUmem x⟩
-  have hdisj : Pairwise (Function.onFun Disjoint U) := fun c d hcd ↦
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint U) := fun c d hcd ↦
     disjoint_iff.mpr (eq_bot_iff.mpr fun x hx ↦
       absurd ((hUmk c x hx.1).symm.trans (hUmk d x hx.2)) hcd)
-  have hrange : ∀ c, Set.range (U c).ι.base = (U c : Set Y) := fun c ↦ Scheme.Opens.range_ι _
-  have hdisjset : Pairwise fun c d ↦
+  have hrange : ∀ c, Set.range (U c).ι.base = (U c : Set Y) := fun c ↦ AlgebraicGeometry.Scheme.Opens.range_ι _
+  have hdisjset : _root_.Pairwise fun c d ↦
       Disjoint (Set.range (U c).ι.base) (Set.range (U d).ι.base) := fun c d hcd ↦ by
     simpa only [hrange, Opens.coe_disjoint] using hdisj hcd
   have hcoverpt : ∀ y : Y, ∃ c x, (U c).ι.base x = y := fun y ↦
@@ -166,8 +168,8 @@ theorem picardTorsion_bound_of_connectedComponents (K : Type u) [Field K] [IsAlg
       exact ⟨h1, h2.le.trans (Nat.zero_le _)⟩
     · have hone : topologicalKrullDim ((U c).toScheme : Type u) = 1 :=
         le_antisymm (hUdim c) ((WithBot.one_le_iff_pos _).mpr (lt_of_not_ge hz))
-      let : ((U c).toScheme).Over (Spec (.of K)) := ⟨(U c).ι ≫ q⟩
-      have : IsProper ((U c).toScheme ↘ Spec (.of K)) := hpi c
+      let : ((U c).toScheme).Over (AlgebraicGeometry.Spec (.of K)) := ⟨(U c).ι ≫ q⟩
+      have : AlgebraicGeometry.IsProper ((U c).toScheme ↘ AlgebraicGeometry.Spec (.of K)) := hpi c
       exact finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one K
         (U c).toScheme hone ℓ hℓ.ne_zero
   refine ⟨finiteDimensional_picardTorsion_of_pairwise_disjoint U hcover hdisj ℓ
@@ -201,25 +203,26 @@ reduction (`AlgebraicGeometry.picardTorsion_bound_of_reducedBaseChange`, which i
 one-dimensional ones, the zero-dimensional ones having trivial Picard group. -/
 @[stacks 0CE6]
 theorem finrank_picardTorsion_le_genus_add_geometricGenus (k : Type u) [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
         genus g + geometricGenus k g := by
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) with ha
-  have hdimY : topologicalKrullDim ((pullback g a : Scheme.{u}) : Type u) ≤ 1 := by
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) with ha
+  have hdimY : topologicalKrullDim ((Limits.pullback g a : AlgebraicGeometry.Scheme.{u}) : Type u) ≤ 1 := by
     rw [topologicalKrullDim_baseChange k (AlgebraicClosure k) (pullback.fst g a)
       (pullback.snd g a) g (IsPullback.of_hasPullback g a)]
     exact hdim
-  have hdimR : topologicalKrullDim ((pullback g a).reduction : Type u) ≤ 1 :=
-    (pullback g a).reductionι.isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le.trans
+  have hdimR : topologicalKrullDim ((AlgebraicGeometry.Scheme.reduction (Limits.pullback g a)) : Type u) ≤ 1 :=
+    (AlgebraicGeometry.Scheme.reductionι (Limits.pullback g a)).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le.trans
       hdimY
   have hℓ' : IsUnit ((ℓ : ℕ) : AlgebraicClosure k) := by
     simpa using hℓ.map (algebraMap k (AlgebraicClosure k))
   obtain ⟨hfin, hbound⟩ := picardTorsion_bound_of_connectedComponents (AlgebraicClosure k)
-    ((pullback g a).reductionι ≫ pullback.snd g a) hdimR ℓ hℓ'
+    ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback g a)) ≫ pullback.snd g a) hdimR ℓ hℓ'
   exact picardTorsion_bound_of_reducedBaseChange k g hdim ℓ hℓ hfin hbound
 
 end AlgebraicGeometry
 
 end
+end Stacks

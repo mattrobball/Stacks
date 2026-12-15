@@ -54,9 +54,10 @@ needs both halves of the homotopy relation rather than the one factorization.
 * [Stacks Project, Tag 0GAY](https://stacks.math.columbia.edu/tag/0GAY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -183,3 +184,4 @@ end BaseChange
 end Rig
 
 end
+end Stacks

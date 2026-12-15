@@ -177,7 +177,7 @@ private lemma two_lt_add_of_min_three_le {d c D e : WithBot ℕ∞} (hsum : d + 
 Serre's condition gives `min(3, dim(𝒪_{X,x})) ≤ depth(𝒪_{X,x})`, and adding `dim({x}‾)` turns the
 truncation at `3` into the dimension of `X`, which is at least `3`. -/
 public theorem two_lt_depth_add_dimClosure_of_hasPropertySk_three (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hS₃ : HasPropertySk X 3)
+    [IsLocallyNoetherian X] (hS₃ : AlgebraicGeometry.HasPropertySk X 3)
     (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X)
     (hform : ∀ x : X,
       ringKrullDim (X.presheaf.stalk x) + dimClosureAt X x = topologicalKrullDim X) (x : X) :
@@ -211,12 +211,12 @@ effective Cartier divisor `Y` whose sheaf `𝒪_X(Y)` is ample, and let `(𝓔�
 @[stacks 0EL6 "clause (3): dim X >= 3 and (S_3); the freeness of E_n is corrected to be read \
  over Y_n, since over O_X it would force E_n = 0; 0EL5's conclusion and 0A21 hypothesised"]
 public theorem isCompletionOfCoherent_of_hasPropertySk_three (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
+    [AlgebraicGeometry.IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (_hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y)
     (_hfree : IsFiniteLocallyFreeAdic Y E)
-    (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (hS₃ : HasPropertySk X 3)
+    (hdim : ((3 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (hS₃ : AlgebraicGeometry.HasPropertySk X 3)
     (hform : ∀ x : X,
       ringKrullDim (X.presheaf.stalk x) + dimClosureAt X x = topologicalKrullDim X)
     (halgebraize : (∀ x : X, x ∉ Y.support →
@@ -230,7 +230,7 @@ threefold satisfies `(S₃)` and has dimension `3`, so `(𝓔ₙ)` is again the 
 @[stacks 0EL6 "clause (2): a Cohen-Macaulay threefold; the freeness of E_n is corrected to be \
  read over Y_n, since over O_X it would force E_n = 0; 0EL5 and 0A21 hypothesised"]
 public theorem isCompletionOfCoherent_of_isCohenMacaulay_threefold (f : X ⟶ Spec (.of k))
-    [IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
+    [AlgebraicGeometry.IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (_hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y)
@@ -279,7 +279,7 @@ free `𝒪_{X,y}`-module. Stacks 0B8J spreads a free stalk to a free neighbourho
 neighbourhoods cover a neighbourhood of `Y`. -/
 @[stacks 0EL6 "closing remark: such an E is finite locally free near Y"]
 public theorem exists_isFiniteLocallyFree_neighbourhood_of_isCompletionOfCoherent
-    (f : X ⟶ Spec (.of k)) [IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsProperVariety k f] [IsLocallyNoetherian X] (Y : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor Y]
     (_hample : AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.Divisors.divisorSheaf Y))
     (E : Stacks.Coherent.CoherentAdicSystems Y)
@@ -290,8 +290,8 @@ public theorem exists_isFiniteLocallyFree_neighbourhood_of_isCompletionOfCoheren
       ∃ (U : X.Opens) (_ : x ∈ U) (_ : U ≤ V) (ρ : Type u) (_ : Finite ρ),
         Nonempty (Scheme.Modules.restrict G.obj U.ι ≅ SheafOfModules.free.{u} ρ) := by
   classical
-  have hfp := _root_.isFinitePresentation_of_isCoherent G.obj
-  have hqc := _root_.isQuasicoherent_of_isFinitePresentation G.obj
+  have hfp := isFinitePresentation_of_isCoherent G.obj
+  have hqc := isQuasicoherent_of_isFinitePresentation G.obj
   refine exists_isOpen_isFiniteLocallyFree_of_forall_mem G.obj _ fun y hy => ?_
   have hstalkFree :=
     free_stalk_of_forall_pushforward_iso Y (show X.Modules from G.obj) hy fun n => by

@@ -21,10 +21,11 @@ pairing of Tag 03VM represents `RΓ^Gal(X, ℋom_ℤ(ℱ_M, ℱ_μ))`
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.AbelianInternalHom Stacks.ConstantSheaf
 
 universe u
@@ -76,3 +77,4 @@ theorem isZero_homology_galoisHomOpE_cyclotomic [ConnectedSpace X.obj] (x : Geom
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -85,7 +85,7 @@ noncomputable section
 
 section Congr
 
-variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{wD} RingCat.{wD})]
@@ -96,7 +96,7 @@ variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
   [HasSheafify X'.J (Type wC')] [HasSheafify Y.J (Type wD)]
 
 /-- Equal morphisms of ringed topoi have isomorphic derived pullbacks. -/
-def derivedPullbackCongr {m₁ m₂ : RingedToposHom X' Y} (h : m₁ = m₂) :
+def derivedPullbackCongr {m₁ m₂ : AlgebraicGeometry.RingedToposHom X' Y} (h : m₁ = m₂) :
     derivedPullback m₁ ≅ derivedPullback m₂ := by
   subst h
   exact Iso.refl _
@@ -105,8 +105,8 @@ end Congr
 
 section Square
 
-variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
-  {Y' : RingedSite.{uD', vD', wD'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}}
+  {Y' : AlgebraicGeometry.RingedSite.{uD', vD', wD'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [X.J.HasSheafCompose (forget RingCat.{wC})]
   [Y'.J.HasSheafCompose (forget RingCat.{wD'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
@@ -127,8 +127,8 @@ variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
     (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{wC'}
     (SheafOfModules.{wC'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X'.J)) X'.O))]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X)
-  (f' : RingedToposHom X' Y') (g : RingedToposHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X)
+  (f' : AlgebraicGeometry.RingedToposHom X' Y') (g : AlgebraicGeometry.RingedToposHom Y' Y)
 
 /-- The iterated derived pullback `Lg^* ⋙ L(f')^*`, down the left and along the bottom of the
 square, identified with the derived pullback along the composite `g ∘ f'`. -/

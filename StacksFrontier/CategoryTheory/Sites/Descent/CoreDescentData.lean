@@ -54,17 +54,20 @@ data is componentwise an isomorphism
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Opposite Bicategory
+open Opposite _root_.CategoryTheory.Bicategory
 
 universe t v' v u' u
 
 namespace Pseudofunctor.StrongTrans
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.StrongTrans
 
-variable {C : Type u} [Category.{v} C] {F G : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F G : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'}}
   (τ : F.StrongTrans G) {ι : Type t} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
 
 /-- **The functor induced on descent data by a fibrewise iso-wide strong transformation is
@@ -78,16 +81,16 @@ isomorphism of transported descent data comes from a morphism of descent data fo
 such an isomorphism is componentwise an isomorphism, and that its compatibility descends because
 `CategoryTheory.Pseudofunctor.StrongTrans.mapPullHom` is injective on a faithful component. -/
 lemma isIsoWide_descentDataFunctor
-    (hτ : ∀ a : LocallyDiscrete Cᵒᵖ, (τ.app a).toFunctor.IsIsoWide) :
-    (τ.descentDataFunctor f).IsIsoWide := by
-  have (a : LocallyDiscrete Cᵒᵖ) : (τ.app a).toFunctor.Faithful := (hτ a).faithful
-  refine ⟨τ.faithful_descentDataFunctor f, ?_, ?_⟩
+    (hτ : ∀ a : CategoryTheory.LocallyDiscrete Cᵒᵖ, (Functor.IsIsoWide (τ.app a).toFunctor)) :
+    (Functor.IsIsoWide ((descentDataFunctor τ f))) := by
+  have (a : CategoryTheory.LocallyDiscrete Cᵒᵖ) : (τ.app a).toFunctor.Faithful := (hτ a).faithful
+  refine ⟨(faithful_descentDataFunctor τ f), ?_, ?_⟩
   · intro D₁ D₂ φ
-    have he : (DescentData.isoMk
-          (fun i ↦ @asIso _ _ _ _ _ ((hτ (.mk (op (X i)))).isIso_map (φ.hom i)))
+    have he : (CategoryTheory.Pseudofunctor.DescentData.isoMk
+          (fun i ↦ @CategoryTheory.asIso _ _ _ _ _ ((hτ (.mk (op (X i)))).isIso_map (φ.hom i)))
           (fun _ q _ _ f₁ f₂ hf₁ hf₂ ↦
-            (τ.descentDataMap f φ).comm q f₁ f₂ hf₁ hf₂)).hom =
-        (τ.descentDataFunctor f).map φ := by
+            ((descentDataMap τ f φ)).comm q f₁ f₂ hf₁ hf₂)).hom =
+        ((descentDataFunctor τ f)).map φ := by
       ext i
       rfl
     rw [← he]
@@ -97,9 +100,9 @@ lemma isIsoWide_descentDataFunctor
       (hτ (.mk (op (X i)))).exists_map_eq (DescentData.objIso e i)
     refine ⟨{ hom := g, comm := ?_ }, ?_⟩
     · intro Y q i₁ i₂ f₁ f₂ hf₁ hf₂
-      refine τ.mapPullHom_injective ?_
+      refine (mapPullHom_injective τ) ?_
       have h := e.hom.comm q f₁ f₂ hf₁ hf₂
-      rw [← τ.mapPullHom_comp, ← τ.mapPullHom_comp, τ.mapPullHom_map, τ.mapPullHom_map,
+      rw [← (mapPullHom_comp τ), ← (mapPullHom_comp τ), (mapPullHom_map τ), (mapPullHom_map τ),
         hg i₁, hg i₂]
       exact h
     · ext i
@@ -110,21 +113,21 @@ lemma isIsoWide_descentDataFunctor
 If each component of `τ` exhibits `F.obj a` as the maximal subgroupoid of `G.obj a`, and descent
 along the family `f` is effective for `G`, then it is effective for `F`. -/
 theorem isEquivalence_toDescentData_of_isCoreInclusion
-    (hτ : ∀ a : LocallyDiscrete Cᵒᵖ, (τ.app a).toFunctor.IsCoreInclusion)
+    (hτ : ∀ a : CategoryTheory.LocallyDiscrete Cᵒᵖ, (Functor.IsCoreInclusion (τ.app a).toFunctor))
     (hG : (G.toDescentData f).IsEquivalence) :
     (F.toDescentData f).IsEquivalence :=
   have := hG
   Functor.isEquivalence_of_isCoreInclusion (hτ (.mk (op S)))
-    (τ.isIsoWide_descentDataFunctor f fun a ↦ (hτ a).toIsIsoWide)
-    (τ.toDescentDataCompDescentDataFunctorIso f)
+    ((isIsoWide_descentDataFunctor τ f) fun a ↦ (hτ a).toIsIsoWide)
+    ((toDescentDataCompDescentDataFunctorIso τ f))
 
 /-- **The fibrewise maximal subgroupoid of a pseudofunctor which is a stack for a presieve is a
 stack for that presieve.** -/
 theorem isStackFor_of_isCoreInclusion
-    (hτ : ∀ a : LocallyDiscrete Cᵒᵖ, (τ.app a).toFunctor.IsCoreInclusion)
-    {S : C} (R : Presieve S) (hG : G.IsStackFor R) : F.IsStackFor R := by
-  rw [Pseudofunctor.isStackFor_iff] at hG ⊢
-  exact τ.isEquivalence_toDescentData_of_isCoreInclusion _ hτ hG
+    (hτ : ∀ a : CategoryTheory.LocallyDiscrete Cᵒᵖ, (Functor.IsCoreInclusion (τ.app a).toFunctor))
+    {S : C} (R : CategoryTheory.Presieve S) (hG : G.IsStackFor R) : F.IsStackFor R := by
+  rw [CategoryTheory.Pseudofunctor.isStackFor_iff] at hG ⊢
+  exact (isEquivalence_toDescentData_of_isCoreInclusion τ _ hτ hG)
 
 /-- **The premise of the transfer is satisfiable.**  The identity strong transformation of a
 pseudofunctor whose fibres are groupoids exhibits each fibre as its own maximal subgroupoid, so
@@ -132,20 +135,21 @@ the three statements above are implications about an inhabited premise and not v
 The non-degenerate inhabitant is the fibrewise inclusion of maximal subgroupoids; see
 `AlgebraicGeometry.frobeniusColimitModuleCoreInclusion`. -/
 lemma isCoreInclusion_id_app
-    [∀ a : LocallyDiscrete Cᵒᵖ, IsGroupoid (F.obj a : Type u')]
-    (a : LocallyDiscrete Cᵒᵖ) :
-    ((StrongTrans.id F).app a).toFunctor.IsCoreInclusion :=
+    [∀ a : CategoryTheory.LocallyDiscrete Cᵒᵖ, CategoryTheory.IsGroupoid (F.obj a : Type u')]
+    (a : CategoryTheory.LocallyDiscrete Cᵒᵖ) :
+    (Functor.IsCoreInclusion ((CategoryTheory.Pseudofunctor.StrongTrans.id F).app a).toFunctor) :=
   Functor.isCoreInclusion_id _
 
 /-- **The fibrewise maximal subgroupoid of a stack is a stack.** -/
 theorem isStack_of_isCoreInclusion
-    (hτ : ∀ a : LocallyDiscrete Cᵒᵖ, (τ.app a).toFunctor.IsCoreInclusion)
-    (J : GrothendieckTopology C) [G.IsStack J] : F.IsStack J :=
-  Pseudofunctor.IsStack.of_isStackFor fun _ R hR ↦
-    τ.isStackFor_of_isCoreInclusion hτ _ (G.isStackFor' R hR)
+    (hτ : ∀ a : CategoryTheory.LocallyDiscrete Cᵒᵖ, (Functor.IsCoreInclusion (τ.app a).toFunctor))
+    (J : CategoryTheory.GrothendieckTopology C) [G.IsStack J] : F.IsStack J :=
+  CategoryTheory.Pseudofunctor.IsStack.of_isStackFor fun _ R hR ↦
+    (isStackFor_of_isCoreInclusion τ hτ _ (G.isStackFor' R hR))
 
 end Pseudofunctor.StrongTrans
 
 end CategoryTheory
 
 end
+end Stacks

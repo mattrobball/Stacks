@@ -32,9 +32,10 @@ natural number `d` with `1 ≤ d`.
 * [Stacks Project, Tag 0FD8](https://stacks.math.columbia.edu/tag/0FD8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Set TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.Set _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ComponentDegrees
   (topologicalKrullDim_subscheme_vanishingIdeal_closure)
 
@@ -78,6 +79,7 @@ public theorem exists_topologicalKrullDim_eq_natCast_of_isProper (k : Type u) [F
   exact ⟨m.toNat, by rw [← hm]; exact congrArg _ (ENat.natCast_toNat hm').symm⟩
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-! ### The reduced closure of a non-closed point -/
 
@@ -88,7 +90,7 @@ Krull dimension at least one. -/
 public theorem one_le_topologicalKrullDim_subscheme_closure
     (hx : ¬ IsClosed ({x} : Set X)) :
     (1 : WithBot ℕ∞) ≤
-      topologicalKrullDim (vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme := by
+      topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme := by
   rw [topologicalKrullDim_subscheme_vanishingIdeal_closure]
   exact one_le_topologicalKrullDim_closure_singleton hx
 
@@ -97,12 +99,12 @@ non-closed point has topological Krull dimension a natural number `d` with `1 �
 public theorem exists_topologicalKrullDim_subscheme_closure_eq (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hx : ¬ IsClosed ({x} : Set X)) :
     ∃ d : ℕ, 1 ≤ d ∧
-      topologicalKrullDim (vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme =
+      topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme =
         (d : WithBot ℕ∞) := by
-  have hne : Nonempty (vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme :=
+  have hne : Nonempty (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme :=
     (isIntegral_subscheme_vanishingIdeal_closure x).nonempty
   obtain ⟨d, hd⟩ := exists_topologicalKrullDim_eq_natCast_of_isProper k
-    ((vanishingIdeal (Closeds.closure ({x} : Set X))).subschemeι ≫ f) hne
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subschemeι ≫ f) hne
   exact ⟨d, by exact_mod_cast (one_le_topologicalKrullDim_subscheme_closure x hx).trans_eq hd, hd⟩
 
 end Scheme.IdealSheafData
@@ -110,3 +112,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

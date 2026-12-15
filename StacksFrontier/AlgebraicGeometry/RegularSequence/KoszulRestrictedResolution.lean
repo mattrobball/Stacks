@@ -90,7 +90,7 @@ say what is still owed.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
 open AlgebraicGeometry HomologicalComplex Stacks.ChainComplex
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -104,10 +104,10 @@ variable {Z : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} Z)
   [HasSheafify (Opens.grothendieckTopology ↥Z) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology ↥Z).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {r : ℕ}
-  {A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥Z) (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    _root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥Z) Rc)}
+    _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Z) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 
 /-- **The Koszul complex presents the quotient of the structure sheaf, placed in degree zero.**
@@ -145,12 +145,12 @@ variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
   [(Opens.grothendieckTopology ↥(openSubspace U).carrier).WEqualsLocallyBijective
     AddCommGrpCat.{u}]
   {r : ℕ}
-  {A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥(openSubspace U).carrier)
     (koszulFreeSheaf (openSubspace U).sheaf r)}
   {φ : koszulFreeSheaf (openSubspace U).sheaf r ⟶
     _root_.SheafOfModules.unit
-      (toRingCat (Opens.grothendieckTopology ↥(openSubspace U).carrier)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥(openSubspace U).carrier)
         (openSubspace U).sheaf)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 

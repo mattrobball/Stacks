@@ -372,28 +372,28 @@ takes it, and it is applied here rather than left to the unifier. -/
 theorem mulSectionOne_eq (F : (projectiveSpaceOver n S).Modules)
     (s : (twistOver n S 1).sections) (d : ℤ) :
     AlgebraicGeometry.mulSectionOne n S
-        (tensorModules (projectiveSpaceOver n S) F (twistOver n S d)) s =
-      (ρ_ (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
-        tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
+        (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d)) s =
+      (ρ_ (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
+        RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
           sectionHom (twistOver n S 1) s :=
   ((congrArg (fun unitor ↦ unitor ≫
           Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.tensorRightOfUnitHom n S
-            (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
+            (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
             (sectionHom (twistOver n S 1) s))
         (congrArg Iso.inv
           (Stacks.AlgebraicGeometry.PullbackSectionMul.tensorProductRightUnitor_eq
             (projectiveSpaceOver n S)
-            (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))))).trans
+            (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))))).trans
       (congrArg (fun multiplication ↦
-          (ρ_ (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
+          (ρ_ (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
             multiplication)
         (Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.tensorRightOfUnitHom_eq_map
-          n S (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
+          n S (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
           (sectionHom (twistOver n S 1) s)))).trans
     (congrArg (fun whiskering ↦
-        (ρ_ (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫ whiskering)
+        (ρ_ (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫ whiskering)
       (Stacks.AlgebraicGeometry.PullbackSectionMul.sheafifyWhiskerLeft_eq_whiskerLeft _ _
-        (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
+        (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
         (sectionHom (twistOver n S 1) s)))
 
 /-- **`…ProjectiveSpaceSectionMultiplication.twistSectionMul` written in the monoidal structure
@@ -402,17 +402,17 @@ regrouping of the two twists. -/
 theorem twistSectionMul_eq (F : (projectiveSpaceOver n S).Modules)
     (s : (twistOver n S 1).sections) (d : ℤ) :
     twistSectionMul n S F s d =
-      ((ρ_ (tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
-          tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
+      ((ρ_ (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))).inv ≫
+          RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
             sectionHom (twistOver n S 1) s) ≫
         ((α_ F (twistOver n S d) (twistOver n S 1)).hom ≫
           F ◁ (twistOverMulIso n S d 1).hom) :=
   (AlgebraicGeometry.twistSectionMul_eq_mulSectionOne_comp n S F s d).trans
     ((congrArg (fun x ↦ x ≫ (AlgebraicGeometry.twistAssocIso n S F d).hom)
         (mulSectionOne_eq n S F s d)).trans
-      (congrArg (fun y ↦ ((ρ_ (tensorModules (projectiveSpaceOver n S) F
+      (congrArg (fun y ↦ ((ρ_ (RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F
                 (twistOver n S d))).inv ≫
-            tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
+            RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d) ◁
               sectionHom (twistOver n S 1) s) ≫ y)
         (twistAssocIso_hom_eq n S F d)))
 

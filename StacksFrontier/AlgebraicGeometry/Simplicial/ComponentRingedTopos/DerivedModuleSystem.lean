@@ -61,9 +61,10 @@ see the implementation notes of
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -166,3 +167,4 @@ end SimplicialDerivedModuleSystem
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

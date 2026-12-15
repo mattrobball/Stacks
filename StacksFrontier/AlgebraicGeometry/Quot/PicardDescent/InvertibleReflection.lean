@@ -27,24 +27,26 @@ schemes, along which invertibility descends.
   invertible.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sheaf of modules on a scheme isomorphic to the free module of rank one is finite locally
 free of rank one on the small Zariski ringed site: the top open alone trivializes it. -/
-theorem isFiniteLocallyFreeOfRank_one_of_iso_free {Y : Scheme.{u}} (M : Y.Modules)
+theorem isFiniteLocallyFreeOfRank_one_of_iso_free {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     (e : _root_.SheafOfModules.free.{u} (R := Y.ringCatSheaf) (ULift.{u} (Fin 1)) ≅ M) :
-    RingedSite.IsFiniteLocallyFreeOfRank Y.zariskiRingedSite M 1 := by
+    RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite Y) M 1 := by
   obtain ⟨ι, ⟨hc⟩⟩ := Stacks.SheafOfModules.exists_isColimitCofan_of_iso_free e
   refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
-    Y.zariskiRingedSite M 1).2
+    (AlgebraicGeometry.Scheme.zariskiRingedSite Y) M 1).2
     ⟨PUnit.{u + 1}, fun _ => (⊤ : Y.Opens), Stacks.SheafOfModules.coversTop_top Y, fun _ => ?_⟩
   let T := _root_.SheafOfModules.overFunctor Y.ringCatSheaf (⊤ : Y.Opens)
   let : T.Additive := ⟨rfl⟩
@@ -62,7 +64,7 @@ theorem isInvertible_pullback_objHom (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
       Nonempty (IsColimit (Cofan.mk (((associatedModule B S hS).obj 𝓕).over U) ι))) :
     Stacks.SheafOfModules.IsInvertible (objScheme B S hS U).presheaf
       (objScheme B S hS U).ringCatSheaf.property
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) := by
   have hYc : B.Contains (objScheme B S hS U) := contains_objScheme B S hS U
   have hcross : ∃ ι : ∀ _ : Fin 1,
       _root_.SheafOfModules.unit (structureSheaf B (objScheme B S hS U) hYc) ⟶
@@ -75,7 +77,7 @@ theorem isInvertible_pullback_objHom (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
     (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm hcross
   have := Stacks.SheafOfModules.schemePullback_isQuasicoherent (objHom B S hS U) 𝓕
   let Y := objScheme B S hS U
-  let P := (Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕
+  let P := (AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕
   let I := ULift.{u} (Fin 1)
   let e : _root_.SheafOfModules.free.{u} (R := structureSheaf B Y hYc) I ≅
       (associatedModule B Y hYc).obj P :=
@@ -91,7 +93,7 @@ theorem isInvertible_pullback_objHom (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
       (associatedModuleQcohOnSite B Y hYc).obj Pq :=
     (ObjectProperty.ι _).preimageIso (associatedModuleFreeIso B Y hYc I ≪≫ e)
   exact RingedSite.isInvertible_of_isFiniteLocallyFreeOfRank_one_of_essentiallySmall
-    Y.zariskiRingedSite P (isFiniteLocallyFreeOfRank_one_of_iso_free P
+    (AlgebraicGeometry.Scheme.zariskiRingedSite Y) P (isFiniteLocallyFreeOfRank_one_of_iso_free P
       ((ObjectProperty.ι _).mapIso ((associatedModuleQcohOnSite B Y hYc).preimageIso eobj)))
 
 /-- **Invertibility of a quasi-coherent module is detected by its associated module on the small
@@ -114,3 +116,4 @@ theorem isInvertible_of_isFiniteLocallyFreeOfRank_one_associatedModule (𝓕 : S
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

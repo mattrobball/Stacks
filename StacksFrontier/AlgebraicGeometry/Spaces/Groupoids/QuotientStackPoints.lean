@@ -82,15 +82,17 @@ extension.
 * [Stacks Project, Tag 0DTZ](https://stacks.math.columbia.edu/tag/0DTZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The canonical map on points at a free morphism universe -/
@@ -115,7 +117,7 @@ presheaf to a category fibred in groupoids over the big fppf site of `S`.
 This is `AlgebraicGeometry.Stack.spacePointMap` with the morphism universe of the target left
 free, which is what a target produced by stackification needs. -/
 noncomputable def spaceStackPointMap (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
-    {𝒳 : BasedCategory.{v, t} (BigFppfOver C S hS)} (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    {𝒳 : BasedCategory.{v, t} (BigFppfOver C S hS)} (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (f : (fibredCategory C S hS F).val ⥤ᵇ 𝒳) :
     Space.points C S hS F → points C S hS 𝒳 h𝒳 :=
   Quot.lift
@@ -129,7 +131,7 @@ noncomputable def spaceStackPointMap (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
 /-- The value of `AlgebraicGeometry.Stack.spaceStackPointMap` on the class of a field-valued
 point of the presheaf is the class of the image of that point. -/
 theorem spaceStackPointMap_class (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
-    {𝒳 : BasedCategory.{v, t} (BigFppfOver C S hS)} (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    {𝒳 : BasedCategory.{v, t} (BigFppfOver C S hS)} (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (f : (fibredCategory C S hS F).val ⥤ᵇ 𝒳) (p : Space.FieldValuedPoint C S hS F) :
     spaceStackPointMap F h𝒳 f (p.class C S hS F) =
       pointClass C S hS 𝒳 h𝒳
@@ -140,7 +142,7 @@ theorem spaceStackPointMap_class (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
 `AlgebraicGeometry.Stack.spacePointMap` wherever the latter's universe restriction permits it
 to be formed; the two are the same construction, read at a freer morphism universe. -/
 theorem spaceStackPointMap_eq_spacePointMap (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS))
     (f : (fibredCategory C S hS F).val ⥤ᵇ 𝒳.val) :
     spaceStackPointMap F 𝒳.property f = spacePointMap C S hS F 𝒳 f := by
   funext z
@@ -181,7 +183,7 @@ of Stacks 0DTZ enter only through the algebraicity of the quotient stack. -/
 @[stacks 0DTZ "the image of |R| in |U| x |U| is an equivalence relation, with no hypothesis \
 on the source and target maps"]
 theorem equivalence_sourceTargetRel_points (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Equivalence (Function.SourceTargetRel
+    _root_.Equivalence (Function.SourceTargetRel
       (Space.pointsMap C S hS G.arrows.obj G.source.hom)
       (Space.pointsMap C S hS G.arrows.obj G.target.hom)) := by
   simpa [Space.groupoidPreRelation, Space.PreRelation.source, Space.PreRelation.target] using
@@ -192,7 +194,7 @@ theorem equivalence_sourceTargetRel_points (G : GroupoidInAlgebraicSpaces C S hS
 
 private theorem pointClass_eq_of_hom
     {𝒳 : BasedCategory.{u + 1, u + 1} (BigFppfOver C S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (p q : FieldValuedPoint C S hS 𝒳) (hom : p.obj ⟶ q.obj) :
     pointClass C S hS 𝒳 h𝒳 p = pointClass C S hS 𝒳 h𝒳 q :=
   (class_eq_class_iff_hasCommonExtension C S hS 𝒳 h𝒳 p q).2 ⟨p, ⟨𝟙 _⟩, ⟨hom⟩⟩
@@ -255,11 +257,11 @@ private theorem exists_arrow_of_vertical_iso
   let secondPoint : (quotientStack G).p.Fiber base :=
     ⟨(quotientStackProjection G).obj ⟨base, Discrete.mk second⟩,
       (quotientStackProjection G).w_obj ⟨base, Discrete.mk second⟩⟩
-  let fiberIso : firstPoint ≅ secondPoint := Functor.Fiber.isoMk iso vertical
-  let sectionIso := (Functor.pullbackFiberIdIso firstPoint) ≪≫ fiberIso ≪≫
-    (Functor.pullbackFiberIdIso secondPoint).symm
-  let isoSection : ((quotientStack G).p.isomPresheaf
-      firstPoint secondPoint).obj (Opposite.op (Over.mk (𝟙 base))) :=
+  let fiberIso : firstPoint ≅ secondPoint := CategoryTheory.Functor.Fiber.isoMk iso vertical
+  let sectionIso := (CategoryTheory.Functor.pullbackFiberIdIso firstPoint) ≪≫ fiberIso ≪≫
+    (CategoryTheory.Functor.pullbackFiberIdIso secondPoint).symm
+  let isoSection : ((CategoryTheory.Functor.isomPresheaf (quotientStack G).p
+      firstPoint secondPoint)).obj (Opposite.op (Over.mk (𝟙 base))) :=
     ⟨sectionIso.hom, inferInstanceAs (IsIso sectionIso.hom)⟩
   let comparison := isomPresheafPullbackIso G base first second
     firstPoint secondPoint (quotientStackProjection_obj G _) (quotientStackProjection_obj G _)
@@ -309,8 +311,8 @@ private theorem pointMap_eq_of_arrow
 
 /-- In a category fibred in groupoids, the domains of two morphisms lying over the same base
 morphism with a common codomain are isomorphic by an isomorphism lying over the identity. -/
-private theorem _root_.CategoryTheory.Functor.IsFiberedInGroupoids.exists_iso_isHomLift_id
-    {𝒳 𝒮 : Type*} [Category 𝒳] [Category 𝒮] {p : 𝒳 ⥤ 𝒮} (hp : p.IsFiberedInGroupoids)
+private theorem _root_.Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.exists_iso_isHomLift_id
+    {𝒳 𝒮 : Type*} [Category 𝒳] [Category 𝒮] {p : 𝒳 ⥤ 𝒮} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {R T : 𝒮} (f : R ⟶ T) {a b c : 𝒳} (φ : a ⟶ c) (ψ : b ⟶ c)
     (hφ : p.IsHomLift f φ) (hψ : p.IsHomLift f ψ) :
     ∃ e : a ≅ b, p.IsHomLift (𝟙 R) e.hom := by
@@ -489,11 +491,11 @@ of Stacks 0DTZ enter only through the algebraicity of the quotient stack. -/
 @[stacks 0DTZ "|[U/R]| is the quotient of |U| by that equivalence relation, with no hypothesis \
 on the source and target maps"]
 theorem exists_quotientPointsEquiv (G : GroupoidInAlgebraicSpaces C S hS B) :
-    ∃ e : Quotient (arrowSetoid G) ≃
+    ∃ e : _root_.Quotient (arrowSetoid G) ≃
         points C S hS (quotientStack G) (isFiberedInGroupoids_quotientStack G),
       ∀ x : Space.points C S hS G.objects.obj,
         e (Quotient.mk _ x) = quotientStackPointMap G x := by
-  let map : Quotient (arrowSetoid G) →
+  let map : _root_.Quotient (arrowSetoid G) →
       points C S hS (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
     Quotient.lift (quotientStackPointMap G)
       fun _ _ => (pointMap_eq_iff_sourceTargetRel G _ _).2
@@ -505,3 +507,4 @@ theorem exists_quotientPointsEquiv (G : GroupoidInAlgebraicSpaces C S hS B) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

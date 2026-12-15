@@ -27,19 +27,21 @@ or ends at a zero object. So `Ext¹(-, E)` vanishes, and `E` is injective by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- A cochain of degree `1` between two complexes concentrated in degree `0` is zero. -/
 private lemma subsingleton_cochain_single_one (Y E : C) :
-    Subsingleton (HomComplex.Cochain ((singleFunctor C 0).obj Y)
-      ((singleFunctor C 0).obj E) 1) := by
-  refine ⟨fun z₁ z₂ => HomComplex.Cochain.ext _ _ fun p q hpq => ?_⟩
+    Subsingleton (CochainComplex.HomComplex.Cochain ((CochainComplex.singleFunctor C 0).obj Y)
+      ((CochainComplex.singleFunctor C 0).obj E) 1) := by
+  refine ⟨fun z₁ z₂ => CochainComplex.HomComplex.Cochain.ext _ _ fun p q hpq => ?_⟩
   by_cases hp : p = 0
   · have hq : q ≠ 0 := by omega
     exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 E q hq).eq_of_tgt _ _
@@ -48,18 +50,19 @@ private lemma subsingleton_cochain_single_one (Y E : C) :
 /-- **An object whose single complex is K-injective is injective.** If `E` placed in degree `0`
 is a K-injective complex, then `E` is an injective object. -/
 theorem injective_of_isKInjective_single (E : C)
-    [((singleFunctor C 0).obj E).IsKInjective] : Injective E := by
+    [((CochainComplex.singleFunctor C 0).obj E).IsKInjective] : Injective E := by
   let := HasExt.standard C
   rw [injective_iff_subsingleton_ext_one.{max u v}]
   intro Y
   have := subsingleton_cochain_single_one Y E
-  have : Subsingleton (HomComplex.CohomologyClass ((singleFunctor C 0).obj Y)
-      ((singleFunctor C 0).obj E) 1) := by
+  have : Subsingleton (CochainComplex.HomComplex.CohomologyClass ((CochainComplex.singleFunctor C 0).obj Y)
+      ((CochainComplex.singleFunctor C 0).obj E) 1) := by
     refine ⟨fun x y => ?_⟩
     obtain ⟨x, rfl⟩ := x.mk_surjective
     obtain ⟨y, rfl⟩ := y.mk_surjective
-    rw [show x = y from HomComplex.Cocycle.ext (Subsingleton.elim _ _)]
-  exact (HomComplex.CohomologyClass.equivOfIsKInjective.{max u v}
-    (K := (singleFunctor C 0).obj Y) (L := (singleFunctor C 0).obj E) (n := 1)).symm.subsingleton
+    rw [show x = y from CochainComplex.HomComplex.Cocycle.ext (Subsingleton.elim _ _)]
+  exact (CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective.{max u v}
+    (K := (CochainComplex.singleFunctor C 0).obj Y) (L := (CochainComplex.singleFunctor C 0).obj E) (n := 1)).symm.subsingleton
 
 end CochainComplex
+end Stacks

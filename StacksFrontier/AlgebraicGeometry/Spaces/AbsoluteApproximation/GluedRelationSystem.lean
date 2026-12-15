@@ -47,15 +47,17 @@ system on the big fppf site of a scheme `S`, from exactly these inputs, as an
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The big fppf site is closed under glueing two of its objects along a common open.** -/
-theorem BigFppfSite.contains_gluePair (B : BigFppfSite.{u}) {W X Y : Scheme.{u}} (f : W ⟶ X)
-    (g : W ⟶ Y) [IsOpenImmersion f] [IsOpenImmersion g] (hX : B.Contains X) (hY : B.Contains Y) :
+theorem BigFppfSite.contains_gluePair (B : BigFppfSite.{u}) {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X)
+    (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] (hX : B.Contains X) (hY : B.Contains Y) :
     B.Contains (Scheme.gluePair f g) := by
   let U : ULift.{u} Bool → (Scheme.gluePair f g).Opens := fun i ↦
     cond i.down (Scheme.gluePairInl f g).opensRange (Scheme.gluePairInr f g).opensRange
@@ -67,19 +69,19 @@ theorem BigFppfSite.contains_gluePair (B : BigFppfSite.{u}) {W X Y : Scheme.{u}}
   · exact (Cardinal.mk_lt_aleph0 (α := ULift.{u} Bool)).trans B.aleph0_lt_cutoff
   · refine (ciSup_le' fun i ↦ ?_).trans_lt (max_lt hX hY)
     rcases i with ⟨_ | _⟩
-    · exact (Scheme.size_congr (Scheme.Hom.isoOpensRange (Scheme.gluePairInr f g)).symm).le.trans
+    · exact (Scheme.size_congr (AlgebraicGeometry.Scheme.Hom.isoOpensRange (Scheme.gluePairInr f g)).symm).le.trans
         (le_max_right _ _)
-    · exact (Scheme.size_congr (Scheme.Hom.isoOpensRange (Scheme.gluePairInl f g)).symm).le.trans
+    · exact (Scheme.size_congr (AlgebraicGeometry.Scheme.Hom.isoOpensRange (Scheme.gluePairInl f g)).symm).le.trans
         (le_max_left _ _)
 
 namespace BigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {J : Type*} [Category* J]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {J : Type*} [Category* J]
 
 variable (B S hS) in
 /-- **A diagram of schemes over `S` contained in the site, as a diagram of the site.** Its
 composite with `AlgebraicGeometry.BigFppfOver.toScheme` is the given diagram, by definition. -/
-noncomputable def liftFunctor (D : J ⥤ Scheme.{u}) (hD : ∀ j, B.Contains (D.obj j))
+noncomputable def liftFunctor (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (hD : ∀ j, B.Contains (D.obj j))
     (p : D ⟶ (Functor.const J).obj S) : J ⥤ BigFppfOver B S hS :=
   Functor.toOver (ObjectProperty.lift _ D hD) (B.obj hS) (fun j ↦ ObjectProperty.homMk (p.app j))
     (fun {j k} u ↦ ObjectProperty.hom_ext _ (by
@@ -88,13 +90,13 @@ noncomputable def liftFunctor (D : J ⥤ Scheme.{u}) (hD : ∀ j, B.Contains (D.
 
 /-- The composite of `liftFunctor B S hS D hD p` with `AlgebraicGeometry.BigFppfOver.toScheme`
 is `D`. -/
-lemma liftFunctor_comp_toScheme (D : J ⥤ Scheme.{u}) (hD : ∀ j, B.Contains (D.obj j))
+lemma liftFunctor_comp_toScheme (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (hD : ∀ j, B.Contains (D.obj j))
     (p : D ⟶ (Functor.const J).obj S) : liftFunctor B S hS D hD p ⋙ toScheme B S hS = D := rfl
 
 variable (B S hS) in
 /-- **A natural transformation of diagrams of schemes over `S`, as one of diagrams of the
 site.** -/
-noncomputable def liftNatTrans {D D' : J ⥤ Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j))
+noncomputable def liftNatTrans {D D' : J ⥤ AlgebraicGeometry.Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j))
     (hD' : ∀ j, B.Contains (D'.obj j)) (p : D ⟶ (Functor.const J).obj S)
     (p' : D' ⟶ (Functor.const J).obj S) (α : D ⟶ D') (hα : α ≫ p' = p) :
     liftFunctor B S hS D hD p ⟶ liftFunctor B S hS D' hD' p' where
@@ -105,7 +107,7 @@ noncomputable def liftNatTrans {D D' : J ⥤ Scheme.{u}} (hD : ∀ j, B.Contains
 
 /-- The component of `liftNatTrans B S hS hD hD' p p' α hα` at `j`, as a morphism of schemes, is
 `α.app j`. -/
-lemma toScheme_map_liftNatTrans_app {D D' : J ⥤ Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j))
+lemma toScheme_map_liftNatTrans_app {D D' : J ⥤ AlgebraicGeometry.Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j))
     (hD' : ∀ j, B.Contains (D'.obj j)) (p : D ⟶ (Functor.const J).obj S)
     (p' : D' ⟶ (Functor.const J).obj S) (α : D ⟶ D') (hα : α ≫ p' = p) (j : J) :
     (toScheme B S hS).map ((liftNatTrans B S hS hD hD' p p' α hα).app j) = α.app j := rfl
@@ -114,7 +116,7 @@ end BigFppfOver
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -136,7 +138,7 @@ theorem isEquivalenceRelation_toScheme_map {R U : BigFppfOver B S hS} (p₁ p₂
   have _ : HasFiniteLimits B.Schemes := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have _ : PreservesFiniteLimits B.inclusion :=
     preservesFiniteLimits_of_preservesTerminal_and_pullbacks B.inclusion
-  exact isEquivalenceRelation_map B.inclusion p₁.left p₂.left (isEquivalenceRelation_left p₁ p₂ h)
+  exact CategoryTheory.isEquivalenceRelation_map B.inclusion p₁.left p₂.left (CategoryTheory.isEquivalenceRelation_left p₁ p₂ h)
 
 /-- **An internal equivalence relation of schemes between objects of the big fppf site is one of
 the site.** -/
@@ -144,7 +146,7 @@ theorem isEquivalenceRelation_of_toScheme_map {R U : BigFppfOver B S hS} (p₁ p
     (h : IsEquivalenceRelation ((BigFppfOver.toScheme B S hS).map p₁)
       ((BigFppfOver.toScheme B S hS).map p₂)) :
     IsEquivalenceRelation p₁ p₂ := by
-  have _ : IsEquivalenceRelation p₁.left p₂.left := isEquivalenceRelation_of_map B.inclusion _ _ h
+  have _ : IsEquivalenceRelation p₁.left p₂.left := CategoryTheory.isEquivalenceRelation_of_map B.inclusion _ _ h
   exact CategoryTheory.isEquivalenceRelation_of_left p₁ p₂
 
 /-! ### The system of kernel pairs -/
@@ -264,7 +266,7 @@ theorem isEquivalenceRelation (j : J) :
       ((BigFppfOver.toScheme B S hS).map ((snd W b hb).app j)) := by
   refine isEquivalenceRelation_toScheme_map _ _ ?_
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
-  exact isEquivalenceRelation_of_map yoneda _ _
+  exact CategoryTheory.isEquivalenceRelation_of_map yoneda _ _
     (IsKernelPair.equivalenceRelation (b.app j) _ _ (pullback.isLimit _ _)
       (isPullback_app W b hb j)).isEquivalenceRelation
 
@@ -322,7 +324,7 @@ structure GluedNeighbourhoodRelationData (J : Type u) [Category.{u} J] where
   /-- The étale morphisms `W_i ⟶ U_i`. -/
   toBase : nbhd ⋙ yoneda ⟶ base
   /-- The morphisms `W_i ⟶ U_i` are étale. -/
-  etale_toBase : ∀ j, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale_toBase : ∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (toBase.app j)
   /-- The `W_i` are cartesian over the `U_i`. -/
   isPullback_toBase : ∀ ⦃i j : J⦄ (u : i ⟶ j),
@@ -363,13 +365,13 @@ noncomputable abbrev diag : G.nbhd ⟶ G.kernelPair :=
 
 
 /-- The schemes `W_i`. -/
-noncomputable abbrev nbhdScheme : J ⥤ Scheme.{u} := G.nbhd ⋙ BigFppfOver.toScheme B S hS
+noncomputable abbrev nbhdScheme : J ⥤ AlgebraicGeometry.Scheme.{u} := G.nbhd ⋙ BigFppfOver.toScheme B S hS
 
 /-- The schemes `V_i`. -/
-noncomputable abbrev ambientScheme : J ⥤ Scheme.{u} := G.ambient ⋙ BigFppfOver.toScheme B S hS
+noncomputable abbrev ambientScheme : J ⥤ AlgebraicGeometry.Scheme.{u} := G.ambient ⋙ BigFppfOver.toScheme B S hS
 
 /-- The schemes `W_i ×_{U_i} W_i`. -/
-noncomputable abbrev kernelPairScheme : J ⥤ Scheme.{u} :=
+noncomputable abbrev kernelPairScheme : J ⥤ AlgebraicGeometry.Scheme.{u} :=
   G.kernelPair ⋙ BigFppfOver.toScheme B S hS
 
 /-- The inclusions `W_i ⟶ V_i` of schemes. -/
@@ -393,12 +395,12 @@ instance (j : J) : _root_.AlgebraicGeometry.IsOpenImmersion (G.inclScheme.app j)
   G.isOpenImmersion_incl j
 
 /-- The first projection `W_j ×_{U_j} W_j ⟶ W_j` of schemes is étale. -/
-instance etale_fstScheme (j : J) : Etale (G.fstScheme.app j) :=
+instance etale_fstScheme (j : J) : AlgebraicGeometry.Etale (G.fstScheme.app j) :=
   (G.etale_toBase j).property (G.toBase.app j) _ _
     (KernelPairSystem.isPullback_app G.nbhd G.toBase (fun j ↦ (G.etale_toBase j).rep) j).flip
 
 /-- The second projection `W_j ×_{U_j} W_j ⟶ W_j` of schemes is étale. -/
-instance etale_sndScheme (j : J) : Etale (G.sndScheme.app j) :=
+instance etale_sndScheme (j : J) : AlgebraicGeometry.Etale (G.sndScheme.app j) :=
   (G.etale_toBase j).property (G.toBase.app j) _ _
     (KernelPairSystem.isPullback_app G.nbhd G.toBase (fun j ↦ (G.etale_toBase j).rep) j)
 
@@ -429,7 +431,7 @@ instance isOpenImmersion_diagScheme (j : J) :
   isOpenImmersion_of_section_of_etale (G.fstScheme.app j) _ (G.diagScheme_app_fstScheme_app j)
 
 /-- The glued relations `R_i = V_i ∪_{W_i} (W_i ×_{U_i} W_i)`, as schemes. -/
-noncomputable abbrev relScheme : J ⥤ Scheme.{u} := gluePairFunctor G.inclScheme G.diagScheme
+noncomputable abbrev relScheme : J ⥤ AlgebraicGeometry.Scheme.{u} := gluePairFunctor G.inclScheme G.diagScheme
 
 /-- The source maps `R_i ⟶ V_i` of schemes, extending the second projections. -/
 noncomputable abbrev sourceScheme : G.relScheme ⟶ G.ambientScheme :=
@@ -521,7 +523,7 @@ noncomputable def etaleRelationSystem : EtaleRelationSystem B S hS J where
         (G.diagScheme_app_sndScheme_app j)
     have hsite := isEquivalenceRelation_of_toScheme_map _ _ hsch
     have _ : HasFiniteLimits (BigFppfOver B S hS) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-    have hy := isEquivalenceRelation_map yoneda _ _ hsite
+    have hy := CategoryTheory.isEquivalenceRelation_map yoneda _ _ hsite
     refine isEtaleEquivalenceRelation_of_yoneda B S hS (G.source.app j) (G.target.app j)
       (Iso.refl _) (by simpa using hy) ?_ ?_
     · exact etale_gluedRelationProj _ _ _ (G.diagScheme_app_fstScheme_app j)
@@ -552,3 +554,4 @@ end GluedNeighbourhoodRelationData
 end Space
 
 end AlgebraicGeometry
+end Stacks

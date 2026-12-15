@@ -18,7 +18,7 @@ with the differentials in degree `n`: the square above the cut of [Stacks, Secti
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 
 universe u
@@ -29,29 +29,43 @@ The tactics `kernel_rfl` and `kernel_hrfl` close an equation `a = b` (resp. `HEq
 `Eq.refl a` (resp. `HEq.refl a`) without unifying `a` with `b` in the elaborator: the definitional
 check is made by the kernel when the declaration is added, which rejects a wrong use. -/
 
+namespace Stacks
+syntax (name := tacticKernel_rfl) "kernel_rfl" : tactic
+end Stacks
+
 open Lean Elab Tactic Meta in
 /-- Close a goal `a = b` with `Eq.refl a`, leaving the check that `a` and `b` are definitionally
 equal to the kernel. -/
-elab "kernel_rfl" : tactic => do
-  let g ← getMainGoal
-  let ty ← instantiateMVars (← g.getType)
-  match ty.eq? with
-  | some (_, a, _) =>
-    g.assign (← mkExpectedTypeHint (← mkEqRefl a) ty)
-    replaceMainGoal []
-  | none => throwError "kernel_rfl: the goal is not an equation"
+@[tactic Stacks.tacticKernel_rfl]
+public meta def _root_.Stacks._aux_StacksFrontier_AlgebraicGeometry_DeRham_SmoothGradedPieceStepSquareAbove___elabRules_tacticKernel_rfl_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| kernel_rfl) => do
+    let g ← getMainGoal
+    let ty ← instantiateMVars (← g.getType)
+    match ty.eq? with
+    | some (_, a, _) =>
+      g.assign (← mkExpectedTypeHint (← mkEqRefl a) ty)
+      replaceMainGoal []
+    | none => throwError "kernel_rfl: the goal is not an equation"
+  | _ => Lean.Elab.throwUnsupportedSyntax
+
+namespace Stacks
+syntax (name := tacticKernel_hrfl) "kernel_hrfl" : tactic
+end Stacks
 
 open Lean Elab Tactic Meta in
 /-- Close a goal `HEq a b` with `HEq.refl a`, leaving the check that `a` and `b` (and their types)
 are definitionally equal to the kernel. -/
-elab "kernel_hrfl" : tactic => do
-  let g ← getMainGoal
-  let ty ← instantiateMVars (← g.getType)
-  match ty.heq? with
-  | some (_, a, _, _) =>
-    g.assign (← mkExpectedTypeHint (← mkHEqRefl a) ty)
-    replaceMainGoal []
-  | none => throwError "kernel_hrfl: the goal is not a heterogeneous equation"
+@[tactic Stacks.tacticKernel_hrfl]
+public meta def _root_.Stacks._aux_StacksFrontier_AlgebraicGeometry_DeRham_SmoothGradedPieceStepSquareAbove___elabRules_tacticKernel_hrfl_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| kernel_hrfl) => do
+    let g ← getMainGoal
+    let ty ← instantiateMVars (← g.getType)
+    match ty.heq? with
+    | some (_, a, _, _) =>
+      g.assign (← mkExpectedTypeHint (← mkHEqRefl a) ty)
+      replaceMainGoal []
+    | none => throwError "kernel_hrfl: the goal is not a heterogeneous equation"
+  | _ => Lean.Elab.throwUnsupportedSyntax
 
 namespace Stacks.CategoryTheory
 
@@ -248,10 +262,10 @@ theorem stepXToExteriorFiltration_comp_arrow (k m : ℕ) :
     stepXToExteriorFiltration f g k m ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k).arrow =
+        g)))).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k).arrow =
       ((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1 + m : ℕ) : ℤ) ≫
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + m) (i' := ((k + 1 + m : ℕ) :
             ℤ)) rfl).hom := by
   exact Stacks.CategoryTheory.underlyingIso_inv_comp_ofLE_comp_mapObjIso_comp_arrow
@@ -267,34 +281,34 @@ theorem exists_epi_comp_ι_app_f_eq_summand (k j : ℕ) :
     ∃ z : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).obj ((pulledBackDeRhamComplex f g).X k)).obj
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ⟶
         ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).X ((k + 1 + j : ℕ) : ℤ),
       Epi z ∧ z ≫ ((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1 + j : ℕ) :
           ℤ) ≫
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + j) (i' := ((k + 1 + j : ℕ) :
             ℤ)) rfl).hom = (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u,
             u} ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫
             g).base).obj S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-            ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+            ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom) := by
   exact Stacks.CategoryTheory.exists_epi_comp_comp_hom_eq _
     (by exact CochainComplex.mono_ι_app_f (deRhamSmoothFiltration f g) (op (k : ℤ)) ((k + 1 + j : ℕ)
         : ℤ)) _ _ _
     (mk_ι_app_f_eq f g k (k + 1 + j) (by omega))
     (AlgebraicGeometry.SheafOfModules.imageSubobject_summand_eq_exteriorImageFiltration
-        (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
-      (pulledBackDifferentialsAlgebras f g) (Scheme.Hom.relativeDifferentialsShortComplex f
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
+      (pulledBackDifferentialsAlgebras f g) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
           g).f (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
       (pulledBackFormsComparison f g) (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g)
       k (j + 1) (k + 1 + j) (add_add_one_eq_add_one_add k j)
@@ -307,17 +321,17 @@ theorem d_comp_ι_app_f_comp_extendXIso_hom (k j : ℕ) :
     ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j
         + 1) : ℕ) : ℤ) ≫
         ((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + (j + 1))
             (i' := ((k + 1 + (j + 1) : ℕ) : ℤ)) rfl).hom =
       (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1 + j : ℕ) : ℤ) ≫
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + j) (i' := ((k + 1 + j : ℕ) :
             ℤ)) rfl).hom) ≫
-        (AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        (AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)))).d (k + 1 + j) (k + 1 + (j + 1)) :=
   Stacks.CategoryTheory.comp_comp_hom_eq_of_comm _ _ _ _ _ _ _
     (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).comm ((k + 1 + j : ℕ) : ℤ) ((k + 1
@@ -330,21 +344,21 @@ onto `Ω^{n+1}_{X/S}/F^{k+1}Ω^{n+1}_{X/S}`, `n = k + 1 + j`. -/
 theorem restrictScalars_map_prodWedgeHomOfEq_comp_toStepQuotient (k j : ℕ) :
     (_root_.SheafOfModules.restrictScalars.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingHom
         (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq (pulledBackDifferentialsAlgebras f g)
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)) (Scheme.Hom.deRhamAlgebras (f ≫
-        g)) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1)
+        g)))).map (SheafOfModules.prodWedgeHomOfEq (pulledBackDifferentialsAlgebras f g)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
+        g)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1)
       (k + 1 + j + 1) (by
           omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) = 0 :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) = 0 :=
           by
   refine Eq.trans ((_root_.SheafOfModules.restrictScalars.{u}
       (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
@@ -365,25 +379,25 @@ theorem comp_grMapπ_f_comp_gradedPieceXIsoGradedTargetX_hom [Smooth f] (k j : �
     (z : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).obj ((pulledBackDeRhamComplex f g).X k)).obj
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ⟶ ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).X ((k + 1 + j
         : ℕ) : ℤ)) (hZ : z ≫ (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1
-        + j : ℕ) : ℤ) ≫ ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras
-        (f ≫ g)) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f
+        + j : ℕ) : ℤ) ≫ ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
+        (f ≫ g)) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f
         ≫ g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + j) (i' := ((k + 1 + j : ℕ) :
         ℤ)) rfl).hom) = (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
         S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom)) :
-    z ≫ (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ)) (deRhamSmoothFiltration f g)).f ((k
+    z ≫ (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ)) (deRhamSmoothFiltration f g)).f ((k
         + 1 + j : ℕ) : ℤ) ≫ (gradedPieceXIsoGradedTargetX f g k j).hom = stepSummandToGradedTarget f
         g k j :=
   Stacks.CategoryTheory.comp_comp_eq_of_mono_readings _ _ _ _
@@ -412,52 +426,52 @@ theorem comp_d_comp_grMapπ_f_comp_toStepQuotient [Smooth f] (k j : ℕ)
     (z : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).obj ((pulledBackDeRhamComplex f g).X k)).obj
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ⟶ ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).X ((k + 1 + j
         : ℕ) : ℤ)) (hZ : z ≫ (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f ((k + 1
-        + j : ℕ) : ℤ) ≫ ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras
-        (f ≫ g)) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f
+        + j : ℕ) : ℤ) ≫ ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
+        (f ≫ g)) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f
         ≫ g)))).extendXIso ComplexShape.embeddingUpNat (i := k + 1 + j) (i' := ((k + 1 + j : ℕ) :
         ℤ)) rfl).hom) = (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
         S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom)) :
     z ≫ ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 +
-        (j + 1) : ℕ) : ℤ) ≫ (FilteredObject.grMapπ (FilteredObject.succHom (k :
+        (j + 1) : ℕ) : ℤ) ≫ (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k :
         ℤ)) (deRhamSmoothFiltration f g)).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
         (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom ≫ gradedTargetXToStepQuotient f g k (j +
         1) = (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom) ≫
-              (AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+              (AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).d (k + 1 + j) (k + 1 + (j + 1)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
               AlgebraicGeometry.inverseImageStructureMap (f ≫
-              g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) :=
+              g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) :=
   Stacks.CategoryTheory.comp_d_comp_eq_of_readings _ _ _ _ _ _ _ _ _ _ _ _
     (grMapπ_f_gradedPieceXIsoGradedTargetX_hom_comp_toStepQuotient f g k (j + 1))
     (stepXToExteriorFiltration_comp_arrow f g k (j + 1))
@@ -475,25 +489,25 @@ theorem formsDifferential_comp_stepSummandToGradedTarget_comp_toStepQuotient [Sm
         ≫ (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1 + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1 + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k (j + 1))).hom) ≫
               (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
               AlgebraicGeometry.inverseImageStructureMap (f ≫
-              g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) :=
+              g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) (j + 1))) :=
   congrArg (fun t => (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
       S.sheaf)).obj ((pulledBackDeRhamComplex f g).X k)).map (formsDifferential (f ≫ g) (j + 1))) ≫
@@ -503,20 +517,20 @@ theorem formsDifferential_comp_stepSummandToGradedTarget_comp_toStepQuotient [Sm
 `n = k + 1 + j`, the comparison `Stacks.DeRhamSmooth.gradedPieceXIsoGradedTargetX` carries the
 differential of the graded piece to the differential of the target complex. -/
 theorem grMapπ_f_comp_gradedPieceXIsoGradedTargetX_hom_comp_d [Smooth f] (k j : ℕ) :
-    (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ) ≫
         ((gradedPieceXIsoGradedTargetX f g k j).hom ≫
           (gradedTargetComplex f g k).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ)) =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom := by
   obtain ⟨z, hz, hZ⟩ := exists_epi_comp_ι_app_f_eq_summand f g k j
   have hL := AlgebraicGeometry.SheafOfModules.summandOfEq_d_comp_of_comp_eq_zero
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
-    (pulledBackDifferentialsAlgebras f g) (Scheme.Hom.relativeDifferentialsShortComplex f g).f
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (pulledBackDifferentialsAlgebras f g) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f
     (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
     (pulledBackFormsComparison f g) (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g)
     k (j + 1) (k + 1 + j) (add_add_one_eq_add_one_add k j) _

@@ -60,10 +60,10 @@ variable {U₀ U : Scheme.{u}} (j : U₀ ⟶ U)
 
 /-- `V ×_U U₀`, the étale `U₀`-scheme over which `j_* 𝐆_m` takes its sections over `V`. -/
 abbrev puncturedOpen (V : U.Opens) : U₀.Etale :=
-  (smallEtaleBaseChange j).obj ((opensToEtale U).obj V)
+  (smallEtaleBaseChange j).obj ((AlgebraicGeometry.opensToEtale U).obj V)
 
 /-- The projection `V ×_U U₀ ⟶ U`. -/
-abbrev puncturedOpenHom (V : U.Opens) : pullback V.ι j ⟶ U :=
+abbrev puncturedOpenHom (V : U.Opens) : Limits.pullback V.ι j ⟶ U :=
   pullback.fst V.ι j ≫ V.ι
 
 /-- The preimage of `V` under `V ×_U U₀ ⟶ U` is all of `V ×_U U₀`. -/
@@ -74,7 +74,7 @@ theorem top_le_preimage_puncturedOpenHom (V : U.Opens) :
   exact ((pullback.fst V.ι j) p).property
 
 /-- **A function on `V`, pulled back to `V ×_U U₀`.** -/
-def puncturedFunction (V : U.Opens) (t : Γ(U, V)) : Γ(pullback V.ι j, ⊤) :=
+def puncturedFunction (V : U.Opens) (t : Γ(U, V)) : Γ(Limits.pullback V.ι j, ⊤) :=
   (puncturedOpenHom j V).appLE V ⊤ (top_le_preimage_puncturedOpenHom j V) t
 
 /-- `puncturedFunction` is multiplicative. -/
@@ -102,7 +102,7 @@ theorem isUnit_puncturedFunction {Z : Scheme.{u}} {i : Z ⟶ U}
 
 /-- The restriction `W ×_U U₀ ⟶ V ×_U U₀` for `W ⊆ V`: the base change along `j` of the
 inclusion. -/
-def puncturedRestriction {V W : U.Opens} (h : W ≤ V) : pullback W.ι j ⟶ pullback V.ι j :=
+def puncturedRestriction {V W : U.Opens} (h : W ≤ V) : Limits.pullback W.ι j ⟶ Limits.pullback V.ι j :=
   pullback.map W.ι j V.ι j (U.homOfLE h) (𝟙 U₀) (𝟙 U) (by simp) (by simp)
 
 /-- The restriction `W ×_U U₀ ⟶ V ×_U U₀` lies over the inclusion `W ⟶ V`. -/
@@ -139,7 +139,7 @@ theorem appTop_puncturedFunction {V W : U.Opens} (h : W ≤ V) (t : Γ(U, V)) :
 
 /-- `puncturedRestriction` is the base change along `j` of the inclusion of opens. -/
 theorem smallEtaleBaseChange_map_opensToEtale_left {V W : U.Opens} (h : W ≤ V) :
-    ((smallEtaleBaseChange j).map ((opensToEtale U).map (homOfLE h))).left =
+    ((smallEtaleBaseChange j).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE h))).left =
       puncturedRestriction j h := by
   refine pullback.hom_ext ?_ ?_
   · exact (pullback.lift_fst _ _ _).trans (pullback.lift_fst _ _ _).symm
@@ -173,28 +173,28 @@ abbrev kummerTarget (j : U₀ ⟶ U) (N : ℕ) : Sheaf (smallEtaleTopology U) Ab
 /-- **The local Kummer class `∂ t`** of a function `t` on `V` invertible on `V ×_U U₀`: the Kummer
 coboundary of `t`, viewed as a section of `j_* 𝐆_m` over `V`. -/
 def localKummerClass (V : U.Opens) (t : Γ(U, V)) (ht : IsUnit (puncturedFunction j V t)) :
-    ToType ((kummerTarget j N).obj.obj (op ((opensToEtale U).obj V))) :=
-  (kummerDirectImageδ j hN0 hN).hom.app (op ((opensToEtale U).obj V))
+    ToType ((kummerTarget j N).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj V))) :=
+  (kummerDirectImageδ j hN0 hN).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
     (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht.unit)
 
 /-- **The local Kummer class restricts to the local Kummer class of the restriction.** -/
 theorem localKummerClass_restrict {V W : U.Opens} (h : W ≤ V) (t : Γ(U, V))
     (ht : IsUnit (puncturedFunction j V t))
     (ht' : IsUnit (puncturedFunction j W (U.presheaf.map (homOfLE h).op t))) :
-    (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE h)).op
+    (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE h)).op
         (localKummerClass j hN0 hN V t ht) =
       localKummerClass j hN0 hN W (U.presheaf.map (homOfLE h).op t) ht' := by
   have hnat := NatTrans.naturality_apply (kummerDirectImageδ j hN0 hN).hom
-    ((opensToEtale U).map (homOfLE h)).op
+    ((AlgebraicGeometry.opensToEtale U).map (homOfLE h)).op
     (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht.unit)
   refine hnat.symm.trans ((congrArg (ConcreteCategory.hom
-    ((kummerDirectImageδ j hN0 hN).hom.app (op ((opensToEtale U).obj W))))
-    (map_ofUnit.{u, 0} ((smallEtaleBaseChange j).map ((opensToEtale U).map (homOfLE h)))
+    ((kummerDirectImageδ j hN0 hN).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj W))))
+    (map_ofUnit.{u, 0} ((smallEtaleBaseChange j).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE h)))
       ht.unit)).trans ?_)
   refine congrArg (fun x => ConcreteCategory.hom
-    ((kummerDirectImageδ j hN0 hN).hom.app (op ((opensToEtale U).obj W)))
+    ((kummerDirectImageδ j hN0 hN).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj W)))
       (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j W) x)) (Units.ext ?_)
-  change ((smallEtaleBaseChange j).map ((opensToEtale U).map (homOfLE h))).left.appTop
+  change ((smallEtaleBaseChange j).map ((AlgebraicGeometry.opensToEtale U).map (homOfLE h))).left.appTop
     (puncturedFunction j V t) = puncturedFunction j W (U.presheaf.map (homOfLE h).op t)
   rw [smallEtaleBaseChange_map_opensToEtale_left]
   exact appTop_puncturedFunction j h t
@@ -213,16 +213,16 @@ theorem isUnit_puncturedFunction_restrict {V W : U.Opens} (h : W ≤ V) {t : Γ(
 theorem localKummerClass_eq_zero_of_isUnit (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤))) {V : U.Opens}
     {c : Γ(U, V)} (hc : IsUnit c) (hc' : IsUnit (puncturedFunction j V c)) :
     localKummerClass j hN0 hN V c hc' = 0 := by
-  let x : (Γ(((opensToEtale U).obj V).left, ⊤))ˣ :=
+  let x : (Γ(((AlgebraicGeometry.opensToEtale U).obj V).left, ⊤))ˣ :=
     (hc.map (V.ι.appLE V ⊤ (by simp)).hom).unit
   have hx : ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) hc'.unit =
-      (multiplicativeDirectImageComparison.{u, 0} j).hom.app (op ((opensToEtale U).obj V))
+      (multiplicativeDirectImageComparison.{u, 0} j).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
         (ofUnit.{u, 0} x) := by
     rw [multiplicativeDirectImageComparison_app_ofUnit]
     refine congrArg _ (Units.ext ?_)
     exact puncturedFunction_eq_appTop j V c
   have h0 := congrArg (fun φ : multiplicativeSheaf.{u, 0} U ⟶ kummerTarget j N =>
-      ConcreteCategory.hom (φ.hom.app (op ((opensToEtale U).obj V))) (ofUnit.{u, 0} x))
+      ConcreteCategory.hom (φ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))) (ofUnit.{u, 0} x))
     (multiplicativeDirectImageComparison_comp_kummerDirectImageδ j hN0 hN hNU)
   rw [localKummerClass, hx]
   exact h0
@@ -230,7 +230,7 @@ theorem localKummerClass_eq_zero_of_isUnit (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤)
 /-- `localKummerClass_restrict`, with the unit hypothesis on the restriction filled in. -/
 private theorem map_localKummerClass_restrict {V W : U.Opens} (h : W ≤ V) (t : Γ(U, V))
     (ht : IsUnit (puncturedFunction j V t)) :
-    (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE h)).op
+    (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE h)).op
         (localKummerClass j hN0 hN V t ht) =
       localKummerClass j hN0 hN W (U.presheaf.map (homOfLE h).op t)
         (isUnit_puncturedFunction_restrict j h ht) :=
@@ -248,14 +248,14 @@ theorem localKummerClass_eq_of_eq_unit_mul (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤)
     Units.ext (puncturedFunction_mul j V c t₂)
   have hsum : (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht₁.unit :
         ToType (((smallEtalePushforwardAb j).obj (multiplicativeSheaf.{u, 0} U₀)).obj.obj
-          (op ((opensToEtale U).obj V)))) =
+          (op ((AlgebraicGeometry.opensToEtale U).obj V)))) =
       ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) hc'.unit +
         ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht₂.unit := by
     rw [hu]; rfl
   have e : localKummerClass j hN0 hN V (c * t₂) ht₁ =
       localKummerClass j hN0 hN V c hc' + localKummerClass j hN0 hN V t₂ ht₂ :=
     (congrArg (ConcreteCategory.hom ((kummerDirectImageδ j hN0 hN).hom.app
-      (op ((opensToEtale U).obj V)))) hsum).trans (map_add _ _ _)
+      (op ((AlgebraicGeometry.opensToEtale U).obj V)))) hsum).trans (map_add _ _ _)
   rw [e, localKummerClass_eq_zero_of_isUnit j hN0 hN hNU hc hc', zero_add]
 
 /-- **Over a part of `V ×_U U₀` that is empty, all local Kummer classes agree.** -/
@@ -263,13 +263,13 @@ theorem localKummerClass_eq_of_eq_zero {V : U.Opens} {t₁ t₂ : Γ(U, V)}
     (ht₁ : IsUnit (puncturedFunction j V t₁)) (ht₂ : IsUnit (puncturedFunction j V t₂))
     (h0 : puncturedFunction j V t₁ = 0) :
     localKummerClass j hN0 hN V t₁ ht₁ = localKummerClass j hN0 hN V t₂ ht₂ := by
-  have hz : IsUnit (0 : Γ(pullback V.ι j, ⊤)) := h0 ▸ ht₁
-  have : Subsingleton Γ(pullback V.ι j, ⊤) := subsingleton_of_zero_eq_one (isUnit_zero_iff.1 hz)
+  have hz : IsUnit (0 : Γ(Limits.pullback V.ι j, ⊤)) := h0 ▸ ht₁
+  have : Subsingleton Γ(Limits.pullback V.ι j, ⊤) := subsingleton_of_zero_eq_one (isUnit_zero_iff.1 hz)
   rw [localKummerClass, localKummerClass, Subsingleton.elim ht₁.unit ht₂.unit]
 
 /-- The Zariski sheaf underlying `R¹ j_* μ_N`. -/
 def kummerTargetZariski (j : U₀ ⟶ U) (N : ℕ) : TopCat.Sheaf Ab.{u + 1} U.toTopCat :=
-  ⟨(opensToEtale U).op ⋙ (kummerTarget j N).obj, isSheaf_opensToEtale_op_comp U _⟩
+  ⟨(AlgebraicGeometry.opensToEtale U).op ⋙ (kummerTarget j N).obj, AlgebraicGeometry.isSheaf_opensToEtale_op_comp U _⟩
 
 /-- **The local Kummer class does not depend on the local equation.** -/
 theorem localKummerClass_eq_of_isLocalEquation (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤)))
@@ -281,8 +281,8 @@ theorem localKummerClass_eq_of_isLocalEquation (hNU : IsUnit ((N : ℕ) : Γ(U, 
   refine TopCat.Sheaf.eq_of_locally_eq' (kummerTargetZariski j N) O V
     (fun x => homOfLE (hOV x)) (fun y hy => Opens.mem_iSup.2 ⟨⟨y, hy⟩, hxO ⟨y, hy⟩⟩) _ _ ?_
   intro x
-  change (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE (hOV x))).op _ =
-    (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE (hOV x))).op _
+  change (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE (hOV x))).op _ =
+    (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE (hOV x))).op _
   rw [map_localKummerClass_restrict j hN0 hN (hOV x) t₁ ht₁,
     map_localKummerClass_restrict j hN0 hN (hOV x) t₂ ht₂]
   rcases hO x with ⟨c, hc, hct⟩ | h0
@@ -296,9 +296,9 @@ theorem existsUnique_section_restrict_eq_localKummerClass (hNU : IsUnit ((N : �
     {Z : Scheme.{u}} (i : Z ⟶ U) [IsClosedImmersion i]
     (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t) :
-    ∃! s : ToType ((kummerTarget j N).obj.obj (op ((opensToEtale U).obj ⊤))),
+    ∃! s : ToType ((kummerTarget j N).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))),
       ∀ (V : U.Opens) (t : Γ(U, V)) (ht : IsLocalEquation i V t),
-        (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE le_top)).op s =
+        (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE le_top)).op s =
           localKummerClass j hN0 hN V t
             (isUnit_puncturedFunction j hj ht.diff_range_subset_basicOpen) := by
   let ι := {p : Σ V : U.Opens, Γ(U, V) // IsLocalEquation i p.1 p.2}
@@ -312,8 +312,8 @@ theorem existsUnique_section_restrict_eq_localKummerClass (hNU : IsUnit ((N : �
     exact Opens.mem_iSup.2 ⟨⟨⟨V, t⟩, ht⟩, hx⟩
   have hcompat : TopCat.Presheaf.IsCompatible (kummerTargetZariski j N).obj O sf := by
     intro p q
-    change (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE inf_le_left)).op (sf p) =
-      (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE inf_le_right)).op (sf q)
+    change (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE inf_le_left)).op (sf p) =
+      (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE inf_le_right)).op (sf q)
     rw [map_localKummerClass_restrict j hN0 hN inf_le_left p.val.2,
       map_localKummerClass_restrict j hN0 hN inf_le_right q.val.2]
     exact localKummerClass_eq_of_isLocalEquation j hN0 hN hNU (p.property.restrict inf_le_left)
@@ -328,7 +328,7 @@ whose restriction to every open `V` with a local equation `t` of `Z` is the loca
 def kummerDivisorSection (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤))) {Z : Scheme.{u}} (i : Z ⟶ U)
     [IsClosedImmersion i] (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t) :
-    ToType ((kummerTarget j N).obj.obj (op ((opensToEtale U).obj ⊤))) :=
+    ToType ((kummerTarget j N).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))) :=
   (existsUnique_section_restrict_eq_localKummerClass j hN0 hN hNU i hj hcov).exists.choose
 
 /-- **The fundamental class restricts to the local Kummer class of every local equation.** -/
@@ -336,7 +336,7 @@ theorem kummerDivisorSection_restrict (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤))) {Z
     (i : Z ⟶ U) [IsClosedImmersion i] (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t)
     (V : U.Opens) (t : Γ(U, V)) (ht : IsLocalEquation i V t) :
-    (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE le_top)).op
+    (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE le_top)).op
         (kummerDivisorSection j hN0 hN hNU i hj hcov) =
       localKummerClass j hN0 hN V t
         (isUnit_puncturedFunction j hj ht.diff_range_subset_basicOpen) :=
@@ -347,9 +347,9 @@ theorem kummerDivisorSection_restrict (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤))) {Z
 theorem eq_kummerDivisorSection (hNU : IsUnit ((N : ℕ) : Γ(U, ⊤))) {Z : Scheme.{u}}
     (i : Z ⟶ U) [IsClosedImmersion i] (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t)
-    (s : ToType ((kummerTarget j N).obj.obj (op ((opensToEtale U).obj ⊤))))
+    (s : ToType ((kummerTarget j N).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))))
     (hs : ∀ (V : U.Opens) (t : Γ(U, V)) (ht : IsLocalEquation i V t),
-      (kummerTarget j N).obj.map ((opensToEtale U).map (homOfLE le_top)).op s =
+      (kummerTarget j N).obj.map ((AlgebraicGeometry.opensToEtale U).map (homOfLE le_top)).op s =
         localKummerClass j hN0 hN V t
           (isUnit_puncturedFunction j hj ht.diff_range_subset_basicOpen)) :
     s = kummerDivisorSection j hN0 hN hNU i hj hcov :=

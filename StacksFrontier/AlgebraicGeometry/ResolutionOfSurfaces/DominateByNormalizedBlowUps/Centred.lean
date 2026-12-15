@@ -51,9 +51,9 @@ namespace AlgebraicGeometry
 /-- A proper normalized blowup over `X'` centred outside the inverse image of an open `V` of `X`
 is, via a proper morphism `q : X' ⟶ X`, a proper normalized blowup over `X` centred outside
 `V`. -/
-theorem IsProperNormalizedBlowUpOutside.map {X X' : Scheme.{u}} (q : X' ⟶ X) [IsProper q]
-    {V : X.Opens} {A B : Over X'} (h : IsProperNormalizedBlowUpOutside (q ⁻¹ᵁ V) A B) :
-    IsProperNormalizedBlowUpOutside V ((Over.map q).obj A) ((Over.map q).obj B) := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProperNormalizedBlowUpOutside.map {X X' : Scheme.{u}} (q : X' ⟶ X) [IsProper q]
+    {V : X.Opens} {A B : Over X'} (h : Stacks.AlgebraicGeometry.IsProperNormalizedBlowUpOutside (q ⁻¹ᵁ V) A B) :
+    Stacks.AlgebraicGeometry.IsProperNormalizedBlowUpOutside V ((Over.map q).obj A) ((Over.map q).obj B) := by
   obtain ⟨⟨hA, x, hx, hout, e, he⟩, hB⟩ := h
   refine ⟨⟨hA, x, hx, hout, e, ?_⟩, ?_⟩
   · change e.hom ≫ Stacks.Blowup.normalizedBlowUp A.left hA x hx ≫ A.hom ≫ q = B.hom ≫ q
@@ -65,10 +65,10 @@ theorem IsProperNormalizedBlowUpOutside.map {X X' : Scheme.{u}} (q : X' ⟶ X) [
 /-- A sequence of proper normalized blowups over `X'` centred outside the inverse image of an
 open `V` of `X` is, via a proper morphism `q : X' ⟶ X`, a sequence of proper normalized blowups
 over `X` centred outside `V`. -/
-theorem reflTransGen_isProperNormalizedBlowUpOutside_map {X X' : Scheme.{u}} (q : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.reflTransGen_isProperNormalizedBlowUpOutside_map {X X' : Scheme.{u}} (q : X' ⟶ X)
     [IsProper q] {V : X.Opens} {A B : Over X'}
-    (h : Relation.ReflTransGen (IsProperNormalizedBlowUpOutside (q ⁻¹ᵁ V)) A B) :
-    Relation.ReflTransGen (IsProperNormalizedBlowUpOutside V) ((Over.map q).obj A)
+    (h : Relation.ReflTransGen (Stacks.AlgebraicGeometry.IsProperNormalizedBlowUpOutside (q ⁻¹ᵁ V)) A B) :
+    Relation.ReflTransGen (Stacks.AlgebraicGeometry.IsProperNormalizedBlowUpOutside V) ((Over.map q).obj A)
       ((Over.map q).obj B) := by
   induction h with
   | refl => exact .refl
@@ -83,17 +83,17 @@ namespace Stacks.ResolutionOfSurfaces
 attribute [local instance] isLocalHom_ringEquiv
 
 /-- A normal scheme is reduced. -/
-private instance isReduced_of_isNormal' (X : Scheme.{u}) [IsNormal X] : IsReduced X :=
+private instance isReduced_of_isNormal' (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] : AlgebraicGeometry.IsReduced X :=
   isReduced_of_isReduced_stalk X
 
 /-- A Noetherian normal scheme is covered by integral opens. -/
-private lemma exists_integral_open_of_isNormal {X : Scheme.{u}} [IsNoetherian X] [IsNormal X]
-    (x : X) : ∃ U : X.Opens, x ∈ U ∧ IsIntegral U.toScheme := by
+private lemma exists_integral_open_of_isNormal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X]
+    (x : X) : ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme := by
   let hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompactOpen_of_isNoetherian
-  have : IsIso (Scheme.normalization X hX) :=
-    (Scheme.isIso_normalization_iff_isNormal X hX).2 inferInstance
-  let k := inv (Scheme.normalization X hX)
+  have : IsIso (AlgebraicGeometry.Scheme.normalization X hX) :=
+    (AlgebraicGeometry.Scheme.isIso_normalization_iff_isNormal X hX).2 inferInstance
+  let k := inv (AlgebraicGeometry.Scheme.normalization X hX)
   obtain ⟨U', hxU', hU'⟩ := exists_integral_open_normalization hX (k x)
   refine ⟨k ⁻¹ᵁ U', hxU', ?_⟩
   have : Nonempty (k ⁻¹ᵁ U').toScheme := ⟨⟨x, hxU'⟩⟩
@@ -110,9 +110,9 @@ with `g` proper and birational onto a Noetherian normal scheme, `g` is an isomor
 inverse image of every open over which `l` is an isomorphism: there `T ×_S S' ⟶ S'` is an
 isomorphism, so `g` has finite fibres. -/
 private lemma isIso_morphismRestrict_preimage_of_finite_comparison
-    {S T S' T' : Scheme.{u}} [IsNoetherian S'] [IsNormal S'] [IsReduced T']
+    {S T S' T' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S'] [AlgebraicGeometry.IsNormal S'] [AlgebraicGeometry.IsReduced T']
     (l : T ⟶ S) (q : S' ⟶ S) (p : T' ⟶ T) (g : T' ⟶ S') (h : p ≫ l = g ≫ q)
-    [IsProper g] (hg : IsBirational g) [IsFinite (Limits.pullback.lift p g h)]
+    [IsProper g] (hg : AlgebraicGeometry.IsBirational g) [IsFinite (Limits.pullback.lift p g h)]
     (V : S.Opens) (hV : IsIso (l ∣_ V)) : IsIso (g ∣_ (q ⁻¹ᵁ V)) := by
   obtain ⟨M, hM⟩ := exists_maximal_isomorphism_open g
   refine isIso_morphismRestrict_of_le g M _ ?_ hM.1
@@ -135,27 +135,27 @@ private lemma isIso_morphismRestrict_preimage_of_finite_comparison
       rw [show g = c ≫ s from (Limits.pullback.lift_snd p g h).symm, Scheme.Hom.comp_apply]
     rw [hpre]
     exact hsub.finite.preimage' fun w _ => c.finite_preimage_singleton w
-  have := IsNormal.stalk_normal x
-  obtain ⟨W, hxW, hW⟩ := exists_isIso_restrict_of_finite_fiber_of_normal g hg x hfin
+  have := AlgebraicGeometry.IsNormal.stalk_normal x
+  obtain ⟨W, hxW, hW⟩ := AlgebraicGeometry.exists_isIso_restrict_of_finite_fiber_of_normal g hg x hfin
   exact hM.2 hW hxW
 
 /-- `l` is dominated by a sequence of proper normalized blowups of its target at closed points
 lying over the complement of `V`. -/
 private abbrev HasCentredDominatingTail {S T : Scheme.{u}} (V : S.Opens) (l : T ⟶ S) : Prop :=
-  ∃ Z : Over S, Relation.ReflTransGen (IsProperNormalizedBlowUpOutside V) (Over.mk (𝟙 S)) Z ∧
+  ∃ Z : Over S, Relation.ReflTransGen (AlgebraicGeometry.IsProperNormalizedBlowUpOutside V) (Over.mk (𝟙 S)) Z ∧
     ∃ h : Z.left ⟶ T, h ≫ l = Z.hom
 
 private lemma hasCentredDominatingTail_of_square
     {S T S' T' : Scheme.{u}} {l : T ⟶ S} {q : S' ⟶ S} [IsProper q]
     {p : T' ⟶ T} {g : T' ⟶ S'} {V : S.Opens}
-    (hq : IsProperNormalizedBlowUpOutside V (Over.mk (𝟙 S)) (Over.mk q))
+    (hq : AlgebraicGeometry.IsProperNormalizedBlowUpOutside V (Over.mk (𝟙 S)) (Over.mk q))
     (hcomm : p ≫ l = g ≫ q) (hg : HasCentredDominatingTail (q ⁻¹ᵁ V) g) :
     HasCentredDominatingTail V l := by
   obtain ⟨Z, hZ, h, hh⟩ := hg
   refine ⟨(Over.map q).obj Z, ?_, h ≫ p, ?_⟩
   · have h0 : (Over.map q).obj (Over.mk (𝟙 S')) = Over.mk q :=
       congrArg Over.mk (Category.id_comp q)
-    exact .head hq (h0 ▸ reflTransGen_isProperNormalizedBlowUpOutside_map q hZ)
+    exact .head hq (h0 ▸ AlgebraicGeometry.reflTransGen_isProperNormalizedBlowUpOutside_map q hZ)
   · change (h ≫ p) ≫ l = Z.hom ≫ q
     rw [Category.assoc, hcomm, ← Category.assoc, hh]
 
@@ -163,15 +163,15 @@ private lemma hasCentredDominatingTail_of_square
 closed non-generic point outside an open `W` inherits these hypotheses, is a proper normalized
 blowup centred outside `W`, and has principal pulled-back maximal ideals over the centre. -/
 private lemma exists_normalizedBlowUpOutside_at_closed_point
-    {S : Scheme.{u}} [IsNoetherian S] [IsNormal S]
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNormal S]
     (hNagata : IsNagataScheme S) (hdim : topologicalKrullDim S ≤ 2)
-    (hlocal : ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme)
+    (hlocal : ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme)
     (x : S) (hx : IsClosed ({x} : Set S)) (hgen : x ∉ genericPoints S) (W : S.Opens)
     (hxW : x ∉ W) :
-    ∃ (S' : Scheme.{u}) (q : S' ⟶ S), IsProper q ∧ IsNoetherian S' ∧ IsNormal S' ∧
-      IsNagataScheme S' ∧ (∀ x : S', ∃ U : S'.Opens, x ∈ U ∧ IsIntegral U.toScheme) ∧
-      IsBirational q ∧ topologicalKrullDim S' ≤ 2 ∧
-      IsProperNormalizedBlowUpOutside W (Over.mk (𝟙 S)) (Over.mk q) ∧
+    ∃ (S' : Scheme.{u}) (q : S' ⟶ S), IsProper q ∧ AlgebraicGeometry.IsNoetherian S' ∧ AlgebraicGeometry.IsNormal S' ∧
+      IsNagataScheme S' ∧ (∀ x : S', ∃ U : S'.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) ∧
+      AlgebraicGeometry.IsBirational q ∧ topologicalKrullDim S' ≤ 2 ∧
+      AlgebraicGeometry.IsProperNormalizedBlowUpOutside W (Over.mk (𝟙 S)) (Over.mk q) ∧
       ∀ w : S', q w = x → ∃ d : S'.presheaf.stalk w,
         (IsLocalRing.maximalIdeal (S.presheaf.stalk (q w))).map (q.stalkMap w).hom =
           Ideal.span {d} := by
@@ -180,9 +180,9 @@ private lemma exists_normalizedBlowUpOutside_at_closed_point
   let S' := Stacks.Blowup.normalizedBlowUpScheme S hS x hx
   let q : S' ⟶ S := Stacks.Blowup.normalizedBlowUp S hS x hx
   have : IsProper q := Stacks.Blowup.isProper_normalizedBlowUp hS x hx hNagata
-  have : IsNoetherian S' := isNoetherian_of_isProper_over_noetherian q
-  have : IsNormal S' := Stacks.Blowup.isNormal_normalizedBlowUpScheme hS x hx
-  have hqbir : IsBirational q :=
+  have : AlgebraicGeometry.IsNoetherian S' := isNoetherian_of_isProper_over_noetherian q
+  have : AlgebraicGeometry.IsNormal S' := Stacks.Blowup.isNormal_normalizedBlowUpScheme hS x hx
+  have hqbir : AlgebraicGeometry.IsBirational q :=
     isBirational_normalizedBlowUp_of_genericPoints_disjoint_center hS x hx
       (Set.disjoint_singleton_right.mpr hgen)
   refine ⟨S', q, inferInstance, inferInstance, inferInstance,
@@ -200,16 +200,16 @@ private lemma exists_normalizedBlowUpOutside_at_closed_point
 denominator of a fraction whose residue is transcendental. -/
 private lemma hasCentredDominatingTail_of_transcendental_residue (n : ℕ)
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (u : R)
-    (ih : ∀ {S T : Scheme.{u}} [IsNoetherian S] [IsNoetherian T] [IsNormal S] [IsNormal T],
+    (ih : ∀ {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsNormal T],
       IsNagataScheme S → topologicalKrullDim S ≤ 2 →
-      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme) →
-      ∀ (l : T ⟶ S) [IsProper l], IsBirational l → topologicalKrullDim T ≤ 2 →
+      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) →
+      ∀ (l : T ⟶ S) [IsProper l], AlgebraicGeometry.IsBirational l → topologicalKrullDim T ≤ 2 →
       ∀ W : S.Opens, IsIso (l ∣_ W) →
       (contractedPoints l).ncard < n → HasCentredDominatingTail W l) :
-    ∀ m {S T : Scheme.{u}} [IsNoetherian S] [IsNoetherian T] [IsNormal S] [IsNormal T],
+    ∀ m {S T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsNormal T],
       IsNagataScheme S → topologicalKrullDim S ≤ 2 →
-      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsIntegral U.toScheme) →
-      ∀ (l : T ⟶ S) [IsProper l], IsBirational l →
+      (∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme) →
+      ∀ (l : T ⟶ S) [IsProper l], AlgebraicGeometry.IsBirational l →
       topologicalKrullDim T ≤ 2 → ∀ (W : S.Opens), IsIso (l ∣_ W) →
       ∀ (y : T), ¬ IsClosed ({y} : Set T) → IsClosed ({l y} : Set S) →
       ∀ (e : T.presheaf.stalk y ≃+* R) (a b : S.presheaf.stalk (l y)),
@@ -231,7 +231,7 @@ private lemma hasCentredDominatingTail_of_transcendental_residue (n : ℕ)
         (apply_not_mem_of_isIso_morphismRestrict l W hW y hy hly)
     obtain ⟨T', p, g, hcomm, _, _, _, _, hpbir, hgbir⟩ :=
       exists_common_normal_modification hNagataS hdimS l q hl hqbir
-    have : IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
+    have : AlgebraicGeometry.IsNoetherian T' := isNoetherian_of_isProper_over_noetherian p
     have hdimT' : topologicalKrullDim T' ≤ 2 :=
       (topologicalKrullDim_le_of_birational_of_locally_integral g hgbir hlocalS').trans hdimS'
     have hgW : IsIso (g ∣_ (q ⁻¹ᵁ W)) :=
@@ -259,11 +259,11 @@ private lemma hasCentredDominatingTail_of_transcendental_residue (n : ℕ)
         (q ⁻¹ᵁ W) hgW z hz.1 hz.2 e' a' b' hb' hab' hu' rfl (hbound.trans hcard)
 
 private theorem hasCentredDominatingTail_of_normal
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    [IsNormal X] [IsNormal Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal Y]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 2)
-    (hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ IsIntegral U.toScheme)
-    (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    (hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme)
+    (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (hdimY : topologicalKrullDim Y ≤ 2) (V : X.Opens) (hV : IsIso (f ∣_ V)) :
     HasCentredDominatingTail V f := by
   classical
@@ -294,30 +294,30 @@ Then there is a finite sequence of normalized blowups of `X` at closed points, e
 point of `X` outside `V` and each stage proper over `X`, whose last stage `Z` dominates `Y` over
 `X`. -/
 theorem exists_reflTransGen_isProperNormalizedBlowUpOutside_dominating
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNormal X] (hNagata : IsNagataScheme X)
-    (hdim : topologicalKrullDim X ≤ 2) (f : Y ⟶ X) [IsProper f] (hf : IsBirational f)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X] (hNagata : IsNagataScheme X)
+    (hdim : topologicalKrullDim X ≤ 2) (f : Y ⟶ X) [IsProper f] (hf : AlgebraicGeometry.IsBirational f)
     (V : X.Opens) (hV : IsIso (f ∣_ V)) :
-    ∃ Z : Over X, Relation.ReflTransGen (IsProperNormalizedBlowUpOutside V) (Over.mk (𝟙 X)) Z ∧
+    ∃ Z : Over X, Relation.ReflTransGen (AlgebraicGeometry.IsProperNormalizedBlowUpOutside V) (Over.mk (𝟙 X)) Z ∧
       ∃ h : Z.left ⟶ Y, h ≫ f = Z.hom := by
   classical
   let hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompactOpen_of_isNoetherian
   let hY := finite_irreducibleComponents_of_isProper f
-  let Y' := Scheme.normalizationScheme Y hY
-  let ν : Y' ⟶ Y := Scheme.normalization Y hY
+  let Y' := AlgebraicGeometry.Scheme.normalizationScheme Y hY
+  let ν : Y' ⟶ Y := AlgebraicGeometry.Scheme.normalization Y hY
   have : IsFinite ν :=
-    Scheme.isFinite_normalization (isNagataScheme_of_locallyOfFiniteType f hNagata) hY
+    AlgebraicGeometry.Scheme.isFinite_normalization (AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType f hNagata) hY
   have : IsProper ν := isProper_normalization_of_isProper_to_nagata hNagata f hY
-  have : IsNormal Y' := isNormal_normalizationScheme hY
-  have : IsFinite (Scheme.normalization X hX) := Scheme.isFinite_normalization hNagata hX
-  have : IsReduced (Scheme.normalizationScheme X hX) := isReduced_of_isReduced_stalk _
+  have : AlgebraicGeometry.IsNormal Y' := isNormal_normalizationScheme hY
+  have : IsFinite (AlgebraicGeometry.Scheme.normalization X hX) := AlgebraicGeometry.Scheme.isFinite_normalization hNagata hX
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.normalizationScheme X hX) := isReduced_of_isReduced_stalk _
   obtain ⟨l, -, hl⟩ := exists_lift_normalization_of_proper_birational hX hNagata f hf hY
-  have hbir : IsBirational (ν ≫ f) := by
+  have hbir : AlgebraicGeometry.IsBirational (ν ≫ f) := by
     rw [← hl]
     exact isBirational_comp _ _ (isBirational_lift_normalizations hX hY f hf l hl)
-      (Scheme.isBirational_normalization X hX)
-  have : IsNoetherian Y' := isNoetherian_of_isProper_over_noetherian (ν ≫ f)
-  have hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ IsIntegral U.toScheme :=
+      (AlgebraicGeometry.Scheme.isBirational_normalization X hX)
+  have : AlgebraicGeometry.IsNoetherian Y' := isNoetherian_of_isProper_over_noetherian (ν ≫ f)
+  have hlocal : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme :=
     exists_integral_open_of_isNormal
   have hdimY' : topologicalKrullDim Y' ≤ 2 :=
     (topologicalKrullDim_le_of_birational_of_locally_integral (ν ≫ f) hbir hlocal).trans hdim

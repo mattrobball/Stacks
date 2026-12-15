@@ -152,7 +152,7 @@ theorem selfIntersectionProduct_heq_of_heq {W : Scheme.{u}} (sW : W ⟶ (fieldCh
 of constant dimension: `c ↦ c ∩ [W]_N` is onto `CH_{N-p}(W)`. -/
 def CapFundamentalClassSurjective (k : Type u) [Field k] : Prop :=
   ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
-    (N : ℕ), RelativeDimension sW N → ∀ p : ℤ,
+    (N : ℕ), AlgebraicGeometry.RelativeDimension sW N → ∀ p : ℤ,
       Function.Surjective (chowCohomologyCapFundamentalClass (fieldChowSituation k)
         (fieldGysinSystem k) sW N p)
 
@@ -160,7 +160,7 @@ def CapFundamentalClassSurjective (k : Type u) [Field k] : Prop :=
 the action of `A^p(W)` on `CH_*(W)`: `c ∩ β = (c ∩ [W]_N) · β`. -/
 def DiagonalClassFamily.CapEqProduct (Δ : DiagonalClassFamily k) : Prop :=
   ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
-    (N : ℕ) (hN : RelativeDimension sW N) (p : ℤ)
+    (N : ℕ) (hN : AlgebraicGeometry.RelativeDimension sW N) (p : ℤ)
     (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW p) (m : ℤ)
     (β : chowGroup (fieldChowSituation k) sW m),
     chowCohomologyCap (fieldChowSituation k) (fieldGysinSystem k) sW p c m β =
@@ -174,7 +174,7 @@ def DiagonalClassFamily.CapEqProduct (Δ : DiagonalClassFamily k) : Prop :=
 /-- A scheme smooth over `k` of constant dimension `N` has δ-dimension at most `N`. -/
 theorem schemeDeltaDimension_le_of_relativeDimension {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Flat sW] {N : ℕ}
-    (hN : RelativeDimension sW N) :
+    (hN : AlgebraicGeometry.RelativeDimension sW N) :
     schemeDeltaDimension (fieldChowSituation k) sW ≤ ((N : ℤ) : EInt) := by
   simpa using schemeDeltaDimension_le_add_of_flat (fieldChowSituation k) sW
     (𝟙 (fieldChowSituation k).S ≫ 𝟙 (fieldChowSituation k).S) sW (by simp) N hN
@@ -187,8 +187,8 @@ proofs of Stacks 0FFB and 0FFC: it caps by flat pullback, it carries `[W]_N` to 
 (Stacks 0FF7) and it commutes with every class (Stacks 0FF6). -/
 private theorem flatPullbackBivariantClass_cap_facts {W W' : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW] (f : W' ⟶ W)
-    [LocallyOfFiniteType f] [Flat f] {t N : ℕ} (ht : RelativeDimension f t)
-    (hN : RelativeDimension sW N)
+    [LocallyOfFiniteType f] [Flat f] {t N : ℕ} (ht : AlgebraicGeometry.RelativeDimension f t)
+    (hN : AlgebraicGeometry.RelativeDimension sW N)
     (F : BivariantClass (fieldChowSituation k) (fieldGysinSystem k) (f ≫ sW) sW f rfl
       ((N : ℤ) - ((t + N : ℕ) : ℤ)))
     (hF : F = bivariantClassDegreeCongr (fieldChowSituation k) (fieldGysinSystem k) (f ≫ sW) sW f

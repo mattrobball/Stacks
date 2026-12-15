@@ -43,6 +43,7 @@ import StacksFrontier.RingTheory.AdicCompletion.FiniteBaseChange
 import StacksFrontier.RingTheory.Branches.Completion
 import StacksFrontier.RingTheory.Henselian.StrictHenselization.Quotient
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -88,9 +89,9 @@ universe u v w uA uB uC uN vA vB
 
 section SmoothInvariance
 
-open scoped TensorProduct
-open IsLocalRing
-open CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
+open _root_.IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 private theorem flat_of_isLocalization_smooth
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
@@ -161,7 +162,7 @@ private theorem isDomain_of_isUnibranch_of_normal_tensorProduct
 private theorem isUnibranch_of_isDomain_of_henselianLocalRing
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsDomain R] :
     IsUnibranch R := by
-  have : IsHenselization R (ResidueField R) R := isHenselization_self R
+  have : IsLocalRing.IsHenselization R (ResidueField R) R := isHenselization_self R
   apply (isUnibranch_iff_henselization_has_unique_minimalPrime R R).mpr
   rw [IsDomain.minimalPrimes_eq_singleton_bot]
   exact ⟨⊥, rfl, fun _ h => h⟩
@@ -170,7 +171,7 @@ private theorem isUnibranch_of_isDomain_of_henselianLocalRing
 private theorem isGeometricallyUnibranch_of_isDomain_of_strictHenselianLocalRing
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsDomain R]
     [IsSepClosed (ResidueField R)] : IsGeometricallyUnibranch R := by
-  have : IsHenselization R (ResidueField R) R := isHenselization_self R
+  have : IsLocalRing.IsHenselization R (ResidueField R) R := isHenselization_self R
   apply (isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
     R R (ResidueField R)).mpr
   rw [IsDomain.minimalPrimes_eq_singleton_bot]
@@ -293,7 +294,7 @@ private theorem isNormalRing_tensorProduct_of_henselization_baseChange
     (Q : Ideal (R ⊗[A] B)) [Q.IsPrime]
     [Algebra (Localization.AtPrime Q) H]
     [Field L] [Algebra (ResidueField (Localization.AtPrime Q)) L]
-    [IsLocalRing H] [IsHenselization (Localization.AtPrime Q) L H]
+    [IsLocalRing H] [IsLocalRing.IsHenselization (Localization.AtPrime Q) L H]
     (hcomp : (algebraMap (Localization.AtPrime Q) H).comp
       (algebraMap (R ⊗[A] B) (Localization.AtPrime Q)) =
         (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom A R H)
@@ -350,14 +351,14 @@ private theorem encard_minimalPrimes_eq_of_henselization_baseChange
     [CommRing B] [IsLocalRing B] [CommRing H] [IsLocalRing H]
     [Algebra A R] [Algebra A B] [Algebra A H] [Algebra R H] [Algebra B H]
     [IsScalarTower A R H] [IsScalarTower A B H] [IsLocalHom (algebraMap R H)]
-    [Field K] [Algebra (ResidueField A) K] [IsHenselization A K R]
-    [Field L] [Algebra (ResidueField B) L] [IsHenselization B L H]
+    [Field K] [Algebra (ResidueField A) K] [IsLocalRing.IsHenselization A K R]
+    [Field L] [Algebra (ResidueField B) L] [IsLocalRing.IsHenselization B L H]
     (hsm : ∃ (C : Type uC) (_ : CommRing C) (_ : Algebra A C) (_ : Algebra C B)
       (_ : IsScalarTower A C B) (S : Submonoid C),
         Algebra.Smooth A C ∧ IsLocalization S B)
     (Q : Ideal (R ⊗[A] B)) [Q.IsPrime] [Algebra (Localization.AtPrime Q) H]
     [Field M] [Algebra (ResidueField (Localization.AtPrime Q)) M]
-    [IsHenselization (Localization.AtPrime Q) M H]
+    [IsLocalRing.IsHenselization (Localization.AtPrime Q) M H]
     (hcomp : (algebraMap (Localization.AtPrime Q) H).comp
       (algebraMap (R ⊗[A] B) (Localization.AtPrime Q)) =
         (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom A R H)
@@ -369,8 +370,8 @@ private theorem encard_minimalPrimes_eq_of_henselization_baseChange
   have : Module.Flat B H := flat_of_isHenselization (L := L)
   have : Module.Flat A H := Module.Flat.trans A B H
   have : Module.Flat R H := flat_restrictScalars_of_ind_etale A R H
-    (IsHenselization.ind_etale_of_universe_le.{u, _, u} (R := A) (L := K) (Rh := R))
-  have : HenselianLocalRing R := IsHenselization.henselian A K
+    (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, _, u} (R := A) (L := K) (Rh := R))
+  have : HenselianLocalRing R := IsLocalRing.IsHenselization.henselian A K
   apply encard_minimalPrimes_eq_of_normal_tensorProduct hi
   intro N _ _ hN
   apply isNormalRing_tensorProduct_of_henselization_baseChange (L := M) Q hcomp _ N hN
@@ -424,10 +425,10 @@ theorem numberOfBranches_eq_of_isLocalization_smooth
   have : IsScalarTower A B Bh := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let : Algebra A Bsh := ((algebraMap B Bsh).comp (algebraMap A B)).toAlgebra
   have : IsScalarTower A B Bsh := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : IsLocalHom (algebraMap A Ah) := IsHenselization.isLocalHom (L := ResidueField A)
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := kAsep)
-  have : IsLocalHom (algebraMap B Bh) := IsHenselization.isLocalHom (L := ResidueField B)
-  have : IsLocalHom (algebraMap B Bsh) := IsHenselization.isLocalHom (L := kBsep)
+  have : IsLocalHom (algebraMap A Ah) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField A)
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := kAsep)
+  have : IsLocalHom (algebraMap B Bh) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField B)
+  have : IsLocalHom (algebraMap B Bsh) := IsLocalRing.IsHenselization.isLocalHom (L := kBsep)
   have : IsLocalHom (algebraMap A Bh) := RingHom.isLocalHom_comp _ _
   have : IsLocalHom (algebraMap A Bsh) := RingHom.isLocalHom_comp _ _
   have : IsLocalization.AtPrime A (maximalIdeal A) :=
@@ -438,15 +439,15 @@ theorem numberOfBranches_eq_of_isLocalization_smooth
     ⟨(maximalIdeal_comap (algebraMap A B)).symm⟩
   constructor
   · obtain ⟨algResA, hHA, hsepA, hresA⟩ :=
-      IsHenselization.exists_residueFieldAlgebra (R := A) (L := kAsep) (Rh := Ash)
+      IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := kAsep) (Rh := Ash)
     let := algResA
-    have : IsHenselization A (ResidueField Ash) Ash := hHA
+    have : IsLocalRing.IsHenselization A (ResidueField Ash) Ash := hHA
     have : IsSepClosure (ResidueField A) (ResidueField Ash) := hsepA inferInstance
     have : IsSepClosed (ResidueField Ash) := IsSepClosure.sep_closed (ResidueField A)
     obtain ⟨algResB, hHB, hsepB, hresB⟩ :=
-      IsHenselization.exists_residueFieldAlgebra (R := B) (L := kBsep) (Rh := Bsh)
+      IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := B) (L := kBsep) (Rh := Bsh)
     let := algResB
-    have : IsHenselization B (ResidueField Bsh) Bsh := hHB
+    have : IsLocalRing.IsHenselization B (ResidueField Bsh) Bsh := hHB
     have : IsSepClosure (ResidueField B) (ResidueField Bsh) := hsepB inferInstance
     have : IsSepClosed (ResidueField Bsh) := IsSepClosure.sep_closed (ResidueField B)
     let : Algebra (ResidueField A) (ResidueField Bsh) :=
@@ -487,9 +488,9 @@ theorem numberOfBranches_eq_of_isLocalization_smooth
     let := hTHlocal
     let := hHT
     let eA : ResidueField A ≃+* ResidueField Ah := RingEquiv.ofBijective _
-      (IsHenselization.residueField_map_bijective (R := A) (Rh := Ah))
+      (IsLocalRing.IsHenselization.residueField_map_bijective (R := A) (Rh := Ah))
     let eB : ResidueField B ≃+* ResidueField Bh := RingEquiv.ofBijective _
-      (IsHenselization.residueField_map_bijective (R := B) (Rh := Bh))
+      (IsLocalRing.IsHenselization.residueField_map_bijective (R := B) (Rh := Bh))
     have hpi' : (ResidueField.map (algebraMap Ah Bh)).IsPurelyInseparable := by
       apply isPurelyInseparable_of_commutative_square (ResidueField.map (algebraMap A B))
         (ResidueField.map (algebraMap Ah Bh)) eA eB _ hpi
@@ -508,3 +509,4 @@ theorem numberOfBranches_eq_of_isLocalization_smooth
 end SmoothInvariance
 
 end
+end Stacks

@@ -34,22 +34,24 @@ index type small for the site. The forms carrying the bound `#I < B.cutoff.ord.c
 * [Stacks Project, Tag 0CP9](https://stacks.math.columbia.edu/tag/0CP9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Helpers
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The projections of the chosen limiting cone of a Noetherian limit system are affine
 morphisms, the limit being an algebraic space (Stacks 07SF, part (1)); no bound on the index
 type is needed. -/
-lemma isAffineHom_limitCone_π_of_algebraicLimit {hZ : B.Contains (⊤_ Scheme.{u})}
+lemma isAffineHom_limitCone_π_of_algebraicLimit {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
     (D : NoetherianLimitSystem B S hS hZ I) (k : Iᵒᵖ) :
     IsAffineHom B S hS (D.limitCone.π.app k) :=
@@ -61,11 +63,11 @@ end Helpers
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ImageConeLimitOfAlgebraicLimit {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ImageConeLimitOfAlgebraicLimit
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -73,8 +75,8 @@ local instance (priority := high) hasPullback_presheaf_ImageConeLimitOfAlgebraic
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
     (G : GoodDiagram B S hS hZ D f) {U₀ : BigAffineFppf B S hS}
@@ -85,7 +87,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- The chart `B ×_{B_i} U₀ ⟶ B ×_{B_i} W` of the base change of the model to the limit
 space. -/
 noncomputable def chartLimitChart (L : AffineChartSystem.ChartLimit (modelChartSystem G a)) :
-    yoneda.obj L.cone.pt ⟶ pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
+    yoneda.obj L.cone.pt ⟶ Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
   pullback.lift (D.chartLimitToLimit G.index (a ≫ G.modelMap) L) (L.toBase ≫ a)
     ((D.isPullback_chartLimitToLimit G.index (a ≫ G.modelMap) L).w.trans
       (Category.assoc _ _ _).symm)
@@ -136,7 +138,7 @@ lemma isPullback_chartLimitChart_stage
 
 /-- A base-change stable property of the chosen chart of the model passes to the chart of the
 base change of the model to the limit space. -/
-lemma presheaf_chartLimitChart {P : MorphismProperty Scheme.{u}}
+lemma presheaf_chartLimitChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (L : AffineChartSystem.ChartLimit (modelChartSystem G a))
     (ha : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -152,7 +154,7 @@ scheme-theoretic image of the chart `X ×_{B ×_{B_i} W} (B ×_{B_i} U₀)` of `
 object of the site because `X ⟶ B ×_{B_i} W` is a closed immersion. -/
 lemma schemeTheoreticImage_chartLimitChart_eq_preimage_stageImage
     (hX : IsAlgebraicSpace B S hS X)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hqc : ∀ j : Over (op G.index), IsQuasiCompact B S hS (stageMap G j))
     (L : AffineChartSystem.ChartLimit (modelChartSystem G a)) (j : Over (op G.index)) :
@@ -183,7 +185,7 @@ lemma schemeTheoreticImage_chartLimitChart_eq_preimage_stageImage
 
 /-- The base change of the model to the limit space is an algebraic space. -/
 private lemma isAlgebraicSpace_pullback_limitCone_modelMap :
-    IsAlgebraicSpace B S hS (pullback (D.limitCone.π.app (op G.index)) G.modelMap) :=
+    IsAlgebraicSpace B S hS (Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap) :=
   isAlgebraicSpace_pullback B S hS _ _ D.limit_isAlgebraicSpace G.model_isAlgebraicSpace
     (D.system_isAlgebraicSpace G.index)
 
@@ -199,13 +201,13 @@ regular function on it is pulled back from one of those; there the ideal of `X` 
 lies in `X_{i'}`. -/
 theorem imageInter_le_range_induced_of_chartLimit
     (hX : IsAlgebraicSpace B S hS X)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hqc : ∀ j : Over (op G.index), IsQuasiCompact B S hS (stageMap G j))
     (L : AffineChartSystem.ChartLimit (modelChartSystem G a))
-    (hLaff : IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt))
+    (hLaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt))
     (hLΓ : ∀ s : Γ((BigFppfOver.toScheme B S hS).obj L.cone.pt, ⊤),
       ∃ (j : Over (op G.index)) (y : Γ((modelChartSystem G a).schemeDiagram.obj j, ⊤)),
         ((BigFppfOver.toScheme B S hS).map (L.cone.π.app j)).appTop y = s) :
@@ -215,17 +217,17 @@ theorem imageInter_le_range_induced_of_chartLimit
   have hmono : Mono G.induced := mono_of_isClosedImmersion B S hS _ G.isClosedImmersion
   have hRalg : IsAlgebraicSpace B S hS (Subfunctor.range G.induced).toFunctor :=
     isAlgebraicSpace_of_iso B S hS (asIso (Subfunctor.toRange G.induced)) hX
-  have hclE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hclE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (chartLimitChart G a L) :=
     presheaf_chartLimitChart G a L hetale
   intro T x hx
-  set t : yoneda.obj T.unop ⟶ pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
+  set t : yoneda.obj T.unop ⟶ Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
     yonedaEquiv.symm x with ht
   have hw : yoneda.map (hclE.rep.fst' t) ≫ chartLimitChart G a L =
       yoneda.map (hclE.rep.snd t) ≫ t := by
     rw [hclE.rep.map_fst' t]
     exact (hclE.rep.isPullback t).w
-  have hval : (pullback (D.limitCone.π.app (op G.index)) G.modelMap).map
+  have hval : (Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap).map
       (hclE.rep.snd t).op x =
       (chartLimitChart G a L).app (op (hclE.rep.pullback t)) (hclE.rep.fst' t) := by
     rw [← yonedaEquiv_yoneda_map_comp B S hS (chartLimitChart G a L) (hclE.rep.fst' t), hw,
@@ -246,7 +248,7 @@ theorem imageInter_le_range_induced_of_chartLimit
     rw [← Functor.map_comp, ← Functor.map_comp]
     refine ker_le_of_mem_schemeTheoreticImageSubfunctor B S hS _ _ ?_
     rw [schemeTheoreticImage_chartLimitChart_eq_preimage_stageImage G a hX hetale hqc L j]
-    have h1 : (pullback (D.system.map j.hom) G.modelMap).map (hclE.rep.snd t).op
+    have h1 : (Limits.pullback (D.system.map j.hom) G.modelMap).map (hclE.rep.snd t).op
         ((modelπ G j).app T x) ∈ (stageImage G j).obj (op (hclE.rep.pullback t)) :=
       (stageImage G j).map (hclE.rep.snd t).op (imageInter_le G j T hx)
     rw [← (modelπ G j).naturality_apply, hval] at h1
@@ -255,7 +257,7 @@ theorem imageInter_le_range_induced_of_chartLimit
         (modelπ G j).app (op (hclE.rep.pullback t))
           ((chartLimitChart G a L).app (op (hclE.rep.pullback t)) (hclE.rep.fst' t)) :=
       (congrArg
-        (fun k : yoneda.obj L.cone.pt ⟶ pullback (D.system.map j.hom) G.modelMap =>
+        (fun k : yoneda.obj L.cone.pt ⟶ Limits.pullback (D.system.map j.hom) G.modelMap =>
           k.app (op (hclE.rep.pullback t)) (hclE.rep.fst' t))
         (chartLimitChart_comp_modelπ G a L j)).symm
     change (stageChart G a j).app (op (hclE.rep.pullback t))
@@ -330,3 +332,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

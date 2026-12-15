@@ -46,9 +46,10 @@ localizing maps is invertible.
 * [Stacks Project, Lemma 15.57.3 (Tag 06Y6)](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 open scoped TensorProduct
 
@@ -220,3 +221,4 @@ end FlatDerivedTensor
 end Rig
 
 end
+end Stacks

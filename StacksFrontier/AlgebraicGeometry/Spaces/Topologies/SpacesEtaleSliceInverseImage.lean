@@ -58,15 +58,17 @@ postcomposition along that particular morphism matches no instance without it.
 * [Stacks Project, Tag 03G0](https://stacks.math.columbia.edu/tag/03G0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-- `Type (u + 1)` has the limits indexing the right Kan extension along
@@ -178,3 +180,4 @@ noncomputable def sheafOverEquivSmall_overMapPullback_iso {V U : SpacesEtale B S
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

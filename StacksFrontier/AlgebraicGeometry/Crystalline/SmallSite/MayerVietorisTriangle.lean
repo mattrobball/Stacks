@@ -95,6 +95,7 @@ mismatch of spellings blocks `CategoryTheory.Limits.biprod.lift_fst`.
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -104,7 +105,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
   Opposite
 
 universe w u
@@ -202,7 +203,7 @@ instance instAdditiveOpenCoverFunctorComplexX₃ (A : CrystallineThickening S)
 as a short complex of abelian groups. -/
 abbrev openCoverAppComplex (A : CrystallineThickening S) (V₁ V₂ : S.X.Opens)
     (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) : ShortComplex AddCommGrpCat.{u + 1} :=
-  NatTrans.appShortComplex (openCoverFunctorComplex A V₁ V₂).f
+  CategoryTheory.NatTrans.appShortComplex (openCoverFunctorComplex A V₁ V₂).f
     (openCoverFunctorComplex A V₁ V₂).g (openCoverFunctorComplex A V₁ V₂).zero F
 
 /-- **The value of the Mayer--Vietoris short complex of section functors at a sheaf `F` is the
@@ -219,7 +220,7 @@ def openCoverAppComplexIso (A : CrystallineThickening S) (V₁ V₂ : S.X.Opens)
     (by
       dsimp only [openCoverAppComplex, openCoverShortComplex, openCoverFunctorComplex,
         Stacks.EtaleCohomology.RelativeMayerVietoris.sectionShortComplex,
-        NatTrans.appShortComplex]
+        CategoryTheory.NatTrans.appShortComplex]
       apply biprod.hom_ext
       all_goals
         simp only [Iso.refl_hom, Category.id_comp, Category.assoc, biprodObjIso_hom]
@@ -229,7 +230,7 @@ def openCoverAppComplexIso (A : CrystallineThickening S) (V₁ V₂ : S.X.Opens)
     (by
       dsimp only [openCoverAppComplex, openCoverShortComplex, openCoverFunctorComplex,
         Stacks.EtaleCohomology.RelativeMayerVietoris.sectionShortComplex,
-        NatTrans.appShortComplex]
+        CategoryTheory.NatTrans.appShortComplex]
       rw [Iso.refl_hom, Category.comp_id, ← Iso.eq_inv_comp]
       apply biprod.hom_ext' <;>
         simp only [biprodObjIso_inv, biprod.inl_desc, biprod.inr_desc, biprod.inl_desc_assoc,
@@ -268,7 +269,7 @@ theorem longExact_openCoverFunctorComplex (A : CrystallineThickening S) {V₁ V�
             ((delta n).app F)
             ((NatTrans.rightDerived (openCoverFunctorComplex A V₁ V₂).f (n + 1)).app F)
             ((NatTrans.rightDerived (openCoverFunctorComplex A V₁ V₂).g (n + 1)).app F)).Exact :=
-  longExact_rightDerived_of_shortExact_on_injectives (openCoverFunctorComplex A V₁ V₂).f
+  CategoryTheory.longExact_rightDerived_of_shortExact_on_injectives (openCoverFunctorComplex A V₁ V₂).f
     (openCoverFunctorComplex A V₁ V₂).g (openCoverFunctorComplex A V₁ V₂).zero
     (shortExact_openCoverAppComplex A hV)
 
@@ -284,7 +285,7 @@ in the derived category of abelian groups.  That it is distinguished is
 def openCoverTriangle (A : CrystallineThickening S) {V₁ V₂ : S.X.Opens} (hV : V₁ ⊔ V₂ = ⊤)
     (K : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ)
     (hK : ∀ n, Injective (K.X n)) : Triangle (DerivedCategory AddCommGrpCat.{u + 1}) :=
-  triangleOfInjectiveCochainComplex (openCoverFunctorComplex A V₁ V₂).f
+  CategoryTheory.triangleOfInjectiveCochainComplex (openCoverFunctorComplex A V₁ V₂).f
     (openCoverFunctorComplex A V₁ V₂).g (openCoverFunctorComplex A V₁ V₂).zero
     (shortExact_openCoverAppComplex A hV) K hK
 
@@ -338,7 +339,7 @@ theorem openCoverTriangle_distinguished (A : CrystallineThickening S) {V₁ V₂
     (hV : V₁ ⊔ V₂ = ⊤) (K : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ)
     (hK : ∀ n, Injective (K.X n)) :
     openCoverTriangle A hV K hK ∈ distTriang (DerivedCategory AddCommGrpCat.{u + 1}) :=
-  triangleOfInjectiveCochainComplex_distinguished (openCoverFunctorComplex A V₁ V₂).f
+  CategoryTheory.triangleOfInjectiveCochainComplex_distinguished (openCoverFunctorComplex A V₁ V₂).f
     (openCoverFunctorComplex A V₁ V₂).g (openCoverFunctorComplex A V₁ V₂).zero
     (shortExact_openCoverAppComplex A hV) K hK
 
@@ -349,3 +350,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

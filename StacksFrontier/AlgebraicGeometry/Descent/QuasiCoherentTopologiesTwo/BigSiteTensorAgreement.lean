@@ -91,15 +91,17 @@ identify.
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
   (H I : S.Modules) [H.IsQuasicoherent] [I.IsQuasicoherent]
 
 /-- **Stacks 01CE (3)**, in the bifunctor spelling of Tag 01CA: the tensor product of two
@@ -145,8 +147,8 @@ private theorem isIso_comparisonUnit_app_of_iso_restrictTopology
     {Y : SheafOfModules.{u} (structureSheaf B S hS)} (e : X ≅ (restrictTopology B S hS τ).obj Y) :
     IsIso ((Stacks.SheafOfModules.comparisonAdjunction
       (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).unit.app X) :=
-  (Stacks.SheafOfModules.comparisonAdjunction
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).isIso_unit_app_of_iso_rightObj
+  (CategoryTheory.Adjunction.isIso_unit_app_of_iso_rightObj (Stacks.SheafOfModules.comparisonAdjunction
+      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)))
     (Stacks.SheafOfModules.comparisonPushforwardFullyFaithful
       (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)) e
 
@@ -205,10 +207,10 @@ So the generic tensor clause of a ringed site is not needed, and could not be us
 universe hypothesis `UnivLE.{max u v w, w}` reads `UnivLE.{u + 1, u}` on the big site of a
 scheme and is false. -/
 theorem isQuasicoherentOnSite_tensorAssociatedModule :
-    ((Functor.uncurry.obj
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor (FibredSite.baseStructureSheaf B S hS τ))).obj
       ((baseAssociatedModule B S hS τ).obj H,
-        (baseAssociatedModule B S hS τ).obj I)).IsQuasicoherentOnSite :=
+        (baseAssociatedModule B S hS τ).obj I))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (baseAssociatedModuleTensorSheafIso B S hS τ H I)
     (isQuasicoherentOnSite_baseAssociatedModule_of_isQuasicoherent B S hS τ
       ((Functor.uncurry.obj
@@ -231,9 +233,9 @@ the image of `CategoryTheory.Iso.prod` under the tensor product — the step tha
 arguments at once, which is what the tensor clause needs and the colimit clause of part (1) does
 not. -/
 theorem exists_iso_restrictTopology_tensorRestrictTopology
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     ∃ Y : SheafOfModules.{u} (structureSheaf B S hS),
-      ((restrictTopology B S hS τ).obj Y).IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((restrictTopology B S hS τ).obj Y)) ∧
       Nonempty ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor (FibredSite.baseStructureSheaf B S hS τ))).obj
           ((restrictTopology B S hS τ).obj F, (restrictTopology B S hS τ).obj G) ≅
@@ -261,7 +263,7 @@ pair of quasi-coherent modules on `(Sch/S)_fppf`.**  Same proof as
 the reading supplied by the previous result rather than written down: the right adjoint is fully
 faithful, so its unit is invertible exactly at the objects isomorphic to a reading. -/
 theorem isIso_comparisonUnit_tensorRestrictTopology_of_isQuasicoherentOnSite
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((Stacks.SheafOfModules.comparisonAdjunction
       (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).unit.app
         ((Functor.uncurry.obj
@@ -286,7 +288,7 @@ with its invertibility now known at every quasi-coherent pair. -/
 agree, for an arbitrary pair of quasi-coherent O-modules on (Sch/S)_fppf, at every one of the \
 five topologies"]
 def tensorAgreementQuasicoherentOnSite
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     (restrictTopology B S hS τ).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             (FibredSite.baseStructureSheaf B S hS .fppf))).obj (F, G)) ≅
@@ -309,11 +311,11 @@ By the reduction it is the reading of `(𝓗 ⊗_{𝒪_S} 𝓘)^a`, which is qua
 @[stacks 0GNE "part (2), quasi-coherence of the common value, for an arbitrary pair of \
 quasi-coherent O-modules on (Sch/S)_fppf, at every one of the five topologies"]
 theorem isQuasicoherentOnSite_tensorRestrictTopology
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
-    ((Functor.uncurry.obj
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor (FibredSite.baseStructureSheaf B S hS τ))).obj
       ((restrictTopology B S hS τ).obj F,
-        (restrictTopology B S hS τ).obj G)).IsQuasicoherentOnSite := by
+        (restrictTopology B S hS τ).obj G))) := by
   obtain ⟨Y, hY, ⟨e⟩⟩ := exists_iso_restrictTopology_tensorRestrictTopology B S hS τ F G hF hG
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm hY
 
@@ -322,3 +324,4 @@ end ArbitraryPair
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

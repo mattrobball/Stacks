@@ -63,8 +63,8 @@ scheme: it is by construction the normalization of the blowup of `X` at that poi
 instance isNormal_normalizedBlowUpScheme {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) :
-    IsNormal (normalizedBlowUpScheme X hX x hx) :=
-  Scheme.isNormal_normalizationScheme (AlgebraicGeometry.blowUp (pointIdeal x hx))
+    AlgebraicGeometry.IsNormal (normalizedBlowUpScheme X hX x hx) :=
+  AlgebraicGeometry.Scheme.isNormal_normalizationScheme (AlgebraicGeometry.blowUp (pointIdeal x hx))
     (finite_irreducibleComponents_blowUp_pointIdeal hX x hx)
 
 /-- A Nagata scheme is locally Noetherian. -/
@@ -78,7 +78,7 @@ private theorem isNagataScheme_blowUp_pointIdeal {X : Scheme.{u}} (x : X)
     (hx : IsClosed ({x} : Set X)) (hNagata : IsNagataScheme X) :
     IsNagataScheme (AlgebraicGeometry.blowUp (pointIdeal x hx)) := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
-  exact isNagataScheme_of_locallyOfFiniteType
+  exact AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType
     (AlgebraicGeometry.blowUpToBase (pointIdeal x hx)) hNagata
 
 /-- The normalization of the blowup of a Nagata scheme at a closed point is finite: the blowup is
@@ -86,9 +86,9 @@ Nagata, and the normalization of a Nagata scheme is finite. -/
 private theorem isFinite_normalization_blowUp_pointIdeal {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) (hNagata : IsNagataScheme X) :
-    IsFinite (Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
+    IsFinite (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
       (finite_irreducibleComponents_blowUp_pointIdeal hX x hx)) :=
-  Scheme.isFinite_normalization (isNagataScheme_blowUp_pointIdeal x hx hNagata)
+  AlgebraicGeometry.Scheme.isFinite_normalization (isNagataScheme_blowUp_pointIdeal x hx hNagata)
     (finite_irreducibleComponents_blowUp_pointIdeal hX x hx)
 
 /-- **Stacks Project, Tag 0BFT.** The normalized blowup of a Nagata scheme at a closed point is
@@ -100,8 +100,8 @@ theorem isNagataScheme_normalizedBlowUpScheme {X : Scheme.{u}}
     (x : X) (hx : IsClosed ({x} : Set X)) (hNagata : IsNagataScheme X) :
     IsNagataScheme (normalizedBlowUpScheme X hX x hx) :=
   have := isFinite_normalization_blowUp_pointIdeal hX x hx hNagata
-  isNagataScheme_of_locallyOfFiniteType
-    (Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
+  AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType
+    (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
       (finite_irreducibleComponents_blowUp_pointIdeal hX x hx))
     (isNagataScheme_blowUp_pointIdeal x hx hNagata)
 
@@ -116,7 +116,7 @@ theorem isProper_normalizedBlowUp {X : Scheme.{u}}
   have := isLocallyNoetherian_of_isNagataScheme hNagata
   have := isFinite_normalization_blowUp_pointIdeal hX x hx hNagata
   inferInstanceAs (IsProper
-    (Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
+    (AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp (pointIdeal x hx))
         (finite_irreducibleComponents_blowUp_pointIdeal hX x hx) ≫
       AlgebraicGeometry.blowUpToBase (pointIdeal x hx)))
 

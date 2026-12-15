@@ -51,7 +51,7 @@ of `𝒪_X(U)`, and surjectivity by gluing over basic opens.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)
 
 universe u

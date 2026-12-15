@@ -43,14 +43,16 @@ two are compared by an `Over.homMk (eqToHom _)` and the compatibility of the fam
 
 -- `Functor.Fiber` and its inclusion are Mathlib definitions that are not implicit-reducible;
 -- the composites below cross from a fibre into the total category through them.
+namespace Stacks
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category Opposite
+open CategoryTheory _root_.CategoryTheory Category Opposite
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 variable {r : 𝒳 ⥤ 𝒮} [r.IsFibered] {J : GrothendieckTopology 𝒮} {U : 𝒮}
@@ -62,7 +64,7 @@ variable {r : 𝒳 ⥤ 𝒮} [r.IsFibered] {J : GrothendieckTopology 𝒮} {U : 
 noncomputable def morSectionHom {x y : r.Fiber U} {g : Over U}
     (m : pullbackFiber r x g.hom ⟶ pullbackFiber r y g.hom) :
     (pullbackFiber r x g.hom).val ⟶ y.val :=
-  Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap y.property g.hom
+  Functor.Fiber.fiberInclusion.map m ≫ Functor.IsPreFibered.pullbackMap y.property g.hom
 
 /-- The morphism `CategoryTheory.Functor.morSectionHom m` lies over `g.hom`. -/
 instance isHomLift_morSectionHom {x y : r.Fiber U} {g : Over U}
@@ -76,15 +78,15 @@ instance isHomLift_morSectionHom {x y : r.Fiber U} {g : Over U}
 /-- Reading a section of `Mor(x, y)` in the total category loses no information. -/
 lemma morSectionHom_injective {x y : r.Fiber U} {g : Over U} :
     Function.Injective (morSectionHom (r := r) (x := x) (y := y) (g := g)) := fun m n h ↦
-  fiber_hom_ext_of_cartesian g.hom (IsPreFibered.pullbackMap y.property g.hom)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) m n h
+  fiber_hom_ext_of_cartesian g.hom (Functor.IsPreFibered.pullbackMap y.property g.hom)
+    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) m n h
 
 /-- Every morphism `g^* x ⟶ y` of `𝒳` lying over `g.hom` is a section of `Mor(x, y)` over `g`. -/
 lemma exists_morSectionHom_eq {x y : r.Fiber U} {g : Over U}
     (n : (pullbackFiber r x g.hom).val ⟶ y.val) [r.IsHomLift g.hom n] :
     ∃ m : pullbackFiber r x g.hom ⟶ pullbackFiber r y g.hom, morSectionHom m = n :=
-  ⟨⟨IsCartesian.map r g.hom (IsPreFibered.pullbackMap y.property g.hom) n, inferInstance⟩,
-    IsCartesian.fac r g.hom (IsPreFibered.pullbackMap y.property g.hom) n⟩
+  ⟨⟨Functor.IsCartesian.map r g.hom (Functor.IsPreFibered.pullbackMap y.property g.hom) n, inferInstance⟩,
+    Functor.IsCartesian.fac r g.hom (Functor.IsPreFibered.pullbackMap y.property g.hom) n⟩
 
 /-- The restriction maps of `Mor(x, y)` are, in the reading of
 `CategoryTheory.Functor.morSectionHom`, precomposition with
@@ -133,9 +135,9 @@ noncomputable abbrev testArrow {W : 𝒳} (Φ : W ⟶ (pullbackFiber r x g.hom).
 through the chosen cartesian lift of the base of `Φ` composed with `g.hom`. -/
 noncomputable def testFactor {W : 𝒳} (Φ : W ⟶ (pullbackFiber r x g.hom).val) :
     W ⟶ (pullbackFiber r x (testBase x Φ ≫ g.hom)).val :=
-  IsStronglyCartesian.map r (testBase x Φ ≫ g.hom)
-    (IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (id_comp _).symm
-    (Φ ≫ IsPreFibered.pullbackMap x.property g.hom)
+  Functor.IsStronglyCartesian.map r (testBase x Φ ≫ g.hom)
+    (Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (id_comp _).symm
+    (Φ ≫ Functor.IsPreFibered.pullbackMap x.property g.hom)
 
 /-- The factorisation `CategoryTheory.Functor.testFactor x Φ` lies over an identity. -/
 instance isHomLift_testFactor {W : 𝒳} (Φ : W ⟶ (pullbackFiber r x g.hom).val) :
@@ -148,11 +150,11 @@ lift of the base of `Φ` composed with `g.hom`, is `Φ` followed by the chosen c
 `g.hom` at `x`. -/
 @[reassoc]
 lemma testFactor_fac {W : 𝒳} (Φ : W ⟶ (pullbackFiber r x g.hom).val) :
-    testFactor x Φ ≫ IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) =
-      Φ ≫ IsPreFibered.pullbackMap x.property g.hom :=
-  IsStronglyCartesian.fac r (testBase x Φ ≫ g.hom)
-    (IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (id_comp _).symm
-    (Φ ≫ IsPreFibered.pullbackMap x.property g.hom)
+    testFactor x Φ ≫ Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) =
+      Φ ≫ Functor.IsPreFibered.pullbackMap x.property g.hom :=
+  Functor.IsStronglyCartesian.fac r (testBase x Φ ≫ g.hom)
+    (Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (id_comp _).symm
+    (Φ ≫ Functor.IsPreFibered.pullbackMap x.property g.hom)
 
 /-- A morphism of `𝒳` into `g^* x` factors through the chosen pullback of `x` along the member of
 the sieve it determines. -/
@@ -163,7 +165,7 @@ lemma eq_testFactor_comp {W : 𝒳} (Φ : W ⟶ (pullbackFiber r x g.hom).val) :
     have h₀ : r.IsHomLift (𝟙 (r.obj W) ≫ (testArrow x Φ).left)
         (testFactor x Φ ≫ pullbackFiberMap r x (testArrow x Φ)) := inferInstance
     rwa [id_comp] at h₀
-  refine IsStronglyCartesian.ext r g.hom (IsPreFibered.pullbackMap x.property g.hom)
+  refine Functor.IsStronglyCartesian.ext r g.hom (Functor.IsPreFibered.pullbackMap x.property g.hom)
     (testBase x Φ) ?_
   rw [assoc, pullbackFiberMap_fac]
   exact (testFactor_fac x Φ).symm
@@ -220,7 +222,7 @@ lemma testFactor_comp_pullbackFiberMap_testShift {Z : Over U} (k : Z ⟶ g) :
     rw [IsHomLift.fac' r (𝟙 (r.obj (pullbackFiber r x Z.hom).val) ≫ (testShift x k).left)
       (testFactor x (pullbackFiberMap r x k) ≫ pullbackFiberMap r x (testShift x k))]
     simp
-  refine IsStronglyCartesian.ext r Z.hom (IsPreFibered.pullbackMap x.property Z.hom) (𝟙 Z.left) ?_
+  refine Functor.IsStronglyCartesian.ext r Z.hom (Functor.IsPreFibered.pullbackMap x.property Z.hom) (𝟙 Z.left) ?_
   rw [assoc, pullbackFiberMap_fac, id_comp]
   exact (testFactor_fac x (pullbackFiberMap r x k)).trans (pullbackFiberMap_fac r x k)
 
@@ -253,20 +255,20 @@ lemma testFactor_comp_pullbackFiberMap_testPre {W W' : 𝒳} (Ψ : W' ⟶ W)
   have h2 : r.IsHomLift (r.map Ψ) (Ψ ≫ testFactor x Φ) := by
     have h₀ : r.IsHomLift (r.map Ψ ≫ 𝟙 (r.obj W)) (Ψ ≫ testFactor x Φ) := inferInstance
     rwa [comp_id] at h₀
-  refine IsStronglyCartesian.ext r (testBase x Φ ≫ g.hom)
-    (IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (r.map Ψ) ?_
+  refine Functor.IsStronglyCartesian.ext r (testBase x Φ ≫ g.hom)
+    (Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)) (r.map Ψ) ?_
   calc (testFactor x (Ψ ≫ Φ) ≫ pullbackFiberMap r x (testPre x Ψ Φ)) ≫
-        IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)
+        Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom)
       = testFactor x (Ψ ≫ Φ) ≫ pullbackFiberMap r x (testPre x Ψ Φ) ≫
-          IsPreFibered.pullbackMap x.property (Over.mk (testBase x Φ ≫ g.hom)).hom := assoc _ _ _
+          Functor.IsPreFibered.pullbackMap x.property (Over.mk (testBase x Φ ≫ g.hom)).hom := assoc _ _ _
     _ = testFactor x (Ψ ≫ Φ) ≫
-          IsPreFibered.pullbackMap x.property (Over.mk (testBase x (Ψ ≫ Φ) ≫ g.hom)).hom := by
+          Functor.IsPreFibered.pullbackMap x.property (Over.mk (testBase x (Ψ ≫ Φ) ≫ g.hom)).hom := by
         rw [pullbackFiberMap_fac]
-    _ = (Ψ ≫ Φ) ≫ IsPreFibered.pullbackMap x.property g.hom := testFactor_fac x (Ψ ≫ Φ)
-    _ = Ψ ≫ Φ ≫ IsPreFibered.pullbackMap x.property g.hom := assoc _ _ _
-    _ = Ψ ≫ testFactor x Φ ≫ IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) := by
+    _ = (Ψ ≫ Φ) ≫ Functor.IsPreFibered.pullbackMap x.property g.hom := testFactor_fac x (Ψ ≫ Φ)
+    _ = Ψ ≫ Φ ≫ Functor.IsPreFibered.pullbackMap x.property g.hom := assoc _ _ _
+    _ = Ψ ≫ testFactor x Φ ≫ Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) := by
         rw [testFactor_fac]
-    _ = (Ψ ≫ testFactor x Φ) ≫ IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) :=
+    _ = (Ψ ≫ testFactor x Φ) ≫ Functor.IsPreFibered.pullbackMap x.property (testBase x Φ ≫ g.hom) :=
         (assoc _ _ _).symm
 
 end TestMorphisms
@@ -276,7 +278,7 @@ end TestMorphisms
 /-- **The separatedness half of condition (2) of Stacks 026F**, from separatedness of the
 morphisms of the total category. -/
 theorem isSeparatedFor_morPresheaf
-    (hsep : ∀ {A B : 𝒳} {F G : A ⟶ B}, r.LocallyEqual J F G → F = G)
+    (hsep : ∀ {A B : 𝒳} {F G : A ⟶ B}, (LocallyEqual r J F G) → F = G)
     {x y : r.Fiber U} {g : Over U} {R : Sieve g.left} (hR : R ∈ J g.left) :
     Presieve.IsSeparatedFor (morPresheaf r x y)
       (((Sieve.overEquiv g).symm R : Sieve g) : Presieve g) := by
@@ -359,7 +361,7 @@ stackification construction**: if the locally equal morphisms of `𝒳` are equa
 into an object of `𝒳` given compatibly over a covering sieve of its base glue, then the morphism
 presheaves of `𝒳` are sheaves. -/
 theorem isMorSheaf_of_locallyEqual_of_amalgamation
-    (hsep : ∀ {A B : 𝒳} {F G : A ⟶ B}, r.LocallyEqual J F G → F = G)
+    (hsep : ∀ {A B : 𝒳} {F G : A ⟶ B}, (LocallyEqual r J F G) → F = G)
     (hglue : ∀ {A B : 𝒳} (u : r.obj A ⟶ r.obj B) {S : Sieve (r.obj A)}, S ∈ J (r.obj A) →
       ∀ (F : ∀ {W : 𝒳} (Φ : W ⟶ A), S.arrows (r.map Φ) → (W ⟶ B)),
         (∀ {W : 𝒳} (Φ : W ⟶ A) (hΦ : S.arrows (r.map Φ)), r.map (F Φ hΦ) = r.map Φ ≫ u) →
@@ -384,7 +386,7 @@ translation of `CategoryTheory.Functor.locallyEqual_stageTwoProj_iff` and
 `CategoryTheory.Functor.exists_amalgamation_stageTwoProj` into the language of presheaves on
 `𝒮/U`. -/
 theorem isMorSheaf_stageTwoProj (p : 𝒳 ⥤ 𝒮) [p.IsFibered] (J : GrothendieckTopology 𝒮) (U : 𝒮)
-    (x y : (p.stageTwoProj J).Fiber U) : IsMorSheaf (p.stageTwoProj J) J U x y :=
+    (x y : ((stageTwoProj p J)).Fiber U) : IsMorSheaf ((stageTwoProj p J)) J U x y :=
   isMorSheaf_of_locallyEqual_of_amalgamation
     (fun h ↦ (locallyEqual_stageTwoProj_iff _ _).mp h)
     (by
@@ -392,3 +394,4 @@ theorem isMorSheaf_stageTwoProj (p : 𝒳 ⥤ 𝒮) [p.IsFibered] (J : Grothendi
       exact exists_amalgamation_stageTwoProj u hS F hFbase hFcomp) U x y
 
 end CategoryTheory.Functor
+end Stacks

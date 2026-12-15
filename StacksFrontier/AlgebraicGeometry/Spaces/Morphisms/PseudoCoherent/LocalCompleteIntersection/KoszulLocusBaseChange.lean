@@ -70,19 +70,21 @@ The Koszul property of morphisms of schemes has to be étale local on the source
 * [Stacks Project, Tag 069P](https://stacks.math.columbia.edu/tag/069P)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The relative property on morphisms of presheaves induced by a property of morphisms of
 schemes stable under base change is again stable under base change. -/
-private theorem presheaf_inverseImage_isStableUnderBaseChange (P : MorphismProperty Scheme.{u})
+private theorem presheaf_inverseImage_isStableUnderBaseChange (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : P.IsStableUnderBaseChange) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange := by
   have _ : (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
@@ -91,7 +93,7 @@ private theorem presheaf_inverseImage_isStableUnderBaseChange (P : MorphismPrope
 
 /-- The relative property on morphisms of presheaves induced by a property of morphisms of
 schemes stable under composition is again stable under composition. -/
-private theorem presheaf_inverseImage_isStableUnderComposition (P : MorphismProperty Scheme.{u})
+private theorem presheaf_inverseImage_isStableUnderComposition (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : P.IsStableUnderComposition) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition := by
   have _ : (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
@@ -100,7 +102,7 @@ private theorem presheaf_inverseImage_isStableUnderComposition (P : MorphismProp
 
 /-- A morphism of schemes whose composite with a second morphism is locally of finite
 presentation is locally of finite type. -/
-private theorem locallyOfFiniteType_of_comp_eq_of_lfp {X Y Z : Scheme.{u}} (g : X ⟶ Y) (h : Y ⟶ Z)
+private theorem locallyOfFiniteType_of_comp_eq_of_lfp {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (h : Y ⟶ Z)
     {k : X ⟶ Z} (hk : g ≫ h = k)
     (hlfp : _root_.AlgebraicGeometry.LocallyOfFinitePresentation k) :
     _root_.AlgebraicGeometry.LocallyOfFiniteType g := by
@@ -120,9 +122,9 @@ This is the content of the second part of Tag 06CA; the passage from it to the e
 subspaces is `AlgebraicGeometry.Space.koszulOpenSubspace_eq_preimage_of_setOf_koszulAt_eq`. -/
 theorem setOf_koszulAt_pullbackMap
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y Z Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (hZ' : IsAlgebraicSpace B S hS Z')
@@ -130,32 +132,32 @@ theorem setOf_koszulAt_pullbackMap
     (hp : IsFlat B S hS p) (hplfp : IsLocallyOfFinitePresentation B S hS p)
     (hq : IsFlat B S hS q) (hqlfp : IsLocallyOfFinitePresentation B S hS q)
     (z : Z' ⟶ Z) :
-    {x' : points B S hS (pullback p z) |
+    {x' : points B S hS (Limits.pullback p z) |
         KoszulAt B S hS (pullback.map p z q z f (𝟙 _) (𝟙 _)
           (by simpa only [Category.comp_id] using hpq.symm) (by simp)) x'} =
-      pointsMap B S hS (pullback p z) (pullback.fst p z) ⁻¹'
+      pointsMap B S hS (Limits.pullback p z) (pullback.fst p z) ⁻¹'
         {x : points B S hS X | KoszulAt B S hS f x} := by
   classical
   set T := BigFppfOver.toScheme B S hS with hT
   set E := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf with hE
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf with hE
   set R := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T).presheaf with hR
+    (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf with hR
   have _ : E.IsStableUnderBaseChange := presheaf_inverseImage_isStableUnderBaseChange B S hS _
     _root_.AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ : R.IsStableUnderBaseChange :=
     presheaf_inverseImage_isStableUnderBaseChange B S hS _ inferInstance
   have _ : E.IsStableUnderComposition := presheaf_inverseImage_isStableUnderComposition B S hS _
-    _root_.AlgebraicGeometry.etale_isStableUnderComposition.{u}
+    AlgebraicGeometry.etale_isStableUnderComposition.{u}
   have _ : R.IsStableUnderComposition := presheaf_inverseImage_isStableUnderComposition B S hS _
-    _root_.AlgebraicGeometry.surjective_isStableUnderComposition.{u}
+    surjective_isStableUnderComposition.{u}
   -- The chart `W ⟶ Z` of the common target, and the two pullbacks over it.
   obtain ⟨W, w, hwR, hwE⟩ := hZ.exists_atlas
-  set XW := pullback p w with hXWdef
+  set XW := Limits.pullback p w with hXWdef
   set pX : XW ⟶ X := pullback.fst p w with hpXdef
   set pW : XW ⟶ yoneda.obj W := pullback.snd p w with hpWdef
   have sqXW : IsPullback pX pW p w := IsPullback.of_hasPullback p w
-  set YW := pullback q w with hYWdef
+  set YW := Limits.pullback q w with hYWdef
   set qY : YW ⟶ Y := pullback.fst q w with hqYdef
   set qW : YW ⟶ yoneda.obj W := pullback.snd q w with hqWdef
   have sqYW : IsPullback qY qW q w := IsPullback.of_hasPullback q w
@@ -180,11 +182,11 @@ theorem setOf_koszulAt_pullbackMap
   have hupW : u ≫ pW = yoneda.map (α ≫ β) := by
     rw [← hfWW, ← Category.assoc, hucomm, Category.assoc, ← hβ, ← Functor.map_comp]
   -- The primed charts, as fibre products in the site.
-  set U' := pullback (α ≫ β) γ with hU'def
+  set U' := Limits.pullback (α ≫ β) γ with hU'def
   set uU : U' ⟶ U := pullback.fst (α ≫ β) γ with huUdef
   set uW : U' ⟶ W' := pullback.snd (α ≫ β) γ with huWdef
   have sqUsite : IsPullback uU uW (α ≫ β) γ := IsPullback.of_hasPullback _ _
-  set V' := pullback β γ with hV'def
+  set V' := Limits.pullback β γ with hV'def
   set vV : V' ⟶ V := pullback.fst β γ with hvVdef
   set vW : V' ⟶ W' := pullback.snd β γ with hvWdef
   have sqVsite : IsPullback vV vW β γ := IsPullback.of_hasPullback _ _
@@ -195,11 +197,11 @@ theorem setOf_koszulAt_pullbackMap
   have sqUV : IsPullback uU α' α vV :=
     IsPullback.of_bot (by rw [hα'W]; exact sqUsite) hα'V.symm sqVsite
   -- The chart of `X'` and the chart of `Y'`.
-  set X2 := pullback pW (yoneda.map γ) with hX2def
+  set X2 := Limits.pullback pW (yoneda.map γ) with hX2def
   set ρX : X2 ⟶ XW := pullback.fst pW (yoneda.map γ) with hρXdef
   set σX : X2 ⟶ yoneda.obj W' := pullback.snd pW (yoneda.map γ) with hσXdef
   have sqX2 : IsPullback ρX σX pW (yoneda.map γ) := IsPullback.of_hasPullback _ _
-  set Y2 := pullback qW (yoneda.map γ) with hY2def
+  set Y2 := Limits.pullback qW (yoneda.map γ) with hY2def
   set ρY : Y2 ⟶ YW := pullback.fst qW (yoneda.map γ) with hρYdef
   set σY : Y2 ⟶ yoneda.obj W' := pullback.snd qW (yoneda.map γ) with hσYdef
   have sqY2 : IsPullback ρY σY qW (yoneda.map γ) := IsPullback.of_hasPullback _ _
@@ -219,11 +221,11 @@ theorem setOf_koszulAt_pullbackMap
   have hu2R : R u2 := MorphismProperty.IsStableUnderBaseChange.of_isPullback sqU2 huR
   have hv2E : E v2 := MorphismProperty.IsStableUnderBaseChange.of_isPullback sqV2 hvE
   -- The projections of the base changes onto `X'` and `Y'`.
-  set X' := pullback p z with hX'def
+  set X' := Limits.pullback p z with hX'def
   set pr : X' ⟶ X := pullback.fst p z with hprdef
   set pz : X' ⟶ Z' := pullback.snd p z with hpzdef
   have sqX' : IsPullback pr pz p z := IsPullback.of_hasPullback p z
-  set Y' := pullback q z with hY'def
+  set Y' := Limits.pullback q z with hY'def
   set prY : Y' ⟶ Y := pullback.fst q z with hprYdef
   set qz : Y' ⟶ Z' := pullback.snd q z with hqzdef
   have sqY' : IsPullback prY qz q z := IsPullback.of_hasPullback q z
@@ -367,7 +369,7 @@ theorem setOf_koszulAt_pullbackMap
   rw [koszulAt_iff_koszulAt_chart B S hS hsrc hX'alg hY'alg f' x' c' hlftα',
     koszulAt_iff_koszulAt_chart B S hS hsrc hX hY f _ c hlftα,
     show c'.h = α' from rfl, show c.h = α from rfl, hsrcpt]
-  exact _root_.AlgebraicGeometry.koszulAt_iff_of_isPullback (T.map α) (T.map (α ≫ β)) (T.map β)
+  exact koszulAt_iff_of_isPullback (T.map α) (T.map (α ≫ β)) (T.map β)
     hTαβ (T.map γ) (T.map α') sqUT sqVT (by rw [← T.map_comp, ← T.map_comp, hα'V])
     (by rw [← T.map_comp, hα'W]) _
 
@@ -386,15 +388,16 @@ theorem koszulOpenSubspace_pullbackMap
     (hp : IsFlat B S hS p) (hplfp : IsLocallyOfFinitePresentation B S hS p)
     (hq : IsFlat B S hS q) (hqlfp : IsLocallyOfFinitePresentation B S hS q)
     (z : Z' ⟶ Z) :
-    koszulOpenSubspace B S hS (pullback p z)
+    koszulOpenSubspace B S hS (Limits.pullback p z)
         (pullback.map p z q z f (𝟙 _) (𝟙 _)
           (by simpa only [Category.comp_id] using hpq.symm) (by simp)) =
       (koszulOpenSubspace B S hS X f).preimage (pullback.fst p z) :=
   koszulOpenSubspace_eq_preimage_of_setOf_koszulAt_eq B S hS f _ (pullback.fst p z)
     (setOf_koszulAt_pullbackMap B S hS
-      _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
+      isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
       hX hY hZ hZ' f p q hpq hp hplfp hq hqlfp z)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

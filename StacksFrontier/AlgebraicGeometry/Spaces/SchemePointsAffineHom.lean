@@ -79,15 +79,17 @@ along a point of an algebraic space is affine over that algebraic space and ther
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of the site from morphisms of their underlying schemes -/
 
@@ -132,13 +134,13 @@ theorem schemePointsUnit_app (Z : BigFppfOver B S hS) (T : (BigFppfOver B S hS)�
   exact Category.comp_id _
 
 /-- The morphism `schemePointsMap f` sends a point `v` of a scheme to its composite `v ≫ f`. -/
-theorem schemePointsMap_app {T T' : Scheme.{u}} (f : T ⟶ T') (U : (BigFppfOver B S hS)ᵒᵖ)
+theorem schemePointsMap_app {T T' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ T') (U : (BigFppfOver B S hS)ᵒᵖ)
     (v : (schemePoints B S hS T).obj U) :
     (schemePointsMap B S hS f).app U v = v ≫ f := rfl
 
 /-- The restriction of a point `v` of the functor of points of a scheme along a morphism `k` of
 the site is the composite of the underlying morphism of schemes of `k` with `v`. -/
-theorem schemePoints_map {T : Scheme.{u}} {U V : (BigFppfOver B S hS)ᵒᵖ} (k : U ⟶ V)
+theorem schemePoints_map {T : AlgebraicGeometry.Scheme.{u}} {U V : (BigFppfOver B S hS)ᵒᵖ} (k : U ⟶ V)
     (v : (schemePoints B S hS T).obj U) :
     (schemePoints B S hS T).map k v = (BigFppfOver.toScheme B S hS).map k.unop ≫ v := rfl
 
@@ -151,7 +153,7 @@ theorem yonedaEquiv_schemePointsUnit (Z : BigFppfOver B S hS) :
 
 /-- A point of the functor of points of a scheme is the comparison morphism followed by the
 morphism of schemes it corresponds to. -/
-theorem schemePointsUnit_comp_schemePointsMap (Z : BigFppfOver B S hS) {T : Scheme.{u}}
+theorem schemePointsUnit_comp_schemePointsMap (Z : BigFppfOver B S hS) {T : AlgebraicGeometry.Scheme.{u}}
     (g : yoneda.obj Z ⟶ schemePoints B S hS T) :
     schemePointsUnit B S hS Z ≫ schemePointsMap B S hS (yonedaEquiv g) = g := by
   apply yonedaEquiv.injective
@@ -246,12 +248,12 @@ end UnitPullback
 Yoneda embedding of schemes preserves limits, and restricting a presheaf along a functor is
 computed pointwise, so precomposition with the forgetful functor of the site preserves them
 too. -/
-theorem isPullback_schemePointsMap {P Q T T' : Scheme.{u}} {a : P ⟶ Q} {b : P ⟶ T} {f : Q ⟶ T'}
+theorem isPullback_schemePointsMap {P Q T T' : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ Q} {b : P ⟶ T} {f : Q ⟶ T'}
     {g : T ⟶ T'} (h : IsPullback a b f g) :
     IsPullback (schemePointsMap B S hS a) (schemePointsMap B S hS b)
       (schemePointsMap B S hS f) (schemePointsMap B S hS g) :=
   (h.map yoneda).map
-    ((Functor.whiskeringLeft (BigFppfOver B S hS)ᵒᵖ Scheme.{u}ᵒᵖ (Type u)).obj
+    ((Functor.whiskeringLeft (BigFppfOver B S hS)ᵒᵖ AlgebraicGeometry.Scheme.{u}ᵒᵖ (Type u)).obj
       (BigFppfOver.toScheme B S hS).op)
 
 /-! ### The relatively representable form of a property of the spectrum of a ring map -/
@@ -266,9 +268,9 @@ Affineness and local finite type are what keep the base change inside the site: 
 fibre product of `f` with a point of an object of the site, its projection to that object is
 affine hence quasi-compact and is locally of finite type, so Stacks 000R, clause (5) bounds its
 size by the size of the object. -/
-theorem presheaf_inverseImage_schemePointsMap (Q : MorphismProperty Scheme.{u})
-    [Q.IsStableUnderBaseChange] {T T' : Scheme.{u}} (f : T ⟶ T')
-    [AlgebraicGeometry.IsAffineHom f] [LocallyOfFiniteType f] (hf : Q f) :
+theorem presheaf_inverseImage_schemePointsMap (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [Q.IsStableUnderBaseChange] {T T' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ T')
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFiniteType f] (hf : Q f) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
       (schemePointsMap B S hS f) := by
   have _ := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS Q
@@ -276,7 +278,7 @@ theorem presheaf_inverseImage_schemePointsMap (Q : MorphismProperty Scheme.{u})
   set γ := yonedaEquiv g
   have hflip : IsPullback (pullback.snd γ f) (pullback.fst γ f) f γ :=
     (IsPullback.of_hasPullback γ f).flip
-  have hsize : B.Contains (pullback γ f) :=
+  have hsize : B.Contains (Limits.pullback γ f) :=
     (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
         (pullback.fst γ f)).trans_lt Z.left.property
   refine ⟨BigFppfOver.siteObjectOver B S hS Z hsize (pullback.fst γ f),
@@ -302,25 +304,25 @@ follow from affineness of a morphism of objects of the site; finite type is what
 of the base changes needs. -/
 theorem isAffineHom_schemePointsMap_Spec_map {R R' : CommRingCat.{u}} (φ : R ⟶ R')
     (hφ : RingHom.FiniteType φ.hom) :
-    IsAffineHom B S hS (schemePointsMap B S hS (Spec.map φ)) := by
-  have _ : LocallyOfFiniteType (Spec.map φ) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType.{u})).mpr hφ
+    IsAffineHom B S hS (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)) := by
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})).mpr hφ
   exact isAffineHom_of_presheaf
-    (presheaf_inverseImage_schemePointsMap B S hS _ (Spec.map φ) inferInstance)
+    (presheaf_inverseImage_schemePointsMap B S hS _ (AlgebraicGeometry.Spec.map φ) inferInstance)
 
 /-- **The spectrum of a ring map of finite presentation is locally of finite presentation, read
 on functors of points.** This is the chart condition of Stacks 03XP, part (1), obtained from the
 represented base changes through the implication of Stacks 03MJ. -/
 theorem isLocallyOfFinitePresentation_schemePointsMap_Spec_map {R R' : CommRingCat.{u}}
     (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom) :
-    IsLocallyOfFinitePresentation B S hS (schemePointsMap B S hS (Spec.map φ)) := by
-  have hlfp : LocallyOfFinitePresentation (Spec.map φ) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation.{u})).mpr hφ
+    IsLocallyOfFinitePresentation B S hS (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)) := by
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map φ) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})).mpr hφ
   refine presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _
     (fun i p hi hp => ?_) _
-    (presheaf_inverseImage_schemePointsMap B S hS _ (Spec.map φ) hlfp)
-  have _ : Etale i := hi
-  have _ : LocallyOfFinitePresentation p := hp
+    (presheaf_inverseImage_schemePointsMap B S hS _ (AlgebraicGeometry.Spec.map φ) hlfp)
+  have _ : AlgebraicGeometry.Etale i := hi
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation p := hp
   infer_instance
 
 /-- **The spectrum of a ring map of finite presentation is of finite presentation, read on
@@ -333,9 +335,9 @@ a scheme too large for the site has no chart in the site. It is dischargeable af
 along a point of an algebraic space. -/
 theorem isFinitePresentation_schemePointsMap_Spec_map {R R' : CommRingCat.{u}} (φ : R ⟶ R')
     (hφ : RingHom.FinitePresentation φ.hom)
-    (hsrc : IsAlgebraicSpace B S hS (schemePoints B S hS (Spec R')))
-    (htgt : IsAlgebraicSpace B S hS (schemePoints B S hS (Spec R))) :
-    IsFinitePresentation B S hS (schemePointsMap B S hS (Spec.map φ)) := by
+    (hsrc : IsAlgebraicSpace B S hS (schemePoints B S hS (AlgebraicGeometry.Spec R')))
+    (htgt : IsAlgebraicSpace B S hS (schemePoints B S hS (AlgebraicGeometry.Spec R))) :
+    IsFinitePresentation B S hS (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)) := by
   have haff := isAffineHom_schemePointsMap_Spec_map B S hS φ
     (RingHom.FiniteType.of_finitePresentation hφ)
   exact ⟨isLocallyOfFinitePresentation_schemePointsMap_Spec_map B S hS φ hφ,
@@ -347,3 +349,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

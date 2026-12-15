@@ -145,25 +145,25 @@ namespace AlgebraicGeometry.Scheme.Hom
 schemes over `π : X ⟶ S`: the transpose, under `f^* ⊣ f_*`, of the canonical map
 `f^*Ω^d_{X/S} ⟶ Ω^d_{Y/S}` of [Stacks, Tag 01UV]. On sections it carries a local `d`-form on `X`
 to its pullback to `Y`. -/
-def formsDirectImageComparison {X Y S : Scheme.{u}} (f : Y ⟶ X) (π : X ⟶ S) (d : ℤ) :
-    relativeDifferentialForms π d ⟶
-      (Scheme.Modules.pushforward f).obj (relativeDifferentialForms (f ≫ π) d) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (relativeDifferentialForms π d) ≫
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison {X Y S : Scheme.{u}} (f : Y ⟶ X) (π : X ⟶ S) (d : ℤ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d ⟶
+      (Scheme.Modules.pushforward f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ π) d) :=
+  (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) ≫
     (Scheme.Modules.pushforward f).map
-      (relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d)
 
 /-- **Along an isomorphism the comparison map on direct images of forms is an isomorphism.** An
 isomorphism of schemes is étale, so the canonical map `f^*Ω^d_{X/S} ⟶ Ω^d_{Y/S}` it is the
 transpose of is an isomorphism by [Stacks, Tag 0FLV]; and the unit of `f^* ⊣ f_*` is an
 isomorphism because `f^*` is then an equivalence of categories. -/
-theorem isIso_formsDirectImageComparison_of_isIso {X Y S : Scheme.{u}} (f : Y ⟶ X) [IsIso f]
-    (π : X ⟶ S) (d : ℤ) : IsIso (formsDirectImageComparison f π d) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso {X Y S : Scheme.{u}} (f : Y ⟶ X) [IsIso f]
+    (π : X ⟶ S) (d : ℤ) : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π d) := by
   have hunit : IsIso
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-        (relativeDifferentialForms π d)) := inferInstance
-  have hmap : IsIso (relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d) :=
-    isIso_relativeDifferentialFormsMap_of_etale f π (f ≫ π) (𝟙 S) (by simp) d
-  rw [formsDirectImageComparison]
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)) := inferInstance
+  have hmap : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale f π (f ≫ π) (𝟙 S) (by simp) d
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison]
   infer_instance
 
 end AlgebraicGeometry.Scheme.Hom
@@ -197,29 +197,29 @@ abbrev coordinateBlowupBundleToCentre :
 `Ω^a_{X/S} ⟶ b_*Ω^a_{L/S}` attached to the blowing-up morphism `b : L ⟶ X` of the standard
 coordinate blowup. -/
 abbrev coordinateBlowupFormsDirectImage (a : ℕ) :
-    Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ) ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ) ⟶
       (Scheme.Modules.pushforward (coordinateBlowupToAmbient R m n)).obj
-        (Scheme.Hom.relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
           (coordinateBlowupToAmbient R m n ≫ coordinateAmbientToBase R m n) (a : ℤ)) :=
-  Scheme.Hom.formsDirectImageComparison (coordinateBlowupToAmbient R m n)
+  AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateBlowupToAmbient R m n)
     (coordinateAmbientToBase R m n) (a : ℤ)
 
 /-- **The map of clause (2) of [Stacks, Tag 0FUR].** The canonical map
 `Ω^a_{Z/S} ⟶ p_*Ω^a_{P/S}` attached to the projection `p : P ⟶ Z` of the projective bundle of
 the standard coordinate blowup onto its centre. -/
 abbrev coordinateBundleFormsDirectImage (a : ℕ) :
-    Scheme.Hom.relativeDifferentialForms (coordinateBlowupCentreToBase R m) (a : ℤ) ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupCentreToBase R m) (a : ℤ) ⟶
       (Scheme.Modules.pushforward (coordinateBlowupBundleToCentre R m n)).obj
-        (Scheme.Hom.relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
           (coordinateBlowupBundleToCentre R m n ≫ coordinateBlowupCentreToBase R m) (a : ℤ)) :=
-  Scheme.Hom.formsDirectImageComparison (coordinateBlowupBundleToCentre R m n)
+  AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateBlowupBundleToCentre R m n)
     (coordinateBlowupCentreToBase R m) (a : ℤ)
 
 /-! ### The case `n = 1`: both `b` and `p` are isomorphisms -/
 
 section OneCoordinate
 
-open MvPolynomial Stacks.MoreMorphisms
+open _root_.MvPolynomial Stacks.MoreMorphisms
 
 /-- **`𝐏⁰` over the integers is a terminal scheme.** `Proj` of a graded polynomial ring in one
 variable is the spectrum of its ring of coefficients, and the spectrum of `ULift ℤ` is
@@ -252,7 +252,7 @@ case the source's own proof of clause (1) disposes of first. -/
 theorem isIso_coordinateBlowupFormsDirectImage_of_one (a : ℕ) :
     IsIso (coordinateBlowupFormsDirectImage R m 1 a) :=
   have := isIso_coordinateBlowupToAmbient_one R m
-  Scheme.Hom.isIso_formsDirectImageComparison_of_isIso _ _ _
+  AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso _ _ _
 
 /-- **[Stacks, Tag 0FUR], clause (2), in the case `n = 1`.** The canonical map
 `Ω^a_{Z/S} ⟶ p_*Ω^a_{P/S}` is an isomorphism in every degree `a ≥ 0`, because for `n = 1` the
@@ -264,7 +264,7 @@ general n are not proved"]
 theorem isIso_coordinateBundleFormsDirectImage_of_one (a : ℕ) :
     IsIso (coordinateBundleFormsDirectImage R m 1 a) :=
   have := isIso_coordinateBlowupBundleToCentre_of_one R m
-  Scheme.Hom.isIso_formsDirectImageComparison_of_isIso _ _ _
+  AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso _ _ _
 
 end OneCoordinate
 

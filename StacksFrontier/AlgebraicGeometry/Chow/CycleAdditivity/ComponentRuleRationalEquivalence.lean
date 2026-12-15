@@ -52,7 +52,7 @@ zero within `g^{-1} W` on every integral closed subscheme `W ⊆ X` of delta-dim
 for every `(k+1)`-cycle the two extended `k`-cycles on `Y` are rationally equivalent. -/
 theorem IntegralComponentRule.extendCycleGroup_rationallyEquivalent
     (R R' : IntegralComponentRule C p q g k)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       IsRationallyEquivalentToZeroWithin C q k
         (R.cycle W hW hDim - R'.cycle W hW hDim) (g.base ⁻¹' (W.support : Set X)))
@@ -91,7 +91,7 @@ theorem IntegralComponentRule.extendCycleGroup_rationallyEquivalent
 within `g^{-1} W` on every integral closed subscheme `W ⊆ X` of delta-dimension `k + 1` induce the
 same homomorphism `Z_{k+1}(X) → A_k(Y)`. -/
 theorem IntegralComponentRule.extendChow_congr (R R' : IntegralComponentRule C p q g k)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       IsRationallyEquivalentToZeroWithin C q k
         (R.cycle W hW hDim - R'.cycle W hW hDim) (g.base ⁻¹' (W.support : Set X)))

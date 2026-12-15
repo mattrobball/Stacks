@@ -335,7 +335,7 @@ public theorem secIso_atIndexL (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) (p 
 
 /-- the comparison on the top Čech term -/
 public def topTransfer (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) :
-    Cech.cechTerm f (M : Type u) (d + 1) →ₗ[R] Γ(prodTerm (specFun f) (tilde M) d, ⊤) :=
+    Root.Cech.cechTerm f (M : Type u) (d + 1) →ₗ[R] Γ(prodTerm (specFun f) (tilde M) d, ⊤) :=
   DirectSum.toModule R _ _ fun t =>
     (atIndexL f M d (topIndex d)).comp (awayLift f M t.val (interTop_le f t.val))
 
@@ -492,7 +492,7 @@ public theorem piL_topTransfer_lof_cechι (f : Fin (d + 1) → R) (M : ModuleCat
 /-- **The boundaries die.**  The composite of `topTransfer` with the projection to the cokernel
 kills the image of the last algebraic Čech differential. -/
 public theorem piL_topTransfer_cechD (f : Fin (d + 1) → R) (M : ModuleCat.{u} R)
-    (z : Cech.cechTerm f (M : Type u) d) :
+    (z : Root.Cech.cechTerm f (M : Type u) d) :
     piL f M (topTransfer f M (Cech.cechD f (M : Type u) d z)) = 0 := by
   classical
   have key : (piL f M).comp ((topTransfer f M).comp (Cech.cechD f (M : Type u) d)) = 0 := by
@@ -575,7 +575,7 @@ public theorem atIndexL_awayLift_univ (f : Fin (d + 1) → R) (M : ModuleCat.{u}
 
 /-- **The target comparison.** -/
 public def targetComparison (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) :
-    (Cech.cechTerm f (M : Type u) (d + 1) ⧸
+    (Root.Cech.cechTerm f (M : Type u) (d + 1) ⧸
         LinearMap.range (Cech.cechD f (M : Type u) d)) →ₗ[R]
       moduleSpecΓFunctor.obj (cokernel (lastDif (specFun f) (tilde M))) :=
   Submodule.liftQ _ ((piL f M).comp (topTransfer f M)) (by
@@ -601,7 +601,7 @@ hypothesis `τ` of `supportedFraction_eq_of_targetComparison`, and with it all o
 Tag 0G7R except the bijectivity of `τ`, which is
 `Stacks.Perfect.AffineFractionClass.bijective_targetComparison`. -/
 public theorem affineTargetComparison_exists (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) :
-    ∃ τ : (Cech.cechTerm f (M : Type u) (d + 1) ⧸
+    ∃ τ : (Root.Cech.cechTerm f (M : Type u) (d + 1) ⧸
              LinearMap.range (Cech.cechD f (M : Type u) d)) →ₗ[R]
            moduleSpecΓFunctor.obj (cokernel (lastDif (specFun f) (tilde M))),
       ∀ s : M, τ (Submodule.Quotient.mk (Cech.topFraction f (M : Type u) s)) =

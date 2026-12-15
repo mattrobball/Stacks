@@ -50,7 +50,7 @@ topology inherited from `C`. -/
 abbrev SimplicialModule (A : SimplicialObject (Sheaf J RingCat.{r})) :=
   ObjectProperty.FullSubcategory
     (fun M : PresheafOfModules.{w} (associatedRingPresheaf J A) ↦
-      Presheaf.IsSheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J)
+      Presheaf.IsSheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J))
         M.presheaf)
 
 end Stacks.SimplicialModules

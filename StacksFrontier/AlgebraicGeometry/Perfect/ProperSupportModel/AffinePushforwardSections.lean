@@ -109,9 +109,9 @@ def derivedGlobalSectionsOverBaseIsoPlus {Y : Scheme.{u}} (p : Y ⟶ Spec (.of A
       ((baseSections p).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor Y.Modules 0).obj F)) :=
   DerivedCategory.Plus.ι.mapIso
-      (((baseRestrict p).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.app _).symm) ≪≫
+      (((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (baseRestrict p)).app _).symm) ≪≫
     DerivedCategory.Plus.ι.mapIso
-      ((Functor.rightDerivedFunctorPlusCompIsoOfExact (evTop Y) (baseRestrict p)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (evTop Y) (baseRestrict p)
         (baseSections p) (Iso.refl _)).app _)
 
 /-- `RΓ(Y, -)` over the base applied to an isomorphism of `𝒪_Y`-modules: the image of the
@@ -143,7 +143,7 @@ instance : PreservesFiniteLimits (baseSections f) :=
 /-- **The direct image of an injective module has acyclic global sections over the base**
 ([Stacks, Tag 01EX] part (2), read over `A`). -/
 theorem rightAcyclic_baseSections_pushforward (I : Z.Modules) (hI : Injective I) :
-    (baseSections f).rightAcyclic ((Scheme.Modules.pushforward i).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (baseSections f) ((Scheme.Modules.pushforward i).obj I)) :=
   Stacks.LeraySections.rightAcyclic_of_exact_comp (evTop X) (baseRestrict f) (baseSections f)
     (Iso.refl _)
     (Stacks.Cohomology.AffineComparison.rightAcyclic_moduleGlobalSections_pushforward_obj i I hI)
@@ -159,9 +159,9 @@ def derivedGlobalSectionsOverBasePushforwardIso (H : Z.Modules) [H.IsQuasicohere
       derivedGlobalSectionsOverBase f ((Scheme.Modules.pushforward i).obj H) :=
   derivedGlobalSectionsOverBaseIsoPlus (i ≫ f) H ≪≫
     DerivedCategory.Plus.ι.mapIso
-      ((Functor.rightDerivedFunctorPlusNatIso (baseSectionsCompIso f i)).app _) ≪≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (baseSectionsCompIso f i)).app _) ≪≫
     DerivedCategory.Plus.ι.mapIso
-      ((Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (Scheme.Modules.pushforward i)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (Scheme.Modules.pushforward i)
         (baseSections f) (rightAcyclic_baseSections_pushforward f i)).app _) ≪≫
     DerivedCategory.Plus.ι.mapIso
       ((baseSections f).rightDerivedFunctorPlus.mapIso

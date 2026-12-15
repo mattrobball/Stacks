@@ -124,7 +124,7 @@ theorem bijective_pull_of_isOpenImmersion (hA1 : 𝔇.CoproductAxiom) {ι : Type
     (X : (SmoothProjectiveScheme k).FullSubcategory)
     (P : ι → (SmoothProjectiveScheme k).FullSubcategory) (p : ∀ i, P i ⟶ X)
     (hp : ∀ i, IsOpenImmersion ((toScheme k).map (p i)))
-    (hdisj : Pairwise (Disjoint on fun i => ((toScheme k).map (p i)).opensRange))
+    (hdisj : _root_.Pairwise (Disjoint on fun i => ((toScheme k).map (p i)).opensRange))
     (hcov : ⨆ i, ((toScheme k).map (p i)).opensRange = ⊤) :
     Function.Bijective fun a : 𝔇.H X => fun i => 𝔇.pull (p i) a := by
   revert X P p hp hdisj hcov
@@ -132,7 +132,7 @@ theorem bijective_pull_of_isOpenImmersion (hA1 : 𝔇.CoproductAxiom) {ι : Type
     (P := fun ι => ∀ (X : (SmoothProjectiveScheme k).FullSubcategory)
     (P : ι → (SmoothProjectiveScheme k).FullSubcategory) (p : ∀ i, P i ⟶ X)
     (_ : ∀ i, IsOpenImmersion ((toScheme k).map (p i)))
-    (_ : Pairwise (Disjoint on fun i => ((toScheme k).map (p i)).opensRange))
+    (_ : _root_.Pairwise (Disjoint on fun i => ((toScheme k).map (p i)).opensRange))
     (_ : ⨆ i, ((toScheme k).map (p i)).opensRange = ⊤),
     Function.Bijective fun a : 𝔇.H X => fun i => 𝔇.pull (p i) a) ?_ ?_ ?_ ι
   · -- reindexing along an equivalence
@@ -182,7 +182,7 @@ theorem bijective_pull_of_isOpenImmersion (hA1 : 𝔇.CoproductAxiom) {ι : Type
     have := hp
     have hqo : ∀ i, IsOpenImmersion (S.map (q i)) := fun i =>
       isOpenImmersion_of_comp_ι W _ (hqmap i)
-    have hdisj' : Pairwise (Disjoint on fun i => (S.map (q i)).opensRange) := fun i j hij =>
+    have hdisj' : _root_.Pairwise (Disjoint on fun i => (S.map (q i)).opensRange) := fun i j hij =>
       @disjoint_opensRange_of_comp_ι _ W _ _ (S.map (q i)) (S.map (q j)) _ _ (hqo i) (hqo j) _ _
         (hqmap i) (hqmap j) (hdisj (Option.some_injective _ |>.ne hij))
     have hcov' : ⨆ i, (S.map (q i)).opensRange = ⊤ :=
@@ -336,7 +336,7 @@ theorem κ_c₁_mem_evenPart (X : (SmoothProjectiveScheme k).FullSubcategory) (L
 
 /-- `c₁^H : Pic(X) → A^1(X)`, in coordinates. -/
 def c₁A (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    ((toScheme k).obj X).picardGroup →+ 𝔇.A X :=
+    (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ 𝔇.A X :=
   ((𝔇.κ X 1).toLinearMap.toAddMonoidHom.comp (𝔇.c₁ X)).codRestrict
     (evenPart (𝔇.grade X)).toSubring.toAddSubgroup fun L => 𝔇.κ_c₁_mem_evenPart X L
 

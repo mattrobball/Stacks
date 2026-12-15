@@ -39,7 +39,7 @@ introduces no new constant: `AlgebraicGeometry.RingedSite.Raised.homMap_quasiIso
 
 namespace AlgebraicGeometry.RingedSite.Raised
 
-export AlgebraicGeometry.RingedSite (quasiIso_of_sheafification_quasiIso homMap_quasiIso
+export _root_.Stacks.AlgebraicGeometry.RingedSite (quasiIso_of_sheafification_quasiIso homMap_quasiIso
   homMap_quasiIso_of_collapsed)
 
 end AlgebraicGeometry.RingedSite.Raised

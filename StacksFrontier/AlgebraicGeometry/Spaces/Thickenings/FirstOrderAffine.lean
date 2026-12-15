@@ -45,16 +45,18 @@ thickening of schemes, so `R'` is affine too (Stacks 06AD).  Write `B' = Γ(U')`
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of charts preserves binary products -/
 
@@ -105,9 +107,9 @@ abbrev thickeningTerminalChartIsTerminal : IsTerminal (thickeningTerminalChart B
 /-- The base change of a surjective chart of the ambient space maps onto the terminal chart of the
 closed member: its morphism of schemes to `T₀` is surjective. -/
 theorem surjective_thickeningTerminalChart_from (V : SmallEtale B S hS X.obj)
-    (hV : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom) :
-    Surjective ((BigFppfOver.toScheme B S hS).map ((thickeningTerminalChartIsTerminal B S hS hG
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ((thickeningTerminalChartIsTerminal B S hS hG
         e).from
       ((thickeningChartBaseChange B S hS hG).obj V)).hom.left) := by
   let W := (thickeningChartBaseChange B S hS hG).obj V
@@ -115,36 +117,36 @@ theorem surjective_thickeningTerminalChart_from (V : SmallEtale B S hS X.obj)
   have hm : yoneda.map m = W.obj.hom ≫ e.inv :=
     (Iso.eq_comp_inv e).2
       (CostructuredArrow.w ((thickeningTerminalChartIsTerminal B S hS hG e).from W).hom)
-  have hWs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hWs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf W.obj.hom :=
     (MorphismProperty.relative_isStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       ((isClosedImmersion_inclusion_of_isThickening B S hS hG).rep.isPullback V.obj.hom).flip hV
-  have hms : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hms : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m) := by
     rw [hm]
     have hSurj : MorphismProperty.ContainsIdentities
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have hSurjIso : MorphismProperty.RespectsIso
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have hSurj' : MorphismProperty.ContainsIdentities
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
     have hSurjIso' : MorphismProperty.RespectsIso
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-    exact MorphismProperty.comp_mem _ _ _ hWs (MorphismProperty.presheaf_of_isIso _ e.inv)
+    exact MorphismProperty.comp_mem _ _ _ hWs (CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.inv)
   exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ m).1 hms
 
 /-- The base change of a surjective chart of the ambient space covers the terminal chart of the
 closed member. -/
 theorem singleton_mem_topology_thickeningTerminalChart (V : SmallEtale B S hS X.obj)
-    (hV : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom) :
     Sieve.generate (Presieve.singleton ((thickeningTerminalChartIsTerminal B S hS hG e).from
       ((thickeningChartBaseChange B S hS hG).obj V))) ∈
@@ -152,7 +154,7 @@ theorem singleton_mem_topology_thickeningTerminalChart (V : SmallEtale B S hS X.
           (thickeningTerminalChart B S hS hG e) := by
   rw [← Presieve.ofArrows_pUnit.{0}]
   refine SmallEtale.ofArrows_mem_topology B S hS _ _ _ ?_
-  refine (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ⟨PUnit.unit, ?_⟩,
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ⟨PUnit.unit, ?_⟩,
     fun _ ↦ etale_toScheme_toOver_map B S hS _ _⟩
   exact (surjective_thickeningTerminalChart_from B S hS hG e V hV).surj x
 
@@ -162,7 +164,7 @@ chart of `X`.  A section over `G ×_X V` of a sheaf of types on the small étale
 has the same restrictions along the base changes of the two projections of `V ×_X V` is the
 restriction of exactly one section over the terminal chart `T₀`. -/
 theorem existsUnique_glue_thickeningTerminalChart (V : SmallEtale B S hS X.obj)
-    (hV : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom)
     {P : (SmallEtale B S hS (IsThickening.space B S hS hG).obj)ᵒᵖ ⥤ Type*}
     (hP : Presieve.IsSheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj) P)
@@ -198,7 +200,7 @@ variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsThickening 
 of a section over the terminal chart of the closed member exactly when its two restrictions to the
 base change of `V ×_X V` agree. -/
 theorem exists_map_thickeningTerminalChart_eq_iff (V : SmallEtale B S hS X.obj)
-    (hV : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom)
     {P : (SmallEtale B S hS (IsThickening.space B S hS hG).obj)ᵒᵖ ⥤ Type*}
     (hP : Presieve.IsSheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj) P)
@@ -224,7 +226,7 @@ theorem exists_map_thickeningTerminalChart_eq_iff (V : SmallEtale B S hS X.obj)
 /-- Restriction of sections of a sheaf from the terminal chart of the closed member to the base
 change of a surjective chart is injective. -/
 theorem injective_map_thickeningTerminalChart (V : SmallEtale B S hS X.obj)
-    (hV : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom)
     {P : (SmallEtale B S hS (IsThickening.space B S hS hG).obj)ᵒᵖ ⥤ Type*}
     (hP : Presieve.IsSheaf (SmallEtale.topology B S hS (IsThickening.space B S hS hG).obj) P) :
@@ -247,10 +249,10 @@ variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsThickening 
 /-- The base change of a chart of the ambient space of a thickening is affine when the chart is:
 it is a closed subscheme of it. -/
 theorem isAffine_thickeningChartBaseChange
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((thickeningChartBaseChange B S hS hG).obj V).obj.left) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       ((isClosedImmersion_inclusion_of_isThickening B S hS hG).rep.snd V.obj.hom)) :=
     (isClosedImmersion_inclusion_of_isThickening B S hS hG).property_snd V.obj.hom
@@ -746,7 +748,7 @@ terminal chart `T₀`. -/
 theorem mem_chartEqLocus_iff_exists_conormal {T₀ : BigFppfOver B S hS}
     (e : yoneda.obj T₀ ≅ G.toFunctor) (V : SmallEtale B S hS X.obj)
     (hVs : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
         V.obj.hom)
     (j : RingHom.ker (thickeningChartRestrict B S hS hG V).hom) :
     j.val ∈ chartEqLocus B S hS V ↔
@@ -777,10 +779,10 @@ The ideal is the direct image of the conormal module `𝒞` of `G`, which is qua
 `𝒞(U) = Γ(U) ⊗_{Γ(T₀)} 𝒞(T₀)`; and `𝒞(T₀)` is `ker κ`, by gluing along `U ⟶ T₀`. -/
 theorem isBaseChange_kerRestrict_of_isFirstOrderThickening
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsFirstOrderThickening B S hS X G)
-    {T₀ : BigFppfOver B S hS} (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    {T₀ : BigFppfOver B S hS} (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (e : yoneda.obj T₀ ≅ G.toFunctor) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
-    (hVs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hVs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom)
     (κ : chartEqLocus B S hS V →+* Γ((BigFppfOver.toScheme B S hS).obj T₀, ⊤))
     (hκ : ∀ x, ((BigFppfOver.toScheme B S hS).map ((thickeningTerminalChartIsTerminal B S hS hG.1
@@ -950,16 +952,16 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
   let sU := (BigFppfOver.toScheme B S hS).obj U.obj.left
   let sZ := (BigFppfOver.toScheme B S hS).obj RZ.obj.left
   let sT := (BigFppfOver.toScheme B S hS).obj T₀
-  have : IsAffine sV := hU₀
-  have : IsAffine sT := hT₀
-  have : IsAffine sU := isAffine_thickeningChartBaseChange B S hS hG.1 V hU₀
+  have : AlgebraicGeometry.IsAffine sV := hU₀
+  have : AlgebraicGeometry.IsAffine sT := hT₀
+  have : AlgebraicGeometry.IsAffine sU := isAffine_thickeningChartBaseChange B S hS hG.1 V hU₀
   have hsq := isPullback_thickeningChartBaseChange_prod B S hS hG.1 e V
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (thickeningTerminalChart B S hS hG.1 e).obj.left) := hT₀
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map gU.hom.left) :=
-    isAffineHom_of_isAffine _
-  have : IsAffine sZ := IsAffine.of_isPullback hsq
-  have : IsAffine sP := by
+    AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffine sZ := AlgebraicGeometry.IsAffine.of_isPullback hsq
+  have : AlgebraicGeometry.IsAffine sP := by
     have hci : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (rep.snd P.obj.hom)) :=
       (isClosedImmersion_inclusion_of_isThickening B S hS hG.1).property_snd P.obj.hom
@@ -983,11 +985,11 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
       ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans ((congrArg _
         (smallBaseChange_map_snd B S hS (IsThickening.inclusion B S hS hG.1) rep f)).trans
           ((BigFppfOver.toScheme B S hS).map_comp _ _))
-    have k := congrArg Scheme.Hom.appTop k2
-    rwa [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at k
+    have k := congrArg AlgebraicGeometry.Scheme.Hom.appTop k2
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at k
   have hτ : pB ≫ aZ = τ ≫ pC := hcomm t
   have hσ : pB ≫ bZ = σ ≫ pC := hcomm s
-  have hpoZ : IsPushout gA gA aZ bZ := isPushout_appTop_of_isPullback hsq
+  have hpoZ : IsPushout gA gA aZ bZ := AlgebraicGeometry.isPushout_appTop_of_isPullback hsq
   -- gluing of regular functions over the terminal chart
   have hglue : ∀ x : Γ(sU, ⊤), aZ x = bZ x → ∃! y : Γ(sT, ⊤), gA y = x := fun x hx ↦
     existsUnique_glue_thickeningTerminalChart B S hS hG.1 e V hu's
@@ -1034,13 +1036,13 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
   have : IsScalarTower A'' Γ(sV, ⊤) Γ(sU, ⊤) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower A'' Γ(sV, ⊤) Γ(sP, ⊤) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have hetA : Algebra.Etale Γ(sT, ⊤) Γ(sU, ⊤) := by
-    have : Etale ((BigFppfOver.toScheme B S hS).map gU.hom.left) :=
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map gU.hom.left) :=
       etale_toScheme_toOver_map B S hS _ gU
-    exact HasRingHomProperty.appTop (P := @Etale) _ this
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ this
   have hetτ : Algebra.FormallySmooth Γ(sV, ⊤) Γ(sP, ⊤) := by
-    have : Etale ((BigFppfOver.toScheme B S hS).map t.hom.left) :=
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t.hom.left) :=
       etale_toScheme_toOver_map B S hS _ t
-    have : Algebra.Etale Γ(sV, ⊤) Γ(sP, ⊤) := HasRingHomProperty.appTop (P := @Etale) _ this
+    have : Algebra.Etale Γ(sV, ⊤) Γ(sP, ⊤) := AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ this
     infer_instance
   let σ' : Γ(sV, ⊤) →ₐ[A''] Γ(sP, ⊤) :=
     { σ.hom with commutes' := fun x ↦ (x.property : τ x = σ x).symm }
@@ -1051,14 +1053,14 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
     exact h1.symm ▸ h2
   have hspec : Function.Surjective (PrimeSpectrum.comap (algebraMap Γ(sT, ⊤) Γ(sU, ⊤))) := by
     have := surjective_thickeningTerminalChart_from B S hS hG.1 e V hu's
-    have hnat := Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map gU.hom.left)
-    have : Surjective (sU.isoSpec.hom ≫ Spec.map gA) := by
-      change Surjective (sU.isoSpec.hom ≫ Spec.map
+    have hnat := AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map gU.hom.left)
+    have : AlgebraicGeometry.Surjective (sU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map gA) := by
+      change AlgebraicGeometry.Surjective (sU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map
         ((BigFppfOver.toScheme B S hS).map gU.hom.left).appTop)
       rw [hnat]
       infer_instance
-    have : Surjective (Spec.map gA) := Surjective.of_comp sU.isoSpec.hom _
-    exact (Spec.map gA).surjective
+    have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map gA) := AlgebraicGeometry.Surjective.of_comp sU.isoSpec.hom _
+    exact (AlgebraicGeometry.Spec.map gA).surjective
   have hbc : IsBaseChange Γ(sV, ⊤)
       (kerRestrict (A' := A'') (A := Γ(sT, ⊤)) (B' := Γ(sV, ⊤)) (B := Γ(sU, ⊤))) :=
     isBaseChange_kerRestrict_of_isFirstOrderThickening B S hS hG hT₀ e V hU₀ hu's κ hκ hS1
@@ -1069,7 +1071,7 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
     have hxI : x ∈ definingIdealAt B S hS X (firstOrderThickeningSubspace B S hS hG) (op P) := by
       rwa [← ker_thickeningStructureSharp_app B S hS hG P]
     obtain ⟨y, hy⟩ := (bijective_sectionsBaseChange_definingIdealSheaf B S hS X
-      (firstOrderThickeningSubspace B S hS hG) t hU₀ (inferInstanceAs (IsAffine sP))).2 ⟨x, hxI⟩
+      (firstOrderThickeningSubspace B S hS hG) t hU₀ (inferInstanceAs (AlgebraicGeometry.IsAffine sP))).2 ⟨x, hxI⟩
     have key : ∀ y, Subtype.val (sectionsBaseChange (definingIdealSheaf B S hS X
         (firstOrderThickeningSubspace B S hS hG)).toSheafOfModules t y) ∈
           (RingHom.ker (algebraMap Γ(sV, ⊤) Γ(sU, ⊤))).map (algebraMap Γ(sV, ⊤) Γ(sP, ⊤)) := by
@@ -1106,10 +1108,10 @@ theorem isAffineSpace_of_isFirstOrderThickening (hG : IsFirstOrderThickening B S
       change φ (1 ⊗ₜ b) = σ b
       rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
       rfl
-  have hEt : Etale (Spec.map (CommRingCat.ofHom A''.subtype)) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).2 hetB
-  have hSurj : Surjective (Spec.map (CommRingCat.ofHom A''.subtype)) := ⟨hspecB⟩
-  have : IsAffine sP := inferInstance
+  have hEt : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A''.subtype)) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2 hetB
+  have hSurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A''.subtype)) := ⟨hspecB⟩
+  have : AlgebraicGeometry.IsAffine sP := inferInstance
   exact isAffineSpace_of_isPushout_eqLocus B S hS X.property hU₀ this u' t.hom.left s.hom.left hpb
     hu's hu'e' hEt hSurj hpo
 
@@ -1118,3 +1120,4 @@ end FirstOrder
 end AlgebraicGeometry.Space
 
 end
+end Stacks

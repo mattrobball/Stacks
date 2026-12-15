@@ -389,7 +389,7 @@ def sectionsCoconeNat (P : RingIdeal.{u}) :
 /-- **The leg of the sections cocone at one generating index**, with its target written as
 `Stacks.RingIdealSite.sectionsNat` rather than as the value at `S` of a constant functor. -/
 def sectionsLegNat (P : RingIdeal.{u}) (S : GenSet P.ring P.ideal) :
-    Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
+    Root.Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
   (sectionsCoconeNat P).ι.app S
 
 /-- The degree-`n` component of `sectionsLegNat P S` is the colimit injection at `S`. -/

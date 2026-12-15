@@ -28,6 +28,7 @@ carries a private copy of this construction for its own use; this module is the 
 * [Stacks Project, Tag 0BYS](https://stacks.math.columbia.edu/tag/0BYS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
@@ -73,3 +74,4 @@ theorem isIso_internalHomStrength_of_source_dual {M N : C} [ExactPairing M N] {H
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

@@ -39,11 +39,13 @@ graded piece represents `H^{-p}(K^•)[p]`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A morphism out of a complex which is strictly bounded above by `n` factors through the
 canonical truncation `τ_{≤ n}` of its target. -/
@@ -133,7 +135,7 @@ def truncationFiltrationMap {C : Type*} [Category* C] [Abelian C]
 inclusion of truncations, computed inside `τ_{≤ -i}X^•`. -/
 def truncationGradedPieceIsoCokernel {C : Type*} [Category* C] [Abelian C]
     (X : CochainComplex C ℤ) (i : ℤ) :
-    (FilteredObject.gr i).obj (canonicalTruncationFiltration X) ≅
+    (CategoryTheory.FilteredObject.gr i).obj (canonicalTruncationFiltration X) ≅
       ((X.truncLE (-i)).shortComplexTruncLE (-(i + 1))).X₃ := by
   change cokernel (truncLEιOfLE X (show -(i + 1) ≤ -i by omega)) ≅
     cokernel ((X.truncLE (-i)).ιTruncLE (-(i + 1)))
@@ -165,7 +167,7 @@ def truncGETruncLEIsoSingle {C : Type*} [Category* C] [Abelian C]
 single complex on `H^{-i}(X^•)` placed in degree `-i`. -/
 def truncationGradedPieceToSingle {C : Type*} [Category* C] [Abelian C]
     (X : CochainComplex C ℤ) (i : ℤ) :
-    (FilteredObject.gr i).obj (canonicalTruncationFiltration X) ⟶
+    (CategoryTheory.FilteredObject.gr i).obj (canonicalTruncationFiltration X) ⟶
       (HomologicalComplex.single C (ComplexShape.up ℤ) (-i)).obj (X.homology (-i)) :=
   (truncationGradedPieceIsoCokernel X i).hom ≫
     (X.truncLE (-i)).shortComplexTruncLEX₃ToTruncGE (-(i + 1)) (-i) (by omega) ≫
@@ -201,7 +203,7 @@ lemma quasiIso_cokernelMap {C : Type*} [Category* C] [Abelian C]
 truncation filtration. -/
 lemma truncationGradedMap_quasiIso {C : Type*} [Category* C] [Abelian C]
     {X Y : CochainComplex C ℤ} (f : X ⟶ Y) [QuasiIso f] (i : ℤ) :
-    QuasiIso ((FilteredObject.gr i).map (truncationFiltrationMap f)) := by
+    QuasiIso ((CategoryTheory.FilteredObject.gr i).map (truncationFiltrationMap f)) := by
   have h : truncLEιOfLE X (show -(i + 1) ≤ -i by lia) ≫ CochainComplex.truncLEMap f (-i) =
       CochainComplex.truncLEMap f (-(i + 1)) ≫ truncLEιOfLE Y (show -(i + 1) ≤ -i by lia) := by
     have : Mono (Y.ιTruncLE (-i)) := by
@@ -219,7 +221,7 @@ lemma truncationGradedMap_quasiIso {C : Type*} [Category* C] [Abelian C]
 def canonicalGradedPieceIso {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
     (K : CochainComplex A ℤ) (p n : ℤ) (hn : n = -p) :
     DerivedCategory.Q.obj
-        ((FilteredObject.gr (C := CochainComplex A ℤ) p).obj
+        ((CategoryTheory.FilteredObject.gr (C := CochainComplex A ℤ) p).obj
           (canonicalTruncationFiltration K)) ≅
       ((DerivedCategory.singleFunctor A 0).obj
         ((DerivedCategory.homologyFunctor A n).obj (DerivedCategory.Q.obj K)))⟦p⟧ := by
@@ -230,7 +232,7 @@ def canonicalGradedPieceIso {A : Type u} [Category.{v} A] [Abelian A] [HasDerive
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   let eQ : DerivedCategory.Q.obj
-      ((FilteredObject.gr (C := CochainComplex A ℤ) p).obj
+      ((CategoryTheory.FilteredObject.gr (C := CochainComplex A ℤ) p).obj
         (canonicalTruncationFiltration K)) ≅
       DerivedCategory.Q.obj ((CochainComplex.singleFunctor A (-p)).obj (K.homology (-p))) := by
     simpa only [neg_neg, CochainComplex.singleFunctor, CochainComplex.singleFunctors] using
@@ -244,3 +246,4 @@ def canonicalGradedPieceIso {A : Type u} [Category.{v} A] [Abelian A] [HasDerive
     ((DerivedCategory.singleFunctors A).shiftIso p (-p) 0 (by omega)).symm.app _
 
 end CochainComplex
+end Stacks

@@ -176,7 +176,7 @@ instance isGE_derivedSectionsOverBase (f : V ⟶ Spec (.of A))
     (F : SheafOfModules.{u} V.ringCatSheaf) : (derivedSectionsOverBase A f F).IsGE 0 := by
   have h : ((sectionsOverBase.{u, u} A f).rightDerivedFunctorPlus.obj
       ((DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} V.ringCatSheaf) 0).obj F)).IsGE 0 :=
-    Functor.isGE_rightDerivedFunctorPlus_obj (F := sectionsOverBase.{u, u} A f) _ 0
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (F := sectionsOverBase.{u, u} A f) _ 0
   rw [← DerivedCategory.Plus.isGE_ι_obj_iff] at h
   exact h
 

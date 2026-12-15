@@ -42,15 +42,17 @@ Let `S` be a scheme, let `Y` be a quasi-compact and quasi-separated algebraic sp
 * [Stacks Project, Tag 086D](https://stacks.math.columbia.edu/tag/086D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A quasi-compact quasi-separated algebraic space dominates sections**: Stacks 0CPI for
 `W = Y`. Following the source, `X` is replaced by the scheme-theoretic image of the section, which
@@ -173,3 +175,4 @@ theorem exists_isAdmissibleBlowup_extending_section_of_isProper {X Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

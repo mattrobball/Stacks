@@ -93,7 +93,7 @@ universe u v w
 
 namespace Stacks.Cohomology.Torsors.Generators
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
 

@@ -22,15 +22,17 @@ inverse hom-set bijection of the adjunction `- ⊗^L Q ⊣ RSheafHom(Q, -)` is t
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
@@ -69,3 +71,4 @@ end
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

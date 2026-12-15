@@ -13,16 +13,18 @@ of the target; étale schemes lift across it, so every object of the spaces-éta
 lifted étale presentation, and base change is an equivalence of spaces-étale sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -40,7 +42,7 @@ theorem exists_chart_universalHomeomorphism_of_isIntegralHom_of_universallyInjec
     (Z : BigFppfOver B S hS) (ζ : yoneda.obj Z ⟶ Y.obj) :
     ∃ (J : BigFppfOver B S hS) (j : J ⟶ Z) (η : yoneda.obj J ⟶ X.obj),
       IsPullback (yoneda.map j) η ζ f.hom ∧
-        _root_.AlgebraicGeometry.UniversalHomeomorphism
+        AlgebraicGeometry.UniversalHomeomorphism
           ((BigFppfOver.toScheme B S hS).map j) := by
   have hrep : yoneda.relativelyRepresentable f.hom :=
     relativelyRepresentable_of_isIntegralHom B S hS f hint
@@ -56,29 +58,29 @@ underlying an object `U` of the category to the scheme underlying `W₀`. Then t
 `U` across `j` is itself an object of the category. -/
 private theorem exists_bigFppfOver_etale_pullback_iso_of_universalHomeomorphism
     {W₀ W : BigFppfOver B S hS} (j : W₀ ⟶ W)
-    (hjUH : _root_.AlgebraicGeometry.UniversalHomeomorphism
+    (hjUH : AlgebraicGeometry.UniversalHomeomorphism
       ((BigFppfOver.toScheme B S hS).map j))
     (U : BigFppfOver B S hS)
     (p : (BigFppfOver.toScheme B S hS).obj U ⟶ (BigFppfOver.toScheme B S hS).obj W₀)
     (hp : _root_.AlgebraicGeometry.Etale p) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ W)
       (_ : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
-      (e : pullback ((BigFppfOver.toScheme B S hS).map q)
+      (e : Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
           ((BigFppfOver.toScheme B S hS).map j) ≅ (BigFppfOver.toScheme B S hS).obj U),
       e.hom ≫ p = pullback.snd ((BigFppfOver.toScheme B S hS).map q)
         ((BigFppfOver.toScheme B S hS).map j) := by
-  let : _root_.AlgebraicGeometry.UniversalHomeomorphism
+  let : AlgebraicGeometry.UniversalHomeomorphism
     ((BigFppfOver.toScheme B S hS).map j) := hjUH
   obtain ⟨V₀, q₀, hq₀, e, he⟩ :=
     Stacks.Etale.exists_etale_pullback_iso_of_essSurjAffine
       Stacks.Etale.essSurjAffineEtalePullback
       ((BigFppfOver.toScheme B S hS).map j) ((BigFppfOver.toScheme B S hS).obj U) p hp
   have hV₀ : B.Contains V₀ := by
-    have h₁ : (pullback q₀ ((BigFppfOver.toScheme B S hS).map j) : Scheme.{u}) ≃ₜ V₀ :=
+    have h₁ : (Limits.pullback q₀ ((BigFppfOver.toScheme B S hS).map j) : AlgebraicGeometry.Scheme.{u}) ≃ₜ V₀ :=
       (Stacks.Etale.isHomeomorph_pullbackFst
         ((BigFppfOver.toScheme B S hS).map j) q₀).homeomorph _
-    have h₂ : (pullback q₀ ((BigFppfOver.toScheme B S hS).map j) : Scheme.{u}) ≃ₜ
-        (BigFppfOver.toScheme B S hS).obj U := Scheme.Hom.homeomorph e.hom
+    have h₂ : (Limits.pullback q₀ ((BigFppfOver.toScheme B S hS).map j) : AlgebraicGeometry.Scheme.{u}) ≃ₜ
+        (BigFppfOver.toScheme B S hS).obj U := AlgebraicGeometry.Scheme.Hom.homeomorph e.hom
     exact Stacks.Etale.contains_of_etale_of_isHomeomorph B q₀ hq₀ (h₁.symm.trans h₂)
       (Homeomorph.isHomeomorph _) U.left.property W.left.property
   obtain ⟨q, hqmap⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
@@ -94,7 +96,7 @@ over `Z`, and the lift is cartesian both over `j` inside the site and over `g` i
 private theorem exists_etaleLift_isPullback_of_chart_of_universalHomeomorphism
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {g : F ⟶ G} {Z J U : BigFppfOver B S hS}
     (j : J ⟶ Z)
-    (hjUH : _root_.AlgebraicGeometry.UniversalHomeomorphism
+    (hjUH : AlgebraicGeometry.UniversalHomeomorphism
       ((BigFppfOver.toScheme B S hS).map j))
     (η : yoneda.obj J ⟶ F) (ζ : yoneda.obj Z ⟶ G) (hζ : IsEtale B S hS ζ)
     (hchart : IsPullback (yoneda.map j) η ζ g)
@@ -137,7 +139,7 @@ theorem exists_liftedEtalePresentation_charts_of_isIntegralHom_of_universallyInj
         (c : yoneda.obj U ⟶ C.obj.left.obj) (a : U ⟶ V) (b : R ⟶ W) (s t : R ⟶ U),
       IsEtale B S hS v ∧ IsEtale B S hS w ∧ IsEtale B S hS c ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) c ∧
         IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom ∧
         IsPullback (yoneda.map t) (yoneda.map s) c c ∧
@@ -238,3 +240,4 @@ theorem isEquivalence_spacesBaseChange_of_isIntegralHom_of_universallyInjective 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

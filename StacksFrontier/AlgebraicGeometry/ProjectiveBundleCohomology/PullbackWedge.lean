@@ -33,8 +33,8 @@ products, and with the wedge maps `⋀ʳ K ⊗ F ⟶ ⋀ʳ⁺¹ F / ⋀ʳ⁺¹ K
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
-open SheafOfModules.GradedAlgebra
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 open scoped TensorProduct
 
 universe u
@@ -56,12 +56,12 @@ public theorem pullback_tensorSheaf_hom_ext
           (pullbackUnit f ((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
                   ⟨Y.presheaf, Y.IsSheaf⟩)).obj (A, B)) U
-            ((tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b))) =
+            ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b))) =
         θ₂.val.app ((opensMap f).op.obj U)
           (pullbackUnit f ((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
                   ⟨Y.presheaf, Y.IsSheaf⟩)).obj (A, B)) U
-            ((tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b)))) :
+            ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b)))) :
     θ₁ = θ₂ := by
   refine ((pullbackAdjunction f).homEquiv _ N).injective ?_
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Y.sheaf) (F := A) (G := B)
@@ -179,10 +179,10 @@ public theorem tensorPullbackIso_unit {M L : _root_.SheafOfModules.{u} (structur
     (a : (pullbackFunctor f).obj M ≅ N) (l : (pullbackFunctor f).obj L ≅ L')
     (U : (Opens Y.carrier)ᵒᵖ) (x : M.val.obj U) (y : L.val.obj U) :
     (tensorPullbackIso f a l).hom.val.app ((opensMap f).op.obj U)
-        (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) M L).app U (x ⊗ₜ y))) =
-      (tensorSheafUnit (Osharp := X.sheaf) N L').app ((opensMap f).op.obj U)
+        (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) M L).app U (x ⊗ₜ y))) =
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) N L').app ((opensMap f).op.obj U)
         (a.hom.val.app _ (pullbackUnit f M U x) ⊗ₜ l.hom.val.app _ (pullbackUnit f L U y)) := by
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
   refine Eq.trans (congrArg _ (Stacks.RingedSpace.comparison_pullbackUnit_tmul f M L U x y)) ?_
   exact Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
     (J := Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf)
@@ -200,11 +200,11 @@ public theorem pullback_tensorSheaf_hom_ext₂
             (A, B), C)) ⟶ N}
     (h : ∀ (U : (Opens Y.carrier)ᵒᵖ) (a : A.val.obj U) (b : B.val.obj U) (c : C.val.obj U),
       θ₁.val.app ((opensMap f).op.obj U)
-          (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) _ C).app U
-            ((tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c))) =
+          (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ C).app U
+            ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c))) =
         θ₂.val.app ((opensMap f).op.obj U)
-          (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) _ C).app U
-            ((tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c)))) :
+          (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ C).app U
+            ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c)))) :
     θ₁ = θ₂ := by
   refine ((pullbackAdjunction f).homEquiv _ N).injective ?_
   refine PresheafOfModules.tensorSheaf_hom_ext₂ (Osharp := Y.sheaf) (F := A) (G := B) (H := C)
@@ -232,10 +232,10 @@ public abbrev tensorAssoc (Z : RingedSpace.{u, u})
 public theorem tensorAssoc_unit (Z : RingedSpace.{u, u})
     (A B C : _root_.SheafOfModules.{u} (structureRingSheaf Z)) (U : (Opens Z.carrier)ᵒᵖ)
     (a : A.val.obj U) (b : B.val.obj U) (c : C.val.obj U) :
-    (tensorAssoc Z A B C).hom.val.app U ((tensorSheafUnit (Osharp := Z.sheaf) _ C).app U
-        ((tensorSheafUnit (Osharp := Z.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c)) =
-      (tensorSheafUnit (Osharp := Z.sheaf) A _).app U
-        (a ⊗ₜ (tensorSheafUnit (Osharp := Z.sheaf) B C).app U (b ⊗ₜ c)) :=
+    (tensorAssoc Z A B C).hom.val.app U ((PresheafOfModules.tensorSheafUnit (Osharp := Z.sheaf) _ C).app U
+        ((PresheafOfModules.tensorSheafUnit (Osharp := Z.sheaf) A B).app U (a ⊗ₜ b) ⊗ₜ c)) =
+      (PresheafOfModules.tensorSheafUnit (Osharp := Z.sheaf) A _).app U
+        (a ⊗ₜ (PresheafOfModules.tensorSheafUnit (Osharp := Z.sheaf) B C).app U (b ⊗ₜ c)) :=
   Stacks.SheafOfModules.tensorSheafAssociator_hom_val_app_tmul _ _ A B C U a b c
 
 /-- **`tensorPullbackIso` is compatible with the associators.** -/
@@ -251,12 +251,12 @@ public theorem tensorPullbackIso_assoc {A B C : _root_.SheafOfModules.{u} (struc
     ((pullbackUnit_naturality f _ U _).trans (congrArg (pullbackUnit f _ U)
       (tensorAssoc_unit Y A B C U x y z)))) ?_
   refine Eq.trans (tensorPullbackIso_unit f a (tensorPullbackIso f b c) U x _) ?_
-  refine Eq.trans (congrArg (fun w => (tensorSheafUnit (Osharp := X.sheaf) A' _).app _
+  refine Eq.trans (congrArg (fun w => (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) A' _).app _
     (a.hom.val.app _ (pullbackUnit f A U x) ⊗ₜ w)) (tensorPullbackIso_unit f b c U y z)) ?_
   refine Eq.trans (tensorAssoc_unit X A' B' C' _ _ _ _).symm ?_
   refine congrArg ((tensorAssoc X A' B' C').hom.val.app _) ?_
   refine Eq.trans ?_ (tensorPullbackIso_unit f (tensorPullbackIso f a b) c U _ z).symm
-  exact congrArg (fun w => (tensorSheafUnit (Osharp := X.sheaf) _ C').app _ (w ⊗ₜ c.hom.val.app _
+  exact congrArg (fun w => (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ C').app _ (w ⊗ₜ c.hom.val.app _
     (pullbackUnit f C U z))) (tensorPullbackIso_unit f a b U x y).symm
 
 /-- **The projection formula morphism on a pure tensor**: `s ⊗ t ↦ s ⊗ f^* t`. -/
@@ -265,18 +265,18 @@ public theorem projectionFormulaMap'_unit_tmul
     (H : _root_.SheafOfModules.{u} (structureRingSheaf Y)) (U : (Opens Y.carrier)ᵒᵖ)
     (s : ((pushforwardFunctor f).obj G).val.obj U) (t : H.val.obj U) :
     (Stacks.ProjectionFormula.projectionFormulaMap' f G H).val.app U
-        ((tensorSheafUnit (Osharp := Y.sheaf) _ H).app U (s ⊗ₜ t)) =
-      (tensorSheafUnit (Osharp := X.sheaf) G ((pullbackFunctor f).obj H)).app
+        ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ H).app U (s ⊗ₜ t)) =
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) G ((pullbackFunctor f).obj H)).app
         ((opensMap f).op.obj U) (s ⊗ₜ pullbackUnit f H U t) := by
   refine Eq.trans (SheafOfModules.GradedAlgebra.homEquiv_val_app f _ U _) ?_
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
   refine Eq.trans (congrArg _ (Stacks.RingedSpace.comparison_pullbackUnit_tmul f _ H U s t)) ?_
   refine Eq.trans (Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
     (J := Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf)
     (f := (pullbackAdjunction f).counit.app G) (g := 𝟙 _) (V := (opensMap f).op.obj U) _ _ _ _) ?_
   have htri := congrArg (fun φ => φ.val.app U s)
     ((pullbackAdjunction f).right_triangle_components G)
-  exact congrArg (fun z => (tensorSheafUnit (Osharp := X.sheaf) G ((pullbackFunctor f).obj H)).app _
+  exact congrArg (fun z => (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) G ((pullbackFunctor f).obj H)).app _
     (z ⊗ₜ pullbackUnit f H U t)) htri
 
 end TensorPullback
@@ -305,9 +305,9 @@ public theorem pullback_mulSheaf (i j : ℤ)
   refine pullback_tensorSheaf_hom_ext f fun U x y => ?_
   have hR := Stacks.RingedSpace.comparison_pullbackUnit_tmul f (A.piece i) (A.piece j) U x y
   have hM : (tensorMap (θ i) (θ j)).val.app ((opensMap f).op.obj U)
-        ((tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
+        ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
           (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U y)) =
-      (tensorSheafUnit (Osharp := X.sheaf) (B.piece i) (B.piece j)).app ((opensMap f).op.obj U)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (B.piece i) (B.piece j)).app ((opensMap f).op.obj U)
         ((θ i).val.app _ (pullbackUnit f _ U x) ⊗ₜ (θ j).val.app _ (pullbackUnit f _ U y)) :=
     Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
       (J := Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf)
@@ -329,9 +329,9 @@ section Exterior
 
 variable {K : _root_.SheafOfModules.{u} (structureRingSheaf Y)}
   {K' : _root_.SheafOfModules.{u} (structureRingSheaf X)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) K)
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K')
   (l : (pullbackFunctor f).obj K ≅ K')
 
@@ -394,13 +394,13 @@ open Stacks.SheafOfModules.TopWedge
 
 variable {K F : _root_.SheafOfModules.{u} (structureRingSheaf Y)}
   {K' F' : _root_.SheafOfModules.{u} (structureRingSheaf X)}
-  (AK : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (AK : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) K)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) F)
-  (AK' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AK' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K')
-  (AF' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AF' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) F')
   (ι : K ⟶ F) (ι' : K' ⟶ F') (l : (pullbackFunctor f).obj K ≅ K')
   (k : (pullbackFunctor f).obj F ≅ F')
@@ -474,15 +474,15 @@ public theorem extPullbackIso_wedgeHom (r s : ℕ) :
     (pullbackUnit f (AK.exteriorPower r) U x))
       (extPullbackIso_extHom f AK AF AK' AF' ι ι' l k hlk r)
   have hL : ((pullbackFunctor f).map (wedgeHom AK AF ι r s)).val.app ((opensMap f).op.obj U)
-      (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ y))) =
+      (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ y))) =
       pullbackUnit f (AF.exterior.piece ((r : ℤ) + (s : ℤ))) U
         ((AF.exterior.mul (r : ℤ) (s : ℤ)).app U (((extHom AK AF ι).app r).val.app U x) y) :=
     (pullbackUnit_naturality f (wedgeHom AK AF ι r s) U _).trans
       (congrArg (pullbackUnit f _ U) (wedgeHom_unit AK AF ι r s U x y))
   have hR : (Stacks.RingedSpace.comparison f (AK.exteriorPower r) (AF.exteriorPower s)).val.app
       ((opensMap f).op.obj U)
-      (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ y))) =
-      (tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
+      (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ y))) =
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
         (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U y) :=
     Stacks.RingedSpace.comparison_pullbackUnit_tmul f _ _ U x y
   have hM : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -490,10 +490,10 @@ public theorem extPullbackIso_wedgeHom (r s : ℕ) :
             (pullbackFunctor f).obj (AF.exteriorPower s)))
           (Y := (AK'.exteriorPower r, AF'.exteriorPower s))
           ((extPullbackIso f AK AK' l r).hom, (extPullbackIso f AF AF' k s).hom)).val.app
-        ((opensMap f).op.obj U) ((tensorSheafUnit (Osharp := X.sheaf) _ _).app
+        ((opensMap f).op.obj U) ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app
             ((opensMap f).op.obj U)
           (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U y)) =
-      (tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r)
           (AF'.exteriorPower s)).app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           (extPullbackIso f AF AF' k s).hom.val.app _ (pullbackUnit f _ U y)) :=
@@ -529,13 +529,13 @@ open Stacks.SheafOfModules.TopWedge Stacks.SheafOfModules.WedgeQuotient
 
 variable {K F L : _root_.SheafOfModules.{u} (structureRingSheaf Y)}
   {K' F' L' : _root_.SheafOfModules.{u} (structureRingSheaf X)}
-  (AK : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (AK : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) K)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) F)
-  (AK' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AK' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K')
-  (AF' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AF' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) F')
   (ι : K ⟶ F) (ι' : K' ⟶ F') (l : (pullbackFunctor f).obj K ≅ K')
   (k : (pullbackFunctor f).obj F ≅ F')
@@ -578,15 +578,15 @@ public theorem cokernelPullbackIso_wedgeQuotientMap (r : ℕ) :
       (AF.exteriorGenerator.val.app U v))))
     (cokernelPullbackIso_π f AK AF AK' AF' ι ι' l k hlk (r + 1))
   have hR : (Stacks.RingedSpace.comparison f (AK.exteriorPower r) F).val.app ((opensMap f).op.obj U)
-      (pullbackUnit f _ U ((tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ v))) =
-      (tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
+      (pullbackUnit f _ U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U (x ⊗ₜ v))) =
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
         (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U v) :=
     Stacks.RingedSpace.comparison_pullbackUnit_tmul f _ _ U x v
   have hM : (tensorMap (extPullbackIso f AK AK' l r).hom k.hom).val.app
-        ((opensMap f).op.obj U) ((tensorSheafUnit (Osharp := X.sheaf) _ _).app
+        ((opensMap f).op.obj U) ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app
             ((opensMap f).op.obj U)
           (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U v)) =
-      (tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) F').app ((opensMap f).op.obj U)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) F').app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           k.hom.val.app _ (pullbackUnit f _ U v)) :=
     Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
@@ -651,10 +651,10 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
   have hR' := Stacks.RingedSpace.comparison_pullbackUnit_tmul f (AK.exteriorPower r) L U x
     (t.val.app U v)
   have hM : (tensorMap (extPullbackIso f AK AK' l r).hom k.hom).val.app
-        ((opensMap f).op.obj U) ((tensorSheafUnit (Osharp := X.sheaf) _ _).app
+        ((opensMap f).op.obj U) ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app
             ((opensMap f).op.obj U)
           (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U v)) =
-      (tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) F').app ((opensMap f).op.obj U)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) F').app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           k.hom.val.app _ (pullbackUnit f _ U v)) :=
     Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
@@ -662,10 +662,10 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
       (f := (extPullbackIso f AK AK' l r).hom) (g := k.hom)
       (V := (opensMap f).op.obj U) _ _ _ _
   have hM' : (tensorMap (extPullbackIso f AK AK' l r).hom m.hom).val.app
-        ((opensMap f).op.obj U) ((tensorSheafUnit (Osharp := X.sheaf) _ _).app
+        ((opensMap f).op.obj U) ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app
             ((opensMap f).op.obj U)
           (pullbackUnit f _ U x ⊗ₜ pullbackUnit f _ U (t.val.app U v))) =
-      (tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           m.hom.val.app _ (pullbackUnit f _ U (t.val.app U v))) :=
     Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
@@ -673,9 +673,9 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
       (f := (extPullbackIso f AK AK' l r).hom) (g := m.hom)
       (V := (opensMap f).op.obj U) _ _ _ _
   have hT : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-      (AK.exteriorPower r)).map t).val.app U ((tensorSheafUnit (Osharp := Y.sheaf) _ _).app U
+      (AK.exteriorPower r)).map t).val.app U ((PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) _ _).app U
       (x ⊗ₜ v)) =
-      (tensorSheafUnit (Osharp := Y.sheaf) (AK.exteriorPower r) L).app U (x ⊗ₜ t.val.app U v) := by
+      (PresheafOfModules.tensorSheafUnit (Osharp := Y.sheaf) (AK.exteriorPower r) L).app U (x ⊗ₜ t.val.app U v) := by
     have mapUnit := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
       (J := Opens.grothendieckTopology Y.carrier) (Osharp := Y.sheaf)
       (f := 𝟙 (AK.exteriorPower r)) (g := t) (V := U) _ _ x v
@@ -687,10 +687,10 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
     exact mapUnit
   have hT' : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj
       (AK'.exteriorPower r)).map t').val.app ((opensMap f).op.obj U)
-      ((tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
+      ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           k.hom.val.app _ (pullbackUnit f _ U v))) =
-      (tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
+      (PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
         ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
           t'.val.app _ (k.hom.val.app _ (pullbackUnit f _ U v))) := by
     have mapUnit := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
@@ -709,7 +709,7 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
     (congrArg (m.hom.val.app _) (pullbackUnit_naturality f t U v)).symm.trans
       (congrArg (fun φ => φ.val.app ((opensMap f).op.obj U) (pullbackUnit f F U v)) hkm)
   have hW := congrArg (fun φ => φ.val.app ((opensMap f).op.obj U)
-      ((tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
+      ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) _ _).app ((opensMap f).op.obj U)
       ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ
         k.hom.val.app _ (pullbackUnit f _ U v))))
     (tensorLeftMap_comp_wedgeQuotient AK' AF' ι' t' hfg' hS' r)
@@ -728,7 +728,7 @@ public theorem cokernelPullbackIso_wedgeQuotient (r : ℕ) :
     ((tensorMap (extPullbackIso f AK AK' l r).hom m.hom).val.app _ z)) hR'.symm)
   refine Eq.trans ?_ (congrArg ((wedgeQuotient AK' AF' ι' t' hfg' hS' r).val.app _) hM'.symm)
   exact congrArg (fun z => (wedgeQuotient AK' AF' ι' t' hfg' hS' r).val.app _
-    ((tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
+    ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) (AK'.exteriorPower r) L').app ((opensMap f).op.obj U)
       ((extPullbackIso f AK AK' l r).hom.val.app _ (pullbackUnit f _ U x) ⊗ₜ z))) h2.symm
 
 end Quotient

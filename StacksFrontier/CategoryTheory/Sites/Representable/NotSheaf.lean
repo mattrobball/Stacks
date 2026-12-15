@@ -23,21 +23,23 @@ site, which shows that representable presheaves are not sheaves in every topolog
 
 @[expose] public section
 
+namespace Stacks
 open Opposite
 
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- If the empty sieve covers `U` and there is no morphism from `U` to `X`, the presheaf
 represented by `X` is not a sheaf. -/
-public theorem not_isSheaf_yoneda_obj_of_bot_mem {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) {U X : C} (hU : (⊥ : Sieve U) ∈ J U) (hUX : IsEmpty (U ⟶ X)) :
-    ¬ Presheaf.IsSheaf J (yoneda.obj X) := by
+public theorem not_isSheaf_yoneda_obj_of_bot_mem {C : Type u} [CategoryTheory.Category.{v} C]
+    (J : CategoryTheory.GrothendieckTopology C) {U X : C} (hU : (⊥ : CategoryTheory.Sieve U) ∈ J U) (hUX : IsEmpty (U ⟶ X)) :
+    ¬ CategoryTheory.Presheaf.IsSheaf J (CategoryTheory.yoneda.obj X) := by
   intro h
-  obtain ⟨t, -⟩ := ((isSheaf_iff_isSheaf_of_type J _).mp h) ⊥ hU
-    (fun _ f hf ↦ ((Sieve.bot_apply f).mp hf).elim)
-    (fun _ _ _ _ _ f _ hf ↦ ((Sieve.bot_apply f).mp hf).elim)
+  obtain ⟨t, -⟩ := ((CategoryTheory.isSheaf_iff_isSheaf_of_type J _).mp h) ⊥ hU
+    (fun _ f hf ↦ ((CategoryTheory.Sieve.bot_apply f).mp hf).elim)
+    (fun _ _ _ _ _ f _ hf ↦ ((CategoryTheory.Sieve.bot_apply f).mp hf).elim)
   exact hUX.false t
 
 /-- Representable presheaves are not sheaves in every topology on every site: there are a small
@@ -47,10 +49,11 @@ category on `ULift Bool` with the largest topology `⊤`, in which the empty sie
 `true` while there is no morphism `true ⟶ false`. -/
 @[stacks 03ND "the closing assertion: some representable presheaf on some site is not a sheaf"]
 public theorem exists_not_isSheaf_yoneda_obj :
-    ∃ (C : Type u) (_ : SmallCategory C) (J : GrothendieckTopology C) (X : C),
-      ¬ Presheaf.IsSheaf J (yoneda.obj X) :=
-  ⟨Discrete (ULift.{u} Bool), inferInstance, ⊤, ⟨⟨false⟩⟩,
+    ∃ (C : Type u) (_ : CategoryTheory.SmallCategory C) (J : CategoryTheory.GrothendieckTopology C) (X : C),
+      ¬ CategoryTheory.Presheaf.IsSheaf J (CategoryTheory.yoneda.obj X) :=
+  ⟨CategoryTheory.Discrete (ULift.{u} Bool), inferInstance, ⊤, ⟨⟨false⟩⟩,
     not_isSheaf_yoneda_obj_of_bot_mem (U := ⟨⟨true⟩⟩) ⊤ trivial
-      ⟨fun f ↦ Bool.noConfusion (congrArg ULift.down (Discrete.eq_of_hom f))⟩⟩
+      ⟨fun f ↦ Bool.noConfusion (congrArg ULift.down (CategoryTheory.Discrete.eq_of_hom f))⟩⟩
 
 end CategoryTheory
+end Stacks

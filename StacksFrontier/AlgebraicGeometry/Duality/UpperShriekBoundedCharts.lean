@@ -25,7 +25,7 @@ finite presentation replaced by perfectness.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -33,7 +33,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentTFAE Stacks.AlgebraicGeometry.CoherentOfFiniteType
 
 attribute [local instance 5000] HasDerivedCategory.standard
-attribute [local instance 10000] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 universe u w
 
@@ -43,7 +43,7 @@ open DerivedPushforward
 
 section Shriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^!𝒪_Y ∈ D^b_Coh(𝒪_X)` from an affine-chart description, for `f` perfect.** If around every
@@ -55,7 +55,7 @@ applies. The chart description is [Stacks, Tag 0BV2] for `𝒪_Y`,
 `Stacks.Duality.upperShriekStructureSheafCharts`, whose file imports this one; the unconditional
 statement, part (a) of [Stacks, Tag 0B6U], is
 `Stacks.Duality.derivedCategoryBBounded_upperShriek_derivedStructureSheaf`. -/
-theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts [Perfect f.left]
+theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts [AlgebraicGeometry.Perfect f.left]
     (hcharts : ∀ x : X.left, ∃ (U : X.left.Opens) (hU : IsAffineOpen U) (V : Y.left.Opens)
       (_hV : IsAffineOpen V) (hUV : U ≤ f.left ⁻¹ᵁ V), x ∈ U ∧
       ∃ p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom,
@@ -65,7 +65,7 @@ theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts [Per
             Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj
               (p.upperShriekFunctor.{u, u}.obj (structureModel (Y := Y) V)))) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules ↦ _root_.SheafOfModules.IsCoherent M)
+      (fun M : X.left.Modules ↦ Root.SheafOfModules.IsCoherent M)
       (((upperShriek f j).obj (derivedStructureSheaf Y.left)).obj) := by
   have hln : ∀ Z : AlgebraicGeometry.FTS S, IsLocallyNoetherian Z.left := fun Z ↦ by
     have : IsLocallyNoetherian ((Functor.fromPUnit S).obj Z.right) :=
@@ -88,7 +88,7 @@ theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts [Per
       IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     exact ⟨U, hU, hxU, _,
       Dualizing.upperShriekFunctor_derivedCategoryBBounded_of_perfect.{u, u} p
-        (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+        (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
         (derivedCategoryBBounded_structureModel (Y := Y) V),
       he⟩
   exact ⟨isBounded_of_tildeModels hmodels, isCoherent_homology_of_tildeModels hmodels⟩

@@ -47,45 +47,47 @@ only for that dimension step.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A geometrically normal proper curve over a field is geometrically regular: each base change
 to a field extension is normal, locally Noetherian and again of dimension one, hence regular. -/
 public theorem isGeometricallyRegular_of_isGeometricallyNormal_of_isCurve
-    (K : Type u) [Field K] {Y : Scheme.{u}} (sY : Y ⟶ Spec (.of K)) [IsCurve K sY] [IsProper sY]
+    (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}} (sY : Y ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sY] [AlgebraicGeometry.IsProper sY]
     (h : IsGeometricallyNormal sY) :
     IsGeometricallyRegular sY := by
   have hdim1 : topologicalKrullDim Y = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := K) (f := sY)
   have hnormal := ((geometricallyNormal_tfae K Y sY).out 1 2).mp h
   intro x L _ _ _ g x' _
-  have _ : IsNormal (pullback sY g) := hnormal L
-  have _ : IsLocallyNoetherian (pullback sY g) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd sY g)
-  have hd : topologicalKrullDim (pullback sY g : Scheme.{u}) = 1 := by
+  have _ : IsNormal (Limits.pullback sY g) := hnormal L
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback sY g) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd sY g)
+  have hd : topologicalKrullDim (Limits.pullback sY g : AlgebraicGeometry.Scheme.{u}) = 1 := by
     rw [topologicalKrullDim_baseChange K L (pullback.fst sY g) (pullback.snd sY g) sY
       (IsPullback.of_hasPullback _ _)]
     exact hdim1
-  exact (((isRegular_tfae (pullback sY g)).out 1 2 rfl rfl).mp
+  exact (((isRegular_tfae (Limits.pullback sY g)).out 1 2 rfl rfl).mp
     (isRegular_of_isNormal_of_topologicalKrullDim_le_one _ (le_of_eq hd))).2 x'
 
 /-- A geometrically normal proper curve over a field is smooth over that field: it is
 geometrically regular, and for a morphism locally of finite type over a field geometric
 regularity at a point is smoothness at that point. -/
 public theorem smooth_of_isGeometricallyNormal_of_isCurve
-    (K : Type u) [Field K] {Y : Scheme.{u}} (sY : Y ⟶ Spec (.of K)) [IsCurve K sY] [IsProper sY]
+    (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}} (sY : Y ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sY] [AlgebraicGeometry.IsProper sY]
     (h : IsGeometricallyNormal sY) :
-    Smooth sY := by
+    AlgebraicGeometry.Smooth sY := by
   have hgr := isGeometricallyRegular_of_isGeometricallyNormal_of_isCurve K sY h
-  have _ : LocallyOfFinitePresentation sY :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation sY :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
   intro x _
   exact InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap sY x
     ((isGeometricallyRegularAt_iff_smoothAt sY x).mp (hgr x))
@@ -93,3 +95,4 @@ public theorem smooth_of_isGeometricallyNormal_of_isCurve
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -54,11 +54,13 @@ part (2) under the stronger hypothesis, for Mathlib's `AlgebraicGeometry.Proj.ma
 * [Stacks Project, Tag 01WD](https://stacks.math.columbia.edu/tag/01WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomogeneousIdeal HomogeneousLocalization Graded CommRingCat
+open CategoryTheory Limits HomogeneousIdeal _root_.HomogeneousLocalization Graded CommRingCat
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 universe u
 
@@ -110,8 +112,8 @@ theorem away_map_surjective_of_surjective (f : 𝒜 →+*ᵍ ℬ) (hf : Function
 cospan `f`, `g`. This is `CategoryTheory.IsPullback.isoPullback` plus
 `CategoryTheory.MorphismProperty.cancel_left_of_respectsIso`, isolated as a lemma so that it is
 applied to a goal in which no coercion has to be unfolded. -/
-theorem _root_.AlgebraicGeometry.pullback_snd_of_isPullback
-    {P : MorphismProperty Scheme.{u}} [P.RespectsIso] {W X Y Z : Scheme.{u}} {fst : W ⟶ X}
+theorem _root_.Stacks.AlgebraicGeometry.pullback_snd_of_isPullback
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso] {W X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : W ⟶ X}
     {snd : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (hs : P snd) :
     P (pullback.snd f g) := by
   rw [← h.isoPullback_hom_snd] at hs
@@ -127,15 +129,16 @@ This supplies the side condition of `AlgebraicGeometry.Proj.map` itself, from su
 alone; `AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective` takes the side condition as
 a hypothesis, so it applies to any witness of it. -/
 theorem isClosedImmersion_map_of_surjective' (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) :
-    IsClosedImmersion (Proj.map f (irrelevant_le_map_of_surjective f hf)) := by
-  refine IsZariskiLocalAtTarget.of_openCover (P := @IsClosedImmersion)
-    (Proj.affineOpenCover 𝒜).openCover ?_
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Proj.map f (irrelevant_le_map_of_surjective f hf)) := by
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := @AlgebraicGeometry.IsClosedImmersion)
+    (AlgebraicGeometry.Proj.affineOpenCover 𝒜).openCover ?_
   rintro ⟨i, a⟩
   exact pullback_snd_of_isPullback
     (Proj.isPullback_awayι_map f (irrelevant_le_map_of_surjective f hf) i.property (a : A)
         a.property).flip
-    (IsClosedImmersion.spec_of_surjective _ (away_map_surjective_of_surjective f hf a.property))
+    (AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (away_map_surjective_of_surjective f hf a.property))
 
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

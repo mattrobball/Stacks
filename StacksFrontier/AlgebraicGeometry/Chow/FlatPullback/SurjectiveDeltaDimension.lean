@@ -82,9 +82,9 @@ theorem exists_toNat_residueTrdeg_eq_of_relativeDimension {X Y : Scheme.{u}} (f 
     change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField (f.base x)))
     infer_instance
   have hrelx := hrel (f.base x) ⟨f.asFiber x⟩
-  have hAt := @topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
+  have hAt := @AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
     (f.fiberToSpecResidueField (f.base x)) hq r hrelx.1 hrelx.2 (f.asFiber x)
-  have hfor := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
+  have hfor := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
   change topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) =
     ringKrullDim ((f.fiber (f.base x)).presheaf.stalk (f.asFiber x)) +
       (Cardinal.toENat (residueTrdeg f x) : WithBot ℕ∞) at hfor

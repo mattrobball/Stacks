@@ -41,7 +41,7 @@ theorem unramifiedAt_of_comp {X Y Y' : Scheme.{u}} (h : X ⟶ Y') (j : Y' ⟶ Y)
 /-- A map into a pullback is locally of finite type if its first component is. -/
 private theorem locallyOfFiniteType_lift_of_fst {X A B C : Scheme.{u}} (a : X ⟶ A) (b : X ⟶ B)
     {f : A ⟶ C} {g : B ⟶ C} (h : a ≫ f = b ≫ g) [LocallyOfFiniteType a] :
-    LocallyOfFiniteType (pullback.lift a b h : X ⟶ pullback f g) :=
+    LocallyOfFiniteType (pullback.lift a b h : X ⟶ Limits.pullback f g) :=
   have : LocallyOfFiniteType (pullback.lift a b h ≫ pullback.fst f g) := by
     rw [pullback.lift_fst]; infer_instance
   LocallyOfFiniteType.of_comp (g := pullback.fst f g) inferInstance
@@ -53,8 +53,8 @@ over `W` through `t`, surjects onto `Y`, and contains a point lying over `t(e)`.
 theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W) [Smooth s]
     [Smooth t]
     (hDM : ∀ e : E, UnramifiedAt (pullback.lift s t (terminal.hom_ext _ _) :
-      E ⟶ pullback (terminal.from W) (terminal.from W)) e) (e : E) :
-    ∃ (Y P : Scheme.{u}) (ι : Y ⟶ W) (p : P ⟶ pullback s ι),
+      E ⟶ Limits.pullback (terminal.from W) (terminal.from W)) e) (e : E) :
+    ∃ (Y P : Scheme.{u}) (ι : Y ⟶ W) (p : P ⟶ Limits.pullback s ι),
       Mono ι ∧ IsOpenImmersion p ∧ Etale (p ≫ pullback.fst s ι ≫ t) ∧
         Function.Surjective (p ≫ pullback.snd s ι).base ∧
         ∃ x : P, (p ≫ pullback.fst s ι ≫ t) x = t e := by
@@ -73,9 +73,9 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
   set K := AlgebraicClosure (W.residueField w)
   set φK : W.residueField w ⟶ CommRingCat.of K :=
     CommRingCat.ofHom (algebraMap (W.residueField w) K) with hφK
-  set gV : pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ Spec (.of K) :=
+  set gV : Limits.pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ Spec (.of K) :=
     pullback.snd _ _ with hgV
-  set pV : pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ E'.toScheme :=
+  set pV : Limits.pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ E'.toScheme :=
     pullback.fst _ _ ≫ t'.fiberι w with hpV
   set φV := pullback.fst (t'.fiberToSpecResidueField w) (Spec.map φK) ≫ t'.fiberι w ≫ s'
     with hφV
@@ -90,10 +90,10 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
       (IsPullback.of_hasPullback t' (W.fromSpecResidueField w))
   set aU := terminal.from U'.toScheme
   set aW := terminal.from W
-  set mZ : pullback aU (gK ≫ aW) ⟶ pullback aU aW :=
+  set mZ : Limits.pullback aU (gK ≫ aW) ⟶ Limits.pullback aU aW :=
     pullback.map aU (gK ≫ aW) aU aW (𝟙 _) gK (𝟙 _) (by simp) (by simp) with hmZ
-  set lE : E'.toScheme ⟶ pullback aU aW := pullback.lift s' t' (terminal.hom_ext _ _) with hlE
-  set fV : pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ pullback aU (gK ≫ aW) :=
+  set lE : E'.toScheme ⟶ Limits.pullback aU aW := pullback.lift s' t' (terminal.hom_ext _ _) with hlE
+  set fV : Limits.pullback (t'.fiberToSpecResidueField w) (Spec.map φK) ⟶ Limits.pullback aU (gK ≫ aW) :=
     pullback.lift φV gV (terminal.hom_ext _ _) with hfV
   have sqB : IsPullback mZ (pullback.snd aU (gK ≫ aW)) (pullback.snd aU aW) gK := by
     refine IsPullback.of_right (h₁₂ := pullback.fst aU aW) (v₁₃ := aU) (h₂₂ := aW) ?_
@@ -123,7 +123,7 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sqD inferInstance
   have hDM' : ∀ x : E'.toScheme, UnramifiedAt lE x := by
     intro x
-    set m : pullback aU aW ⟶ pullback aW aW :=
+    set m : Limits.pullback aU aW ⟶ Limits.pullback aW aW :=
       pullback.map aU aW aW aW U'.ι (𝟙 W) (𝟙 _) (terminal.hom_ext _ _) (terminal.hom_ext _ _)
     have hcomp : lE ≫ m = E'.ι ≫ pullback.lift s t (terminal.hom_ext _ _) := by
       have hmf : m ≫ pullback.fst aW aW = pullback.fst aU aW ≫ U'.ι := by simp [m]
@@ -135,7 +135,7 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
           morphismRestrict_ι]
       · rw [Category.assoc, Category.assoc, hms, hls, pullback.lift_snd, ht']
     have : LocallyOfFiniteType (pullback.lift s t (terminal.hom_ext _ _) :
-        E ⟶ pullback aW aW) := locallyOfFiniteType_lift_of_fst s t _
+        E ⟶ Limits.pullback aW aW) := locallyOfFiniteType_lift_of_fst s t _
     have : LocallyOfFiniteType (lE ≫ m) := by rw [hcomp]; infer_instance
     refine unramifiedAt_of_comp lE m x ?_
     rw [hcomp]
@@ -143,7 +143,7 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
   have hfVu : ∀ v, UnramifiedAt fV v := fun v => (unramifiedAt_isPullback_iff sqD v).2 (hDM' _)
   have hgen := fun v => maximalIdeal_le_span_closure_of_unramifiedAt_pullback aU (gK ≫ aW) gV φV
     (terminal.hom_ext _ _) v (hfVu v)
-  have : Nonempty ((pullback (t'.fiberToSpecResidueField w) (Spec.map φK) : Scheme.{u}) :
+  have : Nonempty ((Limits.pullback (t'.fiberToSpecResidueField w) (Spec.map φK) : Scheme.{u}) :
       Type u) := by
     obtain ⟨y, -, -⟩ := Scheme.Pullback.exists_preimage_pullback
       (f := t'.fiberToSpecResidueField w) (g := Spec.map φK)
@@ -159,7 +159,7 @@ theorem exists_etale_slice_of_unramified_pair {E W : Scheme.{u}} (s t : E ⟶ W)
   intro p hp het hx
   have hbig : IsPullback (pullback.fst s' Iι ≫ E'.ι) (pullback.snd s' Iι) s (Iι ≫ U'.ι) :=
     (IsPullback.of_hasPullback s' Iι).paste_horiz (isPullback_morphismRestrict s U').flip
-  set p₁ : P ⟶ pullback s (Iι ≫ U'.ι) := p ≫ hbig.isoPullback.hom with hp₁
+  set p₁ : P ⟶ Limits.pullback s (Iι ≫ U'.ι) := p ≫ hbig.isoPullback.hom with hp₁
   have : IsOpenImmersion p := hp
   have : IsOpenImmersion p₁ := by rw [hp₁]; infer_instance
   have hp₁fst : p₁ ≫ pullback.fst s (Iι ≫ U'.ι) = p ≫ pullback.fst s' Iι ≫ E'.ι := by

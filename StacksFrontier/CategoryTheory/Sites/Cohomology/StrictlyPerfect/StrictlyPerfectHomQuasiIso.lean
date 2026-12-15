@@ -87,9 +87,10 @@ inspects its terms; all of them are reached through `homDegreeIsLimit`,
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex ZeroObject
 
 universe u
 
@@ -389,3 +390,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

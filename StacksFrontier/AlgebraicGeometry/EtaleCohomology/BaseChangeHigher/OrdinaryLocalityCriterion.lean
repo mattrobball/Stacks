@@ -99,8 +99,8 @@ private lemma comp_four_proj {C : Type*} [Category* C] {A B D E Z : C}
 projection to the base, is the identity. -/
 private lemma composeAdj_unit_left_fst {X S : Scheme.{u}} (j : X ⟶ S) [Etale j]
     (V : X.Etale) :
-    ((smallEtaleComposeBaseChangeAdj j).unit.app V).left ≫
-      pullback.fst ((smallEtaleCompose j).obj V).hom j = 𝟙 V.left :=
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V).left ≫
+      pullback.fst ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V).hom j = 𝟙 V.left :=
   pullback.lift_fst _ _ _
 
 /-- Equal morphisms of the small étale site have equal underlying morphisms. -/
@@ -115,40 +115,40 @@ comparison `V ×_X Y ⟶ V ×_S T` of two cartesian squares for its component, w
 private lemma siteMate_isIso {Y T X S : Scheme.{u}}
     (e : Y ⟶ T) (h : Y ⟶ X) (g : T ⟶ S) (f : X ⟶ S) (w : e ≫ g = h ≫ f)
     (sq : IsPullback e h g f) [Etale e] [Etale f] (V : X.Etale) :
-    IsIso (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V) := by
+    IsIso (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V) := by
   have hw : pullback.fst V.hom h ≫ (V.hom ≫ f) = (pullback.snd V.hom h ≫ e) ≫ g := by
     simp only [Category.assoc, sq.w, ← pullback.condition_assoc]
-  have htl : (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-        (smallEtaleComposeBaseChangeAdj e)).symm
+  have htl : (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
         (siteSquare e h g f w).hom).app V).left =
       ((smallEtaleBaseChange h).map
-          ((smallEtaleComposeBaseChangeAdj f).unit.app V)).left ≫
-        ((siteSquare e h g f w).hom.app ((smallEtaleCompose f).obj V)).left ≫
-        pullback.fst (pullback.snd ((smallEtaleCompose f).obj V).hom g) e :=
-    (etaleOver_left_congr (mate_symm_app_eq (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom V)).trans
+          ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).unit.app V)).left ≫
+        ((siteSquare e h g f w).hom.app ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V)).left ≫
+        pullback.fst (pullback.snd ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V).hom g) e :=
+    (etaleOver_left_congr (mate_symm_app_eq (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom V)).trans
       (etaleOver_comp₃_left _ _ _)
-  have ht : (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-        (smallEtaleComposeBaseChangeAdj e)).symm
+  have ht : (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
         (siteSquare e h g f w).hom).app V).left =
       pullback.lift (pullback.fst V.hom h) (pullback.snd V.hom h ≫ e) hw := by
     refine pullback.hom_ext (Eq.trans ?_ (pullback.lift_fst _ _ _).symm)
       (Eq.trans ?_ (pullback.lift_snd _ _ _).symm)
-    · exact (congrArg (fun m => m ≫ pullback.fst ((smallEtaleCompose f).obj V).hom g) htl).trans
+    · exact (congrArg (fun m => m ≫ pullback.fst ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V).hom g) htl).trans
         (comp_four_proj _ _ _ _
-          (siteSquare_hom_fst e h g f w ((smallEtaleCompose f).obj V))
-          ((baseChange_map_projection h ((smallEtaleComposeBaseChangeAdj f).unit.app V)
+          (siteSquare_hom_fst e h g f w ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V))
+          ((baseChange_map_projection h ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).unit.app V)
             (composeAdj_unit_left_fst f V)).trans (Category.comp_id _)))
     · exact MorphismProperty.Over.w _
-  have h1 : IsIso (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e)).symm
+  have h1 : IsIso (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
       (siteSquare e h g f w).hom).app V).left := by
     rw [ht]
     exact isIso_pullbackLift_of_isPullback sq V.hom hw
   have h2 : IsIso ((Scheme.Etale.forget T ⋙ Over.forget T).map
-    (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e)).symm
+    (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
       (siteSquare e h g f w).hom).app V)) := h1
   exact isIso_of_reflects_iso _ (Scheme.Etale.forget T ⋙ Over.forget T)
 
@@ -164,11 +164,11 @@ private lemma restrictionBaseChange_isIso {Y T X S : Scheme.{u}}
   intro V
   have hiso := siteMate_isIso e h g f w sq V.unop
   have hmate : ((restrictionBaseChange.{u, v} e h g f w).app F).hom.app (op V.unop) =
-      F.obj.map (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-        (smallEtaleComposeBaseChangeAdj e)).symm
+      F.obj.map (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
         (siteSquare e h g f w).hom).app V.unop).op :=
-    mate_sheafPushforward_app _ _ _ _ (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom _
+    mate_sheafPushforward_app _ _ _ _ (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom _
       (rightSquare_app.{u, v} e h g f w) F V.unop
   change IsIso (((restrictionBaseChange.{u, v} e h g f w).app F).hom.app (op V.unop))
   rw [hmate]

@@ -26,15 +26,17 @@ here take the inclusion with an equation of spaces and a `HEq`, which are discha
 * [Stacks Project, Tag 0AF0](https://stacks.math.columbia.edu/tag/0AF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `eq_zero_of_forall_pow_smul_eq_zero_modulePushforward_openSubspace` for an inclusion known
 only up to the definitional identification with the inclusion of `W`. -/
@@ -43,7 +45,7 @@ theorem eq_zero_of_forall_pow_smul_eq_zero_modulePushforward_of_heq {X : Algebra
     (hU : U = ⟨W.toFunctor, hW.1⟩)
     (hj : HEq j (ObjectProperty.homMk W.ι : (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X))
     (H : Modules.{u, u} B S hS U.obj U.property)
-    (M : SmallEtale B S hS X.obj) (hM : IsAffine (chartScheme M))
+    (M : SmallEtale B S hS X.obj) (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property M)
     (hcov : ∀ x : chartScheme M, chartPointsMap M x ∈
       Set.range (pointsMap B S hS W.toFunctor W.ι) → ∃ i, x ∈ (chartScheme M).basicOpen (g i))
@@ -61,8 +63,8 @@ theorem cechGlueingElementary_modulePushforward_of_heq {X : AlgebraicSpaces B S 
     (hU : U = ⟨W.toFunctor, hW.1⟩)
     (hj : HEq j (ObjectProperty.homMk W.ι : (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X))
     (H : Modules.{u, u} B S hS U.obj U.property)
-    (hF : ((modulePushforward B S hS j).obj H).IsQuasicoherentOnSite)
-    (M : SmallEtale B S hS X.obj) (hM : IsAffine (chartScheme M))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj H)))
+    (M : SmallEtale B S hS X.obj) (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property M)
     (hcov : ∀ x : chartScheme M, chartPointsMap M x ∈
       Set.range (pointsMap B S hS W.toFunctor W.ι) → ∃ i, x ∈ (chartScheme M).basicOpen (g i)) :
@@ -75,3 +77,4 @@ theorem cechGlueingElementary_modulePushforward_of_heq {X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

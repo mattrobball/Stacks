@@ -32,20 +32,22 @@ Tag 03ZP, and when it is étale from an object of the site whose underlying sche
 * [Stacks Project, Tag 01KN](https://stacks.math.columbia.edu/tag/01KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A relatively representable morphism whose pullback to schemes lies in a class `P` of
 separated morphisms is separated. -/
-private theorem isSeparated_of_presheaf {P : MorphismProperty Scheme.{u}}
+private theorem isSeparated_of_presheaf {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P ≤ @_root_.AlgebraicGeometry.IsSeparated) (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hrep : yoneda.relativelyRepresentable f)
@@ -75,7 +77,7 @@ theorem isSeparated_of_isFinite (f : X ⟶ Y)
 underlying scheme is separated. -/
 theorem isSeparated_of_isEtale_of_isAffine
     (hX : IsAlgebraicSpace B S hS X) (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X) (hf : IsEtale B S hS f) : IsSeparated B S hS f :=
   isSeparated_of_isEtale_of_scheme_isSeparated B S hS X hX U
     (by let _ := hU; infer_instance) f hf
@@ -83,3 +85,4 @@ theorem isSeparated_of_isEtale_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

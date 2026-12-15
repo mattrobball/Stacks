@@ -28,9 +28,10 @@ exact sequence of `0 ⟶ 𝒪_X ⟶ ν_* 𝒪_{X^ν} ⟶ 𝒬 ⟶ 0` bounds the 
 * [Stacks Project, Tag 0E69](https://stacks.math.columbia.edu/tag/0E69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.NormalizationQuotient
 open Stacks.Curves
   (isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_of_isNode)
@@ -38,22 +39,23 @@ open Stacks.Curves
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 /-- **At a node, the stalk of `ν_* 𝒪_{X^ν} / 𝒪_X` is one-dimensional over `k`**, for `k`
 algebraically closed. Its length over `𝒪_{X,x}` is the delta invariant, which is one at a node
 ([Stacks, Tag 0C1R]), and the residue field at the closed point `x` is `k`. -/
-theorem finrank_normalizationQuotientStalk_eq_one_of_isNode [IsAlgClosed k] [IsReduced X]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1) (x : X)
+theorem finrank_normalizationQuotientStalk_eq_one_of_isNode [IsAlgClosed k] [AlgebraicGeometry.IsReduced X]
+    [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1) (x : X)
     (hnode : Stacks.Curves.IsNode k X x) :
-    Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (X ↘ Spec (.of k)).appTop ≫ X.presheaf.germ ⊤ x trivial).hom).obj
+    Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (X ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫ X.presheaf.germ ⊤ x trivial).hom).obj
         (normalizationQuotientStalk X
-          (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) x)) = 1 := by
-  set hX := finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))
+          (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k))) x)) = 1 := by
+  set hX := finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k))
   set A := X.presheaf.stalk x
-  set φ : k →+* A := ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
+  set φ : k →+* A := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫
     X.presheaf.germ ⊤ x trivial).hom
   set Q := normalizationQuotientStalk X hX x
   let : Algebra k A := φ.toAlgebra
@@ -72,8 +74,8 @@ theorem finrank_normalizationQuotientStalk_eq_one_of_isNode [IsAlgClosed k] [IsR
   -- the residue field at `x` is `k`
   have hκ : Module.length k (IsLocalRing.ResidueField A) = 1 := by
     let : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫ X.Γevaluation x).hom.toAlgebra
-    have h1 := finrank_residueField_of_isClosed (X ↘ Spec (.of k)) x hnode.isClosed
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫ X.Γevaluation x).hom.toAlgebra
+    have h1 := finrank_residueField_of_isClosed (X ↘ AlgebraicGeometry.Spec (.of k)) x hnode.isClosed
     have : Module.Finite k (X.residueField x) := Module.finite_of_finrank_eq_succ h1
     have e : X.residueField x ≃ₗ[k] IsLocalRing.ResidueField A :=
       { AddEquiv.refl _ with map_smul' := fun c y => rfl }
@@ -98,29 +100,29 @@ singular points are nodes, and `ν : X^ν ⟶ X` its normalization. The Euler ch
 `0 ⟶ 𝒪_X ⟶ ν_* 𝒪_{X^ν} ⟶ 𝒬 ⟶ 0`, with `H¹(X, 𝒬) = 0`, `H⁰(X, 𝒪_X) ⊆ H⁰(X^ν, 𝒪_{X^ν})` and
 `dim_k H⁰(X, 𝒬) = #Sing(X)` (one dimension per node), give the bound. -/
 theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
-    [IsCurve k (X ↘ Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
+    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hsing : ∀ x ∈ singularLocus X, Stacks.Curves.IsNode k X x) :
-    (genus (X ↘ Spec (.of k)) : ℤ) ≤
-      genus (normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) +
+    (genus (X ↘ AlgebraicGeometry.Spec (.of k)) : ℤ) ≤
+      genus (normalizationOverField k (X ↘ AlgebraicGeometry.Spec (.of k)) ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) +
         (singularLocus X).ncard := by
-  set f := X ↘ Spec (.of k)
+  set f := X ↘ AlgebraicGeometry.Spec (.of k)
   set hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
   have hdim1 : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) f
   have hdim : topologicalKrullDim X ≤ 1 := hdim1.le
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
-  have : IsLocallyNoetherian (normalizationSchemeOverField k f) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
+  have : AlgebraicGeometry.IsLocallyNoetherian (normalizationSchemeOverField k f) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
   have : (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
-  have : (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hS := shortExact_normalizationSequence k f
   have hQcoh := isCoherent_normalizationQuotient k f
   have hQsupp := topologicalKrullDim_supp_normalizationQuotient_le_zero k f
-  have hOX : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hOX : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  have hP : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (normalizationOverField k f)).obj
+  have hP : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (normalizationOverField k f)).obj
       (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite _ _
   -- the Euler characteristics
@@ -140,14 +142,14 @@ theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
     exact Module.finrank_zero_of_subsingleton
   -- `H⁰(X, 𝒪_X) ⊆ H⁰(X, ν_* 𝒪_{X^ν})`
   have h0 : Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) ≤
-      Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+      Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
         (normalizationOverField k f)).obj
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 0) := by
     obtain ⟨-, hinj, -⟩ := exists_cohomologyOverField_longExactSequence k f hS
     have := @finiteDimensional_cohomologyOverField_of_isProper k _ X f _ _ hP 0
     exact LinearMap.finrank_le_finrank_of_injective hinj
   -- the genus of the normalization
-  have h1P : Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have h1P : Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (normalizationOverField k f)).obj
       (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 1) =
       genus (normalizationOverField k f ≫ f) :=
@@ -158,18 +160,18 @@ theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
   have hQ0 : Module.finrank k (cohomologyOverField k f (normalizationQuotient X hX) 0) =
       (singularLocus X).ncard := by
     classical
-    let : Fintype ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)) :=
+    let : Fintype ↥(SheafOfModules.supp (normalizationQuotient X hX)) :=
       (finite_supp_of_supp_le_zero k f _ hQsupp).fintype
     rw [@finrank_cohomologyOverField_zero_eq_sum_finrank_stalk k _ X f _ _ hQcoh hQsupp]
     have hsupp := supp_normalizationQuotient k f
-    have hterm : ∀ x : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)),
-        Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+    have hterm : ∀ x : ↥(SheafOfModules.supp (normalizationQuotient X hX)),
+        Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
           f.appLE ⊤ ⊤ (by simp) ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
           (OXModule.stalk (normalizationQuotient X hX) x.val)) = 1 := fun x => by
-      have hφ : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
-          X.presheaf.germ ⊤ x.val trivial).hom = ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      have hφ : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
+          X.presheaf.germ ⊤ x.val trivial).hom = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
           X.presheaf.germ ⊤ x.val trivial).hom :=
-        congrArg (fun t => ((Scheme.ΓSpecIso (.of k)).inv ≫ t ≫
+        congrArg (fun t => ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ t ≫
           X.presheaf.germ ⊤ x.val trivial).hom) (appLE_top_top_eq_appTop f _)
       rw [congrArg (fun ψ : k →+* X.presheaf.stalk x.val => Module.finrank k
         ((ModuleCat.restrictScalars ψ).obj (OXModule.stalk (normalizationQuotient X hX) x.val))) hφ]
@@ -177,10 +179,10 @@ theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
       exact finrank_normalizationQuotientStalk_eq_one_of_isNode k X hdim1 x.val (hsing x.val hx)
     rw [Finset.sum_congr rfl fun x _ => hterm x, Finset.sum_const, smul_eq_mul, mul_one,
       Finset.card_univ, ← Set.toFinset_card, ← Set.ncard_eq_toFinset_card', hsupp]
-  have key : (Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have key : (Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
         (normalizationOverField k f)).obj
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 0) : ℤ) -
-      (Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+      (Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
         (normalizationOverField k f)).obj
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 1) : ℤ) =
       ((Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) : ℤ) -
@@ -196,3 +198,4 @@ theorem genus_le_genus_normalization_add_ncard_singularLocus [IsAlgClosed k]
 end AlgebraicGeometry
 
 end
+end Stacks

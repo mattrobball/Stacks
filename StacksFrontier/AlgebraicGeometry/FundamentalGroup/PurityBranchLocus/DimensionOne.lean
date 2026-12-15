@@ -173,8 +173,8 @@ namespace AlgebraicGeometry
 This restates a lemma which is private in
 `StacksFrontier/AlgebraicGeometry/FundamentalGroup/PurityBranchLocus/UnramifiedCodimensionOne.lean`
 and cannot be imported. -/
-theorem gUnramifiedAt_of_unramifiedAt_of_isLocallyNoetherian {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] (x : X) (h : UnramifiedAt f x) : GUnramifiedAt f x := by
+theorem _root_.Stacks.AlgebraicGeometry.gUnramifiedAt_of_unramifiedAt_of_isLocallyNoetherian {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [IsLocallyNoetherian Y] (x : X) (h : Stacks.AlgebraicGeometry.UnramifiedAt f x) : Stacks.AlgebraicGeometry.GUnramifiedAt f x := by
   obtain ⟨V, hV, hxV, U, hU, hVU, halg⟩ := h
   let _ : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
   have _ : IsNoetherianRing Γ(Y, U) :=
@@ -198,19 +198,19 @@ source's induction on the dimension; hypotheses (1), (2), (3) and (5) are the ta
 hypothesis (4) is the tag's with `1 ≤ d` restricted to `d = 1`. The range `1 ≤ d ≤ 2` is
 `etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two` in
 `PurityBranchLocus.DimensionAtMostTwo`.", ega "IV 21.12.14" "(v)", sga "1 X 3.1" "partial"]
-theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_eq_one
+theorem _root_.Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_eq_one
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : IsNormalRing (X.presheaf.stalk x))
+    (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (hone : ringKrullDim (X.presheaf.stalk x) = 1)
-    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
-    EtaleAt f x :=
-  (etaleAt_iff_isFlatAt_and_gUnramifiedAt f x).mpr
+    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → Stacks.AlgebraicGeometry.UnramifiedAt f x') :
+    Stacks.AlgebraicGeometry.EtaleAt f x :=
+  (Stacks.AlgebraicGeometry.etaleAt_iff_isFlatAt_and_gUnramifiedAt f x).mpr
     ⟨Stacks.PurityDimensionOne.flat_of_quasiFinite (f.stalkMap x).hom hY hX
       (hdim.symm.trans hone) hone hqf.2,
-      gUnramifiedAt_of_unramifiedAt_of_isLocallyNoetherian f x
+      Stacks.AlgebraicGeometry.gUnramifiedAt_of_unramifiedAt_of_isLocallyNoetherian f x
         (hunr x (specializes_refl x) hone)⟩
 
 end AlgebraicGeometry

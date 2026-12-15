@@ -35,32 +35,34 @@ type-correct at `implicit` transparency, so a rewrite whose motive mentions it f
 * [Stacks Project, Tag 035N](https://stacks.math.columbia.edu/tag/035N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- An affine quasi-separated morphism pulled back to the spectrum of a local ring of the
 target is the spectrum of the stalk of the pushed-forward structure sheaf. -/
-public theorem exists_iso_pullback_fromSpecStalk {Y X : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] [QuasiSeparated f] (x : X) :
-    ∃ e : pullback f (X.fromSpecStalk x) ≅ Spec ((f.base _* Y.presheaf).stalk x),
-      e.hom ≫ Spec.map ((TopCat.Presheaf.stalkFunctor CommRingCat x).map f.c) =
+public theorem exists_iso_pullback_fromSpecStalk {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.QuasiSeparated f] (x : X) :
+    ∃ e : pullback f (X.fromSpecStalk x) ≅ AlgebraicGeometry.Spec ((f.base _* Y.presheaf).stalk x),
+      e.hom ≫ AlgebraicGeometry.Spec.map ((TopCat.Presheaf.stalkFunctor CommRingCat x).map f.c) =
         pullback.snd f (X.fromSpecStalk x) := by
   classical
-  obtain ⟨U, hU, hxU⟩ : ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U := by
+  obtain ⟨U, hU, hxU⟩ : ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U := by
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact ⟨U, hU, hxU⟩
-  have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
-  have : IsAffine (f ⁻¹ᵁ U).toScheme := hV
-  have : IsAffine U.toScheme := hU
-  set φ : Spec (X.presheaf.stalk x) ⟶ U.toScheme := U.fromSpecStalkOfMem x hxU with hφ
+  have hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ U).toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  set φ : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ U.toScheme := U.fromSpecStalkOfMem x hxU with hφ
   have hfs : φ ≫ U.ι = X.fromSpecStalk x := U.fromSpecStalkOfMem_ι x hxU
-  have ht : IsPullback (f ⁻¹ᵁ U).ι (f ∣_ U) f U.ι := (isPullback_morphismRestrict f U).flip
+  have ht : IsPullback (f ⁻¹ᵁ U).ι (f ∣_ U) f U.ι := (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
   have hs : IsPullback (pullback.fst f (X.fromSpecStalk x))
       (pullback.snd f (X.fromSpecStalk x)) f (φ ≫ U.ι) := by
     rw [hfs]; exact IsPullback.of_hasPullback _ _
@@ -70,9 +72,9 @@ public theorem exists_iso_pullback_fromSpecStalk {Y X : Scheme.{u}} (f : Y ⟶ X
         (pullback.snd f (X.fromSpecStalk x) ≫ φ)
         (by rw [hs.w, Category.assoc]) ≫ hV.isoSpec.hom)
       (pullback.snd f (X.fromSpecStalk x))
-      (Spec.map (f.app U)) (Spec.map (X.presheaf.germ U x hxU)) :=
+      (AlgebraicGeometry.Spec.map (f.app U)) (AlgebraicGeometry.Spec.map (X.presheaf.germ U x hxU)) :=
     h₁.of_iso (Iso.refl _) hV.isoSpec (Iso.refl _) hU.isoSpec (by simp) (by simp)
-      (by rw [hU.isoSpec_hom, hV.isoSpec_hom, ← Scheme.Opens.toSpecΓ_naturality])
+      (by rw [hU.isoSpec_hom, hV.isoSpec_hom, ← AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality])
       (by rw [hU.isoSpec_hom, hφ, Iso.refl_hom, Category.id_comp,
         U.fromSpecStalkOfMem_toSpecΓ])
   let _ : Algebra Γ(X, U) (X.presheaf.stalk x) :=
@@ -96,14 +98,14 @@ public theorem exists_iso_pullback_fromSpecStalk {Y X : Scheme.{u}} (f : Y ⟶ X
   have : Algebra.IsPushout Γ(X, U) Γ(Y, f ⁻¹ᵁ U) (X.presheaf.stalk x)
       ((f.base _* Y.presheaf).stalk x) :=
     Algebra.isPushout_of_isLocalization (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl _ _ _
-  have halg := isPullback_SpecMap_of_isPushout _ _ _ _
+  have halg := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout Γ(X, U) Γ(Y, f ⁻¹ᵁ U) (X.presheaf.stalk x)
       ((f.base _* Y.presheaf).stalk x))
   exact ⟨hgeo.isoIsPullback _ _ halg, hgeo.isoIsPullback_hom_snd _ _ halg⟩
 
 /-- The normalization over the spectrum of a local ring is the spectrum of the integral
 closure in the product of its minimal-prime residue fields. -/
-public lemma exists_iso_pullback_normalization_fromSpecStalk (X : Scheme.{u})
+public lemma exists_iso_pullback_normalization_fromSpecStalk (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     let A := X.presheaf.stalk x
@@ -111,8 +113,8 @@ public lemma exists_iso_pullback_normalization_fromSpecStalk (X : Scheme.{u})
       (minimalPrimes.residueFieldProductHom A).toAlgebra
     let B := integralClosure A (minimalPrimes.residueFieldProduct A)
     let ν := normalization X hX
-    ∃ e : pullback ν (X.fromSpecStalk x) ≅ Spec (.of B),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) =
+    ∃ e : pullback ν (X.fromSpecStalk x) ≅ AlgebraicGeometry.Spec (.of B),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) =
         pullback.snd ν (X.fromSpecStalk x) := by
   dsimp only
   let _ : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
@@ -139,18 +141,19 @@ public lemma exists_iso_pullback_normalization_fromSpecStalk (X : Scheme.{u})
   have h₂ : g' ≫ g = 𝟙 _ :=
     CommRingCat.hom_ext (RingHom.ext fun a ↦ eAlg.symm_apply_apply a)
   refine ⟨e₀ ≪≫
-    { hom := Spec.map g
-      inv := Spec.map g'
-      hom_inv_id := Eq.trans (Spec.map_comp g' g).symm
-        (Eq.trans (congrArg Spec.map h₂) (Spec.map_id _))
-      inv_hom_id := Eq.trans (Spec.map_comp g g').symm
-        (Eq.trans (congrArg Spec.map h₁) (Spec.map_id _)) }, ?_⟩
-  change e₀.hom ≫ Spec.map g ≫
-    Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) _)) = _
+    { hom := AlgebraicGeometry.Spec.map g
+      inv := AlgebraicGeometry.Spec.map g'
+      hom_inv_id := Eq.trans (AlgebraicGeometry.Spec.map_comp g' g).symm
+        (Eq.trans (congrArg AlgebraicGeometry.Spec.map h₂) (AlgebraicGeometry.Spec.map_id _))
+      inv_hom_id := Eq.trans (AlgebraicGeometry.Spec.map_comp g g').symm
+        (Eq.trans (congrArg AlgebraicGeometry.Spec.map h₁) (AlgebraicGeometry.Spec.map_id _)) }, ?_⟩
+  change e₀.hom ≫ AlgebraicGeometry.Spec.map g ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) _)) = _
   refine Eq.trans (congrArg (fun k ↦ e₀.hom ≫ k) ?_) he₀
-  refine Eq.trans (Spec.map_comp _ _).symm (congrArg Spec.map ?_)
+  refine Eq.trans (AlgebraicGeometry.Spec.map_comp _ _).symm (congrArg AlgebraicGeometry.Spec.map ?_)
   exact CommRingCat.hom_ext (RingHom.ext fun a ↦ eAlg.symm.commutes a)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

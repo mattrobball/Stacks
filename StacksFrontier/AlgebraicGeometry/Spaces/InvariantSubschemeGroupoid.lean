@@ -83,7 +83,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Pulling a subobject back along an isomorphism is injective. -/
-private theorem pullback_obj_injective_of_isIso {C : Type*} [Category C] [HasPullbacks C]
+private theorem _root_.Stacks.AlgebraicGeometry.pullback_obj_injective_of_isIso {C : Type*} [Category C] [HasPullbacks C]
     {A A' : C} (m : A ⟶ A') [IsIso m] {x y : Subobject A'}
     (h : (Subobject.pullback m).obj x = (Subobject.pullback m).obj y) : x = y := by
   have hx : (Subobject.pullback (inv m ≫ m)).obj x =
@@ -105,8 +105,8 @@ pullbacks along the target and the source map of that pre-relation agree.
 
 The hypothesis `hobj` is the identification of object schemes supplied by `hG`; its only
 proof is `congrArg CategoryTheory.Over.left hG.objects_eq`. -/
-theorem pullback_obj_eq_iff {j : PreRelation R U} {G : GroupoidScheme S}
-    (hG : ExtendsRelation j G) (hobj : G.objects.left = U.left) (Z : Subobject U.left) :
+theorem _root_.Stacks.AlgebraicGeometry.ExtendsRelation.pullback_obj_eq_iff {j : PreRelation R U} {G : GroupoidScheme S}
+    (hG : Stacks.AlgebraicGeometry.ExtendsRelation j G) (hobj : G.objects.left = U.left) (Z : Subobject U.left) :
     IsInvariantMonomorphism G (Z.arrow ≫ eqToHom hobj.symm) ↔
       ((Subobject.pullback j.target.left).obj Z =
         (Subobject.pullback j.source.left).obj Z) := by
@@ -125,19 +125,19 @@ end ExtendsRelation
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X}
 
 /-- The presenting relation of a presentation is isomorphic to the kernel pair of its atlas,
 compatibly with both legs. -/
-theorem Presentation.exists_iso_atlasRelation (P : Presentation B S hS X hX) :
-    ∃ m : P.R ≅ atlasRelation B S hS P.surjective,
-      m.hom ≫ atlasRelationTarget B S hS P.surjective = P.target ∧
-        m.hom ≫ atlasRelationSource B S hS P.surjective = P.source := by
-  have hmap : yoneda.map (atlasRelationTarget B S hS P.surjective) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.Presentation.exists_iso_atlasRelation (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX) :
+    ∃ m : P.R ≅ Stacks.AlgebraicGeometry.Space.atlasRelation B S hS P.surjective,
+      m.hom ≫ Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS P.surjective = P.target ∧
+        m.hom ≫ Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS P.surjective = P.source := by
+  have hmap : yoneda.map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS P.surjective) =
       P.surjective.rep.fst P.toSpace := Functor.map_preimage _ _
-  have hker : IsPullback (yoneda.map (atlasRelationTarget B S hS P.surjective))
-      (yoneda.map (atlasRelationSource B S hS P.surjective)) P.toSpace P.toSpace := by
+  have hker : IsPullback (yoneda.map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS P.surjective))
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS P.surjective)) P.toSpace P.toSpace := by
     rw [hmap]
     exact P.surjective.rep.isPullback P.toSpace
   refine ⟨yoneda.preimageIso (P.isPullback.isoIsPullback _ _ hker), ?_, ?_⟩ <;>
@@ -148,17 +148,17 @@ theorem Presentation.exists_iso_atlasRelation (P : Presentation B S hS X hX) :
 /-- A subscheme of the presenting scheme of a presentation is invariant under the kernel pair
 of its atlas exactly when its two pullbacks along the two legs of the presenting relation
 agree. -/
-theorem Presentation.isInvariantSubscheme_iff (P : Presentation B S hS X hX)
-    (Z : Subobject ((BigFppfOver.toScheme B S hS).obj P.U)) :
-    IsInvariantSubscheme B S hS P.surjective Z ↔
-      (Subobject.pullback ((BigFppfOver.toScheme B S hS).map P.target)).obj Z =
-        (Subobject.pullback ((BigFppfOver.toScheme B S hS).map P.source)).obj Z := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.Presentation.isInvariantSubscheme_iff (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX)
+    (Z : Subobject ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U)) :
+    Stacks.AlgebraicGeometry.Space.IsInvariantSubscheme B S hS P.surjective Z ↔
+      (Subobject.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.target)).obj Z =
+        (Subobject.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map P.source)).obj Z := by
   obtain ⟨m, ht, hsrc⟩ := P.exists_iso_atlasRelation B S hS
-  have hiso : IsIso ((BigFppfOver.toScheme B S hS).map m.hom) :=
-    ((BigFppfOver.toScheme B S hS).mapIso m).isIso_hom
+  have hiso : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m.hom) :=
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso m).isIso_hom
   rw [← ht, ← hsrc, Functor.map_comp, Functor.map_comp, Subobject.pullback_comp,
     Subobject.pullback_comp]
-  exact ⟨congrArg _, pullback_obj_injective_of_isIso _⟩
+  exact ⟨congrArg _, Stacks.AlgebraicGeometry.pullback_obj_injective_of_isIso _⟩
 
 /-- Invariance of a subscheme of the presenting scheme under the kernel pair of the atlas,
 which is `AlgebraicGeometry.Space.IsInvariantSubscheme`, is invariance under any groupoid
@@ -166,14 +166,14 @@ scheme extending the presenting relation, which is the condition of Stacks 03BC 
 
 The hypothesis `hobj` is the identification of object schemes supplied by `hG`; its only
 proof is `congrArg CategoryTheory.Over.left hG.objects_eq`. -/
-theorem Presentation.isInvariantSubscheme_iff_of_extendsRelation
-    (P : Presentation B S hS X hX) {G : GroupoidScheme S}
-    (hG : ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
+theorem _root_.Stacks.AlgebraicGeometry.Space.Presentation.isInvariantSubscheme_iff_of_extendsRelation
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX) {G : GroupoidScheme S}
+    (hG : Stacks.AlgebraicGeometry.ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
       ((Over.post B.inclusion).map P.source)) G)
-    (hobj : G.objects.left = (BigFppfOver.toScheme B S hS).obj P.U)
-    (Z : Subobject ((BigFppfOver.toScheme B S hS).obj P.U)) :
+    (hobj : G.objects.left = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U)
+    (Z : Subobject ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U)) :
     IsInvariantMonomorphism G (Z.arrow ≫ eqToHom hobj.symm) ↔
-      IsInvariantSubscheme B S hS P.surjective Z := by
+      Stacks.AlgebraicGeometry.Space.IsInvariantSubscheme B S hS P.surjective Z := by
   refine Iff.trans (hG.pullback_obj_eq_iff hobj Z) ?_
   rw [P.isInvariantSubscheme_iff B S hS Z, PreRelation.target, PreRelation.source,
     prod.lift_fst, prod.lift_snd]
@@ -187,58 +187,58 @@ Effective descent of immersions along the surjective étale morphisms of the sit
 Stacks 02W8 in the form Stacks 03I2 consumes, is
 `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion`. -/
 @[stacks 07TW "the canonical bijection, with invariance taken in the groupoid sense"]
-noncomputable def Presentation.invariantLocallyClosedSubschemeEquivOfExtendsRelation
-    (P : Presentation B S hS X hX) {G : GroupoidScheme S}
-    (hG : ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.Presentation.invariantLocallyClosedSubschemeEquivOfExtendsRelation
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX) {G : GroupoidScheme S}
+    (hG : Stacks.AlgebraicGeometry.ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
       ((Over.post B.inclusion).map P.source)) G)
-    (hobj : G.objects.left = (BigFppfOver.toScheme B S hS).obj P.U) :
-    {e : {Z : Subobject ((BigFppfOver.toScheme B S hS).obj P.U) //
+    (hobj : G.objects.left = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U) :
+    {e : {Z : Subobject ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U) //
             AlgebraicGeometry.IsImmersion Z.arrow ∧
               IsInvariantMonomorphism G (Z.arrow ≫ eqToHom hobj.symm)} ≃
-          LocallyClosedQuotientSubspace B S hS (X := X) //
-      ∀ Z, ((e Z).val.preimage P.toSpace) = subschemePoints B S hS Z.val} := by
+          Stacks.AlgebraicGeometry.Space.LocallyClosedQuotientSubspace B S hS (X := X) //
+      ∀ Z, ((e Z).val.preimage P.toSpace) = Stacks.AlgebraicGeometry.Space.subschemePoints B S hS Z.val} := by
   refine ⟨(Equiv.subtypeEquivRight (fun Z =>
       and_congr_right' (P.isInvariantSubscheme_iff_of_extendsRelation B S hS hG hobj Z))).trans
-    (invariantLocallyClosedSubschemeEquiv B S hS P.surjective P.etale
-      (isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX).val, fun Z => ?_⟩
-  exact (invariantLocallyClosedSubschemeEquiv B S hS P.surjective P.etale
-    (isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX).property _
+    (Stacks.AlgebraicGeometry.Space.invariantLocallyClosedSubschemeEquiv B S hS P.surjective P.etale
+      (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX).val, fun Z => ?_⟩
+  exact (Stacks.AlgebraicGeometry.Space.invariantLocallyClosedSubschemeEquiv B S hS P.surjective P.etale
+    (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX).property _
 
 /-- **Stacks 07TW**, closedness, with invariance taken in the groupoid sense: the subspace of
 the presented algebraic space corresponding to an invariant subscheme of the presenting scheme
 is closed exactly when that subscheme is closed. -/
 @[stacks 07TW "closedness, with invariance taken in the groupoid sense"]
-theorem Presentation.closed_iff_of_extendsRelation
-    (P : Presentation B S hS X hX) {G : GroupoidScheme S}
-    (hG : ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
+theorem _root_.Stacks.AlgebraicGeometry.Space.Presentation.closed_iff_of_extendsRelation
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX) {G : GroupoidScheme S}
+    (hG : Stacks.AlgebraicGeometry.ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
       ((Over.post B.inclusion).map P.source)) G)
-    (hobj : G.objects.left = (BigFppfOver.toScheme B S hS).obj P.U)
-    (Z : {Z : Subobject ((BigFppfOver.toScheme B S hS).obj P.U) //
+    (hobj : G.objects.left = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U)
+    (Z : {Z : Subobject ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U) //
       AlgebraicGeometry.IsImmersion Z.arrow ∧
         IsInvariantMonomorphism G (Z.arrow ≫ eqToHom hobj.symm)}) :
-    IsClosedSubspace B S hS
+    Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS
         ((P.invariantLocallyClosedSubschemeEquivOfExtendsRelation B S hS hG hobj).val Z).val ↔
       AlgebraicGeometry.IsClosedImmersion Z.val.arrow :=
-  closed_iff B S hS P.surjective P.etale
-    (isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX _
+  Stacks.AlgebraicGeometry.Space.closed_iff B S hS P.surjective P.etale
+    (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX _
 
 /-- **Stacks 07TW**, openness, with invariance taken in the groupoid sense: the subspace of
 the presented algebraic space corresponding to an invariant subscheme of the presenting scheme
 is open exactly when that subscheme is open. -/
 @[stacks 07TW "openness, with invariance taken in the groupoid sense"]
-theorem Presentation.open_iff_of_extendsRelation
-    (P : Presentation B S hS X hX) {G : GroupoidScheme S}
-    (hG : ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
+theorem _root_.Stacks.AlgebraicGeometry.Space.Presentation.open_iff_of_extendsRelation
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X hX) {G : GroupoidScheme S}
+    (hG : Stacks.AlgebraicGeometry.ExtendsRelation (prod.lift ((Over.post B.inclusion).map P.target)
       ((Over.post B.inclusion).map P.source)) G)
-    (hobj : G.objects.left = (BigFppfOver.toScheme B S hS).obj P.U)
-    (Z : {Z : Subobject ((BigFppfOver.toScheme B S hS).obj P.U) //
+    (hobj : G.objects.left = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U)
+    (Z : {Z : Subobject ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P.U) //
       AlgebraicGeometry.IsImmersion Z.arrow ∧
         IsInvariantMonomorphism G (Z.arrow ≫ eqToHom hobj.symm)}) :
-    IsOpenSubspace B S hS
+    Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS
         ((P.invariantLocallyClosedSubschemeEquivOfExtendsRelation B S hS hG hobj).val Z).val ↔
       AlgebraicGeometry.IsOpenImmersion Z.val.arrow :=
-  open_iff B S hS P.surjective P.etale
-    (isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX _
+  Stacks.AlgebraicGeometry.Space.open_iff B S hS P.surjective P.etale
+    (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion B S hS) hX _
 
 end Space
 

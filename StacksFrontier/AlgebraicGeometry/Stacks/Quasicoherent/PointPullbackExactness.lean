@@ -28,20 +28,22 @@ faithfully flat arrow between affine objects.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 section Injective
 
 universe v w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 open scoped ChangeOfRings in
 /-- **Restriction of a quasi-coherent module along a faithfully flat arrow between affine objects
@@ -50,9 +52,9 @@ isomorphism `Γ(y) ⊗_{Γ(y')} M(y') ≅ M(y)`, and `m ↦ 1 ⊗ m` is injectiv
 `Γ(y') ⟶ Γ(y)` is faithfully flat. -/
 theorem injective_map_of_faithfullyFlat
     {M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)}
-    (hM : M.IsQuasicoherentOnSite) {y y' : 𝒳} (f : y ⟶ y')
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {y y' : 𝒳} (f : y ⟶ y')
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')))
     (hf : ((structureSheaf B S hS p hp .fppf).obj.map f.op).hom.FaithfullyFlat) :
     Function.Injective (M.val.map f.op).hom := by
   let g := ((structureSheaf B S hS p hp .fppf).obj.map f.op).hom
@@ -78,10 +80,11 @@ end Injective
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : 𝒳.val.val.obj) {R : Type u} [CommRing R]
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- **An epimorphism of quasi-coherent modules is surjective on sections over a point over an
 affine scheme**: `f^* : QCoh(𝒪_𝒳) ⥤ Mod_R` preserves colimits, hence epimorphisms, and the
@@ -96,3 +99,4 @@ theorem surjective_pointPullback_map_of_epi {M N : quasicoherentModules B S hS �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

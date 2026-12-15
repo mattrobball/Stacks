@@ -43,23 +43,25 @@ space `X` is a scheme (Stacks 0ADD at every point), Noetherian and of dimension 
 * [Stacks Project, Tag 04NM](https://stacks.math.columbia.edu/tag/04NM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {k : BigFppfOver B S hS}
 
 /-- **Over a one-point base the relative dimension is the absolute dimension.** For a morphism
@@ -74,7 +76,7 @@ theorem hasRelativeDimensionAt_iff_dimensionAtPoint_eq_of_subsingleton
     HasRelativeDimensionAt e B S hS g x ↔ dimensionAtPoint B S hS X hX x = (e : WithBot ℕ∞) := by
   obtain ⟨U, a, ha, p, hp⟩ := exists_etale_chart_at_point B S hS X hX x
   have := isMultiplicative_presheaf_etale B S hS
-  have hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj k)) :=
     MorphismProperty.id_mem _ _
   have hcomm : yoneda.map (yoneda.preimage (a ≫ g)) ≫ 𝟙 (yoneda.obj k) = a ≫ g := by
@@ -125,8 +127,8 @@ theorem localRingDimension_le_one_of_subsingleton (x : Space.points B integerBas
       Y.total.property).symm.le.trans (Y.dimension_total_le_one_of_subsingleton))
   exact_mod_cast h
 
-variable [hAff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
-  [hNoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
+variable [hAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
+  [hNoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
 
 include hY hAff hNoeth in
 /-- **The total space of a family of curves over an affine locally Noetherian one-point base is a
@@ -164,7 +166,7 @@ theorem exists_isTerminal_chart_of_subsingleton :
   let A : Space.SmallEtale B integerBase hZ Y.total.obj :=
     ⟨CostructuredArrow.mk e.hom, Space.presheaf_of_isIso B integerBase hZ inferInstance
       (fun U => by
-        change Etale ((BigFppfOver.toScheme B integerBase hZ).map (𝟙 U))
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (𝟙 U))
         rw [CategoryTheory.Functor.map_id]
         infer_instance) e.hom⟩
   have hA : IsTerminal A := IsTerminal.ofUniqueHom
@@ -195,15 +197,15 @@ theorem exists_isTerminal_chart_of_subsingleton :
   have hprop := Y.isProper_toScheme_map_of_isPullback_schemeSpaceMap sq
   have hfp := Y.locallyOfFinitePresentation_toScheme_map_of_isPullback sq
   have : CompactSpace T :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map q)
-  have : IsLocallyNoetherian T :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map q)
-  have : IsNoetherian T := ⟨⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map q)
+  have : AlgebraicGeometry.IsLocallyNoetherian T :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map q)
+  have : AlgebraicGeometry.IsNoetherian T := ⟨⟩
   refine ⟨A, ⟨hA⟩, inferInstanceAs (NoetherianSpace T), ?_⟩
   change topologicalKrullDim T ≤ _
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun t => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim,
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
     ← topologicalKrullDimAt_fiber_asFiber_eq_of_subsingleton
       ((BigFppfOver.toScheme B integerBase hZ).map q) t]
   exact Y.topologicalKrullDimAt_fiber_toScheme_map_le_of_isPullback sq
@@ -218,7 +220,7 @@ in degree one.** For a quasi-coherent module `𝓜` on the total space `X`, `H^q
 02UZ, read on the small étale site through Stacks 03DW). -/
 theorem isZero_rightDerived_globalSectionsFunctor_of_subsingleton
     (M : Space.Modules.{u, u} B integerBase hZ Y.total.obj Y.total.property)
-    (hM : M.IsQuasicoherentOnSite) {q : ℕ} (hq : 2 ≤ q) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {q : ℕ} (hq : 2 ≤ q) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B integerBase hZ Y.total.obj Y.total.property).O)).rightDerived
@@ -232,3 +234,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -158,9 +158,9 @@ abbrev scalarExtensionSnd : scalarExtension k k' f ⟶ Spec (.of k') :=
 along `e ≫ h`. -/
 theorem appTop_baseScalarSection {Y : Scheme.{u}} (K : Type u) [Field K] (h : Y ⟶ Spec (.of K))
     {Z : Scheme.{u}} (e : Z ⟶ Y) (c : K) :
-    e.appTop (baseScalarSection K h c) = (e ≫ h).appTop ((Scheme.ΓSpecIso (.of K)).inv c) := by
-  rw [baseScalarSection, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-    Scheme.Hom.appLE_top_top]
+    e.appTop (AlgebraicGeometry.baseScalarSection K h c) = (e ≫ h).appTop ((Scheme.ΓSpecIso (.of K)).inv c) := by
+  rw [AlgebraicGeometry.baseScalarSection, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    AlgebraicGeometry.Scheme.Hom.appLE_top_top]
   rfl
 
 /-- **The trace undoes multiplication by `c ∈ k'` up to the scalar `ℓ c ∈ k`.** Pulling a function
@@ -169,9 +169,9 @@ theorem additiveDirectImageComparison_comp_smul_comp_scalarExtensionTrace (c : k
     additiveDirectImageComparison (scalarExtensionFst k k' f) ≫
         (etaleAbelianDirectImage.{u, 0} (scalarExtensionFst k k' f)).map
           (additiveSheafSmul (scalarExtension k k' f)
-            (baseScalarSection k' (scalarExtensionSnd (k' := k') f) c)) ≫
+            (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) c)) ≫
         scalarExtensionTrace f ℓ =
-      additiveSheafSmul X (baseScalarSection k f (ℓ c)) := by
+      additiveSheafSmul X (AlgebraicGeometry.baseScalarSection k f (ℓ c)) := by
   let G := Scheme.AffineEtale.Spec X
   apply Sheaf.hom_ext
   refine (Functor.IsCoverDense.sheafHom_eq G _).symm.trans
@@ -187,13 +187,13 @@ theorem additiveDirectImageComparison_comp_smul_comp_scalarExtensionTrace (c : k
     (U := (smallEtaleBaseChange (scalarExtensionFst k k' f)).obj V)
       ((pullback.fst V.hom (scalarExtensionFst k k' f)).appTop x *
         (pullback.snd V.hom (scalarExtensionFst k k' f)).appTop
-          (baseScalarSection k' (scalarExtensionSnd (k' := k') f) c)))
+          (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) c)))
   refine h1.trans ?_
   change ofSection.{u, u + 1} (CommRingCat.pushoutTrace hpo (specLinearForm ℓ)
       (specLinearForm_mul ℓ) ((pullback.fst V.hom (scalarExtensionFst k k' f)).appTop x *
         (pullback.snd V.hom (scalarExtensionFst k k' f)).appTop
-          (baseScalarSection k' (scalarExtensionSnd (k' := k') f) c))) =
-    ofSection.{u, u + 1} (x * pullTop V (baseScalarSection k f (ℓ c)))
+          (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) c))) =
+    ofSection.{u, u + 1} (x * pullTop V (AlgebraicGeometry.baseScalarSection k f (ℓ c)))
   rw [appTop_baseScalarSection, pullTop, appTop_baseScalarSection,
     CommRingCat.pushoutTrace_α_mul_β, specLinearForm_ΓSpecIso_inv]
 
@@ -209,9 +209,9 @@ along `X_{k'} ⟶ X` and `cᵢ ∈ k'` act by multiplication, then `∑ ℓ(cᵢ
 theorem sum_smul_eq_zero_of_sum_smul_restriction_eq_zero {ι : Type*} (s : Finset ι)
     (c : ι → k') (v : ι → Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} X) q)
     (h : ∑ i ∈ s, Sheaf.H.map (additiveSheafSmul (scalarExtension k k' f)
-        (baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))) q
+        (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))) q
           (additiveRestriction (scalarExtensionFst k k' f) q (v i)) = 0) :
-    ∑ i ∈ s, Sheaf.H.map (additiveSheafSmul X (baseScalarSection k f (ℓ (c i)))) q (v i) = 0 := by
+    ∑ i ∈ s, Sheaf.H.map (additiveSheafSmul X (AlgebraicGeometry.baseScalarSection k f (ℓ (c i)))) q (v i) = 0 := by
   let g := scalarExtensionFst k k' f
   have : IsAffineHom g := MorphismProperty.of_isPullback (P := @IsAffineHom)
     (IsPullback.of_hasPullback f (specExt k k')).flip (inferInstance : IsAffineHom (specExt k k'))
@@ -219,7 +219,7 @@ theorem sum_smul_eq_zero_of_sum_smul_restriction_eq_zero {ι : Type*} (s : Finse
   let Z := (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
     (AddCommGrpCat.of (ULift.{u + 1} ℤ))
   let e := (etaleAbelianInverseImageConstantIso.{u, 0} g).app (AddCommGrpCat.of (ULift ℤ))
-  let F : Ext.{w} Z ((etaleAbelianDirectImage.{u, 0} g).obj
+  let F : Abelian.Ext.{w} Z ((etaleAbelianDirectImage.{u, 0} g).obj
       (additiveSheaf.{u, u + 1} (scalarExtension k k' f))) q →+
         Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} (scalarExtension k k' f)) q :=
     ((Ext.mk₀ e.inv).precomp _ (zero_add q)).comp (Stacks.ExtAdjunction.extMap adj Z _ q)
@@ -227,7 +227,7 @@ theorem sum_smul_eq_zero_of_sum_smul_restriction_eq_zero {ι : Type*} (s : Finse
     ((Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso e.inv q).comp
       (extMap_bijective_additiveSheaf.{w} g Z q)).injective
   let m := fun i => additiveSheafSmul (scalarExtension k k' f)
-    (baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))
+    (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))
   have key : ∀ i, Sheaf.H.map (m i) q (additiveRestriction g q (v i)) =
       F (Sheaf.H.map (additiveDirectImageComparison g ≫
         (etaleAbelianDirectImage.{u, 0} g).map (m i)) q (v i)) := by

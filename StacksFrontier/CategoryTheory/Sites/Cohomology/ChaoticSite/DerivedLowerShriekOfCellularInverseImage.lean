@@ -57,11 +57,11 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 /-- An exact functor commuting with colimits over `ℕ` carries a `P'`-cellular complex to a
 `P`-cellular complex, as soon as it carries the objects satisfying `P'` to objects satisfying
 `P`. -/
-lemma isPCellular_map (H : B ⥤ A) [H.Additive] [PreservesFiniteLimits H]
+lemma _root_.Stacks.StacksDraft.UnboundedLeftDerivedFunctor.isPCellular_map (H : B ⥤ A) [H.Additive] [PreservesFiniteLimits H]
     [PreservesFiniteColimits H] [HasColimitsOfShape ℕ B] [PreservesColimitsOfShape ℕ H]
     {P' : ObjectProperty B} {P : ObjectProperty A} (hH : ∀ N, P' N → P (H.obj N))
-    {S : CochainComplex B ℤ} (hS : IsPCellular P' S) :
-    IsPCellular P ((H.mapHomologicalComplex (ComplexShape.up ℤ)).obj S) := by
+    {S : CochainComplex B ℤ} (hS : Stacks.StacksDraft.UnboundedLeftDerivedFunctor.IsPCellular P' S) :
+    Stacks.StacksDraft.UnboundedLeftDerivedFunctor.IsPCellular P ((H.mapHomologicalComplex (ComplexShape.up ℤ)).obj S) := by
   obtain ⟨Q, g, c, hc, e, hle, hQ, hstage⟩ := hS
   let Hc := H.mapHomologicalComplex (ComplexShape.up ℤ)
   have : PreservesColimitsOfShape ℕ Hc :=
@@ -106,7 +106,7 @@ end StacksDraft.UnboundedLeftDerivedFunctor
 
 namespace Stacks.ChaoticSite
 
-open StacksDraft.UnboundedLeftDerivedFunctor
+open _root_.StacksDraft.UnboundedLeftDerivedFunctor
 
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
   [HasDerivedCategory A] [HasDerivedCategory B]
@@ -116,10 +116,10 @@ omit [HasDerivedCategory B] in
 cellular for the class of all objects. -/
 lemma exists_quasiIso_from_isPCellular_top [HasColimitsOfShape ℕ B]
     [HasExactColimitsOfShape ℕ B] (K : HomotopyCategory B (ComplexShape.up ℤ)) :
-    ∃ (S : CochainComplex B ℤ) (_ : IsPCellular ⊤ S)
+    ∃ (S : CochainComplex B ℤ) (_ : StacksDraft.UnboundedLeftDerivedFunctor.IsPCellular ⊤ S)
       (w : (HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj S ⟶ K),
       HomotopyCategory.quasiIso B (ComplexShape.up ℤ) w := by
-  obtain ⟨R⟩ := hasLeftResolutions_cellularLocalizerMorphism (⊤ : ObjectProperty B)
+  obtain ⟨R⟩ := StacksDraft.UnboundedLeftDerivedFunctor.hasLeftResolutions_cellularLocalizerMorphism (⊤ : ObjectProperty B)
     (fun _ _ _ _ => trivial) (fun X => ⟨X, trivial, 𝟙 X, inferInstance⟩) K
   obtain ⟨S, hS, ⟨e⟩⟩ := R.X₁.property
   refine ⟨S, hS, e.inv ≫ R.w, ?_⟩
@@ -144,11 +144,11 @@ variable {F : A ⥤ B} {H : B ⥤ A} (adj : F ⊣ H) [F.Additive] [H.Additive]
 include hsum hP hFP in
 /-- The comparison of a left derived functor of `F` with `F` is invertible on the objects of
 `K(A)` which are `P`-cellular, for a class `P` satisfying the hypotheses of Stacks 0794. -/
-lemma isIso_app_of_cellular (X : HomotopyCategory A (.up ℤ)) (hX : cellular P X) :
+lemma isIso_app_of_cellular (X : HomotopyCategory A (.up ℤ)) (hX : StacksDraft.UnboundedLeftDerivedFunctor.cellular P X) :
     IsIso (α.app X) := by
-  have := isLeftDerivabilityStructure_cellularLocalizerMorphism P
-    (hasLeftResolutions_cellularLocalizerMorphism P hsum hP)
-  exact (derives_cellularLocalizerMorphism F P hsum hP hFP).isIso' α ⟨X, hX⟩
+  have := StacksDraft.UnboundedLeftDerivedFunctor.isLeftDerivabilityStructure_cellularLocalizerMorphism P
+    (StacksDraft.UnboundedLeftDerivedFunctor.hasLeftResolutions_cellularLocalizerMorphism P hsum hP)
+  exact (StacksDraft.UnboundedLeftDerivedFunctor.derives_cellularLocalizerMorphism F P hsum hP hFP).isIso' α ⟨X, hX⟩
 
 omit [HasColimitsOfShape ℕ A] [HasColimitsOfShape ℕ B] [HasExactColimitsOfShape ℕ A]
   [HasExactColimitsOfShape ℕ B] [PreservesColimitsOfShape ℕ H] in
@@ -178,7 +178,7 @@ lemma isIso_Qh_map_F_H_map [H.Full] [H.Faithful] {K₁ K₂ : HomotopyCategory B
     (w : K₁ ⟶ K₂) (hw : HomotopyCategory.quasiIso B (.up ℤ) w) :
     IsIso ((F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh).map
       ((H.mapHomotopyCategory (.up ℤ)).map w)) := by
-  let adjh := adj.mapHomotopyCategory (ComplexShape.up ℤ)
+  let adjh := (CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))
   have hn := adjh.counit.naturality w
   have : IsIso (DerivedCategory.Qh.map w) := Localization.inverts DerivedCategory.Qh _ w hw
   have he : (F.mapHomotopyCategory (.up ℤ)).map ((H.mapHomotopyCategory (.up ℤ)).map w) =
@@ -197,9 +197,9 @@ lemma isIso_app_mapHomotopyCategory_obj [H.Full] [H.Faithful]
     (K : HomotopyCategory B (.up ℤ)) :
     IsIso (α.app ((H.mapHomotopyCategory (.up ℤ)).obj K)) := by
   obtain ⟨S, hS, w, hw⟩ := exists_quasiIso_from_isPCellular_top K
-  have hX : cellular P ((H.mapHomotopyCategory (.up ℤ)).obj
+  have hX : StacksDraft.UnboundedLeftDerivedFunctor.cellular P ((H.mapHomotopyCategory (.up ℤ)).obj
       ((HomotopyCategory.quotient B (.up ℤ)).obj S)) :=
-    ⟨_, isPCellular_map H (fun N _ => hH N) hS, ⟨Iso.refl _⟩⟩
+    ⟨_, StacksDraft.UnboundedLeftDerivedFunctor.isPCellular_map H (fun N _ => hH N) hS, ⟨Iso.refl _⟩⟩
   have h₁ := isIso_app_of_cellular P hsum hP hFP L α _ hX
   have h₂ : IsIso ((DerivedCategory.Qh ⋙ L).map ((H.mapHomotopyCategory (.up ℤ)).map w)) := by
     have := isIso_Qh_map_mapHomotopyCategory_map (H := H) w hw
@@ -231,7 +231,7 @@ def derivedCompositeOfCellularImage [H.Full] [H.Faithful]
     Functor.associator _ _ _ ≪≫
     asIso (Functor.whiskerLeft (H.mapHomotopyCategory (.up ℤ)) α) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (asIso (adj.mapHomotopyCategory (ComplexShape.up ℤ)).counit)
+    Functor.isoWhiskerRight (asIso ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).counit)
       DerivedCategory.Qh ≪≫
     Functor.leftUnitor _ ≪≫ (Functor.rightUnitor _).symm
   (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Qh

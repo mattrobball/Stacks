@@ -89,10 +89,11 @@ site is available.
 * [Stacks Project, Tag 015E](https://stacks.math.columbia.edu/tag/015E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.CompactExtensionByZero.hasRightDerivedFunctorPlus
@@ -346,8 +347,8 @@ theorem derivedGlobalSections_preservesHomotopyColimits
     [HasCoproduct (F ⋙ (Sheaf.Γ (Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).rightDerivedFunctorPlus ⋙
       DerivedCategory.Plus.ι).obj]
-    (hK : Pretriangulated.IsHomotopyColimit F K) :
-    Pretriangulated.IsHomotopyColimit
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsHomotopyColimit
       (F ⋙ (Sheaf.Γ (Scheme.ProEt.topology X)
         AddCommGrpCat.{max (u + 1) v}).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.ι)
@@ -366,3 +367,4 @@ theorem derivedGlobalSections_preservesHomotopyColimits
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

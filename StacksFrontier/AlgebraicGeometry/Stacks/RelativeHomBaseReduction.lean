@@ -72,15 +72,17 @@ morphism; no flipping is needed.
 * [Stacks Project, Tag 03Y3](https://stacks.math.columbia.edu/tag/03Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` which is étale after every represented
 base change is étale after every represented base change in the sense of Stacks 03XZ.
@@ -91,7 +93,7 @@ presheaves with that property is étale in the sense of Stacks 03FR
 (`AlgebraicGeometry.Space.isEtale_of_presheaf_etale`). -/
 theorem hasProperty_etaleMorphisms_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     HasProperty B S hS (etaleMorphisms B S hS) f hf := fun _ ξ =>
@@ -113,7 +115,7 @@ hypothesis on `z` or on `x` is used. -/
 theorem isAlgebraicSpace_relativeHom_of_isAlgebraicSpace_baseChange
     {Z X Q Q' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q} (q : Q' ⟶ Q)
     (H : RelativeHomConstruction B S hS Z X Q z x)
-    (H' : RelativeHomConstruction B S hS (pullback q z) (pullback q x) Q'
+    (H' : RelativeHomConstruction B S hS (Limits.pullback q z) (Limits.pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x))
     (hq : IsRepresentableByAlgebraicSpaces B S hS q)
     (hqSurj : HasProperty B S hS (surjectiveMorphismProperty B S hS) q hq)
@@ -143,12 +145,12 @@ theorem isAlgebraicSpace_relativeHom_of_atlas
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
     (hbase : ∀ (V : BigFppfOver B S hS) (c : yoneda.obj V ⟶ Q),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c →
       IsAlgebraicSpace B S hS
-        (relativeHom B S hS (pullback c z) (pullback c x) (yoneda.obj V)
+        (relativeHom B S hS (Limits.pullback c z) (Limits.pullback c x) (yoneda.obj V)
           (pullback.fst c z) (pullback.fst c x)
           (isAlgebraicSpace_pullback B S hS c z (isAlgebraicSpace_yoneda B S hS V) hZ hQ)
           (isAlgebraicSpace_pullback B S hS c x (isAlgebraicSpace_yoneda B S hS V) hX hQ)
@@ -156,15 +158,15 @@ theorem isAlgebraicSpace_relativeHom_of_atlas
     IsAlgebraicSpace B S hS (relativeHom B S hS Z X Q z x hZ hX hQ) := by
   obtain ⟨V, c, hcS, hcE⟩ := hQ.exists_atlas
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hZ' : IsAlgebraicSpace B S hS (pullback c z) :=
+  have hZ' : IsAlgebraicSpace B S hS (Limits.pullback c z) :=
     isAlgebraicSpace_pullback B S hS c z hV hZ hQ
-  have hX' : IsAlgebraicSpace B S hS (pullback c x) :=
+  have hX' : IsAlgebraicSpace B S hS (Limits.pullback c x) :=
     isAlgebraicSpace_pullback B S hS c x hV hX hQ
   have hc : IsRepresentableByAlgebraicSpaces B S hS c :=
     IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable hcE.rep
   exact isAlgebraicSpace_relativeHom_of_isAlgebraicSpace_baseChange c
     (relativeHomData B S hS Z X Q z x hZ hX hQ)
-    (relativeHomData B S hS (pullback c z) (pullback c x) (yoneda.obj V)
+    (relativeHomData B S hS (Limits.pullback c z) (Limits.pullback c x) (yoneda.obj V)
       (pullback.fst c z) (pullback.fst c x) hZ' hX' hV)
     hc
     (hasProperty_surjectiveMorphismProperty_of_presheaf B S hS c hcS hc)
@@ -175,3 +177,4 @@ theorem isAlgebraicSpace_relativeHom_of_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

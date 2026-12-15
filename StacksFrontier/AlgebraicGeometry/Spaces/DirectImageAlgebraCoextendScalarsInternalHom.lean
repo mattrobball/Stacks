@@ -134,10 +134,10 @@ registered where that assertion is assembled and not here.
 * [Stacks Project, Tag 0932](https://stacks.math.columbia.edu/tag/0932)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -154,25 +154,25 @@ variable {C : Type r₀} [Category.{v₀} C] {J : GrothendieckTopology C}
 /-- **Restriction of scalars commutes with sheafification naturally.**  The comparison
 `AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso` is the identity on sections,
 so its naturality square in the presheaf of modules being sheafified holds on the nose. -/
-theorem restrictScalarsSheafificationIso_hom_naturality (α : R ⟶ R')
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso_hom_naturality (α : R ⟶ R')
     {P Q : PresheafOfModules.{w} R'.obj} (h : P ⟶ Q) :
     (_root_.SheafOfModules.restrictScalars.{w} α).map
           ((PresheafOfModules.sheafification (R := R') (𝟙 R'.obj)).map h) ≫
-        (restrictScalarsSheafificationIso α Q).hom =
-      (restrictScalarsSheafificationIso α P).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso α Q).hom =
+      (Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso α P).hom ≫
         (PresheafOfModules.sheafification (R := R) (𝟙 R.obj)).map
           ((PresheafOfModules.restrictScalars α.hom).map h) := rfl
 
 /-- **Restriction of scalars commutes with sheafification, as an isomorphism of functors.**
 Sheafifying a presheaf of `R'`-modules and then restricting the scalars to `R` is restricting
 the scalars first and then sheafifying, naturally in the presheaf. -/
-def restrictScalarsSheafificationNatIso (α : R ⟶ R') :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationNatIso (α : R ⟶ R') :
     PresheafOfModules.sheafification (R := R') (𝟙 R'.obj) ⋙
         _root_.SheafOfModules.restrictScalars.{w} α ≅
       PresheafOfModules.restrictScalars α.hom ⋙
         PresheafOfModules.sheafification (R := R) (𝟙 R.obj) :=
-  NatIso.ofComponents (fun P => restrictScalarsSheafificationIso α P)
-    (fun {_ _} h => restrictScalarsSheafificationIso_hom_naturality α h)
+  NatIso.ofComponents (fun P => Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso α P)
+    (fun {_ _} h => Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso_hom_naturality α h)
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -210,72 +210,72 @@ end Stacks.NoncommChangeOfRings.Presheaf
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory Stacks.AlgebraicGeometry.Space.modulesBraidedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The monoidal tensor product as the sheafified objectwise tensor product -/
 
 section Monoidal
 
-variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (M : Modules.{u, u} B S hS F hF)
+variable (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
 
 /-- **Tensoring on the left by `M`, as an isomorphism of functors onto the sheafified objectwise
 tensor product.**  `AlgebraicGeometry.Space.modulesTensorObjIso` objectwise, whose naturality is
 `AlgebraicGeometry.Space.modulesTensorObjIso_hom_naturality` with the identity of `M` in the
 first variable. -/
-def modulesTensorLeftNatIso :
+def _root_.Stacks.AlgebraicGeometry.Space.modulesTensorLeftNatIso :
     tensorLeft M ≅ (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS F hF)).obj M :=
-  NatIso.ofComponents (fun N => modulesTensorObjIso B S hS F hF M N) (fun {N N'} b => by
-    have cancel : ∀ {A₁ A₂ C₁ C₂ : Modules.{u, u} B S hS F hF} {p : A₁ ⟶ A₂} {t : C₁ ⟶ C₂}
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)).obj M :=
+  NatIso.ofComponents (fun N => Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS F hF M N) (fun {N N'} b => by
+    have cancel : ∀ {A₁ A₂ C₁ C₂ : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} {p : A₁ ⟶ A₂} {t : C₁ ⟶ C₂}
         {e₁ : A₁ ≅ C₁} {e₂ : A₂ ≅ C₂} {x : C₁ ⟶ C₁},
         x = 𝟙 C₁ → p ≫ e₂.hom = e₁.hom ≫ x ≫ t → p ≫ e₂.hom = e₁.hom ≫ t := by
       intro _ _ _ _ _ _ _ _ _ hx hh
       rw [hx, Category.id_comp] at hh
       exact hh
-    refine (congrArg (fun k => k ≫ (modulesTensorObjIso B S hS F hF M N').hom)
+    refine (congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS F hF M N').hom)
       (MonoidalCategory.id_tensorHom M b).symm).trans ?_
-    refine cancel ?_ (modulesTensorObjIso_hom_naturality B S hS (𝟙 M) b)
+    refine cancel ?_ (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso_hom_naturality B S hS (𝟙 M) b)
     exact NatTrans.congr_app (CategoryTheory.Functor.map_id _ M) N)
 
 /-- **Tensoring on the right by `M`, as an isomorphism of functors onto the sheafified objectwise
 tensor product.**  `AlgebraicGeometry.Space.modulesTensorObjIso` objectwise, whose naturality is
 `AlgebraicGeometry.Space.modulesTensorObjIso_hom_naturality` with the identity of `M` in the
 second variable. -/
-def modulesTensorRightNatIso :
+def _root_.Stacks.AlgebraicGeometry.Space.modulesTensorRightNatIso :
     tensorRight M ≅ (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS F hF)).flip.obj M :=
-  NatIso.ofComponents (fun N => modulesTensorObjIso B S hS F hF N M) (fun {N N'} a => by
-    have cancel : ∀ {A₁ A₂ C₁ C₂ : Modules.{u, u} B S hS F hF} {p : A₁ ⟶ A₂} {t : C₁ ⟶ C₂}
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)).flip.obj M :=
+  NatIso.ofComponents (fun N => Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS F hF N M) (fun {N N'} a => by
+    have cancel : ∀ {A₁ A₂ C₁ C₂ : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} {p : A₁ ⟶ A₂} {t : C₁ ⟶ C₂}
         {e₁ : A₁ ≅ C₁} {e₂ : A₂ ≅ C₂} {x : C₂ ⟶ C₂},
         x = 𝟙 C₂ → p ≫ e₂.hom = e₁.hom ≫ t ≫ x → p ≫ e₂.hom = e₁.hom ≫ t := by
       intro _ _ _ _ _ _ _ _ _ hx hh
       rw [hx, Category.comp_id] at hh
       exact hh
-    refine (congrArg (fun k => k ≫ (modulesTensorObjIso B S hS F hF N' M).hom)
+    refine (congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso B S hS F hF N' M).hom)
       (MonoidalCategory.tensorHom_id a M).symm).trans ?_
-    refine cancel ?_ (modulesTensorObjIso_hom_naturality B S hS a (𝟙 M))
+    refine cancel ?_ (Stacks.AlgebraicGeometry.Space.modulesTensorObjIso_hom_naturality B S hS a (𝟙 M))
     exact CategoryTheory.Functor.map_id _ M)
 
 /-- **The braiding, as an isomorphism between the two sheafified objectwise tensor products by
 `M`.**  `M ⊗ -` and `- ⊗ M` are isomorphic because the `𝒪_F`-modules are symmetric monoidal;
 this transports that isomorphism to the shape `Stacks.SheafOfModules.Tensor.sheafTensor` in
 which the tensor-hom adjunction of Stacks 03EO is stated. -/
-def sheafTensorBraidingNatIso :
+def _root_.Stacks.AlgebraicGeometry.Space.sheafTensorBraidingNatIso :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS F hF)).obj M ≅
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)).obj M ≅
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS F hF)).flip.obj M :=
-  (modulesTensorLeftNatIso B S hS F hF M).symm ≪≫
-    BraidedCategory.tensorLeftIsoTensorRight M ≪≫ modulesTensorRightNatIso B S hS F hF M
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)).flip.obj M :=
+  (Stacks.AlgebraicGeometry.Space.modulesTensorLeftNatIso B S hS F hF M).symm ≪≫
+    BraidedCategory.tensorLeftIsoTensorRight M ≪≫ Stacks.AlgebraicGeometry.Space.modulesTensorRightNatIso B S hS F hF M
 
 end Monoidal
 
 /-! ### Extension of scalars along `π♯`, read back over `𝒪_X`, is the tensor product -/
 
-variable {Y X : AlgebraicSpaces B S hS}
+variable {Y X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The free rank-one `π_*𝒪_Y`-module, read as an `𝒪_X`-module along `π♯`, is `π_*𝒪_Y`.**
 
@@ -285,10 +285,10 @@ restriction of scalars along `π♯`
 (`AlgebraicGeometry.Space.restrictScalars_moduleDirectImage`), and the inverse image of a sheaf
 of rings is built from the same sections as the inverse image of the free module of rank one
 over it, so the identity holds on the nose. -/
-theorem restrictScalars_unit_structureRingSheafDirectImage (π : Y ⟶ X) :
-    (directImageAlgebraRestrictScalars B S hS π).obj
-        (SheafOfModules.unit (structureRingSheafDirectImage B S hS π)) =
-      pushforwardStructureModule B S hS π := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictScalars_unit_structureRingSheafDirectImage (π : Y ⟶ X) :
+    (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π)) =
+      Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π := rfl
 
 /-- The factorisation of extension of scalars along `π♯` read back over `𝒪_X` through presheaves
 of modules: forget the sheaf condition, extend the scalars objectwise, read the result back over
@@ -296,31 +296,31 @@ of modules: forget the sheaf condition, extend the scalars objectwise, read the 
 `AlgebraicGeometry.Space.directImageAlgebraExtendScalars ⋙
 AlgebraicGeometry.Space.directImageAlgebraRestrictScalars` and the tensor product by `π_*𝒪_Y`
 are compared with it. -/
-def extendRestrictPresheafFactorisation (π : Y ⟶ X) :
-    Modules.{u, u} B S hS X.obj X.property ⥤ Modules.{u, u} B S hS X.obj X.property :=
-  SheafOfModules.forget.{u} (structureRingSheaf B S hS X) ⋙
-    Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u} (structureSharp B S hS π).hom ⋙
-      PresheafOfModules.restrictScalars (structureSharp B S hS π).hom ⋙
-        PresheafOfModules.sheafification.{u} (R := structureRingSheaf B S hS X)
-          (𝟙 (structureRingSheaf B S hS X).obj)
+def _root_.Stacks.AlgebraicGeometry.Space.extendRestrictPresheafFactorisation (π : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property :=
+  SheafOfModules.forget.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) ⋙
+    Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u} (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom ⋙
+      PresheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom ⋙
+        PresheafOfModules.sheafification.{u} (R := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+          (𝟙 (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj)
 
 /-- Extension of scalars along `π♯`, read back over `𝒪_X`, factors through
 `AlgebraicGeometry.Space.extendRestrictPresheafFactorisation`: restriction of scalars commutes
 with sheafification. -/
-def extendRestrictNatIsoFactorisation (π : Y ⟶ X) :
-    directImageAlgebraExtendScalars B S hS π ⋙ directImageAlgebraRestrictScalars B S hS π ≅
-      extendRestrictPresheafFactorisation B S hS π :=
+def _root_.Stacks.AlgebraicGeometry.Space.extendRestrictNatIsoFactorisation (π : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.directImageAlgebraExtendScalars B S hS π ⋙ Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π ≅
+      Stacks.AlgebraicGeometry.Space.extendRestrictPresheafFactorisation B S hS π :=
   NatIso.ofComponents
     (fun G =>
-      AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso.{u, u, u, u + 1}
-        (structureSharp B S hS π)
+      Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso.{u, u, u, u + 1}
+        (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π)
         ((Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u}
-          (structureSharp B S hS π).hom).obj G.val))
+          (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom).obj G.val))
     (fun {_ _} g =>
-      AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso_hom_naturality
-        (structureSharp B S hS π)
+      Stacks.AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso_hom_naturality
+        (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π)
         ((Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u}
-          (structureSharp B S hS π).hom).map g.val))
+          (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom).map g.val))
 
 /-- The naturality square of `AlgebraicGeometry.Space.tensorNatIsoFactorisation` before the
 comparison `Stacks.SheafOfModules.Tensor.sheafificationIso` with Mathlib's sheafification, kept
@@ -335,41 +335,41 @@ product sheaf on a morphism is the sealed sheafification
 (`Stacks.SheafOfModules.Tensor.sheafTensor_obj_map`), and the square is then the image under
 that sheafification of
 `Stacks.NoncommChangeOfRings.Presheaf.tensorObjIsoRestrictExtend_hom_naturality`. -/
-theorem tensorNatIsoFactorisation_naturality (π : Y ⟶ X)
-    {G G' : Modules.{u, u} B S hS X.obj X.property} (g : G ⟶ G') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorNatIsoFactorisation_naturality (π : Y ⟶ X)
+    {G G' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (g : G ⟶ G') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).obj
-          ((directImageAlgebraRestrictScalars B S hS π).obj
-            (SheafOfModules.unit (structureRingSheafDirectImage B S hS π)))).map g ≫
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).obj
+          ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj
+            (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π)))).map g ≫
         (Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).map
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map
           (Stacks.NoncommChangeOfRings.Presheaf.tensorObjIsoRestrictExtend
-            (R₁ := (smallEtaleRingedSite B S hS X.obj X.property).O.obj)
-            (structureSharp B S hS π).hom
-            (mul_comm_structureRingSheafDirectImage B S hS π) G'.val).hom =
+            (R₁ := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom
+            (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) G'.val).hom =
       (Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).map
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map
           (Stacks.NoncommChangeOfRings.Presheaf.tensorObjIsoRestrictExtend
-            (R₁ := (smallEtaleRingedSite B S hS X.obj X.property).O.obj)
-            (structureSharp B S hS π).hom
-            (mul_comm_structureRingSheafDirectImage B S hS π) G.val).hom ≫
+            (R₁ := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom
+            (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) G.val).hom ≫
         (Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).map
-          ((PresheafOfModules.restrictScalars (structureSharp B S hS π).hom).map
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map
+          ((PresheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom).map
             ((Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u}
-              (structureSharp B S hS π).hom).map g.val)) := by
+              (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom).map g.val)) := by
   refine (congrArg (· ≫ _)
     (Stacks.SheafOfModules.Tensor.sheafTensor_obj_map _ _ g)).trans ?_
   exact (((Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-        (structureSheaf B S hS X.obj X.property)).map_comp _ _).symm.trans
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map_comp _ _).symm.trans
     (congrArg (Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-        (structureSheaf B S hS X.obj X.property)).map
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map
       (Stacks.NoncommChangeOfRings.Presheaf.tensorObjIsoRestrictExtend_hom_naturality
-        (R₁ := (smallEtaleRingedSite B S hS X.obj X.property).O.obj)
-        (structureSharp B S hS π).hom
-        (mul_comm_structureRingSheafDirectImage B S hS π) g.val))).trans
+        (R₁ := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj)
+        (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom
+        (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) g.val))).trans
     ((Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-        (structureSheaf B S hS X.obj X.property)).map_comp _ _)
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).map_comp _ _)
 
 /-- The tensor product by `π_*𝒪_Y` factors through
 `AlgebraicGeometry.Space.extendRestrictPresheafFactorisation`: before sheafifying, the
@@ -380,32 +380,32 @@ The module `π_*𝒪_Y` is first replaced by the free rank-one `𝒜`-module rea
 along the equation `AlgebraicGeometry.Space.restrictScalars_unit_structureRingSheafDirectImage`,
 so that no definitional unfolding of `AlgebraicGeometry.Space.pushforwardStructureModule` is
 needed. -/
-def tensorNatIsoFactorisation (π : Y ⟶ X) :
+def _root_.Stacks.AlgebraicGeometry.Space.tensorNatIsoFactorisation (π : Y ⟶ X) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).obj (pushforwardStructureModule B S hS π) ≅
-      extendRestrictPresheafFactorisation B S hS π :=
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).obj (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π) ≅
+      Stacks.AlgebraicGeometry.Space.extendRestrictPresheafFactorisation B S hS π :=
   (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS X.obj X.property)).mapIso
-      (eqToIso (restrictScalars_unit_structureRingSheafDirectImage B S hS π).symm) ≪≫
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).mapIso
+      (eqToIso (Stacks.AlgebraicGeometry.Space.restrictScalars_unit_structureRingSheafDirectImage B S hS π).symm) ≪≫
     NatIso.ofComponents
       (fun G =>
         (Stacks.SheafOfModules.Tensor.sheafification.{u + 1, u, u, u}
-            (structureSheaf B S hS X.obj X.property)).mapIso
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).mapIso
           (Stacks.NoncommChangeOfRings.Presheaf.tensorObjIsoRestrictExtend
-            (R₁ := (smallEtaleRingedSite B S hS X.obj X.property).O.obj)
-            (structureSharp B S hS π).hom
-            (mul_comm_structureRingSheafDirectImage B S hS π) G.val) ≪≫
+            (R₁ := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom
+            (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) G.val) ≪≫
           (Stacks.SheafOfModules.Tensor.sheafificationIso.{u + 1, u, u, u}
-            (structureSheaf B S hS X.obj X.property)).symm.app
-            ((PresheafOfModules.restrictScalars (structureSharp B S hS π).hom).obj
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).symm.app
+            ((PresheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom).obj
               (Stacks.NoncommChangeOfRings.Presheaf.extendScalarsObj
-                (structureSharp B S hS π).hom G.val)))
+                (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π).hom G.val)))
       (fun {_ _} g => (Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ _) (tensorNatIsoFactorisation_naturality B S hS π g)).trans
+        ((congrArg (· ≫ _) (Stacks.AlgebraicGeometry.Space.tensorNatIsoFactorisation_naturality B S hS π g)).trans
           ((Category.assoc _ _ _).trans
             ((congrArg (_ ≫ ·)
               ((Stacks.SheafOfModules.Tensor.sheafificationIso.{u + 1, u, u, u}
-                (structureSheaf B S hS X.obj X.property)).inv.naturality _)).trans
+                (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).inv.naturality _)).trans
               (Category.assoc _ _ _).symm))))
 
 /-- **Naturality of `AlgebraicGeometry.Space.restrictScalarsExtendScalarsIsoTensorModule`.**
@@ -416,23 +416,23 @@ The target is `Stacks.SheafOfModules.Tensor.sheafTensor`, the shape of the tenso
 tensor-hom adjunction of Stacks 03EO is stated for, rather than
 `AlgebraicGeometry.Space.tensorModule`, which raises the universe of the sections by a universe
 they already lie in. -/
-def restrictScalarsExtendScalarsNatIso (π : Y ⟶ X) :
-    directImageAlgebraExtendScalars B S hS π ⋙ directImageAlgebraRestrictScalars B S hS π ≅
+def _root_.Stacks.AlgebraicGeometry.Space.restrictScalarsExtendScalarsNatIso (π : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.directImageAlgebraExtendScalars B S hS π ⋙ Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π ≅
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (structureSheaf B S hS X.obj X.property)).obj (pushforwardStructureModule B S hS π) :=
-  extendRestrictNatIsoFactorisation B S hS π ≪≫ (tensorNatIsoFactorisation B S hS π).symm
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)).obj (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π) :=
+  Stacks.AlgebraicGeometry.Space.extendRestrictNatIsoFactorisation B S hS π ≪≫ (Stacks.AlgebraicGeometry.Space.tensorNatIsoFactorisation B S hS π).symm
 
 /-- **Extension of scalars along `π♯`, read back over `𝒪_X`, is tensoring on the right by
 `π_*𝒪_Y`** — the left half of the tensor-hom adjunction of Stacks 03EO.
 
 This is `AlgebraicGeometry.Space.restrictScalarsExtendScalarsNatIso` followed by the braiding of
 `AlgebraicGeometry.Space.sheafTensorBraidingNatIso`. -/
-def restrictScalarsExtendScalarsNatIsoTensorRight (π : Y ⟶ X) :
-    directImageAlgebraExtendScalars B S hS π ⋙ directImageAlgebraRestrictScalars B S hS π ≅
-      RingedSite.tensorRightModules (smallEtaleRingedSite B S hS X.obj X.property)
-        (pushforwardStructureModule B S hS π) :=
-  restrictScalarsExtendScalarsNatIso B S hS π ≪≫
-    sheafTensorBraidingNatIso B S hS X.obj X.property (pushforwardStructureModule B S hS π)
+def _root_.Stacks.AlgebraicGeometry.Space.restrictScalarsExtendScalarsNatIsoTensorRight (π : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.directImageAlgebraExtendScalars B S hS π ⋙ Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π ≅
+      Stacks.AlgebraicGeometry.RingedSite.tensorRightModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property)
+        (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π) :=
+  Stacks.AlgebraicGeometry.Space.restrictScalarsExtendScalarsNatIso B S hS π ≪≫
+    Stacks.AlgebraicGeometry.Space.sheafTensorBraidingNatIso B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π)
 
 /-! ### Coextension of scalars is the internal Hom -/
 
@@ -445,16 +445,16 @@ of `π_*𝒪_Y`.**
 `π_*𝒪_Y` is a right adjoint of the same functor by Stacks 03EO
 (`AlgebraicGeometry.RingedSite.sheafTensorRightInternalHomSmallAdjunction`), and a right adjoint
 is unique. -/
-def restrictCoextendNatIsoInternalHom (π : Y ⟶ X) :
-    directImageAlgebraCoextendScalars B S hS π ⋙ directImageAlgebraRestrictScalars B S hS π ≅
-      RingedSite.internalHomSheafSmallFunctor.{u} (smallEtaleRingedSite B S hS X.obj X.property)
-        (pushforwardStructureModule B S hS π) :=
+def _root_.Stacks.AlgebraicGeometry.Space.restrictCoextendNatIsoInternalHom (π : Y ⟶ X) :
+    Stacks.AlgebraicGeometry.Space.directImageAlgebraCoextendScalars B S hS π ⋙ Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π ≅
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property)
+        (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π) :=
   Adjunction.rightAdjointUniq
-    (((directImageAlgebraExtendRestrictAdjunction B S hS π).comp
-          (directImageAlgebraRestrictCoextendAdjunction B S hS π)).ofNatIsoLeft
-      (restrictScalarsExtendScalarsNatIsoTensorRight B S hS π))
-    (RingedSite.sheafTensorRightInternalHomSmallAdjunction
-      (smallEtaleRingedSite B S hS X.obj X.property) (pushforwardStructureModule B S hS π))
+    (((Stacks.AlgebraicGeometry.Space.directImageAlgebraExtendRestrictAdjunction B S hS π).comp
+          (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictCoextendAdjunction B S hS π)).ofNatIsoLeft
+      (Stacks.AlgebraicGeometry.Space.restrictScalarsExtendScalarsNatIsoTensorRight B S hS π))
+    (Stacks.AlgebraicGeometry.RingedSite.sheafTensorRightInternalHomSmallAdjunction
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))
 
 /-- **The underlying `𝒪_X`-module of `AlgebraicGeometry.Space.dualizingAlgebraModule` is
 `AlgebraicGeometry.Space.dualizingPushforward`**: forgetting the `π_*𝒪_Y`-action on
@@ -462,11 +462,11 @@ def restrictCoextendNatIsoInternalHom (π : Y ⟶ X) :
 
 This is the identification that the module documentation of
 `StacksFrontier/AlgebraicGeometry/Spaces/DualizingAlgebraModule.lean` records as missing. -/
-def restrictScalars_dualizingAlgebraModuleIso (π : Y ⟶ X) :
-    (directImageAlgebraRestrictScalars B S hS π).obj (dualizingAlgebraModule B S hS π) ≅
-      dualizingPushforward B S hS π :=
-  (restrictCoextendNatIsoInternalHom B S hS π).app
-    (SheafOfModules.unit (structureRingSheaf B S hS X))
+def _root_.Stacks.AlgebraicGeometry.Space.restrictScalars_dualizingAlgebraModuleIso (π : Y ⟶ X) :
+    (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π) ≅
+      Stacks.AlgebraicGeometry.Space.dualizingPushforward B S hS π :=
+  (Stacks.AlgebraicGeometry.Space.restrictCoextendNatIsoInternalHom B S hS π).app
+    (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 /-! ### Quasi-coherence, and the relative dualizing module -/
 
@@ -476,16 +476,16 @@ morphism of algebraic spaces whose `π_*𝒪_Y` is of finite presentation.
 Its underlying `𝒪_X`-module is `AlgebraicGeometry.Space.dualizingPushforward`, which is
 quasi-coherent by Stacks 03M1(6), and the second assertion of Stacks 08AI turns quasi-coherence
 over `𝒪_X` into quasi-coherence over `π_*𝒪_Y`. -/
-theorem isQuasicoherentOnSite_dualizingAlgebraModule (π : Y ⟶ X)
-    (hπ : IsAffineHom B S hS π.hom)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite) :
-    (dualizingAlgebraModule B S hS π).IsQuasicoherentOnSite :=
-  (isQuasicoherentOnSite_restrictScalars_structureSharp_iff B S hS π hπ
-      (dualizingAlgebraModule B S hS π)).1
-    (SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (restrictScalars_dualizingAlgebraModuleIso B S hS π).symm
-      (isQuasicoherentOnSite_dualizingPushforward B S hS π
-        (isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage B S hS π hπ) hfp))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_dualizingAlgebraModule (π : Y ⟶ X)
+    (hπ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
+    (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π)) :=
+  (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_restrictScalars_structureSharp_iff B S hS π hπ
+      (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π)).1
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+      (Stacks.AlgebraicGeometry.Space.restrictScalars_dualizingAlgebraModuleIso B S hS π).symm
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_dualizingPushforward B S hS π
+        (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage B S hS π hπ) hfp))
 
 /-- **The relative dualizing module `ω_{Y/X}` of a morphism of algebraic spaces**, as
 [Stacks, Tag 0GUZ] constructs it: the quasi-inverse of the affine direct image equivalence of
@@ -494,35 +494,35 @@ theorem isQuasicoherentOnSite_dualizingAlgebraModule (π : Y ⟶ X)
 The construction itself needs no hypothesis on `π`; it is the characterising isomorphism
 `π_*ω_{Y/X} ≅ 𝓗om_{𝒪_X}(π_*𝒪_Y, 𝒪_X)` that does, through the invertibility of the unit of
 Stacks 03D4 at a quasi-coherent module. -/
-def relativeDualizingModule (π : Y ⟶ X) : Modules.{u, u} B S hS Y.obj Y.property :=
-  (directImageAlgebraPullback B S hS π).obj (dualizingAlgebraModule B S hS π)
+def _root_.Stacks.AlgebraicGeometry.Space.relativeDualizingModule (π : Y ⟶ X) : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property :=
+  (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullback B S hS π).obj (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π)
 
 /-- **The relative dualizing module is quasi-coherent**, for an affine morphism of algebraic
 spaces whose `π_*𝒪_Y` is of finite presentation: the quasi-inverse of Stacks 08AI carries
 quasi-coherent `π_*𝒪_Y`-modules to quasi-coherent `𝒪_Y`-modules. -/
-theorem isQuasicoherentOnSite_relativeDualizingModule (π : Y ⟶ X)
-    (hπ : IsAffineHom B S hS π.hom)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite) :
-    (relativeDualizingModule B S hS π).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_directImageAlgebraPullback B S hS π hπ _
-    (isQuasicoherentOnSite_dualizingAlgebraModule B S hS π hπ hfp)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_relativeDualizingModule (π : Y ⟶ X)
+    (hπ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
+    (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.relativeDualizingModule B S hS π)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_directImageAlgebraPullback B S hS π hπ _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_dualizingAlgebraModule B S hS π hπ hfp)
 
 /-- **The characterising isomorphism of [Stacks, Tag 0GUZ], over `𝒜 = π_*𝒪_Y`:**
 `π_*ω_{Y/X} ≅ 𝓗om_{𝒪_X}(π_*𝒪_Y, 𝒪_X)` as `π_*𝒪_Y`-modules.
 
 It is the unit of Stacks 03D4 at `AlgebraicGeometry.Space.dualizingAlgebraModule`, invertible
 because that module is quasi-coherent and `π` is affine. -/
-def moduleDirectImage_relativeDualizingModuleIso (π : Y ⟶ X)
-    (hπ : IsAffineHom B S hS π.hom)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite) :
-    dualizingAlgebraModule B S hS π ≅
-      (moduleDirectImage B S hS π).obj (relativeDualizingModule B S hS π) :=
+def _root_.Stacks.AlgebraicGeometry.Space.moduleDirectImage_relativeDualizingModuleIso (π : Y ⟶ X)
+    (hπ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
+    (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))) :
+    Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π ≅
+      (Stacks.AlgebraicGeometry.Space.moduleDirectImage B S hS π).obj (Stacks.AlgebraicGeometry.Space.relativeDualizingModule B S hS π) :=
   @asIso _ _ _ _
-    ((directImageAlgebraPullbackAdjunction B S hS π).unit.app
-      (dualizingAlgebraModule B S hS π))
-    (isIso_directImageAlgebraPullbackAdjunction_unit_app_of_isAffineHom B S hS π hπ
-      (dualizingAlgebraModule B S hS π)
-      (isQuasicoherentOnSite_dualizingAlgebraModule B S hS π hπ hfp))
+    ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS π).unit.app
+      (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π))
+    (Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_unit_app_of_isAffineHom B S hS π hπ
+      (Stacks.AlgebraicGeometry.Space.dualizingAlgebraModule B S hS π)
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_dualizingAlgebraModule B S hS π hπ hfp))
 
 /-- **The characterising isomorphism of [Stacks, Tag 0GUZ], over `𝒪_X`:**
 `π_*ω_{Y/X} ≅ 𝓗om_{𝒪_X}(π_*𝒪_Y, 𝒪_X)` as `𝒪_X`-modules, with the direct image of Stacks 03LU on
@@ -531,14 +531,14 @@ the left.
 It is `AlgebraicGeometry.Space.moduleDirectImage_relativeDualizingModuleIso` read over `𝒪_X` —
 the two readings of the direct image differ only by restriction of scalars along `π♯` — followed
 by `AlgebraicGeometry.Space.restrictScalars_dualizingAlgebraModuleIso`. -/
-def modulePushforward_relativeDualizingModuleIso (π : Y ⟶ X)
-    (hπ : IsAffineHom B S hS π.hom)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite) :
-    (modulePushforward B S hS π).obj (relativeDualizingModule B S hS π) ≅
-      dualizingPushforward B S hS π :=
-  ((directImageAlgebraRestrictScalars B S hS π).mapIso
-      (moduleDirectImage_relativeDualizingModuleIso B S hS π hπ hfp)).symm ≪≫
-    restrictScalars_dualizingAlgebraModuleIso B S hS π
+def _root_.Stacks.AlgebraicGeometry.Space.modulePushforward_relativeDualizingModuleIso (π : Y ⟶ X)
+    (hπ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS π.hom)
+    (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π).obj (Stacks.AlgebraicGeometry.Space.relativeDualizingModule B S hS π) ≅
+      Stacks.AlgebraicGeometry.Space.dualizingPushforward B S hS π :=
+  ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).mapIso
+      (Stacks.AlgebraicGeometry.Space.moduleDirectImage_relativeDualizingModuleIso B S hS π hπ hfp)).symm ≪≫
+    Stacks.AlgebraicGeometry.Space.restrictScalars_dualizingAlgebraModuleIso B S hS π
 
 end AlgebraicGeometry.Space
 

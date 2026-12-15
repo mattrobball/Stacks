@@ -37,10 +37,11 @@ stalk computation and the passage to finite families and killed-subsheaf systems
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -71,7 +72,7 @@ def PointwiseGermDeath (n : ℕ) : Prop :=
           x (default : Spec (.of Ω)) = IsLocalRing.closedPoint B ∧
           ∀ (V : M.Y.Etale)
             (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op V))
-            (z : ↥(pullback V.hom (pullback.fst M.f x))),
+            (z : ↥(Limits.pullback V.hom (pullback.fst M.f x))),
             (¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
                 pullback.snd V.hom (pullback.fst M.f x) z ∈
                   Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
@@ -80,7 +81,7 @@ def PointwiseGermDeath (n : ℕ) : Prop :=
                 φ.Kills F q (ProperModel.germHom W
                   ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map
                     h.op g))) ∧
-              ∃ z' : ↥(pullback W.hom (pullback.fst M.f x)),
+              ∃ z' : ↥(Limits.pullback W.hom (pullback.fst M.f x)),
                 pullback.map W.hom (pullback.fst M.f x) V.hom (pullback.fst M.f x)
                   h.left (𝟙 _) (𝟙 _)
                   (by rw [Category.comp_id]; exact (MorphismProperty.Over.w h).symm)
@@ -100,3 +101,4 @@ theorem pointwiseGermDeath_of_germKilling {n : ℕ} (h : GermKilling.{u} n) :
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

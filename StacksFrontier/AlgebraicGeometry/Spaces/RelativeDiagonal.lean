@@ -55,15 +55,17 @@ are one line apiece. Stacks 02X4 is not in this library, so only part (1) is tag
 * [Stacks Project, Tag 02X4](https://stacks.math.columbia.edu/tag/02X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The relative diagonal of `f : F ⟶ G` is a base change of the absolute diagonal of `F`
@@ -102,3 +104,4 @@ theorem relativelyRepresentable_pullbackDiagonal (f : F ⟶ G)
 end AlgebraicGeometry
 
 end
+end Stacks

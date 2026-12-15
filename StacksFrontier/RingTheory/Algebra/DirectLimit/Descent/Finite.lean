@@ -38,7 +38,7 @@ playing the role of the base stage and the index set restricted to the stages ab
 directed system of `R`-algebras `(A i)` with transition maps `f`: `f` is functorial, `g` is a
 cocone over `f`, the structure maps are jointly surjective, and an element of `A i` vanishes in
 `L` if and only if it vanishes at a later stage. -/
-structure IsDirectedColimit
+structure _root_.Stacks.IsDirectedColimit
     {R : Type*} [CommRing R]
     {ι : Type*} [Preorder ι]
     (A : ι → Type*) [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]

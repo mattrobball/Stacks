@@ -43,13 +43,14 @@ supplies naturality.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The morphism to isomorphism classes is smooth -/
 
 section
-open CategoryTheory
-open CategoryTheory.Functor
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 open Opposite
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
@@ -117,8 +118,8 @@ public def fiberIsoFromOpp {𝓕 : Type u₁} [Category.{v₁} 𝓕]
 classes of the fibre of `p.op` over `op A`. -/
 public noncomputable def fiberIsoClassOppEquiv {𝓕 : Type u₁} [Category.{v₁} 𝓕]
     {𝒞 : Type u₂} [Category.{v₂} 𝒞] (p : 𝓕 ⥤ 𝒞) (A : 𝒞) :
-    Quotient (isIsomorphicSetoid (Fiber p A)) ≃
-      Quotient (isIsomorphicSetoid (Fiber p.op (op A))) := by
+    _root_.Quotient (isIsomorphicSetoid (Fiber p A)) ≃
+      _root_.Quotient (isIsomorphicSetoid (Fiber p.op (op A))) := by
   classical
   exact {
     toFun := Quotient.map (fiberToOppFiber p A) fun _ _ ⟨e⟩ => ⟨fiberIsoToOpp p A e⟩
@@ -135,9 +136,9 @@ public noncomputable def associatedClassesFunctor
     C ⥤ Type u₁ := by
   classical
   letI : 𝓕.p.op.IsFibered := h𝓕.isFibered
-  let D := 𝓕.p.op.isoClassPresheaf
+  let D := (CategoryTheory.Functor.isoClassPresheaf 𝓕.p.op)
   refine {
-    obj A := Quotient (isIsomorphicSetoid (Fiber 𝓕.p A))
+    obj A := _root_.Quotient (isIsomorphicSetoid (Fiber 𝓕.p A))
     map := fun {A B} f => ↾fun q => (fiberIsoClassOppEquiv 𝓕.p B).symm
       (D.map f.op.op (fiberIsoClassOppEquiv 𝓕.p A q))
     map_id := ?_
@@ -173,14 +174,14 @@ public theorem associatedClasses_map_lift
   let x : Fiber 𝓕.p.op (op A) := fiberToOppFiber 𝓕.p A (Fiber.mk ha)
   let y : Fiber 𝓕.p.op (op B) := fiberToOppFiber 𝓕.p B (Fiber.mk hb)
   apply (fiberIsoClassOppEquiv 𝓕.p B).injective
-  change (𝓕.p.op.isoClassPresheaf.map f.op.op (Functor.isoClassMk 𝓕.p.op x)) =
-    Functor.isoClassMk 𝓕.p.op y
-  rw [Functor.isoClassPresheaf_map_isoClassMk]
-  have hlift : 𝓕.p.op.IsHomLift f.op g.op := isHomLift_op 𝓕.p f g (inst := hg)
+  change ((CategoryTheory.Functor.isoClassPresheaf 𝓕.p.op).map f.op.op (CategoryTheory.Functor.isoClassMk 𝓕.p.op x)) =
+    CategoryTheory.Functor.isoClassMk 𝓕.p.op y
+  rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
+  have hlift : 𝓕.p.op.IsHomLift f.op g.op := CategoryTheory.isHomLift_op 𝓕.p f g (inst := hg)
   have hcart : 𝓕.p.op.IsCartesian f.op g.op := by
     have := h𝓕.isStronglyCartesian_homLift f.op g.op
     infer_instance
-  exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian
+  exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian
     (p := 𝓕.p.op) f.op x y g.op hlift hcart).symm
 
 /-- The based functor from `𝓕` to the category of elements of its functor of fibrewise
@@ -326,7 +327,7 @@ public structure IsomorphismClassesData
     (BasedCategory.ofFunctor (Functor.Elements.π classes))
   /-- At each base object, the value is the quotient of the fibre by isomorphism. -/
   classes_eq : ∀ A, classes.obj A =
-    Quotient (isIsomorphicSetoid (Fiber 𝓕.p A))
+    _root_.Quotient (isIsomorphicSetoid (Fiber 𝓕.p A))
   /-- The projection sends each object to its own isomorphism class. -/
   projection_obj : ∀ (a : 𝓕.obj),
     cast (classes_eq (𝓕.p.obj a))
@@ -376,7 +377,7 @@ public noncomputable def isomorphismClassesData
               Quotient.mk (isIsomorphicSetoid (Fiber 𝓕.p (𝓕.p.obj b)))
                 (Fiber.mk rfl : Fiber 𝓕.p (𝓕.p.obj b)) :=
             hclassq.symm.trans hclassg
-          obtain ⟨e⟩ := (Functor.isoClassMk_eq_iff
+          obtain ⟨e⟩ := (CategoryTheory.Functor.isoClassMk_eq_iff
             (Fiber.mk hd : Fiber 𝓕.p (𝓕.p.obj b))
             (Fiber.mk rfl : Fiber 𝓕.p (𝓕.p.obj b))).1 hclass
           let eArrow : d ⟶ b := Fiber.fiberInclusion.map e.hom
@@ -401,7 +402,7 @@ public noncomputable def isomorphismClassesData
         mem_essImage := by
           intro z
           let q := elementsFiberValue F A z
-          obtain ⟨x, hx⟩ := Functor.isoClassMk_surjective (p := 𝓕.p) q
+          obtain ⟨x, hx⟩ := CategoryTheory.Functor.isoClassMk_surjective (p := 𝓕.p) q
           exact ⟨x, elementsFiberIsoOfValueEq F A _ _
             ((associatedProjection_fiberValue 𝓕 h𝓕 A x).trans hx)⟩ }
       fiber_thin := fun A => elementsFiber_isThin F A
@@ -412,7 +413,7 @@ public noncomputable def isomorphismClassesData
         have hq := congrArg (elementsFiberValue F A) heq
         rw [associatedProjection_fiberValue 𝓕 h𝓕 A x,
           associatedProjection_fiberValue 𝓕 h𝓕 A y] at hq
-        exact (Functor.isoClassMk_eq_iff x y).1 hq }
+        exact (CategoryTheory.Functor.isoClassMk_eq_iff x y).1 hq }
 
 /-- The canonical morphism from a cofibered category to its associated functor of
 isomorphism classes. -/
@@ -468,7 +469,7 @@ end
 /-! ### The associated functor of fibrewise isomorphism classes -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v u₁ v₁ u₂ v₂
 
 variable {C : Type u} [Category.{v} C]
@@ -481,7 +482,7 @@ noncomputable abbrev isomorphismClasses : C ⥤ Type u₁ :=
 
 /-- The values of the associated functor are precisely the fibrewise isomorphism quotients. -/
 theorem isomorphismClasses_obj (A : C) :
-    (isomorphismClasses 𝓕 h𝓕).obj A = Quotient (isIsomorphicSetoid (Fiber 𝓕.p A)) :=
+    (isomorphismClasses 𝓕 h𝓕).obj A = _root_.Quotient (isIsomorphicSetoid (Fiber 𝓕.p A)) :=
   (isomorphismClassesData 𝓕 h𝓕).classes_eq A
 
 /-- The class of an object of a fibre, in the associated functor. -/
@@ -561,7 +562,7 @@ theorem mapIsomorphismClasses_naturality {A B : C} (f : A ⟶ B)
       (isomorphismClasses 𝓖 h𝓖).map f (mapIsomorphismClasses h𝓕 h𝓖 φ A z) := by
   obtain ⟨x, rfl⟩ := classOf_surjective 𝓕 h𝓕 A z
   obtain ⟨y, a, ha⟩ := h𝓕.exists_lift f.op (Opposite.op x.val) (congrArg Opposite.op x.property)
-  have ha' : 𝓕.p.IsHomLift f a.unop := isHomLift_unop 𝓕.p f.op a (inst := ha)
+  have ha' : 𝓕.p.IsHomLift f a.unop := CategoryTheory.isHomLift_unop 𝓕.p f.op a (inst := ha)
   let y' : Fiber 𝓕.p B := ⟨y.unop, IsHomLift.codomain_eq 𝓕.p f a.unop⟩
   rw [map_classOf 𝓕 h𝓕 f x y' a.unop, mapIsomorphismClasses_classOf,
     mapIsomorphismClasses_classOf]
@@ -583,3 +584,4 @@ noncomputable def isomorphismClassesMap :
 end
 
 end Deformation
+end Stacks

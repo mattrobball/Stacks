@@ -272,7 +272,7 @@ section at `basePoint 𝒜 ℬ φ (innerPt w)` and at `basePoint 𝒜 𝒞 (ψ.c
 `Stacks.AlgebraicGeometry.ProjTwistCompFunctoriality.basePoint_innerPt` shows are the same
 point. -/
 public theorem fibreMap_apply_congr (ξ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    {T : (AlgebraicGeometry.Proj 𝒜).Opens} (a : (twistingSheaf 𝒜 n).val.obj (op T))
+    {T : (AlgebraicGeometry.Proj 𝒜).Opens} (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T))
     (x x' : ProjectiveSpectrum 𝒜) (hx : x ∈ T) (hx' : x' ∈ T) (h : x = x')
     (y : ProjectiveSpectrum ℬ)
     (e : x.asHomogeneousIdeal = y.asHomogeneousIdeal.comap ξ)

@@ -60,10 +60,11 @@ component of a polynomial ring over a field, which is a domain, so nothing but `
 * [Stacks Project, Tag 0BXD](https://stacks.math.columbia.edu/tag/0BXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow Stacks.RelativeVeryAmple
 open Stacks.ProjectiveCohomology (polyGrading)
 
@@ -82,9 +83,9 @@ only if some whole homogeneous component annihilates `f`; the `N`-th component c
 which is nonzero, and a polynomial ring over a field is a domain. -/
 theorem degreeSection_one_ne_zero (k : Type u) [Field k] (n : ℕ)
     {f : MvPolynomial (Fin (n + 1)) k} (hf : f ∈ polyGrading k n 1) (hf0 : f ≠ 0) :
-    degreeSection (polyGrading k n) 1 ⟨f, hf⟩ ≠ 0 := by
+    ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩ ≠ 0 := by
   intro hzero
-  obtain ⟨N, hN⟩ := (degreeSection_eq_zero_iff (polyGrading k n)
+  obtain ⟨N, hN⟩ := (ProjectiveSpectrum.Proj.degreeSection_eq_zero_iff (polyGrading k n)
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) k) ⟨f, hf⟩).mp hzero
   have hX : (MvPolynomial.X (0 : Fin (n + 1)) : MvPolynomial (Fin (n + 1)) k) ^ N ∈
       polyGrading k n N := by
@@ -104,7 +105,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHyperplaneSection
   (shortExact_hyperplaneUnit_of_nonvanishing)
@@ -126,7 +127,7 @@ quasi-coherence that the latter asks of `ℱ(-1)` and of `ℱ(-1) ⊗ 𝒪(1)` h
 `ℱ`, by [Stacks, Tag 0GQM]. -/
 @[stacks 08A0]
 theorem exists_section_shortExact_hyperplaneUnit (k : Type u) [Field k] [Infinite k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ s : (twistOver n (Spec (CommRingCat.of k)) 1).sections,
       PresheafOfModules.sections.eval s (op ⊤) ≠ 0 ∧
       ∃ w : twistSectionMulNegOne n (Spec (CommRingCat.of k)) F s ≫
@@ -135,7 +136,7 @@ theorem exists_section_shortExact_hyperplaneUnit (k : Type u) [Field k] [Infinit
           (hyperplaneUnit n (Spec (CommRingCat.of k)) F s) w).ShortExact := by
   have : IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of k)) :=
     projectiveSpaceOver_isLocallyNoetherian n (Spec (CommRingCat.of k))
-  have : (projectiveTwist n F (-1)).IsCoherent := isCoherent_projectiveTwist n F (-1)
+  have : (Root.SheafOfModules.IsCoherent (projectiveTwist n F (-1))) := isCoherent_projectiveTwist n F (-1)
   obtain ⟨f, hf, v, hf0, hv, hsub⟩ :=
     exists_form_section_nonvanishing k n (projectiveTwist n F (-1))
   set s := (Stacks.NonvanishingSpelling.sectionsEquiv
@@ -192,3 +193,4 @@ end Sequence
 end AlgebraicGeometry
 
 end
+end Stacks

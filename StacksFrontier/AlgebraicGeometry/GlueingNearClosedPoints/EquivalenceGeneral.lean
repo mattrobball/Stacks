@@ -52,13 +52,15 @@ that the two canonical functors are literally the same up to reindexing the glue
 * [Stacks Project, Lemma 32.14.1 (0BPA)](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inductive step -/
 
@@ -70,38 +72,38 @@ the complement of `s none` in `W`, with quasi-compact inclusion.  Assume that th
 remaining points of the family do not change when the open is enlarged from `U` to `W`.  Then the
 canonical functor of the whole family over `U` is an equivalence as soon as the canonical functor
 of the subfamily over `W` is one. -/
-theorem canonicalRestrictionFunctor_isEquivalence_of_opens {S : Scheme.{u}} {J : Type u}
+theorem canonicalRestrictionFunctor_isEquivalence_of_opens {S : AlgebraicGeometry.Scheme.{u}} {J : Type u}
     (s : Option J → S) (U W : S.Opens) (ht : IsClosed ({s none} : Set S)) (htW : s none ∈ W)
-    (hUW : (U : Set S) = (W : Set S) ∩ ({s none}ᶜ : Set S)) (hqc : QuasiCompact U.ι)
+    (hUW : (U : Set S) = (W : Set S) ∩ ({s none}ᶜ : Set S)) (hqc : AlgebraicGeometry.QuasiCompact U.ι)
     (hpre : ∀ j, S.fromSpecStalk (s (some j)) ⁻¹ᵁ U = S.fromSpecStalk (s (some j)) ⁻¹ᵁ W)
     (hG : (restrictionFunctorOf W.ι (fun j ↦ S.fromSpecStalk (s (some j)))
       (fun j ↦ S.fromSpecStalk (s (some j)) ∣_ W)
       (fun j ↦ (S.fromSpecStalk (s (some j)) ⁻¹ᵁ W).ι)
-      (fun j ↦ morphismRestrict_ι (S.fromSpecStalk (s (some j))) W)).IsEquivalence) :
+      (fun j ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s (some j))) W)).IsEquivalence) :
     (restrictionFunctorOf U.ι (fun i ↦ S.fromSpecStalk (s i))
       (fun i ↦ S.fromSpecStalk (s i) ∣_ U) (fun i ↦ (S.fromSpecStalk (s i) ⁻¹ᵁ U).ι)
-      (fun i ↦ morphismRestrict_ι (S.fromSpecStalk (s i)) U)).IsEquivalence := by
+      (fun i ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) U)).IsEquivalence := by
   have hUle : U ≤ W := le_of_eq_inter_compl W U hUW
-  have hτb : ∀ j, ((Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)).hom ≫
+  have hτb : ∀ j, ((AlgebraicGeometry.Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)).hom ≫
       (S.fromSpecStalk (s (some j)) ⁻¹ᵁ W).ι = (S.fromSpecStalk (s (some j)) ⁻¹ᵁ U).ι :=
-    fun j ↦ Scheme.isoOfEq_hom_ι _ (hpre j)
-  have hτa : ∀ j, ((Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)).hom ≫
+    fun j ↦ AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ (hpre j)
+  have hτa : ∀ j, ((AlgebraicGeometry.Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)).hom ≫
       (S.fromSpecStalk (s (some j)) ∣_ W) =
         (S.fromSpecStalk (s (some j)) ∣_ U) ≫ S.homOfLE hUle := by
     intro j
-    rw [← cancel_mono W.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
-      Scheme.homOfLE_ι, morphismRestrict_ι, ← Category.assoc, hτb j]
+    rw [← cancel_mono W.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+      AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hτb j]
   have h₀ : (S.fromSpecStalk (s none) ∣_ U) ≫ S.homOfLE hUle =
       (S.fromSpecStalk (s none) ⁻¹ᵁ U).ι ≫ W.fromSpecStalkOfMem (s none) htW := by
-    rw [← cancel_mono W.ι, Category.assoc, Category.assoc, Scheme.homOfLE_ι,
-      Scheme.Opens.fromSpecStalkOfMem_ι, morphismRestrict_ι]
+    rw [← cancel_mono W.ι, Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι,
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι, AlgebraicGeometry.morphismRestrict_ι]
   have hH := restrictionFunctorOfSquare_isEquivalence_of_ambientOpen W ht htW U hUW hqc
-    (S.homOfLE_ι hUle) (Scheme.Opens.fromSpecStalkOfMem_ι W (s none) htW) h₀
+    (S.homOfLE_ι hUle) (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W (s none) htW) h₀
   exact restrictionFunctorOf_isEquivalence_of_peel
-    (fun j ↦ (Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)) hτa hτb
-    (S.homOfLE_ι hUle) (Scheme.Opens.fromSpecStalkOfMem_ι W (s none) htW) h₀
-    (fun j ↦ morphismRestrict_ι (S.fromSpecStalk (s (some j))) W)
-    (fun i ↦ morphismRestrict_ι (S.fromSpecStalk (s i)) U) hH hG
+    (fun j ↦ (AlgebraicGeometry.Spec (S.presheaf.stalk (s (some j)))).isoOfEq (hpre j)) hτa hτb
+    (S.homOfLE_ι hUle) (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W (s none) htW) h₀
+    (fun j ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s (some j))) W)
+    (fun i ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) U) hH hG
 
 /-! ### The induction -/
 
@@ -109,11 +111,11 @@ theorem canonicalRestrictionFunctor_isEquivalence_of_opens {S : Scheme.{u}} {J :
 open complement is a parameter, assumed only to have the complement of the family as its
 underlying set. -/
 theorem restrictionFunctorOf_isEquivalence_of_closedPoints (I : Type u) [Finite I] :
-    ∀ (S : Scheme.{u}) (V : S.Opens) (s : I → S), (∀ i, s i ∈ closedPoints S) →
-      Function.Injective s → (V : Set S) = ⋂ i, ({s i}ᶜ : Set S) → QuasiCompact V.ι →
+    ∀ (S : AlgebraicGeometry.Scheme.{u}) (V : S.Opens) (s : I → S), (∀ i, s i ∈ closedPoints S) →
+      Function.Injective s → (V : Set S) = ⋂ i, ({s i}ᶜ : Set S) → AlgebraicGeometry.QuasiCompact V.ι →
       (restrictionFunctorOf V.ι (fun i ↦ S.fromSpecStalk (s i))
         (fun i ↦ S.fromSpecStalk (s i) ∣_ V) (fun i ↦ (S.fromSpecStalk (s i) ⁻¹ᵁ V).ι)
-        (fun i ↦ morphismRestrict_ι (S.fromSpecStalk (s i)) V)).IsEquivalence := by
+        (fun i ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) V)).IsEquivalence := by
   induction I using Finite.induction_empty_option
   · next α β e hα =>
     intro S V s hs hinj hV hqc
@@ -150,9 +152,9 @@ restriction functor from schemes of finite presentation over `S` to glueing data
 presentation over the local schemes at the points, and an isomorphism of the two restrictions to
 each punctured local scheme — is an equivalence of categories. -/
 @[stacks 0E8Q "equivalence, general finite family of points"]
-theorem canonicalRestrictionFunctor_isEquivalence {S : Scheme.{u}} {I : Type u} [Finite I]
+theorem canonicalRestrictionFunctor_isEquivalence {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).IsEquivalence :=
   restrictionFunctorOf_isEquivalence_of_closedPoints I S (complementOfClosedPoints s hs) s hs
     hinj rfl hqc
@@ -160,3 +162,4 @@ theorem canonicalRestrictionFunctor_isEquivalence {S : Scheme.{u}} {I : Type u} 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -57,13 +57,15 @@ contradicts the fact that those coordinates generate the unit ideal.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {d : ℕ} [NeZero d]
 
@@ -176,7 +178,7 @@ then over each member of a standard open cover of `Spec R` the algebra `A` is th
 free `d`-dimensional structure. -/
 theorem exists_span_eq_top_structure_of_specMap
     (h : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))) d) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) d) :
     ∃ (ι : Type u) (g : ι → R), Ideal.span (Set.range g) = ⊤ ∧
       ∀ i, ∃ m : FiniteFreeAlgebra (Localization.Away (g i)) d,
         Nonempty ((Localization.Away (g i) ⊗[R] A) ≃ₐ[Localization.Away (g i)] Carrier m) :=
@@ -185,3 +187,4 @@ theorem exists_span_eq_top_structure_of_specMap
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

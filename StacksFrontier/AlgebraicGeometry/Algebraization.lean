@@ -38,6 +38,7 @@ to that modulo `I ^ (n + 2)`.
 * [Stacks Project, Tag 0A42](https://stacks.math.columbia.edu/tag/0A42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -45,21 +46,22 @@ open CategoryTheory Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `n`-th positive-order infinitesimal thickening associated to `I`; its ring is
 `A / I ^ (n + 1)`. -/
 public abbrev adicThickening (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) :
-    Scheme.{u} := Spec (.of (A ⧸ I ^ (n + 1)))
+    AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (A ⧸ I ^ (n + 1)))
 
 /-- The structure morphism from an adic thickening to `Spec A`. -/
 public def adicThickeningι (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) :
-    adicThickening A I n ⟶ Spec (.of A) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))
+    adicThickening A I n ⟶ AlgebraicGeometry.Spec (.of A) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))
 
 /-- The canonical closed immersion from the `n`-th thickening into the next thickening. -/
 public def adicThickeningSucc (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) :
     adicThickening A I n ⟶ adicThickening A I (n + 1) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.factorPow I (Nat.le_succ (n + 1))))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factorPow I (Nat.le_succ (n + 1))))
 
 /-- The transition maps between consecutive adic thickenings are morphisms over
 `Spec A`. -/
@@ -67,17 +69,17 @@ public def adicThickeningSucc (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) 
 public lemma adicThickeningSucc_ι (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) :
     adicThickeningSucc A I n ≫ adicThickeningι A I (n + 1) =
       adicThickeningι A I n := by
-  rw [adicThickeningSucc, adicThickeningι, adicThickeningι, ← Spec.map_comp]
+  rw [adicThickeningSucc, adicThickeningι, adicThickeningι, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
 
 /-- Base change of a scheme over `Spec A` to the `n`-th adic thickening. -/
 public abbrev adicBaseChange (A : Type u) [CommRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (n : ℕ) : Scheme.{u} :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) : AlgebraicGeometry.Scheme.{u} :=
   pullback f (adicThickeningι A I n)
 
 /-- The canonical map between two consecutive adic base changes. -/
 public def adicBaseChangeSucc (A : Type u) [CommRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (n : ℕ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) :
     adicBaseChange A I f n ⟶ adicBaseChange A I f (n + 1) :=
   pullback.lift (pullback.fst f (adicThickeningι A I n))
     (pullback.snd f (adicThickeningι A I n) ≫ adicThickeningSucc A I n) (by
@@ -85,7 +87,7 @@ public def adicBaseChangeSucc (A : Type u) [CommRing A] (I : Ideal A)
 
 /-- Base change of a morphism over `Spec A` to an adic thickening. -/
 public def adicBaseChangeMap (A : Type u) [CommRing A] (I : Ideal A)
-    {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of A)} {fY : Y ⟶ Spec (.of A)}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of A)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)}
     (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ) :
     adicBaseChange A I fX n ⟶ adicBaseChange A I fY n :=
   pullback.lift (pullback.fst fX (adicThickeningι A I n) ≫ g)
@@ -95,3 +97,4 @@ public def adicBaseChangeMap (A : Type u) [CommRing A] (I : Ideal A)
 end AlgebraicGeometry
 
 end
+end Stacks

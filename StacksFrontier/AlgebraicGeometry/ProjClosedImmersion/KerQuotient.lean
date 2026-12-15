@@ -151,7 +151,7 @@ def inv (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) :
   map_mem := by
     intro i y hy
     obtain ⟨a, ha⟩ :=
-      Proj.gradedAddHom_surjective_of_surjective f hf i ⟨y, hy⟩
+      AlgebraicGeometry.Proj.gradedAddHom_surjective_of_surjective f hf i ⟨y, hy⟩
     have hay : f (a : A) = y := congrArg Subtype.val ha
     have hmk : (descRingEquiv 𝒜 ℬ f hf).symm y =
         Ideal.Quotient.mk (homogeneousKer 𝒜 ℬ f).toIdeal (a : A) := by
@@ -193,7 +193,7 @@ is `Proj` of the quotient of `𝒜` by the kernel of the surjection. -/
 def projIso (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) :
     AlgebraicGeometry.Proj ℬ ≅
       AlgebraicGeometry.Proj (quotientGrading (homogeneousKer 𝒜 ℬ f)) :=
-  @asIso _ _ _ _ _ (Proj.isIso_map (irrelevant_le_map_desc 𝒜 ℬ f hf)
+  @asIso _ _ _ _ _ (AlgebraicGeometry.Proj.isIso_map (irrelevant_le_map_desc 𝒜 ℬ f hf)
     (irrelevant_le_map_inv 𝒜 ℬ f hf) (inv_comp_desc 𝒜 ℬ f hf) (desc_comp_inv 𝒜 ℬ f hf))
 
 /-- The forward map of `projIso` is `Proj.map` of the descent. -/
@@ -204,7 +204,7 @@ theorem projIso_hom (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) :
 it is surjective. -/
 theorem irrelevant_le_map_quotientMk (f : 𝒜 →+*ᵍ ℬ) :
     (quotientGrading (homogeneousKer 𝒜 ℬ f))₊ ≤ 𝒜₊.map (quotientMk (homogeneousKer 𝒜 ℬ f)) :=
-  Proj.irrelevant_le_map_of_surjective _ (surjective_quotientMk _)
+  AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_quotientMk _)
 
 /-- **`Proj.map` of a surjection is `Proj.map` of the quotient map by its kernel**, precomposed
 with the canonical isomorphism of the source. This is the identification of a morphism of
@@ -214,7 +214,7 @@ theorem projMap_eq (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) (hirr : 
     Proj.map f hirr = (projIso 𝒜 ℬ f hf).hom ≫
       Proj.map (quotientMk (homogeneousKer 𝒜 ℬ f)) (irrelevant_le_map_quotientMk 𝒜 ℬ f) := by
   rw [projIso_hom, ← Proj.map_comp]
-  exact Proj.map_congr (desc_comp_quotientMk 𝒜 ℬ f) _ hirr
+  exact AlgebraicGeometry.Proj.map_congr (desc_comp_quotientMk 𝒜 ℬ f) _ hirr
 
 end Stacks.GradedKerQuotient
 

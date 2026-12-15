@@ -29,15 +29,17 @@ are compatible with the projections of the two relations, and so `U' ⟶ V ⟶ Y
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (P : Presentation B S hS X.obj X.property) (Q : Presentation B S hS Y.obj Y.property)
   (gU : P.U ⟶ Q.U) (hgU : P.toSpace ≫ f.hom = yoneda.map gU ≫ Q.toSpace)
@@ -182,3 +184,4 @@ theorem thickeningImmersion_comp_thickeningQuotientToBase :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

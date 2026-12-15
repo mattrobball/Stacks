@@ -109,13 +109,14 @@ seconds per declaration that relies on it.
 * [Stacks Project, Tag 07YH](https://stacks.math.columbia.edu/tag/07YH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ u
 
@@ -256,13 +257,13 @@ variable {R : CommRingCat.{u}} {X : Scheme.{u}} (π : X ⟶ Spec R)
 /-- The cohomology δ-functor of `X` with `R`-linear values is effaceable: the higher right
 derived functors vanish on injective objects. -/
 instance effaceable_cohomologyDeltaFunctor : (cohomologyDeltaFunctor π).Effaceable :=
-  DeltaFunctor.Effaceable.of_isZero_injective _ fun n I _ =>
+  CategoryTheory.DeltaFunctor.Effaceable.of_isZero_injective _ fun n I _ =>
     (sectionsOverBase π).isZero_rightDerived_obj_injective_succ n I
 
 /-- **The cohomology of `X` with values in abelian groups**, `|Hⁿ(X, -)|`: the cohomology
 δ-functor of `X` over `Spec R` followed by the exact functor forgetting the `R`-module
 structure. -/
-def abCohomology : DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf) AddCommGrpCat.{u} :=
+def abCohomology : CategoryTheory.DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf) AddCommGrpCat.{u} :=
   (cohomologyDeltaFunctor π).postcomp (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})
 
 /-- The degree-`n` component of `abCohomology π` is `Hⁿ(X, -)` with the `R`-module structure
@@ -283,11 +284,11 @@ theorem abCohomology_δ {S : ShortComplex (SheafOfModules.{u} X.ringCatSheaf)}
 /-- `|Hⁿ(X, -)|` is effaceable: forgetting module structures carries the effacements of the
 cohomology δ-functor to effacements. -/
 instance effaceable_abCohomology : (abCohomology π).Effaceable :=
-  DeltaFunctor.Effaceable.postcomp _ _
+  CategoryTheory.DeltaFunctor.Effaceable.postcomp _ _
 
 /-- **`|Hⁿ(X, -)|` is a universal δ-functor** (Stacks 010T). -/
 instance isUniversal_abCohomology : (abCohomology π).IsUniversal :=
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- **`|H⁰(X, -)|` is the functor of abelian global sections.** This is the identification
 `H⁰(X, -) ≅ Γ(X, -)` of `zeroIsoSections`, with the `R`-module structure forgotten; that
@@ -335,19 +336,19 @@ cohomological δ-functors between the abelian-group cohomology of `X` over `Spec
 universal, so this exists and is unique by Stacks 010U. -/
 def moduleDeltaIso :
     abCohomology π ≅ Stacks.Cohomology.ModuleDelta.cohomologyDeltaFunctor X.ringCatSheaf ⊤ :=
-  DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (moduleDeltaZeroIso X).symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (moduleDeltaZeroIso X).symm)
 
 /-- In degree zero, `moduleDeltaIso` is the identity on global sections. -/
 @[simp]
 theorem moduleDeltaIso_hom_app_zero :
     (moduleDeltaIso π).hom.app 0 = (abCohomologyZeroIso π).hom ≫ (moduleDeltaZeroIso X).inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
 
 /-- In degree zero, the inverse of `moduleDeltaIso` is the identity on global sections. -/
 @[simp]
 theorem moduleDeltaIso_inv_app_zero :
     (moduleDeltaIso π).inv.app 0 = (moduleDeltaZeroIso X).hom ≫ (abCohomologyZeroIso π).inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
 
 /-- `moduleDeltaIso` is the only isomorphism of δ-functors that is the identity on global
 sections in degree zero. -/
@@ -355,7 +356,7 @@ theorem moduleDeltaIso_unique
     (e : abCohomology π ≅ Stacks.Cohomology.ModuleDelta.cohomologyDeltaFunctor X.ringCatSheaf ⊤)
     (he : e.hom.app 0 = (abCohomologyZeroIso π).hom ≫ (moduleDeltaZeroIso X).inv) :
     e = moduleDeltaIso π :=
-  DeltaFunctor.IsUniversal.iso_ext (he.trans (moduleDeltaIso_hom_app_zero π).symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.iso_ext (he.trans (moduleDeltaIso_hom_app_zero π).symm)
 
 /-! #### Comparison with the cohomology of the underlying abelian sheaf (Stacks 03FD) -/
 
@@ -370,7 +371,7 @@ of an injective `𝒪_X`-module vanishes. This is the acyclicity input of Stacks
 instance effaceable_H'deltaFunctor_precomp_toSheaf :
     ((H'deltaFunctor (⊤ : TopologicalSpace.Opens X)).precomp
       (SheafOfModules.toSheaf X.ringCatSheaf)).Effaceable :=
-  DeltaFunctor.Effaceable.precomp _ _ fun G =>
+  CategoryTheory.DeltaFunctor.Effaceable.precomp _ _ fun G =>
     ⟨Injective.under G, Injective.ι G, inferInstance, fun n => by
       refine AddCommGrpCat.isZero_iff_subsingleton.mpr ⟨fun a b => ?_⟩
       rw [ModuleSheafCohomology.ext_eq_zero_of_injective_toSheaf (Opens.grothendieckTopology X)
@@ -383,7 +384,7 @@ variable (X) in
 instance isUniversal_H'deltaFunctor_precomp_toSheaf :
     ((H'deltaFunctor (⊤ : TopologicalSpace.Opens X)).precomp
       (SheafOfModules.toSheaf X.ringCatSheaf)).IsUniversal :=
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 variable (X) in
 /-- In degree zero, the cohomology of the underlying abelian sheaf is global sections:
@@ -423,19 +424,19 @@ def abelianIso :
     abCohomology π ≅
       (H'deltaFunctor (⊤ : TopologicalSpace.Opens X)).precomp
         (SheafOfModules.toSheaf X.ringCatSheaf) :=
-  DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (abelianZeroIso X).symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (abelianZeroIso X).symm)
 
 /-- In degree zero, `abelianIso` is the identity on global sections. -/
 @[simp]
 theorem abelianIso_hom_app_zero :
     (abelianIso π).hom.app 0 = (abCohomologyZeroIso π).hom ≫ (abelianZeroIso X).inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
 
 /-- In degree zero, the inverse of `abelianIso` is the identity on global sections. -/
 @[simp]
 theorem abelianIso_inv_app_zero :
     (abelianIso π).inv.app 0 = (abelianZeroIso X).hom ≫ (abCohomologyZeroIso π).inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
 
 /-- `abelianIso` is the only isomorphism of δ-functors that is the identity on global sections in
 degree zero. -/
@@ -445,7 +446,7 @@ theorem abelianIso_unique
         (SheafOfModules.toSheaf X.ringCatSheaf))
     (he : e.hom.app 0 = (abCohomologyZeroIso π).hom ≫ (abelianZeroIso X).inv) :
     e = abelianIso π :=
-  DeltaFunctor.IsUniversal.iso_ext (he.trans (abelianIso_hom_app_zero π).symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.iso_ext (he.trans (abelianIso_hom_app_zero π).symm)
 
 /-- **`abelianIso` commutes with the connecting morphisms**: for a short exact sequence `S` of
 `𝒪_X`-modules, it carries the connecting morphism of `|H(X, -)|` at `S` to the connecting
@@ -466,16 +467,16 @@ end Underlying
 `|Hⁿ⁺¹(X, G)| = 0`, whichever affine base `X` is regarded over: forgetting module structures is
 exact, so it commutes with the right derived functors on both sides. -/
 theorem isZero_abCohomology_obj_of_rightAcyclic {G : SheafOfModules.{u} X.ringCatSheaf}
-    (hG : (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightAcyclic G) (n : ℕ) :
+    (hG : (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)) G)) (n : ℕ) :
     IsZero (((abCohomology π).functor (n + 1)).obj G) := by
   have h₁ := (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived _ G).1 hG (n + 1)
     n.succ_pos
   have h₂ : IsZero (((secF X.ringCatSheaf ⊤).rightDerived (n + 1)).obj G) :=
     IsZero.of_iso ((forget₂ _ AddCommGrpCat.{u}).map_isZero h₁)
-      ((Functor.rightDerivedCompIso (SheafOfModules.evaluation X.ringCatSheaf (op ⊤))
+      ((CategoryTheory.Functor.rightDerivedCompIso (SheafOfModules.evaluation X.ringCatSheaf (op ⊤))
         (forget₂ _ AddCommGrpCat.{u}) (n + 1)).app G)
   exact IsZero.of_iso h₂
-    ((Functor.rightDerivedCompIso (sectionsOverBase π)
+    ((CategoryTheory.Functor.rightDerivedCompIso (sectionsOverBase π)
       (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}) (n + 1)).app G).symm
 
 end Abelian
@@ -492,26 +493,26 @@ over.** For two structure morphisms `π : X ⟶ Spec R` and `π' : X ⟶ Spec R'
 isomorphism of cohomological δ-functors `|Hⁿ_π(X, -)| ≅ |Hⁿ_{π'}(X, -)|` that is the identity on
 global sections in degree zero (Stacks 010U). -/
 def spellingIso : abCohomology π ≅ abCohomology π' :=
-  DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (abCohomologyZeroIso π').symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (abCohomologyZeroIso π ≪≫ (abCohomologyZeroIso π').symm)
 
 /-- In degree zero, `spellingIso` is the identity on global sections. -/
 @[simp]
 theorem spellingIso_hom_app_zero :
     (spellingIso π π').hom.app 0 = (abCohomologyZeroIso π).hom ≫ (abCohomologyZeroIso π').inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
 
 /-- In degree zero, the inverse of `spellingIso` is the identity on global sections. -/
 @[simp]
 theorem spellingIso_inv_app_zero :
     (spellingIso π π').inv.app 0 = (abCohomologyZeroIso π').hom ≫ (abCohomologyZeroIso π).inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
 
 /-- `spellingIso` is the only isomorphism of δ-functors that is the identity on global sections
 in degree zero. -/
 theorem spellingIso_unique (e : abCohomology π ≅ abCohomology π')
     (he : e.hom.app 0 = (abCohomologyZeroIso π).hom ≫ (abCohomologyZeroIso π').inv) :
     e = spellingIso π π' :=
-  DeltaFunctor.IsUniversal.iso_ext (he.trans (spellingIso_hom_app_zero π π').symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.iso_ext (he.trans (spellingIso_hom_app_zero π π').symm)
 
 /-- The comparison of a base with itself is the identity. -/
 @[simp]
@@ -596,7 +597,7 @@ theorem pushforwardSecFIso_inv_app_apply (G : SheafOfModules.{u} X'.ringCatSheaf
 global sections on `X`, for an arbitrary morphism of schemes. -/
 theorem rightAcyclic_modulesPushforward_obj (I : SheafOfModules.{u} X'.ringCatSheaf)
     [Injective I] :
-    (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightAcyclic ((modulesPushforward i).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)) ((modulesPushforward i).obj I)) :=
   Stacks.SchemeCohomology.rightAcyclic_schemePushforward_obj i ⊤ I ‹_›
 
 variable [PreservesFiniteColimits (modulesPushforward i)]
@@ -605,7 +606,7 @@ variable [PreservesFiniteColimits (modulesPushforward i)]
 direct image of modules is exact (a closed immersion, for instance): the abelian-group
 cohomology of `X` precomposed with `i_*`. -/
 def abCohomologyPushforward :
-    DeltaFunctor (SheafOfModules.{u} X'.ringCatSheaf) AddCommGrpCat.{u} :=
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} X'.ringCatSheaf) AddCommGrpCat.{u} :=
   (abCohomology π).precomp (modulesPushforward i)
 
 /-- The degree-`n` component of `abCohomologyPushforward π i` is `G ↦ |Hⁿ(X, i_* G)|`. -/
@@ -627,14 +628,14 @@ injective direct image, but `i_* I` is acyclic for global sections (Stacks 01EX 
 `rightAcyclic_modulesPushforward_obj`), and that is all effaceability asks:
 `|Hⁿ⁺¹(X, i_* I)| = 0`. -/
 instance effaceable_abCohomologyPushforward : (abCohomologyPushforward π i).Effaceable :=
-  DeltaFunctor.Effaceable.precomp _ _ fun G =>
+  CategoryTheory.DeltaFunctor.Effaceable.precomp _ _ fun G =>
     ⟨Injective.under G, Injective.ι G, inferInstance, fun n =>
       isZero_abCohomology_obj_of_rightAcyclic π
         (rightAcyclic_modulesPushforward_obj i (Injective.under G)) n⟩
 
 /-- **`G ↦ |Hⁿ(X, i_* G)|` is a universal δ-functor** (Stacks 010T). -/
 instance isUniversal_abCohomologyPushforward : (abCohomologyPushforward π i).IsUniversal :=
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- The degree-zero identification `|H⁰(X, i_* G)| ≅ |H⁰(X', G)|`: both are global sections,
 and `Γ(X, i_* G) = Γ(X', G)` (`pushforwardSecFIso`). -/
@@ -650,19 +651,19 @@ the identity on sections in degree zero (`thickeningIso_hom_app_zero_apply`) and
 compatibility with every connecting morphism (`thickeningIso_hom_comp_δ`) — are exactly
 `pushCohomologyIso_zero` and `pushCohomologyIso_boundary` of the statement of Stacks 07YH. -/
 def thickeningIso : abCohomologyPushforward π i ≅ abCohomology π' :=
-  DeltaFunctor.IsUniversal.isoOfIso (thickeningZeroIso π i π')
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (thickeningZeroIso π i π')
 
 /-- In degree zero, `thickeningIso` is the identity on global sections. -/
 @[simp]
 theorem thickeningIso_hom_app_zero :
     (thickeningIso π i π').hom.app 0 = (thickeningZeroIso π i π').hom :=
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
 
 /-- In degree zero, the inverse of `thickeningIso` is the identity on global sections. -/
 @[simp]
 theorem thickeningIso_inv_app_zero :
     (thickeningIso π i π').inv.app 0 = (thickeningZeroIso π i π').inv :=
-  DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
 
 /-- The components of `thickeningZeroIso`. -/
 theorem thickeningZeroIso_hom_app (G : SheafOfModules.{u} X'.ringCatSheaf) :
@@ -711,7 +712,7 @@ theorem thickeningIso_inv_app_comp_δ_comp_hom_app
       (abCohomology π').δ hS n :=
   (congrArg (((thickeningIso π i π').inv.app n).app S.X₃ ≫ ·)
     (thickeningIso_hom_comp_δ π i π' hS hpS n).symm).trans
-    (DeltaFunctor.inv_hom_id_app_app_assoc _ _ _ _)
+    (CategoryTheory.DeltaFunctor.inv_hom_id_app_app_assoc _ _ _ _)
 
 /-- **`thickeningIso` commutes with the connecting morphisms**, on elements: the connecting
 morphism of `|H(X', -)|` at `S` is that of `|H(X, -)|` at `i_* S`, conjugated by
@@ -728,10 +729,11 @@ theorem thickeningIso_hom_app_δ_apply {S : ShortComplex (SheafOfModules.{u} X'.
 degree-zero component is the identity on global sections is `thickeningIso`. -/
 theorem thickeningIso_unique (η : abCohomologyPushforward π i ⟶ abCohomology π')
     (hη : η.app 0 = (thickeningZeroIso π i π').hom) : η = (thickeningIso π i π').hom :=
-  DeltaFunctor.IsUniversal.hom_ext_zero _ (hη.trans (thickeningIso_hom_app_zero π i π').symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ (hη.trans (thickeningIso_hom_app_zero π i π').symm)
 
 end Pushforward
 
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

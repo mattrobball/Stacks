@@ -72,7 +72,7 @@ morphism from the terminal object of the site of `T` into the base change of `W`
 determines. -/
 def etaleSectionsPullback (M : Sheaf (smallEtaleTopology Z) AddCommGrpCat.{u + 1}) :
     M.obj.obj (op W) ⟶
-      ((etaleAbelianInverseImage.{u, u + 1} p).obj M).obj.obj (op (Etale.mk (𝟙 T))) :=
+      ((etaleAbelianInverseImage.{u, u + 1} p).obj M).obj.obj (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 T))) :=
   ((etaleAbelianInverseImageDirectImageAdj.{u, u + 1} p).unit.app M).hom.app (op W) ≫
     ((etaleAbelianInverseImage.{u, u + 1} p).obj M).obj.map
       (smallEtaleBaseChangeLift p W r hr).op
@@ -88,9 +88,9 @@ theorem etaleSectionsPullback_congr {r r' : T ⟶ W.left} (h : r = r') (hr : r �
 theorem etaleSectionsRestriction_eq_etaleSectionsPullback
     (M : Sheaf (smallEtaleTopology Z) AddCommGrpCat.{u + 1}) :
     etaleSectionsRestriction.{u, u + 1} p M =
-      etaleSectionsPullback p (Etale.mk (𝟙 Z)) p (Category.comp_id p) M := by
-  have h : (isTerminalSmallEtaleBaseChangeEtaleMkId.{u} p).from (Etale.mk (𝟙 T)) =
-      smallEtaleBaseChangeLift p (Etale.mk (𝟙 Z)) p (Category.comp_id p) :=
+      etaleSectionsPullback p (AlgebraicGeometry.Scheme.Etale.mk (𝟙 Z)) p (Category.comp_id p) M := by
+  have h : (isTerminalSmallEtaleBaseChangeEtaleMkId.{u} p).from (AlgebraicGeometry.Scheme.Etale.mk (𝟙 T)) =
+      smallEtaleBaseChangeLift p (AlgebraicGeometry.Scheme.Etale.mk (𝟙 Z)) p (Category.comp_id p) :=
     (isTerminalSmallEtaleBaseChangeEtaleMkId.{u} p).hom_ext _ _
   rw [etaleSectionsRestriction, h]
   rfl
@@ -138,35 +138,35 @@ object `e` and read on the terminal object of the site of `P`, that is restricti
 isomorphism. -/
 theorem bijective_etaleSectionsPullback_self
     (M : Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1}) :
-    Function.Bijective (etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M) := by
+    Function.Bijective (etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M) := by
   let ρ := (etaleAbelianInverseImageRestrictionIso.{u, u + 1} e).app M
-  let κ : (Etale.smallEtaleCompose e).obj (Etale.mk (𝟙 P)) ≅ Etale.mk e :=
+  let κ : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose e).obj (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P)) ≅ AlgebraicGeometry.Scheme.Etale.mk e :=
     MorphismProperty.Over.isoMk (Iso.refl _) rfl
   have hu : ((etaleAbelianInverseImageDirectImageAdj.{u, u + 1} e).unit.app M).hom.app
-        (op (Etale.mk e)) ≫
-      ρ.hom.hom.app (op ((smallEtaleBaseChange e).obj (Etale.mk e))) =
-        M.obj.map ((Etale.smallEtaleComposeBaseChangeAdj e).counit.app (Etale.mk e)).op :=
-    (congrArg (fun z => z.hom.app (op (Etale.mk e)))
+        (op (AlgebraicGeometry.Scheme.Etale.mk e)) ≫
+      ρ.hom.hom.app (op ((smallEtaleBaseChange e).obj (AlgebraicGeometry.Scheme.Etale.mk e))) =
+        M.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e).counit.app (AlgebraicGeometry.Scheme.Etale.mk e)).op :=
+    (congrArg (fun z => z.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk e)))
       (Adjunction.unit_leftAdjointUniq_hom_app (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} e)
         (etaleRestrictionAbelianDirectImageAdj.{u, u + 1} e) M)).trans
-      (etaleRestrictionAbelianDirectImageAdj_unit_app.{u, u + 1} e M (Etale.mk e))
-  have hκ : (Etale.smallEtaleCompose e).map (smallEtaleBaseChangeLift e (Etale.mk e) (𝟙 P)
+      (etaleRestrictionAbelianDirectImageAdj_unit_app.{u, u + 1} e M (AlgebraicGeometry.Scheme.Etale.mk e))
+  have hκ : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose e).map (smallEtaleBaseChangeLift e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P)
         (Category.id_comp e)) ≫
-      (Etale.smallEtaleComposeBaseChangeAdj e).counit.app (Etale.mk e) = κ.hom :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e).counit.app (AlgebraicGeometry.Scheme.Etale.mk e) = κ.hom :=
     MorphismProperty.Over.Hom.ext (pullback.lift_fst _ _ _)
-  have key : etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
-      ρ.hom.hom.app (op (Etale.mk (𝟙 P))) = M.obj.map κ.hom.op := by
+  have key : etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
+      ρ.hom.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P))) = M.obj.map κ.hom.op := by
     have hn := ρ.hom.hom.naturality
-      (smallEtaleBaseChangeLift e (Etale.mk e) (𝟙 P) (Category.id_comp e)).op
+      (smallEtaleBaseChangeLift e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e)).op
     refine (Category.assoc _ _ _).trans ((whisker_eq _ hn).trans
       ((Category.assoc _ _ _).symm.trans ((hu =≫ _).trans ?_)))
     exact (M.obj.map_comp _ _).symm.trans (congrArg (fun z => M.obj.map z.op) hκ)
-  have hiso : IsIso (etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
-      ρ.hom.hom.app (op (Etale.mk (𝟙 P)))) := by
+  have hiso : IsIso (etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
+      ρ.hom.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P)))) := by
     rw [key]
     exact inferInstanceAs (IsIso (M.obj.mapIso κ.op).hom)
-  have : IsIso (etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M) :=
-    IsIso.of_isIso_comp_right _ (ρ.hom.hom.app (op (Etale.mk (𝟙 P))))
+  have : IsIso (etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M) :=
+    IsIso.of_isIso_comp_right _ (ρ.hom.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P))))
   exact ConcreteCategory.bijective_of_isIso _
 
 end Self
@@ -282,21 +282,21 @@ theorem etaleSectionsPullback_comp_squareLeg
     (M : Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1})
     (N : Sheaf (smallEtaleTopology Y') AddCommGrpCat.{u + 1})
     (φ : (etaleAbelianInverseImage.{u, u + 1} c).obj M ⟶ N) :
-    etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
+    etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
         etaleSectionsRestriction.{u, u + 1} c' ((etaleAbelianInverseImage.{u, u + 1} e).obj M) ≫
-          (squareLeg c' e e' c he M N φ).hom.app (op (Etale.mk (𝟙 P'))) =
-      etaleTransposeSection.{u + 1, u} c φ (Etale.mk e) ≫
-        etaleSectionsPullback e' ((smallEtaleBaseChange c).obj (Etale.mk e))
+          (squareLeg c' e e' c he M N φ).hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P'))) =
+      etaleTransposeSection.{u + 1, u} c φ (AlgebraicGeometry.Scheme.Etale.mk e) ≫
+        etaleSectionsPullback e' ((smallEtaleBaseChange c).obj (AlgebraicGeometry.Scheme.Etale.mk e))
           (pullback.lift c' e' he) (pullback.lift_snd _ _ _) N := by
   let N' := (etaleAbelianInverseImage.{u, u + 1} e').obj N
   let leg := squareLeg c' e e' c he M N φ
-  let L₁ := smallEtaleBaseChangeLift e (Etale.mk e) (𝟙 P) (Category.id_comp e)
-  let L₂ := smallEtaleBaseChangeLift c' (Etale.mk (𝟙 P)) c' (Category.comp_id c')
-  let L₃ := smallEtaleBaseChangeLift e' ((smallEtaleBaseChange c).obj (Etale.mk e))
+  let L₁ := smallEtaleBaseChangeLift e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e)
+  let L₂ := smallEtaleBaseChangeLift c' (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P)) c' (Category.comp_id c')
+  let L₃ := smallEtaleBaseChangeLift e' ((smallEtaleBaseChange c).obj (AlgebraicGeometry.Scheme.Etale.mk e))
     (pullback.lift c' e' he) (pullback.lift_snd _ _ _)
-  let κ₁ := (smallEtaleBaseChangeComp' c' e (c' ≫ e) rfl).hom.app (Etale.mk e)
-  let κ₂ := (smallEtaleBaseChangeComp' e' c (c' ≫ e) he).hom.app (Etale.mk e)
-  let κ₂' := (smallEtaleBaseChangeComp' e' c (c' ≫ e) he).inv.app (Etale.mk e)
+  let κ₁ := (smallEtaleBaseChangeComp' c' e (c' ≫ e) rfl).hom.app (AlgebraicGeometry.Scheme.Etale.mk e)
+  let κ₂ := (smallEtaleBaseChangeComp' e' c (c' ≫ e) he).hom.app (AlgebraicGeometry.Scheme.Etale.mk e)
+  let κ₂' := (smallEtaleBaseChangeComp' e' c (c' ≫ e) he).inv.app (AlgebraicGeometry.Scheme.Etale.mk e)
   let uE := ((etaleAbelianInverseImageDirectImageAdj.{u, u + 1} e).unit.app M).hom
   let uC := ((etaleAbelianInverseImageDirectImageAdj.{u, u + 1} c').unit.app
     ((etaleAbelianInverseImage.{u, u + 1} e).obj M)).hom
@@ -304,23 +304,23 @@ theorem etaleSectionsPullback_comp_squareLeg
   -- the transpose of the leg, on sections over `e`
   have TR := squareLeg_transpose c' e e' c he M N φ
   rw [Adjunction.homEquiv_unit] at TR
-  have hTR := congrArg (fun z => z.hom.app (op (Etale.mk e))) TR
+  have hTR := congrArg (fun z => z.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk e))) TR
   have hk₂h : ((etaleAbelianDirectImageCompIso'.{u, u + 1} e' c (c' ≫ e) he).hom.app N').hom.app
-      (op (Etale.mk e)) = N'.obj.map κ₂.op :=
-    smallEtalePushforwardComp'_hom_app_hom_app e' c (c' ≫ e) he _ N' (op (Etale.mk e))
+      (op (AlgebraicGeometry.Scheme.Etale.mk e)) = N'.obj.map κ₂.op :=
+    smallEtalePushforwardComp'_hom_app_hom_app e' c (c' ≫ e) he _ N' (op (AlgebraicGeometry.Scheme.Etale.mk e))
   have hinv : N'.obj.map κ₂.op ≫ N'.obj.map κ₂'.op = 𝟙 _ := by
     rw [← N'.obj.map_comp, ← op_comp, Iso.inv_hom_id_app, op_id, N'.obj.map_id]
   -- the geometry
   have hobj : L₂ ≫ (smallEtaleBaseChange c').map L₁ = L₃ ≫ κ₂' ≫ κ₁ := by
-    have h₂ := smallEtaleBaseChangeComp'_fst_fst e' c (c' ≫ e) he (Etale.mk e)
-    have h₁ := smallEtaleBaseChangeComp'_fst_fst c' e (c' ≫ e) rfl (Etale.mk e)
+    have h₂ := smallEtaleBaseChangeComp'_fst_fst e' c (c' ≫ e) he (AlgebraicGeometry.Scheme.Etale.mk e)
+    have h₁ := smallEtaleBaseChangeComp'_fst_fst c' e (c' ≫ e) rfl (AlgebraicGeometry.Scheme.Etale.mk e)
     have hκ : κ₂'.left ≫ κ₂.left = 𝟙 _ :=
       congrArg (fun z => z.left) ((smallEtaleBaseChangeComp' e' c (c' ≫ e) he).inv_hom_id_app
-        (Etale.mk e))
-    have hL₃ : L₃.left ≫ pullback.fst ((smallEtaleBaseChange c).obj (Etale.mk e)).hom e' =
+        (AlgebraicGeometry.Scheme.Etale.mk e))
+    have hL₃ : L₃.left ≫ pullback.fst ((smallEtaleBaseChange c).obj (AlgebraicGeometry.Scheme.Etale.mk e)).hom e' =
         pullback.lift c' e' he := pullback.lift_fst _ _ _
-    have hL₂ : L₂.left ≫ pullback.fst (Etale.mk (𝟙 P)).hom c' = c' := pullback.lift_fst _ _ _
-    have hL₁ : L₁.left ≫ pullback.fst (Etale.mk e).hom e = 𝟙 P := pullback.lift_fst _ _ _
+    have hL₂ : L₂.left ≫ pullback.fst (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P)).hom c' = c' := pullback.lift_fst _ _ _
+    have hL₁ : L₁.left ≫ pullback.fst (AlgebraicGeometry.Scheme.Etale.mk e).hom e = 𝟙 P := pullback.lift_fst _ _ _
     have hm := smallEtaleBaseChange_map_left_fst c' L₁
     refine smallEtaleBaseChange_hom_ext c' (pullback.hom_ext ?_ ?_)
     · exact (hobj_left_algebra hm hL₂ hL₁).trans (hobj_right_algebra h₁ h₂ hκ hL₃
@@ -330,19 +330,19 @@ theorem etaleSectionsPullback_comp_squareLeg
           (smallEtaleBaseChange_fst_snd c' e (L₃ ≫ κ₂' ≫ κ₁)).symm).trans
             (Category.assoc _ _ _).symm)
   have hk₁ : ((etaleAbelianDirectImageCompIso'.{u, u + 1} c' e (c' ≫ e) rfl).hom.app N').hom.app
-      (op (Etale.mk e)) = N'.obj.map κ₁.op :=
-    smallEtalePushforwardComp'_hom_app_hom_app c' e (c' ≫ e) rfl _ N' (op (Etale.mk e))
+      (op (AlgebraicGeometry.Scheme.Etale.mk e)) = N'.obj.map κ₁.op :=
+    smallEtalePushforwardComp'_hom_app_hom_app c' e (c' ≫ e) rfl _ N' (op (AlgebraicGeometry.Scheme.Etale.mk e))
   have hgeom : N'.obj.map (L₂ ≫ (smallEtaleBaseChange c').map L₁).op =
       N'.obj.map κ₁.op ≫ N'.obj.map κ₂'.op ≫ N'.obj.map L₃.op := by
     rw [← N'.obj.map_comp, ← N'.obj.map_comp, ← op_comp, ← op_comp, hobj,
       Category.assoc]
   -- the left-hand side
-  have hL : etaleSectionsPullback e (Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
+  have hL : etaleSectionsPullback e (AlgebraicGeometry.Scheme.Etale.mk e) (𝟙 P) (Category.id_comp e) M ≫
       etaleSectionsRestriction.{u, u + 1} c' ((etaleAbelianInverseImage.{u, u + 1} e).obj M) ≫
-        leg.hom.app (op (Etale.mk (𝟙 P'))) =
-      (uE.app (op (Etale.mk e)) ≫ (uC.app (op ((smallEtaleBaseChange e).obj (Etale.mk e))) ≫
+        leg.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 P'))) =
+      (uE.app (op (AlgebraicGeometry.Scheme.Etale.mk e)) ≫ (uC.app (op ((smallEtaleBaseChange e).obj (AlgebraicGeometry.Scheme.Etale.mk e))) ≫
         leg.hom.app (op ((smallEtaleBaseChange c').obj
-          ((smallEtaleBaseChange e).obj (Etale.mk e)))))) ≫
+          ((smallEtaleBaseChange e).obj (AlgebraicGeometry.Scheme.Etale.mk e)))))) ≫
         N'.obj.map (L₂ ≫ (smallEtaleBaseChange c').map L₁).op := by
     have n1 := uC.naturality L₁.op
     have n2 := leg.hom.naturality (L₂ ≫ (smallEtaleBaseChange c').map L₁).op

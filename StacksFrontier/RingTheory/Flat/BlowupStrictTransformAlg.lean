@@ -87,7 +87,7 @@ additive isomorphism with `f (t • x) = e t • f x`.  Then `N` is a finitely p
 Restricting scalars along `e` makes `N'` a `T`-module which is finitely presented over `T`,
 because `T'` is finitely presented over `T` (it is free of rank one, via `e`) and
 `Module.FinitePresentation.trans` composes; `f` is then a `T`-linear isomorphism. -/
-theorem Module.FinitePresentation.of_ringEquiv {T : Type u} [CommRing T] {T' : Type v}
+theorem _root_.Stacks.Module.FinitePresentation.of_ringEquiv {T : Type u} [CommRing T] {T' : Type v}
     [CommRing T'] (e : T ≃+* T') {N : Type w} [AddCommGroup N] [Module T N] {N' : Type*}
     [AddCommGroup N'] [Module T' N'] [Module.FinitePresentation T' N'] (f : N ≃+ N')
     (hf : ∀ (t : T) (x : N), f (t • x) = e t • f x) : Module.FinitePresentation T N := by
@@ -109,7 +109,7 @@ theorem Module.FinitePresentation.of_ringEquiv {T : Type u} [CommRing T] {T' : T
 The proof is the same as for `Module.FinitePresentation.of_ringEquiv`: restricting scalars along
 `e` makes `N'` a flat `T`-module because `T'` is flat over `T`, and `f` is then a `T`-linear
 isomorphism. -/
-theorem Module.Flat.of_ringEquiv {T : Type u} [CommRing T] {T' : Type v} [CommRing T']
+theorem _root_.Stacks.Module.Flat.of_ringEquiv {T : Type u} [CommRing T] {T' : Type v} [CommRing T']
     (e : T ≃+* T') {N : Type w} [AddCommGroup N] [Module T N] {N' : Type*} [AddCommGroup N']
     [Module T' N'] [Module.Flat T' N'] (f : N ≃+ N')
     (hf : ∀ (t : T) (x : N), f (t • x) = e t • f x) : Module.Flat T N := by
@@ -510,7 +510,7 @@ of the finite free module is flat over that quotient model.
 What is *not* asserted is any relation between these vectors and a presentation of `M`; supplying
 that is gaps 2 and 3 of the implementation notes of
 `StacksFrontier.RingTheory.Flat.BlowupFlatten`. -/
-theorem exists_blowupChart_flat_model (hdom : Dominates R A)
+theorem exists_blowupChart_flat_model (hdom : AffineBlowup.Dominates R A)
     (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (n : ℕ) (M : Type w) [AddCommGroup M]
     [Module (MvPolynomial (Fin n) R) M] [Module.Finite (MvPolynomial (Fin n) R) M] :
     ∃ (r m : ℕ) (c : AdmissibleChart R A)

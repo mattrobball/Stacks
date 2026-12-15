@@ -84,10 +84,11 @@ on all of `QCoh(𝒪_X)`, is
 * [Stacks Project, Tag 0BDX](https://stacks.math.columbia.edu/tag/0BDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -356,7 +357,7 @@ attribute [local instance] isOpenImmersion_over_comp_left
 taken from the inverse of the equivalence of Tag 0FZD. -/
 def affineSourceKernel (hF : affineOpenRightExactLinearCoproductFunctor R X Y F)
     {X' : Over (Spec (.of R))} [IsAffine X'.left] (f : X' ⟶ X) [IsOpenImmersion f.left] :
-    Scheme.QuasicoherentModules (pullback X'.hom Y.hom) :=
+    Scheme.QuasicoherentModules (Limits.pullback X'.hom Y.hom) :=
   letI : IsAffineHom f.left := isAffineHom_left_of_isAffine_left R X f
   (integralTransformQcohEquivalence R X' Y).inverse.obj
     ⟨quasicoherentPushforward f.left ⋙ F,
@@ -382,7 +383,7 @@ def affineSourceKernelIso (hF : affineOpenRightExactLinearCoproductFunctor R X Y
 Tag 0FZD is fully faithful, so an isomorphism of integral transforms on an affine source comes
 from an isomorphism of kernels. -/
 def kernelIsoOfIntegralTransformIso [IsAffine X.left]
-    {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)}
+    {K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)}
     (e : quasicoherentIntegralTransform R X Y K ≅ quasicoherentIntegralTransform R X Y L) :
     K ≅ L :=
   haveI : (integralTransformQcohFunctorLift R X Y).Full :=
@@ -452,3 +453,4 @@ end Compatibility
 end AlgebraicGeometry
 
 end
+end Stacks

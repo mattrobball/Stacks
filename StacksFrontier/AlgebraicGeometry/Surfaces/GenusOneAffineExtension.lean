@@ -58,9 +58,11 @@ usable is that every other datum of the numerical type has been eliminated from 
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The weighted Cartan matrix of a Dynkin shape: twice the weight factor on the diagonal,
 minus the larger of the two weight factors along an edge, and zero elsewhere. It is `-1/w`
@@ -221,3 +223,4 @@ public theorem affine_system_of_erase_leaf {t : ℕ} (T : NumericalType)
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

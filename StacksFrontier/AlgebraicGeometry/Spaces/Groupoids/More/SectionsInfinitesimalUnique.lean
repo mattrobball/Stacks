@@ -49,17 +49,19 @@ comorphisms (`AlgebraicGeometry.Space.eq_of_restrictedSharpThroughThickening_eq`
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
   (hU₀ : Space.IsFirstOrderThickening C S hS G.objects U₀.val)
@@ -116,3 +118,4 @@ noncomputable def infinitesimalSectionDifferenceOfExists
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

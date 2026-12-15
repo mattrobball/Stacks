@@ -36,7 +36,7 @@ open CategoryTheory CategoryTheory.Limits
 
 /-- A property respecting isomorphisms which holds for the second leg of a pullback square holds
 for the second projection of the chosen pullback. -/
-private theorem pullback_snd_of_isPullback {C : Type*} [Category C] {P : MorphismProperty C}
+private theorem _root_.Stacks.pullback_snd_of_isPullback {C : Type*} [Category C] {P : MorphismProperty C}
     [P.RespectsIso] {A X Y Z : C} {fst : A ⟶ X} {snd : A ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     [HasPullback f g] (h : IsPullback fst snd f g) (hs : P snd) : P (pullback.snd f g) := by
   rw [← (Iso.inv_comp_eq _).2 h.isoPullback_hom_snd.symm]
@@ -79,7 +79,7 @@ variable {C : Type*} [Category.{u} C]
 
 /-- The subfunctor of `F₀` whose sections over `T` are those which, lifted one universe up, lie
 in the image of a monomorphism `m : Z ⟶ F₀ ⋙ uliftFunctor`. -/
-def downRangeSubfunctor {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
     (m : Z ⟶ F₀ ⋙ uliftFunctor.{u + 1}) : Subfunctor F₀ where
   obj T := {x | ∃ z, m.app T z = ULift.up x}
   map {T T'} h := by
@@ -90,12 +90,12 @@ def downRangeSubfunctor {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1
 
 /-- The universe lift of `AlgebraicGeometry.FormalSpace.downRangeSubfunctor m` is isomorphic to
 the source of the monomorphism `m`. -/
-noncomputable def downRangeSubfunctorIso {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
+noncomputable def _root_.Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
     (m : Z ⟶ F₀ ⋙ uliftFunctor.{u + 1}) [Mono m] :
-    Z ≅ (downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1} := by
+    Z ≅ (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1} := by
   have hinj (T : Cᵒᵖ) : Function.Injective (m.app T) :=
     (mono_iff_injective (m.app T)).1 ((NatTrans.mono_iff_mono_app m).1 inferInstance T)
-  let α : Z ⟶ (downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1} :=
+  let α : Z ⟶ (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1} :=
     { app T := ↾fun z ↦ ULift.up ⟨(m.app T z).down, ⟨z, rfl⟩⟩
       naturality T T' h := by
         ext z
@@ -111,10 +111,10 @@ noncomputable def downRangeSubfunctorIso {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒ�
   exact asIso α
 
 /-- The comparison isomorphism is compatible with the two inclusions. -/
-theorem downRangeSubfunctorIso_hom_comp {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso_hom_comp {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
     (m : Z ⟶ F₀ ⋙ uliftFunctor.{u + 1}) [Mono m] :
-    (downRangeSubfunctorIso m).hom ≫
-      Functor.whiskerRight (downRangeSubfunctor m).ι uliftFunctor.{u + 1} = m := by
+    (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso m).hom ≫
+      Functor.whiskerRight (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).ι uliftFunctor.{u + 1} = m := by
   ext T z
   rfl
 
@@ -122,33 +122,33 @@ end DownRange
 
 /-- If `Z` is a sheaf, then the subfunctor `AlgebraicGeometry.FormalSpace.downRangeSubfunctor m`
 cut out by a monomorphism `m : Z ⟶ F₀ ⋙ uliftFunctor` is a sheaf. -/
-theorem isSheaf_downRangeSubfunctor {C : Type (u + 1)} [Category.{u} C]
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isSheaf_downRangeSubfunctor {C : Type (u + 1)} [Category.{u} C]
     (J : GrothendieckTopology C) {F₀ : Cᵒᵖ ⥤ Type u} {Z : Cᵒᵖ ⥤ Type (u + 1)}
     (m : Z ⟶ F₀ ⋙ uliftFunctor.{u + 1}) [Mono m] (hZ : Presheaf.IsSheaf J Z) :
-    Presheaf.IsSheaf J (downRangeSubfunctor m).toFunctor := by
-  have h : Presheaf.IsSheaf J ((downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1}) :=
-    (Presheaf.isSheaf_of_iso_iff (downRangeSubfunctorIso m)).1 hZ
+    Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).toFunctor := by
+  have h : Presheaf.IsSheaf J ((Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).toFunctor ⋙ uliftFunctor.{u + 1}) :=
+    (Presheaf.isSheaf_of_iso_iff (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso m)).1 hZ
   rw [isSheaf_iff_isSheaf_of_type] at h
   rwa [isSheaf_iff_isSheaf_of_type, ← Presieve.isSheaf_comp_uliftFunctor_iff]
 
 /-- If `fst, snd` is a pullback of `f` and `𝟙 Y ≫ g`, it is a pullback of `f` and `g`. -/
-private theorem isPullback_of_id_comp {C : Type*} [Category C] {P X Y Z : C}
+private theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isPullback_of_id_comp {C : Type*} [Category C] {P X Y Z : C}
     {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback fst snd f (𝟙 Y ≫ g)) : IsPullback fst snd f g := by
   rwa [Category.id_comp] at h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Effective descent for thickenings -/
 
 /-- Effective descent along a surjective étale morphism of the big fppf site of `S` holds for the
 thickenings. -/
 @[stacks 02W8 "effective descent along a surjective étale chart of the site, for thickenings"]
-theorem isEffectiveDescentAlongSurjectiveEtale_isThickening :
-    Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isEffectiveDescentAlongSurjectiveEtale_isThickening :
+    Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
       (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) := by
-  refine Space.isEffectiveDescentAlongSurjectiveEtale_of_le
-    (Space.isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_locallyQuasiFinite_inf_lft
+  refine Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_of_le
+    (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_locallyQuasiFinite_inf_lft
       B S hS) ?_
   intro V W q hq
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion q := hq.1
@@ -159,30 +159,30 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isThickening :
 /-- Let `X` be a formal algebraic space over `S` with atlas `{X_i ⟶ X}` by affine formal
 algebraic spaces and let `ι : R ⟶ X` be a monomorphism of fppf sheaves whose base change along
 each `X_i` is a representable thickening. Then `ι` is a representable thickening. -/
-theorem isRepresentableThickening_of_isPullback_etale_cover
-    [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
-    {X R : FppfSheaf B S hS} (ι : R ⟶ X) (hmono : Mono ι) {I : Type (u + 1)}
-    (Xi Ri : I → FppfSheaf B S hS) (f : ∀ i, Xi i ⟶ X) (k : ∀ i, Ri i ⟶ R)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isRepresentableThickening_of_isPullback_etale_cover
+    [HasColimitsOfSize.{u + 1, u + 1} (Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)]
+    {X R : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (ι : R ⟶ X) (hmono : Mono ι) {I : Type (u + 1)}
+    (Xi Ri : I → Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS) (f : ∀ i, Xi i ⟶ X) (k : ∀ i, Ri i ⟶ R)
     (j : ∀ i, Ri i ⟶ Xi i) (hsq : ∀ i, IsPullback (k i) (j i) ι (f i))
-    (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
-      Space.HasPropertyULift.{u + 1} B S hS
-        (fun _ _ q ↦ Space.IsEtaleULift.{u + 1} B S hS q.hom) (f i).hom hfi)
+    (hf : ∀ i, ∃ hfi : Stacks.AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
+      Stacks.AlgebraicGeometry.Space.HasPropertyULift.{u + 1} B S hS
+        (fun _ _ q ↦ Stacks.AlgebraicGeometry.Space.IsEtaleULift.{u + 1} B S hS q.hom) (f i).hom hfi)
     (hcover : Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
-    (hj : ∀ i, Space.IsRepresentableThickeningULift.{u + 1} B S hS (j i).hom) :
-    Space.IsRepresentableThickeningULift.{u + 1} B S hS ι.hom := by
+    (hj : ∀ i, Stacks.AlgebraicGeometry.Space.IsRepresentableThickeningULift.{u + 1} B S hS (j i).hom) :
+    Stacks.AlgebraicGeometry.Space.IsRepresentableThickeningULift.{u + 1} B S hS ι.hom := by
   classical
-  let Hs := BigFppfOver.toScheme B S hS
+  let Hs := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let Q := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) Hs
-  let Pf := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
-  let Wf : ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
-    (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
+  let Pf := sheafToPresheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))
+  let Wf : ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤ ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
+    (Functor.whiskeringRight (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
       uliftFunctor.{u + 1}
   have _ : Q.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
   intro a g₀
-  let ga : FppfSheaf B S hS := ⟨(uliftYoneda.{u + 1}).obj a,
-    (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS a).isSheaf⟩
+  let ga : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS := ⟨(uliftYoneda.{u + 1}).obj a,
+    (Stacks.AlgebraicGeometry.Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS a).isSheaf⟩
   let g : ga ⟶ X := ⟨g₀⟩
   let m : (pullback ι g).obj ⟶ yoneda.obj a ⋙ uliftFunctor.{u + 1} :=
     Pf.map (pullback.snd ι g)
@@ -193,12 +193,12 @@ theorem isRepresentableThickening_of_isPullback_etale_cover
     infer_instance
   have hmm : Mono m :=
     MorphismProperty.of_isPullback (P := MorphismProperty.monomorphisms _) hZP hmonoP
-  let G₀ := (downRangeSubfunctor m).toFunctor
-  let f₀ : G₀ ⟶ yoneda.obj a := (downRangeSubfunctor m).ι
-  let eZ : (pullback ι g).obj ≅ Wf.obj G₀ := downRangeSubfunctorIso m
-  have heZ : eZ.hom ≫ Wf.map f₀ = m := downRangeSubfunctorIso_hom_comp m
+  let G₀ := (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).toFunctor
+  let f₀ : G₀ ⟶ yoneda.obj a := (Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctor m).ι
+  let eZ : (pullback ι g).obj ≅ Wf.obj G₀ := Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso m
+  have heZ : eZ.hom ≫ Wf.map f₀ = m := Stacks.AlgebraicGeometry.FormalSpace.downRangeSubfunctorIso_hom_comp m
   obtain ⟨W, V, w, p, v, hwsurj, hwet, hpthick, hvpb⟩ :=
-    exists_etale_atlas_of_pullback_thickening B S hS ι Xi Ri f k j hsq hf hcover hj a g₀
+    Stacks.AlgebraicGeometry.FormalSpace.exists_etale_atlas_of_pullback_thickening B S hS ι Xi Ri f k j hsq hf hcover hj a g₀
   have hvw : v ≫ ι.hom =
       ((uliftYoneda.{u + 1}).map p ≫ (uliftYoneda.{u + 1}).map w) ≫ g₀ :=
     hvpb.w.trans (Category.assoc _ _ _).symm
@@ -227,25 +227,25 @@ theorem isRepresentableThickening_of_isPullback_etale_cover
     simpa only [Functor.map_comp] using hb.w
   have hqsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) Hs)) (yoneda.map w) :=
-    (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 hwsurj
+    (Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 hwsurj
   have hqetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u}) Hs)) (yoneda.map w) :=
-    (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 hwet
+    (Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 hwet
   have hV : Q.presheaf (pullback.snd f₀ (yoneda.map w)) := by
     have hpres : Q.presheaf (yoneda.map p) :=
       MorphismProperty.relative_map (F := yoneda) hpthick
-    exact pullback_snd_of_isPullback hsmall hpres
-  have h03I2 := Space.isAlgebraicSpace_and_presheaf_of_surjectiveEtaleChart_of_descent
+    exact Stacks.pullback_snd_of_isPullback hsmall hpres
+  have h03I2 := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_and_presheaf_of_surjectiveEtaleChart_of_descent
     (P := (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}))
-    (isEffectiveDescentAlongSurjectiveEtale_isThickening B S hS)
-    (isSheaf_downRangeSubfunctor (BigFppfOver.topology B S hS) m (pullback ι g).property)
-    (isAlgebraicSpace_yoneda B S hS a) hqsurj hqetale hV
+    (Stacks.AlgebraicGeometry.FormalSpace.isEffectiveDescentAlongSurjectiveEtale_isThickening B S hS)
+    (Stacks.AlgebraicGeometry.FormalSpace.isSheaf_downRangeSubfunctor (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) m (pullback ι g).property)
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS a) hqsurj hqetale hV
   have hmQ : Q.relative uliftYoneda.{u + 1} m := by
     have _ : (Q.relative uliftYoneda.{u + 1}).RespectsIso :=
       (MorphismProperty.relative_isStableUnderBaseChange
         (F := uliftYoneda.{u + 1}) Q).respectsIso
     have h1 : Q.relative uliftYoneda.{u + 1} (Wf.map f₀) :=
-      Space.relative_ulift_of_presheaf Q f₀ h03I2.2
+      Stacks.AlgebraicGeometry.Space.relative_ulift_of_presheaf Q f₀ h03I2.2
     have h2 : Q.relative uliftYoneda.{u + 1} (eZ.hom ≫ Wf.map f₀) :=
       MorphismProperty.RespectsIso.precomp _ eZ.hom (Wf.map f₀) h1
     rwa [heZ] at h2
@@ -253,7 +253,7 @@ theorem isRepresentableThickening_of_isPullback_etale_cover
       (hmQ.rep.fst (𝟙 ((uliftYoneda.{u + 1}).obj a)) ≫ Pf.map (pullback.fst ι g))
       ((uliftYoneda.{u + 1}).map (hmQ.rep.snd (𝟙 ((uliftYoneda.{u + 1}).obj a))))
       ι.hom g₀ :=
-    isPullback_of_id_comp
+    Stacks.AlgebraicGeometry.FormalSpace.isPullback_of_id_comp
       ((hmQ.rep.isPullback (𝟙 ((uliftYoneda.{u + 1}).obj a))).paste_horiz hZP)
   exact ⟨hmQ.rep.pullback (𝟙 ((uliftYoneda.{u + 1}).obj a)),
     hmQ.rep.fst (𝟙 ((uliftYoneda.{u + 1}).obj a)) ≫ Pf.map (pullback.fst ι g),

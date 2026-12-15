@@ -82,17 +82,19 @@ the chosen presheaf-level fibre product would only have to be undone again.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Where the universal openness of Stacks 01UA enters -/
 
@@ -109,11 +111,11 @@ In the application the hypothesis is supplied by `AlgebraicGeometry.UniversallyO
 which is Stacks 01UA: the covering morphism of the descent datum is surjective and étale, hence
 flat and locally of finite presentation. -/
 theorem presheafIsOpenMap_yoneda_map_of_universallyOpen {V U : BigFppfOver B S hS} (w : V ⟶ U)
-    (hw : UniversallyOpen ((BigFppfOver.toScheme B S hS).map w)) :
-    (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hw : AlgebraicGeometry.UniversallyOpen ((BigFppfOver.toScheme B S hS).map w)) :
+    (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map w) := by
-  have hle : (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u}) ≤
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u}) := fun _ _ f hf =>
+  have hle : (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ f hf =>
     have := hf
     f.isOpenMap
   exact MorphismProperty.relative_monotone
@@ -132,7 +134,7 @@ This is the openness of the set of points which
 `AlgebraicGeometry.Space.presheaf_isOpenImmersion_ι_openSubspaceOfPoints` asks for, and the
 hypothesis on `g` is where Stacks 01UA is consumed. -/
 theorem isOpen_image_pointsMap_of_isOpen (g : yoneda.obj V ⟶ G)
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {T : Set ((BigFppfOver.toScheme B S hS).obj V)} (hT : IsOpen T) :
     IsOpen (pointsMap B S hS (yoneda.obj V) g '' (pointsToScheme B S hS V ⁻¹' T)) :=
@@ -148,7 +150,7 @@ No hypothesis is placed on `G`: in the application `G` is the fibre product
 `AlgebraicGeometry.Space.presheaf_isOpenImmersion_ι_openSubspaceOfPoints` asks only for
 openness of the set of points. -/
 theorem presheaf_isOpenImmersion_ι_openSubspaceOfPoints_image (g : yoneda.obj V ⟶ G)
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {T : Set ((BigFppfOver.toScheme B S hS).obj V)} (hT : IsOpen T) :
     IsOpenImmersion B S hS (openSubspaceOfPoints B S hS G
@@ -188,7 +190,7 @@ theorem image_pointsToScheme_preimage_image_pointsMap {D : BigFppfOver B S hS}
 /-- The saturation of an open subset of the chart is open: it is the part of the chart lying
 over an open set of points. -/
 theorem isOpen_preimage_image_pointsMap (g : yoneda.obj V ⟶ G)
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {T : Set ((BigFppfOver.toScheme B S hS).obj V)} (hT : IsOpen T) :
     IsOpen (pointsToScheme B S hS V ''
@@ -207,7 +209,7 @@ affines: `W¹ ×_S X` is then affine, hence quasi-compact, and `W` is a continuo
 theorem isCompact_preimage_image_pointsMap {D : BigFppfOver B S hS}
     (g : yoneda.obj V ⟶ G) {π₁ π₂ : D ⟶ V}
     (sq : IsPullback (yoneda.map π₁) (yoneda.map π₂) g g)
-    (hπ₁ : QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
+    (hπ₁ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
     {T : Set ((BigFppfOver.toScheme B S hS).obj V)} (hTopen : IsOpen T) (hTcomp : IsCompact T) :
     IsCompact (pointsToScheme B S hS V ''
       (pointsMap B S hS (yoneda.obj V) g ⁻¹'
@@ -245,7 +247,7 @@ across the identification of
 `AlgebraicGeometry.Space.range_yoneda_map_eq_preimage_openSubspaceOfPoints`; the open subscheme
 itself is produced inside the site by `AlgebraicGeometry.exists_restrict_bigFppfOver`. -/
 theorem exists_isPullback_ι_openSubspaceOfPoints_image (g : yoneda.obj V ⟶ G)
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {T : Set ((BigFppfOver.toScheme B S hS).obj V)} (hT : IsOpen T) :
     ∃ (b : BigFppfOver B S hS) (i : b ⟶ V)
@@ -275,9 +277,9 @@ theorem exists_isPullback_ι_openSubspaceOfPoints_image (g : yoneda.obj V ⟶ G)
   have hkey : Subfunctor.range (yoneda.map i) =
       (openSubspaceOfPoints B S hS G W).preimage g :=
     range_yoneda_map_eq_preimage_openSubspaceOfPoints B S hS W g i Vsat hirange hiuniv hpoints
-  have hsq := Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS G W) g
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS G W) g
   have hmono : Mono i := inverseImage_isOpenImmersion_le_monomorphisms i hi
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
   refine ⟨b, i, Subfunctor.lift (yoneda.map i) hkey.le ≫
     (openSubspaceOfPoints B S hS G W).fromPreimage g, hi, hirange, ?_⟩
   refine IsPullback.of_iso_pullback
@@ -300,7 +302,7 @@ can be carried out on the chart: a set of points of the descended sheaf is open 
 part in the chart is. -/
 theorem isQuotientMap_pointsMap_of_presheafIsOpenMap (g : yoneda.obj V ⟶ G)
     (hsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V) g))
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     Topology.IsQuotientMap (pointsMap B S hS (yoneda.obj V) g) :=
   (isOpenMap_pointsMap_of_presheafIsOpenMap B S hS g hg).isQuotientMap
@@ -321,3 +323,4 @@ theorem iUnion_image_pointsMap_eq_univ (g : yoneda.obj V ⟶ G)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

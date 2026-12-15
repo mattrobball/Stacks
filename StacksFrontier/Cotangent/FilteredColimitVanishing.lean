@@ -51,15 +51,17 @@ of complexes are computed degreewise.
 * [Stacks Project, Tag 08R2](https://stacks.math.columbia.edu/tag/08R2)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A complex of modules which vanishes in the derived category is exact in every degree. -/
 theorem exactAt_of_isZero_Q {R : Type u} [CommRing R]
@@ -144,6 +146,7 @@ theorem functorShortComplex_exact {I : Type u} [SmallCategory I]
 end CochainComplex
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- A colimit cocone on a diagram of commutative rings over a directed index set exhibits its
 vertex as the elementwise directed colimit of the diagram. -/
@@ -171,6 +174,7 @@ theorem isDirectedColimitOfTypes_of_isColimit
 end CommRingCat
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 -- Keep the filtered-colimit instance from the proof imports from changing the
 -- `colimit` elaboration in the statement.
@@ -287,3 +291,4 @@ theorem cotangentComplex_isZero_of_filtered_colimit
 end CommAlgCat
 
 end
+end Stacks

@@ -42,8 +42,8 @@ lemma comp_geometricFrobenius_left_eq_specMap_comp (U : Over (Spec (.of k)))
       Spec.map (CommRingCat.ofHom (arithmeticFrobenius k kbar p q hcard).toAlgHom.toRingHom) ≫
         a := by
   have hk : IsInCharacteristic (Spec (.of kbar)) p := isInCharacteristic_specAlgebraMap k kbar p
-  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← absoluteFrobeniusPow_naturality a p hk,
-    specMap_eq_absoluteFrobeniusPow _ p q hk (fun z => by
+  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← AlgebraicGeometry.absoluteFrobeniusPow_naturality a p hk,
+    AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p q hk (fun z => by
       simp [arithmeticFrobenius, iterateFrobenius_def])]
 
 /-- **A twisted Frobenius has no fixed point over a scheme without rational points.** Let

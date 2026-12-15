@@ -61,12 +61,14 @@ and `g^*` is `AlgebraicGeometry.Stack.FlatFppf.derivedModuleRestriction`, the fu
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
@@ -77,7 +79,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   wEqualsLocallyBijective_fppf_addCommGrpCat hasSheafify_associatedTopology_ab
   wEqualsLocallyBijective_fppfTopology_addCommGrpCat Stacks.essentiallySmall_over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The covering-pullback condition of Stacks 00WV for the inclusion of the flat-fppf site, read
@@ -363,3 +365,4 @@ end StandardModels
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

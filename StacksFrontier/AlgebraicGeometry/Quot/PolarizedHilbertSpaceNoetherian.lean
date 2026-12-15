@@ -47,11 +47,13 @@ Stacks 03BX.
 * [Stacks Project, Tag 0E96](https://stacks.math.columbia.edu/tag/0E96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,29 +61,29 @@ universe u
 over `Spec(ℤ)` gives both halves of `AlgebraicGeometry.IsNoetherian`: local finite type over the
 Noetherian ring `ULift ℤ` makes the scheme locally Noetherian, and quasi-compactness over the
 affine `Spec(ℤ)` makes it compact. -/
-theorem noetherianSpace_of_isProper_terminal_from {X : Scheme.{u}}
-    (hX : IsProper (terminal.from X)) : NoetherianSpace X := by
+theorem noetherianSpace_of_isProper_terminal_from {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : AlgebraicGeometry.IsProper (terminal.from X)) : NoetherianSpace X := by
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   have := ProjectiveQuot.isProper_of_isProper_terminal_from hX
-    (specULiftZIsTerminal.from X)
+    (AlgebraicGeometry.specULiftZIsTerminal.from X)
   have : CompactSpace X :=
-    QuasiCompact.compactSpace_of_compactSpace (specULiftZIsTerminal.from X)
-  have : IsLocallyNoetherian X :=
-    LocallyOfFiniteType.isLocallyNoetherian (specULiftZIsTerminal.from X)
-  have : IsNoetherian X := ⟨⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.specULiftZIsTerminal.from X)
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.specULiftZIsTerminal.from X)
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   infer_instance
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- A scheme of the big fppf site, read as an object of the site over a terminal base scheme:
 the structure morphism is the unique morphism to the base. -/
-def terminalSiteObject (hT : IsTerminal (B.obj hS)) {X : Scheme.{u}} (hX : B.Contains X) :
+def terminalSiteObject (hT : IsTerminal (B.obj hS)) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) :
     BigFppfOver B S hS :=
   Over.mk (hT.from (B.obj hX))
 
 /-- The underlying scheme of `AlgebraicGeometry.terminalSiteObject` at `X` is `X`. -/
 @[simp]
-theorem toScheme_obj_terminalSiteObject (hT : IsTerminal (B.obj hS)) {X : Scheme.{u}}
+theorem toScheme_obj_terminalSiteObject (hT : IsTerminal (B.obj hS)) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) :
     (BigFppfOver.toScheme B S hS).obj (terminalSiteObject B hS hT hX) = X :=
   rfl
@@ -89,7 +91,7 @@ theorem toScheme_obj_terminalSiteObject (hT : IsTerminal (B.obj hS)) {X : Scheme
 /-- The morphisms of the big fppf site over a terminal base from an object `T` to a scheme `X` of
 the site are the morphisms of schemes from the underlying scheme of `T` to `X`: the compatibility
 with the structure morphisms is automatic. -/
-def homTerminalSiteObjectEquiv (hT : IsTerminal (B.obj hS)) {X : Scheme.{u}}
+def homTerminalSiteObjectEquiv (hT : IsTerminal (B.obj hS)) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (T : BigFppfOver B S hS) :
     (T ⟶ terminalSiteObject B hS hT hX) ≃
       ((BigFppfOver.toScheme B S hS).obj T ⟶ X) where
@@ -100,7 +102,7 @@ def homTerminalSiteObjectEquiv (hT : IsTerminal (B.obj hS)) {X : Scheme.{u}}
 
 /-- **The presheaf represented on the site by a scheme of the site, over a terminal base.** It is
 the restriction to the site of the presheaf represented by that scheme on all schemes. -/
-def yonedaTerminalSiteObjectIso (hT : IsTerminal (B.obj hS)) {X : Scheme.{u}}
+def yonedaTerminalSiteObjectIso (hT : IsTerminal (B.obj hS)) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) :
     yoneda.obj (terminalSiteObject B hS hT hX) ≅
       (BigFppfOver.toScheme B S hS).op ⋙ yoneda.obj X :=
@@ -142,3 +144,4 @@ theorem exists_noetherianSpace_points_yoneda_iso_hilbertFunctor (hT : IsTerminal
 end AlgebraicGeometry
 
 end
+end Stacks

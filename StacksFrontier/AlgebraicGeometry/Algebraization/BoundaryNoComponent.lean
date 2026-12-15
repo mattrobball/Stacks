@@ -90,7 +90,7 @@ public theorem asIdeal_le_asIdeal_of_specializes (S : AlgebraizationSituation.{u
 inequality of primes. -/
 private theorem lt_of_isImmediateSpecialization {R X : Type*} [CommRing R] [TopologicalSpace X]
     {f : X → PrimeSpectrum R} (hf : Continuous f) (hinj : Function.Injective f) {x x' : X}
-    (h : IsImmediateSpecialization x x') : f x < f x' :=
+    (h : TopologicalSpace.IsImmediateSpecialization x x') : f x < f x' :=
   lt_of_le_of_ne ((PrimeSpectrum.le_iff_specializes _ _).mpr (h.1.map hf))
     fun e => h.2.1 (hinj e)
 
@@ -98,9 +98,9 @@ private theorem lt_of_isImmediateSpecialization {R X : Type*} [CommRing R] [Topo
 primes of `A`: the open immersion carries the immediate specialization to `X`, and nothing can
 sit strictly between the two primes. -/
 public theorem covBy_of_isImmediateSpecialization (S : AlgebraizationSituation.{u})
-    {x x' : S.U.toScheme} (himm : IsImmediateSpecialization x x') :
+    {x x' : S.U.toScheme} (himm : TopologicalSpace.IsImmediateSpecialization x x') :
     CovBy (α := PrimeSpectrum S.A) (S.U.ι.base x) (S.U.ι.base x') := by
-  have himmX : IsImmediateSpecialization (S.U.ι.base x) (S.U.ι.base x') :=
+  have himmX : TopologicalSpace.IsImmediateSpecialization (S.U.ι.base x) (S.U.ι.base x') :=
     himm.map_of_isOpenEmbedding S.U.ι.isOpenEmbedding
   refine ⟨lt_of_isImmediateSpecialization S.U.ι.continuous S.U.ι.isOpenEmbedding.injective himm,
     ?_⟩
@@ -129,7 +129,7 @@ public theorem exists_distanceToZ_eq_one_specializes_of_no_component
     (hcat : Ring.IsUniversallyCatenary S.A) (d : ℤ)
     (hcd : Stacks.LocalCohomology.cohomologicalDimension S.A S.I
       S.I.fg_of_isNoetherianRing ≤ d)
-    (x x' : S.U.toScheme) (himm : IsImmediateSpecialization x x')
+    (x x' : S.U.toScheme) (himm : TopologicalSpace.IsImmediateSpecialization x x')
     (hx' : x' ∈ depthTwoLocus S)
     (hcomponent : ¬ ∃ C : Set (S.Yι.base ⁻¹' closure ({S.U.ι.base x} : Set S.X)),
       C ∈ irreducibleComponents (S.Yι.base ⁻¹' closure ({S.U.ι.base x} : Set S.X)) ∧
@@ -196,7 +196,7 @@ public theorem one_le_depth_stalk_of_isImmediateSpecialization_notMem_depthTwoLo
       S.I.fg_of_isNoetherianRing ≤ d)
     (hstrict : SatisfiesStrictDepthInequalities S
       ((completionFunctor S.U.toScheme (idealOnOpen S)).obj F) 1 (1 + d))
-    (x x' : S.U.toScheme) (himm : IsImmediateSpecialization x x')
+    (x x' : S.U.toScheme) (himm : TopologicalSpace.IsImmediateSpecialization x x')
     (hx' : x' ∈ depthTwoLocus S) (hx : x ∉ depthTwoLocus S) :
     1 ≤ Module.depth (S.U.toScheme.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (S.U.toScheme.presheaf.stalk x))

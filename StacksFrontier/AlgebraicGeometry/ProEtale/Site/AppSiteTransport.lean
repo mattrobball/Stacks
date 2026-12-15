@@ -66,13 +66,15 @@ definitionally the functor of Stacks 097P.
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **Ind-étaleness as membership in the category of ind-étale algebras.** An algebra is a
 filtered colimit of étale algebras exactly when the object it determines in the under category
@@ -111,26 +113,26 @@ public theorem indEtaleAlgebraBaseChange_quotient (A : Type u) [CommRing A] (I :
     indEtaleAlgebraBaseChange (Ideal.Quotient.mk I) = indEtaleQuotientBaseChange A I :=
   rfl
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- An object of the small pro-étale site isomorphic to an affine object with ind-étale ring of
 global sections is again one. -/
 instance : ObjectProperty.IsClosedUnderIsomorphisms (IsAppSmall S) where
   of_iso {U U'} e hU := by
-    let eL : U.left ≅ U'.left := (Scheme.ProEt.forget S ⋙ Over.forget S).mapIso e
-    let : IsAffine U.left := hU.1
+    let eL : U.left ≅ U'.left := (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mapIso e
+    let : AlgebraicGeometry.IsAffine U.left := hU.1
     let e' : Γ(U'.left, ⊤) ≅ Γ(U.left, ⊤) :=
       { hom := eL.hom.appTop
         inv := eL.inv.appTop
-        hom_inv_id := by rw [← Scheme.Hom.comp_appTop, eL.inv_hom_id]; rfl
-        inv_hom_id := by rw [← Scheme.Hom.comp_appTop, eL.hom_inv_id]; rfl }
+        hom_inv_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, eL.inv_hom_id]; rfl
+        inv_hom_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, eL.hom_inv_id]; rfl }
     have hw : U.hom.appTop = U'.hom.appTop ≫ e'.hom := by
       rw [show U.hom = eL.hom ≫ U'.hom from (MorphismProperty.Over.w e.hom).symm,
-        Scheme.Hom.comp_appTop]
+        AlgebraicGeometry.Scheme.Hom.comp_appTop]
     have hΓ : U'.hom.appTop = U.hom.appTop ≫ e'.inv := by
       rw [hw, Category.assoc, e'.hom_inv_id]
       exact (Category.comp_id _).symm
-    refine ⟨IsAffine.of_isIso eL.inv, ?_⟩
+    refine ⟨AlgebraicGeometry.IsAffine.of_isIso eL.inv, ?_⟩
     let : Algebra Γ(S, ⊤) Γ(U.left, ⊤) := U.hom.appTop.hom.toAlgebra
     let : Algebra Γ(S, ⊤) Γ(U'.left, ⊤) := U'.hom.appTop.hom.toAlgebra
     exact StacksDraft.indEtale_of_equiv (RingEquiv.refl Γ(S, ⊤))
@@ -140,26 +142,26 @@ instance : ObjectProperty.IsClosedUnderIsomorphisms (IsAppSmall S) where
 variable {S}
 
 /-- A composite of weakly étale morphisms is weakly étale, as a lemma rather than an instance. -/
-private theorem weaklyEtale_comp {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
-    (hf : WeaklyEtale f) (hg : WeaklyEtale g) : WeaklyEtale (f ≫ g) :=
+private theorem weaklyEtale_comp {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    (hf : AlgebraicGeometry.WeaklyEtale f) (hg : AlgebraicGeometry.WeaklyEtale g) : AlgebraicGeometry.WeaklyEtale (f ≫ g) :=
   inferInstance
 
 /-- `Spec` as a functor from the opposite of the category of commutative rings under `R` to the
 category of schemes over `Spec R`. -/
-public noncomputable def specUnderOp (R : CommRingCat.{u}) : (Under R)ᵒᵖ ⥤ Over (Spec R) :=
-  (Over.opEquivOpUnder R).inverse ⋙ Over.post Scheme.Spec
+public noncomputable def specUnderOp (R : CommRingCat.{u}) : (Under R)ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec R) :=
+  (Over.opEquivOpUnder R).inverse ⋙ Over.post AlgebraicGeometry.Scheme.Spec
 
 /-- The functor `specUnderOp R` is full. -/
 instance (R : CommRingCat.{u}) : (specUnderOp R).Full :=
   inferInstanceAs <| Functor.Full <|
-    (Over.opEquivOpUnder R).inverse ⋙ Over.post Scheme.Spec
+    (Over.opEquivOpUnder R).inverse ⋙ Over.post AlgebraicGeometry.Scheme.Spec
 
 /-- The functor `specUnderOp R` is faithful. -/
 instance (R : CommRingCat.{u}) : (specUnderOp R).Faithful :=
   inferInstanceAs <| Functor.Faithful <|
-    (Over.opEquivOpUnder R).inverse ⋙ Over.post Scheme.Spec
+    (Over.opEquivOpUnder R).inverse ⋙ Over.post AlgebraicGeometry.Scheme.Spec
 
-variable (X : Scheme.{u}) [IsAffine X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
 
 /-- `Spec` of an ind-étale algebra over the global sections of an affine scheme `X`, as a scheme
 over `X`. -/
@@ -178,19 +180,19 @@ instance : (appSpecOver X).Faithful :=
 
 /-- The scheme underlying `Spec` of an ind-étale algebra is the spectrum of that algebra. -/
 public theorem appSpecOver_obj_left (V : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ) :
-    ((appSpecOver X).obj V).left = Spec V.unop.obj.right :=
+    ((appSpecOver X).obj V).left = AlgebraicGeometry.Spec V.unop.obj.right :=
   rfl
 
 /-- The structure morphism of `Spec` of an ind-étale algebra over the global sections of `X`. -/
 public theorem appSpecOver_obj_hom (V : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ) :
-    ((appSpecOver X).obj V).hom = Spec.map V.unop.obj.hom ≫ X.isoSpec.inv :=
+    ((appSpecOver X).obj V).hom = AlgebraicGeometry.Spec.map V.unop.obj.hom ≫ X.isoSpec.inv :=
   rfl
 
 /-- The structure morphism of `Spec` of an ind-étale algebra over the global sections of `X` is
 weakly étale. -/
 public theorem weaklyEtale_appSpecOver_hom (V : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ) :
-    WeaklyEtale ((appSpecOver X).obj V).hom := by
-  have h : WeaklyEtale (Spec.map V.unop.obj.hom) :=
+    AlgebraicGeometry.WeaklyEtale ((appSpecOver X).obj V).hom := by
+  have h : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map V.unop.obj.hom) :=
     weaklyEtale_specMap _
       (Algebra.weaklyEtale_of_ind_etale (indEtale_of_indEtaleAlgebra V.unop))
   rw [appSpecOver_obj_hom]
@@ -204,12 +206,12 @@ private theorem indEtale_appSpecOver_appTop (V : (IndEtaleAlgebra Γ(X, ⊤))ᵒ
   let : Algebra Γ(X, ⊤) V.unop.obj.right := V.unop.obj.hom.hom.toAlgebra
   let : Algebra Γ(X, ⊤) Γ(((appSpecOver X).obj V).left, ⊤) :=
     ((appSpecOver X).obj V).hom.appTop.hom.toAlgebra
-  have key : V.unop.obj.hom ≫ (Scheme.ΓSpecIso V.unop.obj.right).inv =
+  have key : V.unop.obj.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso V.unop.obj.right).inv =
       ((appSpecOver X).obj V).hom.appTop := by
-    rw [appSpecOver_obj_hom, Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
-      ← Scheme.ΓSpecIso_inv_naturality]
+    rw [appSpecOver_obj_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   exact StacksDraft.indEtale_of_equiv (RingEquiv.refl Γ(X, ⊤))
-    (Scheme.ΓSpecIso V.unop.obj.right).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso V.unop.obj.right).symm.commRingCatIsoToRingEquiv
     (fun a ↦ congrArg (fun f : Γ(X, ⊤) ⟶ _ ↦ f.hom a) key) (indEtale_of_indEtaleAlgebra V.unop)
 
 /-- `Spec` as a functor from the opposite of the category of ind-étale algebras over the global
@@ -222,7 +224,7 @@ public noncomputable def appSpecProEt : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ ⥤ X
 small pro-étale site of `X` with ind-étale ring of global sections. -/
 public theorem isAppSmall_appSpecProEt (V : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ) :
     IsAppSmall X ((appSpecProEt X).obj V) :=
-  ⟨inferInstanceAs (IsAffine (Spec V.unop.obj.right)), indEtale_appSpecOver_appTop X V⟩
+  ⟨inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec V.unop.obj.right)), indEtale_appSpecOver_appTop X V⟩
 
 /-- **`Spec` as a functor onto the site of affine ind-étale objects.** For an affine scheme `X`,
 taking `Spec` sends an ind-étale algebra over the global sections of `X` to an affine object of
@@ -232,17 +234,17 @@ public noncomputable def appSpec : (IndEtaleAlgebra Γ(X, ⊤))ᵒᵖ ⥤ AppSma
 
 /-- The composite of `appSpec` with both subcategory inclusions is `appSpecOver`. -/
 public theorem appSpec_comp_forget :
-    appSpec X ⋙ AppSmallProetale.inclusion X ⋙ Scheme.ProEt.forget X = appSpecOver X :=
+    appSpec X ⋙ AppSmallProetale.inclusion X ⋙ AlgebraicGeometry.Scheme.ProEt.forget X = appSpecOver X :=
   rfl
 
 /-- The functor `appSpec X` is faithful. -/
 instance : (appSpec X).Faithful :=
-  Functor.Faithful.of_comp_eq (G := AppSmallProetale.inclusion X ⋙ Scheme.ProEt.forget X)
+  Functor.Faithful.of_comp_eq (G := AppSmallProetale.inclusion X ⋙ AlgebraicGeometry.Scheme.ProEt.forget X)
     (appSpec_comp_forget X)
 
 /-- The functor `appSpec X` is full. -/
 instance : (appSpec X).Full :=
-  Functor.Full.of_comp_faithful_iso (G := AppSmallProetale.inclusion X ⋙ Scheme.ProEt.forget X)
+  Functor.Full.of_comp_faithful_iso (G := AppSmallProetale.inclusion X ⋙ AlgebraicGeometry.Scheme.ProEt.forget X)
     (eqToIso (appSpec_comp_forget X))
 
 /-- The functor `appSpec X` is essentially surjective: every affine object of the small pro-étale
@@ -250,12 +252,12 @@ site of `X` with ind-étale ring of global sections is isomorphic to `Spec` of a
 over the global sections of `X`. -/
 instance : (appSpec X).EssSurj where
   mem_essImage U := by
-    let : IsAffine U.obj.left := U.property.1
+    let : AlgebraicGeometry.IsAffine U.obj.left := U.property.1
     let : Algebra Γ(X, ⊤) Γ(U.obj.left, ⊤) := U.obj.hom.appTop.hom.toAlgebra
     refine ⟨op (IndEtaleAlgebra.ofIndEtale Γ(X, ⊤) Γ(U.obj.left, ⊤) U.property.2), ⟨?_⟩⟩
-    refine (AppSmallProetale.inclusion X ⋙ Scheme.ProEt.forget X).preimageIso
+    refine (AppSmallProetale.inclusion X ⋙ AlgebraicGeometry.Scheme.ProEt.forget X).preimageIso
       (Over.isoMk U.obj.left.isoSpec.symm ?_)
-    exact (Scheme.isoSpec_inv_naturality (X := U.obj.left) (Y := X) U.obj.hom).symm
+    exact (AlgebraicGeometry.Scheme.isoSpec_inv_naturality (X := U.obj.left) (Y := X) U.obj.hom).symm
 
 /-- The functor `appSpec X` is an equivalence of categories. -/
 instance : (appSpec X).IsEquivalence where
@@ -271,3 +273,4 @@ public noncomputable def appSpecEquivalence :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

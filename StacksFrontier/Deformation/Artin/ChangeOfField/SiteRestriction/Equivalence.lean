@@ -28,7 +28,8 @@ when `𝒳` satisfies (RS), and concludes `Deformation.Artin.Site.changeOfFieldF
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -63,7 +64,7 @@ attribute [local instance]
 
 omit [IsLocallyNoetherian S] in
 private theorem satisfiesRS_of_ringPullback
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hfinite : LocallyOfFiniteType
         (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) ∧
       QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
@@ -97,7 +98,7 @@ private theorem satisfiesRS_of_ringPullback
     (hj : schemeMap (Over.post B.inclusion) hW hZ j =
       Spec.map (CommRingCat.ofHom r)) :
     letI : p.IsFibered := hp.isFibered
-    (Deformation.Artin.fiberSquareComparison p p.chosenPullbacks f g i j w).IsEquivalence := by
+    (Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f g i j w).IsEquivalence := by
   have : p.IsFibered := hp.isFibered
   have hfiniteL := changeFieldPoint_finiteType T iΛ hfinite
   apply hRS g f j i w.symm
@@ -188,7 +189,7 @@ private theorem isPullback_cast_residueMap
 
 omit [IsLocallyNoetherian S] in
 private theorem satisfiesRS_restriction_square
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -207,7 +208,7 @@ private theorem satisfiesRS_restriction_square
       (F.toFunctor.obj a)
     letI : p.IsFibered := hp.isFibered
     ∀ (w : p.map η ≫ p.map d.arrow = p.map d'.arrow ≫ p.map (F.restriction a)),
-      (Deformation.Artin.fiberSquareComparison p p.chosenPullbacks (p.map η) (p.map d'.arrow)
+      (Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) (p.map η) (p.map d'.arrow)
         (p.map d.arrow) (p.map (F.restriction a)) w).IsEquivalence := by
   intro d d'
   have : p.IsFibered := hp.isFibered
@@ -237,7 +238,7 @@ private theorem map_arrow_eq_of_ringHom_eq {S : Scheme.{u}}
 
 omit [IsLocallyNoetherian S] in
 private theorem changeOfFieldFunctor_faithful
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -256,8 +257,8 @@ private theorem changeOfFieldFunctor_faithful
   have hs : f.snd = g.snd := by
     change (Deformation.changeOfFieldsProjection T C₀.projection).map f =
       (Deformation.changeOfFieldsProjection T C₀.projection).map g
-    rw [Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm f,
-      Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm g, hfg]
+    rw [CategoryTheory.Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm f,
+      CategoryTheory.Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm g, hfg]
   have hf : C₀.projection.map f.fst = C₀.projection.map g.fst := by
     apply (cancel_mono b.iso.hom).mp
     rw [f.w, g.w, hs]
@@ -276,7 +277,7 @@ private theorem changeOfFieldFunctor_faithful
     hp hηbase hfinite hRS F b hw
   have : p.IsHomLift (p.map α) β := hbase.symm ▸ IsHomLift.map p β
   have hαβ : α = β := by
-    apply fiberSquareComparison_arrow_ext p p.chosenPullbacks
+    apply fiberSquareComparison_arrow_ext p (CategoryTheory.Functor.chosenPullbacks p)
       (p.map η) (p.map db'.arrow) (p.map db.arrow) (p.map (F.restriction b)) hw hp
       (a := Functor.Fiber.mk (p := p) (a := db.point) rfl) (p.map α)
       (Functor.Fiber.mk (p := p) (a := x₀) rfl)
@@ -359,7 +360,7 @@ private theorem ringHom_natural_cast
 
 omit [IsLocallyNoetherian S] in
 private theorem changeOfFieldFunctor_hom_ext
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : ChangeOfFieldFunctor T iΛ B hS p x₀ xₗ hx₀ hxₗ η)
     {a b : Deformation.ChangeOfFieldsCategory T
       (Deformation.Artin.predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection}
@@ -486,7 +487,7 @@ private theorem projection_map_changeOfFieldFunctor_of_snd
   let hA := (Cₗ.object_projection (F.toFunctor.obj a)).trans (F.algebra_eq a)
   let hB := (Cₗ.object_projection (F.toFunctor.obj b)).trans (F.algebra_eq b)
   have he : φ.snd = eqToHom hA.symm ≫ Cₗ.projection.map (F.toFunctor.map φ) ≫
-      eqToHom hB := Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm φ
+      eqToHom hB := CategoryTheory.Functor.map_eq_of_comp_eq _ _ F.toFunctor F.projection_comm φ
   calc
     Cₗ.projection.map (F.toFunctor.map φ) =
         eqToHom hA ≫ φ.snd ≫ eqToHom hB.symm := by
@@ -498,7 +499,7 @@ private theorem projection_map_changeOfFieldFunctor_of_snd
 
 omit [IsLocallyNoetherian S] in
 private theorem changeOfFieldFunctor_full
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -530,7 +531,7 @@ private theorem changeOfFieldFunctor_full
   have : p.IsHomLift (p.map (F.restriction b) ≫ h) (m.arrow ≫ F.restriction a) :=
     map_restriction_comp_eq_of_schemeMap T iΛ B hS p x₀ xₗ hx₀ hxₗ η F t hv hh ▸
       IsHomLift.map p (m.arrow ≫ F.restriction a)
-  obtain ⟨γ, hγ, hγr, hγs⟩ := fiberSquareComparison_pointed_arrow_exists p p.chosenPullbacks
+  obtain ⟨γ, hγ, hγr, hγs⟩ := fiberSquareComparison_pointed_arrow_exists p (CategoryTheory.Functor.chosenPullbacks p)
     (p.map η) (p.map db'.arrow) (p.map db.arrow) (p.map (F.restriction b)) hw hp
     (a := Functor.Fiber.mk (p := p) (a := db.point) rfl) h
     (Functor.Fiber.mk (p := p) (a := xₗ) rfl)
@@ -569,7 +570,7 @@ with residue field `l`. -/
 @[stacks 07WX "the canonical functor is an equivalence under (RS), for a category \
   fibred in groupoids over the big fppf site"]
 public theorem changeOfFieldFunctor_isEquivalence
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hη : p.IsCartesian (p.map η) η)
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
@@ -591,3 +592,4 @@ public theorem changeOfFieldFunctor_isEquivalence
 end Equivalence
 
 end Deformation.Artin.Site
+end Stacks

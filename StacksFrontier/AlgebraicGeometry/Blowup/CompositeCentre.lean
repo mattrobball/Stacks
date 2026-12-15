@@ -115,15 +115,17 @@ The converse direction, which produces `Z'` from a centre `J ≤ I ^ d` and need
 * [Stacks Project, Tag 01TV](https://stacks.math.columbia.edu/tag/01TV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The product of a finitely presented centre with a centre of finite type is again a finitely
 presented centre: by [Stacks, Tag 01TV] both statements say that the ideal is finitely generated
@@ -137,7 +139,7 @@ presented"]
 theorem finitePresentation_mul_subschemeι (I J : X.IdealSheafData)
     (hI : FinitePresentation I.subschemeι) (hJ : ∀ U : X.affineOpens, (J.ideal U).FG) :
     FinitePresentation (I * J).subschemeι := by
-  rw [finitePresentation_iff_fg_ker, Scheme.IdealSheafData.ker_subschemeι] at hI ⊢
+  rw [finitePresentation_iff_fg_ker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at hI ⊢
   exact fun U ↦ (hI U).mul (hJ U)
 
 /-- The support set of a product of two centres is the union of their support sets. -/
@@ -146,10 +148,10 @@ private theorem supportSet_mul_eq_union (I J : X.IdealSheafData) :
   rfl
 
 /-- The support set of an inverse image of a centre is the preimage of its support set. -/
-private theorem supportSet_comap_eq_preimage {Y : Scheme.{u}} (f : Y ⟶ X) (J : X.IdealSheafData) :
+private theorem supportSet_comap_eq_preimage {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (J : X.IdealSheafData) :
     (J.comap f).supportSet = f.base ⁻¹' J.supportSet :=
   congrArg (fun T : TopologicalSpace.Closeds Y ↦ (T : Set Y))
-    (Scheme.IdealSheafData.support_comap J f)
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_comap J f)
 
 /-- The image of the support of the second centre lies in the support of `J`: on the blowup the
 inverse image of `J` is a multiple of `Z'`, so every point of `Supp Z'` lies in the inverse
@@ -180,11 +182,11 @@ theorem supportSet_mul_eq_union_image_comap (I J : X.IdealSheafData) :
     · exact Or.inl hx
     · by_cases hi : x ∈ I.support
       · exact Or.inl hi
-      · obtain ⟨y, hy⟩ := Surjective.surj
+      · obtain ⟨y, hy⟩ := AlgebraicGeometry.Surjective.surj
           (f := blowUpToBase I ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens))
           ⟨x, hi⟩
         have hxy : blowUpToBase I y.val = x := by
-          simpa only [morphismRestrict_base_coe] using congrArg Subtype.val hy
+          simpa only [AlgebraicGeometry.morphismRestrict_base_coe] using congrArg Subtype.val hy
         exact Or.inr ⟨y.val, show blowUpToBase I y.val ∈ J.supportSet from hxy.symm ▸ hx, hxy⟩
   · rintro (hx | ⟨y, hy, rfl⟩)
     · exact Or.inl hx
@@ -204,7 +206,7 @@ theorem supportSet_exceptionalIdeal_pow_subset (I : X.IdealSheafData) (d : ℕ) 
   | succ n =>
     refine Eq.trans_le ?_ hE.le
     exact congrArg (fun T : TopologicalSpace.Closeds (blowUp I) ↦ (T : Set (blowUp I)))
-      (Scheme.IdealSheafData.support_pow_succ (exceptionalIdeal I) n)
+      (AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ (exceptionalIdeal I) n)
 
 /-- **The support of the composite centre.** If the inverse image of `J` on the blowup of `X` in
 `I` is `E ^ d · Z'`, then the support of the composite centre `I · J` is exactly
@@ -265,3 +267,4 @@ theorem comap_eq_exceptionalIdeal_pow_one_mul_top (I : X.IdealSheafData) :
 end AlgebraicGeometry
 
 end
+end Stacks

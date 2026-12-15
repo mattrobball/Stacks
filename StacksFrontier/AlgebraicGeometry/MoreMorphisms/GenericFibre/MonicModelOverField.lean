@@ -81,15 +81,17 @@ No Stacks tag is attached: Steps B, C and D are not themselves tags of the sourc
   first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct nonZeroDivisors
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -107,7 +109,7 @@ theorem exists_monic_mvPolynomial_model_of_isDomain_tensor (A : Type u) [CommRin
     (Kbar : Type w) [Field Kbar] [Algebra K Kbar] (hL : IsDomain (L ⊗[K] Kbar)) :
     ∃ (n : ℕ) (v : Fin (n + 1) → L) (P : MvPolynomial (Fin (n + 1)) A),
       IntermediateField.adjoin K (Set.range v) = ⊤ ∧
-      (finLastEquiv A n P).Monic ∧
+      (Stacks.MvPolynomial.finLastEquiv A n P).Monic ∧
       RingHom.ker (aeval v : MvPolynomial (Fin (n + 1)) K →ₐ[K] L).toRingHom =
           Ideal.span {P.map (algebraMap A K)} ∧
       Irreducible (P.map ((algebraMap K Kbar).comp (algebraMap A K))) ∧
@@ -190,11 +192,11 @@ theorem exists_monic_mvPolynomial_model_of_isDomain_tensor (A : Type u) [CommRin
     rw [hwc i, halg]
     simp
   have hker := MvPolynomial.ker_aeval_eq_span_finLastEquiv_symm w hv (minpoly.ker_eval hwint)
-  set P : MvPolynomial (Fin (r + 1)) A := (finLastEquiv A r).symm PT with hP
-  have hPmonic : (finLastEquiv A r P).Monic := by rw [hP, AlgEquiv.apply_symm_apply]; exact hPTmonic
+  set P : MvPolynomial (Fin (r + 1)) A := (Stacks.MvPolynomial.finLastEquiv A r).symm PT with hP
+  have hPmonic : (Stacks.MvPolynomial.finLastEquiv A r P).Monic := by rw [hP, AlgEquiv.apply_symm_apply]; exact hPTmonic
   have hPmap : P.map (algebraMap A K) =
-      (finLastEquiv K r).symm (minpoly (MvPolynomial (Fin r) K) (w (Fin.last r))) := by
-    refine (finLastEquiv K r).injective ?_
+      (Stacks.MvPolynomial.finLastEquiv K r).symm (minpoly (MvPolynomial (Fin r) K) (w (Fin.last r))) := by
+    refine (Stacks.MvPolynomial.finLastEquiv K r).injective ?_
     rw [AlgEquiv.apply_symm_apply, MvPolynomial.map_finLastEquiv, hP, AlgEquiv.apply_symm_apply,
       ← hPTmap, MvPolynomial.algebraMap_def]
   have hker' : RingHom.ker (aeval w : MvPolynomial (Fin (r + 1)) K →ₐ[K] L).toRingHom =
@@ -202,7 +204,7 @@ theorem exists_monic_mvPolynomial_model_of_isDomain_tensor (A : Type u) [CommRin
   have hQ0 : P.map (algebraMap A K) ≠ 0 := by
     rw [hPmap]
     exact fun h ↦ (minpoly.monic hwint).ne_zero (by
-      have := congrArg (finLastEquiv K r) h
+      have := congrArg (Stacks.MvPolynomial.finLastEquiv K r) h
       simpa using this)
   -- The new family still generates `L` over `K`.
   have hc'L : algebraMap (MvPolynomial (Fin r) K) L c' ≠ 0 :=
@@ -240,3 +242,4 @@ theorem exists_monic_mvPolynomial_model_of_isDomain_tensor (A : Type u) [CommRin
 end Algebra
 
 end
+end Stacks

@@ -36,7 +36,8 @@ The promoted library already registers single parts of 030M, which stay as they 
 
 @[expose] public section
 
-open IntermediateField
+namespace Stacks
+open _root_.IntermediateField
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 
@@ -75,3 +76,4 @@ theorem Normal.separableClosure_perfectClosure_tensorDecomposition [Normal F E] 
       (Algebra.TensorProduct.productMap (separableClosure F E).val (perfectClosure F E).val) :=
   ⟨⟨inferInstance, inferInstance⟩, ⟨inferInstance, inferInstance⟩,
     Normal.bijective_productMap_separableClosure_perfectClosure F E⟩
+end Stacks

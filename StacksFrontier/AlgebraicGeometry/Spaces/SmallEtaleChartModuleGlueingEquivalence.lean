@@ -49,15 +49,17 @@ naturality of a comparison of composite functors is isolated, at a variable modu
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The naturality of the chartwise composition comparison, uncomposed -/
@@ -81,7 +83,7 @@ theorem chartModuleInverseImageCompApp_naturality {W V U : SmallEtale B S hS X.o
 `X_étale/U`, read as modules on the small étale sites of the charts through the comparison
 equivalence `AlgebraicGeometry.Space.chartModuleSliceEquiv`, form a chartwise glueing datum. -/
 def sliceToChartModuleGlueingData
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
     ChartModuleGlueingData B S hS X :=
   ⟨sliceToChartModuleFamily B S hS X D,
     sliceToChartModuleTransitionFamily B S hS X D,
@@ -90,44 +92,44 @@ def sliceToChartModuleGlueingData
 /-- The chartwise reading of slice-indexed glueing data for modules, as a functor to chartwise
 glueing data. -/
 def sliceToChartModuleFunctor :
-    SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X) ⥤
+    CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X) ⥤
       ChartModuleGlueingData B S hS X where
   obj D := sliceToChartModuleGlueingData B S hS X D
   map {D E} α :=
     { app := fun U ↦ (chartModuleSliceReindex B S hS X U).map
-        (SiteGlueing.ModuleGlueingData.Hom.app α U)
+        (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α U)
       w := fun {V U} f ↦ by
         have hmix : (chartModuleSliceReindex B S hS X V).map
                 ((SheafOfModules.overMap (structureRingSheaf B S hS X) f).map
-                  (SiteGlueing.ModuleGlueingData.Hom.app α U)) ≫
+                  (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α U)) ≫
               (chartModuleSliceReindex B S hS X V).map (E.iso f).hom =
             (chartModuleSliceReindex B S hS X V).map (D.iso f).hom ≫
               (chartModuleSliceReindex B S hS X V).map
-                (SiteGlueing.ModuleGlueingData.Hom.app α V) := by
+                (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α V) := by
           rw [← Functor.map_comp, ← Functor.map_comp,
-            SiteGlueing.ModuleGlueingData.Hom.w α f]
-        exact comp_naturality_rearrange
+            CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.w α f]
+        exact CategoryTheory.comp_naturality_rearrange
           ((chartModuleInverseImage B S hS X f).map
             ((chartModuleSliceReindex B S hS X U).map
-              (SiteGlueing.ModuleGlueingData.Hom.app α U)))
+              (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α U)))
           (chartModuleInverseImageSliceApp B S hS X f (E.sheaf U))
           ((chartModuleSliceReindex B S hS X V).map (E.iso f).hom)
           ((chartModuleSliceReindex B S hS X V).map (D.iso f).hom)
           ((chartModuleSliceReindex B S hS X V).map
-            (SiteGlueing.ModuleGlueingData.Hom.app α V))
+            (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α V))
           (chartModuleInverseImageSliceApp_naturality B S hS X f
-            (SiteGlueing.ModuleGlueingData.Hom.app α U)) hmix }
+            (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α U)) hmix }
   map_id D := ChartModuleGlueingData.hom_ext B S hS X fun U ↦
     (chartModuleSliceReindex B S hS X U).map_id (D.sheaf U)
   map_comp α β := ChartModuleGlueingData.hom_ext B S hS X fun U ↦
     (chartModuleSliceReindex B S hS X U).map_comp
-      (SiteGlueing.ModuleGlueingData.Hom.app α _)
-      (SiteGlueing.ModuleGlueingData.Hom.app β _)
+      (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α _)
+      (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app β _)
 
 /-- The chartwise reading of a slice-indexed glueing datum for modules carries the module on a
 slice to the module on the chart, by `rfl`. -/
 theorem sliceToChartModuleFunctor_obj_sheaf
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     (U : SmallEtale B S hS X.obj) :
     ((sliceToChartModuleFunctor B S hS X).obj D).sheaf U =
       (chartModuleSliceReindex B S hS X U).obj (D.sheaf U) := rfl
@@ -135,11 +137,11 @@ theorem sliceToChartModuleFunctor_obj_sheaf
 /-- On morphisms, the chartwise reading of a slice-indexed glueing datum for modules is
 `AlgebraicGeometry.Space.chartModuleSliceReindex` chart by chart, by `rfl`. -/
 theorem sliceToChartModuleFunctor_map_app
-    {D E : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)} (α : D ⟶ E)
+    {D E : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)} (α : D ⟶ E)
     (U : SmallEtale B S hS X.obj) :
     ChartModuleGlueingData.Hom.app ((sliceToChartModuleFunctor B S hS X).map α) U =
       (chartModuleSliceReindex B S hS X U).map
-        (SiteGlueing.ModuleGlueingData.Hom.app α U) := rfl
+        (CategoryTheory.SiteGlueing.ModuleGlueingData.Hom.app α U) := rfl
 
 /-! ### Full faithfulness -/
 
@@ -147,7 +149,7 @@ theorem sliceToChartModuleFunctor_map_app
 theorem sliceToChartModuleFunctor_faithful :
     (sliceToChartModuleFunctor B S hS X).Faithful where
   map_injective {D E} {_ _} h :=
-    SiteGlueing.ModuleGlueingData.hom_ext (structureRingSheaf B S hS X) fun U ↦
+    CategoryTheory.SiteGlueing.ModuleGlueingData.hom_ext (structureRingSheaf B S hS X) fun U ↦
       (chartModuleSliceReindex B S hS X U).map_injective
         (congrArg (fun γ : (sliceToChartModuleFunctor B S hS X).obj D ⟶
           (sliceToChartModuleFunctor B S hS X).obj E ↦
@@ -167,7 +169,7 @@ theorem sliceToChartModuleFunctor_full : (sliceToChartModuleFunctor B S hS X).Fu
     rw [Functor.map_comp, Functor.map_comp]
     refine (Iso.cancel_iso_hom_left
       (chartModuleInverseImageSliceIsoApp B S hS X f (D.sheaf U)) _ _).mp ?_
-    refine comp_cancel_rearrange
+    refine CategoryTheory.comp_cancel_rearrange
       ((chartModuleInverseImage B S hS X f).map (ChartModuleGlueingData.Hom.app γ U))
       (chartModuleInverseImageSliceApp B S hS X f (E.sheaf U))
       ((chartModuleSliceReindex B S hS X V).map (E.iso f).hom)
@@ -191,7 +193,7 @@ reading of its canonical slice-indexed glueing datum, whose component at a chart
 def chartModuleGlueingFunctorHom (F : Modules.{u, u} B S hS X.obj X.property) :
     (chartModuleGlueingFunctor B S hS X).obj F ⟶
       (sliceToChartModuleFunctor B S hS X).obj
-        ((SiteGlueing.canonicalModuleFunctor (structureRingSheaf B S hS X)).obj F) where
+        ((CategoryTheory.SiteGlueing.canonicalModuleFunctor (structureRingSheaf B S hS X)).obj F) where
   app U := (chartModuleRestrictionSliceIso B S hS X U).hom.app F
   w f := chartModuleRestrictionSliceIso_comp_unconditional B S hS X f F
 
@@ -209,7 +211,7 @@ read chartwise. Its component at a module is `chartModuleGlueingFunctorHom`, bui
 `AlgebraicGeometry.Space.chartModuleRestrictionSliceIso`. -/
 def chartModuleGlueingFunctorIso :
     chartModuleGlueingFunctor B S hS X ≅
-      SiteGlueing.canonicalModuleFunctor (structureRingSheaf B S hS X) ⋙
+      CategoryTheory.SiteGlueing.canonicalModuleFunctor (structureRingSheaf B S hS X) ⋙
         sliceToChartModuleFunctor B S hS X :=
   NatIso.ofComponents (fun F ↦ asIso (chartModuleGlueingFunctorHom B S hS X F))
     fun ψ ↦ ChartModuleGlueingData.hom_ext B S hS X fun U ↦
@@ -270,7 +272,7 @@ theorem map_chartToSliceModuleTransition_hom (D : ChartModuleGlueingData B S hS 
 
 /-- A chartwise glueing datum for modules, read on the slices `X_étale/U`. -/
 def chartToSliceModuleGlueingData (D : ChartModuleGlueingData B S hS X) :
-    SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X) where
+    CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X) where
   sheaf U := chartToSliceModuleSheaf B S hS X D U
   iso f := chartToSliceModuleTransition B S hS X D f
   comp {W V U} f g := by
@@ -323,13 +325,13 @@ def chartToSliceModuleGlueingData (D : ChartModuleGlueingData B S hS X) :
     have heh : (chartModuleSliceReindex B S hS X W).map
           (overMapCompInvApp B S hS X f g (chartToSliceModuleSheaf B S hS X D U)) ≫
         (chartModuleSliceReindex B S hS X W).map
-          ((SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
+          ((CategoryTheory.SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
             (chartToSliceModuleSheaf B S hS X D U)) = 𝟙 _ := by
       rw [← Functor.map_comp,
         show overMapCompInvApp B S hS X f g (chartToSliceModuleSheaf B S hS X D U) ≫
-              (SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
+              (CategoryTheory.SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
                 (chartToSliceModuleSheaf B S hS X D U) = 𝟙 _ from
-          ((SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).app
+          ((CategoryTheory.SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).app
             (chartToSliceModuleSheaf B S hS X D U)).inv_hom_id,
         (chartModuleSliceReindex B S hS X W).map_id]
     have hnatCIC : (chartModuleInverseImage B S hS X g).map
@@ -362,12 +364,12 @@ def chartToSliceModuleGlueingData (D : ChartModuleGlueingData B S hS X) :
       map_chartToSliceModuleTransition_hom B S hS X D (g ≫ f)
     refine (chartModuleSliceReindex B S hS X W).map_injective ?_
     rw [Functor.map_comp, Functor.map_comp]
-    exact cocycle_transport
+    exact CategoryTheory.cocycle_transport
       ((chartModuleSliceReindex B S hS X W).map
         ((SheafOfModules.overMap (structureRingSheaf B S hS X) g).map
           (chartToSliceModuleTransition B S hS X D f).hom))
       ((chartModuleSliceReindex B S hS X W).map
-        ((SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
+        ((CategoryTheory.SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).hom.app
           (chartToSliceModuleSheaf B S hS X D U)))
       ((chartModuleSliceReindex B S hS X W).map
         (chartToSliceModuleTransition B S hS X D g).hom)
@@ -441,7 +443,7 @@ def sliceToChartOfChartToSliceModuleHom (D : ChartModuleGlueingData B S hS X) :
               (chartModuleSliceCounitIsoApp B S hS X D U).hom ≫
             (D.transition f).hom ≫
               (chartModuleSliceCounitIsoApp B S hS X D V).inv from rfl]
-    exact (comp_sandwich_cancel
+    exact (CategoryTheory.comp_sandwich_cancel
       (chartModuleInverseImageSliceApp B S hS X f (chartToSliceModuleSheaf B S hS X D U))
       ((chartModuleInverseImageSliceIsoApp B S hS X f
         (chartToSliceModuleSheaf B S hS X D U)).inv)
@@ -483,7 +485,7 @@ by sending a module to the family of its restrictions to the charts. -/
 @[stacks 03LY "the equivalence of modules with chartwise glueing data"]
 def chartModuleGlueingEquivalence :
     Modules.{u, u} B S hS X.obj X.property ≌ ChartModuleGlueingData B S hS X :=
-  ((SiteGlueing.canonicalModuleEquivalence (structureRingSheaf B S hS X)).trans
+  ((CategoryTheory.SiteGlueing.canonicalModuleEquivalence (structureRingSheaf B S hS X)).trans
       (sliceToChartModuleFunctor B S hS X).asEquivalence).changeFunctor
     (chartModuleGlueingFunctorIso B S hS X).symm
 
@@ -502,3 +504,4 @@ instance chartModuleGlueingFunctor_isEquivalence :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

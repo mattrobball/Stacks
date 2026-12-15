@@ -30,8 +30,8 @@ universe of the module sections is independent of the universe of the coefficien
 theorem isQuasicoherentOnSite_of_coversTop_isQuasicoherentOnSite {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{m} R)
     {I : Type*} {W : I → C} (hW : J.CoversTop W)
-    (hQ : ∀ i, (M.over (W i)).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hQ : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (M.over (W i)))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   classical
   choose K V g hcov hpres using fun (i : I) (f : Over (W i)) =>
     (hQ i).locally_hasGlobalPresentation f
@@ -43,7 +43,7 @@ theorem isQuasicoherentOnSite_of_coversTop_isQuasicoherentOnSite {C : Type u} [C
     rintro x ⟨j, rfl⟩
     exact ⟨⟨f, j⟩, rfl⟩
   refine isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation M
-    (W := fun t : {V : C // (M.over V).HasGlobalPresentation} => t.val) (fun X => ?_)
+    (W := fun t : {V : C // (HasGlobalPresentation (M.over V))} => t.val) (fun X => ?_)
     (fun t => t.property)
   refine J.superset_covering (Sieve.ofObjects_mono ?_) (hW.over hY X)
   rintro x ⟨k, rfl⟩

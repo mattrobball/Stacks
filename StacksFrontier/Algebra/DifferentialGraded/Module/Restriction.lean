@@ -37,6 +37,7 @@ graded algebra itself (Tag 061V), which `DifferentialGradedAlgebra` is, and its 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A homomorphism of differential graded algebras over `R`: an `R`-algebra map that preserves
@@ -88,3 +89,4 @@ end DifferentialGradedModule
 
 add_to_stacks 061V "differential graded algebras" DifferentialGradedAlgebra
 add_to_stacks 061X "homomorphisms of differential graded algebras" DifferentialGradedAlgebra.Hom
+end Stacks

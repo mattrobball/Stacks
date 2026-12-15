@@ -23,17 +23,19 @@ schemes, and every covering family is refined by one whose members are affine sc
   refined by a covering family by affine schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SpacesEtale
 
@@ -78,3 +80,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

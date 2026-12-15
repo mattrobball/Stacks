@@ -78,15 +78,17 @@ the hom-sets of `Coh_{X/B}` by `CategoryTheory.ULiftHom`, as for the category `�
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -170,9 +172,9 @@ the projection of `F_{T'}` onto `(X_h)^*(F_T/K)` to the projection of `F_{T'}` o
 theorem isPinned_cohFibreOfEq {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     {K : Subobject (D.baseChangeModule T)} {K' : Subobject (D.baseChangeModule T')}
     (e : D.quotientPullback h K = K') :
-    Functor.IsPinned (D.toCoherentSituation.presentationComparison h) (D.cohFibreOfEq h e)
+    CategoryTheory.Functor.IsPinned (D.toCoherentSituation.presentationComparison h) (D.cohFibreOfEq h e)
       (D.presentation T K) (D.presentation T' K') := by
-  have key : Functor.IsPinned (D.baseChangeComparison h)
+  have key : CategoryTheory.Functor.IsPinned (D.baseChangeComparison h)
       ((D.quotientPullbackCokernelIso h K).inv ≫ eqToHom (congrArg (D.quotientModule T') e))
       (D.quotientProjection T K) (D.quotientProjection T' K') := by
     subst e
@@ -191,7 +193,7 @@ private theorem cohHomOfEq_eq_mk {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     {K' : Subobject (D.baseChangeModule T')} (hK' : K' ∈ D.properlySupportedQuotients T')
     (e : D.quotientPullback h K = K') {φ : (modulePullback B S hS
       (D.toCoherentSituation.relativeMap h)).obj (D.quotientModule T K) ⟶ D.quotientModule T' K'}
-    (hφ : IsIso φ) (hpin : Functor.IsPinned (D.toCoherentSituation.presentationComparison h) φ
+    (hφ : IsIso φ) (hpin : CategoryTheory.Functor.IsPinned (D.toCoherentSituation.presentationComparison h) φ
       (D.presentation T K) (D.presentation T' K')) :
     D.cohHomOfEq h hK hK' e =
       (CoherentHom.mk h φ hφ : CoherentHom (D.quotientCoherentObject K' hK')
@@ -226,7 +228,7 @@ theorem cohHomOfEq_comp {T'' T' T : SchemesOver D.Y} (h : T'' ⟶ T') (k : T' �
       D.cohHomOfEq (h ≫ k) hK hK'' e := by
   have hpin := CoherentSituation.isPinned_fibreComp (D := D.toCoherentSituation)
     (D.isPinned_cohFibreOfEq h e₂) (D.isPinned_cohFibreOfEq k e₁)
-  have hiso := @Functor.isIso_fibreComp _ _ _ _ _ _ _ _ _
+  have hiso := @CategoryTheory.Functor.isIso_fibreComp _ _ _ _ _ _ _ _ _
     (D.toCoherentSituation.compComparison h k) _ _ _
     (D.cohFibreOfEq h e₂) (D.cohFibreOfEq k e₁) (D.isIso_cohFibreOfEq h e₂)
     (D.isIso_cohFibreOfEq k e₁)
@@ -328,3 +330,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

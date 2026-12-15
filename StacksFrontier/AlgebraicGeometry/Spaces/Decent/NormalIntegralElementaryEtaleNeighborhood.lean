@@ -61,17 +61,19 @@ is what the proof of Stacks 0EPX would want of a chart trivializing an invertibl
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A normal integral affine elementary étale neighborhood.** Let `X` be a normal integral
@@ -84,10 +86,10 @@ pointed open subscheme of an elementary étale neighborhood is again an elementa
 neighborhood of the same point. -/
 theorem exists_isAffine_isNormal_isIntegral_elementaryEtaleNeighborhood
     (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
     (hintegral : IsIntegralSpace B S hS X) (x : points B S hS X) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX x,
-      IsAffine E.scheme.left.obj ∧ IsNormal E.scheme.left.obj ∧ IsIntegral E.scheme.left.obj := by
+      AlgebraicGeometry.IsAffine E.scheme.left.obj ∧ IsNormal E.scheme.left.obj ∧ AlgebraicGeometry.IsIntegral E.scheme.left.obj := by
   have hdec : IsDecentSpace B S hS X := IsIntegralSpace.isDecentSpace B S hS X hintegral
   obtain ⟨E, hEaff, -, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec x
   obtain ⟨W, hW, hWaff, hWnormal, hWintegral⟩ :=
@@ -106,7 +108,7 @@ theorem PrimeDivisor.localRingDimension_genericPoint (hX : IsAlgebraicSpace B S 
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X) :
     localRingDimension B S hS (Z.genericPoint B S hS X) = 1 :=
   (codimension_eq_localRingDimension B S hS hX hdec _ (Z.genericPoint B S hS X)
-      (IrreducibleCloseds.coe_closureSingleton (Z.genericPoint B S hS X)).symm).symm.trans
+      (TopologicalSpace.IrreducibleCloseds.coe_closureSingleton (Z.genericPoint B S hS X)).symm).symm.trans
     (Z.codimension_genericPoint B S hS X)
 
 /-- **A point of an étale chart above the generic point of a prime divisor has coheight one.**
@@ -121,7 +123,7 @@ theorem coheight_eq_one_of_chartPoint_genericPoint (hX : IsAlgebraicSpace B S hS
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (u : (BigFppfOver.toScheme B S hS).obj U)
     (hu : ChartPoint B S hS U a u (Z.genericPoint B S hS X)) :
@@ -150,19 +152,19 @@ nontrivial finite separable residue extension at a point in general — and it i
 of Stacks 0EPX would need from a single trivializing chart. -/
 theorem exists_isNormal_isIntegral_coheight_eq_one_elementaryEtaleNeighborhood
     (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hintegral : IsIntegralSpace B S hS X) (Z : PrimeDivisor B S hS X) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X),
-      IsAffine E.scheme.left.obj ∧ IsNormal E.scheme.left.obj ∧ IsIntegral E.scheme.left.obj ∧
-        IsLocallyNoetherian E.scheme.left.obj ∧ Order.coheight E.point = 1 := by
+      AlgebraicGeometry.IsAffine E.scheme.left.obj ∧ IsNormal E.scheme.left.obj ∧ AlgebraicGeometry.IsIntegral E.scheme.left.obj ∧
+        AlgebraicGeometry.IsLocallyNoetherian E.scheme.left.obj ∧ Order.coheight E.point = 1 := by
   have hdec : IsDecentSpace B S hS X := IsIntegralSpace.isDecentSpace B S hS X hintegral
   obtain ⟨E, hEaff, hEnormal, hEintegral⟩ :=
     exists_isAffine_isNormal_isIntegral_elementaryEtaleNeighborhood B S hS hX hnormal hintegral
       (Z.genericPoint B S hS X)
   have hEetale := (isEtale_iff_presheaf_of_yoneda B S hS E.toSpace).1 E.etale_toSpace
   refine ⟨E, hEaff, hEnormal, hEintegral,
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y) hX).mp
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y) hX).mp
       hnoeth E.scheme E.toSpace hEetale, ?_⟩
   refine coheight_eq_one_of_chartPoint_genericPoint B S hS hX hdec Z E.scheme E.toSpace hEetale
     E.point ?_
@@ -174,3 +176,4 @@ theorem exists_isNormal_isIntegral_coheight_eq_one_elementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

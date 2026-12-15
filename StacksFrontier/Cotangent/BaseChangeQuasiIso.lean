@@ -118,14 +118,16 @@ and its properties are available. The square of ring maps is therefore
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicTopology
 open scoped ChangeOfRings TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] HasDerivedCategory.standard
@@ -646,3 +648,4 @@ end Square
 end CommAlgCat
 
 end
+end Stacks

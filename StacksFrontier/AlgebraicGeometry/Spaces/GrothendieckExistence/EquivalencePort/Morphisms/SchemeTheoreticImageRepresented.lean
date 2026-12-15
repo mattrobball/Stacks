@@ -4,7 +4,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ChowLemma.SchemeImageDomin
 public import StacksFrontier.AlgebraicGeometry.Spaces.ClosedSubspaceRange
 public import StacksFrontier.AlgebraicGeometry.Spaces.RepresentableClosedSubspaceIdeal
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -33,14 +35,15 @@ with the same kernel ideal sheaf as `h`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The scheme-theoretic image of a represented morphism is the range of any represented
 closed immersion with the same kernel ideal sheaf.** -/
@@ -69,3 +72,4 @@ theorem C1573.schemeTheoreticImageSubfunctor_yoneda_map_eq_range {A Y R : BigFpp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

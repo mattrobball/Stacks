@@ -158,12 +158,12 @@ representing unit of `D` is carried to a representing unit of `D'`. -/
 theorem tameSymbol_map_eq_of_map_maximalIdeal [IsLocalHom φ]
     (hφ : (maximalIdeal D).map φ = maximalIdeal D') (hdim : ringKrullDim D = 1)
     (hdim' : ringKrullDim D' = 1) (x y : Kˣ) :
-    tameSymbol (K := K') hdim' (Units.map (σ : K →* K') x) (Units.map (σ : K →* K') y) =
+    AlgebraicGeometry.tameSymbol (K := K') hdim' (Units.map (σ : K →* K') x) (Units.map (σ : K →* K') y) =
       Units.map (ResidueField.map φ : ResidueField D →* ResidueField D')
-        (tameSymbol (K := K) hdim x y) := by
+        (AlgebraicGeometry.tameSymbol (K := K) hdim x y) := by
   have hx := ordInt_map_eq_of_map_maximalIdeal φ σ hσ hφ x
   have hy := ordInt_map_eq_of_map_maximalIdeal φ σ hσ hφ y
-  obtain ⟨w, hw⟩ := exists_unit_algebraMap_eq_zpow_div_zpow (A := D) x y
+  obtain ⟨w, hw⟩ := AlgebraicGeometry.exists_unit_algebraMap_eq_zpow_div_zpow (A := D) x y
   have hw' : algebraMap D' K' ((Units.map (φ : D →* D') w : D'ˣ) : D') =
       ((Units.map (σ : K →* K') x : K'ˣ) : K') ^
           (ordInt D' ((Units.map (σ : K →* K') y : K'ˣ) : K') (Units.ne_zero _)) /
@@ -172,12 +172,12 @@ theorem tameSymbol_map_eq_of_map_maximalIdeal [IsLocalHom φ]
     change algebraMap D' K' (φ w) = σ x ^ ordInt D' (σ y) ((map_ne_zero σ).mpr y.ne_zero) /
       σ y ^ ordInt D' (σ x) ((map_ne_zero σ).mpr x.ne_zero)
     rw [hx, hy, ← hσ, hw, map_div₀, map_zpow₀, map_zpow₀]
-  have h1 := tameSymbol_eq_negOnePow_mul_residue (A := D') (Units.map (σ : K →* K') x)
+  have h1 := AlgebraicGeometry.tameSymbol_eq_negOnePow_mul_residue (A := D') (Units.map (σ : K →* K') x)
     (Units.map (σ : K →* K') y) (Units.map (φ : D →* D') w) hw'
-  have h2 := tameSymbol_eq_negOnePow_mul_residue (A := D) x y w hw
+  have h2 := AlgebraicGeometry.tameSymbol_eq_negOnePow_mul_residue (A := D) x y w hw
   apply Units.ext
   refine h1.trans ?_
-  change _ = ResidueField.map φ ((tameSymbol (K := K) hdim x y : (ResidueField D)ˣ) :
+  change _ = ResidueField.map φ ((AlgebraicGeometry.tameSymbol (K := K) hdim x y : (ResidueField D)ˣ) :
     ResidueField D)
   rw [h2, map_mul, ResidueField.map_residue]
   congr 1
@@ -218,12 +218,12 @@ theorem milnorKTwoTameSymbol_milnorKTransport_of_map_maximalIdeal [IsDiscreteVal
     (hσ : ∀ d, σ (algebraMap D K d) = algebraMap D' K' (φ d))
     (hφ : (maximalIdeal D).map φ = maximalIdeal D') (hdim : ringKrullDim D = 1)
     (hdim' : ringKrullDim D' = 1) (α : MilnorKTheory K 2) :
-    milnorKTwoTameSymbol (K := K') hdim' (milnorKTransport σ 2 α) =
-      milnorKTransport (ResidueField.map φ) 1 (milnorKTwoTameSymbol (K := K) hdim α) := by
-  induction α using milnorKTwo_induction with
+    AlgebraicGeometry.milnorKTwoTameSymbol (K := K') hdim' (milnorKTransport σ 2 α) =
+      milnorKTransport (ResidueField.map φ) 1 (AlgebraicGeometry.milnorKTwoTameSymbol (K := K) hdim α) := by
+  induction α using AlgebraicGeometry.milnorKTwo_induction with
   | hsymb f g =>
-      rw [milnorKTransport_milnorKTwoPureSymbol, milnorKTwoTameSymbol_pureSymbol,
-        milnorKTwoTameSymbol_pureSymbol, milnorKTransport_symm_milnorKTheoryOneAddEquiv,
+      rw [milnorKTransport_milnorKTwoPureSymbol, AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol,
+        AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol, milnorKTransport_symm_milnorKTheoryOneAddEquiv,
         tameSymbol_map_eq_of_map_maximalIdeal φ σ hσ hφ hdim hdim']
   | hadd a b ha hb => rw [map_add, map_add, ha, hb, map_add, map_add]
 
@@ -233,13 +233,13 @@ along `σ` of every class of `K₂ᴹ(K)`. -/
 theorem milnorKTwoTameSymbol_milnorKTransport_eq_zero (σ : K →+* K')
     (hσ : ∀ f : Kˣ, ∃ v : D'ˣ, σ f = algebraMap D' K' v) (hdim' : ringKrullDim D' = 1)
     (α : MilnorKTheory K 2) :
-    milnorKTwoTameSymbol (K := K') hdim' (milnorKTransport σ 2 α) = 0 := by
-  induction α using milnorKTwo_induction with
+    AlgebraicGeometry.milnorKTwoTameSymbol (K := K') hdim' (milnorKTransport σ 2 α) = 0 := by
+  induction α using AlgebraicGeometry.milnorKTwo_induction with
   | hsymb f g =>
       obtain ⟨u, hu⟩ := hσ f
       obtain ⟨v, hv⟩ := hσ g
       rw [milnorKTransport_milnorKTwoPureSymbol]
-      exact milnorKTwoTameSymbol_pureSymbol_eq_zero_of_eq_algebraMap_units hdim' hu hv
+      exact AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol_eq_zero_of_eq_algebraMap_units hdim' hu hv
   | hadd a b ha hb => rw [map_add, map_add, ha, hb, add_zero]
 
 /-- Degree-one transports along a commutative square of fields, one side of which is made of
@@ -522,11 +522,11 @@ theorem pointClosureMilnorBoundary_milnorKTransport
         (specializes_iff_mem_closure.mp (hx.map q.continuous))).toRingHom :=
     RingHom.ext fun r ↦ pointClosureResidueFieldEquiv_map_pointClosureStalkHom q hx r
   change milnorKOneTransport (pointClosureResidueFieldEquiv x (specializes_iff_mem_closure.mp hx))
-      (milnorKTwoTameSymbol hdimE (milnorKTransport (q.residueFieldMap x).hom 2 α)) =
+      (AlgebraicGeometry.milnorKTwoTameSymbol hdimE (milnorKTransport (q.residueFieldMap x).hom 2 α)) =
     milnorKTransport (q.residueFieldMap x').hom 1 (milnorKOneTransport
       (pointClosureResidueFieldEquiv (q.base x)
         (specializes_iff_mem_closure.mp (hx.map q.continuous)))
-      (milnorKTwoTameSymbol hdimB α))
+      (AlgebraicGeometry.milnorKTwoTameSymbol hdimB α))
   rw [key]
   exact milnorKOneTransport_milnorKTransport_of_comp_eq _ _ _ _ hres _
 
@@ -569,7 +569,7 @@ theorem specializes_of_specializes_base_of_isAffineSpaceBundle {x e : E}
       relativeDimension C.dimensionFunction sB (q.base x) + m)
     (he : q.base x ⤳ q.base e) : x ⤳ e := by
   set W := integralComponentAt (q.base x) with hW
-  have : IsIntegral (W.comap q).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (W.comap q).subscheme :=
     isIntegral_of_isAffineSpaceBundle (comapRestrict W q) m
       (isAffineSpaceBundle_comapRestrict q hb W)
   have hmem : ∀ e' : E, e' ∈ Set.range (W.comap q).subschemeι.base ↔

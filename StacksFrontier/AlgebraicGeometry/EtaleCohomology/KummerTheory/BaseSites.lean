@@ -57,9 +57,10 @@ the only element of its own unit group and the identity covering already carries
 * [Stacks Project, Tag 040N](https://stacks.math.columbia.edu/tag/040N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -286,3 +287,4 @@ public theorem fppf_power_isLocallySurjective_base (B : BigFppfSite.{u}) (S : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

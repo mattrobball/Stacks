@@ -63,9 +63,10 @@ still needs.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v u
@@ -76,7 +77,7 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 
 /-- **Two presentations whose raises by a common amount agree, agree.** -/
 lemma HomRep.agree_of_endoRaise_eq {A B : EndoColim F} {k : ℕ}
-    {f g : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj}
+    {f g : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj}
     (j : ℕ) (h : endoRaise f j = endoRaise g j) :
     HomRep.Agree (⟨k, f⟩ : HomRep A B) ⟨k, g⟩ := by
   refine ⟨j, j, rfl, ?_⟩
@@ -88,12 +89,12 @@ variable {D : Type*} [Category D]
 `colim_F C` placed at the same stage.** The comparison of the stage functors at equal indices,
 which `CategoryTheory.EndoColim.Pseudococone.mapAt` inserts in general, is an identity here. -/
 lemma Pseudococone.homMap_of_equalStage (P : Pseudococone F D) (n k : ℕ) {E G : C}
-    (f : (F.endoIter (n + k)).obj E ⟶ (F.endoIter (n + k)).obj G) :
+    (f : ((Functor.endoIter F (n + k))).obj E ⟶ ((Functor.endoIter F (n + k))).obj G) :
     P.homMap (Hom.of k f : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩) =
       (P.iterObjIso n (n + k) E).inv ≫ (P.stage (n + (n + k))).map f ≫
         (P.iterObjIso n (n + k) G).hom := by
   change (P.iterObjIso n (n + k) E).inv ≫ (P.stage (n + (n + k))).map f ≫
-      (P.stageHom (rfl : n + (n + k) = n + (n + k))).app ((F.endoIter (n + k)).obj G) ≫
+      (P.stageHom (rfl : n + (n + k) = n + (n + k))).app (((Functor.endoIter F (n + k))).obj G) ≫
         (P.iterObjIso n (n + k) G).hom = _
   rw [Pseudococone.stageHom_refl]
   simp
@@ -101,35 +102,36 @@ lemma Pseudococone.homMap_of_equalStage (P : Pseudococone F D) (n k : ℕ) {E G 
 end CategoryTheory.EndoColim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### The comparison on a Hom-set, at a fixed level -/
 
 /-- **The comparison of the stage functors along iterated Frobenius pullback carried by the
 pseudo-cocone of Tag 0EXB is `AlgebraicGeometry.frobeniusStageFunctorIterIso`.** -/
-lemma frobeniusColimitVectPseudococone_iterObjIso_hom (n k : ℕ) (E : X.Vect) :
+lemma frobeniusColimitVectPseudococone_iterObjIso_hom (n k : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     ((frobeniusColimitVectPseudococone X p hX).iterObjIso n k E).hom =
       (frobeniusStageFunctorIterIso X p hX n k).hom.app E := by
   induction k with
   | zero => rfl
   | succ k ih =>
-      rw [EndoColim.Pseudococone.iterObjIso_succ_hom, ih, frobeniusStageFunctorIterIso_succ]
-      simp only [EndoColim.Pseudococone.compatIter, frobeniusColimitVectPseudococone,
+      rw [CategoryTheory.EndoColim.Pseudococone.iterObjIso_succ_hom, ih, frobeniusStageFunctorIterIso_succ]
+      simp only [CategoryTheory.EndoColim.Pseudococone.compatIter, frobeniusColimitVectPseudococone,
         Iso.trans_hom, NatTrans.comp_app, Functor.associator_hom_app,
         Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app]
       exact (Category.id_comp _).symm
 
 /-- The pseudo-cocone of Tag 0EXB carries `AlgebraicGeometry.frobeniusStageFunctorIterIso`, as
 an equality of isomorphisms. -/
-lemma frobeniusColimitVectPseudococone_iterObjIso (n k : ℕ) (E : X.Vect) :
+lemma frobeniusColimitVectPseudococone_iterObjIso (n k : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     (frobeniusColimitVectPseudococone X p hX).iterObjIso n k E =
       (frobeniusStageFunctorIterIso X p hX n k).app E :=
   Iso.ext (frobeniusColimitVectPseudococone_iterObjIso_hom X p hX n k E)
 
 /-- The inverse half of
 `AlgebraicGeometry.frobeniusColimitVectPseudococone_iterObjIso_hom`. -/
-lemma frobeniusColimitVectPseudococone_iterObjIso_inv (n k : ℕ) (E : X.Vect) :
+lemma frobeniusColimitVectPseudococone_iterObjIso_inv (n k : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     ((frobeniusColimitVectPseudococone X p hX).iterObjIso n k E).inv =
       (frobeniusStageFunctorIterIso X p hX n k).inv.app E :=
   congrArg Iso.inv (frobeniusColimitVectPseudococone_iterObjIso X p hX n k E)
@@ -137,13 +139,13 @@ lemma frobeniusColimitVectPseudococone_iterObjIso_inv (n k : ℕ) (E : X.Vect) :
 /-- **The comparison functor of Tag 0EXB acts on a morphism of `colim_F Vect(X)` between two
 objects presented at the same stage `n`, itself presented at level `k`, by
 `AlgebraicGeometry.frobeniusStageHomMap`.** -/
-lemma frobeniusColimitVectComparison_map_of (n k : ℕ) {E G : X.Vect}
+lemma frobeniusColimitVectComparison_map_of (n k : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
       (frobeniusPullbackIter X p hX (n + k)).obj G) :
     (frobeniusColimitVectComparison X p hX).map
-        (EndoColim.Hom.of k f : (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟶ ⟨G, n⟩) =
+        (CategoryTheory.EndoColim.Hom.of k f : (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟶ ⟨G, n⟩) =
       frobeniusStageHomMap X p hX n (n + k) f := by
-  have key := EndoColim.Pseudococone.homMap_of_equalStage
+  have key := CategoryTheory.EndoColim.Pseudococone.homMap_of_equalStage
     (frobeniusColimitVectPseudococone X p hX) n k f
   rw [frobeniusColimitVectPseudococone_iterObjIso_inv,
     frobeniusColimitVectPseudococone_iterObjIso_hom] at key
@@ -156,44 +158,44 @@ between objects presented at the same stage**, as soon as the map out of the seq
 `colim_k Hom_X(F^{n + k, *}ℰ, F^{n + k, *}𝒢)` given by
 `AlgebraicGeometry.frobeniusStageHomMap` is injective and surjective. -/
 theorem bijective_frobeniusColimitVectComparison_map_equalStage
-    (hinj : ∀ (n k l : ℕ) (E G : X.Vect)
+    (hinj : ∀ (n k l : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G)
       (g : (frobeniusPullbackIter X p hX (n + l)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + l)).obj G),
       frobeniusStageHomMap X p hX n (n + k) f = frobeniusStageHomMap X p hX n (n + l) g →
-      EndoColim.HomRep.Agree
-        (⟨k, f⟩ : EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
-    (hsurj : ∀ (n : ℕ) (E G : X.Vect)
+      CategoryTheory.EndoColim.HomRep.Agree
+        (⟨k, f⟩ : CategoryTheory.EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
+    (hsurj : ∀ (n : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (w : (frobeniusStageFunctor X p hX n).obj E ⟶ (frobeniusStageFunctor X p hX n).obj G),
       ∃ (k : ℕ) (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G),
         frobeniusStageHomMap X p hX n (n + k) f = w)
-    (n : ℕ) (E G : X.Vect) :
+    (n : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X)) :
     Function.Bijective (fun u : (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟶ ⟨G, n⟩ ↦
       (frobeniusColimitVectComparison X p hX).map u) := by
   refine ⟨fun u v huv => ?_, fun w => ?_⟩
-  · obtain ⟨k, f, rfl⟩ := EndoColim.Hom.exists_of u
-    obtain ⟨l, g, rfl⟩ := EndoColim.Hom.exists_of v
-    exact (EndoColim.Hom.of_eq_of_iff f g).2 (hinj n k l E G f g
+  · obtain ⟨k, f, rfl⟩ := CategoryTheory.EndoColim.Hom.exists_of u
+    obtain ⟨l, g, rfl⟩ := CategoryTheory.EndoColim.Hom.exists_of v
+    exact (CategoryTheory.EndoColim.Hom.of_eq_of_iff f g).2 (hinj n k l E G f g
       ((frobeniusColimitVectComparison_map_of X p hX n k f).symm.trans
         (huv.trans (frobeniusColimitVectComparison_map_of X p hX n l g))))
   · obtain ⟨k, f, hf⟩ := hsurj n E G w
-    exact ⟨EndoColim.Hom.of k f, (frobeniusColimitVectComparison_map_of X p hX n k f).trans hf⟩
+    exact ⟨CategoryTheory.EndoColim.Hom.of k f, (frobeniusColimitVectComparison_map_of X p hX n k f).trans hf⟩
 
 /-- **The comparison functor of Stacks Tag 0EXB is faithful** as soon as the map out of the
 sequential colimit `colim_k Hom_X(F^{n + k, *}ℰ, F^{n + k, *}𝒢)` given by
 `AlgebraicGeometry.frobeniusStageHomMap` is injective and surjective. -/
 theorem faithful_frobeniusColimitVectComparison_of_stageHomMap
-    (hinj : ∀ (n k l : ℕ) (E G : X.Vect)
+    (hinj : ∀ (n k l : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G)
       (g : (frobeniusPullbackIter X p hX (n + l)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + l)).obj G),
       frobeniusStageHomMap X p hX n (n + k) f = frobeniusStageHomMap X p hX n (n + l) g →
-      EndoColim.HomRep.Agree
-        (⟨k, f⟩ : EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
-    (hsurj : ∀ (n : ℕ) (E G : X.Vect)
+      CategoryTheory.EndoColim.HomRep.Agree
+        (⟨k, f⟩ : CategoryTheory.EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
+    (hsurj : ∀ (n : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (w : (frobeniusStageFunctor X p hX n).obj E ⟶ (frobeniusStageFunctor X p hX n).obj G),
       ∃ (k : ℕ) (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G),
@@ -206,15 +208,15 @@ theorem faithful_frobeniusColimitVectComparison_of_stageHomMap
 sequential colimit `colim_k Hom_X(F^{n + k, *}ℰ, F^{n + k, *}𝒢)` given by
 `AlgebraicGeometry.frobeniusStageHomMap` is injective and surjective. -/
 theorem full_frobeniusColimitVectComparison_of_stageHomMap
-    (hinj : ∀ (n k l : ℕ) (E G : X.Vect)
+    (hinj : ∀ (n k l : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G)
       (g : (frobeniusPullbackIter X p hX (n + l)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + l)).obj G),
       frobeniusStageHomMap X p hX n (n + k) f = frobeniusStageHomMap X p hX n (n + l) g →
-      EndoColim.HomRep.Agree
-        (⟨k, f⟩ : EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
-    (hsurj : ∀ (n : ℕ) (E G : X.Vect)
+      CategoryTheory.EndoColim.HomRep.Agree
+        (⟨k, f⟩ : CategoryTheory.EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩)
+    (hsurj : ∀ (n : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
       (w : (frobeniusStageFunctor X p hX n).obj E ⟶ (frobeniusStageFunctor X p hX n).obj G),
       ∃ (k : ℕ) (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
         (frobeniusPullbackIter X p hX (n + k)).obj G),
@@ -226,3 +228,4 @@ theorem full_frobeniusColimitVectComparison_of_stageHomMap
 end AlgebraicGeometry
 
 end
+end Stacks

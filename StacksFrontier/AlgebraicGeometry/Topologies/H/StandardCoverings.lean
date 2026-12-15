@@ -37,7 +37,8 @@ and refinement components directly.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
@@ -55,3 +56,4 @@ public noncomputable def IsStandardHCovering {T : Scheme.{u}} [IsAffine T] {I : 
         Nonempty (𝒰.Hom ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T))
 
 end AlgebraicGeometry
+end Stacks

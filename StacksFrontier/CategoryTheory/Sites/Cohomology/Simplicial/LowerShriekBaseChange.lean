@@ -300,14 +300,14 @@ theorem isIso_derivedBaseChangeComparison_app_Q_of_kFlat
   let M := (HomotopyCategory.quotient (Modules J A) (ComplexShape.up ℤ)).obj P
   have hcmp : IsIso ((derivedBaseChangeComparisonh J φ).app M) :=
     Stacks.Cohomology.DerivedPullbackOnRingedTopoi.isIso_derivedPullbackComparison_app_kFlat
-      (coefficientChangeHom J φ) (Functor.isMorphismOfSites_id _) P hP.1 hP.2
+      (coefficientChangeHom J φ) (CategoryTheory.Functor.isMorphismOfSites_id _) P hP.1 hP.2
   let u := (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (baseChangeAdjunction J φ)
     (ComplexShape.up ℤ)).unit.app P
   let U := (derivedBaseChangeAdjunction J φ).unit.app (DerivedCategory.Qh.obj M)
   let fi := (restrictScalars J φ).mapDerivedCategoryFactorsh.inv.app
     (((baseChange J φ).mapHomotopyCategory (ComplexShape.up ℤ)).obj M)
-  let hU₀ := ((baseChangeAdjunction J φ).mapHomotopyCategoryAdjunction
-    (ComplexShape.up ℤ)).unit.app M
+  let hU₀ := ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (baseChangeAdjunction J φ)
+    (ComplexShape.up ℤ))).unit.app M
   let e₁ : Arrow.mk U ≅ Arrow.mk (DerivedCategory.Qh.map hU₀) :=
     Arrow.isoMk (Iso.refl _)
       (asIso ((derivedRestrictScalars J φ).map ((derivedBaseChangeComparisonh J φ).app M)) ≪≫

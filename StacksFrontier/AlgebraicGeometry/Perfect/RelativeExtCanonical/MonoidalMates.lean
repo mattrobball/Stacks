@@ -23,11 +23,13 @@ approximations of [Stacks, Tag 08IF] (B).
 * `CategoryTheory.ExactPairing.map_mate_comp_rightDualIso`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 universe v₁ v₂ u₁ u₂
 
@@ -105,3 +107,4 @@ theorem tensorRightHomEquiv_whiskerLeft_mate {X Y₁ Y₂ Y₁' Y₂' Z : C} (p�
 end CategoryTheory.ExactPairing
 
 end
+end Stacks

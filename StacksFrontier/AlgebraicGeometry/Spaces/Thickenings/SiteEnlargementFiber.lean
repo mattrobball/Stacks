@@ -38,17 +38,19 @@ every diagram with lower chart mapping to `V` is determined by its value at the 
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **A family over the diagrams of étale charts over `f` with lower chart `V`**: a section of
@@ -242,7 +244,7 @@ theorem pushforwardSectionEquiv_structureSharp
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) V
         ((RingedToposHom.forgetFSharp (smallEtaleRingedToposHom B S hS f)).hom.app (op V) s)).app
         U g hg =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s := by
   let θ := RingedToposHom.forgetFSharp (smallEtaleRingedToposHom B S hS f)
   have e := GrothendieckTopology.yonedaEquiv_symm_naturality_right
     (J := Space.SmallEtale.topology B S hS Y.obj) V θ s
@@ -261,3 +263,4 @@ end Pushforward
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

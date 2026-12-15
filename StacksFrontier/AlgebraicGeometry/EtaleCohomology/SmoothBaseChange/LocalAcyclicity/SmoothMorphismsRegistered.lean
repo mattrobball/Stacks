@@ -36,7 +36,7 @@ morphism `S' ⟶ S` and every big étale site containing `X ×_S S'` and `S'`, t
 `X ×_S S' ⟶ S'` of `f` is locally acyclic there. -/
 @[stacks 0GJQ, sga "4½ Arcata 5.2.1" "more general", sga "7 I 2.4" "partial"]
 theorem isUniversallyLocallyAcyclic_of_smooth_unconditional {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] : IsUniversallyLocallyAcyclic f :=
+    [Smooth f] : AlgebraicGeometry.IsUniversallyLocallyAcyclic f :=
   isUniversallyLocallyAcyclic_of_smooth flatReducedFibresBaseChange etaleLocalHigherBaseChange
     higherBaseChangePaste firstFailureNormalization affineCurveCohomologyVanishing
     curveCohomologyAlgClosedInvariance

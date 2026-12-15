@@ -44,7 +44,7 @@ cycles.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory CategoryTheory.GradedCategory
+open AlgebraicGeometry CategoryTheory MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u
 
@@ -65,7 +65,7 @@ the class `[X] ∈ Corr^{-d}(X, Spec k)` (`Stacks.WeilCohomology.fundamentalClas
 `X × Spec k ≅ X` (`CategoryTheory.GradedCategory.TwistedKaroubi.unitTwistTrace`). It is the
 morphism through which the counit of the duality of Stacks 0FGI factors
 (`Stacks.WeilCohomology.ChowMotiveCat.evaluation_exactPairingMotive`). -/
-def fundamentalClassMot (hX : RelativeDimension X.obj.hom d) :=
+def fundamentalClassMot (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :=
   TwistedKaroubi.unitTwistTrace (R := ℚ) (d : ℤ) (fundamentalClassHom hX)
     (fundamentalClassHom_mem_grade hX)
 
@@ -74,9 +74,9 @@ correspondences, for `X`, `Y` equidimensional of dimensions `d`, `e`: the multip
 fundamental classes, through the comparison `h(X) ⊗ h(Y) ⟶ h(X × Y)` given by the multiplication
 of `h(X × Y)`. -/
 theorem fundamentalClassHom_tensorHom_comp_leftUnitor_eq_mul_comp
-    {Y : (SmoothProjectiveScheme k).FullSubcategory} {e : ℕ} (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+    {Y : (SmoothProjectiveScheme k).FullSubcategory} {e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     (fundamentalClassHom hX ⊗ₘ fundamentalClassHom hY) ≫
         (λ_ (𝟙_ (CorrespondenceCategory k))).hom =
       (((graphHom (CorrespondenceCategory.tensorFst X Y) : 𝐎 X ⟶ 𝐎 (X ⊗ Y)) ⊗ₘ
@@ -95,8 +95,8 @@ private theorem motMap_eq_ofObjHom {Y Z : (SmoothProjectiveScheme k).FullSubcate
 precomposed with `h(X) ⊗ h(Y) ⟶ h(X × Y)` (the multiplication of `h(X × Y)` after
 `h(pr₁) ⊗ h(pr₂)`) and `𝟏(d) ⊗ 𝟏(e) ⟶ 𝟏(d + e)`, is `[X] ⊗ [Y]` after the interchange. -/
 theorem fundamentalClassMot_tensor {Y : (SmoothProjectiveScheme k).FullSubcategory} {e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     (((motMap (CorrespondenceCategory.tensorFst X Y) ⊗ₘ
         motMap (CorrespondenceCategory.tensorSnd X Y)) ≫ MonObj.mul) ⊗ₘ
       TwistedKaroubi.tateTensorHom (R := ℚ)

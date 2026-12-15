@@ -31,6 +31,7 @@ reduce to the separable case over `k'`: both the group and the geometric fibre a
 * `isSeparable_of_isAlgClosure_perfectClosure`: `K/k'` is separable for `K` an algebraic closure.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IntermediateField Topology
@@ -49,17 +50,17 @@ theorem AlgEquiv.apply_eq_self_of_mem_perfectClosure (σ : K ≃ₐ[k] K) {x : K
 /-- **Every `k`-automorphism of `K` is `k'`-linear**, `k' = perfectClosure k K`: the inverse of
 restriction of scalars `Aut(K/k') → Aut(K/k)`. -/
 def AlgEquiv.toPerfectClosureAlgEquiv (σ : K ≃ₐ[k] K) : K ≃ₐ[_root_.perfectClosure k K] K :=
-  AlgEquiv.ofCommutes σ.toRingEquiv fun x ↦ σ.apply_eq_self_of_mem_perfectClosure k K x.property
+  AlgEquiv.ofCommutes σ.toRingEquiv fun x ↦ (apply_eq_self_of_mem_perfectClosure (σ := σ) k K x.property)
 
 @[simp]
 theorem AlgEquiv.toPerfectClosureAlgEquiv_apply (σ : K ≃ₐ[k] K) (x : K) :
-    σ.toPerfectClosureAlgEquiv k K x = σ x :=
+    (toPerfectClosureAlgEquiv (σ := σ) k K x) = σ x :=
   rfl
 
 /-- **`Aut(K/k') ≃* Aut(K/k)`** for `k' = perfectClosure k K`: restriction of scalars. -/
 def perfectClosureAlgEquivMulEquiv : (K ≃ₐ[perfectClosure k K] K) ≃* (K ≃ₐ[k] K) where
   toFun σ := σ.restrictScalars k
-  invFun σ := σ.toPerfectClosureAlgEquiv k K
+  invFun σ := (AlgEquiv.toPerfectClosureAlgEquiv (σ := σ) k K)
   left_inv σ := by ext; rfl
   right_inv σ := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -111,3 +112,4 @@ theorem isAlgClosure_perfectClosure [IsAlgClosure k K] : IsAlgClosure (perfectCl
   ⟨IsAlgClosure.isAlgClosed k, inferInstance⟩
 
 end
+end Stacks

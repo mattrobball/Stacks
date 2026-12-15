@@ -67,17 +67,19 @@ exactness lemmas can be applied to it.
 * [Stacks Project, Lemma 17.6.1 (Tag 01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### The forward implication -/
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ V : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict V.isOpenEmbedding))]
 
@@ -168,3 +170,4 @@ public theorem isPseudoCoherentFrom_derivedPushforwardOXMod
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -41,15 +41,17 @@ as one geometric point over `x` is exhibited; that is what `GeometricPoint.ofPoi
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [UnivLE.{u, v}]
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [UnivLE.{u, v}]
 
 /-- The support of an abelian sheaf on the small étale site of `S`: the set of points of `S`
 over which some geometric point has nonzero stalk. -/
@@ -85,7 +87,7 @@ public theorem etaleGerm_final_eq_zero_iff (t : GeometricPoint S)
   refine (map_eq_zero_iff_range_subset_zeroOpen B S hS F _ σ W j).1 hzero ⟨q.val default, ?_⟩
   have hcomp : q.val ≫ (SmallEtale.toScheme B S hS).map j = (finalLift B S hS t).val :=
     congrArg Subtype.val hq
-  simpa only [Scheme.Hom.comp_apply] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
     congrArg (fun k : t.source ⟶ (SmallEtale.toScheme B S hS).obj
       (SmallEtale.final B S hS) => k default) hcomp
 
@@ -172,3 +174,4 @@ end Ring
 end SmallEtale
 
 end AlgebraicGeometry
+end Stacks

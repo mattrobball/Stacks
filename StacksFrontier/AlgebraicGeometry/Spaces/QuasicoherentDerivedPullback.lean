@@ -30,6 +30,7 @@ Let `f : Y ⟶ X` be a morphism of algebraic spaces over a scheme `S` contained 
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance]
   AlgebraicGeometry.Space.modulePullback_representedSpaceMap_preservesZeroMorphisms
@@ -38,13 +39,14 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRin
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -64,8 +66,8 @@ def modulePullbackHomologyIsoOfIsEtale (a : Z ⟶ X) (ha : IsEtale B S hS a.hom)
   (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).mapIso
       ((NatIso.mapHomologicalComplex (modulePullbackIsoEtaleModulePullback B S hS a ha)
         (ComplexShape.up ℤ)).app C) ≪≫
-    ((etaleModulePullback B S hS a ha).mapHomologicalComplexHomologyIso
-      (ComplexShape.up ℤ) n).app C
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (etaleModulePullback B S hS a ha)
+      (ComplexShape.up ℤ) n)).app C
 
 /-- The isomorphism `γ^* cZ^* C ≅ cX^* a^* C` of degreewise pullbacks of a complex `C` around a
 commuting square `γ ≫ cZ = cX ≫ a` of algebraic spaces. -/
@@ -112,9 +114,9 @@ theorem isQuasicoherentOnSite_homology_modulePullback_representedSpaceMap
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
-    (hPq : ∀ j : ℤ, (P.homology j).IsQuasicoherentOnSite) (i : ℤ) :
-    ((((modulePullback B S hS (representedSpaceMap B S hS g)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj P).homology i).IsQuasicoherentOnSite :=
+    (hPq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite (P.homology j))) (i : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((modulePullback B S hS (representedSpaceMap B S hS g)).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj P).homology i)) :=
   (isQuasicoherentOnSite_homology_pullbackModules_iff B S hS (representedSpaceMap B S hS g) P
     i).1 (isQuasicoherentOnSite_homology_pullbackModules_representedSpaceMap B S hS g P hP hPq i)
 
@@ -129,9 +131,9 @@ theorem isQuasicoherentOnSite_homology_modulePullback_of_eq_represented
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS Z)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
-    (hPq : ∀ j : ℤ, (P.homology j).IsQuasicoherentOnSite) (i : ℤ) :
-    ((((modulePullback B S hS h).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology
-      i).IsQuasicoherentOnSite := by
+    (hPq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite (P.homology j))) (i : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((modulePullback B S hS h).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology
+      i)) := by
   subst hZ' hZ
   obtain ⟨g, rfl⟩ : ∃ g : T' ⟶ T, h = representedSpaceMap B S hS g :=
     ⟨yoneda.preimage h.hom, ObjectProperty.hom_ext _ (yoneda.map_preimage h.hom).symm⟩
@@ -146,9 +148,9 @@ theorem isQuasicoherentOnSite_homology_modulePullback_of_isKFlat (f : Y ⟶ X)
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS X)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
-    (hPq : ∀ j : ℤ, (P.homology j).IsQuasicoherentOnSite) (n : ℤ) :
-    ((((modulePullback B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology
-      n).IsQuasicoherentOnSite := by
+    (hPq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite (P.homology j))) (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((modulePullback B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology
+      n)) := by
   refine isQuasicoherentOnSite_of_coversTop_etaleModulePullback B S hS Y
     (affineChartDiagramCharts B S hS f) (coversTop_affineChartDiagramCharts B S hS f) _
     fun W => ?_
@@ -158,8 +160,8 @@ theorem isQuasicoherentOnSite_homology_modulePullback_of_isKFlat (f : Y ⟶ X)
       chartToSpace B S hS Y W.val ≫ f :=
     chartSpaceMapOver_comp_chartToSpace B S hS f q hq
   have hb := isKFlat_modulePullback_mapHomologicalComplex B S hS (chartToSpace B S hS X V) P hP
-  have hbq : ∀ j : ℤ, ((((modulePullback B S hS (chartToSpace B S hS X V)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj P).homology j).IsQuasicoherentOnSite := fun j =>
+  have hbq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((((modulePullback B S hS (chartToSpace B S hS X V)).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj P).homology j)) := fun j =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (modulePullbackHomologyIsoOfIsEtale B S hS (chartToSpace B S hS X V)
         (isEtale_chartToSpace B S hS X V) P j).symm
@@ -207,7 +209,7 @@ theorem derivedQuasicoherent_smallEtaleDerivedModulePullback (f : Y ⟶ X)
   let e : DerivedCategory.Q.obj P ≅ E :=
     ((DerivedCategory.quotientCompQhIso _).app P).symm ≪≫ asIso (DerivedCategory.Qh.map s) ≪≫
       (DerivedCategory.quotientCompQhIso _).app _ ≪≫ DerivedCategory.Q.objObjPreimageIso E
-  have hPq : ∀ j : ℤ, (P.homology j).IsQuasicoherentOnSite := fun j =>
+  have hPq : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite (P.homology j)) := fun j =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (((DerivedCategory.homologyFunctorFactors _ j).app P).symm ≪≫
         (DerivedCategory.homologyFunctor
@@ -250,3 +252,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -98,7 +98,7 @@ The affine open `V` is arbitrary and does not appear in the conclusion; it is wh
 statement `AlgebraicGeometry.hasNoEmbeddedAssociatedPrimes_sections` over `Γ(X, V)` is read
 before being localized at the prime of `x`. -/
 theorem hasNoEmbeddedAssociatedPrimes_stalk [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsQuasicoherent] (hF : HasNoEmbeddedAssociatedPoints F) {V : X.Opens}
+    [F.IsQuasicoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F) {V : X.Opens}
     (hV : IsAffineOpen V) {x : X} (hx : x ∈ V) :
     HasNoEmbeddedAssociatedPrimes (X.presheaf.stalk x) (F.presheaf.stalk x) := by
   have hNoeth : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
@@ -161,9 +161,9 @@ conclusion rather than left to instance search because the module structure on t
 itself not an instance in every spelling; the statement used is
 `SheafOfModules.finite_stalk`. -/
 theorem lengthFormula_hypotheses (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     {T : Set X} (hT : IsClosed T) (hT' : IsNowhereDense T)
     {V : X.Opens} (hV : IsAffineOpen V) {ξ : X} (hξV : ξ ∈ V) (hξT : ξ ∈ T)
@@ -180,8 +180,8 @@ theorem lengthFormula_hypotheses (C : ChowSituation.{u}) (f : X ⟶ C.S)
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have : F.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
-  have : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-  refine ⟨_root_.SheafOfModules.finite_stalk X.sheaf F ξ,
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  refine ⟨SheafOfModules.finite_stalk X.sheaf F ξ,
     Stacks.Divisors.germ_mem_nonZeroDivisors hV
       (isRegular_iff_mem_nonZeroDivisors.mpr ha) ξ hξV,
     Stacks.Divisors.germ_mem_nonZeroDivisors hV

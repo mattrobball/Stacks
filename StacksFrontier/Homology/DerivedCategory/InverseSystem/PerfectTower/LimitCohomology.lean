@@ -19,7 +19,7 @@ universe u w v
 
 namespace Stacks.InverseSystem
 
-open CategoryTheory.FilteredDerived (finite_nonzero_degrees)
+open _root_.Stacks.CategoryTheory.FilteredDerived (finite_nonzero_degrees)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -191,7 +191,7 @@ private lemma exists_uniformly_bounded_projective_models {ℓ : ℕ} [Fact ℓ.P
       P.IsStrictlyGE a ∧ P.IsStrictlyLE b ∧
       (∀ i : ℤ, Module.Projective (ZMod (ℓ ^ (n + 1))) (P.X i)) ∧
       Nonempty (DerivedCategory.Q.obj P ≅ T.obj n) := by
-  obtain ⟨E, hE, ⟨eE⟩⟩ := (FilteredDerived.isPerfect_iff _ _).mp (T.isPerfect 0)
+  obtain ⟨E, hE, ⟨eE⟩⟩ := (CategoryTheory.FilteredDerived.isPerfect_iff _ _).mp (T.isPerfect 0)
   obtain ⟨a, ha⟩ := hE.1.1
   obtain ⟨b, hb⟩ := hE.1.2
   refine ⟨a, b, ?_⟩

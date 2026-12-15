@@ -44,10 +44,11 @@ supplied by
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -112,8 +113,8 @@ theorem isIso_specializationMap_of_isProper_of_isIso_restriction [IsProper f]
       ((smallEtaleDerivedPullbackAb φ).obj M)) :=
     hasClosedGeometricFibreRestrictionIso_of_cohomologyCommutesWithBaseChange B
       (fun _ _ g _ => cohomologyCommutesWithBaseChange_of_isProper g) hS f t' _ m
-      ((smallEtalePullbackAb φ).isGE_obj_mapDerivedCategory _ m
-        ((smallEtalePullbackAb _).isGE_obj_mapDerivedCategory K m hK))
+      ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb φ) _ m
+        ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb _) K m hK))))
       (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ _
         (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ K hKt))
   -- so pullback along `φ` is invertible on `K|_Y`
@@ -156,3 +157,4 @@ theorem isIso_specializationMap_of_isProper_of_isIso_restriction [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,15 +62,17 @@ over which the composite is taken is elaborated as the image of the fibre under
 * [Stacks Project, Tag 04EQ](https://stacks.math.columbia.edu/tag/04EQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 noncomputable section
 
 namespace Opens
+open scoped _root_.Opens
 
 variable {X : TopCat.{u}} (x : X)
 
@@ -86,7 +88,7 @@ modules uses. -/
 theorem stalkRingHom_comp_pointFiberStalkHom
     {F G : X.Presheaf CommRingCat.{u}} (θ : F ⟶ G) :
     CommRingCat.ofHom
-          (Stacks.SitePointBaseChange.stalkRingHom θ (pointGrothendieckTopology x)) ≫
+          (Stacks.SitePointBaseChange.stalkRingHom θ (Opens.pointGrothendieckTopology x)) ≫
         pointFiberStalkHom x G =
       pointFiberStalkHom x F ≫ (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map θ :=
   pointFiberStalkIso_natural x θ
@@ -95,7 +97,7 @@ theorem stalkRingHom_comp_pointFiberStalkHom
 stalk conjugated by `Opens.pointFiberStalkIso`. -/
 theorem ofHom_stalkRingHom_eq {F G : X.Presheaf CommRingCat.{u}} (θ : F ⟶ G) :
     CommRingCat.ofHom
-        (Stacks.SitePointBaseChange.stalkRingHom θ (pointGrothendieckTopology x)) =
+        (Stacks.SitePointBaseChange.stalkRingHom θ (Opens.pointGrothendieckTopology x)) =
       (pointFiberStalkHom x F ≫ (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map θ) ≫
         pointFiberStalkInv x G :=
   ((pointFiberStalkIso x G).eq_comp_inv).mpr (stalkRingHom_comp_pointFiberStalkHom x θ)
@@ -114,7 +116,7 @@ The site-point stalk functor of `Stacks.Sheaves.StalkPullback.sheafStalk` is by 
 `Opens.moduleFiberStalkFunctorIsoOfCommRing` read at that spelling; stating it is what allows
 results about the one to be composed with results about the other. -/
 def sheafStalkFunctorIso :
-    Stacks.Sheaves.StalkPullback.sheafStalk (pointGrothendieckTopology x) O.obj
+    Stacks.Sheaves.StalkPullback.sheafStalk (Opens.pointGrothendieckTopology x) O.obj
         (Stacks.commRingSheafToRingSheaf O).property ≅
       AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.commRingSheafToRingSheaf O) x ⋙
         ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x O).hom :=
@@ -138,16 +140,16 @@ def extendScalarsStalkFunctorIso (b : B ⟶ C) :
           (Stacks.commRingSheafToRingSheaf C).property ⋙
         AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom ≅
       (AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.commRingSheafToRingSheaf B) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
             (commRingFiberStalkHom x B).hom) ⋙
         ModuleCat.extendScalars
-          (Stacks.SitePointBaseChange.stalkRingHom b.hom (pointGrothendieckTopology x)) :=
+          (Stacks.SitePointBaseChange.stalkRingHom b.hom (Opens.pointGrothendieckTopology x)) :=
   Functor.isoWhiskerLeft _ (sheafStalkFunctorIso x C).symm ≪≫
-    Stacks.Sheaves.StalkPullback.extendScalarsSheafStalkNatIso (pointGrothendieckTopology x) b.hom
+    Stacks.Sheaves.StalkPullback.extendScalarsSheafStalkNatIso (Opens.pointGrothendieckTopology x) b.hom
       (Stacks.commRingSheafToRingSheaf B).property
       (Stacks.commRingSheafToRingSheaf C).property ≪≫
     Functor.isoWhiskerRight (sheafStalkFunctorIso x B) (ModuleCat.extendScalars _)
@@ -157,3 +159,4 @@ end Opens
 end
 
 end
+end Stacks

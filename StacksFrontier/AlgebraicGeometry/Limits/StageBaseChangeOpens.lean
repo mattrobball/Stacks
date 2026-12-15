@@ -43,17 +43,19 @@ fibre products `pullback (D.map j.hom) N` on the nose. The limit statement is Ma
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- The base change `j ↦ D j ×_{D i} N` of the part of a diagram over `i` along a morphism
 `n : N ⟶ D i`. -/
-abbrev stageBaseChangeDiagram (i : I) (X : Over (D.obj i)) : Over i ⥤ Scheme.{u} where
+abbrev stageBaseChangeDiagram (i : I) (X : Over (D.obj i)) : Over i ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := pullback (D.map j.hom) X.hom
   map {j k} φ := pullback.lift (pullback.fst _ _ ≫ D.map φ.left) (pullback.snd _ _)
     (by rw [Category.assoc, ← D.map_comp, Over.w φ, pullback.condition])
@@ -116,9 +118,9 @@ def stageBaseChangeConeIsLimit [IsCofiltered I] (hc : IsLimit c) (i : I)
 
 /-- The transition morphisms of the base-changed diagram are affine when those of the diagram
 are. -/
-lemma stageBaseChangeDiagram_map_isAffineHom [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)]
+lemma stageBaseChangeDiagram_map_isAffineHom [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     (i : I) (X : Over (D.obj i)) {j k : Over i} (φ : j ⟶ k) :
-    IsAffineHom ((stageBaseChangeDiagram D i X).map φ) := by
+    AlgebraicGeometry.IsAffineHom ((stageBaseChangeDiagram D i X).map φ) := by
   have h : IsPullback ((stageBaseChangeDiagram D i X).map φ) (pullback.fst (D.map j.hom) X.hom)
       (pullback.fst (D.map k.hom) X.hom) (D.map φ.left) := by
     refine IsPullback.of_right ?_ (pullback.lift_fst _ _ _)
@@ -132,8 +134,8 @@ lemma stageBaseChangeDiagram_map_isAffineHom [∀ {i j} (f : i ⟶ j), IsAffineH
 `X_∞ ×_{D i} X` whose image of the point `p` of `T` lies in `O`. Then there is a stage `j` over `i`
 such that every `(x', t)` with `x'` agreeing with `x` at `j` also sends `p` into `O`. -/
 theorem exists_stage_forall_lift_mem_of_isLimit [IsCofiltered I]
-    [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] (hc : IsLimit c) (i : I) (X : Over (D.obj i))
-    (O : (pullback (c.π.app i) X.hom).Opens) {T : Scheme.{u}} (p : T)
+    [∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] (hc : IsLimit c) (i : I) (X : Over (D.obj i))
+    (O : (pullback (c.π.app i) X.hom).Opens) {T : AlgebraicGeometry.Scheme.{u}} (p : T)
     (x : T ⟶ c.pt) (t : T ⟶ X.left) (h : x ≫ c.π.app i = t ≫ X.hom)
     (hO : (pullback.lift x t h) p ∈ O) :
     ∃ (j : I) (_ : j ⟶ i), ∀ (x' : T ⟶ c.pt) (h' : x' ≫ c.π.app i = t ≫ X.hom),
@@ -141,7 +143,7 @@ theorem exists_stage_forall_lift_mem_of_isLimit [IsCofiltered I]
   have := stageBaseChangeDiagram_map_isAffineHom D
   obtain ⟨_, ⟨k, V, _, rfl⟩, hpV, hVO⟩ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-      (isBasis_preimage_isAffineOpen _ _ (stageBaseChangeConeIsLimit D c hc i X))) hO
+      (AlgebraicGeometry.isBasis_preimage_isAffineOpen _ _ (stageBaseChangeConeIsLimit D c hc i X))) hO
   refine ⟨k.left, k.hom, fun x' h' hx' => hVO ?_⟩
   have hπ : pullback.lift x' t h' ≫ (stageBaseChangeCone D c i X).π.app k =
       pullback.lift x t h ≫ (stageBaseChangeCone D c i X).π.app k := by
@@ -151,9 +153,10 @@ theorem exists_stage_forall_lift_mem_of_isLimit [IsCofiltered I]
     · simp only [Category.assoc, pullback.lift_snd]
   have key : ((stageBaseChangeCone D c i X).π.app k) ((pullback.lift x' t h') p) =
       ((stageBaseChangeCone D c i X).π.app k) ((pullback.lift x t h) p) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hπ]
-  refine (Scheme.Hom.mem_preimage (f := (stageBaseChangeCone D c i X).π.app k)).mpr ?_
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hπ]
+  refine (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := (stageBaseChangeCone D c i X).π.app k)).mpr ?_
   rw [key]
-  exact (Scheme.Hom.mem_preimage (f := (stageBaseChangeCone D c i X).π.app k)).mp hpV
+  exact (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := (stageBaseChangeCone D c i X).π.app k)).mp hpV
 
 end AlgebraicGeometry
+end Stacks

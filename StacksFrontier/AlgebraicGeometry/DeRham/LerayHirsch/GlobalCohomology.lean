@@ -51,8 +51,8 @@ hypothesis on `X`, and `f^*` is `AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullb
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -113,7 +113,7 @@ variable {C : Type*} [Category* C] [Preadditive C] {R : Type*} [Ring R] {J : Typ
 /-- **An additive functor into modules carries a finite biproduct to a product**: the map
 `(x_j) ↦ ∑ G(ι_j)(x_j)` from `∏ G(Z_j)` to `G(⨁ Z_j)` is bijective, with inverse
 `y ↦ (G(π_j)(y))_j`. -/
-theorem bijective_sum_map_biproduct_ι :
+theorem _root_.Stacks.CategoryTheory.Limits.bijective_sum_map_biproduct_ι :
     Function.Bijective (fun x : ∀ j, G.obj (Z j) => ∑ j, (G.map (biproduct.ι Z j)).hom (x j)) := by
   classical
   refine Function.bijective_iff_has_inverse.2 ⟨fun y j => (G.map (biproduct.π Z j)).hom y,
@@ -153,190 +153,190 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 /-- **The canonical map `Ω^•_{Y/S} ⟶ Rf_*Ω^•_{X/S}` induces the pullback on de Rham
 cohomology**: on `H^m(Y, -)`, followed by the Leray identification
 `H^m(Y, Rf_*Ω^•_{X/S}) = H^m_{dR}(X/S)`, it is `f^* : H^m_{dR}(Y/S) ⟶ H^m_{dR}(X/S)`. -/
-theorem lerayCohomologyIso_deRhamDirectImageMap (m : ℤ)
-    (a : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m) :
-    (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) m).hom
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_deRhamDirectImageMap (m : ℤ)
+    (a : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
+    (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) m).hom
         (((DerivedCategory.homologyFunctor _ m).map
-          ((baseSections (inverseImageBase g)).map (deRhamDirectImageMap f g))).hom a) =
-      DeRhamKatzOdaCech.deRhamPullbackModule f g m a := by
+          ((baseSections (inverseImageBase g)).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamDirectImageMap f g))).hom a) =
+      Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g m a := by
   have h := deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback f (f ≫ g) g (𝟙 S)
     (Category.comp_id _).symm m
-    ((SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m).inv.hom a)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m).inv.hom a)
   have hinv := Iso.inv_hom_id_apply
-    (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m)
-    (show (forget₂ (ModuleCat _) AddCommGrpCat.{u}).obj (SheafOfModules.deRhamCohomology
-      (Scheme.Hom.deRhamAlgebras g) (SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras g)) m) from a)
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m)
+    (show (forget₂ (ModuleCat _) AddCommGrpCat.{u}).obj (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) from a)
   rw [hinv] at h
-  have hpb : DeRhamKatzOdaCech.deRhamPullbackModule f g m a =
-      (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m).hom.hom
-        ((Scheme.Hom.deRhamCohomologyPullback f g (f ≫ g) (𝟙 S) (Category.comp_id _).symm m).hom
-          ((SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m).inv.hom a)) :=
+  have hpb : Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g m a =
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m).hom.hom
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f g (f ≫ g) (𝟙 S) (Category.comp_id _).symm m).hom
+          ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+            (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m).inv.hom a)) :=
     rfl
   exact h.symm.trans hpb.symm
 
 /-- **`ξ'` on cohomology is the cup product with `ξ`** (Remark 0FU7, property (3)), read in
 degree `k = n + m`. -/
-theorem shiftHomologyIsoU_classMorphism (p : X ⟶ S) (n m k : ℤ) (h : n + m = k)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n)
-    (η : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) m) :
-    (shiftHomologyIsoU (baseSections (inverseImageBase p)) (deRhamObject p) n m k h).hom
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftHomologyIsoU_classMorphism (p : X ⟶ S) (n m k : ℤ) (h : n + m = k)
+    (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n)
+    (η : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m) :
+    (shiftHomologyIsoU (baseSections (inverseImageBase p)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject p) n m k h).hom
         (((DerivedCategory.homologyFunctor _ m).map
-          ((baseSections (inverseImageBase p)).map (classMorphism p n ξ))).hom η) =
-      (eqToHom (congrArg (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))) h)).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ n m ξ η) := by
+          ((baseSections (inverseImageBase p)).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism p n ξ))).hom η) =
+      (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))) h)).hom
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ n m ξ η) := by
   subst h
-  rw [SheafOfModules.deRhamCohomologyCup_eq_deRhamClassMorphism, eqToHom_refl]
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_eq_deRhamClassMorphism, eqToHom_refl]
   rfl
 
 /-- **`ξ̃_i[-n]` on cohomology is `a ↦ ξ ∪ f^*a`** (the computation in the proof of
 Proposition 0FMR): the map `H^k(Y, Ω^•_{Y/S}[-n]) ⟶ H^k(Y, Rf_*Ω^•_{X/S})` induced by
 `ξ̃[-n]`, read through `H^k(Y, Ω^•_{Y/S}[-n]) = H^m_{dR}(Y/S)` and the Leray identification
 `H^k(Y, Rf_*Ω^•_{X/S}) = H^k_{dR}(X/S)`, sends `a` to `ξ ∪ f^*a`, for `n + m = k`. -/
-theorem lerayCohomologyIso_classDirectImageSummand (n k m : ℤ) (h₁ : -n + k = m) (h₂ : n + m = k)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) n)
-    (a : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m) :
-    (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_classDirectImageSummand (n k m : ℤ) (h₁ : -n + k = m) (h₂ : n + m = k)
+    (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) n)
+    (a : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
+    (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom
         (((DerivedCategory.homologyFunctor _ k).map ((baseSections (inverseImageBase g)).map
-          (classDirectImageSummand f g n ξ))).hom
-          ((shiftHomologyIsoU (baseSections (inverseImageBase g)) (deRhamObject g) (-n) k m
+          (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classDirectImageSummand f g n ξ))).hom
+          ((shiftHomologyIsoU (baseSections (inverseImageBase g)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject g) (-n) k m
             h₁).inv.hom a)) =
-      (eqToHom (congrArg (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))) h₂)).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ n m ξ
-          (DeRhamKatzOdaCech.deRhamPullbackModule f g m a)) := by
+      (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))) h₂)).hom
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ n m ξ
+          (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g m a)) := by
   have e₁ := ConcreteCategory.congr_hom
     (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU_inv_comp_map_shift
-      (baseSections (inverseImageBase g)) n (classDirectImageMorphism f g n ξ) k m h₁ h₂) a
+      (baseSections (inverseImageBase g)) n (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classDirectImageMorphism f g n ξ) k m h₁ h₂) a
   have e₂ := ConcreteCategory.congr_hom
-    (lerayCohomologyIso_shift (baseMap f g) (deRhamObject (f ≫ g)) n m k h₂)
+    (lerayCohomologyIso_shift (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) n m k h₂)
     (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-      ((relativeDirectImage f g).map (classMorphism (f ≫ g) n ξ)))).hom
+      ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeDirectImage f g).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism (f ≫ g) n ξ)))).hom
       (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-        (deRhamDirectImageMap f g))).hom a))
-  have e₃ := lerayCohomologyIso_naturality_apply (baseMap f g) (classMorphism (f ≫ g) n ξ) m
+        (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamDirectImageMap f g))).hom a))
+  have e₃ := lerayCohomologyIso_naturality_apply (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism (f ≫ g) n ξ) m
     (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-      (deRhamDirectImageMap f g))).hom a)
-  have e₄ := lerayCohomologyIso_deRhamDirectImageMap f g m a
-  have e₅ := shiftHomologyIsoU_classMorphism (f ≫ g) n m k h₂ ξ
-    (DeRhamKatzOdaCech.deRhamPullbackModule f g m a)
+      (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamDirectImageMap f g))).hom a)
+  have e₄ := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_deRhamDirectImageMap f g m a
+  have e₅ := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftHomologyIsoU_classMorphism (f ≫ g) n m k h₂ ξ
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g m a)
   simp only [ConcreteCategory.comp_apply] at e₁ e₂
-  refine (congrArg (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom e₁).trans ?_
+  refine (congrArg (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom e₁).trans ?_
   have hd : ((DerivedCategory.homologyFunctor _ m).map
-        ((baseSections (inverseImageBase g)).map (classDirectImageMorphism f g n ξ)) ≫
+        ((baseSections (inverseImageBase g)).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classDirectImageMorphism f g n ξ)) ≫
       (shiftHomologyIsoU (baseSections (inverseImageBase g))
-        ((relativeDirectImage f g).obj (deRhamObject (f ≫ g))) n m k h₂).hom).hom a =
+        ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeDirectImage f g).obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g))) n m k h₂).hom).hom a =
       (shiftHomologyIsoU (baseSections (inverseImageBase g))
-        ((relativeDirectImage f g).obj (deRhamObject (f ≫ g))) n m k h₂).hom.hom
+        ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeDirectImage f g).obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g))) n m k h₂).hom.hom
         (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-          (((relativeDirectImage f g).commShiftIso n).hom.app (deRhamObject (f ≫ g))))).hom
+          (((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeDirectImage f g).commShiftIso n).hom.app (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g))))).hom
           (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-            ((relativeDirectImage f g).map (classMorphism (f ≫ g) n ξ)))).hom
+            ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeDirectImage f g).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism (f ≫ g) n ξ)))).hom
             (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase g)).map
-              (deRhamDirectImageMap f g))).hom a))) := by
-    simp only [classDirectImageMorphism, Functor.map_comp, ModuleCat.hom_comp]
+              (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamDirectImageMap f g))).hom a))) := by
+    simp only [Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classDirectImageMorphism, Functor.map_comp, ModuleCat.hom_comp]
     rfl
-  refine (congrArg (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom hd).trans ?_
+  refine (congrArg (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom hd).trans ?_
   refine e₂.trans ?_
   rw [e₃, e₄]
   exact e₅
 
 /-- `H^k(Y, -)` on `D(Y, g⁻¹𝒪_S)`, as a functor to modules over `Γ(Y, g⁻¹𝒪_S)`. -/
-abbrev cohomologyFunctor (k : ℤ) :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) ⥤
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor (k : ℤ) :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing (inverseImageBase g))) ⥤
       ModuleCat.{u} (Stacks.Cohomology.GlobalKunneth.baseRing (inverseImageBase g)) :=
   baseSections (inverseImageBase g) ⋙ DerivedCategory.homologyFunctor _ k
 
 /-- `H^k(Y, Ω^•_{Y/S}[-n]) ≅ H^m_{dR}(Y/S)` for `-n + k = m`. -/
-abbrev shiftDeRhamIso (n k m : ℤ) (h : -n + k = m) :=
-  shiftHomologyIsoU (baseSections (inverseImageBase g)) (deRhamObject g) (-n) k m h
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso (n k m : ℤ) (h : -n + k = m) :=
+  shiftHomologyIsoU (baseSections (inverseImageBase g)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject g) (-n) k m h
 
 /-- The summands of the source of `ξ̃`. -/
-abbrev sourceSummand {N : ℕ} (n : Fin N → ℕ) (i : Fin N) :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) :=
-  (deRhamObject g)⟦-(n i : ℤ)⟧
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sourceSummand {N : ℕ} (n : Fin N → ℕ) (i : Fin N) :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing (inverseImageBase g))) :=
+  (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject g)⟦-(n i : ℤ)⟧
 
 /-- The map `(a_i) ↦ (a_i)` from `∏_i H^{k-n_i}_{dR}(Y/S)` to `∏_i H^k(Y, Ω^•_{Y/S}[-n_i])`. -/
-abbrev shiftDeRhamProdMap (k : ℤ) {N : ℕ} (n : Fin N → ℕ)
-    (a : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i)) (i : Fin N) :
-    (cohomologyFunctor g k).obj (sourceSummand g n i) :=
-  (shiftDeRhamIso g (n i) k (k - n i) (by omega)).inv.hom (a i)
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamProdMap (k : ℤ) {N : ℕ} (n : Fin N → ℕ)
+    (a : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i)) (i : Fin N) :
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k).obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sourceSummand g n i) :=
+  (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso g (n i) k (k - n i) (by omega)).inv.hom (a i)
 
 /-- The identifications `H^{k-n_i}_{dR}(Y/S) ≅ H^k(Y, Ω^•_{Y/S}[-n_i])`, taken together, are a
 bijection of products. -/
-theorem bijective_shiftDeRhamProdMap (k : ℤ) {N : ℕ} (n : Fin N → ℕ) :
-    Function.Bijective (shiftDeRhamProdMap g k n) := by
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_shiftDeRhamProdMap (k : ℤ) {N : ℕ} (n : Fin N → ℕ) :
+    Function.Bijective (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamProdMap g k n) := by
   refine Function.bijective_iff_has_inverse.2
-    ⟨fun x i => (shiftDeRhamIso g (n i) k (k - n i) (by omega)).hom.hom (x i), fun a => ?_,
+    ⟨fun x i => (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso g (n i) k (k - n i) (by omega)).hom.hom (x i), fun a => ?_,
       fun x => ?_⟩
   · funext i
-    exact Iso.inv_hom_id_apply (shiftDeRhamIso g (n i) k (k - n i) (by omega)) (a i)
+    exact Iso.inv_hom_id_apply (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso g (n i) k (k - n i) (by omega)) (a i)
   · funext i
-    exact Iso.hom_inv_id_apply (shiftDeRhamIso g (n i) k (k - n i) (by omega)) (x i)
+    exact Iso.hom_inv_id_apply (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso g (n i) k (k - n i) (by omega)) (x i)
 
 /-- **`H^k(Y, ξ̃)` is the map `(a_i) ↦ ∑ ξ_i ∪ f^*a_i`** (the computation in the proof of
 Proposition 0FMR): read through `H^k(Y, ⨁ Ω^•_{Y/S}[-n_i]) = ⨁_i H^{k-n_i}_{dR}(Y/S)` and the
 Leray identification `H^k(Y, Rf_*Ω^•_{X/S}) = H^k_{dR}(X/S)`, the map induced by
 `ξ̃ = ⨁ ξ̃_i[-n_i]` on `H^k(Y, -)` is `(a_i) ↦ ∑ ξ_i ∪ f^*a_i`. -/
-theorem sum_deRhamCohomologyCup_eq_lerayCohomologyIso {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
-    (a : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
-    ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sum_deRhamCohomologyCup_eq_lerayCohomologyIso {N : ℕ} (n : Fin N → ℕ)
+    (ξ : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
+    (a : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
+    ∑ i, (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i))) =
-      (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom.hom
-        (((cohomologyFunctor g k).map (lerayHirschMorphism f g n ξ)).hom
-          (∑ i, ((cohomologyFunctor g k).map (biproduct.ι (sourceSummand g n) i)).hom
-            (shiftDeRhamProdMap g k n a i))) := by
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
+          (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i))) =
+      (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom.hom
+        (((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayHirschMorphism f g n ξ)).hom
+          (∑ i, ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k).map (biproduct.ι (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sourceSummand g n) i)).hom
+            (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamProdMap g k n a i))) := by
   simp only [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hι : biproduct.ι (sourceSummand g n) i ≫ lerayHirschMorphism f g n ξ =
-      classDirectImageSummand f g (n i) (ξ i) := biproduct.ι_desc _ _
-  have hG := congrArg (fun φ => ((cohomologyFunctor g k).map φ).hom
-    ((shiftDeRhamIso g (n i) k (k - n i) (by omega)).inv.hom (a i))) hι
+  have hι : biproduct.ι (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sourceSummand g n) i ≫ Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayHirschMorphism f g n ξ =
+      Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classDirectImageSummand f g (n i) (ξ i) := biproduct.ι_desc _ _
+  have hG := congrArg (fun φ => ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k).map φ).hom
+    ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.shiftDeRhamIso g (n i) k (k - n i) (by omega)).inv.hom (a i))) hι
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at hG
-  exact (lerayCohomologyIso_classDirectImageSummand f g (n i) k (k - n i) (by omega)
+  exact (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_classDirectImageSummand f g (n i) k (k - n i) (by omega)
     (add_sub_cancel (n i : ℤ) k) (ξ i) (a i)).symm.trans
-    (congrArg (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom.hom hG.symm)
+    (congrArg (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom.hom hG.symm)
 
 /-- **`H^k(Y, ξ̃)` is bijective if and only if `(a_i) ↦ ∑ ξ_i ∪ f^*a_i` is bijective in degree
 `k`**: the two differ by the bijections `H^k(Y, ⨁ Ω^•_{Y/S}[-n_i]) = ⨁_i H^{k-n_i}_{dR}(Y/S)` and
 `H^k(Y, Rf_*Ω^•_{X/S}) = H^k_{dR}(X/S)`. -/
-theorem bijective_cohomologyFunctor_lerayHirschMorphism_iff {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
-    Function.Bijective ((cohomologyFunctor g k).map (lerayHirschMorphism f g n ξ)).hom ↔
-      Function.Bijective (fun a : ∀ i, SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras g)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-        ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-            (Scheme.Hom.deRhamAlgebras (f ≫ g))
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_cohomologyFunctor_lerayHirschMorphism_iff {N : ℕ} (n : Fin N → ℕ)
+    (ξ : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
+    Function.Bijective ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayHirschMorphism f g n ξ)).hom ↔
+      Function.Bijective (fun a : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+        ∑ i, (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+            (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
-            (DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i)))) := by
-  have hB := (CategoryTheory.Limits.bijective_sum_map_biproduct_ι (sourceSummand g n)
-    (cohomologyFunctor g k)).comp (bijective_shiftDeRhamProdMap g k n)
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
+            (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i)))) := by
+  have hB := (Stacks.CategoryTheory.Limits.bijective_sum_map_biproduct_ι (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sourceSummand g n)
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.cohomologyFunctor g k)).comp (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_shiftDeRhamProdMap g k n)
   have hL : Function.Bijective
-      (lerayCohomologyIso (baseMap f g) (deRhamObject (f ≫ g)) k).hom.hom :=
+      (lerayCohomologyIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.baseMap f g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamObject (f ≫ g)) k).hom.hom :=
     (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
-  have he := funext (sum_deRhamCohomologyCup_eq_lerayCohomologyIso f g n ξ k)
+  have he := funext (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.sum_deRhamCohomologyCup_eq_lerayCohomologyIso f g n ξ k)
   rw [he]
   exact (Function.Bijective.of_comp_iff' hL _).symm.trans
     (Function.Bijective.of_comp_iff _ hB).symm
@@ -349,20 +349,20 @@ theorem bijective_cohomologyFunctor_lerayHirschMorphism_iff {N : ℕ} (n : Fin N
 
 is bijective: it is `H^k(Y, ξ̃)` read through `H^k(Y, Ω^•_{Y/S}[-n_i]) = H^{k-n_i}_{dR}(Y/S)` and
 the Leray identification `H^k(Y, Rf_*Ω^•_{X/S}) = H^k_{dR}(X/S)`. -/
-theorem bijective_sum_deRhamCohomologyCup_of_isIso {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
-    [IsIso (lerayHirschMorphism f g n ξ)] (k : ℤ) :
-    Function.Bijective (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_sum_deRhamCohomologyCup_of_isIso {N : ℕ} (n : Fin N → ℕ)
+    (ξ : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
+    [IsIso (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.lerayHirschMorphism f g n ξ)] (k : ℤ) :
+    Function.Bijective (fun a : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+      ∑ i, (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i)))) :=
-  (bijective_cohomologyFunctor_lerayHirschMorphism_iff f g n ξ k).1
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
+          (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g (k - n i) (a i)))) :=
+  (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_cohomologyFunctor_lerayHirschMorphism_iff f g n ξ k).1
     ((ConcreteCategory.isIso_iff_bijective _).1 inferInstance)
 
 end AlgebraicGeometry.DeRhamLerayHirsch

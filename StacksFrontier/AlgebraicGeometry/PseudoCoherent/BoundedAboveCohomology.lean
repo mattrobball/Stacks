@@ -79,14 +79,16 @@ each cohomology sheaf.
 * [Stacks Project, Lemma 36.61.10 (Tag 09UQ)](https://stacks.math.columbia.edu/tag/09UQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{d} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{d'} D]
@@ -115,8 +117,9 @@ public def mapDerivedCategoryObjHomologyIso (F : C ⥤ D) [F.Additive] [Preserve
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **An object concentrated in a single degree is `m`-pseudo-coherent as soon as its cohomology
 there is.** If `E` has no cohomology outside the degree `a` and `H^a(E)`, placed in degree zero, is
@@ -228,7 +231,7 @@ public def derivedRestrictModulesHomologyIso (U : Opens X.carrier) (i : ℤ)
         ((derivedRestrictModules X U).obj E) ≅
       (restrictModules X U).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).obj E) :=
-  (restrictModules X U).mapDerivedCategoryObjHomologyIso E i
+  (CategoryTheory.Functor.mapDerivedCategoryObjHomologyIso (restrictModules X U) E i)
 
 /-- **A locally bounded above object of `D(𝒪_X)` whose cohomology sheaves are pseudo-coherent is
 pseudo-coherent.** Let `E` be an object of `D(𝒪_X)` whose cohomology sheaves vanish in high degrees
@@ -263,3 +266,4 @@ public theorem isPseudoCoherentFrom_of_homology_of_locally_boundedAbove (m : ℤ
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -86,120 +86,120 @@ variable {X S : Scheme.{u}}
 This is the counterpart of `Stacks.Blowup.strictTransformModule`, which is the same construction
 for the other realization `Stacks.Blowup.blowUp` of the blowup; the two are compared by
 `Stacks.Blowup.pullbackStrictTransformModuleIso`. -/
-public abbrev strictTransformBlowUpModule (f : X ⟶ S) (I : S.IdealSheafData) (F : X.Modules) :
-    (Stacks.StrictTransform.scheme f (blowUpToBase I) (exceptionalIdeal I)).Modules :=
+public abbrev _root_.Stacks.AlgebraicGeometry.strictTransformBlowUpModule (f : X ⟶ S) (I : S.IdealSheafData) (F : X.Modules) :
+    (Stacks.StrictTransform.scheme f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).Modules :=
   (Scheme.Modules.pullback
-      (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι).obj
-    (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F)
+      (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).obj
+    (Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) F)
 
 /-- **The strict transform of a module is the direct image of the module it carries on the strict
 transform of the scheme.** [Stacks, Tag 080E] part (2) exhibits the strict transform of `F` as a
 direct image along the closed immersion `X' ⟶ X ×_S S'`, so the unit of `i^* ⊣ i_*` is an
 isomorphism there. -/
-public def pushforwardStrictTransformBlowUpModuleIso (f : X ⟶ S) (I : S.IdealSheafData)
+public def _root_.Stacks.AlgebraicGeometry.pushforwardStrictTransformBlowUpModuleIso (f : X ⟶ S) (I : S.IdealSheafData)
     (F : X.Modules) :
     (Scheme.Modules.pushforward
-          (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι).obj
-        (strictTransformBlowUpModule f I F) ≅
-      Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F := by
+          (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).obj
+        (Stacks.AlgebraicGeometry.strictTransformBlowUpModule f I F) ≅
+      Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) F := by
   haveI := Stacks.ClosedImmersion.full_pushforward
-    (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι
+    (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι
   haveI := Stacks.ClosedImmersion.faithful_pushforward
-    (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι
+    (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι
   have hess : (Scheme.Modules.pushforward
-      (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι).essImage
-      (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F) :=
-    ⟨(Scheme.Modules.pushforward (strictTransformBlowUpComapIso f I).hom).obj
-        (Stacks.StrictTransform.sheaf (𝟙 X) (blowUpToBase (I.comap f))
-          (exceptionalIdeal (I.comap f)) F),
-      ⟨(Scheme.Modules.pushforwardComp (strictTransformBlowUpComapIso f I).hom
-          (Stacks.StrictTransform.ideal f (blowUpToBase I)
-            (exceptionalIdeal I)).subschemeι).app _ ≪≫
-        (strictTransformSheafBlowUpIso f I F).symm⟩⟩
+      (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).essImage
+      (Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) F) :=
+    ⟨(Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.strictTransformBlowUpComapIso f I).hom).obj
+        (Stacks.StrictTransform.sheaf (𝟙 X) (Stacks.AlgebraicGeometry.blowUpToBase (I.comap f))
+          (Stacks.AlgebraicGeometry.exceptionalIdeal (I.comap f)) F),
+      ⟨(Scheme.Modules.pushforwardComp (Stacks.AlgebraicGeometry.strictTransformBlowUpComapIso f I).hom
+          (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I)
+            (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).app _ ≪≫
+        (Stacks.AlgebraicGeometry.strictTransformSheafBlowUpIso f I F).symm⟩⟩
   haveI : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
-      (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι).unit.app
-      (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F)) :=
+      (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).unit.app
+      (Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) F)) :=
     (Adjunction.isIso_unit_app_iff_mem_essImage _).mpr hess
   exact (asIso ((Scheme.Modules.pullbackPushforwardAdjunction
-    (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι).unit.app
-    (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F))).symm
+    (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι).unit.app
+    (Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) F))).symm
 
 /-- The closed immersion of the strict transform of `X` into the base change, abbreviated for the
 length of the statements below. -/
-private abbrev stIdealι (f : X ⟶ S) (I : S.IdealSheafData) :
-    Stacks.StrictTransform.scheme f (blowUpToBase I) (exceptionalIdeal I) ⟶
-      Stacks.StrictTransform.baseChange f (blowUpToBase I) :=
-  (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι
+private abbrev _root_.Stacks.AlgebraicGeometry.stIdealι (f : X ⟶ S) (I : S.IdealSheafData) :
+    Stacks.StrictTransform.scheme f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) ⟶
+      Stacks.StrictTransform.baseChange f (Stacks.AlgebraicGeometry.blowUpToBase I) :=
+  (Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι
 
 /-- **[Stacks, Tag 080I] for the module on the strict transform.** For `b` the blowup of `S` in
 `I`, `c` the blowup of that blowup in `J`, and `d` the blowup of `S` in a third centre `K` whose
 support is `Supp I ∪ b(Supp J)`, the strict transform along `c` of the strict transform of
 `F/X/S` agrees with the strict transform of `F/X/S` along `d` — as a scheme over the blowup and
 as a module on that scheme. -/
-public theorem exists_strictTransformBlowUpModule_iso_comp (f : X ⟶ S) (I K : S.IdealSheafData)
-    (J : (blowUp I).IdealSheafData)
-    (hK : K.supportSet = I.supportSet ∪ (blowUpToBase I).base '' J.supportSet)
-    (e : Over.mk (blowUpToBase J ≫ blowUpToBase I) ≅ Over.mk (blowUpToBase K))
+public theorem _root_.Stacks.AlgebraicGeometry.exists_strictTransformBlowUpModule_iso_comp (f : X ⟶ S) (I K : S.IdealSheafData)
+    (J : (Stacks.AlgebraicGeometry.blowUp I).IdealSheafData)
+    (hK : K.supportSet = I.supportSet ∪ (Stacks.AlgebraicGeometry.blowUpToBase I).base '' J.supportSet)
+    (e : Over.mk (Stacks.AlgebraicGeometry.blowUpToBase J ≫ Stacks.AlgebraicGeometry.blowUpToBase I) ≅ Over.mk (Stacks.AlgebraicGeometry.blowUpToBase K))
     (F : X.Modules) [F.IsQuasicoherent] :
-    ∃ k : Stacks.StrictTransform.scheme (strictTransformToBlowUp f I) (blowUpToBase J)
-        (exceptionalIdeal J) ≅
-      Stacks.StrictTransform.scheme f (blowUpToBase K) (exceptionalIdeal K),
-      k.hom ≫ strictTransformToBlowUp f K =
-          strictTransformToBlowUp (strictTransformToBlowUp f I) J ≫ e.hom.left ∧
-        Nonempty (strictTransformBlowUpModule (strictTransformToBlowUp f I) J
-            (strictTransformBlowUpModule f I F) ≅
-          (Scheme.Modules.pullback k.hom).obj (strictTransformBlowUpModule f K F)) := by
+    ∃ k : Stacks.StrictTransform.scheme (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) (Stacks.AlgebraicGeometry.blowUpToBase J)
+        (Stacks.AlgebraicGeometry.exceptionalIdeal J) ≅
+      Stacks.StrictTransform.scheme f (Stacks.AlgebraicGeometry.blowUpToBase K) (Stacks.AlgebraicGeometry.exceptionalIdeal K),
+      k.hom ≫ Stacks.AlgebraicGeometry.strictTransformToBlowUp f K =
+          Stacks.AlgebraicGeometry.strictTransformToBlowUp (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) J ≫ e.hom.left ∧
+        Nonempty (Stacks.AlgebraicGeometry.strictTransformBlowUpModule (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) J
+            (Stacks.AlgebraicGeometry.strictTransformBlowUpModule f I F) ≅
+          (Scheme.Modules.pullback k.hom).obj (Stacks.AlgebraicGeometry.strictTransformBlowUpModule f K F)) := by
   obtain ⟨g, hg, hgS, s, _hs⟩ :=
     Stacks.StrictTransform.strictTransformSheaf_comp_blowUp f I K J hK e F
   obtain ⟨k, hkX, hkS⟩ := Stacks.StrictTransform.strictTransform_comp_blowUp f I K J hK e
-  have : IsClosedImmersion (baseChangeInducedMap (stIdealι f I)
-      (pullback.snd f (blowUpToBase I)) (blowUpToBase J)) :=
-    MorphismProperty.of_isPullback (isPullback_baseChangeInducedMap (stIdealι f I)
-      (pullback.snd f (blowUpToBase I)) (blowUpToBase J)) inferInstance
+  have : IsClosedImmersion (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+      (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J)) :=
+    MorphismProperty.of_isPullback (Stacks.AlgebraicGeometry.isPullback_baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+      (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J)) inferInstance
   refine ⟨k, ?_, ⟨?_⟩⟩
-  · simp only [strictTransformToBlowUp, Category.assoc]
+  · simp only [Stacks.AlgebraicGeometry.strictTransformToBlowUp, Category.assoc]
     exact hkS
-  · have hidentify : k.hom ≫ stIdealι f K =
-        stIdealι (strictTransformToBlowUp f I) J ≫
-          baseChangeInducedMap (stIdealι f I) (pullback.snd f (blowUpToBase I))
-            (blowUpToBase J) ≫ g.hom := by
+  · have hidentify : k.hom ≫ Stacks.AlgebraicGeometry.stIdealι f K =
+        Stacks.AlgebraicGeometry.stIdealι (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) J ≫
+          Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I) (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+            (Stacks.AlgebraicGeometry.blowUpToBase J) ≫ g.hom := by
       refine pullback.hom_ext ?_ ?_
       · simp only [Category.assoc, hg]
-        rw [← Category.assoc (baseChangeInducedMap (stIdealι f I)
-          (pullback.snd f (blowUpToBase I)) (blowUpToBase J)), baseChangeInducedMap_fst]
+        rw [← Category.assoc (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+          (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J)), Stacks.AlgebraicGeometry.baseChangeInducedMap_fst]
         simp only [Category.assoc]
         exact hkX
       · simp only [Category.assoc, hgS]
-        rw [← Category.assoc (baseChangeInducedMap (stIdealι f I)
-          (pullback.snd f (blowUpToBase I)) (blowUpToBase J)), baseChangeInducedMap_snd]
+        rw [← Category.assoc (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+          (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J)), Stacks.AlgebraicGeometry.baseChangeInducedMap_snd]
         exact hkS
-    have hr : (Scheme.Modules.pushforward (baseChangeInducedMap (stIdealι f I)
-            (pullback.snd f (blowUpToBase I)) (blowUpToBase J))).obj
-          (Stacks.StrictTransform.sheaf (strictTransformToBlowUp f I) (blowUpToBase J)
-            (exceptionalIdeal J) (strictTransformBlowUpModule f I F)) ≅
+    have hr : (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+            (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J))).obj
+          (Stacks.StrictTransform.sheaf (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) (Stacks.AlgebraicGeometry.blowUpToBase J)
+            (Stacks.AlgebraicGeometry.exceptionalIdeal J) (Stacks.AlgebraicGeometry.strictTransformBlowUpModule f I F)) ≅
         (Scheme.Modules.pullback g.hom).obj
-          (Stacks.StrictTransform.sheaf f (blowUpToBase K) (exceptionalIdeal K) F) :=
-      AlgebraicGeometry.sheafPushforwardIso (stIdealι f I) (pullback.snd f (blowUpToBase I))
-          (blowUpToBase J) (exceptionalIdeal J) (strictTransformBlowUpModule f I F) ≪≫
+          (Stacks.StrictTransform.sheaf f (Stacks.AlgebraicGeometry.blowUpToBase K) (Stacks.AlgebraicGeometry.exceptionalIdeal K) F) :=
+      Stacks.AlgebraicGeometry.sheafPushforwardIso (Stacks.AlgebraicGeometry.stIdealι f I) (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+          (Stacks.AlgebraicGeometry.blowUpToBase J) (Stacks.AlgebraicGeometry.exceptionalIdeal J) (Stacks.AlgebraicGeometry.strictTransformBlowUpModule f I F) ≪≫
         Stacks.SupportedQuotient.supportedSectionsCokernelIso
-          (Stacks.StrictTransform.exceptionalPreimage (pullback.snd f (blowUpToBase I))
-            (blowUpToBase J) (exceptionalIdeal J))
-          ((Scheme.Modules.pullback (pullback.fst (pullback.snd f (blowUpToBase I))
-              (blowUpToBase J))).mapIso
-            (pushforwardStrictTransformBlowUpModuleIso f I F)) ≪≫ s.symm
-    exact (Scheme.Modules.pullback (stIdealι (strictTransformToBlowUp f I) J)).mapIso
+          (Stacks.StrictTransform.exceptionalPreimage (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+            (Stacks.AlgebraicGeometry.blowUpToBase J) (Stacks.AlgebraicGeometry.exceptionalIdeal J))
+          ((Scheme.Modules.pullback (pullback.fst (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+              (Stacks.AlgebraicGeometry.blowUpToBase J))).mapIso
+            (Stacks.AlgebraicGeometry.pushforwardStrictTransformBlowUpModuleIso f I F)) ≪≫ s.symm
+    exact (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.stIdealι (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) J)).mapIso
         ((Stacks.ClosedImmersion.pullbackPushforwardCounitIso
-            (baseChangeInducedMap (stIdealι f I) (pullback.snd f (blowUpToBase I))
-              (blowUpToBase J)) _).symm ≪≫
-          (Scheme.Modules.pullback (baseChangeInducedMap (stIdealι f I)
-            (pullback.snd f (blowUpToBase I)) (blowUpToBase J))).mapIso hr ≪≫
-          (Scheme.Modules.pullbackComp (baseChangeInducedMap (stIdealι f I)
-            (pullback.snd f (blowUpToBase I)) (blowUpToBase J)) g.hom).app _) ≪≫
-      (Scheme.Modules.pullbackComp (stIdealι (strictTransformToBlowUp f I) J)
-        (baseChangeInducedMap (stIdealι f I) (pullback.snd f (blowUpToBase I))
-          (blowUpToBase J) ≫ g.hom)).app _ ≪≫
+            (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I) (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+              (Stacks.AlgebraicGeometry.blowUpToBase J)) _).symm ≪≫
+          (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+            (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J))).mapIso hr ≪≫
+          (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I)
+            (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)) (Stacks.AlgebraicGeometry.blowUpToBase J)) g.hom).app _) ≪≫
+      (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.stIdealι (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I) J)
+        (Stacks.AlgebraicGeometry.baseChangeInducedMap (Stacks.AlgebraicGeometry.stIdealι f I) (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I))
+          (Stacks.AlgebraicGeometry.blowUpToBase J) ≫ g.hom)).app _ ≪≫
       (Scheme.Modules.pullbackCongr hidentify.symm).app _ ≪≫
-      ((Scheme.Modules.pullbackComp k.hom (stIdealι f K)).app _).symm
+      ((Scheme.Modules.pullbackComp k.hom (Stacks.AlgebraicGeometry.stIdealι f K)).app _).symm
 
 end AlgebraicGeometry
 

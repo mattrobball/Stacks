@@ -134,13 +134,15 @@ carry only the closure properties that are genuinely missing.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
 
@@ -156,7 +158,7 @@ instance isQuasicoherentOnSite_isClosedUnderFiniteCoproducts
 theorem isQuasicoherentOnSite_coproduct [HasZeroObject (SheafOfModules.{m} R)]
     [HasFiniteCoproducts (SheafOfModules.{m} R)] {ι : Type*} [Finite ι]
     (F : ι → SheafOfModules.{m} R) [HasCoproduct F]
-    (h : ∀ i, (F i).IsQuasicoherentOnSite) : (∐ F).IsQuasicoherentOnSite :=
+    (h : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F i))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (∐ F)) :=
   ObjectProperty.prop_coproduct (isQuasicoherentOnSite.{u, v, r, m} R) h
 
 /-- Quasi-coherence of sheaves of modules on a site is closed under colimits of a small shape `K`
@@ -171,39 +173,40 @@ theorem isQuasicoherentOnSite_isClosedUnderColimitsOfShape
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape
       (Discrete.{w} (Σ p : K × K, p.1 ⟶ p.2))] :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K :=
-  ObjectProperty.IsClosedUnderColimitsOfShape.of_coproducts_and_cokernels _ K
+  CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape.of_coproducts_and_cokernels _ K
 
 variable {R}
 
 /-- The kernel term of a short exact sequence of sheaves of modules on a site is quasi-coherent
 when the other two terms are, provided quasi-coherence is closed under kernels. -/
-theorem IsQuasicoherentOnSite.of_shortExact_X₁ [Balanced (SheafOfModules.{m} R)]
+theorem IsQuasicoherentOnSite.of_shortExact_X₁ [CategoryTheory.Balanced (SheafOfModules.{m} R)]
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels]
     {T : ShortComplex (SheafOfModules.{m} R)} (hT : T.ShortExact)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₁.IsQuasicoherentOnSite :=
-  ObjectProperty.prop_X₁_of_shortExact_of_isClosedUnderKernels _ hT h₂ h₃
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
+  CategoryTheory.ObjectProperty.prop_X₁_of_shortExact_of_isClosedUnderKernels _ hT h₂ h₃
 
 /-- The quotient term of a short exact sequence of sheaves of modules on a site is quasi-coherent
 when the other two terms are, provided quasi-coherence is closed under cokernels. -/
-theorem IsQuasicoherentOnSite.of_shortExact_X₃ [Balanced (SheafOfModules.{m} R)]
+theorem IsQuasicoherentOnSite.of_shortExact_X₃ [CategoryTheory.Balanced (SheafOfModules.{m} R)]
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels]
     {T : ShortComplex (SheafOfModules.{m} R)} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
-  ObjectProperty.prop_X₃_of_shortExact_of_isClosedUnderCokernels _ hT h₁ h₂
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
+  CategoryTheory.ObjectProperty.prop_X₃_of_shortExact_of_isClosedUnderCokernels _ hT h₁ h₂
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A finite direct sum of quasi-coherent sheaves of modules on the small étale site of a scheme
 is quasi-coherent.  This is the finite case of the direct-sum clause of Stacks 0GNB. -/
 theorem isQuasicoherentOnSite_coproduct {ι : Type*} [Finite ι]
     (F : ι → SheafOfModules.{u} (structureSheaf B S hS)) [HasCoproduct F]
-    (h : ∀ i, (F i).IsQuasicoherentOnSite) : (∐ F).IsQuasicoherentOnSite :=
+    (h : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F i))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (∐ F)) :=
   SheafOfModules.isQuasicoherentOnSite_coproduct _ F h
 
 /-- On the small étale site of a scheme, quasi-coherence is closed under colimits of a small
@@ -238,8 +241,8 @@ theorem isQuasicoherentOnSite_of_shortExact_X₁
     (hker : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).IsClosedUnderKernels)
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₁.IsQuasicoherentOnSite :=
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   have := hker
   SheafOfModules.IsQuasicoherentOnSite.of_shortExact_X₁ hT h₂ h₃
 
@@ -251,11 +254,12 @@ theorem isQuasicoherentOnSite_of_shortExact_X₃
     (hcok : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).IsClosedUnderCokernels)
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   have := hcok
   SheafOfModules.IsQuasicoherentOnSite.of_shortExact_X₃ hT h₁ h₂
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

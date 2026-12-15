@@ -79,14 +79,16 @@ registration is made for those two types.
 * [Stacks Project, Tag 0DC4](https://stacks.math.columbia.edu/tag/0DC4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Opposite
 open Stacks.Cohomology.CohomologicalDescent
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} (Λ : Type u) [CommRing Λ]
 
@@ -122,7 +124,7 @@ def EtaleVanishingAboveBound (n : ℕ) : Prop :=
       ∀ g : W ⟶ V, Etale ((forget S).map g) →
         ∀ G : Sheaf W.obj.left.smallEtaleTopology AddCommGrpCat.{u + 1},
           (∀ (T : W.obj.left.Etale) (x : G.obj.obj (op T)), n • x = 0) →
-            ∀ p : ℕ, V.obj.hom.etaleCohomologyBound < p → Subsingleton (Sheaf.H.{u + 1} G p)
+            ∀ p : ℕ, (Hom.etaleCohomologyBound V.obj.hom) < p → Subsingleton (Sheaf.H.{u + 1} G p)
 
 /-- The restriction of a sheaf of `Λ`-modules on `C/V` to the small étale site of a member of a
 covering is killed by the order of `Λ`. -/
@@ -148,7 +150,7 @@ def degreeOf (hS : IsUnboundedDescentEtaleBase S) (V : Lifted S)
 
 lemma etaleCohomologyBound_eq_degreeOf (hS : IsUnboundedDescentEtaleBase S) (V : Lifted S)
     (hV : IsQuasiCompact ((liftedEquiv S).inverse.obj V)) :
-    ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = degreeOf hS V hV :=
+    (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = degreeOf hS V hV :=
   Classical.choose_spec
     (hS.exists_natCast_eq_etaleCohomologyBound ((liftedEquiv S).inverse.obj V) hV)
 
@@ -194,13 +196,13 @@ slices of `(C, Λ)` satisfies conditions (1), (2), (3) of Stacks 0DC1 with the d
 example. -/
 theorem localSerre_of_etaleVanishingAboveBound [Finite Λ] (hS : IsUnboundedDescentEtaleBase S)
     (hvan : EtaleVanishingAboveBound S (Nat.card Λ)) :
-    (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+    (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
       IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
       IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
       ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
         b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
         (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-          ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+          (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
         ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
           𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   ⟨(localSerreFamilyOfVanishing Λ hS hvan).weakSerre,
@@ -228,13 +230,13 @@ condition (1) (Stacks 0DC2) and condition (2) (Stacks 0DC3) hold, and condition 
 `Cov_V` the étale coverings of `V` by quasi-compact objects. -/
 theorem localSerre_of_field (k : Type u) [Field k] (hk : Finite k ∨ IsSepClosed k)
     (e : S ≅ Spec (.of k)) [Finite Λ] :
-    (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+    (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
       IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
       IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
       ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
         b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
         (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-          ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+          (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
         ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
           𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   localSerre_of_etaleVanishingAboveBound Λ (isUnboundedDescentEtaleBase_of_field k hk e)
@@ -243,6 +245,7 @@ theorem localSerre_of_field (k : Type u) [Field k] (hk : Finite k ∨ IsSepClose
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u})
 
@@ -259,13 +262,13 @@ every `{V_i ⟶ V}` in `Cov_V`, every `p > d_V` and every `F` in `A_V`. -/
 @[stacks 0DC6 "type (1): S the spectrum of a finite field"]
 theorem localSerre_of_finite (k : Type u) [Field k] [Finite k] (e : S ≅ Spec (.of k)) :
     ∀ (Λ : Type u) [CommRing Λ] [Finite Λ], IsUnit (Nat.card Λ : Γ(S, ⊤)) →
-      (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+      (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
         IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
         IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
         ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
           b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
           (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-            ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+            (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
           ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
             𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   fun Λ _ _ _ ↦ localSerre_of_field S Λ k (Or.inl inferInstance) e
@@ -285,13 +288,13 @@ coverings `{V_i ⟶ V}` with every `V_i` quasi-compact, `H^p(V_i, F) = 0` for ev
 theorem localSerre_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
     (e : S ≅ Spec (.of k)) :
     ∀ (Λ : Type u) [CommRing Λ] [Finite Λ], IsUnit (Nat.card Λ : Γ(S, ⊤)) →
-      (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+      (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
         IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
         IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
         ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
           b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
           (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-            ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+            (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
           ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
             𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   fun Λ _ _ _ ↦ localSerre_of_field S Λ k (Or.inr inferInstance) e
@@ -299,3 +302,4 @@ theorem localSerre_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

@@ -56,6 +56,7 @@ envelope itself; the completed divided powers of the completion are not compared
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,8 +67,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -271,7 +272,7 @@ theorem isDPMorphism_envelopeEquiv_symm :
 omit [IsAffine T.Y] in
 /-- The ideal `(p)` of the envelope is nilpotent, because `p` is nilpotent in `A`. -/
 theorem isNilpotent_pAdicIdeal_envelope :
-    IsNilpotent (pAdicIdeal (A :=
+    IsNilpotent (Stacks.DividedPowers.pAdicIdeal (A :=
       (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
       T.affineCrystallineSituation.p) := by
   obtain ⟨n, hn⟩ := T.prime_nilpotent
@@ -292,7 +293,7 @@ theorem isNilpotent_pAdicIdeal_envelope :
 def envelopeCompletionEquiv :
     (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object ≃ₐ[
       (T.affineCrystallineSituation.A : Type u)]
-      AdicCompletion (pAdicIdeal (A :=
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
         T.affineCrystallineSituation.p)
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object :=
@@ -306,7 +307,7 @@ theorem envelopeCompletionEquiv_apply
     (y : (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object) :
     T.envelopeCompletionEquiv y =
       algebraMap (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object
-        (AdicCompletion (pAdicIdeal (A :=
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
         T.affineCrystallineSituation.p)
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object) y :=
@@ -315,7 +316,7 @@ theorem envelopeCompletionEquiv_apply
 /-- **The completed divided power envelope of the presentation of a smooth lifting is the lifting
 itself**: `D^∧ ≃ D ≃ P'` as `A`-algebras. -/
 def completedEnvelopeEquiv :
-    AdicCompletion (pAdicIdeal (A :=
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A :=
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object)
         T.affineCrystallineSituation.p)
         (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object ≃ₐ[
@@ -354,3 +355,5 @@ theorem completedEnvelopeAugmentation_comp_completedEnvelopeEquiv_symm :
   RingHom.ext T.completedEnvelopeAugmentation_completedEnvelopeEquiv_symm_apply
 
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+end
+end Stacks

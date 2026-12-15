@@ -68,15 +68,17 @@ local finite type, `AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyOfFiniteTyp
 * [Stacks Project, Tag 0DLS](https://stacks.math.columbia.edu/tag/0DLS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -177,13 +179,14 @@ end
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical morphism `[U/R] ⟶ A` of Stacks 044R, read on a model of the quotient stack**
 of an arbitrary groupoid in algebraic spaces over an algebraic space `A`. -/
@@ -311,3 +314,4 @@ theorem quotientStackModelToBase_eq
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

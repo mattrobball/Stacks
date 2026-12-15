@@ -78,13 +78,15 @@ while the descent of closedness runs on the images of closed sets.
 * [Stacks Project, Tag 041P](https://stacks.math.columbia.edu/tag/041P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- Let `g : V ⟶ Y` and let `b : T ⟶ Y` factor as `a ≫ g`. If the base change of `f : X ⟶ Y`
 along `g` is universally in `Q`, then the first projection of any cartesian square over `b` and
@@ -94,7 +96,7 @@ theorem universally_of_factorization {C : Type*} [Category* C] [HasPullbacks C]
     (Q : MorphismProperty C) {X Y T W V : C} {f : X ⟶ Y} {b : T ⟶ Y} {f' : W ⟶ T} {p : W ⟶ X}
     (sq : IsPullback f' p b f) (g : V ⟶ Y) (a : T ⟶ V) (ha : a ≫ g = b)
     (hf : Q.universally (pullback.snd f g)) : Q f' := by
-  let m : W ⟶ pullback f g := pullback.lift p (f' ≫ a) (by
+  let m : W ⟶ Limits.pullback f g := pullback.lift p (f' ≫ a) (by
     rw [Category.assoc, ha]
     exact sq.w.symm)
   have hm₁ : m ≫ pullback.fst f g = p := pullback.lift_fst _ _ _
@@ -106,10 +108,11 @@ theorem universally_of_factorization {C : Type*} [Category* C] [HasPullbacks C]
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -185,7 +188,7 @@ theorem isOpen_points_of_fpqc_schemeCover {T : BigFppfOver B S hS} {I : Type v}
     (Tᵢ : I → BigFppfOver B S hS) (g : ∀ i, Tᵢ i ⟶ T)
     (hcover : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (Tᵢ i))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
     (A : Set (points B S hS (yoneda.obj T)))
     (hA : ∀ i, IsOpen (pointsMap B S hS (yoneda.obj (Tᵢ i)) (yoneda.map (g i)) ⁻¹' A)) :
     IsOpen A := by
@@ -260,7 +263,7 @@ instance universallyOpen_isLocalAtTarget_fpqc :
       ObjectProperty.homMk b
     have hs := AlgebraicSpaces.isPullback_fiberProduct B S hS q fT
     exact isOpen_preimage_image_pointsMap_of_isPullback B S hS hs
-      (MorphismProperty.universally_of_factorization (isOpenMorphismProperty B S hS)
+      (CategoryTheory.MorphismProperty.universally_of_factorization (isOpenMorphismProperty B S hS)
         (hs.paste_vert (AlgebraicSpaces.isPullback_fiberProduct B S hS h' f)) (gi i) b'
         (ObjectProperty.hom_ext _ hb) (hlocal (gi i) (.mk i))) V hV
 
@@ -294,3 +297,4 @@ instance universallyOpen_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

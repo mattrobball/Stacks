@@ -58,8 +58,8 @@ charts, and deduces the base-change clause of Stacks 0CZT at the plain-freeness 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -80,7 +80,7 @@ variable {C : Type u₁} [Category.{v} C] {C' : Type u₁} [Category.{v} C']
 
 /-- **Freeness, Stacks 03DE (1), is invariant under an equivalence of ringed sites.** -/
 theorem isFree_reindex_iff (M : _root_.SheafOfModules.{u} R) :
-    ((_root_.SheafOfModules.pushforward.{u} (𝟙 (reindexRing J' e R))).obj M).IsFree ↔ M.IsFree :=
+    (SheafOfModules.IsFree ((_root_.SheafOfModules.pushforward.{u} (𝟙 (reindexRing J' e R))).obj M)) ↔ (SheafOfModules.IsFree M) :=
   ⟨fun ⟨I, h⟩ => ⟨I, exists_isColimitCofan_of_reindex e R M h⟩,
     fun ⟨I, h⟩ => ⟨I, exists_isColimitCofan_reindex e R M h⟩⟩
 
@@ -94,7 +94,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C} {R : Shea
 preserves colimits. -/
 theorem isFree_over (M : _root_.SheafOfModules.{u} R) (U : C)
     [PreservesColimitsOfSize.{u, u} (_root_.SheafOfModules.overFunctor.{u} R U)]
-    (h : M.IsFree) : (M.over U).IsFree := by
+    (h : (SheafOfModules.IsFree M)) : (SheafOfModules.IsFree (M.over U)) := by
   obtain ⟨I, ι, ⟨hc⟩⟩ := h
   exact ⟨I, fun i => (_root_.SheafOfModules.overFunctor R U).map (ι i),
     ⟨(Cofan.isColimitMapCoconeEquiv (_root_.SheafOfModules.overFunctor R U) _ _)
@@ -103,9 +103,9 @@ theorem isFree_over (M : _root_.SheafOfModules.{u} R) (U : C)
 /-- A free presentation whose index type is finite is a finite free presentation. -/
 theorem isFiniteFree_of_isColimit_cofan_of_finite (M : _root_.SheafOfModules.{u} R) {I : Type u}
     [Finite I] (ι : I → (_root_.SheafOfModules.unit R ⟶ M))
-    (hc : IsColimit (Cofan.mk M ι)) : _root_.SheafOfModules.IsFiniteFree R M := by
+    (hc : IsColimit (Cofan.mk M ι)) : IsFiniteFree R M := by
   obtain ⟨r, ⟨eq⟩⟩ := Finite.exists_equiv_fin I
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R M).2
+  exact (isFiniteFree_iff_exists_isColimit R M).2
     ⟨r, _, ⟨(Cofan.isColimitEquivOfEquiv eq.symm (Cofan.mk M ι)) hc⟩⟩
 
 end Over
@@ -118,12 +118,12 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The free sheaf of modules on a type is free in the sense of Stacks 03DE (1). -/
 theorem isFree_free (I : Type u) :
-    (_root_.SheafOfModules.free.{u} (R := R) I).IsFree :=
+    (SheafOfModules.IsFree (_root_.SheafOfModules.free.{u} (R := R) I)) :=
   ⟨I, fun i => (_root_.SheafOfModules.freeCofan.{u} (R := R) I).inj i,
     ⟨_root_.SheafOfModules.isColimitFreeCofan.{u} (R := R) I⟩⟩
 
 /-- **A free sheaf of modules is isomorphic to `SheafOfModules.free I` for some type `I`.** -/
-theorem exists_nonempty_iso_free_of_isFree (M : _root_.SheafOfModules.{u} R) (h : M.IsFree) :
+theorem exists_nonempty_iso_free_of_isFree (M : _root_.SheafOfModules.{u} R) (h : (SheafOfModules.IsFree M)) :
     ∃ I : Type u, Nonempty (M ≅ _root_.SheafOfModules.free.{u} (R := R) I) := by
   obtain ⟨I, ι, ⟨hc⟩⟩ := h
   exact ⟨I, ⟨hc.coconePointUniqueUpToIso (_root_.SheafOfModules.isColimitFreeCofan I)⟩⟩
@@ -136,28 +136,28 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05VG for the clause 03DE (1) at `τ = étale`, the reflection half.**  If the
 associated module of a quasi-coherent `𝒪_S`-module on the small étale site is free, the module is
 free. -/
-theorem isFree_of_isFree_associatedModule (M : S.Modules) [M.IsQuasicoherent]
-    (h : ((associatedModule B S hS).obj M).IsFree) :
-    (M : _root_.SheafOfModules.{u} S.ringCatSheaf).IsFree := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFree_of_isFree_associatedModule (M : S.Modules) [M.IsQuasicoherent]
+    (h : (Stacks.SheafOfModules.IsFree ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj M))) :
+    (Stacks.SheafOfModules.IsFree (M : _root_.SheafOfModules.{u} S.ringCatSheaf)) := by
   obtain ⟨I, ⟨e⟩⟩ := Stacks.SheafOfModules.exists_nonempty_iso_free_of_isFree _ _ h
-  have := isEquivalence_associatedModuleQcohOnSite' B S hS
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite' B S hS
   let Mq : (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory :=
     ⟨M, inferInstance⟩
   let Fq : (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory :=
     ⟨_root_.SheafOfModules.free.{u} I,
       Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I⟩
-  have eobj : (associatedModuleQcohOnSite B S hS).obj Fq ≅
-      (associatedModuleQcohOnSite B S hS).obj Mq :=
-    (ObjectProperty.ι _).preimageIso (associatedModuleFreeIso B S hS I ≪≫ e.symm)
-  exact _root_.SheafOfModules.IsFree.of_iso
-    ((ObjectProperty.ι _).mapIso ((associatedModuleQcohOnSite B S hS).preimageIso eobj))
+  have eobj : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).obj Fq ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).obj Mq :=
+    (ObjectProperty.ι _).preimageIso (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleFreeIso B S hS I ≪≫ e.symm)
+  exact Stacks.SheafOfModules.IsFree.of_iso
+    ((ObjectProperty.ι _).mapIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).preimageIso eobj))
     (Stacks.SheafOfModules.isFree_free S.ringCatSheaf I)
 
 end AlgebraicGeometry.SmallEtale
@@ -171,7 +171,7 @@ theorem isFree_representedSmallEtaleModule_iff
     (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
     (M : _root_.SheafOfModules.{u}
       (AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U)) :
-    (AlgebraicGeometry.Space.representedSmallEtaleModule B S hS U M).IsFree ↔ M.IsFree :=
+    (SheafOfModules.IsFree (AlgebraicGeometry.Space.representedSmallEtaleModule B S hS U M)) ↔ (SheafOfModules.IsFree M) :=
   isFree_reindex_iff
     (AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
     (AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U) M
@@ -180,41 +180,41 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Freeness from the small étale site of a chart to the Zariski site of its scheme -/
 
 /-- **If the 04M0 reading of the restriction of a module to a chart is free, so is the Zariski
 chart module of Stacks 03DX (2).** -/
-theorem isFree_chartSchemeModule_of_isFree_chartSmallEtaleRestriction
-    (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
-    (h : (chartSmallEtaleRestriction B S hS X M A).IsFree) :
-    (chartSchemeModule B S hS X M hM A).IsFree := by
-  have : (chartSchemeModule B S hS X M hM A).IsQuasicoherent :=
-    isQuasicoherent_chartSchemeModule B S hS X M hM A
-  refine _root_.AlgebraicGeometry.SmallEtale.isFree_of_isFree_associatedModule
-    (associatedBigEtaleSite B) (chartScheme A)
-    ((SmallEtale.toOver B S hS X.obj).obj A).left.property
-    (chartSchemeModule B S hS X M hM A) ?_
-  refine SheafOfModules.IsFree.of_iso
-    (associatedModuleChartSchemeModuleIso B S hS X M hM A).symm ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFree_chartSchemeModule_of_isFree_chartSmallEtaleRestriction
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (h : (Stacks.SheafOfModules.IsFree (Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X M A))) :
+    (Stacks.SheafOfModules.IsFree (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A)) := by
+  have : (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_chartSchemeModule B S hS X M hM A
+  refine Stacks.AlgebraicGeometry.SmallEtale.isFree_of_isFree_associatedModule
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (Stacks.AlgebraicGeometry.Space.chartScheme A)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A).left.property
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A) ?_
+  refine Stacks.SheafOfModules.IsFree.of_iso
+    (Stacks.AlgebraicGeometry.Space.associatedModuleChartSchemeModuleIso B S hS X M hM A).symm ?_
   refine (Stacks.SheafOfModules.isFree_representedSmallEtaleModule_iff B S hS _ _).1 ?_
-  exact SheafOfModules.IsFree.of_iso
-    (representedSmallEtaleChartSchemeEtaleModuleIso B S hS X M hM A).symm h
+  exact Stacks.SheafOfModules.IsFree.of_iso
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleChartSchemeEtaleModuleIso B S hS X M hM A).symm h
 
 /-! ### Cutting the index type down at the stalk of the chart -/
 
 /-- **A trivialization of the chart restriction on a Zariski open of the chart, of arbitrary index
 type, gives a basis of the Zariski stalk indexed by that type.** -/
-theorem nonempty_basis_chartZariskiModuleStalk_of_over_iso_free
-    {X : AlgebraicSpaces B S hS} {xbar : GeometricPoint B S hS X.obj}
-    (N : SmallEtaleNeighborhood xbar) (F : Modules.{u, u} B S hS X.obj X.property) (I : Type u)
-    (W : (chartScheme N.chart).Opens) (hx : chartPoint B S hS X.obj N ∈ W)
-    (e : (restrictToChart B S hS X.property F N.chart).over W ≅ SheafOfModules.free I) :
-    Nonempty (Module.Basis I ↥(chartLocalRing B S hS X.obj N)
-      ↥(chartZariskiModuleStalk B S hS X.obj X.property N F)) := by
-  let M : (chartScheme N.chart).Modules := restrictToChart B S hS X.property F N.chart
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_basis_chartZariskiModuleStalk_of_over_iso_free
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj}
+    (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood xbar) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (I : Type u)
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme N.chart).Opens) (hx : Stacks.AlgebraicGeometry.Space.chartPoint B S hS X.obj N ∈ W)
+    (e : (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F N.chart).over W ≅ SheafOfModules.free I) :
+    Nonempty (Module.Basis I ↥(Stacks.AlgebraicGeometry.Space.chartLocalRing B S hS X.obj N)
+      ↥(Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalk B S hS X.obj X.property N F)) := by
+  let M : (Stacks.AlgebraicGeometry.Space.chartScheme N.chart).Modules := Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F N.chart
   have hiso : IsIso ((M.over W).freeHomEquiv.symm ((M.over W).freeHomEquiv e.inv)) := by
     rw [Equiv.symm_apply_apply]
     infer_instance
@@ -224,21 +224,21 @@ theorem nonempty_basis_chartZariskiModuleStalk_of_over_iso_free
       epi := inferInstance }
   obtain ⟨g⟩ := Stacks.StalkFreeBridge.nonempty_stalkLinearEquiv W M G hx
   exact ⟨(Module.Basis.ofRepr g).map
-    (chartZariskiModuleStalkStalkEquiv B S hS X.property N F).symm⟩
+    (Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalkStalkEquiv B S hS X.property N F).symm⟩
 
 /-- **The index type of a trivialization of the chart restriction of a module of finite
 presentation on charts is finite.** -/
-theorem finite_of_over_iso_free
-    {X : AlgebraicSpaces B S hS} {xbar : GeometricPoint B S hS X.obj}
-    (N : SmallEtaleNeighborhood xbar) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hfp : IsFinitePresentationOnCharts B S hS X.property F) (I : Type u)
-    (W : (chartScheme N.chart).Opens) (hx : chartPoint B S hS X.obj N ∈ W)
-    (e : (restrictToChart B S hS X.property F N.chart).over W ≅ SheafOfModules.free I) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.finite_of_over_iso_free
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj}
+    (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood xbar) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X.property F) (I : Type u)
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme N.chart).Opens) (hx : Stacks.AlgebraicGeometry.Space.chartPoint B S hS X.obj N ∈ W)
+    (e : (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F N.chart).over W ≅ SheafOfModules.free I) :
     Finite I := by
-  have : Module.FinitePresentation ↥(chartLocalRing B S hS X.obj N)
-      ↥(chartZariskiModuleStalk B S hS X.obj X.property N F) :=
-    finitePresentation_chartZariskiModuleStalk B S hS N F hfp
-  obtain ⟨b⟩ := nonempty_basis_chartZariskiModuleStalk_of_over_iso_free B S hS N F I W hx e
+  have : Module.FinitePresentation ↥(Stacks.AlgebraicGeometry.Space.chartLocalRing B S hS X.obj N)
+      ↥(Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalk B S hS X.obj X.property N F) :=
+    Stacks.AlgebraicGeometry.Space.finitePresentation_chartZariskiModuleStalk B S hS N F hfp
+  obtain ⟨b⟩ := Stacks.AlgebraicGeometry.Space.nonempty_basis_chartZariskiModuleStalk_of_over_iso_free B S hS N F I W hx e
   exact Module.Finite.finite_basis b
 
 /-! ### Free implies finite free on an étale neighbourhood -/
@@ -249,67 +249,67 @@ charts and let `x` be a point of `|X|` admitting an étale morphism `a : V ⟶ X
 through it along which the inverse image of `M` is free.  Then there is a geometric point `x̄` of
 `X` above `x` at which `M` is *finite* free in an étale neighbourhood in the source's sense,
 `AlgebraicGeometry.Space.IsFiniteFreeNearGeometricPoint`. -/
-theorem exists_isFiniteFreeNearGeometricPoint_of_mem_etaleFreeLocus
-    {X : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hfp : IsFinitePresentationOnCharts B S hS X.property M)
-    {x : points B S hS X.obj} (hx : x ∈ etaleFreeLocus B S hS M) :
-    ∃ xbar : GeometricPoint B S hS X.obj, xbar.image = x ∧
-      IsFiniteFreeNearGeometricPoint B S hS xbar M := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isFiniteFreeNearGeometricPoint_of_mem_etaleFreeLocus
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X.property M)
+    {x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj} (hx : x ∈ Stacks.AlgebraicGeometry.Space.etaleFreeLocus B S hS M) :
+    ∃ xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj, xbar.image = x ∧
+      Stacks.AlgebraicGeometry.Space.IsFiniteFreeNearGeometricPoint B S hS xbar M := by
   obtain ⟨V, a, hae, ⟨v, hv⟩, hfree⟩ := hx
-  obtain ⟨vbar, hvbar⟩ := exists_geometricRepresentative B S hS V.obj v
-  obtain ⟨N⟩ := nonempty_smallEtaleNeighborhood V.property vbar
-  have hGqc : ((modulePullback B S hS a).obj M).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a M hM
-  have ei : chartSmallEtaleRestriction B S hS V ((modulePullback B S hS a).obj M) N.chart ≅
-      (modulePullback B S hS (chartToSpace B S hS V N.chart)).obj
-        ((modulePullback B S hS a).obj M) :=
-    ((modulePullbackIsoEtaleModulePullback B S hS (chartToSpace B S hS V N.chart)
-          (isEtale_chartToSpace B S hS V N.chart)).app ((modulePullback B S hS a).obj M) ≪≫
-        etaleModulePullbackChartToSpaceIso B S hS V ((modulePullback B S hS a).obj M)
+  obtain ⟨vbar, hvbar⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricRepresentative B S hS V.obj v
+  obtain ⟨N⟩ := Stacks.AlgebraicGeometry.Space.nonempty_smallEtaleNeighborhood V.property vbar
+  have hGqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a M hM
+  have ei : Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS V ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) N.chart ≅
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS V N.chart)).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) :=
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS V N.chart)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS V N.chart)).app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) ≪≫
+        Stacks.AlgebraicGeometry.Space.etaleModulePullbackChartToSpaceIso B S hS V ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M)
           N.chart).symm
-  have hsch := isFree_chartSchemeModule_of_isFree_chartSmallEtaleRestriction B S hS V
-    ((modulePullback B S hS a).obj M) hGqc N.chart
-    (SheafOfModules.IsFree.of_iso ei.symm (isFreeModule_modulePullback B S hS
-      (chartToSpace B S hS V N.chart) ((modulePullback B S hS a).obj M) hfree))
-  have hX : (restrictToChart B S hS X.property M (chartOfEtaleSource B S hS hae N.chart)).IsFree :=
-    SheafOfModules.IsFree.of_iso
-      (restrictToChartEtaleSourceIso B S hS hae M hM N.chart).symm
-      (SheafOfModules.IsFree.of_iso
-        (restrictToChartIsoChartSchemeModule B S hS V ((modulePullback B S hS a).obj M) hGqc
+  have hsch := Stacks.AlgebraicGeometry.Space.isFree_chartSchemeModule_of_isFree_chartSmallEtaleRestriction B S hS V
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) hGqc N.chart
+    (Stacks.SheafOfModules.IsFree.of_iso ei.symm (Stacks.AlgebraicGeometry.Space.isFreeModule_modulePullback B S hS
+      (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS V N.chart) ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) hfree))
+  have hX : (Stacks.SheafOfModules.IsFree (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property M (Stacks.AlgebraicGeometry.Space.chartOfEtaleSource B S hS hae N.chart))) :=
+    Stacks.SheafOfModules.IsFree.of_iso
+      (Stacks.AlgebraicGeometry.Space.restrictToChartEtaleSourceIso B S hS hae M hM N.chart).symm
+      (Stacks.SheafOfModules.IsFree.of_iso
+        (Stacks.AlgebraicGeometry.Space.restrictToChartIsoChartSchemeModule B S hS V ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) hGqc
           N.chart).symm hsch)
   obtain ⟨I, ι, ⟨hc⟩⟩ :=
     Stacks.SheafOfModules.isFree_over
-      (restrictToChart B S hS X.property M (chartOfEtaleSource B S hS hae N.chart)) ⊤ hX
+      (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property M (Stacks.AlgebraicGeometry.Space.chartOfEtaleSource B S hS hae N.chart)) ⊤ hX
   have : Finite I :=
-    finite_of_over_iso_free B S hS (SmallEtaleNeighborhood.ofEtaleSource B S hS hae N) M hfp I ⊤
+    Stacks.AlgebraicGeometry.Space.finite_of_over_iso_free B S hS (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofEtaleSource B S hS hae N) M hfp I ⊤
       trivial (hc.coconePointUniqueUpToIso (SheafOfModules.isColimitFreeCofan I))
   obtain ⟨r, ⟨e⟩⟩ := Stacks.SheafOfModules.exists_nonempty_iso_freeULift_of_isFiniteFree _ _
     (Stacks.SheafOfModules.isFiniteFree_of_isColimit_cofan_of_finite _ ι hc)
-  exact ⟨geometricPointMap a.hom vbar, by rw [geometricPointMap_image, hvbar, hv],
-    SmallEtaleNeighborhood.ofEtaleSource B S hS hae N, r, ⊤, trivial, ⟨e⟩⟩
+  exact ⟨Stacks.AlgebraicGeometry.Space.geometricPointMap a.hom vbar, by rw [Stacks.AlgebraicGeometry.Space.geometricPointMap_image, hvbar, hv],
+    Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofEtaleSource B S hS hae N, r, ⊤, trivial, ⟨e⟩⟩
 
 /-- **Free implies finite free on an étale neighbourhood.**  For a quasi-coherent `𝒪_X`-module of
 finite presentation on charts, every point of the plain-freeness locus of Stacks 0CZT lies in the
 finite-free locus of clause (4) of Stacks 0CZS. -/
-theorem etaleFreeLocus_subset_etaleFiniteFreeLocus {X : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
-    (hfp : IsFinitePresentationOnCharts B S hS X.property M) :
-    etaleFreeLocus B S hS M ⊆ etaleFiniteFreeLocus B S hS M := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleFreeLocus_subset_etaleFiniteFreeLocus {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X.property M) :
+    Stacks.AlgebraicGeometry.Space.etaleFreeLocus B S hS M ⊆ Stacks.AlgebraicGeometry.Space.etaleFiniteFreeLocus B S hS M := by
   intro x hx
   obtain ⟨xbar, rfl, hnear⟩ :=
-    exists_isFiniteFreeNearGeometricPoint_of_mem_etaleFreeLocus B S hS M hM hfp hx
-  exact mem_etaleFiniteFreeLocus_of_isFiniteFreeNearGeometricPoint B S hS M hM xbar hnear
+    Stacks.AlgebraicGeometry.Space.exists_isFiniteFreeNearGeometricPoint_of_mem_etaleFreeLocus B S hS M hM hfp hx
+  exact Stacks.AlgebraicGeometry.Space.mem_etaleFiniteFreeLocus_of_isFiniteFreeNearGeometricPoint B S hS M hM xbar hnear
 
 /-- **The two readings of the locus of Stacks 0CZT agree** for a quasi-coherent `𝒪_X`-module of
 finite presentation on charts: plain freeness on an étale neighbourhood, which is how Stacks 0CZT
 defines its locus, and the finite freeness of clause (4) of Stacks 0CZS, which its proof
 invokes. -/
-theorem etaleFreeLocus_eq_etaleFiniteFreeLocus {X : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
-    (hfp : IsFinitePresentationOnCharts B S hS X.property M) :
-    etaleFreeLocus B S hS M = etaleFiniteFreeLocus B S hS M :=
-  Set.Subset.antisymm (etaleFreeLocus_subset_etaleFiniteFreeLocus B S hS M hM hfp)
-    (etaleFiniteFreeLocus_subset_etaleFreeLocus B S hS M)
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleFreeLocus_eq_etaleFiniteFreeLocus {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X.property M) :
+    Stacks.AlgebraicGeometry.Space.etaleFreeLocus B S hS M = Stacks.AlgebraicGeometry.Space.etaleFiniteFreeLocus B S hS M :=
+  Set.Subset.antisymm (Stacks.AlgebraicGeometry.Space.etaleFreeLocus_subset_etaleFiniteFreeLocus B S hS M hM hfp)
+    (Stacks.AlgebraicGeometry.Space.etaleFiniteFreeLocus_subset_etaleFreeLocus B S hS M)
 
 /-! ### The base-change clause of Stacks 0CZT -/
 
@@ -332,25 +332,25 @@ source defines it, and finite presentation of `F` is taken on the small étale s
 @[stacks 0CZT "the base-change clause: the etale free locus of (g')^*F on |X'| is the preimage \
 under |g'| of the etale free locus of F on |X|, at the PLAIN-FREENESS locus the source defines \
 and the openness clause carries, with finite presentation of F read on the small etale site"]
-theorem etaleFreeLocus_modulePullback_eq_preimage_of_isPullback
-    {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (hpb : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj X.property)
-    [SheafOfModules.IsFinitePresentationOnSite F]
-    (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (hF : IsFlatOver B S hS X.property f.hom F) :
-    etaleFreeLocus B S hS ((modulePullback B S hS g').obj F) =
-      pointsMap B S hS X'.obj g'.hom ⁻¹' etaleFreeLocus B S hS F := by
-  have hqc : F.IsQuasicoherentOnSite := inferInstance
-  have hfp : IsFinitePresentationOnCharts B S hS X.property F :=
-    isFinitePresentationOnCharts_of_isFinitePresentationOnSite B S hS X F hqc inferInstance
-  have hqc' : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F hqc
-  have hfp' : IsFinitePresentationOnCharts B S hS X'.property ((modulePullback B S hS g').obj F) :=
-    isFinitePresentationOnCharts_of_isFinitePresentationOnSite B S hS X' _ hqc'
-      (isFinitePresentationOnSite_modulePullback B S hS g' F inferInstance)
-  rw [etaleFreeLocus_eq_etaleFiniteFreeLocus B S hS _ hqc' hfp',
-    etaleFreeLocus_eq_etaleFiniteFreeLocus B S hS F hqc hfp]
-  exact etaleFiniteFreeLocus_modulePullback_eq_preimage_of_isPullback B S hS hpb F hf hfp hF
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleFreeLocus_modulePullback_eq_preimage_of_isPullback
+    {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
+    (hpb : IsPullback g' f' f g) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    [Stacks.SheafOfModules.IsFinitePresentationOnSite F]
+    (hf : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom)
+    (hF : Stacks.AlgebraicGeometry.Space.IsFlatOver B S hS X.property f.hom F) :
+    Stacks.AlgebraicGeometry.Space.etaleFreeLocus B S hS ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj F) =
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS X'.obj g'.hom ⁻¹' Stacks.AlgebraicGeometry.Space.etaleFreeLocus B S hS F := by
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := inferInstance
+  have hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X.property F :=
+    Stacks.AlgebraicGeometry.Space.isFinitePresentationOnCharts_of_isFinitePresentationOnSite B S hS X F hqc inferInstance
+  have hqc' : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj F)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F hqc
+  have hfp' : Stacks.AlgebraicGeometry.Space.IsFinitePresentationOnCharts B S hS X'.property ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj F) :=
+    Stacks.AlgebraicGeometry.Space.isFinitePresentationOnCharts_of_isFinitePresentationOnSite B S hS X' _ hqc'
+      (Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_modulePullback B S hS g' F inferInstance)
+  rw [Stacks.AlgebraicGeometry.Space.etaleFreeLocus_eq_etaleFiniteFreeLocus B S hS _ hqc' hfp',
+    Stacks.AlgebraicGeometry.Space.etaleFreeLocus_eq_etaleFiniteFreeLocus B S hS F hqc hfp]
+  exact Stacks.AlgebraicGeometry.Space.etaleFiniteFreeLocus_modulePullback_eq_preimage_of_isPullback B S hS hpb F hf hfp hF
 
 end AlgebraicGeometry.Space
 

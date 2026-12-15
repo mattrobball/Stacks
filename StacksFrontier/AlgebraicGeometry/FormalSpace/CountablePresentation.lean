@@ -42,15 +42,17 @@ condition or the existence of a presentation, so assuming
 * [Stacks Project, Tag 0AI7](https://stacks.math.columbia.edu/tag/0AI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 0AII.** An fppf sheaf has a sequential presentation by affine
 schemes and thickenings if and only if it has one indexed by a countable nonempty directed
@@ -67,7 +69,7 @@ theorem isCountablyIndexed_iff_exists_countable_presentation (X : FppfSheaf B S 
                 ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
               Nonempty (X ≅ colimit
                 (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-                  Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+                  CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   constructor
   · rintro ⟨D, hthick, hcolim⟩
     have hc : Monotone (ULift.down : ULift.{u + 1, 0} ℕ → ℕ) := fun _ _ h => h
@@ -86,3 +88,4 @@ theorem isCountablyIndexed_iff_exists_countable_presentation (X : FppfSheaf B S 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -101,7 +101,7 @@ tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.SectionsEqualizer
+open _root_.Stacks.AlgebraicGeometry.SectionsEqualizer
 
 universe u
 
@@ -109,7 +109,7 @@ namespace Stacks.ProjectiveCohomology
 
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheafModule)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheafModule)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible] AlgebraicGeometry.Proj
@@ -134,7 +134,7 @@ def canonicalPullbackProjModelIsoHomTwistOverIso (d : ℤ) :
 def canonicalTwistGammaTopIso (d : ℤ) :
     Γ(twistOver n (Spec (CommRingCat.of R)) d, ⊤) ≅
       Γ(twistingSheafModule (polyGrading R n) d, ⊤) :=
-  Scheme.Modules.gammaTopIsoOfPullbackIso (projModelIso R n).hom
+  AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso (projModelIso R n).hom
     (canonicalPullbackProjModelIsoHomTwistOverIso R n d)
 
 /-- The two legs of the inverse-image comparison, read on sections over `⊤`. -/
@@ -145,64 +145,64 @@ theorem canonicalPullbackProjModelIsoHomTwistOverIso_hom_app_top (d : ℤ)
       (projModelTwistTransport n (fromULiftInt R) d).hom.app ⊤
         (((Scheme.Modules.pullbackCongr
               (projModelIso_hom_toIntegralAtUniverse R n)).hom.app
-            (projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
+            (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
           (((Scheme.Modules.pullbackComp (projModelIso R n).hom
                 (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
                   (Spec (CommRingCat.of R)))).hom.app
-              (projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤ x)) := rfl
+              (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤ x)) := rfl
 
 /-- The formal leg of the canonical comparison carries a global section of the integral `𝒪(d)`
 pulled back along the projection to the integral model and then along
 `Stacks.ProjectiveCohomology.projModelIso` to the same section pulled back along
 `Stacks.ProjectiveCohomology.projModelMap`. -/
 theorem pullbackCongr_pullbackComp_pullbackGlobalSections (d : ℤ)
-    (s : Γ(projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤)) :
+    (s : Γ(AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤)) :
     ((Scheme.Modules.pullbackCongr (projModelIso_hom_toIntegralAtUniverse R n)).hom.app
-          (projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
+          (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
         (((Scheme.Modules.pullbackComp (projModelIso R n).hom
               (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
                 (Spec (CommRingCat.of R)))).hom.app
-            (projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
-          (pullbackGlobalSections (projModelIso R n).hom
+            (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤
+          (AlgebraicGeometry.pullbackGlobalSections (projModelIso R n).hom
             (twistOver n (Spec (CommRingCat.of R)) d)
-            (pullbackGlobalSections
+            (AlgebraicGeometry.pullbackGlobalSections
               (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
                 (Spec (CommRingCat.of R)))
-              (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))) =
-      pullbackGlobalSections (projModelMap n (fromULiftInt R))
-        (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s :=
+              (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))) =
+      AlgebraicGeometry.pullbackGlobalSections (projModelMap n (fromULiftInt R))
+        (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s :=
   Eq.trans
     (congrArg
       (fun z => ((Scheme.Modules.pullbackCongr
           (projModelIso_hom_toIntegralAtUniverse R n)).hom.app
-        (projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤ z)
+        (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d)).app ⊤ z)
       (pullbackGlobalSections_comp (projModelIso R n).hom
         (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
           (Spec (CommRingCat.of R)))
-        (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))
+        (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))
     (pullbackGlobalSections_congr (projModelIso_hom_toIntegralAtUniverse R n)
-      (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s)
+      (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s)
 
 /-- The canonical identification of the two models' global sections, evaluated on a global
 section of the integral `𝒪(d)`, is the comparison of [Stacks, Tag 01MY] for the coefficient map
 `ℤ → R` applied to that section. -/
 theorem canonicalTwistGammaTopIso_hom_pullbackGlobalSections (d : ℤ)
-    (s : Γ(projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤)) :
+    (s : Γ(AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤)) :
     (canonicalTwistGammaTopIso R n d).hom
-        (pullbackGlobalSections
+        (AlgebraicGeometry.pullbackGlobalSections
           (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
             (Spec (CommRingCat.of R)))
-          (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s) =
+          (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s) =
       (projModelTwistTransport n (fromULiftInt R) d).hom.app ⊤
-        (pullbackGlobalSections (projModelMap n (fromULiftInt R))
-          (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s) :=
+        (AlgebraicGeometry.pullbackGlobalSections (projModelMap n (fromULiftInt R))
+          (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s) :=
   Eq.trans
-    (Scheme.Modules.gammaTopIsoOfPullbackIso_hom_apply (projModelIso R n).hom
+    (AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso_hom_apply (projModelIso R n).hom
       (canonicalPullbackProjModelIsoHomTwistOverIso R n d)
-      (pullbackGlobalSections
+      (AlgebraicGeometry.pullbackGlobalSections
         (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
           (Spec (CommRingCat.of R)))
-        (projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))
+        (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n d) s))
     (Eq.trans
       (canonicalPullbackProjModelIsoHomTwistOverIso_hom_app_top R n d _)
       (congrArg (fun z => (projModelTwistTransport n (fromULiftInt R) d).hom.app ⊤ z)
@@ -216,10 +216,10 @@ homogeneous `a ∈ ℤ[T₀, …, Tₙ]` to the degree-`m` section of the image 
 theorem canonicalTwistGammaTopIso_hom_degreeSection (m : ℕ)
     (a : polyGrading (ULift.{u} ℤ) n m) :
     (canonicalTwistGammaTopIso R n (m : ℤ)).hom
-        (pullbackGlobalSections
+        (AlgebraicGeometry.pullbackGlobalSections
           (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
             (Spec (CommRingCat.of R)))
-          (projectiveSpaceAtUniverseTwistingSheaf.{u} n (m : ℤ))
+          (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n (m : ℤ))
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection
             (polyGrading (ULift.{u} ℤ) n) m a)) =
       AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading R n) m
@@ -232,7 +232,7 @@ theorem canonicalTwistGammaTopIso_hom_degreeSection (m : ℕ)
     (Eq.trans
       (congrArg (fun z => (projModelTwistTransport n (fromULiftInt R) (m : ℤ)).hom.app ⊤ z)
         (pullbackGlobalSections_unit (projModelMap n (fromULiftInt R))
-          (projectiveSpaceAtUniverseTwistingSheaf.{u} n (m : ℤ))
+          (AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf.{u} n (m : ℤ))
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection
             (polyGrading (ULift.{u} ℤ) n) m a)))
       (projModelTwistTransport_app_top_degreeSection n (fromULiftInt R) m a))

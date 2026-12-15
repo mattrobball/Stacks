@@ -45,10 +45,11 @@ is `0`, `O ⧸ Q` is a separably closed field and the bound is `0`; otherwise it
 * [Stacks Project, Tag 0DC6](https://stacks.math.columbia.edu/tag/0DC6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -71,6 +72,7 @@ theorem StrictlyHenselianLocalRing.quotient {R : Type*} [CommRing R]
   exact ⟨⟩
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -152,7 +154,7 @@ theorem isTorsionVanishingBound_spec_tensor_residueField {n : ℕ} (hn : 0 < n)
     (Algebra.TensorProduct.comm A P.ResidueField O).toRingEquiv.trans e.toRingEquiv
   refine IsTorsionVanishingBound.of_iso (Scheme.Spec.mapIso e'.symm.toCommRingCatIso.op) ?_
   -- finitely many primes over `P`: the fibre is Artinian
-  have : IsNoetherianRing (P.Fiber O) := P.isNoetherianRing_fiber O
+  have : IsNoetherianRing (P.Fiber O) := (Stacks.Ideal.isNoetherianRing_fiber P O)
   have : Ring.KrullDimLE 0 (P.Fiber O) := (StacksDraft.fiber_reduced_and_krullDimLE_zero hO P).2
   have : IsArtinianRing (P.Fiber O) := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   have : Finite (P.primesOver O) :=
@@ -173,3 +175,4 @@ theorem isTorsionVanishingBound_spec_tensor_residueField {n : ℕ} (hn : 0 < n)
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

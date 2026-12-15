@@ -56,14 +56,16 @@ Inhabitants of the flatness hypothesis that are not isomorphisms of ringed space
 * [Stacks Project, Tag 02N5](https://stacks.math.columbia.edu/tag/02N5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace RingHom.Flat
+open scoped _root_.RingHom _root_.RingHom.Flat
 
 /-- **Flatness transfers across a square of ring isomorphisms.** If `eA ∘ φ = ψ ∘ eB` with
 `eB : B ≃+* B'` and `eA : A ≃+* A'` ring isomorphisms and `ψ : B' →+* A'` flat, then
@@ -109,3 +111,4 @@ theorem modulePushforward_preservesInjectiveObjects (hf : AlgebraicGeometry.IsFl
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

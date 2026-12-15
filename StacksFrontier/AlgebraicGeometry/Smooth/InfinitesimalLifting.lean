@@ -100,8 +100,9 @@ In Lean's left-to-right composition `g ∘ h = h ≫ g`, the compatibility
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace InfinitesimalLifting
 
@@ -2707,3 +2708,4 @@ theorem infinitesimal_lifting_criterion_for_smoothness
   tfae_finish
 
 end InfinitesimalLifting
+end Stacks

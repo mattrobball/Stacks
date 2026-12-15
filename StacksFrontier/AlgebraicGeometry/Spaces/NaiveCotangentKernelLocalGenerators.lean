@@ -20,18 +20,20 @@ chart `U ⟶ V` is, on a covering of `U`, a combination of their restrictions.
 * `AlgebraicGeometry.Space.naiveCotangentKernel_exists_sum_eq`: the local generation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 
@@ -130,8 +132,8 @@ theorem chartKernelPresheafHom_mem_span {n : ℕ} (h : Fin n → chartH1 B S hS 
 `𝒦` over a chart `p : U ⟶ V` is, on a covering sieve of `U`, a combination of the restrictions of
 the images of the family. -/
 theorem naiveCotangentKernel_exists_sum_eq
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     {n : ℕ} (h : Fin n → chartH1 B S hS f d)
     (hspan : letI := chartDiagramAlgebraInst B S hS f d
       Submodule.span (ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U)))
@@ -158,3 +160,4 @@ theorem naiveCotangentKernel_exists_sum_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

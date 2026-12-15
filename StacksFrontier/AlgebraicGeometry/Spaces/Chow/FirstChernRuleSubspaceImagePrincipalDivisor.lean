@@ -47,13 +47,15 @@ part (1) of Stacks 0EQ6, which is Stacks 0EPT once both cycles are read on one s
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -259,3 +261,4 @@ theorem integralClosedSubspacePushforward_zsmul_canonicalFirstChernRule_sub
 end AlgebraicGeometry.Space
 
 end
+end Stacks

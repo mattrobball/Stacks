@@ -42,19 +42,21 @@ isomorphism when `M` is quasi-coherent.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite of morphisms of sheaves of modules, on a section. -/
 theorem sheafOfModules_comp_val_app_apply {C : Type*} [Category* C] {J : GrothendieckTopology C}
@@ -142,7 +144,7 @@ of chart restrictions along the diagram of identity charts over `h`, followed by
 iterated inverse images of Stacks 03LU. -/
 def pointModuleComparison (h : T' ⟶ T) (k : representedAlgebraicSpace B S hS T ⟶ X)
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k') :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
         (pointModule B S hS M T k) ⟶
       pointModule B S hS M T' k' :=
   chartRestrictionPullbackComparison B S hS (representedMap B S hS h) (idEtaleChart B S hS T)
@@ -153,7 +155,7 @@ def pointModuleComparison (h : T' ⟶ T) (k : representedAlgebraicSpace B S hS T
         eqToHom (congrArg (fun k ↦ (modulePullback B S hS k).obj M) e)) (idEtaleChart B S hS T')
 
 /-- **For a quasi-coherent module the comparison of the readings is an isomorphism.** -/
-theorem isIso_pointModuleComparison (hM : M.IsQuasicoherentOnSite) (h : T' ⟶ T)
+theorem isIso_pointModuleComparison (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (h : T' ⟶ T)
     (k : representedAlgebraicSpace B S hS T ⟶ X)
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k') :
     IsIso (pointModuleComparison B S hS M h k k' e) := by
@@ -169,13 +171,13 @@ theorem isIso_pointModuleComparison (hM : M.IsQuasicoherentOnSite) (h : T' ⟶ T
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h1 h2
 
 /-- The global section `pullbackGlobalSections` is the pullback of the section over `⊤`. -/
-theorem pullbackGlobalSections_eq_pullbackSection {Y Z : Scheme.{u}} (f : Y ⟶ Z)
+theorem pullbackGlobalSections_eq_pullbackSection {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z)
     (F : Z.Modules) (x : Γ(F, ⊤)) :
     pullbackGlobalSections f F x = Scheme.Modules.pullbackSection f F ⊤ ⊤ le_top x := by
-  change ((Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom (by simp)).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app ⊤ x) =
-    ((Scheme.Modules.pullback f).obj F).val.map (homOfLE le_top).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op ⊤) x)
+  change ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom (by simp)).op
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app ⊤ x) =
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE le_top).op
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op ⊤) x)
   rfl
 
 /-- The value of `AlgebraicGeometry.Space.chartRestrictionSheafTopEquiv`: restriction of sections
@@ -210,7 +212,7 @@ theorem pointModuleComparison_pullbackGlobalSections (h : T' ⟶ T)
     (chartOpensTopHom B S hS (representedAlgebraicSpace B S hS T) (idEtaleChart B S hS T)) (by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact (Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map h) le_top).symm)
+      exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map h) le_top).symm)
     (((globalSectionsPullbackMap B S hS k M).hom σ).val (op (idEtaleChart B S hS T)))
   have hval : ((globalSectionsPullbackMap B S hS (representedMap B S hS h)
       ((modulePullback B S hS k).obj M)).hom
@@ -253,3 +255,4 @@ end Points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

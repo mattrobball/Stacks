@@ -34,11 +34,13 @@ unfolding, this filler gets the pre-morphism with no 2-cell computation of its o
 * [Stacks Project, Tag 003O](https://stacks.math.columbia.edu/tag/003O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -55,7 +57,7 @@ def TwoCommSq.precomposeLegs (P : TwoCommSq f g) {t : B} (p : t ⟶ P.pt) (u : t
   pt := t
   fst := u
   snd := v
-  iso := whiskerRightIso eu f ≪≫ (P.precompose p).iso ≪≫ (whiskerRightIso ev g).symm
+  iso := CategoryTheory.Bicategory.whiskerRightIso eu f ≪≫ (P.precompose p).iso ≪≫ (CategoryTheory.Bicategory.whiskerRightIso ev g).symm
 
 /-- The filler of `CategoryTheory.Bicategory.TwoCommSq.precomposeLegs`, as a 2-cell. -/
 @[simp]
@@ -79,3 +81,4 @@ def TwoCommSq.PreHom.ofPrecomposeLegs (P : TwoCommSq f g) {t : B} (p : t ⟶ P.p
 end CategoryTheory.Bicategory
 
 end
+end Stacks

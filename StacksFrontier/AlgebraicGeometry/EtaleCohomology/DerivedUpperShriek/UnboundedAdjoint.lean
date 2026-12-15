@@ -101,12 +101,12 @@ include hn hΛ in
 `Λ`-modules**, when `n Λ = 0` for some `n ≥ 1`. -/
 theorem exists_isZero_rightDerived_etaleModuleDirectImage_of_natCast_eq_zero
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ X,
       IsZero (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj F) := by
   obtain ⟨d, hd⟩ := ENat.ne_top_iff_exists.1 hcd.ne
   refine ⟨d + 1, fun q hq F ↦ isZero_rightDerived_etaleModuleDirectImage_of_natCast_eq_zero Λ n hn
-    hΛ f d (fun G hG q hq ↦ f.isZero_rightDerived_etaleAbelianDirectImage G hG q ?_) q
+    hΛ f d (fun G hG q hq ↦ (AlgebraicGeometry.Scheme.Hom.isZero_rightDerived_etaleAbelianDirectImage f G hG q) ?_) q
     (by omega) F⟩
   rw [← hd]
   exact_mod_cast hq
@@ -167,7 +167,7 @@ adjoint.
 The vanishing makes `R(fbar)_*` commute with direct sums ([Stacks, Tag 0F11]); `j_!` commutes
 with them as the left adjoint of `j^{-1}`; and Brown representability does the rest. -/
 theorem isLeftAdjoint_derivedLowerShriekUnbounded_of_isZero_rightDerived
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (d : ℕ) (hd : ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ j.space,
       IsZero (((etaleModuleDirectImage.{u, 0} Λ j.toBase).rightDerived q).obj F)) :
     (derivedLowerShriekUnbounded.{u, 0} f j Λ).IsLeftAdjoint := by
@@ -185,8 +185,8 @@ theorem isLeftAdjoint_derivedLowerShriekUnbounded_of_isZero_rightDerived
     Functor.isoWhiskerRight (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ
       j.immersion).symm _
   have hsum : ∀ I : Type (u + 1), PreservesColimitsOfShape (Discrete I) F₀ := fun I ↦ by
-    have := (etaleModuleExtensionByZeroAdj.{u, 0} Λ
-      j.immersion).mapDerivedCategory.leftAdjoint_preservesColimits.preservesColimitsOfShape
+    have := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroAdj.{u, 0} Λ
+      j.immersion)).leftAdjoint_preservesColimits.preservesColimitsOfShape
       (J := Discrete I)
     exact Limits.comp_preservesColimitsOfShape _ _
   let : F₀.CommShift ℤ := inferInstance
@@ -200,8 +200,8 @@ ring `Λ` (that is, `n = 0` in `Λ` for some `n ≥ 1`) and a compactification `
 proper structure morphism `fbar` satisfies `cd(fbar) < ∞` ([Stacks, Tag 0F0Z]), the derived lower
 shriek `Rf_! : D(X_étale, Λ) ⟶ D(Y_étale, Λ)` has a right adjoint. -/
 theorem isLeftAdjoint_derivedLowerShriekUnbounded_of_etaleCohomologicalDimension
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
-    (hcd : j.toBase.etaleCohomologicalDimension < ⊤) :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension j.toBase) < ⊤) :
     (derivedLowerShriekUnbounded.{u, 0} f j Λ).IsLeftAdjoint := by
   obtain ⟨d, hd⟩ :=
     exists_isZero_rightDerived_etaleModuleDirectImage_of_natCast_eq_zero Λ n hn hΛ j.toBase hcd

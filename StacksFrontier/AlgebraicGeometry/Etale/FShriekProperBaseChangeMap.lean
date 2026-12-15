@@ -40,13 +40,15 @@ support, and properness is stable under base change, the map carries `g⁻¹f_!F
 * [Stacks Project, Tag 06UM](https://stacks.math.columbia.edu/tag/06UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
@@ -221,7 +223,7 @@ end DirectImage
 
 section ProperSupport
 
-variable [LocallyOfFiniteType (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- **Stacks 0F55**, the first step of the proof: pulling a section with support proper over `V`
 back to `X'_{V'}` gives a section with support proper over `V'`, since the support of the
@@ -236,9 +238,9 @@ public theorem properSupportSections_directImageBaseChangeApp
       (directImageBaseChangeApp.{u, v} B p f' f g sq F V s) := by
   let := locallyOfFiniteType_of_isPullback B p f' f g sq
   have := hasPullbacks_bigEtaleSite B
-  have hfv : LocallyOfFiniteType (B.inclusion.map (fiberProjection B f V)) :=
+  have hfv : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (fiberProjection B f V)) :=
     locallyOfFiniteType_baseChangeProjection B f V
-  have hfv' : LocallyOfFiniteType
+  have hfv' : AlgebraicGeometry.LocallyOfFiniteType
       (B.inclusion.map (fiberProjection B f' (baseChange B g V))) :=
     locallyOfFiniteType_baseChangeProjection B f' (baseChange B g V)
   have hsq : IsPullback (fiberBaseChangeScheme B p f' f g sq V)
@@ -261,7 +263,7 @@ public theorem properSupportSections_directImageBaseChangeApp
   rw [hcomp] at hsub
   exact hsub
 
-variable [LocallyOfFiniteType (B.inclusion.map f')]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The map pulling sections back, restricted to the proper-support sections: a map
@@ -390,3 +392,4 @@ end ProperSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

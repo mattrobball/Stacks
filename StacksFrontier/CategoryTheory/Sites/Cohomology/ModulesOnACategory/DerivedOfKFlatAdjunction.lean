@@ -36,14 +36,16 @@ computed on K-flat resolutions, which exist by [Stacks 06Y4].
 * [The Stacks Project, Tag 06Y4](https://stacks.math.columbia.edu/tag/06Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
   CategoryTheory.LeftDerivedByResolutions
 
 universe u v w u₁ v₁ w₁ u₂ v₂ w₂
 
 namespace CochainComplex.KFlatAdjunction
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -251,7 +253,7 @@ public def derivedAdjunction (adj : L ⊣ G)
     CochainComplex.DerivedTensor.KFlatDerived.isLeftDerivedFunctor_postcomp_of_isIso_on_kFlat
       _ (L.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) (quotientCompMapIso L)
       F β (isIso_app_of_kFlat L hL F β) G.mapDerivedCategory
-  exact (adj.mapHomologicalComplex (ComplexShape.up ℤ)).derived W_R W_A β γ
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).derived W_R W_A β γ
 
 section Exact
 
@@ -299,3 +301,4 @@ end Exact
 end CochainComplex.KFlatAdjunction
 
 end
+end Stacks

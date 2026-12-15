@@ -95,17 +95,19 @@ presented, flat and proper families over `U` whose isomorphism presheaf is the f
 * [Stacks Project, Tag 05Y2](https://stacks.math.columbia.edu/tag/05Y2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Pairs
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Y Q T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q} {y : Y ⟶ Q}
 
 attribute [local implicit_reducible] RelativeMorphism.restrict
@@ -152,7 +154,7 @@ end Pairs
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -189,12 +191,12 @@ theorem relativeHomIdentitySection_comp_projection :
 
 /-- `Mor_Q(Z, X) ×_Q Mor_Q(X, Z)`, the lower left corner of the square of Stacks 0D1F. -/
 def relativeHomPair : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (relativeHomProjection B S hS Z X Q z x hZ hX hQ)
+  Limits.pullback (relativeHomProjection B S hS Z X Q z x hZ hX hQ)
     (relativeHomProjection B S hS X Z Q x z hX hZ hQ)
 
 /-- `Mor_Q(Z, Z) ×_Q Mor_Q(X, X)`, the lower right corner of the square of Stacks 0D1F. -/
 def relativeHomEndPair : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (relativeHomProjection B S hS Z Z Q z z hZ hZ hQ)
+  Limits.pullback (relativeHomProjection B S hS Z Z Q z z hZ hZ hQ)
     (relativeHomProjection B S hS X X Q x x hX hX hQ)
 
 /-- The first projection of `Mor_Q(Z, X) ×_Q Mor_Q(X, Z)`. -/
@@ -374,7 +376,7 @@ def relativeHomIdentityPair : Q ⟶ relativeHomEndPair B S hS Z X Q z x hZ hX hQ
 of the source, whose sections over a test scheme are the pairs of relative morphisms, one in
 each direction, whose two composites are the identities. -/
 def relativeIsom : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (relativeHomCompPair B S hS Z X Q z x hZ hX hQ)
+  Limits.pullback (relativeHomCompPair B S hS Z X Q z x hZ hX hQ)
     (relativeHomIdentityPair B S hS Z X Q z x hZ hX hQ)
 
 /-- The projection `Isom_Q(Z, X) ⟶ Q`. -/
@@ -484,7 +486,7 @@ end Square
 
 section Diagonal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0D01** for every base: every algebraic space over `S` has models of the Hilbert
 presheaves of the finitely presented, separated morphisms to it. -/
@@ -522,8 +524,8 @@ theorem hasAlgebraicIsomFunctors :
 categories fibred in groupoids over the big fppf site of `S`. Its structure functor is the
 projection `p'_{fp, flat, proper}`, which is fibred in groupoids by Stacks 0D1E. -/
 abbrev properFlatSpacesStack :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (cartesianProperFlatProjection B S hS))
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (cartesianProperFlatProjection B S hS))
     (cartesianProperFlatProjection_isFiberedInGroupoids B S hS)
 
 /-- **Stacks 0D1F.** The diagonal
@@ -548,3 +550,4 @@ end Diagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

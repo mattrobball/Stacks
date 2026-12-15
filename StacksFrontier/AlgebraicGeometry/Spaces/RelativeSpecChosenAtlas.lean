@@ -37,15 +37,17 @@ chart object of the construction in the site.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS W.obj W.property)
 
 /-- **The sections of an algebra sheaf are bounded chart by chart**: for every étale chart `V` of
@@ -62,7 +64,7 @@ theorem contains_chartRelativeSpec_of_hasBoundedChartSections (hA : A.IsQuasicoh
     (hb : HasBoundedChartSections B S hS W A) (V : SmallEtale B S hS W.obj) :
     B.Contains (chartRelativeSpec B S hS W A hA V) := by
   obtain ⟨c, hc, hcO⟩ := hb V
-  have hV : (chartScheme V).size < B.cutoff := SmallEtale.contains_chartScheme B S hS W.obj V
+  have hV : (AlgebraicGeometry.Scheme.size (chartScheme V)) < B.cutoff := SmallEtale.contains_chartScheme B S hS W.obj V
   exact contains_chartRelativeSpec_of_lt_cutoff B S hS W A hA V (max_lt hV hc)
     (le_max_left _ _) fun O => (hcO O).trans (le_max_right _ _)
 
@@ -100,3 +102,4 @@ def relativeSpecOfBoundedPushforwardIso (hA : A.IsQuasicoherent)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

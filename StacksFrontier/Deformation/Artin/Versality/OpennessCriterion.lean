@@ -53,9 +53,10 @@ available.
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ClosedImmersionTFAE
 
 namespace Deformation.Artin
@@ -76,7 +77,7 @@ abbrev HasLocalRetractions : Prop :=
     Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map r)) →
     ∀ (u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)),
-      IsFiniteTypePoint u₀ →
+      AlgebraicGeometry.IsFiniteTypePoint u₀ →
       IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion) u₀ x rfl →
       ∃ (w : F) (cw : w ⟶ ξ')
         (_ : IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map cw)))
@@ -143,7 +144,7 @@ thickening of schemes locally of finite type and `x` is versal at the finite typ
 there is an open neighbourhood `O'` of the image of `u₀` such that every arrow `s : z ⟶ y` whose
 composite with `e` lies over a morphism with image in `O'` admits `β : z ⟶ x` retracting `r`
 along `s`. -/
-theorem exists_open_localRetraction_comp_of_hasLocalRetractions (hp : p.IsFiberedInGroupoids)
+theorem exists_open_localRetraction_comp_of_hasLocalRetractions (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hL : HasLocalRetractions B S hS p) (x y ξ' : F)
     (hx : LocallyOfFiniteType (B.inclusion.map (p.obj x).hom))
     (hξ' : LocallyOfFiniteType (B.inclusion.map (p.obj ξ').hom))
@@ -151,7 +152,7 @@ theorem exists_open_localRetraction_comp_of_hasLocalRetractions (hp : p.IsFibere
     (hr : Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (r ≫ e))))
     (u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
-    (hu₀ : IsFiniteTypePoint u₀)
+    (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hvers : IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion)
       u₀ x rfl) :
     ∃ O' : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj ξ')).Opens,
@@ -190,7 +191,7 @@ descent along first-order thickenings, and let `x` lie over an affine scheme `U`
 finite type over `S` whose image lies in an affine open of `S`. If `x` is versal at a finite type
 point `u₀` and `u` is a finite type point of `U` specializing to `u₀`, then `x` is versal at
 `u`. -/
-theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : p.IsFiberedInGroupoids)
+theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hL : HasLocalRetractions B S hS p) (hD : HasThickeningDescent B S hS p) (x : F)
     [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))]
@@ -198,7 +199,7 @@ theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : p.IsFiberedInGrou
     (hW : ∃ W : S.Opens, IsAffineOpen W ∧
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S))
     {u u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)}
-    (hu : IsFiniteTypePoint u) (hu₀ : IsFiniteTypePoint u₀) (hspec : u ⤳ u₀)
+    (hu : AlgebraicGeometry.IsFiniteTypePoint u) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀) (hspec : u ⤳ u₀)
     (hvers : IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion)
       u₀ x rfl) :
     IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion) u x rfl := by
@@ -225,7 +226,7 @@ theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : p.IsFiberedInGrou
   -- the open neighbourhood of `u` in `T` lying over `O'`
   let Wsch : (V.obj (p.obj y)).Opens := (V.map (p.map e)) ⁻¹ᵁ O'
   have hWc : B.Contains Wsch :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.property
   let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj y) hWc Wsch.ι
   let j : W ⟶ p.obj y := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj y) hWc Wsch.ι
   have hu_mem : (V.map i).base u ∈ Wsch := by
@@ -250,7 +251,7 @@ theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : p.IsFiberedInGrou
   -- the pullback of the neighbourhood to `U`
   let Pop : (V.obj (p.obj x)).Opens := (V.map i) ⁻¹ᵁ Wsch
   have hPc : B.Contains Pop :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
   let P := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hPc Pop.ι
   let ta : P ⟶ p.obj x :=
     AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hPc Pop.ι
@@ -286,7 +287,7 @@ theorem isVersalAt_of_specializes_of_hasLocalRetractions (hp : p.IsFiberedInGrou
 `U` locally of finite type over `S`, with image in an affine open `G` of `S` satisfying `good`.
 If `x` is versal at the finite type point `u₀`, then `x` is versal at every finite type point of
 an open neighbourhood of `u₀`. -/
-theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : p.IsFiberedInGroupoids)
+theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hL : HasLocalRetractions B S hS p) (hD : HasThickeningDescent B S hS p)
     (good : S.Opens → Prop) (heff : HasWeaklyEffectiveThickeningTowers B S hS p good) (x : F)
@@ -295,11 +296,11 @@ theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : p.IsFibe
     (G : S.Opens) (hG : good G) (hGaff : IsAffineOpen G)
     (hxG : Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (G : Set S))
     (u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
-    (hu₀ : IsFiniteTypePoint u₀)
+    (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hvers : IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion)
       u₀ x rfl) :
     ∃ W : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)).Opens, u₀ ∈ W ∧
-      ∀ u ∈ W, IsFiniteTypePoint u →
+      ∀ u ∈ W, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion) u x
           rfl := by
   classical
@@ -309,7 +310,7 @@ theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : p.IsFibe
   have : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹IsLocallyNoetherian S›
   have : IsLocallyNoetherian X :=
     LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map (p.obj x).hom)
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have : LocallyOfFiniteType (q.obj x).hom :=
     inferInstanceAs (LocallyOfFiniteType (B.inclusion.map (p.obj x).hom))
   have : IsAffine (q.obj x).left :=
@@ -322,7 +323,7 @@ theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : p.IsFibe
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S) := ⟨G, hGaff, hxG⟩
   by_contra hcon
   push Not at hcon
-  let E : Set X := {u | IsFiniteTypePoint u ∧ ¬ IsVersalAt (q.obj x) q u x rfl}
+  let E : Set X := {u | AlgebraicGeometry.IsFiniteTypePoint u ∧ ¬ IsVersalAt (q.obj x) q u x rfl}
   have hgen : ∀ e ∈ E, ¬ e ⤳ u₀ := fun e he hspec =>
     he.2 (isVersalAt_of_specializes_of_hasLocalRetractions B S hS p hp hRS hL hD x hW he.1 hu₀
       hspec hvers)
@@ -410,17 +411,17 @@ theorem exists_open_isVersalAt_of_isAffine_of_hasLocalRetractions (hp : p.IsFibe
 descent along first-order thickenings, and weakly effective towers of first-order thickenings
 over the opens of a family `good` of affine opens covering `S`. Then `𝒳` satisfies openness of
 versality. -/
-theorem isOpenVersality_of_hasLocalRetractions (hp : p.IsFiberedInGroupoids)
+theorem isOpenVersality_of_hasLocalRetractions (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hL : HasLocalRetractions B S hS p) (hD : HasThickeningDescent B S hS p)
     (good : S.Opens → Prop) (hgood : ∀ s : S, ∃ G : S.Opens, good G ∧ IsAffineOpen G ∧ s ∈ G)
     (heff : HasWeaklyEffectiveThickeningTowers B S hS p good) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   classical
   intro U hU x hx u₀ hu₀ hvers
@@ -432,7 +433,7 @@ theorem isOpenVersality_of_hasLocalRetractions (hp : p.IsFiberedInGroupoids)
   obtain ⟨U₁, hU₁aff, hu₀U₁, hU₁G⟩ :=
     exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
   have hU₁c : B.Contains U₁ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
   let T₁ := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hU₁c U₁.ι
   let j₁ : T₁ ⟶ p.obj x := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hU₁c U₁.ι
   obtain ⟨x₁, ρ, hρ⟩ := hp.exists_lift j₁ x rfl
@@ -509,12 +510,12 @@ a first-order thickening `U ⟶ T` of an affine scheme `U` of finite type over a
 thickening. The ring `Γ(T)` is the filtered colimit of its finitely generated subalgebras over
 one containing lifts of generators of `Γ(U)`, so `T` is the limit of their spectra. -/
 theorem hasThickeningDescent_of_isLimitPreserving
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (h3 : IsLimitPreserving.{u, u, u, w, v} B S hS 𝒳) :
     HasThickeningDescent B S hS 𝒳.val.p := by
   classical
   intro ξ U i hUaff hUlft hthick ⟨W, hWaff, hUW⟩
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
   let VV := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let T := 𝒳.val.p.obj ξ
@@ -566,12 +567,12 @@ theorem hasThickeningDescent_of_isLimitPreserving
   -- the inverse system of spectra of finitely generated subalgebras
   let J := FGSubalgebraAbove Λ R A₀
   have hWc : B.Contains W :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) hS
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion W.ι) hS
   have hΛc : B.Contains (Spec Λ) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
   have hAc (A : J) : B.Contains (Spec (CommRingCat.of A.val)) := by
     have : Algebra.FiniteType Λ A.val := (Subalgebra.fg_iff_finiteType A.val).mp A.property.1
-    exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ A.val
+    exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ A.val
       hΛc
   let toS : Spec Λ ⟶ S := (W : Scheme.{u}).isoSpec.inv ≫ W.ι
   let stage (A : J) : AlgebraicGeometry.BigFppfOver B S hS :=
@@ -600,7 +601,7 @@ theorem hasThickeningDescent_of_isLimitPreserving
         rw [← Spec.map_comp]
         rfl }
   have hRc : B.Contains (Spec R) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VV.obj T).isoSpec.inv) T.left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (VV.obj T).isoSpec.inv) T.left.property
   let T₁ : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (X := B.obj hRc) (Y := B.obj hS)
       (Spec.map τ.appTop ≫ toS))
@@ -622,10 +623,10 @@ theorem hasThickeningDescent_of_isLimitPreserving
   have hc : IsLimit (VV.mapCone c) := by
     convert isLimitOfPreserves Scheme.Spec (fgSubalgebraAboveRingCoconeIsColimit Λ R A₀).op
       using 1 <;> rfl
-  have haff : ∀ A, IsAffineOver B S hS (D.obj A) := fun A =>
+  have haff : ∀ A, AlgebraicGeometry.IsAffineOver B S hS (D.obj A) := fun A =>
     (inferInstance : IsAffine (Spec (CommRingCat.of A.unop.val)))
-  have hcaff : IsAffineOver B S hS c.pt := (inferInstance : IsAffine (Spec R))
-  let D' : Jᵒᵖ ⥤ BigAffineFppf B S hS := (IsAffineOver B S hS).lift D haff
+  have hcaff : AlgebraicGeometry.IsAffineOver B S hS c.pt := (inferInstance : IsAffine (Spec R))
+  let D' : Jᵒᵖ ⥤ AlgebraicGeometry.BigAffineFppf B S hS := (AlgebraicGeometry.IsAffineOver B S hS).lift D haff
   let c' : Cone D' :=
     { pt := ⟨c.pt, hcaff⟩
       π :=
@@ -634,11 +635,11 @@ theorem hasThickeningDescent_of_isLimitPreserving
             apply ObjectProperty.hom_ext
             change 𝟙 _ ≫ c.π.app A' = c.π.app A ≫ D.map h
             rw [Category.id_comp, c.w h] } }
-  have hc' : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c') := hc
-  have : (colimitComparison 𝒳.val.p (D' ⋙ BigAffineFppf.inclusion B S hS)
-      ((BigAffineFppf.inclusion B S hS).mapCone c')).EssSurj := (h3 Jᵒᵖ D' c' hc').essSurj
-  have hdesc : DescentObj 𝒳.val.p (D' ⋙ BigAffineFppf.inclusion B S hS)
-      ((BigAffineFppf.inclusion B S hS).mapCone c') :=
+  have hc' : IsLimit ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).mapCone c') := hc
+  have : (colimitComparison 𝒳.val.p (D' ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c')).EssSurj := (h3 Jᵒᵖ D' c' hc').essSurj
+  have hdesc : DescentObj 𝒳.val.p (D' ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c') :=
     descentObj_of_essSurj 𝒳.val.p _ _
   -- the object over `Spec R`
   have hTT₁ : (VV.obj T).isoSpec.inv ≫ fT = Spec.map τ.appTop ≫ toS := by
@@ -664,7 +665,7 @@ theorem hasThickeningDescent_of_isLimitPreserving
     simp
   have h₂ : 𝒳.val.p.map δ = eqToHom hξ₁ ≫ c.π.app k ≫ eqToHom hξ'.symm := by
     have := hδ
-    exact IsHomLift.fac' 𝒳.val.p (((BigAffineFppf.inclusion B S hS).mapCone c').π.app k) δ
+    exact IsHomLift.fac' 𝒳.val.p (((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c').π.app k) δ
   have hea : 𝒳.val.p.map e = inv isoT ≫ c.π.app k ≫ eqToHom hξ'.symm := by
     change 𝒳.val.p.map (inv φ ≫ δ) = _
     rw [Functor.map_comp, Functor.map_inv]
@@ -709,7 +710,7 @@ theorem hasThickeningDescent_of_isLimitPreserving
 big fppf site of a locally Noetherian scheme, whose diagonal is representable by algebraic spaces
 and locally of finite type and which satisfies (RS), has local retractions at versal points. -/
 theorem hasLocalRetractions_of_hasRepresentableDiagonal [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (hΔ : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (hΔlft :
       letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
@@ -718,7 +719,7 @@ theorem hasLocalRetractions_of_hasRepresentableDiagonal [IsLocallyNoetherian S]
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -732,3 +733,4 @@ theorem hasLocalRetractions_of_hasRepresentableDiagonal [IsLocallyNoetherian S]
 end Deformation.Artin
 
 end
+end Stacks

@@ -30,6 +30,7 @@ an endomorphism of `P(V)`; this makes `P(V)` a `k`-module, and `P` a `k`-linear 
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 universe w u
@@ -105,3 +106,4 @@ instance scalarLinearFunctor_linear : (scalarLinearFunctor P).Linear k where
 end Deformation.Artin
 
 end
+end Stacks

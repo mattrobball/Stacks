@@ -64,6 +64,7 @@ from global sections because all four schemes of a one-step dévissage are affin
 * [Stacks Project, Tag 05H9](https://stacks.math.columbia.edu/tag/05H9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -71,15 +72,16 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A one-step dévissage of `F/X/S` over `s`. -/
 @[stacks 05H4]
-structure OneStepDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
+structure OneStepDevissage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
   /-- The closed subscheme supporting the module. -/
-  Z : Scheme.{u}
+  Z : AlgebraicGeometry.Scheme.{u}
   /-- The smooth scheme finite under `Z`. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The closed immersion. -/
   i : Z ⟶ X
   /-- The finite morphism. -/
@@ -92,34 +94,34 @@ structure OneStepDevissage {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s :
   finite_type_G : G.IsFiniteType
   /-- All three displayed maps are over `S`. -/
   over_base : i ≫ f = π ≫ g
-  affine_X : IsAffine X
-  affine_S : IsAffine S
-  affine_Z : IsAffine Z
-  affine_Y : IsAffine Y
-  closed_immersion : IsClosedImmersion i
+  affine_X : AlgebraicGeometry.IsAffine X
+  affine_S : AlgebraicGeometry.IsAffine S
+  affine_Z : AlgebraicGeometry.IsAffine Z
+  affine_Y : AlgebraicGeometry.IsAffine Y
+  closed_immersion : AlgebraicGeometry.IsClosedImmersion i
   finite_presentation : AlgebraicGeometry.FinitePresentation i
-  module_iso : F ≅ (Scheme.Modules.pushforward i).obj G
-  finite : IsFinite π
-  smooth : Smooth g
-  geometrically_irreducible : GeometricallyIrreducible g
+  module_iso : F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj G
+  finite : AlgebraicGeometry.IsFinite π
+  smooth : AlgebraicGeometry.Smooth g
+  geometrically_irreducible : AlgebraicGeometry.GeometricallyIrreducible g
   fiber_dimension : ∀ t : S, topologicalKrullDim (g.fiber t) =
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F))
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F))
 
 /-- A one-step dévissage of `F/X/S` at `x`. -/
 @[stacks 05H5]
-structure OneStepDevissageAt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
+structure OneStepDevissageAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] where
   /-- The one-step dévissage over the image of `x`. -/
   toOneStepDevissage : OneStepDevissage f F (f x)
   /-- The point `x` belongs to the support of the fibre module. -/
   mem_fiber_support : f.asFiber x ∈
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)
   /-- The local dimension of the support at `x` is its dimension. -/
   dimension :
     topologicalKrullDimAt
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
         ⟨f.asFiber x, mem_fiber_support⟩ =
-      topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
   /-- The chosen point of the closed subscheme. -/
   z : toOneStepDevissage.Z
   /-- The image of `z` on the smooth scheme. -/
@@ -142,8 +144,8 @@ namespace OneStepDevissageAt
 
 /-- A standard shrinking of a one-step dévissage at `x`. -/
 @[stacks 05H9]
-structure StandardShrinking {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (x : X) [LocallyOfFiniteType f]
+structure StandardShrinking {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (F : X.Modules) (x : X) [AlgebraicGeometry.LocallyOfFiniteType f]
     [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x) where
   S' : S.Opens
@@ -168,7 +170,7 @@ structure StandardShrinking {X S : Scheme.{u}} (f : X ⟶ S)
   smooth_over_base : Y' ≤ D.toOneStepDevissage.g ⁻¹ᵁ S'
   restricted_morphism : X'.toScheme ⟶ S'.toScheme
   restricted_morphism_eq : restricted_morphism = f.resLE S' X' source_over_base
-  locally_finite_type : LocallyOfFiniteType restricted_morphism
+  locally_finite_type : AlgebraicGeometry.LocallyOfFiniteType restricted_morphism
   quasi_coherent : (F.restrict X'.ι).IsQuasicoherent
   finite_type : (F.restrict X'.ι).IsFiniteType
   restricted_devissage :
@@ -192,3 +194,4 @@ end OneStepDevissageAt
 end AlgebraicGeometry
 
 end
+end Stacks

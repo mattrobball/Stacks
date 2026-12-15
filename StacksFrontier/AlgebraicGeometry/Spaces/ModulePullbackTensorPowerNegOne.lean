@@ -27,16 +27,18 @@ invertible modules are isomorphic exactly when their classes agree.
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.TensorPower (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The inverse image of `L^{⊗ -1}` is the inverse of the inverse image of `L`.** For a
 morphism `q : W ⟶ V` of algebraic spaces and an invertible `𝒪_V`-module `L`,
@@ -111,3 +113,4 @@ theorem nontrivial_sections_of_ne_zero {Z : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

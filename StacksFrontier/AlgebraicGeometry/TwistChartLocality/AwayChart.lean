@@ -129,7 +129,7 @@ public theorem isIso_of_isIso_pullback_awayι (ψ : 𝒜 →+*ᵍ ℬ)
   refine Scheme.Modules.isIso_of_isIso_pullback_ι
     (fun g : {g : A // g ∈ 𝒜 1} => (AlgebraicGeometry.Proj.awayι ℬ (ψ g.val)
       (ψ.map_mem g.property) Nat.one_pos).opensRange) ?_ φ ?_
-  · refine eq_top_iff.mpr fun y _ => ?_
+  · refine _root_.eq_top_iff.mpr fun y _ => ?_
     obtain ⟨f, hf, hfy⟩ := exists_mem_degreeOne_notMem 𝒜 ℬ ψ hone y
     refine TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨f, hf⟩, ?_⟩
     rw [AlgebraicGeometry.Proj.opensRange_awayι]

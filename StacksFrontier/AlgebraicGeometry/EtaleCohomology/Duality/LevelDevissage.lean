@@ -58,7 +58,7 @@ abbrev torsionCounit (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) :
 omit [Fact p.Prime] in
 /-- `R(F[p]) ⟶ F` exhibits `R(F[p])` as the `p`-torsion of `F`. -/
 theorem isTorsionKernel_torsionCounit (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) :
-    IsTorsionKernel p (torsionCounit X F) :=
+    CategoryTheory.Abelian.IsTorsionKernel p (torsionCounit X F) :=
   isTorsionKernel_etaleModuleTorsionι (X := X) (N := p)
     (hN := dvd_pow_self_of_neZero (p := p) (m := m)) F
 
@@ -105,57 +105,57 @@ sheaf of `ℤ/pᵐ`-modules, `t` a trace on `Ext^n_{ℤ/pᵐ}(ℤ/pᵐ, D)` and 
 `Ext^{n+1}_{ℤ/p}(ℤ/p, F[p])` and `Ext^{n+1}_{ℤ/pᵐ}(F, D)` vanish. Then duality holds at every
 member of `P`. -/
 theorem isDualityPerfect_of_coextend {D : EtaleModules.{u, 0} (ZMod (p ^ m)) X}
-    (hD : PowExact p m D) {n : ℕ} (t : Ext (unitSheaf (X := X) (p ^ m)) D n →+ ZMod (p ^ m))
+    (hD : CategoryTheory.Abelian.PowExact p m D) {n : ℕ} (t : Abelian.Ext (unitSheaf (X := X) (p ^ m)) D n →+ ZMod (p ^ m))
     (P : ObjectProperty (EtaleModules.{u, 0} (ZMod (p ^ m)) X))
     (hP : ∀ F, P F → P (cokernel (torsionCounit X F)))
-    (h₁ : ∀ F, P F → Ext.IsDualityPerfect (unitSheaf (X := X) p)
+    (h₁ : ∀ F, P F → CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) p)
       ((coextend X (dvd_pow_self_of_neZero (p := p) (m := m))).obj D) n
       (levelTrace X (dvd_pow_self_of_neZero (p := p) (m := m)) t)
       ((coextend X (dvd_pow_self_of_neZero (p := p) (m := m))).obj F))
-    (hv₁ : ∀ F, P F → Subsingleton (Ext (unitSheaf (X := X) p)
+    (hv₁ : ∀ F, P F → Subsingleton (Abelian.Ext (unitSheaf (X := X) p)
       ((coextend X (dvd_pow_self_of_neZero (p := p) (m := m))).obj F) (n + 1)))
-    (hv₂ : ∀ F, P F → Subsingleton (Ext F D (n + 1)))
+    (hv₂ : ∀ F, P F → Subsingleton (Abelian.Ext F D (n + 1)))
     (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : P F) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t F := by
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t F := by
   have : NeZero (p ^ m) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   have hdv := dvd_pow_self_of_neZero (p := p) (m := m)
-  have htors : ∀ F, P F → Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t
+  have htors : ∀ F, P F → CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t
       ((restrict X hdv).obj ((coextend X hdv).obj F)) := fun F hF =>
     (isDualityPerfect_restrict_iff X hdv (Nat.one_le_iff_ne_zero.2 (NeZero.ne m)) (pow_one p).symm
       hD t _).2 (h₁ F hF)
   refine induction_of_cokernel_torsionCounit X P
-    (Q := Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t) hP
-    (fun F hF hk => Ext.isDualityPerfect_of_retract (0 : F ⟶ _) 0 (by rw [hk, comp_zero])
+    (Q := CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) (p ^ m)) D n t) hP
+    (fun F hF hk => CategoryTheory.Abelian.Ext.isDualityPerfect_of_retract (0 : F ⟶ _) 0 (by rw [hk, comp_zero])
       (htors F hF)) (fun F hF ih => ?_) F hF
-  have hv : Subsingleton (Ext (unitSheaf (X := X) (p ^ m))
+  have hv : Subsingleton (Abelian.Ext (unitSheaf (X := X) (p ^ m))
       ((restrict X hdv).obj ((coextend X hdv).obj F)) (n + 1)) :=
     have := hv₁ F hF
     (extMap_bijective X hdv ((coextend X hdv).obj F) (n + 1)).surjective.subsingleton
-  exact Ext.isDualityPerfect_X₂ (shortExact_torsionCounit X F) (htors F hF) ih hv
-    (hv₂ _ (hP F hF)) (fun M j H φ => Ext.exists_extend_zmodPow H φ)
+  exact CategoryTheory.Abelian.Ext.isDualityPerfect_X₂ (shortExact_torsionCounit X F) (htors F hF) ih hv
+    (hv₂ _ (hP F hF)) (fun M j H φ => CategoryTheory.Abelian.Ext.exists_extend_zmodPow H φ)
 
 /-- **Vanishing of `Ext^q(F, D)` with coefficients `ℤ/pᵐ` from the vanishing with coefficients
 `ℤ/p`**, along the same dévissage: if `Ext^q_{ℤ/p}(F[p], D[p]) = 0` for `q > n` and every `F` in a
 class `P` stable under `F ↦ F / F[p]`, then `Ext^q_{ℤ/pᵐ}(F, D) = 0` for `q > n` and `F` in `P`. -/
 theorem subsingleton_ext_of_coextend {D : EtaleModules.{u, 0} (ZMod (p ^ m)) X}
-    (hD : PowExact p m D) {n : ℕ} (P : ObjectProperty (EtaleModules.{u, 0} (ZMod (p ^ m)) X))
+    (hD : CategoryTheory.Abelian.PowExact p m D) {n : ℕ} (P : ObjectProperty (EtaleModules.{u, 0} (ZMod (p ^ m)) X))
     (hP : ∀ F, P F → P (cokernel (torsionCounit X F)))
-    (hv : ∀ F, P F → ∀ q, n < q → Subsingleton (Ext
+    (hv : ∀ F, P F → ∀ q, n < q → Subsingleton (Abelian.Ext
       ((coextend X (dvd_pow_self_of_neZero (p := p) (m := m))).obj F)
       ((coextend X (dvd_pow_self_of_neZero (p := p) (m := m))).obj D) q))
     (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : P F) (q : ℕ) (hq : n < q) :
-    Subsingleton (Ext F D q) := by
+    Subsingleton (Abelian.Ext F D q) := by
   have hdv := dvd_pow_self_of_neZero (p := p) (m := m)
-  have htors : ∀ F, P F → Subsingleton (Ext ((restrict X hdv).obj ((coextend X hdv).obj F)) D q) :=
+  have htors : ∀ F, P F → Subsingleton (Abelian.Ext ((restrict X hdv).obj ((coextend X hdv).obj F)) D q) :=
     fun F hF =>
       have := hv F hF q hq
       (extMap_coextendScalars_bijective X hdv
         (Nat.one_le_iff_ne_zero.2 (NeZero.ne m)) (pow_one p).symm _ D hD q).2.subsingleton
-  refine induction_of_cokernel_torsionCounit X P (Q := fun F => Subsingleton (Ext F D q)) hP
+  refine induction_of_cokernel_torsionCounit X P (Q := fun F => Subsingleton (Abelian.Ext F D q)) hP
     (fun F _ hk => ⟨fun a b => by
       rw [← Ext.mk₀_id_comp a, ← Ext.mk₀_id_comp b, hk, Ext.mk₀_zero, Ext.zero_comp,
         Ext.zero_comp]⟩)
-    (fun F hF ih => Ext.subsingleton_ext_left_X₂_of_shortExact (shortExact_torsionCounit X F) D
+    (fun F hF ih => CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact (shortExact_torsionCounit X F) D
       (htors F hF) ih) F hF
 
 end Stacks.EtaleCohomology.LevelChange

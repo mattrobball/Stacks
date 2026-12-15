@@ -43,10 +43,11 @@ of the test objects is fixed as `s.site` in `…chartSchemeTheta_square_of_eq` a
 * [Stacks Project, Tag 01O9](https://stacks.math.columbia.edu/tag/01O9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -511,3 +512,4 @@ theorem chartSchemeTheta_square (d : ℤ)
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

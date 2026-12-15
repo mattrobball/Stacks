@@ -80,23 +80,25 @@ default-priority local attribute.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- Restriction of scalars to the base ring `A` along `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`, read at
 the `RingCat`-valued spelling of the section ring that the evaluation functor of the small
 Zariski site lands in.  This is the second factor of `AlgebraicGeometry.globalSectionsOver`. -/
 instance restrictScalarsAppTop_additive :
-    (ModuleCat.restrictScalars.{u} (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
+    (ModuleCat.restrictScalars.{u} (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
         ModuleCat.{u} ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) ⥤
           ModuleCat.{u} A).Additive where
   map_add := rfl
@@ -105,7 +107,7 @@ instance restrictScalarsAppTop_additive :
 of the section ring that the evaluation functor of the small Zariski site lands in. -/
 instance restrictScalarsAppTop_preservesFiniteLimits :
     PreservesFiniteLimits
-      (ModuleCat.restrictScalars.{u} (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
+      (ModuleCat.restrictScalars.{u} (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
         ModuleCat.{u} ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) ⥤ ModuleCat.{u} A) :=
   StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteLimits _
 
@@ -113,7 +115,7 @@ instance restrictScalarsAppTop_preservesFiniteLimits :
 spelling of the section ring that the evaluation functor of the small Zariski site lands in. -/
 instance restrictScalarsAppTop_preservesFiniteColimits :
     PreservesFiniteColimits
-      (ModuleCat.restrictScalars.{u} (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
+      (ModuleCat.restrictScalars.{u} (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
         ModuleCat.{u} ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) ⥤ ModuleCat.{u} A) :=
   StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteColimits _
 
@@ -133,7 +135,7 @@ def derivedGlobalSectionsOverEvaluationIso :
     Stacks.DerivedFunctor.totalRightDerived
         (SheafOfModules.evaluation.{u} X.ringCatSheaf (op (⊤ : X.Opens))) ⋙
         (ModuleCat.restrictScalars.{u}
-            (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
+            (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
           ModuleCat.{u} ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) ⥤
             ModuleCat.{u} A).mapDerivedCategory ≅
       derivedGlobalSectionsOver f :=
@@ -142,3 +144,4 @@ def derivedGlobalSectionsOverEvaluationIso :
 end AlgebraicGeometry
 
 end
+end Stacks

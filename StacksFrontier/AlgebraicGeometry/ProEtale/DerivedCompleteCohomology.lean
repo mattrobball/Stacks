@@ -48,9 +48,10 @@ isomorphism of functors: the representative is not functorial.
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -162,7 +163,7 @@ theorem isDerivedComplete_iff_homology
     [Small.{v} X.C] [HasSheafify X.J (Type v)]
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (hJ : X.J.HasEnoughWeaklyContractibleObjects)
+    (hJ : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (K : DerivedCategory
       (SheafOfModules.{max u v} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
     AlgebraicGeometry.RingedSite.IsDerivedComplete X I K ↔
@@ -173,9 +174,10 @@ theorem isDerivedComplete_iff_homology
             (SheafOfModules.{max u v} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) p).obj K)) :=
   isDerivedComplete_iff_homology_of_slicedObjectsSituation X I
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hJ⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hJ⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) K
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

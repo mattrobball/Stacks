@@ -58,7 +58,7 @@ comparison `AlgebraicGeometry.SheafOfModules.stalkFunctorCompForget₂` is `Iso.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

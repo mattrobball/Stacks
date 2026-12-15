@@ -58,13 +58,15 @@ when the declaration abstracts its universe parameters.
 * [Stacks Project, Tag 0730](https://stacks.math.columbia.edu/tag/0730)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
 
 universe v u v' u' w
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0730.** The direct image of a sheaf of modules along a *flat* morphism of ringed
 topoi is injective whenever the sheaf is. -/
@@ -95,3 +97,4 @@ theorem pushforwardModules_injective {X : RingedSite.{u, v, w}} {Y : RingedSite.
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

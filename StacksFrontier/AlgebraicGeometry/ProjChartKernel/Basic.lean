@@ -86,14 +86,16 @@ attribute is attached: the tag asserts the equality.
 * [Stacks Project, Tag 01MS](https://stacks.math.columbia.edu/tag/01MS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjTrivialization
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -109,7 +111,7 @@ the `abbrev` is the declared type. `twistingSheaf 𝒮 m` is a `SheafOfModules` 
 `sheafCompose … (structureSheaf 𝒮)`, which is definitionally `(Proj 𝒮).ringCatSheaf` but is not
 accepted by the `Γ(L, U)` notation and makes `AlgebraicGeometry.zeroScheme`'s trivialization
 argument prohibitively expensive to unify. -/
-abbrev twistingSheafModule (m : ℤ) : (Proj 𝒮).Modules := twistingSheaf 𝒮 m
+abbrev twistingSheafModule (m : ℤ) : (AlgebraicGeometry.Proj 𝒮).Modules := twistingSheaf 𝒮 m
 
 /-- The degree of `f ^ n` for `f` of degree `d`, as an integer: `n • d` and `n * d` agree. -/
 theorem natCast_nsmul_eq_mul (n d : ℕ) : ((n • d : ℕ) : ℤ) = (n : ℤ) * (d : ℤ) := by
@@ -124,7 +126,7 @@ This is `Stacks.AlgebraicGeometry.ProjTrivialization.trivializingEquiv` with the
 from `(n : ℤ) * d` to `((n • d : ℕ) : ℤ)` and the direction reversed. -/
 def twistTrivialization (hf : f ∈ 𝒮 d) (n : ℕ) :
     Γ(twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ), Proj.basicOpen 𝒮 f)
-      ≃ₗ[Γ(Proj 𝒮, Proj.basicOpen 𝒮 f)] Γ(Proj 𝒮, Proj.basicOpen 𝒮 f) :=
+      ≃ₗ[Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f)] Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f) :=
   ((natCast_nsmul_eq_mul n d) ▸
     trivializingEquiv 𝒮 hf (n : ℤ) (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f))).symm
 
@@ -136,7 +138,7 @@ by `subst` and the statement is about
 `Stacks.AlgebraicGeometry.ProjTrivialization.trivializingHom`, whose pointwise formula is
 definitional. -/
 theorem twistTrivialization_apply (hf : f ∈ 𝒮 d) (n : ℕ) {m : ℤ} (hm : (n : ℤ) * (d : ℤ) = m)
-    (a : Γ(Proj 𝒮, Proj.basicOpen 𝒮 f)) (x : ProjectiveSpectrum.basicOpen 𝒮 f) :
+    (a : Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f)) (x : ProjectiveSpectrum.basicOpen 𝒮 f) :
     ((hm ▸ trivializingEquiv 𝒮 hf (n : ℤ) (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f))) a
         : moduleSections 𝒮 (twistGrading (S := S) 𝒮 m) (ProjectiveSpectrum.basicOpen 𝒮 f)).val x
       = HomogeneousLocalization.val (a.val x) * trivializingFun 𝒮 (n : ℤ) le_rfl x := by
@@ -145,8 +147,8 @@ theorem twistTrivialization_apply (hf : f ∈ 𝒮 d) (n : ℕ) {m : ℤ} (hm : 
 
 /-- The chart function `b / f ^ n` attached to a homogeneous element `b` of degree `n * d`: a
 section of the structure sheaf over the standard open `D₊(f)`. -/
-def chartFraction (hf : f ∈ 𝒮 d) (n : ℕ) (b : 𝒮 (n • d)) : Γ(Proj 𝒮, Proj.basicOpen 𝒮 f) :=
-  (Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.Away.mk 𝒮 hf n (b : S) b.property)
+def chartFraction (hf : f ∈ 𝒮 d) (n : ℕ) (b : 𝒮 (n • d)) : Γ(AlgebraicGeometry.Proj 𝒮, Proj.basicOpen 𝒮 f) :=
+  (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.Away.mk 𝒮 hf n (b : S) b.property)
 
 /-- The value of the chart function `b / f ^ n` in the local ring at a point of `D₊(f)`. -/
 theorem val_chartFraction_apply (hf : f ∈ 𝒮 d) (n : ℕ) (b : 𝒮 (n • d))
@@ -201,13 +203,13 @@ This is Tag 02OR's local principality, with the explicit trivialization of Tag 0
 generator. -/
 theorem zeroScheme_degreeSection_ideal_basicOpen (hf : f ∈ 𝒮 d) (hd : 0 < d) (n : ℕ)
     (b : 𝒮 (n • d))
-    [SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj (Proj 𝒮).ringCatSheaf.property
+    [SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property
       (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))] :
-    (zeroScheme (Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
+    (zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
           (degreeSection 𝒮 (n • d) b)).ideal
         ⟨Proj.basicOpen 𝒮 f, Proj.isAffineOpen_basicOpen 𝒮 f hf hd⟩
       = Ideal.span {chartFraction 𝒮 hf n b} :=
-  zeroScheme_ideal_of_trivialization (Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
+  zeroScheme_ideal_of_trivialization (AlgebraicGeometry.Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
     (degreeSection 𝒮 (n • d) b) ⟨Proj.basicOpen 𝒮 f, Proj.isAffineOpen_basicOpen 𝒮 f hf hd⟩
     (twistTrivialization 𝒮 hf n) (chartFraction 𝒮 hf n b)
     (twistTrivialization_restrict_degreeSection 𝒮 hf n b)
@@ -221,8 +223,8 @@ standard open `D₊(f)`.
 This is one inclusion of Tag 0801's chart comparison; see the module docstring for what the
 reverse inclusion still needs. -/
 theorem chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
-    [SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj (Proj 𝒮).ringCatSheaf.property
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
+    [SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property
       (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))]
     (hb : (b : S) ∈ idealOfClosedSubscheme 𝒮 i) :
     chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom := by
@@ -232,7 +234,7 @@ theorem chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme (hf : f ∈ 𝒮
       (degreeSection 𝒮 (n • d) b) = 0 := by
     have h := (mem_idealOfClosedSubscheme_iff 𝒮 i (b : S)).mp hb (n • d)
     rwa [hdec] at h
-  have hle : zeroScheme (Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
+  have hle : zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheafModule 𝒮 ((n • d : ℕ) : ℤ))
       (degreeSection 𝒮 (n • d) b) ≤ i.ker :=
     (pullbackGlobalSections_degreeSection_eq_zero_iff_zeroScheme_le_ker 𝒮 i b).mp hzero
   have hideal := Scheme.IdealSheafData.le_ofIdeals_iff.mp hle
@@ -253,7 +255,7 @@ element of the kernel of `i` over the standard chart `D₊(X k)`.
 The two invertibility hypotheses of the general statement are instances here, a polynomial ring
 being generated in degree one. -/
 theorem projectiveSpace_chartFraction_mem_ker_app {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
     (k : Fin e) (n : ℕ)
     (b : MvPolynomial.homogeneousSubmodule (Fin e) R (n • 1))
     (hb : (b : MvPolynomial (Fin e) R) ∈
@@ -270,3 +272,4 @@ end ProjectiveSpace
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

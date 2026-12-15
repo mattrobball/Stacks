@@ -15,6 +15,7 @@ This is part of the split of `StacksFrontier.RingTheory.Tor.Balancing`.
 
 @[expose] public section
 
+namespace Stacks
 open LinearMap Submodule
 
 universe u
@@ -894,3 +895,4 @@ noncomputable def Tor_iso_Tor'.app (i : ℕ) (M : ModuleCat.{u} R) :
       Tor_iso_Tor'.torShift R j M
         ≪≫ Tor_iso_Tor'.app (j + 1) (Tor_iso_Tor'.syzygy R M)
         ≪≫ (Tor_iso_Tor'.tor'Shift R j M).symm
+end Stacks

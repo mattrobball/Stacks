@@ -41,21 +41,21 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 /-- Sheafification of sheaves of `Λ`-modules on the small étale site of Stacks 021B, pinned at
 the universe of `Stacks.EtaleCohomology.lisseSheaf` (the universe-polymorphic instance otherwise
 leaves a universe constraint unsolved). -/
-local instance hasSheafify_smallEtale_moduleCat_scalarSplitting (B : BigEtaleSite.{u})
+local instance hasSheafify_smallEtale_moduleCat_scalarSplitting (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) (Λ : Type) [CommRing Λ] :
-    HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) :=
+    HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) :=
   Stacks.ConstantSheaf.hasSheafify_moduleCat.{u + 1, u, 0, u + 1} _ Λ
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- **The lisse sheaf functor is additive**: it is the inverse of an equivalence followed by the
 inclusion of a full subcategory and an equivalence. -/
 theorem additive_lisseEtaleSheaf (Λ : Type) [CommRing Λ] [Finite Λ] :
     (lisseEtaleSheaf B X x Λ).Additive := by
-  have : (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).inverse.Additive :=
-    Equivalence.additive_functor' (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).symm
+  have : (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).inverse.Additive :=
+    Equivalence.additive_functor' (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).symm
   have := Equivalence.additive_functor'
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
   dsimp only [lisseEtaleSheaf, lisseSheaf]
   infer_instance
 
@@ -63,10 +63,10 @@ variable {Λ Λ'' : Type} [CommRing Λ] [CommRing Λ''] [Finite Λ] [Finite Λ''
   {e : ℕ} (β : Fin e → Λ'') (π : Fin e → Λ'' →+ Λ)
   (h₁ : ∀ i (c : Λ) (x : Λ''), π i (ρ c * x) = c * π i x)
   (h₂ : ∀ i j, π j (β i) = if i = j then 1 else 0) (h₃ : ∀ x : Λ'', ∑ i, ρ (π i x) * β i = x)
-  {m : ℕ} {σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ}
-  (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup X.obj x)))
+  {m : ℕ} {σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) Λ}
+  (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
   (hσ'' : IsOpen (((Matrix.GeneralLinearGroup.map ρ).comp σ).ker :
-    Set (EtaleFundamentalGroup X.obj x)))
+    Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
 
 include h₂ h₃ in
 /-- **The scalar splitting of the lisse sheaf of `ρ ∘ σ` over that of `σ`**, with matrices

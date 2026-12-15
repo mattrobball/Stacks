@@ -74,15 +74,17 @@ as a local instance.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u))
 
 /-! ### Field-valued points -/
@@ -97,9 +99,9 @@ structure FieldValuedPointULift where
   /-- Its field structure. -/
   [field : Field carrier]
   /-- The field spectrum lies in the chosen site. -/
-  contained : B.Contains (Spec (.of carrier))
+  contained : B.Contains (AlgebraicGeometry.Spec (.of carrier))
   /-- The structure map to the base. -/
-  toBase : Spec (.of carrier) ⟶ S
+  toBase : AlgebraicGeometry.Spec (.of carrier) ⟶ S
   /-- The corresponding section of the presheaf. -/
   value : F.obj (Opposite.op (Over.mk
     (⟨toBase⟩ : B.obj contained ⟶ B.obj hS)))
@@ -207,7 +209,7 @@ theorem FieldValuedPointULift.hasCommonExtension_trans
 
 /-- Common extension of field-valued points is an equivalence relation. -/
 theorem FieldValuedPointULift.hasCommonExtension_equivalence :
-    Equivalence (FieldValuedPointULift.HasCommonExtension.{w} B S hS F) :=
+    _root_.Equivalence (FieldValuedPointULift.HasCommonExtension.{w} B S hS F) :=
   ⟨FieldValuedPointULift.hasCommonExtension_refl B S hS F,
     FieldValuedPointULift.hasCommonExtension_symm B S hS F,
     FieldValuedPointULift.hasCommonExtension_trans B S hS F⟩
@@ -365,3 +367,4 @@ theorem continuous_pointsMapULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (ma
 end AlgebraicGeometry.Space
 
 end
+end Stacks

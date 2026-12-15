@@ -21,13 +21,15 @@ unique morphism: its component at an object is the one obtained by unwrapping an
   component of the preimage of a morphism, on an element.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ w z t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section ULift
 
@@ -40,20 +42,20 @@ noncomputable def uliftPreimage
     (φ : uliftObj.{_, _, _, _, t} M ⟶ uliftObj.{_, _, _, _, t} N) : M ⟶ N where
   app U := ModuleCat.ofHom
     (R := R.obj U) (X := M.obj U) (Y := N.obj U)
-    { toFun := fun m ↦ (Hom.app φ U (ULift.up m)).down
-      map_add' := fun x y ↦ congrArg ULift.down ((Hom.app φ U).hom.map_add
+    { toFun := fun m ↦ (PresheafOfModules.Hom.app φ U (ULift.up m)).down
+      map_add' := fun x y ↦ congrArg ULift.down ((PresheafOfModules.Hom.app φ U).hom.map_add
         (ULift.up x) (ULift.up y))
-      map_smul' := fun r m ↦ congrArg ULift.down ((Hom.app φ U).hom.map_smul r (ULift.up m)) }
+      map_smul' := fun r m ↦ congrArg ULift.down ((PresheafOfModules.Hom.app φ U).hom.map_smul r (ULift.up m)) }
   naturality {U V} f := by
     ext m
-    exact congrArg ULift.down (naturality_apply φ f (ULift.up m))
+    exact congrArg ULift.down (PresheafOfModules.naturality_apply φ f (ULift.up m))
 
 /-- The component of `uliftPreimage φ` at `U` sends `m` to the unwrapping of the component of `φ`
 at `U` applied to `ULift.up m`. -/
 @[simp]
 lemma uliftPreimage_app_apply (φ : uliftObj.{_, _, _, _, t} M ⟶ uliftObj.{_, _, _, _, t} N)
     (U : Cᵒᵖ) (m : M.obj U) :
-    Hom.app (uliftPreimage.{_, _, _, _, t} φ) U m = (Hom.app φ U (ULift.up m)).down :=
+    PresheafOfModules.Hom.app (uliftPreimage.{_, _, _, _, t} φ) U m = (PresheafOfModules.Hom.app φ U (ULift.up m)).down :=
   rfl
 
 variable (R) in
@@ -77,6 +79,7 @@ end ULift
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section ULift
 
@@ -119,3 +122,4 @@ end ULift
 end SheafOfModules
 
 end
+end Stacks

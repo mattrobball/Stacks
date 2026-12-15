@@ -63,30 +63,32 @@ which proves every clause of the tag with no carried hypothesis.
 * [Stacks Project, Tag 0BG0](https://stacks.math.columbia.edu/tag/0BG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over the spectrum of a normal local Nagata ring, a finite sequence of normalized blowups at
 closed points is a chain of normalized blowups at points lying over the closed point. -/
 theorem normalizedPointBlowupChain_closedPoint_of_normalizedBlowUpSeq (A : Type u) [CommRing A]
-    [IsLocalRing A] [IsNormalDomain A] (hNagata : IsNagataRing A) {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of A)} (hseq : NormalizedBlowUpSeq (Spec (.of A)) X f) :
-    Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    [IsLocalRing A] [IsNormalDomain A] (hNagata : IsNagataRing A) {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of A)} (hseq : NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) X f) :
+    Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
       {IsLocalRing.closedPoint A} X f := by
   have : IsNoetherianRing A := hNagata.isNoetherianRing
-  have : IsNormal (Spec (.of A)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hNagataSpec : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
+  have hNagataSpec : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
   induction hseq with
   | refl => exact Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain.refl
   | @blowUp W h prev hW w hw ih =>
     obtain ⟨-, -, -, hproper⟩ := prev.properties hNagataSpec
-    have hclosed : IsClosed ({h.base w} : Set (Spec (.of A))) := by
+    have hclosed : IsClosed ({h.base w} : Set (AlgebraicGeometry.Spec (.of A))) := by
       have := h.isClosedMap _ hw
       rwa [Set.image_singleton] at this
     exact ih.step hW w hw (PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
@@ -102,9 +104,9 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hReduction : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X),
       letI := hX
-      NormalizedBlowUpSeq (Spec (.of A)) X f ∧ IsModification f ∧ IsProjectiveMorphism f ∧
+      NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) X f ∧ IsModification f ∧ IsProjectiveMorphism f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           DefinesRationalSingularity (X.presheaf.stalk x) := by
   classical
@@ -112,9 +114,9 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
   have h0AXF : LerayFirstCohomologyExact A :=
     lerayFirstCohomologyExact_of_ringKrullDim_eq_two A hdim
   have h02NS : BlowUpIsQuasiProjective.{u} := blowUpIsQuasiProjective
-  have hSpecNormal : IsNormal (Spec (.of A)) :=
+  have hSpecNormal : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hNagataSpec : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
+  have hNagataSpec : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
   obtain ⟨X₀, hX₀, f₀, hf₀, hmax⟩ := exists_maximal_length_normal_modification A hReduction
   obtain ⟨W, g, dom, hseq, hWnormal, hgmod, hcomm⟩ :=
     exists_normalizedBlowUpSeq_isModification_dominating A hNagata hdim f₀ hf₀
@@ -124,7 +126,7 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
       Module.length A (firstCohomologyAsBaseModule W g) :=
     (Module.length_le_of_injective φ₀ hφ₀).trans_eq
       (congrArg (fun k => Module.length A (firstCohomologyAsBaseModule W k)) hcomm)
-  have hWmax : ∀ (Y : Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ Spec (.of A)), IsModification p →
+  have hWmax : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsModification p →
       Module.length A (firstCohomologyAsBaseModule Y p) ≤
         Module.length A (firstCohomologyAsBaseModule W g) :=
     fun Y hY p hp => (hmax Y hY p hp).trans htransfer
@@ -134,10 +136,10 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
   obtain ⟨-, hNoethLocW, -, hProperW⟩ := hseq.properties hNagataSpec
   have := hNoethLocW
   have := hProperW
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
-  have hNoethW : IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have hNoethW : AlgebraicGeometry.IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
   refine ⟨W, g, hWnormal, hseq, hgmod, ?_, ?_⟩
-  · obtain ⟨M, hMinv, hMample⟩ := Stacks.HProjective.exists_isAmple_of_isAffine (Spec (.of A))
+  · obtain ⟨M, hMinv, hMample⟩ := Stacks.HProjective.exists_isAmple_of_isAffine (AlgebraicGeometry.Spec (.of A))
     have := hMinv
     exact hseq.isProjectiveMorphism h02NS hNagataSpec M hMample
   intro x hx Y hY p hp
@@ -145,8 +147,8 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
   have hemb := (GlueingNearPoint.puncturedOpen hx).isOpen.isOpenEmbedding_subtypeVal
   have : NoetherianSpace (GlueingNearPoint.puncturedOpen hx).toScheme :=
     hemb.isEmbedding.noetherianSpace
-  have hqc : QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
-    quasiCompact_of_noetherianSpace_source _
+  have hqc : AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
+    AlgebraicGeometry.quasiCompact_of_noetherianSpace_source _
   have hfp : FinitePresentation p := by
     have := hp.isProper
     have : IsDomain ↥(W.presheaf.stalk x) := hWnormal.stalk_isDomain x
@@ -180,7 +182,7 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
       modification' := hX'mod
       normal := hWnormal }
   obtain ⟨G⟩ := T.nonempty_generatingSections_rightDerived_one_pushforward
-  have hzero : IsZero (((Scheme.Modules.pushforward g').rightDerived 1).obj
+  have hzero : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward g').rightDerived 1).obj
       (SheafOfModules.unit X'.ringCatSheaf)) :=
     @isZero_of_generatingSections_of_subsingleton_sections _ _ G (hφzero hsurj)
   exact flatBaseChangeFirstCohomologyVanishing x g' p q hsq hg'proper hzero
@@ -197,8 +199,8 @@ theorem exists_normalizedPointBlowupChain_definesRationalSingularity_stalk_of_re
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hN : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hred : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)),
-      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)),
+      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
         {IsLocalRing.closedPoint A} X f ∧
       IsNormal X ∧ IsModification f ∧ IsProjectiveMorphism f ∧
       ∀ x : X, IsClosed ({x} : Set X) → ∃ _ : IsDomain (X.presheaf.stalk x),
@@ -215,8 +217,8 @@ theorem exists_normalizedPointBlowupChain_definesRationalSingularity_stalk
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hN : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hred : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)),
-      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)),
+      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
         {IsLocalRing.closedPoint A} X f ∧
       ∀ x : X, IsClosed ({x} : Set X) → ∃ _ : IsDomain (X.presheaf.stalk x),
         DefinesRationalSingularity (X.presheaf.stalk x) := by
@@ -227,3 +229,4 @@ theorem exists_normalizedPointBlowupChain_definesRationalSingularity_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

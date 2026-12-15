@@ -97,20 +97,22 @@ with `Γ`.
 * [Stacks Project, Tag 08AA](https://stacks.math.columbia.edu/tag/08AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 section
 
-variable [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
+variable [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
   [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-! ### Ranks -/
@@ -167,27 +169,27 @@ identifies `-deg(ℐ_D)` with `χ(D, 𝒪_D) = dim_k Γ(D, 𝒪_D)`, and the eva
 `𝒪_X(D) ⊗ ℐ_D ≅ 𝒪_X` with [Stacks, Tag 0AYX] identifies `deg(𝒪_X(D))` with `-deg(ℐ_D)`. -/
 theorem curveDegree_invertibleSheaf_eq_finrank_globalSections :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     @curveDegree k _ X f _ hdim (Stacks.Divisors.invertibleSheaf' D) 1
         (isFiniteLocallyFreeOfRank_one_invertibleSheaf D) =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) := by
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
-  have hXLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hfin : IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
-  have hZLN : IsLocallyNoetherian D.subscheme :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+  have hXLN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hfin : AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
+  have hZLN : AlgebraicGeometry.IsLocallyNoetherian D.subscheme :=
     isLocallyNoetherian_of_isClosedImmersion D.subschemeι
-  have hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-  have hOZ : SheafOfModules.IsCoherent (SheafOfModules.unit D.subscheme.ringCatSheaf) :=
+  have hOZ : Root.SheafOfModules.IsCoherent (SheafOfModules.unit D.subscheme.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent D.subscheme
-  have hpush : SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward D.subschemeι).obj
+  have hpush : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
         (SheafOfModules.unit D.subscheme.ringCatSheaf)) :=
     isCoherent_pushforward_of_isClosedImmersion D.subschemeι _
   have hiI : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (Stacks.Divisors.negativeTwist' D) := Stacks.Divisors.isTensorInvertible_negativeTwist D
-  have hcI : SheafOfModules.IsCoherent (Stacks.Divisors.negativeTwist' D) :=
+  have hcI : Root.SheafOfModules.IsCoherent (Stacks.Divisors.negativeTwist' D) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X _
   have h1I := isFiniteLocallyFreeOfRank_one_negativeTwist D
   have h1O := isFiniteLocallyFreeOfRank_one_invertibleSheaf D
@@ -201,12 +203,12 @@ theorem curveDegree_invertibleSheaf_eq_finrank_globalSections :
   have hadd : @eulerCharacteristic k _ X f _ (SheafOfModules.unit X.ringCatSheaf) hOX =
       @eulerCharacteristic k _ X f _ (Stacks.Divisors.negativeTwist' D) hcI +
         @eulerCharacteristic k _ X f _
-          ((Scheme.Modules.pushforward D.subschemeι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
             (SheafOfModules.unit D.subscheme.ringCatSheaf)) hpush :=
     @eulerCharacteristic_add_of_shortExact k _ X f _ _ hse hcI hOX hpush
   -- `χ(X, i_* 𝒪_D) = χ(D, 𝒪_D) = dim_k H⁰(D, 𝒪_D) = dim_k Γ(D, 𝒪_D)`
   have hchi : @eulerCharacteristic k _ X f _
-      ((Scheme.Modules.pushforward D.subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
         (SheafOfModules.unit D.subscheme.ringCatSheaf)) hpush =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) := by
     rw [eulerCharacteristic_pushforward_of_isClosedImmersion k D.subschemeι f
@@ -270,8 +272,8 @@ at `ℰ` and `𝒪_X(D)`, whose `deg(𝒪_X(D))` term is
 theorem isFinite_and_curveDegree_tensorSheaf_invertibleSheaf (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
-    IsFinite (D.subschemeι ≫ f) ∧
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f)
           (Module.finrank k Γ(D.subscheme, ⊤)) ∧
         @curveDegree k _ X f _ hdim
@@ -281,7 +283,7 @@ theorem isFinite_and_curveDegree_tensorSheaf_invertibleSheaf (E : X.Modules) (n 
             (isFiniteLocallyFreeOfRank_tensorSheaf_invertibleSheaf D E n) =
           (n : ℤ) * (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) + curveDegree k f hdim E n := by
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   refine ⟨isFinite_divisorSubscheme k f hdim D,
     isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D, ?_⟩
   have h1O := isFiniteLocallyFreeOfRank_one_invertibleSheaf D
@@ -310,3 +312,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

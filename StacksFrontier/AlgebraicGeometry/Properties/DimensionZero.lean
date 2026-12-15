@@ -46,13 +46,15 @@ of the source, in order.
 * [Stacks Project, Tag 0CKV](https://stacks.math.columbia.edu/tag/0CKV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty space of nonpositive Krull dimension has dimension exactly zero. -/
 private lemma topologicalKrullDim_eq_zero_of_nonempty_of_le {Y : Type u}
@@ -64,9 +66,9 @@ private lemma topologicalKrullDim_eq_zero_of_nonempty_of_le {Y : Type u}
 
 /-- A quasi-compact open subset of a zero-dimensional affine scheme is closed, and is itself an
 affine open. -/
-private lemma isClosed_and_isAffineOpen_of_isCompact_of_isAffine (X : Scheme.{u}) [IsAffine X]
+private lemma isClosed_and_isAffineOpen_of_isCompact_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hX : topologicalKrullDim X = 0) (W : X.Opens) (hW : IsCompact (W : Set X)) :
-    IsClosed (W : Set X) ∧ IsAffineOpen W := by
+    IsClosed (W : Set X) ∧ AlgebraicGeometry.IsAffineOpen W := by
   have hspecializes : ∀ x y : X, x ⤳ y → x = y := by
     have hmax : ∀ Z : IrreducibleCloseds X, IsMax Z :=
       Order.krullDim_nonpos_iff_forall_isMax.mp (by
@@ -91,26 +93,26 @@ private lemma isClosed_and_isAffineOpen_of_isCompact_of_isAffine (X : Scheme.{u}
     rw [← Set.preimage_image_eq (W : Set X) e.injective]
     exact himage_closed.preimage e.continuous
   refine ⟨hclosed, ?_⟩
-  let : IsAffineHom W.ι :=
-    isAffineHom_of_isInducing W.ι W.isOpenEmbedding.isInducing (by
-      simpa [Scheme.Opens.range_ι] using hclosed)
-  exact isAffine_of_isAffineHom W.ι
+  let : AlgebraicGeometry.IsAffineHom W.ι :=
+    AlgebraicGeometry.isAffineHom_of_isInducing W.ι W.isOpenEmbedding.isInducing (by
+      simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hclosed)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom W.ι
 
 /-- A quasi-compact open of a zero-dimensional scheme which is contained in an affine open `A` is
 itself an affine open, and it is closed as a subset of `A`. -/
-private lemma isAffineOpen_and_isClosed_of_isCompact_of_le {X : Scheme.{u}}
-    (hX : topologicalKrullDim X = 0) {A W : X.Opens} (hA : IsAffineOpen A)
+private lemma isAffineOpen_and_isClosed_of_isCompact_of_le {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : topologicalKrullDim X = 0) {A W : X.Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
     (hW : IsCompact (W : Set X)) (hWA : W ≤ A) :
-    IsAffineOpen W ∧ IsClosed ((A.ι ⁻¹ᵁ W : A.toScheme.Opens) : Set A.toScheme) := by
+    AlgebraicGeometry.IsAffineOpen W ∧ IsClosed ((A.ι ⁻¹ᵁ W : A.toScheme.Opens) : Set A.toScheme) := by
   classical
   cases isEmpty_or_nonempty A.toScheme with
   | inl _ =>
       have hbot : W = ⊥ :=
         le_bot_iff.mp fun x hx ↦ isEmptyElim (α := A.toScheme) ⟨x, hWA hx⟩
       rw [hbot]
-      exact ⟨isAffineOpen_bot _, by simp⟩
+      exact ⟨AlgebraicGeometry.isAffineOpen_bot _, by simp⟩
   | inr hne =>
-      let : IsAffine A.toScheme := hA
+      let : AlgebraicGeometry.IsAffine A.toScheme := hA
       have hdim : topologicalKrullDim A.toScheme = 0 :=
         topologicalKrullDim_eq_zero_of_nonempty_of_le hne
           ((topologicalKrullDim_subspace_le X (A : Set X)).trans hX.le)
@@ -119,48 +121,48 @@ private lemma isAffineOpen_and_isClosed_of_isCompact_of_le {X : Scheme.{u}}
       obtain ⟨hclosed, haff⟩ :=
         isClosed_and_isAffineOpen_of_isCompact_of_isAffine A.toScheme hdim (A.ι ⁻¹ᵁ W) hpre
       refine ⟨?_, hclosed⟩
-      simpa [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hWA] using
+      simpa [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hWA] using
         A.ι.isAffineOpen_iff_of_isOpenImmersion.mpr haff
 
 /-- If the intersection of two affine opens is affine and closed in the first of them, then the
 tensor product of their rings of sections surjects onto the sections of the intersection. -/
 public lemma sectionTensorMap_surjective_of_isClosed_inf
-    (X : Scheme.{u}) {U V : X.Opens} (hU : IsAffineOpen U)
-    (hW : IsAffineOpen (U ⊓ V))
+    (X : AlgebraicGeometry.Scheme.{u}) {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hW : AlgebraicGeometry.IsAffineOpen (U ⊓ V))
     (hclosed : IsClosed ((U.ι ⁻¹ᵁ (U ⊓ V) : U.toScheme.Opens) : Set U.toScheme)) :
     Function.Surjective (sectionTensorMap X U V) := by
   classical
   let W : X.Opens := U ⊓ V
   let g := X.homOfLE (U := W) (V := U) (inf_le_left : W ≤ U)
-  let : IsAffine U.toScheme := hU
-  let : IsAffine W.toScheme := hW
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine W.toScheme := hW
   have hgclosed : IsClosed (Set.range g) := by
     change IsClosed (g.opensRange : Set U.toScheme)
-    rwa [Scheme.opensRange_homOfLE]
-  let : IsClosedImmersion g := IsClosedImmersion.of_isPreimmersion g hgclosed
+    rwa [AlgebraicGeometry.Scheme.opensRange_homOfLE]
+  let : AlgebraicGeometry.IsClosedImmersion g := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion g hgclosed
   have hgsurj : Function.Surjective g.appTop :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine g).2
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine g).2
   have hrestrict : Function.Surjective
       ((X.presheaf.map (homOfLE inf_le_left).op).hom : Γ(X, U) → Γ(X, W)) := by
     have hLE : W ≤ (𝟙 X) ⁻¹ᵁ U := inf_le_left
-    let r := Scheme.Hom.resLE (𝟙 X) U W hLE
+    let r := AlgebraicGeometry.Scheme.Hom.resLE (𝟙 X) U W hLE
     have hr : r = g := by
       dsimp [r, g]
-      rw [show hLE = (inf_le_left : W ≤ U) from Subsingleton.elim _ _, Scheme.Hom.resLE_id]
+      rw [show hLE = (inf_le_left : W ≤ U) from Subsingleton.elim _ _, AlgebraicGeometry.Scheme.Hom.resLE_id]
     have hrsurj : Function.Surjective r.appTop := by simpa [hr] using hgsurj
-    let e := arrowResLEAppIso (𝟙 X) U W hLE
-    have happLE : Function.Surjective (Scheme.Hom.appLE (𝟙 X) U W hLE) := by
+    let e := AlgebraicGeometry.arrowResLEAppIso (𝟙 X) U W hLE
+    have happLE : Function.Surjective (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U W hLE) := by
       intro b
       obtain ⟨c, hc⟩ := (ConcreteCategory.bijective_of_isIso e.hom.right).2 b
       obtain ⟨a, ha⟩ := hrsurj c
       refine ⟨e.hom.left a, ?_⟩
       have hcomm := Arrow.w e.hom
-      change e.hom.left ≫ Scheme.Hom.appLE (𝟙 X) U W hLE = r.appTop ≫ e.hom.right at hcomm
+      change e.hom.left ≫ AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U W hLE = r.appTop ≫ e.hom.right at hcomm
       have hpoint := congrArg (fun k : Γ(U, ⊤) ⟶ Γ(X, W) ↦ k.hom a) hcomm
       simpa only [ConcreteCategory.comp_apply, ha, hc] using hpoint
-    have happ : (Scheme.Hom.appLE (𝟙 X) U W hLE).hom =
+    have happ : (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U W hLE).hom =
         (X.presheaf.map (homOfLE inf_le_left).op).hom := by
-      simp only [Scheme.Hom.appLE, Scheme.Hom.id_app]
+      simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.id_app]
       congr 1
     simpa [happ] using happLE
   intro s
@@ -168,12 +170,12 @@ public lemma sectionTensorMap_surjective_of_isClosed_inf
   exact ⟨a ⊗ₜ[ℤ] (1 : Γ(X, V)), by simp [sectionTensorMap, ha]⟩
 
 /-- An affine open of a zero-dimensional scheme has Hausdorff underlying space. -/
-private lemma t2Space_of_isAffineOpen_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
-    (hX : topologicalKrullDim X = 0) (U : X.Opens) (hU : IsAffineOpen U) :
+private lemma t2Space_of_isAffineOpen_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u})
+    (hX : topologicalKrullDim X = 0) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     T2Space U.toScheme := by
   classical
-  let : IsAffine U.toScheme := hU
-  have hdimSpec : topologicalKrullDim (Spec Γ(X, U)) ≤ 0 := by
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have hdimSpec : topologicalKrullDim (AlgebraicGeometry.Spec Γ(X, U)) ≤ 0 := by
     rw [← IsHomeomorph.topologicalKrullDim_eq _ hU.isoSpec.hom.homeomorph.isHomeomorph]
     exact (topologicalKrullDim_subspace_le X (U : Set X)).trans hX.le
   have hle : Order.krullDim (PrimeSpectrum Γ(X, U)) ≤ 0 := by
@@ -185,24 +187,24 @@ private lemma t2Space_of_isAffineOpen_of_topologicalKrullDim_eq_zero (X : Scheme
   have hno : ∀ p q : Ideal Γ(X, U), p.IsPrime → q.IsPrime → p ≤ q → p = q := fun p q hp hq hpq ↦
     congrArg PrimeSpectrum.asIdeal
       ((hmax (⟨p, hp⟩ : PrimeSpectrum Γ(X, U))).eq_of_le (show _ ≤ (⟨q, hq⟩ : _) from hpq))
-  let : T2Space (Spec Γ(X, U)) := ((spec_profinite_tfae Γ(X, U)).out 5 2).mp hno
+  let : T2Space (AlgebraicGeometry.Spec Γ(X, U)) := ((spec_profinite_tfae Γ(X, U)).out 5 2).mp hno
   exact hU.isoSpec.hom.homeomorph.symm.t2Space
 
 /-- **Stacks Project, Tag 0CKV.** For a scheme of dimension zero, quasi-separatedness,
 separatedness, Hausdorffness of the underlying space, and closedness of every affine open are
 equivalent. -/
 @[stacks 0CKV "separation_equivalences"]
-theorem separation_tfae_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
+theorem separation_tfae_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u})
     (hX : topologicalKrullDim X = 0) :
     List.TFAE [
       QuasiSeparatedSpace X,
       X.IsSeparated,
       T2Space X,
-      ∀ U : X.Opens, IsAffineOpen U → IsClosed (U : Set X)] := by
+      ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → IsClosed (U : Set X)] := by
   classical
-  have hex (x : X) : ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U := by
+  have hex (x : X) : ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U := by
     obtain ⟨U, hU, hxU, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) (by simp)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) (by simp)
     exact ⟨U, hU, hxU⟩
   tfae_have 1 → 2 := by
     intro hqs
@@ -210,8 +212,8 @@ theorem separation_tfae_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
     obtain ⟨U, hU, hxU⟩ := hex x
     obtain ⟨V, hV, hyV⟩ := hex y
     obtain ⟨hW, hclosed⟩ := isAffineOpen_and_isClosed_of_isCompact_of_le hX hU
-      (quasiSeparatedSpace_iff_forall_affineOpens.mp hqs ⟨U, hU⟩ ⟨V, hV⟩) inf_le_left
-    exact ⟨U, V, ⊤, hxU, hyV, hU, hV, isAffineOpen_top _, by simp, by simp, hW,
+      (AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens.mp hqs ⟨U, hU⟩ ⟨V, hV⟩) inf_le_left
+    exact ⟨U, V, ⊤, hxU, hyV, hU, hV, AlgebraicGeometry.isAffineOpen_top _, by simp, by simp, hW,
       sectionTensorMap_surjective_of_isClosed_inf X hU hW hclosed⟩
   tfae_have 2 → 3 := by
     intro hsep
@@ -240,22 +242,22 @@ theorem separation_tfae_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
   tfae_have 3 → 4 := fun _ U hU ↦ hU.isCompact.isClosed
   tfae_have 4 → 1 := by
     intro hclosed
-    refine quasiSeparatedSpace_iff_forall_affineOpens.2 fun U V ↦ ?_
+    refine AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens.2 fun U V ↦ ?_
     exact U.property.isCompact.of_isClosed_subset ((hclosed U.val U.property).inter
         (hclosed V.val V.property))
       fun x hx ↦ hx.1
   tfae_finish
 
 /-- Every affine open of a quasi-separated zero-dimensional scheme is closed. -/
-private lemma isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
-    [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) {U : X.Opens} (hU : IsAffineOpen U) :
+private lemma isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u})
+    [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsClosed (U : Set X) :=
   ((separation_tfae_of_topologicalKrullDim_eq_zero X hX).out 1 4 rfl rfl).mp inferInstance U hU
 
 /-- **Stacks Project, Tag 0CKV.** The connected components of a quasi-separated zero-dimensional
 scheme are its points. -/
 @[stacks 0CKV "connected_components"]
-theorem connectedComponent_eq_singleton_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
+theorem connectedComponent_eq_singleton_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u})
     [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) (x : X) :
     connectedComponent x = {x} := by
   classical
@@ -266,7 +268,7 @@ theorem connectedComponent_eq_singleton_of_topologicalKrullDim_eq_zero (X : Sche
   by_cases hxy : x = y
   · simp [hxy]
   obtain ⟨W, hWaffine, hxW, hWU⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x)
       (U := ⟨({y} : Set X)ᶜ, isClosed_singleton.isOpen_compl⟩) (by simpa using hxy)
   exact absurd (IsClopen.connectedComponent_subset (s := (W : Set X))
       ⟨isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero X hX hWaffine, W.is_open'⟩ hxW hy)
@@ -274,16 +276,16 @@ theorem connectedComponent_eq_singleton_of_topologicalKrullDim_eq_zero (X : Sche
 
 /-- A quasi-compact open of a quasi-separated zero-dimensional scheme which is the union of two
 affine opens is affine. -/
-private lemma isAffineOpen_of_isCompact_of_eq_sup (X : Scheme.{u}) [QuasiSeparatedSpace X]
-    (hX : topologicalKrullDim X = 0) {A B : X.Opens} (hA : IsAffineOpen A)
-    (hB : IsAffineOpen B) {K : X.Opens} (hK : IsCompact (K : Set X))
-    (hAB : K = A ⊔ B) : IsAffineOpen K := by
+private lemma isAffineOpen_of_isCompact_of_eq_sup (X : AlgebraicGeometry.Scheme.{u}) [QuasiSeparatedSpace X]
+    (hX : topologicalKrullDim X = 0) {A B : X.Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
+    (hB : AlgebraicGeometry.IsAffineOpen B) {K : X.Opens} (hK : IsCompact (K : Set X))
+    (hAB : K = A ⊔ B) : AlgebraicGeometry.IsAffineOpen K := by
   classical
-  have hcompl (C : X.Opens) (hC : IsAffineOpen C) : ((Cᶜ : X.Opens) : Set X) = (C : Set X)ᶜ := by
+  have hcompl (C : X.Opens) (hC : AlgebraicGeometry.IsAffineOpen C) : ((Cᶜ : X.Opens) : Set X) = (C : Set X)ᶜ := by
     rw [Opens.coe_compl_eq_interior_compl, interior_eq_iff_isOpen.mpr
       (isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero X hX hC).isOpen_compl]
-  have key (C D : X.Opens) (hC : IsAffineOpen C) (hD : IsClosed (D : Set X)) (h : C ⊓ D ≤ K) :
-      IsAffineOpen (C ⊓ D) :=
+  have key (C D : X.Opens) (hC : AlgebraicGeometry.IsAffineOpen C) (hD : IsClosed (D : Set X)) (h : C ⊓ D ≤ K) :
+      AlgebraicGeometry.IsAffineOpen (C ⊓ D) :=
     (isAffineOpen_and_isClosed_of_isCompact_of_le hX hC (hK.of_isClosed_subset
       ((isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero X hX hC).inter hD) h)
       inf_le_left).1
@@ -291,18 +293,18 @@ private lemma isAffineOpen_of_isCompact_of_eq_sup (X : Scheme.{u}) [QuasiSeparat
   have hclosedB := isClosed_of_isAffineOpen_of_topologicalKrullDim_eq_zero X hX hB
   have hcomplA := hcompl A hA
   have hcomplB := hcompl B hB
-  have hA₀ : IsAffineOpen (A ⊓ Bᶜ) :=
+  have hA₀ : AlgebraicGeometry.IsAffineOpen (A ⊓ Bᶜ) :=
     key A Bᶜ hA (by rw [hcomplB]; exact B.is_open'.isClosed_compl)
       (by rw [hAB]; exact fun x hx ↦ Or.inl hx.1)
-  have hI : IsAffineOpen (A ⊓ B) := key A B hA hclosedB (by rw [hAB]; exact inf_le_sup)
-  have hB₀ : IsAffineOpen (B ⊓ Aᶜ) :=
+  have hI : AlgebraicGeometry.IsAffineOpen (A ⊓ B) := key A B hA hclosedB (by rw [hAB]; exact inf_le_sup)
+  have hB₀ : AlgebraicGeometry.IsAffineOpen (B ⊓ Aᶜ) :=
     key B Aᶜ hB (by rw [hcomplA]; exact A.is_open'.isClosed_compl)
       (by rw [hAB]; exact fun x hx ↦ Or.inr hx.1)
   have hd : Disjoint (A ⊓ Bᶜ) (A ⊓ B) ∧ Disjoint (A ⊓ Bᶜ) (B ⊓ Aᶜ) ∧
       Disjoint (A ⊓ B) (B ⊓ Aᶜ) := by
     refine ⟨?_, ?_, ?_⟩ <;>
       (rw [disjoint_iff]; ext x; simp [hcomplA, hcomplB]; tauto)
-  have hab := IsAffineOpen.sup_of_disjoint (hA₀.sup_of_disjoint hI hd.1) hB₀
+  have hab := AlgebraicGeometry.IsAffineOpen.sup_of_disjoint (hA₀.sup_of_disjoint hI hd.1) hB₀
     (by rw [disjoint_sup_left]; exact ⟨hd.2.1, hd.2.2⟩)
   rw [hAB]
   convert hab using 1
@@ -312,16 +314,16 @@ private lemma isAffineOpen_of_isCompact_of_eq_sup (X : Scheme.{u}) [QuasiSeparat
 
 /-- A quasi-compact open of a quasi-separated zero-dimensional scheme which is the union of a
 finite family of affine opens is affine. -/
-private lemma isAffineOpen_of_isCompact_of_eq_biSup (X : Scheme.{u}) [QuasiSeparatedSpace X]
+private lemma isAffineOpen_of_isCompact_of_eq_biSup (X : AlgebraicGeometry.Scheme.{u}) [QuasiSeparatedSpace X]
     (hX : topologicalKrullDim X = 0) {s : Set X.affineOpens} (hs : s.Finite)
     {K : X.Opens} (hK : IsCompact (K : Set X))
-    (hKs : K = ⨆ i ∈ s, (i : X.Opens)) : IsAffineOpen K := by
+    (hKs : K = ⨆ i ∈ s, (i : X.Opens)) : AlgebraicGeometry.IsAffineOpen K := by
   revert K hK
   induction s, hs using Set.Finite.induction_on with
   | empty =>
       intro K hK hKs
       rw [hKs]
-      exact IsAffineOpen.of_subsingleton (by simp)
+      exact AlgebraicGeometry.IsAffineOpen.of_subsingleton (by simp)
   | @insert A s hA hs ih =>
       intro K hK hKs
       let V : X.Opens := ⨆ i ∈ s, (i : X.Opens)
@@ -341,21 +343,22 @@ private lemma isAffineOpen_of_isCompact_of_eq_biSup (X : Scheme.{u}) [QuasiSepar
 /-- **Stacks Project, Tag 0CKV.** Every quasi-compact open subset of a quasi-separated scheme of
 dimension zero is affine. -/
 @[stacks 0CKV "quasicompact_open_affine"]
-theorem isAffineOpen_of_isCompact_of_topologicalKrullDim_eq_zero (X : Scheme.{u})
+theorem isAffineOpen_of_isCompact_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u})
     [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) (U : X.Opens)
-    (hU : IsCompact (U : Set X)) : IsAffineOpen U := by
-  obtain ⟨s, hs, hUs⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
+    (hU : IsCompact (U : Set X)) : AlgebraicGeometry.IsAffineOpen U := by
+  obtain ⟨s, hs, hUs⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
   exact isAffineOpen_of_isCompact_of_eq_biSup X hX hs hU hUs
 
 /-- **Stacks Project, Tag 0CKV.** A quasi-compact, quasi-separated scheme of dimension zero is
 affine. -/
 @[stacks 0CKV "quasicompact_affine"]
-theorem isAffine_of_topologicalKrullDim_eq_zero (X : Scheme.{u}) [CompactSpace X]
-    [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) : IsAffine X := by
-  let : IsAffine (⊤ : X.Opens) :=
+theorem isAffine_of_topologicalKrullDim_eq_zero (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [QuasiSeparatedSpace X] (hX : topologicalKrullDim X = 0) : AlgebraicGeometry.IsAffine X := by
+  let : AlgebraicGeometry.IsAffine (⊤ : X.Opens) :=
     isAffineOpen_of_isCompact_of_topologicalKrullDim_eq_zero X hX ⊤ isCompact_univ
-  exact IsAffine.of_isIso X.topIso.inv
+  exact AlgebraicGeometry.IsAffine.of_isIso X.topIso.inv
 
 end AlgebraicGeometry
 
 end
+end Stacks

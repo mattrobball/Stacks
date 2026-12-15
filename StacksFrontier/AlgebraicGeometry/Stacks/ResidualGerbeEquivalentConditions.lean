@@ -116,15 +116,17 @@ proved in `StacksFrontier.AlgebraicGeometry.Stacks.ResidualGerbeExistsUnique` as
 * [Stacks Project, Tag 06MU](https://stacks.math.columbia.edu/tag/06MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Conditions (1) and (2) -/
 
@@ -286,3 +288,4 @@ theorem eq_of_isResidualGerbeAt_of_bootstrap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -66,14 +66,16 @@ arbitrary universes, with no Noetherian, reducedness or finiteness assumption.
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of a subintegral algebra -/
 
@@ -85,18 +87,18 @@ variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [
 `Algebra.TensorProduct.includeLeftRingHom` into the one induced by
 `Algebra.TensorProduct.includeRight`. -/
 private lemma specMap_includeLeftRingHom_eq :
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B))) =
-      (asIso (Spec.map (RingEquiv.toCommRingCatIso
+      (asIso (AlgebraicGeometry.Spec.map (RingEquiv.toCommRingCatIso
           (Algebra.TensorProduct.comm A C B).toRingEquiv).hom)).inv ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom) := by
   let ρ : CommRingCat.of (C ⊗[A] B) ≅ CommRingCat.of (B ⊗[A] C) :=
     RingEquiv.toCommRingCatIso (Algebra.TensorProduct.comm A C B).toRingEquiv
-  let i : Spec (CommRingCat.of (B ⊗[A] C)) ⟶ Spec (CommRingCat.of (C ⊗[A] B)) := Spec.map ρ.hom
-  let p := Spec.map (CommRingCat.ofHom
+  let i : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] C)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] B)) := AlgebraicGeometry.Spec.map ρ.hom
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom)
-  let q := Spec.map (CommRingCat.ofHom
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))
   have hcomp : i ≫ q = p := by
     have hr : CommRingCat.ofHom
@@ -105,7 +107,7 @@ private lemma specMap_includeLeftRingHom_eq :
           (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom :=
       CommRingCat.hom_ext (congrArg (fun φ : C →ₐ[A] B ⊗[A] C => φ.toRingHom)
         (Algebra.TensorProduct.comm_comp_includeLeft A C B))
-    simpa [i, p, q, Spec.map_comp] using congrArg Spec.map hr
+    simpa [i, p, q, AlgebraicGeometry.Spec.map_comp] using congrArg AlgebraicGeometry.Spec.map hr
   change q = (asIso i).inv ≫ p
   rw [← hcomp]
   simp
@@ -114,12 +116,12 @@ private lemma specMap_includeLeftRingHom_eq :
 `Spec (C ⊗[A] B) ⟶ Spec C`.  This is the companion of
 `AlgebraicGeometry.universalHomeomorphism_specMap_tensorProduct_includeLeft`. -/
 theorem isIso_residueFieldMap_specMap_tensorProduct_includeLeft
-    (hB : ∀ x : Spec (CommRingCat.of B),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
-    (x : Spec (CommRingCat.of (C ⊗[A] B))) :
-    IsIso (Scheme.Hom.residueFieldMap (Spec.map (CommRingCat.ofHom
+    (hB : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of B),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] B))) :
+    IsIso (AlgebraicGeometry.Scheme.Hom.residueFieldMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))) x) := by
-  rw [specMap_includeLeftRingHom_eq A B C, Scheme.residueFieldMap_comp]
+  rw [specMap_includeLeftRingHom_eq A B C, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso'
     (isIso_residueFieldMap_specMap_tensorProduct_includeRight A B C hB _) inferInstance
 
@@ -127,9 +129,9 @@ theorem isIso_residueFieldMap_specMap_tensorProduct_includeLeft
 `C`-algebra: if `Spec B ⟶ Spec A` is a universal homeomorphism inducing isomorphisms on all
 residue fields, then so is `Spec (C ⊗[A] B) ⟶ Spec C`. -/
 theorem isSeminormalizationCandidateAlgebra_tensorProduct
-    (hB : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hB : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (hBres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
     IsSeminormalizationCandidateAlgebra C (CommAlgCat.of C (C ⊗[A] B)) :=
   ⟨universalHomeomorphism_specMap_tensorProduct_includeLeft A B C hB,
     fun _ => isIso_residueFieldMap_specMap_tensorProduct_includeLeft A B C hBres _⟩
@@ -261,17 +263,17 @@ theorem exists_small_seminormal_subring {ι : Type u} {S : Type v} [CommRing S]
 theorem bijective_algebraMap_seminormalization
     (R : Type u) [CommRing R] (hR : IsSeminormalRing R) :
     Function.Bijective (algebraMap R (Algebra.seminormalization R)) := by
-  have hf : Spec.map (CommRingCat.ofHom (algebraMap R R)) =
-      𝟙 (Spec (CommRingCat.of R)) :=
-    Spec.map_id _
-  have hU : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap R R))) := by
+  have hf : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R)) =
+      𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) :=
+    AlgebraicGeometry.Spec.map_id _
+  have hU : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R))) := by
     rw [hf]
     exact universalHomeomorphism_of_isIso _
   have hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap R R))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R))) := by
     rw [hf]
     intro x
-    rw [Scheme.residueFieldMap_id]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_id]
     exact IsIso.id _
   let P : SeminormalizationAlgebraCategory R := ⟨CommAlgCat.of R R, hU, hres⟩
   let q := (seminormalizationAlgebraObject_isTerminal R).from P
@@ -379,3 +381,4 @@ example {A : Type u} {A' : Type v} [CommRing A] [CommRing A'] (φ : A →+* A') 
 end AlgebraicGeometry
 
 end
+end Stacks

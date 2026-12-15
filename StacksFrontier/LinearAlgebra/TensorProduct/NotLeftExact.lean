@@ -65,6 +65,7 @@ the map tensored is injective by the first conjunct, so the failure is created b
 * [StacksProject 00DI](https://stacks.math.columbia.edu/tag/00DI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -90,3 +91,4 @@ public theorem TensorProduct.not_injective_rTensor_zmod_two_lsmul_two :
   ⟨LinearMap.lsmul_injective two_ne_zero, hzero, fun h => LinearMap.ne_zero_of_injective h hzero⟩
 
 end
+end Stacks

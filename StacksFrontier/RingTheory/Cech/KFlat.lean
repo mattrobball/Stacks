@@ -50,9 +50,10 @@ it without depending on the derived-Hom construction.
 * [Stacks Project, Tag 0G6I](https://stacks.math.columbia.edu/tag/0G6I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -62,19 +63,19 @@ namespace Cech
 sums of localizations of `A`, hence flat, and it vanishes above degree `r`; a complex which is
 bounded above with flat terms is K-flat. -/
 public lemma kFlat_extend_cechComplex {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A) :
-    CochainComplex.KFlat ((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat) := by
+    CochainComplex.KFlat ((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat) := by
   let K : CochainComplex (ModuleCat A) ℤ :=
-    (Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
-  have ht (n : ℕ) : Module.Flat A ((Cech.cechComplex f A).X n) := by
-    change Module.Flat A (Cech.cechTerm f A n)
-    unfold Cech.cechTerm Cech.cechMod
+    (Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
+  have ht (n : ℕ) : Module.Flat A ((Root.Cech.cechComplex f A).X n) := by
+    change Module.Flat A (Root.Cech.cechTerm f A n)
+    unfold Root.Cech.cechTerm Cech.cechMod
     infer_instance
   have hz (q : ℤ) (hq : q < 0) : IsZero (K.X q) := by
     apply HomologicalComplex.isZero_extend_X
     intro n hn
     simp only [ComplexShape.embeddingUpNat_f] at hn
     omega
-  have hsub (n : ℕ) (hn : r < n) : IsZero ((Cech.cechComplex f A).X n) := by
+  have hsub (n : ℕ) (hn : r < n) : IsZero ((Root.Cech.cechComplex f A).X n) := by
     refine ModuleCat.isZero_iff_subsingleton.mpr ⟨fun x y => ?_⟩
     apply DirectSum.ext
     intro s
@@ -82,8 +83,8 @@ public lemma kFlat_extend_cechComplex {A : Type u} [CommRing A] {r : ℕ} (f : F
       have hs := Finset.card_le_univ s.val
       simp only [Fintype.card_fin] at hs
       omega)
-  have hiso (n : ℕ) : K.X n ≅ (Cech.cechComplex f A).X n :=
-    (Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ))
+  have hiso (n : ℕ) : K.X n ≅ (Root.Cech.cechComplex f A).X n :=
+    (Root.Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ))
       (by simp)
   have hflat : ∀ q : ℤ, Module.Flat A (K.X q) := fun q => by
     by_cases hq : 0 ≤ q
@@ -103,3 +104,4 @@ public lemma kFlat_extend_cechComplex {A : Type u} [CommRing A] {r : ℕ} (f : F
 end Cech
 
 end
+end Stacks

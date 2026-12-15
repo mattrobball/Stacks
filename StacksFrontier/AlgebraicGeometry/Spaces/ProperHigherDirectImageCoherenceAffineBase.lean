@@ -47,21 +47,23 @@ No `@[stacks 08AR]` attribute is attached: the integral witness is carried as a 
 * [Stacks Project, Tag 04ZL](https://stacks.math.columbia.edu/tag/04ZL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Coherence is tested on the affine étale charts.**  Let `M` be a quasi-coherent module on a
 locally Noetherian algebraic space `Y`.  If for every étale chart `V` of `Y` with affine
@@ -74,15 +76,15 @@ type is finiteness of the sections over every affine chart
 (`AlgebraicGeometry.Space.isFiniteTypeOnSite_iff_forall_affine_moduleFinite`).  The sections of
 `M` over `V` are the sections of `M|_V` over the identity chart of `V`. -/
 theorem isCoherent_of_forall_affine_chart (Y : AlgebraicSpaces B S hS)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : ∀ V : SmallEtale B S hS Y.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
       IsCoherent B S hS (chartSpace B S hS Y V).obj (chartSpace B S hS Y V).property
         ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
           (isEtale_chartToSpace B S hS Y V)).obj M)) :
     IsCoherent B S hS Y.obj Y.property M := by
-  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hY⟩
   refine (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS Y.obj Y.property
       M).2 ⟨hM, ?_⟩
@@ -105,11 +107,11 @@ algebraic space is coherent: it is the pullback of Stacks 03LU
 (`AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback`), which preserves coherence by
 `AlgebraicGeometry.Space.isCoherent_modulePullback`. -/
 theorem isCoherent_etaleModulePullback_of_isCoherent {X Y : AlgebraicSpaces B S hS}
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (g : X ⟶ Y) (hg : IsEtale B S hS g.hom) (G : Modules.{u, u} B S hS Y.obj Y.property)
     (hG : IsCoherent B S hS Y.obj Y.property G) :
     IsCoherent B S hS X.obj X.property ((etaleModulePullback B S hS g hg).obj G) :=
-  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hX⟩
   isCoherent_of_iso B S hS X.property ((modulePullbackIsoEtaleModulePullback B S hS g hg).app G)
     (isCoherent_modulePullback B S hS g G hG)
@@ -127,14 +129,14 @@ a Noetherian affine scheme of the site are coherent (`haffine`), then so is ever
 the base change being proper (Stacks 0EPD) over the Noetherian affine scheme `V`. -/
 theorem isCoherent_rightDerived_of_isProper_of_affineBase
     (haffine : ∀ (T : BigFppfOver B S hS),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (X' : AlgebraicSpaces B S hS) (f' : X' ⟶ schemeSpace T),
         IsProper B S hS f'.hom →
         ∀ F' : Modules.{u, u} B S hS X'.obj X'.property, IsCoherent B S hS X'.obj X'.property F' →
           HasCoherentHigherDirectImages B S hS f' F')
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -146,16 +148,16 @@ theorem isCoherent_rightDerived_of_isProper_of_affineBase
   have := hasInjectiveResolutions_modules B S hS (chartBaseChangeSpace B S hS f V).obj
     (chartBaseChangeSpace B S hS f V).property
   have sq := isPullback_chartBaseChangeInclusion B S hS f V
-  have hVN : IsLocallyNoetherian
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) :=
-    (exists_atlas_iff_forall_etale B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)
+    (exists_atlas_iff_forall_etale B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)
       Y.property).1 hY V.obj.left V.obj.hom V.property
   have hf' : IsProper B S hS (chartBaseChangeProjection B S hS f V).hom :=
     isProper_of_isPullback B S hS (chartBaseChangeSpace B S hS f V).property X.property
       (isAlgebraicSpace_yoneda B S hS _) Y.property
       (AlgebraicSpaces.isPullback_hom _ _ _ sq) hf
   have hUN : HasEtaleLocalProperty B S hS (chartBaseChangeSpace B S hS f V).obj
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (chartBaseChangeSpace B S hS f V).property
       (isAlgebraicSpace_yoneda B S hS _) _ hf'.2.1.1
       (hasEtaleLocalProperty_chart B S hS _ V hVN)
@@ -184,13 +186,13 @@ itself is
 `AlgebraicGeometry.Space.isCoherent_rightDerived_modulePushforward_of_isNoetherian_source`. -/
 theorem isCoherent_rightDerived_of_isProper_of_witness
     (hwitness : ∀ (T : BigFppfOver B S hS),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (X' : AlgebraicSpaces B S hS) (f' : X' ⟶ schemeSpace T),
         IsProper B S hS f'.hom →
         HasCoherentWitnessOnIntegralSubspaces B S hS X' (HasCoherentHigherDirectImages B S hS f'))
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -199,7 +201,7 @@ theorem isCoherent_rightDerived_of_isProper_of_witness
     (fun T hT hTN X' f' hf' F' hF' ↦ ?_) f hf hY F hF n
   have hZ := BigFppfSite.contains_terminal B
   have hTY : HasEtaleLocalProperty B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ T (Iso.refl _) hTN
   have hTnoeth : IsNoetherian B S hS hZ (yoneda.obj T) :=
     ⟨IsAffineSpace.isQuasiCompactSpace ⟨T, hT, ⟨Iso.refl _⟩⟩,
@@ -218,3 +220,4 @@ theorem isCoherent_rightDerived_of_isProper_of_witness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

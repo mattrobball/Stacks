@@ -45,7 +45,7 @@ cup product of `f` on global sections and the total cup pairing on classes of gl
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -103,7 +103,7 @@ def lerayCohomologyIso (K : DerivedCategory (SheafOfModules.{u} (structureSheafR
     cohomologyModule ((derivedPushforward f).obj K) n ≅
       (restrictGlobal f).obj (cohomologyModule K n) :=
   (DerivedCategory.homologyFunctor _ n).mapIso ((lerayRestrictIso f).app K) ≪≫
-    ((restrictGlobal f).mapDerivedCategoryHomologyFunctorIso n).app ((baseSections X).obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal f) n)).app ((baseSections X).obj K)
 
 /-- The Leray identification on cohomology is natural. -/
 theorem lerayCohomologyIso_naturality
@@ -119,7 +119,7 @@ theorem lerayCohomologyIso_naturality
   have h1 := (lerayRestrictIso f).hom.naturality g
   dsimp only [Functor.comp_map] at h1
   rw [h1, Functor.map_comp, Category.assoc]
-  exact congrArg (_ ≫ ·) (((restrictGlobal f).mapDerivedCategoryHomologyFunctorIso n).hom.naturality
+  exact congrArg (_ ≫ ·) (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal f) n)).hom.naturality
     ((baseSections X).map g))
 
 /-- The Leray identification on cohomology, on elements. -/
@@ -297,11 +297,11 @@ theorem homologyπ_comp_lerayCohomologyIso
     rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing Y)) n).map
       (sectionsUnitQ_comp_lerayRestrictIso f N)
-  have hQ := (restrictGlobal f).mapDerivedCategoryHomologyFunctorIso_hom_app_Q n
-    (sectionsComplex X N)
-  have hnat := ((restrictGlobal f).mapDerivedCategoryHomologyFunctorIso n).hom.naturality
+  have hQ := (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q (restrictGlobal f) n
+    (sectionsComplex X N))
+  have hnat := ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal f) n)).hom.naturality
     (sectionsUnitQ X ⊤ N)
-  have hπ := ((sectionsComplex X N).sc n).homologyπ_comp_mapHomologyIso_hom (restrictGlobal f)
+  have hπ := (CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom ((sectionsComplex X N).sc n) (restrictGlobal f))
   exact leray_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ key hnat hQ
     ((CategoryTheory.Functor.map_comp _ _ _).symm.trans ((congrArg _ (Iso.inv_hom_id_app _ _)).trans
       (CategoryTheory.Functor.map_id _ _)))
@@ -340,7 +340,7 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces Stacks.RingedSpace
 open _root_.PresheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **The naive cup product of `f` on a summand of global sections**: for global sections `x` of
 `K^a` and `y` of `M^b`, the sheafification-unit image of `x ⊗ y` on the `(a, b)` summand of
@@ -366,7 +366,7 @@ theorem naiveCupProduct_unit_tmul
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
           (PresheafOfModules.tensorObj (O := X.presheaf) (K.X a).val (M.X b).val))
           (op ⊤) (x ⊗ₜ y)) :=
-  (hom_congr_apply' (congrArg (fun z ↦ SheafOfModules.Hom.val z)
+  (PresheafOfModules.hom_congr_apply' (congrArg (fun z ↦ SheafOfModules.Hom.val z)
       (Stacks.Cohomology.NaiveCupProductSummand.ι_naiveCupProduct f K M a b n h)) (op ⊤) _).trans
     (congrArg
       (fun z => Hom.app ((pushforwardFunctor f).map
@@ -409,7 +409,7 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces Stacks.RingedSpace
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans totalComplexPair)
 open _root_.PresheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **The total cup pairing on classes of global cocycles, on elements**: for global cocycles `s`
 of `K` and `t` of `M`, the cup product of their classes followed by `RΓ` of the canonical map to

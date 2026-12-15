@@ -66,10 +66,11 @@ tensor complex requires it.
 * [Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry StrictlyPerfect
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.FiniteLocallyFree
@@ -210,10 +211,10 @@ theorem nonempty_derivedTensorSingleIso (M N : X.Modules)
 /-- The class in `K₀(D_perf(𝒪_X))` of a finite locally free module placed in degree zero, as a
 function of the module, extended by zero to all sheaves of modules. -/
 def singleClassOf (M : X.Modules) :
-    K0 (ObjectProperty.FullSubcategory
+    CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
       (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace))) :=
   @dite _ (IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) (Classical.dec _)
-    (fun hM => K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+    (fun hM => CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
       isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩)
     (fun _ => 0)
 
@@ -224,7 +225,7 @@ theorem singleClassOf_of_isFiniteLocallyFree (M : X.Modules)
     (h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj M)) :
     singleClassOf X M =
-      K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M, h⟩ :=
+      CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M, h⟩ :=
   dite_eq_left hM
 
 /-- Off the finite locally free modules the comparison function is zero. -/
@@ -245,15 +246,15 @@ theorem clsSingle_eq_add_of_shortExact {E F G : X.Modules}
       ((DerivedCategory.singleFunctor X.Modules 0).obj F))
     (hG : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj G)) :
-    K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj F, hF⟩ :
+    CategoryTheory.Pretriangulated.K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj F, hF⟩ :
         ObjectProperty.FullSubcategory
           (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace))) =
-      K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj E, hE⟩ +
-        K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj G, hG⟩ :=
+      CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj E, hE⟩ +
+        CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj G, hG⟩ :=
   have := hmono
   have := hepi
   have hS : (ShortComplex.mk f g w).ShortExact := ⟨hexact⟩
-  K0.cls_eq_add_of_distinguished_of_prop
+  CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished_of_prop
     (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace)) hE hF hG
     ((DerivedCategory.singleFunctor X.Modules 0).map f)
     ((DerivedCategory.singleFunctor X.Modules 0).map g) hS.singleδ
@@ -281,7 +282,7 @@ free is sent to zero by construction, and a short exact sequence of finite local
 gives a distinguished triangle of the derived category whose three vertices are perfect. -/
 def comparisonAddHom :
     VectorBundleKZero X →+
-      K0 (ObjectProperty.FullSubcategory
+      CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace))) :=
   VectorBundleKZero.liftAddHom (singleClassOf X)
     (singleClassOf_eq_zero_of_not_isFiniteLocallyFree X)
@@ -295,7 +296,7 @@ theorem comparisonAddHom_classOf (M : X.Modules)
     (h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj M)) :
     comparisonAddHom X (VectorBundleKZero.classOf X M) =
-      K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M, h⟩ :=
+      CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M, h⟩ :=
   (VectorBundleKZero.liftAddHom_classOf (singleClassOf X) _ _ M).trans
     (singleClassOf_of_isFiniteLocallyFree X M hM h)
 
@@ -305,10 +306,10 @@ theorem comparisonAddHom_classOf (M : X.Modules)
 private theorem cls_eq_of_iso_isPerfect {A B : DerivedCategory X.Modules}
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) A)
     (hB : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) B) (e : A ≅ B) :
-    K0.cls (⟨A, hA⟩ : ObjectProperty.FullSubcategory
+    CategoryTheory.Pretriangulated.K0.cls (⟨A, hA⟩ : ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace))) =
-      K0.cls ⟨B, hB⟩ :=
-  K0.cls_eq_of_iso (ObjectProperty.isoMk _ e)
+      CategoryTheory.Pretriangulated.K0.cls ⟨B, hB⟩ :=
+  CategoryTheory.Pretriangulated.K0.cls_eq_of_iso (ObjectProperty.isoMk _ e)
 
 /-- There is a unique ring homomorphism from the Grothendieck ring of vector bundles on a scheme
 `X` to the Grothendieck ring of perfect objects of `D(𝒪_X)` which sends the class of a finite
@@ -321,12 +322,12 @@ tensor product. -/
 theorem existsUnique_comparisonRingHom :
     letI := (RingedSpace.perfectTensorStructure X.toRingedSpace T).commRing
     ∃! f : VectorBundleKZero X →+*
-        K0 (ObjectProperty.FullSubcategory
+        CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
           (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X.toRingedSpace))),
       ∀ (M : X.Modules) (_ : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M)
         (h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
           ((DerivedCategory.singleFunctor X.Modules 0).obj M)),
-        f (VectorBundleKZero.classOf X M) = K0.cls ⟨_, h⟩ := by
+        f (VectorBundleKZero.classOf X M) = CategoryTheory.Pretriangulated.K0.cls ⟨_, h⟩ := by
   let := (RingedSpace.perfectTensorStructure X.toRingedSpace T).commRing
   have hmul : ∀ (M N : X.Modules)
       (_ : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M)
@@ -396,3 +397,4 @@ theorem existsUnique_comparisonRingHom :
 end AlgebraicGeometry
 
 end
+end Stacks

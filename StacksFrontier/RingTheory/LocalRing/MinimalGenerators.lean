@@ -56,6 +56,7 @@ and only then identified with `(𝔪).spanFinrank`, so that the family is never 
 cast of its index type.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -245,3 +246,4 @@ theorem map_eq_maximalIdeal_of_ofList_quotient_eq_maximalIdeal {A C : Type*} [Co
 end IsLocalRing
 
 end
+end Stacks

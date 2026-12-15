@@ -39,9 +39,10 @@ The derived tensor products are arbitrary total derived extension-of-scalars dat
 * [Stacks Project, Tag 0BCC](https://stacks.math.columbia.edu/tag/0BCC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -438,3 +439,4 @@ end ValuationRing
 end StacksDraft.Perfect.FibreCycleLift
 
 end
+end Stacks

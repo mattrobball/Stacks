@@ -132,7 +132,7 @@ be reused.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 open Stacks.Cohomology.AbelianColimit
 
 namespace Stacks.Cohomology.ModuleSpacePullback
@@ -212,7 +212,7 @@ variable {Z : Type u} [TopologicalSpace Z]
   {A : Type u'} [Category.{v'} A] [Abelian A]
   (Ψ : SheafOfModules.{u} R ⥤ A) [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ]
-  (G : DeltaFunctor A AddCommGrpCat.{u})
+  (G : CategoryTheory.DeltaFunctor A AddCommGrpCat.{u})
 
 /-- **The comparison of module cohomology over an open with an arbitrary δ-functor along an
 arbitrary exact functor, determined by its degree-zero component.**  This is the reusable
@@ -228,21 +228,21 @@ forgetting the module structure, which is exact unconditionally (`deltaHom` belo
 of sheaves of modules along a *flat* morphism of ringed spaces; and the pushforward of sheaves of
 modules along a morphism whose pushforward is exact. -/
 def comparisonHom (τ : Hfunctor R V 0 ⟶ Ψ ⋙ G.functor 0) :
-    cohomologyDeltaFunctor R V ⟶ G.precomp Ψ :=
-  DeltaFunctor.IsUniversal.lift (cohomologyDeltaFunctor R V) τ
+    ModuleDelta.cohomologyDeltaFunctor R V ⟶ G.precomp Ψ :=
+  CategoryTheory.DeltaFunctor.IsUniversal.lift (ModuleDelta.cohomologyDeltaFunctor R V) τ
 
 /-- The degree-zero component of `comparisonHom` is the transformation it was built from. -/
 @[simp]
 theorem comparisonHom_app_zero (τ : Hfunctor R V 0 ⟶ Ψ ⋙ G.functor 0) :
     (comparisonHom R V Ψ G τ).app 0 = τ :=
-  DeltaFunctor.IsUniversal.lift_app_zero _ _
+  CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero _ _
 
 /-- **`comparisonHom` is the unique morphism of δ-functors with the given degree-zero
 component**, by Stacks 010S. -/
 theorem comparisonHom_unique (τ : Hfunctor R V 0 ⟶ Ψ ⋙ G.functor 0)
-    (η : cohomologyDeltaFunctor R V ⟶ G.precomp Ψ) (hη : η.app 0 = τ) :
+    (η : ModuleDelta.cohomologyDeltaFunctor R V ⟶ G.precomp Ψ) (hη : η.app 0 = τ) :
     η = comparisonHom R V Ψ G τ :=
-  DeltaFunctor.IsUniversal.hom_ext_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _
     (hη.trans (comparisonHom_app_zero R V Ψ G τ).symm)
 
 /-- **The comparison commutes with the connecting morphisms.**  For a short exact sequence `S` of
@@ -252,7 +252,7 @@ comparison in degree `n₁` is the comparison in degree `n₀` followed by the c
 theorem comparisonHom_comp_δ (τ : Hfunctor R V 0 ⟶ Ψ ⋙ G.functor 0)
     {S : ShortComplex (SheafOfModules.{u} R)} (hS : S.ShortExact) (n : ℕ) :
     ((comparisonHom R V Ψ G τ).app n).app S.X₃ ≫ G.δ (hS.map_of_exact Ψ) n =
-      (cohomologyDeltaFunctor R V).δ hS n ≫
+      (ModuleDelta.cohomologyDeltaFunctor R V).δ hS n ≫
         ((comparisonHom R V Ψ G τ).app (n + 1)).app S.X₁ :=
   (comparisonHom R V Ψ G τ).comm hS n
 
@@ -289,7 +289,7 @@ morphism of δ-functors, uniquely — and a morphism of δ-functors is precisely
 commuting with the connecting morphisms.
 
 No flatness and no morphism of ringed spaces is involved; see the module docstring. -/
-def deltaHom : cohomologyDeltaFunctor R V ⟶
+def deltaHom : ModuleDelta.cohomologyDeltaFunctor R V ⟶
     (H'deltaFunctor U).precomp (underlyingPullback f R) :=
   comparisonHom R V (underlyingPullback f R) (H'deltaFunctor U) (sectionsPullback f R V U h)
 
@@ -308,7 +308,7 @@ theorem map_zero : map f R V U h 0 = sectionsPullback f R V U h :=
 This is what pins the family of maps down: by Stacks 010S a morphism out of a universal δ-functor
 is determined by its degree-zero component. -/
 theorem deltaHom_unique
-    (η : cohomologyDeltaFunctor R V ⟶ (H'deltaFunctor U).precomp (underlyingPullback f R))
+    (η : ModuleDelta.cohomologyDeltaFunctor R V ⟶ (H'deltaFunctor U).precomp (underlyingPullback f R))
     (hη : η.app 0 = sectionsPullback f R V U h) : η = deltaHom f R V U h :=
   comparisonHom_unique R V (underlyingPullback f R) (H'deltaFunctor U)
     (sectionsPullback f R V U h) η hη
@@ -332,7 +332,7 @@ theorem map_comp_H'δ
     {S : ShortComplex (SheafOfModules.{u} R)} (hS : S.ShortExact) (n : ℕ) :
     (map f R V U h n).app S.X₃ ≫
         H'δ (hS.map_of_exact (underlyingPullback f R)) U (rfl : n + 1 = n + 1) =
-      (cohomologyDeltaFunctor R V).δ hS n ≫ (map f R V U h (n + 1)).app S.X₁ :=
+      (ModuleDelta.cohomologyDeltaFunctor R V).δ hS n ≫ (map f R V U h (n + 1)).app S.X₁ :=
   comparisonHom_comp_δ R V (underlyingPullback f R) (H'deltaFunctor U)
     (sectionsPullback f R V U h) hS n
 
@@ -348,7 +348,7 @@ theorem map_map_comp_H'δ
     (hS : S.ShortExact) (hT : T.ShortExact) (Φ : S.map (underlyingPullback f R) ⟶ T) (n : ℕ) :
     ((map f R V U h n).app S.X₃ ≫ (H'functor U n).map Φ.τ₃) ≫
         H'δ hT U (rfl : n + 1 = n + 1) =
-      (cohomologyDeltaFunctor R V).δ hS n ≫
+      (ModuleDelta.cohomologyDeltaFunctor R V).δ hS n ≫
         ((map f R V U h (n + 1)).app S.X₁ ≫ (H'functor U (n + 1)).map Φ.τ₁) := by
   rw [Category.assoc, H'δ_naturality U (hS.map_of_exact (underlyingPullback f R)) hT Φ rfl,
     ← Category.assoc, map_comp_H'δ f R V U h hS n]

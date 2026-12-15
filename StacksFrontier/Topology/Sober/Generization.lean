@@ -26,9 +26,11 @@ is a component (`not_quasiSober_cofiniteTopology`,
   generic point of an irreducible component of a closed subset, read in the ambient space.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {α : Type*} [TopologicalSpace α]
 
@@ -91,3 +93,4 @@ theorem exists_isGenericPoint_irreducibleComponents_iff [T0Space α] [QuasiSober
 end TopologicalSpace
 
 end
+end Stacks

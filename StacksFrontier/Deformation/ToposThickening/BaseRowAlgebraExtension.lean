@@ -29,10 +29,11 @@ the map `ι` along which a solution of `T` is read over the thickened base of `S
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor
   isLocallySurjective_inverseImageCommRingFunctor_map)
 
@@ -101,3 +102,4 @@ theorem baseRowExtension_incl {U : X.Cᵒᵖ} (a : S.I.val.obj U) :
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

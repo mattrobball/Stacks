@@ -68,19 +68,21 @@ that generalization was worth making.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The closure hypothesis of the fibred site, over the gluing datum alone.**  Closure of
 quasi-coherence under colimits of every shape `K : Type u` on the associated fppf site of an
@@ -90,7 +92,7 @@ Every consumer in this cluster carried this as a hypothesis and nothing in eithe
 it; this is the first statement of it over an input that is not itself a colimit-closure
 assumption. -/
 public theorem closedUnderColimitsOfSize_quasicoherentModules_of_glueDatum
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.AssociatedModuleGlueDescentDatum B T hT) :
     SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf) :=
@@ -102,7 +104,7 @@ quasi-coherent modules on the associated fppf site of an essentially small categ
 groupoids have all colimits indexed at the size of the site, and the inclusion into all module
 sheaves preserves them. -/
 public theorem colimits_quasicoherentModules_of_glueDatum
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.AssociatedModuleGlueDescentDatum B T hT) :
     HasColimitsOfSize.{u, u} (quasicoherentModules.{u, u + 1, u, u} B S hS p hp) ∧
       PreservesColimitsOfSize.{u, u}
@@ -119,7 +121,7 @@ colimits.
 This is the site Stacks 06WV (3) is stated for, and the statement is the whole of that clause
 over the one remaining Prop of the cluster. -/
 public theorem preservesFiniteColimits_quasicoherentInclusion_of_glueDatum
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.AssociatedModuleGlueDescentDatum B T hT) :
     PreservesFiniteColimits
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -131,7 +133,7 @@ public theorem preservesFiniteColimits_quasicoherentInclusion_of_glueDatum
 modules on the associated fppf site have finite colimits.  This is the finite-shape case of
 `AlgebraicGeometry.FibredSite.colimits_quasicoherentModules_of_glueDatum`. -/
 public theorem hasFiniteColimits_quasicoherentModules_of_glueDatum
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.AssociatedModuleGlueDescentDatum B T hT) :
     HasFiniteColimits (quasicoherentModules.{u, u + 1, u, u} B S hS p hp) :=
   hasFiniteColimits_quasicoherentModules B S hS p hp
@@ -142,3 +144,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

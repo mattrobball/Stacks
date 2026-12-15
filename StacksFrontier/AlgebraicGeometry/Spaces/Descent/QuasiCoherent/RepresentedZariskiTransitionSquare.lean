@@ -75,69 +75,69 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Naturality
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+variable {T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T)
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
 /-- `AlgebraicGeometry.Space.representedZariskiModulePullbackIso_naturality` as an equality of
 isomorphisms. -/
-public theorem representedZariskiModulePullbackIso_naturality_iso
-    {F F' : SheafOfModules.{u} (representedStructureRingSheaf B S hS T)}
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (ψ : F ≅ F') :
+public theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_naturality_iso
+    {F F' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS T)}
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (ψ : F ≅ F') :
     (Scheme.Modules.pullback
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
-          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
-            ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso ψ)) ≪≫
-        representedZariskiModulePullbackIso B S hS g hg F' hF' =
-      representedZariskiModulePullbackIso B S hS g hg F hF ≪≫
-        (SmallEtale.restrictModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).mapIso
-          ((representedSmallEtaleModuleEquivalence B S hS T').inverse.mapIso
-            ((modulePullback B S hS (representedSpaceMap B S hS g)).mapIso ψ)) := by
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left)).mapIso
+          ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso ψ)) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS g hg F' hF' =
+      Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS g hg F hF ≪≫
+        (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T') T'.left.property).mapIso
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T').inverse.mapIso
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).mapIso ψ)) := by
   refine Iso.ext ?_
   simpa only [Iso.trans_hom, Functor.mapIso_hom] using
-    representedZariskiModulePullbackIso_naturality B S hS g hg hF hF' ψ.hom
+    Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_naturality B S hS g hg hF hF' ψ.hom
 
 end Naturality
 
 section CompIso
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
+variable {T'' T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
   (hh : yoneda.relativelyRepresentable (yoneda.map h))
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
   (hhg : yoneda.relativelyRepresentable (yoneda.map (h ≫ g)))
 
 /-- `AlgebraicGeometry.Space.representedZariskiModulePullbackIso_comp` as an equality of
 isomorphisms. -/
-public theorem representedZariskiModulePullbackIso_comp_iso
-    (F : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-    (hF : F.IsQuasicoherentOnSite) :
+public theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_comp_iso
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS T))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     (Scheme.Modules.pullback
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
-          (representedZariskiModulePullbackIso B S hS g hg F hF) ≪≫
-        representedZariskiModulePullbackIso B S hS h hh
-            ((modulePullback B S hS (representedSpaceMap B S hS g)).obj F)
-            (isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS g hg F hF) ≪≫
-          (SmallEtale.restrictModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj T'') T''.left.property).mapIso
-            ((representedSmallEtaleModuleEquivalence B S hS T'').inverse.mapIso
-              ((representedModulePullbackCompIso B S hS h g).app F)) =
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)).mapIso
+          (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS g hg F hF) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS h hh
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj F)
+            (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS g hg F hF) ≪≫
+          (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'') T''.left.property).mapIso
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T'').inverse.mapIso
+              ((Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h g).app F)) =
       (Scheme.Modules.pullbackComp
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
-          (representedZariskiModule B S hS T F) ≪≫
-        representedZariskiModulePullbackIso B S hS (h ≫ g) hhg F hF := by
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left)).app
+          (Stacks.AlgebraicGeometry.Space.representedZariskiModule B S hS T F) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS (h ≫ g) hhg F hF := by
   refine Iso.ext ?_
   simpa only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom] using
-    representedZariskiModulePullbackIso_comp B S hS h g hh hg hhg F hF
+    Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_comp B S hS h g hh hg hhg F hF
 
 end CompIso
 
@@ -145,130 +145,130 @@ namespace QuasiCoherentDescent
 
 section Represented
 
-variable {I : Type v} {U : BigFppfOver B S hS} (T : I → BigFppfOver B S hS)
+variable {I : Type v} {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (T : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS)
   (f : ∀ i, T i ⟶ U)
-variable (D : DescentDatum B S hS (representedFamily B S hS T) (representedFamilyMap B S hS T f))
-variable {Y Y' : BigFppfOver B S hS} (h : Y' ⟶ Y) {q : Y ⟶ U} {i j : I}
+variable (D : Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.DescentDatum B S hS (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamily B S hS T) (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamilyMap B S hS T f))
+variable {Y Y' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : Y' ⟶ Y) {q : Y ⟶ U} {i j : I}
   (a : Y ⟶ T i) (b : Y ⟶ T j) (ha : a ≫ f i = q) (hb : b ≫ f j = q)
   {q' : Y' ⟶ U} (ha' : (h ≫ a) ≫ f i = q') (hb' : (h ≫ b) ≫ f j = q')
 
 section Coherence
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- `AlgebraicGeometry.Space.QuasiCoherentDescent`
 `.restrictModule_transitionOn_representedPairLift_comp_hom` as an equality of isomorphisms. -/
-public theorem restrictModule_transitionOn_representedPairLift_comp_iso :
-    (SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
-      ((representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
-        ((modulePullback B S hS (representedSpaceMap B S hS h)).mapIso
-          (transitionOn B S hS (representedFamily B S hS T)
-              (representedFamilyMap B S hS T f) D.F D.transition i j
-              (representedPairLift B S hS T f a b ha hb)
-              (representedSpaceMap B S hS a) (representedSpaceMap B S hS b)
-              (representedPairLift_fst B S hS T f a b ha hb)
-              (representedPairLift_snd B S hS T f a b ha hb)))) ≪≫
-        (SmallEtale.restrictModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
-          ((representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
-            ((representedModulePullbackCompIso B S hS h b).app (D.F j))) =
-      (SmallEtale.restrictModule (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
-        ((representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
-          ((representedModulePullbackCompIso B S hS h a).app (D.F i))) ≪≫
-        (SmallEtale.restrictModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
-          ((representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
-            (transitionOn B S hS (representedFamily B S hS T)
-                (representedFamilyMap B S hS T f) D.F D.transition i j
-                (representedPairLift B S hS T f (h ≫ a) (h ≫ b) ha' hb')
-                (representedSpaceMap B S hS (h ≫ a)) (representedSpaceMap B S hS (h ≫ b))
-                (representedPairLift_fst B S hS T f (h ≫ a) (h ≫ b) ha' hb')
-                (representedPairLift_snd B S hS T f (h ≫ a) (h ≫ b) ha' hb'))) := by
+public theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.restrictModule_transitionOn_representedPairLift_comp_iso :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)).mapIso
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn B S hS (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamily B S hS T)
+              (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamilyMap B S hS T f) D.F D.transition i j
+              (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift B S hS T f a b ha hb)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+              (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_fst B S hS T f a b ha hb)
+              (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_snd B S hS T f a b ha hb)))) ≪≫
+        (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
+            ((Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h b).app (D.F j))) =
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
+          ((Stacks.AlgebraicGeometry.Space.representedModulePullbackCompIso B S hS h a).app (D.F i))) ≪≫
+        (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') Y'.left.property).mapIso
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS Y').inverse.mapIso
+            (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn B S hS (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamily B S hS T)
+                (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamilyMap B S hS T f) D.F D.transition i j
+                (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift B S hS T f (h ≫ a) (h ≫ b) ha' hb')
+                (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ a)) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ b))
+                (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_fst B S hS T f (h ≫ a) (h ≫ b) ha' hb')
+                (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_snd B S hS T f (h ≫ a) (h ≫ b) ha' hb'))) := by
   refine Iso.ext ?_
   simpa only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom] using
-    restrictModule_transitionOn_representedPairLift_comp_hom B S hS T f D h a b ha hb ha' hb'
+    Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.restrictModule_transitionOn_representedPairLift_comp_hom B S hS T f D h a b ha hb ha' hb'
 
 /-- **The pairwise isomorphism of a descent datum of a represented family, read on the underlying
 schemes at a pair of morphisms of the site and pulled back along a third, is the one read at the
 composed pair** — as an equality of isomorphisms, the two sides compared by the contraction
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` of the two pullbacks of modules on the schemes. -/
-public theorem zariskiTransitionOn_pullbackComp_iso :
+public theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn_pullbackComp_iso :
     (Scheme.Modules.pullback
-        (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
-          (zariskiTransitionOn B S hS T f D a b ha hb) ≪≫
+        (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)).mapIso
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn B S hS T f D a b ha hb) ≪≫
         (Scheme.Modules.pullbackComp
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) b.left)).app
-            (representedZariskiModule B S hS (T j) (D.F j)) =
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) b.left)).app
+            (Stacks.AlgebraicGeometry.Space.representedZariskiModule B S hS (T j) (D.F j)) =
       (Scheme.Modules.pullbackComp
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) a.left)).app
-            (representedZariskiModule B S hS (T i) (D.F i)) ≪≫
-        zariskiTransitionOn B S hS T f D (h ≫ a) (h ≫ b) ha' hb' := by
-  have key : ∀ {Y : BigFppfOver B S hS} {q : Y ⟶ U} (a : Y ⟶ T i) (b : Y ⟶ T j)
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) a.left)).app
+            (Stacks.AlgebraicGeometry.Space.representedZariskiModule B S hS (T i) (D.F i)) ≪≫
+        Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn B S hS T f D (h ≫ a) (h ≫ b) ha' hb' := by
+  have key : ∀ {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : Y ⟶ U} (a : Y ⟶ T i) (b : Y ⟶ T j)
       (ha : a ≫ f i = q) (hb : b ≫ f j = q),
-      zariskiTransitionOn B S hS T f D a b ha hb =
-        (representedZariskiModulePullbackIso B S hS a
-            (relativelyRepresentable_yoneda_map B S hS a) (D.F i) (D.quasicoherent i)) ≪≫
-          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
-              ((BigFppfOver.toScheme B S hS).obj Y) Y.left.property).mapIso
-            ((representedSmallEtaleModuleEquivalence B S hS Y).inverse.mapIso
-              (transitionOn B S hS (representedFamily B S hS T)
-                  (representedFamilyMap B S hS T f) D.F D.transition i j
-                  (representedPairLift B S hS T f a b ha hb)
-                  (representedSpaceMap B S hS a) (representedSpaceMap B S hS b)
-                  (representedPairLift_fst B S hS T f a b ha hb)
-                  (representedPairLift_snd B S hS T f a b ha hb)))) ≪≫
-          (representedZariskiModulePullbackIso B S hS b
-              (relativelyRepresentable_yoneda_map B S hS b) (D.F j)
+      Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn B S hS T f D a b ha hb =
+        (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS a
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS a) (D.F i) (D.quasicoherent i)) ≪≫
+          ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y) Y.left.property).mapIso
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS Y).inverse.mapIso
+              (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn B S hS (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamily B S hS T)
+                  (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamilyMap B S hS T f) D.F D.transition i j
+                  (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift B S hS T f a b ha hb)
+                  (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+                  (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_fst B S hS T f a b ha hb)
+                  (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_snd B S hS T f a b ha hb)))) ≪≫
+          (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B S hS b
+              (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b) (D.F j)
               (D.quasicoherent j)).symm := fun _ _ _ _ => rfl
   rw [key a b ha hb, key (h ≫ a) (h ≫ b) ha' hb', Functor.mapIso_trans, Functor.mapIso_trans,
     Functor.mapIso_symm]
   exact Stacks.iso_square_paste _ _ _ _ _ _ _ _ _ _ _ _ _
-    (representedZariskiModulePullbackIso_comp_iso B S hS h a
-      (relativelyRepresentable_yoneda_map B S hS h)
-      (relativelyRepresentable_yoneda_map B S hS a)
-      (relativelyRepresentable_yoneda_map B S hS (h ≫ a)) (D.F i) (D.quasicoherent i))
-    (representedZariskiModulePullbackIso_naturality_iso B S hS h
-      (relativelyRepresentable_yoneda_map B S hS h)
-      (isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS a
-          (relativelyRepresentable_yoneda_map B S hS a) (D.F i)
+    (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_comp_iso B S hS h a
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS h)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS a)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS (h ≫ a)) (D.F i) (D.quasicoherent i))
+    (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_naturality_iso B S hS h
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS h)
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS a
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS a) (D.F i)
           (D.quasicoherent i))
-      (isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS b
-          (relativelyRepresentable_yoneda_map B S hS b) (D.F j)
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS b
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b) (D.F j)
           (D.quasicoherent j))
-      ((transitionOn B S hS (representedFamily B S hS T)
-          (representedFamilyMap B S hS T f) D.F D.transition i j
-          (representedPairLift B S hS T f a b ha hb)
-          (representedSpaceMap B S hS a) (representedSpaceMap B S hS b)
-          (representedPairLift_fst B S hS T f a b ha hb)
-          (representedPairLift_snd B S hS T f a b ha hb))))
-    (restrictModule_transitionOn_representedPairLift_comp_iso B S hS T f D h a b ha hb
+      ((Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.transitionOn B S hS (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamily B S hS T)
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedFamilyMap B S hS T f) D.F D.transition i j
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift B S hS T f a b ha hb)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_fst B S hS T f a b ha hb)
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.representedPairLift_snd B S hS T f a b ha hb))))
+    (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.restrictModule_transitionOn_representedPairLift_comp_iso B S hS T f D h a b ha hb
       ha' hb')
-    (representedZariskiModulePullbackIso_comp_iso B S hS h b
-      (relativelyRepresentable_yoneda_map B S hS h)
-      (relativelyRepresentable_yoneda_map B S hS b)
-      (relativelyRepresentable_yoneda_map B S hS (h ≫ b)) (D.F j) (D.quasicoherent j))
+    (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso_comp_iso B S hS h b
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS h)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS (h ≫ b)) (D.F j) (D.quasicoherent j))
 
 /-- `AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn_pullbackComp_iso` read on
 the underlying morphisms. -/
-public theorem zariskiTransitionOn_pullbackComp :
+public theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn_pullbackComp :
     (Scheme.Modules.pullback
-        (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).map
-          (zariskiTransitionOn B S hS T f D a b ha hb).hom ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)).map
+          (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn B S hS T f D a b ha hb).hom ≫
         (Scheme.Modules.pullbackComp
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-            (SmallEtale.schemeHom (associatedBigEtaleSite B) b.left)).hom.app
-            (representedZariskiModule B S hS (T j) (D.F j)) =
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)
+            (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) b.left)).hom.app
+            (Stacks.AlgebraicGeometry.Space.representedZariskiModule B S hS (T j) (D.F j)) =
       (Scheme.Modules.pullbackComp
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-          (SmallEtale.schemeHom (associatedBigEtaleSite B) a.left)).hom.app
-            (representedZariskiModule B S hS (T i) (D.F i)) ≫
-        (zariskiTransitionOn B S hS T f D (h ≫ a) (h ≫ b) ha' hb').hom := by
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left)
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) a.left)).hom.app
+            (Stacks.AlgebraicGeometry.Space.representedZariskiModule B S hS (T i) (D.F i)) ≫
+        (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn B S hS T f D (h ≫ a) (h ≫ b) ha' hb').hom := by
   simpa only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom] using
-    congrArg Iso.hom (zariskiTransitionOn_pullbackComp_iso B S hS T f D h a b ha hb ha' hb')
+    congrArg Iso.hom (Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn_pullbackComp_iso B S hS T f D h a b ha hb ha' hb')
 
 end Coherence
 

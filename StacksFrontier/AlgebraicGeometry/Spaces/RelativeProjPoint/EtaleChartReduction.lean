@@ -52,28 +52,30 @@ Morphisms of Spaces. This is how the source proves Stacks 084E–084H from the c
 * [Stacks Project, Tag 03IT](https://stacks.math.columbia.edu/tag/03IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X} (d : RelativeProjPoints B S hS π)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
-local instance hasPullbacks_presheaf_EtaleChartReduction (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance hasPullbacks_presheaf_EtaleChartReduction (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_EtaleChartReduction
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -81,7 +83,7 @@ local instance (priority := high) hasPullback_presheaf_EtaleChartReduction
 /-- A property of scheme morphisms invariant under isomorphism which holds for the structure
 morphism `Proj_T(g^*𝒜) ⟶ T` holds for the structure morphism of the base change of `π` along
 `g`. -/
-theorem map_fibreHom_property (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+theorem map_fibreHom_property (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (h : Q (relativeProj (d.algebra T g)).toBase) :
     Q ((BigFppfOver.toScheme B S hS).map (d.fibreHom T g)) := by
@@ -90,7 +92,7 @@ theorem map_fibreHom_property (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
 
 /-- A base-change-stable property of `Proj_T(g^*𝒜) ⟶ T` holds, in the representable sense, for
 the morphism of represented functors underlying the base change of `π` along `g`. -/
-theorem presheaf_yoneda_fibreHom {Q : MorphismProperty Scheme.{u}}
+theorem presheaf_yoneda_fibreHom {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hQ : Q.IsStableUnderBaseChange) (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (h : Q (relativeProj (d.algebra T g)).toBase) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (d.fibreHom T g)) :=
@@ -98,7 +100,7 @@ theorem presheaf_yoneda_fibreHom {Q : MorphismProperty Scheme.{u}}
   presheaf_yoneda_map_of_inverseImage B S hS hQ (d.fibreHom T g) (d.map_fibreHom_property Q T g h)
 
 /-- **A base-change-stable property of `Proj_T(g^*𝒜) ⟶ T` holds for `pullback.snd π g`.** -/
-theorem presheaf_pullback_snd {Q : MorphismProperty Scheme.{u}}
+theorem presheaf_pullback_snd {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hQ : Q.IsStableUnderBaseChange) (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (h : Q (relativeProj (d.algebra T g)).toBase) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd π g) := by
@@ -109,7 +111,7 @@ theorem presheaf_pullback_snd {Q : MorphismProperty Scheme.{u}}
   exact (d.isPullback T g).isoPullback_inv_snd
 
 /-- **A base-change-stable property of `Proj_T(g^*𝒜) ⟶ T` holds for `pullback.fst g π`.** -/
-theorem presheaf_pullback_fst {Q : MorphismProperty Scheme.{u}}
+theorem presheaf_pullback_fst {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hQ : Q.IsStableUnderBaseChange) (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (h : Q (relativeProj (d.algebra T g)).toBase) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst g π) := by
@@ -122,12 +124,12 @@ theorem presheaf_pullback_fst {Q : MorphismProperty Scheme.{u}}
 /-- **Condition (2) of Stacks 03MJ for `π`, from one surjective étale scheme point**: the base
 change of `π` along a surjective étale scheme point `g` is a surjective étale chart of `P` over
 the chart `g` of `X`, and its underlying morphism of schemes is `Proj_T(g^*𝒜) ⟶ T`. -/
-theorem holdsOnSurjectiveEtaleChart (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+theorem holdsOnSurjectiveEtaleChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (hgEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-      Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (hgSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (h : Q (relativeProj (d.algebra T g)).toBase) :
     HoldsOnSurjectiveEtaleChart B S hS Q π :=
   ⟨d.fibre T g, T, d.fibreToSpace T g, g, d.fibreHom T g,
@@ -144,9 +146,9 @@ quasi-compact. -/
 theorem isQuasiCompact_of_etalePoint (hP : IsAlgebraicSpace B S hS P)
     (hX : IsAlgebraicSpace B S hS X) (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (hgEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-      Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (hgSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (h : AlgebraicGeometry.QuasiCompact (relativeProj (d.algebra T g)).toBase) :
     IsQuasiCompact B S hS π :=
   isQuasiCompact_of_surjectiveEtale_atlas B S hS π hP hX T g
@@ -160,13 +162,13 @@ theorem isQuasiCompact_of_etalePoint (hP : IsAlgebraicSpace B S hS P)
 then `π` is locally of finite type. -/
 theorem isLocallyOfFiniteType_of_etalePoint (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (hgEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-      Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (hgSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (h : AlgebraicGeometry.LocallyOfFiniteType (relativeProj (d.algebra T g)).toBase) :
     IsLocallyOfFiniteType B S hS π :=
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   isLocallyOfFiniteType_of_holdsOnSurjectiveEtaleChart B S hS
     (d.holdsOnSurjectiveEtaleChart (@AlgebraicGeometry.LocallyOfFiniteType.{u}) T g hgEt
@@ -178,16 +180,16 @@ theorem isLocallyOfFiniteType_of_etalePoint (T : BigFppfOver B S hS) (g : yoneda
 theorem universallyClosed_of_etalePoint (hX : IsAlgebraicSpace B S hS X)
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X)
     (hgEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-      Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (hgSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g)
     (h : AlgebraicGeometry.UniversallyClosed (relativeProj (d.algebra T g)).toBase) :
     UniversallyClosed B S hS π := by
   refine universallyClosed_of_etale_atlas B S hS hX π T g
     (isSurjective_of_presheafSurjective B S hS g hgSurj)
     ((isEtale_iff_presheaf_of_yoneda B S hS g).2 hgEt) ?_
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hyon : UniversallyClosed B S hS (yoneda.map (d.fibreHom T g)) :=
     universallyClosed_yoneda_map B S hS (d.fibreHom T g)
@@ -202,9 +204,9 @@ theorem universallyClosed_of_etalePoint (hX : IsAlgebraicSpace B S hS X)
 theorem exists_etalePoint (hX : IsAlgebraicSpace B S hS X) :
     ∃ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ X),
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-        Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g ∧
+        AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g ∧
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g := by
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g := by
   obtain ⟨T, g, hsurj, het⟩ := hX.exists_atlas
   exact ⟨T, g, het, hsurj⟩
 
@@ -218,10 +220,10 @@ variable (s : RelativeProjSituation.{u, m})
 the restriction `g^*𝒜` of the graded algebra of Situation 0849 at every étale scheme point
 `g : T ⟶ X`. The restriction is the one of Stacks 084B, `s.relativeProjPoints.algebra T g`. -/
 def HoldsAtEtalePoints
-    (p : ∀ {T : Scheme.{u}}, Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra T →
+    (p : ∀ {T : AlgebraicGeometry.Scheme.{u}}, Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra T →
       Prop) : Prop :=
   ∀ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g →
     p (s.relativeProjPoints.algebra T g)
 
@@ -230,3 +232,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

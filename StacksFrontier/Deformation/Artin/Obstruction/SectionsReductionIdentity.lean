@@ -241,9 +241,10 @@ Also not stated here is the site-level form; see the "what is not done" of
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
@@ -325,7 +326,7 @@ end ObjSelf
 /-- The structure-sheaf component of the third map of the sheaf-level sequence of clause (2). -/
 def reductionUnitHom :
     SheafOfModules.unit
-        (structureRingSheaf (pullback (Over.mk t).hom q).toRingedSpace) ⟶
+        (structureRingSheaf (Limits.pullback (Over.mk t).hom q).toRingedSpace) ⟶
       (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).obj
         ((Scheme.Modules.pullback (pullback.fst (quotOver φ t).hom q)).obj
           ((tilde.functor A).obj (ModuleCat.of A A))) :=
@@ -377,7 +378,7 @@ theorem reductionUnitHom_comp_modulePullbackObjUnitIso :
             (pullback.fst (quotOver φ t).hom q).toLRSHom.toShHom).hom =
       (Scheme.Modules.pullbackPushforwardAdjunction (baseChangeMap q (quotHom φ t))).unit.app
           (SheafOfModules.unit
-            (structureRingSheaf (pullback (Over.mk t).hom q).toRingedSpace)) ≫
+            (structureRingSheaf (Limits.pullback (Over.mk t).hom q).toRingedSpace)) ≫
         (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map
           (modulePullbackObjUnitIso
             (baseChangeMap q (quotHom φ t)).toLRSHom.toShHom).hom :=
@@ -413,16 +414,16 @@ theorem reductionMap_eq_unit_comp :
 the comparison of [Stacks, Tag 01CD], and not an unspecified isomorphism of objects. -/
 theorem immersionProjectionFormulaIso_hom
     (hi : IsClosedImmersion (baseChangeMap q (quotHom φ t)))
-    (G : (pullback (quotOver φ t).hom q).Modules) :
+    (G : (Limits.pullback (quotOver φ t).hom q).Modules) :
     (immersionProjectionFormulaIso φ t q 𝓕 hi G).hom =
-      adjunctionTensorMap
+      CategoryTheory.adjunctionTensorMap
         (Scheme.Modules.pullbackPushforwardAdjunction (baseChangeMap q (quotHom φ t)))
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (pullback (Over.mk t).hom q).sheaf)))
+            (Limits.pullback (Over.mk t).hom q).sheaf)))
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (pullback (quotOver φ t).hom q).sheaf)))
+            (Limits.pullback (quotOver φ t).hom q).sheaf)))
         (comparisonNatTrans (baseChangeMap q (quotHom φ t)).toLRSHom.toShHom) G
         ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕) :=
   rfl
@@ -440,7 +441,7 @@ theorem pushforwardTensorSheafIso_eq
           ((ModuleCat.restrictScalars φ.hom).obj M)) ≪≫
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (pullback (Over.mk t).hom q).sheaf))).mapIso
+            (Limits.pullback (Over.mk t).hom q).sheaf))).mapIso
           (Iso.prod ((Scheme.Modules.pullback (pullback.fst (Over.mk t).hom q)).mapIso
               (tildePushforwardIso φ M).symm ≪≫
             affineBaseChangeIso φ t q ((tilde.functor A).obj M))
@@ -450,7 +451,7 @@ theorem pushforwardTensorSheafIso_eq
         (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).mapIso
           (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-              (pullback (quotOver φ t).hom q).sheaf))).mapIso
+              (Limits.pullback (quotOver φ t).hom q).sheaf))).mapIso
             (Iso.prod (Iso.refl ((Scheme.Modules.pullback
                 (pullback.fst (quotOver φ t).hom q)).obj ((tilde.functor A).obj M)))
               (baseChangeSheafIso φ t q 𝓕))) ≪≫
@@ -479,7 +480,7 @@ theorem pushforwardTensorSheafIso_hom
           ((ModuleCat.restrictScalars φ.hom).obj M)) ≫
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (pullback (Over.mk t).hom q).sheaf))).map
+            (Limits.pullback (Over.mk t).hom q).sheaf))).map
             (((Scheme.Modules.pullback (pullback.fst (Over.mk t).hom q)).map
                   (tildePushforwardIso φ M).inv ≫
                 (affineBaseChangeIso φ t q ((tilde.functor A).obj M)).hom) ×ₘ
@@ -489,7 +490,7 @@ theorem pushforwardTensorSheafIso_hom
             (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map
                 (((Functor.uncurry.obj
                   (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-                    (pullback (quotOver φ t).hom q).sheaf))).map
+                    (Limits.pullback (quotOver φ t).hom q).sheaf))).map
                   (𝟙 ((Scheme.Modules.pullback
                       (pullback.fst (quotOver φ t).hom q)).obj ((tilde.functor A).obj M)) ×ₘ
                     (baseChangeSheafIso φ t q 𝓕).hom)) ≫
@@ -569,7 +570,7 @@ theorem unit_comp_eq_tensorProjectionFormulaGen {X' X : Scheme.{u}} (i : X ⟶ X
       (tensorSheafUnitLeftIso X'.toRingedSpace Q).inv ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(X'.toRingedSpace).presheaf, (X'.toRingedSpace).IsSheaf⟩)).map (c ×ₘ 𝟙 Q) ≫
-          adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction i)
+          CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction i)
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨(X'.toRingedSpace).presheaf, (X'.toRingedSpace).IsSheaf⟩))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -626,42 +627,42 @@ private theorem reductionMap_eq_tensorProjectionFormulaOfUnitHom
     (γ : (Scheme.Modules.pullback (pullback.fst (quotOver φ t).hom q)).obj
           ((tilde.functor A).obj (ModuleCat.of A A)) ⟶
         SheafOfModules.unit (structureSheafRing
-          (pullback (quotOver φ t).hom q).toLocallyRingedSpace.toSheafedSpace))
+          (Limits.pullback (quotOver φ t).hom q).toLocallyRingedSpace.toSheafedSpace))
     (hγ : reductionUnitHom φ t q ≫
         (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map γ =
       (Scheme.Modules.pullbackPushforwardAdjunction (baseChangeMap q (quotHom φ t))).unit.app
           (SheafOfModules.unit
-            (structureRingSheaf (pullback (Over.mk t).hom q).toRingedSpace)) ≫
+            (structureRingSheaf (Limits.pullback (Over.mk t).hom q).toRingedSpace)) ≫
         (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map
           (modulePullbackObjUnitIso
             (baseChangeMap q (quotHom φ t)).toLRSHom.toShHom).hom) :
     reductionMap φ t q 𝓕 =
-      (tensorSheafUnitLeftIso (pullback (Over.mk t).hom q).toRingedSpace
+      (tensorSheafUnitLeftIso (Limits.pullback (Over.mk t).hom q).toRingedSpace
             ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕)).inv ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-              ⟨((pullback (Over.mk t).hom q).toRingedSpace).presheaf,
-                ((pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩)).map
+              ⟨((Limits.pullback (Over.mk t).hom q).toRingedSpace).presheaf,
+                ((Limits.pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩)).map
             (reductionUnitHom φ t q ×ₘ
               𝟙 ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕)) ≫
-          adjunctionTensorMap
+          CategoryTheory.adjunctionTensorMap
               (Scheme.Modules.pullbackPushforwardAdjunction (baseChangeMap q (quotHom φ t)))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                ⟨((pullback (Over.mk t).hom q).toRingedSpace).presheaf,
-                  ((pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩))
+                ⟨((Limits.pullback (Over.mk t).hom q).toRingedSpace).presheaf,
+                  ((Limits.pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                ⟨((pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
-                  ((pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩))
+                ⟨((Limits.pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
+                  ((Limits.pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩))
               (comparisonNatTrans (baseChangeMap q (quotHom φ t)).toLRSHom.toShHom)
               ((Scheme.Modules.pullback (pullback.fst (quotOver φ t).hom q)).obj
                 ((tilde.functor A).obj (ModuleCat.of A A)))
               ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕) ≫
             (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                    ⟨((pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
-                      ((pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩)).map
+                    ⟨((Limits.pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
+                      ((Limits.pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩)).map
                   (γ ×ₘ
                     (baseChangeSheafIso φ t q 𝓕).hom) ≫
-                (tensorSheafUnitLeftIso (pullback (quotOver φ t).hom q).toRingedSpace
+                (tensorSheafUnitLeftIso (Limits.pullback (quotOver φ t).hom q).toRingedSpace
                   ((Scheme.Modules.pullback (pullback.snd (quotOver φ t).hom q)).obj 𝓕)).hom) :=
   (reductionMap_eq_unit_comp φ t q 𝓕).trans
     (unit_comp_eq_tensorProjectionFormulaGen (baseChangeMap q (quotHom φ t))
@@ -681,33 +682,33 @@ bifunctor spelling and the `tensorSheafFunctor` spelling of
 this file. -/
 theorem reductionMap_eq_tensorProjectionFormula :
     reductionMap φ t q 𝓕 =
-      (tensorSheafUnitLeftIso (pullback (Over.mk t).hom q).toRingedSpace
+      (tensorSheafUnitLeftIso (Limits.pullback (Over.mk t).hom q).toRingedSpace
             ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕)).inv ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-              ⟨((pullback (Over.mk t).hom q).toRingedSpace).presheaf,
-                ((pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩)).map
+              ⟨((Limits.pullback (Over.mk t).hom q).toRingedSpace).presheaf,
+                ((Limits.pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩)).map
             (reductionUnitHom φ t q ×ₘ
               𝟙 ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕)) ≫
-          adjunctionTensorMap
+          CategoryTheory.adjunctionTensorMap
               (Scheme.Modules.pullbackPushforwardAdjunction (baseChangeMap q (quotHom φ t)))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                ⟨((pullback (Over.mk t).hom q).toRingedSpace).presheaf,
-                  ((pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩))
+                ⟨((Limits.pullback (Over.mk t).hom q).toRingedSpace).presheaf,
+                  ((Limits.pullback (Over.mk t).hom q).toRingedSpace).IsSheaf⟩))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                ⟨((pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
-                  ((pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩))
+                ⟨((Limits.pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
+                  ((Limits.pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩))
               (comparisonNatTrans (baseChangeMap q (quotHom φ t)).toLRSHom.toShHom)
               ((Scheme.Modules.pullback (pullback.fst (quotOver φ t).hom q)).obj
                 ((tilde.functor A).obj (ModuleCat.of A A)))
               ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕) ≫
             (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).map
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                    ⟨((pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
-                      ((pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩)).map
+                    ⟨((Limits.pullback (quotOver φ t).hom q).toRingedSpace).presheaf,
+                      ((Limits.pullback (quotOver φ t).hom q).toRingedSpace).IsSheaf⟩)).map
                   ((modulePullbackObjUnitIso
                         (pullback.fst (quotOver φ t).hom q).toLRSHom.toShHom).hom ×ₘ
                     (baseChangeSheafIso φ t q 𝓕).hom) ≫
-                (tensorSheafUnitLeftIso (pullback (quotOver φ t).hom q).toRingedSpace
+                (tensorSheafUnitLeftIso (Limits.pullback (quotOver φ t).hom q).toRingedSpace
                   ((Scheme.Modules.pullback (pullback.snd (quotOver φ t).hom q)).obj 𝓕)).hom) :=
   reductionMap_eq_tensorProjectionFormulaOfUnitHom φ t q 𝓕
     (modulePullbackObjUnitIso (pullback.fst (quotOver φ t).hom q).toLRSHom.toShHom).hom
@@ -716,3 +717,4 @@ theorem reductionMap_eq_tensorProjectionFormula :
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

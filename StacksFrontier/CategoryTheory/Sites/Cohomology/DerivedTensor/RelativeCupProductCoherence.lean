@@ -201,21 +201,21 @@ theorem adjunctionCupProduct_assoc
         B.map (B.map (adj.counit.app G₁ ×ₘ adj.counit.app G₂) ×ₘ adj.counit.app G₃)) := by
     rw [adjunctionCupProduct_pre]
     congr 1
-    slice_lhs 1 2 => rw [bifunctor_comparison_naturality A B α
+    slice_lhs 1 2 => rw [CategoryTheory.bifunctor_comparison_naturality A B α
       (adjunctionCupProduct adj A B α G₁ G₂) (𝟙 (R.obj G₃))]
     simp only [Category.assoc]
     slice_lhs 2 3 => rw [← B.map_comp, prod_comp, L.map_id, Category.id_comp,
-      adjunctionCupProduct_transpose, bifunctor_map_comp_left]
+      adjunctionCupProduct_transpose, CategoryTheory.bifunctor_map_comp_left]
   rw [hlhs, ← Category.assoc (aA (R.obj G₁) (R.obj G₂) (R.obj G₃)),
     adjunctionCupProduct_pre_post]
   congr 1
   conv_rhs => rw [L.map_comp]
   simp only [Category.assoc]
-  slice_rhs 2 3 => rw [bifunctor_comparison_naturality A B α (𝟙 (R.obj G₁))
+  slice_rhs 2 3 => rw [CategoryTheory.bifunctor_comparison_naturality A B α (𝟙 (R.obj G₁))
     (adjunctionCupProduct adj A B α G₂ G₃)]
   simp only [Category.assoc, L.map_id]
   slice_rhs 3 4 => rw [← B.map_comp, prod_comp, Category.id_comp,
-    adjunctionCupProduct_transpose, bifunctor_map_comp_right]
+    adjunctionCupProduct_transpose, CategoryTheory.bifunctor_map_comp_right]
   simp only [← Category.assoc]
   rw [Iso.eq_comp_inv]
   simp only [Category.assoc]
@@ -313,8 +313,8 @@ theorem adjunctionCupProduct_comp (G H : C₀) :
         αf.app (Rf.obj G, Rf.obj H) ≫
           B₀.map (adjf.counit.app G ×ₘ adjf.counit.app H) := by
     simp only [compComparison_app, Adjunction.comp_counit_app, Functor.map_comp, Category.assoc]
-    rw [bifunctor_map_comp_both]
-    have hnat := bifunctor_comparison_naturality B₁ B₀ αf (adjg.counit.app (Rf.obj G))
+    rw [CategoryTheory.bifunctor_map_comp_both]
+    have hnat := CategoryTheory.bifunctor_comparison_naturality B₁ B₀ αf (adjg.counit.app (Rf.obj G))
       (adjg.counit.app (Rf.obj H))
     dsimp only [Functor.comp_obj, Functor.prod_obj, Functor.id_obj] at hnat ⊢
     slice_rhs 2 3 => rw [hnat]
@@ -338,7 +338,7 @@ attribute [local instance] HasDerivedCategory.standard
 pair: `(P, Q) ↦ P ⊗^L_𝒪 Q`.  This is the shape the abstract cup product consumes, and it is the
 same bifunctor `Stacks.Cohomology.RelativeCupProductOnRingedTopoi.relativeCupProduct` is built
 from. -/
-abbrev uncurriedDerivedTensor (W : RingedSite.{u, u, u})
+abbrev uncurriedDerivedTensor (W : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]
@@ -357,7 +357,7 @@ section OneMorphism
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -374,11 +374,11 @@ variable {X Y : RingedSite.{u, u, u}}
     HomologicalComplex.HasMapBifunctor P Q
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- Associativity of the relative cup product of [Stacks, Tag 0B6C] over arbitrary associativity
 constraints: for `K`, `L`, `M` in `D(𝒪)` the square
@@ -495,7 +495,7 @@ section TwoMorphisms
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -520,14 +520,14 @@ variable {X Y Z : RingedSite.{u, u, u}}
     HomologicalComplex.HasMapBifunctor P Q
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (f' : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (f' : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
   [(pullbackOnHomotopy f').HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosf' : f'.u.IsMorphismOfSites Z.J Y.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Z.J Y.J))
 
 /-- The relative cup product of [Stacks, Tag 0B6C] is compatible with the composite
 *adjunction*: for `f : (Sh(C), 𝒪) ⟶ (Sh(C'), 𝒪')`, `f' : (Sh(C'), 𝒪') ⟶ (Sh(C''), 𝒪'')` and

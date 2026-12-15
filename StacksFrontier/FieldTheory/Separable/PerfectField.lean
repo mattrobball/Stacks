@@ -16,6 +16,7 @@ type has a transcendence basis over which it is separably generated.
   separable; this is Mathlib's instance, as a term with `k` and `K` explicit.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Every extension of a perfect field is separable in the sense of
@@ -26,3 +27,4 @@ lemma Algebra.isTranscendentalSeparable_of_perfectField (k K : Type*) [Field k] 
   inferInstance
 
 end
+end Stacks

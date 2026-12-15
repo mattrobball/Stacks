@@ -42,9 +42,10 @@ statements.
 * [Stacks Project, Tag 03KR](https://stacks.math.columbia.edu/tag/03KR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -78,17 +79,18 @@ private lemma diagonal_comp_isPullback
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03KL.** Local separatedness of a morphism of algebraic spaces is
 preserved by arbitrary base change of its target. -/
 theorem isLocallySeparated_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : IsLocallySeparated B S hS f) :
     IsLocallySeparated B S hS (pullback.snd f g) := by
   let P := MorphismProperty.presheaf <| MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : P.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
@@ -98,21 +100,22 @@ theorem isLocallySeparated_baseChange
 /-- **Stacks 03KR.** If a composite is locally separated, so is its first
 factor. -/
 theorem isLocallySeparated_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (g : Y ⟶ Z)
     (hfg : IsLocallySeparated B S hS (f ≫ g)) :
     IsLocallySeparated B S hS f := by
   let P : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have : P.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
   change IsImmersion B S hS (pullback.diagonal (f ≫ g)) at hfg
   change IsImmersion B S hS (pullback.diagonal f)
-  exact MorphismProperty.of_isPullback (diagonal_comp_isPullback f g) hfg
+  exact MorphismProperty.of_isPullback (CategoryTheory.Limits.diagonal_comp_isPullback f g) hfg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,9 +68,9 @@ but the tag asserts nothing about it.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -125,8 +125,8 @@ section Extension
 /-- An open immersion `j : U ⟶ Y` *extends compact objects up to summands* when every compact
 object of `D_QCoh(𝒪_U)` is a retract of the restriction of a compact object of `D_QCoh(𝒪_Y)`. -/
 def ExtendsCompactUpToSummand {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j] : Prop :=
-  ∀ P : Stacks.Duality.quasiCoherentDerivedCategory U, IsCompactObject.{u} P →
-    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} R ∧
+  ∀ P : Stacks.Duality.quasiCoherentDerivedCategory U, CategoryTheory.IsCompactObject.{u} P →
+    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} R ∧
       Nonempty (Retract P ((restrictedDerivedRestrict j).obj R))
 
 /-- Extension up to summands only depends on the open immersion. -/
@@ -165,7 +165,7 @@ theorem extendsCompactUpToSummand_of_iso {U Y : Scheme.{u}} [CompactSpace U] (e 
   intro P hP
   obtain ⟨_, _⟩ := additive_and_preservesColimits_pushforward e.inv
   refine ⟨(restrictedDerivedRestrict e.inv).obj P,
-    isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction e.inv) hP,
+    CategoryTheory.isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction e.inv) hP,
     ⟨Retract.ofIso ?_⟩⟩
   exact (restrictedDerivedRestrictIdObjIso P).symm ≪≫
     restrictedDerivedRestrictCongrObjIso e.hom_inv_id.symm P ≪≫
@@ -196,8 +196,8 @@ quasi-separated scheme covered by a quasi-compact open `j_U : U ⟶ Y` and an af
 ([Stacks, Tag 08EK] for compact objects), and `P ⊕ P[1]` and `Q` glue ([Stacks, Tag 08DG]) to an
 object compact because both of its restrictions are. -/
 theorem exists_isCompactObject_restrict_iso_biprod_shift_of_step
-    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hP : IsCompactObject.{u} P) :
-    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} R ∧
+    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hP : CategoryTheory.IsCompactObject.{u} P) :
+    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} R ∧
       Nonempty ((restrictedDerivedRestrict jU).obj R ≅ P ⊞ P⟦(1 : ℤ)⟧) := by
   let adjU := restrictedDerivedRestrictAdjunction jU
   let adjV := restrictedDerivedRestrictAdjunction jV
@@ -241,8 +241,8 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift_of_step
   have hker : ∀ N : Stacks.Duality.quasiCoherentDerivedCategory Y,
       IsZero ((restrictedDerivedRestrict jV).obj N) → IsIso (adjU.unit.app N) :=
     fun N hN => isIso_unit_of_isZero_restrict jU jV f iU hsq hcov N hN
-  have hPW : IsCompactObject.{u} ((restrictedDerivedRestrict iU).obj P) :=
-    isCompactObject_map_of_adjunction adjU' hP
+  have hPW : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict iU).obj P) :=
+    CategoryTheory.isCompactObject_map_of_adjunction adjU' hP
   obtain ⟨Q, hQc, ⟨eQ⟩⟩ := exists_isCompactObject_restrict_iso_biprod_shift f
     ((restrictedDerivedRestrict iU).obj P) hPW
   let φ : (restrictedDerivedRestrict iU).obj (P ⊞ P⟦(1 : ℤ)⟧) ≅
@@ -250,10 +250,10 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift_of_step
     (restrictedDerivedRestrict iU).mapBiprod _ _ ≪≫
       biprod.mapIso (Iso.refl _) (((restrictedDerivedRestrict iU).commShiftIso (1 : ℤ)).app _) ≪≫
       eQ.symm
-  obtain ⟨R, ⟨eU⟩, ⟨eV⟩⟩ := exists_glue adjU adjV adjV' βVU βUV (P ⊞ P⟦(1 : ℤ)⟧) Q φ
-  exact ⟨R, isCompactObject_of_isCompactObject_restrict adjU adjV hker R
-    (isCompactObject_of_iso eU (isCompactObject_biprod hP (isCompactObject_shift hP 1)))
-    (isCompactObject_of_iso eV hQc), ⟨eU⟩⟩
+  obtain ⟨R, ⟨eU⟩, ⟨eV⟩⟩ := CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV' βVU βUV (P ⊞ P⟦(1 : ℤ)⟧) Q φ
+  exact ⟨R, CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV hker R
+    (CategoryTheory.isCompactObject_of_iso eU (CategoryTheory.isCompactObject_biprod hP (CategoryTheory.isCompactObject_shift hP 1)))
+    (CategoryTheory.isCompactObject_of_iso eV hQc), ⟨eU⟩⟩
 
 include hsq hcov in
 /-- The inductive step in the form of `ExtendsCompactUpToSummand`: `P` is a retract of
@@ -385,8 +385,8 @@ quasi-separated and `U ⊆ X` a quasi-compact open. Every compact object `P` of 
 retract of the restriction of a compact object of `D_QCoh(𝒪_X)`. -/
 theorem exists_isCompactObject_retract_restrict (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact (U : Set X))
-    (P : Stacks.Duality.quasiCoherentDerivedCategory U.toScheme) (hP : IsCompactObject.{u} P) :
-    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory X, IsCompactObject.{u} R ∧
+    (P : Stacks.Duality.quasiCoherentDerivedCategory U.toScheme) (hP : CategoryTheory.IsCompactObject.{u} P) :
+    ∃ R : Stacks.Duality.quasiCoherentDerivedCategory X, CategoryTheory.IsCompactObject.{u} R ∧
       Nonempty (Retract P ((restrictedDerivedRestrict U.ι).obj R)) := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   obtain ⟨s, hs, hX⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens
@@ -427,7 +427,7 @@ def retractOfModel {C : Type*} [Category C] [Abelian C] (h₁ : HasDerivedCatego
 private theorem exists_isPerfectComplex_retract_locallySmall (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact (U : Set X))
     (P : DerivedCategory U.toScheme.Modules)
-    (hP : @IsPerfect U.toScheme.toRingedSpace (Scheme.Modules.hasDerivedCategory U.toScheme) P) :
+    (hP : @IsPerfect U.toScheme.toRingedSpace (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory U.toScheme) P) :
     ∃ M : CochainComplex X.Modules ℤ, IsPerfectComplex (X := X.toRingedSpace) M ∧
       Nonempty (Retract P (DerivedCategory.Q.obj
         (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -435,13 +435,13 @@ private theorem exists_isPerfectComplex_retract_locallySmall (X : Scheme.{u})
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   have : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
   let P' : Stacks.Duality.quasiCoherentDerivedCategory U.toScheme :=
-    ⟨P, isQuasicoherentDerived_of_isPseudoCoherent U.toScheme P
-      (RingedSpace.IsPerfect.isPseudoCoherent hP)⟩
+    ⟨P, AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent U.toScheme P
+      (AlgebraicGeometry.RingedSpace.IsPerfect.isPseudoCoherent hP)⟩
   obtain ⟨R, hR, ⟨ρ⟩⟩ := exists_isCompactObject_retract_restrict X U hU P'
     (Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect U.toScheme P' hP)
   obtain ⟨M, hM, ⟨eR⟩⟩ : ∃ M : CochainComplex X.Modules ℤ,
       IsPerfectComplex (X := X.toRingedSpace) M ∧
-        Nonempty ((@DerivedCategory.Q X.Modules _ _ (Scheme.Modules.hasDerivedCategory X)).obj M ≅
+        Nonempty ((@DerivedCategory.Q X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)).obj M ≅
           R.obj) :=
     Stacks.Duality.QcqsPerfect.isPerfect_of_isCompactObject_of_qcqs X R hR
   exact ⟨M, hM, ⟨(ρ.map (DerivedCategoryB.derivedCategoryB (A := U.toScheme.Modules)
@@ -466,7 +466,7 @@ theorem exists_isPerfectComplex_retract_of_isPerfect_of_qcqs (X : Scheme.{u}) [C
         (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           M))) := by
   let hs : HasDerivedCategory.{u} U.toScheme.Modules :=
-    Scheme.Modules.hasDerivedCategory U.toScheme
+    AlgebraicGeometry.Scheme.Modules.hasDerivedCategory U.toScheme
   let Q₁ := @DerivedCategory.Q U.toScheme.Modules _ _ hd
   let Qs := @DerivedCategory.Q U.toScheme.Modules _ _ hs
   let E := Q₁.objPreimage P

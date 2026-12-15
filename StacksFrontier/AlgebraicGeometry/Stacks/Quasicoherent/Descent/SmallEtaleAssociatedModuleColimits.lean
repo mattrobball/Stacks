@@ -105,15 +105,17 @@ clauses to the sections description with no further mathematics.
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK vK u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor of the small étale site of `S`, retyped so that its source
 carries the category instance of `SheafOfModules.{u} S.ringCatSheaf`.
@@ -222,3 +224,4 @@ public theorem preservesColimitsOfSize_of_isoAssociatedModule
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -88,20 +88,20 @@ namespace AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The ringed site of the big fppf site of `S` built here is the one of
 `AlgebraicGeometry.bigFppfOverRingedSite`: same category, same topology, same structure
 presheaf, and the two sheaf conditions are proofs of one proposition. -/
-public theorem baseRingedSite_fppf :
-    baseRingedSite B S hS .fppf = bigFppfOverRingedSite B S hS := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite_fppf :
+    Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS .fppf = Stacks.AlgebraicGeometry.bigFppfOverRingedSite B S hS := rfl
 
 /-- The sheaf of rings of the big `τ`-ringed site over `S` is the coefficient sheaf for modules
 there: a sheaf of modules on `baseRingedSite B S hS τ` *is* one over
 `AlgebraicGeometry.FibredSite.baseRingStructureSheaf`, with no comparison. -/
-public theorem baseRingedSite_ringSheaf (τ : SiteKind) :
-    (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O) =
-      FibredSite.baseRingStructureSheaf B S hS τ := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite_ringSheaf (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O) =
+      Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ := rfl
 
 /-- **Every open cover of the scheme underlying an object of `(Sch/S)` is refined by a covering
 family of the big `τ`-site**, for every one of the five topologies.
@@ -109,17 +109,17 @@ family of the big `τ`-site**, for every one of the five topologies.
 The family is the one cut out by the open cover itself, whose members are open immersions, and
 `AlgebraicGeometry.BigFppfOver.sieve₀_mem_baseTopology_of_isOpenImmersion` says that a jointly
 surjective family of open immersions covers for each of the five covering predicates. -/
-public theorem baseOver_openCoverData (τ : SiteKind) :
-    ∀ {T : BigFppfOver B S hS}
-      (U : (BigFppfOver.toScheme B S hS).obj T →
-        ((BigFppfOver.toScheme B S hS).obj T).Opens),
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseOver_openCoverData (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    ∀ {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+      (U : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T →
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).Opens),
       IsOpenCover U →
-      ∃ (I : Type (u + 1)) (W : I → BigFppfOver B S hS) (a : ∀ i, W i ⟶ T)
-        (r : I → (BigFppfOver.toScheme B S hS).obj T),
-        Sieve.ofArrows W a ∈ baseOverTopology B S hS τ T ∧
-          ∀ i y, (BigFppfOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
+      ∃ (I : Type (u + 1)) (W : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : ∀ i, W i ⟶ T)
+        (r : I → (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T),
+        Sieve.ofArrows W a ∈ Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ T ∧
+          ∀ i y, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
-  let F := BigFppfOver.toScheme B S hS
+  let F := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let X := F.obj T
   let U' : ULift.{u + 1, u} X → X.Opens := fun i => U i.down
   have hU' : IsOpenCover U' := by
@@ -127,19 +127,19 @@ public theorem baseOver_openCoverData (τ : SiteKind) :
     simpa [U'] using hU
   let O : X.OpenCover.{u + 1} := X.openCoverOfIsOpenCover U' hU'
   let V : O.I₀ → B.Schemes := fun i =>
-    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.property⟩
+    ⟨O.X i, Stacks.AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.property⟩
   let f : ∀ i, V i ⟶ T.left := fun i => ⟨O.f i⟩
   let E : PreZeroHypercover.{u + 1} T.left := ⟨O.I₀, V, f⟩
-  let W : O.I₀ → BigFppfOver B S hS := fun i => Over.mk (f i ≫ T.hom)
+  let W : O.I₀ → Stacks.AlgebraicGeometry.BigFppfOver B S hS := fun i => Over.mk (f i ≫ T.hom)
   let a : ∀ i, W i ⟶ T := fun i => Over.homMk (f i) (by simp [W])
   have hsurj : ∀ x : ↥(B.inclusion.obj T.left), ∃ i, x ∈ Set.range ⇑(B.inclusion.map (E.f i)) :=
     ((Scheme.presieve₀_mem_precoverage_iff O.toPreZeroHypercover).1 O.mem₀).1
   have himm : ∀ i, IsOpenImmersion (B.inclusion.map (E.f i)) := fun i =>
     inferInstanceAs (IsOpenImmersion (O.f i))
-  have hcover : Sieve.ofArrows W a ∈ baseOverTopology B S hS τ T := by
+  have hcover : Sieve.ofArrows W a ∈ Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ T := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
     change Sieve.ofArrows V f ∈ B.baseTopology τ T.left
-    exact sieve₀_mem_baseTopology_of_isOpenImmersion B τ E hsurj himm
+    exact Stacks.AlgebraicGeometry.BigFppfOver.sieve₀_mem_baseTopology_of_isOpenImmersion B τ E hsurj himm
   refine ⟨O.I₀, W, a, fun i => i.down, hcover, fun i y => ?_⟩
   change y.val ∈ U' i
   simpa [U'] using y.property
@@ -151,12 +151,12 @@ end BigFppfOver
 This is `AlgebraicGeometry.RingedSite.isLocallyRinged_globalFunctions`, Stacks 04EU for a site
 of schemes carrying global functions, fed the open-cover refinement
 `AlgebraicGeometry.BigFppfOver.baseOver_openCoverData`. -/
-public theorem baseRingedSite_isLocallyRinged (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (τ : SiteKind) :
-    RingedSite.IsLocallyRinged (BigFppfOver.baseRingedSite B S hS τ) :=
-  RingedSite.isLocallyRinged_globalFunctions _ (BigFppfOver.toScheme B S hS)
-    (BigFppfOver.baseRingedSite B S hS τ).O.property
-    (BigFppfOver.baseOver_openCoverData B S hS τ)
+public theorem _root_.Stacks.AlgebraicGeometry.baseRingedSite_isLocallyRinged (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ) :=
+  Stacks.AlgebraicGeometry.RingedSite.isLocallyRinged_globalFunctions _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.property
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOver_openCoverData B S hS τ)
 
 end AlgebraicGeometry
 
@@ -164,56 +164,56 @@ namespace Stacks.Picard.BaseSites
 
 open _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : AlgebraicGeometry.SiteKind)
 
 /-- The abelian group structure on the Picard group of the big `τ`-ringed site, named because
 instance search does not find it through the universe constraints of a ringed site. -/
 @[instance_reducible]
 public def basePicardGroupAddCommGroup :
     AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup
-      (BigFppfOver.baseRingedSite B S hS τ).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property) :=
+      (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property) :=
   Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup
-    (BigFppfOver.baseRingedSite B S hS τ).O.obj
-    (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property
+    (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property
 
 attribute [local instance] Stacks.Picard.BaseSites.basePicardGroupAddCommGroup
 
-variable [HasExt.{t} (Sheaf (BigFppfOver.baseRingedSite B S hS τ).J AddCommGrpCat.{u})]
+variable [HasExt.{t} (Sheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).J AddCommGrpCat.{u})]
 
 /-- **Tag 040E on the big `τ`-site of a scheme, at every one of the five topologies.** For a
 scheme `S` in a big fppf site containing it there is a canonical isomorphism of abelian groups
 `H¹_τ(S, 𝐆_m) = Pic(𝒪_τ)` on the big `τ`-site over `S`. -/
 public def baseH1UnitsAddEquivPicardGroup :
     Sheaf.H (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf
-        (BigFppfOver.baseRingedSite B S hS τ)) 1 ≃+
-      Stacks.SheafOfModules.Picard.PicardGroup (BigFppfOver.baseRingedSite B S hS τ).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property :=
+        (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ)) 1 ≃+
+      Stacks.SheafOfModules.Picard.PicardGroup (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property :=
   Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup'
-    (BigFppfOver.baseRingedSite B S hS τ) (baseRingedSite_isLocallyRinged B S hS τ)
+    (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ) (AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ)
 
 /-- The identification on the big `τ`-site is the canonical one: its inverse sends the class of
 an invertible module to the first cohomology class of its torsor of local generators. -/
 public theorem baseH1UnitsAddEquivPicardGroup_symm_classOf
     (L : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O))
-    (hL : Stacks.SheafOfModules.IsInvertible (BigFppfOver.baseRingedSite B S hS τ).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (BigFppfOver.baseRingedSite B S hS τ).O).property L) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O))
+    (hL : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property L) :
     (baseH1UnitsAddEquivPicardGroup B S hS τ).symm
-        (Stacks.SheafOfModules.Picard.classOf (BigFppfOver.baseRingedSite B S hS τ).O.obj
+        (Stacks.SheafOfModules.Picard.classOf (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
           (Stacks.SheafOfModules.Tensor.ringSheaf
-              (BigFppfOver.baseRingedSite B S hS τ).O).property L hL) =
+              (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property L hL) =
       Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
         (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf
-          (BigFppfOver.baseRingedSite B S hS τ))
+          (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ))
         (Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid
             (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf
-              (BigFppfOver.baseRingedSite B S hS τ)))
+              (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ)))
           (Stacks.Cohomology.Torsors.Generators.generatorTorsor'
-            (BigFppfOver.baseRingedSite B S hS τ)
-            (baseRingedSite_isLocallyRinged B S hS τ) L hL).torsor) :=
+            (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ)
+            (AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ) L hL).torsor) :=
   Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup_symm_classOf'
-    (BigFppfOver.baseRingedSite B S hS τ) (baseRingedSite_isLocallyRinged B S hS τ) L hL
+    (AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ) (AlgebraicGeometry.baseRingedSite_isLocallyRinged B S hS τ) L hL
 
 end Stacks.Picard.BaseSites
 

@@ -98,15 +98,17 @@ is already tagged at its own statement.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (X : SmallEtale B S hS F)
 
@@ -138,7 +140,7 @@ factors in the slice through an object whose underlying chart is affine. -/
 private theorem exists_factorization_through_affine (Z W : Over X) (g : W ⟶ Z)
     (hg : (Sieve.overEquiv Z).symm
       (Sieve.coverByImage (AffineEtale.inclusion B S hS F) Z.left) g) :
-    ∃ (A : Over X) (_ : IsAffine (chartScheme A.left)) (l : W ⟶ A) (m : A ⟶ Z), g = l ≫ m := by
+    ∃ (A : Over X) (_ : AlgebraicGeometry.IsAffine (chartScheme A.left)) (l : W ⟶ A) (m : A ⟶ Z), g = l ≫ m := by
   obtain ⟨⟨A, lift, map, fac⟩⟩ := hg
   refine ⟨Over.mk (map ≫ Z.hom), A.property, Over.homMk lift (by
     change lift ≫ map ≫ Z.hom = W.hom
@@ -151,7 +153,7 @@ of `φ` is surjective over every object of the slice at `X` whose underlying sch
 then `φ` is locally surjective: every section is, on an affine covering, in the image. -/
 theorem isLocallySurjective_of_surjective_app_of_isAffine
     {M N : SheafOfModules.{m} (sliceRingSheaf B S hS F hF X)} (φ : M ⟶ N)
-    (h : ∀ Z : Over X, IsAffine (chartScheme Z.left) →
+    (h : ∀ Z : Over X, AlgebraicGeometry.IsAffine (chartScheme Z.left) →
       Function.Surjective (φ.val.app (op Z)).hom) :
     PresheafOfModules.IsLocallySurjective ((topology B S hS F).over X) φ.val := by
   constructor
@@ -172,7 +174,7 @@ include hF in
 two sections with the same image agree on an affine covering. -/
 theorem isLocallyInjective_of_injective_app_of_isAffine
     {M N : SheafOfModules.{m} (sliceRingSheaf B S hS F hF X)} (φ : M ⟶ N)
-    (h : ∀ Z : Over X, IsAffine (chartScheme Z.left) →
+    (h : ∀ Z : Over X, AlgebraicGeometry.IsAffine (chartScheme Z.left) →
       Function.Injective (φ.val.app (op Z)).hom) :
     PresheafOfModules.IsLocallyInjective ((topology B S hS F).over X) φ.val := by
   constructor
@@ -204,7 +206,7 @@ affine charts cover, so the morphism is locally bijective, and a locally bijecti
 sheaves of modules is invertible. -/
 theorem isIso_of_bijective_app_of_isAffine
     {M N : SheafOfModules.{m} (sliceRingSheaf B S hS F hF X)} (φ : M ⟶ N)
-    (h : ∀ Z : Over X, IsAffine (chartScheme Z.left) →
+    (h : ∀ Z : Over X, AlgebraicGeometry.IsAffine (chartScheme Z.left) →
       Function.Bijective (φ.val.app (op Z)).hom) :
     IsIso φ :=
   have := isLocallyInjective_of_injective_app_of_isAffine B S hS F hF X φ
@@ -225,7 +227,7 @@ theorem exists_sliceAssociatedModule_iso_of_bijective_app
     (hM : Presheaf.IsSheaf ((topology B S hS F).over X)
       (Stacks.Sites.associatedPresheaf (chartScheme X) M (sliceToOver B S hS F X)))
     (φ : sliceAssociatedModule B S hS F hF X M hM ⟶ sliceModule B S hS F hF X G)
-    (h : ∀ Z : Over X, IsAffine (chartScheme Z.left) →
+    (h : ∀ Z : Over X, AlgebraicGeometry.IsAffine (chartScheme Z.left) →
       Function.Bijective (φ.val.app (op Z)).hom) :
     Nonempty (sliceModule B S hS F hF X G ≅ sliceAssociatedModule B S hS F hF X M hM) :=
   have := isIso_of_bijective_app_of_isAffine B S hS F hF X φ h
@@ -251,8 +253,9 @@ theorem exists_bijective_comparison_of_exists_iso
 end AlgebraicGeometry.Space.SmallEtale
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -271,13 +274,13 @@ itself, which Stacks obtains from Tags 03DV and 0GN7; see the implementation not
 `StacksFrontier.AlgebraicGeometry.Spaces.SliceAssociatedModuleEssSurj`.  No `@[stacks]` attribute
 is claimed. -/
 theorem isCartesianOnAffineCharts_of_exists_comparison (G : Modules.{u, u} B S hS F hF)
-    (hcomp : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
+    (hcomp : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
       ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
         (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
           (Stacks.Sites.associatedPresheaf (chartScheme Y) M
             (sliceToOver B S hS F Y)))
         (φ : sliceAssociatedModule B S hS F hF Y M hM ⟶ sliceModule B S hS F hF Y G),
-        ∀ Z : Over Y, IsAffine (chartScheme Z.left) →
+        ∀ Z : Over Y, AlgebraicGeometry.IsAffine (chartScheme Z.left) →
           Function.Bijective (φ.val.app (op Z)).hom) :
     IsCartesianOnAffineCharts G :=
   isCartesianOnAffineCharts_of_essSurj B S hS F hF G fun Y hY => by
@@ -289,3 +292,4 @@ theorem isCartesianOnAffineCharts_of_exists_comparison (G : Modules.{u, u} B S h
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

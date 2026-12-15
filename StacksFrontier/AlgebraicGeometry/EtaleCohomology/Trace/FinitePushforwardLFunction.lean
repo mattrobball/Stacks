@@ -52,15 +52,15 @@ public theorem EulerSystem.eulerProduct_eq_of_fibres {Λ : Type v} [CommRing Λ]
 /-- The structural map to a residue field of a composite. -/
 public theorem fieldToResidue_comp {k : Type u} [Field k] {Z W : Scheme.{u}} (g : Z ⟶ W)
     (h : W ⟶ Spec (.of k)) (z : Z) :
-    fieldToResidue (g ≫ h) z = fieldToResidue h (g z) ≫ g.residueFieldMap z := by
-  simp only [fieldToResidue, fieldToStalk, Scheme.Hom.comp_appTop, Category.assoc,
+    AlgebraicGeometry.fieldToResidue (g ≫ h) z = AlgebraicGeometry.fieldToResidue h (g z) ≫ g.residueFieldMap z := by
+  simp only [AlgebraicGeometry.fieldToResidue, AlgebraicGeometry.fieldToStalk, Scheme.Hom.comp_appTop, Category.assoc,
     Scheme.residue_residueFieldMap]
   congr 2
   exact (g.germ_stalkMap_assoc ⊤ z trivial _).symm
 
 section Points
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {k : Type u} [Field k]
   (fY : Y.obj ⟶ Spec (.of k))
 
 /-- **The degree is multiplicative in a finite cover**: `deg x = deg y · [κ(x) : κ(y)]`. -/
@@ -68,12 +68,12 @@ public theorem residueDegree_comp (y : Y.obj) (x : {x : X.obj // (fS B f) x = y}
     residueDegree (fS B f ≫ fY) x.val = residueDegree fY y * fiberDegree B f y x := by
   obtain ⟨x, rfl⟩ := x
   let : Algebra k (Y.obj.residueField ((fS B f) x)) :=
-    (fieldToResidue fY ((fS B f) x)).hom.toAlgebra
-  let : Algebra k (X.obj.residueField x) := (fieldToResidue (fS B f ≫ fY) x).hom.toAlgebra
+    (AlgebraicGeometry.fieldToResidue fY ((fS B f) x)).hom.toAlgebra
+  let : Algebra k (X.obj.residueField x) := (AlgebraicGeometry.fieldToResidue (fS B f ≫ fY) x).hom.toAlgebra
   let := fiberResidueAlgebra (fS B f) ((fS B f) x) ⟨x, rfl⟩
   have : IsScalarTower k (Y.obj.residueField ((fS B f) x)) (X.obj.residueField x) := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
-    change (fieldToResidue (fS B f ≫ fY) x).hom r = _
+    change (AlgebraicGeometry.fieldToResidue (fS B f ≫ fY) x).hom r = _
     rw [fieldToResidue_comp]
     rfl
   exact (Module.finrank_mul_finrank k (Y.obj.residueField ((fS B f) x)) (X.obj.residueField x)).symm
@@ -121,48 +121,48 @@ section LocalFactor
 
 attribute [local instance] ModuleCat.hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) [IsFinite (fS B f)] (Λ : Type)
-  [CommRing Λ] (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-  (hfin : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) [IsFinite (fS B f)] (Λ : Type)
+  [CommRing Λ] (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj G))
   {k : Type u} [Field k] [Finite k] (fY : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fY]
 
 /-- **The Frobenius of `f_* G` at a closed point**, read on Mathlib's small étale site, has the
 local factor of the stalk map of `f_* G` along the geometric Frobenius of `ȳ`. -/
 public theorem charSeries_closedPointFrobenius_moduleDirectImage (y : closedPoints Y.obj) (n : ℕ) :
     haveI := finite_residueField fY y.val y.property
-    haveI := finite_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)
-      (moduleDirectImage B f Λ G) (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _)
-    haveI := projective_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G)
+    haveI := AlgebraicGeometry.finite_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)
+      (AlgebraicGeometry.moduleDirectImage B f Λ G) (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _)
+    haveI := projective_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G)
       (geometricPointAt Y.obj y.val) (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj _)
     haveI : Module.Finite Λ (pushforwardStalkAt B f Λ G y.val) :=
       finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _
     haveI : Module.Projective Λ (pushforwardStalkAt B f Λ G y.val) :=
       projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj _
     ProjectiveDeterminant.charSeries
-        (closedPointFrobenius.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY y) n =
+        (closedPointFrobenius.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY y) n =
       ProjectiveDeterminant.charSeries
         (pushforwardStalkGalois B f Λ G y.val (residueGeometricFrobenius Y.obj y.val)) n := by
   have := finite_residueField fY y.val y.property
-  have := finite_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)
-    (moduleDirectImage B f Λ G) (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _)
-  have := projective_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)
+    (AlgebraicGeometry.moduleDirectImage B f Λ G) (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _)
+  have := projective_sheafFiber_sheafEquiv.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G)
     (geometricPointAt Y.obj y.val) (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj _)
   have : Module.Finite Λ (pushforwardStalkAt B f Λ G y.val) :=
     finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin _
   have : Module.Projective Λ (pushforwardStalkAt B f Λ G y.val) :=
     projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj _
-  let e := (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)).app
-    (moduleDirectImage B f Λ G)
+  let e := (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B Y Λ (geometricPointAt Y.obj y.val)).app
+    (AlgebraicGeometry.moduleDirectImage B f Λ G)
   have hnat : e.inv ≫ frobeniusStalk (ModuleCat.{u + 1} Λ) Y.obj y.val
-      ((SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} Λ)).functor.obj
-        (moduleDirectImage B f Λ G)) =
-      (geometricPointStalkMap B Y.obj Y.property (frobeniusPointHom Y.obj y.val)
-        (ModuleCat.{u + 1} Λ)).app (moduleDirectImage B f Λ G).obj ≫ e.inv := by
-    have h := NatTrans.congr_app (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B Y
-      Λ (frobeniusPointHom Y.obj y.val)) (moduleDirectImage B f Λ G)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} Λ)).functor.obj
+        (AlgebraicGeometry.moduleDirectImage B f Λ G)) =
+      (AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property (frobeniusPointHom Y.obj y.val)
+        (ModuleCat.{u + 1} Λ)).app (AlgebraicGeometry.moduleDirectImage B f Λ G).obj ≫ e.inv := by
+    have h := NatTrans.congr_app (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B Y
+      Λ (frobeniusPointHom Y.obj y.val)) (AlgebraicGeometry.moduleDirectImage B f Λ G)
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h
     exact h
   have hfr : frobeniusPointHom Y.obj y.val = galoisPow B y.val (residueGeometricFrobenius Y.obj
@@ -172,13 +172,13 @@ public theorem charSeries_closedPointFrobenius_moduleDirectImage (y : closedPoin
     rfl
   rw [hfr] at hnat
   have hfrob : frobeniusStalk (ModuleCat.{u + 1} Λ) Y.obj y.val
-      ((SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} Λ)).functor.obj
-        (moduleDirectImage B f Λ G)) =
-      e.hom ≫ (geometricPointStalkMap B Y.obj Y.property
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} Λ)).functor.obj
+        (AlgebraicGeometry.moduleDirectImage B f Λ G)) =
+      e.hom ≫ (AlgebraicGeometry.geometricPointStalkMap B Y.obj Y.property
         (galoisPow B y.val (residueGeometricFrobenius Y.obj y.val) 1)
-        (ModuleCat.{u + 1} Λ)).app (moduleDirectImage B f Λ G).obj ≫ e.inv :=
+        (ModuleCat.{u + 1} Λ)).app (AlgebraicGeometry.moduleDirectImage B f Λ G).obj ≫ e.inv :=
     (Iso.hom_inv_id_assoc e _).symm.trans (congrArg (e.hom ≫ ·) hnat)
-  have h : closedPointFrobenius.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY y =
+  have h : closedPointFrobenius.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY y =
       e.toLinearEquiv.symm.conj
         (pushforwardStalkGalois B f Λ G y.val (residueGeometricFrobenius Y.obj y.val)) :=
     LinearMap.ext fun v => congrArg (fun g => g.hom v) hfrob
@@ -216,7 +216,7 @@ public theorem mem_closedFiber (x : closedPoints X.obj) (y : closedPoints Y.obj)
 /-- **The local factor of `f_* G` at a closed point `y` is the product of the local factors of `G`
 at the closed points over `y`.** -/
 public theorem finiteProjectiveLocalCharSeries_moduleDirectImage (y : closedPoints Y.obj) :
-    finiteProjectiveLocalCharSeries.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY
+    finiteProjectiveLocalCharSeries.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY
         (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
         (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj) y =
       ∏ x ∈ closedFiber B f fY y,
@@ -239,13 +239,13 @@ public theorem finiteProjectiveLocalCharSeries_moduleDirectImage (y : closedPoin
 
 /-- The local Euler factor of `f_* G` at `y` is the product of those of `G` over `y`. -/
 public theorem finiteProjectiveLocalFactor_moduleDirectImage (y : closedPoints Y.obj) :
-    finiteProjectiveLocalFactor.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY
+    finiteProjectiveLocalFactor.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY
         (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
         (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj) y =
       ∏ x ∈ closedFiber B f fY y,
         finiteProjectiveLocalFactor.{u, u + 1, 0} B X Λ G (fS B f ≫ fY) hfin hproj x := by
   have hY := finiteProjectiveLocalCharSeries_mul_localFactor.{u, u + 1, 0} B Y Λ
-    (moduleDirectImage B f Λ G) fY (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
+    (AlgebraicGeometry.moduleDirectImage B f Λ G) fY (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
     (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj) y
   have hX := fun x => finiteProjectiveLocalCharSeries_mul_localFactor.{u, u + 1, 0} B X Λ G
     (fS B f ≫ fY) hfin hproj x
@@ -254,7 +254,7 @@ public theorem finiteProjectiveLocalFactor_moduleDirectImage (y : closedPoints Y
     finiteProjectiveLocalCharSeries.{u, u + 1, 0} B X Λ G (fS B f ≫ fY) hfin hproj x
   set Q := ∏ x ∈ closedFiber B f fY y,
     finiteProjectiveLocalFactor.{u, u + 1, 0} B X Λ G (fS B f ≫ fY) hfin hproj x
-  set L := finiteProjectiveLocalFactor.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY
+  set L := finiteProjectiveLocalFactor.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY
     (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
     (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj) y
   have hPQ : P * Q = 1 := by
@@ -271,7 +271,7 @@ finite type and quasi-compact over a finite field, and a sheaf `G` of modules ov
 ring `Λ` on `X_étale` with finite projective stalks, `f_* G` has finite projective stalks and
 `L(Y, f_* G) = L(X, G)`. -/
 public theorem lFunctionOfFiniteProjectiveStalks_moduleDirectImage :
-    lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY
+    lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY
         (finite_etaleModuleStalk_moduleDirectImage B f Λ G hfin)
         (projective_etaleModuleStalk_moduleDirectImage B f Λ G hproj) =
       lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B X Λ G (fS B f ≫ fY) hfin hproj := by
@@ -288,13 +288,13 @@ public theorem lFunctionOfFiniteProjectiveStalks_moduleDirectImage :
 the finite direct image, with its finite projective stalks, is the L-function of `G`. -/
 public theorem lFunctionOfFiniteProjectiveStalks_moduleDirectImage_eq_constructibleFlatLFunction
     [∀ (S T : B.Scheme) (g : T ⟶ S),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
-    (hG : IsConstructibleFlatModuleSheaf B X Λ G) :
-    lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B Y Λ (moduleDirectImage B f Λ G) fY
+      ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+    (hG : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ G) :
+    lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B Y Λ (AlgebraicGeometry.moduleDirectImage B f Λ G) fY
         (finite_etaleModuleStalk_moduleDirectImage B f Λ G
           (finite_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ G hG))
         (projective_etaleModuleStalk_moduleDirectImage B f Λ G

@@ -42,9 +42,10 @@ Four modules supply the chain, each of which had carried the next as a hypothesi
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -52,7 +53,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The step of the proof of Stacks 076T.**  For a presheaf of modules over the structure
 sheaf of a category fibred in groupoids over the big fppf category of schemes over `S` which is
@@ -101,3 +102,4 @@ theorem isSheaf_fppf_of_isLocallyQuasicoherent_of_flatBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

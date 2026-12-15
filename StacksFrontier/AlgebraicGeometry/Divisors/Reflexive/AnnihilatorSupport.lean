@@ -34,15 +34,17 @@ and its underlying closed set is the support.
 * [Stacks Project, Tag 02OM](https://stacks.math.columbia.edu/tag/02OM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The ideal sheaf cutting out the scheme-theoretic support of a module: over an affine open
 it is the annihilator of the module of sections there.
@@ -54,7 +56,7 @@ weaker hypotheses: `AlgebraicGeometry.annihilatorIdeal` builds the same ideal sh
 and so asks for a coherent module on a locally Noetherian scheme. -/
 @[sga "4 XVII 6.3.4"]
 noncomputable def annihilatorIdeal' (F : X.Modules) : X.IdealSheafData :=
-  Scheme.IdealSheafData.ofIdeals fun U => Module.annihilator Γ(X, U.val) Γ(F, U.val)
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals fun U => Module.annihilator Γ(X, U.val) Γ(F, U.val)
 
 /-- Annihilators of finite modules commute with localization: the extension of the annihilator
 of `M` along a localization `R → A` is the annihilator of the localized module. -/
@@ -104,7 +106,7 @@ theorem annihilatorIdeal_ideal (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteTy
     (annihilatorIdeal' F).ideal U = Module.annihilator Γ(X, U.val) Γ(F, U.val) := by
   have h : annihilatorIdeal' F = annihilatorIdealData F := by
     simpa [annihilatorIdeal', annihilatorIdealData] using
-      (Scheme.IdealSheafData.ofIdeals_ideal (annihilatorIdealData F))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals_ideal (annihilatorIdealData F))
   rw [h]
   rfl
 
@@ -122,7 +124,7 @@ private lemma zeroLocus_annihilator_iff_moduleSupport (F : X.Modules) [F.IsQuasi
   have hbasic (s : Γ(X, U.val)) : x ∈ X.basicOpen s ↔ p ∈ PrimeSpectrum.basicOpen s := by
     rw [← hpoint, ← U.property.fromSpec_preimage_basicOpen s]
     rfl
-  rw [Scheme.mem_zeroLocus_iff, Module.support_eq_zeroLocus, PrimeSpectrum.mem_zeroLocus]
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, Module.support_eq_zeroLocus, PrimeSpectrum.mem_zeroLocus]
   simp only [SetLike.mem_coe, Set.subset_def]
   constructor
   · intro h s hs
@@ -153,3 +155,4 @@ theorem supp_eq_annihilatorIdeal_support (F : X.Modules) [F.IsQuasicoherent] [F.
 end AlgebraicGeometry
 
 end
+end Stacks

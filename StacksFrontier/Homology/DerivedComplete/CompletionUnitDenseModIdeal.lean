@@ -77,7 +77,7 @@ image of `H^0(η_P)` lands in the image of `H^0(η_X)`.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u v
 

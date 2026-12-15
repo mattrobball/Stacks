@@ -63,23 +63,25 @@ serves only to produce the morphism into `R` out of a pair of morphisms into `W`
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C] {W : C} {G : Type w} [Group G]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {W : C} {G : Type w} [Group G]
 
 /-! ### The three conditions one at a time -/
 
 section Fields
 
-variable {act : G →* Aut W} {J : GrothendieckTopology C}
+variable {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C}
 
 /-- The morphisms into `W` cover an object as soon as some covering sieve of it has all of its
 sources admitting a morphism to `W`. -/
-theorem splittingSieve_mem_of_le {V : C} {S : Sieve V} (hS : S ∈ J V)
+theorem splittingSieve_mem_of_le {V : C} {S : CategoryTheory.Sieve V} (hS : S ∈ J V)
     (hfam : ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f → Nonempty (V' ⟶ W)) :
     splittingSieve W V ∈ J V := by
   refine J.superset_covering ?_ hS
@@ -88,11 +90,11 @@ theorem splittingSieve_mem_of_le {V : C} {S : Sieve V} (hS : S ∈ J V)
 
 /-- The sieve on `V` consisting of the arrows `f` along which a morphism `d : V ⟶ R` factors
 through one of the morphisms `ι g : W ⟶ R`. -/
-def summandSieve {R : C} (ι : G → (W ⟶ R)) {V : C} (d : V ⟶ R) : Sieve V where
+def summandSieve {R : C} (ι : G → (W ⟶ R)) {V : C} (d : V ⟶ R) : CategoryTheory.Sieve V where
   arrows Y f := ∃ (g : G) (e : Y ⟶ W), f ≫ d = e ≫ ι g
   downward_closed := by
     rintro Y Z f ⟨g, e, he⟩ k
-    exact ⟨g, k ≫ e, by rw [Category.assoc, he, Category.assoc]⟩
+    exact ⟨g, k ≫ e, by rw [CategoryTheory.Category.assoc, he, CategoryTheory.Category.assoc]⟩
 
 /-- **Two morphisms into `W` are translates of each other locally on their source** as soon as
 `W` has a kernel pair over an object receiving at most one morphism from anywhere, the kernel
@@ -103,7 +105,7 @@ pair factors through one of those copies locally on its source.
 The last condition is the disjointness of the copies as the topology sees it; the first three
 are formal. -/
 theorem translationSieve_mem_of_isPullback {T R : C} {w : W ⟶ T} {p₁ p₂ : R ⟶ W}
-    (hT : ∀ (V : C) (f f' : V ⟶ T), f = f') (hpb : IsPullback p₁ p₂ w w) (ι : G → (W ⟶ R))
+    (hT : ∀ (V : C) (f f' : V ⟶ T), f = f') (hpb : CategoryTheory.IsPullback p₁ p₂ w w) (ι : G → (W ⟶ R))
     (hι₁ : ∀ g : G, ι g ≫ p₁ = 𝟙 W) (hι₂ : ∀ g : G, ι g ≫ p₂ = (act g).asIso.hom)
     (hcov : ∀ ⦃V : C⦄ (d : V ⟶ R), summandSieve ι d ∈ J V) {V : C} (φ ψ : V ⟶ W) :
     translationSieve act φ ψ ∈ J V := by
@@ -114,25 +116,25 @@ theorem translationSieve_mem_of_isPullback {T R : C} {w : W ⟶ T} {p₁ p₂ : 
   rintro V' f ⟨g, e, he⟩
   have key : ∀ (x : V ⟶ W) (q : R ⟶ W), hpb.lift φ ψ hw ≫ q = x → f ≫ x = e ≫ ι g ≫ q := by
     intro x q h
-    rw [← h, ← Category.assoc, he, Category.assoc]
+    rw [← h, ← CategoryTheory.Category.assoc, he, CategoryTheory.Category.assoc]
   have h₁ := key φ p₁ hfst
   have h₂ := key ψ p₂ hsnd
-  rw [hι₁, Category.comp_id] at h₁
+  rw [hι₁, CategoryTheory.Category.comp_id] at h₁
   rw [hι₂] at h₂
-  exact ⟨g, by rw [h₂, ← h₁, Category.assoc]⟩
+  exact ⟨g, by rw [h₂, ← h₁, CategoryTheory.Category.assoc]⟩
 
 /-- **The translating group element is unique** as soon as the action is free on the morphisms
 into `W` out of the objects of some class which reaches every object that the empty sieve does
 not cover. -/
 theorem eq_one_of_comp_act_of_free_on {P : C → Prop}
     (hfree : ∀ ⦃V' : C⦄, P V' → ∀ (φ : V' ⟶ W) (g : G), φ ≫ (act g).asIso.hom = φ → g = 1) {V : C}
-    (hV : (⊥ : Sieve V) ∉ J V → ∃ V' : C, P V' ∧ Nonempty (V' ⟶ V)) (φ : V ⟶ W) (g : G)
+    (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V → ∃ V' : C, P V' ∧ Nonempty (V' ⟶ V)) (φ : V ⟶ W) (g : G)
     (hg : φ ≫ (act g).asIso.hom = φ) :
-    (⊥ : Sieve V) ∈ J V ∨ g = 1 := by
-  by_cases hbot : (⊥ : Sieve V) ∈ J V
+    (⊥ : CategoryTheory.Sieve V) ∈ J V ∨ g = 1 := by
+  by_cases hbot : (⊥ : CategoryTheory.Sieve V) ∈ J V
   · exact Or.inl hbot
   obtain ⟨V', hP, ⟨f⟩⟩ := hV hbot
-  exact Or.inr (hfree hP (f ≫ φ) g (by rw [Category.assoc, hg]))
+  exact Or.inr (hfree hP (f ≫ φ) g (by rw [CategoryTheory.Category.assoc, hg]))
 
 end Fields
 
@@ -143,14 +145,14 @@ hypotheses beyond the kernel pair itself are the three conditions as geometry su
 covering of each object by objects mapping to `W`, the local disjointness of the `G` copies of
 `W` in the kernel pair, and freeness of the action against a class of test objects reaching
 every object the empty sieve does not cover. -/
-theorem isTorsorObject_of_isPullback {act : G →* Aut W} {J : GrothendieckTopology C} {T R : C}
+theorem isTorsorObject_of_isPullback {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C} {T R : C}
     {w : W ⟶ T} {p₁ p₂ : R ⟶ W} {P : C → Prop} (hT : ∀ (V : C) (f f' : V ⟶ T), f = f')
-    (hpb : IsPullback p₁ p₂ w w) (ι : G → (W ⟶ R)) (hι₁ : ∀ g : G, ι g ≫ p₁ = 𝟙 W)
+    (hpb : CategoryTheory.IsPullback p₁ p₂ w w) (ι : G → (W ⟶ R)) (hι₁ : ∀ g : G, ι g ≫ p₁ = 𝟙 W)
     (hι₂ : ∀ g : G, ι g ≫ p₂ = (act g).asIso.hom)
     (hcov : ∀ ⦃V : C⦄ (d : V ⟶ R), summandSieve ι d ∈ J V)
     (hsplit : ∀ V : C, splittingSieve W V ∈ J V)
     (hfree : ∀ ⦃V' : C⦄, P V' → ∀ (φ : V' ⟶ W) (g : G), φ ≫ (act g).asIso.hom = φ → g = 1)
-    (htest : ∀ V : C, (⊥ : Sieve V) ∉ J V → ∃ V' : C, P V' ∧ Nonempty (V' ⟶ V)) :
+    (htest : ∀ V : C, (⊥ : CategoryTheory.Sieve V) ∉ J V → ∃ V' : C, P V' ∧ Nonempty (V' ⟶ V)) :
     IsTorsorObject act J where
   splittingSieve_mem := hsplit
   translationSieve_mem := translationSieve_mem_of_isPullback hT hpb ι hι₁ hι₂ hcov
@@ -159,7 +161,7 @@ theorem isTorsorObject_of_isPullback {act : G →* Aut W} {J : GrothendieckTopol
 /-- **An action which is transitive and free on the morphisms into `W` globally makes `W` a
 torsor over the final object, for every topology.** Both of the sieves asked to be covering are
 then the maximal sieve. -/
-theorem isTorsorObject_of_simplyTransitive {act : G →* Aut W} (J : GrothendieckTopology C)
+theorem isTorsorObject_of_simplyTransitive {act : G →* CategoryTheory.Aut W} (J : CategoryTheory.GrothendieckTopology C)
     (hsplit : ∀ V : C, Nonempty (V ⟶ W))
     (htrans : ∀ {V : C} (φ ψ : V ⟶ W), ∃ g : G, ψ = φ ≫ (act g).asIso.hom)
     (hfree : ∀ {V : C} (φ : V ⟶ W) (g : G), φ ≫ (act g).asIso.hom = φ → g = 1) :
@@ -176,22 +178,22 @@ theorem isTorsorObject_of_simplyTransitive {act : G →* Aut W} (J : Grothendiec
 
 /-- The empty sieve is not covering for the trivial topology: the only covering sieve there is
 the maximal one, which contains the identity. -/
-theorem bot_notMem_trivial (X : C) : (⊥ : Sieve X) ∉ GrothendieckTopology.trivial C X := by
+theorem bot_notMem_trivial (X : C) : (⊥ : CategoryTheory.Sieve X) ∉ CategoryTheory.GrothendieckTopology.trivial C X := by
   intro hbot
-  rw [GrothendieckTopology.trivial_covering] at hbot
-  have hid : (⊥ : Sieve X).arrows (𝟙 X) := by rw [hbot]; trivial
+  rw [CategoryTheory.GrothendieckTopology.trivial_covering] at hbot
+  have hid : (⊥ : CategoryTheory.Sieve X).arrows (𝟙 X) := by rw [hbot]; trivial
   exact hid
 
 /-- The action of a group on the single object of its one-object groupoid by its own
 translations: the automorphism attached to `g` is `g` itself. -/
-def singleObjAut (G : Type w) [Group G] : G →* Aut (SingleObj.star G) where
+def singleObjAut (G : Type w) [Group G] : G →* CategoryTheory.Aut (CategoryTheory.SingleObj.star G) where
   toFun g :=
     .of { hom := g
           inv := g⁻¹
-          hom_inv_id := by rw [SingleObj.comp_as_mul, inv_mul_cancel, SingleObj.id_as_one]
-          inv_hom_id := by rw [SingleObj.comp_as_mul, mul_inv_cancel, SingleObj.id_as_one] }
-  map_one' := Aut.ext (Iso.ext rfl)
-  map_mul' _ _ := Aut.ext (Iso.ext rfl)
+          hom_inv_id := by rw [CategoryTheory.SingleObj.comp_as_mul, inv_mul_cancel, CategoryTheory.SingleObj.id_as_one]
+          inv_hom_id := by rw [CategoryTheory.SingleObj.comp_as_mul, mul_inv_cancel, CategoryTheory.SingleObj.id_as_one] }
+  map_one' := CategoryTheory.Aut.ext (CategoryTheory.Iso.ext rfl)
+  map_mul' _ _ := CategoryTheory.Aut.ext (CategoryTheory.Iso.ext rfl)
 
 /-- The underlying morphism of the automorphism `singleObjAut G g` is `g`. -/
 @[simp]
@@ -201,15 +203,16 @@ theorem singleObjAut_hom (g : G) : (singleObjAut G g).asIso.hom = g := rfl
 acted on by `G` through its own translations, satisfies the three conditions of
 `CategoryTheory.IsTorsorObject` for every topology on that groupoid: the morphisms into it are
 the elements of `G`, which are never absent, and on which `G` acts transitively and freely. -/
-theorem isTorsorObject_singleObjAut (J : GrothendieckTopology (SingleObj G)) :
+theorem isTorsorObject_singleObjAut (J : CategoryTheory.GrothendieckTopology (CategoryTheory.SingleObj G)) :
     IsTorsorObject (singleObjAut G) J :=
   isTorsorObject_of_simplyTransitive J (fun _ => ⟨1⟩)
     (fun φ ψ => ⟨ψ * φ⁻¹, by
-      rw [SingleObj.comp_as_mul, singleObjAut_hom, inv_mul_cancel_right]⟩)
+      rw [CategoryTheory.SingleObj.comp_as_mul, singleObjAut_hom, inv_mul_cancel_right]⟩)
     (fun φ g hg => by
-      rw [SingleObj.comp_as_mul, singleObjAut_hom] at hg
+      rw [CategoryTheory.SingleObj.comp_as_mul, singleObjAut_hom] at hg
       exact mul_right_cancel (hg.trans (one_mul φ).symm))
 
 end CategoryTheory
 
 end
+end Stacks

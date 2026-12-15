@@ -30,7 +30,7 @@ images of the twists of `𝐏(E)` map to those of `𝐏(E')`: through `R^q π_* 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -84,14 +84,14 @@ public theorem pushforwardPullbackIso_bundleMap
 integers `q` and `d`: the comparison `R^q π_* ≅ R^q π'_* ∘ f^*` along the induced isomorphism
 `f : 𝐏(E') ⟶ 𝐏(E)` over `S`, followed by the identification `f^* 𝒪(d) ≅ 𝒪'(d)` of the twists. -/
 public def higherDirectImageIsoMap (q d : ℤ) :
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-        q).obj (D.algebra.piece d) ⟶
-      ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase).rightDerivedPlus
-        q).obj (D'.algebra.piece d) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase)
+        q)).obj (D.algebra.piece d) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase)
+        q)).obj (D'.algebra.piece d) :=
   higherDirectImagePullback (bundleMap hfree hfree' e) _ _ (bundleMap_comp_toBase hfree hfree' e) q
       (twistPiece D d) ≫
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase).rightDerivedPlus
-      q).map (twistPullbackIso hfree hfree' e D D' d).hom
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase)
+      q)).map (twistPullbackIso hfree hfree' e D D' d).hom
 
 /-- In degree zero the induced map is the restriction of sections followed by the identification
 of the twists. -/
@@ -137,9 +137,9 @@ public theorem exteriorPowerPullbackIso_pullback (m : ℤ) :
       (pullbackPullbackIso f p p' hbase (Scheme.Modules.exteriorPower M m)).inv ≫
         (Scheme.Modules.pullback f).map (Scheme.Modules.exteriorPowerPullbackIso p M m).hom ≫
         (extPullbackIso f.toLRSHom.toShHom
-          (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) (Osharp := X.sheaf)
+          (SheafOfModules.algebras (Opens.grothendieckTopology X) (Osharp := X.sheaf)
             ((Scheme.Modules.pullback p).obj M))
-          (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X') (Osharp := X'.sheaf)
+          (SheafOfModules.algebras (Opens.grothendieckTopology X') (Osharp := X'.sheaf)
             ((Scheme.Modules.pullback p').obj M'))
           (pullbackPullbackIso f p p' hbase M ≪≫ (Scheme.Modules.pullback p').mapIso e) m).hom := by
   subst hbase
@@ -157,23 +157,23 @@ public theorem exteriorPowerPullbackIso_pullback (m : ℤ) :
     (Scheme.Modules.pullback (f ≫ p)).mapIso e).hom
   have hε : ∀ (N : T.Modules) (U : (Opens T.carrier)ᵒᵖ) (x : N.val.obj U),
       ((Scheme.Modules.pullbackComp f p ≪≫ Scheme.Modules.pullbackCongr rfl).inv.app N).val.app
-          ((opensMap (f.toLRSHom.toShHom ≫ p.toLRSHom.toShHom)).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap (f.toLRSHom.toShHom ≫ p.toLRSHom.toShHom)).op.obj U)
           (pullbackUnit (f.toLRSHom.toShHom ≫ p.toLRSHom.toShHom) N U x) =
         pullbackUnit f.toLRSHom.toShHom ((Scheme.Modules.pullback p).obj N)
-          ((opensMap p.toLRSHom.toShHom).op.obj U) (pullbackUnit p.toLRSHom.toShHom N U x) :=
+          ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj U) (pullbackUnit p.toLRSHom.toShHom N U x) :=
     fun N U x => ((congrArg (((pullbackPullbackIso f p (f ≫ p) rfl N).inv).val.app _)
       (pullbackPullbackIso_rfl_pbUnit f p N U.unop x).symm).trans
       (Stacks.SheafOfModules.inv_val_app_hom_val_app (pullbackPullbackIso f p (f ≫ p) rfl N) _ _))
   have hR := SheafOfModules.GradedAlgebra.pullbackComparison_comp p.toLRSHom.toShHom
     f.toLRSHom.toShHom hA hD (c := 𝟙 _) hμ
     (Scheme.Modules.pullbackComp f p ≪≫ Scheme.Modules.pullbackCongr rfl).inv hε m
-  have hκ : ((Scheme.Modules.pullback (f ≫ p)).obj M).exteriorGenerator ≫
+  have hκ : (AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback (f ≫ p)).obj M)) ≫
         (hB.map hB' ((Scheme.Modules.pullback (f ≫ p)).map e.hom)).app 1 =
       ((Scheme.Modules.pullbackComp f p ≪≫ Scheme.Modules.pullbackCongr rfl).inv.app M ≫
         (modulePullback f.toLRSHom.toShHom).map (𝟙 _)) ≫
         (pullbackPullbackIso f p (f ≫ p) rfl M ≪≫
           (Scheme.Modules.pullback (f ≫ p)).mapIso e).hom ≫
-        ((Scheme.Modules.pullback (f ≫ p)).obj M').exteriorGenerator := by
+        (AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback (f ≫ p)).obj M')) := by
     have h1 : ((Scheme.Modules.pullbackComp f p ≪≫ Scheme.Modules.pullbackCongr rfl).inv.app M ≫
         (modulePullback f.toLRSHom.toShHom).map (𝟙 _)) ≫
         (pullbackPullbackIso f p (f ≫ p) rfl M ≪≫
@@ -184,10 +184,10 @@ public theorem exteriorPowerPullbackIso_pullback (m : ℤ) :
         (Iso.inv_hom_id_app_assoc
           (Scheme.Modules.pullbackComp f p ≪≫ Scheme.Modules.pullbackCongr rfl) M _)
     exact (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.map_app_one hB hB' _).trans
-      ((congrArg (· ≫ ((Scheme.Modules.pullback (f ≫ p)).obj M').exteriorGenerator)
+      ((congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback (f ≫ p)).obj M')))
         h1.symm).trans (Category.assoc _ _ _))
   have hc := SheafOfModules.GradedAlgebra.pullbackComparison_congr p.toLRSHom.toShHom hA
-    (Category.id_comp ((Scheme.Modules.pullback p).obj M).exteriorGenerator) (hD.1.comp (𝟙 _))
+    (Category.id_comp (AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback p).obj M))) (hD.1.comp (𝟙 _))
     hD.1 m
   refine hL.trans ?_
   refine (SheafOfModules.GradedAlgebra.pullbackComparison_congr _ hA hκ _
@@ -195,7 +195,7 @@ public theorem exteriorPowerPullbackIso_pullback (m : ℤ) :
         (modulePullback f.toLRSHom.toShHom).map (𝟙 _))) m).trans ?_
   refine hR.trans ?_
   exact congrArg (fun φ => (Scheme.Modules.pullbackComp f p ≪≫
-    Scheme.Modules.pullbackCongr rfl).inv.app (M.exteriorAlgebra.piece m) ≫
+    Scheme.Modules.pullbackCongr rfl).inv.app ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra M).piece m) ≫
       (modulePullback f.toLRSHom.toShHom).map φ ≫
       SheafOfModules.GradedAlgebra.pullbackComparison f.toLRSHom.toShHom hD hμ m) hc
 
@@ -215,8 +215,8 @@ public theorem tensorPullbackIso_swap (a : (pullbackFunctor f).obj M ≅ N)
       (tensorPullbackIso f a l).hom ≫
         (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X N L').hom := by
   refine pullback_tensorSheaf_hom_ext f fun U x y => ?_
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine (congrArg ((tensorPullbackIso f l a).hom.val.app _)
     ((pullbackUnit_naturality f _ U _).trans (congrArg (pullbackUnit f _ U)
       (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap_app_toTensorSheafSection Y M L

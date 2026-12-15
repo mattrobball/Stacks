@@ -38,57 +38,59 @@ independent universes).
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The source of a representable 1-morphism into a locally small category is locally small.**
 A 1-morphism representable by algebraic spaces is faithful, so the hom types of its source embed
 into those of its target. -/
 theorem locallySmall_source_of_isRepresentableByAlgebraicSpaces
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom) [LocallySmall.{u} 𝒴.val.obj] :
     LocallySmall.{u} 𝒳.val.obj :=
   have := faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS j hj
-  locallySmall_of_faithful (CatFiberedInGroupoids.homFunctor j)
+  locallySmall_of_faithful (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
 
 /-- **Stacks 05UM, at an arbitrary hom universe.** If a 1-morphism `j : 𝒳 ⟶ 𝒴` of categories
 fibred in groupoids over the big fppf site of `S` is representable by algebraic spaces and `𝒴` is
 an algebraic stack over `S`, then `𝒳` is an algebraic stack over `S`. The hom types of `𝒳` and
 `𝒴` may live in any universe. -/
 theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_homUniverse
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   have : LocallySmall.{u} 𝒴.val.obj := locallySmall_of_isAlgebraicStack B S hS h𝒴
   have : LocallySmall.{u} 𝒳.val.obj :=
     locallySmall_source_of_isRepresentableByAlgebraicSpaces B S hS j hj
-  let 𝒳s : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒳.val.shrinkHoms
-      (BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒳.val 𝒳.isFiberedInGroupoids)
-  let 𝒴s : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒴.val.shrinkHoms
-      (BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒴.val 𝒴.isFiberedInGroupoids)
+  let 𝒳s : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒳.val)
+      (CategoryTheory.BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒳.val 𝒳.isFiberedInGroupoids)
+  let 𝒴s : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒴.val)
+      (CategoryTheory.BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒴.val 𝒴.isFiberedInGroupoids)
   -- the two comparison functors out of the small models, and the one into the small target
   let a : 𝒳s.val ⥤ᵇ 𝒳.val := ⟨ShrinkHoms.inverse.{u} 𝒳.val.obj, rfl⟩
   let b : 𝒴s.val ⥤ᵇ 𝒴.val := ⟨ShrinkHoms.inverse.{u} 𝒴.val.obj, rfl⟩
   let c : 𝒴.val ⥤ᵇ 𝒴s.val :=
-    ⟨ShrinkHoms.functor.{u} 𝒴.val.obj, BasedCategory.shrinkHoms_functor_comp 𝒴.val⟩
+    ⟨ShrinkHoms.functor.{u} 𝒴.val.obj, CategoryTheory.BasedCategory.shrinkHoms_functor_comp 𝒴.val⟩
   let js : 𝒳s ⟶ 𝒴s :=
     Bicategory.InducedBicategory.mkHom (BasedFunctor.comp (BasedFunctor.comp a j.hom) c)
   have he : BasedFunctor.comp a j.hom = BasedFunctor.comp js.hom b := by
-    refine BasedCategory.BasedFunctor.ext' ?_
+    refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
     change a.toFunctor ⋙ j.hom.toFunctor =
       a.toFunctor ⋙ j.hom.toFunctor ⋙ (ShrinkHoms.functor.{u} 𝒴.val.obj ⋙
         ShrinkHoms.inverse.{u} 𝒴.val.obj)
-    rw [BasedCategory.shrinkHoms_functor_comp_inverse 𝒴.val, Functor.comp_id]
+    rw [CategoryTheory.BasedCategory.shrinkHoms_functor_comp_inverse 𝒴.val, Functor.comp_id]
   have : Functor.IsEquivalence a.toFunctor :=
     (ShrinkHoms.equivalence.{u} 𝒳.val.obj).isEquivalence_inverse
   have : Functor.IsEquivalence b.toFunctor :=
@@ -100,8 +102,9 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_homUniverse
   have h𝒳s : IsAlgebraicStack.{u, w} B S hS 𝒳s.val :=
     isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS js hjs h𝒴s
   exact isAlgebraicStack_of_equivalenceOver B S hS
-    (BasedCategory.shrinkHomsEquivalenceOver 𝒳.val).symm h𝒳s
+    (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳.val).symm h𝒳s
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

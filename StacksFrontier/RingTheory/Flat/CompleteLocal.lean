@@ -38,7 +38,8 @@ change of `M` flat along the closed point of `R'` exactly when it annihilates `I
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w x
 
@@ -623,7 +624,7 @@ dropped: an arbitrary local ring is the directed union of the localizations at t
 of its finitely generated subalgebras over the Noetherian base, and these are Noetherian local.
 -/
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- Transport of flatness along a closed subset through a tower `A → B` of `R`-algebras: if
 `M ⊗[R] A` is flat over `A` along the zero locus of `J`, then `M ⊗[R] B` is flat over `B` along
@@ -1097,3 +1098,4 @@ lemma Module.flatAlongZeroLocus_baseChange_iff_map_eq_bot_of_finiteType
       I.map (algebraMap R R') = ⊥ :=
   ⟨map_eq_bot_of_flatAlongZeroLocus_baseChange R S M I hI_flat hI_min R',
     flatAlongZeroLocus_baseChange_of_map_eq_bot R S M I hI_flat hI_min R'⟩
+end Stacks

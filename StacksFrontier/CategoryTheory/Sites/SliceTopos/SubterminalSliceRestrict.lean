@@ -17,17 +17,19 @@ image of `j` its sections are the sections of `H`, because the object of `D` cho
   by the empty set along `j` is `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Stacks.Topos.Subterminal
 
 open Opposite
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {F : Cᵒᵖ ⥤ Type w} {j : D ⥤ C} [j.Full] [j.Faithful]
   [∀ X : Cᵒᵖ, Subsingleton (F.obj X)]
   (hsupp : ∀ U : C, Nonempty (F.obj (op U)) → j.essImage U)
@@ -37,7 +39,7 @@ omit [∀ (X : Cᵒᵖ), Subsingleton (F.obj X)] in
 /-- The image under `j` of the inverse of `srcIsoSelf` is the inverse of `srcIso`. -/
 theorem map_srcIsoSelf_inv (B : D) (s : F.obj (op (j.obj B))) :
     j.map (srcIsoSelf hsupp B s).inv = (srcIso hsupp s).inv :=
-  (Iso.inv_eq_inv (j.mapIso (srcIsoSelf hsupp B s)) (srcIso hsupp s)).2
+  (CategoryTheory.Iso.inv_eq_inv (j.mapIso (srcIsoSelf hsupp B s)) (srcIso hsupp s)).2
     (map_srcIsoSelf_hom hsupp B s)
 
 omit [∀ (X : Cᵒᵖ), Subsingleton (F.obj X)] in
@@ -47,7 +49,7 @@ theorem map_srcIsoSelf_hom_inv (H : Dᵒᵖ ⥤ Type w) {B : D} (s s' : F.obj (o
     (x : H.obj (op (srcObj hsupp s))) :
     H.map (srcIsoSelf hsupp B s').hom.op (H.map (srcIsoSelf hsupp B s).inv.op x) = x := by
   change H.map (srcIsoSelf hsupp B s).hom.op (H.map (srcIsoSelf hsupp B s).inv.op x) = x
-  simp [← Functor.map_comp_apply, ← op_comp]
+  simp [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp]
 
 omit [∀ (X : Cᵒᵖ), Subsingleton (F.obj X)] in
 /-- Transporting a section of `H` from `B` up to the object chosen above `j.obj B` and back is
@@ -55,7 +57,7 @@ the identity. -/
 theorem map_srcIsoSelf_inv_hom (H : Dᵒᵖ ⥤ Type w) {B : D} (s : F.obj (op (j.obj B)))
     (t : H.obj (op B)) :
     H.map (srcIsoSelf hsupp B s).inv.op (H.map (srcIsoSelf hsupp B s).hom.op t) = t := by
-  simp [← Functor.map_comp_apply, ← op_comp]
+  simp [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp]
 
 omit [∀ (X : Cᵒᵖ), Subsingleton (F.obj X)] in
 include hsupp in
@@ -86,12 +88,12 @@ noncomputable def restrictExtendApp (H : Dᵒᵖ ⥤ Type w) (B : Dᵒᵖ) :
 /-- Restricting the extension by the empty set along `j` gives back `H`. -/
 noncomputable def restrictExtendIso (H : Dᵒᵖ ⥤ Type w) :
     j.op ⋙ extend F j hsupp H ≅ H :=
-  NatIso.ofComponents (restrictExtendApp hsupp hmem H) fun {B B'} k ↦ by
+  CategoryTheory.NatIso.ofComponents (restrictExtendApp hsupp hmem H) fun {B B'} k ↦ by
     ext p
     change H.map (srcIsoSelf hsupp B'.unop (F.map (j.map k.unop).op p.1)).inv.op
         (H.map (srcHom hsupp (j.map k.unop).op p.1).op p.2) =
       H.map k.unop.op (H.map (srcIsoSelf hsupp B.unop p.1).inv.op p.2)
-    rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp,
+    rw [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, ← CategoryTheory.op_comp,
       srcIsoSelf_inv_comp_srcHom]
 
 /-- The isomorphism carries a section of the extension over `j.obj B` to its component in `H`,
@@ -115,3 +117,4 @@ end Stacks.Topos.Subterminal
 end CategoryTheory
 
 end
+end Stacks

@@ -21,21 +21,23 @@ canonical isomorphism `(V ×_Z Y) ×_Y X ≅ V ×_Z X` of iterated base changes 
   the resulting isomorphism `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` of derived pullbacks (Stacks 0D6D).
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open SimplicialSpacesEtaleSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- **The 2-isomorphism `(f ≫ g)_{étale} ≅ g_{étale} ∘ f_{étale}`** of morphisms of ringed topoi
@@ -126,3 +128,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

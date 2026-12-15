@@ -126,9 +126,10 @@ general results above accommodate, since they fix no relation between the two.
 * [Stacks Project, Tag 03EJ](https://stacks.math.columbia.edu/tag/03EJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -268,7 +269,7 @@ variable (X : RingedSite.{u, v, w}) (U : X.C)
 /-- The restriction to the site over `U` of the unit of the sealed sheafification
 `Stacks.SheafOfModules.Tensor.sheafification` of a presheaf of `O`-modules. -/
 def overSheafificationUnit (P : PresheafOfModules.{w} (ringSheaf X.O).obj) :
-    overPresheaf X U P ⟶ (((sheafification X.O).obj P).over U).val :=
+    overPresheaf X U P ⟶ (((Stacks.SheafOfModules.Tensor.sheafification X.O).obj P).over U).val :=
   overPresheafMap X U ((sheafificationForgetAdjunction X.O).unit.app P)
 
 /-- On underlying presheaves of abelian groups, the restricted sealed sheafification unit is the
@@ -301,7 +302,7 @@ instance isLocallySurjective_overSheafificationUnit
 restriction of a natural transformation. -/
 lemma overSheafificationUnit_naturality {P P' : PresheafOfModules.{w} (ringSheaf X.O).obj}
     (p : P ⟶ P') :
-    overSheafificationUnit X U P ≫ (((sheafification X.O).map p).over U).val =
+    overSheafificationUnit X U P ≫ (((Stacks.SheafOfModules.Tensor.sheafification X.O).map p).over U).val =
       overPresheafMap X U p ≫ overSheafificationUnit X U P' :=
   ((PresheafOfModules.pushforward _).map_comp _ _).symm.trans
     ((congrArg (PresheafOfModules.pushforward _).map
@@ -367,7 +368,7 @@ omit [HasWeakSheafify X.J AddCommGrpCat] [X.J.WEqualsLocallyBijective AddCommGrp
 the site over `U`. -/
 lemma overTensorUnit_naturality {M N M' N' : SheafOfModules.{w} (ringSheaf X.O)}
     (q : overTensorPresheaf X U M N ⟶ overTensorPresheaf X U M' N') :
-    overTensorUnit X U M N ≫ ((sheafification (X.O.over U)).map q).val =
+    overTensorUnit X U M N ≫ ((Stacks.SheafOfModules.Tensor.sheafification (X.O.over U)).map q).val =
       q ≫ overTensorUnit X U M' N' :=
   ((sheafificationForgetAdjunction (X.O.over U)).unit.naturality q).symm
 
@@ -381,7 +382,7 @@ def sheafTensorOverIso (M N : SheafOfModules.{w} (ringSheaf X.O)) :
     (((sheafTensor.{u, v, w, w, w} X.O).obj M).obj N).over U ≅
       ((sheafTensor.{max u v, v, w, w, w} (X.O.over U)).obj (M.over U)).obj (N.over U) :=
   isoOfUnits (R := (ringSheaf X.O).over U)
-    (M := ((sheafification X.O).obj (globalTensorPresheaf X M N)).over U)
+    (M := ((Stacks.SheafOfModules.Tensor.sheafification X.O).obj (globalTensorPresheaf X M N)).over U)
     (overSheafificationUnit X U (globalTensorPresheaf X M N))
     (overTensorUnit X U M N) (overPresheafTensorIso X U M N)
 
@@ -393,8 +394,8 @@ private theorem sheafTensorOverIso_naturality_aux
     (q : overTensorPresheaf X U M N ⟶ overTensorPresheaf X U M' N')
     (hpq : overPresheafMap X U p ≫ (overPresheafTensorIso X U M' N').hom =
       (overPresheafTensorIso X U M N).hom ≫ q) :
-    ((sheafification X.O).map p).over U ≫ (sheafTensorOverIso X U M' N').hom =
-      (sheafTensorOverIso X U M N).hom ≫ (sheafification (X.O.over U)).map q :=
+    ((Stacks.SheafOfModules.Tensor.sheafification X.O).map p).over U ≫ (sheafTensorOverIso X U M' N').hom =
+      (sheafTensorOverIso X U M N).hom ≫ (Stacks.SheafOfModules.Tensor.sheafification (X.O.over U)).map q :=
   isoOfUnits_naturality (R := (ringSheaf X.O).over U)
     (overSheafificationUnit X U (globalTensorPresheaf X M N)) (overTensorUnit X U M N)
     (overSheafificationUnit X U (globalTensorPresheaf X M' N')) (overTensorUnit X U M' N')
@@ -525,3 +526,4 @@ end TensorComplex
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

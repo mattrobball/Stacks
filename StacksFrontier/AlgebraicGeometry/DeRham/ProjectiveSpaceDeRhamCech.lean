@@ -39,7 +39,7 @@ is the wedge product of differential forms read over `p⁻¹𝒪_{Spec A}`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cech.Hypercohomology
 
@@ -72,7 +72,7 @@ abbrev deRhamComplexIntCech :=
 
 /-- The structure map `p⁻¹𝒪_{Spec A} ⟶ 𝒪_{ℙⁿ_A}`, on the underlying sheaves of rings. -/
 abbrev baseRingHom : ringSheaf (baseRingSheaf A m) ⟶ ringSheaf (projSpace A m).sheaf :=
-  SheafOfModules.underlyingRingHom (φ := _root_.AlgebraicGeometry.inverseImageStructureMap
+  SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap
     (structureMorphism A m))
 
 /-- **The term of degree `k ≥ 0` of the relative de Rham complex is `Ωᵏ_{ℙⁿ_A/A}`** read over

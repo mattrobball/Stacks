@@ -53,40 +53,43 @@ into a strong transformation between the two pseudofunctors of inverse images.
 * [Stacks Project, Tag 0DFX](https://stacks.math.columbia.edu/tag/0DFX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TwoSquare
 
 universe u v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- The inverse of the identity comparison of slice pullback along an identity is a section of
 the first projection of the fibre product. -/
 @[reassoc (attr := simp)]
 theorem pullbackId_inv_app_left_fst {C : Type*} [Category C] [HasPullbacks C] {X : C}
-    (V : Over X) : (pullbackId.inv.app V).left ≫ pullback.fst V.hom (𝟙 X) = 𝟙 V.left := by
+    (V : Over X) : (CategoryTheory.Over.pullbackId.inv.app V).left ≫ pullback.fst V.hom (𝟙 X) = 𝟙 V.left := by
   rw [← pullbackId_hom_app_left, ← Over.comp_left, Iso.inv_hom_id_app]
   rfl
 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pseudofunctor of spaces-étale inverse images, restricted to the algebraic spaces
 represented by objects of the big fppf site. -/
 abbrev representedSpacesPseudofunctor :
     Pseudofunctor (LocallyDiscrete (BigFppfOver B S hS)ᵒᵖ) Cat :=
-  (spacesEtalePseudofunctor B S hS).restrict (schemeSpaceFunctor B S hS)
+  (CategoryTheory.Pseudofunctor.restrict (spacesEtalePseudofunctor B S hS) (schemeSpaceFunctor B S hS))
 
 /-- The pseudofunctor of small étale inverse images, restricted to the schemes underlying
 objects of the big fppf site. -/
 abbrev representedSchemesPseudofunctor :
     Pseudofunctor (LocallyDiscrete (BigFppfOver B S hS)ᵒᵖ) Cat :=
-  (smallEtaleSheafInverseImagePseudofunctor (associatedBigEtaleSite B)).restrict
-    (Over.forget (B.obj hS))
+  (CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafInverseImagePseudofunctor (associatedBigEtaleSite B))
+    (Over.forget (B.obj hS)))
 
 variable {B S hS}
 
@@ -99,8 +102,8 @@ instance representedSchemeBaseChange_isContinuous {V W : BigFppfOver B S hS} (f 
 
 /-- The spaces-étale direct image along a morphism of the site. -/
 abbrev representedSpacesPushforward {V W : BigFppfOver B S hS} (f : W ⟶ V) :
-    (representedSpacesPseudofunctor B S hS).obj (.mk (op W)) ⥤
-      (representedSpacesPseudofunctor B S hS).obj (.mk (op V)) :=
+    (representedSpacesPseudofunctor B S hS).obj (.mk (Opposite.op W)) ⥤
+      (representedSpacesPseudofunctor B S hS).obj (.mk (Opposite.op V)) :=
   spacesEtaleSheafPushforward B S hS ((schemeSpaceFunctor B S hS).map f)
 
 /-- The spaces-étale inverse image is left adjoint to the direct image. -/
@@ -112,8 +115,8 @@ abbrev representedSpacesAdjunction {V W : BigFppfOver B S hS} (f : W ⟶ V) :
 /-- The small étale direct image along the morphism of schemes underlying a morphism of the
 site. -/
 abbrev representedSchemesPushforward {V W : BigFppfOver B S hS} (f : W ⟶ V) :
-    (representedSchemesPseudofunctor B S hS).obj (.mk (op W)) ⥤
-      (representedSchemesPseudofunctor B S hS).obj (.mk (op V)) :=
+    (representedSchemesPseudofunctor B S hS).obj (.mk (Opposite.op W)) ⥤
+      (representedSchemesPseudofunctor B S hS).obj (.mk (Opposite.op V)) :=
   (smallEtaleBaseChange (associatedBigEtaleSite B) f.left).sheafPushforwardContinuous
     (Type (u + 1)) (representedSchemeTopology B S hS V) (representedSchemeTopology B S hS W)
 
@@ -134,7 +137,7 @@ abbrev representedPushforwardSquare {V W : BigFppfOver B S hS} (f : W ⟶ V) :
 direct images, is the composition isomorphism of spaces-étale direct images. -/
 theorem rightAdjointComp_representedSpacesPseudofunctor {X Y Z : BigFppfOver B S hS}
     (p : Y ⟶ X) (q : Z ⟶ Y) :
-    Pseudofunctor.rightAdjointComp (fun p ↦ representedSpacesPushforward p)
+    CategoryTheory.Pseudofunctor.rightAdjointComp (fun p ↦ representedSpacesPushforward p)
         (fun p ↦ representedSpacesAdjunction p) p q =
       (spacesEtaleSheafPushforwardComp B S hS ((schemeSpaceFunctor B S hS).map q)
         ((schemeSpaceFunctor B S hS).map p)).hom :=
@@ -144,7 +147,7 @@ theorem rightAdjointComp_representedSpacesPseudofunctor {X Y Z : BigFppfOver B S
 direct images, is the composition isomorphism of small étale direct images. -/
 theorem rightAdjointComp_representedSchemesPseudofunctor {X Y Z : BigFppfOver B S hS}
     (p : Y ⟶ X) (q : Z ⟶ Y) :
-    Pseudofunctor.rightAdjointComp (fun p ↦ representedSchemesPushforward p)
+    CategoryTheory.Pseudofunctor.rightAdjointComp (fun p ↦ representedSchemesPushforward p)
         (fun p ↦ representedSchemesAdjunction p) p q =
       (smallEtaleMorphism_comp_pushforwardIso (associatedBigEtaleSite B) _ _ _
         q.left p.left).inv :=
@@ -153,7 +156,7 @@ theorem rightAdjointComp_representedSchemesPseudofunctor {X Y Z : BigFppfOver B 
 /-- The identity constraint of the restricted spaces-étale pseudofunctor, read on the direct
 images, is the identity comparison of spaces-étale direct images. -/
 theorem rightAdjointId_representedSpacesPseudofunctor (X : BigFppfOver B S hS) :
-    Pseudofunctor.rightAdjointId (fun p ↦ representedSpacesPushforward p)
+    CategoryTheory.Pseudofunctor.rightAdjointId (fun p ↦ representedSpacesPushforward p)
         (fun p ↦ representedSpacesAdjunction p) X =
       (spacesEtaleSheafPushforwardId B S hS ((schemeSpaceFunctor B S hS).obj X)).hom :=
   (Equiv.eq_symm_apply _).1 rfl
@@ -161,7 +164,7 @@ theorem rightAdjointId_representedSpacesPseudofunctor (X : BigFppfOver B S hS) :
 /-- The identity constraint of the restricted small étale pseudofunctor, read on the direct
 images, is the identity comparison of small étale direct images. -/
 theorem rightAdjointId_representedSchemesPseudofunctor (X : BigFppfOver B S hS) :
-    Pseudofunctor.rightAdjointId (fun p ↦ representedSchemesPushforward p)
+    CategoryTheory.Pseudofunctor.rightAdjointId (fun p ↦ representedSchemesPushforward p)
         (fun p ↦ representedSchemesAdjunction p) X =
       letI : (smallEtaleBaseChange (associatedBigEtaleSite B) (𝟙 X.left)).IsContinuous
         (representedSchemeTopology B S hS X) (representedSchemeTopology B S hS X) :=
@@ -284,24 +287,24 @@ theorem representedChartBaseChangeIso_id_app (X : BigFppfOver B S hS)
   · have e1 := representedChartBaseChangeIsoApp_hom_fst (𝟙 X) U
     have e2 : ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).inv.app U).hom.left ≫
         pullback.fst U.obj.hom (𝟙 X.left) = 𝟙 _ := by
-      have h : (_root_.AlgebraicGeometry.SmallEtale.inclusion _ _ _).map
+      have h : (AlgebraicGeometry.SmallEtale.inclusion _ _ _).map
           ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).hom.app U) =
           Over.pullbackId.hom.app U.obj := by
         simp only [smallEtaleBaseChange_idIso, Functor.fullyFaithfulCancelRight]
         simp only [ObjectProperty.ι_obj, smallEtaleBaseChange_obj_obj, Functor.id_obj,
           NatIso.trans_app, Functor.comp_obj, NatIso.ofComponents_hom_app, ObjectProperty.ι_map,
           Over.forget_obj]
-        exact (_root_.AlgebraicGeometry.SmallEtale.inclusion _ _ _).map_preimage _
-      have h' : (_root_.AlgebraicGeometry.SmallEtale.inclusion _ _ _).map
+        exact (AlgebraicGeometry.SmallEtale.inclusion _ _ _).map_preimage _
+      have h' : (AlgebraicGeometry.SmallEtale.inclusion _ _ _).map
           ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).inv.app U) =
           Over.pullbackId.inv.app U.obj :=
-        congrArg Iso.inv (show (_root_.AlgebraicGeometry.SmallEtale.inclusion _ _ _).mapIso
+        congrArg Iso.inv (show (AlgebraicGeometry.SmallEtale.inclusion _ _ _).mapIso
           ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).app U) =
             Over.pullbackId.app U.obj from Iso.ext h)
       have h'' : ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).inv.app
           U).hom.left = (Over.pullbackId.inv.app U.obj).left := congrArg (fun k => k.left) h'
       rw [h'']
-      exact Over.pullbackId_inv_app_left_fst U.obj
+      exact CategoryTheory.Over.pullbackId_inv_app_left_fst U.obj
     have e3 : (representedChartHomMap
         ((smallEtaleBaseChange_idIso (associatedBigEtaleSite B) X.left).inv.app U) ≫
           representedChartPullbackFst (𝟙 X) U : representedChartObj U ⟶ representedChartObj U) =
@@ -314,7 +317,7 @@ theorem representedChartBaseChangeIso_id_app (X : BigFppfOver B S hS)
             (spacesBaseChange B S hS (yonedaSpaceHom (𝟙 X))).projection.app
               ((representedSchemeChartFunctor X).obj U)) = 𝟙 _ := by rw [e1]; exact e4
     refine s1.trans ?_
-    exact (Over.pullbackId_inv_app_left_fst
+    exact (CategoryTheory.Over.pullbackId_inv_app_left_fst
       ((SpacesEtale.inclusion B S hS _).obj ((representedSchemeChartFunctor X).obj U))).symm
   · exact (Over.w _).trans (Over.w _).symm
 
@@ -373,7 +376,7 @@ components are the restrictions along the chart functors and whose naturality co
 the adjoint mates of the comparison of direct images. -/
 noncomputable def representedComparison :
     (representedSpacesPseudofunctor B S hS).StrongTrans (representedSchemesPseudofunctor B S hS) :=
-  @Pseudofunctor.strongTransOfLeftAdjoints _ _ _ _ (fun p ↦ representedSpacesPushforward p)
+  @CategoryTheory.Pseudofunctor.strongTransOfLeftAdjoints _ _ _ _ (fun p ↦ representedSpacesPushforward p)
     (fun p ↦ representedSpacesAdjunction p) (fun p ↦ representedSchemesPushforward p)
     (fun p ↦ representedSchemesAdjunction p) (fun V ↦ representedRestriction V (Type (u + 1)))
     (fun p ↦ representedPushforwardSquare p) (fun V ↦ representedRestriction_isEquivalence V
@@ -391,7 +394,7 @@ noncomputable def representedComparison :
 /-- The components of the comparison are the restrictions along the chart functors. -/
 @[simp]
 theorem representedComparison_app (V : BigFppfOver B S hS) :
-    (representedComparison (B := B) (S := S) (hS := hS)).app (.mk (op V)) =
+    (representedComparison (B := B) (S := S) (hS := hS)).app (.mk (Opposite.op V)) =
       Cat.Hom.ofFunctor (representedRestriction V (Type (u + 1))) :=
   rfl
 
@@ -424,37 +427,38 @@ theorem properSurjectivePrestackOverSchemes_of_fullyFaithful
     hdesc (associatedBigEtaleSite B) m.left hsurj hprop
   -- along the forgetful functor of the slice, restriction of descent data is an equivalence
   have hG' : Nonempty ((representedSchemesPseudofunctor B S hS).toDescentData g).FullyFaithful := by
-    have := Pseudofunctor.isEquivalence_restrictDescentData
+    have := CategoryTheory.Pseudofunctor.isEquivalence_restrictDescentData
       (smallEtaleSheafInverseImagePseudofunctor (associatedBigEtaleSite B))
       (Over.forget (B.obj hS))
-      (fun i j ↦ ChosenPullback.ofHasPullback (g i) (g j))
-      (fun i j ↦ (ChosenPullback.ofHasPullback (g i) (g j)).isPullback.map _)
-      (fun _ _ _ ↦ ChosenPullback₃.ofHasPullbacks _ _ _)
-      (fun i j k ↦ (ChosenPullback₃.ofHasPullbacks
-        (ChosenPullback.ofHasPullback (g i) (g j))
-        (ChosenPullback.ofHasPullback (g j) (g k))
-        (ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂.map _)
+      (fun i j ↦ CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+      (fun i j ↦ (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j)).isPullback.map _)
+      (fun _ _ _ ↦ CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks _ _ _)
+      (fun i j k ↦ (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g j) (g k))
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂.map _)
     exact ⟨(hG.some.comp (Functor.FullyFaithful.ofFullyFaithful _)).ofIso
-      (Pseudofunctor.toDescentDataCompRestrictDescentDataIso _ _ g)⟩
+      (CategoryTheory.Pseudofunctor.toDescentDataCompRestrictDescentDataIso _ _ g)⟩
   -- along the comparison of the two pseudofunctors, a fibrewise equivalence
   have hF' : Nonempty ((representedSpacesPseudofunctor B S hS).toDescentData g).FullyFaithful := by
     have : ∀ a, (representedComparison.app a).toFunctor.Faithful := fun a ↦
       (inferInstance : (representedRestriction (B := B) (S := S) (hS := hS) a.as.unop
           (Type (u + 1))).Faithful)
-    have := (representedComparison (B := B) (S := S) (hS := hS)).faithful_descentDataFunctor g
+    have := (CategoryTheory.Pseudofunctor.StrongTrans.faithful_descentDataFunctor (representedComparison (B := B) (S := S) (hS := hS)) g)
     exact ⟨Functor.FullyFaithful.ofCompFaithful
       (((Functor.FullyFaithful.ofFullyFaithful (representedRestriction V
           (Type (u + 1)))).comp hG'.some).ofIso
-        ((representedComparison (B := B) (S := S) (hS := hS)).toDescentDataCompDescentDataFunctorIso
-          g).symm)⟩
+        ((CategoryTheory.Pseudofunctor.StrongTrans.toDescentDataCompDescentDataFunctorIso (representedComparison (B := B) (S := S) (hS := hS))
+          g)).symm)⟩
   -- along the Yoneda embedding into algebraic spaces, restriction of descent data is faithful
-  have : (Pseudofunctor.restrictDescentData (spacesEtalePseudofunctor B S hS)
+  have : (CategoryTheory.Pseudofunctor.restrictDescentData (spacesEtalePseudofunctor B S hS)
       (schemeSpaceFunctor B S hS) (fun _ : Unit ↦ m)).Faithful :=
     ⟨fun {_ _} φ ψ h ↦ by ext i; exact congrArg (fun χ ↦ χ.hom i) h⟩
-  exact ⟨Functor.FullyFaithful.ofCompFaithful (G := Pseudofunctor.restrictDescentData
+  exact ⟨Functor.FullyFaithful.ofCompFaithful (G := CategoryTheory.Pseudofunctor.restrictDescentData
     (spacesEtalePseudofunctor B S hS) (schemeSpaceFunctor B S hS) (fun _ : Unit ↦ m))
-    (hF'.some.ofIso (Pseudofunctor.toDescentDataCompRestrictDescentDataIso _ _ _).symm)⟩
+    (hF'.some.ofIso (CategoryTheory.Pseudofunctor.toDescentDataCompRestrictDescentDataIso _ _ _).symm)⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

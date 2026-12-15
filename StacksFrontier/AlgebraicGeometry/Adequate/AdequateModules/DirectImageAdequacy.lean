@@ -66,7 +66,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S T : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S T : Scheme.{u}}
 
 /-! ### Base change squares -/
 
@@ -100,29 +100,29 @@ section Family
 
 variable (B : BigSite τ S) (C : BigSite τ T) (f : T ⟶ S) (Φ : B.category ⥤ C.category)
   (ν : Φ ⋙ C.toOver ⋙ Over.forget T ⟶ B.toOver ⋙ Over.forget S)
-  (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A))
+  (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
 
 /-- **The family of base changes `B ↦ T ×_S Spec B`**, for the `A`-algebras `B` of the site over
 `S`, as a family of objects of the site over `T`. -/
 public abbrev baseChangeFamily :
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ ⥤ C.category :=
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ ⥤ C.category :=
   affineSpecOver B A a ⋙ Φ
 
 /-- The base ring `A` as an algebra of the site. -/
 public abbrev baseAlgebraOp :
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ :=
-  op (AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow B.cutoff) hA).base
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ :=
+  op (AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA).base
 
 /-- The structure morphism `A ⟶ B` of an algebra of the site, as a morphism `B ⟶ A` of the
 opposite category. -/
 public abbrev toBaseAlgebra
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ) :
     d ⟶ baseAlgebraOp B A hA :=
-  ((AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow B.cutoff) hA).hom d.unop).op
+  ((AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA).hom d.unop).op
 
 /-- There is at most one morphism to the base algebra: `A`-algebra maps out of `A` are unique. -/
 public theorem toBaseAlgebra_ext
-    {d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     (g g' : d ⟶ baseAlgebraOp B A hA) : g = g' := by
   refine Quiver.Hom.unop_inj (ObjectProperty.hom_ext _ (CommAlgCat.hom_ext
     (AlgHom.ext fun x => ?_)))
@@ -147,7 +147,7 @@ variable [Φ.IsContinuous B.topology C.topology]
 projection of the fibre square. -/
 public abbrev baseChangeFamilyRingMap :
     AdequateFunctor.algebraRingDiagramOn
-        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)) ⟶
+        (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⟶
       (baseChangeFamily B C Φ A a).op ⋙ C.structureSheaf.obj :=
   affineRingMap B A a ≫
     Functor.whiskerLeft (affineSpecOver B A a).op (directImageScalars B C Φ ν).hom
@@ -194,7 +194,7 @@ public theorem quasiSeparatedSpace_baseChangeBase [QuasiSeparated f] :
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- **The maps `T_B ⟶ T_A` are base changes of `Spec B ⟶ Spec A`.** -/
 public theorem isPullback_baseChangeFamilyπ
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ) :
     IsPullback ((baseChangeFamilyπ B C Φ A a hA).app d).left.hom
       (ν.app ((affineSpecOver B A a).obj d))
       (ν.app ((affineSpecOver B A a).obj (baseAlgebraOp B A hA)))
@@ -205,7 +205,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- **The maps `T_B ⟶ T_A` are affine morphisms**, being base changes of morphisms of affine
 schemes. -/
 public theorem isAffineHom_baseChangeFamilyπ
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ) :
     IsAffineHom ((baseChangeFamilyπ B C Φ A a hA).app d).left.hom := by
   have : IsAffineHom ((affineSpecOver B A a).map (toBaseAlgebra B A hA d)).left.hom :=
     @isAffineHom_of_isAffine _ _ _ (inferInstanceAs (IsAffine (Spec _)))
@@ -218,7 +218,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 the affine morphism `T_B ⟶ T_A`. -/
 public theorem isAffine_openFamily_obj {U : (baseChangeBase B C Φ A a hA).left.obj.Opens}
     (hU : IsAffineOpen U)
-    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ) :
+    (d : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ) :
     IsAffine ((openFamily C (baseChangeFamily B C Φ A a) (baseChangeBase B C Φ A a hA)
       (baseChangeFamilyπ B C Φ A a hA) U).obj d).left.obj := by
   have := isAffineHom_baseChangeFamilyπ A a hA hbc d
@@ -247,7 +247,7 @@ section AffinePiece
 variable {B : BigSite τ S} {C : BigSite τ T} {f : T ⟶ S} {Φ : B.category ⥤ C.category}
   {ν : Φ ⋙ C.toOver ⋙ Over.forget T ⟶ B.toOver ⋙ Over.forget S}
   [Φ.IsContinuous B.topology C.topology] (hbc : IsBaseChangeAlong B C f Φ ν)
-  (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A))
+  (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
   {U : (baseChangeBase B C Φ A a hA).left.obj.Opens} (hU : IsAffineOpen U)
 
 /-- The morphism from an open `U` of `T_A` to `Spec A`. -/
@@ -264,8 +264,8 @@ public abbrev pieceAlgebraMap :
 below `κ`. -/
 private theorem schemeSizeBelow_of_iso_of_isOpenImmersion {κ : Cardinal.{u}}
     {X Y Z : Scheme.{u}} (e : X ≅ Y) (i : X ⟶ Z) [IsOpenImmersion i]
-    (hZ : schemeSizeBelow κ Z) : schemeSizeBelow κ Y :=
-  lt_of_eq_of_lt (Scheme.size_congr e).symm (Scheme.size_lt_of_isOpenImmersion i hZ)
+    (hZ : AlgebraicGeometry.schemeSizeBelow κ Z) : AlgebraicGeometry.schemeSizeBelow κ Y :=
+  lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr e).symm (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion i hZ)
 
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- On an affine open `U` of `T_A`, the morphism to `Spec A` is `Spec` of the algebra
@@ -278,26 +278,26 @@ public theorem isoSpec_hom_SpecMap_pieceAlgebraMap [IsAffine (U : Scheme.{u})] :
 
 /-- The base change `B ⊗_A Γ(U)` of an algebra of the site. -/
 public abbrev pieceTensor
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     CommAlgCat.{u} Γ((U : Scheme.{u}), ⊤) :=
   (AdequateFunctor.baseChangeFunctor (pieceAlgebraMap A a hA (ν := ν) (U := U)).hom).obj B'.obj
 
 /-- The structure map `A ⟶ B'` of an algebra of the site, as a map of rings. -/
 public abbrev siteStructureMap
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     CommRingCat.of (A : Type u) ⟶ CommRingCat.of B'.obj :=
   ((commAlgCatEquivUnder (CommRingCat.of (A : Type u))).functor.obj B'.obj).hom
 
 /-- The map `B' ⟶ B' ⊗_A Γ(U)`. -/
 public abbrev tensorInl
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     CommRingCat.of B'.obj ⟶ CommRingCat.of (pieceTensor A a hA (ν := ν) (U := U) B') :=
   pushout.inl (siteStructureMap A B')
     (CommRingCat.ofHom (pieceAlgebraMap A a hA (ν := ν) (U := U)).hom)
 
 /-- The map `Γ(U) ⟶ B' ⊗_A Γ(U)`. -/
 public abbrev tensorInr
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     Γ((U : Scheme.{u}), ⊤) ⟶ CommRingCat.of (pieceTensor A a hA (ν := ν) (U := U) B') :=
   pushout.inr (siteStructureMap A B')
     (CommRingCat.ofHom (pieceAlgebraMap A a hA (ν := ν) (U := U)).hom)
@@ -305,7 +305,7 @@ public abbrev tensorInr
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- `Spec (B ⊗_A Γ(U))` is the fibre product `Spec B ×_{Spec A} Spec Γ(U)`. -/
 public theorem isPullback_pieceTensor
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     IsPullback
       (Spec.map (tensorInl A a hA (ν := ν) (U := U) B'))
       (Spec.map (tensorInr A a hA (ν := ν) (U := U) B'))
@@ -316,13 +316,13 @@ public theorem isPullback_pieceTensor
 /-- The transition map `Spec B' ⟶ Spec A` of the family of spectra is `Spec` of the structure
 map. -/
 public theorem affineSpecOver_map_toBaseAlgebra
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ((affineSpecOver B A a).map (toBaseAlgebra B A hA (op B'))).left.hom =
       Spec.map (siteStructureMap A B') := rfl
 
 /-- The preimage of `U` in the base change. -/
 public abbrev piecePreimage
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ((baseChangeFamily B C Φ A a).obj (op B')).left.obj.Opens :=
   ((baseChangeFamilyπ B C Φ A a hA).app (op B')).left.hom ⁻¹ᵁ U
 
@@ -330,7 +330,7 @@ include hbc in
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- **The preimage `U_{B'}` of `U` in `T_{B'}` is the fibre product `Spec B' ×_{Spec A} U`.** -/
 public theorem isPullback_piecePreimage
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     IsPullback (((baseChangeFamilyπ B C Φ A a hA).app (op B')).left.hom ∣_ U)
       ((piecePreimage A a hA (U := U) B').ι ≫ ν.app ((affineSpecOver B A a).obj (op B')))
       (pieceToBase A a hA (ν := ν) (U := U)) (Spec.map (siteStructureMap A B')) :=
@@ -339,7 +339,7 @@ public theorem isPullback_piecePreimage
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- `Spec (B' ⊗_A Γ(U))` is the fibre product `Spec B' ×_{Spec A} U`. -/
 public theorem isPullback_pieceTensor' [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     IsPullback
       (Spec.map (tensorInr A a hA (ν := ν) (U := U) B') ≫
           (U : Scheme.{u}).isoSpec.inv)
@@ -354,7 +354,7 @@ public theorem isPullback_pieceTensor' [IsAffine (U : Scheme.{u})]
 /-- **The comparison `U_{B'} ≅ Spec (B' ⊗_A Γ(U))`**, of two fibre products of the same
 cospan. -/
 public def piecePreimageIso [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     (piecePreimage A a hA (U := U) B' : Scheme.{u}) ≅
       Spec (CommRingCat.of (pieceTensor A a hA (ν := ν) (U := U) B')) :=
   (isPullback_piecePreimage hbc A a hA B').isoIsPullback _ _ (isPullback_pieceTensor' A a hA B')
@@ -364,17 +364,17 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- The base change `B' ⊗_A Γ(U)` of an algebra of the site over `S` has its spectrum in the site
 over `T`: it is the preimage `U_{B'}`, an open subscheme of an object of that site. -/
 public theorem pieceTensor_mem [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     AdequateFunctor.algebraInSite.{u, u} (Γ((U : Scheme.{u}), ⊤) : Type u)
-      (schemeSizeBelow C.cutoff) (pieceTensor A a hA (ν := ν) (U := U) B') :=
+      (AlgebraicGeometry.schemeSizeBelow C.cutoff) (pieceTensor A a hA (ν := ν) (U := U) B') :=
   schemeSizeBelow_of_iso_of_isOpenImmersion (piecePreimageIso hbc A a hA B')
     (piecePreimage A a hA (U := U) B').ι ((baseChangeFamily B C Φ A a).obj (op B')).left.property
 
 /-- **Base change `B' ↦ B' ⊗_A Γ(U)`** from the `A`-algebras of the site over `S` to the
 `Γ(U)`-algebras of the site over `T`. -/
 public abbrev pieceBaseChange [IsAffine (U : Scheme.{u})] :
-    AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff) ⥤
-      AdequateFunctor.AlgebrasInSite (Γ((U : Scheme.{u}), ⊤) : Type u) (schemeSizeBelow C.cutoff) :=
+    AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff) ⥤
+      AdequateFunctor.AlgebrasInSite (Γ((U : Scheme.{u}), ⊤) : Type u) (AlgebraicGeometry.schemeSizeBelow C.cutoff) :=
   AdequateFunctor.baseChangeFunctorBetween (pieceAlgebraMap A a hA (ν := ν) (U := U)).hom _ _
     (pieceTensor_mem hbc A a hA)
 
@@ -384,7 +384,7 @@ public abbrev pieceToT [IsAffine (U : Scheme.{u})] : Spec Γ((U : Scheme.{u}), �
 
 /-- The family `B' ↦ Spec (B' ⊗_A Γ(U))` of objects of the site over `T`. -/
 public abbrev pieceSpecFamily [IsAffine (U : Scheme.{u})] :
-    (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ ⥤ C.category :=
+    (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ ⥤ C.category :=
   (pieceBaseChange hbc A a hA (U := U)).op ⋙
     affineSpecOver C (Γ((U : Scheme.{u}), ⊤)) (pieceToT A a hA (U := U))
 
@@ -392,7 +392,7 @@ include hbc in
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- The restriction `U_{B'} ⟶ U` of `T_{B'} ⟶ T_A` followed by `U ≅ Spec Γ(U)`. -/
 public theorem piecePreimageIso_hom_fst [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     (piecePreimageIso hbc A a hA B').hom ≫
         (Spec.map (tensorInr A a hA (ν := ν) (U := U) B') ≫
           (U : Scheme.{u}).isoSpec.inv) =
@@ -404,7 +404,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- The comparison `U_{B'} ≅ Spec (B' ⊗_A Γ(U))` followed by `Spec` of `B' ⟶ B' ⊗_A Γ(U)` is
 the inclusion `U_{B'} ⟶ T_{B'}` followed by `T_{B'} ⟶ Spec B'`. -/
 public theorem piecePreimageIso_hom_snd [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     (piecePreimageIso hbc A a hA B').hom ≫
         Spec.map (tensorInl A a hA (ν := ν) (U := U) B') =
       (piecePreimage A a hA (U := U) B').ι ≫ ν.app ((affineSpecOver B A a).obj (op B')) :=
@@ -413,7 +413,7 @@ public theorem piecePreimageIso_hom_snd [IsAffine (U : Scheme.{u})]
 include hbc in
 /-- **The comparison `U_{B'} ≅ Spec (B' ⊗_A Γ(U))` in the site over `T`.** -/
 public def pieceObjIso [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     (openFamily C (baseChangeFamily B C Φ A a) (baseChangeBase B C Φ A a hA)
         (baseChangeFamilyπ B C Φ A a hA) U).obj (op B') ≅
       (pieceSpecFamily hbc A a hA (U := U)).obj (op B') :=
@@ -435,7 +435,7 @@ public def pieceObjIso [IsAffine (U : Scheme.{u})]
 algebra maps. -/
 public theorem affineSpecOver_map_left_hom {S' : Scheme.{u}} (B'' : BigSite τ S')
     (R : CommRingCat.{u}) (b : Spec R ⟶ S')
-    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (R : Type u) (schemeSizeBelow B''.cutoff))ᵒᵖ}
+    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (R : Type u) (AlgebraicGeometry.schemeSizeBelow B''.cutoff))ᵒᵖ}
     (g : d₁ ⟶ d₂) :
     ((affineSpecOver B'' R b).map g).left.hom =
       Spec.map (CommRingCat.ofHom g.unop.hom.hom.toRingHom) := rfl
@@ -443,7 +443,7 @@ public theorem affineSpecOver_map_left_hom {S' : Scheme.{u}} (B'' : BigSite τ S
 omit [Φ.IsContinuous B.topology C.topology] in
 /-- The transition maps of the base changes `B' ⊗_A Γ(U)` restrict to the identity on `Γ(U)`. -/
 public theorem pieceSpecFamily_map_inr [IsAffine (U : Scheme.{u})]
-    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     (g : d₁ ⟶ d₂) :
     ((pieceSpecFamily hbc A a hA (U := U)).map g).left.hom ≫
         Spec.map (tensorInr A a hA (ν := ν) (U := U) (d₂.unop)) =
@@ -457,7 +457,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- The transition maps of the base changes `B' ⊗_A Γ(U)` restrict to the given algebra maps
 on the algebras of the site. -/
 public theorem pieceSpecFamily_map_inl [IsAffine (U : Scheme.{u})]
-    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     (g : d₁ ⟶ d₂) :
     ((pieceSpecFamily hbc A a hA (U := U)).map g).left.hom ≫
         Spec.map (tensorInl A a hA (ν := ν) (U := U) (d₂.unop)) =
@@ -474,7 +474,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- The restriction maps of the preimages of `U` are compatible with the restrictions of the maps
 `T_{B'} ⟶ T_A` to `U`. -/
 public theorem resLE_comp_morphismRestrict
-    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {d₁ d₂ : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     (g : d₁ ⟶ d₂) (e) :
     ((baseChangeFamily B C Φ A a).map g).left.hom.resLE (piecePreimage A a hA (U := U) d₂.unop)
         (piecePreimage A a hA (U := U) d₁.unop) e ≫
@@ -525,7 +525,7 @@ omit [Φ.IsContinuous B.topology C.topology] in
 /-- On rings: `B' ⟶ Γ(Spec B') ⟶ Γ(T_{B'}) ⟶ Γ(U_{B'}) ⟶ Γ(Spec (B' ⊗_A Γ(U)))` is
 `B' ⟶ B' ⊗_A Γ(U) ⟶ Γ(Spec (B' ⊗_A Γ(U)))`. -/
 public theorem pieceRingMap_app [IsAffine (U : Scheme.{u})]
-    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff)) :
+    (B' : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     (Scheme.ΓSpecIso (CommRingCat.of B'.obj)).inv ≫
         (ν.app ((affineSpecOver B A a).obj (op B'))).appTop ≫
           (piecePreimage A a hA (U := U) B').ι.appTop ≫
@@ -581,11 +581,11 @@ include hbc in
 public theorem isAdequate_openFamilySections_of_isAffineOpen
     (G : SheafOfModules.{u} C.structureSheaf) (hG : IsAdequate C G) (hU : IsAffineOpen U) :
     AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       ((openFamilySections C (baseChangeFamily B C Φ A a) (baseChangeBase B C Φ A a hA)
         (baseChangeFamilyπ B C Φ A a hA) (baseChangeFamilyRingMap B C Φ ν A a) U).obj G) := by
   have : IsAffine (U : Scheme.{u}) := hU
-  have hR : schemeSizeBelow C.cutoff (Spec Γ((U : Scheme.{u}), ⊤)) :=
+  have hR : AlgebraicGeometry.schemeSizeBelow C.cutoff (Spec Γ((U : Scheme.{u}), ⊤)) :=
     schemeSizeBelow_of_iso_of_isOpenImmersion (U : Scheme.{u}).isoSpec U.ι
       (baseChangeBase B C Φ A a hA).left.property
   refine AdequateFunctor.IsAdequate.of_iso ?_ (openFamilySectionsIsoPushforward hbc A a hA G)
@@ -601,16 +601,16 @@ end AffinePiece
 big site**: it contains zero and is closed under isomorphisms, kernels, cokernels and extensions,
 [Stacks, Tags 06V3, 06V2 and 06V8] on that domain of algebras. -/
 public theorem isWeakSerreClass_adequateOn_site (B : BigSite τ S) (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A)) :
-    (AdequateFunctor.adequateOn.{u, u}
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (AdequateFunctor.adequateOn.{u, u}
       (AdequateFunctor.siteAlgebraInclusion (A : Type u)
-        (schemeSizeBelow B.cutoff))).IsWeakSerreClass :=
+        (AlgebraicGeometry.schemeSizeBelow B.cutoff)))) :=
   let := AdequateFunctor.adequateOn_isClosedUnderKernels_site B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hA
   let := AdequateFunctor.adequateOn_isClosedUnderCokernels_site B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hA
   let : (AdequateFunctor.adequateOn.{u, u} (AdequateFunctor.siteAlgebraInclusion (A : Type u)
-      (schemeSizeBelow B.cutoff))).IsClosedUnderExtensions :=
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff))).IsClosedUnderExtensions :=
     ⟨fun hS h₁ h₃ => affineAdequateExtensions.{u, u} B A hA _ hS h₁ h₃⟩
   { }
 
@@ -632,9 +632,9 @@ quasi-compact opens of the quasi-compact, quasi-separated scheme `T_A`, with the
 sequence as induction step and the affine opens as base case. -/
 public theorem isAdequate_rightDerived_sectionsAlong_baseChangeFamily (hqc : QuasiCompact f)
     (hqs : QuasiSeparated f) (F : SheafOfModules.{u} C.structureSheaf) (hF : IsAdequate C F)
-    (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A)) (q : ℕ) :
+    (A : CommRingCat.{u}) (a : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) (q : ℕ) :
     AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (((sectionsAlong C (baseChangeFamily B C Φ A a)
         (baseChangeFamilyRingMap B C Φ ν A a)).rightDerived q).obj F) := by
   let := isWeakSerreClass_adequateOn_site B A hA
@@ -644,7 +644,7 @@ public theorem isAdequate_rightDerived_sectionsAlong_baseChangeFamily (hqc : Qua
     (baseChangeBase B C Φ A a hA) (baseChangeFamilyπ B C Φ A a hA)
     (baseChangeFamilyRingMap B C Φ ν A a)
     (AdequateFunctor.adequateOn.{u, u}
-      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff))) F
+      (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))) F
     (fun U hU k => by
       cases k with
       | zero =>
@@ -657,7 +657,7 @@ public theorem isAdequate_rightDerived_sectionsAlong_baseChangeFamily (hqc : Qua
             (Nat.succ_pos k)))
     ⊤ (by simpa using isCompact_univ (X := (baseChangeBase B C Φ A a hA).left.obj)) q
   exact AdequateFunctor.IsAdequate.of_iso htop
-    ((Functor.rightDerivedIsoOfNatIso (openFamilySectionsTopIso C (baseChangeFamily B C Φ A a)
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (openFamilySectionsTopIso C (baseChangeFamily B C Φ A a)
       (baseChangeBase B C Φ A a hA) (baseChangeFamilyπ B C Φ A a hA)
       (baseChangeFamilyRingMap B C Φ ν A a)) q).app F).symm
 
@@ -716,12 +716,12 @@ public def higherDirectImageIsoSheafification (i : ℕ) :
     (PresheafOfModules.sheafificationAdjunction
       (𝟙 B.structureSheaf.obj)).leftAdjoint_preservesColimits
   have : (sheafification.{u, u} B).PreservesHomology := Functor.preservesHomologyOfExact _
-  Functor.rightDerivedIsoOfNatIso
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso
       ((Functor.rightUnitor _).symm ≪≫
         Functor.isoWhiskerLeft (directImage.{u, u} B C Φ ν)
           (sheafificationCounitIso.{u, u} B).symm ≪≫
           (Functor.associator _ _ _).symm) i ≪≫
-    Functor.rightDerivedCompIso _ _ i
+    CategoryTheory.Functor.rightDerivedCompIso _ _ i
 
 /-- **[Stacks, Tag 06VR] for the higher direct images.** Let `f : T ⟶ S` be a quasi-compact and
 quasi-separated morphism of schemes and let `𝓕` be an adequate `𝒪`-module on a chosen big
@@ -767,8 +767,8 @@ public theorem isAdequate_higherDirectImage
     PresheafOfModules.pushforward.{u} (affineRingMap B A a)).obj F)
   exact AdequateFunctor.IsAdequate.of_iso
     (isAdequate_rightDerived_sectionsAlong_baseChangeFamily hbc hqc hqs F hF A a hA i)
-    (((Functor.rightDerivedCompIso _ _ i).app F).symm ≪≫
-      (Functor.rightDerivedIsoOfNatIso e i).app F)
+    (((CategoryTheory.Functor.rightDerivedCompIso _ _ i).app F).symm ≪≫
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso e i).app F)
 
 end Tag06VR
 

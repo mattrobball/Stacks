@@ -95,17 +95,19 @@ and Steps 2 to 5 for a given cover are
 * [Stacks Project, Tag 07VP](https://stacks.math.columbia.edu/tag/07VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A base change of a morphism which is surjective on points is surjective on points. -/
 private theorem isSurjective_of_isPullback_of_presheaf
@@ -160,7 +162,7 @@ theorem exists_isOpenSubspace_isAffineSpace_of_reduction {X : (BigFppfOver B S h
   -- `G' ×_X X_red ⟶ G'` is a surjective closed immersion from an affine scheme
   have sq : IsPullback (G'.fromPreimage (reduction B S hS X hX).ι)
       (G'.preimage (reduction B S hS X hX).ι).ι G'.ι (reduction B S hS X hX).ι :=
-    Subfunctor.isPullback_preimage (reduction B S hS X hX).ι G'
+    CategoryTheory.Subfunctor.isPullback_preimage (reduction B S hS X hX).ι G'
   have hci : IsClosedImmersion B S hS (G'.fromPreimage (reduction B S hS X hX).ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq.flip hR.2
   have hsrc : IsAffineSpace B S hS (G'.preimage (reduction B S hS X hX).ι).toFunctor :=
@@ -177,9 +179,9 @@ private theorem isAbsolutelySeparated_and_hasEtaleLocalProperty_of_isOpenImmersi
     {F Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hZ : IsAlgebraicSpace B S hS Z) (f : F ⟶ Z) (hf : IsOpenImmersion B S hS f)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsAbsolutelySeparated B S hS B.contains_terminal F ∧
-      HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   ⟨isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsep
       (isSeparated_of_mono f (mono_of_presheaf_isOpenImmersion hf)),
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hF hZ f
@@ -199,7 +201,7 @@ used at no level of the induction.  The open subspace produced is affine. -/
 theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le_of_fittingBlowups (d : ℕ) :
     ∀ {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS Z)
       (_ : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-      (_ : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (_ : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
       (z : points B S hS Z) (_ : localRingDimension B S hS z ≤ 1)
       (V : BigFppfOver B S hS) (_ : CompactSpace ((BigFppfOver.toScheme B S hS).obj V))
       (v : yoneda.obj V ⟶ Z) (_ : IsEtale B S hS v)
@@ -226,7 +228,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le_of_fittingBlowups
   -- Steps 1 to 5 of Stacks 0ADE for a space with a finite surjective cover by a scheme
   have hstep : ∀ {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS Y)
       (_ : IsAbsolutelySeparated B S hS B.contains_terminal Y)
-      (_ : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (_ : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
       (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y) (_ : IsFinite B S hS g)
       (_ : IsSurjective B S hS g) (y : points B S hS Y) (_ : localRingDimension B S hS y ≤ 1),
       ∃ G : Subfunctor Y, IsOpenSubspace B S hS G ∧ IsAffineSpace B S hS G.toFunctor ∧
@@ -241,7 +243,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le_of_fittingBlowups
       isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsepY
         (isSeparated_of_mono (reduction B S hS Y hY).ι inferInstance)
     have hRnoeth : HasEtaleLocalProperty B S hS (reduction B S hS Y hY).toFunctor
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
       isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hR.1 hY (reduction B S hS Y hY).ι
         (isLocallyOfFiniteType_of_isImmersion B S hS _
           (isImmersion_of_isClosedImmersion B S hS hR.2)) hnoethY
@@ -310,7 +312,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le_of_fittingBlowups
       exact ⟨hzZ₁, hzv⟩
     set Y₁ := Z₁'.preimage p with hY₁def
     set p₁ := Z₁'.fromPreimage p with hp₁def
-    have hsq : IsPullback p₁ Y₁.ι Z₁'.ι p := Subfunctor.isPullback_preimage p Z₁'
+    have hsq : IsPullback p₁ Y₁.ι Z₁'.ι p := CategoryTheory.Subfunctor.isPullback_preimage p Z₁'
     have hY₁ : IsOpenSubspace B S hS Y₁ := isOpenSubspace_preimage B S hS p Z₁' hZ hY hZ₁'
     have hp₁fin : IsFinite B S hS p₁ := by
       have hk : IsPullback (pullback.lift Y₁.ι (p₁ ≫ Subfunctor.homOfLe hle)
@@ -381,7 +383,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le_of_fittingBlowups
         (isEtale_of_isOpenImmersion B S hS hι₂) z₂, hι₂def, pointsMap_comp_apply, hz₂, hz₁]
       exact hdim
     have := hrep₂
-    set e := (pullback p₁ Z₂.ι).reprW with he
+    set e := (Limits.pullback p₁ Z₂.ι).reprW with he
     have hgpb : IsPullback (e.hom ≫ pullback.fst p₁ Z₂.ι) (e.hom ≫ pullback.snd p₁ Z₂.ι)
         p₁ Z₂.ι :=
       IsPullback.of_iso_pullback ⟨by simp [pullback.condition]⟩ e rfl rfl
@@ -424,7 +426,7 @@ trace via Stacks 0ADC and 09NN, and Stacks 07VP — turn it into an open subspac
 theorem exists_isOpenSubspace_isRepresentable_of_localRingDimension_le_one_of_fittingBlowups
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1) :
     ∃ G : Subfunctor X, IsOpenSubspace B S hS G ∧ G.toFunctor.IsRepresentable ∧
       IsAffineSpace B S hS G.toFunctor ∧ x ∈ Set.range (pointsMap B S hS G.toFunctor G.ι) := by
@@ -489,3 +491,4 @@ theorem exists_isOpenSubspace_isRepresentable_of_localRingDimension_le_one_of_fi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

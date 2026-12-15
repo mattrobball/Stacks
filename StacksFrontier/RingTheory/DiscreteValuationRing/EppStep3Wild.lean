@@ -58,7 +58,7 @@ separability over `K`.
 This is what makes condition (b)'s `n = 0` output usable: it hands step 3 the separability that
 `exists_finite_extension_isWeakSolution_of_isSeparable_adicCompletion` asks for, with no Kummer
 machinery at all. -/
-theorem Algebra.isSeparable_of_adjoin_pow_one
+theorem _root_.Stacks.Algebra.isSeparable_of_adjoin_pow_one
     {K M : Type*} [Field K] [Field M] [Algebra K M] {x : K} {ρ : M}
     (hρ : ρ ^ 1 = algebraMap K M x)
     (hsep : Algebra.IsSeparable (IntermediateField.adjoin K {ρ}) M) :
@@ -89,7 +89,7 @@ own proof makes. It appears inline in `Stacks.EppTheorem.exists_pow_eq_and_isSep
   is stated
 here because step 3 has to make the same split *before* invoking condition (b), in order to know
 which branch it is in. -/
-theorem charZero_of_ne_zero_of_charP_residueField (A : Type*) [CommRing A] [IsDomain A]
+theorem _root_.Stacks.IsDiscreteValuationRing.charZero_of_ne_zero_of_charP_residueField (A : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] (p : ℕ) [hp : Fact p.Prime] [CharP (ResidueField A) p]
     (hpA : (p : A) ≠ 0) :
     CharZero A := by
@@ -114,10 +114,10 @@ transports along an injective ring map.
 Together with the previous lemma this is what makes step 3 free in mixed characteristic: `K^` has
 characteristic zero, so every finite extension of it is separable, so Tag 09EJ applies directly and
 condition (b) is never needed. -/
-theorem charZero_adicCompletionFractionField (A : Type*) [CommRing A] [IsDomain A]
+theorem _root_.Stacks.IsDiscreteValuationRing.charZero_adicCompletionFractionField (A : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [CharZero A] :
-    CharZero (AdicCompletionFractionField A) :=
-  charZero_of_injective_algebraMap (injective_algebraMap_adicCompletionFractionField A)
+    CharZero (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) :=
+  charZero_of_injective_algebraMap (Stacks.IsDiscreteValuationRing.injective_algebraMap_adicCompletionFractionField A)
 
 /-- **The composition check: condition (b) applies at `A^`, with the residue transports.**
 
@@ -145,22 +145,22 @@ example (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [PerfectField (ResidueField A)]
     (p : ℕ) [Fact p.Prime] [CharP (ResidueField A) p]
     (π : AdicCompletion (IsLocalRing.maximalIdeal A) A) (hπ : Irreducible π)
-    (M : Type) [Field M] [Algebra (AdicCompletionFractionField A) M]
-    [Module.Finite (AdicCompletionFractionField A) M] : True := by
-  let := perfectField_residueField_adicCompletion A
-  let := charP_residueField_adicCompletion A p
+    (M : Type) [Field M] [Algebra (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
+    [Module.Finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M] : True := by
+  let := Stacks.IsDiscreteValuationRing.perfectField_residueField_adicCompletion A
+  let := Stacks.IsDiscreteValuationRing.charP_residueField_adicCompletion A p
   have := Stacks.EppTheorem.exists_pow_eq_and_isSeparable_adjoin
     (A := AdicCompletion (IsLocalRing.maximalIdeal A) A)
-    (K := AdicCompletionFractionField A) (M := M) p π hπ
+    (K := Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) (M := M) p π hπ
   trivial
 
 end IsDiscreteValuationRing
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Condition (b)'s `minpoly` conjunct, read as an isomorphism.**
 
@@ -187,8 +187,8 @@ section
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 variable (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-variable {M : Type*} [Field M] [Algebra (AdicCompletionFractionField A) M]
-    [Module.Finite (AdicCompletionFractionField A) M]
+variable {M : Type*} [Field M] [Algebra (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
+    [Module.Finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
 
 /-- **`K^⟮ρ⟯` is a fraction field of the completion of `A_n`.**
 
@@ -220,39 +220,39 @@ theorem exists_algebra_isFractionRing_adjoin
     (π : A) (q : ℕ) (hq : 2 ≤ q) (hπ : Irreducible π) (ρ : M)
     [Fact (Irreducible (Stacks.KummerExtension.kummerPoly K π q))]
     [IsLocalRing (Stacks.KummerExtension.A1 K π q)]
-    (hmin : minpoly (AdicCompletionFractionField A) ρ = Stacks.KummerExtension.kummerPoly
-      (AdicCompletionFractionField A)
+    (hmin : minpoly (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) ρ = Stacks.KummerExtension.kummerPoly
+      (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q) :
     ∃ alg : Algebra (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π q))
         (Stacks.KummerExtension.A1 K π q))
-        (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}),
+        (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}),
       letI := alg
       IsFractionRing (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π q))
         (Stacks.KummerExtension.A1 K π q))
-        (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) ∧
+        (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) ∧
       ∀ x : A, algebraMap (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π
         q))
-          (Stacks.KummerExtension.A1 K π q)) (IntermediateField.adjoin (AdicCompletionFractionField
+          (Stacks.KummerExtension.A1 K π q)) (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField
             A) {ρ})
           (algebraMap A _ x)
-        = algebraMap (AdicCompletionFractionField A)
-            (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
-            (algebraMap A (AdicCompletionFractionField A) x) := by
+        = algebraMap (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+            (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
+            (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) x) := by
   have hπh : Irreducible (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) :=
-    irreducible_algebraMap_adicCompletion A hπ
+    Stacks.IsDiscreteValuationRing.irreducible_algebraMap_adicCompletion A hπ
   obtain ⟨ch, hch⟩ := Stacks.KummerExtension.exists_ringEquiv_adicCompletion_A1 K
-    (AdicCompletionFractionField A) π q hq hπ hπh
+    (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) π q hq hπ hπh
   let f := kummerAlgEquivAdjoin
     (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q ρ hmin
-  have : Fact (Irreducible (Stacks.KummerExtension.kummerPoly (AdicCompletionFractionField A)
+  have : Fact (Irreducible (Stacks.KummerExtension.kummerPoly (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q)) :=
     ⟨Stacks.KummerExtension.kummerPoly_irreducible _ _ _ (by omega) hπh⟩
-  have hfr := Stacks.KummerExtension.isFractionRing_A1 (AdicCompletionFractionField A)
+  have hfr := Stacks.KummerExtension.isFractionRing_A1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
     (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q
   let alg := ((f.toRingEquiv.toRingHom.comp (algebraMap
-    (Stacks.KummerExtension.A1 (AdicCompletionFractionField A)
+    (Stacks.KummerExtension.A1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q)
-    (Stacks.KummerExtension.K1 (AdicCompletionFractionField A)
+    (Stacks.KummerExtension.K1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q))).comp
         ch.toRingHom).toAlgebra
   let _ := alg
@@ -260,16 +260,16 @@ theorem exists_algebra_isFractionRing_adjoin
   change f (algebraMap _ _ (ch (algebraMap A _ x))) = _
   rw [hch,
     ← IsScalarTower.algebraMap_apply (AdicCompletion (IsLocalRing.maximalIdeal A) A)
-      (Stacks.KummerExtension.A1 (AdicCompletionFractionField A)
+      (Stacks.KummerExtension.A1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q)
-      (Stacks.KummerExtension.K1 (AdicCompletionFractionField A)
+      (Stacks.KummerExtension.K1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q),
     IsScalarTower.algebraMap_apply (AdicCompletion (IsLocalRing.maximalIdeal A) A)
-      (AdicCompletionFractionField A)
-      (Stacks.KummerExtension.K1 (AdicCompletionFractionField A)
+      (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+      (Stacks.KummerExtension.K1 (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
         (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q),
     AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply A
-      (AdicCompletion (IsLocalRing.maximalIdeal A) A) (AdicCompletionFractionField A)]
+      (AdicCompletion (IsLocalRing.maximalIdeal A) A) (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)]
 
 /-- **Tag 09EJ applies over `A_n` at `Khat := K^⟮ρ⟯`, and this records that it does.**
 
@@ -294,23 +294,23 @@ the application itself elaborates — which was the open architectural question.
 example (π : A) (q : ℕ) (hq : 2 ≤ q) (hπ : Irreducible π) (ρ : M)
     [Fact (Irreducible (Stacks.KummerExtension.kummerPoly K π q))]
     [IsDiscreteValuationRing (Stacks.KummerExtension.A1 K π q)]
-    (hmin : minpoly (AdicCompletionFractionField A) ρ = Stacks.KummerExtension.kummerPoly
-      (AdicCompletionFractionField A)
+    (hmin : minpoly (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) ρ = Stacks.KummerExtension.kummerPoly
+      (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
       (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) q)
     (hsep : Algebra.IsSeparable
-      (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M) :
+      (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M) :
     True := by
   let _ := Stacks.KummerExtension.isFractionRing_A1 K π q
   obtain ⟨alg, hfr, -⟩ := exists_algebra_isFractionRing_adjoin K π q hq hπ ρ hmin
   let _ := alg
   let _ := hfr
   let _ := hsep
-  have : FiniteDimensional (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M :=
-    Module.Finite.of_restrictScalars_finite (AdicCompletionFractionField A) _ M
+  have : FiniteDimensional (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M :=
+    Module.Finite.of_restrictScalars_finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) _ M
   obtain ⟨L, hLfin, hLsep, ⟨ψ⟩⟩ :=
-    exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
+    Stacks.IsDiscreteValuationRing.exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
       (A := Stacks.KummerExtension.A1 K π q) (K := Stacks.KummerExtension.K1 K π q)
-      (Khat := IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) (M := M)
+      (Khat := IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) (M := M)
   trivial
 
 end
@@ -393,40 +393,40 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     (p : ℕ) [Fact p.Prime] [CharP (ResidueField A) p]
-    [Field M] [Algebra (AdicCompletionFractionField A) M]
-    [Module.Finite (AdicCompletionFractionField A) M]
+    [Field M] [Algebra (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
+    [Module.Finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
     (π : A) (hπ : Irreducible π)
     (hcond : (p : A) = 0 → ∃ (n : ℕ) (ρ : M),
-      ρ ^ p ^ n = algebraMap (AdicCompletionFractionField A) M
-          (algebraMap A (AdicCompletionFractionField A) π) ∧
-        minpoly (AdicCompletionFractionField A) ρ =
+      ρ ^ p ^ n = algebraMap (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M
+          (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) π) ∧
+        minpoly (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) ρ =
           Polynomial.X ^ p ^ n -
-            Polynomial.C (algebraMap A (AdicCompletionFractionField A) π) ∧
+            Polynomial.C (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) π) ∧
         Algebra.IsSeparable
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M) :
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M) :
     ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      let := algebraAdicCompletionFractionField A K
-      Nonempty ((AdicCompletionFractionField A ⊗[K] K₁)
-        ≃ₐ[AdicCompletionFractionField A] M) := by
+      let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+      Nonempty ((Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A ⊗[K] K₁)
+        ≃ₐ[Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A] M) := by
   classical
-  let := algebraAdicCompletionFractionField A K
-  let := isScalarTower_adicCompletionFractionField A K
-  let : Algebra K M := ((algebraMap (AdicCompletionFractionField A) M).comp
-    (algebraMap K (AdicCompletionFractionField A))).toAlgebra
-  let : IsScalarTower K (AdicCompletionFractionField A) M :=
+  let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+  let := Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionField A K
+  let : Algebra K M := ((algebraMap (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M).comp
+    (algebraMap K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A))).toAlgebra
+  let : IsScalarTower K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M :=
     IsScalarTower.of_algebraMap_eq' rfl
   -- The separable route, used by two of the three branches.
-  have hsepRoute : Algebra.IsSeparable (AdicCompletionFractionField A) M →
+  have hsepRoute : Algebra.IsSeparable (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M →
       ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
         (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-        Nonempty ((AdicCompletionFractionField A ⊗[K] K₁)
-          ≃ₐ[AdicCompletionFractionField A] M) := by
+        Nonempty ((Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A ⊗[K] K₁)
+          ≃ₐ[Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A] M) := by
     intro hsep
     let := hsep
     obtain ⟨F, hFfin, -, ⟨e⟩⟩ :=
-      exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
-        (A := A) (K := K) (Khat := AdicCompletionFractionField A) (M := M)
+      Stacks.IsDiscreteValuationRing.exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
+        (A := A) (K := K) (Khat := Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) (M := M)
     let : Algebra A F := ((algebraMap K F).comp (algebraMap A K)).toAlgebra
     let : IsScalarTower A K F := IsScalarTower.of_algebraMap_eq' rfl
     exact ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, hFfin, ⟨e⟩⟩
@@ -453,87 +453,87 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
       let := hfr
       let := hρsep
       have : FiniteDimensional
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M :=
-        Module.Finite.of_restrictScalars_finite (AdicCompletionFractionField A) _ M
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M :=
+        Module.Finite.of_restrictScalars_finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) _ M
       -- The two instances Tag 09EJ introduces in its own conclusion, re-introduced by the same
       -- terms so that its `ψ` and our `algebraMap` agree.
       let algAnF : Algebra (Stacks.KummerExtension.A1 K π (p ^ n))
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) :=
-        ((algebraMap (AdicCompletion (maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) :=
+        ((algebraMap (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
           (Stacks.KummerExtension.A1 K π (p ^ n)))
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})).comp
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})).comp
           (algebraMap (Stacks.KummerExtension.A1 K π (p ^ n))
-            (AdicCompletion (maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
+            (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
               (Stacks.KummerExtension.A1 K π (p ^ n))))).toAlgebra
       have hinjAnF : Function.Injective (algebraMap (Stacks.KummerExtension.A1 K π (p ^ n))
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})) :=
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})) :=
         (IsFractionRing.injective
-          (AdicCompletion (maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
+          (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
             (Stacks.KummerExtension.A1 K π (p ^ n)))
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})).comp
-          (AdicCompletion.of_injective (maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})).comp
+          (AdicCompletion.of_injective (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
             (Stacks.KummerExtension.A1 K π (p ^ n)))
       let algKnF : Algebra (Stacks.KummerExtension.K1 K π (p ^ n))
-          (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) :=
+          (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) :=
         (IsFractionRing.lift (A := Stacks.KummerExtension.A1 K π (p ^ n))
           (K := Stacks.KummerExtension.K1 K π (p ^ n))
-          (L := IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+          (L := IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
           (g := algebraMap (Stacks.KummerExtension.A1 K π (p ^ n))
-            (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}))
+            (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}))
           hinjAnF).toAlgebra
       obtain ⟨L, hLfin, hLsep, ⟨ψ⟩⟩ :=
-        exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
+        Stacks.IsDiscreteValuationRing.exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
           (A := Stacks.KummerExtension.A1 K π (p ^ n)) (K := Stacks.KummerExtension.K1 K π (p ^ n))
-          (Khat := IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) (M := M)
+          (Khat := IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) (M := M)
       let := hLfin
       -- Step 1: the tower `K → K_n → K^⟮ρ⟯ → M` agrees with `K → K^ → M`.
       have htower : ∀ y : K,
-          algebraMap (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M
+          algebraMap (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M
             (algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-              (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+              (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
               (algebraMap K (Stacks.KummerExtension.K1 K π (p ^ n)) y))
           = algebraMap K M y := by
         intro y
-        have key : ((algebraMap (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+        have key : ((algebraMap (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
               M).comp ((algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-              (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})).comp
+              (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})).comp
                 (algebraMap K (Stacks.KummerExtension.K1 K π (p ^ n)))))
             = algebraMap K M := by
           refine IsLocalization.ringHom_ext (nonZeroDivisors A) (RingHom.ext fun a => ?_)
           simp only [RingHom.coe_comp, Function.comp_apply]
           have hlift : ∀ z : Stacks.KummerExtension.A1 K π (p ^ n),
               algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-                (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+                (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                 (algebraMap (Stacks.KummerExtension.A1 K π (p ^ n)) (Stacks.KummerExtension.K1 K π
                   (p ^ n)) z)
               = algebraMap (Stacks.KummerExtension.A1 K π (p ^ n))
-                (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) z :=
+                (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) z :=
             fun z => IsFractionRing.lift_algebraMap hinjAnF z
           rw [← IsScalarTower.algebraMap_apply A K (Stacks.KummerExtension.K1 K π (p ^ n)),
             IsScalarTower.algebraMap_apply A (Stacks.KummerExtension.A1 K π (p ^ n))
               (Stacks.KummerExtension.K1 K π (p ^ n)), hlift]
           change algebraMap _ M (algebraMap
-            (AdicCompletion (maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
+            (AdicCompletion (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π (p ^ n)))
               (Stacks.KummerExtension.A1 K π (p ^ n)))
-            (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+            (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
             (algebraMap A _ a)) = _
-          rw [hcompat, ← IsScalarTower.algebraMap_apply (AdicCompletionFractionField A)
-              (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M,
-            IsScalarTower.algebraMap_apply K (AdicCompletionFractionField A) M,
-            ← IsScalarTower.algebraMap_apply A K (AdicCompletionFractionField A)]
+          rw [hcompat, ← IsScalarTower.algebraMap_apply (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+              (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M,
+            IsScalarTower.algebraMap_apply K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M,
+            ← IsScalarTower.algebraMap_apply A K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)]
         exact congrArg (fun f => f y) key
       -- Step 2: `L → M` as a `K`-algebra map.
       let j : L →ₐ[K] M :=
         { toRingHom := ψ.toRingEquiv.toRingHom.comp
             (Algebra.TensorProduct.includeRight (R := Stacks.KummerExtension.K1 K π (p ^ n))
-              (A := IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+              (A := IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
               (B := L)).toRingHom
           commutes' := fun y => by
             change ψ (1 ⊗ₜ algebraMap K L y) = algebraMap K M y
-            have h1 : (1 : IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+            have h1 : (1 : IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                   ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] (algebraMap K L y)
                 = (algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-                    (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+                    (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                     (algebraMap K (Stacks.KummerExtension.K1 K π (p ^ n)) y))
                       ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] (1 : L) := by
               rw [show algebraMap K L y = algebraMap (Stacks.KummerExtension.K1 K π (p ^ n)) L
@@ -541,15 +541,15 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
                 Algebra.algebraMap_eq_smul_one (R := Stacks.KummerExtension.K1 K π (p ^ n)) (A :=
                   L),
                 Algebra.algebraMap_eq_smul_one (R := Stacks.KummerExtension.K1 K π (p ^ n))
-                  (A := IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}),
+                  (A := IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}),
                 TensorProduct.smul_tmul]
             rw [h1, show (algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-                  (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+                  (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                   (algebraMap K (Stacks.KummerExtension.K1 K π (p ^ n)) y))
                     ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] (1 : L)
-                = algebraMap (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) _
+                = algebraMap (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) _
                   (algebraMap (Stacks.KummerExtension.K1 K π (p ^ n))
-                    (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+                    (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                     (algebraMap K (Stacks.KummerExtension.K1 K π (p ^ n)) y)) from rfl,
               AlgEquiv.commutes, htower] }
       -- `L / K` is finite, through `K_n`.
@@ -559,7 +559,7 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
       let : IsScalarTower A K L := IsScalarTower.of_algebraMap_eq' rfl
       -- The candidate map, and characteristic `p` carried down to `M`.
       set Θ := Algebra.TensorProduct.lift
-        (Algebra.ofId (AdicCompletionFractionField A) M) j
+        (Algebra.ofId (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M) j
         (fun _ _ => Commute.all _ _) with hΘdef
       have hCA : CharP A p := charP_of_cast_eq_zero A p hpA
       have hCK : CharP K p := charP_of_injective_algebraMap (IsFractionRing.injective A K) p
@@ -570,16 +570,16 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
           (Stacks.KummerExtension.piRoot K π (p ^ n))) = ρ := by
         have hL : (j (algebraMap (Stacks.KummerExtension.K1 K π (p ^ n)) L
             (Stacks.KummerExtension.piRoot K π (p ^ n)))) ^ p ^ n
-            = algebraMap (AdicCompletionFractionField A) M
-              (algebraMap A (AdicCompletionFractionField A) π) := by
+            = algebraMap (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M
+              (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) π) := by
           rw [← map_pow, ← map_pow, Stacks.KummerExtension.piRoot_pow,
             IsScalarTower.algebraMap_apply A K (Stacks.KummerExtension.K1 K π (p ^ n)),
             ← IsScalarTower.algebraMap_apply K (Stacks.KummerExtension.K1 K π (p ^ n)) L,
-            AlgHom.commutes, IsScalarTower.algebraMap_apply K (AdicCompletionFractionField A) M,
-            ← IsScalarTower.algebraMap_apply A K (AdicCompletionFractionField A)]
+            AlgHom.commutes, IsScalarTower.algebraMap_apply K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M,
+            ← IsScalarTower.algebraMap_apply A K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)]
         have hR : ρ ^ p ^ n
-            = algebraMap (AdicCompletionFractionField A) M
-              (algebraMap A (AdicCompletionFractionField A) π) := hρpow
+            = algebraMap (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M
+              (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) π) := hρpow
         have hq0 : p ^ n ≠ 0 := (Nat.pow_pos (Fact.out : p.Prime).pos).ne'
         exact eq_of_sub_eq_zero ((pow_eq_zero_iff hq0).mp
           (by rw [sub_pow_char_pow, hL, hR, sub_self]))
@@ -588,15 +588,15 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
         ⟨1 ⊗ₜ algebraMap (Stacks.KummerExtension.K1 K π (p ^ n)) L (Stacks.KummerExtension.piRoot K
           π (p ^ n)), by
           simp [hΘdef, Algebra.TensorProduct.lift_tmul, hjroot]⟩
-      have hFmem : ∀ z : IntermediateField.adjoin (AdicCompletionFractionField A) {ρ},
+      have hFmem : ∀ z : IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ},
           (z : M) ∈ Θ.range := by
-        have hsub : (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}).toSubalgebra
+        have hsub : (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}).toSubalgebra
             ≤ Θ.range := by
           rw [IntermediateField.adjoin_toSubalgebra_of_isAlgebraic
-            (F := AdicCompletionFractionField A) (S := {ρ})
+            (F := Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) (S := {ρ})
             (fun x hx => by
               rw [Set.mem_singleton_iff] at hx
-              exact hx ▸ (IsIntegral.of_finite (AdicCompletionFractionField A) ρ).isAlgebraic)]
+              exact hx ▸ (IsIntegral.of_finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) ρ).isAlgebraic)]
           exact Algebra.adjoin_le (Set.singleton_subset_iff.mpr hρmem)
         exact fun z => hsub z.property
       -- Surjectivity: `ψ` is onto and every `ψ (z ⊗ₜ y)` is `↑z * j y`.
@@ -608,7 +608,7 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
           have hmul : ψ (z ⊗ₜ y) = (z : M) * j y := by
             rw [show z ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] y
                 = (z ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] (1 : L))
-                  * ((1 : IntermediateField.adjoin (AdicCompletionFractionField A) {ρ})
+                  * ((1 : IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ})
                     ⊗ₜ[Stacks.KummerExtension.K1 K π (p ^ n)] y) by
               rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul], map_mul]
             congr 1
@@ -623,35 +623,35 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
         obtain ⟨x, hx⟩ := hmem m
         exact ⟨x, hx⟩
       -- Injectivity, from surjectivity and equal `K^`-dimension.
-      have hfinT : FiniteDimensional (AdicCompletionFractionField A)
-          (AdicCompletionFractionField A ⊗[K] L) := Module.Finite.base_change K _ L
-      have hdim : Module.finrank (AdicCompletionFractionField A)
-            (AdicCompletionFractionField A ⊗[K] L)
-          = Module.finrank (AdicCompletionFractionField A) M := by
+      have hfinT : FiniteDimensional (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+          (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A ⊗[K] L) := Module.Finite.base_change K _ L
+      have hdim : Module.finrank (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+            (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A ⊗[K] L)
+          = Module.finrank (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M := by
         rw [Module.finrank_baseChange]
         have h1 : Module.finrank K (Stacks.KummerExtension.K1 K π (p ^ n)) = p ^ n :=
           Stacks.KummerExtension.finrank_K1 K π (p ^ n) hq2 hπ
-        have h2 : Module.finrank (AdicCompletionFractionField A)
-            (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) = p ^ n := by
+        have h2 : Module.finrank (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+            (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) = p ^ n := by
           rw [IntermediateField.adjoin.finrank
-            (IsIntegral.of_finite (AdicCompletionFractionField A) ρ), hρmin,
+            (IsIntegral.of_finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) ρ), hρmin,
             Polynomial.natDegree_X_pow_sub_C]
-        have h3 : Module.finrank (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M
+        have h3 : Module.finrank (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M
             = Module.finrank (Stacks.KummerExtension.K1 K π (p ^ n)) L := by
           rw [← ψ.toLinearEquiv.finrank_eq]
           exact Module.finrank_baseChange
         rw [← Module.finrank_mul_finrank K (Stacks.KummerExtension.K1 K π (p ^ n)) L,
-          ← Module.finrank_mul_finrank (AdicCompletionFractionField A)
-            (IntermediateField.adjoin (AdicCompletionFractionField A) {ρ}) M, h1, h2, h3]
+          ← Module.finrank_mul_finrank (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+            (IntermediateField.adjoin (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) {ρ}) M, h1, h2, h3]
       have hinj : Function.Injective Θ :=
         (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
           (f := Θ.toLinearMap)).mpr hsurj
       exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
         ⟨AlgEquiv.ofBijective Θ ⟨hinj, hsurj⟩⟩⟩
   · -- Residue characteristic `p` but `(p : A) ≠ 0`: characteristic zero, hence separable.
-    have hCZA : CharZero A := charZero_of_ne_zero_of_charP_residueField A p hpA
+    have hCZA : CharZero A := Stacks.IsDiscreteValuationRing.charZero_of_ne_zero_of_charP_residueField A p hpA
     let := hCZA
-    let := charZero_adicCompletionFractionField A
+    let := Stacks.IsDiscreteValuationRing.charZero_adicCompletionFractionField A
     exact hsepRoute inferInstance
 
 /-- The completion descent package when the residue field is perfect.  Perfectness is used only
@@ -662,30 +662,30 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_perfectField
     [Field K] [Algebra A K] [IsFractionRing A K]
     [PerfectField (ResidueField A)]
     (p : ℕ) [Fact p.Prime] [CharP (ResidueField A) p]
-    [Field M] [Algebra (AdicCompletionFractionField A) M]
-    [Module.Finite (AdicCompletionFractionField A) M] :
+    [Field M] [Algebra (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M]
+    [Module.Finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M] :
     ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      let := algebraAdicCompletionFractionField A K
-      Nonempty ((AdicCompletionFractionField A ⊗[K] K₁)
-        ≃ₐ[AdicCompletionFractionField A] M) := by
+      let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+      Nonempty ((Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A ⊗[K] K₁)
+        ≃ₐ[Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A] M) := by
   obtain ⟨π, hπprime⟩ := exists_prime A
   have hπ : Irreducible π := hπprime.irreducible
-  let := algebraAdicCompletionFractionField A K
-  let := isScalarTower_adicCompletionFractionField A K
+  let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+  let := Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionField A K
   apply exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
     A K M p π hπ
   intro hpA
-  have hπh : Irreducible (algebraMap A (AdicCompletion (maximalIdeal A) A) π) :=
-    irreducible_algebraMap_adicCompletion A hπ
-  let := perfectField_residueField_adicCompletion A
-  let := charP_residueField_adicCompletion A p
+  have hπh : Irreducible (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) :=
+    Stacks.IsDiscreteValuationRing.irreducible_algebraMap_adicCompletion A hπ
+  let := Stacks.IsDiscreteValuationRing.perfectField_residueField_adicCompletion A
+  let := Stacks.IsDiscreteValuationRing.charP_residueField_adicCompletion A p
   obtain ⟨n, ρ, hρpow, hρmin, hρsep⟩ := Stacks.EppTheorem.exists_pow_eq_and_isSeparable_adjoin
-    (A := AdicCompletion (maximalIdeal A) A)
-    (K := AdicCompletionFractionField A) (M := M) p
-    (algebraMap A (AdicCompletion (maximalIdeal A) A) π) hπh
+    (A := AdicCompletion (IsLocalRing.maximalIdeal A) A)
+    (K := Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) (M := M) p
+    (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) π) hπh
   simp only [← IsScalarTower.algebraMap_apply A
-    (AdicCompletion (maximalIdeal A) A) (AdicCompletionFractionField A)] at hρpow hρmin
+    (AdicCompletion (IsLocalRing.maximalIdeal A) A) (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)] at hρpow hρmin
   exact ⟨n, ρ, hρpow, hρmin, hρsep⟩
 
 /-- **Step 3 of Tag 09F9 in the wild case: B1a.**
@@ -718,35 +718,35 @@ theorem exists_finite_extension_isWeakSolution_of_perfectResidue_adicCompletion
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [PerfectField (ResidueField A)]
     (p : ℕ) [Fact p.Prime] [CharP (ResidueField A) p]
     (hup :
-      letI := algebraAdicCompletion A B
-      letI := isExtension_adicCompletionMap A B
-      letI := algebraAdicCompletionFractionFieldMap A B
-      letI := isScalarTower_adicCompletionFractionFieldMap A B
-      ∃ (M : Type uA) (_ : Field M) (_ : Algebra (AdicCompletionFractionField A) M)
+      letI := Stacks.IsDiscreteValuationRing.algebraAdicCompletion A B
+      letI := Stacks.IsDiscreteValuationRing.isExtension_adicCompletionMap A B
+      letI := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionFieldMap A B
+      letI := Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionFieldMap A B
+      ∃ (M : Type uA) (_ : Field M) (_ : Algebra (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M)
         (_ : Algebra (AdicCompletion (IsLocalRing.maximalIdeal A) A) M)
         (_ : IsScalarTower (AdicCompletion (IsLocalRing.maximalIdeal A) A)
-          (AdicCompletionFractionField A) M)
-        (_ : Module.Finite (AdicCompletionFractionField A) M),
-        ∃ D : IntegralClosureBaseChange.{uA, uB, uA, uB, uA, z₁, z₂, z₃}
+          (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M)
+        (_ : Module.Finite (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) M),
+        ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uA, uB, uA, z₁, z₂, z₃}
           (AdicCompletion (IsLocalRing.maximalIdeal A) A)
           (AdicCompletion (IsLocalRing.maximalIdeal B) B)
-          (AdicCompletionFractionField A) (AdicCompletionFractionField B) M,
+          (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField B) M,
           D.IsWeakSolution) :
     ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK} A B K L K₁,
+      ∃ D : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK} A B K L K₁,
         D.IsWeakSolution := by
-  let := algebraAdicCompletion A B
-  let := isExtension_adicCompletionMap A B
-  let := algebraAdicCompletionFractionFieldMap A B
-  let := isScalarTower_adicCompletionFractionFieldMap A B
-  let := algebraAdicCompletionFractionField A K
-  let := isScalarTower_adicCompletionFractionField A K
+  let := Stacks.IsDiscreteValuationRing.algebraAdicCompletion A B
+  let := Stacks.IsDiscreteValuationRing.isExtension_adicCompletionMap A B
+  let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionFieldMap A B
+  let := Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionFieldMap A B
+  let := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+  let := Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionField A K
   obtain ⟨M, hMfield, hMalgKc, hMalgAc, hMtower, hMfin, D_AcBc, hAcBc⟩ := hup
   let := hMfield
   let := hMalgKc
@@ -761,8 +761,8 @@ theorem exists_finite_extension_isWeakSolution_of_perfectResidue_adicCompletion
   let := hK₁tower
   let := hK₁fin
   exact ⟨K₁, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    canonicalBaseChange A B K L K₁,
-    isWeakSolution_canonicalBaseChange_of_tensorProduct_algEquiv A B K L K₁ M
+    Stacks.IsDiscreteValuationRing.canonicalBaseChange A B K L K₁,
+    Stacks.IsDiscreteValuationRing.isWeakSolution_canonicalBaseChange_of_tensorProduct_algEquiv A B K L K₁ M
       ⟨D_AcBc, hAcBc⟩ e⟩
 
 end Stacks.EppTheorem

@@ -59,19 +59,21 @@ registered, uses the model `AlgebraicGeometry.normalizationModel'`, whose projec
 * [Stacks Project, Tag 0380](https://stacks.math.columbia.edu/tag/0380)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The normalization of the reduced base change over `K` is geometrically normal, once that of
 the first-projection base change is. -/
 private theorem isGeometricallyNormal_normalizationOverField_reducedBaseChange
-    (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsProper sX]
+    (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper sX]
     (hgn : IsGeometricallyNormal
       (normalizationOverField k' (pullback.fst (spectrumMap k k') sX) ≫
         pullback.fst (spectrumMap k k') sX)) :
@@ -79,54 +81,54 @@ private theorem isGeometricallyNormal_normalizationOverField_reducedBaseChange
       (normalizationOverField k' (reducedBaseChangeStructureMap k k' sX) ≫
         reducedBaseChangeStructureMap k k' sX) := by
   -- Instances for the two presentations of the base change and for their reductions.
-  have hPp' : IsProper (pullback.fst (spectrumMap k k') sX) := inferInstance
-  have hPi' : IsProper (pullback (spectrumMap k k') sX).nilradical.subschemeι := inferInstance
-  have hLZ' : LocallyOfFiniteType
-      ((pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+  have hPp' : AlgebraicGeometry.IsProper (pullback.fst (spectrumMap k k') sX) := inferInstance
+  have hPi' : AlgebraicGeometry.IsProper (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι := inferInstance
+  have hLZ' : AlgebraicGeometry.LocallyOfFiniteType
+      ((Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
         pullback.fst (spectrumMap k k') sX) :=
-    IsProper.toLocallyOfFiniteType
-  have hPp : IsProper (pullback.snd sX (spectrumMap k k')) := inferInstance
-  have hPi : IsProper (pullback sX (spectrumMap k k')).nilradical.subschemeι := inferInstance
-  have hLZ : LocallyOfFiniteType
-      ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hPp : AlgebraicGeometry.IsProper (pullback.snd sX (spectrumMap k k')) := inferInstance
+  have hPi : AlgebraicGeometry.IsProper (Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι := inferInstance
+  have hLZ : AlgebraicGeometry.LocallyOfFiniteType
+      ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
         pullback.snd sX (spectrumMap k k')) :=
-    IsProper.toLocallyOfFiniteType
-  have hRed : IsReduced (pullback (spectrumMap k k') sX).nilradical.subscheme :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hRed : AlgebraicGeometry.IsReduced (Limits.pullback (spectrumMap k k') sX).nilradical.subscheme :=
     Scheme.isReduced_reduction _
   have hIsoHom : IsIso (pullbackSymmetry (spectrumMap k k') sX).hom := inferInstance
   have hIsoRed : IsIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom) :=
     inferInstance
   -- The symmetry of the pullback, read on the reductions.
   have hτ : (asIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom)).hom ≫
-      ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+      ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
         pullback.snd sX (spectrumMap k k')) =
-      (pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+      (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
         pullback.fst (spectrumMap k k') sX := by
     change Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom ≫
-      ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+      ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
         pullback.snd sX (spectrumMap k k')) = _
     rw [Scheme.reductionMap'_comp_subschemeι_assoc, pullbackSymmetry_hom_comp_snd]
   -- Transport of the normalization along it.
   obtain ⟨ε, hε⟩ := exists_iso_normalizationSchemeOverField_of_iso k'
-    ((pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+    ((Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
       pullback.fst (spectrumMap k k') sX)
-    ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+    ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
       pullback.snd sX (spectrumMap k k'))
     (asIso (Scheme.reductionMap' (pullbackSymmetry (spectrumMap k k') sX).hom)) hτ
   -- The normalization of the base change is the normalization of its reduction.
   obtain ⟨e', he'⟩ := Scheme.exists_normalizationScheme_iso_reduction
-    (pullback (spectrumMap k k') sX)
+    (Limits.pullback (spectrumMap k k') sX)
     (finite_irreducibleComponents_of_locallyOfFiniteType k' (pullback.fst (spectrumMap k k') sX))
   have he'' : e'.hom ≫ normalizationOverField k'
-        ((pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
+        ((Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι ≫
           pullback.fst (spectrumMap k k') sX) ≫
-        (pullback (spectrumMap k k') sX).nilradical.subschemeι =
+        (Limits.pullback (spectrumMap k k') sX).nilradical.subschemeι =
       normalizationOverField k' (pullback.fst (spectrumMap k k') sX) := he'
   have hchain : (e' ≪≫ ε).hom ≫
       normalizationOverField k'
-          ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+          ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
             pullback.snd sX (spectrumMap k k')) ≫
-        ((pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
+        ((Limits.pullback sX (spectrumMap k k')).nilradical.subschemeι ≫
           pullback.snd sX (spectrumMap k k')) =
       normalizationOverField k' (pullback.fst (spectrumMap k k') sX) ≫
         pullback.fst (spectrumMap k k') sX := by
@@ -142,13 +144,13 @@ private theorem isGeometricallyNormal_normalizationOverField_reducedBaseChange
 geometrically irreducible curve over `k`. There is a finite purely inseparable extension `K/k`
 for which `(X_K)_red` has a smooth nonsingular projective model. -/
 public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel
-    (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
       (_ : IsPurelyInseparable k K),
       ∃ M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
           (reducedBaseChangeStructureMap k K sX),
-        Smooth M.structureMap := by
+        AlgebraicGeometry.Smooth M.structureMap := by
   obtain ⟨k', _, _, hfin, hpi, hgn⟩ :=
     exists_isPurelyInseparable_isGeometricallyNormal_normalization k sX
   refine ⟨k', inferInstance, inferInstance, hfin, hpi, ?_⟩
@@ -156,7 +158,7 @@ public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel
   have hCm : IsCurve k'
       (normalizationModel k' (reducedBaseChangeStructureMap k k' sX)).structureMap :=
     (normalizationModel k' (reducedBaseChangeStructureMap k k' sX)).isCurve
-  have hPm : IsProper
+  have hPm : AlgebraicGeometry.IsProper
       (normalizationModel k' (reducedBaseChangeStructureMap k k' sX)).structureMap :=
     isProper_normalizationOverField_comp k' (reducedBaseChangeStructureMap k k' sX)
   exact smooth_of_isGeometricallyNormal_of_isCurve k' _
@@ -176,13 +178,13 @@ source's reduction of the general case to the projective case replaces `X` by a 
 projective model and so uses Theorem 0BY1; that reduction is carried out in \
 `AlgebraicGeometry.exists_isPurelyInseparable_smooth_nonsingularProjectiveModel_of_isCurve`"]
 public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel'
-    (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
       (_ : IsPurelyInseparable k K),
       ∃ M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
           (reducedBaseChangeStructureMap k K sX),
-        Smooth M.structureMap := by
+        AlgebraicGeometry.Smooth M.structureMap := by
   obtain ⟨k', _, _, hfin, hpi, hgn⟩ :=
     exists_isPurelyInseparable_isGeometricallyNormal_normalization k sX
   refine ⟨k', inferInstance, inferInstance, hfin, hpi, ?_⟩
@@ -190,7 +192,7 @@ public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel'
   have hCm : IsCurve k'
       (normalizationModel' k' (reducedBaseChangeStructureMap k k' sX)).structureMap :=
     (normalizationModel' k' (reducedBaseChangeStructureMap k k' sX)).isCurve
-  have hPm : IsProper
+  have hPm : AlgebraicGeometry.IsProper
       (normalizationModel' k' (reducedBaseChangeStructureMap k k' sX)).structureMap :=
     isProper_normalizationOverField_comp k' (reducedBaseChangeStructureMap k k' sX)
   exact smooth_of_isGeometricallyNormal_of_isCurve k' _
@@ -199,3 +201,4 @@ public theorem exists_isPurelyInseparable_smooth_nonsingularProjectiveModel'
 end AlgebraicGeometry
 
 end
+end Stacks

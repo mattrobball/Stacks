@@ -97,15 +97,17 @@ not.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.Tag01PGColimitClose
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -113,14 +115,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The kernel of a morphism of quasi-coherent modules is quasi-coherent, quasi-coherence being
 a weak Serre class. -/
-private theorem isQuasicoherent_kernel {X : Scheme.{u}} {M N : X.Modules}
+private theorem isQuasicoherent_kernel {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N) :
     (kernel f).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_kernel f inferInstance inferInstance
 
 /-- The cycles of a complex of quasi-coherent modules are quasi-coherent, being the kernel of a
 differential. -/
-private theorem isQuasicoherent_cycles {X : Scheme.{u}}
+private theorem isQuasicoherent_cycles {X : AlgebraicGeometry.Scheme.{u}}
     (K : CochainComplex X.Modules ℤ)
     (hK : ∀ i : ℤ, (K.X i).IsQuasicoherent) (i : ℤ) :
     (K.cycles i).IsQuasicoherent := by
@@ -140,7 +142,7 @@ private theorem isQuasicoherent_cycles {X : Scheme.{u}}
 
 /-- A morphism of complexes that vanishes in the derived category induces zero on homology. -/
 private theorem homologyMap_eq_zero_of_derived_map_eq_zero
-    {X : Scheme.{u}} {K L : CochainComplex X.Modules ℤ} (g : K ⟶ L)
+    {X : AlgebraicGeometry.Scheme.{u}} {K L : CochainComplex X.Modules ℤ} (g : K ⟶ L)
     (hg : DerivedCategory.Q.map g = 0) (i : ℤ) :
     HomologicalComplex.homologyMap g i = 0 := by
   apply (cancel_epi ((DerivedCategory.homologyFunctorFactors X.Modules i).hom.app K)).1
@@ -152,7 +154,7 @@ private theorem homologyMap_eq_zero_of_derived_map_eq_zero
 to the degree-one cycles of `K` has zero composite to `H¹(K)`: the map extends to a morphism of
 complexes out of `E` placed in degree one, which is zero in the derived category. -/
 private theorem cycle_class_eq_zero_of_derived_hom_subsingleton
-    {X : Scheme.{u}} (K : CochainComplex X.Modules ℤ) (E : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (K : CochainComplex X.Modules ℤ) (E : X.Modules)
     (f : E ⟶ K.cycles 1)
     [Subsingleton
       (DerivedCategory.Q.obj
@@ -193,7 +195,7 @@ morphism out of a quasi-coherent module vanishes as soon as its composite with e
 from a finite locally free module does: the source is the filtered colimit of its finite type
 quasi-coherent submodules ([Stacks, Tag 01PG]) and each of those is a quotient of a finite
 locally free module. -/
-private theorem eq_zero_of_comp_finiteLocallyFree_eq_zero (X : Scheme.{u})
+private theorem eq_zero_of_comp_finiteLocallyFree_eq_zero (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
     (Z : X.Modules) [Z.IsQuasicoherent] {H : X.Modules} (q : Z ⟶ H)
     (h : ∀ E : X.Modules, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
@@ -212,7 +214,7 @@ private theorem eq_zero_of_comp_finiteLocallyFree_eq_zero (X : Scheme.{u})
 /-- **The first cohomology of a complex of quasi-coherent modules vanishes when no nonzero
 morphism out of a finite locally free module in degree one exists in the derived category.** -/
 private theorem isZero_first_homology_of_derived_hom_subsingleton
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
     (K : CochainComplex X.Modules ℤ) (hK : ∀ i : ℤ, (K.X i).IsQuasicoherent)
     (h : ∀ E : X.Modules,
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
@@ -237,33 +239,33 @@ private alias finite_and_projective_of_module_isFiniteLocallyFree :=
 /-- The module of global sections of a finite locally free quasi-coherent module on an affine
 scheme is finite and projective. -/
 private lemma finite_and_projective_moduleSpecΓ_of_isFiniteLocallyFree
-    {R : Type u} [CommRing R] (F : (Spec (CommRingCat.of R)).Modules)
+    {R : Type u} [CommRing R] (F : (AlgebraicGeometry.Spec (CommRingCat.of R)).Modules)
     [F.IsQuasicoherent] (hF : Scheme.Modules.IsFiniteLocallyFree F) :
-    Module.Finite R (moduleSpecΓFunctor.obj F) ∧
-      Module.Projective R (moduleSpecΓFunctor.obj F) := by
+    Module.Finite R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) ∧
+      Module.Projective R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) := by
   have hfrom : IsIso F.fromTildeΓ :=
-    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of R) F
-  let e : tilde (R := CommRingCat.of R) (ModuleCat.of R (moduleSpecΓFunctor.obj F)) ≅ F :=
+    AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of R) F
+  let e : AlgebraicGeometry.tilde (R := CommRingCat.of R) (ModuleCat.of R (AlgebraicGeometry.moduleSpecΓFunctor.obj F)) ≅ F :=
     @asIso _ _ _ _ F.fromTildeΓ hfrom
-  have htilde : (tilde (R := CommRingCat.of R)
-      (ModuleCat.of R (moduleSpecΓFunctor.obj F))).IsFiniteLocallyFree := by
+  have htilde : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (AlgebraicGeometry.tilde (R := CommRingCat.of R)
+      (ModuleCat.of R (AlgebraicGeometry.moduleSpecΓFunctor.obj F)))) := by
     intro x
     obtain ⟨U, hx, I, hI, ⟨eU⟩⟩ := hF x
-    exact ⟨U, hx, I, hI, ⟨(Scheme.Modules.restrictFunctor (Scheme.Opens.ι U)).mapIso e ≪≫ eU⟩⟩
+    exact ⟨U, hx, I, hI, ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι U)).mapIso e ≪≫ eU⟩⟩
   exact finite_and_projective_of_module_isFiniteLocallyFree
-    ((tilde_isFiniteLocallyFree_iff R (moduleSpecΓFunctor.obj F)).mp htilde)
+    ((tilde_isFiniteLocallyFree_iff R (AlgebraicGeometry.moduleSpecΓFunctor.obj F)).mp htilde)
 
 /-- A finite locally free quasi-coherent module on an affine scheme is a projective object of the
 category of quasi-coherent modules, which is equivalent to the category of modules over the ring
 of global functions. -/
 private theorem projective_of_isFiniteLocallyFree_of_isAffine {R : CommRingCat.{u}}
-    (E : (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).FullSubcategory)
+    (E : (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).FullSubcategory)
     (hE : Scheme.Modules.IsFiniteLocallyFree E.obj) : Projective E := by
-  let e := tildeEquiv (R := R)
-  let : Module.Projective R (moduleSpecΓFunctor.obj E.obj) :=
+  let e := AlgebraicGeometry.tildeEquiv (R := R)
+  let : Module.Projective R (AlgebraicGeometry.moduleSpecΓFunctor.obj E.obj) :=
     (finite_and_projective_moduleSpecΓ_of_isFiniteLocallyFree E.obj hE).2
   have : Projective (e.inverse.obj E) := by
-    change Projective (moduleSpecΓFunctor.obj E.obj)
+    change Projective (AlgebraicGeometry.moduleSpecΓFunctor.obj E.obj)
     infer_instance
   exact Projective.of_iso (e.counitIso.app E) (e.functor.projective_obj (e.inverse.obj E))
 
@@ -335,7 +337,7 @@ private theorem derived_hom_subsingleton_of_adjunction
   let := CochainComplex.isKInjective_mapHomologicalComplex_of_exact G F adj L
   apply derived_hom_subsingleton_of_isKInjective
   intro g
-  let adjc := adj.mapHomologicalComplex (.up ℤ)
+  let adjc := (CategoryTheory.Adjunction.mapHomologicalComplex adj (.up ℤ))
   let f := (adjc.homEquiv K L).symm g
   have hf : (HomotopyCategory.quotient C (.up ℤ)).map f = 0 :=
     homotopy_map_eq_zero_of_derived_map_eq_zero f (Subsingleton.elim _ _)
@@ -386,12 +388,12 @@ in degree one to a quasi-coherent module placed in degree zero.** The two object
 derived category of quasi-coherent modules, where the source is projective, and that category is
 equivalent to the complexes with quasi-coherent cohomology by [Stacks, Tag 06Z0]. -/
 private theorem derived_single_hom_subsingleton_of_isAffine (R : CommRingCat.{u})
-    [IsNoetherian (Spec R)] (E F : (Spec R).Modules) [E.IsQuasicoherent] [F.IsQuasicoherent]
+    [AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec R)] (E F : (AlgebraicGeometry.Spec R).Modules) [E.IsQuasicoherent] [F.IsQuasicoherent]
     (hE : Scheme.Modules.IsFiniteLocallyFree E) :
     Subsingleton
-      (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 1).obj E) ⟶
-        DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 0).obj F)) := by
-  let P := SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf
+      (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 1).obj E) ⟶
+        DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj F)) := by
+  let P := SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf
   have hAdd : P.ι.Additive := P.ι.additive_of_preserves_binary_products
   let e : P.FullSubcategory := ⟨E, inferInstance⟩
   let f : P.FullSubcategory := ⟨F, inferInstance⟩
@@ -400,19 +402,19 @@ private theorem derived_single_hom_subsingleton_of_isAffine (R : CommRingCat.{u}
   have : Projective e := projective_of_isFiniteLocallyFree_of_isAffine e hE
   have : Subsingleton (DerivedCategory.Q.obj K ⟶ DerivedCategory.Q.obj L) :=
     derived_single_hom_subsingleton_of_projective e f 1 0 (by decide)
-  let Cmp := derivedQuasicoherentComparison.{u + 1} (Spec R)
+  let Cmp := derivedQuasicoherentComparison.{u + 1} (AlgebraicGeometry.Spec R)
   have : Cmp.IsEquivalence :=
-    Stacks.DerivedQCoh.derivedQuasicoherentComparison_isEquivalence_of_isNoetherian (Spec R)
+    Stacks.DerivedQCoh.derivedQuasicoherentComparison_isEquivalence_of_isNoetherian (AlgebraicGeometry.Spec R)
   let J := Cmp ⋙ (DerivedCategoryB.derivedCategoryB P).ι
   have : J.Full := inferInstance
-  let eI : J ≅ P.ι.mapDerivedCategory := derivedQuasicoherentComparisonCompι.{u + 1} (Spec R)
+  let eI : J ≅ P.ι.mapDerivedCategory := derivedQuasicoherentComparisonCompι.{u + 1} (AlgebraicGeometry.Spec R)
   let eK : J.obj (DerivedCategory.Q.obj K) ≅
-      DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 1).obj E) :=
+      DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 1).obj E) :=
     eI.app _ ≪≫ P.ι.mapDerivedCategoryFactors.app K ≪≫
       DerivedCategory.Q.mapIso
         ((HomologicalComplex.singleMapHomologicalComplex P.ι (.up ℤ) 1).app e)
   let eL : J.obj (DerivedCategory.Q.obj L) ≅
-      DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 0).obj F) :=
+      DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj F) :=
     eI.app _ ≪≫ P.ι.mapDerivedCategoryFactors.app L ≪≫
       DerivedCategory.Q.mapIso
         ((HomologicalComplex.singleMapHomologicalComplex P.ι (.up ℤ) 0).app f)
@@ -423,7 +425,7 @@ private theorem derived_single_hom_subsingleton_of_isAffine (R : CommRingCat.{u}
 /-- **[Stacks, Tag 09T4] read on complexes.** On a Noetherian scheme an object of the derived
 category with quasi-coherent cohomology is isomorphic to the image of a complex of quasi-coherent
 modules. -/
-private theorem exists_quasicoherent_complex_model (X : Scheme.{u}) [IsNoetherian X]
+private theorem exists_quasicoherent_complex_model (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) :
     ∃ H : CochainComplex X.Modules ℤ,
@@ -465,7 +467,7 @@ private def mappedInjectiveResolutionHomologyIso
     (G : C ⥤ D) [G.Additive] (A : C) (n : ℤ) :
     (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((injectiveResolution A).cocomplex.extend ComplexShape.embeddingUpNat)).homology n) ≅
-      (G.rightDerivedPlus n).obj A := by
+      ((CategoryTheory.Functor.rightDerivedPlus G n)).obj A := by
   let I := injectiveResolution A
   let Lp := extendedInjectiveResolutionPlus I
   let L : CochainComplex _ ℤ := I.cocomplex.extend ComplexShape.embeddingUpNat
@@ -492,14 +494,14 @@ private def mappedInjectiveResolutionHomologyIso
   refine (DerivedCategory.homologyFunctor D n).mapIso
     (((DerivedCategory.Plus.QhCompιIsoιCompQh D).app
         (G.mapHomotopyCategoryPlus.obj hp) ≪≫
-      DerivedCategory.Qh.mapIso (G.mapHomotopyCategoryPlusCompιIso.app hp) ≪≫
+      DerivedCategory.Qh.mapIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusCompιIso G).app hp) ≪≫
       DerivedCategory.Qh.mapIso
         ((G.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).app L) ≪≫
       (DerivedCategory.quotientCompQhIso D).app ((G.mapHomologicalComplex _).obj L)).symm) ≪≫ ?_
   exact (DerivedCategory.Plus.homologyFunctor D n).mapIso
     ((asIso (G.rightDerivedFunctorPlusUnith.app hp)) ≪≫
       (G.rightDerivedFunctorPlus.mapIso
-        ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).app A ≪≫
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).app A ≪≫
           asIso (DerivedCategory.Plus.Qh.map sp'))).symm)
 
 /-! ### The inclusion of an affine open of a Noetherian scheme with the resolution property -/
@@ -513,18 +515,18 @@ is an affine morphism.** By [Stacks, Tag 0F83] it suffices that `R¹f_*` vanish 
 sheaves of ideals; the derived direct image of such an ideal is represented by a complex of
 quasi-coherent modules, and no nonzero morphism into it from a finite locally free module placed
 in degree one exists, because adjunction moves such a morphism to the affine source. -/
-private theorem isAffineHom_of_isOpenImmersion_from_spec (X : Scheme.{u}) [IsNoetherian X]
-    [QuasiSeparatedSpace X] [HasResolutionProperty X] (R : CommRingCat.{u}) (f : Spec R ⟶ X)
-    [IsOpenImmersion f] : IsAffineHom f := by
-  have : IsLocallyNoetherian (Spec R) := isLocallyNoetherian_of_isOpenImmersion f
-  have : IsNoetherian (Spec R) := ⟨⟩
-  have : PreservesFiniteLimits (Scheme.Modules.restrictFunctor f) :=
+private theorem isAffineHom_of_isOpenImmersion_from_spec (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [QuasiSeparatedSpace X] [HasResolutionProperty X] (R : CommRingCat.{u}) (f : AlgebraicGeometry.Spec R ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion f] : AlgebraicGeometry.IsAffineHom f := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec R) := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion f
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec R) := ⟨⟩
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) :=
     preservesFiniteLimits_restrictFunctor f
   apply Stacks.AffineFromVanishing.isAffineHom_of_forall_isZero_rightDerived_ideal f
   intro A hA
-  let F : (Spec R).Modules := Subobject.underlying.obj A
+  let F : (AlgebraicGeometry.Spec R).Modules := Subobject.underlying.obj A
   have : F.IsQuasicoherent := hA
-  let G := Scheme.Modules.pushforward f
+  let G := AlgebraicGeometry.Scheme.Modules.pushforward f
   let I := injectiveResolution F
   let L : CochainComplex _ ℤ := I.cocomplex.extend ComplexShape.embeddingUpNat
   let J := (G.mapHomologicalComplex (.up ℤ)).obj L
@@ -550,7 +552,7 @@ private theorem isAffineHom_of_isOpenImmersion_from_spec (X : Scheme.{u}) [IsNoe
     have := hq
     exact q.quasiCoherentData.isQuasicoherent
   let T := (CochainComplex.singleFunctor X.Modules 1).obj E
-  let B := Scheme.Modules.restrictFunctor f
+  let B := AlgebraicGeometry.Scheme.Modules.restrictFunctor f
   have : PreservesBinaryBiproducts B := preservesBinaryBiproducts_of_preservesBinaryCoproducts B
   have : B.Additive := Functor.additive_of_preservesBinaryBiproducts B
   have hBE : Scheme.Modules.IsFiniteLocallyFree (B.obj E) :=
@@ -558,17 +560,17 @@ private theorem isAffineHom_of_isOpenImmersion_from_spec (X : Scheme.{u}) [IsNoe
       ((Scheme.Modules.isFiniteLocallyFree_iff E).mpr hE)
   have : Subsingleton
       (DerivedCategory.Q.obj
-          ((CochainComplex.singleFunctor (Spec R).Modules 1).obj (B.obj E)) ⟶
-        DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 0).obj F)) :=
+          ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 1).obj (B.obj E)) ⟶
+        DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj F)) :=
     derived_single_hom_subsingleton_of_isAffine R (B.obj E) F hBE
-  let s : (CochainComplex.singleFunctor (Spec R).Modules 0).obj F ⟶ L :=
+  let s : (CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj F ⟶ L :=
     (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat F 0 0 (by simp)).inv ≫
       HomologicalComplex.extendMap I.ι ComplexShape.embeddingUpNat
   have : QuasiIso s := by dsimp [s]; infer_instance
-  let es : DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Spec R).Modules 0).obj F) ≅
+  let es : DerivedCategory.Q.obj ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj F) ≅
       DerivedCategory.Q.obj L := asIso (DerivedCategory.Q.map s)
   let et : DerivedCategory.Q.obj
-        ((CochainComplex.singleFunctor (Spec R).Modules 1).obj (B.obj E)) ≅
+        ((CochainComplex.singleFunctor (AlgebraicGeometry.Spec R).Modules 1).obj (B.obj E)) ≅
       DerivedCategory.Q.obj ((B.mapHomologicalComplex (.up ℤ)).obj T) :=
     (DerivedCategory.Q.mapIso
       ((HomologicalComplex.singleMapHomologicalComplex B (.up ℤ) 1).app E)).symm
@@ -577,41 +579,41 @@ private theorem isAffineHom_of_isOpenImmersion_from_spec (X : Scheme.{u}) [IsNoe
     subsingleton_hom_of_iso et es inferInstance
   have : L.IsKInjective := CochainComplex.isKInjective_of_injective L 0
   have : Subsingleton (DerivedCategory.Q.obj T ⟶ DerivedCategory.Q.obj J) :=
-    derived_hom_subsingleton_of_adjunction G B (Scheme.Modules.restrictAdjunction f) T L
+    derived_hom_subsingleton_of_adjunction G B (AlgebraicGeometry.Scheme.Modules.restrictAdjunction f) T L
   exact subsingleton_hom_of_iso (Iso.refl _) eH.symm this
 
 /-- **On a Noetherian scheme with the resolution property the inclusion of an affine open is an
 affine morphism.** The inclusion factors through the canonical isomorphism of the affine open
 subscheme with the spectrum of its ring of functions. -/
-theorem isAffineHom_ι_of_isAffineOpen_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
-    [HasResolutionProperty X] (U : X.Opens) (hU : IsAffineOpen U) : IsAffineHom U.ι := by
-  have : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
-  have : IsAffineHom hU.fromSpec := isAffineHom_of_isOpenImmersion_from_spec X _ hU.fromSpec
+theorem isAffineHom_ι_of_isAffineOpen_of_isNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [HasResolutionProperty X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) : AlgebraicGeometry.IsAffineHom U.ι := by
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
+  have : AlgebraicGeometry.IsAffineHom hU.fromSpec := isAffineHom_of_isOpenImmersion_from_spec X _ hU.fromSpec
   rw [← hU.isoSpec_hom_fromSpec]
   infer_instance
 
 /-- The intersection of an affine open with an affine open whose inclusion is an affine morphism
 is affine: it is the image of the preimage of the second in the first. -/
-private theorem isAffineOpen_inf_of_isAffineHom_ι (X : Scheme.{u}) {U V : X.Opens}
-    (hV : IsAffineOpen V) [IsAffineHom U.ι] : IsAffineOpen (U ⊓ V) := by
+private theorem isAffineOpen_inf_of_isAffineHom_ι (X : AlgebraicGeometry.Scheme.{u}) {U V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) [AlgebraicGeometry.IsAffineHom U.ι] : AlgebraicGeometry.IsAffineOpen (U ⊓ V) := by
   let W : U.toScheme.Opens := U.ι ⁻¹ᵁ V
-  have hW : IsAffineOpen W := IsAffineHom.isAffine_preimage V hV
-  have hImage : IsAffineOpen (U.ι ''ᵁ W) := hW.image_of_isOpenImmersion U.ι
+  have hW : AlgebraicGeometry.IsAffineOpen W := AlgebraicGeometry.IsAffineHom.isAffine_preimage V hV
+  have hImage : AlgebraicGeometry.IsAffineOpen (U.ι ''ᵁ W) := hW.image_of_isOpenImmersion U.ι
   have hEq : U.ι ''ᵁ W = U ⊓ V := by
-    simpa [W, Scheme.Opens.opensRange_ι] using
-      Scheme.Hom.image_preimage_eq_opensRange_inf U.ι V
+    simpa [W, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf U.ι V
   rw [← hEq]
   exact hImage
 
 /-- **The Noetherian case of [Stacks, Tag 0F8C].** A Noetherian scheme with the resolution
 property has affine diagonal: by [Stacks, Tag 0BDX] it is enough that the intersection of two
 affine opens be affine, and the inclusion of an affine open is an affine morphism. -/
-theorem isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] [HasResolutionProperty X] :
-    IsAffineHom (pullback.diagonal (terminal.from X)) := by
+theorem isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X] [HasResolutionProperty X] :
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := by
   refine ((isAffineHom_diagonal_tfae X).out 2 1).mp ?_
   intro U V hU hV
-  have : IsAffineHom U.ι := isAffineHom_ι_of_isAffineOpen_of_isNoetherian X U hU
+  have : AlgebraicGeometry.IsAffineHom U.ι := isAffineHom_ι_of_isAffineOpen_of_isNoetherian X U hU
   exact isAffineOpen_inf_of_isAffineHom_ι X hV
 
 /-- **[Stacks, Tag 0F8C] for a scheme affine over a Noetherian scheme with the resolution
@@ -625,10 +627,10 @@ the whole of [Stacks, Tag 0F8C] beyond the reduction to the Noetherian case: tha
 produces exactly such a morphism, the projection onto one stage of an inverse system of schemes
 of finite type over the integers. -/
 theorem isAffineHom_diagonal_of_isAffineHom_of_isNoetherian_of_hasResolutionProperty
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] [IsNoetherian Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsNoetherian Y]
     [HasResolutionProperty Y] :
-    IsAffineHom (pullback.diagonal (terminal.from X)) :=
-  have _ : IsAffineHom (pullback.diagonal (terminal.from Y)) :=
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) :=
+  have _ : AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from Y)) :=
     isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian Y
   Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_diagonal_of_isAffineHom f
 
@@ -644,62 +646,62 @@ That existential is therefore the hypothesis here — the weakest form in which 
 of [Stacks, Tag 0F8B] enters this tag, and one satisfied by `Y = X` and `f = 𝟙` whenever `X` is
 itself Noetherian. -/
 theorem isAffineHom_diagonal_of_exists_isAffineHom_isNoetherian_hasResolutionProperty
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
-    (hmodel : ∃ (Y : Scheme.{u}) (f : X ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y) :
-    IsAffineHom (pullback.diagonal (terminal.from X)) := by
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    (hmodel : ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y),
+      AlgebraicGeometry.IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ HasResolutionProperty Y) :
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := by
   obtain ⟨Y, f, hf, hN, hRP⟩ := hmodel
-  have _ : IsAffineHom f := hf
-  have _ : IsNoetherian Y := hN
+  have _ : AlgebraicGeometry.IsAffineHom f := hf
+  have _ : AlgebraicGeometry.IsNoetherian Y := hN
   have _ : HasResolutionProperty Y := hRP
   exact isAffineHom_diagonal_of_isAffineHom_of_isNoetherian_of_hasResolutionProperty f
 
 /-! ### Reduction to the Noetherian case -/
 
 /-- A quasi-compact scheme of finite type over the integers is Noetherian. -/
-private theorem isNoetherian_of_locallyOfFiniteType_terminal {T : Scheme.{u}}
-    [LocallyOfFiniteType (terminal.from T)] [QuasiCompact (terminal.from T)] :
-    IsNoetherian T := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
+private theorem isNoetherian_of_locallyOfFiniteType_terminal {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] [AlgebraicGeometry.QuasiCompact (terminal.from T)] :
+    AlgebraicGeometry.IsNoetherian T := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    (AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian e.hom
-  have : IsLocallyNoetherian T :=
-    LocallyOfFiniteType.isLocallyNoetherian (terminal.from T)
-  have : CompactSpace (⊤_ Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace e.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian T :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from T)
+  have : CompactSpace (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e.hom
   have : CompactSpace T :=
-    QuasiCompact.compactSpace_of_compactSpace (terminal.from T)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (terminal.from T)
   exact {}
 
 /-- A quasi-compact and quasi-separated scheme with the resolution property is affine over a
 Noetherian scheme with the resolution property, as soon as the resolution property descends to a
 stage of an inverse system of Noetherian schemes with affine transition morphisms (`hstage`). -/
 private theorem exists_isAffineHom_isNoetherian_hasResolutionProperty_of_stage
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
     (hstage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : Iᵒᵈ ⥤ Scheme.{u}) (c : Cone D), IsLimit c →
-      (∀ {i j : Iᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g)) →
-      (∀ i, IsNoetherian (D.obj i)) → HasResolutionProperty c.pt →
+      (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D), IsLimit c →
+      (∀ {i j : Iᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)) →
+      (∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)) → HasResolutionProperty c.pt →
       ∃ i, HasResolutionProperty (D.obj i)) :
-    ∃ (Y : Scheme.{u}) (f : X ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y),
+      AlgebraicGeometry.IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ HasResolutionProperty Y := by
   obtain ⟨I, hpre, hne, hdir, D, cπ, haff, hft, hqc, ⟨hlim⟩⟩ :=
     Scheme.exists_isLimit_affine_locallyOfFiniteType X
   let _ : Preorder I := hpre
   let _ : Nonempty I := hne
   let _ : IsDirected I (· ≤ ·) := hdir
-  have _ : ∀ {i j : Iᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g) := fun g => haff g
-  have hnoeth : ∀ i, IsNoetherian (D.obj i) := by
+  have _ : ∀ {i j : Iᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => haff g
+  have hnoeth : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := by
     intro i
     have := hft i
     have := hqc i
     exact isNoetherian_of_locallyOfFiniteType_terminal
   obtain ⟨i, hRP⟩ := hstage D (Cone.mk X cπ) hlim (fun g => haff g) hnoeth inferInstance
   have _ : IsCofiltered Iᵒᵈ := inferInstance
-  exact ⟨D.obj i, (Cone.mk X cπ).π.app i, isAffineHom_π_app D (Cone.mk X cπ) hlim i,
+  exact ⟨D.obj i, (Cone.mk X cπ).π.app i, AlgebraicGeometry.isAffineHom_π_app D (Cone.mk X cπ) hlim i,
     hnoeth i, hRP⟩
 
 /-- **The reduction of [Stacks, Tag 0F8C] to the Noetherian case.** A quasi-compact and
@@ -715,10 +717,10 @@ finite type over the integers, hence Noetherian, so this statement is unconditio
 
 The converse of [Stacks, Tag 0F8B] for systems of merely quasi-compact quasi-separated stages is
 not needed, here or by any consumer of this tag. -/
-theorem exists_isAffineHom_isNoetherian_hasResolutionProperty (X : Scheme.{u})
+theorem exists_isAffineHom_isNoetherian_hasResolutionProperty (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X] :
-    ∃ (Y : Scheme.{u}) (f : X ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y :=
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y),
+      AlgebraicGeometry.IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ HasResolutionProperty Y :=
   exists_isAffineHom_isNoetherian_hasResolutionProperty_of_stage X
     fun D c hc haff hN hRP => hasResolutionProperty_stage D c hc haff hN hRP
 
@@ -732,9 +734,9 @@ supplies the required affine morphism from the converse of
 `AlgebraicGeometry.hasResolutionProperty_of_isLimit` at Noetherian stages
 (`AlgebraicGeometry.hasResolutionProperty_stage`). -/
 @[stacks 0F8C]
-theorem HasResolutionProperty.isAffineHom_diagonal (X : Scheme.{u})
+theorem HasResolutionProperty.isAffineHom_diagonal (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X] :
-    IsAffineHom (pullback.diagonal (terminal.from X)) :=
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) :=
   isAffineHom_diagonal_of_exists_isAffineHom_isNoetherian_hasResolutionProperty X
     (exists_isAffineHom_isNoetherian_hasResolutionProperty X)
 
@@ -747,19 +749,20 @@ the integers with affine transition morphisms ([Stacks, Tag 01ZA]).  Every stage
 `hstage` gives one stage with the resolution property, hence affine diagonal, and the projection
 onto that stage is an affine morphism, which carries the affine diagonal back to the scheme.
 Without `hstage` this is `AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal`. -/
-theorem isAffineHom_diagonal_of_hasResolutionProperty (X : Scheme.{u})
+theorem isAffineHom_diagonal_of_hasResolutionProperty (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
     (hstage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : Iᵒᵈ ⥤ Scheme.{u}) (c : Cone D), IsLimit c →
-      (∀ {i j : Iᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g)) →
+      (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D), IsLimit c →
+      (∀ {i j : Iᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)) →
       (∀ i, CompactSpace (D.obj i)) → (∀ i, QuasiSeparatedSpace (D.obj i)) →
       HasResolutionProperty c.pt → ∃ i, HasResolutionProperty (D.obj i)) :
-    IsAffineHom (pullback.diagonal (terminal.from X)) := by
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := by
   obtain ⟨Y, f, _, _, _⟩ := exists_isAffineHom_isNoetherian_hasResolutionProperty_of_stage X
     fun D c hc haff hN hRP => hstage D c hc haff (fun i => (hN i).toCompactSpace)
-      (fun i => have := (hN i).toIsLocallyNoetherian; IsLocallyNoetherian.quasiSeparatedSpace) hRP
+      (fun i => have := (hN i).toIsLocallyNoetherian; AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace) hRP
   exact isAffineHom_diagonal_of_isAffineHom_of_isNoetherian_of_hasResolutionProperty f
 
 end AlgebraicGeometry
 
 end
+end Stacks

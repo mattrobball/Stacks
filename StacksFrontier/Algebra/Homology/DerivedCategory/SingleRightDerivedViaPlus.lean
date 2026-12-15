@@ -145,10 +145,10 @@ theorem comp_boundedDerivedIso_inv_app
       I.IsKInjective ∧ QuasiIso f)
     (K : HomotopyCategory.Plus A) :
     α.app ((HomotopyCategory.Plus.ι A).obj K) ≫
-        (Functor.boundedDerivedIso w Rw α hres).inv.app (DerivedCategory.Plus.Qh.obj K) =
+        (CategoryTheory.Functor.boundedDerivedIso w Rw α hres).inv.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.ι.map (w.rightDerivedFunctorPlusUnith.app K) :=
-  comp_cancel_right (Functor.boundedDerivedIso_hom_app w Rw α hres K).symm
-    (Iso.hom_inv_id_app (Functor.boundedDerivedIso w Rw α hres)
+  comp_cancel_right (CategoryTheory.Functor.boundedDerivedIso_hom_app w Rw α hres K).symm
+    (Iso.hom_inv_id_app (CategoryTheory.Functor.boundedDerivedIso w Rw α hres)
       (DerivedCategory.Plus.Qh.obj K))
 
 /-- The four-step chase that compares the two crossings, at variables of an abstract category.
@@ -192,7 +192,7 @@ theorem comp_resCompUnitIso_inv_app_comp
               (w.rightDerivedFunctorPlusUnith.app (Stacks.DerivedIndexing.resPlus.obj X)) ≫
             DerivedCategory.Plus.ι.map (w.rightDerivedFunctorPlus.map
               ((Stacks.DerivedIndexing.singleIsoResPlusQh (C := A)).inv.app X)) =
-      (Functor.boundedDerivedIso w Rw α hres).inv.app
+      (CategoryTheory.Functor.boundedDerivedIso w Rw α hres).inv.app
         ((DerivedCategory.Plus.singleFunctor A 0).obj X) :=
   chase_four
     (congrArg Rw.map
@@ -203,7 +203,7 @@ theorem comp_resCompUnitIso_inv_app_comp
     (inv_comp_eq
       (Iso.inv_hom_id_app (resCompUnitIso w Rw α hres) X)
       (comp_boundedDerivedIso_inv_app w Rw α hres (Stacks.DerivedIndexing.resPlus.obj X)))
-    ((Functor.boundedDerivedIso w Rw α hres).inv.naturality
+    ((CategoryTheory.Functor.boundedDerivedIso w Rw α hres).inv.naturality
       ((Stacks.DerivedIndexing.singleIsoResPlusQh (C := A)).hom.app X))
     (map_map_comp_eq_id w.rightDerivedFunctorPlus DerivedCategory.Plus.ι
       (Iso.hom_inv_id_app (Stacks.DerivedIndexing.singleIsoResPlusQh (C := A)) X))
@@ -281,7 +281,7 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_hom_app_comp_rightDerivedIs
     (singleCompDerivedCompHomologyIsoRightDerived w Rw α hres n).hom.app X ≫
         (Stacks.DerivedIndexing.rightDerivedIso w n).hom.app X =
       (DerivedCategory.homologyFunctor B (n : ℤ)).map
-        ((Functor.boundedDerivedIso w Rw α hres).inv.app
+        ((CategoryTheory.Functor.boundedDerivedIso w Rw α hres).inv.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj X)) := by
   simp only [singleCompDerivedCompHomologyIsoRightDerived, Stacks.DerivedIndexing.rightDerivedIso,
     resCompQhReassocIso, resCompMapQhHomologyIso,
@@ -323,7 +323,7 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_hom_app_boundedDerivedIso
       I.IsKInjective ∧ QuasiIso f) (n : ℕ) (X : A) :
     (singleCompDerivedCompHomologyIsoRightDerived w Rw α hres n).hom.app X =
       (DerivedCategory.homologyFunctor B (n : ℤ)).map
-          ((Functor.boundedDerivedIso w Rw α hres).inv.app
+          ((CategoryTheory.Functor.boundedDerivedIso w Rw α hres).inv.app
             ((DerivedCategory.Plus.singleFunctor A 0).obj X)) ≫
         (Stacks.DerivedIndexing.rightDerivedIso w n).inv.app X :=
   (comp_cancel_right

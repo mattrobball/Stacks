@@ -74,13 +74,13 @@ theorem genericPoint_mem_of_nonempty_set [IrreducibleSpace X] (V : X.Opens)
 
 /-- On an integral scheme a nonzerodivisor of the function field is a unit, the function field
 being a field. -/
-theorem isUnit_of_mem_nonZeroDivisors_functionField [IsIntegral X] {s : X.functionField}
+theorem isUnit_of_mem_nonZeroDivisors_functionField [AlgebraicGeometry.IsIntegral X] {s : X.functionField}
     (hs : s ∈ nonZeroDivisors X.functionField) : IsUnit s :=
   isUnit_iff_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hs)
 
 /-- On an integral scheme a regular germ at the generic point is a unit of the function
 field. -/
-theorem regularGerms_genericPoint_le_isUnit [IsIntegral X]
+theorem regularGerms_genericPoint_le_isUnit [AlgebraicGeometry.IsIntegral X]
     {s : ↑(X.sheaf.presheaf.stalk (genericPoint X))}
     (hs : s ∈ regularGerms X.sheaf (genericPoint X)) : IsUnit s :=
   isUnit_of_mem_nonZeroDivisors_functionField
@@ -93,24 +93,24 @@ quasi-coherent module is bijective at every point.
 Both stalks are localizations of `F_x` at the nonzerodivisors of `𝒪_{X, x}`: the first by the
 computation of the stalk of `𝒦_X(F)`, the second because `F_η` is such a localization and
 `F_η → 𝒦_X(F)_η` is bijective, the regular germs at `η` being units. -/
-theorem bijective_stalkSpecializes_meromorphicSectionSheaf [IsIntegral X] (F : X.Modules)
+theorem bijective_stalkSpecializes_meromorphicSectionSheaf [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] (x : X) :
     Function.Bijective (TopCat.Presheaf.stalkSpecializes
-      (presheafOn (meromorphicSectionSheaf X.sheaf F).val) (genericPointSpecializes x)) := by
+      (presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val) (genericPointSpecializes x)) := by
   have h : genericPoint X ⤳ x := genericPointSpecializes x
   let mFx : Module ↑(X.sheaf.presheaf.stalk x) ↑((presheafOn F.val).stalk x) :=
     moduleStalk F.val x
   let mFg : Module ↑(X.sheaf.presheaf.stalk (genericPoint X))
       ↑((presheafOn F.val).stalk (genericPoint X)) := moduleStalk F.val (genericPoint X)
   let mKx : Module ↑(X.sheaf.presheaf.stalk x)
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk x) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk x) :=
     moduleStalkMeromorphicSectionSheaf X.sheaf F x
   let mKg : Module ↑(X.sheaf.presheaf.stalk (genericPoint X))
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     moduleStalkMeromorphicSectionSheaf X.sheaf F (genericPoint X)
   let mFη := specializedStalkModule (O := X.sheaf.presheaf) F.val h
   let mKη : Module ↑(X.sheaf.presheaf.stalk x)
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     specializedStalkModule (O := X.sheaf.presheaf) (meromorphicSectionRestrict X.sheaf F) h
   have h1 := isLocalizedModule_toMeromorphicSectionStalk X.sheaf F x
   have hlocg := isLocalizedModule_toMeromorphicSectionStalk X.sheaf F (genericPoint X)
@@ -119,7 +119,7 @@ theorem bijective_stalkSpecializes_meromorphicSectionSheaf [IsIntegral X] (F : X
       (S := regularGerms X.sheaf (genericPoint X)) _
       fun _ hs => regularGerms_genericPoint_le_isUnit hs
   let fη : ↑((presheafOn F.val).stalk (genericPoint X)) →ₗ[X.sheaf.presheaf.stalk x]
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     { toFun := toMeromorphicSectionStalk X.sheaf F (genericPoint X)
       map_add' := map_add _
       map_smul' := fun _ m =>
@@ -132,9 +132,9 @@ theorem bijective_stalkSpecializes_meromorphicSectionSheaf [IsIntegral X] (F : X
   have h4 : IsLocalizedModule (regularGerms X.sheaf x)
       (eη.toLinearMap ∘ₗ stalkSpecializesₗ (O := X.sheaf.presheaf) F.val h) :=
     IsLocalizedModule.of_linearEquiv _ _ eη
-  let g : ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk x)
+  let g : ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk x)
       →ₗ[X.sheaf.presheaf.stalk x]
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     stalkSpecializesₗ (O := X.sheaf.presheaf) (meromorphicSectionRestrict X.sheaf F) h
   have h5 : g ∘ₗ toMeromorphicSectionStalk X.sheaf F x =
       eη.toLinearMap ∘ₗ stalkSpecializesₗ (O := X.sheaf.presheaf) F.val h :=
@@ -156,9 +156,9 @@ generic point is bijective over every open set containing it.
 No declaration here carries the tag `01X5`: its covering set also contains part (1), the
 identification of `𝒦_X` itself with the constant sheaf on the function field, which is not
 proved here. -/
-theorem bijective_germ_meromorphicSectionSheaf [IsIntegral X] (F : X.Modules)
+theorem bijective_germ_meromorphicSectionSheaf [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] (U : X.Opens) (hηU : genericPoint X ∈ U) :
-    Function.Bijective ((presheafOn (meromorphicSectionSheaf X.sheaf F).val).germ U
+    Function.Bijective ((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).germ U
       (genericPoint X) hηU) :=
   Stacks.ConstantSheaf.bijective_germ_of_bijective_stalkSpecializes _
     (SheafOfModules.isSheaf _) (genericPoint_mem_of_nonempty_set (X := X)) genericPointSpecializes
@@ -168,9 +168,9 @@ theorem bijective_germ_meromorphicSectionSheaf [IsIntegral X] (F : X.Modules)
 integral scheme the restriction map of the sheaf of meromorphic sections of a quasi-coherent
 module between two open sets containing the generic point — that is, between two nonempty open
 sets — is an isomorphism. -/
-theorem isIso_map_meromorphicSectionSheaf [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem isIso_map_meromorphicSectionSheaf [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     {U V : X.Opens} (i : V ⟶ U) (hηV : genericPoint X ∈ V) :
-    IsIso ((meromorphicSectionSheaf X.sheaf F).val.presheaf.map i.op) :=
+    IsIso ((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val.presheaf.map i.op) :=
   Stacks.ConstantSheaf.isIso_map_of_bijective_stalkSpecializes _ (SheafOfModules.isSheaf _)
     (genericPoint_mem_of_nonempty_set (X := X)) genericPointSpecializes
     (bijective_stalkSpecializes_meromorphicSectionSheaf F) i hηV
@@ -182,14 +182,14 @@ its image at `η`, read through the identification `F_η = 𝒦_X(F)_η`.
 
 Taking `U = ⊤` this identifies a global meromorphic section of `F` with an element of `F_η`,
 which is the form in which the order of vanishing of a meromorphic section is defined. -/
-def meromorphicSectionsAddEquivGenericStalk [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+def meromorphicSectionsAddEquivGenericStalk [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (U : X.Opens) (hηU : genericPoint X ∈ U) :
-    ↑((meromorphicSectionSheaf X.sheaf F).val.obj (op U)) ≃+
+    ↑((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val.obj (op U)) ≃+
       ↑((presheafOn F.val).stalk (genericPoint X)) :=
   let _mFg : Module ↑(X.sheaf.presheaf.stalk (genericPoint X))
       ↑((presheafOn F.val).stalk (genericPoint X)) := moduleStalk F.val (genericPoint X)
   let _mKg : Module ↑(X.sheaf.presheaf.stalk (genericPoint X))
-      ↑((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     moduleStalkMeromorphicSectionSheaf X.sheaf F (genericPoint X)
   have _hlocg := isLocalizedModule_toMeromorphicSectionStalk X.sheaf F (genericPoint X)
   have h2 : Function.Bijective (toMeromorphicSectionStalk X.sheaf F (genericPoint X)) :=
@@ -197,7 +197,7 @@ def meromorphicSectionsAddEquivGenericStalk [IsIntegral X] (F : X.Modules) [F.Is
       (S := regularGerms X.sheaf (genericPoint X)) _
       fun _ hs => regularGerms_genericPoint_le_isUnit hs
   (AddEquiv.ofBijective
-      ((presheafOn (meromorphicSectionSheaf X.sheaf F).val).germ U (genericPoint X) hηU).hom
+      ((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).germ U (genericPoint X) hηU).hom
       (bijective_germ_meromorphicSectionSheaf F U hηU)).trans
     (AddEquiv.ofBijective
       (toMeromorphicSectionStalk X.sheaf F (genericPoint X)).toAddMonoidHom h2).symm
@@ -208,8 +208,8 @@ rings. This is the form in which the displayed decompositions of Stacks 02OW (2)
 abbrev meromorphicSectionsModule (X : Scheme.{u}) (F : X.Modules) : X.Modules :=
   (SheafOfModules.restrictScalars
     ((sheafCompose (Opens.grothendieckTopology X)
-      (forget₂ CommRingCat RingCat.{u})).map (toTotalQuotientSheaf X.sheaf))).obj
-    (meromorphicSectionSheaf X.sheaf F)
+      (forget₂ CommRingCat RingCat.{u})).map (AlgebraicGeometry.toTotalQuotientSheaf X.sheaf))).obj
+    (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F)
 
 /-- The finiteness hypothesis of Stacks 02OW: every quasi-compact open has finitely many
 irreducible components. An integral scheme satisfies it, by
@@ -229,7 +229,7 @@ abbrev genericPointStalkModule (X : Scheme.{u}) (F : X.Modules) (η : genericPoi
 /-- `Stacks.Divisors.isIso_map_meromorphicSectionSheaf` restated for the sheaf of meromorphic
 sections regarded as an `𝒪_X`-module: restriction of scalars does not change the underlying
 presheaf of abelian groups, so the two statements are the same. -/
-theorem isIso_map_meromorphicSectionsModule [IsIntegral X] (F : X.Modules)
+theorem isIso_map_meromorphicSectionsModule [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] {U V : X.Opens} (i : V ⟶ U) (hηV : genericPoint X ∈ V) :
     IsIso ((meromorphicSectionsModule X F).presheaf.map i.op) :=
   isIso_map_meromorphicSectionSheaf F i hηV

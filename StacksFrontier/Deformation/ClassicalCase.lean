@@ -25,6 +25,7 @@ structural map `Λ → k` is then surjective, so the image field is all of `k`.
 * [Stacks Project, Tag 06S2](https://stacks.math.columbia.edu/tag/06S2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -77,3 +78,4 @@ public theorem IsClassical.isSeparable (h : IsClassical Λ k) :
 end Deformation
 
 end
+end Stacks

@@ -68,9 +68,9 @@ namespace AlgebraicGeometry
 /-- **An affine scheme has the resolution property.**  Its structure sheaf is an ample invertible
 module, and a scheme with an ample invertible module has the resolution property by
 [Stacks, Tag 0F87]. -/
-theorem hasResolutionProperty_of_isAffine (X : Scheme.{u}) [IsAffine X] :
-    HasResolutionProperty X :=
-  hasResolutionProperty_of_isAmple (Stacks.Ample.unitModule X)
+theorem _root_.Stacks.AlgebraicGeometry.hasResolutionProperty_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+    Stacks.AlgebraicGeometry.HasResolutionProperty X :=
+  Stacks.AlgebraicGeometry.hasResolutionProperty_of_isAmple (Stacks.Ample.unitModule X)
     (Stacks.Ample.isAmple_unitModule_of_isAffine X)
 
 end AlgebraicGeometry
@@ -88,7 +88,7 @@ with it the converse of [Stacks, Tag 0F8B] — is not needed.  The source hypoth
 quasi-separatedness, which is weaker; this is therefore a special case of that tag and does not
 carry its registration. -/
 theorem exists_boundedFiniteLocallyFree_iso_of_isSeparated (X : Scheme.{u}) [CompactSpace X]
-    [X.IsSeparated] [HasResolutionProperty X]
+    [X.IsSeparated] [AlgebraicGeometry.HasResolutionProperty X]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K) :
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ K) :=
@@ -101,13 +101,13 @@ finite locally free `𝒪_X`-modules.
 A Noetherian scheme is quasi-compact and quasi-separated, and the Noetherian case of
 [Stacks, Tag 0F8C] gives the affine diagonal outright: the reduction to the Noetherian case is
 the only part of that tag that needs the converse of [Stacks, Tag 0F8B]. -/
-theorem exists_boundedFiniteLocallyFree_iso_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
-    [HasResolutionProperty X]
+theorem exists_boundedFiniteLocallyFree_iso_of_isNoetherian (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.HasResolutionProperty X]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K) :
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ K) :=
   have _ : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
-  have _ := isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
+  have _ := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
   exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X K hK
 
 /-- **[Stacks, Tag 0F8F] for a scheme with an ample invertible module.**  Every perfect object of
@@ -124,7 +124,7 @@ theorem exists_boundedFiniteLocallyFree_iso_of_isAmple (X : Scheme.{u}) (L : X.M
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ K) :=
   have _ : CompactSpace X := hL.1
-  have _ : HasResolutionProperty X := hasResolutionProperty_of_isAmple L hL
+  have _ : AlgebraicGeometry.HasResolutionProperty X := AlgebraicGeometry.hasResolutionProperty_of_isAmple L hL
   have _ : X.IsSeparated :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple X L hL).isSeparated
   exists_boundedFiniteLocallyFree_iso_of_isSeparated X K hK

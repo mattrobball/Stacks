@@ -31,9 +31,10 @@ strictly henselian.
 * [Stacks Project, Tag 09Z9](https://stacks.math.columbia.edu/tag/09Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -83,7 +84,7 @@ private theorem residueFieldMap_isIso_of_isSepClosed
 /-- Over an integral scheme with separably closed function field, the residue-field map of an
 étale morphism is an isomorphism at every generic point. -/
 private theorem etale_residueFieldMap_isIso_at_genericPoints
-    {X Y : Scheme.{u}} [IsIntegral X] [IsSepClosed X.functionField]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsSepClosed X.functionField]
     (f : Y ⟶ X) [Etale f] (ξ : Y) (hξ : ξ ∈ genericPoints Y) :
     IsIso (f.residueFieldMap ξ) := by
   have hξX : f ξ = genericPoint X := by
@@ -144,7 +145,7 @@ private theorem finite_genericPoints_of_flat_locallyOfFiniteType_quasiCompact
       infer_instance
     let : IsLocallyNoetherian (f.fiber η.val) :=
       LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η.val)
-    let : IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
+    let : AlgebraicGeometry.IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
     exact genericPoints.finite finite_irreducibleComponents_of_isNoetherian
   let (η : genericPoints S) : Finite (genericPoints (f.fiber η.val)) := hfg η
   have hmap (η : genericPoints T) : f η.val ∈ genericPoints S :=
@@ -214,7 +215,7 @@ private theorem finite_irreducibleComponents_of_flat_locallyOfFiniteType
 is a disjoint union of open immersions. -/
 @[stacks 09Z9 "part (1)"]
 theorem exists_coproduct_open_immersions
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (U : Scheme.{u}) (f : U ⟶ X) [Etale f] [IsSeparated f] :
     ∃ (I : Type u) (V : I → Scheme.{u}) (j : ∀ i, V i ⟶ X)
@@ -227,7 +228,7 @@ theorem exists_coproduct_open_immersions
     intro W hW
     by_cases hne : Nonempty W
     · let : Nonempty W := hne
-      let : IsIntegral W := inferInstance
+      let : AlgebraicGeometry.IsIntegral W := inferInstance
       simp [irreducibleComponents_eq_singleton]
     · let : IsEmpty W := ⟨fun x ↦ hne ⟨x⟩⟩
       exact Set.finite_univ.subset (Set.subset_univ _)
@@ -239,7 +240,7 @@ theorem exists_coproduct_open_immersions
   let j (i : I) : V i ⟶ X := Sigma.ι V i ≫ e.inv ≫ f
   refine ⟨I, V, j, ?_, e, ?_⟩
   · intro i
-    let : IsIntegral (V i) := hVintegral i
+    let : AlgebraicGeometry.IsIntegral (V i) := hVintegral i
     let : IsOpenImmersion (Sigma.ι V i ≫ e.inv) := inferInstance
     let : Etale (j i) := inferInstance
     let : IsSeparated (j i) := inferInstance
@@ -258,16 +259,17 @@ theorem exists_coproduct_open_immersions
 strictly henselian. -/
 @[stacks 09Z9 "part (2)"]
 instance stalk_strictlyHenselian
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField] (x : X) :
-    _root_.StrictlyHenselianLocalRing (X.presheaf.stalk x) := by
+    StrictlyHenselianLocalRing (X.presheaf.stalk x) := by
   let : IsIntegrallyClosed (X.presheaf.stalk x) := IsNormal.stalk_normal x
   have h := normal_local_domain_sepClosed_fractionField_isStrictlyHenselian
     (X.presheaf.stalk x) X.functionField
   let : HenselianLocalRing (X.presheaf.stalk x) := h.1
   let : IsSepClosed (IsLocalRing.ResidueField (X.presheaf.stalk x)) := h.2
-  exact _root_.StrictlyHenselianLocalRing.mk
+  exact StrictlyHenselianLocalRing.mk
 
 end AlgebraicGeometry
 
 end
+end Stacks

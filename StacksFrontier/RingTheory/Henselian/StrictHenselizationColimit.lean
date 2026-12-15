@@ -54,11 +54,13 @@ reduction `S → κ(Rsh)` is the augmentation `S → L` followed by `e` (Lemma 0
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (R : Type u) [CommRing R] (L : Type u) [Field L] [Algebra R L]
 
@@ -135,6 +137,7 @@ end AugmentedEtale
 end CommAlgCat
 
 namespace CommAlgCat.AugmentedEtale
+open scoped _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R] {L : Type u} [Field L] [Algebra R L]
 
@@ -195,7 +198,7 @@ end CommAlgCat.AugmentedEtale
 
 namespace IsLocalRing.IsHenselization
 
-open CommAlgCat CommAlgCat.AugmentedEtale
+open CommAlgCat _root_.CommAlgCat CommAlgCat.AugmentedEtale
 
 variable {R : Type u} [CommRing R] {p : Ideal R} [p.IsPrime] {L : Type u} [Field L] [Algebra R L]
   [Algebra p.ResidueField L] {Rsh : Type u} [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
@@ -263,7 +266,7 @@ private theorem leg_comp_map {A B : AugmentedEtale R L} (h : A ⟶ B) :
 
 /-- The canonical cocone of the augmented étale algebras over `Rsh`. -/
 private noncomputable def canonicalι :
-    forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh) where
+    CommAlgCat.AugmentedEtale.forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh) where
   app A := CommAlgCat.ofHom (leg p e he A)
   naturality _ _ h := by
     ext x
@@ -284,11 +287,11 @@ private theorem nonempty_isColimit_canonical [IsScalarTower R (Localization.AtPr
     CostructuredArrow.homMk (ObjectProperty.homMk (pres.diag.map g))
       (CommAlgCat.hom_ext (AlgHom.ext fun x =>
         congrArg aug (ConcreteCategory.congr_hom (pres.w g) x)))
-  let d (s : Cocone (forget R L)) : Cocone pres.diag :=
+  let d (s : Cocone (CommAlgCat.AugmentedEtale.forget R L)) : Cocone pres.diag :=
     { pt := s.pt
       ι := { app j := s.ι.app (obj j), naturality i j g := s.w (mapj g) } }
   refine ⟨{ desc s := pres.isColimit.desc (d s), fac s A := ?_, uniq s m hm := ?_ }⟩
-  · have : IsFinitelyPresentable.{u} ((forget R L).obj A) :=
+  · have : IsFinitelyPresentable.{u} ((CommAlgCat.AugmentedEtale.forget R L).obj A) :=
       CommAlgCat.isFinitelyPresentable_of_etale A.left.obj
     obtain ⟨j, g, hg⟩ := IsFinitelyPresentable.exists_hom_of_isColimit pres.isColimit
       ((canonicalι p e he).app A)
@@ -321,9 +324,9 @@ identification `e : κ^sep ≅ κ(Rsh)`, they are the unique maps reducing to `S
 the maps `S_q → Rsh` extend them along `S → S_q`."]
 theorem isFiltered_augmentedEtale_and_isColimit [IsScalarTower R (Localization.AtPrime p) Rsh] :
     IsFiltered (AugmentedEtale R L) ∧
-      ∃ ι : forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh),
+      ∃ ι : CommAlgCat.AugmentedEtale.forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh),
         (∀ A x, residue Rsh ((ι.app A).hom x) = e (A.hom.hom x)) ∧
-        (∀ ι' : forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh),
+        (∀ ι' : CommAlgCat.AugmentedEtale.forget R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh),
           (∀ A x, residue Rsh ((ι'.app A).hom x) = e (A.hom.hom x)) → ι' = ι) ∧
         Nonempty (IsColimit (Cocone.mk _ ι)) ∧
         ∃ ιLoc : localization R L ⟶ (Functor.const _).obj (CommAlgCat.of R Rsh),
@@ -337,3 +340,4 @@ theorem isFiltered_augmentedEtale_and_isColimit [IsScalarTower R (Localization.A
     localizedLeg_fac _, ⟨isColimitLocalizedCocone hc⟩⟩
 
 end IsLocalRing.IsHenselization
+end Stacks

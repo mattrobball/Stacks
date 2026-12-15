@@ -35,7 +35,7 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
 def sndUnit :
     (Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞) ⟶
       (show (space 𝒞).Modules from SheafOfModules.unit (space 𝒞).ringCatSheaf) :=
-  (Scheme.Modules.pullback (proj 𝒞)).map (snd 𝒞) ≫ (Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom
+  (Scheme.Modules.pullback (proj 𝒞)).map (snd 𝒞) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom
 
 /-- The map `φ : 𝒦 ⟶ 𝒪_E` is the inclusion of the kernel of `u` followed by `sndUnit`. -/
 theorem koszulMap_eq : koszulMap 𝒞 = kernel.ι (taut 𝒞) ≫ sndUnit 𝒞 := rfl
@@ -43,31 +43,31 @@ theorem koszulMap_eq : koszulMap 𝒞 = kernel.ι (taut 𝒞) ≫ sndUnit 𝒞 :
 /-- **The pullback of the structure sheaf, read on sections**: the isomorphism
 `π^*𝒪_X ≅ 𝒪_E` sends the pullback of a function to its pullback as a function. -/
 theorem pullbackUnitIso_unitSection {Y Z : Scheme.{u}} (f : Y ⟶ Z) (U : Z.Opens) (a : Γ(Z, U)) :
-    (Scheme.Modules.pullbackUnitIso f).hom.val.app (op (f ⁻¹ᵁ U))
-        (unitSection f (SheafOfModules.unit Z.ringCatSheaf) U a) =
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.val.app (op (f ⁻¹ᵁ U))
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection f (SheafOfModules.unit Z.ringCatSheaf) U a) =
       f.app U a := by
   have h := (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv_unit
-    (f := (Scheme.Modules.pullbackUnitIso f).hom)
-  rw [Scheme.Modules.pullbackUnitIso_homEquiv] at h
+    (f := (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom)
+  rw [AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv] at h
   exact (congrArg (fun t => t.val.app (op U) a) h).symm
 
 /-- **The projection `π^*(𝒞 ⊕ 𝒪_X) ⟶ 𝒪_E` on a pulled-back section** is the pullback of the
 function given by its second component. -/
 theorem sndUnit_unitSection (U : X.Opens) (x : Γ(module 𝒞, U)) :
-    (sndUnit 𝒞).val.app (op (proj 𝒞 ⁻¹ᵁ U)) (unitSection (proj 𝒞) (module 𝒞) U x) =
+    (sndUnit 𝒞).val.app (op (proj 𝒞 ⁻¹ᵁ U)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) U x) =
       (proj 𝒞).app U (Scheme.Modules.Hom.app (snd 𝒞) U x) := by
-  change (Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom.val.app (op (proj 𝒞 ⁻¹ᵁ U))
+  change (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom.val.app (op (proj 𝒞 ⁻¹ᵁ U))
     (((Scheme.Modules.pullback (proj 𝒞)).map (snd 𝒞)).val.app (op (proj 𝒞 ⁻¹ᵁ U))
-      (unitSection (proj 𝒞) (module 𝒞) U x)) = _
+      (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) U x)) = _
   rw [GenuineChern.unitSection_pullback_map]
   exact pullbackUnitIso_unitSection (proj 𝒞) U _
 
 /-- **The tautological surjection on a pulled-back section** is the degree-one homogeneous
 section map. -/
 theorem taut_unitSection (U : X.Opens) (x : Γ(module 𝒞, U)) :
-    (taut 𝒞).val.app (op (proj 𝒞 ⁻¹ᵁ U)) (unitSection (proj 𝒞) (module 𝒞) U x) =
+    (taut 𝒞).val.app (op (proj 𝒞 ⁻¹ᵁ U)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) U x) =
       ((twistData 𝒞).ψ 1).val.app (op U)
-        ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U) x) :=
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U) x) :=
   GenuineChern.tautologicalMap_unitSection (module 𝒞) (bundlePieces (module 𝒞)) U x
 
 end Stacks.Chow.ProjectiveCompletion

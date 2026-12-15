@@ -31,11 +31,13 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] (A : Type*) [AddMonoid A] [HasShift C A]
   [HasShift D A]
@@ -45,7 +47,7 @@ keeps it compatible with the shift.** -/
 theorem commShift_ofNatIsoRight {F : C ⥤ D} {G G' : D ⥤ C} (adj : F ⊣ G) (e : G ≅ G')
     [F.CommShift A] [G.CommShift A] [G'.CommShift A] [adj.CommShift A]
     [NatTrans.CommShift e.hom A] : (adj.ofNatIsoRight e).CommShift A := by
-  refine CommShift.mk' _ _ ?_
+  refine Adjunction.CommShift.mk' _ _ ?_
   have h : (adj.ofNatIsoRight e).unit = adj.unit ≫ Functor.whiskerLeft F e.hom := by
     ext X
     simp
@@ -56,16 +58,16 @@ theorem commShift_ofNatIsoRight {F : C ⥤ D} {G G' : D ⥤ C} (adj : F ⊣ G) (
 adjunctions are compatible with the shift. -/
 theorem commShift_leftAdjointUniq_hom {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
     [F.CommShift A] [F'.CommShift A] [G.CommShift A] [adj1.CommShift A] [adj2.CommShift A] :
-    NatTrans.CommShift (leftAdjointUniq adj1 adj2).hom A := ⟨fun a => by
+    NatTrans.CommShift (Adjunction.leftAdjointUniq adj1 adj2).hom A := ⟨fun a => by
   ext X
   apply (adj1.homEquiv _ _).injective
   rw [← cancel_mono ((G.commShiftIso a).hom.app (F'.obj X))]
   simp only [Functor.comp_obj, NatTrans.comp_app, Functor.whiskerRight_app,
-    Functor.whiskerLeft_app, homEquiv_unit, Functor.map_comp, Category.assoc]
+    Functor.whiskerLeft_app, Adjunction.homEquiv_unit, Functor.map_comp, Category.assoc]
   rw [Functor.commShiftIso_hom_naturality, ← Category.assoc (adj1.unit.app _),
     ← Category.assoc (adj1.unit.app _), ← Category.assoc ((adj1.unit.app _) ≫ _),
-    Category.assoc (adj1.unit.app _), ← shift_unit_app, ← Functor.map_comp,
-    unit_leftAdjointUniq_hom_app, unit_leftAdjointUniq_hom_app, ← shift_unit_app]⟩
+    Category.assoc (adj1.unit.app _), ← Adjunction.shift_unit_app, ← Functor.map_comp,
+    Adjunction.unit_leftAdjointUniq_hom_app, Adjunction.unit_leftAdjointUniq_hom_app, ← Adjunction.shift_unit_app]⟩
 
 end CategoryTheory.Adjunction
 
@@ -132,14 +134,14 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tens
 along `f` as right adjoint, is compatible with the shift. -/
 instance derivedAdjunctionComp_commShift :
     (derivedAdjunctionComp.{d, d', d₀} g hg).CommShift ℤ :=
-  Adjunction.commShift_ofNatIsoRight ℤ _ _
+  CategoryTheory.Adjunction.commShift_ofNatIsoRight ℤ _ _
 
 /-- **Derived base change along a composite commutes with the shift**: the identification of
 derived base change along `g` and then along `f'` with derived base change along `f = g ≫ f'` is
 compatible with the commutations of the three functors with the shift. -/
 instance commShift_derivedExtensionOfScalarsCompIso_hom :
     NatTrans.CommShift (derivedExtensionOfScalarsCompIso.{d, d', d₀} g hg).hom ℤ :=
-  Adjunction.commShift_leftAdjointUniq_hom ℤ _ _
+  CategoryTheory.Adjunction.commShift_leftAdjointUniq_hom ℤ _ _
 
 end Comp
 
@@ -172,3 +174,4 @@ end Coefficient
 end Deformation.ComplexLift
 
 end
+end Stacks

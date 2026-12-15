@@ -95,13 +95,15 @@ isomorphisms and a morphism to the constant simplicial set on a singleton is uni
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
   {P : SimplicialObject (CommAlgCat.{u} A)}
@@ -381,7 +383,7 @@ theorem exists_homotopyEquivalences_resolutionMor
     (W : polynomialSite A B) :
     ∃ f : (resolutionCosimplicialObject ε hP).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f := by
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f := by
   let pt : (resolutionCosimplicialObject ε hP).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1} :=
     { app := fun _ => ↾fun _ => PUnit.unit
@@ -416,7 +418,7 @@ theorem exists_homotopyEquivalences_standardResolutionMor (A : Type u) [CommRing
     ∃ f : (resolutionCosimplicialObject (standardResolution.{u, u} A B).hom
           (standardResolution_isResolution.{u, u} A B).isPolynomialAlgebra).op ⋙
         yoneda.obj W ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f :=
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f :=
   exists_homotopyEquivalences_resolutionMor _ _
     (standardResolution_isResolution.{u, u} A B).trivialKanFibration W
 
@@ -424,3 +426,4 @@ end CommAlgCat
 
 end
 
+end Stacks

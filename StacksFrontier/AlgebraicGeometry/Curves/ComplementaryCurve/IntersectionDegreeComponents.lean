@@ -161,7 +161,7 @@ universe u
 `(A ⊓ B) ⊔ J = (A ⊔ J) ⊓ (B ⊔ J)` holds as soon as `A ⊔ B ⊔ J = ⊤`: then `A ⊔ J` and `B ⊔ J` are
 coprime, so their infimum is their product, and every term of that product lies in
 `A * B ⊔ J ≤ (A ⊓ B) ⊔ J`. -/
-theorem Ideal.sup_inf_right_of_sup_sup_eq_top {R : Type*} [CommRing R] {A B J : Ideal R}
+theorem _root_.Stacks.Ideal.sup_inf_right_of_sup_sup_eq_top {R : Type*} [CommRing R] {A B J : Ideal R}
     (h : A ⊔ B ⊔ J = ⊤) : A ⊓ B ⊔ J = (A ⊔ J) ⊓ (B ⊔ J) := by
   refine le_antisymm (le_inf (sup_le_sup_right inf_le_left _)
     (sup_le_sup_right inf_le_right _)) ?_
@@ -184,24 +184,24 @@ variable {X : Scheme.{u}}
 intersection of the union of `Z₁` and `Z₂` with `W` is empty, then it is the disjoint union of
 `Z₁ ∩ W` and `Z₂ ∩ W`.  Both lattice operations are computed on the defining ideals, so this is
 `Ideal.sup_inf_right_of_sup_sup_eq_top` on each affine open. -/
-theorem sup_inf_right_of_sup_sup_eq_top {A B J : X.IdealSheafData} (h : A ⊔ B ⊔ J = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.sup_inf_right_of_sup_sup_eq_top {A B J : X.IdealSheafData} (h : A ⊔ B ⊔ J = ⊤) :
     A ⊓ B ⊔ J = (A ⊔ J) ⊓ (B ⊔ J) := by
   ext U : 2
   have hU : A.ideal U ⊔ B.ideal U ⊔ J.ideal U = ⊤ := by
     simpa using congrArg (fun K : X.IdealSheafData => K.ideal U) h
-  exact Ideal.sup_inf_right_of_sup_sup_eq_top hU
+  exact Stacks.Ideal.sup_inf_right_of_sup_sup_eq_top hU
 
 /-- **An ideal sheaf comaximal with two ideal sheaves is comaximal with their infimum.**  On
 closed subschemes: a closed subscheme meeting neither of two others meets their union nowhere. -/
-theorem inf_sup_eq_top {A B J : X.IdealSheafData} (hA : A ⊔ J = ⊤) (hB : B ⊔ J = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.inf_sup_eq_top {A B J : X.IdealSheafData} (hA : A ⊔ J = ⊤) (hB : B ⊔ J = ⊤) :
     A ⊓ B ⊔ J = ⊤ := by
   have htop : A ⊔ B ⊔ J = ⊤ :=
     top_le_iff.mp (hA.ge.trans (sup_le_sup_right (le_sup_left : A ≤ A ⊔ B) J))
-  rw [sup_inf_right_of_sup_sup_eq_top htop, hA, hB, top_inf_eq]
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.sup_inf_right_of_sup_sup_eq_top htop, hA, hB, top_inf_eq]
 
 /-- **An ideal sheaf comaximal with each member of a finite family is comaximal with the
 family's infimum.** -/
-theorem finsetInf_sup_eq_top {ι : Type*} (P : ι → X.IdealSheafData) (J : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_eq_top {ι : Type*} (P : ι → X.IdealSheafData) (J : X.IdealSheafData)
     (s : Finset ι) (h : ∀ i ∈ s, P i ⊔ J = ⊤) : s.inf P ⊔ J = ⊤ := by
   classical
   revert h
@@ -210,7 +210,7 @@ theorem finsetInf_sup_eq_top {ι : Type*} (P : ι → X.IdealSheafData) (J : X.I
   | insert a t ha ih =>
       intro h
       rw [Finset.inf_insert]
-      exact inf_sup_eq_top (h a (Finset.mem_insert_self a t))
+      exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.inf_sup_eq_top (h a (Finset.mem_insert_self a t))
         (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 /-- **For a pairwise comaximal family, `⊔ J` commutes with a finite infimum.**  Read on closed
@@ -218,7 +218,7 @@ subschemes: if the pieces `Z i ∩ W` are pairwise disjoint, then `(⋃ i ∈ s,
 union as a scheme, not merely as a set.  Comaximal distributivity supplies the inductive step,
 and the comaximality it needs there — of `Z a ∩ W` with the union of the earlier pieces — is
 `AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_eq_top`. -/
-theorem finsetInf_sup_of_pairwise {ι : Type*} (P : ι → X.IdealSheafData) (J : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_of_pairwise {ι : Type*} (P : ι → X.IdealSheafData) (J : X.IdealSheafData)
     (s : Finset ι) (h : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ⊔ P j ⊔ J = ⊤) :
     s.inf P ⊔ J = s.inf fun i => P i ⊔ J := by
   classical
@@ -236,8 +236,8 @@ theorem finsetInf_sup_of_pairwise {ι : Type*} (P : ι → X.IdealSheafData) (J 
         rwa [← sup_sup_distrib_right]
       have htop : P a ⊔ t.inf P ⊔ J = ⊤ := by
         rw [sup_sup_distrib_right, hih, sup_comm]
-        exact finsetInf_sup_eq_top (fun i => P i ⊔ J) (P a ⊔ J) t hstep
-      rw [Finset.inf_insert, sup_inf_right_of_sup_sup_eq_top htop, hih, Finset.inf_insert]
+        exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_eq_top (fun i => P i ⊔ J) (P a ⊔ J) t hstep
+      rw [Finset.inf_insert, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.sup_inf_right_of_sup_sup_eq_top htop, hih, Finset.inf_insert]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
@@ -250,10 +250,10 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **The structure sheaf of an empty closed subscheme is a zero object.**  Its sections over an
 open set of the ambient scheme are the sections of the structure sheaf of the empty scheme over
 the preimage, which are subsingletons, so the identity is the zero map. -/
-theorem isZero_closedSubschemeStructureSheaf_of_isEmpty {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsEmpty I.subscheme] : IsZero (closedSubschemeStructureSheaf I) := by
+theorem _root_.Stacks.AlgebraicGeometry.isZero_closedSubschemeStructureSheaf_of_isEmpty {X : Scheme.{u}} (I : X.IdealSheafData)
+    [IsEmpty I.subscheme] : IsZero (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) := by
   refine (IsZero.iff_id_eq_zero _).2 (Scheme.Modules.hom_ext _ _ fun U => ?_)
-  have : Subsingleton Γ(closedSubschemeStructureSheaf I, U) :=
+  have : Subsingleton Γ(Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I, U) :=
     inferInstanceAs (Subsingleton Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U))
   ext x
   exact Subsingleton.elim _ _
@@ -262,12 +262,12 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **An empty closed subscheme has degree zero**, and no higher cohomology either: its structure
 sheaf is a zero object. -/
-theorem finrank_structureSheafCohomology_eq_zero_of_isEmpty (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_eq_zero_of_isEmpty (I : X.IdealSheafData)
     [IsEmpty I.subscheme] (n : ℕ) :
-    Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) n) = 0 := by
-  rw [← finrank_cohomologyOverField_closedSubschemeStructureSheaf k f I n]
-  have := ModuleCat.subsingleton_of_isZero (isZero_cohomologyOverField_of_isZero k f
-    (isZero_closedSubschemeStructureSheaf_of_isEmpty I) n)
+    Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology (I.subschemeι ≫ f) n) = 0 := by
+  rw [← Stacks.AlgebraicGeometry.finrank_cohomologyOverField_closedSubschemeStructureSheaf k f I n]
+  have := ModuleCat.subsingleton_of_isZero (Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero k f
+    (Stacks.AlgebraicGeometry.isZero_closedSubschemeStructureSheaf_of_isEmpty I) n)
   exact Module.finrank_zero_of_subsingleton
 
 /-- **The global sections of the first two terms of a short exact sequence whose third term has
@@ -278,23 +278,23 @@ Only the left-exact end of the long exact sequence is used, so there is no finit
 properness hypothesis: `H⁰(X, 𝒜) ⟶ H⁰(X, ℬ)` is injective with image the kernel of
 `H⁰(X, ℬ) ⟶ H⁰(X, 𝒞)`, which is everything.  This is the surjectivity that
 `AlgebraicGeometry.finrank_cohomologyOverField_zero_le_of_shortExact` stops short of. -/
-theorem finrank_cohomologyOverField_zero_eq_of_shortExact_of_isZero {A B C : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_of_shortExact_of_isZero {A B C : X.Modules}
     (u : A ⟶ B) (v : B ⟶ C) (w : u ≫ v = 0) (hSE : (ShortComplex.mk u v w).ShortExact)
-    (hC : IsZero (cohomologyOverField k f C 0)) :
-    Module.finrank k (cohomologyOverField k f A 0) =
-      Module.finrank k (cohomologyOverField k f B 0) := by
+    (hC : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f C 0)) :
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f A 0) =
+      Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f B 0) := by
   obtain ⟨d, hinj, hab, hbc, hca⟩ :
-      ∃ d : ∀ n : ℕ, cohomologyOverField k f C n ⟶ cohomologyOverField k f A (n + 1),
-        Function.Injective (cohomologyOverFieldMap k f u 0) ∧
-          (∀ n, Function.Exact (cohomologyOverFieldMap k f u n)
-            (cohomologyOverFieldMap k f v n)) ∧
-          (∀ n, Function.Exact (cohomologyOverFieldMap k f v n) (d n)) ∧
-          ∀ n, Function.Exact (d n) (cohomologyOverFieldMap k f u (n + 1)) :=
-    exists_cohomologyOverField_longExactSequence k f hSE
-  have hsub : Subsingleton (cohomologyOverField k f C 0) := ModuleCat.subsingleton_of_isZero hC
-  have hsurj : Function.Surjective (cohomologyOverFieldMap k f u 0) := fun b =>
+      ∃ d : ∀ n : ℕ, Stacks.AlgebraicGeometry.cohomologyOverField k f C n ⟶ Stacks.AlgebraicGeometry.cohomologyOverField k f A (n + 1),
+        Function.Injective (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f u 0) ∧
+          (∀ n, Function.Exact (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f u n)
+            (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f v n)) ∧
+          (∀ n, Function.Exact (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f v n) (d n)) ∧
+          ∀ n, Function.Exact (d n) (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f u (n + 1)) :=
+    Stacks.AlgebraicGeometry.exists_cohomologyOverField_longExactSequence k f hSE
+  have hsub : Subsingleton (Stacks.AlgebraicGeometry.cohomologyOverField k f C 0) := ModuleCat.subsingleton_of_isZero hC
+  have hsurj : Function.Surjective (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f u 0) := fun b =>
     (hab 0 b).mp (Subsingleton.elim _ _)
-  exact (LinearEquiv.ofBijective (cohomologyOverFieldMap k f u 0).hom
+  exact (LinearEquiv.ofBijective (Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f u 0).hom
     ⟨hinj, hsurj⟩).finrank_eq
 
 /-- **The degree of a disjoint union of two closed subschemes is the sum of their degrees.**  For
@@ -310,30 +310,30 @@ sections of `𝒪_{Z₁ ∪ Z₂}` are those of `𝒪_{Z₁} ⊞ 𝒪_{Z₂}`.  
 only, the pieces inheriting it by
 `AlgebraicGeometry.isProper_subschemeι_comp_of_le`, and is used only for finite dimensionality:
 `Module.finrank` is not additive on a product of infinite-dimensional spaces. -/
-theorem finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top (I J : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top (I J : X.IdealSheafData)
     (hIJ : I ⊔ J = ⊤) (hp : IsProper ((I ⊓ J).subschemeι ≫ f)) :
-    Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) =
-      Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0) +
-        Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0) := by
+    Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) =
+      Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology (I.subschemeι ≫ f) 0) +
+        Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology (J.subschemeι ≫ f) 0) := by
   have := hp
   have : IsProper (I.subschemeι ≫ f) :=
-    isProper_subschemeι_comp_of_le k f (inf_le_left : I ⊓ J ≤ I)
+    Stacks.AlgebraicGeometry.isProper_subschemeι_comp_of_le k f (inf_le_left : I ⊓ J ≤ I)
   have : IsProper (J.subschemeι ≫ f) :=
-    isProper_subschemeι_comp_of_le k f (inf_le_right : I ⊓ J ≤ J)
+    Stacks.AlgebraicGeometry.isProper_subschemeι_comp_of_le k f (inf_le_right : I ⊓ J ≤ J)
   have : IsEmpty (I ⊔ J).subscheme := by rw [hIJ]; infer_instance
   have hfinI : FiniteDimensional k
-      (cohomologyOverField k f (closedSubschemeStructureSheaf I) 0) :=
-    finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f I 0
+      (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) 0) :=
+    Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f I 0
   have hfinJ : FiniteDimensional k
-      (cohomologyOverField k f (closedSubschemeStructureSheaf J) 0) :=
-    finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f J 0
-  obtain ⟨hw, hSE⟩ := unionIntersection_shortExact I J
-  have key := finrank_cohomologyOverField_zero_eq_of_shortExact_of_isZero k f
-    (unionToBiprod I J) (biprodToIntersection I J) hw hSE
-    (isZero_cohomologyOverField_of_isZero k f
-      (isZero_closedSubschemeStructureSheaf_of_isEmpty (I ⊔ J)) 0)
-  rw [finrank_cohomologyOverField_biprod k f _ _ 0 hfinI hfinJ] at key
-  simpa only [finrank_cohomologyOverField_closedSubschemeStructureSheaf] using key
+      (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J) 0) :=
+    Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f J 0
+  obtain ⟨hw, hSE⟩ := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact I J
+  have key := Stacks.AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_of_shortExact_of_isZero k f
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.unionToBiprod I J) (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection I J) hw hSE
+    (Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero k f
+      (Stacks.AlgebraicGeometry.isZero_closedSubschemeStructureSheaf_of_isEmpty (I ⊔ J)) 0)
+  rw [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_biprod k f _ _ 0 hfinI hfinJ] at key
+  simpa only [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_closedSubschemeStructureSheaf] using key
 
 /-- **The degree of a disjoint union of a finite family of closed subschemes is the sum of their
 degrees.**  For a pairwise comaximal family `P : ι → X.IdealSheafData`, so that the closed
@@ -343,36 +343,36 @@ is cut out by `s.inf P` and
 `deg (⋃ i ∈ s, Z i) = ∑ i ∈ s, deg (Z i)`.
 
 Properness is required of the union only; each partial union inherits it along `≤`. -/
-theorem finrank_structureSheafCohomology_zero_finsetInf_eq_sum {ι : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_zero_finsetInf_eq_sum {ι : Type*}
     (P : ι → X.IdealSheafData) (s : Finset ι)
     (hdisj : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ⊔ P j = ⊤)
     (hp : IsProper ((s.inf P).subschemeι ≫ f)) :
-    Module.finrank k (structureSheafCohomology ((s.inf P).subschemeι ≫ f) 0) =
-      ∑ i ∈ s, Module.finrank k (structureSheafCohomology ((P i).subschemeι ≫ f) 0) := by
+    Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology ((s.inf P).subschemeι ≫ f) 0) =
+      ∑ i ∈ s, Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology ((P i).subschemeι ≫ f) 0) := by
   classical
   revert hdisj hp
   induction s using Finset.induction with
   | empty =>
       intro _ _
       rw [Finset.inf_empty, Finset.sum_empty]
-      exact finrank_structureSheafCohomology_eq_zero_of_isEmpty k f ⊤ 0
+      exact Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_eq_zero_of_isEmpty k f ⊤ 0
   | insert a t ha ih =>
       intro hdisj hp
       rw [Finset.inf_insert] at hp
       have := hp
       have hcom : P a ⊔ t.inf P = ⊤ := by
         rw [sup_comm]
-        refine Scheme.IdealSheafData.finsetInf_sup_eq_top P (P a) t fun i hi => ?_
+        refine Stacks.AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_eq_top P (P a) t fun i hi => ?_
         have hne : i ≠ a := fun e => ha (e ▸ hi)
         exact hdisj i (Finset.mem_insert_of_mem hi) a (Finset.mem_insert_self a t) hne
       rw [Finset.inf_insert, Finset.sum_insert ha,
-        finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top k f (P a) (t.inf P)
+        Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top k f (P a) (t.inf P)
           hcom hp]
       congr 1
       exact ih
         (fun i hi j hj hij => hdisj i (Finset.mem_insert_of_mem hi) j
           (Finset.mem_insert_of_mem hj) hij)
-        (isProper_subschemeι_comp_of_le k f (inf_le_right : P a ⊓ t.inf P ≤ t.inf P))
+        (Stacks.AlgebraicGeometry.isProper_subschemeι_comp_of_le k f (inf_le_right : P a ⊓ t.inf P ≤ t.inf P))
 
 end AlgebraicGeometry
 
@@ -407,8 +407,8 @@ theorem irreducibleComponentsThrough_eq_pair_of_hasAtWorstNodalSingularities
     isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_of_isNode
       k X hX_dimension x hnode
   refine irreducibleComponentsThrough_eq_pair hC hD hCD hxC hxD ?_
-  rw [encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x]
-  exact encard_minimalPrimes_stalk_eq_two X x hC hD hCD hxC hxD hbr
+  rw [AlgebraicGeometry.encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x]
+  exact AlgebraicGeometry.encard_minimalPrimes_stalk_eq_two X x hC hD hCD hxC hxD hbr
 
 /-- **Two distinct irreducible components inside a closed subscheme of a nodal curve do not meet
 the closure of the complement of that subscheme.**  A common point would lie on a third
@@ -430,7 +430,7 @@ theorem sup_sup_complementaryCurveIdeal_eq_top
     (hCI : C ⊆ (I.support : Set X)) (hDI : D ⊆ (I.support : Set X)) :
     Scheme.IdealSheafData.vanishingIdeal (Closeds.closure C) ⊔
         Scheme.IdealSheafData.vanishingIdeal (Closeds.closure D) ⊔
-          complementaryCurveIdeal I = ⊤ := by
+          AlgebraicGeometry.complementaryCurveIdeal I = ⊤ := by
   rw [← Scheme.IdealSheafData.support_eq_bot_iff]
   refine SetLike.coe_injective ?_
   simp only [Scheme.IdealSheafData.support_sup, Closeds.coe_inf, Closeds.coe_bot,
@@ -472,24 +472,24 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_finset
     (hΛ : ∀ Z ∈ Λ, Z ∈ irreducibleComponents X ∧ Z ⊆ (I.support : Set X))
     (hp : IsProper ((((Λ.inf fun Z =>
         Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z))) ⊔
-      complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))) :
-    Module.finrank k (structureSheafCohomology
+      AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))) :
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         ((((Λ.inf fun Z => Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z))) ⊔
-          complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) =
-      ∑ Z ∈ Λ, Module.finrank k (structureSheafCohomology
+          AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) =
+      ∑ Z ∈ Λ, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z) ⊔
-          complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
+          AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
   have hpair : ∀ Z ∈ Λ, ∀ W ∈ Λ, Z ≠ W →
       Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z) ⊔
         Scheme.IdealSheafData.vanishingIdeal (Closeds.closure W) ⊔
-          complementaryCurveIdeal I = ⊤ := fun Z hZ W hW hZW =>
+          AlgebraicGeometry.complementaryCurveIdeal I = ⊤ := fun Z hZ W hW hZW =>
     sup_sup_complementaryCurveIdeal_eq_top hX_dimension hX_nodal I (hΛ Z hZ).1 (hΛ W hW).1 hZW
       (hΛ Z hZ).2 (hΛ W hW).2
-  have hdistr := Scheme.IdealSheafData.finsetInf_sup_of_pairwise
+  have hdistr := AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_of_pairwise
     (fun Z : Set X => Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z))
-    (complementaryCurveIdeal I) Λ hpair
+    (AlgebraicGeometry.complementaryCurveIdeal I) Λ hpair
   rw [hdistr] at hp ⊢
-  refine finrank_structureSheafCohomology_zero_finsetInf_eq_sum k (X ↘ Spec (.of k)) _ Λ
+  refine AlgebraicGeometry.finrank_structureSheafCohomology_zero_finsetInf_eq_sum k (X ↘ Spec (.of k)) _ Λ
     (fun Z hZ W hW hZW => ?_) hp
   rw [← sup_sup_distrib_right]
   exact hpair Z hZ W hW hZW
@@ -520,20 +520,20 @@ Properness is required of `C ∩ X'` only, and only for finite dimensionality. -
 theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_eq_sum
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     (Λ : Finset (Set X))
     (hΛ : ∀ Z : Set X, Z ∈ Λ ↔ Z ∈ irreducibleComponents X ∧ Z ⊆ (I.support : Set X))
-    (hp : IsProper ((I ⊔ complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))) :
-    Module.finrank k (structureSheafCohomology
-        ((I ⊔ complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) =
-      ∑ Z ∈ Λ, Module.finrank k (structureSheafCohomology
+    (hp : IsProper ((I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))) :
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+        ((I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) =
+      ∑ Z ∈ Λ, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure Z) ⊔
-          complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
+          AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
   have hunion := eq_union_irreducibleComponents hX_equidimensional hX_dimension hX_nodal I
     hY_equidimensional hY_dimension
   rw [Scheme.IdealSheafData.vanishingIdeal_iSup] at hunion

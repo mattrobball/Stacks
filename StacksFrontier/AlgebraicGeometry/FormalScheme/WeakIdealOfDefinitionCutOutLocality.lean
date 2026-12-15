@@ -50,13 +50,15 @@ All in the namespace `AlgebraicGeometry.LocallyTopologicallyRingedSpace`:
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -91,9 +93,9 @@ theorem isWeakIdealOfDefinition_of_le_of_isCutOutOn
     have := ker_le_ker_comp (schemeToLTRS.map b) z W (mem_ker_iff.2 hs)
     rw [hb] at this
     exact mem_ker_iff.1 this
-  let P : (Spec (spfQuotientOn A J)).Opens := (Opens.map z.toHom.base).obj W
+  let P : (AlgebraicGeometry.Spec (spfQuotientOn A J)).Opens := (Opens.map z.toHom.base).obj W
   have hQ : IsCompact ((weakChartEmbedding A hA χ).toHom.base ⁻¹' (W : Set X)) :=
-    (PresheafedSpace.IsOpenImmersion.base_open
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.base_open
       (f := (weakChartEmbedding A hA χ).toHom)).isInducing.isCompact_preimage' hW.isCompact
       (by rwa [range_weakChartEmbedding])
   have : CompactSpace P.toScheme := isCompact_iff_compactSpace.1
@@ -119,7 +121,7 @@ theorem isWeakIdealOfDefinition_of_le_of_isCutOutOn
     obtain ⟨p, rfl⟩ := surjective_spfOfQuotientOn A J q
     have hp : z.toHom.base p = x := hq
     let p' : P.toScheme := ⟨p, show z.toHom.base p ∈ (W : Set X) from hp ▸ hxW⟩
-    refine ⟨p', injective_spfOfQuotientOn B L ((PresheafedSpace.IsOpenImmersion.base_open
+    refine ⟨p', injective_spfOfQuotientOn B L ((AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.base_open
       (f := (weakChartEmbedding B hB ψ).toHom)).injective ?_)⟩
     exact (congrArg (fun φ : schemeToLTRSObj P.toScheme ⟶ X => φ.toHom.base p') hb₀).trans hp
   have hKnil : ∀ b ∈ K, IsTopologicallyNilpotent b := by
@@ -128,7 +130,7 @@ theorem isWeakIdealOfDefinition_of_le_of_isCutOutOn
       (schemeToLTRS.map b₀ ≫ spfwQuotientPoint B hB L) g ((Category.assoc _ _ _).trans hb₀) b).1
       (mem_ker_iff.1 (ker_le_ker_comp (schemeToLTRS.map P.ι) z W (mem_ker_iff.2 ((hK b).1 hb))))
     rw [spfPointGammaHomOn_comp_spfwQuotientPoint] at h2
-    have h3 : b₀.appTop ((Scheme.ΓSpecIso (spfQuotientOn B L)).inv
+    have h3 : b₀.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn B L)).inv
         (Ideal.Quotient.mk L.val b)) = 0 := h2
     obtain ⟨n, hn⟩ := isNilpotent_of_surjective_of_appTop_eq_zero b₀ hsurj h3
     rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem] at hn
@@ -301,3 +303,4 @@ end LocallyTopologicallyRingedSpace
 end AlgebraicGeometry
 
 end
+end Stacks

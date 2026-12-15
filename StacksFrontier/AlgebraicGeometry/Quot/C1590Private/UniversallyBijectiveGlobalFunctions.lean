@@ -41,13 +41,15 @@ to every algebraic space; an invertible structure map is bijective on global fun
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -66,14 +68,14 @@ theorem bijective_fiber_appTop_of_isPullback (X : CurveFamily B hZ)
     {q : Z ⟶ U} (sq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
     (hX : CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X)
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U) :
-    Function.Bijective (((Scheme.ΓSpecIso
+    Function.Bijective (((AlgebraicGeometry.Scheme.ΓSpecIso
       (((BigFppfOver.toScheme B integerBase hZ).obj U).residueField u)).inv ≫
         (((BigFppfOver.toScheme B integerBase hZ).map q).fiberToSpecResidueField u).appTop) :) := by
   have hXU := hasBijectiveGlobalFunctionsOnFieldFibres_of_hom
     (curveFamilyOfIsPullbackHom X φ p (schemeSpaceMap q) sq) hX
   rw [hasBijectiveGlobalFunctionsOnFieldFibres_iff_eq_univ] at hXU
   exact ((mem_globalFunctionsFieldLocus_curveFamilyOfIsPullback_iff_bijective X sq u).1
-    (hXU ▸ Set.mem_univ u)).comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso _).inv)
+    (hXU ▸ Set.mem_univ u)).comp (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso _).inv)
 
 /-- **The structure map of a base change of a scheme chart is invertible.** If `X` has
 `κ = H⁰` on its fibres over fields and `q : Z ⟶ U` is a scheme chart of `X`, then for every
@@ -95,9 +97,9 @@ theorem isIso_structureSharp_schemeSpaceMap_pullback_snd (X : CurveFamily B hZ)
       (F.map q) (finitePresentation_toScheme_map_of_isPullback X sq)
       (bijective_fiber_appTop_of_isPullback X sq hX)
   have hc := hs.1.2 (F.map g) (F.map (pullback.snd q g)) (F.map (pullback.fst q g)) hZ'
-  have : QuasiCompact (F.map (pullback.snd q g)) :=
+  have : AlgebraicGeometry.QuasiCompact (F.map (pullback.snd q g)) :=
     MorphismProperty.of_isPullback hZ' inferInstance
-  have : QuasiSeparated (F.map (pullback.snd q g)) :=
+  have : AlgebraicGeometry.QuasiSeparated (F.map (pullback.snd q g)) :=
     MorphismProperty.of_isPullback hZ' inferInstance
   exact isIso_structureSharp_schemeSpaceMap B integerBase hZ _
     ((Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
@@ -139,16 +141,16 @@ theorem isIso_structureSharp_fiberProduct_schemeSpace (h0E6F : HasEtaleLocalSche
     rwa [← schemeSpaceMap_comp, ← (hT t).w, schemeSpaceMap_comp] at h
   choose jA hsq using fun t => exists_isPullback_of_isPullback_comp hR
     (schemeSpaceMap (pullback.fst m (φ t))) (hbig t)
-  have hπ : ∀ t, Etale (F.map (pullback.fst m (φ t))) := fun t =>
+  have hπ : ∀ t, AlgebraicGeometry.Etale (F.map (pullback.fst m (φ t))) := fun t =>
     MorphismProperty.of_isPullback ((hT t).map F).flip (hφ t)
   have hcov := isEtaleCovering_yoneda_map B integerBase hZ (fun t => pullback.fst m (φ t)) hπ
     (fun w => by
       obtain ⟨u, hu'⟩ := hu w
-      obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback w u hu'.symm
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w u hu'.symm
       refine ⟨w, ((hT w).map F).isoPullback.inv z, ?_⟩
-      rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz])
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hz])
   exact isIso_structureSharp_of_isPullback_etale B integerBase hZ _
-    (W := fun t => schemeSpace (pullback m (φ t))) (fun t => schemeSpaceMap (pullback.fst m (φ t)))
+    (W := fun t => schemeSpace (Limits.pullback m (φ t))) (fun t => schemeSpaceMap (pullback.fst m (φ t)))
     jA (fun t => schemeSpaceMap (pullback.snd (q t) (pullback.snd m (φ t)))) hcov hsq
     (fun t => isIso_structureSharp_schemeSpaceMap_pullback_snd X (sq t) hX _)
 
@@ -194,3 +196,4 @@ theorem hasUniversallyBijectiveGlobalFunctions_of (h0E6F : HasEtaleLocalSchemeCh
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

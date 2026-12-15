@@ -65,13 +65,13 @@ section Wedges
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- A wedge of length one is the vector itself, read in the exterior algebra. -/
-public lemma coe_ιMulti_one (x : M) :
+public lemma _root_.Stacks.Crystalline.coe_ιMulti_one (x : M) :
     (exteriorPower.ιMulti R 1 (fun _ ↦ x) : ExteriorAlgebra R M) = ExteriorAlgebra.ι R x := by
   rw [exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_apply]
   simp
 
 /-- Splitting off the first entry of a wedge multiplies by it, read in the exterior algebra. -/
-public lemma coe_ιMulti_succ (p : ℕ) (f : Fin (p + 1) → M) :
+public lemma _root_.Stacks.Crystalline.coe_ιMulti_succ (p : ℕ) (f : Fin (p + 1) → M) :
     (exteriorPower.ιMulti R (p + 1) f : ExteriorAlgebra R M) =
       ExteriorAlgebra.ι R (f 0) *
         (exteriorPower.ιMulti R p (fun i ↦ f i.succ) : ExteriorAlgebra R M) := by
@@ -90,7 +90,7 @@ section LeftWedge
 variable {B Omega : Type*} [CommRing B] [AddCommGroup Omega] [Module B Omega]
 
 /-- Left exterior multiplication by a one-form, as a bilinear map. -/
-public noncomputable def leftWedge (p : ℕ) :
+public noncomputable def _root_.Stacks.Crystalline.leftWedge (p : ℕ) :
     Omega →ₗ[B] (⋀[B]^p Omega) →ₗ[B] (⋀[B]^(p + 1) Omega) :=
   LinearMap.mk₂ B
     (fun x y ↦ ⟨ExteriorAlgebra.ι B x * (y : ExteriorAlgebra B Omega), by
@@ -106,17 +106,17 @@ public noncomputable def leftWedge (p : ℕ) :
 
 /-- Left exterior multiplication agrees with multiplication in the exterior algebra. -/
 @[simp, ega "III 1.1.7"]
-public theorem leftWedge_coe (p : ℕ) (x : Omega) (y : ⋀[B]^p Omega) :
-    (leftWedge p x y : ExteriorAlgebra B Omega) =
+public theorem _root_.Stacks.Crystalline.leftWedge_coe (p : ℕ) (x : Omega) (y : ⋀[B]^p Omega) :
+    (Stacks.Crystalline.leftWedge p x y : ExteriorAlgebra B Omega) =
       ExteriorAlgebra.ι B x * (y : ExteriorAlgebra B Omega) :=
   rfl
 
 /-- Left exterior multiplication by `a` turns the wedge `v₁ ∧ ⋯ ∧ v_p` into `a ∧ v₁ ∧ ⋯ ∧ v_p`. -/
-public theorem leftWedge_ιMulti (p : ℕ) (a : Omega) (v : Fin p → Omega) :
-    leftWedge p a (exteriorPower.ιMulti B p v) =
+public theorem _root_.Stacks.Crystalline.leftWedge_ιMulti (p : ℕ) (a : Omega) (v : Fin p → Omega) :
+    Stacks.Crystalline.leftWedge p a (exteriorPower.ιMulti B p v) =
       exteriorPower.ιMulti B (p + 1) (Fin.cons a v) := by
   apply Subtype.ext
-  rw [leftWedge_coe, exteriorPower.ιMulti_apply_coe, exteriorPower.ιMulti_apply_coe,
+  rw [Stacks.Crystalline.leftWedge_coe, exteriorPower.ιMulti_apply_coe, exteriorPower.ιMulti_apply_coe,
     ExteriorAlgebra.ιMulti_succ_apply, Fin.cons_zero]
   rfl
 
@@ -128,7 +128,7 @@ section Span
 
 /-- The wedges `D c₁ ∧ ⋯ ∧ D c_p` of values of a map `D : S → M` whose range spans `M` over `S`
 span the `p`-th exterior power `⋀[S]^p M` over `S`. -/
-public lemma span_range_ιMulti_eq_top {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M]
+public lemma _root_.Stacks.Crystalline.span_range_ιMulti_eq_top {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M]
     (D : S → M) (hD : Submodule.span S (Set.range D) = ⊤) (p : ℕ) :
     Submodule.span S (Set.range fun c : Fin p → S ↦
       exteriorPower.ιMulti S p fun i ↦ D (c i)) = ⊤ := by
@@ -146,7 +146,7 @@ open Pointwise in
 /-- The elements `c₀ · (D c₁ ∧ ⋯ ∧ D c_p)` span `⋀[S]^p M` already as a module over a base ring
 `R` of `S`, not merely over `S`: they are `S • {D c₁ ∧ ⋯ ∧ D c_p}`, and multiplying an
 `S`-spanning set by all of `S` produces an `R`-spanning set. -/
-public lemma span_range_smul_ιMulti_eq_top {R S M : Type*} [CommRing R] [CommRing S]
+public lemma _root_.Stacks.Crystalline.span_range_smul_ιMulti_eq_top {R S M : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup M] [Module S M] [Module R M] [IsScalarTower R S M]
     (D : S → M) (hD : Submodule.span S (Set.range D) = ⊤) (p : ℕ) :
     Submodule.span R (Set.range fun c : Fin (p + 1) → S ↦
@@ -161,7 +161,7 @@ public lemma span_range_smul_ιMulti_eq_top {R S M : Type*} [CommRing R] [CommRi
     · rintro _ ⟨c, rfl⟩
       exact Set.smul_mem_smul (Set.mem_univ _) ⟨fun i ↦ c i.succ, rfl⟩
   rw [← hset, Submodule.span_smul_of_span_eq_top Submodule.span_univ,
-    span_range_ιMulti_eq_top D hD, Submodule.restrictScalars_top]
+    Stacks.Crystalline.span_range_ιMulti_eq_top D hD, Submodule.restrictScalars_top]
 
 end Span
 
@@ -182,7 +182,7 @@ exterior powers themselves rather than between their `RestrictScalars` synonyms
 `Stacks.DeRham.DifferentialDescent.SrcA`.  Spelling the synonyms out is what keeps a goal
 mentioning the differential type-correct: `SrcA A B q` and `⋀[B]^q Ω[B⁄A]` are equal only after
 unfolding `RestrictScalars`. -/
-public noncomputable def sourceDifferential (S : SourceDeRham A B) (q : ℕ) :
+public noncomputable def _root_.Stacks.Crystalline.sourceDifferential (S : SourceDeRham A B) (q : ℕ) :
     (⋀[B]^q (Ω[B⁄A])) →+ (⋀[B]^(q + 1) (Ω[B⁄A])) where
   toFun y := RestrictScalars.addEquiv A B _ (S.d q ((RestrictScalars.addEquiv A B _).symm y))
   map_zero' := by simp
@@ -190,13 +190,13 @@ public noncomputable def sourceDifferential (S : SourceDeRham A B) (q : ℕ) :
 
 /-- The defining rule of the de Rham differential, on the generators
 `b₀ · (d b₁ ∧ ⋯ ∧ d b_q)`. -/
-public lemma sourceDifferential_srcGen (S : SourceDeRham A B) (q : ℕ) (f : Fin (q + 1) → B) :
-    sourceDifferential S q (srcGen q f) = srcGenRes q f := S.gen q f
+public lemma _root_.Stacks.Crystalline.sourceDifferential_srcGen (S : SourceDeRham A B) (q : ℕ) (f : Fin (q + 1) → B) :
+    Stacks.Crystalline.sourceDifferential S q (srcGen q f) = srcGenRes q f := S.gen q f
 
 /-- The de Rham differential of `B` over `A` is a complex. -/
-public lemma sourceDifferential_comp_self (S : SourceDeRham A B) (q : ℕ)
+public lemma _root_.Stacks.Crystalline.sourceDifferential_comp_self (S : SourceDeRham A B) (q : ℕ)
     (x : ⋀[B]^q (Ω[B⁄A])) :
-    sourceDifferential S (q + 1) (sourceDifferential S q x) = 0 := by
+    Stacks.Crystalline.sourceDifferential S (q + 1) (Stacks.Crystalline.sourceDifferential S q x) = 0 := by
   have h := LinearMap.congr_fun (S.complex q)
     ((RestrictScalars.addEquiv A B (⋀[B]^q (Ω[B⁄A]))).symm x)
   simp only [LinearMap.comp_apply, LinearMap.zero_apply] at h
@@ -212,7 +212,7 @@ variable {A B Omega : Type u} [CommRing A] [CommRing B] [Algebra A B]
 /-- A candidate family of descended differentials, read as an additive map between the exterior
 powers themselves rather than between their `RestrictScalars` synonyms
 `Stacks.DeRham.DifferentialDescent.TgtA`. -/
-public noncomputable def descendedDifferential
+public noncomputable def _root_.Stacks.Crystalline.descendedDifferential
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1)) (p : ℕ) :
     (⋀[B]^p Omega) →+ (⋀[B]^(p + 1) Omega) where
   toFun ω := RestrictScalars.addEquiv A B _ (dΩ p ((RestrictScalars.addEquiv A B _).symm ω))
@@ -221,18 +221,18 @@ public noncomputable def descendedDifferential
 
 /-- `descendedDifferential dΩ p` applies `dΩ p` to a form, read through the `RestrictScalars`
 synonyms on both sides. -/
-public lemma descendedDifferential_apply
+public lemma _root_.Stacks.Crystalline.descendedDifferential_apply
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1)) (p : ℕ) (ω : ⋀[B]^p Omega) :
-    descendedDifferential dΩ p ω = RestrictScalars.addEquiv A B _ (dΩ p ω) := rfl
+    Stacks.Crystalline.descendedDifferential dΩ p ω = RestrictScalars.addEquiv A B _ (dΩ p ω) := rfl
 
 /-- The squares of Tag 07HY, read on the exterior powers: a candidate family of descended
 differentials commutes with `⋀^p π` precisely when it agrees with the de Rham differential of
 `B` over `A` after applying `⋀^p π`. -/
-public lemma descendedDifferential_commutes (S : SourceDeRham A B) (π : Ω[B⁄A] →ₗ[B] Omega)
+public lemma _root_.Stacks.Crystalline.descendedDifferential_commutes (S : SourceDeRham A B) (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1)) (hcomm : S.Commutes π dΩ)
     (p : ℕ) (x : ⋀[B]^p (Ω[B⁄A])) :
-    descendedDifferential dΩ p (exteriorPower.map p π x) =
-      exteriorPower.map (p + 1) π (sourceDifferential S p x) :=
+    Stacks.Crystalline.descendedDifferential dΩ p (exteriorPower.map p π x) =
+      exteriorPower.map (p + 1) π (Stacks.Crystalline.sourceDifferential S p x) :=
   hcomm p x
 
 end Target
@@ -248,7 +248,7 @@ open scoped TensorProduct
 /-- An additive connection on a `B`-module `M` relative to a map from the Kähler
 differentials of `B` over `A` to a `B`-module `Ω`. -/
 @[stacks 07I0 "connection"]
-public structure Connection
+public structure _root_.Stacks.Crystalline.Connection
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     {Omega : Type*} [AddCommGroup Omega] [Module B Omega]
     (pi : Ω[B⁄A] →ₗ[B] Omega)
@@ -268,29 +268,29 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   {M : Type*} [AddCommGroup M] [Module B M]
 
 /-- A connection coerces to its underlying function. -/
-public instance : CoeFun (Connection A B pi M) (fun _ ↦ M → M ⊗[B] Omega) where
+public instance _root_.Stacks.Crystalline.Connection.instCoeFunForallTensorProduct : CoeFun (Stacks.Crystalline.Connection A B pi M) (fun _ ↦ M → M ⊗[B] Omega) where
   coe nabla := nabla.toAddMonoidHom
 
 /-- Connections preserve zero. -/
 @[simp]
-public theorem map_zero (nabla : Connection A B pi M) : nabla 0 = 0 :=
+public theorem _root_.Stacks.Crystalline.Connection.map_zero (nabla : Stacks.Crystalline.Connection A B pi M) : nabla 0 = 0 :=
   nabla.toAddMonoidHom.map_zero
 
 /-- Connections preserve addition. -/
 @[simp]
-public theorem map_add (nabla : Connection A B pi M) (m n : M) :
+public theorem _root_.Stacks.Crystalline.Connection.map_add (nabla : Stacks.Crystalline.Connection A B pi M) (m n : M) :
     nabla (m + n) = nabla m + nabla n :=
   nabla.toAddMonoidHom.map_add m n
 
 /-- The Leibniz rule for a connection. -/
-public theorem leibniz (nabla : Connection A B pi M) (b : B) (m : M) :
+public theorem _root_.Stacks.Crystalline.Connection.leibniz (nabla : Stacks.Crystalline.Connection A B pi M) (b : B) (m : M) :
     nabla (b • m) =
       b • nabla m + m ⊗ₜ[B] pi (KaehlerDifferential.D A B b) :=
   nabla.leibniz' b m
 
 /-- Two connections are equal if they agree on every element. -/
 @[ext]
-public theorem ext {nabla nabla' : Connection A B pi M}
+public theorem _root_.Stacks.Crystalline.Connection.ext {nabla nabla' : Stacks.Crystalline.Connection A B pi M}
     (h : ∀ m, nabla m = nabla' m) : nabla = nabla' := by
   cases nabla; cases nabla'; congr 1; exact AddMonoidHom.ext h
 
@@ -315,7 +315,7 @@ variable {A B Omega : Type u} {M : Type v}
 
 /-- The values of the descended differential `d = π ∘ D` span the target `Omega` over `B`, since
 the universal derivation spans `Ω[B⁄A]` and `π` is surjective. -/
-public theorem targetD_span (π : Ω[B⁄A] →ₗ[B] Omega)
+public theorem _root_.Stacks.Crystalline.targetD_span (π : Ω[B⁄A] →ₗ[B] Omega)
     (hπ : Function.Surjective π) :
     Submodule.span B (Set.range (SourceDeRham.targetD π)) = ⊤ := by
   have heq : Set.range (SourceDeRham.targetD π) =
@@ -324,21 +324,21 @@ public theorem targetD_span (π : Ω[B⁄A] →ₗ[B] Omega)
     Submodule.map_top, LinearMap.range_eq_top.mpr hπ]
 
 open Pointwise in
-private theorem targetFormGenerators_span
+private theorem _root_.Stacks.Crystalline.targetFormGenerators_span
     (π : Ω[B⁄A] →ₗ[B] Omega) (hπ : Function.Surjective π) (p : ℕ)
     [Module A Omega] [IsScalarTower A B Omega] :
     Submodule.span A
       (Set.range fun b : Fin (p + 1) → B =>
         b 0 • exteriorPower.ιMulti B p fun i => SourceDeRham.targetD π (b i.succ)) = ⊤ :=
-  span_range_smul_ιMulti_eq_top (R := A) (SourceDeRham.targetD π) (targetD_span π hπ) p
+  Stacks.Crystalline.span_range_smul_ιMulti_eq_top (R := A) (SourceDeRham.targetD π) (Stacks.Crystalline.targetD_span π hπ) p
 
-private theorem descendedDifferential_leibniz
+private theorem _root_.Stacks.Crystalline.descendedDifferential_leibniz
     (π : Ω[B⁄A] →ₗ[B] Omega) (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ) (p : ℕ)
     [Module A Omega] [IsScalarTower A B Omega] (b : B)
     (ω : ⋀[B]^p Omega) :
-    descendedDifferential dΩ p (b • ω) =
-      b • descendedDifferential dΩ p ω + leftWedge p (SourceDeRham.targetD π b) ω := by
+    Stacks.Crystalline.descendedDifferential dΩ p (b • ω) =
+      b • Stacks.Crystalline.descendedDifferential dΩ p ω + Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) ω := by
   let e := RestrictScalars.addEquiv A B (⋀[B]^(p + 1) Omega)
   let ei := RestrictScalars.addEquiv A B (⋀[B]^p Omega)
   let _ : Module B (RestrictScalars A B (⋀[B]^p Omega)) :=
@@ -346,12 +346,12 @@ private theorem descendedDifferential_leibniz
   let _ : Module B (RestrictScalars A B (⋀[B]^(p + 1) Omega)) :=
     RestrictScalars.moduleOrig A B (⋀[B]^(p + 1) Omega)
   change e (dΩ p (ei.symm (b • ω))) = b • e (dΩ p (ei.symm ω)) +
-    leftWedge p (SourceDeRham.targetD π b) ω
+    Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) ω
   classical
   have hmem : ω ∈ Submodule.span A
       (Set.range fun c : Fin (p + 1) → B =>
         c 0 • exteriorPower.ιMulti B p fun i => SourceDeRham.targetD π (c i.succ)) := by
-    rw [targetFormGenerators_span π hπ p]
+    rw [Stacks.Crystalline.targetFormGenerators_span π hπ p]
     exact Submodule.mem_top
   induction hmem using Submodule.span_induction with
   | mem v hv =>
@@ -365,7 +365,7 @@ private theorem descendedDifferential_leibniz
         exact hmul
       change e (dΩ p (ei.symm (b • SourceDeRham.tgtGen π p c))) =
         b • e (dΩ p (ei.symm (SourceDeRham.tgtGen π p c))) +
-          leftWedge p (SourceDeRham.targetD π b) (SourceDeRham.tgtGen π p c)
+          Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) (SourceDeRham.tgtGen π p c)
       rw [hmul', show ei.symm (SourceDeRham.tgtGen π p c') =
         SourceDeRham.tgtGen π p c' from rfl,
         show ei.symm (SourceDeRham.tgtGen π p c) =
@@ -373,11 +373,11 @@ private theorem descendedDifferential_leibniz
       rw [hrule p c', hrule p c]
       change SourceDeRham.tgtGenRes π p c' =
         b • SourceDeRham.tgtGenRes π p c +
-          leftWedge p (SourceDeRham.targetD π b) (SourceDeRham.tgtGen π p c)
+          Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) (SourceDeRham.tgtGen π p c)
       apply Subtype.ext
       simp only [SourceDeRham.tgtGenRes, SourceDeRham.tgtGen]
-      rw [Submodule.coe_add, Submodule.coe_smul, leftWedge_coe]
-      rw [coe_ιMulti_succ, coe_ιMulti_succ]
+      rw [Submodule.coe_add, Submodule.coe_smul, Stacks.Crystalline.leftWedge_coe]
+      rw [Stacks.Crystalline.coe_ιMulti_succ, Stacks.Crystalline.coe_ιMulti_succ]
       simp only [c', Fin.cons_zero, Fin.cons_succ]
       simp only [SourceDeRham.targetD]
       have hd : π (KaehlerDifferential.D A B (b * c 0)) =
@@ -406,8 +406,8 @@ private theorem descendedDifferential_leibniz
           RestrictScalars.addEquiv_symm_map_algebraMap_smul]
       rw [hin, map_smul, RestrictScalars.addEquiv_map_smul, ih]
       rw [hvsmul, smul_add, smul_smul]
-      have hleft : leftWedge p (SourceDeRham.targetD π b) (a • v) =
-          algebraMap A B a • leftWedge p (SourceDeRham.targetD π b) v := by
+      have hleft : Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) (a • v) =
+          algebraMap A B a • Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) v := by
         rw [show a • v = algebraMap A B a • v from
           (IsScalarTower.algebraMap_smul B a v).symm, map_smul]
       rw [hleft, map_smul, RestrictScalars.addEquiv_map_smul, smul_smul,
@@ -415,15 +415,15 @@ private theorem descendedDifferential_leibniz
 
 /-- The biadditive map `(m, ω) ↦ (∇ m) ∧ ω + m ⊗ dΩ ω` whose lift is the extension of a
 connection to degree `p`. -/
-public noncomputable def connectionFormPair
+public noncomputable def _root_.Stacks.Crystalline.connectionFormPair
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
-    (nabla : Connection A B π M) (p : ℕ) :
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ) :
     M →+ (⋀[B]^p Omega →+ (M ⊗[B] (⋀[B]^(p + 1) Omega))) where
   toFun m := {
     toFun := fun ω =>
-      TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla m) +
-        m ⊗ₜ[B] descendedDifferential dΩ p ω
+      TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla m) +
+        m ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω
     map_zero' := by simp
     map_add' := by
       intro ω η
@@ -434,26 +434,26 @@ public noncomputable def connectionFormPair
   map_add' := by
     intro m n
     ext ω
-    change TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla (m + n)) +
-        (m + n) ⊗ₜ[B] descendedDifferential dΩ p ω =
-      (TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla m) +
-          m ⊗ₜ[B] descendedDifferential dΩ p ω) +
-        (TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla n) +
-          n ⊗ₜ[B] descendedDifferential dΩ p ω)
+    change TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla (m + n)) +
+        (m + n) ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω =
+      (TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla m) +
+          m ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω) +
+        (TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla n) +
+          n ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω)
     rw [nabla.map_add, TensorProduct.add_tmul]
     simp only [map_add]
     abel
 
 /-- `connectionFormPair` is balanced over `B`: moving a scalar across the tensor sign is absorbed
 by the Leibniz rules for the connection and for the descended differential. -/
-public theorem connectionFormPair_balance
+public theorem _root_.Stacks.Crystalline.connectionFormPair_balance
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ)
-    (nabla : Connection A B π M) (p : ℕ)
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ)
     (m : M) (ω : ⋀[B]^p Omega) (b : B) :
-    connectionFormPair π dΩ nabla p (b • m) ω =
-      connectionFormPair π dΩ nabla p m (b • ω) := by
+    Stacks.Crystalline.connectionFormPair π dΩ nabla p (b • m) ω =
+      Stacks.Crystalline.connectionFormPair π dΩ nabla p m (b • ω) := by
   let _ : Module A Omega := Module.compHom Omega (algebraMap A B)
   let _ : IsScalarTower A B Omega := ⟨fun a c x => by
     rw [Algebra.smul_def, mul_smul]
@@ -462,45 +462,45 @@ public theorem connectionFormPair_balance
     RestrictScalars.moduleOrig A B (⋀[B]^p Omega)
   let _ : Module B (RestrictScalars A B (⋀[B]^(p + 1) Omega)) :=
     RestrictScalars.moduleOrig A B (⋀[B]^(p + 1) Omega)
-  change TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla (b • m)) +
-        (b • m) ⊗ₜ[B] descendedDifferential dΩ p ω =
-      TensorProduct.map LinearMap.id ((leftWedge p).flip (b • ω)) (nabla m) +
-        m ⊗ₜ[B] descendedDifferential dΩ p (b • ω)
+  change TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla (b • m)) +
+        (b • m) ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω =
+      TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip (b • ω)) (nabla m) +
+        m ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p (b • ω)
   rw [nabla.leibniz]
-  have hd := descendedDifferential_leibniz π dΩ hπ hrule p b ω
+  have hd := Stacks.Crystalline.descendedDifferential_leibniz π dΩ hπ hrule p b ω
   simp only [map_add, map_smul, TensorProduct.map_tmul, LinearMap.id_apply]
-  rw [show TensorProduct.map LinearMap.id (b • (leftWedge p).flip ω) =
-    b • TensorProduct.map LinearMap.id ((leftWedge p).flip ω) from
-      TensorProduct.map_smul_right b LinearMap.id ((leftWedge p).flip ω),
+  rw [show TensorProduct.map LinearMap.id (b • (Stacks.Crystalline.leftWedge p).flip ω) =
+    b • TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) from
+      TensorProduct.map_smul_right b LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω),
     LinearMap.smul_apply]
   rw [hd]
   simp only [TensorProduct.tmul_add, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
-  rw [show ((leftWedge p).flip ω) (π (KaehlerDifferential.D A B b)) =
-    leftWedge p (SourceDeRham.targetD π b) ω from rfl]
+  rw [show ((Stacks.Crystalline.leftWedge p).flip ω) (π (KaehlerDifferential.D A B b)) =
+    Stacks.Crystalline.leftWedge p (SourceDeRham.targetD π b) ω from rfl]
   abel
 
 /-- `connectionFormPair` is homogeneous for scalars coming from the base ring `A`. -/
-public theorem connectionFormPair_algebraMap_smul
+public theorem _root_.Stacks.Crystalline.connectionFormPair_algebraMap_smul
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
-    (nabla : Connection A B π M) (p : ℕ)
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ)
     (m : M) (ω : ⋀[B]^p Omega) (a : A) :
-    connectionFormPair π dΩ nabla p m (algebraMap A B a • ω) =
-      algebraMap A B a • connectionFormPair π dΩ nabla p m ω := by
+    Stacks.Crystalline.connectionFormPair π dΩ nabla p m (algebraMap A B a • ω) =
+      algebraMap A B a • Stacks.Crystalline.connectionFormPair π dΩ nabla p m ω := by
   let _ : Module B (RestrictScalars A B (⋀[B]^p Omega)) :=
     RestrictScalars.moduleOrig A B (⋀[B]^p Omega)
   let _ : Module B (RestrictScalars A B (⋀[B]^(p + 1) Omega)) :=
     RestrictScalars.moduleOrig A B (⋀[B]^(p + 1) Omega)
-  change TensorProduct.map LinearMap.id ((leftWedge p).flip (algebraMap A B a • ω))
-        (nabla m) + m ⊗ₜ[B] descendedDifferential dΩ p (algebraMap A B a • ω) =
+  change TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip (algebraMap A B a • ω))
+        (nabla m) + m ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p (algebraMap A B a • ω) =
       algebraMap A B a •
-        (TensorProduct.map LinearMap.id ((leftWedge p).flip ω) (nabla m) +
-          m ⊗ₜ[B] descendedDifferential dΩ p ω)
-  rw [show (leftWedge p).flip (algebraMap A B a • ω) =
-      algebraMap A B a • (leftWedge p).flip ω from map_smul _ _ _,
+        (TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip ω) (nabla m) +
+          m ⊗ₜ[B] Stacks.Crystalline.descendedDifferential dΩ p ω)
+  rw [show (Stacks.Crystalline.leftWedge p).flip (algebraMap A B a • ω) =
+      algebraMap A B a • (Stacks.Crystalline.leftWedge p).flip ω from map_smul _ _ _,
     TensorProduct.map_smul_right, LinearMap.smul_apply]
-  have hd : descendedDifferential dΩ p (algebraMap A B a • ω) =
-      algebraMap A B a • descendedDifferential dΩ p ω := by
+  have hd : Stacks.Crystalline.descendedDifferential dΩ p (algebraMap A B a • ω) =
+      algebraMap A B a • Stacks.Crystalline.descendedDifferential dΩ p ω := by
     change RestrictScalars.addEquiv A B _ (dΩ p ((RestrictScalars.addEquiv A B
         (⋀[B]^p Omega)).symm (algebraMap A B a • ω))) =
       algebraMap A B a • RestrictScalars.addEquiv A B _
@@ -510,66 +510,66 @@ public theorem connectionFormPair_algebraMap_smul
   rw [hd, TensorProduct.tmul_smul, ← smul_add]
 
 /-- The extension of a connection to degree `p`, as an additive map. -/
-public noncomputable def connectionFormAddMap
+public noncomputable def _root_.Stacks.Crystalline.connectionFormAddMap
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ)
-    (nabla : Connection A B π M) (p : ℕ) :
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ) :
     M ⊗[B] (⋀[B]^p Omega) →+ M ⊗[B] (⋀[B]^(p + 1) Omega) :=
-  TensorProduct.liftAddHom (connectionFormPair π dΩ nabla p)
+  TensorProduct.liftAddHom (Stacks.Crystalline.connectionFormPair π dΩ nabla p)
     (by
       intro b m ω
-      exact connectionFormPair_balance π dΩ hπ hrule nabla p m ω b)
+      exact Stacks.Crystalline.connectionFormPair_balance π dΩ hπ hrule nabla p m ω b)
 
-private theorem connectionFormAddMap_tmul
+private theorem _root_.Stacks.Crystalline.connectionFormAddMap_tmul
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ)
-    (nabla : Connection A B π M) (p : ℕ)
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ)
     (m : M) (ω : ⋀[B]^p Omega) :
-    connectionFormAddMap π dΩ hπ hrule nabla p (m ⊗ₜ[B] ω) =
-      connectionFormPair π dΩ nabla p m ω := rfl
+    Stacks.Crystalline.connectionFormAddMap π dΩ hπ hrule nabla p (m ⊗ₜ[B] ω) =
+      Stacks.Crystalline.connectionFormPair π dΩ nabla p m ω := rfl
 
-private theorem connectionFormAddMap_algebraMap_smul
+private theorem _root_.Stacks.Crystalline.connectionFormAddMap_algebraMap_smul
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ)
-    (nabla : Connection A B π M) (p : ℕ)
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ)
     (a : A) (x : M ⊗[B] (⋀[B]^p Omega)) :
-    connectionFormAddMap π dΩ hπ hrule nabla p (algebraMap A B a • x) =
-      algebraMap A B a • connectionFormAddMap π dΩ hπ hrule nabla p x := by
+    Stacks.Crystalline.connectionFormAddMap π dΩ hπ hrule nabla p (algebraMap A B a • x) =
+      algebraMap A B a • Stacks.Crystalline.connectionFormAddMap π dΩ hπ hrule nabla p x := by
   induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       simp only [smul_add, map_add, hx, hy]
   | tmul m ω =>
       rw [TensorProduct.smul_tmul' (R := B) (R' := B) (algebraMap A B a) m ω]
       rw [TensorProduct.smul_tmul (R := B) (R' := B),
-        connectionFormAddMap_tmul, connectionFormAddMap_tmul,
-        connectionFormPair_algebraMap_smul]
+        Stacks.Crystalline.connectionFormAddMap_tmul, Stacks.Crystalline.connectionFormAddMap_tmul,
+        Stacks.Crystalline.connectionFormPair_algebraMap_smul]
 
 /-- The extension of a connection to degree `p`, as an `A`-linear map between the
 `RestrictScalars` synonyms. -/
-public noncomputable def connectionFormLinearMap
+public noncomputable def _root_.Stacks.Crystalline.connectionFormLinearMap
     (π : Ω[B⁄A] →ₗ[B] Omega)
     (dΩ : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1))
     (hπ : Function.Surjective π) (hrule : SourceDeRham.SatisfiesRule π dΩ)
-    (nabla : Connection A B π M) (p : ℕ) :
+    (nabla : Stacks.Crystalline.Connection A B π M) (p : ℕ) :
     RestrictScalars A B (M ⊗[B] (⋀[B]^p Omega)) →ₗ[A]
       RestrictScalars A B (M ⊗[B] (⋀[B]^(p + 1) Omega)) where
   toFun x := (RestrictScalars.addEquiv A B _).symm
-    (connectionFormAddMap π dΩ hπ hrule nabla p (RestrictScalars.addEquiv A B _ x))
-  map_add' x y := by simp [connectionFormAddMap]
+    (Stacks.Crystalline.connectionFormAddMap π dΩ hπ hrule nabla p (RestrictScalars.addEquiv A B _ x))
+  map_add' x y := by simp [Stacks.Crystalline.connectionFormAddMap]
   map_smul' a x := by
     apply (RestrictScalars.addEquiv A B _).injective
     simp only [RestrictScalars.addEquiv_map_smul]
-    exact connectionFormAddMap_algebraMap_smul π dΩ hπ hrule nabla p a
+    exact Stacks.Crystalline.connectionFormAddMap_algebraMap_smul π dΩ hπ hrule nabla p a
       (RestrictScalars.addEquiv A B _ x)
 
 /-- An extension of a connection to differential forms. The field `toLinearMap p` is the map
 from degree `p` to degree `p + 1`; `map_tmul` records its defining formula. -/
-public structure ExtendedConnection
+public structure _root_.Stacks.Crystalline.ExtendedConnection
     (S : SourceDeRham A B) (π : Ω[B⁄A] →ₗ[B] Omega)
-    (nabla : Connection A B π M) where
+    (nabla : Stacks.Crystalline.Connection A B π M) where
   /-- The de Rham differential descended to the exterior powers of `Omega`. -/
   deRhamDifferential : ∀ p, TgtA A B Omega p →ₗ[A] TgtA A B Omega (p + 1)
   /-- The descended differential makes the defining squares commute. -/
@@ -580,7 +580,7 @@ public structure ExtendedConnection
   /-- The extended connection on a pure tensor. -/
   map_tmul : ∀ (p : ℕ) (m : M) (omega : ⋀[B]^p Omega),
     RestrictScalars.addEquiv A B _ (toLinearMap p (m ⊗ₜ[B] omega)) =
-      TensorProduct.map LinearMap.id ((leftWedge p).flip omega) (nabla m) +
+      TensorProduct.map LinearMap.id ((Stacks.Crystalline.leftWedge p).flip omega) (nabla m) +
         m ⊗ₜ[B]
           RestrictScalars.addEquiv A B _ (deRhamDifferential p omega)
 
@@ -602,21 +602,21 @@ SourceDeRham.eq_sourceDeRham proves that term is the only one of SourceDeRham A 
 S names the de Rham complex of 0FKF; its complex property d ∘ d = 0 follows from the defining \
 rule on generators by comp_eq_zero_of_gen. The binders π, hπ, hgen are the quotient of the \
 differentials that the tag itself fixes, by reference to 07HY"]
-public noncomputable def extendedConnection
+public noncomputable def _root_.Stacks.Crystalline.extendedConnection
     (S : SourceDeRham A B) (π : Ω[B⁄A] →ₗ[B] Omega)
     (hπ : Function.Surjective π) (hgen : S.GenerationHypothesis π)
-    (nabla : Connection A B π M) : ExtendedConnection S π nabla := by
-  let dΩ := Classical.choose (exists_unique_quotient_deRhamDifferential S π hπ hgen)
-  have hdΩ := Classical.choose_spec (exists_unique_quotient_deRhamDifferential S π hπ hgen)
+    (nabla : Stacks.Crystalline.Connection A B π M) : Stacks.Crystalline.ExtendedConnection S π nabla := by
+  let dΩ := Classical.choose (Stacks.exists_unique_quotient_deRhamDifferential S π hπ hgen)
+  have hdΩ := Classical.choose_spec (Stacks.exists_unique_quotient_deRhamDifferential S π hπ hgen)
   rcases hdΩ with ⟨hcomm, hrule, _⟩
   exact {
     deRhamDifferential := dΩ
     commutes := hcomm
-    toLinearMap := fun p => connectionFormLinearMap π dΩ hπ hrule nabla p
+    toLinearMap := fun p => Stacks.Crystalline.connectionFormLinearMap π dΩ hπ hrule nabla p
     map_tmul := by
       intro p m omega
-      change connectionFormAddMap π dΩ hπ hrule nabla p (m ⊗ₜ[B] omega) = _
-      rw [connectionFormAddMap_tmul]
+      change Stacks.Crystalline.connectionFormAddMap π dΩ hπ hrule nabla p (m ⊗ₜ[B] omega) = _
+      rw [Stacks.Crystalline.connectionFormAddMap_tmul]
       rfl
   }
 
@@ -649,11 +649,11 @@ by `Stacks.DeRham.DifferentialDescent.SourceDeRham.eq_sourceDeRham`. -/
 connection with its own degree-one extension. As for extended_connection, the de Rham \
 differentials are constructed in Stacks.DeRham.DifferentialDescent.sourceDeRham and \
 SourceDeRham.eq_sourceDeRham proves the binder S admits that term alone"]
-public noncomputable def IsIntegrable
+public noncomputable def _root_.Stacks.Crystalline.Connection.IsIntegrable
     (S : SourceDeRham A B) (pi : Ω[B⁄A] →ₗ[B] Omega)
     (hpi : Function.Surjective pi) (hgen : S.GenerationHypothesis pi)
-    (nabla : Connection A B pi M) : Prop :=
-  let extended := extendedConnection S pi hpi hgen nabla
+    (nabla : Stacks.Crystalline.Connection A B pi M) : Prop :=
+  let extended := Stacks.Crystalline.extendedConnection S pi hpi hgen nabla
   ∀ m : M,
     extended.toLinearMap 1
       (TensorProduct.map LinearMap.id
@@ -661,39 +661,39 @@ public noncomputable def IsIntegrable
 
 /-- Integrability is equivalent to the vanishing of the displayed composite from the
 connection to its canonical degree-one extension. -/
-public theorem isIntegrable_iff_comp_eq_zero
+public theorem _root_.Stacks.Crystalline.Connection.isIntegrable_iff_comp_eq_zero
     (S : SourceDeRham A B) (pi : Ω[B⁄A] →ₗ[B] Omega)
     (hpi : Function.Surjective pi) (hgen : S.GenerationHypothesis pi)
-    (nabla : Connection A B pi M) :
-    IsIntegrable S pi hpi hgen nabla ↔
+    (nabla : Stacks.Crystalline.Connection A B pi M) :
+    Stacks.Crystalline.Connection.IsIntegrable S pi hpi hgen nabla ↔
       ∀ m : M,
-        (extendedConnection S pi hpi hgen nabla).toLinearMap 1
+        (Stacks.Crystalline.extendedConnection S pi hpi hgen nabla).toLinearMap 1
           (TensorProduct.map LinearMap.id
             (exteriorPower.oneEquiv B Omega).symm.toLinearMap (nabla m)) = 0 :=
   Iff.rfl
 
 /-- The curvature composite of an integrable connection vanishes on every section. -/
-public theorem IsIntegrable.comp_eq_zero
+public theorem _root_.Stacks.Crystalline.Connection.IsIntegrable.comp_eq_zero
     {S : SourceDeRham A B} {pi : Ω[B⁄A] →ₗ[B] Omega}
     {hpi : Function.Surjective pi} {hgen : S.GenerationHypothesis pi}
-    {nabla : Connection A B pi M}
-    (h : IsIntegrable S pi hpi hgen nabla) (m : M) :
-    (extendedConnection S pi hpi hgen nabla).toLinearMap 1
+    {nabla : Stacks.Crystalline.Connection A B pi M}
+    (h : Stacks.Crystalline.Connection.IsIntegrable S pi hpi hgen nabla) (m : M) :
+    (Stacks.Crystalline.extendedConnection S pi hpi hgen nabla).toLinearMap 1
       (TensorProduct.map LinearMap.id
         (exteriorPower.oneEquiv B Omega).symm.toLinearMap (nabla m)) = 0 :=
-  (isIntegrable_iff_comp_eq_zero S pi hpi hgen nabla).mp h m
+  (Stacks.Crystalline.Connection.isIntegrable_iff_comp_eq_zero S pi hpi hgen nabla).mp h m
 
 /-- A connection whose canonical curvature composite vanishes is integrable. -/
-public theorem isIntegrable_of_comp_eq_zero
+public theorem _root_.Stacks.Crystalline.Connection.isIntegrable_of_comp_eq_zero
     {S : SourceDeRham A B} {pi : Ω[B⁄A] →ₗ[B] Omega}
     {hpi : Function.Surjective pi} {hgen : S.GenerationHypothesis pi}
-    {nabla : Connection A B pi M}
+    {nabla : Stacks.Crystalline.Connection A B pi M}
     (h : ∀ m : M,
-      (extendedConnection S pi hpi hgen nabla).toLinearMap 1
+      (Stacks.Crystalline.extendedConnection S pi hpi hgen nabla).toLinearMap 1
         (TensorProduct.map LinearMap.id
           (exteriorPower.oneEquiv B Omega).symm.toLinearMap (nabla m)) = 0) :
-    IsIntegrable S pi hpi hgen nabla :=
-  (isIntegrable_iff_comp_eq_zero S pi hpi hgen nabla).mpr h
+    Stacks.Crystalline.Connection.IsIntegrable S pi hpi hgen nabla :=
+  (Stacks.Crystalline.Connection.isIntegrable_iff_comp_eq_zero S pi hpi hgen nabla).mpr h
 
 end Connection
 

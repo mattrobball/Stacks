@@ -38,8 +38,8 @@ isomorphism carrying them to the duality isomorphisms `α ↦ t ∘ H⁰(X, α)`
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -80,26 +80,26 @@ theorem existsUnique_iso_relativeDualizingComplex_of_homEquiv
       (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj)
     (ω : DerivedCategory X.Modules) (hω : P ω)
     (φ : ∀ K, P K → ((K ⟶ ω) ≃ ((DerivedCategory.homologyFunctor (ModuleCat k) 0).obj
-      ((derivedGlobalSectionsOver f).obj K) ⟶ ModuleCat.of k k)))
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K) ⟶ ModuleCat.of k k)))
     (hφ : ∀ {K L : DerivedCategory X.Modules} (hK : P K) (hL : P L) (g : K ⟶ L) (α : L ⟶ ω),
       φ K hK (g ≫ α) =
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map g) ≫ φ L hL α) :
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ φ L hL α) :
     ∃! e : ω ≅ (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj,
       ∀ (K : DerivedCategory X.Modules) (hK : P K) (α : K ⟶ ω),
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K hK α := by
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K hK α := by
   set W := (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
     (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj
   let ψ : ∀ K : DerivedCategory X.Modules, (K ⟶ W) → _ := fun K g =>
     (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-      ((derivedGlobalSectionsOver f).map g) ≫ traceOverField f
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ traceOverField f
   have hψ : ∀ K, P K → Function.Bijective (ψ K) := fun K hK =>
     bijective_homologyFunctor_map_comp_traceOverField f ⟨K, hP K hK⟩
   have nat : ∀ {K L : DerivedCategory X.Modules} (g : K ⟶ L) (β : L ⟶ W),
       ψ K (g ≫ β) = (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-        ((derivedGlobalSectionsOver f).map g) ≫ ψ L β := by
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ ψ L β := by
     intro K L g β
     simp only [ψ, Functor.map_comp, Category.assoc]
   let hom : ω ⟶ W := (Equiv.ofBijective _ (hψ ω hω)).symm (φ ω hω (𝟙 ω))
@@ -128,17 +128,17 @@ theorem existsUnique_iso_relativeDualizingComplex_of_quasiCoherent
     (ω : quasiCoherentDerivedCategory X)
     (φ : ∀ K : quasiCoherentDerivedCategory X, (K.obj ⟶ ω.obj) ≃
       ((DerivedCategory.homologyFunctor (ModuleCat k) 0).obj
-        ((derivedGlobalSectionsOver f).obj K.obj) ⟶ ModuleCat.of k k))
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) ⟶ ModuleCat.of k k))
     (hφ : ∀ {K L : quasiCoherentDerivedCategory X} (g : K.obj ⟶ L.obj) (α : L.obj ⟶ ω.obj),
       φ K (g ≫ α) =
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map g) ≫ φ L α) :
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ φ L α) :
     ∃! e : ω.obj ≅ (relativeDualizingComplex f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj,
       ∀ (K : quasiCoherentDerivedCategory X) (α : K.obj ⟶ ω.obj),
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K α :=
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K α :=
   (existsUnique_iso_relativeDualizingComplex_of_homEquiv f
     (DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf))
@@ -159,14 +159,14 @@ theorem existsUnique_iso_relativeDualizingComplex_of_boundedCoherent
     (φ : ∀ K : DerivedCategory X.Modules,
       DerivedCategoryB.derivedCategoryBBounded (A := X.Modules) (isCoherentSheaf X) K →
       ((K ⟶ ω) ≃ ((DerivedCategory.homologyFunctor (ModuleCat k) 0).obj
-        ((derivedGlobalSectionsOver f).obj K) ⟶ ModuleCat.of k k)))
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K) ⟶ ModuleCat.of k k)))
     (hφ : ∀ {K L : DerivedCategory X.Modules}
       (hK : DerivedCategoryB.derivedCategoryBBounded (A := X.Modules) (isCoherentSheaf X) K)
       (hL : DerivedCategoryB.derivedCategoryBBounded (A := X.Modules) (isCoherentSheaf X) L)
       (g : K ⟶ L) (α : L ⟶ ω),
       φ K hK (g ≫ α) =
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map g) ≫ φ L hL α) :
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ φ L hL α) :
     ∃! e : ω ≅ (relativeDualizingComplex f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj,
@@ -174,10 +174,10 @@ theorem existsUnique_iso_relativeDualizingComplex_of_boundedCoherent
         (hK : DerivedCategoryB.derivedCategoryBBounded (A := X.Modules) (isCoherentSheaf X) K)
         (α : K ⟶ ω),
         (DerivedCategory.homologyFunctor (ModuleCat k) 0).map
-          ((derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K hK α :=
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (α ≫ e.hom)) ≫ traceOverField f = φ K hK α :=
   existsUnique_iso_relativeDualizingComplex_of_homEquiv f _
-    (fun _ hK n => have : _root_.SheafOfModules.IsCoherent _ := hK.2 n
-      _root_.isQuasicoherent_of_isCoherent _)
+    (fun _ hK n => have : Root.SheafOfModules.IsCoherent _ := hK.2 n
+      isQuasicoherent_of_isCoherent _)
     (boundedCoherent_relativeDualizingComplex_of_isProper f) ω hω φ hφ
 
 end Stacks.Duality

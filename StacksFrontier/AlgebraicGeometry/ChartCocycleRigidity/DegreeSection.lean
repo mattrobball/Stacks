@@ -185,20 +185,20 @@ public theorem legDegree_degreeSection (k : ℕ) (c : (A.grading U) k)
       (⊤ : (AlgebraicGeometry.Proj (A.grading W)).Opens) ⟶ ⊤)
     {N : (AlgebraicGeometry.Proj (A.grading W)).Modules}
     {φ : (Scheme.Modules.restrictFunctor (projInclusionMap A W U h hW hU)).obj
-      (twistingSheaf (A.grading U) (k : ℤ)) ⟶ N}
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ⟶ N}
     (ψ : (Scheme.Modules.pullback (projInclusionMap A W U h hW hU)).obj
-      (twistingSheaf (A.grading U) (k : ℤ)) ⟶ N)
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ⟶ N)
     (hφ : φ = ((Scheme.Modules.restrictFunctorIsoPullback (projInclusionMap A W U h hW hU)).app
-      (twistingSheaf (A.grading U) (k : ℤ))).hom ≫ ψ)
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))).hom ≫ ψ)
     {t : N.val.obj (op ⊤)}
     (ht : ψ.val.app (op ⊤) (pullbackSection (projInclusionMap A W U h hW hU)
-      (twistingSheaf (A.grading U) (k : ℤ)) (degreeSection (A.grading U) k c)) = t) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) = t) :
     φ.val.app (op ⊤)
-        ((twistingSheaf (A.grading U) (k : ℤ) :
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ) :
             (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map j.op
-          (degreeSection (A.grading U) k c)) = t :=
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) = t :=
   legDegree_of_pullbackSection (projInclusionMap A W U h hW hU) ψ hφ
-    (degreeSection (A.grading U) k c) j ht
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c) j ht
 
 /-- **Tag 01NO's chart-level comparison carries the restricted homogeneous global section of a
 homogeneous element to the homogeneous global section of its restriction**, for every inclusion
@@ -208,15 +208,15 @@ public theorem restrictTwistIso_degreeSection (k : ℕ) (c : (A.grading U) k)
     (j : projInclusionMap A W U h hW hU ''ᵁ
       (⊤ : (AlgebraicGeometry.Proj (A.grading W)).Opens) ⟶ ⊤) :
     (restrictTwistIso A W U h hW hU (k : ℤ)).hom.val.app (op ⊤)
-        ((twistingSheaf (A.grading U) (k : ℤ) :
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ) :
             (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map j.op
-          (degreeSection (A.grading U) k c)) =
-      degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
   legDegree_degreeSection A W U h hW hU k c j
     (projInclusionTwistIso A W U h hW hU (k : ℤ)).hom rfl
     ((app_val_congr (projInclusionTwistIso_hom A W U h hW hU (k : ℤ)) (op ⊤)
         (pullbackSection (projInclusionMap A W U h hW hU)
-          (twistingSheaf (A.grading U) (k : ℤ)) (degreeSection (A.grading U) k c))).trans
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c))).trans
       (projInclusionTwistMap_degreeSection A W U h hW hU k c))
 
 /-- **The same, as the per-leg assertion

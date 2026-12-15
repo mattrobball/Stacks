@@ -39,15 +39,17 @@ functor `F ↦ (f_small⁻¹F, a_Y⁻¹F, can)` from small étale sheaves on `Y`
 * [Stacks Project, Tag 0DFV](https://stacks.math.columbia.edu/tag/0DFV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
@@ -272,24 +274,24 @@ theorem fppfToSmallEtale_essImage_of_bigFppfInverseImage {X Y : T.Spaces} (f : X
   have hsq : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).map f₀ ≫ t = a ≫ f :=
     ObjectProperty.hom_ext _ hsq₀
   have ha_et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme T.schemeSite S T.scheme_mem)).presheaf
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme T.schemeSite S T.scheme_mem)).presheaf
         a₀ := by
     have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u})
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme T.schemeSite S T.scheme_mem)).IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme T.schemeSite S T.scheme_mem))).IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition (F := yoneda) _
     exact MorphismProperty.comp_mem _ _ _ hc_et
       (Space.presheaf_pullback_fst _ _ _ t₀ f.hom ht_et)
-  have hflat : Flat ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f₀) :=
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f₀) :=
     hf X₀ U₀ a₀ t₀ f₀ ha_et ht_et hsq₀
-  have hlfp₀ : LocallyOfFinitePresentation
+  have hlfp₀ : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f₀) :=
     hlfp X₀ U₀ a₀ t₀ f₀ ha_et ht_et hsq₀
-  have hsurj₀ : Surjective ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f₀) := by
+  have hsurj₀ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f₀) := by
     have hc : Space.IsSurjective T.schemeSite S T.scheme_mem c₀ :=
       (Space.surjective_iff_surjective_pointsMap _ _ _ P.obj P.property X₀ c₀).1 hc_surj
     have hsnd := Space.isSurjective_of_isPullback _ _ _
@@ -299,9 +301,9 @@ theorem fppfToSmallEtale_essImage_of_bigFppfInverseImage {X Y : T.Spaces} (f : X
     rw [← hq] at hq₀
     exact (Space.presheaf_yoneda_map_iff _ _ _ inferInstance f₀).1
       ((Space.surjective_yonedaMap_iff_surjective_pointsMap _ _ _ f₀).2 hq₀)
-  have : Flat (T.schemeSite.inclusion.map f₀.left) := hflat
-  have : LocallyOfFinitePresentation (T.schemeSite.inclusion.map f₀.left) := hlfp₀
-  have : Surjective (T.schemeSite.inclusion.map f₀.left) := hsurj₀
+  have : AlgebraicGeometry.Flat (T.schemeSite.inclusion.map f₀.left) := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.schemeSite.inclusion.map f₀.left) := hlfp₀
+  have : AlgebraicGeometry.Surjective (T.schemeSite.inclusion.map f₀.left) := hsurj₀
   have h₁ := fppfToSmallEtale_essImage_schemeSliceSheafRestriction T E h X₀ a hH
   let : (Space.schemeSliceToSpaceSlice T.schemeSite S T.scheme_mem X₀ a ⋙ Over.map f).IsContinuous
       (T.schemeSite.topology.over X₀.left) (T.topology.over Y) :=
@@ -344,3 +346,4 @@ theorem isEquivalence_fppfSmallEtaleTripleFunctor {X Y : T.Spaces} (f : X ⟶ Y)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

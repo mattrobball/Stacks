@@ -95,7 +95,7 @@ on heterogeneously equal classes. -/
 theorem chowPush_pullback_heq_of_test_eq (C : ChowSituation.{u}) {Z X T B : Scheme.{u}}
     {sZ : Z ⟶ C.S} [LocallyOfFiniteType sZ] {sB : B ⟶ C.S} [LocallyOfFiniteType sB] (f : Z ⟶ X)
     [LocallyOfFiniteType f] {m m' : T ⟶ X} [LocallyOfFiniteType m] [LocallyOfFiniteType m']
-    (hm : m = m') (u : pullback f m ⟶ B) [IsProper u] (u' : pullback f m' ⟶ B)
+    (hm : m = m') (u : Limits.pullback f m ⟶ B) [IsProper u] (u' : Limits.pullback f m' ⟶ B)
     [IsProper u'] (hu : u ≫ sB = pullback.fst f m ≫ sZ) (hu' : u' ≫ sB = pullback.fst f m' ≫ sZ)
     (huu' : (pullback.congrHom rfl hm).hom ≫ u' = u) (k : ℤ)
     {x : chowGroup C (pullback.fst f m ≫ sZ) k} {x' : chowGroup C (pullback.fst f m' ≫ sZ) k}

@@ -38,32 +38,34 @@ absolute de Rham complex of `Y` is the de Rham complex `Ω^•_B` of its ring of
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.AffineExteriorPower
 open Stacks.AlgebraicGeometry.AffineOpenDifferentialForms
   (isExteriorAlgebra_relativeDifferentialFormsAlgebra relativeDifferentialFormsGenerator)
 
-variable (Y : Scheme.{u}) {V : Y.Opens} (hV : IsAffineOpen V)
+variable (Y : AlgebraicGeometry.Scheme.{u}) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- The identification of absolute forms on an affine open carries the ordered product of the
 degree-one forms `d c₁, …, d c_p` of `Ω^•_{Y/ℤ}` to the wedge `D c₁ ∧ ⋯ ∧ D c_p`. -/
 theorem absoluteFormsSectionsEquiv_homogeneousProd_d (p : ℕ) (c : Fin p → Γ(Y, V)) :
     absoluteFormsSectionsEquiv Y hV p
         ((absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V) p
-          fun i => (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V)
-            ((Hom.universalRelativeDerivation Y.toSpecZ).d (c i))) =
+          fun i => (relativeDifferentialFormsGenerator (toSpecZ Y)).val.app (op V)
+            ((Hom.universalRelativeDerivation (toSpecZ Y)).d (c i))) =
       exteriorPower.ιMulti Γ(Y, V) p fun i => KaehlerDifferential.D ℤ Γ(Y, V) (c i) := by
   refine (absoluteFormsSectionsEquiv_apply_hom Y hV p _).trans ?_
   refine (congrArg (exteriorPower.map p (absoluteDifferentialsSectionsEquiv Y hV).toLinearMap)
-    (affineOpenExteriorPowerΓIso_hom_homogeneousProd (Hom.relativeDifferentials Y.toSpecZ) hV
-      (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y.toSpecZ) p _)).trans ?_
+    (affineOpenExteriorPowerΓIso_hom_homogeneousProd (Hom.relativeDifferentials (toSpecZ Y)) hV
+      (isExteriorAlgebra_relativeDifferentialFormsAlgebra (toSpecZ Y)) p _)).trans ?_
   refine (exteriorPower.map_apply_ιMulti _ _).trans ?_
   exact congrArg (exteriorPower.ιMulti Γ(Y, V) p)
     (funext fun i => absoluteDifferentialsSectionsEquiv_d Y hV (c i))
@@ -71,19 +73,19 @@ theorem absoluteFormsSectionsEquiv_homogeneousProd_d (p : ℕ) (c : Fin p → Γ
 /-- The exact wedges of the de Rham package of `Y ⟶ Spec ℤ` are the ordered products of the
 degree-one forms `d cᵢ` of `Ω^•_{Y/ℤ}`, by definition. -/
 private theorem homogeneousProd_exactOne_eq (p : ℕ) (c : Fin p → Γ(Y, V)) :
-    (Hom.deRhamAlgebras Y.toSpecZ).exterior.toPresheafGradedAlgebra.homogeneousProd
-        (op V) p (fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras Y.toSpecZ) (op V) (c i)) =
+    (Hom.deRhamAlgebras (toSpecZ Y)).exterior.toPresheafGradedAlgebra.homogeneousProd
+        (op V) p (fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras (toSpecZ Y)) (op V) (c i)) =
       (absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V) p
-          fun i => (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V)
-            ((Hom.universalRelativeDerivation Y.toSpecZ).d (c i)) := rfl
+          fun i => (relativeDifferentialFormsGenerator (toSpecZ Y)).val.app (op V)
+            ((Hom.universalRelativeDerivation (toSpecZ Y)).d (c i)) := rfl
 
 /-- **The identification of absolute forms on an affine open, on an exact wedge**: it carries
 `d c₁ ∧ ⋯ ∧ d c_p`, in the spelling of the de Rham package of `Y ⟶ Spec ℤ`, to
 `D c₁ ∧ ⋯ ∧ D c_p`. -/
 theorem absoluteFormsSectionsEquiv_exactWedge (p : ℕ) (c : Fin p → Γ(Y, V)) :
     absoluteFormsSectionsEquiv Y hV p
-        ((Hom.deRhamAlgebras Y.toSpecZ).exterior.toPresheafGradedAlgebra.homogeneousProd
-          (op V) p fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras Y.toSpecZ) (op V) (c i)) =
+        ((Hom.deRhamAlgebras (toSpecZ Y)).exterior.toPresheafGradedAlgebra.homogeneousProd
+          (op V) p fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras (toSpecZ Y)) (op V) (c i)) =
       exteriorPower.ιMulti Γ(Y, V) p fun i => KaehlerDifferential.D ℤ Γ(Y, V) (c i) :=
   (congrArg (absoluteFormsSectionsEquiv Y hV p) (homogeneousProd_exactOne_eq Y p c)).trans
     (absoluteFormsSectionsEquiv_homogeneousProd_d Y hV p c)
@@ -95,7 +97,7 @@ functions**: the identification `Γ(Ω^p_{Y/ℤ}, V) ≃ ⋀ᵖ Ω[Γ(Y, V)⁄�
 theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
     (ω : Γ(absoluteDifferentialForms Y p, V)) :
     absoluteFormsSectionsEquiv Y hV (p + 1)
-        ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V) ω) =
+        (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V) ω) =
       KaehlerDifferential.deRhamDifferential p (absoluteFormsSectionsEquiv Y hV p ω) := by
   obtain ⟨ξ, rfl⟩ := (absoluteFormsSectionsEquiv Y hV p).symm.surjective ω
   rw [LinearEquiv.apply_symm_apply]
@@ -108,14 +110,14 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
   induction hξ using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨b, rfl⟩ := hx
-    have h := Hom.deRhamComplex_d_homogeneousProdLeft Y.toSpecZ (op V) p b
+    have h := Hom.deRhamComplex_d_homogeneousProdLeft (toSpecZ Y) (op V) p b
     rw [Stacks.GradedAlgebra.homogeneousProdLeft_eq_homogeneousProd,
       Stacks.GradedAlgebra.homogeneousProdLeft_eq_homogeneousProd] at h
     have h1 := congrArg (absoluteFormsSectionsEquiv Y hV (p + 1)) h
     have h2 := absoluteFormsSectionsEquiv_exactWedge Y hV (p + 1) b
     have h3 := (absoluteFormsSectionsEquiv Y hV p).map_smul (b 0)
-      ((Hom.deRhamAlgebras Y.toSpecZ).exterior.toPresheafGradedAlgebra.homogeneousProd
-          (op V) p fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras Y.toSpecZ) (op V)
+      ((Hom.deRhamAlgebras (toSpecZ Y)).exterior.toPresheafGradedAlgebra.homogeneousProd
+          (op V) p fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras (toSpecZ Y)) (op V)
             (b i.succ))
     rw [absoluteFormsSectionsEquiv_exactWedge] at h3
     have h12 := h1.trans (by convert h2 using 3)
@@ -125,7 +127,7 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
     refine Eq.trans ?_ (KaehlerDifferential.deRhamDifferential_smul_ιMulti_D p b).symm
     refine Eq.trans ?_ h12
     refine congrArg (absoluteFormsSectionsEquiv Y hV (p + 1)) ?_
-    refine congrArg ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom ?_
+    refine congrArg (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom ?_
     refine hs.trans ?_
     congr 1
   | zero =>
@@ -133,8 +135,8 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
       (map_zero (KaehlerDifferential.deRhamDifferential (A := ℤ) (B := Γ(Y, V)) p)).symm
     refine Eq.trans ?_ (map_zero (absoluteFormsSectionsEquiv Y hV (p + 1)))
     refine congrArg (absoluteFormsSectionsEquiv Y hV (p + 1)) ?_
-    refine Eq.trans ?_ (map_zero ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom)
-    refine congrArg ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom ?_
+    refine Eq.trans ?_ (map_zero (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom)
+    refine congrArg (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom ?_
     exact map_zero _
   | add x y _ _ hx hy =>
     refine Eq.trans ?_
@@ -142,8 +144,8 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
     refine Eq.trans ?_ (congrArg₂ (· + ·) hx hy)
     refine Eq.trans ?_ (map_add (absoluteFormsSectionsEquiv Y hV (p + 1)) _ _)
     refine congrArg (absoluteFormsSectionsEquiv Y hV (p + 1)) ?_
-    refine Eq.trans ?_ (map_add ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom _ _)
-    refine congrArg ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom ?_
+    refine Eq.trans ?_ (map_add (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom _ _)
+    refine congrArg (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom ?_
     exact map_add _ _ _
   | smul n x _ hx =>
     refine Eq.trans ?_
@@ -151,25 +153,25 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
     refine Eq.trans ?_ (congrArg (n • ·) hx)
     refine Eq.trans ?_ (map_zsmul (absoluteFormsSectionsEquiv Y hV (p + 1)) _ _)
     refine congrArg (absoluteFormsSectionsEquiv Y hV (p + 1)) ?_
-    refine Eq.trans ?_ (map_zsmul ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom _ _)
-    refine congrArg ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V)).hom ?_
+    refine Eq.trans ?_ (map_zsmul (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom _ _)
+    refine congrArg (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V)).hom ?_
     exact (map_zsmul (absoluteFormsSectionsEquiv Y hV p).symm.toLinearMap.toAddMonoidHom n x :
       _)
 
-variable {Y} {V' : Y.Opens} (hV' : IsAffineOpen V')
+variable {Y} {V' : Y.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
 
 /-- **Differential, then restriction, on affine opens.** For affine opens `V' ≤ V`, restricting
 the differential of a form `ω` over `V` to `V'` is, through the identifications, the de Rham
 differential of the pull-back of `ω` along `Γ(Y, V) → Γ(Y, V')`. -/
 theorem absoluteFormsSectionsEquiv_restrict_deRhamComplex_d (h : V' ≤ V) (p : ℕ)
     (ω : Γ(absoluteDifferentialForms Y p, V)) :
-    letI := Y.restrictAlgebra h
+    letI := (restrictAlgebra Y h)
     absoluteFormsSectionsEquiv Y hV' (p + 1)
         ((absoluteDifferentialForms Y ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE h).op
-          ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V) ω)) =
+          (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V) ω)) =
       KaehlerDifferential.deRhamDifferential p
         (Stacks.FormsTrace.formsMap Γ(Y, V) Γ(Y, V') p (absoluteFormsSectionsEquiv Y hV p ω)) := by
-  let := Y.restrictAlgebra h
+  let := (restrictAlgebra Y h)
   refine (absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ hV hV' h (p + 1) _).trans ?_
   refine (congrArg (Stacks.FormsTrace.formsMap Γ(Y, V) Γ(Y, V') (p + 1))
     (absoluteFormsSectionsEquiv_deRhamComplex_d Y hV p ω)).trans ?_
@@ -180,13 +182,13 @@ differential over `V'` of the restriction of a form `ω` over `V` is, through th
 the de Rham differential of the pull-back of `ω` along `Γ(Y, V) → Γ(Y, V')`. -/
 theorem absoluteFormsSectionsEquiv_deRhamComplex_d_restrict (h : V' ≤ V) (p : ℕ)
     (ω : Γ(absoluteDifferentialForms Y p, V)) :
-    letI := Y.restrictAlgebra h
+    letI := (restrictAlgebra Y h)
     absoluteFormsSectionsEquiv Y hV' (p + 1)
-        ((Y.toSpecZ.deRhamComplex.d p (p + 1)).val.app (op V')
+        (((Hom.deRhamComplex (toSpecZ Y)).d p (p + 1)).val.app (op V')
           ((absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op ω)) =
       KaehlerDifferential.deRhamDifferential p
         (Stacks.FormsTrace.formsMap Γ(Y, V) Γ(Y, V') p (absoluteFormsSectionsEquiv Y hV p ω)) := by
-  let := Y.restrictAlgebra h
+  let := (restrictAlgebra Y h)
   refine (absoluteFormsSectionsEquiv_deRhamComplex_d Y hV' p _).trans ?_
   exact congrArg (KaehlerDifferential.deRhamDifferential p)
     (absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ hV hV' h p ω)
@@ -194,3 +196,4 @@ theorem absoluteFormsSectionsEquiv_deRhamComplex_d_restrict (h : V' ≤ V) (p : 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

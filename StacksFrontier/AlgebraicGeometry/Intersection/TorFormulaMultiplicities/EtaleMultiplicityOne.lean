@@ -73,9 +73,10 @@ cuts out; in the two-subvariety form it is supplied by `ξ` lying in the closure
 * [Stacks Project, Tag 0345](https://stacks.math.columbia.edu/tag/0345)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -123,7 +124,7 @@ the local ring of an integral closed subscheme at its generic point is the resid
 ambient local ring there. -/
 public theorem localIdealAt_self_eq_maximalIdeal (x : X) :
     localIdealAt x x = IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
-  have hint : IsIntegral (Stacks.Chow.integralComponentAt x).subscheme :=
+  have hint : AlgebraicGeometry.IsIntegral (Stacks.Chow.integralComponentAt x).subscheme :=
     Stacks.Chow.isIntegral_integralComponentAt x
   have hgen : (Stacks.Chow.integralComponentAt x).subschemeι.base
       (genericPoint ((Stacks.Chow.integralComponentAt x).subscheme : Type u)) = x :=
@@ -235,3 +236,4 @@ public theorem length_quotient_sup_localIdealAt_eq_one_of_etaleAt_closedSubschem
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

@@ -37,19 +37,21 @@ Lemma 0FUM (`bijective_cohomologyFunctor_lerayHirschMorphism`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The map on base scalars of a commutative square is compatible with the maps from the global
 sections of the bases. -/
-theorem globalRingHom_inverseImageBaseMap_inverseImageGlobalSections {X X' S S' : Scheme.{u}}
+theorem globalRingHom_inverseImageBaseMap_inverseImageGlobalSections {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (w : g' ≫ f = f' ≫ g) (a : Γ(S, ⊤)) :
     (Stacks.Cohomology.LerayCupPairing.globalRingHom (inverseImageBaseMap g' f' f g w)).hom
         ((Scheme.Hom.inverseImageGlobalSections f).hom a) =
@@ -63,17 +65,17 @@ section Fibre
 
 variable {V : Y.Opens} {W : S.Opens} (hVW : V ≤ g ⁻¹ᵁ W) (y : V)
   (φ : (f ∣_ V).fiber y ⟶ f.fiber (V.ι y)) [IsIso φ]
-  (e : Y.residueField (V.ι y) ⟶ (V : Scheme).residueField y) [IsIso e]
+  (e : Y.residueField (V.ι y) ⟶ (V : AlgebraicGeometry.Scheme).residueField y) [IsIso e]
   (hw : φ ≫ f.fiberToSpecResidueField (V.ι y) =
-    (f ∣_ V).fiberToSpecResidueField y ≫ Spec.map e)
+    (f ∣_ V).fiberToSpecResidueField y ≫ AlgebraicGeometry.Spec.map e)
   (h₁ : φ ≫ f.fiberι (V.ι y) = (f ∣_ V).fiberι y ≫ (f ⁻¹ᵁ V).ι)
-  (h₂ : Spec.map e ≫ Y.fromSpecResidueField (V.ι y) = (V : Scheme).fromSpecResidueField y ≫ V.ι)
+  (h₂ : AlgebraicGeometry.Spec.map e ≫ Y.fromSpecResidueField (V.ι y) = (V : AlgebraicGeometry.Scheme).fromSpecResidueField y ≫ V.ι)
 
 /-- The pullback of fibre de Rham cohomology along the identification of the fibres. -/
 abbrev fibreTransport (m : ℤ) :
     ↥(fibreDeRhamModule f (V.ι y) m) →+ ↥(fibreDeRhamModule (f ∣_ V) y m) :=
   deRhamPullbackSquare φ ((f ∣_ V).fiberToSpecResidueField y) (f.fiberToSpecResidueField (V.ι y))
-    (Spec.map e) hw m
+    (AlgebraicGeometry.Spec.map e) hw m
 
 omit [IsIso φ] [IsIso e] in
 include h₁ h₂ in
@@ -85,11 +87,11 @@ theorem fibreTransport_fibreClassOverS (m : ℤ)
       fibreClassOverS (f ∣_ V) (g.resLE W V hVW) y m (restrictClass f g V W hVW m ξ) := by
   have c₁ := deRhamPullbackSquare_comp (f.fiberι (V.ι y)) (f.fiberToSpecResidueField (V.ι y))
     (f ≫ g) (Y.fromSpecResidueField (V.ι y) ≫ g) (fiberι_comp_comp f g (V.ι y)) φ
-    ((f ∣_ V).fiberToSpecResidueField y) (Spec.map e) hw
+    ((f ∣_ V).fiberToSpecResidueField y) (AlgebraicGeometry.Spec.map e) hw
     (by rw [Category.assoc, fiberι_comp_comp f g (V.ι y), ← Category.assoc, hw, Category.assoc]) m ξ
   have c₂ := deRhamPullbackSquare_comp (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW) (f ≫ g) W.ι
     (restrict_w f g V W hVW) ((f ∣_ V).fiberι y) ((f ∣_ V).fiberToSpecResidueField y)
-    ((V : Scheme).fromSpecResidueField y ≫ g.resLE W V hVW)
+    ((V : AlgebraicGeometry.Scheme).fromSpecResidueField y ≫ g.resLE W V hVW)
     (fiberι_comp_comp (f ∣_ V) (g.resLE W V hVW) y)
     (by rw [Category.assoc, restrict_w f g V W hVW, ← Category.assoc,
       fiberι_comp_comp (f ∣_ V) (g.resLE W V hVW) y, Category.assoc]) m ξ
@@ -104,15 +106,15 @@ theorem fibreTransport_smul (m : ℤ) (c : Y.residueField (V.ι y))
     (x : ↥(fibreDeRhamModule f (V.ι y) m)) :
     fibreTransport f y φ e hw m (c • x) = e.hom c • fibreTransport f y φ e hw m x := by
   have h := deRhamPullbackSquare_smul φ ((f ∣_ V).fiberToSpecResidueField y)
-    (f.fiberToSpecResidueField (V.ι y)) (Spec.map e) hw m
+    (f.fiberToSpecResidueField (V.ι y)) (AlgebraicGeometry.Spec.map e) hw m
     ((Scheme.Hom.inverseImageGlobalSections (f.fiberToSpecResidueField (V.ι y))).hom
-      ((Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c)) x
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c)) x
   have h' := globalRingHom_inverseImageBaseMap_inverseImageGlobalSections φ
-    ((f ∣_ V).fiberToSpecResidueField y) (f.fiberToSpecResidueField (V.ι y)) (Spec.map e) hw
-    ((Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c)
-  have hΓ : (Spec.map e).appTop.hom ((Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c) =
-      (Scheme.ΓSpecIso ((V : Scheme).residueField y)).inv.hom (e.hom c) :=
-    (ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality e) c).symm
+    ((f ∣_ V).fiberToSpecResidueField y) (f.fiberToSpecResidueField (V.ι y)) (AlgebraicGeometry.Spec.map e) hw
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c)
+  have hΓ : (AlgebraicGeometry.Spec.map e).appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField (V.ι y))).inv.hom c) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso ((V : AlgebraicGeometry.Scheme).residueField y)).inv.hom (e.hom c) :=
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality e) c).symm
   exact h.trans (congrArg (fun r => r • (show ↑(SheafOfModules.deRhamCohomology
         (Scheme.Hom.deRhamAlgebras ((f ∣_ V).fiberToSpecResidueField y))
         (SheafOfModules.deRhamDifferential
@@ -125,34 +127,34 @@ theorem fibreTransport_smul (m : ℤ) (c : Y.residueField (V.ι y))
 isomorphisms. -/
 theorem bijective_fibreTransport (m : ℤ) : Function.Bijective (fibreTransport f y φ e hw m) := by
   have hw' : inv φ ≫ (f ∣_ V).fiberToSpecResidueField y =
-      f.fiberToSpecResidueField (V.ι y) ≫ inv (Spec.map e) := by
+      f.fiberToSpecResidueField (V.ι y) ≫ inv (AlgebraicGeometry.Spec.map e) := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, hw, Category.assoc, IsIso.hom_inv_id,
       Category.comp_id]
   have hL : ∀ z, deRhamPullbackSquare (inv φ) (f.fiberToSpecResidueField (V.ι y))
-      ((f ∣_ V).fiberToSpecResidueField y) (inv (Spec.map e)) hw' m
+      ((f ∣_ V).fiberToSpecResidueField y) (inv (AlgebraicGeometry.Spec.map e)) hw' m
         (fibreTransport f y φ e hw m z) =
       deRhamPullbackSquare (𝟙 _) (f.fiberToSpecResidueField (V.ι y))
         (f.fiberToSpecResidueField (V.ι y)) (𝟙 _) (by simp) m z := fun z =>
     (deRhamPullbackSquare_comp φ ((f ∣_ V).fiberToSpecResidueField y)
-      (f.fiberToSpecResidueField (V.ι y)) (Spec.map e) hw (inv φ)
+      (f.fiberToSpecResidueField (V.ι y)) (AlgebraicGeometry.Spec.map e) hw (inv φ)
       (f.fiberToSpecResidueField (V.ι y))
-      (inv (Spec.map e)) hw' (by rw [IsIso.inv_hom_id, IsIso.inv_hom_id, Category.id_comp,
+      (inv (AlgebraicGeometry.Spec.map e)) hw' (by rw [IsIso.inv_hom_id, IsIso.inv_hom_id, Category.id_comp,
         Category.comp_id]) m z).trans
       (deRhamPullbackSquare_congr (f' := f.fiberToSpecResidueField (V.ι y))
         (f := f.fiberToSpecResidueField (V.ι y)) (IsIso.inv_hom_id φ)
-        (IsIso.inv_hom_id (Spec.map e)) _ _ m z)
+        (IsIso.inv_hom_id (AlgebraicGeometry.Spec.map e)) _ _ m z)
   have hR : ∀ z, fibreTransport f y φ e hw m (deRhamPullbackSquare (inv φ)
-      (f.fiberToSpecResidueField (V.ι y)) ((f ∣_ V).fiberToSpecResidueField y) (inv (Spec.map e))
+      (f.fiberToSpecResidueField (V.ι y)) ((f ∣_ V).fiberToSpecResidueField y) (inv (AlgebraicGeometry.Spec.map e))
         hw' m z) =
       deRhamPullbackSquare (𝟙 _) ((f ∣_ V).fiberToSpecResidueField y)
         ((f ∣_ V).fiberToSpecResidueField y) (𝟙 _) (by simp) m z := fun z =>
     (deRhamPullbackSquare_comp (inv φ) (f.fiberToSpecResidueField (V.ι y))
-      ((f ∣_ V).fiberToSpecResidueField y) (inv (Spec.map e)) hw' φ
-      ((f ∣_ V).fiberToSpecResidueField y) (Spec.map e) hw (by rw [IsIso.hom_inv_id,
+      ((f ∣_ V).fiberToSpecResidueField y) (inv (AlgebraicGeometry.Spec.map e)) hw' φ
+      ((f ∣_ V).fiberToSpecResidueField y) (AlgebraicGeometry.Spec.map e) hw (by rw [IsIso.hom_inv_id,
         IsIso.hom_inv_id, Category.id_comp, Category.comp_id]) m z).trans
       (deRhamPullbackSquare_congr (f' := (f ∣_ V).fiberToSpecResidueField y)
         (f := (f ∣_ V).fiberToSpecResidueField y) (IsIso.hom_inv_id φ)
-        (IsIso.hom_inv_id (Spec.map e)) _ _ m z)
+        (IsIso.hom_inv_id (AlgebraicGeometry.Spec.map e)) _ _ m z)
   have bL := bijective_deRhamPullbackSquare_of_isIso (𝟙 _) (f.fiberToSpecResidueField (V.ι y))
     (f.fiberToSpecResidueField (V.ι y)) (by simp) m
   have bR := bijective_deRhamPullbackSquare_of_isIso (𝟙 _) ((f ∣_ V).fiberToSpecResidueField y)
@@ -173,9 +175,9 @@ theorem exists_basis_fibreClassOverS_restrict {r : ℕ} (n : Fin r → ℕ)
       ∀ i, b i = DirectSum.lof (Y.residueField (V.ι y)) ℤ
         (fun m : ℤ => ↥(fibreDeRhamModule f (V.ι y) m))
         (n i : ℤ) (fibreClassOverS f g (V.ι y) (n i : ℤ) (ξ i))) :
-    ∃ b : Module.Basis (Fin r) ((V : Scheme).residueField y)
+    ∃ b : Module.Basis (Fin r) ((V : AlgebraicGeometry.Scheme).residueField y)
         (DirectSum ℤ fun m : ℤ => ↥(fibreDeRhamModule (f ∣_ V) y m)),
-      ∀ i, b i = DirectSum.lof ((V : Scheme).residueField y) ℤ
+      ∀ i, b i = DirectSum.lof ((V : AlgebraicGeometry.Scheme).residueField y) ℤ
         (fun m : ℤ => ↥(fibreDeRhamModule (f ∣_ V) y m)) (n i : ℤ)
         (fibreClassOverS (f ∣_ V) (g.resLE W V hVW) y (n i : ℤ)
           (restrictClass f g V W hVW (n i : ℤ) (ξ i))) := by
@@ -198,14 +200,14 @@ theorem exists_basis_fibreClassOverS_restrict {r : ℕ} (n : Fin r → ℕ)
     exact Finset.sum_congr rfl fun i _ => hEsmul (c i) (b i)
   have he : ∀ c, e.hom ((inv e).hom c) = c := fun c =>
     ConcreteCategory.congr_hom (IsIso.inv_hom_id e) c
-  have hli : LinearIndependent ((V : Scheme).residueField y) fun i => E (b i) := by
+  have hli : LinearIndependent ((V : AlgebraicGeometry.Scheme).residueField y) fun i => E (b i) := by
     refine Fintype.linearIndependent_iff.2 fun c hc i => ?_
     have h0 : E (∑ i, (inv e).hom (c i) • b i) = E 0 := by
       rw [hEsum, map_zero]
       simpa only [he] using hc
     have := Fintype.linearIndependent_iff.1 b.linearIndependent _ (E.injective h0) i
     rw [← he (c i), this, map_zero]
-  have hsp : ⊤ ≤ Submodule.span ((V : Scheme).residueField y) (Set.range fun i => E (b i)) := by
+  have hsp : ⊤ ≤ Submodule.span ((V : AlgebraicGeometry.Scheme).residueField y) (Set.range fun i => E (b i)) := by
     intro z _
     obtain ⟨x, rfl⟩ := E.surjective z
     rw [← b.sum_repr x, hEsum]
@@ -230,7 +232,7 @@ basis over `κ(y)` for every point `y ∈ Y`, the morphism
 @[stacks 0FMR "first assertion: for f smooth proper over S and classes ξ_i ∈ H^{n_i}_dR(X/S) whose \
 images in H^*_dR(X_y/y) form a κ(y)-basis for all y ∈ Y, the map ξ~ = ⊕ ξ~_i[-n_i] : \
 ⊕ Ω_{Y/S}[-n_i] → Rf_*Ω_{X/S} is an isomorphism in D(Y, (Y → S)^{-1}O_S)"]
-theorem isIso_lerayHirschMorphism [Smooth f] [IsProper f] {r : ℕ} (n : Fin r → ℕ)
+theorem isIso_lerayHirschMorphism [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] {r : ℕ} (n : Fin r → ℕ)
     (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
       (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
     (hb : ∀ y : Y, ∃ b : Module.Basis (Fin r) (Y.residueField y)
@@ -242,15 +244,15 @@ theorem isIso_lerayHirschMorphism [Smooth f] [IsProper f] {r : ℕ} (n : Fin r �
     (Z := inverseImageBase g) (Scheme.Hom.isBasis_affine_le_preimage_affine g)
     (lerayHirschMorphism f g n ξ) ?_
   rintro (V : Y.Opens) ⟨hV, W, hW, hVW⟩ k
-  have : IsAffine V := hV
-  have : IsAffine W := hW
-  have : IsProper (f ∣_ V) := IsZariskiLocalAtTarget.restrict ‹IsProper f› V
+  have : AlgebraicGeometry.IsAffine V := hV
+  have : AlgebraicGeometry.IsAffine W := hW
+  have : AlgebraicGeometry.IsProper (f ∣_ V) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsProper f› V
   refine bijective_homology_lerayHirschMorphism_of_restrict f g V W hVW n ξ (fun k => ?_) k
   refine bijective_cohomologyFunctor_lerayHirschMorphism (f ∣_ V) (g.resLE W V hVW) n _
     (fun y => ?_) k
   have hpb :=
-    isPullback_fiberToSpecResidueField_of_isPullback (isPullback_morphismRestrict f V).flip y
-  have : IsIso (Spec.map (V.ι.residueFieldMap y)) := inferInstance
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f V).flip y
+  have : IsIso (AlgebraicGeometry.Spec.map (V.ι.residueFieldMap y)) := inferInstance
   exact @exists_basis_fibreClassOverS_restrict _ _ _ f g _ _ hVW y _ hpb.isIso_fst_of_isIso
     (V.ι.residueFieldMap y) inferInstance hpb.w (pullback.lift_fst _ _ _)
     (V.ι.SpecMap_residueFieldMap_fromSpecResidueField y) _ n ξ (hb (V.ι y))
@@ -263,7 +265,7 @@ the map `⨁_i H^{k - n_i}_{dR}(Y/S) ⟶ H^k_{dR}(X/S)` is bijective. -/
 @[stacks 0FMR "second assertion: under the same hypotheses the map ⊕_i H^*_dR(Y/S) → H^*_dR(X/S), \
 (a_1, ..., a_N) ↦ Σ ξ_i ∪ f^*a_i, is an isomorphism (in every degree k, \
 from ⊕_i H^{k-n_i}_dR(Y/S))"]
-theorem bijective_sum_deRhamCohomologyCup [Smooth f] [IsProper f] {r : ℕ} (n : Fin r → ℕ)
+theorem bijective_sum_deRhamCohomologyCup [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] {r : ℕ} (n : Fin r → ℕ)
     (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
       (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
     (hb : ∀ y : Y, ∃ b : Module.Basis (Fin r) (Y.residueField y)
@@ -283,3 +285,4 @@ theorem bijective_sum_deRhamCohomologyCup [Smooth f] [IsProper f] {r : ℕ} (n :
   bijective_sum_deRhamCohomologyCup_of_isIso f g n ξ k
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end Stacks

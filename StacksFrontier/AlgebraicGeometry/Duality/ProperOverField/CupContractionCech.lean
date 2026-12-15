@@ -43,7 +43,7 @@ attribute [local implicit_reducible] Stacks.Cech.CupProductSquare.tensorPlus
   Stacks.Cech.Hypercohomology.singlePlus
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open Opposite TopologicalSpace ComplexShape
+open Opposite TopologicalSpace ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.DerivedTensor.RingedSite
@@ -71,17 +71,17 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 
 /-- **The identification `Tot(ℱ[0] ⊗ 𝒢[0]) ⟶ (ℱ ⊗ 𝒢)[0]`**, the morphism of complexes underlying
 `Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor`. -/
-def singleTensorToSingle (F G : Mod R) :
+def singleTensorToSingle (F G : SheafOfModules.DerivedMonoidal.Mod R) :
     HomologicalComplex.mapBifunctor (singleComplex F) (singleComplex G)
         (Stacks.SheafOfModules.Tensor.sheafTensor R) (up ℤ) ⟶
       singleComplex (F ⊗ G) :=
   (HomologicalComplex.mapBifunctorSingleRightIso
       (Stacks.SheafOfModules.Tensor.sheafTensor R) (singleComplex F) G).hom ≫
-    ((MonoidalCategory.tensorRight (C := Mod R) G).mapCochainComplexSingleFunctor 0).hom.app F
+    ((MonoidalCategory.tensorRight (C := SheafOfModules.DerivedMonoidal.Mod R) G).mapCochainComplexSingleFunctor 0).hom.app F
 
 /-- `ℱ[0] ⊗^𝐋 𝒢[0] ⟶ (ℱ ⊗ 𝒢)[0]` is the canonical map to the total tensor complex followed by
 `Tot(ℱ[0] ⊗ 𝒢[0]) ⟶ (ℱ ⊗ 𝒢)[0]`. -/
-theorem derivedTensorSingleToTensor_eq [HasDerivedCategory.{u} (Mod R)] (F G : Mod R) :
+theorem derivedTensorSingleToTensor_eq [HasDerivedCategory.{u} (SheafOfModules.DerivedMonoidal.Mod R)] (F G : SheafOfModules.DerivedMonoidal.Mod R) :
     derivedTensorSingleToTensor F G =
       (canonicalDerivedTensorProduct R).toTensor (singleComplex F) (singleComplex G) ≫
         DerivedCategory.Q.map (singleTensorToSingle F G) :=
@@ -89,7 +89,7 @@ theorem derivedTensorSingleToTensor_eq [HasDerivedCategory.{u} (Mod R)] (F G : M
 
 /-- **`Tot(ℱ[0] ⊗ 𝒢[0]) ⟶ (ℱ ⊗ 𝒢)[0]` on the summand of bidegree `(0, 0)`** is the tensor product
 of the identifications of the terms in degree zero. -/
-theorem ιMapBifunctor_singleTensorToSingle_f (F G : Mod R) :
+theorem ιMapBifunctor_singleTensorToSingle_f (F G : SheafOfModules.DerivedMonoidal.Mod R) :
     HomologicalComplex.ιMapBifunctor (singleComplex F) (singleComplex G)
         (Stacks.SheafOfModules.Tensor.sheafTensor R) (up ℤ) 0 0 0 (by simp) ≫
       (singleTensorToSingle F G).f 0 =
@@ -117,7 +117,7 @@ theorem ιMapBifunctor_singleTensorToSingle_f (F G : Mod R) :
         CategoryTheory.Functor.map_id, Category.id_comp]
     rw [hι, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have hM := HomologicalComplex.singleMapHomologicalComplex_hom_app_self
-    (MonoidalCategory.tensorRight (C := Mod R) G) (ComplexShape.up ℤ) 0 F
+    (MonoidalCategory.tensorRight (C := SheafOfModules.DerivedMonoidal.Mod R) G) (ComplexShape.up ℤ) 0 F
   have hnat := ((Stacks.SheafOfModules.Tensor.sheafTensor R).map
     (HomologicalComplex.singleObjXSelf (up ℤ) 0 F).hom).naturality
       (HomologicalComplex.singleObjXSelf (up ℤ) 0 G).hom
@@ -126,14 +126,14 @@ theorem ιMapBifunctor_singleTensorToSingle_f (F G : Mod R) :
       (HomologicalComplex.mapBifunctorSingleRightXIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
         (singleComplex F) G 0).hom ≫
       ((HomologicalComplex.singleMapHomologicalComplex
-        (MonoidalCategory.tensorRight (C := Mod R) G) (ComplexShape.up ℤ) 0).hom.app F).f 0 = _
+        (MonoidalCategory.tensorRight (C := SheafOfModules.DerivedMonoidal.Mod R) G) (ComplexShape.up ℤ) 0).hom.app F).f 0 = _
   rw [reassoc_of% h1, hM, ← Category.assoc, ← Category.assoc]
   exact congrArg (· ≫ (HomologicalComplex.singleObjXSelf (up ℤ) 0
     (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj F).obj G)).inv) hnat
 
 end Generic
 
-variable {X : Scheme.{u}} {F G W : Mod X.sheaf}
+variable {X : Scheme.{u}} {F G W : SheafOfModules.DerivedMonoidal.Mod X.sheaf}
 
 /-- `ℱ[0] ⊗^𝐋 𝒢[0] ⟶ 𝒲[0]` is the canonical map to the total tensor complex followed by
 `Tot(ℱ[0] ⊗ 𝒢[0]) ⟶ (ℱ ⊗ 𝒢)[0] ⟶ 𝒲[0]`. -/

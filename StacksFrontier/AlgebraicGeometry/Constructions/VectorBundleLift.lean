@@ -68,13 +68,15 @@ statements below use, so the zero section here is defined as the lift of `0` and
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.AffineAlgebraEquivalence Stacks.SymAlgSheaf Stacks.RelativeSpec.AlgebraSheaf
 
@@ -234,22 +236,22 @@ variable {T S : Scheme.{u}} (g : T ⟶ S) (M : S.Modules) [_root_.SheafOfModules
 section of `𝐕(M)`. -/
 @[reassoc]
 theorem vectorBundleLiftZero_comp_vectorBundlePullbackProjection :
-    vectorBundleLiftZero ((pullback g).obj M) ≫ (vectorBundlePullbackProjection g M).left =
+    vectorBundleLiftZero ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) ≫ (vectorBundlePullbackProjection g M).left =
       g ≫ vectorBundleLiftZero M := by
   refine congrArg CommaMorphism.left (eq_comp_vectorBundleLiftZeroOver M
     (Over.homMk g : (Over.map g).obj (Over.mk (𝟙 T)) ⟶ Over.mk (𝟙 S))
-    ((Over.map g).map (vectorBundleLiftZeroOver ((pullback g).obj M)) ≫
+    ((Over.map g).map (vectorBundleLiftZeroOver ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) ≫
       vectorBundlePullbackProjection g M) ?_)
   rw [vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection]
   erw [vectorBundleClassifyingMap_vectorBundleLiftZeroOver]
-  exact (congrArg ((pullbackPushforwardAdjunction g).unit.app M ≫ ·)
-    (Functor.map_zero (pushforward g) _ _)).trans comp_zero
+  exact (congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫ ·)
+    (Functor.map_zero (AlgebraicGeometry.Scheme.Modules.pushforward g) _ _)).trans comp_zero
 
 /-- **The base change square of a vector bundle is cartesian**: `𝐕(g^* M) ⟶ 𝐕(M)` exhibits
 `𝐕(g^* M)` as the fibre product `𝐕(M) ×_S T`. -/
 theorem isPullback_vectorBundlePullbackProjection :
     IsPullback (vectorBundlePullbackProjection g M).left
-      (vectorBundleToBase T ((pullback g).obj M)) (vectorBundleToBase S M) g :=
+      (vectorBundleToBase T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) (vectorBundleToBase S M) g :=
   IsPullback.of_iso_pullback ⟨Over.w (vectorBundlePullbackProjection g M)⟩
     (vectorBundlePullbackIso g M).symm
     (by rw [Iso.symm_hom, vectorBundlePullbackProjection_left])
@@ -267,12 +269,12 @@ is cartesian. It is the left half of a pasting whose right half is the cartesian
 square `isPullback_vectorBundlePullbackProjection`, and whose outer square has identities as its
 horizontal sides. -/
 theorem isPullback_vectorBundleLiftZero_vectorBundlePullbackProjection :
-    IsPullback (vectorBundleLiftZero ((pullback g).obj M)) g
+    IsPullback (vectorBundleLiftZero ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) g
       (vectorBundlePullbackProjection g M).left (vectorBundleLiftZero M) := by
   refine IsPullback.of_right ?_ (vectorBundleLiftZero_comp_vectorBundlePullbackProjection g M)
     (isPullback_vectorBundlePullbackProjection g M).flip
   exact (congrArg₂ (fun x y => IsPullback x g g y)
-    (vectorBundleLiftZero_toBase ((pullback g).obj M))
+    (vectorBundleLiftZero_toBase ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))
     (vectorBundleLiftZero_toBase M)).mpr (IsPullback.id_horiz g)
 
 end BaseChange
@@ -344,3 +346,4 @@ end Cokernel
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

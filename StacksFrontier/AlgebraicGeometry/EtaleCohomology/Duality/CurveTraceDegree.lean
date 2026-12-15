@@ -42,26 +42,26 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **A closed point of a smooth proper curve over an algebraically closed field has degree
 one**: the reduced closed subscheme on it is an effective Cartier divisor whose class has
 degree `1`. -/
-theorem exists_picardDegree_eq_one [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f] :
+theorem exists_picardDegree_eq_one [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] :
     ∃ z : ofScheme X,
-      picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le z = 1 := by
+      picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le z = 1 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨y, -, hy⟩ := IsClosed.exists_closed_singleton (X := X) isClosed_univ Set.univ_nonempty
   have hreg : IsRegularLocalRing (X.presheaf.stalk y) :=
-    isRegularLocalRing_stalk_of_smooth_over_field f y
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f y
   set D := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : TopologicalSpace.Closeds X)
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor D :=
-    ((isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hy).out 1 4).1 hreg
-  have : IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal hy
+    ((AlgebraicGeometry.isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hy).out 1 4).1 hreg
+  have : AlgebraicGeometry.IsIntegral D.subscheme := AlgebraicGeometry.isIntegral_subscheme_vanishingIdeal hy
   refine ⟨Stacks.Divisors.picardClass D, ?_⟩
   rw [picardDegree_divisorPicardClass f _ D]
-  exact_mod_cast finrank_globalSections_eq_one k (D.subschemeι ≫ f)
+  exact_mod_cast AlgebraicGeometry.finrank_globalSections_eq_one k (D.subschemeι ≫ f)
 
 /-- **The degree on the Picard group of a smooth proper curve over an algebraically closed field
 is onto.** -/
-theorem picardDegree_surjective [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f] :
-    Function.Surjective (picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le) := by
+theorem picardDegree_surjective [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] :
+    Function.Surjective (picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le) := by
   obtain ⟨z, hz⟩ := exists_picardDegree_eq_one f
   intro m
   exact ⟨m • z, by rw [map_zsmul, hz, smul_eq_mul, mul_one]⟩
@@ -74,14 +74,14 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {n : ℕ} (hn : IsUnit (n : k))
 
 include hn in
 /-- **`#H²(X, μ_n) = n`** for a smooth proper curve over an algebraically closed field, given
 that `Pic⁰(X)`, the kernel of the degree, is `n`-divisible. -/
 theorem natCard_sheafH_two_rootsOfUnity_of_smoothProperCurve
     (hdiv : ∀ L : Picard.ofScheme X,
-      Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+      Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
         ∃ M : Picard.ofScheme X, n • M = L) :
     Nat.card (Sheaf.H.{u + 1, u + 1} (rootsOfUnitySheaf.{u, u + 1} X n) 2) = n :=
   natCard_sheafH_two_rootsOfUnity_of_degree f hn _ (Picard.picardDegree_surjective f) hdiv
@@ -92,7 +92,7 @@ include hn in
 `n`-divisible. -/
 theorem natCard_ext_two_constantModuleSheaf_of_smoothProperCurve
     (hdiv : ∀ L : Picard.ofScheme X,
-      Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+      Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
         ∃ M : Picard.ofScheme X, n • M = L) :
     Nat.card ((CategoryTheory.Abelian.extFunctorObj
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} (ZMod n)

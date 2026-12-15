@@ -322,7 +322,7 @@ hypothesis, finiteness of the induced extension of fraction fields. -/
 @[stacks 02MA "Finiteness of the induced extension of fraction fields is stated as
 `Algebra.IsAlgebraic A B`, to which it is equivalent for `B` of finite type over `A`; see the
 module docstring."]
-public theorem Ideal.primesOver_finite_and_forall_height_eq_one {A : Type*} [CommRing A]
+public theorem _root_.Stacks.Ideal.primesOver_finite_and_forall_height_eq_one {A : Type*} [CommRing A]
     [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (B : Type*) [CommRing B] [IsDomain B]
     [Algebra A B] [FaithfulSMul A B] [Algebra.IsAlgebraic A B] [Algebra.FiniteType A B]
     (hp : p.height = 1) :
@@ -652,7 +652,7 @@ space. -/
 domain with `Ring.KrullDimLE 1` rather than for the maximal ideal of a local ring of dimension
 one, together with the finite-dimensionality of `S/mS` over `κ(m)` from which the author's proof
 deduces them. See the module docstring."]
-public theorem isMaximal_and_finite_primesOver_and_module_finite_quotient
+public theorem _root_.Stacks.Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient
     (R S K L : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R]
     [CommRing S] [IsDomain S] [Algebra R S]
     [Field K] [Algebra R K] [IsFractionRing R K]
@@ -717,7 +717,7 @@ dimension at most one and let `B` be a local `A`-algebra whose structure map is 
 homomorphism. Let `q` be a prime of `B` lying over a prime `p` of `A`, and let `K` and `L` be
 fraction fields of `A ⧸ p` and of `B ⧸ q`, that is, the residue fields `κ(p)` and `κ(q)`, with
 `L` finite over `K`. Then the residue field of `B` is finite over the residue field of `A`. -/
-public theorem finite_residueField_of_isFractionRing_quotient
+public theorem _root_.Stacks.IsLocalRing.finite_residueField_of_isFractionRing_quotient
     {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
@@ -746,7 +746,7 @@ public theorem finite_residueField_of_isFractionRing_quotient
       Ideal.Quotient.algebraMap_mk_of_liesOver, Ideal.mem_quotient_iff_mem hqm,
       ← Ideal.mem_comap, ← Ideal.under_def,
       ((maximalIdeal B).over_def (maximalIdeal A)).symm]
-  have := (Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient (A ⧸ p) (B ⧸ q) K L
+  have := (Stacks.Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient (A ⧸ p) (B ⧸ q) K L
     ((maximalIdeal A).map (Ideal.Quotient.mk p))).2.2.1
     ((maximalIdeal B).map (Ideal.Quotient.mk q))
   refine Module.Finite.of_equiv_equiv (DoubleQuot.quotQuotEquivQuotOfLE hpm)
@@ -760,7 +760,7 @@ public theorem finite_residueField_of_isFractionRing_quotient
 dimension at most one and let `B` be a local `A`-algebra whose structure map is a local
 homomorphism. If `q` is a prime of `B` lying over a prime `p` of `A` and `κ(q)` is finite over
 `κ(p)`, then the residue field of `B` is finite over the residue field of `A`. -/
-public theorem finite_residueField_of_finite_residueField_liesOver
+public theorem _root_.Stacks.IsLocalRing.finite_residueField_of_finite_residueField_liesOver
     {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
@@ -782,13 +782,13 @@ public theorem finite_residueField_of_finite_residueField_liesOver
     rw [Ideal.algebraMap_quotient_residueField_mk, ← IsScalarTower.algebraMap_apply A
       p.ResidueField q.ResidueField, Ideal.Quotient.algebraMap_mk_of_liesOver,
       Ideal.algebraMap_quotient_residueField_mk, ← IsScalarTower.algebraMap_apply A B]
-  exact finite_residueField_of_isFractionRing_quotient p q p.ResidueField q.ResidueField hdim
+  exact Stacks.IsLocalRing.finite_residueField_of_isFractionRing_quotient p q p.ResidueField q.ResidueField hdim
 
 /-- **Krull–Akizuki, local quasi-finiteness form.** Let `A` be a Noetherian local ring of Krull
 dimension at most one and let `B` be a local `A`-algebra whose structure map is a local
 homomorphism. If `B` is quasi-finite over `A` at some prime `q` of `B`, then the residue field
 of `B` is finite over the residue field of `A`. -/
-public theorem finite_residueField_of_quasiFiniteAt
+public theorem _root_.Stacks.IsLocalRing.finite_residueField_of_quasiFiniteAt
     {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     (q : Ideal B) [q.IsPrime] [Algebra.QuasiFiniteAt A q]
@@ -797,6 +797,6 @@ public theorem finite_residueField_of_quasiFiniteAt
   let _ := Localization.AtPrime.algebraOfLiesOver (q.under A) q
   have _ : IsScalarTower A (Localization.AtPrime (q.under A)) (Localization.AtPrime q) :=
     inferInstance
-  exact finite_residueField_of_finite_residueField_liesOver (q.under A) q hdim
+  exact Stacks.IsLocalRing.finite_residueField_of_finite_residueField_liesOver (q.under A) q hdim
 
 end IsLocalRing

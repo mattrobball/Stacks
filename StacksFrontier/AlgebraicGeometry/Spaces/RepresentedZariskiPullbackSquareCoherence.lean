@@ -34,13 +34,15 @@ cancels.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Beta
 
@@ -77,34 +79,34 @@ theorem representedZariskiModulePullbackCompIso_hom_app
           (((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
               B S hS T) ≪≫
             Functor.isoWhiskerLeft
-              (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              (SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
               (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T)).hom.app
             M) ≫
         (representedSmallEtaleModuleEquivalencePullbackIso B S hS g).hom.app
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj M) ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+          ((SmallEtale.associatedModuleBaseChangeIso
             (associatedBigEtaleSite B) (g).left).inv.app M) ≫
         ((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
             B S hS T') ≪≫
           Functor.isoWhiskerLeft
-            (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
             (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T')).inv.app
-          ((Scheme.Modules.pullback (B.inclusion.map (g).left)).obj M) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (g).left)).obj M) := by
   rw [representedZariskiModulePullbackCompIso]
   exact eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq
     (Stacks.CategoryTheory.SquareComposition.pastedSquare_hom_app
       (modulePullback B S hS (representedSpaceMap B S hS g))
       (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g))
-      (Scheme.Modules.pullback (B.inclusion.map (g).left))
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (g).left))
       (representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
         B S hS T)
       (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T)
       (representedSmallEtaleModuleEquivalencePullbackIso B S hS g)
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      (SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) (g).left)
       (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T')
       (representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
@@ -116,14 +118,14 @@ theorem representedZariskiModulePullbackCompIso_congr {g' : T' ⟶ T} (hg : g = 
     (F : (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Modules) :
     (representedZariskiModulePullbackCompIso B S hS g).hom.app F ≫
         (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T').map
-          ((Scheme.Modules.pullbackCongr
+          ((AlgebraicGeometry.Scheme.Modules.pullbackCongr
             (congrArg (fun k : T' ⟶ T => B.inclusion.map k.left) hg)).hom.app F) =
       (eqToIso (congrArg
           (fun k : T' ⟶ T => modulePullback B S hS (representedSpaceMap B S hS k)) hg)).hom.app
           ((representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T).obj F) ≫
         (representedZariskiModulePullbackCompIso B S hS g').hom.app F := by
   subst hg
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app]
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app]
   exact (congrArg ((representedZariskiModulePullbackCompIso B S hS g).hom.app F ≫ ·)
     ((representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T').map_id _)).trans
       ((Category.comp_id _).trans (Category.id_comp _).symm)
@@ -184,10 +186,10 @@ theorem representedZariskiModulePullbackCompIso_comp
       representedSpaceMap B S hS (p ≫ q)) :
     Functor.whiskerRight (representedZariskiModulePullbackCompIso B S hS q).hom
           (modulePullback B S hS (representedSpaceMap B S hS p)) ≫
-        Functor.whiskerLeft (Scheme.Modules.pullback (B.inclusion.map (q).left))
+        Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (q).left))
           (representedZariskiModulePullbackCompIso B S hS p).hom ≫
         Functor.whiskerRight
-          (Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom
           (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS X) =
       Functor.whiskerLeft (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS Z)
           ((modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
@@ -197,11 +199,11 @@ theorem representedZariskiModulePullbackCompIso_comp
     (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS X)
     (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS Y)
     (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS Z)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj X) X.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj Y) Y.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj Z) Z.left.property)
     (representedSmallEtaleModuleEquivalence B S hS X).functor
     (representedSmallEtaleModuleEquivalence B S hS Y).functor
@@ -209,19 +211,19 @@ theorem representedZariskiModulePullbackCompIso_comp
     ((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
         B S hS X) ≪≫
       Functor.isoWhiskerLeft
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj X) X.left.property)
         (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS X))
     ((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
         B S hS Y) ≪≫
       Functor.isoWhiskerLeft
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj Y) Y.left.property)
         (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS Y))
     ((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
         B S hS Z) ≪≫
       Functor.isoWhiskerLeft
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj Z) Z.left.property)
         (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS Z))
     (modulePullback B S hS (representedSpaceMap B S hS p))
@@ -230,26 +232,26 @@ theorem representedZariskiModulePullbackCompIso_comp
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS p))
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS q))
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS (p ≫ q)))
-    (Scheme.Modules.pullback (B.inclusion.map (p).left))
-    (Scheme.Modules.pullback (B.inclusion.map (q).left))
-    (Scheme.Modules.pullback (B.inclusion.map ((p ≫ q)).left))
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (p).left))
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (q).left))
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map ((p ≫ q)).left))
     (representedSmallEtaleModuleEquivalencePullbackIso B S hS p)
     (representedSmallEtaleModuleEquivalencePullbackIso B S hS q)
     (representedSmallEtaleModuleEquivalencePullbackIso B S hS (p ≫ q))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
       (p).left)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
       (q).left)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
       ((p ≫ q)).left)
     ((modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
       (representedSpaceMap B S hS q)).hom ≫ eqToHom (congrArg (modulePullback B S hS) h))
     (SmallEtale.smallEtalePullbackCompIso (associatedBigEtaleSite B) p.left q.left).hom
-    (Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom
     (representedSmallEtaleModuleEquivalencePullbackIso_comp B S hS p q h)
     (eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq
       (Stacks.CategoryTheory.SquareComposition.whiskered_inv_comp _ _ _ _ _
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso_comp
+        (SmallEtale.associatedModuleBaseChangeIso_comp
           (associatedBigEtaleSite B) p.left q.left))) (by heq_congr))))
     (representedZariskiModulePullbackCompIso B S hS p)
     (representedZariskiModulePullbackCompIso B S hS q)
@@ -269,7 +271,7 @@ transformations. -/
 theorem representedZariskiModulePullbackCompIso_congr_hom {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {g' : T' ⟶ T} (hg : g = g') :
     (representedZariskiModulePullbackCompIso B S hS g).hom ≫
-        Functor.whiskerRight (Scheme.Modules.pullbackCongr
+        Functor.whiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (congrArg (fun k : T' ⟶ T => B.inclusion.map k.left) hg)).hom
           (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T') =
       Functor.whiskerLeft (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T)
@@ -277,7 +279,7 @@ theorem representedZariskiModulePullbackCompIso_congr_hom {T' T : BigFppfOver B 
             (fun k : T' ⟶ T => modulePullback B S hS (representedSpaceMap B S hS k)) hg)) ≫
         (representedZariskiModulePullbackCompIso B S hS g').hom := by
   subst hg
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom]
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom]
   exact (congrArg ((representedZariskiModulePullbackCompIso B S hS g).hom ≫ ·)
     (Functor.whiskerRight_id' _)).trans ((Category.comp_id _).trans
       ((congrArg (· ≫ (representedZariskiModulePullbackCompIso B S hS g).hom)
@@ -301,11 +303,11 @@ theorem representedZariskiModulePullbackCompIso_cube
     (modulePullback B S hS (representedSpaceMap B S hS p)).map
         ((representedZariskiModulePullbackCompIso B S hS q).hom.app F) ≫
       (representedZariskiModulePullbackCompIso B S hS p).hom.app
-        ((Scheme.Modules.pullback (B.inclusion.map (q).left)).obj F) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (q).left)).obj F) ≫
       (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS W').map
-        (((Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom ≫
-          (Scheme.Modules.pullbackCongr w₀).hom ≫
-          (Scheme.Modules.pullbackComp (B.inclusion.map r.left) (B.inclusion.map s.left)).inv).app
+        (((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left) (B.inclusion.map q.left)).hom ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr w₀).hom ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map r.left) (B.inclusion.map s.left)).inv).app
             F) =
     ((modulePullbackCompIso B S hS (representedSpaceMap B S hS p)
           (representedSpaceMap B S hS q)).hom ≫
@@ -316,7 +318,7 @@ theorem representedZariskiModulePullbackCompIso_cube
       (modulePullback B S hS (representedSpaceMap B S hS r)).map
         ((representedZariskiModulePullbackCompIso B S hS s).hom.app F) ≫
       (representedZariskiModulePullbackCompIso B S hS r).hom.app
-        ((Scheme.Modules.pullback (B.inclusion.map (s).left)).obj F) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (s).left)).obj F) := by
   have hpq := representedZariskiModulePullbackCompIso_comp B S hS p q
     (ObjectProperty.hom_ext _ (yoneda.map_comp p q)).symm
   have hrs := representedZariskiModulePullbackCompIso_comp B S hS r s
@@ -335,3 +337,4 @@ theorem representedZariskiModulePullbackCompIso_cube
 end Cube
 
 end AlgebraicGeometry.Space
+end Stacks

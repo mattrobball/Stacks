@@ -295,7 +295,7 @@ presheaf of `V`. This is hypothesis (1) of Stacks 09YX for the identity functor,
 which that hypothesis is verified in practice, the functor `F ↦ finv F (V)` being identified with
 a sections functor. -/
 @[sga "4 VIII 7.9.1" "partial"]
-public theorem isCorepresentable_sheafSections {D : Type u} [Category.{v} D]
+public theorem _root_.Stacks.CategoryTheory.Sheaf.isCorepresentable_sheafSections {D : Type u} [Category.{v} D]
     (K : GrothendieckTopology D) (V : D) :
     ((sheafSections K (Type max u v)).obj (op V)).IsCorepresentable :=
   ((Functor.CorepresentableBy.coyoneda (op (sheafifyYoneda K V))).ofIso
@@ -317,7 +317,7 @@ Then `finv` has a left adjoint `f_!`. -/
 @[stacks 09YX "Existence of lower shriek: the inverse image of a morphism of topoi has a left
   adjoint as soon as it is corepresentable on sections over a family of objects covering
   everything."]
-public theorem isRightAdjoint_of_isCorepresentable_sections {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.Sheaf.isRightAdjoint_of_isCorepresentable_sections {C : Type u} [Category.{v} C]
     {D : Type u} [Category.{v} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (finv : Sheaf J (Type max u v) ⥤ Sheaf K (Type max u v)) (E : ObjectProperty D)
     [E.ι.IsCoverDense K]

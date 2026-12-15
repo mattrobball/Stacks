@@ -40,7 +40,7 @@ theorem mono_etaleModuleExtensionByZeroToDirectImage_app (F : EtaleModules.{u, 0
     ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
   let i := (Scheme.IdealSheafData.vanishingIdeal Zc).subschemeι
   have hij : Set.range j.base = (Set.range i.base)ᶜ := by
-    rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
     exact (compl_compl _).symm
   let u := (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ j).app F
   let adj := etaleModuleRestrictionDirectImageAdj.{u, 0} Λ j

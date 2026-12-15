@@ -36,20 +36,22 @@ open immersion of `W`, so it is étale at every point.
 * [Stacks Project, Tag 0476](https://stacks.math.columbia.edu/tag/0476)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite locally free morphism whose base change along `z` is étale is étale over an open
 neighbourhood of the image of `z`.** -/
-public theorem exists_etale_morphismRestrict_of_isPullback {U S C Z : Scheme.{u}} (f : U ⟶ S)
+public theorem exists_etale_morphismRestrict_of_isPullback {U S C Z : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ S)
     [Stacks.Morphisms.IsFiniteLocallyFree f] {g : C ⟶ U} {c : C ⟶ Z} {z : Z ⟶ S}
-    (h : IsPullback g c f z) [Etale c] :
-    ∃ W : S.Opens, Set.range z.base ⊆ (W : Set S) ∧ Etale (f ∣_ W) := by
+    (h : IsPullback g c f z) [AlgebraicGeometry.Etale c] :
+    ∃ W : S.Opens, Set.range z.base ⊆ (W : Set S) ∧ AlgebraicGeometry.Etale (f ∣_ W) := by
   obtain ⟨_, hflat, _⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp
       inferInstance
@@ -57,20 +59,21 @@ public theorem exists_etale_morphismRestrict_of_isPullback {U S C Z : Scheme.{u}
     (f.isClosedMap _ (isOpen_setOf_etaleAt f).isClosed_compl).isOpen_compl⟩
   refine ⟨W, ?_, ?_⟩
   · rintro _ ⟨ζ, rfl⟩ ⟨x, hx, hxζ⟩
-    obtain ⟨p, hp₁, -⟩ := Scheme.Pullback.exists_preimage_pullback x ζ hxζ
+    obtain ⟨p, hp₁, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x ζ hxζ
     have hg : g.base (h.isoPullback.inv.base p) = x := by
-      rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hp₁]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hp₁]
     rw [← hg] at hx
     exact hx ((etaleAt_iff_of_isPullback h (Or.inl hflat) _).mpr
       ((etale_iff_forall_etaleAt c).mp inferInstance _))
   · refine (etale_iff_forall_etaleAt (f ∣_ W)).mpr fun x => ?_
-    refine (etaleAt_iff_of_isPullback (isPullback_morphismRestrict f W).flip (Or.inl hflat) x).mp ?_
+    refine (etaleAt_iff_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f W).flip (Or.inl hflat) x).mp ?_
     by_contra hx
     have hxW : (f ⁻¹ᵁ W).ι.base x ∈ (f ⁻¹ᵁ W : Set U) := by
-      rw [← Scheme.Opens.range_ι]
+      rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
       exact ⟨x, rfl⟩
     exact hxW ⟨_, hx, rfl⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,7 +42,7 @@ injective projections. -/
 theorem injective_π_of_isEssentiallyConstantWith (i : ℤ) {j : ℕᵒᵖ}
     {σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
       (localCohomologyAdicCone.{u, v} A T I i M).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       j σ) {k : ℕ} (hk : j.unop ≤ k) :
     Function.Injective ((localCohomologyAdicCone.{u, v} A T I i M).π.app (op k)).hom := by
@@ -57,7 +57,7 @@ images eventually inside the images of the projections. -/
 theorem exists_range_le_of_isEssentiallyConstantWith (i : ℤ) {j : ℕᵒᵖ}
     {σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
       (localCohomologyAdicCone.{u, v} A T I i M).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       j σ) (m : ℕ) :
     ∃ c : ℕ, ∃ hmc : m ≤ c, ∀ (k : ℕ) (hck : c ≤ k),
@@ -89,7 +89,7 @@ therefore killed by `δ`. -/
 theorem exists_forall_eq_zero_of_inclusion_eq_zero_of_isEssentiallyConstantWith (i : ℤ)
     {j : ℕᵒᵖ} {σ : (localCohomologyAdicTower.{u, v} A T I (i - 1) M).obj j ⟶
       (localCohomologyAdicCone.{u, v} A T I (i - 1) M).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I (i - 1) M)
       (localCohomologyAdicCone.{u, v} A T I (i - 1) M) j σ) (m : ℕ) :
     ∃ c : ℕ, ∃ hmc : m ≤ c, ∀ (k : ℕ) (hck : c ≤ k)
@@ -137,12 +137,12 @@ The kernel condition one degree lower kills the classes dying in `H^i_T(M)`, and
 theorem exists_localCohomology_idealPowerTower_eq_zero_of_isEssentiallyConstantWith (i : ℤ)
     {j₁ : ℕᵒᵖ} {σ₁ : (localCohomologyAdicTower.{u, v} A T I (i - 1) M).obj j₁ ⟶
       (localCohomologyAdicCone.{u, v} A T I (i - 1) M).pt}
-    (h₁ : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h₁ : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I (i - 1) M)
       (localCohomologyAdicCone.{u, v} A T I (i - 1) M) j₁ σ₁)
     {j : ℕᵒᵖ} {σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
       (localCohomologyAdicCone.{u, v} A T I i M).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       j σ) (m : ℕ) :
     ∃ k : ℕ, ∃ hmk : m ≤ k,

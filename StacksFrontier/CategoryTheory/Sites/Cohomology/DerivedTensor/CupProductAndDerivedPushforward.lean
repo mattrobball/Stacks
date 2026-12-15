@@ -149,12 +149,12 @@ lemma hexagon_of_transposes (adj : L ⊣ R) (TY : 𝒟 ⥤ 𝒟 ⥤ 𝒟) (TX : 
 
 end Bookkeeping
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ## The comparison `f_* ⟶ Rf_*` at the localization functor -/
 
@@ -202,7 +202,7 @@ lemma pushforwardComparisonQ_naturality
 
 section Counit
 
-variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
+variable (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -271,7 +271,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor X.O).Additive]
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 include hmos in
 /-- **Stacks 0FPK, site-presented.**  For a morphism of ringed topoi

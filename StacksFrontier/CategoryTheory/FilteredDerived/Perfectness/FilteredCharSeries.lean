@@ -25,8 +25,9 @@ the determinant analogue of `CategoryTheory.FilteredDerived.perfectDerivedTrace_
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits Opposite
 open scoped BigOperators
 
 universe w u v
@@ -427,3 +428,4 @@ public theorem perfectDerivedCharSeries_forgetDF_eq_prod_grDF (R : Type u) [Comm
 end
 
 end CategoryTheory.FilteredDerived
+end Stacks

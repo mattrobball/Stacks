@@ -57,7 +57,7 @@ theorem free_stalk_pullback {X Y : Scheme.{u}} (p : Y ⟶ X) (F : X.Modules) (y 
   let e : (((Scheme.Modules.pullback p).obj F).presheaf.stalk y) ≃ₗ[Y.presheaf.stalk y]
       TensorProduct (X.presheaf.stalk (p y)) (Y.presheaf.stalk y)
         (F.presheaf.stalk (p y)) :=
-    Scheme.Modules.pullbackStalkEquiv p F y
+    AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv p F y
   exact Module.Free.of_equiv e.symm
 
 /-- **A finite stalk stays finite under pullback.** Same proof as `free_stalk_pullback`: the
@@ -73,7 +73,7 @@ theorem finite_stalk_pullback {X Y : Scheme.{u}} (p : Y ⟶ X) (F : X.Modules) (
   let e : (((Scheme.Modules.pullback p).obj F).presheaf.stalk y) ≃ₗ[Y.presheaf.stalk y]
       TensorProduct (X.presheaf.stalk (p y)) (Y.presheaf.stalk y)
         (F.presheaf.stalk (p y)) :=
-    Scheme.Modules.pullbackStalkEquiv p F y
+    AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv p F y
   exact Module.Finite.equiv e.symm
 
 /-- **The rank of a free stalk is unchanged by pullback.** Same proof as `free_stalk_pullback`:
@@ -90,7 +90,7 @@ theorem finrank_stalk_pullback {X Y : Scheme.{u}} (p : Y ⟶ X) (F : X.Modules)
     (p.stalkMap y).hom.toAlgebra
   have : Module.Free (X.presheaf.stalk (p y))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (p y)) := hF
-  exact (LinearEquiv.finrank_eq (Scheme.Modules.pullbackStalkEquiv p F y)).trans
+  exact (LinearEquiv.finrank_eq (AlgebraicGeometry.Scheme.Modules.pullbackStalkEquiv p F y)).trans
     Module.finrank_baseChange
 
 /-- The coproduct of `r` copies of the structure sheaf is the free module on a type equivalent

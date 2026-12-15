@@ -85,13 +85,15 @@ and approximation closure into this one.
 * [Stacks Project, Tag 00EJ](https://stacks.math.columbia.edu/tag/00EJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [Preadditive C] [Preadditive D] [HasBinaryBiproducts C] [HasBinaryBiproducts D]
@@ -113,6 +115,7 @@ def biprodIsoOfAdditiveAux (F : C ⥤ D) [F.Additive] (A B : C) :
 end CategoryTheory.Functor
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {R : Type u} [Ring R] {A B₁ B₂ W D : ModuleCat.{v} R}
 
@@ -180,6 +183,7 @@ theorem shortExact_of_biprodData
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -189,9 +193,9 @@ section Sum
 global sections carries no additive structure of its own, so the sum in which [Stacks, Tag 0998]
 asserts its vanishing locus to be closed is formed here by hand, from the sums of the values and
 the additivity of restriction. -/
-def addGlobalSection (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+def addGlobalSection (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨fun U ↦ globalSectionVal g U + globalSectionVal h U, fun {U V} k ↦ by
       change (X.O.obj.map k).hom (globalSectionVal g U + globalSectionVal h U) = _
       rw [map_add, globalSectionVal_map g k, globalSectionVal_map h k]⟩
@@ -199,7 +203,7 @@ def addGlobalSection (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRing
 /-- The value of the sum `g + h` over `U` is the sum of the values of `g` and `h` over `U`. -/
 @[simp]
 theorem globalSectionVal_addGlobalSection
-    (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
+    (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
     globalSectionVal (addGlobalSection X g h) U =
       globalSectionVal g U + globalSectionVal h U := by
   simp [addGlobalSection, globalSectionVal]
@@ -208,7 +212,7 @@ end Sum
 
 section Transition
 
-variable (h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The sections of `𝒪[1/f]` over an object are the localization of `𝒪(U)` away from the value
 of `f` there**, for the canonical `Algebra` structure of a localization. This is the shape
@@ -313,7 +317,7 @@ theorem awayModulePresheafTransition_app_apply
 localization being determined by its restriction along `𝒪 ⟶ 𝒪[1/f]`. This is what makes the
 sequence of the sum a complex. -/
 theorem awayModulePresheafTransition_comp_eq
-    (h₁ h₂ h₃ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h₁ h₂ h₃ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (d₁ : ∀ U, globalSectionVal h U ∣ globalSectionVal h₁ U)
     (d₁' : ∀ U, globalSectionVal h₁ U ∣ globalSectionVal h₃ U)
     (d₂ : ∀ U, globalSectionVal h U ∣ globalSectionVal h₂ U)
@@ -335,7 +339,7 @@ end Transition
 
 section AddComplex
 
-variable (ha hb hh hhf hhg hhfg : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (ha hb hh hhf hhg hhfg : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (eh : ∀ U, globalSectionVal ha U + globalSectionVal hb U = globalSectionVal hh U)
   (ehf : ∀ U, globalSectionVal hhf U = globalSectionVal hh U * globalSectionVal ha U)
   (ehg : ∀ U, globalSectionVal hhg U = globalSectionVal hh U * globalSectionVal hb U)
@@ -422,7 +426,7 @@ theorem shortExact_awayModulePresheafAddComplex_map (U : X.Cᵒᵖ) :
       (globalSectionVal hh U * globalSectionVal ha U * globalSectionVal hb U)
       ((awayPresheaf hhfg).obj U) := by
     rw [← ehfg U]; infer_instance
-  refine ShortComplex.shortExact_of_biprodData
+  refine CategoryTheory.ShortComplex.shortExact_of_biprodData
     (e.map (biprod.inl : B₁ ⟶ B₁ ⊞ B₂)) (e.map (biprod.inr : B₂ ⟶ B₁ ⊞ B₂))
     (e.map (biprod.fst : B₁ ⊞ B₂ ⟶ B₁)) (e.map (biprod.snd : B₁ ⊞ B₂ ⟶ B₂))
     (e.map α₁) (e.map α₂) (e.map β₁) (e.map β₂)
@@ -510,7 +514,7 @@ def awayModuleAddComplexX₂Iso :
       ((PresheafOfModules.sheafification
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj (awayModulePresheaf X hhg)) :=
     HasBinaryBiproducts.has_binary_biproduct _ _
-  Functor.biprodIsoOfAdditiveAux
+  CategoryTheory.Functor.biprodIsoOfAdditiveAux
       (PresheafOfModules.sheafification (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj))
       (awayModulePresheaf X hhf) (awayModulePresheaf X hhg) ≪≫
     biprod.mapIso (awaySheafificationIsoAwayModule X hhf) (awaySheafificationIsoAwayModule X hhg)
@@ -573,7 +577,7 @@ It is stated here rather than beside `isRightOrthogonalAway_mulGlobalSection` in
 @[stacks 0998 "closure under multiplication, at the membership condition"]
 theorem memVanishingIdeal_mulGlobalSection_of_memVanishingIdeal
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (H : MemVanishingIdeal X K h) :
     MemVanishingIdeal X K (mulGlobalSection X g h) :=
   memVanishingIdeal_mulGlobalSection X K g h
@@ -594,7 +598,7 @@ Nothing is assumed of `K`, of `a` or of `b`. -/
 @[stacks 0998 "closure under addition"]
 theorem memVanishingIdeal_addGlobalSection
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (a b : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (a b : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (Ha : MemVanishingIdeal X K a) (Hb : MemVanishingIdeal X K b) :
     MemVanishingIdeal X K (addGlobalSection X a b) := by
   set hh := addGlobalSection X a b with hhdef
@@ -629,7 +633,7 @@ theorem memVanishingIdeal_addGlobalSection
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         (awayModule X hhf ⊞ awayModule X hhg)))).obj K) :=
     (isZero_derivedSheafHom_iff_of_iso X K
-      (Functor.biprodIsoOfAdditiveAux (DerivedCategory.singleFunctor
+      (CategoryTheory.Functor.biprodIsoOfAdditiveAux (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0)
         (awayModule X hhf) (awayModule X hhg))).2
       (isZero_derivedSheafHom_biprod X K _ _ m₁ m₂)
@@ -648,7 +652,7 @@ theorem memVanishingIdeal_addGlobalSection
 `AlgebraicGeometry.RingedSite.memVanishingIdeal_addGlobalSection`. -/
 theorem isRightOrthogonalAway_addGlobalSection
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (a b : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (a b : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (Ha : MemVanishingIdeal X K a) (Hb : MemVanishingIdeal X K b) :
     IsRightOrthogonalAway X K (addGlobalSection X a b) :=
   isZero_derivedSheafHom_awayRestrictScalars_of_isZero X (addGlobalSection X a b) K
@@ -665,7 +669,7 @@ additivity, a local section of a finitely generated ideal sheaf being only local
 `𝒪`-combination of the generators. -/
 theorem memVanishingIdeal_over_addGlobalSection (U : X.C)
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (over X U).O)))
-    (a b : Presheaf.globalSections ((over X U).O.obj ⋙ forget CommRingCat.{u}))
+    (a b : CategoryTheory.Presheaf.globalSections ((over X U).O.obj ⋙ forget CommRingCat.{u}))
     (Ha : MemVanishingIdeal (over X U) K a) (Hb : MemVanishingIdeal (over X U) K b) :
     MemVanishingIdeal (over X U) K (addGlobalSection (over X U) a b) :=
   memVanishingIdeal_addGlobalSection (over X U) K a b Ha Hb
@@ -675,3 +679,4 @@ end Additivity
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

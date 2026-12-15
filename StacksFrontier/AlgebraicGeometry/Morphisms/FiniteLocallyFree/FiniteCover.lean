@@ -244,7 +244,7 @@ theorem exists_finiteLocallyFree_cover_closedImmersion
     simp [monicRelation, P]
   have hJ : monicRelationIdeal P = Ideal.span (Set.range fun i : Fin n ↦
       ∏ j : Fin (d i), (MvPolynomial.X i - MvPolynomial.C (α i j))) := by
-    rw [monicRelationIdeal, funext hrel]
+    rw [monicRelationIdeal, _root_.funext hrel]
   have hP : ∀ i, (P i).Monic := fun i ↦
     Polynomial.monic_prod_of_monic Finset.univ _ fun j _ ↦ Polynomial.monic_X_sub_C (α i j)
   obtain ⟨hCfinite, hCfree⟩ := finite_free_monicRelationQuotient n P hP

@@ -82,9 +82,10 @@ as a morphism of ringed spaces, which is the form in which the source defines `L
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open TopologicalSpace
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap
   inverseImageSheaf inverseImageStructureMap homEquiv_inverseImageStructureMap)
@@ -92,23 +93,24 @@ open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap
 universe u t
 
 namespace AlgebraicGeometry.SchemeOverRing
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The structure morphism of a scheme over `Λ`, read as a morphism of ringed spaces. -/
-abbrev structureRingedSpaceHom : X.toRingedSpace ⟶ (Spec (CommRingCat.of Λ)).toRingedSpace :=
+abbrev structureRingedSpaceHom : X.toRingedSpace ⟶ (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace :=
   Stacks.Smooth.ringedSpaceHom p
 
 /-- `𝒪_X`, typed as a sheaf of commutative rings on the site of open subsets of `X` rather than
 as a sheaf on the space `X`. The two types are definitionally equal; only in this one is the
 site, and with it every universe, written out. -/
-def structureSheafOfSite (X : Scheme.{u}) :
+def structureSheafOfSite (X : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u} :=
   X.sheaf
 
 /-- The constant sheaf `Λ̲` of commutative rings with value `Λ` on the small Zariski site of a
 scheme `X`: the sheafification of the constant presheaf. -/
-def constantBaseSheaf (Λ : Type u) [CommRing Λ] (X : Scheme.{u}) :
+def constantBaseSheaf (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u} :=
   (constantSheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}).obj (CommRingCat.of Λ)
 
@@ -125,12 +127,12 @@ def pullbackStructureMap : pullbackStructureSheaf Λ p ⟶ structureSheafOfSite 
 /-- The ring map `Λ ≅ Γ(Spec Λ, 𝒪) ⟶ Γ(X, p⁻¹𝒪_{Spec Λ})` given by the unit of the
 inverse-image adjunction read on the whole space. -/
 def pullbackUnitTop : CommRingCat.of Λ ⟶ (pullbackStructureSheaf Λ p).obj.obj (op ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
     ((sheafAdjunction (structureRingedSpaceHom Λ p)).unit.app
-      (Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom.app (op ⊤)
+      (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom.app (op ⊤)
 
 /-- The constant-sheaf adjunction on the small Zariski site of `X`, at the terminal open. -/
-def constantAdjunction (X : Scheme.{u}) :
+def constantAdjunction (X : AlgebraicGeometry.Scheme.{u}) :
     constantSheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u} ⊣
       (sheafSections (Opens.grothendieckTopology ↥X) CommRingCat.{u}).obj (op ⊤) :=
   constantSheafAdj (Opens.grothendieckTopology ↥X) CommRingCat.{u}
@@ -150,7 +152,7 @@ def constantStructureMap : constantBaseSheaf Λ X ⟶ structureSheafOfSite X :=
 /-- The `Λ`-algebra structure `Λ ≅ Γ(Spec Λ, 𝒪) ⟶ Γ(X, 𝒪_X)` on global sections determined by
 the structure morphism. -/
 def globalStructureMap : CommRingCat.of Λ ⟶ (structureSheafOfSite X).obj.obj (op ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ p.appTop
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ p.appTop
 
 /-- The `Λ`-algebra structure of `constantStructureMap` is the one named by the ring map
 `Λ ≅ Γ(Spec Λ, 𝒪) ⟶ Γ(X, 𝒪_X)` on global sections, so it is the structure `p` itself
@@ -162,10 +164,10 @@ theorem constantStructureMap_eq :
   have key := homEquiv_inverseImageStructureMap (structureRingedSpaceHom Λ p)
   rw [Adjunction.homEquiv_unit] at key
   have hsec : ((sheafAdjunction (structureRingedSpaceHom Λ p)).unit.app
-        (Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom.app (op ⊤) ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom.app (op ⊤) ≫
       (pullbackStructureMap Λ p).hom.app (op ⊤) = p.appTop := by
     have h2 : ((sheafAdjunction (structureRingedSpaceHom Λ p)).unit.app
-          (Spec (CommRingCat.of Λ)).toRingedSpace.sheaf ≫
+          (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace.sheaf ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} (structureRingedSpaceHom Λ p).hom.base).map
           (inverseImageStructureMap (structureRingedSpaceHom Λ p))).hom.app (op ⊤) =
         (structureSheafMap (structureRingedSpaceHom Λ p)).hom.app (op ⊤) := by rw [key]
@@ -174,7 +176,7 @@ theorem constantStructureMap_eq :
       ((sheafSections (Opens.grothendieckTopology ↥X) CommRingCat.{u}).obj (op ⊤)).map
         (pullbackStructureMap Λ p) = globalStructureMap Λ p :=
     (Category.assoc _ _ _).trans
-      (congrArg (CategoryStruct.comp (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv) hsec)
+      (congrArg (CategoryStruct.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv) hsec)
   exact ((constantAdjunction X).homEquiv_naturality_right_symm (pullbackUnitTop Λ p)
       (pullbackStructureMap Λ p)).symm.trans
     (congrArg
@@ -270,3 +272,4 @@ theorem isIso_constantComparison_iff
 end AlgebraicGeometry.SchemeOverRing
 
 end
+end Stacks

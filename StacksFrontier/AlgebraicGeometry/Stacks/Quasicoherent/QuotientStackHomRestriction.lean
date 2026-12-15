@@ -74,15 +74,17 @@ naturality of the comparison maps of equation 076R in the module,
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 section Glue
@@ -92,7 +94,7 @@ attribute [local instance] FibredSite.objModule
 variable {F H : QuotientStackModules G} (φ : quotientStackObjectRestriction G F ⟶
     quotientStackObjectRestriction G H) (χ : quotientStackArrowRestriction G F ⟶
         quotientStackArrowRestriction G H)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- Sections of a module on `[U/R]` restrict along a composite in two steps. -/
 private theorem map_comp_op_apply_of_eq (M : QuotientStackModules G) {a b c : (quotientStack G).obj}
@@ -162,7 +164,7 @@ instance : (chartedPointFunctor G).IsCoverDense (quotientStackFppfTopology G) :=
 /-- The sheaf of sets of sections of a module on the fppf site of `[U/R]`. -/
 noncomputable abbrev quotientStackSectionsSheaf (M : QuotientStackModules G) : Sheaf
     (quotientStackFppfTopology G) (Type u) :=
-  ⟨M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}, M.isSheaf_sections⟩
+  ⟨M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}, (SheafOfModules.isSheaf_sections M)⟩
 
 /-- A section of a module on `[U/R]` is determined by its restrictions to charted points. -/
 theorem quotientStackSections_ext (M : QuotientStackModules G) {y : (quotientStack G).obj} {σ τ :
@@ -319,7 +321,7 @@ section Restriction
 
 attribute [local instance] FibredSite.objModule
 
-variable {F H : QuotientStackModules G} (hF : F.IsQuasicoherentOnSite)
+variable {F H : QuotientStackModules G} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- A morphism of modules is, over a charted point, the extension of its restriction to `U`. -/
 theorem app_eq_chartedExtension (ψ : F ⟶ H) (c : ChartedPoint G)
@@ -438,3 +440,4 @@ theorem quotientStackObjectRestrictionMap_injective_and_range
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -16,7 +16,8 @@ and 2-isomorphisms over identities, is in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -55,3 +56,4 @@ theorem amelioration_unique
       ⟨Functor.associator b (Functor.inv b) a ≪≫
         Functor.isoWhiskerRight b.asEquivalence.unitIso.symm a ≪≫
         Functor.leftUnitor a⟩⟩
+end Stacks

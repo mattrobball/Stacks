@@ -55,7 +55,7 @@ namespace AlgebraicGeometry.SemistableReduction
 
 /-- In a discrete valuation ring the fraction field is the localization away from a
 uniformizer. -/
-private theorem away_fractionRing_of_dvr
+private theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.away_fractionRing_of_dvr
     (A K : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     (π : A) (hπ : Irreducible π) : IsLocalization.Away π K := by
@@ -77,7 +77,7 @@ private theorem away_fractionRing_of_dvr
 
 /-- The punctured spectrum of a local domain with principal maximal ideal is the basic open of
 a generator. -/
-private theorem puncturedSpectrum_eq_basicOpen_of_uniformizer
+private theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.puncturedSpectrum_eq_basicOpen_of_uniformizer
     (A : Type u) [CommRing A] [IsLocalRing A] [IsDomain A]
     (π : A) (hgen : IsLocalRing.maximalIdeal A = Ideal.span {π}) :
     Stacks.Divisors.puncturedSpectrum A = PrimeSpectrum.basicOpen π := by
@@ -101,7 +101,7 @@ private theorem puncturedSpectrum_eq_basicOpen_of_uniformizer
 
 /-- The image of the spectrum of a localization away from an element is that element's basic
 open. -/
-private theorem opensRange_specMap_away
+private theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.opensRange_specMap_away
     (A L : Type u) [CommRing A] [CommRing L] [Algebra A L]
     (π : A) [IsLocalization.Away π L]
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A L)))] :
@@ -114,7 +114,7 @@ private theorem opensRange_specMap_away
   rfl
 
 /-- The inverse image of the range of an open immersion is the pullback along it. -/
-private noncomputable def complementPullbackIso
+private noncomputable def _root_.Stacks.AlgebraicGeometry.SemistableReduction.complementPullbackIso
     {A : Type u} [CommRing A] [IsLocalRing A] {Y Z : Scheme.{u}}
     (q : Y ⟶ Spec (.of A)) (U : (Spec (.of A)).Opens) (j : Z ⟶ Spec (.of A))
     [IsOpenImmersion j] (hU : U = j.opensRange) :
@@ -127,7 +127,7 @@ private noncomputable def complementPullbackIso
   exact IsOpenImmersion.isoOfRangeEq W.ι (pullback.fst q j) hrange
 
 /-- Associativity of iterated pullbacks, in the form needed to compose two base changes. -/
-private noncomputable def pullbackCompIso
+private noncomputable def _root_.Stacks.AlgebraicGeometry.SemistableReduction.pullbackCompIso
     {S T U X : Scheme.{u}} (p : X ⟶ S) (i : T ⟶ S) (j : U ⟶ T) :
     pullback (pullback.snd p i) j ≅ pullback p (j ≫ i) := by
   let s := pullbackSymmetry p i
@@ -140,7 +140,7 @@ private noncomputable def pullbackCompIso
 
 
 /-- Replace a pullback along a composite by a pullback along an identified fibre. -/
-private noncomputable def changeFiberIso
+private noncomputable def _root_.Stacks.AlgebraicGeometry.SemistableReduction.changeFiberIso
     {S T U X V : Scheme.{u}} (p : X ⟶ S) (i : T ⟶ S) (v : V ⟶ T)
     (e : V ≅ pullback p i) (he : e.hom ≫ pullback.snd p i = v) (j : U ⟶ T) :
     pullback p (j ≫ i) ≅ pullback v j := by
@@ -155,18 +155,18 @@ private noncomputable def changeFiberIso
       (pullbackSymmetry v j).symm
 
 /-- The open complement of the special fibre of a scheme over a local ring. -/
-public noncomputable def complementSpecialFiber {A : Type u} [CommRing A] [IsLocalRing A]
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SemistableReduction.complementSpecialFiber {A : Type u} [CommRing A] [IsLocalRing A]
     {Y : Scheme.{u}} (q : Y ⟶ Spec (.of A)) : Scheme.{u} :=
   (q ⁻¹ᵁ Stacks.Divisors.puncturedSpectrum A).toScheme
 
 /-- If the generic fibre of an `R`-scheme is identified, over the fraction field `K`, with a
 geometrically normal `K`-scheme, then the complement of the special fibre after base change
 to the completion of the discrete valuation ring `R` is normal. -/
-public theorem isNormal_complementSpecialFiber_baseChange_adicCompletion
+public theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.isNormal_complementSpecialFiber_baseChange_adicCompletion
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Algebra R K] [IsFractionRing R K]
     (V X : Scheme.{u}) (v : V ⟶ Spec (.of K))
-    (hV : IsGeometricallyNormal v)
+    (hV : Stacks.AlgebraicGeometry.IsGeometricallyNormal v)
     (p : X ⟶ Spec (.of R))
     (e : V ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (he : e.hom ≫ pullback.snd p
@@ -176,11 +176,11 @@ public theorem isNormal_complementSpecialFiber_baseChange_adicCompletion
       Spec.map (CommRingCat.ofHom (algebraMap R Rhat))
     let Y : Scheme.{u} := pullback p i
     let q : Y ⟶ Spec (.of Rhat) := pullback.snd p i
-    IsNormal (complementSpecialFiber q) := by
+    Stacks.AlgebraicGeometry.IsNormal (Stacks.AlgebraicGeometry.SemistableReduction.complementSpecialFiber q) := by
   dsimp only
   let A := AdicCompletion (IsLocalRing.maximalIdeal R) R
   have hRhat :=
-    (isDiscreteValuationRing_iff_adicCompletion_maximalIdeal (A := R)).mp
+    (Stacks.isDiscreteValuationRing_iff_adicCompletion_maximalIdeal (A := R)).mp
       ⟨inferInstance, inferInstance⟩
   have : IsDomain A := hRhat.choose
   have : IsDiscreteValuationRing A := hRhat.choose_spec
@@ -205,11 +205,11 @@ public theorem isNormal_complementSpecialFiber_baseChange_adicCompletion
   let ell : Spec (.of L) ⟶ Spec (.of K) :=
     Spec.map (CommRingCat.ofHom (algebraMap K L))
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible A
-  have : IsLocalization.Away π L := away_fractionRing_of_dvr A L π hπ
+  have : IsLocalization.Away π L := Stacks.AlgebraicGeometry.SemistableReduction.away_fractionRing_of_dvr A L π hπ
   have : IsOpenImmersion iL := IsOpenImmersion.of_isLocalization π
   have hjrange : iL.opensRange = Stacks.Divisors.puncturedSpectrum A := by
-    rw [opensRange_specMap_away A L π,
-      puncturedSpectrum_eq_basicOpen_of_uniformizer A π hπ.maximalIdeal_eq]
+    rw [Stacks.AlgebraicGeometry.SemistableReduction.opensRange_specMap_away A L π,
+      Stacks.AlgebraicGeometry.SemistableReduction.puncturedSpectrum_eq_basicOpen_of_uniformizer A π hπ.maximalIdeal_eq]
   have hbase : iL ≫ iA = ell ≫ iK := by
     dsimp only [iL, iA, ell, iK]
     rw [← Spec.map_comp, ← Spec.map_comp]
@@ -219,14 +219,14 @@ public theorem isNormal_complementSpecialFiber_baseChange_adicCompletion
       algebraMap A L (algebraMap R A r) = algebraMap R L r :=
         (Algebra.compHom_algebraMap_apply L (algebraMap R A) r).symm
       _ = klift (algebraMap R K r) := (IsFractionRing.lift_algebraMap hRL r).symm
-  have : IsNormal (Spec (.of L)) := isNormal_spec_of_isIntegrallyClosed L
-  have : IsNormal (pullback v ell) := isNormal_pullback_of_isGeometricallyNormal v ell hV
-  exact isNormal_of_iso
-    (complementPullbackIso (pullback.snd p iA) (Stacks.Divisors.puncturedSpectrum A) iL
+  have : Stacks.AlgebraicGeometry.IsNormal (Spec (.of L)) := Stacks.AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed L
+  have : Stacks.AlgebraicGeometry.IsNormal (pullback v ell) := Stacks.AlgebraicGeometry.isNormal_pullback_of_isGeometricallyNormal v ell hV
+  exact Stacks.AlgebraicGeometry.isNormal_of_iso
+    (Stacks.AlgebraicGeometry.SemistableReduction.complementPullbackIso (pullback.snd p iA) (Stacks.Divisors.puncturedSpectrum A) iL
         hjrange.symm ≪≫
-      (changeFiberIso p iA (pullback.snd p iA) (Iso.refl _) (by simp) iL).symm ≪≫
+      (Stacks.AlgebraicGeometry.SemistableReduction.changeFiberIso p iA (pullback.snd p iA) (Iso.refl _) (by simp) iL).symm ≪≫
       pullback.congrHom (f₁ := p) (f₂ := p) (g₁ := iL ≫ iA) (g₂ := ell ≫ iK) rfl hbase ≪≫
-      changeFiberIso p iK v e he ell)
+      Stacks.AlgebraicGeometry.SemistableReduction.changeFiberIso p iK v e he ell)
 
 end AlgebraicGeometry.SemistableReduction
 

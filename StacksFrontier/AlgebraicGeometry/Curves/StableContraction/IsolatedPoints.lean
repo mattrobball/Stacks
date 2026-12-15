@@ -129,7 +129,7 @@ theorem ringKrullDim_stalk_eq_one_of_forall_not_isClopen (f : Z ⟶ Spec (.of k)
     ringKrullDim (Z.presheaf.stalk z) = 1 := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian Z := { }
+  have : AlgebraicGeometry.IsNoetherian Z := { }
   refine Stacks.CurveProjectiveCompletion.ringKrullDim_stalk_eq_one_of_notMem_genericPoints k f
     hdim (U := genericPoints Z) le_rfl fun hg => hiso z ⟨hz, ?_⟩
   have hcomp : ({z} : Set Z) ∈ irreducibleComponents Z := by
@@ -172,7 +172,7 @@ theorem isIso_app_of_isIso_unitToPushforwardObjUnit
 theorem isIso_unitToPushforwardObjUnit_morphismRestrict
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) (V : Y.Opens) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit (c ∣_ V).toRingCatSheafHom) := by
-  refine isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W => ?_
+  refine AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W => ?_
   have : IsIso ((c ∣_ V).app W.unop) := by
     rw [morphismRestrict_app]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _
@@ -287,15 +287,15 @@ variable {Z : Scheme.{u}}
 
 /-- Tensor powers of isomorphic modules are isomorphic. -/
 def tensorSheafNPowIsoOfIso {L M : Z.Modules} (e : L ≅ M) :
-    (n : ℕ) → ((tensorSheafNPow Z.toRingedSpace L n : Z.Modules) ≅
-      (tensorSheafNPow Z.toRingedSpace M n : Z.Modules))
+    (n : ℕ) → ((AlgebraicGeometry.tensorSheafNPow Z.toRingedSpace L n : Z.Modules) ≅
+      (AlgebraicGeometry.tensorSheafNPow Z.toRingedSpace M n : Z.Modules))
   | 0 => Iso.refl _
-  | n + 1 => tensorSheafMapIso Z.toRingedSpace (tensorSheafNPowIsoOfIso e n) e
+  | n + 1 => AlgebraicGeometry.tensorSheafMapIso Z.toRingedSpace (tensorSheafNPowIsoOfIso e n) e
 
 /-- Restriction to an open commutes with tensor powers: `(ℒ^{⊗ n})|_W ≅ (ℒ|_W)^{⊗ n}`. -/
 def restrictTensorSheafNPowIso (W : Z.Opens) (L : Z.Modules) (n : ℕ) :
-    Scheme.Modules.restrict (tensorSheafNPow Z.toRingedSpace L n : Z.Modules) W.ι ≅
-      (tensorSheafNPow W.toScheme.toRingedSpace (L.restrict W.ι) n : W.toScheme.Modules) :=
+    Scheme.Modules.restrict (AlgebraicGeometry.tensorSheafNPow Z.toRingedSpace L n : Z.Modules) W.ι ≅
+      (AlgebraicGeometry.tensorSheafNPow W.toScheme.toRingedSpace (L.restrict W.ι) n : W.toScheme.Modules) :=
   (Scheme.Modules.restrictFunctorIsoPullback W.ι).app _ ≪≫ pullbackTensorSheafNPowIso W.ι L n ≪≫
     tensorSheafNPowIsoOfIso ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app L).symm n
 
@@ -307,9 +307,9 @@ def restrictRestrictIso {W U : Z.Opens} (h : W ≤ U) (M : Z.Modules) :
 
 /-- Finite local freeness of rank `r` on `U` passes to an open `W ⊆ U`. -/
 theorem isFiniteLocallyFreeOfRank_restrict_of_le {W U : Z.Opens} (h : W ≤ U) (M : Z.Modules)
-    (r : ℕ) [hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.restrict U.ι) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.restrict W.ι) r := by
-  rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at hM ⊢
+    (r : ℕ) [hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.restrict U.ι) r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.restrict W.ι) r := by
+  rw [← AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at hM ⊢
   exact (hM.restrict (Z.homOfLE h)).of_iso (restrictRestrictIso h M).symm
 
 end Modules
@@ -326,12 +326,12 @@ theorem isZero_cohomologyOverField_tensorSheafNPow_dualizing_restrict
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) {U V : X.Opens} (hdisj : U ⊓ V = ⊥)
     (hcov : U ⊔ V = ⊤) {f' : U.toScheme ⟶ Spec (.of k)} [IsProper f'] (hf' : U.ι ≫ f = f')
     (n i : ℕ)
-    (h : IsZero (cohomologyOverField k f
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n) i)) :
-    IsZero (cohomologyOverField k f'
-      (tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n) i) :=
-  (isZero_cohomologyOverField_restrict_of_isZero f hdisj hcov hf' _ i h).of_iso
-    (cohomologyOverFieldIso k f' (tensorSheafNPowIsoOfIso
+    (h : IsZero (AlgebraicGeometry.cohomologyOverField k f
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n) i)) :
+    IsZero (AlgebraicGeometry.cohomologyOverField k f'
+      (AlgebraicGeometry.tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n) i) :=
+  (AlgebraicGeometry.isZero_cohomologyOverField_restrict_of_isZero f hdisj hcov hf' _ i h).of_iso
+    (AlgebraicGeometry.cohomologyOverFieldIso k f' (tensorSheafNPowIsoOfIso
       (dualizingSheafOverFieldClopenIso f hdim hdisj hcov hf') n ≪≫
       (restrictTensorSheafNPowIso U _ n).symm) i)
 
@@ -341,17 +341,17 @@ def generatingSectionsTensorSheafNPowDualizingRestrict
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) {U V : X.Opens} (hdisj : U ⊓ V = ⊥)
     (hcov : U ⊔ V = ⊤) {f' : U.toScheme ⟶ Spec (.of k)} [IsProper f'] (hf' : U.ι ≫ f = f')
     (n : ℕ) (σ : SheafOfModules.GeneratingSections
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n : X.Modules)) :
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n : X.Modules)) :
     SheafOfModules.GeneratingSections
-      (tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n :
+      (AlgebraicGeometry.tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n :
         U.toScheme.Modules) :=
   let e : Scheme.Modules.restrict
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n : X.Modules) U.ι ≅
-      (tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n :
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField f) n : X.Modules) U.ι ≅
+      (AlgebraicGeometry.tensorSheafNPow U.toScheme.toRingedSpace (dualizingSheafOverField f') n :
         U.toScheme.Modules) :=
     restrictTensorSheafNPowIso U _ n ≪≫ (tensorSheafNPowIsoOfIso
       (dualizingSheafOverFieldClopenIso f hdim hdisj hcov hf') n).symm
-  SheafOfModules.GeneratingSections.equivOfIso e (Scheme.Modules.generatingSectionsRestrict σ U)
+  SheafOfModules.GeneratingSections.equivOfIso e (AlgebraicGeometry.Scheme.Modules.generatingSectionsRestrict σ U)
 
 /-- **The dualizing sheaf of an open and closed piece contained in `U` is finite locally free of
 rank one when that of `U` is.** -/
@@ -360,14 +360,14 @@ theorem isFiniteLocallyFreeOfRank_dualizingSheafOverField_of_le
     (hcov : U ⊔ V = ⊤) (hdisj' : W ⊓ W' = ⊥) (hcov' : W ⊔ W' = ⊤) (hWU : W ≤ U)
     {fU : U.toScheme ⟶ Spec (.of k)} [IsProper fU] (hfU : U.ι ≫ f = fU)
     {fW : W.toScheme ⟶ Spec (.of k)} [IsProper fW] (hfW : W.ι ≫ f = fW)
-    [hU : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField fU) 1] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField fW) 1 := by
-  have h1 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [hU : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField fU) 1] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField fW) 1 := by
+  have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((dualizingSheafOverField f).restrict U.ι) 1 := by
-    rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at hU ⊢
+    rw [← AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at hU ⊢
     exact hU.of_iso (dualizingSheafOverFieldClopenIso f hdim hdisj hcov hfU)
   have h2 := isFiniteLocallyFreeOfRank_restrict_of_le hWU (dualizingSheafOverField f) 1
-  rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at h2 ⊢
+  rw [← AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff] at h2 ⊢
   exact h2.of_iso (dualizingSheafOverFieldClopenIso f hdim hdisj' hcov' hfW).symm
 
 end Dualizing
@@ -383,23 +383,23 @@ proper scheme of dimension at most one: `χ(ω^{⊗ (n+1)}) = (n+1)(χ(ω) - χ(
 = -(2n+1) χ(𝒪) < 0`, as `χ(ω) = -χ(𝒪)`, whereas `χ = h^0 ≥ 0` if `H^1` vanished. -/
 theorem not_isZero_cohomologyOverField_one_tensorSheafNPow_dualizingSheafOverField
     (hdim : topologicalKrullDim Z ≤ 1)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField f) 1]
-    (hχ : 0 < @eulerCharacteristic k _ Z f _ _ (isCoherent_unit k f)) (n : ℕ) :
-    ¬ IsZero (cohomologyOverField k f
-      (tensorSheafNPow Z.toRingedSpace (dualizingSheafOverField f) (n + 1)) 1) := by
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField f) 1]
+    (hχ : 0 < @AlgebraicGeometry.eulerCharacteristic k _ Z f _ _ (isCoherent_unit k f)) (n : ℕ) :
+    ¬ IsZero (AlgebraicGeometry.cohomologyOverField k f
+      (AlgebraicGeometry.tensorSheafNPow Z.toRingedSpace (dualizingSheafOverField f) (n + 1)) 1) := by
   intro hH1
   have hχω := eulerCharacteristic_dualizingSheafOverField k f hdim
   have hM := eulerCharacteristic_tensorSheafNPow k f hdim (dualizingSheafOverField f) (n + 1)
-  let M : Z.Modules := tensorSheafNPow Z.toRingedSpace (dualizingSheafOverField f) (n + 1)
-  have h2M := finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f M
-    (isZero_cohomologyOverField_two_le k f hdim M)
-  have hM1 : Module.finrank k (cohomologyOverField k f M 1) = 0 :=
+  let M : Z.Modules := AlgebraicGeometry.tensorSheafNPow Z.toRingedSpace (dualizingSheafOverField f) (n + 1)
+  have h2M := AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f M
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim M)
+  have hM1 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f M 1) = 0 :=
     have := ModuleCat.subsingleton_of_isZero hH1
     Module.finrank_zero_of_subsingleton
-  unfold eulerCharacteristic at hM hχω hχ
-  have h0 : (0 : ℤ) ≤ Module.finrank k (cohomologyOverField k f M 0) := Nat.cast_nonneg _
+  unfold AlgebraicGeometry.eulerCharacteristic at hM hχω hχ
+  have h0 : (0 : ℤ) ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f M 0) := Nat.cast_nonneg _
   rw [hM1, Nat.cast_zero, sub_zero] at h2M
-  have key : (Module.finrank k (cohomologyOverField k f M 0) : ℤ) = _ := h2M.symm.trans hM
+  have key : (Module.finrank k (AlgebraicGeometry.cohomologyOverField k f M 0) : ℤ) = _ := h2M.symm.trans hM
   rw [hχω] at key
   push_cast at key
   nlinarith
@@ -450,11 +450,11 @@ theorem eq_bot_of_subset_isolatedPoints [IsProper (c ≫ g)] [IsProper g]
     {W W' : Y.Opens} (hdisj : W ⊓ W' = ⊥) (hcov : W ⊔ W' = ⊤)
     (hW : (W : Set Y) ⊆ isolatedPoints Y)
     [IsProper ((c ∣_ W) ≫ (W.ι ≫ g))]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualizingSheafOverField ((c ∣_ W) ≫ (W.ι ≫ g))) 1]
     (n : ℕ)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1)) :
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1)) :
     W = ⊥ := by
   by_contra hne
   have : IsProper c := IsProper.of_comp c g
@@ -476,7 +476,7 @@ theorem eq_bot_of_subset_isolatedPoints [IsProper (c ≫ g)] [IsProper g]
     hRO (@asIso _ _ _ _ _ hO').symm).some
   have χO := @eulerCharacteristic_eq_of_derivedPushforwardIso k _ _ _ (c ∣_ W) (W.ι ≫ g) _ _ _
     (isCoherent_unit k ((c ∣_ W) ≫ (W.ι ≫ g))) _ (isCoherent_unit k (W.ι ≫ g)) θO
-  have hpos := eulerCharacteristic_unit_pos_of_topologicalKrullDim_le_zero k (W.ι ≫ g)
+  have hpos := AlgebraicGeometry.eulerCharacteristic_unit_pos_of_topologicalKrullDim_le_zero k (W.ι ≫ g)
     (topologicalKrullDim_le_zero_of_subset_isolatedPoints hW) (isCoherent_unit k (W.ι ≫ g))
   rw [← χO] at hpos
   exact not_isZero_cohomologyOverField_one_tensorSheafNPow_dualizingSheafOverField
@@ -516,11 +516,11 @@ private theorem isClopen_singleton_of_isClopen_singleton_image [IsProper (c ≫ 
     {UX ZX : X.Opens} (hdisjX : UX ⊓ ZX = ⊥) (hcovX : UX ⊔ ZX = ⊤)
     (hZX : (ZX : Set X) = isolatedPoints X)
     [IsProper (UX.ι ≫ c ≫ g)]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualizingSheafOverField (UX.ι ≫ c ≫ g)) 1]
     (n : ℕ)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
     {x : X} (hx : IsClopen ({c x} : Set Y)) : IsClopen ({x} : Set X) := by
   have : IsProper c := IsProper.of_comp c g
   by_contra hnx
@@ -568,8 +568,8 @@ complement `U` are, both being pushed forward from `U`. -/
 private def isoOfRestrictIsoOfIsZero {U V : X.Opens} (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤)
     {M N : X.Modules} (hM : IsZero (M.restrict V.ι)) (hN : IsZero (N.restrict V.ι))
     (e : M.restrict U.ι ≅ N.restrict U.ι) : M ≅ N :=
-  haveI := Scheme.Modules.isIso_restrictAdjunction_unit_app_of_isZero hdisj hcov _ hM
-  haveI := Scheme.Modules.isIso_restrictAdjunction_unit_app_of_isZero hdisj hcov _ hN
+  haveI := AlgebraicGeometry.Scheme.Modules.isIso_restrictAdjunction_unit_app_of_isZero hdisj hcov _ hM
+  haveI := AlgebraicGeometry.Scheme.Modules.isIso_restrictAdjunction_unit_app_of_isZero hdisj hcov _ hN
   asIso ((Scheme.Modules.restrictAdjunction U.ι).unit.app M) ≪≫
     (Scheme.Modules.pushforward U.ι).mapIso e ≪≫
     (asIso ((Scheme.Modules.restrictAdjunction U.ι).unit.app N)).symm
@@ -597,7 +597,7 @@ and `Y = V_Y ⊔ Z_Y` with `Z_X`, `Z_Y` the sets of isolated points. Then:
    closed pieces, so `(c ∣_ V_Y)^*ω_{V_Y} ≅ ω_{c⁻¹V_Y}`;
 4. the dualizing sheaves of the zero-dimensional pieces `c⁻¹(Z_Y)` and `Z_Y` vanish, so both
    `c^*ω_Y` and `ω_X` are pushed forward from `c⁻¹(V_Y)`, where they agree by 3. -/
-theorem nonempty_pullback_iso_of_isolatedPoints [IsProper (c ≫ g)] [IsProper g] [IsReduced X]
+theorem nonempty_pullback_iso_of_isolatedPoints [IsProper (c ≫ g)] [IsProper g] [AlgebraicGeometry.IsReduced X]
     (hdimX : topologicalKrullDim X ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
@@ -607,15 +607,15 @@ theorem nonempty_pullback_iso_of_isolatedPoints [IsProper (c ≫ g)] [IsProper g
     {VY ZY : Y.Opens} (hdisjY : VY ⊓ ZY = ⊥) (hcovY : VY ⊔ ZY = ⊤)
     (hZY : (ZY : Set Y) = isolatedPoints Y)
     [IsProper (UX.ι ≫ c ≫ g)] [IsProper (VY.ι ≫ g)]
-    [hωU : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [hωU : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualizingSheafOverField (UX.ι ≫ c ≫ g)) 1]
-    [hωV : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [hωV : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualizingSheafOverField (VY.ι ≫ g)) 1]
     (n : ℕ)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
     (σ : SheafOfModules.GeneratingSections
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) : X.Modules)) :
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) : X.Modules)) :
     Nonempty ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g) ≅
       dualizingSheafOverField (c ≫ g)) := by
   have : IsProper c := IsProper.of_comp c g

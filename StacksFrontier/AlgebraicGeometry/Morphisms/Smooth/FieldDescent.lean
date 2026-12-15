@@ -31,23 +31,25 @@ latter over `L` gives smoothness of the former over `K`. It carries no `@[stacks
 being a consequence of flat descent and not a clause of any tag.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Smoothness over a field descends along a field extension.** If the base change
 `X_K ⟶ Spec K` of `f : X ⟶ Spec k` along a field extension `K/k` is smooth, then so is `f`. -/
 theorem smooth_of_smooth_pullback_snd_spec_algebraMap
-    (h : Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) : Smooth f := by
+    (h : AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) : AlgebraicGeometry.Smooth f := by
   refine MorphismProperty.of_pullback_snd_of_descendsAlong
-    (P := @Smooth) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ?_ h
+    (P := @AlgebraicGeometry.Smooth) (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) ?_ h
   obtain ⟨hs, hfl, hqc⟩ := Stacks.QuasiProjectiveFieldDescent.faithfullyFlat_extensionMap k K
   exact ⟨⟨hs, hfl⟩, hqc⟩
 
@@ -55,10 +57,11 @@ theorem smooth_of_smooth_pullback_snd_spec_algebraMap
 base change and descends along a field extension, so `X_K ⟶ Spec K` is smooth exactly when
 `X ⟶ Spec k` is. -/
 theorem smooth_pullback_snd_spec_algebraMap_iff :
-    Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ↔ Smooth f := by
+    AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ↔ AlgebraicGeometry.Smooth f := by
   exact ⟨smooth_of_smooth_pullback_snd_spec_algebraMap k K f,
     fun h => have := h; inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

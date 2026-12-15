@@ -219,9 +219,9 @@ def sectionTensorFreeIso (I : Type (max u r)) :
 its index type with no relations. -/
 theorem isQuasicoherentOnSite_sectionTensorFree [HasSheafify J AddCommGrpCat.{max u r}]
     (I : Type (max u r)) :
-    ((sectionTensorSheafFunctor.{u, v, max u r, u} O).obj
-      (freeGlobalModule O I)).IsQuasicoherentOnSite :=
-  _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso (sectionTensorFreeIso O I).symm
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((sectionTensorSheafFunctor.{u, v, max u r, u} O).obj
+      (freeGlobalModule O I))) :=
+  Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso (sectionTensorFreeIso O I).symm
     (Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation
       (Stacks.SheafOfModules.presentationFree I))
 

@@ -29,10 +29,10 @@ The results are proved in the imported modules; this file records the tag on eac
 
 @[expose] public section
 
-add_to_stacks 0E56 AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint_boundedBelow
+add_to_stacks 0E56 Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint_boundedBelow
 
-add_to_stacks 0CRV AlgebraicGeometry.Space.exists_isHomotopyColimit_isPerfect_iff_countable
+add_to_stacks 0CRV Stacks.AlgebraicGeometry.Space.exists_isHomotopyColimit_isPerfect_iff_countable
 
-add_to_stacks 0CWH AlgebraicGeometry.Space.isPseudoCoherent_representedAffineDerivedSections_tensor
+add_to_stacks 0CWH Stacks.AlgebraicGeometry.Space.isPseudoCoherent_representedAffineDerivedSections_tensor
 
 end

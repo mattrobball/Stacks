@@ -52,14 +52,16 @@ shrinks `U` to an open over which `𝒪(D)` is ample relative to `f`.
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample (IsAmple IsInvertibleModule)
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.Divisors (IsEffectiveCartierDivisor divisorSheaf)
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,12 +71,12 @@ universe u
 It factors as `Spec K ⟶ Spec κ(s) ⟶ S` through the residue field of its image point `s`; the
 first factor is a closed immersion, surjective onto the reduced scheme `Spec κ(s)`, hence an
 isomorphism. -/
-theorem exists_iso_fromSpecResidueField {S : Scheme.{u}} {K : Type u} [Field K]
-    (pt : Spec (.of K) ⟶ S) [IsClosedImmersion pt] :
-    ∃ e : Spec (.of K) ≅ Spec (S.residueField (pt (IsLocalRing.closedPoint K))),
+theorem exists_iso_fromSpecResidueField {S : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (pt : AlgebraicGeometry.Spec (.of K) ⟶ S) [AlgebraicGeometry.IsClosedImmersion pt] :
+    ∃ e : AlgebraicGeometry.Spec (.of K) ≅ AlgebraicGeometry.Spec (S.residueField (pt (IsLocalRing.closedPoint K))),
       e.hom ≫ S.fromSpecResidueField _ = pt := by
   set s := pt (IsLocalRing.closedPoint K)
-  have hfac := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S pt
+  have hfac := AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S pt
   have hrange : Set.range pt = {s} := by
     ext y
     refine ⟨?_, ?_⟩
@@ -84,24 +86,24 @@ theorem exists_iso_fromSpecResidueField {S : Scheme.{u}} {K : Type u} [Field K]
     · rintro rfl
       exact ⟨_, rfl⟩
   have hcl : IsClosed ({s} : Set S) := hrange ▸ pt.isClosedEmbedding.isClosed_range
-  have := isClosed_singleton_iff_isClosedImmersion.mp hcl
-  have : IsClosedImmersion
-      (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo pt)) ≫
+  have := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hcl
+  have : AlgebraicGeometry.IsClosedImmersion
+      (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo pt)) ≫
         S.fromSpecResidueField s) := by
     rw [hfac]
     infer_instance
-  have := IsClosedImmersion.of_comp_isClosedImmersion
-    (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo pt))) (S.fromSpecResidueField s)
-  have : Surjective (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo pt))) :=
+  have := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion
+    (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo pt))) (S.fromSpecResidueField s)
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo pt))) :=
     ⟨fun _ => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
-  have := isIso_of_isClosedImmersion_of_surjective
-    (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo pt)))
-  exact ⟨asIso (Spec.map (S.descResidueField (Scheme.stalkClosedPointTo pt))), hfac⟩
+  have := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective
+    (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo pt)))
+  exact ⟨asIso (AlgebraicGeometry.Spec.map (S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo pt))), hfac⟩
 
 /-- **The base change along a closed immersion from the spectrum of a field is the fibre.** A
 cartesian square over `pt : Spec K ⟶ S` presents the fibre of `f` at the image point of `pt`. -/
-theorem exists_iso_fiber_of_isPullback {Z S V : Scheme.{u}} (f : Z ⟶ S) {K : Type u} [Field K]
-    (pt : Spec (.of K) ⟶ S) [IsClosedImmersion pt] {qV : V ⟶ Z} {v : V ⟶ Spec (.of K)}
+theorem exists_iso_fiber_of_isPullback {Z S V : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S) {K : Type u} [Field K]
+    (pt : AlgebraicGeometry.Spec (.of K) ⟶ S) [AlgebraicGeometry.IsClosedImmersion pt] {qV : V ⟶ Z} {v : V ⟶ AlgebraicGeometry.Spec (.of K)}
     (hsq : IsPullback qV v f pt) :
     ∃ e : V ≅ f.fiber (pt (IsLocalRing.closedPoint K)), e.hom ≫ f.fiberι _ = qV := by
   obtain ⟨e, he⟩ := exists_iso_fromSpecResidueField pt
@@ -116,7 +118,7 @@ theorem exists_iso_fiber_of_isPullback {Z S V : Scheme.{u}} (f : Z ⟶ S) {K : T
 /-! ### Ample divisors along isomorphisms -/
 
 /-- **An ample effective Cartier divisor pulls back to one along an isomorphism.** -/
-theorem isAmple_divisorSheaf_comap_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e]
+theorem isAmple_divisorSheaf_comap_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e]
     (E : Y.IdealSheafData) [hE : IsEffectiveCartierDivisor E]
     (hA : haveI := Stacks.Divisors.isInvertible_divisorSheaf E; IsAmple Y (divisorSheaf E)) :
     ∃ _ : IsEffectiveCartierDivisor (E.comap e),
@@ -134,7 +136,7 @@ theorem isAmple_divisorSheaf_comap_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [Is
 
 /-- Ampleness of the invertible sheaf of an effective Cartier divisor depends only on the
 divisor. -/
-theorem isAmple_divisorSheaf_of_eq {X : Scheme.{u}} {E E' : X.IdealSheafData} (h : E = E')
+theorem isAmple_divisorSheaf_of_eq {X : AlgebraicGeometry.Scheme.{u}} {E E' : X.IdealSheafData} (h : E = E')
     [IsEffectiveCartierDivisor E] [IsEffectiveCartierDivisor E']
     (hA : haveI := Stacks.Divisors.isInvertible_divisorSheaf E; IsAmple X (divisorSheaf E)) :
     haveI := Stacks.Divisors.isInvertible_divisorSheaf E'; IsAmple X (divisorSheaf E') := by
@@ -145,18 +147,18 @@ theorem isAmple_divisorSheaf_of_eq {X : Scheme.{u}} {E E' : X.IdealSheafData} (h
 
 /-- The empty closed subscheme of the complement of the support is an effective Cartier
 divisor. -/
-theorem isEffectiveCartierDivisor_comap_compl_support {Z : Scheme.{u}} (I : Z.IdealSheafData) :
-    IsEffectiveCartierDivisor (I.comap (Scheme.Opens.ι (X := Z) I.support.compl)) := by
+theorem isEffectiveCartierDivisor_comap_compl_support {Z : AlgebraicGeometry.Scheme.{u}} (I : Z.IdealSheafData) :
+    IsEffectiveCartierDivisor (I.comap (AlgebraicGeometry.Scheme.Opens.ι (X := Z) I.support.compl)) := by
   refine (Stacks.Divisors.isEffectiveCartierDivisor_iff_affineLocal _).2 fun x hx => ?_
-  rw [Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
-    Scheme.IdealSheafData.support_comap] at hx
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hx
   exact (x.property hx).elim
 
 /-- **Stacks 062Y (2), at the points of a fibre.** Every point of the fibre of `f` at `s` has an
 open neighbourhood on which `D` restricts to an effective Cartier divisor. -/
-theorem exists_isEffectiveCartierDivisor_comap_of_fiber {Z S : Scheme.{u}} (f : Z ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
-    [LocallyOfFinitePresentation I.subschemeι] [Flat (I.subschemeι ≫ f)] (s : S)
+theorem exists_isEffectiveCartierDivisor_comap_of_fiber {Z S : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
+    [AlgebraicGeometry.LocallyOfFinitePresentation I.subschemeι] [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] (s : S)
     (hE : IsEffectiveCartierDivisor (I.comap (f.fiberι s))) (x : Z) (hx : f x = s) :
     ∃ V : Z.Opens, x ∈ V ∧ IsEffectiveCartierDivisor (I.comap V.ι) := by
   subst hx
@@ -166,7 +168,7 @@ theorem exists_isEffectiveCartierDivisor_comap_of_fiber {Z S : Scheme.{u}} (f : 
       ⟨⊤, trivial, Stacks.Divisors.isPullbackDefined_of_flat (⊤ : (f.fiber (f x)).Opens).ι _ hE⟩
     obtain ⟨V, hxV, -, hV⟩ :=
       Stacks.Divisors.exists_isRelativeEffectiveCartierDivisor_of_flat_of_finitePresentation f I x
-        hxI hfib (Flat.stalkMap (I.subschemeι ≫ f) (⟨x, hxI⟩ : I.subscheme))
+        hxI hfib (AlgebraicGeometry.Flat.stalkMap (I.subschemeι ≫ f) (⟨x, hxI⟩ : I.subscheme))
     exact ⟨V, hxV, hV.1⟩
   · exact ⟨I.support.compl, hxI, isEffectiveCartierDivisor_comap_compl_support I⟩
 
@@ -174,7 +176,7 @@ theorem exists_isEffectiveCartierDivisor_comap_of_fiber {Z S : Scheme.{u}} (f : 
 
 section Neighbourhood
 
-variable {Z S : Scheme.{u}} (f : Z ⟶ S) (I : Z.IdealSheafData)
+variable {Z S : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S) (I : Z.IdealSheafData)
 
 /-- The union of the opens of `Z` on which `D` restricts to an effective Cartier divisor. -/
 def cartierLocus : Z.Opens :=
@@ -185,16 +187,16 @@ theorem isEffectiveCartierDivisor_comap_of_le_cartierLocus (W : Z.Opens)
     (hW : W ≤ cartierLocus I) : IsEffectiveCartierDivisor (I.comap W.ι) := by
   let 𝒱 := {V : Z.Opens | IsEffectiveCartierDivisor (I.comap V.ι)}
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_comap (I.comap W.ι)
-    (Y := fun V : 𝒱 => pullback W.ι V.val.ι) (fun V => pullback.fst W.ι V.val.ι) (fun x => ?_)
+    (Y := fun V : 𝒱 => Limits.pullback W.ι V.val.ι) (fun V => pullback.fst W.ι V.val.ι) (fun x => ?_)
     fun V => ?_
   · obtain ⟨V, hV, hxV⟩ := (TopologicalSpace.Opens.mem_sSup (Us := 𝒱)).mp (hW x.property)
     refine ⟨⟨V, hV⟩, ?_⟩
-    rwa [Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
-  · rw [← Scheme.IdealSheafData.comap_comp, pullback.condition,
-      Scheme.IdealSheafData.comap_comp]
+    rwa [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
+  · rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, pullback.condition,
+      AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact Stacks.Divisors.isPullbackDefined_of_flat _ _ V.property
 
-variable [IsProper f]
+variable [AlgebraicGeometry.IsProper f]
 
 /-- The open of the base above which `D` is effective Cartier: the complement of the image of
 the complement of the Cartier locus, which is closed because `f` is proper. -/
@@ -211,8 +213,8 @@ theorem preimage_cartierBase_le : f ⁻¹ᵁ cartierBase f I ≤ cartierLocus I 
 /-- If `f` is flat and locally of finite presentation, `D` is of finite presentation over `Z` and
 flat over `S`, and the fibre of `D` at `s` is an effective Cartier divisor, then `s` lies in
 `cartierBase f I`. -/
-theorem mem_cartierBase [Flat f] [LocallyOfFinitePresentation f]
-    [LocallyOfFinitePresentation I.subschemeι] [Flat (I.subschemeι ≫ f)] (s : S)
+theorem mem_cartierBase [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation I.subschemeι] [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] (s : S)
     (hE : IsEffectiveCartierDivisor (I.comap (f.fiberι s))) : s ∈ cartierBase f I := by
   rintro ⟨z, hz, hzs⟩
   obtain ⟨V, hzV, hV⟩ := exists_isEffectiveCartierDivisor_comap_of_fiber f I s hE z hzs
@@ -228,14 +230,14 @@ of finite presentation over `Z` and flat over `S`, whose fibre `D_s` at `s` is a
 Cartier divisor of `Z_s` with `𝒪(D_s)` ample. Then there is an open `U ∋ s` of `S` over which `D`
 is an effective Cartier divisor and its invertible sheaf is ample relative to `f⁻¹(U) ⟶ U`,
 read on every cartesian square over `U`. -/
-theorem exists_isRelativelyAmple_divisorSheaf_near_fiber {Z S : Scheme.{u}} (f : Z ⟶ S)
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
-    [LocallyOfFinitePresentation I.subschemeι] [Flat (I.subschemeι ≫ f)] (s : S)
+theorem exists_isRelativelyAmple_divisorSheaf_near_fiber {Z S : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
+    [AlgebraicGeometry.LocallyOfFinitePresentation I.subschemeι] [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] (s : S)
     [hE : IsEffectiveCartierDivisor (I.comap (f.fiberι s))]
     (hA : haveI := Stacks.Divisors.isInvertible_divisorSheaf (I.comap (f.fiberι s))
       IsAmple (f.fiber s) (divisorSheaf (I.comap (f.fiberι s)))) :
-    ∃ (T : Scheme.{u}) (j : T ⟶ S), IsOpenImmersion j ∧ s ∈ Set.range j ∧
-      ∀ (Zt : Scheme.{u}) (p : Zt ⟶ Z) (g : Zt ⟶ T), IsPullback p g f j →
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (j : T ⟶ S), AlgebraicGeometry.IsOpenImmersion j ∧ s ∈ Set.range j ∧
+      ∀ (Zt : AlgebraicGeometry.Scheme.{u}) (p : Zt ⟶ Z) (g : Zt ⟶ T), IsPullback p g f j →
         ∃ (L : Zt.Modules) (_ : IsInvertibleModule Zt L),
           Stacks.RelativeAmple.IsRelativelyAmple g L := by
   set U := cartierBase f I
@@ -251,7 +253,7 @@ theorem exists_isRelativelyAmple_divisorSheaf_near_fiber {Z S : Scheme.{u}} (f :
   obtain ⟨hEk, hAk⟩ := isAmple_divisorSheaf_comap_of_isIso k.hom _ hA
   have hcomap : (I.comap (f ⁻¹ᵁ U).ι).comap ((f ∣_ U).fiberι s') =
       (I.comap (f.fiberι s)).comap k.hom := by
-    rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp,
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
       Stacks.AmpleFibreNeighbourhood.fiberMorphismRestrictIso_hom_comp_fiberι f U s hsU]
   have hpd : IsEffectiveCartierDivisor
       ((I.comap (f ⁻¹ᵁ U).ι).comap ((f ∣_ U).fiberι s')) :=
@@ -270,7 +272,7 @@ theorem exists_isRelativelyAmple_divisorSheaf_near_fiber {Z S : Scheme.{u}} (f :
   refine ⟨V.toScheme, V.ι ≫ U.ι, inferInstance, ⟨⟨s', hsV⟩, rfl⟩, fun Zt p g hsq => ?_⟩
   -- the chosen cartesian square over `V`
   have hcan : IsPullback (((f ∣_ U) ⁻¹ᵁ V).ι ≫ (f ⁻¹ᵁ U).ι) ((f ∣_ U) ∣_ V) f (V.ι ≫ U.ι) :=
-    ((isPullback_morphismRestrict (f ∣_ U) V).paste_vert (isPullback_morphismRestrict f U)).flip
+    ((AlgebraicGeometry.isPullback_morphismRestrict (f ∣_ U) V).paste_vert (AlgebraicGeometry.isPullback_morphismRestrict f U)).flip
   have h := Stacks.AmpleBridge.isRelativelyAmple_comp_of_isIso
     (hsq.isoIsPullback _ _ hcan).hom ((f ∣_ U) ∣_ V) _ hrel
   rw [hsq.isoIsPullback_hom_snd _ _ hcan] at h
@@ -280,21 +282,21 @@ theorem exists_isRelativelyAmple_divisorSheaf_near_fiber {Z S : Scheme.{u}} (f :
 by a cartesian square over a closed immersion `pt : Spec K ⟶ S` from the spectrum of a field:
 `exists_isRelativelyAmple_divisorSheaf_near_fiber` read through
 `exists_iso_fiber_of_isPullback`. -/
-theorem exists_isRelativelyAmple_near_closedPoint {Z S V : Scheme.{u}} (f : Z ⟶ S)
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
-    [LocallyOfFinitePresentation I.subschemeι] [Flat (I.subschemeι ≫ f)] {K : Type u} [Field K]
-    (pt : Spec (.of K) ⟶ S) [IsClosedImmersion pt] (qV : V ⟶ Z) (v : V ⟶ Spec (.of K))
+theorem exists_isRelativelyAmple_near_closedPoint {Z S V : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (I : Z.IdealSheafData)
+    [AlgebraicGeometry.LocallyOfFinitePresentation I.subschemeι] [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] {K : Type u} [Field K]
+    (pt : AlgebraicGeometry.Spec (.of K) ⟶ S) [AlgebraicGeometry.IsClosedImmersion pt] (qV : V ⟶ Z) (v : V ⟶ AlgebraicGeometry.Spec (.of K))
     (hsq : IsPullback qV v f pt) [hE : IsEffectiveCartierDivisor (I.comap qV)]
     (hA : haveI := Stacks.Divisors.isInvertible_divisorSheaf (I.comap qV)
       IsAmple V (divisorSheaf (I.comap qV))) :
-    ∃ (T : Scheme.{u}) (j : T ⟶ S), IsOpenImmersion j ∧
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (j : T ⟶ S), AlgebraicGeometry.IsOpenImmersion j ∧
       pt (IsLocalRing.closedPoint K) ∈ Set.range j ∧
-      ∀ (Zt : Scheme.{u}) (p : Zt ⟶ Z) (g : Zt ⟶ T), IsPullback p g f j →
+      ∀ (Zt : AlgebraicGeometry.Scheme.{u}) (p : Zt ⟶ Z) (g : Zt ⟶ T), IsPullback p g f j →
         ∃ (L : Zt.Modules) (_ : IsInvertibleModule Zt L),
           Stacks.RelativeAmple.IsRelativelyAmple g L := by
   obtain ⟨e, he⟩ := exists_iso_fiber_of_isPullback f pt hsq
   have hc : (I.comap qV).comap e.inv = I.comap (f.fiberι (pt (IsLocalRing.closedPoint K))) := by
-    rw [← Scheme.IdealSheafData.comap_comp, ← he, Iso.inv_hom_id_assoc]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← he, Iso.inv_hom_id_assoc]
   obtain ⟨hE', hA'⟩ := isAmple_divisorSheaf_comap_of_isIso e.inv _ hA
   have : IsEffectiveCartierDivisor (I.comap (f.fiberι (pt (IsLocalRing.closedPoint K)))) :=
     Stacks.Divisors.isEffectiveCartierDivisor_of_eq hc.symm
@@ -303,3 +305,4 @@ theorem exists_isRelativelyAmple_near_closedPoint {Z S V : Scheme.{u}} (f : Z �
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

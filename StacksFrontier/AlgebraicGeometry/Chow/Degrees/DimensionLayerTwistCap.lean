@@ -156,7 +156,7 @@ theorem layerCycleOfLE_finitePushforwardDimLE (C : ChowSituation.{u}) {X Z : Sch
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have _ : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have _ := isCoherent_layerToModules C sZ (k + 1) A
-  have _ : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj A.obj.obj) :=
+  have _ : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj A.obj.obj) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite i
       A.obj.obj
   exact (properPushforward_cycleAssociatedToCoherentSheaf C sZ f i hπ A.obj.obj k h).symm
@@ -197,12 +197,12 @@ theorem coherentDimensionLayerImageChowHom_eq_mk_properPushforward_sub (C : Chow
 section Quotients
 
 variable (C : ChowSituation.{u}) {Z : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
-  (N G : Z.Modules) (s : AlgebraicGeometry.MeromorphicSection Z.sheaf N) [G.IsCoherent] {k : ℤ}
+  (N G : Z.Modules) (s : AlgebraicGeometry.MeromorphicSection Z.sheaf N) [(Root.SheafOfModules.IsCoherent G)] {k : ℤ}
   (hdimZ : schemeDeltaDimension C sZ ≤ ((k + 1 : ℤ) : EInt))
-  (hZemb : HasNoEmbeddedPoints Z) (hGemb : HasNoEmbeddedAssociatedPoints G)
+  (hZemb : AlgebraicGeometry.HasNoEmbeddedPoints Z) (hGemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints G)
   (hGsupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G).supp = Set.univ)
   (hN : AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property N)
-  (hs : IsRegularMeromorphicSection Z.sheaf N s)
+  (hs : AlgebraicGeometry.IsRegularMeromorphicSection Z.sheaf N s)
 
 /-- **`𝒬₁` as an object of the dimension layer `Coh_{≤k+1}(𝒪_Z)`.** -/
 def denominatorQuotientLayer : CoherentModulesDimLE C sZ (k + 1) :=
@@ -261,17 +261,17 @@ and `𝒬₁`. -/
 theorem coherentDimensionKZeroMk_finitePushforward_tensor_sub_eq_of_regularSection
     (C : ChowSituation.{u}) {X Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (i : Z ⟶ X) [IsClosedImmersion i] [LocallyOfFiniteType (i ≫ f)] (N G : Z.Modules)
-    [G.IsCoherent] [(tensorModules G N).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules G N))]
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property N)
     {k : ℤ} (hdimZ : schemeDeltaDimension C (i ≫ f) ≤ ((k + 1 : ℤ) : EInt))
-    (hZemb : HasNoEmbeddedPoints Z) (hGemb : HasNoEmbeddedAssociatedPoints G)
+    (hZemb : AlgebraicGeometry.HasNoEmbeddedPoints Z) (hGemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints G)
     (hGsupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G).supp = Set.univ)
     (s : AlgebraicGeometry.MeromorphicSection Z.sheaf N)
-    (hs : IsRegularMeromorphicSection Z.sheaf N s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection Z.sheaf N s) :
     coherentDimensionKZeroMk C f (k - 1) (k + 1)
           ((finitePushforwardDimLE C (i ≫ f) f i rfl (k + 1)).obj
-            (layerMk C (i ≫ f) (k + 1) (tensorModules G N)
-              (schemeDeltaDimension_reducedSupport_le_of_le C (i ≫ f) (tensorModules G N) hdimZ))) -
+            (layerMk C (i ≫ f) (k + 1) (AlgebraicGeometry.tensorModules G N)
+              (schemeDeltaDimension_reducedSupport_le_of_le C (i ≫ f) (AlgebraicGeometry.tensorModules G N) hdimZ))) -
         coherentDimensionKZeroMk C f (k - 1) (k + 1)
           ((finitePushforwardDimLE C (i ≫ f) f i rfl (k + 1)).obj
             (layerMk C (i ≫ f) (k + 1) G
@@ -283,18 +283,18 @@ theorem coherentDimensionKZeroMk_finitePushforward_tensor_sub_eq_of_regularSecti
           ((finitePushforwardDimLE C (i ≫ f) f i rfl (k + 1)).obj
             (denominatorQuotientLayer C (i ≫ f) N G s hdimZ hZemb hGemb hGsupp hN hs)) := by
   have hZN : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (i ≫ f)
-  have hPcoh : (denominatorIdealTimesModule Z N G s).IsCoherent :=
+  have hPcoh : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.denominatorIdealTimesModule Z N G s)) :=
     isCoherent_denominatorIdealTimesModule N G s hN
   exact coherentDimensionKZeroMk_finitePushforward_sub_eq C f (i ≫ f) i rfl
-    (P := layerMk C (i ≫ f) (k + 1) (denominatorIdealTimesModule Z N G s)
+    (P := layerMk C (i ≫ f) (k + 1) (AlgebraicGeometry.denominatorIdealTimesModule Z N G s)
       (schemeDeltaDimension_reducedSupport_le_of_le C (i ≫ f) _ hdimZ))
     (Q₁ := denominatorQuotientLayer C (i ≫ f) N G s hdimZ hZemb hGemb hGsupp hN hs)
     (Q₂ := denominatorSectionQuotientLayer C (i ≫ f) N G s hdimZ hZemb hGemb hGsupp hN hs)
-    (denominatorIdealTimesModuleι Z N G s)
-    (cokernel.π (denominatorIdealTimesModuleι Z N G s)) (cokernel.condition _)
+    (AlgebraicGeometry.denominatorIdealTimesModuleι Z N G s)
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleι Z N G s)) (cokernel.condition _)
     (denominatorQuotientShortComplex_shortExact C (i ≫ f) N G s hdimZ hZemb hGemb hGsupp hN hs)
-    (denominatorIdealTimesModuleMul Z N G s hN hs hGemb hGsupp).val
-    (cokernel.π (denominatorIdealTimesModuleMul Z N G s hN hs hGemb hGsupp).val)
+    (AlgebraicGeometry.denominatorIdealTimesModuleMul Z N G s hN hs hGemb hGsupp).val
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleMul Z N G s hN hs hGemb hGsupp).val)
     (cokernel.condition _)
     (denominatorSectionQuotientShortComplex_shortExact C (i ≫ f) N G s hdimZ hZemb hGemb hGsupp
       hN hs)
@@ -311,19 +311,19 @@ compares are `[ℱ ⊗ ℒ]` and `[ℱ]` by the projection formula [Stacks, Tag 
 immersion together with `i_*𝒢 ≅ ℱ`. -/
 theorem coherentDimensionKZeroMk_layerMkTensor_sub_eq_of_descends (C : ChowSituation.{u})
     {X Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i]
-    [LocallyOfFiniteType (i ≫ f)] (F : X.Modules) [F.IsCoherent] (L : X.Modules)
+    [LocallyOfFiniteType (i ≫ f)] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt))
     (hdimZ : schemeDeltaDimension C (i ≫ f) ≤ ((k + 1 : ℤ) : EInt))
-    (hZemb : HasNoEmbeddedPoints Z) (G : Z.Modules) [G.IsCoherent]
-    (hGemb : HasNoEmbeddedAssociatedPoints G)
+    (hZemb : AlgebraicGeometry.HasNoEmbeddedPoints Z) (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)]
+    (hGemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints G)
     (hGsupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G).supp = Set.univ)
     (e : (Scheme.Modules.pushforward i).obj G ≅ F)
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property
       ((Scheme.Modules.pullback i).obj L))
     (s : AlgebraicGeometry.MeromorphicSection Z.sheaf ((Scheme.Modules.pullback i).obj L))
-    (hs : IsRegularMeromorphicSection Z.sheaf ((Scheme.Modules.pullback i).obj L) s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection Z.sheaf ((Scheme.Modules.pullback i).obj L) s) :
     coherentDimensionKZeroMk C f (k - 1) (k + 1) (layerMkTensor C f (k + 1) F L hL hdim) -
         coherentDimensionKZeroMk C f (k - 1) (k + 1) (layerMk C f (k + 1) F hdim) =
       coherentDimensionKZeroMk C f (k - 1) (k + 1)
@@ -336,7 +336,7 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_eq_of_descends (C : ChowSitua
               hZemb hGemb hGsupp hN hs)) := by
   have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       X.ringCatSheaf.property L := hL
-  have hGNcoh : (tensorModules G ((Scheme.Modules.pullback i).obj L)).IsCoherent :=
+  have hGNcoh : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules G ((Scheme.Modules.pullback i).obj L))) :=
     isCoherent_tensorModules_of_isInvertible G _ hN
   have heq := coherentDimensionKZeroMk_finitePushforward_tensor_sub_eq_of_regularSection C f i
     ((Scheme.Modules.pullback i).obj L) G hN hdimZ hZemb hGemb hGsupp s hs
@@ -348,9 +348,9 @@ theorem coherentDimensionKZeroMk_layerMkTensor_sub_eq_of_descends (C : ChowSitua
     coherentDimensionKZeroMk_eq_of_moduleIso C f (k - 1) (k + 1) e
   have heGN : coherentDimensionKZeroMk C f (k - 1) (k + 1)
       ((finitePushforwardDimLE C (i ≫ f) f i rfl (k + 1)).obj
-        (layerMk C (i ≫ f) (k + 1) (tensorModules G ((Scheme.Modules.pullback i).obj L))
+        (layerMk C (i ≫ f) (k + 1) (AlgebraicGeometry.tensorModules G ((Scheme.Modules.pullback i).obj L))
           (schemeDeltaDimension_reducedSupport_le_of_le C (i ≫ f)
-            (tensorModules G ((Scheme.Modules.pullback i).obj L)) hdimZ))) =
+            (AlgebraicGeometry.tensorModules G ((Scheme.Modules.pullback i).obj L)) hdimZ))) =
       coherentDimensionKZeroMk C f (k - 1) (k + 1) (layerMkTensor C f (k + 1) F L hL hdim) :=
     coherentDimensionKZeroMk_eq_of_moduleIso C f (k - 1) (k + 1)
       ((pushforwardTensorModulesIso i G L).symm ≪≫ tensorModulesIsoLeft e L)
@@ -374,14 +374,14 @@ and then pushed forward along `i`: the cap product travels by [Stacks, Tag 02SU]
 immersion, and the cycle of a coherent module by [Stacks, Tag 02R6] part (2). -/
 theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_descends
     (C : ChowSituation.{u}) {X Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (i : Z ⟶ X)
-    [IsClosedImmersion i] [LocallyOfFiniteType (i ≫ f)] (F : X.Modules) [F.IsCoherent]
+    [IsClosedImmersion i] [LocallyOfFiniteType (i ≫ f)] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt))
     (hdimZ : schemeDeltaDimension C (i ≫ f) ≤ ((k + 1 : ℤ) : EInt))
-    (hZemb : HasNoEmbeddedPoints Z) (G : Z.Modules) [G.IsCoherent]
-    (hGemb : HasNoEmbeddedAssociatedPoints G)
+    (hZemb : AlgebraicGeometry.HasNoEmbeddedPoints Z) (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)]
+    (hGemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints G)
     (hGsupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G).supp = Set.univ)
     (e : (Scheme.Modules.pushforward i).obj G ≅ F) (x : coherentDimensionLayerImage C f k)
     (hx : (x : coherentDimensionKZero C f (k - 1) (k + 1)) =
@@ -402,7 +402,7 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_descends
   have hGk : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ (i ≫ f)) ≤
       ((k + 1 : ℤ) : EInt) :=
     schemeDeltaDimension_reducedSupport_le_of_le C (i ≫ f) G hdimZ
-  have hGpush : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G) :=
+  have hGpush : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite i G
   obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_isRegularMeromorphicSection_of_hasNoEmbeddedPoints Z
     hZemb ((Scheme.Modules.pullback i).obj L)
@@ -448,7 +448,7 @@ points.** This is the previous result at the scheme-theoretic support of `ℱ`, 
 [Stacks, Tag 02OM]. -/
 theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_hasNoEmbedded
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F) (L : X.Modules)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F) (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt))
@@ -462,9 +462,9 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_hasNoEmbedde
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨G, hGcoh, hGemb, hGsupp, ⟨e⟩⟩ :=
     AlgebraicGeometry.exists_coherent_module_on_annihilatorIdeal_subscheme F hF
-  have _ : G.IsCoherent := hGcoh
+  have _ : (Root.SheafOfModules.IsCoherent G) := hGcoh
   exact coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_descends C f
-    (annihilatorIdeal' F).subschemeι F L hdim (schemeDeltaDimension_annihilatorIdeal_le C f F hdim)
+    (AlgebraicGeometry.annihilatorIdeal' F).subschemeι F L hdim (schemeDeltaDimension_annihilatorIdeal_le C f F hdim)
     (AlgebraicGeometry.hasNoEmbeddedPoints_annihilatorIdeal_subscheme F hF) G hGemb hGsupp e x hx
 
 /-! ### Vanishing of a cycle in a grading above the dimension of the support -/
@@ -473,7 +473,7 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_hasNoEmbedde
 A point of the support has relative dimension at most that bound, so it is not one of the points
 of relative dimension `k` carrying the coefficients of a `k`-cycle. -/
 theorem cycleAssociatedToCoherentSheaf_eq_zero_of_lt (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (M : X.Modules) [M.IsCoherent] {k l : ℤ} (hlk : l < k)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] {k l : ℤ} (hlk : l < k)
     (hk : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (k : EInt))
     (hl : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (l : EInt)) :
     cycleAssociatedToCoherentSheaf C f M k hk = 0 := by
@@ -508,7 +508,7 @@ and is why one application of Tag 02OL suffices here. The second maps to `c₁(�
 and `[ℱ]_{k+1} = [𝒦]_{k+1} + [ℱ']_{k+1} = [ℱ']_{k+1}` by [Stacks, Tag 02QZ] and the vanishing of
 `[𝒦]_{k+1}`. -/
 theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {k : ℤ}
@@ -523,11 +523,12 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituat
   have hXN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   -- the greatest nowhere dense coherent subsheaf of Tag 02OL, and the quotient by it
   obtain ⟨K, hK, hmax⟩ := exists_greatest_isNowhereDenseCoherentSubobject F
-  have hKcoh : (K : X.Modules).IsCoherent := hK.1
-  have hQcoh : (cokernel K.arrow).IsCoherent := isCoherent_cokernel K.arrow
-  have hQemb : HasNoEmbeddedAssociatedPoints (cokernel K.arrow) :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
+  let Q : X.Modules := cokernel K.arrow
+  letI : Root.SheafOfModules.IsCoherent Q := AlgebraicGeometry.isCoherent_cokernel K.arrow
+  have hQemb : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints Q :=
     cokernel_hasNoEmbeddedAssociatedPoints F K hK hmax
-  have hKTcoh : (tensorModules (K : X.Modules) L).IsCoherent :=
+  have hKTcoh : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules (K : X.Modules) L)) :=
     isCoherent_tensorModules_of_isInvertible (K : X.Modules) L hL
   -- the support bounds
   have hKdimk : schemeDeltaDimension C ((reducedSupport (K : X.Modules)).subschemeι ≫ f) ≤
@@ -537,26 +538,26 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituat
       ((k + 1 : ℤ) : EInt) :=
     hKdimk.trans (WithBotTop.coe_le_coe.mpr (by omega))
   have hKTdimk : schemeDeltaDimension C
-      ((reducedSupport (tensorModules (K : X.Modules) L)).subschemeι ≫ f) ≤ (k : EInt) :=
+      ((reducedSupport (AlgebraicGeometry.tensorModules (K : X.Modules) L)).subschemeι ≫ f) ≤ (k : EInt) :=
     schemeDeltaDimension_reducedSupport_tensorModules_le C f (K : X.Modules) L hKdimk
-  have hsuppQ : SheafOfModules.supp (cokernel K.arrow) = SheafOfModules.supp F :=
+  have hsuppQ : SheafOfModules.supp Q = SheafOfModules.supp F :=
     supp_cokernel_eq F K hK
-  have hQdim : schemeDeltaDimension C ((reducedSupport (cokernel K.arrow)).subschemeι ≫ f) ≤
+  have hQdim : schemeDeltaDimension C ((reducedSupport Q).subschemeι ≫ f) ≤
       ((k + 1 : ℤ) : EInt) :=
-    schemeDeltaDimension_reducedSupport_le C f (cokernel K.arrow) fun x hx =>
+    schemeDeltaDimension_reducedSupport_le C f Q fun x hx =>
       relativeDimension_le_of_mem_supp C f F hdim (hsuppQ ▸ hx)
   -- the short exact sequence `0 ⟶ 𝒦 ⟶ ℱ ⟶ ℱ' ⟶ 0` and its twist
   have hSES : (ShortComplex.mk K.arrow (cokernel.π K.arrow)
       (cokernel.condition K.arrow)).ShortExact :=
-    ShortComplex.shortExact_mk_cokernel_π K.arrow
+    CategoryTheory.ShortComplex.shortExact_mk_cokernel_π K.arrow
   have hadd : coherentDimensionKZeroMk C f (k - 1) (k + 1) (layerMk C f (k + 1) F hdim) =
       coherentDimensionKZeroMk C f (k - 1) (k + 1)
           (layerMk C f (k + 1) (K : X.Modules) hKdim) +
         coherentDimensionKZeroMk C f (k - 1) (k + 1)
-          (layerMk C f (k + 1) (cokernel K.arrow) hQdim) :=
+          (layerMk C f (k + 1) Q hQdim) :=
     coherentDimensionKZeroMk_add_of_modules C f (k - 1) (k + 1)
       (A := layerMk C f (k + 1) (K : X.Modules) hKdim) (B := layerMk C f (k + 1) F hdim)
-      (D := layerMk C f (k + 1) (cokernel K.arrow) hQdim)
+      (D := layerMk C f (k + 1) Q hQdim)
       K.arrow (cokernel.π K.arrow) (cokernel.condition K.arrow) hSES
   have haddT := coherentDimensionKZeroMk_layerMkTensor_add_of_modules C f (k - 1) (k + 1)
     K.arrow (cokernel.π K.arrow) (cokernel.condition K.arrow) hSES L hL hKdim hdim hQdim
@@ -566,7 +567,7 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituat
   obtain ⟨hmemKT, eKT⟩ := exists_mem_chowHom_eq_mk_layerCycleOfLE C f k
     (layerMkTensor C f (k + 1) (K : X.Modules) L hL hKdim) hKTdimk
   have hmemQ := coherentDimensionKZeroMk_layerMkTensor_sub_mem_of_hasNoEmbeddedAssociatedPoints
-    C f (cokernel K.arrow) hQemb L hL hQdim
+    C f Q hQemb L hL hQdim
   -- split `x` along the sequence
   have hkey : (x : coherentDimensionKZero C f (k - 1) (k + 1)) =
       (coherentDimensionKZeroMk C f (k - 1) (k + 1)
@@ -574,16 +575,16 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituat
           coherentDimensionKZeroMk C f (k - 1) (k + 1)
             (layerMk C f (k + 1) (K : X.Modules) hKdim)) +
         (coherentDimensionKZeroMk C f (k - 1) (k + 1)
-              (layerMkTensor C f (k + 1) (cokernel K.arrow) L hL hQdim) -
+              (layerMkTensor C f (k + 1) Q L hL hQdim) -
             coherentDimensionKZeroMk C f (k - 1) (k + 1)
-              (layerMk C f (k + 1) (cokernel K.arrow) hQdim)) := by
+              (layerMk C f (k + 1) Q hQdim)) := by
     rw [hx, hadd, haddT]
     abel
   have hxsplit : x = (⟨_, hmemKT⟩ - ⟨_, hmemK⟩ : coherentDimensionLayerImage C f k) +
       ⟨_, hmemQ⟩ := Subtype.ext (by simpa using hkey)
   rw [hxsplit, map_add, map_sub, eKT, eK,
     coherentDimensionLayerImageChowHom_eq_firstChernClassCap_of_hasNoEmbedded C f
-      (cokernel K.arrow) hQemb L hQdim _ rfl]
+      Q hQemb L hQdim _ rfl]
   -- the subsheaf contributes nothing on either side
   have hKcyc : layerCycleOfLE C f k (layerMkTensor C f (k + 1) (K : X.Modules) L hL hKdim)
         hKTdimk =
@@ -591,7 +592,7 @@ theorem coherentDimensionLayerImageChowHom_eq_firstChernClassCap (C : ChowSituat
     cycleAssociatedToCoherentSheaf_tensorModules_of_isInvertible C f (K : X.Modules) L hL k
       hKTdimk hKdimk
   have hFcyc : cycleAssociatedToCoherentSheaf C f F (k + 1) hdim =
-      cycleAssociatedToCoherentSheaf C f (cokernel K.arrow) (k + 1) hQdim := by
+      cycleAssociatedToCoherentSheaf C f Q (k + 1) hQdim := by
     have hsum := cycleAssociatedToCoherentSheaf_add C f
       (ShortComplex.mk K.arrow (cokernel.π K.arrow) (cokernel.condition K.arrow)) hSES (k + 1)
       hKdim hdim hQdim
@@ -617,7 +618,7 @@ statement about it. The membership is
 @[stacks 02SX]
 theorem exists_mem_coherentDimensionLayerImage_layerMkTensor_sub
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (L : X.Modules)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt)) :

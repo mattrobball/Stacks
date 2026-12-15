@@ -7,6 +7,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Localization
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 variable {R : Type u} [CommRing R] (S : Submonoid R)
@@ -16,6 +17,7 @@ open CategoryTheory
 suppress_compilation
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Every `s ∈ S` acts invertibly. -/
 def invertibleSMul : ObjectProperty (ModuleCat.{v} R) :=
@@ -29,7 +31,7 @@ lemma invertibleSMul_iff (N : ModuleCat.{v} R) :
 @[implicit_reducible]
 def localizedModuleFunctorInvertibleSMul [Small.{v, u} R] :
     (invertibleSMul S).FullSubcategory ⥤ ModuleCat.{v} (Localization S) :=
-  (invertibleSMul S).ι ⋙ localizedModuleFunctor S
+  (invertibleSMul S).ι ⋙ _root_.ModuleCat.localizedModuleFunctor S
 
 theorem invertibleSMul_of_isScalarTower (R₀ : Type*) [CommSemiring R₀] [Algebra R R₀]
     [IsLocalization S R₀] (N : Type*) [AddCommGroup N] [Module R N]
@@ -41,19 +43,19 @@ theorem invertibleSMul_of_isScalarTower (R₀ : Type*) [CommSemiring R₀] [Alge
 /-- The restricted `R`-action on a `Localization S`-module is the `algebraMap`-action,
 so restriction of scalars along the localization map is a scalar tower. -/
 instance (M : ModuleCat.{v} (Localization S)) :
-    IsScalarTower R (Localization S) ((restrictScalars (algebraMap R (Localization S))).obj M) :=
+    IsScalarTower R (Localization S) ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M) :=
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
 /-- On a `Localization S`-module, every `s ∈ S` acts invertibly after restriction. -/
 theorem invertibleSMul_restrictScalars (M : ModuleCat.{v} (Localization S)) :
-    invertibleSMul S ((restrictScalars (algebraMap R (Localization S))).obj M) :=
+    invertibleSMul S ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M) :=
   invertibleSMul_of_isScalarTower S (Localization S) _
 
 /-- The quasi-inverse: restriction of scalars, corestricted to the subcategory. -/
 @[implicit_reducible]
 def restrictScalarsInvertibleSMul :
     ModuleCat.{v} (Localization S) ⥤ (invertibleSMul S).FullSubcategory :=
-  ObjectProperty.lift _ (restrictScalars (algebraMap R (Localization S)))
+  ObjectProperty.lift _ (_root_.ModuleCat.restrictScalars (algebraMap R (Localization S)))
     (invertibleSMul_restrictScalars S)
 
 /-- The identity map as an `R`-linear equivalence between a module with its scalars
@@ -61,13 +63,13 @@ restricted along `algebraMap R A` and the same module with a compatible `R`-acti
 the restricted action agrees with the given one by the scalar tower. -/
 def restrictScalarsAlgebraMapEquiv {A : Type*} [CommRing A] [Algebra R A]
     (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M] :
-    ((restrictScalars (algebraMap R A)).obj M : Type v) ≃ₗ[R] M where
+    ((_root_.ModuleCat.restrictScalars (algebraMap R A)).obj M : Type v) ≃ₗ[R] M where
   __ := AddEquiv.refl _
   map_smul' r _ := algebraMap_smul A r _
 
 @[simp] lemma restrictScalarsAlgebraMapEquiv_apply {A : Type*} [CommRing A] [Algebra R A]
     (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M]
-    (x : ((restrictScalars (algebraMap R A)).obj M : Type v)) :
+    (x : ((_root_.ModuleCat.restrictScalars (algebraMap R A)).obj M : Type v)) :
     restrictScalarsAlgebraMapEquiv (R := R) M x = x := rfl
 
 @[simp] lemma restrictScalarsAlgebraMapEquiv_symm_apply {A : Type*} [CommRing A] [Algebra R A]
@@ -77,7 +79,7 @@ def restrictScalarsAlgebraMapEquiv {A : Type*} [CommRing A] [Algebra R A]
 /-- `restrictScalarsAlgebraMapEquiv` as an isomorphism in `ModuleCat R`. -/
 def restrictScalarsAlgebraMapIso {A : Type*} [CommRing A] [Algebra R A]
     (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M] :
-    (restrictScalars (algebraMap R A)).obj M ≅ of R M :=
+    (_root_.ModuleCat.restrictScalars (algebraMap R A)).obj M ≅ _root_.ModuleCat.of R M :=
   LinearEquiv.toModuleIso (restrictScalarsAlgebraMapEquiv M)
 
 /-- A module on which every `s ∈ S` acts invertibly is its own localization at `S`. -/
@@ -93,10 +95,10 @@ theorem isLocalizedModule_id_of_invertibleSMul (N : ModuleCat.{v} R)
 instance (M : ModuleCat.{v} (Localization S)) :
     IsLocalizedModule S
       (LinearMap.id :
-        ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
-          ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :=
+        ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
+          ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :=
   isLocalizedModule_id_of_invertibleSMul S
-    ((restrictScalars (algebraMap R (Localization S))).obj M)
+    ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M)
     (invertibleSMul_restrictScalars S M)
 
 /-- `IsLocalizedModule.linearMap_ext`, restated over `[CommRing R]`.
@@ -186,9 +188,9 @@ def resCompLocalizedModuleFunctorIso [Small.{v, u} R] (M : ModuleCat.{v} (Locali
     (restrictScalarsInvertibleSMul S ⋙ localizedModuleFunctorInvertibleSMul S).obj M ≅ M :=
   LinearEquiv.toModuleIso
     ((IsLocalizedModule.linearEquiv S
-        (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+        (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
         (LinearMap.id :
-          ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _)
+          ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _)
       ).extendScalarsOfIsLocalization S (Localization S))
 
 /-- The `R`-module structure on the underlying type of `(restrictScalarsInvertibleSMul S ⋙
@@ -199,13 +201,13 @@ noncomputable instance [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
     Module R ((restrictScalarsInvertibleSMul S ⋙
       localizedModuleFunctorInvertibleSMul S).obj M : Type v) :=
   inferInstanceAs (Module R
-    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
 
 instance [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
     IsScalarTower R (Localization S) ((restrictScalarsInvertibleSMul S ⋙
       localizedModuleFunctorInvertibleSMul S).obj M : Type v) :=
   inferInstanceAs (IsScalarTower R (Localization S)
-    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
 
 /-- The canonical localization map from the restriction of scalars of `M` into the
 underlying `R`-module of `(restrictScalarsInvertibleSMul S ⋙
@@ -213,40 +215,40 @@ localizedModuleFunctorInvertibleSMul S).obj M`.  Bundling it as a definition pin
 codomain to the composite-functor spelling used by the counit isomorphism and its
 naturality statement. -/
 noncomputable def counitMkLinearMap [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
-    ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
+    ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
     ((restrictScalarsInvertibleSMul S ⋙ localizedModuleFunctorInvertibleSMul S).obj M : Type v) :=
-  ((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S
+  ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S
 
 instance [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
     IsLocalizedModule S (counitMkLinearMap S M) :=
   inferInstanceAs (IsLocalizedModule S
-    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S))
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S))
 
 lemma restrictScalarsCompLocalizedModuleFunctor_map_counitMkLinearMap [Small.{v, u} R]
     {M N : ModuleCat.{v} (Localization S)} (g : M ⟶ N)
-    (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    (x : ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
     ((restrictScalarsInvertibleSMul S ⋙ localizedModuleFunctorInvertibleSMul S).map g).hom
         (counitMkLinearMap S M x) =
       counitMkLinearMap S N
-        (((restrictScalars (algebraMap R (Localization S))).map g).hom x) :=
+        (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).map g).hom x) :=
   IsLocalizedModule.map_apply S
-    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
-    (((restrictScalars (algebraMap R (Localization S))).obj N).localizedModuleMkLinearMap S)
-    ((restrictScalars (algebraMap R (Localization S))).map g).hom x
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj N).localizedModuleMkLinearMap S)
+    ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).map g).hom x
 
 lemma resCompLocalizedModuleFunctorIso_hom_counitMkLinearMap [Small.{v, u} R]
     (M : ModuleCat.{v} (Localization S))
-    (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    (x : ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
     (resCompLocalizedModuleFunctorIso S M).hom.hom (counitMkLinearMap S M x) = x :=
   IsLocalizedModule.linearEquiv_apply S
-    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+    (((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
     (LinearMap.id :
-      ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _) x
+      ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _) x
 
 @[simp]
 lemma restrictScalars_algebraMap_map_hom_apply {M N : ModuleCat.{v} (Localization S)}
-    (g : M ⟶ N) (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
-    ((restrictScalars (algebraMap R (Localization S))).map g).hom x = g.hom x := rfl
+    (g : M ⟶ N) (x : ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    ((_root_.ModuleCat.restrictScalars (algebraMap R (Localization S))).map g).hom x = g.hom x := rfl
 
 lemma resCompLocalizedModuleFunctor_hom_ext [Small.{v, u} R]
     {M Z : ModuleCat.{v} (Localization S)}
@@ -269,7 +271,7 @@ lemma resCompLocalizedModuleFunctorIso_hom_naturality [Small.{v, u} R]
   intro x
   -- Only the composition applications are unfolded: unfolding `Functor.comp_map` as well
   -- would destroy the `(res ⋙ locFun).map g` pattern the naturality lemma matches on.
-  simp only [hom_comp, LinearMap.coe_comp, Function.comp_apply]
+  simp only [_root_.ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
   rw [restrictScalarsCompLocalizedModuleFunctor_map_counitMkLinearMap,
     resCompLocalizedModuleFunctorIso_hom_counitMkLinearMap,
     resCompLocalizedModuleFunctorIso_hom_counitMkLinearMap,
@@ -293,3 +295,4 @@ instance [Small.{v, u} R] : (localizedModuleFunctorInvertibleSMul S).IsEquivalen
   (invertibleSMulEquivalentLocalizationModuleCat S).isEquivalence_functor
 
 end ModuleCat
+end Stacks

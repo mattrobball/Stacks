@@ -28,28 +28,30 @@ bijection between the two sets of generic points.
 * [Stacks Project, Tag 0BFM](https://stacks.math.columbia.edu/tag/0BFM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open immersion sends generic points of irreducible components to generic points. -/
-private theorem apply_mem_genericPoints {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] {x : X}
+private theorem apply_mem_genericPoints {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] {x : X}
     (hx : x ∈ genericPoints X) : f x ∈ genericPoints Y :=
   genericPoints_image_of_generalizingMap f.base f.isOpenEmbedding.generalizingMap hx
 
 /-- A point whose image under an open immersion is a generic point is a generic point. -/
-private theorem mem_genericPoints_of_apply_mem {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
+private theorem mem_genericPoints_of_apply_mem {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
     {x : X} (hx : f x ∈ genericPoints Y) : x ∈ genericPoints X :=
-  _root_.mem_genericPoints_of_mem_genericPoints_image f.base f.continuous
+  mem_genericPoints_of_mem_genericPoints_image f.base f.continuous
     f.isOpenEmbedding.injective hx
 
 /-- An effective Cartier divisor contains no generic point of an irreducible component of the
 ambient scheme. -/
-theorem notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor {X : Scheme.{u}}
+theorem notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) {x : X}
     (hx : x ∈ genericPoints X) : x ∉ I.supportSet := by
   intro hxI
@@ -59,7 +61,7 @@ theorem notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor {X : Sc
   have hsub : (I.ideal ⟨U, hU⟩ : Set Γ(X, U)) ⊆ p.asIdeal := by
     have hz : hU.fromSpec p ∈ X.zeroLocus (U := U) (I.ideal ⟨U, hU⟩) := by
       rw [hp, hU.fromSpec_primeIdealOf]
-      exact (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := ⟨U, hU⟩) hxU).mp hxI
+      exact (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := ⟨U, hU⟩) hxU).mp hxI
     exact (hU.fromSpec_preimage_zeroLocus (I.ideal ⟨U, hU⟩)).subset hz
   have hfp : f ∈ p.asIdeal := by
     refine hsub ?_
@@ -67,7 +69,7 @@ theorem notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor {X : Sc
     exact Ideal.subset_span (Set.mem_singleton f)
   have hmin : p.asIdeal ∈ minimalPrimes Γ(X, U) := by
     have hgen : p ∈ genericPoints (PrimeSpectrum Γ(X, U)) :=
-      _root_.mem_genericPoints_of_mem_genericPoints_image hU.fromSpec.base
+      mem_genericPoints_of_mem_genericPoints_image hU.fromSpec.base
         hU.fromSpec.continuous hU.fromSpec.isOpenEmbedding.injective
         (by rw [hp, hU.fromSpec_primeIdealOf]; exact hx)
     simpa using
@@ -79,7 +81,7 @@ theorem notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor {X : Sc
 points of the irreducible components of the blowup onto the generic points of those irreducible
 components of the base that are not contained in the centre. -/
 @[stacks 0BFM]
-theorem bijOn_genericPoints_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem bijOn_genericPoints_blowUpToBase {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     Set.BijOn (blowUpToBase I) (genericPoints (blowUp I)) (genericPoints X \ I.supportSet) := by
   classical
   set b := blowUpToBase I
@@ -89,15 +91,15 @@ theorem bijOn_genericPoints_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData)
   have hyV : ∀ y ∈ genericPoints (blowUp I), y ∈ V := by
     intro y hy
     have h : y ∉ (exceptionalIdeal I).support := by
-      simpa only [Scheme.IdealSheafData.mem_supportSet_iff_mem_support] using
+      simpa only [AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support] using
         notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor (exceptionalIdeal I)
           (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I) hy
-    rwa [exceptionalIdeal, Scheme.IdealSheafData.support_comap] at h
+    rwa [exceptionalIdeal, AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at h
   have hcomp (z : V.toScheme) : U.ι ((b ∣_ U) z) = b (V.ι z) := by
-    simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun k : V.toScheme ⟶ X => k z) (morphismRestrict_ι b U)
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+      congrArg (fun k : V.toScheme ⟶ X => k z) (AlgebraicGeometry.morphismRestrict_ι b U)
   have hnot : ∀ y ∈ genericPoints (blowUp I), b y ∉ I.supportSet := fun y hy hb ↦
-    hyV y hy (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hb)
+    hyV y hy (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hb)
   refine ⟨fun y hy ↦ ⟨?_, hnot y hy⟩, ?_, ?_⟩
   · have hz : (⟨y, hyV y hy⟩ : V.toScheme) ∈ genericPoints V.toScheme :=
       mem_genericPoints_of_apply_mem V.ι hy
@@ -111,10 +113,10 @@ theorem bijOn_genericPoints_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData)
     simpa using congrArg V.ι ((b ∣_ U).isOpenEmbedding.injective hgz)
   · rintro x ⟨hxgen, hxoutside⟩
     have hxU : x ∈ U := fun hxS ↦
-      hxoutside (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hxS)
+      hxoutside (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hxS)
     have hw : (⟨x, hxU⟩ : U.toScheme) ∈ genericPoints U.toScheme :=
       mem_genericPoints_of_apply_mem U.ι hxgen
-    have : IsOpenImmersion (inv (b ∣_ U)) := inferInstance
+    have : AlgebraicGeometry.IsOpenImmersion (inv (b ∣_ U)) := inferInstance
     refine ⟨V.ι (inv (b ∣_ U) ⟨x, hxU⟩),
       apply_mem_genericPoints V.ι (apply_mem_genericPoints (inv (b ∣_ U)) hw), ?_⟩
     rw [← hcomp]
@@ -123,7 +125,7 @@ theorem bijOn_genericPoints_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- If every quasi-compact open of `X` has finitely many irreducible components, so does every
 quasi-compact open of the blowup of `X` along `I`. -/
-theorem finite_irreducibleComponents_of_isCompact_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem finite_irreducibleComponents_of_isCompact_blowUp {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hX : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite) :
     ∀ V : (blowUp I).Opens, IsCompact (V : Set (blowUp I)) → (irreducibleComponents V).Finite := by
   intro V hV
@@ -158,3 +160,4 @@ theorem finite_irreducibleComponents_of_isCompact_blowUp {X : Scheme.{u}} (I : X
 end AlgebraicGeometry
 
 end
+end Stacks

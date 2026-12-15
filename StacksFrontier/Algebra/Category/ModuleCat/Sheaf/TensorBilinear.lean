@@ -88,7 +88,7 @@ morphism of topoi is presented (`pullbackRingSheaf_eq_commRingSheaf`).
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u
 
@@ -131,53 +131,53 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Two morphisms out of `(X ⨯ Y) ⨯ Z` agree as soon as they agree on all triples of local
 sections. -/
 lemma hom_ext_prodProd {X Y Z E : Sheaf J (Type w)} {m m' : (X ⨯ Y) ⨯ Z ⟶ E}
-    (h : ∀ (U : Cᵒᵖ) (x : (sectionsFunctor J U).obj X) (y : (sectionsFunctor J U).obj Y)
-      (z : (sectionsFunctor J U).obj Z),
-      (sectionsFunctor J U).map m (Functor.prodObjMk (Functor.prodObjMk x y) z) =
-        (sectionsFunctor J U).map m' (Functor.prodObjMk (Functor.prodObjMk x y) z)) :
+    (h : ∀ (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj X) (y : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Y)
+      (z : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Z),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map m (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z) =
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map m' (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z)) :
     m = m' := by
-  refine hom_ext_sections fun U s ↦ ?_
-  have e : s = Functor.prodObjMk (P := sectionsFunctor J U)
-      (Functor.prodObjMk
-        ((sectionsFunctor J U).map prod.fst ((sectionsFunctor J U).map prod.fst s))
-        ((sectionsFunctor J U).map prod.snd ((sectionsFunctor J U).map prod.fst s)))
-      ((sectionsFunctor J U).map prod.snd s) := by simp
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ ?_
+  have e : s = CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J U)
+      (CategoryTheory.Functor.prodObjMk
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.fst ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.fst s))
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.snd ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.fst s)))
+      ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.snd s) := by simp
   rw [e]
   exact h U _ _ _
 
 /-- Two morphisms out of `X ⨯ (Y ⨯ Z)` agree as soon as they agree on all triples of local
 sections. -/
 lemma hom_ext_prodProd' {X Y Z E : Sheaf J (Type w)} {m m' : X ⨯ (Y ⨯ Z) ⟶ E}
-    (h : ∀ (U : Cᵒᵖ) (x : (sectionsFunctor J U).obj X) (y : (sectionsFunctor J U).obj Y)
-      (z : (sectionsFunctor J U).obj Z),
-      (sectionsFunctor J U).map m (Functor.prodObjMk x (Functor.prodObjMk y z)) =
-        (sectionsFunctor J U).map m' (Functor.prodObjMk x (Functor.prodObjMk y z))) :
+    (h : ∀ (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj X) (y : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Y)
+      (z : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Z),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map m (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z)) =
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map m' (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z))) :
     m = m' := by
-  refine hom_ext_sections fun U s ↦ ?_
-  have e : s = Functor.prodObjMk (P := sectionsFunctor J U)
-      ((sectionsFunctor J U).map prod.fst s)
-      (Functor.prodObjMk
-        ((sectionsFunctor J U).map prod.fst ((sectionsFunctor J U).map prod.snd s))
-        ((sectionsFunctor J U).map prod.snd ((sectionsFunctor J U).map prod.snd s))) := by simp
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ ?_
+  have e : s = CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J U)
+      ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.fst s)
+      (CategoryTheory.Functor.prodObjMk
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.fst ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.snd s))
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.snd ((CategoryTheory.Sheaf.sectionsFunctor J U).map prod.snd s))) := by simp
   rw [e]
   exact h U _ _ _
 
 /-- Two morphisms out of `(X ⨯ Y) ⨯ Z` are equal if and only if they agree on all triples of
 local sections. -/
 private lemma eq_iff_forall_prodProd {X Y Z E : Sheaf J (Type w)} {m m' : (X ⨯ Y) ⨯ Z ⟶ E} :
-    m = m' ↔ ∀ (U : Cᵒᵖ) (x : (sectionsFunctor J U).obj X) (y : (sectionsFunctor J U).obj Y)
-      (z : (sectionsFunctor J U).obj Z),
-      (sectionsFunctor J U).map m (Functor.prodObjMk (Functor.prodObjMk x y) z) =
-        (sectionsFunctor J U).map m' (Functor.prodObjMk (Functor.prodObjMk x y) z) :=
+    m = m' ↔ ∀ (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj X) (y : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Y)
+      (z : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Z),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map m (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z) =
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map m' (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z) :=
   ⟨fun h _ _ _ _ ↦ by rw [h], hom_ext_prodProd⟩
 
 /-- Two morphisms out of `X ⨯ (Y ⨯ Z)` are equal if and only if they agree on all triples of
 local sections. -/
 private lemma eq_iff_forall_prodProd' {X Y Z E : Sheaf J (Type w)} {m m' : X ⨯ (Y ⨯ Z) ⟶ E} :
-    m = m' ↔ ∀ (U : Cᵒᵖ) (x : (sectionsFunctor J U).obj X) (y : (sectionsFunctor J U).obj Y)
-      (z : (sectionsFunctor J U).obj Z),
-      (sectionsFunctor J U).map m (Functor.prodObjMk x (Functor.prodObjMk y z)) =
-        (sectionsFunctor J U).map m' (Functor.prodObjMk x (Functor.prodObjMk y z)) :=
+    m = m' ↔ ∀ (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj X) (y : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Y)
+      (z : (CategoryTheory.Sheaf.sectionsFunctor J U).obj Z),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map m (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z)) =
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map m' (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z)) :=
   ⟨fun h _ _ _ _ ↦ by rw [h], hom_ext_prodProd'⟩
 
 /-- The element of a binary product of sheaves of sets determined by a pair of local sections,
@@ -185,8 +185,8 @@ written through the inverse of the product comparison of the sections functor. T
 that `CategoryTheory.Functor.prodObjMk` for the sections functor is the pairing of sections
 used in the statement of Tag 03EL. -/
 lemma prodObjMk_eq_inv_prodComparison {A B : Sheaf J (Type w)} (U : Cᵒᵖ)
-    (a : (sectionsFunctor J U).obj A) (b : (sectionsFunctor J U).obj B) :
-    Functor.prodObjMk (P := sectionsFunctor J U) a b =
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj A) (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj B) :
+    CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J U) a b =
       inv (prodComparison (sheafToPresheaf J (Type w) ⋙ (evaluation Cᵒᵖ (Type w)).obj U) A B)
         ((Types.binaryProductIso (A.obj.obj U) (B.obj.obj U)).inv (a, b)) := by
   have h : inv (prodComparison
@@ -211,36 +211,36 @@ variable {A B N : SheafOfModules.{w} R}
 
 /-- The value on a pair of local sections of a morphism from the product of the underlying
 sheaves of sets of two sheaves of modules. -/
-def pairingApp (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N) (U : Cᵒᵖ)
-    (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)) :
-    (sectionsFunctor J U).obj (moduleSheaf R N) :=
-  (sectionsFunctor J U).map q (Functor.prodObjMk a b)
+def pairingApp (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N) (U : Cᵒᵖ)
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R N) :=
+  (CategoryTheory.Sheaf.sectionsFunctor J U).map q (CategoryTheory.Functor.prodObjMk a b)
 
-variable (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+variable (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- A pairing of the underlying sheaves of sets is compatible with restriction of sections. -/
 lemma pairingApp_sectionsRestrict {U V : Cᵒᵖ} (g : U ⟶ V)
-    (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)) :
-    (sectionsRestrict (J := J) g).app (moduleSheaf R N) (pairingApp R q U a b) =
-      pairingApp R q V ((sectionsRestrict (J := J) g).app (moduleSheaf R A) a)
-        ((sectionsRestrict (J := J) g).app (moduleSheaf R B) b) := by
-  let θ : sectionsFunctor.{w} J U ⟶ sectionsFunctor.{w} J V := sectionsRestrict (J := J) g
-  have h₁ := Functor.natTrans_app_map_apply θ q
-    (Functor.prodObjMk (P := sectionsFunctor J U)
-      (A := moduleSheaf R A) (B := moduleSheaf R B) a b)
-  have h₂ := Functor.prodObjMk_naturality (Q := sectionsFunctor J V) θ
-    (A := moduleSheaf R A) (B := moduleSheaf R B) a b
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
+    (CategoryTheory.Sheaf.sectionsRestrict (J := J) g).app (CategoryTheory.Sheaf.moduleSheaf R N) (pairingApp R q U a b) =
+      pairingApp R q V ((CategoryTheory.Sheaf.sectionsRestrict (J := J) g).app (CategoryTheory.Sheaf.moduleSheaf R A) a)
+        ((CategoryTheory.Sheaf.sectionsRestrict (J := J) g).app (CategoryTheory.Sheaf.moduleSheaf R B) b) := by
+  let θ : CategoryTheory.Sheaf.sectionsFunctor.{w} J U ⟶ CategoryTheory.Sheaf.sectionsFunctor.{w} J V := CategoryTheory.Sheaf.sectionsRestrict (J := J) g
+  have h₁ := CategoryTheory.Functor.natTrans_app_map_apply θ q
+    (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J U)
+      (A := CategoryTheory.Sheaf.moduleSheaf R A) (B := CategoryTheory.Sheaf.moduleSheaf R B) a b)
+  have h₂ := CategoryTheory.Functor.prodObjMk_naturality (Q := CategoryTheory.Sheaf.sectionsFunctor J V) θ
+    (A := CategoryTheory.Sheaf.moduleSheaf R A) (B := CategoryTheory.Sheaf.moduleSheaf R B) a b
   rwa [h₂] at h₁
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- A pairing of the underlying sheaves of sets is compatible with restriction of sections,
 spelled through the restriction maps of the sheaves of modules themselves. -/
 lemma pairingApp_naturality {U V : Cᵒᵖ} (g : U ⟶ V)
-    (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
     N.val.map g (pairingApp R q U a b) =
       pairingApp R q V (A.val.map g a) (B.val.map g b) :=
   pairingApp_sectionsRestrict R q g a b
@@ -248,13 +248,13 @@ lemma pairingApp_naturality {U V : Cᵒᵖ} (g : U ⟶ V)
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- Two pairings of the underlying sheaves of sets agree as soon as they agree on all pairs of
 local sections. -/
-lemma pairing_ext {q q' : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N}
-    (h : ∀ (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-      (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+lemma pairing_ext {q q' : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N}
+    (h : ∀ (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+      (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingApp R q U a b = pairingApp R q' U a b) : q = q' := by
-  refine hom_ext_sections fun U s ↦ ?_
-  rw [← Functor.prodObjMk_map_fst_map_snd (P := sectionsFunctor J U)
-    (A := moduleSheaf R A) (B := moduleSheaf R B) s]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ ?_
+  rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J U)
+    (A := CategoryTheory.Sheaf.moduleSheaf R A) (B := CategoryTheory.Sheaf.moduleSheaf R B) s]
   exact h U _ _
 
 /-- A morphism from the product of the underlying sheaves of sets of two sheaves of modules to
@@ -265,25 +265,25 @@ scalar multiplication in each of its two arguments. This is the condition defini
 modules is a map of the underlying sheaves of sets whose induced map `F(U) × G(U) → H(U)` on
 sections is `O_X(U)`-bilinear for every `U`. Over an arbitrary site rather than only the opens
 of a ringed space, and over a not necessarily commutative sheaf of rings"]
-structure IsBilinearPairing (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N) :
+structure IsBilinearPairing (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N) :
     Prop where
   /-- The pairing is additive in its first argument. -/
-  add_left : ∀ (U : Cᵒᵖ) (a a' : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+  add_left : ∀ (U : Cᵒᵖ) (a a' : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
     pairingApp R q U (a + a') b = pairingApp R q U a b + pairingApp R q U a' b
   /-- The pairing is additive in its second argument. -/
-  add_right : ∀ (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b b' : (sectionsFunctor J U).obj (moduleSheaf R B)),
+  add_right : ∀ (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b b' : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
     pairingApp R q U a (b + b') = pairingApp R q U a b + pairingApp R q U a b'
   /-- Scalars come out of the first argument of the pairing. -/
-  smul_left : ∀ (U : Cᵒᵖ) (r : (sectionsFunctor J U).obj (Sheaf.ringSheaf R))
-    (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+  smul_left : ∀ (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
     pairingApp R q U (r • a) b = r • pairingApp R q U a b
   /-- Scalars come out of the second argument of the pairing. -/
-  smul_right : ∀ (U : Cᵒᵖ) (r : (sectionsFunctor J U).obj (Sheaf.ringSheaf R))
-    (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+  smul_right : ∀ (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
     pairingApp R q U a (r • b) = r • pairingApp R q U a b
 
 end Pairing
@@ -295,87 +295,87 @@ section Squares
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   (R : Sheaf J RingCat.{w}) {A B N : SheafOfModules.{w} R}
-  (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+  (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
 
 /-- Additivity in the first argument of a pairing, as a commuting square of morphisms of
 sheaves of sets out of `(A ⨯ A) ⨯ B`. -/
 def addLeftSquare : Prop :=
-  prod.map (moduleAddHom R A) (𝟙 (moduleSheaf R B)) ≫ q =
+  prod.map (CategoryTheory.Sheaf.moduleAddHom R A) (𝟙 (CategoryTheory.Sheaf.moduleSheaf R B)) ≫ q =
     prod.lift (prod.lift (prod.fst ≫ prod.fst) prod.snd ≫ q)
-        (prod.lift (prod.fst ≫ prod.snd) prod.snd ≫ q) ≫ moduleAddHom R N
+        (prod.lift (prod.fst ≫ prod.snd) prod.snd ≫ q) ≫ CategoryTheory.Sheaf.moduleAddHom R N
 
 /-- Additivity in the second argument of a pairing, as a commuting square of morphisms of
 sheaves of sets out of `A ⨯ (B ⨯ B)`. -/
 def addRightSquare : Prop :=
-  prod.map (𝟙 (moduleSheaf R A)) (moduleAddHom R B) ≫ q =
+  prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf R A)) (CategoryTheory.Sheaf.moduleAddHom R B) ≫ q =
     prod.lift (prod.lift prod.fst (prod.snd ≫ prod.fst) ≫ q)
-        (prod.lift prod.fst (prod.snd ≫ prod.snd) ≫ q) ≫ moduleAddHom R N
+        (prod.lift prod.fst (prod.snd ≫ prod.snd) ≫ q) ≫ CategoryTheory.Sheaf.moduleAddHom R N
 
 /-- Compatibility with scalars in the first argument of a pairing, as a commuting square of
 morphisms of sheaves of sets out of `(R ⨯ A) ⨯ B`. -/
 def smulLeftSquare : Prop :=
-  prod.map (moduleSMulHom R A) (𝟙 (moduleSheaf R B)) ≫ q =
+  prod.map (CategoryTheory.Sheaf.moduleSMulHom R A) (𝟙 (CategoryTheory.Sheaf.moduleSheaf R B)) ≫ q =
     prod.lift (prod.fst ≫ prod.fst) (prod.lift (prod.fst ≫ prod.snd) prod.snd ≫ q) ≫
-      moduleSMulHom R N
+      CategoryTheory.Sheaf.moduleSMulHom R N
 
 /-- Compatibility with scalars in the second argument of a pairing, as a commuting square of
 morphisms of sheaves of sets out of `A ⨯ (R ⨯ B)`. -/
 def smulRightSquare : Prop :=
-  prod.map (𝟙 (moduleSheaf R A)) (moduleSMulHom R B) ≫ q =
+  prod.map (𝟙 (CategoryTheory.Sheaf.moduleSheaf R A)) (CategoryTheory.Sheaf.moduleSMulHom R B) ≫ q =
     prod.lift (prod.snd ≫ prod.fst) (prod.lift prod.fst (prod.snd ≫ prod.snd) ≫ q) ≫
-      moduleSMulHom R N
+      CategoryTheory.Sheaf.moduleSMulHom R N
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The square form of additivity in the first argument holds if and only if the pairing is
 additive in its first argument on local sections. -/
 lemma addLeftSquare_iff :
-    addLeftSquare R q ↔ ∀ (U : Cᵒᵖ) (a a' : (sectionsFunctor J U).obj (moduleSheaf R A))
-      (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+    addLeftSquare R q ↔ ∀ (U : Cᵒᵖ) (a a' : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+      (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingApp R q U (a + a') b = pairingApp R q U a b + pairingApp R q U a' b := by
   unfold addLeftSquare
   rw [eq_iff_forall_prodProd]
-  simp only [pairingApp, Functor.map_comp_apply, Functor.map_prodMap_apply,
-    Functor.map_lift_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk,
-    CategoryTheory.Functor.map_id, types_id_apply, sectionsFunctor_map_moduleAddHom]
+  simp only [pairingApp, Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_id, types_id_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The square form of additivity in the second argument holds if and only if the pairing is
 additive in its second argument on local sections. -/
 lemma addRightSquare_iff :
-    addRightSquare R q ↔ ∀ (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-      (b b' : (sectionsFunctor J U).obj (moduleSheaf R B)),
+    addRightSquare R q ↔ ∀ (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+      (b b' : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingApp R q U a (b + b') = pairingApp R q U a b + pairingApp R q U a b' := by
   unfold addRightSquare
   rw [eq_iff_forall_prodProd']
-  simp only [pairingApp, Functor.map_comp_apply, Functor.map_prodMap_apply,
-    Functor.map_lift_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk,
-    CategoryTheory.Functor.map_id, types_id_apply, sectionsFunctor_map_moduleAddHom]
+  simp only [pairingApp, Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_id, types_id_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
 
 /-- The square form of compatibility with scalars in the first argument holds if and only if
 scalars come out of the first argument of the pairing on local sections. -/
 lemma smulLeftSquare_iff :
-    smulLeftSquare R q ↔ ∀ (U : Cᵒᵖ) (r : (sectionsFunctor J U).obj (Sheaf.ringSheaf R))
-      (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-      (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+    smulLeftSquare R q ↔ ∀ (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R))
+      (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+      (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingApp R q U (r • a) b = r • pairingApp R q U a b := by
   unfold smulLeftSquare
   rw [eq_iff_forall_prodProd]
-  simp only [pairingApp, Functor.map_comp_apply, Functor.map_prodMap_apply,
-    Functor.map_lift_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk,
-    CategoryTheory.Functor.map_id, types_id_apply, sectionsFunctor_map_moduleSMulHom]
+  simp only [pairingApp, Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_id, types_id_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
 
 /-- The square form of compatibility with scalars in the second argument holds if and only if
 scalars come out of the second argument of the pairing on local sections. -/
 lemma smulRightSquare_iff :
-    smulRightSquare R q ↔ ∀ (U : Cᵒᵖ) (r : (sectionsFunctor J U).obj (Sheaf.ringSheaf R))
-      (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-      (b : (sectionsFunctor J U).obj (moduleSheaf R B)),
+    smulRightSquare R q ↔ ∀ (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R))
+      (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+      (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingApp R q U a (r • b) = r • pairingApp R q U a b := by
   unfold smulRightSquare
   rw [eq_iff_forall_prodProd']
-  simp only [pairingApp, Functor.map_comp_apply, Functor.map_prodMap_apply,
-    Functor.map_lift_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk,
-    CategoryTheory.Functor.map_id, types_id_apply, sectionsFunctor_map_moduleSMulHom]
+  simp only [pairingApp, Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_id, types_id_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
   exact ⟨fun h U r a b ↦ h U a r b, fun h U a r b ↦ h U r a b⟩
 
 /-- Bilinearity of a pairing is equivalent to the four commuting squares. -/
@@ -405,9 +405,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The pairing of local sections determined by a morphism out of the objectwise tensor
 product of the underlying presheaves of modules: pair two sections and take their tensor. -/
 def pairingOfTensorHom (t : A.val ⊗ B.val ⟶ N.val) :
-    moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
-      moduleSheaf (commRingSheaf J O hO) N :=
-  binaryOpHom (fun U (a : A.val.obj U) (b : B.val.obj U) ↦
+    CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N :=
+  CategoryTheory.Sheaf.binaryOpHom (fun U (a : A.val.obj U) (b : B.val.obj U) ↦
       t.app U (a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b))
     (fun {U _} g a b ↦ (PresheafOfModules.naturality_apply t g
       (a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b)).symm)
@@ -420,10 +420,10 @@ lemma pairingApp_pairingOfTensorHom (t : A.val ⊗ B.val ⟶ N.val) (U : Cᵒᵖ
     (a : A.val.obj U) (b : B.val.obj U) :
     pairingApp (commRingSheaf J O hO) (pairingOfTensorHom t) U a b =
       t.app U (a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b) :=
-  sectionsFunctor_map_binaryOpHom
-    (A := moduleSheaf (commRingSheaf J O hO) A)
-    (B := moduleSheaf (commRingSheaf J O hO) B)
-    (E := moduleSheaf (commRingSheaf J O hO) N) _ _ U a b
+  CategoryTheory.Sheaf.sectionsFunctor_map_binaryOpHom
+    (A := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A)
+    (B := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B)
+    (E := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N) _ _ U a b
 
 /-- The pairing determined by a morphism out of the objectwise tensor product is bilinear. -/
 lemma isBilinearPairing_pairingOfTensorHom (t : A.val ⊗ B.val ⟶ N.val) :
@@ -446,8 +446,8 @@ lemma isBilinearPairing_pairingOfTensorHom (t : A.val ⊗ B.val ⟶ N.val) :
 /-- The morphism out of the objectwise tensor product of the underlying presheaves of modules
 determined by a bilinear pairing of local sections. -/
 def tensorHomOfPairing
-    {q : moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
-      moduleSheaf (commRingSheaf J O hO) N}
+    {q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hq : IsBilinearPairing (commRingSheaf J O hO) q) : A.val ⊗ B.val ⟶ N.val where
   app U := ModuleCat.MonoidalCategory.tensorLift
     (fun (a : A.val.obj U) (b : B.val.obj U) ↦ pairingApp (commRingSheaf J O hO) q U a b)
@@ -459,8 +459,8 @@ def tensorHomOfPairing
 `a` and `b` under `q`. -/
 @[simp]
 lemma tensorHomOfPairing_app_tmul
-    {q : moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
-      moduleSheaf (commRingSheaf J O hO) N}
+    {q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hq : IsBilinearPairing (commRingSheaf J O hO) q) (U : Cᵒᵖ)
     (a : A.val.obj U) (b : B.val.obj U) :
     (tensorHomOfPairing hq).app U
@@ -471,8 +471,8 @@ lemma tensorHomOfPairing_app_tmul
 underlying sheaves of sets of `A` and `B` with values in `N` are the same thing as morphisms
 of presheaves of modules out of the objectwise tensor product `A ⊗ B`. -/
 def bilinearEquivPresheafTensorHom :
-    { q : moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
-        moduleSheaf (commRingSheaf J O hO) N //
+    { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N //
       IsBilinearPairing (commRingSheaf J O hO) q } ≃ (A.val ⊗ B.val ⟶ N.val) where
   toFun q := tensorHomOfPairing q.property
   invFun t := ⟨pairingOfTensorHom t, isBilinearPairing_pairingOfTensorHom t⟩
@@ -519,9 +519,9 @@ def tensorHomEquivPresheafTensorHom :
 identification `Hom_O(A ⊗_O B, N) = Bilin_O(A × B, N)` of bilinear pairings of `A` and `B`
 with values in `N` with morphisms out of the tensor product sheaf. -/
 def bilinearEquivTensorHom :
-    { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) N //
+    { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf O) q } ≃
       (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj A).obj B ⟶ N) :=
   (bilinearEquivPresheafTensorHom
@@ -533,9 +533,9 @@ image, under the sheafification unit, of their tensor; the result is a local sec
 tensor product sheaf `A ⊗_O B`. Every bilinear pairing factors uniquely through this one, by
 `bilinearEquivTensorHom`. -/
 def tensorSectionPairing (A B : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
-    moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
-      moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
         (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj A).obj B) :=
   pairingOfTensorHom (hO := (Stacks.SheafOfModules.Tensor.ringSheaf O).property)
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction O).unit.app

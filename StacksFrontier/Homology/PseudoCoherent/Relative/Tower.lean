@@ -39,7 +39,8 @@ lives moves up the tower.
 * [The Stacks Project, Lemma 15.82.8 (067B)](https://stacks.math.columbia.edu/tag/067B)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
@@ -129,11 +130,11 @@ private lemma exists_distinguished_single_stupidTrunc
     intro i
     by_cases hi : i = b
     · subst hi
-      exact ShortComplex.shortExact_of_isIso_f_of_isZero_X₃ _ hιb hMb
-    · exact ShortComplex.shortExact_of_isZero_X₁_of_isIso_g _
+      exact CategoryTheory.ShortComplex.shortExact_of_isIso_f_of_isZero_X₃ _ hιb hMb
+    · exact CategoryTheory.ShortComplex.shortExact_of_isZero_X₁_of_isIso_g _
         (HomologicalComplex.isZero_single_obj_X
           (ComplexShape.up ℤ) b (L.X b) i hi) (hπ i hi)
-  exact ⟨_, _, _, Pretriangulated.mk_mem_distTriang_of_iso _
+  exact ⟨_, _, _, CategoryTheory.Pretriangulated.mk_mem_distTriang_of_iso _
     (DerivedCategory.triangleOfSES_distinguished hSE)
     ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) b).app (L.X b))⟩
 
@@ -358,7 +359,7 @@ private lemma derivedTensorProduct_obj_iso_tensor
     (K L : DerivedCategory (ModuleCat.{u} R))
     (P Q : CochainComplex (ModuleCat.{u} R) ℤ)
     (eP : K ≅ DerivedCategory.Q.obj P) (eQ : L ≅ DerivedCategory.Q.obj Q)
-    (hQ : Q.KFlat) :
+    (hQ : (Stacks.CochainComplex.KFlat Q)) :
     Nonempty ((derivedTensorProduct L).obj K ≅
       DerivedCategory.Q.obj (HomologicalComplex.tensorObj P Q)) := by
   have eQ' : DerivedCategory.Qh.obj
@@ -959,3 +960,4 @@ public theorem derivedExtensionScalars_preserves_relativelyPseudoCoherent
     fun hK q ↦ isRelativelyPseudoCoherentFrom_derivedExtensionScalars_common K q hB (hK q)⟩
 
 end PseudoCoherence
+end Stacks

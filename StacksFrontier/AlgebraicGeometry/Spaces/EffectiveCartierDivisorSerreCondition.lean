@@ -109,13 +109,15 @@ carries no tag: the tag for the remark belongs on a declaration collecting the w
 * [Stacks Project, Tag 083C](https://stacks.math.columbia.edu/tag/083C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Local Noetherianity together with Serre's condition `(S_k)` is local for étale coverings
 of schemes.** This is item (3) of Stacks 03E7: the syntomic case is Stacks 036A,
@@ -124,11 +126,11 @@ morphism of schemes is syntomic, so every étale covering family is a syntomic o
 for the coarser precoverage follows. -/
 instance isLocallyNoetherian_and_hasPropertySk_isLocal_etale (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h k)
-      Scheme.etalePrecoverage :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h k)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le
-    (Scheme.precoverage_mono (P := @Etale.{u}) (Q := @Syntomic.{u}) fun _ _ f hf => by
-      have : Etale f := hf
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.Etale.{u}) (Q := @Syntomic.{u}) fun _ _ f hf => by
+      have : AlgebraicGeometry.Etale f := hf
       exact syntomic_of_etale f)
 
 /-- **A monomorphism whose range is the inverse image of a subfunctor exhibits that subfunctor
@@ -162,7 +164,7 @@ private lemma isPullback_of_range_eq_preimage {C : Type u} [Category.{v} C]
     change (b.app V d).val = a.app V (f.app V d) at hc
     exact hc.trans ((congrArg (a.app V) hd).trans hxy.symm)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale-local property of schemes passes from a surjective étale chart of an algebraic
 space to its effective Cartier divisor.** Suppose the inverse image of a closed subspace
@@ -181,12 +183,12 @@ private theorem hasEtaleLocalProperty_of_isSchemeEffectiveCartierPullback
     (m : ℕ) (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X.obj)
     (hgEtale : IsEtale B S hS g) (hgSurj : IsSurjective B S hS g)
     (hchart : IsSchemeEffectiveCartierPullback B S hS X D U g)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (hP : ∀ I : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData,
       Stacks.Divisors.IsEffectiveCartierDivisor I →
-        ∀ [h : IsLocallyNoetherian I.subscheme], @HasPropertySk I.subscheme h m) :
+        ∀ [h : AlgebraicGeometry.IsLocallyNoetherian I.subscheme], @HasPropertySk I.subscheme h m) :
     HasEtaleLocalProperty B S hS D.val.toFunctor
-      (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h m) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h m) := by
   obtain ⟨I, R, j, e, hI, hmap, hpre⟩ := hchart
   have hrange : Subfunctor.range (yoneda.map j ≫ g) ≤ D.val := by
     rintro V _ ⟨y, rfl⟩
@@ -202,8 +204,8 @@ private theorem hasEtaleLocalProperty_of_isSchemeEffectiveCartierPullback
   refine ⟨R, d, ?_,
     presheaf_etale_of_isEtale B S hS (isEtale_of_isPullback_yoneda B S hS hpb hgEtale),
     ObjectProperty.IsClosedUnderIsomorphisms.of_iso
-      (P := fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h m) e.symm
-      (by have := LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+      (P := fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h m) e.symm
+      (by have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
           exact ⟨inferInstance, hP I hI⟩)⟩
   refine (surjective_iff_surjective_pointsMap B S hS D.val.toFunctor D.property.1 R
       d).mpr fun x => ?_
@@ -230,21 +232,21 @@ theorem isEffectiveCartierDivisor_hasPropertySk
     (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
     (hD : IsEffectiveCartierDivisor B S hS X D) (k : ℕ)
     (hX : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h k)) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h k)) :
     HasEtaleLocalProperty B S hS D.val.toFunctor
-      (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h (k - 1)) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h (k - 1)) := by
   obtain ⟨U, g, hgEtale, hgSurj, hchart⟩ :=
     hasEffectiveCartierEtaleCover_of_isEffectiveCartier B S hS X D hD
   obtain ⟨hUnoeth, hUsk⟩ :=
     (exists_atlas_iff_forall_etale B S hS X.obj
-        (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h k) X.property).mp
+        (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h k) X.property).mp
       hX U g (presheaf_etale_of_isEtale B S hS hgEtale)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
   refine hasEtaleLocalProperty_of_isSchemeEffectiveCartierPullback B S hS X D _ U g
     hgEtale hgSurj hchart fun I hI _ => ?_
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · exact hasPropertySk_zero I.subscheme
-  · exact _root_.AlgebraicGeometry.isEffectiveCartierDivisor_hasPropertySk I hI k hk hUsk
+  · exact AlgebraicGeometry.isEffectiveCartierDivisor_hasPropertySk I hI k hk hUsk
 
 /-- **Stacks 0B4H.** Let `X` be a locally Noetherian normal algebraic space over a scheme `S`
 and let `D ⊆ X` be an effective Cartier divisor.  Then `D` satisfies Serre's condition
@@ -260,25 +262,26 @@ surjective étale chart of `D`. -/
 @[stacks 0B4H]
 theorem isNormal_effectiveCartierDivisor_hasPropertySk_one
     (X : AlgebraicSpaces B S hS)
-    (hXnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXnoeth : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXnormal : IsNormal B S hS X.obj) (D : ClosedSubspaces B S hS X.obj)
     (hD : IsEffectiveCartierDivisor B S hS X D) :
     HasEtaleLocalProperty B S hS D.val.toFunctor
-      (fun T : Scheme.{u} => ∃ h : IsLocallyNoetherian T, @HasPropertySk T h 1) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian T, @HasPropertySk T h 1) := by
   obtain ⟨U, g, hgEtale, hgSurj, hchart⟩ :=
     hasEffectiveCartierEtaleCover_of_isEffectiveCartier B S hS X D hD
   have hgE := presheaf_etale_of_isEtale B S hS hgEtale
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) X.property).mp hXnoeth U g hgE
-  have : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) X.property).mp hXnoeth U g hgE
+  have : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T) X.property).mp hXnormal U g hgE
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsNormal T) X.property).mp hXnormal U g hgE
   exact hasEtaleLocalProperty_of_isSchemeEffectiveCartierPullback B S hS X D _ U g
     hgEtale hgSurj hchart fun I hI _ =>
-    _root_.AlgebraicGeometry.isNormal_effectiveCartierDivisor_hasPropertySk_one
+    AlgebraicGeometry.isNormal_effectiveCartierDivisor_hasPropertySk_one
       ((BigFppfOver.toScheme B S hS).obj U) I hI
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

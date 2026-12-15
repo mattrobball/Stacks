@@ -19,15 +19,17 @@ algebraic spaces.
   on `f` and representability of `f` by algebraic spaces are equivalent.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section LocalProperty
 
@@ -106,3 +108,4 @@ theorem isTaut_tfae_isRepresentableByAlgebraicSpaces_of_cancellation {X Y : Fppf
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -40,7 +40,7 @@ open subscheme contains the composite of any composable pair of its points.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 noncomputable section
 
@@ -48,25 +48,25 @@ universe u
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
   (hCP : C.Contains (restrictionComposablePairs G p).left)
-  (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+  (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
     (realizationMap G C hS hU hR hP hX p))
-  (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
+  (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
 
 /-! ### Sections of the open cut out by a splitting -/
 
 /-- A section of the arrow scheme of the restriction all of whose points lie in the open cut out
 by a splitting lands in the arrows of that splitting. -/
-theorem mem_arrows_of_forall_mem_splittingOpens {V : BigFppfOver C S hS}
+theorem mem_arrows_of_forall_mem_splittingOpens {V : AlgebraicGeometry.BigFppfOver C S hS}
     (a : V ⟶ schemeSiteObject C hS hRA)
-    (ha : ∀ v, (BigFppfOver.toScheme C S hS).map a v ∈
+    (ha : ∀ v, (AlgebraicGeometry.BigFppfOver.toScheme C S hS).map a v ∈
       splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app (Opposite.op V) a ∈
       P.arrows.obj (Opposite.op V) := by
@@ -159,7 +159,7 @@ theorem splittingArrowHom_comp_mapArrows
 
 /-- The two projections of a composable pair of arrows of the restriction are composable in the
 realized restriction. -/
-theorem splittingArrowHom_composable (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem splittingArrowHom_composable (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (y : (yoneda.obj (schemeSiteObject C hS hCP)).obj T) :
     Rs.groupoid.source.hom.app T
         ((splittingArrowHom G C hS hU hR hP hX p hA hB hRA hCP Rs
@@ -192,7 +192,7 @@ theorem restrictionAmbientComp_eq_compose
 /-- **The composite of a composable pair of arrows of the restriction.**  Composing, in the
 realized restriction, the two projections of a composable pair of arrows of the restriction of a
 groupoid scheme gives the composite of the restriction at that pair. -/
-theorem splittingArrowHom_compose_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem splittingArrowHom_compose_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (y : (yoneda.obj (schemeSiteObject C hS hCP)).obj T) :
     Rs.groupoid.toGroupoidInFunctors.compose T
         ((splittingArrowHom G C hS hU hR hP hX p hA hB hRA hCP Rs
@@ -217,7 +217,7 @@ theorem splittingArrowHom_compose_eq (T : (BigFppfOver C S hS)ᵒᵖ)
   have hctgt := congrArg (fun k => k y) (NatTrans.congr_app
     (splittingArrowHom_comp_target G C hS hU hR hP hX p hA hB hRA hCP Rs
       (restrictionComposition G p)) T)
-  refine GroupoidInAlgebraicSpaces.restriction_arrow_ext (G.realization C hS hU hR hP) Rs T
+  refine AlgebraicGeometry.GroupoidInAlgebraicSpaces.restriction_arrow_ext (G.realization C hS hU hR hP) Rs T
     (Rs.groupoid.source.hom.app T
       ((splittingArrowHom G C hS hU hR hP hX p hA hB hRA hCP Rs
         (composablePairsSnd G p)).app T y))
@@ -330,11 +330,11 @@ theorem mem_splittingOpens_restrictionComposition (z : (restrictionComposablePai
       splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P := by
   obtain ⟨q, hq⟩ := exists_fieldValuedPoint_schemePoint_eq C S hS
     (schemeSiteObject C hS hCP) z
-  have hsub : Subsingleton ((BigFppfOver.toScheme C S hS).obj q.siteObject) :=
+  have hsub : Subsingleton ((AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj q.siteObject) :=
     inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
   have hpt : ∀ (f : restrictionComposablePairs G p ⟶ AlgebraicGeometry.restrictionArrows G p)
-      (v : (BigFppfOver.toScheme C S hS).obj q.siteObject),
-      (BigFppfOver.toScheme C S hS).map
+      (v : (AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj q.siteObject),
+      (AlgebraicGeometry.BigFppfOver.toScheme C S hS).map
           ((yoneda.map (schemeSiteMap C hS hCP hRA f)).app (Opposite.op q.siteObject) q.value) v =
         f.left.base z := by
     intro f v
@@ -343,7 +343,7 @@ theorem mem_splittingOpens_restrictionComposition (z : (restrictionComposablePai
     rw [hval, Functor.map_comp, toScheme_map_schemeSiteMap_eq]
     refine congrArg (fun t : (restrictionComposablePairs G p).left => f.left.base t) ?_
     refine Eq.trans ?_ hq
-    exact congrArg (fun t => (BigFppfOver.toScheme C S hS).map q.value t)
+    exact congrArg (fun t => (AlgebraicGeometry.BigFppfOver.toScheme C S hS).map q.value t)
       (@Subsingleton.elim _ hsub v (IsLocalRing.closedPoint q.carrier))
   have hmem : ∀ (f : restrictionComposablePairs G p ⟶ AlgebraicGeometry.restrictionArrows G p),
       f.left.base z ∈ splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P →
@@ -396,7 +396,7 @@ theorem mem_splittingOpens_restrictionComposition (z : (restrictionComposablePai
     rw [hsplit, pointsMap_comp]
     rfl
   rw [hmove]
-  exact ⟨Space.FieldValuedPoint.class C S hS P.arrows.toFunctor
+  exact ⟨FieldValuedPoint.«class» C S hS P.arrows.toFunctor
     { carrier := q.carrier, field := q.field, contained := q.contained, toBase := q.toBase,
       value := ⟨(splittingArrowHom G C hS hU hR hP hX p hA hB hRA hCP Rs
         (restrictionComposition G p)).app (Opposite.op q.siteObject) q.value, hcomp⟩ }, rfl⟩

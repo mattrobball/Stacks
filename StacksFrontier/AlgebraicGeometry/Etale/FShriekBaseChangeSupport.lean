@@ -83,30 +83,32 @@ inverse image of `coborder Z`, which is an admissible open for `Z'` because `Z` 
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Pullbacks
 
 /-- In a cartesian square of schemes the image of one projection is the inverse image of the
 image of the opposite arrow. -/
-private theorem range_eq_preimage_range_of_isPullback {P Q R S : Scheme.{u}}
+private theorem range_eq_preimage_range_of_isPullback {P Q R S : AlgebraicGeometry.Scheme.{u}}
     {a : P ⟶ Q} {b : P ⟶ R} {c : Q ⟶ S} {d : R ⟶ S} (h : IsPullback a b c d) :
     Set.range b.base = d.base ⁻¹' Set.range c.base := by
   have hsurj : Function.Surjective h.isoPullback.hom.base := fun x =>
     ⟨h.isoPullback.inv.base x,
       congrArg (fun m : pullback c d ⟶ pullback c d => m.base x) h.isoPullback.inv_hom_id⟩
-  rw [← Scheme.Pullback.range_snd c d,
+  rw [← AlgebraicGeometry.Scheme.Pullback.range_snd c d,
     ← congrArg (fun k : P ⟶ R => Set.range k.base) h.isoPullback_hom_snd,
-    Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
+    AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
 /-- The inverse image of the largest open in which a subset is closed is contained in the
 largest open in which its inverse image is closed. -/
@@ -142,7 +144,7 @@ section OpenObject
 
 /-- The structure morphism of a Zariski open of an object of the small étale site, as a
 morphism of schemes. -/
-public theorem openObject_hom_map (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem openObject_hom_map (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : SmallEtale B S hS) (W : ((SmallEtale.toScheme B S hS).obj U).Opens) :
     B.inclusion.map (openObject B S hS U W).obj.hom = W.ι ≫ B.inclusion.map U.obj.hom := by
   have h := congrArg B.inclusion.map (Over.w (openObjectι B S hS U W).hom)
@@ -154,7 +156,7 @@ end OpenObject
 
 section SupportedSectionsExt
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- A section supported on a locally closed subset is determined by its restriction to any
@@ -327,7 +329,7 @@ public theorem supportSection_pullbackSectionAlongHom_subset
           B.inclusion.map (baseChangeObjProjection B p W)).base ⁻¹'
         supportSection B X.obj X.property F W s :=
   by
-  rw [pullbackSectionAlongHom_eq_map_unit, Scheme.Hom.comp_base]
+  rw [pullbackSectionAlongHom_eq_map_unit, AlgebraicGeometry.Scheme.Hom.comp_base]
   refine (supportSection_restrict_subset_preimage B X'.obj X'.property
     ((abPullback.{u, v} B p).obj F) _ T a _).trans ?_
   rw [TopCat.coe_comp, Set.preimage_comp]
@@ -451,7 +453,7 @@ public theorem isFiniteSupport_fiberBaseChange_preimage (sq : IsPullback p f' f 
     IsFiniteSupport B f' (baseChange B g V)
       ((fiberBaseChangeScheme B p f' f g sq V).base ⁻¹' E.val) := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
-  let _ : IsImmersion i := hi
+  let _ : AlgebraicGeometry.IsImmersion i := hi
   have houter : IsPullback (fiberBaseChangeScheme B p f' f g sq V)
       (B.inclusion.map (fiberProjection B f' (baseChange B g V)))
       (B.inclusion.map (fiberProjection B f V))
@@ -466,7 +468,7 @@ public theorem isFiniteSupport_fiberBaseChange_preimage (sq : IsPullback p f' f 
   refine ⟨pullback i (fiberBaseChangeScheme B p f' f g sq V),
     pullback.snd i (fiberBaseChangeScheme B p f' f g sq V), inferInstance,
     MorphismProperty.of_isPullback hbig hfin, ?_⟩
-  rw [Scheme.Pullback.range_snd, hrange]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd, hrange]
 
 /-- The comparison of the two étale base changes lies over `p`. -/
 public theorem fiberBaseChangeScheme_comp_hom (sq : IsPullback p f' f g)
@@ -523,7 +525,7 @@ public theorem fiberBaseChangeSupportOpen_ι_comp (sq : IsPullback p f' f g)
             (finiteSupport_isLocallyClosed B f V E)) ≫
         (supportOpen B X.obj X.property (baseChange B f V) E.val
           (finiteSupport_isLocallyClosed B f V E)).ι :=
-  (morphismRestrict_ι _ _).symm
+  (AlgebraicGeometry.morphismRestrict_ι _ _).symm
 
 /-- The inverse image of the canonical open of the support is an admissible open for the
 base-changed support: the latter is closed in it. -/
@@ -544,7 +546,7 @@ public theorem isClosed_fiberBaseChangeSupport_preimage (sq : IsPullback p f' f 
       (fiberBaseChangeSupportOpen_ι_comp B p f' f g sq V E)
   rw [hpre]
   exact (isClosed_supportOpen_preimage B X.obj X.property (baseChange B f V) E.val
-    (finiteSupport_isLocallyClosed B f V E)).preimage (Scheme.Hom.continuous _)
+    (finiteSupport_isLocallyClosed B f V E)).preimage (AlgebraicGeometry.Scheme.Hom.continuous _)
 
 /-- The restriction of the comparison of the two étale base changes to the canonical open of
 the support and its inverse image. -/
@@ -584,7 +586,7 @@ public def fiberBaseChangeSupportArrow (sq : IsPullback p f' f g)
     (by
       apply B.inclusion.map_injective
       rw [Functor.map_comp, Functor.map_comp, fiberBaseChangeOpenMap_map,
-        openObject_hom_map, openObject_hom_map, ← Category.assoc, morphismRestrict_ι,
+        openObject_hom_map, openObject_hom_map, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
         Category.assoc, Category.assoc, fiberBaseChangeScheme_comp_hom])
 
 /-- The comparison arrow lies over the restriction of the comparison of the two étale base
@@ -626,7 +628,7 @@ public theorem fiberBaseChangeSupportArrow_comp (sq : IsPullback p f' f g)
       B.inclusion.map _ = _
     rw [← Functor.map_comp, fiberBaseChangeSupportArrow_proj, fiberBaseChangeOpenMap_map]
   rw [h1]
-  exact morphismRestrict_ι _ _
+  exact AlgebraicGeometry.morphismRestrict_ι _ _
 
 /-- **Stacks 0F5J.** The pullback map on supported sections: a section of `F` supported on a
 support `E` finite over `V` is carried by the unit of the inverse-image adjunction to a section
@@ -676,7 +678,7 @@ public theorem fiberBaseChangeSupportOpen_le (sq : IsPullback p f' f g)
         (fiberBaseChangeSupport B p f' f g sq V E).val
         (finiteSupport_isLocallyClosed B f' (baseChange B g V)
           (fiberBaseChangeSupport B p f' f g sq V E)) :=
-  preimage_coborder_subset (Scheme.Hom.continuous _) E.val
+  preimage_coborder_subset (AlgebraicGeometry.Scheme.Hom.continuous _) E.val
 
 /-- The pullback map on supported sections is, on the inverse image of the canonical open of
 the support, the pullback of the section along the unit of the inverse-image adjunction. -/
@@ -769,22 +771,22 @@ public theorem fiberBaseChangeOpenMap_transition (sq : IsPullback p f' f g)
     show B.inclusion.map (openObjectHomOfLE B X'.obj X'.property
         (baseChange B f' (baseChange B g V))
         (fiberBaseChangeSupportOpen_antitone B p f' f g sq V hle)).hom.left =
-      Scheme.homOfLE _ (fiberBaseChangeSupportOpen_antitone B p f' f g sq V hle) from
+      AlgebraicGeometry.Scheme.homOfLE _ (fiberBaseChangeSupportOpen_antitone B p f' f g sq V hle) from
       openObjectHomOfLE_map B X'.obj X'.property (baseChange B f' (baseChange B g V)) _,
     show B.inclusion.map (openObjectHomOfLE B X.obj X.property (baseChange B f V)
         (supportOpen_antitone B X.obj X.property (baseChange B f V) E.val E₁.val
           (finiteSupport_isLocallyClosed B f V E)
           (finiteSupport_isLocallyClosed B f V E₁) hle
           (finiteSupport_closedWithin B f V E E₁ hle))).hom.left =
-      Scheme.homOfLE _ (supportOpen_antitone B X.obj X.property (baseChange B f V) E.val E₁.val
+      AlgebraicGeometry.Scheme.homOfLE _ (supportOpen_antitone B X.obj X.property (baseChange B f V) E.val E₁.val
         (finiteSupport_isLocallyClosed B f V E)
         (finiteSupport_isLocallyClosed B f V E₁) hle
         (finiteSupport_closedWithin B f V E E₁ hle)) from
       openObjectHomOfLE_map B X.obj X.property (baseChange B f V) _,
     ← cancel_mono (supportOpen B X.obj X.property (baseChange B f V) E.val
       (finiteSupport_isLocallyClosed B f V E)).ι,
-    Category.assoc, Category.assoc, morphismRestrict_ι, Scheme.homOfLE_ι,
-    ← Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι]
+    Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.homOfLE_ι,
+    ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- The comparison arrows of a support and of a larger one are compatible with the inclusion of
 the inverse images of the canonical opens and with the base change of the inclusion of the
@@ -995,3 +997,4 @@ end Square
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

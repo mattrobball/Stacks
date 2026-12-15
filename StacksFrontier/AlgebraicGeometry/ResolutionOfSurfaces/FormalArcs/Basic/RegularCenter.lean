@@ -28,11 +28,13 @@ sequence, the decrease of chart relations under blowup, and the main result that
 of the sequence has a regular centre.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -244,32 +246,32 @@ private theorem kernel_generators_erase_of_zero_power_relation
     convert neg_mem (Ideal.mul_mem_left (p ^ 2) (↑hu.unit⁻¹ : S) hrel) using 1
     linear_combination (-y k) * hu.val_inv_mul
 
-open CategoryTheory.Limits TensorProduct Pointwise
+open _root_.CategoryTheory.Limits _root_.TensorProduct Pointwise
 
 /-- An affine open immersion identifies its source ring with the sections over the image
 affine open. -/
 private theorem exists_affineOpen_ringEquiv
-    {B : Type u} [CommRing B] {X : Scheme.{u}}
-    (j : Spec (.of B) ⟶ X) [IsOpenImmersion j] :
+    {B : Type u} [CommRing B] {X : AlgebraicGeometry.Scheme.{u}}
+    (j : AlgebraicGeometry.Spec (.of B) ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     ∃ (U : X.affineOpens) (e : B ≃+* Γ(X, U.val)),
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ j = (isAffineOpen_coe U).fromSpec := by
-  let U : X.affineOpens := ⟨j.opensRange, isAffineOpen_opensRange j⟩
-  let h := IsOpenImmersion.isoOfRangeEq (isAffineOpen_coe U).fromSpec j
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ j = (isAffineOpen_coe U).fromSpec := by
+  let U : X.affineOpens := ⟨j.opensRange, AlgebraicGeometry.isAffineOpen_opensRange j⟩
+  let h := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (isAffineOpen_coe U).fromSpec j
     (by rw [(isAffineOpen_coe U).range_fromSpec]; rfl)
   let E : CommRingCat.of B ≅ Γ(X, U.val) :=
-    { hom := Spec.preimage h.hom
-      inv := Spec.preimage h.inv
-      hom_inv_id := by rw [← Spec.preimage_comp, h.inv_hom_id, Spec.preimage_id]
-      inv_hom_id := by rw [← Spec.preimage_comp, h.hom_inv_id, Spec.preimage_id] }
+    { hom := AlgebraicGeometry.Spec.preimage h.hom
+      inv := AlgebraicGeometry.Spec.preimage h.inv
+      hom_inv_id := by rw [← AlgebraicGeometry.Spec.preimage_comp, h.inv_hom_id, AlgebraicGeometry.Spec.preimage_id]
+      inv_hom_id := by rw [← AlgebraicGeometry.Spec.preimage_comp, h.hom_inv_id, AlgebraicGeometry.Spec.preimage_id] }
   refine ⟨U, E.commRingCatIsoToRingEquiv, ?_⟩
-  change Spec.map (Spec.preimage h.hom) ≫ j = (isAffineOpen_coe U).fromSpec
-  rw [Spec.map_preimage]
-  exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage h.hom) ≫ j = (isAffineOpen_coe U).fromSpec
+  rw [AlgebraicGeometry.Spec.map_preimage]
+  exact AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The composite morphism from the `i`-th blowup down to the affine base. -/
 private noncomputable def ArcBlowupSequence.toBase {A R : Type u} [CommRing A] [CommRing R]
     [IsLocalRing R] {f : A →+* R} (s : ArcBlowupSequence A R f) :
-    ∀ i, s.scheme i ⟶ Spec (.of A)
+    ∀ i, s.scheme i ⟶ AlgebraicGeometry.Spec (.of A)
   | 0 => s.base.hom
   | i + 1 => s.step i ≫ s.toBase i
 
@@ -277,7 +279,7 @@ private noncomputable def ArcBlowupSequence.toBase {A R : Type u} [CommRing A] [
 private theorem ArcBlowupSequence.arc_comp_toBase
     {A R : Type u} [CommRing A] [CommRing R] [IsLocalRing R]
     (f : A →+* R) (s : ArcBlowupSequence A R f) (i : ℕ) :
-    s.arc i ≫ s.toBase i = Spec.map (CommRingCat.ofHom f) := by
+    s.arc i ≫ s.toBase i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) := by
   induction i with
   | zero => exact s.base_arc
   | succ i ih =>
@@ -290,9 +292,9 @@ private noncomputable def ArcBlowupSequence.fromBaseToArcStalk
     {f : A →+* R} (s : ArcBlowupSequence A R f) (i : ℕ) :
     CommRingCat.of A ⟶
       CommRingCat.of ((s.scheme i).presheaf.stalk (s.arc i (closedPoint R))) :=
-  let x : Spec (.of R) := closedPoint R
-  (Scheme.ΓSpecIso (.of A)).inv ≫
-    (Spec (.of A)).presheaf.germ ⊤ _ (by simp) ≫
+  let x : AlgebraicGeometry.Spec (.of R) := closedPoint R
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+    (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ _ (by simp) ≫
       (s.toBase i).stalkMap (s.arc i x)
 
 /-- Composing the map into the arc stalk with the closed-point stalk map of the arc recovers
@@ -300,26 +302,26 @@ the original ring homomorphism. -/
 private theorem ArcBlowupSequence.fromBaseToArcStalk_comp
     {A R : Type u} [CommRing A] [CommRing R] [IsLocalRing R]
     (f : A →+* R) (s : ArcBlowupSequence A R f) (i : ℕ) :
-    s.fromBaseToArcStalk i ≫ Scheme.stalkClosedPointTo (s.arc i) =
+    s.fromBaseToArcStalk i ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo (s.arc i) =
       CommRingCat.ofHom f := by
   unfold fromBaseToArcStalk
-  let x : Spec (.of R) := closedPoint R
-  change ((Scheme.ΓSpecIso (.of A)).inv ≫
-      (Spec (.of A)).presheaf.germ ⊤ ((s.arc i ≫ s.toBase i) x)
+  let x : AlgebraicGeometry.Spec (.of R) := closedPoint R
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+      (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ ((s.arc i ≫ s.toBase i) x)
         (Opens.mem_top _)) ≫
-    ((s.toBase i).stalkMap ((s.arc i) x) ≫ Scheme.stalkClosedPointTo (s.arc i)) = _
-  have hcomp : Scheme.stalkClosedPointTo (s.arc i ≫ s.toBase i) =
-      (s.toBase i).stalkMap ((s.arc i) x) ≫ Scheme.stalkClosedPointTo (s.arc i) := by
-    simpa only [Scheme.Hom.comp_apply, x] using
-      (Scheme.stalkClosedPointTo_comp (f := s.arc i) (g := s.toBase i))
-  refine (congrArg (fun w => ((Scheme.ΓSpecIso (.of A)).inv ≫
-      (Spec (.of A)).presheaf.germ ⊤ ((s.arc i ≫ s.toBase i) x)
+    ((s.toBase i).stalkMap ((s.arc i) x) ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo (s.arc i)) = _
+  have hcomp : AlgebraicGeometry.Scheme.stalkClosedPointTo (s.arc i ≫ s.toBase i) =
+      (s.toBase i).stalkMap ((s.arc i) x) ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo (s.arc i) := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, x] using
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo_comp (f := s.arc i) (g := s.toBase i))
+  refine (congrArg (fun w => ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+      (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ ((s.arc i ≫ s.toBase i) x)
         (Opens.mem_top _)) ≫ w) hcomp.symm).trans ?_
   rw [ArcBlowupSequence.arc_comp_toBase f s i]
-  change (Scheme.ΓSpecIso (.of A)).inv ≫
-    ((Spec (.of A)).presheaf.germ ⊤ _ (Opens.mem_top _) ≫
-      Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom f))) = _
-  rw [Scheme.germ_stalkClosedPointTo_Spec]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+    ((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ _ (Opens.mem_top _) ≫
+      AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))) = _
+  rw [AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec]
   simp
 
 /-- When the arc is surjective on rings, so is the closed-point stalk map at each stage. -/
@@ -328,7 +330,7 @@ private theorem ArcBlowupSequence.arcStalkMap_surjective
     [CommRing R] [IsLocalRing R]
     (f : A →+* R) (hf : Function.Surjective f)
     (s : ArcBlowupSequence A R f) (i : ℕ) :
-    Function.Surjective (Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom := by
+    Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom := by
   intro r
   obtain ⟨a, rfl⟩ := hf r
   exact ⟨s.fromBaseToArcStalk i a, congrArg (fun g : CommRingCat.of A ⟶ CommRingCat.of R => g a)
@@ -340,7 +342,7 @@ private theorem ArcBlowupSequence.arcStalkMap_kernel_isPrime
     {A R : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
     [CommRing R] [IsDomain R] [IsLocalRing R]
     {f : A →+* R} (s : ArcBlowupSequence A R f) (i : ℕ) :
-    (RingHom.ker (Scheme.stalkClosedPointTo
+    (RingHom.ker (AlgebraicGeometry.Scheme.stalkClosedPointTo
       (R := CommRingCat.of R) (s.arc i)).hom).IsPrime :=
   RingHom.ker_isPrime _
 
@@ -350,12 +352,12 @@ private theorem ArcBlowupSequence.arcStalkMap_kernel_comap
     {A R : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
     [CommRing R] [IsLocalRing R]
     (f : A →+* R) (s : ArcBlowupSequence A R f) (i : ℕ) :
-    (RingHom.ker (Scheme.stalkClosedPointTo
+    (RingHom.ker (AlgebraicGeometry.Scheme.stalkClosedPointTo
       (R := CommRingCat.of R) (s.arc i)).hom).comap
         (s.fromBaseToArcStalk i).hom = RingHom.ker f := by
   ext a
   change ((s.fromBaseToArcStalk i ≫
-    Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom a = 0) ↔ f a = 0
+    AlgebraicGeometry.Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom a = 0) ↔ f a = 0
   rw [s.fromBaseToArcStalk_comp f i]
   rfl
 
@@ -367,7 +369,7 @@ private theorem ArcBlowupSequence.arcStalkMap_maximalIdeal_map
     (f : A →+* R) (hf : Function.Surjective f)
     (s : ArcBlowupSequence A R f) (i : ℕ) :
     (maximalIdeal ((s.scheme i).presheaf.stalk (s.arc i (closedPoint R)))).map
-      (Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom =
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom =
         maximalIdeal R :=
   IsLocalRing.map_maximalIdeal_of_surjective _ (s.arcStalkMap_surjective f hf i)
 
@@ -380,9 +382,9 @@ private theorem ArcBlowupSequence.exists_uniformizer_lift_at_arcStalk
     (s : ArcBlowupSequence A R f) (i : ℕ) :
     ∃ x : (s.scheme i).presheaf.stalk (s.arc i (closedPoint R)),
       x ∈ maximalIdeal _ ∧ maximalIdeal R = Ideal.span {
-        (Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom x} :=
+        (AlgebraicGeometry.Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom x} :=
   exists_uniformizer_lift
-    (Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo (R := CommRingCat.of R) (s.arc i)).hom
     (s.arcStalkMap_surjective f hf i)
 
 /-- Dividing a transformed quadratic relation by the square of the chart parameter lowers
@@ -569,8 +571,8 @@ private theorem ArcBlowupSequence.exists_regular_center_of_kernel_span_singleton
     IsRegularLocalRing ((s.scheme 0).presheaf.stalk
       (s.arc 0 (closedPoint R))) := by
   have := regular_of_kernel_span_singleton hA f hf p hp x₁ x₂ hx₁ hx₂ hpgen hπ
-  have hregStalk : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk (closedPoint A)) :=
-    .of_ringEquiv (stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.symm
+  have hregStalk : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (closedPoint A)) :=
+    .of_ringEquiv (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.symm
   have : IsLocalHom f := IsLocalHom.of_surjective f hf
   have hpoint : s.base.hom (s.arc 0 (closedPoint R)) = closedPoint A := by
     change (s.arc 0 ≫ s.base.hom) (closedPoint (CommRingCat.of R)) =
@@ -620,12 +622,12 @@ private theorem mem_ker_comp_symm_sq_of_relation {B C R : Type*} [CommRing B] [C
 /-- Precomposing a ring map with the inverse of the identification of `B` with the sections
 over an affine open moves an arc through `j` to an arc through `fromSpec`. -/
 private theorem spec_map_comp_symm_fromSpec {B R : Type u} [CommRing B] [CommRing R]
-    {X : Scheme.{u}} {V : X.affineOpens} {j : Spec (.of B) ⟶ X} (E : B ≃+* Γ(X, V.val))
-    (hE : Spec.map (CommRingCat.ofHom E.toRingHom) ≫ j = (isAffineOpen_coe V).fromSpec)
-    (g : B →+* R) {α : Spec (.of R) ⟶ X} (hg : Spec.map (CommRingCat.ofHom g) ≫ j = α) :
-    Spec.map (CommRingCat.ofHom (g.comp E.symm.toRingHom)) ≫
+    {X : AlgebraicGeometry.Scheme.{u}} {V : X.affineOpens} {j : AlgebraicGeometry.Spec (.of B) ⟶ X} (E : B ≃+* Γ(X, V.val))
+    (hE : AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.toRingHom) ≫ j = (isAffineOpen_coe V).fromSpec)
+    (g : B →+* R) {α : AlgebraicGeometry.Spec (.of R) ⟶ X} (hg : AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ j = α) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g.comp E.symm.toRingHom)) ≫
       (isAffineOpen_coe V).fromSpec = α := by
-  rw [← hE, ← Category.assoc, ← Spec.map_comp]
+  rw [← hE, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   have hEF : CommRingCat.ofHom E.toRingHom ≫ CommRingCat.ofHom (g.comp E.symm.toRingHom) =
       CommRingCat.ofHom g := by ext b; simp
   rw [hEF]
@@ -640,7 +642,7 @@ private theorem exists_regular_center_of_balanced_relations
     ∀ (i : ℕ) (U : (s.scheme i).affineOpens)
       [IsDomain Γ(s.scheme i, U.val)] [IsNoetherianRing Γ(s.scheme i, U.val)]
       (f : Γ(s.scheme i, U.val) →+* R) (_ : Function.Surjective f)
-      (_ : Spec.map (CommRingCat.ofHom f) ≫ (isAffineOpen_coe U).fromSpec = s.arc i)
+      (_ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ (isAffineOpen_coe U).fromSpec = s.arc i)
       (a : Γ(s.scheme i, U.val)) (x : ι → Γ(s.scheme i, U.val)) (k : ι)
       (c : ι → Γ(s.scheme i, U.val))
       (_ : RingHom.ker f = Ideal.span (Set.range x))
@@ -659,7 +661,7 @@ private theorem exists_regular_center_of_balanced_relations
         fun j => ⟨c j, by simpa using hrel j⟩
   | succ n ih =>
       intro i U _ _ f hf hα a x k c hp hπ hrel
-      let I := Scheme.IdealSheafData.vanishingIdeal
+      let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{s.arc i (closedPoint R)}, s.center_closed i⟩ : Closeds (s.scheme i))
       obtain ⟨e, he⟩ := s.step_blowup i
       let β := s.arc (i + 1) ≫ e.hom
@@ -679,9 +681,9 @@ private theorem exists_regular_center_of_balanced_relations
         simpa only [Finset.coe_image, Finset.coe_univ, Set.image_univ] using hy
       have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing
         Γ(s.scheme i, U.val) B
-      have : IsOpenImmersion j := hj
+      have : AlgebraicGeometry.IsOpenImmersion j := hj
       let j' := j ≫ e.inv
-      have hgj : Spec.map (CommRingCat.ofHom g) ≫ j' = s.arc (i + 1) := by
+      have hgj : AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ j' = s.arc (i + 1) := by
         dsimp [j']
         rw [← Category.assoc, hg]
         simp [β]
@@ -723,8 +725,8 @@ theorem exists_regular_center
     [IsNoetherianRing A] [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [IsAdicComplete (maximalIdeal R) R]
     (hA : ringKrullDim A = 2) (f : A →+* R) (hf : Function.Surjective f)
-    (hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))))))
+    (hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))))))
     (s : ArcBlowupSequence A R f) :
     ∃ i : ℕ, IsRegularLocalRing ((s.scheme i).presheaf.stalk
       (s.arc i (closedPoint R))) := by
@@ -771,3 +773,4 @@ theorem exists_regular_center
 end AlgebraicGeometry
 
 end
+end Stacks

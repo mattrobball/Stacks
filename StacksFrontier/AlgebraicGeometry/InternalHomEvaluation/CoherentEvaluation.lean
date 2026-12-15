@@ -184,15 +184,15 @@ of [Stacks, Tag 0A8U] is an isomorphism. -/
 @[stacks 0G4I "case (1): on a Noetherian scheme, K bounded above with coherent cohomology, L \
   bounded below with coherent cohomology, all three in D_QCoh, M of finite injective dimension \
   affine locally"]
-theorem derivedSheafHomEvaluation_isIso_of_boundedCoherent [IsNoetherian X]
+theorem derivedSheafHomEvaluation_isIso_of_boundedCoherent [AlgebraicGeometry.IsNoetherian X]
     (K L M : DerivedCategory (StructureSheafModules X.sheaf))
     (h : IsBoundedCoherentTriple X K L M) :
     IsIso (derivedSheafHomEvaluation X.sheaf K L M) := by
   have hK : (ringedSite X.sheaf).IsPseudoCoherent K :=
     AlgebraicGeometry.RingedSpace.PseudoCoherence.isPseudoCoherent_ringedSite' X.toRingedSpace K
-      ((isPseudoCoherent_iff_boundedAbove_coherent_homology X ⟨K, h.isDQCoh_K⟩).2
+      ((AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X ⟨K, h.isDQCoh_K⟩).2
         ⟨h.isBoundedAbove_K, fun i => (h.coherent_K i).rootIsCoherent⟩)
-  exact RingedSite.isIso_derivedSheafHomEvaluation_of_isPseudoCoherent (ringedSite X.sheaf) _ _
+  exact AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_isPseudoCoherent (ringedSite X.sheaf) _ _
     K L M hK h.isBoundedBelow_L (exists_cover_of_holdsAffineLocally' X _
       h.injectiveDimension_M)
 
@@ -206,7 +206,7 @@ of [Stacks, Tag 0A8U] is an isomorphism. -/
 @[stacks 0G4I "case (2): on a Noetherian scheme, K and L with coherent cohomology, all three in \
   D_QCoh, RSheafHom(L, M) of finite tor dimension, L and M of finite injective dimension affine \
   locally"]
-theorem derivedSheafHomEvaluation_isIso_of_coherent_finiteTorDimension [IsNoetherian X]
+theorem derivedSheafHomEvaluation_isIso_of_coherent_finiteTorDimension [AlgebraicGeometry.IsNoetherian X]
     (K L M : DerivedCategory (StructureSheafModules X.sheaf))
     (h : IsCoherentFiniteTorTriple X K L M) :
     IsIso (derivedSheafHomEvaluation X.sheaf K L M) := by
@@ -223,7 +223,7 @@ theorem derivedSheafHomEvaluation_isIso_of_coherent_finiteTorDimension [IsNoethe
       ⟨N, fun i hi => DerivedCategory.isZero_of_isLE _ N i hi⟩
     exact AlgebraicGeometry.RingedSpace.PseudoCoherence.isPseudoCoherent_ringedSite'
       X.toRingedSpace _
-      ((isPseudoCoherent_iff_boundedAbove_coherent_homology X ⟨_, hqc⟩).2
+      ((AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X ⟨_, hqc⟩).2
         ⟨hbdd, fun i => (Stacks.SmallDerivedCategory.prop_homologyFunctor_truncLE_obj
           (coherentModules X.ringCatSheaf) K h.coherent_K N i).rootIsCoherent⟩)
   obtain ⟨a, b, hab⟩ := h.finiteTorDimension
@@ -231,7 +231,7 @@ theorem derivedSheafHomEvaluation_isIso_of_coherent_finiteTorDimension [IsNoethe
       (canonicalDerivedTensorProduct (ringedSite X.sheaf))
       (((derivedSheafHom X.sheaf).obj (op L)).obj M) a := fun N i hi =>
     hab N i fun hi' => hi.not_ge hi'.1
-  exact RingedSite.isIso_derivedSheafHomEvaluation_of_truncLE_isPseudoCoherent
+  exact AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_truncLE_isPseudoCoherent
     (ringedSite X.sheaf) _ _ K L M hK
     (exists_cover_of_holdsAffineLocally' X _ h.injectiveDimension_L)
     (exists_cover_of_holdsAffineLocally' X _ h.injectiveDimension_M) a hE

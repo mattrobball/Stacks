@@ -133,15 +133,17 @@ image needs are discharged by instance search at this universe rather than assum
 * [Stacks Project, Tag 04IY](https://stacks.math.columbia.edu/tag/04IY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u v w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- A morphism `u : A ⟶ G(F(A))` is the unit of `F ⊣ G` at `A` as soon as its adjunct
 `F(A) ⟶ F(A)` is the identity.
@@ -238,7 +240,7 @@ theorem ringSheafMap_overMapFsharpAdjoint :
       (X.overMapMorphismOfTopoi f).adj.homEquiv _ _
         ((sheafCompose (X.J.over V) (forget RingCat.{max u v w})).map
           (X.overMapInverseImageFsharp f)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **Stacks 04IY.** The relocalization morphism of ringed topoi attached to a morphism
 `f : V ⟶ U` of a ringed site: the morphism of topoi is restriction along `Over.map f`, and the
@@ -428,7 +430,7 @@ are adjunct. -/
 theorem forgetRing_localizationRingedToposHom_fSharp (T : X.C) :
     (ringedTopos X).forgetRing.map (X.localizationRingedToposHom T).fSharp =
       (X.overMorphismOfTopoi T).adj.unit.app ((ringedTopos X).forgetRing.obj X.O) :=
-  Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
+  CategoryTheory.Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
     ((AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv
         (X.localizationRingedToposHom T)).symm.trans
       (X.forgetRing_localizationRingedToposHom_fSharpInverseImage T))
@@ -439,7 +441,7 @@ theorem forgetRing_relocalizationRingedToposHom_fSharp :
     (ringedTopos (X.over U)).forgetRing.map (X.relocalizationRingedToposHom f).fSharp =
       (X.overMapMorphismOfTopoi f).adj.unit.app
         ((ringedTopos (X.over U)).forgetRing.obj (X.over U).O) :=
-  Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
+  CategoryTheory.Adjunction.unit_app_eq_of_homEquiv_symm_eq_id _ _ _
     ((AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv
         (X.relocalizationRingedToposHom f)).symm.trans
       (X.forgetRing_relocalizationRingedToposHom_fSharpInverseImage f))
@@ -619,3 +621,4 @@ end Comp
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

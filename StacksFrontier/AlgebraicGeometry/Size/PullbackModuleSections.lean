@@ -33,15 +33,17 @@ of its restrictions.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal TopologicalSpace
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Cardinal TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The sections over one of two disjoint opens are a quotient of those over their union.** A
 sheaf over a disjoint union is the product of its restrictions, and a projection out of a product
@@ -58,17 +60,17 @@ theorem mk_sections_le_of_inf_eq_bot (N : X.Modules) {U V : X.Opens} (h : U ⊓ 
 affine open of `Y` with `Z ⊆ g⁻¹U` for an affine open `U` of `X`, the sections of `g^*𝒩` over `Z`
 are at most `max (size Y) #Γ(𝒩, U)`. -/
 theorem mk_sections_pullback_le_of_le_preimage (g : Y ⟶ X) (N : X.Modules) [N.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) (Z : Y.affineOpens) (hZ : Z.val ≤ g ⁻¹ᵁ U) :
-    #Γ((Scheme.Modules.pullback g).obj N, Z.val) ≤ max Y.size #Γ(N, U) :=
-  calc #Γ((Scheme.Modules.pullback g).obj N, Z.val)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (Z : Y.affineOpens) (hZ : Z.val ≤ g ⁻¹ᵁ U) :
+    #Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj N, Z.val) ≤ max (size Y) #Γ(N, U) :=
+  calc #Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj N, Z.val)
       = #((ModuleCat.extendScalars (g.appLE U Z.val hZ).hom).obj
           (ModuleCat.of Γ(X, U) Γ(N, U))) :=
         (Cardinal.mk_congr
           (affinePullbackSectionsBaseChangeIso g N hU Z.property hZ).toLinearEquiv.toEquiv).symm
     _ ≤ max ℵ₀ (max #Γ(Y, Z.val) #Γ(N, U)) := Cardinal.mk_tensorProduct_le
-    _ ≤ max Y.size #Γ(N, U) :=
-        max_le (Y.aleph0_le_size.trans (le_max_left _ _))
-          (max_le_max (Y.mk_sections_le_size Z) le_rfl)
+    _ ≤ max (size Y) #Γ(N, U) :=
+        max_le ((aleph0_le_size Y).trans (le_max_left _ _))
+          (max_le_max ((mk_sections_le_size Y Z)) le_rfl)
 
 /-- **A bound on the sections of a pullback, uniform over the opens of the source.** Let
 `g : Y ⟶ X` be a morphism of schemes and `𝒩` a quasi-coherent `𝒪_X`-module whose sections over
@@ -81,10 +83,10 @@ hence at most `max (size Y) c`; such affine opens cover every open `W` of `Y`, a
 most `size Y` of them, so the sections over `W` embed in a product of at most `size Y` such
 factors. -/
 theorem mk_sections_pullback_le (g : Y ⟶ X) (N : X.Modules) [N.IsQuasicoherent]
-    {ι : Type*} (O : ι → X.Opens) (hO : ∀ i, IsAffineOpen (O i)) (hcov : ⨆ i, O i = ⊤)
+    {ι : Type*} (O : ι → X.Opens) (hO : ∀ i, AlgebraicGeometry.IsAffineOpen (O i)) (hcov : ⨆ i, O i = ⊤)
     {c : Cardinal.{u}} (hc : ∀ i, #Γ(N, O i) ≤ c) (W : Y.Opens) :
-    #Γ((Scheme.Modules.pullback g).obj N, W) ≤ max Y.size c ^ Y.size := by
-  set P := (Scheme.Modules.pullback g).obj N
+    #Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj N, W) ≤ max (size Y) c ^ (size Y) := by
+  set P := (AlgebraicGeometry.Scheme.Modules.pullback g).obj N
   let J := {Z : Y.affineOpens // Z.val ≤ W ∧ ∃ i, Z.val ≤ g ⁻¹ᵁ O i}
   have hcoverJ : W ≤ ⨆ z : J, z.val.val := by
     intro y hy
@@ -103,22 +105,23 @@ theorem mk_sections_pullback_le (g : Y ⟶ X) (N : X.Modules) [N.IsQuasicoherent
       (fun s : Γ(P, W) => fun z : J => P.presheaf.map (homOfLE z.property.1).op s) := fun s t hst =>
     TopCat.Sheaf.eq_of_locally_eq' F (fun z : J => z.val.val) W (fun z => homOfLE z.property.1)
       hcoverJ s t (congrFun hst)
-  have hfactor : ∀ z : J, #Γ(P, z.val.val) ≤ max Y.size c := by
+  have hfactor : ∀ z : J, #Γ(P, z.val.val) ≤ max (size Y) c := by
     intro z
     obtain ⟨i, hi⟩ := z.property.2
     exact (mk_sections_pullback_le_of_le_preimage g N (hO i) z.val hi).trans
       (max_le_max le_rfl (hc i))
-  have hJ : #J ≤ Y.size :=
+  have hJ : #J ≤ (size Y) :=
     (Cardinal.mk_le_of_injective (f := fun z : J => z.val) fun _ _ h => Subtype.ext h).trans
-      Y.mk_affineOpens_le_size
-  have hD : max Y.size c ≠ 0 :=
-    ((aleph0_pos.trans_le Y.aleph0_le_size).trans_le (le_max_left _ _)).ne'
+      (mk_affineOpens_le_size Y)
+  have hD : max (size Y) c ≠ 0 :=
+    ((aleph0_pos.trans_le (aleph0_le_size Y)).trans_le (le_max_left _ _)).ne'
   calc #Γ(P, W) ≤ #(∀ z : J, Γ(P, z.val.val)) := Cardinal.mk_le_of_injective hinj
     _ = Cardinal.prod fun z : J => #Γ(P, z.val.val) := Cardinal.mk_pi _
-    _ ≤ Cardinal.prod fun _ : J => max Y.size c := Cardinal.prod_le_prod _ _ hfactor
-    _ = max Y.size c ^ #J := by rw [Cardinal.prod_const, lift_id, lift_id]
-    _ ≤ max Y.size c ^ Y.size := Cardinal.power_le_power_left hD hJ
+    _ ≤ Cardinal.prod fun _ : J => max (size Y) c := Cardinal.prod_le_prod _ _ hfactor
+    _ = max (size Y) c ^ #J := by rw [Cardinal.prod_const, lift_id, lift_id]
+    _ ≤ max (size Y) c ^ (size Y) := Cardinal.power_le_power_left hD hJ
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -47,6 +47,7 @@ by `IsEssentiallyConstantWith.isColimit` a cocone carrying such a witness is a c
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.EssentiallyConstantInd
@@ -303,3 +304,4 @@ theorem essentiallyConstantInd_tfae (M : I ⥤ C) [IsFiltered I] :
 end SmallIndex
 
 end CategoryTheory.EssentiallyConstantInd
+end Stacks

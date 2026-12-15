@@ -63,7 +63,7 @@ finite types.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupHomology CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits Stacks.GroupHomology _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

@@ -45,6 +45,7 @@ compares the explicit sections complex with `M(b) ⊗^∧ Ω^•` by
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,15 +58,16 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hA : IsNilpotent (S.p : Γ(S.S.scheme, ⊤))) (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The degree-zero compatibility of the connections at the stable level**, from
 `...SmallSite.reduceTensor_crystalPairConnModule_nabla`. -/
@@ -134,3 +136,4 @@ theorem quasiIso_openAugmentationNat_crystalDeRhamSheafData
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

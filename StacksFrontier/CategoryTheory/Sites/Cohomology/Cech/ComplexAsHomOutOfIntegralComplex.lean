@@ -73,7 +73,7 @@ universe v₁ u₁ v₂ u₂
 
 /-- An additive contravariant functor turns an alternating sum of morphisms into the
 alternating sum of their images. -/
-theorem map_op_sum_zsmul {A : Type u₁} [Category.{v₁} A] [Preadditive A]
+theorem _root_.Stacks.CategoryTheory.Functor.map_op_sum_zsmul {A : Type u₁} [Category.{v₁} A] [Preadditive A]
     {B : Type u₂} [Category.{v₂} B] [Preadditive B]
     (G : Aᵒᵖ ⥤ B) [G.Additive] {ι : Type*} [Fintype ι] {Y Z : A}
     (c : ι → ℤ) (g : ι → (Y ⟶ Z)) :
@@ -128,7 +128,7 @@ theorem homIntegralCechComplex_d (F : Cᵒᵖ ⥤ AddCommGrpCat.{max v a}) (n : 
   change (preadditiveYoneda.obj F).map
     ((integralCechComplex.{w, v, u, a} E).d (n + 1) n).op = _
   rw [hd]
-  exact (preadditiveYoneda.obj F).map_op_sum_zsmul _ _
+  exact (CategoryTheory.Functor.map_op_sum_zsmul (preadditiveYoneda.obj F) _ _)
 
 variable [HasProducts.{w} AddCommGrpCat.{max u v a}]
 

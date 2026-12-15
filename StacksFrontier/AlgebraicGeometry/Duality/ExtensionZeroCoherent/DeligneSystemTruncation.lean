@@ -56,9 +56,10 @@ formalized.
 * [Stacks Project, Tag 0G4S](https://stacks.math.columbia.edu/tag/0G4S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CategoryTheory.Triangulated Opposite
 
 universe v u u'
@@ -92,6 +93,7 @@ variable {𝒟 : Type u} [Category.{v} 𝒟] [Preadditive 𝒟] [HasZeroObject �
   [∀ n : ℤ, (shiftFunctor 𝒞 n).Additive] [Pretriangulated 𝒞]
 
 namespace Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated.TStructure
 
 /-- Truncating below degree `a` does not change the one-degree truncation in degree `a`:
 `τ^{≥a}τ^{≤a}τ^{≤a} ≅ τ^{≥a}τ^{≤a}`. -/
@@ -147,7 +149,7 @@ public lemma DeligneSystemValues.proIsoDeligne_of_single {jstar : 𝒟 ⥤ 𝒞}
     (A : DeligneSystemValues jstar) (t : TStructure 𝒟) (K : ℕᵒᵖ ⥤ 𝒟) (a : ℤ)
     (hGE : ∀ n, t.IsGE (K.obj n) a) (hLE : ∀ n, t.IsLE (K.obj n) a)
     (H : A.ProIsoDeligne (K ⋙ t.truncGELE a a)) : A.ProIsoDeligne K :=
-  A.proIsoDeligne_of_natIso (t.truncGELESelfIso K a hGE hLE) H
+  A.proIsoDeligne_of_natIso ((Triangulated.TStructure.truncGELESelfIso t K a hGE hLE)) H
 
 /-- The induction on the length of the degree range underlying Stacks 0G4S (2) ⇒ (1): if the
 terms of `(K_n)` lie in `[a, a + k]` and every one-degree truncation in that range is
@@ -176,7 +178,7 @@ public lemma DeligneSystemValues.proIsoDeligne_of_truncGELE_aux {jstar : 𝒟 �
         exact inferInstanceAs (t.IsGE ((t.truncLE a).obj (K.obj n)) a)
       · exact inferInstanceAs (t.IsLE ((t.truncLE a).obj (K.obj n)) a)
       · exact A.proIsoDeligne_of_natIso
-          (Functor.isoWhiskerLeft K (t.truncLECompTruncGELEIso a))
+          (Functor.isoWhiskerLeft K ((Triangulated.TStructure.truncLECompTruncGELEIso t a)))
           (H a le_rfl (by omega))
     have h₃ : A.ProIsoDeligne (K ⋙ t.truncGE (a + 1)) := by
       refine ih (a + 1) b (by rw [hb]; push_cast; omega) (K ⋙ t.truncGE (a + 1))
@@ -185,7 +187,7 @@ public lemma DeligneSystemValues.proIsoDeligne_of_truncGELE_aux {jstar : 𝒟 �
       · have := hLE n
         exact inferInstanceAs (t.IsLE ((t.truncGE (a + 1)).obj (K.obj n)) b)
       · exact A.proIsoDeligne_of_natIso
-          (Functor.isoWhiskerLeft K (t.truncGECompTruncGELEIso hp))
+          (Functor.isoWhiskerLeft K ((Triangulated.TStructure.truncGECompTruncGELEIso t hp)))
           (H p (by omega) hp')
     exact A.proIsoDeligne_π₂ (K ⋙ t.triangleLEGE a (a + 1) rfl)
       (fun n => t.triangleLEGE_distinguished a (a + 1) rfl (K.obj n)) h₁ h₃
@@ -211,3 +213,4 @@ end Truncation
 end CategoryTheory
 
 end
+end Stacks

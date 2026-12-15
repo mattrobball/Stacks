@@ -27,9 +27,11 @@ derived category.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -39,11 +41,11 @@ is surjective on morphisms into `Y`. In degree `0` an `Ext` class *is* a morphis
 @[stacks 06XQ "degree zero"]
 public theorem surjective_extZero_comp_iff_surjective_comp
     {E X : DerivedCategory C} (ξ : E ⟶ X) (Y : DerivedCategory C) :
-    Function.Surjective (fun α : DerivedCategory.Ext X Y 0 => ξ ≫ α) ↔
+    Function.Surjective (fun α : CategoryTheory.DerivedCategory.Ext X Y 0 => ξ ≫ α) ↔
       Function.Surjective (fun f : X ⟶ Y => ξ ≫ f) := by
   set eX := ShiftedHom.homEquiv (X := X) (Y := Y) (0 : ℤ) rfl
   set eE := ShiftedHom.homEquiv (X := E) (Y := Y) (0 : ℤ) rfl
-  have hfun : (fun α : DerivedCategory.Ext X Y 0 => ξ ≫ α) =
+  have hfun : (fun α : CategoryTheory.DerivedCategory.Ext X Y 0 => ξ ≫ α) =
       eE ∘ (fun f : X ⟶ Y => ξ ≫ f) ∘ eX.symm := by
     funext α
     obtain ⟨f, rfl⟩ := eX.surjective α
@@ -52,3 +54,4 @@ public theorem surjective_extZero_comp_iff_surjective_comp
   rw [hfun, Equiv.comp_surjective, Equiv.surjective_comp]
 
 end DerivedCategory
+end Stacks

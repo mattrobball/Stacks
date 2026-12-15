@@ -64,15 +64,17 @@ mapped into.
 * [Stacks Project, Tag 02SL](https://stacks.math.columbia.edu/tag/02SL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS),
       localRingDimension B S hS z = 0)
@@ -84,9 +86,9 @@ include hwa hfin in
 of an element of `M(V) ⊗_{𝒪_X(V)} 𝒦_X(V)`; over an affine chart it is one, by the module
 analogue of Stacks 0EN6 part (2). -/
 theorem exists_eval_eq_toMeromorphicSectionSheaf_of_isAffine
-    (M : Modules.{u, u} B S hS X hX) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (s : MeromorphicSection.{u, u} B S hS X hX M)
-    (V : SmallEtale B S hS X) (hV : IsAffine (smallEtaleScheme B S hS X V)) :
+    (V : SmallEtale B S hS X) (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X V)) :
     ∃ x : (meromorphicSectionModule B S hS X hX M).obj (op V),
       s.eval (op V) = toMeromorphicSectionSheaf B S hS X hX M V x := by
   obtain ⟨x, hx⟩ := (bijective_toMeromorphicSectionSheaf_of_isQuasicoherentOnSite B S hS
@@ -107,10 +109,10 @@ Restriction commutes with the sheafification map of Stacks 0EN5
 restriction of `x` *is* `x'`; and that is the injectivity of the sheafification map over the
 affine chart `V'`, both of them representing the restriction of `s`. -/
 theorem toMeromorphicSectionSheaf_meromorphicSectionTensorMul_restrict
-    (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+    (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (s : MeromorphicSection.{u, u} B S hS X hX L)
     (t : MeromorphicSection.{u, u} B S hS X hX N)
-    (V V' : SmallEtale B S hS X) (hV' : IsAffine (smallEtaleScheme B S hS X V'))
+    (V V' : SmallEtale B S hS X) (hV' : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X V'))
     (k : V' ⟶ V)
     (x : (meromorphicSectionModule B S hS X hX L).obj (op V))
     (y : (meromorphicSectionModule B S hS X hX N).obj (op V))
@@ -126,7 +128,7 @@ theorem toMeromorphicSectionSheaf_meromorphicSectionTensorMul_restrict
           (meromorphicSectionTensorMul B S hS hX L N V x y)) =
       toMeromorphicSectionSheaf B S hS X hX (picardTensorModule B S hS hX L N) V'
         (meromorphicSectionTensorMul B S hS hX L N V' x' y') := by
-  have key : ∀ (M : Modules.{u, u} B S hS X hX) (hM : M.IsQuasicoherentOnSite)
+  have key : ∀ (M : Modules.{u, u} B S hS X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
       (r : MeromorphicSection.{u, u} B S hS X hX M)
       (z : (meromorphicSectionModule B S hS X hX M).obj (op V))
       (z' : (meromorphicSectionModule B S hS X hX M).obj (op V')),
@@ -161,7 +163,7 @@ It is the compatibility an amalgamation of the products over a covering family b
 consumes, `CategoryTheory.Presheaf.IsSheaf.amalgamateOfArrows` testing agreement over an
 arbitrary common refinement. -/
 theorem map_toMeromorphicSectionSheaf_meromorphicSectionTensorMul_eq
-    (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+    (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (s : MeromorphicSection.{u, u} B S hS X hX L)
     (t : MeromorphicSection.{u, u} B S hS X hX N)
     (V₁ V₂ Z : SmallEtale B S hS X) (k₁ : Z ⟶ V₁) (k₂ : Z ⟶ V₂)
@@ -198,3 +200,4 @@ theorem map_toMeromorphicSectionSheaf_meromorphicSectionTensorMul_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

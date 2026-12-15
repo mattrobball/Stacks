@@ -27,6 +27,7 @@ module-valued functors (extensions and quotients) and by pullbacks.
 * [Stacks Project, Tag 06ZF](https://stacks.math.columbia.edu/tag/06ZF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -525,3 +526,4 @@ end
 end AdequateFunctor
 
 end
+end Stacks

@@ -42,7 +42,7 @@ site-level `IsInvertible`.
 universe u
 
 open CategoryTheory MonoidalCategory Stacks.SheafOfModules.TensorSheafification AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.SheafPicardGroup
 

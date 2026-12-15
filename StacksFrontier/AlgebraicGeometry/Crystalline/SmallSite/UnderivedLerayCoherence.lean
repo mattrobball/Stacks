@@ -67,6 +67,7 @@ cokernel half needs.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -79,7 +80,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -257,9 +258,9 @@ theorem crisZariskiUnderivedCoherence_aux
         (crisBigGlobalSectionsIso S S' fS fX hf H).inv) ≫
       Sheaf.ΓRes ((changeBaseDirectImage S S' fS fX hf).obj ((bigDirectImage S).obj H))
         (op ((CrystallineThickening.ι S').obj A'))
-  refine Functor.ran_obj_obj_hom_ext (changeBase S S' fS fX hf).op
+  refine CategoryTheory.Functor.ran_obj_obj_hom_ext (changeBase S S' fS fX hf).op
     ((bigDirectImage S).obj H).obj (op ((CrystallineThickening.ι S').obj A')) fun e ↦ ?_
-  refine Functor.ran_obj_obj_hom_ext (CrystallineThickening.ι S).op H.obj e.right fun e₂ ↦ ?_
+  refine CategoryTheory.Functor.ran_obj_obj_hom_ext (CrystallineThickening.ι S).op H.obj e.right fun e₂ ↦ ?_
   have hnatc : ((changeBase S S' fS fX hf).op.ran.obj ((bigDirectImage S).obj H).obj).map
         ((changeBase S S' fS fX hf).op.map e₂.hom) ≫
       (((changeBase S S' fS fX hf).op.ranCounit.app ((bigDirectImage S).obj H).obj).app
@@ -422,3 +423,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

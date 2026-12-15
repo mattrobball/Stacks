@@ -52,13 +52,14 @@ which instance search does not identify; enough injectives and additivity are re
 * [Stacks Project, Tag 090L](https://stacks.math.columbia.edu/tag/090L)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open Stacks.Cohomology.ModuleDirectImageOnACover
 
@@ -81,8 +82,9 @@ private def rightDerivedIsoOfNatIso {C D : Type*} [Category* C] [Category* D] [A
   inv_hom_id := by rw [← NatTrans.rightDerived_comp, e.inv_hom_id, NatTrans.rightDerived_id]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The homological instances on the modules of an algebraic space -/
@@ -123,7 +125,7 @@ small-chart base change and the structure map `AlgebraicGeometry.Space.smallBase
 theorem isZero_rightDerived_smallBaseChangeModulePushforward_of_isAffineHom (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj
-        X.property) (hF : F.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+        X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (p : ℕ) (hp : 0 < p) :
     IsZero (((smallBaseChangeModulePushforward.{u, u} B S hS f hf).rightDerived p).obj F) := by
   refine isZero_rightDerived_pushforward_of_presieve.{u, u + 1, u, u + 1, u, u}
     (smallBaseChange B S hS f hf) (smallEtaleRingSheaf B S hS X.obj X.property)
@@ -144,7 +146,7 @@ big fppf site `B`, and let `𝓕` be a quasi-coherent `𝒪_X`-module. Then the 
 @[stacks 073H "the full statement, for the direct image `Space.modulePushforward`"]
 theorem isZero_rightDerived_modulePushforward_isAffineHom (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (p : ℕ) (hp : 0 < p) :
     IsZero (((modulePushforward B S hS f).rightDerived p).obj F) := by
   have hrep := relativelyRepresentable_of_isAffineHom B S hS f haff
   exact (isZero_rightDerived_smallBaseChangeModulePushforward_of_isAffineHom B S hS f hrep haff
@@ -154,10 +156,11 @@ theorem isZero_rightDerived_modulePushforward_isAffineHom (f : X ⟶ Y)
 algebraic spaces, that is, the canonical map `f_*𝓕 ⟶ Rf_*𝓕` is an isomorphism. -/
 theorem rightAcyclic_modulePushforward_of_isQuasicoherentOnSite (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) : (modulePushforward B S hS f).rightAcyclic F :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) F) :=
   (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat (modulePushforward B S hS f) F).2
     (isZero_rightDerived_modulePushforward_isAffineHom B S hS f haff F hF)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

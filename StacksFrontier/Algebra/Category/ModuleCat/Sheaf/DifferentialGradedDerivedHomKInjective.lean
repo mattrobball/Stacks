@@ -40,13 +40,15 @@ surjectivity is `exists_homotopic_lift_of_quasiIso` and its injectivity is
 * [Stacks Project, Tag 0FTN](https://stacks.math.columbia.edu/tag/0FTN)
 * [Stacks Project, Tag 0FSX](https://stacks.math.columbia.edu/tag/0FSX)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -143,3 +145,4 @@ end Abelian
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

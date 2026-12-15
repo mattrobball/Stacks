@@ -70,13 +70,13 @@ part (3) asks of a family member at the pair `(t, ∞)` and with
 Only the degenerate branch uses that every nonzero global function on the base is invertible. -/
 theorem exists_pointInfinityGraphFamilyMember_or_eq_zero (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (gg : (rationalFunctions V.subscheme)ˣ) (t : Γ(C.S, ⊤))
     (hbase : ∀ c : Γ(C.S, ⊤), c ≠ 0 → IsUnit c) :
     (∀ x : X, principalDivisorPushforward C f V hV gg x = 0) ∨
       ∃ W : (projectiveLineProduct f).IdealSheafData,
-        IsIntegral W.subscheme ∧
+        AlgebraicGeometry.IsIntegral W.subscheme ∧
         (∀ ξ : genericPoints W.subscheme,
           relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1) ∧
         ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t) ∧
@@ -86,7 +86,7 @@ theorem exists_pointInfinityGraphFamilyMember_or_eq_zero (C : ChowSituation.{u})
         (∀ x : X, principalDivisorPushforward C f V hV gg x =
           (cycleAssociatedToClosedSubscheme C f (pointFiber f t W).subschemeι k).val x -
             (cycleAssociatedToClosedSubscheme C f (infinityFiber f W).subschemeι k).val x) := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   obtain ⟨U, hUaff, hU, s, hs⟩ := exists_unit_section V.subscheme gg
@@ -179,7 +179,7 @@ theorem exists_pointInfinityFamilyFibreDifferences (C : ChowSituation.{u}) {X : 
     (hα : IsRationallyEquivalentToZero C f k α) (t : Γ(C.S, ⊤))
     (hbase : ∀ c : Γ(C.S, ⊤), c ≠ 0 → IsUnit c) :
     ∃ (J : Type u) (W : J → (projectiveLineProduct f).IdealSheafData)
-      (_ : ∀ j, IsIntegral (W j).subscheme)
+      (_ : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
       (_ : ∀ j, ∀ ξ : genericPoints (W j).subscheme,
         relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1),
       (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (pointSection f t)) ∧
@@ -222,7 +222,7 @@ the affine chart, and `Stacks.Chow.fibreDifferences` of Tag 0AZG without the tra
 def pointInfinityFibreDifferences (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) (t : Γ(C.S, ⊤)) : Set (CycleGroup C p k) :=
   {γ | ∃ W : (projectiveLineProduct p).IdealSheafData,
-    IsIntegral W.subscheme ∧
+    AlgebraicGeometry.IsIntegral W.subscheme ∧
     (∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) ∧
     (¬ Set.range W.subschemeι ⊆ Set.range (pointSection p t)) ∧
@@ -233,7 +233,7 @@ def pointInfinityFibreDifferences (C : ChowSituation.{u}) {X : Scheme.{u}} (p : 
 /-- A basic rational equivalence at the pair `(t, ∞)` generates. -/
 theorem sub_cycleAssociatedToPointInfinityFibres_mem_closure (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (t : Γ(C.S, ⊤))
-    (W : (projectiveLineProduct p).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct p).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hT : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection p t))

@@ -137,7 +137,7 @@ universe u
 
 open CategoryTheory TopologicalSpace Opposite TensorProduct
 open AlgebraicGeometry Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 namespace Stacks.InverseSection
 

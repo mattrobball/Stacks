@@ -91,19 +91,21 @@ scheme-level Leray comparison of that file, but it should not be read as saying 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective natTrans_isIso_of_kInjectives)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### The identification of the underlying functors -/
 
@@ -111,7 +113,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 identification `Γ(Spec A, f_* ℱ) = Γ(X, ℱ)` of `A`-modules, which holds on the nose: it is the
 identity natural transformation. -/
 def pushforwardGlobalSectionsOverIso :
-    Scheme.Modules.pushforward f ⋙ globalSectionsOver (𝟙 (Spec (.of A))) ≅ globalSectionsOver f :=
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))) ≅ globalSectionsOver f :=
   Iso.refl _
 
 /-! ### The comparison -/
@@ -121,15 +123,15 @@ of the two chosen derived functors: the identification `Γ(Spec A, f_* -) = Γ(X
 the unit of `RΓ(Spec A, -)` and then the unit of `Rf_*`. -/
 def baseLerayUnit :
     homotopyGlobalSectionsOver f ⟶ DerivedCategory.Qh ⋙
-      (Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (Spec (.of A)))) :=
+      (Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))) :=
   Functor.whiskerRight
       (Functor.mapHomotopyCategoryCompIso (pushforwardGlobalSectionsOverIso f)
         (ComplexShape.up ℤ)).inv DerivedCategory.Qh ≫
     Functor.whiskerLeft
-      ((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A)))) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A)))) ≫
     Functor.whiskerRight (derivedPushforwardUnit f)
-      (derivedGlobalSectionsOver (𝟙 (Spec (.of A))))
+      (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))
 
 /-- **The comparison `RΓ(X, -) ⟶ RΓ(Spec A, -) ∘ Rf_*`**, the transformation induced by
 `baseLerayUnit` through the universal property of the right derived functor of `A`-linear global
@@ -139,7 +141,7 @@ equation determines it. [Stacks, Tag 0D5W] asserts that it is an isomorphism; se
 `isIso_baseLerayComparison_iff`. -/
 def baseLerayComparison :
     derivedGlobalSectionsOver f ⟶
-      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (Spec (.of A))) :=
+      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))) :=
   (derivedGlobalSectionsOver f).rightDerivedDesc (derivedGlobalSectionsOverUnit f)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) _ (baseLerayUnit f)
 
@@ -172,12 +174,12 @@ the third because the unit of `Rf_*` is invertible at a K-injective complex. -/
 theorem isIso_baseLerayUnit_app_iff (I : CochainComplex X.Modules ℤ) [I.IsKInjective] :
     IsIso ((baseLerayUnit f).app
         ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) ↔
-      IsIso ((derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A)))).app
-        (((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+      IsIso ((derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A)))).app
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := by
   have hunit := derivedUnit_isIsoOnKInjective (Stacks.Duality.homotopyPushforward f)
     (Stacks.Duality.derivedPushforward f) (derivedPushforwardUnit f) I
-  have hmap : IsIso ((derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).map
+  have hmap : IsIso ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))).map
     ((derivedPushforwardUnit f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := inferInstance
   dsimp only [baseLerayUnit, NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
@@ -194,8 +196,8 @@ a quasi-isomorphism into one. -/
 theorem isIso_baseLerayComparison_iff :
     IsIso (baseLerayComparison f) ↔
       ∀ (I : CochainComplex X.Modules ℤ) [I.IsKInjective],
-        IsIso ((derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A)))).app
-          (((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+        IsIso ((derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A)))).app
+          (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
             ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := by
   have key : ∀ (I : CochainComplex X.Modules ℤ) [I.IsKInjective],
       IsIso ((baseLerayComparison f).app (DerivedCategory.Qh.obj
@@ -225,15 +227,15 @@ K-injective complex. -/
 theorem isIso_baseLerayComparison_of_isKInjective_pushforward
     (h : ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
       CochainComplex.IsKInjective
-        (((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
     IsIso (baseLerayComparison f) := by
   rw [isIso_baseLerayComparison_iff]
   intro I hI
   have := h I hI
-  exact derivedUnit_isIsoOnKInjective (homotopyGlobalSectionsOver (𝟙 (Spec (.of A))))
-    (derivedGlobalSectionsOver (𝟙 (Spec (.of A))))
-    (derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A))))
-    (((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+  exact derivedUnit_isIsoOnKInjective (homotopyGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))
+    (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A))))
+    (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
 
 /-- **The comparison is invertible for a morphism with exact pullback, in particular for a flat
 morphism.** If `f^* : (Spec A).Modules ⥤ X.Modules` preserves finite limits — it always
@@ -243,12 +245,12 @@ flatness of `f` — then `RΓ(X, -) ⟶ RΓ(Spec A, -) ∘ Rf_*` is an isomorphi
 This is the adjoint criterion for K-injectivity [Stacks, Tag 08BJ] applied to `f^* ⊣ f_*`, fed
 to `isIso_baseLerayComparison_of_isKInjective_pushforward`. -/
 theorem isIso_baseLerayComparison_of_preservesFiniteLimits_pullback
-    [Limits.PreservesFiniteLimits (Scheme.Modules.pullback f)] :
+    [Limits.PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f)] :
     IsIso (baseLerayComparison f) :=
   isIso_baseLerayComparison_of_isKInjective_pushforward f fun I hI =>
     have := hI
     CochainComplex.isKInjective_mapHomologicalComplex_of_exact _ _
-      (Scheme.Modules.pullbackPushforwardAdjunction f) I
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f) I
 
 /-- **Derived global sections over the base are derived pushforward to the base.** For a scheme
 `f : X ⟶ Spec A` with exact pullback — in particular for a flat `f` — the total right derived
@@ -260,12 +262,13 @@ This is the identification of the two spellings of derived global sections over 
 `AlgebraicGeometry.cohomologyOverField`, and the `Stacks.Duality.derivedPushforward` that the
 right adjoint of [Stacks, Tag 0A9E] is stated for. -/
 def derivedGlobalSectionsOverIsoDerivedPushforward
-    [Limits.PreservesFiniteLimits (Scheme.Modules.pullback f)] :
+    [Limits.PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f)] :
     derivedGlobalSectionsOver f ≅
-      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (Spec (.of A))) :=
+      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))) :=
   have := isIso_baseLerayComparison_of_preservesFiniteLimits_pullback f
   asIso (baseLerayComparison f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

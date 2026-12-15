@@ -89,7 +89,7 @@ section RawOpStalk
 public theorem normalization_preimage_le
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {A B : X.Opens} (h : A ≤ B) :
-    Scheme.normalization X hfin ⁻¹ᵁ A ≤ Scheme.normalization X hfin ⁻¹ᵁ B := fun _ hy => h hy
+    AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ A ≤ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ B := fun _ hy => h hy
 
 /-- Two sections of the direct image of the structure sheaf of the normalization over an open of
 `X` with the same germ at every point of that open are equal: the direct image of a sheaf along a
@@ -97,21 +97,21 @@ continuous map is a sheaf. -/
 public theorem section_eq_of_germ_eq
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {W : X.Opens}
-    (s t : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ W))
+    (s t : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W))
     (h : ∀ (p : X) (hp : p ∈ W),
-      ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W p hp s
-        = ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W p hp t) :
+      ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W p hp s
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W p hp t) :
     s = t := by
-  have hF : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf)).IsSheaf :=
-    ((TopCat.Sheaf.pushforward CommRingCat (Scheme.normalization X hfin).base).obj
-      (Scheme.normalizationScheme X hfin).sheaf).property
+  have hF : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf)).IsSheaf :=
+    ((TopCat.Sheaf.pushforward CommRingCat (AlgebraicGeometry.Scheme.normalization X hfin).base).obj
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).sheaf).property
   refine TopCat.Presheaf.IsSheaf.section_ext hF (U := op W) fun p hp => ?_
   obtain ⟨V, hpV, iU, iV, heq⟩ :=
-    ((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).germ_eq p hp hp s t (h p hp)
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ_eq p hp hp s t (h p hp)
   exact ⟨V, iU.le, hpV, heq⟩
 
 /-- The germ at `x` of a section restricted to `A ⊓ U` is the germ of the section. -/
@@ -129,35 +129,35 @@ public theorem exists_germ_rawOp
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
-    (hnat : d.IsNatural) (z : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
-    ∃ w : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x),
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
+    (hnat : d.IsNatural) (z : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
+    ∃ w : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x),
       ∀ (W : X.Opens) (hW : W ≤ U) (hx : x ∈ W)
-        (s : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ W)),
-        ((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).germ W x hx s = z →
-          ((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).germ W x hx
+        (s : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W)),
+        ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx s = z →
+          ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx
             (d.unitOp (Over.mk (homOfLE (normalization_preimage_le hfin hW))) s) = w := by
   obtain ⟨U₀, hx₀, s₀, hs₀⟩ := TopCat.Presheaf.exists_germ_eq
-    ((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf) z
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf) z
   have hx₁ : x ∈ U₀ ⊓ U := ⟨hx₀, hxU⟩
   have hs₁ := germ_res_inf_left _ hx₀ hxU s₀ hs₀
-  refine ⟨((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).germ (U₀ ⊓ U) x hx₁
+  refine ⟨((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ (U₀ ⊓ U) x hx₁
     (d.unitOp (Over.mk (homOfLE (normalization_preimage_le hfin
         (inf_le_right : U₀ ⊓ U ≤ U))))
-      ((((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).map
+      ((((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).map
           (homOfLE (inf_le_left : U₀ ⊓ U ≤ U₀)).op).hom s₀)), fun W hW hx s hs => ?_⟩
   obtain ⟨V, hxV, iW, iW₀, heq⟩ :=
-    ((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).germ_eq x hx hx₁ s _ (hs.trans hs₁.symm)
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ_eq x hx hx₁ s _ (hs.trans hs₁.symm)
   refine TopCat.Presheaf.germ_ext _ V hxV iW iW₀ ?_
   have hL := hnat (Over.mk (homOfLE (normalization_preimage_le hfin (iW.le.trans hW))))
     (Over.mk (homOfLE (normalization_preimage_le hfin hW)))
@@ -166,8 +166,8 @@ public theorem exists_germ_rawOp
       (iW₀.le.trans (inf_le_right : U₀ ⊓ U ≤ U)))))
     (Over.mk (homOfLE (normalization_preimage_le hfin (inf_le_right : U₀ ⊓ U ≤ U))))
     (Over.homMk (homOfLE (normalization_preimage_le hfin iW₀.le)) (Subsingleton.elim _ _))
-    ((((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).map
+    ((((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).map
         (homOfLE (inf_le_left : U₀ ⊓ U ≤ U₀)).op).hom s₀)
   exact hL.symm.trans ((congrArg _ heq).trans hR)
 
@@ -178,13 +178,13 @@ public def rawOpStalkFun
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
-    (hnat : d.IsNatural) (z : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
-    (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
+    (hnat : d.IsNatural) (z : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
+    (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
   (exists_germ_rawOp hfin hxU d hnat z).choose
 
 /-- **The germ computation rule.** `Stacks.Curves.rawOpStalkFun` sends the germ of a section `s`
@@ -193,16 +193,16 @@ public theorem rawOpStalkFun_germ
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hnat : d.IsNatural) (W : X.Opens) (hW : W ≤ U) (hx : x ∈ W)
-    (s : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ W)) :
+    (s : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W)) :
     rawOpStalkFun hfin hxU d hnat
-        (((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W x hx s)
-      = ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W x hx
+        (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx s)
+      = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx
         (d.unitOp (Over.mk (homOfLE (normalization_preimage_le hfin hW))) s) :=
   ((exists_germ_rawOp hfin hxU d hnat _).choose_spec W hW hx s rfl).symm
 
@@ -211,24 +211,24 @@ inside `U`: represent both over a common open and intersect it with `U`. -/
 public theorem exists_germ_eq_pair_le
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
-    (z w : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
+    (z w : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
     ∃ (W : X.Opens) (_ : W ≤ U) (hx : x ∈ W)
-      (s t : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ W)),
-      ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W x hx s = z ∧
-        ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ W x hx t = w := by
+      (s t : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W)),
+      ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx s = z ∧
+        ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W x hx t = w := by
   obtain ⟨W₁, hx₁, s, t, hs, ht⟩ := exists_germ_eq_pair
-    ((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf) x z w
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf) x z w
   have hx₂ : x ∈ W₁ ⊓ U := ⟨hx₁, hxU⟩
   refine ⟨W₁ ⊓ U, inf_le_right, hx₂,
-    ((((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).map
+    ((((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).map
         (homOfLE (inf_le_left : W₁ ⊓ U ≤ W₁)).op).hom s),
-    ((((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).map
+    ((((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).map
         (homOfLE (inf_le_left : W₁ ⊓ U ≤ W₁)).op).hom t), ?_, ?_⟩
   · exact germ_res_inf_left _ hx₁ hxU s hs
   · exact germ_res_inf_left _ hx₁ hxU t ht
@@ -238,11 +238,11 @@ public theorem rawOpStalkFun_add
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
-    (hnat : d.IsNatural) (z w : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
+    (hnat : d.IsNatural) (z w : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
     rawOpStalkFun hfin hxU d hnat (z + w)
       = rawOpStalkFun hfin hxU d hnat z + rawOpStalkFun hfin hxU d hnat w := by
   obtain ⟨W, hW, hx, s, t, hs, ht⟩ := exists_germ_eq_pair_le hfin hxU z w
@@ -258,14 +258,14 @@ public theorem rawOpStalkFun_mul
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hnat : d.IsNatural)
-    (hmul : ∀ (W : Over (Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
+    (hmul : ∀ (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
       d.unitOp W (a * b) = a * d.unitOp W b + b * d.unitOp W a)
-    (z w : (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
+    (z w : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) :
     rawOpStalkFun hfin hxU d hnat (z * w)
       = z * rawOpStalkFun hfin hxU d hnat w + w * rawOpStalkFun hfin hxU d hnat z := by
   obtain ⟨W, hW, hx, s, t, hs, ht⟩ := exists_germ_eq_pair_le hfin hxU z w
@@ -290,56 +290,56 @@ public theorem germ_rawOp_eq_of_leibniz
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hnat : d.IsNatural)
-    (hmul : ∀ (W : Over (Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
+    (hmul : ∀ (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
       d.unitOp W (a * b) = a * d.unitOp W b + b * d.unitOp W a)
-    (g : (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).stalk x) →+
-      (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).stalk x))
+    (g : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →+
+      (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x))
     (hgmul : ∀ z w, g (z * w) = z * g w + w * g z)
-    (hgtop : ∀ s : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U),
-      g (((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU s)
-        = ((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU
-          (d.unitOp (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ U))) s))
+    (hgtop : ∀ s : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U),
+      g (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU s)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU
+          (d.unitOp (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))) s))
     {W' : X.Opens} (hW' : W' ≤ U) (hxW' : x ∈ W')
-    (z : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ W')) :
-    ((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).germ W' x hxW'
+    (z : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W')) :
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W' x hxW'
       (d.unitOp (Over.mk (homOfLE (normalization_preimage_le hfin hW'))) z)
-    = g (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).germ W' x hxW' z) := by
+    = g (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ W' x hxW' z) := by
   let : Algebra Γ(X, U)
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) :=
-    ((Scheme.normalization X hfin).app U).hom.toAlgebra
-  let : Algebra Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
-      (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
-    (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU).hom.toAlgebra
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) :=
+    ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom.toAlgebra
+  let : Algebra Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
+      (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
+    (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU).hom.toAlgebra
   have : IsLocalization (Algebra.algebraMapSubmonoid
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
       (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl)
-      (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
+      (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) :=
     isLocalization_normalizationPushforwardStalk X hfin hU hxU
   have key : AddMonoidHom.mk' (rawOpStalkFun hfin hxU d hnat)
       (rawOpStalkFun_add hfin hxU d hnat) = g :=
     Stacks.DerivationExtension.eq_of_leibniz_of_localization
       (Algebra.algebraMapSubmonoid
-        Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+        Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
         (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl) _ g
       (rawOpStalkFun_mul hfin hxU d hnat hmul) hgmul fun a => by
         change rawOpStalkFun hfin hxU d hnat
-            (((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU a)
-          = g (((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU a)
+            (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU a)
+          = g (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU a)
         rw [rawOpStalkFun_germ hfin hxU d hnat U le_rfl hxU a, hgtop a]
         rfl
   rw [← rawOpStalkFun_germ hfin hxU d hnat W' hW' hxW' z]
@@ -349,7 +349,7 @@ end RawOpStalk
 
 section Agreement
 
-variable [IsReduced X]
+variable [AlgebraicGeometry.IsReduced X]
 
 /-- **Two natural Leibniz raw operators over the preimages of two affine opens whose values at
 the top extend the same vector field agree over the preimage of any open inside both.** Let `X`
@@ -370,40 +370,40 @@ public theorem rawOp_eq_of_extension_of_extension
     {hX : X ⟶ Spec (.of k)} (D : SheafDerivationOf hX)
     {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ U))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hnat : d.IsNatural)
-    (hmul : ∀ (W : Over (Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
+    (hmul : ∀ (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)) (a b),
       d.unitOp W (a * b) = a * d.unitOp W b + b * d.unitOp W a)
     (hdext : ∀ r : Γ(X, U),
-      d.unitOp (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ U)))
-          (((Scheme.normalization X hfin).app U).hom r)
-        = ((Scheme.normalization X hfin).app U).hom (D.onSections r))
+      d.unitOp (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)))
+          (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections r))
     (e : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ V))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V))
     (hnate : e.IsNatural)
-    (hmule : ∀ (W : Over (Scheme.normalization X hfin ⁻¹ᵁ V)) (a b),
+    (hmule : ∀ (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V)) (a b),
       e.unitOp W (a * b) = a * e.unitOp W b + b * e.unitOp W a)
     (heext : ∀ r : Γ(X, V),
-      e.unitOp (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ V)))
-          (((Scheme.normalization X hfin).app V).hom r)
-        = ((Scheme.normalization X hfin).app V).hom (D.onSections r))
+      e.unitOp (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V)))
+          (((AlgebraicGeometry.Scheme.normalization X hfin).app V).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app V).hom (D.onSections r))
     {W' : X.Opens} (hW'U : W' ≤ U) (hW'V : W' ≤ V)
-    (hWU : Scheme.normalization X hfin ⁻¹ᵁ W' ≤ Scheme.normalization X hfin ⁻¹ᵁ U)
-    (hWV : Scheme.normalization X hfin ⁻¹ᵁ W' ≤ Scheme.normalization X hfin ⁻¹ᵁ V) :
+    (hWU : AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W' ≤ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
+    (hWV : AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ W' ≤ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V) :
     d (Over.mk (homOfLE hWU)) = e (Over.mk (homOfLE hWV)) := by
   refine AddMonoidHom.ext fun z => section_eq_of_germ_eq hfin _ _ fun p hp => ?_
   obtain ⟨gU, hgUmul, hgUgerm, hgUalg⟩ :=
     exists_leibniz_of_extension hfin D hU (hW'U hp)
-      (d (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ U))))
-      (hmul (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ U)))) hdext
+      (d (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))))
+      (hmul (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)))) hdext
   obtain ⟨gV, hgVmul, hgVgerm, hgValg⟩ :=
     exists_leibniz_of_extension hfin D hV (hW'V hp)
-      (e (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ V))))
-      (hmule (Over.mk (CategoryStruct.id (Scheme.normalization X hfin ⁻¹ᵁ V)))) heext
+      (e (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V))))
+      (hmule (Over.mk (CategoryStruct.id (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V)))) heext
   have hUV : gU = gV :=
     Stacks.AlgebraicGeometry.NormalizationQuotient.eq_of_leibniz_normalizationPushforwardStalk
       X hfin p gU gV hgUmul hgVmul fun a => by rw [hgUalg a, hgValg a]

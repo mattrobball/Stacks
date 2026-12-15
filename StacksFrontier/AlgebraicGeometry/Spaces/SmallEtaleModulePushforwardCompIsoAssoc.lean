@@ -85,9 +85,10 @@ one once so that the two halves of the cocycle law share a single transport.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -102,7 +103,7 @@ theorem cocycle_iso_of_app {p : A₀ ⥤ A₁} {q : A₁ ⥤ A₂} {r : A₂ ⥤
     {qr : A₁ ⥤ A₃} {pqr : A₀ ⥤ A₃} (P : p ⋙ q ≅ pq) (Q : q ⋙ r ≅ qr) (PQ : pq ⋙ r ≅ pqr)
     (QR : p ⋙ qr ≅ pqr)
     (hcoc : ∀ N, r.map (P.hom.app N) ≫ PQ.hom.app N = Q.hom.app (p.obj N) ≫ QR.hom.app N) :
-    isoWhiskerLeft p Q ≪≫ QR = (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ := by
+    isoWhiskerLeft p Q ≪≫ QR = (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ := by
   ext N
   simpa using (hcoc N).symm
 
@@ -111,7 +112,7 @@ This is the converse of `CategoryTheory.Functor.cocycle_iso_of_app`. -/
 theorem cocycle_app_of_iso {p : A₀ ⥤ A₁} {q : A₁ ⥤ A₂} {r : A₂ ⥤ A₃} {pq : A₀ ⥤ A₂}
     {qr : A₁ ⥤ A₃} {pqr : A₀ ⥤ A₃} (P : p ⋙ q ≅ pq) (Q : q ⋙ r ≅ qr) (PQ : pq ⋙ r ≅ pqr)
     (QR : p ⋙ qr ≅ pqr)
-    (h : isoWhiskerLeft p Q ≪≫ QR = (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
+    (h : isoWhiskerLeft p Q ≪≫ QR = (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
     (N : A₀) :
     r.map ((P.app N).hom) ≫ (PQ.app N).hom = Q.hom.app (p.obj N) ≫ (QR.app N).hom := by
   have key := NatTrans.congr_app (congrArg Iso.hom h) N
@@ -137,7 +138,7 @@ reconciliation is confined to the three hypotheses, where it is a reduction of n
 theorem cocycle_app_of_iso_of_eq {p : A₀ ⥤ A₁} {q : A₁ ⥤ A₂} {r : A₂ ⥤ A₃} {pq : A₀ ⥤ A₂}
     {qr : A₁ ⥤ A₃} {pqr : A₀ ⥤ A₃} (P : p ⋙ q ≅ pq) (Q : q ⋙ r ≅ qr) (PQ : pq ⋙ r ≅ pqr)
     (QR : p ⋙ qr ≅ pqr)
-    (h : isoWhiskerLeft p Q ≪≫ QR = (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
+    (h : isoWhiskerLeft p Q ≪≫ QR = (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
     (N : A₀) (tP : q.obj (p.obj N) ⟶ pq.obj N) (tPQ : r.obj (pq.obj N) ⟶ pqr.obj N)
     (tQ : r.obj (q.obj (p.obj N)) ⟶ qr.obj (p.obj N)) (tQR : qr.obj (p.obj N) ⟶ pqr.obj N)
     (hP : tP = (P.app N).hom) (hPQ : tPQ = (PQ.app N).hom) (hQ : tQ = Q.hom.app (p.obj N))
@@ -199,9 +200,9 @@ theorem compIsoCongr_cocycle_iso {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {
     (hr : r = r') (hpq : pq = pq') (hqr : qr = qr') (hpqr : pqr = pqr') (P : p ⋙ q ≅ pq)
     (Q : q ⋙ r ≅ qr) (PQ : pq ⋙ r ≅ pqr) (QR : p ⋙ qr ≅ pqr)
     (hcoc : isoWhiskerLeft p Q ≪≫ QR =
-      (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ) :
+      (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ) :
     isoWhiskerLeft p' (compIsoCongr hq hr hqr Q) ≪≫ compIsoCongr hp hqr hpqr QR =
-      (associator p' q' r').symm ≪≫ isoWhiskerRight (compIsoCongr hp hq hpq P) r' ≪≫
+      (Functor.associator p' q' r').symm ≪≫ isoWhiskerRight (compIsoCongr hp hq hpq P) r' ≪≫
         compIsoCongr hpq hr hpqr PQ := by
   subst hp
   subst hq
@@ -223,9 +224,9 @@ theorem cocycle_iso_of_eq_compIsoCongr {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A
     (hP : P' = compIsoCongr hp hq hpq P) (hQ : Q' = compIsoCongr hq hr hqr Q)
     (hPQ : PQ' = compIsoCongr hpq hr hpqr PQ) (hQR : QR' = compIsoCongr hp hqr hpqr QR)
     (hcoc : isoWhiskerLeft p Q ≪≫ QR =
-      (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ) :
+      (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ) :
     isoWhiskerLeft p' Q' ≪≫ QR' =
-      (associator p' q' r').symm ≪≫ isoWhiskerRight P' r' ≪≫ PQ' := by
+      (Functor.associator p' q' r').symm ≪≫ isoWhiskerRight P' r' ≪≫ PQ' := by
   subst hP
   subst hQ
   subst hPQ
@@ -235,10 +236,11 @@ theorem cocycle_iso_of_eq_compIsoCongr {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The two inputs, restated in the `AlgebraicGeometry.Space.Modules` spelling -/
@@ -256,7 +258,7 @@ theorem pushforwardModules_eq_modulePushforward' (f : X ⟶ Y) :
 read through `AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward'`. -/
 theorem modulePushforwardCompIso_eq_compIsoCongr' (f : X ⟶ Y) (g : Y ⟶ Z) :
     modulePushforwardCompIso B S hS f g =
-      Functor.compIsoCongr (pushforwardModules_eq_modulePushforward' B S hS f)
+      CategoryTheory.Functor.compIsoCongr (pushforwardModules_eq_modulePushforward' B S hS f)
         (pushforwardModules_eq_modulePushforward' B S hS g)
         (pushforwardModules_eq_modulePushforward' B S hS (f ≫ g))
         (pushforwardModulesCompAt B S hS f g) :=
@@ -267,7 +269,7 @@ first factor is itself a composite, with the triple composite spelled `f ≫ g �
 spelling is what lets the two halves of the cocycle law share one transport. -/
 theorem modulePushforwardCompIso_eq_compIsoCongr_assoc (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     modulePushforwardCompIso B S hS (f ≫ g) h =
-      Functor.compIsoCongr (pushforwardModules_eq_modulePushforward' B S hS (f ≫ g))
+      CategoryTheory.Functor.compIsoCongr (pushforwardModules_eq_modulePushforward' B S hS (f ≫ g))
         (pushforwardModules_eq_modulePushforward' B S hS h)
         (pushforwardModules_eq_modulePushforward' B S hS (f ≫ g ≫ h))
         (pushforwardModulesCompAt B S hS (f ≫ g) h) :=
@@ -287,12 +289,12 @@ of the two direct images. -/
 theorem modulePushforwardCompIso_assoc (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     isoWhiskerLeft (modulePushforward B S hS f) (modulePushforwardCompIso B S hS g h) ≪≫
         modulePushforwardCompIso B S hS f (g ≫ h) =
-      (associator (modulePushforward B S hS f) (modulePushforward B S hS g)
+      (Functor.associator (modulePushforward B S hS f) (modulePushforward B S hS g)
           (modulePushforward B S hS h)).symm ≪≫
         isoWhiskerRight (modulePushforwardCompIso B S hS f g)
           (modulePushforward B S hS h) ≪≫
         modulePushforwardCompIso B S hS (f ≫ g) h :=
-  Functor.cocycle_iso_of_eq_compIsoCongr
+  CategoryTheory.Functor.cocycle_iso_of_eq_compIsoCongr
     (pushforwardModules_eq_modulePushforward' B S hS f)
     (pushforwardModules_eq_modulePushforward' B S hS g)
     (pushforwardModules_eq_modulePushforward' B S hS h)
@@ -303,7 +305,7 @@ theorem modulePushforwardCompIso_assoc (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
     (modulePushforwardCompIso_eq_compIsoCongr' B S hS g h)
     (modulePushforwardCompIso_eq_compIsoCongr_assoc B S hS f g h)
     (modulePushforwardCompIso_eq_compIsoCongr' B S hS f (g ≫ h))
-    (Functor.cocycle_iso_of_app (pushforwardModulesCompAt B S hS f g)
+    (CategoryTheory.Functor.cocycle_iso_of_app (pushforwardModulesCompAt B S hS f g)
       (pushforwardModulesCompAt B S hS g h) (pushforwardModulesCompAt B S hS (f ≫ g) h)
       (pushforwardModulesCompAt B S hS f (g ≫ h))
       (pushforwardModulesCompAt_assoc B S hS f g h))
@@ -320,7 +322,7 @@ direct images, and such an induced comparison inherits the coherence. -/
 theorem modulePullbackCompIso_assoc (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     isoWhiskerLeft (modulePullback B S hS h) (modulePullbackCompIso B S hS f g) ≪≫
         modulePullbackCompIso B S hS (f ≫ g) h =
-      (associator (modulePullback B S hS h) (modulePullback B S hS g)
+      (Functor.associator (modulePullback B S hS h) (modulePullback B S hS g)
           (modulePullback B S hS f)).symm ≪≫
         isoWhiskerRight (modulePullbackCompIso B S hS g h) (modulePullback B S hS f) ≪≫
         modulePullbackCompIso B S hS f (g ≫ h) := by
@@ -339,7 +341,7 @@ predicate `AlgebraicGeometry.Space.ModulePullbackCompIsoAssoc`.  The reindexing 
 `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleModulePullbackAssoc.lean` is therefore available
 with no hypothesis. -/
 theorem modulePullbackCompIsoAssoc : ModulePullbackCompIsoAssoc B S hS where
-  hom_app f g h M := Functor.cocycle_app_of_iso _ _ _ _ (modulePullbackCompIso_assoc B S hS f g h) M
+  hom_app f g h M := CategoryTheory.Functor.cocycle_app_of_iso _ _ _ _ (modulePullbackCompIso_assoc B S hS f g h) M
 
 /-! ### The coherence for composites presented as single morphisms -/
 
@@ -356,7 +358,7 @@ theorem modulePullbackTriangle_assoc
         isoWhiskerLeft (modulePullback B S hS p) (modulePullbackTriangle B S hS hk) =
       modulePullbackTriangle B S hS hr ≪≫
         isoWhiskerRight (modulePullbackTriangle B S hS hq) (modulePullback B S hS f) ≪≫
-        associator (modulePullback B S hS p) (modulePullback B S hS g)
+        Functor.associator (modulePullback B S hS p) (modulePullback B S hS g)
           (modulePullback B S hS f) := by
   subst hk
   subst hq
@@ -390,3 +392,4 @@ theorem modulePullbackTriangle_inv_app_assoc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

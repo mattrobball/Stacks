@@ -32,15 +32,16 @@ de Rham complex, shifted by `2n`.
 * [Stacks, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase inverseImageBaseProjection)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardCompIso
@@ -51,6 +52,7 @@ open Stacks.DerivedTensor.RingedSite (DerivedModules)
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
   StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
@@ -73,7 +75,7 @@ theorem topComplexToDeRham_eq_comp (D : RelativeDualitySituation.{u}) :
 /-- The identification `Q(Ω^n[-n][2n]) ⟶ Q(Ω^n[0])[n]` of the shifted top complex, an
 isomorphism (`AlgebraicGeometry.RelativeDualitySituation.isIso_topComplexShiftHom`). -/
 def topComplexShiftHom (D : RelativeDualitySituation.{u}) :
-    DerivedCategory.Q.obj (D.topComplexX⟦(2 * D.n : ℤ)⟧) ⟶ (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ :=
+    DerivedCategory.Q.obj (D.topComplexX⟦(2 * D.n : ℤ)⟧) ⟶ ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ :=
   (eqToHom (congrArg (fun Tc => DerivedCategory.Q.obj (Tc⟦2 * (D.n : ℤ)⟧)) (rfl : D.topComplexX =
       (HomologicalComplex.single (ModulesOn D.X.toRingedSpace) (ComplexShape.up ℤ) (D.n : ℤ)).obj
       (Scheme.Hom.relativeDifferentialForms D.f D.n))) ≫
@@ -243,7 +245,7 @@ theorem map_topComplexShiftHom_comp_topInclusion (D : RelativeDualitySituation.{
 `Stacks.Duality.derivedPushforward`. -/
 theorem duality_map_topComplexShiftHom_comp_topInclusion (D : RelativeDualitySituation.{u}) :
     @CategoryStruct.comp _ _ _ ((Stacks.Duality.derivedPushforward D.f).obj
-        ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ : DerivedCategory D.X.Modules)) _
+        (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ : DerivedCategory D.X.Modules)) _
       ((Stacks.Duality.derivedPushforward D.f).map D.topComplexShiftHom) D.topInclusion =
       (Scheme.Hom.inverseImageBaseFactorIso D.f D.f.toLRSHom.toShHom
           (Stacks.DeRhamDirectImage.toInverseImageBase_comp D.f)).hom.app
@@ -258,3 +260,5 @@ theorem duality_map_topComplexShiftHom_comp_topInclusion (D : RelativeDualitySit
   map_topComplexShiftHom_comp_topInclusion D
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

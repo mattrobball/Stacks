@@ -32,6 +32,7 @@ used, and by additivity it determines the behaviour on all of the module.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGraded
@@ -97,3 +98,4 @@ instance : Category (Bimodule A B) where
 end Bimodule
 
 end DifferentialGraded
+end Stacks

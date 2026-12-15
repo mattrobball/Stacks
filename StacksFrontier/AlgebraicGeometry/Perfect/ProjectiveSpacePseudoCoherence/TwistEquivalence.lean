@@ -31,19 +31,21 @@ product and the structure sheaf in degree zero on the nose; the inverse of `𝒪
 equivalence. The derived categories are the standard model.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver twistOverMulIso twistZeroIsoUnit)
 
-variable (n : ℕ) (S : Scheme.{u})
+variable (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The twist `𝒪(d)` of `ℙⁿ_S` placed in degree zero. -/
 abbrev twistObj (d : ℤ) : DerivedCategory (projectiveSpaceOver n S).Modules :=
@@ -82,7 +84,7 @@ def twistObjZeroIso : twistObj n S 0 ≅
 /-- `𝒪(d)[0]` is invertible, with inverse `𝒪(-d)[0]`. -/
 def twistHasInverse (d : ℤ) :
     letI := derivedMonoidal n S
-    HasInverse (twistObj n S d) :=
+    CategoryTheory.MonoidalCategory.HasInverse (twistObj n S d) :=
   letI := derivedMonoidal n S
   { inv := twistObj n S (-d)
     isoLeft := twistTensorTwistIso n S d (-d) ≪≫
@@ -107,3 +109,4 @@ theorem twistEquivalence_functor (d : ℤ) :
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherence
 
 end
+end Stacks

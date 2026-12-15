@@ -74,18 +74,20 @@ modules lie in one universe; that is what the ringed-site derived tensor product
   tensor double complex.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -125,11 +127,11 @@ def cotangentComplexTensorIso (F : Stacks.DerivedTensor.RingedSite.Modules B) :
     ((Stacks.SheafOfModules.Tensor.tensorComplex B).obj (cotangentComplex.{u, u, u} J f)).obj
         ((HomologicalComplex.single (Stacks.DerivedTensor.RingedSite.Modules B)
           (ComplexShape.up ℤ) 0).obj F) ≅
-      (alternatingFaceMapCochainComplex (Stacks.DerivedTensor.RingedSite.Modules B)).obj
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (Stacks.DerivedTensor.RingedSite.Modules B)).obj
         (cotangentSimplicialModuleTensor J f F) :=
   HomologicalComplex.mapBifunctorSingleRightIso
       (Stacks.SheafOfModules.Tensor.sheafTensor B) (cotangentComplex.{u, u, u} J f) F ≪≫
-    (alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+    (AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
       ((Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F)).app
       (cotangentSimplicialModule.{u, u, u} J f).object
 
@@ -146,7 +148,7 @@ def cotangentComplexDerivedTensorSimplicialIso
           ((HomologicalComplex.single (Stacks.DerivedTensor.RingedSite.Modules B)
             (ComplexShape.up ℤ) 0).obj F)) ≅
       DerivedCategory.Q.obj
-        ((alternatingFaceMapCochainComplex (Stacks.DerivedTensor.RingedSite.Modules B)).obj
+        ((AlgebraicTopology.alternatingFaceMapCochainComplex (Stacks.DerivedTensor.RingedSite.Modules B)).obj
           (cotangentSimplicialModuleTensor J f F)) :=
   cotangentComplexDerivedTensorIso J f F ≪≫
     DerivedCategory.Q.mapIso (cotangentComplexTensorIso J f F)
@@ -154,3 +156,4 @@ def cotangentComplexDerivedTensorSimplicialIso
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -72,14 +72,14 @@ longer typechecks.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 open Stacks.RepresentativeHomology
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe u
 
@@ -176,7 +176,7 @@ theorem unit_comp_map_derivedPullbackTopDegreeIsoPullback_inv_of_representative
     (fun P => (derivedPullbackComparison h).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Y))
         (ComplexShape.up ℤ)).obj P)) d P e
-    ((Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
       (ComplexShape.up ℤ)).unit.app P) (fun _ => rfl)
     (derivedAdjunction_unit_fac h
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Y))

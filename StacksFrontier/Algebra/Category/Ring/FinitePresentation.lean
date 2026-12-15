@@ -289,7 +289,7 @@ merely surjective. -/
   ega "IV 8.8.2.1" "f.p. case: bijective",
   ega "IV 8.13.1" "affine case, bijective",
   ega "IV 8.14.2" "X, S affine"]
-public theorem isFinitelyPresentable_under_tfae {R : CommRingCat.{u}} (S : Under R) :
+public theorem _root_.Stacks.CommRingCat.isFinitelyPresentable_under_tfae {R : CommRingCat.{u}} (S : Under R) :
     List.TFAE
       [ S.hom.hom.FinitePresentation,
         IsFinitelyPresentable.{u} S,
@@ -310,7 +310,7 @@ canonical map is `colimit.desc` of the image of `c` under the hom functor `Hom�
 directed preordered set, `colim_λ A_λ` is the vertex of any colimit cocone `c`, and the map
 `colim_λ Homᵣ(S, A_λ) → Homᵣ(S, colim_λ A_λ)` is `colimit.desc` of `coyoneda.obj (op S)`
 applied to `c`."]
-public theorem finitePresentation_tfae_colimit_hom {R : CommRingCat.{u}} (S : Under R) :
+public theorem _root_.Stacks.CommRingCat.finitePresentation_tfae_colimit_hom {R : CommRingCat.{u}} (S : Under R) :
     List.TFAE
       [ S.hom.hom.FinitePresentation,
         ∀ (Λ : Type u) [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
@@ -325,7 +325,7 @@ public theorem finitePresentation_tfae_colimit_hom {R : CommRingCat.{u}} (S : Un
                 ((CategoryTheory.coyoneda.obj (Opposite.op S)).mapCocone c)) ] := by
   tfae_have 1 → 2 := by
     intro h1 Λ _ _ _ A c hc
-    have : IsFinitelyPresentable.{u} S := ((isFinitelyPresentable_under_tfae S).out 1 2).mp h1
+    have : IsFinitelyPresentable.{u} S := ((Stacks.CommRingCat.isFinitelyPresentable_under_tfae S).out 1 2).mp h1
     have : PreservesFilteredColimits (CategoryTheory.coyoneda.obj (Opposite.op S)) :=
       isFinitelyPresentable_iff_preservesFilteredColimits.mp this
     have hP := isColimitOfPreserves (CategoryTheory.coyoneda.obj (Opposite.op S)) hc
@@ -340,7 +340,7 @@ public theorem finitePresentation_tfae_colimit_hom {R : CommRingCat.{u}} (S : Un
   tfae_have 2 → 3 := fun h Λ _ _ _ A c hc ↦ (h Λ A c hc).2
   tfae_have 3 → 1 := by
     intro h3
-    apply ((isFinitelyPresentable_under_tfae S).out 3 1).mp
+    apply ((Stacks.CommRingCat.isFinitelyPresentable_under_tfae S).out 3 1).mp
     intro Λ _ _ _ A c hc g
     obtain ⟨x, hx⟩ := h3 Λ A c hc g
     obtain ⟨l, g', rfl⟩ := Types.jointly_surjective' x
@@ -555,7 +555,7 @@ finite presentation over `R` factors as `A → B → Λ` with `B` in `E`. -/
 `R`-algebras, and \"`Λ` is a filtered colimit of members of `𝓔`\" is Mathlib's
 `ObjectProperty.ind.{u} E Λ`. `E` is not assumed small; the source's set-theoretic hypothesis is
 only a smallness device. See the module docstring."]
-public theorem ind_under_iff_exists_factorization {R : CommRingCat.{u}} (Λ : Under R)
+public theorem _root_.Stacks.CommRingCat.ind_under_iff_exists_factorization {R : CommRingCat.{u}} (Λ : Under R)
     {E : ObjectProperty (Under R)} (hE : E ≤ fun B : Under R ↦ B.hom.hom.FinitePresentation) :
     ObjectProperty.ind.{u} E Λ ↔
       ∀ A : Under R, A.hom.hom.FinitePresentation → ∀ f : A ⟶ Λ,

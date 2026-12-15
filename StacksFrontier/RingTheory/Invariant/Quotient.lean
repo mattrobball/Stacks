@@ -57,7 +57,7 @@ the witness that the abstract hypothesis `hcompat` used below is realizable.
 /-- The induced `G`-action by ring automorphisms on the quotient `R ⧸ I`, for a
 `G`-stable ideal `I`. Characterized by `g • (mk x) = mk (g • x)` (see
 `quotAction_smul_mk`). -/
-@[reducible] noncomputable def quotAction (R : Type*) [CommRing R] (G : Type*) [Group G]
+@[reducible] noncomputable def _root_.Stacks.quotAction (R : Type*) [CommRing R] (G : Type*) [Group G]
     [MulSemiringAction G R] (I : Ideal R) (hI : ∀ g : G, g • I = I) :
     MulSemiringAction G (R ⧸ I) where
   smul g := fun x => Ideal.Quotient.lift I
@@ -87,13 +87,13 @@ the witness that the abstract hypothesis `hcompat` used below is realizable.
 /-- Correctness of `quotAction`: the induced action is characterized by
 `g • (mk x) = mk (g • x)`. In particular, the abstract compatibility hypothesis
 `hcompat` below is satisfiable. -/
-theorem quotAction_smul_mk (R : Type*) [CommRing R] (G : Type*) [Group G]
+theorem _root_.Stacks.quotAction_smul_mk (R : Type*) [CommRing R] (G : Type*) [Group G]
     [MulSemiringAction G R] (I : Ideal R) (hI : ∀ g : G, g • I = I) (g : G) (x : R) :
-    letI := quotAction R G I hI
+    letI := Stacks.quotAction R G I hI
     g • Ideal.Quotient.mk I x = Ideal.Quotient.mk I (g • x) := rfl
 
 /-- Every coefficient of a `G`-fixed polynomial over `R` lies in the invariant subring `R^G`. -/
-theorem coeffs_subset_fixedPoints {R : Type*} [CommRing R] {G : Type*} [Group G]
+theorem _root_.Stacks.coeffs_subset_fixedPoints {R : Type*} [CommRing R] {G : Type*} [Group G]
     [MulSemiringAction G R] {p : Polynomial R} (hp : ∀ g : G, g • p = p) :
     (↑p.coeffs : Set R) ⊆ ↑(FixedPoints.subring R G) := by
   refine fun x hx => ?_
@@ -107,16 +107,16 @@ theorem coeffs_subset_fixedPoints {R : Type*} [CommRing R] {G : Type*} [Group G]
 `MulSemiringAction.charpoly G y = ∏_{σ ∈ G} (X - C (σ • y))` of `y : R` lies in the
 invariant subring `R^G`. -/
 @[sga "3 V 4.1" "special case"]
-theorem MulSemiringAction.charpoly_coeffs_subset_fixedPoints {R : Type*} [CommRing R]
+theorem _root_.Stacks.MulSemiringAction.charpoly_coeffs_subset_fixedPoints {R : Type*} [CommRing R]
     {G : Type*} [Group G] [MulSemiringAction G R] [Fintype G] (y : R) :
     (↑(MulSemiringAction.charpoly G y).coeffs : Set R) ⊆ ↑(FixedPoints.subring R G) :=
-  coeffs_subset_fixedPoints fun g => MulSemiringAction.smul_charpoly y g
+  Stacks.coeffs_subset_fixedPoints fun g => MulSemiringAction.smul_charpoly y g
 
 /-- **(Stacks 09EF, range of the map, for an arbitrary ring map.)** If every `b : B` is
 matched by a monic polynomial over `A` whose image in `B[X]` is `(X - C b) ^ n`, then `b ^ n`
 lies in the range of `f`: it is `(-1) ^ n` times the image of the constant coefficient of that
 witness, since the constant coefficient of `(X - C b) ^ n` is `(-b) ^ n`. -/
-theorem exists_apply_eq_pow_of_sub_C_pow_witness {A B : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.exists_apply_eq_pow_of_sub_C_pow_witness {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (n : ℕ)
     (hwit : ∀ b : B, ∃ P : Polynomial A, P.Monic ∧
       Polynomial.map f P = (Polynomial.X - Polynomial.C b) ^ n) (b : B) :
@@ -132,7 +132,7 @@ theorem exists_apply_eq_pow_of_sub_C_pow_witness {A B : Type*} [CommRing A] [Com
   norm_num
 
 /-- If `n ≠ 0` and every `b : B` has a monic witness mapping to `(X - C b) ^ n`, `f` is integral. -/
-private theorem isIntegral_of_sub_C_pow_witness {A B : Type*} [CommRing A] [CommRing B]
+private theorem _root_.Stacks.isIntegral_of_sub_C_pow_witness {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (n : ℕ) (hn : n ≠ 0)
     (hwit : ∀ b : B, ∃ P : Polynomial A, P.Monic ∧
       Polynomial.map f P = (Polynomial.X - Polynomial.C b) ^ n) : f.IsIntegral := by
@@ -144,7 +144,7 @@ private theorem isIntegral_of_sub_C_pow_witness {A B : Type*} [CommRing A] [Comm
 
 /-- The characteristic polynomial of a lift `y` of a fixed `b`, reduced modulo a compatibly
 `G`-acted-on ideal, is `(X - C b) ^ |G|`. -/
-private theorem map_mk_charpoly_eq_pow_card {R : Type*} [CommRing R] {G : Type*} [Group G]
+private theorem _root_.Stacks.map_mk_charpoly_eq_pow_card {R : Type*} [CommRing R] {G : Type*} [Group G]
     [Fintype G] [MulSemiringAction G R] {I : Ideal R} [MulSemiringAction G (R ⧸ I)]
     (hcompat : ∀ (g : G) (x : R), g • Ideal.Quotient.mk I x = Ideal.Quotient.mk I (g • x))
     (b : FixedPoints.subring (R ⧸ I) G) {y : R} (hy : Ideal.Quotient.mk I y = b) :
@@ -167,7 +167,7 @@ Proof: `(X - Cβ)^n = expand_{q^k}((X - Cδ)^m)` where `δ = β^{q^k}` (by
 `sub_pow_expChar_pow`); reading off the coefficient of `X^{q^k·(m-1)}` gives
 `-m·δ ∈ Kp` (via `coeff_expand` and `coeff_X_add_C_pow`), and `(m : F) ≠ 0`
 (char `0`: `m ≠ 0`; char `p`: `p ∤ m`), so `δ = (-m·δ)·(-(m:F)⁻¹) ∈ Kp`. -/
-theorem pow_expChar_mem_of_sub_C_pow_coeffs_mem
+theorem _root_.Stacks.pow_expChar_mem_of_sub_C_pow_coeffs_mem
     {F : Type*} [Field F] (p : ℕ) [hc : ExpChar F p] (Kp : Subfield F) (β : F)
     (n : ℕ) (hn : n ≠ 0)
     (h : ∀ i, ((Polynomial.X - Polynomial.C β) ^ n).coeff i ∈ Kp) :
@@ -225,7 +225,7 @@ every coefficient of `(X - C (ψ b)) ^ n` lies in `Kp`, so
 `k = n.factorization p`, for every `b : B`. Every `z : κ(q)` is a ratio of two elements
 `ψ b`, hence `z ^ (p ^ k) ∈ Kp`; this is the `pow_mem` characterization of pure
 inseparability. -/
-theorem isPurelyInseparable_residueField_of_sub_C_pow_witness
+theorem _root_.Stacks.isPurelyInseparable_residueField_of_sub_C_pow_witness
     {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (n : ℕ) (hn : n ≠ 0)
     (hwit : ∀ b : B, ∃ P : Polynomial A, P.Monic ∧
       Polynomial.map f P = (Polynomial.X - Polynomial.C b) ^ n)
@@ -263,7 +263,7 @@ theorem isPurelyInseparable_residueField_of_sub_C_pow_witness
     exact resmap.mem_fieldRange_self _
   -- Hence for every b, (ψ b)^(p^k) ∈ Kp where k = n.factorization p.
   have hbpow : ∀ b : B, (ψ b) ^ (p ^ (n.factorization p)) ∈ Kp := fun b =>
-    pow_expChar_mem_of_sub_C_pow_coeffs_mem p Kp (ψ b) n hn (key b)
+    Stacks.pow_expChar_mem_of_sub_C_pow_coeffs_mem p Kp (ψ b) n hn (key b)
   -- Conclude purely inseparable via the `pow_mem` characterization (base field `κ(𝔭)`).
   rw [isPurelyInseparable_iff_pow_mem 𝔭.ResidueField p]
   intro z
@@ -311,17 +311,17 @@ variable (R : Type*) [CommRing R] (G : Type*) [Group G] [Fintype G]
 omit [Fintype G] in
 /-- The invariant ideal `I^G = I ∩ R^G`, regarded as an ideal of the fixed
 subring `R^G = FixedPoints.subring R G`. -/
-noncomputable def invariantIdeal : Ideal (FixedPoints.subring R G) :=
+noncomputable def _root_.Stacks.FixedPoints.invariantIdeal : Ideal (FixedPoints.subring R G) :=
   I.comap (FixedPoints.subring R G).subtype
 
 omit [Fintype G] in
 /-- `invariantIdeal`, under the name used in the Stacks 09EG statements. -/
-noncomputable abbrev invIdeal : Ideal (FixedPoints.subring R G) := invariantIdeal R G I
+noncomputable abbrev _root_.Stacks.FixedPoints.invIdeal : Ideal (FixedPoints.subring R G) := Stacks.FixedPoints.invariantIdeal R G I
 
 omit [Fintype G] in
 /-- The ring homomorphism `R^G → (R/I)^G` sending an invariant `a` to the class of
 `a` in `R/I` (which is invariant because `g • mk a = mk (g • a) = mk a`). -/
-noncomputable def toFixedQuot :
+noncomputable def _root_.Stacks.FixedPoints.toFixedQuot :
     (FixedPoints.subring R G) →+* (FixedPoints.subring (R ⧸ I) G) where
   toFun a := ⟨Ideal.Quotient.mk I (a : R), by intro g; rw [hcompat, a.property g]⟩
   map_one' := by ext; simp
@@ -332,10 +332,10 @@ noncomputable def toFixedQuot :
 omit [Fintype G] in
 /-- The canonical comparison map `φ : R^G / I^G → (R/I)^G`, obtained by factoring
 `toFixedQuot` through the quotient by `I^G` (which is contained in its kernel). -/
-noncomputable def quotientComparison :
-    (FixedPoints.subring R G ⧸ invariantIdeal R G I) →+*
+noncomputable def _root_.Stacks.FixedPoints.quotientComparison :
+    (FixedPoints.subring R G ⧸ Stacks.FixedPoints.invariantIdeal R G I) →+*
       (FixedPoints.subring (R ⧸ I) G) :=
-  Ideal.Quotient.lift (invariantIdeal R G I) (toFixedQuot R G I hcompat) (by
+  Ideal.Quotient.lift (Stacks.FixedPoints.invariantIdeal R G I) (Stacks.FixedPoints.toFixedQuot R G I hcompat) (by
     intro a ha
     apply Subtype.ext
     change Ideal.Quotient.mk I (a : R) = 0
@@ -343,9 +343,9 @@ noncomputable def quotientComparison :
 
 omit [Fintype G] in
 /-- `quotientComparison`, under the name used in the Stacks 09EG statements. -/
-noncomputable abbrev compMap :
-    (FixedPoints.subring R G ⧸ invIdeal R G I) →+* (FixedPoints.subring (R ⧸ I) G) :=
-  quotientComparison R G I hcompat
+noncomputable abbrev _root_.Stacks.FixedPoints.compMap :
+    (FixedPoints.subring R G ⧸ Stacks.FixedPoints.invIdeal R G I) →+* (FixedPoints.subring (R ⧸ I) G) :=
+  Stacks.FixedPoints.quotientComparison R G I hcompat
 
 /-!
 ## Main Statement(s)
@@ -370,17 +370,17 @@ then `mk_I (a : R) = 0` in `R/I`, i.e. `a ∈ I`; and `a ∈ R^G`, so
 `a ∈ invariantIdeal R G I` by definition (`I.comap (R^G).subtype`). Conversely the
 quotient by `invariantIdeal` already kills these, so the lifted map is injective. -/
 @[stacks 09EG]
-theorem quotientComparison_injective :
-    Function.Injective (compMap R G I hcompat) := by
+theorem _root_.Stacks.FixedPoints.quotientComparison_injective :
+    Function.Injective (Stacks.FixedPoints.compMap R G I hcompat) := by
   rw [injective_iff_map_eq_zero]
   intro a ha
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
   rw [Ideal.Quotient.eq_zero_iff_mem]
-  have hval : ((toFixedQuot R G I hcompat a : FixedPoints.subring (R ⧸ I) G) : R ⧸ I) = 0 := by
+  have hval : ((Stacks.FixedPoints.toFixedQuot R G I hcompat a : FixedPoints.subring (R ⧸ I) G) : R ⧸ I) = 0 := by
     have := congrArg (Subtype.val) ha
-    simpa [quotientComparison, Ideal.Quotient.lift_mk] using this
+    simpa [Stacks.FixedPoints.quotientComparison, Ideal.Quotient.lift_mk] using this
   change (a : R) ∈ I
-  rw [show ((toFixedQuot R G I hcompat a : FixedPoints.subring (R ⧸ I) G) : R ⧸ I)
+  rw [show ((Stacks.FixedPoints.toFixedQuot R G I hcompat a : FixedPoints.subring (R ⧸ I) G) : R ⧸ I)
       = Ideal.Quotient.mk I (a : R) from rfl] at hval
   rwa [Ideal.Quotient.eq_zero_iff_mem] at hval
 
@@ -405,30 +405,30 @@ the quotient maps and with `toFixedQuot`). Hence `map φ P = (X - C b)^{|G|}`.
 
 This is the only place the cited Mathlib lemma `MulSemiringAction.charpoly_eq_prod_smul`
 (Stacks 0BRF) is used, via `monic_charpoly`, `eval_charpoly`, `smul_charpoly`. -/
-theorem quotientComparison_polyWitness (b : FixedPoints.subring (R ⧸ I) G) :
-    ∃ (P : Polynomial (FixedPoints.subring R G ⧸ invariantIdeal R G I)),
+theorem _root_.Stacks.FixedPoints.quotientComparison_polyWitness (b : FixedPoints.subring (R ⧸ I) G) :
+    ∃ (P : Polynomial (FixedPoints.subring R G ⧸ Stacks.FixedPoints.invariantIdeal R G I)),
       P.Monic ∧
-      Polynomial.map (quotientComparison R G I hcompat) P
+      Polynomial.map (Stacks.FixedPoints.quotientComparison R G I hcompat) P
         = (Polynomial.X - Polynomial.C b) ^ (Fintype.card G) := by
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (b : R ⧸ I)
   set q' := (MulSemiringAction.charpoly G y).toSubring (FixedPoints.subring R G)
-    (MulSemiringAction.charpoly_coeffs_subset_fixedPoints y) with hq'
+    (Stacks.MulSemiringAction.charpoly_coeffs_subset_fixedPoints y) with hq'
   have hq'map : Polynomial.map (FixedPoints.subring R G).subtype q'
       = MulSemiringAction.charpoly G y := Polynomial.map_toSubring _ _ _
   have hq'monic : q'.Monic :=
     (Polynomial.monic_toSubring _ _ _).mpr (MulSemiringAction.monic_charpoly G y)
-  refine ⟨q'.map (Ideal.Quotient.mk (invariantIdeal R G I)), hq'monic.map _, ?_⟩
+  refine ⟨q'.map (Ideal.Quotient.mk (Stacks.FixedPoints.invariantIdeal R G I)), hq'monic.map _, ?_⟩
   rw [Polynomial.map_map,
-    show (quotientComparison R G I hcompat).comp (Ideal.Quotient.mk (invariantIdeal R G I))
-      = toFixedQuot R G I hcompat from Ideal.Quotient.lift_comp_mk _ _ _]
+    show (Stacks.FixedPoints.quotientComparison R G I hcompat).comp (Ideal.Quotient.mk (Stacks.FixedPoints.invariantIdeal R G I))
+      = Stacks.FixedPoints.toFixedQuot R G I hcompat from Ideal.Quotient.lift_comp_mk _ _ _]
   apply Polynomial.map_injective (FixedPoints.subring (R ⧸ I) G).subtype
     (Subring.subtype_injective _)
   rw [Polynomial.map_map,
-    show (FixedPoints.subring (R ⧸ I) G).subtype.comp (toFixedQuot R G I hcompat)
+    show (FixedPoints.subring (R ⧸ I) G).subtype.comp (Stacks.FixedPoints.toFixedQuot R G I hcompat)
       = (Ideal.Quotient.mk I).comp (FixedPoints.subring R G).subtype from rfl,
     ← Polynomial.map_map, hq'map]
   rw [Polynomial.map_pow, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
-  exact map_mk_charpoly_eq_pow_card hcompat b hy
+  exact Stacks.map_mk_charpoly_eq_pow_card hcompat b hy
 
 omit [Fintype G] in
 /-- **(Integrality.)** Via the comparison map `φ`, the ring `(R/I)^G` is an integral
@@ -438,11 +438,11 @@ coefficients in the image of `R^G / I^G`.
 Proof: fix `b ∈ (R/I)^G` and take the monic witness `P` over `R^G/I^G` from
 `quotientComparison_polyWitness b`, with `map φ P = (X - C b)^{|G|}`. Then
 `eval₂ φ b P = ((X - C b)^{|G|}).eval b = (b - b)^{|G|} = 0`. -/
-theorem quotientComparison_isIntegral [Finite G] :
-    (quotientComparison R G I hcompat).IsIntegral := by
+theorem _root_.Stacks.FixedPoints.quotientComparison_isIntegral [Finite G] :
+    (Stacks.FixedPoints.quotientComparison R G I hcompat).IsIntegral := by
   have := Fintype.ofFinite G
-  exact isIntegral_of_sub_C_pow_witness _ _ Fintype.card_pos.ne'
-    (quotientComparison_polyWitness R G I hcompat)
+  exact Stacks.isIntegral_of_sub_C_pow_witness _ _ Fintype.card_pos.ne'
+    (Stacks.FixedPoints.quotientComparison_polyWitness R G I hcompat)
 
 omit [Fintype G] in
 /-- **(Integrality.)** Via the comparison map `φ`, the ring `(R/I)^G` is an
@@ -457,12 +457,12 @@ Then under the algebra structure `φ.toAlgebra`, `aeval b P = (map φ P).eval b
 `Polynomial.eval_sub`, `Polynomial.eval_X`, `Polynomial.eval_C`), and `P` is
 monic, so `b` is integral. -/
 @[stacks 09EG]
-theorem compMap_isIntegral [Finite G] :
-    letI := (compMap R G I hcompat).toAlgebra
-    Algebra.IsIntegral (FixedPoints.subring R G ⧸ invIdeal R G I)
+theorem _root_.Stacks.FixedPoints.compMap_isIntegral [Finite G] :
+    letI := (Stacks.FixedPoints.compMap R G I hcompat).toAlgebra
+    Algebra.IsIntegral (FixedPoints.subring R G ⧸ Stacks.FixedPoints.invIdeal R G I)
       (FixedPoints.subring (R ⧸ I) G) := by
-  let := (compMap R G I hcompat).toAlgebra
-  exact Algebra.IsIntegral.mk (quotientComparison_isIntegral R G I hcompat)
+  let := (Stacks.FixedPoints.compMap R G I hcompat).toAlgebra
+  exact Algebra.IsIntegral.mk (Stacks.FixedPoints.quotientComparison_isIntegral R G I hcompat)
 
 omit [Fintype G] in
 /-- **(Homeomorphism on spectra.)** The induced map on prime spectra
@@ -471,15 +471,15 @@ This is `PrimeSpectrum.isHomeomorph_comap` (the abstract form of Stacks 09EF) ap
 two facts read off from `quotientComparison_polyWitness` and `quotientComparison_injective`: every
 `b ∈ (R/I)^G` has `b ^ |G|` in the range of `φ`, and `ker φ = 0` is nil. -/
 @[stacks 09EG]
-theorem quotientComparison_comap_isHomeomorph [Finite G] :
-    IsHomeomorph (PrimeSpectrum.comap (compMap R G I hcompat)) := by
+theorem _root_.Stacks.FixedPoints.quotientComparison_comap_isHomeomorph [Finite G] :
+    IsHomeomorph (PrimeSpectrum.comap (Stacks.FixedPoints.compMap R G I hcompat)) := by
   have := Fintype.ofFinite G
-  exact PrimeSpectrum.isHomeomorph_comap (quotientComparison R G I hcompat)
+  exact PrimeSpectrum.isHomeomorph_comap (Stacks.FixedPoints.quotientComparison R G I hcompat)
     (fun b => ⟨Fintype.card G, Fintype.card_pos, RingHom.mem_range.mpr
-      (exists_apply_eq_pow_of_sub_C_pow_witness _ _
-        (quotientComparison_polyWitness R G I hcompat) b)⟩)
+      (Stacks.exists_apply_eq_pow_of_sub_C_pow_witness _ _
+        (Stacks.FixedPoints.quotientComparison_polyWitness R G I hcompat) b)⟩)
     (fun a ha => by
-      rw [(injective_iff_map_eq_zero _).mp (quotientComparison_injective R G I hcompat) a
+      rw [(injective_iff_map_eq_zero _).mp (Stacks.FixedPoints.quotientComparison_injective R G I hcompat) a
         (RingHom.mem_ker.mp ha)]
       exact zero_mem _)
 
@@ -501,15 +501,15 @@ contraction `𝔭 = φ⁻¹(𝔮) ⊆ R^G/I^G`, the induced extension of residue
 `isPurelyInseparable_residueField_of_sub_C_pow_witness`, applied to the monic witness
 `quotientComparison_polyWitness`. -/
 @[stacks 09EG]
-theorem quotientComparison_residueField_isPurelyInseparable [Finite G]
+theorem _root_.Stacks.FixedPoints.quotientComparison_residueField_isPurelyInseparable [Finite G]
     (q : Ideal (FixedPoints.subring (R ⧸ I) G)) [q.IsPrime] :
-    letI := (Ideal.ResidueField.map (q.comap (compMap R G I hcompat)) q
-      (compMap R G I hcompat) rfl).toAlgebra
-    IsPurelyInseparable (Ideal.ResidueField (q.comap (compMap R G I hcompat)))
+    letI := (Ideal.ResidueField.map (q.comap (Stacks.FixedPoints.compMap R G I hcompat)) q
+      (Stacks.FixedPoints.compMap R G I hcompat) rfl).toAlgebra
+    IsPurelyInseparable (Ideal.ResidueField (q.comap (Stacks.FixedPoints.compMap R G I hcompat)))
       (Ideal.ResidueField q) := by
   have := Fintype.ofFinite G
-  exact isPurelyInseparable_residueField_of_sub_C_pow_witness (quotientComparison R G I hcompat)
-    (Fintype.card G) Fintype.card_pos.ne' (quotientComparison_polyWitness R G I hcompat) q
+  exact Stacks.isPurelyInseparable_residueField_of_sub_C_pow_witness (Stacks.FixedPoints.quotientComparison R G I hcompat)
+    (Fintype.card G) Fintype.card_pos.ne' (Stacks.FixedPoints.quotientComparison_polyWitness R G I hcompat) q
 
 end FixedPoints
 
@@ -1049,7 +1049,7 @@ The witness is the orbit polynomial `∏_{g ∈ G} (X - C (g • a))` of any lif
 coefficients are `G`-invariant, and each factor maps to `X - C b`, since
 `φ (g • a) = g • b = b`. -/
 @[stacks 0BRF]
-theorem exists_monic_map_eq_X_sub_C_pow_card
+theorem _root_.Stacks.MulSemiringAction.exists_monic_map_eq_X_sub_C_pow_card
     {G : Type*} [Group G] [Finite G]
     {A B : Type*} [CommRing A] [CommRing B]
     [MulSemiringAction G A] [MulSemiringAction G B]

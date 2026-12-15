@@ -81,19 +81,21 @@ constraint.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Laws
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
   {Mn : ℤ → (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory}
   (m : ∀ i j, quasicoherentTensorObj B S hS U (Mn i) (Mn j) ⟶ Mn (i + j))
@@ -132,7 +134,7 @@ namespace RelativeProjPoints
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P) {Mn : ℤ → (SheafOfModules.isQuasicoherent
@@ -296,7 +298,7 @@ theorem twistGradedAlgebra_piece (n : ℤ) :
 
 /-- **Every homogeneous piece of `⨁_{n ∈ ℤ} 𝒪_P(n)` is quasi-coherent** (Stacks 084D). -/
 theorem isQuasicoherentOnSite_twistGradedAlgebra_piece (n : ℤ) :
-    ((s.twistGradedAlgebra Px).piece n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((s.twistGradedAlgebra Px).piece n)) :=
   s.isQuasicoherentOnSite_twistModule Px n
 
 /-- **The multiplication of `⨁_{n ∈ ℤ} 𝒪_P(n)` is `twistAlgebraMul`**: as a morphism out of the
@@ -350,3 +352,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

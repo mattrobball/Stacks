@@ -80,13 +80,15 @@ indexed by a type of universe `u + 1`, which covers both uses.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (M : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, ObjectProperty (fppfModules B S hS 𝒳))
 
 /-- **Stacks 004B for 1-morphisms out of the algebraic stack of an object of the site.** Two
@@ -96,12 +98,12 @@ equivalence, and the fibre of `𝒳` over `W` is a groupoid. -/
 noncomputable def isoOfTautologicalHom {W : BigFppfOver B S hS}
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (G₁ G₂ : schemeStack.{u, w} B S hS W ⟶ 𝒳)
-    (φ : (CatFiberedInGroupoids.homFunctor G₁.hom).obj (Over.mk (𝟙 W)) ⟶
-      (CatFiberedInGroupoids.homFunctor G₂.hom).obj (Over.mk (𝟙 W)))
+    (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor G₁.hom).obj (Over.mk (𝟙 W)) ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G₂.hom).obj (Over.mk (𝟙 W)))
     (hφ : 𝒳.val.val.p.IsHomLift (𝟙 W) φ) : G₁ ≅ G₂ :=
-  have := Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids W
+  have := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids W
   have := 𝒳.val.isFiberedInGroupoids.fiber_isGroupoid W
-  let ev := Functor.twoYonedaEvaluation 𝒳.val.val.p W
+  let ev := CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p W
   let φ' : ev.obj G₁.hom.hom ⟶ ev.obj G₂.hom.hom := Functor.Fiber.homMk _ _ φ
   Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     (ev.preimageIso (asIso φ')))
@@ -117,8 +119,8 @@ theorem mem_fppfModulesPullback_comp_of_isHomLift [∀ 𝒳, (M 𝒳).IsClosedUn
     {𝒳 𝒵 : AlgebraicStacks.{u, w} B S hS} {A : BigFppfOver B S hS}
     (β : schemeStack.{u, w} B S hS A ⟶ 𝒳) (f : 𝒵 ⟶ 𝒳) {W : B.Schemes} (m : W ⟶ A.left)
     (x : 𝒵.val.val.obj)
-    (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶
-      (CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)))
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)))
     (hα : 𝒳.val.val.p.IsHomLift
       (Over.homMk m rfl : (Over.mk (m ≫ A.hom) : BigFppfOver B S hS) ⟶ A) α)
     (F : fppfModules B S hS 𝒳) (hF : M 𝒵 ((fppfModulesPullback B S hS f).obj F)) :
@@ -132,14 +134,14 @@ theorem mem_fppfModulesPullback_comp_of_isHomLift [∀ 𝒳, (M 𝒳).IsClosedUn
   have : 𝒳.val.val.p.IsFibered := hX.isFibered
   have : 𝒵.val.val.p.IsFibered := hZ.isFibered
   have hx : 𝒵.val.val.p.obj x = W' :=
-    (congrArg (fun F => F.obj x) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm.trans
+    (congrArg (fun F => F.obj x) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm.trans
       (IsHomLift.domain_eq 𝒳.val.val.p g α)
   let G₁ : schemeStack.{u, w} B S hS W' ⟶ 𝒳 := fibreObjectStackMap B S hS 𝒵 W' ⟨x, hx⟩ ≫ f
   let G₂ : schemeStack.{u, w} B S hS W' ⟶ 𝒳 := schemeStackMap.{u, w} B S hS g ≫ β
   -- the value of `G₂` at the tautological object maps to that of `β` over `g`
-  let ψ₂ : (CatFiberedInGroupoids.homFunctor G₂.hom).obj (Over.mk (𝟙 W')) ⟶
-      (CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)) :=
-    (CatFiberedInGroupoids.homFunctor β.hom).map
+  let ψ₂ : (CategoryTheory.CatFiberedInGroupoids.homFunctor G₂.hom).obj (Over.mk (𝟙 W')) ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)) :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor β.hom).map
       (Over.homMk g (by simp) : (Over.mk (𝟙 W' ≫ g) : Over A) ⟶ Over.mk (𝟙 A))
   have hψ₂ : 𝒳.val.val.p.IsHomLift g ψ₂ := by
     have h : (schemeStack.{u, w} B S hS A).val.val.p.IsHomLift g
@@ -148,15 +150,15 @@ theorem mem_fppfModulesPullback_comp_of_isHomLift [∀ 𝒳, (M 𝒳).IsClosedUn
         (Over.homMk g (by simp) : (Over.mk (𝟙 W' ≫ g) : Over A) ⟶ Over.mk (𝟙 A))
     exact @BasedFunctor.preserves_isHomLift _ _ _ _ β.hom.hom _ _ _ _ g _ h
   have : 𝒳.val.val.p.IsStronglyCartesian g ψ₂ :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hX _ ψ₂
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hX _ ψ₂
   -- the value of `G₁` at the tautological object maps to that of `β` over `g`
-  let c := Functor.TwoYoneda.chosenLift 𝒵.val.val.p hZ W' ⟨x, hx⟩ (Over.mk (𝟙 W'))
-  let ψ₁ : (CatFiberedInGroupoids.homFunctor G₁.hom).obj (Over.mk (𝟙 W')) ⟶
-      (CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)) :=
-    (CatFiberedInGroupoids.homFunctor f.hom).map c.φ ≫ α
+  let c := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒵.val.val.p hZ W' ⟨x, hx⟩ (Over.mk (𝟙 W'))
+  let ψ₁ : (CategoryTheory.CatFiberedInGroupoids.homFunctor G₁.hom).obj (Over.mk (𝟙 W')) ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor β.hom).obj (Over.mk (𝟙 A)) :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map c.φ ≫ α
   have hψ₁ : 𝒳.val.val.p.IsHomLift g ψ₁ := by
     have h : 𝒵.val.val.p.IsHomLift (𝟙 W') c.φ := c.isStronglyCartesian.toIsHomLift
-    have h' : 𝒳.val.val.p.IsHomLift (𝟙 W') ((CatFiberedInGroupoids.homFunctor f.hom).map c.φ) :=
+    have h' : 𝒳.val.val.p.IsHomLift (𝟙 W') ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map c.φ) :=
       @BasedFunctor.preserves_isHomLift _ _ _ _ f.hom.hom _ _ _ _ (𝟙 W') c.φ h
     exact @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒳.val.val.p _ _ _ W' _ h' _ _ g α hα
   let φ := Functor.IsStronglyCartesian.map 𝒳.val.val.p g ψ₂ (g := 𝟙 W')
@@ -179,7 +181,7 @@ variable (B S hS) in
 /-- The algebraic stack `(Sch/A)` of an affine object `A` of the big fppf site is representable
 by an affine scheme. -/
 theorem isAffineRepresentable_schemeStack {A : BigFppfOver B S hS}
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
     AlgebraicStacks.IsAffineRepresentable B S hS (schemeStack.{u, w} B S hS A) :=
   ⟨A, hA, ⟨StacksRepresentableCFG.EquivalenceOver.refl _⟩⟩
 
@@ -192,23 +194,23 @@ through which every `v i` factors by a coprojection; the coprojections are open 
 their images cover `D`. -/
 theorem exists_affine_sigma_of_finite_family {A : BigFppfOver B S hS} {I : Type u} [Finite I]
     (V : I → BigFppfOver B S hS) (v : ∀ i, V i ⟶ A)
-    (hV : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)))
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (v i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (v i)))
+    (hV : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (v i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (v i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj A,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (v i)).base) :
     ∃ (D : BigFppfOver B S hS) (d : D ⟶ A) (ι : ∀ i, V i ⟶ D),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj D) ∧
-        Flat ((BigFppfOver.toScheme B S hS).map d) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map d) ∧ (∀ i, ι i ≫ d = v i) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D) ∧
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map d) ∧ (∀ i, ι i ≫ d = v i) ∧
         (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι i))) ∧
         ∀ x : (BigFppfOver.toScheme B S hS).obj D,
           ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ι i)).base := by
   classical
   let T := BigFppfOver.toScheme B S hS
-  let Y (i : I) : Scheme.{u} := T.obj (V i)
-  let d₀ : (∐ Y) ⟶ T.obj A := Sigma.desc (fun i => T.map (v i))
+  let Y (i : I) : AlgebraicGeometry.Scheme.{u} := T.obj (V i)
+  let d₀ : (∐ Y) ⟶ T.obj A := Limits.Sigma.desc (fun i => T.map (v i))
   have hY : B.Contains (∐ Y) := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
     B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 Y (fun i => (V i).left.property)
   let D : BigFppfOver B S hS := Over.mk (⟨d₀ ≫ B.inclusion.map A.hom⟩ : B.obj hY ⟶ B.obj hS)
@@ -224,20 +226,20 @@ theorem exists_affine_sigma_of_finite_family {A : BigFppfOver B S hS} {I : Type 
     change Sigma.ι Y i ≫ d₀ = B.inclusion.map (v i).left
     exact Sigma.ι_comp_desc _ _
   refine ⟨D, d, ι, ?_, ?_, ?_, ?_, hιd, fun i => ?_, fun x => ?_⟩
-  · change IsAffine (∐ Y)
-    let instAff (i : I) : IsAffine (Y i) := hV i
+  · change AlgebraicGeometry.IsAffine (∐ Y)
+    let instAff (i : I) : AlgebraicGeometry.IsAffine (Y i) := hV i
     infer_instance
-  · have : ∀ i, Flat (T.map (v i)) := hflat
-    exact inferInstanceAs (Flat (Sigma.desc fun i => T.map (v i)))
-  · have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation)
-    exact IsZariskiLocalAtSource.sigmaDesc hlfp
-  · exact Surjective.sigmaDesc_of_union_range_eq_univ
+  · have : ∀ i, AlgebraicGeometry.Flat (T.map (v i)) := hflat
+    exact inferInstanceAs (AlgebraicGeometry.Flat (Limits.Sigma.desc fun i => T.map (v i)))
+  · have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc hlfp
+  · exact AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ
       (Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 (hcov x))
   · change AlgebraicGeometry.IsOpenImmersion (Sigma.ι Y i)
     infer_instance
-  · obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk Y).surjective x
-    exact ⟨i, y, (sigmaMk_mk Y i y).symm⟩
+  · obtain ⟨⟨i, y⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk Y).surjective x
+    exact ⟨i, y, (AlgebraicGeometry.sigmaMk_mk Y i y).symm⟩
 
 include M in
 /-- **The reduction of Stacks 07AQ (2) over an affine object.** Let `M` assign to every algebraic
@@ -276,11 +278,11 @@ theorem mem_fppfModulesPullback_of_isAffine [∀ 𝒳, (M 𝒳).IsClosedUnderIso
     (hjs : (Set.univ : Set (AlgebraicStacks.points B S hS 𝒳)) =
       ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
     (F : fppfModules B S hS 𝒳) (hF : ∀ j, M (𝒵 j) ((fppfModulesPullback B S hS (f j)).obj F))
-    {A : BigFppfOver B S hS} (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    {A : BigFppfOver B S hS} (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     (β : schemeStack.{u, w} B S hS A ⟶ 𝒳) :
     M (schemeStack.{u, w} B S hS A) ((fppfModulesPullback B S hS β).obj F) := by
   classical
-  let y : 𝒳.val.val.p.Fiber A := (Functor.twoYonedaEvaluation 𝒳.val.val.p A).obj β.hom.hom
+  let y : 𝒳.val.val.p.Fiber A := (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p A).obj β.hom.hom
   obtain ⟨I, W, m, a, hmflat, hmlfp, hmsurj, hlift⟩ :=
     exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs A y
   choose x α hα using hlift
@@ -366,7 +368,7 @@ theorem mem_of_isFlat_isLocallyOfFinitePresentation_jointlySurjective
     M 𝒳 F := by
   classical
   let C := {c : Σ A : BigFppfOver B S hS, schemeStack.{u, w} B S hS A ⟶ 𝒳 //
-    IsAffine ((BigFppfOver.toScheme B S hS).obj c.1) ∧ AlgebraicStacks.IsSmooth B S hS c.2}
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.1) ∧ AlgebraicStacks.IsSmooth B S hS c.2}
   refine hlocal (J := C) (𝒵 := fun c => schemeStack.{u, w} B S hS c.val.1) (fun c => c.val.2)
     (fun c => c.property.2) ?_ F
     (fun c => mem_fppfModulesPullback_of_isAffine M hpull hpush heq hlocal
@@ -392,3 +394,4 @@ theorem mem_of_isFlat_isLocallyOfFinitePresentation_jointlySurjective
   rw [AlgebraicStacks.pointsMap_comp, Function.comp_apply, hs]
 
 end AlgebraicGeometry.Stack
+end Stacks

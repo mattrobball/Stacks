@@ -44,13 +44,15 @@ proved here directly from the definitions, with no coherator.
 * [Stacks Project, Tag 0776](https://stacks.math.columbia.edu/tag/0776)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m t w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Site
 
@@ -90,7 +92,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- **A map out of a globally presented slice into a module vanishing at the base is zero on
 that slice.** -/
 theorem hom_over_eq_zero_of_hasGlobalPresentation {T P : SheafOfModules.{m} R} (φ : T ⟶ P)
-    {y : C} (hT : (T.over y).HasGlobalPresentation) (hP : Subsingleton (P.val.obj (op y))) :
+    {y : C} (hT : (Stacks.SheafOfModules.HasGlobalPresentation (T.over y))) (hP : Subsingleton (P.val.obj (op y))) :
     φ.over y = 0 := by
   obtain ⟨I, K', P', Q', ι, κ, ⟨hP'⟩, -, a, b, hab, ⟨hb⟩⟩ := hT
   have h0 : b ≫ uliftForPresentationMap (φ.over y) = 0 := by
@@ -108,9 +110,9 @@ every object has a covering sieve each of whose members maps to an object over w
 global presentation and at which `P` vanishes. -/
 theorem eq_zero_of_locally_presented_vanishing {T P : SheafOfModules.{m} R} (φ : T ⟶ P)
     (h : ∀ x : C, ∃ S ∈ J x, ∀ (z : C) (f : z ⟶ x), S f → ∃ (y : C) (_ : z ⟶ y),
-      (T.over y).HasGlobalPresentation ∧ Subsingleton (P.val.obj (op y))) :
+      (Stacks.SheafOfModules.HasGlobalPresentation (T.over y)) ∧ Subsingleton (P.val.obj (op y))) :
     φ = 0 := by
-  have hz : ∀ (z : C) (y : C) (g : z ⟶ y), (T.over y).HasGlobalPresentation →
+  have hz : ∀ (z : C) (y : C) (g : z ⟶ y), (Stacks.SheafOfModules.HasGlobalPresentation (T.over y)) →
       Subsingleton (P.val.obj (op y)) → φ.val.app (op z) = 0 := fun z y g hT hP =>
     congrArg (fun f : T.over y ⟶ P.over y => f.val.app (op (Over.mk g)))
       (hom_over_eq_zero_of_hasGlobalPresentation φ hT hP)
@@ -137,8 +139,9 @@ end Site
 end SheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A map from a quasi-coherent module to a parasitic module on an algebraic stack is zero.**
 
@@ -149,13 +152,13 @@ proofs of **Stacks 0779** and **Stacks 0776**, proved without the coherator. -/
 theorem eq_zero_of_isQuasicoherentOnSite_of_isParasitic (𝒳 : AlgebraicStacks.{u, w} B S hS)
     {T P : SheafOfModules.{m} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf)}
-    [hT : T.IsQuasicoherentOnSite] (hP : IsParasitic B S hS 𝒳 .fppf P.val) (φ : T ⟶ P) :
+    [hT : (Stacks.SheafOfModules.IsQuasicoherentOnSite T)] (hP : IsParasitic B S hS 𝒳 .fppf P.val) (φ : T ⟶ P) :
     φ = 0 := by
   let J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf
   -- the arrows into an object whose source maps to a flat, presented object
   let Rz : ∀ x : 𝒳.val.val.obj, Sieve x := fun x =>
     { arrows := fun z _ => ∃ (y : 𝒳.val.val.obj) (_ : z ⟶ y),
-        flatObject B S hS 𝒳.val y ∧ (T.over y).HasGlobalPresentation
+        flatObject B S hS 𝒳.val y ∧ (Stacks.SheafOfModules.HasGlobalPresentation (T.over y))
       downward_closed := by
         rintro Y Z f ⟨y, g, hy, hTy⟩ e
         exact ⟨y, e ≫ g, hy, hTy⟩ }
@@ -184,3 +187,4 @@ theorem eq_zero_of_isQuasicoherentOnSite_of_isParasitic (𝒳 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

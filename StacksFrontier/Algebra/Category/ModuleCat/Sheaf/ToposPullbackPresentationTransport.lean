@@ -128,7 +128,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- An `O`-linear combination of two families of maps into the underlying sheaf of sets of a
 sheaf of rings. -/
 noncomputable def ringCombination (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)} {m : ℕ}
-    (c t : Fin m → (T ⟶ Sheaf.ringSheaf R)) : T ⟶ Sheaf.ringSheaf R where
+    (c t : Fin m → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) : T ⟶ CategoryTheory.Sheaf.ringSheaf R where
   hom :=
     { app := fun U => ↾(fun x => ringCombinationValue R
         (fun j => ringSection R ((c j).hom.app U x)) (fun j => ringSection R ((t j).hom.app U x)))
@@ -150,7 +150,7 @@ noncomputable def ringCombination (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w
 /-- A linear combination of sections of `O`, evaluated at a point. -/
 @[simp]
 lemma ringCombination_hom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)} {m : ℕ}
-    (c t : Fin m → (T ⟶ Sheaf.ringSheaf R)) (U : Cᵒᵖ) (x : T.obj.obj U) :
+    (c t : Fin m → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) (U : Cᵒᵖ) (x : T.obj.obj U) :
     (ringCombination R c t).hom.app U x =
       ringCombinationValue R (fun j => ringSection R ((c j).hom.app U x))
         (fun j => ringSection R ((t j).hom.app U x)) :=
@@ -160,7 +160,7 @@ lemma ringCombination_hom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)} {
 sections of `O`. -/
 @[simp]
 lemma ringSection_ringCombination_hom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)}
-    {m : ℕ} (c t : Fin m → (T ⟶ Sheaf.ringSheaf R)) (U : Cᵒᵖ) (x : T.obj.obj U) :
+    {m : ℕ} (c t : Fin m → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) (U : Cᵒᵖ) (x : T.obj.obj U) :
     ringSection R ((ringCombination R c t).hom.app U x) =
       ringCombinationValue R (fun j => ringSection R ((c j).hom.app U x))
         (fun j => ringSection R ((t j).hom.app U x)) :=
@@ -168,34 +168,34 @@ lemma ringSection_ringCombination_hom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J
 
 /-- The section of `Sheaf.ringAddHom` at a pair of maps into the underlying sheaf. -/
 lemma lift_ringAddHom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)}
-    (α β : T ⟶ Sheaf.ringSheaf R) (U : Cᵒᵖ) (x : T.obj.obj U) :
-    (prod.lift α β ≫ Sheaf.ringAddHom R).hom.app U x =
+    (α β : T ⟶ CategoryTheory.Sheaf.ringSheaf R) (U : Cᵒᵖ) (x : T.obj.obj U) :
+    (prod.lift α β ≫ CategoryTheory.Sheaf.ringAddHom R).hom.app U x =
       ringSection R (α.hom.app U x) + ringSection R (β.hom.app U x) := by
-  have h : (prod.lift α β ≫ Sheaf.ringAddHom R).hom.app U x =
-      ringSection R ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶
-          Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) +
-        ringSection R ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶
-          Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) :=
+  have h : (prod.lift α β ≫ CategoryTheory.Sheaf.ringAddHom R).hom.app U x =
+      ringSection R ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶
+          CategoryTheory.Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) +
+        ringSection R ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶
+          CategoryTheory.Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) :=
     rfl
   rw [h, prod_lift_fst_apply, prod_lift_snd_apply]
 
 /-- The section of `Sheaf.ringMulHom` at a pair of maps into the underlying sheaf. -/
 lemma lift_ringMulHom_app (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)}
-    (α β : T ⟶ Sheaf.ringSheaf R) (U : Cᵒᵖ) (x : T.obj.obj U) :
-    (prod.lift α β ≫ Sheaf.ringMulHom R).hom.app U x =
+    (α β : T ⟶ CategoryTheory.Sheaf.ringSheaf R) (U : Cᵒᵖ) (x : T.obj.obj U) :
+    (prod.lift α β ≫ CategoryTheory.Sheaf.ringMulHom R).hom.app U x =
       ringSection R (α.hom.app U x) * ringSection R (β.hom.app U x) := by
-  have h : (prod.lift α β ≫ Sheaf.ringMulHom R).hom.app U x =
-      ringSection R ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶
-          Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) *
-        ringSection R ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶
-          Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) :=
+  have h : (prod.lift α β ≫ CategoryTheory.Sheaf.ringMulHom R).hom.app U x =
+      ringSection R ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶
+          CategoryTheory.Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) *
+        ringSection R ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶
+          CategoryTheory.Sheaf.ringSheaf R).hom.app U ((prod.lift α β).hom.app U x)) :=
     rfl
   rw [h, prod_lift_fst_apply, prod_lift_snd_apply]
 
 /-- The empty `O`-linear combination is the zero section. -/
 theorem ringCombination_zero (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)}
-    (c t : Fin 0 → (T ⟶ Sheaf.ringSheaf R)) :
-    ringCombination R c t = terminal.from T ≫ Sheaf.ringZeroHom R := by
+    (c t : Fin 0 → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) :
+    ringCombination R c t = terminal.from T ≫ CategoryTheory.Sheaf.ringZeroHom R := by
   ext U x
   change ringCombinationValue R (fun j => ringSection R ((c j).hom.app U x))
     (fun j => ringSection R ((t j).hom.app U x)) = (0 : R.obj.obj U)
@@ -203,12 +203,12 @@ theorem ringCombination_zero (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)}
 
 /-- An `O`-linear combination of `m + 1` terms, peeled at the first one. -/
 theorem ringCombination_succ (R : Sheaf J RingCat.{w}) {T : Sheaf J (Type w)} {m : ℕ}
-    (c t : Fin (m + 1) → (T ⟶ Sheaf.ringSheaf R)) :
+    (c t : Fin (m + 1) → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) :
     ringCombination R c t =
-      prod.lift (prod.lift (c 0) (t 0) ≫ Sheaf.ringMulHom R)
-        (ringCombination R (fun j => c j.succ) (fun j => t j.succ)) ≫ Sheaf.ringAddHom R := by
+      prod.lift (prod.lift (c 0) (t 0) ≫ CategoryTheory.Sheaf.ringMulHom R)
+        (ringCombination R (fun j => c j.succ) (fun j => t j.succ)) ≫ CategoryTheory.Sheaf.ringAddHom R := by
   ext U x
-  have h := lift_ringAddHom_app R (prod.lift (c 0) (t 0) ≫ Sheaf.ringMulHom R)
+  have h := lift_ringAddHom_app R (prod.lift (c 0) (t 0) ≫ CategoryTheory.Sheaf.ringMulHom R)
     (ringCombination R (fun j => c j.succ) (fun j => t j.succ)) U x
   rw [lift_ringMulHom_app] at h
   refine Eq.trans ?_ h.symm
@@ -231,7 +231,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- Precomposition of a linear combination of maps into the underlying sheaf of a sheaf of
 modules. -/
 lemma linearCombination_precomp (M : SheafOfModules.{w} R) {T T' : Sheaf J (Type w)} {r : ℕ}
-    (h : T' ⟶ T) (a : Fin r → (T ⟶ Sheaf.ringSheaf R))
+    (h : T' ⟶ T) (a : Fin r → (T ⟶ CategoryTheory.Sheaf.ringSheaf R))
     (s : Fin r → (T ⟶ moduleUnderlying M)) :
     h ≫ linearCombination M a s =
       linearCombination M (fun i => h ≫ a i) (fun i => h ≫ s i) :=
@@ -241,7 +241,7 @@ lemma linearCombination_precomp (M : SheafOfModules.{w} R) {T T' : Sheaf J (Type
 a point. -/
 @[simp]
 lemma linearCombination_hom_app (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)} {r : ℕ}
-    (a : Fin r → (T ⟶ Sheaf.ringSheaf R)) (s : Fin r → (T ⟶ moduleUnderlying M)) (U : Cᵒᵖ)
+    (a : Fin r → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) (s : Fin r → (T ⟶ moduleUnderlying M)) (U : Cᵒᵖ)
     (x : T.obj.obj U) :
     (linearCombination M a s).hom.app U x =
       combinationValue M (fun i => ringSection R ((a i).hom.app U x))
@@ -250,11 +250,11 @@ lemma linearCombination_hom_app (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)
 
 /-- A linear combination which vanishes at every point is the zero map. -/
 lemma linearCombination_eq_zero (M : SheafOfModules.{w} R) {T : Sheaf J (Type w)} {r : ℕ}
-    (a : Fin r → (T ⟶ Sheaf.ringSheaf R)) (s : Fin r → (T ⟶ moduleUnderlying M))
+    (a : Fin r → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) (s : Fin r → (T ⟶ moduleUnderlying M))
     (h : ∀ (U : Cᵒᵖ) (x : T.obj.obj U), combinationValue M
       (fun i => ringSection R ((a i).hom.app U x))
       (fun i => moduleSection M ((s i).hom.app U x)) = 0) :
-    linearCombination M a s = terminal.from T ≫ Sheaf.moduleZeroHom R M := by
+    linearCombination M a s = terminal.from T ≫ CategoryTheory.Sheaf.moduleZeroHom R M := by
   ext U x
   exact h U x
 
@@ -332,8 +332,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- Sections over a fixed object preserve finite limits: they are a composite of
 `sheafToPresheaf`, which creates limits, with an evaluation. -/
 noncomputable instance preservesFiniteLimits_sectionsFunctor (X : Cᵒᵖ) :
-    PreservesFiniteLimits (Sheaf.sectionsFunctor.{w} J X) := by
-  delta Sheaf.sectionsFunctor
+    PreservesFiniteLimits (CategoryTheory.Sheaf.sectionsFunctor.{w} J X) := by
+  delta CategoryTheory.Sheaf.sectionsFunctor
   infer_instance
 
 variable {J}
@@ -362,12 +362,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Sections over `V` of the inverse image of a sheaf of types, as a functor. -/
 noncomputable def inverseImageSections (V : Cᵒᵖ) : Sheaf K (Type w') ⥤ Type w :=
-  f.inverseImage ⋙ Sheaf.sectionsFunctor J V
+  f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J V
 
 /-- Sections over `V` of the inverse image preserve finite limits. -/
 noncomputable instance (V : Cᵒᵖ) : PreservesFiniteLimits (inverseImageSections f V) := by
   let _ := f.preservesFiniteLimits
-  delta inverseImageSections Sheaf.sectionsFunctor
+  delta inverseImageSections CategoryTheory.Sheaf.sectionsFunctor
   infer_instance
 
 /-- The sections functor of the inverse image, on elements, is evaluation of the inverse image
@@ -392,7 +392,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Transport of an `O`-linear combination of sections of `O` along the inverse image. -/
 theorem map_ringCombination {T : Sheaf K (Type w')} {m : ℕ}
-    (c t : Fin m → (T ⟶ Sheaf.ringSheaf R)) :
+    (c t : Fin m → (T ⟶ CategoryTheory.Sheaf.ringSheaf R)) :
     f.inverseImage.map (ringCombination R c t) ≫ P.ringIso.inv =
       ringCombination P.ring (fun j => f.inverseImage.map (c j) ≫ P.ringIso.inv)
         (fun j => f.inverseImage.map (t j) ≫ P.ringIso.inv) := by
@@ -415,9 +415,9 @@ theorem map_ringCombination {T : Sheaf K (Type w')} {m : ℕ}
 /-- The inverse image of the zero section of a sheaf of modules is the zero section of its
 inverse image. -/
 theorem map_moduleZeroHom (M : SheafOfModules.{w'} R) {T : Sheaf K (Type w')} :
-    f.inverseImage.map (terminal.from T ≫ Sheaf.moduleZeroHom R M) ≫ (P.moduleIso.app M).inv =
+    f.inverseImage.map (terminal.from T ≫ CategoryTheory.Sheaf.moduleZeroHom R M) ≫ (P.moduleIso.app M).inv =
       terminal.from (f.inverseImage.obj T) ≫
-        Sheaf.moduleZeroHom P.ring (P.moduleFunctor.obj M) := by
+        CategoryTheory.Sheaf.moduleZeroHom P.ring (P.moduleFunctor.obj M) := by
   rw [Functor.map_comp, P.moduleZero_map]
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [← Category.assoc]
@@ -437,7 +437,7 @@ structure PresentationDataSheaf {R : Sheaf K RingCat.{w'}} (M : SheafOfModules.{
   /-- The `n` generating sections carried by a point of the data sheaf. -/
   gen : Fin n → (sheaf ⟶ moduleUnderlying M)
   /-- The `m` relation tuples carried by a point of the data sheaf. -/
-  rel : Fin m → Fin n → (sheaf ⟶ Sheaf.ringSheaf R)
+  rel : Fin m → Fin n → (sheaf ⟶ CategoryTheory.Sheaf.ringSheaf R)
   /-- Every point of the data sheaf carries presentation data. -/
   isPresentationData (W : D) (p : sheaf.obj.obj (op W)) :
     IsPresentationData M (fun i => moduleSection M ((gen i).hom.app (op W) p))
@@ -462,7 +462,7 @@ noncomputable def pullbackRel (G : PresentationDataSheaf M n m) {V : C}
 
 /-- Condition (A), as an equality of morphisms out of the data sheaf. -/
 theorem relation_hom (G : PresentationDataSheaf M n m) (j : Fin m) :
-    linearCombination M (G.rel j) G.gen = terminal.from G.sheaf ≫ Sheaf.moduleZeroHom R M := by
+    linearCombination M (G.rel j) G.gen = terminal.from G.sheaf ≫ CategoryTheory.Sheaf.moduleZeroHom R M := by
   ext W x
   change combinationValue M (fun i => ringSection R ((G.rel j i).hom.app W x))
     (fun i => moduleSection M ((G.gen i).hom.app W x)) = (0 : M.val.obj W)
@@ -522,17 +522,17 @@ variable (G : PresentationDataSheaf M n m)
 
 /-- The sheaf of `k`-tuples of sections of `O` together with a point of the data sheaf. -/
 noncomputable abbrev coeffSheaf (k : ℕ) : Sheaf K (Type w') :=
-  tupleSheaf (Sheaf.ringSheaf R) k ⨯ G.sheaf
+  tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) k ⨯ G.sheaf
 
 /-- The combination of the generating sections carried by a point of the data sheaf with a
 tuple of sections of `O`. -/
 noncomputable def combinationLeg : coeffSheaf R M G n ⟶ moduleUnderlying M :=
-  linearCombination M (fun i => prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i)
+  linearCombination M (fun i => prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i)
     (fun i => prod.snd ≫ G.gen i)
 
 /-- The zero section of `F`, as a map out of the sheaf of tuples of sections of `O`. -/
 noncomputable def zeroLeg : coeffSheaf R M G n ⟶ moduleUnderlying M :=
-  terminal.from _ ≫ Sheaf.moduleZeroHom R M
+  terminal.from _ ≫ CategoryTheory.Sheaf.moduleZeroHom R M
 
 /-- **The sheaf of relations among the generating sections**, as the equalizer of the two legs. -/
 noncomputable def syzygySheaf : Sheaf K (Type w') :=
@@ -555,8 +555,8 @@ noncomputable def syzygyForkIsLimit :
 /-- Two points of the sheaf of tuples of sections of `O` agree as soon as all their
 coordinates and their points of the data sheaf agree. -/
 lemma coeff_section_ext {k : ℕ} {U : Dᵒᵖ} {x y : (coeffSheaf R M G k).obj.obj U}
-    (h₁ : ∀ i, (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) k i).hom.app U x =
-      (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) k i).hom.app U y)
+    (h₁ : ∀ i, (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) k i).hom.app U x =
+      (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) k i).hom.app U y)
     (h₂ : (prod.snd : coeffSheaf R M G k ⟶ G.sheaf).hom.app U x =
       (prod.snd : coeffSheaf R M G k ⟶ G.sheaf).hom.app U y) : x = y :=
   prod_section_ext (funext h₁) h₂
@@ -565,13 +565,13 @@ lemma coeff_section_ext {k : ℕ} {U : Dᵒᵖ} {x y : (coeffSheaf R M G k).obj.
 `(∑ j, c j * t j i)` of `n` sections of `O`, and the point of the data sheaf is kept. -/
 noncomputable def relationMapAmb : coeffSheaf R M G m ⟶ coeffSheaf R M G n :=
   prod.lift (tupleLift (fun i => ringCombination R
-    (fun j => prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) m j)
+    (fun j => prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) m j)
     (fun j => prod.snd ≫ G.rel j i))) prod.snd
 
 /-- The `i`-th coordinate of the matrix action is `∑ j, c j * t j i`. -/
 lemma relationMapAmb_comp_coeff (i : Fin n) :
-    relationMapAmb R M G ≫ prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i =
-      ringCombination R (fun j => prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) m j)
+    relationMapAmb R M G ≫ prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i =
+      ringCombination R (fun j => prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) m j)
         (fun j => prod.snd ≫ G.rel j i) := by
   rw [relationMapAmb, ← Category.assoc, prod.lift_fst, tupleLift_projection]
 
@@ -590,7 +590,7 @@ lemma relationMapAmb_comp_gen (i : Fin n) :
 /-- The zero leg after the matrix action is the zero section. -/
 lemma relationMapAmb_comp_zeroLeg :
     relationMapAmb R M G ≫ zeroLeg R M G =
-      terminal.from (coeffSheaf R M G m) ≫ Sheaf.moduleZeroHom R M := by
+      terminal.from (coeffSheaf R M G m) ≫ CategoryTheory.Sheaf.moduleZeroHom R M := by
   rw [zeroLeg, ← Category.assoc, terminal.comp_from]
 
 /-- The matrix action lands in the sheaf of relations: this is condition (A). -/
@@ -618,7 +618,7 @@ lemma relationMap_syzygyι : relationMap R M G ≫ syzygyι R M G = relationMapA
 noncomputable def syzygyCoeff {U : Dᵒᵖ} (y : (syzygySheaf R M G).obj.obj U) (i : Fin n) :
     R.obj.obj U :=
   ringSection R
-    ((syzygyι R M G ≫ prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i).hom.app U y)
+    ((syzygyι R M G ≫ prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i).hom.app U y)
 
 /-- The point of the data sheaf carried by a point of the sheaf of relations. -/
 noncomputable def syzygyData {U : Dᵒᵖ} (y : (syzygySheaf R M G).obj.obj U) :
@@ -630,7 +630,7 @@ lemma syzygyCoeff_map {U V : Dᵒᵖ} (g : U ⟶ V) (y : (syzygySheaf R M G).obj
     syzygyCoeff R M G ((syzygySheaf R M G).obj.map g y) i =
       R.obj.map g (syzygyCoeff R M G y i) :=
   NatTrans.naturality_apply
-    (syzygyι R M G ≫ prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i).hom g y
+    (syzygyι R M G ≫ prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i).hom g y
 
 /-- The point of the data sheaf carried by a point of the sheaf of relations is compatible with
 restriction. -/
@@ -650,23 +650,23 @@ lemma combinationValue_syzygyCoeff {U : Dᵒᵖ} (y : (syzygySheaf R M G).obj.ob
 of the data sheaf. -/
 noncomputable def coeffSectionMk {k : ℕ} {U : Dᵒᵖ} (c : Fin k → R.obj.obj U)
     (q : G.sheaf.obj.obj U) : (coeffSheaf R M G k).obj.obj U :=
-  (prodSectionEquiv (tupleSheaf (Sheaf.ringSheaf R) k) G.sheaf U).symm (tupleMk c, q)
+  (prodSectionEquiv (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) k) G.sheaf U).symm (tupleMk c, q)
 
 /-- The `j`-th coordinate of `coeffSectionMk R M G c q` is `c j`. -/
 @[simp]
 lemma coeffSectionMk_coeff {k : ℕ} {U : Dᵒᵖ} (c : Fin k → R.obj.obj U)
     (q : G.sheaf.obj.obj U) (j : Fin k) :
-    ringSection R ((prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) k j).hom.app U
+    ringSection R ((prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) k j).hom.app U
       (coeffSectionMk R M G c q)) = c j :=
-  congrArg (fun s : (tupleSheaf (Sheaf.ringSheaf R) k).obj.obj U => s j)
-    (prodSectionEquiv_symm_fst (tupleSheaf (Sheaf.ringSheaf R) k) G.sheaf U (tupleMk c) q)
+  congrArg (fun s : (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) k).obj.obj U => s j)
+    (prodSectionEquiv_symm_fst (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) k) G.sheaf U (tupleMk c) q)
 
 /-- The point of the data sheaf of `coeffSectionMk R M G c q` is `q`. -/
 @[simp]
 lemma coeffSectionMk_data {k : ℕ} {U : Dᵒᵖ} (c : Fin k → R.obj.obj U)
     (q : G.sheaf.obj.obj U) :
     (prod.snd : coeffSheaf R M G k ⟶ G.sheaf).hom.app U (coeffSectionMk R M G c q) = q :=
-  prodSectionEquiv_symm_snd (tupleSheaf (Sheaf.ringSheaf R) k) G.sheaf U (tupleMk c) q
+  prodSectionEquiv_symm_snd (tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) k) G.sheaf U (tupleMk c) q
 
 /-- **Condition (C) gives local surjectivity of the matrix action onto the sheaf of
 relations.** -/
@@ -678,9 +678,9 @@ theorem relationMap_locallySurjective : Sheaf.IsLocallySurjective (relationMap R
   apply K.superset_covering _ hC
   rintro V g ⟨c, hc⟩
   refine ⟨coeffSectionMk R M G c (G.sheaf.obj.map g.op (syzygyData R M G y)), ?_⟩
-  refine eq_of_forkIsLimit (isLimitForkMapOfIsLimit (Sheaf.sectionsFunctor K (op V))
+  refine eq_of_forkIsLimit (isLimitForkMapOfIsLimit (CategoryTheory.Sheaf.sectionsFunctor K (op V))
     (syzygyι_condition R M G) (syzygyForkIsLimit R M G)) ?_
-  rw [Sheaf.sectionsFunctor_map_apply, Sheaf.sectionsFunctor_map_apply]
+  rw [CategoryTheory.Sheaf.sectionsFunctor_map_apply, CategoryTheory.Sheaf.sectionsFunctor_map_apply]
   have hlhs : (syzygyι R M G).hom.app (op V) ((relationMap R M G).hom.app (op V)
         (coeffSectionMk R M G c (G.sheaf.obj.map g.op (syzygyData R M G y)))) =
       (relationMapAmb R M G).hom.app (op V)
@@ -688,15 +688,15 @@ theorem relationMap_locallySurjective : Sheaf.IsLocallySurjective (relationMap R
     hom_app_congr (relationMap_syzygyι R M G) _ _
   rw [hlhs]
   refine coeff_section_ext R M G (fun i => ?_) ?_
-  · have hL : (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i).hom.app (op V)
+  · have hL : (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i).hom.app (op V)
         ((relationMapAmb R M G).hom.app (op V)
           (coeffSectionMk R M G c (G.sheaf.obj.map g.op (syzygyData R M G y)))) =
-        ∑ j, ringSection R ((prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) m j).hom.app (op V)
+        ∑ j, ringSection R ((prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) m j).hom.app (op V)
             (coeffSectionMk R M G c (G.sheaf.obj.map g.op (syzygyData R M G y)))) *
           ringSection R ((prod.snd ≫ G.rel j i).hom.app (op V)
             (coeffSectionMk R M G c (G.sheaf.obj.map g.op (syzygyData R M G y)))) :=
       hom_app_congr (relationMapAmb_comp_coeff R M G i) _ _
-    have hR : (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i).hom.app (op V)
+    have hR : (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i).hom.app (op V)
         ((syzygyι R M G).hom.app (op V) ((syzygySheaf R M G).obj.map g.op y)) =
         R.obj.map g.op (syzygyCoeff R M G y i) := syzygyCoeff_map R M G g.op y i
     have hrel : ∀ j, ringSection R ((prod.snd ≫ G.rel j i).hom.app (op V)
@@ -736,24 +736,24 @@ theorem locallySpansKernel_pullback {V : C}
   obtain ⟨y, hcoeff, hy2⟩ :
       ∃ y : (f.inverseImage.obj (coeffSheaf R M G n)).obj.obj (op V₁),
       (∀ i, ringSection P.ring ((f.inverseImage.map
-        (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i) ≫
+        (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i) ≫
           P.ringIso.inv).hom.app (op V₁) y) = a i) ∧
       Fv.map (prod.snd : coeffSheaf R M G n ⟶ G.sheaf) y =
         (f.inverseImage.obj G.sheaf).obj.map g.op p := by
-    refine ⟨Functor.prodObjMk (P := Fv) (A := tupleSheaf (Sheaf.ringSheaf R) n) (B := G.sheaf)
+    refine ⟨CategoryTheory.Functor.prodObjMk (P := Fv) (A := tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) (B := G.sheaf)
       (tupleObjMk Fv (fun i => (P.ringIso.hom).hom.app (op V₁) (a i)))
       ((f.inverseImage.obj G.sheaf).obj.map g.op p), fun i => ?_,
-      Functor.map_snd_prodObjMk _ _⟩
-    have h1 : Fv.map (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) n i)
-        (Functor.prodObjMk (P := Fv) (A := tupleSheaf (Sheaf.ringSheaf R) n) (B := G.sheaf)
+      CategoryTheory.Functor.map_snd_prodObjMk _ _⟩
+    have h1 : Fv.map (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i)
+        (CategoryTheory.Functor.prodObjMk (P := Fv) (A := tupleSheaf (CategoryTheory.Sheaf.ringSheaf R) n) (B := G.sheaf)
           (tupleObjMk Fv (fun i => (P.ringIso.hom).hom.app (op V₁) (a i)))
           ((f.inverseImage.obj G.sheaf).obj.map g.op p)) =
         (P.ringIso.hom).hom.app (op V₁) (a i) := by
       refine Eq.trans (Fv.map_comp_apply _ _ _) (Eq.trans (congrArg
-        (Fv.map (tupleProjection (Sheaf.ringSheaf R) n i))
-        (Functor.map_fst_prodObjMk (P := Fv) _ _))
+        (Fv.map (tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i))
+        (CategoryTheory.Functor.map_fst_prodObjMk (P := Fv) _ _))
         (map_tupleProjection_tupleObjMk Fv _ i))
-    refine Eq.trans (congrArg (fun q : Fv.obj (Sheaf.ringSheaf R) =>
+    refine Eq.trans (congrArg (fun q : Fv.obj (CategoryTheory.Sheaf.ringSheaf R) =>
       ringSection P.ring (P.ringIso.inv.hom.app (op V₁) q)) h1) ?_
     exact hom_app_congr P.ringIso.hom_inv_id _ (a i)
   replace hy2 : (f.inverseImage.map (prod.snd : coeffSheaf R M G n ⟶ G.sheaf)).hom.app (op V₁) y =
@@ -804,7 +804,7 @@ theorem locallySpansKernel_pullback {V : C}
     rw [comp, hz] at h1
     simpa only [Category.comp_id, hy2] using h1
   refine ⟨fun j => ringSection P.ring ((f.inverseImage.map
-    (prod.fst ≫ tupleProjection (Sheaf.ringSheaf R) m j) ≫
+    (prod.fst ≫ tupleProjection (CategoryTheory.Sheaf.ringSheaf R) m j) ≫
       P.ringIso.inv).hom.app (op V₂) z₂), fun i => ?_⟩
   have hrel : ∀ j, ringSection P.ring ((f.inverseImage.map (prod.snd ≫ G.rel j i) ≫
         P.ringIso.inv).hom.app (op V₂) z₂) =
@@ -815,11 +815,11 @@ theorem locallySpansKernel_pullback {V : C}
     exact congrArg (P.ring.obj.map g₂.op) (NatTrans.naturality_apply
       (f.inverseImage.map (G.rel j i) ≫ P.ringIso.inv).hom g.op p)
   have hmain := key (syzygyι R M G ≫ prod.fst ≫
-    tupleProjection (Sheaf.ringSheaf R) n i) P.ringIso.inv
+    tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i) P.ringIso.inv
   rw [← Category.assoc, relationMap_syzygyι, relationMapAmb_comp_coeff,
     map_ringCombination f R P, ringCombination_hom_app, ringCombinationValue] at hmain
   have hright : (f.inverseImage.map (syzygyι R M G ≫ prod.fst ≫
-      tupleProjection (Sheaf.ringSheaf R) n i) ≫ P.ringIso.inv).hom.app (op V₁) z = a i := by
+      tupleProjection (CategoryTheory.Sheaf.ringSheaf R) n i) ≫ P.ringIso.inv).hom.app (op V₁) z = a i := by
     rw [comp, hz]
     exact hcoeff i
   rw [hright] at hmain
@@ -842,7 +842,7 @@ theorem isPresentationData_pullback {V : C}
 
 /-- The relation tuples of a presentation, as morphisms out of the sheaf of presentations. -/
 noncomputable def presDataRelations (M : SheafOfModules.{w'} R) (n m : ℕ) (j : Fin m)
-    (i : Fin n) : presDataSheaf M n m ⟶ Sheaf.ringSheaf R where
+    (i : Fin n) : presDataSheaf M n m ⟶ CategoryTheory.Sheaf.ringSheaf R where
   hom :=
     { app := fun U => ↾fun p => dataRelations M p.val j i
       naturality := by

@@ -117,7 +117,7 @@ theorem kunnethMap_eq_projectionMap_comp
     kunnethMap TS TW adjf adjg adjc pPull qPull μc ep eq E K =
       projectionMap TS TX adjg μg (fPush.obj E) K ≫
         gPush.map (TX.map ((baseChangeMap adjf adjq gPull pPull (eq ≪≫ ep.symm)).app E ×ₘ 𝟙 K) ≫
-          adjunctionTensorMap adjq TX TW μq (pPull.obj E) K) ≫
+          CategoryTheory.adjunctionTensorMap adjq TX TW μq (pPull.obj E) K) ≫
         (conjugateIsoEquiv (adjg.comp adjq) adjc eq.symm).hom.app _ := by
   apply (adjc.homEquiv _ _).symm.injective
   rw [← Category.assoc, homEquiv_symm_comp_conjugateIsoEquiv_hom_app adjg adjq adjc eq]
@@ -130,7 +130,7 @@ theorem kunnethMap_eq_projectionMap_comp
     rw [Adjunction.homEquiv_counit] at h
     exact h
   have hn := adjg.counit.naturality (TX.map ((baseChangeMap adjf adjq gPull pPull
-    (eq ≪≫ ep.symm)).app E ×ₘ 𝟙 K) ≫ adjunctionTensorMap adjq TX TW μq (pPull.obj E) K)
+    (eq ≪≫ ep.symm)).app E ×ₘ 𝟙 K) ≫ CategoryTheory.adjunctionTensorMap adjq TX TW μq (pPull.obj E) K)
   simp only [Functor.comp_map, Functor.id_map, Functor.comp_obj, Functor.id_obj] at hn
   rw [Functor.map_comp gPull, Category.assoc, hn, reassoc_of% hπ,
     ← TX.map_comp_assoc, prod_comp,
@@ -148,7 +148,7 @@ theorem kunnethMap_eq_projectionMap_comp
     adjg.counit.app K)
   simp only [Functor.comp_map, Functor.prod_map, Functor.comp_obj, Functor.prod_obj] at hnat
   have hbc := baseChangeMap_counit adjf adjq gPull pPull (eq ≪≫ ep.symm) E
-  simp only [Functor.map_comp, Category.assoc, map_adjunctionTensorMap_comp_counit]
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.map_adjunctionTensorMap_comp_counit]
   rw [reassoc_of% hnat, ← Category.assoc (eq.inv.app _), ← Category.assoc (eq.inv.app _ ≫ _),
     Category.assoc (eq.inv.app _), hμ']
   simp only [kunnethMap, adjunctionCupProductOfMaps, Equiv.symm_apply_apply,
@@ -169,7 +169,7 @@ theorem isIso_kunnethMap_of_isIso_projectionMap
         TW.map (eq.hom.app M ×ₘ eq.hom.app N))
     (E : DY) (K : DX) (h₁ : IsIso (projectionMap TS TX adjg μg (fPush.obj E) K))
     (h₂ : IsIso ((baseChangeMap adjf adjq gPull pPull (eq ≪≫ ep.symm)).app E))
-    (h₃ : IsIso (adjunctionTensorMap adjq TX TW μq (pPull.obj E) K)) :
+    (h₃ : IsIso (CategoryTheory.adjunctionTensorMap adjq TX TW μq (pPull.obj E) K)) :
     IsIso (kunnethMap TS TW adjf adjg adjc pPull qPull μc ep eq E K) := by
   rw [kunnethMap_eq_projectionMap_comp TS TX TW adjf adjg adjq adjc pPull μg μq μc ep eq hμ]
   have := isIso_map_prod TX ((baseChangeMap adjf adjq gPull pPull (eq ≪≫ ep.symm)).app E) (𝟙 K)
@@ -361,8 +361,8 @@ theorem isIso_map_tensor_baseChangeMap_of_kunneth
     (hbc : IsIso (bc.app E)) (bcj : q₁Push ⋙ jPull ⟶ hPull ⋙ q₂Push)
     (hbcjeq : bcj = baseChangeMap adjq₁ adjq₂ jPull hPull β.symm)
     (hbcj : IsIso (bcj.app (p₁Pull.obj E)))
-    (hq₁ : IsIso (adjunctionTensorMap adjq₁ TX TW₁ μq₁ (p₁Pull.obj E) (jPush.obj K)))
-    (hq₂ : IsIso (adjunctionTensorMap adjq₂ TU TW₂ μq₂ (p₂Pull.obj E) K))
+    (hq₁ : IsIso (CategoryTheory.adjunctionTensorMap adjq₁ TX TW₁ μq₁ (p₁Pull.obj E) (jPush.obj K)))
+    (hq₂ : IsIso (CategoryTheory.adjunctionTensorMap adjq₂ TU TW₂ μq₂ (p₂Pull.obj E) K))
     (hh : IsIso (projectionMap TW₁ TW₂ adjh μh (p₁Pull.obj E) (q₂Pull.obj K))) :
     IsIso (c₁Push.map (TW₁.map (𝟙 (p₁Pull.obj E) ×ₘ
       (baseChangeMap adjj adjh q₁Pull q₂Pull β).app K))) := by

@@ -89,9 +89,10 @@ normalization times out at `whnf`.
 * [Stacks Project, Tag 0CYQ](https://stacks.math.columbia.edu/tag/0CYQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 
 universe u
@@ -99,6 +100,7 @@ universe u
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization
 open Stacks.Descent (pushUnit pullbackCompHom)
@@ -107,81 +109,81 @@ open Stacks.Descent (pushUnit pullbackCompHom)
 
 section Generic
 
-variable {Z Z' Z'' : Scheme.{u}}
+variable {Z Z' Z'' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The normalization of the quotient transition of a direct image.** -/
 public theorem unit_comp_map_eq_pushUnit_comp_map (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k) (G : Z'.Modules) (G' : Z''.Modules)
-    (φ : (Scheme.Modules.pullback c).obj G ⟶ G')
-    {Θ : (Scheme.Modules.pullback c).obj
-        ((Scheme.Modules.pullback h).obj ((Scheme.Modules.pushforward h).obj G)) ⟶
-      (Scheme.Modules.pullback k).obj ((Scheme.Modules.pushforward h).obj G)}
-    (hΘ : Θ = pullbackCompHom c h k hk ((Scheme.Modules.pushforward h).obj G))
-    {ψ : (Scheme.Modules.pullback k).obj ((Scheme.Modules.pushforward h).obj G) ⟶ G'}
-    (hψ : Θ ≫ ψ = (Scheme.Modules.pullback c).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction h).counit.app G) ≫ φ) :
-    (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app
-          ((Scheme.Modules.pushforward h).obj G) ≫
-        (Scheme.Modules.pushforward k).map ψ =
-      (pushUnit h c k hk).app G ≫ (Scheme.Modules.pushforward k).map φ := by
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback c).obj G ⟶ G')
+    {Θ : (AlgebraicGeometry.Scheme.Modules.pullback c).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).obj ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G)) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G)}
+    (hΘ : Θ = pullbackCompHom c h k hk ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G))
+    {ψ : (AlgebraicGeometry.Scheme.Modules.pullback k).obj ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G) ⟶ G'}
+    (hψ : Θ ≫ ψ = (AlgebraicGeometry.Scheme.Modules.pullback c).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).counit.app G) ≫ φ) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward k).map ψ =
+      (pushUnit h c k hk).app G ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map φ := by
   have hcoc := unit_comp_pushUnit_comp_map_pullbackCompHom h c hk
-    ((Scheme.Modules.pushforward h).obj G)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G)
   have hnat := (pushUnit h c k hk).naturality
-    ((Scheme.Modules.pullbackPushforwardAdjunction h).counit.app G)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).counit.app G)
   simp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj] at hnat
-  have htri := (Scheme.Modules.pullbackPushforwardAdjunction h).right_triangle_components
+  have htri := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).right_triangle_components
     (Y := G)
   rw [← hcoc, ← hΘ]
   simp only [Category.assoc, ← Functor.map_comp]
   rw [hψ, Functor.map_comp, ← Category.assoc ((pushUnit h c k hk).app
-    ((Scheme.Modules.pullback h).obj ((Scheme.Modules.pushforward h).obj G))), ← hnat]
+    ((AlgebraicGeometry.Scheme.Modules.pullback h).obj ((AlgebraicGeometry.Scheme.Modules.pushforward h).obj G))), ← hnat]
   simp only [← Category.assoc]
   rw [htri]
-  exact congrArg (fun z => z ≫ (Scheme.Modules.pushforward k).map φ)
+  exact congrArg (fun z => z ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map φ)
     (Category.id_comp ((pushUnit h c k hk).app G))
 
 /-- **The transition square of a family of morphisms, reflected to the thickening.** -/
 public theorem pullback_map_comp_eq_of_unit_comp (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k)
-    (hfaith : (Scheme.Modules.pushforward k).Faithful)
+    (hfaith : (AlgebraicGeometry.Scheme.Modules.pushforward k).Faithful)
     (M : Z.Modules) (G : Z'.Modules) (G' : Z''.Modules)
-    (φ : (Scheme.Modules.pullback c).obj G ⟶ G')
-    (θ' : (Scheme.Modules.pullback h).obj M ⟶ G)
-    (θ : (Scheme.Modules.pullback k).obj M ⟶ G')
-    {Θ : (Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback h).obj M) ⟶
-      (Scheme.Modules.pullback k).obj M}
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback c).obj G ⟶ G')
+    (θ' : (AlgebraicGeometry.Scheme.Modules.pullback h).obj M ⟶ G)
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback k).obj M ⟶ G')
+    {Θ : (AlgebraicGeometry.Scheme.Modules.pullback c).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj M}
     (hΘ : Θ = pullbackCompHom c h k hk M)
-    {T : (Scheme.Modules.pushforward h).obj G ⟶ (Scheme.Modules.pushforward k).obj G'}
-    (hT : (pushUnit h c k hk).app G ≫ (Scheme.Modules.pushforward k).map φ = T)
-    (hepi : Epi ((Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M))
-    (hsq : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-        (Scheme.Modules.pushforward h).map θ' ≫ T =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M ≫
-        (Scheme.Modules.pushforward k).map θ) :
-    (Scheme.Modules.pullback c).map θ' ≫ φ = Θ ≫ θ := by
+    {T : (AlgebraicGeometry.Scheme.Modules.pushforward h).obj G ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward k).obj G'}
+    (hT : (pushUnit h c k hk).app G ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map φ = T)
+    (hepi : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M))
+    (hsq : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward h).map θ' ≫ T =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward k).map θ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback c).map θ' ≫ φ = Θ ≫ θ := by
   have := hfaith
   have hiso : IsIso Θ := by rw [hΘ]; infer_instance
-  have hcoc : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-      (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj M) ≫
-        (Scheme.Modules.pushforward k).map Θ =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M := by
+  have hcoc : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
+      (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward k).map Θ =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M := by
     rw [hΘ]; exact unit_comp_pushUnit_comp_map_pullbackCompHom h c hk M
   have hnat := (pushUnit h c k hk).naturality θ'
   simp only [Functor.comp_map] at hnat
-  have hu : Epi ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-      (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj M)) := by
-    have hfac : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-        (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj M) =
-        (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M ≫
-          CategoryTheory.inv ((Scheme.Modules.pushforward k).map Θ) := by
+  have hu : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
+      (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M)) := by
+    have hfac : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
+        (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M ≫
+          CategoryTheory.inv ((AlgebraicGeometry.Scheme.Modules.pushforward k).map Θ) := by
       rw [← hcoc]
       simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
     rw [hfac]
     exact @epi_comp _ _ _ _ _ _ hepi _ inferInstance
-  refine (Scheme.Modules.pushforward k).map_injective ?_
+  refine (AlgebraicGeometry.Scheme.Modules.pushforward k).map_injective ?_
   refine (@cancel_epi _ _ _ _ _ _ hu _ _).mp ?_
   rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
-    ← Category.assoc ((pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj M)), ← hnat,
+    ← Category.assoc ((pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M)), ← hnat,
     Category.assoc, hT, hsq, ← hcoc]
   simp only [Category.assoc]
 
@@ -193,38 +195,38 @@ end Generic
 closed immersion is fully faithful (Stacks 08KS, as
 `Stacks.ClosedImmersion.fullyFaithfulPushforward`), and the counit of an adjunction whose right
 adjoint is fully faithful is an isomorphism. -/
-public def closedImmersionCounitIso {Z W : Scheme.{u}} (i : Z ⟶ W)
-    [IsClosedImmersion i] (G : Z.Modules) :
-    (Scheme.Modules.pullback i).obj ((Scheme.Modules.pushforward i).obj G) ≅ G :=
+public def closedImmersionCounitIso {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback i).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ≅ G :=
   haveI := (Stacks.ClosedImmersion.fullyFaithfulPushforward i).full
   haveI := (Stacks.ClosedImmersion.fullyFaithfulPushforward i).faithful
-  asIso ((Scheme.Modules.pullbackPushforwardAdjunction i).counit.app G)
+  asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).counit.app G)
 
 /-- `AlgebraicGeometry.closedImmersionCounitIso` is the counit. -/
-public theorem closedImmersionCounitIso_hom {Z W : Scheme.{u}} (i : Z ⟶ W)
-    [IsClosedImmersion i] (G : Z.Modules) :
+public theorem closedImmersionCounitIso_hom {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) :
     (closedImmersionCounitIso i G).hom =
-      (Scheme.Modules.pullbackPushforwardAdjunction i).counit.app G :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).counit.app G :=
   rfl
 
 /-! ### The direct image of a system on the thickenings -/
 
 section Adic
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-  [IsLocallyNoetherian X] [LocallyOfFiniteType f]
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- The direct image on `X` of the `n`-th term of a system on the adic thickenings. -/
 public def adicPushforwardObj (S : AdicCoherentModuleSystem A I f) (n : ℕ) : X.Modules :=
-  (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj (S.obj n)
+  (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj (S.obj n)
 
 /-- The direct image of a coherent module on a thickening is coherent. -/
 public theorem isCoherent_adicPushforwardObj (S : AdicCoherentModuleSystem A I f) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (adicPushforwardObj A I f S n) :=
+    Root.SheafOfModules.IsCoherent.{u} (adicPushforwardObj A I f S n) :=
   have := S.isCoherent n
   isCoherent_pushforward_of_isClosedImmersion (pullback.fst f (adicThickeningι A I n)) (S.obj n)
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The direct image of the `n`-th term is annihilated by `𝓘 ⁿ⁺¹`. -/
 public theorem idealPowerMultiple_adicPushforwardObj (S : AdicCoherentModuleSystem A I f)
     (n : ℕ) :
@@ -236,18 +238,18 @@ public theorem idealPowerMultiple_adicPushforwardObj (S : AdicCoherentModuleSyst
 
 /-- The restriction to `Xₙ` of the direct image of `ℱₙ₊₁` is `ℱₙ`. -/
 public def adicPushforwardPullbackIso (S : AdicCoherentModuleSystem A I f) (n : ℕ) :
-    (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj
         (adicPushforwardObj A I f S (n + 1)) ≅ S.obj n :=
   (asIso (pullbackCompHom (adicBaseChangeSucc A I f n)
       (pullback.fst f (adicThickeningι A I (n + 1)))
       (pullback.fst f (adicThickeningι A I n)) (adicBaseChangeSucc_fst A I f n)
       (adicPushforwardObj A I f S (n + 1)))).symm ≪≫
-    ((Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).mapIso
         (closedImmersionCounitIso (pullback.fst f (adicThickeningι A I (n + 1)))
           (S.obj (n + 1))) ≪≫
       S.transitionIso n)
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- `AlgebraicGeometry.adicPushforwardPullbackIso` written out. -/
 public theorem adicPushforwardPullbackIso_hom (S : AdicCoherentModuleSystem A I f) (n : ℕ) :
     (adicPushforwardPullbackIso A I f S n).hom =
@@ -255,8 +257,8 @@ public theorem adicPushforwardPullbackIso_hom (S : AdicCoherentModuleSystem A I 
           (pullback.fst f (adicThickeningι A I (n + 1)))
           (pullback.fst f (adicThickeningι A I n)) (adicBaseChangeSucc_fst A I f n)
           (adicPushforwardObj A I f S (n + 1))) ≫
-        ((Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
-            ((Scheme.Modules.pullbackPushforwardAdjunction
+        ((AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
               (pullback.fst f (adicThickeningι A I (n + 1)))).counit.app (S.obj (n + 1))) ≫
           (S.transitionIso n).hom) :=
   rfl
@@ -267,17 +269,17 @@ public def adicPushforwardTransition (S : AdicCoherentModuleSystem A I f) (n : �
   (pushUnit (pullback.fst f (adicThickeningι A I (n + 1))) (adicBaseChangeSucc A I f n)
         (pullback.fst f (adicThickeningι A I n)) (adicBaseChangeSucc_fst A I f n)).app
       (S.obj (n + 1)) ≫
-    (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
+    (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
       (S.transitionIso n).hom
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **The normalization of the transition of the direct image system.** -/
 public theorem unit_comp_map_adicPushforwardPullbackIso (S : AdicCoherentModuleSystem A I f)
     (n : ℕ) :
-    (Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             (pullback.fst f (adicThickeningι A I n))).unit.app
           (adicPushforwardObj A I f S (n + 1)) ≫
-        (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
           (adicPushforwardPullbackIso A I f S n).hom =
       adicPushforwardTransition A I f S n := by
   refine unit_comp_map_eq_pushUnit_comp_map (pullback.fst f (adicThickeningι A I (n + 1)))
@@ -314,7 +316,7 @@ public theorem isCoherentAdicSystem_adicPushforwardSystemFunctor
   refine ⟨idealQuotientPushforwardIso (baseIdealSheaf A I f) (n + 1)
       (adicPushforwardObj A I f S (n + 1)) (pullback.fst f (adicThickeningι A I n))
       (AdicFiniteAlgebra.ker_adicBaseChange_fst A I f n) ≪≫
-    (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).mapIso
       (adicPushforwardPullbackIso A I f S n), ?_⟩
   refine Eq.trans (congrArg (fun z => cokernel.π (C := X.Modules)
       ((idealPowerMultiple (baseIdealSheaf A I f) (n + 1)
@@ -322,7 +324,7 @@ public theorem isCoherentAdicSystem_adicPushforwardSystemFunctor
     (Iso.trans_hom _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z => z ≫
-      (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
         (adicPushforwardPullbackIso A I f S n).hom)
     (idealQuotientPushforwardMap_π (baseIdealSheaf A I f) (n + 1)
       (adicPushforwardObj A I f S (n + 1)) (pullback.fst f (adicThickeningι A I n))
@@ -330,23 +332,23 @@ public theorem isCoherentAdicSystem_adicPushforwardSystemFunctor
   exact (unit_comp_map_adicPushforwardPullbackIso A I f S n).trans
     (Functor.ofOpSequence_map_homOfLE_succ _ n).symm
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **The support of the first direct image is proper over `Spec A`.** -/
 public theorem hasProperSupport_adicPushforwardObj_zero (S : AdicCoherentModuleSystem A I f) :
     HasProperSupport f (adicPushforwardObj A I f S 0) := by
   obtain ⟨W, hWeq, hWproper⟩ := S.properSupport
-  have : IsClosedImmersion (adicThickeningι A I 0) :=
-    IsClosedImmersion.spec_of_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (adicThickeningι A I 0) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (0 + 1)))) Ideal.Quotient.mk_surjective
-  have : IsProper (adicThickeningι A I 0) := inferInstance
-  refine ⟨(pullback.fst f (adicThickeningι A I 0)).closedImage W, ?_, ?_⟩
+  have : AlgebraicGeometry.IsProper (adicThickeningι A I 0) := inferInstance
+  refine ⟨(AlgebraicGeometry.Scheme.Hom.closedImage (pullback.fst f (adicThickeningι A I 0)) W), ?_, ?_⟩
   · refine Eq.trans ?_ (supp_pushforward_of_isClosedImmersion
       (pullback.fst f (adicThickeningι A I 0)) (S.obj 0)).symm
     exact congrArg (fun s => (pullback.fst f (adicThickeningι A I 0)).base '' s) hWeq
   · refine isProperOver_closedImage (pullback.fst f (adicThickeningι A I 0)) f W ?_
-    have h1 : IsProper ((Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫
+    have h1 : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫
       pullback.snd f (adicThickeningι A I 0)) := hWproper
-    change IsProper ((Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫
+    change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫
       pullback.fst f (adicThickeningι A I 0) ≫ f)
     rw [pullback.condition, ← Category.assoc]
     infer_instance
@@ -364,3 +366,4 @@ end Adic
 end AlgebraicGeometry
 
 end
+end Stacks

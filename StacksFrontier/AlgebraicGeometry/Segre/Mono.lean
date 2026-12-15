@@ -75,7 +75,7 @@ theorem mono_chartMorphism {n : ℕ} (s : Fin (n + 1) → L.sections) (i : Fin (
     [IsAffine (nonvanishingChart L (s i)).toScheme]
     (hsurj : Function.Surjective (chartHom L s i)) :
     Mono (chartMorphism L s i) :=
-  Proj.mono_fromOfGlobalSections _ (chartHom L s i) (map_irrelevant_chartHom_eq_top L s i)
+  AlgebraicGeometry.Proj.mono_fromOfGlobalSections _ (chartHom L s i) (map_irrelevant_chartHom_eq_top L s i)
     hsurj (ProjectiveChart.X_mem_degree_one _ i) (chartHom_X_self L s i)
 
 /-- **The morphism to projective space defined by a family of generating sections of an invertible

@@ -34,9 +34,10 @@ functor of the site, which restricts scalars.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -70,8 +71,8 @@ abbrev coefficientMapOfIdentityTopos
 /-- The sections over `Z` of the direct image of a sheaf of sets along the identity morphism of
 topoi are the sections over `Z`: the identity transformation. -/
 def sectionsComparisonOfIdentityTopos (Z : Cᵒᵖ) :
-    ((MorphismOfTopoi.id (Sheaf J (Type w))).pushforward ⋙ Sheaf.sectionsFunctor J Z) ⟶
-      Sheaf.sectionsFunctor J Z where
+    ((MorphismOfTopoi.id (Sheaf J (Type w))).pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor J Z where
   app _ := 𝟙 _
   naturality _ _ _ := rfl
 
@@ -86,9 +87,9 @@ def pushforwardModulesObjOfIdentityToposIso
         (coefficientMapOfIdentityTopos φ)).pushforwardTopos.obj F :=
   isoOfSheafIso (Iso.refl _)
     ((moduleAddHom_comp_iff _).mpr
-      (fun Z x y ↦ Sheaf.app_moduleAddObj _ F (sectionsComparisonOfIdentityTopos (J := J) Z) x y))
+      (fun Z x y ↦ CategoryTheory.Sheaf.app_moduleAddObj _ F (sectionsComparisonOfIdentityTopos (J := J) Z) x y))
     ((moduleSMulHom_comp_iff _).mpr
-      (fun Z _ x ↦ Sheaf.app_moduleSMulObj _ F (sectionsComparisonOfIdentityTopos (J := J) Z) _ x))
+      (fun Z _ x ↦ CategoryTheory.Sheaf.app_moduleSMulObj _ F (sectionsComparisonOfIdentityTopos (J := J) Z) _ x))
 
 /-- The direct image of sheaves of modules along a morphism of ringed topoi whose geometric
 morphism is the identity of `Sh(J)` is restriction of scalars along its structure map. -/
@@ -103,3 +104,4 @@ def pushforwardModulesOfIdentityToposIso
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -73,11 +73,13 @@ by itself any numbered statement of the source.
 * [Stacks Project, Tag 05I4](https://stacks.math.columbia.edu/tag/05I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
@@ -133,6 +135,7 @@ def PrimeData.cons (E : DevissageStage R S N r)
 end Module.CompleteDevissage
 
 namespace Module.DevissageStage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
@@ -175,3 +178,4 @@ theorem exists_primeData_of_exists_primeData_cokernel (E : DevissageStage R S N 
 end Module.DevissageStage
 
 end
+end Stacks

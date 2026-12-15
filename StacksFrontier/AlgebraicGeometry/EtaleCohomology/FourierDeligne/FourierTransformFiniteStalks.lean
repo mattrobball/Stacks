@@ -71,13 +71,13 @@ theorem isConstructibleEtaleModule_of_isFiniteTypeLocallyConstant [IsNoetherianR
     {X : Scheme.{u}} {F : EtaleModules.{u, 0} Λ X}
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.smallEtaleTopology F) :
     IsConstructibleEtaleModule Λ F := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have := fun (S T : B.Scheme) (f : T ⟶ S) =>
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B Λ f
-  have := SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B Λ
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B Λ f
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B Λ
   refine (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hX F).2 ?_
-  refine isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj X hX) Λ _ ?_
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj X hX) Λ _ ?_
   exact (isFiniteTypeLocallyConstantModuleSheaf_etaleModuleToBoundedSite_iff Λ B hX F).2 hF
 
 /-- **An étale-locally free sheaf of finite rank is constructible**: it is locally constant of
@@ -102,7 +102,7 @@ variable (Λ : Type) [CommRing Λ] [Finite Λ]
 it is `Hⁱ_c(X, G)`, global sections being exact over `Ω`. -/
 theorem finite_globalSections_homology_derivedLowerShriek_of_isConstructible (Ω : Type u)
     [Field Ω] [IsAlgClosed Ω] {X : Scheme.{u}} (f : X ⟶ Spec (.of Ω)) [LocallyOfFiniteType f]
-    [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (hX : topologicalKrullDim X ≤ 1) (G : EtaleModules.{u, 0} Λ X)
     (hG : IsConstructibleEtaleModule Λ G) (q : ℤ) :
     Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -115,8 +115,8 @@ theorem finite_globalSections_homology_derivedLowerShriek_of_isConstructible (Ω
   have := isEquivalence_globalSections_of_isSepClosed Ω (ModuleCat.{u + 1} Λ)
   let Γ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))
   let K := (derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj G)
-  let B := BigEtaleSite.containing X
-  have hXB : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hXB : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have := TorsionModules.module_finite_compactlySupportedCohomologyGroup B (B.obj X hXB) f hX j
     Λ G ((isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hXB G).1 hG)
     (isTorsionEtaleModule_of_finite Λ X G) q
@@ -131,9 +131,9 @@ whose restriction to the geometric fibre `X_w` at `w : Spec Ω ⟶ Y` (`Ω` alge
 constructible, of dimension at most one: by proper base change for `Rf_!` ([Stacks, Tag 0F7L])
 `w⁻¹ Rⁱf_! Q ≅ Rⁱ(f_w)_!(Q|_{X_w})`, whose global sections are finite by Tag 0GKR. -/
 theorem finite_globalSections_inverseImage_lowerShriekHomology {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (Q : EtaleModules.{u, 0} Λ X) (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Y)
-    (hdim : topologicalKrullDim ↥(pullback f w) ≤ 1)
+    (hdim : topologicalKrullDim ↥(Limits.pullback f w) ≤ 1)
     (hQ : IsConstructibleEtaleModule Λ
       ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f w)).obj Q))
     (q : ℤ) :
@@ -153,8 +153,8 @@ end Fibre
 section Transform
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -162,7 +162,7 @@ local notation "𝔸f" => affineLineStructureMap k
 whose integrand `pr₁⁻¹ A ⊗ μ⁻¹ L_ψ` is constructible: the stalk at `w : Spec Ω ⟶ 𝔸¹_k` is
 `Hⁱ_c` of the restriction of the integrand to the affine line `𝔸¹_Ω`. -/
 theorem finite_globalSections_inverseImage_homology_fourierTransform
-    (j : CompactificationOf (Over.mk 𝔸f)) (A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hA : IsConstructibleEtaleModule Λ
       ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst 𝔸f 𝔸f)).obj A ⊗
       (etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
@@ -191,7 +191,7 @@ theorem finite_globalSections_inverseImage_homology_fourierTransform
             (etaleModuleInverseImage.{u, 0} Λ pr₁) 0).app A) ≪≫
         (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
           (MonoidalCategory.tensorRight 𝓛) 0).app _)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   exact @Finite.of_equiv _ _ (finite_globalSections_inverseImage_lowerShriekHomology Λ pr₂ jP G Ω w
     (by exact_mod_cast topologicalKrullDim_affineLineFibre_le_one k Ω w)
     (isConstructibleEtaleModule_etaleModuleInverseImage Λ _ G hA) i)
@@ -203,7 +203,7 @@ theorem finite_globalSections_inverseImage_homology_fourierTransform
 geometric stalks**: the integrand `pr₁⁻¹ F ⊗ μ⁻¹ L_ψ` is étale-locally free of finite rank, hence
 constructible. -/
 theorem finite_globalSections_inverseImage_homology_fourierTransform_of_isLocallyFreeEtaleModule
-    (j : CompactificationOf (Over.mk 𝔸f)) (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : IsLocallyFreeEtaleModule Λ F) (i : ℤ) (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
     (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))) :
     Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj

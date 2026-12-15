@@ -69,9 +69,10 @@ factorisation is a `k`-point of `D`, which splits `k ⟶ Γ(D, 𝒪_D)`. Multipl
 * [Stacks Project, Tag 0AYY](https://stacks.math.columbia.edu/tag/0AYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 open Stacks.Divisors
@@ -79,6 +80,7 @@ open Stacks.Divisors
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -88,7 +90,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Comparing the two families of tensor powers -/
 
@@ -102,7 +104,7 @@ def tensorPowerIsoNatTensorPow (L : X.Modules) [Stacks.Ample.IsInvertibleModule 
 
 /-- **The cohomology of a tensor power of an invertible module is finite dimensional** on a
 scheme proper over a field: the power is invertible, hence coherent. -/
-theorem finiteDimensional_cohomologyOverField_natTensorPow [IsProper f] (L : X.Modules)
+theorem finiteDimensional_cohomologyOverField_natTensorPow [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (m n : ℕ) :
     FiniteDimensional k (cohomologyOverField k f (natTensorPow L m) n) := by
   have := tensorPower_isInvertible X.toRingedSpace.presheaf
@@ -127,8 +129,8 @@ theorem finrank_cohomologyOverField_unit (h0 : Module.finrank k (structureSheafC
 /-- **Riemann–Roch on a curve of genus one, for the tensor powers of an invertible module**:
 `dim_k H⁰(X, ℒ^{⊗ m}) - dim_k H¹(X, ℒ^{⊗ m}) = m · deg ℒ`. The degree of `ℒ^{⊗ m}` is
 `m · deg ℒ` ([Stacks, Tag 0AYX]) and the correction `dim_k H⁰(X, 𝒪_X) - g` vanishes. -/
-theorem finrank_cohomologyOverField_zero_sub_one_natTensorPow [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+theorem finrank_cohomologyOverField_zero_sub_one_natTensorPow [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
     (hg : genus f = 1) (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (m : ℕ) :
     (Module.finrank k (cohomologyOverField k f (natTensorPow L m) 0) : ℤ) -
@@ -149,8 +151,8 @@ theorem finrank_cohomologyOverField_zero_sub_one_natTensorPow [IsProper f]
 
 /-- **`d · m ≤ dim_k H⁰(X, ℒ^{⊗ m})`** for an invertible module `ℒ` of degree `d` on a curve of
 genus one, by Riemann–Roch, discarding `dim_k H¹(X, ℒ^{⊗ m}) ≥ 0`. -/
-theorem mul_le_finrank_cohomologyOverField_zero_natTensorPow [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+theorem mul_le_finrank_cohomologyOverField_zero_natTensorPow [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
     (hg : genus f = 1) (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] {d : ℕ} (hd : invertibleCurveDegree k f hdim L = d)
     (m : ℕ) : d * m ≤ Module.finrank k (cohomologyOverField k f (natTensorPow L m) 0) := by
@@ -164,13 +166,13 @@ theorem mul_le_finrank_cohomologyOverField_zero_natTensorPow [IsProper f]
 indeed on any proper curve with `dim_k H⁰(X, 𝒪_X) = 1` — an invertible module of positive degree
 has `H¹(X, ℒ^{⊗ m}) = 0` for every large `m`. It is ample by [Stacks, Tag 0B5X], and the
 implication (1) ⟹ (2) of [Stacks, Tag 0B5U] applies to the structure sheaf. -/
-theorem exists_forall_isZero_cohomologyOverField_one_natTensorPow [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+theorem exists_forall_isZero_cohomologyOverField_one_natTensorPow [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hpos : 0 < invertibleCurveDegree k f hdim L) :
     ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → IsZero (cohomologyOverField k f (natTensorPow L m) 1) := by
   have := isCurve f h0
-  have hOcoh : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+  have hOcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   obtain ⟨m₀, hm₀⟩ :=
     Scheme.Modules.hasEventualTwistCohomologyVanishing_of_isAmple L f
@@ -190,8 +192,8 @@ theorem exists_forall_isZero_cohomologyOverField_one_natTensorPow [IsProper f]
 /-- **`dim_k H⁰(X, ℒ^{⊗ m}) = d · m` for every large `m`**, for an invertible module `ℒ` of degree
 `d > 0` on a curve of genus one: Riemann–Roch together with the eventual vanishing of
 `H¹(X, ℒ^{⊗ m})`. -/
-theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_eq [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_eq [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
     (hg : genus f = 1) (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] {d : ℕ} (hd : invertibleCurveDegree k f hdim L = d)
     (hpos : 0 < d) :
@@ -211,8 +213,8 @@ theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_eq [IsProper
 
 /-- **`dim_k H⁰(X, ℒ^{⊗ m}) ≤ d · m` for every large `m`**, the upper half of
 `exists_forall_finrank_cohomologyOverField_zero_natTensorPow_eq`. -/
-theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_le [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_le [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
     (hg : genus f = 1) (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] {d : ℕ} (hd : invertibleCurveDegree k f hdim L = d)
     (hpos : 0 < d) :
@@ -228,16 +230,16 @@ theorem exists_forall_finrank_cohomologyOverField_zero_natTensorPow_le [IsProper
 `Γ(Z, 𝒪_Z) = k`.** The ring of global functions is a field ([Stacks, Tag 04L2] (1)); the point
 gives a ring map `Γ(Z, 𝒪_Z) ⟶ k` left inverse to the structure map, and a ring map out of a field
 is injective, so the structure map is bijective. -/
-theorem finrank_globalSections_eq_one_of_section {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
-    [IsIntegral Z] [UniversallyClosed g] (q : Spec (.of k) ⟶ Z) (hq : q ≫ g = 𝟙 _) :
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+theorem finrank_globalSections_eq_one_of_section {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.UniversallyClosed g] (q : AlgebraicGeometry.Spec (.of k) ⟶ Z) (hq : q ≫ g = 𝟙 _) :
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Z, ⊤) = 1 := by
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
-  let : Field Γ(Z, ⊤) := (isField_of_universallyClosed k g).toField
-  let φ : Γ(Z, ⊤) →+* k := (q.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
-  have hcomp : (Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ q.appTop ≫
-      (Scheme.ΓSpecIso (.of k)).hom = 𝟙 _ := by
-    rw [← Category.assoc g.appTop, ← Scheme.Hom.comp_appTop, hq, Scheme.Hom.id_appTop,
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Field Γ(Z, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k g).toField
+  let φ : Γ(Z, ⊤) →+* k := (q.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom
+  have hcomp : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ q.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom = 𝟙 _ := by
+    rw [← Category.assoc g.appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hq, AlgebraicGeometry.Scheme.Hom.id_appTop,
       Category.id_comp, Iso.inv_hom_id]
   have hφ : ∀ c : k, φ (algebraMap k Γ(Z, ⊤) c) = c := fun c =>
     congrArg (fun h => h.hom c) hcomp
@@ -248,17 +250,17 @@ theorem finrank_globalSections_eq_one_of_section {Z : Scheme.{u}} (g : Z ⟶ Spe
 
 /-- **The reduced point `x = p(Spec k)` has degree one**: `deg 𝒪_X(x) = dim_k Γ(x, 𝒪_x) = 1`,
 the residue field at `x` being `k` because `p` is a section. -/
-theorem divisorInvertibleDegree_vanishingIdeal_point [IsProper f] [SmoothOfRelativeDimension 1 f]
-    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : Spec (.of k) ⟶ X)
+theorem divisorInvertibleDegree_vanishingIdeal_point [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hp : p ≫ f = 𝟙 _) :
     divisorInvertibleDegree k f
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)) =
       1 := by
   have := isCurve f h0
   have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)
   have : IsEffectiveCartierDivisor D := isEffectiveCartierDivisor f h0 p hp
-  have : IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal (isClosed_point f p hp)
+  have : AlgebraicGeometry.IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal (isClosed_point f p hp)
   have hrange : Set.range p = ({point p} : Set X) := by
     ext y
     constructor
@@ -268,15 +270,15 @@ theorem divisorInvertibleDegree_vanishingIdeal_point [IsProper f] [SmoothOfRelat
     · rintro rfl
       exact ⟨_, rfl⟩
   have hker : D.subschemeι.ker ≤ p.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
-    refine le_of_eq (congrArg Scheme.IdealSheafData.vanishingIdeal ?_)
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+    refine le_of_eq (congrArg AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ?_)
     ext1
     rw [Closeds.coe_closure, hrange, (isClosed_point f p hp).closure_eq]
     rfl
-  let q : Spec (.of k) ⟶ D.subscheme := IsClosedImmersion.lift D.subschemeι p hker
+  let q : AlgebraicGeometry.Spec (.of k) ⟶ D.subscheme := AlgebraicGeometry.IsClosedImmersion.lift D.subschemeι p hker
   have hq : q ≫ D.subschemeι ≫ f = 𝟙 _ := by
-    rw [IsClosedImmersion.lift_fac_assoc, hp]
-  have : IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
+    rw [AlgebraicGeometry.IsClosedImmersion.lift_fac_assoc, hp]
+  have : AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
   have key := curveDegree_invertibleSheaf_eq_finrank_globalSections k f hdim D
   rw [finrank_globalSections_eq_one_of_section (D.subschemeι ≫ f) q hq] at key
   rw [← invertibleCurveDegree_eq_divisorInvertibleDegree k f hdim D]
@@ -294,16 +296,16 @@ theorem divisorInvertibleDegree_top :
 
 /-- **The divisor `n · p` has degree `n`**, for every `n`: the degree is multiplicative in the
 multiple ([Stacks, Tag 0AYX]) and the reduced point has degree one. -/
-theorem divisorInvertibleDegree_vanishingIdeal_point_pow [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
-    (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (n : ℕ) :
+theorem divisorInvertibleDegree_vanishingIdeal_point_pow [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+    (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (n : ℕ) :
     divisorInvertibleDegree k f
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^ n) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^ n) =
       n := by
   have := isCurve f h0
   have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
   cases n with
-  | zero => rw [pow_zero, Scheme.IdealSheafData.one_eq_top, divisorInvertibleDegree_top]; rfl
+  | zero => rw [pow_zero, AlgebraicGeometry.Scheme.IdealSheafData.one_eq_top, divisorInvertibleDegree_top]; rfl
   | succ m =>
       rw [divisorInvertibleDegree_pow_succ k f hdim _ (isEffectiveCartierDivisor f h0 p hp) m,
         divisorInvertibleDegree_vanishingIdeal_point f h0 p hp]
@@ -311,14 +313,14 @@ theorem divisorInvertibleDegree_vanishingIdeal_point_pow [IsProper f]
       ring
 
 /-- **The invertible module `𝒪_X(n · p)` has degree `n`.** -/
-theorem invertibleCurveDegree_vanishingIdeal_point_pow [IsProper f]
-    [SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
-    (hdim : topologicalKrullDim X ≤ 1) (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (n : ℕ)
+theorem invertibleCurveDegree_vanishingIdeal_point_pow [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+    (hdim : topologicalKrullDim X ≤ 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (n : ℕ)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (modulesInvertibleSheaf
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^
         n))] :
     invertibleCurveDegree k f hdim (modulesInvertibleSheaf
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^
         n)) = n :=
   (invertibleCurveDegree_eq_divisorInvertibleDegree k f hdim _).trans
     (divisorInvertibleDegree_vanishingIdeal_point_pow f h0 p hp n)
@@ -326,3 +328,4 @@ theorem invertibleCurveDegree_vanishingIdeal_point_pow [IsProper f]
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

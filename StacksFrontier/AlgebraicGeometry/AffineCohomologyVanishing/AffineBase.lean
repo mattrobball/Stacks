@@ -172,7 +172,7 @@ positive-degree cohomology groups vanish, and a module with vanishing underlying
 vanishes. -/
 public theorem rightAcyclic_moduleGlobalSections (S : AlgebraicGeometry.Scheme.{u})
     [AlgebraicGeometry.IsAffine S] (F : S.Modules) [F.IsQuasicoherent] :
-    (moduleGlobalSections S).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections S) F) := by
   refine (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat
     (moduleGlobalSections S) F).2 fun n hn => module_isZero_of_forget₂_isZero _ (IsZero.of_iso
       (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen S F ⊤
@@ -217,13 +217,13 @@ public theorem preservesLeftHomology_pushforward_injectiveResolution
   let T := moduleGlobalSections S
   let I := injectiveResolution F
   let K := (P.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex
-  have hX : ∀ i, T.rightAcyclic (K.X i) := fun i =>
+  have hX : ∀ i, (CategoryTheory.Functor.rightAcyclic T (K.X i)) := fun i =>
     @Stacks.Cohomology.PushforwardAcyclic.pushforward_injective_rightAcyclic _ _
       (asRingedSpaceHom f) (I.cocomplex.X i) (I.injective i) ⊤
-  have hH : ∀ i, T.rightAcyclic (K.homology i) := fun i =>
-    T.rightAcyclic.prop_of_iso (I.isoRightDerivedObj P i)
+  have hH : ∀ i, (CategoryTheory.Functor.rightAcyclic T (K.homology i)) := fun i =>
+    (CategoryTheory.Functor.rightAcyclic T).prop_of_iso (I.isoRightDerivedObj P i)
       (rightAcyclic_moduleGlobalSections S ((P.rightDerived i).obj F))
-  exact (T.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc K hX hH n).2
+  exact ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc T K hX hH n)).2
 
 /-- **[Stacks, Tag 01XK] in a nonnegative degree**, for Mathlib's `ℕ`-indexed right derived
 functors. The left-hand side is turned into the right derived functor of the composite
@@ -261,10 +261,14 @@ module over `Γ(S, ⊤)`, to the global sections of its higher direct image. -/
 @[stacks 01XK, ega "III 1.4.14" "affine base, Z=point"]
 public noncomputable def cohomologyIsoGlobalSectionsRightDerivedPushforward (q : ℤ) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (moduleGlobalSections X).rightDerivedPlus q ⋙
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (moduleGlobalSections X)
+          (moduleGlobalSections_additive X) inferInstance q) ⋙
         ModuleCat.restrictScalars f.appTop.hom ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerivedPlus q ⋙
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (AlgebraicGeometry.Scheme.Modules.pushforward f)
+          (inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward f).Additive) inferInstance q) ⋙
         moduleGlobalSections S := by
   classical
   let Q := (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι

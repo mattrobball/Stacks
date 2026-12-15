@@ -29,6 +29,7 @@ pullback `L(j i)^*`, so the equivalence is `K ↦ (L(j i)^* K)_i`.
   restrictions identify `D_QCoh(𝒪_Z)` with `∏ i, D_QCoh(𝒪_{X i})`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -36,16 +37,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type u} {X : ι → AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS}
   {j : ∀ i, X i ⟶ Z}
   (hc : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj Z)
@@ -147,3 +149,4 @@ theorem isEquivalence_pi'_quasicoherentDerivedEtalePullback :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

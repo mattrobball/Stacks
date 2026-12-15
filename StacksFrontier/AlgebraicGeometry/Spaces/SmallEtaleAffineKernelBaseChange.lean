@@ -83,13 +83,15 @@ instance is created.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe m u
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 /-- **Flat base change commutes with kernels**, in the form the span conditions of this
 development consume: bijectivity of a `LinearMap.liftBaseChange`.
@@ -144,8 +146,9 @@ theorem bijective_liftBaseChange_ker (A Bc : Type*) [CommRing A] [CommRing Bc] [
 end Module.BaseChange
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Every morphism of the small étale site of a presheaf induces an étale morphism of the
@@ -153,7 +156,7 @@ underlying schemes.**  Both of its objects are étale charts of the presheaf and
 the presheaf commutes, so this is the cancellation step
 `AlgebraicGeometry.Space.etale_of_comp_etale_chart`. -/
 theorem etale_map {U W : SmallEtale B S hS F} (h : U ⟶ W) :
-    Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h)) :=
   etale_of_comp_etale_chart B S hS U.property W.property (CostructuredArrow.w h.hom)
 
 /-- **Between two objects of the small étale site with affine underlying scheme the induced map of
@@ -165,8 +168,8 @@ This is the flatness input of the kernel clause of Stacks 03M1: it is what makes
 kernel over an object of a chart the base change of the sections over the chart.  The algebra
 structure is the consumer's own, identified with the induced map by `halg`. -/
 theorem flat_gamma_of_isAffine {U W : SmallEtale B S hS F} (h : U ⟶ W)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U), ⊤)]
     (halg : algebraMap
@@ -179,7 +182,7 @@ theorem flat_gamma_of_isAffine {U W : SmallEtale B S hS F} (h : U ⟶ W)
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U), ⊤) := by
   have _ := hU
   have _ := hW
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS F).map h)) := etale_map B S hS F h
   rw [← RingHom.flat_algebraMap_iff, halg]
   exact ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h)).flat_appTop
@@ -204,20 +207,20 @@ theorem exists_hasSectionBaseChangeOn_pair_of_isQuasicoherentOnSite
     (hF : IsAlgebraicSpace B S hS F)
     (M N : SheafOfModules.{m}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
     ∃ (k : ℕ) (Z : Fin k → Over V) (gZ : ∀ i, Z i ⟶ Over.mk (𝟙 V)),
       Sieve.ofArrows Z gZ ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)) ∧
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Z i).left))) ∧
         HasSectionBaseChangeOn B S hS F hF
             (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} (M.over V))
-            (fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+            (fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ i, Nonempty (W ⟶ Z i)) ∧
         HasSectionBaseChangeOn B S hS F hF
             (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} (N.over V))
-            (fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+            (fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ i, Nonempty (W ⟶ Z i)) := by
   obtain ⟨k₁, Y₁, g₁, hcov₁, hbc₁⟩ :=
     exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite B S hS F hF M hM V hV
@@ -367,3 +370,4 @@ end Kernel
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

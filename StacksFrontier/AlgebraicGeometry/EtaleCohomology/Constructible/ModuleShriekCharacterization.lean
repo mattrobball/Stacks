@@ -68,13 +68,15 @@ module both live in `Type (u + 1)` and the universe lift occurring in
 * [Stacks Project, Tag 09YS](https://stacks.math.columbia.edu/tag/09YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -114,7 +116,7 @@ private abbrev constructibleModuleSheaves :
 /-- The constructible sheaves of `R`-modules form a weak Serre subcategory; this is Stacks 03RZ (3)
 with its coefficient universe pinned to the one of this file. -/
 private instance isWeakSerreClass_constructibleModuleSheaves :
-    (constructibleModuleSheaves B X R).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheaves B X R)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X R
 
 /-- A weak Serre subcategory is closed under finite coproducts: a binary coproduct is a binary
@@ -274,3 +276,4 @@ public theorem isConstructibleModuleSheaf_iff_affineShriekPresentation
 end AlgebraicGeometry
 
 end
+end Stacks

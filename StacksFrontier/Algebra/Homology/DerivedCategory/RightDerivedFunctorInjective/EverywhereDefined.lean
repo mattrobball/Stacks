@@ -47,11 +47,13 @@ quasi-isomorphisms of `K⁺(𝒜)` admit a left calculus of fractions.
 * [Stacks, Tag 06XN], everywhere-definedness from a class of objects computing `RF`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section
 
@@ -63,8 +65,8 @@ omit [HasDerivedCategory C] in
 `K⁺(F) ⋙ Q⁺_ℬ` relative to the quasi-isomorphisms of `K⁺(𝒜)` is defined at every object, then
 `K⁺(F) ⋙ Q⁺_ℬ` has a pointwise right derived functor along `Q⁺_𝒜`. -/
 theorem hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus
-    (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
+    (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
     (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso C) :=
   have := (quasiIsoPlus_isSaturated (C := C)).hasLeftCalculusOfFractions
@@ -74,29 +76,29 @@ theorem hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryP
 abelian categories, under the assumption that it is everywhere defined: the right derived functor
 of `K⁺(F) ⋙ Q⁺_ℬ` along the localization `Q⁺_𝒜 : K⁺(𝒜) ⥤ D⁺(𝒜)` at the quasi-isomorphisms. -/
 noncomputable def rightDerivedFunctorPlusOfIsRightDerivable
-    (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
+    (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
     DerivedCategory.Plus C ⥤ DerivedCategory.Plus D :=
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus h
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus F h)
   (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso C)
 
 /-- The canonical natural transformation `K⁺(F) ⋙ Q⁺_ℬ ⟶ Q⁺_𝒜 ⋙ RF` exhibiting
 `CategoryTheory.Functor.rightDerivedFunctorPlusOfIsRightDerivable` as a right derived functor. -/
 noncomputable def rightDerivedFunctorPlusOfIsRightDerivableUnit
-    (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
+    (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
     F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
-      DerivedCategory.Plus.Qh ⋙ F.rightDerivedFunctorPlusOfIsRightDerivable h :=
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus h
+      DerivedCategory.Plus.Qh ⋙ (rightDerivedFunctorPlusOfIsRightDerivable F h) :=
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus F h)
   (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
     DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)
 
-instance (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
-    (F.rightDerivedFunctorPlusOfIsRightDerivable h).IsRightDerivedFunctor
-      (F.rightDerivedFunctorPlusOfIsRightDerivableUnit h) (HomotopyCategory.Plus.quasiIso C) := by
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus h
+instance (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
+    ((rightDerivedFunctorPlusOfIsRightDerivable F h)).IsRightDerivedFunctor
+      ((rightDerivedFunctorPlusOfIsRightDerivableUnit F h)) (HomotopyCategory.Plus.quasiIso C) := by
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable_mapHomotopyCategoryPlus F h)
   dsimp only [rightDerivedFunctorPlusOfIsRightDerivable,
     rightDerivedFunctorPlusOfIsRightDerivableUnit]
   infer_instance
@@ -108,9 +110,9 @@ an object `A` of `𝒜` is sent to the complex `A[0]` concentrated in degree `0`
 `i`-th cohomology functor `D⁺(ℬ) ⥤ ℬ`. -/
 @[stacks 015A]
 noncomputable def rightDerivedOfIsRightDerivable
-    (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (i : ℤ) : C ⥤ D :=
-  DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlusOfIsRightDerivable h ⋙
+    (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (i : ℤ) : C ⥤ D :=
+  DerivedCategory.Plus.singleFunctor C 0 ⋙ (rightDerivedFunctorPlusOfIsRightDerivable F h) ⋙
     DerivedCategory.Plus.homologyFunctor D i
 
 end
@@ -130,7 +132,7 @@ private lemma isIso_of_quasiIso_of_injective {X Y : HomotopyCategory.Plus C} (s 
     HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso _
   have : (𝟭 (HomotopyCategory.Plus C)).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso C) :=
-    hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
+    Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
   let α := (𝟭 (HomotopyCategory.Plus C)).totalRightDerivedUnit DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso C)
   have : IsIso (DerivedCategory.Plus.Qh.map s) :=
@@ -150,8 +152,8 @@ relative to the quasi-isomorphisms of `K⁺(𝒜)` is defined at every object of
 bounded below complex is quasi-isomorphic to a bounded below complex of injectives, and `K⁺(F)`
 sends a quasi-isomorphism between two of these to an isomorphism, so [Stacks, Tag 06XN] applies. -/
 theorem isRightDerivable_mapHomotopyCategoryPlus_comp_Qh :
-    (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C) := by
+    (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)) := by
   have hS := quasiIsoPlus_isSaturated (C := C)
   have := hS.hasLeftCalculusOfFractions
   refine (Stacks.DerivedFunctor.Computing.rightDerived_everywhereDefined_and_computes _ _
@@ -168,11 +170,11 @@ theorem isRightDerivable_mapHomotopyCategoryPlus_comp_Qh :
 defined from the everywhere defined `RF`, is the functor
 `CategoryTheory.Functor.rightDerivedPlus` constructed from injective resolutions. -/
 theorem rightDerivedOfIsRightDerivable_eq_rightDerivedPlus
-    (h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (i : ℤ) :
-    F.rightDerivedOfIsRightDerivable h i = F.rightDerivedPlus i := by
+    (h : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (i : ℤ) :
+    (rightDerivedOfIsRightDerivable F h i) = (rightDerivedPlus F i) := by
   unfold rightDerivedOfIsRightDerivable rightDerivedFunctorPlusOfIsRightDerivable rightDerivedPlus
-    rightDerivedFunctorPlus
+    Functor.rightDerivedFunctorPlus
   rfl
 
 end EnoughInjectives
@@ -180,3 +182,4 @@ end EnoughInjectives
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -51,7 +51,7 @@ open Stacks.SheafOfModules.TensorPower
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.LaurentPullback
   (pullbackModule)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.LaurentCongr (congrIso)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 attribute [local instance] Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.modulesAbelian

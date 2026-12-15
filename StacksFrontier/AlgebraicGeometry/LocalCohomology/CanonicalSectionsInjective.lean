@@ -95,7 +95,7 @@ public lemma canonicalMapToSections_zero_eval {X : Scheme.{u}}
 /-- The inclusion of a smaller submodule sheaf factors the inclusion of a larger one. -/
 public lemma sheafSubmodule_homOfLE_comp_ι {X : Scheme.{u}} {M : X.Modules}
     {N P : M.Submodule} (h : N ≤ P) :
-    (⟨PresheafOfModules.Submodule.homOfLE h⟩ : N.toModules ⟶ P.toModules) ≫ P.ι = N.ι :=
+    (⟨PresheafOfModules.Submodule.homOfLE h⟩ : (SheafOfModules.Submodule.toModules N) ⟶ (SheafOfModules.Submodule.toModules P)) ≫ P.ι = N.ι :=
   SheafOfModules.Hom.ext (PresheafOfModules.Submodule.homOfLE_ι h)
 
 /-- A morphism of a functor built from a sequence by precomposition acts by precomposition with
@@ -201,8 +201,8 @@ public lemma transition_comp_app_eq_zero_of_annihilated {X : Scheme.{u}}
   have hmor : (idealPowerSystem I (unitModule X)).map
         (homOfLE (show n ≤ n + k by omega)).op =
       (⟨PresheafOfModules.Submodule.homOfLE hsub⟩ :
-        (idealPowerMultiple I (n + k) (unitModule X)).toModules ⟶
-          (idealPowerMultiple I n (unitModule X)).toModules) :=
+        (SheafOfModules.Submodule.toModules (idealPowerMultiple I (n + k) (unitModule X))) ⟶
+          (SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X)))) :=
     (@cancel_mono _ _ _ _ _ _ hmono).mp
       ((idealPowerSystem_map_comp_ι I (unitModule X) n (n + k) (by omega)).trans
         (sheafSubmodule_homOfLE_comp_ι hsub).symm)
@@ -210,8 +210,8 @@ public lemma transition_comp_app_eq_zero_of_annihilated {X : Scheme.{u}}
       (((idealPowerSystem I (unitModule X)).map
         (homOfLE (show n ≤ n + k by omega)).op).val.app (op (U : X.Opens))).hom =
           Submodule.inclusion hle :=
-    congrArg (fun t : (idealPowerMultiple I (n + k) (unitModule X)).toModules ⟶
-      (idealPowerMultiple I n (unitModule X)).toModules =>
+    congrArg (fun t : (SheafOfModules.Submodule.toModules (idealPowerMultiple I (n + k) (unitModule X))) ⟶
+      (SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X))) =>
         (t.val.app (op (U : X.Opens))).hom) hmor
   have hkill' : ∀ a ∈ I.ideal U ^ k, ∀ y : Pn,
       a • (φ.val.app (op (U : X.Opens))).hom y = 0 := hkill
@@ -235,7 +235,7 @@ the kernel of `𝒪_X ⟶ (I ^ n).subschemeι_* 𝒪` are, so the two submodule 
 kernel is quasi-coherent because the ideal sheaf cutting out a scheme-theoretic image is. -/
 public lemma idealPowerMultiple_isQuasicoherent {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) :
-    ((idealPowerMultiple I n (unitModule X)).toModules).IsQuasicoherent := by
+    ((SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X)))).IsQuasicoherent := by
   let Iₙ := I ^ n
   let g := SheafOfModules.unitToPushforwardObjUnit Iₙ.subschemeι.toRingCatSheafHom
   have hK : (RegularIdealSheaf.kernelSubmodule g).toSheafOfModules.IsQuasicoherent :=
@@ -441,9 +441,9 @@ quasi-coherent module of finite type there; the equivalence with modules over th
 finite type into module finiteness, and the sections over the chart are isomorphic as a module to
 the global sections of the restriction. -/
 public lemma affineIdeal_fg {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     (I.ideal U).FG := by
-  let M : X.Modules := (idealPowerMultiple I 1 (unitModule X)).toModules
+  let M : X.Modules := (SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))
   let Uo : X.Opens := U
   let hU : IsAffineOpen Uo := U.property
   let f := hU.fromSpec
@@ -480,7 +480,7 @@ public lemma affineIdeal_fg {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affin
 representative to a single power of the ideal annihilating all of its values. -/
 public lemma exists_pow_ideal_annihilates_app_on_affine {X : Scheme.{u}}
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType]
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType]
     (n : ℕ) (φ : (idealPowerSystem I (unitModule X)).obj (op n) ⟶ F)
     (heval : ∀ (V : X.Opens) (hV : V ≤ idealComplement I),
       (φ.val.app (op V)).hom (complementUnitLift I n V hV) = 0)
@@ -534,7 +534,7 @@ composing with the transition map past the largest of these powers kills it on e
 cover, hence everywhere. -/
 public lemma exists_transition_comp_eq_zero_of_eval {X : Scheme.{u}}
     [CompactSpace X] (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] (q : ℕ)
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] (q : ℕ)
     (δ : (idealPowerSystem I (unitModule X)).obj (op q) ⟶ F)
     (heval : ∀ (V : X.Opens) (hV : V ≤ idealComplement I),
       (δ.val.app (op V)).hom (complementUnitLift I q V hV) = 0) :
@@ -569,7 +569,7 @@ Their difference evaluates to zero on every open away from the support, so by
 `exists_transition_comp_eq_zero_of_eval` it vanishes after a finite transition. -/
 public lemma exists_eventual_eq_of_canonicalMapToSections_eq {X : Scheme.{u}}
     [CompactSpace X] (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] (n m : ℕ)
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] (n m : ℕ)
     (φ : (idealPowerSystem I (unitModule X)).obj (op n) ⟶ F)
     (ψ : (idealPowerSystem I (unitModule X)).obj (op m) ⟶ F)
     (hsec : (canonicalMapToSections I F).val
@@ -605,7 +605,7 @@ sections of a quasi-coherent module on the complement of the support is injectiv
 @[stacks 01PQ "injectivity"]
 public theorem canonicalMapToSections_injective {X : Scheme.{u}} [CompactSpace X]
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+    [((SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     Function.Injective (canonicalMapToSections I F).val := by
   intro x y hxy
   let D := idealPowerHom I (unitModule X) F

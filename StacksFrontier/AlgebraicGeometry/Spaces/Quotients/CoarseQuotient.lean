@@ -100,15 +100,17 @@ Both conditions are transparent abbreviations, so clients may use the two conjun
 * [Stacks Project, Tag 04A2](https://stacks.math.columbia.edu/tag/04A2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
 
 /-! ### An algebraic-space pre-relation read in the presheaf slice -/
 
@@ -260,3 +262,4 @@ end Schemes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

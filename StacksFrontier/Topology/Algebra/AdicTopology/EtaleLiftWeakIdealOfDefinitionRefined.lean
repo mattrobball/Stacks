@@ -16,6 +16,7 @@ A declaration of that module whose statement the round strengthened
 keeps its original statement there; its strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 section LocallyNilpotent
@@ -28,7 +29,7 @@ ring maps over a base ring map. -/
 theorem RingHom.Etale.ringHom_ext_of_isLocallyNilpotent
     {T S W : Type*} [CommRing T] [CommRing S] [CommRing W]
     {bS : T →+* S} (hS : bS.Etale) (bW : T →+* W)
-    {N : Ideal W} (hN : N.IsLocallyNilpotent)
+    {N : Ideal W} (hN : (Stacks.Ideal.IsLocallyNilpotent N))
     {f g : S →+* W} (hf : f.comp bS = bW) (hg : g.comp bS = bW)
     (h : (Ideal.Quotient.mk N).comp f = (Ideal.Quotient.mk N).comp g) : f = g := by
   let : Algebra T S := bS.toAlgebra
@@ -53,7 +54,7 @@ lying over a map `p : P → C`, when `q : Q → C` is a surjection with kernel `
 with `p` on the base. -/
 private theorem existsUnique_algHom_comp_eq_of_isLocallyNilpotent
     {T P Q C : Type*} [CommRing T] [CommRing P] [CommRing Q] [CommRing C]
-    [Algebra T P] [Algebra T Q] [Algebra.Etale T P] {N : Ideal T} (hN : N.IsLocallyNilpotent)
+    [Algebra T P] [Algebra T Q] [Algebra.Etale T P] {N : Ideal T} (hN : (Stacks.Ideal.IsLocallyNilpotent N))
     {p : P →+* C} {q : Q →+* C} (hq : Function.Surjective q)
     (hqk : RingHom.ker q = N.map (algebraMap T Q))
     (hpq : p.comp (algebraMap T P) = q.comp (algebraMap T Q)) :
@@ -87,7 +88,7 @@ nilpotent ideal forces both composites to be the identity. -/
 theorem RingHom.Etale.existsUnique_ringEquiv_of_isLocallyNilpotent
     {T P Q C : Type*} [CommRing T] [CommRing P] [CommRing Q] [CommRing C]
     {bP : T →+* P} {bQ : T →+* Q} (hP : bP.Etale) (hQ : bQ.Etale)
-    {N : Ideal T} (hN : N.IsLocallyNilpotent)
+    {N : Ideal T} (hN : (Stacks.Ideal.IsLocallyNilpotent N))
     {p : P →+* C} {q : Q →+* C}
     (hp : Function.Surjective p) (hq : Function.Surjective q)
     (hpk : RingHom.ker p = N.map bP) (hqk : RingHom.ker q = N.map bQ)
@@ -133,3 +134,4 @@ end WeakIdealEtale
 end TopologicalRing
 
 end
+end Stacks

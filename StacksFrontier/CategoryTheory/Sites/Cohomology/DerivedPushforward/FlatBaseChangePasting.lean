@@ -109,8 +109,8 @@ universe w v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆
 
 section CompIso
 
-variable {E : RingedSite.{u₁, v₁, w}} {E' : RingedSite.{u₂, v₂, w}}
-  {E'' : RingedSite.{u₃, v₃, w}}
+variable {E : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {E' : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {E'' : AlgebraicGeometry.RingedSite.{u₃, v₃, w}}
   [E.J.HasSheafCompose (forget RingCat.{w})] [E'.J.HasSheafCompose (forget RingCat.{w})]
   [E''.J.HasSheafCompose (forget RingCat.{w})]
   [E.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -151,7 +151,7 @@ def flatPullbackCompIso (a : AlgebraicGeometry.RingedToposHom E' E) (ha : a.IsFl
   have := hexb.2
   have := hexc.1
   have := hexc.2
-  Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ e
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ e
 
 end CompIso
 
@@ -159,7 +159,7 @@ end CompIso
 
 /-- The inverse image of modules along a flat morphism preserves finite limits and colimits. -/
 private theorem pullbackModules_preservesFinite_of_isFlat
-    {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
+    {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
     [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -173,9 +173,9 @@ private theorem pullbackModules_preservesFinite_of_isFlat
 
 section Paste
 
-variable {C : RingedSite.{u₁, v₁, w}} {C' : RingedSite.{u₂, v₂, w}}
-  {C'' : RingedSite.{u₃, v₃, w}} {D : RingedSite.{u₄, v₄, w}}
-  {D' : RingedSite.{u₅, v₅, w}} {D'' : RingedSite.{u₆, v₆, w}}
+variable {C : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {C' : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {C'' : AlgebraicGeometry.RingedSite.{u₃, v₃, w}} {D : AlgebraicGeometry.RingedSite.{u₄, v₄, w}}
+  {D' : AlgebraicGeometry.RingedSite.{u₅, v₅, w}} {D'' : AlgebraicGeometry.RingedSite.{u₆, v₆, w}}
   [C.J.HasSheafCompose (forget RingCat.{w})] [C'.J.HasSheafCompose (forget RingCat.{w})]
   [C''.J.HasSheafCompose (forget RingCat.{w})] [D.J.HasSheafCompose (forget RingCat.{w})]
   [D'.J.HasSheafCompose (forget RingCat.{w})] [D''.J.HasSheafCompose (forget RingCat.{w})]

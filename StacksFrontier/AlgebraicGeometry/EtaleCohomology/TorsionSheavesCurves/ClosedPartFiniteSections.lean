@@ -63,8 +63,8 @@ many, and there are finitely many `x`. No hypothesis on `i` is needed beyond fin
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -75,10 +75,10 @@ universe w u v
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- A group isomorphic to a finite group is finite. -/
-private theorem finite_of_addCommGrpCat_iso {A A' : AddCommGrpCat.{w}} [Finite A] (e : A ≅ A') :
+private theorem _root_.Stacks.AlgebraicGeometry.finite_of_addCommGrpCat_iso {A A' : AddCommGrpCat.{w}} [Finite A] (e : A ≅ A') :
     Finite A' :=
   Finite.of_equiv _ e.addCommGroupIsoToAddEquiv.toEquiv
 
@@ -86,31 +86,31 @@ private theorem finite_of_addCommGrpCat_iso {A A' : AddCommGrpCat.{w}} [Finite A
 étale site of Tag 021B, the geometric point lifts to a member of a covering of the final object
 on which the sheaf is constant with finite value, and the stalk is that value. -/
 @[sga "4 IX 2.3.1" "partial"]
-public theorem finite_etaleStalk_of_isFiniteLocallyConstant (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.finite_etaleStalk_of_isFiniteLocallyConstant (S : Scheme.{u})
     (hS : B.Contains S)
-    [∀ V : SmallEtale B S hS,
-      HasWeakSheafify ((SmallEtale.topology B S hS).over V) AddCommGrpCat.{max (u + 1) v}]
-    (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max (u + 1) v})
-    (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS) F)
-    (t : GeometricPoint S) : Finite ↑(etaleStalk B S hS t F.obj) := by
-  have : ∀ V : SmallEtale B S hS, ((SmallEtale.topology B S hS).over V).WEqualsLocallyBijective
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V) AddCommGrpCat.{max (u + 1) v}]
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{max (u + 1) v})
+    (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) F)
+    (t : Stacks.AlgebraicGeometry.GeometricPoint S) : Finite ↑(Stacks.AlgebraicGeometry.etaleStalk B S hS t F.obj) := by
+  have : ∀ V : Stacks.AlgebraicGeometry.SmallEtale B S hS, ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) v} := fun V ↦
-    wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max (u + 1) v, u + 1, u} _
-  obtain ⟨I, V, f, hcov, hconst⟩ := hF.exists_finite_cover (SmallEtale.final B S hS)
-  obtain ⟨i, y, -⟩ := exists_geometricPointFiber_of_coverFinal B S hS V f hcov t
+    Stacks.CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max (u + 1) v, u + 1, u} _
+  obtain ⟨I, V, f, hcov, hconst⟩ := hF.exists_finite_cover (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)
+  obtain ⟨i, y, -⟩ := Stacks.AlgebraicGeometry.exists_geometricPointFiber_of_coverFinal B S hS V f hcov t
   obtain ⟨E, hE, ⟨e⟩⟩ := hconst i
-  exact finite_of_addCommGrpCat_iso (Stacks.ConstantSheaf.sheafFiberIsoOfConstantOver
-    (geometricPointSitePoint B S hS t) y F E e).symm
+  exact Stacks.AlgebraicGeometry.finite_of_addCommGrpCat_iso (Stacks.ConstantSheaf.sheafFiberIsoOfConstantOver
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS t) y F E e).symm
 
 section Constructible
 
 variable
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       AddCommGrpCat.{max (u + 1) v}]
 
 /-- **The geometric stalks of a constructible abelian étale sheaf are finite.** The image of the
@@ -119,10 +119,10 @@ contains it; the stalk of the sheaf there agrees with the stalk of its restricti
 stratum at a geometric point of the stratum above the same point, and that restriction is finite
 locally constant. -/
 @[sga "4 IX 2.3.1" "partial"]
-public theorem finite_etaleStalk_of_isConstructibleAbelianSheaf (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
-    (hF : IsConstructibleAbelianSheaf B X F) (t : GeometricPoint X.obj) :
-    Finite ↑(etaleStalk B X.obj X.property t F.obj) := by
+public theorem _root_.Stacks.AlgebraicGeometry.finite_etaleStalk_of_isConstructibleAbelianSheaf (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) (t : Stacks.AlgebraicGeometry.GeometricPoint X.obj) :
+    Finite ↑(Stacks.AlgebraicGeometry.etaleStalk B X.obj X.property t F.obj) := by
   obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
     rw [← iSup_affineOpens_eq_top X.obj] at h
@@ -133,53 +133,53 @@ public theorem finite_etaleStalk_of_isConstructibleAbelianSheaf (X : B.Scheme)
     have hx : t.hom default ∈ ⋃ i, Set.range (B.inclusion.map (s.inclusion i)).base := by
       rwa [← s.covers]
     exact Set.mem_iUnion.mp hx
-  set t' := GeometricPoint.ofPoint (s.piece i).obj z
+  set t' := Stacks.AlgebraicGeometry.GeometricPoint.ofPoint (s.piece i).obj z
   have hbase : (t'.map (B.inclusion.map (s.inclusion i))).hom default = t.hom default := by
     change (B.inclusion.map (s.inclusion i)).base (t'.hom default) = t.hom default
-    rw [show t'.hom default = z from GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
+    rw [show t'.hom default = z from Stacks.AlgebraicGeometry.GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
     exact hz
-  have := finite_etaleStalk_of_isFiniteLocallyConstant.{u, v} B (s.piece i).obj
+  have := Stacks.AlgebraicGeometry.finite_etaleStalk_of_isFiniteLocallyConstant.{u, v} B (s.piece i).obj
     (s.piece i).property _ (hs i) t'
-  exact finite_of_addCommGrpCat_iso ((etaleStalkSmallEtalePullObjIso B (s.inclusion i) t'
+  exact Stacks.AlgebraicGeometry.finite_of_addCommGrpCat_iso ((Stacks.AlgebraicGeometry.etaleStalkSmallEtalePullObjIso B (s.inclusion i) t'
       AddCommGrpCat.{max (u + 1) v} F) ≪≫
-    (etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
+    (Stacks.AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
       AddCommGrpCat.{max (u + 1) v}).app F.obj)
 
 /-- **The geometric stalks of a constructible abelian sheaf on Mathlib's small étale site are
 finite.** The stalk functor of Mathlib's point at a geometric point, read through the
 identification `AlgebraicGeometry.SmallEtale.sheafEquiv` of the two sheaf categories, is the
 stalk functor of the site of Tag 021B, on which constructibility is defined. -/
-public theorem finite_pointSmallEtale_sheafFiber_of_isConstructibleEtaleAbelianSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.finite_pointSmallEtale_sheafFiber_of_isConstructibleEtaleAbelianSheaf
     {X : Scheme.{u}} (hX : B.Contains X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : Stacks.EtaleCohomology.IsConstructibleEtaleAbelianSheaf.{u, v} B X hX F)
-    (t : GeometricPoint X) :
+    (t : Stacks.AlgebraicGeometry.GeometricPoint X) :
     Finite ↑((pointSmallEtale t.hom).sheafFiber.obj F) := by
-  let E := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) v}
+  let E := Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) v}
   let e₁ : E.functor ⋙ (pointSmallEtale t.hom).sheafFiber ≅
-      (geometricSitePoint B (B.obj X hX) t).sheafFiber :=
-    sheafFiberIsoOfAdjOfFiberIso (geometricSitePoint B (B.obj X hX) t)
-      (pointSmallEtale t.hom) (SmallEtale.toEtaleSite B X hX)
-      (toEtaleSiteFiberIso B X hX t) E.toAdjunction
-  have := finite_etaleStalk_of_isConstructibleAbelianSheaf.{u, v} B (B.obj X hX)
+      (Stacks.AlgebraicGeometry.geometricSitePoint B (B.obj X hX) t).sheafFiber :=
+    Stacks.AlgebraicGeometry.sheafFiberIsoOfAdjOfFiberIso (Stacks.AlgebraicGeometry.geometricSitePoint B (B.obj X hX) t)
+      (pointSmallEtale t.hom) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X hX)
+      (Stacks.AlgebraicGeometry.toEtaleSiteFiberIso B X hX t) E.toAdjunction
+  have := Stacks.AlgebraicGeometry.finite_etaleStalk_of_isConstructibleAbelianSheaf.{u, v} B (B.obj X hX)
     (E.inverse.obj F) hF t
-  exact finite_of_addCommGrpCat_iso (A := etaleStalk B X hX t (E.inverse.obj F).obj)
+  exact Stacks.AlgebraicGeometry.finite_of_addCommGrpCat_iso (A := Stacks.AlgebraicGeometry.etaleStalk B X hX t (E.inverse.obj F).obj)
     ((pointSmallEtale t.hom).sheafFiber.mapIso (E.counitIso.app F).symm ≪≫
       e₁.app (E.inverse.obj F)).symm
 
 /-- The geometric stalks of a constructible abelian sheaf on Mathlib's small étale site are
 finite, at the universe lift of the point of a geometric point: raising the universe of a point
 does not change the stalk. -/
-public theorem finite_pointSmallEtale_ulift_sheafFiber_of_isConstructibleEtaleAbelianSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.finite_pointSmallEtale_ulift_sheafFiber_of_isConstructibleEtaleAbelianSheaf
     {X : Scheme.{u}} (hX : B.Contains X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : Stacks.EtaleCohomology.IsConstructibleEtaleAbelianSheaf.{u, v} B X hX F)
-    (t : GeometricPoint X) :
-    Finite ↑(((pointSmallEtale t.hom).ulift.{max (u + 1) v}).sheafFiber.obj F) := by
+    (t : Stacks.AlgebraicGeometry.GeometricPoint X) :
+    Finite ↑(((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale t.hom))).sheafFiber.obj F) := by
   have : Finite ↑((pointSmallEtale t.hom).presheafFiber.obj F.obj) :=
-    finite_pointSmallEtale_sheafFiber_of_isConstructibleEtaleAbelianSheaf.{u, v} B hX F hF t
-  exact finite_of_addCommGrpCat_iso (((pointSmallEtale t.hom).uliftPresheafFiberIso
-    (A := AddCommGrpCat.{max (u + 1) v})).app F.obj).symm
+    Stacks.AlgebraicGeometry.finite_pointSmallEtale_sheafFiber_of_isConstructibleEtaleAbelianSheaf.{u, v} B hX F hF t
+  exact Stacks.AlgebraicGeometry.finite_of_addCommGrpCat_iso (((Stacks.CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso (pointSmallEtale t.hom)
+    (A := AddCommGrpCat.{max (u + 1) v}))).app F.obj).symm
 
 end Constructible
 
@@ -187,7 +187,7 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   [∀ (T T' : B.Scheme) (f : T' ⟶ T),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{max (u + 1) v}
@@ -217,15 +217,15 @@ public theorem finite_H_zero_etaleAbelianDirectImage_inverseImage {Z : Scheme.{u
   let C := (constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
     (AddCommGrpCat.of (ULift ℤ))
   let G := (etaleAbelianInverseImage.{u, v} i).obj F
-  let s : ∀ z : Z, Spec (.of (GeometricPoint.ofPoint Z z).residueField) ⟶ Z :=
-    fun z ↦ (GeometricPoint.ofPoint Z z).hom
+  let s : ∀ z : Z, Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint Z z).residueField) ⟶ Z :=
+    fun z ↦ (AlgebraicGeometry.GeometricPoint.ofPoint Z z).hom
   let Φ : Z → (smallEtaleTopology Z).Point.{max (u + 1) v} :=
-    fun z ↦ (pointSmallEtale (s z)).ulift.{max (u + 1) v}
+    fun z ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (s z)))
   have hs : ⋃ z, Set.range (s z) = Set.univ :=
     Set.eq_univ_of_forall fun z ↦ Set.mem_iUnion.2
-      ⟨z, default, GeometricPoint.ofPoint_liesOver Z z⟩
+      ⟨z, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver Z z⟩
   have hP : (ObjectProperty.ofObj Φ).IsConservativeFamilyOfPoints :=
-    Scheme.isConservative_pointSmallEtale_ulift s hs
+    AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift s hs
   let ψ : ((etaleAbelianInverseImage.{u, v} i).obj C ⟶ G) →
       ∀ z, (Φ z).sheafFiber.obj ((etaleAbelianInverseImage.{u, v} i).obj C) ⟶
         (Φ z).sheafFiber.obj G := fun φ z ↦ (Φ z).sheafFiber.map φ
@@ -237,18 +237,18 @@ public theorem finite_H_zero_etaleAbelianDirectImage_inverseImage {Z : Scheme.{u
   have hfin : ∀ z, Finite ((Φ z).sheafFiber.obj ((etaleAbelianInverseImage.{u, v} i).obj C) ⟶
       (Φ z).sheafFiber.obj G) := by
     intro z
-    let Ψ := (pointSmallEtale (s z ≫ i)).ulift.{max (u + 1) v}
+    let Ψ := (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (s z ≫ i)))
     have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
-      Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+      AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
     have eC : (Φ z).sheafFiber.obj ((etaleAbelianInverseImage.{u, v} i).obj C) ≅
         AddCommGrpCat.of (ULift ℤ) :=
       (etaleAbelianInverseImageSheafFiberIso.{u, v} i (s z)).app C ≪≫
-        Sites.constantSheafFiberIso Ψ (AddCommGrpCat.of (ULift ℤ))
+        CategoryTheory.Sites.constantSheafFiberIso Ψ (AddCommGrpCat.of (ULift ℤ))
     have hG : Finite ↑((Φ z).sheafFiber.obj G) := by
       have : Finite ↑(Ψ.sheafFiber.obj F) :=
-        finite_pointSmallEtale_ulift_sheafFiber_of_isConstructibleEtaleAbelianSheaf.{u, v}
-          B hX F hF ((GeometricPoint.ofPoint Z z).map i)
-      exact finite_of_addCommGrpCat_iso
+        AlgebraicGeometry.finite_pointSmallEtale_ulift_sheafFiber_of_isConstructibleEtaleAbelianSheaf.{u, v}
+          B hX F hF ((AlgebraicGeometry.GeometricPoint.ofPoint Z z).map i)
+      exact AlgebraicGeometry.finite_of_addCommGrpCat_iso
         ((etaleAbelianInverseImageSheafFiberIso.{u, v} i (s z)).app F).symm
     exact Finite.of_equiv _ ((eC.homCongr (Iso.refl _)).trans
       (AddCommGrpCat.uliftZMultiplesAddEquiv _).toEquiv).symm

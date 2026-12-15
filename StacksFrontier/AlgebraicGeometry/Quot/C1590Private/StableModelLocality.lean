@@ -30,13 +30,15 @@ Stacks 0E8A, and, when `X` is prestable, prestability of `x`.
   `x`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} {g : ℕ}
 
@@ -44,7 +46,7 @@ section Cover
 
 variable {X x : CurveFamily B hZ} (hx : x.base = X.base) {ι : Type u}
   {Xi : ι → CurveFamily B hZ} (φ : ∀ i, Xi i ⟶ X)
-  (hφ : ∀ i, Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
+  (hφ : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
   (hsurj : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
     ∃ i, s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
   {Yi : ι → CurveFamily B hZ} (bi : ∀ i, (Xi i).base ⟶ (Yi i).base) [∀ i, IsIso (bi i)]
@@ -61,7 +63,7 @@ theorem baseMap_eq_of_cover (i : ι) :
 include hφ hψb in
 /-- The base maps of the `ψ i` are étale. -/
 theorem etale_baseMap_of_cover (i : ι) :
-    Etale ((BigFppfOver.toScheme B integerBase hZ).map (ψ i).baseMap) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (ψ i).baseMap) := by
   rw [baseMap_eq_of_cover hx φ bi ψ hψb i, Functor.map_comp, Functor.map_comp]
   have := hφ i
   infer_instance
@@ -73,8 +75,8 @@ theorem surjective_baseMap_of_cover (t : (BigFppfOver.toScheme B integerBase hZ)
     ∃ i, t ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (ψ i).baseMap) := by
   obtain ⟨i, s, hs⟩ := hsurj ((BigFppfOver.toScheme B integerBase hZ).map (eqToHom hx) t)
   refine ⟨i, (BigFppfOver.toScheme B integerBase hZ).map (bi i) s, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hψb, Functor.map_comp, Scheme.Hom.comp_apply,
-    hs, ← Scheme.Hom.comp_apply, ← Functor.map_comp, eqToHom_trans, eqToHom_refl,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hψb, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    hs, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, eqToHom_trans, eqToHom_refl,
     CategoryTheory.Functor.map_id]
   rfl
 
@@ -104,7 +106,7 @@ private theorem schemeSpaceMap_eqToHom_comp_eqToHom {U V : BigFppfOver B integer
 variable {X x : CurveFamily B hZ} (hx : x.base = X.base) {c : X.total ⟶ x.total}
   (hc : c ≫ x.toBase = X.toBase ≫ schemeSpaceMap (eqToHom hx.symm)) {ι : Type u}
   {Xi : ι → CurveFamily B hZ} (φ : ∀ i, Xi i ⟶ X)
-  (hφ : ∀ i, Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
+  (hφ : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
   (hsurj : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
     ∃ i, s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map (φ i).baseMap))
   {Yi : ι → CurveFamily B hZ} {bi : ∀ i, (Xi i).base ⟶ (Yi i).base}
@@ -121,7 +123,7 @@ theorem isAcyclic_piece {V : BigFppfOver B integerBase hZ} (v : V ⟶ x.base)
     (hD : IsPullback iD p' x.toBase (schemeSpaceMap v))
     (hA : IsPullback iA (a' ≫ p') (c ≫ x.toBase) (schemeSpaceMap v))
     (hac : a' ≫ iD = iA ≫ c) (i : ι) {W : AlgebraicSpaces B integerBase hZ} (w : W ⟶ D')
-    (pW : W ⟶ schemeSpace (pullback v (ψ i).baseMap))
+    (pW : W ⟶ schemeSpace (Limits.pullback v (ψ i).baseMap))
     (hW : IsPullback w pW p' (schemeSpaceMap (pullback.fst v (ψ i).baseMap)))
     {A'' : AlgebraicSpaces B integerBase hZ} (jA : A'' ⟶ A') (a'' : A'' ⟶ W)
     (hsq : IsPullback jA a'' a' w) :
@@ -201,8 +203,8 @@ theorem isUniversallyAcyclic_of_cover :
   have : PreservesLimitsOfShape WalkingCospan L :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B integerBase hZ))
   -- the covering of `V`
-  let Vi' := fun i => pullback v (ψ i).baseMap
-  have hfst : ∀ i, Etale (L.map (pullback.fst v (ψ i).baseMap)) := fun i =>
+  let Vi' := fun i => Limits.pullback v (ψ i).baseMap
+  have hfst : ∀ i, AlgebraicGeometry.Etale (L.map (pullback.fst v (ψ i).baseMap)) := fun i =>
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback v (ψ i).baseMap).map L).flip
       (etale_baseMap_of_cover hx φ hφ bi ψ hψb i)
   have hcovV := isEtaleCovering_yoneda_map B integerBase hZ (fun i => pullback.fst v (ψ i).baseMap)
@@ -333,3 +335,4 @@ end Acyclic
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

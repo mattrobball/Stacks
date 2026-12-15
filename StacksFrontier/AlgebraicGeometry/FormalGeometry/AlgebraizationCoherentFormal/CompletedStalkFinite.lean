@@ -95,8 +95,8 @@ variable {X : Scheme.{u}}
 stalk `ℐ_x`. -/
 theorem germ_mem_stalk_pow (J : X.IdealSheafData) (n : ℕ) (U : X.affineOpens) {x : X}
     (hx : x ∈ U.val) {b : Γ(X, U.val)} (hb : b ∈ J.ideal U ^ n) :
-    (X.presheaf.germ U.val x hx).hom b ∈ IdealSheafData.stalk J x ^ n := by
-  rw [IdealSheafData.stalk_eq_map_germ J x U hx, ← Ideal.map_pow]
+    (X.presheaf.germ U.val x hx).hom b ∈ AlgebraicGeometry.IdealSheafData.stalk J x ^ n := by
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x U hx, ← Ideal.map_pow]
   exact Ideal.mem_map_of_mem _ hb
 
 /-- The germ at `x` of a section of `ℐ(U)^n Γ(ℳ, U)` over an affine open `U` lies in
@@ -105,13 +105,13 @@ theorem germ_mem_stalk_pow_smul (J : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     (U : X.affineOpens) {x : X} (hx : x ∈ U.val) {s : Γ(M, U.val)}
     (hs : s ∈ J.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val))) :
     (M.presheaf.germ U.val x hx).hom s ∈
-      IdealSheafData.stalk J x ^ n •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)) := by
   refine Submodule.smul_induction_on hs ?_ ?_
   · intro a ha m _
     have hmem : (X.presheaf.germ U.val x hx).hom a •
         (show (modulesStalkFunctor X x).obj M from (M.presheaf.germ U.val x hx).hom m) ∈
-          IdealSheafData.stalk J x ^ n •
+          AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
             (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)) :=
       Submodule.smul_mem_smul (germ_mem_stalk_pow J n U hx ha) Submodule.mem_top
     have key : (M.presheaf.germ U.val x hx).hom (a • m)
@@ -138,7 +138,7 @@ theorem germ_mem_range_stalk_submodule_ι {M : X.Modules} (N : M.Submodule) (x :
 /-- `ℐ_x^n ℳ_x` is contained in the stalk of `ℐ^n ℳ`. -/
 theorem stalk_pow_smul_le_range_idealPowerMultiple (J : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     [M.IsQuasicoherent] (x : X) :
-    IdealSheafData.stalk J x ^ n •
+    AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)) ≤
       LinearMap.range ((modulesStalkFunctor X x).map (C := X.Modules)
         (idealPowerMultiple J n M).ι).hom := by
@@ -152,13 +152,13 @@ theorem stalk_pow_smul_le_range_idealPowerMultiple (J : X.IdealSheafData) (n : �
         simpa [add_smul] using K.add_mem (ha w) (hb w)
       smul_mem' := fun c {a} ha w => by
         simpa [smul_eq_mul, mul_smul] using K.smul_mem c (ha w) }
-  have hsub : IdealSheafData.stalk J x ^ n ≤ T := by
-    obtain ⟨U₀, hxU₀, -⟩ := exists_affineOpen_mem_le x ⊤ trivial
-    rw [IdealSheafData.stalk_eq_map_germ J x U₀ hxU₀, ← Ideal.map_pow]
+  have hsub : AlgebraicGeometry.IdealSheafData.stalk J x ^ n ≤ T := by
+    obtain ⟨U₀, hxU₀, -⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x ⊤ trivial
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x U₀ hxU₀, ← Ideal.map_pow]
     refine Ideal.map_le_iff_le_comap.2 fun b hb => ?_
     intro w
     obtain ⟨V, hxV, t, ht⟩ := TopCat.Presheaf.exists_germ_eq M.presheaf w
-    obtain ⟨U, hxU, hUle⟩ := exists_affineOpen_mem_le x (U₀.val ⊓ V) ⟨hxU₀, hxV⟩
+    obtain ⟨U, hxU, hUle⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x (U₀.val ⊓ V) ⟨hxU₀, hxV⟩
     have hUU₀ : U.val ≤ U₀.val := hUle.trans inf_le_left
     have hUV : U.val ≤ V := hUle.trans inf_le_right
     -- restrict both the scalar and the section to `U`
@@ -205,7 +205,7 @@ theorem range_stalk_submodule_ι_le_of_affine {M : X.Modules} (N : M.Submodule) 
   rintro z ⟨w, rfl⟩
   obtain ⟨V, hxV, t, ht⟩ := TopCat.Presheaf.exists_germ_eq
     (show X.Modules from N.toSheafOfModules).presheaf w
-  obtain ⟨U, hxU, hUV⟩ := exists_affineOpen_mem_le x V hxV
+  obtain ⟨U, hxU, hUV⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x V hxV
   have hmapgerm := modulesStalkFunctor_map_germ
     (M := (show X.Modules from N.toSheafOfModules)) (N := M) N.ι x V hxV t
   have hres : (M.presheaf.map (homOfLE hUV).op).hom
@@ -223,7 +223,7 @@ theorem range_idealPowerMultiple_le_stalk_pow_smul (J : X.IdealSheafData) (n : �
     [M.IsQuasicoherent] (x : X) :
     LinearMap.range ((modulesStalkFunctor X x).map (C := X.Modules)
         (idealPowerMultiple J n M).ι).hom ≤
-      IdealSheafData.stalk J x ^ n •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)) :=
   range_stalk_submodule_ι_le_of_affine _ x _ fun U hx _s hs =>
     germ_mem_stalk_pow_smul J n M U hx
@@ -238,7 +238,7 @@ theorem stalk_idealPowerMultiple (J : X.IdealSheafData) (n : ℕ) (M : X.Modules
     [M.IsQuasicoherent] (x : X) :
     LinearMap.range ((modulesStalkFunctor X x).map (C := X.Modules)
         (idealPowerMultiple J n M).ι).hom =
-      IdealSheafData.stalk J x ^ n •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)) :=
   le_antisymm (range_idealPowerMultiple_le_stalk_pow_smul J n M x)
     (stalk_pow_smul_le_range_idealPowerMultiple J n M x)
@@ -307,10 +307,10 @@ theorem ker_stalk_coherentAdicTransition
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) (n : ℕ) :
     LinearMap.ker ((modulesStalkFunctor X x).map (C := X.Modules)
         (G.obj.map (homOfLE (Nat.le_succ n)).op)).hom =
-      IdealSheafData.stalk J x ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk x)
           ((modulesStalkFunctor X x).obj (G.obj.obj (op (n + 1))))) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} (G.obj.obj (op (n + 1))) :=
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} (G.obj.obj (op (n + 1))) :=
     G.property.1 (n + 1)
   have : (G.obj.obj (op (n + 1))).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   obtain ⟨e, he⟩ := G.property.2.2 n
@@ -328,9 +328,9 @@ being coherent hence of finite type. -/
 theorem finite_stalk_coherentAdicSystem_obj (G : Stacks.Coherent.CoherentAdicSystems J) (x : X)
     (n : ℕ) :
     Module.Finite (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj (G.obj.obj (op n))) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} (G.obj.obj (op n)) := G.property.1 n
-  have : (G.obj.obj (op n)).IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-  exact _root_.SheafOfModules.finite_stalk X.sheaf (G.obj.obj (op n)) x
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} (G.obj.obj (op n)) := G.property.1 n
+  have : (G.obj.obj (op n)).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  exact SheafOfModules.finite_stalk X.sheaf (G.obj.obj (op n)) x
 
 /-- The reduction modulo `ℐ_x` of the inverse limit of the stalks of a coherent adic system is a
 finite `𝒪_{X,x}`-module.
@@ -342,7 +342,7 @@ theorem finite_quotient_moduleStalkLimit [IsLocallyNoetherian X]
     Module.Finite (X.presheaf.stalk x)
       ((limit (G.obj ⋙ modulesStalkFunctor X x) :
           ModuleCat.{u} (X.presheaf.stalk x)) ⧸
-        (IdealSheafData.stalk J x •
+        (AlgebraicGeometry.IdealSheafData.stalk J x •
           (⊤ : Submodule (X.presheaf.stalk x)
             (limit (G.obj ⋙ modulesStalkFunctor X x) :
               ModuleCat.{u} (X.presheaf.stalk x))))) :=
@@ -376,7 +376,7 @@ theorem finite_quotient_formalStalk [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) :
     Module.Finite (X.presheaf.stalk x)
       (formalStalk G x ⧸
-        (IdealSheafData.stalk J x •
+        (AlgebraicGeometry.IdealSheafData.stalk J x •
           (⊤ : Submodule (X.presheaf.stalk x) (formalStalk G x)))) :=
   (finite_quotient_moduleStalkLimit G x).equiv
     (Submodule.Quotient.equiv _ _ (formalStalkEquivModuleStalkLimit G x)
@@ -397,13 +397,13 @@ projection to level `n` is surjective with kernel `ℐ_x^{n+1}` times the limit.
 def moduleStalkLimitQuotientEquivStalk [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) (n : ℕ) :
     ((limit (G.obj ⋙ modulesStalkFunctor X x) : ModuleCat.{u} (X.presheaf.stalk x)) ⧸
-        (IdealSheafData.stalk J x ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
           (⊤ : Submodule (X.presheaf.stalk x)
             (limit (G.obj ⋙ modulesStalkFunctor X x) :
               ModuleCat.{u} (X.presheaf.stalk x))))) ≃ₗ[X.presheaf.stalk x]
       ((modulesStalkFunctor X x).obj (G.obj.obj (op n))) :=
   (Submodule.quotEquivOfEq _ _
-    (Stacks.Coherent.moduleLimit_projection_ker (I := IdealSheafData.stalk J x)
+    (Stacks.Coherent.moduleLimit_projection_ker (I := AlgebraicGeometry.IdealSheafData.stalk J x)
       (G.obj ⋙ modulesStalkFunctor X x)
       (fun k => surjective_stalk_coherentAdicTransition G x k)
       (fun k => ker_stalk_coherentAdicTransition G x k)
@@ -420,7 +420,7 @@ For `n = 0` this is the identification behind
 def formalStalkQuotientEquivStalk [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) (n : ℕ) :
     (formalStalk G x ⧸
-        (IdealSheafData.stalk J x ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
           (⊤ : Submodule (X.presheaf.stalk x) (formalStalk G x)))) ≃ₗ[X.presheaf.stalk x]
       ((modulesStalkFunctor X x).obj (G.obj.obj (op n))) :=
   (Submodule.Quotient.equiv _ _ (formalStalkEquivModuleStalkLimit G x)
@@ -447,7 +447,7 @@ theorem finite_completedStalk [IsLocallyNoetherian X] (J : X.IdealSheafData)
 /-- The completed stalk of an object of `Coh(X, ℐ)` on a Noetherian scheme is a finite module
 over the completed local ring; the shape of `Stacks.Algebraization.finite_completedStalk` in
 which a Noetherian scheme is assumed outright. -/
-theorem finite_completedStalk_of_isNoetherian [IsNoetherian X] (J : X.IdealSheafData)
+theorem finite_completedStalk_of_isNoetherian [AlgebraicGeometry.IsNoetherian X] (J : X.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) :
     Module.Finite (completedLocalRing J x) (completedStalk J G x) :=
   finite_completedStalk J G x
@@ -466,8 +466,8 @@ completeness of the limit in the `modulesStalkFunctor` spelling, which is transp
 `Stacks.Algebraization.formalStalkEquivModuleStalkLimit`. -/
 theorem isAdicComplete_formalStalk [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) :
-    IsAdicComplete (IdealSheafData.stalk J x) (formalStalk G x) :=
-  Stacks.Coherent.isAdicComplete_of_linearEquiv (IdealSheafData.stalk J x)
+    IsAdicComplete (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x) :=
+  Stacks.Coherent.isAdicComplete_of_linearEquiv (AlgebraicGeometry.IdealSheafData.stalk J x)
     (formalStalkEquivModuleStalkLimit G x)
     (Stacks.Coherent.moduleLimit_isAdicComplete (G.obj ⋙ modulesStalkFunctor X x)
       (fun n => surjective_stalk_coherentAdicTransition G x n)
@@ -487,8 +487,8 @@ noncomputable def formalStalkEquivCompletedStalk [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) :
     formalStalk G x ≃ₗ[X.presheaf.stalk x] completedStalk J G x := by
   haveI := isAdicComplete_formalStalk G x
-  exact LinearEquiv.ofBijective (AdicCompletion.of (IdealSheafData.stalk J x) (formalStalk G x))
-    (AdicCompletion.of_bijective (IdealSheafData.stalk J x) (formalStalk G x))
+  exact LinearEquiv.ofBijective (AdicCompletion.of (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x))
+    (AdicCompletion.of_bijective (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x))
 
 /-- The `𝒪_{X,x}^∧`-submodule `(ℐ𝒪_{X,x}^∧)ⁿ N` of a module over the completed local ring has the
 same elements as the `𝒪_{X,x}`-submodule `ℐ_xⁿ N`: the ideal that acts is the image of `ℐ_x`, so
@@ -502,7 +502,7 @@ theorem restrictScalars_completedLocalIdeal_pow_smul_top (J : X.IdealSheafData) 
     [IsScalarTower (X.presheaf.stalk x) (completedLocalRing J x) N] (n : ℕ) :
     (completedLocalIdeal J x ^ n •
           (⊤ : Submodule (completedLocalRing J x) N)).restrictScalars (X.presheaf.stalk x) =
-      IdealSheafData.stalk J x ^ n • (⊤ : Submodule (X.presheaf.stalk x) N) := by
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ n • (⊤ : Submodule (X.presheaf.stalk x) N) := by
   rw [completedLocalIdeal, ← Ideal.map_pow, Ideal.smul_restrictScalars,
     Submodule.restrictScalars_top]
 

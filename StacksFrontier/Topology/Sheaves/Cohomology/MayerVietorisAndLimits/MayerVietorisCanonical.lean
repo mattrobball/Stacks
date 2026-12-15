@@ -88,7 +88,7 @@ theorem hasPointwiseRightDerivedFunctor_of_homotopyCategory {H : Type u'} [Categ
     (G : HomotopyCategory (SheafOfModules.{u} O) (ComplexShape.up ℤ) ⥤ H) :
     G.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} O) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, v', u, u + 1, u', u + 1} G
     (exists_quasiIso_kInjective (SheafOfModules.{u} O))).1
 

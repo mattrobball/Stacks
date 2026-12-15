@@ -51,9 +51,10 @@ under composition and under base change.
 * [Stacks Project, Tag 02WY](https://stacks.math.columbia.edu/tag/02WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -68,21 +69,23 @@ add_to_stacks 02WB "representable transformations are stable under base change"
   CategoryTheory.Functor.relativelyRepresentable.isStableUnderBaseChange
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- An identity morphism of presheaves satisfies the presheaf property attached to a
 morphism property containing the identities and respecting isomorphisms. -/
 theorem presheaf_id {C : Type u} [Category.{v} C] (P : MorphismProperty C)
     [P.ContainsIdentities] [P.RespectsIso] (F : Cᵒᵖ ⥤ Type v) : P.presheaf (𝟙 F) :=
-  relative.of_exists fun a g ↦
+  MorphismProperty.relative.of_exists fun a g ↦
     ⟨a, g, 𝟙 a, by simpa using IsPullback.of_id_snd, P.id_mem a⟩
 
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The diagonal of a representable presheaf on the big fppf site of `S` is representable. -/
 theorem relativelyRepresentable_diag_yoneda_obj
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
     yoneda.relativelyRepresentable (diag (yoneda.obj U)) := by
   let _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
@@ -102,7 +105,7 @@ universe u₁ v₁
 /-- The diagonal of a presheaf is representable iff the diagonal of its map to the terminal
 presheaf is. -/
 private theorem relativelyRepresentable_diag_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     yoneda.relativelyRepresentable (diag F) ↔
       yoneda.relativelyRepresentable (pullback.diagonal (terminal.from F)) := by
@@ -114,7 +117,7 @@ private theorem relativelyRepresentable_diag_iff
 
 /-- The big fppf site over `S` has a subcanonical topology. -/
 private theorem subcanonical_topology_bigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigFppfOver.topology B S hS).Subcanonical :=
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   inferInstanceAs (B.topology.over (B.obj hS)).Subcanonical
@@ -136,7 +139,7 @@ public def compatibleFamilyToNatTrans {C : Type u₁} [Category.{v₁, u₁} C]
 sheaf `G`. If the base change of `a` along every morphism from a representable presheaf is a
 sheaf, then `F` is a sheaf. -/
 theorem isSheaf_of_forall_isSheaf_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (hpb : ∀ (X : BigFppfOver B S hS) (v : yoneda.obj X ⟶ G),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback v a))
@@ -191,7 +194,7 @@ theorem isSheaf_of_forall_isSheaf_pullback
 /-- A representable transformation into a sheaf on the big fppf site over `S` has a sheaf as
 its source. -/
 theorem isSheaf_of_relativelyRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (ha : yoneda.relativelyRepresentable a)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) :
@@ -211,7 +214,7 @@ end Sheaf
 algebraic space over `S` as its source. -/
 @[stacks 02WY]
 theorem isAlgebraicSpace_of_relativelyRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : G ⟶ F) (ha : yoneda.relativelyRepresentable a)
     (hF : IsAlgebraicSpace B S hS F) :
@@ -227,11 +230,11 @@ theorem isAlgebraicSpace_of_relativelyRepresentable
   obtain ⟨U, f, hfSurjective, hfEtale⟩ := hF.exists_atlas
   obtain ⟨U', s', t', hpb⟩ := ha f
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine ⟨isSheaf_of_relativelyRepresentable B S hS a ha hF.isSheaf,
@@ -242,3 +245,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,9 +86,10 @@ is Tag 09KH, which is not formalized. The `Naming` section of
 * [Stacks Project, Tag 09KW](https://stacks.math.columbia.edu/tag/09KW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -498,7 +499,7 @@ sequence, while those of its rotation are.
 
 section Homological
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 variable {K L : DifferentialGradedModule.{u, v, w} A}
 
@@ -598,15 +599,15 @@ is a homological functor. -/
 @[stacks 09KW "triangulated subcategory"]
 instance acyclic_isTriangulated : (acyclic.{u, v, w} A).IsTriangulated := by
   rw [← homologicalKernel_eq_acyclic A]
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (degreeZeroCohomologyLift.{u, v, w} A)).1
 
 /-- The triangulated subcategory of acyclic differential graded modules is saturated: the kernel of
 a homological functor is stable under retracts, and a direct summand is a retract. -/
 @[stacks 09KW "saturation of acyclic modules"]
-instance acyclic_isSaturated : (acyclic.{u, v, w} A).IsSaturated := by
+instance acyclic_isSaturated : (CategoryTheory.ObjectProperty.IsSaturated (acyclic.{u, v, w} A)) := by
   rw [← homologicalKernel_eq_acyclic A]
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (degreeZeroCohomologyLift.{u, v, w} A)).2
 
 end Homological
@@ -621,7 +622,7 @@ each of those into an isomorphism on cohomology in the corresponding degree.
 
 section MultiplicativeSystem
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /-- The morphisms of the homotopy category whose cone is acyclic are exactly the
 quasi-isomorphisms. -/
@@ -662,16 +663,16 @@ killed by the localization at the quasi-isomorphisms are exactly the acyclic mod
 
 section Saturation
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /-- The quasi-isomorphisms of the homotopy category of right differential graded `A`-modules form
 a saturated multiplicative system: they are the morphisms whose cone lies in the kernel of
 degree-zero cohomology, and the multiplicative system attached to the kernel of a homological
 functor on a triangulated category is saturated. -/
 @[stacks 09KW "saturated multiplicative system"]
-theorem quasiIsomorphisms_isSaturated : (quasiIsomorphisms.{u, v, w} A).IsSaturated := by
+theorem quasiIsomorphisms_isSaturated : (CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms.{u, v, w} A)) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms A, ← homologicalKernel_eq_acyclic A]
-  exact (Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
+  exact (CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
     (degreeZeroCohomologyLift.{u, v, w} A)
     (degreeZeroCohomologyLift.{u, v, w} A).homologicalKernel.trW.Q).2.1.1
 
@@ -683,7 +684,7 @@ localization at the multiplicative system it determines. -/
 theorem localization_kernel_eq_acyclic :
     ((quasiIsomorphisms.{u, v, w} A).Q).kernel = acyclic.{u, v, w} A := by
   rw [← acyclic_trW_eq_quasiIsomorphisms A]
-  exact ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
+  exact CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
     (acyclic.{u, v, w} A) (acyclic.{u, v, w} A).trW.Q
 
 end Saturation
@@ -691,3 +692,4 @@ end Saturation
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -34,9 +34,11 @@ coefficients behind [Tag 03V2].
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory Limits Preadditive
+open CategoryTheory _root_.CategoryTheory Limits Preadditive
 
 variable {C : Type*} [Category* C] [Abelian C] (p m : ℕ)
 
@@ -313,3 +315,4 @@ theorem PowExact.torsion_shortExact {S S' : ShortComplex C} (hS : S.ShortExact)
           rw [Category.assoc, ← ε.comm₂₃, ← Category.assoc, hb'']
 
 end CategoryTheory.Abelian
+end Stacks

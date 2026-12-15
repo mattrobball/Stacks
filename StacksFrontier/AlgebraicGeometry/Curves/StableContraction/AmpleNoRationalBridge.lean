@@ -33,16 +33,18 @@ of Stacks 0E76 and Stacks 0E78, and the fibrewise content of Stacks 0E74.
 * [Stacks Project, Tag 0E64](https://stacks.math.columbia.edu/tag/0E64)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-  [IsProper (X ↘ Spec (.of k))] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
 
 /-- **A nodal curve with ample dualizing sheaf has no rational bridge.** Let `X` be a proper
 scheme of dimension one over `k` with `H⁰(X, 𝒪_X) = k` and at-worst-nodal singularities whose
@@ -51,16 +53,16 @@ dualizing sheaf `ω_X` is ample. On a rational bridge `C` the degree of `ω_X|_C
 `C ⟶ X` has positive degree. -/
 theorem forall_not_isRationalBridge_of_isAmple_dualizingSheafOverField
     (hdim : topologicalKrullDim X = 1) (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
-    (hω : haveI := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+    (hω : haveI := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
       letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
-      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
+      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
     (C : X.IdealSheafData) : ¬ IsRationalBridge k X C := by
-  have := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   let := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
   intro hC
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hpos := invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom k
-    (C.subschemeι ≫ (X ↘ Spec (.of k)))
+    (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
     (Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hdim hC)
     C.subschemeι _ hω
   exact hpos.ne' <|
@@ -72,12 +74,12 @@ dimension one over `k` with `H⁰(X, 𝒪_X) = k`, at-worst-nodal singularities 
 Then `X` has no rational tail and no rational bridge exactly when `ω_X` is ample. -/
 theorem forall_not_isRationalTail_and_isRationalBridge_iff_isAmple
     (hdim : topologicalKrullDim X = 1) (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
-    (hg : 2 ≤ genus (X ↘ Spec (.of k))) :
+    (hg : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k))) :
     ((∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) ∧
         ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) ↔
-      haveI := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+      haveI := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
       letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
-      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) := by
+      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) := by
   refine ⟨fun h => ?_, fun hω =>
     ⟨forall_not_isRationalTail_of_isAmple_dualizingSheafOverField hdim hnodal hω,
       forall_not_isRationalBridge_of_isAmple_dualizingSheafOverField hdim hnodal hω⟩⟩
@@ -88,3 +90,4 @@ theorem forall_not_isRationalTail_and_isRationalBridge_iff_isAmple
 end AlgebraicGeometry
 
 end
+end Stacks

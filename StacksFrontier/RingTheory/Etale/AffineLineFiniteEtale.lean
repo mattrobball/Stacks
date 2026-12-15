@@ -33,7 +33,8 @@ analyses the pole at infinity).
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 /-- On a ring with connected spectrum the only idempotents are `0` and `1`. -/
 theorem PrimeSpectrum.eq_zero_or_eq_one_of_isIdempotentElem {R : Type*} [CommRing R]
@@ -104,3 +105,4 @@ theorem bijective_algebraMap_of_etale {k : Type*} [Field k] [IsAlgClosed k] [Cha
   rw [derivB_algebraMap, derivative_X, map_one]
 
 end Polynomial.AffineLineCovering
+end Stacks

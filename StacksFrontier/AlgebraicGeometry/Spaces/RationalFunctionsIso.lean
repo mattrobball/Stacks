@@ -38,17 +38,19 @@ to the total ring of fractions of `Γ(U, 𝒪_U)` along `e ∘ c` is the pullbac
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (hX' : IsAlgebraicSpace B S hS X')
 
@@ -61,7 +63,7 @@ theorem isDenseOpenSubspace_preimage_inv (e : X ≅ X') {U : Subfunctor X}
   have hpts : Set.range (pointsMap B S hS (U.preimage e.inv).toFunctor (U.preimage e.inv).ι) =
       pointsMap B S hS X' e.inv ⁻¹' Set.range (pointsMap B S hS U.toFunctor U.ι) := by
     simpa using (preimage_image_pointsMap_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage e.inv U) Set.univ).symm
+      (CategoryTheory.Subfunctor.isPullback_preimage e.inv U) Set.univ).symm
   rw [hpts]
   exact hU.2.preimage (pointsHomeomorphOfIso B S hS e.symm).isOpenMap
 
@@ -227,17 +229,18 @@ theorem evalSiteRingHom_rationalFunctionsMapIso (e : X ≅ X') {W : BigFppfOver 
 `c : U → X` whose scheme is affine, reduced and locally Noetherian, the pullback of `e_* f` to
 `Q(Γ(U, 𝒪_U))` along `e ∘ c` is the pullback of `f` along `c`. -/
 theorem rationalFunctionsToTotalFractionRing_rationalFunctionsMapIso (e : X ≅ X')
-    (U : BigFppfOver B S hS) [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsLocallyNoetherian U.left.obj] (c : yoneda.obj U ⟶ X) (hc : IsEtale B S hS c)
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] (c : yoneda.obj U ⟶ X) (hc : IsEtale B S hS c)
     (c' : yoneda.obj U ⟶ X') (hc' : IsEtale B S hS c') (hcc' : c' = c ≫ e.hom)
     (x : rationalFunctions B S hS hX) :
     rationalFunctionsToTotalFractionRing B S hS hX' U c' hc' (rationalFunctionsMapIso hX' e x) =
       rationalFunctionsToTotalFractionRing B S hS hX U c hc x := by
   unfold rationalFunctionsToTotalFractionRing
-  exact congrArg (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
+  exact congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
     (evalSiteRingHom_rationalFunctionsMapIso hX' e (by rw [hcc', Category.assoc])
       (factorsThroughDenseOpens_totalFractionObject B S hS hX U c hc) _ x)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,7 +50,9 @@ are well defined.
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -289,7 +291,7 @@ section Local
 
 universe u v
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
@@ -951,3 +953,4 @@ theorem periodicDeterminant_mul (α β γ : M →ₗ[R] M)
 end Local
 
 end AlgebraicGeometry
+end Stacks

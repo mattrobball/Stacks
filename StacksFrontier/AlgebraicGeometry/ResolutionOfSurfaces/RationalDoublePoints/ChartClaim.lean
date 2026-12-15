@@ -22,9 +22,10 @@ rational double point, lying in the chart `A[𝔪/x₁]`, the dehomogenized quad
 * `AlgebraicGeometry.isRegularLocalRing_of_surjective_localization_quotient`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -89,3 +90,4 @@ theorem isRegularLocalRing_of_surjective_localization_quotient {R : Type u} [Com
 end AlgebraicGeometry
 
 end
+end Stacks

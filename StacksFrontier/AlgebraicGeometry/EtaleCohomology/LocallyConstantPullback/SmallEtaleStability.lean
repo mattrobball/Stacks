@@ -73,13 +73,15 @@ rather than either of them in full.
 * [Stacks Project, Tag 095A](https://stacks.math.columbia.edu/tag/095A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₀ t w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (A : Type w) [Category.{t} A]
   [hra : ∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -251,3 +253,4 @@ public theorem isFiniteTypeLocallyConstant_smallEtaleSheafPullback (R : Type*) [
 end AlgebraicGeometry
 
 end
+end Stacks

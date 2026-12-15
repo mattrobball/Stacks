@@ -214,11 +214,13 @@ thing, a ph covering of `Spec R` factoring through `Spec A_i`.
 * [Stacks Project, Tag 0032](https://stacks.math.columbia.edu/tag/0032)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Composition
 
@@ -234,10 +236,10 @@ presheaf form a filtered colimit.
 
 This is the hypothesis `F(T) = colim F(T_i)`, for `T = lim T_i` a directed limit of affine
 schemes in the big h category over `S`, of Stacks 0EVR. -/
-def PreservesAffineLimits (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def PreservesAffineLimits (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type w) : Prop :=
   ∀ (Λ : Type u) [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
-    (D : Λᵒᵖ ⥤ BigHOver B S hS) (_ : ∀ l, IsAffine ((toScheme B S hS).obj (D.obj l)))
+    (D : Λᵒᵖ ⥤ BigHOver B S hS) (_ : ∀ l, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (D.obj l)))
     (c : Cone D) (_ : IsLimit ((toScheme B S hS).mapCone c)),
     Nonempty (IsColimit (F.mapCocone c.op))
 
@@ -263,24 +265,24 @@ proves every assertion of the remark with nothing granted; this statement is kep
 of how far the composition the remark describes goes.  See the implementation notes of this
 file. -/
 theorem exists_isVSheaf_extension_of_isSheaf_of_preservesAffineLimits
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type w)
     (hF : Presieve.IsSheaf (BigHOver.topology B S hS) F)
     (hcolim : BigHOver.PreservesAffineLimits.{u, w} B S hS F)
     (h0EV3 : ∀ G : (BigHOver B S hS)ᵒᵖ ⥤ Type w,
       Presieve.IsSheaf (BigHOver.topology B S hS) G →
       BigHOver.PreservesAffineLimits.{u, w} B S hS G →
-      ∃ G' : Scheme.{u}ᵒᵖ ⥤ Type w,
+      ∃ G' : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type w,
         Nonempty ((BigHOver.toScheme B S hS).op ⋙ G' ≅ G) ∧
-        (∀ (T : Scheme.{u}) (I : Type (max u v)) (X : I → Scheme.{u}) (g : ∀ i, X i ⟶ T),
-          (∀ i, LocallyOfFinitePresentation (g i)) → IsVCovering X g →
+        (∀ (T : AlgebraicGeometry.Scheme.{u}) (I : Type (max u v)) (X : I → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, X i ⟶ T),
+          (∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (g i)) → IsVCovering X g →
             (Presieve.ofArrows X g).IsSheafFor G') ∧
-        ∀ Y : Scheme.{u}, Scheme.IsLimitPreserving Y ((Over.forget Y).op ⋙ G')) :
-    ∃ F' : Scheme.{u}ᵒᵖ ⥤ Type w,
+        ∀ Y : AlgebraicGeometry.Scheme.{u}, Scheme.IsLimitPreserving Y ((Over.forget Y).op ⋙ G')) :
+    ∃ F' : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type w,
       Nonempty ((BigHOver.toScheme B S hS).op ⋙ F' ≅ F) ∧
-      (∀ (T : Scheme.{u}) (I : Type (max u v)) (X : I → Scheme.{u}) (g : ∀ i, X i ⟶ T),
+      (∀ (T : AlgebraicGeometry.Scheme.{u}) (I : Type (max u v)) (X : I → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, X i ⟶ T),
         IsHCovering X g → (Presieve.ofArrows X g).IsSheafFor F') ∧
-      (∀ Y : Scheme.{u}, Scheme.IsLimitPreserving Y ((Over.forget Y).op ⋙ F')) ∧
+      (∀ Y : AlgebraicGeometry.Scheme.{u}, Scheme.IsLimitPreserving Y ((Over.forget Y).op ⋙ F')) ∧
       IsVSheaf.{u, max u v, w} F' := by
   obtain ⟨F', hiso, hV, hLP⟩ := h0EV3 F hF hcolim
   exact ⟨F', hiso,
@@ -295,7 +297,7 @@ section Unconditional
 
 universe w u v
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An h sheaf on `Sch/S` is a Zariski sheaf.** A covering of an object of `Sch/S` by open
 subobjects is an fppf covering, and an fppf covering is an h covering, so the Zariski sheaf
@@ -425,3 +427,4 @@ end ExtendingFunctors
 end AlgebraicGeometry
 
 end
+end Stacks

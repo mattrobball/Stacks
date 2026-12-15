@@ -40,15 +40,17 @@ statement, which is the form in which a consumer can substitute `s` away and rec
 * [Stacks Project, Tag 0DV5](https://stacks.math.columbia.edu/tag/0DV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A point of the geometric fibre of a finite étale cover, read as a geometric point of the
 cover.** Its residue field is that of the base point and its structure morphism is the point of
@@ -81,7 +83,7 @@ theorem exists_geometricPoint_heq_finiteEtaleOverSourcePoint (s : GeometricPoint
 /-- **The monodromy of a finite étale cover stabilises the chosen point of its geometric fibre.**
 This is the inclusion of the image of `π₁(T, t) → π₁(S, t ∘ f)` in the stabiliser, which is one
 half of `AlgebraicGeometry.range_etaleFundamentalGroupMap_eq_stabilizer`. -/
-theorem smul_finiteEtaleOverSourcePoint_eq {T : Scheme.{u}} {f : T ⟶ S} [ConnectedSpace S]
+theorem smul_finiteEtaleOverSourcePoint_eq {T : AlgebraicGeometry.Scheme.{u}} {f : T ⟶ S} [ConnectedSpace S]
     [ConnectedSpace T] (hf : finiteEtale f) (t : GeometricPoint T)
     (σ : EtaleFundamentalGroup T t) :
     etaleFundamentalGroupMap f t σ • finiteEtaleOverSourcePoint hf t =
@@ -94,3 +96,4 @@ theorem smul_finiteEtaleOverSourcePoint_eq {T : Scheme.{u}} {f : T ⟶ S} [Conne
 end AlgebraicGeometry
 
 end
+end Stacks

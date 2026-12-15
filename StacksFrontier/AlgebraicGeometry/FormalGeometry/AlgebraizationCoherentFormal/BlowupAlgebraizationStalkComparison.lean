@@ -545,11 +545,11 @@ variable {S : AlgebraizationSituation.{u}} {y' : (situationBlowUpU S).toScheme}
 variable (S) (y') in
 /-- The stalk of `I𝒪_{U'}` at `y'` is the extension of the stalk of `I𝒪_U` at `y = b(y')`. -/
 theorem stalk_blowupIdealU_eq_map :
-    IdealSheafData.stalk (blowupIdealU S) y' =
-      (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
+    AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' =
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
         ((blowupRestrict S).stalkMap y').hom := by
   rw [← comap_idealOnOpen_blowupRestrict]
-  exact IdealSheafData.stalk_comap _ _ _
+  exact AlgebraicGeometry.IdealSheafData.stalk_comap _ _ _
 
 /-- **The completed local rings, read on the chart, form a commutative square**: the map
 `𝒪_{U,y}^∧ → 𝒪_{U',y'}^∧` induced by `b`, read through `BlowupChartPoint.baseCompletionEquiv` and
@@ -595,7 +595,7 @@ attribute [local instance] blowupCompletedLocalRingAlgebra
 a submodule over the local ring `𝒪_{X,x}`, is the stalk `ℱ_{n,x}`. -/
 def completedStalkQuotientStalkIdealEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
     {I : X.IdealSheafData} (G : Stacks.Coherent.CoherentAdicSystems I) (x : X) (n : ℕ) :
-    (completedStalk I G x ⧸ (IdealSheafData.stalk I x ^ (n + 1) •
+    (completedStalk I G x ⧸ (AlgebraicGeometry.IdealSheafData.stalk I x ^ (n + 1) •
         ⊤ : Submodule (X.presheaf.stalk x) (completedStalk I G x))) ≃ₗ[X.presheaf.stalk x]
       (Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj (G.obj.obj (op n)) :=
   (Submodule.Quotient.equiv _ _ (formalStalkEquivCompletedStalk G x).symm
@@ -604,7 +604,7 @@ def completedStalkQuotientStalkIdealEquiv {X : Scheme.{u}} [IsLocallyNoetherian 
 /-- `completedStalkQuotientStalkIdealEquiv` is compatible with the transition maps. -/
 theorem map_completedStalkQuotientStalkIdealEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
     {I : X.IdealSheafData} (G : Stacks.Coherent.CoherentAdicSystems I) (x : X) {m n : ℕ}
-    (h : m ≤ n) (q : completedStalk I G x ⧸ (IdealSheafData.stalk I x ^ (n + 1) •
+    (h : m ≤ n) (q : completedStalk I G x ⧸ (AlgebraicGeometry.IdealSheafData.stalk I x ^ (n + 1) •
         ⊤ : Submodule (X.presheaf.stalk x) (completedStalk I G x))) :
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).map (G.obj.map (homOfLE h).op)).hom
         (completedStalkQuotientStalkIdealEquiv G x n q) =
@@ -622,13 +622,13 @@ reduction of `𝒪_{U',y'}^∧ ⊗_{𝒪_{U,y}^∧} ℱ_y^∧`. -/
 def blowupPullbackFormalStalkQuotientEquiv
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) (n : ℕ) :
     (formalStalk (blowupPullbackSystem S F) y' ⧸
-      (IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
+      (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
         ⊤ : Submodule ((situationBlowUpU S).toScheme.presheaf.stalk y')
           (formalStalk (blowupPullbackSystem S F) y'))) ≃ₗ[
         (situationBlowUpU S).toScheme.presheaf.stalk y']
       ((completedLocalRing (blowupIdealU S) y' ⊗[completedLocalRing (idealOnOpen S)
           (blowupRestrict S y')] completedStalk (idealOnOpen S) F (blowupRestrict S y')) ⧸
-        (IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) • ⊤ :
+        (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) • ⊤ :
           Submodule ((situationBlowUpU S).toScheme.presheaf.stalk y')
             (completedLocalRing (blowupIdealU S) y' ⊗[completedLocalRing (idealOnOpen S)
               (blowupRestrict S y')] completedStalk (idealOnOpen S) F (blowupRestrict S y')))) :=
@@ -647,7 +647,7 @@ the inverse of the pullback stalk isomorphism, the base change of the inverse of
 theorem blowupPullbackFormalStalkQuotientEquiv_apply
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) (n : ℕ)
     (x : formalStalk (blowupPullbackSystem S F) y' ⧸
-      (IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
+      (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
         ⊤ : Submodule ((situationBlowUpU S).toScheme.presheaf.stalk y')
           (formalStalk (blowupPullbackSystem S F) y'))) :
     blowupPullbackFormalStalkQuotientEquiv y' F n x =
@@ -665,7 +665,7 @@ variable (y') in
 theorem transitionMap_blowupPullbackFormalStalkQuotientEquiv
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) {m n : ℕ} (h : m ≤ n)
     (x : formalStalk (blowupPullbackSystem S F) y' ⧸
-      (IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
+      (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' ^ (n + 1) •
         ⊤ : Submodule ((situationBlowUpU S).toScheme.presheaf.stalk y')
           (formalStalk (blowupPullbackSystem S F) y'))) :
     AdicCompletion.transitionMap _ _ (Nat.succ_le_succ h)
@@ -701,12 +701,12 @@ theorem transitionMap_blowupPullbackFormalStalkQuotientEquiv
     (blowupPullbackFormalStalkQuotientEquiv_apply y' F m _).symm
   refine (transitionMap_tensorQuotientEquivCompletedTensorQuotient
     ((situationBlowUpU S).toScheme.presheaf.stalk y')
-    (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y'))
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y'))
     (stalk_blowupIdealU_eq_map S y').symm (completedStalk (idealOnOpen S) F (blowupRestrict S y'))
     (fun _ => rfl) (Ideal.fg_of_isNoetherianRing _) (Nat.succ_le_succ h) _).trans ?_
   refine congrArg (tensorQuotientEquivCompletedTensorQuotient
     ((situationBlowUpU S).toScheme.presheaf.stalk y')
-    (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y'))
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y'))
     (stalk_blowupIdealU_eq_map S y').symm (completedStalk (idealOnOpen S) F (blowupRestrict S y'))
     (fun _ => rfl) (Ideal.fg_of_isNoetherianRing _) (m + 1)) ?_
   refine (baseChange_symm_comp_eq (A := (situationBlowUpU S).toScheme.presheaf.stalk y') _ _ _ _
@@ -721,22 +721,22 @@ is `(A[I/a]_Q)^∧ ⊗_{(A_𝔮)^∧} ℱ_y^∧`, semilinearly over
 `BlowupChartPoint.chartCompletionEquiv`. -/
 theorem BlowupChartPoint.completedStalkComparison (c : BlowupChartPoint S y')
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) : c.CompletedStalkComparison F := by
-  have hJ' : (IdealSheafData.stalk (blowupIdealU S) y').FG := Ideal.fg_of_isNoetherianRing _
+  have hJ' : (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y').FG := Ideal.fg_of_isNoetherianRing _
   have : Module.Finite (completedLocalRing (idealOnOpen S) (blowupRestrict S y'))
       (completedStalk (idealOnOpen S) F (blowupRestrict S y')) := finite_completedStalk _ F _
   have : IsNoetherianRing (completedLocalRing (blowupIdealU S) y') :=
     AdicCompletion.isNoetherianRing _
-  have : IsAdicComplete ((IdealSheafData.stalk (blowupIdealU S) y').map
+  have : IsAdicComplete ((AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y').map
       (algebraMap _ (completedLocalRing (blowupIdealU S) y')))
       (completedLocalRing (blowupIdealU S) y') :=
     (IsAdicComplete.map_algebraMap_iff _ _).mpr (AdicCompletion.isAdicComplete hJ')
-  have : IsAdicComplete (IdealSheafData.stalk (blowupIdealU S) y')
+  have : IsAdicComplete (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y')
       (completedLocalRing (blowupIdealU S) y' ⊗[completedLocalRing (idealOnOpen S)
         (blowupRestrict S y')] completedStalk (idealOnOpen S) F (blowupRestrict S y')) :=
     (IsAdicComplete.map_algebraMap_iff (S := completedLocalRing (blowupIdealU S) y') _ _).mp
       (AdicCompletion.isAdicComplete_of_finite_of_isNoetherianRing _ _)
   obtain ⟨Φ₀, hΦ₀⟩ := exists_adicCompletion_addEquiv_of_quotientEquiv
-    (IdealSheafData.stalk (blowupIdealU S) y') hJ' (blowupPullbackFormalStalkQuotientEquiv y' F)
+    (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y') hJ' (blowupPullbackFormalStalkQuotientEquiv y' F)
     (fun h x => transitionMap_blowupPullbackFormalStalkQuotientEquiv y' F h x)
   obtain ⟨Φ₁, hΦ₁⟩ := exists_tensorProduct_addEquiv_of_ringEquiv c.baseCompletionEquiv
     c.chartCompletionEquiv (fun a => c.affineBlowupCompletionMap_baseCompletionEquiv a)

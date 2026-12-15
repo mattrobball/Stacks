@@ -288,11 +288,11 @@ identifications of `Ext` with right-derived functors that define the two sides. 
 def comparisonDeltaHomOfExt :
     selfDerivedDeltaFunctor (F ⋙ G) Y (compCorepresentation F G X α Y β) ⟶
       derivedDeltaFunctor F G X α :=
-  DeltaFunctor.ofIsoHom (extDeltaFunctor (𝟭 B) Y) (fun n => (F ⋙ G).rightDerived n)
+  CategoryTheory.DeltaFunctor.ofIsoHom (extDeltaFunctor (𝟭 B) Y) (fun n => (F ⋙ G).rightDerived n)
       (fun n => extFunctorObjIsoRightDerived (F ⋙ G) Y
         (compCorepresentation F G X α Y β) n) ≫
     extDeltaFunctorMapComp F (compUnit F X Y β) ≫
-    DeltaFunctor.ofIsoInv (extDeltaFunctor F X) (fun n => F ⋙ G.rightDerived n)
+    CategoryTheory.DeltaFunctor.ofIsoInv (extDeltaFunctor F X) (fun n => F ⋙ G.rightDerived n)
       (fun n => Functor.isoWhiskerLeft F (extFunctorObjIsoRightDerived G X α n))
 
 omit [EnoughInjectives B] in

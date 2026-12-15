@@ -56,11 +56,13 @@ total maps being `CategoryTheory.eqToIso` because
 * [Stacks Project, Tag 0D1M](https://stacks.math.columbia.edu/tag/0D1M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,13 +76,13 @@ structure PolarizedFamily where
   /-- The base scheme of the family, an object of the big fppf site. -/
   base : B.Schemes
   /-- The total space of the family. -/
-  total : Scheme.{u}
+  total : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the family. -/
   toBase : total ⟶ B.inclusion.obj base
   /-- The structure morphism is proper. -/
-  proper : IsProper toBase
+  proper : AlgebraicGeometry.IsProper toBase
   /-- The structure morphism is flat (Stacks 01U3). -/
-  flat : Flat toBase
+  flat : AlgebraicGeometry.Flat toBase
   /-- The structure morphism is of finite presentation (Stacks 01TP). -/
   finitePresentation : FinitePresentation toBase
   /-- The polarization, a module on the total space. -/
@@ -108,7 +110,7 @@ structure Hom (X Y : PolarizedFamily B) where
   /-- The square of structure morphisms is cartesian. -/
   cartesian : IsPullback totalMap X.toBase Y.toBase (B.inclusion.map baseMap)
   /-- The comparison of polarizations. -/
-  lineBundleIso : (Scheme.Modules.pullback totalMap).obj Y.lineBundle ≅ X.lineBundle
+  lineBundleIso : (AlgebraicGeometry.Scheme.Modules.pullback totalMap).obj Y.lineBundle ≅ X.lineBundle
 
 /-- Two morphisms of polarized families agree as soon as their base maps and their maps of total
 spaces agree and their comparisons of polarizations agree over the latter. The comparison is typed
@@ -143,7 +145,7 @@ protected def id (X : PolarizedFamily B) : Hom X X where
   cartesian := by
     rw [B.inclusion.map_id X.base]
     exact IsPullback.id_horiz X.toBase
-  lineBundleIso := (Scheme.Modules.pullbackId X.total).app X.lineBundle
+  lineBundleIso := (AlgebraicGeometry.Scheme.Modules.pullbackId X.total).app X.lineBundle
 
 /-- The composite of two morphisms of polarized families: the pasted square, with the comparison
 of polarizations obtained from the pullback pseudofunctor. -/
@@ -154,8 +156,8 @@ protected def comp {X Y Z : PolarizedFamily B} (f : Hom X Y) (g : Hom Y Z) : Hom
     rw [B.inclusion.map_comp f.baseMap g.baseMap]
     exact f.cartesian.paste_horiz g.cartesian
   lineBundleIso :=
-    (Scheme.Modules.pullbackComp f.totalMap g.totalMap).symm.app Z.lineBundle ≪≫
-      (Scheme.Modules.pullback f.totalMap).mapIso g.lineBundleIso ≪≫ f.lineBundleIso
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap g.totalMap).symm.app Z.lineBundle ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).mapIso g.lineBundleIso ≪≫ f.lineBundleIso
 
 /-- The identity is a left unit for composition of morphisms of polarized families; on the
 comparisons of polarizations this is the right unitality of the pullback pseudofunctor. -/
@@ -163,13 +165,13 @@ protected theorem id_comp {X Y : PolarizedFamily B} (f : Hom X Y) :
     PolarizedFamily.comp (PolarizedFamily.id X) f = f := by
   refine Hom.ext (by simp [PolarizedFamily.id, PolarizedFamily.comp])
     (by simp [PolarizedFamily.id, PolarizedFamily.comp]) ?_
-  have hobj : (Scheme.Modules.pullback (𝟙 X.total ≫ f.totalMap)).obj Y.lineBundle =
-      (Scheme.Modules.pullback f.totalMap).obj Y.lineBundle := by simp
+  have hobj : (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X.total ≫ f.totalMap)).obj Y.lineBundle =
+      (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).obj Y.lineBundle := by simp
   have h := congrArg (fun α => α.app Y.lineBundle)
-    (Scheme.Modules.pseudofunctor_right_unitality f.totalMap)
-  have h' : (Scheme.Modules.pullbackComp (𝟙 X.total) f.totalMap).inv.app Y.lineBundle ≫
-      (Scheme.Modules.pullbackId X.total).hom.app
-        ((Scheme.Modules.pullback f.totalMap).obj Y.lineBundle) ≫ f.lineBundleIso.hom =
+    (AlgebraicGeometry.Scheme.Modules.pseudofunctor_right_unitality f.totalMap)
+  have h' : (AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X.total) f.totalMap).inv.app Y.lineBundle ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId X.total).hom.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).obj Y.lineBundle) ≫ f.lineBundleIso.hom =
       eqToHom hobj ≫ f.lineBundleIso.hom := by
     simpa [Functor.whiskerLeft_app, Category.assoc] using
       congrArg (fun k => k ≫ f.lineBundleIso.hom) h
@@ -182,13 +184,13 @@ protected theorem comp_id {X Y : PolarizedFamily B} (f : Hom X Y) :
     PolarizedFamily.comp f (PolarizedFamily.id Y) = f := by
   refine Hom.ext (by simp [PolarizedFamily.id, PolarizedFamily.comp])
     (by simp [PolarizedFamily.id, PolarizedFamily.comp]) ?_
-  have hobj : (Scheme.Modules.pullback (f.totalMap ≫ 𝟙 Y.total)).obj Y.lineBundle =
-      (Scheme.Modules.pullback f.totalMap).obj Y.lineBundle := by simp
+  have hobj : (AlgebraicGeometry.Scheme.Modules.pullback (f.totalMap ≫ 𝟙 Y.total)).obj Y.lineBundle =
+      (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).obj Y.lineBundle := by simp
   have h := congrArg (fun α => α.app Y.lineBundle)
-    (Scheme.Modules.pseudofunctor_left_unitality f.totalMap)
-  have h' : (Scheme.Modules.pullbackComp f.totalMap (𝟙 Y.total)).inv.app Y.lineBundle ≫
-      (Scheme.Modules.pullback f.totalMap).map
-        ((Scheme.Modules.pullbackId Y.total).hom.app Y.lineBundle) ≫ f.lineBundleIso.hom =
+    (AlgebraicGeometry.Scheme.Modules.pseudofunctor_left_unitality f.totalMap)
+  have h' : (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap (𝟙 Y.total)).inv.app Y.lineBundle ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId Y.total).hom.app Y.lineBundle) ≫ f.lineBundleIso.hom =
       eqToHom hobj ≫ f.lineBundleIso.hom := by
     simpa [Functor.whiskerRight_app, Category.assoc] using
       congrArg (fun k => k ≫ f.lineBundleIso.hom) h
@@ -201,33 +203,33 @@ protected theorem assoc {W X Y Z : PolarizedFamily B} (f : Hom W X) (g : Hom X Y
     PolarizedFamily.comp (PolarizedFamily.comp f g) h =
       PolarizedFamily.comp f (PolarizedFamily.comp g h) := by
   refine Hom.ext (by simp [PolarizedFamily.comp]) (by simp [PolarizedFamily.comp]) ?_
-  have hobj : (Scheme.Modules.pullback ((f.totalMap ≫ g.totalMap) ≫ h.totalMap)).obj
+  have hobj : (AlgebraicGeometry.Scheme.Modules.pullback ((f.totalMap ≫ g.totalMap) ≫ h.totalMap)).obj
       Z.lineBundle =
-      (Scheme.Modules.pullback (f.totalMap ≫ g.totalMap ≫ h.totalMap)).obj Z.lineBundle := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (f.totalMap ≫ g.totalMap ≫ h.totalMap)).obj Z.lineBundle := by
     simp
-  set a := (Scheme.Modules.pullbackComp f.totalMap (g.totalMap ≫ h.totalMap)).inv.app
+  set a := (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap (g.totalMap ≫ h.totalMap)).inv.app
     Z.lineBundle with ha
-  set b := (Scheme.Modules.pullback f.totalMap).map
-    ((Scheme.Modules.pullbackComp g.totalMap h.totalMap).inv.app Z.lineBundle) with hb
-  set c := (Scheme.Modules.pullbackComp f.totalMap g.totalMap).hom.app
-    ((Scheme.Modules.pullback h.totalMap).obj Z.lineBundle) with hc
-  set d := (Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).hom.app
+  set b := (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).map
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.totalMap h.totalMap).inv.app Z.lineBundle) with hb
+  set c := (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap g.totalMap).hom.app
+    ((AlgebraicGeometry.Scheme.Modules.pullback h.totalMap).obj Z.lineBundle) with hc
+  set d := (AlgebraicGeometry.Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).hom.app
     Z.lineBundle with hd
   have hcoh := congrArg (fun α => α.app Z.lineBundle)
-    (Scheme.Modules.pseudofunctor_associativity f.totalMap g.totalMap h.totalMap)
+    (AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity f.totalMap g.totalMap h.totalMap)
   have hcoh' : a ≫ b ≫ c ≫ d = eqToHom hobj.symm := by
     simpa [ha, hb, hc, hd, Functor.whiskerRight_app, Functor.whiskerLeft_app,
       Functor.associator_hom_app, Category.assoc] using hcoh
   have hprefix :
-      (Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).inv.app Z.lineBundle ≫
-        (Scheme.Modules.pullbackComp f.totalMap g.totalMap).inv.app
-          ((Scheme.Modules.pullback h.totalMap).obj Z.lineBundle) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).inv.app Z.lineBundle ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap g.totalMap).inv.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback h.totalMap).obj Z.lineBundle) =
       eqToHom hobj ≫ a ≫ b := by
     apply (cancel_mono (c ≫ d)).1
-    have hleft : ((Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).inv.app
+    have hleft : ((AlgebraicGeometry.Scheme.Modules.pullbackComp (f.totalMap ≫ g.totalMap) h.totalMap).inv.app
           Z.lineBundle ≫
-        (Scheme.Modules.pullbackComp f.totalMap g.totalMap).inv.app
-          ((Scheme.Modules.pullback h.totalMap).obj Z.lineBundle)) ≫ c ≫ d = 𝟙 _ := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f.totalMap g.totalMap).inv.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback h.totalMap).obj Z.lineBundle)) ≫ c ≫ d = 𝟙 _ := by
       simp [hc, hd]
     have hright : (eqToHom hobj ≫ a ≫ b) ≫ c ≫ d = 𝟙 _ :=
       (Category.assoc (eqToHom hobj) (a ≫ b) (c ≫ d)).trans
@@ -235,9 +237,9 @@ protected theorem assoc {W X Y Z : PolarizedFamily B} (f : Hom W X) (g : Hom X Y
           ((congrArg (fun k => eqToHom hobj ≫ k) hcoh').trans (by simp)))
     rw [hleft, hright]
   refine iso_heq_of_hom_eq hobj _ _ ?_
-  have := congrArg (fun k => k ≫ (Scheme.Modules.pullback f.totalMap).map
-    ((Scheme.Modules.pullback g.totalMap).map h.lineBundleIso.hom) ≫
-      (Scheme.Modules.pullback f.totalMap).map g.lineBundleIso.hom ≫ f.lineBundleIso.hom) hprefix
+  have := congrArg (fun k => k ≫ (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback g.totalMap).map h.lineBundleIso.hom) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f.totalMap).map g.lineBundleIso.hom ≫ f.lineBundleIso.hom) hprefix
   simpa [PolarizedFamily.comp, ha, hb, Category.assoc] using this
 
 /-- **Stacks 0D1M.** Polarized families, cartesian squares between them and comparisons of
@@ -294,3 +296,4 @@ theorem polarizedProjection_map {X Y : PolarizedFamily B} (f : X ⟶ Y) :
 end AlgebraicGeometry
 
 end
+end Stacks

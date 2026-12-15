@@ -103,16 +103,18 @@ that those hypotheses can always be met.
 * [Stacks Project, Tag 02X3](https://stacks.math.columbia.edu/tag/02X3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 namespace SpacesEtale
@@ -211,22 +213,22 @@ theorem exists_affine_etale_surjective_cover_diagonalComplementQuotient
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y) :
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y)
         (het : IsEtale B S hS g) (hsep : IsSeparated B S hS g),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         HasUniversallyBoundedFibers B S hS U g ∧
         ∀ p : ℕ, ∃ (V : BigFppfOver B S hS)
             (f : yoneda.obj V ⟶ (SpacesEtale.diagonalComplementQuotient B S hS
               ⟨Y, hY⟩ (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het)
               (p + 1) hsep).obj),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-            (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+            (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf f ∧
             IsEtale B S hS f ∧
             HasUniversallyBoundedFibers B S hS V f := by
   obtain ⟨U, g, hU, hsurj, het, hbd⟩ :=
     exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers'.{u} B S hS hZ Y hY hqc hqs
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hsep : IsSeparated B S hS g :=
     isSeparated_of_isEtale_of_scheme_isSeparated B S hS Y hY U inferInstance g het
   have hcqc : IsQuasiCompact B S hS g :=
@@ -242,7 +244,7 @@ theorem exists_affine_etale_surjective_cover_diagonalComplementQuotient
       (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het) (p + 1) hsep).property
     (SpacesEtale.isQuasiCompactSpace_diagonalComplementQuotient B S hS
       ⟨Y, hY⟩ U g het hsep p hqc hcqc)
-    (isQuasiSeparatedOver_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ _
+    (isQuasiSeparatedOver_of_isSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _
       (SpacesEtale.isAbsolutelySeparated_diagonalComplementQuotient B S hS hZ ⟨Y, hY⟩
         (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het) p hsep
         (Functor.IsRepresentable.mk' (Iso.refl (yoneda.obj U))) hUsep))
@@ -267,8 +269,8 @@ theorem exists_bound_affine_etale_surjective_cover_diagonalComplementQuotient
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y)
         (het : IsEtale B S hS g) (hsep : IsSeparated B S hS g)
         (d : ℕ) (N : ℤ),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         HasUniversallyBoundedFibers B S hS U g ∧
         (∀ q : ℕ, d < q → IsEmpty (points B S hS
@@ -279,8 +281,8 @@ theorem exists_bound_affine_etale_surjective_cover_diagonalComplementQuotient
             (f : yoneda.obj V ⟶ (SpacesEtale.diagonalComplementQuotient B S hS
               ⟨Y, hY⟩ (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het)
               (p + 1) hsep).obj) (dp : ℤ),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-            (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+            (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf f ∧
             IsEtale B S hS f ∧
             BoundsFibreDegrees B S hS V f dp ∧
@@ -307,3 +309,4 @@ end Choices
 end AlgebraicGeometry.Space
 
 end
+end Stacks

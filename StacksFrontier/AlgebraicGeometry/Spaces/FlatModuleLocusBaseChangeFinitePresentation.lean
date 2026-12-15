@@ -34,19 +34,21 @@ quasi-coherence hypothesis is taken.
 * [Stacks Project, Tag 05WW](https://stacks.math.columbia.edu/tag/05WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The topology on points is a `def`, not an instance; as in
 `StacksFrontier.AlgebraicGeometry.Spaces.FlatModuleLocusBaseChange` it is made a local instance. -/
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS}
 
@@ -136,3 +138,4 @@ theorem flatLocus_modulePullback_eq_preimage_and_isOpen_of_isFinitePresentationO
 end AlgebraicGeometry.Space
 
 end
+end Stacks

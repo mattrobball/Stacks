@@ -80,11 +80,13 @@ bijective ring homomorphism need not be a homeomorphism.
 * [Stacks Project, Tag 0B23](https://stacks.math.columbia.edu/tag/0B23)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -198,7 +200,7 @@ theorem ker_le_ker_comp {Z : LTRS.{u}} (f : Z ⟶ Y) (g : Y ⟶ X) (U : Opens X)
   refine mem_ker_iff.mpr ?_
   rw [show (Hom.toHom (f ≫ g)).c.app (op U) = (Hom.toHom g).c.app (op U) ≫
       (Hom.toHom f).c.app ((Opens.map (Hom.toHom g).base).op.obj (op U)) from
-    PresheafedSpace.comp_c_app _ _ _]
+    AlgebraicGeometry.PresheafedSpace.comp_c_app _ _ _]
   change ((Hom.toHom f).c.app _).val (((Hom.toHom g).c.app (op U)).val s) = 0
   rw [mem_ker_iff.mp hs, map_zero]
 
@@ -221,7 +223,7 @@ quasi-compact preimage and over which the sections of the kernel are topological
 the sections of the pseudo-discretisation of a scheme over a quasi-compact open are discrete.
 For a thickening the preimage of an open is homeomorphic to it, so the quasi-compactness
 hypothesis is the quasi-compactness of the members of `𝒜`. -/
-theorem isWeakIdealOfDefinitionOn_ker_of_scheme {Z : Scheme.{u}} {X : LTRS.{u}}
+theorem isWeakIdealOfDefinitionOn_ker_of_scheme {Z : AlgebraicGeometry.Scheme.{u}} {X : LTRS.{u}}
     (f : schemeToLTRSObj Z ⟶ X) (𝒜 : Opens X → Prop)
     (hcompact : ∀ U : Opens X, 𝒜 U →
       IsCompact ((((Opens.map f.toHom.base).obj U : Opens ↥(schemeToLTRSObj Z))) :
@@ -239,3 +241,4 @@ end IdealSheaf
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

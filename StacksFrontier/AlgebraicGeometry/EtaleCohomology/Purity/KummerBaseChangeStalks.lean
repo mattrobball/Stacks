@@ -91,7 +91,7 @@ variable {X' Y S T : Scheme.{u}} (f' : X' ⟶ S) (g : T ⟶ S) (h : Y ⟶ X') (e
 
 /-- Every stalk element of `μ_N` on `T` is killed by `N`, which is invertible on `S`. -/
 private theorem exists_nsmul_eq_zero_isUnit_kummerSequence_X₁ {T S : Scheme.{u}} (N : ℕ) [NeZero N]
-    (hNS : IsUnit ((N : ℤ) : Γ(S, ⊤))) (t : GeometricPoint T)
+    (hNS : IsUnit ((N : ℤ) : Γ(S, ⊤))) (t : AlgebraicGeometry.GeometricPoint T)
     (a : (smallEtaleStalkAb t.hom).obj (kummerSequence.{u, 0} T N).X₁) :
     ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0 :=
   ⟨N, Nat.pos_of_ne_zero (NeZero.ne N), hNS,

@@ -96,23 +96,25 @@ composite at a divisor and at a rational point.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.Opposite _root_.TopologicalSpace Stacks.Chow
 open Stacks.RingedSpace (structureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-! ### The zero-cycle class of `𝒪_X(D)` -/
 
 /-- **`c₁(𝒪_X(D)) ∩ [X]_1 = [D]_0`** for an effective Cartier divisor `D` on an integral proper
 curve over a field. This is [Stacks, Tag 02SK] at the canonical section `1_D` of `𝒪_X(D)`, which
 is nonzero because `X` is integral and whose zero scheme is `D` by [Stacks, Tag 01X0]. -/
-theorem invertibleCurveChowZeroClass_invertibleSheaf [IsIntegral X]
+theorem invertibleCurveChowZeroClass_invertibleSheaf [AlgebraicGeometry.IsIntegral X]
     (hone : topologicalKrullDim X = 1) (D : X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D] :
     invertibleCurveChowZeroClass k f (Stacks.Divisors.modulesInvertibleSheaf D) =
@@ -133,7 +135,7 @@ theorem invertibleCurveChowZeroClass_invertibleSheaf [IsIntegral X]
 
 /-- **The Picard class of an effective Cartier divisor goes to the class of its zero-cycle.**
 `AlgebraicGeometry.curvePicardToChowZero` sends `Stacks.Divisors.picardClass D` to `[D]_0`. -/
-theorem curvePicardToChowZero_divisorPicardClass [IsIntegral X]
+theorem curvePicardToChowZero_divisorPicardClass [AlgebraicGeometry.IsIntegral X]
     (hone : topologicalKrullDim X = 1) (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
     curvePicardToChowZero k f (Stacks.Divisors.picardClass D) =
@@ -151,14 +153,14 @@ the vanishing ideal of its image; two closed immersions with the same kernel ide
 by an isomorphism of their sources over `X`, and the associated cycle of [Stacks, Tag 02QU] is
 invariant under such an isomorphism. -/
 theorem cycleAssociatedToClosedSubscheme_vanishingIdeal_point
-    (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
+    (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
     cycleAssociatedToClosedSubscheme (fieldChowSituation k) f
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : Closeds X)).subschemeι 0 =
-      letI : IsClosedImmersion x := isClosedImmersion_of_comp_eq_id f x hx
+      letI : AlgebraicGeometry.IsClosedImmersion x := AlgebraicGeometry.isClosedImmersion_of_comp_eq_id f x hx
       cycleAssociatedToClosedSubscheme (fieldChowSituation k) f x 0 := by
-  let : IsClosedImmersion x := isClosedImmersion_of_comp_eq_id f x hx
-  set D := Scheme.IdealSheafData.vanishingIdeal
+  let : AlgebraicGeometry.IsClosedImmersion x := AlgebraicGeometry.isClosedImmersion_of_comp_eq_id f x hx
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : Closeds X) with hDdef
   have hrange : Set.range x = ({GenusOne.point x} : Set X) := by
     ext y
@@ -168,28 +170,28 @@ theorem cycleAssociatedToClosedSubscheme_vanishingIdeal_point
     · rintro rfl
       exact ⟨_, rfl⟩
   have hker : D.subschemeι.ker = x.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
       hDdef]
-    refine congrArg Scheme.IdealSheafData.vanishingIdeal ?_
+    refine congrArg AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ?_
     ext1
     rw [Closeds.coe_closure, hrange, (GenusOne.isClosed_point f x hx).closure_eq]
     rfl
-  have : IsIso (IsClosedImmersion.lift D.subschemeι x hker.le) :=
-    IsClosedImmersion.isIso_lift D.subschemeι x hker
+  have : IsIso (AlgebraicGeometry.IsClosedImmersion.lift D.subschemeι x hker.le) :=
+    AlgebraicGeometry.IsClosedImmersion.isIso_lift D.subschemeι x hker
   exact (cycleAssociatedToClosedSubscheme_eq_of_iso (fieldChowSituation k) f x D.subschemeι
-    (asIso (IsClosedImmersion.lift D.subschemeι x hker.le))
-    (IsClosedImmersion.lift_fac D.subschemeι x hker.le) 0).symm
+    (asIso (AlgebraicGeometry.IsClosedImmersion.lift D.subschemeι x hker.le))
+    (AlgebraicGeometry.IsClosedImmersion.lift_fac D.subschemeι x hker.le) 0).symm
 
 /-- **`c₁(𝒪_X(x)) ∩ [X]_1` is the class of the rational point `x`.** The reduced point of a
 `k`-rational point of a smooth proper curve is an effective Cartier divisor, and its zero-cycle
 is `Stacks.WeilCohomology.rationalPointChowClass`. -/
-theorem curvePicardToChowZero_divisorPicardClass_point [SmoothOfRelativeDimension 1 f]
+theorem curvePicardToChowZero_divisorPicardClass_point [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
-    (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
+    (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
     haveI := GenusOne.isIntegral f h0
     haveI := GenusOne.isEffectiveCartierDivisor f h0 x hx
     curvePicardToChowZero k f (Stacks.Divisors.picardClass
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : Closeds X))) =
       Stacks.WeilCohomology.rationalPointChowClass k f x hx := by
   have := GenusOne.isIntegral f h0
@@ -202,13 +204,13 @@ theorem curvePicardToChowZero_divisorPicardClass_point [SmoothOfRelativeDimensio
 /-- **A `k`-rational point has degree one**: the Picard class of the reduced point of a section
 has degree one, which is
 `AlgebraicGeometry.GenusOne.divisorInvertibleDegree_vanishingIdeal_point`. -/
-theorem invertibleCurveDegreeHom_divisorPicardClass_point [SmoothOfRelativeDimension 1 f]
+theorem invertibleCurveDegreeHom_divisorPicardClass_point [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (hdim : topologicalKrullDim X ≤ 1)
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
-    (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
+    (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) :
     haveI := GenusOne.isEffectiveCartierDivisor f h0 x hx
     invertibleCurveDegreeHom k f hdim (Stacks.Divisors.picardClass
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : Closeds X))) = 1 := by
   have := GenusOne.isEffectiveCartierDivisor f h0 x hx
   rw [invertibleCurveDegreeHom_picardClass k f hdim (Stacks.Divisors.invertibleSheaf' _)
@@ -225,9 +227,9 @@ This is the correspondence a divisibility statement about `Pic⁰(X)` consumes: 
 degree zero with `n • c' = c` for some `c'` produces `[x] - [x'] = n • (c' ↦ CH_0)`, by
 additivity of `AlgebraicGeometry.curvePicardToChowZero`. -/
 theorem exists_curvePicardToChowZero_eq_rationalPointChowClass_sub
-    [SmoothOfRelativeDimension 1 f] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (hdim : topologicalKrullDim X ≤ 1)
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
-    (x x' : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
+    (x x' : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ c : Stacks.Picard.ofScheme X,
       invertibleCurveDegreeHom k f hdim c = 0 ∧
         curvePicardToChowZero k f c =
@@ -235,9 +237,9 @@ theorem exists_curvePicardToChowZero_eq_rationalPointChowClass_sub
             Stacks.WeilCohomology.rationalPointChowClass k f x' hx' := by
   have := GenusOne.isEffectiveCartierDivisor f h0 x hx
   have := GenusOne.isEffectiveCartierDivisor f h0 x' hx'
-  refine ⟨Stacks.Divisors.picardClass (Scheme.IdealSheafData.vanishingIdeal
+  refine ⟨Stacks.Divisors.picardClass (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point x}, GenusOne.isClosed_point f x hx⟩ : Closeds X)) -
-    Stacks.Divisors.picardClass (Scheme.IdealSheafData.vanishingIdeal
+    Stacks.Divisors.picardClass (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point x'}, GenusOne.isClosed_point f x' hx'⟩ : Closeds X)), ?_, ?_⟩
   · rw [map_sub, invertibleCurveDegreeHom_divisorPicardClass_point k f hdim h0 x hx,
       invertibleCurveDegreeHom_divisorPicardClass_point k f hdim h0 x' hx', sub_self]
@@ -247,3 +249,4 @@ theorem exists_curvePicardToChowZero_eq_rationalPointChowClass_sub
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,7 +43,7 @@ theorem baseChangeHolds_zero_of_smooth (h0EYS : FlatReducedFibresBaseChange.{u})
   intro S' X' T Y s p f' hp g h e sq _ _ F _ q hq
   obtain rfl : q = 0 := by omega
   have : Smooth f' := MorphismProperty.of_isPullback hp ‹Smooth f›
-  have : GeometricallyReduced f' := geometricallyReduced_of_smooth f'
+  have : AlgebraicGeometry.GeometricallyReduced f' := AlgebraicGeometry.geometricallyReduced_of_smooth f'
   exact isIso_higherBaseChangeMapAb_zero_of_flat h0EYS f' h e g sq F
 
 /-- **The induction of the second proof of smooth base change.** For a smooth `f : X ⟶ S` and an

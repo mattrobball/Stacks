@@ -51,14 +51,16 @@ cartesian, and a morphism of objects over field spectra is a common refinement (
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **The image on points of an object over a quasi-compact scheme is compact.** The object `x`
 over `U` is the 1-morphism `CategoryTheory.Functor.TwoYoneda.liftBased` from the slice of the site
@@ -69,7 +71,7 @@ theorem isCompact_range_pointsMap_liftBased (U : BigFppfOver B S hS)
     @IsCompact _ (pointTopology B S hS 𝒳)
       (Set.range (pointsMap B S hS (schemeFibredCategory B S hS U).val
         (schemeFibredCategory B S hS U).property 𝒳.property
-        (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x))) := by
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x))) := by
   let 𝒰 := schemeFibredCategory B S hS U
   let 𝒴 := fibredCategory B S hS (yoneda.obj U)
   let : TopologicalSpace (Space.points B S hS (yoneda.obj U)) :=
@@ -83,13 +85,13 @@ theorem isCompact_range_pointsMap_liftBased (U : BigFppfOver B S hS)
   let a := spacePointMap B S hS (yoneda.obj U) 𝒴 (BasedFunctor.id 𝒴.val)
   let b := pointsMap B S hS 𝒴.val 𝒴.property 𝒰.property e.inverse
   let c := pointsMap B S hS 𝒰.val 𝒰.property 𝒳.property
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)
   have ha : Continuous a :=
     @continuous_spacePointMap B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) 𝒴
       (BasedFunctor.id 𝒴.val)
   have hb := continuous_pointsMap B S hS 𝒴 𝒰 e.inverse
   have hc := continuous_pointsMap B S hS 𝒰 𝒳
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)
   have hsurj : Function.Surjective (b ∘ a) :=
     (pointsMap_surjective_of_basedEquivalence B S hS e.symm).comp
       (spacePointMap_id_bijective B S hS (yoneda.obj U)).2
@@ -105,7 +107,7 @@ theorem pointClass_mem_range_pointsMap_liftBased (U : BigFppfOver B S hS)
     pointClass B S hS 𝒳.val 𝒳.property p ∈
       Set.range (pointsMap B S hS (schemeFibredCategory B S hS U).val
         (schemeFibredCategory B S hS U).property 𝒳.property
-        (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)) := by
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property U x)) := by
   let f : p.base ⟶ U := eqToHom p.over.symm ≫ 𝒳.val.p.map φ ≫ eqToHom x.property
   let q : FieldValuedPoint B S hS (schemeFibredCategory B S hS U).val :=
     { carrier := p.carrier
@@ -116,7 +118,7 @@ theorem pointClass_mem_range_pointsMap_liftBased (U : BigFppfOver B S hS)
   refine ⟨pointClass B S hS _ _ q, ?_⟩
   refine (pointsMap_class B S hS _ _ _ _ q).trans
     ((class_eq_class_iff_hasCommonExtension B S hS 𝒳.val 𝒳.property _ _).2 ?_)
-  let L := Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property U x (Over.mk f)
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property U x (Over.mk f)
   have : 𝒳.val.p.IsHomLift (𝒳.val.p.map φ ≫ eqToHom x.property) φ :=
     IsHomLift.of_fac _ _ φ rfl x.property (by simp)
   let m : p.obj ⟶ L.y := Functor.IsStronglyCartesian.map 𝒳.val.p (Over.mk f).hom L.φ
@@ -137,7 +139,7 @@ theorem compactSpace_points_of_forall_exists_hom {ι : Type*} [Finite ι]
   have hcover : (Set.univ : Set (points B S hS 𝒳.val 𝒳.property)) =
       ⋃ i, Set.range (pointsMap B S hS (schemeFibredCategory B S hS (U i)).val
         (schemeFibredCategory B S hS (U i)).property 𝒳.property
-        (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property (U i) (x i))) := by
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property (U i) (x i))) := by
     refine (Set.eq_univ_of_forall fun ξ => ?_).symm
     induction ξ using Quotient.inductionOn with
     | h p =>
@@ -147,3 +149,4 @@ theorem compactSpace_points_of_forall_exists_hom {ι : Type*} [Finite ι]
   exact isCompact_iUnion fun i => isCompact_range_pointsMap_liftBased B S hS 𝒳 (U i) (x i)
 
 end AlgebraicGeometry.Stack
+end Stacks

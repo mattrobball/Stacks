@@ -27,13 +27,15 @@ unchanged; only the inputs are.
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -53,12 +55,12 @@ with its two Stacks 0E6I inputs replaced by `hbetti` (Stacks 0E0R at `i = 0`, fo
 `hstruct` (Stacks 0E6B, part (a)). The other inputs are unchanged: `hconst`, the statement of
 Stacks 0DMY part (7) for algebraic spaces, and `hR1`, `hR1bc`, parts (2) and (3) of Stacks 0E1J. -/
 theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage_of_h01Statements
-    (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-      (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (Spec (.of k)) hk f →
+    (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+      (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+      (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (AlgebraicGeometry.Spec (.of k)) hk f →
         Space.IsGeometricallyReduced k B hk X hX → Space.IsGeometricallyConnected B k hk X →
-        Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk X)))
+        Function.Bijective (algebraMap k (Space.globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)))
     (hbetti : ∀ {U : BigFppfOver B integerBase hZ} {X : AlgebraicSpaces B integerBase hZ}
       (f : X ⟶ schemeSpace U), Space.IsProper B integerBase hZ f.hom →
       Space.IsFlat B integerBase hZ f.hom → Space.IsFinitePresentation B integerBase hZ f.hom →
@@ -69,7 +71,7 @@ theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage_of_h01
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -112,3 +114,4 @@ theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage_of_h01
 end AlgebraicGeometry
 
 end
+end Stacks

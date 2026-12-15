@@ -37,16 +37,18 @@ is computed in
 * [Stacks Project, Tag 01PH](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point at which some value of `φ` does not vanish is outside the vanishing locus of the
 image of `φ`. -/
@@ -54,13 +56,13 @@ theorem notMem_support_idealSheafDataOfHom_of_mem_basicOpen (A : X.Modules)
     [A.IsQuasicoherent] (φ : A ⟶ structureModule X) {x : X} {W : X.Opens} (a : Γ(A, W))
     (hx : x ∈ X.basicOpen (structureAppₗ φ W a)) :
     x ∉ (idealSheafDataOfHom A φ).support := by
-  obtain ⟨V, hVaff, hxV, hVW⟩ := exists_isAffineOpen_mem_and_subset hx
+  obtain ⟨V, hVaff, hxV, hVW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
   have hVW' : V ≤ W := le_trans hVW (X.basicOpen_le _)
   have hmem : x ∈ X.basicOpen (structureAppₗ φ V (A.presheaf.map (homOfLE hVW').op a)) := by
-    rw [← map_structureAppₗ φ hVW' a, Scheme.basicOpen_res]
+    rw [← map_structureAppₗ φ hVW' a, AlgebraicGeometry.Scheme.basicOpen_res]
     exact ⟨hxV, hx⟩
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV]
-  exact fun hzero => (Scheme.mem_zeroLocus_iff _ _ _).mp hzero
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV]
+  exact fun hzero => (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mp hzero
     (structureAppₗ φ V (A.presheaf.map (homOfLE hVW').op a))
     ⟨A.presheaf.map (homOfLE hVW').op a, rfl⟩ hmem
 
@@ -69,9 +71,9 @@ theorem exists_mem_basicOpen_of_notMem_support_idealSheafDataOfHom (A : X.Module
     [A.IsQuasicoherent] (φ : A ⟶ structureModule X) {x : X}
     (hx : x ∉ (idealSheafDataOfHom A φ).support) :
     ∃ (W : X.Opens) (a : Γ(A, W)), x ∈ X.basicOpen (structureAppₗ φ W a) := by
-  obtain ⟨V, hVaff, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV,
-    Scheme.mem_zeroLocus_iff] at hx
+  obtain ⟨V, hVaff, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVaff⟩) hxV,
+    AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hx
   push Not at hx
   obtain ⟨_, ⟨a, rfl⟩, hxy⟩ := hx
   exact ⟨V, a, hxy⟩
@@ -99,3 +101,4 @@ theorem coe_support_idealSheafDataOfHom (A : X.Modules) [A.IsQuasicoherent]
 end AlgebraicGeometry
 
 end
+end Stacks

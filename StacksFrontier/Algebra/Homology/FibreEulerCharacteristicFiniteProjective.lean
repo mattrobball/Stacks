@@ -39,7 +39,8 @@ Euler characteristic locally constant (Stacks 0A1Q, 0D1Z).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -56,6 +57,7 @@ theorem Module.finrank_tensorProduct_eq_rankAtStalk_ker {R K : Type*} [CommRing 
   rfl
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -186,3 +188,4 @@ theorem moduleFinite_homology_functor_obj_Q {K : Type u} [Field K] (φ : R →+*
 end DerivedExtensionScalars.TotalDerivedExtensionScalars
 
 end CochainComplex
+end Stacks

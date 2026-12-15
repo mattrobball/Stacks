@@ -32,6 +32,7 @@ public import StacksFrontier.RingTheory.Smooth.RegularRing
 public import StacksFrontier.RingTheory.Depth.AlgebraMap
 public import StacksFrontier.RingTheory.CohenMacaulay.Support
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -77,7 +78,7 @@ section
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -472,3 +473,4 @@ end
 end
 
 end
+end Stacks

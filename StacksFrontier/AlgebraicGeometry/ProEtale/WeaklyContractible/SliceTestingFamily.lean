@@ -68,7 +68,7 @@ structure SliceTestingFamily (C : Type u) [Category.{v} C] (J : GrothendieckTopo
   surjective_app_over : ∀ ⦃U : C⦄, B U → ∀ {F G : Sheaf (J.over U) (Type t)} (φ : F ⟶ G),
     Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op (Over.mk (𝟙 U))))
   /-- Every object of the site is covered by testing objects. -/
-  hasEnoughObjects : J.HasEnoughObjects B
+  hasEnoughObjects : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)
 
 /-- Surjectivity of a morphism of presheaves of types on sections over an object depends only on
 the object up to isomorphism. -/
@@ -140,8 +140,8 @@ contractible on the slice site, which is small, and weak contractibility there p
 value universe. -/
 def SliceTestingFamily.ofIsWeaklyContractible {C : Type u} [Category.{v} C] [Small.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type v)]
-    (B : ObjectProperty C) (hB : ∀ ⦃U : C⦄, B U → J.IsWeaklyContractible U)
-    (hE : J.HasEnoughObjects B) : SliceTestingFamily.{t} C J where
+    (B : ObjectProperty C) (hB : ∀ ⦃U : C⦄, B U → (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
+    (hE : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) : SliceTestingFamily.{t} C J where
   B := B
   surjective_app_over U hU F G φ hφ :=
     have : HasSheafify (J.over U) (Type v) :=

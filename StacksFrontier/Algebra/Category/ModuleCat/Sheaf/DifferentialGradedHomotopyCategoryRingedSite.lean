@@ -74,13 +74,15 @@ local instances are then the ones that answer.
 * [Stacks Project, Tag 0FS2](https://stacks.math.columbia.edu/tag/0FS2)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w a m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -96,7 +98,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 small model of the site. -/
 private theorem siteHasSheafifyAddCommGrpCat :
     HasSheafify J AddCommGrpCat.{max u v m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v m, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v m, v, u} J
 
 /-- In a universe containing the site, abelian-group sheafification inverts exactly the locally
 bijective maps, by transport from a small model of the site. -/
@@ -133,3 +135,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

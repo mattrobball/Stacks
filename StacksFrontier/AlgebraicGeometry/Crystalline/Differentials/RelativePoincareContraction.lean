@@ -25,9 +25,10 @@ the sector homotopy into a homotopy on `Ω^*_{P/A,δ'}` itself.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -168,7 +169,7 @@ omit [LinearOrder W] in
 /-- The two scalar rings give the same inclusion of a summand. -/
 theorem lof_eq_lof (n : ℕ) (ij : {ij : ℕ × ℕ // ij.1 + ij.2 = n})
     (y : polynomialBidegreeForms A B W ij.val.1 ij.val.2) :
-    DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+    DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         {ij : ℕ × ℕ // ij.1 + ij.2 = n}
         (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ij y =
       DirectSum.lof A {ij : ℕ × ℕ // ij.1 + ij.2 = n}
@@ -181,7 +182,7 @@ theorem relativeFormsHomotopy_apply_symm_lof (n : ℕ)
     (y : polynomialBidegreeForms A B W ij.val.1 ij.val.2) :
     relativeFormsHomotopy A B W n
         ((dividedPowerPolynomialFormsEquiv A B W (n + 1)).symm
-          (DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+          (DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
             {ij : ℕ × ℕ // ij.1 + ij.2 = n + 1}
             (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ij y)) =
       relativeFormsHomotopyPiece A B W n ij.val.1 ij.val.2 ij.property y := by
@@ -324,9 +325,9 @@ contraction computation in the same type and absorbs the transports
 `Crystalline.DividedPowerPolynomial.relativeSectorMap_dividedPowerDeRham` carries explicitly. -/
 def relativeSectorMapDeg (K : W →₀ ℕ) (i j n : ℕ) (hn : i + j = n) :
     sectorModule A B W K i j →ₗ[(B : Type uB)] dividedPowerPolynomialForms A B W n :=
-  (((exteriorPower.degCongr (R := setIndexedDividedPowerPolynomialAlgebra B W)
+  (((exteriorPower.degCongr (R := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (M := dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W))
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
         hn).toLinearMap).restrictScalars (B : Type uB)) ∘ₗ relativeSectorMap A B W K i j
 
 /-- `relativeSectorMapDeg` is `relativeSectorMap` followed by the degree transport along
@@ -346,7 +347,7 @@ theorem degCongr_self {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Mod
 bicomplex, with no degree transport left in sight. -/
 theorem relativeSectorMapDeg_dividedPowerDeRham (K : W →₀ ℕ) (i j n : ℕ) (hn : i + j = n)
     (x : sectorModule A B W K i j) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (relativeSectorMapDeg A B W K i j n hn x) =
       relativeSectorMapDeg A B W K (i + 1) j (n + 1) (by omega)
           (relativeSectorCoefficientDifferential A B W K i j x) +
@@ -381,3 +382,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

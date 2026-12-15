@@ -56,7 +56,7 @@ attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
   SheafOfModules.isGrothendieckAbelian_of_univLE
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -85,13 +85,13 @@ and hence `Rf_*` exist. -/
 a morphism of the underlying topoi together with the structure map, with no continuous functor
 between the underlying sites; `R lim` is the derived limit `IsDerivedLimit` of a countable
 inverse system, given by its defining distinguished triangle"]
-theorem isDerivedLimit_map_derivedPushforward (f : RingedToposHom X Y)
+theorem isDerivedLimit_map_derivedPushforward (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ (derivedPushforward (X := X) (Y := Y) f).obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
         _ _ _ _ _ _
         (K ⋙ derivedPushforward (X := X) (Y := Y) f) h

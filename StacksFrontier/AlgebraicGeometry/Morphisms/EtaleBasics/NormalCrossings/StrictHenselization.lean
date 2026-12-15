@@ -100,11 +100,11 @@ theorem isStrictNormalCrossingsDivisor_comap_fromSpecStalk_of_isNormalCrossingsD
       (IsLocalRing.IsHenselization.ind_etale (R := U.presheaf.stalk q) (L := L) (Rh := Ash))
   have : WeaklyEtale
       (Spec.map (CommRingCat.ofHom (algebraMap (U.presheaf.stalk q) Ash))) := by
-    refine weaklyEtale_specMap _ ?_
+    refine AlgebraicGeometry.weaklyEtale_specMap _ ?_
     have he : (CommRingCat.ofHom (algebraMap (U.presheaf.stalk q) Ash)).hom.toAlgebra = algB :=
       Algebra.algebra_ext _ _ fun _ => rfl
     exact he ▸ hwe
-  have := weaklyEtale_fromSpecStalk U q
+  have := AlgebraicGeometry.weaklyEtale_fromSpecStalk U q
   have hglue : Spec.map (CommRingCat.ofHom (algebraMap (U.presheaf.stalk q) Ash)) ≫
       U.fromSpecStalk q ≫ g =
       Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk (g q)) Ash)) ≫

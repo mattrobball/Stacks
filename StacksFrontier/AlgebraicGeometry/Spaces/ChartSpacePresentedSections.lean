@@ -106,6 +106,7 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -113,13 +114,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The identity chart is terminal -/
@@ -158,9 +160,9 @@ transported along the comparison of Stacks 03LW
 (`AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback`) by
 `SheafOfModules.Presentation.ofIsIso`. -/
 theorem nonempty_presentation_etaleModulePullback_chartToSpace_of_isAffine
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Nonempty ((etaleModulePullback B S hS (chartToSpace B S hS X W)
       (isEtale_chartToSpace B S hS X W)).obj M).Presentation :=
   (nonempty_presentation_modulePullback_chartToSpace_of_isAffine B S hS X M hM W hW).elim
@@ -181,9 +183,9 @@ it and the presenting map is exact with the generators there.  By
 of the generators over the identity chart is `M(W)`, and the three conclusions together say that
 `M(W)` is the cokernel of a map of free `𝒪_X(W)`-modules. -/
 theorem exists_presentation_rightExact_app_idEtaleChart
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     ∃ P : ((etaleModulePullback B S hS (chartToSpace B S hS X W)
             (isEtale_chartToSpace B S hS X W)).obj M).Presentation,
       Function.Surjective (P.generators.π.val.app
@@ -194,8 +196,8 @@ theorem exists_presentation_rightExact_app_idEtaleChart
           (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS X.obj).obj W))))
         (P.generators.π.val.app
           (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS X.obj).obj W)))) := by
-  have hq : ((etaleModulePullback B S hS (chartToSpace B S hS X W)
-      (isEtale_chartToSpace B S hS X W)).obj M).IsQuasicoherentOnSite :=
+  have hq : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (chartToSpace B S hS X W)
+      (isEtale_chartToSpace B S hS X W)).obj M)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS (chartToSpace B S hS X W)
       (isEtale_chartToSpace B S hS X W) M hM
   refine (nonempty_presentation_etaleModulePullback_chartToSpace_of_isAffine
@@ -250,3 +252,4 @@ theorem presentationModulePullback_relations_I {Z : AlgebraicSpaces B S hS} (a :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,16 +30,18 @@ stated.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- An `𝒪_X`-module `F` on a ringed space `X` is *flat at* `x : X` if its stalk `F_x` is a flat
 `𝒪_{X,x}`-module. -/
 @[stacks 05NF]
-noncomputable def IsFlatAt {X : RingedSpace.{u}}
+noncomputable def IsFlatAt {X : AlgebraicGeometry.RingedSpace.{u}}
     (F : _root_.SheafOfModules.{u} ((sheafCompose (Opens.grothendieckTopology X)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf))
     (x : X) : Prop :=
@@ -61,10 +63,11 @@ noncomputable local instance wEqualsLocallyBijective_opens_isFlatAt (X : TopCat.
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
 /-- An `𝒪_X`-module on a ringed space is flat if and only if it is flat at every point. -/
-theorem isFlat_iff_forall_isFlatAt {X : RingedSpace.{u}}
+theorem isFlat_iff_forall_isFlatAt {X : AlgebraicGeometry.RingedSpace.{u}}
     (F : _root_.SheafOfModules.{u} ((sheafCompose (Opens.grothendieckTopology X)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)) :
     IsFlat (O := X.sheaf) F ↔ ∀ x : X, IsFlatAt F x :=
   isFlat_iff_stalk_flat X.sheaf F
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

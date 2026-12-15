@@ -27,15 +27,17 @@ morphism of algebraic spaces, with universal homeomorphisms as vertical arrows, 
 * `AlgebraicGeometry.Stack.nonempty_isTwoFibreProduct_spaceModuliSquare_of_universalHomeomorphism`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universal homeomorphism of algebraic stacks is surjective on points**: it is its own base
 change along the identity. -/
@@ -43,10 +45,10 @@ theorem surjective_pointsMap_of_universalHomeomorphism {𝒳 𝒴 : AlgebraicSta
     {f : 𝒳 ⟶ 𝒴} (hf : UniversalHomeomorphism B S hS f) :
     Function.Surjective (pointsMap B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids f.hom.hom) := by
-  have H := hf 𝒴 (𝟙 𝒴) (Bicategory.trivialBaseChangeSquare f).swap
-    (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
+  have H := hf 𝒴 (𝟙 𝒴) (CategoryTheory.Bicategory.trivialBaseChangeSquare f).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (𝟙 𝒴))))
-  let := pointTopology B S hS (Bicategory.trivialBaseChangeSquare f).swap.pt.val
+  let := pointTopology B S hS (CategoryTheory.Bicategory.trivialBaseChangeSquare f).swap.pt.val
   let := pointTopology B S hS 𝒴.val
   exact H.bijective.2
 
@@ -64,7 +66,7 @@ homeomorphism to an algebraic space are isomorphic by a morphism over the identi
 theorem exists_isHomLift_id_of_universalHomeomorphism_algebraicSpace
     (hF : UniversalHomeomorphism B S hS F)
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (x₁ x₂ : 𝒴.val.val.obj) (h₁ : 𝒴.val.val.p.obj x₁ = V) (h₂ : 𝒴.val.val.p.obj x₂ = V)
     (h : F.hom.hom.obj x₁ = F.hom.hom.obj x₂) :
     ∃ α : x₁ ⟶ x₂, 𝒴.val.val.p.IsHomLift (𝟙 V) α := by
@@ -81,7 +83,7 @@ under a universal homeomorphism `𝒴 ⟶ N` (Stacks 0DTM). -/
 theorem exists_obj_of_universalHomeomorphism_algebraicSpace
     (hF : UniversalHomeomorphism B S hS F)
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) (n : N.obj.obj (op V)) :
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) (n : N.obj.obj (op V)) :
     ∃ (x : 𝒴.val.val.obj) (_ : 𝒴.val.val.p.obj x = V),
       F.hom.hom.obj x = (⟨V, Discrete.mk n⟩ : (fibredCategory B S hS N.obj).val.obj) := by
   let y : FieldValuedPoint B S hS
@@ -115,7 +117,7 @@ theorem nonempty_isTwoFibreProduct_spaceModuliSquare_of_universalHomeomorphism
       InducesIsomorphismAt B S hS h q)
     (hg : Space.IsEtale B S hS g.hom) (hf : UniversalHomeomorphism B S hS f)
     (hf' : UniversalHomeomorphism B S hS f') :
-    Nonempty (Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) :=
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) :=
   nonempty_isTwoFibreProduct_spaceModuliSquare B S hS h f f' g hcomm he hauto hg
     (fun k _ _ V hV x₁ x₂ h₁ h₂ e =>
       exists_isHomLift_id_of_universalHomeomorphism_algebraicSpace f hf k V hV x₁ x₂ h₁ h₂ e)
@@ -126,3 +128,4 @@ theorem nonempty_isTwoFibreProduct_spaceModuliSquare_of_universalHomeomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

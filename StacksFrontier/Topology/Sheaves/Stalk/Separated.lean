@@ -48,11 +48,13 @@ open `U` having the same germ at every point of `U` are equal.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat TopologicalSpace
 
 universe u
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}} (F : Presheaf (Type u) X)
 
@@ -92,3 +94,4 @@ theorem isSeparated'_iff :
 
 end TopCat.Presheaf
 
+end Stacks

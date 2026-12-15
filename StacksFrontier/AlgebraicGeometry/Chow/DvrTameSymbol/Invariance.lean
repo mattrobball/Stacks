@@ -53,109 +53,109 @@ variable {k : Type u} [Field k]
 
 /-- **A degree-one symbol commutes with everything up to the grading involution:**
 `{w} x = σ(x) {w}`. -/
-theorem milnorKSymbol_mul_eq_milnorKInvolution_mul (w : kˣ) (x : MilnorKRing k) :
-    milnorKSymbol k w * x = milnorKInvolution k x * milnorKSymbol k w := by
-  obtain ⟨t, rfl⟩ := milnorKRing_mk'_surjective k x
+theorem _root_.Stacks.milnorKSymbol_mul_eq_milnorKInvolution_mul (w : kˣ) (x : Stacks.MilnorKRing k) :
+    Stacks.milnorKSymbol k w * x = Stacks.milnorKInvolution k x * Stacks.milnorKSymbol k w := by
+  obtain ⟨t, rfl⟩ := Stacks.milnorKRing_mk'_surjective k x
   induction t using TensorAlgebra.induction with
   | algebraMap r =>
-      rw [eq_intCast (algebraMap ℤ (MilnorKTensorAlgebra k)) r, map_intCast, map_intCast,
+      rw [eq_intCast (algebraMap ℤ (Stacks.MilnorKTensorAlgebra k)) r, map_intCast, map_intCast,
         Int.cast_comm]
   | ι a =>
-      have hval : (milnorKSteinbergIdeal k).ringCon.mk' (TensorAlgebra.ι ℤ a) =
-          milnorKSymbol k (Additive.toMul a) := rfl
-      rw [hval, milnorKInvolution_milnorKSymbol, neg_mul, eq_neg_iff_add_eq_zero]
-      exact milnorKSymbol_mul_add_mul_comm w (Additive.toMul a)
+      have hval : (Stacks.milnorKSteinbergIdeal k).ringCon.mk' (TensorAlgebra.ι ℤ a) =
+          Stacks.milnorKSymbol k (Additive.toMul a) := rfl
+      rw [hval, Stacks.milnorKInvolution_milnorKSymbol, neg_mul, eq_neg_iff_add_eq_zero]
+      exact Stacks.milnorKSymbol_mul_add_mul_comm w (Additive.toMul a)
   | mul a b ha hb =>
       rw [map_mul, map_mul, ← mul_assoc, ha, mul_assoc, hb, mul_assoc]
   | add a b ha hb => rw [map_add, map_add, mul_add, add_mul, ha, hb]
 
 /-- The square of a degree-one symbol: `{w} {w} = -{-1} {w}`. -/
-theorem milnorKSymbol_mul_self_eq (w : kˣ) :
-    milnorKSymbol k w * milnorKSymbol k w = -(milnorKNegOne k * milnorKSymbol k w) := by
-  have h := milnorKSymbol_mul_self_add_mul_negOne (k := k) w
-  rw [milnorKSymbol_mul_eq_milnorKInvolution_mul w (milnorKNegOne k),
-    milnorKInvolution_milnorKNegOne] at h
+theorem _root_.Stacks.milnorKSymbol_mul_self_eq (w : kˣ) :
+    Stacks.milnorKSymbol k w * Stacks.milnorKSymbol k w = -(Stacks.milnorKNegOne k * Stacks.milnorKSymbol k w) := by
+  have h := Stacks.milnorKSymbol_mul_self_add_mul_negOne (k := k) w
+  rw [Stacks.milnorKSymbol_mul_eq_milnorKInvolution_mul w (Stacks.milnorKNegOne k),
+    Stacks.milnorKInvolution_milnorKNegOne] at h
   exact eq_neg_of_add_eq_zero_left h
 
 namespace MilnorKShift
 
 /-- **The twist of `K^M_*(k) ⊕ K^M_*(k) ξ` by a unit `w`**: `a + b ξ ↦ (a - b {w}) + b ξ`, that is
 `ξ ↦ ξ - {w}`. It is a ring homomorphism and does not change the `ξ`-coefficient. -/
-def twist (w : kˣ) : MilnorKShift k →+* MilnorKShift k where
-  toFun x := mk (main x - shift x * milnorKSymbol k w) (shift x)
-  map_one' := ext (by simp) (by simp)
-  map_zero' := ext (by simp) (by simp)
-  map_add' x y := ext (by simp only [main_mk, main_add, shift_add]; noncomm_ring)
+def _root_.Stacks.MilnorKShift.twist (w : kˣ) : Stacks.MilnorKShift k →+* Stacks.MilnorKShift k where
+  toFun x := Stacks.MilnorKShift.mk (Stacks.MilnorKShift.main x - Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w) (Stacks.MilnorKShift.shift x)
+  map_one' := Stacks.MilnorKShift.ext (by simp) (by simp)
+  map_zero' := Stacks.MilnorKShift.ext (by simp) (by simp)
+  map_add' x y := Stacks.MilnorKShift.ext (by simp only [Stacks.MilnorKShift.main_mk, Stacks.MilnorKShift.main_add, Stacks.MilnorKShift.shift_add]; noncomm_ring)
     (by simp)
   map_mul' x y := by
-    refine ext ?_ ?_
-    · simp only [main_mk, main_mul, shift_mul]
-      have h1 : shift x * milnorKSymbol k w * main y =
-          shift x * milnorKInvolution k (main y) * milnorKSymbol k w := by
-        rw [mul_assoc, milnorKSymbol_mul_eq_milnorKInvolution_mul, ← mul_assoc]
-      have h2 : shift x * milnorKSymbol k w * (shift y * milnorKSymbol k w) =
-          -(shift x * shift y * milnorKNegOne k * milnorKSymbol k w) := by
-        have e1 : shift x * milnorKSymbol k w * (shift y * milnorKSymbol k w) =
-            shift x * milnorKInvolution k (shift y) *
-              (milnorKSymbol k w * milnorKSymbol k w) := by
-          rw [mul_assoc (shift x), ← mul_assoc (milnorKSymbol k w) (shift y),
-            milnorKSymbol_mul_eq_milnorKInvolution_mul w (shift y)]
+    refine Stacks.MilnorKShift.ext ?_ ?_
+    · simp only [Stacks.MilnorKShift.main_mk, Stacks.MilnorKShift.main_mul, Stacks.MilnorKShift.shift_mul]
+      have h1 : Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * Stacks.MilnorKShift.main y =
+          Stacks.MilnorKShift.shift x * Stacks.milnorKInvolution k (Stacks.MilnorKShift.main y) * Stacks.milnorKSymbol k w := by
+        rw [mul_assoc, Stacks.milnorKSymbol_mul_eq_milnorKInvolution_mul, ← mul_assoc]
+      have h2 : Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * (Stacks.MilnorKShift.shift y * Stacks.milnorKSymbol k w) =
+          -(Stacks.MilnorKShift.shift x * Stacks.MilnorKShift.shift y * Stacks.milnorKNegOne k * Stacks.milnorKSymbol k w) := by
+        have e1 : Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * (Stacks.MilnorKShift.shift y * Stacks.milnorKSymbol k w) =
+            Stacks.MilnorKShift.shift x * Stacks.milnorKInvolution k (Stacks.MilnorKShift.shift y) *
+              (Stacks.milnorKSymbol k w * Stacks.milnorKSymbol k w) := by
+          rw [mul_assoc (Stacks.MilnorKShift.shift x), ← mul_assoc (Stacks.milnorKSymbol k w) (Stacks.MilnorKShift.shift y),
+            Stacks.milnorKSymbol_mul_eq_milnorKInvolution_mul w (Stacks.MilnorKShift.shift y)]
           noncomm_ring
-        rw [e1, milnorKSymbol_mul_self_eq, mul_neg, ← mul_assoc,
-          mul_assoc (shift x) (milnorKInvolution k (shift y)),
-          milnorKInvolution_mul_milnorKNegOne]
+        rw [e1, Stacks.milnorKSymbol_mul_self_eq, mul_neg, ← mul_assoc,
+          mul_assoc (Stacks.MilnorKShift.shift x) (Stacks.milnorKInvolution k (Stacks.MilnorKShift.shift y)),
+          Stacks.milnorKInvolution_mul_milnorKNegOne]
         noncomm_ring
-      calc main x * main y - (main x * shift y + shift x * milnorKInvolution k (main y) +
-              shift x * shift y * milnorKNegOne k) * milnorKSymbol k w
-          = main x * main y - main x * shift y * milnorKSymbol k w -
-              shift x * milnorKSymbol k w * main y +
-              shift x * milnorKSymbol k w * (shift y * milnorKSymbol k w) := by
+      calc Stacks.MilnorKShift.main x * Stacks.MilnorKShift.main y - (Stacks.MilnorKShift.main x * Stacks.MilnorKShift.shift y + Stacks.MilnorKShift.shift x * Stacks.milnorKInvolution k (Stacks.MilnorKShift.main y) +
+              Stacks.MilnorKShift.shift x * Stacks.MilnorKShift.shift y * Stacks.milnorKNegOne k) * Stacks.milnorKSymbol k w
+          = Stacks.MilnorKShift.main x * Stacks.MilnorKShift.main y - Stacks.MilnorKShift.main x * Stacks.MilnorKShift.shift y * Stacks.milnorKSymbol k w -
+              Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * Stacks.MilnorKShift.main y +
+              Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * (Stacks.MilnorKShift.shift y * Stacks.milnorKSymbol k w) := by
             rw [h1, h2]; noncomm_ring
-        _ = (main x - shift x * milnorKSymbol k w) *
-              (main y - shift y * milnorKSymbol k w) := by noncomm_ring
-    · simp only [main_mk, shift_mk, shift_mul, map_sub, map_mul,
-        milnorKInvolution_milnorKSymbol]
-      have h3 : shift x * milnorKSymbol k w * shift y =
-          shift x * milnorKInvolution k (shift y) * milnorKSymbol k w := by
-        rw [mul_assoc, milnorKSymbol_mul_eq_milnorKInvolution_mul, ← mul_assoc]
+        _ = (Stacks.MilnorKShift.main x - Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w) *
+              (Stacks.MilnorKShift.main y - Stacks.MilnorKShift.shift y * Stacks.milnorKSymbol k w) := by noncomm_ring
+    · simp only [Stacks.MilnorKShift.main_mk, Stacks.MilnorKShift.shift_mk, Stacks.MilnorKShift.shift_mul, map_sub, map_mul,
+        Stacks.milnorKInvolution_milnorKSymbol]
+      have h3 : Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w * Stacks.MilnorKShift.shift y =
+          Stacks.MilnorKShift.shift x * Stacks.milnorKInvolution k (Stacks.MilnorKShift.shift y) * Stacks.milnorKSymbol k w := by
+        rw [mul_assoc, Stacks.milnorKSymbol_mul_eq_milnorKInvolution_mul, ← mul_assoc]
       rw [sub_mul, h3]
       noncomm_ring
 
 /-- The `K^M_*(k)`-part of `twist w x` is `main x - shift x · {w}`. -/
-@[simp] theorem main_twist (w : kˣ) (x : MilnorKShift k) :
-    main (twist w x) = main x - shift x * milnorKSymbol k w := rfl
+@[simp] theorem _root_.Stacks.MilnorKShift.main_twist (w : kˣ) (x : Stacks.MilnorKShift k) :
+    Stacks.MilnorKShift.main (Stacks.MilnorKShift.twist w x) = Stacks.MilnorKShift.main x - Stacks.MilnorKShift.shift x * Stacks.milnorKSymbol k w := rfl
 
 /-- The `ξ`-part of `twist w x` is the `ξ`-part of `x`. -/
-@[simp] theorem shift_twist (w : kˣ) (x : MilnorKShift k) : shift (twist w x) = shift x := rfl
+@[simp] theorem _root_.Stacks.MilnorKShift.shift_twist (w : kˣ) (x : Stacks.MilnorKShift k) : Stacks.MilnorKShift.shift (Stacks.MilnorKShift.twist w x) = Stacks.MilnorKShift.shift x := rfl
 
 variable {k₁ k₂ : Type u} [Field k₁] [Field k₂]
 
 /-- The symbol `{-1}` is preserved by the maps induced by field homomorphisms. -/
-theorem milnorKRingMap_milnorKNegOne (φ : k₁ →+* k₂) :
-    milnorKRingMap φ (milnorKNegOne k₁) = milnorKNegOne k₂ := by
-  rw [milnorKNegOne_eq, milnorKRingMap_milnorKSymbol, milnorKNegOne_eq]
+theorem _root_.Stacks.MilnorKShift.milnorKRingMap_milnorKNegOne (φ : k₁ →+* k₂) :
+    Stacks.milnorKRingMap φ (Stacks.milnorKNegOne k₁) = Stacks.milnorKNegOne k₂ := by
+  rw [Stacks.milnorKNegOne_eq, Stacks.milnorKRingMap_milnorKSymbol, Stacks.milnorKNegOne_eq]
   congr 1
   ext
   simp
 
 /-- **The ring homomorphism `K^M_*(k₁) ⊕ K^M_*(k₁) ξ → K^M_*(k₂) ⊕ K^M_*(k₂) ξ` induced by a field
 homomorphism**, `a + b ξ ↦ φ_* a + φ_* b ξ`. -/
-def map (φ : k₁ →+* k₂) : MilnorKShift k₁ →+* MilnorKShift k₂ where
-  toFun x := mk (milnorKRingMap φ (main x)) (milnorKRingMap φ (shift x))
-  map_one' := ext (by simp) (by simp)
-  map_zero' := ext (by simp) (by simp)
-  map_add' x y := ext (by simp) (by simp)
-  map_mul' x y := ext (by simp) (by
-    simp only [shift_mk, main_mk, shift_mul, main_mul, map_add, map_mul,
-      Stacks.Chow.milnorKInvolution_milnorKRingMap, milnorKRingMap_milnorKNegOne])
+def _root_.Stacks.MilnorKShift.map (φ : k₁ →+* k₂) : Stacks.MilnorKShift k₁ →+* Stacks.MilnorKShift k₂ where
+  toFun x := Stacks.MilnorKShift.mk (Stacks.milnorKRingMap φ (Stacks.MilnorKShift.main x)) (Stacks.milnorKRingMap φ (Stacks.MilnorKShift.shift x))
+  map_one' := Stacks.MilnorKShift.ext (by simp) (by simp)
+  map_zero' := Stacks.MilnorKShift.ext (by simp) (by simp)
+  map_add' x y := Stacks.MilnorKShift.ext (by simp) (by simp)
+  map_mul' x y := Stacks.MilnorKShift.ext (by simp) (by
+    simp only [Stacks.MilnorKShift.shift_mk, Stacks.MilnorKShift.main_mk, Stacks.MilnorKShift.shift_mul, Stacks.MilnorKShift.main_mul, map_add, map_mul,
+      Stacks.Chow.milnorKInvolution_milnorKRingMap, Stacks.MilnorKShift.milnorKRingMap_milnorKNegOne])
 
 /-- The `K^M_*(k₂)`-part of `map φ x` is the image under `φ_*` of the `K^M_*(k₁)`-part of `x`. -/
-@[simp] theorem main_map (φ : k₁ →+* k₂) (x : MilnorKShift k₁) :
-    main (map φ x) = milnorKRingMap φ (main x) := rfl
+@[simp] theorem _root_.Stacks.MilnorKShift.main_map (φ : k₁ →+* k₂) (x : Stacks.MilnorKShift k₁) :
+    Stacks.MilnorKShift.main (Stacks.MilnorKShift.map φ x) = Stacks.milnorKRingMap φ (Stacks.MilnorKShift.main x) := rfl
 
 /-- The `ξ`-part of `map φ x` is the image under `φ_*` of the `ξ`-part of `x`. -/
-@[simp] theorem shift_map (φ : k₁ →+* k₂) (x : MilnorKShift k₁) :
-    shift (map φ x) = milnorKRingMap φ (shift x) := rfl
+@[simp] theorem _root_.Stacks.MilnorKShift.shift_map (φ : k₁ →+* k₂) (x : Stacks.MilnorKShift k₁) :
+    Stacks.MilnorKShift.shift (Stacks.MilnorKShift.map φ x) = Stacks.milnorKRingMap φ (Stacks.MilnorKShift.shift x) := rfl
 
 end MilnorKShift
 

@@ -50,6 +50,7 @@ equations between the components read through `doubleXIso₀` and `doubleXIso₁
 however it was constructed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits
@@ -63,6 +64,7 @@ public theorem ComplexShape.downNatRelOneZero : (ComplexShape.down ℕ).Rel 1 0 
 public theorem ComplexShape.upIntRelNegOneZero : (ComplexShape.up ℤ).Rel (-1) 0 := rfl
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -73,28 +75,28 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
 /-- The indices `e.f i₀` and `e.f i₁` of the ambient shape are distinct, because an embedding of
 complex shapes is injective on indices. -/
-public theorem _root_.ComplexShape.Embedding.ne_f (hne : i₀ ≠ i₁) : e.f i₀ ≠ e.f i₁ :=
+public theorem _root_.Stacks.ComplexShape.Embedding.ne_f (hne : i₀ ≠ i₁) : e.f i₀ ≠ e.f i₁ :=
   fun he ↦ hne (e.injective_f he)
 
 /-- The comparison morphism from the two-term complex in the shape `c'` to the extension along
 `e` of the two-term complex in the shape `c`. It is the identity on both nonzero terms, read
 through the canonical identifications. -/
 public noncomputable def doubleExtendHom :
-    double f (e.rel hi₀₁) ⟶ (double f hi₀₁).extend e :=
-  mkHomFromDouble (e.rel hi₀₁) (e.ne_f hne)
-    ((doubleXIso₀ f hi₀₁).inv ≫ ((double f hi₀₁).extendXIso e (i := i₀) rfl).inv)
-    ((doubleXIso₁ f hi₀₁ hne).inv ≫ ((double f hi₀₁).extendXIso e (i := i₁) rfl).inv)
+    HomologicalComplex.double f (e.rel hi₀₁) ⟶ (HomologicalComplex.double f hi₀₁).extend e :=
+  HomologicalComplex.mkHomFromDouble (e.rel hi₀₁) ((Stacks.ComplexShape.Embedding.ne_f e hne))
+    ((HomologicalComplex.doubleXIso₀ f hi₀₁).inv ≫ ((HomologicalComplex.double f hi₀₁).extendXIso e (i := i₀) rfl).inv)
+    ((HomologicalComplex.doubleXIso₁ f hi₀₁ hne).inv ≫ ((HomologicalComplex.double f hi₀₁).extendXIso e (i := i₁) rfl).inv)
     (by
-      rw [extend_d_eq (double f hi₀₁) e (i := i₀) (j := i₁) rfl rfl,
-        double_d f hi₀₁ hne]
+      rw [HomologicalComplex.extend_d_eq (HomologicalComplex.double f hi₀₁) e (i := i₀) (j := i₁) rfl rfl,
+        HomologicalComplex.double_d f hi₀₁ hne]
       simp)
     (fun k hk ↦ by
       by_cases hex : ∃ i, e.f i = k
       · obtain ⟨i, rfl⟩ := hex
-        rw [extend_d_eq (double f hi₀₁) e (i := i₁) (j := i) rfl rfl,
-          double_d_eq_zero₀ f hi₀₁ i₁ i hne.symm]
+        rw [HomologicalComplex.extend_d_eq (HomologicalComplex.double f hi₀₁) e (i := i₁) (j := i) rfl rfl,
+          HomologicalComplex.double_d_eq_zero₀ f hi₀₁ i₁ i hne.symm]
         simp
-      · exact ((double f hi₀₁).isZero_extend_X e k
+      · exact ((HomologicalComplex.double f hi₀₁).isZero_extend_X e k
           (fun i hi ↦ hex ⟨i, hi⟩)).eq_of_tgt _ _)
 
 /-- The component of `doubleExtendHom` in degree `e.f i₀` is the composite of the canonical
@@ -102,18 +104,18 @@ identifications of `X₀` with the terms in that degree. -/
 @[simp]
 public theorem doubleExtendHom_f₀ :
     (doubleExtendHom f e hi₀₁ hne).f (e.f i₀) =
-      (doubleXIso₀ f (e.rel hi₀₁)).hom ≫ (doubleXIso₀ f hi₀₁).inv ≫
-        ((double f hi₀₁).extendXIso e (i := i₀) rfl).inv :=
-  mkHomFromDouble_f₀ _ _ _ _ _ _
+      (HomologicalComplex.doubleXIso₀ f (e.rel hi₀₁)).hom ≫ (HomologicalComplex.doubleXIso₀ f hi₀₁).inv ≫
+        ((HomologicalComplex.double f hi₀₁).extendXIso e (i := i₀) rfl).inv :=
+  HomologicalComplex.mkHomFromDouble_f₀ _ _ _ _ _ _
 
 /-- The component of `doubleExtendHom` in degree `e.f i₁` is the composite of the canonical
 identifications of `X₁` with the terms in that degree. -/
 @[simp]
 public theorem doubleExtendHom_f₁ :
     (doubleExtendHom f e hi₀₁ hne).f (e.f i₁) =
-      (doubleXIso₁ f (e.rel hi₀₁) (e.ne_f hne)).hom ≫ (doubleXIso₁ f hi₀₁ hne).inv ≫
-        ((double f hi₀₁).extendXIso e (i := i₁) rfl).inv :=
-  mkHomFromDouble_f₁ _ _ _ _ _ _
+      (HomologicalComplex.doubleXIso₁ f (e.rel hi₀₁) ((Stacks.ComplexShape.Embedding.ne_f e hne))).hom ≫ (HomologicalComplex.doubleXIso₁ f hi₀₁ hne).inv ≫
+        ((HomologicalComplex.double f hi₀₁).extendXIso e (i := i₁) rfl).inv :=
+  HomologicalComplex.mkHomFromDouble_f₁ _ _ _ _ _ _
 
 /-- Every component of `doubleExtendHom` is an isomorphism: in the two degrees `e.f i₀` and
 `e.f i₁` it is a composite of canonical identifications, and in every other degree both its
@@ -124,13 +126,13 @@ public theorem isIso_doubleExtendHom_f (j : ι') :
   · subst h₀; rw [doubleExtendHom_f₀]; infer_instance
   by_cases h₁ : j = e.f i₁
   · subst h₁; rw [doubleExtendHom_f₁]; infer_instance
-  have hsrc : IsZero ((double f (e.rel hi₀₁)).X j) := isZero_double_X _ _ j h₀ h₁
-  have htgt : IsZero (((double f hi₀₁).extend e).X j) := by
+  have hsrc : IsZero ((HomologicalComplex.double f (e.rel hi₀₁)).X j) := HomologicalComplex.isZero_double_X _ _ j h₀ h₁
+  have htgt : IsZero (((HomologicalComplex.double f hi₀₁).extend e).X j) := by
     by_cases hex : ∃ i, e.f i = j
     · obtain ⟨i, rfl⟩ := hex
-      exact (isZero_double_X f hi₀₁ i (fun hi ↦ h₀ (congrArg e.f hi))
-        (fun hi ↦ h₁ (congrArg e.f hi))).of_iso ((double f hi₀₁).extendXIso e rfl)
-    · exact (double f hi₀₁).isZero_extend_X e j (fun i hi ↦ hex ⟨i, hi⟩)
+      exact (HomologicalComplex.isZero_double_X f hi₀₁ i (fun hi ↦ h₀ (congrArg e.f hi))
+        (fun hi ↦ h₁ (congrArg e.f hi))).of_iso ((HomologicalComplex.double f hi₀₁).extendXIso e rfl)
+    · exact (HomologicalComplex.double f hi₀₁).isZero_extend_X e j (fun i hi ↦ hex ⟨i, hi⟩)
   rw [hsrc.eq_of_src ((doubleExtendHom f e hi₀₁ hne).f j) (hsrc.iso htgt).hom]
   infer_instance
 
@@ -138,9 +140,9 @@ public theorem isIso_doubleExtendHom_f (j : ι') :
 in the shape `c`.** The same map `f : X₀ ⟶ X₁` presented in degrees `e.f i₀`, `e.f i₁` of the
 ambient shape, and presented in degrees `i₀`, `i₁` of `c` and then extended, agree. -/
 public noncomputable def doubleExtendIso :
-    double f (e.rel hi₀₁) ≅ (double f hi₀₁).extend e :=
+    HomologicalComplex.double f (e.rel hi₀₁) ≅ (HomologicalComplex.double f hi₀₁).extend e :=
   haveI : ∀ j, IsIso ((doubleExtendHom f e hi₀₁ hne).f j) := isIso_doubleExtendHom_f f e hi₀₁ hne
-  haveI := Hom.isIso_of_components (doubleExtendHom f e hi₀₁ hne)
+  haveI := HomologicalComplex.Hom.isIso_of_components (doubleExtendHom f e hi₀₁ hne)
   asIso (doubleExtendHom f e hi₀₁ hne)
 
 section Self
@@ -151,36 +153,36 @@ variable (D : HomologicalComplex C c)
 
 /-- The comparison from the two-term complex of a complex's own differential to the complex
 itself. It is the identity on both nonzero terms. -/
-public noncomputable def doubleSelfHom : double (D.d i₀ i₁) hi₀₁ ⟶ D :=
-  mkHomFromDouble hi₀₁ hne (𝟙 _) (𝟙 _) (by simp) (fun k hk ↦ by simp [hout k hk])
+public noncomputable def doubleSelfHom : HomologicalComplex.double (D.d i₀ i₁) hi₀₁ ⟶ D :=
+  HomologicalComplex.mkHomFromDouble hi₀₁ hne (𝟙 _) (𝟙 _) (by simp) (fun k hk ↦ by simp [hout k hk])
 
 /-- The component of `doubleSelfHom` in degree `i₀` is the canonical identification
 `doubleXIso₀`. -/
 @[simp]
 public theorem doubleSelfHom_f₀ :
-    (doubleSelfHom hi₀₁ hne D hout).f i₀ = (doubleXIso₀ (D.d i₀ i₁) hi₀₁).hom := by
-  rw [doubleSelfHom, mkHomFromDouble_f₀, Category.comp_id]
+    (doubleSelfHom hi₀₁ hne D hout).f i₀ = (HomologicalComplex.doubleXIso₀ (D.d i₀ i₁) hi₀₁).hom := by
+  rw [doubleSelfHom, HomologicalComplex.mkHomFromDouble_f₀, Category.comp_id]
 
 /-- The component of `doubleSelfHom` in degree `i₁` is the canonical identification
 `doubleXIso₁`. -/
 @[simp]
 public theorem doubleSelfHom_f₁ :
-    (doubleSelfHom hi₀₁ hne D hout).f i₁ = (doubleXIso₁ (D.d i₀ i₁) hi₀₁ hne).hom := by
-  rw [doubleSelfHom, mkHomFromDouble_f₁, Category.comp_id]
+    (doubleSelfHom hi₀₁ hne D hout).f i₁ = (HomologicalComplex.doubleXIso₁ (D.d i₀ i₁) hi₀₁ hne).hom := by
+  rw [doubleSelfHom, HomologicalComplex.mkHomFromDouble_f₁, Category.comp_id]
 
 /-- **A complex concentrated in two adjacent degrees is the two-term complex of its own
 differential.** -/
-public noncomputable def doubleSelfIso : double (D.d i₀ i₁) hi₀₁ ≅ D :=
+public noncomputable def doubleSelfIso : HomologicalComplex.double (D.d i₀ i₁) hi₀₁ ≅ D :=
   haveI : ∀ j, IsIso ((doubleSelfHom hi₀₁ hne D hout).f j) := by
     intro j
     by_cases h₀ : j = i₀
     · subst h₀; rw [doubleSelfHom_f₀]; infer_instance
     by_cases h₁ : j = i₁
     · subst h₁; rw [doubleSelfHom_f₁]; infer_instance
-    have hsrc : IsZero ((double (D.d i₀ i₁) hi₀₁).X j) := isZero_double_X _ _ j h₀ h₁
+    have hsrc : IsZero ((HomologicalComplex.double (D.d i₀ i₁) hi₀₁).X j) := HomologicalComplex.isZero_double_X _ _ j h₀ h₁
     rw [hsrc.eq_of_src ((doubleSelfHom hi₀₁ hne D hout).f j) (hsrc.iso (hsupport j h₀ h₁)).hom]
     infer_instance
-  haveI := Hom.isIso_of_components (doubleSelfHom hi₀₁ hne D hout)
+  haveI := HomologicalComplex.Hom.isIso_of_components (doubleSelfHom hi₀₁ hne D hout)
   asIso (doubleSelfHom hi₀₁ hne D hout)
 
 /-- The forward morphism of `doubleSelfIso` is `doubleSelfHom`. -/
@@ -196,40 +198,41 @@ the same two-term complexes placed in degrees `e.f i₀`, `e.f i₁` of the ambi
 the two morphisms have the same pair of components, read through the canonical identifications of
 the nonzero terms, then `ψ` is a quasi-isomorphism as soon as `φ` is. -/
 public theorem quasiIso_double_of_quasiIso_double [CategoryWithHomology C]
-    (φ : double f hi₀₁ ⟶ double g hi₀₁)
-    (ψ : double f (e.rel hi₀₁) ⟶ double g (e.rel hi₀₁))
-    (h₀ : (doubleXIso₀ f (e.rel hi₀₁)).inv ≫ ψ.f (e.f i₀) ≫ (doubleXIso₀ g (e.rel hi₀₁)).hom =
-      (doubleXIso₀ f hi₀₁).inv ≫ φ.f i₀ ≫ (doubleXIso₀ g hi₀₁).hom)
-    (h₁ : (doubleXIso₁ f (e.rel hi₀₁) (e.ne_f hne)).inv ≫ ψ.f (e.f i₁) ≫
-        (doubleXIso₁ g (e.rel hi₀₁) (e.ne_f hne)).hom =
-      (doubleXIso₁ f hi₀₁ hne).inv ≫ φ.f i₁ ≫ (doubleXIso₁ g hi₀₁ hne).hom)
+    (φ : HomologicalComplex.double f hi₀₁ ⟶ HomologicalComplex.double g hi₀₁)
+    (ψ : HomologicalComplex.double f (e.rel hi₀₁) ⟶ HomologicalComplex.double g (e.rel hi₀₁))
+    (h₀ : (HomologicalComplex.doubleXIso₀ f (e.rel hi₀₁)).inv ≫ ψ.f (e.f i₀) ≫ (HomologicalComplex.doubleXIso₀ g (e.rel hi₀₁)).hom =
+      (HomologicalComplex.doubleXIso₀ f hi₀₁).inv ≫ φ.f i₀ ≫ (HomologicalComplex.doubleXIso₀ g hi₀₁).hom)
+    (h₁ : (HomologicalComplex.doubleXIso₁ f (e.rel hi₀₁) ((Stacks.ComplexShape.Embedding.ne_f e hne))).inv ≫ ψ.f (e.f i₁) ≫
+        (HomologicalComplex.doubleXIso₁ g (e.rel hi₀₁) ((Stacks.ComplexShape.Embedding.ne_f e hne))).hom =
+      (HomologicalComplex.doubleXIso₁ f hi₀₁ hne).inv ≫ φ.f i₁ ≫ (HomologicalComplex.doubleXIso₁ g hi₀₁ hne).hom)
     [QuasiIso φ] : QuasiIso ψ := by
   have hsq : ψ ≫ (doubleExtendIso g e hi₀₁ hne).hom =
-      (doubleExtendIso f e hi₀₁ hne).hom ≫ extendMap φ e := by
-    apply from_double_hom_ext (f := f) (hi₀₁ := e.rel hi₀₁)
-    · rw [comp_f, comp_f, extendMap_f φ e (i := i₀) rfl]
+      (doubleExtendIso f e hi₀₁ hne).hom ≫ HomologicalComplex.extendMap φ e := by
+    apply HomologicalComplex.from_double_hom_ext (f := f) (hi₀₁ := e.rel hi₀₁)
+    · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, HomologicalComplex.extendMap_f φ e (i := i₀) rfl]
       change ψ.f (e.f i₀) ≫ (doubleExtendHom g e hi₀₁ hne).f (e.f i₀) =
         (doubleExtendHom f e hi₀₁ hne).f (e.f i₀) ≫ _
       rw [doubleExtendHom_f₀, doubleExtendHom_f₀]
-      rw [← cancel_epi (doubleXIso₀ f (e.rel hi₀₁)).inv]
+      rw [← cancel_epi (HomologicalComplex.doubleXIso₀ f (e.rel hi₀₁)).inv]
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
       slice_lhs 1 3 => rw [h₀]
       simp
-    · rw [comp_f, comp_f, extendMap_f φ e (i := i₁) rfl]
+    · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, HomologicalComplex.extendMap_f φ e (i := i₁) rfl]
       change ψ.f (e.f i₁) ≫ (doubleExtendHom g e hi₀₁ hne).f (e.f i₁) =
         (doubleExtendHom f e hi₀₁ hne).f (e.f i₁) ≫ _
       rw [doubleExtendHom_f₁, doubleExtendHom_f₁]
-      rw [← cancel_epi (doubleXIso₁ f (e.rel hi₀₁) (e.ne_f hne)).inv]
+      rw [← cancel_epi (HomologicalComplex.doubleXIso₁ f (e.rel hi₀₁) ((Stacks.ComplexShape.Embedding.ne_f e hne))).inv]
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
       slice_lhs 1 3 => rw [h₁]
       simp
-  have hψ : ψ = (doubleExtendIso f e hi₀₁ hne).hom ≫ extendMap φ e ≫
+  have hψ : ψ = (doubleExtendIso f e hi₀₁ hne).hom ≫ HomologicalComplex.extendMap φ e ≫
       (doubleExtendIso g e hi₀₁ hne).inv := by
     rw [← Category.assoc, ← hsq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have : QuasiIso (extendMap φ e) := (quasiIso_extendMap_iff φ e).mpr inferInstance
+  have : QuasiIso (HomologicalComplex.extendMap φ e) := (HomologicalComplex.quasiIso_extendMap_iff φ e).mpr inferInstance
   rw [hψ]
   infer_instance
 
 end HomologicalComplex
 
 end
+end Stacks

@@ -53,9 +53,10 @@ component of the filling 2-morphism has to be computed.
 * [Stacks Project, Tag 0CLN](https://stacks.math.columbia.edu/tag/0CLN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.Bicategory.InducedBicategory
@@ -73,7 +74,7 @@ the fibre is a groupoid. -/
 private theorem isIso_and_isHomLift_inv_of_fiber_isGroupoid {𝒮 𝒞 : Type*} [Category 𝒮]
     [Category 𝒞] {p : 𝒮 ⥤ 𝒞} {U : 𝒞} (hg : IsGroupoid (p.Fiber U)) {a b : 𝒮} (φ : a ⟶ b)
     (h : p.IsHomLift (𝟙 U) φ) : ∃ _ : IsIso φ, p.IsHomLift (𝟙 U) (inv φ) := by
-  have := Functor.isIso_of_fiber_isGroupoid hg φ h
+  have := CategoryTheory.Functor.isIso_of_fiber_isGroupoid hg φ h
   exact ⟨this, IsHomLift.lift_id_inv_isIso p U φ⟩
 
 /-- The canonical arrow of `q.x` at the unit object of the generic point of `e` lies over the
@@ -82,7 +83,7 @@ private theorem isHomLift_map_x_canonical (q : ValuativeSquare B S hS f)
     (e : q.DominatingExtension) :
     𝒳.val.val.p.IsHomLift e.genericOver (q.x.hom.map (Over.mkIdTerminal.from
       (e.k.hom.obj (Over.mk (𝟙 (dominatingGenericObject B e)))))) :=
-  Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒳.val.val.p e.genericOver
+  CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒳.val.val.p e.genericOver
     (H := q.x.hom) _ (Functor.congr_obj e.k_canonical _)
 
 /-- The canonical arrow of `q.y` at the unit object of the special point of `e` lies over the
@@ -91,7 +92,7 @@ private theorem isHomLift_map_y_canonical (q : ValuativeSquare B S hS f)
     (e : q.DominatingExtension) :
     𝒴.val.val.p.IsHomLift e.specialOver (q.y.hom.map (Over.mkIdTerminal.from
       (e.a.hom.obj (Over.mk (𝟙 (dominatingSpecialObject B e)))))) :=
-  Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒴.val.val.p e.specialOver
+  CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒴.val.val.p e.specialOver
     (H := q.y.hom) _ (Functor.congr_obj e.a_canonical _)
 
 /-- **A compatible span produces a dotted arrow.** Let `e` be a dominating extension of a
@@ -107,7 +108,7 @@ theorem nonempty_dottedArrow_of_span (q : ValuativeSquare B S hS f)
     (b : f.hom.hom.obj ZR ⟶ q.y.hom.obj (Over.mk (𝟙 _)))
     (hb : 𝒴.val.val.p.IsHomLift e.specialOver b)
     (h : f.hom.hom.map n ≫ pointLink B q = f.hom.hom.map m ≫ b) :
-    Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
+    Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
   let zK : Over (dominatingGenericObject B e) := Over.mk (𝟙 (dominatingGenericObject B e))
   let zR : Over (dominatingSpecialObject B e) := Over.mk (𝟙 (dominatingSpecialObject B e))
   let cK := q.x.hom.map (Over.mkIdTerminal.from (e.k.hom.obj zK))
@@ -136,7 +137,7 @@ theorem nonempty_dottedArrow_of_span (q : ValuativeSquare B S hS f)
       ((outerSquare B q e).γ.hom.app zK) := (outerSquare B q e).γ.hom.isHomLift' zK
   have ht : 𝒴.val.val.p.IsHomLift e.genericMap
       ((outerSquare B q e).y.hom.map (Over.mkIdTerminal.from (e.j.hom.obj zK))) :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒴.val.val.p e.genericMap
+    CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒴.val.val.p e.genericMap
       (H := (outerSquare B q e).y.hom) _ (Functor.congr_obj e.j_canonical zK)
   have := hγ
   have := hβ
@@ -146,7 +147,7 @@ theorem nonempty_dottedArrow_of_span (q : ValuativeSquare B S hS f)
   have hr : 𝒴.val.val.p.IsHomLift e.genericMap
       ((outerSquare B q e).y.hom.map (Over.mkIdTerminal.from (e.j.hom.obj zK)) ≫ β) :=
     IsHomLift.comp_lift_id_right _ e.genericMap _ _
-  refine CatFiberedInGroupoids.nonempty_dottedArrow_of_fiberObj e.genericMap
+  refine CategoryTheory.CatFiberedInGroupoids.nonempty_dottedArrow_of_fiberObj e.genericMap
     e.j_canonical ZR (IsHomLift.codomain_eq _ e.genericMap m) m₀ hm₀ β hβ ?_
   change (outerSquare B q e).γ.hom.app zK ≫ f.hom.hom.map m₀ =
     (outerSquare B q e).y.hom.map (Over.mkIdTerminal.from (e.j.hom.obj zK)) ≫ β
@@ -170,7 +171,7 @@ edges of the extension and a morphism of `𝒴` over its lower edge, compatible 
 `q`. -/
 theorem exists_span_of_dottedArrow (q : ValuativeSquare B S hS f)
     (e : q.DominatingExtension)
-    (d : DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) :
+    (d : CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) :
     ∃ (ZK ZR : 𝒳.val.val.obj) (n : ZK ⟶ q.x.hom.obj (Over.mk (𝟙 _)))
       (m : ZK ⟶ ZR) (b : f.hom.hom.obj ZR ⟶ q.y.hom.obj (Over.mk (𝟙 _))),
       𝒳.val.val.p.IsHomLift e.genericOver n ∧
@@ -193,7 +194,7 @@ theorem exists_span_of_dottedArrow (q : ValuativeSquare B S hS f)
     (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid (dominatingSpecialObject B e)) _ hβ
   have ht : 𝒳.val.val.p.IsHomLift e.genericMap
       (d.a.hom.map (Over.mkIdTerminal.from (e.j.hom.obj zK))) :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒳.val.val.p e.genericMap
+    CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_of_eq 𝒳.val.val.p e.genericMap
       (H := d.a.hom) _ (Functor.congr_obj e.j_canonical zK)
   have := hαinv
   have := hβinv
@@ -226,3 +227,4 @@ theorem exists_span_of_dottedArrow (q : ValuativeSquare B S hS f)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

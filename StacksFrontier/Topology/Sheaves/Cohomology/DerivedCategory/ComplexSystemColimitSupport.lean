@@ -53,7 +53,7 @@ part of `colim F` is the colimit of the degree-`n` parts.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 
@@ -188,10 +188,10 @@ theorem isIso_mapHomologicalComplexAdjunction_counit_app_colimit
       ((jShriek (W α) (underlyingRingSheaf X)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (I α))
     (hWV : ∀ α : E, W α ≤ V) :
-    IsIso ((Adjunction.mapHomologicalComplexAdjunction
+    IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).counit.app
         (colimit F)) := by
-  have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+  have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (jShriekAdjunction V (underlyingRingSheaf X))
         (ComplexShape.up ℤ)).counit.app (colimit F)).f n) := fun n => by
     change IsIso ((jShriekAdjunction V (underlyingRingSheaf X)).counit.app ((colimit F).X n))
@@ -210,7 +210,7 @@ def glueingComplexSupportIso
     (hWV : ∀ α : E, W α ≤ V) :
     ((jShriek V (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (glueingComplexOver V F) ≅ colimit F :=
-  @asIso _ _ _ _ ((Adjunction.mapHomologicalComplexAdjunction
+  @asIso _ _ _ _ ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).counit.app (colimit F))
     (isIso_mapHomologicalComplexAdjunction_counit_app_colimit V W F I hsupp hWV)
 

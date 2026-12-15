@@ -60,15 +60,17 @@ morphisms `ψ̃^*Ω_{χ̃} ⟶ (Ω_{U/W})^a`.  There are two useful ways to tran
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transpose
 
@@ -111,9 +113,9 @@ one by Stacks 03DU (4), followed by the equivalence of module categories of Stac
 def representedAssociatedModuleAdjunction (U : BigFppfOver B S hS) :
     representedAssociatedModule B S hS U (schemeSpace U).property ⊣
       (representedModuleSiteEquivalence B S hS U).inverse ⋙
-        _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  (AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).comp
     (representedModuleSiteEquivalence B S hS U).toAdjunction
 
@@ -121,13 +123,13 @@ def representedAssociatedModuleAdjunction (U : BigFppfOver B S hS) :
 along the morphism of schemes underlying `ψ`, then transport it to the small étale site of the
 represented algebraic space. -/
 def representedAssociatedModulePullbackAdjunction {U V : BigFppfOver B S hS} (ψ : U ⟶ V) :
-    Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ) ⋙
         representedAssociatedModule B S hS U (schemeSpace U).property ⊣
       ((representedModuleSiteEquivalence B S hS U).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⋙
-        Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map ψ) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map ψ)).comp
+        AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map ψ) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map ψ)).comp
     (representedAssociatedModuleAdjunction B S hS U)
 
 /-- The other composite left adjoint round the square of Stacks 03LC (1): transport a Zariski
@@ -138,7 +140,7 @@ def representedAssociatedModuleSpacePullbackAdjunction {U V : BigFppfOver B S hS
         modulePullback B S hS (schemeSpaceMap ψ) ⊣
       modulePushforward B S hS (schemeSpaceMap ψ) ⋙
         ((representedModuleSiteEquivalence B S hS V).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :=
   (representedAssociatedModuleAdjunction B S hS V).comp
     (modulePullbackAdjunction B S hS (schemeSpaceMap ψ))
@@ -151,7 +153,7 @@ theorem eq_of_postcomp_universalRelativeDerivation {U V W : BigFppfOver B S hS}
     (ψ : U ⟶ V) (χ : V ⟶ W)
     {G : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property}
     {u₁ u₂ : (representedAssociatedModule B S hS U (schemeSpace U).property).obj
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map χ))) ⟶ G}
     (h : (Scheme.Hom.universalRelativeDerivation
             ((BigFppfOver.toScheme B S hS).map χ)).postcomp
@@ -180,10 +182,10 @@ theorem homEquiv_representedAssociatedModule_map_schemeChartDifferentialsMap
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map χ)) _
         ((representedAssociatedModule B S hS U (schemeSpace U).property).map
           (schemeChartDifferentialsMap B S hS ψ χ)) =
-      (Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             ((BigFppfOver.toScheme B S hS).map ψ)).homEquiv _ _
           (schemeChartDifferentialsMap B S hS ψ χ) ≫
-        (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map ψ)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map ψ)).map
           ((representedAssociatedModuleAdjunction B S hS U).unit.app
             (Scheme.Hom.relativeDifferentials
               ((BigFppfOver.toScheme B S hS).map (ψ ≫ χ)))) := by
@@ -205,3 +207,4 @@ end AssociatedAdjunction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

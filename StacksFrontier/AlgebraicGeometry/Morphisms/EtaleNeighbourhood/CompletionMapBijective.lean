@@ -29,9 +29,10 @@ The criterion used for bijectivity of the induced map on completions is
 because `Ideal.quotientMap` of a surjection onto the image ideal is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v
 
@@ -71,25 +72,27 @@ public theorem IsLocalRing.map_maximalIdeal_eq_of_bijective
     (IsUnit.map f (IsLocalRing.notMem_maximalIdeal.mp ha))
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A morphism of schemes inducing an isomorphism of local rings at a point induces a bijection
 of the completed local rings there. -/
-public theorem bijective_completionMapAt_of_isIso_stalkMap {X' X : Scheme.{u}} (j : X' ⟶ X)
+public theorem bijective_completionMapAt_of_isIso_stalkMap {X' X : AlgebraicGeometry.Scheme.{u}} (j : X' ⟶ X)
     {x' : X'} {x : X} (hj : j x' = x) [IsIso (j.stalkMap x')] :
-    Function.Bijective (j.completionMapAt hj) := by
+    Function.Bijective ((completionMapAt j hj)) := by
   have hiso : IsIso ((X.presheaf.stalkCongr (.of_eq hj.symm)).hom ≫ j.stalkMap x') :=
     IsIso.comp_isIso' inferInstance inferInstance
-  have hbij : Function.Bijective (j.stalkHomAt hj) :=
+  have hbij : Function.Bijective ((stalkHomAt j hj)) :=
     (ConcreteCategory.isIso_iff_bijective
       ((X.presheaf.stalkCongr (.of_eq hj.symm)).hom ≫ j.stalkMap x')).mp hiso
-  have hloc : IsLocalHom (j.stalkHomAt hj) := inferInstance
-  have hmap : (maximalIdeal (X.presheaf.stalk x)).map (j.stalkHomAt hj) =
+  have hloc : IsLocalHom ((stalkHomAt j hj)) := inferInstance
+  have hmap : (maximalIdeal (X.presheaf.stalk x)).map ((stalkHomAt j hj)) =
       maximalIdeal (X'.presheaf.stalk x') :=
     IsLocalRing.map_maximalIdeal_eq_of_bijective _ hbij
-  have := bijective_adicCompletionMap_of_bijective (j.stalkHomAt hj) hbij
+  have := bijective_adicCompletionMap_of_bijective ((stalkHomAt j hj)) hbij
     (maximalIdeal (X.presheaf.stalk x)) (maximalIdeal (X'.presheaf.stalk x')) hmap
   exact this
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

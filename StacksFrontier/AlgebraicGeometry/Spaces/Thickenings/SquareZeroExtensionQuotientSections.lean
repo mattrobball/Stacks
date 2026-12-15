@@ -35,15 +35,17 @@ by which the proof of Stacks 05ZT compares the structure sheaf of `X'` with the 
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (P : Presentation B S hS X.obj X.property)
   (hU : B.Contains (E.chartRealizedScheme (presentationChart P)))
@@ -120,3 +122,4 @@ theorem chartRealizedSchemeΓIso_hom (W : SmallEtale B S hS X.obj) :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

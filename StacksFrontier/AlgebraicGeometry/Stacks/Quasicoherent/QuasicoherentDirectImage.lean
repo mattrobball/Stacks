@@ -105,13 +105,15 @@ and the library proves that at module universe `u`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `QCoh(𝒪_𝒳)`, the quasi-coherent modules of **Stacks 06WG** on the fppf site of an algebraic
 stack, at the module universe `u` of the schemes. -/
@@ -132,7 +134,7 @@ algebraic stacks carries `QCoh(𝒪_𝒴)` into `QCoh(𝒪_𝒳)`, by
 def quasicoherentPullback : quasicoherentModules B S hS 𝒴 ⥤ quasicoherentModules B S hS 𝒳 :=
   ObjectProperty.lift _ (quasicoherentInclusion B S hS 𝒴 ⋙ fppfModulesPullback B S hS f)
     fun M => isQuasicoherentOnSite_modulePullback_univ.{u, u + 1, u, u} B S hS _ _ _ _ _
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) M.obj M.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) M.obj M.property
 
 /-- The inverse image of quasi-coherent modules followed by the inclusion is the inclusion
 followed by the inverse image of modules. -/
@@ -259,7 +261,7 @@ attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
 module universe `u`: `CategoryTheory.DeltaFunctor` of the right derived functors of
 `AlgebraicGeometry.Stack.fppfModulesPushforward`. -/
 def fppfModulesHigherDirectImageDeltaFunctor :
-    DeltaFunctor (Stack.fppfModules B S hS 𝒳) (Stack.fppfModules B S hS 𝒴) :=
+    CategoryTheory.DeltaFunctor (Stack.fppfModules B S hS 𝒳) (Stack.fppfModules B S hS 𝒴) :=
   letI := HasDerivedCategory.standard (Stack.fppfModules B S hS 𝒳)
   letI := HasDerivedCategory.standard (Stack.fppfModules B S hS 𝒴)
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
@@ -277,8 +279,8 @@ theorem fppfModulesHigherDirectImageDeltaFunctor_functor (n : ℕ) :
 
 variable (hsep𝒳 : HasSeparator (quasicoherentModules B S hS 𝒳))
   (hsep : HasSeparator (quasicoherentModules B S hS 𝒴))
-  [(lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴).IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴))]
   (hi𝒳 : ∀ M, lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳
     ((quasicoherentInclusion B S hS 𝒳).obj M))
   (hi𝒴 : ∀ M, lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴
@@ -302,7 +304,7 @@ coreflective in the weak Serre class `LQCoh^fbc(𝒪_𝒳)` with a right exact c
 @[instance_reducible]
 def abelianQuasicoherentModulesOfInputs : Abelian (quasicoherentModules B S hS 𝒳) :=
   letI := (coheratorAdjunctionOfSeparator B S hS 𝒳 hsep𝒳).right_adjoint_additive
-  DeltaFunctor.abelianOfCoreflectionOnClass
+  CategoryTheory.DeltaFunctor.abelianOfCoreflectionOnClass
     (coheratorAdjunctionOfSeparator B S hS 𝒳 hsep𝒳) _ hi𝒳
 
 include hi𝒳 hi𝒴 hD hDQ in
@@ -313,11 +315,11 @@ exact on it (**Stacks 0779**), the higher direct images preserve it (**Stacks 07
 carry the objects killed by the coherator to objects killed by the coherator (**Stacks 0779**,
 **Stacks 0775**). -/
 def quasicoherentHigherDirectImageDeltaFunctorOfInputs :
-    DeltaFunctor (quasicoherentModules B S hS 𝒳) (quasicoherentModules B S hS 𝒴) :=
+    CategoryTheory.DeltaFunctor (quasicoherentModules B S hS 𝒳) (quasicoherentModules B S hS 𝒴) :=
   letI := (coheratorAdjunctionOfSeparator B S hS 𝒳 hsep𝒳).right_adjoint_additive
   letI := (coheratorAdjunctionOfSeparator B S hS 𝒴 hsep).right_adjoint_additive
-  DeltaFunctor.ofIso
-    (DeltaFunctor.ofCoreflections (coheratorAdjunctionOfSeparator B S hS 𝒳 hsep𝒳) _ hi𝒳
+  CategoryTheory.DeltaFunctor.ofIso
+    (CategoryTheory.DeltaFunctor.ofCoreflections (coheratorAdjunctionOfSeparator B S hS 𝒳 hsep𝒳) _ hi𝒳
       (coheratorAdjunctionOfSeparator B S hS 𝒴 hsep) _ hi𝒴
       (fppfModulesHigherDirectImageDeltaFunctor B S hS f) hD hDQ)
     (quasicoherentHigherDirectImageOfSeparator B S hS f hsep) (fun n ↦
@@ -328,3 +330,4 @@ def quasicoherentHigherDirectImageDeltaFunctorOfInputs :
 end DeltaFunctor
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

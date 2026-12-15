@@ -44,6 +44,7 @@ its derived pullback to `Z` is the module associated with `𝒪(W) ⊗^L_{𝒪(V
 * [Stacks Project, Tag 08IR](https://stacks.math.columbia.edu/tag/08IR)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -55,13 +56,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pushforwardOnHomotopy
   sourceQuasiIso)
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- **Tor independent extension of scalars of an algebra.**  If `A` and `B` are Tor independent
 over `R`, the derived extension of scalars `A ⊗^L_R B` is computed by `A ⊗_R B`: the comparison
@@ -83,15 +85,16 @@ theorem isIso_comparison_app_restrictScalars_single_of_torIndependent
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
 variable {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- **The comparison of Stacks 06YY on associated modules.**  For `g : U' ⟶ U` with affine
@@ -153,9 +156,9 @@ independent over `𝒪(V)`. -/
 theorem torIndependent_appTop_of_torIndependent (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hTor : TorIndependent X.property Y'.property Y.property f.hom g.hom)
     (Z : SmallEtale B S hS X.obj) (W : SmallEtale B S hS Y'.obj) (V : SmallEtale B S hS Y.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Z))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y'.obj).obj W))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Z))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y'.obj).obj W))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))]
     (b : (SmallEtale.toOver B S hS X.obj).obj Z ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
     (c : (SmallEtale.toOver B S hS Y'.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
     (hb : Z.obj.hom ≫ f.hom = yoneda.map b ≫ V.obj.hom)
@@ -188,7 +191,7 @@ theorem torIndependent_appTop_of_torIndependent (f : X ⟶ Y) (g : Y' ⟶ Y)
       ((BigFppfOver.toScheme B S hS).map b) ⁻¹ᵁ ⊤ := by simp
   have hcrit := ((torIndependent_tfae ((BigFppfOver.toScheme B S hS).map c)
     ((BigFppfOver.toScheme B S hS).map b)).out 1 2).mp h₄
-  have h₅ := hcrit ⊤ (isAffineOpen_top _) ⊤ (isAffineOpen_top _) ⊤ (isAffineOpen_top _) hW hZ
+  have h₅ := hcrit ⊤ (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) hW hZ
   have key : ∀ (α : Γ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj V), ⊤) ⟶
         Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y'.obj).obj W), ⊤))
@@ -211,7 +214,7 @@ theorem torIndependent_appTop_of_torIndependent (f : X ⟶ Y) (g : Y' ⟶ Y)
     let := (representedAffineCommRingCatHom B S hS c).hom.toAlgebra
     let := (representedAffineCommRingCatHom B S hS b).hom.toAlgebra
     exact (RingTheory.TorIndependence.torIndependent_iff_isZero_tor _ _ _).2 h
-  exact key _ _ (Scheme.Hom.appLE_eq_app _) (Scheme.Hom.appLE_eq_app _) h₅
+  exact key _ _ (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _) (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _) h₅
 
 /-- The homotopy-category pullback of `g_*𝒪_{Y'}` along `v` is `v^*g_*𝒪_{Y'}` in degree `0`. -/
 private def pullbackPushforwardUnitHomotopyIso (g : Y' ⟶ Y) {T : BigFppfOver B S hS}
@@ -242,8 +245,8 @@ of affine representables.  The restriction of `g_*𝒪_{Y'}` to `V` is the modul
 the `𝒪(V)`-module `𝒪(W)`. -/
 theorem nonempty_pullbackModules_pushforwardModules_unit_iso (g : Y' ⟶ Y)
     (hg : IsAffineHom B S hS g.hom) {T T' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (v : representedAlgebraicSpace B S hS T ⟶ Y) (hv : IsEtale B S hS v.hom)
     (hvr : yoneda.relativelyRepresentable v.hom) (c : T' ⟶ T)
     (v' : representedAlgebraicSpace B S hS T' ⟶ Y')
@@ -322,9 +325,9 @@ theorem nonempty_pullbackModules_pushforwardModules_unit_iso (g : Y' ⟶ Y)
 `𝒪(V)`.  Then `Lb^*(v^*g_*𝒪_{Y'}) ⟶ b^*(v^*g_*𝒪_{Y'})` is an isomorphism. -/
 theorem isIso_smallEtaleDerivedModulePullbackComparison_app_pullback_pushforwardStructure
     (g : Y' ⟶ Y) (hg : IsAffineHom B S hS g.hom) {T T' Z : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
     (v : representedAlgebraicSpace B S hS T ⟶ Y) (hv : IsEtale B S hS v.hom)
     (hvr : yoneda.relativelyRepresentable v.hom) (c : T' ⟶ T)
     (v' : representedAlgebraicSpace B S hS T' ⟶ Y')
@@ -377,12 +380,12 @@ theorem isIso_smallEtaleDerivedModulePullbackComparison_app_pushforwardStructure
   obtain ⟨T, hT, ⟨e⟩⟩ := hY
   let V : SmallEtale B S hS Y.obj :=
     ⟨CostructuredArrow.mk e.inv, isEtaleChart_of_isIso B S hS T e.inv⟩
-  have hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) :=
+  have hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) :=
     hT
   let W := (smallBaseChange B S hS g hrg).obj V
-  have hW' : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj W) :=
+  have hW' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj W) :=
     isAffine_smallBaseChange_obj B S hS g hrg hg V hV
-  have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y'.obj).obj W)) :=
     hW'
   let c : (SmallEtale.toOver B S hS Y'.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V :=
@@ -398,7 +401,7 @@ theorem isIso_smallEtaleDerivedModulePullbackComparison_app_pushforwardStructure
   have hvr : yoneda.relativelyRepresentable v.hom := relativelyRepresentable_chartToSpace B S hS Y V
   refine isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace B S hS
     (SmallEtale.coversTop_affineCharts B S hS X.obj) _ fun ⟨Z, hZ⟩ => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Z)) := hZ
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj Z)) := hZ
   let u : representedAlgebraicSpace B S hS ((SmallEtale.toOver B S hS X.obj).obj Z) ⟶ X :=
     ObjectProperty.homMk Z.obj.hom
   have hu : IsEtale B S hS u.hom := isEtale_chartToSpace B S hS X Z
@@ -436,3 +439,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

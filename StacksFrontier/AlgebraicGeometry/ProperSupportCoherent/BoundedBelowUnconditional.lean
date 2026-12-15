@@ -69,17 +69,17 @@ This is `derivedCategoryBPlus_derivedPushforward_of_isGE` with its appeal to [St
 supplied by `AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase`,
 a theorem. -/
 @[ega "III 3.2.4" "special case", sga "6 III 2.2.1" "first assertion"]
-theorem derivedCategoryBPlus_derivedPushforward_of_properSupp_of_isGE [IsNoetherian S]
+theorem derivedCategoryBPlus_derivedPushforward_of_properSupp_of_isGE [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (b : ℤ) (hGE : E.IsGE b) :
-    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) :=
   derivedCategoryBPlus_derivedPushforward_of_isGE f E hcoh hsupp
-    _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase b hGE
+    ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase b hGE
 
 /-- **[Stacks, Tag 0D0B].** Let `S` be a Noetherian scheme, let `f : X ⟶ S` be a morphism of
 schemes which is locally of finite type and let `E` be an object of `D^+_Coh(𝒪_X)` such that the
@@ -93,16 +93,16 @@ theorem. -/
   ega "III 3.2.1" "Noetherian target",
   ega "III 3.2.4" "special case",
   ega "III 4.1.10" "more general"]
-theorem derivedCategoryBPlus_derivedPushforward_of_properSupp [IsNoetherian S]
+theorem derivedCategoryBPlus_derivedPushforward_of_properSupp [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hE : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent) E)
+    (hE : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) E)
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hE.2 j).isFiniteType⟩) :
-    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) :=
   derivedCategoryBPlus_derivedPushforward_of_isProperOver_supp f E hE hsupp
-    _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
+    ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
 
 end Stacks.AlgebraicGeometry.ProperSupportCoherent
 

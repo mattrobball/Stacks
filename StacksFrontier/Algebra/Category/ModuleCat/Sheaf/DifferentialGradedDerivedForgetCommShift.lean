@@ -29,13 +29,15 @@ with `homotopyForget A`.
   image of a module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -101,3 +103,4 @@ theorem derivedForget_commShiftIso_hom_app_quotient (n : ℤ)
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

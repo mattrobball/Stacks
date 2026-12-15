@@ -28,13 +28,15 @@ exceptional subscheme is the inverse image of the exceptional subscheme of each.
 * [Stacks Project, Tag 0A0N](https://stacks.math.columbia.edu/tag/0A0N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a quasi-compact and quasi-separated scheme, let `I` be a quasi-coherent ideal sheaf
 of finite type on `X`, and let `b₁ : X₁ ⟶ X` and `b₂ : X₂ ⟶ X` be the modifications of two almost
@@ -44,13 +46,13 @@ modification `b : X' ⟶ X` together with closed immersions `i₁ : X' ⟶ X₁`
 of `b₁` and of `b₂`. -/
 @[stacks 0EVB]
 public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
-    {X X₁ X₂ : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+    {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
     (I : X.IdealSheafData) (hI : Scheme.IdealSheafData.IsFiniteType I)
     (b₁ : X₁ ⟶ X) (b₂ : X₂ ⟶ X)
     (h₁ : IsAlmostBlowUpSquare I b₁) (h₂ : IsAlmostBlowUpSquare I b₂) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X) (i₁ : X' ⟶ X₁) (i₂ : X' ⟶ X₂),
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X) (i₁ : X' ⟶ X₁) (i₂ : X' ⟶ X₂),
       IsAlmostBlowUpSquare I b ∧
-        IsClosedImmersion i₁ ∧ IsClosedImmersion i₂ ∧
+        AlgebraicGeometry.IsClosedImmersion i₁ ∧ AlgebraicGeometry.IsClosedImmersion i₂ ∧
         i₁ ≫ b₁ = b ∧ i₂ ≫ b₂ = b ∧
         I.comap b = (I.comap b₁).comap i₁ ∧
         I.comap b = (I.comap b₂).comap i₂ := by
@@ -62,11 +64,11 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
   let C := Stacks.Flatness.FinitePresentationSubscheme K
   let D := Stacks.Flatness.subschemeDiagram K
   have : IsFiltered C := Stacks.Flatness.finitePresentationSubscheme_isFiltered K
-  have hdom {Y : Scheme.{u}} {b : Y ⟶ X} (h : IsAlmostBlowUpSquare I b) :
-      IsProper b ∧ CompactSpace Y ∧ QuasiSeparatedSpace Y :=
+  have hdom {Y : AlgebraicGeometry.Scheme.{u}} {b : Y ⟶ X} (h : IsAlmostBlowUpSquare I b) :
+      AlgebraicGeometry.IsProper b ∧ CompactSpace Y ∧ QuasiSeparatedSpace Y :=
     have := h.proper
-    ⟨this, (quasiCompact_iff_compactSpace b).mp inferInstance,
-      quasiSeparatedSpace_of_quasiSeparated b⟩
+    ⟨this, (AlgebraicGeometry.quasiCompact_iff_compactSpace b).mp inferInstance,
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated b⟩
   obtain ⟨_, _, _⟩ := hdom h₁
   let c := Stacks.Flatness.subschemeCone K
   have hc : IsLimit c := Stacks.Flatness.isLimitSubschemeCone K
@@ -81,28 +83,28 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     dsimp only [f₂]
     rw [Category.assoc, ← hqleft]
     exact Over.w q
-  let fPB : K.subscheme ⟶ pullback b₁ b₂ := pullback.lift K.subschemeι f₂ hf₂.symm
+  let fPB : K.subscheme ⟶ Limits.pullback b₁ b₂ := pullback.lift K.subschemeι f₂ hf₂.symm
   let fOver : c.pt ⟶ Over.mk (pullback.fst b₁ b₂) :=
     Over.homMk fPB (by
       change fPB ≫ pullback.fst b₁ b₂ = K.subschemeι
       simp [fPB])
   have hCompactStage (J : C) : CompactSpace J.val.subscheme :=
-    (quasiCompact_iff_compactSpace J.val.subschemeι).mp inferInstance
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace J.val.subschemeι).mp inferInstance
   have hQSStage (J : C) : QuasiSeparatedSpace J.val.subscheme :=
-    quasiSeparatedSpace_of_quasiSeparated J.val.subschemeι
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated J.val.subschemeι
   have hCompactObj (j : Cᵒᵖ) : CompactSpace (D.obj j).left := by
     change CompactSpace j.unop.val.subscheme
     infer_instance
   have hQSObj (j : Cᵒᵖ) : QuasiSeparatedSpace (D.obj j).left := by
     change QuasiSeparatedSpace j.unop.val.subscheme
     infer_instance
-  have hClosed {i j : Cᵒᵖ} (g : i ⟶ j) : IsClosedImmersion (D.map g).left := by
+  have hClosed {i j : Cᵒᵖ} (g : i ⟶ j) : AlgebraicGeometry.IsClosedImmersion (D.map g).left := by
     dsimp [D, Stacks.Flatness.subschemeDiagram]
-    apply IsClosedImmersion.of_comp_isClosedImmersion
-      (Scheme.IdealSheafData.inclusion g.unop.le) j.unop.val.subschemeι
-  have hfpFst : LocallyOfFinitePresentation (Over.mk (pullback.fst b₁ b₂)).hom := by
-    have : LocallyOfFinitePresentation b₂ := h₂.finitePresentation.locallyOfFinitePresentation
-    change LocallyOfFinitePresentation (pullback.fst b₁ b₂)
+    apply AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion g.unop.le) j.unop.val.subschemeι
+  have hfpFst : AlgebraicGeometry.LocallyOfFinitePresentation (Over.mk (pullback.fst b₁ b₂)).hom := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation b₂ := h₂.finitePresentation.locallyOfFinitePresentation
+    change AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst b₁ b₂)
     infer_instance
   obtain ⟨j, p, hp⟩ := Limits.exists_hom_of_preservesColimit_yoneda hc fOver
   let j₀ : C := j.unop
@@ -111,21 +113,21 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     dsimp only [g₀]
     rw [Category.assoc, ← pullback.condition, ← Category.assoc]
     exact congrArg (· ≫ b₁) (Over.w p)
-  have hg₀ : LocallyOfFiniteType g₀ := by
-    have : IsClosedImmersion (D.obj j).hom := by
+  have hg₀ : AlgebraicGeometry.LocallyOfFiniteType g₀ := by
+    have : AlgebraicGeometry.IsClosedImmersion (D.obj j).hom := by
       dsimp [D, Stacks.Flatness.subschemeDiagram]
       infer_instance
-    have : LocallyOfFiniteType (g₀ ≫ b₂) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (g₀ ≫ b₂) := by
       rw [hbase₀]
       infer_instance
-    exact locallyOfFiniteType_of_comp g₀ b₂
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp g₀ b₂
   have hpLeft : (c.π.app j).left ≫ p.left = fPB :=
     congrArg (fun z : c.pt ⟶ Over.mk (pullback.fst b₁ b₂) => z.left) hp
   have hlim : (c.π.app j).left ≫ g₀ = f₂ := by
     dsimp [g₀]
     rw [← Category.assoc, hpLeft]
     exact pullback.lift_snd K.subschemeι f₂ hf₂.symm
-  let Dsch : Cᵒᵖ ⥤ Scheme := D ⋙ Over.forget X₁
+  let Dsch : Cᵒᵖ ⥤ AlgebraicGeometry.Scheme := D ⋙ Over.forget X₁
   let csch : Cone Dsch := (Over.forget X₁).mapCone c
   have hcsch : IsLimit csch := isLimitOfPreserves (Over.forget X₁) hc
   let Tail := {J : C // j₀ ≤ J}
@@ -147,7 +149,7 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     exact ⟨⟨d, h₀d⟩, hJd⟩
   let FI : Tailᵒᵖ ⥤ Cᵒᵖ := F.op
   have : FI.Initial := Functor.initial_op_of_final F
-  let Dtail : Tailᵒᵖ ⥤ Scheme := FI ⋙ Dsch
+  let Dtail : Tailᵒᵖ ⥤ AlgebraicGeometry.Scheme := FI ⋙ Dsch
   let ctail : Cone Dtail := csch.whisker FI
   have hctail : IsLimit ctail := (Functor.Initial.isLimitWhiskerEquiv FI csch).symm hcsch
   let α (k : Tail) : (Opposite.op k.val : Cᵒᵖ) ⟶ Opposite.op j₀ := (homOfLE k.property).op
@@ -172,18 +174,18 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     change QuasiSeparatedSpace (D.obj (FI.obj k)).left
     infer_instance
   have hClosedTail {k l : Tail} (h : k ≤ l) :
-      IsClosedImmersion (Dtail.map (homOfLE h).op) :=
+      AlgebraicGeometry.IsClosedImmersion (Dtail.map (homOfLE h).op) :=
     hClosed (F.map (homOfLE h)).op
-  have hftTail (k : Tailᵒᵖ) : LocallyOfFiniteType (t.app k) := by
+  have hftTail (k : Tailᵒᵖ) : AlgebraicGeometry.LocallyOfFiniteType (t.app k) := by
     dsimp [t]
-    have : IsClosedImmersion (Dsch.map (α k.unop)) := hClosed (α k.unop)
+    have : AlgebraicGeometry.IsClosedImmersion (Dsch.map (α k.unop)) := hClosed (α k.unop)
     infer_instance
-  have hfLim : IsClosedImmersion (show ctail.pt ⟶ X₂ from f₂) :=
-    inferInstanceAs (IsClosedImmersion (qIso.hom ≫ K₂.subschemeι))
-  have hfLim : IsClosedImmersion (show ctail.pt ⟶ X₂ from f₂) :=
-    inferInstanceAs (IsClosedImmersion (qIso.hom ≫ K₂.subschemeι))
+  have hfLim : AlgebraicGeometry.IsClosedImmersion (show ctail.pt ⟶ X₂ from f₂) :=
+    inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (qIso.hom ≫ K₂.subschemeι))
+  have hfLim : AlgebraicGeometry.IsClosedImmersion (show ctail.pt ⟶ X₂ from f₂) :=
+    inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (qIso.hom ≫ K₂.subschemeι))
   obtain ⟨k, hk⟩ := (eventually_isClosedImmersion Dtail t ctail hctail f₂ hcomm).exists
-  let T : Scheme := Dsch.obj (Opposite.op k.val)
+  let T : AlgebraicGeometry.Scheme := Dsch.obj (Opposite.op k.val)
   let i₁ : T ⟶ X₁ := (D.obj (Opposite.op k.val)).hom
   let i₂ : T ⟶ X₂ := t.app (Opposite.op k)
   have hbase₂ : i₂ ≫ b₂ = i₁ ≫ b₁ := by
@@ -195,12 +197,13 @@ public theorem exists_isAlmostBlowUpSquare_closedImmersion_to_both
     exact { (le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare I b₁ h₁ k.val.val
       k.val.property.1).1 k.val.property.2 with center_finitePresentation := hcenter }
   refine ⟨T, i₁ ≫ b₁, i₁, i₂, hsquare, ?_, hk, rfl, hbase₂, ?_, ?_⟩
-  · change IsClosedImmersion k.val.val.subschemeι
+  · change AlgebraicGeometry.IsClosedImmersion k.val.val.subschemeι
     infer_instance
-  · exact Scheme.IdealSheafData.comap_comp I i₁ b₁
+  · exact AlgebraicGeometry.Scheme.IdealSheafData.comap_comp I i₁ b₁
   · rw [← hbase₂]
-    exact Scheme.IdealSheafData.comap_comp I i₂ b₂
+    exact AlgebraicGeometry.Scheme.IdealSheafData.comap_comp I i₂ b₂
 
 end AlgebraicGeometry
 
 end
+end Stacks

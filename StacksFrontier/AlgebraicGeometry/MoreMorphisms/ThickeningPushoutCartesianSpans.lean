@@ -147,7 +147,7 @@ theorem exists_glue_of_cartesianSpan (hu : IsPullback u qX qY f) (hv : IsPullbac
 /-- A morphism into a pullback square's pullback, with the components of the cartesian cone, is
 an isomorphism. -/
 private theorem isIso_of_comp_eq_isoPullback {A B C D : Scheme.{u}} {c : A ⟶ B} {a : A ⟶ C}
-    {q : B ⟶ D} {g : C ⟶ D} (h : IsPullback c a q g) (e : A ⟶ pullback q g)
+    {q : B ⟶ D} {g : C ⟶ D} (h : IsPullback c a q g) (e : A ⟶ Limits.pullback q g)
     (h₁ : e ≫ pullback.fst q g = c) (h₂ : e ≫ pullback.snd q g = a) : IsIso e := by
   have : e = h.isoPullback.hom :=
     pullback.hom_ext (by rw [h₁, h.isoPullback_hom_fst]) (by rw [h₂, h.isoPullback_hom_snd])
@@ -216,14 +216,14 @@ theorem isProper_of_isPullback_inr [HasPushout i f] {Z : Scheme.{u}} {q : Z ⟶ 
     rw [hc.w]
     infer_instance
   have : UniversallyClosed q :=
-    universallyClosed_of_jointly_surjective c c q (fun x ↦ .inl (c.surjective x))
+    AlgebraicGeometry.universallyClosed_of_jointly_surjective c c q (fun x ↦ .inl (c.surjective x))
   let cO : (Over.mk (qY ≫ pushout.inr i f) : Over (pushout i f)) ⟶ Over.mk q :=
     Over.homMk c hc.w
   have : Surjective cO.left := inferInstanceAs (Surjective c)
   have : UniversallyClosed cO.left := inferInstanceAs (UniversallyClosed c)
   have : IsSeparated (Over.mk (qY ≫ pushout.inr i f) : Over (pushout i f)).hom :=
     inferInstanceAs (IsSeparated (qY ≫ pushout.inr i f))
-  have : IsSeparated q := isSeparated_of_surjective_universallyClosed cO
+  have : IsSeparated q := AlgebraicGeometry.isSeparated_of_surjective_universallyClosed cO
   exact ⟨⟩
 
 end Span

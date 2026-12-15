@@ -72,13 +72,15 @@ instances for the two sheaf categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (X : B.Schemes)
 
@@ -129,7 +131,7 @@ def fppfSmallEtaleAdjunctionDerivedUnit :
     𝟭 (DerivedCategory.Plus
         (Sheaf (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
             AddCommGrpCat.{u + 1})) ⟶
-      (fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B X)) ⋙
         (fppfSmallEtaleAbelianPushforward B X).rightDerivedFunctorPlus :=
   Stacks.LerayPullbackComparison.derivedUnit (fppfSmallEtaleAbelianAdjunction B X)
 
@@ -151,8 +153,8 @@ This stands in for the Leray spectral sequence of the source's proof. -/
 theorem rightAcyclic_fppfSmallEtaleAbelianPushforward_of_finite
     (F : Sheaf (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
         AddCommGrpCat.{u + 1}) :
-    (fppfSmallEtaleAbelianPushforward B X).rightAcyclic
-      ((fppfSmallEtaleAbelianPullback B X).obj F) := by
+    (CategoryTheory.Functor.rightAcyclic (fppfSmallEtaleAbelianPushforward B X)
+      ((fppfSmallEtaleAbelianPullback B X).obj F)) := by
   -- A model for the derived category of the intermediate big étale sheaves, through which the
   -- composite is factored; it does not appear in the statement.
   let := HasDerivedCategory.standard
@@ -162,9 +164,9 @@ theorem rightAcyclic_fppfSmallEtaleAbelianPushforward_of_finite
       (fppfBigEtaleAbelianAdjunction B X)
   have : (fppfEtaleProjectionRestriction B X).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  exact Functor.rightAcyclic_comp_of_preservesHomology (fppfBigEtaleAbelianPushforward B X)
+  exact CategoryTheory.Functor.rightAcyclic_comp_of_preservesHomology (fppfBigEtaleAbelianPushforward B X)
     (fppfEtaleProjectionRestriction B X) _
-    ((rightAcyclic_iff_isZero_rightDerived (fppfBigEtaleAbelianPushforward B X) _).2
+    ((CategoryTheory.rightAcyclic_iff_isZero_rightDerived (fppfBigEtaleAbelianPushforward B X) _).2
       fun i hi ↦ isZero_fppfBigEtaleAbelianPushforward_rightDerived_of_finite X hex hbc F i hi)
 
 include hex hbc in
@@ -183,16 +185,16 @@ theorem isIso_fppfSmallEtaleAdjunctionDerivedUnit_of_finite :
     intro L
     rw [fppfSmallEtaleAdjunctionDerivedUnit, Stacks.LerayPullbackComparison.derivedUnit_app_Qh]
     have h₁ : IsIso (DerivedCategory.Plus.Qh.map
-        ((fppfSmallEtaleAbelianAdjunction B X).mapHomotopyCategoryPlus.unit.app L)) := by
-      have : IsIso ((fppfSmallEtaleAbelianAdjunction B X).mapHomotopyCategoryPlus.unit.app L) :=
-        Adjunction.isIso_mapHomotopyCategoryPlus_unit_app _ L
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus (fppfSmallEtaleAbelianAdjunction B X)).unit.app L)) := by
+      have : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus (fppfSmallEtaleAbelianAdjunction B X)).unit.app L) :=
+        CategoryTheory.Adjunction.isIso_mapHomotopyCategoryPlus_unit_app _ L
       infer_instance
     have h₂ : IsIso ((fppfSmallEtaleAbelianPushforward B X).rightDerivedFunctorPlusUnith.app
         ((fppfSmallEtaleAbelianPullback B X).mapHomotopyCategoryPlus.obj L)) :=
-      Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
+      CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
         rightAcyclic_fppfSmallEtaleAbelianPushforward_of_finite hex hbc (L.obj.as.X n)
     have h₃ : IsIso ((fppfSmallEtaleAbelianPushforward B X).rightDerivedFunctorPlus.map
-        ((fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlusFactorsh.inv.app L)) :=
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (fppfSmallEtaleAbelianPullback B X)).inv.app L)) :=
       inferInstance
     exact IsIso.comp_isIso' h₁ (IsIso.comp_isIso' h₂ h₃)
   have : ∀ K, IsIso ((fppfSmallEtaleAdjunctionDerivedUnit B X).app K) := fun K ↦
@@ -202,3 +204,4 @@ theorem isIso_fppfSmallEtaleAdjunctionDerivedUnit_of_finite :
 end Descent
 
 end AlgebraicGeometry
+end Stacks

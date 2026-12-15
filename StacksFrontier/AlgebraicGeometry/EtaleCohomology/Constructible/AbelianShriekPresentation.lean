@@ -106,7 +106,7 @@ namespace AddCommGrpCat
 
 /-- A positive multiple of the identity of a finite abelian group vanishes: the cardinality
 annihilates every element. -/
-public theorem natCard_nsmul_id_eq_zero (A : AddCommGrpCat.{w}) [Finite A] :
+public theorem _root_.Stacks.AddCommGrpCat.natCard_nsmul_id_eq_zero (A : AddCommGrpCat.{w}) [Finite A] :
     Nat.card A • (𝟙 A) = 0 := by
   ext x
   classical
@@ -116,7 +116,7 @@ public theorem natCard_nsmul_id_eq_zero (A : AddCommGrpCat.{w}) [Finite A] :
   exact congrArg Multiplicative.toAdd hpow
 
 /-- An isomorphism transports annihilation by `n` of every element. -/
-public theorem nsmul_eq_zero_of_iso {A D : AddCommGrpCat.{w}} (e : A ≅ D) (n : ℕ)
+public theorem _root_.Stacks.AddCommGrpCat.nsmul_eq_zero_of_iso {A D : AddCommGrpCat.{w}} (e : A ≅ D) (n : ℕ)
     (h : ∀ x : A, n • x = 0) (y : D) : n • y = 0 := by
   have hy : e.hom (e.inv y) = y := by
     rw [← CategoryTheory.comp_apply, e.inv_hom_id]
@@ -124,43 +124,43 @@ public theorem nsmul_eq_zero_of_iso {A D : AddCommGrpCat.{w}} (e : A ≅ D) (n :
   rw [← hy, ← _root_.map_nsmul, h, map_zero]
 
 /-- `N` annihilates `Z/NZ`. -/
-public theorem nsmul_id_uliftZMod_eq_zero (N : ℕ) :
+public theorem _root_.Stacks.AddCommGrpCat.nsmul_id_uliftZMod_eq_zero (N : ℕ) :
     N • (𝟙 (AddCommGrpCat.of (ULift.{w} (ZMod N)))) = 0 := by
   ext y
   change N • y.down = (0 : ZMod N)
   rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
 
 /-- Reduction of `ULift ℤ` modulo `N`, as a morphism of abelian groups. -/
-public def uliftIntToZMod (N : ℕ) :
+public def _root_.Stacks.AddCommGrpCat.uliftIntToZMod (N : ℕ) :
     AddCommGrpCat.of (ULift.{w} ℤ) ⟶ AddCommGrpCat.of (ULift.{w} (ZMod N)) :=
   ofHom (((AddEquiv.ulift (α := ZMod N)).symm.toAddMonoidHom).comp
     ((Int.castAddHom (ZMod N)).comp (AddEquiv.ulift (α := ℤ)).toAddMonoidHom))
 
 /-- Reduction modulo `N` is an epimorphism `ULift ℤ ⟶ ULift (ZMod N)`. -/
-public instance epi_uliftIntToZMod (N : ℕ) : Epi (uliftIntToZMod.{w} N) := by
+public instance _root_.Stacks.AddCommGrpCat.epi_uliftIntToZMod (N : ℕ) : Epi (Stacks.AddCommGrpCat.uliftIntToZMod.{w} N) := by
   rw [AddCommGrpCat.epi_iff_surjective]
   intro y
   obtain ⟨z, hz⟩ := ZMod.intCast_surjective y.down
   exact ⟨ULift.up z, ULift.ext hz⟩
 
 /-- Multiplication by `N` on `ULift ℤ`, followed by reduction modulo `N`, is zero. -/
-public theorem nsmul_id_comp_uliftIntToZMod (N : ℕ) :
-    (N • 𝟙 (AddCommGrpCat.of (ULift.{w} ℤ))) ≫ uliftIntToZMod.{w} N = 0 := by
+public theorem _root_.Stacks.AddCommGrpCat.nsmul_id_comp_uliftIntToZMod (N : ℕ) :
+    (N • 𝟙 (AddCommGrpCat.of (ULift.{w} ℤ))) ≫ Stacks.AddCommGrpCat.uliftIntToZMod.{w} N = 0 := by
   rw [Preadditive.nsmul_comp, Category.id_comp,
-    show (N • uliftIntToZMod.{w} N) = uliftIntToZMod.{w} N ≫
+    show (N • Stacks.AddCommGrpCat.uliftIntToZMod.{w} N) = Stacks.AddCommGrpCat.uliftIntToZMod.{w} N ≫
       (N • 𝟙 (AddCommGrpCat.of (ULift.{w} (ZMod N)))) by
         rw [Preadditive.comp_nsmul, Category.comp_id],
-    nsmul_id_uliftZMod_eq_zero, comp_zero]
+    Stacks.AddCommGrpCat.nsmul_id_uliftZMod_eq_zero, comp_zero]
 
 /-- **`ULift ℤ` modulo `N` is `ULift (Z/NZ)`.** Reduction modulo `N` is a cokernel of
 multiplication by `N`: it kills `N`, it is surjective, and a morphism out of `ULift ℤ` killing `N`
 factors through `Z/NZ` by `ZMod.lift`. -/
-public def cokernelNsmulUliftIntIso (N : ℕ) :
+public def _root_.Stacks.AddCommGrpCat.cokernelNsmulUliftIntIso (N : ℕ) :
     cokernel (N • 𝟙 (AddCommGrpCat.of (ULift.{w} ℤ))) ≅
       AddCommGrpCat.of (ULift.{w} (ZMod N)) :=
   IsColimit.coconePointUniqueUpToIso (colimit.isColimit _)
-    (CokernelCofork.IsColimit.ofπ' (uliftIntToZMod.{w} N)
-      (nsmul_id_comp_uliftIntToZMod.{w} N) (fun {A} k w => by
+    (CokernelCofork.IsColimit.ofπ' (Stacks.AddCommGrpCat.uliftIntToZMod.{w} N)
+      (Stacks.AddCommGrpCat.nsmul_id_comp_uliftIntToZMod.{w} N) (fun {A} k w => by
         rw [Preadditive.nsmul_comp, Category.id_comp] at w
         have hz : N • k.hom (ULift.up (1 : ℤ)) = 0 := by
           simpa using ConcreteCategory.congr_hom w (ULift.up (1 : ℤ))
@@ -186,7 +186,7 @@ end AddCommGrpCat
 namespace CategoryTheory
 
 /-- An isomorphism transports the vanishing of a multiple of the identity. -/
-public theorem nsmul_id_eq_zero_of_iso {C : Type u} [Category.{v} C] [Preadditive C] {A D : C}
+public theorem _root_.Stacks.CategoryTheory.nsmul_id_eq_zero_of_iso {C : Type u} [Category.{v} C] [Preadditive C] {A D : C}
     (e : A ≅ D) (n : ℕ) (h : n • (𝟙 A) = 0) : n • (𝟙 D) = 0 := by
   apply (cancel_epi e.hom).1
   simpa only [Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp, Category.comp_id,
@@ -197,7 +197,7 @@ namespace Limits
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C]
 
 /-- The cokernel of `n • 𝟙 A` is annihilated by `n`. -/
-public theorem nsmul_id_cokernel_nsmul_id_eq_zero (A : C) (n : ℕ) :
+public theorem _root_.Stacks.CategoryTheory.Limits.nsmul_id_cokernel_nsmul_id_eq_zero (A : C) (n : ℕ) :
     n • (𝟙 (cokernel (n • (𝟙 A)))) = 0 := by
   apply (cancel_epi (cokernel.π (n • (𝟙 A)))).1
   simpa only [Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp, Category.comp_id,
@@ -207,7 +207,7 @@ public theorem nsmul_id_cokernel_nsmul_id_eq_zero (A : C) (n : ℕ) :
 the quotients by `n`.** If `F` is the cokernel of `f : A ⟶ B` and `n • 𝟙 F = 0`, then `F` is also
 the cokernel of the map `A/n ⟶ B/n` induced by `f`. This is the step by which an integral
 presentation of a sheaf annihilated by `n` becomes a presentation by `Z/nZ`. -/
-public theorem exists_cokernel_nsmul_of_nsmul_id_eq_zero {A B F : C} (f : A ⟶ B)
+public theorem _root_.Stacks.CategoryTheory.Limits.exists_cokernel_nsmul_of_nsmul_id_eq_zero {A B F : C} (f : A ⟶ B)
     (e : cokernel f ≅ F) (n : ℕ) (hn : n • (𝟙 F) = 0) :
     ∃ g : cokernel (n • (𝟙 A)) ⟶ cokernel (n • (𝟙 B)), Nonempty (cokernel g ≅ F) := by
   let g := cokernel.map (n • (𝟙 A)) (n • (𝟙 B)) f f (by
@@ -218,7 +218,7 @@ public theorem exists_cokernel_nsmul_of_nsmul_id_eq_zero {A B F : C} (f : A ⟶ 
         (n • 𝟙 B) ≫ cokernel.π f = cokernel.π f ≫ (n • 𝟙 (cokernel f)) := by
           simp only [Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp,
             Category.comp_id]
-        _ = 0 := by rw [nsmul_id_eq_zero_of_iso e.symm n hn, comp_zero])
+        _ = 0 := by rw [Stacks.CategoryTheory.nsmul_id_eq_zero_of_iso e.symm n hn, comp_zero])
   have hgq : g ≫ q = 0 := by
     apply (cancel_epi (cokernel.π (n • (𝟙 A)))).1
     simp [g, q]
@@ -240,7 +240,7 @@ public theorem exists_cokernel_nsmul_of_nsmul_id_eq_zero {A B F : C} (f : A ⟶ 
     simp [h, k, q]
 
 /-- Quotienting a coproduct by `n` is the coproduct of the quotients by `n`. -/
-public def cokernelNsmulCoproductIso {I : Type*} [HasColimitsOfShape (Discrete I) C] (A : I → C)
+public def _root_.Stacks.CategoryTheory.Limits.cokernelNsmulCoproductIso {I : Type*} [HasColimitsOfShape (Discrete I) C] (A : I → C)
     (n : ℕ) : cokernel (n • (𝟙 (∐ A))) ≅ ∐ fun i => cokernel (n • (𝟙 (A i))) := by
   let D := Discrete.functor A
   let t := n • (𝟙 D)
@@ -269,7 +269,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 restriction to the members of one covering family of a terminal object: every section over every
 object restricts, along a covering sieve, to sections over objects lying over the members of that
 family. -/
-public theorem nsmul_id_eq_zero_of_cover (F : Sheaf J AddCommGrpCat.{w}) (T : C)
+public theorem _root_.Stacks.CategoryTheory.nsmul_id_eq_zero_of_cover (F : Sheaf J AddCommGrpCat.{w}) (T : C)
     (hT : IsTerminal T) {I : Type*} (V : I → C) (f : ∀ i, V i ⟶ T)
     (hf : Sieve.ofArrows V f ∈ J T) (n : ℕ)
     (hn : ∀ i, n • (𝟙 (F.over (V i))) = 0) : n • (𝟙 F) = 0 := by
@@ -288,7 +288,7 @@ public theorem nsmul_id_eq_zero_of_cover (F : Sheaf J AddCommGrpCat.{w}) (T : C)
 
 /-- Annihilation of a restricted sheaf passes to a smaller object and to a multiple of the
 annihilator. -/
-public theorem nsmul_id_over_eq_zero_of_dvd (F : Sheaf J AddCommGrpCat.{w}) {U V : C} (f : U ⟶ V)
+public theorem _root_.Stacks.CategoryTheory.nsmul_id_over_eq_zero_of_dvd (F : Sheaf J AddCommGrpCat.{w}) {U V : C} (f : U ⟶ V)
     {n m : ℕ} (hn : n • (𝟙 (F.over V)) = 0) (hnm : n ∣ m) : m • (𝟙 (F.over U)) = 0 := by
   obtain ⟨k, rfl⟩ := hnm
   have h : n • (𝟙 (F.over U)) = 0 := by
@@ -303,7 +303,7 @@ end CategoryTheory
 
 namespace Stacks.ConstantSheaf
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
@@ -337,7 +337,7 @@ a finite family, and the product of the cardinalities of the constant values alo
 annihilates the sheaf. -/
 public theorem exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant (F : Sheaf J AddCommGrpCat.{w})
     (hF : IsFiniteLocallyConstant J F) (T : C) (hT : IsTerminal T)
-    (hc : J.IsQuasiCompactObject T) : ∃ n : ℕ, 0 < n ∧ n • (𝟙 F) = 0 := by
+    (hc : (GrothendieckTopology.IsQuasiCompactObject J T)) : ∃ n : ℕ, 0 < n ∧ n • (𝟙 F) = 0 := by
   classical
   obtain ⟨I, V, f, hf, N, hN⟩ := exists_cover_nsmul_id_eq_zero J F hF T
   let E : PreZeroHypercover T := ⟨I, V, f⟩
@@ -354,18 +354,18 @@ namespace AlgebraicGeometry.SmallEtale
 
 /-- A multiple of the identity which vanishes on an abelian étale sheaf annihilates every element
 of every stalk: an element of a stalk is the germ of a section, and the section is annihilated. -/
-public theorem nsmul_etaleStalk_eq_zero_of_nsmul_id_eq_zero (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S) [UnivLE.{u, v}]
-    (G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    [HasColimit (etaleStalkDiagram B S hS t G.obj)] (n : ℕ) (h : n • (𝟙 G) = 0)
-    (g : ↑(etaleStalk B S hS t G.obj)) : n • g = 0 := by
-  obtain ⟨W, q, a, rfl⟩ := exists_etaleGerm_eq B S hS t G.obj g
-  rw [← etaleGerm_nsmul_of_hasColimit B S hS t G.obj W q n a]
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.nsmul_etaleStalk_eq_zero_of_nsmul_id_eq_zero (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
+    (S : Scheme.{u}) (hS : B.Contains S) (t : Stacks.AlgebraicGeometry.GeometricPoint S) [UnivLE.{u, v}]
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{v})
+    [HasColimit (Stacks.AlgebraicGeometry.SmallEtale.etaleStalkDiagram B S hS t G.obj)] (n : ℕ) (h : n • (𝟙 G) = 0)
+    (g : ↑(Stacks.AlgebraicGeometry.etaleStalk B S hS t G.obj)) : n • g = 0 := by
+  obtain ⟨W, q, a, rfl⟩ := Stacks.AlgebraicGeometry.SmallEtale.exists_etaleGerm_eq B S hS t G.obj g
+  rw [← Stacks.AlgebraicGeometry.SmallEtale.etaleGerm_nsmul_of_hasColimit B S hS t G.obj W q n a]
   have h' := congrArg (fun φ : G ⟶ G => φ.hom.app (op W)) h
   change n • (𝟙 (G.obj.obj (op W))) = 0 at h'
   have ha : n • a = 0 := by simpa using ConcreteCategory.congr_hom h' a
   rw [ha]
-  exact etaleGerm_zero B S hS t G.obj W q
+  exact Stacks.AlgebraicGeometry.SmallEtale.etaleGerm_zero B S hS t G.obj W q
 
 end AlgebraicGeometry.SmallEtale
 
@@ -373,33 +373,33 @@ namespace AlgebraicGeometry
 
 open Stacks.ConstantSheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
 
 /-- The abelian sheaf `j_{U!}\underline{M}_U` on the small étale site of `X`: the extension by
 zero along the étale object `U` of the constant sheaf with value `M`. The sheaves
 `AlgebraicGeometry.abelianShriekZMod` displayed by Stacks 09YT are its values at `M = Z/nZ`. -/
-public def abelianShriekConstant (M : AddCommGrpCat.{u + 1})
-    (U : SmallEtale B X.obj X.property) :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
-  (abelianExtensionByZero B X.obj X.property U).obj
-    ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+public def _root_.Stacks.AlgebraicGeometry.abelianShriekConstant (M : AddCommGrpCat.{u + 1})
+    (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
+  (Stacks.AlgebraicGeometry.abelianExtensionByZero B X.obj X.property U).obj
+    ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       AddCommGrpCat.{u + 1}).obj M)
 
 /-- `j_{U!}(Z/nZ)` is `j_{U!}\underline{M}` at `M = Z/nZ`. -/
-public theorem abelianShriekZMod_eq_abelianShriekConstant (n : ℕ)
-    (U : SmallEtale B X.obj X.property) :
-    abelianShriekZMod B X n U =
-      abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} (ZMod n))) U :=
+public theorem _root_.Stacks.AlgebraicGeometry.abelianShriekZMod_eq_abelianShriekConstant (n : ℕ)
+    (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    Stacks.AlgebraicGeometry.abelianShriekZMod B X n U =
+      Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} (ZMod n))) U :=
   rfl
 
 /-- Quotienting `j_{U!}\underline{M}` by `n` quotients the constant value: extension by zero of a
 constant sheaf is an additive functor of that value, so it preserves the cokernel of `n • 𝟙`. -/
-public def cokernelNsmulAbelianShriekConstantIso (M : AddCommGrpCat.{u + 1})
-    (U : SmallEtale B X.obj X.property) (n : ℕ) :
-    cokernel (n • (𝟙 (abelianShriekConstant B X M U))) ≅
-      abelianShriekConstant B X (cokernel (n • (𝟙 M))) U := by
-  let H := constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-      AddCommGrpCat.{u + 1} ⋙ abelianExtensionByZero B X.obj X.property U
+public def _root_.Stacks.AlgebraicGeometry.cokernelNsmulAbelianShriekConstantIso (M : AddCommGrpCat.{u + 1})
+    (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (n : ℕ) :
+    cokernel (n • (𝟙 (Stacks.AlgebraicGeometry.abelianShriekConstant B X M U))) ≅
+      Stacks.AlgebraicGeometry.abelianShriekConstant B X (cokernel (n • (𝟙 M))) U := by
+  let H := constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      AddCommGrpCat.{u + 1} ⋙ Stacks.AlgebraicGeometry.abelianExtensionByZero B X.obj X.property U
   letI : H.Additive := by
     let := preservesBinaryBiproducts_of_preservesBinaryCoproducts H
     exact Functor.additive_of_preservesBinaryBiproducts H
@@ -407,34 +407,34 @@ public def cokernelNsmulAbelianShriekConstantIso (M : AddCommGrpCat.{u + 1})
     rw [Functor.map_nsmul, H.map_id])).symm ≪≫ (PreservesCokernel.iso H _).symm
 
 /-- Quotienting `j_{U!}\underline{ULift ℤ}` by `N` gives `j_{U!}(Z/NZ)`. -/
-public def cokernelNsmulAbelianShriekZModIso (U : SmallEtale B X.obj X.property) (N : ℕ) :
-    cokernel (N • (𝟙 (abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U))) ≅
-      abelianShriekZMod B X N U :=
-  cokernelNsmulAbelianShriekConstantIso B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U N ≪≫
-    (abelianExtensionByZero B X.obj X.property U).mapIso
-      ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-        AddCommGrpCat.{u + 1}).mapIso (AddCommGrpCat.cokernelNsmulUliftIntIso.{u + 1} N))
+public def _root_.Stacks.AlgebraicGeometry.cokernelNsmulAbelianShriekZModIso (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (N : ℕ) :
+    cokernel (N • (𝟙 (Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U))) ≅
+      Stacks.AlgebraicGeometry.abelianShriekZMod B X N U :=
+  Stacks.AlgebraicGeometry.cokernelNsmulAbelianShriekConstantIso B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U N ≪≫
+    (Stacks.AlgebraicGeometry.abelianExtensionByZero B X.obj X.property U).mapIso
+      ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+        AddCommGrpCat.{u + 1}).mapIso (Stacks.AddCommGrpCat.cokernelNsmulUliftIntIso.{u + 1} N))
 
 /-- **A finite locally constant abelian sheaf on the small étale site of a quasi-compact scheme is
 annihilated by a positive integer.** The final object of the site is the scheme itself, which is
 a quasi-compact object of the site. -/
-public theorem exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant_smallEtale
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant_smallEtale
+    [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
     (hXc : CompactSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F) :
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :
     ∃ n : ℕ, 0 < n ∧ n • (𝟙 F) = 0 :=
   exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant _ F hF
-    (SmallEtale.final B X.obj X.property) (SmallEtale.finalIsTerminal B X.obj X.property)
-    (SmallEtale.isQuasiCompactObject_of_compactSpace B X.obj X.property _ hXc)
+    (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasiCompactObject_of_compactSpace B X.obj X.property _ hXc)
 
 /-- **A multiple of the identity of an abelian étale sheaf vanishes as soon as it annihilates
 every geometric stalk.** A section over an étale object is zero once its germ vanishes at a
 geometric point above every point of that object, by Stacks 04FR. -/
-public theorem nsmul_id_eq_zero_of_forall_etaleStalk
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) (n : ℕ)
-    (h : ∀ (t : GeometricPoint X.obj) (g : ↑(etaleStalk B X.obj X.property t F.obj)),
+public theorem _root_.Stacks.AlgebraicGeometry.nsmul_id_eq_zero_of_forall_etaleStalk
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) (n : ℕ)
+    (h : ∀ (t : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (g : ↑(Stacks.AlgebraicGeometry.etaleStalk B X.obj X.property t F.obj)),
       n • g = 0) :
     n • (𝟙 F) = 0 := by
   apply Sheaf.hom_ext
@@ -442,29 +442,29 @@ public theorem nsmul_id_eq_zero_of_forall_etaleStalk
   funext W
   ext σ
   change n • σ = 0
-  have hsubset : Set.range ((SmallEtale.toScheme B X.obj X.property).map (𝟙 W.unop)).base ⊆
-      (SmallEtale.zeroOpen B X.obj X.property F W.unop (n • σ) :
-        Set ((SmallEtale.toScheme B X.obj X.property).obj W.unop)) := by
+  have hsubset : Set.range ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).map (𝟙 W.unop)).base ⊆
+      (Stacks.AlgebraicGeometry.SmallEtale.zeroOpen B X.obj X.property F W.unop (n • σ) :
+        Set ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W.unop)) := by
     intro x _
-    have hz : SmallEtale.etaleGerm B X.obj X.property
-        (geometricPointOfEtalePoint B X.obj X.property W.unop x) F.obj W.unop
-        (geometricPointOfEtalePointLift B X.obj X.property W.unop x) (n • σ) = 0 := by
-      rw [SmallEtale.etaleGerm_nsmul_of_hasColimit]
+    have hz : Stacks.AlgebraicGeometry.SmallEtale.etaleGerm B X.obj X.property
+        (Stacks.AlgebraicGeometry.geometricPointOfEtalePoint B X.obj X.property W.unop x) F.obj W.unop
+        (Stacks.AlgebraicGeometry.geometricPointOfEtalePointLift B X.obj X.property W.unop x) (n • σ) = 0 := by
+      rw [Stacks.AlgebraicGeometry.SmallEtale.etaleGerm_nsmul_of_hasColimit]
       exact h _ _
-    have hmem := (SmallEtale.etaleGerm_eq_zero_iff_mem_zeroOpen B X.obj X.property
-      (geometricPointOfEtalePoint B X.obj X.property W.unop x) F W.unop
-      (geometricPointOfEtalePointLift B X.obj X.property W.unop x) (n • σ)).1 hz
-    rwa [geometricPointOfEtalePointLift_base B X.obj X.property W.unop x] at hmem
-  simpa using (SmallEtale.map_eq_zero_iff_range_subset_zeroOpen B X.obj X.property F W.unop
+    have hmem := (Stacks.AlgebraicGeometry.SmallEtale.etaleGerm_eq_zero_iff_mem_zeroOpen B X.obj X.property
+      (Stacks.AlgebraicGeometry.geometricPointOfEtalePoint B X.obj X.property W.unop x) F W.unop
+      (Stacks.AlgebraicGeometry.geometricPointOfEtalePointLift B X.obj X.property W.unop x) (n • σ)).1 hz
+    rwa [Stacks.AlgebraicGeometry.geometricPointOfEtalePointLift_base B X.obj X.property W.unop x] at hmem
+  simpa using (Stacks.AlgebraicGeometry.SmallEtale.map_eq_zero_iff_range_subset_zeroOpen B X.obj X.property F W.unop
     (n • σ) W.unop (𝟙 _)).mpr hsubset
 
 variable
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
 
 /-- **A constructible abelian étale sheaf on a quasi-compact quasi-separated scheme is annihilated
 by a positive integer.** This is the input the source of Stacks 09YT leaves to the reader.
@@ -474,42 +474,42 @@ of which the inverse image of the sheaf is finite locally constant and so annihi
 positive integer; the product of those integers annihilates every geometric stalk of the sheaf,
 because the image of a geometric point of `X` lies in some stratum and the stalk there is the
 stalk of the inverse image to that stratum. -/
-public theorem exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf
     (hXc : CompactSpace X.obj) (hXq : QuasiSeparatedSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) : ∃ N : ℕ, 0 < N ∧ N • (𝟙 F) = 0 := by
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) : ∃ N : ℕ, 0 < N ∧ N • (𝟙 F) = 0 := by
   classical
-  obtain ⟨s, hs⟩ := (isConstructibleFiniteSheaf_iff_exists_stratification B X F).mp hF
+  obtain ⟨s, hs⟩ := (Stacks.AlgebraicGeometry.isConstructibleFiniteSheaf_iff_exists_stratification B X F).mp hF
   have he (i : Fin s.n) : ∃ n : ℕ, 0 < n ∧ n • (𝟙
-      (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) = 0 :=
-    exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant_smallEtale B (s.piece i)
-      (compactSpace_constructibleStratification_piece B X s i) _ (hs i)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) = 0 :=
+    Stacks.AlgebraicGeometry.exists_nsmul_id_eq_zero_of_isFiniteLocallyConstant_smallEtale B (s.piece i)
+      (Stacks.AlgebraicGeometry.compactSpace_constructibleStratification_piece B X s i) _ (hs i)
   choose n hn hann using he
   refine ⟨∏ i, n i, Finset.prod_pos fun i _ => hn i, ?_⟩
-  refine nsmul_id_eq_zero_of_forall_etaleStalk B X F _ fun t g => ?_
+  refine Stacks.AlgebraicGeometry.nsmul_id_eq_zero_of_forall_etaleStalk B X F _ fun t g => ?_
   have hx : t.hom default ∈ ⋃ i, Set.range (B.inclusion.map (s.inclusion i)).base := by
     rw [← s.covers]
     trivial
   obtain ⟨i, z, hz⟩ := Set.mem_iUnion.mp hx
   have hrestr : (∏ j, n j) • (𝟙
-      (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) = 0 := by
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) = 0 := by
     obtain ⟨d, hd⟩ := Finset.dvd_prod_of_mem n (Finset.mem_univ i)
     rw [hd, mul_nsmul, hann i, smul_zero]
-  set t' := GeometricPoint.ofPoint (s.piece i).obj z
+  set t' := Stacks.AlgebraicGeometry.GeometricPoint.ofPoint (s.piece i).obj z
   have hbase : (t'.map (B.inclusion.map (s.inclusion i))).hom default = t.hom default := by
     change (B.inclusion.map (s.inclusion i)).base (t'.hom default) = t.hom default
-    rwa [show t'.hom default = z from GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
-  refine AddCommGrpCat.nsmul_eq_zero_of_iso
-    ((etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
+    rwa [show t'.hom default = z from Stacks.AlgebraicGeometry.GeometricPoint.ofPoint_liesOver (s.piece i).obj z]
+  refine Stacks.AddCommGrpCat.nsmul_eq_zero_of_iso
+    ((Stacks.AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase
       AddCommGrpCat.{u + 1}).app F.obj) _ (fun y => ?_) g
-  refine AddCommGrpCat.nsmul_eq_zero_of_iso
-    (etaleStalkSmallEtalePullObjIso B (s.inclusion i) t' AddCommGrpCat.{u + 1} F) _
+  refine Stacks.AddCommGrpCat.nsmul_eq_zero_of_iso
+    (Stacks.AlgebraicGeometry.etaleStalkSmallEtalePullObjIso B (s.inclusion i) t' AddCommGrpCat.{u + 1} F) _
     (fun x => ?_) y
-  exact SmallEtale.nsmul_etaleStalk_eq_zero_of_nsmul_id_eq_zero B (s.piece i).obj
+  exact Stacks.AlgebraicGeometry.SmallEtale.nsmul_etaleStalk_eq_zero_of_nsmul_id_eq_zero B (s.piece i).obj
     (s.piece i).property t' _ _ hrestr x
 
 /-! ### The integral presentation -/
@@ -523,38 +523,38 @@ compatibility of the inverse image and of the constant sheaf with a change of co
 `CategoryTheory.Sheaf.constantSheafCoefficientIso` — together with the identification of the two
 constant values, which is the counit of the equivalence between abelian groups and
 `ℤ`-modules. -/
-public def abelianShriekConstantIntIso (U : SmallEtale B X.obj X.property) :
-    (sheafCompose (SmallEtale.topology B X.obj X.property)
-        AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.functor).obj
-        (abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U) ≅
-      moduleShriekConstant.{u, 0, u + 1} B X ℤ U := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B U.obj.left ℤ
-  let := (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property).hasTerminal
-  refine (sheafCompose (SmallEtale.topology B X.obj X.property)
-      AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.functor).mapIso
+public def _root_.Stacks.AlgebraicGeometry.abelianShriekConstantIntIso (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.functor).obj
+        (Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) U) ≅
+      Stacks.AlgebraicGeometry.moduleShriekConstant.{u, 0, u + 1} B X ℤ U := by
+  let := Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ
+  let := Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B U.obj.left ℤ
+  let := (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property).hasTerminal
+  refine (sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.functor).mapIso
     (((Functor.sheafPullbackConstruction.sheafPullbackIso
-      (smallEtalePostcompose B X.obj X.property U) AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-      (SmallEtale.topology B X.obj X.property)).app _).symm) ≪≫ ?_
-  refine (Sheaf.sheafPullbackCoefficientIso (smallEtalePostcompose B X.obj X.property U)
-    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-    (SmallEtale.topology B X.obj X.property)
-    AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app _ ≪≫ ?_
-  refine ((smallEtalePostcompose B X.obj X.property U).sheafPullback (ModuleCat.{u + 1} ℤ)
-      (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-      (SmallEtale.topology B X.obj X.property)).mapIso
-    ((Sheaf.constantSheafCoefficientIso
-        (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-        AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app _ ≪≫
-      (constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      (Stacks.AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U) AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).app _).symm) ≪≫ ?_
+  refine (Stacks.CategoryTheory.Sheaf.sheafPullbackCoefficientIso (Stacks.AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app _ ≪≫ ?_
+  refine ((Stacks.AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U).sheafPullback (ModuleCat.{u + 1} ℤ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).mapIso
+    ((Stacks.CategoryTheory.Sheaf.constantSheafCoefficientIso
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+        Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app _ ≪≫
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
         (ModuleCat.{u + 1} ℤ)).mapIso
-          (AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.counitIso.app
+          (Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}.counitIso.app
             (ModuleCat.of ℤ (ULift.{u + 1} ℤ)))) ≪≫ ?_
   exact (Functor.sheafPullbackConstruction.sheafPullbackIso
-    (smallEtalePostcompose B X.obj X.property U) (ModuleCat.{u + 1} ℤ)
-    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-    (SmallEtale.topology B X.obj X.property)).app _
+    (Stacks.AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U) (ModuleCat.{u + 1} ℤ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).app _
 
 /-- **A constructible abelian sheaf is a finite cokernel of extensions by zero of the constant
 sheaf `ℤ` at affine étale objects.** This is the forward half of Stacks 095N at `Λ = ℤ`, read for
@@ -562,68 +562,68 @@ abelian sheaves: abelian groups are `ℤ`-modules, the forward half at `ℤ` is
 `AlgebraicGeometry.hasFiniteShriekPresentation_int_of_uliftInt` fed by the affine form of the
 library's Stacks 095N, and the presentation is carried back along the equivalence of coefficients,
 whose generators correspond by `AlgebraicGeometry.abelianShriekConstantIntIso`. -/
-public theorem exists_affine_abelianShriekIntPresentation_of_isConstructibleAbelianSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.exists_affine_abelianShriekIntPresentation_of_isConstructibleAbelianSheaf
     (hXc : CompactSpace X.obj) (hXq : QuasiSeparatedSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) :
-    ∃ (n m : ℕ) (U : Fin n → SmallEtale B X.obj X.property)
-      (V : Fin m → SmallEtale B X.obj X.property),
-      (∀ i, SmallEtale.IsAffine B X.obj X.property (U i)) ∧
-      (∀ j, SmallEtale.IsAffine B X.obj X.property (V j)) ∧
-      ∃ f : (∐ fun j => abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (V j)) ⟶
-          (∐ fun i => abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (U i)),
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) :
+    ∃ (n m : ℕ) (U : Fin n → Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+      (V : Fin m → Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property),
+      (∀ i, Stacks.AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property (U i)) ∧
+      (∀ j, Stacks.AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property (V j)) ∧
+      ∃ f : (∐ fun j => Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (V j)) ⟶
+          (∐ fun i => Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (U i)),
         Nonempty (cokernel f ≅ F) := by
   let : ∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} ℤ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ _ =>
-    Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
-      AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
-  let : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} ℤ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ _ =>
+    Stacks.CategoryTheory.Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
+      Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
+  let : ∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} ℤ) := fun _ _ =>
-    Sheaf.hasWeakSheafify_of_coefficientEquivalence _
-      AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
+    Stacks.CategoryTheory.Sheaf.hasWeakSheafify_of_coefficientEquivalence _
+      Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
   let : ∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           (ModuleCat.{u + 1} (ULift.{u + 1} ℤ))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ _ =>
-    Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
-      AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
-  let : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ _ =>
+    Stacks.CategoryTheory.Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
+      Stacks.AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
+  let : ∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) := fun _ _ =>
-    Sheaf.hasWeakSheafify_of_coefficientEquivalence _
-      AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ
-  set E := Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
-    AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
-  have hG : IsConstructibleModuleSheaf B X ℤ (E.functor.obj F) :=
-    isConstructibleModuleSheaf_moduleCatIntEquivalence B X F hF
-  have hpres : HasFiniteShriekPresentation.{u, 0, u + 1} B X ℤ
-      (SmallEtale.IsAffine B X.obj X.property) (E.functor.obj F) :=
-    hasFiniteShriekPresentation_int_of_uliftInt B X _ _
-      ((isConstructibleModuleSheaf_iff_hasFiniteAffineShriekPresentation B X
-        (ULift.{u + 1} ℤ) _).1 (isConstructibleModuleSheaf_uliftIntRestrictScalars B X _ hG))
+    Stacks.CategoryTheory.Sheaf.hasWeakSheafify_of_coefficientEquivalence _
+      Stacks.AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
+  let := Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ
+  set E := Stacks.CategoryTheory.Sheaf.coefficientEquivalence (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    Stacks.AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
+  have hG : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X ℤ (E.functor.obj F) :=
+    Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_moduleCatIntEquivalence B X F hF
+  have hpres : Stacks.AlgebraicGeometry.HasFiniteShriekPresentation.{u, 0, u + 1} B X ℤ
+      (Stacks.AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property) (E.functor.obj F) :=
+    Stacks.AlgebraicGeometry.hasFiniteShriekPresentation_int_of_uliftInt B X _ _
+      ((Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_iff_hasFiniteAffineShriekPresentation B X
+        (ULift.{u + 1} ℤ) _).1 (Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_uliftIntRestrictScalars B X _ hG))
   have : E.inverse.Additive := by
     constructor
     intro F₁ F₂ p q
     ext V : 3
     rfl
   obtain ⟨n, m, Us, Vs, hU, hV, f, ⟨ef⟩⟩ := hpres
-  have η : ∀ W : SmallEtale B X.obj X.property,
-      E.inverse.obj (moduleShriekConstant.{u, 0, u + 1} B X ℤ W) ≅
-        abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) W := fun W =>
-    (E.unitIso.app _ ≪≫ E.inverse.mapIso (abelianShriekConstantIntIso B X W)).symm
-  have σ : ∀ {k : ℕ} (W : Fin k → SmallEtale B X.obj X.property),
-      E.inverse.obj (∐ fun i => moduleShriekConstant.{u, 0, u + 1} B X ℤ (W i)) ≅
-        ∐ fun i => abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (W i) :=
+  have η : ∀ W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property,
+      E.inverse.obj (Stacks.AlgebraicGeometry.moduleShriekConstant.{u, 0, u + 1} B X ℤ W) ≅
+        Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) W := fun W =>
+    (E.unitIso.app _ ≪≫ E.inverse.mapIso (Stacks.AlgebraicGeometry.abelianShriekConstantIntIso B X W)).symm
+  have σ : ∀ {k : ℕ} (W : Fin k → Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property),
+      E.inverse.obj (∐ fun i => Stacks.AlgebraicGeometry.moduleShriekConstant.{u, 0, u + 1} B X ℤ (W i)) ≅
+        ∐ fun i => Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (W i) :=
     fun W => PreservesCoproduct.iso E.inverse _ ≪≫ Sigma.mapIso fun i => η (W i)
   have eG : cokernel f ≅ E.functor.obj F :=
-    (sheafToPresheaf (SmallEtale.topology B X.obj X.property)
+    (sheafToPresheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{u + 1} ℤ)).preimageIso
-      (ef ≪≫ Functor.isoWhiskerLeft _ (ModuleCat.uliftFunctorSelfIso.{0, u + 1} ℤ) ≪≫
+      (ef ≪≫ Functor.isoWhiskerLeft _ (Stacks.ModuleCat.uliftFunctorSelfIso.{0, u + 1} ℤ) ≪≫
         Functor.rightUnitor _)
   refine ⟨n, m, Us, Vs, hU, hV, (σ Vs).inv ≫ E.inverse.map f ≫ (σ Us).hom, ⟨?_⟩⟩
   exact cokernel.mapIso _ (E.inverse.map f) (σ Vs).symm (σ Us).symm (by simp) ≪≫
@@ -636,22 +636,22 @@ by the sheaves `j_{U!}(Z/NZ)` at affine étale objects.** The integral presentat
 quotiented by an integer `N` annihilating it: that leaves the sheaf unchanged, because a cokernel
 annihilated by `N` is also the cokernel of the induced map between the quotients by `N`, and it
 replaces the constant value `ULift ℤ` of each generator by `ULift (Z/NZ)`. -/
-public theorem hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf
     (hXc : CompactSpace X.obj) (hXq : QuasiSeparatedSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) :
-    HasFiniteZModShriekPresentation B X (SmallEtale.IsAffine B X.obj X.property) F := by
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) :
+    Stacks.AlgebraicGeometry.HasFiniteZModShriekPresentation B X (Stacks.AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property) F := by
   obtain ⟨N, hN, hann⟩ :=
-    exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf B X hXc hXq F hF
+    Stacks.AlgebraicGeometry.exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf B X hXc hXq F hF
   obtain ⟨n, m, Us, Vs, hU, hV, f, ⟨e⟩⟩ :=
-    exists_affine_abelianShriekIntPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F hF
-  let e' {k : ℕ} (W : Fin k → SmallEtale B X.obj X.property) :=
-    Limits.cokernelNsmulCoproductIso
-      (fun i => abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (W i)) N ≪≫
-    Sigma.mapIso fun i => cokernelNsmulAbelianShriekZModIso B X (W i) N
+    Stacks.AlgebraicGeometry.exists_affine_abelianShriekIntPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F hF
+  let e' {k : ℕ} (W : Fin k → Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :=
+    Stacks.CategoryTheory.Limits.cokernelNsmulCoproductIso
+      (fun i => Stacks.AlgebraicGeometry.abelianShriekConstant B X (AddCommGrpCat.of (ULift.{u + 1} ℤ)) (W i)) N ≪≫
+    Sigma.mapIso fun i => Stacks.AlgebraicGeometry.cokernelNsmulAbelianShriekZModIso B X (W i) N
   let eU := e' Us
   let eV := e' Vs
-  obtain ⟨g, ⟨eg⟩⟩ := Limits.exists_cokernel_nsmul_of_nsmul_id_eq_zero f e N hann
+  obtain ⟨g, ⟨eg⟩⟩ := Stacks.CategoryTheory.Limits.exists_cokernel_nsmul_of_nsmul_id_eq_zero f e N hann
   refine ⟨n, m, Us, Vs, fun _ => N, fun _ => N, hU, hV, fun _ => hN, fun _ => hN,
     eV.inv ≫ g ≫ eU.hom, ⟨?_⟩⟩
   exact (cokernel.mapIso g (eV.inv ≫ g ≫ eU.hom) eV eU (by simp)).symm ≪≫ eg
@@ -671,29 +671,29 @@ the displayed form. -/
 @[stacks 09YT "a constructible abelian sheaf on a quasi-compact quasi-separated scheme is exactly \
 a cokernel of a map between finite direct sums of the sheaves j_{U!}(Z/nZ) at quasi-compact \
 quasi-separated etale objects and positive integers n"]
-public theorem isConstructibleAbelianSheaf_iff_hasFiniteZModShriekPresentation
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleAbelianSheaf_iff_hasFiniteZModShriekPresentation
     (hXc : CompactSpace X.obj) (hXq : QuasiSeparatedSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
-    IsConstructibleAbelianSheaf B X F ↔
-      HasFiniteZModShriekPresentation B X (IsQCQSEtaleObject B X) F :=
-  ⟨fun hF => hasFiniteZModShriekPresentation_qcqs_of_affine B X
-      (hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F hF),
-    isConstructibleAbelianSheaf_of_zModShriekPresentation B X _
-      fun U n hU hn => abelianShriekZModIsConstructible B X U n hn hXc hXq hU⟩
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
+    Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F ↔
+      Stacks.AlgebraicGeometry.HasFiniteZModShriekPresentation B X (Stacks.AlgebraicGeometry.IsQCQSEtaleObject B X) F :=
+  ⟨fun hF => Stacks.AlgebraicGeometry.hasFiniteZModShriekPresentation_qcqs_of_affine B X
+      (Stacks.AlgebraicGeometry.hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F hF),
+    Stacks.AlgebraicGeometry.isConstructibleAbelianSheaf_of_zModShriekPresentation B X _
+      fun U n hU hn => Stacks.AlgebraicGeometry.abelianShriekZModIsConstructible B X U n hn hXc hXq hU⟩
 
 /-- **Stacks 09YT, the affine form.** "In fact, we can even assume `U_i` and `V_j` affine": the
 étale objects of the presentation of a constructible abelian sheaf may be taken affine, and a
 presentation by affine objects still has a constructible cokernel. -/
 @[stacks 09YT "the same characterization with the etale objects of the presentation affine, which \
 is the tag's concluding sentence"]
-public theorem isConstructibleAbelianSheaf_iff_affineZModShriekPresentation
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleAbelianSheaf_iff_affineZModShriekPresentation
     (hXc : CompactSpace X.obj) (hXq : QuasiSeparatedSpace X.obj)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
-    IsConstructibleAbelianSheaf B X F ↔
-      HasFiniteZModShriekPresentation B X (SmallEtale.IsAffine B X.obj X.property) F :=
-  ⟨hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F,
-    isConstructibleAbelianSheaf_of_zModShriekPresentation B X _ fun U n hU hn =>
-      abelianShriekZModIsConstructible B X U n hn hXc hXq
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
+    Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X F ↔
+      Stacks.AlgebraicGeometry.HasFiniteZModShriekPresentation B X (Stacks.AlgebraicGeometry.SmallEtale.IsAffine B X.obj X.property) F :=
+  ⟨Stacks.AlgebraicGeometry.hasFiniteZModShriekPresentation_of_isConstructibleAbelianSheaf B X hXc hXq F,
+    Stacks.AlgebraicGeometry.isConstructibleAbelianSheaf_of_zModShriekPresentation B X _ fun U n hU hn =>
+      Stacks.AlgebraicGeometry.abelianShriekZModIsConstructible B X U n hn hXc hXq
         (by have := hU; exact ⟨inferInstance, inferInstance⟩)⟩
 
 end AlgebraicGeometry

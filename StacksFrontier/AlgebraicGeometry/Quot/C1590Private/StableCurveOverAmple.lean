@@ -54,11 +54,13 @@ Everything here is unconditional.
 * [Stacks Project, Tag 0D2P](https://stacks.math.columbia.edu/tag/0D2P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,14 +70,14 @@ nonempty, proper over `k`, equidimensional of dimension one, and `𝓛` invertib
 Stacks 0AYW `deg 𝓛` is the sum over the one-dimensional components `C` of
 `length(𝒪_{X,ξ_C}) · deg(𝓛|_C)`; every multiplicity is positive, every `deg(𝓛|_C)` is positive by
 Stacks 0B5Y, and there is a component, every component being one-dimensional. -/
-theorem invertibleCurveDegree_pos_of_isAmple (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Nonempty X] (hdim : topologicalKrullDim X = 1)
+theorem invertibleCurveDegree_pos_of_isAmple (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [Nonempty X] (hdim : topologicalKrullDim X = 1)
     (heq : TopologicalSpace.Equidimensional X) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     0 < invertibleCurveDegree k f hdim.le L := by
   classical
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
   let : Fintype (genericPointsOne X) := (finite_genericPointsOne X).fintype
   -- an irreducible component, of dimension one by equidimensionality
   obtain ⟨x⟩ := ‹Nonempty X›
@@ -104,18 +106,18 @@ theorem invertibleCurveDegree_pos_of_isAmple (k : Type u) [Field k] {X : Scheme.
 /-- **An ample dualizing sheaf forces genus at least two.** On a proper nodal curve of dimension
 one over `k` with `H⁰ = k`, which is Gorenstein and connected, `deg ω_X = 2g - 2` (Stacks 0C19),
 and this degree is positive when `ω_X` is ample. -/
-theorem two_le_genus_of_isAmple_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem two_le_genus_of_isAmple_dualizingSheafOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X)
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)]
     (hL : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField f)) :
     2 ≤ genus f := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k f
   have heq := equidimensional_of_isIso_globalSections_of_dimension_one k f hdim
-  have : LocallyOfFiniteType (X ↘ Spec (.of k)) := inferInstanceAs (LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType f)
   have : IsGorenstein X :=
     Stacks.Curves.isGorenstein_of_hasAtWorstNodalSingularities k X heq hdim hnodal
   have hdeg := invertibleCurveDegree_dualizingSheafOverField k f hdim
@@ -127,25 +129,25 @@ theorem two_le_genus_of_isAmple_dualizingSheafOverField (k : Type u) [Field k] {
 `H⁰ = k` and at-worst-nodal singularities is a stable curve exactly when its dualizing sheaf is
 invertible and ample: the forward direction is Stacks 0E3P, the converse excludes rational tails
 (Stacks 0E63) and rational bridges (Stacks 0E64) and bounds the genus by Stacks 0C19. -/
-theorem isStableCurveOver_iff_isAmple (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X = 1)
-    [hH0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X) :
+theorem isStableCurveOver_iff_isAmple (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X = 1)
+    [hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X) :
     IsStableCurveOver k f ↔
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField f),
         Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField f) := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) := hH0
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  have : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper f)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hH0
   constructor
   · rintro ⟨-, -, -, -, hg, htail, hp, hbridge⟩
     exact isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal htail
       hbridge hg
   · rintro ⟨hinv, hL⟩
     have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) := hinv
-    have : IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) := hinv
+    have : AlgebraicGeometry.IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
     exact ⟨inferInstance, hdim, hH0, hnodal,
       two_le_genus_of_isAmple_dualizingSheafOverField k f hdim hnodal hL,
       forall_not_isRationalTail_of_isAmple_dualizingSheafOverField hdim hnodal hL,
@@ -153,27 +155,27 @@ theorem isStableCurveOver_iff_isAmple (k : Type u) [Field k] {X : Scheme.{u}}
 
 /-- **The conditions of a prestable curve over a field are invariant under isomorphism over the
 field**: properness, dimension one, `H⁰ = k` and at-worst-nodal singularities. -/
-theorem prestable_properties_of_iso {k : Type u} [Field k] {W W₀ : Scheme.{u}}
-    {g : W ⟶ Spec (.of k)} {g₀ : W₀ ⟶ Spec (.of k)} (e : W ≅ W₀) (he : e.hom ≫ g₀ = g)
-    (h₀ : IsProper g₀ ∧ topologicalKrullDim W₀ = 1 ∧
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g₀.appTop) ∧
-      (letI : W₀.Over (Spec (.of k)) := ⟨g₀⟩; Stacks.Curves.HasAtWorstNodalSingularities k W₀)) :
-    IsProper g ∧ topologicalKrullDim W = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ∧
-      (letI : W.Over (Spec (.of k)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities k W) := by
+theorem prestable_properties_of_iso {k : Type u} [Field k] {W W₀ : AlgebraicGeometry.Scheme.{u}}
+    {g : W ⟶ AlgebraicGeometry.Spec (.of k)} {g₀ : W₀ ⟶ AlgebraicGeometry.Spec (.of k)} (e : W ≅ W₀) (he : e.hom ≫ g₀ = g)
+    (h₀ : AlgebraicGeometry.IsProper g₀ ∧ topologicalKrullDim W₀ = 1 ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g₀.appTop) ∧
+      (letI : W₀.Over (AlgebraicGeometry.Spec (.of k)) := ⟨g₀⟩; Stacks.Curves.HasAtWorstNodalSingularities k W₀)) :
+    AlgebraicGeometry.IsProper g ∧ topologicalKrullDim W = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ∧
+      (letI : W.Over (AlgebraicGeometry.Spec (.of k)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities k W) := by
   obtain ⟨hp₀, hdim₀, hH0₀, hnodal₀⟩ := h₀
   have := hp₀
   have := hH0₀
   have : IsIso e.hom.appTop := inferInstanceAs (IsIso (e.hom.app ⊤))
   refine ⟨by rw [← he]; infer_instance, ?_, ?_, ?_⟩
-  · rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph, hdim₀]
-  · rw [← he, Scheme.Hom.comp_appTop, ← Category.assoc]
+  · rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph, hdim₀]
+  · rw [← he, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc]
     infer_instance
   · exact Stacks.Curves.hasAtWorstNodalSingularities_of_isIso g₀ g hdim₀ e.hom (𝟙 _)
-      (by rw [Spec.map_id, Category.comp_id, he]) hnodal₀
+      (by rw [AlgebraicGeometry.Spec.map_id, Category.comp_id, he]) hnodal₀
 
 /-- **Stability is invariant under isomorphism over the field.** -/
-theorem isStableCurveOver_of_iso {k : Type u} [Field k] {W W₀ : Scheme.{u}}
-    {g : W ⟶ Spec (.of k)} {g₀ : W₀ ⟶ Spec (.of k)} (e : W ≅ W₀) (he : e.hom ≫ g₀ = g)
+theorem isStableCurveOver_of_iso {k : Type u} [Field k] {W W₀ : AlgebraicGeometry.Scheme.{u}}
+    {g : W ⟶ AlgebraicGeometry.Spec (.of k)} {g₀ : W₀ ⟶ AlgebraicGeometry.Spec (.of k)} (e : W ≅ W₀) (he : e.hom ≫ g₀ = g)
     (h₀ : IsStableCurveOver k g₀) : IsStableCurveOver k g := by
   obtain ⟨hp₀, hdim₀, hH0₀, hnodal₀, hst₀⟩ := h₀
   obtain ⟨hp, hdim, hH0, hnodal⟩ :=
@@ -192,21 +194,21 @@ extension `K/k`, `𝓛` is ample exactly when its pullback to `X'` is. Over the 
 ampleness is relative ampleness (Stacks 01VK), and relative ampleness is fpqc local on the base
 (Stacks 0D2P), `Spec K ⟶ Spec k` being an fpqc covering. -/
 theorem isAmple_iff_isAmple_pullback_of_isPullback {k K : Type u} [Field k] [Field K]
-    [Algebra k K] {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g' : X' ⟶ X)
-    (f' : X' ⟶ Spec (.of K))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g' : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (L : X.Modules) [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L]
     [SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
-      (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback g').obj L)] :
+      (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback g').obj L)] :
     Scheme.Modules.IsAmple X L ↔
-      Scheme.Modules.IsAmple X' ((Scheme.Modules.pullback g').obj L) := by
-  let γ : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have hcov : Presieve.ofArrows (fun _ : PUnit.{u + 1} => Spec (.of K)) (fun _ => γ) ∈
-      Scheme.fpqcPrecoverage (Spec (.of k)) := by
+      Scheme.Modules.IsAmple X' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj L) := by
+  let γ : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have hcov : Presieve.ofArrows (fun _ : PUnit.{u + 1} => AlgebraicGeometry.Spec (.of K)) (fun _ => γ) ∈
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (.of k)) := by
     rw [Presieve.ofArrows_pUnit]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage γ
-  let e : (Stacks.AmpleLocallyClosed.pullbackModule g' L) ≅ (Scheme.Modules.pullback g').obj L :=
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage γ
+  let e : (Stacks.AmpleLocallyClosed.pullbackModule g' L) ≅ (AlgebraicGeometry.Scheme.Modules.pullback g').obj L :=
     ((Stacks.ProjectiveBundleQuotients.pullbackIso g').app L).symm
   have : SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
       (structureSheafRing X'.toRingedSpace).property
@@ -215,7 +217,7 @@ theorem isAmple_iff_isAmple_pullback_of_isPullback {k K : Type u} [Field k] [Fie
   rw [← Scheme.Modules.isRelativelyAmple_iff_isAmple f L,
     Stacks.Descent.isRelativelyAmple_iff_forall_of_fpqcCover hcov f L
       (p := fun _ => g') (f' := fun _ => f') (fun _ => h),
-    ← Scheme.Modules.isRelativelyAmple_iff_isAmple f' ((Scheme.Modules.pullback g').obj L)]
+    ← Scheme.Modules.isRelativelyAmple_iff_isAmple f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj L)]
   exact ⟨fun h' => (Stacks.RelativeVeryAmple.isRelativelyAmple_congr _ _ _ e).mp (h' PUnit.unit),
     fun h' _ => (Stacks.RelativeVeryAmple.isRelativelyAmple_congr _ _ _ e).mpr h'⟩
 
@@ -225,22 +227,22 @@ along a field extension `K/k`, again of dimension one with `H⁰ = K` and nodal.
 exactly when `X'` is: `ω_{X'}` is the pullback of `ω_X` (Stacks 0E32), and ampleness ascends and
 descends along `Spec K ⟶ Spec k` (Stacks 0D2P). -/
 theorem isStableCurveOver_iff_of_isPullback {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (g' : X' ⟶ X)
-    (f' : X' ⟶ Spec (.of K))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X)
-    (hdim' : topologicalKrullDim X' = 1) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop)]
-    (hnodal' : letI : X'.Over (Spec (.of K)) := ⟨f'⟩;
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (g' : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (hdim : topologicalKrullDim X = 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X)
+    (hdim' : topologicalKrullDim X' = 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop)]
+    (hnodal' : letI : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩;
       Stacks.Curves.HasAtWorstNodalSingularities K X') :
     IsStableCurveOver k f ↔ IsStableCurveOver K f' := by
-  have : IsProper f' := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+  have : AlgebraicGeometry.IsProper f' := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
   rw [isStableCurveOver_iff_isAmple k f hdim hnodal,
     isStableCurveOver_iff_isAmple K f' hdim' hnodal']
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  let : X'.Over (Spec (.of K)) := ⟨f'⟩
-  have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
-  have : IsProper (X' ↘ Spec (.of K)) := inferInstanceAs (IsProper f')
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  let : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
+  have : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper f)
+  have : AlgebraicGeometry.IsProper (X' ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper f')
   have := connectedSpace_of_isIso_globalSections k f
   have := connectedSpace_of_isIso_globalSections K f'
   have hω : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
@@ -251,7 +253,7 @@ theorem isStableCurveOver_iff_of_isPullback {k K : Type u} [Field k] [Field K] [
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K X' hdim' hnodal'
   let e := Stacks.Duality.dualizingSheafOverFieldBaseChangeIso f g' f' h
   have : SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-      ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
     Stacks.Modules.isInvertible_pullback _ _
   have key := isAmple_iff_isAmple_pullback_of_isPullback f g' f' h
     (Stacks.Duality.dualizingSheafOverField f)
@@ -261,3 +263,4 @@ theorem isStableCurveOver_iff_of_isPullback {k K : Type u} [Field k] [Field K] [
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

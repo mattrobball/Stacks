@@ -44,15 +44,17 @@ bookkeeping lemma about its hypothesis.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {Xs Fs Fs' : AlgebraicSpaces B S hS} (ξ : Fs ⟶ Xs) {r : ℕ}
   (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS Xs)).sections)
@@ -90,3 +92,4 @@ theorem forall_isRegular_etaleLocalRingMap_germ_iff_of_isFlatAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

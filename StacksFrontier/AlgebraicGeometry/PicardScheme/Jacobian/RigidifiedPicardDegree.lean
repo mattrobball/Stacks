@@ -59,7 +59,7 @@ theorem topologicalKrullDim_fiber_bcProj_le [LocallyOfFiniteType f]
   have hlft : LocallyOfFiniteType (f.fiberToSpecResidueField (T.hom t)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @LocallyOfFiniteType)
       (IsPullback.of_hasPullback f (S.fromSpecResidueField (T.hom t))) inferInstance
-  exact (@topologicalKrullDim_baseChange (S.residueField (T.hom t)) (T.left.residueField t)
+  exact (@AlgebraicGeometry.topologicalKrullDim_baseChange (S.residueField (T.hom t)) (T.left.residueField t)
     _ _ _ _ _ _ _ _ h hlft).trans_le (hdim _)
 
 variable [IsProper f] [LocallyOfFiniteType f] (hdim : ∀ s : S, topologicalKrullDim ↥(f.fiber s) ≤ 1)
@@ -72,14 +72,14 @@ instance isProper_bcProj (T : Over S) : IsProper (bcProj f T) :=
 /-- **The degree of a small Picard class of `X_T`**, as the function on `T` recording its degree
 on each fibre of `X_T ⟶ T`. -/
 def degree (T : Over S) : Stacks.Picard.smallOfScheme (bc f T) →+ (T.left → ℤ) :=
-  (relativeInvertibleDegreeHom (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T)).comp
+  (AlgebraicGeometry.relativeInvertibleDegreeHom (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T)).comp
     (smallEquiv (bc f T)).toAddMonoidHom
 
 /-- The value of `degree` at a point `t` of `T` is the degree of the class on the fibre over
 `t`. -/
 theorem degree_apply (T : Over S) (x : Stacks.Picard.smallOfScheme (bc f T)) (t : T.left) :
     degree f hdim T x t =
-      relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
         (smallEquiv (bc f T) x) :=
   rfl
 
@@ -90,7 +90,7 @@ theorem degree_smallSchemePullbackClassHom_bcMap {T U : Over S} (g : T ⟶ U)
       degree f hdim U x ∘ g.left := by
   simp only [degree, AddMonoidHom.coe_comp, Function.comp_apply, AddEquiv.coe_toAddMonoidHom,
     smallEquiv_smallSchemePullbackClassHom]
-  exact relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback (bcMap_isPullback_proj f g)
+  exact AlgebraicGeometry.relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback (bcMap_isPullback_proj f g)
     _ _ _
 
 variable (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)

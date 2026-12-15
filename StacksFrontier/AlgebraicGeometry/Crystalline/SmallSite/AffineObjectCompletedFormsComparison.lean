@@ -60,6 +60,7 @@ naturality needs its stated hypothesis on the unit zero-form.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,7 +70,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers
 
 universe u
 
@@ -80,8 +81,8 @@ section Nilpotent
 variable (p : ℕ) {E : Type*} [CommRing E] (hE : ∃ k, (p : E) ^ k = 0)
 
 /-- If `p` is nilpotent in `E`, some power of the ideal `(p)` vanishes. -/
-theorem pAdicIdeal_pow_eq_bot : pAdicIdeal (A := E) p ^ hE.choose = ⊥ := by
-  rw [pAdicIdeal, Ideal.span_singleton_pow, Ideal.span_singleton_eq_bot]
+theorem pAdicIdeal_pow_eq_bot : Stacks.DividedPowers.pAdicIdeal (A := E) p ^ hE.choose = ⊥ := by
+  rw [Stacks.DividedPowers.pAdicIdeal, Ideal.span_singleton_pow, Ideal.span_singleton_eq_bot]
   exact hE.choose_spec
 
 /-- A module is adically complete along an ideal some power of which vanishes. -/
@@ -101,7 +102,7 @@ theorem isAdicComplete_module_of_pow_eq_bot {R M : Type*} [CommRing R] [AddCommG
 /-- **With `p` nilpotent, a module is its own `p`-adic completion**, through
 `AdicCompletion.of`. -/
 def pAdicOfEquiv (M : Type*) [AddCommGroup M] [Module E M] :
-    M ≃ₗ[E] AdicCompletion (pAdicIdeal (A := E) p) M :=
+    M ≃ₗ[E] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) M :=
   haveI := isAdicComplete_module_of_pow_eq_bot (M := M) _ (pAdicIdeal_pow_eq_bot p hE)
   AdicCompletion.ofLinearEquiv _ M
 
@@ -110,9 +111,9 @@ def pAdicOfEquiv (M : Type*) [AddCommGroup M] [Module E M] :
     pAdicOfEquiv p hE M m = AdicCompletion.of _ M m := rfl
 
 /-- **With `p` nilpotent, a ring is its own `p`-adic completion, as a ring.** -/
-def pAdicOfRingEquiv : E ≃+* AdicCompletion (pAdicIdeal (A := E) p) E :=
-  RingEquiv.ofBijective (algebraMap E (AdicCompletion (pAdicIdeal (A := E) p) E)) (by
-    have h : ⇑(algebraMap E (AdicCompletion (pAdicIdeal (A := E) p) E)) =
+def pAdicOfRingEquiv : E ≃+* AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E :=
+  RingEquiv.ofBijective (algebraMap E (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E)) (by
+    have h : ⇑(algebraMap E (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E)) =
         pAdicOfEquiv p hE E := funext fun e ↦ by
       rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       rfl
@@ -128,8 +129,8 @@ def pAdicOfRingEquiv : E ≃+* AdicCompletion (pAdicIdeal (A := E) p) E :=
 /-- The inverse of the identification of a module with its completion is semilinear over the
 inverse of the identification of the ring with its completion. -/
 theorem pAdicOfEquiv_symm_smul (M : Type*) [AddCommGroup M] [Module E M]
-    (x : AdicCompletion (pAdicIdeal (A := E) p) E)
-    (y : AdicCompletion (pAdicIdeal (A := E) p) M) :
+    (x : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E)
+    (y : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) M) :
     (pAdicOfEquiv p hE M).symm (x • y) =
       (pAdicOfRingEquiv p hE).symm x • (pAdicOfEquiv p hE M).symm y := by
   obtain ⟨e, rfl⟩ := (pAdicOfRingEquiv p hE).surjective x
@@ -139,8 +140,8 @@ theorem pAdicOfEquiv_symm_smul (M : Type*) [AddCommGroup M] [Module E M]
 
 /-- `AdicCompletion.of` carries a scalar to the scalar `pAdicOfRingEquiv`. -/
 theorem pAdicOf_smul (M : Type*) [AddCommGroup M] [Module E M] (e : E) (m : M) :
-    AdicCompletion.of (pAdicIdeal (A := E) p) M (e • m) =
-      pAdicOfRingEquiv p hE e • AdicCompletion.of (pAdicIdeal (A := E) p) M m := by
+    AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := E) p) M (e • m) =
+      pAdicOfRingEquiv p hE e • AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := E) p) M m := by
   rw [pAdicOfRingEquiv, RingEquiv.ofBijective_apply, algebraMap_smul, map_smul]
 
 end Nilpotent
@@ -243,9 +244,9 @@ theorem ofDividedPowers_wedge_of_ιMulti (a : ℕ) (e : Fin (a + 1) → E) :
 /-- **The empty wedge is the unit zero-form**, in the completed forms. -/
 theorem of_ιMulti_zero_eq_completedUnitZeroForm
     (v : Fin 0 → dividedPowerDifferentials (A := A) h) :
-    AdicCompletion.of (pAdicIdeal (A := E) p) _ (exteriorPower.ιMulti E 0 v) =
+    AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := E) p) _ (exteriorPower.ιMulti E 0 v) =
       completedUnitZeroForm p A h := by
-  refine congrArg (AdicCompletion.of (pAdicIdeal (A := E) p) _) (Subtype.ext ?_)
+  refine congrArg (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := E) p) _) (Subtype.ext ?_)
   rw [coe_unitZeroForm, exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_zero_apply]
 
 end Generators
@@ -263,7 +264,7 @@ variable (p : ℕ) {A : Type u} [CommRing A] {E : Type u} [CommRing E] [Algebra 
 /-- **The ring map `Ê → C`** of a divided power morphism `θ : E → C` out of a ring in which `p`
 is nilpotent: the inverse of `AdicCompletion.of`, bijective because `p` is nilpotent, followed
 by `θ`. -/
-def completedFormsRingHom : AdicCompletion (pAdicIdeal (A := E) p) E →+* C :=
+def completedFormsRingHom : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E →+* C :=
   θ.toRingHom.comp (pAdicOfRingEquiv p hE).symm.toRingHom
 
 /-- `completedFormsRingHom` extends `θ`. -/
@@ -402,7 +403,7 @@ include hE in
 /-- **Two additive maps out of the completed forms agree as soon as they are semilinear over the
 same ring map and agree on the wedges `d e₁ ∧ ⋯ ∧ d e_a` of universal differentials.** -/
 theorem completedForms_addMonoidHom_ext {a : ℕ} {T N : Type*} [Semiring T] [AddCommGroup N]
-    [Module T N] (σ : AdicCompletion (pAdicIdeal (A := E) p) E →+* T)
+    [Module T N] (σ : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) p) E →+* T)
     (F G : (FormsData.ofDividedPowers p A h).Om a →+ N)
     (hF : ∀ c x, F (c • x) = σ c • F x) (hG : ∀ c x, G (c • x) = σ c • G x)
     (hgen : ∀ e : Fin a → E,
@@ -513,7 +514,7 @@ variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.S.scheme] {B : Thicken
 /-- **The ring map `Ê → Γ(T, 𝒪_T)`** of a divided power algebra `E` over `Γ(S, 𝒪_S)` in which `p`
 is nilpotent, along `θ₀ : E → Γ(T, 𝒪_T)`: `Crystalline.completedFormsRingHom`, the inverse of
 `AdicCompletion.of` followed by `θ₀`. -/
-def formsRingHom : AdicCompletion (pAdicIdeal (A := E) S.p) E →+* crysFormRing S B :=
+def formsRingHom : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) S.p) E →+* crysFormRing S B :=
   completedFormsRingHom S.p hE θ₀
 
 omit [IsAffine S.S.scheme] [IsAffine B.thickening.target.scheme] in
@@ -544,13 +545,13 @@ theorem formsOneHom_apply
       exteriorPower.oneEquiv (crysFormRing S B) _ (formsHom hE θ₀ hθ₀ 1 η) := rfl
 
 /-- `formsHom` is semilinear over `formsRingHom`. -/
-theorem formsHom_smul (a : ℕ) (c : AdicCompletion (pAdicIdeal (A := E) S.p) E)
+theorem formsHom_smul (a : ℕ) (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) S.p) E)
     (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h).Om a) :
     formsHom hE θ₀ hθ₀ a (c • x) = formsRingHom hE θ₀ c • formsHom hE θ₀ hθ₀ a x :=
   map_smulₛₗ _ c x
 
 /-- `formsOneHom` is semilinear over `formsRingHom`. -/
-theorem formsOneHom_smul (c : AdicCompletion (pAdicIdeal (A := E) S.p) E)
+theorem formsOneHom_smul (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E) S.p) E)
     (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h).Om 1) :
     formsOneHom hE θ₀ hθ₀ (c • x) = formsRingHom hE θ₀ c • formsOneHom hE θ₀ hθ₀ x :=
   map_smulₛₗ _ c x
@@ -684,12 +685,12 @@ theorem formsHom_naturality_of_ιMulti (a : ℕ)
             dividedPowerDifferential (A := (Γ(S.S.scheme, ⊤) : Type u)) h' (e j)))))
     (ω : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h').Om a) :
     formsHom hE θ₀ hθ₀ a (g.psi a ω) = crysFormMap S k (formsHom hE' θ₀' hθ₀' a ω) := by
-  have hF : ∀ (c : AdicCompletion (pAdicIdeal (A := E') S.p) E')
+  have hF : ∀ (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E') S.p) E')
       (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h').Om a),
       formsHom hE θ₀ hθ₀ a (g.psi a (c • x)) =
         formsRingHom hE θ₀ (g.toRingHom c) • formsHom hE θ₀ hθ₀ a (g.psi a x) :=
     fun c x ↦ by rw [map_smulₛₗ, formsHom_smul]
-  have hG : ∀ (c : AdicCompletion (pAdicIdeal (A := E') S.p) E')
+  have hG : ∀ (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E') S.p) E')
       (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h').Om a),
       crysFormMap S k (formsHom hE' θ₀' hθ₀' a (c • x)) =
         formsRingHom hE θ₀ (g.toRingHom c) • crysFormMap S k (formsHom hE' θ₀' hθ₀' a x) :=
@@ -796,12 +797,12 @@ theorem formsOneHom_naturality
     rw [he, ← ofDividedPowers_diff_of, g.psi_diff, formsOneHom_diff, formsOneHom_diff, hg,
       crysDifferentialsAddMap_apply, crysD_map]
     rfl
-  have hF : ∀ (c : AdicCompletion (pAdicIdeal (A := E') S.p) E')
+  have hF : ∀ (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E') S.p) E')
       (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h').Om 1),
       formsOneHom hE θ₀ hθ₀ (g.psi 1 (c • x)) =
         formsRingHom hE θ₀ (g.toRingHom c) • formsOneHom hE θ₀ hθ₀ (g.psi 1 x) :=
     fun c x ↦ by rw [map_smulₛₗ, formsOneHom_smul]
-  have hG : ∀ (c : AdicCompletion (pAdicIdeal (A := E') S.p) E')
+  have hG : ∀ (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := E') S.p) E')
       (x : (FormsData.ofDividedPowers S.p (Γ(S.S.scheme, ⊤) : Type u) h').Om 1),
       crysDifferentialsAddMap k (formsOneHom hE' θ₀' hθ₀' (c • x)) =
         formsRingHom hE θ₀ (g.toRingHom c) •
@@ -819,3 +820,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

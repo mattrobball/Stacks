@@ -22,6 +22,7 @@ public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
@@ -124,11 +125,12 @@ tensor product of complexes of modules in a universe above the ring's; the tenso
 * [The Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Triangulated
 
 universe uR uA u v w wR wA
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 section Duality
 
@@ -168,6 +170,7 @@ end Duality
 end DerivedCategory
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A]
 
@@ -343,7 +346,7 @@ public def TotalDerivedExtensionScalars.boundedAboveFunctorCompInclusionIso
 
 section TotalDerivedConstruction
 
-open CategoryTheory.Functor CategoryTheory.Pretriangulated CategoryTheory.LocalizerMorphism
+open _root_.CategoryTheory.Functor CategoryTheory.Pretriangulated CategoryTheory.LocalizerMorphism
 
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -374,7 +377,7 @@ variable {C : Type u₁} {D : Type u₂} {H : Type u₃}
 
 
 
-attribute [local simp] opCounit_app
+attribute [local simp] CategoryTheory.Functor.opCounit_app
 
 
 
@@ -404,7 +407,7 @@ private def leftDerivedCommShift : LF.CommShift B := by
     ext X Y f
     exact MorphismProperty.IsCompatibleWithShift.iff W f.unop b⟩
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension LF α W
-  have : LFo.IsRightDerivedFunctor αo Wo := ⟨isLeftKanExtension_op LF α⟩
+  have : LFo.IsRightDerivedFunctor αo Wo := ⟨CategoryTheory.Functor.isLeftKanExtension_op LF α⟩
   let : LFo.CommShift B := Functor.IsRightDerivedFunctor.commShift LFo αo Wo B
   exact Functor.commShiftUnop B LF
 
@@ -423,7 +426,7 @@ private lemma leftDerivedCommShift_compatibility :
     ext X Y f
     exact MorphismProperty.IsCompatibleWithShift.iff W f.unop b⟩
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension LF α W
-  have : LFo.IsRightDerivedFunctor αo Wo := ⟨isLeftKanExtension_op LF α⟩
+  have : LFo.IsRightDerivedFunctor αo Wo := ⟨CategoryTheory.Functor.isLeftKanExtension_op LF α⟩
   let : LFo.CommShift B := Functor.IsRightDerivedFunctor.commShift LFo αo Wo B
   let := leftDerivedCommShift LF α W B
   refine ⟨fun b => ?_⟩
@@ -749,11 +752,11 @@ private lemma exists_leftDerivedExtension (f : R →+* A)
   let U := (ModuleCat.extendScalars.{uR, uA, max v uR uA} f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh
   have hP := exists_kFlat_resolution_homotopy.{uR, max v uA} (R := R)
-  have := LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions W P hP U
+  have := CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions W P hP U
     (isIso_extendScalars_homotopy_map f)
   exact ⟨U.totalLeftDerived DerivedCategory.Qh W,
     U.totalLeftDerivedCounit DerivedCategory.Qh W, inferInstance,
-    LeftDerivedByResolutions.isIso_app_of_resolutions W P hP U
+    CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions W P hP U
       (isIso_extendScalars_homotopy_map f) DerivedCategory.Qh _ _⟩
 
 /-- K-flatness is stable under cones: if two of the three objects of a distinguished triangle in
@@ -794,15 +797,15 @@ private lemma isTriangulated_leftDerivedExtension (f : R →+* A)
   let W := HomotopyCategory.quasiIso (ModuleCat.{max v uR uA} R) (.up ℤ)
   let P : ObjectProperty (HomotopyCategory (ModuleCat.{max v uR uA} R) (.up ℤ)) :=
     fun K => CochainComplex.KFlat.{uR, max v uA} K.as
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun X => by
       obtain ⟨Y, hY, s, hs⟩ := exists_kFlat_resolution_homotopy.{uR, max v uA} X
       exact ⟨{ X₁ := ⟨Y, hY⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ DerivedCategory.Qh) (W.inverseImage P.ι)
   apply Functor.isTriangulated_of_rightExtension F α
@@ -909,7 +912,7 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
     rw [← isIso_comp_left_iff (α.app X), ← α.naturality s]
     dsimp only [Functor.comp_map]
     infer_instance
-  have := LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (.up ℤ))
     (fun X => CochainComplex.KFlat.{u, v} X.as)
     (exists_kFlat_resolution_homotopy.{u, v} (R := R))
@@ -938,7 +941,7 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
 
 
 end ComplexComparison
-open DerivedCategory HomotopyCategory
+open DerivedCategory _root_.DerivedCategory _root_.HomotopyCategory
 
 
 section DualityComparison
@@ -1042,7 +1045,7 @@ private lemma isIso_opAlphaTransport_injective (G : C ⥤ D) [G.Additive]
     (hα : ∀ (P : CochainComplex C ℤ) (n : ℤ), P.IsStrictlyLE n →
       (∀ i, Projective (P.X i)) → IsIso (α.app ((HomotopyCategory.quotient _ _).obj P)))
     (K : HomotopyCategory.Plus (InjectiveObject Cᵒᵖ)) :
-    IsIso ((opAlphaTransport G F α).app
+    IsIso ((CategoryTheory.Functor.opAlphaTransport G F α).app
       (((InjectiveObject.ι Cᵒᵖ).mapHomotopyCategoryPlus.obj K).obj)) := by
   let M := (((InjectiveObject.ι Cᵒᵖ).mapHomotopyCategoryPlus.obj K).obj).as
   let L := ((CochainComplex.opEquivalence C).inverse.obj M).unop
@@ -1064,14 +1067,14 @@ private lemma isIso_opAlphaTransport_injective (G : C ⥤ D) [G.Additive]
       (Injective ((((InjectiveObject.ι Cᵒᵖ).mapHomotopyCategoryPlus.obj K).obj).as.X (-i)))
     infer_instance
   have := hα L (-n) hL hproj
-  let e : ((homotopyOpEquivalence (C := C)).inverse.obj
+  let e : ((Stacks.HomotopyCategory.homotopyOpEquivalence (C := C)).inverse.obj
       ((HomotopyCategory.quotient _ _).obj M)).unop ≅
       (HomotopyCategory.quotient _ _).obj L :=
-    ((homotopyOpEquivalence (C := C)).inverse.mapIso
+    ((Stacks.HomotopyCategory.homotopyOpEquivalence (C := C)).inverse.mapIso
       ((HomotopyCategory.quotient _ _).mapIso
         ((CochainComplex.opEquivalence C).counitIso.app M))).unop ≪≫
-      unopInverseObjQuotientIso L
-  exact (isIso_opAlphaTransport_app_iff G F α _).2
+      CategoryTheory.Functor.unopInverseObjQuotientIso L
+  exact (CategoryTheory.Functor.isIso_opAlphaTransport_app_iff G F α _).2
     ((NatTrans.isIso_app_iff_of_iso α e).2 inferInstance)
 
 /-- A left derived functor whose counit is invertible on bounded-above complexes of projectives
@@ -1083,8 +1086,8 @@ private def opLFPlusIso [EnoughProjectives C] (G : C ⥤ D) [G.Additive]
     (hα : ∀ (P : CochainComplex C ℤ) (n : ℤ), P.IsStrictlyLE n →
       (∀ i, Projective (P.X i)) → IsIso (α.app ((HomotopyCategory.quotient _ _).obj P))) :
     G.op.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι ≅
-      DerivedCategory.Plus.ι ⋙ opLF F :=
-  rightDerivedPlusCompIso G.op (opLF F) (opAlphaTransport G F α)
+      DerivedCategory.Plus.ι ⋙ CategoryTheory.Functor.opLF F :=
+  rightDerivedPlusCompIso G.op (CategoryTheory.Functor.opLF F) (CategoryTheory.Functor.opAlphaTransport G F α)
     (isIso_opAlphaTransport_injective G F α hα)
 end BoundedComparison
 
@@ -1128,7 +1131,7 @@ private def boundedExtensionIso (f : R →+* A)
         (G.op.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) :=
     isoWhiskerRight T.unopOpIso (DerivedCategory.Minus.ι.op ⋙ eD.functor) ≪≫
       isoWhiskerLeft (DerivedCategory.minusToPlusOp C ⋙ G.op.rightDerivedFunctorPlus) i
-  let e₂ : DerivedCategory.minusToPlusOp C ⋙ (DerivedCategory.Plus.ι ⋙ opLF F) ≅
+  let e₂ : DerivedCategory.minusToPlusOp C ⋙ (DerivedCategory.Plus.ι ⋙ CategoryTheory.Functor.opLF F) ≅
       (DerivedCategory.Minus.ι ⋙ F).op ⋙ eD.functor := by
     change DerivedCategory.Minus.ι.op ⋙ eC.functor ⋙ eC.inverse ⋙ F.op ⋙ eD.functor ≅
       DerivedCategory.Minus.ι.op ⋙ F.op ⋙ eD.functor
@@ -1329,3 +1332,4 @@ public theorem derivedExtensionScalars_projective_model (f : R →+* A)
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

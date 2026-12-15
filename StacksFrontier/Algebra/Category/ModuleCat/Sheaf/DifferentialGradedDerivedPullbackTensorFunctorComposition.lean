@@ -69,13 +69,15 @@ the tensor product; it is the conclusion of neither of the tags above, so it ent
 * [Stacks Project, Tag 0FSI](https://stacks.math.columbia.edu/tag/0FSI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a z a' z' a₂ m m' m₂ m₃ s v u v' u' v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -179,7 +181,7 @@ isomorphism. -/
 theorem isLeftDerivedFunctor_derivedPullbackTensorCompCounit :
     (derivedPullbackTensor E₂ hE₂ ⋙ derivedPullbackTensor E hE).IsLeftDerivedFunctor
       (derivedPullbackTensorCompCounit E hE E₂ hE₂) (quasiIsomorphisms.{t, a₂, m₃} B₂) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsomorphisms.{t, a₂, m₃} B₂) g₂.objectProperty g₂.exists_objectProperty _
     (fun ss hss hX hY =>
       isIso_pullbackTensorComp_map_of_objectProperty E hE E₂ hE₂ hgood ss hss hX hY)
@@ -205,7 +207,7 @@ theorem exists_iso_derivedPullbackTensorComp
         derivedPullbackTensorCompCounit E hE E₂ hE₂ ≫
           Functor.whiskerRight e.hom (toDerivedCategory A') := by
   have := isLeftDerivedFunctor_derivedPullbackTensorCompCounit E hE E₂ hE₂ hgood
-  exact LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
+  exact CategoryTheory.LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
     (quasiIsomorphisms.{t, a₂, m₃} B₂) g₂.objectProperty g₂.exists_objectProperty _ _
     (Functor.isoWhiskerRight e (toDerivedCategory A'))
     (fun ss hss hX hY =>
@@ -220,3 +222,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

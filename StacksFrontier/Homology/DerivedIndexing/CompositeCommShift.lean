@@ -103,7 +103,7 @@ unit of `RQ` and of the unit of `RP`, each of which commutes with the shift; the
 rebracketed by associators so that instance search can put the three together. -/
 lemma natTransCommShift_rightDerivedPlusCompUnit :
     NatTrans.CommShift (rightDerivedPlusCompUnit P Q) ℤ := by
-  refine NatTrans.commShift_of_eq (θ :=
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ Q))).inv
         DerivedCategory.Plus.Qh ≫
       (Functor.associator P.mapHomotopyCategoryPlus Q.mapHomotopyCategoryPlus

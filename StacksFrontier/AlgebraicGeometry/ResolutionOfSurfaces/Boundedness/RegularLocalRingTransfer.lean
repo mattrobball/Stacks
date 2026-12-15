@@ -31,29 +31,31 @@ without it. The complete statement of Tag 0B4Q is
 * [Stacks Project, Tag 0AY8](https://stacks.math.columbia.edu/tag/0AY8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.ResolutionOfSurfaces
+open _root_.CategoryTheory Stacks.ResolutionOfSurfaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The vanishing of `H¹(𝒪)` descends along a dominating modification.** Let `A` be a
 domain, `f : X ⟶ Spec(A)` a modification with `X` normal and `p : Y ⟶ Spec(A)` a modification
 factoring as `g ≫ f`. Then `g` is proper and birational onto the normal `X`, so `𝒪_X = g_*𝒪_Y`
 and the Leray edge map is injective. Hence `H¹(Y, 𝒪_Y) = 0` forces `H¹(X, 𝒪_X) = 0`. -/
 theorem firstStructureSheafCohomologyVanishes_of_dominates (A : Type u) [CommRing A]
-    [IsDomain A] [IsNoetherianRing A] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    (p : Y ⟶ Spec (.of A)) (g : Y ⟶ X) (hX : IsNormal X) (hf : IsModification f)
+    [IsDomain A] [IsNoetherianRing A] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ X) (hX : IsNormal X) (hf : IsModification f)
     (hp : IsModification p) (hgp : g ≫ f = p) (hY : FirstStructureSheafCohomologyVanishes Y) :
     FirstStructureSheafCohomologyVanishes X := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral Y := hp.source_isIntegral
-  have : IsProper f := hf.isProper
-  have : IsProper (g ≫ f) := by rw [hgp]; exact hp.isProper
-  have : IsProper g := IsProper.of_comp g f
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hp.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper (g ≫ f) := by rw [hgp]; exact hp.isProper
+  have : AlgebraicGeometry.IsProper g := AlgebraicGeometry.IsProper.of_comp g f
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hgbir : IsBirational g :=
     isBirational_of_comp_of_isBirational g f (by rw [hgp]; exact hp.isBirational)
       hf.isBirational (by
@@ -74,16 +76,16 @@ survival of the vanishing across one blowup at a closed point ([Stacks, Tag 0AGS
 sequence of [Stacks, Tag 0AXF]). -/
 theorem definesRationalSingularity_of_isRegularLocalRing_of_dominate (A : Type u) [CommRing A]
     [IsDomain A] [IsRegularLocalRing A] [IsNagataRing A] (hdim : ringKrullDim A = 2)
-    (dominate : ∀ (X : Scheme.{u}), IsNormal X → ∀ f : X ⟶ Spec (.of A), IsModification f →
-      ∃ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of A)) (g : Y ⟶ X),
-        PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
+    (dominate : ∀ (X : AlgebraicGeometry.Scheme.{u}), IsNormal X → ∀ f : X ⟶ AlgebraicGeometry.Spec (.of A), IsModification f →
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ X),
+        PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
           IsNormal Y ∧ IsModification p ∧ g ≫ f = p)
-    (blowUpStep : ∀ (W : Scheme.{u}) (h : W ⟶ Spec (.of A)),
-      PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} W h →
+    (blowUpStep : ∀ (W : AlgebraicGeometry.Scheme.{u}) (h : W ⟶ AlgebraicGeometry.Spec (.of A)),
+      PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} W h →
       ∀ (w : W) (hw : IsClosed ({w} : Set W)),
         FirstStructureSheafCohomologyVanishes W →
         FirstStructureSheafCohomologyVanishes
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
+          (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
     DefinesRationalSingularity A :=
   definesRationalSingularity_of_isRegularLocalRing A hdim dominate
     (fun _ _ f p g hX _ hf hp hgp hY =>
@@ -93,3 +95,4 @@ theorem definesRationalSingularity_of_isRegularLocalRing_of_dominate (A : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

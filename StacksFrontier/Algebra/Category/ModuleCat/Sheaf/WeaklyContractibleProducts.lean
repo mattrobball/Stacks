@@ -118,7 +118,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 presheaves which is surjective on sections over every object satisfying `B` is locally
 surjective. This is the only use made of the covering hypothesis of Stacks 090L(3). -/
 theorem isLocallySurjective_of_surjective_of_hasEnoughObjects {F G : Cᵒᵖ ⥤ A} (f : F ⟶ G)
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hsurj : ∀ U : C, B U → Function.Surjective (f.app (op U))) :
     Presheaf.IsLocallySurjective J f where
   imageSieve_mem {U} s := by
@@ -176,7 +176,7 @@ private lemma epi_map_limMap {K : Type*} [Category* K] {D : Type*} [Category* D]
     change Epi ((lim ⋙ T).map φ ≫ e.hom.app G)
     rw [e.hom.naturality φ]
     exact epi_comp _ _
-  rw [show T.map (limMap φ) = (T.map (limMap φ) ≫ e.hom.app G) ≫ inv (e.hom.app G) by simp]
+  rw [show T.map (limMap φ) = (T.map (limMap φ) ≫ e.hom.app G) ≫ CategoryTheory.inv (e.hom.app G) by simp]
   exact epi_comp _ _
 
 /-- Products of abelian groups are exact at every index type with a `t`-small model, not only at
@@ -191,7 +191,7 @@ private lemma hasExactLimitsOfShape_discrete_addCommGrpCat (ι : Type u₀) [Sma
 /-- The product functor over an arbitrary index type on sheaves of modules preserves
 epimorphisms, on a site all of whose objects are covered by weakly contractible ones. -/
 theorem preservesEpimorphisms_lim (ι : Type u₀) [Small.{t} ι] (B : ObjectProperty C)
-    (hB : J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hwc : ∀ ⦃U : C⦄, B U → ∀ (F G : Sheaf J (Type t)) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U))) :
     (lim (J := Discrete ι) (C := SheafOfModules.{t} R)).PreservesEpimorphisms where
@@ -214,7 +214,7 @@ objects, products of sheaves of modules are exact -- over an *arbitrary* index t
 arbitrary universe, subject only to the `t`-smallness that makes the product exist at all. -/
 @[stacks 0947 "(4)"]
 theorem hasExactLimitsOfShape_discrete (ι : Type u₀) [Small.{t} ι] (B : ObjectProperty C)
-    (hB : J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hwc : ∀ ⦃U : C⦄, B U → ∀ (F G : Sheaf J (Type t)) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U))) :
     HasExactLimitsOfShape (Discrete ι) (SheafOfModules.{t} R) :=
@@ -223,7 +223,7 @@ theorem hasExactLimitsOfShape_discrete (ι : Type u₀) [Small.{t} ι] (B : Obje
 
 /-- **Stacks 0947(4)** in Mathlib's own formulation: `Mod(O)` satisfies the Grothendieck axiom
 AB4\*, products are exact. -/
-theorem ab4Star (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+theorem ab4Star (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hwc : ∀ ⦃U : C⦄, B U → ∀ (F G : Sheaf J (Type t)) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U))) :
     AB4StarOfSize.{t} (SheafOfModules.{t} R) where
@@ -231,7 +231,7 @@ theorem ab4Star (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
 
 /-- **Stacks 0947(4)** at the countable index set `ℕ`, the shape in which the derived-limit
 arguments of Stacks 0945 consume it. -/
-theorem hasExactLimitsOfShape_discrete_nat (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+theorem hasExactLimitsOfShape_discrete_nat (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hwc : ∀ ⦃U : C⦄, B U → ∀ (F G : Sheaf J (Type t)) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U))) :
     HasExactLimitsOfShape (Discrete ℕ) (SheafOfModules.{t} R) :=

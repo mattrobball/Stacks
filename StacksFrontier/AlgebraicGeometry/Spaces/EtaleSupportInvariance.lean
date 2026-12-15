@@ -92,15 +92,17 @@ sections, so the module universe stays free and no change of scalars occurs.
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Stalks are unchanged by an étale morphism -/
@@ -212,3 +214,4 @@ theorem supportOfSheaf_chartToSpace (X : AlgebraicSpaces B S hS) (U : SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

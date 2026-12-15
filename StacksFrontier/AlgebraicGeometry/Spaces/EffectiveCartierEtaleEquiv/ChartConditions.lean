@@ -31,10 +31,11 @@ condition (1).  The implications themselves are in
 `StacksFrontier.AlgebraicGeometry.Spaces.EffectiveCartierEtaleEquiv`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space
 
@@ -418,7 +419,7 @@ theorem exists_affine_chart_definingIdealAt_eq_top (X : AlgebraicSpaces B S hS)
         Subfunctor.range (yoneda.map (pullback.fst k j)) := by
       change (D.val.preimage g).preimage (yoneda.map k) = _
       rw [hrange]
-      exact (Subfunctor.range_snd_eq_preimage_range_of_isPullback
+      exact (CategoryTheory.Subfunctor.range_snd_eq_preimage_range_of_isPullback
         (yoneda.map_isPullback (IsPullback.of_hasPullback k j).flip)).symm
     have haffV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hA
     refine definingIdealAt_eq_of_ker_rep_snd_eq B S hS X D V hA ⊤ ?_
@@ -549,7 +550,7 @@ theorem exists_affine_chart_isRegular_span_of_isFiniteLocallyFree (X : Algebraic
   obtain ⟨ιf, ⟨hcolim⟩⟩ := hfreeV i
   obtain ⟨f, hf, hgen⟩ := exists_isRegular_span_definingIdealAt_of_unitIso B S hS X D V'
     (unitIsoRestrict (smallEtaleRingedSite B S hS X.obj X.property) _ ι
-      (@asIso _ _ _ _ (ιf default) (Limits.isIso_cofan_inj_of_unique ιf hcolim)))
+      (@asIso _ _ _ _ (ιf default) (CategoryTheory.Limits.isIso_cofan_inj_of_unique ιf hcolim)))
   set q := schemePointRepresentative B S hS V'.obj.left w₀
   have hw₀' : (T.map ι.hom.left) w₀ = z' := hw₀
   have hz : (T.map (ι.hom.left ≫ (k i).hom.left)) w₀ = schemePoint B S hS U₀ p := by
@@ -601,3 +602,4 @@ theorem isFiniteLocallyFreeOfRank_one_definingIdealSheaf (X : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,15 +37,17 @@ finite type are locally bounded by
 * [Stacks Project, Tag 0DPQ](https://stacks.math.columbia.edu/tag/0DPQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Topology
+open _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **The locus of a prescribed Hilbert polynomial in a family of coherent sheaves is open and
 closed**, given that each twisted Euler characteristic `t ↦ χ(X_t, 𝓕_t ⊗ L_t^{⊗ n})` is locally
@@ -65,3 +67,4 @@ theorem isClopen_setOf_twistedEuler_eq (L : Modules.{u, u} B S hS D.X.obj D.X.pr
 end AlgebraicGeometry.Space.CoherentObject
 
 end
+end Stacks

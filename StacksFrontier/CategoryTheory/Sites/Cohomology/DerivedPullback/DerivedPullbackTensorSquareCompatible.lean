@@ -113,7 +113,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -128,12 +128,12 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : TwoIso (g.comp f') (f.comp g'))
+  {f : Stacks.AlgebraicGeometry.RingedToposHom X Y} {g : Stacks.AlgebraicGeometry.RingedToposHom Y' Y} {f' : Stacks.AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : Stacks.AlgebraicGeometry.RingedToposHom X' X} (s : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 
 /-- Moving the two isomorphisms of a commutative square to the other side. -/
-theorem _root_.CategoryTheory.inv_comp_eq_comp_inv_of_hom {𝒞 : Type*} [Category 𝒞] {A B C D : 𝒞}
+theorem _root_.Stacks.CategoryTheory.inv_comp_eq_comp_inv_of_hom {𝒞 : Type*} [Category 𝒞] {A B C D : 𝒞}
     (α : A ≅ B) (β : C ≅ D) (x : A ⟶ C) (q : B ⟶ D) (h : x ≫ β.hom = α.hom ≫ q) :
     α.inv ≫ x = q ≫ β.inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, h]
@@ -142,9 +142,9 @@ omit [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (T
   [HasSheafify Y.J (Type u)] in
 /-- The compatibility of Stacks 03EL on total tensor complexes around the square, read in the
 derived category. -/
-theorem Q_map_squarePullbackComplexIso_pullbackTensorTotalIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.Q_map_squarePullbackComplexIso_pullbackTensorTotalIso
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
-    DerivedCategory.Q.map (squarePullbackComplexIso s (HomologicalComplex.mapBifunctor P N
+    DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s (HomologicalComplex.mapBifunctor P N
           (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (ComplexShape.up ℤ))).hom ≫
         DerivedCategory.Q.map ((pullbackComplex g').map
           (Stacks.Sheaves.DerivedPullback.pullbackTensorTotalIso f.toModulesHom P N).hom) ≫
@@ -155,20 +155,20 @@ theorem Q_map_squarePullbackComplexIso_pullbackTensorTotalIso
         DerivedCategory.Q.map (Stacks.Sheaves.DerivedPullback.pullbackTensorTotalIso f'.toModulesHom
           ((pullbackComplex g).obj P) ((pullbackComplex g).obj N)).hom ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          ((squarePullbackComplexIso s P).hom) ((squarePullbackComplexIso s N).hom)
+          ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom) ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s N).hom)
           (Stacks.SheafOfModules.Tensor.sheafTensor X'.O) (ComplexShape.up ℤ)) := by
   simp only [← Functor.map_comp]
-  exact congrArg DerivedCategory.Q.map (pullbackTensorTotalIso_squarePullbackIso s P N).symm
+  exact congrArg DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackTensorTotalIso_squarePullbackIso s P N).symm
 
 /-- The K-flat comparison of the target is natural along `m`. -/
-theorem comparison_inv_comp_squarePullbackComplexIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.comparison_inv_comp_squarePullbackComplexIso
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
-    (hP : CochainComplex.KFlatBifunctor.KFlat
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
-    (hN : CochainComplex.KFlatBifunctor.KFlat
+    (hN : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) N)
-    (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
-    (hflatN : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
+    (hflatP : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
+    (hflatN : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
     ((canonicalDerivedTensorProduct X'.O).comparison _ _
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor X'.O _).2
           (kFlatBifunctor_pullbackComplex f' _ (kFlatBifunctor_pullbackComplex g P hP hflatP)
@@ -177,10 +177,10 @@ theorem comparison_inv_comp_squarePullbackComplexIso
           (kFlatBifunctor_pullbackComplex f' _ (kFlatBifunctor_pullbackComplex g N hN hflatN)
             (isFlat_pullbackComplex_X g N hflatN)))).inv ≫
         (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
-          (DerivedCategory.Q.map (squarePullbackComplexIso s P).hom ×ₘ
-            DerivedCategory.Q.map (squarePullbackComplexIso s N).hom) =
+          (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom ×ₘ
+            DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s N).hom) =
       DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          ((squarePullbackComplexIso s P).hom) ((squarePullbackComplexIso s N).hom)
+          ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom) ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s N).hom)
           (Stacks.SheafOfModules.Tensor.sheafTensor X'.O) (ComplexShape.up ℤ)) ≫
         ((canonicalDerivedTensorProduct X'.O).comparison _ _
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor X'.O _).2
@@ -189,54 +189,54 @@ theorem comparison_inv_comp_squarePullbackComplexIso
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor X'.O _).2
           (kFlatBifunctor_pullbackComplex g' _ (kFlatBifunctor_pullbackComplex f N hN hflatN)
             (isFlat_pullbackComplex_X f N hflatN)))).inv := by
-  exact CategoryTheory.inv_comp_eq_comp_inv_of_hom _ _ _ _ ((Category.assoc _ _ _).trans
+  exact Stacks.CategoryTheory.inv_comp_eq_comp_inv_of_hom _ _ _ _ ((Category.assoc _ _ _).trans
     ((canonicalDerivedTensorProduct X'.O).comparison_naturality
-      (squarePullbackComplexIso s P).hom (squarePullbackComplexIso s N).hom _ _ _ _))
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s N).hom _ _ _ _))
 
 /-- `Σ` in each factor, read through the computations of the iterated derived pullbacks. -/
-theorem tensor_flatPullbackCompIso_inv_comp_derivedPullbackSquareIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.tensor_flatPullbackCompIso_inv_comp_derivedPullbackSquareIso
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
-    (hP : CochainComplex.KFlatBifunctor.KFlat
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
-    (hN : CochainComplex.KFlatBifunctor.KFlat
+    (hN : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) N)
-    (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
-    (hflatN : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
+    (hflatP : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
+    (hflatN : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
     (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
         ((flatPullbackCompIso f' g P hP hflatP).inv ×ₘ (flatPullbackCompIso f' g N hN hflatN).inv) ≫
       (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
-        ((derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ×ₘ
-          (derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj N)) =
+        ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ×ₘ
+          (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj N)) =
       (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
-        (DerivedCategory.Q.map (squarePullbackComplexIso s P).hom ×ₘ
-          DerivedCategory.Q.map (squarePullbackComplexIso s N).hom) ≫
+        (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom ×ₘ
+          DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s N).hom) ≫
       (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
         ((flatPullbackCompIso g' f P hP hflatP).inv ×ₘ
           (flatPullbackCompIso g' f N hN hflatN).inv) := by
   rw [← Functor.map_comp, ← Functor.map_comp, prod_comp, prod_comp,
-    flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app s P hP hflatP,
-    flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app s N hN hflatN]
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app s P hP hflatP,
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app s N hN hflatN]
 
 
 /-- **The comparisons of Stacks 07A4 around a 2-commutative square, at a pair of K-flat complexes
 with flat terms.** -/
-theorem tensorComparison_square_model
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparison_square_model
     (P N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
-    (hP : CochainComplex.KFlatBifunctor.KFlat
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
-    (hN : CochainComplex.KFlatBifunctor.KFlat
+    (hN : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) N)
-    (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
-    (hflatN : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
+    (hflatP : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i))
+    (hflatN : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (N.X i)) :
     (derivedPullback f').map ((derivedPullbackTensorIso g).hom.app
         (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N)) ≫
       (derivedPullbackTensorIso f').hom.app
         ((derivedPullback g).obj (DerivedCategory.Q.obj P),
           (derivedPullback g).obj (DerivedCategory.Q.obj N)) ≫
       (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
-        ((derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ×ₘ
-          (derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj N)) =
-    (derivedPullbackSquareIso s).hom.app
+        ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ×ₘ
+          (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj N)) =
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app
         ((Functor.uncurry.obj (derivedTensorProductFunctor Y.O)).obj
           (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N)) ≫
       (derivedPullback g').map ((derivedPullbackTensorIso f).hom.app
@@ -244,19 +244,19 @@ theorem tensorComparison_square_model
       (derivedPullbackTensorIso g').hom.app
         ((derivedPullback f).obj (DerivedCategory.Q.obj P),
           (derivedPullback f).obj (DerivedCategory.Q.obj N)) :=
-  CategoryTheory.tensor_square_model_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  Stacks.CategoryTheory.tensor_square_model_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (derivedPullback_map_derivedPullbackTensorIso_comp_model f' g P N hP hN hflatP hflatN)
     (derivedPullback_map_derivedPullbackTensorIso_comp_model g' f P N hP hN hflatP hflatN)
-    ((derivedPullbackSquareIso s).hom.naturality
+    ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.naturality
       ((canonicalDerivedTensorProduct Y.O).comparison P N
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O P).2 hP)
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O N).2 hN)).hom)
-    (derivedPullbackSquareIso_hom_app_flatPullbackIso s _
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_flatPullbackIso s _
       (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
       (Stacks.Sheaves.DerivedPullback.isFlat_tensorComplex_X Y.O P N hflatP hflatN))
-    (Q_map_squarePullbackComplexIso_pullbackTensorTotalIso s P N)
-    (comparison_inv_comp_squarePullbackComplexIso s P N hP hN hflatP hflatN)
-    (tensor_flatPullbackCompIso_inv_comp_derivedPullbackSquareIso s P N hP hN hflatP hflatN)
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.Q_map_squarePullbackComplexIso_pullbackTensorTotalIso s P N)
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.comparison_inv_comp_squarePullbackComplexIso s P N hP hN hflatP hflatN)
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.tensor_flatPullbackCompIso_inv_comp_derivedPullbackSquareIso s P N hP hN hflatP hflatN)
 
 
 /-- **The comparisons of Stacks 07A4 are compatible around a 2-commutative square of ringed
@@ -265,9 +265,9 @@ topoi.** For a square `s : g ∘ f' ≅ f ∘ g'` and any `M`, `N` in `D(𝒪_�
 comparison along `f` and by the comparison along `g'`, where
 `Σ : L(f')^* ∘ Lg^* ≅ L(g')^* ∘ Lf^*` is `derivedPullbackSquareIso`. In the vocabulary of
 [Stacks, Tag 0E48] this is the compatibility of the four comparisons around the square. -/
-theorem tensorComparisonCompatible
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparisonCompatible
     (M N : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    Stacks.AffineProjectionFormula.TensorComparisonCompatible (derivedPullbackSquareIso s)
+    Stacks.AffineProjectionFormula.TensorComparisonCompatible (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s)
       (Iso.refl _) (Functor.uncurry.obj (derivedTensorProductFunctor Y.O))
       (Functor.uncurry.obj (derivedTensorProductFunctor Y'.O))
       (Functor.uncurry.obj (derivedTensorProductFunctor X.O))
@@ -283,7 +283,7 @@ theorem tensorComparisonCompatible
         ((Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ Y).objPreimage (M, N))).symm ≪≫
       (Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ Y).objObjPreimageIso (M, N)) ?_
   rw [Stacks.AffineProjectionFormula.tensorComparisonCompatible_refl_iff]
-  exact tensorComparison_square_model s _ _
+  exact Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparison_square_model s _ _
     ((Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ Y).objPreimage (M, N)).1.property.1
     ((Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ Y).objPreimage (M, N)).2.property.1
     ((Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ Y).objPreimage (M, N)).1.property.2

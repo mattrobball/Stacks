@@ -39,13 +39,15 @@ isomorphic modules along the two projections. That is the only use made of it.
 * [Stacks Project, Tag 05MT](https://stacks.math.columbia.edu/tag/05MT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatDimensionSituation
 
@@ -53,8 +55,8 @@ attribute [local instance] isQuasicoherent_pullback_obj' isFiniteType_pullback_o
 
 /-- The condition after base change is unchanged when the morphism of the situation is replaced
 by an equal one and its module by an isomorphic one. -/
-theorem isFlat_mk_iff_of_eq_of_iso {S X : Scheme.{u}} {f g : X ⟶ S} (hfg : f = g)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] {F G : X.Modules} [F.IsQuasicoherent]
+theorem isFlat_mk_iff_of_eq_of_iso {S X : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ S} (hfg : f = g)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] {F G : X.Modules} [F.IsQuasicoherent]
     [F.IsFiniteType] [G.IsQuasicoherent] [G.IsFiniteType] (e : F ≅ G) (n : ℕ) (T : Over S) :
     ({ S := S, X := X, f := f, F := F, n := n } :
         FlatDimensionSituation.{u}).IsFlatInDimensionsGEAfterBaseChange T ↔
@@ -62,14 +64,14 @@ theorem isFlat_mk_iff_of_eq_of_iso {S X : Scheme.{u}} {f g : X ⟶ S} (hfg : f =
         FlatDimensionSituation.{u}).IsFlatInDimensionsGEAfterBaseChange T := by
   subst hfg
   exact isFlatOverInDimensionsGE_iff_of_moduleIso _
-    ((Scheme.Modules.pullback (pullback.fst f T.hom)).mapIso e) n
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f T.hom)).mapIso e) n
 
 variable (D : FlatDimensionSituation.{u})
 
 /-- **Stacks 05UD for a surjective chart.** For a surjective étale morphism `h : X' ⟶ X`, the
 functor of `(h ≫ f, h^* F)` is `F_n`: one inclusion is the first assertion of Stacks 05UD, and
 the other its second assertion, the image of `h` containing the whole relative assassin. -/
-theorem etaleChart_isFlat_iff_of_surjective {X' : Scheme.{u}} (h : X' ⟶ D.X) [Etale h]
+theorem etaleChart_isFlat_iff_of_surjective {X' : AlgebraicGeometry.Scheme.{u}} (h : X' ⟶ D.X) [AlgebraicGeometry.Etale h]
     (hs : Function.Surjective h) (T : Over D.S) :
     (D.etaleChart h).IsFlatInDimensionsGEAfterBaseChange T ↔
       D.IsFlatInDimensionsGEAfterBaseChange T :=
@@ -79,10 +81,10 @@ theorem etaleChart_isFlat_iff_of_surjective {X' : Scheme.{u}} (h : X' ⟶ D.X) [
 /-- **A triple presented on a surjective étale chart.** Let `h : X' ⟶ X` be surjective and
 étale, and let `(f', F')` be a triple on `X'` with `f' = h ≫ f` and `F' ≅ h^* F`. Then the
 functor of `(f', F')` is `F_n`. -/
-theorem isFlat_iff_of_surjective_etale {X' : Scheme.{u}} (h : X' ⟶ D.X) [Etale h]
-    (hs : Function.Surjective h) {f' : X' ⟶ D.S} [LocallyOfFiniteType f'] (hf' : f' = h ≫ D.f)
+theorem isFlat_iff_of_surjective_etale {X' : AlgebraicGeometry.Scheme.{u}} (h : X' ⟶ D.X) [AlgebraicGeometry.Etale h]
+    (hs : Function.Surjective h) {f' : X' ⟶ D.S} [AlgebraicGeometry.LocallyOfFiniteType f'] (hf' : f' = h ≫ D.f)
     {F' : X'.Modules} [F'.IsQuasicoherent] [F'.IsFiniteType]
-    (e : F' ≅ (Scheme.Modules.pullback h).obj D.F) (T : Over D.S) :
+    (e : F' ≅ (AlgebraicGeometry.Scheme.Modules.pullback h).obj D.F) (T : Over D.S) :
     ({ S := D.S, X := X', f := f', F := F', n := D.n } :
         FlatDimensionSituation.{u}).IsFlatInDimensionsGEAfterBaseChange T ↔
       D.IsFlatInDimensionsGEAfterBaseChange T :=
@@ -98,20 +100,20 @@ The charts to which Stacks 05UD is applied are `kⱼ = Wⱼ ×_{X, p₁} R ⟶ R
 images contain the relative assassin over the image of `T`, and the module of `kⱼ` is, through the
 isomorphism `p₁^* F ≅ p₂^* F`, the module of the étale chart `Wⱼ ×_{X, p₁} R ⟶ Wⱼ` of `hⱼ`, so its
 condition is implied by that of `hⱼ` by the first assertion of Stacks 05UD. -/
-theorem isFlat_of_forall_etaleChart_of_relation {R : Scheme.{u}} (p₁ p₂ : R ⟶ D.X) [Etale p₁]
-    [Etale p₂] (hp : p₁ ≫ D.f = p₂ ≫ D.f)
-    (e : (Scheme.Modules.pullback p₁).obj D.F ≅ (Scheme.Modules.pullback p₂).obj D.F)
-    {ι : Type*} {W : ι → Scheme.{u}} (h : ∀ j, W j ⟶ D.X) [∀ j, Etale (h j)] (T : Over D.S)
+theorem isFlat_of_forall_etaleChart_of_relation {R : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : R ⟶ D.X) [AlgebraicGeometry.Etale p₁]
+    [AlgebraicGeometry.Etale p₂] (hp : p₁ ≫ D.f = p₂ ≫ D.f)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback p₁).obj D.F ≅ (AlgebraicGeometry.Scheme.Modules.pullback p₂).obj D.F)
+    {ι : Type*} {W : ι → AlgebraicGeometry.Scheme.{u}} (h : ∀ j, W j ⟶ D.X) [∀ j, AlgebraicGeometry.Etale (h j)] (T : Over D.S)
     (hcov : ∀ x ∈ Stacks.Divisors.relativeAssassin D.f D.F, D.f x ∈ Set.range T.hom →
       ∃ j, ∃ w : W j, ∃ r : R, h j w = p₁ r ∧ p₂ r = x)
     (hT : ∀ j, (D.etaleChart (h j)).IsFlatInDimensionsGEAfterBaseChange T) :
     D.IsFlatInDimensionsGEAfterBaseChange T := by
-  let k : ∀ j, pullback (h j) p₁ ⟶ D.X := fun j ↦ pullback.snd (h j) p₁ ≫ p₂
-  have hk : ∀ j, Etale (k j) := fun j ↦ inferInstance
+  let k : ∀ j, Limits.pullback (h j) p₁ ⟶ D.X := fun j ↦ pullback.snd (h j) p₁ ≫ p₂
+  have hk : ∀ j, AlgebraicGeometry.Etale (k j) := fun j ↦ inferInstance
   refine D.isFlat_of_forall_etaleChart k T ?_ fun j ↦ ?_
   · intro x hx hxT
     obtain ⟨j, w, r, hwr, rfl⟩ := hcov x hx hxT
-    obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback w r hwr
+    obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w r hwr
     refine ⟨j, z, ?_⟩
     change p₂ (pullback.snd (h j) p₁ z) = p₂ r
     rw [hz]
@@ -120,23 +122,23 @@ theorem isFlat_of_forall_etaleChart_of_relation {R : Scheme.{u}} (p₁ p₂ : R 
     have hf : pullback.fst (h j) p₁ ≫ C.f = k j ≫ D.f := by
       change pullback.fst (h j) p₁ ≫ h j ≫ D.f = (pullback.snd (h j) p₁ ≫ p₂) ≫ D.f
       rw [pullback.condition_assoc, hp, Category.assoc]
-    let eF : (Scheme.Modules.pullback (pullback.fst (h j) p₁)).obj C.F ≅
-        (Scheme.Modules.pullback (k j)).obj D.F :=
-      (Scheme.Modules.pullbackComp (pullback.fst (h j) p₁) (h j)).app D.F ≪≫
-        (Scheme.Modules.pullbackCongr pullback.condition).app D.F ≪≫
-        ((Scheme.Modules.pullbackComp (pullback.snd (h j) p₁) p₁).app D.F).symm ≪≫
-        (Scheme.Modules.pullback (pullback.snd (h j) p₁)).mapIso e ≪≫
-        (Scheme.Modules.pullbackComp (pullback.snd (h j) p₁) p₂).app D.F
+    let eF : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (h j) p₁)).obj C.F ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback (k j)).obj D.F :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.fst (h j) p₁) (h j)).app D.F ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr pullback.condition).app D.F ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.snd (h j) p₁) p₁).app D.F).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd (h j) p₁)).mapIso e ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.snd (h j) p₁) p₂).app D.F
     exact (isFlat_mk_iff_of_eq_of_iso hf eF D.n T).1
       (C.isFlat_etaleChart_of_isFlat (pullback.fst (h j) p₁) T (hT j))
 
 /-- **Stacks 05UD through an étale relation, as an equivalence.** Under the hypotheses of
 `AlgebraicGeometry.FlatDimensionSituation.isFlat_of_forall_etaleChart_of_relation`, `F_T` is flat
 over `T` in dimensions `≥ n` exactly when the module of every chart `hⱼ` is. -/
-theorem isFlat_iff_forall_etaleChart_of_relation {R : Scheme.{u}} (p₁ p₂ : R ⟶ D.X) [Etale p₁]
-    [Etale p₂] (hp : p₁ ≫ D.f = p₂ ≫ D.f)
-    (e : (Scheme.Modules.pullback p₁).obj D.F ≅ (Scheme.Modules.pullback p₂).obj D.F)
-    {ι : Type*} {W : ι → Scheme.{u}} (h : ∀ j, W j ⟶ D.X) [∀ j, Etale (h j)] (T : Over D.S)
+theorem isFlat_iff_forall_etaleChart_of_relation {R : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : R ⟶ D.X) [AlgebraicGeometry.Etale p₁]
+    [AlgebraicGeometry.Etale p₂] (hp : p₁ ≫ D.f = p₂ ≫ D.f)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback p₁).obj D.F ≅ (AlgebraicGeometry.Scheme.Modules.pullback p₂).obj D.F)
+    {ι : Type*} {W : ι → AlgebraicGeometry.Scheme.{u}} (h : ∀ j, W j ⟶ D.X) [∀ j, AlgebraicGeometry.Etale (h j)] (T : Over D.S)
     (hcov : ∀ x ∈ Stacks.Divisors.relativeAssassin D.f D.F, D.f x ∈ Set.range T.hom →
       ∃ j, ∃ w : W j, ∃ r : R, h j w = p₁ r ∧ p₂ r = x) :
     D.IsFlatInDimensionsGEAfterBaseChange T ↔
@@ -149,3 +151,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

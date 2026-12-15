@@ -35,6 +35,7 @@ equal to some `λ ∈ k`; lifting `λ` to `ℓ ∈ A`, the element `y - ℓ x` h
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry.SemistableReduction
 
 open Polynomial
@@ -225,3 +226,4 @@ public theorem coeff_mem_of_sum_genMonomial_mem_of_chart
   exact h1I (hxy (-ℓ) 1 hz).2
 
 end AlgebraicGeometry.SemistableReduction
+end Stacks

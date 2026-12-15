@@ -37,9 +37,9 @@ namespace AlgebraicGeometry
 
 namespace CurveFamily
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
 /-- Let `X ⟶ S` be a prestable family of curves of genus `g ≥ 2`. Then there are a stable family
 of curves `Y ⟶ S` and a morphism `c : X ⟶ Y` over `S` such that
@@ -65,32 +65,32 @@ bridges of Section 0E7N up to unique isomorphism \
 (`exists_isStableContraction_comp_tails_bridges`). \
 Uniqueness up to unique isomorphism: for any two such `cᵢ : X ⟶ Yᵢ` (the targets need not be \
 assumed stable) there is exactly one isomorphism `e : Y₁ ≅ Y₂` over `S` with `c₁ ≫ e = c₂`."]
-theorem exists_stabilization_and_existsUnique_iso
-    {X : CurveFamily B hZ} (hX : IsPrestableCurveFamily B hZ X) {g : ℕ} (hg : 2 ≤ g)
+theorem _root_.Stacks.AlgebraicGeometry.CurveFamily.exists_stabilization_and_existsUnique_iso
+    {X : Stacks.AlgebraicGeometry.CurveFamily B hZ} (hX : Stacks.AlgebraicGeometry.IsPrestableCurveFamily B hZ X) {g : ℕ} (hg : 2 ≤ g)
     (hgen : X.HasFibresOfGenus g) :
-    (∃ (Y : CurveFamily B hZ) (hb : Y.base = X.base) (c : X.total ⟶ Y.total),
-      IsStableCurveFamily B hZ Y ∧ c ≫ Y.toBase ≫ eqToHom (congrArg schemeSpace hb) = X.toBase ∧
+    (∃ (Y : Stacks.AlgebraicGeometry.CurveFamily B hZ) (hb : Y.base = X.base) (c : X.total ⟶ Y.total),
+      Stacks.AlgebraicGeometry.IsStableCurveFamily B hZ Y ∧ c ≫ Y.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb) = X.toBase ∧
       X.IsUniversalStructureContraction B hZ Y hb c ∧ X.HasStableContractionFibres B hZ Y hb c) ∧
-    ∀ (Y₁ Y₂ : CurveFamily B hZ) (hb₁ : Y₁.base = X.base) (hb₂ : Y₂.base = X.base)
+    ∀ (Y₁ Y₂ : Stacks.AlgebraicGeometry.CurveFamily B hZ) (hb₁ : Y₁.base = X.base) (hb₂ : Y₂.base = X.base)
       (c₁ : X.total ⟶ Y₁.total) (c₂ : X.total ⟶ Y₂.total),
-      c₁ ≫ Y₁.toBase ≫ eqToHom (congrArg schemeSpace hb₁) = X.toBase →
-      c₂ ≫ Y₂.toBase ≫ eqToHom (congrArg schemeSpace hb₂) = X.toBase →
+      c₁ ≫ Y₁.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb₁) = X.toBase →
+      c₂ ≫ Y₂.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb₂) = X.toBase →
       X.IsUniversalStructureContraction B hZ Y₁ hb₁ c₁ →
       X.IsUniversalStructureContraction B hZ Y₂ hb₂ c₂ →
       X.HasStableContractionFibres B hZ Y₁ hb₁ c₁ → X.HasStableContractionFibres B hZ Y₂ hb₂ c₂ →
       ∃! e : Y₁.total ≅ Y₂.total, c₁ ≫ e.hom = c₂ ∧
-        e.hom ≫ Y₂.toBase ≫ eqToHom (congrArg schemeSpace hb₂) =
-          Y₁.toBase ≫ eqToHom (congrArg schemeSpace hb₁) := by
+        e.hom ≫ Y₂.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb₂) =
+          Y₁.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb₁) := by
   refine ⟨?_, fun Y₁ Y₂ hb₁ hb₂ c₁ c₂ hc₁ hc₂ h1₁ h1₂ h2₁ h2₂ => ?_⟩
   · choose W φ hφ hs hlift Y hY hYst c hc h1 h2 using
-      fun s => exists_local_stabilization hX hg hgen s
-    refine exists_stabilization_of_etale hX hg hgen φ hφ (fun x => ⟨x, hs x⟩)
+      fun s => Stacks.AlgebraicGeometry.CurveFamily.exists_local_stabilization hX hg hgen s
+    refine Stacks.AlgebraicGeometry.CurveFamily.exists_stabilization_of_etale hX hg hgen φ hφ (fun x => ⟨x, hs x⟩)
       (fun p => ?_) hY hYst c hc h1 h2
     obtain ⟨wp, hwp⟩ : ∃ w : p.siteObject ⟶ X.base, w = p.value := ⟨_, rfl⟩
     let idK : Spec (.of p.carrier) ⟶ (𝒯).obj p.siteObject := 𝟙 _
     let x := idK.base (IsLocalRing.closedPoint p.carrier)
     exact ⟨_, hlift _ p ⟨x, by rw [← hwp]⟩⟩
-  · obtain ⟨e, he, heb, hu⟩ := existsUnique_iso_of_hasStableContractionFibres hX hg hgen hc₁ hc₂
+  · obtain ⟨e, he, heb, hu⟩ := Stacks.AlgebraicGeometry.CurveFamily.existsUnique_iso_of_hasStableContractionFibres hX hg hgen hc₁ hc₂
       h1₁ h1₂ h2₁ h2₂
     exact ⟨e, ⟨he, heb⟩, fun e' ⟨he', heb'⟩ => hu e' he' heb'⟩
 
@@ -117,29 +117,29 @@ curves `F` (Stacks 0E75) whose base is identified with `Spec R` (`ψ`), with a m
 families of curves (a cartesian square) from the family `C ⟶ Spec K` to `F` lying over \
 `Spec K ⟶ Spec R`."]
 theorem hasSemistableReduction_iff_exists_isStableCurveFamily
-    (B : BigFppfSite.{u}) (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R)))
-    {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ genus c) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R)))
+    {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus c) :
     HasSemistableReduction R c hc ↔
-      ∃ (F : CurveFamily B hZ) (ψ : F.base ≅ integerSiteObject B hZ hR)
-        (φ : @curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
+      ∃ (F : AlgebraicGeometry.CurveFamily B hZ) (ψ : F.base ≅ AlgebraicGeometry.integerSiteObject B hZ hR)
+        (φ : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
           (contains_spec_of_isFractionRing hR)
-          (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F),
-        IsStableCurveFamily B hZ F ∧
-          φ.baseMap ≫ ψ.hom = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F),
+        AlgebraicGeometry.IsStableCurveFamily B hZ F ∧
+          φ.baseMap ≫ ψ.hom = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR
             (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
   have : IsProper c := hc.isProper
   constructor
   · intro h
     obtain ⟨Y, hY, q, hflat, hproper, hlfp, hfib, hpre, hgen, φ, hφ⟩ :=
       exists_isPrestableCurveFamily_of_hasSemistableReduction B hZ hR c hc h
-    have hgenX : (curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hR q) hflat hproper
-        hlfp hfib).HasFibresOfGenus (genus c) := fun p => by
-      obtain ⟨V, v, q', hq'⟩ := CurveFamily.exists_isPullback_fieldValuedPoint B hZ _ p
-      have hq'' := CurveFamily.isPullback_yoneda_of_isPullback_schemeSpace _ p hq'
+    have hgenX : (AlgebraicGeometry.curveFamilyOfFiberDimensionLE B hZ (AlgebraicGeometry.integerSiteMap B hZ hY hR q) hflat hproper
+        hlfp hfib).HasFibresOfGenus (AlgebraicGeometry.genus c) := fun p => by
+      obtain ⟨V, v, q', hq'⟩ := AlgebraicGeometry.CurveFamily.exists_isPullback_fieldValuedPoint B hZ _ p
+      have hq'' := AlgebraicGeometry.CurveFamily.isPullback_yoneda_of_isPullback_schemeSpace _ p hq'
       exact ⟨V, v, q'.hom, hq'', hgen p V v q'.hom hq''⟩
     obtain ⟨⟨Y', hb, c', hYst, hc', -, h2⟩, -⟩ :=
-      CurveFamily.exists_stabilization_and_existsUnique_iso hpre hg hgenX
+      AlgebraicGeometry.CurveFamily.exists_stabilization_and_existsUnique_iso hpre hg hgenX
     exact exists_isStableCurveFamily_of_stabilization B hZ hR c hg (Iso.refl _) φ
       ((Category.comp_id _).trans hφ) hb c' hc' hYst h2
   · rintro ⟨F, ψ, φ, hF, hφ⟩

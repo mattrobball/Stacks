@@ -44,19 +44,21 @@ Stacks 0AIP.
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open FormalSpace
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
@@ -132,19 +134,19 @@ theorem completedToEW_comp_EWToTarget :
 the base change of the diagonal of the formal algebraic space `W` along `(x̂₁, x̂₂)`, which is
 representable and locally of finite type by Stacks 0AIP. -/
 theorem relative_locallyOfFiniteType_ι_EW :
-    (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
       (equalizer.ι d.xhat₁ d.xhat₂).hom := by
   let J := BigFppfOver.topology B S hS
-  let L := MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+  let L := MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hd := relative_locallyOfFiniteType_diag_of_isFormalAlgebraicSpace B S hS
     c.isLocallyNoetherian_W.1
-  have h1 : L.relative (Sheaf.sheafifiedYoneda J) (equalizer.ι d.xhat₁ d.xhat₂) :=
+  have h1 : L.relative (CategoryTheory.Sheaf.sheafifiedYoneda J) (equalizer.ι d.xhat₁ d.xhat₂) :=
     (MorphismProperty.relative_isStableUnderBaseChange L).of_isPullback
       (isPullback_equalizer_prod d.xhat₁ d.xhat₂).flip hd
   exact relative_of_natIso (sheafifiedYonedaPresheafIso B S hS) L _
-    ((Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
+    ((Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
       L _).mpr h1)
 
 /-- The morphism `E_W ⟶ V`, on underlying presheaves, is `E_W ⟶ V_{/Z} ⟶ V`. -/
@@ -174,10 +176,10 @@ theorem isLocallyOfFiniteTypeULift_of_isReduction
       (terminal.from Wred.obj) := by
   let e := smallerBaseSheafOfIso B V.left.obj S V.left.property hS V.hom d.EW d.EWToTarget
   let Ψ := smallerBaseSheafFunctor B V.left.obj S V.left.property hS V.hom
-  let CI := MorphismProperty.inverseImage (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+  let CI := MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B V.left.obj V.left.property)
   have hTh : MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B V.left.obj V.left.property) ≤ CI := fun _ _ _ hm ↦ hm.1
   have hiCI : CI.relative uliftYoneda.{u + 1} i.hom :=
     MorphismProperty.relative_monotone (F := uliftYoneda.{u + 1}) hTh _
@@ -185,7 +187,7 @@ theorem isLocallyOfFiniteTypeULift_of_isReduction
   have hr := MorphismProperty.RespectsIso.postcomp _
     ((sheafToPresheaf _ _).mapIso e).hom _
     (relative_smallerBaseULiftMap B V.left.obj S V.left.property hS V.hom
-      (@IsClosedImmersion.{u}) i.hom hiCI)
+      (@AlgebraicGeometry.IsClosedImmersion.{u}) i.hom hiCI)
   have key := relative_locallyOfFiniteType_comp_completionSheafToAmbient B S hS
     (isAlgebraicSpace_yoneda B S hS V) d.Z d.isClosed_Z (equalizer.ι d.xhat₁ d.xhat₂)
     d.relative_locallyOfFiniteType_ι_EW (Ψ.map i ≫ e.hom)
@@ -210,7 +212,7 @@ viewed over `V` through the change of base of Stacks 04SG, is a situation as in 
 base scheme `V`, once `V` is locally Noetherian and `E'_{/Z} ⟶ E_W` is a formal modification over
 `S`. The reduction of `E_W` viewed over `V` is locally of finite type over `V` by
 `AlgebraicGeometry.Artin.ContractionEqualizer.isLocallyOfFiniteTypeULift_of_isReduction`. -/
-def relocalizedSituation (hVN : IsLocallyNoetherian V.left.obj)
+def relocalizedSituation (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
     (hmod : IsFormalModification B S hS d.completedToEW) :
     ContractionSituation B V.left.obj V.left.property :=
   ContractionSituation.ofSmallerBase B V.left.obj S V.left.property hS V.hom hVN d.E'OverV
@@ -221,3 +223,4 @@ def relocalizedSituation (hVN : IsLocallyNoetherian V.left.obj)
 end AlgebraicGeometry.Artin.ContractionEqualizer
 
 end
+end Stacks

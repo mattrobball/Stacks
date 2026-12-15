@@ -103,9 +103,10 @@ global instance on a stalk ring makes the pre-existing actions on these stalks e
 * [Stacks Project, Tag 04EH](https://stacks.math.columbia.edu/tag/04EH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -113,6 +114,7 @@ universe u
 noncomputable section
 
 namespace Opens
+open scoped _root_.Opens
 
 variable {X : TopCat.{u}} (x : X)
   [(Opens.grothendieckTopology X).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -134,17 +136,17 @@ def stalkTowerExtendScalarsXIso (i : ℤ) :
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).obj
         (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
           (Opens.grothendieckTopology X) B C b).obj K).X i) ≅
       (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).obj
+              (Opens.pointGrothendieckTopology x))).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).obj (K.X i)) :=
   (extendScalarsStalkFunctorIso x B C b).app (K.X i)
 
@@ -153,18 +155,18 @@ def stalkTowerExtendScalarsXLinearEquiv (i : ℤ) :
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).obj
         (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
           (Opens.grothendieckTopology X) B C b).obj K).X i) ≃ₗ[
-        Stacks.ringFiber (pointGrothendieckTopology x) C.obj]
+        Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj]
       (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).obj
+              (Opens.pointGrothendieckTopology x))).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).obj (K.X i)) :=
   (stalkTowerExtendScalarsXIso x B C b K i).toLinearEquiv
 
@@ -173,17 +175,17 @@ def stalkTowerExtendScalarsXAddEquiv (i : ℤ) :
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).obj
         (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
           (Opens.grothendieckTopology X) B C b).obj K).X i) ≃+
       (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).obj
+              (Opens.pointGrothendieckTopology x))).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).obj (K.X i)) :=
   (stalkTowerExtendScalarsXLinearEquiv x B C b K i).toAddEquiv
 
@@ -193,7 +195,7 @@ theorem stalkTowerExtendScalarsXAddEquiv_apply (i : ℤ)
     (ξ : (AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.commRingSheafToRingSheaf C) x ⋙
         ModuleCat.restrictScalars.{u}
-          (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+          (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
           (commRingFiberStalkHom x C).hom).obj
       (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
         (Opens.grothendieckTopology X) B C b).obj K).X i)) :
@@ -206,7 +208,7 @@ linear legs of the naive cotangent complex are stated over — and lands in the 
 ring the tensor product on the right is taken over.  This is the restriction of scalars built into
 `Opens.stalkTowerExtendScalarsXIso` read on elements. -/
 theorem stalkTowerExtendScalarsXAddEquiv_smul (i : ℤ)
-    (r : Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+    (r : Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
     (ξ : (AlgebraicGeometry.SheafOfModules.stalkFunctor
         (Stacks.commRingSheafToRingSheaf C) x).obj
       (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
@@ -229,7 +231,7 @@ theorem stalkTowerExtendScalars_d (i j : ℤ) :
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).map
           (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
             (Opens.grothendieckTopology X) B C b).obj K).d i j) ≫
@@ -237,11 +239,11 @@ theorem stalkTowerExtendScalars_d (i j : ℤ) :
       (stalkTowerExtendScalarsXIso x B C b K i).hom ≫
         (ModuleCat.extendScalars
               (Stacks.SitePointBaseChange.stalkRingHom b.hom
-                (pointGrothendieckTopology x))).map
+                (Opens.pointGrothendieckTopology x))).map
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                 (Stacks.commRingSheafToRingSheaf B) x ⋙
               ModuleCat.restrictScalars.{u}
-                (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+                (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
                 (commRingFiberStalkHom x B).hom).map (K.d i j)) :=
   (extendScalarsStalkFunctorIso x B C b).hom.naturality (K.d i j)
 
@@ -251,25 +253,25 @@ theorem stalkTowerExtendScalars_d_apply (i j : ℤ)
     (ξ : (AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.commRingSheafToRingSheaf C) x ⋙
         ModuleCat.restrictScalars.{u}
-          (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+          (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
           (commRingFiberStalkHom x C).hom).obj
       (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
         (Opens.grothendieckTopology X) B C b).obj K).X i)) :
     letI := (Stacks.SitePointBaseChange.stalkRingHom b.hom
-      (pointGrothendieckTopology x)).toAlgebra
+      (Opens.pointGrothendieckTopology x)).toAlgebra
     (stalkTowerExtendScalarsXIso x B C b K j).hom
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf C) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
               (commRingFiberStalkHom x C).hom).map
             (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
               (Opens.grothendieckTopology X) B C b).obj K).d i j) ξ) =
-      LinearMap.baseChange (Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+      LinearMap.baseChange (Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).map (K.d i j)).hom
         ((stalkTowerExtendScalarsXIso x B C b K i).hom ξ) := by
   exact ConcreteCategory.congr_hom (stalkTowerExtendScalars_d ..) ξ
@@ -287,7 +289,7 @@ theorem stalkTowerExtendScalars_map
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).map
           (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
             (Opens.grothendieckTopology X) B C b).map φ).f i) ≫
@@ -295,11 +297,11 @@ theorem stalkTowerExtendScalars_map
       (stalkTowerExtendScalarsXIso x B C b K i).hom ≫
         (ModuleCat.extendScalars
               (Stacks.SitePointBaseChange.stalkRingHom b.hom
-                (pointGrothendieckTopology x))).map
+                (Opens.pointGrothendieckTopology x))).map
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                 (Stacks.commRingSheafToRingSheaf B) x ⋙
               ModuleCat.restrictScalars.{u}
-                (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+                (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
                 (commRingFiberStalkHom x B).hom).map (φ.f i)) :=
   (extendScalarsStalkFunctorIso x B C b).hom.naturality (φ.f i)
 
@@ -313,25 +315,25 @@ theorem stalkTowerExtendScalars_map_apply
     (ξ : (AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.commRingSheafToRingSheaf C) x ⋙
         ModuleCat.restrictScalars.{u}
-          (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+          (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
           (commRingFiberStalkHom x C).hom).obj
       (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
         (Opens.grothendieckTopology X) B C b).obj K).X i)) :
     letI := (Stacks.SitePointBaseChange.stalkRingHom b.hom
-      (pointGrothendieckTopology x)).toAlgebra
+      (Opens.pointGrothendieckTopology x)).toAlgebra
     (stalkTowerExtendScalarsXIso x B C b L i).hom
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf C) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
               (commRingFiberStalkHom x C).hom).map
             (((Stacks.SheafOfModules.towerExtendScalarsComplexes.{u, u, u}
               (Opens.grothendieckTopology X) B C b).map φ).f i) ξ) =
-      LinearMap.baseChange (Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+      LinearMap.baseChange (Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).map (φ.f i)).hom
         ((stalkTowerExtendScalarsXIso x B C b K i).hom ξ) := by
   exact ConcreteCategory.congr_hom (stalkTowerExtendScalars_map ..) ξ
@@ -352,17 +354,17 @@ def stalkTowerExtendScalarsObjIso (M : SheafOfModules.{u} (Stacks.commRingSheafT
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).obj
         ((Stacks.SheafOfModules.towerExtendScalars.{u, u, u}
           (Opens.grothendieckTopology X) B C b).obj M) ≅
       (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).obj
+              (Opens.pointGrothendieckTopology x))).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u}
-              (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+              (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
               (commRingFiberStalkHom x B).hom).obj M) :=
   (extendScalarsStalkFunctorIso x B C b).app M
 
@@ -382,7 +384,7 @@ theorem stalkTowerExtendScalarsObj_map
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).map
           ((Stacks.SheafOfModules.towerExtendScalars.{u, u, u}
             (Opens.grothendieckTopology X) B C b).map ψ) ≫
@@ -390,11 +392,11 @@ theorem stalkTowerExtendScalarsObj_map
       (stalkTowerExtendScalarsObjIso x B C b M).hom ≫
         (ModuleCat.extendScalars
               (Stacks.SitePointBaseChange.stalkRingHom b.hom
-                (pointGrothendieckTopology x))).map
+                (Opens.pointGrothendieckTopology x))).map
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                 (Stacks.commRingSheafToRingSheaf B) x ⋙
               ModuleCat.restrictScalars.{u}
-                (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+                (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
                 (commRingFiberStalkHom x B).hom).map ψ) :=
   (extendScalarsStalkFunctorIso x B C b).hom.naturality ψ
 
@@ -407,31 +409,31 @@ This is `Opens.stalkTowerExtendScalarsObj_map` with the identification cancelled
 inverse on both sides; it is the shape the stalk of a null homotopy is computed in. -/
 theorem stalkTowerExtendScalarsObj_map_inv_tmul
     (M N : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf B)) (ψ : M ⟶ N)
-    (c : ToType (Stacks.ringFiber (pointGrothendieckTopology x) C.obj))
+    (c : ToType (Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj))
     (ω : ToType ((AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.commRingSheafToRingSheaf B) x ⋙
         ModuleCat.restrictScalars.{u}
-          (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+          (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
           (commRingFiberStalkHom x B).hom).obj M)) :
     (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u}
-            (R := Stacks.ringFiber (pointGrothendieckTopology x) C.obj)
+            (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) C.obj)
             (commRingFiberStalkHom x C).hom).map
           ((Stacks.SheafOfModules.towerExtendScalars.{u, u, u}
             (Opens.grothendieckTopology X) B C b).map ψ)
         ((stalkTowerExtendScalarsObjIso x B C b M).inv
-          (c ⊗ₜ[ToType (Stacks.ringFiber (pointGrothendieckTopology x) B.obj),
+          (c ⊗ₜ[ToType (Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj),
             Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x)] ω)) =
+              (Opens.pointGrothendieckTopology x)] ω)) =
       (stalkTowerExtendScalarsObjIso x B C b N).inv
-        (c ⊗ₜ[ToType (Stacks.ringFiber (pointGrothendieckTopology x) B.obj),
+        (c ⊗ₜ[ToType (Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj),
             Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x)]
+              (Opens.pointGrothendieckTopology x)]
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                 (Stacks.commRingSheafToRingSheaf B) x ⋙
               ModuleCat.restrictScalars.{u}
-                (R := Stacks.ringFiber (pointGrothendieckTopology x) B.obj)
+                (R := Stacks.ringFiber (Opens.pointGrothendieckTopology x) B.obj)
                 (commRingFiberStalkHom x B).hom).map ψ ω)) := by
   refine Eq.trans (Iso.hom_inv_id_apply (stalkTowerExtendScalarsObjIso x B C b N) _).symm
     (congrArg _ ?_)
@@ -443,3 +445,4 @@ end Opens
 end
 
 end
+end Stacks

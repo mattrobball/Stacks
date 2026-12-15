@@ -35,20 +35,20 @@ injectivity of the latter gives `x = 0`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.WeilDeRham
 
@@ -100,7 +100,7 @@ end SplitCup
 
 section TopWedge
 
-attribute [local instance] hasColimits_sheafOfModules_toRingCat
+attribute [local instance] AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
@@ -108,48 +108,48 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **The `(n, e)`-component of the product of forms pulled back along the second and the first
 projection**: `pr_{(n,e)}(pr₂^*ω ∧ pr₁^*ϑ) = (-1)^{en} ϑ ⊗ ω`, by graded commutativity. -/
 theorem sndForms_fstForms_mul_kunnethProj_eq (e n : ℕ) :
-    ((sheafTensor (pullback f f).sheaf).obj ((Scheme.Modules.pullback (pullback.snd f f)).obj
-        (relativeDifferentialForms f (e : ℤ)))).map (fstForms f (n : ℤ)) ≫
-      ((sheafTensor (pullback f f).sheaf).map (sndForms f (e : ℤ))).app
-        (relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ)) ≫
-      _root_.SheafOfModules.GradedAlgebra.mulSheaf
-        (relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ) ≫
-      kunnethProj f (e + n) (deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) =
+    ((sheafTensor (Limits.pullback f f).sheaf).obj ((Scheme.Modules.pullback (pullback.snd f f)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)))).map (fstForms f (n : ℤ)) ≫
+      ((sheafTensor (Limits.pullback f f).sheaf).map (sndForms f (e : ℤ))).app
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ)) ≫
+      SheafOfModules.GradedAlgebra.mulSheaf
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ) ≫
+      kunnethProj f (e + n) (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) =
     signedTranspose f e n := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := (pullback f f).sheaf) fun U x y => ?_
-  have l1 := sheafTensor_obj_map_val_app_unit (pullback f f).sheaf
-    ((Scheme.Modules.pullback (pullback.snd f f)).obj (relativeDifferentialForms f (e : ℤ)))
+  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := (Limits.pullback f f).sheaf) fun U x y => ?_
+  have l1 := sheafTensor_obj_map_val_app_unit (Limits.pullback f f).sheaf
+    ((Scheme.Modules.pullback (pullback.snd f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)))
     (fstForms f (n : ℤ)) U x y
-  have l2 := sheafTensor_map_app_val_app_unit (pullback f f).sheaf (sndForms f (e : ℤ))
-    (relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ)) U x
+  have l2 := sheafTensor_map_app_val_app_unit (Limits.pullback f f).sheaf (sndForms f (e : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ)) U x
     ((fstForms f (n : ℤ)).val.app U y)
-  have l3 := _root_.SheafOfModules.GradedAlgebra.mulSheaf_unit
-    (relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ) U
+  have l3 := SheafOfModules.GradedAlgebra.mulSheaf_unit
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ) U
     ((sndForms f (e : ℤ)).val.app U x) ((fstForms f (n : ℤ)).val.app U y)
   have hcomm := AlgebraicGeometry.SheafOfModules.formProduct_comm
-    (deRhamAlgebras (pullback.fst f f ≫ f)) e n U ((sndForms f (e : ℤ)).val.app U x)
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f f ≫ f)) e n U ((sndForms f (e : ℤ)).val.app U x)
     ((fstForms f (n : ℤ)).val.app U y)
-  have hre : AlgebraicGeometry.SheafOfModules.reindexForm (deRhamAlgebras (pullback.fst f f ≫ f))
+  have hre : AlgebraicGeometry.SheafOfModules.reindexForm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f f ≫ f))
       (Nat.add_comm n e) U (AlgebraicGeometry.SheafOfModules.formProduct
-        (deRhamAlgebras (pullback.fst f f ≫ f)) n e U ((fstForms f (n : ℤ)).val.app U y)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f f ≫ f)) n e U ((fstForms f (n : ℤ)).val.app U y)
         ((sndForms f (e : ℤ)).val.app U x)) =
-      (kunnethIncl f (e + n) (deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e))).val.app U
+      (kunnethIncl f (e + n) (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e))).val.app U
         (kunnethTmul f n e U y x) := by
     refine eq_of_heq ((AlgebraicGeometry.SheafOfModules.reindexForm_heq _ _ U _).trans ?_)
-    rw [kunnethIncl_apply f (e + n) (deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) U y x]
+    rw [kunnethIncl_apply f (e + n) (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) U y x]
     exact (eqToHom_val_app_heq_nat
-      (fun j : ℕ => (deRhamAlgebras (pullback.fst f f ≫ f)).exteriorPower j)
+      (fun j : ℕ => (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f f ≫ f)).exteriorPower j)
       (Nat.add_comm n e) U _).symm
   have l5 := Stacks.SheafOfModules.Tensor.sheafTensorBraiding_hom_app_sheafifyUnit_tmul
-    (pullback f f).sheaf _ _ U x y
+    (Limits.pullback f f).sheaf _ _ U x y
   refine (congrArg (fun t => (kunnethProj f (e + n) _).val.app U
-    ((_root_.SheafOfModules.GradedAlgebra.mulSheaf
-      (relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ)).val.app U
-      ((((sheafTensor (pullback f f).sheaf).map (sndForms f (e : ℤ))).app
-        (relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ))).val.app U t))) l1).trans ?_
+    ((SheafOfModules.GradedAlgebra.mulSheaf
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ)).val.app U
+      ((((sheafTensor (Limits.pullback f f).sheaf).map (sndForms f (e : ℤ))).app
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f f ≫ f) (n : ℤ))).val.app U t))) l1).trans ?_
   refine (congrArg (fun t => (kunnethProj f (e + n) _).val.app U
-    ((_root_.SheafOfModules.GradedAlgebra.mulSheaf
-      (relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ)).val.app U t))
+    ((SheafOfModules.GradedAlgebra.mulSheaf
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (pullback.fst f f ≫ f)) (e : ℤ) (n : ℤ)).val.app U t))
     l2).trans ?_
   refine (congrArg (fun t => (kunnethProj f (e + n) _).val.app U t) (l3.trans hcomm)).trans ?_
   refine (map_zsmul ((kunnethProj f (e + n) _).val.app U).hom _ _).trans ?_
@@ -161,25 +161,25 @@ theorem sndForms_fstForms_mul_kunnethProj_eq (e n : ℕ) :
 
 /-- The signed transposition back from `pr₁^*Ωⁿ ⊗ pr₂^*Ωᵉ` to `pr₂^*Ωᵉ ⊗ pr₁^*Ωⁿ`. -/
 abbrev signedTransposeInv (e n : ℕ) :
-    kunnethSummand f (e + n) (deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) ⟶
-      ((sheafTensor (pullback f f).sheaf).obj ((Scheme.Modules.pullback (pullback.snd f f)).obj
-        (relativeDifferentialForms f (e : ℤ)))).obj
+    kunnethSummand f (e + n) (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndexMk n e (e + n) (Nat.add_comm n e)) ⟶
+      ((sheafTensor (Limits.pullback f f).sheaf).obj ((Scheme.Modules.pullback (pullback.snd f f)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)))).obj
           ((Scheme.Modules.pullback (pullback.fst f f)).obj
-            (relativeDifferentialForms f (n : ℤ))) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) :=
   ((-1 : ℤ) ^ (e * n)) •
-    ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding (pullback f f).sheaf).app
+    ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding (Limits.pullback f f).sheaf).app
       ((Scheme.Modules.pullback (pullback.fst f f)).obj
-        (relativeDifferentialForms f (n : ℤ)))).hom.app
-      ((Scheme.Modules.pullback (pullback.snd f f)).obj (relativeDifferentialForms f (e : ℤ)))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))).hom.app
+      ((Scheme.Modules.pullback (pullback.snd f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)))
 
 /-- `Stacks.WeilDeRham.signedTransposeInv` retracts `Stacks.WeilDeRham.signedTranspose`. -/
 theorem signedTranspose_comp_signedTransposeInv (e n : ℕ) :
     signedTranspose f e n ≫ signedTransposeInv f e n = 𝟙 _ := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := (pullback f f).sheaf) fun U x y => ?_
+  refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := (Limits.pullback f f).sheaf) fun U x y => ?_
   have l₁ := Stacks.SheafOfModules.Tensor.sheafTensorBraiding_hom_app_sheafifyUnit_tmul
-    (pullback f f).sheaf _ _ U x y
+    (Limits.pullback f f).sheaf _ _ U x y
   have l₂ := Stacks.SheafOfModules.Tensor.sheafTensorBraiding_hom_app_sheafifyUnit_tmul
-    (pullback f f).sheaf _ _ U y x
+    (Limits.pullback f f).sheaf _ _ U y x
   refine (congrArg (fun t => (signedTransposeInv f e n).val.app U t)
     ((zsmul_val_app f _ _ U _).trans (congrArg (((-1 : ℤ) ^ (e * n)) • ·) l₁))).trans ?_
   refine (map_zsmul ((signedTransposeInv f e n).val.app U).hom _ _).trans ?_
@@ -195,9 +195,9 @@ end TopWedge
 of the two cohomology groups. -/
 theorem classTransport_eq_eqToHom {X S : Scheme.{u}} (π : X ⟶ S) {k k' : ℤ} (hk : k = k')
     {q q' : ℕ} (hq : q = q')
-    (h : Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms π k) =
-      Hgroup (structureSheafRing X.toRingedSpace) ⊤ q' (relativeDifferentialForms π k')) :
-    classTransport (relativeDifferentialForms π) hk hq = eqToHom h := by
+    (h : Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k) =
+      Hgroup (structureSheafRing X.toRingedSpace) ⊤ q' (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k')) :
+    classTransport (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) hk hq = eqToHom h := by
   subst hk hq
   simp only [classTransport, eqToHom_refl, CategoryTheory.Functor.map_id, Category.comp_id]
 
@@ -214,25 +214,25 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 `x ↦ p₂^*x ∪ p₁^*ξ`, the cup product along the wedge product of forms. -/
 theorem cupTopInjective_of_pullbackCup
     (ξ'' : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))
     (hξ : ξ'' = sectionClassNormalized f e σ)
     (h : ∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-        (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
       pullbackCup (pullback.snd f f) (pullback.fst f f)
-          (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
-          (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) (e + 1) (e + 1)
-          ((unitPullback (pullback.snd f f) (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) (e + 1) (e + 1)
+          ((unitPullback (pullback.snd f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
             (e + 1)).hom x)
-          ((unitPullback (pullback.fst f f) (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+          ((unitPullback (pullback.fst f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
             (e + 1)).hom ξ'') = 0 → x = 0) :
     CupTopInjective f e σ := by
   intro x hx
   refine h x ?_
   subst hξ
   have hsnd : (sndPullback f (e + 1) (e + 1)).hom x =
-      (Hfunctor (structureSheafRing (pullback f f).toRingedSpace) ⊤ (e + 1)).map
+      (Hfunctor (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (e + 1)).map
         (sndForms f ((e + 1 : ℕ) : ℤ))
-        ((unitPullback (pullback.snd f f) (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
+        ((unitPullback (pullback.snd f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))
           (e + 1)).hom x) :=
     pullbackHgroup_formsBaseChangeHom_apply _ _ _ _ _ _ _ x
   have hξ₁ := (classTransport_fstSectionClass f e σ).trans
@@ -243,7 +243,7 @@ theorem cupTopInjective_of_pullbackCup
       (signedTranspose_comp_signedTransposeInv f (e + 1) (e + 1))
   exact sheafCup_eq_zero_of_retraction (sndForms f ((e + 1 : ℕ) : ℤ))
     (fstForms f ((e + 1 : ℕ) : ℤ)) _
-    (kunnethProj f ((e + 1) + (e + 1)) (deRhamBoxIndexMk (e + 1) (e + 1) ((e + 1) + (e + 1))
+    (kunnethProj f ((e + 1) + (e + 1)) (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndexMk (e + 1) (e + 1) ((e + 1) + (e + 1))
       (Nat.add_comm (e + 1) (e + 1)))) (signedTransposeInv f (e + 1) (e + 1)) key (e + 1) (e + 1)
     _ _ hx
 

@@ -35,9 +35,11 @@ by multiplications.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒜 ℬ : Type*} [Category 𝒜] [Preadditive 𝒜] [Category ℬ] [Preadditive ℬ]
   {F G : 𝒜 ⥤ ℬ} [F.Additive] [G.Additive] {A : 𝒜} (e : F.obj A ≅ G.obj A)
@@ -200,3 +202,4 @@ theorem mapHomologicalComplexIsoOfSummands_hom_naturality (K L : HomologicalComp
 end Complex
 
 end CategoryTheory.Functor
+end Stacks

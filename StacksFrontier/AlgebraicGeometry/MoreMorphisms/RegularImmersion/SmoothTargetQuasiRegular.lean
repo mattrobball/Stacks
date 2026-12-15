@@ -46,7 +46,7 @@ private abbrev quasiRegularImmersionProperty : MorphismProperty Scheme.{u} :=
 
 private instance : MorphismProperty.IsLocalAtTarget quasiRegularImmersionProperty.{u}
     Scheme.etalePrecoverage.{u} :=
-  _root_.AlgebraicGeometry.isLocalAtTarget_quasiRegularImmersion_etale.{u}
+  isLocalAtTarget_quasiRegularImmersion_etale.{u}
 
 /-- Postcomposing a quasi-regular immersion with an isomorphism gives a quasi-regular
 immersion. -/
@@ -122,11 +122,11 @@ private theorem exists_isPullback_of_etale_of_isClosedImmersion {Y X S : Scheme.
     ∃ (U : X.Opens) (g : Y ⟶ U.toScheme),
       g ≫ U.ι = i ∧ IsPullback (𝟙 Y) g (i ≫ e) (U.ι ≫ e) := by
   set j : Y ⟶ S := i ≫ e with hj
-  set d : Y ⟶ pullback j e := pullback.lift (𝟙 Y) i (by rw [Category.id_comp, hj]) with hd
+  set d : Y ⟶ Limits.pullback j e := pullback.lift (𝟙 Y) i (by rw [Category.id_comp, hj]) with hd
   have hdi : IsOpenImmersion d :=
     MorphismProperty.of_isPullback (pullback_lift_diagonal_isPullback i e)
       (inferInstance : IsOpenImmersion (pullback.diagonal e))
-  set p : pullback j e ⟶ X := pullback.snd j e with hp
+  set p : Limits.pullback j e ⟶ X := pullback.snd j e with hp
   have hpc : IsClosedImmersion p := inferInstance
   set U : X.Opens := ⟨(p '' (Set.range d)ᶜ)ᶜ,
     (p.isClosedMap _ hdi.base_open.isOpen_range.isClosed_compl).isOpen_compl⟩ with hU
@@ -184,9 +184,9 @@ private theorem isQuasiRegularImmersion_comp_of_etale_of_isClosedImmersion {Y X 
       (P := quasiRegularImmersionProperty.{u}) ⟨C.toPreZeroHypercover, C.mem₀⟩ fun b => ?_
     cases b
     · change quasiRegularImmersionProperty.{u} (pullback.snd j V.ι)
-      have : IsEmpty (pullback j V.ι : Scheme.{u}) := by
+      have : IsEmpty (Limits.pullback j V.ι : Scheme.{u}) := by
         refine ⟨fun z => ?_⟩
-        have hz := congrArg (fun h : pullback j V.ι ⟶ S => h z)
+        have hz := congrArg (fun h : Limits.pullback j V.ι ⟶ S => h z)
           (pullback.condition (f := j) (g := V.ι))
         exact (pullback.snd j V.ι z).property ⟨pullback.fst j V.ι z, hz⟩
       exact ⟨inferInstance, isQuasiRegularImmersion_of_isEmpty _⟩
@@ -218,7 +218,7 @@ private theorem isQuasiRegularImmersion_comp_of_smooth_of_isClosedImmersion
   obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset
     (show (i ≫ f) y ∈ (⊤ : S.Opens) from trivial)
   obtain ⟨n, U, hU, hyU, hUV, π, hπ, hπf⟩ :=
-    _root_.AlgebraicGeometry.exists_affine_open_etale_affineSpace f (i y) V hV hyV
+    exists_affine_open_etale_affineSpace f (i y) V hV hyV
       (InfinitesimalLifting.smoothAt_of_smooth f (i y))
   have : Etale π := hπ
   set W : Y.Opens := i ⁻¹ᵁ U with hW

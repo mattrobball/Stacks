@@ -63,9 +63,11 @@ The underlying ring `AdicCompletion (p) A⟨ξ_w⟩` is the ring that
 * [Stacks Project, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -98,7 +100,7 @@ variable (A : DividedPowerRing.{u}) (W : Type w) (p : ℕ)
 /-- The structure map `A⟨ξ_w⟩ → A⟨ξ_w⟩^∧` of the `p`-adic completion, as a divided power
 morphism. -/
 public abbrev completedSetIndexedDividedPowerPolynomialInclusion :
-    DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
+    DividedPowers.DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
       (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
         (setIndexedDividedPowerPolynomialDividedPowers A W) p
         (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp)).val :=
@@ -109,7 +111,7 @@ public abbrev completedSetIndexedDividedPowerPolynomialInclusion :
 /-- **The structure map `ν : A → A⟨ξ_w⟩^∧`**: the coefficient map of the divided power
 polynomial algebra followed by the structure map of the `p`-adic completion. -/
 public def completedSetIndexedDividedPowerPolynomialCoefficientDPMorphism :
-    DPMorphism A.dividedPowers
+    DividedPowers.DPMorphism A.dividedPowers
       (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
         (setIndexedDividedPowerPolynomialDividedPowers A W) p
         (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp)).val :=
@@ -157,8 +159,8 @@ public theorem existsUnique_dPMorphism_from_completedSetIndexedDividedPowerPolyn
     (hp : IsNilpotent (Ideal.Quotient.mk A.ideal (p : A)))
     (hpC : IsNilpotent (Ideal.Quotient.mk C.ideal (p : C)))
     [IsAdicComplete (pAdicIdeal (A := C) p) C]
-    (f : DPMorphism A.dividedPowers C.dividedPowers) (k : W → C.ideal) :
-    ∃! φ : DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
+    (f : DividedPowers.DPMorphism A.dividedPowers C.dividedPowers) (k : W → C.ideal) :
+    ∃! φ : DividedPowers.DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
         (setIndexedDividedPowerPolynomialDividedPowers A W) p
         (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp)).val C.dividedPowers,
       φ.comp (completedSetIndexedDividedPowerPolynomialCoefficientDPMorphism A W p hp) = f ∧
@@ -175,12 +177,12 @@ public theorem existsUnique_dPMorphism_from_completedSetIndexedDividedPowerPolyn
       (setIndexedDividedPowerPolynomialDividedPowers A W) C.ideal C.dividedPowers p
       (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp) hpC ψ
   refine ⟨φ, ⟨?_, fun w => ?_⟩, ?_⟩
-  · apply DPMorphism.ext
+  · apply DividedPowers.DPMorphism.ext
     funext a
-    exact (congrArg (fun q : DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
+    exact (congrArg (fun q : DividedPowers.DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
       C.dividedPowers => q (setIndexedDividedPowerPolynomialCoefficientDPMorphism A W a)) hφ).trans
-      (congrArg (fun q : DPMorphism A.dividedPowers C.dividedPowers => q a) hψcoeff)
-  · exact (congrArg (fun q : DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
+      (congrArg (fun q : DividedPowers.DPMorphism A.dividedPowers C.dividedPowers => q a) hψcoeff)
+  · exact (congrArg (fun q : DividedPowers.DPMorphism (setIndexedDividedPowerPolynomialDividedPowers A W)
       C.dividedPowers => q (dividedPowerPolynomialVariable A w)) hφ).trans (hψvar w)
   · rintro φ' ⟨hc, hv⟩
     exact hφuniq φ' (hψuniq _ ⟨hc, hv⟩)
@@ -194,13 +196,13 @@ variable (A : DividedPowerRing.{u}) (W : Type w) (C : DividedPowerRing.{v}) (p :
   (hp : IsNilpotent (Ideal.Quotient.mk A.ideal (p : A)))
   (hpC : IsNilpotent (Ideal.Quotient.mk C.ideal (p : C)))
   [IsAdicComplete (pAdicIdeal (A := C) p) C]
-  (f : DPMorphism A.dividedPowers C.dividedPowers) (k : W → C.ideal)
+  (f : DividedPowers.DPMorphism A.dividedPowers C.dividedPowers) (k : W → C.ideal)
 
 /-- **The divided power morphism `A⟨ξ_w⟩^∧ → C` with prescribed restriction to coefficients and
 prescribed values on the variables**, supplied by
 `DividedPowers.existsUnique_dPMorphism_from_completedSetIndexedDividedPowerPolynomial`. -/
 public def completedSetIndexedDividedPowerPolynomialLift :
-    DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
+    DividedPowers.DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
       (setIndexedDividedPowerPolynomialDividedPowers A W) p
       (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp)).val C.dividedPowers :=
   (existsUnique_dPMorphism_from_completedSetIndexedDividedPowerPolynomial
@@ -222,7 +224,7 @@ public theorem completedSetIndexedDividedPowerPolynomialLift_variable (w : W) :
 
 /-- The lift is the only divided power morphism with those two properties. -/
 public theorem eq_completedSetIndexedDividedPowerPolynomialLift
-    (φ : DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
+    (φ : DividedPowers.DPMorphism (completedDividedPowers (dividedPowerPolynomialIdeal A.ideal W)
       (setIndexedDividedPowerPolynomialDividedPowers A W) p
       (isNilpotent_mk_dividedPowerPolynomialIdeal A W p hp)).val C.dividedPowers)
     (hcoeff : φ.comp
@@ -238,3 +240,4 @@ end Lift
 end DividedPowers
 
 end
+end Stacks

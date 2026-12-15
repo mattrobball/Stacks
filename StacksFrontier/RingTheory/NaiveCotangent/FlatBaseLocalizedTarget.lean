@@ -78,11 +78,12 @@ and `MvPolynomial C B`.
   naive cotangent complex of a morphism of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
 
-open Algebra TensorProduct
+open _root_.Algebra TensorProduct
 
 noncomputable section
 
@@ -313,3 +314,4 @@ end
 end NaiveCotangent
 
 end
+end Stacks

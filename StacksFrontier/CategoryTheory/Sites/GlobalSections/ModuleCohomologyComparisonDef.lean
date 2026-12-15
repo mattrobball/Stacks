@@ -99,9 +99,10 @@ deeper: not on a missing long exact sequence for `Functor.rightDerived`, and not
 * [Stacks: Tag 010U](https://stacks.math.columbia.edu/tag/010U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits CategoryTheory.Abelian
+open _root_.CategoryTheory Opposite Limits CategoryTheory.Abelian
 
 namespace ModuleSheafCohomology
 
@@ -494,7 +495,7 @@ obtained by transporting the `δ`-functor structure of `Ext` along
 `extFunctorObjIsoRightDerived`. Its component functors are literally the `H.rightDerived n`. -/
 @[ega "0 12.1.1" "more general"]
 def selfDerivedDeltaFunctor (H : B ⥤ Ab.{v}) [H.Additive] [PreservesFiniteLimits H] (Y : B)
-    (γ : H ≅ preadditiveCoyoneda.obj (op Y)) : DeltaFunctor B Ab.{v} :=
+    (γ : H ≅ preadditiveCoyoneda.obj (op Y)) : CategoryTheory.DeltaFunctor B Ab.{v} :=
   (extDeltaFunctor (𝟭 B) Y).ofIso (fun n => H.rightDerived n)
     (fun n => extFunctorObjIsoRightDerived H Y γ n)
 
@@ -509,7 +510,7 @@ lemma selfDerivedDeltaFunctor_isUniversal (H : B ⥤ Ab.{v}) [H.Additive]
       intro I _ n e
       change Ext.{v} Y I (n + 1) at e
       exact Ext.eq_zero_of_injective e)
-  DeltaFunctor.ofIso_isUniversal _ _ _
+  CategoryTheory.DeltaFunctor.ofIso_isUniversal _ _ _
 
 /-- The `δ`-functor on `F ⋙ G.rightDerived n` for an exact `F` and a corepresented `G`, obtained
 by transporting the `δ`-functor structure of `Ext` in the second variable precomposed with `F`
@@ -518,7 +519,7 @@ along `extFunctorObjIsoRightDerived`. Its component functors are literally the
 @[sga "4 V 2.1.1" "more general"]
 def derivedDeltaFunctor (F : B ⥤ A) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] (G : A ⥤ Ab.{v}) [G.Additive] [PreservesFiniteLimits G] (X : A)
-    (α : G ≅ preadditiveCoyoneda.obj (op X)) : DeltaFunctor B Ab.{v} :=
+    (α : G ≅ preadditiveCoyoneda.obj (op X)) : CategoryTheory.DeltaFunctor B Ab.{v} :=
   (extDeltaFunctor F X).ofIso (fun n => F ⋙ G.rightDerived n)
     (fun n => Functor.isoWhiskerLeft F (extFunctorObjIsoRightDerived G X α n))
 
@@ -531,7 +532,7 @@ lemma derivedDeltaFunctor_isUniversal (F : B ⥤ A) [F.Additive] [PreservesFinit
     (h : ∀ (I : B) [Injective I] (n : ℕ) (e : Ext.{v} X (F.obj I) (n + 1)), e = 0) :
     (derivedDeltaFunctor F G X α).IsUniversal :=
   have : (extDeltaFunctor F X).IsUniversal := extDeltaFunctor_isUniversal F X h
-  DeltaFunctor.ofIso_isUniversal _ _ _
+  CategoryTheory.DeltaFunctor.ofIso_isUniversal _ _ _
 
 variable (F : B ⥤ A) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
   (G : A ⥤ Ab.{v}) [G.Additive] [PreservesFiniteLimits G]
@@ -570,7 +571,7 @@ def comparisonDeltaIso :
       derivedDeltaFunctor F G X α :=
   haveI := selfDerivedDeltaFunctor_isUniversal (F ⋙ G) Y (compCorepresentation F G X α Y β)
   haveI := derivedDeltaFunctor_isUniversal F G X α h
-  DeltaFunctor.IsUniversal.isoOfIso (degreeZeroIso F G)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (degreeZeroIso F G)
 
 /-- **Stacks 03FD, constructively.** For an exact functor `F` and a left exact functor `G`
 corepresented by `X`, such that `Ext X (F.obj I) (n + 1)` vanishes on injectives `I`, deriving
@@ -589,7 +590,7 @@ lemma comparisonDeltaIso_hom_app_zero :
     (comparisonDeltaIso F G X α Y β h).hom.app 0 = (degreeZeroIso F G).hom :=
   have := selfDerivedDeltaFunctor_isUniversal (F ⋙ G) Y (compCorepresentation F G X α Y β)
   have := derivedDeltaFunctor_isUniversal F G X α h
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
     (F := selfDerivedDeltaFunctor (F ⋙ G) Y (compCorepresentation F G X α Y β))
     (G := derivedDeltaFunctor F G X α) (degreeZeroIso F G)
 
@@ -621,7 +622,7 @@ lemma comparisonIso_hom_eq
   have := selfDerivedDeltaFunctor_isUniversal (F ⋙ G) Y (compCorepresentation F G X α Y β)
   have := derivedDeltaFunctor_isUniversal F G X α h
   have : η = (comparisonDeltaIso F G X α Y β h).hom := by
-    refine DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
+    refine CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
     rw [h₀, comparisonDeltaIso_hom_app_zero]
   rw [this]
   rfl
@@ -635,7 +636,7 @@ lemma comparisonDeltaIso_eq
     η = comparisonDeltaIso F G X α Y β h := by
   have := selfDerivedDeltaFunctor_isUniversal (F ⋙ G) Y (compCorepresentation F G X α Y β)
   have := derivedDeltaFunctor_isUniversal F G X α h
-  refine DeltaFunctor.IsUniversal.iso_ext ?_
+  refine CategoryTheory.DeltaFunctor.IsUniversal.iso_ext ?_
   rw [h₀, comparisonDeltaIso_hom_app_zero]
 
 end Comparison
@@ -859,7 +860,7 @@ theorem comparisonIso_naturality
       (comparisonDeltaIso F G X α Y β h).hom =
       (comparisonDeltaIso F G' X' α' Y' β' h').hom ≫
         derivedDeltaFunctorRestriction F ρ x α α' hα := by
-    refine DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
+    refine CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
     change NatTrans.rightDerived (Functor.whiskerLeft F ρ) 0 ≫
       (comparisonDeltaIso F G X α Y β h).hom.app 0 =
       (comparisonDeltaIso F G' X' α' Y' β' h').hom.app 0 ≫
@@ -980,3 +981,4 @@ end Site
 end ModuleSheafCohomology
 
 end
+end Stacks

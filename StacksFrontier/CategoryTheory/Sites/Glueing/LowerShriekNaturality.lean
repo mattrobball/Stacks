@@ -35,9 +35,10 @@ component of the isomorphism is the counit of `j_{U!} ⊣ j_U^{-1}`.
 * [Stacks Project, Tag 0D7X](https://stacks.math.columbia.edu/tag/0D7X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
@@ -212,3 +213,4 @@ theorem overShriekOverPullbackNatIso_hom_app_prod_snd (X : Sheaf J (Type u)) :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

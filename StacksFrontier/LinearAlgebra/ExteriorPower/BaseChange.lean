@@ -47,11 +47,13 @@ comparison in that spelling, in which the modules on the two sides are syntactic
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 variable (R : Type*) [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
   (M : Type*) [AddCommGroup M] [Module R M]
@@ -167,3 +169,4 @@ theorem intPieceBaseChange_naturality {B : Type*} [CommRing B] [Algebra R B] (φ
 end ExteriorAlgebra
 
 end
+end Stacks

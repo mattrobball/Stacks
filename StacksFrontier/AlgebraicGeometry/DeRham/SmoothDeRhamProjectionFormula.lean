@@ -57,7 +57,7 @@ open scoped ZeroObject
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.DeRhamDirectImage
 
@@ -75,12 +75,12 @@ degree-`i` term of the `ℤ`-indexed relative de Rham complex: the sheaf `Ω^i_{
 `i`-forms in nonnegative degrees, and the zero sheaf in negative degrees, where the `ℤ`-indexed
 complex is the extension by zero of the `ℕ`-indexed one. -/
 def deRhamCochainComplexQcohTerm (i : ℤ) : X.Modules :=
-  if 0 ≤ i then Scheme.Hom.relativeDifferentialForms f (i.toNat : ℤ) else 0
+  if 0 ≤ i then AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (i.toNat : ℤ) else 0
 
 /-- In a nonnegative degree the module of `deRhamCochainComplexQcohTerm` is the sheaf of relative
 differential forms of that degree. -/
 theorem deRhamCochainComplexQcohTerm_of_nonneg {i : ℤ} (hi : 0 ≤ i) :
-    deRhamCochainComplexQcohTerm f i = Scheme.Hom.relativeDifferentialForms f (i.toNat : ℤ) :=
+    deRhamCochainComplexQcohTerm f i = AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (i.toNat : ℤ) :=
   ite_eq_left hi
 
 /-- In a negative degree the module of `deRhamCochainComplexQcohTerm` is the zero sheaf. -/
@@ -93,11 +93,11 @@ theorem isQuasicoherent_deRhamCochainComplexQcohTerm (i : ℤ) :
     (deRhamCochainComplexQcohTerm f i).IsQuasicoherent := by
   rcases lt_or_ge i 0 with hneg | hpos
   · rw [deRhamCochainComplexQcohTerm_of_neg f hneg]
-    have : (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).IsWeakSerreClass :=
+    have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf)) :=
       Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass X
     exact (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_isZero (isZero_zero _)
   · rw [deRhamCochainComplexQcohTerm_of_nonneg f hpos]
-    exact Scheme.Hom.isQuasicoherent_relativeDifferentialForms f i.toNat
+    exact AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f i.toNat
 
 /-- **The degree-`i` term of the `ℤ`-indexed relative de Rham complex is the restriction of
 scalars along `f^{-1}𝒪_S ⟶ 𝒪_X` of a quasi-coherent `𝒪_X`-module.** This is the hypothesis `hFM`
@@ -113,11 +113,11 @@ def deRhamCochainComplexXIsoQcohTerm (i : ℤ) :
       (pushforward (toInverseImageBase f)).obj (deRhamCochainComplexQcohTerm f i) :=
   if hi : 0 ≤ i then
     HomologicalComplex.extendXIso
-          (show CochainComplex (Modules (inverseImageBase f)) ℕ from Scheme.Hom.deRhamComplex f)
+          (show CochainComplex (Modules (inverseImageBase f)) ℕ from AlgebraicGeometry.Scheme.Hom.deRhamComplex f)
           ComplexShape.embeddingUpNat (i := i.toNat) (Int.toNat_of_nonneg hi) ≪≫
       eqToIso (by
         rw [deRhamCochainComplexQcohTerm_of_nonneg f hi]
-        exact Scheme.Hom.deRhamComplex_X f i.toNat)
+        exact AlgebraicGeometry.Scheme.Hom.deRhamComplex_X f i.toNat)
   else
     IsZero.iso
       (HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat i
@@ -223,9 +223,9 @@ theorem isIso_projectionFormulaMap_deRhamCochainComplex_relativeForms [QuasiComp
     IsIso (projectionFormulaMap (inverseImageBaseProjection f)
       (DerivedCategory.Q.obj (deRhamCochainComplex f))
       (((DerivedCategory.singleFunctor (Modules Y.toRingedSpace) 0).obj
-        (Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧)) :=
   isIso_projectionFormulaMap_deRhamCochainComplex_single f _
-    (Scheme.Hom.isQuasicoherent_relativeDifferentialForms g p) 0 n
+    (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms g p) 0 n
 
 /-- **[Stacks, Tag 0FML] conclusion (5) at the relative de Rham complex of `f : X ⟶ Y` and at
 `K = Ω^p_{Y/S}⟦n⟧`**, read as an isomorphism,
@@ -240,17 +240,17 @@ def deRhamRelativeFormsProjectionFormulaIso [QuasiCompact f] [QuasiSeparated f] 
         ((derivedPushforward (inverseImageBaseProjection f)).obj
           (DerivedCategory.Q.obj (deRhamCochainComplex f)))).obj
       (((DerivedCategory.singleFunctor (Modules Y.toRingedSpace) 0).obj
-        (Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧) ≅
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧) ≅
       (derivedPushforward (inverseImageBaseProjection f)).obj
         (((derivedTensorProductFunctor (inverseImageBase f).sheaf).obj
             (DerivedCategory.Q.obj (deRhamCochainComplex f))).obj
           ((derivedPullback (inverseImageBaseProjection f)).obj
             (((DerivedCategory.singleFunctor (Modules Y.toRingedSpace) 0).obj
-              (Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧))) :=
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)))⟦n⟧))) :=
   deRhamProjectionFormulaIso f _
     (derivedCategoryB_isQuasicoherent_single_shift (Y := Y)
-      (Scheme.Hom.relativeDifferentialForms g (p : ℤ))
-      (Scheme.Hom.isQuasicoherent_relativeDifferentialForms g p) 0 n)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms g p) 0 n)
 
 end SpectralSequence
 

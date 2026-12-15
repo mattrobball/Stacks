@@ -178,28 +178,28 @@ namespace SheafOfModules
 open MonoidalCategory TopologicalSpace
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {F H : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
 
 /-- `gr^k⋀ⁿH` is the cokernel of the inclusion `F^{k+1}⋀ⁿH ⟶ F^k⋀ⁿH`, `n = k + 1 + m`: the
 graded piece `SheafOfModules.exteriorGraded`, defined as the image of `F^k⋀ⁿH` in
 `⋀ⁿH/F^{k+1}⋀ⁿH`, read as a quotient of subobjects. -/
-def cokernelOfLEIsoExteriorGraded (iF : F ⟶ H) (k m : ℕ) :
-    cokernel (Subobject.ofLE _ _ (imageSubobject_prodWedgeHom_succ_le AF A iF k m)) ≅
-      exteriorGraded AF A iF k m :=
-  haveI : Epi (factorThruImageSubobject (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
+def _root_.Stacks.SheafOfModules.cokernelOfLEIsoExteriorGraded (iF : F ⟶ H) (k m : ℕ) :
+    cokernel (Subobject.ofLE _ _ (Stacks.SheafOfModules.imageSubobject_prodWedgeHom_succ_le AF A iF k m)) ≅
+      Stacks.SheafOfModules.exteriorGraded AF A iF k m :=
+  haveI : Epi (factorThruImageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
     Stacks.CategoryTheory.Subobject.epi_factorThruImageSubobject _
   Stacks.GradedPieceImage.cokernelEpiCompIsoImageInQuotient
-    (factorThruImageSubobject (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))
-    (Subobject.ofLE _ _ (imageSubobject_prodWedgeHom_succ_le AF A iF k m))
-    (imageSubobject (prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
+    (factorThruImageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))
+    (Subobject.ofLE _ _ (Stacks.SheafOfModules.imageSubobject_prodWedgeHom_succ_le AF A iF k m))
+    (imageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
       eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm))).arrow
-    (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)
+    (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)
     (by rw [Category.assoc, Subobject.ofLE_arrow, imageSubobject_arrow_comp])
-    _ (imageSubobject_exteriorGradedHom_eq AF A iF k m).symm
+    _ (Stacks.SheafOfModules.imageSubobject_exteriorGradedHom_eq AF A iF k m).symm
 
 end SheafOfModules
 

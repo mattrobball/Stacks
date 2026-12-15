@@ -101,7 +101,7 @@ representables of objects of `B`, with `n = 0` allowed. This is the set `S` of S
 def FiniteCoproductSheafifiedYoneda {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) (B : Set C) : Set (Sheaf J (Type max u v)) :=
   {K | ∃ (n : ℕ) (U : Fin n → C),
-    (∀ i, U i ∈ B) ∧ Nonempty (K ≅ ∐ fun i => (Sheaf.sheafifiedYoneda J).obj (U i))}
+    (∀ i, U i ∈ B) ∧ Nonempty (K ≅ ∐ fun i => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i))}
 
 /-- Every covering sieve of `U` is refined by a finite covering family `{V_i ⟶ U}_{i = 1, …, n}`
 whose sources `V_i` belong to `B`. This is condition (2) of Stacks 0GN4, at the single object
@@ -129,7 +129,7 @@ type being finite, the index map into the given family has finite image.
 This is the implication, used in Stacks 0GN4, by which condition (2) makes every element of `B`
 quasi-compact. -/
 theorem isQuasiCompactObject_of_hasFiniteCoverRefinementsFrom {B : Set C} {U : C}
-    (h : HasFiniteCoverRefinementsFrom J B U) : J.IsQuasiCompactObject U := by
+    (h : HasFiniteCoverRefinementsFrom J B U) : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) := by
   intro 𝒰 h𝒰
   obtain ⟨n, V, p, _, hcov, hle⟩ := h 𝒰.sieve₀ h𝒰
   let 𝒱 : PreZeroHypercover.{max u v} U :=
@@ -152,7 +152,7 @@ theorem isQuasiCompactObject_of_hasFiniteCoverRefinementsFrom {B : Set C} {U : C
 /-- An initial sheaf is quasi-compact: the empty subfamily already surjects onto it, because any
 two maps out of an initial object agree. -/
 private lemma isQuasiCompact_of_isInitial (F : Sheaf J (Type max u v)) (hF : IsInitial F) :
-    Sheaf.IsQuasiCompact F := by
+    CategoryTheory.Sheaf.IsQuasiCompact F := by
   intro I G f hf
   exact ⟨∅, Set.finite_empty, (Sheaf.isLocallySurjective_iff_epi _).2
     ⟨fun g h _ => hF.hom_ext g h⟩⟩
@@ -169,20 +169,20 @@ theorem isQuasiCompact_of_finiteCoproductSheafifiedYoneda {C : Type u} [Category
     (J : GrothendieckTopology C) (B : Set C)
     (h_refine : ∀ U ∈ B, HasFiniteCoverRefinementsFrom J B U)
     {K : Sheaf J (Type max u v)} (hK : K ∈ FiniteCoproductSheafifiedYoneda J B) :
-    Sheaf.IsQuasiCompact K := by
+    CategoryTheory.Sheaf.IsQuasiCompact K := by
   classical
   obtain ⟨n, U, hU, ⟨e⟩⟩ := hK
-  refine Sheaf.isQuasiCompact_of_isLocallySurjective e.symm.hom (by infer_instance) ?_
+  refine CategoryTheory.Sheaf.isQuasiCompact_of_isLocallySurjective e.symm.hom (by infer_instance) ?_
   by_cases hn : n = 0
   · subst n
-    let D := Discrete.functor (fun i : Fin 0 => (Sheaf.sheafifiedYoneda J).obj (U i))
+    let D := Discrete.functor (fun i : Fin 0 => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i))
     exact isQuasiCompact_of_isInitial _ (IsInitial.ofUniqueHom
       (fun Z => colimit.desc D ⟨Z, ⟨fun i => Fin.elim0 i.as, by intro i; exact Fin.elim0 i.as⟩⟩)
       fun _ _ => colimit.hom_ext fun i => Fin.elim0 i.as)
   · exact Sheaf.isQuasiCompact_of_quasiCompact
       (Sheaf.quasiCompact_coproduct_fin (J := J) (n := n) (Nat.one_le_iff_ne_zero.mpr hn) _
         fun i => Sheaf.quasiCompact_of_isQuasiCompact
-          ((GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda
+          ((CategoryTheory.GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda
             J (U i)).1 (isQuasiCompactObject_of_hasFiniteCoverRefinementsFrom
               (h_refine (U i) (hU i)))))
 
@@ -197,12 +197,12 @@ finite coproduct in the sense of `FiniteCoproductSheafifiedYoneda`. -/
 private lemma coproduct_mem_finiteCoproductSheafifiedYoneda {B : Set C} {γ : Type*}
     [Finite γ] [HasColimitsOfShape (Discrete γ) (Sheaf J (Type max u v))]
     (Y : γ → C) (hY : ∀ z, Y z ∈ B) :
-    (∐ fun z => (Sheaf.sheafifiedYoneda J).obj (Y z)) ∈ FiniteCoproductSheafifiedYoneda J B := by
+    (∐ fun z => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (Y z)) ∈ FiniteCoproductSheafifiedYoneda J B := by
   classical
   let : Fintype γ := Fintype.ofFinite γ
   let e : Fin (Fintype.card γ) ≃ γ := (Fintype.equivFin γ).symm
   exact ⟨Fintype.card γ, fun i => Y (e i), fun i => hY _,
-    ⟨(Sigma.reindex e (fun z => (Sheaf.sheafifiedYoneda J).obj (Y z))).symm⟩⟩
+    ⟨(Sigma.reindex e (fun z => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (Y z))).symm⟩⟩
 
 /-- A coproduct of finitely many finite coproducts of sheafified representables of objects of `B`
 is again a finite coproduct of such, the index type being the sigma type of the two layers.
@@ -213,11 +213,11 @@ This is the general-site form of a private lemma of
 lemma nestedFiniteCoproduct_mem (B : Set C) {α : Type max u v} [Finite α]
     (β : α → Type max u v) [∀ a, Finite (β a)] (X : ∀ a, β a → C)
     (hX : ∀ a b, X a b ∈ B) :
-    (∐ fun a => ∐ fun b => (Sheaf.sheafifiedYoneda J).obj (X a b)) ∈
+    (∐ fun a => ∐ fun b => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X a b)) ∈
       FiniteCoproductSheafifiedYoneda J B := by
   obtain ⟨n, Z, hZ, ⟨e⟩⟩ := coproduct_mem_finiteCoproductSheafifiedYoneda (J := J) (B := B)
     (fun z : Σ a, β a => X z.1 z.2) fun z => hX z.1 z.2
-  exact ⟨n, Z, hZ, ⟨(sigmaSigmaIso β fun i j => (Sheaf.sheafifiedYoneda J).obj (X i j)).trans e⟩⟩
+  exact ⟨n, Z, hZ, ⟨(sigmaSigmaIso β fun i j => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X i j)).trans e⟩⟩
 
 /-! ### Sections of sheafifications of representables -/
 
@@ -225,7 +225,7 @@ lemma nestedFiniteCoproduct_mem (B : Set C) {α : Type max u v} [Finite α]
 representable presheaf: it is the image under `toSheafify` of the section the map picks out. -/
 lemma sectionEquiv_presheafToSheaf_map {X : C}
     {P : Cᵒᵖ ⥤ Type max u v} (f : uliftYoneda.{u}.obj X ⟶ P) :
-    Sheaf.sectionEquiv J ((presheafToSheaf J (Type max u v)).map f) =
+    CategoryTheory.Sheaf.sectionEquiv J ((presheafToSheaf J (Type max u v)).map f) =
       (toSheafify J P).app (op X) (f.app (op X) (ULift.up (𝟙 X))) := by
   change uliftYonedaEquiv.{u}
     ((sheafificationAdjunction J (Type max u v)).homEquiv
@@ -238,30 +238,30 @@ lemma sectionEquiv_presheafToSheaf_map {X : C}
 /-- A map `p : V ⟶ U` lies in the sieve of local liftings, along `f`, of the section of `G`
 corresponding to `x : h_U^# ⟶ G` exactly when `h_p^# ≫ x` factors through `f`. -/
 lemma mem_imageSieve_sectionEquiv_iff {F G : Sheaf J (Type max u v)}
-    (f : F ⟶ G) {U V : C} (x : (Sheaf.sheafifiedYoneda J).obj U ⟶ G)
+    (f : F ⟶ G) {U V : C} (x : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ G)
     (p : V ⟶ U) :
-    Presheaf.imageSieve f.hom (Sheaf.sectionEquiv J x) p ↔
-      ∃ y : (Sheaf.sheafifiedYoneda J).obj V ⟶ F,
-        y ≫ f = (Sheaf.sheafifiedYoneda J).map p ≫ x := by
-  change (∃ t, f.hom.app (op V) t = G.obj.map p.op (Sheaf.sectionEquiv J x)) ↔ _
+    Presheaf.imageSieve f.hom (CategoryTheory.Sheaf.sectionEquiv J x) p ↔
+      ∃ y : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V ⟶ F,
+        y ≫ f = (CategoryTheory.Sheaf.sheafifiedYoneda J).map p ≫ x := by
+  change (∃ t, f.hom.app (op V) t = G.obj.map p.op (CategoryTheory.Sheaf.sectionEquiv J x)) ↔ _
   constructor
   · rintro ⟨t, ht⟩
-    refine ⟨(Sheaf.sectionEquiv J).symm t, (Sheaf.sectionEquiv J).injective ?_⟩
-    rwa [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
+    refine ⟨(CategoryTheory.Sheaf.sectionEquiv J).symm t, (CategoryTheory.Sheaf.sectionEquiv J).injective ?_⟩
+    rwa [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
   · rintro ⟨y, hy⟩
-    refine ⟨Sheaf.sectionEquiv J y, ?_⟩
-    have h := congrArg (Sheaf.sectionEquiv J) hy
-    rwa [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_comp] at h
+    refine ⟨CategoryTheory.Sheaf.sectionEquiv J y, ?_⟩
+    have h := congrArg (CategoryTheory.Sheaf.sectionEquiv J) hy
+    rwa [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_comp] at h
 
 /-- Pulling back the sieve of local liftings of a section corresponding to `x : h_U^# ⟶ G` along
 `p : V ⟶ U` gives the sieve of local liftings of the section corresponding to `h_p^# ≫ x`. -/
 lemma pullback_imageSieve_sectionEquiv {F G : Sheaf J (Type max u v)}
-    (f : F ⟶ G) {U V : C} (x : (Sheaf.sheafifiedYoneda J).obj U ⟶ G)
+    (f : F ⟶ G) {U V : C} (x : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ G)
     (p : V ⟶ U) :
-    (Presheaf.imageSieve f.hom (Sheaf.sectionEquiv J x)).pullback p =
+    (Presheaf.imageSieve f.hom (CategoryTheory.Sheaf.sectionEquiv J x)).pullback p =
       Presheaf.imageSieve f.hom
-        (Sheaf.sectionEquiv J ((Sheaf.sheafifiedYoneda J).map p ≫ x)) := by
-  rw [Presheaf.pullback_imageSieve, Sheaf.sectionEquiv_map_comp]
+        (CategoryTheory.Sheaf.sectionEquiv J ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p ≫ x)) := by
+  rw [Presheaf.pullback_imageSieve, CategoryTheory.Sheaf.sectionEquiv_map_comp]
 
 /-! ### Transport along an equality of indices -/
 
@@ -279,10 +279,10 @@ lemma comp_eq_cast_of_heq {ι : Type*} {V : ι → C} {U W : C}
 sheafified representable with the coproduct inclusion. -/
 lemma sheafifiedYoneda_map_cast_comp_sigma_ι {m : ℕ} (V : Fin m → C)
     {U : C} {i j : Fin m} (h : i = j) (b : U ⟶ V j) :
-    (Sheaf.sheafifiedYoneda J).map (Eq.mp (congrArg (fun j => U ⟶ V j) h.symm) b) ≫
-        Sigma.ι (fun k => (Sheaf.sheafifiedYoneda J).obj (V k)) i =
-      (Sheaf.sheafifiedYoneda J).map b ≫
-        Sigma.ι (fun k => (Sheaf.sheafifiedYoneda J).obj (V k)) j := by
+    (CategoryTheory.Sheaf.sheafifiedYoneda J).map (Eq.mp (congrArg (fun j => U ⟶ V j) h.symm) b) ≫
+        Sigma.ι (fun k => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) i =
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map b ≫
+        Sigma.ι (fun k => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) j := by
   subst j
   rfl
 
@@ -293,11 +293,11 @@ representable presheaves, compatibly with sections: the section of the sheafific
 map `t : W ⟶ V k` followed by the `k`-th inclusion is the image under `toSheafify` of the `k`-th
 inclusion of `t`. -/
 private lemma exists_iso_sectionEquiv_sigma_ι {m : ℕ} (V : Fin m → C) :
-    ∃ e : (∐ fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) ≅
+    ∃ e : (∐ fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) ≅
         (presheafToSheaf J (Type max u v)).obj (∐ fun i : Fin m => uliftYoneda.{u}.obj (V i)),
       ∀ {W : C} (k : Fin m) (t : W ⟶ V k),
-        Sheaf.sectionEquiv J ((Sheaf.sheafifiedYoneda J).map t ≫
-            Sigma.ι (fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) k ≫ e.hom) =
+        CategoryTheory.Sheaf.sectionEquiv J ((CategoryTheory.Sheaf.sheafifiedYoneda J).map t ≫
+            Sigma.ι (fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) k ≫ e.hom) =
           (toSheafify J (∐ fun i : Fin m => uliftYoneda.{u}.obj (V i))).app (op W)
             ((Sigma.ι (fun i : Fin m => uliftYoneda.{u}.obj (V i)) k).app (op W) (ULift.up t)) := by
   classical
@@ -305,14 +305,14 @@ private lemma exists_iso_sectionEquiv_sigma_ι {m : ℕ} (V : Fin m → C) :
   let : PreservesColimit (Discrete.functor fun i : Fin m => uliftYoneda.{u}.obj (V i)) F :=
     (sheafificationAdjunction J (Type max u v)).leftAdjoint_preservesColimits
       |>.preservesColimitsOfShape.preservesColimit
-  let e : (∐ fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) ≅
+  let e : (∐ fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) ≅
       F.obj (∐ fun i : Fin m => uliftYoneda.{u}.obj (V i)) :=
     (PreservesCoproduct.iso F (fun i : Fin m => uliftYoneda.{u}.obj (V i))).symm
   refine ⟨e, fun k t => ?_⟩
-  have hι : Sigma.ι (fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) k ≫ e.hom =
+  have hι : Sigma.ι (fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) k ≫ e.hom =
       F.map (Sigma.ι (fun i : Fin m => uliftYoneda.{u}.obj (V i)) k) :=
     ι_comp_sigmaComparison (G := F) (f := fun i : Fin m => uliftYoneda.{u}.obj (V i)) k
-  have hmap : (Sheaf.sheafifiedYoneda J).map t ≫
+  have hmap : (CategoryTheory.Sheaf.sheafifiedYoneda J).map t ≫
       F.map (Sigma.ι (fun i : Fin m => uliftYoneda.{u}.obj (V i)) k) =
       F.map (uliftYoneda.{u}.map t ≫ Sigma.ι (fun i : Fin m => uliftYoneda.{u}.obj (V i)) k) :=
     (F.map_comp _ _).symm
@@ -327,21 +327,21 @@ The coproduct is the sheafification of the coproduct of representable presheaves
 it corresponding to the given map lifts locally to the presheaf coproduct, whose sections are
 jointly covered by the summands. -/
 lemma exists_local_factor_through_finite_coproduct {m : ℕ} {U : C}
-    (V : Fin m → C) (f : (Sheaf.sheafifiedYoneda J).obj U ⟶
-      ∐ fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) :
+    (V : Fin m → C) (f : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶
+      ∐ fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) :
     ∃ S : Sieve U, S ∈ J U ∧
       ∀ ⦃W : C⦄ (g : W ⟶ U), S g →
         ∃ i : Fin m, ∃ h : W ⟶ V i,
-          (Sheaf.sheafifiedYoneda J).map g ≫ f =
-            (Sheaf.sheafifiedYoneda J).map h ≫
-              Sigma.ι (fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) i := by
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map g ≫ f =
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map h ≫
+              Sigma.ι (fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) i := by
   classical
   let P : Cᵒᵖ ⥤ Type max u v := ∐ fun i : Fin m => uliftYoneda.{u}.obj (V i)
   let F := presheafToSheaf J (Type max u v)
   let D : Discrete (Fin m) ⥤ (Cᵒᵖ ⥤ Type max u v) :=
     Discrete.functor (fun i : Fin m => uliftYoneda.{u}.obj (V i))
   obtain ⟨e, he⟩ := exists_iso_sectionEquiv_sigma_ι (J := J) V
-  let x := Sheaf.sectionEquiv J (f ≫ e.hom)
+  let x := CategoryTheory.Sheaf.sectionEquiv J (f ≫ e.hom)
   refine ⟨Presheaf.imageSieve (toSheafify J P) x,
     Presheaf.imageSieve_mem J (toSheafify J P) x, ?_⟩
   intro W g hg
@@ -358,13 +358,13 @@ lemma exists_local_factor_through_finite_coproduct {m : ℕ} {U : C}
   rcases y with ⟨h⟩
   refine ⟨i, h, ?_⟩
   have hleft :
-      Sheaf.sectionEquiv J ((Sheaf.sheafifiedYoneda J).map g ≫ f ≫ e.hom) =
+      CategoryTheory.Sheaf.sectionEquiv J ((CategoryTheory.Sheaf.sheafifiedYoneda J).map g ≫ f ≫ e.hom) =
         (F.obj P).obj.map g.op x := by
-    rw [Sheaf.sectionEquiv_map_comp]
+    rw [CategoryTheory.Sheaf.sectionEquiv_map_comp]
   have hright :
-      Sheaf.sectionEquiv J
-          ((Sheaf.sheafifiedYoneda J).map h ≫
-          Sigma.ι (fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) i ≫ e.hom) =
+      CategoryTheory.Sheaf.sectionEquiv J
+          ((CategoryTheory.Sheaf.sheafifiedYoneda J).map h ≫
+          Sigma.ι (fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) i ≫ e.hom) =
         (F.obj P).obj.map g.op x := by
     rw [he]
     have hsection : (Sigma.ι (fun i : Fin m => uliftYoneda.{u}.obj (V i)) i).app (op W)
@@ -372,10 +372,10 @@ lemma exists_local_factor_through_finite_coproduct {m : ℕ} {U : C}
       simp [D]
     rw [hsection, ← hzrep]
     exact hz
-  have hcomp : (Sheaf.sheafifiedYoneda J).map g ≫ f ≫ e.hom =
-      (Sheaf.sheafifiedYoneda J).map h ≫
-        Sigma.ι (fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (V i)) i ≫ e.hom :=
-    (Sheaf.sectionEquiv J).injective (hleft.trans hright.symm)
+  have hcomp : (CategoryTheory.Sheaf.sheafifiedYoneda J).map g ≫ f ≫ e.hom =
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map h ≫
+        Sigma.ι (fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V i)) i ≫ e.hom :=
+    (CategoryTheory.Sheaf.sectionEquiv J).injective (hleft.trans hright.symm)
   apply (cancel_mono e.hom).1
   simpa only [Category.assoc] using hcomp
 
@@ -384,10 +384,10 @@ whose composites with the coproduct inclusions agree have, locally on the source
 and the same composite. -/
 lemma exists_local_eq_through_finite_coproduct {m : ℕ} {U : C}
     (V : Fin m → C) {i j : Fin m} {a : U ⟶ V i} {b : U ⟶ V j}
-    (h : (Sheaf.sheafifiedYoneda J).map a ≫
-        Sigma.ι (fun k : Fin m => (Sheaf.sheafifiedYoneda J).obj (V k)) i =
-      (Sheaf.sheafifiedYoneda J).map b ≫
-        Sigma.ι (fun k : Fin m => (Sheaf.sheafifiedYoneda J).obj (V k)) j) :
+    (h : (CategoryTheory.Sheaf.sheafifiedYoneda J).map a ≫
+        Sigma.ι (fun k : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) i =
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map b ≫
+        Sigma.ι (fun k : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) j) :
     ∃ S : Sieve U, S ∈ J U ∧
       ∀ ⦃W : C⦄ (g : W ⟶ U), S g → ∃ _ : i = j, HEq (g ≫ a) (g ≫ b) := by
   classical
@@ -399,11 +399,11 @@ lemma exists_local_eq_through_finite_coproduct {m : ℕ} {U : C}
   let y : ToType (P.obj (op U)) :=
     (E.obj (op U)).map (Sigma.ι (fun k : Fin m => uliftYoneda.{u}.obj (V k)) j) (ULift.up b)
   have hxy :
-      Sheaf.sectionEquiv J ((Sheaf.sheafifiedYoneda J).map a ≫
-        Sigma.ι (fun k : Fin m => (Sheaf.sheafifiedYoneda J).obj (V k)) i ≫ e.hom) =
-      Sheaf.sectionEquiv J ((Sheaf.sheafifiedYoneda J).map b ≫
-        Sigma.ι (fun k : Fin m => (Sheaf.sheafifiedYoneda J).obj (V k)) j ≫ e.hom) := by
-    exact congrArg (Sheaf.sectionEquiv J) (congrArg (fun z => z ≫ e.hom) h)
+      CategoryTheory.Sheaf.sectionEquiv J ((CategoryTheory.Sheaf.sheafifiedYoneda J).map a ≫
+        Sigma.ι (fun k : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) i ≫ e.hom) =
+      CategoryTheory.Sheaf.sectionEquiv J ((CategoryTheory.Sheaf.sheafifiedYoneda J).map b ≫
+        Sigma.ι (fun k : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V k)) j ≫ e.hom) := by
+    exact congrArg (CategoryTheory.Sheaf.sectionEquiv J) (congrArg (fun z => z ≫ e.hom) h)
   have hxy' : (toSheafify J P).app (op U) x = (toSheafify J P).app (op U) y :=
     (he i a).symm.trans (hxy.trans (he j b))
   let S := Presheaf.equalizerSieve x y
@@ -473,13 +473,13 @@ private lemma isLocallySurjective_iff_of_comp_eq {F₁ F₂ F₃ : Sheaf J (Type
 private lemma isLocallySurjective_sigmaDesc_map_iff_ofArrows_mem
     {C : Type u} [SmallCategory C] {J : GrothendieckTopology C} {S : C} {ι : Type u}
     {X : ι → C} (p : ∀ i, X i ⟶ S) :
-    Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ (Sheaf.sheafifiedYoneda J).map (p i)) ↔
+    Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i)) ↔
       Sieve.ofArrows X p ∈ J S := by
   have fac :
     (sigmaComparison (presheafToSheaf J (Type u)) fun i ↦ uliftYoneda.{u}.obj (X i)) ≫
         (presheafToSheaf J (Type u)).map
           (Sigma.desc fun i ↦ uliftYoneda.{u}.map (p i)) =
-      Sigma.desc fun i ↦ (Sheaf.sheafifiedYoneda J).map (p i) :=
+      Sigma.desc fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i) :=
     sigmaComparison_map_desc _ _ _ _
   exact (isLocallySurjective_iff_of_comp_eq fac).trans
     ((Presheaf.isLocallySurjective_presheafToSheaf_map_iff J
@@ -519,22 +519,22 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     (h_terminal : ∃ (m : ℕ) (U : Fin m → C),
       (∀ i, U i ∈ B) ∧
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i => terminal.from ((Sheaf.sheafifiedYoneda J).obj (U i))))
+          (Sigma.desc fun i => terminal.from ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i))))
     (h_refine : ∀ U ∈ B, HasFiniteCoverRefinementsFrom J B U)
     (h_product : ∀ U ∈ B, ∀ U' ∈ B,
       ∃ (m : ℕ) (V : Fin m → C),
         (∀ i, V i ∈ B) ∧ ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda J).map (p i))
-              ((Sheaf.sheafifiedYoneda J).map (q i))))
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i))
+              ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (q i))))
     (h_equalizer : ∀ {U U' : C} (a b : U ⟶ U'), U ∈ B → U' ∈ B →
       ∃ (m : ℕ) (V : Fin m → C),
         (∀ i, V i ∈ B) ∧ ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Sigma.desc fun i =>
-            equalizer.lift (f := (Sheaf.sheafifiedYoneda J).map a)
-              (g := (Sheaf.sheafifiedYoneda J).map b)
-              ((Sheaf.sheafifiedYoneda J).map (p i)) (by
-              simpa only [Functor.map_comp] using congrArg (Sheaf.sheafifiedYoneda J).map (hp i))))
+            equalizer.lift (f := (CategoryTheory.Sheaf.sheafifiedYoneda J).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda J).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i)) (by
+              simpa only [Functor.map_comp] using congrArg (CategoryTheory.Sheaf.sheafifiedYoneda J).map (hp i))))
     (n : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf J (Ab.{u})) :
     IsIso (colimit.post F ((Sheaf.Γ J (Ab.{u})).rightDerived n)) := by
@@ -542,18 +542,18 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
   let S := FiniteCoproductSheafifiedYoneda J B
   apply isIso_colimit_post_rightDerived_globalSections J S
   · obtain ⟨m, U, hU, hsurj⟩ := h_terminal
-    let K := ∐ fun i : Fin m => (Sheaf.sheafifiedYoneda J).obj (U i)
+    let K := ∐ fun i : Fin m => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i)
     have hsurj' : Sheaf.IsLocallySurjective (terminal.from K) :=
       (Subsingleton.elim (Sigma.desc (fun i : Fin m => terminal.from
-        ((Sheaf.sheafifiedYoneda J).obj (U i)))) (terminal.from K)) ▸ hsurj
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i)))) (terminal.from K)) ▸ hsurj
     refine ⟨K, ?_, hsurj'⟩
     exact ⟨m, U, hU, ⟨Iso.refl _⟩⟩
   · intro G K f hK hsurj
     obtain ⟨n, U, hU, ⟨e⟩⟩ := hK
     let O := ULift (Fin n)
-    let R := ∐ fun i : O => (Sheaf.sheafifiedYoneda J).obj (U i.down)
+    let R := ∐ fun i : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i.down)
     let e' : K ≅ R := e.trans (Sigma.reindex Equiv.ulift.symm
-      (fun i : O => (Sheaf.sheafifiedYoneda J).obj (U i.down)))
+      (fun i : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i.down)))
     let f' : G ⟶ R := f ≫ e'.hom
     have hf' : Sheaf.IsLocallySurjective f' := by
       apply (Sheaf.isLocallySurjective_iff_epi _).2
@@ -563,43 +563,43 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     have hRef : ∀ i : Fin n, ∃ (m : ℕ) (V : Fin m → C) (p : ∀ j, V j ⟶ U i),
         (∀ j, V j ∈ B) ∧ Sieve.ofArrows V p ∈ J (U i) ∧
           Sieve.ofArrows V p ≤ Presheaf.imageSieve f'.hom
-            ((Sigma.ι (fun k : O => (Sheaf.sheafifiedYoneda J).obj (U k.down)) (ULift.up i)).hom.app
-              (Opposite.op (U i)) (Sheaf.tautologicalSection J (U i))) := by
+            ((Sigma.ι (fun k : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U k.down)) (ULift.up i)).hom.app
+              (Opposite.op (U i)) (CategoryTheory.Sheaf.tautologicalSection J (U i))) := by
       intro i
       apply h_refine (U i) (hU i)
       exact Presheaf.imageSieve_mem J f'.hom
-        ((Sigma.ι (fun k : O => (Sheaf.sheafifiedYoneda J).obj (U k.down)) (ULift.up i)).hom.app
-          (Opposite.op (U i)) (Sheaf.tautologicalSection J (U i)))
+        ((Sigma.ι (fun k : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U k.down)) (ULift.up i)).hom.app
+          (Opposite.op (U i)) (CategoryTheory.Sheaf.tautologicalSection J (U i)))
     choose m V p hV hVcov hVle using hRef
     let β : O → Type u := fun i => ULift (Fin (m i.down))
     let α := Σ i : O, β i
     have hSections : ∀ a : α, ∃ t : G.obj.obj (Opposite.op (V a.1.down a.2.down)),
         f'.hom.app (Opposite.op (V a.1.down a.2.down)) t =
           R.obj.map (p a.1.down a.2.down).op
-            ((Sigma.ι (fun k : O => (Sheaf.sheafifiedYoneda J).obj (U k.down)) a.1).hom.app
-              (Opposite.op (U a.1.down)) (Sheaf.tautologicalSection J (U a.1.down))) := by
+            ((Sigma.ι (fun k : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U k.down)) a.1).hom.app
+              (Opposite.op (U a.1.down)) (CategoryTheory.Sheaf.tautologicalSection J (U a.1.down))) := by
       intro a
       apply hVle a.1.down
       exact Sieve.ofArrows_mk (V a.1.down) (p a.1.down) a.2.down
     choose t ht using hSections
     let X : α → Sheaf J (Type u) := fun a =>
-      (Sheaf.sheafifiedYoneda J).obj (V a.1.down a.2.down)
-    let g₀ : ∀ a : α, X a ⟶ G := fun a => (Sheaf.sectionEquiv J).symm (t a)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V a.1.down a.2.down)
+    let g₀ : ∀ a : α, X a ⟶ G := fun a => (CategoryTheory.Sheaf.sectionEquiv J).symm (t a)
     let q₀ : ∀ a : α, X a ⟶ R := fun a =>
-      (Sheaf.sheafifiedYoneda J).map (p a.1.down a.2.down) ≫
-        Sigma.ι (fun k : O => (Sheaf.sheafifiedYoneda J).obj (U k.down)) a.1
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p a.1.down a.2.down) ≫
+        Sigma.ι (fun k : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U k.down)) a.1
     have hfac₀ : ∀ a : α, g₀ a ≫ f' = q₀ a := by
       intro a
-      apply (Sheaf.sectionEquiv J).injective
-      simpa only [g₀, q₀, Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply,
-        Sheaf.sectionEquiv_sheafifiedYoneda_map, ← NatTrans.naturality_apply,
-        Sheaf.map_op_tautologicalSection] using ht a
+      apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+      simpa only [g₀, q₀, CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply,
+        CategoryTheory.Sheaf.sectionEquiv_sheafifiedYoneda_map, ← NatTrans.naturality_apply,
+        CategoryTheory.Sheaf.map_op_tautologicalSection] using ht a
     let gᵢ : ∀ i : O, (∐ fun j : β i => X ⟨i, j⟩) ⟶ G :=
       fun i => Sigma.desc fun j => g₀ ⟨i, j⟩
     let hᵢ : ∀ i : O, (∐ fun j : β i => X ⟨i, j⟩) ⟶
-        (Sheaf.sheafifiedYoneda J).obj (U i.down) :=
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i.down) :=
       fun i => Sigma.desc (f := fun j : β i => X ⟨i, j⟩) fun j =>
-        (Sheaf.sheafifiedYoneda J).map (p i.down j.down)
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i.down j.down)
     have hᵢepi : ∀ i : O, Epi (hᵢ i) := by
       intro i
       have hcovUL : Sieve.ofArrows (fun j : β i => V i.down j.down)
@@ -614,7 +614,7 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     let K' := ∐ fun i : O => ∐ fun j : β i => X ⟨i, j⟩
     let g : K' ⟶ G := Sigma.desc gᵢ
     let q : K' ⟶ R := Sigma.desc fun i => hᵢ i ≫
-      Sigma.ι (fun k : O => (Sheaf.sheafifiedYoneda J).obj (U k.down)) i
+      Sigma.ι (fun k : O => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U k.down)) i
     have hq : q = Limits.Sigma.map hᵢ := rfl
     have hqepi : Epi q := by
       rw [hq]
@@ -657,25 +657,25 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
         (∀ k, V k ∈ B) ∧ ∃ (p : ∀ k, V k ⟶ U z.1)
           (q : ∀ k, V k ⟶ U' z.2),
           Sheaf.IsLocallySurjective (Sigma.desc fun k =>
-            prod.lift ((Sheaf.sheafifiedYoneda J).map (p k))
-              ((Sheaf.sheafifiedYoneda J).map (q k))) := by
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p k))
+              ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (q k))) := by
       intro z
       exact h_product (U z.1) (hU z.1) (U' z.2) (hU' z.2)
     choose m V hV p q hsurj using choices
-    let A : Fin n → Sheaf J (Type u) := fun i => (Sheaf.sheafifiedYoneda J).obj (U i)
-    let A' : Fin n' → Sheaf J (Type u) := fun i => (Sheaf.sheafifiedYoneda J).obj (U' i)
+    let A : Fin n → Sheaf J (Type u) := fun i => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i)
+    let A' : Fin n' → Sheaf J (Type u) := fun i => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U' i)
     let P : α → Sheaf J (Type u) := fun z => A z.1 ⨯ A' z.2
     let β : α → Type u := fun z => ULift.{u} (Fin (m z))
     let E : α → Sheaf J (Type u) := fun z => ∐ fun k : β z =>
-      (Sheaf.sheafifiedYoneda J).obj (V z k.down)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V z k.down)
     let E₀ : α → Sheaf J (Type u) := fun z => ∐ fun k : Fin (m z) =>
-      (Sheaf.sheafifiedYoneda J).obj (V z k)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V z k)
     let eInner : ∀ z : α, E z ≅ E₀ z := fun z =>
       (Sigma.reindex Equiv.ulift.symm
-        (fun k : ULift.{u} (Fin (m z)) => (Sheaf.sheafifiedYoneda J).obj (V z k.down))).symm
+        (fun k : ULift.{u} (Fin (m z)) => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V z k.down))).symm
     let ep₀ : ∀ z : α, E₀ z ⟶ P z := fun z => Sigma.desc fun k =>
-      prod.lift ((Sheaf.sheafifiedYoneda J).map (p z k))
-        ((Sheaf.sheafifiedYoneda J).map (q z k))
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p z k))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z k))
     let ep : ∀ z : α, E z ⟶ P z := fun z => (eInner z).hom ≫ ep₀ z
     let K'' := ∐ E
     let T := ∐ P
@@ -738,9 +738,9 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     obtain ⟨n, U, hU, ⟨e⟩⟩ := hK
     obtain ⟨n', U', hU', ⟨e'⟩⟩ := hK'
     let A : Fin n → Sheaf J (Type u) := fun i =>
-      (Sheaf.sheafifiedYoneda J).obj (U i)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i)
     let A' : Fin n' → Sheaf J (Type u) := fun i =>
-      (Sheaf.sheafifiedYoneda J).obj (U' i)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U' i)
     let R := ∐ A
     let R' := ∐ A'
     let a' : R ⟶ R' := e.inv ≫ a ≫ e'.hom
@@ -758,14 +758,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     choose r V p hV hVcov hVle using hCover
     have hAFactors : ∀ (i : Fin n) (k : Fin (r i)),
         ∃ (j : Fin n') (c : V i k ⟶ U' j),
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i ≫ a' =
-            (Sheaf.sheafifiedYoneda J).map c ≫ Sigma.ι A' j := fun i k =>
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i ≫ a' =
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map c ≫ Sigma.ι A' j := fun i k =>
       hfa i (p i k) (hVle i (p i k) (Sieve.ofArrows_mk (V i) (p i) k)).1
     choose ja ca hca using hAFactors
     have hBFactors : ∀ (i : Fin n) (k : Fin (r i)),
         ∃ (j : Fin n') (c : V i k ⟶ U' j),
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i ≫ b' =
-            (Sheaf.sheafifiedYoneda J).map c ≫ Sigma.ι A' j := fun i k =>
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i ≫ b' =
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map c ≫ Sigma.ι A' j := fun i k =>
       hfb i (p i k) (hVle i (p i k) (Sieve.ofArrows_mk (V i) (p i) k)).2
     choose jb cb hcb using hBFactors
     let δ := {z : Σ i : Fin n, Fin (r i) // ja z.1 z.2 = jb z.1 z.2}
@@ -777,11 +777,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
           ∃ (q : ∀ l, W l ⟶ V z.val.1 z.val.2),
           ∃ hq : ∀ l, q l ≫ ca z.val.1 z.val.2 = q l ≫ cb' z,
             Sheaf.IsLocallySurjective (Sigma.desc fun l =>
-              equalizer.lift (f := (Sheaf.sheafifiedYoneda J).map (ca z.val.1 z.val.2))
-                (g := (Sheaf.sheafifiedYoneda J).map (cb' z))
-                ((Sheaf.sheafifiedYoneda J).map (q l)) (by
+              equalizer.lift (f := (CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca z.val.1 z.val.2))
+                (g := (CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z))
+                ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (q l)) (by
                   simpa only [Functor.map_comp] using
-                    congrArg (Sheaf.sheafifiedYoneda J).map (hq l))) := by
+                    congrArg (CategoryTheory.Sheaf.sheafifiedYoneda J).map (hq l))) := by
       intro z
       rcases z with ⟨⟨i, k⟩, hij⟩
       obtain ⟨s, W, hW, q, hq, hqsurj⟩ :=
@@ -789,44 +789,44 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
       exact ⟨s, W, hW, q, hq, hqsurj⟩
     choose s W hW q hq hqsurj using hEqChoices
     have hcb' (z : δ) :
-        (Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
             Sigma.ι A z.val.1 ≫ b' =
-          (Sheaf.sheafifiedYoneda J).map (cb' z) ≫ Sigma.ι A' (ja z.val.1 z.val.2) := by
-      rw [show (Sheaf.sheafifiedYoneda J).map (cb' z) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z) ≫ Sigma.ι A' (ja z.val.1 z.val.2) := by
+      rw [show (CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z) ≫
           Sigma.ι A' (ja z.val.1 z.val.2) =
-          (Sheaf.sheafifiedYoneda J).map (cb z.val.1 z.val.2) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb z.val.1 z.val.2) ≫
             Sigma.ι A' (jb z.val.1 z.val.2) from
           sheafifiedYoneda_map_cast_comp_sigma_ι U' z.property (cb z.val.1 z.val.2)]
       exact hcb z.val.1 z.val.2
     let Tidx := Σ z : δ, Fin (s z)
     let X : Tidx → C := fun t => W t.1 t.2
-    let L := ∐ fun t : Tidx => (Sheaf.sheafifiedYoneda J).obj (X t)
+    let L := ∐ fun t : Tidx => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X t)
     let pK (t : Tidx) : X t ⟶ U t.1.val.1 := q t.1 t.2 ≫ p t.1.val.1 t.1.val.2
-    let vK (t : Tidx) : (Sheaf.sheafifiedYoneda J).obj (X t) ⟶ K :=
-      (Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ e.inv
+    let vK (t : Tidx) : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X t) ⟶ K :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ e.inv
     have hvEq (t : Tidx) : vK t ≫ a = vK t ≫ b := by
       apply (cancel_mono e'.hom).1
-      change (Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ a' =
-        (Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ b'
+      change (CategoryTheory.Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ a' =
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map (pK t) ≫ Sigma.ι A t.1.val.1 ≫ b'
       rcases t with ⟨z, l⟩
       dsimp only [pK]
       rw [Functor.map_comp]
       simp only [Category.assoc]
       calc
-        (Sheaf.sheafifiedYoneda J).map (q z l) ≫
-            ((Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z l) ≫
+            ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
               Sigma.ι A z.val.1 ≫ a') =
-          (Sheaf.sheafifiedYoneda J).map (q z l) ≫
-            ((Sheaf.sheafifiedYoneda J).map (ca z.val.1 z.val.2) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z l) ≫
+            ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca z.val.1 z.val.2) ≫
               Sigma.ι A' (ja z.val.1 z.val.2)) := by rw [hca]
-        _ = (Sheaf.sheafifiedYoneda J).map (q z l) ≫
-            ((Sheaf.sheafifiedYoneda J).map (cb' z) ≫
+        _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z l) ≫
+            ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z) ≫
               Sigma.ι A' (ja z.val.1 z.val.2)) := by
               simp only [← Functor.map_comp_assoc, hq]
-        _ = (Sheaf.sheafifiedYoneda J).map (q z l) ≫
-            ((Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
+        _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z l) ≫
+            ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (p z.val.1 z.val.2) ≫
               Sigma.ι A z.val.1 ≫ b') := by rw [hcb']
-    let v (t : Tidx) : (Sheaf.sheafifiedYoneda J).obj (X t) ⟶ equalizer a b :=
+    let v (t : Tidx) : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X t) ⟶ equalizer a b :=
       equalizer.lift (vK t) (hvEq t)
     let f : L ⟶ equalizer a b := Sigma.desc v
     have hLmem : L ∈ S :=
@@ -836,40 +836,40 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     change Presheaf.IsLocallySurjective J f.hom
     constructor
     intro Z y
-    let x : (Sheaf.sheafifiedYoneda J).obj Z ⟶ equalizer a b := (Sheaf.sectionEquiv J).symm y
-    have hxy : Sheaf.sectionEquiv J x = y := Equiv.apply_symm_apply _ _
+    let x : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z ⟶ equalizer a b := (CategoryTheory.Sheaf.sectionEquiv J).symm y
+    have hxy : CategoryTheory.Sheaf.sectionEquiv J x = y := Equiv.apply_symm_apply _ _
     rw [← hxy]
     obtain ⟨T, hT, hfactor⟩ := exists_local_factor_through_finite_coproduct
       U (x ≫ equalizer.ι a b ≫ e.hom)
     apply J.transitive hT
     intro Z₁ t ht
     rw [pullback_imageSieve_sectionEquiv]
-    let x₁ : (Sheaf.sheafifiedYoneda J).obj Z₁ ⟶ equalizer a b :=
-      (Sheaf.sheafifiedYoneda J).map t ≫ x
+    let x₁ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z₁ ⟶ equalizer a b :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map t ≫ x
     obtain ⟨i, d, hd⟩ := hfactor t ht
-    have hx₁ : x₁ ≫ equalizer.ι a b ≫ e.hom = (Sheaf.sheafifiedYoneda J).map d ≫ Sigma.ι A i := hd
+    have hx₁ : x₁ ≫ equalizer.ι a b ≫ e.hom = (CategoryTheory.Sheaf.sheafifiedYoneda J).map d ≫ Sigma.ι A i := hd
     apply J.transitive (J.pullback_stable d (hVcov i))
     intro Z₂ t₂ ht₂
     rw [pullback_imageSieve_sectionEquiv]
-    let x₂ : (Sheaf.sheafifiedYoneda J).obj Z₂ ⟶ equalizer a b :=
-      (Sheaf.sheafifiedYoneda J).map t₂ ≫ x₁
-    change Presheaf.imageSieve f.hom (Sheaf.sectionEquiv J x₂) ∈ J Z₂
+    let x₂ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z₂ ⟶ equalizer a b :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₂ ≫ x₁
+    change Presheaf.imageSieve f.hom (CategoryTheory.Sheaf.sectionEquiv J x₂) ∈ J Z₂
     obtain ⟨k, c, hc⟩ := (Sieve.mem_ofArrows_iff (V i) (p i) (t₂ ≫ d)).1 ht₂
     have hx₂ : x₂ ≫ equalizer.ι a b ≫ e.hom =
-        (Sheaf.sheafifiedYoneda J).map c ≫
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map c ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
       calc
         x₂ ≫ equalizer.ι a b ≫ e.hom =
-            (Sheaf.sheafifiedYoneda J).map t₂ ≫ (x₁ ≫ equalizer.ι a b ≫ e.hom) := by
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₂ ≫ (x₁ ≫ equalizer.ι a b ≫ e.hom) := by
               simp only [x₂, Category.assoc]
-        _ = (Sheaf.sheafifiedYoneda J).map t₂ ≫
-            (Sheaf.sheafifiedYoneda J).map d ≫ Sigma.ι A i := by rw [hx₁]
-        _ = (Sheaf.sheafifiedYoneda J).map c ≫
-            (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
+        _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₂ ≫
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map d ≫ Sigma.ι A i := by rw [hx₁]
+        _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map c ≫
+            (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
           simpa only [Functor.map_comp, Category.assoc] using
-            congrArg (fun g => (Sheaf.sheafifiedYoneda J).map g ≫ Sigma.ι A i) hc
-    have heq : (Sheaf.sheafifiedYoneda J).map (c ≫ ca i k) ≫ Sigma.ι A' (ja i k) =
-        (Sheaf.sheafifiedYoneda J).map (c ≫ cb i k) ≫ Sigma.ι A' (jb i k) := by
+            congrArg (fun g => (CategoryTheory.Sheaf.sheafifiedYoneda J).map g ≫ Sigma.ι A i) hc
+    have heq : (CategoryTheory.Sheaf.sheafifiedYoneda J).map (c ≫ ca i k) ≫ Sigma.ι A' (ja i k) =
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map (c ≫ cb i k) ≫ Sigma.ι A' (jb i k) := by
       have heq' : (x₂ ≫ equalizer.ι a b ≫ e.hom) ≫ a' =
           (x₂ ≫ equalizer.ι a b ≫ e.hom) ≫ b' := by
         dsimp only [a', b']
@@ -884,30 +884,30 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
     apply J.transitive hT₂
     intro Z₃ t₃ ht₃
     rw [pullback_imageSieve_sectionEquiv]
-    let x₃ : (Sheaf.sheafifiedYoneda J).obj Z₃ ⟶ equalizer a b :=
-      (Sheaf.sheafifiedYoneda J).map t₃ ≫ x₂
-    change Presheaf.imageSieve f.hom (Sheaf.sectionEquiv J x₃) ∈ J Z₃
+    let x₃ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z₃ ⟶ equalizer a b :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₃ ≫ x₂
+    change Presheaf.imageSieve f.hom (CategoryTheory.Sheaf.sectionEquiv J x₃) ∈ J Z₃
     obtain ⟨hij, hab⟩ := hequal t₃ ht₃
     let z : δ := ⟨⟨i, k⟩, hij⟩
     have hdEq : (t₃ ≫ c) ≫ ca i k = (t₃ ≫ c) ≫ cb' z := by
       exact comp_eq_cast_of_heq hij (t₃ ≫ c)
         (by simpa only [Category.assoc] using hab)
-    let E := equalizer ((Sheaf.sheafifiedYoneda J).map (ca i k))
-      ((Sheaf.sheafifiedYoneda J).map (cb' z))
-    let w : (Sheaf.sheafifiedYoneda J).obj Z₃ ⟶ E :=
-      equalizer.lift ((Sheaf.sheafifiedYoneda J).map (t₃ ≫ c)) (by
-        simpa only [Functor.map_comp] using congrArg (Sheaf.sheafifiedYoneda J).map hdEq)
-    let Q := ∐ fun l : Fin (s z) => (Sheaf.sheafifiedYoneda J).obj (W z l)
+    let E := equalizer ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z))
+    let w : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z₃ ⟶ E :=
+      equalizer.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (t₃ ≫ c)) (by
+        simpa only [Functor.map_comp] using congrArg (CategoryTheory.Sheaf.sheafifiedYoneda J).map hdEq)
+    let Q := ∐ fun l : Fin (s z) => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (W z l)
     let qE : Q ⟶ E := Sigma.desc fun l =>
-      equalizer.lift ((Sheaf.sheafifiedYoneda J).map (q z l)) (by
-        simpa only [Functor.map_comp] using congrArg (Sheaf.sheafifiedYoneda J).map (hq z l))
+      equalizer.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (q z l)) (by
+        simpa only [Functor.map_comp] using congrArg (CategoryTheory.Sheaf.sheafifiedYoneda J).map (hq z l))
     have hqE : Sheaf.IsLocallySurjective qE := hqsurj z
     let jL : Q ⟶ L := Sigma.desc fun l =>
-      Sigma.ι (fun t : Tidx => (Sheaf.sheafifiedYoneda J).obj (X t)) ⟨z, l⟩
+      Sigma.ι (fun t : Tidx => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X t)) ⟨z, l⟩
     have hjL : jL ≫ f ≫ equalizer.ι a b ≫ e.hom =
-        qE ≫ equalizer.ι ((Sheaf.sheafifiedYoneda J).map (ca i k))
-          ((Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
+        qE ≫ equalizer.ι ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+          ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
       apply Sigma.hom_ext
       intro l
       dsimp only [jL, f, qE]
@@ -915,14 +915,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
       simp only [vK, pK, z, Functor.map_comp, Category.assoc, Iso.inv_hom_id,
         Category.comp_id]
     have hx₃ : x₃ ≫ equalizer.ι a b ≫ e.hom =
-        w ≫ equalizer.ι ((Sheaf.sheafifiedYoneda J).map (ca i k))
-          ((Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
+        w ≫ equalizer.ι ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+          ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
       simp only [w, equalizer.lift_ι_assoc, Functor.map_comp]
       simpa only [x₃, Category.assoc] using
-        congrArg (fun g => (Sheaf.sheafifiedYoneda J).map t₃ ≫ g) hx₂
+        congrArg (fun g => (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₃ ≫ g) hx₂
     apply J.superset_covering _ (Presheaf.imageSieve_mem J qE.hom
-      (Sheaf.sectionEquiv J w))
+      (CategoryTheory.Sheaf.sectionEquiv J w))
     intro Z₄ t₄ ht₄
     obtain ⟨w₄, hw₄⟩ := (mem_imageSieve_sectionEquiv_iff qE w t₄).1 ht₄
     apply (mem_imageSieve_sectionEquiv_iff f x₃ t₄).2
@@ -932,21 +932,21 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_finite_covers
       ((w₄ ≫ jL) ≫ f) ≫ (equalizer.ι a b ≫ e.hom) =
           w₄ ≫ (jL ≫ f ≫ equalizer.ι a b ≫ e.hom) := by
             simp only [Category.assoc]
-      _ = w₄ ≫ qE ≫ equalizer.ι ((Sheaf.sheafifiedYoneda J).map (ca i k))
-          ((Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by rw [hjL]
-      _ = (Sheaf.sheafifiedYoneda J).map t₄ ≫ w ≫
-          equalizer.ι ((Sheaf.sheafifiedYoneda J).map (ca i k))
-          ((Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
-          (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
+      _ = w₄ ≫ qE ≫ equalizer.ι ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+          ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by rw [hjL]
+      _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₄ ≫ w ≫
+          equalizer.ι ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+          ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
+          (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i := by
             simpa only [Category.assoc] using congrArg
-              (fun g => g ≫ equalizer.ι ((Sheaf.sheafifiedYoneda J).map (ca i k))
-                ((Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
-                  (Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i) hw₄
-      _ = (Sheaf.sheafifiedYoneda J).map t₄ ≫ x₃ ≫ equalizer.ι a b ≫ e.hom := by
+              (fun g => g ≫ equalizer.ι ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (ca i k))
+                ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (cb' z)) ≫
+                  (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i k) ≫ Sigma.ι A i) hw₄
+      _ = (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₄ ≫ x₃ ≫ equalizer.ι a b ≫ e.hom := by
         simpa only [Category.assoc] using
-          (congrArg (fun g => (Sheaf.sheafifiedYoneda J).map t₄ ≫ g) hx₃).symm
-      _ = ((Sheaf.sheafifiedYoneda J).map t₄ ≫ x₃) ≫ (equalizer.ι a b ≫ e.hom) := by
+          (congrArg (fun g => (CategoryTheory.Sheaf.sheafifiedYoneda J).map t₄ ≫ g) hx₃).symm
+      _ = ((CategoryTheory.Sheaf.sheafifiedYoneda J).map t₄ ≫ x₃) ≫ (equalizer.ι a b ≫ e.hom) := by
         simp only [Category.assoc]
   · intro K hK
     exact isQuasiCompact_of_finiteCoproductSheafifiedYoneda J B h_refine hK

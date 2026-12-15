@@ -67,8 +67,9 @@ stage, which is the stage asked for.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe v u
 
@@ -501,11 +502,11 @@ theorem eventually_exists_weighting_baseChange
     (f₀ : X₀ ⟶ D.obj (op i₀))
     (hfp : FinitePresentation f₀)
     [LocallyQuasiFinite f₀]
-    (w : (pullback f₀ (c.π.app (op i₀)) : Scheme.{u}) → ℤ)
+    (w : (Limits.pullback f₀ (c.π.app (op i₀)) : Scheme.{u}) → ℤ)
     (hw : IsWeighting
       (pullback.snd f₀ (c.π.app (op i₀))) w) :
     ∀ᶠ i in Filter.atTop, ∀ hi : i₀ ≤ i,
-      ∃ wᵢ : (pullback f₀ (D.map (homOfLE hi).op) : Scheme.{u}) → ℤ,
+      ∃ wᵢ : (Limits.pullback f₀ (D.map (homOfLE hi).op) : Scheme.{u}) → ℤ,
         IsWeighting
           (pullback.snd f₀ (D.map (homOfLE hi).op)) wᵢ ∧
         w = wᵢ ∘ pullback.lift
@@ -525,27 +526,27 @@ theorem eventually_exists_weighting_baseChange
   have : LocallyOfFinitePresentation f₀ := hfp.1
   have : IsAffine (((Functor.const Iᵒᵖ).obj c.pt).obj (op i₀)) :=
     inferInstanceAs (IsAffine c.pt)
-  have : IsAffine (pullback f₀ (c.π.app (op i₀))) :=
+  have : IsAffine (Limits.pullback f₀ (c.π.app (op i₀))) :=
     Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _
   have hfinite : (Set.range w).Finite :=
     finite_range_of_weighting_level_sets (pullback.snd f₀ (c.π.app (op i₀))) w hw
   have hlevels (n : ℤ) : Topology.IsConstructible {x | w x = n} :=
     (isLocallyConstructible_weighting_levelSet hw n).isConstructible
   let p (i : I) (hi : i₀ ≤ i) :
-      pullback f₀ (c.π.app (op i₀)) ⟶ pullback f₀ (D.map (homOfLE hi).op) :=
+      Limits.pullback f₀ (c.π.app (op i₀)) ⟶ Limits.pullback f₀ (D.map (homOfLE hi).op) :=
     pullback.lift (pullback.fst f₀ (c.π.app (op i₀)))
       (pullback.snd f₀ (c.π.app (op i₀)) ≫ c.π.app (op i))
       (by rw [Category.assoc, c.w (homOfLE hi).op]; exact pullback.condition)
   suffices hdesc : ∃ (j : I) (hj : i₀ ≤ j)
-      (wⱼ : (pullback f₀ (D.map (homOfLE hj).op) : Scheme.{u}) → ℤ),
+      (wⱼ : (Limits.pullback f₀ (D.map (homOfLE hj).op) : Scheme.{u}) → ℤ),
       IsWeighting (pullback.snd f₀ (D.map (homOfLE hj).op)) wⱼ ∧
       w = wⱼ ∘ p j hj by
     obtain ⟨j, hj, wⱼ, hwⱼ, hpⱼ⟩ := hdesc
     refine Filter.eventually_atTop.mpr ⟨j, fun i hji hi ↦ ?_⟩
     have hh : D.map (homOfLE hji).op ≫ D.map (homOfLE hj).op =
         D.map (homOfLE hi).op := by rw [← D.map_comp]; rfl
-    let q : pullback f₀ (D.map (homOfLE hi).op) ⟶
-        pullback f₀ (D.map (homOfLE hj).op) :=
+    let q : Limits.pullback f₀ (D.map (homOfLE hi).op) ⟶
+        Limits.pullback f₀ (D.map (homOfLE hj).op) :=
       pullback.lift (pullback.fst f₀ (D.map (homOfLE hi).op))
         (pullback.snd f₀ (D.map (homOfLE hi).op) ≫ D.map (homOfLE hji).op)
         (by rw [Category.assoc, hh]; exact pullback.condition)
@@ -566,9 +567,9 @@ theorem eventually_exists_weighting_baseChange
   let cQ := pullbackCone D (op i₀) f₀ c
   have hcQ : IsLimit cQ := pullbackCone_isLimit D (op i₀) f₀ c hc
   have hQ (j : Over (op i₀)) : IsAffine (Q.obj j) := by
-    change IsAffine (pullback (D.map j.hom) f₀)
+    change IsAffine (Limits.pullback (D.map j.hom) f₀)
     exact Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _
-  let e : cQ.pt ≅ pullback f₀ (c.π.app (op i₀)) :=
+  let e : cQ.pt ≅ Limits.pullback f₀ (c.π.app (op i₀)) :=
     pullbackSymmetry (c.π.app (op i₀)) f₀
   have hfiniteQ : (Set.range (w ∘ e.hom)).Finite :=
     hfinite.subset (Set.range_comp_subset_range _ _)
@@ -582,9 +583,9 @@ theorem eventually_exists_weighting_baseChange
       (w ∘ e.hom) hfiniteQ hlevelsQ
   let i : I := j.left.unop
   have hj : i₀ ≤ i := leOfHom j.hom.unop
-  let eᵢ : pullback f₀ (D.map (homOfLE hj).op) ≅ Q.obj j :=
+  let eᵢ : Limits.pullback f₀ (D.map (homOfLE hj).op) ≅ Q.obj j :=
     pullbackSymmetry f₀ (D.map (homOfLE hj).op)
-  let wᵢ : (pullback f₀ (D.map (homOfLE hj).op) : Scheme.{u}) → ℤ :=
+  let wᵢ : (Limits.pullback f₀ (D.map (homOfLE hj).op) : Scheme.{u}) → ℤ :=
     fun x ↦ wj (eᵢ.hom x)
   have hwᵢfinite : (Set.range wᵢ).Finite :=
     hwjfinite.subset (Set.range_comp_subset_range _ _)
@@ -627,7 +628,7 @@ theorem eventually_exists_weighting_baseChange
     have heᵢ : eᵢ.hom = (pullbackSymmetry f₀ (D.map j.hom)).hom := by
       cases hjhom
       rfl
-    let p' : pullback f₀ (c.π.app (op i₀)) ⟶ pullback f₀ (D.map j.hom) :=
+    let p' : Limits.pullback f₀ (c.π.app (op i₀)) ⟶ Limits.pullback f₀ (D.map j.hom) :=
       pullback.lift (pullback.fst f₀ (c.π.app (op i₀)))
         (pullback.snd f₀ (c.π.app (op i₀)) ≫ c.π.app j.left)
         (by rw [Category.assoc, c.w j.hom]; exact pullback.condition)
@@ -678,13 +679,13 @@ theorem eventually_exists_weighting_baseChange
     change w (e.hom (e.inv x)) = wj (cQ.π.app j (e.inv x)) at hx
     rw [he] at hx
     have hc := congrArg
-      (fun (m : pullback f₀ (c.π.app (op i₀)) ⟶ Q.obj j) ↦ m x) hcomm
+      (fun (m : Limits.pullback f₀ (c.π.app (op i₀)) ⟶ Q.obj j) ↦ m x) hcomm
     have hc' := congrArg wj hc
     change wj (eᵢ.hom (p i hj x)) = wj (cQ.π.app j (e.inv x)) at hc'
     exact hx.trans hc'.symm
-  let fᵢ : pullback f₀ (D.map (homOfLE hj).op) ⟶ D.obj (op i) :=
+  let fᵢ : Limits.pullback f₀ (D.map (homOfLE hj).op) ⟶ D.obj (op i) :=
     pullback.snd f₀ (D.map (homOfLE hj).op)
-  let : IsAffine (pullback f₀ (D.map (homOfLE hj).op)) :=
+  let : IsAffine (Limits.pullback f₀ (D.map (homOfLE hj).op)) :=
     Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _
   let : LocallyOfFinitePresentation fᵢ := inferInstance
   let : LocallyQuasiFinite fᵢ := inferInstance
@@ -692,7 +693,7 @@ theorem eventually_exists_weighting_baseChange
     ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨V, g, U, hg, hU, huniv, hτfinite, hτlevels, hcriterion⟩ :=
     exists_universal_constructible_integral fᵢ hfpᵢ wᵢ hwᵢfinite hwᵢlevels
-  let f : pullback f₀ (c.π.app (op i₀)) ⟶ c.pt :=
+  let f : Limits.pullback f₀ (c.π.app (op i₀)) ⟶ c.pt :=
     pullback.snd f₀ (c.π.app (op i₀))
   let : LocallyOfFiniteType f := inferInstance
   let : LocallyQuasiFinite f := inferInstance
@@ -723,18 +724,18 @@ theorem eventually_exists_weighting_baseChange
       D.map (homOfLE h0k).op := by
     rw [← D.map_comp]
     congr 1
-  let q : pullback f₀ (D.map (homOfLE h0k).op) ⟶
-      pullback f₀ (D.map (homOfLE hj).op) :=
+  let q : Limits.pullback f₀ (D.map (homOfLE h0k).op) ⟶
+      Limits.pullback f₀ (D.map (homOfLE hj).op) :=
     pullback.lift (pullback.fst f₀ (D.map (homOfLE h0k).op))
       (pullback.snd f₀ (D.map (homOfLE h0k).op) ≫ D.map a)
       (by rw [Category.assoc, hb]; exact pullback.condition)
-  let fₖ : pullback f₀ (D.map (homOfLE h0k).op) ⟶ D.obj j' :=
+  let fₖ : Limits.pullback f₀ (D.map (homOfLE h0k).op) ⟶ D.obj j' :=
     pullback.snd f₀ (D.map (homOfLE h0k).op)
   have sqₖ : IsPullback q fₖ fᵢ (D.map a) := by
     simpa only [q, fₖ, fᵢ] using
       (isPullback_lift_snd f₀ (D.map (homOfLE hj).op)
         (D.map (homOfLE h0k).op) (D.map a) hb)
-  let wₖ : (pullback f₀ (D.map (homOfLE h0k).op) : Scheme.{u}) → ℤ :=
+  let wₖ : (Limits.pullback f₀ (D.map (homOfLE h0k).op) : Scheme.{u}) → ℤ :=
     wᵢ ∘ q
   have hwₖ : IsWeighting fₖ wₖ :=
     isWeighting_of_universal_finiteOpen_baseChange sqₖ g U huniv
@@ -751,3 +752,4 @@ theorem eventually_exists_weighting_baseChange
   simp only [Function.comp_apply, ← Scheme.Hom.comp_apply, hpq]
 
 end AlgebraicGeometry
+end Stacks

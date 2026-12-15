@@ -47,17 +47,19 @@ witness of an element of `F(V_k)` by
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An isomorphism over the complement of `Z` is stable under base change** along a morphism
 of the site: if `q : Y ⟶ V_j` is an isomorphism over `V_j ∖ Z`, then `V_k ×_{V_j} Y ⟶ V_k` is an
@@ -111,7 +113,7 @@ private theorem isLocallyOfFinitePresentation_of_isProper_yoneda {V : LocallyNoe
   isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B S hS hY
     (isAlgebraicSpace_yoneda B S hS _) q
     (hasEtaleLocalProperty_of_representable B S hS _
-      (fun T : Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) _ (Iso.refl _)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) _ (Iso.refl _)
       V.property) hq.2.1.1
 
 variable (B S hS) in
@@ -127,10 +129,11 @@ private theorem limitPreserving_terminal : LimitPreserving.{u, u, u, u, u + 1, u
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {c : ContractionSituation B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -255,7 +258,7 @@ noncomputable def StageModel.baseChange {j k : I} (M : StageModel c κ ξ w j) (
   Z := Space.pointsMap B S hS _ (yoneda.map (D.map g).hom) ⁻¹' M.Z
   isClosed_Z := M.isClosed_Z.preimage (Space.continuous_pointsMap B S hS _)
   preimage_Z := preimage_preimage_Z g M.preimage_Z
-  Y := pullback (yoneda.map (D.map g).hom) M.q
+  Y := Limits.pullback (yoneda.map (D.map g).hom) M.q
   isAlgebraicSpace_Y := isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS _)
     M.isAlgebraicSpace_Y (isAlgebraicSpace_yoneda B S hS _)
   q := pullback.fst _ _
@@ -433,7 +436,7 @@ section Descent
 
 variable [IsCofiltered I]
   (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
 include hκ hD
 
 /-- **No point of a later stage maps into the image of a locally closed set of a model** that
@@ -495,18 +498,18 @@ theorem StageModel.exists_preimage_eq {j : I} (M : StageModel c κ ξ w j) (y : 
 (`AlgebraicGeometry.Space.exists_stage_hom_restricting_of_isLimit`, applied over the terminal
 sheaf to the morphism `(x', p) : V' ⟶ X' × V_j`, which is locally of finite presentation over
 `V_j`). -/
-theorem StageModel.exists_y (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+theorem StageModel.exists_y (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
     {j : I} (M : StageModel c κ ξ w j) :
     ∃ (k : I) (g : k ⟶ j) (y : (M.baseChange g).Y ⟶ c.X'),
       (M.baseChange g).a ≫ y = w.x' := by
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   have hT := Space.isAlgebraicSpace_terminal B S hS
   have hX'fp := (Space.isLocallyOfFinitePresentation_terminal_iff_limitPreserving B S hS
     c.isAlgebraicSpace_X').2 (Space.limitPreserving_of_isLocallyOfFiniteType B S hS
       c.isAlgebraicSpace_X' c.isLocallyOfFiniteType_X')
   let V := (D.obj j).obj
   have hY₂ : IsAlgebraicSpace B S hS
-      (pullback (terminal.from c.X') (terminal.from (yoneda.obj V))) :=
+      (Limits.pullback (terminal.from c.X') (terminal.from (yoneda.obj V))) :=
     isAlgebraicSpace_pullback B S hS _ _ c.isAlgebraicSpace_X' (isAlgebraicSpace_yoneda B S hS _)
       hT
   have hp₂ : Space.IsLocallyOfFinitePresentation B S hS
@@ -515,8 +518,8 @@ theorem StageModel.exists_y (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S
       (Space.isPullback_homMk B S hS c.isAlgebraicSpace_X' (isAlgebraicSpace_yoneda B S hS _) hT
         hY₂ (IsPullback.of_hasPullback _ _)) hX'fp
   let eV := M.isPullback_a.isoPullback
-  let a : pullback (yoneda.map (κ.π.app j).hom) M.q ⟶
-      pullback (terminal.from c.X') (terminal.from (yoneda.obj V)) :=
+  let a : Limits.pullback (yoneda.map (κ.π.app j).hom) M.q ⟶
+      Limits.pullback (terminal.from c.X') (terminal.from (yoneda.obj V)) :=
     eV.inv ≫ pullback.lift w.x' (w.p ≫ yoneda.map (κ.π.app j).hom) (terminal.hom_ext _ _)
   obtain ⟨k, a', -, -, h3⟩ := Space.exists_stage_hom_restricting_of_isLimit
     (E := D ⋙ ObjectProperty.ι _) (c := (ObjectProperty.ι _).mapCone κ) hκ hD hpt j
@@ -526,7 +529,7 @@ theorem StageModel.exists_y (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S
       rw [← Category.assoc, IsPullback.isoPullback_inv_fst]
       rfl) (terminal.hom_ext _ _)
   let a'' : (M.baseChange k.hom).Y ⟶
-      pullback (terminal.from c.X') (terminal.from (yoneda.obj V)) := a'
+      Limits.pullback (terminal.from c.X') (terminal.from (yoneda.obj V)) := a'
   have h3'' : pullback.lift
       (pullback.fst (yoneda.map (κ.π.app j).hom) M.q ≫ yoneda.map (κ.π.app k.left).hom)
       (pullback.snd (yoneda.map (κ.π.app j).hom) M.q) (by
@@ -552,15 +555,15 @@ model of `V'` (`AlgebraicGeometry.Space.exists_stage_isProper_model`) and the cl
 the isomorphism over the complement at a later one
 (`AlgebraicGeometry.Space.exists_stage_isIso_openSubspace_of_isLimit`). -/
 theorem exists_stageModel_isIso
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) :
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) :
     ∃ (j : I) (M : StageModel c κ ξ w j),
       IsIso (pullback.snd M.q (Space.openSubspaceOfPoints B S hS _ M.Zᶜ).ι) := by
   let V := κ.pt.obj
   have hN : ∀ V' : LocallyNoetherianOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V'.obj) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V'.obj) →
       IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V'.obj, ⊤) := fun V' hV' => by
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V'.obj) := V'.property
-    exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V'.obj) := V'.property
+    exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hNoeth := hN κ.pt hpt
   have hqc := Space.isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V hpt
     w.isAlgebraicSpace_V' (isAlgebraicSpace_yoneda B S hS _) w.p w.isProper_p.2.2
@@ -579,7 +582,7 @@ theorem exists_stageModel_isIso
     { Z := Space.pointsMap B S hS _ (yoneda.map (D.map g₂).hom) ⁻¹' Z₂
       isClosed_Z := hZ₂c.preimage (Space.continuous_pointsMap B S hS _)
       preimage_Z := preimage_preimage_Z g₂ hZ₂
-      Y := pullback (yoneda.map (D.map g₁).hom) p₁
+      Y := Limits.pullback (yoneda.map (D.map g₁).hom) p₁
       isAlgebraicSpace_Y := isAlgebraicSpace_pullback B S hS _ _
         (isAlgebraicSpace_yoneda B S hS _) hY₁ (isAlgebraicSpace_yoneda B S hS _)
       q := pullback.fst _ _
@@ -613,7 +616,7 @@ cofiltered system of Noetherian affine schemes, with a witness `w`, has a stage 
 stage `j`: everything of a witness of an element of `F(V_j)` lifting `ξ` but its formal
 component. -/
 theorem exists_stageWitness
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) :
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt)) :
     ∃ j : I, Nonempty (StageWitness c κ ξ w j) := by
   obtain ⟨j₀, M₀, h₀⟩ := exists_stageModel_isIso c ξ w hκ hD hpt
   obtain ⟨k₁, g₁, y₁, hy₁⟩ := M₀.exists_y hκ hD hpt
@@ -633,7 +636,7 @@ stage `k`, an adic formal component compatible with `q_k` and `y_k` and restrict
 `AlgebraicGeometry.Artin.ContractionSituation.limitPreserving_contractionFunctor_of_core` with
 everything but the algebra of the last part of the proof of Stacks 0GI5 done. -/
 theorem exists_stage_of_stageWitness
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
     (hform : ∀ (j : I) (W : StageWitness c κ ξ w j), ∃ (k : I) (g : k ⟶ j)
       (xhat : Space.completionSheaf B S hS (yoneda.obj (D.obj k).obj) (W.baseChange g).Z ⟶ c.W),
       FormalSpace.IsAdicMorphism B S hS xhat ∧
@@ -657,3 +660,4 @@ end Model
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

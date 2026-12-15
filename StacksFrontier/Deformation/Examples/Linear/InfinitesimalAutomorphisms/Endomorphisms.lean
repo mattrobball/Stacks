@@ -74,7 +74,8 @@ formula determines the scaled automorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveModule
 
@@ -1183,3 +1184,4 @@ public theorem exists_infinitesimalAutomorphismsLinearEquivEnd
   · exact FiniteDimensional.of_injective E.toLinearMap E.injective
 
 end Deformation.Examples.FiniteProjectiveModule
+end Stacks

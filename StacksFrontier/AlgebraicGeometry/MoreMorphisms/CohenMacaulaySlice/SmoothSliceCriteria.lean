@@ -400,7 +400,7 @@ private theorem isNoetherianRing_fiberStalk_of_smoothAt
   have e1 : (W.ι ≫ f) ≫ (𝟙 S) = W.ι ≫ f := by simp
   have e2 : S.fromSpecResidueField (f x) ≫ (𝟙 S) =
       (𝟙 (Spec (S.residueField (f x)))) ≫ S.fromSpecResidueField (f x) := by simp
-  let jf : pullback (W.ι ≫ f) (S.fromSpecResidueField (f x)) ⟶ f.fiber (f x) :=
+  let jf : Limits.pullback (W.ι ≫ f) (S.fromSpecResidueField (f x)) ⟶ f.fiber (f x) :=
     pullback.map (W.ι ≫ f) (S.fromSpecResidueField (f x)) f
       (S.fromSpecResidueField (f x)) W.ι (𝟙 _) (𝟙 _) e1 e2
   have hoi : IsOpenImmersion jf :=
@@ -409,7 +409,7 @@ private theorem isNoetherianRing_fiberStalk_of_smoothAt
       pullback.fst (W.ι ≫ f) (S.fromSpecResidueField (f x)) ≫ W.ι := by
     simp only [jf, Scheme.Hom.fiberι, pullback.map]
     exact pullback.lift_fst _ _ _
-  let z : Spec (X.residueField x) ⟶ pullback (W.ι ≫ f) (S.fromSpecResidueField (f x)) :=
+  let z : Spec (X.residueField x) ⟶ Limits.pullback (W.ι ≫ f) (S.fromSpecResidueField (f x)) :=
     pullback.lift a (Spec.map (f.residueFieldMap x)) hab
   let yW := z (IsLocalRing.closedPoint (X.residueField x))
   have hzf : z ≫ pullback.fst (W.ι ≫ f) (S.fromSpecResidueField (f x)) = a :=
@@ -426,13 +426,13 @@ private theorem isNoetherianRing_fiberStalk_of_smoothAt
     (AlgebraicGeometry.IsPreimmersion.isEmbedding (f.fiberι (f x))).injective
       (hyW.trans (fiberι_fiberPoint f x).symm)
   have hln : IsLocallyNoetherian
-      (pullback (W.ι ≫ f) (S.fromSpecResidueField (f x))) :=
+      (Limits.pullback (W.ι ≫ f) (S.fromSpecResidueField (f x))) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.snd (W.ι ≫ f) (S.fromSpecResidueField (f x)))
   let eX := (f.fiber (f x)).presheaf.stalkCongr (Inseparable.of_eq hjpoint)
   let e := (asIso (eX.inv ≫ jf.stalkMap yW)).commRingCatIsoToRingEquiv
   exact isNoetherianRing_of_ringEquiv
-    ((pullback (W.ι ≫ f) (S.fromSpecResidueField (f x))).presheaf.stalk yW) e.symm
+    ((Limits.pullback (W.ι ≫ f) (S.fromSpecResidueField (f x))).presheaf.stalk yW) e.symm
 
 /-- **The residue field extension at a smooth point is essentially of finite type.**  On a
 neighbourhood `W` of `x` the morphism is smooth, hence locally of finite type, so its stalk map

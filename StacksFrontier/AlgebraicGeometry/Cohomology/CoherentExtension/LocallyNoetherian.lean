@@ -64,49 +64,51 @@ sections (`AlgebraicGeometry.imageSubmodule`).
 * [Stacks Project, Tag 0FD0](https://stacks.math.columbia.edu/tag/0FD0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.Tag01YEIntegralReduction (isIso_restrictFunctor_map_of_forall_app
   isIso_app_of_isIso_restrictFunctor_map)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A submodule of a quasi-coherent module on a locally Noetherian scheme which is quasi-coherent
 over an open `V` agrees over `V` with a globally quasi-coherent submodule. -/
-private theorem exists_isQuasicoherent_submodule_eq_of_restrict [IsLocallyNoetherian X]
+private theorem exists_isQuasicoherent_submodule_eq_of_restrict [AlgebraicGeometry.IsLocallyNoetherian X]
     {H : X.Modules} [H.IsQuasicoherent] (L : H.Submodule) (V : X.Opens)
-    (hLqc : ((Scheme.Modules.restrictFunctor V.ι).obj
+    (hLqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (L.toSheafOfModules : X.Modules)).IsQuasicoherent) :
     ∃ K : H.Submodule, K.toSheafOfModules.IsQuasicoherent ∧
       ∀ W : X.Opens, W ≤ V → K.toSubmodule.obj (op W) = L.toSubmodule.obj (op W) := by
   classical
-  have hmono : Mono ((Scheme.Modules.restrictFunctor V.ι).map
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map
       (L.ι : (L.toSheafOfModules : X.Modules) ⟶ H)) :=
     mono_of_val_app_injective _ fun _ _ _ hab => Subtype.ext hab
-  set ψ : ((Scheme.Modules.restrictFunctor V.ι).obj (L.toSheafOfModules : X.Modules)) ⟶
-    (Scheme.Modules.restrictFunctor V.ι).obj H := (Scheme.Modules.restrictFunctor V.ι).map L.ι
+  set ψ : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (L.toSheafOfModules : X.Modules)) ⟶
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj H := (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map L.ι
   have hGqc : (Subobject.mk ψ : V.toScheme.Modules).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).prop_of_iso
       (Subobject.underlyingIso ψ).symm hLqc
   obtain ⟨C, hCqc, e, he⟩ :=
     exists_quasicoherentSubobject_restrict V.ι H (Subobject.mk ψ) hGqc
   have hCqc' : (C : X.Modules).IsQuasicoherent := hCqc
-  set β : ((Scheme.Modules.restrictFunctor V.ι).obj (C : X.Modules)) ⟶
-      (Scheme.Modules.restrictFunctor V.ι).obj (L.toSheafOfModules : X.Modules) :=
+  set β : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (C : X.Modules)) ⟶
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (L.toSheafOfModules : X.Modules) :=
     e.hom ≫ (Subobject.underlyingIso ψ).hom with hβ
   have hβiso : IsIso β := by
     rw [hβ]
     infer_instance
-  have hstar : (Scheme.Modules.restrictFunctor V.ι).map C.arrow = β ≫ ψ := by
+  have hstar : (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map C.arrow = β ≫ ψ := by
     rw [hβ, Category.assoc, Subobject.underlyingIso_hom_comp_eq_mk ψ, he]
-  have hstar' : ψ = inv β ≫ (Scheme.Modules.restrictFunctor V.ι).map C.arrow := by
+  have hstar' : ψ = inv β ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map C.arrow := by
     rw [hstar, IsIso.inv_hom_id_assoc]
   have key : ∀ W' : V.toScheme.Opens, (imageSubmodule C.arrow).toSubmodule.obj
       (op (V.ι ''ᵁ W')) = L.toSubmodule.obj (op (V.ι ''ᵁ W')) := by
@@ -168,8 +170,8 @@ agrees with each member of the chain over that member's open. -/
 private theorem iInf_comapOpen_obj_eq {c : Set (SubmoduleExtension H F p U K₀)}
     (hc : IsChain (· ≤ ·) c)
     {D : SubmoduleExtension H F p U K₀} (hD : D ∈ c) {W : X.Opens} (hW : W ≤ D.dom) :
-    (⨅ D' : c, ((D' : SubmoduleExtension H F p U K₀).submodule).comapOpen
-      (D' : SubmoduleExtension H F p U K₀).dom).toSubmodule.obj (op W) =
+    (⨅ D' : c, (SheafOfModules.Submodule.comapOpen ((D' : SubmoduleExtension H F p U K₀).submodule)
+      (D' : SubmoduleExtension H F p U K₀).dom)).toSubmodule.obj (op W) =
       D.submodule.toSubmodule.obj (op W) := by
   refine le_antisymm (fun s hs => ?_) (fun s hs => ?_)
   · exact (SheafOfModules.Submodule.comapOpen_obj_of_le _ hW).le
@@ -188,7 +190,7 @@ own opens of the chain's submodules agrees with each member over that member's o
 in a comap along an open is decided over that open, and the chain is totally ordered — so it is
 quasi-coherent over the union of the chain, and Stacks 01PE replaces it by a globally
 quasi-coherent submodule agreeing with it there. -/
-theorem bddAbove_of_isChain [IsLocallyNoetherian X] [H.IsCoherent]
+theorem bddAbove_of_isChain [AlgebraicGeometry.IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent H)]
     (c : Set (SubmoduleExtension H F p U K₀)) (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     BddAbove c := by
   classical
@@ -196,19 +198,19 @@ theorem bddAbove_of_isChain [IsLocallyNoetherian X] [H.IsCoherent]
   obtain ⟨D₀, hD₀⟩ := hne
   set V : X.Opens := ⨆ D : c, (D : SubmoduleExtension H F p U K₀).dom with hV
   set L : H.Submodule := ⨅ D : c,
-    ((D : SubmoduleExtension H F p U K₀).submodule).comapOpen
-      (D : SubmoduleExtension H F p U K₀).dom
+    (SheafOfModules.Submodule.comapOpen ((D : SubmoduleExtension H F p U K₀).submodule)
+      (D : SubmoduleExtension H F p U K₀).dom)
   have hleV : ∀ D : c, (D : SubmoduleExtension H F p U K₀).dom ≤ V := fun D =>
     (le_iSup (fun D : c => (D : SubmoduleExtension H F p U K₀).dom) D).trans hV.ge
   have hLagree : ∀ D : SubmoduleExtension H F p U K₀, D ∈ c → ∀ W : X.Opens, W ≤ D.dom →
       L.toSubmodule.obj (op W) = D.submodule.toSubmodule.obj (op W) :=
     fun _ hD _ hW => iInf_comapOpen_obj_eq hc hD hW
-  have hLqc : ((Scheme.Modules.restrictFunctor V.ι).obj
+  have hLqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (L.toSheafOfModules : X.Modules)).IsQuasicoherent := by
     refine isQuasicoherent_restrict_iSup_of_agree L
       (fun D : c => (D : SubmoduleExtension H F p U K₀).dom)
-      (fun D : c => ((D : SubmoduleExtension H F p U K₀).submodule).comapOpen
-        (D : SubmoduleExtension H F p U K₀).dom) (fun D => iInf_le _ D) ?_ ?_
+      (fun D : c => (SheafOfModules.Submodule.comapOpen ((D : SubmoduleExtension H F p U K₀).submodule)
+        (D : SubmoduleExtension H F p U K₀).dom)) (fun D => iInf_le _ D) ?_ ?_
     · intro D W hW
       rw [SheafOfModules.Submodule.comapOpen_obj_of_le _ hW, ← hLagree _ D.property W hW]
     · intro D
@@ -216,7 +218,7 @@ theorem bddAbove_of_isChain [IsLocallyNoetherian X] [H.IsCoherent]
       exact isQuasicoherent_restrict_of_le_of_agree
         (SheafOfModules.Submodule.le_comapOpen _ _)
         (fun W hW => (SheafOfModules.Submodule.comapOpen_obj_of_le _ hW).le)
-        (Scheme.Modules.isQuasicoherent_restrictFunctor _ _)
+        (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor _ _)
   obtain ⟨K, hKqc, hKagree⟩ := exists_isQuasicoherent_submodule_eq_of_restrict L V hLqc
   refine ⟨⟨V, K, D₀.le_dom.trans (hleV ⟨D₀, hD₀⟩), hKqc,
     fun W hW => ?_, fun W hW s hs hps => ?_⟩, fun D hD => ⟨hleV ⟨D, hD⟩, fun W hW => ?_⟩⟩
@@ -241,8 +243,8 @@ end SubmoduleExtension
 which is injective on the sections of a quasi-coherent submodule over the opens contained in `U`
 stays so after shrinking the submodule, without changing it over `U`, to one on which it is
 injective over *every* open. -/
-theorem exists_submodule_injective_of_isLocallyNoetherian [IsLocallyNoetherian X]
-    (H F : X.Modules) [H.IsCoherent] [F.IsCoherent] (p : H ⟶ F) (U : X.Opens)
+theorem exists_submodule_injective_of_isLocallyNoetherian [AlgebraicGeometry.IsLocallyNoetherian X]
+    (H F : X.Modules) [(Root.SheafOfModules.IsCoherent H)] [(Root.SheafOfModules.IsCoherent F)] (p : H ⟶ F) (U : X.Opens)
     (K₀ : H.Submodule) (hK₀ : K₀.toSheafOfModules.IsQuasicoherent)
     (hinj : ∀ W : X.Opens, W ≤ U → ∀ s ∈ K₀.toSubmodule.obj (op W),
       (p.val.app (op W)) s = 0 → s = 0) :
@@ -275,20 +277,20 @@ theorem exists_submodule_injective_of_isLocallyNoetherian [IsLocallyNoetherian X
 extends to a quasi-coherent subobject `C` of `F ⊞ G` whose first projection is bijective on
 sections over the opens contained in `U`, and whose second projection over `U` is the first
 followed by `φ`. -/
-private theorem exists_quasicoherent_subobject_graph [IsLocallyNoetherian X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] (U : X.Opens)
+private theorem exists_quasicoherent_subobject_graph [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
     ∃ C : Subobject (F ⊞ G), (C : X.Modules).IsQuasicoherent ∧
       (∀ W : X.Opens, W ≤ U →
         Function.Bijective ((C.arrow ≫ biprod.fst : (C : X.Modules) ⟶ F).app W)) ∧
-      (Scheme.Modules.restrictFunctor U.ι).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
           (C.arrow ≫ biprod.fst : (C : X.Modules) ⟶ F) ≫ φ =
-        (Scheme.Modules.restrictFunctor U.ι).map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
           (C.arrow ≫ biprod.snd : (C : X.Modules) ⟶ G) := by
   classical
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  have hRFcoh : ((Scheme.Modules.restrictFunctor U.ι).obj F).IsCoherent :=
+  have hRFcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)) :=
     AlgebraicGeometry.Modules.isCoherent_restrict F U
   have hgqc : ((Subobject.mk (graphHom F G U φ) :
       Subobject ((F ⊞ G).restrict U.ι)) : U.toScheme.Modules).IsQuasicoherent :=
@@ -296,12 +298,12 @@ private theorem exists_quasicoherent_subobject_graph [IsLocallyNoetherian X]
       (Subobject.underlyingIso (graphHom F G U φ)).symm (isQuasicoherent_of_isCoherent _)
   obtain ⟨C, hCqc, e₀, he₀⟩ := exists_quasicoherentSubobject_restrict U.ι (F ⊞ G)
     (Subobject.mk (graphHom F G U φ)) hgqc
-  have hfst : (Scheme.Modules.restrictFunctor U.ι).map
+  have hfst : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (C.arrow ≫ biprod.fst : (C : X.Modules) ⟶ F) =
       e₀.hom ≫ (Subobject.mk (graphHom F G U φ)).arrow ≫
-        (Scheme.Modules.restrictFunctor U.ι).map biprod.fst := by
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map biprod.fst := by
     rw [Functor.map_comp, ← he₀, Category.assoc]
-  have hp : IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+  have hp : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (C.arrow ≫ biprod.fst : (C : X.Modules) ⟶ F)) := by
     rw [hfst]
     exact IsIso.comp_isIso' inferInstance (isIso_graphSubobject_arrow_comp_fst F G U φ)
@@ -316,14 +318,14 @@ followed by `φ`, then so is that of any submodule of `F ⊞ G` agreeing with th
 the opens contained in `U`. -/
 private theorem restrictFunctor_map_fst_comp_eq_snd_of_obj_eq {F G : X.Modules} {U : X.Opens}
     {φ : F.restrict U.ι ⟶ G.restrict U.ι} {C : Subobject (F ⊞ G)}
-    (hkey : (Scheme.Modules.restrictFunctor U.ι).map
+    (hkey : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
         (C.arrow ≫ biprod.fst : (C : X.Modules) ⟶ F) ≫ φ =
-      (Scheme.Modules.restrictFunctor U.ι).map (C.arrow ≫ biprod.snd : (C : X.Modules) ⟶ G))
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (C.arrow ≫ biprod.snd : (C : X.Modules) ⟶ G))
     {K : (F ⊞ G).Submodule} (hK : ∀ W : X.Opens, W ≤ U →
       K.toSubmodule.obj (op W) = (imageSubmodule C.arrow).toSubmodule.obj (op W)) :
-    (Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F)) ≫ φ =
-      (Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.snd : F ⊞ G ⟶ G)) := by
-  refine Scheme.Modules.hom_ext _ _ fun W' => ?_
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F)) ≫ φ =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.snd : F ⊞ G ⟶ G)) := by
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun W' => ?_
   ext a
   have hmem : a.val ∈ (imageSubmodule C.arrow).toSubmodule.obj (op (U.ι ''ᵁ W')) := by
     rw [← hK _ (U.ι_image_le W')]
@@ -347,20 +349,20 @@ The submodule is presented as a monomorphism `i : F' ⟶ F` whose restriction to
 isomorphism `e`; the two equations say that `e` is that restriction and that `φ` is the
 restriction of `φ'` read through `e`. -/
 @[stacks 0FD0]
-theorem exists_coherent_submodule_extension_of_isLocallyNoetherian [IsLocallyNoetherian X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] (U : X.Opens)
+theorem exists_coherent_submodule_extension_of_isLocallyNoetherian [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (U : X.Opens)
     (φ : F.restrict U.ι ⟶ G.restrict U.ι) :
-    ∃ (F' : X.Modules) (_ : F'.IsCoherent) (i : F' ⟶ F) (_ : Mono i)
+    ∃ (F' : X.Modules) (_ : (Root.SheafOfModules.IsCoherent F')) (i : F' ⟶ F) (_ : Mono i)
       (φ' : F' ⟶ G) (e : F'.restrict U.ι ≅ F.restrict U.ι),
-      (Scheme.Modules.restrictFunctor U.ι).map i = e.hom ∧
-        e.hom ≫ φ = (Scheme.Modules.restrictFunctor U.ι).map φ' := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map i = e.hom ∧
+        e.hom ≫ φ = (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map φ' := by
   classical
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  have hFft : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have hGft : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hFft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have hGft : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hHft : (F ⊞ G).IsFiniteType := finiteType_biprod F G
-  have hHcoh : (F ⊞ G).IsCoherent :=
+  have hHcoh : (Root.SheafOfModules.IsCoherent (F ⊞ G)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType
       (F := F ⊞ G)
   obtain ⟨C, hCqc, hbij, hkey⟩ := exists_quasicoherent_subobject_graph F G U φ
@@ -372,18 +374,19 @@ theorem exists_coherent_submodule_extension_of_isLocallyNoetherian [IsLocallyNoe
     obtain ⟨x, rfl⟩ := hs
     obtain rfl : x = 0 := (hbij W hW).1 (hps.trans (map_zero _).symm)
     exact map_zero _
-  obtain ⟨K, hKqc, hKagree, hKinj⟩ := exists_submodule_injective_of_isLocallyNoetherian
-    (F ⊞ G) F biprod.fst U K₀ (isQuasicoherent_imageSubmodule C.arrow) hinj
-  have hKcoh : (K.toSheafOfModules : X.Modules).IsCoherent :=
-    Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule
-      (F ⊞ G) K hKqc
+  obtain ⟨K, hKqc, hKagree, hKinj⟩ := @exists_submodule_injective_of_isLocallyNoetherian
+    X inferInstance (F ⊞ G) F hHcoh inferInstance biprod.fst U K₀
+    (isQuasicoherent_imageSubmodule C.arrow) hinj
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K.toSheafOfModules : X.Modules)) :=
+    @Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule
+      X inferInstance (F ⊞ G) hHcoh K hKqc
   have hKinj' : ∀ W : X.Opens, Function.Injective
       ((K.ι ≫ (biprod.fst : F ⊞ G ⟶ F)).val.app (op W)) := fun W a b hab =>
     Subtype.ext (sub_eq_zero.1 (hKinj W (a.val - b.val)
       (_root_.Submodule.sub_mem _ a.property b.property) (by rwa [map_sub, sub_eq_zero])))
   have hKmono : Mono (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F)) :=
     mono_of_val_app_injective _ fun W => hKinj' W.unop
-  have hiso : IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+  have hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F))) := by
     refine isIso_restrictFunctor_map_of_forall_app _ U fun W hW => ?_
     refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨hKinj' W, fun y => ?_⟩
@@ -393,9 +396,10 @@ theorem exists_coherent_submodule_extension_of_isLocallyNoetherian [IsLocallyNoe
       exact ⟨x, rfl⟩
   exact ⟨K.toSheafOfModules, hKcoh, K.ι ≫ (biprod.fst : F ⊞ G ⟶ F), hKmono,
     K.ι ≫ (biprod.snd : F ⊞ G ⟶ G),
-    asIso ((Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F))), rfl,
+    asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (K.ι ≫ (biprod.fst : F ⊞ G ⟶ F))), rfl,
     restrictFunctor_map_fst_comp_eq_snd_of_obj_eq hkey hKagree⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

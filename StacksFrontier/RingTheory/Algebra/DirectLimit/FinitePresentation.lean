@@ -407,7 +407,7 @@ over `R`, the system can moreover be chosen with all transition maps surjective.
 `Algebra.FiniteType R A → ∀ i j h, Function.Surjective (f i j h)` inside the same existential,
 which is equivalent to stating it separately; `A = colim G l` is bijectivity of
 `DirectLimit.Algebra.lift`, which pins the comparison map. See the module docstring."]
-public theorem Algebra.exists_directedSystem_finitePresentation_lift_bijective
+public theorem _root_.Stacks.Algebra.exists_directedSystem_finitePresentation_lift_bijective
     (R : Type u) [CommRing R] (A : Type v) [CommRing A] [Algebra R A] :
     ∃ (Λ : Type (max u v)) (_ : PartialOrder Λ) (_ : Nonempty Λ) (_ : IsDirectedOrder Λ)
       (G : Λ → Type (max u v)) (_ : ∀ l, CommRing (G l)) (_ : ∀ l, Algebra R (G l))

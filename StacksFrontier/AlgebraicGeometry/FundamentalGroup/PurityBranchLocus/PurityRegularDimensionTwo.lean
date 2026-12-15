@@ -81,9 +81,9 @@ namespace Stacks.PurityDimensionTwo
 /-- A finite étale cover of an open `U ⊆ X` which is the base change of a finite étale
 `Y ⟶ X` lies in the essential image of the restriction functor `FÉt_X ⟶ FÉt_U`. -/
 public lemma mem_essImage_finiteEtaleBaseChange_of_isPullback {X : Scheme.{u}} (U : X.Opens)
-    (E : FiniteEtaleOver U.toScheme) {Y : Scheme.{u}} (p : Y ⟶ X) (g : E.left ⟶ Y)
+    (E : AlgebraicGeometry.FiniteEtaleOver U.toScheme) {Y : Scheme.{u}} (p : Y ⟶ X) (g : E.left ⟶ Y)
     (hfin : IsFinite p) (het : Etale p) (h : IsPullback E.hom g U.ι p) :
-    (finiteEtaleBaseChange U.ι).essImage E := by
+    (AlgebraicGeometry.finiteEtaleBaseChange U.ι).essImage E := by
   refine ⟨MorphismProperty.Over.mk ⊤ p ⟨hfin, het⟩, ⟨?_⟩⟩
   refine MorphismProperty.Over.isoMk h.flip.isoPullback.symm ?_
   change h.flip.isoPullback.inv ≫ E.hom = pullback.snd p U.ι
@@ -92,12 +92,12 @@ public lemma mem_essImage_finiteEtaleBaseChange_of_isPullback {X : Scheme.{u}} (
 /-- Conversely, an object of the essential image of `FÉt_X ⟶ FÉt_U` is the base change of a
 finite étale cover of `X`. -/
 public lemma exists_isPullback_of_mem_essImage {X : Scheme.{u}} (U : X.Opens)
-    (E : FiniteEtaleOver U.toScheme) (h : (finiteEtaleBaseChange U.ι).essImage E) :
+    (E : AlgebraicGeometry.FiniteEtaleOver U.toScheme) (h : (AlgebraicGeometry.finiteEtaleBaseChange U.ι).essImage E) :
     ∃ (Y : Scheme.{u}) (p : Y ⟶ X) (g : E.left ⟶ Y),
       IsFinite p ∧ Etale p ∧ IsPullback E.hom g U.ι p := by
   obtain ⟨y, ⟨i⟩⟩ := h
   let eOver : Over.mk E.hom ≅ Over.mk (pullback.fst U.ι y.hom) :=
-    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤
+    (MorphismProperty.Over.forget (AlgebraicGeometry.finiteEtale : MorphismProperty Scheme.{u}) ⊤
         U.toScheme).mapIso i.symm ≪≫
       Over.isoMk (pullbackSymmetry y.hom U.ι) (by
         change (pullbackSymmetry y.hom U.ι).hom ≫ pullback.fst U.ι y.hom =
@@ -126,15 +126,15 @@ surjectivity of `FÉt_{Spec A} ⟶ FÉt_U`, which is the source's definition of 
 0BLM.", sga "2 X 3.4" "partial"]
 public theorem hasPurity_of_ringKrullDim_eq_two (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdimA : ringKrullDim A = 2) :
-    HasPurity A := by
+    AlgebraicGeometry.HasPurity A := by
   have : IsDomain A := IsRegularLocalRing.isDomain A
   have : IsIntegrallyClosed A := isIntegrallyClosed_of_isRegularLocalRing A
   have hA : IsNormalRing A := IsNormalRing.of_isIntegrallyClosed A
   have hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim A := hdimA.ge
   refine Functor.EssSurj.mk fun E => ?_
-  let : Algebra A Γ(E.left, ⊤) := NormalPurity.globalSectionsAlgebra A E
+  let : Algebra A Γ(E.left, ⊤) := AlgebraicGeometry.NormalPurity.globalSectionsAlgebra A E
   obtain ⟨hfinB, hnormB, htfB, hetB⟩ :=
-    NormalPurity.globalSections_finite_normal_torsionFree_etale A hA hdim E
+    AlgebraicGeometry.NormalPurity.globalSections_finite_normal_torsionFree_etale A hA hdim E
   have : IsFinite E.hom := E.prop.1
   have : Etale E.hom := E.prop.2
   have := hfinB
@@ -153,7 +153,7 @@ public theorem hasPurity_of_ringKrullDim_eq_two (A : Type u) [CommRing A]
   have hetale : Algebra.Etale A Γ(E.left, ⊤) :=
     etale_of_isNormalRing_of_ringKrullDim_eq_two A Γ(E.left, ⊤) hnormB hdimA hres
   obtain ⟨Y, p, g, hfinp, hetp, hpb⟩ :=
-    (NormalPurity.exists_finiteEtale_extension_iff_globalSections_finiteEtale A hA hdim
+    (AlgebraicGeometry.NormalPurity.exists_finiteEtale_extension_iff_globalSections_finiteEtale A hA hdim
       E.left E.hom).mpr ⟨hfinB, hetale⟩
   exact mem_essImage_finiteEtaleBaseChange_of_isPullback _ E p g hfinp hetp hpb
 

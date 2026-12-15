@@ -45,6 +45,7 @@ canonical degree, and they are all proved by substituting the degree equation.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory.RightModule
 
 universe w v u r
@@ -268,3 +269,4 @@ theorem homD_homD (φ : HomogeneousMap M N p) : homD (homD φ) = 0 := by
   module
 
 end DGCategory.RightModule
+end Stacks

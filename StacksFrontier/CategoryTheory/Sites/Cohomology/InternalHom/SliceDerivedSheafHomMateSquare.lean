@@ -121,7 +121,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Slice
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -152,25 +152,25 @@ under the tensor–internal-hom bijection of Stacks 08J8 over `C/U` exactly when
 tensor comparison, then `g` tensored with `L|_U`, then the evaluation morphism formed over
 `C/U`. -/
 theorem derivedSheafHomRestrictionDatum_eq_iff
-    (g : (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (g : (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
         (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M)) :
     derivedSheafHomRestrictionDatum X U L M = sliceCurryEquiv X U L M g ↔
-      (restrictD X U).map (RingedSite.derivedSheafHomCounit X L M) =
+      (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M) =
         (sliceTensorRestrictionObjIso X U
-              (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
+              (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
           ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).map g).app
               ((restrictD X U).obj L) ≫
-            RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+            AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
               ((restrictD X U).obj M) := by
-  rw [RingedSite.derivedCurryHomEquiv_apply, map_derivedSheafHomCounit_eq]
+  rw [AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply, map_derivedSheafHomCounit_eq]
   exact (Iso.cancel_iso_hom_left _ _ _).symm
 
 end Slice
 
 section MateStatement
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -213,15 +213,15 @@ is
 proved — the square is exactly the 2-cell identity missing from this development, and nothing
 here asserts it. -/
 theorem derivedSheafHomRestrictionTranspose_eq_iso_iff_square :
-    ((RingedSite.derivedHomRestriction X U).iso L M).hom =
+    ((AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso L M).hom =
         derivedSheafHomRestrictionTranspose X U L M ↔
-      (restrictD X U).map (RingedSite.derivedSheafHomCounit X L M) =
+      (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M) =
         (sliceTensorRestrictionObjIso X U
-              (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
+              (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
           ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).map
-                ((RingedSite.derivedHomRestriction X U).iso L M).hom).app
+                ((AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso L M).hom).app
               ((restrictD X U).obj L) ≫
-            RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+            AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
               ((restrictD X U).obj M) :=
   (derivedSheafHomRestrictionTranspose_eq_iso_iff X U L M).trans
     (derivedSheafHomRestrictionDatum_eq_iff X U L M _)

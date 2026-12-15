@@ -46,6 +46,7 @@ the `alternatingFaceMapComplex` variant is) but is proved in this repository as
 file imports `StacksDraft.Ch20.Sec13.Tag01EN`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ u₁ v u
@@ -53,21 +54,22 @@ universe w v₁ u₁ v u
 open Opposite
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- `Pi.map` is additive in the family of component morphisms: the product of a pointwise sum of
 two families of morphisms is the sum of the two products. -/
-theorem Pi.map_add {A : Type u₁} [Category.{v₁} A] [Preadditive A] {β : Type w} {f g : β → A}
-    [HasProduct f] [HasProduct g] (p q : ∀ b, f b ⟶ g b) :
-    Limits.Pi.map (fun b ↦ p b + q b) = Limits.Pi.map p + Limits.Pi.map q := by
+theorem Pi.map_add {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Preadditive A] {β : Type w} {f g : β → A}
+    [CategoryTheory.Limits.HasProduct f] [CategoryTheory.Limits.HasProduct g] (p q : ∀ b, f b ⟶ g b) :
+    CategoryTheory.Limits.Pi.map (fun b ↦ p b + q b) = CategoryTheory.Limits.Pi.map p + CategoryTheory.Limits.Pi.map q := by
   ext b
-  simp [Preadditive.add_comp]
+  simp [CategoryTheory.Preadditive.add_comp]
 
-variable {C : Type u} [Category.{v} C] (A : Type u₁) [Category.{v₁} A]
-  [Preadditive A] [HasProducts.{w} A]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (A : Type u₁) [CategoryTheory.Category.{v₁} A]
+  [CategoryTheory.Preadditive A] [CategoryTheory.Limits.HasProducts.{w} A]
 
 /-- Extension of presheaves to formal coproducts is additive: it acts on a morphism of presheaves
 by taking the product of its components, and `Pi.map` is additive. -/
-instance FormalCoproduct.evalOp_additive : (FormalCoproduct.evalOp.{w} C A).Additive where
+instance FormalCoproduct.evalOp_additive : (CategoryTheory.Limits.FormalCoproduct.evalOp.{w} C A).Additive where
   map_add := by
     intro P Q α β
     ext X : 2
@@ -76,22 +78,23 @@ instance FormalCoproduct.evalOp_additive : (FormalCoproduct.evalOp.{w} C A).Addi
       (g := fun i : (unop X).I ↦ Q.obj (op ((unop X).obj i)))
       (fun i ↦ α.app _) (fun i ↦ β.app _)
 
-variable (E : SimplicialObject (FormalCoproduct.{w} C))
+variable (E : CategoryTheory.SimplicialObject (CategoryTheory.Limits.FormalCoproduct.{w} C))
 
 /-- Evaluating a presheaf degreewise on a simplicial semi-representable object is additive in the
 presheaf. -/
 instance FormalCoproduct.cosimplicialObjectFunctor_additive :
-    (FormalCoproduct.cosimplicialObjectFunctor (A := A) E).Additive :=
-  inferInstanceAs (Functor.Additive (FormalCoproduct.evalOp.{w} C A ⋙
-    (Functor.whiskeringLeft _ _ _).obj E.rightOp))
+    (CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor (A := A) E).Additive :=
+  inferInstanceAs (CategoryTheory.Functor.Additive (CategoryTheory.Limits.FormalCoproduct.evalOp.{w} C A ⋙
+    (CategoryTheory.Functor.whiskeringLeft _ _ _).obj E.rightOp))
 
 /-- The Čech-style cochain complex of a simplicial semi-representable object is additive in the
 coefficient presheaf. -/
 instance FormalCoproduct.cochainComplexFunctor_additive :
-    (FormalCoproduct.cochainComplexFunctor (A := A) E).Additive :=
-  inferInstanceAs (Functor.Additive (FormalCoproduct.cosimplicialObjectFunctor (A := A) E ⋙
+    (CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor (A := A) E).Additive :=
+  inferInstanceAs (CategoryTheory.Functor.Additive (CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor (A := A) E ⋙
     AlgebraicTopology.alternatingCofaceMapComplex A))
 
 end CategoryTheory.Limits
 
 end
+end Stacks

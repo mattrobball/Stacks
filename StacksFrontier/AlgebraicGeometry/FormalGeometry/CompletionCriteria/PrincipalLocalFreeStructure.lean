@@ -436,7 +436,7 @@ coherent adic system is the quotient of the next term by `ℐ^(n+1)`
 quotient of the stalk (`Stacks.Algebraization.idealPowerQuotientStalkLinearEquiv`). -/
 def stalkIdealPowerQuotientEquiv (n : ℕ) :
     (((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))) : Type u) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1)))))))
       ≃ₗ[S.U.toScheme.presheaf.stalk y]
@@ -449,7 +449,7 @@ def stalkIdealPowerQuotientEquiv (n : ℕ) :
 /-- **`ℐ_y^(n+1)` annihilates the stalk of `ℱₙ` at `y`.** The stalk is a quotient of the stalk of
 `ℱ_(n+1)` by `ℐ_y^(n+1)` times it, and such a quotient is annihilated by that ideal. -/
 theorem stalk_pow_smul_top_eq_bot (n : ℕ) :
-    IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
         (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
           ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op n)))) = ⊥ := by
   refine ideal_smul_top_eq_bot_of_linearEquiv _ (stalkIdealPowerQuotientEquiv S y F n) ?_
@@ -470,22 +470,22 @@ nothing is required there. This is
 theorem free_stalk_of_isFiniteLocallyFreeAdic
     (hfree : IsFiniteLocallyFreeAdic (idealOnOpen S) F) (n : ℕ) :
     Module.Free
-      (S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
+      (S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
       ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op n)) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op n)))))) := by
   by_cases hy : y ∈ (idealOnOpen S).support
   · have h0 := free_stalk_quotient_of_isFiniteLocallyFreeAdic S F hfree n hy
     have hZq := free_quotient_smul_top_of_free
-      (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
       (Z := ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op (n + 1))))))))
     exact free_quotient_of_linearEquiv _ (stalkIdealPowerQuotientEquiv S y F n)
-  · have htop : IdealSheafData.stalk (idealOnOpen S) y = ⊤ :=
-      (IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr hy
+  · have htop : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y = ⊤ :=
+      (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr hy
     rw [htop, Ideal.top_pow]
     have hsub : ((⊤ : Ideal ↑(S.U.toScheme.presheaf.stalk y)) •
         (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
@@ -589,7 +589,7 @@ theorem globalSectionsStalkLocalizedAddEquiv_transition (n : ℕ)
 private theorem map_pointStalkRingEquiv_stalk (f : S.A) (hI : S.I = Ideal.span {f}) :
     Ideal.map ((pointStalkRingEquiv S y) : ↑(S.U.toScheme.presheaf.stalk y) →+*
         Localization.AtPrime (underlyingPrime S y).asIdeal)
-        (IdealSheafData.stalk (idealOnOpen S) y)
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
       = Ideal.span {algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal) f} := by
   rw [stalk_idealOnOpen_eq_span_of_ideal_eq_span S f hI y, Ideal.map_span, Set.image_singleton]
   exact congrArg (fun z => Ideal.span {z}) (congrArg
@@ -612,7 +612,7 @@ theorem exists_linearEquiv_quotSMulTop_localizedModule_globalSectionsSystem_at_p
   have hmap : Ideal.map
         ((pointStalkRingEquiv S y) : ↑(S.U.toScheme.presheaf.stalk y) →+*
           Localization.AtPrime (underlyingPrime S y).asIdeal)
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1))
       = Ideal.span {algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal) f
           ^ (n + 1)} := by
     rw [Ideal.map_pow, map_pointStalkRingEquiv_stalk S y f hI, Ideal.span_singleton_pow]

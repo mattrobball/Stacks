@@ -104,11 +104,13 @@ and the definition 0180 do not cover this construction.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
 
 universe v u
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- An object of the `(n + 1)`-truncated simplex category which is not `n`-truncated is `⦋n + 1⦌`.
 -/
@@ -119,12 +121,12 @@ theorem Truncated.obj_eq_mk_of_not_le {n : ℕ} {a : SimplexCategory.Truncated (
 /-- The image of an endomorphism of `x` other than the identity is strictly smaller than `x`. -/
 theorem image_len_lt_of_ne_id {x : SimplexCategory} {f : x ⟶ x} (hf : f ≠ 𝟙 x) :
     (image f).len < x.len := by
-  rcases lt_or_eq_of_le (len_le_of_mono (image.ι f)) with h | h
+  rcases lt_or_eq_of_le (_root_.SimplexCategory.len_le_of_mono (image.ι f)) with h | h
   · exact h
-  · have h₂ : IsIso (image.ι f) := (isIso_iff_of_mono (image.ι f)).2 h
-    have h₃ : IsIso (factorThruImage f) := (isIso_iff_of_epi (factorThruImage f)).2 h.symm
+  · have h₂ : IsIso (image.ι f) := (_root_.SimplexCategory.isIso_iff_of_mono (image.ι f)).2 h
+    have h₃ : IsIso (factorThruImage f) := (_root_.SimplexCategory.isIso_iff_of_epi (factorThruImage f)).2 h.symm
     have h₄ : IsIso f := by rw [← image.fac f]; infer_instance
-    exact absurd (eq_id_of_isIso f) hf
+    exact absurd (_root_.SimplexCategory.eq_id_of_isIso f) hf
 
 /-- An endomorphism of `⦋n + 1⦌` other than the identity has `n`-truncated image. -/
 theorem image_len_le_of_ne_id {n : ℕ} {f : (⦋n + 1⦌ : SimplexCategory) ⟶ ⦋n + 1⦌}
@@ -134,6 +136,7 @@ theorem image_len_le_of_ne_id {n : ℕ} {f : (⦋n + 1⦌ : SimplexCategory) ⟶
 end SimplexCategory
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {A : Type u} [Category.{v} A] {M : ℕ}
 
@@ -419,7 +422,7 @@ theorem extend_obj_mk : D.extend.obj (op ⟨⦋M + 1⦌, le_rfl⟩) = D.pt :=
 
 /-- The `M`-truncation of the extension is `Y`, on the nose. -/
 theorem trunc_extend : (SimplicialObject.Truncated.trunc A (M + 1) M).obj D.extend = Y := by
-  refine Functor.ext (fun x => D.obj_of_le (x := ⟨x.unop.obj, _⟩) x.unop.property)
+  refine CategoryTheory.Functor.ext (fun x => D.obj_of_le (x := ⟨x.unop.obj, _⟩) x.unop.property)
     (fun x y u => ?_)
   rw [show (((SimplicialObject.Truncated.trunc A (M + 1) M).obj D.extend).map u)
       = D.map ⟨y.unop.obj, y.unop.property.trans (Nat.le_succ M)⟩
@@ -453,3 +456,4 @@ theorem exists_extend {Y : SimplicialObject.Truncated A M} (D : ExtensionData Y)
   ⟨D.extend, D.trunc_extend, D.extend_obj_mk⟩
 
 end CategoryTheory.SimplicialObject.Truncated
+end Stacks

@@ -21,24 +21,27 @@ in the proof of [Stacks, Tag 0BQN].
 * [Stacks Project, Tag 0BQN](https://stacks.math.columbia.edu/tag/0BQN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finiteness of an étale morphism is detected on a universal homeomorphism.** Let
 `f : X ⟶ Y` be a universal homeomorphism and let `g : V ⟶ Y` be étale. Then `g` is finite if
 and only if its base change along `f` is finite. -/
-theorem isFinite_pullback_snd_iff_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] {V : Scheme.{u}} (g : V ⟶ Y) [Etale g] :
-    IsFinite (pullback.snd g f) ↔ IsFinite g :=
+theorem isFinite_pullback_snd_iff_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [UniversalHomeomorphism f] {V : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ Y) [AlgebraicGeometry.Etale g] :
+    AlgebraicGeometry.IsFinite (pullback.snd g f) ↔ AlgebraicGeometry.IsFinite g :=
   ⟨fun _ ↦ isFinite_of_isFinite_pullback_snd_of_universalHomeomorphism f g, fun hg ↦
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsFinite)
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsFinite)
       (IsPullback.of_hasPullback g f) hg⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

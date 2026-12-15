@@ -342,7 +342,7 @@ private lemma rTensor_injective_of_injective_of_flat_quotient {A M M' Q : Type*}
 
 /-- A homothety by an element regular on the closed fibre is injective with flat cokernel. -/
 private lemma injective_and_flat_quotient_lsmul
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (s : nonZeroSMulDivisors S
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))) :
     Function.Injective (LinearMap.lsmul S N s.val) ∧
@@ -361,7 +361,7 @@ private lemma injective_and_flat_quotient_lsmul
 `R`-linear homothety of `N`. -/
 @[stacks 05DF "the homotheties"]
 lemma universallyInjectivePoly_lsmul_of_nonZeroSMulDivisors
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (s : nonZeroSMulDivisors S
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))) :
     UniversallyInjectivePoly (((LinearMap.lsmul S N) s.val).restrictScalars R) := by
@@ -374,7 +374,7 @@ lemma universallyInjectivePoly_lsmul_of_nonZeroSMulDivisors
 closed fibre is universally injective over `R`. -/
 @[stacks 05DF "the localization map"]
 lemma universallyInjectivePoly_mkLinearMap_nonZeroSMulDivisors
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     UniversallyInjectivePoly
       ((LocalizedModule.mkLinearMap
         (nonZeroSMulDivisors S
@@ -404,7 +404,7 @@ section BaseChange
 
 /-- A ring map essentially of finite presentation is essentially of finite type. -/
 private lemma essFiniteType_of_essentiallyOfFinitePresentation {R S : Type*} [CommRing R]
-    [CommRing S] [Algebra R S] (h : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    [CommRing S] [Algebra R S] (h : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     (algebraMap R S).EssFiniteType := by
   obtain ⟨A, ringA, algRA, algAS, tower, fp, T, loc⟩ := h
   let := ringA
@@ -428,7 +428,7 @@ private lemma essFiniteType_of_essentiallyOfFinitePresentation {R S : Type*} [Co
 /-- The closed fibre of a ring map essentially of finite presentation over a local ring is
 Noetherian. -/
 private lemma closedFibre_isNoetherianRing {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R]
-    [Algebra R S] (h : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    [Algebra R S] (h : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R)) := by
   let : Algebra.EssFiniteType R S := by
     rw [← RingHom.essFiniteType_algebraMap]
@@ -495,7 +495,7 @@ theorem universallyInjectivePoly_tensorUnit_of_flat {R : Type u} {S : Type v} {S
     [Algebra R S] [IsLocalHom (algebraMap R S)] [Algebra S S']
     [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.FinitePresentation S N] [Module.Flat R N] [Module.Flat S S']
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hspec : ∀ q : Ideal S, Ideal.comap (algebraMap R S) q = maximalIdeal R →
       IsAssociatedPrimeStacks S
         (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N))) q →

@@ -46,17 +46,18 @@ In the Zariski case the ring `A` is computed in `Over S`.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology Stacks.CechSite Stacks.Descent
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology Stacks.CechSite Stacks.Descent
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The forgetful functor preserves the fibre products of a family -/
 
@@ -64,21 +65,21 @@ variable (S : Scheme.{u})
 arbitrary family. -/
 public theorem isIso_cechProductMapOfFunctor_etaleForget {T : S.Etale}
     (𝒱 : PreZeroHypercover.{u} T) (n : ℕ) (i : Fin (n + 1) → 𝒱.I₀) :
-    IsIso (cechProductMapOfFunctor (Scheme.Etale.forget S) 𝒱 n i) :=
+    IsIso (cechProductMapOfFunctor (AlgebraicGeometry.Scheme.Etale.forget S) 𝒱 n i) :=
   let : PreservesLimit (Discrete.functor (fun a ↦ Over.mk (𝒱.f (i a))))
-      (Over.post (X := T) (Scheme.Etale.forget S)) :=
-    Stacks.Sites.preservesLimit_fibreProducts_overPost (Scheme.Etale.forget S) 𝒱
+      (Over.post (X := T) (AlgebraicGeometry.Scheme.Etale.forget S)) :=
+    Stacks.Sites.preservesLimit_fibreProducts_overPost (AlgebraicGeometry.Scheme.Etale.forget S) 𝒱
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) n i
-  isIso_cechProductMapOfFunctor (Scheme.Etale.forget S) 𝒱 n i
+  isIso_cechProductMapOfFunctor (AlgebraicGeometry.Scheme.Etale.forget S) 𝒱 n i
 
 /-- The image in `Over S` of a small-étale-standard covering is a standard étale covering. -/
 public theorem IsSmallEtaleStandardCovering.isStandardCovering_map {T : S.Etale}
     (𝒱 : PreZeroHypercover.{u} T) (h : IsSmallEtaleStandardCovering S 𝒱) :
-    letI : IsAffine ((Scheme.Etale.forget S).obj T).left :=
+    letI : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left :=
       (IsSmallEtaleStandardCovering.isAffine S h).1
     IsStandardCovering .etale
-      (fun i ↦ ((𝒱.map (Scheme.Etale.forget S)).X i).left)
-      (fun i ↦ ((𝒱.map (Scheme.Etale.forget S)).f i).left) :=
+      (fun i ↦ ((𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)).X i).left)
+      (fun i ↦ ((𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)).f i).left) :=
   h.2
 
 /-! ### The Čech complex of the small étale site is the Čech complex of the image family -/
@@ -88,9 +89,9 @@ public theorem IsSmallEtaleStandardCovering.isStandardCovering_map {T : S.Etale}
 coefficients `Fᵃ`. -/
 public def cechComplexIsoImageSmallEtale (F : S.Modules) [F.IsQuasicoherent] {T : S.Etale}
     (𝒱 : PreZeroHypercover.{u} T) :
-    cechComplex 𝒱 ((Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) ≅
-      cechComplex (𝒱.map (Scheme.Etale.forget S)) (quasiCoherentPresheafFunctor S F) :=
-  (cechComplexIsoOfFunctor (Scheme.Etale.forget S) 𝒱 (quasiCoherentPresheafFunctor S F)
+    cechComplex 𝒱 ((AlgebraicGeometry.Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) ≅
+      cechComplex (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)) (quasiCoherentPresheafFunctor S F) :=
+  (cechComplexIsoOfFunctor (AlgebraicGeometry.Scheme.Etale.forget S) 𝒱 (quasiCoherentPresheafFunctor S F)
     (fun n i ↦ isIso_cechProductMapOfFunctor_etaleForget S 𝒱 n i)).symm
 
 /-! ### The Čech complex of `Fᵃ` on the small étale site -/
@@ -101,23 +102,23 @@ complex of the presheaf `Fᵃ` is the complex `s((A/R)_• ⊗_R M)`, where `R =
 @[stacks 03FJ "the isomorphism of complexes, case (b), the small étale site"]
 public def cechComplexIsoAmitsurSmallEtale (F : S.Modules) [F.IsQuasicoherent] {T : S.Etale}
     (𝒱 : PreZeroHypercover.{u} T) (h : IsSmallEtaleStandardCovering S 𝒱) :
-    letI : IsAffine ((Scheme.Etale.forget S).obj T).left :=
+    letI : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left :=
       (IsSmallEtaleStandardCovering.isAffine S h).1
-    letI : Finite (𝒱.map (Scheme.Etale.forget S)).I₀ :=
+    letI : Finite (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)).I₀ :=
       IsSmallEtaleStandardCovering.finite S h
-    letI := overAffineSliceAlgebra ((Scheme.Etale.forget S).obj T)
-      (Sigma.desc (𝒱.map (Scheme.Etale.forget S)).f)
-    cechComplex 𝒱 ((Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) ≅
-      ((forget₂ (ModuleCat.{u} (Γ(((Scheme.Etale.forget S).obj T).left, ⊤) : Type u))
+    letI := overAffineSliceAlgebra ((AlgebraicGeometry.Scheme.Etale.forget S).obj T)
+      (Limits.Sigma.desc (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)).f)
+    cechComplex 𝒱 ((AlgebraicGeometry.Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) ≅
+      ((forget₂ (ModuleCat.{u} (Γ(((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left, ⊤) : Type u))
             AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (amitsurCochainComplex (Γ(((Scheme.Etale.forget S).obj T).left, ⊤) : Type u)
-          (Γ((∐ (𝒱.map (Scheme.Etale.forget S)).X).left, ⊤) : Type u)
-          (Stacks.Sites.coeffModule S F (𝟭 (Over S)) ((Scheme.Etale.forget S).obj T))) :=
-  letI : IsAffine ((Scheme.Etale.forget S).obj T).left :=
+        (amitsurCochainComplex (Γ(((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left, ⊤) : Type u)
+          (Γ((∐ (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S)).X).left, ⊤) : Type u)
+          (Stacks.Sites.coeffModule S F (𝟭 (Over S)) ((AlgebraicGeometry.Scheme.Etale.forget S).obj T))) :=
+  letI : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left :=
     (IsSmallEtaleStandardCovering.isAffine S h).1
   cechComplexIsoImageSmallEtale S F 𝒱 ≪≫
-    cechComplexIsoAmitsurStandardCovering ((Scheme.Etale.forget S).obj T) .etale F
-      (𝒱.map (Scheme.Etale.forget S))
+    cechComplexIsoAmitsurStandardCovering ((AlgebraicGeometry.Scheme.Etale.forget S).obj T) .etale F
+      (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S))
       (IsSmallEtaleStandardCovering.isStandardCovering_map S 𝒱 h)
 
 /-- The Čech cohomology of `Fᵃ` on a small-étale-standard covering vanishes in every positive
@@ -127,13 +128,13 @@ public theorem isZero_cechCohomology_succ_quasiCoherentPresheaf_smallEtale (F : 
     [F.IsQuasicoherent] {T : S.Etale} (𝒱 : PreZeroHypercover.{u} T)
     (h : IsSmallEtaleStandardCovering S 𝒱) (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology 𝒱
-      ((Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) p) :=
-  let : IsAffine ((Scheme.Etale.forget S).obj T).left :=
+      ((AlgebraicGeometry.Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F) p) :=
+  let : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Etale.forget S).obj T).left :=
     (IsSmallEtaleStandardCovering.isAffine S h).1
-  cechCohomology_isZero_of_isZero_of_functor (Scheme.Etale.forget S) 𝒱
+  cechCohomology_isZero_of_isZero_of_functor (AlgebraicGeometry.Scheme.Etale.forget S) 𝒱
     (quasiCoherentPresheafFunctor S F) (isIso_cechProductMapOfFunctor_etaleForget S 𝒱 · ·) p
-    (isZero_cechCohomology_succ_quasiCoherentPresheaf ((Scheme.Etale.forget S).obj T) .etale F
-      (𝒱.map (Scheme.Etale.forget S))
+    (isZero_cechCohomology_succ_quasiCoherentPresheaf ((AlgebraicGeometry.Scheme.Etale.forget S).obj T) .etale F
+      (𝒱.map (AlgebraicGeometry.Scheme.Etale.forget S))
       (IsSmallEtaleStandardCovering.isStandardCovering_map S 𝒱 h) p hp)
 
 /-! ### The inclusion of the small Zariski site preserves the fibre products of a family
@@ -154,17 +155,17 @@ public instance subsingleton_hom_restrictFunctor (Z : Over S) (V : S.Opens) :
 morphism of `Z`. -/
 public theorem range_subset_of_hom_restrictFunctor {Z : Over S} {V : S.Opens}
     (g : Z ⟶ S.restrictFunctor.obj V) : Set.range Z.hom.base ⊆ (V : Set S) := by
-  rw [← Over.w g, ← Scheme.Opens.range_ι V]
+  rw [← Over.w g, ← AlgebraicGeometry.Scheme.Opens.range_ι V]
   rintro _ ⟨y, rfl⟩
-  exact ⟨g.left.base y, (Scheme.Hom.comp_apply g.left V.ι y).symm⟩
+  exact ⟨g.left.base y, (AlgebraicGeometry.Scheme.Hom.comp_apply g.left V.ι y).symm⟩
 
 /-- The morphism of `Over S` from `Z` to an open of `S` containing the image of the structure
 morphism of `Z`, obtained by lifting that structure morphism through the open immersion. -/
 public def homToRestrictFunctor (Z : Over S) (V : S.Opens)
     (hV : Set.range Z.hom.base ⊆ (V : Set S)) : Z ⟶ S.restrictFunctor.obj V :=
-  have hrange : Set.range Z.hom.base ⊆ Set.range V.ι.base := by rwa [Scheme.Opens.range_ι]
-  Over.homMk (show Z.left ⟶ V.toScheme from IsOpenImmersion.lift V.ι Z.hom hrange)
-    (IsOpenImmersion.lift_fac V.ι Z.hom hrange)
+  have hrange : Set.range Z.hom.base ⊆ Set.range V.ι.base := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+  Over.homMk (show Z.left ⟶ V.toScheme from AlgebraicGeometry.IsOpenImmersion.lift V.ι Z.hom hrange)
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι Z.hom hrange)
 
 /-- The intersection of two opens of `S` is their fibre product among the schemes over `S`. -/
 public def isLimitMapRestrictFunctorInfPullbackCone {U V W : S.Opens} (f : U ⟶ W) (g : V ⟶ W) :
@@ -223,7 +224,7 @@ is the complex `s((A/R)_• ⊗_R M)`, where `R = Γ(U, 𝒪)`, `A = Γ(∐ U_i,
 taken in `Over S`, and `M = Fᵃ(U)`. -/
 @[stacks 03FJ "the isomorphism of complexes, case (c), the small Zariski site"]
 public def cechComplexIsoAmitsurSmallZariski (F : S.Modules) [F.IsQuasicoherent]
-    {T : S.Opens} [IsAffine (S.restrictFunctor.obj T).left]
+    {T : S.Opens} [AlgebraicGeometry.IsAffine (S.restrictFunctor.obj T).left]
     (𝒱 : PreZeroHypercover.{u} T)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒱.I₀), HasProduct (fun a ↦ Over.mk (𝒱.f (i a)))]
     (h : IsStandardCovering .zariski
@@ -231,7 +232,7 @@ public def cechComplexIsoAmitsurSmallZariski (F : S.Modules) [F.IsQuasicoherent]
       (fun i ↦ ((𝒱.map S.restrictFunctor).f i).left)) :
     letI : Finite (𝒱.map S.restrictFunctor).I₀ := h.finite_index
     letI := overAffineSliceAlgebra (S.restrictFunctor.obj T)
-      (Sigma.desc (𝒱.map S.restrictFunctor).f)
+      (Limits.Sigma.desc (𝒱.map S.restrictFunctor).f)
     cechComplex 𝒱 (S.restrictFunctor.op ⋙ quasiCoherentPresheafFunctor S F) ≅
       ((forget₂ (ModuleCat.{u} (Γ((S.restrictFunctor.obj T).left, ⊤) : Type u))
             AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℕ)).obj
@@ -246,7 +247,7 @@ public def cechComplexIsoAmitsurSmallZariski (F : S.Modules) [F.IsQuasicoherent]
 in every positive degree. -/
 @[stacks 03FJ "the `Cech^p = 0 for p >= 1` clause, case (c), the small Zariski site"]
 public theorem isZero_cechCohomology_succ_quasiCoherentPresheaf_smallZariski (F : S.Modules)
-    [F.IsQuasicoherent] {T : S.Opens} [IsAffine (S.restrictFunctor.obj T).left]
+    [F.IsQuasicoherent] {T : S.Opens} [AlgebraicGeometry.IsAffine (S.restrictFunctor.obj T).left]
     (𝒱 : PreZeroHypercover.{u} T)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒱.I₀), HasProduct (fun a ↦ Over.mk (𝒱.f (i a)))]
     (h : IsStandardCovering .zariski
@@ -262,3 +263,4 @@ public theorem isZero_cechCohomology_succ_quasiCoherentPresheaf_smallZariski (F 
 end AlgebraicGeometry
 
 end
+end Stacks

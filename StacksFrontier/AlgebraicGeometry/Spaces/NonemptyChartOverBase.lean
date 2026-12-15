@@ -66,15 +66,17 @@ structure morphism.
 * [Stacks Project, Tag 06DA](https://stacks.math.columbia.edu/tag/06DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V : Scheme.{u}) (hV : B.Contains V)
+variable (B : BigFppfSite.{u}) (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V)
 
 /-! ### The structure morphism of an object of the site, read into the site -/
 
@@ -104,12 +106,12 @@ theorem yoneda_map_toTerminalHom_eq {X : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u}
 
 /-- **A property of scheme morphisms tested on every étale chart of the structural morphism of an
 algebraic space over `V` holds for the structure morphism of each of its étale charts.** -/
-theorem prop_inclusion_map_hom_of_holdsOnEveryEtaleChart (P : MorphismProperty Scheme.{u})
+theorem prop_inclusion_map_hom_of_holdsOnEveryEtaleChart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u}
     (hX : HoldsOnEveryEtaleChart B V hV P (toYonedaId B V hV X))
     (T : BigFppfOver B V hV) (φ : yoneda.obj T ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B V hV)).presheaf φ) :
     P (B.inclusion.map T.hom) :=
   prop_toScheme_map_of_holdsOnEveryEtaleChart B V hV hX φ hφ
@@ -124,7 +126,7 @@ theorem exists_nonempty_etaleChart {X : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B V hV X) (x : points B V hV X) :
     ∃ (T : BigFppfOver B V hV) (φ : yoneda.obj T ⟶ X),
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B V hV)).presheaf φ ∧
       Nonempty ((BigFppfOver.toScheme B V hV).obj T) := by
   obtain ⟨T, φ, hφ, p, -⟩ := exists_etale_chart_at_point B V hV X hX x
@@ -132,12 +134,12 @@ theorem exists_nonempty_etaleChart {X : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u}
 
 /-! ### The two bases -/
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An every-étale-chart condition on the structural morphism of Stacks 04SG is the same
 condition over the smaller base.** Both sides are the condition on the structural morphism of the
 lower-shriek extension, which does not depend on the base. -/
-theorem holdsOnEveryEtaleChart_algebraicSpaceMap_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_algebraicSpaceMap_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (U : BigFppfOver B S hS) (X : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B U.left.obj U.left.property X) :
     HoldsOnEveryEtaleChart B S hS P
@@ -199,7 +201,7 @@ theorem exists_nonempty_etaleChart_locallyOfFinitePresentation
     ∃ (T : BigFppfOver B U.left.obj U.left.property) (φ : yoneda.obj T ⟶ X),
       IsEtale B U.left.obj U.left.property φ ∧
       Nonempty ((BigFppfOver.toScheme B U.left.obj U.left.property).obj T) ∧
-      LocallyOfFinitePresentation (B.inclusion.map T.hom) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map T.hom) := by
   obtain ⟨x⟩ := nonempty_points_of_isSurjective_algebraicSpaceMap B S hS U X hX hsurj hne
   obtain ⟨T, φ, hφ, hTne⟩ := exists_nonempty_etaleChart B U.left.obj U.left.property hX x
   refine ⟨T, φ, isEtale_of_presheaf_etale B U.left.obj U.left.property hφ, hTne, ?_⟩
@@ -209,3 +211,4 @@ theorem exists_nonempty_etaleChart_locallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

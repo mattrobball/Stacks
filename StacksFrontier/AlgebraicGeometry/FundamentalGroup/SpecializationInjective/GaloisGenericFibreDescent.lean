@@ -76,27 +76,29 @@ The route, with `K = Frac R` and `k̄` the algebraic closure of `K` inside the r
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.PreGaloisCategory _root_.IsLocalRing
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Connectedness along an isomorphism -/
 
 /-- **An isomorphic scheme is connected.** The underlying map of an isomorphism is surjective,
 and a continuous surjective image of a connected space is connected. -/
-theorem connectedSpace_of_iso {A B : Scheme.{u}} (θ : A ≅ B) [ConnectedSpace ↥A] :
+theorem connectedSpace_of_iso {A B : AlgebraicGeometry.Scheme.{u}} (θ : A ≅ B) [ConnectedSpace ↥A] :
     ConnectedSpace ↥B := by
   have hsurj : Function.Surjective θ.hom.base := fun y ↦
-    ⟨θ.inv.base y, by rw [← Scheme.Hom.comp_apply, θ.inv_hom_id]; rfl⟩
+    ⟨θ.inv.base y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, θ.inv_hom_id]; rfl⟩
   rw [connectedSpace_iff_univ, ← Set.range_eq_univ.mpr hsurj]
   exact isConnected_range θ.hom.continuous
 
 /-- **Isomorphic finite étale covers have isomorphic, hence equally connected, total spaces.** -/
-theorem connectedSpace_left_of_iso {X : Scheme.{u}} {A B : FiniteEtaleOver X} (φ : A ≅ B)
+theorem connectedSpace_left_of_iso {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X} (φ : A ≅ B)
     [ConnectedSpace ↥A.left] : ConnectedSpace ↥B.left :=
   connectedSpace_of_iso
     { hom := φ.hom.left
@@ -106,7 +108,7 @@ theorem connectedSpace_left_of_iso {X : Scheme.{u}} {A B : FiniteEtaleOver X} (�
 
 /-- **The base change of a finite étale cover along an isomorphism of the base has connected
 total space** as soon as the cover does: the projection to the cover is an isomorphism. -/
-theorem connectedSpace_left_finiteEtaleBaseChange_of_isIso {S T : Scheme.{u}} (θ : T ⟶ S)
+theorem connectedSpace_left_finiteEtaleBaseChange_of_isIso {S T : AlgebraicGeometry.Scheme.{u}} (θ : T ⟶ S)
     [IsIso θ] (A : FiniteEtaleOver S) [ConnectedSpace ↥A.left] :
     ConnectedSpace ↥((finiteEtaleBaseChange θ).obj A).left := by
   have h1 : IsPullback (𝟙 A.left) (A.hom ≫ inv θ) A.hom θ :=
@@ -125,11 +127,11 @@ which receives `R ⧸ m` (`Ideal.ResidueField`), so characteristic zero passes d
 This is the bridge needed to feed `Stacks.KummerExtension.isUnit_natCast_of_coprime_ringChar`,
 which is stated for `R ⧸ m`, from a hypothesis stated on `(Spec R).residueField`. -/
 theorem ringChar_quotient_maximalIdeal_eq_zero {R : Type u} [CommRing R] [IsLocalRing R]
-    (h : ringChar ((Spec (.of R)).residueField (closedPoint R)) = 0) :
+    (h : ringChar ((AlgebraicGeometry.Spec (.of R)).residueField (closedPoint R)) = 0) :
     ringChar (R ⧸ IsLocalRing.maximalIdeal R) = 0 := by
   rw [CharP.ringChar_zero_iff_CharZero] at h ⊢
   have h2 : CharZero ((IsLocalRing.maximalIdeal R).ResidueField) :=
-    RingHom.charZero (Scheme.Spec.residueFieldIso (.of R) (closedPoint R)).inv.hom
+    RingHom.charZero (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (closedPoint R)).inv.hom
   exact RingHom.charZero
     (algebraMap (R ⧸ IsLocalRing.maximalIdeal R) ((IsLocalRing.maximalIdeal R).ResidueField))
 
@@ -149,23 +151,23 @@ rational point of a base change to the fraction field. -/
 @[ega "II 7.3.2" "partial"]
 theorem exists_isIso_comp_specMap_eq_fromSpecResidueField {A : Type u} [CommRing A] [IsDomain A]
     (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] :
-    ∃ i : Spec ((Spec (.of A)).residueField (genericPoint (Spec (.of A)))) ⟶ Spec (.of K),
-      IsIso i ∧ i ≫ Spec.map (CommRingCat.ofHom (algebraMap A K))
-        = (Spec (.of A)).fromSpecResidueField (genericPoint (Spec (.of A))) := by
+    ∃ i : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A)))) ⟶ AlgebraicGeometry.Spec (.of K),
+      IsIso i ∧ i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+        = (AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))) := by
   have _ : IsDomain (CommRingCat.of A) := inferInstanceAs (IsDomain A)
-  let κ := (Spec (.of A)).residueField (genericPoint (Spec (.of A)))
+  let κ := (AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A)))
   let _ : Algebra (CommRingCat.of A) κ :=
-    specResidueFieldAlgebra (CommRingCat.of A) (genericPoint (Spec (.of A)))
+    specResidueFieldAlgebra (CommRingCat.of A) (genericPoint (AlgebraicGeometry.Spec (.of A)))
   have _ : IsFractionRing (CommRingCat.of A) κ :=
     isFractionRing_specResidueField_genericPoint (CommRingCat.of A)
   let ψ : K ≃ₐ[A] κ := IsLocalization.algEquiv (nonZeroDivisors A) K κ
   let ι : CommRingCat.of K ≅ CommRingCat.of κ := ψ.toRingEquiv.toCommRingCatIso
-  refine ⟨Spec.map ι.hom, inferInstance, ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map ι.hom, inferInstance, ?_⟩
   have hcomp : CommRingCat.ofHom (algebraMap A K) ≫ ι.hom =
       CommRingCat.ofHom (algebraMap (CommRingCat.of A) κ) := by
     ext a
     exact ψ.commutes a
-  rw [← Spec.map_comp, hcomp, ← fromSpecResidueField_eq_specMap]
+  rw [← AlgebraicGeometry.Spec.map_comp, hcomp, ← fromSpecResidueField_eq_specMap]
 
 /-! ### The stages of a base change along an algebraic extension, as base changes of the family -/
 
@@ -176,13 +178,13 @@ variable (K Kbar : Type u) [Field K] [Field Kbar] [Algebra K Kbar]
 /-- **A base change of a base change is a base change.** For `h : Y ⟶ S`, a morphism
 `a : Z ⟶ S` and `c : W ⟶ Z`, the scheme `W ×_Z (Y ×_S Z)` is a base change of `h` along
 `c ≫ a`. -/
-theorem isPullback_pullback_comp {Y S Z W : Scheme.{u}} (h : Y ⟶ S) (a : Z ⟶ S) (c : W ⟶ Z) :
+theorem isPullback_pullback_comp {Y S Z W : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) (a : Z ⟶ S) (c : W ⟶ Z) :
     IsPullback (pullback.snd c (pullback.snd h a) ≫ pullback.fst h a)
       (pullback.fst c (pullback.snd h a)) h (c ≫ a) :=
   (IsPullback.of_hasPullback c (pullback.snd h a)).flip.paste_horiz
     (IsPullback.of_hasPullback h a)
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
 
 /-- **A cover of a stage stays connected after transport to a later stage** as soon as its
 transport to `X_{Kbar}` is connected: the projection `X_{Kbar} ⟶ X_{K(t)}` is surjective
@@ -197,14 +199,14 @@ transported cover, not of its base. -/
 @[ega "III 4.3.4" "special case", ega "IV 4.4.1" "special case"]
 theorem connectedSpace_pullback_stageTransition [Algebra.IsAlgebraic K Kbar]
     {s t : Finset Kbar} (e : Opposite.op t ⟶ Opposite.op s)
-    {W : Scheme.{u}} (p : W ⟶ pullback (stageHom K Kbar s) f)
-    [ConnectedSpace ↥(pullback p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)))] :
-    ConnectedSpace ↥(pullback p (stageTransition K Kbar f e)) := by
+    {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Limits.pullback (stageHom K Kbar s) f)
+    [ConnectedSpace ↥(Limits.pullback p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)))] :
+    ConnectedSpace ↥(Limits.pullback p (stageTransition K Kbar f e)) := by
   have hbc : AdjoinFinset.bcProj K Kbar f (Opposite.op t) ≫ stageTransition K Kbar f e
       = AdjoinFinset.bcProj K Kbar f (Opposite.op s) :=
     bcProj_comp_stageTransition K Kbar f e
-  let φ : pullback p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)) ⟶
-      pullback p (stageTransition K Kbar f e) :=
+  let φ : Limits.pullback p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)) ⟶
+      Limits.pullback p (stageTransition K Kbar f e) :=
     pullback.lift (pullback.fst p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)))
       (pullback.snd p (AdjoinFinset.bcProj K Kbar f (Opposite.op s)) ≫
         AdjoinFinset.bcProj K Kbar f (Opposite.op t)) (by
@@ -221,7 +223,7 @@ theorem connectedSpace_pullback_stageTransition [Algebra.IsAlgebraic K Kbar]
       (pullback.snd p (stageTransition K Kbar f e))
       (AdjoinFinset.bcProj K Kbar f (Opposite.op t)) :=
     IsPullback.of_right hout (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
-  have hsurj : Surjective φ := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip
+  have hsurj : AlgebraicGeometry.Surjective φ := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip
     (flat_and_surjective_and_quasiCompact_bcProj K Kbar f (Opposite.op t)).2.1
   rw [connectedSpace_iff_univ, ← Set.range_eq_univ.mpr hsurj.surj]
   exact isConnected_range φ.continuous
@@ -229,12 +231,12 @@ theorem connectedSpace_pullback_stageTransition [Algebra.IsAlgebraic K Kbar]
 /-- **A Galois cover of a stage, transported to a later stage, acquires a rational point over the
 section there**, and its transport to `X_{Kbar}` is unchanged. -/
 theorem exists_stage_point_baseChange_stageTransition [Algebra.IsAlgebraic K Kbar]
-    [IsAlgClosed Kbar] (σ : Spec (.of K) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (s : Finset Kbar)
-    [ConnectedSpace ↥(pullback (stageHom K Kbar s) f)] {G : Type u} [Group G] [Finite G]
-    (V : FiniteEtaleGaloisCover (pullback (stageHom K Kbar s) f) G)
-    [ConnectedSpace ↥(pullback V.obj.hom (AdjoinFinset.bcProj K Kbar f (Opposite.op s)))] :
-    ∃ (t : Finset Kbar) (V' : FiniteEtaleGaloisCover (pullback (stageHom K Kbar t) f) G)
-      (z : Spec (.of ↥(Algebra.adjoin K (t : Set Kbar))) ⟶ V'.obj.left),
+    [IsAlgClosed Kbar] (σ : AlgebraicGeometry.Spec (.of K) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (s : Finset Kbar)
+    [ConnectedSpace ↥(Limits.pullback (stageHom K Kbar s) f)] {G : Type u} [Group G] [Finite G]
+    (V : FiniteEtaleGaloisCover (Limits.pullback (stageHom K Kbar s) f) G)
+    [ConnectedSpace ↥(Limits.pullback V.obj.hom (AdjoinFinset.bcProj K Kbar f (Opposite.op s)))] :
+    ∃ (t : Finset Kbar) (V' : FiniteEtaleGaloisCover (Limits.pullback (stageHom K Kbar t) f) G)
+      (z : AlgebraicGeometry.Spec (.of ↥(Algebra.adjoin K (t : Set Kbar))) ⟶ V'.obj.left),
       z ≫ V'.obj.hom = stageSection K Kbar f σ hσ t ∧
       Nonempty ((finiteEtaleBaseChange (AdjoinFinset.bcProj K Kbar f (Opposite.op t))).obj V'.obj ≅
         (finiteEtaleBaseChange (AdjoinFinset.bcProj K Kbar f (Opposite.op s))).obj V.obj) := by
@@ -243,7 +245,7 @@ theorem exists_stage_point_baseChange_stageTransition [Algebra.IsAlgebraic K Kba
       V.obj).left :=
     connectedSpace_pullback_stageTransition K Kbar f e V.obj.hom
   let V' := V.baseChange (stageTransition K Kbar f e) hc
-  let z : Spec (.of ↥(Algebra.adjoin K (t : Set Kbar))) ⟶ V'.obj.left :=
+  let z : AlgebraicGeometry.Spec (.of ↥(Algebra.adjoin K (t : Set Kbar))) ⟶ V'.obj.left :=
     pullback.lift w (stageSection K Kbar f σ hσ t) (by rw [stageSection_naturality]; exact hw)
   exact ⟨t, V', z, pullback.lift_snd _ _ _,
     ⟨((finiteEtaleBaseChangeComp (AdjoinFinset.bcProj K Kbar f (Opposite.op t))
@@ -260,17 +262,17 @@ commutative rings, which is what a tower `R → Frac R → L` of a domain inside
 inside a finite extension needs. -/
 theorem specMap_algebraMap_comp_of_isScalarTower (R B L : Type u) [CommRing R] [CommRing B]
     [CommRing L] [Algebra R B] [Algebra B L] [Algebra R L] [IsScalarTower R B L] :
-    Spec.map (CommRingCat.ofHom (algebraMap B L)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R B)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R L)) := by
-  rw [← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext
     (by ext x; exact (IsScalarTower.algebraMap_apply R B L x).symm))
 
 /-- The rational point of a generic fibre given by a section is a section of the structure
 morphism of the generic fibre. -/
-theorem genericFiberSection_fiberToSpecResidueField {S X : Scheme.{u}} (f : X ⟶ S) (σ : S ⟶ X)
-    (hσ : σ ≫ f = 𝟙 S) [IsIntegral S] :
+theorem genericFiberSection_fiberToSpecResidueField {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (σ : S ⟶ X)
+    (hσ : σ ≫ f = 𝟙 S) [AlgebraicGeometry.IsIntegral S] :
     genericFiberSection f σ hσ ≫ f.fiberToSpecResidueField (genericPoint S) = 𝟙 _ :=
   pullback.lift_snd _ _ _
 
@@ -286,40 +288,40 @@ on the right with the isomorphism (`CategoryTheory.IsPullback.comp_isIso_right`)
 the square of the base change `Y_B`. -/
 theorem isPullback_fiberι_genericPoint_comp {R B L : Type u} [CommRing R] [CommRing B]
     [IsDomain B] [Field L] [Algebra R B] [Algebra B L] [Algebra R L] [IsScalarTower R B L]
-    {Y : Scheme.{u}} (h : Y ⟶ Spec (.of R))
-    (i : Spec ((Spec (.of B)).residueField (genericPoint (Spec (.of B)))) ⟶ Spec (.of L))
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ AlgebraicGeometry.Spec (.of R))
+    (i : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of B)).residueField (genericPoint (AlgebraicGeometry.Spec (.of B)))) ⟶ AlgebraicGeometry.Spec (.of L))
     [IsIso i]
-    (hi : i ≫ Spec.map (CommRingCat.ofHom (algebraMap B L))
-      = (Spec (.of B)).fromSpecResidueField (genericPoint (Spec (.of B)))) :
+    (hi : i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))
+      = (AlgebraicGeometry.Spec (.of B)).fromSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of B)))) :
     IsPullback
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberι
-          (genericPoint (Spec (.of B))) ≫
-        pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R B))))
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberToSpecResidueField
-          (genericPoint (Spec (.of B))) ≫ i)
-      h (Spec.map (CommRingCat.ofHom (algebraMap R L))) := by
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberι
+          (genericPoint (AlgebraicGeometry.Spec (.of B))) ≫
+        pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))))
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberToSpecResidueField
+          (genericPoint (AlgebraicGeometry.Spec (.of B))) ≫ i)
+      h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))) := by
   have hfib : IsPullback
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberι
-        (genericPoint (Spec (.of B))))
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberToSpecResidueField
-        (genericPoint (Spec (.of B))) ≫ i)
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B))))
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
-    refine IsPullback.comp_isIso_right ?_
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberι
+        (genericPoint (AlgebraicGeometry.Spec (.of B))))
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))).fiberToSpecResidueField
+        (genericPoint (AlgebraicGeometry.Spec (.of B))) ≫ i)
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
+    refine CategoryTheory.IsPullback.comp_isIso_right ?_
     rw [hi]
     exact isPullback_fiberι_fiberToSpecResidueField
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R B))))
-      (genericPoint (Spec (.of B)))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))))
+      (genericPoint (AlgebraicGeometry.Spec (.of B)))
   have hpaste := hfib.paste_horiz
-    (IsPullback.of_hasPullback h (Spec.map (CommRingCat.ofHom (algebraMap R B))))
+    (IsPullback.of_hasPullback h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))))
   rwa [specMap_algebraMap_comp_of_isScalarTower R B L] at hpaste
 
 /-! ### From a Galois cover of a finite stage to a cover of the family -/
 
 /-- A section of `h` induces a section of any base change of `h`, over the given base morphism. -/
-private theorem exists_lift_section_pullback {Y S T : Scheme.{u}} (h : Y ⟶ S) (g : T ⟶ S)
+private theorem exists_lift_section_pullback {Y S T : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) (g : T ⟶ S)
     (σ : S ⟶ Y) (hσ : σ ≫ h = 𝟙 S) :
-    ∃ τ : T ⟶ pullback h g, τ ≫ pullback.snd h g = 𝟙 T ∧ τ ≫ pullback.fst h g = g ≫ σ :=
+    ∃ τ : T ⟶ Limits.pullback h g, τ ≫ pullback.snd h g = 𝟙 T ∧ τ ≫ pullback.fst h g = g ≫ σ :=
   ⟨pullback.lift (g ≫ σ) (𝟙 T) (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp]),
     pullback.lift_snd _ _ _, pullback.lift_fst _ _ _⟩
 
@@ -353,22 +355,22 @@ theorem exists_finiteEtale_model_of_galoisCover_stage (R K L : Type u) [CommRing
     [Field K] [Field L] [Algebra R K] [IsFractionRing R K] [Algebra K L]
     [FiniteDimensional K L] [Algebra R L] [IsScalarTower R K L]
     (hchar : ringChar (R ⧸ IsLocalRing.maximalIdeal R) = 0)
-    {Y : Scheme.{u}} (h : Y ⟶ Spec (.of R)) [IsProper h] [Smooth h] [GeometricallyConnected h]
-    (σ : Spec (.of R) ⟶ Y) (hσ : σ ≫ h = 𝟙 _) (G : Type v) [Group G] [Finite G]
-    (V : FiniteEtaleGaloisCover (pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))) G)
-    (z : Spec (.of L) ⟶ V.obj.left)
-    (hz₁ : z ≫ V.obj.hom ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) = 𝟙 _)
-    (hz₂ : z ≫ V.obj.hom ≫ pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-        (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-        pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      = Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h] [AlgebraicGeometry.GeometricallyConnected h]
+    (σ : AlgebraicGeometry.Spec (.of R) ⟶ Y) (hσ : σ ≫ h = 𝟙 _) (G : Type v) [Group G] [Finite G]
+    (V : FiniteEtaleGaloisCover (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))) G)
+    (z : AlgebraicGeometry.Spec (.of L) ⟶ V.obj.left)
+    (hz₁ : z ≫ V.obj.hom ≫ pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) = 𝟙 _)
+    (hz₂ : z ≫ V.obj.hom ≫ pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+        pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ) :
     ∃ C : FiniteEtaleOver Y, Nonempty ((finiteEtaleBaseChange
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-        (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-        pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))))).obj C ≅ V.obj) := by
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+        pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))).obj C ≅ V.obj) := by
   -- characteristic zero, hence separability of `L/K`
   have hres0 : CharZero (ResidueField R) := by
     rw [CharP.ringChar_zero_iff_CharZero] at hchar
@@ -384,104 +386,104 @@ theorem exists_finiteEtale_model_of_galoisCover_stage (R K L : Type u) [CommRing
   have := hloc
   have := hfrac
   have := hfin
-  have : IsNormal (Spec (.of ↥(integralClosure R L))) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))) :=
     isNormal_spec_of_isDiscreteValuationRing ↥(integralClosure R L)
   -- the section of the base change to `Spec B'`
   obtain ⟨σ', hσ'snd, hσ'fst⟩ := exists_lift_section_pullback h
-    (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))) σ hσ
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))) σ hσ
   -- the stage `Y_L` is the generic fibre of `Y_{B'} ⟶ Spec B'`
   obtain ⟨i, hiiso, hi⟩ :=
     exists_isIso_comp_specMap_eq_fromSpecResidueField (A := ↥(integralClosure R L)) L
   have := hiiso
   have Hstage : IsPullback
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-          (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-        pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-        (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))) h
-      (Spec.map (CommRingCat.ofHom (algebraMap R L))) := by
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+          (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+        pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))) h
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))) := by
     have hp := AlgebraicExtensionLimit.isPullback_pullback_comp h
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap K L)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
     rwa [specMap_algebraMap_comp_of_isScalarTower R K L] at hp
   have Hfib : IsPullback
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R L))))).fiberι
-          (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-        pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
-      ((pullback.snd h (Spec.map (CommRingCat.ofHom
+          (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+        pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
+      ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R L))))).fiberToSpecResidueField
-          (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫ i)
-      h (Spec.map (CommRingCat.ofHom (algebraMap R L))) :=
+          (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫ i)
+      h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))) :=
     isPullback_fiberι_genericPoint_comp h i hi
   let m := Hstage.isoIsPullback _ _ Hfib
   have hmfst : m.hom ≫
-        ((pullback.snd h (Spec.map (CommRingCat.ofHom
+        ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R L))))).fiberι
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-          pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
-      = pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-            (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-          pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+          pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
+      = pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+            (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+          pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
     Hstage.isoIsPullback_hom_fst _ _ Hfib
   have hmsnd : m.hom ≫
-        ((pullback.snd h (Spec.map (CommRingCat.ofHom
+        ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R L))))).fiberToSpecResidueField
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫ i)
-      = pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K L)))
-          (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫ i)
+      = pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+          (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
     Hstage.isoIsPullback_hom_snd _ _ Hfib
   -- the two section-induced rational points agree across the comparison isomorphism
-  have hiRL : i ≫ Spec.map (CommRingCat.ofHom (algebraMap R L))
-      = (Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-          (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) := by
+  have hiRL : i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))
+      = (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+          (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) := by
     rw [← specMap_algebraMap_comp_of_isScalarTower R ↥(integralClosure R L) L, ← Category.assoc,
       hi]
   have hgfs₁ : genericFiberSection
-        (pullback.snd h (Spec.map (CommRingCat.ofHom
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R L))))) σ' hσ'snd ≫
-        ((pullback.snd h (Spec.map (CommRingCat.ofHom
+        ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R L))))).fiberι
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-          pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
-      = (Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-          (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ := by
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+          pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
+      = (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+          (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ := by
     rw [← Category.assoc, genericFiberSection_fiberι, Category.assoc, hσ'fst]
   have hgfs₂ : genericFiberSection
-        (pullback.snd h (Spec.map (CommRingCat.ofHom
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R L))))) σ' hσ'snd ≫
-        ((pullback.snd h (Spec.map (CommRingCat.ofHom
+        ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R L))))).fiberToSpecResidueField
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫ i) = i := by
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫ i) = i := by
     rw [← Category.assoc, genericFiberSection_fiberToSpecResidueField, Category.id_comp]
-  have hia : i ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ
-      = (Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-          (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ := by
-    have h₁ : i ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R K))
-        = (Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) := by
+  have hia : i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ
+      = (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+          (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ := by
+    have h₁ : i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
+        = (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) := by
       rw [specMap_algebraMap_comp_of_isScalarTower R K L, hiRL]
-    calc i ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ
-        = (i ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ σ := by
+    calc i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ
+        = (i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ σ := by
               simp only [Category.assoc]
-      _ = ((Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))) ≫ σ := by
+      _ = ((AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))) ≫ σ := by
               rw [h₁]
-      _ = (Spec (.of ↥(integralClosure R L))).fromSpecResidueField
-            (genericPoint (Spec (.of ↥(integralClosure R L)))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ :=
+      _ = (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).fromSpecResidueField
+            (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L)))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L))) ≫ σ :=
               Category.assoc _ _ _
   have hsec : genericFiberSection
-        (pullback.snd h (Spec.map (CommRingCat.ofHom
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R ↥(integralClosure R L))))) σ' hσ'snd
       = i ≫ (z ≫ V.obj.hom) ≫ m.hom := by
     refine Hfib.hom_ext ?_ ?_
@@ -494,15 +496,15 @@ theorem exists_finiteEtale_model_of_galoisCover_stage (R K L : Type u) [CommRing
     connectedSpace_left_finiteEtaleBaseChange_of_isIso m.inv V.obj
   let Z := V.baseChange m.inv hc
   have hZhom : Z.obj.hom = pullback.snd V.obj.hom m.inv := rfl
-  let zZ : Spec ((Spec (.of ↥(integralClosure R L))).residueField
-        (genericPoint (Spec (.of ↥(integralClosure R L))))) ⟶ Z.obj.left :=
+  let zZ : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).residueField
+        (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))))) ⟶ Z.obj.left :=
     pullback.lift (i ≫ z)
-      (genericFiberSection (pullback.snd h (Spec.map (CommRingCat.ofHom
+      (genericFiberSection (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R L))))) σ' hσ'snd) (by
       rw [Iso.eq_comp_inv, hsec]
       simp only [Category.assoc])
   have hzZ : zZ ≫ Z.obj.hom = genericFiberSection
-      (pullback.snd h (Spec.map (CommRingCat.ofHom
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R L))))) σ' hσ'snd := by
     rw [hZhom]
     exact pullback.lift_snd _ _ _
@@ -517,33 +519,33 @@ theorem exists_finiteEtale_model_of_galoisCover_stage (R K L : Type u) [CommRing
     exact this
   have hunit : IsUnit (Nat.card G : ↥(integralClosure R L)) :=
     Stacks.KummerExtension.isUnit_natCast_of_coprime_ringChar _ hcard (Or.inl hcharB)
-  have hG : ∀ x : Spec (.of ↥(integralClosure R L)),
-      IsUnit (Nat.card G : (Spec (.of ↥(integralClosure R L))).residueField x) :=
+  have hG : ∀ x : AlgebraicGeometry.Spec (.of ↥(integralClosure R L)),
+      IsUnit (Nat.card G : (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))).residueField x) :=
     fun x ↦ isUnit_natCast_specResidueField_of_isUnit hunit x
   -- Tag 0EYJ: the cover of the generic fibre extends over `Spec B'`
   obtain ⟨Y₀, ε, -⟩ :=
     FiniteEtaleGaloisCover.exists_extension_of_genericFiber_of_isNoetherian
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
       σ' hσ'snd G hG Z zZ hzZ
   -- the extension descends from `Y_{B'}` to `Y`
-  have : (finiteEtaleBaseChange (pullback.fst h (Spec.map (CommRingCat.ofHom
+  have : (finiteEtaleBaseChange (pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R L)))))).IsEquivalence :=
     isEquivalence_finiteEtaleBaseChange_pullback_fst_of_bijective_residueField R
       ↥(integralClosure R L)
       (Stacks.Henselian.bijective_residueField_map_integralClosure R L) h
-  refine ⟨(finiteEtaleBaseChange (pullback.fst h (Spec.map (CommRingCat.ofHom
+  refine ⟨(finiteEtaleBaseChange (pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap R ↥(integralClosure R L)))))).objPreimage Y₀.obj, ?_⟩
   -- the three base changes compose
   let ζ : (finiteEtaleBaseChange m.hom).obj Z.obj ≅ V.obj :=
     ((finiteEtaleBaseChangeComp m.hom m.inv (𝟙 _) m.hom_inv_id.symm).app V.obj).symm ≪≫
       finiteEtaleBaseChangeId.app V.obj
   obtain ⟨ε₂⟩ := nonempty_iso_finiteEtaleBaseChange_comp m.hom
-    ((pullback.snd h (Spec.map (CommRingCat.ofHom
+    ((pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R L))))).fiberι
-      (genericPoint (Spec (.of ↥(integralClosure R L))))) _ rfl ζ ε
+      (genericPoint (AlgebraicGeometry.Spec (.of ↥(integralClosure R L))))) _ rfl ζ ε
   refine nonempty_iso_finiteEtaleBaseChange_comp _
-    (pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
-    _ ?_ ε₂ ((finiteEtaleBaseChange (pullback.fst h (Spec.map (CommRingCat.ofHom
+    (pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R L)))))
+    _ ?_ ε₂ ((finiteEtaleBaseChange (pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R L)))))).objObjPreimageIso Y₀.obj)
   rw [Category.assoc, hmfst]
 
@@ -573,71 +575,71 @@ point of the base `Spec K(t)` and its image in `Y` is the section. -/
 theorem exists_galoisCover_stage_model_of_isGalois {R : Type u} [CommRing R] [IsDomain R]
     (K kbar : Type u) [Field K] [Field kbar] [Algebra R K] [IsFractionRing R K]
     [Algebra K kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic K kbar]
-    {Y : Scheme.{u}} (h : Y ⟶ Spec (.of R)) [IsProper h] [GeometricallyConnected h]
-    (σ : Spec (.of R) ⟶ Y) (hσ : σ ≫ h = 𝟙 _)
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.GeometricallyConnected h]
+    (σ : AlgebraicGeometry.Spec (.of R) ⟶ Y) (hσ : σ ≫ h = 𝟙 _)
     {Omega : Type u} [Field Omega] [IsAlgClosed Omega] (χ : kbar →+* Omega)
-    (w : Spec (.of Omega) ⟶ Spec (.of R))
-    (hw : Spec.map (CommRingCat.ofHom χ) ≫ Spec.map (CommRingCat.ofHom (algebraMap K kbar)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R K)) = w)
-    (A : FiniteEtaleOver (pullback h w)) [ConnectedSpace ↥(pullback h w)] [IsGalois A] :
+    (w : AlgebraicGeometry.Spec (.of Omega) ⟶ AlgebraicGeometry.Spec (.of R))
+    (hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K kbar)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) = w)
+    (A : FiniteEtaleOver (Limits.pullback h w)) [ConnectedSpace ↥(Limits.pullback h w)] [PreGaloisCategory.IsGalois A] :
     ∃ (G : Type u) (_ : Group G) (_ : Finite G) (t : Finset kbar)
-      (V : FiniteEtaleGaloisCover (pullback (AlgebraicExtensionLimit.stageHom K kbar t)
-        (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))) G)
-      (z : Spec (.of ↥(Algebra.adjoin K (t : Set kbar))) ⟶ V.obj.left)
-      (ρ : pullback h w ⟶ pullback (AlgebraicExtensionLimit.stageHom K kbar t)
-        (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))),
+      (V : FiniteEtaleGaloisCover (Limits.pullback (AlgebraicExtensionLimit.stageHom K kbar t)
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))) G)
+      (z : AlgebraicGeometry.Spec (.of ↥(Algebra.adjoin K (t : Set kbar))) ⟶ V.obj.left)
+      (ρ : Limits.pullback h w ⟶ Limits.pullback (AlgebraicExtensionLimit.stageHom K kbar t)
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))),
       z ≫ V.obj.hom ≫ pullback.fst (AlgebraicExtensionLimit.stageHom K kbar t)
-          (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) = 𝟙 _ ∧
+          (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) = 𝟙 _ ∧
       z ≫ V.obj.hom ≫ pullback.snd (AlgebraicExtensionLimit.stageHom K kbar t)
-            (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-          pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K)))
+            (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+          pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
         = AlgebraicExtensionLimit.stageHom K kbar t ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ ∧
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ ∧
       Nonempty ((finiteEtaleBaseChange ρ).obj V.obj ≅ A) ∧
       ρ ≫ pullback.snd (AlgebraicExtensionLimit.stageHom K kbar t)
-            (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
-          pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K)))
+            (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) ≫
+          pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
         = pullback.fst h w := by
-  have : CompactSpace ↥(pullback h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
-    QuasiCompact.compactSpace_of_compactSpace
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-  have : QuasiSeparatedSpace ↥(pullback h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
-    quasiSeparatedSpace_of_quasiSeparated
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-  have : ConnectedSpace ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap K kbar)))
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))) :=
-    GeometricallyConnected.geometrically_connectedSpace
-      (f := pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-      (Spec.map (CommRingCat.ofHom (algebraMap K kbar))) _ _
+  have : CompactSpace ↥(Limits.pullback h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))
+  have : QuasiSeparatedSpace ↥(Limits.pullback h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))
+  have : ConnectedSpace ↥(Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K kbar)))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))) :=
+    AlgebraicGeometry.GeometricallyConnected.geometrically_connectedSpace
+      (f := pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K kbar))) _ _
       (IsPullback.of_hasPullback _ _).flip
   obtain ⟨q₁, B₁, _, ⟨ε₀⟩, hq₁⟩ :=
     exists_isGalois_model_reassoc_of_isAlgClosed_tower h
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap K kbar))) w χ hw A
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K kbar))) w χ hw A
   obtain ⟨s, V, ⟨ε₁⟩⟩ :=
     AlgebraicExtensionLimit.exists_finiteEtaleGaloisCover_model_of_isGalois K kbar
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) B₁
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) B₁
   obtain ⟨σK, hσKsnd, hσKfst⟩ := exists_lift_section_pullback h
-    (Spec.map (CommRingCat.ofHom (algebraMap R K))) σ hσ
-  have : ConnectedSpace ↥(pullback (AlgebraicExtensionLimit.stageHom K kbar s)
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))))) :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) σ hσ
+  have : ConnectedSpace ↥(Limits.pullback (AlgebraicExtensionLimit.stageHom K kbar s)
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))) :=
     AlgebraicExtensionLimit.connectedSpace_pullback_stageHom K kbar _ s
   have : ConnectedSpace ↥B₁.left := connectedSpace_left_of_isConnected B₁ inferInstance
-  have : ConnectedSpace ↥(pullback V.obj.hom (AdjoinFinset.bcProj K kbar
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op s))) :=
+  have : ConnectedSpace ↥(Limits.pullback V.obj.hom (AdjoinFinset.bcProj K kbar
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op s))) :=
     connectedSpace_left_of_iso ε₁.symm
   obtain ⟨t, V', z', hz', ⟨ε₂⟩⟩ :=
     AlgebraicExtensionLimit.exists_stage_point_baseChange_stageTransition K kbar
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) σK hσKsnd s V
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) σK hσKsnd s V
   refine ⟨Aut B₁, inferInstance, inferInstance, t, V', z',
     q₁ ≫ AdjoinFinset.bcProj K kbar
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op t),
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op t),
     ?_, ?_, nonempty_iso_finiteEtaleBaseChange_comp q₁ _ _ rfl ε₀ (ε₂ ≪≫ ε₁), ?_⟩
   · rw [← Category.assoc, hz', AlgebraicExtensionLimit.stageSection_fst]
   · rw [← Category.assoc, hz', ← Category.assoc,
       AlgebraicExtensionLimit.stageSection_snd, Category.assoc, hσKfst]
   · rw [Category.assoc, ← Category.assoc (AdjoinFinset.bcProj K kbar
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op t)),
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) (Opposite.op t)),
       AdjoinFinset.bcProj_snd]
     exact hq₁
 
@@ -661,11 +663,11 @@ cover extends over the integral closure of `R` in `K(t)` and descends to `Y`
 (`AlgebraicGeometry.exists_finiteEtale_model_of_galoisCover_stage`). -/
 theorem exists_finiteEtale_model_of_isGalois_geometricGenericFibre (R : Type u) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] [StrictlyHenselianLocalRing R]
-    [IsAlgClosed (ResidueField R)] {Y : Scheme.{u}} (h : Y ⟶ Spec (.of R)) [IsProper h]
-    [Smooth h] [GeometricallyConnected h] (η : GeometricPoint (Spec (.of R)))
+    [IsAlgClosed (ResidueField R)] {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h]
+    [AlgebraicGeometry.Smooth h] [AlgebraicGeometry.GeometricallyConnected h] (η : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
     (A : FiniteEtaleOver (fiberOverGeometricPoint h η))
-    (hchar : ringChar ((Spec (.of R)).residueField (closedPoint R)) = 0)
-    (hη : η.hom default = genericPoint (Spec (.of R))) [IsGalois A] :
+    (hchar : ringChar ((AlgebraicGeometry.Spec (.of R)).residueField (closedPoint R)) = 0)
+    (hη : η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R))) [PreGaloisCategory.IsGalois A] :
     ∃ B : FiniteEtaleOver Y,
       Nonempty ((finiteEtaleBaseChange (pullback.fst h η.hom)).obj B ≅ A) := by
   have hchar0 : ringChar (R ⧸ IsLocalRing.maximalIdeal R) = 0 :=
@@ -720,8 +722,8 @@ strictly henselian discrete valuation ring of residue characteristic zero.",
   sga "1 X 2.5" "more general",
   sga "1 X 3.8" "special case",
   sga "1 X 3.9"]
-theorem bijective_isSpecializationMap_of_ringChar_zero {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Smooth f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem bijective_isSpecializationMap_of_ringChar_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
@@ -736,3 +738,4 @@ theorem bijective_isSpecializationMap_of_ringChar_zero {X S : Scheme.{u}} (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

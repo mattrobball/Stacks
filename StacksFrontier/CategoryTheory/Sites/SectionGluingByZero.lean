@@ -35,6 +35,7 @@ If the empty family covers `V`, then every morphism into `F(V)` is zero.
 * [Stacks Project, Tag 0F4L](https://stacks.math.columbia.edu/tag/0F4L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {A : Type u₂} [Category.{v₂} A]
 
@@ -143,3 +145,4 @@ public theorem eq_zero_of_isEmptyCover [Preadditive A] {F : Cᵒᵖ ⥤ A} {V : 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

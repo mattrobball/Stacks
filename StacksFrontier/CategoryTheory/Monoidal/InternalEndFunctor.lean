@@ -75,13 +75,15 @@ is not an instance.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 open scoped CategoryTheory.Obj
 
 noncomputable section
 
 namespace CategoryTheory.MonoidalClosed
+open scoped _root_.CategoryTheory.MonoidalClosed
 
 universe v₁ v₂ u₁ u₂
 
@@ -99,29 +101,29 @@ variable [F.LaxMonoidal]
 `MonoidalClosed.comp` and evaluating is the transpose `MonoidalClosed.compTranspose`. -/
 @[reassoc]
 lemma whiskerLeft_comp_ev (X Y Z : C) :
-    X ◁ MonoidalClosed.comp X Y Z ≫ (ihom.ev X).app Z = compTranspose X Y Z := by
-  rw [← uncurry_eq, MonoidalClosed.comp, uncurry_curry]
+    X ◁ MonoidalClosed.comp X Y Z ≫ (ihom.ev X).app Z = MonoidalClosed.compTranspose X Y Z := by
+  rw [← MonoidalClosed.uncurry_eq, MonoidalClosed.comp, MonoidalClosed.uncurry_curry]
 
 /-- **The internal-hom comparison of a lax monoidal functor**,
 `F (X ⟶[C] Y) ⟶ (F X ⟶[D] F Y)`: the curried form of the tensorator of `F` followed by the
 image of the evaluation. -/
 def ihomFunctorComparison (X Y : C) :
     F.obj ((ihom X).obj Y) ⟶ (ihom (F.obj X)).obj (F.obj Y) :=
-  curry («μ» F X ((ihom X).obj Y) ≫ F.map ((ihom.ev X).app Y))
+  MonoidalClosed.curry («μ» F X ((ihom X).obj Y) ≫ F.map ((ihom.ev X).app Y))
 
 /-- **The computation rule for the internal-hom comparison**: its uncurried form is the
 tensorator followed by the image of the evaluation. This determines it. -/
 lemma uncurry_ihomFunctorComparison (X Y : C) :
-    uncurry (ihomFunctorComparison F X Y) =
+    MonoidalClosed.uncurry (ihomFunctorComparison F X Y) =
       «μ» F X ((ihom X).obj Y) ≫ F.map ((ihom.ev X).app Y) := by
-  rw [ihomFunctorComparison, uncurry_curry]
+  rw [ihomFunctorComparison, MonoidalClosed.uncurry_curry]
 
 /-- The computation rule for the internal-hom comparison, in whiskered form. -/
 @[reassoc]
 lemma whiskerLeft_ihomFunctorComparison_ev (X Y : C) :
     F.obj X ◁ ihomFunctorComparison F X Y ≫ (ihom.ev (F.obj X)).app (F.obj Y) =
       «μ» F X ((ihom X).obj Y) ≫ F.map ((ihom.ev X).app Y) := by
-  rw [← uncurry_eq, uncurry_ihomFunctorComparison]
+  rw [← MonoidalClosed.uncurry_eq, uncurry_ihomFunctorComparison]
 
 /-! ### The comparison is a morphism of monoid objects -/
 
@@ -129,10 +131,10 @@ lemma whiskerLeft_ihomFunctorComparison_ev (X Y : C) :
 theorem one_comp_ihomFunctorComparison (X : C) :
     (ε F ≫ F.map (MonoidalClosed.id X)) ≫ ihomFunctorComparison F X X =
       MonoidalClosed.id (F.obj X) := by
-    apply uncurry_injective
-    rw [uncurry_eq, MonoidalCategory.whiskerLeft_comp, MonoidalCategory.whiskerLeft_comp,
+    apply MonoidalClosed.uncurry_injective
+    rw [MonoidalClosed.uncurry_eq, MonoidalCategory.whiskerLeft_comp, MonoidalCategory.whiskerLeft_comp,
       Category.assoc, Category.assoc, whiskerLeft_ihomFunctorComparison_ev,
-      Functor.LaxMonoidal.μ_natural_right_assoc, ← Functor.map_comp, ← uncurry_eq]
+      Functor.LaxMonoidal.μ_natural_right_assoc, ← Functor.map_comp, ← MonoidalClosed.uncurry_eq]
     simp [MonoidalClosed.id, Functor.LaxMonoidal.right_unitality]
 
 /-- **The internal-hom comparison carries internal composition to internal composition**, up to
@@ -142,8 +144,8 @@ theorem mul_comp_ihomFunctorComparison (X : C) :
         ihomFunctorComparison F X X =
       (ihomFunctorComparison F X X ⊗ₘ ihomFunctorComparison F X X) ≫
         MonoidalClosed.comp (F.obj X) (F.obj X) (F.obj X) := by
-    apply uncurry_injective
-    simp only [uncurry_eq, MonoidalCategory.whiskerLeft_comp, Category.assoc,
+    apply MonoidalClosed.uncurry_injective
+    simp only [MonoidalClosed.uncurry_eq, MonoidalCategory.whiskerLeft_comp, Category.assoc,
       whiskerLeft_ihomFunctorComparison_ev, whiskerLeft_comp_ev]
     rw [whiskerLeft_tensorHom_compTranspose (W := F.obj X) (ihomFunctorComparison F X X)
         (ihomFunctorComparison F X X), uncurry_ihomFunctorComparison,
@@ -206,11 +208,11 @@ theorem ihomDualHom_map (X X' Y : C) [ExactPairing X X'] :
     letI := ExactPairing.map F X X'
     F.map (ihomDualHom X X' Y) ≫ ihomFunctorComparison F X Y =
       δ F Y X' ≫ ihomDualHom (F.obj X) (F.obj X') (F.obj Y) := by
-  apply uncurry_injective
-  simp only [uncurry_eq, MonoidalCategory.whiskerLeft_comp, Category.assoc,
+  apply MonoidalClosed.uncurry_injective
+  simp only [MonoidalClosed.uncurry_eq, MonoidalCategory.whiskerLeft_comp, Category.assoc,
     whiskerLeft_ihomFunctorComparison_ev]
-  rw [← uncurry_eq, uncurry_ihomDualHom, Functor.LaxMonoidal.μ_natural_right_assoc,
-    ← Functor.map_comp, ← uncurry_eq, uncurry_ihomDualHom, Functor.map_comp,
+  rw [← MonoidalClosed.uncurry_eq, uncurry_ihomDualHom, Functor.LaxMonoidal.μ_natural_right_assoc,
+    ← Functor.map_comp, ← MonoidalClosed.uncurry_eq, uncurry_ihomDualHom, Functor.map_comp,
     Functor.LaxBraided.braided_assoc, pairingCounit_map,
     ← BraidedCategory.braiding_naturality_right_assoc]
 
@@ -257,3 +259,4 @@ end Dual
 end CategoryTheory.MonoidalClosed
 
 end
+end Stacks

@@ -115,24 +115,24 @@ denominator is invertible. -/
 theorem exists_mem_pullbackSection_eq {S : Scheme.{u}} (𝒢 : S.Modules) [𝒢.IsQuasicoherent]
     (y : S) (n : Γ((Scheme.Modules.pullback (S.fromSpecStalk y)).obj 𝒢, ⊤)) :
     ∃ (U : S.Opens) (_ : IsAffineOpen U) (hy : y ∈ U) (a : Γ(𝒢, U)),
-      Scheme.Modules.pullbackSection (S.fromSpecStalk y) 𝒢 U ⊤
-        (le_preimage_fromSpecStalk_of_mem y U hy) a = n := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (S.fromSpecStalk y) 𝒢 U ⊤
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy) a = n := by
   obtain ⟨U₀, hU₀, hy₀, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show y ∈ (⊤ : S.Opens) from trivial)
   have h₀ : (⊤ : (Spec (S.presheaf.stalk y)).Opens) ≤ S.fromSpecStalk y ⁻¹ᵁ U₀ :=
-    le_preimage_fromSpecStalk_of_mem y U₀ hy₀
-  let := Scheme.Modules.pullbackSectionsModule (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀
+    AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U₀ hy₀
+  let := AlgebraicGeometry.Scheme.Modules.pullbackSectionsModule (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀
   let : Algebra Γ(S, U₀) (S.presheaf.stalk y) := (S.presheaf.germ U₀ y hy₀).hom.toAlgebra
   let : IsLocalization.AtPrime (S.presheaf.stalk y) (hU₀.primeIdealOf ⟨y, hy₀⟩).asIdeal :=
     hU₀.isLocalization_stalk ⟨y, hy₀⟩
-  have := Scheme.Modules.isLocalizedModule_pullbackSectionₗ (S.fromSpecStalk y) 𝒢 hU₀
+  have := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_pullbackSectionₗ (S.fromSpecStalk y) 𝒢 hU₀
     (isAffineOpen_top (Spec (S.presheaf.stalk y))) h₀
     (hU₀.primeIdealOf ⟨y, hy₀⟩).asIdeal.primeCompl
-    (isLocalization_sections_fromSpecStalk y hU₀ hy₀)
+    (AlgebraicGeometry.isLocalization_sections_fromSpecStalk y hU₀ hy₀)
   -- Write `n` as a fraction `a / r` of sections over the affine open `U₀`.
   obtain ⟨⟨a, r⟩, hra⟩ := IsLocalizedModule.surj
     (hU₀.primeIdealOf ⟨y, hy₀⟩).asIdeal.primeCompl
-    (Scheme.Modules.pullbackSectionₗ (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀) n
+    (AlgebraicGeometry.Scheme.Modules.pullbackSectionₗ (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀) n
   -- The denominator is invertible in `𝒪_{S, y}`, so `y` lies in its basic open.
   have hunit : IsUnit ((S.presheaf.germ U₀ y hy₀).hom (r : Γ(S, U₀))) :=
     IsLocalization.map_units (S.presheaf.stalk y) r
@@ -141,31 +141,31 @@ theorem exists_mem_pullbackSection_eq {S : Scheme.{u}} (𝒢 : S.Modules) [𝒢.
   have hUU₀ : S.basicOpen (r : Γ(S, U₀)) ≤ U₀ := S.basicOpen_le _
   have h : (⊤ : (Spec (S.presheaf.stalk y)).Opens) ≤
       S.fromSpecStalk y ⁻¹ᵁ S.basicOpen (r : Γ(S, U₀)) :=
-    le_preimage_fromSpecStalk_of_mem y _ hyU
+    AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y _ hyU
   -- There the denominator itself becomes invertible, with inverse `u`.
   have hru : IsUnit (S.presheaf.map (homOfLE hUU₀).op (r : Γ(S, U₀))) :=
     S.toRingedSpace.isUnit_res_basicOpen _
   obtain ⟨u, hu⟩ := hru.exists_right_inv
-  have hres : pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
+  have hres : AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
         (𝒢.presheaf.map (homOfLE hUU₀).op a) =
-      pullbackSectionHom (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀ a :=
-    pullbackSectionHom_map (S.fromSpecStalk y) 𝒢 U₀ _ hUU₀ ⊤ h h₀ a
+      AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀ a :=
+    AlgebraicGeometry.pullbackSectionHom_map (S.fromSpecStalk y) 𝒢 U₀ _ hUU₀ ⊤ h h₀ a
   have hra' : ((S.fromSpecStalk y).appLE U₀ ⊤ h₀).hom (r : Γ(S, U₀)) • n =
-      pullbackSectionHom (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀ a := hra
+      AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 U₀ ⊤ h₀ a := hra
   have happ : ((S.fromSpecStalk y).appLE (S.basicOpen (r : Γ(S, U₀))) ⊤ h).hom
         (S.presheaf.map (homOfLE hUU₀).op (r : Γ(S, U₀))) =
       ((S.fromSpecStalk y).appLE U₀ ⊤ h₀).hom (r : Γ(S, U₀)) :=
     (CommRingCat.comp_apply _ _ _).symm.trans
       (ConcreteCategory.congr_hom
         (Scheme.Hom.map_appLE (S.fromSpecStalk y) h (homOfLE hUU₀).op) _)
-  have key : pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
+  have key : AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
       (u • 𝒢.presheaf.map (homOfLE hUU₀).op a) = n :=
-    calc pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
+    calc AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
             (u • 𝒢.presheaf.map (homOfLE hUU₀).op a)
         = ((S.fromSpecStalk y).appLE (S.basicOpen (r : Γ(S, U₀))) ⊤ h).hom u •
-            pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
+            AlgebraicGeometry.pullbackSectionHom (S.fromSpecStalk y) 𝒢 (S.basicOpen (r : Γ(S, U₀))) ⊤ h
               (𝒢.presheaf.map (homOfLE hUU₀).op a) :=
-          pullbackSectionHom_smul (S.fromSpecStalk y) 𝒢 _ ⊤ h _ _
+          AlgebraicGeometry.pullbackSectionHom_smul (S.fromSpecStalk y) 𝒢 _ ⊤ h _ _
       _ = ((S.fromSpecStalk y).appLE (S.basicOpen (r : Γ(S, U₀))) ⊤ h).hom u •
             (((S.fromSpecStalk y).appLE U₀ ⊤ h₀).hom (r : Γ(S, U₀)) • n) := by
           rw [hres, hra']

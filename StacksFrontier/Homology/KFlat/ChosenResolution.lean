@@ -4,6 +4,7 @@ public import StacksFrontier.Homology.KFlat.LargeUniverse
 public import StacksFrontier.Homology.KFlat.Resolution
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -39,11 +40,12 @@ comparison refer to the same replacement.
 * [The Stacks Project, Tag 08YU](https://stacks.math.columbia.edu/tag/08YU)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -71,3 +73,4 @@ public def chosenResolution (N : CochainComplex (ModuleCat.{max u v} R) ℤ) :
 end CochainComplex.KFlat
 
 end
+end Stacks

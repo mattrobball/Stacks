@@ -19,15 +19,17 @@ well-nigh affine stacks along étale morphisms covering `M`
 * `AlgebraicGeometry.Stack.KeelMoriCover.exists_keelMoriModuliSpace_of_isSmall`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.KeelMoriCover
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {C : KeelMoriCover B S hS 𝒳} (hC : C.IsSmall)
 
 attribute [local instance] hasSheafify_bigFppfOver
@@ -56,3 +58,4 @@ theorem exists_keelMoriModuliSpace_of_isSmall :
 end AlgebraicGeometry.Stack.KeelMoriCover
 
 end
+end Stacks

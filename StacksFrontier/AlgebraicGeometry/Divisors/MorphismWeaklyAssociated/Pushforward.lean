@@ -63,33 +63,35 @@ one induced by `f.app U`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Contracting a prime of the sections over `f ⁻¹ᵁ U` along `f.app U` gives the prime of the
 image point. -/
 private theorem comap_app_primeIdealOf
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] {U : S.Opens} (hU : IsAffineOpen U)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hx : x ∈ f ⁻¹ᵁ U) :
     Ideal.comap (f.app U).hom ((hU.preimage f).primeIdealOf ⟨x, hx⟩).asIdeal =
       (hU.primeIdealOf ⟨f x, hx⟩).asIdeal := by
   have hc := congrArg PrimeSpectrum.asIdeal
-    (IsAffineOpen.comap_primeIdealOf_appLE U hU _ (hU.preimage f) le_rfl hx)
+    (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU _ (hU.preimage f) le_rfl hx)
   change Ideal.comap _ _ = _ at hc
-  simpa only [Scheme.Hom.app_eq_appLE] using hc
+  simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using hc
 
 /-- A weakly associated prime of the sections of `F` over the preimage of an affine open `U`
 which contracts to the prime of `s ∈ U` exhibits `s` as the image of a weakly associated point
 of `F`. -/
 private theorem mem_image_weaklyAssociatedPoints_of_comap_eq
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent]
-    {U : S.Opens} (hU : IsAffineOpen U) {s : S} (hsU : s ∈ U) {q : Ideal Γ(X, f ⁻¹ᵁ U)}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent]
+    {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {s : S} (hsU : s ∈ U) {q : Ideal Γ(X, f ⁻¹ᵁ U)}
     (hq : IsWeaklyAssociatedPrime Γ(X, f ⁻¹ᵁ U) Γ(F, f ⁻¹ᵁ U) q)
     (hqs : Ideal.comap (f.app U).hom q = (hU.primeIdealOf ⟨s, hsU⟩).asIdeal) :
     s ∈ f '' Stacks.Divisors.weaklyAssociatedPoints F := by
-  have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
-  let q' : Spec Γ(X, f ⁻¹ᵁ U) := ⟨q, hq.isPrime⟩
+  have hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
+  let q' : AlgebraicGeometry.Spec Γ(X, f ⁻¹ᵁ U) := ⟨q, hq.isPrime⟩
   let x : X := hV.fromSpec q'
   have hxV : x ∈ f ⁻¹ᵁ U := by
     have hx : hV.fromSpec q' ∈ Set.range hV.fromSpec := Set.mem_range_self q'
@@ -110,25 +112,25 @@ private theorem mem_image_weaklyAssociatedPoints_of_comap_eq
 affine morphism is the image of a weakly associated point of the original module. -/
 @[stacks 05EX]
 theorem weaklyAssociatedPoints_pushforward_subset_image
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f]
     (F : X.Modules) [F.IsQuasicoherent] :
-    Stacks.Divisors.weaklyAssociatedPoints ((Scheme.Modules.pushforward f).obj F) ⊆
+    Stacks.Divisors.weaklyAssociatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ⊆
       f '' Stacks.Divisors.weaklyAssociatedPoints F := by
   intro s hs
-  obtain ⟨U, hU, hsU, -⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
+  obtain ⟨U, hU, hsU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
   let V : X.Opens := f ⁻¹ᵁ U
-  have : ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
     pushforward_isQuasicoherent f F
   let : Algebra Γ(S, U) Γ(X, V) := (f.app U).hom.toAlgebra
-  let : Module Γ(X, V) Γ((Scheme.Modules.pushforward f).obj F, U) := by
+  let : Module Γ(X, V) Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) := by
     change Module Γ(X, V) Γ(F, V)
     infer_instance
   let : IsScalarTower Γ(S, U) Γ(X, V)
-      Γ((Scheme.Modules.pushforward f).obj F, U) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   rw [Stacks.Divisors.mem_weaklyAssociatedPoints_iff,
     ← isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint
-      ((Scheme.Modules.pushforward f).obj F) U hU s hsU] at hs
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) U hU s hsU] at hs
   obtain ⟨q, hq, hqs⟩ := weakAss_subset_image_comap
     (algebraMap Γ(S, U) Γ(X, V)) hs
   exact mem_image_weaklyAssociatedPoints_of_comap_eq f F hU hsU hq hqs
@@ -136,23 +138,23 @@ theorem weaklyAssociatedPoints_pushforward_subset_image
 /-- Along an affine morphism with locally Noetherian source, the image of an associated point
 of `F` is an associated point of the pushforward. -/
 private theorem image_associatedPoints_subset_associatedPoints_pushforward
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] [IsLocallyNoetherian X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] :
     f '' Stacks.Divisors.associatedPoints F ⊆
-      Stacks.Divisors.associatedPoints ((Scheme.Modules.pushforward f).obj F) := by
+      Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) := by
   rintro y ⟨x, hx, rfl⟩
-  obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset (x := f x) (U := ⊤) trivial
+  obtain ⟨U, hU, hyU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := f x) (U := ⊤) trivial
   let V : X.Opens := f ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
   have hxV : x ∈ V := by simpa [V] using hyU
   let A := Γ(S, U)
   let B := Γ(X, V)
   let N := Γ(F, V)
   let φ : A →+* B := (f.app U).hom
-  have : IsNoetherianRing B := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : IsNoetherianRing B := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let : Algebra A B := φ.toAlgebra
   let : Module A N := by
-    change Module A Γ((Scheme.Modules.pushforward f).obj F, U)
+    change Module A Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U)
     infer_instance
   have hq := (isAssociatedPrime_sections_of_isAssociatedPoint_of_fg
     F V hV hxV (Ideal.FG.of_isNoetherianRing _))
@@ -162,10 +164,10 @@ private theorem image_associatedPoints_subset_associatedPoints_pushforward
     simpa [B, N, q] using hq
   let p : PrimeSpectrum A := hU.primeIdealOf ⟨f x, hyU⟩
   have hmap' : p.asIdeal = Ideal.comap φ q.asIdeal := (comap_app_primeIdealOf f hU hxV).symm
-  have : ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
     pushforward_isQuasicoherent f F
   have hp : IsAssociatedPrimeStacks A
-      Γ((Scheme.Modules.pushforward f).obj F, U) p.asIdeal := by
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) p.asIdeal := by
     obtain ⟨-, m, hm⟩ := hq'
     refine ⟨p.isPrime, m, ?_⟩
     change (⊥ : Submodule A N).colon (Submodule.span A {m}) = p.asIdeal
@@ -175,17 +177,17 @@ private theorem image_associatedPoints_subset_associatedPoints_pushforward
       ← hm, Submodule.mem_colon_span_singleton, Submodule.mem_bot]
     rfl
   exact isAssociatedPoint_of_isAssociatedPrime_sections
-    ((Scheme.Modules.pushforward f).obj F) U hU hyU hp
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) U hU hyU hp
 
 /-- **Stacks Project, Tag 05EY.** The associated points of a quasi-coherent pushforward along
 an affine morphism are the images of the associated points on the locally Noetherian
 source. -/
 @[stacks 05EY "associated points"]
 theorem image_associatedPoints_eq_associatedPoints_pushforward
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] [IsLocallyNoetherian X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] :
     f '' Stacks.Divisors.associatedPoints F =
-      Stacks.Divisors.associatedPoints ((Scheme.Modules.pushforward f).obj F) :=
+      Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) :=
   (image_associatedPoints_subset_associatedPoints_pushforward f F).antisymm fun _ hy ↦ by
     simpa only [← associatedPoints_eq_weaklyAssociatedPoints X F] using
       weaklyAssociatedPoints_pushforward_subset_image f F
@@ -195,10 +197,10 @@ theorem image_associatedPoints_eq_associatedPoints_pushforward
 along an affine morphism agree when the source is locally Noetherian. -/
 @[stacks 05EY "associated and weakly associated points of the pushforward"]
 theorem associatedPoints_pushforward_eq_weaklyAssociatedPoints_pushforward
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] [IsLocallyNoetherian X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] :
-    Stacks.Divisors.associatedPoints ((Scheme.Modules.pushforward f).obj F) =
-      Stacks.Divisors.weaklyAssociatedPoints ((Scheme.Modules.pushforward f).obj F) := by
+    Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) =
+      Stacks.Divisors.weaklyAssociatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) := by
   refine Set.Subset.antisymm
     (associatedPoints_subset_weaklyAssociatedPoints _) ?_
   rw [← image_associatedPoints_eq_associatedPoints_pushforward f F,
@@ -210,9 +212,9 @@ along an affine morphism are the images of the weakly associated points on the l
 Noetherian source. -/
 @[stacks 05EY "weakly associated points"]
 theorem weaklyAssociatedPoints_pushforward_eq_image_of_isAffineHom
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] [IsLocallyNoetherian X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] :
-    Stacks.Divisors.weaklyAssociatedPoints ((Scheme.Modules.pushforward f).obj F) =
+    Stacks.Divisors.weaklyAssociatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) =
       f '' Stacks.Divisors.weaklyAssociatedPoints F := by
   rw [← associatedPoints_pushforward_eq_weaklyAssociatedPoints_pushforward f F,
     ← image_associatedPoints_eq_associatedPoints_pushforward f F,
@@ -222,27 +224,27 @@ theorem weaklyAssociatedPoints_pushforward_eq_image_of_isAffineHom
 pushforward of a quasi-coherent module are the images of its weakly associated points. -/
 @[stacks 05EZ]
 theorem weaklyAssociatedPoints_pushforward_eq_image_of_isFinite
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f]
     (F : X.Modules) [F.IsQuasicoherent] :
-    Stacks.Divisors.weaklyAssociatedPoints ((Scheme.Modules.pushforward f).obj F) =
+    Stacks.Divisors.weaklyAssociatedPoints ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) =
       f '' Stacks.Divisors.weaklyAssociatedPoints F := by
   ext s
-  obtain ⟨U, hU, hsU, -⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
+  obtain ⟨U, hU, hsU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
   let V : X.Opens := f ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
   let : Algebra Γ(S, U) Γ(X, V) := (f.app U).hom.toAlgebra
-  let : Module Γ(X, V) Γ((Scheme.Modules.pushforward f).obj F, U) := by
+  let : Module Γ(X, V) Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) := by
     change Module Γ(X, V) Γ(F, V)
     infer_instance
   let : IsScalarTower Γ(S, U) Γ(X, V)
-      Γ((Scheme.Modules.pushforward f).obj F, U) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have hfin : Module.Finite Γ(S, U) Γ(X, V) := f.finite_app U hU
   rw [Stacks.Divisors.mem_weaklyAssociatedPoints_iff,
     ← isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint
-      ((Scheme.Modules.pushforward f).obj F) U hU s hsU,
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) U hU s hsU,
     mem_weakAss_iff_exists_comap_of_finite
-      (M := Γ((Scheme.Modules.pushforward f).obj F, U)) hfin]
+      (M := Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, U)) hfin]
   refine ⟨fun ⟨q, hq, hqs⟩ ↦ mem_image_weaklyAssociatedPoints_of_comap_eq f F hU hsU hq hqs, ?_⟩
   rintro ⟨x, hx, rfl⟩
   have hxV : x ∈ V := hsU
@@ -251,3 +253,4 @@ theorem weaklyAssociatedPoints_pushforward_eq_image_of_isFinite
   simpa only [RingHom.algebraMap_toAlgebra] using comap_app_primeIdealOf f hU hxV
 
 end AlgebraicGeometry
+end Stacks

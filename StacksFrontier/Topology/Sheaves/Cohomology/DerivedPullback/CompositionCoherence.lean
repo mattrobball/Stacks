@@ -38,7 +38,7 @@ off from these, after identifying the unit isomorphism used there with
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedPullback.Composition
 

@@ -144,14 +144,14 @@ theorem unramified_h_of_section_of_unramified
     (D : AlgebraicGeometry.LocallyOfFiniteTypeGroupoidSituation.{u})
     (σ : D.U' ⟶ D.fiberProduct) (hσoi : IsOpenImmersion σ)
     (hfst : σ ≫ pullback.fst D.g D.groupoid.target.left = 𝟙 D.U')
-    (hσ : Unramified (σ ≫ D.h)) : Unramified D.h := by
+    (hσ : AlgebraicGeometry.Unramified (σ ≫ D.h)) : AlgebraicGeometry.Unramified D.h := by
   have := hσoi
   obtain ⟨W, hWmem, hWmax⟩ :=
     AlgebraicGeometry.exists_open_with_preimage_maximal_unramifiedLocus D
   -- the image of the section is an open on which `h` is unramified
-  have hrange : Unramified ((Scheme.Hom.opensRange σ).ι ≫ D.h) := by
+  have hrange : AlgebraicGeometry.Unramified ((Scheme.Hom.opensRange σ).ι ≫ D.h) := by
     rw [← Scheme.Hom.isoOpensRange_inv_comp σ, Category.assoc]
-    exact MorphismProperty.comp_mem (@Unramified.{u}) _ _ (unramified_of_etale _) hσ
+    exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _ (AlgebraicGeometry.unramified_of_etale _) hσ
   have hle := hWmax hrange
   -- a section of the first projection forces the open `W` to be everything
   have hsec : ∀ x : D.U', (pullback.fst D.g D.groupoid.target.left) (σ x) = x := fun x => by
@@ -170,21 +170,21 @@ theorem unramified_h_of_section_of_unramified
     rw [htop]
     trivial
   -- the fibre product and `h` of the situation, spelled out
-  have hmem : Unramified ((pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι
+  have hmem : AlgebraicGeometry.Unramified ((pullback.fst D.g D.groupoid.target.left ⁻¹ᵁ W).ι
       ≫ pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left) := hWmem
-  have hup : Unramified ((⊤ : (pullback D.g D.groupoid.target.left).Opens).ι
+  have hup : AlgebraicGeometry.Unramified ((⊤ : (pullback D.g D.groupoid.target.left).Opens).ι
       ≫ pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left) := by
     rw [← (pullback D.g D.groupoid.target.left).homOfLE_ι hlet, Category.assoc]
-    exact MorphismProperty.comp_mem (@Unramified.{u}) _ _
-      (unramified_of_etale ((pullback D.g D.groupoid.target.left).homOfLE hlet)) hmem
-  change Unramified (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left)
+    exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _
+      (AlgebraicGeometry.unramified_of_etale ((pullback D.g D.groupoid.target.left).homOfLE hlet)) hmem
+  change AlgebraicGeometry.Unramified (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left)
   have hdecomp : pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left
       = (pullback D.g D.groupoid.target.left).topIso.inv
         ≫ (⊤ : (pullback D.g D.groupoid.target.left).Opens).ι
           ≫ pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left := by
     rw [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
   rw [hdecomp]
-  exact MorphismProperty.comp_mem (@Unramified.{u}) _ _ (unramified_of_etale _) hup
+  exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _ (AlgebraicGeometry.unramified_of_etale _) hup
 
 /-- **A groupoid scheme whose identity is an open immersion has unramified source.** Nothing is
 assumed beyond the groupoid axioms, local finite type of the source and target maps, and that the
@@ -197,8 +197,8 @@ section of `t` along which `s` restricts to the identity, so that open is all of
 @[sga "3 VIB 2.7" "partial", sga "3 VIB 2.7.1" "special case"]
 theorem unramified_source_of_isOpenImmersion_identity
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
-    [IsOpenImmersion G.identity.left] : Unramified G.source.left := by
-  have hh : Unramified
+    [IsOpenImmersion G.identity.left] : AlgebraicGeometry.Unramified G.source.left := by
+  have hh : AlgebraicGeometry.Unramified
       (pullback.snd (𝟙 G.objects.left) G.target.left ≫ G.source.left) := by
     refine unramified_h_of_section_of_unramified
       { S := S, groupoid := G, U' := G.objects.left, g := 𝟙 G.objects.left }
@@ -207,16 +207,16 @@ theorem unramified_source_of_isOpenImmersion_identity
         ≫ pullback.snd (𝟙 G.objects.left) G.target.left ≫ G.source.left
         = 𝟙 G.objects.left := by
       rw [← Category.assoc, identitySection_comp_snd, identity_left_comp_source_left G]
-    change Unramified (identitySection G
+    change AlgebraicGeometry.Unramified (identitySection G
       ≫ pullback.snd (𝟙 G.objects.left) G.target.left ≫ G.source.left)
     rw [hid]
-    exact unramified_of_etale _
+    exact AlgebraicGeometry.unramified_of_etale _
   have hdecomp : G.source.left
       = inv (pullback.snd (𝟙 G.objects.left) G.target.left)
         ≫ pullback.snd (𝟙 G.objects.left) G.target.left ≫ G.source.left := by
     rw [← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   rw [hdecomp]
-  exact MorphismProperty.comp_mem (@Unramified.{u}) _ _ (unramified_of_etale _) hh
+  exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _ (AlgebraicGeometry.unramified_of_etale _) hh
 
 /-- Two composites of a groupoid scheme agree as soon as their two factors do: the compatibility
 that a `CategoryTheory.Limits.pullback.lift` carries is a proposition, so it does not enter. -/
@@ -291,14 +291,14 @@ carries the target to the source and is an isomorphism, by
 @[sga "3 VIB 2.7" "partial"]
 theorem unramified_target_of_isOpenImmersion_identity
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
-    [IsOpenImmersion G.identity.left] : Unramified G.target.left := by
+    [IsOpenImmersion G.identity.left] : AlgebraicGeometry.Unramified G.target.left := by
   have hs := unramified_source_of_isOpenImmersion_identity G
   have := G.isIso_inverse
   have : IsIso G.inverse.left := (Over.forget S).map_isIso G.inverse
   have h : G.target.left = G.inverse.left ≫ G.source.left :=
     congrArg Over.Hom.left G.source_inverse.symm
   rw [h]
-  exact MorphismProperty.comp_mem (@Unramified.{u}) _ _ (unramified_of_etale _) hs
+  exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _ (AlgebraicGeometry.unramified_of_etale _) hs
 
 /-- **A groupoid scheme whose identity is an open immersion and whose source is flat and locally
 of finite presentation has étale source.**

@@ -48,9 +48,10 @@ separate `rfl` lemma, proved with the unfolding attributes in scope, and used in
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace Deformation.GroupoidInFunctors
 
@@ -73,10 +74,11 @@ theorem evaluationMap_map_eq_iff {C : Type u} [Category.{v} C]
 end Deformation.GroupoidInFunctors
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- **The 1-morphism from the pointwise groupoid fibration to the quotient stack is faithful.**
@@ -85,7 +87,7 @@ is composed with is an equivalence. -/
 theorem faithful_pointwiseToQuotientStack (G : GroupoidInAlgebraicSpaces C S hS Bs) :
     (pointwiseToQuotientStack G).Faithful := by
   have h1 : (toQuotientStack G).Faithful :=
-    Functor.faithful_of_faithful_fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G)
+    CategoryTheory.Functor.faithful_of_faithful_fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G)
       (fun U => (fullyFaithful_fiberFunctor_toQuotientStack G U).some.faithful)
   exact Functor.Faithful.comp _ _
 
@@ -126,13 +128,13 @@ theorem pointwiseToQuotientStack_comp_ι_map_eq_iff (G : GroupoidInAlgebraicSpac
             Grpd.forgetToCat).toPseudofunctor' T).map δ₂) ↔
       G.arrows.obj.map χ.op (G.toGroupoidInFunctors.evaluationArrowEquiv (op T) a a' δ₁).val =
         G.arrows.obj.map χ.op (G.toGroupoidInFunctors.evaluationArrowEquiv (op T) a a' δ₂).val := by
-  refine Iff.trans (Functor.map_comp_eq_iff_of_isStronglyCartesian
+  refine Iff.trans (CategoryTheory.Functor.map_comp_eq_iff_of_isStronglyCartesian
     (isFibredOneMorphism_pointwiseToQuotientStack G) (faithful_pointwiseToQuotientStack G)
     (CoGrothendieck.cartesianLift (F := (evaluationGroupoidFunctor
       G.toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') a χ)
     (CoGrothendieck.isStronglyCartesian_homCartesianLift (F := (evaluationGroupoidFunctor
       G.toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor') a χ) μ hμ _ _) ?_
-  refine Iff.trans (CoGrothendieck.cartesianLift_comp_ι_map_eq_iff
+  refine Iff.trans (CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift_comp_ι_map_eq_iff
     (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
       Grpd.forgetToCat).toPseudofunctor') (a := a) (a' := a') χ δ₁ δ₂) ?_
   refine Iff.trans (Iff.of_eq ?_) (GroupoidInFunctors.evaluationMap_map_eq_iff
@@ -144,3 +146,4 @@ theorem pointwiseToQuotientStack_comp_ι_map_eq_iff (G : GroupoidInAlgebraicSpac
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

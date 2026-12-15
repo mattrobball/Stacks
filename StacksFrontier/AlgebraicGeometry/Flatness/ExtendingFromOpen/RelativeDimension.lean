@@ -53,19 +53,21 @@ point.
 * [Stacks Project, Tag 081L](https://stacks.math.columbia.edu/tag/081L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local dimension of a scheme locally of finite type over a field at the generic point of
 an irreducible component is the dimension of that component. -/
 private theorem topologicalKrullDimAt_eq_topologicalKrullDim_of_closure_eq
-    (k : Type u) [Field k] (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType q] {Z : Set Y} (hZ : Z ∈ irreducibleComponents Y)
+    (k : Type u) [Field k] (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType q] {Z : Set Y} (hZ : Z ∈ irreducibleComponents Y)
     {η : Y} (hη : closure ({η} : Set Y) = Z) :
     topologicalKrullDimAt Y η = topologicalKrullDim Z := by
   rw [topologicalKrullDimAt_eq_iSup_irreducibleComponents k Y q η]
@@ -79,7 +81,7 @@ private theorem topologicalKrullDimAt_eq_topologicalKrullDim_of_closure_eq
 
 /-- Transporting a point of a fibre along an equality of base points does not change the local
 dimension of the fibre at it. -/
-private theorem topologicalKrullDimAt_fiber_cast {X S : Scheme.{u}} (f : X ⟶ S) {s t : S}
+private theorem topologicalKrullDimAt_fiber_cast {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s t : S}
     (h : s = t) (y : f.fiber s) :
     topologicalKrullDimAt (f.fiber t) (h ▸ y) = topologicalKrullDimAt (f.fiber s) y := by
   cases h
@@ -87,13 +89,13 @@ private theorem topologicalKrullDimAt_fiber_cast {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- If the range of a morphism is dense then every point of the target is the image of a point of
 its scheme-theoretic image. -/
-private theorem exists_imageι_eq_of_denseRange {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem exists_imageι_eq_of_denseRange {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : Dense (Set.range f)) (s : S) : ∃ z : f.image, f.imageι z = s := by
   have hsub : Set.range f ⊆ Set.range f.imageι := by
     rintro y ⟨x, rfl⟩
     refine ⟨f.toImage x, ?_⟩
-    have h := congrArg (fun k : X ⟶ S => k x) (Scheme.Hom.toImage_imageι f)
-    simpa only [Scheme.Hom.comp_apply] using h
+    have h := congrArg (fun k : X ⟶ S => k x) (AlgebraicGeometry.Scheme.Hom.toImage_imageι f)
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
   have hall : Set.univ ⊆ Set.range f.imageι :=
     calc
       Set.univ = closure (Set.range f) := hf.closure_eq.symm
@@ -106,16 +108,16 @@ is the spectrum of a valuation ring is locally of finite presentation. The prope
 an affine cover of the source, where it is Nagata's theorem for modules over a valuation ring. -/
 private theorem locallyOfFinitePresentation_of_flat_over_valuationRing
     {A : Type u} [CommRing A] [IsDomain A] [ValuationRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] :
-    LocallyOfFinitePresentation f := by
-  refine (HasRingHomProperty.iff_of_source_openCover
-    (P := @LocallyOfFinitePresentation) (f := f) X.affineCover).2 fun i => ?_
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f := by
+  refine (AlgebraicGeometry.HasRingHomProperty.iff_of_source_openCover
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation) (f := f) X.affineCover).2 fun i => ?_
   let g := X.affineCover.f i ≫ f
-  have : Flat g := inferInstance
-  have : LocallyOfFiniteType g := inferInstance
-  let R := Γ(Spec (.of A), ⊤)
+  have : AlgebraicGeometry.Flat g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+  let R := Γ(AlgebraicGeometry.Spec (.of A), ⊤)
   let B := Γ(X.affineCover.X i, ⊤)
-  let e : A ≃+* R := (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+  let e : A ≃+* R := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
   let _ : IsDomain R := e.isDomain_iff.mp inferInstance
   let _ : PreValuationRing R := ⟨fun a b => by
     obtain ⟨c, hc | hc⟩ := ValuationRing.cond (e.symm a) (e.symm b)
@@ -126,30 +128,30 @@ private theorem locallyOfFinitePresentation_of_flat_over_valuationRing
   let _ : ValuationRing R := .mk
   let _ : Algebra R B := (g.appTop).hom.toAlgebra
   let _ : Algebra.FiniteType R B := RingHom.finiteType_algebraMap.mp
-    (g.finiteType_appLE (isAffineOpen_top (Spec (.of A)))
-      (isAffineOpen_top (X.affineCover.X i)) (by simp))
+    (g.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A)))
+      (AlgebraicGeometry.isAffineOpen_top (X.affineCover.X i)) (by simp))
   exact (finitePresentation_of_flat_of_finiteType_of_valuationRing (A := R) (B := B) (M := B)).1
-    (g.flat_appLE (isAffineOpen_top (Spec (.of A)))
-      (isAffineOpen_top (X.affineCover.X i)) (by simp))
+    (g.flat_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A)))
+      (AlgebraicGeometry.isAffineOpen_top (X.affineCover.X i)) (by simp))
 
 /-- A point of the source over a point of an open `U` of the base lifts to the base change
 to `U`. -/
-private theorem exists_pullback_fst_eq_of_mem {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+private theorem exists_pullback_fst_eq_of_mem {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     {y : X} (hy : f y ∈ U) : ∃ z, pullback.fst f U.ι z = y := by
-  rw [← Set.mem_range, Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+  rw [← Set.mem_range, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
   exact hy
 
 /-- An open piece of the source on which a flat, finitely presented morphism has constant
 relative dimension `d` and which is nonempty has `d ≤ e` whenever the base change of the
 morphism to a dense open `U` of the base has relative dimension at most `e`. Flatness makes `f`
 open, so the image of the piece meets `U`. -/
-private theorem relativeDimension_le_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (U : S.Opens) (hU : Dense (U : Set S)) (e d : ℕ)
+private theorem relativeDimension_le_of_dense_open {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : S.Opens) (hU : Dense (U : Set S)) (e d : ℕ)
     (hfe : RelativeDimensionLE (pullback.snd f U.ι) e)
     (V : X.Opens) (hVdim : RelativeDimension (V.ι ≫ f) d) (hV : (V : Set X).Nonempty) :
     d ≤ e := by
-  have : LocallyOfFiniteType (V.ι ≫ f) := inferInstance
-  let _ : UniversallyOpen f := UniversallyOpen.of_flat f
+  have : AlgebraicGeometry.LocallyOfFiniteType (V.ι ≫ f) := inferInstance
+  let _ : AlgebraicGeometry.UniversallyOpen f := AlgebraicGeometry.UniversallyOpen.of_flat f
   have himage : (f '' (V : Set X)).Nonempty := by
     obtain ⟨w, hw⟩ := hV
     exact ⟨f w, w, hw, rfl⟩
@@ -167,17 +169,17 @@ private theorem relativeDimension_le_of_dense_open {X S : Scheme.{u}} (f : X ⟶
 
 /-- The finitely presented case of Stacks 081L. -/
 private theorem relativeDimensionLE_of_dense_open_of_locallyOfFinitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f]
-    [LocallyOfFinitePresentation f] (U : S.Opens) (hU : Dense (U : Set S)) (e : ℕ)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : S.Opens) (hU : Dense (U : Set S)) (e : ℕ)
     (hfe : RelativeDimensionLE (pullback.snd f U.ι) e) : RelativeDimensionLE f e := by
   obtain ⟨V, hVdense, hVdim⟩ := exists_open_relativeDimension_fiberwise_dense f
   intro x
   set s := f x with hs
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s))
     infer_instance
-  have : IsLocallyNoetherian (f.fiber s) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
   obtain ⟨Z, hZ, hxZ, hZdim⟩ :=
     exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
       (S.residueField s) (f.fiber s) (f.fiberToSpecResidueField s) (f.asFiber x)
@@ -188,7 +190,7 @@ private theorem relativeDimensionLE_of_dense_open_of_locallyOfFinitePresentation
     exact hZ
   set y : X := (f.fiberHomeo s η).val with hy
   have hybase : f y = s := (f.fiberHomeo s η).property
-  have hyη : y = f.fiberι s η := Scheme.Hom.fiberHomeo_apply f s η
+  have hyη : y = f.fiberι s η := AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply f s η
   have hηin : y ∈ ((iSup V : X.Opens) : Set X) := by
     have hmem := scheme_genericPoints_mem_dense_open (f.fiber s)
       ((iSup V : X.Opens).is_open'.preimage (f.fiberι s).continuous) (hVdense s) hηgen
@@ -218,19 +220,19 @@ private theorem relativeDimensionLE_of_dense_open_of_locallyOfFinitePresentation
 type extends from a dense open of the base when the morphism is locally of finite presentation or
 the open is retrocompact. -/
 @[stacks 081L]
-theorem relativeDimensionLE_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFiniteType f] (U : S.Opens) (hU : Dense (U : Set S)) (e : ℕ)
+theorem relativeDimensionLE_of_dense_open {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] (U : S.Opens) (hU : Dense (U : Set S)) (e : ℕ)
     (hfe : RelativeDimensionLE (pullback.snd f U.ι) e)
-    (hfin : LocallyOfFinitePresentation f ∨ IsRetrocompact (U : Set S)) :
+    (hfin : AlgebraicGeometry.LocallyOfFinitePresentation f ∨ IsRetrocompact (U : Set S)) :
     RelativeDimensionLE f e := by
   rcases hfin with hfp | hretro
-  · let _ : LocallyOfFinitePresentation f := hfp
+  · let _ : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp
     exact relativeDimensionLE_of_dense_open_of_locallyOfFinitePresentation f U hU e hfe
-  · let _ : QuasiCompact U.ι := quasiCompact_iff_isSpectralMap.2
+  · let _ : AlgebraicGeometry.QuasiCompact U.ι := AlgebraicGeometry.quasiCompact_iff_isSpectralMap.2
       (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp hretro)
     intro x
     obtain ⟨z, hz⟩ := exists_imageι_eq_of_denseRange U.ι
-      (by simpa only [Scheme.Opens.range_ι] using hU) (f x)
+      (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hU) (f x)
     obtain ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g, h, hcomm, hclosed⟩ :=
       exists_valuationRing_of_image_point U.ι z
     let _ : CommRing A := hA
@@ -239,39 +241,39 @@ theorem relativeDimensionLE_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
     let _ : Field K := hK
     let _ : Algebra A K := hAK
     let _ : IsFractionRing A K := hAF
-    let T := Spec (.of A)
+    let T := AlgebraicGeometry.Spec (.of A)
     let p : T ⟶ S := h ≫ U.ι.imageι
-    let j : Spec (.of K) ⟶ T := Spec.map (CommRingCat.ofHom (algebraMap A K))
+    let j : AlgebraicGeometry.Spec (.of K) ⟶ T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
     have hclosedS : p (closedPoint A) = f x := by
       change U.ι.imageι (h (closedPoint A)) = f x
       rw [hclosed, hz]
     have hcommS : g ≫ U.ι = j ≫ p := by
       calc
         g ≫ U.ι = (g ≫ U.ι.toImage) ≫ U.ι.imageι := by
-          rw [Category.assoc, Scheme.Hom.toImage_imageι]
+          rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
         _ = (j ≫ h) ≫ U.ι.imageι := by rw [hcomm]
         _ = j ≫ p := by simp [p, Category.assoc]
-    have hgen : j (genericPoint (Spec (.of K))) = genericPoint T := by
-      rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+    have hgen : j (genericPoint (AlgebraicGeometry.Spec (.of K))) = genericPoint T := by
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       exact PrimeSpectrum.ext ((RingHom.injective_iff_ker_eq_bot _).mp
         (IsFractionRing.injective A K))
     set W : T.Opens := p ⁻¹ᵁ U with hW
     have hWgen : genericPoint T ∈ W := by
-      have hpoint : U.ι (g (genericPoint (Spec (.of K)))) =
-          p (j (genericPoint (Spec (.of K)))) :=
-        congrArg (fun k : Spec (.of K) ⟶ S => k (genericPoint (Spec (.of K)))) hcommS
+      have hpoint : U.ι (g (genericPoint (AlgebraicGeometry.Spec (.of K)))) =
+          p (j (genericPoint (AlgebraicGeometry.Spec (.of K)))) :=
+        congrArg (fun k : AlgebraicGeometry.Spec (.of K) ⟶ S => k (genericPoint (AlgebraicGeometry.Spec (.of K)))) hcommS
       change p (genericPoint T) ∈ (U : Set S)
       rw [← hgen, hpoint.symm]
-      exact (g (genericPoint (Spec (.of K)))).property
+      exact (g (genericPoint (AlgebraicGeometry.Spec (.of K)))).property
     have : IrreducibleSpace T := inferInstance
     have hgenericDense : Dense ({genericPoint T} : Set T) := fun t =>
       specializes_iff_mem_closure.mp (genericPoint_specializes t)
     have hWdense : Dense (W : Set T) :=
       hgenericDense.mono (Set.singleton_subset_iff.mpr hWgen)
     set fT := pullback.snd f p with hfT
-    have : Flat fT := inferInstance
-    have : LocallyOfFiniteType fT := inferInstance
-    have : LocallyOfFinitePresentation fT :=
+    have : AlgebraicGeometry.Flat fT := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType fT := inferInstance
+    have : AlgebraicGeometry.LocallyOfFinitePresentation fT :=
       locallyOfFinitePresentation_of_flat_over_valuationRing fT
     have hfeT : RelativeDimensionLE (pullback.snd fT W.ι) e := by
       intro q
@@ -279,13 +281,13 @@ theorem relativeDimensionLE_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
       set w := pullback.snd fT W.ι q with hwq
       set yX := pullback.fst f p y with hyX
       have hout : fT y = W.ι w := by
-        have hc := congrArg (fun k : pullback fT W.ι ⟶ T => k q)
+        have hc := congrArg (fun k : Limits.pullback fT W.ι ⟶ T => k q)
           (pullback.condition (f := fT) (g := W.ι))
-        simpa [hyq, hwq, Scheme.Hom.comp_apply] using hc
+        simpa [hyq, hwq, AlgebraicGeometry.Scheme.Hom.comp_apply] using hc
       have hinner : f yX = p (fT y) := by
-        have hc := congrArg (fun k : pullback f p ⟶ S => k y)
+        have hc := congrArg (fun k : Limits.pullback f p ⟶ S => k y)
           (pullback.condition (f := f) (g := p))
-        simpa [hyX, Scheme.Hom.comp_apply] using hc
+        simpa [hyX, AlgebraicGeometry.Scheme.Hom.comp_apply] using hc
       obtain ⟨xU, hlift⟩ := exists_pullback_fst_eq_of_mem f U (y := yX)
         (by rw [hinner, hout]; exact w.property)
       have hdimU := topologicalKrullDimAt_fiber_eq_of_isPullback
@@ -304,7 +306,7 @@ theorem relativeDimensionLE_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
         _ ≤ (e : WithBot ℕ∞) := (relativeDimensionLEAt_iff _ _ _).mp (hfe.at xU)
     have hresult := relativeDimensionLE_of_dense_open_of_locallyOfFinitePresentation
       fT W hWdense e hfeT
-    obtain ⟨q, hqfst, -⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨q, hqfst, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := f) (g := p) x (closedPoint A) hclosedS.symm
     change topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (e : WithBot ℕ∞)
     calc
@@ -317,3 +319,4 @@ theorem relativeDimensionLE_of_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

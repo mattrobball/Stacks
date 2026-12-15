@@ -82,9 +82,9 @@ integral closed subscheme attached to a point is coherent. -/
 @[ega "III 4.3.1" "coherence of f_*O_X"]
 theorem isCoherent_pushforward_pushforward_unitModule_integralComponentAt {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsProper f] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X) :
-    ((Scheme.Modules.pushforward f).obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
       ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-        (Ample.unitModule (integralComponentAt x).subscheme))).IsCoherent :=
+        (Ample.unitModule (integralComponentAt x).subscheme)))) :=
   have := isCoherent_pushforward_unitModule_integralComponentAt x
   AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _
 
@@ -93,9 +93,9 @@ sheaf of the integral closed subscheme attached to a point is coherent. -/
 theorem isCoherent_pushforward_pullback_pushforward_unitModule_integralComponentAt
     {X X' Y' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Y') [IsProper f'] [IsLocallyNoetherian X]
     [IsLocallyNoetherian X'] [IsLocallyNoetherian Y'] (x : X) :
-    ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
       ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-        (Ample.unitModule (integralComponentAt x).subscheme)))).IsCoherent :=
+        (Ample.unitModule (integralComponentAt x).subscheme))))) :=
   have := isCoherent_pushforward_unitModule_integralComponentAt x
   have := AlgebraicGeometry.isCoherent_pullback g'
     ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
@@ -122,7 +122,7 @@ theorem isIso_baseChange_app_pushforward_unitModule_integralComponentAt {X Y X' 
       ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
         (Ample.unitModule (integralComponentAt x).subscheme))) :=
   have := isCoherent_pushforward_unitModule_integralComponentAt x
-  have := _root_.isQuasicoherent_of_isCoherent
+  have := isQuasicoherent_of_isCoherent
     ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
       (Ample.unitModule (integralComponentAt x).subscheme))
   isIso_baseChange_app_of_isProper_of_flat hsq _

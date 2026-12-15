@@ -27,9 +27,10 @@ ideals induced by `X_g` tensored with `𝒢`
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -43,8 +44,9 @@ attribute [local instance 10000]
 universe e u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `AlgebraicGeometry.Space.comp_pushforwardModulesIsoModulePushforward_inv_app_comp_map_comp_eq`
 with the first composite formed among sheaves of modules on the small étale ringed topos. -/
@@ -84,9 +86,9 @@ theorem comp_map_g_comp_restrictIso_hom_eq_of_comp_map_g_eq {X₀ X₂ X₁ : Al
       (smallEtaleRingedTopos B S hS X₁).O)}
     {K₂ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X₂).O)}
-    (E₁ : Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS k)).obj
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS k)).obj
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS k)).obj M)) K₁ 0)
-    (E₂ : Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS a)).obj
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS a)).obj
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS a)).obj M)) K₂ 0)
     (u : E₁.Z.left ⟶ (smallEtaleRingedToposHom B S hS b).pushforwardModules.obj E₂.Z.left)
     (hQ : u ≫ (smallEtaleRingedToposHom B S hS b).pushforwardModules.map E₂.g ≫
@@ -115,9 +117,9 @@ theorem g_comp_restrictIso_inv_eq_of_comp_map_g_eq {X₀ X₂ X₁ : AlgebraicSp
       (smallEtaleRingedTopos B S hS X₁).O)}
     {K₂ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X₂).O)}
-    (E₁ : Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS k)).obj
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS k)).obj
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS k)).obj M)) K₁ 0)
-    (E₂ : Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS a)).obj
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (smallEtaleRingedToposHom B S hS a)).obj
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS a)).obj M)) K₂ 0)
     (u : E₁.Z.left ⟶ (smallEtaleRingedToposHom B S hS b).pushforwardModules.obj E₂.Z.left)
     (hQ : u ≫ (smallEtaleRingedToposHom B S hS b).pushforwardModules.map E₂.g ≫
@@ -136,10 +138,11 @@ theorem g_comp_restrictIso_inv_eq_of_comp_map_g_eq {X₀ X₂ X₁ : AlgebraicSp
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -293,3 +296,4 @@ theorem retraction_map_pullbackQuotientMap (g : T'₂ ⟶ T') (hg : h₂ ≫ g =
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

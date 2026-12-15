@@ -127,8 +127,8 @@ structure sheaf that defines `SheafOfModules.free ι`, and each factor becomes `
 `tensorStructureSheafIso`, so the result is a coproduct of finitely many copies of `G`. -/
 theorem isCoherentOnSite_tensorLeft_free (O : Sheaf J CommRingCat.{w})
     (G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O))
-    (hG : _root_.SheafOfModules.IsCoherentOnSite G) (ι : Type w) [Finite ι] :
-    _root_.SheafOfModules.IsCoherentOnSite
+    (hG : IsCoherentOnSite G) (ι : Type w) [Finite ι] :
+    IsCoherentOnSite
       (((Stacks.SheafOfModules.Tensor.sheafTensor (J := J) (O)).obj G).obj
         (_root_.SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf O) ι)) := by
   let L := (Stacks.SheafOfModules.Tensor.sheafTensor (J := J) (O)).obj G
@@ -152,8 +152,8 @@ coherent by Stacks 01BY (3) for cokernels. -/
 theorem isCoherentOnSite_tensorSheaf_of_presentation (O : Sheaf J CommRingCat.{w})
     {F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)}
     (P : F.Presentation) [hP : P.IsFinite]
-    (hG : _root_.SheafOfModules.IsCoherentOnSite G) :
-    _root_.SheafOfModules.IsCoherentOnSite
+    (hG : IsCoherentOnSite G) :
+    IsCoherentOnSite
       (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj F).obj G) := by
   have : HasSheafify J AddCommGrpCat.{w} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
@@ -167,7 +167,7 @@ theorem isCoherentOnSite_tensorSheaf_of_presentation (O : Sheaf J CommRingCat.{w
     (_root_.SheafOfModules.freeHomEquiv _).symm P.relations.s ≫ kernel.ι P.generators.π
   have eF : cokernel f ≅ F :=
     IsColimit.coconePointUniqueUpToIso (colimit.isColimit (parallelPair f 0)) P.isColimit
-  have hcoker : _root_.SheafOfModules.IsCoherentOnSite (cokernel (L.map f)) :=
+  have hcoker : IsCoherentOnSite (cokernel (L.map f)) :=
     isCoherentOnSite_cokernel (L.map f)
       (isCoherentOnSite_tensorLeft_free O G hG P.relations.I)
       (isCoherentOnSite_tensorLeft_free O G hG P.generators.I)
@@ -194,8 +194,8 @@ theorem tensorSheaf_isCoherent_of_isFinitePresentation
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     [_root_.SheafOfModules.IsFinitePresentation F]
-    [hG : _root_.SheafOfModules.IsCoherentOnSite G] :
-    _root_.SheafOfModules.IsCoherentOnSite
+    [hG : IsCoherentOnSite G] :
+    IsCoherentOnSite
       (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G) := by
   obtain ⟨q, hq⟩ := _root_.SheafOfModules.IsFinitePresentation.exists_quasicoherentData F
   refine isCoherentOnSite_of_coversTop _ (fun i : ULift.{v} q.I => q.X i.down) ?_ ?_

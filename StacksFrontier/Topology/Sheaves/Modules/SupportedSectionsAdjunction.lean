@@ -63,7 +63,7 @@ This is the module-level counterpart of the abelian-sheaf statement
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -76,28 +76,28 @@ theorem isLocallySurjective_inverseImageProjection_c (X : RingedSpace.{u, u})
     {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
     (hi : Topology.IsClosedEmbedding (ConcreteCategory.hom i)) :
     TopCat.Presheaf.IsLocallySurjective
-      (RingedSpace.inverseImageProjection X i).hom.c := by
+      (AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.c := by
   rw [TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks]
   intro x
   by_cases hx : x ∈ Set.range (ConcreteCategory.hom i)
   · obtain ⟨z, rfl⟩ := hx
     have hfac : (TopCat.Presheaf.stalkFunctor CommRingCat.{u} (ConcreteCategory.hom i z)).map
-          (RingedSpace.inverseImageProjection X i).hom.c ≫
-        (RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z =
-        (RingedSpace.inverseImageProjection X i).hom.stalkMap z := rfl
+          (AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.c ≫
+        (AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z =
+        (AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.stalkMap z := rfl
     have hbijpush := (ConcreteCategory.isIso_iff_bijective
-      ((RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z)).mp
+      ((AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z)).mp
       (TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
         CommRingCat.{u} hi.isInducing _ z)
     have hbijmap := (ConcreteCategory.isIso_iff_bijective _).mp
-      (RingedSpace.isIso_stalkMap_inverseImageProjection X i z)
+      (AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection X i z)
     intro b
     obtain ⟨a, ha⟩ := hbijmap.2
-      ((RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z b)
+      ((AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf.stalkPushforward CommRingCat.{u} i z b)
     exact ⟨a, hbijpush.1 ((ConcreteCategory.congr_hom hfac a).trans ha)⟩
   · have hss := CommRingCat.subsingleton_of_isTerminal
       (ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
-        i (RingedSpace.inverseImage X i).IsSheaf hi x hx)
+        i (AlgebraicGeometry.RingedSpace.inverseImage X i).IsSheaf hi x hx)
     exact fun _ => ⟨0, hss.elim _ _⟩
 
 /-- A morphism of `𝒪_X`-modules carries sections supported on `Z` to sections supported on `Z`,
@@ -108,7 +108,7 @@ noncomputable def supportedSectionsMap {X : RingedSpace.{u, u}} (Z : Set X.carri
   ⟨PresheafOfModules.homMk
     { app := fun U => AddCommGrpCat.ofHom <| AddMonoidHom.mk'
         (fun s => ⟨f.val.app U s.val, fun _ hx =>
-          s.property (RingedSpace.ModuleSheaf.suppSection_map_subset
+          s.property (AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_map_subset
             (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)
             (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G) f.val (unop U) s.val hx)⟩)
         (fun a b => Subtype.ext (map_add (ConcreteCategory.hom (f.val.app U)) a.val b.val))
@@ -160,7 +160,7 @@ theorem supportedSectionsSheafι_naturality {X : RingedSpace.{u, u}} (Z : Set X.
 /-- A section of a sheaf of modules whose germ vanishes at every point of its open set is zero:
 it vanishes on a covering of that open set, and the sheaf condition does the rest. -/
 private theorem section_eq_zero_of_sectionGerm_eq_zero {X : RingedSpace.{u, u}}
-    (F : RingedSpace.ModuleSheaf.{u} X) (U : Opens X.carrier)
+    (F : AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X) (U : Opens X.carrier)
     (s : F.toPresheaf.obj (op U))
     (hs : ∀ (x : X.carrier) (hx : x ∈ U), F.sectionGerm U x hx s = 0) :
     s = 0 := by
@@ -184,20 +184,20 @@ theorem germ_eq_zero_of_mem_kernelIdeal (X : RingedSpace.{u, u}) (Z : Set X.carr
     (U : Opens X.carrier)
     (a : (structureSheafRing X).obj.obj (op U))
     (ha : a ∈ Stacks.Tag08KS.kernelIdeal
-      (RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z)) U)
+      (AlgebraicGeometry.RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z)) U)
     (x : X.carrier) (hx : x ∈ U) (hxZ : x ∈ Z) :
     X.presheaf.germ U x hx a = 0 := by
   set j := ClosedImmersionSheaves.closedSubsetInclusion Z
-  set i := RingedSpace.inverseImageProjection X j
+  set i := AlgebraicGeometry.RingedSpace.inverseImageProjection X j
   have hinj : Function.Injective
-      (i.hom.stalkMap (⟨x, hxZ⟩ : (RingedSpace.inverseImage X j).carrier)) :=
+      (i.hom.stalkMap (⟨x, hxZ⟩ : (AlgebraicGeometry.RingedSpace.inverseImage X j).carrier)) :=
     ((ConcreteCategory.isIso_iff_bijective _).mp
-      (RingedSpace.isIso_stalkMap_inverseImageProjection X j ⟨x, hxZ⟩)).1
+      (AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection X j ⟨x, hxZ⟩)).1
   have hgerm := AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply i.hom U
-    (⟨x, hxZ⟩ : (RingedSpace.inverseImage X j).carrier) hx a
+    (⟨x, hxZ⟩ : (AlgebraicGeometry.RingedSpace.inverseImage X j).carrier) hx a
   have ha0 : (ConcreteCategory.hom (i.hom.c.app (op U))) a = 0 := ha
   have hz : (ConcreteCategory.hom (i.hom.stalkMap
-      (⟨x, hxZ⟩ : (RingedSpace.inverseImage X j).carrier)))
+      (⟨x, hxZ⟩ : (AlgebraicGeometry.RingedSpace.inverseImage X j).carrier)))
       ((ConcreteCategory.hom (X.presheaf.germ U x hx)) a) = 0 :=
     hgerm.trans (by rw [ha0, map_zero])
   exact hinj (hz.trans (map_zero _).symm)
@@ -209,7 +209,7 @@ supported section has vanishing germs off `Z`, so the product has no nonvanishin
 theorem isAnnihilatedByKernelIdeal_supportedSectionsSheaf (X : RingedSpace.{u, u})
     (Z : Set X.carrier) (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     Stacks.Tag08KS.IsAnnihilatedByKernelIdeal
-      (RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z))
+      (AlgebraicGeometry.RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z))
       (supportedSectionsSheaf Z F).1 := by
   intro U a ha m
   have hinj : Function.Injective
@@ -240,7 +240,7 @@ theorem isAnnihilatedByKernelIdeal_supportedSectionsSheaf (X : RingedSpace.{u, u
 spaces. -/
 theorem isClosedEmbedding_closedSubsetInclusion (X : RingedSpace.{u, u}) (Z : Set X.carrier)
     (hZ : IsClosed Z) :
-    Topology.IsClosedEmbedding (RingedSpace.inverseImageProjection X
+    Topology.IsClosedEmbedding (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z)).hom.base :=
   hZ.isClosedEmbedding_subtypeVal
 
@@ -248,7 +248,7 @@ theorem isClosedEmbedding_closedSubsetInclusion (X : RingedSpace.{u, u}) (Z : Se
 space is fully faithful. -/
 noncomputable def fullyFaithfulModulePushforwardClosedSubset (X : RingedSpace.{u, u})
     (Z : Set X.carrier) (hZ : IsClosed Z) :
-    (modulePushforward (RingedSpace.inverseImageProjection X
+    (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z))).FullyFaithful :=
   have := Stacks.Tag08KS.modulePushforward_full _
     (isClosedEmbedding_closedSubsetInclusion X Z hZ)
@@ -263,7 +263,7 @@ from `Z`: it lies in the essential image of `i_*`, being annihilated by the kern
 comorphism of `i`. -/
 theorem supportedSectionsSheaf_mem_modulePushforward_essImage (X : RingedSpace.{u, u})
     (Z : Set X.carrier) (hZ : IsClosed Z) (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
-    (modulePushforward (RingedSpace.inverseImageProjection X
+    (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z))).essImage
       ((supportedSectionsSheaf Z F).1) :=
   (Stacks.Tag08KS.modulePushforward_essImage_iff_kernelIdeal_annihilates _
@@ -279,12 +279,12 @@ property that its pushforward to `X` is the supported-sections subsheaf. -/
 noncomputable def supportedSectionsOnClosedFunctor (X : RingedSpace.{u, u}) (Z : Set X.carrier)
     (hZ : IsClosed Z) :
     _root_.SheafOfModules.{u} (structureSheafRing X) ⥤
-      _root_.SheafOfModules.{u} (structureSheafRing (RingedSpace.inverseImage X
+      _root_.SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.RingedSpace.inverseImage X
         (ClosedImmersionSheaves.closedSubsetInclusion Z))) :=
   haveI := (fullyFaithfulModulePushforwardClosedSubset X Z hZ).full
   haveI := (fullyFaithfulModulePushforwardClosedSubset X Z hZ).faithful
   Functor.essImage.liftFunctor (supportedSectionsFunctor X Z)
-    (modulePushforward (RingedSpace.inverseImageProjection X
+    (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z)))
     (fun F => supportedSectionsSheaf_mem_modulePushforward_essImage X Z hZ F)
 
@@ -293,13 +293,13 @@ on `Z`, naturally in the module. -/
 noncomputable def supportedSectionsOnClosedFunctor_comp_modulePushforward_iso
     (X : RingedSpace.{u, u}) (Z : Set X.carrier) (hZ : IsClosed Z) :
     supportedSectionsOnClosedFunctor X Z hZ ⋙
-        modulePushforward (RingedSpace.inverseImageProjection X
+        modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
           (ClosedImmersionSheaves.closedSubsetInclusion Z)) ≅
       supportedSectionsFunctor X Z :=
   haveI := (fullyFaithfulModulePushforwardClosedSubset X Z hZ).full
   haveI := (fullyFaithfulModulePushforwardClosedSubset X Z hZ).faithful
   Functor.essImage.liftFunctorCompIso (supportedSectionsFunctor X Z)
-    (modulePushforward (RingedSpace.inverseImageProjection X
+    (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z)))
     (fun F => supportedSectionsSheaf_mem_modulePushforward_essImage X Z hZ F)
 
@@ -314,8 +314,8 @@ noncomputable def liftToSupportedSectionsSheaf {X : RingedSpace.{u, u}} (Z : Set
   ⟨PresheafOfModules.homMk
     { app := fun U => AddCommGrpCat.ofHom <| AddMonoidHom.mk'
         (fun s => ⟨f.val.app U s, fun _ hx =>
-          ⟨hG ((RingedSpace.ModuleSheaf.mem_supp_iff _ _).2 ⟨unop U, s,
-            RingedSpace.ModuleSheaf.suppSection_map_subset
+          ⟨hG ((AlgebraicGeometry.RingedSpace.ModuleSheaf.mem_supp_iff _ _).2 ⟨unop U, s,
+            AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_map_subset
               (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G)
               (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F) f.val (unop U) s hx⟩),
             hx.1⟩⟩)
@@ -338,10 +338,10 @@ theorem liftToSupportedSectionsSheaf_comp {X : RingedSpace.{u, u}} (Z : Set X.ca
 away from `Z` the stalks of `i_* A` are terminal. -/
 theorem supp_modulePushforward_subset (X : RingedSpace.{u, u}) (Z : Set X.carrier)
     (hZ : IsClosed Z)
-    (A : _root_.SheafOfModules.{u} (structureSheafRing (RingedSpace.inverseImage X
+    (A : _root_.SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.RingedSpace.inverseImage X
       (ClosedImmersionSheaves.closedSubsetInclusion Z)))) :
     (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
-      ((modulePushforward (RingedSpace.inverseImageProjection X
+      ((modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
         (ClosedImmersionSheaves.closedSubsetInclusion Z))).obj A)).supp ⊆ Z := by
   intro x hx
   by_contra hxZ
@@ -352,7 +352,7 @@ theorem supp_modulePushforward_subset (X : RingedSpace.{u, u}) (Z : Set X.carrie
     rintro ⟨z, rfl⟩
     exact hxZ z.property
   have hterm : IsTerminal ((AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
-      ((modulePushforward (RingedSpace.inverseImageProjection X
+      ((modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
         (ClosedImmersionSheaves.closedSubsetInclusion Z))).obj A)).abPresheaf.stalk x) :=
     ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
       (ClosedImmersionSheaves.closedSubsetInclusion Z) A.isSheaf
@@ -368,13 +368,13 @@ left adjoint to the functor `H_Z` of sections supported on `Z`. -/
 @[stacks 0G6P]
 noncomputable def modulePushforward_supportedSectionsOnClosed_adjunction (X : RingedSpace.{u, u})
     (Z : Set X.carrier) (hZ : IsClosed Z) :
-    modulePushforward (RingedSpace.inverseImageProjection X
+    modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
         (ClosedImmersionSheaves.closedSubsetInclusion Z)) ⊣
       supportedSectionsOnClosedFunctor X Z hZ := by
-  let MZ := _root_.SheafOfModules.{u} (structureSheafRing (RingedSpace.inverseImage X
+  let MZ := _root_.SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.RingedSpace.inverseImage X
     (ClosedImmersionSheaves.closedSubsetInclusion Z)))
   let MX := _root_.SheafOfModules.{u} (structureSheafRing X)
-  let P : MZ ⥤ MX := modulePushforward (RingedSpace.inverseImageProjection X
+  let P : MZ ⥤ MX := modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
     (ClosedImmersionSheaves.closedSubsetInclusion Z))
   let R : MX ⥤ MZ := supportedSectionsOnClosedFunctor X Z hZ
   let S : MX ⥤ MX := supportedSectionsFunctor X Z

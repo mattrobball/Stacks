@@ -116,7 +116,7 @@ the coproduct. -/
 theorem epi_sigmaDesc_sheafifiedYoneda_iff {C : Type u} [SmallCategory C]
     (J : GrothendieckTopology C) {X : C} {ι : Type u} (Y : ι → C) (f : (i : ι) → Y i ⟶ X) :
     Sieve.ofArrows Y f ∈ J X ↔
-      Epi (Sigma.desc fun i : ι => (Sheaf.sheafifiedYoneda J).map (f i)) := by
+      Epi (Sigma.desc fun i : ι => (CategoryTheory.Sheaf.sheafifiedYoneda J).map (f i)) := by
   let eCop := (asIso (sigmaComparison (presheafToSheaf J (Type u))
     (fun i : ι => uliftYoneda.{u}.obj (Y i)))).symm
   let p₀ : (∐ fun i : ι => uliftYoneda.{u}.obj (Y i)) ⟶ uliftYoneda.{u}.obj X :=
@@ -199,7 +199,7 @@ section Adjoint
 variable {C D : Type u} [SmallCategory C] [SmallCategory D] (J : GrothendieckTopology C)
   [J.Subcanonical] (K : GrothendieckTopology D) (H : Sheaf K (Type u) ⥤ Sheaf J (Type u))
   [H.IsLeftAdjoint]
-  (h : ∀ V, IsRepresentableSheaf J (H.obj ((Sheaf.sheafifiedYoneda K).obj V)))
+  (h : ∀ V, IsRepresentableSheaf J (H.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V)))
 
 /-- The sections of a sheaf `P` on `C` over the object representing `H(h_V^#)` are the sections
 over `V` of the value at `P` of the right adjoint of `H`.
@@ -207,12 +207,12 @@ over `V` of the value at `P` of the right adjoint of `H`.
 Both are the morphisms `H(h_V^#) ⟶ P`: on the left by Yoneda on the site `C`, on the right by
 the adjunction followed by Yoneda on the site `D`. -/
 noncomputable def representedSectionEquiv (V : D) (P : Sheaf J (Type u)) :
-    P.obj.obj (Opposite.op ((representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).obj V)) ≃
+    P.obj.obj (Opposite.op ((representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).obj V)) ≃
       (H.rightAdjoint.obj P).obj.obj (Opposite.op V) := by
-  let e := representedFunctorIso J (Sheaf.sheafifiedYoneda K ⋙ H) h
+  let e := representedFunctorIso J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
   let precomp :
-      (J.yoneda.obj ((representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).obj V) ⟶ P) ≃
-        ((H.obj ((Sheaf.sheafifiedYoneda K).obj V)) ⟶ P) :=
+      (J.yoneda.obj ((representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).obj V) ⟶ P) ≃
+        ((H.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V)) ⟶ P) :=
     { toFun := fun f => e.hom.app V ≫ f
       invFun := fun f => e.inv.app V ≫ f
       left_inv := fun f => by
@@ -221,45 +221,45 @@ noncomputable def representedSectionEquiv (V : D) (P : Sheaf J (Type u)) :
         simpa only [Functor.comp_obj] using Iso.hom_inv_id_app_assoc e V f }
   exact Equiv.trans (GrothendieckTopology.yonedaEquiv J).symm
     (Equiv.trans precomp <| Equiv.trans
-      ((Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V) P)
-      (Sheaf.sectionEquiv K))
+      ((Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) P)
+      (CategoryTheory.Sheaf.sectionEquiv K))
 
 /-- Restriction of a sheaf on `C` along the functor reading off the representing objects is the
 value at that sheaf of the right adjoint of `H`. -/
 noncomputable def representedRestrictionIso (P : Sheaf J (Type u)) :
-    (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).op ⋙ P.obj ≅
+    (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).op ⋙ P.obj ≅
       (H.rightAdjoint.obj P).obj := by
   classical
-  let U := representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h
-  let e := representedFunctorIso J (Sheaf.sheafifiedYoneda K ⋙ H) h
+  let U := representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
+  let e := representedFunctorIso J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
   refine NatIso.ofComponents (fun V => Equiv.toIso (representedSectionEquiv J K H h V.unop P)) ?_
   intro V V' k
   ext x
   change representedSectionEquiv J K H h V'.unop P (P.obj.map (U.map k.unop).op x) =
     (H.rightAdjoint.obj P).obj.map k (representedSectionEquiv J K H h V.unop P x)
   simp only [representedSectionEquiv, Equiv.trans_apply]
-  change (Sheaf.sectionEquiv K (X := V'.unop) (F := H.rightAdjoint.obj P)) _ =
+  change (CategoryTheory.Sheaf.sectionEquiv K (X := V'.unop) (F := H.rightAdjoint.obj P)) _ =
     (H.rightAdjoint.obj P).obj.map k.unop.op
-      ((Sheaf.sectionEquiv K (X := V.unop) (F := H.rightAdjoint.obj P)) _)
-  rw [← Sheaf.sectionEquiv_map_comp (J := K) (i := k.unop)]
-  apply congrArg (Sheaf.sectionEquiv K)
-  change (Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V'.unop) P
+      ((CategoryTheory.Sheaf.sectionEquiv K (X := V.unop) (F := H.rightAdjoint.obj P)) _)
+  rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp (J := K) (i := k.unop)]
+  apply congrArg (CategoryTheory.Sheaf.sectionEquiv K)
+  change (Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V'.unop) P
       (e.hom.app V'.unop ≫ J.yonedaEquiv.symm (P.obj.map (U.map k.unop).op x)) =
-    (Sheaf.sheafifiedYoneda K).map k.unop ≫
-      (Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V.unop) P
+    (CategoryTheory.Sheaf.sheafifiedYoneda K).map k.unop ≫
+      (Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V.unop) P
         (e.hom.app V.unop ≫ J.yonedaEquiv.symm x)
   rw [GrothendieckTopology.yonedaEquiv_symm_map, ← Category.assoc]
-  change (Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V'.unop) P
+  change (Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V'.unop) P
       ((e.hom.app V'.unop ≫ (U ⋙ J.yoneda).map k.unop) ≫ J.yonedaEquiv.symm x) = _
   rw [← e.hom.naturality (k.unop)]
   simpa only [Functor.comp_map, Category.assoc] using
     (Adjunction.homEquiv_naturality_left (Adjunction.ofIsLeftAdjoint H)
-      ((Sheaf.sheafifiedYoneda K).map k.unop) (e.hom.app V.unop ≫ J.yonedaEquiv.symm x))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda K).map k.unop) (e.hom.app V.unop ≫ J.yonedaEquiv.symm x))
 
 /-- The functor reading off the representing objects of a left adjoint is continuous: restriction
 along it carries a sheaf to the value of the right adjoint of `H`, which is a sheaf. -/
 theorem representedFunctor_isContinuous :
-    (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).IsContinuous K J := by
+    (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).IsContinuous K J := by
   classical
   refine ⟨fun P => ?_⟩
   rw [← isSheaf_iff_isSheaf_of_type]
@@ -269,12 +269,12 @@ theorem representedFunctor_isContinuous :
 /-- The pushforward of sheaves along the functor reading off the representing objects is the
 right adjoint of `H`. -/
 noncomputable def representedPushforwardIso
-    [Functor.IsContinuous (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h) K J] :
-    (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).sheafPushforwardContinuous
+    [Functor.IsContinuous (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h) K J] :
+    (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).sheafPushforwardContinuous
         (Type u) K J ≅ H.rightAdjoint := by
   classical
-  let U := representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h
-  let e := representedFunctorIso J (Sheaf.sheafifiedYoneda K ⋙ H) h
+  let U := representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
+  let e := representedFunctorIso J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
   refine NatIso.ofComponents (fun P => ?_) ?_
   · let eP := representedRestrictionIso J K H h P
     exact ⟨ObjectProperty.homMk eP.hom, ObjectProperty.homMk eP.inv,
@@ -288,22 +288,22 @@ noncomputable def representedPushforwardIso
       (ConcreteCategory.hom ((H.rightAdjoint.map f).hom.app V))
         (representedSectionEquiv J K H h V.unop P x)
     simp only [representedSectionEquiv, Equiv.trans_apply]
-    rw [← Sheaf.sectionEquiv_comp]
-    apply congrArg (Sheaf.sectionEquiv K)
+    rw [← CategoryTheory.Sheaf.sectionEquiv_comp]
+    apply congrArg (CategoryTheory.Sheaf.sectionEquiv K)
     rw [← GrothendieckTopology.yonedaEquiv_symm_naturality_right]
-    change (Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V.unop) Q
+    change (Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V.unop) Q
         (e.hom.app V.unop ≫ (J.yonedaEquiv.symm x ≫ f)) =
-      (Adjunction.ofIsLeftAdjoint H).homEquiv ((Sheaf.sheafifiedYoneda K).obj V.unop) P
+      (Adjunction.ofIsLeftAdjoint H).homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V.unop) P
         (e.hom.app V.unop ≫ J.yonedaEquiv.symm x) ≫ H.rightAdjoint.map f
     rw [← Category.assoc, Adjunction.homEquiv_naturality_right]
 
 /-- The pullback of sheaves along the functor reading off the representing objects is `H` itself:
 both are left adjoint to `representedPushforwardIso`. -/
 noncomputable def representedPullbackIso
-    [Functor.IsContinuous (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h) K J] :
-    (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).sheafPullback (Type u) K J ≅ H :=
+    [Functor.IsContinuous (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h) K J] :
+    (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).sheafPullback (Type u) K J ≅ H :=
   Adjunction.leftAdjointUniq
-    ((representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).sheafAdjunctionContinuous
+    ((representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).sheafAdjunctionContinuous
       (Type u) K J)
     ((Adjunction.ofIsLeftAdjoint H).ofNatIsoRight (representedPushforwardIso J K H h).symm)
 
@@ -334,7 +334,7 @@ theorem epi_sigmaDesc_natIso_iff {C : Type*} {A : Type*} [Category C] [Category 
 /-- For a subcanonical topology the sheafified Yoneda embedding is the Yoneda embedding into
 sheaves: the sheafification of a representable presheaf is that presheaf. -/
 noncomputable def sheafifiedYonedaIsoYoneda {C : Type u} [SmallCategory C]
-    (J : GrothendieckTopology C) [J.Subcanonical] : Sheaf.sheafifiedYoneda J ≅ J.yoneda :=
+    (J : GrothendieckTopology C) [J.Subcanonical] : CategoryTheory.Sheaf.sheafifiedYoneda J ≅ J.yoneda :=
   (Functor.isoWhiskerRight (GrothendieckTopology.uliftYonedaCompSheafToPresheaf.{u} J).symm
       (presheafToSheaf J (Type u))) ≪≫
     Functor.associator _ _ _ ≪≫
@@ -356,11 +356,11 @@ theorem representedFunctor_isDenseSubsite {C D : Type u} [SmallCategory C] [Smal
     (J : GrothendieckTopology C) [J.Subcanonical] [HasFiniteLimits C]
     (K : GrothendieckTopology D) [K.Subcanonical] (H : Sheaf K (Type u) ⥤ Sheaf J (Type u))
     [H.IsEquivalence]
-    (h : ∀ V, IsRepresentableSheaf J (H.obj ((Sheaf.sheafifiedYoneda K).obj V))) :
-    (representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h).IsDenseSubsite K J := by
-  let U := representedFunctor J (Sheaf.sheafifiedYoneda K ⋙ H) h
+    (h : ∀ V, IsRepresentableSheaf J (H.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V))) :
+    (representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h).IsDenseSubsite K J := by
+  let U := representedFunctor J (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ H) h
   let Q := J.yoneda ⋙ H.asEquivalence.inverse
-  let e : U ⋙ Q ≅ Sheaf.sheafifiedYoneda K :=
+  let e : U ⋙ Q ≅ CategoryTheory.Sheaf.sheafifiedYoneda K :=
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (representedFunctorIso J _ h).symm H.asEquivalence.inverse ≪≫
     Functor.associator _ _ _ ≪≫
@@ -368,7 +368,7 @@ theorem representedFunctor_isDenseSubsite {C D : Type u} [SmallCategory C] [Smal
   let : PreservesLimitsOfShape WalkingCospan Q := by
     dsimp [Q]
     infer_instance
-  obtain ⟨L, hL, _, hU, _⟩ := GrothendieckTopology.exists_isDenseSubsite_subcanonical K Q U e
+  obtain ⟨L, hL, _, hU, _⟩ := CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical K Q U e
   have hLJ : L = J := by
     ext V S
     obtain ⟨ι, Y, f, rfl⟩ := S.exists_eq_ofArrows

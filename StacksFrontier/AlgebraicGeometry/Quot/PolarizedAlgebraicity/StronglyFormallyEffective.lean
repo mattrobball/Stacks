@@ -34,13 +34,15 @@ object over `Spec(lim Rₙ)`.
 * [Stacks Project, Tag 0D4V](https://stacks.math.columbia.edu/tag/0D4V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Ample
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Ample
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedAlgebraicity
+open scoped _root_.AlgebraicGeometry
 
 /-- The forgetful functor from commutative `Λ`-algebras to commutative rings preserves
 limits. -/
@@ -64,14 +66,14 @@ def isLimit_forget₂_mapCone {Λ : Type u} [CommRing Λ] {J : Type} [SmallCateg
     preservesLimitsOfSize_shrink _
   isLimitOfPreserves _ hc
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **`𝒫olarized` is strongly formally effective.** A system of
 polarized families over the spectra of an inverse system of algebras with surjective transition
 maps and locally nilpotent kernels is algebraized over the spectrum of the limit, and the
 algebraization, with its identifications on the levels, is the cocone of `𝒫olarized` lifting the
 given cocone of base schemes. -/
-theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetherian S] :
+theorem isStronglyFormallyEffective_polarizedSliceProjection [AlgebraicGeometry.IsLocallyNoetherian S] :
     Deformation.Artin.IsStronglyFormallyEffective B S hS (polarizedSliceProjection B hS hT)
       (polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal hT) := by
   rintro Λ _ chart _ R cR hcR hsurj hnil ξ ⟨⟨ptl, ⟨⟨⟩⟩, pth⟩, ι⟩ e eLimit he heLimit -
@@ -79,21 +81,21 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
   let A : ℕᵒᵖ ⥤ CommRingCat.{u} := R ⋙ forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}
   have hA := isLimit_forget₂_mapCone hcR
   let g : ∀ n : ℕ, n ⟶ n + 1 := fun n => homOfLE (Nat.le_succ n)
-  let X : ℕ → Scheme.{u} := fun n => (ξ.obj n).total
-  let e₁ : ∀ n, B.inclusion.obj (ξ.obj n).base ≅ Spec (A.obj (op n)) := e
-  let f : ∀ n, X n ⟶ Spec (A.obj (op n)) := fun n => (ξ.obj n).toBase ≫ (e₁ n).hom
+  let X : ℕ → AlgebraicGeometry.Scheme.{u} := fun n => (ξ.obj n).total
+  let e₁ : ∀ n, B.inclusion.obj (ξ.obj n).base ≅ AlgebraicGeometry.Spec (A.obj (op n)) := e
+  let f : ∀ n, X n ⟶ AlgebraicGeometry.Spec (A.obj (op n)) := fun n => (ξ.obj n).toBase ≫ (e₁ n).hom
   have hbase : ∀ {m n : ℕ} (k : m ⟶ n),
-      B.inclusion.map (ξ.map k).baseMap ≫ (e₁ n).hom = (e₁ m).hom ≫ Spec.map (A.map k.op) :=
+      B.inclusion.map (ξ.map k).baseMap ≫ (e₁ n).hom = (e₁ m).hom ≫ AlgebraicGeometry.Spec.map (A.map k.op) :=
     fun k => he k
   have hpb : ∀ n, IsPullback (ξ.map (g n)).totalMap (f n) (f (n + 1))
-      (Spec.map (A.map (g n).op)) := fun n =>
+      (AlgebraicGeometry.Spec.map (A.map (g n).op)) := fun n =>
     (ξ.map (g n)).cartesian.of_iso (Iso.refl _) (Iso.refl _) (e₁ n) (e₁ (n + 1)) (by simp)
       (by simp [f]) (by simp [f]) (hbase (g n))
-  have hproper : ∀ n, IsProper (f n) := fun n => by
+  have hproper : ∀ n, AlgebraicGeometry.IsProper (f n) := fun n => by
     have := (ξ.obj n).proper
     dsimp only [f]
     infer_instance
-  have hflat : ∀ n, Flat (f n) := fun n => by
+  have hflat : ∀ n, AlgebraicGeometry.Flat (f n) := fun n => by
     have := (ξ.obj n).flat
     dsimp only [f]
     infer_instance
@@ -103,7 +105,7 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
   have hL : ∀ n, IsInvertibleModule (X n) (ξ.obj n).lineBundle := fun n => (ξ.obj n).invertible
   have hample : IsAmple (X 0) (ξ.obj 0).lineBundle := by
     let := hL 0
-    have : IsAffine (B.inclusion.obj (ξ.obj 0).base) := IsAffine.of_isIso (e₁ 0).hom
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (ξ.obj 0).base) := AlgebraicGeometry.IsAffine.of_isIso (e₁ 0).hom
     exact (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple _ _).mp
       (ξ.obj 0).relativelyAmple
   have hnil' : ∀ n : ℕ, RingHom.ker (A.map (g n).op).hom ≤ nilradical (A.obj (op (n + 1))) :=
@@ -116,8 +118,8 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
   have := hflatY
   let ε : (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj cR.pt ≅ limit A :=
     hA.conePointUniqueUpToIso (limit.isLimit A)
-  let e₀ : Spec (limit A) ≅ B.inclusion.obj ptl := Scheme.Spec.mapIso ε.op ≪≫ eLimit.symm
-  have : IsAffine (B.inclusion.obj ptl) := IsAffine.of_isIso e₀.inv
+  let e₀ : AlgebraicGeometry.Spec (limit A) ≅ B.inclusion.obj ptl := AlgebraicGeometry.Scheme.Spec.mapIso ε.op ≪≫ eLimit.symm
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj ptl) := AlgebraicGeometry.IsAffine.of_isIso e₀.inv
   let x : PolarizedFamily B :=
     { base := ptl
       total := Y
@@ -131,16 +133,16 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
       invertible := hℒ
       relativelyAmple := (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple _ _).mpr
         hampleY }
-  have hπ : ∀ n : ℕ, Spec.map (limit.π A (op n)) ≫ e₀.hom =
+  have hπ : ∀ n : ℕ, AlgebraicGeometry.Spec.map (limit.π A (op n)) ≫ e₀.hom =
       (e₁ n).inv ≫ B.inclusion.map (ι.app n).left := fun n => by
     have hε : ε.hom ≫ limit.π A (op n) =
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map (cR.π.app (op n)) :=
       hA.conePointUniqueUpToIso_hom_comp (limit.isLimit A) (op n)
-    have h1 : Spec.map (limit.π A (op n)) ≫ Spec.map ε.hom =
-        Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map (cR.π.app (op n))) := by
-      rw [← Spec.map_comp, hε]
+    have h1 : AlgebraicGeometry.Spec.map (limit.π A (op n)) ≫ AlgebraicGeometry.Spec.map ε.hom =
+        AlgebraicGeometry.Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map (cR.π.app (op n))) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, hε]
     simp only [e₀, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.op_hom,
-      Scheme.Spec_map, Quiver.Hom.unop_op]
+      AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op]
     rw [← Category.assoc, h1, Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
     exact (heLimit n).symm
   let L : ∀ n, ξ.obj n ⟶ x := fun n =>
@@ -157,9 +159,9 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
       simp only [Functor.const_obj_map, Over.comp_left] at h
       exact h
     · refine PolarizedFormal.heq_of_pullbackCongr_hom_app_comp (hj n) _ _ ?_
-      change (Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e' n =
-        (Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
-          (Scheme.Modules.pullback (ξ.map (g n)).totalMap).map (e' (n + 1)) ≫
+      change (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e' n =
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback (ξ.map (g n)).totalMap).map (e' (n + 1)) ≫
             (ξ.map (g n)).lineBundleIso.hom
       rw [← hcompat n, ← Category.assoc, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app,
         Category.id_comp]
@@ -168,3 +170,4 @@ theorem isStronglyFormallyEffective_polarizedSliceProjection [IsLocallyNoetheria
 end AlgebraicGeometry.PolarizedAlgebraicity
 
 end
+end Stacks

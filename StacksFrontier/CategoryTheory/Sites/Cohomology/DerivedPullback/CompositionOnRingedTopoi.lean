@@ -95,15 +95,15 @@ namespace AlgebraicGeometry.RingedToposSiteHom
 
 universe u
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
 
 /-- **Stacks 03CC** for the underlying continuous functors of two composable morphisms of ringed
 topoi: the composite is again a morphism of sites, so a composite of morphisms of ringed topoi is
 again a morphism of ringed topoi.  This is why the composition formula for derived pullback needs
 no hypothesis on `g.comp f`. -/
-theorem isMorphismOfSites_comp_u (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
-    (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J) :
-    (g.comp f).u.IsMorphismOfSites Z.J X.J :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u (f : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y) (g : Stacks.AlgebraicGeometry.RingedToposSiteHom Y Z)
+    (hmosf : (Stacks.CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (Stacks.CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J)) :
+    (Stacks.CategoryTheory.Functor.IsMorphismOfSites (g.comp f).u Z.J X.J) :=
   hmosg.comp hmosf
 
 variable
@@ -121,12 +121,12 @@ inverse images.
 Pullback of modules is defined as an abstract left adjoint, so there is no sectionwise formula
 to compare: the isomorphism is produced from the direct-image composition isomorphism
 `pushforwardToposCompIso` by uniqueness of left adjoints. -/
-noncomputable def pullbackToposCompIso (f : RingedToposSiteHom X Y)
-    (g : RingedToposSiteHom Y Z) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso (f : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y)
+    (g : Stacks.AlgebraicGeometry.RingedToposSiteHom Y Z) :
     g.pullbackTopos ⋙ f.pullbackTopos ≅ (g.comp f).pullbackTopos :=
   Adjunction.leftAdjointCompIso g.pullbackPushforwardAdjunctionTopos
     f.pullbackPushforwardAdjunctionTopos (g.comp f).pullbackPushforwardAdjunctionTopos
-    (pushforwardToposCompIso f g).symm
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm
 
 end AlgebraicGeometry.RingedToposSiteHom
 
@@ -138,14 +138,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 noncomputable section
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
 
 /-- The pullback-composition isomorphism of Stacks 0D6D, read on the unbounded homotopy
 categories of complexes of sheaves of modules. -/
@@ -153,7 +153,7 @@ def pullbackOnHomotopyCompIso :
     g.pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         f.pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ) ≅
       (g.comp f).pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ) :=
-  Functor.mapHomotopyCategoryCompIso (RingedToposSiteHom.pullbackToposCompIso f g)
+  Functor.mapHomotopyCategoryCompIso (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g)
     (ComplexShape.up ℤ)
 
 section Counit
@@ -209,7 +209,7 @@ Nothing happens on passage to the homotopy category: the underlying complex of `
 `Stacks.Sheaves.DerivedPullback.KFlatPullback.kFlat_pullbackComplex`, whose three inputs —
 Stacks 05VD, 0G6R and 0G7C — are all concluded in this tree; the flat-terms clause is Stacks
 05VD alone. -/
-theorem isKFlat_pullbackOnHomotopy (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+theorem isKFlat_pullbackOnHomotopy (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
     (K : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
       (ComplexShape.up ℤ))
     (hK : IsKFlat (Y := Z) K) :
@@ -218,12 +218,12 @@ theorem isKFlat_pullbackOnHomotopy (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
   refine ⟨?_, ?_⟩
   · exact (Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O _).1
       (Stacks.Sheaves.DerivedPullback.KFlatPullback.kFlat_pullbackComplex g hmosg
-        (RingedToposSiteHom.pullbackPreservesIsFlat g)
-        (RingedToposSiteHom.pullbackPreservesShortExact g)
+        (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat g)
+        (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesShortExact g)
         (Stacks.Sheaves.DerivedPullback.KFlatPullback.cyclesIsFlat Z) K.as
         ((Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Z.O K.as).2 hK.1) hK.2)
   · exact fun i => Stacks.Sheaves.DerivedPullback.KFlatPullback.isFlat_pullbackComplex_X g hmosg
-      (RingedToposSiteHom.pullbackPreservesIsFlat g) K.as hK.2 i
+      (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat g) K.as hK.2 i
 
 variable
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
@@ -235,12 +235,12 @@ variable
 
 This is `CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions` at the resolving datum
 of Stacks 06YS and Stacks 06YY, and it is the statement that such a complex computes `Lf^*`. -/
-theorem isIso_derivedPullbackComparison_app_of_isKFlat (hmosf : f.u.IsMorphismOfSites Y.J X.J)
+theorem isIso_derivedPullbackComparison_app_of_isKFlat (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (M : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (hM : IsKFlat (Y := Y) M) :
     IsIso ((derivedPullbackComparison f).app M) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (IsKFlat (Y := Y))
@@ -256,8 +256,8 @@ end KFlat
 section Main
 
 variable
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-  (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+  (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -304,7 +304,7 @@ theorem isLeftDerivedFunctor_derivedPullbackComp :
       (derivedPullbackCompCounit f g)
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
         (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
       (ComplexShape.up ℤ))
     (IsKFlat (Y := Z))
@@ -312,7 +312,7 @@ theorem isLeftDerivedFunctor_derivedPullbackComp :
     (pullbackOnHomotopy (g.comp f))
     (fun s hs hK hM =>
       Stacks.Cohomology.DerivedPullbackOnRingedTopoi.pullbackInvertsQuasiIso_isKFlat (g.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) s hs hK hM)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) s hs hK hM)
     DerivedCategory.Qh (derivedPullback g ⋙ derivedPullback f)
     (derivedPullbackCompCounit f g)
     (fun K hK => isIso_derivedPullbackCompCounit_app f g hmosf hmosg K hK)

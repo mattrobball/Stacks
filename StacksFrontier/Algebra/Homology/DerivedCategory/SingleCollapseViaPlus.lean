@@ -95,11 +95,13 @@ which those `ι_` lemmas are stated determine the **shape** of step 2.
 * [Stacks Project, Tag 05T5](https://stacks.math.columbia.edu/tag/05T5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u vB uB wA wB
 
@@ -129,7 +131,7 @@ Right acyclicity of `X` is, by definition, invertibility of the unit of `R⁺F` 
 theorem isIso_app_single_of_rightAcyclic
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
-    (X : A) (hX : F.rightAcyclic X) :
+    (X : A) (hX : (rightAcyclic F X)) :
     IsIso (α.app ((HomotopyCategory.singleFunctor A 0).obj X)) := by
   have h₁ : IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) := by
@@ -172,7 +174,7 @@ two single-functor coherences. -/
 def singleCollapse
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
-    (X : A) (hX : F.rightAcyclic X) :
+    (X : A) (hX : (rightAcyclic F X)) :
     RF.obj ((DerivedCategory.singleFunctor A 0).obj X) ⟶
       (DerivedCategory.singleFunctor B 0).obj (F.obj X) :=
   haveI := isIso_app_single_of_rightAcyclic F RF α hres X hX
@@ -185,7 +187,7 @@ def singleCollapse
 def singleCollapseIso
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
-    (X : A) (hX : F.rightAcyclic X) :
+    (X : A) (hX : (rightAcyclic F X)) :
     RF.obj ((DerivedCategory.singleFunctor A 0).obj X) ≅
       (DerivedCategory.singleFunctor B 0).obj (F.obj X) :=
   haveI := isIso_app_single_of_rightAcyclic F RF α hres X hX
@@ -198,7 +200,7 @@ def singleCollapseIso
 theorem singleCollapseIso_hom
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f)
-    (X : A) (hX : F.rightAcyclic X) :
+    (X : A) (hX : (rightAcyclic F X)) :
     (singleCollapseIso F RF α hres X hX).hom = singleCollapse F RF α hres X hX :=
   rfl
 
@@ -206,3 +208,4 @@ end CategoryTheory.Functor
 
 
 end
+end Stacks

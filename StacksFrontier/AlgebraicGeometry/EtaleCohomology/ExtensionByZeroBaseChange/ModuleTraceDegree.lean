@@ -32,16 +32,18 @@ multiplication by `d`. This is the module form of
 * [Stacks Project, Tag 03SH](https://stacks.math.columbia.edu/tag/03SH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {T' T : B.Scheme} (f : T' ⟶ T) [Etale (B.inclusion.map f)]
-  [IsFinite (B.inclusion.map f)] (Λ : Type v) [Ring Λ]
+variable (B : BigEtaleSite.{u}) {T' T : B.Scheme} (f : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map f)]
+  [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (Λ : Type v) [Ring Λ]
 
 /-- **The trace identity over a neighbourhood splitting `f`, for sheaves of modules.** If over
 the étale object `Q` of `T` the morphism `f` is described by the pairwise disjoint morphisms
@@ -54,15 +56,15 @@ theorem unit_comp_moduleTrace_app_of_cover
     (hcov : ∀ z : ((smallEtaleBaseChange B (SmallEtale.ofEtaleHom B f).obj.hom).obj Q).obj.left.obj,
       ∃ i, z ∈ Set.range (B.inclusion.map
         (smallEtaleLiftGraph B T.obj T.property (SmallEtale.ofEtaleHom B f) Q (φ i)).hom.left))
-    (hd : Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
+    (hd : _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
       (SmallEtale.ofEtaleHom B f) Q (φ i) (φ j)))
     (t : F.obj.obj (op Q)) :
     ((smallEtalePostcomposePushforwardAdjunction B f
         (ModuleCat.{max (u + 1) v} Λ)).unit.app F ≫
         (moduleTrace B T.obj T.property (SmallEtale.ofEtaleHom B f) Λ).app F).hom.app (op Q) t =
       Fintype.card ι • t := by
-  have : IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
-    IsSeparated.of_isAffineHom _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
+    AlgebraicGeometry.IsSeparated.of_isAffineHom _
   let U := SmallEtale.ofEtaleHom B f
   let Fg := forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}
   let F' := (moduleRestriction B T.obj T.property U Λ).obj F
@@ -74,7 +76,7 @@ theorem unit_comp_moduleTrace_app_of_cover
   have hu : u = F.obj.map (adjS.counit.app Q).op t := rfl
   have hsep : Presheaf.IsSeparated (SmallEtale.topology B T'.obj T'.property) (F'.obj ⋙ Fg) :=
     fun X S hS x y hxy => F'.isSeparated X S hS (x : F'.obj.obj (op X)) y fun Y g hg => hxy Y g hg
-  have hsum := Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
+  have hsum := CategoryTheory.Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
     (smallEtaleBaseChange B U.obj.hom) (SmallEtale.topology B T'.obj T'.property) (F'.obj ⋙ Fg)
     hsep (((moduleExtensionByZero B T.obj T.property U Λ).obj F').obj ⋙ Fg)
     (Functor.whiskerRight θ.hom Fg)
@@ -146,7 +148,7 @@ theorem moduleTrace_app_eq_sum_of_cover
     (hcov : ∀ z : ((smallEtaleBaseChange B (SmallEtale.ofEtaleHom B f).obj.hom).obj Q).obj.left.obj,
       ∃ i, z ∈ Set.range (B.inclusion.map
         (smallEtaleLiftGraph B T.obj T.property (SmallEtale.ofEtaleHom B f) Q (φ i)).hom.left))
-    (hd : Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
+    (hd : _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
       (SmallEtale.ofEtaleHom B f) Q (φ i) (φ j)))
     (s : F.obj.obj (op ((smallEtalePostcompose B T.obj T.property (SmallEtale.ofEtaleHom B f)).obj
       ((smallEtaleBaseChange B (SmallEtale.ofEtaleHom B f).obj.hom).obj Q)))) :
@@ -155,8 +157,8 @@ theorem moduleTrace_app_eq_sum_of_cover
         (φ i)).inv.op
         (((moduleRestriction B T.obj T.property (SmallEtale.ofEtaleHom B f) Λ).obj F).obj.map
           (smallEtaleLiftGraph B T.obj T.property (SmallEtale.ofEtaleHom B f) Q (φ i)).op s) := by
-  have : IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
-    IsSeparated.of_isAffineHom _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
+    AlgebraicGeometry.IsSeparated.of_isAffineHom _
   let U := SmallEtale.ofEtaleHom B f
   let Fg := forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}
   let F' := (moduleRestriction B T.obj T.property U Λ).obj F
@@ -164,7 +166,7 @@ theorem moduleTrace_app_eq_sum_of_cover
   let adjE := moduleExtensionByZeroAdjunction B T.obj T.property U Λ
   have hsep : Presheaf.IsSeparated (SmallEtale.topology B T'.obj T'.property) (F'.obj ⋙ Fg) :=
     fun X S hS x y hxy => F'.isSeparated X S hS (x : F'.obj.obj (op X)) y fun Y g hg => hxy Y g hg
-  have hsum := Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
+  have hsum := CategoryTheory.Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
     (smallEtaleBaseChange B U.obj.hom) (SmallEtale.topology B T'.obj T'.property) (F'.obj ⋙ Fg)
     hsep (((moduleExtensionByZero B T.obj T.property U Λ).obj F').obj ⋙ Fg)
     (Functor.whiskerRight θ.hom Fg)
@@ -216,7 +218,7 @@ theorem eq_moduleTrace_app_of_sum
       (∀ z : ((smallEtaleBaseChange B (SmallEtale.ofEtaleHom B f).obj.hom).obj Q).obj.left.obj,
         ∃ i, z ∈ Set.range (B.inclusion.map
           (smallEtaleLiftGraph B T.obj T.property (SmallEtale.ofEtaleHom B f) Q (φ i)).hom.left)) →
-      Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
+      _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
         (SmallEtale.ofEtaleHom B f) Q (φ i) (φ j)) →
       ∀ s : F.obj.obj
           (op ((smallEtalePostcompose B T.obj T.property (SmallEtale.ofEtaleHom B f)).obj
@@ -296,3 +298,4 @@ theorem unit_comp_moduleTrace_eq_nsmul (d : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

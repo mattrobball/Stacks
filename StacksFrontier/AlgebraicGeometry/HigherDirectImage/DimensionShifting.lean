@@ -163,11 +163,11 @@ image in the degrees `q` and `q + 1`,
 This is `rightDerivedShiftIso` read through `Stacks.DerivedIndexing.rightDerivedIso`, the
 comparison of the two indexings. -/
 def rightDerivedPlusShiftIso {S : ShortComplex X.Modules} (hS : S.ShortExact) (q : ℕ)
-    (h₁ : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj S.X₂))
-    (h₂ : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus ((q + 1 : ℕ) : ℤ)).obj
+    (h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj S.X₂))
+    (h₂ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((q + 1 : ℕ) : ℤ))).obj
       S.X₂)) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj S.X₃ ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus ((q + 1 : ℕ) : ℤ)).obj S.X₁ :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj S.X₃ ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((q + 1 : ℕ) : ℤ))).obj S.X₁ :=
   ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) q).app S.X₃).symm ≪≫
     rightDerivedShiftIso f hS q
       (h₁.of_iso

@@ -42,13 +42,15 @@ Corollary 1.2 its cohomology vanishes above `c(𝔭) = 2e - 1`. Since `ht 𝔭 +
   Theorem 1.1, Corollary 1.2, Lemmas 2.1 and 2.2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -61,7 +63,7 @@ variable (A : Type u) [CommRing A] [IsLocalRing A]
 subscheme of the Noetherian scheme `Spec A`, quasi-compact since `Spec A` is a Noetherian
 space. -/
 theorem isNoetherian_puncturedSpectrum [IsNoetherianRing A] :
-    IsNoetherian (Stacks.puncturedSpectrum A).toScheme := by
+    AlgebraicGeometry.IsNoetherian (Stacks.puncturedSpectrum A).toScheme := by
   have : CompactSpace (Stacks.puncturedSpectrum A).toScheme :=
     isCompact_iff_compactSpace.1 (TopologicalSpace.NoetherianSpace.isCompact _)
   exact ⟨⟩
@@ -141,7 +143,7 @@ theorem isTorsionVanishingBound_residueField_puncturedSpectrum {A : Type u} [Com
     IsLocalization.algEquiv (nonZeroDivisors (A ⧸ y.asIdeal)) _ _
   let c : CommRingCat.of (FractionRing (A ⧸ y.asIdeal)) ≅
       (Stacks.puncturedSpectrum A).toScheme.residueField x :=
-    eq.toRingEquiv.symm.toCommRingCatIso ≪≫ (Spec.residueFieldIso (.of A) y).symm ≪≫
+    eq.toRingEquiv.symm.toCommRingCatIso ≪≫ (Scheme.Spec.residueFieldIso (.of A) y).symm ≪≫
       asIso ((Stacks.puncturedSpectrum A).ι.residueFieldMap x)
   exact IsTorsionVanishingBound.of_iso (Scheme.Spec.mapIso c.op) hfrac
 
@@ -199,3 +201,4 @@ theorem puncturedSpectrumVanishingBound_of_fractionFieldVanishingBound
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -33,12 +33,12 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf 
 /-- **`lim M_n ⟶ ∏ M_n ⟶ ∏ M_n` is short exact for a tower of sheaves of modules whose transition
 maps are surjective on sections over enough objects.** -/
 theorem shortExact_inverseLimitSequence_of_surjective (P : ObjectProperty C)
-    (hP : J.HasEnoughObjects P) (M : ℕᵒᵖ ⥤ SheafOfModules.{t} R)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) (M : ℕᵒᵖ ⥤ SheafOfModules.{t} R)
     [HasProduct fun n : ℕ => M.obj ⟨n⟩] [HasLimit M]
     (hsurj : ∀ U : C, P U → ∀ n : ℕ,
       Function.Surjective ((M.map (homOfLE (Nat.le_succ n)).op).val.app (op U))) :
-    (inverseLimitSequence M).ShortExact := by
-  obtain ⟨hexact, hmono⟩ := inverseLimitSequence_exact_and_mono M
+    (CategoryTheory.inverseLimitSequence M).ShortExact := by
+  obtain ⟨hexact, hmono⟩ := CategoryTheory.inverseLimitSequence_exact_and_mono M
   refine { exact := hexact, mono_f := hmono, epi_g := ?_ }
   refine EpiMono.epi_of_surjective_of_hasEnoughObjects P hP _ fun U hU => ?_
   have : (SheafOfModules.evaluation R (op U)).Additive := ⟨rfl⟩
@@ -48,16 +48,16 @@ theorem shortExact_inverseLimitSequence_of_surjective (P : ObjectProperty C)
       (fun n : ℕ => M.obj ⟨n⟩)) := by
     rw [← PreservesProduct.iso_hom]
     infer_instance
-  have hev := map_inverseLimitSequence_g M (SheafOfModules.evaluation R (op U))
-  have h' : Epi (inverseLimitSequence (M ⋙ SheafOfModules.evaluation R (op U))).g :=
+  have hev := CategoryTheory.map_inverseLimitSequence_g M (SheafOfModules.evaluation R (op U))
+  have h' : Epi (CategoryTheory.inverseLimitSequence (M ⋙ SheafOfModules.evaluation R (op U))).g :=
     (CategoryTheory.Limits.shortExact_inverseLimitSequence_of_surjective
       (M ⋙ SheafOfModules.evaluation R (op U))
       (hsurj U hU)).epi_g
-  have hcomp : Epi ((SheafOfModules.evaluation R (op U)).map (inverseLimitSequence M).g ≫
+  have hcomp : Epi ((SheafOfModules.evaluation R (op U)).map (CategoryTheory.inverseLimitSequence M).g ≫
       piComparison (SheafOfModules.evaluation R (op U)) (fun n : ℕ => M.obj ⟨n⟩)) := by
     rw [hev]
     exact @epi_comp _ _ _ _ _ _ (@IsIso.epi_of_iso _ _ _ _ _ hiso) _ h'
-  have : Epi ((SheafOfModules.evaluation R (op U)).map (inverseLimitSequence M).g) :=
+  have : Epi ((SheafOfModules.evaluation R (op U)).map (CategoryTheory.inverseLimitSequence M).g) :=
     (@epi_comp_iff_of_isIso _ _ _ _ _ _ _ hiso).1 hcomp
   exact (ModuleCat.epi_iff_surjective _).1 this
 

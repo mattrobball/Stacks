@@ -47,15 +47,17 @@ equations with invertible discriminant and `H` the group scheme of coordinate ch
 * [Stacks Project, Tag 072R](https://stacks.math.columbia.edu/tag/072R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
-variable {S S' : Scheme.{u}}
+variable {S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Families which are locally restrictions of families with a fibre product -/
 
@@ -65,11 +67,11 @@ restrictions of `F` and `F'`, then `E` and `E'` have a fibre product. Over the p
 opens of the two presentations it is the base change of `P`
 (`RepresentsComparisons.ofComparisons`), and these glue
 (`exists_representsComparisons_of_openCover`). -/
-theorem exists_representsComparisons_of_hasLocalComparison {W W' P : Scheme.{u}}
+theorem exists_representsComparisons_of_hasLocalComparison {W W' P : AlgebraicGeometry.Scheme.{u}}
     {F : PointedFamily W} {F' : PointedFamily W'} (r : RepresentsComparisons F F' P)
     (E : PointedFamily S) (E' : PointedFamily S') (hE : ∀ s : S, HasLocalComparison F E s)
     (hE' : ∀ s : S', HasLocalComparison F' E' s) :
-    ∃ Q : Scheme.{u}, Nonempty (RepresentsComparisons E E' Q) := by
+    ∃ Q : AlgebraicGeometry.Scheme.{u}, Nonempty (RepresentsComparisons E E' Q) := by
   choose U hU x hx using hE
   choose U' hU' x' hx' using hE'
   refine exists_representsComparisons_of_openCover E E' U
@@ -85,7 +87,7 @@ fibre product `S ×_{𝓜₁,₁} S'`. -/
 @[stacks 072M]
 theorem exists_representsComparisons (E : PointedFamily S) (E' : PointedFamily S')
     (hE : E.IsElliptic) (hE' : E'.IsElliptic) :
-    ∃ P : Scheme.{u}, Nonempty (RepresentsComparisons E E' P) :=
+    ∃ P : AlgebraicGeometry.Scheme.{u}, Nonempty (RepresentsComparisons E E' P) :=
   exists_representsComparisons_of_hasLocalComparison
     Weierstrass.representsComparisons_coordinateChange E E'
     (Weierstrass.localWeierstrassAt_of_noetherian Weierstrass.localWeierstrassNoetherian E hE)
@@ -98,3 +100,4 @@ theorem keyFactHolds : KeyFactHolds.{u} := fun E E' hE hE' =>
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

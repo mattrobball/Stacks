@@ -78,9 +78,10 @@ Beauville--Laszlo theorem for algebras enters.
 * [Stacks Project, Tag 0F9S](https://stacks.math.columbia.edu/tag/0F9S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -98,30 +99,30 @@ section Canonical
 
 /-- The canonical morphism `U' ⟶ U` of the Beauville--Laszlo square. -/
 noncomputable abbrev canGU {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (B : BigFppfSite.{u}) (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f)))) : B.obj hU' ⟶ B.obj hU :=
   ⟨Spec.map (CommRingCat.ofHom (Localization.awayMap g f))⟩
 
 /-- The canonical morphism `U' ⟶ X'` of the Beauville--Laszlo square. -/
 noncomputable abbrev canGX' {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (B : BigFppfSite.{u}) (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hX' : B.Contains (Spec (.of R'))) : B.obj hU' ⟶ B.obj hX' :=
   ⟨Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away (g f))))⟩
 
 /-- The canonical morphism `U ⟶ X` of the Beauville--Laszlo square. -/
 noncomputable abbrev canJU {R : Type u} [CommRing R] (f : R)
-    (B : BigFppfSite.{u}) (hU : B.Contains (Spec (.of (Localization.Away f))))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX : B.Contains (Spec (.of R))) : B.obj hU ⟶ B.obj hX :=
   ⟨Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))⟩
 
 /-- The canonical morphism `X' ⟶ X` of the Beauville--Laszlo square. -/
 noncomputable abbrev canJX' {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R')
-    (B : BigFppfSite.{u}) (hX' : B.Contains (Spec (.of R')))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX' : B.Contains (Spec (.of R')))
     (hX : B.Contains (Spec (.of R))) : B.obj hX' ⟶ B.obj hX :=
   ⟨Spec.map (CommRingCat.ofHom g)⟩
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -143,7 +144,7 @@ noncomputable def canonicalAffineGlueableRestriction :
 
 /-- **Faithfulness**, from Stacks 0F9S. -/
 theorem canonicalAffineGlueableRestriction_faithful
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (hglue : IsGlueingPair g f) :
     (canonicalAffineGlueableRestriction g f B hU' hU hX' hX hcomm).Faithful := by
   constructor
   intro Y Z a b hab
@@ -168,12 +169,12 @@ noncomputable def affineGlueingEquivalenceOfParts
 identity is a one-member étale covering by an affine scheme. -/
 theorem isGlueableAlgebraicSpace_schemeSpace
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
-    (T : BigFppfOver B (Spec (.of R)) hX)
-    (hT : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (hglue : IsGlueingPair g f)
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of R)) hX)
+    (hT : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).obj T))
     (hT' : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX T) :
-    AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (schemeSpace T) := by
+    AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (AlgebraicGeometry.schemeSpace T) := by
   have hS0 : MorphismProperty.ContainsIdentities
       (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
@@ -185,29 +186,30 @@ theorem isGlueableAlgebraicSpace_schemeSpace
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hS2 : MorphismProperty.ContainsIdentities
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
-    MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B (Spec (.of R)) hX)
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
+    MorphismProperty.ContainsIdentities.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)
   have hS3 : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
-    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B (Spec (.of R)) hX)
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
+    MorphismProperty.RespectsIso.inverseImage _ (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)
   have hE2 : MorphismProperty.ContainsIdentities
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
-    MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B (Spec (.of R)) hX)
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
+    MorphismProperty.ContainsIdentities.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)
   have hE3 : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
-    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B (Spec (.of R)) hX)
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)) :=
+    MorphismProperty.RespectsIso.inverseImage _ (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX)
   refine (AlgebraicGeometry.Space.exists_etaleCovering_iff_isGlueable g f hglue B hX
-    (schemeSpace T)).1 ⟨PUnit.{u + 2}, fun _ => T, fun _ => 𝟙 _, ?_, fun _ => ⟨hT, hT'⟩⟩
+    (AlgebraicGeometry.schemeSpace T)).1 ⟨PUnit.{u + 2}, fun _ => T, fun _ => 𝟙 _, ?_, fun _ => ⟨hT, hT'⟩⟩
   exact AlgebraicGeometry.Space.isEtaleCovering_atlas B (Spec (.of R)) hX
-    (isAlgebraicSpace_yoneda B (Spec (.of R)) hX T)
-    (MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj T)))
-    (MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj T)))
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of R)) hX T)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj T)))
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj T)))
 
 end Canonical
 
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

@@ -55,7 +55,7 @@ factorization domain. The homogeneous ideal being `(F)`, the chart presentations
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 
 universe u
 
@@ -81,17 +81,17 @@ abbrev grading : ℕ → AddSubgroup (MvPolynomial (Fin 3) R ⧸ (equationIdeal 
   Stacks.HomogeneousIdeal.quotientGrading (equationIdeal F hF)
 
 /-- **The plane curve `V(F) = Proj (R[T₀, T₁, T₂]/(F))`.** -/
-abbrev scheme : Scheme.{u} := Proj (grading F hF)
+abbrev scheme : Scheme.{u} := AlgebraicGeometry.Proj (grading F hF)
 
 /-- The closed immersion `V(F) ⟶ ℙ²_R` induced by the quotient map. -/
-def embedding : scheme F hF ⟶ Proj (homogeneousSubmodule (Fin 3) R) :=
+def embedding : scheme F hF ⟶ AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) R) :=
   Proj.map (Stacks.HomogeneousIdeal.quotientMk (equationIdeal F hF))
-    (Proj.irrelevant_le_map_of_surjective _
+    (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
       (Stacks.HomogeneousIdeal.surjective_quotientMk _))
 
 /-- The embedding `V(F) ⟶ ℙ²_R` is a closed immersion. -/
 instance isClosedImmersion_embedding : IsClosedImmersion (embedding F hF) :=
-  Proj.isClosedImmersion_map_quotientMk _
+  AlgebraicGeometry.Proj.isClosedImmersion_map_quotientMk _
 
 /-- The structure morphism `V(F) ⟶ Spec R`: the embedding into `ℙ²_R` followed by the structure
 morphism of `ℙ²_R`. -/
@@ -107,7 +107,7 @@ instance isProper_toSpec : IsProper (toSpec F hF) := by
 /-- A coordinate `Tⱼ` does not divide `F` as soon as `F` does not vanish at a point whose `j`-th
 coordinate is zero. -/
 theorem not_X_dvd_of_eval_ne_zero {j : Fin 3} {v : Fin 3 → R} (hv : v j = 0)
-    (hFv : eval v F ≠ 0) : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F := by
+    (hFv : _root_.MvPolynomial.eval v F ≠ 0) : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F := by
   rintro ⟨q, rfl⟩
   simp [hv] at hFv
 
@@ -115,13 +115,13 @@ variable [IsDomain R] [UniqueFactorizationMonoid R] [IsNoetherianRing R]
 
 /-- **The homogeneous ideal of `V(F)` is `(F)`** as soon as some coordinate `Tⱼ` does not divide
 `F`. -/
-theorem idealOfClosedSubscheme_embedding (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F) :
+theorem idealOfClosedSubscheme_embedding (j : Fin 3) (hj : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F) :
     idealOfClosedSubscheme (homogeneousSubmodule (Fin 3) R) (embedding F hF) =
       Ideal.span {F} := by
   refine AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme_projMap_quotientMk_eq
-    _ (equationIdeal F hF) _ (adjoin_homogeneousSubmodule_one_eq_top (Fin 3) R) ?_
+    _ (equationIdeal F hF) _ (Stacks.MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin 3) R) ?_
   rintro x ⟨N, hN⟩
-  have hXN : (X j : MvPolynomial (Fin 3) R) ^ N ∈ homogeneousSubmodule (Fin 3) R N := by
+  have hXN : (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ^ N ∈ homogeneousSubmodule (Fin 3) R N := by
     rw [mem_homogeneousSubmodule]
     simpa using (isHomogeneous_X R j).pow N
   have h := hN _ hXN
@@ -153,7 +153,7 @@ theorem mem_homogeneousSubmodule_smul_one :
 
 /-- **The ring of the chart `V(F) ∩ D₊(Tₖ)` is `R[Y₀, Y₁]/(F(Tₖ = 1))`**, where the
 dehomogenization `F(Tₖ = 1)` is `Stacks.ProjectiveChart.dehomCoeff R k F`. -/
-def chartEquiv (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F) (k : Fin 3) :
+def chartEquiv (j : Fin 3) (hj : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F) (k : Fin 3) :
     (MvPolynomial (Fin 2) R ⧸ Ideal.span {Stacks.ProjectiveChart.dehomCoeff R k F}) ≃+*
       Γ(scheme F hF, chart F hF k) :=
   Stacks.ProjectiveChart.chartQuotientEquiv (embedding F hF) k F
@@ -161,7 +161,7 @@ def chartEquiv (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F) (k : F
 
 /-- The isomorphism `chartEquiv` carries the class of a constant `C r` to the pullback of `r` along
 the structure morphism. -/
-theorem chartEquiv_mk_C (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F) (k : Fin 3)
+theorem chartEquiv_mk_C (j : Fin 3) (hj : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F) (k : Fin 3)
     (r : R) :
     chartEquiv F hF j hj k (Ideal.Quotient.mk _ (C r)) =
       ((toSpec F hF).appLE ⊤ (chart F hF k) le_top).hom
@@ -171,7 +171,7 @@ theorem chartEquiv_mk_C (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ 
 
 /-- The structure morphism of `V(F)` is locally of finite presentation. -/
 theorem locallyOfFinitePresentation_toSpec (j : Fin 3)
-    (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F) :
+    (hj : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F) :
     LocallyOfFinitePresentation (toSpec F hF) :=
   Stacks.ProjectiveChart.locallyOfFinitePresentation_toSpec (embedding F hF) F
     (mem_homogeneousSubmodule_smul_one F hF) (idealOfClosedSubscheme_embedding F hF j hj)
@@ -181,7 +181,7 @@ of morphisms given affine-locally by the ring-map property `Q`, and `Q` holds fo
 `R`-algebras `R[Y₀, Y₁]/(F(Tₖ = 1))`, then `P` holds for `V(F) ⟶ Spec R`. -/
 theorem hasRingHomProperty_toSpec {P : MorphismProperty Scheme.{u}}
     {Q : ∀ {A B : Type u} [CommRing A] [CommRing B], (A →+* B) → Prop} [HasRingHomProperty P Q]
-    (j : Fin 3) (hj : ¬ (X j : MvPolynomial (Fin 3) R) ∣ F)
+    (j : Fin 3) (hj : ¬ (_root_.MvPolynomial.X j : MvPolynomial (Fin 3) R) ∣ F)
     (hQ : ∀ k : Fin 3, Q (algebraMap R
       (MvPolynomial (Fin 2) R ⧸ Ideal.span {Stacks.ProjectiveChart.dehomCoeff R k F}))) :
     P (toSpec F hF) := by

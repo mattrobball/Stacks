@@ -41,9 +41,10 @@ both to sheaf categories and to `Type w` in the guise of `Sh(pt)`.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace MorphismOfTopoi
 
@@ -123,3 +124,4 @@ end Prod
 end MorphismOfTopoi
 
 end
+end Stacks

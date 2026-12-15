@@ -126,13 +126,14 @@ stated about Stacks 065Z and localization anywhere in the library.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 open Stacks.ModuleSkyscraper (modulesStalkFunctor skyModulesFunctor skyModules
   modulesStalkSkyAdjunction)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso
@@ -141,8 +142,9 @@ open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (R : CommRingCat.{u}) (y : Spec R)
+variable (R : CommRingCat.{u}) (y : AlgebraicGeometry.Spec R)
 
 /-! ### The stalk of an associated sheaf over the local ring -/
 
@@ -155,18 +157,18 @@ proof is bijective; and `r : R` acts on such a section by scaling its value by t
 `r`, which is `AlgebraicGeometry.StructureSheaf.toStalk` applied to `r`. Both linearity
 obligations and both inverse laws therefore hold by `rfl`. -/
 public def specSkyscraperSectionsObjIso
-    (A : ModuleCat.{u} ((Spec R).presheaf.stalk y : Type u)) :
-    moduleSpecΓFunctor.obj (skyModules (Spec R) y A) ≅
-      (ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk R y).hom).obj A where
+    (A : ModuleCat.{u} ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) :
+    AlgebraicGeometry.moduleSpecΓFunctor.obj (skyModules (AlgebraicGeometry.Spec R) y A) ≅
+      (ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).obj A where
   hom := ModuleCat.ofHom
-    (X := moduleSpecΓFunctor.obj (skyModules (Spec R) y A))
-    (Y := (ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk R y).hom).obj A)
+    (X := AlgebraicGeometry.moduleSpecΓFunctor.obj (skyModules (AlgebraicGeometry.Spec R) y A))
+    (Y := (ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).obj A)
     { toFun := fun s => s ⟨trivial⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   inv := ModuleCat.ofHom
-    (X := (ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk R y).hom).obj A)
-    (Y := moduleSpecΓFunctor.obj (skyModules (Spec R) y A))
+    (X := (ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).obj A)
+    (Y := AlgebraicGeometry.moduleSpecΓFunctor.obj (skyModules (AlgebraicGeometry.Spec R) y A))
     { toFun := fun a => fun _ => a
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
@@ -177,8 +179,8 @@ public def specSkyscraperSectionsObjIso
 `specSkyscraperSectionsObjIso` as an isomorphism of functors; naturality is `rfl`, both sides
 applying the given linear map to the value of a section. -/
 public def specSkyscraperSectionsIso :
-    skyModulesFunctor (Spec R) y ⋙ moduleSpecΓFunctor ≅
-      ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk R y).hom :=
+    skyModulesFunctor (AlgebraicGeometry.Spec R) y ⋙ AlgebraicGeometry.moduleSpecΓFunctor ≅
+      ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom :=
   NatIso.ofComponents (specSkyscraperSectionsObjIso R y) (fun _ => by ext; rfl)
 
 /-- **Stacks 01HV over the local ring, functorially.** The stalk at `y` of the sheaf associated to
@@ -194,24 +196,24 @@ Both sides are left adjoints — `AlgebraicGeometry.tilde.adjunction` composed w
 `Stacks.TildeStalk.tildeStalkFunctorIso` over `𝒪_{Spec R,y}` instead of over the `RingCat`-valued
 stalk of the sheaf of rings; see the implementation notes for why it is not transported. -/
 public def tildeLocalRingStalkIso :
-    tilde.functor R ⋙ modulesStalkFunctor (Spec R) y ≅
-      ModuleCat.extendScalars.{u, u, u} (StructureSheaf.toStalk R y).hom :=
-  (((tilde.adjunction (R := R)).comp (modulesStalkSkyAdjunction (Spec R) y)).ofNatIsoRight
+    AlgebraicGeometry.tilde.functor R ⋙ modulesStalkFunctor (AlgebraicGeometry.Spec R) y ≅
+      ModuleCat.extendScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom :=
+  (((AlgebraicGeometry.tilde.adjunction (R := R)).comp (modulesStalkSkyAdjunction (AlgebraicGeometry.Spec R) y)).ofNatIsoRight
       (specSkyscraperSectionsIso R y)).leftAdjointUniq
-    (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (StructureSheaf.toStalk R y).hom)
+    (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk R y).hom)
 
 /-- **The germ map `R ⟶ 𝒪_{Spec R, y}` is flat.** It is the localization of `R` at the prime `y`
 by `AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk`, and a localization is flat. -/
-public theorem flat_toStalk : (StructureSheaf.toStalk R y).hom.Flat := by
+public theorem flat_toStalk : (AlgebraicGeometry.StructureSheaf.toStalk R y).hom.Flat := by
   have : (show PrimeSpectrum (R : Type u) from y).asIdeal.IsPrime :=
     (show PrimeSpectrum (R : Type u) from y).isPrime
-  let : Algebra (R : Type u) (((Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u) :=
-    (StructureSheaf.toStalk R y).hom.toAlgebra
-  have : IsLocalization.AtPrime (((Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u)
+  let : Algebra (R : Type u) (((AlgebraicGeometry.Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u) :=
+    (AlgebraicGeometry.StructureSheaf.toStalk R y).hom.toAlgebra
+  have : IsLocalization.AtPrime (((AlgebraicGeometry.Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u)
       (show PrimeSpectrum (R : Type u) from y).asIdeal :=
     AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := (R : Type u)) y
   exact RingHom.flat_algebraMap_iff.mpr
-    (IsLocalization.flat (((Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u)
+    (IsLocalization.flat (((AlgebraicGeometry.Spec R).presheaf.stalk y : CommRingCat.{u}) : Type u)
       (show PrimeSpectrum (R : Type u) from y).asIdeal.primeCompl)
 
 /-! ### The derived stalk of a sheafification -/
@@ -228,42 +230,42 @@ them. What remains is `tildeLocalRingStalkIso` carried along `mapDerivedCategory
 with `mapDerivedCategoryCompIso` splitting the composite. -/
 public def derivedTildeStalkIsoToStalk :
     (totalDerivedExtensionScalars.{u, u, u}
-        (A := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom).functor ≅
-      (tilde.functor R).mapDerivedCategory ⋙ derivedStalkFunctor (X := Spec R) y := by
+        (A := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).functor ≅
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory ⋙ derivedStalkFunctor (X := AlgebraicGeometry.Spec R) y := by
   letI : (ModuleCat.extendScalars.{u, u, u}
-      (S := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom).Additive :=
+      (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).Additive :=
     extendScalars_additive _
   letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u}
-      (S := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom) :=
+      (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom) :=
     ModuleCat.extendScalars_preservesFiniteLimits_of_flat.{u, u, u} _ (flat_toStalk R y)
   letI : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u}
-      (S := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom) :=
+      (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom) :=
     ModuleCat.extendScalars_preservesFiniteColimits.{u, u, u} _
   haveI := Functor.isLeftDerivedFunctor_of_inverts
     (HomologicalComplex.quasiIso (ModuleCat.{u} (R : Type u)) (ComplexShape.up ℤ))
-    (ModuleCat.extendScalars.{u, u, u} (S := ((Spec R).presheaf.stalk y : Type u))
-      (StructureSheaf.toStalk R y).hom).mapDerivedCategory
-    (ModuleCat.extendScalars.{u, u, u} (S := ((Spec R).presheaf.stalk y : Type u))
-      (StructureSheaf.toStalk R y).hom).mapDerivedCategoryFactors
+    (ModuleCat.extendScalars.{u, u, u} (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+      (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).mapDerivedCategory
+    (ModuleCat.extendScalars.{u, u, u} (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+      (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).mapDerivedCategoryFactors
   haveI := (totalDerivedExtensionScalars.{u, u, u}
-    (A := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom).isLeftDerived
+    (A := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).isLeftDerived
   exact Functor.leftDerivedNatIso
       (totalDerivedExtensionScalars.{u, u, u}
-        (A := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom).functor
-      (ModuleCat.extendScalars.{u, u, u} (S := ((Spec R).presheaf.stalk y : Type u))
-        (StructureSheaf.toStalk R y).hom).mapDerivedCategory
+        (A := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).functor
+      (ModuleCat.extendScalars.{u, u, u} (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+        (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).mapDerivedCategory
       (totalDerivedExtensionScalars.{u, u, u}
-        (A := ((Spec R).presheaf.stalk y : Type u)) (StructureSheaf.toStalk R y).hom).comparison
-      (ModuleCat.extendScalars.{u, u, u} (S := ((Spec R).presheaf.stalk y : Type u))
-        (StructureSheaf.toStalk R y).hom).mapDerivedCategoryFactors.hom
+        (A := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u)) (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).comparison
+      (ModuleCat.extendScalars.{u, u, u} (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+        (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).mapDerivedCategoryFactors.hom
       (HomologicalComplex.quasiIso (ModuleCat.{u} (R : Type u)) (ComplexShape.up ℤ))
       (Iso.refl _) ≪≫
     mapDerivedCategoryIsoOfNatIso
-      (ModuleCat.extendScalars.{u, u, u} (S := ((Spec R).presheaf.stalk y : Type u))
-        (StructureSheaf.toStalk R y).hom)
-      (tilde.functor R ⋙ modulesStalkFunctor (Spec R) y)
+      (ModuleCat.extendScalars.{u, u, u} (S := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+        (AlgebraicGeometry.StructureSheaf.toStalk R y).hom)
+      (AlgebraicGeometry.tilde.functor R ⋙ modulesStalkFunctor (AlgebraicGeometry.Spec R) y)
       (tildeLocalRingStalkIso R y).symm ≪≫
-    mapDerivedCategoryCompIso (tilde.functor R) (modulesStalkFunctor (Spec R) y)
+    mapDerivedCategoryCompIso (AlgebraicGeometry.tilde.functor R) (modulesStalkFunctor (AlgebraicGeometry.Spec R) y)
 
 /-- **The derived stalk on an affine scheme is the derived localization of the derived global
 sections.** For `E ∈ D(𝒪_{Spec R})` with quasi-coherent cohomology sheaves, the derived stalk of
@@ -273,20 +275,20 @@ sections.** For `E ∈ D(𝒪_{Spec R})` with quasi-coherent cohomology sheaves,
 adjunction being invertible on quasi-coherent cohomology
 (`AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_counit_app`, Stacks 06Z0), and
 `derivedTildeStalkIsoToStalk` computes the derived stalk of a sheafification. -/
-public def affineDerivedStalkSectionsIso (E : DerivedCategory (Spec R).Modules)
+public def affineDerivedStalkSectionsIso (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
     (hE : ∀ n : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsQuasicoherent) :
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj E).IsQuasicoherent) :
     (totalDerivedExtensionScalars.{u, u, u}
-        (A := ((Spec R).presheaf.stalk y : Type u))
-        (StructureSheaf.toStalk R y).hom).functor.obj
-        ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj E) ≅
-      (derivedStalkFunctor (X := Spec R) y).obj E :=
+        (A := ((AlgebraicGeometry.Spec R).presheaf.stalk y : Type u))
+        (AlgebraicGeometry.StructureSheaf.toStalk R y).hom).functor.obj
+        ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj E) ≅
+      (derivedStalkFunctor (X := AlgebraicGeometry.Spec R) y).obj E :=
   haveI : IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app E) :=
     isIso_derivedTildeGlobalSectionsAdjunction_counit_app R ⟨E, hE⟩
   (derivedTildeStalkIsoToStalk R y).app _ ≪≫
-    (derivedStalkFunctor (X := Spec R) y).mapIso
+    (derivedStalkFunctor (X := AlgebraicGeometry.Spec R) y).mapIso
       (((derivedTildeCompι R).app
-          ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj E)).symm ≪≫
+          ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj E)).symm ≪≫
         asIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app E))
 
 end Derived
@@ -318,12 +320,12 @@ derived pullback of `K` to `Spec R`, which has quasi-coherent cohomology by Stac
 localization of RGamma(U,K) there. This is that identification only; the compatibility of the \
 base-change comparison of Tag 065Z with localization, which is the second input, is not proved \
 anywhere, so condition (1) implies condition (2) is NOT formalized"]
-public def derivedStalkAffineSectionsIsoToStalk {X : Scheme.{u}} {A : CommRingCat.{u}}
-    (i : Spec A ⟶ X) (y : Spec A) (K : DerivedCategory X.Modules)
+public def derivedStalkAffineSectionsIsoToStalk {X : AlgebraicGeometry.Scheme.{u}} {A : CommRingCat.{u}}
+    (i : AlgebraicGeometry.Spec A ⟶ X) (y : AlgebraicGeometry.Spec A) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     (totalDerivedExtensionScalars.{u, u, u}
-        (A := ((Spec A).presheaf.stalk y : Type u))
-        (StructureSheaf.toStalk A y).hom).functor.obj
+        (A := ((AlgebraicGeometry.Spec A).presheaf.stalk y : Type u))
+        (AlgebraicGeometry.StructureSheaf.toStalk A y).hom).functor.obj
         ((affineDerivedSections i).obj K) ≅
       (totalDerivedExtensionScalars.{u, u, u} (i.stalkMap y).hom).functor.obj
         ((derivedStalkFunctor (i y)).obj K) :=
@@ -336,3 +338,4 @@ end OpenImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

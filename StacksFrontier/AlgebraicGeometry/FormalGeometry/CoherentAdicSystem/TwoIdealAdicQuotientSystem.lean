@@ -58,7 +58,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -84,7 +84,7 @@ public theorem isCoherentAdicSystem_idealPowerQuotientSystem [IsLocallyNoetheria
     (hF : IsCoherentAdicSystem I F) :
     IsCoherentAdicSystem I (idealPowerQuotientSystem K e F) := by
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
-  · have : (F.obj (op n)).IsCoherent := hF.isCoherent n
+  · have : (Root.SheafOfModules.IsCoherent (F.obj (op n))) := hF.isCoherent n
     exact isCoherent_idealPowerQuotient K e (F.obj (op n))
   · have : (F.obj (op n)).IsQuasicoherent := hF.isQuasicoherent n
     exact idealPowerMultiple_idealPowerQuotient_eq_bot_of_eq_bot I K (n + 1) e (F.obj (op n))

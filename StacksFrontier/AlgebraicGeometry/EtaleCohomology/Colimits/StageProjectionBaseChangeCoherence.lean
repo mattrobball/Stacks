@@ -110,7 +110,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v' u' v u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : Iᵒᵖ ⥤ Scheme.{max u v}} {c : Cone D}
@@ -180,8 +180,8 @@ theorem projSquare_inv_app_hom_app {i j : E.system.I} (a : i ⟶ j)
     ((projSquare E A p hp a).inv.app Z).hom.app Y =
       Z.obj.map ((AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B _ _ _ (stageMap E a)
         (p j) (p i) (hp a)).hom.app (Opposite.unop Y)).op := by
-  rw [projSquare, Functor.sheafPushforwardContinuousComp'_inv_eq,
-    Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
+  rw [projSquare, CategoryTheory.Functor.sheafPushforwardContinuousComp'_inv_eq,
+    CategoryTheory.Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] hcont in
 /-- **The identity law of the cocone of direct images.** At an identity arrow the comparison is,
@@ -455,7 +455,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem InverseSystemOfFiniteSites
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem InverseSystemOfFiniteSites
 open Stacks.EtaleCohomology.TransitionBaseChange
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -510,7 +510,7 @@ namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
 universe u
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem InverseSystemOfFiniteSites
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem InverseSystemOfFiniteSites
 open Stacks.EtaleCohomology.AffineLimitCohomology
 open Stacks.EtaleCohomology.TransitionBaseChange
 

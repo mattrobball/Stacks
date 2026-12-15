@@ -32,9 +32,10 @@ between them. This file records that that 1-morphism is an **equivalence over `�
 * [Stacks Project, Tag 02ZN](https://stacks.math.columbia.edu/tag/02ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Pseudofunctor
+open _root_.CategoryTheory Opposite Pseudofunctor
 open scoped Pseudofunctor.CoGrothendieck Pseudofunctor.StrongTrans
 
 universe v₁ v₂ v₃ u₁ u₂
@@ -80,8 +81,8 @@ theorem hasVerticalPreimages_presheafOfGroupoidsMap (η : F ≅ G) :
 /-- The functor induced by a morphism of presheaves of groupoids is a 1-morphism of fibred
 categories over `𝒞`. -/
 theorem isFibredOneMorphism_presheafOfGroupoidsMap (η : F ⟶ G) :
-    (presheafOfGroupoids F).p.IsFibredOneMorphism (presheafOfGroupoids G).p
-      (presheafOfGroupoidsMap η) where
+    (Functor.IsFibredOneMorphism (presheafOfGroupoids F).p (presheafOfGroupoids G).p
+      (presheafOfGroupoidsMap η)) where
   comp_eq := presheafOfGroupoidsMap_comp η
   map_isStronglyCartesian := by
     intro R T f a b φ h
@@ -113,3 +114,4 @@ noncomputable def isEquivalenceOver_uliftHomMap_presheafOfGroupoidsMap (η : F �
 end CategoryTheory
 
 end
+end Stacks

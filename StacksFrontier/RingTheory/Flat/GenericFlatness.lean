@@ -73,11 +73,13 @@ generic flatness, generic freeness, reduced ring, finite presentation, dense ope
 
 @[expose] public section
 
+namespace Stacks
 open PrimeSpectrum TensorProduct
 
 universe u v w
 
 namespace Algebra.IsFinitePresentationFreeAway
+open scoped _root_.Algebra
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -86,7 +88,7 @@ theorem of_linearEquiv {M M' : Type*} [AddCommGroup M] [Module S M] [AddCommGrou
     [Module S M'] (e : M ≃ₗ[S] M') {f : R} (h : IsFinitePresentationFreeAway R S M f) :
     IsFinitePresentationFreeAway R S M' f := by
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h
-  let e' := e.baseChange S (Localization (algebraMapSubmonoid S (Submonoid.powers f)))
+  let e' := e.baseChange S (Localization (_root_.Algebra.algebraMapSubmonoid S (Submonoid.powers f)))
   exact ⟨h₁, .of_equiv e', h₃, .of_equiv (e'.restrictScalars (Localization.Away f))⟩
 
 /-- For a subsingleton module the condition 051U reduces to its conditions on the algebra. -/
@@ -339,15 +341,15 @@ private theorem exists_localized_presentation (π : MvPolynomial σ R →ₐ[R] 
     (hπ : Function.Surjective π) (f : R) :
     ∃ πf : MvPolynomial σ (Localization.Away f) →ₐ[Localization.Away f]
         Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f)),
-      Function.Surjective πf ∧ ∀ p, πf (map (algebraMap R (Localization.Away f)) p) =
+      Function.Surjective πf ∧ ∀ p, πf (_root_.MvPolynomial.map (algebraMap R (Localization.Away f)) p) =
         algebraMap S (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f))) (π p) := by
   let Rf := Localization.Away f
   let Sf := Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f))
   have : IsLocalization.Away (algebraMap R S f) Sf := isLocalization_away_algebraMap f
   let πf : MvPolynomial σ Rf →ₐ[Rf] Sf := aeval fun i => algebraMap S Sf (π (X i))
-  have hcomp : ∀ p, πf (map (algebraMap R Rf) p) = algebraMap S Sf (π p) := by
+  have hcomp : ∀ p, πf (_root_.MvPolynomial.map (algebraMap R Rf) p) = algebraMap S Sf (π p) := by
     intro p
-    have h : (πf.toRingHom.comp (map (algebraMap R Rf))) = (algebraMap S Sf).comp π.toRingHom := by
+    have h : (πf.toRingHom.comp (_root_.MvPolynomial.map (algebraMap R Rf))) = (algebraMap S Sf).comp π.toRingHom := by
       refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
       · simp only [RingHom.coe_comp, Function.comp_apply, map_C, AlgHom.toRingHom_eq_coe,
           RingHom.coe_coe, πf, aeval_C]
@@ -358,7 +360,7 @@ private theorem exists_localized_presentation (π : MvPolynomial σ R →ₐ[R] 
   refine ⟨πf, fun y => ?_, hcomp⟩
   obtain ⟨n, a, hy⟩ := IsLocalization.Away.surj (algebraMap R S f) y
   obtain ⟨p, rfl⟩ := hπ a
-  refine ⟨C (IsLocalization.Away.invSelf (S := Rf) f) ^ n * map (algebraMap R Rf) p, ?_⟩
+  refine ⟨C (IsLocalization.Away.invSelf (S := Rf) f) ^ n * _root_.MvPolynomial.map (algebraMap R Rf) p, ?_⟩
   rw [map_mul, map_pow, hcomp, ← hy, aeval_C]
   have h1 : algebraMap S Sf (algebraMap R S f) * algebraMap Rf Sf (IsLocalization.Away.invSelf f)
       = 1 := by
@@ -378,7 +380,7 @@ private theorem injective_of_mul_coeff_eq_zero (π : MvPolynomial σ R →ₐ[R]
     (hf : ∀ p ∈ RingHom.ker π, ∀ v, f * p.coeff v = 0)
     (πf : MvPolynomial σ (Localization.Away f) →ₐ[Localization.Away f]
       Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f)))
-    (hcomp : ∀ p, πf (map (algebraMap R (Localization.Away f)) p) =
+    (hcomp : ∀ p, πf (_root_.MvPolynomial.map (algebraMap R (Localization.Away f)) p) =
       algebraMap S (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers f))) (π p)) :
     Function.Injective πf := by
   let Rf := Localization.Away f
@@ -395,7 +397,7 @@ private theorem injective_of_mul_coeff_eq_zero (π : MvPolynomial σ R →ₐ[R]
   have hker : C (f ^ j) * p ∈ RingHom.ker π := by
     rw [RingHom.mem_ker]
     simpa [← MvPolynomial.algebraMap_eq] using hj
-  have hmap : map (algebraMap R Rf) p = 0 := by
+  have hmap : _root_.MvPolynomial.map (algebraMap R Rf) p = 0 := by
     ext v
     rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     refine (IsLocalization.map_eq_zero_iff (Submonoid.powers f) _ _).mpr
@@ -437,7 +439,7 @@ private noncomputable def nagataEquiv (N : ℕ) :
 /-- Nagata's substitution sends a monomial `a x^v`, viewed as a polynomial in `x_0` over
 `R[x_1, …, x_n]`, to `a` times a monic polynomial. -/
 private theorem finSuccEquiv_nagataEquiv_monomial (N : ℕ) (v : Fin (n + 1) →₀ ℕ) (a : R) :
-    finSuccEquiv R n (nagataEquiv N (monomial v a)) =
+    _root_.MvPolynomial.finSuccEquiv R n (nagataEquiv N (monomial v a)) =
       Polynomial.C (C a) * (Polynomial.X ^ v 0 * ∏ i : Fin n,
         (Polynomial.C (X i) + Polynomial.X ^ (N ^ ((i : ℕ) + 1))) ^ v i.succ) := by
   rw [monomial_eq, Finsupp.prod_pow v fun a ↦ X a]
@@ -497,10 +499,10 @@ of the nonzero polynomial `g` is a unit, then after Nagata's substitution with
 coefficient. -/
 private theorem isUnit_leadingCoeff_finSuccEquiv_nagataEquiv [Nontrivial R]
     (g : MvPolynomial (Fin (n + 1)) R) (hg : g ≠ 0) (hu : ∀ v ∈ g.support, IsUnit (g.coeff v)) :
-    IsUnit (finSuccEquiv R n (nagataEquiv (2 + g.totalDegree) g)).leadingCoeff := by
+    IsUnit (_root_.MvPolynomial.finSuccEquiv R n (nagataEquiv (2 + g.totalDegree) g)).leadingCoeff := by
   set N := 2 + g.totalDegree with hNdef
   have hN : N ≠ 0 := by omega
-  set P := fun v => finSuccEquiv R n (nagataEquiv N (monomial v (g.coeff v))) with hP
+  set P := fun v => _root_.MvPolynomial.finSuccEquiv R n (nagataEquiv N (monomial v (g.coeff v))) with hP
   have hPdeg : ∀ v ∈ g.support, (P v).natDegree = ∑ i : Fin (n + 1), N ^ (i : ℕ) * v i := by
     intro v hv
     simp only [hP]
@@ -527,7 +529,7 @@ private theorem isUnit_leadingCoeff_finSuccEquiv_nagataEquiv [Nontrivial R]
         (by omega)
     exact lt_of_le_of_ne (hmax w hw₁) (sum_pow_mul_ne (by omega) (hbound w hw₁) (hbound v hv)
       (fun h => hw₂ (Finset.mem_singleton.mpr h)))
-  have hsum : finSuccEquiv R n (nagataEquiv N g) =
+  have hsum : _root_.MvPolynomial.finSuccEquiv R n (nagataEquiv N g) =
       (∑ w ∈ g.support \ {v}, P w) + P v := by
     conv_lhs => rw [← g.support_sum_monomial_coeff,
       Finset.sum_eq_add_sum_sdiff_singleton_of_mem hv]
@@ -561,9 +563,9 @@ private theorem exists_finite_of_isUnit_coeff [Nontrivial R]
   set T : MvPolynomial (Fin (n + 1)) R ≃ₐ[R] MvPolynomial (Fin (n + 1)) R :=
     nagataEquiv (2 + g.totalDegree)
   let Θ : Polynomial A →ₐ[R] S :=
-    π.comp (T.symm.toAlgHom.comp (finSuccEquiv R n).symm.toAlgHom)
+    π.comp (T.symm.toAlgHom.comp (_root_.MvPolynomial.finSuccEquiv R n).symm.toAlgHom)
   have hΘ : Function.Surjective Θ :=
-    hπ.comp (T.symm.surjective.comp (finSuccEquiv R n).symm.surjective)
+    hπ.comp (T.symm.surjective.comp (_root_.MvPolynomial.finSuccEquiv R n).symm.surjective)
   let ψ : A →ₐ[R] S := Θ.comp (IsScalarTower.toAlgHom R A (Polynomial A))
   let _ : Algebra A S := ψ.toRingHom.toAlgebra
   have : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq fun r => (ψ.commutes r).symm
@@ -575,12 +577,12 @@ private theorem exists_finite_of_isUnit_coeff [Nontrivial R]
       refine Polynomial.ringHom_ext (fun a => ?_) ?_
       · simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Polynomial.aeval_C]
         rfl
-      · have hX : (finSuccEquiv R n).symm Polynomial.X = X 0 := by
+      · have hX : (_root_.MvPolynomial.finSuccEquiv R n).symm Polynomial.X = X 0 := by
           rw [AlgEquiv.symm_apply_eq, finSuccEquiv_X_zero]
         simp [Θ, hX, z]
     exact RingHom.congr_fun h q
   have hlc := isUnit_leadingCoeff_finSuccEquiv_nagataEquiv g hg hu
-  set h := finSuccEquiv R n (T g)
+  set h := _root_.MvPolynomial.finSuccEquiv R n (T g)
   set p := hlc.unit⁻¹ • h
   have hp : p.Monic := Polynomial.monic_of_isUnit_leadingCoeff_inv_smul hlc
   have hz : p.eval₂ (Algebra.ofId A S : A →+* S) z = 0 := by
@@ -777,7 +779,7 @@ private theorem dense_goodLocus_of_card_le.{u₁, u₂} {n : ℕ}
       (dense_iUnion_basicOpen_union_annihilator {g.coeff v}) fun f hf => ?_
     refine basicOpen_subset_closure_of_dense_localization_self f ?_
     obtain ⟨πf, hπf, hcomp⟩ := exists_localized_presentation π hπ f
-    set g' := map (algebraMap R (Localization.Away f)) g
+    set g' := _root_.MvPolynomial.map (algebraMap R (Localization.Away f)) g
     have hunit : ∀ w, IsUnit (g.coeff w) → IsUnit (g'.coeff w) := fun w hw => by
       rw [coeff_map]
       exact hw.map _
@@ -820,7 +822,7 @@ private theorem presentedStatement_of_lt.{u₁, u₂} (n : ℕ)
   obtain ⟨πf, hπf, hcomp⟩ := exists_localized_presentation π hπ f
   rcases hf with ⟨p, hp, v, rfl⟩ | hf
   · refine dense_goodLocus_of_card_le IH _ (Localization.Away (p.coeff v)) _ πf hπf
-      (map (algebraMap R _) p) (by rw [hcomp, RingHom.mem_ker.mp hp, map_zero])
+      (_root_.MvPolynomial.map (algebraMap R _) p) (by rw [hcomp, RingHom.mem_ker.mp hp, map_zero])
       ⟨v, ?_⟩ le_rfl
     rw [coeff_map]
     exact IsLocalization.Away.algebraMap_isUnit _
@@ -840,6 +842,7 @@ private theorem presentedStatement.{u₁, u₂} (n : ℕ) : PresentedStatement.{
 end Induction
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Generic freeness over a reduced base, density form.** Let `R` be a reduced ring, `S` a
 finite type `R`-algebra and `M` a finite `S`-module. Then the locus `U(R → S, M)` of Stacks 051V,
@@ -876,3 +879,4 @@ public theorem exists_isOpen_dense_isFinitePresentationFreeAway {R S M : Type*} 
   exact ⟨f, huf, fun q hq => Set.mem_iUnion₂.mpr ⟨f, hf, hq⟩, hf⟩
 
 end Algebra
+end Stacks

@@ -114,9 +114,10 @@ conditions compared are conditions on one fixed additive group, as in
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u m
 
@@ -139,8 +140,9 @@ private theorem flat_compHom_ringEquiv_iff
   exact (Module.flat_iff_of_isLocalization T (⊥ : Submonoid R) M).symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Condition (1) of Stacks 05VU: flatness at a point of a chart diagram -/
 
@@ -153,7 +155,7 @@ noncomputable abbrev IsFlatOverAtOnChartDiagram {X Y : (BigFppfOver B S hS)ᵒ�
     (F : Modules.{u, u} B S hS X hX) (d : ChartDiagram B S hS X Y f)
     (u : chartScheme d.U) : Prop :=
   AlgebraicGeometry.IsFlatOverAt
-    (LocallyRingedSpace.forgetToSheafedSpace.map
+    (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
       ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom)
     (restrictToChart B S hS hX F d.U) u
 
@@ -240,7 +242,7 @@ theorem etaleLocalRingMap_chartLocalRingToEtaleLocalRing_germ {X Y : AlgebraicSp
           ((chartScheme V.chart).presheaf.germ ⊤ (chartPoint B S hS Y.obj V) trivial a)) =
       chartLocalRingToEtaleLocalRing B S hS X.obj X.property U
         ((chartScheme U.chart).presheaf.germ ⊤ (chartPoint B S hS X.obj U) trivial
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a)) := by
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a)) := by
   calc etaleLocalRingMap X.property f.hom xbar
         (chartLocalRingToEtaleLocalRing B S hS Y.obj Y.property V
           ((chartScheme V.chart).presheaf.germ ⊤ (chartPoint B S hS Y.obj V) trivial a))
@@ -248,7 +250,7 @@ theorem etaleLocalRingMap_chartLocalRingToEtaleLocalRing_germ {X Y : AlgebraicSp
           (etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom xbar) (Opposite.op V) a) :=
         congrArg _ (chartLocalRingToEtaleLocalRing_germ B S hS Y.obj Y.property V a)
     _ = etaleLocalRingGerm B S hS X.obj xbar (Opposite.op U)
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
         (congrArg (fun k => k a)
           (etaleLocalRingMap_isEtaleLocalRingMap X.property f.hom xbar U V g hcomm hpoint)).symm
     _ = _ := (chartLocalRingToEtaleLocalRing_germ B S hS X.obj X.property U _).symm
@@ -296,3 +298,4 @@ theorem flat_chartLocalRing_geometricModuleStalk_iff {X Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

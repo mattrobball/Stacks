@@ -53,6 +53,7 @@ The two renderings differ in three ways, and their equivalence needs no hypothes
 * [StacksProject 00SO](https://stacks.math.columbia.edu/tag/00SO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable (k : Type*) [Field k]
@@ -176,3 +177,4 @@ theorem IsSyntomic.isLocalCompleteIntersection_fibre
   exact (isLocalCompleteIntersectionOver_iff_isLocalCompleteIntersection κ _).mp (h.2.2 p)
 
 end
+end Stacks

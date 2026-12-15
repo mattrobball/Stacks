@@ -33,9 +33,10 @@ Exactness is expressed by the `CategoryTheory.Functor.CommShift` and
 * [Stacks Project, Tag 0FZT](https://stacks.math.columbia.edu/tag/0FZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v v' u u'
 
@@ -74,3 +75,4 @@ public structure AreSiblings (F F' : DerivedCategory.Bounded A ⥤ D) [IsTriangu
 end AlgebraicGeometry
 
 end
+end Stacks

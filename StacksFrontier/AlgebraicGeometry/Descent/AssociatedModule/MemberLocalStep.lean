@@ -90,17 +90,19 @@ The two continuity instances are restatements of Mathlib's instances for
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- **Stacks 06WI for the identity fibration.**  The big fppf category of the scheme `X` of an
 object `T` of the big fppf category over `S` is the localization of the latter at `T`.  This is
@@ -191,8 +193,8 @@ presentation of its restriction to the big fppf site of the scheme of `T`: the t
 and a global presentation is carried along an equivalence of ringed sites by
 `Stacks.SheafOfModules.hasGlobalPresentation_reindex`. -/
 public theorem hasGlobalPresentation_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over T).HasGlobalPresentation) :
-    ((objRestrict B S hS T).obj G).HasGlobalPresentation :=
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((objRestrict B S hS T).obj G)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_reindex (objEquiv B S hS T)
     ((structureSheaf B S hS).over T) (G.over T) h
 
@@ -206,7 +208,7 @@ quasi-coherent sheaf `𝓕_i` on `S_i`" of the source's proof.  The global prese
 `SheafOfModules.Presentation` because the big fppf site of `X` has a final object, and the local
 step at a presentation is then unconditional. -/
 public theorem exists_isQuasicoherent_iso_associatedModule_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over T).HasGlobalPresentation) :
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
     ∃ F : (objScheme B S hS T).Modules, F.IsQuasicoherent ∧
       Nonempty ((associatedModule B (objScheme B S hS T)
         (contains_objScheme B S hS T)).obj F ≅ (objRestrict B S hS T).obj G) :=
@@ -218,7 +220,7 @@ public theorem exists_isQuasicoherent_iso_associatedModule_objRestrict
 of a membership in the essential image of the functor
 `QCoh(𝒪_X) ⥤ Mod((Sch/X)_fppf, 𝒪)` of Stacks 06VE. -/
 public theorem essImage_associatedModule_objRestrict
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (G.over T).HasGlobalPresentation) :
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) :
     (associatedModuleQcoh B (objScheme B S hS T)
       (contains_objScheme B S hS T)).essImage ((objRestrict B S hS T).obj G) := by
   obtain ⟨F, hF, e⟩ := exists_isQuasicoherent_iso_associatedModule_objRestrict B S hS T h
@@ -280,11 +282,11 @@ public theorem essImageAssociatedModuleQcohGlue_of_quasicoherentIsEssImage
     EssImageAssociatedModuleQcohGlue B S hS := by
   intro G I X hX hF
   refine h G ?_
-  change G.IsQuasicoherentOnSite
+  change (Stacks.SheafOfModules.IsQuasicoherentOnSite G)
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite G]
   refine ⟨I, X, hX, fun i => ?_⟩
   obtain ⟨F, hF', ⟨e⟩⟩ := hF i
-  have hqc : ((objRestrict B S hS (X i)).obj G).IsQuasicoherentOnSite :=
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrict B S hS (X i)).obj G)) :=
     (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso e
       (associatedModuleIsQuasicoherent B _ _ ⟨F, hF'⟩)
   exact Stacks.SheafOfModules.isQuasicoherentOnSite_of_reindex (objEquiv B S hS (X i))
@@ -304,3 +306,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

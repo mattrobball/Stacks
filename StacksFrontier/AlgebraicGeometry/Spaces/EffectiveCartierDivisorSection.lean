@@ -34,16 +34,18 @@ point is a local ring, which is not zero, and a nonempty algebraic space has a g
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure sheaf of a nonempty algebraic space is not zero.**  The stalk of `𝒪_X` at a
 geometric point is a local ring, which is nontrivial, whereas the stalks of a zero module are
@@ -95,3 +97,4 @@ theorem exists_unit_hom_associatedInvertibleSheaf_ne_zero (X : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -136,7 +136,7 @@ private theorem topologicalKrullDimAt_eq_one_of_isNode
   let K := AlgebraicClosure k
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y : Scheme.{u} := pullback (X ↘ Spec (.of k)) g
+  let Y : Scheme.{u} := Limits.pullback (X ↘ Spec (.of k)) g
   let p : Y ⟶ X := pullback.fst (X ↘ Spec (.of k)) g
   let q : Y ⟶ Spec (.of K) := pullback.snd (X ↘ Spec (.of k)) g
   let : Y.Over (Spec (.of K)) := ⟨q⟩
@@ -165,7 +165,7 @@ private theorem topologicalKrullDimAt_eq_one_of_isNode
       K Y q y hnode.1).trans hdim
   calc
     topologicalKrullDimAt X x = topologicalKrullDimAt Y y := by
-      rw [topologicalKrullDimAt_baseChange_eq k K X (X ↘ Spec (.of k)) y, hy]
+      rw [AlgebraicGeometry.topologicalKrullDimAt_baseChange_eq k K X (X ↘ Spec (.of k)) y, hy]
     _ = 1 := hY
 
 /-- A point whose local Krull dimension is `1` has an open neighbourhood of Krull dimension `1`. -/
@@ -1559,8 +1559,8 @@ private theorem node_of_open
   let K := AlgebraicClosure k
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y : Scheme.{u} := pullback f g
-  let Z : Scheme.{u} := pullback (U.ι ≫ f) g
+  let Y : Scheme.{u} := Limits.pullback f g
+  let Z : Scheme.{u} := Limits.pullback (U.ι ≫ f) g
   let p : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ Spec (.of K) := pullback.snd f g
   let pZ : Z ⟶ U := pullback.fst (U.ι ≫ f) g
@@ -1638,7 +1638,7 @@ private noncomputable def integralClosureRingEquiv
   let f : integralClosure R (FractionRing R) →+*
       integralClosure S (FractionRing S) :=
     { toFun := fun x => ⟨eK x.val, by
-        have hx : IsIntegral R x.val := x.property
+        have hx : _root_.IsIntegral R x.val := x.property
         exact (e.isIntegral_iff hRS (eK x.val)).mp
           ((isIntegral_algEquiv eKR).mpr hx)⟩
       map_one' := Subtype.ext (by simp)
@@ -1651,7 +1651,7 @@ private noncomputable def integralClosureRingEquiv
     exact eK.injective (congrArg Subtype.val h)
   · intro y
     let x : integralClosure R (FractionRing R) := ⟨eK.symm y.val, by
-      have hy : IsIntegral S y.val := y.property
+      have hy : _root_.IsIntegral S y.val := y.property
       exact (e.symm.isIntegral_iff hSR (eK.symm y.val)).mp
         ((isIntegral_algEquiv eKS).mpr hy)⟩
     refine ⟨x, ?_⟩

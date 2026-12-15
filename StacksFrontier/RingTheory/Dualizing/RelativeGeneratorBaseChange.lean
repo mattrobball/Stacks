@@ -184,9 +184,10 @@ between a span on one element and surjectivity of postcomposition in both direct
 * [Stacks Project, Tag 0E1U](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
@@ -197,7 +198,7 @@ universe u
 
 namespace Dualizing
 
-open HomologicalComplex CochainComplex.HomComplex CategoryTheory.MonoidalCategory
+open _root_.HomologicalComplex CochainComplex.HomComplex CategoryTheory.MonoidalCategory
 
 /-! ### Hom groups in the derived category as degree-zero cohomology of derived Hom
 
@@ -734,3 +735,4 @@ end Enveloping
 end Dualizing
 
 end
+end Stacks

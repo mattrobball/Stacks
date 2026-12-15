@@ -37,6 +37,7 @@ Stacks 08IJ.
 * [Stacks Project, Tag 08IJ](https://stacks.math.columbia.edu/tag/08IJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -45,15 +46,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 section RightDerived
 
@@ -103,7 +105,7 @@ include α in
 quasi-coherent module placed in degree `0` into degrees `≤ 0` (Stacks 073H). -/
 theorem isLE_rightDerived_modulePushforward_obj_singleFunctor_of_isAffineHom
     (hf : IsAffineHom B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (RF.obj ((DerivedCategory.singleFunctor _ 0).obj M)).IsLE 0 := by
   refine isLE_rightDerived_modulePushforward_of_isAffineHom B S hS f RF α hf _
     (fun q => ?_) 0 inferInstance
@@ -121,7 +123,7 @@ quasi-coherent module `M`.**  The target lives in degree `0`, and in degree `0` 
 `f_* ⟶ R⁰f_*`, invertible because `f_*` is left exact. -/
 theorem isIso_modulePushforwardSingleToRightDerived_app_of_isAffineHom
     (hf : IsAffineHom B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso ((modulePushforwardSingleToRightDerived B S hS f RF α).app M) := by
   have : PreservesFiniteLimits (modulePushforward B S hS f) :=
     have := (modulePullbackAdjunction B S hS f).rightAdjoint_preservesLimits
@@ -185,7 +187,7 @@ abbrev modulePushforwardSingleToDerived (f : X ⟶ Y) :
 /-- **`(f_*M)[0] ⟶ Rf_*(M[0])` is an isomorphism for affine `f` and quasi-coherent `M`.** -/
 theorem isIso_modulePushforwardSingleToDerived_app_of_isAffineHom (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso ((modulePushforwardSingleToDerived B S hS f).app M) :=
   isIso_modulePushforwardSingleToRightDerived_app_of_isAffineHom B S hS f _
     (derivedModulePushforwardUnit B S hS f) hf M hM
@@ -193,7 +195,7 @@ theorem isIso_modulePushforwardSingleToDerived_app_of_isAffineHom (f : X ⟶ Y)
 /-- **`Rf_*(M[0]) ≅ (f_*M)[0]` for an affine morphism `f` and a quasi-coherent module `M`**: the
 inverse of the canonical map `AlgebraicGeometry.Space.modulePushforwardSingleToDerived`. -/
 def derivedModulePushforwardSingleIsoOfIsAffineHom (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (derivedModulePushforward B S hS f).obj ((DerivedCategory.singleFunctor _ 0).obj M) ≅
       (DerivedCategory.singleFunctor _ 0).obj ((modulePushforward B S hS f).obj M) :=
   have := isIso_modulePushforwardSingleToDerived_app_of_isAffineHom B S hS f hf M hM
@@ -207,7 +209,7 @@ def derivedModulePushforwardStructureModuleIso (f : X ⟶ Y) (hf : IsAffineHom B
       (DerivedCategory.singleFunctor _ 0).obj ((modulePushforward B S hS f).obj
         (structureModule X)) :=
   derivedModulePushforwardSingleIsoOfIsAffineHom B S hS f hf _
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
 
 /-- **`H⁰(Rf_*(M[0])) ≅ f_*M`, naturally in `M`,** for the derived direct image
 `AlgebraicGeometry.Space.derivedModulePushforward` of any morphism `f` of algebraic spaces. -/
@@ -220,3 +222,4 @@ def derivedModulePushforwardSingleHomologyZeroIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

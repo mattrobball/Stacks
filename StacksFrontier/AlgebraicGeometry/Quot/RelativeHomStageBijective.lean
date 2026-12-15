@@ -30,6 +30,7 @@ No tag is placed: these are steps of the proof of Stacks 08JY.
 * [Stacks Project, Tag 08JQ](https://stacks.math.columbia.edu/tag/08JQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -43,15 +44,16 @@ attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace HomSituation
 
@@ -100,8 +102,8 @@ theorem stageBaseChangeCounit_app (T : v.SchemesOver) (h₁ : v.StageTriangle₁
               ((smallEtaleDerivedModulePushforward B S hS v.f).obj
                 (((smallEtaleDerivedSheafHom B S hS v.X).obj (op Pm)).obj
                   ((DerivedCategory.singleFunctor (toposModules B S hS v.X) 0).obj v.G)))))
-          (Functor.transportHom ((toposDerivedPullbackData B S hS).triangle h₂).symm
-            (Functor.conjHom ((toposDerivedPullbackData B S hS).triangle h₁) x))
+          (CategoryTheory.Functor.transportHom ((toposDerivedPullbackData B S hS).triangle h₂).symm
+            (CategoryTheory.Functor.conjHom ((toposDerivedPullbackData B S hS).triangle h₁) x))
           (((toposDerivedPullbackData B S hS).pull ((baseChangeProjectionCone v.f).leg T)).map
             ((smallEtaleDerivedAdjunction B S hS v.f).counit.app
               (((smallEtaleDerivedSheafHom B S hS v.X).obj (op Pm)).obj
@@ -140,7 +142,7 @@ change map. -/
 theorem bijective_stageComparison_app (T : v.SchemesOver) (h₁ : v.StageTriangle₁ T)
     (h₂ : v.StageTriangle₂ T) (hβ : IsIso (v.stageBaseChangeMap Pm T h₁ h₂)) :
     Function.Bijective ((v.stageComparison α hiso hepi).app (op T)) := by
-  have hθ := Functor.bijective_transportHom_conjHom
+  have hθ := CategoryTheory.Functor.bijective_transportHom_conjHom
     ((toposDerivedPullbackData B S hS).triangle h₁)
     ((toposDerivedPullbackData B S hS).triangle h₂).symm
     (smallEtaleDerivedAdjunction B S hS ((baseChangeSpacesInclusion v.f).app T))
@@ -157,7 +159,7 @@ theorem bijective_stageComparison_app (T : v.SchemesOver) (h₁ : v.StageTriangl
       (smallEtaleDerivedModulePullbackQComparison ((baseChangeProjectionCone v.f).leg T)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj v.G)))
     (v.stageBaseChangeMap Pm T h₁ h₂) (hβ := hβ) (v.homEquiv_symm_stageBaseChangeMap Pm T h₁ h₂)
-  have h2 := Adjunction.bijective_comp_homEquiv_symm_comp
+  have h2 := CategoryTheory.Adjunction.bijective_comp_homEquiv_symm_comp
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS ((baseChangeSpaces v.f).obj T)
       ((smallEtaleDerivedModulePullback B S hS ((baseChangeProjectionCone v.f).leg T)).obj Pm))
     (smallEtaleDerivedTensorStructureIso ((baseChangeSpaces v.f).obj T)
@@ -181,8 +183,8 @@ theorem bijective_stageComparison_app (T : v.SchemesOver) (h₁ : v.StageTriangl
               ((smallEtaleDerivedModulePushforward B S hS v.f).obj
                 (((smallEtaleDerivedSheafHom B S hS v.X).obj (op Pm)).obj
                   ((DerivedCategory.singleFunctor (toposModules B S hS v.X) 0).obj v.G)))))
-          (Functor.transportHom ((toposDerivedPullbackData B S hS).triangle h₂).symm
-            (Functor.conjHom ((toposDerivedPullbackData B S hS).triangle h₁) x))
+          (CategoryTheory.Functor.transportHom ((toposDerivedPullbackData B S hS).triangle h₂).symm
+            (CategoryTheory.Functor.conjHom ((toposDerivedPullbackData B S hS).triangle h₁) x))
           (((toposDerivedPullbackData B S hS).pull ((baseChangeProjectionCone v.f).leg T)).map
             ((smallEtaleDerivedAdjunction B S hS v.f).counit.app
               (((smallEtaleDerivedSheafHom B S hS v.X).obj (op Pm)).obj
@@ -211,7 +213,7 @@ theorem bijective_stageComparison_app (T : v.SchemesOver) (h₁ : v.StageTriangl
 every degree. -/
 theorem single_X_isQuasicoherentOnSite_and_isFlatOver
     (hGfl : IsFlatOver B S hS v.X.property v.f.hom v.G) (n : ℤ) :
-    (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj v.G).X n).IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj v.G).X n)) ∧
       IsFlatOver B S hS v.X.property v.f.hom
         (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj v.G).X n) := by
   by_cases hn : n = 0
@@ -248,3 +250,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -7,6 +7,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # The internal hom of presheaves of modules
@@ -694,3 +695,4 @@ theorem internalHom_isSheaf
     simp only [ConcreteCategory.comp_apply] at h2
     rw [hι I] at h2
     exact h2
+end Stacks

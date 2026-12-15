@@ -235,7 +235,7 @@ lemma pushforwardIso_inv_app (M : Sheaf K A) :
 product `CategoryTheory.Sheaf.monoidalCategory` on both sides. -/
 @[instance_reducible]
 noncomputable def pushforwardLaxMonoidal : (G.sheafPushforwardContinuous A J K).LaxMonoidal :=
-  Functor.LaxMonoidal.transport (pushforwardIso J K A G)
+  CategoryTheory.Functor.LaxMonoidal.transport (pushforwardIso J K A G)
 
 attribute [local instance] pushforwardLaxMonoidal
 
@@ -376,7 +376,7 @@ lemma δ_lan (P Q : C ⥤ A) :
 
 /-- Left Kan extension along `G` preserves the unit when the comma categories computing it are
 connected: the left Kan extension of a constant functor is then constant. -/
-instance isIso_η_lan [∀ X : D, IsConnected (CostructuredArrow G X)] :
+instance isIso_η_lan [∀ X : D, CategoryTheory.IsConnected (CostructuredArrow G X)] :
     IsIso (η (G.lan : (C ⥤ A) ⥤ (D ⥤ A))) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro X
@@ -494,7 +494,7 @@ lemma lanSheafifyIso_hom_app_tensor_comp_δ (Q₁ Q₂ : Cᵒᵖ ⥤ A) :
       δ ((G.op.lan : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)) ⋙ presheafToSheaf K A) Q₁ Q₂ ≫
         ((lanSheafifyIso J K A G adj).hom.app Q₁ ⊗ₘ (lanSheafifyIso J K A G adj).hom.app Q₂) :=
   let := pullbackOplaxMonoidal J K A G adj
-  Adjunction.conjugateEquiv_symm_app_tensor_comp_δ ((sheafificationAdjunction J A).comp adj)
+  CategoryTheory.Adjunction.conjugateEquiv_symm_app_tensor_comp_δ ((sheafificationAdjunction J A).comp adj)
     ((G.op.lanAdjunction A).comp (sheafificationAdjunction K A)) _ Q₁ Q₂
 
 /-- The comparison `lanSheafifyIso` commutes with the counit morphisms `η` of the two oplax
@@ -504,7 +504,7 @@ lemma lanSheafifyIso_hom_app_unit_comp_η :
     (lanSheafifyIso J K A G adj).hom.app (𝟙_ _) ≫ η (presheafToSheaf J A ⋙ F) =
       η ((G.op.lan : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)) ⋙ presheafToSheaf K A) :=
   let := pullbackOplaxMonoidal J K A G adj
-  Adjunction.conjugateEquiv_symm_app_unit_comp_η ((sheafificationAdjunction J A).comp adj)
+  CategoryTheory.Adjunction.conjugateEquiv_symm_app_unit_comp_η ((sheafificationAdjunction J A).comp adj)
     ((G.op.lanAdjunction A).comp (sheafificationAdjunction K A)) _
 
 section
@@ -645,7 +645,7 @@ lemma isMonoidal_leftAdjointCompIso_hom :
     rw [Adjunction.leftAdjointCompIso_hom, Adjunction.leftAdjointCompNatTrans,
       Equiv.apply_symm_apply]
     infer_instance
-  exact Adjunction.isMonoidal_conjugateEquiv_symm adj₁₂ (adj₁.comp adj₂) _
+  exact CategoryTheory.Adjunction.isMonoidal_conjugateEquiv_symm adj₁₂ (adj₁.comp adj₂) _
 
 end CompositionPullback
 

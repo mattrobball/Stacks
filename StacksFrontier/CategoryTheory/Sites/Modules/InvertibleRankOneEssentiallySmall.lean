@@ -66,13 +66,15 @@ constructed upstairs.
 * [Stacks Project, Tag 03DG](https://stacks.math.columbia.edu/tag/03DG), method (2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u₁ v₁ t
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-! ### One element coproduct cofans -/
 
@@ -348,3 +350,4 @@ theorem isInvertible_of_isFiniteLocallyFreeOfRank_one_of_essentiallySmall
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

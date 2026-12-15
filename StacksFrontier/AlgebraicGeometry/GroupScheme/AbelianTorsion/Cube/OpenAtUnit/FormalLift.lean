@@ -82,9 +82,9 @@ theorem exists_isTrivial_of_lifts [IsNoetherianRing R] [IsProper f] (L : P.Modul
       (idealPowerQuotientDrop (baseIdealSheaf R I f) (Nat.le_add_left 1 n) L).app ⊤ t = t₀)
     (x : Spec (.of R)) (hx : x ∈ Set.range (truncationBase I 0).base) :
     ∃ U : (Spec (.of R)).Opens, x ∈ U ∧
-      AlgebraicGeometry.SheafOfModules.IsTrivial (pullback f U.ι).presheaf
+      AlgebraicGeometry.SheafOfModules.IsTrivial (Limits.pullback f U.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback f U.ι).IsSheaf)
+          (Limits.pullback f U.ι).IsSheaf)
         ((RingedSpaceModuleAdjunction.modulePullback
           (pullback.fst f U.ι).toLRSHom.toShHom).obj L) := by
   obtain ⟨s, hs⟩ := exists_forall_mem_nonvanishingLocus_of_lifts f I L v hv t₀ ht₀ hlift

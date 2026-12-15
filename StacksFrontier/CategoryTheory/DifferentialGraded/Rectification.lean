@@ -40,6 +40,7 @@ two composites rather than as a bundled object, since no other part of such a bu
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace DGCategory
@@ -103,3 +104,4 @@ theorem exists_rectification_left (C : ConeSituation A) (S : HomotopyCommutative
   abel
 
 end DGCategory
+end Stacks

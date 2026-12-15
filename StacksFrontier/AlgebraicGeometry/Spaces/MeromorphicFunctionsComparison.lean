@@ -48,9 +48,10 @@ for an arbitrary `f`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheaf pullbackCommRingSheafMapOfNatTrans
   commRingSheaf_mul_comm)
 open Stacks.Sheaves.RingedToposModules (inverseImageSectionsCommRing)
@@ -58,8 +59,9 @@ open Stacks.Sheaves.RingedToposModules (inverseImageSectionsCommRing)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf of meromorphic functions of an algebraic space, as a sheaf of rings. -/
 noncomputable abbrev meromorphicRingSheaf (Z : AlgebraicSpaces B S hS) :
@@ -252,7 +254,7 @@ theorem chartProjection_map' (A : Sheaf (SmallEtale.topology B S hS X.obj) (Type
 theorem meromorphicLocalizationMapApp_add (V : SmallEtale B S hS Y.obj)
     (x y : ToType ((regularLocalizationPresheaf B S hS Y).obj (op V))) :
     meromorphicLocalizationMapApp B S hS f hf V (x + y) =
-      ringAddObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V)
+      CategoryTheory.Sheaf.ringAddObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V)
         (meromorphicLocalizationMapApp B S hS f hf V x)
         (meromorphicLocalizationMapApp B S hS f hf V y) := by
   refine chartProjection_ext' B S hS f (meromorphicSetSheaf B S hS X) V (fun j ↦ ?_)
@@ -261,15 +263,15 @@ theorem meromorphicLocalizationMapApp_add (V : SmallEtale B S hS Y.obj)
   refine (congrArg₂ (· + ·)
     (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j x).symm
     (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j y).symm).trans ?_
-  exact (sectionsFunctor_map_ringAddHom (meromorphicRingSheaf B S hS X) j.right _ _).symm.trans
-    (ringAddObj_naturality (meromorphicRingSheaf B S hS X)
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (meromorphicRingSheaf B S hS X) j.right _ _).symm.trans
+    (CategoryTheory.Sheaf.ringAddObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j) _ _).symm
 
 /-- The map on sections is multiplicative for the transported multiplication. -/
 theorem meromorphicLocalizationMapApp_mul (V : SmallEtale B S hS Y.obj)
     (x y : ToType ((regularLocalizationPresheaf B S hS Y).obj (op V))) :
     meromorphicLocalizationMapApp B S hS f hf V (x * y) =
-      ringMulObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V)
+      CategoryTheory.Sheaf.ringMulObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V)
         (meromorphicLocalizationMapApp B S hS f hf V x)
         (meromorphicLocalizationMapApp B S hS f hf V y) := by
   refine chartProjection_ext' B S hS f (meromorphicSetSheaf B S hS X) V (fun j ↦ ?_)
@@ -278,32 +280,32 @@ theorem meromorphicLocalizationMapApp_mul (V : SmallEtale B S hS Y.obj)
   refine (congrArg₂ (· * ·)
     (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j x).symm
     (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j y).symm).trans ?_
-  exact (sectionsFunctor_map_ringMulHom (meromorphicRingSheaf B S hS X) j.right _ _).symm.trans
-    (ringMulObj_naturality (meromorphicRingSheaf B S hS X)
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (meromorphicRingSheaf B S hS X) j.right _ _).symm.trans
+    (CategoryTheory.Sheaf.ringMulObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j) _ _).symm
 
 /-- The map on sections preserves the zero section. -/
 theorem meromorphicLocalizationMapApp_zero (V : SmallEtale B S hS Y.obj) :
     meromorphicLocalizationMapApp B S hS f hf V
         (0 : ToType ((regularLocalizationPresheaf B S hS Y).obj (op V))) =
-      ringZeroObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V) := by
+      CategoryTheory.Sheaf.ringZeroObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V) := by
   refine chartProjection_ext' B S hS f (meromorphicSetSheaf B S hS X) V (fun j ↦ ?_)
   refine (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j 0).trans ?_
   refine (chartMeromorphicPullback B S hS f hf V j).map_zero.trans ?_
-  exact (sectionsFunctor_map_ringZeroHom (meromorphicRingSheaf B S hS X) j.right _).symm.trans
-    (ringZeroObj_naturality (meromorphicRingSheaf B S hS X)
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (meromorphicRingSheaf B S hS X) j.right _).symm.trans
+    (CategoryTheory.Sheaf.ringZeroObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j)).symm
 
 /-- The map on sections preserves the unit section. -/
 theorem meromorphicLocalizationMapApp_one (V : SmallEtale B S hS Y.obj) :
     meromorphicLocalizationMapApp B S hS f hf V
         (1 : ToType ((regularLocalizationPresheaf B S hS Y).obj (op V))) =
-      ringOneObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V) := by
+      CategoryTheory.Sheaf.ringOneObj (meromorphicRingSheaf B S hS X) (directImageSections B S hS f V) := by
   refine chartProjection_ext' B S hS f (meromorphicSetSheaf B S hS X) V (fun j ↦ ?_)
   refine (chartProjection_meromorphicLocalizationMapApp B S hS f hf V j 1).trans ?_
   refine (chartMeromorphicPullback B S hS f hf V j).map_one.trans ?_
-  exact (sectionsFunctor_map_ringOneHom (meromorphicRingSheaf B S hS X) j.right _).symm.trans
-    (ringOneObj_naturality (meromorphicRingSheaf B S hS X)
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (meromorphicRingSheaf B S hS X) j.right _).symm.trans
+    (CategoryTheory.Sheaf.ringOneObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j)).symm
 
 /-- The map on sections is natural in the étale chart of `Y`. -/
@@ -383,3 +385,4 @@ theorem toSheafify_comp_meromorphicFunctionSheafComparison :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

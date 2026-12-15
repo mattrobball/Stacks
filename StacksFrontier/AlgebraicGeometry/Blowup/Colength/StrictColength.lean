@@ -199,7 +199,7 @@ of its own: inlined into the proof below it exhausted the heartbeat budget. -/
 public theorem shortExact_sumKernelMap_sheafOfModules {X : Scheme.{u}} (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) :
     (ShortComplex.mk (C := SheafOfModules.{u} X.ringCatSheaf) (sumKernelMap D C hD)
-      (Scheme.IdealSheafData.closedSubschemeRestriction hsub)
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub)
       (sumKernelMap_comp_closedSubschemeRestriction D C hD hsub)).ShortExact :=
   shortExact_sumKernelMap D C hD hsub
 
@@ -216,7 +216,7 @@ sections of its first term with the kernel of the restriction `𝒪_{C·D} ⟶ �
 that kernel because `D` is proper, so `𝒪_D` has nonzero global sections. -/
 public theorem notMem_range_app_sumKernelMap {X : Scheme.{u}} (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) (hDtop : D ≠ ⊤) :
-    (Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)) ∉
+    (AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)) ∉
       Set.range ((sumKernelMap D C hD).val.app (op (⊤ : X.Opens))) := by
   intro hmem
   have hone : (1 : Γ(D.subscheme, ⊤)) ≠ 0 := by
@@ -224,22 +224,22 @@ public theorem notMem_range_app_sumKernelMap {X : Scheme.{u}} (D C : X.IdealShea
     exact one_ne_zero
   have hex := Stacks.SectionsExact.exact_app_of_shortExact X ⊤
     (shortExact_sumKernelMap_sheafOfModules D C hD hsub)
-  have hzero := (hex ((Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤
+  have hzero := (hex ((AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤
     (1 : Γ(X, ⊤)))).2 hmem
   have hbridge := Stacks.SectionsExact.modulesApp_apply
-    (Scheme.IdealSheafData.closedSubschemeRestriction hsub) ⊤
-    ((Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)))
-  have a : (Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)) =
+    (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub) ⊤
+    ((AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)))
+  have a : (AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤)) =
       (C * D).subschemeι.app ⊤ 1 :=
-    Scheme.IdealSheafData.ambientToClosedSubscheme_app_apply (C * D) ⊤ 1
+    AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme_app_apply (C * D) ⊤ 1
   have b : (C * D).subschemeι.app ⊤ (1 : Γ(X, ⊤)) = 1 := map_one _
-  have e1 : (Scheme.IdealSheafData.closedSubschemeRestriction hsub).app ⊤
-      ((Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) =
+  have e1 : (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub).app ⊤
+      ((AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) =
       (Scheme.IdealSheafData.inclusion hsub).appTop.hom
-        ((Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) :=
-    Scheme.IdealSheafData.closedSubschemeRestriction_app_top hsub _
+        ((AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) :=
+    AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_top hsub _
   have e2 : (Scheme.IdealSheafData.inclusion hsub).appTop.hom
-        ((Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) =
+        ((AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme (C * D)).app ⊤ (1 : Γ(X, ⊤))) =
       (Scheme.IdealSheafData.inclusion hsub).appTop.hom 1 :=
     congrArg _ (a.trans b)
   have e3 : (Scheme.IdealSheafData.inclusion hsub).appTop.hom
@@ -286,7 +286,7 @@ public theorem ne_top_exceptionalIdeal_pow_of_maximal {X : Scheme.{u}} (M J : X.
   have hle : AlgebraicGeometry.exceptionalIdeal M ^ (k + 1) ≤
       AlgebraicGeometry.exceptionalIdeal M := by
     rw [pow_succ]
-    exact Scheme.IdealSheafData.mul_le_right _ _
+    exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right _ _
   rw [htop] at hle
   exact ne_top_exceptionalIdeal_of_maximal M J (k + 1) hmax (top_le_iff.mp hle)
 
@@ -304,7 +304,7 @@ public theorem notMem_range_residualSections {X : Scheme.{u}} (M J : X.IdealShea
     (d : ℕ) (hd : 0 < d) (Z : (AlgebraicGeometry.blowUp M).IdealSheafData)
     (hmax : ∀ e : ℕ, J.comap (AlgebraicGeometry.blowUpToBase M) ≤
       AlgebraicGeometry.exceptionalIdeal M ^ e → e ≤ d) :
-    (Scheme.IdealSheafData.ambientToClosedSubscheme
+    (AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme
           (Z * AlgebraicGeometry.exceptionalIdeal M ^ d)).app ⊤
         (1 : Γ(AlgebraicGeometry.blowUp M, ⊤)) ∉
       Set.range ((Stacks.Divisors.sumKernelMap (AlgebraicGeometry.exceptionalIdeal M ^ d) Z
@@ -314,7 +314,7 @@ public theorem notMem_range_residualSections {X : Scheme.{u}} (M J : X.IdealShea
   Stacks.Divisors.notMem_range_app_sumKernelMap (AlgebraicGeometry.exceptionalIdeal M ^ d) Z
     (Stacks.Divisors.isEffectiveCartierDivisor_pow
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal M) d)
-    (Scheme.IdealSheafData.mul_le_right Z (AlgebraicGeometry.exceptionalIdeal M ^ d))
+    (AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right Z (AlgebraicGeometry.exceptionalIdeal M ^ d))
     (ne_top_exceptionalIdeal_pow_of_maximal M J d hd hmax)
 
 end Stacks.Blowup.Colength

@@ -55,7 +55,7 @@ those three facts are
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.RingedSite
+open CategoryTheory _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 open CochainComplex CochainComplex.HomComplex
 
 universe v u

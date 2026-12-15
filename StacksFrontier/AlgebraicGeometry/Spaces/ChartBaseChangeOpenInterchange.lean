@@ -53,15 +53,17 @@ alone.
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -200,8 +202,8 @@ theorem openChartSmallBaseChangeHomOfLE_comp_projection (hO : O₁ ≤ O₂) :
         (smallBaseChangeSchemeProjection_preimage_mono B S hS f hf V hO) ≫
       (smallBaseChangeSchemeProjection B S hS f hf V ∣_ O₂) =
     (smallBaseChangeSchemeProjection B S hS f hf V ∣_ O₁) ≫ (chartScheme V).homOfLE hO
-  rw [← cancel_mono O₂.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
-    Scheme.homOfLE_ι, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
+  rw [← cancel_mono O₂.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- **The isomorphism `AlgebraicGeometry.Space.smallBaseChangeOpenChartIso` is natural in the
 Zariski open.** -/
@@ -269,3 +271,4 @@ def structureSheafSmallBaseChangeOpenChartIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

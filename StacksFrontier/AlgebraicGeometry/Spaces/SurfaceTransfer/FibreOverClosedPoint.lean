@@ -47,15 +47,17 @@ of a blowing up of the base change `P` of `A` to a centre of a blowing up of `A`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V X A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -77,7 +79,7 @@ theorem isIso_fromPreimage_fst_of_isIso_fromPreimage (f : V ⟶ X) (a : A ⟶ X)
   have hbij : ∀ U, Function.Bijective ((T.fromPreimage f).app U) := fun U =>
     (isIso_iff_bijective _).mp (inferInstanceAs (IsIso ((T.fromPreimage f).app U)))
   refine (NatTrans.isIso_iff_isIso_app _).mpr fun U => ?_
-  have hcond : ∀ y : (pullback a f).obj U, a.app U ((pullback.fst a f).app U y) =
+  have hcond : ∀ y : (Limits.pullback a f).obj U, a.app U ((pullback.fst a f).app U y) =
       f.app U ((pullback.snd a f).app U y) := fun y => by
     have h := ConcreteCategory.congr_hom (congr_app (pullback.condition (f := a) (g := f)) U) y
     simpa only [NatTrans.comp_app, ConcreteCategory.comp_apply] using h
@@ -109,7 +111,7 @@ lying over `x` with the same image in `A` are equal. -/
 theorem pointsMap_fst_injOn_of_isIso_fromPreimage (f : V ⟶ X) (a : A ⟶ X)
     (T : Subfunctor X) (hT : IsIso (T.fromPreimage f)) {x : points B S hS X}
     (hTx : Set.range (pointsMap B S hS T.toFunctor T.ι) = {x})
-    {t t' : points B S hS (pullback a f)}
+    {t t' : points B S hS (Limits.pullback a f)}
     (ht : pointsMap B S hS A a (pointsMap B S hS _ (pullback.fst a f) t) = x)
     (htt' : pointsMap B S hS _ (pullback.fst a f) t = pointsMap B S hS _ (pullback.fst a f) t') :
     t = t' := by
@@ -167,13 +169,13 @@ theorem preimageClosedSubspace_closedPointSubspace {T A : AlgebraicSpaces B S hS
       (Z.val.preimage φ.hom).ι) = _
     rw [h, hZpts, hfib]
   have hsq : IsPullback (Z.val.fromPreimage φ.hom) W.ι Z.val.ι φ.hom :=
-    Subfunctor.isPullback_fromPreimage Z.val φ.hom
+    CategoryTheory.Subfunctor.isPullback_fromPreimage Z.val φ.hom
   have hZalg : IsAlgebraicSpace B S hS Z.val.toFunctor := Z.property.1
   have hWalg : IsAlgebraicSpace B S hS W.toFunctor := hWc.1
   have hsq' := isPullback_homMk B S hS T.property hZalg A.property hWalg hsq.flip
   have hfet : IsEtale B S hS (Z.val.fromPreimage φ.hom) :=
     isEtale_of_isPullback B S hS _ _ _ _ hsq' hφ
-  have hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+  have hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_of_isEtale B S hS hWalg hZalg hfet
       (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS A.obj A.property {a} ha)
   exact Subtype.ext (eq_closedPointSubspace B S hS t ht W hWc hWz hWr)
@@ -189,15 +191,15 @@ theorem isClosed_singleton_pointsMap_fst_of_isIso_fromPreimage (hV : IsAlgebraic
     (hf : IsEtale B S hS f) (a : A ⟶ X)
     (T : Subfunctor X) (hT : IsIso (T.fromPreimage f)) {x : points B S hS X}
     (hTx : Set.range (pointsMap B S hS T.toFunctor T.ι) = {x})
-    (hx : IsClosed ({x} : Set (points B S hS X))) {t : points B S hS (pullback a f)}
-    (ht : IsClosed ({t} : Set (points B S hS (pullback a f))))
+    (hx : IsClosed ({x} : Set (points B S hS X))) {t : points B S hS (Limits.pullback a f)}
+    (ht : IsClosed ({t} : Set (points B S hS (Limits.pullback a f))))
     (htx : pointsMap B S hS A a (pointsMap B S hS _ (pullback.fst a f) t) = x) :
     IsClosed ({pointsMap B S hS _ (pullback.fst a f) t} : Set (points B S hS A)) := by
-  have hP : IsAlgebraicSpace B S hS (pullback a f) := isAlgebraicSpace_pullback B S hS a f hA hV hX
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback a f) := isAlgebraicSpace_pullback B S hS a f hA hV hX
   have hfst : IsEtale B S hS (pullback.fst a f) := isEtale_pullback_fst B S hS hA hX hV a f hf
   have hopen : IsOpenMap (pointsMap B S hS _ (pullback.fst a f)) :=
     isOpenMap_pointsMap_of_isEtale B S hS _ hP hA hfst
-  have hcond : ∀ w : points B S hS (pullback a f),
+  have hcond : ∀ w : points B S hS (Limits.pullback a f),
       pointsMap B S hS A a (pointsMap B S hS _ (pullback.fst a f) w) =
         pointsMap B S hS V f (pointsMap B S hS _ (pullback.snd a f) w) := by
     intro w
@@ -225,3 +227,4 @@ theorem isClosed_singleton_pointsMap_fst_of_isIso_fromPreimage (hV : IsAlgebraic
     (hopen _ ht.isOpen_compl)
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -61,15 +61,17 @@ images cover, which is how the source checks surjectivity of `Z' ⨿ T ⟶ X`.
 * [Stacks Project, Tag 09YB](https://stacks.math.columbia.edu/tag/09YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Surjectivity from a covering family of images.** A morphism `f : G ⟶ Y` of presheaves on
@@ -132,8 +134,8 @@ theorem isIntegralHom_coproduct {I : Type u} [Finite I]
     rw [hd]
     exact isIntegralHom_sigmaDesc_of_finite _
   have _hdaff : _root_.AlgebraicGeometry.IsAffineHom (T.map d) := inferInstance
-  have _hUaff : IsAffine (T.obj U) := hU
-  have hWaff : IsAffine (T.obj W) :=
+  have _hUaff : AlgebraicGeometry.IsAffine (T.obj U) := hU
+  have hWaff : AlgebraicGeometry.IsAffine (T.obj W) :=
     AlgebraicGeometry.isAffine_of_isAffineHom (T.map d)
   -- the base change of the coproduct, by universality of finite coproducts of sheaves
   have hcolim := BigFppfOver.isColimit_yoneda_sigmaCofan B S hS V
@@ -156,3 +158,4 @@ theorem isIntegralHom_coproduct {I : Type u} [Finite I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

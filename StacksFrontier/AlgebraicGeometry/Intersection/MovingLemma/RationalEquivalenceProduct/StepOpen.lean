@@ -18,7 +18,7 @@ about `U`, about the family `U × ℙ¹ ⊆ 𝐏^N × ℙ¹` and about cycles ne
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -29,16 +29,16 @@ section Opens
 variable (k : Type u) [Field k] {P : Scheme.{u}} (s : P ⟶ Spec (.of k))
 
 /-- **A nonempty open subscheme of a variety is a variety.** -/
-theorem isVariety_opens_ι [IsVariety k s] (U : P.Opens) [Nonempty U] : IsVariety k (U.ι ≫ s) := by
+theorem isVariety_opens_ι [AlgebraicGeometry.IsVariety k s] (U : P.Opens) [Nonempty U] : AlgebraicGeometry.IsVariety k (U.ι ≫ s) := by
   have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian s
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace s
-  have : IsNoetherian P := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian P := ⟨⟩
   exact { }
 
 /-- **A nonempty open subscheme of a variety has the dimension of the variety.** -/
-theorem topologicalKrullDim_opens [IsVariety k s] (U : P.Opens) [Nonempty U] :
+theorem topologicalKrullDim_opens [AlgebraicGeometry.IsVariety k s] (U : P.Opens) [Nonempty U] :
     topologicalKrullDim U = topologicalKrullDim P := by
-  have h := ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k s U.ι
+  have h := AlgebraicGeometry.ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k s U.ι
     isClosed_univ
     (IrreducibleSpace.isIrreducible_univ U)
   have hdense : closure (U.ι.base '' (Set.univ : Set U)) = Set.univ := by
@@ -72,7 +72,7 @@ theorem intersectProperly_single_single_of_closure {Y : Scheme.{u}} [DecidableEq
     (h : AlgebraicGeometry.IntersectProperly
       ⟨closure {a}, isIrreducible_singleton.closure, isClosed_closure⟩
       ⟨closure {b}, isIrreducible_singleton.closure, isClosed_closure⟩) :
-    AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single a (1 : ℤ))
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single a (1 : ℤ))
       (Function.locallyFinsuppWithin.single b (1 : ℤ)) := by
   have key : ∀ (c : Y) (W : IrreducibleCloseds Y),
       Function.locallyFinsuppWithin.single c (1 : ℤ) W.isIrreducible.genericPoint ≠ 0 →
@@ -152,7 +152,7 @@ end Family
 section ZeroSectionSum
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-  [IsVariety k p]
+  [AlgebraicGeometry.IsVariety k p]
 
 open scoped Classical in
 /-- **A cycle meeting `X × 0` properly has no component inside `X × 0`.** -/
@@ -160,7 +160,7 @@ theorem not_range_subset_zeroSection_of_intersectProperly {n : ℕ}
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) (m : ℤ)
     (β : CycleGroup (fieldChowSituation k)
       (pullback.fst p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ p) (m + 1))
-    (hβ : AlgebraicCycle.IntersectProperly β.val
+    (hβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly β.val
       (Function.locallyFinsuppWithin.single ((zeroSection p).base (genericPoint X)) 1))
     (e : projectiveLineProduct p) (he : β.val e ≠ 0) :
     ¬ Set.range (integralComponentAt e).subschemeι.base ⊆ Set.range (zeroSection p).base := by
@@ -194,7 +194,7 @@ open scoped Classical in
 component inside `X × 0`, the pushforward to `X` of `β · X × 0` is the combination of the cycles
 of the zero fibres of the components of `β` (Tag 0B07). -/
 theorem exists_properPushforward_product_zeroSection_eq_sum
-    (hQ : IsRegular (projectiveLineProduct p)) (m : ℤ)
+    (hQ : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (m : ℤ)
     (β : CycleGroup (fieldChowSituation k)
       (pullback.fst p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ p) (m + 1))
     (h₀ : ∀ e, β.val e ≠ 0 →
@@ -202,7 +202,7 @@ theorem exists_properPushforward_product_zeroSection_eq_sum
     (A : CycleGroup (fieldChowSituation k)
       (pullback.fst p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ p) m)
     (hA :
-      haveI : IsLocallyNoetherian (projectiveLineProduct p) := isLocallyNoetherian_of_isRegular hQ
+      haveI : IsLocallyNoetherian (projectiveLineProduct p) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hQ
       A.val = torFormulaCycleIntersectionProduct (fieldChowSituation k)
         (pullback.fst p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ p) hQ m β.val
         (Function.locallyFinsuppWithin.single ((zeroSection p).base (genericPoint X)) 1)) :
@@ -213,12 +213,12 @@ theorem exists_properPushforward_product_zeroSection_eq_sum
         ∑ e ∈ S, β.val e • (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
           (zeroFiber p (integralComponentAt e)).subschemeι m).val ∧
       ∀ e ∈ S, β.val e ≠ 0 := by
-  have : IsLocallyNoetherian (projectiveLineProduct p) := isLocallyNoetherian_of_isRegular hQ
-  have : IsVariety k (p ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
-    simpa using ‹IsVariety k p›
+  have : IsLocallyNoetherian (projectiveLineProduct p) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hQ
+  have : AlgebraicGeometry.IsVariety k (p ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
+    simpa using ‹AlgebraicGeometry.IsVariety k p›
   have : CompactSpace (projectiveLineProduct p) :=
     compactSpace_projectiveLineProduct k (fieldChowSituation k) rfl p
-  have hfin := finite_support_of_compactSpace β.val
+  have hfin := AlgebraicGeometry.TorFormula.finite_support_of_compactSpace β.val
   refine ⟨hfin.toFinset, ?_, fun e he => hfin.mem_toFinset.mp he⟩
   obtain ⟨d, hd⟩ := exists_topologicalKrullDim_projectiveLineProduct_le_of_isVariety p
   have hsupp : ∀ x ∈ hfin.toFinset, β.val x ≠ 0 := fun x hx => hfin.mem_toFinset.mp hx

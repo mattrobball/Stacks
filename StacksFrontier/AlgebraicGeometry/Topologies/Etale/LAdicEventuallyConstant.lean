@@ -53,13 +53,15 @@ The module universe is free, inherited from `AlgebraicGeometry.SmallEtale.LAdicS
 * [Stacks Project, Tag 03UN](https://stacks.math.columbia.edu/tag/03UN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
@@ -1016,7 +1018,7 @@ private theorem stableReductionIso_natural_path
 ℓ-adic sheaf whose levels are the stable values of those reductions. -/
 @[stacks 03UN, sga "4½ Rapport 2.6" "ess.const ⇒ Zℓ-sheaf"]
 public theorem exists_lAdicSheaf_of_eventuallyConstant_reductions
-    [IsNoetherian X.obj] [Fact ℓ.Prime]
+    [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
     (G : ∀ n, FiniteLevelSheaf.{u, m} B X ℓ n)
     (t : ∀ n, G (n + 1) ⟶ (G n).restrictScalars B X ℓ n)
     (hG : ∀ n, IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (G n))
@@ -1146,3 +1148,4 @@ public theorem exists_lAdicSheaf_of_eventuallyConstant_reductions
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -108,28 +108,28 @@ additive map sending the class of a finite locally free module `ℰ` to the clas
 well defined because `f^*` keeps finite local freeness and short exact sequences of finite
 locally free modules
 (`AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree`). -/
-def pullback (f : X ⟶ Y) : VectorBundleKZero Y →+ VectorBundleKZero X :=
-  liftAddHom
+def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.pullback (f : X ⟶ Y) : Stacks.AlgebraicGeometry.VectorBundleKZero Y →+ Stacks.AlgebraicGeometry.VectorBundleKZero X :=
+  Stacks.AlgebraicGeometry.VectorBundleKZero.liftAddHom
     (fun M => if Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) M
-      then classOf X ((Scheme.Modules.pullback f).obj M) else 0)
+      then Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X ((Scheme.Modules.pullback f).obj M) else 0)
     (fun M hM => ite_eq_right hM)
     (fun {E F G} a b w hE hF hG _ _ hex => by
       rw [ite_eq_left hE, ite_eq_left hF, ite_eq_left hG]
       have hS : (ShortComplex.mk a b w).ShortExact := { exact := hex }
-      have hS' := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree f _ hS
+      have hS' := Stacks.AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree f _ hS
       have : Mono ((Scheme.Modules.pullback f).map a) := hS'.mono_f
       have : Epi ((Scheme.Modules.pullback f).map b) := hS'.epi_g
-      exact classOf_shortExact _ _ _
+      exact Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_shortExact _ _ _
         ⟨(Stacks.Chow.isFiniteLocallyFree_pullbackObj E f).exists_isFiniteLocallyFreeData⟩
         ⟨(Stacks.Chow.isFiniteLocallyFree_pullbackObj F f).exists_isFiniteLocallyFreeData⟩
         ⟨(Stacks.Chow.isFiniteLocallyFree_pullbackObj G f).exists_isFiniteLocallyFreeData⟩
         hS'.exact)
 
 /-- `f^*[ℰ] = [f^*ℰ]` for a finite locally free module `ℰ`. -/
-theorem pullback_classOf (f : X ⟶ Y) (M : Y.Modules)
-    [hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
-    pullback f (classOf Y M) = classOf X ((Scheme.Modules.pullback f).obj M) := by
-  rw [pullback, liftAddHom_classOf, ite_eq_left ⟨hM.exists_isFiniteLocallyFreeData⟩]
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_classOf (f : X ⟶ Y) (M : Y.Modules)
+    [hM : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
+    Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y M) = Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X ((Scheme.Modules.pullback f).obj M) := by
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.pullback, Stacks.AlgebraicGeometry.VectorBundleKZero.liftAddHom_classOf, ite_eq_left ⟨hM.exists_isFiniteLocallyFreeData⟩]
 
 end AlgebraicGeometry.VectorBundleKZero
 
@@ -154,21 +154,21 @@ theorem TotalChowClass.res_apply_eq_chowCohomologyRestrictionOfEq (c : TotalChow
   rfl
 
 /-- **Restriction of `P_p` on `K_0(Vect)`**: `res_f P_p(α) = P_p(f^*α)` for `α ∈ K_0(Vect(Y))`. -/
-theorem TotalChowClass.res_powerSumKHom (p : ℕ) (a : VectorBundleKZero Y) :
+theorem TotalChowClass.res_powerSumKHom (p : ℕ) (a : AlgebraicGeometry.VectorBundleKZero Y) :
     TotalChowClass.res f hf (powerSumKHom C sY p a) =
-      powerSumKHom C sX p (VectorBundleKZero.pullback f a) := by
-  refine DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+      powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.pullback f a) := by
+  refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
     (φ := (TotalChowClass.res f hf :
       TotalChowClass C sY →+* TotalChowClass C sX).toAddMonoidHom.comp (powerSumKHom C sY p))
-    (ψ := (powerSumKHom C sX p).comp (VectorBundleKZero.pullback f)) fun M hM => ?_) a
+    (ψ := (powerSumKHom C sX p).comp (AlgebraicGeometry.VectorBundleKZero.pullback f)) fun M hM => ?_) a
   have := isFiniteLocallyFree_pullbackObj M f
-  change TotalChowClass.res f hf (powerSumKHom C sY p (VectorBundleKZero.classOf Y M)) =
-    powerSumKHom C sX p (VectorBundleKZero.pullback f (VectorBundleKZero.classOf Y M))
-  rw [powerSumKHom_classOf, VectorBundleKZero.pullback_classOf, powerSumKHom_classOf]
+  change TotalChowClass.res f hf (powerSumKHom C sY p (AlgebraicGeometry.VectorBundleKZero.classOf Y M)) =
+    powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.pullback f (AlgebraicGeometry.VectorBundleKZero.classOf Y M))
+  rw [powerSumKHom_classOf, AlgebraicGeometry.VectorBundleKZero.pullback_classOf, powerSumKHom_classOf]
   exact res_powerSumOfFiniteLocallyFree C sY M f hf p
 
 /-- `ch_p(α) = P_p(α)/p!`. -/
-theorem chernCharacterVectorBundle_apply (a : VectorBundleKZero X) (p : ℕ) :
+theorem chernCharacterVectorBundle_apply (a : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
     chernCharacterVectorBundle C sX a p =
       ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] powerSumKHom C sX p a p :=
   rfl
@@ -176,11 +176,11 @@ theorem chernCharacterVectorBundle_apply (a : VectorBundleKZero X) (p : ℕ) :
 /-- **The Chern character commutes with restriction**: for `f : X ⟶ Y` and `α ∈ K_0(Vect(Y))`,
 the restriction `A^p(Y) ⊗ 𝐐 ⟶ A^p(X) ⊗ 𝐐` of Stacks 0B7F carries `ch_p(α)` to `ch_p(f^*α)`. -/
 theorem rationalChowCohomologyRestriction_chernCharacterVectorBundle
-    (a : VectorBundleKZero Y) (p : ℕ) :
+    (a : AlgebraicGeometry.VectorBundleKZero Y) (p : ℕ) :
     ((chowCohomologyRestrictionOfEq C sX sY hf (gysinSystemOfInvertible C)
         (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) p).toIntLinearMap.baseChange
           ℚ) (chernCharacterVectorBundle C sY a p) =
-      chernCharacterVectorBundle C sX (VectorBundleKZero.pullback f a) p := by
+      chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a) p := by
   rw [chernCharacterVectorBundle_apply, chernCharacterVectorBundle_apply,
     LinearMap.baseChange_tmul, AddMonoidHom.coe_toIntLinearMap,
     ← TotalChowClass.res_apply_eq_chowCohomologyRestrictionOfEq, TotalChowClass.res_powerSumKHom]
@@ -239,7 +239,7 @@ section Gysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {f : X ⟶ Y} [LocallyOfFiniteType f]
-  (hf : f ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+  (hf : f ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
 
 /-- The degrees `q` in which the Gysin map `f^! ∈ A^*(X ⟶ Y)^∧` of Stacks 0FF3 has a nonzero
 part `f^! ∈ A^q(X ⟶ Y)`. -/
@@ -400,14 +400,14 @@ the operators `ch(-) ∩ -` are the sums over all degrees). -/
 theorem lciGysinRational_chernCharacterCap [Finite (_root_.ConnectedComponents X)]
     (hX : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)))
     (hY : BddBelow (Set.range (relativeDimension C.dimensionFunction sY)))
-    (a : VectorBundleKZero Y) (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
+    (a : AlgebraicGeometry.VectorBundleKZero Y) (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
     lciGysinRational C sX sY hf hlci h (chernCharacterCap C sY a β) =
-      chernCharacterCap C sX (VectorBundleKZero.pullback f a)
+      chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a)
         (lciGysinRational C sX sY hf hlci h β) := by
   obtain ⟨loX, hX'⟩ := exists_le_relativeDimension C sX hX
   obtain ⟨loY, hY'⟩ := exists_le_relativeDimension C sY hY
   refine LinearMap.congr_fun (f := lciGysinRational C sX sY hf hlci h ∘ₗ chernCharacterCap C sY a)
-    (g := chernCharacterCap C sX (VectorBundleKZero.pullback f a) ∘ₗ
+    (g := chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a) ∘ₗ
       lciGysinRational C sX sY hf hlci h) (DirectSum.linearMap_ext ℚ fun k => ?_) β
   refine LinearMap.ext fun t => ?_
   set S := (finite_lciGysinSupport C sX sY hf hlci h).toFinset
@@ -430,7 +430,7 @@ theorem lciGysinRational_chernCharacterCap [Finite (_root_.ConnectedComponents X
           (rationalChowCap C (gysinSystemOfInvertible C) sY p (chernCharacterVectorBundle C sY a p)
             (DirectSum.lof ℚ ℤ (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) k t)) =
         rationalChowCap C (gysinSystemOfInvertible C) sX p
-          (chernCharacterVectorBundle C sX (VectorBundleKZero.pullback f a) p)
+          (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a) p)
           (lciGysinRational C sX sY hf hlci h
             (DirectSum.lof ℚ ℤ (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) k t)) := fun p => by
     rw [← rationalChowCohomologyRestriction_chernCharacterVectorBundle C sX sY hf,
@@ -448,10 +448,10 @@ theorem lciGysinRational_chernCharacterCap [Finite (_root_.ConnectedComponents X
 theorem lciGysinRational_rationalChernCharacterCap [Finite (_root_.ConnectedComponents X)]
     (hX : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)))
     (hY : BddBelow (Set.range (relativeDimension C.dimensionFunction sY)))
-    (x : ℚ ⊗[ℤ] VectorBundleKZero Y) (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
+    (x : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero Y) (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
     lciGysinRational C sX sY hf hlci h (rationalChernCharacterCap C sY x β) =
       rationalChernCharacterCap C sX
-        ((VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ x)
+        ((AlgebraicGeometry.VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ x)
         (lciGysinRational C sX sY hf hlci h β) := by
   induction x using TensorProduct.inductionOn with
   | tmul r a =>
@@ -526,14 +526,14 @@ for `δ_{X/S}` and `δ_{Y/S}` bounded below. -/
 theorem rationalProperChowPushforward_chernCharacterCap
     (hX : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)))
     (hY : BddBelow (Set.range (relativeDimension C.dimensionFunction sY)))
-    (a : VectorBundleKZero Y) (γ : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) :
+    (a : AlgebraicGeometry.VectorBundleKZero Y) (γ : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) :
     rationalProperChowPushforward C sX sY hf
-        (chernCharacterCap C sX (VectorBundleKZero.pullback f a) γ) =
+        (chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a) γ) =
       chernCharacterCap C sY a (rationalProperChowPushforward C sX sY hf γ) := by
   obtain ⟨loX, hX'⟩ := exists_le_relativeDimension C sX hX
   obtain ⟨loY, hY'⟩ := exists_le_relativeDimension C sY hY
   refine LinearMap.congr_fun (f := rationalProperChowPushforward C sX sY hf ∘ₗ
-      chernCharacterCap C sX (VectorBundleKZero.pullback f a))
+      chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a))
     (g := chernCharacterCap C sY a ∘ₗ rationalProperChowPushforward C sX sY hf)
     (DirectSum.linearMap_ext ℚ fun k => LinearMap.ext fun t => ?_) γ
   simp only [LinearMap.comp_apply]
@@ -553,9 +553,9 @@ theorem rationalProperChowPushforward_chernCharacterCap
 theorem rationalProperChowPushforward_rationalChernCharacterCap
     (hX : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)))
     (hY : BddBelow (Set.range (relativeDimension C.dimensionFunction sY)))
-    (x : ℚ ⊗[ℤ] VectorBundleKZero Y) (γ : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) :
+    (x : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero Y) (γ : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) :
     rationalProperChowPushforward C sX sY hf (rationalChernCharacterCap C sX
-        ((VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ x) γ) =
+        ((AlgebraicGeometry.VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ x) γ) =
       rationalChernCharacterCap C sY x (rationalProperChowPushforward C sX sY hf γ) := by
   induction x using TensorProduct.inductionOn with
   | tmul r a =>
@@ -590,7 +590,7 @@ theorem cycleGroupRestrict_fundamentalCycle (k : ℤ) :
       relativeDimension C.dimensionFunction sX (v z) := by
     rw [← hv, relativeDimension_comp_isOpenImmersion]
   by_cases hz : z ∈ genericPoints U ∧ relativeDimension C.dimensionFunction sU z = k
-  · have hvz : v z ∈ genericPoints X := v.isOpenEmbedding.mem_genericPoints_iff.2 hz.1
+  · have hvz : v z ∈ genericPoints X := (Topology.IsOpenEmbedding.mem_genericPoints_iff v.isOpenEmbedding).2 hz.1
     have h1 := cycleAssociatedToClosedSubscheme_apply C sX (𝟙 X) k ⟨v z, hvz⟩
       (by change relativeDimension C.dimensionFunction sX (v z) = k; rw [← hδ]; exact hz.2)
     have h2 := cycleAssociatedToClosedSubscheme_apply C sU (𝟙 U) k ⟨z, hz.1⟩ hz.2
@@ -608,7 +608,7 @@ theorem cycleGroupRestrict_fundamentalCycle (k : ℤ) :
       exact hz ⟨hξ ▸ ξ.property, hd⟩
     · rintro ⟨ξ, hξ, hd⟩
       have hξ' : ξ.val = v z := hξ
-      refine hz ⟨v.isOpenEmbedding.mem_genericPoints_iff.1 (hξ' ▸ ξ.property), ?_⟩
+      refine hz ⟨(Topology.IsOpenEmbedding.mem_genericPoints_iff v.isOpenEmbedding).1 (hξ' ▸ ξ.property), ?_⟩
       rw [hδ]
       exact hd
 
@@ -643,11 +643,11 @@ section GysinFundamental
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {f : X ⟶ Y} [LocallyOfFiniteType f]
-  (hf : f ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+  (hf : f ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
 
 /-- The fundamental class vanishes in the degrees outside the finite set of its degrees. -/
 private theorem fundamentalChowClass_eq_zero_of_notMem_toFinset {T : Scheme.{u}} (sT : T ⟶ C.S)
-    [LocallyOfFiniteType sT] [IsNoetherian T] (n : ℤ)
+    [LocallyOfFiniteType sT] [AlgebraicGeometry.IsNoetherian T] (n : ℤ)
     (hn : n ∉ (fundamentalClassDegrees_finite C sT).toFinset) :
     fundamentalChowClass C sT n = 0 := by
   rw [fundamentalChowClass, fundamentalCycle_eq_zero_of_notMem_fundamentalClassDegrees C sT
@@ -668,15 +668,15 @@ component `Y_b` being pure of `δ`-dimension `n_b`. -/
 theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
     (hX : HasDimensionDecomposition (relativeDimension C.dimensionFunction sX))
     (hY : HasDimensionDecomposition (relativeDimension C.dimensionFunction sY))
-    (hYcm : IsCohenMacaulay Y) (a : _root_.ConnectedComponents X) (q n : ℤ) :
+    (hYcm : AlgebraicGeometry.IsCohenMacaulay Y) (a : _root_.ConnectedComponents X) (q n : ℤ) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-    chowGroupRestrict C sX ((X.connectedComponentOpens a).ι ≫ sX) (X.connectedComponentOpens a).ι
+    chowGroupRestrict C sX (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX) ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι
         rfl (n - q) (lciGysinChow C sX sY hf hlci h q n (fundamentalChowClass C sY n)) =
       if q = componentDeltaDimension C sY hY (f.continuous.connectedComponentsMap a) -
           componentDeltaDimension C sX hX a ∧
         n = componentDeltaDimension C sY hY (f.continuous.connectedComponentsMap a)
-      then fundamentalChowClass C ((X.connectedComponentOpens a).ι ≫ sX) (n - q) else 0 := by
+      then fundamentalChowClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX) (n - q) else 0 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   set b := f.continuous.connectedComponentsMap a
@@ -697,20 +697,20 @@ theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
   set z := F.cap (𝟙 Y) n (fundamentalChowClass C (𝟙 Y ≫ sY) n)
   have he : (pullbackIdIso f).hom ≫ (pullback.fst f (𝟙 Y) ≫ sX) = sX := by
     rw [pullbackIdIso_hom_fst_assoc]
-  set u₀ := (X.connectedComponentOpens a).ι ≫ (pullbackIdIso f).hom
-  have hu₀ : u₀ ≫ (pullback.fst f (𝟙 Y) ≫ sX) = (X.connectedComponentOpens a).ι ≫ sX := by
+  set u₀ := ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ (pullbackIdIso f).hom
+  have hu₀ : u₀ ≫ (pullback.fst f (𝟙 Y) ≫ sX) = ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX := by
     rw [Category.assoc, he]
-  have hL : chowGroupRestrict C sX ((X.connectedComponentOpens a).ι ≫ sX)
-      (X.connectedComponentOpens a).ι rfl (n - q)
+  have hL : chowGroupRestrict C sX (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι rfl (n - q)
       (lciGysinChow C sX sY hf hlci h q n (fundamentalChowClass C sY n)) =
-      chowGroupRestrict C (pullback.fst f (𝟙 Y) ≫ sX) ((X.connectedComponentOpens a).ι ≫ sX) u₀
+      chowGroupRestrict C (pullback.fst f (𝟙 Y) ≫ sX) (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX) u₀
         hu₀ (n - q) z := by
     rw [lciGysinChow, BivariantClass.capTargetHom_apply, BivariantClass.capTarget,
       chowGroupCongr_fundamentalChowClass,
       ← chowGroupRestrict_eq_chowPushforwardOfIso_inv C _ sX (pullbackIdIso f) he,
       chowGroupRestrict_comp]
   rw [hL]
-  have hu₀fst : 𝟙 _ ≫ (X.connectedComponentOpens a).ι = u₀ ≫ pullback.fst f (𝟙 Y) := by
+  have hu₀fst : 𝟙 _ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι = u₀ ≫ pullback.fst f (𝟙 Y) := by
     rw [Category.id_comp, Category.assoc, pullbackIdIso_hom_fst, Category.comp_id]
   by_cases hq : q = d a
   swap
@@ -726,7 +726,7 @@ theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
     rintro ⟨hq', -⟩
     exact hq (hq'.trans (hdeg a).symm)
   -- restricting the test scheme to `Y_b`
-  set V := Y.connectedComponentOpens b
+  set V := (AlgebraicGeometry.Scheme.connectedComponentOpens Y b)
   have hm : V.ι ≫ 𝟙 Y = V.ι := Category.comp_id _
   set v' := baseChangeMapOfEq f (𝟙 Y) V.ι V.ι hm
   have sq := isPullback_baseChangeMapOfEq f (𝟙 Y) V.ι V.ι hm
@@ -739,23 +739,23 @@ theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
     (fundamentalChowClass C (𝟙 Y ≫ sY) n)
   rw [chowGroupRestrict_fundamentalChowClass_of_isOpenImmersion] at hcap
   -- the inclusion `X_a ⟶ X ×_Y Y` factors through `X ×_Y Y_b`
-  set w : (X.connectedComponentOpens a : Scheme.{u}) ⟶ pullback f V.ι :=
-    pullback.lift (X.connectedComponentOpens a).ι (f.resConnectedComponent a)
-      (f.resConnectedComponent_comp_ι a).symm
+  set w : ((AlgebraicGeometry.Scheme.connectedComponentOpens X a) : Scheme.{u}) ⟶ Limits.pullback f V.ι :=
+    pullback.lift ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a))
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι f a)).symm
   have hw : w ≫ v' = u₀ := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, baseChangeMapOfEq_fst, pullback.lift_fst, Category.assoc,
         pullbackIdIso_hom_fst, Category.comp_id]
     · rw [Category.assoc, baseChangeMapOfEq_snd, pullback.lift_snd_assoc, Category.assoc,
-        pullbackIdIso_hom_snd, Scheme.Hom.resConnectedComponent_comp_ι]
+        pullbackIdIso_hom_snd, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
   have : IsOpenImmersion w := by
     have : IsOpenImmersion (w ≫ v') := by rw [hw]; infer_instance
     exact IsOpenImmersion.of_comp w v'
-  have hwbase : w ≫ (pullback.fst f V.ι ≫ sX) = (X.connectedComponentOpens a).ι ≫ sX := by
+  have hwbase : w ≫ (pullback.fst f V.ι ≫ sX) = ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX := by
     rw [pullback.lift_fst_assoc]
-  have hR : chowGroupRestrict C (pullback.fst f (𝟙 Y) ≫ sX) ((X.connectedComponentOpens a).ι ≫ sX)
+  have hR : chowGroupRestrict C (pullback.fst f (𝟙 Y) ≫ sX) (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
       u₀ hu₀ (n - q) z =
-      chowGroupRestrict C (pullback.fst f V.ι ≫ sX) ((X.connectedComponentOpens a).ι ≫ sX) w
+      chowGroupRestrict C (pullback.fst f V.ι ≫ sX) (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX) w
         hwbase (n - q) (F.cap V.ι n (fundamentalChowClass C (V.ι ≫ sY) n)) := by
     rw [← hcap, chowGroupRestrict_comp]
     exact congrFun (congrArg DFunLike.coe
@@ -786,7 +786,7 @@ theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
     have h4 : componentDeltaDimension C sY hY (f.continuous.connectedComponentsMap a) = nb := rfl
     omega
   · intro ξ _ _
-    have hcm := isCohenMacaulayLocalRing_stalk Y hYcm (V.ι (pullback.snd f V.ι ξ))
+    have hcm := AlgebraicGeometry.isCohenMacaulayLocalRing_stalk Y hYcm (V.ι (pullback.snd f V.ι ξ))
     exact (isCohenMacaulayLocalRing_iff_of_ringEquiv
       (asIso (V.ι.stalkMap (pullback.snd f V.ι ξ))).commRingCatIsoToRingEquiv).mp hcm
   · rw [Category.id_comp, pullback.lift_fst]
@@ -804,7 +804,7 @@ component `X_a` only the term `q = n_b - n_a` survives
 theorem sum_lciGysinChow_fundamentalChowClass [Finite (_root_.ConnectedComponents X)]
     (hX : HasDimensionDecomposition (relativeDimension C.dimensionFunction sX))
     (hY : HasDimensionDecomposition (relativeDimension C.dimensionFunction sY))
-    (hYcm : IsCohenMacaulay Y) (s : Finset ℤ) (hs : lciGysinSupport C sX sY hf hlci h ⊆ s)
+    (hYcm : AlgebraicGeometry.IsCohenMacaulay Y) (s : Finset ℤ) (hs : lciGysinSupport C sX sY hf hlci h ⊆ s)
     (m : ℤ) :
     ∑ q ∈ s, chowGroupDegreeEquiv C sX (add_sub_cancel_right m q)
         (lciGysinChow C sX sY hf hlci h q (m + q) (fundamentalChowClass C sY (m + q))) =
@@ -826,10 +826,10 @@ theorem sum_lciGysinChow_fundamentalChowClass [Finite (_root_.ConnectedComponent
   rw [hss']
   refine chowGroup_eq_of_chowGroupRestrict_preimage_connectedComponent_eq (C := C) sX (𝟙 X) m
     fun a => ?_
-  change chowGroupRestrict C sX ((X.connectedComponentOpens a).ι ≫ sX)
-      (X.connectedComponentOpens a).ι rfl m _ =
-    chowGroupRestrict C sX ((X.connectedComponentOpens a).ι ≫ sX)
-      (X.connectedComponentOpens a).ι rfl m _
+  change chowGroupRestrict C sX (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι rfl m _ =
+    chowGroupRestrict C sX (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι rfl m _
   rw [map_sum, chowGroupRestrict_fundamentalChowClass_of_isOpenImmersion]
   simp_rw [chowGroupRestrict_chowGroupDegreeEquiv]
   simp_rw [chowGroupRestrict_lciGysinChow_fundamentalChowClass C sX sY hf hlci h hX hY hYcm a]
@@ -861,8 +861,8 @@ is `[X]`:
 
 Degree by degree this is `Stacks.Chow.sum_lciGysinChow_fundamentalChowClass`; both schemes have
 the dimension decompositions of Stacks 0FE3, being Cohen–Macaulay. -/
-theorem sum_lciGysinChow_totalFundamentalClass [IsNoetherian X] [IsNoetherian Y]
-    (hXcm : IsCohenMacaulay X) (hYcm : IsCohenMacaulay Y) :
+theorem sum_lciGysinChow_totalFundamentalClass [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hXcm : AlgebraicGeometry.IsCohenMacaulay X) (hYcm : AlgebraicGeometry.IsCohenMacaulay Y) :
     ∑ n ∈ (fundamentalClassDegrees_finite C sY).toFinset,
         ∑ q ∈ (finite_lciGysinSupport C sX sY hf hlci h).toFinset,
           DirectSum.of (fun k : ℤ => chowGroup C sX k) (n - q)
@@ -907,8 +907,8 @@ Cohen–Macaulay (for instance regular) and `f : X ⟶ Y` a local complete inter
 which the Gysin map exists (Stacks 0FF3), the rational Gysin map carries the fundamental class of
 `Y` to that of `X`. This is the tensor product with `𝐐` of
 `Stacks.Chow.sum_lciGysinChow_totalFundamentalClass`. -/
-theorem lciGysinRational_rationalFundamentalClass [IsNoetherian X] [IsNoetherian Y]
-    (hXcm : IsCohenMacaulay X) (hYcm : IsCohenMacaulay Y) :
+theorem lciGysinRational_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hXcm : AlgebraicGeometry.IsCohenMacaulay X) (hYcm : AlgebraicGeometry.IsCohenMacaulay Y) :
     lciGysinRational C sX sY hf hlci h (rationalFundamentalClass C sY) =
       rationalFundamentalClass C sX := by
   classical
@@ -932,12 +932,12 @@ theorem lciGysinRational_rationalFundamentalClass [IsNoetherian X] [IsNoetherian
 /-- **Stacks 0FF7 on `CH_*(-) ⊗ 𝐐` for regular schemes: `f^![Y] = [X]`**, for `X`, `Y`
 Noetherian and regular and `f` a local complete intersection morphism for which the Gysin map
 exists, regular schemes being Cohen–Macaulay. -/
-theorem lciGysinRational_rationalFundamentalClass_of_isRegular [IsNoetherian X] [IsNoetherian Y]
-    (hXreg : IsRegular X) (hYreg : IsRegular Y) :
+theorem lciGysinRational_rationalFundamentalClass_of_isRegular [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hXreg : AlgebraicGeometry.IsRegular X) (hYreg : AlgebraicGeometry.IsRegular Y) :
     lciGysinRational C sX sY hf hlci h (rationalFundamentalClass C sY) =
       rationalFundamentalClass C sX :=
-  lciGysinRational_rationalFundamentalClass C sX sY hf hlci h (isCohenMacaulay_of_isRegular hXreg)
-    (isCohenMacaulay_of_isRegular hYreg)
+  lciGysinRational_rationalFundamentalClass C sX sY hf hlci h (AlgebraicGeometry.isCohenMacaulay_of_isRegular hXreg)
+    (AlgebraicGeometry.isCohenMacaulay_of_isRegular hYreg)
 
 /-- **The Gysin map on `ch(α) ∩ [Y]`** (the computation in the proof of Stacks 0FF9): for `X`, `Y`
 Noetherian and Cohen–Macaulay with `δ_{X/S}`, `δ_{Y/S}` bounded below,
@@ -946,13 +946,13 @@ Noetherian and Cohen–Macaulay with `δ_{X/S}`, `δ_{Y/S}` bounded below,
 
 by Stacks 0FF6 (`Stacks.Chow.lciGysinRational_chernCharacterCap`) and `f^![Y] = [X]`
 (`Stacks.Chow.lciGysinRational_rationalFundamentalClass`). -/
-theorem lciGysinRational_chernCharacterCap_rationalFundamentalClass [IsNoetherian X]
-    [IsNoetherian Y] (hXcm : IsCohenMacaulay X) (hYcm : IsCohenMacaulay Y)
+theorem lciGysinRational_chernCharacterCap_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (hXcm : AlgebraicGeometry.IsCohenMacaulay X) (hYcm : AlgebraicGeometry.IsCohenMacaulay Y)
     (hX : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)))
     (hY : BddBelow (Set.range (relativeDimension C.dimensionFunction sY)))
-    (a : VectorBundleKZero Y) :
+    (a : AlgebraicGeometry.VectorBundleKZero Y) :
     lciGysinRational C sX sY hf hlci h (chernCharacterCap C sY a (rationalFundamentalClass C sY)) =
-      chernCharacterCap C sX (VectorBundleKZero.pullback f a) (rationalFundamentalClass C sX) := by
+      chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.pullback f a) (rationalFundamentalClass C sX) := by
   have : Finite (_root_.ConnectedComponents X) :=
     TopologicalSpace.NoetherianSpace.finite_connectedComponents X
   rw [lciGysinRational_chernCharacterCap C sX sY hf hlci h hX hY,

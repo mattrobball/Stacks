@@ -61,9 +61,10 @@ development.
 * [Stacks Project, Tag 09KW](https://stacks.math.columbia.edu/tag/09KW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -176,3 +177,4 @@ theorem derivedCategoryQ_map_smul (r : R) {M N : DifferentialGradedModule A} (f 
 end DifferentialGradedModule
 
 end
+end Stacks

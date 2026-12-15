@@ -36,8 +36,8 @@ splitting morphism `π : P ⟶ T` of `g^*ℰ` carries the Chern classes of `⋀�
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -164,15 +164,15 @@ theorem exists_intertwines_altChern {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFin
     exact GenuineChern.intertwines_chernFamily C (g ≫ sY) ((Scheme.Modules.pullback g).obj F) n
       (𝟙 S.P ≫ S.sP) S.π hf _ S.relDim _ ((Scheme.Modules.pullbackId S.P).app F' ≪≫ e)
   have hwedge : ∀ n : ℕ,
-      let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-      let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
-      ((opSub C sY g (chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)),
-        opSub C S.sP (𝟙 S.P) (chernTotal C S.sP (Scheme.Modules.exteriorPower W (n : ℤ))
+      let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+      let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
+      ((opSub C sY g (chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)),
+        opSub C S.sP (𝟙 S.P) (chernTotal C S.sP (AlgebraicGeometry.Scheme.Modules.exteriorPower W (n : ℤ))
           (r.choose n))) : chernSubring C (g ≫ sY) × chernSubring C (𝟙 S.P ≫ S.sP)) ∈
         intertwinedChernPairs C (g ≫ sY) (𝟙 S.P ≫ S.sP) pull := by
     intro n
-    let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
+    let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
     exact hfactor _ _ _
       ((AlgebraicGeometry.VectorBundleKZero.pullbackExteriorPowerIso S.π
         ((Scheme.Modules.pullback g).obj V)
@@ -180,11 +180,11 @@ theorem exists_intertwines_altChern {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFin
           (AlgebraicGeometry.VectorBundleKZero.pullbackExteriorPowerIso g V (n : ℤ)).symm)
   have hprod : ∀ (p : ℕ → Prop) [DecidablePred p],
       ((opSub C sY g (∏ n ∈ (range (r + 1)).filter p,
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-          chernTotal C sY (Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)),
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+          chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (n : ℤ)) (r.choose n)),
         opSub C S.sP (𝟙 S.P) (∏ n ∈ (range (r + 1)).filter p,
-          let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
-          chernTotal C S.sP (Scheme.Modules.exteriorPower W (n : ℤ)) (r.choose n))) :
+          let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower W r n
+          chernTotal C S.sP (AlgebraicGeometry.Scheme.Modules.exteriorPower W (n : ℤ)) (r.choose n))) :
           chernSubring C (g ≫ sY) × chernSubring C (𝟙 S.P ≫ S.sP)) ∈
         intertwinedChernPairs C (g ≫ sY) (𝟙 S.P ≫ S.sP) pull := by
     intro p _

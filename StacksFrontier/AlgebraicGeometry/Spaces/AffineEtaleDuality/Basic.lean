@@ -36,29 +36,31 @@ This file records the two universal properties of `ε^*T` used in the proof of S
   morphism of the slice at `V` on the restriction to `V` of the canonical global sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The small étale site of `Spec A`. -/
-abbrev Site := SmallEtale B (Spec A) hX
+abbrev Site := SmallEtale B (AlgebraicGeometry.Spec A) hX
 
 /-- The structure sheaf of the small étale site of `Spec A`, as the sheaf of rings of the small
 étale ringed site. It is `AlgebraicGeometry.SmallEtale.structureSheaf` on the nose. -/
-abbrev O := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec A) hX).O
+abbrev O := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec A) hX).O
 
 /-- `O` is definitionally the structure sheaf of the small étale site of `Spec A`. -/
-lemma O_eq_structureSheaf : O A B hX = SmallEtale.structureSheaf B (Spec A) hX := rfl
+lemma O_eq_structureSheaf : O A B hX = SmallEtale.structureSheaf B (AlgebraicGeometry.Spec A) hX := rfl
 
 /-- The structure sheaf of the small étale site of `Spec A`, as a presheaf of commutative rings.
 Forgetting commutativity gives `O` on the nose. -/
-abbrev Rc := SmallEtale.commStructurePresheaf B (Spec A) hX
+abbrev Rc := SmallEtale.commStructurePresheaf B (AlgebraicGeometry.Spec A) hX
 
 /-- The underlying presheaf of `O` is `Rc` composed with the forgetful functor to rings. -/
 lemma O_obj_eq : (O A B hX).obj = Rc A B hX ⋙ forget₂ CommRingCat RingCat := rfl
@@ -68,22 +70,22 @@ abbrev Mod := SheafOfModules.{u} (O A B hX)
 
 /-- The quasi-coherent `𝒪_étale`-module `ε^* M̃` associated to an `A`-module `M`. -/
 abbrev epsT : ModuleCat.{u} A ⥤ Mod A B hX :=
-  tilde.functor A ⋙ SmallEtale.associatedModule B (Spec A) hX
+  AlgebraicGeometry.tilde.functor A ⋙ SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX
 
 /-- Global sections of an `𝒪_étale`-module, as an `A`-module: the sections over the open `⊤`
 read as an object of the small étale site. -/
 abbrev gammaTop : Mod A B hX ⥤ ModuleCat.{u} A :=
-  SmallEtale.restrictModule B (Spec A) hX ⋙ moduleSpecΓFunctor
+  SmallEtale.restrictModule B (AlgebraicGeometry.Spec A) hX ⋙ AlgebraicGeometry.moduleSpecΓFunctor
 
 /-- **`ε^*T ⊣ Γ`.** The composite of the adjunction `M ↦ M̃ ⊣ Γ` with `ε^* ⊣ ε_*`. -/
 def epsTAdj : epsT A B hX ⊣ gammaTop A B hX :=
-  tilde.adjunction.comp (SmallEtale.associatedModuleAdjunction B (Spec A) hX)
+  AlgebraicGeometry.tilde.adjunction.comp (SmallEtale.associatedModuleAdjunction B (AlgebraicGeometry.Spec A) hX)
 
 /-- The open `⊤` of `Spec A`, as an object of the small étale site. It is a final object. -/
-abbrev top : Site A B hX := SmallEtale.opensObj B (Spec A) hX ⊤
+abbrev top : Site A B hX := SmallEtale.opensObj B (AlgebraicGeometry.Spec A) hX ⊤
 
 /-- The open `⊤` is a final object of the small étale site. -/
-def topIsTerminal : IsTerminal (top A B hX) := SmallEtale.isTerminalOpensObjTop B (Spec A) hX
+def topIsTerminal : IsTerminal (top A B hX) := SmallEtale.isTerminalOpensObjTop B (AlgebraicGeometry.Spec A) hX
 
 /-- The unique morphism from an object of the small étale site to the final object `⊤`. -/
 def toTop (V : Site A B hX) : V ⟶ top A B hX := (topIsTerminal A B hX).from V
@@ -193,3 +195,4 @@ lemma sliceHomEquiv_apply (M : ModuleCat.{u} A) (H : Mod A B hX) (V : Site A B h
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

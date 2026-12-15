@@ -34,18 +34,20 @@ is Gorenstein exactly when its fibres are Gorenstein schemes by Tag 0C05
 * [Stacks Project, Tag 0C04](https://stacks.math.columbia.edu/tag/0C04)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme carrying a morphism to a nonempty base all of whose residue field inclusions are
 isomorphisms is Gorenstein exactly when every scheme-theoretic fibre of that morphism is
 Gorenstein: every fibre is isomorphic to the scheme itself. -/
-theorem isGorenstein_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : Scheme.{u}}
+theorem isGorenstein_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hne : Nonempty Y)
     (hres : ∀ y : Y, IsIso (Y.fromSpecResidueField y)) :
     (∀ y : Y, IsGorenstein (f.fiber y)) ↔ IsGorenstein X := by
@@ -57,9 +59,9 @@ theorem isGorenstein_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : Schem
 /-- A scheme over a field is Gorenstein exactly when every scheme-theoretic fibre of its
 structure morphism is Gorenstein; the base being a one-point scheme, that fibre is the scheme
 itself. -/
-theorem isGorenstein_iff_forall_fiber_of_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    (∀ y : Spec (.of k), IsGorenstein (f.fiber y)) ↔ IsGorenstein X :=
+theorem isGorenstein_iff_forall_fiber_of_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    (∀ y : AlgebraicGeometry.Spec (.of k), IsGorenstein (f.fiber y)) ↔ IsGorenstein X :=
   isGorenstein_iff_forall_fiber_of_isIso_fromSpecResidueField f inferInstance
     (isIso_fromSpecResidueField_of_field k)
 
@@ -68,9 +70,9 @@ morphism with locally Noetherian fibres to the spectrum of a field is a Gorenste
 the sense of Tag 0C04 exactly when its source is a Gorenstein scheme: by Tag 0C05 it is
 Gorenstein exactly when its fibres are, and its only fibre is the source. -/
 theorem Scheme.Hom.isGorenstein_iff_isGorenstein_of_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Flat f]
-    (hf : ∀ y : Spec (.of k), IsLocallyNoetherian (f.fiber y)) :
-    f.IsGorenstein hf ↔ _root_.AlgebraicGeometry.IsGorenstein X := by
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Flat f]
+    (hf : ∀ y : AlgebraicGeometry.Spec (.of k), AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) :
+    (IsGorenstein f hf) ↔ AlgebraicGeometry.IsGorenstein X := by
   rw [Scheme.Hom.isGorenstein_iff_flat_and_isGorenstein_fiber f hf,
     ← isGorenstein_iff_forall_fiber_of_field k f]
   exact and_iff_right inferInstance
@@ -78,3 +80,4 @@ theorem Scheme.Hom.isGorenstein_iff_isGorenstein_of_field (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

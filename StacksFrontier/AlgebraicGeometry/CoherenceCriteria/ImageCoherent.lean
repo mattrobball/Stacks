@@ -32,8 +32,8 @@ namespace Stacks.AlgebraicGeometry.CoherenceCriteria
 /-- **The image of a morphism from a coherent module into a quasi-coherent module is coherent**,
 on a locally Noetherian scheme. -/
 theorem isCoherent_image_of_isCoherent_of_isQuasicoherent {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {M N : X.Modules} [M.IsCoherent] [N.IsQuasicoherent] (f : M ⟶ N) :
-    (image f).IsCoherent := by
+    [IsLocallyNoetherian X] {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [N.IsQuasicoherent] (f : M ⟶ N) :
+    (Root.SheafOfModules.IsCoherent (image (C := X.Modules) f)) := by
   obtain ⟨hqcM, hftM⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M
   have := hqcM

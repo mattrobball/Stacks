@@ -38,9 +38,10 @@ does, for `k` small enough compared to `i`, where `σ^{≥k}R` is the stupid tru
   `StacksDraft.Perfect.FibreCohomologyVanishes p M i`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
@@ -149,7 +150,7 @@ lemma isIso_mapBifunctorMap_ιStupidTrunc_f (P : CochainComplex (ModuleCat.{u} A
       (i := (q - k).toNat) (by change k + ((q - k).toNat : ℤ) = q; omega)
     change IsIso (((matrixAction A).map (𝟙 (P.X p))).app _ ≫
       ((matrixAction A).obj (P.X p)).map ((R.ιStupidTrunc _).f q))
-    rw [Functor.map_id, NatTrans.id_app, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
     exact Functor.map_isIso _ _
   · exact StacksDraft.TotalComplexQuasiIso.isIso_of_isZero_of_isZero _
       (((matrixAction A).flip.obj _).map_isZero (P.isZero_of_isStrictlyLE b p (by omega)))
@@ -174,7 +175,7 @@ lemma isZero_homology_of_iso_single (E : CochainComplex (ModuleCat.{u} A) ℤ) (
 
 /-- A bounded above complex of finite free modules is K-flat. -/
 private theorem kFlat_of_isBoundedAboveFiniteFree {X : CochainComplex (ModuleCat.{u} A) ℤ}
-    (hX : IsBoundedAboveFiniteFree X) : X.KFlat := by
+    (hX : IsBoundedAboveFiniteFree X) : (Stacks.CochainComplex.KFlat X) := by
   obtain ⟨d, _⟩ := hX.upperBound
   have : ∀ n : ℤ, Module.Flat A (X.X n) := fun n => by
     have := (hX.finiteFree n).2
@@ -238,3 +239,4 @@ end Fibre
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

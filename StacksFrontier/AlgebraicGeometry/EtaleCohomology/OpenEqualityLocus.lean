@@ -51,13 +51,15 @@ furnished by Stacks 04HV in `AlgebraicGeometry.openEqLocus_eq_equalizerOpen`.
 * [Stacks Project, Tag 09XM](https://stacks.math.columbia.edu/tag/09XM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The equalizer of two global sections is represented by an open -/
 
@@ -148,7 +150,7 @@ private theorem representablePresheaf_isSheaf (S : B.Scheme)
     (A : SmallEtale B S.obj S.property) :
     Presheaf.IsSheaf (SmallEtale.topology B S.obj S.property)
       ((uliftYoneda.{max (u + 1) v} (C := SmallEtale B S.obj S.property)).obj A) := by
-  have hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over (B.inclusion.obj S))
+  have hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over (B.inclusion.obj S))
       ((uliftYoneda.{max (u + 1) v} (C := Over (B.inclusion.obj S))).obj
         ((toOver B S).obj A)) := by
     rw [isSheaf_iff_isSheaf_of_type]
@@ -372,7 +374,7 @@ private theorem pullback_sections_equal_iff_factors_open (f : T ⟶ S) :
   have : PreservesFiniteLimits (G.op.lan :
       ((SmallEtale B S.obj S.property)ᵒᵖ ⥤ Type (max (u + 1) v)) ⥤
         (SmallEtale B T.obj T.property)ᵒᵖ ⥤ Type (max (u + 1) v)) :=
-    lan_preservesFiniteLimits_of_representablyFlat G
+    CategoryTheory.lan_preservesFiniteLimits_of_representablyFlat G
   have : PreservesFiniteLimits (G.sheafPullback (Type (max (u + 1) v)) JS JT) :=
     Functor.sheafPullbackConstruction.preservesFiniteLimits G (Type (max (u + 1) v)) JS JT
   have : PreservesFiniteLimits L :=
@@ -416,7 +418,7 @@ private theorem openEqLocus_eq_equalizerOpen :
   · apply sSup_le
     intro V hV
     let V₀ : B.Scheme :=
-      ⟨(V : Scheme), (Scheme.size_coe_opens_le (B.inclusion.obj S) V).trans_lt S.property⟩
+      ⟨(V : AlgebraicGeometry.Scheme), (Scheme.size_coe_opens_le (B.inclusion.obj S) V).trans_lt S.property⟩
     let i : V₀ ⟶ S := ObjectProperty.homMk V.ι
     obtain ⟨g, hg⟩ := (pullback_sections_equal_iff_factors_open.{u, v} B S V₀ F s t i).mp
       (hV V₀ i ⟨𝟙 _, Category.id_comp _⟩)
@@ -445,3 +447,4 @@ end Locus
 end AlgebraicGeometry
 
 end
+end Stacks

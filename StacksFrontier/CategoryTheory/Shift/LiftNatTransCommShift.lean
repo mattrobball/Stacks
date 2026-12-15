@@ -37,19 +37,21 @@ The proof reduces to objects of the form `L.obj X` by `CategoryTheory.Localizati
 and then rewrites both shifted comparison isomorphisms in terms of their counterparts on `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Localization
 
 variable {A B E : Type*} [Category* A] [Category* B] [Category* E]
-  {M : Type*} [AddMonoid M] [HasShift A M] [HasShift B M] [HasShift E M]
-  (L : A ⥤ B) (W : MorphismProperty A) [L.IsLocalization W]
+  {M : Type*} [AddMonoid M] [CategoryTheory.HasShift A M] [CategoryTheory.HasShift B M] [CategoryTheory.HasShift E M]
+  (L : A ⥤ B) (W : CategoryTheory.MorphismProperty A) [L.IsLocalization W]
   (F G : A ⥤ E) (F' G' : B ⥤ E)
-  [Localization.Lifting L W F F'] [Localization.Lifting L W G G']
+  [CategoryTheory.Localization.Lifting L W F F'] [CategoryTheory.Localization.Lifting L W G G']
   (τ : F ⟶ G) [L.CommShift M] [F.CommShift M] [G.CommShift M]
-  [F'.CommShift M] [G'.CommShift M] [NatTrans.CommShift τ M]
-  [NatTrans.CommShift (Localization.Lifting.iso L W F F').hom M]
-  [NatTrans.CommShift (Localization.Lifting.iso L W G G').hom M]
+  [F'.CommShift M] [G'.CommShift M] [CategoryTheory.NatTrans.CommShift τ M]
+  [CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L W F F').hom M]
+  [CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L W G G').hom M]
 
 omit [L.IsLocalization W] in
 /-- The commutation isomorphism of a lift `F'` of `F` through `L`, evaluated at `L.obj X`,
@@ -57,45 +59,45 @@ expressed through that of `F`. -/
 lemma commShiftIso_hom_app_obj_of_lifting (n : M) (X : A) :
     (F'.commShiftIso n).hom.app (L.obj X) =
       F'.map ((L.commShiftIso n).inv.app X) ≫
-        (Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
+        (CategoryTheory.Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
         (F.commShiftIso n).hom.app X ≫
-        (shiftFunctor E n).map ((Localization.Lifting.iso L W F F').inv.app X) := by
-  have hF := NatTrans.shift_app_comm (Localization.Lifting.iso L W F F').hom n X
-  simp only [Functor.commShiftIso_comp_hom_app] at hF
-  apply (cancel_mono ((shiftFunctor E n).map
-    ((Localization.Lifting.iso L W F F').hom.app X))).1
+        (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W F F').inv.app X) := by
+  have hF := CategoryTheory.NatTrans.shift_app_comm (CategoryTheory.Localization.Lifting.iso L W F F').hom n X
+  simp only [CategoryTheory.Functor.commShiftIso_comp_hom_app] at hF
+  apply (CategoryTheory.cancel_mono ((CategoryTheory.shiftFunctor E n).map
+    ((CategoryTheory.Localization.Lifting.iso L W F F').hom.app X))).1
   calc
     (F'.commShiftIso n).hom.app (L.obj X) ≫
-        (shiftFunctor E n).map ((Localization.Lifting.iso L W F F').hom.app X) =
+        (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W F F').hom.app X) =
       F'.map ((L.commShiftIso n).inv.app X) ≫
         (F'.map ((L.commShiftIso n).hom.app X) ≫
           (F'.commShiftIso n).hom.app (L.obj X) ≫
-          (shiftFunctor E n).map ((Localization.Lifting.iso L W F F').hom.app X)) := by
-        simp only [← Functor.map_comp_assoc, Iso.inv_hom_id_app, Functor.map_id,
-          Category.id_comp]
+          (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W F F').hom.app X)) := by
+        simp only [← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Functor.map_id,
+          CategoryTheory.Category.id_comp]
     _ = F'.map ((L.commShiftIso n).inv.app X) ≫
-        ((Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
+        ((CategoryTheory.Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
           (F.commShiftIso n).hom.app X) := by
-      simpa [Category.assoc] using congrArg
+      simpa [CategoryTheory.Category.assoc] using congrArg
         (fun f => F'.map ((L.commShiftIso n).inv.app X) ≫ f) hF
     _ = (F'.map ((L.commShiftIso n).inv.app X) ≫
-        (Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
+        (CategoryTheory.Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫
         (F.commShiftIso n).hom.app X ≫
-        (shiftFunctor E n).map ((Localization.Lifting.iso L W F F').inv.app X)) ≫
-        (shiftFunctor E n).map ((Localization.Lifting.iso L W F F').hom.app X) := by
-          simp only [Functor.comp_obj, Category.assoc, ← Functor.map_comp,
-            Iso.inv_hom_id_app, Functor.map_id, Category.comp_id]
+        (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W F F').inv.app X)) ≫
+        (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W F F').hom.app X) := by
+          simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp,
+            CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id]
 
 /-- **A natural transformation lifted through a localization functor commutes with the shift**
 whenever the transformation it is lifted from does. -/
 lemma liftNatTrans_commShift :
-    NatTrans.CommShift (Localization.liftNatTrans L W F G F' G' τ) M := by
-  apply NatTrans.CommShift.of_core
+    CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.liftNatTrans L W F G F' G' τ) M := by
+  apply CategoryTheory.NatTrans.CommShift.of_core
   intro n
   constructor
-  apply Localization.natTrans_ext L W
+  apply CategoryTheory.Localization.natTrans_ext L W
   intro X
-  let β := Localization.liftNatTrans L W F G F' G' τ
+  let β := CategoryTheory.Localization.liftNatTrans L W F G F' G' τ
   change (F'.commShiftIso n).hom.app (L.obj X) ≫
       ((β.app (L.obj X))⟦n⟧') =
     β.app ((L.obj X)⟦n⟧) ≫ (G'.commShiftIso n).hom.app (L.obj X)
@@ -104,26 +106,27 @@ lemma liftNatTrans_commShift :
   have hβ' : β.app ((L.obj X)⟦n⟧) ≫
       G'.map ((L.commShiftIso n).inv.app X) =
     F'.map ((L.commShiftIso n).inv.app X) ≫ β.app (L.obj (X⟦n⟧)) := by
-    simpa only [Functor.comp_obj] using
+    simpa only [CategoryTheory.Functor.comp_obj] using
       (β.naturality ((L.commShiftIso n).inv.app X)).symm
-  simp only [← Category.assoc, hβ']
-  simp [β, Localization.liftNatTrans_app, Functor.map_comp, Category.assoc]
-  simp only [← Category.assoc]
-  simp only [Category.assoc, ← Functor.map_comp]
-  simpa [Category.assoc, Functor.commShiftIso_comp_hom_app] using congrArg
+  simp only [← CategoryTheory.Category.assoc, hβ']
+  simp [β, CategoryTheory.Localization.liftNatTrans_app, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+  simp only [← CategoryTheory.Category.assoc]
+  simp only [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp]
+  simpa [CategoryTheory.Category.assoc, CategoryTheory.Functor.commShiftIso_comp_hom_app] using congrArg
     (fun q => F'.map ((L.commShiftIso n).inv.app X) ≫
-      (Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫ q ≫
-      (shiftFunctor E n).map ((Localization.Lifting.iso L W G G').inv.app X))
-    (NatTrans.shift_app_comm τ n X)
+      (CategoryTheory.Localization.Lifting.iso L W F F').hom.app (X⟦n⟧) ≫ q ≫
+      (CategoryTheory.shiftFunctor E n).map ((CategoryTheory.Localization.Lifting.iso L W G G').inv.app X))
+    (CategoryTheory.NatTrans.shift_app_comm τ n X)
 
 /-- **A natural isomorphism lifted through a localization functor commutes with the shift**
 whenever the isomorphism it is lifted from does. This is the form a comparison isomorphism built
 by `CategoryTheory.Localization.liftNatIso` is consumed in: the lifted isomorphism carries no
 compatibility with the shift by construction, and this supplies it. -/
-instance liftNatIso_hom_commShift (e : F ≅ G) [NatTrans.CommShift e.hom M] :
-    NatTrans.CommShift (Localization.liftNatIso L W F G F' G' e).hom M :=
+instance liftNatIso_hom_commShift (e : F ≅ G) [CategoryTheory.NatTrans.CommShift e.hom M] :
+    CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.liftNatIso L W F G F' G' e).hom M :=
   liftNatTrans_commShift L W F G F' G' e.hom
 
 end CategoryTheory.Localization
 
 end
+end Stacks

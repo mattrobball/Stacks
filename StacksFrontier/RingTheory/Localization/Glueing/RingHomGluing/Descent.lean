@@ -56,7 +56,7 @@ be finitely many pairwise distinct maximal ideals and `I = ⨅ i, m i`.  A map o
 `A' = ∏ i, A_{m i}` to or from the base change of an `A`-module, whose kernel and cokernel are
 `I A'`-power torsion, descends to a map of `A`-modules whose base change recovers it and which has
 the same kernel and cokernel. -/
-theorem exists_descent_pi_localizationAtPrime (hm : Pairwise fun i j ↦ m i ≠ m j) :
+theorem exists_descent_pi_localizationAtPrime (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     let E := ModuleCat.extendScalars.{u, max u v, max u v w}
       (algebraMap A (∀ i, Localization.AtPrime (m i)))
     let U := ModuleCat.restrictScalars.{max u v w}

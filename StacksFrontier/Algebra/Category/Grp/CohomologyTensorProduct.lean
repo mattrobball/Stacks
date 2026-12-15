@@ -59,9 +59,10 @@ characterised by the same cocycle formula `[p] ⊗ [q] ↦ [p ⊗ q]`, which is 
 * [The Stacks Project, Tag 068H](https://stacks.math.columbia.edu/tag/068H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] AddCommGrpCat.monoidalCategory
   AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
@@ -73,6 +74,7 @@ attribute [local instance] AddCommGrpCat.monoidalCategory
 universe w v
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-! ### The cohomology product of two cochain complexes of abelian groups -/
 
@@ -165,3 +167,4 @@ end Derived
 end AddCommGrpCat
 
 end
+end Stacks

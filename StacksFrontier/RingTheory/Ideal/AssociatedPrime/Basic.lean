@@ -112,7 +112,7 @@ end Stacks.AssociatedPrimes.Avoidance
 `I ⊆ R` an ideal. Then `I` contains an element that is a nonzerodivisor on `M` if and only if `I`
 is contained in no associated prime of `M`. -/
 @[stacks 00LL, sga "2 III 2.1" "(ii) <=> (iv)"]
-public theorem Ideal.exists_mem_isSMulRegular_iff_forall_associatedPrimes_not_le {R : Type*}
+public theorem _root_.Stacks.Ideal.exists_mem_isSMulRegular_iff_forall_associatedPrimes_not_le {R : Type*}
     [CommRing R] [IsNoetherianRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
     (hM : (associatedPrimes R M).Finite) :
     (∃ x ∈ I, IsSMulRegular M x) ↔
@@ -137,7 +137,7 @@ end
 /-- A finite type algebra `S` over a field `k` with `0 < dim S` has infinitely many maximal
 ideals. -/
 @[ega "IV 5.5.3" "special case"]
-lemma infinite_setOf_isMaximal {k : Type*} [Field k] {S : Type*} [CommRing S]
+lemma _root_.Stacks.infinite_setOf_isMaximal {k : Type*} [Field k] {S : Type*} [CommRing S]
     [Algebra k S] [Algebra.FiniteType k S] (h : 0 < ringKrullDim S) :
     {m : Ideal S | m.IsMaximal}.Infinite := by
   have hj : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := k) (B := S)
@@ -156,15 +156,15 @@ lemma infinite_setOf_isMaximal {k : Type*} [Field k] {S : Type*} [CommRing S]
 /-- For a finite type algebra `S` over a field `k` with `0 < dim S`, some element of `S` is
 simultaneously a nonzerodivisor and a nonunit. -/
 @[stacks 0GEC, sga "3 VIA 1.1.2" "special case"]
-theorem exists_mem_nonZeroDivisors_not_isUnit {k : Type*} [Field k] {S : Type*} [CommRing S]
+theorem _root_.Stacks.exists_mem_nonZeroDivisors_not_isUnit {k : Type*} [Field k] {S : Type*} [CommRing S]
     [Algebra k S] [Algebra.FiniteType k S] (h : 0 < ringKrullDim S) :
     ∃ f : S, f ∈ nonZeroDivisors S ∧ ¬ IsUnit f := by
   have := Algebra.FiniteType.isNoetherianRing k S
   have hfin := associatedPrimes.finite S S
-  obtain ⟨m, hm, hmA⟩ := ((infinite_setOf_isMaximal (k := k) h).sdiff hfin).nonempty
+  obtain ⟨m, hm, hmA⟩ := ((Stacks.infinite_setOf_isMaximal (k := k) h).sdiff hfin).nonempty
   have hm : m.IsMaximal := hm
   obtain ⟨f, hfm, hf⟩ :=
-    (Ideal.exists_mem_isSMulRegular_iff_forall_associatedPrimes_not_le m S hfin).mpr
+    (Stacks.Ideal.exists_mem_isSMulRegular_iff_forall_associatedPrimes_not_le m S hfin).mpr
       fun p hp hle => hmA (hm.eq_of_le hp.isPrime.ne_top hle ▸ hp)
   exact ⟨f, (isLeftRegular_iff_isRegular.mp hf).mem_nonZeroDivisors,
     fun hu => hm.ne_top (Ideal.eq_top_of_isUnit_mem _ hfm hu)⟩

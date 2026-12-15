@@ -20,7 +20,8 @@ is its derived form. This file proves:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -71,7 +72,7 @@ theorem NatTrans.mapHomologicalComplex_app_single (η : F ⟶ G) (A : C) :
   by_cases hj : j = 0
   · subst hj
     simp only [Functor.mapHomologicalComplex_obj_X, Functor.comp_obj, HomologicalComplex.comp_f,
-      mapHomologicalComplex_app_f, HomologicalComplex.singleMapHomologicalComplex_hom_app_self,
+      NatTrans.mapHomologicalComplex_app_f, HomologicalComplex.singleMapHomologicalComplex_hom_app_self,
       Category.assoc]
     rw [← η.naturality_assoc]
     simp [CochainComplex.singleFunctor,
@@ -109,13 +110,13 @@ theorem NatTrans.mapDerivedCategory_unit_conjugate (adj₁ : F₁ ⊣ G₁) (adj
     (a : F₂ ⟶ F₁) (b : G₁ ⟶ G₂)
     (h : ∀ X : C, adj₁.unit.app X ≫ b.app (F₁.obj X) = adj₂.unit.app X ≫ G₂.map (a.app X))
     (Y : DerivedCategory C) :
-    adj₁.mapDerivedCategory.unit.app Y ≫
+    (Adjunction.mapDerivedCategory adj₁).unit.app Y ≫
         (NatTrans.mapDerivedCategory b).app (F₁.mapDerivedCategory.obj Y) =
-      adj₂.mapDerivedCategory.unit.app Y ≫
+      (Adjunction.mapDerivedCategory adj₂).unit.app Y ≫
         G₂.mapDerivedCategory.map ((NatTrans.mapDerivedCategory a).app Y) := by
-  have key : adj₁.mapDerivedCategory.unit ≫ Functor.whiskerLeft F₁.mapDerivedCategory
+  have key : (Adjunction.mapDerivedCategory adj₁).unit ≫ Functor.whiskerLeft F₁.mapDerivedCategory
         (NatTrans.mapDerivedCategory b) =
-      adj₂.mapDerivedCategory.unit ≫ Functor.whiskerRight (NatTrans.mapDerivedCategory a)
+      (Adjunction.mapDerivedCategory adj₂).unit ≫ Functor.whiskerRight (NatTrans.mapDerivedCategory a)
         G₂.mapDerivedCategory := by
     refine Localization.natTrans_ext DerivedCategory.Q
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) (fun X => ?_)
@@ -143,3 +144,4 @@ theorem NatTrans.mapDerivedCategory_unit_conjugate (adj₁ : F₁ ⊣ G₁) (adj
 end Units
 
 end CategoryTheory
+end Stacks

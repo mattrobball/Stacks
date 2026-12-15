@@ -23,6 +23,7 @@ of presheaves of `O'`-modules (Stacks 04TT for the internal Hom, read along a fu
   morphism evaluated at the image objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -30,6 +31,7 @@ open CategoryTheory Opposite
 universe v₁ u₁ v₂ u₂ w t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₁} [Category.{v₁} D] (G : C ⥤ D)
   (O : Dᵒᵖ ⥤ CommRingCat.{w}) (O' : Cᵒᵖ ⥤ CommRingCat.{w})
@@ -45,8 +47,8 @@ variable (F F' : PresheafOfModules.{t} (Oforget O))
 /-- The comparison map on sections over `V`: restriction along `Over.post G`. -/
 def internalHomPushforwardApp (V : C)
     (α : (restrFun O (G.obj V)).obj F ⟶ (restrFun O (G.obj V)).obj F') :
-    (restrFun O' V).obj ((pushforward φ).obj F) ⟶ (restrFun O' V).obj ((pushforward φ).obj F') :=
-  (pushforward (F := Over.post G (X := V)) (internalHomPushforwardRingHom G O O' φ V)).map α
+    (restrFun O' V).obj ((PresheafOfModules.pushforward φ).obj F) ⟶ (restrFun O' V).obj ((PresheafOfModules.pushforward φ).obj F') :=
+  (PresheafOfModules.pushforward (F := Over.post G (X := V)) (internalHomPushforwardRingHom G O O' φ V)).map α
 
 /-- The value of `internalHomPushforwardApp` at an object `W` of the slice at `V` is the value of
 `α` at the image of `W` under `Over.post G`. -/
@@ -69,8 +71,8 @@ theorem app_over_mk_congr {U : D} {M M' : PresheafOfModules.{t} (Oforget O)}
 
 /-- The comparison map on sections over `V`, as a linear map. -/
 def internalHomPushforwardLinearMap (V : Cᵒᵖ) :
-    ((pushforward φ).obj (internalHom O F F')).obj V →ₗ[(Oforget O').obj V]
-      (internalHom O' ((pushforward φ).obj F) ((pushforward φ).obj F')).obj V where
+    ((PresheafOfModules.pushforward φ).obj (internalHom O F F')).obj V →ₗ[(Oforget O').obj V]
+      (internalHom O' ((PresheafOfModules.pushforward φ).obj F) ((PresheafOfModules.pushforward φ).obj F')).obj V where
   toFun α := internalHomPushforwardApp G O O' φ F F' V.unop α
   map_add' α β := by
     refine PresheafOfModules.hom_ext fun W ↦ ?_
@@ -90,8 +92,8 @@ def internalHomPushforwardLinearMap (V : Cᵒᵖ) :
 
 /-- **The comparison map `G^*Hom_O(F, F') ⟶ Hom_{O'}(G^*F, G^*F')`.** -/
 def internalHomPushforwardMap :
-    (pushforward φ).obj (internalHom O F F') ⟶
-      internalHom O' ((pushforward φ).obj F) ((pushforward φ).obj F') where
+    (PresheafOfModules.pushforward φ).obj (internalHom O F F') ⟶
+      internalHom O' ((PresheafOfModules.pushforward φ).obj F) ((PresheafOfModules.pushforward φ).obj F') where
   app V := ConcreteCategory.ofHom (C := ModuleCat _)
     (internalHomPushforwardLinearMap G O O' φ F F' V)
   naturality {V V'} g := by
@@ -125,3 +127,4 @@ theorem internalHom_map_app_terminal {U V : D} (f : V ⟶ U)
 end PresheafOfModules
 
 end
+end Stacks

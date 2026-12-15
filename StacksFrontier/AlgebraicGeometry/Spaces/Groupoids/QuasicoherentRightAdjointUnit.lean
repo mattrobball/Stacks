@@ -33,15 +33,17 @@ forgetful functor `(ℱ, β) ↦ ℱ` and its right adjoint `𝒢 ↦ (s_*t^*�
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 attribute [local instance] isIso_alpha
@@ -76,3 +78,4 @@ theorem sourceUnitInvAlpha_naturality {M N : QuasicoherentModule B S hS G} (φ :
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 end
+end Stacks

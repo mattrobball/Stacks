@@ -17,16 +17,18 @@ ring of global functions of the algebraic space `h_{Spec A[Jt]}` is the Rees alg
 * `AlgebraicGeometry.Space.globalSectionsReesSpectrumEquiv`: `Γ(h_{Spec A[Jt]}, 𝒪) ≃+* A[Jt]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (hJ : J.FG)
 
 /-- `Γ(h_{Spec A[Jt]}, 𝒪) ≃+* A[Jt]`: evaluation at the terminal identity chart followed by
@@ -37,8 +39,9 @@ def globalSectionsReesSpectrumEquiv :
       ≃+* reesAlgebra J :=
   (globalSectionsChartRingEquiv B S hS (schemeSpace (reesSpectrumOver B S hS T J hJ))
     (isTerminalIdEtaleChart B S hS (reesSpectrumOver B S hS T J hJ))).trans
-    (Scheme.ΓSpecIso (.of (reesAlgebra J))).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (reesAlgebra J))).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

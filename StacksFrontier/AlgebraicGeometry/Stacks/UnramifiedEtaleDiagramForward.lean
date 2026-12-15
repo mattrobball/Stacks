@@ -38,15 +38,17 @@ the base-change stability of condition (2); it is
   the implication (1) ⇒ (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property induced by Stacks 0CIG passes the étale diagram test.** Let `P` be étale-smooth
 local on the source-and-target and stable under base change, and let `f` have the induced
@@ -64,10 +66,10 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasEtaleSmoothLocalProperty
   let C := AlgebraicStacks.twoFibreProductSquare B S hS f b
   have hg' : HasEtaleSmoothLocalProperty B S hS P C.snd :=
     hasEtaleSmoothLocalProperty_baseChange.{u, w} B S hS P hP f b hf
-  let Cu := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom
-  have hCu : Bicategory.IsTwoFibreProduct Cu :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
-  let k := Bicategory.twoFibreProductPreHom (Bicategory.isTwoFibreProduct_swap hCu)
+  let Cu := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom
+  have hCu : CategoryTheory.Bicategory.IsTwoFibreProduct Cu :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  let k := CategoryTheory.Bicategory.twoFibreProductPreHom (CategoryTheory.Bicategory.isTwoFibreProduct_swap hCu)
     (diagramCone B S hS f.hom a.hom b.hom h η)
   let a' : algebraicSpaceStack.{u, w} B S hS U hU ⟶ C.pt := Bicategory.InducedBicategory.mkHom k.hom
   let 𝒱 := algebraicSpaceStack.{u, w} B S hS V hV
@@ -75,9 +77,9 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasEtaleSmoothLocalProperty
     Bicategory.rightUnitor _ ≪≫ k.isoFst
   exact hg'.2 U V hU hV a' (𝟙 _) h η'
     (isRelativelySmooth_id B S hS (isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV))
-    (isRelativelyEtale_preHom_of_one B S hS (Bicategory.isTwoFibreProduct_idCospan C.snd.hom)
-      (Bicategory.toIdCospan (diagramCone B S hS C.snd.hom a'.hom _ h η'))
-      (hk _ (Bicategory.isTwoFibreProduct_swap hCu) k))
+    (isRelativelyEtale_preHom_of_one B S hS (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan C.snd.hom)
+      (CategoryTheory.Bicategory.toIdCospan (diagramCone B S hS C.snd.hom a'.hom _ h η'))
+      (hk _ (CategoryTheory.Bicategory.isTwoFibreProduct_swap hCu) k))
 
 /-- **Stacks 0CIY, the implication (1) ⇒ (2).** An unramified 1-morphism of algebraic stacks is
 DM and every étale diagram of algebraic spaces over it has unramified top horizontal morphism. -/
@@ -104,3 +106,4 @@ theorem hasPropertyOnEveryEtaleDiagram_isEtale_of_isEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

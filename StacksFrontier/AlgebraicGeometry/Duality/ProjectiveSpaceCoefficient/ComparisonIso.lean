@@ -36,8 +36,8 @@ geometric inputs as hypotheses); `Stacks.Duality.ProjCoeff.isIso_comparison` dis
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -89,7 +89,7 @@ def Eq' (i j : ℤ) : Stacks.Duality.quasiCoherentDerivedCategory (P R n) :=
 /-- The cohomology of `RΓ(ℙⁿ_R, F[0])` is that of `F`, as `R`-modules. -/
 def homologyRΓSingleIso (F : (P R n).Modules) (q : ℕ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (q : ℤ)).obj
-        ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
           ((DerivedCategory.singleFunctor (P R n).Modules 0).obj F)) ≅
       (ModuleCat.restrictScalars.{u} (Stacks.ProjectiveSpace.Cohomology.coeffScalar R n)).obj
         ((H R n q).obj F) :=
@@ -106,7 +106,7 @@ def homologyRΓSingleIso (F : (P R n).Modules) (q : ℕ) :
 
 /-- `RΓ(ℙⁿ_R, F[0]) = 0` when `F` is acyclic. -/
 theorem isZero_RΓ_single (F : (P R n).Modules) (hF : ∀ q, IsZero ((H R n q).obj F)) :
-    IsZero ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
+    IsZero ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
       ((DerivedCategory.singleFunctor (P R n).Modules 0).obj F)) := by
   refine Stacks.SmallDerivedCategory.isZero_of_isZero_homologyFunctor_obj _ (fun q => ?_)
   rcases lt_or_ge q 0 with h | h
@@ -135,13 +135,13 @@ theorem isZero_Rpq_single (F : (P R n).Modules) (hqc : F.IsQuasicoherent)
     IsZero ((Rpq R n).obj
       ⟨((DerivedCategory.singleFunctor (P R n).Modules 0).obj F)⟦j⟧,
         isQuasicoherent_homology_singleShift R n F hqc j⟩) := by
-  have := derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
-  refine isZero_of_faithful (derivedGlobalSectionsQuasicoherent (.of R)) ?_
+  have := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
+  refine isZero_of_faithful (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (.of R)) ?_
   let X := (DerivedCategory.singleFunctor (P R n).Modules 0).obj F
-  have h1 : IsZero ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (X⟦j⟧)) :=
-    (((derivedGlobalSectionsOver (projToSpecCoeff R n)).commShiftIso j).app X).isZero_iff.2
+  have h1 : IsZero ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (X⟦j⟧)) :=
+    (((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).commShiftIso j).app X).isZero_iff.2
       ((shiftFunctor _ j).map_isZero (isZero_RΓ_single R n F hF))
-  exact h1.of_iso ((derivedGlobalSectionsOverIsoDerivedPushforward (projToSpecCoeff R n)).app
+  exact h1.of_iso ((AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforward (projToSpecCoeff R n)).app
       (X⟦j⟧)).symm
 
 /-- On `D_QCoh`, `Rp_*` is bijective on maps as soon as the ambient `Rp_*` is. -/

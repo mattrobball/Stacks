@@ -31,13 +31,15 @@ the image of `𝒢`, which over such `T` is the image of `ℱ`.
   statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 /-- The vanishing criterion over an object, for a site presented by a pretopology: an abelian
 sheaf vanishing on every object with a morphism to `V` has no cohomology over `V`. -/
@@ -59,7 +61,7 @@ private theorem isZero_H'_of_subsingleton_of_hom_aux {C : Type*} [Category.{u} C
     unfold Stacks.CechSite.iteratedFiberProduct
     exact ⟨P.hom ≫ g⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
   [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
 
@@ -70,14 +72,14 @@ public theorem isZero_H'_of_subsingleton_of_hom
     (F : Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u}) (V : BigFppfOver B S hS)
     (hF : ∀ T : BigFppfOver B S hS, (T ⟶ V) → Subsingleton (F.obj.obj (op T))) (p : ℕ) :
     IsZero (F.H' p V) := by
-  let P := Scheme.fppfPrecoverage
+  let P := AlgebraicGeometry.Scheme.fppfPrecoverage
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let : P.HasIsos := by
-    change Scheme.fppfPrecoverage.HasIsos
+    change AlgebraicGeometry.Scheme.fppfPrecoverage.HasIsos
     refine ⟨?_⟩
     intro X Y f hf
-    have : IsIso f.base := Functor.map_isIso Scheme.forgetToTop f
-    have : Surjective f := ⟨(ConcreteCategory.bijective_of_isIso f.base).surjective⟩
+    have : IsIso f.base := Functor.map_isIso AlgebraicGeometry.Scheme.forgetToTop f
+    have : AlgebraicGeometry.Surjective f := ⟨(ConcreteCategory.bijective_of_isIso f.base).surjective⟩
     exact f.singleton_mem_fppfPrecoverage
   let : P.IsStableUnderBaseChange := by infer_instance
   let : P.IsStableUnderComposition := by infer_instance
@@ -140,9 +142,9 @@ public theorem subsingleton_cokernel_obj
   let : EssentiallySmall.{u} B.Schemes := AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
   let : EssentiallySmall.{u} (AlgebraicGeometry.BigFppfOver B S hS) :=
     CategoryTheory.essentiallySmall_over (B.obj hS)
-  have := wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u}
+  have := CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u}
     (BigFppfOver.topology B S hS)
-  have := hasSheafCompose_forget_addCommGrpCat_of_essentiallySmall.{u}
+  have := CategoryTheory.hasSheafCompose_forget_addCommGrpCat_of_essentiallySmall.{u}
     (BigFppfOver.topology B S hS)
   have hepi : Sheaf.IsLocallySurjective (cokernel.π φ) :=
     (Sheaf.isLocallySurjective_iff_epi' (φ := cokernel.π φ)).mpr inferInstance
@@ -188,3 +190,4 @@ public theorem bijective_map_of_bijective_app_of_hom
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

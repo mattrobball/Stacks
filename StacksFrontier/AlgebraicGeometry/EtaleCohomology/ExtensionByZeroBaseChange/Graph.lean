@@ -55,27 +55,29 @@ on the graph and zero on the complement.
 * [Stacks Project, Tag 01KT](https://stacks.math.columbia.edu/tag/01KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The graph `(1, f) : W ⟶ W ×_Z Y` of a morphism `f : W ⟶ Y` over an étale morphism
 `g : Y ⟶ Z` is an open immersion: it is a base change of the diagonal of `g`, which is an open
 immersion because `g` is unramified. -/
 public theorem etaleGraphIntoPullback_isOpenImmersion
-    {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) [Etale g] :
-    IsOpenImmersion
+    {W Y Z : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.Etale g] :
+    AlgebraicGeometry.IsOpenImmersion
       (CategoryTheory.Limits.pullback.lift (𝟙 W) f (Category.id_comp (f ≫ g))) := by
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsOpenImmersion (pullback.fst f (𝟙 Y)),
-    ← MorphismProperty.cancel_right_of_respectsIso @IsOpenImmersion _
+  rw [← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsOpenImmersion (pullback.fst f (𝟙 Y)),
+    ← MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsOpenImmersion _
       (pullback.congrHom rfl (Category.id_comp g)).inv]
   convert (MorphismProperty.of_isPullback
     (pullback_map_diagonal_isPullback f (𝟙 Y) g)
-    (inferInstance : IsOpenImmersion (pullback.diagonal g)))
+    (inferInstance : AlgebraicGeometry.IsOpenImmersion (pullback.diagonal g)))
   ext : 1
   · simp [pullback.congrHom_inv, pullback.map, Category.assoc]
   · simp [pullback.congrHom_inv, pullback.map, Category.assoc,
@@ -85,11 +87,11 @@ public theorem etaleGraphIntoPullback_isOpenImmersion
 immersion, being a section of a morphism separated over `W`. -/
 @[ega "IV 17.9.3" "more general"]
 public theorem separatedEtaleGraphIntoPullback_isOpenAndClosed
-    {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z)
-    [Etale g] [IsSeparated g] :
-    IsOpenImmersion
+    {W Y Z : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.Etale g] [AlgebraicGeometry.IsSeparated g] :
+    AlgebraicGeometry.IsOpenImmersion
         (CategoryTheory.Limits.pullback.lift (𝟙 W) f (Category.id_comp (f ≫ g))) ∧
-      IsClosedImmersion
+      AlgebraicGeometry.IsClosedImmersion
         (CategoryTheory.Limits.pullback.lift (𝟙 W) f (Category.id_comp (f ≫ g))) :=
   ⟨etaleGraphIntoPullback_isOpenImmersion f g, inferInstance⟩
 
@@ -165,56 +167,57 @@ this is the statement for schemes transported along the canonical identification
 public theorem bigEtaleGraphIntoPullback_isOpenAndClosed
     (B : BigEtaleSite.{u})
     {W Y Z : B.Scheme} (f : W ⟶ Y) (g : Y ⟶ Z)
-    [Etale (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)] :
-    IsOpenImmersion (B.inclusion.map
+    [AlgebraicGeometry.Etale (B.inclusion.map g)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] :
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map
       (pullback.lift (𝟙 W) f (Category.id_comp (f ≫ g)))) ∧
-    IsClosedImmersion (B.inclusion.map
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map
       (pullback.lift (𝟙 W) f (Category.id_comp (f ≫ g)))) := by
   let e := PreservesPullback.iso B.inclusion (f ≫ g) g ≪≫
     pullback.congrHom (Functor.map_comp B.inclusion f g) rfl
   have he := bigEtale_inclusion_map_graph_comp_iso_hom B f g
   constructor
-  · refine (MorphismProperty.cancel_right_of_respectsIso @IsOpenImmersion _ e.hom).mp ?_
+  · refine (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsOpenImmersion _ e.hom).mp ?_
     rw [he]
     exact etaleGraphIntoPullback_isOpenImmersion _ _
-  · refine (MorphismProperty.cancel_right_of_respectsIso @IsClosedImmersion _ e.hom).mp ?_
+  · refine (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsClosedImmersion _ e.hom).mp ?_
     rw [he]
     exact (separatedEtaleGraphIntoPullback_isOpenAndClosed _ _).2
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The range of a morphism which is both an open and a closed immersion is closed. -/
 public theorem isClosed_opensRange
-    {A Z : Scheme.{u}} (i : A ⟶ Z)
-    [IsOpenImmersion i] [IsClosedImmersion i] :
+    {A Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i] :
     IsClosed (i.opensRange : Set Z) := by
-  rw [coe_opensRange]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
   exact i.isClosedEmbedding.isClosed_range
 
 /-- The open complement of the range of a morphism which is both an open and a closed
 immersion. -/
 public noncomputable def complementOpens
-    {A Z : Scheme.{u}} (i : A ⟶ Z)
-    [IsOpenImmersion i] [IsClosedImmersion i] : Z.Opens :=
+    {A Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i] : Z.Opens :=
   ⟨(i.opensRange : Set Z)ᶜ, (isClosed_opensRange i).isOpen_compl⟩
 
 /-- The open subscheme complementary to the range of a morphism which is both an open and a
 closed immersion. -/
 public noncomputable def complementScheme
-    {A Z : Scheme.{u}} (i : A ⟶ Z)
-    [IsOpenImmersion i] [IsClosedImmersion i] : Scheme.{u} :=
+    {A Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i] : AlgebraicGeometry.Scheme.{u} :=
   Z.restrict (TopologicalSpace.Opens.isOpenEmbedding (complementOpens i))
 
 /-- The inclusion of the complementary open subscheme of a morphism which is both an open and
 a closed immersion. -/
 public noncomputable def complementι
-    {A Z : Scheme.{u}} (i : A ⟶ Z)
-    [IsOpenImmersion i] [IsClosedImmersion i] : complementScheme i ⟶ Z :=
+    {A Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i] : complementScheme i ⟶ Z :=
   Z.ofRestrict (TopologicalSpace.Opens.isOpenEmbedding (complementOpens i))
 
 /-- Every point of the complementary open subscheme lies outside the range. -/
 public theorem complementι_mem_compl_opensRange
-    {A Z : Scheme.{u}} (i : A ⟶ Z) [IsOpenImmersion i] [IsClosedImmersion i]
+    {A Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i]
     (x : complementScheme i) :
     complementι i x ∈ (i.opensRange : Set Z)ᶜ := by
   change x.val ∈ (i.opensRange : Set Z)ᶜ
@@ -226,7 +229,7 @@ end Scheme.Hom
 regarded as étale over `X`. It is the unit `W ⟶ W ×_X U` of the adjunction between composition
 with the structure morphism of `U` and base change along it. -/
 public noncomputable def smallEtaleGraph
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     W ⟶ (smallEtaleBaseChange B U.obj.hom).obj
@@ -236,13 +239,13 @@ public noncomputable def smallEtaleGraph
 
 /-- The graph of an étale object over `U` is an open immersion of schemes. -/
 public theorem isOpenImmersion_map_smallEtaleGraph
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-    (U : SmallEtale B X hX) [IsSeparated (B.inclusion.map U.obj.hom)]
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+    (U : SmallEtale B X hX) [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
       (smallEtaleGraph B X hX U W)) := by
-  let : Etale (B.inclusion.map U.obj.hom) := U.property
-  change IsOpenImmersion (B.inclusion.map
+  let : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
+  change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map
     (pullback.lift (𝟙 (Over.left W.obj)) (Over.hom W.obj)
       (Category.id_comp (Over.hom W.obj ≫ U.obj.hom))))
   exact (bigEtaleGraphIntoPullback_isOpenAndClosed B W.obj.hom U.obj.hom).1
@@ -250,13 +253,13 @@ public theorem isOpenImmersion_map_smallEtaleGraph
 /-- When the structure morphism of `U` is separated, the graph of an étale object over `U` is a
 closed immersion of schemes; with the previous lemma, its range is open and closed. -/
 public theorem isClosedImmersion_map_smallEtaleGraph
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-    (U : SmallEtale B X hX) [IsSeparated (B.inclusion.map U.obj.hom)]
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+    (U : SmallEtale B X hX) [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
+    AlgebraicGeometry.IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
       (smallEtaleGraph B X hX U W)) := by
-  let : Etale (B.inclusion.map U.obj.hom) := U.property
-  change IsClosedImmersion (B.inclusion.map
+  let : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
+  change AlgebraicGeometry.IsClosedImmersion (B.inclusion.map
     (pullback.lift (𝟙 (Over.left W.obj)) (Over.hom W.obj)
       (Category.id_comp (Over.hom W.obj ≫ U.obj.hom))))
   exact (bigEtaleGraphIntoPullback_isOpenAndClosed B W.obj.hom U.obj.hom).2
@@ -265,9 +268,9 @@ public theorem isClosedImmersion_map_smallEtaleGraph
 small étale site of `U`. It is an open subscheme of a scheme étale over `U`, hence étale over
 `U`, and it is the second member of the covering along which a section is extended by zero. -/
 public noncomputable def smallEtaleGraphComplement
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
-    [IsSeparated (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     SmallEtale B U.obj.left.obj U.obj.left.property := by
   letI := hasPullbacks_bigEtaleSite B
@@ -277,35 +280,35 @@ public noncomputable def smallEtaleGraphComplement
   let Z : SmallEtale B U.obj.left.obj U.obj.left.property := H.obj (K.obj W)
   let j := smallEtaleGraph B X hX U W
   let i := (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map j
-  let : IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
-  let : IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  let : AlgebraicGeometry.IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
+  let : AlgebraicGeometry.IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
   let d := Scheme.Hom.complementScheme i
   let dToZ := Scheme.Hom.complementι i
-  letI : IsOpenImmersion dToZ := by
+  letI : AlgebraicGeometry.IsOpenImmersion dToZ := by
     dsimp [dToZ, Scheme.Hom.complementι, d, Scheme.Hom.complementScheme]
     infer_instance
   let d' : B.Scheme := B.obj d
     (Scheme.size_lt_of_isOpenImmersion dToZ Z.obj.left.property)
   let dToZ' : d' ⟶ Z.obj.left := ⟨dToZ⟩
-  letI : Etale (B.inclusion.map dToZ') := by
-    change Etale dToZ
+  letI : AlgebraicGeometry.Etale (B.inclusion.map dToZ') := by
+    change AlgebraicGeometry.Etale dToZ
     infer_instance
   refine ⟨Over.mk (dToZ' ≫ Z.obj.hom), ?_⟩
-  change Etale (B.inclusion.map (dToZ' ≫ Z.obj.hom))
+  change AlgebraicGeometry.Etale (B.inclusion.map (dToZ' ≫ Z.obj.hom))
   rw [Functor.map_comp]
   infer_instance
 
 /-- Two morphisms into a scheme with disjoint images — one an open immersion, the other landing
 in the complement of its range — have no nonempty common refinement. -/
 public theorem false_of_comp_eq_of_mem_compl_opensRange
-    {S A D Z : Scheme.{u}} (i : A ⟶ Z) (j : D ⟶ Z)
-    [IsOpenImmersion i] [IsClosedImmersion i]
+    {S A D Z : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z) (j : D ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i]
     (hj : ∀ x : D, j x ∈ (i.opensRange : Set Z)ᶜ)
     (hS : Nonempty S) (f : S ⟶ A) (g : S ⟶ D)
     (hfg : f ≫ i = g ≫ j) : False := by
   obtain ⟨x⟩ := hS
   have hx : i (f x) ∈ (i.opensRange : Set Z) := by
-    rw [Scheme.Hom.coe_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     exact ⟨f x, rfl⟩
   have heq : i (f x) = j (g x) := by
     change (i.base.hom) (f.base.hom x) = (j.base.hom) (g.base.hom x)
@@ -314,8 +317,8 @@ public theorem false_of_comp_eq_of_mem_compl_opensRange
 
 /-- The inclusion of the complement of the graph of `W` into the base change `W ×_X U`. -/
 public noncomputable def smallEtaleGraphComplementInto
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-    (U : SmallEtale B X hX) [IsSeparated (B.inclusion.map U.obj.hom)]
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+    (U : SmallEtale B X hX) [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     smallEtaleGraphComplement B X hX U W ⟶
       (smallEtaleBaseChange B U.obj.hom).obj
@@ -325,11 +328,11 @@ public noncomputable def smallEtaleGraphComplementInto
   let Z : SmallEtale B U.obj.left.obj U.obj.left.property := H.obj (K.obj W)
   let i := (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
     (smallEtaleGraph B X hX U W)
-  let : IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
-  let : IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  let : AlgebraicGeometry.IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
+  let : AlgebraicGeometry.IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
   let d := Scheme.Hom.complementScheme i
   let dToZ := Scheme.Hom.complementι i
-  letI : IsOpenImmersion dToZ := by
+  letI : AlgebraicGeometry.IsOpenImmersion dToZ := by
     dsimp [dToZ, Scheme.Hom.complementι, d, Scheme.Hom.complementScheme]
     infer_instance
   let d' : B.Scheme := B.obj d (Scheme.size_lt_of_isOpenImmersion dToZ Z.obj.left.property)
@@ -339,8 +342,8 @@ public noncomputable def smallEtaleGraphComplementInto
 /-- The graph of `W` and the complement of that graph are disjoint: no nonempty étale object
 over `U` maps into both compatibly with their inclusions into `W ×_X U`. -/
 public theorem smallEtaleGraphComplement_disjoint
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-    (U : SmallEtale B X hX) [IsSeparated (B.inclusion.map U.obj.hom)]
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+    (U : SmallEtale B X hX) [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property)
     (S : SmallEtale B U.obj.left.obj U.obj.left.property)
     (hS : Nonempty S.obj.left.obj)
@@ -349,8 +352,8 @@ public theorem smallEtaleGraphComplement_disjoint
       b ≫ smallEtaleGraphComplementInto B X hX U W := by
   let T := SmallEtale.toScheme B U.obj.left.obj U.obj.left.property
   let i := T.map (smallEtaleGraph B X hX U W)
-  have : IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
-  have : IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  have : AlgebraicGeometry.IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
+  have : AlgebraicGeometry.IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
   let j := Scheme.Hom.complementι i
   intro hab
   have hfg : T.map a ≫ i = T.map b ≫ j := by
@@ -367,35 +370,35 @@ public theorem smallEtaleGraphComplement_disjoint
 /-- The graph of `W` is a monomorphism of the small étale site of `U`: the forgetful functor
 to schemes is faithful and sends it to an open immersion. -/
 public theorem smallEtaleGraph_mono
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
-    [IsSeparated (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     Mono (smallEtaleGraph B X hX U W) := by
   let := hasPullbacks_bigEtaleSite B
   let := hasPullbacks_smallEtale B U.obj.left.obj U.obj.left.property
   let T := SmallEtale.toScheme B U.obj.left.obj U.obj.left.property
-  have : IsOpenImmersion (T.map (smallEtaleGraph B X hX U W)) :=
+  have : AlgebraicGeometry.IsOpenImmersion (T.map (smallEtaleGraph B X hX U W)) :=
     isOpenImmersion_map_smallEtaleGraph B X hX U W
   exact (Functor.reflectsMonomorphisms_of_faithful T).reflects _ inferInstance
 
 /-- The inclusion of the complement of the graph of `W` is a monomorphism of the small étale
 site of `U`. -/
 public theorem smallEtaleGraphComplementInto_mono
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
-    [IsSeparated (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     Mono (smallEtaleGraphComplementInto B X hX U W) := by
   let := hasPullbacks_bigEtaleSite B
   let := hasPullbacks_smallEtale B U.obj.left.obj U.obj.left.property
   let T := SmallEtale.toScheme B U.obj.left.obj U.obj.left.property
   let i := T.map (smallEtaleGraph B X hX U W)
-  have : IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
-  have : IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
-  have : IsOpenImmersion (T.map (smallEtaleGraphComplementInto B X hX U W)) := by
+  have : AlgebraicGeometry.IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
+  have : AlgebraicGeometry.IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  have : AlgebraicGeometry.IsOpenImmersion (T.map (smallEtaleGraphComplementInto B X hX U W)) := by
     dsimp [smallEtaleGraphComplementInto]
-    change IsOpenImmersion (Scheme.Hom.complementι i)
+    change AlgebraicGeometry.IsOpenImmersion (Scheme.Hom.complementι i)
     dsimp [Scheme.Hom.complementι, Scheme.Hom.complementScheme]
     infer_instance
   exact (Functor.reflectsMonomorphisms_of_faithful T).reflects _ inferInstance
@@ -404,7 +407,7 @@ public theorem smallEtaleGraphComplementInto_mono
 nonempty étale test object over `U` maps compatibly into both. This is the étale-test-object
 form of "the image avoids the graph" and it avoids naming the complementary open subscheme. -/
 public def disjointFromSmallEtaleGraph
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
     (W T : SmallEtale B U.obj.left.obj U.obj.left.property)
     (g : T ⟶ (smallEtaleBaseChange B U.obj.hom).obj
@@ -413,11 +416,11 @@ public def disjointFromSmallEtaleGraph
     Nonempty (S.obj.left.obj) → ∀ (a : S ⟶ W) (b : S ⟶ T),
       a ≫ smallEtaleGraph B X hX U W ≠ b ≫ g
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (U : SmallEtale B X hX)
-    [IsSeparated (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
 
-omit [IsSeparated (B.inclusion.map U.obj.hom)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)] in
 /-- A family of étale objects over `U` whose underlying family of schemes is an étale covering
 generates a covering sieve of the small étale site of `U`. -/
 public theorem smallEtale_sieve_mem_of_cover
@@ -433,13 +436,13 @@ public theorem smallEtale_sieve_mem_of_cover
   obtain ⟨heq, he⟩ := he
   dsimp only at heq
   subst Rtarget
-  change PreZeroHypercover.CombinatoriallyEquivalent E₀ R at he
-  have hEt (a : R.I₀) : Etale (B.inclusion.map (R.f a)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp hR.1).2 a
+  change CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E₀ R at he
+  have hEt (a : R.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (R.f a)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp hR.1).2 a
   let Rₛ : PreZeroHypercover Z := {
     I₀ := R.I₀
     X := fun a => ⟨Over.mk (R.f a ≫ Z.obj.hom), by
-      change Etale (B.inclusion.map (R.f a ≫ Z.obj.hom))
+      change AlgebraicGeometry.Etale (B.inclusion.map (R.f a ≫ Z.obj.hom))
       rw [Functor.map_comp]
       have := hEt a
       infer_instance⟩
@@ -466,7 +469,7 @@ public theorem smallEtale_sieve_mem_of_cover
   rw [← hδ]
   exact E.sieve₀.downward_closed (Sieve.ofArrows_mk _ _ (β a)) δ
 
-omit [IsSeparated (B.inclusion.map U.obj.hom)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)] in
 /-- The empty family covers an étale object over `U` whose underlying scheme is empty. -/
 public theorem emptyCover_mem_smallEtaleTopology
     (S : SmallEtale B U.obj.left.obj U.obj.left.property)
@@ -484,8 +487,8 @@ public theorem emptyCover_mem_smallEtaleTopology
     constructor
     · change (((E.map (SmallEtale.inclusion B U.obj.left.obj U.obj.left.property)).map
         (BigEtaleOver.forget B U.obj.left.obj U.obj.left.property)).map B.inclusion).presieve₀ ∈
-        Scheme.precoverage (@Etale) (B.inclusion.obj S.obj.left)
-      rw [Scheme.ofArrows_mem_precoverage_iff (@Etale)]
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale) (B.inclusion.obj S.obj.left)
+      rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)]
       exact ⟨fun x => isEmptyElim x, fun i => i.elim⟩
     · simp [E]
   have hpre : E.presieve₀ ∈
@@ -523,14 +526,14 @@ public theorem graphComplementCover_mem_smallEtaleTopology
   let E₀ := (E.map (SmallEtale.inclusion B U.obj.left.obj U.obj.left.property)).map
     (BigEtaleOver.forget B U.obj.left.obj U.obj.left.property)
   let i := B.inclusion.map (E₀.f (ULift.up false))
-  let : IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
-  let : IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
-  let C := Scheme.Cover.mkOfCovers (ULift.{u + 1} Bool)
+  let : AlgebraicGeometry.IsOpenImmersion i := isOpenImmersion_map_smallEtaleGraph B X hX U W
+  let : AlgebraicGeometry.IsClosedImmersion i := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  let C := AlgebraicGeometry.Scheme.Cover.mkOfCovers (ULift.{u + 1} Bool)
     (E₀.map B.inclusion).X (E₀.map B.inclusion).f
     (by
       intro z
       by_cases hz : z ∈ (i.opensRange : Set _)
-      · obtain ⟨y, hy⟩ := Scheme.Hom.mem_opensRange.mp hz
+      · obtain ⟨y, hy⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hz
         exact ⟨ULift.up false, y, hy⟩
       · refine ⟨ULift.up true, ⟨z, ?_⟩, ?_⟩
         · change z ∈ (i.opensRange : Set _)ᶜ
@@ -539,13 +542,13 @@ public theorem graphComplementCover_mem_smallEtaleTopology
           rfl)
     (by
       rintro ⟨_ | _⟩
-      · change Etale i
+      · change AlgebraicGeometry.Etale i
         infer_instance
-      · change Etale (Scheme.Hom.complementι i)
+      · change AlgebraicGeometry.Etale (Scheme.Hom.complementι i)
         dsimp [Scheme.Hom.complementι, Scheme.Hom.complementScheme]
         infer_instance)
   have hEtale : IsEtaleCovering ⟨Z.obj.left, E₀⟩ := by
-    change (E₀.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage
+    change (E₀.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage
       (B.inclusion.obj Z.obj.left)
     rw [show E₀.map B.inclusion = C.toPreZeroHypercover by ext <;> rfl]
     exact C.mem₀
@@ -558,3 +561,4 @@ public theorem graphComplementCover_mem_smallEtaleTopology
 end AlgebraicGeometry
 
 end
+end Stacks

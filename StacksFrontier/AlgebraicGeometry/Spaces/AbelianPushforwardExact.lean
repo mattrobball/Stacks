@@ -93,9 +93,10 @@ search for `Sheaf (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}`.
 * [Stacks Project, Tag 05T8](https://stacks.math.columbia.edu/tag/05T8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -104,6 +105,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 /-! ### Higher right derived functors of an exact functor -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An exact additive functor between abelian categories, out of a category with enough
 injectives, has vanishing higher right derived functors.
@@ -117,14 +119,14 @@ theorem isZero_rightDerivedPlus_of_exact {A B : Type*} [Category* A] [Category* 
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B]
     (F : A ⥤ B) [F.Additive] [EnoughInjectives A]
     (hF : exactFunctor A B F) (X : A) (p : ℤ) (hp : 0 < p) :
-    IsZero ((F.rightDerivedPlus p).obj X) := by
+    IsZero (((rightDerivedPlus F p)).obj X) := by
   rw [exactFunctor_iff] at hF
   have hlim : PreservesFiniteLimits F := hF.1
   have hcolim : PreservesFiniteColimits F := hF.2
-  have hac : (⊤ : ObjectProperty A) ≤ F.rightAcyclic :=
-    F.le_rightAcyclic ⊤ (fun Z => ⟨Z, trivial, 𝟙 Z, inferInstance⟩)
+  have hac : (⊤ : ObjectProperty A) ≤ (rightAcyclic F) :=
+    (le_rightAcyclic F) ⊤ (fun Z => ⟨Z, trivial, 𝟙 Z, inferInstance⟩)
       (fun S hS _ _ => ⟨trivial, hS.map_of_exact F⟩)
-  exact ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus X).2 hlim).1
+  exact (((rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F X)).2 hlim).1
     (hac X trivial) p hp
 
 end CategoryTheory.Functor
@@ -132,10 +134,11 @@ end CategoryTheory.Functor
 /-! ### The small étale direct image along an integral morphism -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0A4K, exactness**, with the input owed to Étale Cohomology carried as the explicit
@@ -175,11 +178,12 @@ theorem smallEtaleAbelianPushforward_rightDerivedPlus_isZero (f : X ⟶ Y)
       (smallToposMorphism B S hS f).pushforward.PreservesEpimorphisms)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
-      (smallToposMorphism B S hS f)).rightDerivedPlus p).obj F) :=
-  Functor.isZero_rightDerivedPlus_of_exact _
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
+      (smallToposMorphism B S hS f)) p)).obj F) :=
+  CategoryTheory.Functor.isZero_rightDerivedPlus_of_exact _
     (smallEtaleAbelianPushforward_exact B S hS f hf hepi) F p hp
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

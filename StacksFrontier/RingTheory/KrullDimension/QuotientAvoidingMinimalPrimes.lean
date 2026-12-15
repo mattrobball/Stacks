@@ -33,6 +33,7 @@ zero ideal, which is the form in which it arises: an ideal all of whose generato
 nonzerodivisors satisfies it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -67,3 +68,4 @@ theorem ringKrullDim_quotient_succ_le_of_forall_notMem_minimalPrimes {R : Type u
   exact hdropA
 
 end
+end Stacks

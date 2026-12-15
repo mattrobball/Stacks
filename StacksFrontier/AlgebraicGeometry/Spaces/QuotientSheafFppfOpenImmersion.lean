@@ -51,17 +51,19 @@ groupoid with the restriction of the underlying pre-relation, is
 * [Stacks Project, Tag 02WU](https://stacks.math.columbia.edu/tag/02WU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace PreRelation
 
-variable {S : Scheme.{u}} {R R' U U' X : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {R R' U U' X : Over S}
 
 /-- A morphism `r : R ⟶ R'` of pre-relations lying over `f : U ⟶ U'` carries the restriction of
 the source pre-relation along `g : X ⟶ U` to the restriction of the target pre-relation along
@@ -100,7 +102,7 @@ theorem restrictionMap_comp_target :
 
 end PreRelation
 
-variable {S : Scheme.{u}} {C : Type v} [Category.{w} C] {R U U' : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C] {R U U' : Over S}
 
 /-- A property of morphisms of presheaves stable under isomorphism holds for a morphism of
 sheaves once it holds for its composite with an isomorphism of sheaves. -/
@@ -195,11 +197,11 @@ site over `S` is representable and an open immersion. -/
 theorem isOpenImmersion_restrictedQuotientMap (B : BigFppfSite.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (j : PreRelation R U) (g : U' ⟶ U) [IsEquivalenceRelation j.target j.source]
-    (hs_surj : Surjective j.source.left) (ht_surj : Surjective j.target.left)
-    (hs_flat : Flat j.source.left) (ht_flat : Flat j.target.left)
-    (hs_lfp : LocallyOfFinitePresentation j.source.left)
-    (ht_lfp : LocallyOfFinitePresentation j.target.left)
-    (hg_flat : Flat g.left) (hg_lfp : LocallyOfFinitePresentation g.left) :
+    (hs_surj : AlgebraicGeometry.Surjective j.source.left) (ht_surj : AlgebraicGeometry.Surjective j.target.left)
+    (hs_flat : AlgebraicGeometry.Flat j.source.left) (ht_flat : AlgebraicGeometry.Flat j.target.left)
+    (hs_lfp : AlgebraicGeometry.LocallyOfFinitePresentation j.source.left)
+    (ht_lfp : AlgebraicGeometry.LocallyOfFinitePresentation j.target.left)
+    (hg_flat : AlgebraicGeometry.Flat g.left) (hg_lfp : AlgebraicGeometry.LocallyOfFinitePresentation g.left) :
     Space.IsOpenImmersion B S hS
       (restrictQuotientSheafMap (BigFppfOver.topology B S hS)
         (CategoryTheory.Over.post (X := B.obj hS) B.inclusion) j g).hom := by
@@ -209,50 +211,50 @@ theorem isOpenImmersion_restrictedQuotientMap (B : BigFppfSite.{u}) (hS : B.Cont
   obtain ⟨⟨hGs_surj, hGs_flat, hGs_lfp⟩, hGt_surj, hGt_flat, hGt_lfp⟩ :=
     flat_locallyOfFinitePresentation_surjective_of_extendsRelation j G hG hs_surj ht_surj
       hs_flat ht_flat hs_lfp ht_lfp
-  have : Surjective G.source.left := hGs_surj
-  have : Flat G.source.left := hGs_flat
-  have : LocallyOfFinitePresentation G.source.left := hGs_lfp
-  have : Surjective G.target.left := hGt_surj
-  have : Flat G.target.left := hGt_flat
-  have : LocallyOfFinitePresentation G.target.left := hGt_lfp
+  have : AlgebraicGeometry.Surjective G.source.left := hGs_surj
+  have : AlgebraicGeometry.Flat G.source.left := hGs_flat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.source.left := hGs_lfp
+  have : AlgebraicGeometry.Surjective G.target.left := hGt_surj
+  have : AlgebraicGeometry.Flat G.target.left := hGt_flat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation G.target.left := hGt_lfp
   let e : U ⟶ G.objects := eqToHom hG.objects_eq.symm
   have : IsIso e.left := by
     simpa only [CategoryTheory.Over.forget_map] using
       (show IsIso ((CategoryTheory.Over.forget S).map e) from inferInstance)
   let gg : U' ⟶ G.objects := g ≫ e
-  have : Flat gg.left := inferInstanceAs (Flat (g.left ≫ e.left))
-  have : LocallyOfFinitePresentation gg.left :=
-    inferInstanceAs (LocallyOfFinitePresentation (g.left ≫ e.left))
+  have : AlgebraicGeometry.Flat gg.left := inferInstanceAs (AlgebraicGeometry.Flat (g.left ≫ e.left))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation gg.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (g.left ≫ e.left))
   -- The reach map of `gg`; the saturation of `gg` is its image.
   let q : pullback gg G.target ⟶ G.objects := GroupoidScheme.restrictionReachMap G gg
   have hq := flat_locallyOfFinitePresentation_pullbackSnd_comp_source G gg
-  have : Flat q.left := hq.1
-  have : LocallyOfFinitePresentation q.left := hq.2
+  have : AlgebraicGeometry.Flat q.left := hq.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q.left := hq.2
   let W : G.objects.left.Opens := ⟨Set.range q.left.base, q.left.isOpenMap.isOpen_range⟩
   have hW : Set.range q.left.base ⊆ Set.range W.ι.base := by simp [W]
   have hWsurj : Set.range W.ι.base ⊆ Set.range q.left.base := by simp [W]
   let Wover : Over S := CategoryTheory.Over.mk (W.ι ≫ G.objects.hom)
   let i : Wover ⟶ G.objects := CategoryTheory.Over.homMk W.ι (by simp [Wover])
-  have : IsOpenImmersion i.left := by
-    change IsOpenImmersion W.ι; infer_instance
-  let kScheme : (pullback gg G.target).left ⟶ Wover.left := IsOpenImmersion.lift W.ι q.left hW
+  have : AlgebraicGeometry.IsOpenImmersion i.left := by
+    change AlgebraicGeometry.IsOpenImmersion W.ι; infer_instance
+  let kScheme : (pullback gg G.target).left ⟶ Wover.left := AlgebraicGeometry.IsOpenImmersion.lift W.ι q.left hW
   let k : pullback gg G.target ⟶ Wover := CategoryTheory.Over.homMk kScheme (by
     change kScheme ≫ W.ι ≫ G.objects.hom = (pullback gg G.target).hom
     calc kScheme ≫ W.ι ≫ G.objects.hom = q.left ≫ G.objects.hom := by
-          rw [← Category.assoc, IsOpenImmersion.lift_fac (f := W.ι) (g := q.left) hW]
+          rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac (f := W.ι) (g := q.left) hW]
       _ = (pullback gg G.target).hom := q.w)
   have hk : k ≫ i = q := by
     ext
     change kScheme ≫ W.ι = q.left
-    exact IsOpenImmersion.lift_fac (f := W.ι) (g := q.left) hW
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac (f := W.ι) (g := q.left) hW
   have hcore := corestriction_flat_locallyOfFinitePresentation_surjective q.left W hW hWsurj
-  have : Flat k.left := by change Flat kScheme; exact hcore.1
-  have : LocallyOfFinitePresentation k.left := by
-    change LocallyOfFinitePresentation kScheme; exact hcore.2.1
-  have : Surjective k.left := by change Surjective kScheme; exact hcore.2.2
+  have : AlgebraicGeometry.Flat k.left := by change AlgebraicGeometry.Flat kScheme; exact hcore.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation k.left := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation kScheme; exact hcore.2.1
+  have : AlgebraicGeometry.Surjective k.left := by change AlgebraicGeometry.Surjective kScheme; exact hcore.2.2
   have hrange : Set.range i.left.base = Set.range q.left.base := by
     change Set.range W.ι.base = Set.range q.left.base
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   have hGroup := GroupoidScheme.isOpenImmersion_restrictionQuotientMap_of_open_image B S hS G
     gg i k hk hrange (isLocallySurjective_presheafToSheaf_map_yoneda_map B hS k)
@@ -263,3 +265,4 @@ theorem isOpenImmersion_restrictedQuotientMap (B : BigFppfSite.{u}) (hS : B.Cont
 end AlgebraicGeometry
 
 end
+end Stacks

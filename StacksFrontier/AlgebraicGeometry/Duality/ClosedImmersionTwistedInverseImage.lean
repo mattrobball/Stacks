@@ -135,7 +135,7 @@ theorem isQuasicoherent_homology_derivedPushforward_of_isAffineHom {Z W : Scheme
     [IsAffineHom i] (K : quasiCoherentDerivedCategory Z) (n : ℤ) :
     ((DerivedCategory.homologyFunctor W.Modules n).obj
       ((derivedPushforward i).obj K.obj)).IsQuasicoherent :=
-  AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom i K.obj K.property n
+  AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom i K.obj K.property n
 
 /-- **The restriction of `Ri_*` to `D_QCoh` for an affine morphism of schemes**, with no
 quasi-coherence hypothesis supplied: it is discharged by
@@ -157,7 +157,7 @@ image it is adjoint to is the canonical
 quasi-coherence hypothesis is quantified over. -/
 def Tag0A9XHypothesis : Prop :=
   ∀ {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i],
-    CompactSpace W → QuasiSeparatedSpace W → PseudoCoherent i →
+    CompactSpace W → QuasiSeparatedSpace W → AlgebraicGeometry.PseudoCoherent i →
     ∀ (a : quasiCoherentDerivedCategory W ⥤ quasiCoherentDerivedCategory Z),
       (affineHomQuasiCoherentDerivedPushforward i ⊣ a) → IsDerivedSheafHomRightAdjoint i a
 
@@ -201,13 +201,13 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 This reduction form carries the conclusion of [Stacks, Tag 0A9X] as the hypothesis `h0A9X`; it
 is superseded by `Stacks.Duality.isDerivedSheafHomRightAdjoint_of_fts_closedImmersion`. -/
 theorem isDerivedSheafHomRightAdjoint_of_fts (h0A9X : Tag0A9XHypothesis.{u})
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left]
     (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left)
     (adj : affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) :
     IsDerivedSheafHomRightAdjoint i.left a :=
   h0A9X i.left inferInstance inferInstance
-    (FTS.pseudoCoherent_left_of_isClosedImmersion i) a adj
+    (AlgebraicGeometry.FTS.pseudoCoherent_left_of_isClosedImmersion i) a adj
 
 /-- **Stacks Project, Tag 0AA2 (Lemma 48.17.4), with nothing about Tag 0A9X assumed.** In
 Situation 48.16.1, let `i : X ⟶ Y` be a morphism of `FTS S` whose underlying morphism of schemes
@@ -235,7 +235,7 @@ no affineness or quasi-affineness hypothesis, is
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts` in
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem isDerivedSheafHomRightAdjoint_of_fts_closedImmersion
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left]
     (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left)
     (adj : affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) :

@@ -66,13 +66,15 @@ supplies its refinement over an affine *open* of the base rather than over the b
 * [Stacks Project, Tag 0CP0](https://stacks.math.columbia.edu/tag/0CP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The flat case of Stacks 0ETR (2) ⟹ (1).** A V covering whose members are flat and locally
 of finite presentation is a ph covering.
@@ -81,9 +83,9 @@ This is `AlgebraicGeometry.isPHCovering_of_isVCovering_of_flat` with its hypothe
 `AlgebraicGeometry.FppfHasFiniteDomination` discharged by Stacks 0DBT,
 `AlgebraicGeometry.IsPHCovering.of_mem_fppfPrecoverage`. The family is jointly surjective by
 `AlgebraicGeometry.IsVCovering.exists_mem_range`, hence an fppf covering. -/
-theorem IsVCovering.isPHCovering_of_flat {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
-    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, Flat (f i))
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
+theorem IsVCovering.isPHCovering_of_flat {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, AlgebraicGeometry.Flat (f i))
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
     IsPHCovering X f :=
   IsPHCovering.of_mem_fppfPrecoverage X f (mem_fppfPrecoverage_of_isVCovering X f hflat hfp hV)
 
@@ -92,9 +94,9 @@ presentation, the ph and the V covering conditions agree.
 
 This is `AlgebraicGeometry.isPHCovering_iff_isVCovering_of_flat` with its hypothesis
 `AlgebraicGeometry.FppfHasFiniteDomination` discharged. -/
-theorem flat_isPHCovering_iff_isVCovering {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
-    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, Flat (f i))
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+theorem flat_isPHCovering_iff_isVCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, AlgebraicGeometry.Flat (f i))
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   ⟨isVCovering_of_isPHCovering X f, IsVCovering.isPHCovering_of_flat X f hflat hfp⟩
 
@@ -107,16 +109,16 @@ This is `AlgebraicGeometry.standardVCoveringHasPHRefinement_of_flat` with its hy
 hypothesis that `AlgebraicGeometry.isPHCovering_iff_isVCovering` carries, it measures what is left
 of that hypothesis: only the reduction of a standard V covering by finitely presented affines to a
 flat one, that is the flattening. -/
-theorem IsStandardVCovering.exists_standardPHCovering_refinement_of_flat {U : Scheme.{u}}
-    (hU : IsAffine U) (K : Type u) (hK : Finite K) (A : K → Scheme.{u}) (hA : ∀ κ, IsAffine (A κ))
-    (a : ∀ κ, A κ ⟶ U) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
+theorem IsStandardVCovering.exists_standardPHCovering_refinement_of_flat {U : AlgebraicGeometry.Scheme.{u}}
+    (hU : AlgebraicGeometry.IsAffine U) (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ))
+    (a : ∀ κ, A κ ⟶ U) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
     (hstd : @IsStandardVCovering U hU K hK A hA a) :
     ∃ 𝒱 : PreZeroHypercover.{u} U, @StandardPHCovering 𝒱.I₀ U hU 𝒱.X 𝒱.f ∧
       Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} U)) := by
-  have : IsAffine U := hU
+  have : AlgebraicGeometry.IsAffine U := hU
   have : Finite K := hK
-  have : ∀ κ, IsAffine (A κ) := hA
+  have : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
   exact exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine A a
     (mem_fppfPrecoverage_of_isStandardVCovering A a hflat hfp hstd)
 
@@ -128,18 +130,19 @@ This is `AlgebraicGeometry.isHCovering_of_universallySubmersive_of_flat` with it
 Universal submersiveness enters only through surjectivity of the disjoint-union morphism, so the
 family is jointly surjective, flat and locally of finite presentation, that is an fppf
 covering. -/
-theorem IsHCovering.of_universallySubmersive_of_flat {X : Scheme.{u}} [IsNoetherian X]
-    {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)] [∀ i, Flat (f i)]
+theorem IsHCovering.of_universallySubmersive_of_flat {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)] [∀ i, AlgebraicGeometry.Flat (f i)]
     (hsub : UniversallySubmersive (Sigma.desc f)) : IsHCovering Y f := by
-  have hfp : ∀ i, LocallyOfFinitePresentation (f i) := fun i ↦
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  have hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i) := fun i ↦
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
   refine ⟨hfp, IsPHCovering.of_mem_fppfPrecoverage Y f ?_⟩
-  refine (Scheme.ofArrows_mem_precoverage_iff
-    (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr ⟨?_, fun i ↦ ⟨inferInstance, hfp i⟩⟩
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr ⟨?_, fun i ↦ ⟨inferInstance, hfp i⟩⟩
   exact exists_mem_range_of_surjective_sigmaDesc
     ((submersive_iff _).1 (submersive_of_universallySubmersive hsub)).surjective
 
 end AlgebraicGeometry
 
 end
+end Stacks

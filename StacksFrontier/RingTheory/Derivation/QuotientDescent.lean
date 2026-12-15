@@ -37,11 +37,13 @@ sequence in `R ⧸ J`.
 * [Stacks Project, Tag 0GEE](https://stacks.math.columbia.edu/tag/0GEE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
 namespace Derivation
+open scoped _root_.Derivation
 
 /-- The `A`-linear map on `R ⧸ J` induced by an `A`-derivation of `R` mapping `J` into itself. -/
 public def quotientLinearMapOfMapsTo {A : Type u} {R : Type v} [CommRing A] [CommRing R]
@@ -102,7 +104,7 @@ public def atPrimeQuotient {A : Type u} {R : Type v} [CommRing A] [CommRing R] [
     Derivation A
       (Localization.AtPrime q ⧸ p.map (algebraMap A (Localization.AtPrime q)))
       (Localization.AtPrime q ⧸ p.map (algebraMap A (Localization.AtPrime q))) :=
-  quotientOfMapsTo (D.localization q.primeCompl (Localization.AtPrime q))
+  quotientOfMapsTo ((localization D q.primeCompl (Localization.AtPrime q)))
     (p.map (algebraMap A (Localization.AtPrime q)))
     fun _ hx => map_mem_map_algebraMap _ p hx
 
@@ -135,3 +137,4 @@ public theorem isRegular_ofList_quotient_of_isUnit_det_derivation {A X : Type*} 
   rwa [RingHom.map_det (Ideal.Quotient.mk J) (fun i j => DA i (y j))] at hdet
 
 end
+end Stacks

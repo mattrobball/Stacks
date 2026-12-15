@@ -75,15 +75,17 @@ then a bijection on points and the surjectivity transports.
 * [Stacks Project, Tag 0CPN](https://stacks.math.columbia.edu/tag/0CPN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -159,32 +161,32 @@ theorem isSurjective_relativeDiagonal_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒵 �
     IsSurjective B S hS (AlgebraicStacks.relativeDiagonal B S hS
       (AlgebraicStacks.twoFibreProductSquare B S hS f g).snd) := by
   set U := AlgebraicStacks.twoFibreProductSquare B S hS f g
-  have hh : CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
-  have hs : CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒴.val.val.p = 𝒵.val.val.p := g.hom.hom.w
+  have hh : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
+  have hs : CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒴.val.val.p = 𝒵.val.val.p := g.hom.hom.w
   -- The morphism `r × r` induced by the first projection on both factors.
   let mapDiagMor : AlgebraicStacks.twoFibreProduct B S hS U.snd U.snd ⟶
       AlgebraicStacks.twoFibreProduct B S hS f f :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-      { toFunctor := TwoFibreProductOver.mapDiag hs, w := rfl })
+      { toFunctor := CategoryTheory.TwoFibreProductOver.mapDiag hs, w := rfl })
   -- The canonical base-change square of `Δ_f` along it, and Stacks 04ZU.
   set K := AlgebraicStacks.twoFibreProductSquare B S hS mapDiagMor
     (AlgebraicStacks.relativeDiagonal B S hS f)
   have hKfst : IsSurjective B S hS K.fst :=
-    isSurjective_of_isTwoFibreProduct B S hS K.swap (Bicategory.isTwoFibreProduct_swap
+    isSurjective_of_isTwoFibreProduct B S hS K.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS mapDiagMor
         (AlgebraicStacks.relativeDiagonal B S hS f))) hΔ
   -- Stacks 04YR: the comparison from `𝒵 ×_𝒴 𝒳` into that square is an equivalence over the site.
-  have hcmpw : TwoFibreProductOver.diagonalBaseChangeComparison hh hs ⋙ K.pt.val.val.p =
+  have hcmpw : CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison hh hs ⋙ K.pt.val.val.p =
       U.pt.val.val.p :=
-    TwoFibreProductOver.diagonalBaseChangeComparison_comp_structureFunctor hh hs
-  obtain ⟨Finv, hFinv, -, ε, -, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
-    U.pt.val.val.p K.pt.val.val.p (CatFiberedInGroupoids.isFiberedInGroupoids U.pt.val)
-    (CatFiberedInGroupoids.isFiberedInGroupoids K.pt.val)
-    (TwoFibreProductOver.diagonalBaseChangeComparison hh hs) hcmpw
-    (TwoFibreProductOver.isEquivalence_diagonalBaseChangeComparison hh hs)
+    CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison_comp_structureFunctor hh hs
+  obtain ⟨Finv, hFinv, -, ε, -, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
+    U.pt.val.val.p K.pt.val.val.p (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids U.pt.val)
+    (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids K.pt.val)
+    (CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison hh hs) hcmpw
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_diagonalBaseChangeComparison hh hs)
   let cmpMor : U.pt ⟶ K.pt := Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
-      { toFunctor := TwoFibreProductOver.diagonalBaseChangeComparison hh hs, w := hcmpw })
+      { toFunctor := CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison hh hs, w := hcmpw })
   let invMor : K.pt ⟶ U.pt := Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom { toFunctor := Finv, w := hFinv })
   let counit : invMor ≫ cmpMor ⟶ 𝟙 K.pt :=
@@ -210,7 +212,7 @@ theorem universallyInjective_of_isSurjective_relativeDiagonal (f : 𝒳 ⟶ 𝒴
     (hΔ : IsSurjective B S hS (AlgebraicStacks.relativeDiagonal B S hS f)) :
     UniversallyInjective B S hS f := fun _ g _ hP =>
   injective_pointsMap_fst_of_isTwoFibreProduct B S hS hP
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS f g))
     (injective_pointsMap_of_isSurjective_relativeDiagonal B S hS _
       (isSurjective_relativeDiagonal_baseChange B S hS f g hΔ))
@@ -227,3 +229,4 @@ theorem universallyInjective_iff_isSurjective_relativeDiagonal (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

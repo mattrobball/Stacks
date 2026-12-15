@@ -26,13 +26,15 @@ of finite type over an excellent ring `A`.
   sequence of normalized blowing ups)").
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 07QU] at a point.** If `A` is excellent and `f : X ⟶ Spec(A)` is locally of
 finite type, every local ring `𝒪_{X, x}` is excellent: it is essentially of finite type over
@@ -40,18 +42,18 @@ the local ring `𝒪_{Spec A, f x}`, a localization of `A`. -/
 @[ega "IV 7.8.3" "(ii), special case"]
 theorem isExcellent_stalk_of_isExcellent_of_locallyOfFiniteType {A : Type u} [CommRing A]
     (hA : IsExcellent A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsExcellent (X.presheaf.stalk x) := by
-  let R := (Spec (.of A)).presheaf.stalk (f x)
+  let R := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
   let B := X.presheaf.stalk x
-  let : Algebra A R := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  let : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
   let : Algebra R B := (f.stalkMap x).hom.toAlgebra
   let : Algebra A B := (toStalkStalkMap f x).toAlgebra
   have : IsScalarTower A R B := IsScalarTower.of_algebraMap_eq' rfl
   have : (f x).asIdeal.IsPrime := (f x).isPrime
-  have : IsLocalization.AtPrime R (f x).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f x)
+  have : IsLocalization.AtPrime R (f x).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   have : Algebra.EssFiniteType A R := .of_isLocalization R (f x).asIdeal.primeCompl
-  have : Algebra.EssFiniteType R B := LocallyOfFiniteType.stalkMap f x
+  have : Algebra.EssFiniteType R B := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have : Algebra.EssFiniteType A B := Algebra.EssFiniteType.comp A R B
   exact (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := A)).2 hA
 
@@ -63,10 +65,10 @@ excellent normal local domain of dimension two has one
 [Stacks, Tag 0BGP]). -/
 @[sga "6 X 7.17.5" "special case"]
 theorem exists_isResolution_stalk_of_locallyOfFiniteType {A : Type u} [CommRing A]
-    (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X)
+    (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     [IsNoetherianRing (X.presheaf.stalk x)] [IsNormalDomain (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of (X.presheaf.stalk x))), IsResolution g :=
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ AlgebraicGeometry.Spec (.of (X.presheaf.stalk x))), IsResolution g :=
   exists_isResolution_of_isExcellent_of_ringKrullDim_eq_two _
     (isExcellent_stalk_of_isExcellent_of_locallyOfFiniteType hA f x) hdim
 
@@ -75,11 +77,11 @@ hypotheses of `AlgebraicGeometry.exists_isResolution_stalk_of_locallyOfFiniteTyp
 resolution can be chosen H-projective: it is a sequence of normalized blowups
 (`AlgebraicGeometry.exists_isResolution_isProjectiveMorphism_of_isExcellent`). -/
 theorem exists_isResolution_isProjectiveMorphism_stalk_of_locallyOfFiniteType {A : Type u}
-    [CommRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X)
+    [CommRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     [IsNoetherianRing (X.presheaf.stalk x)] [IsNormalDomain (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of (X.presheaf.stalk x))),
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ AlgebraicGeometry.Spec (.of (X.presheaf.stalk x))),
       IsResolution g ∧ IsProjectiveMorphism g :=
   exists_isResolution_isProjectiveMorphism_of_isExcellent _
     (isExcellent_stalk_of_isExcellent_of_locallyOfFiniteType hA f x) hdim
@@ -87,3 +89,4 @@ theorem exists_isResolution_isProjectiveMorphism_stalk_of_locallyOfFiniteType {A
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,15 +61,17 @@ accepted up to definitional equality.
 * [Stacks Project, Tag 01E3](https://stacks.math.columbia.edu/tag/01E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
   [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} A)]
 
 /-- **`Hⁿ(X, -) ≅ (-)[0] ⋙ RΓ(X, -) ⋙ H^n` over the base ring `A`**, as a natural isomorphism
@@ -79,13 +81,13 @@ The left-hand side is the `n`-th classical right derived functor of global secti
 scalars restricted along `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`; the right-hand side is the degree-`n`
 cohomology of unbounded derived global sections at the module placed in degree zero. -/
 def cohomologyOverRingFunctorIsoDerivedCohomology (n : ℕ) :
-    (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n ⋙
-        ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom ≅
+    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n ⋙
+        ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom ≅
       DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (n : ℤ) :=
   Stacks.Duality.rightDerivedCompRestrictScalarsIso
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
-      (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)))
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
+      (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)))
       (globalSectionsOver f) (Iso.refl _) n
       (hE := AlgebraicGeometry.evaluationAdditive X)
       (hH := AlgebraicGeometry.globalSectionsOver_additive f) ≪≫
@@ -94,8 +96,8 @@ def cohomologyOverRingFunctorIsoDerivedCohomology (n : ℕ) :
 /-- **`Hⁿ(X, ℱ) ≅ H^n(X, ℱ[0])` in `ModuleCat A`.** The component of
 `AlgebraicGeometry.cohomologyOverRingFunctorIsoDerivedCohomology` at a sheaf of modules. -/
 def cohomologyOverRingIsoDerivedCohomology (ℱ : X.Modules) (n : ℕ) :
-    (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj ℱ) ≅
+    (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj ℱ) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (n : ℤ)).obj
         ((derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj ℱ)) :=
@@ -123,3 +125,4 @@ def firstCohomologySheafAsBaseModuleLinearEquivDerivedCohomology (ℱ : X.Module
 end AlgebraicGeometry
 
 end
+end Stacks

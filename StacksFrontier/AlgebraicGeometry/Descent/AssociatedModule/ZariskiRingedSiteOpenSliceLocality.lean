@@ -47,23 +47,25 @@ force, and nothing more.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u d d' dV
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))]
   [∀ U : X.Opens,
     HasDerivedCategory.{d'} (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over U))]
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O).over U))]
   [∀ U : X.Opens,
     HasDerivedCategory.{dV} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf U.toScheme.zariskiRingedSite.O))]
+      (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite U.toScheme).O))]
 
 /-- A derived-category model for the `𝒪_U`-modules of an open subscheme, at Mathlib's spelling
 `AlgebraicGeometry.Scheme.Modules` of that category. -/
@@ -71,17 +73,17 @@ local instance hasDerivedCategory_opensToSchemeModules :
     ∀ U : X.Opens, HasDerivedCategory.{dV} U.toScheme.Modules :=
   fun U => inferInstanceAs
     (HasDerivedCategory.{dV} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf U.toScheme.zariskiRingedSite.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite U.toScheme).O)))
 
 /-- A derived-category model for the sheaves of modules of a localized ringed site, at the
 spelling `AlgebraicGeometry.RingedSite.ringSheaf` of its sheaf of rings. -/
 local instance hasDerivedCategory_zariskiOverRingSheaf :
     ∀ U : X.Opens,
       HasDerivedCategory.{d'} (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over U).O)) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((zariskiRingedSite X).over U).O)) :=
   fun U => inferInstanceAs
     (HasDerivedCategory.{d'} (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over U)))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O).over U)))
 
 /-- A derived-category model for the sheaves of modules over the restriction of
 `AlgebraicGeometry.Scheme.ringCatSheaf` to an open, which is the spelling Mathlib's
@@ -96,19 +98,19 @@ local instance hasDerivedCategory_ringCatSheafOver :
     ∀ U : X.Opens, HasDerivedCategory.{d'} (SheafOfModules.{u} (X.ringCatSheaf.over U)) :=
   fun U => inferInstanceAs
     (HasDerivedCategory.{d'} (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over U)))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O).over U)))
 
 /-- Restriction of sheaves of modules to a slice of the Zariski site preserves finite limits. -/
 local instance overFunctorPreservesFiniteLimits (U : X.Opens) :
     PreservesFiniteLimits (SheafOfModules.overFunctor.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) U) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- Restriction of sheaves of modules to a slice of the Zariski site preserves finite
 colimits. -/
 local instance overFunctorPreservesFiniteColimits (U : X.Opens) :
     PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) U) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
 
 /-- **Pseudo-coherence on a scheme is local on open subschemes.**  Let `E` be an object of
@@ -126,17 +128,17 @@ pseudo-coherence on the localized ringed site `X.zariskiRingedSite.over V`, wher
 statement about an affine chart is about the scheme `V`. -/
 theorem isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))) (m : ℤ)
-    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ X.zariskiRingedSite.J U ∧
+      (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))) (m : ℤ)
+    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ (zariskiRingedSite X).J U ∧
       ∀ ⦃V : X.Opens⦄ (f : V ⟶ U), S f →
-        V.toScheme.zariskiRingedSite.IsPseudoCoherentFrom
+        (zariskiRingedSite V.toScheme).IsPseudoCoherentFrom
           ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
             ((SheafOfModules.overFunctor.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+                (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)
               V).mapDerivedCategory.obj E)) m) :
-    X.zariskiRingedSite.IsPseudoCoherentFrom E m := by
+    (zariskiRingedSite X).IsPseudoCoherentFrom E m := by
   refine AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_locally_general
-    X.zariskiRingedSite E m ?_
+    (zariskiRingedSite X) E m ?_
   intro U
   obtain ⟨S, hS, hdata⟩ := h U
   exact ⟨S, hS, fun {V} f hf =>
@@ -145,3 +147,4 @@ theorem isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

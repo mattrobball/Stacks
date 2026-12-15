@@ -47,7 +47,7 @@ universe u
 /-- A finite module over a commutative ring whose tensor product with every residue field `A / m`
 vanishes is itself zero. -/
 @[ega "0 7.1.13" "more general", ega "IV 2.5.5.4" "more general"]
-theorem subsingleton_of_forall_subsingleton_tensor_quotient {A : Type u} [CommRing A]
+theorem _root_.Stacks.StacksDraft.Nakayama.subsingleton_of_forall_subsingleton_tensor_quotient {A : Type u} [CommRing A]
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (h : ∀ m : Ideal A, m.IsMaximal → Subsingleton (TensorProduct A M (A ⧸ m))) :
     Subsingleton M := by

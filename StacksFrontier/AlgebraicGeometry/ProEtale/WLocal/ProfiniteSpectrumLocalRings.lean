@@ -31,9 +31,11 @@ along such a map.
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -78,3 +80,4 @@ theorem isProfiniteStacks_primeSpectrum_of_identifiesLocalRings
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

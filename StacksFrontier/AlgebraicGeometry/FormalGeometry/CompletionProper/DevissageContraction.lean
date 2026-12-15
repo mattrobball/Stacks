@@ -114,7 +114,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -217,10 +217,10 @@ public theorem essImage_completionFunctor_comap_of_essImage [IsLocallyNoetherian
     (hff : (completionFunctor X I).FullyFaithful)
     (hJ : ∀ 𝓖 : CoherentAdicSystems I, IsSystemAnnihilatedBy J 𝓖.obj →
       (completionFunctor X I).essImage 𝓖) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     ∀ 𝓝 : CoherentAdicSystems (I.comap i), IsSystemAnnihilatedBy L 𝓝.obj →
       (completionFunctor Z (I.comap i)).essImage 𝓝 := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   let := (fullyFaithfulCoherentAdicPushforwardClosed i I).full
   let := (fullyFaithfulCoherentAdicPushforwardClosed i I).faithful
   intro N hN
@@ -271,7 +271,7 @@ public theorem essImage_completionFunctor_subscheme_of_lt
     (hIH : ∀ K' : X.IdealSheafData, K < K' → ∀ 𝓖 : CoherentAdicSystems I,
       IsSystemAnnihilatedBy K' 𝓖.obj → (completionFunctor X I).essImage 𝓖) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     ∀ L : K.subscheme.IdealSheafData, L ≠ ⊥ →
       ∀ 𝓝 : CoherentAdicSystems (I.comap K.subschemeι), IsSystemAnnihilatedBy L 𝓝.obj →
         (completionFunctor K.subscheme (I.comap K.subschemeι)).essImage 𝓝 :=
@@ -302,14 +302,14 @@ public theorem isEquivalence_completionFunctor_pow_subscheme_of_lt
     (hIH : ∀ K' : X.IdealSheafData, K < K' → ∀ 𝓖 : CoherentAdicSystems I,
       IsSystemAnnihilatedBy K' 𝓖.obj → (completionFunctor X I).essImage 𝓖) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     ∀ L : K.subscheme.IdealSheafData, (∀ e : ℕ, L ^ (e + 1) ≠ ⊥) → ∀ e : ℕ,
       letI : IsLocallyNoetherian (L ^ (e + 1)).subscheme :=
         LocallyOfFiniteType.isLocallyNoetherian (L ^ (e + 1)).subschemeι
       (completionFunctor (L ^ (e + 1)).subscheme
         ((I.comap K.subschemeι).comap (L ^ (e + 1)).subschemeι)).IsEquivalence :=
   let : IsLocallyNoetherian K.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
   fun L hL => isEquivalence_completionFunctor_pow_of_essImage (I.comap K.subschemeι) L
     (fullyFaithful_completionFunctor_comap I K hff)
     fun e 𝓖 h =>
@@ -328,15 +328,15 @@ is in the essential image of the completion functor of `V(𝒦)`.
 Only hypothesis (2) — the map `α`, which is the conclusion of [Stacks, Tag 088B] — is left as an
 input. This is the form in which the inductive step of [Stacks, Tag 088C] applies
 [Stacks, Tag 088A] after the replacement of `X` by `V(𝒦)`. -/
-public theorem essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel [IsNoetherian X]
+public theorem essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel [AlgebraicGeometry.IsNoetherian X]
     (hff : (completionFunctor X I).FullyFaithful)
     (hIH : ∀ K' : X.IdealSheafData, K < K' → ∀ 𝓖 : CoherentAdicSystems I,
       IsSystemAnnihilatedBy K' 𝓖.obj → (completionFunctor X I).essImage 𝓖) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     letI : CompactSpace K.subscheme :=
       QuasiCompact.compactSpace_of_compactSpace K.subschemeι
-    letI : IsNoetherian K.subscheme := { }
+    letI : AlgebraicGeometry.IsNoetherian K.subscheme := { }
     ∀ L : K.subscheme.IdealSheafData, (∀ e : ℕ, L ^ (e + 1) ≠ ⊥) →
       ∀ 𝓕 : CoherentAdicSystems (I.comap K.subschemeι),
         ∀ H : AlgebraicGeometry.SheafOfModules.CoherentModules K.subscheme.ringCatSheaf,
@@ -344,10 +344,10 @@ public theorem essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel [IsN
             IsKernelCokernelAnnihilatedByPower L α.hom →
               (completionFunctor K.subscheme (I.comap K.subschemeι)).essImage 𝓕 :=
   let : IsLocallyNoetherian K.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
   let : CompactSpace K.subscheme :=
     QuasiCompact.compactSpace_of_compactSpace K.subschemeι
-  let : IsNoetherian K.subscheme := { }
+  let : AlgebraicGeometry.IsNoetherian K.subscheme := { }
   fun L hL 𝓕 H α hα =>
     essImage_completionFunctor_of_essImage_annihilated (I.comap K.subschemeι) L 𝓕
       (fullyFaithful_completionFunctor_comap I K hff)

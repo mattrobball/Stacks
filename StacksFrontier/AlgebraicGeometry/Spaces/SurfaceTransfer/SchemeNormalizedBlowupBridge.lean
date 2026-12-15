@@ -43,15 +43,17 @@ algebraic space it represents (Stacks 0BHX).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The points of a represented algebraic space -/
 
@@ -81,7 +83,7 @@ theorem isClosed_singleton_of_isClosed_schemeSpacePoint (W : BigFppfOver B S hS)
 
 /-- An étale-local property of schemes holds on the algebraic space of a scheme with the
 property: the identity is a surjective étale chart. -/
-theorem hasEtaleLocalProperty_schemeSpace (W : BigFppfOver B S hS) {P : ObjectProperty Scheme.{u}}
+theorem hasEtaleLocalProperty_schemeSpace (W : BigFppfOver B S hS) {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P ((BigFppfOver.toScheme B S hS).obj W)) :
     HasEtaleLocalProperty B S hS (schemeSpace W).obj P :=
   ⟨W, 𝟙 _, (selfPresentation B S hS W).surjective, (selfPresentation B S hS W).etale, hP⟩
@@ -147,7 +149,7 @@ theorem reesChartIdeal_selfPresentation_closedPointSubspace (W : BigFppfOver B S
     reesChartIdeal (centreIdeal (closedPointSubspace B S hS (schemeSpacePoint W w)
         (isClosed_singleton_schemeSpacePoint W hw)))
       (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS W) =
-      Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _) := by
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _) := by
   set Z := closedPointSubspace B S hS (schemeSpacePoint W w)
     (isClosed_singleton_schemeSpacePoint W hw)
   rw [← ker_rep_snd_eq_reesChartIdeal B S hS (schemeSpace W) Z (selfPresentation B S hS W)]
@@ -156,24 +158,24 @@ theorem reesChartIdeal_selfPresentation_closedPointSubspace (W : BigFppfOver B S
   set g := (BigFppfOver.toScheme B S hS).map (hrep.snd φ)
   have hg : AlgebraicGeometry.IsClosedImmersion g := Z.property.2.property_snd φ
   have hfst : IsIso (hrep.fst φ) := isIso_fst_rep_selfPresentation W Z
-  have hZred : HasEtaleLocalProperty B S hS Z.val.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+  have hZred : HasEtaleLocalProperty B S hS Z.val.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS (schemeSpace W).obj
       (schemeSpace W).property _ _
   have hfstet : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (hrep.fst φ) :=
     presheaf_etale_of_isEtale B S hS (isEtale_of_isIso B S hS _)
-  have hsrc : IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback φ)) :=
-    (exists_atlas_iff_forall_etale B S hS Z.val.toFunctor (fun Y : Scheme.{u} => IsReduced Y)
+  have hsrc : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback φ)) :=
+    (exists_atlas_iff_forall_etale B S hS Z.val.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
       Z.property.1).mp hZred _ _ hfstet
-  have hker : IsReduced g.ker.subscheme :=
-    ObjectProperty.prop_of_iso (P := fun Y : Scheme.{u} => IsReduced Y) (asIso g.toImage) hsrc
+  have hker : AlgebraicGeometry.IsReduced g.ker.subscheme :=
+    ObjectProperty.prop_of_iso (P := fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) (asIso g.toImage) hsrc
   have hrange : Set.range g.base = {w} :=
     range_base_rep_snd_selfPresentation_closedPointSubspace W hw
   refine Scheme.IdealSheafData.eq_of_isReduced_subscheme_of_support_eq _ _ hker
     (Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _) ?_
   apply SetLike.coe_injective
-  rw [Scheme.Hom.support_ker, hrange, hw.closure_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, hrange, hw.closure_eq]
   ext x
   simp
 
@@ -182,7 +184,7 @@ theorem reesChartIdeal_selfPresentation_closedPointSubspace (W : BigFppfOver B S
 /-- The relative `Proj` of the Rees algebra of a quasi-coherent ideal is the blowup of the scheme
 in an equal ideal, over the base. -/
 @[sga "6 VII 1.8"]
-theorem exists_iso_relativeProj_reesSituation_blowUp {X : Scheme.{u}} (I J : X.IdealSheafData)
+theorem exists_iso_relativeProj_reesSituation_blowUp {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
     (h : I = J) :
     ∃ ψ : (Stacks.Blowup.reesSituation I).relativeProj ≅ AlgebraicGeometry.blowUp J,
       ψ.hom ≫ AlgebraicGeometry.blowUpToBase J =
@@ -209,14 +211,14 @@ of the Rees algebra of the ideal it induces on `W`, and that ideal is the vanish
 point by `AlgebraicGeometry.Space.reesChartIdeal_selfPresentation_closedPointSubspace`. -/
 theorem exists_iso_schemeSpace_blowUp_of_isBlowupAtClosedPoint
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)] (W : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
     {w : (BigFppfOver.toScheme B S hS).obj W} (hw : IsClosed ({w} : Set _))
     {X' : AlgebraicSpaces B S hS} {b : X' ⟶ schemeSpace W}
     (hb : IsBlowupAtClosedPoint B S hS (schemeSpacePoint W w)
       (isClosed_singleton_schemeSpacePoint W hw) b) :
     ∃ (N : BigFppfOver B S hS) (q : N ⟶ W) (e : X' ≅ schemeSpace N)
       (ψ : (BigFppfOver.toScheme B S hS).obj N ≅
-        AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))),
+        AlgebraicGeometry.blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))),
       e.hom ≫ schemeSpaceMap q = b ∧
         (BigFppfOver.toScheme B S hS).map q = ψ.hom ≫ AlgebraicGeometry.blowUpToBase _ := by
   set Z := closedPointSubspace B S hS (schemeSpacePoint W w)
@@ -228,7 +230,7 @@ theorem exists_iso_schemeSpace_blowUp_of_isBlowupAtClosedPoint
     (a := 𝟙 (schemeSpace W)) (isEtale_id B S hS _) hcU hcR hcRR (IsPullback.of_id_snd (f := b))
   have hI : reesChartIdeal (centreIdeal (preimageClosedSubspace (𝟙 (schemeSpace W)) Z))
       (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS W) =
-      Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _) := by
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _) := by
     rw [preimageClosedSubspace_id_closedPointSubspace]
     exact reesChartIdeal_selfPresentation_closedPointSubspace W hw
   obtain ⟨ψ, hψ⟩ := exists_iso_relativeProj_reesSituation_blowUp _ _ hI
@@ -239,11 +241,11 @@ theorem exists_iso_schemeSpace_blowUp_of_isBlowupAtClosedPoint
 /-- The normalization of a scheme isomorphic to a given one is isomorphic to its normalization,
 compatibly with the normalization morphisms: an isomorphism is étale, and normalization commutes
 with étale base change. -/
-theorem exists_iso_normalizationScheme_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
+theorem exists_iso_normalizationScheme_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
-    ∃ ν : X.normalizationScheme hX ≅ Y.normalizationScheme hY,
-      ν.hom ≫ Y.normalization hY = X.normalization hX ≫ e.hom := by
+    ∃ ν : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ≅ (AlgebraicGeometry.Scheme.normalizationScheme Y hY),
+      ν.hom ≫ (AlgebraicGeometry.Scheme.normalization Y hY) = (AlgebraicGeometry.Scheme.normalization X hX) ≫ e.hom := by
   have hpb := isPullback_normalizationSchemeMap_of_etale e.hom hY
   have : IsIso (normalizationSchemeMap e.hom
       (finite_irreducibleComponents_of_smooth e.hom hY) hY) := hpb.isIso_fst_of_isIso
@@ -257,7 +259,7 @@ to the scheme. The blowing up is represented by the blowup of the scheme, by
 normalization of a represented algebraic space by the normalization of the scheme. -/
 theorem exists_iso_schemeSpace_normalizedBlowUpScheme
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)] (W : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
     (hW : ∀ V : ((BigFppfOver.toScheme B S hS).obj W).Opens,
       IsCompact (V : Set ((BigFppfOver.toScheme B S hS).obj W)) →
         (irreducibleComponents V).Finite)
@@ -275,7 +277,7 @@ theorem exists_iso_schemeSpace_normalizedBlowUpScheme
   obtain ⟨N₀, q₀, e₁, ψ₀, he₁, hq₀⟩ :=
     exists_iso_schemeSpace_blowUp_of_isBlowupAtClosedPoint W hw hb
   have hfinBl := Stacks.Blowup.finite_irreducibleComponents_blowUp
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _)) hW
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _)) hW
   have hN₀ := finiteIrreducibleComponents_of_etale ψ₀.hom hfinBl
   have hN₀sp : HasLocallyFiniteIrreducibleComponents B S hS (schemeSpace N₀).obj :=
     (exists_surjective_etale_chart_iff_hasLocallyFiniteIrreducibleComponents B S hS
@@ -307,8 +309,9 @@ theorem exists_iso_schemeSpace_normalizedBlowUpScheme
       simp
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc]
     have h3 := congrArg (· ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))) hν'
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))) hν'
     simp only [Category.assoc] at h3
     exact congrArg (ε.hom ≫ ·) h3.symm
 
 end AlgebraicGeometry.Space
+end Stacks

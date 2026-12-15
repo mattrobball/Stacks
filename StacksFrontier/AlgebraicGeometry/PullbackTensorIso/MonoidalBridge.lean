@@ -99,7 +99,7 @@ theorem structureSheaf_eq_structureRingSheaf :
 structure on presheaves of modules along sheafification, with the same unit comparison. -/
 theorem monoidalCategory_eq_sheafOfModulesMonoidalCategory :
     Stacks.SheafInternalHom.monoidalCategory X.presheaf (isSheaf_structureRingPresheaf X) =
-      _root_.SheafOfModules.monoidalCategory X.sheaf := rfl
+      Root.SheafOfModules.monoidalCategory X.sheaf := rfl
 
 /-- The scheme-level pullback of modules is the ringed-space one. -/
 theorem pullbackFunctor_eq :
@@ -133,7 +133,7 @@ theorem pullbackTensorSchemeIso_eq (F G : Mods X) :
 
 /-- **The comparison of structure sheaves at the two spellings.** -/
 theorem pullbackUnitIso_eq :
-    Scheme.Modules.pullbackUnitIso g =
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g =
       Stacks.PullbackSheafTensor.sheafTensorUnitIso g.toLRSHom.toShHom :=
   Iso.ext (by rfl)
 

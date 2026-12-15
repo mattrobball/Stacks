@@ -33,7 +33,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites Stacks.WeakSites.ExtColimit Stacks.WeakSites.ColimitSiteCohomology
   Stacks.EtaleCohomology.TransitionBaseChange Stacks.Homology
 
@@ -157,7 +157,7 @@ universe w in
 otherwise left unsolved. -/
 local instance (priority := high) hasSheafify_smallEtaleTopology_succ (X : Scheme.{w}) :
     HasSheafify X.smallEtaleTopology AddCommGrpCat.{w + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{w, w + 1} X
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{w, w + 1} X
 
 variable (𝓝 𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v + 1})
 

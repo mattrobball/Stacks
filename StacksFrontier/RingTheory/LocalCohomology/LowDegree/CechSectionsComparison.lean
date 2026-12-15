@@ -67,7 +67,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 as a morphism of `R`-modules whose target is spelled as that term of the complex. -/
 def kerCechDOneSubtype (M : ModuleCat.{max u v} R) :
     ModuleCat.of R (LinearMap.ker (Cech.cechD f (M : Type _) 1)) ⟶
-      (Cech.cechComplex f (M : Type _)).X 1 :=
+      (Root.Cech.cechComplex f (M : Type _)).X 1 :=
   ModuleCat.ofHom (LinearMap.ker (Cech.cechD f (M : Type _) 1)).subtype
 
 /-- The inclusion of the cocycles is the coercion of a subtype. -/
@@ -95,20 +95,20 @@ kernel is the one supplied by the explicit left homology data of the short compl
 @[reassoc]
 theorem cechCyclesOneIsoKer_hom_comp_subtype (M : ModuleCat.{max u v} R) :
     (cechCyclesOneIsoKer f M).hom ≫ kerCechDOneSubtype f M =
-      (Cech.cechComplex f (M : Type _)).iCycles 1 := by
-  have hsub : ∀ h : ((Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatLeftHomologyData.K =
+      (Root.Cech.cechComplex f (M : Type _)).iCycles 1 := by
+  have hsub : ∀ h : ((Root.Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatLeftHomologyData.K =
         ModuleCat.of R (LinearMap.ker (Cech.cechD f (M : Type _) 1)),
       eqToHom h ≫ kerCechDOneSubtype f M =
-        ((Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatLeftHomologyData.i :=
+        ((Root.Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatLeftHomologyData.i :=
     fun _ => rfl
   rw [cechCyclesOneIsoKer]
   simp only [Iso.trans_hom, eqToIso.hom, Category.assoc]
   rw [hsub]
-  exact (congrArg (((Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2
+  exact (congrArg (((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2
         (by simp) (by simp)).hom ≫ ·)
       (ShortComplex.moduleCatCyclesIso_hom_i
-        ((Cech.cechComplex f (M : Type _)).sc' 0 1 2))).trans
-    (HomologicalComplex.cyclesIsoSc'_hom_iCycles (Cech.cechComplex f (M : Type _)) 0 1 2
+        ((Root.Cech.cechComplex f (M : Type _)).sc' 0 1 2))).trans
+    (HomologicalComplex.cyclesIsoSc'_hom_iCycles (Root.Cech.cechComplex f (M : Type _)) 0 1 2
       (by simp) (by simp))
 
 /-! ### Naturality of the degree-zero comparison -/
@@ -286,10 +286,10 @@ theorem restriction_comp_cechComplementHomologyZeroIsoKer_hom_comp_subtype :
         (DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) 0).map
           ((cechRestriction.{v} f).app M) ≫ (cechComplementHomologyZeroIsoKer.{v} f M).hom ≫
         kerCechDOneSubtype f M =
-      (cechZeroIso f M).inv ≫ (Cech.cechComplex f (M : Type _)).d 0 1 := by
+      (cechZeroIso f M).inv ≫ (Root.Cech.cechComplex f (M : Type _)).d 0 1 := by
   have hz : (extendedCechXZeroIso f M).inv =
       (cechZeroIso f M).inv ≫
-        (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
           ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero).inv := rfl
   rw [cechComplementHomologyZeroIsoKer_hom]
   simp only [Category.assoc]
@@ -297,7 +297,7 @@ theorem restriction_comp_cechComplementHomologyZeroIsoKer_hom_comp_subtype :
     HomologicalComplex.extendCyclesIso_hom_iCycles]
   refine (restriction_comp_cechComplementHomologyZeroIsoCycles_hom_comp_iCycles_assoc.{v}
     f M _).trans ?_
-  rw [hz, HomologicalComplex.extend_d_eq (Cech.cechComplex f (M : Type _))
+  rw [hz, HomologicalComplex.extend_d_eq (Root.Cech.cechComplex f (M : Type _))
     ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero
     (show ComplexShape.embeddingUpNat.f 1 = 1 by simp)]
   simp

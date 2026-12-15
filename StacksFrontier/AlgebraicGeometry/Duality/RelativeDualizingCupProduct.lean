@@ -104,10 +104,10 @@ variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
   (DX : TensorHomAdjunction
     (derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite X.sheaf).O)
-    (RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)))
   (DY : TensorHomAdjunction
     (derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite Y.sheaf).O)
-    (RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite Y.sheaf)))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite Y.sheaf)))
   (hpush : ∀ (K : quasiCoherentDerivedCategory X) (i : ℤ),
     ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
@@ -205,7 +205,7 @@ the right adjoint `a` of [Stacks, Tag 0A9E] at this model is found by instance s
 @[stacks 0G81]
 theorem isIso_homEquiv_symm_relativeCupProduct_comp_trace (K : DerivedCategory X.Modules)
     (M : quasiCoherentDerivedCategory X)
-    (hM : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) M.obj)
+    (hM : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) M.obj)
     (φ : ((derivedTensorProductFunctor X.sheaf).obj K).obj M.obj ⟶
       (relativeDualizingComplex f (StandardModel.isQuasicoherent_homology_derivedPushforward f)
         (derivedStructureSheafInDegree Y 0)).obj)
@@ -220,7 +220,7 @@ theorem isIso_homEquiv_symm_relativeCupProduct_comp_trace (K : DerivedCategory X
           (ι _).map (relativeDualizingComplexTrace f
             (StandardModel.isQuasicoherent_homology_derivedPushforward f)
             (derivedStructureSheafInDegree Y 0)))) := by
-  have hRM := isPseudoCoherent_derivedPushforward_of_flat_of_isProper f M.obj hM
+  have hRM := AlgebraicGeometry.isPseudoCoherent_derivedPushforward_of_flat_of_isProper f M.obj hM
   have hO : DerivedCategoryB.IsBoundedBelow (derivedStructureSheafInDegree Y 0).obj :=
     ⟨0, fun n hn => DerivedCategory.isZero_of_isGE (C := Y.Modules)
       ((DerivedCategory.singleFunctor Y.Modules 0).obj (SheafOfModules.unit Y.ringCatSheaf)) 0 n hn

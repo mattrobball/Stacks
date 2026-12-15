@@ -26,15 +26,17 @@ direct-image counit invertible whenever composition with `j` is fully faithful.
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Composition with an étale morphism `U ⟶ X` is a cocontinuous functor from the small étale
@@ -58,3 +60,4 @@ public instance smallEtalePostcompose_isCocontinuous :
 end AlgebraicGeometry
 
 end
+end Stacks

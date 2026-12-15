@@ -39,11 +39,13 @@ categorical moduli space.
 * [Stacks Project, Tag 0DUT](https://stacks.math.columbia.edu/tag/0DUT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v v₁ u₁
 
@@ -168,7 +170,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C} {Y M : C�
 pullback presheaf. -/
 private theorem exists_pullback_section {Z : Cᵒᵖ ⥤ Type v} {a : Y ⟶ M} {n : Z ⟶ M} {V : C}
     (y : Y.obj (op V)) (z : Z.obj (op V)) (h : a.app (op V) y = n.app (op V) z) :
-    ∃ w : (pullback a n).obj (op V),
+    ∃ w : (Limits.pullback a n).obj (op V),
       (pullback.fst a n).app (op V) w = y ∧ (pullback.snd a n).app (op V) w = z := by
   refine ⟨yonedaEquiv (pullback.lift (yonedaEquiv.symm y) (yonedaEquiv.symm z)
     (yonedaEquiv.injective (by simpa [yonedaEquiv_comp] using h))), ?_, ?_⟩ <;>
@@ -188,35 +190,35 @@ end PullbackLift
 
 /-! ### Uniform categorical moduli spaces from pieces -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The second projections of the canonical 2-fibre products along a family which lifts
 sections locally lift objects locally.** -/
 theorem liftsLocally_twoFibreProductSquare_snd
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (F : 𝒴 ⟶ fibredCategory B S hS Y) {ι : Type*}
     {Yi : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {b : ∀ i, Yi i ⟶ Y}
     (hb : LiftsSectionsLocally b (BigFppfOver.topology B S hS)) :
-    LiftsLocally (fun i => (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    LiftsLocally (fun i => (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS (b i)).val F).snd) := by
   intro x
   have hb₀ : (F.hom.obj x).base = 𝒴.val.p.obj x := Functor.congr_obj F.hom.w x
-  refine ⟨liftSieve b (PresheafOfCategories.elementOf Y hb₀), hb _ _, fun V k hk => ?_⟩
+  refine ⟨liftSieve b (CategoryTheory.PresheafOfCategories.elementOf Y hb₀), hb _ _, fun V k hk => ?_⟩
   obtain ⟨i, z, hz⟩ := hk
   obtain ⟨x₁, a₁, ha₁⟩ := exists_lift_obj (𝒜 := 𝒴) x k
   have hx₁ : 𝒴.val.p.obj x₁ = V := IsHomLift.domain_eq _ k a₁
   have hFx₁ : (F.hom.obj x₁).base = V := (Functor.congr_obj F.hom.w x₁).trans hx₁
   have hFa₁ : (fibredCategory B S hS Y).val.p.IsHomLift k (F.hom.map a₁) :=
-    Functor.isHomLift_map_of_comp_eq F.hom.w k a₁
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq F.hom.w k a₁
   let zV : (fibredCategory B S hS (Yi i)).val.obj := ⟨V, Discrete.mk z⟩
   have hbz : ((associatedMap B S hS (b i)).val.hom.obj zV).base = V := by
     rw [associatedMap_obj]
   have e₁ : (associatedMap B S hS (b i)).val.hom.obj zV = F.hom.obj x₁ := by
     rw [associatedMap_obj]
-    refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y) rfl hFx₁ ?_
+    refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y) rfl hFx₁ ?_
     rw [ChartBaseChange.fibredCategory_elementOf_eq_map hFx₁ hb₀ k (F.hom.map a₁) hFa₁, ← hz]
     rfl
-  let w : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let w : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS (b i)).val F).pt.val.obj :=
     { base := V, x := zV, y := x₁, hx := rfl, hy := hx₁, iso := eqToIso e₁
       vertical := IsHomLift.eqToHom_domain_lift_id e₁ hbz }
@@ -224,11 +226,11 @@ theorem liftsLocally_twoFibreProductSquare_snd
 
 section Pieces
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {M : AlgebraicSpaces B S hS} (f : 𝒳 ⟶ fibredCategory B S hS M.obj)
   {ι : Type*} {Mi : ι → AlgebraicSpaces B S hS} (m : ∀ i, Mi i ⟶ M)
-  (Q : ∀ i, Bicategory.TwoCommSq (associatedMap B S hS (m i).hom).val f)
-  (hQ : ∀ i, Bicategory.IsTwoFibreProduct (Q i))
+  (Q : ∀ i, CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (m i).hom).val f)
+  (hQ : ∀ i, CategoryTheory.Bicategory.IsTwoFibreProduct (Q i))
   (hQu : ∀ i, IsUniformCategoricalModuliSpace B S hS (Mi i) (Q i).fst)
 
 include hQ hQu in
@@ -238,15 +240,15 @@ theorem isCategoricalModuliSpace_fst_of_comp_piece (i : ι) {Z : AlgebraicSpaces
     (c : Z ⟶ Mi i) (hc : Space.IsFlat B S hS c.hom)
     {z : fibredCategory B S hS Z.obj ⟶ fibredCategory B S hS M.obj}
     (hz : z = (associatedMap B S hS c.hom).val ≫ (associatedMap B S hS (m i).hom).val)
-    (R : Bicategory.TwoCommSq z f) (hR : Bicategory.IsTwoFibreProduct R) :
+    (R : CategoryTheory.Bicategory.TwoCommSq z f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) :
     IsCategoricalModuliSpace B S hS Z R.fst := by
   subst hz
-  let T := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let T := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (associatedMap B S hS c.hom).val (Q i).fst
-  have hT := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hT := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     (associatedMap B S hS c.hom).val (Q i).fst
   exact isCategoricalModuliSpace_of_isTwoFibreProduct B S hS hR
-    (Bicategory.isTwoFibreProduct_pasteFst (Q i) (hQ i) T hT) (hQu i Z c hc T hT)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst (Q i) (hQ i) T hT) (hQu i Z c hc T hT)
 
 include hQ hQu in
 /-- **A 1-morphism to an algebraic space which is, along a family of flat morphisms
@@ -260,7 +262,7 @@ theorem isUniformCategoricalModuliSpace_of_pieces (hm : ∀ i, Space.IsFlat B S 
   have hE : Presieve.IsSheaf (BigFppfOver.topology B S hS) W.obj :=
     (isSheaf_iff_isSheaf_of_type _ _).1 W.property.isSheaf
   let Yi : ι → AlgebraicSpaces B S hS := fun i =>
-    ⟨pullback a.hom (m i).hom,
+    ⟨Limits.pullback a.hom (m i).hom,
       isAlgebraicSpace_pullback B S hS _ _ Y'.property (Mi i).property M.property⟩
   let b : ∀ i, Yi i ⟶ Y' := fun i => ObjectProperty.homMk (pullback.fst a.hom (m i).hom)
   let c : ∀ i, Yi i ⟶ Mi i := fun i => ObjectProperty.homMk (pullback.snd a.hom (m i).hom)
@@ -273,16 +275,16 @@ theorem isUniformCategoricalModuliSpace_of_pieces (hm : ∀ i, Space.IsFlat B S 
       Y'.property M.property ha
   have hbl : LiftsSectionsLocally (fun i => (b i).hom) (BigFppfOver.topology B S hS) :=
     liftsSectionsLocally_pullback_fst hlift a.hom
-  let D : ∀ i, Bicategory.TwoCommSq (associatedMap B S hS (b i).hom).val P.fst := fun i =>
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
-  have hD : ∀ i, Bicategory.IsTwoFibreProduct (D i) := fun i =>
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  let D : ∀ i, CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b i).hom).val P.fst := fun i =>
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hD : ∀ i, CategoryTheory.Bicategory.IsTwoFibreProduct (D i) := fun i =>
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have eD : ∀ i, (D i).fst ≫ (associatedMap B S hS (b i).hom).val = (D i).snd ≫ P.fst := fun i =>
     hom_eq_of_hom₂ B S hS (D i).iso.hom
   have hDc : ∀ i, IsCategoricalModuliSpace B S hS (Yi i) (D i).fst := fun i =>
     isCategoricalModuliSpace_fst_of_comp_piece f m Q hQ hQu i (c i) (hcflat i)
       (by rw [← associatedMap_comp, ← associatedMap_comp, hbc]) _
-      (Bicategory.isTwoFibreProduct_pasteFst P hP (D i) (hD i))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP (D i) (hD i))
   have hψex : ∀ i, ∃ ψ : Yi i ⟶ W,
       (D i).fst ≫ (associatedMap B S hS ψ.hom).val = (D i).snd ≫ θ := fun i => by
     obtain ⟨ψ, ⟨η⟩, -⟩ := hDc i W ((D i).snd ≫ θ)
@@ -291,16 +293,16 @@ theorem isUniformCategoricalModuliSpace_of_pieces (hm : ∀ i, Space.IsFlat B S 
   have hpair : ∀ i j, pullback.fst (b i).hom (b j).hom ≫ (ψ i).hom =
       pullback.snd (b i).hom (b j).hom ≫ (ψ j).hom := by
     intro i j
-    let Yij : AlgebraicSpaces B S hS := ⟨pullback (b i).hom (b j).hom,
+    let Yij : AlgebraicSpaces B S hS := ⟨Limits.pullback (b i).hom (b j).hom,
       isAlgebraicSpace_pullback B S hS _ _ (Yi i).property (Yi j).property Y'.property⟩
     let p₁ : Yij ⟶ Yi i := ObjectProperty.homMk (pullback.fst _ _)
     let p₂ : Yij ⟶ Yi j := ObjectProperty.homMk (pullback.snd _ _)
     have hp₁ : Space.IsFlat B S hS p₁.hom :=
       Space.isFlat_of_isPullback_of_isAlgebraicSpace B S hS (IsPullback.of_hasPullback _ _)
         (Yi j).property Y'.property (hbflat j)
-    let Dij := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    let Dij := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS p₁.hom).val (D i).fst
-    have hDij := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    have hDij := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (associatedMap B S hS p₁.hom).val (D i).fst
     have hcat : IsCategoricalModuliSpace B S hS Yij Dij.fst :=
       isCategoricalModuliSpace_fst_of_comp_piece f m Q hQ hQu i (p₁ ≫ c i)
@@ -310,8 +312,8 @@ theorem isUniformCategoricalModuliSpace_of_pieces (hm : ∀ i, Space.IsFlat B S 
           change _ = (associatedMap B S hS (p₁.hom ≫ (c i).hom)).val ≫ _
           rw [← associatedMap_comp, ← associatedMap_comp, ← associatedMap_comp, Category.assoc,
             hbc, Category.assoc]) _
-        (Bicategory.isTwoFibreProduct_pasteFst P hP _
-          (Bicategory.isTwoFibreProduct_pasteFst (D i) (hD i) Dij hDij))
+        (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP _
+          (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst (D i) (hD i) Dij hDij))
     have e₁ : Dij.fst ≫ (associatedMap B S hS p₁.hom).val = Dij.snd ≫ (D i).fst :=
       hom_eq_of_hom₂ B S hS Dij.iso.hom
     have hsq : (Dij.fst ≫ (associatedMap B S hS p₂.hom).val) ≫
@@ -320,7 +322,7 @@ theorem isUniformCategoricalModuliSpace_of_pieces (hm : ∀ i, Space.IsFlat B S 
       rw [discrete_assoc, ← associatedMap_comp,
         show p₂.hom ≫ (b j).hom = p₁.hom ≫ (b i).hom from pullback.condition.symm,
         associatedMap_comp, ← discrete_assoc, e₁, discrete_assoc, eD i, discrete_assoc]
-    let w := Bicategory.twoFibreProductPreHom (hD j)
+    let w := CategoryTheory.Bicategory.twoFibreProductPreHom (hD j)
       ⟨Dij.pt, Dij.fst ≫ (associatedMap B S hS p₂.hom).val, Dij.snd ≫ (D i).snd, eqToIso hsq⟩
     have w₁ : Dij.fst ≫ (associatedMap B S hS p₂.hom).val = w.hom ≫ (D j).fst :=
       hom_eq_of_hom₂ B S hS w.isoFst.hom
@@ -385,3 +387,4 @@ end KeelMoriCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

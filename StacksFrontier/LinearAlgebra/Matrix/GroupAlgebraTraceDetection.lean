@@ -22,7 +22,7 @@ that kills `ℓ^a`, as soon as `M ≥ a + log_ℓ N`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 open scoped BigOperators
 
 universe u v

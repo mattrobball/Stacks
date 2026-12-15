@@ -63,7 +63,7 @@ and the charts refine every open of `Y`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -234,7 +234,7 @@ theorem conormalSequence_comp_zero (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [
           ((conormalSheaf (i ≫ j).liftCoborder.toLRSHom.toShHom).val.map (homOfLE (hBT p)).op
             (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv _ _
               (conormalLeftMap i j)).val.app (op O) s)) :=
-      (val_app_naturality (conormalSequenceRightMap i j) (homOfLE (hBT p)) _).symm
+      (AlgebraicGeometry.RingedSpace.val_app_naturality (conormalSequenceRightMap i j) (homOfLE (hBT p)) _).symm
     have hleftNat : (conormalSheaf (i ≫ j).liftCoborder.toLRSHom.toShHom).val.map
             (homOfLE (hBT p)).op
           (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv _ _
@@ -242,7 +242,7 @@ theorem conormalSequence_comp_zero (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [
         ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv _ _
             (conormalLeftMap i j)).val.app (op (j ⁻¹ᵁ p.val.V))
           ((conormalSheaf j.liftCoborder.toLRSHom.toShHom).val.map (homOfLE (hOle p)).op s) :=
-      (val_app_naturality ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv _ _
+      (AlgebraicGeometry.RingedSpace.val_app_naturality ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv _ _
         (conormalLeftMap i j)) (homOfLE (hOle p)) s).symm
     have hvanish : (conormalSequenceRightMap i j).val.app (op ((i ≫ j) ⁻¹ᵁ p.val.V))
           (p.val.isoZ.inv.hom (p.val.idealZ.toCotangent

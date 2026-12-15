@@ -80,6 +80,7 @@ modules over an `ℕ`-graded ring need that degree shift declared at the point o
 * [StacksProject 0EKB](https://stacks.math.columbia.edu/tag/0EKB)
 -/
 
+namespace Stacks
 open scoped HomogeneousIdeal
 open DirectSum Submodule
 
@@ -261,7 +262,7 @@ public theorem Submodule.IsHomogeneous.le_of_le_smul_of_le_irrelevant
     (hN : N.IsHomogeneous ℳ) (hN' : N'.IsHomogeneous ℳ) (hfg : N'.FG)
     (hI : I ≤ 𝒜₊.toIdeal) (hle : N' ≤ N ⊔ I • N') :
     N' ≤ N := by
-  obtain ⟨P, hP, hspan⟩ := hN'.exists_finset_homogeneous_span_eq hfg
+  obtain ⟨P, hP, hspan⟩ := (exists_finset_homogeneous_span_eq hN' hfg)
   rw [← hspan] at hle ⊢
   exact span_image_le_of_le_sup_smul hI hN hP hle
 
@@ -294,7 +295,7 @@ submodule. -/
 public theorem LinearMap.isHomogeneous_range (f : P →ₗ[A] M)
     (hf : ∀ i, ∀ x ∈ 𝒩 i, f x ∈ ℳ i) : (LinearMap.range f).IsHomogeneous ℳ := by
   rintro i _ ⟨x, rfl⟩
-  rw [f.decompose_apply_of_forall_mem hf]
+  rw [(decompose_apply_of_forall_mem f hf)]
   exact LinearMap.mem_range_self f _
 
 variable [DecidableEq ιA] [AddMonoid ιA] [SetLike σA A] [AddSubmonoidClass σA A] [VAdd ιA ιM]
@@ -372,9 +373,10 @@ public theorem Submodule.IsHomogeneous.eq_top_of_sup_irrelevant_smul_eq_top
     [SetLike.GradedSMul 𝒜 ℳ] {N N' : Submodule A M}
     (hN : N.IsHomogeneous ℳ) (hN' : N'.IsHomogeneous ℳ) (hfg : N'.FG)
     (h : N ⊔ 𝒜₊.toIdeal • N' = ⊤) : N = ⊤ := by
-  have hN'N : N' ≤ N := hN.le_of_le_smul_of_le_irrelevant hN' hfg le_rfl (h ▸ le_top)
+  have hN'N : N' ≤ N := (le_of_le_smul_of_le_irrelevant hN hN' hfg le_rfl (h ▸ le_top))
   exact top_le_iff.mp (h ▸ sup_le le_rfl (Submodule.smul_le_right.trans hN'N))
 
 end Items
 
 end
+end Stacks

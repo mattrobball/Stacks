@@ -38,13 +38,15 @@ its generic stalk.
 * [Stacks Project, Tag 02OX](https://stacks.math.columbia.edu/tag/02OX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a locally Noetherian integral scheme, `L` an
 invertible sheaf of `𝒪_X`-modules, `s` a meromorphic section of `L` and `Z` a prime divisor of
@@ -53,7 +55,7 @@ part (2) has a coordinate in the function field with respect to some generator o
 order of that coordinate is one and the same integer for every generator. The data is packaged
 with a witness of the quasi-coherence of `L`. -/
 theorem nonempty_orderOfVanishingMeromorphicData
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : MeromorphicSection X.sheaf L)
@@ -93,7 +95,7 @@ characterization as the order of the coordinate of `s` with respect to any gener
 the generic point of `Z`. -/
 @[stacks 02SF]
 def orderOfVanishingMeromorphicData
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : MeromorphicSection X.sheaf L)
@@ -128,7 +130,7 @@ invertible module `L` on a locally Noetherian integral scheme: the order in `�
 coordinate of `s` with respect to a generator of `L_ξ`, where `ξ` is the generic point of `Z`. -/
 @[stacks 02SF]
 def orderOfVanishingMeromorphic
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : MeromorphicSection X.sheaf L)
@@ -139,3 +141,4 @@ def orderOfVanishingMeromorphic
 end AlgebraicGeometry
 
 end
+end Stacks

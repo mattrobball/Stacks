@@ -40,11 +40,13 @@ over the model's source, and composition finishes the argument.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace RingHom
+open scoped _root_.RingHom
 
 @[ega "IV 11.3.16" "special case",
   ega "IV 11.3.17",
@@ -195,3 +197,4 @@ theorem finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
   simp [f', eA]
 
 end RingHom
+end Stacks

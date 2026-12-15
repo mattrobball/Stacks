@@ -80,7 +80,7 @@ theorem smallEtaleBaseChange_map_left_eq_etaleGenericFibreMap {X : Scheme.{u}}
     ((smallEtaleBaseChange (genericPointInclusion X)).map φ).left = etaleGenericFibreMap φ := by
   rw [smallEtaleBaseChange_map_left, etaleGenericFibreMap]
   refine pullback.hom_ext ?_ ?_
-  · exact (pullback.lift_fst _ _ _).trans (pullback.map_fst ..).symm
+  · exact (pullback.lift_fst _ _ _).trans (CategoryTheory.Limits.pullback.map_fst ..).symm
   · exact (pullback.lift_snd _ _ _).trans (by simp)
 
 /-! ### Compatibility of the components with restriction -/
@@ -90,9 +90,9 @@ restriction**, read in the locally constant `𝐙`-valued maps on that fibre: re
 attached to a unit on the generic fibre of `V` along a morphism `φ : U ⟶ V` of the small étale site
 gives the family attached to the restricted unit. -/
 theorem residueFibreOrdOfPoint_comap {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
-    (x : X) (φ : U ⟶ V) (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
-    ((smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} (Spec (X.residueField x))
+    [AlgebraicGeometry.IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
+    (x : X) (φ : U ⟶ V) (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    ((AlgebraicGeometry.smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} (Spec (X.residueField x))
           (ULift.{max (u + 1) v} ℤ)).map
         ((smallEtaleBaseChange (X.fromSpecResidueField x)).map φ).op).hom
         (residueFibreOrdOfPoint.{u, v} V x (Additive.ofMul a)) =
@@ -115,14 +115,14 @@ restriction along a morphism of the small étale site**, read in the sections of
 @[stacks 03RI "the x-component of the second map is compatible with restriction along a morphism
 of étale X-schemes, read in the sections of i_{x,*} Z, for X integral and normal"]
 theorem integerSkyscraperDivisorOfPoint_map {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
-    (x : X) (φ : U ⟶ V) (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    [AlgebraicGeometry.IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
+    (x : X) (φ : U ⟶ V) (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     ((integerSkyscraper.{u, v} X x).obj.map φ.op).hom
         (integerSkyscraperDivisorOfPoint.{u, v} V x (Additive.ofMul a)) =
       integerSkyscraperDivisorOfPoint.{u, v} U x
         (Additive.ofMul (Units.map (etaleGenericFibreMap φ).appTop.hom.toMonoidHom a)) := by
   have h := NatTrans.naturality_apply
-    (smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} (Spec (X.residueField x))
+    (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} (Spec (X.residueField x))
       (ULift.{max (u + 1) v} ℤ)).inv
     ((smallEtaleBaseChange (X.fromSpecResidueField x)).map φ).op
     (residueFibreOrdOfPoint.{u, v} V x (Additive.ofMul a))
@@ -134,17 +134,17 @@ theorem integerSkyscraperDivisorOfPoint_map {X : Scheme.{u}} [AlgebraicGeometry.
 /-- **`Stacks.EtaleCohomology.integerSkyscraperDivisorOfPoint_map` with the restriction on the
 generic fibre spelled as the base change of the morphism of the site.** -/
 theorem integerSkyscraperDivisorOfPoint_map_baseChange {X : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left]
     [IsLocallyNoetherian V.left] (x : X) (φ : U ⟶ V)
-    (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     ((integerSkyscraper.{u, v} X x).obj.map φ.op).hom
         (integerSkyscraperDivisorOfPoint.{u, v} V x (Additive.ofMul a)) =
       integerSkyscraperDivisorOfPoint.{u, v} U x (Additive.ofMul (Units.map
         ((smallEtaleBaseChange (genericPointInclusion X)).map
           φ).left.appTop.hom.toMonoidHom a)) :=
   (integerSkyscraperDivisorOfPoint_map.{u, v} x φ a).trans
-    (congrArg (fun m : pullback U.hom (genericPointInclusion X) ⟶
-          pullback V.hom (genericPointInclusion X) =>
+    (congrArg (fun m : Limits.pullback U.hom (genericPointInclusion X) ⟶
+          Limits.pullback V.hom (genericPointInclusion X) =>
         integerSkyscraperDivisorOfPoint.{u, v} U x
           (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)))
       (smallEtaleBaseChange_map_left_eq_etaleGenericFibreMap φ).symm)
@@ -153,7 +153,7 @@ theorem integerSkyscraperDivisorOfPoint_map_baseChange {X : Scheme.{u}}
 
 section Section
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **The second map of the fundamental exact sequence on sections over an étale `X`-scheme `U`
 with Noetherian space, valued in the coproduct of the underlying presheaves of the skyscrapers.**
@@ -162,7 +162,7 @@ It is `Stacks.EtaleCohomology.closedPointDivisorSections` followed by
 irreducibility hypothesis is carried on `U`. -/
 def closedPointDivisorPresheafSection (U : X.Etale) [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left] :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
       (∐ fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj).obj (op U) :=
   (closedPointDivisorSheaf.presheafCoproductSectionOfDirectSum.{u, v} X U).comp
     (closedPointDivisorSections.{u, v} U)
@@ -171,7 +171,7 @@ def closedPointDivisorPresheafSection (U : X.Etale) [IsLocallyNoetherian U.left]
 small étale site**, read in the direct sum of the groups of sections of the skyscrapers. -/
 theorem closedPointDivisorSections_map {U V : X.Etale} [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left] [IsLocallyNoetherian V.left] [NoetherianSpace V.left]
-    (φ : U ⟶ V) (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (φ : U ⟶ V) (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     DirectSum.map
         (fun x : closedPoints X ↦ ((closedPointSkyscraper.{u, v} X x).obj.map φ.op).hom)
         (closedPointDivisorSections.{u, v} V (Additive.ofMul a)) =
@@ -194,7 +194,7 @@ restricted unit. Neither object is assumed irreducible. -/
 integral and normal"]
 theorem closedPointDivisorPresheafSection_map {U V : X.Etale} [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left] [IsLocallyNoetherian V.left] [NoetherianSpace V.left]
-    (φ : U ⟶ V) (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (φ : U ⟶ V) (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     ((∐ fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj).map φ.op).hom
         (closedPointDivisorPresheafSection.{u, v} V (Additive.ofMul a)) =
       closedPointDivisorPresheafSection.{u, v} U (Additive.ofMul (Units.map
@@ -252,15 +252,15 @@ end Noetherian
 
 /-- **A curve is locally Noetherian.** -/
 theorem isLocallyNoetherian_of_isCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] : IsLocallyNoetherian X :=
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] : IsLocallyNoetherian X :=
   LocallyOfFiniteType.isLocallyNoetherian g
 
 /-- **A smooth curve over a field is normal.** -/
 theorem isNormal_of_isCurve_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] : IsNormal X :=
-  have : IsNormal (Spec (CommRingCat.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  isNormal_of_smooth g
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] : AlgebraicGeometry.IsNormal X :=
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  AlgebraicGeometry.isNormal_of_smooth g
 
 end Stacks.EtaleCohomology
 

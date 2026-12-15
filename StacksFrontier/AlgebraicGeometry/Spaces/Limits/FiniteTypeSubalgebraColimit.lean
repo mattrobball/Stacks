@@ -27,18 +27,20 @@ it is the directed colimit of its finite quasi-coherent subalgebras.
 * [Stacks Project, Tag 082C](https://stacks.math.columbia.edu/tag/082C)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-coherent algebra sheaf whose underlying module is a filtered colimit of modules of
 finite presentation is the colimit of the cocone of its finite type quasi-coherent
@@ -53,7 +55,7 @@ theorem nonempty_isColimit_finiteTypeSubalgebraCocone_of_presentation
   have := isFiltered_finiteTypeSubalgebra Y A hA
   refine AlgebraSheaf.nonempty_isColimit_of_affineChartSections_of_injective _
     (fun U _ C => AlgebraSheaf.injective_subobject_arrow_app C.obj (.op U)) fun U hU x => ?_
-  have hD : ∀ k, (D.obj k).IsQuasicoherentOnSite := fun k =>
+  have hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)) := fun k =>
     have := hfp k
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation (D.obj k)
   obtain ⟨k, y, hy⟩ := exists_eq_of_isColimit_of_isQuasicoherentOnSite φ hc hD hA hU x
@@ -62,7 +64,7 @@ theorem nonempty_isColimit_finiteTypeSubalgebraCocone_of_presentation
     SymSections.isQuasicoherent_algebra _ (hD k)
   have hSft : (SymSections.algebra (D.obj k)).IsFiniteType :=
     (SymSections.isFinitePresentation_algebra _ (hD k)
-      (SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
+      (Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
         (h := hfp k))).isFiniteType
   refine ⟨⟨imageSubobject ψ,
       AlgebraSheaf.IsQuasicoherent.of_iso (imageSubobjectIso ψ).symm
@@ -96,3 +98,4 @@ theorem isFiltered_and_nonempty_isColimit_finiteSubalgebraCocone_of_presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

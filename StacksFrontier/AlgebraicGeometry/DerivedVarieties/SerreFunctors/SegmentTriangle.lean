@@ -38,6 +38,7 @@ lemmas, which know nothing about triangles.
 * [Stacks Project, Tag 0H8B](https://stacks.math.columbia.edu/tag/0H8B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -340,3 +341,4 @@ theorem segmentTriangle_distinguished (T : Triangle C) (hT : T ∈ distTriang C)
 end AlgebraicGeometry
 
 end
+end Stacks

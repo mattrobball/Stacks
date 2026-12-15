@@ -59,7 +59,7 @@ def etaleAbelianInverseImageRightDerivedDirectImageIsoOfIsProper
   haveI := isIso_etaleAbelianSheafDerivedBaseChange_of_isProper f g g' f' sq F hF
   (etaleAbelianInverseImage.{u, 0} g).mapIso
       (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} f q F) ≪≫
-    (((etaleAbelianInverseImage.{u, 0} g).mapDerivedCategoryHomologyIso q).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} g) q)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor _ q).mapIso
       (asIso (etaleAbelianSheafDerivedBaseChange.{u, 0} f g g' f' sq.w F)) ≪≫
     (DerivedCategory.homologyFunctor _ q).mapIso

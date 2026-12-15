@@ -177,7 +177,7 @@ public theorem exists_glued_of_localAlgebraizations {X : Scheme.{u}} [IsLocallyN
           restrictCoherentModules (X.homOfLE hkj) (F j))
       (c : ∀ (i : X.affineOpens) (V : X.Opens), V ≤ i.val →
         (Γ(M, V) ≃ₗ[Γ(X, V)] Γ(coherentModulesPushforward i.val.ι (F i), V))),
-      (M.IsQuasicoherent ∧ _root_.SheafOfModules.IsCoherent M) ∧
+      (M.IsQuasicoherent ∧ Root.SheafOfModules.IsCoherent M) ∧
       (∀ (k i j : X.affineOpens) (hki : k.val ≤ i.val) (hkj : k.val ≤ j.val),
           restrictedAlgebraizationMapOfLE hki (b i) ≫ (d k i j hki hkj).hom =
             restrictedAlgebraizationMapOfLE hkj (b j)) ∧
@@ -300,7 +300,7 @@ the opens inside `U`, compatible with restriction, comes from an isomorphism
 `M|_U ≅ Fi` of coherent modules, whose action on sections, read through
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso`, is that family. -/
 public theorem exists_chartIso_of_appEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (U : X.Opens) {M : X.Modules} (hM : _root_.SheafOfModules.IsCoherent M)
+    (U : X.Opens) {M : X.Modules} (hM : Root.SheafOfModules.IsCoherent M)
     (Fi : AlgebraicGeometry.SheafOfModules.CoherentModules U.toScheme.ringCatSheaf)
     (c : ∀ V : X.Opens, V ≤ U →
       (Γ(M, V) ≃ₗ[Γ(X, V)] Γ(coherentModulesPushforward U.ι Fi, V)))

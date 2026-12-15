@@ -38,9 +38,10 @@ modules, so its cohomology is finite.
 * [Stacks Project, Tag 0G4H](https://stacks.math.columbia.edu/tag/0G4H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -577,3 +578,4 @@ end Main
 end Dualizing
 
 end
+end Stacks

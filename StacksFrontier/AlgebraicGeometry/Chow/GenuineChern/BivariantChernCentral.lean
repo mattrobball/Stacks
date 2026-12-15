@@ -85,7 +85,7 @@ theorem identityBaseChangeIso_inv_comp_base {T : Scheme.{u}} (g : T ⟶ X) :
 /-- **The cap operation of `c_j(ℰ)`** on a test scheme `g : T ⟶ X` is `c_j(g^*ℰ) ∩ -`, read on
 `X ×_X T` through the identification with `T`. -/
 theorem chernClass_cap (F : X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {T : Scheme.{u}}
     (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ) (α : chowGroup C (g ≫ sX) k) :
     letI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F r
     (chernClass C sX F r j).cap g k α =
@@ -99,7 +99,7 @@ theorem chernClass_cap (F : X.Modules) (r : ℕ)
 
 /-- The comparison of `T ×_X X'` with `(X ×_X T) ×_X X'` over the identification `T ≅ X ×_X T`. -/
 private abbrev testComparison {X' T : Scheme.{u}} (f : X' ⟶ X) (t : T ⟶ X) :
-    pullback f t ⟶ pullback f (pullback.fst (𝟙 X) t) :=
+    Limits.pullback f t ⟶ Limits.pullback f (pullback.fst (𝟙 X) t) :=
   pullback.map f t f (pullback.fst (𝟙 X) t) (𝟙 X') (identityBaseChangeIso t).inv (𝟙 X)
     (by simp) (by rw [Category.comp_id, fst_eq_identityBaseChangeIso_hom t, Iso.inv_hom_id_assoc])
 
@@ -122,7 +122,7 @@ degree `j + p`, is read as one for `f ≫ 𝟙 X` of degree `p + j` along the id
 @[stacks 02UA "(2): c ∘ c_j(E) = c_j(f^*E) ∘ c in A^{p+j}(X' → X) for every f : X' → X locally \
 of finite type and every bivariant class c in A^p(X' → X) of Stacks 0B76"]
 theorem comp_chernClass {X' : Scheme.{u}} {sX' : X' ⟶ C.S} [LocallyOfFiniteType sX']
-    (F : X.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
+    (F : X.Modules) (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
     (j : Fin (r + 1)) (f : X' ⟶ X) (hf : f ≫ sX = sX') {p : ℤ}
     (c : BivariantChowClass C sX' sX f hf p) :
     letI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback f F r
@@ -172,7 +172,7 @@ theorem comp_chernClass {X' : Scheme.{u}} {sX' : X' ⟶ C.S} [LocallyOfFiniteTyp
 
 /-- The rule `c_j(ℰ)` induces on the test schemes is `α ↦ c_j(g^*ℰ) ∩ α`. -/
 theorem toIdentityCapRule_chernClass (F : X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {T : Scheme.{u}}
     (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ) (α : chowGroup C (g ≫ sX) k) :
     letI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F r
     BivariantClass.toIdentityCapRule C (gysinSystemOfInvertible C) sX (j : ℤ)
@@ -185,7 +185,7 @@ scheme `g : T ⟶ X`: `b ∩ (c_j(g^*ℰ) ∩ α) = c_j(g^*ℰ) ∩ (b ∩ α)`,
 theorem toIdentityCapRule_chernCap_heq {q : ℤ}
     (b : chowCohomologyComponent C (gysinSystemOfInvertible C) sX q) {T : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (E : T.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) (j : Fin (r + 1))
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) (j : Fin (r + 1))
     (α : chowGroup C (g ≫ sX) k) :
     BivariantClass.toIdentityCapRule C (gysinSystemOfInvertible C) sX q b g (k - (j : ℤ))
         (chernCap C r (g ≫ sX) E k j α) ≍
@@ -208,7 +208,7 @@ theorem toIdentityCapRule_chernCap_heq {q : ℤ}
 /-- **Stacks 02UA (1)**, as a commutation: `b · c_j(ℰ)` and `c_j(ℰ) · b` agree for every
 `b ∈ A^q(X)`. They lie in `A^{q+j}(X)` and `A^{j+q}(X)`, the same integer and not the same term. -/
 theorem chowCohomologyRingMul_chernClass_heq (F : X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {q : ℤ}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) {q : ℤ}
     (b : chowCohomologyComponent C (gysinSystemOfInvertible C) sX q) :
     chowCohomologyMulOfInvertible C sX q (j : ℤ) b (chernClass C sX F r j) ≍
       chowCohomologyMulOfInvertible C sX (j : ℤ) q (chernClass C sX F r j) b := by
@@ -227,7 +227,7 @@ rank `r` lies in the center of the Chow cohomology ring `A^*(X)` of Stacks 0B7E.
 @[stacks 02UA "(1): c_j(E) in A^j(X) is in the center of the Chow cohomology ring A^*(X) of \
 Stacks 0B7E, for the bivariant Chern class of Stacks 0B7H"]
 theorem chernClass_mem_center (F : X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (j : Fin (r + 1)) :
     letI : Ring (chowCohomology C (gysinSystemOfInvertible C) sX) :=
       chowCohomologyRingOfInvertible C sX
     DirectSum.of (fun q : ℤ ↦ chowCohomologyComponent C (gysinSystemOfInvertible C) sX q) (j : ℤ)

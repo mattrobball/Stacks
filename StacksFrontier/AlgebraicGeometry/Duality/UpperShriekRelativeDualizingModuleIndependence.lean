@@ -14,7 +14,7 @@ trace of `h`, so the chart identifications with `ω_{B/A}` of [Stacks, Tag 0BUL]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -26,28 +26,28 @@ namespace Stacks.Duality
 
 open Stacks.Discriminant DerivedPushforward
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} {f : X ⟶ Y} [LocallyQuasiFinite f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} {f : X ⟶ Y} [LocallyQuasiFinite f.left]
 
 omit [LocallyQuasiFinite f.left] in
 /-- The identification `H⁰(f^!𝒪_Y) ≅ H⁰(a 𝒪_Y)|_X`, unfolded. -/
 theorem upperShriekStructureSheafZerothIso_hom (F : OpenFiniteFactorization f)
-    (j : CompactificationOf (Over.mk f.left)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (upperShriekStructureSheafZerothIso F j).hom =
       (homologyFunctor X.left.Modules 0).map
           (((DominatingCompactification.upperShriekPlusIso f j F.compactification).hom.app
               (structurePlus Y)).hom.hom ≫
             ((restrictedDerivedRestrictAdjointIso F.immersion).inv.app
               ((FiniteTrace.twisted F.toBase).obj (derivedStructureSheaf Y.left))).hom) ≫
-        (((Scheme.Modules.restrictFunctor F.immersion).mapDerivedCategoryHomologyIso 0).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor F.immersion) 0)).app
           ((FiniteTrace.twisted F.toBase).obj (derivedStructureSheaf Y.left)).obj).hom :=
   rfl
 
 omit [LocallyQuasiFinite f.left] in
 /-- The inverse identification `H⁰(a 𝒪_Y)|_X ≅ H⁰(f^!𝒪_Y)`, unfolded. -/
 theorem upperShriekStructureSheafZerothIso_inv (F : OpenFiniteFactorization f)
-    (j : CompactificationOf (Over.mk f.left)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (upperShriekStructureSheafZerothIso F j).inv =
-      (((Scheme.Modules.restrictFunctor F.immersion).mapDerivedCategoryHomologyIso 0).app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor F.immersion) 0)).app
           ((FiniteTrace.twisted F.toBase).obj (derivedStructureSheaf Y.left)).obj).inv ≫
         (homologyFunctor X.left.Modules 0).map
           (((restrictedDerivedRestrictAdjointIso F.immersion).hom.app
@@ -77,7 +77,7 @@ theorem upperShriekStructureSheafZerothIso_inv_comp_hom_ofMap_compactification
         (F₁.ofMap i h (sq.w.trans (Category.id_comp _))).compactification).inv ≫
       (upperShriekStructureSheafZerothIso F₁
         (F₁.ofMap i h (sq.w.trans (Category.id_comp _))).compactification).hom =
-      (((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).app
           ((FiniteTrace.twisted (h ≫ F₁.toBase)).obj (derivedStructureSheaf Y.left)).obj).inv ≫
         (homologyFunctor X.left.Modules 0).map
           ((OpenImmersion.restrictedDerivedRestrict i).map
@@ -89,7 +89,7 @@ theorem upperShriekStructureSheafZerothIso_inv_comp_hom_ofMap_compactification
             (twistedInverseImageIdIsoOfComp X.left).hom.app
               ((OpenImmersion.restrictedDerivedRestrict F₁.immersion).obj
                 ((FiniteTrace.twisted F₁.toBase).obj (derivedStructureSheaf Y.left)))).hom ≫
-        (((Scheme.Modules.restrictFunctor F₁.immersion).mapDerivedCategoryHomologyIso 0).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor F₁.immersion) 0)).app
           ((FiniteTrace.twisted F₁.toBase).obj (derivedStructureSheaf Y.left)).obj).hom := by
   have : IsProper (X := (F₁.ofMap i h (sq.w.trans (Category.id_comp _))).compactification.space)
       (Y := F₁.compactification.space) h := (inferInstance : IsProper h)
@@ -159,7 +159,7 @@ by the trace of `h`**: `e₃⁻¹ ≫ e₁ = ((h_*M₃)|_X ≅ M₃|_X)⁻¹ ≫
 theorem upperShriekStructureSheafZerothIso_inv_comp_hom_ofMap (F₁ : OpenFiniteFactorization f)
     {T : Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
     (i : X.left ⟶ T) [IsOpenImmersion i] (h : T ⟶ F₁.space) [IsFinite h]
-    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : CompactificationOf (Over.mk f.left)) :
+    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (upperShriekStructureSheafZerothIso (F₁.ofMap i h (sq.w.trans (Category.id_comp _))) j).inv ≫
       (upperShriekStructureSheafZerothIso F₁ j).hom =
     (restrictPushforwardIsoApp sq
@@ -176,7 +176,7 @@ theorem upperShriekStructureSheafZerothIso_inv_comp_hom_ofMap (F₁ : OpenFinite
   have hC := homology_map_twistedInverseImageRestrictionMap_eq_trace sq
     ((FiniteTrace.twisted F₁.toBase).obj (derivedStructureSheaf Y.left))
   have hn := natTrans_naturality_comp
-    ((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).inv
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).inv
     ((FiniteTrace.twistedCompIso h F₁.toBase).hom.app (derivedStructureSheaf Y.left)).hom
   have hβ := (restrictPushforwardIsoOfIsPullback sq).inv.naturality
     ((homologyFunctor T.Modules 0).map
@@ -192,7 +192,7 @@ omit [LocallyQuasiFinite f.left] in
 theorem chartRestrict_mapTrace_ofMap (F₁ : OpenFiniteFactorization f)
     {T : Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
     (i : X.left ⟶ T) [IsOpenImmersion i] (h : T ⟶ F₁.space) [IsFinite h]
-    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : CompactificationOf (Over.mk f.left))
+    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (W : F₁.space.Opens) (V : X.left.Opens) (hV : V ≤ F₁.immersion ⁻¹ᵁ W)
     (s : Γ(finiteZeroTwisted (F₁.ofMap i h (sq.w.trans (Category.id_comp _))), h ⁻¹ᵁ W)) :
     chartRestrict (finiteZeroTwisted F₁) (upperShriekStructureSheafZerothIso F₁ j) hV
@@ -242,7 +242,7 @@ with `i ≫ h = i₁` cartesian over `𝟙 X`. -/
 theorem OpenFiniteFactorization.localEquiv_relativeDualizingModuleData_ofMap
     (F₁ : OpenFiniteFactorization f) {T : Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
     (i : X.left ⟶ T) [IsOpenImmersion i] (h : T ⟶ F₁.space) [IsFinite h]
-    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : CompactificationOf (Over.mk f.left))
+    (sq : IsPullback i (𝟙 X.left) h F₁.immersion) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (U : Y.left.affineOpens) (V : X.left.affineOpens) (hVU : V.val ≤ f.left ⁻¹ᵁ U.val) :
     letI : Algebra Γ(Y.left, U.val) Γ(X.left, V.val) := (f.left.appLE U V hVU).hom.toAlgebra
     ∀ G : FiniteOpenFactorization.{u, u, u} Γ(Y.left, U.val) Γ(X.left, V.val),
@@ -257,7 +257,7 @@ one is finite: a closed immersion followed by a base change of the finite `T₂ 
 theorem isFinite_dominatingFst (F₁ F₂ : OpenFiniteFactorization f) :
     IsFinite (DominatingCompactification.fst f F₁.compactification F₂.compactification) := by
   have : IsFinite F₂.compactification.toBase := inferInstanceAs (IsFinite F₂.toBase)
-  dsimp only [DominatingCompactification.fst, GraphClosure.closureFst]
+  dsimp only [DominatingCompactification.fst, AlgebraicGeometry.GraphClosure.closureFst]
   infer_instance
 
 omit [AlgebraicGeometry.IsNoetherian S] [LocallyQuasiFinite f.left] in
@@ -266,14 +266,14 @@ one is finite. -/
 theorem isFinite_dominatingSnd (F₁ F₂ : OpenFiniteFactorization f) :
     IsFinite (DominatingCompactification.snd f F₁.compactification F₂.compactification) := by
   have : IsFinite F₁.compactification.toBase := inferInstanceAs (IsFinite F₁.toBase)
-  dsimp only [DominatingCompactification.snd, GraphClosure.closureSnd]
+  dsimp only [DominatingCompactification.snd, AlgebraicGeometry.GraphClosure.closureSnd]
   infer_instance
 
 /-- **The chart identifications of `H⁰(f^!𝒪_Y)` with `ω_{B/A}` do not depend on the finite
 factorization**: for two factorizations `X ⟶ T₁ ⟶ Y`, `X ⟶ T₂ ⟶ Y`, compare both with the
 closure of `X` in `T₁ ×_Y T₂`, which is finite over each. -/
 theorem OpenFiniteFactorization.localEquiv_relativeDualizingModuleData_eq
-    (F₁ F₂ : OpenFiniteFactorization f) (j : CompactificationOf (Over.mk f.left))
+    (F₁ F₂ : OpenFiniteFactorization f) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (U : Y.left.affineOpens) (V : X.left.affineOpens) (hVU : V.val ≤ f.left ⁻¹ᵁ U.val) :
     letI : Algebra Γ(Y.left, U.val) Γ(X.left, V.val) := (f.left.appLE U V hVU).hom.toAlgebra
     ∀ G : FiniteOpenFactorization.{u, u, u} Γ(Y.left, U.val) Γ(X.left, V.val),

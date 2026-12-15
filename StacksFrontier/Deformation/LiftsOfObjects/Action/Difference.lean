@@ -61,12 +61,13 @@ made of linearity is `tensorCoordinate_map_add`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The tangent-space coordinate of the associated functor -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- The transport of the associated functor at the square-zero extension `k[V]` across the
@@ -176,7 +177,7 @@ end
 /-! ### The difference class of two lifts -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- The class, in the associated functor of isomorphism classes at the target of the
@@ -232,7 +233,7 @@ end
 /-! ### Pairing two morphisms into square-zero extensions -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u w
 
 /-- The opposite scalar action on a finite-dimensional vector space, as used by the
@@ -393,7 +394,7 @@ end
 /-! ### The cocycle identity -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- The infinitesimal differences of three lifts satisfy the cocycle identity. -/
@@ -573,3 +574,4 @@ public lemma difference_cocycle
 end
 
 end Deformation
+end Stacks

@@ -445,25 +445,25 @@ lemma isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_id (Z : Scheme.{u})
 
 /-- The map `Rj_! ⟶ Rj_! ∘ R(id)_*` of [Stacks, Tag 0F7G] along the identity of a
 compactification is invertible. -/
-instance isIso_derivedRefinementComparisonUnboundedUniv_id (j : CompactificationOf (Over.mk f)) :
+instance isIso_derivedRefinementComparisonUnboundedUniv_id (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     IsIso (derivedRefinementComparisonUnboundedUniv Λ (𝟙 j)) := by
   refine isIso_app_Q_of_isKInjective_univ Λ _ fun I hI => ?_
   have h := Stacks.DerivedBaseChange.compComparison_fac_app
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j.immersion)
-    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (CompactificationOf.Hom.map (𝟙 j)))
+    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 j)))
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j.immersion)
     (Functor.mapHomologicalComplexCompIso (refinementIsoUniv Λ (𝟙 j)).symm (ComplexShape.up ℤ)) I
   have := isIso_etaleModuleDerivedExtensionByZeroUnboundedUnit_app.{u, r} Λ j.immersion I hI
   have : IsIso ((etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ
-      (CompactificationOf.Hom.map (𝟙 j))).app
+      (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 j))).app
         (((etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I)) :=
     isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_id Λ j.space _
   exact IsIso.of_isIso_fac_left h
 
 /-- **The comparisons `Rf_!^k ⟶ Rf_!^j` compose**, on `D(X_étale, Λ)`, for an arbitrary ring. -/
-lemma derivedLowerShriekUnboundedHomUniv_comp {j k l : CompactificationOf (Over.mk f)}
+lemma derivedLowerShriekUnboundedHomUniv_comp {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)}
     (g : j ⟶ k) (h : k ⟶ l) :
     derivedLowerShriekUnboundedHomUniv Λ (g ≫ h) =
       derivedLowerShriekUnboundedHomUniv Λ h ≫ derivedLowerShriekUnboundedHomUniv Λ g := by
@@ -487,7 +487,7 @@ lemma derivedLowerShriekUnboundedHomUniv_comp {j k l : CompactificationOf (Over.
 
 /-- The comparison of `Rf_!` along the identity of a compactification is the identity, on
 `D(X_étale, Λ)`, for an arbitrary ring. -/
-lemma derivedLowerShriekUnboundedHomUniv_id (j : CompactificationOf (Over.mk f)) :
+lemma derivedLowerShriekUnboundedHomUniv_id (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnboundedHomUniv Λ (𝟙 j) = 𝟙 _ := by
   have : IsIso (derivedLowerShriekUnboundedHomUniv Λ (𝟙 j)) := by
     dsimp only [derivedLowerShriekUnboundedHomUniv]
@@ -499,7 +499,7 @@ lemma derivedLowerShriekUnboundedHomUniv_id (j : CompactificationOf (Over.mk f))
 
 /-- The isomorphism of `Rf_!` along the identity of a compactification is the identity. -/
 lemma derivedLowerShriekUnboundedHomIsoUniv_id [CompactSpace Y]
-    (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) (j : CompactificationOf (Over.mk f)) :
+    (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnboundedHomIsoUniv Λ (𝟙 j) hΛ = Iso.refl _ :=
   Iso.ext (derivedLowerShriekUnboundedHomUniv_id Λ j)
 
@@ -509,11 +509,11 @@ end Identity
 section Naturality
 
 variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {j₁ j₂ : CompactificationOf (Over.mk f)} {j₁' j₂' : CompactificationOf (Over.mk f')}
+  {j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)} {j₁' j₂' : AlgebraicGeometry.CompactificationOf (Over.mk f')}
   (ψ : j₁ ⟶ j₂) (ψ' : j₁' ⟶ j₂') (φ₁ : j₁'.space ⟶ j₁.space) (φ₂ : j₂'.space ⟶ j₂.space)
   (hc₁ : IsPullback g' j₁'.immersion j₁.immersion φ₁)
   (hc₂ : IsPullback g' j₂'.immersion j₂.immersion φ₂)
-  (wp : CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ CompactificationOf.Hom.map ψ)
+  (wp : AlgebraicGeometry.CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ)
   (w₁ : j₁'.toBase ≫ g = φ₁ ≫ j₁.toBase) (w₂ : j₂'.toBase ≫ g = φ₂ ≫ j₂.toBase)
 
 /-- **Base change maps of unbounded direct images compose along a morphism of
@@ -528,19 +528,19 @@ theorem derivedBaseComparisonUnboundedUniv_baseChange :
           (etaleModuleDerivedInverseImage.{u, r} Λ g) ≫
         (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft
-          (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ))
+          (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ))
           (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ j₂.toBase g φ₂ j₂'.toBase w₂.symm) ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight
-          (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-            (CompactificationOf.Hom.map ψ') wp.symm)
+          (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+            (AlgebraicGeometry.CompactificationOf.Hom.map ψ') wp.symm)
           (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j₂'.toBase) ≫
         (Functor.associator _ _ _).hom := by
   rw [derivedBaseComparisonUnboundedUniv_eq_lerayIso_hom,
     derivedBaseComparisonUnboundedUniv_eq_lerayIso_hom]
-  exact etaleModuleDerivedBaseChangeUnbounded_comp Λ (CompactificationOf.Hom.map ψ) j₂.toBase
-    j₁.toBase (CompactificationOf.map_comp_toBase ψ).symm (CompactificationOf.Hom.map ψ')
-    j₂'.toBase j₁'.toBase (CompactificationOf.map_comp_toBase ψ').symm φ₁ φ₂ g wp.symm w₂.symm
+  exact etaleModuleDerivedBaseChangeUnbounded_comp Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) j₂.toBase
+    j₁.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ).symm (AlgebraicGeometry.CompactificationOf.Hom.map ψ')
+    j₂'.toBase j₁'.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ').symm φ₁ φ₂ g wp.symm w₂.symm
     w₁.symm
 
 /-- `derivedRefinementComparisonUnboundedUniv_baseChange` with the underived base change map as a
@@ -549,48 +549,48 @@ of compactifications through two morphisms of compactifications, the base change
 `Rj₂_! ⟶ Rp_* ∘ Rj₁_!` is the map of the base-changed morphism, read through the isomorphisms
 `(g')⁻¹ ∘ Rj'_! ≅ Rj_! ∘ φ⁻¹` and the base change map of `p`. -/
 theorem derivedRefinementComparisonUnboundedUniv_baseChange_of
-    (β : etaleModuleDirectImage.{u, r} Λ (CompactificationOf.Hom.map ψ) ⋙
+    (β : etaleModuleDirectImage.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) ⋙
         etaleModuleInverseImage.{u, r} Λ φ₂ ⟶
       etaleModuleInverseImage.{u, r} Λ φ₁ ⋙
-        etaleModuleDirectImage.{u, r} Λ (CompactificationOf.Hom.map ψ'))
-    (hβ : β = etaleModuleBaseChange.{u, r} Λ (CompactificationOf.Hom.map ψ)
-      (CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) :
+        etaleModuleDirectImage.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ'))
+    (hβ : β = etaleModuleBaseChange.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+      (AlgebraicGeometry.CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) :
     Functor.whiskerRight (derivedRefinementComparisonUnboundedUniv Λ ψ)
         (etaleModuleDerivedInverseImage.{u, r} Λ φ₂) ≫
       (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft (etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j₁.immersion)
-        (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-          (CompactificationOf.Hom.map ψ') wp.symm) ≫
+        (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+          (AlgebraicGeometry.CompactificationOf.Hom.map ψ') wp.symm) ≫
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₁).inv
-        (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ')) ≫
+        (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ')) ≫
       (Functor.associator _ _ _).hom =
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₂).inv ≫
       Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
         (derivedRefinementComparisonUnboundedUniv Λ ψ') := by
-  have hbQ := etaleModuleDerivedBaseChangeUnbounded_fac Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-    (CompactificationOf.Hom.map ψ') wp.symm
+  have hbQ := etaleModuleDerivedBaseChangeUnbounded_fac Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+    (AlgebraicGeometry.CompactificationOf.Hom.map ψ') wp.symm
   simp only [etaleModuleComplexBaseChangeUnbounded_eq, ← hβ] at hbQ
   exact (DerivedComparisonPaste.derivedComparison_vertical_paste_of_hom
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j₁.immersion)
-    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (CompactificationOf.Hom.map ψ))
+    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ))
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j₂.immersion)
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j₁'.immersion)
-    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (CompactificationOf.Hom.map ψ'))
+    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ'))
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ j₂'.immersion)
     (etaleModuleInverseImage.{u, r} Λ g').mapDerivedCategoryFactors
     (etaleModuleInverseImage.{u, r} Λ φ₁).mapDerivedCategoryFactors
     (etaleModuleInverseImage.{u, r} Λ φ₂).mapDerivedCategoryFactors
     (etaleModuleComplexExtensionByZeroCubeMapOf Λ
             (etaleModuleInverseImageExtensionByZeroIso.{u, r} Λ hc₁))
-    (etaleModuleComplexBaseChangeUnboundedOf.{u, r} Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-      (CompactificationOf.Hom.map ψ') β)
+    (etaleModuleComplexBaseChangeUnboundedOf.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+      (AlgebraicGeometry.CompactificationOf.Hom.map ψ') β)
     (etaleModuleComplexExtensionByZeroCubeMapOf Λ
             (etaleModuleInverseImageExtensionByZeroIso.{u, r} Λ hc₂))
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₁).inv
-    (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-      (CompactificationOf.Hom.map ψ') wp.symm)
+    (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+      (AlgebraicGeometry.CompactificationOf.Hom.map ψ') wp.symm)
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₂).inv
     (Functor.mapHomologicalComplexCompIso (refinementIsoUniv Λ ψ).symm (ComplexShape.up ℤ))
     (Functor.mapHomologicalComplexCompIso (refinementIsoUniv Λ ψ').symm (ComplexShape.up ℤ))
@@ -602,7 +602,7 @@ theorem derivedRefinementComparisonUnboundedUniv_baseChange_of
     (fun K => Stacks.DerivedBaseChange.compComparison_fac_app
       (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _ _ _ _ K)
     (etaleModuleComplexRefinementComparison_baseChange Λ
-      (CompactificationOf.immersion_comp_map ψ) (CompactificationOf.immersion_comp_map ψ') hc₁ hc₂
+      (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ) (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ') hc₁ hc₂
       wp β hβ (refinementIsoUniv Λ ψ) rfl (refinementIsoUniv Λ ψ') rfl)).symm
 
 /-- **The map of [Stacks, Tag 0F7G] commutes with base change**, on `D(X_étale, Λ)`: for a cube
@@ -614,11 +614,11 @@ theorem derivedRefinementComparisonUnboundedUniv_baseChange :
         (etaleModuleDerivedInverseImage.{u, r} Λ φ₂) ≫
       (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft (etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j₁.immersion)
-        (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ) φ₂ φ₁
-          (CompactificationOf.Hom.map ψ') wp.symm) ≫
+        (etaleModuleDerivedBaseChangeUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) φ₂ φ₁
+          (AlgebraicGeometry.CompactificationOf.Hom.map ψ') wp.symm) ≫
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₁).inv
-        (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (CompactificationOf.Hom.map ψ')) ≫
+        (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ')) ≫
       (Functor.associator _ _ _).hom =
     (etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ hc₂).inv ≫
       Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
@@ -672,7 +672,7 @@ change of the compactification, followed by the canonical comparison of the two 
 of `f'`, on `D(X_étale, Λ)`. -/
 theorem derivedLowerShriekUnboundedBaseChangeCube_eq [CompactSpace Y'] [QuasiSeparatedSpace Y']
     [IsSeparated f'] [LocallyOfFiniteType f'] [QuasiCompact f']
-    (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
     (φ : j'.space ⟶ j.space) (hc : IsPullback g' j'.immersion j.immersion φ)
     (w : j'.toBase ≫ g = φ ≫ j.toBase) :
     derivedLowerShriekUnboundedBaseChangeCube Λ j j' φ hc w =
@@ -680,10 +680,10 @@ theorem derivedLowerShriekUnboundedBaseChangeCube_eq [CompactSpace Y'] [QuasiSep
         Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
           (derivedLowerShriekUnboundedCompactificationIsoUniv f' (j.baseChange sq) j' Λ
             hΛ).hom := by
-  let κ := CompactificationOf.toBaseChange sq j j' φ hc.w.symm w
+  let κ := AlgebraicGeometry.CompactificationOf.toBaseChange sq j j' φ hc.w.symm w
   have N := derivedLowerShriekUnboundedBaseChangeCube_naturality Λ (𝟙 j) κ φ
     (pullback.fst j.toBase g) hc (j.isPullback_baseChange sq)
-    ((CompactificationOf.toBaseChange_map_fst sq j j' φ hc.w.symm w).trans
+    ((AlgebraicGeometry.CompactificationOf.toBaseChange_map_fst sq j j' φ hc.w.symm w).trans
       (Category.comp_id _).symm) w pullback.condition.symm
   rw [derivedLowerShriekUnboundedHomUniv_id, Functor.whiskerRight_id', Category.id_comp] at N
   rw [N, derivedLowerShriekUnboundedBaseChange_eq_cube,
@@ -696,7 +696,7 @@ comparisons for `f` and for `f'`. -/
 theorem derivedLowerShriekUnboundedBaseChange_compactificationIso [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
     [CompactSpace Y'] [QuasiSeparatedSpace Y'] [IsSeparated f'] [LocallyOfFiniteType f']
-    [QuasiCompact f'] (j₁ j₂ : CompactificationOf (Over.mk f)) :
+    [QuasiCompact f'] (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     Functor.whiskerRight (derivedLowerShriekUnboundedCompactificationIsoUniv f j₁ j₂ Λ hΛ).hom
         (etaleModuleDerivedInverseImage.{u, r} Λ g) ≫
       derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j₂ =
@@ -707,37 +707,37 @@ theorem derivedLowerShriekUnboundedBaseChange_compactificationIso [CompactSpace 
   let l := IsCofiltered.min j₁ j₂
   let ψ₁ : l ⟶ j₁ := IsCofiltered.minToLeft j₁ j₂
   let ψ₂ : l ⟶ j₂ := IsCofiltered.minToRight j₁ j₂
-  have e : ∀ {k : CompactificationOf (Over.mk f)} (ψ : l ⟶ k),
+  have e : ∀ {k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ : l ⟶ k),
       Functor.whiskerRight (derivedLowerShriekUnboundedHomUniv Λ ψ)
           (etaleModuleDerivedInverseImage.{u, r} Λ g) ≫
         derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq l =
       derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq k ≫
         Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
-          (derivedLowerShriekUnboundedHomUniv Λ (CompactificationOf.baseChangeHom sq ψ)) :=
+          (derivedLowerShriekUnboundedHomUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ)) :=
     fun {k} ψ => derivedLowerShriekUnboundedBaseChangeCube_naturality Λ ψ
-      (CompactificationOf.baseChangeHom sq ψ) (pullback.fst l.toBase g) (pullback.fst k.toBase g)
+      (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ) (pullback.fst l.toBase g) (pullback.fst k.toBase g)
       (l.isPullback_baseChange sq) (k.isPullback_baseChange sq)
-      (CompactificationOf.baseChangeHom_map_fst sq ψ) pullback.condition.symm
+      (AlgebraicGeometry.CompactificationOf.baseChangeHom_map_fst sq ψ) pullback.condition.symm
       pullback.condition.symm
   have h2 : Functor.whiskerRight (derivedLowerShriekUnboundedHomIsoUniv Λ ψ₂ hΛ).inv
         (etaleModuleDerivedInverseImage.{u, r} Λ g) ≫
         derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j₂ =
       derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq l ≫
         Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
-          (derivedLowerShriekUnboundedHomIsoUniv Λ (CompactificationOf.baseChangeHom sq ψ₂)
+          (derivedLowerShriekUnboundedHomIsoUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
             hΛ).inv := by
     have e2 := e ψ₂
     rw [← derivedLowerShriekUnboundedHomIsoUniv_hom Λ ψ₂ hΛ,
-      ← derivedLowerShriekUnboundedHomIsoUniv_hom Λ (CompactificationOf.baseChangeHom sq ψ₂)
+      ← derivedLowerShriekUnboundedHomIsoUniv_hom Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
         hΛ] at e2
     calc _ = Functor.whiskerRight (derivedLowerShriekUnboundedHomIsoUniv Λ ψ₂ hΛ).inv
             (etaleModuleDerivedInverseImage.{u, r} Λ g) ≫
           derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j₂ ≫
           Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
-            (derivedLowerShriekUnboundedHomIsoUniv Λ (CompactificationOf.baseChangeHom sq ψ₂)
+            (derivedLowerShriekUnboundedHomIsoUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
               hΛ).hom ≫
           Functor.whiskerLeft (etaleModuleDerivedInverseImage.{u, r} Λ g')
-            (derivedLowerShriekUnboundedHomIsoUniv Λ (CompactificationOf.baseChangeHom sq ψ₂)
+            (derivedLowerShriekUnboundedHomIsoUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
               hΛ).inv := by
           rw [← Functor.whiskerLeft_comp, Iso.hom_inv_id, Functor.whiskerLeft_id',
             Category.comp_id]
@@ -747,14 +747,14 @@ theorem derivedLowerShriekUnboundedBaseChange_compactificationIso [CompactSpace 
   have hC : derivedLowerShriekUnboundedCompactificationIsoUniv f j₁ j₂ Λ hΛ =
       derivedLowerShriekUnboundedHomIsoUniv Λ ψ₁ hΛ ≪≫
         (derivedLowerShriekUnboundedHomIsoUniv Λ ψ₂ hΛ).symm :=
-    IsCofiltered.isoSystemComparison_eq _
+    CategoryTheory.IsCofiltered.isoSystemComparison_eq _
       (fun a b => derivedLowerShriekUnboundedHomIsoUniv_comp Λ a b hΛ) ψ₁ ψ₂
   have hC' : derivedLowerShriekUnboundedCompactificationIsoUniv f' (j₁.baseChange sq)
         (j₂.baseChange sq) Λ hΛ =
-      derivedLowerShriekUnboundedHomIsoUniv Λ (CompactificationOf.baseChangeHom sq ψ₁) hΛ ≪≫
-        (derivedLowerShriekUnboundedHomIsoUniv Λ (CompactificationOf.baseChangeHom sq ψ₂)
+      derivedLowerShriekUnboundedHomIsoUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₁) hΛ ≪≫
+        (derivedLowerShriekUnboundedHomIsoUniv Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
           hΛ).symm :=
-    IsCofiltered.isoSystemComparison_eq _
+    CategoryTheory.IsCofiltered.isoSystemComparison_eq _
       (fun a b => derivedLowerShriekUnboundedHomIsoUniv_comp Λ a b hΛ) _ _
   rw [hC, hC']
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.whiskerRight_comp, Functor.whiskerLeft_comp,

@@ -73,15 +73,17 @@ and the inverse image along a flat morphism preserves injections.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X Z' X' : AlgebraicSpaces B S hS}
 
 /-- **A morphism `g^*((𝓘')ⁿ) ⟶ 𝓘ⁿ` induced by pullback of regular functions.**  On every
@@ -407,7 +409,7 @@ theorem isIso_modulePullback_map_of_isPullback_of_isFlat (sq : IsPullback i f g 
     @Functor.map_mono _ _ _ _ _ (preservesMonomorphisms_modulePullback_of_isFlat B S hS _
       (isFlat_of_isEtale B S hS (isEtale_immersionAmbientPreimageι B S hS i' hi' g))) _ _ _
       (mono_of_isInducedByPullback_of_isFlat B S hS hg n φ hφ)
-  have hbal : Balanced (Modules.{u, u} B S hS (immersionAmbientPreimage B S hS i' hi' g).obj
+  have hbal : CategoryTheory.Balanced (Modules.{u, u} B S hS (immersionAmbientPreimage B S hS i' hi' g).obj
       (immersionAmbientPreimage B S hS i' hi' g).property) := by
     let : Abelian (Modules.{u, u} B S hS (immersionAmbientPreimage B S hS i' hi' g).obj
         (immersionAmbientPreimage B S hS i' hi' g).property) :=
@@ -426,3 +428,4 @@ end Invertibility
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,6 +22,7 @@ Mathlib's together with `ringChar k ≠ 0`
 
 @[expose] public section
 
+namespace Stacks
 variable (k K : Type*) [Field k] [Field K] [Algebra k K]
 
 /-- **Stacks 030J (3).** An algebraic extension `K/k` is *purely inseparable* in the sense of the
@@ -80,3 +81,4 @@ theorem isPurelyInseparableStacks_iff_isPurelyInseparable_and_ringChar_ne_zero :
   · have : CharZero k := (CharP.charP_zero_iff_charZero k).1 (h0 ▸ ringChar.charP k)
     exact ⟨fun h ↦ (not_isPurelyInseparableStacks_of_charZero k K h).elim,
       fun h ↦ (h.2 h0).elim⟩
+end Stacks

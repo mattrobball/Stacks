@@ -33,6 +33,7 @@ monomorphism, and `D` need not be an open subscheme.
 * [Stacks Project, Tag 022P](https://stacks.math.columbia.edu/tag/022P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,13 +41,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullbacks of a morphism into a binary coproduct of schemes along the two coprojections
 again form a binary coproduct. -/
-theorem nonempty_isColimit_binaryCofan_pullback_fst {X A B : Scheme.{u}} (g : X ⟶ A ⨿ B) :
+theorem nonempty_isColimit_binaryCofan_pullback_fst {X A B : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ A ⨿ B) :
     Nonempty (IsColimit
       (BinaryCofan.mk (pullback.fst g coprod.inl) (pullback.fst g coprod.inr))) := by
-  let F' : Discrete WalkingPair ⥤ Scheme :=
+  let F' : Discrete WalkingPair ⥤ AlgebraicGeometry.Scheme :=
     pair (pullback g coprod.inl) (pullback g coprod.inr)
   let α : F' ⟶ pair A B := Discrete.natTrans fun i =>
     match i with
@@ -71,7 +73,7 @@ theorem nonempty_isColimit_binaryCofan_pullback_fst {X A B : Scheme.{u}} (g : X 
       | ⟨WalkingPair.left⟩ => IsPullback.of_hasPullback g coprod.inl
       | ⟨WalkingPair.right⟩ => IsPullback.of_hasPullback g coprod.inr)⟩
 
-variable {U D : Scheme.{u}} (ι : D ⟶ U) (τ : U ⟶ U) (τD : D ⟶ D) (p₁ p₂ : U ⨿ D ⟶ U)
+variable {U D : AlgebraicGeometry.Scheme.{u}} (ι : D ⟶ U) (τ : U ⟶ U) (τD : D ⟶ D) (p₁ p₂ : U ⨿ D ⟶ U)
 
 /-- A jointly monic pair of morphisms `U ⨿ D ⟶ U` which is the identity on the first summand
 and is `ι`, respectively `ι ≫ τ`, on the second is an equivalence relation on `U`, as soon as
@@ -217,3 +219,4 @@ theorem isEquivalenceRelation_of_coprod_involution
 end AlgebraicGeometry
 
 end
+end Stacks

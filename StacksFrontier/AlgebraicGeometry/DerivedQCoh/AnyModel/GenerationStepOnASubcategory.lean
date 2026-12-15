@@ -101,7 +101,7 @@ triangulated subcategory containing `E` and everything in the image of `R`; and 
 because `A` is closed under the cone of a morphism between its objects and both `E` and `R (L E)`
 lie in it. So `hdet` applies to it, and a distinguished triangle with vanishing third vertex has
 invertible first morphism. -/
-theorem isIso_unit_of_rightOrthogonal_shiftClosure_singleton_of_prop (A : ObjectProperty C)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isIso_unit_of_rightOrthogonal_shiftClosure_singleton_of_prop (A : ObjectProperty C)
     (hA : ∀ T : Triangle C, T ∈ distTriang C → A T.obj₁ → A T.obj₂ → A T.obj₃)
     {K E : C} (hK : IsZero (L.obj K)) (hE : IsIso (adj.counit.app (L.obj E)))
     (hAE : A E) (hAR : A (R.obj (L.obj E)))
@@ -112,9 +112,9 @@ theorem isIso_unit_of_rightOrthogonal_shiftClosure_singleton_of_prop (A : Object
   obtain ⟨N, g, h, hT⟩ := distinguished_cocone_triangle (adj.unit.app E)
   refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 (hdet N (hA _ hT hAE hAR) ?_ ?_)
   · exact Triangle.isZero₃_of_isIso₁ _ (L.map_distinguished _ hT)
-      (isIso_map_unit_of_isIso_counit adj E hE)
+      (Stacks.CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adj E hE)
   · exact ext_of_isTriangulatedClosed₃ _ _ hT hortho
-      (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hK (L.obj E))
+      (Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hK (L.obj E))
 
 end Abstract
 
@@ -151,14 +151,14 @@ theorem isIso_liftUnit_of_rightOrthogonal_of_prop
     (hcounit : ∀ Z : DerivedCategory X.Modules,
       IsIso ((derivedRestrictPushforwardAdjunction j).counit.app Z))
     (hdet : ∀ M : DerivedCategory Y.Modules, A M → IsZero ((derivedRestrict j).obj M) →
-      ((singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M)
+      ((ObjectProperty.singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M)
     (E : A.FullSubcategory)
-    (hE : ((singleton K).shiftClosure ℤ).rightOrthogonal E) :
+    (hE : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E) :
     IsIso ((liftDerivedRestrictPushforwardAdjunction j A B hres hpush).unit.app E) :=
-  (Adjunction.isIso_restrictFullyFaithful_unit_app_iff _ _ _ _ _ E).2
-    (isIso_unit_of_rightOrthogonal_shiftClosure_singleton_of_prop
+  (CategoryTheory.Adjunction.isIso_restrictFullyFaithful_unit_app_iff _ _ _ _ _ E).2
+    (CategoryTheory.ObjectProperty.isIso_unit_of_rightOrthogonal_shiftClosure_singleton_of_prop
       (derivedRestrictPushforwardAdjunction j) A hA hKzero (hcounit _) E.property
-      (hpush ⟨_, hres E⟩) hdet (rightOrthogonal_shiftClosure_singleton_ι A hE))
+      (hpush ⟨_, hres E⟩) hdet (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι A hE))
 
 include hpush in
 /-- **The inductive step of [Stacks, Tag 09IS] and [Stacks, Tag 0A9A], with a detection
@@ -176,13 +176,13 @@ theorem isWeakTriangulatedGenerator_biprod_of_detection_of_prop
       A T.obj₁ → A T.obj₂ → A T.obj₃)
     {Q K : A.FullSubcategory} {P : B.FullSubcategory}
     (hret : Retract P ((liftDerivedRestrict j A B hres).obj Q))
-    (hP : (ObjectProperty.singleton P).IsWeakTriangulatedGenerator)
+    (hP : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
     (hKzero : IsZero ((derivedRestrict j).obj K.obj))
     (hcounit : ∀ Z : DerivedCategory X.Modules,
       IsIso ((derivedRestrictPushforwardAdjunction j).counit.app Z))
     (hdet : ∀ M : DerivedCategory Y.Modules, A M → IsZero ((derivedRestrict j).obj M) →
-      ((singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
-    (ObjectProperty.singleton (Q ⊞ K)).IsWeakTriangulatedGenerator :=
+      ((ObjectProperty.singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (Q ⊞ K))) :=
   isWeakTriangulatedGenerator_biprod_of_openImmersion j A B hres hpush hret hP
     (isIso_liftUnit_of_rightOrthogonal_of_prop j A B hres hpush hA hKzero hcounit hdet)
 

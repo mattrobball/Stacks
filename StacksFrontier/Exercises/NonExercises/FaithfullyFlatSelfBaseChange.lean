@@ -27,6 +27,7 @@ with flatness that is faithful flatness.
 * [Stacks Project, Tag 0GRM](https://stacks.math.columbia.edu/tag/0GRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -34,6 +35,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A universally injective ring map whose two self-base-change coprojections are flat is
 faithfully flat. -/
@@ -62,3 +64,4 @@ theorem faithfullyFlat_of_flat_selfTensor_of_universallyInjective
 end Algebra
 
 end
+end Stacks

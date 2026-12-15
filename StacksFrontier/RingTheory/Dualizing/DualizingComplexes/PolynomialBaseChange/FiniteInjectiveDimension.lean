@@ -27,7 +27,8 @@ extension of scalars to `A[X]`) used to define `Dualizing.polynomialBaseChange`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -296,8 +297,8 @@ private abbrev restrictScalarsLinearEquiv
     (M : ModuleCat R) :
     LinearEquiv (σ' := (e : S →+* R)) (e.symm : R →+* S) M
     ((ModuleCat.restrictScalars e.toRingHom).obj M) where
-  toFun := id
-  invFun := id
+  toFun := _root_.id
+  invFun := _root_.id
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -313,3 +314,4 @@ private theorem finite_restrictScalars_of_ringEquiv
     (restrictScalarsLinearEquiv e M).surjective
 
 end Dualizing
+end Stacks

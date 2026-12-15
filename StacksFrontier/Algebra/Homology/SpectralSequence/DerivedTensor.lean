@@ -84,12 +84,14 @@ is the page object in total degree `n = p + q`; the underlying subquotient machi
 * [The Stacks Project, Tag 012X](https://stacks.math.columbia.edu/tag/012X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open FilteredComplexSpectralSequence
 
 namespace CochainComplex.DerivedTensorSpectralSequence
+open scoped _root_.CochainComplex
 
 universe u v
 
@@ -439,13 +441,13 @@ private lemma homologyClass_factors_iff (S : ShortComplex C)
         (c ≫ S.iCycles) := by
   constructor
   · intro h
-    obtain ⟨A', e, he, x, hx⟩ := (Subobject.imageSubobject_factors_iff _ _).1 h
+    obtain ⟨A', e, he, x, hx⟩ := (CategoryTheory.Subobject.imageSubobject_factors_iff _ _).1 h
     have hzero : (e ≫ c - x ≫ V.arrow) ≫ S.homologyπ = 0 := by
       rw [sub_comp, Category.assoc, Category.assoc, hx, sub_self]
     obtain ⟨A'', e', he', y, hy⟩ :=
       (CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements
         S.homologyIsCokernel _).1 hzero
-    apply Subobject.factors_of_epi_comp (e' ≫ e)
+    apply CategoryTheory.Subobject.factors_of_epi_comp (e' ≫ e)
     have hc : (e' ≫ e) ≫ c ≫ S.iCycles =
         y ≫ S.f + (e' ≫ x) ≫ V.arrow ≫ S.iCycles := by
       have hh := congrArg (fun f ↦ f ≫ S.iCycles) hy
@@ -458,7 +460,7 @@ private lemma homologyClass_factors_iff (S : ShortComplex C)
       (Subobject.sup_factors_of_factors_right
         (imageSubobject_factors_comp_self (V.arrow ≫ S.iCycles) (e' ≫ x)))
   · intro h
-    obtain ⟨A', e, he, x, y, hxy⟩ := Subobject.exists_refinement_of_factors_sup _ h
+    obtain ⟨A', e, he, x, y, hxy⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup _ h
     have hxzero : (imageSubobject S.f).arrow ≫ S.g = 0 :=
       imageSubobject_arrow_comp_eq_zero S.zero
     let x' := S.liftCycles (imageSubobject S.f).arrow hxzero
@@ -470,13 +472,13 @@ private lemma homologyClass_factors_iff (S : ShortComplex C)
         simp only [Category.assoc, x', S.liftCycles_i, imageSubobject_arrow_comp, S.toCycles_i]
       rw [hf, S.toCycles_comp_homologyπ]
     obtain ⟨A'', e', he', y', hy'⟩ :=
-      (Subobject.imageSubobject_factors_iff (V.arrow ≫ S.iCycles) _).1
+      (CategoryTheory.Subobject.imageSubobject_factors_iff (V.arrow ≫ S.iCycles) _).1
         (Subobject.factors_comp_arrow y)
     have hc : (e' ≫ e) ≫ c = (e' ≫ x) ≫ x' + y' ≫ V.arrow := by
       apply (cancel_mono S.iCycles).1
       simp only [add_comp, Category.assoc, x', S.liftCycles_i]
       rw [hxy, comp_add, hy']
-    apply Subobject.factors_of_epi_comp (e' ≫ e)
+    apply CategoryTheory.Subobject.factors_of_epi_comp (e' ≫ e)
     rw [← Category.assoc, hc, add_comp, Category.assoc, hx', comp_zero, zero_add,
       Category.assoc]
     exact imageSubobject_factors_comp_self (V.arrow ≫ S.homologyπ) y'
@@ -484,7 +486,7 @@ private lemma homologyClass_factors_iff (S : ShortComplex C)
 /-- The projection of a subobject onto its image under a morphism. -/
 private noncomputable def subobjectImageProjection {X Y : C} (f : X ⟶ Y)
     (P : Subobject X) : (P : C) ⟶ ((Subobject.exists f).obj P : C) :=
-  ((Subobject.exists f).obj P).factorThru (P.arrow ≫ f) (Subobject.factors_arrow_comp f P)
+  ((Subobject.exists f).obj P).factorThru (P.arrow ≫ f) (CategoryTheory.Subobject.factors_arrow_comp f P)
 
 private lemma subobjectImageProjection_arrow {X Y : C} (f : X ⟶ Y) (P : Subobject X) :
     subobjectImageProjection f P ≫ ((Subobject.exists f).obj P).arrow = P.arrow ≫ f :=
@@ -494,7 +496,7 @@ private lemma subobjectImageProjection_epi {X Y : C} (f : X ⟶ Y) (P : Subobjec
     Epi (subobjectImageProjection f P) := by
   rw [epi_iff_surjective_up_to_refinements]
   intro A y
-  obtain ⟨A', e, he, x, hx⟩ := (Subobject.exists_factors_iff f P _).1
+  obtain ⟨A', e, he, x, hx⟩ := (CategoryTheory.Subobject.exists_factors_iff f P _).1
     (Subobject.factors_comp_arrow y)
   refine ⟨A', e, he, x, ?_⟩
   apply (cancel_mono ((Subobject.exists f).obj P).arrow).1
@@ -535,7 +537,7 @@ private lemma filteredCocyclesToCycles_isIso (T : CochainComplex C ℤ)
   have hz : Z.arrow ≫ T.d (p + q) (p + q + 1) = 0 := by
     apply (Subobject.bot_factors_iff_zero _).mp
     rw [← h]
-    exact (Subobject.le_pullback_iff _ _ _).1 inf_le_right
+    exact (CategoryTheory.Subobject.le_pullback_iff _ _ _).1 inf_le_right
   let z := T.liftCycles Z.arrow (p + q + 1) (ComplexShape.next_eq' _ rfl) hz
   have hf : V.Factors z := by
     apply (pullback_factors_iff _ _ _).2
@@ -570,17 +572,17 @@ private lemma exists_pullback_eq_inf {X Y : C} (f : X ⟶ Y) (P : Subobject Y) :
   · apply le_inf
     · rw [Subobject.exists_eq_imageSubobject]
       exact imageSubobject_comp_le _ _
-    · exact (Subobject.exists_le_iff_le_pullback _ _ _).2 le_rfl
+    · exact (CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).2 le_rfl
   · apply Subobject.le_of_factors
     let B := imageSubobject f ⊓ P
-    obtain ⟨A, e, he, x, hx⟩ := (Subobject.imageSubobject_factors_iff f B.arrow).1
+    obtain ⟨A, e, he, x, hx⟩ := (CategoryTheory.Subobject.imageSubobject_factors_iff f B.arrow).1
       (Subobject.factors_of_le _ inf_le_left (Subobject.factors_self B))
     have hf : ((Subobject.pullback f).obj P).Factors x := by
       apply (pullback_factors_iff _ _ _).2
       rw [← hx]
       exact Subobject.factors_of_factors_right _
         (Subobject.factors_of_le _ inf_le_right (Subobject.factors_self B))
-    apply (Subobject.exists_factors_iff _ _ _).2
+    apply (CategoryTheory.Subobject.exists_factors_iff _ _ _).2
     refine ⟨A, e, he, ((Subobject.pullback f).obj P).factorThru x hf, ?_⟩
     rwa [← Category.assoc, Subobject.factorThru_arrow]
 
@@ -660,8 +662,8 @@ private lemma exists_stablePageIso (T : CochainComplex C ℤ)
     have hchar := homologyClass_factors_iff (T.sc (p + q)) W (g ≫ V.arrow)
     rw [him, sup_comm] at hchar
     dsimp only [u, v, inducedHomologyGradedπ, filteredPageπ, den, inducedHomologyFiltration]
-    rw [← Category.assoc, Subobject.comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow _),
-      ← Category.assoc, Subobject.comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow _)]
+    rw [← Category.assoc, CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow _),
+      ← Category.assoc, CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (Subobject.ofLE_arrow _)]
     simp only [Category.assoc, b, subobjectImageProjection_arrow,
       a, filteredCocyclesToCycles_arrow]
     rw [Subobject.exists_eq_imageSubobject]
@@ -675,7 +677,7 @@ private lemma exists_stablePageIso (T : CochainComplex C ℤ)
     rw [stable_boundaries_eq T F hF r p q hbot htop,
       Subobject.inf_factors, Subobject.inf_factors]
     exact ⟨fun h ↦ ⟨⟨h, hcF⟩, hcZ⟩, fun h ↦ h.1.1⟩
-  obtain ⟨e, he⟩ := Subobject.exists_iso_of_epi_of_kernel u v
+  obtain ⟨e, he⟩ := CategoryTheory.Subobject.exists_iso_of_epi_of_kernel u v
     ((hker (kernel.ι u)).1 (kernel.condition u))
     ((hker (kernel.ι v)).2 (kernel.condition v))
   exact ⟨e, by simpa only [u, v, Category.assoc] using he⟩
@@ -685,7 +687,7 @@ private lemma filteredPageObject_isZero_of_cycles_le_boundaries (T : CochainComp
     (h : cycles T F r p (p + q) ≤ boundaries T F r p (p + q)) :
     IsZero (filteredPageObject T F r p q) := by
   have hπ : filteredPageπ T F r p q = 0 := by
-    have hh := (Subobject.comp_cokernel_π_eq_zero_iff
+    have hh := (CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff
       (den T F r p (p + q)) (Subobject.ofLE_arrow _) (𝟙 _)).2
         (by
           simpa only [Category.id_comp] using
@@ -770,7 +772,7 @@ end StablePages
 
 section TensorFiltrations
 
-open CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 variable {R : Type u} [CommRing R] (P Q : CochainComplex (ModuleCat.{u} R) ℤ)
   (bP bQ : ℤ) [P.IsStrictlyLE bP] [Q.IsStrictlyLE bQ]
@@ -899,7 +901,7 @@ private lemma firstDegreeFiltration_differential_le (p n : ℤ) :
         (firstDegreeFiltration P Q bP bQ p n) ≤
       firstDegreeFiltration P Q bP bQ p (n + 1) := by
   classical
-  rw [Subobject.exists_le_iff_le_pullback]
+  rw [CategoryTheory.Subobject.exists_le_iff_le_pullback]
   apply Finset.sup_le
   intro i hi
   have hip : p ≤ i := le_of_max_le_left (Finset.mem_Icc.1 hi).1
@@ -920,7 +922,7 @@ private lemma secondDegreeFiltration_differential_le (p n : ℤ) :
         (secondDegreeFiltration P Q bP bQ p n) ≤
       secondDegreeFiltration P Q bP bQ p (n + 1) := by
   classical
-  rw [Subobject.exists_le_iff_le_pullback]
+  rw [CategoryTheory.Subobject.exists_le_iff_le_pullback]
   apply Finset.sup_le
   intro j hj
   have hjp : p ≤ j := le_of_max_le_left (Finset.mem_Icc.1 hj).1
@@ -988,7 +990,7 @@ end TensorFiltrations
 
 section SecondPages
 
-open CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open FilteredComplexSpectralSequence Opposite
 
 variable {R : Type u} [CommRing R]
@@ -1065,9 +1067,9 @@ private lemma nonempty_firstDoubleE₂Iso (P Q : CochainComplex (ModuleCat.{u} R
   have hanti : ∀ a a' n : ℤ, a ≤ a' → F a' n ≤ F a n := fun a a' n h ↦
     HomologicalComplex₂.totalProjector_le (K := K) _ _ (fun _ _ hi ↦ h.trans hi) n
   obtain ⟨-, -, h₂⟩ := HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K F
-    (fun a n ↦ (K.mk_totalFiltration_ι_f (fun i (_ : ℤ) ↦ i) (fun _ _ ↦ by omega)
-      (fun _ _ ↦ le_rfl) a n).symm)
-    (cycles (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
+    (fun a n ↦ ((HomologicalComplex₂.mk_totalFiltration_ι_f K (fun i (_ : ℤ) ↦ i) (fun _ _ ↦ by omega)
+      (fun _ _ ↦ le_rfl) a n)).symm)
+    (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
     (boundaries (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
     (spectralSequence (K.total (ComplexShape.up ℤ)) F hanti)
     (fun r a b n hr hn ↦ eIso (K.total (ComplexShape.up ℤ)) F hanti r a b n hr hn)
@@ -1096,9 +1098,9 @@ private lemma nonempty_secondDoubleE₂Iso (P Q : CochainComplex (ModuleCat.{u} 
   have hanti : ∀ a a' n : ℤ, a ≤ a' → F a' n ≤ F a n := fun a a' n h ↦
     HomologicalComplex₂.totalProjector_le (K := K) _ _ (fun _ _ hi ↦ h.trans hi) n
   obtain ⟨-, -, h₂⟩ := HomologicalComplex₂.exists_iso_pages_totalFiltration₂ K F
-    (fun a n ↦ (K.mk_totalFiltration_ι_f (fun (_ : ℤ) j ↦ j) (fun _ _ ↦ le_rfl)
-      (fun _ _ ↦ by omega) a n).symm)
-    (cycles (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
+    (fun a n ↦ ((HomologicalComplex₂.mk_totalFiltration_ι_f K (fun (_ : ℤ) j ↦ j) (fun _ _ ↦ le_rfl)
+      (fun _ _ ↦ by omega) a n)).symm)
+    (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
     (boundaries (K.total (ComplexShape.up ℤ)) F) (fun _ _ _ ↦ rfl)
     (spectralSequence (K.total (ComplexShape.up ℤ)) F hanti)
     (fun r a b n hr hn ↦ eIso (K.total (ComplexShape.up ℤ)) F hanti r a b n hr hn)
@@ -1116,7 +1118,7 @@ end SecondPages
 
 section DerivedComparison
 
-open CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open TotalTensorComplex.SingleTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -1141,7 +1143,7 @@ private noncomputable def tensorSingleIso (P : CochainComplex (ModuleCat.{u} R) 
 /-- The homology comparison induced by K-flat representatives and the derived tensor product. -/
 private noncomputable def tensorHomologyIsoDerived
     (P Q : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) (hQ : Q.KFlat)
+    (hP : (KFlat P)) (hQ : (KFlat Q))
     (K L : DerivedCategory (ModuleCat.{u} R))
     (eK : K ≅ DerivedCategory.Q.obj P) (eL : L ≅ DerivedCategory.Q.obj Q) (n : ℤ) :
     (P ⊗ Q).homology n ≅ (DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj
@@ -1155,7 +1157,7 @@ private noncomputable def tensorHomologyIsoDerived
 
 private lemma tensorHomologyIsoDerived_symm
     (P Q : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) (hQ : Q.KFlat)
+    (hP : (KFlat P)) (hQ : (KFlat Q))
     (K L : DerivedCategory (ModuleCat.{u} R))
     (eK : K ≅ DerivedCategory.Q.obj P) (eL : L ≅ DerivedCategory.Q.obj Q) (n : ℤ) :
     (tensorHomologyIsoDerived P Q hP hQ K L eK eL n).symm =
@@ -1178,7 +1180,7 @@ private lemma exists_projective_representative
     ⟨e ≪≫ (asIso (DerivedCategory.Q.map P.α)).symm⟩⟩
 
 private lemma quasiIso_tensorRight_of_kFlat
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (KFlat K))
     {A B : CochainComplex (ModuleCat.{u} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((tensorRight K).map f) := by
   have hf : HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)
@@ -1193,7 +1195,7 @@ private lemma quasiIso_tensorRight_of_kFlat
   exact (HomotopyCategory.quotient_map_mem_quasiIso_iff _).1 h
 
 private lemma quasiIso_tensorLeft_of_kFlat
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (KFlat K))
     {A B : CochainComplex (ModuleCat.{u} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((tensorLeft K).map f) := by
   let := (TotalTensorComplex.cochainComplex_symmetricMonoidalCategory R).choose
@@ -1214,7 +1216,7 @@ private noncomputable def representativeHomologyIso
     (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) q).app P
 
 private noncomputable def tensorSingleHomologyIsoDerived
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (KFlat P))
     (K : DerivedCategory (ModuleCat.{u} R)) (eK : K ≅ DerivedCategory.Q.obj P)
     (M : ModuleCat.{u} R) (p : ℤ) :
     (P ⊗ (single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj M).homology p ≅
@@ -1225,7 +1227,7 @@ private noncomputable def tensorSingleHomologyIsoDerived
   have : ∀ i, Projective (Q.complex.X i) := Q.projective
   have : ∀ i, Module.Flat R (Q.complex.X i) := fun i ↦ inferInstance
   have : Q.complex.IsStrictlyLE 0 := Q.boundedAbove
-  have hQ : Q.complex.KFlat := CochainComplex.KFlat.kFlat_of_flat Q.complex 0
+  have hQ : (KFlat Q.complex) := CochainComplex.KFlat.kFlat_of_flat Q.complex 0
   have : QuasiIso Q.α := Q.quasiIso
   have : QuasiIso ((tensorLeft P).map Q.α) := quasiIso_tensorLeft_of_kFlat P hP Q.α
   let eM : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M ≅
@@ -1236,7 +1238,7 @@ private noncomputable def tensorSingleHomologyIsoDerived
     tensorHomologyIsoDerived P Q.complex hP hQ K _ eK eM p
 
 private noncomputable def firstOrdinaryToDerivedIso
-    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (KFlat P))
     (K L : DerivedCategory (ModuleCat.{u} R))
     (eK : K ≅ DerivedCategory.Q.obj P) (eL : L ≅ DerivedCategory.Q.obj Q) (p q : ℤ) :
     (P ⊗ (single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj (Q.homology q)).homology p ≅
@@ -1251,7 +1253,7 @@ private noncomputable def firstOrdinaryToDerivedIso
           (representativeHomologyIso L Q eL q).symm))
 
 private noncomputable def secondOrdinaryToDerivedIso
-    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hQ : Q.KFlat)
+    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hQ : (KFlat Q))
     (K L : DerivedCategory (ModuleCat.{u} R))
     (eK : K ≅ DerivedCategory.Q.obj P) (eL : L ≅ DerivedCategory.Q.obj Q) (p q : ℤ) :
     ((single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj (P.homology q) ⊗ Q).homology p ≅
@@ -1289,7 +1291,7 @@ end DerivedComparison
 
 section Main
 
-open CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1310,7 +1312,7 @@ public theorem exists_derived_tensor_spectral_sequences
     ∃ (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (bP bQ : ℤ),
       P.IsStrictlyLE bP ∧ (∀ i : ℤ, Projective (P.X i)) ∧
       Q.IsStrictlyLE bQ ∧ (∀ i : ℤ, Projective (Q.X i)) ∧
-      ∃ (hPflat : P.KFlat) (hQflat : Q.KFlat)
+      ∃ (hPflat : (KFlat P)) (hQflat : (KFlat Q))
         (eK : K.obj ≅ DerivedCategory.Q.obj P)
         (eL : L.obj ≅ DerivedCategory.Q.obj Q)
         (E : AssociatedFiltrationSpectralSequence ((tensorLeft P).obj Q)
@@ -1393,8 +1395,8 @@ public theorem exists_derived_tensor_spectral_sequences
   have := hQproj
   have hPf : ∀ i, Module.Flat R (P.X i) := fun i ↦ inferInstance
   have hQf : ∀ i, Module.Flat R (Q.X i) := fun i ↦ inferInstance
-  have hPflat : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P bP
-  have hQflat : Q.KFlat := CochainComplex.KFlat.kFlat_of_flat Q bQ
+  have hPflat : (KFlat P) := CochainComplex.KFlat.kFlat_of_flat P bP
+  have hQflat : (KFlat Q) := CochainComplex.KFlat.kFlat_of_flat Q bQ
   let E := firstTensorSpectralSequence P Q bP bQ
   let E' := secondTensorSpectralSequence P Q bP bQ
   let f := fun p q ↦ (nonempty_firstTensorE₂Iso P Q bP bQ p q).some
@@ -1416,3 +1418,4 @@ end Main
 end CochainComplex.DerivedTensorSpectralSequence
 
 end
+end Stacks

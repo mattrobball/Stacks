@@ -20,7 +20,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived baseRingedSpace)
 open Stacks.Cohomology.RealizationShift (shiftHomologyIsoU)
 
 universe u
@@ -91,7 +91,7 @@ theorem derivedGlobalSectionsForget_commShift (X : RingedSpace.{u, u}) :
       (Stacks.DeRham.CohomologicalGysin.derivedGlobalSectionsUnit X)
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) ℤ
     NatTrans.CommShift (derivedGlobalSectionsForget X) ℤ :=
-  Functor.IsRightDerivedFunctor.rightDerivedDesc_commShift _ _ _ ℤ _ _
+  CategoryTheory.Functor.IsRightDerivedFunctor.rightDerivedDesc_commShift _ _ _ ℤ _ _
 
 variable {X : RingedSpace.{u, u}} in
 /-- **A sheaf placed in degree `c`, extended by zero, is the sheaf placed in degree `0`, extended
@@ -156,7 +156,7 @@ theorem homologyForgetIso_single_shift (X : RingedSpace.{u, u})
   have hG₁ := homology_single_shift_naturality (derivedGlobalSectionsForget X) M a m n ha h
   have hG₂ := shiftHomologyIsoU_mapDerivedCategory (baseSections X) Φ
     ((DerivedCategory.singleFunctor _ 0).obj M) (-a) m n h
-  have hnat := (Φ.mapDerivedCategoryHomologyIso m).hom.naturality ((baseSections X).map e)
+  have hnat := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ m)).hom.naturality ((baseSections X).map e)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnat
   exact forget_shift_chase _ _ _ _ _ _ _ _ _ _ _ (Φ.map_comp _ _) hnat hG₂ hG₁
 

@@ -82,17 +82,19 @@ implementation notes of
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03DX (1), essential surjectivity, local step, at a `SheafOfModules.Presentation`.**
 A sheaf of modules on the big fppf site of `S` carrying a presentation in Mathlib's sense is the
@@ -134,7 +136,7 @@ global one because `SheafHom(𝓕^a, 𝒢)` is a sheaf (Stacks 03EM). -/
 public abbrev EssImageAssociatedModuleQcohLocal : Prop :=
   ∀ (G : SheafOfModules.{u} (structureSheaf B S hS)) (I : Type (u + 1))
       (X : I → BigFppfOver B S hS), (topology B S hS).CoversTop X →
-      (∀ i, (G.over (X i)).HasGlobalPresentation) →
+      (∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (G.over (X i)))) →
     (associatedModuleQcoh B S hS).essImage G
 
 /-- **Stacks 03DX (1), essential surjectivity, for `τ = fppf`, over the globalization step.**
@@ -179,3 +181,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

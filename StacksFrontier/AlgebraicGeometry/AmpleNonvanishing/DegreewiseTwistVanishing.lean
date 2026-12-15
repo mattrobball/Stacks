@@ -49,7 +49,7 @@ theorem exists_iso_Q_obj_quasicoherentComplex_of_isAmple (h : HasDerivedCategory
       Nonempty (K ≅ (@DerivedCategory.Q X.Modules _ _ h).obj
         (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj G)) := by
-  let h₁ : HasDerivedCategory.{u} X.Modules := Scheme.Modules.hasDerivedCategory X
+  let h₁ : HasDerivedCategory.{u} X.Modules := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
   let E := StacksDraft.DerivedModel.modelEquiv h₁ h
   let K₁ : @DerivedCategory X.Modules _ _ h₁ := E.inverse.obj K
   have hK₁ : ∀ i : ℤ, (SheafOfModules.isQuasicoherent X.ringCatSheaf)

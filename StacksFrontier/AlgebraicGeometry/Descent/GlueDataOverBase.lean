@@ -54,6 +54,7 @@ over `S` glued along arbitrary opens.
 * [Stacks Project, Tag 01JB](https://stacks.math.columbia.edu/tag/01JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,6 +62,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A gluing datum of schemes over a base scheme `S`: a family of schemes `obj i` over `S`, an
 open subscheme `overlap i j` of `obj i` for each pair of indices, with `overlap i i` everything,
@@ -69,11 +71,11 @@ condition.
 
 Unlike `AlgebraicGeometry.Scheme.RelativeGlueData`, the overlaps are arbitrary opens of the
 pieces rather than preimages of the members of a cover of the base. -/
-structure GlueDataOverBase (S : Scheme.{u}) where
+structure GlueDataOverBase (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The index type of the family of pieces. -/
   J : Type u
   /-- The `i`-th piece. -/
-  obj : J → Scheme.{u}
+  obj : J → AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the `i`-th piece. -/
   proj : ∀ i, obj i ⟶ S
   /-- The part of the `i`-th piece that is glued to the `j`-th piece. -/
@@ -96,17 +98,17 @@ structure GlueDataOverBase (S : Scheme.{u}) where
 
 namespace GlueDataOverBase
 
-variable {S : Scheme.{u}} (D : GlueDataOverBase S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (D : GlueDataOverBase S)
 
 /-- The inclusion of the self-overlap of a piece is an isomorphism. -/
 instance isIso_overlap_self_ι (i : D.J) : IsIso (D.overlap i i).ι :=
-  isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
-    rw [Opens.opensRange_ι, D.overlap_self]
+  AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ <| by
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, D.overlap_self]
 
 /-- The intersection of two overlaps inside a piece, as the pullback of their inclusions. -/
 def overlapPullbackIso (i j k : D.J) :
     (D.overlap i j ⊓ D.overlap i k).toScheme ≅ pullback (D.overlap i j).ι (D.overlap i k).ι :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback
 
 /-- The first projection of the intersection of two overlaps, read through
 `AlgebraicGeometry.Scheme.GlueDataOverBase.overlapPullbackIso`. -/
@@ -114,7 +116,7 @@ def overlapPullbackIso (i j k : D.J) :
 lemma overlapPullbackIso_inv_fst (i j k : D.J) :
     (D.overlapPullbackIso i j k).inv ≫ (D.obj i).homOfLE inf_le_left =
       pullback.fst (D.overlap i j).ι (D.overlap i k).ι :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_inv_fst
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_inv_fst
 
 /-- The second projection of the intersection of two overlaps, read through
 `AlgebraicGeometry.Scheme.GlueDataOverBase.overlapPullbackIso`. -/
@@ -122,7 +124,7 @@ lemma overlapPullbackIso_inv_fst (i j k : D.J) :
 lemma overlapPullbackIso_hom_snd (i j k : D.J) :
     (D.overlapPullbackIso i j k).hom ≫ pullback.snd (D.overlap i j).ι (D.overlap i k).ι =
       (D.obj i).homOfLE inf_le_right :=
-  (isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_hom_snd
+  (AlgebraicGeometry.isPullback_opens_inf (D.overlap i j) (D.overlap i k)).isoPullback_hom_snd
 
 /-- The transition morphism on triple overlaps is determined by the one on double overlaps, so
 `AlgebraicGeometry.Scheme.GlueDataOverBase.t'` carries no information beyond the assertion that
@@ -139,7 +141,7 @@ lemma eq_t'_of_fac (i j k : D.J)
 /-- The absolute gluing datum underlying a gluing datum over a base: the overlaps are the
 prescribed opens, and the transition maps on triple overlaps are transported from the infimum
 presentation to the pullback presentation. -/
-@[implicit_reducible] def toGlueData : Scheme.GlueData.{u} where
+@[implicit_reducible] def toGlueData : AlgebraicGeometry.Scheme.GlueData.{u} where
   J := D.J
   U := D.obj
   V ij := (D.overlap ij.1 ij.2).toScheme
@@ -159,13 +161,13 @@ presentation to the pullback presentation. -/
   f_open i j := inferInstance
 
 /-- The scheme obtained by gluing the pieces of a gluing datum over a base. -/
-abbrev glued : Scheme.{u} := D.toGlueData.glued
+abbrev glued : AlgebraicGeometry.Scheme.{u} := D.toGlueData.glued
 
 /-- The `i`-th chart of the glued scheme. -/
 abbrev ι (i : D.J) : D.obj i ⟶ D.glued := D.toGlueData.ι i
 
 /-- Each chart of the glued scheme is an open immersion. -/
-instance isOpenImmersion_ι (i : D.J) : IsOpenImmersion (D.ι i) :=
+instance isOpenImmersion_ι (i : D.J) : AlgebraicGeometry.IsOpenImmersion (D.ι i) :=
   D.toGlueData.ι_isOpenImmersion i
 
 /-- The charts of the glued scheme cover it. -/
@@ -208,7 +210,7 @@ lemma ι_toBase (i : D.J) : D.ι i ≫ D.toBase = D.proj i :=
 /-- The structure morphism of the glued scheme sends a point of the `i`-th chart to its image
 under the structure morphism of the `i`-th piece. -/
 lemma toBase_ι_apply (i : D.J) (y : D.obj i) : D.toBase (D.ι i y) = D.proj i y := by
-  rw [← Scheme.Hom.comp_apply, D.ι_toBase]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, D.ι_toBase]
 
 /-- The `i`-th chart identifies the `(i, j)`-th overlap with the part of the `i`-th piece lying
 in the `j`-th chart. -/
@@ -221,14 +223,15 @@ piece which lands in the `j`-th chart of the glued scheme is exactly `overlap i 
 lemma preimage_opensRange_ι (i j : D.J) : D.ι i ⁻¹ᵁ (D.ι j).opensRange = D.overlap i j := by
   have hcomp : ((D.isPullback_ι i j).isoPullback.hom ≫
       pullback.fst (D.ι i) (D.ι j)).opensRange = D.ι i ⁻¹ᵁ (D.ι j).opensRange := by
-    rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Hom.opensRange_pullbackFst]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst]
   rw [← hcomp]
   refine TopologicalSpace.Opens.ext ?_
-  rw [Scheme.Hom.coe_opensRange, (D.isPullback_ι i j).isoPullback_hom_fst,
-    Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, (D.isPullback_ι i j).isoPullback_hom_fst,
+    AlgebraicGeometry.Scheme.Opens.range_ι]
 
 end GlueDataOverBase
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

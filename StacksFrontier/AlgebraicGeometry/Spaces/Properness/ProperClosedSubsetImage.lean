@@ -75,19 +75,21 @@ is a morphism of its own together with a commutativity hypothesis, as in the sou
 * [Stacks Project, Tag 0EP6](https://stacks.math.columbia.edu/tag/0EP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 add_to_stacks 0CZG AlgebraicGeometry.Space.isClosed_preimage_pointsMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Images of a closed subset along a universally closed restriction -/
 
@@ -290,7 +292,7 @@ theorem isProperOver_preimage_of_isProper (hX : IsAlgebraicSpace B S hS X)
   have hZalg : IsAlgebraicSpace B S hS Z.toFunctor :=
     hZdef ▸ isAlgebraicSpace_reducedClosedSubspace B S hS Y hY T hT
   set W := Z.preimage f with hWdef
-  have hsqW : IsPullback (Z.fromPreimage f) W.ι Z.ι f := Subfunctor.isPullback_preimage f Z
+  have hsqW : IsPullback (Z.fromPreimage f) W.ι Z.ι f := CategoryTheory.Subfunctor.isPullback_preimage f Z
   have hWalg : IsAlgebraicSpace B S hS W.toFunctor :=
     isAlgebraicSpace_of_isPullback hZalg hX hY.isSheaf hY.diagonal_representable hsqW
   have hsq : IsPullback
@@ -322,3 +324,4 @@ end Preimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

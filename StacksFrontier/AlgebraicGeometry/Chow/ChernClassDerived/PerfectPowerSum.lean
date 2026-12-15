@@ -70,20 +70,20 @@ attribute [local instance 10000] HasDerivedCategory.standard
 section Rank
 
 variable {X : Scheme.{u}} {E : DerivedCategory X.Modules}
-  (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+  (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
 
 /-- **The locus where the derived-fibre Euler characteristic of a perfect object is `n`**, an
 open subscheme, the Euler characteristic being locally constant (Stacks 0BDJ). -/
 def eulerLocus (n : ℤ) : X.Opens :=
-  ⟨{x | DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = n},
-    (DerivedFibreBetti.isLocallyConstant_chiDerivedFibre X E perfect).isOpen_fiber n⟩
+  ⟨{x | AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = n},
+    (AlgebraicGeometry.DerivedFibreBetti.isLocallyConstant_chiDerivedFibre X E perfect).isOpen_fiber n⟩
 
 /-- A point lies in `eulerLocus n` exactly when the derived-fibre Euler characteristic of `E` at
 it is `n`. -/
 theorem mem_eulerLocus {n : ℤ} {x : X} :
-    x ∈ eulerLocus perfect n ↔ DerivedFibreBetti.chiDerivedFibre X E
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = n :=
+    x ∈ eulerLocus perfect n ↔ AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect) x = n :=
   Iff.rfl
 
 /-- The family of the loci `eulerLocus n`, indexed in the universe of the scheme. -/
@@ -105,9 +105,9 @@ variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
 
 /-- The derived-fibre Euler characteristic of a zero object vanishes. -/
 theorem chiDerivedFibre_eq_zero_of_isZero {Z : Scheme.{u}} {F : DerivedCategory Z.Modules}
-    (hF : IsZero F) (hpc : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) F) (z : Z) :
-    DerivedFibreBetti.chiDerivedFibre Z F hpc z = 0 := by
-  rw [DerivedFibreBetti.chiDerivedFibre_apply]
+    (hF : IsZero F) (hpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) F) (z : Z) :
+    AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre Z F hpc z = 0 := by
+  rw [AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_apply]
   refine finsum_eq_zero_of_forall_eq_zero fun i ↦ ?_
   have := (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction
     (Z.fromSpecResidueField z).toLRSHom.toShHom).right_adjoint_additive
@@ -118,23 +118,23 @@ theorem chiDerivedFibre_eq_zero_of_isZero {Z : Scheme.{u}} {F : DerivedCategory 
       (Functor.map_isZero (DerivedCategory.homologyFunctor (Spec (Z.residueField z)).Modules i)
         (Functor.map_isZero (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (Z.fromSpecResidueField z).toLRSHom.toShHom) hF)))
-  rw [DerivedFibreBetti.derivedFiberBetti_apply, Module.finrank_zero_of_subsingleton]
+  rw [AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti_apply, Module.finrank_zero_of_subsingleton]
   simp
 
 /-- **The Euler characteristic on a rank locus of a presentation** is the alternating sum of the
 ranks of the terms of the presenting complex. -/
 theorem chiDerivedFibre_eq_sum_of_mem_complexRankLocus (H : EnvelopePresentation E) (ρ : ℤ →₀ ℕ)
     (y : complexRankLocus H.locallyBounded ρ) :
-    DerivedFibreBetti.chiDerivedFibre X E
-        (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)
+    AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X E
+        (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)
         (H.f.base ((complexRankLocus H.locallyBounded ρ).ι.base y)) =
       ∑ᶠ n : ℤ, (n.negOnePow : ℤ) * (ρ n : ℤ) := by
-  have hpc := DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect
+  have hpc := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect
   have hrank := isFiniteLocallyFreeOfRank_complexRankLocus H.locallyBounded ρ
   have e := H.pullbackRepresentation (complexRankLocus H.locallyBounded ρ).ι
-  have hpcf := DerivedFibreBetti.isPseudoCoherent_derivedPullback
+  have hpcf := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback
     ((complexRankLocus H.locallyBounded ρ).ι ≫ H.f) E hpc
-  have hpcP : RingedSpace.IsPseudoCoherent (X := (complexRankLocus H.locallyBounded
+  have hpcP : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (complexRankLocus H.locallyBounded
       ρ).toScheme.toRingedSpace)
       (DerivedCategory.Q.obj (pullbackComplex (complexRankLocus H.locallyBounded ρ).ι H.P)) := by
     obtain ⟨K, hK, ⟨w⟩⟩ := hpcf
@@ -147,11 +147,11 @@ theorem chiDerivedFibre_eq_sum_of_mem_complexRankLocus (H : EnvelopePresentation
     have := hrank i
     rw [h0] at this
     exact hi (isZero_of_isFiniteLocallyFreeOfRank_zero _)
-  have h1 := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback ((complexRankLocus
+  have h1 := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback ((complexRankLocus
       H.locallyBounded ρ).ι ≫ H.f) E hpc) y
-  have h2 := congrFun (DerivedFibreBetti.chiDerivedFibre_congr (complexRankLocus H.locallyBounded
+  have h2 := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_congr (complexRankLocus H.locallyBounded
       ρ).toScheme hpcf hpcP e) y
-  have h3 := DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank
+  have h3 := AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank
       (complexRankLocus H.locallyBounded ρ).toScheme
     (pullbackComplex (complexRankLocus H.locallyBounded ρ).ι H.P) hbounded ρ hrank hpcP y
   exact h1.symm.trans (h2.trans h3)
@@ -215,8 +215,8 @@ theorem res_perfectRankClass_eq_zero (hE : HasDefinedChernClasses E) {Z : Scheme
     TotalChowClass.res h rfl (perfectRankClass C sX hE) = 0 := by
   rw [res_perfectRankClass_of_range perfect C sX hE h rfl 0 ?_, zero_smul]
   rintro _ ⟨z, rfl⟩
-  have hchi := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback h E
-    (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)) z
+  have hchi := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback h E
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)) z
   exact (mem_eulerLocus perfect).mpr (hchi.symm.trans (chiDerivedFibre_eq_zero_of_isZero hzero _ z))
 
 end Rank
@@ -227,7 +227,7 @@ section PowerSum
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   {E : DerivedCategory X.Modules}
-  (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+  (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
   (hE : HasDefinedChernClasses E)
 
 /-- **The family `(P_p(E))_p` as one total class**: the class whose degree-`p` component is the
@@ -310,7 +310,7 @@ theorem chowCohomologyRestriction_perfectPowerSumComponent_eq_zero {Z : Scheme.{
         exact perfectChernClass_apply_eq_zero_of_isZero C _ hE' hzero i.pos
       · rfl
     rw [← TotalChowClass.res_rfl_apply]
-    have hres := map_newtonPowerSum (TotalChowClass.res h rfl) 0 (fun i ↦
+    have hres := AlgebraicGeometry.map_newtonPowerSum (TotalChowClass.res h rfl) 0 (fun i ↦
       TotalChowClass.homComponent (i : ℕ) (perfectChernClass C sX hE)) (p + 1)
     rw [hc, map_zero, newtonPowerSum_zero_family] at hres
     rw [TotalChowClass.newtonComponents, hres, TotalChowClass.zero_apply]

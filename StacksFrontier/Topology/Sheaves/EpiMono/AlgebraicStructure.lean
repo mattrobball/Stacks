@@ -60,6 +60,7 @@ recorded as in the source but is not needed.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe v u
@@ -270,3 +271,4 @@ theorem exists_unique_hom_of_stalkHom {𝓕 𝓖 : X.Presheaf S.C}
     simpa using NatTrans.congr_app hα U
 
 end ExactnessPoints
+end Stacks

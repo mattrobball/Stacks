@@ -70,6 +70,7 @@ The instances that make relative perfectness expressible are the ones constructe
 * [Stacks Project, Tag 0DKN](https://stacks.math.columbia.edu/tag/0DKN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -78,11 +79,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -103,7 +105,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
 
 /-- The base change `X_V ⟶ V` of `f` along an algebraic space `V` over `Y` is flat. This is the
 base-change stability of flatness, Stacks 03MO, at the cartesian square defining `X_V`. -/
@@ -186,3 +188,4 @@ theorem relativeDerivedHom_self_isAffineFinitePresentation_of
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

@@ -48,12 +48,14 @@ same section, for every `f ∈ F(M)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -63,10 +65,10 @@ attribute [local instance] hasSheafCompose_forget_ringCat
   FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R T : Type u} [CommRing R] [CommRing T] {π : R →+* T}
   {F : quasicoherentModules B S hS 𝒳 ⥤ ModuleCat.{u} R} {xT : 𝒳.val.val.obj}
-  {eT : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj xT) ≅ Spec (CommRingCat.of T)}
+  {eT : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj xT) ≅ AlgebraicGeometry.Spec (CommRingCat.of T)}
   (θ : F ⋙ ModuleCat.extendScalars π ≅ pointPullback B S hS 𝒳 xT eT)
 
 /-- **The sections of `x_T^* M` are spanned over `T` by the elements `θ(1 ⊗ f)`**, `f ∈ F(M)`,
@@ -90,7 +92,7 @@ theorem span_range_hom_app_one_tmul (M : quasicoherentModules B S hS 𝒳) :
     exact (congrArg (· ∈ _) (map_add (θ.hom.app M).hom z z')).mpr (Submodule.add_mem _ hz hz')
 
 variable {S' : Type u} [CommRing S'] {g : T →+* S'} {z : 𝒳.val.val.obj}
-  {e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z) ≅ Spec (CommRingCat.of S')}
+  {e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
   {χ : z ⟶ xT}
 
 /-- **Linear maps out of `z^* M` are determined on the restrictions of the `θ(1 ⊗ f)`**: for an
@@ -99,7 +101,7 @@ over `S'` by the restrictions along `χ` of the elements `θ(1 ⊗ f)`, `f ∈ F
 `S' ⊗_T x_T^* M ≅ z^* M`. -/
 theorem linearMap_ext_of_restrict_hom_app_one_tmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (M : quasicoherentModules B S hS 𝒳) {N : Type u} [AddCommGroup N] [Module S' N]
     (L₁ L₂ : (pointPullback B S hS 𝒳 z e).obj M →ₗ[S'] N)
     (h : ∀ f : F.obj M,
@@ -167,9 +169,9 @@ theorem eq_of_restrict_hom_app_one_tmul_eq (U : BigFppfOver B S hS)
     (c : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hc : IsAffineHom B S hS c) (hsm : IsSmooth B S hS c)
     (hsurj : IsSurjective B S hS c)
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     {z' : 𝒳.val.val.obj}
-    {e' : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z') ≅ Spec (CommRingCat.of S')}
+    {e' : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z') ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
     {χ' : z' ⟶ xT} (a b : z ≅ z')
     (ha : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ e'.hom = e.hom)
     (hb : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b.hom) ≫ e'.hom = e.hom)
@@ -191,7 +193,7 @@ theorem eq_of_restrict_hom_app_one_tmul_eq (U : BigFppfOver B S hS)
 natural transformation `F ⟶ z^* ⋙ restrictScalars κ` for `κ = g ∘ π : R ⟶ S'`. -/
 def restrictOneTmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) :
     F ⟶ pointPullback B S hS 𝒳 z e ⋙ ModuleCat.restrictScalars κ where
   app M := (ModuleCat.extendRestrictScalarsAdj π).unit.app (F.obj M) ≫
@@ -208,7 +210,7 @@ def restrictOneTmul
 /-- `restrictOneTmul` sends `f` to `θ(1 ⊗ f)|_z`. -/
 theorem restrictOneTmul_app_apply
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) (M : quasicoherentModules B S hS 𝒳) (f : F.obj M) :
     ((restrictOneTmul θ hχ κ hκ).app M).hom f =
       (M.obj.val.map χ.op).hom ((θ.hom.app M).hom ((1 : T) ⊗ₜ[R, π] f)) :=
@@ -219,7 +221,7 @@ an arrow `χ : z ⟶ x_T` of points over `Spec S' ⟶ Spec T` and `κ = g ∘ π
 (`AlgebraicGeometry.Stack.AlgebraicStacks.bijective_baseChangeOneTmul_app`). -/
 def baseChangeOneTmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) :
     F ⋙ ModuleCat.extendScalars κ ⟶ pointPullback B S hS 𝒳 z e :=
   Functor.whiskerRight (restrictOneTmul θ hχ κ hκ) (ModuleCat.extendScalars κ) ≫
@@ -231,7 +233,7 @@ def baseChangeOneTmul
 of scalars along `κ`, of the component of `restrictOneTmul` at `M`. -/
 theorem baseChangeOneTmul_app
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) (M : quasicoherentModules B S hS 𝒳) :
     (baseChangeOneTmul θ hχ κ hκ).app M =
       ((ModuleCat.extendRestrictScalarsAdj κ).homEquiv _ _).symm
@@ -242,7 +244,7 @@ theorem baseChangeOneTmul_app
 /-- The trivialization sends `s ⊗ f` to `s • θ(1 ⊗ f)|_z`. -/
 theorem baseChangeOneTmul_app_tmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) (M : quasicoherentModules B S hS 𝒳) (s : S')
     (f : F.obj M) :
     ((baseChangeOneTmul θ hχ κ hκ).app M).hom (s ⊗ₜ[R, κ] f) =
@@ -266,7 +268,7 @@ theorem baseChangeOneTmul_app_tmul
 `S' ⊗_T x_T^* M ≅ z^* M`. -/
 theorem bijective_baseChangeOneTmul_app
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) (M : quasicoherentModules B S hS 𝒳) :
     Function.Bijective ((baseChangeOneTmul θ hχ κ hκ).app M) := by
   subst hκ
@@ -286,7 +288,7 @@ theorem bijective_baseChangeOneTmul_app
 /-- The trivialization `F ⋙ extendScalars κ ⟶ z^*` is a natural isomorphism. -/
 instance isIso_baseChangeOneTmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) :
     IsIso (baseChangeOneTmul θ hχ κ hκ) :=
   haveI : ∀ M, IsIso ((baseChangeOneTmul θ hχ κ hκ).app M) := fun M =>
@@ -295,7 +297,7 @@ instance isIso_baseChangeOneTmul
 
 section Monoidal
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open _root_.CategoryTheory.MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 variable [F.LaxMonoidal] [NatTrans.IsMonoidal θ.hom]
 
@@ -306,7 +308,7 @@ theorem hom_app_one_tmul_ε :
   congrArg (fun k => k.hom (1 : T)) (NatTrans.IsMonoidal.unit (τ := θ.hom))
 
 /-- Maps out of `A' ⊗_A (M ⊗ N)` agree once they agree on the elements `1 ⊗ (m ⊗ n)`. -/
-theorem _root_.ModuleCat.ExtendScalars.hom_ext_tmul {A A' : Type u} [CommRing A] [CommRing A']
+theorem _root_.Stacks.ModuleCat.ExtendScalars.hom_ext_tmul {A A' : Type u} [CommRing A] [CommRing A']
     {φ : A →+* A'} {M N : ModuleCat.{u} A} {P : ModuleCat.{u} A'}
     {α β : (ModuleCat.extendScalars φ).obj (M ⊗ N) ⟶ P}
     (h : ∀ (m : M) (n : N),
@@ -317,7 +319,7 @@ theorem _root_.ModuleCat.ExtendScalars.hom_ext_tmul {A A' : Type u} [CommRing A]
     (ModuleCat.MonoidalCategory.tensor_ext fun m n => h m n)
 
 /-- `μ(1 ⊗ m, 1 ⊗ n) = 1 ⊗ (m ⊗ n)` for the tensorator of extension of scalars. -/
-theorem _root_.ModuleCat.extendScalars_μ_one_tmul_one_tmul {A A' : Type u} [CommRing A]
+theorem _root_.Stacks.ModuleCat.extendScalars_μ_one_tmul_one_tmul {A A' : Type u} [CommRing A]
     [CommRing A'] (φ : A →+* A') (X Y : ModuleCat.{u} A) (m : X) (n : Y) :
     (μ (ModuleCat.extendScalars φ) X Y).hom
         (((1 : A') ⊗ₜ[A, φ] m : (ModuleCat.extendScalars φ).obj X) ⊗ₜ
@@ -346,7 +348,7 @@ theorem hom_app_one_tmul_μ (X Y : quasicoherentModules B S hS 𝒳) (f : F.obj 
 /-- **The trivialization of `F` over `z` is an isomorphism of tensor functors.** -/
 instance isMonoidal_baseChangeOneTmul
     (hχ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ) ≫ eT.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom g))
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (κ : R →+* S') (hκ : κ = g.comp π) :
     NatTrans.IsMonoidal (baseChangeOneTmul θ hχ κ hκ) where
   unit := by
@@ -388,13 +390,13 @@ instance isMonoidal_baseChangeOneTmul
 /-- The comparison of the two trivializations over `z₁` and `z₂` is monoidal. -/
 private theorem isMonoidal_symm_trans_baseChangeOneTmul
     {g₁ g₂ : T →+* S'} {z₁ z₂ : 𝒳.val.val.obj}
-    {e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₁) ≅ Spec (CommRingCat.of S')}
-    {e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₂) ≅ Spec (CommRingCat.of S')}
+    {e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₁) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
+    {e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₂) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
     {χ₁ : z₁ ⟶ xT} {χ₂ : z₂ ⟶ xT}
     (hχ₁ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₁) ≫ eT.hom =
-      e₁.hom ≫ Spec.map (CommRingCat.ofHom g₁))
+      e₁.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₁))
     (hχ₂ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₂) ≫ eT.hom =
-      e₂.hom ≫ Spec.map (CommRingCat.ofHom g₂))
+      e₂.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₂))
     (hg : g₁.comp π = g₂.comp π) :
     NatTrans.IsMonoidal ((asIso (baseChangeOneTmul θ hχ₁ (g₁.comp π) rfl)).symm ≪≫
       asIso (baseChangeOneTmul θ hχ₂ (g₁.comp π) hg)).hom :=
@@ -413,17 +415,17 @@ which agree on `R`. Then there is a 2-arrow `a : z₁ ≅ z₂` over `Spec S'` s
 trivializations `S' ⊗_R F ≅ z_i^*` differ by an isomorphism of tensor functors, which comes from
 a 2-arrow by Stacks 0GRP. -/
 theorem exists_iso_restrict_hom_app_one_tmul_eq
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     {g₁ g₂ : T →+* S'} {z₁ z₂ : 𝒳.val.val.obj}
-    {e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₁) ≅ Spec (CommRingCat.of S')}
-    {e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₂) ≅ Spec (CommRingCat.of S')}
+    {e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₁) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
+    {e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z₂) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
     {χ₁ : z₁ ⟶ xT} {χ₂ : z₂ ⟶ xT}
     (hχ₁ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₁) ≫ eT.hom =
-      e₁.hom ≫ Spec.map (CommRingCat.ofHom g₁))
+      e₁.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₁))
     (hχ₂ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₂) ≫ eT.hom =
-      e₂.hom ≫ Spec.map (CommRingCat.ofHom g₂))
+      e₂.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₂))
     (hg : g₁.comp π = g₂.comp π) :
     ∃ (a : z₁ ≅ z₂) (_ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ e₂.hom =
         e₁.hom), ∀ (M : quasicoherentModules B S hS 𝒳) (f : F.obj M),
@@ -454,17 +456,17 @@ include θ in
 notation of `AlgebraicGeometry.Stack.AlgebraicStacks.exists_iso_restrict_hom_app_one_tmul_eq`, if
 the points `z₁, z₂` lie over `q₁, q₂ : Spec S' ⟶ S`, then `q₁ = q₂`. -/
 theorem eq_of_restrict_hom_app_one_tmul
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
-    {hR' : B.Contains (Spec (CommRingCat.of S'))} {q₁ q₂ : B.obj hR' ⟶ B.obj hS}
+    {hR' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of S'))} {q₁ q₂ : B.obj hR' ⟶ B.obj hS}
     {g₁ g₂ : T →+* S'} {z₁ z₂ : 𝒳.val.val.obj}
     (hz₁ : 𝒳.val.val.p.obj z₁ = Over.mk q₁) (hz₂ : 𝒳.val.val.p.obj z₂ = Over.mk q₂)
     {χ₁ : z₁ ⟶ xT} {χ₂ : z₂ ⟶ xT}
     (hχ₁ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₁) ≫ eT.hom =
-      (overSpecIso B S hS 𝒳 hz₁).hom ≫ Spec.map (CommRingCat.ofHom g₁))
+      (overSpecIso B S hS 𝒳 hz₁).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₁))
     (hχ₂ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map χ₂) ≫ eT.hom =
-      (overSpecIso B S hS 𝒳 hz₂).hom ≫ Spec.map (CommRingCat.ofHom g₂))
+      (overSpecIso B S hS 𝒳 hz₂).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₂))
     (hg : g₁.comp π = g₂.comp π) : q₁ = q₂ := by
   have := isMonoidal_symm_trans_baseChangeOneTmul θ hχ₁ hχ₂ hg
   exact (eq_and_exists_iso_pointPullbackTransportIso_eq B S hS hΔ hz₁ hz₂
@@ -478,44 +480,44 @@ end Monoidal
 factors through `Spec T ⟶ Spec R`, which is an effective epimorphism (fpqc descent of morphisms,
 Stacks 023Q, Mathlib's subcanonicity of the fpqc topology). -/
 @[sga "3 XI 3.9" "partial"]
-theorem _root_.AlgebraicGeometry.exists_spec_map_comp_eq_of_faithfullyFlat (R T : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.exists_spec_map_comp_eq_of_faithfullyFlat (R T : Type u)
     [CommRing R] [CommRing T] [Algebra R T] (hRT : (algebraMap R T).FaithfullyFlat)
-    {X : Scheme.{u}} (q : Spec (CommRingCat.of T) ⟶ X)
-    (h : Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+    {X : AlgebraicGeometry.Scheme.{u}} (q : AlgebraicGeometry.Spec (CommRingCat.of T) ⟶ X)
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         T →+* T ⊗[R] T)) ≫ q =
-      Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
         (Algebra.TensorProduct.includeRight : T →ₐ[R] T ⊗[R] T))) ≫ q) :
-    ∃ q' : Spec (CommRingCat.of R) ⟶ X,
-      Spec.map (CommRingCat.ofHom (algebraMap R T)) ≫ q' = q := by
-  obtain ⟨_, _⟩ := (flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R T))).2 hRT
-  suffices key : ∀ {Z : Scheme.{u}} (g₁ g₂ : Z ⟶ Spec (CommRingCat.of T)),
-      g₁ ≫ Spec.map (CommRingCat.ofHom (algebraMap R T)) =
-        g₂ ≫ Spec.map (CommRingCat.ofHom (algebraMap R T)) → g₁ ≫ q = g₂ ≫ q from
+    ∃ q' : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ X,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)) ≫ q' = q := by
+  obtain ⟨_, _⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap R T))).2 hRT
+  suffices key : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g₁ g₂ : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of T)),
+      g₁ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)) =
+        g₂ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)) → g₁ ≫ q = g₂ ≫ q from
     ⟨EffectiveEpi.desc _ q key, EffectiveEpi.fac _ q key⟩
   intro Z g₁ g₂ hg
-  have e₁ : g₁ = (pullback.lift g₁ g₂ hg ≫ (pullbackSpecIso R T T).hom) ≫
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+  have e₁ : g₁ = (pullback.lift g₁ g₂ hg ≫ (AlgebraicGeometry.pullbackSpecIso R T T).hom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         T →+* T ⊗[R] T)) := by
-    rw [Category.assoc, pullbackSpecIso_hom_fst, pullback.lift_fst]
-  have e₂ : g₂ = (pullback.lift g₁ g₂ hg ≫ (pullbackSpecIso R T T).hom) ≫
-      Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_fst, pullback.lift_fst]
+  have e₂ : g₂ = (pullback.lift g₁ g₂ hg ≫ (AlgebraicGeometry.pullbackSpecIso R T T).hom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
         (Algebra.TensorProduct.includeRight : T →ₐ[R] T ⊗[R] T))) := by
-    rw [Category.assoc, pullbackSpecIso_hom_snd, pullback.lift_snd]
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_snd, pullback.lift_snd]
   exact (congrArg (· ≫ q) e₁).trans ((Category.assoc _ _ _).trans ((congrArg
-    ((pullback.lift g₁ g₂ hg ≫ (pullbackSpecIso R T T).hom) ≫ ·) h).trans
+    ((pullback.lift g₁ g₂ hg ≫ (AlgebraicGeometry.pullbackSpecIso R T T).hom) ≫ ·) h).trans
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ q) e₂.symm))))
 
 section Descend
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open _root_.CategoryTheory.MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 /-- Restriction along an arrow `φ : y ⟶ x` of points over `Spec S' ⟶ Spec T` is semilinear. -/
 theorem restrict_smul {x y : 𝒳.val.val.obj}
-    {ex : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of T)}
-    {ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of S')}
+    {ex : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of T)}
+    {ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of S')}
     {φ : y ⟶ x}
     (hφ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ) ≫ ex.hom =
-      ey.hom ≫ Spec.map (CommRingCat.ofHom g))
+      ey.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
     (M : quasicoherentModules B S hS 𝒳) (t : T) (m : (pointPullback B S hS 𝒳 x ex).obj M) :
     (M.obj.val.map φ.op).hom (t • m) =
       g t • (show (pointPullback B S hS 𝒳 y ey).obj M from (M.obj.val.map φ.op).hom m) :=
@@ -525,7 +527,7 @@ end Descend
 
 section DescendIso
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 variable [F.Monoidal] [NatTrans.IsMonoidal θ.hom]
 
@@ -536,22 +538,22 @@ Stacks 0GRQ).** Let `ψ : x_T ⟶ x` be an arrow to a point `x` over `Spec R`, l
 identity which carries `θ(1 ⊗ f)|_{y₁}` to `θ(1 ⊗ f)|_{y₂}` and is compatible with `ψ`
 (`a⁻¹ ≫ φ₁ ≫ ψ = φ₂ ≫ ψ`). Then `F ≅ x^*` as tensor functors. -/
 theorem exists_iso_pointPullback_of_gluing (hπ : π.FaithfullyFlat) {x : 𝒳.val.val.obj}
-    {e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R)}
+    {e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R)}
     {ψ : xT ⟶ x}
     (hψ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ) ≫ e.hom =
-      eT.hom ≫ Spec.map (CommRingCat.ofHom π)) :
+      eT.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom π)) :
     letI := π.toAlgebra
     ∀ {y₁ y₂ : 𝒳.val.val.obj}
       {e₁ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y₁) ≅
-        Spec (CommRingCat.of (T ⊗[R] T))}
+        AlgebraicGeometry.Spec (CommRingCat.of (T ⊗[R] T))}
       {e₂ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y₂) ≅
-        Spec (CommRingCat.of (T ⊗[R] T))}
+        AlgebraicGeometry.Spec (CommRingCat.of (T ⊗[R] T))}
       {φ₁ : y₁ ⟶ xT} {φ₂ : y₂ ⟶ xT}
       (_ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ₁) ≫ eT.hom =
-        e₁.hom ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+        e₁.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
           T →+* T ⊗[R] T)))
       (_ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ₂) ≫ eT.hom =
-        e₂.hom ≫ Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
+        e₂.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
           (Algebra.TensorProduct.includeRight : T →ₐ[R] T ⊗[R] T))))
       (a : y₁ ≅ y₂)
       (_ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ e₂.hom = e₁.hom)
@@ -567,9 +569,9 @@ theorem exists_iso_pointPullback_of_gluing (hπ : π.FaithfullyFlat) {x : 𝒳.v
       CommRingCat.ofHom (algebraMap R (T ⊗[R] T)) :=
     CommRingCat.hom_ext (RingHom.ext (Algebra.TensorProduct.includeRight (A := T)).commutes)
   have hκ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ ≫ ψ)) ≫ e.hom =
-      e₂.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R (T ⊗[R] T))) := by
+      e₂.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (T ⊗[R] T))) := by
     rw [Functor.map_comp, Functor.map_comp, Category.assoc, hψ, ← Category.assoc, hφ₂,
-      Category.assoc, ← Spec.map_comp, hring]
+      Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hring]
   obtain ⟨eL, heL⟩ : ∃ eL : (T ⊗[R] T) ≃ₗ[R] (ModuleCat.restrictScalars
       (algebraMap R (T ⊗[R] T))).obj (ModuleCat.of (T ⊗[R] T) (T ⊗[R] T)), ∀ s, eL s = s :=
     ⟨{ toFun := fun s => s, invFun := fun s => s, map_add' := fun _ _ => rfl,
@@ -730,3 +732,4 @@ theorem restrict_hom_app_one_tmul_trans {z₁ z₂ z₃ : 𝒳.val.val.obj} {χ�
 end GluingCondition
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

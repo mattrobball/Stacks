@@ -52,6 +52,7 @@ therefore the identity isomorphism.
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -59,10 +60,11 @@ noncomputable section
 universe u v w
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {ι : Type v} {J : Type w} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {J : Type w} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- A descent datum relative to a family is a descent datum relative to the family reindexed
 along a map of index types. -/
@@ -105,7 +107,7 @@ lemma ofArrows_reindex (e : J ≃ ι) :
     exact Presieve.ofArrows.mk j
 
 /-- A constant one-member family generates the presieve consisting of that single morphism. -/
-lemma ofArrows_const_eq_singleton {J : Type w} [Nonempty J] {S X : Scheme.{u}} (f : X ⟶ S) :
+lemma ofArrows_const_eq_singleton {J : Type w} [Nonempty J] {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     CategoryTheory.Presieve.ofArrows (fun _ : J ↦ X) (fun _ ↦ f) =
       CategoryTheory.Presieve.singleton f := by
   funext Y
@@ -143,18 +145,19 @@ theorem isFamilyEffective_of_reindex (e : J ≃ ι) {D : DescentData f}
 end AlgebraicGeometry.DescentData
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Effective descent for affine morphisms along a surjective flat quasi-compact morphism onto
 an affine scheme.** A descent datum relative to such a morphism whose structure morphism is
 affine is effective. -/
 @[sga "3 X 5.4" "special case"]
-theorem isEffective_of_isAffineHom_of_affineBase {S X : Scheme.{u}} [IsAffine S] {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
-    (haff : IsAffineHom D.over.hom) : DescentData.IsEffective D := by
+theorem isEffective_of_isAffineHom_of_affineBase {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
+    (haff : AlgebraicGeometry.IsAffineHom D.over.hom) : DescentData.IsEffective D := by
   have hcov : Presieve.ofArrows (fun _ : ULift.{u} Unit ↦ X) (fun _ ↦ f) ∈
-      Scheme.fpqcPrecoverage S := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage S := by
     rw [DescentData.ofArrows_const_eq_singleton]
     exact f.singleton_mem_fpqcPrecoverage
   have hfam := DescentData.isFamilyEffective_of_isAffineHom_of_affineBase
@@ -168,3 +171,4 @@ end AlgebraicGeometry.DescentDatum
 end
 
 end
+end Stacks

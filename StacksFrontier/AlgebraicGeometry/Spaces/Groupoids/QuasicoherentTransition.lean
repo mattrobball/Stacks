@@ -52,9 +52,10 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 0447](https://stacks.math.columbia.edu/tag/0447)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -139,8 +140,9 @@ theorem epi_map_of_eq_comp₃_comp₃ {E : Type*} [Category E] (Φ : D ⥤ E)
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {A : AlgebraicSpaces 𝒞 S hS}
 
 namespace GroupoidInAlgebraicSpaces
@@ -259,7 +261,7 @@ theorem modulePullback_map_comp_five {X Y : AlgebraicSpaces 𝒞 S hS} (q : X �
 theorem modulePullback_map_comp₃_comp₃ {X Y : AlgebraicSpaces 𝒞 S hS} (q : X ⟶ Y)
     {M₀ M₁ M₂ M₃ M₄ M₅ : Modules.{u, u} 𝒞 S hS Y.obj Y.property}
     (a : M₀ ⟶ M₁) (f : M₁ ⟶ M₂) (c : M₂ ⟶ M₃) (d : M₃ ⟶ M₄) (e : M₄ ⟶ M₅) :
-    (modulePullback 𝒞 S hS q).map (comp₃ a (comp₃ f c d) e) =
+    (modulePullback 𝒞 S hS q).map (CategoryTheory.comp₃ a (CategoryTheory.comp₃ f c d) e) =
       (modulePullback 𝒞 S hS q).map a ≫ (modulePullback 𝒞 S hS q).map f ≫
         (modulePullback 𝒞 S hS q).map c ≫ (modulePullback 𝒞 S hS q).map d ≫
         (modulePullback 𝒞 S hS q).map e :=
@@ -286,8 +288,8 @@ theorem isSplitMono_map_groupoidPullbackTransition_iff (M : QuasicoherentModule 
     IsSplitMono ((modulePullback 𝒞 S hS q).map
         (groupoidPullbackTransition 𝒞 S hS G M.F.obj M.alpha f)) ↔
       IsSplitMono ((modulePullback 𝒞 S hS (q ≫ f)).map M.alpha) := by
-  simp only [groupoidPullbackTransition, Functor.map_comp, isSplitMono_iso_comp_iff]
-  exact isSplitMono_map_iff_of_natIso (modulePullbackCompIso 𝒞 S hS q f) M.alpha
+  simp only [groupoidPullbackTransition, Functor.map_comp, CategoryTheory.isSplitMono_iso_comp_iff]
+  exact CategoryTheory.isSplitMono_map_iff_of_natIso (modulePullbackCompIso 𝒞 S hS q f) M.alpha
 
 /-- The epimorphism form of
 `AlgebraicGeometry.Space.QuasicoherentModule.isIso_map_groupoidPullbackTransition_iff`. -/
@@ -298,7 +300,7 @@ theorem epi_map_groupoidPullbackTransition_iff (M : QuasicoherentModule 𝒞 S h
       Epi ((modulePullback 𝒞 S hS (q ≫ f)).map M.alpha) := by
   simp only [groupoidPullbackTransition, Functor.map_comp]
   rw [epi_comp_iff_of_epi, epi_comp_iff_of_isIso]
-  exact epi_map_iff_of_natIso (modulePullbackCompIso 𝒞 S hS q f) M.alpha
+  exact CategoryTheory.epi_map_iff_of_natIso (modulePullbackCompIso 𝒞 S hS q f) M.alpha
 
 /-- The inverse image of the transition morphism along a morphism factoring through the unit
 arrow is an isomorphism: this is the unit condition of Stacks 0441. -/
@@ -320,7 +322,7 @@ theorem isSplitMono_map_comp_firstArrow (M : QuasicoherentModule 𝒞 S hS G)
     (h : IsIso ((modulePullback 𝒞 S hS (q ≫ G.comp)).map M.alpha)) :
     IsSplitMono ((modulePullback 𝒞 S hS (q ≫ firstArrow G)).map M.alpha) :=
   (isSplitMono_map_groupoidPullbackTransition_iff M q (firstArrow G)).mp
-    (isSplitMono_map_of_eq_comp₃_comp₃ (modulePullback 𝒞 S hS q)
+    (CategoryTheory.isSplitMono_map_of_eq_comp₃_comp₃ (modulePullback 𝒞 S hS q)
       (pullbackTransport M.F.obj (comp_comp_target G))
       (groupoidPullbackTransition 𝒞 S hS G M.F.obj M.alpha (firstArrow G))
       (pullbackTransport M.F.obj (firstArrow_comp_source G))
@@ -335,7 +337,7 @@ theorem epi_map_comp_secondArrow (M : QuasicoherentModule 𝒞 S hS G)
     (h : IsIso ((modulePullback 𝒞 S hS (q ≫ G.comp)).map M.alpha)) :
     Epi ((modulePullback 𝒞 S hS (q ≫ secondArrow G)).map M.alpha) :=
   (epi_map_groupoidPullbackTransition_iff M q (secondArrow G)).mp
-    (epi_map_of_eq_comp₃_comp₃ (modulePullback 𝒞 S hS q)
+    (CategoryTheory.epi_map_of_eq_comp₃_comp₃ (modulePullback 𝒞 S hS q)
       (pullbackTransport M.F.obj (comp_comp_target G))
       (groupoidPullbackTransition 𝒞 S hS G M.F.obj M.alpha (firstArrow G))
       (pullbackTransport M.F.obj (firstArrow_comp_source G))
@@ -365,3 +367,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

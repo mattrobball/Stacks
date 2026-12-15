@@ -133,15 +133,17 @@ site of an algebraic space over `Scheme.{u}`; this is the universe of the morphi
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (π : X ⟶ Y)
 
 /-- The lifts of a geometric point `y` of `Y` to `X` along `π`: the sections of `X` over the
@@ -180,7 +182,7 @@ injective because the Yoneda embedding and the functor to schemes are faithful. 
 theorem finite_geometricLifts (hπ : IsFinite B S hS π.hom)
     (y : GeometricPoint B S hS Y.obj) :
     Finite (GeometricLifts B S hS π y) := by
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj y.val.siteObject) := by
+  have hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj y.val.siteObject) := by
     dsimp [FieldValuedPoint.siteObject, BigFppfOver.toScheme, BigFppfSite.obj]
     infer_instance
   obtain ⟨V, p, i, hV, hfin, sq⟩ :=
@@ -481,13 +483,13 @@ them. -/
 the small étale site of the target: the sheaf whose stalk Stacks 03QP computes, hence the sheaf
 whose stalk is the source of `AlgebraicGeometry.finitePushforwardStalkToProduct`. -/
 @[sga "4½ Arcata 2.3.3"]
-abbrev smallEtaleSchemeDirectImage {B' : _root_.AlgebraicGeometry.BigEtaleSite.{u}}
+abbrev smallEtaleSchemeDirectImage {B' : BigEtaleSite.{u}}
     {V W : B'.Scheme} (p : V ⟶ W)
-    (G : Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology B' V.obj V.property) (Type (u + 1))) :
-    Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology B' W.obj W.property) (Type (u + 1)) :=
-  ((_root_.AlgebraicGeometry.smallEtaleBaseChange B' p).sheafPushforwardContinuous (Type (u + 1))
-    (_root_.AlgebraicGeometry.SmallEtale.topology B' W.obj W.property)
-    (_root_.AlgebraicGeometry.SmallEtale.topology B' V.obj V.property)).obj G
+    (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B' V.obj V.property) (Type (u + 1))) :
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B' W.obj W.property) (Type (u + 1)) :=
+  ((smallEtaleBaseChange B' p).sheafPushforwardContinuous (Type (u + 1))
+    (AlgebraicGeometry.SmallEtale.topology B' W.obj W.property)
+    (AlgebraicGeometry.SmallEtale.topology B' V.obj V.property)).obj G
 
 /-- The scheme on which the stalk at a geometric point `y` of `Y` is read after the reduction to
 schemes: the scheme underlying the chart of `AlgebraicGeometry.Space.chartStalkPresentation` at
@@ -506,7 +508,7 @@ abbrev chartBaseScheme (y : GeometricPoint B S hS Y.obj) : (associatedBigEtaleSi
 read after the reduction to schemes: the point of
 `AlgebraicGeometry.Space.chartStalkPresentation` at `y`. -/
 abbrev chartBasePoint (y : GeometricPoint B S hS Y.obj) :
-    _root_.AlgebraicGeometry.GeometricPoint (chartBaseScheme B S hS y).obj :=
+    AlgebraicGeometry.GeometricPoint (chartBaseScheme B S hS y).obj :=
   (chartStalkPresentation B S hS Y.obj Y.property y).point
 
 /-- **The reduction of Stacks 0DK3 to Stacks 03QP at a geometric point, as a datum.** A
@@ -549,7 +551,7 @@ structure PushforwardStalkSchemeComparison (y : GeometricPoint B S hS Y.obj)
     ((associatedBigEtaleSite B).inclusion.map schemeMap)
   /-- The sheaf of sets on the small étale site of `schemeSource` presenting `F`; in the source's
   proof, the restriction of `F`. -/
-  schemeSheaf : Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  schemeSheaf : Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     schemeSource.obj schemeSource.property) (Type (u + 1))
   /-- The index set of the product is the scheme-theoretic one: the lifts of `y` to `X` are the
   lifts of the chart point along `schemeMap`. For a cartesian square the corresponding statement
@@ -562,7 +564,7 @@ structure PushforwardStalkSchemeComparison (y : GeometricPoint B S hS Y.obj)
   point, of the direct image of `schemeSheaf`. The corresponding statement for a stalk of a sheaf
   on `Y_étale` itself is `AlgebraicGeometry.Space.chartEtaleStalkIso`. -/
   baseStalkEquiv : stalkSet y ((smallToposMorphism B S hS π).pushforward.obj F).obj ≃
-    _root_.AlgebraicGeometry.etaleStalk (associatedBigEtaleSite B)
+    etaleStalk (associatedBigEtaleSite B)
       (chartBaseScheme B S hS y).obj (chartBaseScheme B S hS y).property (chartBasePoint B S hS y)
       (smallEtaleSchemeDirectImage schemeMap schemeSheaf).obj
   /-- The stalk of `F` at a lift of `y` is the scheme-theoretic étale stalk of `schemeSheaf` at
@@ -570,9 +572,9 @@ structure PushforwardStalkSchemeComparison (y : GeometricPoint B S hS Y.obj)
   on `X_étale` is again `AlgebraicGeometry.Space.chartEtaleStalkIso`. -/
   liftStalkEquiv (v : GeometricLifts B S hS π y) :
     stalkSet (geometricLiftPoint B S hS π y v) F.obj ≃
-      _root_.AlgebraicGeometry.etaleStalk (associatedBigEtaleSite B)
+      etaleStalk (associatedBigEtaleSite B)
         schemeSource.obj schemeSource.property
-        (_root_.AlgebraicGeometry.geometricPointLift
+        (geometricPointLift
           ((associatedBigEtaleSite B).inclusion.map schemeMap) (chartBasePoint B S hS y)
           (indexEquiv v))
         schemeSheaf.obj
@@ -584,9 +586,10 @@ structure PushforwardStalkSchemeComparison (y : GeometricPoint B S hS Y.obj)
   comparison (z : stalkSet y ((smallToposMorphism B S hS π).pushforward.obj F).obj)
       (v : GeometricLifts B S hS π y) :
     liftStalkEquiv v (stalkPushforwardToProduct B S hS π y F z v) =
-      _root_.AlgebraicGeometry.finitePushforwardStalkToProduct (associatedBigEtaleSite B)
+      finitePushforwardStalkToProduct (associatedBigEtaleSite B)
         schemeMap (chartBasePoint B S hS y) schemeSheaf (baseStalkEquiv z) (indexEquiv v)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

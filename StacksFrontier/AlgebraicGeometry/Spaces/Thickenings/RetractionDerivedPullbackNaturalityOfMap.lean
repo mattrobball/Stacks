@@ -26,18 +26,20 @@ The constructions `G2` and `χ` of Stacks 0DLL take a ring map
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe d d' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms into a base-changed chart agree as soon as their cartesian projections to the
 chart do. -/
@@ -318,7 +320,7 @@ theorem thickeningRetractionRingMap_eq_sharp_comp :
       thickeningRetractionChartMap B S hS hqV hqW (rfl : H ≫ qV = H ≫ qV) U.unop :=
     chartBaseChangeCompComparison_comp_snd B S hS H qV hH hqV hqW U.unop
   refine (thickeningRetractionRingMap_app_apply B S hS hqV hqW rfl U x).trans ?_
-  refine (congrArg (fun m => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom x)
+  refine (congrArg (fun m => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom x)
     hm.symm).trans ?_
   exact Γ_map_toScheme_comp_apply B S hS _ _ x
 
@@ -379,8 +381,8 @@ section Naturality
 
 open Deformation.Artin Deformation.ComplexLift Stacks.TensorByBaseModule
 
-variable {B S hS} {k : Type u} [CommRing k] {toS : Spec (.of k) ⟶ S}
-  {hk : B.Contains (Spec (.of k))}
+variable {B S hS} {k : Type u} [CommRing k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ S}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
   {V W : SiteModule k B}
   {X X'V X'W : AlgebraicSpaces B S hS} {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
   {iV : X ⟶ X'V} (hiV : IsThickeningHom B S hS iV)
@@ -516,3 +518,4 @@ end Naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

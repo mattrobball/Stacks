@@ -27,9 +27,10 @@ second is the description of the forms on the cone vanishing on the zero section
 * `Cech.WeightedVariables.mem_posPart_iff`: **the two positive parts agree.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open KaehlerDifferential LaurentPolynomial Polynomial
+open _root_.KaehlerDifferential _root_.LaurentPolynomial _root_.Polynomial
 
 attribute [local instance] instVAddNatIntGradedLocalizedModule
 
@@ -51,23 +52,23 @@ variable {A : Type u} [CommRing A] [Algebra R A]
 `g`. -/
 instance isLocalizedModule_mapExteriorPower_away (g : A) :
     IsLocalizedModule (Submonoid.powers g)
-      (mapExteriorPower R A (Localization.Away g) a) :=
+      (KaehlerDifferential.mapExteriorPower R A (Localization.Away g) a) :=
   IsLocalization.isLocalizedModule_of_exteriorPower (Localization.Away g)
-    (map R R A (Localization.Away g)) a (Submonoid.powers g)
-    ((mapExteriorPower R A (Localization.Away g) a).restrictScalars A)
-    (mapExteriorPower_ιMulti R A (Localization.Away g) a)
+    (KaehlerDifferential.map R R A (Localization.Away g)) a (Submonoid.powers g)
+    ((KaehlerDifferential.mapExteriorPower R A (Localization.Away g) a).restrictScalars A)
+    (KaehlerDifferential.mapExteriorPower_ιMulti R A (Localization.Away g) a)
 
 /-- **The localization of the forms of `A` at `g` is the module of forms of `A_g`.** -/
 def locFormsEquiv (g : A) :
     LocalizedModule (Submonoid.powers g) (⋀[A]^a (Ω[A⁄R])) ≃ₗ[A]
       ⋀[Localization.Away g]^a (Ω[Localization.Away g⁄R]) :=
-  IsLocalizedModule.iso (Submonoid.powers g) (mapExteriorPower R A (Localization.Away g) a)
+  IsLocalizedModule.iso (Submonoid.powers g) (KaehlerDifferential.mapExteriorPower R A (Localization.Away g) a)
 
 /-- The identification on a fraction `x / s` is `s⁻¹ · x`. -/
 theorem locFormsEquiv_mk (g : A) (x : ⋀[A]^a (Ω[A⁄R])) (s : Submonoid.powers g) :
     locFormsEquiv a g (LocalizedModule.mk x s) =
       (Localization.mk 1 s : Localization.Away g) •
-        mapExteriorPower R A (Localization.Away g) a x := by
+        KaehlerDifferential.mapExteriorPower R A (Localization.Away g) a x := by
   rw [locFormsEquiv, IsLocalizedModule.iso_apply_mk, Module.End.algebraMap_isUnit_inv_apply_eq_iff,
     ← algebraMap_smul (Localization.Away g) (s : A), smul_smul,
     ← Localization.mk_one_eq_algebraMap, Localization.mk_mul, mul_one, one_mul,
@@ -93,14 +94,14 @@ theorem formsₛₗ_symm_smul_mapExteriorPower_mem (p : ℕ) {d : ℕ}
     (hc : Λ.symm (Localization.mk 1 ⟨g ^ k, k, rfl⟩) =
       LaurentPolynomial.C c * LaurentPolynomial.T (-((k : ℤ) * d)))
     {e : ℤ} {x : ⋀[A]^p (Ω[A⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent gr p (e + k • (d : ℤ))) :
-    formsₛₗ Λ.symm.toAlgHom p ((Localization.mk 1 ⟨g ^ k, k, rfl⟩ : Localization.Away g) •
-      mapExteriorPower R A (Localization.Away g) p x) ∈ LaurentDeRham.weightComponent R E e p := by
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p (e + k • (d : ℤ))) :
+    KaehlerDifferential.formsₛₗ Λ.symm.toAlgHom p ((Localization.mk 1 ⟨g ^ k, k, rfl⟩ : Localization.Away g) •
+      KaehlerDifferential.mapExteriorPower R A (Localization.Away g) p x) ∈ LaurentDeRham.weightComponent R E e p := by
   rw [map_smulₛₗ]
-  have hω : formsₛₗ Λ.symm.toAlgHom p (mapExteriorPower R A (Localization.Away g) p x) ∈
+  have hω : KaehlerDifferential.formsₛₗ Λ.symm.toAlgHom p (KaehlerDifferential.mapExteriorPower R A (Localization.Away g) p x) ∈
       LaurentDeRham.weightComponent R E (e + k • (d : ℤ)) p := by
-    rw [← formsₛₗ_toAlgHom, formsₛₗ_comp]
-    exact formsₛₗ_mem_gradedDifferentialFormComponent _ (fun w b hb => hmap w b hb) hx
+    rw [← KaehlerDifferential.formsₛₗ_toAlgHom, KaehlerDifferential.formsₛₗ_comp]
+    exact KaehlerDifferential.formsₛₗ_mem_gradedDifferentialFormComponent _ (fun w b hb => hmap w b hb) hx
   have hc' : ((Λ.symm.toAlgHom : Localization.Away g →+* E[T;T⁻¹])
       (Localization.mk 1 ⟨g ^ k, k, rfl⟩)) =
       LaurentPolynomial.C c * LaurentPolynomial.T (-((k : ℤ) * d)) := hc
@@ -109,15 +110,15 @@ theorem formsₛₗ_symm_smul_mapExteriorPower_mem (p : ℕ) {d : ℕ}
     (-((k : ℤ) * d)) p).le ⟨_, hω, rfl⟩
   have hdeg : -((k : ℤ) * d) + (e + k • (d : ℤ)) = e := by rw [nsmul_eq_mul]; ring
   rw [hdeg] at hT
-  exact smul_mem_gradedDifferentialFormComponent
+  exact KaehlerDifferential.smul_mem_gradedDifferentialFormComponent
     (fun hi hj' => SetLike.mul_mem_graded hi hj') (LaurentDeRham.C_mem_weightGrading R E c) hT
 
-variable {𝒜 : ℕ → Submodule R A} [GradedAlgebra 𝒜]
+variable {𝒜 : ℕ → Submodule R A} [_root_.GradedAlgebra 𝒜]
 
 /-- **A homogeneous element of weight `e` of the localized forms is a form of weight `e` on the
 Laurent model.** -/
 theorem formsₛₗ_symm_locFormsEquiv_mem (p : ℕ)
-    [SetLike.GradedSMul 𝒜 fun e : ℤ => gradedDifferentialFormComponent gr p e] {d : ℕ}
+    [SetLike.GradedSMul 𝒜 fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e] {d : ℕ}
     (hg : g ∈ 𝒜 d)
     (hmap : ∀ w b, b ∈ gr w →
       Λ.symm (algebraMap A (Localization.Away g) b) ∈ LaurentDeRham.weightGrading R E w)
@@ -125,8 +126,8 @@ theorem formsₛₗ_symm_locFormsEquiv_mem (p : ℕ)
       LaurentPolynomial.C c * LaurentPolynomial.T (-((k : ℤ) * d)))
     {e : ℤ} {z : LocalizedModule (Submonoid.powers g) (⋀[A]^p (Ω[A⁄R]))}
     (hz : z ∈ Stacks.GradedLocalization.gradedPiece 𝒜
-      (fun e : ℤ => gradedDifferentialFormComponent gr p e) g e) :
-    formsₛₗ Λ.symm.toAlgHom p (locFormsEquiv p g z) ∈ LaurentDeRham.weightComponent R E e p := by
+      (fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e) g e) :
+    KaehlerDifferential.formsₛₗ Λ.symm.toAlgHom p (locFormsEquiv p g z) ∈ LaurentDeRham.weightComponent R E e p := by
   obtain ⟨k, x, hx, rfl⟩ := (Stacks.GradedLocalization.mem_gradedPiece_iff 𝒜 _ hg e z).1 hz
   obtain ⟨c, hc⟩ := hcoef k
   rw [locFormsEquiv_mk]
@@ -137,12 +138,12 @@ forms of positive weight. -/
 theorem formsₛₗ_symm_mem_iSup_of_mem_posForms (p : ℕ) {η : ⋀[Localization.Away g]^p
       (Ω[Localization.Away g⁄R])}
     (hη : η ∈ PolynomialDeRham.Chart.posForms Λ p) :
-    formsₛₗ Λ.symm.toAlgHom p η ∈
+    KaehlerDifferential.formsₛₗ Λ.symm.toAlgHom p η ∈
       ⨆ k : ℕ, LaurentDeRham.weightComponent R E ((k + 1 : ℕ) : ℤ) p := by
   induction hη using Submodule.iSup_induction' with
   | mem k η hη =>
       obtain ⟨ζ, hζ, rfl⟩ := hη
-      rw [formsₗ_apply, formsₛₗ_symm_apply]
+      rw [KaehlerDifferential.formsₗ_apply, KaehlerDifferential.formsₛₗ_symm_apply]
       exact Submodule.mem_iSup_of_mem k hζ
   | zero =>
       rw [map_zero]
@@ -194,8 +195,8 @@ theorem mem_iSup_of_map_mem_iSup {M N : Type*} [AddCommGroup M] [AddCommGroup N]
 /-- **The positive part of the localized forms is the space of forms of positive weight on the
 Laurent model.** -/
 theorem mem_iSup_gradedPiece_iff (p : ℕ)
-    [SetLike.GradedSMul 𝒜 fun e : ℤ => gradedDifferentialFormComponent gr p e]
-    [DirectSum.Decomposition fun e : ℤ => gradedDifferentialFormComponent gr p e] {d : ℕ}
+    [SetLike.GradedSMul 𝒜 fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e]
+    [DirectSum.Decomposition fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e] {d : ℕ}
     (hg : g ∈ 𝒜 d)
     (hmap : ∀ w b, b ∈ gr w →
       Λ.symm (algebraMap A (Localization.Away g) b) ∈ LaurentDeRham.weightGrading R E w)
@@ -203,17 +204,17 @@ theorem mem_iSup_gradedPiece_iff (p : ℕ)
       LaurentPolynomial.C c * LaurentPolynomial.T (-((k : ℤ) * d)))
     (z : LocalizedModule (Submonoid.powers g) (⋀[A]^p (Ω[A⁄R]))) :
     z ∈ (⨆ e : ℕ, Stacks.GradedLocalization.gradedPiece 𝒜
-      (fun e : ℤ => gradedDifferentialFormComponent gr p e) g ((e : ℤ) + 1)) ↔
+      (fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e) g ((e : ℤ) + 1)) ↔
       locFormsEquiv p g z ∈ PolynomialDeRham.Chart.posForms Λ p := by
   classical
   refine ⟨fun hz => ?_, fun hz => ?_⟩
   · induction hz using AddSubgroup.iSup_induction' with
     | hp e z hz =>
-        refine Submodule.mem_iSup_of_mem e ⟨formsₛₗ Λ.symm.toAlgHom p (locFormsEquiv p g z), ?_, ?_⟩
+        refine Submodule.mem_iSup_of_mem e ⟨KaehlerDifferential.formsₛₗ Λ.symm.toAlgHom p (locFormsEquiv p g z), ?_, ?_⟩
         · have := formsₛₗ_symm_locFormsEquiv_mem Λ gr p hg hmap hcoef hz
           push_cast at this ⊢
           exact this
-        · rw [formsₗ_apply, formsₛₗ_apply_symm]
+        · rw [KaehlerDifferential.formsₗ_apply, KaehlerDifferential.formsₛₗ_apply_symm]
     | h1 =>
         rw [LinearEquiv.map_zero]
         exact (PolynomialDeRham.Chart.posForms Λ p).zero_mem
@@ -221,16 +222,16 @@ theorem mem_iSup_gradedPiece_iff (p : ℕ)
         rw [LinearEquiv.map_add]
         exact (PolynomialDeRham.Chart.posForms Λ p).add_mem hz hz'
   · let := Stacks.GradedLocalization.gradedDecomposition 𝒜
-      (fun e : ℤ => gradedDifferentialFormComponent gr p e) hg
+      (fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e) hg
     let : DirectSum.Decomposition fun e : ℤ => LaurentDeRham.weightComponent R E e p :=
       (LaurentDeRham.isInternal_weightComponent R E p).chooseDecomposition
     exact mem_iSup_of_map_mem_iSup
       (Stacks.GradedLocalization.gradedPiece 𝒜
-        (fun e : ℤ => gradedDifferentialFormComponent gr p e) g)
+        (fun e : ℤ => KaehlerDifferential.gradedDifferentialFormComponent gr p e) g)
       (fun e : ℤ => LaurentDeRham.weightComponent R E e p)
-      ((formsₗ Λ.symm.toAlgHom p).toAddMonoidHom.comp
+      ((KaehlerDifferential.formsₗ Λ.symm.toAlgHom p).toAddMonoidHom.comp
         (locFormsEquiv p g).toLinearMap.toAddMonoidHom)
-      ((formsₛₗ_injective Λ.symm p).comp (locFormsEquiv p g).injective)
+      ((KaehlerDifferential.formsₛₗ_injective Λ.symm p).comp (locFormsEquiv p g).injective)
       (fun e x hx => formsₛₗ_symm_locFormsEquiv_mem Λ gr p hg hmap hcoef hx)
       (formsₛₗ_symm_mem_iSup_of_mem_posForms Λ p hz)
 
@@ -341,7 +342,7 @@ theorem formsₛₗ_chartLaurent_symm_mem (hj : j ∈ t) {e : ℤ}
     {z : cechMod (yVar R m n) (Forms R m n a) t}
     (hz : z ∈ Stacks.GradedLocalization.gradedPiece (natGrading R m n) (formsGrading R m n a)
       (∏ i ∈ t, yVar R m n i) e) :
-    formsₛₗ (chartLaurent R m hj).symm.toAlgHom a (locFormsEquiv a _ z) ∈
+    KaehlerDifferential.formsₛₗ (chartLaurent R m hj).symm.toAlgHom a (locFormsEquiv a _ z) ∈
       LaurentDeRham.weightComponent R (chartE R m t) e a :=
   formsₛₗ_symm_locFormsEquiv_mem (chartLaurent R m hj) (intGrading R m n) a
     (prod_yVar_mem_succ hj)
@@ -362,3 +363,4 @@ end Chart
 end Cech.WeightedVariables
 
 end
+end Stacks

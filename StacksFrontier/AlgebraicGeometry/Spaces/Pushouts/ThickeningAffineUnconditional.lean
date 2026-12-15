@@ -21,9 +21,10 @@ this file restates it under the primed name its users cite.
 * [Stacks Project, Tag 07SY](https://stacks.math.columbia.edu/tag/07SY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,3 +62,4 @@ theorem isPushout_algebraicSpaces_of_isThickening_of_isAffineHom'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

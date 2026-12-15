@@ -123,8 +123,8 @@ theorem exists_inverseImage_moduleSheafHom_rootsOfUnityModule_iso (hN : IsUnit (
     exact ⟨I, W, g, hcov, fun j => by
       obtain ⟨E, hfree, hfin, he⟩ := htriv j
       exact ⟨E, ⟨hfree, hfin⟩, he⟩⟩)
-  exact exists_iso_whiskerRight_comp_of_tensorHomBijective _ _
-    (tensorHomBijective_map (etaleModuleInverseImage.{u, 0} (ZMod N) i)
+  exact CategoryTheory.MonoidalCategory.exists_iso_whiskerRight_comp_of_tensorHomBijective _ _
+    (CategoryTheory.MonoidalCategory.tensorHomBijective_map (etaleModuleInverseImage.{u, 0} (ZMod N) i)
       (rootsOfUnityModule.{u, 0} U N) (etaleModuleDual (rootsOfUnityModule.{u, 0} U N))
       (tensorHomBijective_moduleSheafHomEvaluation U.smallEtaleTopology (ZMod N)
         (rootsOfUnityModule.{u, 0} U N) H))

@@ -51,7 +51,7 @@ This is the functoriality of the algebra `𝒜'` of [Stacks, Tag 0D4F] in the da
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.RingedSpace Stacks.SheafOfModules.TensorPower Stacks.TensorPowerPullback
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.SectionAlgebra
 
 universe u
@@ -247,7 +247,7 @@ theorem isIso_tailPullbackHom_app
       (Iso.isIso_hom (eqToIso (tailPiece_eq_unit Pg' e h0).symm)) ?_
     rw [← Scheme.Modules.pullbackUnitIso_homEquiv]
     exact (congrArg IsIso (((Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv
-      T.unitModule T'.unitModule).symm_apply_apply (Scheme.Modules.pullbackUnitIso h).hom)).mpr
+      (AlgebraicGeometry.Scheme.unitModule T) (AlgebraicGeometry.Scheme.unitModule T')).symm_apply_apply (Scheme.Modules.pullbackUnitIso h).hom)).mpr
         (Iso.isIso_hom _)
   · by_cases hn : (e : ℤ) ≤ n
     · unfold tailPushApp

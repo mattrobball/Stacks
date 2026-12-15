@@ -79,6 +79,7 @@ beyond its naturality.
 * [Stacks Project, Tag 00YR](https://stacks.math.columbia.edu/tag/00YR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v₁ u₁ u
@@ -86,6 +87,7 @@ universe v v₁ u₁ u
 open CategoryTheory
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R₀ R₀' : Cᵒᵖ ⥤ RingCat.{u}} {R R' : Sheaf J RingCat.{u}}
@@ -102,7 +104,7 @@ interchangeable for instance search, which does not unfold `PresheafOfModules.re
 The two local bijectivity instances below are stated at this spelling for the same reason. -/
 def restrictScalarsSheafifyMap (γ : R₀' ⟶ R₀) (M₀ : PresheafOfModules.{v} R₀)
     {A : Sheaf J AddCommGrpCat.{v}} (φ : M₀.presheaf ⟶ A.obj) :
-    ((restrictScalars γ).obj M₀).presheaf ⟶ A.obj :=
+    ((_root_.PresheafOfModules.restrictScalars γ).obj M₀).presheaf ⟶ A.obj :=
   φ
 
 /-- `restrictScalarsSheafifyMap` is locally injective when the morphism it renames is. -/
@@ -135,13 +137,13 @@ theorem Sheafify.smul_restrictScalars_comparison
     (hαβ : ∀ (X : Cᵒᵖ) (r : R₀.obj X), α'.app X (β.app X r) = b.hom.app X (α.app X r))
     (hγβ : ∀ (X : Cᵒᵖ) (r : R₀.obj X), γ.app X (β.app X r) = r)
     (X : Cᵒᵖ) (r : R.obj.obj X) (m : A.obj.obj X) :
-    Sheafify.smul α' (restrictScalarsSheafifyMap γ M₀ φ) (b.hom.app X r) m =
-      Sheafify.smul α φ r m := by
+    _root_.PresheafOfModules.Sheafify.smul α' (restrictScalarsSheafifyMap γ M₀ φ) (b.hom.app X r) m =
+      _root_.PresheafOfModules.Sheafify.smul α φ r m := by
   apply A.isSeparated _ _ (J.intersection_covering
     (Presheaf.imageSieve_mem J α r) (Presheaf.imageSieve_mem J φ m))
   rintro Y f ⟨⟨r₀, hr₀⟩, ⟨m₀, hm₀⟩⟩
-  rw [Sheafify.map_smul_eq α φ r m f.op r₀ hr₀ m₀ hm₀,
-    Sheafify.map_smul_eq α' (restrictScalarsSheafifyMap γ M₀ φ) (b.hom.app X r) m f.op
+  rw [_root_.PresheafOfModules.Sheafify.map_smul_eq α φ r m f.op r₀ hr₀ m₀ hm₀,
+    _root_.PresheafOfModules.Sheafify.map_smul_eq α' (restrictScalarsSheafifyMap γ M₀ φ) (b.hom.app X r) m f.op
       (β.app _ r₀) (by rw [hαβ, hr₀]; exact NatTrans.naturality_apply b.hom f.op r)
       m₀ hm₀]
   exact congrArg (φ.app _) (congrArg (· • m₀) (hγβ _ r₀))
@@ -154,8 +156,8 @@ def sheafifyRestrictScalarsCompEquiv
     (hγβ : ∀ (X : Cᵒᵖ) (r : R₀.obj X), γ.app X (β.app X r) = r)
     (X : Cᵒᵖ) :
     ((SheafOfModules.restrictScalars b).obj
-        (sheafify α' (restrictScalarsSheafifyMap γ M₀ φ))).val.obj X ≃ₗ[R.obj.obj X]
-      (sheafify α φ).val.obj X where
+        (_root_.PresheafOfModules.sheafify α' (restrictScalarsSheafifyMap γ M₀ φ))).val.obj X ≃ₗ[R.obj.obj X]
+      (_root_.PresheafOfModules.sheafify α φ).val.obj X where
   toFun x := x
   map_add' _ _ := rfl
   map_smul' r x := Sheafify.smul_restrictScalars_comparison α α' b β γ φ hαβ hγβ X r x
@@ -175,7 +177,7 @@ def sheafifyRestrictScalarsCompIso
     (hαβ : ∀ (X : Cᵒᵖ) (r : R₀.obj X), α'.app X (β.app X r) = b.hom.app X (α.app X r))
     (hγβ : ∀ (X : Cᵒᵖ) (r : R₀.obj X), γ.app X (β.app X r) = r) :
     (SheafOfModules.restrictScalars b).obj
-        (sheafify α' (restrictScalarsSheafifyMap γ M₀ φ)) ≅ sheafify α φ :=
+        (_root_.PresheafOfModules.sheafify α' (restrictScalarsSheafifyMap γ M₀ φ)) ≅ _root_.PresheafOfModules.sheafify α φ :=
   (SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun X ↦ (sheafifyRestrictScalarsCompEquiv α α' b β γ φ hαβ hγβ X).toModuleIso)
@@ -199,9 +201,9 @@ presheaf of abelian groups of a restriction of scalars being the underlying pres
 groups of the module itself, the two sheafifications are formed from the very same abelian
 sheafification morphism. -/
 def sheafificationRestrictScalarsIso (ι : R ≅ R') (N : PresheafOfModules.{v} R.obj) :
-    (sheafification (𝟙 R.obj)).obj N ≅
+    (_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj N ≅
       (SheafOfModules.restrictScalars ι.hom).obj
-        ((sheafification (𝟙 R'.obj)).obj ((restrictScalars ι.inv.hom).obj N)) :=
+        ((_root_.PresheafOfModules.sheafification (𝟙 R'.obj)).obj ((_root_.PresheafOfModules.restrictScalars ι.inv.hom).obj N)) :=
   (sheafifyRestrictScalarsCompIso (𝟙 R.obj) (𝟙 R'.obj) ι.hom ι.hom.hom ι.inv.hom
     (CategoryTheory.toSheafify J N.presheaf) (fun _ _ ↦ rfl) (fun X r ↦ by
       have h := congrArg (fun f : R ⟶ R ↦ f.hom.app X) ι.hom_inv_id
@@ -212,3 +214,4 @@ end Sheafification
 end PresheafOfModules
 
 end
+end Stacks

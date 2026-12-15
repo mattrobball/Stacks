@@ -28,7 +28,7 @@ compactifications of `f`, `g` and `f ≫ g` conjugates it by the isomorphisms of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -40,11 +40,11 @@ namespace Stacks.Duality
 
 section DominatingIdentities
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S] {X Y : FTS S}
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
   (f : X ⟶ Y)
 
 /-- `α` of the identity morphism of a compactification is the identity. -/
-theorem upperShriekCompactificationIso_id (c : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekCompactificationIso_id (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekCompactificationIso f c c (𝟙 c.space) (Category.id_comp _)
       (IsPullback.id_vert c.immersion) = Iso.refl _ := by
   have h := upperShriekCompactificationIso_trans f c c c (𝟙 c.space) (𝟙 c.space)
@@ -61,7 +61,7 @@ theorem upperShriekCompactificationIso_id (c : CompactificationOf (Over.mk f.lef
 
 /-- The isomorphism of [Stacks, Tag 0AA0] between the upper shriek functors of a compactification
 and itself is the identity. -/
-theorem upperShriekPlusIso_refl (c : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekPlusIso_refl (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     DominatingCompactification.upperShriekPlusIso f c c = Iso.refl _ := by
   rw [upperShriekPlusIso_eq_of_span f c c c (𝟙 c.space) (𝟙 c.space) (Category.id_comp _)
     (Category.id_comp _) (IsPullback.id_vert c.immersion) (IsPullback.id_vert c.immersion)]
@@ -70,7 +70,7 @@ theorem upperShriekPlusIso_refl (c : CompactificationOf (Over.mk f.left)) :
 /-- For a morphism `g : X̄₁ ⟶ X̄₂` of compactifications with `g⁻¹(X) = X`, the isomorphism of
 [Stacks, Tag 0AA0] is `α_g`. -/
 theorem upperShriekPlusIso_eq_upperShriekCompactificationIso
-    (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space) [IsProper g]
+    (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space) [IsProper g]
     (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion) :
     DominatingCompactification.upperShriekPlusIso f c₁ c₂ =
       upperShriekCompactificationIso f c₁ c₂ g hg sq := by
@@ -83,7 +83,7 @@ private lemma isProper_comp_of {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C) 
     (hb : IsProper b) : IsProper (a ≫ b) :=
   MorphismProperty.comp_mem @IsProper _ _ ha hb
 
-private lemma upperShriekPlusIso_trans_of_span (W c₁ c₂ c₃ : CompactificationOf (Over.mk f.left))
+private lemma upperShriekPlusIso_trans_of_span (W c₁ c₂ c₃ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (u₁ : W.space ⟶ c₁.space) (u₂ : W.space ⟶ c₂.space) (u₃ : W.space ⟶ c₃.space)
     (i₁ : IsProper u₁) (i₂ : IsProper u₂) (i₃ : IsProper u₃)
     (hu₁ : u₁ ≫ c₁.toBase = W.toBase) (hu₂ : u₂ ≫ c₂.toBase = W.toBase)
@@ -101,7 +101,7 @@ private lemma upperShriekPlusIso_trans_of_span (W c₁ c₂ c₃ : Compactificat
 
 /-- **Transitivity of the isomorphisms of [Stacks, Tag 0AA0]**: `f^!_{c₁} ≅ f^!_{c₂} ≅ f^!_{c₃}`
 is `f^!_{c₁} ≅ f^!_{c₃}`. -/
-theorem upperShriekPlusIso_trans (c₁ c₂ c₃ : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekPlusIso_trans (c₁ c₂ c₃ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     DominatingCompactification.upperShriekPlusIso f c₁ c₂ ≪≫
         DominatingCompactification.upperShriekPlusIso f c₂ c₃ =
       DominatingCompactification.upperShriekPlusIso f c₁ c₃ := by
@@ -127,7 +127,7 @@ theorem upperShriekPlusIso_trans (c₁ c₂ c₃ : CompactificationOf (Over.mk f
     (DominatingCompactification.isPullback_snd f _ c₃)
 
 /-- The isomorphisms of [Stacks, Tag 0AA0] in the two directions are inverse. -/
-theorem upperShriekPlusIso_symm (c₁ c₂ : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekPlusIso_symm (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (DominatingCompactification.upperShriekPlusIso f c₁ c₂).symm =
       DominatingCompactification.upperShriekPlusIso f c₂ c₁ := by
   have h := upperShriekPlusIso_trans f c₁ c₂ c₁
@@ -141,12 +141,12 @@ end Stacks.Duality
 
 namespace Stacks.Duality.NestedCompactification
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : FTS S} {f : X ⟶ Y}
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y}
   {g : Y ⟶ Z}
 
 section MapQ
 
-variable {cg₁ cg₂ : CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
+variable {cg₁ cg₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
   (N₂ : NestedCompactification f g cg₂) {ψ : cg₁.space ⟶ cg₂.space}
   (sqψ : IsPullback cg₁.immersion (𝟙 Y.left) ψ cg₂.immersion)
   (φ : N₁.R ⟶ N₂.R) (hφ : φ ≫ N₂.r = N₁.r ≫ ψ)
@@ -188,7 +188,7 @@ end MapQ
 
 section Dominate
 
-variable {cg₁ cg₂ : CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
+variable {cg₁ cg₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
   (N₂ : NestedCompactification f g cg₂) {ψ : cg₁.space ⟶ cg₂.space}
   (sqψ : IsPullback cg₁.immersion (𝟙 Y.left) ψ cg₂.immersion)
 
@@ -200,38 +200,38 @@ theorem dominate_comm : N₁.u ≫ N₁.r ≫ ψ = 𝟙 X.left ≫ N₂.u ≫ N�
   simp
 
 /-- The graph `X ⟶ R₁ ×_{Ȳ₂} R₂`. -/
-noncomputable abbrev dominateGraph : X.left ⟶ pullback (N₁.r ≫ ψ) N₂.r :=
-  GraphClosure.graph (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
+noncomputable abbrev dominateGraph : X.left ⟶ Limits.pullback (N₁.r ≫ ψ) N₂.r :=
+  AlgebraicGeometry.GraphClosure.graph (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
 
 /-- The graph `X ⟶ R₁ ×_{Ȳ₂} R₂` is quasi-compact. -/
 theorem quasiCompact_dominateGraph : QuasiCompact (dominateGraph N₁ N₂ sqψ) := by
   have : QuasiCompact (dominateGraph N₁ N₂ sqψ ≫ pullback.fst (N₁.r ≫ ψ) N₂.r) := by
-    rw [GraphClosure.graph_fst]; infer_instance
+    rw [AlgebraicGeometry.GraphClosure.graph_fst]; infer_instance
   exact QuasiCompact.of_comp _ (pullback.fst (N₁.r ≫ ψ) N₂.r)
 
 /-- The graph `X ⟶ R₁ ×_{Ȳ₂} R₂` is an open immersion into the closure of its image. -/
 instance : IsOpenImmersion (dominateGraph N₁ N₂ sqψ).toImage := by
   have := quasiCompact_dominateGraph N₁ N₂ sqψ
-  have : IsImmersion (dominateGraph N₁ N₂ sqψ) := GraphClosure.isImmersion_graph _ _ _ _ _ _
+  have : IsImmersion (dominateGraph N₁ N₂ sqψ) := AlgebraicGeometry.GraphClosure.isImmersion_graph _ _ _ _ _ _
   infer_instance
 
 /-- The projection of the closure of the graph to `R₁`. -/
 noncomputable abbrev dominateFst : (dominateGraph N₁ N₂ sqψ).image ⟶ N₁.R :=
-  GraphClosure.closureFst (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
+  AlgebraicGeometry.GraphClosure.closureFst (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
 
 /-- The projection of the closure of the graph to `R₂`. -/
 noncomputable abbrev dominateSnd : (dominateGraph N₁ N₂ sqψ).image ⟶ N₂.R :=
-  GraphClosure.closureSnd (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
+  AlgebraicGeometry.GraphClosure.closureSnd (N₁.r ≫ ψ) N₂.r N₁.u N₂.u (𝟙 X.left) (dominate_comm N₁ N₂ sqψ)
 
 /-- The projection of the closure of the graph to `R₁` is proper. -/
 instance : IsProper (dominateFst N₁ N₂ sqψ) := by
-  dsimp [dominateFst, GraphClosure.closureFst]; infer_instance
+  dsimp [dominateFst, AlgebraicGeometry.GraphClosure.closureFst]; infer_instance
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] in
 /-- The composite `X ⟶ R ⟶ R₁ ⟶ Ȳ₁` is `X ⟶ Y ⟶ Ȳ₁`. -/
 theorem dominate_u_r : (dominateGraph N₁ N₂ sqψ).toImage ≫ dominateFst N₁ N₂ sqψ ≫ N₁.r =
     f.left ≫ cg₁.immersion :=
-  (GraphClosure.toImage_closureFst_assoc _ _ _ _ _ _ _).trans N₁.u_r
+  (AlgebraicGeometry.GraphClosure.toImage_closureFst_assoc _ _ _ _ _ _ _).trans N₁.u_r
 
 /-- **A nested compactification dominating two others**: for nested compactifications `R₁`
 over `Ȳ₁` and `R₂` over `Ȳ₂` and a morphism `ψ : Ȳ₁ ⟶ Ȳ₂` of compactifications of `Y`, the
@@ -241,7 +241,7 @@ noncomputable def dominate : NestedCompactification f g cg₁ where
   r := dominateFst N₁ N₂ sqψ ≫ N₁.r
   u := (dominateGraph N₁ N₂ sqψ).toImage
   u_r := dominate_u_r N₁ N₂ sqψ
-  Q := pullback (dominateFst N₁ N₂ sqψ ≫ N₁.r) cg₁.immersion
+  Q := Limits.pullback (dominateFst N₁ N₂ sqψ ≫ N₁.r) cg₁.immersion
   v := pullback.fst _ _
   rQ := pullback.snd _ _
   isPullback := IsPullback.of_hasPullback _ _
@@ -262,15 +262,15 @@ theorem dominateFst_r : dominateFst N₁ N₂ sqψ ≫ N₁.r = (dominate N₁ N
 
 /-- The projection `R ⟶ R₂` lies over `ψ : Ȳ₁ ⟶ Ȳ₂`. -/
 theorem dominateSnd_r : dominateSnd N₁ N₂ sqψ ≫ N₂.r = (dominate N₁ N₂ sqψ).r ≫ ψ := by
-  simp [dominateSnd, dominateFst, GraphClosure.closureFst, GraphClosure.closureSnd,
+  simp [dominateSnd, dominateFst, AlgebraicGeometry.GraphClosure.closureFst, AlgebraicGeometry.GraphClosure.closureSnd,
     pullback.condition]
 
 /-- The projection `R ⟶ R₁` is cartesian over `X`. -/
 theorem isPullback_dominateFst :
     IsPullback (dominate N₁ N₂ sqψ).u (𝟙 X.left) (dominateFst N₁ N₂ sqψ) N₁.u :=
   have := quasiCompact_dominateGraph N₁ N₂ sqψ
-  isPullback_id_of_preimage_opensRange_eq _ _ _ (GraphClosure.toImage_closureFst _ _ _ _ _ _)
-    (GraphClosure.preimage_closureFst _ _ _ _ _ _)
+  AlgebraicGeometry.isPullback_id_of_preimage_opensRange_eq _ _ _ (AlgebraicGeometry.GraphClosure.toImage_closureFst _ _ _ _ _ _)
+    (AlgebraicGeometry.GraphClosure.preimage_closureFst _ _ _ _ _ _)
 
 /-- The projection `R ⟶ R₂` is cartesian over `X`. -/
 theorem isPullback_dominateSnd (hψ : ψ ≫ cg₂.toBase = cg₁.toBase) :
@@ -279,16 +279,16 @@ theorem isPullback_dominateSnd (hψ : ψ ≫ cg₂.toBase = cg₁.toBase) :
   have : IsSeparated ψ := by
     have : IsSeparated (ψ ≫ cg₂.toBase) := by rw [hψ]; infer_instance
     exact IsSeparated.of_comp ψ cg₂.toBase
-  isPullback_id_of_preimage_opensRange_eq _ _ _
-    ((GraphClosure.toImage_closureSnd _ _ _ _ _ _).trans (Category.id_comp _))
-    (GraphClosure.preimage_closureSnd _ _ _ _ _ _)
+  AlgebraicGeometry.isPullback_id_of_preimage_opensRange_eq _ _ _
+    ((AlgebraicGeometry.GraphClosure.toImage_closureSnd _ _ _ _ _ _).trans (Category.id_comp _))
+    (AlgebraicGeometry.GraphClosure.preimage_closureSnd _ _ _ _ _ _)
 
 end Dominate
 
 section OfComp
 
-variable (f g) (cg : CompactificationOf (Over.mk g.left))
-  (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+variable (f g) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+  (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
 
 /-- The compactification `P ⊇ Q ⊇ X` of `Stacks.Duality.CompCompactification` as a nested
 compactification over `Ȳ`. -/
@@ -317,7 +317,7 @@ end OfComp
 
 section Plus
 
-variable [IsNoetherian S] {cg : CompactificationOf (Over.mk g.left)}
+variable [AlgebraicGeometry.IsNoetherian S] {cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
   (N : NestedCompactification f g cg)
 
 /-- The comparison `Stacks.Duality.NestedCompactification.compHom` is an isomorphism on
@@ -352,7 +352,7 @@ end Plus
 
 section NaturalityPlus
 
-variable [IsNoetherian S] {cg₁ cg₂ : CompactificationOf (Over.mk g.left)}
+variable [AlgebraicGeometry.IsNoetherian S] {cg₁ cg₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
   (N₁ : NestedCompactification f g cg₁) (N₂ : NestedCompactification f g cg₂)
   {ψ : cg₁.space ⟶ cg₂.space} (hψ : ψ ≫ cg₂.toBase = cg₁.toBase)
   (sqψ : IsPullback cg₁.immersion (𝟙 Y.left) ψ cg₂.immersion)
@@ -382,12 +382,12 @@ end NaturalityPlus
 
 section Independence
 
-variable [IsNoetherian S] (cf : CompactificationOf (Over.mk f.left))
-  (cg : CompactificationOf (Over.mk g.left)) (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+variable [AlgebraicGeometry.IsNoetherian S] (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+  (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
 
 /-- The composite `(f ≫ g)^!_{cfg} ≅ (f ≫ g)^!_R ≅ f^!_Q ∘ g^!_{Ȳ} ≅ f^!_{cf} ∘ g^!_{cg}` attached
 to a nested compactification `R ⊇ Q ⊇ X` over a compactification `Ȳ` of `g`. -/
-noncomputable abbrev compIsoVia {c : CompactificationOf (Over.mk g.left)}
+noncomputable abbrev compIsoVia {c : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
     (N : NestedCompactification f g c) :
     upperShriekPlus (f ≫ g) cfg ≅ upperShriekPlus g cg ⋙ upperShriekPlus f cf :=
   DominatingCompactification.upperShriekPlusIso (f ≫ g) cfg N.compFG ≪≫ N.compPlusIso ≪≫
@@ -411,7 +411,7 @@ theorem upperShriekCompIso_eq_compIsoVia_ofCompCompactification :
 
 /-- The composite through a nested compactification does not change along a morphism of nested
 compactifications. -/
-theorem compIsoVia_eq_of_hom {c₁ c₂ : CompactificationOf (Over.mk g.left)}
+theorem compIsoVia_eq_of_hom {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
     (N₁ : NestedCompactification f g c₁) (N₂ : NestedCompactification f g c₂)
     {ψ : c₁.space ⟶ c₂.space} (hψ : ψ ≫ c₂.toBase = c₁.toBase)
     (sqψ : IsPullback c₁.immersion (𝟙 Y.left) ψ c₂.immersion)
@@ -442,7 +442,7 @@ theorem compIsoVia_eq_of_hom {c₁ c₂ : CompactificationOf (Over.mk g.left)}
 compactification** (the independence in [Stacks, Tag 0ATX]): any two nested compactifications,
 over any two compactifications of `g`, give the same isomorphism
 `(f ≫ g)^!_{cfg} ≅ f^!_{cf} ∘ g^!_{cg}`. -/
-theorem compIsoVia_eq {c₁ c₂ : CompactificationOf (Over.mk g.left)}
+theorem compIsoVia_eq {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
     (N₁ : NestedCompactification f g c₁) (N₂ : NestedCompactification f g c₂) :
     compIsoVia cf cg cfg N₁ = compIsoVia cf cg cfg N₂ := by
   let D := DominatingCompactification.compactification g c₁ c₂
@@ -452,7 +452,7 @@ theorem compIsoVia_eq {c₁ c₂ : CompactificationOf (Over.mk g.left)}
     (DominatingCompactification.fst_comp_toBase g c₁ c₂).symm
   have s₁ := DominatingCompactification.isPullback_fst g c₁ c₂
   have s₂ := DominatingCompactification.isPullback_snd g c₁ c₂
-  have key : ∀ {c : CompactificationOf (Over.mk g.left)} (N : NestedCompactification f g c)
+  have key : ∀ {c : AlgebraicGeometry.CompactificationOf (Over.mk g.left)} (N : NestedCompactification f g c)
       {ψ : D.space ⟶ c.space} (hψ : ψ ≫ c.toBase = D.toBase)
       (s : IsPullback D.immersion (𝟙 Y.left) ψ c.immersion),
       compIsoVia cf cg cfg ND = compIsoVia cf cg cfg N := fun {_} N {_} hψ s =>
@@ -467,7 +467,7 @@ theorem compIsoVia_eq {c₁ c₂ : CompactificationOf (Over.mk g.left)}
 compactification `Ȳ` of `g` and every nested compactification `R ⊇ Q ⊇ X` over it,
 `(f ≫ g)^!_{cfg} ≅ f^!_{cf} ∘ g^!_{cg}` is `(f ≫ g)^!_{cfg} ≅ (f ≫ g)^!_R`, the comparison of
 the nested compactification, and `f^!_Q ≅ f^!_{cf}`, `g^!_{Ȳ} ≅ g^!_{cg}`. -/
-theorem upperShriekCompIso_eq_compIsoVia {c : CompactificationOf (Over.mk g.left)}
+theorem upperShriekCompIso_eq_compIsoVia {c : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
     (N : NestedCompactification f g c) :
     upperShriekCompIso f g cf cg cfg = compIsoVia cf cg cfg N :=
   (upperShriekCompIso_eq_compIsoVia_ofCompCompactification cf cg cfg).trans
@@ -477,9 +477,9 @@ theorem upperShriekCompIso_eq_compIsoVia {c : CompactificationOf (Over.mk g.left
 isomorphisms of [Stacks, Tag 0AA0]**: `(f ≫ g)^! ≅ f^! ∘ g^!` at `cf'`, `cg'`, `cfg'` is the one at
 `cf`, `cg`, `cfg` conjugated by `(f ≫ g)^!_{cfg'} ≅ (f ≫ g)^!_{cfg}`, `f^!_{cf} ≅ f^!_{cf'}` and
 `g^!_{cg} ≅ g^!_{cg'}`. -/
-theorem upperShriekCompIso_eq_conj (cf' : CompactificationOf (Over.mk f.left))
-    (cg' : CompactificationOf (Over.mk g.left))
-    (cfg' : CompactificationOf (Over.mk (f ≫ g).left)) :
+theorem upperShriekCompIso_eq_conj (cf' : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg' : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (cfg' : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) :
     upperShriekCompIso f g cf' cg' cfg' =
       DominatingCompactification.upperShriekPlusIso (f ≫ g) cfg' cfg ≪≫
         upperShriekCompIso f g cf cg cfg ≪≫

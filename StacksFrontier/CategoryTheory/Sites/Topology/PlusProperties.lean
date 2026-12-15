@@ -58,6 +58,7 @@ statement for `plusMap` and no sieve-level form of the local representability.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.GrothendieckTopology Opposite
 
 universe u
@@ -279,3 +280,4 @@ theorem statement5_local_representability
   subst hmq
   rfl
 
+end Stacks

@@ -20,8 +20,9 @@ problem followed by the identifications.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ v' u'
@@ -117,3 +118,4 @@ theorem siteTransportInverseImageRingIso_hom_hom_app (f₁ : RingedToposHom X B�
 end SiteTransport
 
 end Deformation.ToposThickening
+end Stacks

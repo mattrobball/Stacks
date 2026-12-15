@@ -147,19 +147,21 @@ Nothing here raises a compiler limit, sets an option or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoSquare
+open _root_.CategoryTheory CategoryTheory.TwoSquare
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The forgetful functor from `𝒪_Z`-modules to sheaves of sets on the small étale site of
 `Z`, with its domain pinned to `AlgebraicGeometry.Space.Modules`.**
@@ -174,7 +176,7 @@ pinned type does fix it.  The spelling is recorded in this constant's type, the 
 off instead of deriving it, and the identification of the two spellings is paid once, here. -/
 noncomputable abbrev moduleSetSheafFunctor (Z : AlgebraicSpaces B S hS) :
     Modules.{u, u} B S hS Z.obj Z.property ⥤ Sheaf (SmallEtale.topology B S hS Z.obj) (Type u) :=
-  Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Z)
+  CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Z)
 
 section Factors
 
@@ -209,14 +211,14 @@ theorem modulePushforwardCompIso_inv_app_val_app (a : A ⟶ M) (b : M ⟶ Z)
     (x : ((modulePushforward B S hS (a ≫ b)).obj N).val.obj W) :
     ((modulePushforwardCompIso B S hS a b).inv.app N).val.app W x =
       ((smallEtaleDirectImageCompIso B S hS a b).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W x :=
-  (Sheaf.iso_inv_hom_app_apply
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W x :=
+  (CategoryTheory.Sheaf.iso_inv_hom_app_apply
         ((smallEtaleDirectImageCompIso B S hS a b).app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)) W
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)) W
         (((modulePushforwardCompIso B S hS a b).inv.app N).val.app W x)).symm.trans
     (congrArg
       (fun y ↦ ((smallEtaleDirectImageCompIso B S hS a b).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W y)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W y)
       ((modulePushforwardCompIso_hom_app_val_app B S hS a b N W
             (((modulePushforwardCompIso B S hS a b).inv.app N).val.app W x)).symm.trans
         (modulePushforwardCompIso_hom_inv_val_app B S hS a b N W x)))
@@ -228,8 +230,8 @@ theorem eqToHom_modulePushforward_app_val_app {k k' : A ⟶ Z} (w : k = k')
     (x : ((modulePushforward B S hS k).obj N).val.obj W) :
     ((eqToHom (congrArg (fun m : A ⟶ Z ↦ modulePushforward B S hS m) w)).app N).val.app W x =
       ((eqToHom (congrArg (fun m : A ⟶ Z ↦ smallEtaleDirectImage B S hS m) w)).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W x :=
-  Sheaf.hom_congr_app_apply
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS A)).obj N)).hom.app W x :=
+  CategoryTheory.Sheaf.hom_congr_app_apply
     (moduleSheafFunctor_map_eqToHom_modulePushforward_app B S hS w N) W x
 
 end Factors
@@ -253,15 +255,15 @@ private theorem squareComparison_val_app_head (w : i ≫ f = f' ≫ g)
     ((eqToHom (congrArg (fun k : X' ⟶ Y ↦ modulePushforward B S hS k) w)).app N).val.app W
         (((modulePushforwardCompIso B S hS i f).hom.app N).val.app W x) =
       ((eqToHom (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w)).app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((smallEtaleDirectImageCompIso B S hS i f).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W x) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W x) :=
   (eqToHom_modulePushforward_app_val_app B S hS w N W
         (((modulePushforwardCompIso B S hS i f).hom.app N).val.app W x)).trans
     (congrArg
       (fun z ↦ ((eqToHom
           (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w)).app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)
       (modulePushforwardCompIso_hom_app_val_app B S hS i f N W x))
 
 /-- The square comparison of direct images of modules, written out as its three factors.  This
@@ -302,9 +304,9 @@ private theorem smallSetSquareComparison_hom_app_apply (w : i ≫ f = f' ≫ g)
       ((smallEtaleDirectImageCompIso B S hS f' g).inv.app P).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w)).app P).hom.app W
           (((smallEtaleDirectImageCompIso B S hS i f).hom.app P).hom.app W x)) :=
-  (Sheaf.hom_congr_app_apply (natTrans_comp_comp_app _ _ _ P) W x).trans
-    ((Sheaf.comp_hom_app_apply _ _ W x).trans
-      (Sheaf.comp_hom_app_apply _ _ W
+  (CategoryTheory.Sheaf.hom_congr_app_apply (natTrans_comp_comp_app _ _ _ P) W x).trans
+    ((CategoryTheory.Sheaf.comp_hom_app_apply _ _ W x).trans
+      (CategoryTheory.Sheaf.comp_hom_app_apply _ _ W
         (((smallEtaleDirectImageCompIso B S hS i f).hom.app P).hom.app W x)))
 
 /-- **The comparison of the two composite direct images around a commutative square is the
@@ -316,17 +318,17 @@ theorem modulePushforwardSquareComparison_val_app (w : i ≫ f = f' ≫ g)
       (((smallEtaleDirectImageCompIso B S hS i f).hom ≫
             eqToHom (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w) ≫
             (smallEtaleDirectImageCompIso B S hS f' g).inv).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W x :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W x :=
   ((modulePushforwardSquareComparison_val_app_split B S hS i f' f g w N W x).trans
       ((modulePushforwardCompIso_inv_app_val_app B S hS f' g N W
             (((eqToHom (congrArg (fun k : X' ⟶ Y ↦ modulePushforward B S hS k) w)).app N).val.app
               W (((modulePushforwardCompIso B S hS i f).hom.app N).val.app W x))).trans
         (congrArg
           (fun z ↦ ((smallEtaleDirectImageCompIso B S hS f' g).inv.app
-              ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)
+              ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)
           (squareComparison_val_app_head B S hS i f' f g w N W x)))).trans
     (smallSetSquareComparison_hom_app_apply B S hS i f' f g w
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) W x).symm
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) W x).symm
 
 /-- **The h-face of the modules-over-sets cube.**  The forgetful functor from sheaves of modules
 to sheaves of sets carries the comparison of the two composite direct images of modules around a
@@ -334,12 +336,12 @@ commutative square to the corresponding comparison for sheaves of sets on the sm
 sites. -/
 theorem moduleSheafFunctor_map_modulePushforwardSquareComparison (w : i ≫ f = f' ≫ g)
     (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardSquareComparison B S hS i f' f g w).app N) =
       ((smallEtaleDirectImageCompIso B S hS i f).hom ≫
           eqToHom (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w) ≫
           (smallEtaleDirectImageCompIso B S hS f' g).inv).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_eq_of_val_app.{u, u, u + 1} _ _
     (modulePushforwardSquareComparison_val_app B S hS i f' f g w N)
 
@@ -351,7 +353,7 @@ below is a kernel timeout. -/
 theorem moduleSetSheafFunctor_map (Z : AlgebraicSpaces B S hS)
     {M N : Modules.{u, u} B S hS Z.obj Z.property} (φ : M ⟶ N) :
     (moduleSetSheafFunctor B S hS Z).map φ =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map φ :=
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map φ :=
   rfl
 
 /-- **The same identification under the component of a natural transformation of functors of
@@ -361,7 +363,7 @@ theorem natTrans_app_moduleSetSheafFunctor_obj {Z W : AlgebraicSpaces B S hS}
       Sheaf (SmallEtale.topology B S hS W.obj) (Type u)} (θ : P ⟶ Q)
     (N : Modules.{u, u} B S hS Z.obj Z.property) :
     θ.app ((moduleSetSheafFunctor B S hS Z).obj N) =
-      θ.app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj N) :=
+      θ.app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj N) :=
   rfl
 
 /-- **The h-face, with the forgetful functor at the pinned spelling.**  The two identifications
@@ -800,3 +802,4 @@ end Cube
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,15 +47,17 @@ Two separate facts are involved and are proved separately.
 * [Stacks Project, Tag 0041](https://stacks.math.columbia.edu/tag/0041)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+variable {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 /-- **The fill-in clause of Stacks 003S passes to a full subcategory.** Given `φ : Y ⟶ X`,
 `ψ : Z ⟶ X` in the full subcategory cut out by `P` and `f : p Z ⟶ p Y` with
@@ -63,8 +65,8 @@ variable {𝒮 : Type u₃} [Category.{v₃} 𝒮]
 
 No condition on `P` is needed: the fill-in is produced in the ambient category, and `P.ι` is
 fully faithful, so it is already a morphism of the subcategory, uniquely. -/
-theorem uniqueLift_restrict (p : 𝒳 ⥤ 𝒞) (P : ObjectProperty 𝒳)
-    (hp : p.IsFiberedInGroupoids)
+theorem uniqueLift_restrict (p : 𝒳 ⥤ 𝒞) (P : CategoryTheory.ObjectProperty 𝒳)
+    (hp : (Functor.IsFiberedInGroupoids p))
     {X Y Z : P.FullSubcategory} (φ : Y ⟶ X) (ψ : Z ⟶ X)
     (f : (Functor.restrict p P).obj Z ⟶ (Functor.restrict p P).obj Y)
     (hcomm : f ≫ (Functor.restrict p P).map φ = (Functor.restrict p P).map ψ) :
@@ -88,10 +90,10 @@ lift is then the unique vertical fill-in of `F θ ≫ φ` through the strongly c
 `G θ`. -/
 theorem isFiberedInGroupoids_restrict_diag
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F G : 𝒳 ⥤ 𝒮)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒮 : p𝒮.IsFiberedInGroupoids)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
     (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒳) :
-    (Functor.restrict (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F G)
-      (fun A => A.x = A.y)).IsFiberedInGroupoids where
+    (Functor.IsFiberedInGroupoids (Functor.restrict (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒮 F G)
+      (fun A => A.x = A.y))) where
   exists_lift := by
     intro V U f X hXU
     obtain ⟨⟨base, x, y, hx, hy, iso, vert⟩, hA⟩ := X
@@ -99,24 +101,24 @@ theorem isFiberedInGroupoids_restrict_diag
     subst hA
     subst hXU
     obtain ⟨b, θ, hθ⟩ := h𝒳.exists_lift f x hx
-    have hbV : p𝒳.obj b = V := IsHomLift.domain_eq p𝒳 f θ
+    have hbV : p𝒳.obj b = V := CategoryTheory.IsHomLift.domain_eq p𝒳 f θ
     have hFθ : p𝒮.IsHomLift f (F.map θ) := Functor.isHomLift_map_of_comp_eq hF f θ
     have hGθ : p𝒮.IsHomLift f (G.map θ) := Functor.isHomLift_map_of_comp_eq hG f θ
     have hρ : p𝒮.IsHomLift f (F.map θ ≫ iso.hom) :=
-      IsHomLift.comp_lift_id_right' p𝒮 f (F.map θ) base iso.hom
+      CategoryTheory.IsHomLift.comp_lift_id_right' p𝒮 f (F.map θ) base iso.hom
     have hcart : p𝒮.IsStronglyCartesian f (G.map θ) :=
       h𝒮.isStronglyCartesian_homLift f (G.map θ)
     set χ : F.obj b ⟶ G.obj b :=
-      Functor.IsStronglyCartesian.map p𝒮 f (G.map θ) (show f = 𝟙 V ≫ f by simp)
+      CategoryTheory.Functor.IsStronglyCartesian.map p𝒮 f (G.map θ) (show f = 𝟙 V ≫ f by simp)
         (F.map θ ≫ iso.hom)
     have hχvert : p𝒮.IsHomLift (𝟙 V) χ :=
-      Functor.IsStronglyCartesian.map_isHomLift p𝒮 f (G.map θ) _ _
+      CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p𝒮 f (G.map θ) _ _
     have hχfac : χ ≫ G.map θ = F.map θ ≫ iso.hom :=
-      Functor.IsStronglyCartesian.fac p𝒮 f (G.map θ) _ _
+      CategoryTheory.Functor.IsStronglyCartesian.fac p𝒮 f (G.map θ) _ _
     have hχcart : p𝒮.IsStronglyCartesian (𝟙 V) χ := h𝒮.isStronglyCartesian_homLift (𝟙 V) χ
-    have hχiso : IsIso χ :=
-      Functor.IsStronglyCartesian.isIso_of_base_isIso (p := p𝒮) (f := 𝟙 V) χ
-    refine ⟨⟨⟨V, b, b, hbV, hbV, asIso χ, hχvert⟩, rfl⟩,
+    have hχiso : CategoryTheory.IsIso χ :=
+      CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso (p := p𝒮) (f := 𝟙 V) χ
+    refine ⟨⟨⟨V, b, b, hbV, hbV, CategoryTheory.asIso χ, hχvert⟩, rfl⟩,
       ⟨{ hbase := f, a := θ, b := θ, ha := hθ, hb := hθ, w := hχfac.symm }⟩, ?_⟩
     rw [Functor.isHomLift_restrict_iff]
     exact TwoFibreProductOver.structureFunctor_isHomLift _ f hθ
@@ -127,3 +129,4 @@ theorem isFiberedInGroupoids_restrict_diag
 end CategoryTheory
 
 end
+end Stacks

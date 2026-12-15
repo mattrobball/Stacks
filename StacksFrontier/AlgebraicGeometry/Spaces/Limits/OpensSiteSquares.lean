@@ -46,15 +46,17 @@ terminal object that identification would itself have to be transported.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A square of the big fppf category over `S` is cartesian as soon as its image in schemes
 is.** The functor to schemes is faithful and reflects limits of cospans, being a composite of a
@@ -83,7 +85,7 @@ theorem isPullback_opensHom_inf {U V Z : S.Opens} (hU : U ≤ Z) (hV : V ≤ Z) 
       (opensHom B S hS (inf_le_right : U ⊓ V ≤ V))
       (opensHom B S hS hU) (opensHom B S hS hV) := by
   refine isPullback_of_toScheme B S hS ?_
-  simpa only [toScheme_map_opensHom] using isPullback_opens_inf_le hU hV
+  simpa only [toScheme_map_opensHom] using AlgebraicGeometry.isPullback_opens_inf_le hU hV
 
 /-! ### The preimage of an open in an object of the site -/
 
@@ -127,7 +129,7 @@ the site. -/
 noncomputable def preimageOpensRestrict (T : BigFppfOver B S hS) (U : S.Opens) :
     preimageOpensObj B S hS T U ⟶ opensObj B S hS U :=
   Over.homMk (ObjectProperty.homMk (T.hom.hom ∣_ U))
-    (ObjectProperty.hom_ext _ (isPullback_morphismRestrict T.hom.hom U).w)
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.isPullback_morphismRestrict T.hom.hom U).w)
 
 /-- The underlying morphism of schemes of `preimageOpensRestrict` is the restriction
 `T.hom.hom ∣_ U`. -/
@@ -146,10 +148,11 @@ theorem isPullback_preimageOpensObj (T : BigFppfOver B S hS) (U : S.Opens) :
   have h : IsPullback ((toScheme B S hS).map (preimageOpensRestrict B S hS T U))
       ((toScheme B S hS).map (preimageOpensIota B S hS T U))
       (B.inclusion.map (opensObj B S hS U).hom) (B.inclusion.map T.hom) :=
-    isPullback_morphismRestrict T.hom.hom U
+    AlgebraicGeometry.isPullback_morphismRestrict T.hom.hom U
   rwa [← toScheme_map_mkIdTerminal_from B S hS (opensObj B S hS U),
     ← toScheme_map_mkIdTerminal_from B S hS T] at h
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

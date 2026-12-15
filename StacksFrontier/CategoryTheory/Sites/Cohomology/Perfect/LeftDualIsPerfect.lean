@@ -40,13 +40,15 @@ criterion of Stacks 08G8 concludes.
 * [Stacks Project, Tag 08G8](https://stacks.math.columbia.edu/tag/08G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.SheafOfModules.DerivedTensorProduct
@@ -164,3 +166,4 @@ end Bounded
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

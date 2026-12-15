@@ -87,7 +87,7 @@ noncomputable def absCechPresheafAll (X : Scheme.{u}) :
 the inclusion of the open set. -/
 theorem absCechPresheafAll_obj_obj (M : X.Modules) (A : Over (⊤ : Opens X)) :
     ((absCechPresheafAll X).obj M).obj (op A) =
-      (pushforward (Scheme.Opens.ι (X := X) A.left)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Opens.ι (X := X) A.left)).obj
         ((Scheme.Modules.pullback (Scheme.Opens.ι (X := X) A.left)).obj M) :=
   rfl
 
@@ -119,12 +119,12 @@ theorem pushforwardPresheafAll_eq (f : X ⟶ S) :
     pushforwardPresheafAll f =
       absCechPresheafAll X ⋙
         (Functor.whiskeringRight (Over (⊤ : Opens X))ᵒᵖ X.Modules S.Modules).obj
-          (pushforward f) :=
+          (AlgebraicGeometry.Scheme.Modules.pushforward f) :=
   rfl
 
 /-- `pushforwardPresheafAll_eq` at a single module. -/
 theorem pushforwardPresheafAll_obj_eq (f : X ⟶ S) (M : X.Modules) :
-    (pushforwardPresheafAll f).obj M = (absCechPresheafAll X).obj M ⋙ pushforward f :=
+    (pushforwardPresheafAll f).obj M = (absCechPresheafAll X).obj M ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f :=
   congrArg (fun F ↦ F.obj M) (pushforwardPresheafAll_eq f)
 
 end Stacks.AlgebraicGeometry.UniversalPushforward

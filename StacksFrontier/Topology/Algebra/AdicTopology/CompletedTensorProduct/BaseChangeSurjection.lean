@@ -39,6 +39,7 @@ an ideal of its base is the base change along the quotient of the base (Mathlib'
 * [Stacks Project, Tag 0GB4](https://stacks.math.columbia.edu/tag/0GB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -48,7 +49,7 @@ section
 universe u
 
 open UniformSpace
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -136,3 +137,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

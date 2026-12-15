@@ -25,15 +25,17 @@ image the equalizer of the restrictions along `k ≫ t` and `k ≫ s`.
 * `AlgebraicGeometry.Space.exists_modulePushforwardCounitApp_eq`: the image is the equalizer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The projection of the sections of a direct image to a chart, through the right Kan extension
@@ -201,12 +203,12 @@ surjective, an étale scheme chart `R` of `X` presenting `W ×_{V ×_Y X} W`, an
 morphism to `R` from an affine étale scheme chart. -/
 theorem exists_affine_presentation_chartBaseChange (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     ∃ (W : SmallEtale B S hS X.obj)
       (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
       (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ V.obj.hom) (R R' : SmallEtale B S hS X.obj)
       (t s : R ⟶ W) (k : R' ⟶ R),
-      IsAffine (chartScheme W) ∧ IsAffine (chartScheme R') ∧
+      AlgebraicGeometry.IsAffine (chartScheme W) ∧ AlgebraicGeometry.IsAffine (chartScheme R') ∧
       IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map
         (chartLift B S hS f ⟨W, V, b, hb⟩)).hom ∧
       IsPullback ((comparisonFunctor B S hS X).map t) ((comparisonFunctor B S hS X).map s)
@@ -288,3 +290,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

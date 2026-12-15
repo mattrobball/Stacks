@@ -29,18 +29,20 @@ that point, and conversely.
 * [Stacks Project, Tag 05J3](https://stacks.math.columbia.edu/tag/05J3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of an elementary étale neighbourhood at its distinguished point maps to the
 henselization of the base, compatibly with the maps from the local ring of the base. -/
 private theorem exists_elementary_stalk_map_to_henselization
-    {S : Scheme.{u}} (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
+    {S : AlgebraicGeometry.Scheme.{u}} (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
     ∃ f : U.scheme.presheaf.stalk U.point →+* henselizationRing S s, IsLocalHom f ∧
       f.comp (stalkMap S s ⟨U, hU⟩) =
         algebraMap (S.presheaf.stalk s) (henselizationRing S s) := by
@@ -64,8 +66,8 @@ private theorem exists_elementary_stalk_map_to_henselization
         have hcong : (S.presheaf.stalkCongr (.of_eq U.map_point.symm)).hom ≫
             S.residue (U.toBase U.point) =
             S.residue s ≫ (S.residueFieldCongr U.map_point).inv := by
-          rw [Scheme.residueFieldCongr_inv]
-          exact (Scheme.residue_residueFieldCongr S U.map_point.symm).symm
+          rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv]
+          exact (AlgebraicGeometry.Scheme.residue_residueFieldCongr S U.map_point.symm).symm
         calc
           CommRingCat.ofHom (stalkMap S s Ue) ≫ U.scheme.residue U.point =
               (S.presheaf.stalkCongr (Inseparable.of_eq U.map_point.symm)).hom ≫
@@ -74,7 +76,7 @@ private theorem exists_elementary_stalk_map_to_henselization
             rfl
           _ = (S.presheaf.stalkCongr (.of_eq U.map_point.symm)).hom ≫
                 (S.residue (U.toBase U.point) ≫ U.toBase.residueFieldMap U.point) := by
-            rw [← Scheme.residue_residueFieldMap U.toBase U.point]
+            rw [← AlgebraicGeometry.Scheme.residue_residueFieldMap U.toBase U.point]
           _ = (S.residue s ≫ (S.residueFieldCongr U.map_point).inv) ≫
                 U.toBase.residueFieldMap U.point := by
             rw [← Category.assoc, hcong]
@@ -90,13 +92,13 @@ private theorem exists_elementary_stalk_map_to_henselization
   exact ⟨f.toRingHom, ⟨hf.map_nonunit⟩, RingHom.ext fun r => f.commutes r⟩
 
 /-- Membership in the relative assassin is invariant under an isomorphism of modules. -/
-private lemma mem_relativeAssassin_of_iso {X S : Scheme.{u}} (f : X ⟶ S) {F G : X.Modules}
+private lemma mem_relativeAssassin_of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {F G : X.Modules}
     (e : F ≅ G) {x : X} (hx : x ∈ Stacks.Divisors.relativeAssassin f F) :
     x ∈ Stacks.Divisors.relativeAssassin f G := by
   rw [Stacks.Divisors.mem_relativeAssassin] at hx ⊢
   obtain ⟨s, y, hy, hyx⟩ := hx
   exact ⟨s, y, Stacks.Divisors.associatedPoints_congr
-      ((Scheme.Modules.pullback (f.fiberι s)).mapIso e) ▸ hy, hyx⟩
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).mapIso e) ▸ hy, hyx⟩
 
 /-- In a pre-pure situation, an impurity over the henselization of the base at the distinguished
 point exists if and only if one exists over an elementary étale neighbourhood of that point. -/
@@ -105,7 +107,7 @@ theorem exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood
     (P : PrePureSituation.{u}) :
     (∃ (D : ImpurityDiagram P) (e : D.T ≅ henselization P.S P.s),
       D.g = e.hom ≫ henselizationToBase P.S P.s ∧ IsImpurity P D) ↔
-    (∃ (D : ImpurityDiagram P) (hD : Etale D.g), IsImpurity P D ∧
+    (∃ (D : ImpurityDiagram P) (hD : AlgebraicGeometry.Etale D.g), IsImpurity P D ∧
       EtaleNeighborhood.IsElementary
         ({ scheme := D.T
            point := D.t
@@ -152,42 +154,42 @@ theorem exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood
       apply CommRingCat.hom_ext
       ext r
       exact (hscalarMap r).symm
-    have hfacSpec : Spec.map (D.g.stalkMap D.t ≫ CommRingCat.ofHom f) ≫
-        Spec.map (P.S.presheaf.stalkSpecializes e.specializes) =
-        Spec.map (CommRingCat.ofHom (algebraMap R H)) := by
-      simpa only [Spec.map_comp, Category.assoc] using congrArg Spec.map hfacCat
-    let i : Hs ⟶ D.T := Spec.map (CommRingCat.ofHom f) ≫ D.T.fromSpecStalk D.t
+    have hfacSpec : AlgebraicGeometry.Spec.map (D.g.stalkMap D.t ≫ CommRingCat.ofHom f) ≫
+        AlgebraicGeometry.Spec.map (P.S.presheaf.stalkSpecializes e.specializes) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R H)) := by
+      simpa only [AlgebraicGeometry.Spec.map_comp, Category.assoc] using congrArg AlgebraicGeometry.Spec.map hfacCat
+    let i : Hs ⟶ D.T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ D.T.fromSpecStalk D.t
     have hbase : i ≫ D.g = gH := by
       dsimp [i, gH, henselizationToBase]
-      have hcombine : Spec.map (CommRingCat.ofHom f) ≫ Spec.map (D.g.stalkMap D.t) =
-          Spec.map (D.g.stalkMap D.t ≫ CommRingCat.ofHom f) :=
-        (Spec.map_comp (D.g.stalkMap D.t) (CommRingCat.ofHom f)).symm
-      rw [Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk (f := D.g) (x := D.t),
-        ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := P.S) e.specializes, ← Category.assoc,
+      have hcombine : AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ AlgebraicGeometry.Spec.map (D.g.stalkMap D.t) =
+          AlgebraicGeometry.Spec.map (D.g.stalkMap D.t ≫ CommRingCat.ofHom f) :=
+        (AlgebraicGeometry.Spec.map_comp (D.g.stalkMap D.t) (CommRingCat.ofHom f)).symm
+      rw [Category.assoc, ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := D.g) (x := D.t),
+        ← AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := P.S) e.specializes, ← Category.assoc,
         hcombine, ← Category.assoc, hfacSpec]
-    let : Flat (Spec.map (CommRingCat.ofHom f)) := Flat.SpecMap_iff.mpr hfFlat
-    let : Flat (D.T.fromSpecStalk D.t) := flat_fromSpecStalk D.T D.t
-    let : Flat i := inferInstance
+    let : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) := AlgebraicGeometry.Flat.SpecMap_iff.mpr hfFlat
+    let : AlgebraicGeometry.Flat (D.T.fromSpecStalk D.t) := flat_fromSpecStalk D.T D.t
+    let : AlgebraicGeometry.Flat i := inferInstance
     let tH : Hs := IsLocalRing.closedPoint (CommRingCat.of H)
-    have hSpecClosed : (Spec.map (CommRingCat.ofHom f)).base tH = IsLocalRing.closedPoint A := by
+    have hSpecClosed : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).base tH = IsLocalRing.closedPoint A := by
       change PrimeSpectrum.comap f (IsLocalRing.closedPoint H) = _
       exact IsLocalRing.comap_closedPoint f
     have hiClosed : i.base tH = D.t := by
-      change D.T.fromSpecStalk D.t ((Spec.map (CommRingCat.ofHom f)).base tH) = D.t
+      change D.T.fromSpecStalk D.t ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).base tH) = D.t
       rw [hSpecClosed]
-      exact Scheme.fromSpecStalk_closedPoint
+      exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
     have hchosen : gH.base tH = P.s := by
       calc
         gH.base tH = (i ≫ D.g).base tH := congrArg (fun k : Hs ⟶ P.S => k tH) hbase.symm
         _ = D.g.base (i.base tH) := rfl
         _ = P.s := by rw [hiClosed]; exact D.mapsToChosenPoint
     have hspecTarget : D.t' ⤳ i.base tH := by simpa [hiClosed] using D.specializes
-    obtain ⟨tH', htH'tH, hitH'⟩ := Flat.generalizingMap i hspecTarget
-    let Q := pullback D.toT i
+    obtain ⟨tH', htH'tH, hitH'⟩ := AlgebraicGeometry.Flat.generalizingMap i hspecTarget
+    let Q := Limits.pullback D.toT i
     let q : Q ⟶ Hs := pullback.snd D.toT i
     let r : Q ⟶ D.X_T := pullback.fst D.toT i
     have hxiBase : D.toT.base D.xi = i.base tH' := by rw [D.xi_liesOver, hitH']
-    let Tr : Scheme.Pullback.Triplet D.toT i := Scheme.Pullback.Triplet.mk' D.xi tH' hxiBase
+    let Tr : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT i := AlgebraicGeometry.Scheme.Pullback.Triplet.mk' D.xi tH' hxiBase
     obtain ⟨p, Z, hZ, hp⟩ := exists_isGenericPoint_mem_irreducibleComponents Tr.tensor
     let xiH : Q := Tr.SpecTensorTo p
     have hrxi : r xiH = D.xi := Tr.fst_SpecTensorTo_apply p
@@ -211,24 +213,24 @@ theorem exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood
     let : Fold.IsQuasicoherent :=
       @SheafOfModules.modulePullback_isQuasicoherent D.X_T.toRingedSpace P.X.toRingedSpace
         D.toX.toLRSHom.toShHom P.F P.isQuasicoherent
-    let : LocallyOfFiniteType D.toT :=
-      locallyOfFiniteType_isStableUnderBaseChange.of_isPullback D.isPullback P.locallyOfFiniteType
+    let : AlgebraicGeometry.LocallyOfFiniteType D.toT :=
+      AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback D.isPullback P.locallyOfFiniteType
     have hxiNested : xiH ∈ Stacks.Divisors.relativeAssassin q
-        ((Scheme.Modules.pullback r).obj Fold) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback r).obj Fold) := by
       rw [mem_relativeAssassin_pullback_iff]
       refine ⟨?_, ?_⟩
       · change r xiH ∈ Stacks.Divisors.relativeAssassin D.toT Fold
         rw [hrxi]
         exact hImp.1
-      · have he : (⟨Scheme.Pullback.Triplet.ofPoint xiH, Scheme.Pullback.SpecOfPoint xiH⟩ :
-            Σ T : Scheme.Pullback.Triplet D.toT i, Spec T.tensor) = ⟨Tr, p⟩ :=
-          (Scheme.Pullback.carrierEquiv (f := D.toT) (g := i)).apply_symm_apply ⟨Tr, p⟩
-        let Good : (Σ T : Scheme.Pullback.Triplet D.toT i, Spec T.tensor) → Prop :=
-          fun z => ∃ Z ∈ irreducibleComponents (Spec z.1.tensor), IsGenericPoint z.2 Z
-        change Good ⟨Scheme.Pullback.Triplet.ofPoint xiH, Scheme.Pullback.SpecOfPoint xiH⟩
+      · have he : (⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xiH, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xiH⟩ :
+            Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT i, AlgebraicGeometry.Spec T.tensor) = ⟨Tr, p⟩ :=
+          (AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := D.toT) (g := i)).apply_symm_apply ⟨Tr, p⟩
+        let Good : (Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT i, AlgebraicGeometry.Spec T.tensor) → Prop :=
+          fun z => ∃ Z ∈ irreducibleComponents (AlgebraicGeometry.Spec z.1.tensor), IsGenericPoint z.2 Z
+        change Good ⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xiH, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xiH⟩
         exact he.symm ▸ (show Good ⟨Tr, p⟩ from ⟨Z, hZ, hp⟩)
-    let eQ : D'.pulledBack P ≅ (Scheme.Modules.pullback r).obj Fold :=
-      (Scheme.Modules.pullbackComp r D.toX).symm.app P.F
+    let eQ : D'.pulledBack P ≅ (AlgebraicGeometry.Scheme.Modules.pullback r).obj Fold :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp r D.toX).symm.app P.F
     have hxiMem : xiH ∈ Stacks.Divisors.relativeAssassin q (D'.pulledBack P) :=
       mem_relativeAssassin_of_iso q eQ.symm hxiNested
     have hdisj : closure {xiH} ∩ Set.range (q.fiberι tH) = ∅ := by
@@ -253,3 +255,4 @@ theorem exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood
 end AlgebraicGeometry
 
 end
+end Stacks

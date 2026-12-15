@@ -213,7 +213,7 @@ theorem zeroSectionToZeroScheme_comp_gysinTripleInclusion :
       Stacks.Conormal.normalConeZeroSection DY :=
   (Category.assoc _ _ _).trans
     ((congrArg ((Stacks.Conormal.normalConeZeroSection DY).toImage ≫ ·)
-        (eqToHom_subscheme_comp_subschemeι _ _
+        (AlgebraicGeometry.eqToHom_subscheme_comp_subschemeι _ _
           (Stacks.Divisors.zeroScheme_canonicalSection
             (Stacks.Conormal.normalConeZeroSection DY).ker).symm)).trans
       (Stacks.Conormal.normalConeZeroSection DY).toImage_imageι)
@@ -253,7 +253,7 @@ Its components are `Stacks.Chow.normalConeToZeroFibre_fst` and
 (`Stacks.Chow.normalConeZeroSectionGysinRelation_hom_ext`). -/
 def normalConeToZeroFibre :
     Stacks.Conormal.normalCone f ⟶
-      pullback (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
+      Limits.pullback (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
         (Stacks.Conormal.normalConeMapOfFactorization iZ DY.subschemeι f hf) :=
   pullback.lift (Stacks.Conormal.normalConeToBase f ≫ f ≫ zeroSectionToZeroScheme DY)
     (normalConeOfNestedToAmbient DY iZ f hf)
@@ -297,7 +297,7 @@ theorem isClosedImmersion_normalConeToZeroFibre :
 `Stacks.Chow.normalConeToZeroFibre`**: any two such morphisms are equal. -/
 theorem normalConeZeroSectionGysinRelation_hom_ext
     (ι ι' : Stacks.Conormal.normalCone f ⟶
-      pullback (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
+      Limits.pullback (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
         (Stacks.Conormal.normalConeMapOfFactorization iZ DY.subschemeι f hf))
     (hsnd : ι ≫ pullback.snd _ _ =
       Stacks.Conormal.normalConeMapOfSquare f iZ (𝟙 Z) DY.subschemeι
@@ -328,9 +328,9 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 locally of finite type. -/
 instance locallyOfFiniteType_normalConeMapOfFactorization_inclusion :
     LocallyOfFiniteType (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι
-      (inclusion hZY) (inclusion_subschemeι hZY)) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY)) := by
   have : LocallyOfFiniteType (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι
-      DY.subschemeι (inclusion hZY) (inclusion_subschemeι hZY) ≫
+      DY.subschemeι (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY) ≫
         Stacks.Conormal.normalConeToBase DY.subschemeι) := by
     rw [Stacks.Conormal.normalConeMapOfFactorization_toBase]
     infer_instance

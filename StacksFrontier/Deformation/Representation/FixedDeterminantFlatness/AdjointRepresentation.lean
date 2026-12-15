@@ -34,7 +34,8 @@ deformation theory of `ρ₀` (dual numbers over `𝐅_ℓ`, quotients of power 
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -385,3 +386,4 @@ end Small
 end IsUniversalFixedDeterminantDeformation
 
 end Deformation
+end Stacks

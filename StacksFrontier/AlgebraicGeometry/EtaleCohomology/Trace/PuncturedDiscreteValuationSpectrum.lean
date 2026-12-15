@@ -30,11 +30,13 @@ and the stalk of `j_* F` at `ȳ` is the set of sections of `F` over `Spec K^{sh}
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {ϖ : R}
 
@@ -65,15 +67,15 @@ theorem isFractionRing_localizationAway_of_irreducible (hϖ : Irreducible ϖ) :
 sends the generic point of `Spec R` into the open subscheme `j : U ⟶ X` and the closed point
 outside it, then `U ×_X Spec R` is isomorphic over `Spec R` to `Spec R[1/ϖ]`. -/
 theorem exists_pullback_iso_spec_away_of_isDiscreteValuationRing (hϖ : Irreducible ϖ)
-    {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (f : Spec (.of R) ⟶ X)
+    {X U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (f : AlgebraicGeometry.Spec (.of R) ⟶ X)
     (hgen : f (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R) ∈ Set.range j)
     (hcl : f (IsLocalRing.closedPoint R) ∉ Set.range j) :
-    ∃ e : pullback j f ≅ Spec (.of (Localization.Away ϖ)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away ϖ))) =
+    ∃ e : pullback j f ≅ AlgebraicGeometry.Spec (.of (Localization.Away ϖ)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away ϖ))) =
         pullback.snd j f := by
   have hrange : Set.range (pullback.snd j f) =
-      Set.range (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away ϖ)))) := by
-    rw [IsOpenImmersion.range_pullbackSnd]
+      Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away ϖ)))) := by
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd]
     change _ = Set.range (PrimeSpectrum.comap (algebraMap R (Localization.Away ϖ)))
     rw [PrimeSpectrum.localization_away_comap_range (Localization.Away ϖ) ϖ]
     ext (p : PrimeSpectrum R)
@@ -86,6 +88,7 @@ theorem exists_pullback_iso_spec_away_of_isDiscreteValuationRing (hϖ : Irreduci
       exact hcl hp
     · obtain rfl : p = ⟨⊥, Ideal.isPrime_bot⟩ := PrimeSpectrum.ext hp
       exact hgen
-  exact ⟨IsOpenImmersion.isoOfRangeEq _ _ hrange, IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq _ _ hrange, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -60,13 +60,15 @@ lemmas cannot be dropped.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.ProfiniteTranslation
+open scoped _root_.AlgebraicGeometry
 
 variable (k G : Type u) [Field k] [TopologicalSpace G]
 
@@ -222,19 +224,19 @@ theorem evaluationPrime_bijective [CompactSpace G] [T2Space G] [TotallyDisconnec
 /-! ### Reading off the summand of a coproduct -/
 
 /-- The base map of a descent out of a coproduct, on the summand indexed by `i`. -/
-theorem sigmaDesc_base_sigmaMk {ι : Type u} (X : ι → Scheme.{u}) {W : Scheme.{u}}
+theorem sigmaDesc_base_sigmaMk {ι : Type u} (X : ι → AlgebraicGeometry.Scheme.{u}) {W : AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ W) (i : ι) (y : ↥(X i)) :
-    (Sigma.desc f) (AlgebraicGeometry.sigmaMk X ⟨i, y⟩) = (f i) y := by
-  rw [AlgebraicGeometry.sigmaMk_mk, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    (Limits.Sigma.desc f) (AlgebraicGeometry.sigmaMk X ⟨i, y⟩) = (f i) y := by
+  rw [AlgebraicGeometry.sigmaMk_mk, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
 
 /-- The index of the summand into which a morphism to a coproduct of schemes sends a
 point. -/
-def sigmaIndexOf {ι : Type u} (X : ι → Scheme.{u}) {W : Scheme.{u}} (ρ : W ⟶ ∐ X)
+def sigmaIndexOf {ι : Type u} (X : ι → AlgebraicGeometry.Scheme.{u}) {W : AlgebraicGeometry.Scheme.{u}} (ρ : W ⟶ ∐ X)
     (z : ↥W) : ι :=
   ((AlgebraicGeometry.sigmaMk X).symm (ρ z)).1
 
 /-- The summands of a coproduct of schemes are open, so the index map has open fibres. -/
-theorem isOpen_preimage_sigmaIndexOf {ι : Type u} (X : ι → Scheme.{u}) {W : Scheme.{u}}
+theorem isOpen_preimage_sigmaIndexOf {ι : Type u} (X : ι → AlgebraicGeometry.Scheme.{u}) {W : AlgebraicGeometry.Scheme.{u}}
     (ρ : W ⟶ ∐ X) (i : ι) : IsOpen (sigmaIndexOf X ρ ⁻¹' {i}) := by
   classical
   have hsig : IsOpen {p : (j : ι) × ↥(X j) | p.1 = i} := by
@@ -251,12 +253,12 @@ theorem isOpen_preimage_sigmaIndexOf {ι : Type u} (X : ι → Scheme.{u}) {W : 
 
 /-- A morphism to a coproduct of copies of `W` which splits the codiagonal sends a point to
 itself in the summand its index names. -/
-theorem base_eq_sigmaMk_sigmaIndexOf {ι : Type u} {W : Scheme.{u}}
-    (ρ : W ⟶ ∐ fun _ : ι => W) (hρ : ρ ≫ Sigma.desc (fun _ : ι => 𝟙 W) = 𝟙 W) (z : ↥W) :
+theorem base_eq_sigmaMk_sigmaIndexOf {ι : Type u} {W : AlgebraicGeometry.Scheme.{u}}
+    (ρ : W ⟶ ∐ fun _ : ι => W) (hρ : ρ ≫ Limits.Sigma.desc (fun _ : ι => 𝟙 W) = 𝟙 W) (z : ↥W) :
     ρ z =
       AlgebraicGeometry.sigmaMk (fun _ : ι => W) ⟨sigmaIndexOf (fun _ : ι => W) ρ z, z⟩ := by
-  have hz : (Sigma.desc fun _ : ι => 𝟙 W) (ρ z) = z := by
-    rw [← Scheme.Hom.comp_apply, hρ]
+  have hz : (Limits.Sigma.desc fun _ : ι => 𝟙 W) (ρ z) = z := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hρ]
     simp
   conv_lhs => rw [← Homeomorph.apply_symm_apply
     (AlgebraicGeometry.sigmaMk (fun _ : ι => W)) (ρ z)]
@@ -282,10 +284,10 @@ theorem evalRingHom_comp_algebraMap (w : G) :
 /-- The `k`-point of `Y = Spec (LocallyConstant G k)` at `w` is a section of the structure
 morphism of `Y` over `Spec k`. -/
 theorem specMap_evalRingHom_comp_specMap_algebraMap (w : G) :
-    Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) =
-      𝟙 (Spec (CommRingCat.of k)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, evalRingHom_comp_algebraMap]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) =
+      𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, evalRingHom_comp_algebraMap]
   simp
 
 section Profinite
@@ -315,22 +317,22 @@ theorem exists_eq_comp_evalRingHom {K : Type v} [Field K] (φ : LocallyConstant 
 /-- Every morphism from the spectrum of a field to `Y = Spec (LocallyConstant G k)` factors
 through the `k`-point of `Y` at some point of `G`. -/
 theorem exists_eq_comp_specMap_evalRingHom {K : Type u} [Field K]
-    (f : Spec (.of K) ⟶ Spec (.of (LocallyConstant G k))) :
-    ∃ (w : G) (g : Spec (.of K) ⟶ Spec (.of k)),
-      f = g ≫ Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (LocallyConstant G k))) :
+    ∃ (w : G) (g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)),
+      f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   obtain ⟨w, ι, hι⟩ := exists_eq_comp_evalRingHom k G φ.hom
-  refine ⟨w, Spec.map (CommRingCat.ofHom ι), ?_⟩
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← hι, CommRingCat.ofHom_hom]
+  refine ⟨w, AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι), ?_⟩
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← hι, CommRingCat.ofHom_hom]
 
 /-- A field-valued point of `Y` lying over a given point of the base factors through the
 `k`-point of `Y` at some `w`, and the factoring morphism is the structure morphism itself,
 because the `k`-point at `w` is a section of `Y → Spec k`. -/
 theorem exists_eq_comp_specMap_evalRingHom_of_comp_eq {K : Type u} [Field K]
-    (p : Spec (.of K) ⟶ Spec (.of k))
-    (f : Spec (.of K) ⟶ Spec (.of (LocallyConstant G k)))
-    (hf : f ≫ Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) = p) :
-    ∃ w : G, f = p ≫ Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (LocallyConstant G k)))
+    (hf : f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) = p) :
+    ∃ w : G, f = p ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom w)) := by
   obtain ⟨w, g, hg⟩ := exists_eq_comp_specMap_evalRingHom k G f
   refine ⟨w, ?_⟩
   rw [show p = g from ?_, ← hg]
@@ -446,25 +448,25 @@ variable [Group G] [ContinuousMul G]
 
 /-- `Y = Spec (LocallyConstant G k)`, the group `G` viewed as a zero-dimensional affine
 `k`-scheme, as an object over `Spec k`. -/
-def profiniteSpec : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))))
+def profiniteSpec : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))))
 
 omit [Group G] [ContinuousMul G] in
 /-- The underlying scheme of `profiniteSpec k G` is `Spec (LocallyConstant G k)`. -/
-theorem profiniteSpec_left : (profiniteSpec k G).left = Spec (.of (LocallyConstant G k)) := rfl
+theorem profiniteSpec_left : (profiniteSpec k G).left = AlgebraicGeometry.Spec (.of (LocallyConstant G k)) := rfl
 
 /-- Translation by `g` as an automorphism of the scheme `Y = Spec (LocallyConstant G k)`. On
 points it carries the evaluation prime at `w` to the evaluation prime at `g * w`. -/
 def translationSpecIso (g : G) :
-    Spec (.of (LocallyConstant G k)) ≅ Spec (.of (LocallyConstant G k)) where
-  hom := Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom)
-  inv := Spec.map (CommRingCat.ofHom (translationRingEquiv k G g⁻¹).toRingHom)
+    AlgebraicGeometry.Spec (.of (LocallyConstant G k)) ≅ AlgebraicGeometry.Spec (.of (LocallyConstant G k)) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom)
+  inv := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G g⁻¹).toRingHom)
   hom_inv_id := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp,
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp,
       inv_mul_cancel, translationRingEquiv_one_eq]
     simp
   inv_hom_id := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp,
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp,
       mul_inv_cancel, translationRingEquiv_one_eq]
     simp
 
@@ -472,14 +474,14 @@ def translationSpecIso (g : G) :
 def translationAut (g : G) : Aut (profiniteSpec k G) :=
   .of <| Over.isoMk (translationSpecIso k G g)
     (by
-      change Spec.map _ ≫ Spec.map _ = Spec.map _
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp_algebraMap])
+      change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp_algebraMap])
 
 /-- The underlying morphism of schemes of `translationAut k G g` is the spectrum of translation by
 `g`. -/
 theorem translationAut_hom_left (g : G) :
     (translationAut k G g).asIso.hom.left =
-      Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom) := rfl
 
 /-- The translation action of `G` on `Y = Spec (LocallyConstant G k)` over `Spec k`. -/
 def translationAction : G →* Aut (profiniteSpec k G) where
@@ -488,22 +490,22 @@ def translationAction : G →* Aut (profiniteSpec k G) where
     apply Aut.ext
     apply Iso.ext
     apply Over.OverMorphism.ext
-    change Spec.map (CommRingCat.ofHom (translationRingEquiv k G 1).toRingHom) = _
-    rw [translationRingEquiv_one_eq, CommRingCat.ofHom_id, Spec.map_id]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G 1).toRingHom) = _
+    rw [translationRingEquiv_one_eq, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
     rfl
   map_mul' g h := by
     apply Aut.ext
     apply Iso.ext
     apply Over.OverMorphism.ext
-    change Spec.map (CommRingCat.ofHom (translationRingEquiv k G (g * h)).toRingHom) =
-      Spec.map _ ≫ Spec.map _
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G (g * h)).toRingHom) =
+      AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, translationRingEquiv_comp]
 
 /-- The underlying morphism of schemes of the translation action of `g` is the spectrum of
 translation by `g`. -/
 theorem translationAction_hom_left (g : G) :
     (translationAction k G g).asIso.hom.left =
-      Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G g).toRingHom) := rfl
 
 /-- Translation by `g` carries the evaluation prime at `w` to the evaluation prime at
 `g * w`. -/
@@ -540,10 +542,10 @@ instance isReduced_locallyConstant : _root_.IsReduced (LocallyConstant G k) :=
 
 /-- The `k`-point of `Y` at `w`, as a morphism of schemes, hits the evaluation prime
 at `w`. -/
-theorem evalSpecMap_base (w : G) (z : ↥(Spec (.of k))) :
-    (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))) z =
+theorem evalSpecMap_base (w : G) (z : ↥(AlgebraicGeometry.Spec (.of k))) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))) z =
       evaluationPrime k G w := by
-  rw [Spec.map_apply]
+  rw [AlgebraicGeometry.Spec.map_apply]
   congr 1
   exact Subsingleton.elim _ _
 
@@ -553,59 +555,59 @@ section Quotient
 
 variable [Group G] [ContinuousMul G]
 variable [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-  (hY : B.Contains (Spec (.of (LocallyConstant G k))))
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  (hY : B.Contains (AlgebraicGeometry.Spec (.of (LocallyConstant G k))))
 
 /-- `Y = Spec (LocallyConstant G k)` as an object of a big fppf site over `Spec k` which
 contains it. -/
-def profiniteChart : BigFppfOver B (Spec (.of k)) hS :=
+def profiniteChart : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
   Over.mk (ObjectProperty.homMk (profiniteSpec k G).hom : B.obj hY ⟶ B.obj hS)
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)]
 
 /-- `X = Y/Γ`, the fppf sheaf quotient of `Y = Spec (LocallyConstant G k)` by the translation
 action of `Γ`, the group `G` viewed as a discrete `k`-group scheme. -/
-abbrev profiniteTranslationQuotient : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
+abbrev profiniteTranslationQuotient : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
   Space.actionQuotient G B hS (profiniteChart k G B hS hY) (translationAction k G)
 
 /-- The `k`-point of `Y` at `w`: the morphism `Spec k ⟶ Y` of the site given by evaluation
 at `w`. It is a section of the structure morphism of `Y`. -/
 def evalPoint (w : G) :
-    (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of k)) hS) ⟶ profiniteChart k G B hS hY :=
+    (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS) ⟶ profiniteChart k G B hS hY :=
   Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w))))
     (ObjectProperty.hom_ext _ (specMap_evalRingHom_comp_specMap_algebraMap k G w))
 
 omit [Group G] [ContinuousMul G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- The underlying morphism of schemes of `evalPoint k G B hS hY w` is the spectrum of evaluation
 at `w`. -/
 theorem evalPoint_left (w : G) :
     ((evalPoint k G B hS hY w).left : B.obj hS ⟶ B.obj hY).hom =
-      Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w)) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) w)) := rfl
 
 /-- The quotient of `Y` by the translation action is an algebraic space over `Spec k`: the
 action is free, so Stacks 071S applies. -/
 theorem isAlgebraicSpace_profiniteTranslationQuotient :
-    IsAlgebraicSpace B (Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) :=
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) :=
   Space.isAlgebraicSpace_actionQuotient_of_actsFreelyOnNonemptyPoints G B hS
     (profiniteChart k G B hS hY) (translationAction k G)
     (actsFreelyOnNonemptyPoints_translationAction k G)
 
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- The relation scheme of the translation action satisfies the size cutoff of the site. -/
 theorem contains_profiniteRelationScheme :
     B.Contains (Space.actionRelationScheme
       (Space.underlyingOver B hS (profiniteChart k G B hS hY)) G).left :=
-  Space.contains_actionRelationScheme_of_actsFreely G B (Spec (.of k)) hS
+  Space.contains_actionRelationScheme_of_actsFreely G B (AlgebraicGeometry.Spec (.of k)) hS
     (profiniteChart k G B hS hY) (translationAction k G)
     (actsFreelyOnNonemptyPoints_translationAction k G)
 
 /-- The projection `q : Y ⟶ X` onto the quotient. -/
 def profiniteQuotientMap :
     yoneda.obj (profiniteChart k G B hS hY) ⟶ profiniteTranslationQuotient k G B hS hY :=
-  Space.freeActionQuotientMap G B (Spec (.of k)) hS (profiniteChart k G B hS hY)
+  Space.freeActionQuotientMap G B (AlgebraicGeometry.Spec (.of k)) hS (profiniteChart k G B hS hY)
     (translationAction k G) (actsFreelyOnNonemptyPoints_translationAction k G)
 
 /-- The inclusion of the summand of the relation scheme indexed by `g`. -/
@@ -624,7 +626,7 @@ def siteTranslation (g : G) :
   Over.homMk (ObjectProperty.homMk (translationSpecIso k G g).hom)
     (ObjectProperty.hom_ext _ (translationAut k G g).asIso.hom.w)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- The summand inclusion splits the source map of the relation. -/
 theorem summandInclusion_comp_source (g : G) :
     summandInclusion k G B hS hY g ≫
@@ -634,7 +636,7 @@ theorem summandInclusion_comp_source (g : G) :
   apply ObjectProperty.hom_ext
   exact congrArg Over.Hom.left (Sigma.ι_comp_desc _ g)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- The summand inclusion carries the target map of the relation to translation by `g`. -/
 theorem summandInclusion_comp_target (g : G) :
     summandInclusion k G B hS hY g ≫
@@ -646,16 +648,16 @@ theorem summandInclusion_comp_target (g : G) :
   exact congrArg Over.Hom.left (Sigma.ι_comp_desc _ g)
 
 omit [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- Translating the `k`-point at the origin by `w` gives the `k`-point at `w`: the
 translation action is transitive on the `k`-points of `Y`. -/
 theorem evalPoint_comp_siteTranslation (w : G) :
     evalPoint k G B hS hY 1 ≫ siteTranslation k G B hS hY w = evalPoint k G B hS hY w := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) ≫
-      Spec.map (CommRingCat.ofHom (translationRingEquiv k G w).toRingHom) = _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translationRingEquiv k G w).toRingHom) = _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   exact RingHom.ext fun f => congrArg f (mul_one w)
 
@@ -663,7 +665,7 @@ theorem evalPoint_comp_siteTranslation (w : G) :
 theorem siteTranslation_comp_profiniteQuotientMap (g : G) :
     yoneda.map (siteTranslation k G B hS hY g) ≫ profiniteQuotientMap k G B hS hY =
       profiniteQuotientMap k G B hS hY := by
-  have hw := (Space.isPullback_freeActionQuotientMap G B (Spec (.of k)) hS
+  have hw := (Space.isPullback_freeActionQuotientMap G B (AlgebraicGeometry.Spec (.of k)) hS
     (profiniteChart k G B hS hY) (translationAction k G)
     (actsFreelyOnNonemptyPoints_translationAction k G)).w
   have h := congrArg (fun m => yoneda.map (summandInclusion k G B hS hY g) ≫ m) hw
@@ -674,39 +676,39 @@ theorem siteTranslation_comp_profiniteQuotientMap (g : G) :
 /-! ### The relation scheme as a disjoint union of copies of `Y` -/
 
 /-- `Y` as a scheme over `Spec k`, in the form the quotient machinery uses. -/
-abbrev profiniteOver : Over (Spec (.of k)) :=
+abbrev profiniteOver : Over (AlgebraicGeometry.Spec (.of k)) :=
   Space.underlyingOver B hS (profiniteChart k G B hS hY)
 
 /-- A morphism out of the relation scheme is the descent, through the identification with a
 disjoint union of copies of `U`, of its restrictions to the copies. -/
-private theorem relation_left_eq_iso_hom_comp_desc {S T : Scheme.{u}} {H : Type u}
+private theorem relation_left_eq_iso_hom_comp_desc {S T : AlgebraicGeometry.Scheme.{u}} {H : Type u}
     (U : Over S) (f : (Space.actionRelationScheme U H).left ⟶ T) (d : H → (U.left ⟶ T))
     (h : ∀ g : H, (Sigma.ι (fun _ : H => U) g).left ≫ f = d g) :
-    f = (Space.actionRelationUnderlyingIso U H).hom ≫ Sigma.desc d := by
+    f = (Space.actionRelationUnderlyingIso U H).hom ≫ Limits.Sigma.desc d := by
   rw [← Iso.inv_comp_eq]
   refine Sigma.hom_ext _ _ fun g => ?_
   rw [Sigma.ι_comp_desc, ← Category.assoc, Space.actionRelationUnderlyingIso_inv_ι]
   exact h g
 
 omit [Group G] [ContinuousMul G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- Through the identification of the relation scheme with a disjoint union of copies of `Y`,
 the source map of the graph relation is the codiagonal. -/
 theorem actionRelationSource_left_eq :
     (Space.actionRelationSource (profiniteOver k G B hS hY) G).left =
       (Space.actionRelationUnderlyingIso (profiniteOver k G B hS hY) G).hom ≫
-        Sigma.desc fun _ : G => 𝟙 (profiniteOver k G B hS hY).left :=
+        Limits.Sigma.desc fun _ : G => 𝟙 (profiniteOver k G B hS hY).left :=
   relation_left_eq_iso_hom_comp_desc _ _ _ fun g =>
     congrArg Over.Hom.left (Sigma.ι_comp_desc _ g)
 
 omit [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- Through the same identification, the target map of the graph relation is the morphism
 induced by the individual translations. -/
 theorem actionRelationTarget_left_eq :
     (Space.actionRelationTarget (profiniteOver k G B hS hY) G (translationAction k G)).left =
       (Space.actionRelationUnderlyingIso (profiniteOver k G B hS hY) G).hom ≫
-        Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
+        Limits.Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
           (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left) :=
   relation_left_eq_iso_hom_comp_desc _ _ _ fun g =>
     congrArg Over.Hom.left (Sigma.ι_comp_desc _ g)
@@ -715,23 +717,23 @@ theorem actionRelationTarget_left_eq :
 
 /-- The `k`-point of `Y` at `w`, as a field-valued point of `Y`. -/
 def evalFieldPoint (w : G) :
-    Space.FieldValuedPoint B (Spec (.of k)) hS (yoneda.obj (profiniteChart k G B hS hY)) where
+    Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj (profiniteChart k G B hS hY)) where
   carrier := k
   contained := hS
   toBase := 𝟙 _
   value := evalPoint k G B hS hY w
 
 omit [Group G] [ContinuousMul G]
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- Every field-valued point of `Y` has the class of a `k`-point at some element of `G`,
 because a field-valued point of `Y` factors through evaluation at a point of `G`. -/
 theorem exists_class_eq_evalFieldPoint
-    (p : Space.FieldValuedPoint B (Spec (.of k)) hS
+    (p : Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS
       (yoneda.obj (profiniteChart k G B hS hY))) :
-    ∃ w : G, p.class B (Spec (.of k)) hS _ =
-      (evalFieldPoint k G B hS hY w).class B (Spec (.of k)) hS _ := by
+    ∃ w : G, p.class B (AlgebraicGeometry.Spec (.of k)) hS _ =
+      (evalFieldPoint k G B hS hY w).class B (AlgebraicGeometry.Spec (.of k)) hS _ := by
   have hw0 : (p.value.left : B.obj p.contained ⟶ B.obj hY).hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) = p.toBase :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (LocallyConstant G k))) = p.toBase :=
     congrArg (fun m : B.obj p.contained ⟶ B.obj hS => m.hom) (Over.w p.value)
   obtain ⟨w, hw⟩ := exists_eq_comp_specMap_evalRingHom_of_comp_eq k G p.toBase _ hw0
   refine ⟨w, Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension _ _ _ _
@@ -742,10 +744,10 @@ theorem exists_class_eq_evalFieldPoint
 /-- The projection sends every `k`-point of `Y` to the same point of `X`: the translation
 action is transitive on them and the projection is invariant under it. -/
 theorem pointsMap_evalFieldPoint_eq (w : G) :
-    Space.pointsMap B (Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
-        ((evalFieldPoint k G B hS hY w).class B (Spec (.of k)) hS _) =
-      Space.pointsMap B (Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
-        ((evalFieldPoint k G B hS hY 1).class B (Spec (.of k)) hS _) := by
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
+        ((evalFieldPoint k G B hS hY w).class B (AlgebraicGeometry.Spec (.of k)) hS _) =
+      Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
+        ((evalFieldPoint k G B hS hY 1).class B (AlgebraicGeometry.Spec (.of k)) hS _) := by
   have h : (profiniteQuotientMap k G B hS hY).app
         (Opposite.op (Over.mk (𝟙 (B.obj hS)))) (evalPoint k G B hS hY w) =
       (profiniteQuotientMap k G B hS hY).app
@@ -765,12 +767,12 @@ theorem pointsMap_evalFieldPoint_eq (w : G) :
 of `Y`, every such point is a `k`-point at some element of `G`, and the translation action
 carries any one of those to any other. -/
 theorem subsingleton_points_profiniteTranslationQuotient :
-    Subsingleton (Space.points B (Spec (.of k)) hS
+    Subsingleton (Space.points B (AlgebraicGeometry.Spec (.of k)) hS
       (profiniteTranslationQuotient k G B hS hY)) := by
-  have hsurj : Function.Surjective (Space.pointsMap B (Spec (.of k)) hS _
+  have hsurj : Function.Surjective (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _
       (profiniteQuotientMap k G B hS hY)) :=
-    Space.surjective_pointsMap_of_presheaf_surjective B (Spec (.of k)) hS _
-      (Space.surjective_presheaf_freeActionQuotientMap G B (Spec (.of k)) hS
+    Space.surjective_pointsMap_of_presheaf_surjective B (AlgebraicGeometry.Spec (.of k)) hS _
+      (Space.surjective_presheaf_freeActionQuotientMap G B (AlgebraicGeometry.Spec (.of k)) hS
         (profiniteChart k G B hS hY) (translationAction k G)
         (actsFreelyOnNonemptyPoints_translationAction k G))
   refine ⟨fun a b => ?_⟩
@@ -782,10 +784,10 @@ theorem subsingleton_points_profiniteTranslationQuotient :
   | _ pb =>
   obtain ⟨wa, ha⟩ := exists_class_eq_evalFieldPoint k G B hS hY pa
   obtain ⟨wb, hb⟩ := exists_class_eq_evalFieldPoint k G B hS hY pb
-  change Space.pointsMap B (Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
-      (pa.class B (Spec (.of k)) hS _) =
-    Space.pointsMap B (Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
-      (pb.class B (Spec (.of k)) hS _)
+  change Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
+      (pa.class B (AlgebraicGeometry.Spec (.of k)) hS _) =
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
+      (pb.class B (AlgebraicGeometry.Spec (.of k)) hS _)
   rw [ha, hb, pointsMap_evalFieldPoint_eq]
   exact (pointsMap_evalFieldPoint_eq k G B hS hY wb).symm
 
@@ -794,11 +796,11 @@ theorem subsingleton_points_profiniteTranslationQuotient :
 /-- **The projection `q : Y ⟶ X` admits no factorization through the `k`-point of `X`.** -/
 theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [Infinite G] :
     ¬ ∃ σ : profiniteChart k G B hS hY ⟶
-        (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of k)) hS),
+        (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS),
       yoneda.map (σ ≫ evalPoint k G B hS hY 1) ≫ profiniteQuotientMap k G B hS hY =
         profiniteQuotientMap k G B hS hY := by
   rintro ⟨σ, hσ⟩
-  have hpb := Space.isPullback_freeActionQuotientMap G B (Spec (.of k)) hS
+  have hpb := Space.isPullback_freeActionQuotientMap G B (AlgebraicGeometry.Spec (.of k)) hS
     (profiniteChart k G B hS hY) (translationAction k G)
     (actsFreelyOnNonemptyPoints_translationAction k G)
   have hcomm : yoneda.map (σ ≫ evalPoint k G B hS hY 1) ≫
@@ -834,37 +836,37 @@ theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [In
   have hbt : ρ.left.hom ≫
       (Space.actionRelationTarget (profiniteOver k G B hS hY) G (translationAction k G)).left =
       σ.left.hom ≫
-        Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
     congrArg (fun m : profiniteChart k G B hS hY ⟶ profiniteChart k G B hS hY =>
       m.left.hom) hρt
   rw [actionRelationTarget_left_eq k G B hS hY] at hbt
   have htarget := (Category.assoc _ _ _).trans hbt
   obtain ⟨ρt, hsp, htg⟩ : ∃ r : (profiniteOver k G B hS hY).left ⟶
       ∐ fun _ : G => (profiniteOver k G B hS hY).left,
-      (r ≫ Sigma.desc fun _ : G => 𝟙 (profiniteOver k G B hS hY).left) = 𝟙 _ ∧
-      (r ≫ Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
+      (r ≫ Limits.Sigma.desc fun _ : G => 𝟙 (profiniteOver k G B hS hY).left) = 𝟙 _ ∧
+      (r ≫ Limits.Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
           (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left)) =
         σ.left.hom ≫
-          Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))) :=
     ⟨_, hsplit, htarget⟩
   have hindex : ∀ w : G,
       sigmaIndexOf (fun _ : G => (profiniteOver k G B hS hY).left) ρt
         (evaluationPrime k G w) = w⁻¹ := by
     intro w
     have hbase := base_eq_sigmaMk_sigmaIndexOf ρt hsp (evaluationPrime k G w)
-    have hLHS := Scheme.Hom.comp_apply ρt
-      (Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
+    have hLHS := AlgebraicGeometry.Scheme.Hom.comp_apply ρt
+      (Limits.Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
         (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left))
       (evaluationPrime k G w)
-    have hRHS := Scheme.Hom.comp_apply σ.left.hom
-      (Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))))
+    have hRHS := AlgebraicGeometry.Scheme.Hom.comp_apply σ.left.hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom (Y := k) (1 : G))))
       (evaluationPrime k G w)
     have heq := congrArg (fun m : (profiniteOver k G B hS hY).left ⟶
       (profiniteOver k G B hS hY).left => m.base (evaluationPrime k G w)) htg
     have h2 := hLHS.symm.trans (heq.trans hRHS)
     have e1 := congrArg
       (fun z : ↥(∐ fun _ : G => (profiniteOver k G B hS hY).left) =>
-        (Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
+        (Limits.Sigma.desc fun g : G => ((translationAction k G g).asIso.hom.left :
           (profiniteOver k G B hS hY).left ⟶ (profiniteOver k G B hS hY).left)) z) hbase
     have e2 := sigmaDesc_base_sigmaMk (fun _ : G => (profiniteOver k G B hS hY).left)
       (fun g : G => ((translationAction k G g).asIso.hom.left :
@@ -897,25 +899,25 @@ theorem not_exists_comp_evalPoint_comp_quotientMap_eq [IsTopologicalGroup G] [In
 
 /-- The `k`-point of `X` coming from the origin of `G`: the image under the projection of the
 `k`-point of `Y` at the origin. -/
-def originQuotientPoint : Space.FieldValuedPoint B (Spec (.of k)) hS
+def originQuotientPoint : Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS
     (profiniteTranslationQuotient k G B hS hY) :=
-  Space.FieldValuedPoint.map B (Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
+  Space.FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hS _ (profiniteQuotientMap k G B hS hY)
     (evalFieldPoint k G B hS hY 1)
 
 /-- The morphism presented by the `k`-point of `X` is the `k`-point of `Y` at the origin
 followed by the projection. -/
 theorem fieldMorphism_originQuotientPoint :
-    Space.fieldMorphism B (Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) =
+    Space.fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) =
       yoneda.map (evalPoint k G B hS hY 1) ≫ profiniteQuotientMap k G B hS hY :=
-  Space.fieldMorphism_map_yoneda B (Spec (.of k)) hS _ _ _
+  Space.fieldMorphism_map_yoneda B (AlgebraicGeometry.Spec (.of k)) hS _ _ _
 
 /-- The `k`-point of `X` is a monomorphism. It is a section of the structure morphism of `X`
 over `Spec k`, because its source is the terminal presheaf of the site, so it is even a split
 monomorphism. -/
 theorem mono_fieldMorphism_originQuotientPoint :
-    Mono (Space.fieldMorphism B (Spec (.of k)) hS _ (originQuotientPoint k G B hS hY)) := by
-  have hT := Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hS
-  have : IsSplitMono (Space.fieldMorphism B (Spec (.of k)) hS _
+    Mono (Space.fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ (originQuotientPoint k G B hS hY)) := by
+  have hT := Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hS
+  have : IsSplitMono (Space.fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _
       (originQuotientPoint k G B hS hY)) :=
     IsSplitMono.mk' ⟨hT.from _, hT.hom_ext _ _⟩
   exact IsSplitMono.mono _
@@ -929,16 +931,16 @@ zero-dimensional affine `k`-scheme and `Γ = ∐_{g ∈ G} Spec k` is `G` as a d
 `k`-scheme. On the summand indexed by `g` it is the `k`-point of `Y` given by evaluation at
 `g`, which is the translate `g · e` of the origin. -/
 def orbitMap :
-    (∐ fun _ : G => Spec (.of k)) ⟶ Spec (.of (LocallyConstant G k)) :=
-  Sigma.desc fun g => Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g))
+    (∐ fun _ : G => AlgebraicGeometry.Spec (.of k)) ⟶ AlgebraicGeometry.Spec (.of (LocallyConstant G k)) :=
+  Limits.Sigma.desc fun g => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g))
 
 /-- The orbit map sends the summand of `Γ` indexed by `g` to the evaluation prime at `g`. -/
-theorem orbitMap_base_sigmaMk (g : G) (z : ↥(Spec (.of k))) :
-    (orbitMap k G).base (AlgebraicGeometry.sigmaMk (fun _ : G => Spec (.of k)) ⟨g, z⟩) =
+theorem orbitMap_base_sigmaMk (g : G) (z : ↥(AlgebraicGeometry.Spec (.of k))) :
+    (orbitMap k G).base (AlgebraicGeometry.sigmaMk (fun _ : G => AlgebraicGeometry.Spec (.of k)) ⟨g, z⟩) =
       evaluationPrime k G g := by
-  rw [AlgebraicGeometry.sigmaMk_mk, ← Scheme.Hom.comp_apply]
-  have h : Sigma.ι (fun _ : G => Spec (.of k)) g ≫ orbitMap k G =
-      Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g)) := by
+  rw [AlgebraicGeometry.sigmaMk_mk, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have h : Sigma.ι (fun _ : G => AlgebraicGeometry.Spec (.of k)) g ≫ orbitMap k G =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (LocallyConstant.evalRingHom g)) := by
     simp [orbitMap]
   rw [h]
   exact evalSpecMap_base k G g z
@@ -949,15 +951,15 @@ zero-dimensional affine `k`-scheme `Y = Spec (LocallyConstant G k)` admits no se
 @[stacks 0H2Y "the orbit map of the origin has no section"]
 theorem not_exists_comp_orbitMap_eq_id [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] [Infinite G] :
-    ¬ ∃ s : Spec (.of (LocallyConstant G k)) ⟶ ∐ (fun _ : G => Spec (.of k)),
+    ¬ ∃ s : AlgebraicGeometry.Spec (.of (LocallyConstant G k)) ⟶ ∐ (fun _ : G => AlgebraicGeometry.Spec (.of k)),
         s ≫ orbitMap k G = 𝟙 _ := by
   classical
   rintro ⟨s, hs⟩
-  let e := AlgebraicGeometry.sigmaMk (fun _ : G => Spec (.of k))
+  let e := AlgebraicGeometry.sigmaMk (fun _ : G => AlgebraicGeometry.Spec (.of k))
   let r : PrimeSpectrum (LocallyConstant G k) → G := fun z => (e.symm (s.base z)).1
   have hid : ∀ z, (orbitMap k G).base (s.base z) = z := by
     intro z
-    rw [← Scheme.Hom.comp_apply, hs]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs]
     simp
   have hr : ∀ g : G, r (evaluationPrime k G g) = g := by
     intro g
@@ -969,14 +971,15 @@ theorem not_exists_comp_orbitMap_eq_id [Group G] [IsTopologicalGroup G]
       orbitMap_base_sigmaMk] at h1
     exact evaluationPrime_injective k G h1
   obtain ⟨g, hg, hmem⟩ := exists_ne_one_evaluationPrime_mem_of_isOpen k G
-    (isOpen_preimage_sigmaIndexOf (fun _ : G => Spec (.of k)) s 1) (hr 1)
+    (isOpen_preimage_sigmaIndexOf (fun _ : G => AlgebraicGeometry.Spec (.of k)) s 1) (hr 1)
   exact hg ((hr g).symm.trans hmem)
 
 end AlgebraicGeometry.ProfiniteTranslation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -1016,7 +1019,7 @@ field-valued point of the target refutes Stacks 0H1T: the target is not decent. 
 theorem not_isDecentSpace (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (q : Y ⟶ X) (x : points B S hS X)
     (himage : Set.range (pointsMap B S hS Y q) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hnofactor : ∀ (p : FieldValuedPoint B S hS X)
       (g : Y ⟶ yoneda.obj (p.siteObject B S hS X)),
       g ≫ fieldMorphism B S hS X p ≠ q) :
@@ -1032,12 +1035,12 @@ field-valued representative: the target is not locally Noetherian. -/
 theorem not_hasEtaleLocalProperty_isLocallyNoetherian (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (q : Y ⟶ X) (x : points B S hS X)
     (himage : Set.range (pointsMap B S hS Y q) ⊆ {x})
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hmono : HasMonomorphicFieldRepresentative B S hS X x)
     (hnofactor : ∀ (p : FieldValuedPoint B S hS X)
       (g : Y ⟶ yoneda.obj (p.siteObject B S hS X)),
       g ≫ fieldMorphism B S hS X p ≠ q) :
-    ¬ HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+    ¬ HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
   intro hN
   obtain ⟨W, i, hi, g, hg, -⟩ := exists_isResidualSpaceAt_and_existsUnique_comp_eq
     B S hS hX hY q x himage hred hN
@@ -1065,7 +1068,7 @@ admits no section, then `q` factors through no field-valued point of `X` at all.
 theorem forall_not_comp_fieldMorphism_eq_of_not_exists_section (hX : IsAlgebraicSpace B S hS X)
     (q : Y ⟶ X) (hsub : Subsingleton (points B S hS X)) (px : FieldValuedPoint B S hS X)
     (hpxmono : Mono (fieldMorphism B S hS X px))
-    (hsection : ¬ ∃ s : Y ⟶ pullback q (fieldMorphism B S hS X px),
+    (hsection : ¬ ∃ s : Y ⟶ Limits.pullback q (fieldMorphism B S hS X px),
       s ≫ pullback.fst q (fieldMorphism B S hS X px) = 𝟙 Y) :
     ∀ (p : FieldValuedPoint B S hS X) (g : Y ⟶ yoneda.obj (p.siteObject B S hS X)),
       g ≫ fieldMorphism B S hS X p ≠ q := by
@@ -1079,26 +1082,27 @@ theorem forall_not_comp_fieldMorphism_eq_of_not_exists_section (hX : IsAlgebraic
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The example -/
 
 variable (k G : Type u) [Field k] [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
   [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] [Infinite G]
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-  (hY : B.Contains (Spec (.of (LocallyConstant G k))))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+  (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  (hY : B.Contains (AlgebraicGeometry.Spec (.of (LocallyConstant G k))))
+  [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)]
 
 open ProfiniteTranslation
 
 omit [Group G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-  [Infinite G] [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+  [Infinite G] [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] in
 /-- `Y = Spec (LocallyConstant G k)` is reduced. -/
 theorem hasEtaleLocalProperty_isReduced_profiniteChart :
-    HasEtaleLocalProperty B (Spec (.of k)) hS
-      (yoneda.obj (profiniteChart k G B hS hY)) (fun T : Scheme.{u} => IsReduced T) :=
-  hasEtaleLocalProperty_of_representable B (Spec (.of k)) hS _ _
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS
+      (yoneda.obj (profiniteChart k G B hS hY)) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (.of k)) hS _ _
     (profiniteChart k G B hS hY) (Iso.refl _)
-    (inferInstanceAs (IsReduced (Spec (.of (LocallyConstant G k)))))
+    (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (LocallyConstant G k)))))
 
 /-- **The one-point quotient of an infinite profinite group by translation.** Let `k` be a field
 and let `G` be an infinite profinite group. Let `Y = Spec (LocallyConstant G k)` be `G` as a
@@ -1108,28 +1112,28 @@ single point, `Y` is reduced, the `k`-point of `X` at the origin is a monomorphi
 through no field-valued point of `X` whatsoever. -/
 @[stacks 0H2Y "the one-point algebraic space and the non-factorization"]
 theorem not_isLocallyNoetherian_and_not_isDecentSpace_of_not_exists_section :
-    IsAlgebraicSpace B (Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) ∧
-      Subsingleton (points B (Spec (.of k)) hS
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) ∧
+      Subsingleton (points B (AlgebraicGeometry.Spec (.of k)) hS
         (profiniteTranslationQuotient k G B hS hY)) ∧
-      HasEtaleLocalProperty B (Spec (.of k)) hS
-        (yoneda.obj (profiniteChart k G B hS hY)) (fun T : Scheme.{u} => IsReduced T) ∧
-      Mono (fieldMorphism B (Spec (.of k)) hS _ (originQuotientPoint k G B hS hY)) ∧
-      ∀ (p : FieldValuedPoint B (Spec (.of k)) hS
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS
+        (yoneda.obj (profiniteChart k G B hS hY)) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) ∧
+      Mono (fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ (originQuotientPoint k G B hS hY)) ∧
+      ∀ (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS
           (profiniteTranslationQuotient k G B hS hY))
         (g : yoneda.obj (profiniteChart k G B hS hY) ⟶
-          yoneda.obj (p.siteObject B (Spec (.of k)) hS _)),
-        g ≫ fieldMorphism B (Spec (.of k)) hS _ p ≠ profiniteQuotientMap k G B hS hY := by
+          yoneda.obj (p.siteObject B (AlgebraicGeometry.Spec (.of k)) hS _)),
+        g ≫ fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ p ≠ profiniteQuotientMap k G B hS hY := by
   refine ⟨isAlgebraicSpace_profiniteTranslationQuotient k G B hS hY,
     subsingleton_points_profiniteTranslationQuotient k G B hS hY,
     hasEtaleLocalProperty_isReduced_profiniteChart k G B hS hY,
     mono_fieldMorphism_originQuotientPoint k G B hS hY, ?_⟩
   intro p g hg
-  obtain ⟨f, hf⟩ := exists_comp_fieldMorphism_eq_of_subsingleton_points B (Spec (.of k)) hS
+  obtain ⟨f, hf⟩ := exists_comp_fieldMorphism_eq_of_subsingleton_points B (AlgebraicGeometry.Spec (.of k)) hS
     (isAlgebraicSpace_profiniteTranslationQuotient k G B hS hY)
     (subsingleton_points_profiniteTranslationQuotient k G B hS hY)
     (originQuotientPoint k G B hS hY) p (mono_fieldMorphism_originQuotientPoint k G B hS hY)
   have hcomp : (g ≫ f) ≫
-      fieldMorphism B (Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) =
+      fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) =
       profiniteQuotientMap k G B hS hY := by
     rw [Category.assoc, hf]
     exact hg
@@ -1149,7 +1153,7 @@ theorem not_isLocallyNoetherian_and_not_isDecentSpace_of_not_exists_section :
     _ = (g ≫ f) ≫ (yoneda.map (evalPoint k G B hS hY 1) ≫
           profiniteQuotientMap k G B hS hY) := by rw [hσ]
     _ = (g ≫ f) ≫
-          fieldMorphism B (Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) :=
+          fieldMorphism B (AlgebraicGeometry.Spec (.of k)) hS _ (originQuotientPoint k G B hS hY) :=
         congrArg (fun m : yoneda.obj (Over.mk (𝟙 (B.obj hS))) ⟶
             profiniteTranslationQuotient k G B hS hY => (g ≫ f) ≫ m)
           (fieldMorphism_originQuotientPoint k G B hS hY).symm
@@ -1160,34 +1164,35 @@ decent.** For the quotient `X = Y/Γ` of the previous theorem, the conclusion of
 Stacks 0H1T fails for the projection `q : Y ⟶ X` at every residual space of `X` at its point. -/
 @[stacks 0H2Y "the conclusion for the quotient of a profinite group by translation"]
 theorem not_isLocallyNoetherian_and_not_isDecentSpace :
-    ¬ HasEtaleLocalProperty B (Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) ∧
-      ¬ IsDecentSpace B (Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) ∧
-      ∀ {W : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u}
+    ¬ HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) ∧
+      ¬ IsDecentSpace B (AlgebraicGeometry.Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY) ∧
+      ∀ {W : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u}
         (i : W ⟶ profiniteTranslationQuotient k G B hS hY),
-        IsResidualSpaceAt B (Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY)
-          ((originQuotientPoint k G B hS hY).class B (Spec (.of k)) hS _) i →
+        IsResidualSpaceAt B (AlgebraicGeometry.Spec (.of k)) hS (profiniteTranslationQuotient k G B hS hY)
+          ((originQuotientPoint k G B hS hY).class B (AlgebraicGeometry.Spec (.of k)) hS _) i →
         ¬ ∃ g : yoneda.obj (profiniteChart k G B hS hY) ⟶ W,
             g ≫ i = profiniteQuotientMap k G B hS hY := by
   obtain ⟨hX, hsub, hred, hpxmono, hnofactor⟩ :=
     not_isLocallyNoetherian_and_not_isDecentSpace_of_not_exists_section k G B hS hY
-  have hYalg : IsAlgebraicSpace B (Spec (.of k)) hS
+  have hYalg : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS
       (yoneda.obj (profiniteChart k G B hS hY)) :=
-    isAlgebraicSpace_yoneda B (Spec (.of k)) hS _
-  have himage : Set.range (pointsMap B (Spec (.of k)) hS _
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hS _
+  have himage : Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hS _
       (profiniteQuotientMap k G B hS hY)) ⊆
-      {(originQuotientPoint k G B hS hY).class B (Spec (.of k)) hS _} :=
+      {(originQuotientPoint k G B hS hY).class B (AlgebraicGeometry.Spec (.of k)) hS _} :=
     Set.range_subset_iff.mpr fun _ => hsub.elim _ _
-  have hmono : HasMonomorphicFieldRepresentative B (Spec (.of k)) hS
+  have hmono : HasMonomorphicFieldRepresentative B (AlgebraicGeometry.Spec (.of k)) hS
       (profiniteTranslationQuotient k G B hS hY)
-      ((originQuotientPoint k G B hS hY).class B (Spec (.of k)) hS _) :=
+      ((originQuotientPoint k G B hS hY).class B (AlgebraicGeometry.Spec (.of k)) hS _) :=
     ⟨originQuotientPoint k G B hS hY, rfl, hpxmono⟩
-  exact ⟨not_hasEtaleLocalProperty_isLocallyNoetherian B (Spec (.of k)) hS hX hYalg _ _
+  exact ⟨not_hasEtaleLocalProperty_isLocallyNoetherian B (AlgebraicGeometry.Spec (.of k)) hS hX hYalg _ _
       himage hred hmono hnofactor,
-    not_isDecentSpace B (Spec (.of k)) hS hX hYalg _ _ himage hred hnofactor,
-    fun i hi => forall_not_comp_eq_of_isResidualSpaceAt B (Spec (.of k)) hS hX _ _ hmono
+    not_isDecentSpace B (AlgebraicGeometry.Spec (.of k)) hS hX hYalg _ _ himage hred hnofactor,
+    fun i hi => forall_not_comp_eq_of_isResidualSpaceAt B (AlgebraicGeometry.Spec (.of k)) hS hX _ _ hmono
       hnofactor i hi⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

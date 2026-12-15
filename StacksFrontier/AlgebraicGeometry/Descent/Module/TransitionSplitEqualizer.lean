@@ -73,11 +73,13 @@ surjection `φ`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat.DescentData
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 
@@ -607,3 +609,4 @@ theorem isSplitEqualizer_inverseTransitionUnitHom (D : DescentData.{u, v, w} R A
 end ModuleCat.DescentData
 
 end
+end Stacks

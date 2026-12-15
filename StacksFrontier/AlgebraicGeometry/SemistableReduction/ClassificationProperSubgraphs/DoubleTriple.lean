@@ -46,9 +46,11 @@ of the genus, so it is stated for an arbitrary numerical type.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-! ### The affine coefficient vector of a fork -/
 
@@ -422,3 +424,4 @@ public lemma not_exists_double_triple_subgraph
   · exact doubleTripleFork_ne_of_outside T (by omega) ht indices hk₀
 
 end AlgebraicGeometry.NumericalType
+end Stacks

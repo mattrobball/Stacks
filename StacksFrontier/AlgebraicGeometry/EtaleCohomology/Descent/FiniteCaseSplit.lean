@@ -69,7 +69,7 @@ decomposition to be sought after any étale base change of `V`, this is the firs
 [Stacks, Tag 04DQ]: it turns the question into one about a finite ring extension. -/
 theorem exists_affine_etaleNeighborhood_finite {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
     {V : Scheme.{u}} (g : V ⟶ Y) [Etale g] (v : V) :
-    ∃ (N : EtaleNeighborhood V v) (_ : IsAffine N.scheme)
+    ∃ (N : AlgebraicGeometry.EtaleNeighborhood V v) (_ : IsAffine N.scheme)
       (_ : IsAffine (pullback f (N.toBase ≫ g))),
       (pullback.snd f (N.toBase ≫ g)).appTop.hom.Finite := by
   obtain ⟨N, hN⟩ := exists_affine_etale_neighborhood v
@@ -167,7 +167,7 @@ of property (B), [Stacks, Tag 04DQ], produces its decomposition. -/
 noncomputable def etaleNeighborhoodSpec {A : Type u} [CommRing A] (A' : Type u) [CommRing A']
     [Algebra A A'] [Algebra.Etale A A'] (p : Ideal A) [p.IsPrime] (p' : Ideal A') [p'.IsPrime]
     [p'.LiesOver p] :
-    EtaleNeighborhood (Spec (CommRingCat.of A)) (⟨p, ‹p.IsPrime›⟩ : PrimeSpectrum A) where
+    AlgebraicGeometry.EtaleNeighborhood (Spec (CommRingCat.of A)) (⟨p, ‹p.IsPrime›⟩ : PrimeSpectrum A) where
   scheme := Spec (CommRingCat.of A')
   point := ⟨p', ‹p'.IsPrime›⟩
   toBase := Spec.map (CommRingCat.ofHom (algebraMap A A'))
@@ -214,7 +214,7 @@ theorem sigmaSpecIsoOfAlgEquiv_ι {A R : Type u} [CommRing A] [CommRing R] [Alge
 
 section FurtherBaseChange
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- **The comparison morphism of a further base change is a projection of a pasted pullback.**
 `pullbackBaseChangeMap f g n` is, under the pasting isomorphism

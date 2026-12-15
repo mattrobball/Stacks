@@ -122,12 +122,12 @@ theorem isIso_app_of_rightAcyclic_of_isLE [IsGrothendieckAbelian A] [EnoughInjec
     (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
-    (P : ObjectProperty A) (hP : P.IsWeakSerreClass) (N : ℕ)
+    (P : ObjectProperty A) (hP : (CategoryTheory.ObjectProperty.IsWeakSerreClass P)) (N : ℕ)
     (hUpper : ∀ (E : DerivedCategory A) (d : ℤ),
       (∀ i : ℤ, P ((DerivedCategory.homologyFunctor A i).obj E)) →
       E.IsLE d → (RF.obj E).IsLE (d + N - 1))
     (K : CochainComplex A ℤ) (hK : ∀ n, P (K.X n))
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) := by
   have := hP
   let : RF.CommShift ℤ := Functor.IsRightDerivedFunctor.commShift RF α

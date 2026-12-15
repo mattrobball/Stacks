@@ -36,21 +36,23 @@ Picard stack (`AlgebraicGeometry.Space.picardStructureMorphism`).
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`Complexes_{X/B}` as a category fibred in groupoids** over the big fppf site of `S`
 (Stacks 0DLF). -/
 abbrev complexesCFG (D : ComplexesSituation B S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D)
 
 /-- **The projection `Complexes_{X/B} ⟶ 𝒮_B` of Remark 0DLI**, `(T, g, E) ↦ (T, g)`, as a
 1-morphism of categories fibred in groupoids. -/
@@ -77,3 +79,4 @@ def complexesStructureMorphism (D : ComplexesSituation B S hS)
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

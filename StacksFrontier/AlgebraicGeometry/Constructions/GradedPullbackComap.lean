@@ -137,8 +137,8 @@ theorem mem_image_unitPieceComparison (hqc : ∀ n : ℤ, (𝓐.piece n).IsQuasi
   have hx : (show Γ((Scheme.Modules.pullback g).obj (𝓐.piece n), V) from x) ∈
       Submodule.span Γ(Z, V)
         (Set.range fun a : Γ(𝓐.piece n, (⊤ : Y.Opens)) =>
-          pullbackSectionHom g (𝓐.piece n) ⊤ V hVU a) :=
-    (span_pullbackSection_eq_top g (𝓐.piece n) (isAffineOpen_top Y) hV hVU).ge Submodule.mem_top
+          AlgebraicGeometry.pullbackSectionHom g (𝓐.piece n) ⊤ V hVU a) :=
+    (AlgebraicGeometry.span_pullbackSection_eq_top g (𝓐.piece n) (isAffineOpen_top Y) hV hVU).ge Submodule.mem_top
   refine Submodule.span_induction
     (p := fun (z : Γ((Scheme.Modules.pullback g).obj (𝓐.piece n), V)) _ =>
       (Stacks.Conormal.gradedPullback g 𝓐).ungradedIncl n z ∈

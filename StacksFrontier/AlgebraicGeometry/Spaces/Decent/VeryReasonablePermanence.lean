@@ -41,13 +41,15 @@ algebraic space.
 * [Stacks Project, Tag 03KF](https://stacks.math.columbia.edu/tag/03KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type*} [Category C] [HasPullbacks C] {T V X Y : C} {inc : T ⟶ V} {p : T ⟶ X}
     {ψ : V ⟶ Y} {f : X ⟶ Y}
@@ -60,9 +62,9 @@ theorem pullbackFst (h : IsPullback inc p ψ f) :
       (pullback.fst ψ ψ) inc := by
   have hsnd : pullback.map p p ψ ψ inc inc f h.w.symm h.w.symm ≫ pullback.snd ψ ψ =
     pullback.snd p p ≫ inc := pullback.lift_snd _ _ _
-  have hs := ((of_hasPullback p p).flip).paste_horiz h
+  have hs := ((CategoryTheory.IsPullback.of_hasPullback p p).flip).paste_horiz h
   rw [← h.w, ← hsnd] at hs
-  exact of_right hs (pullback.lift_fst _ _ _) (of_hasPullback ψ ψ).flip
+  exact CategoryTheory.IsPullback.of_right hs (pullback.lift_fst _ _ _) (CategoryTheory.IsPullback.of_hasPullback ψ ψ).flip
 
 /-- In a cartesian square with vertical maps `p : T ⟶ X` and `ψ : V ⟶ Y`, the second
 projection of the self-intersection `T ×_X T` is a base change of the second projection of
@@ -72,15 +74,16 @@ theorem pullbackSnd (h : IsPullback inc p ψ f) :
       (pullback.snd ψ ψ) inc := by
   have hfst : pullback.map p p ψ ψ inc inc f h.w.symm h.w.symm ≫ pullback.fst ψ ψ =
     pullback.fst p p ≫ inc := pullback.lift_fst _ _ _
-  have hs := (of_hasPullback p p).paste_horiz h
+  have hs := (CategoryTheory.IsPullback.of_hasPullback p p).paste_horiz h
   rw [← h.w, ← hfst] at hs
-  exact of_right hs (pullback.lift_snd _ _ _) (of_hasPullback ψ ψ)
+  exact CategoryTheory.IsPullback.of_right hs (pullback.lift_snd _ _ _) (CategoryTheory.IsPullback.of_hasPullback ψ ψ)
 
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A jointly surjective family of charts of the target of a morphism of presheaves on the
 big fppf site of `S` pulls back to a jointly surjective family of charts of its source. -/
@@ -95,7 +98,7 @@ theorem isLocallySurjective_sigmaDesc_of_isPullback {I : Type u}
   apply (BigFppfOver.topology B S hS).superset_covering ?_
     (hcover.imageSieve_mem (f.app (op T) x))
   rintro T' g ⟨s, hs⟩
-  obtain ⟨i, u, hsigma⟩ := Presheaf.exists_sigmaι_app_eq (fun i => yoneda.obj (V i)) (op T') s
+  obtain ⟨i, u, hsigma⟩ := CategoryTheory.Presheaf.exists_sigmaι_app_eq (fun i => yoneda.obj (V i)) (op T') s
   have hsection : (ψ i).app (op T') u = Y.map g.op (f.app (op T) x) := by
     rw [← hsigma] at hs
     change ((Sigma.ι (fun i => yoneda.obj (V i)) i ≫ Sigma.desc ψ).app (op T')) u = _ at hs
@@ -125,13 +128,14 @@ theorem isVeryReasonableSpace_of_relativelyRepresentable
   have hEtale : ∀ i, IsEtale B S hS (p i) := fun i =>
     (isEtale_iff_presheaf_of_yoneda B S hS (p i)).2
       ((MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))).of_isPullback (hp i)
         ((isEtale_iff_presheaf_of_yoneda B S hS (ψ i)).1 (hψ i).1))
   exact ⟨I, U, p, isLocallySurjective_sigmaDesc_of_isPullback B S hS hp hcover,
-    fun i => ⟨hEtale i, isQuasiCompact_of_isPullback B S hS (hp i).pullbackFst (hψ i).2.1,
-      isQuasiCompact_of_isPullback B S hS (hp i).pullbackSnd (hψ i).2.2⟩⟩
+    fun i => ⟨hEtale i, isQuasiCompact_of_isPullback B S hS (CategoryTheory.IsPullback.pullbackFst (hp i)) (hψ i).2.1,
+      isQuasiCompact_of_isPullback B S hS (CategoryTheory.IsPullback.pullbackSnd (hp i)) (hψ i).2.2⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

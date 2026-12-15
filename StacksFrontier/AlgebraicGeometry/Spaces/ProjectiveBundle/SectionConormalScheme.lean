@@ -63,7 +63,7 @@ variable {Y : Scheme.{u}} (F : Y.Modules) [F.IsQuasicoherent]
 
 /-- **The relative Proj of `Sym(ℱ)` read as a `SheafGradedAlgebra` is the projective bundle
 `𝐏(ℱ)`** (`situation_schemeSheafGradedAlgebra`), as an isomorphism of schemes. -/
-def situationProjectiveBundleIso :
+def _root_.Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso :
     Stacks.RelativeProj.Situation.relativeProj
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
@@ -72,17 +72,17 @@ def situationProjectiveBundleIso :
   Iso.refl _
 
 /-- The identification lies over `Y`. -/
-theorem situationProjectiveBundleIso_hom_toBase :
+theorem _root_.Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso_hom_toBase :
     Stacks.RelativeProj.Situation.relativeProjToBase
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent F))) =
-      (situationProjectiveBundleIso F).hom ≫ Stacks.RelativeProj.projectiveBundleToBase Y F :=
+      (Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso F).hom ≫ Stacks.RelativeProj.projectiveBundleToBase Y F :=
   (Category.id_comp _).symm
 
 /-- The sections of the relative Proj of `Sym(ℱ)` read as a `SheafGradedAlgebra` are the
 sections of `𝐏(ℱ) ⟶ Y`. -/
-def situationSectionsEquiv :
+def _root_.Stacks.AlgebraicGeometry.Space.situationSectionsEquiv :
     {σ : Y ⟶ Stacks.RelativeProj.Situation.relativeProj
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
@@ -93,11 +93,11 @@ def situationSectionsEquiv :
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent F))) = 𝟙 Y} ≃
       {σ : Y ⟶ Stacks.RelativeProj.projectiveBundle Y F //
         σ ≫ Stacks.RelativeProj.projectiveBundleToBase Y F = 𝟙 Y} :=
-  Space.overEquivOfIso (situationProjectiveBundleIso F)
-    (situationProjectiveBundleIso_hom_toBase F) (𝟙 Y)
+  Stacks.AlgebraicGeometry.Space.overEquivOfIso (Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso F)
+    (Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso_hom_toBase F) (𝟙 Y)
 
 /-- The section of `𝐏(ℱ)` attached to `σ` is `σ` followed by `situationProjectiveBundleIso`. -/
-theorem situationSectionsEquiv_apply_coe
+theorem _root_.Stacks.AlgebraicGeometry.Space.situationSectionsEquiv_apply_coe
     (σ : {σ : Y ⟶ Stacks.RelativeProj.Situation.relativeProj
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
@@ -106,12 +106,12 @@ theorem situationSectionsEquiv_apply_coe
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent F))) = 𝟙 Y}) :
-    (situationSectionsEquiv F σ).val = σ.val ≫ (situationProjectiveBundleIso F).hom :=
+    (Stacks.AlgebraicGeometry.Space.situationSectionsEquiv F σ).val = σ.val ≫ (Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso F).hom :=
   rfl
 
 /-- `symmetricSectionsEquivInvertibleQuotientClass` is the bijection of Stacks 0B3V on
 `𝐏(ℱ)`, through `situationSectionsEquiv`. -/
-theorem symmetricSectionsEquivInvertibleQuotientClass_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass_eq
     (σ : {σ : Y ⟶ Stacks.RelativeProj.Situation.relativeProj
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
@@ -120,177 +120,177 @@ theorem symmetricSectionsEquivInvertibleQuotientClass_eq
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.situation
           (Stacks.SymGraded.schemeSheafGradedAlgebra F
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent F))) = 𝟙 Y}) :
-    symmetricSectionsEquivInvertibleQuotientClass F σ =
-      Stacks.RelativeProj.projectiveBundleSectionsEquiv (situationSectionsEquiv F σ) :=
+    Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass F σ =
+      Stacks.RelativeProj.projectiveBundleSectionsEquiv (Stacks.AlgebraicGeometry.Space.situationSectionsEquiv F σ) :=
   congrArg Stacks.RelativeProj.projectiveBundleSectionsEquiv
     (Subtype.ext (Category.comp_id σ.val).symm)
 
 end SchemeSide
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
-  (σ : X ⟶ relativeProjSymmetricAlgebra X E hE hb) (hσ : σ ≫ projectiveBundleπ X E hE hb = 𝟙 X)
-  (Q : InvertibleQuotient X E)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+  (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E)) (hb : Stacks.AlgebraicGeometry.Space.SymmetricAlgebraBounded X E)
+  (σ : X ⟶ Stacks.AlgebraicGeometry.Space.relativeProjSymmetricAlgebra X E hE hb) (hσ : σ ≫ Stacks.AlgebraicGeometry.Space.projectiveBundleπ X E hE hb = 𝟙 X)
+  (Q : Stacks.AlgebraicGeometry.Space.InvertibleQuotient X E)
 
 /-- **The section `s_x` of the scheme projective bundle `𝐏((x^*ℰ)_Zar) ⟶ T`** attached by
 Stacks 084B to the point `x ≫ σ` of `𝐏(ℰ)` over a scheme point `x`. -/
-def sectionPointSection (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :=
-  pointsEquivSections X E hE hb T x
-    ⟨x ≫ σ.hom, comp_section_comp (projectiveBundleπ X E hE hb).hom x
+def _root_.Stacks.AlgebraicGeometry.Space.sectionPointSection (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :=
+  Stacks.AlgebraicGeometry.Space.pointsEquivSections X E hE hb T x
+    ⟨x ≫ σ.hom, Stacks.AlgebraicGeometry.Space.comp_section_comp (Stacks.AlgebraicGeometry.Space.projectiveBundleπ X E hE hb).hom x
       (congrArg InducedCategory.Hom.hom hσ)⟩
 
 /-- **The section `s_x`, as a section of the projective bundle `𝐏((x^*ℰ)_Zar) ⟶ T`** of
 Tag 01OB. -/
-def sectionPointBundleSection (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
-    {s : (BigFppfOver.toScheme B S hS).obj T ⟶
-        Stacks.RelativeProj.projectiveBundle _ (pointZariskiModule X E T x) //
-      s ≫ Stacks.RelativeProj.projectiveBundleToBase _ (pointZariskiModule X E T x) = 𝟙 _} :=
-  haveI := isQuasicoherent_pointZariskiModule X E hE T x
-  situationSectionsEquiv (pointZariskiModule X E T x) (sectionPointSection X E hE hb σ hσ T x)
+def _root_.Stacks.AlgebraicGeometry.Space.sectionPointBundleSection (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+    {s : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T ⟶
+        Stacks.RelativeProj.projectiveBundle _ (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) //
+      s ≫ Stacks.RelativeProj.projectiveBundleToBase _ (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) = 𝟙 _} :=
+  haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  Stacks.AlgebraicGeometry.Space.situationSectionsEquiv (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) (Stacks.AlgebraicGeometry.Space.sectionPointSection X E hE hb σ hσ T x)
 
 /-- **The invertible quotient `q_x` of `(x^*ℰ)_Zar`**: the Zariski reading of `x^*q`. -/
-def sectionPointQuotient (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    Stacks.Divisors.InvertibleQuotient ((BigFppfOver.toScheme B S hS).obj T)
-      (pointZariskiModule X E T x) :=
-  zariskiReadingInvertibleQuotient (isQuasicoherentOnSite_pointPullback X E hE T x)
-    (Q.baseChange (pointHom x) (Iso.refl _))
+def _root_.Stacks.AlgebraicGeometry.Space.sectionPointQuotient (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    Stacks.Divisors.InvertibleQuotient ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
+      (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) :=
+  Stacks.AlgebraicGeometry.Space.zariskiReadingInvertibleQuotient (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_pointPullback X E hE T x)
+    (Q.baseChange (Stacks.AlgebraicGeometry.Space.pointHom x) (Iso.refl _))
 
 /-- **The section `s_x` corresponds to `q_x` under Stacks 0B3V on `T`**, when `σ` corresponds to
 `q` under Stacks 0B4I: the characterization of the bijection at scheme points. -/
-theorem symmetricSectionsEquivInvertibleQuotientClass_sectionPointSection
-    (hQ : projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
-    (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
-    symmetricSectionsEquivInvertibleQuotientClass (pointZariskiModule X E T x)
-        (sectionPointSection X E hE hb σ hσ T x) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass_sectionPointSection
+    (hQ : Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+    Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)
+        (Stacks.AlgebraicGeometry.Space.sectionPointSection X E hE hb σ hσ T x) =
       Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid _ _)
-        (sectionPointQuotient X E hE Q T x) := by
-  have := isQuasicoherent_pointZariskiModule X E hE T x
-  have h := ((projectiveBundle_sections_invertibleQuotients X E hE hb).1 ⟨σ, hσ⟩ _).1 hQ T x
-  have h' := congrArg (invertibleQuotientClassZariskiEquiv T _
-    (isQuasicoherentOnSite_pointPullback X E hE T x)) h
+        (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x) := by
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  have h := ((Stacks.AlgebraicGeometry.Space.projectiveBundle_sections_invertibleQuotients X E hE hb).1 ⟨σ, hσ⟩ _).1 hQ T x
+  have h' := congrArg (Stacks.AlgebraicGeometry.Space.invertibleQuotientClassZariskiEquiv T _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_pointPullback X E hE T x)) h
   exact (Equiv.apply_symm_apply _ _).symm.trans h'
 
 /-- **The section `s_x` of `𝐏((x^*ℰ)_Zar) ⟶ T` corresponds to `q_x` under Stacks 0B3V on `T`.** -/
-theorem projectiveBundleSectionsEquiv_sectionPointBundleSection
-    (hQ : projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
-    (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
+theorem _root_.Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv_sectionPointBundleSection
+    (hQ : Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
     Stacks.RelativeProj.projectiveBundleSectionsEquiv
-        (sectionPointBundleSection X E hE hb σ hσ T x) =
+        (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x) =
       Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid _ _)
-        (sectionPointQuotient X E hE Q T x) :=
-  have := isQuasicoherent_pointZariskiModule X E hE T x
-  (symmetricSectionsEquivInvertibleQuotientClass_eq (pointZariskiModule X E T x)
-    (sectionPointSection X E hE hb σ hσ T x)).symm.trans
-      (symmetricSectionsEquivInvertibleQuotientClass_sectionPointSection X E hE hb σ hσ Q hQ T x)
+        (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x) :=
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  (Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass_eq (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)
+    (Stacks.AlgebraicGeometry.Space.sectionPointSection X E hE hb σ hσ T x)).symm.trans
+      (Stacks.AlgebraicGeometry.Space.symmetricSectionsEquivInvertibleQuotientClass_sectionPointSection X E hE hb σ hσ Q hQ T x)
 
 /-- The comparison of Stacks 0B3V between `s_x^*𝒪(1)` and `ℒ_x` exists. -/
-theorem exists_sectionPointQuotient_iso
-    (hQ : projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
-    (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
-    ∃ e : (Scheme.Modules.pullback (sectionPointBundleSection X E hE hb σ hσ T x).val).obj
-        (Stacks.RelativeProj.tautologicalDatum (pointZariskiModule X E T x)).twist ≅
-          (sectionPointQuotient X E hE Q T x).L,
-      (Stacks.RelativeProj.tautologicalDatum (pointZariskiModule X E T x)).pullbackQuotientMap
-          (sectionPointBundleSection X E hE hb σ hσ T x).val
-          (sectionPointBundleSection X E hE hb σ hσ T x).property ≫ e.hom =
-        (sectionPointQuotient X E hE Q T x).q :=
-  have := isQuasicoherent_pointZariskiModule X E hE T x
-  (Stacks.RelativeProj.projectiveBundleSectionsEquiv_eq_iff (pointZariskiModule X E T x)
-    (sectionPointBundleSection X E hE hb σ hσ T x).val
-    (sectionPointBundleSection X E hE hb σ hσ T x).property
-    (sectionPointQuotient X E hE Q T x)).1
-    (projectiveBundleSectionsEquiv_sectionPointBundleSection X E hE hb σ hσ Q hQ T x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_sectionPointQuotient_iso
+    (hQ : Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+    ∃ e : (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val).obj
+        (Stacks.RelativeProj.tautologicalDatum (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)).twist ≅
+          (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x).L,
+      (Stacks.RelativeProj.tautologicalDatum (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)).pullbackQuotientMap
+          (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+          (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property ≫ e.hom =
+        (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x).q :=
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  (Stacks.RelativeProj.projectiveBundleSectionsEquiv_eq_iff (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)
+    (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+    (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property
+    (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x)).1
+    (Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv_sectionPointBundleSection X E hE hb σ hσ Q hQ T x)
 
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
 /-- **The conormal isomorphism of Stacks 0B3V at the section `s_x`**:
 `Ker(q_x) ⊗ ℒ_x^{⊗ -1} ≅ 𝒞_{s_x}` on the scheme `T`. -/
-def sectionPointConormalIso
-    (hQ : projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
-    (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
+def _root_.Stacks.AlgebraicGeometry.Space.sectionPointConormalIso
+    (hQ : Stacks.AlgebraicGeometry.Space.projectiveBundleSectionsEquiv X E hE hb ⟨σ, hσ⟩ = Quotient.mk _ Q)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
     haveI := Stacks.RelativeProj.isClosedImmersion_of_section_projectiveBundleToBase _ _
-      (sectionPointBundleSection X E hE hb σ hσ T x).val
-      (sectionPointBundleSection X E hE hb σ hσ T x).property
-    kernel (sectionPointQuotient X E hE Q T x).q ⊗
+      (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+      (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property
+    kernel (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x).q ⊗
         Stacks.SheafOfModules.Invertible.tensorPower
-          ((BigFppfOver.toScheme B S hS).obj T).presheaf
-          ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property
-          (sectionPointQuotient X E hE Q T x).L (-1) ≅
-      Stacks.Conormal.conormalSheaf (sectionPointBundleSection X E hE hb σ hσ T x).val :=
-  haveI := isQuasicoherent_pointZariskiModule X E hE T x
-  Stacks.RelativeProj.projectiveBundleConormalIso (pointZariskiModule X E T x)
-    (sectionPointQuotient X E hE Q T x) (sectionPointBundleSection X E hE hb σ hσ T x).property
-    (exists_sectionPointQuotient_iso X E hE hb σ hσ Q hQ T x).choose
-    (exists_sectionPointQuotient_iso X E hE hb σ hσ Q hQ T x).choose_spec
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).presheaf
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property
+          (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x).L (-1) ≅
+      Stacks.Conormal.conormalSheaf (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val :=
+  haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  Stacks.RelativeProj.projectiveBundleConormalIso (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)
+    (Stacks.AlgebraicGeometry.Space.sectionPointQuotient X E hE Q T x) (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property
+    (Stacks.AlgebraicGeometry.Space.exists_sectionPointQuotient_iso X E hE hb σ hσ Q hQ T x).choose
+    (Stacks.AlgebraicGeometry.Space.exists_sectionPointQuotient_iso X E hE hb σ hσ Q hQ T x).choose_spec
 
 /-- The identification of the fibre `𝐏(ℰ)_T` of Stacks 084B with `𝐏((x^*ℰ)_Zar)`. -/
-def pointFibreProjectiveBundleIso (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
-    (BigFppfOver.toScheme B S hS).obj
-        ((projectiveBundleSituation X E hE hb).relativeProjPoints.fibre T x) ≅
-      Stacks.RelativeProj.projectiveBundle _ (pointZariskiModule X E T x) :=
-  haveI := isQuasicoherent_pointZariskiModule X E hE T x
-  (projectiveBundleSituation X E hE hb).relativeProjPoints.fibreIso T x ≪≫
-    pointProjIso X E hE hb T x ≪≫ situationProjectiveBundleIso (pointZariskiModule X E T x)
+def _root_.Stacks.AlgebraicGeometry.Space.pointFibreProjectiveBundleIso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        ((Stacks.AlgebraicGeometry.Space.projectiveBundleSituation X E hE hb).relativeProjPoints.fibre T x) ≅
+      Stacks.RelativeProj.projectiveBundle _ (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) :=
+  haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  (Stacks.AlgebraicGeometry.Space.projectiveBundleSituation X E hE hb).relativeProjPoints.fibreIso T x ≪≫
+    Stacks.AlgebraicGeometry.Space.pointProjIso X E hE hb T x ≪≫ Stacks.AlgebraicGeometry.Space.situationProjectiveBundleIso (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x)
 
 /-- The section `s_x` is the section `k_x` of the fibre of Stacks 084B followed by the
 identification of the fibre with `𝐏((x^*ℰ)_Zar)`. -/
-theorem sectionPointSection_eq (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    (sectionPointSection X E hE hb σ hσ T x).val =
-      (BigFppfOver.toScheme B S hS).map (sectionFibreLift X E hE hb σ hσ T x) ≫
-        ((projectiveBundleSituation X E hE hb).relativeProjPoints.fibreIso T x).hom ≫
-          (pointProjIso X E hE hb T x).hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.sectionPointSection_eq (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    (Stacks.AlgebraicGeometry.Space.sectionPointSection X E hE hb σ hσ T x).val =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.sectionFibreLift X E hE hb σ hσ T x) ≫
+        ((Stacks.AlgebraicGeometry.Space.projectiveBundleSituation X E hE hb).relativeProjPoints.fibreIso T x).hom ≫
+          (Stacks.AlgebraicGeometry.Space.pointProjIso X E hE hb T x).hom :=
   Category.assoc _ _ _
 
 /-- The section `s_x` of `𝐏((x^*ℰ)_Zar) ⟶ T` is the section `k_x` of the fibre followed by
 `pointFibreProjectiveBundleIso`. -/
-theorem sectionPointBundleSection_eq (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    (sectionPointBundleSection X E hE hb σ hσ T x).val =
-      (BigFppfOver.toScheme B S hS).map (sectionFibreLift X E hE hb σ hσ T x) ≫
-        (pointFibreProjectiveBundleIso X E hE hb T x).hom := by
-  have := isQuasicoherent_pointZariskiModule X E hE T x
-  refine (situationSectionsEquiv_apply_coe (pointZariskiModule X E T x) _).trans ?_
-  rw [sectionPointSection_eq]
-  simp only [pointFibreProjectiveBundleIso, Iso.trans_hom, Category.assoc]
+theorem _root_.Stacks.AlgebraicGeometry.Space.sectionPointBundleSection_eq (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.sectionFibreLift X E hE hb σ hσ T x) ≫
+        (Stacks.AlgebraicGeometry.Space.pointFibreProjectiveBundleIso X E hE hb T x).hom := by
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
+  refine (Stacks.AlgebraicGeometry.Space.situationSectionsEquiv_apply_coe (Stacks.AlgebraicGeometry.Space.pointZariskiModule X E T x) _).trans ?_
+  rw [Stacks.AlgebraicGeometry.Space.sectionPointSection_eq]
+  simp only [Stacks.AlgebraicGeometry.Space.pointFibreProjectiveBundleIso, Iso.trans_hom, Category.assoc]
 
 include hσ in
 /-- The section `k_x` of the fibre of Stacks 084B is a closed immersion. -/
-theorem isClosedImmersion_sectionFibreLift (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_sectionFibreLift (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
     AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map (sectionFibreLift X E hE hb σ hσ T x)) :=
-  have := isQuasicoherent_pointZariskiModule X E hE T x
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.sectionFibreLift X E hE hb σ hσ T x)) :=
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
   (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsClosedImmersion _
-    (pointFibreProjectiveBundleIso X E hE hb T x).hom).1
-    ((sectionPointBundleSection_eq X E hE hb σ hσ T x) ▸
+    (Stacks.AlgebraicGeometry.Space.pointFibreProjectiveBundleIso X E hE hb T x).hom).1
+    ((Stacks.AlgebraicGeometry.Space.sectionPointBundleSection_eq X E hE hb σ hσ T x) ▸
       Stacks.RelativeProj.isClosedImmersion_of_section_projectiveBundleToBase _ _
-        (sectionPointBundleSection X E hE hb σ hσ T x).val
-        (sectionPointBundleSection X E hE hb σ hσ T x).property)
+        (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+        (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property)
 
 /-- **The conormal sheaf of `s_x` is that of the section `k_x` of the fibre**, through the
 identification of the fibre with `𝐏((x^*ℰ)_Zar)` (the base-change map of a square whose other
 edges are isomorphisms). -/
-def sectionPointConormalFibreIso (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    haveI := isQuasicoherent_pointZariskiModule X E hE T x
+def _root_.Stacks.AlgebraicGeometry.Space.sectionPointConormalFibreIso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
+    haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
     haveI := Stacks.RelativeProj.isClosedImmersion_of_section_projectiveBundleToBase _ _
-      (sectionPointBundleSection X E hE hb σ hσ T x).val
-      (sectionPointBundleSection X E hE hb σ hσ T x).property
-    haveI := isClosedImmersion_sectionFibreLift X E hE hb σ hσ T x
-    Stacks.Conormal.conormalSheaf (sectionPointBundleSection X E hE hb σ hσ T x).val ≅
-      Stacks.Conormal.conormalSheaf ((BigFppfOver.toScheme B S hS).map
-        (sectionFibreLift X E hE hb σ hσ T x)) :=
-  haveI := isQuasicoherent_pointZariskiModule X E hE T x
+      (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+      (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property
+    haveI := Stacks.AlgebraicGeometry.Space.isClosedImmersion_sectionFibreLift X E hE hb σ hσ T x
+    Stacks.Conormal.conormalSheaf (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val ≅
+      Stacks.Conormal.conormalSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.sectionFibreLift X E hE hb σ hσ T x)) :=
+  haveI := Stacks.AlgebraicGeometry.Space.isQuasicoherent_pointZariskiModule X E hE T x
   haveI := Stacks.RelativeProj.isClosedImmersion_of_section_projectiveBundleToBase _ _
-    (sectionPointBundleSection X E hE hb σ hσ T x).val
-    (sectionPointBundleSection X E hE hb σ hσ T x).property
-  haveI := isClosedImmersion_sectionFibreLift X E hE hb σ hσ T x
-  Stacks.Conormal.conormalUnitSquareIso (a := (pointFibreProjectiveBundleIso X E hE hb T x).hom)
-    ((sectionPointBundleSection_eq X E hE hb σ hσ T x).symm.trans (Category.id_comp _).symm)
+    (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).val
+    (Stacks.AlgebraicGeometry.Space.sectionPointBundleSection X E hE hb σ hσ T x).property
+  haveI := Stacks.AlgebraicGeometry.Space.isClosedImmersion_sectionFibreLift X E hE hb σ hσ T x
+  Stacks.Conormal.conormalUnitSquareIso (a := (Stacks.AlgebraicGeometry.Space.pointFibreProjectiveBundleIso X E hE hb T x).hom)
+    ((Stacks.AlgebraicGeometry.Space.sectionPointBundleSection_eq X E hE hb σ hσ T x).symm.trans (Category.id_comp _).symm)
 
 end AlgebraicGeometry.Space
 

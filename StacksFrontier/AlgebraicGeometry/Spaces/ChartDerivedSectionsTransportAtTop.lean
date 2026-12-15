@@ -103,14 +103,16 @@ itself together with `StacksDraft.PseudoCoherence.pseudoCoherent_iff_of_ringEqui
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -146,7 +148,7 @@ attribute [local instance] additive_chartSliceReindex isEquivalence_chartSliceRe
   additive_chartSchemeSections additive_chartTransportSections
   additive_chartSectionsCrossed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- The standard derived category of the modules of sections of `𝒪_X` at an étale chart of `X`.
@@ -237,3 +239,4 @@ end ChartTransportTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

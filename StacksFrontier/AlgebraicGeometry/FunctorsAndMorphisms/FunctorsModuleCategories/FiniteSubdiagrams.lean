@@ -40,11 +40,13 @@ given.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [Ring A] {J : Type v} [SmallCategory J] [FinCategory J]
 variable (D : J ⥤ ModuleCat.{v} A)
@@ -170,3 +172,4 @@ public theorem preservesFiniteColimits_of_finiteModuleRestriction
   exact preservesColimit_of_isIso_post E D
 
 end ModuleCat
+end Stacks

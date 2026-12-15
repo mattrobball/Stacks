@@ -54,13 +54,15 @@ not.
 * [Stacks Project, Tag 0D87](https://stacks.math.columbia.edu/tag/0D87)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D]
 
@@ -68,16 +70,16 @@ variable {C D : Type*} [Category C] [Category D]
 comparison of left adjoints.** -/
 theorem leftAdjointUniq_ofNatIsoRight_left {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : R₂ ≅ R₁) :
-    leftAdjointUniq (adj₁.ofNatIsoRight e.symm) adj₂ =
-      leftAdjointUniq adj₁ (adj₂.ofNatIsoRight e) := by
+    Adjunction.leftAdjointUniq (adj₁.ofNatIsoRight e.symm) adj₂ =
+      Adjunction.leftAdjointUniq adj₁ (adj₂.ofNatIsoRight e) := by
   refine Iso.ext (NatTrans.ext (funext fun x => ?_))
   refine (adj₁.homEquiv x _).injective ?_
-  rw [homEquiv_unit, homEquiv_unit,
-    unit_leftAdjointUniq_hom_app adj₁ (adj₂.ofNatIsoRight e) x, ofNatIsoRight_unit]
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit,
+    Adjunction.unit_leftAdjointUniq_hom_app adj₁ (adj₂.ofNatIsoRight e) x, Adjunction.ofNatIsoRight_unit]
   have hnat := e.hom.naturality
-    ((leftAdjointUniq (adj₁.ofNatIsoRight e.symm) adj₂).hom.app x)
-  have hu := unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e.symm) adj₂ x
-  rw [ofNatIsoRight_unit] at hu
+    ((Adjunction.leftAdjointUniq (adj₁.ofNatIsoRight e.symm) adj₂).hom.app x)
+  have hu := Adjunction.unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e.symm) adj₂ x
+  rw [Adjunction.ofNatIsoRight_unit] at hu
   refine Eq.trans ?_ (congrArg (fun m => m ≫ e.hom.app (L₂.obj x)) hu)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Iso.symm_hom, Category.assoc, hnat]
   rw [← Category.assoc (e.inv.app (L₁.obj x)), e.inv_hom_id_app, Category.id_comp]
@@ -189,3 +191,4 @@ theorem freeSheafPushforwardIso_naturality' (X : Sheaf J (Type u)) :
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

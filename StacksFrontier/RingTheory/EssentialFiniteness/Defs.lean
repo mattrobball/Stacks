@@ -48,6 +48,7 @@ finite presentation).
 
 @[expose] public section
 
+namespace Stacks
 /-- A ring map `f : R →+* S` is *essentially of finite type* if `S` is, as an
 `R`-algebra (via `f`), the localization at some submonoid of an `R`-algebra `T`
 of finite type. -/
@@ -68,3 +69,4 @@ def IsEssentiallyOfFinitePresentation.{u} (R S : Type u) [CommRing R] [CommRing 
   ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T) (_ : Algebra.FinitePresentation R T)
     (M : Submonoid T) (_ : Algebra T S), IsScalarTower R T S ∧ IsLocalization M S
 
+end Stacks

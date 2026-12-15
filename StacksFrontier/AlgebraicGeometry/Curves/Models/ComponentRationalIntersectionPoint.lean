@@ -98,20 +98,20 @@ through the global functions.** -/
 theorem isRationalPoint_of_isIso_Γevaluation {k : Type u} [Field k] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of k)) (y : Y)
     (h : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.Γevaluation y)) :
-    IsRationalPoint f y := by
+    AlgebraicGeometry.IsRationalPoint f y := by
   have key : Spec.preimage (Y.fromSpecResidueField y ≫ f) =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (Y.fromSpecResidueField y ≫ f).appTop ≫
         (Scheme.ΓSpecIso _).hom := by
     conv_rhs => rw [← Spec.map_preimage (Y.fromSpecResidueField y ≫ f)]
     rw [Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
-  rw [Scheme.Hom.comp_appTop, Category.assoc, fromSpecResidueField_appTop] at key
-  unfold IsRationalPoint
+  rw [Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.fromSpecResidueField_appTop] at key
+  unfold AlgebraicGeometry.IsRationalPoint
   rw [key]
   exact h
 
 end Stacks.Models
 
-attribute [local instance] AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion
+attribute [local instance] Stacks.AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion
 
 namespace Stacks.Models.RegularProperModelSituation
 
@@ -123,7 +123,7 @@ theorem isFinite_componentIntersectionIdeal {Z W : irreducibleComponents S.speci
     (hZW : Z ≠ W) :
     IsFinite ((S.componentIntersectionIdeal Z W).subschemeι ≫ S.specialFiberComponentToSpec Z) := by
   have := S.isEffectiveCartierDivisor_specialFiberComponent W
-  have h := isFinite_zeroScheme_of_eval_top_ne_zero S.k (S.specialFiberComponentToSpec Z)
+  have h := AlgebraicGeometry.isFinite_zeroScheme_of_eval_top_ne_zero S.k (S.specialFiberComponentToSpec Z)
     (S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z)
     ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
       (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal W)))
@@ -152,7 +152,7 @@ theorem exists_isRationalPoint_smoothAt_toSpecΓ_of_componentIntersection_eq_wei
     letI : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
       (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField
     ∃ c : (S.specialFiberComponentIdeal Z).subscheme,
-      IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c ∧
+      AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c ∧
         InfinitesimalLifting.SmoothAt (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c := by
   let : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
     (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField
@@ -213,7 +213,7 @@ theorem exists_isRationalPoint_smoothAt_toSpecΓ_of_componentIntersection_eq_wei
       (bijective_Γevaluation_of_isField hFI p).comp hφ
     rw [← hnat] at hR
     exact (Function.Bijective.of_comp_iff' hres _).mp hR
-  have hrat : IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c := by
+  have hrat : AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c := by
     refine isRationalPoint_of_isIso_Γevaluation _ c ?_
     rw [Scheme.toSpecΓ_appTop]
     change IsIso ((Scheme.ΓSpecIso Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)).inv ≫
@@ -232,14 +232,14 @@ theorem exists_isRationalPoint_smoothAt_toSpecΓ_of_componentIntersection_eq_wei
   let := hFp.toField
   have hker := IsLocalRing.ker_eq_maximalIdeal _
     ((S.componentIntersectionIdeal Z W).subschemeι.stalkMap_surjective p)
-  rw [IdealSheafData.ker_stalkMap_subschemeι_eq_stalk] at hker
-  obtain ⟨g, hg, hgreg⟩ := exists_stalk_eq_span_of_isEffectiveCartierDivisor
+  rw [AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk] at hker
+  obtain ⟨g, hg, hgreg⟩ := AlgebraicGeometry.exists_stalk_eq_span_of_isEffectiveCartierDivisor
     (S.isPullbackDefined_specialFiberComponentIdeal hZW) c
   rw [← hc, hg] at hker
   have hreg : IsRegularLocalRing
       ((S.specialFiberComponentIdeal Z).subscheme.presheaf.stalk c) :=
     isRegularLocalRing_of_maximalIdeal_eq_span_of_mem_nonZeroDivisors hker.symm hgreg
-  exact (smoothAt_iff_isRegularLocalRing_stalk _ c
+  exact (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk _ c
     (isTranscendentalSeparable_residueField_of_isRationalPoint _ c hrat)).mpr hreg
 
 end Stacks.Models.RegularProperModelSituation

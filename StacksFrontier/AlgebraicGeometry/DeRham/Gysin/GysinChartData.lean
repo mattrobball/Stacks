@@ -106,7 +106,7 @@ in one and the same sheaf, which is the whole point of the globalisation. -/
 def gysinTarget (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c p : ℕ) : X.Modules :=
   (Stacks.Perfect.SupportedFraction.supportCohomologySheafFunctor
       (isClosed_range_base i) (c : ℤ)).obj
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
 
 /-! ### The equation charts -/
 
@@ -181,15 +181,15 @@ def chartClsHom (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : ℕ} (p 
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet f ⊆ W.ι ⁻¹' Set.range i.base) :
     (Scheme.Modules.restrictFunctor W.ι).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ⟶
       (Scheme.Modules.restrictFunctor W.ι).obj (gysinTarget i π (d + 1) p) :=
-  haveI : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
   supportedFractionSource f
       ((Scheme.Modules.restrictFunctor W.ι).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hT hTf ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hT hTf ≫
     (supportCohomologyRestrictIso W (isClosed_range_base i) hT ((d + 1 : ℕ) : ℤ)
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv
 
 /-- **The `cls` field of `Stacks.Gysin.GysinChartData`**: the class map of a chart on the sections
 over an open `V` of the ambient scheme contained in the chart.
@@ -205,13 +205,13 @@ def chartCls (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : ℕ} (p : �
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet f ⊆ W.ι ⁻¹' Set.range i.base)
     (V : X.Opens) (hV : V ≤ W) :
-    Γ(relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
       Γ(gysinTarget i π (d + 1) p, V) :=
   (((gysinTarget i π (d + 1) p).presheaf.map
         (homOfLE (ι_image_chartOpen W hV).ge).op).hom).comp
     ((((chartClsHom i π p W f hT hTf).val.app
           (op (chartOpen W hV))).hom.toAddMonoidHom).comp
-      (((relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map
+      (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map
         (homOfLE (ι_image_chartOpen W hV).le).op).hom))
 
 /-- **The `wedge_det` field of `Stacks.Gysin.ChartComparison`.** The equation wedges of two
@@ -220,8 +220,8 @@ is `AlgebraicGeometry.Scheme.Hom.wedge_det_self`, phrased through `Stacks.Gysin.
 theorem chartWedgeDet (π : X ⟶ S) (V : X.Opens) {c p : ℕ}
     (N : Matrix (Fin c) (Fin c) Γ(X, V)) (f g : Fin c → Γ(X, V))
     (hg : ∀ j, g j = ∑ l, N j l * f l)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
-    ∃ η : Fin c → Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
+    ∃ η : Fin c → Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V),
       gysinWedgeOn π g (p : ℤ) (le_refl V) ω =
         N.det • gysinWedgeOn π f (p : ℤ) (le_refl V) ω + ∑ l, f l • η l :=
   AlgebraicGeometry.Scheme.Hom.wedge_det_self π V (p : ℤ) N f g hg ω
@@ -260,18 +260,18 @@ theorem chartClsHom_det (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : 
     (hgT : equationsClosedSet g = W.ι ⁻¹' Set.range i.base) :
     chartClsHom i π p W f hT hfT.le =
       globalSmul A.det ((Scheme.Modules.restrictFunctor W.ι).obj
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) ≫
         chartClsHom i π p W g hT hgT.le :=
-  have : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
   Eq.trans
     (congrArg
       (fun ψ => ψ ≫
         (supportCohomologyRestrictIso W (isClosed_range_base i) hT ((d + 1 : ℕ) : ℤ)
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
       (supportedFractionSource_eq_det_smul_of_eq f g A
         ((Scheme.Modules.restrictFunctor W.ι).obj
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hg hT hfT hgT))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hg hT hfT hgT))
     (Category.assoc _ _ _)
 
 /-- The determinant rule of [Stacks, Tag 0G7S] for the chart class map, **on sections** over an
@@ -289,7 +289,7 @@ theorem chartClsHom_app_det (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {
     (hgT : equationsClosedSet g = W.ι ⁻¹' Set.range i.base)
     (V' : W.toScheme.Opens)
     (y : Γ((Scheme.Modules.restrictFunctor W.ι).obj
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))), V')) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))), V')) :
     (chartClsHom i π p W f hT hfT.le).app V' y =
       (chartClsHom i π p W g hT hgT.le).app V'
         (W.toScheme.presheaf.map (homOfLE (show V' ≤ ⊤ from le_top)).op A.det • y) :=
@@ -341,7 +341,7 @@ theorem chartCls_det (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : ℕ
     (hfT : equationsClosedSet f = W.ι ⁻¹' Set.range i.base)
     (hgT : equationsClosedSet g = W.ι ⁻¹' Set.range i.base)
     (V : X.Opens) (hV : V ≤ W)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
     chartCls i π p W f hT hfT.le V hV y =
       chartCls i π p W g hT hgT.le V hV (chartScalar W hV A.det • y) := by
   change (gysinTarget i π (d + 1) p).presheaf.map _ _ = (gysinTarget i π (d + 1) p).presheaf.map _ _
@@ -361,14 +361,14 @@ theorem chartCls_chartScalar_smul (i : Z ⟶ X) [IsClosedImmersion i] (π : X �
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet f ⊆ W.ι ⁻¹' Set.range i.base)
     (V : X.Opens) (hV : V ≤ W) (r : Γ(W.toScheme, ⊤))
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
     chartCls i π p W f hT hTf V hV (chartScalar W hV r • y) =
       (gysinTarget i π (d + 1) p).presheaf.map (homOfLE (ι_image_chartOpen W hV).ge).op
         ((chartClsHom i π p W f hT hTf).app (chartOpen W hV)
           (W.toScheme.presheaf.map (homOfLE (show chartOpen W hV ≤ ⊤ from le_top)).op r •
             (show Γ((Scheme.Modules.restrictFunctor W.ι).obj
-                (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))), chartOpen W hV) from
-              (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))), chartOpen W hV) from
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map
                 (homOfLE (ι_image_chartOpen W hV).le).op y))) := by
   change (gysinTarget i π (d + 1) p).presheaf.map _ _ = _
   refine congrArg ((gysinTarget i π (d + 1) p).presheaf.map

@@ -35,9 +35,10 @@ The structure sheaf over which `AlgebraicGeometry.Stack.Coh` is formed and the o
 is coherent exactly when its underlying module is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u w w'
 
@@ -111,3 +112,4 @@ theorem coherentQuasicoherent_le_isFinitelyPresentable
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

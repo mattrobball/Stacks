@@ -137,7 +137,7 @@ implies flatness of `B` over `R`. -/
 private theorem flat_of_isH1Regular_map
     {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
     [IsLocalRing R] [IsLocalRing B] [IsLocalHom (algebraMap R B)]
-    (hB : (algebraMap R B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)))
     {r : ℕ} (f : Fin r → R) (hf : Koszul.IsH1Regular (algebraMap R B ∘ f))
     (hI : Ideal.span (Set.range f) ≠ ⊤)
     (hflat : Module.Flat (R ⧸ Ideal.span (Set.range f))
@@ -229,7 +229,7 @@ private theorem flat_localizationAtPrime_of_isH1Regular
   let : Algebra P T := Localization.AtPrime.algebraOfLiesOver p q
   let fP : Fin r → P := fun i => algebraMap R P (MvPolynomial.X i)
   let J : Ideal P := Ideal.span (Set.range fP)
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     Koszul.essentiallyOfFinitePresentation_localization (S := B) p.primeCompl q.primeCompl
       (by rintro _ ⟨a, ha, rfl⟩; exact ha)
   have hX (i : Fin r) : algebraMap P T (fP i) = algebraMap B T (f i) := by

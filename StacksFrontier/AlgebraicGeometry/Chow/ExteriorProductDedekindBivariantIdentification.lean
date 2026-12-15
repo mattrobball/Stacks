@@ -172,7 +172,7 @@ Then the Gysin map of the Gysin system of invertible modules sends `[T]_{k+1}` t
 whole of `T` is an integral closed subscheme not contained in `D`, and its intersection with
 `D` is `D`. -/
 theorem gysinSystemOfInvertible_onChow_fundamentalChowClass_of_isIntegral (C : ChowSituation.{u})
-    {T : Scheme.{u}} [IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] (L : T.Modules)
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (σ : Γ(L, ⊤)) (k : ℤ)
     (hT : relativeDimension C.dimensionFunction q (genericPoint T) = k + 1)
@@ -184,7 +184,7 @@ theorem gysinSystemOfInvertible_onChow_fundamentalChowClass_of_isIntegral (C : C
     (Scheme.isIso_subschemeι_iff_eq_bot _).2 (Scheme.IdealSheafData.comap_bot _)
   have _ : Nonempty (⊥ : T.IdealSheafData).subscheme :=
     ⟨(inv (⊥ : T.IdealSheafData).subschemeι).base (genericPoint T)⟩
-  have hW : IsIntegral (⊥ : T.IdealSheafData).subscheme :=
+  have hW : AlgebraicGeometry.IsIntegral (⊥ : T.IdealSheafData).subscheme :=
     isIntegral_of_isOpenImmersion (⊥ : T.IdealSheafData).subschemeι
   have _ := hW
   have hDim : schemeDeltaDimension C ((⊥ : T.IdealSheafData).subschemeι ≫ q) =
@@ -215,7 +215,7 @@ theorem eq_mp_chowGroup_zero (C : ChowSituation.{u}) {A : Scheme.{u}} (sA : A �
 /-- On an integral scheme the fundamental class vanishes in every degree other than the relative
 dimension of the generic point. -/
 theorem fundamentalChowClass_eq_zero_of_ne (C : ChowSituation.{u}) {T : Scheme.{u}}
-    [IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral T] (q : T ⟶ C.S) [LocallyOfFiniteType q] {k : ℤ}
     (hk : relativeDimension C.dimensionFunction q (genericPoint T) ≠ k) :
     fundamentalChowClass C q k = 0 := by
   rw [fundamentalChowClass, fundamentalCycle_eq_zero_of_ne C q genericPoints_eq_singleton hk,
@@ -250,8 +250,8 @@ theorem BivariantClass.cap_gysin_eq_zero {C : ChowSituation.{u}} {G : GysinSyste
     (σ : Γ(L, ⊤)) (k : ℤ) (α : chowGroup C (g ≫ sY) (k + 1)) (hα : c.cap g (k + 1) α = 0) :
     c.cap ((Stacks.Divisors.zeroScheme T L σ).subschemeι ≫ g) k (G.onChow (g ≫ sY) L σ k α) =
       0 := by
-  have _ : AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+  have _ : AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L) :=
     Stacks.Divisors.pullback_isInvertible _ _
   have hgys := c.gysin_naturality g L σ k (bivariantDivisorBaseChangeIso f g L σ)
@@ -267,7 +267,7 @@ theorem BivariantClass.cap_gysin_eq_zero {C : ChowSituation.{u}} {G : GysinSyste
 
 /-- Being of relative dimension `r` (Stacks 02NJ) depends on a morphism only through its
 value. -/
-theorem _root_.AlgebraicGeometry.RelativeDimension.of_eq {X S : Scheme.{u}} {f g : X ⟶ S}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.of_eq {X S : Scheme.{u}} {f g : X ⟶ S}
     [LocallyOfFiniteType f] [LocallyOfFiniteType g] (h : f = g) {r : ℕ}
     (hf : AlgebraicGeometry.RelativeDimension f r) : AlgebraicGeometry.RelativeDimension g r := by
   subst h
@@ -369,19 +369,19 @@ theorem exists_isIntegral_zeroScheme_eq (hS : IsDedekindChowBase C) {t s : C.S} 
     ∃ (V : C.S.Opens) (hsV : s ∈ V) (L : (V : Scheme.{u}).Modules)
       (_ : AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
         (V : Scheme.{u}).ringCatSheaf.property L) (σ : Γ(L, ⊤)),
-      IsIntegral (V : Scheme.{u}) ∧
+      AlgebraicGeometry.IsIntegral (V : Scheme.{u}) ∧
         Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
           integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u})) := by
   obtain ⟨U, hsU, π, hπ⟩ := hS.exists_zeroScheme_unit_eq hts hne
   obtain ⟨U₀, hsU₀, hU₀, hded⟩ := hS.1 s
   have hsV : s ∈ U ⊓ U₀ := ⟨hsU, hsU₀⟩
   have _ : Nonempty U₀ := ⟨⟨s, hsU₀⟩⟩
-  have _ : IsIntegral (U₀ : Scheme.{u}) := isIntegral_of_isOpenImmersion hU₀.isoSpec.hom
+  have _ : AlgebraicGeometry.IsIntegral (U₀ : Scheme.{u}) := isIntegral_of_isOpenImmersion hU₀.isoSpec.hom
   have _ : Nonempty (U ⊓ U₀ : C.S.Opens) := ⟨⟨s, hsV⟩⟩
   have hVU : U ⊓ U₀ ≤ U := inf_le_left
   refine ⟨U ⊓ U₀, hsV, _, Stacks.Divisors.pullback_isInvertible (C.S.homOfLE hVU)
     (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf),
-    pullbackGlobalSections (C.S.homOfLE hVU) (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf)
+    AlgebraicGeometry.pullbackGlobalSections (C.S.homOfLE hVU) (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf)
       π, isIntegral_of_isOpenImmersion (C.S.homOfLE (inf_le_right : U ⊓ U₀ ≤ U₀)), ?_⟩
   refine ((Stacks.Divisors.zeroScheme_pullback (C.S.homOfLE hVU)
     (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf) π).trans
@@ -397,7 +397,7 @@ private theorem support_eq_singleton_of_eq_integralComponentAt {s : C.S}
     {D : (V : Scheme.{u}).IdealSheafData}
     (hD : D = integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u}))) :
     (D.support : Set (V : Scheme.{u})) = {(⟨s, hsV⟩ : (V : Scheme.{u}))} ∧
-      (∀ z : D.subscheme, D.subschemeι.base z = ⟨s, hsV⟩) ∧ IsIntegral D.subscheme ∧
+      (∀ z : D.subscheme, D.subschemeι.base z = ⟨s, hsV⟩) ∧ AlgebraicGeometry.IsIntegral D.subscheme ∧
       Subsingleton D.subscheme := by
   set s' : (V : Scheme.{u}) := ⟨s, hsV⟩ with hs'
   have hs'closed : IsClosed ({s'} : Set (V : Scheme.{u})) := by
@@ -422,11 +422,11 @@ private theorem support_eq_singleton_of_eq_integralComponentAt {s : C.S}
 of an ideal sheaf equal to the integral component at `s`. -/
 private theorem exists_lift_of_eq_integralComponentAt {s : C.S} (V : C.S.Opens) (hsV : s ∈ V)
     {D : (V : Scheme.{u}).IdealSheafData}
-    (hD : D = integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u}))) {T : Scheme.{u}} [IsReduced T]
+    (hD : D = integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u}))) {T : Scheme.{u}} [AlgebraicGeometry.IsReduced T]
     (m : T ⟶ (V : Scheme.{u})) (hm : ∀ w, m.base w = ⟨s, hsV⟩) :
     ∃ h : T ⟶ D.subscheme, h ≫ D.subschemeι = m := by
   have hker : D.subschemeι.ker ≤ m.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hD]
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hD]
     refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
     rw [← SetLike.coe_subset_coe, TopologicalSpace.Closeds.coe_closure,
       TopologicalSpace.Closeds.coe_closure]
@@ -490,7 +490,7 @@ of `[D]₀` along `T ⟶ D`. -/
 theorem cap_fundamentalChowClass_eq_zero_of_dimensionFunction_eq_one (hS : IsDedekindChowBase C)
     (c : BivariantClass C (gysinSystemOfInvertible C) sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ)
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ)
     (hδ1 : g.base (genericPoint T) ∈ genericPoints C.S →
       C.dimensionFunction (g.base (genericPoint T)) = 1) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
@@ -631,7 +631,7 @@ theorem cap_fundamentalChowClass_eq_zero_of_isDedekindChowBase (hS : IsDedekindC
     (hS1 : HasNoZeroDimensionalComponent C)
     (c : BivariantClass C (gysinSystemOfInvertible C) sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ) :
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 :=
   cap_fundamentalChowClass_eq_zero_of_dimensionFunction_eq_one C sX p hS c hc g k
     fun hgen ↦ hS.dimensionFunction_eq_one_of_mem_genericPoints hS1 hgen
@@ -671,18 +671,18 @@ being the spectrum of a field. On `[V']₁` the Gysin class gives `[D ×_V V']�
 pullback then gives `[U' ×_V V']_{1-p}`. -/
 theorem exists_bivariantClass_cap_eq_of_closedPoint (hS : IsDedekindChowBase C) {t₀ s : C.S}
     (hclosed : IsClosed ({s} : Set C.S)) (hne : t₀ ≠ s)
-    (V : C.S.Opens) (hsV : s ∈ V) [IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
+    (V : C.S.Opens) (hsV : s ∈ V) [AlgebraicGeometry.IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
       (V : Scheme.{u}).ringCatSheaf.property L] (σ : Γ(L, ⊤))
     (hσ : Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
       integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u})))
-    {U' : Scheme.{u}} [IsIntegral U'] (sU' : U' ⟶ C.S) [LocallyOfFiniteType sU']
+    {U' : Scheme.{u}} [AlgebraicGeometry.IsIntegral U'] (sU' : U' ⟶ C.S) [LocallyOfFiniteType sU']
     (m : U' ⟶ (V : Scheme.{u})) [LocallyOfFiniteType m] (hm : m ≫ (V.ι ≫ 𝟙 C.S) = sU')
     (hpt : ∀ w, sU'.base w = s) (p : ℤ)
     (hδ : relativeDimension C.dimensionFunction sU' (genericPoint U') = 1 - p) :
     ∃ c : BivariantClass C (gysinSystemOfInvertible C) sU' (V.ι ≫ 𝟙 C.S) m hm p,
       ∀ {V' : Scheme.{u}} (t : V' ⟶ (V : Scheme.{u})) [IsOpenImmersion t]
-        [LocallyOfFiniteType t] [IsIntegral V'] (x x' : V') (_hx : V.ι.base (t.base x) = s)
+        [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral V'] (x x' : V') (_hx : V.ι.base (t.base x) = s)
         (_hx' : V.ι.base (t.base x') = t₀),
         c.cap t 1 (fundamentalChowClass C (t ≫ (V.ι ≫ 𝟙 C.S)) 1) =
           fundamentalChowClass C (pullback.fst m t ≫ sU') (1 - p) := by
@@ -739,11 +739,11 @@ theorem exists_bivariantClass_cap_eq_of_closedPoint (hS : IsDedekindChowBase C) 
     exact hne (hx'.symm.trans ((apply_eq_of_specializes_of_isClosed
       (V.ι.continuous.comp t.continuous) hgen2 hgen1 hc).trans hx))
   have hD'ne : ¬ Stacks.Divisors.zeroScheme V' ((Scheme.Modules.pullback t).obj L)
-      (pullbackGlobalSections t L σ) ≤ ⊥ := by
+      (AlgebraicGeometry.pullbackGlobalSections t L σ) ≤ ⊥ := by
     intro hle
     have h1 := Scheme.IdealSheafData.support_antitone hle
     have h2 : x' ∈ ((Stacks.Divisors.zeroScheme V' ((Scheme.Modules.pullback t).obj L)
-        (pullbackGlobalSections t L σ)).support : Set V') :=
+        (AlgebraicGeometry.pullbackGlobalSections t L σ)).support : Set V') :=
       h1 (by rw [Scheme.IdealSheafData.support_bot]; trivial)
     rw [Stacks.Divisors.zeroScheme_pullback, coe_support_comap, Set.mem_preimage, ← hD, hsupp] at h2
     exact hne (hx'.symm.trans (by rw [Set.mem_singleton_iff.mp h2]; rfl))
@@ -797,28 +797,28 @@ If some `ξ ∈ A^p(W → S)` caps `[S]₁` to `[W]_{1-p}`, then the cycle `∑_
 coefficient at `x` is the number of indices `j` with `y_j = x` — is in the image of the canonical
 map of Stacks 0FC5, namely as the image of `g_* ∘ ξ` (Stacks 0EPK). -/
 theorem exists_cycle_mem_range_of_sigma {J : Type u} (y : J → X)
-    [IsProper (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)]
+    [IsProper (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)]
     (hδ : ∀ j, relativeDimension C.dimensionFunction sX (y j) = 1 - p)
     (ξ : BivariantClass C (gysinSystemOfInvertible C)
-      ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (𝟙 C.S)
-      ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (Category.comp_id _) p)
+      ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (𝟙 C.S)
+      ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (Category.comp_id _) p)
     (hξ : bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C)
-        ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ =
+        ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ =
       fundamentalChowClass C
-        ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (1 - p)) :
+        ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (1 - p)) :
     ∃ P : CycleGroup C sX (1 - p),
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈
           (bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX p).range ∧
         ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
-  have _ : ∀ j, IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
     isIntegral_integralComponentAt _
   have hπ : ∀ j, (integralComponentAt (y j)).subschemeι.base
       (genericPoint (integralComponentAt (y j)).subscheme) = y j := fun j ↦
     genericPointOf_integralComponentAt _
-  refine ⟨properPushforward C _ sX (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)
+  refine ⟨properPushforward C _ sX (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)
     rfl (1 - p) (fundamentalCycle C _ (1 - p)),
       ⟨bivariantProperPushforwardOfInvertible C _ sX (𝟙 C.S)
-        (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) sX rfl (Category.comp_id sX)
+        (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) sX rfl (Category.comp_id sX)
         p ξ, ?_⟩,
     fun x ↦ properPushforward_fundamentalCycle_sigma_apply C sX _ _ y hπ (1 - p) hδ x⟩
   rw [bivariantCapBaseFundamentalClass_bivariantProperPushforward, hξ]
@@ -859,20 +859,20 @@ theorem exists_cycle_mem_range_of_mem_genericPoints (hS : IsDedekindChowBase C)
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, p = -(r : ℤ) := ⟨(-p).toNat, by omega⟩
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hflat : ∀ j, Flat (v j ≫ sX) := fun j ↦ by
     have _ := isIntegral_integralComponentAt (y j)
     refine hS.flat_of_mem_genericPoints _ ?_
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_integralComponentAt]
     exact hgen j
-  have hdesc : Sigma.desc v ≫ sX = Sigma.desc fun j ↦ v j ≫ sX := by
+  have hdesc : Limits.Sigma.desc v ≫ sX = Limits.Sigma.desc fun j ↦ v j ≫ sX := by
     refine Sigma.hom_ext _ _ fun j ↦ ?_
     simp
-  have _ : Flat (Sigma.desc v ≫ sX) := by
+  have _ : Flat (Limits.Sigma.desc v ≫ sX) := by
     have := hflat
     rw [hdesc]
     infer_instance
-  have hr : AlgebraicGeometry.RelativeDimension (Sigma.desc v ≫ sX) r := by
+  have hr : AlgebraicGeometry.RelativeDimension (Limits.Sigma.desc v ≫ sX) r := by
     refine AlgebraicGeometry.RelativeDimension.of_sigmaι_comp Zs _ fun j ↦ ?_
     have _ := hflat j
     have h := hS.relativeDimension_integralComponentAt_comp sX (y j) (hgen j)
@@ -883,11 +883,11 @@ theorem exists_cycle_mem_range_of_mem_genericPoints (hS : IsDedekindChowBase C)
     rw [e] at h
     exact AlgebraicGeometry.RelativeDimension.of_eq (Sigma.ι_comp_desc_assoc _ _ _).symm h
   exact exists_cycle_mem_range_of_sigma C sX (-(r : ℤ)) y hδ
-    (flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX) (𝟙 C.S) (Sigma.desc v ≫ sX)
+    (flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX) (𝟙 C.S) (Limits.Sigma.desc v ≫ sX)
         (Category.comp_id _) r hr)
     (bivariantCapBaseFundamentalClass_flatPullbackBivariantClass C _ _ r hr _
-      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX)
-        (𝟙 C.S) (Sigma.desc v ≫ sX) (Category.comp_id _) r hr)
+      (isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX)
+        (𝟙 C.S) (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr)
       (hS.schemeDeltaDimension_le_one (𝟙 C.S ≫ 𝟙 C.S)))
 
 /-- **The vertical generators.** Over a base as in section 42.63, the cycle `∑_j [y_j]` attached to
@@ -911,11 +911,11 @@ theorem exists_cycle_mem_range_of_notMem_genericPoints (hS : IsDedekindChowBase 
         ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : ∀ j, IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hπ : ∀ j, (v j).base (genericPoint (Zs j)) = y j := fun j ↦
     genericPointOf_integralComponentAt _
-  set sW := Sigma.desc v ≫ sX with hsW
+  set sW := Limits.Sigma.desc v ≫ sX with hsW
   -- the closed points and their neighbourhoods
   have hcl := fun j ↦ hS.exists_specializes_of_notMem_genericPoints (hgen j)
   choose hclosed t₀ hts hne using hcl
@@ -949,7 +949,7 @@ theorem exists_cycle_mem_range_of_notMem_genericPoints (hS : IsDedekindChowBase 
       (pieceMap_comp_pieceStructureMorphism C sW (𝟙 C.S) sW (Category.comp_id sW) UX V
         (fun j ↦ j) ha j) p,
       ∀ {V' : Scheme.{u}} (t : V' ⟶ (V j : Scheme.{u})) [IsOpenImmersion t]
-        [LocallyOfFiniteType t] [IsIntegral V'] (x x' : V')
+        [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral V'] (x x' : V')
         (_hx : (V j).ι.base (t.base x) = sX.base (y j)) (_hx' : (V j).ι.base (t.base x') = t₀ j),
         c.cap t 1 (fundamentalChowClass C (t ≫ ((V j).ι ≫ 𝟙 C.S)) 1) =
           fundamentalChowClass C (pullback.fst (pieceMap sW UX V (fun j ↦ j) ha j) t ≫
@@ -959,7 +959,7 @@ theorem exists_cycle_mem_range_of_notMem_genericPoints (hS : IsDedekindChowBase 
     have _ := hVint j
     have e := (Sigma.ι Zs j).isoOpensRange
     have _ : Nonempty (UX j : Scheme.{u}) := ⟨e.hom.base (genericPoint (Zs j))⟩
-    have _ : IsIntegral (UX j : Scheme.{u}) := isIntegral_of_isOpenImmersion e.inv
+    have _ : AlgebraicGeometry.IsIntegral (UX j : Scheme.{u}) := isIntegral_of_isOpenImmersion e.inv
     refine exists_bivariantClass_cap_eq_of_closedPoint hS (hclosed j) (hne j) (V j) (hsV j) (L j)
       (σ j) (hσ j) ((UX j).ι ≫ sW) (pieceMap sW UX V (fun j ↦ j) ha j) _ (hUXpt j) p ?_
     have hgenUX : genericPoint (UX j : Scheme.{u}) =
@@ -1000,7 +1000,7 @@ theorem exists_cycle_mem_range_of_notMem_genericPoints (hS : IsDedekindChowBase 
       delta Scheme.Hom.resLE; infer_instance
     have _ := hVint j
     have _ : Nonempty ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) := ⟨⟨_, hsV j⟩⟩
-    have _ : IsIntegral ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) :=
+    have _ : AlgebraicGeometry.IsIntegral ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) :=
       isIntegral_of_isOpenImmersion (Scheme.Hom.resLE (𝟙 C.S) (V j) ((𝟙 C.S) ⁻¹ᵁ V j) le_rfl)
     have hx : sX.base (y j) ∈ (𝟙 C.S) ⁻¹ᵁ V j := hsV j
     have hx' : t₀ j ∈ (𝟙 C.S) ⁻¹ᵁ V j := (hts j).mem_open (V j).isOpen (hsV j)

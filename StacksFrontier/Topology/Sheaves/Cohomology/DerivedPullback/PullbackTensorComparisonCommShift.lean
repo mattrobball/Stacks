@@ -49,7 +49,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
   Stacks.SheafOfModules.Tensor.ringSheaf
@@ -90,11 +90,11 @@ theorem whiskerLeft_bifunctorComparisonFlip_eq (M₂ :
     (CochainComplex.KFlatBifunctor.kFlatObjects
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)).FullSubcategory) :
     Functor.whiskerLeft (kFlatQY (Y := Y))
-        (Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
+        (CategoryTheory.Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
           ((kFlatQY (Y := Y)).obj M₂)) =
-      ((Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂).hom ≫
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂).hom ≫
         (Functor.curry.map (modelsComparison f).hom).flipApp M₂ ≫
-          ((Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂).inv := by
+          ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂).inv := by
   ext M₁
   change (derivedPullbackTensorIso f).hom.app ((kFlatQY (Y := Y)).obj M₁,
     (kFlatQY (Y := Y)).obj M₂) = _
@@ -113,7 +113,7 @@ theorem whiskerLeft_bifunctorComparisonFlip_kFlatQY_commShift_pinned
     NatTrans.CommShift (show (curriedModelsPullbackOfTensor f).flip.obj M₂ ⟶
       (curriedModelsTensorOfPullbacks f).flip.obj M₂ from
         Functor.whiskerLeft (kFlatQY (Y := Y))
-          (Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
+          (CategoryTheory.Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
             ((kFlatQY (Y := Y)).obj M₂))) ℤ := by
   let := curriedModelsPullbackOfTensor_commShift₂Int f
   let := curriedModelsTensorOfPullbacks_commShift₂Int f
@@ -121,12 +121,12 @@ theorem whiskerLeft_bifunctorComparisonFlip_kFlatQY_commShift_pinned
   let := curryModelsTensorOfPullbacks_commShift₂Int f
   have hθ := (modelsComparisonCommShift₂ f).commShift_flipApp M₂
   have := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂) ℤ
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂) ℤ
   have := Functor.CommShift.ofIso_compatibility
-    ((Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂) ℤ
-  exact NatTrans.commShift_of_eq_conj
-    ((Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂)
-    ((Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂)
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂) ℤ
+  exact CategoryTheory.NatTrans.commShift_of_eq_conj
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsPullbackOfTensorIso f)).app M₂)
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryModelsTensorOfPullbacksIso f)).app M₂)
     ((Functor.curry.map (modelsComparison f).hom).flipApp M₂)
     (whiskerLeft_bifunctorComparisonFlip_eq f M₂)
 
@@ -159,7 +159,7 @@ theorem curriedModelsPullbackOfTensor_commShiftFlipObj
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int Y).commShiftFlipObj L
   let := derivedPullbackAdditive f
   exact commShift_comp_congr _ _
-    (Functor.CommShift₂.postcompInt_commShiftFlipObj (C₁ := DerivedCategory (Modules Y))
+    (CategoryTheory.Functor.CommShift₂.postcompInt_commShiftFlipObj (C₁ := DerivedCategory (Modules Y))
       (C₂ := DerivedCategory (Modules Y)) (D := DerivedCategory (Modules Y))
       (D' := DerivedCategory (Modules X))
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf)
@@ -187,7 +187,7 @@ theorem curriedModelsTensorOfPullbacks_commShiftFlipObj
   let : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
   exact commShift_comp_congr _ _
-    (Functor.CommShift₂.precomp₁₂_commShiftFlipObj (C' := DerivedCategory (Modules Y))
+    (CategoryTheory.Functor.CommShift₂.precomp₁₂_commShiftFlipObj (C' := DerivedCategory (Modules Y))
       (C := DerivedCategory (Modules X)) (D := DerivedCategory (Modules X))
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f)
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf) CommShift₂Setup.int
@@ -205,9 +205,9 @@ theorem whiskerLeft_bifunctorComparisonFlip_kFlatQY_commShift
     letI : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
         L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
     NatTrans.CommShift (Functor.whiskerLeft (kFlatQY (Y := Y))
-      (Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
+      (CategoryTheory.Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
         ((kFlatQY (Y := Y)).obj M₂))) ℤ :=
-  NatTrans.commShift_of_eq_data (curriedModelsPullbackOfTensor_commShiftFlipObj f M₂)
+  CategoryTheory.NatTrans.commShift_of_eq_data (curriedModelsPullbackOfTensor_commShiftFlipObj f M₂)
     (curriedModelsTensorOfPullbacks_commShiftFlipObj f M₂) _
     (whiskerLeft_bifunctorComparisonFlip_kFlatQY_commShift_pinned f M₂)
 
@@ -223,7 +223,7 @@ theorem bifunctorComparisonFlip_kFlatQY_commShift
         L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int Y).commShiftFlipObj L
     letI : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
         L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
-    NatTrans.CommShift (Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
+    NatTrans.CommShift (CategoryTheory.Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom
       ((kFlatQY (Y := Y)).obj M₂)) ℤ := by
   let := Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift f
   let := derivedTensorCommShift₂Int Y
@@ -232,7 +232,7 @@ theorem bifunctorComparisonFlip_kFlatQY_commShift
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int Y).commShiftFlipObj L
   let : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
-  exact NatTrans.commShift_of_whiskerLeft (kFlatQY (Y := Y)) _
+  exact CategoryTheory.NatTrans.commShift_of_whiskerLeft (kFlatQY (Y := Y)) _
     (whiskerLeft_bifunctorComparisonFlip_kFlatQY_commShift f M₂)
 
 /-- **[Stacks, Tag 079U]: the comparison `Lf^*(K ⊗^L L) ≅ Lf^*K ⊗^L Lf^*L` commutes with the shift
@@ -246,7 +246,7 @@ theorem derivedPullbackTensorIso_bifunctorComparisonFlip_commShift
         L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int Y).commShiftFlipObj L
     letI : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
         L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
-    NatTrans.CommShift (Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom L) ℤ := by
+    NatTrans.CommShift (CategoryTheory.Functor.bifunctorComparisonFlip (derivedPullbackTensorIso f).hom L) ℤ := by
   let := Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift f
   let := derivedTensorCommShift₂Int Y
   let := derivedTensorCommShift₂Int X
@@ -254,7 +254,7 @@ theorem derivedPullbackTensorIso_bifunctorComparisonFlip_commShift
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int Y).commShiftFlipObj L
   let : ∀ L, ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
       L).CommShift ℤ := fun L => (derivedTensorCommShift₂Int X).commShiftFlipObj L
-  exact Functor.commShift_bifunctorComparisonFlip_of_iso _
+  exact CategoryTheory.Functor.commShift_bifunctorComparisonFlip_of_iso _
     ((kFlatQY (Y := Y)).objObjPreimageIso L).symm
     (bifunctorComparisonFlip_kFlatQY_commShift f ((kFlatQY (Y := Y)).objPreimage L))
 

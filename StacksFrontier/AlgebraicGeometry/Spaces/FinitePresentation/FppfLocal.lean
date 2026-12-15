@@ -47,7 +47,8 @@ property use the same cofiltered index universes.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w'
 
@@ -366,7 +367,7 @@ after applying a pullback-preserving functor. -/
 private noncomputable def isLimit_map_prodMapCone
     {C C' : Type*} [Category C] [Category C'] [HasBinaryProducts C]
     (G : C ⥤ C') [PreservesLimitsOfShape WalkingCospan G]
-    {I : Type w} [Category.{w'} I] [IsConnected I]
+    {I : Type w} [Category.{w'} I] [CategoryTheory.IsConnected I]
     {D : I ⥤ C} {c : Cone D} (hc : IsLimit (G.mapCone c)) (Y : C) :
     IsLimit (G.mapCone ((prod.functor.obj Y).mapCone c)) := by
   let α : D ⋙ prod.functor.obj Y ⟶ D :=
@@ -388,7 +389,7 @@ pullbacks. -/
 private theorem bigFppfPreservesPullbacks (B : BigFppfSite.{u}) :
     PreservesLimitsOfShape WalkingCospan B.inclusion := by
   change PreservesLimitsOfShape WalkingCospan
-    (ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < B.cutoff))
+    (ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff))
   infer_instance
 
 attribute [local instance] Over.ConstructProducts.over_binaryProduct_of_pullback
@@ -613,3 +614,4 @@ public theorem limitPreserving_of_fppfCover
     (F.mapCocone c.op) htail.some⟩
 
 end AlgebraicGeometry
+end Stacks

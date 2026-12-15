@@ -49,7 +49,7 @@ def etalePushforwardProjectionMap (E : DerivedCategory (EtaleModules.{u, r} Λ X
       (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ f).obj
         (((etaleDerivedTensor.{u, r} Λ X).obj E).obj
           ((etaleModuleDerivedInverseImage.{u, r} Λ f).obj K)) :=
-  adjunctionTensorMap (etaleModuleDerivedInverseImageAdj.{u, r} Λ f)
+  CategoryTheory.adjunctionTensorMap (etaleModuleDerivedInverseImageAdj.{u, r} Λ f)
     (Functor.uncurry.obj (etaleDerivedTensor.{u, r} Λ Y))
     (Functor.uncurry.obj (etaleDerivedTensor.{u, r} Λ X))
     (etaleDerivedInverseImageTensorIso.{u, r} Λ f).hom E K

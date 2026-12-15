@@ -127,10 +127,11 @@ what `fmapModuleRestriction` is built from.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -199,7 +200,7 @@ theorem sectionsIso_inv_restrictionFMap_apply (W : B.obj.thickening.target.schem
   change ((Thickening.restrictOpenMap g.hom W).targetHom.hom.appTop).hom (W.topIso.inv.hom r) =
     ((g.hom.targetHom.hom ⁻¹ᵁ W).topIso.inv).hom ((g.hom.targetHom.hom.app W).hom r)
   rw [Thickening.restrictOpenMap_targetHom]
-  exact morphismRestrict_appTop_topIso_apply _ _ _
+  exact AlgebraicGeometry.morphismRestrict_appTop_topIso_apply _ _ _
 
 /-! ### The direct image `f_* F_T` and the `f`-map into it -/
 
@@ -335,3 +336,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.CohomologyRestriction
 end
 
 end
+end Stacks

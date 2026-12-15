@@ -154,7 +154,7 @@ theorem cycleDegree_cycleAssociatedToClosedSubscheme_eq_finrank_globalSections (
   classical
   let : Algebra k Γ(I.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ p).appTop).hom.toAlgebra
-  have : Finite I.subscheme := finite_of_isFinite_over_field k (I.subschemeι ≫ p)
+  have : Finite I.subscheme := AlgebraicGeometry.finite_of_isFinite_over_field k (I.subschemeι ≫ p)
   have : JacobsonSpace I.subscheme := LocallyOfFiniteType.jacobsonSpace (I.subschemeι ≫ p)
   have : DiscreteTopology I.subscheme := inferInstance
   have : IsClosedImmersion (𝟙 I.subscheme ≫ I.subschemeι) := by
@@ -215,10 +215,10 @@ theorem cycleDegree_cycleAssociatedToClosedSubscheme_eq_finrank_globalSections (
       simpa using h
     rw [hcoeff, ite_eq_left (by rw [hz0 z, hbase]),
       residueDegree_eq_finrank_residueField k (I.subschemeι ≫ p) z,
-      finrank_stalk_eq_length_mul_finrank_residueField k (I.subschemeι ≫ p) z]
+      AlgebraicGeometry.finrank_stalk_eq_length_mul_finrank_residueField k (I.subschemeι ≫ p) z]
     push_cast
     ring
-  rw [finsum_congr hterm, finrank_globalSections_eq_finsum_finrank_stalk k (I.subschemeι ≫ p)]
+  rw [finsum_congr hterm, AlgebraicGeometry.finrank_globalSections_eq_finsum_finrank_stalk k (I.subschemeι ≫ p)]
   let : Fintype I.subscheme := Fintype.ofFinite _
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Nat.cast_sum]
 

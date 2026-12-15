@@ -126,7 +126,7 @@ private def exactDerivedHomologyIso {A B : Type*} [Category* A] [Abelian A]
       Functor.isoWhiskerRight (DerivedCategory.homologyFunctorFactorsh A n).symm E ≪≫
       Functor.associator _ _ _)
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
 
 /-- Sheafification of the cohomology of the derived unit of the sections functor is an
 isomorphism in every degree. -/
@@ -209,7 +209,7 @@ private theorem derivedSectionsPresheaf_isTriangulated_and_isRightAdjoint
       (Functor.whiskerRight β aD ≫ (Functor.associator _ _ _).hom)
       (HomotopyCategory.quasiIso A (.up ℤ)) :=
     Functor.isRightDerivedFunctor_of_inverts _ _ (asIso _).symm
-  let d := (adj.mapHomotopyCategory (.up ℤ)).derived
+  let d := ((CategoryTheory.Adjunction.mapHomotopyCategory adj (.up ℤ))).derived
     (HomotopyCategory.quasiIso P (.up ℤ)) (HomotopyCategory.quasiIso A (.up ℤ)) α β
   let s := d.rightAdjointCommShift ℤ
   let := s
@@ -227,7 +227,7 @@ The five class hypotheses below are not hypotheses of the source, and they are a
 once the module universe contains the site. Tag 0D6L is registered on
 `cohomology_derivedLimit_projection_mono_on_sections_unconditional` (in this namespace), which
 is this statement at the module universe `max u v r w` with all five discharged. -/
-theorem cohomology_derivedLimit_projection_mono_on_sections (X : RingedSite.{u, v, w})
+theorem cohomology_derivedLimit_projection_mono_on_sections (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [HasSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [IsGrothendieckAbelian.{g} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
@@ -299,10 +299,10 @@ theorem cohomology_derivedLimit_projection_mono_on_sections (X : RingedSite.{u, 
         (R.mapTriangle.obj T).mor₂)) :=
       epi_map_difference K Gprev (hlimOne 𝒰 h𝒰 i)
     have : Mono (G.map p) :=
-      _root_.mono_homology_eval_of_epi E (R.mapTriangle.obj T) (R.map_distinguished T hT) m
+      mono_homology_eval_of_epi E (R.mapTriangle.obj T) (R.map_distinguished T hT) m
     exact mono_projection_of_difference K p
       (comp_distTriang_mor_zero₁₂ T hT) G N (hinj 𝒰 h𝒰 i)
-  exact (NatIso.mono_map_iff
+  exact (CategoryTheory.NatIso.mono_map_iff
     (Functor.isoWhiskerRight (sheafificationCohomologyPresheafIso X m)
       (SheafOfModules.evaluation.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (.op V))) φ).1
     (sheafification_eval_mono (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V Cov (H.map φ) hmono)

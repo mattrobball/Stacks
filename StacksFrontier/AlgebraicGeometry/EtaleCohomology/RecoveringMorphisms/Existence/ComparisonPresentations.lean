@@ -27,17 +27,19 @@ form the global argument of Stacks 04I7 needs.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over an open `V`, a morphism into an object lying over `V` is a morphism over `S` exactly
 when it is one over `V`. -/
-def overOpenEquiv {S U V' : Scheme.{u}} {V : S.Opens} (pV : V' ⟶ V.toScheme) (u : U ⟶ V.toScheme)
+def overOpenEquiv {S U V' : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (pV : V' ⟶ V.toScheme) (u : U ⟶ V.toScheme)
     (a : U ⟶ S) (ha : a = u ≫ V.ι) (b : V' ⟶ S) (hb : b = pV ≫ V.ι) :
     {m : U ⟶ V' // m ≫ b = a} ≃ {m : U ⟶ V' // m ≫ pV = u} :=
   Equiv.subtypeEquivRight fun m => by
@@ -46,14 +48,14 @@ def overOpenEquiv {S U V' : Scheme.{u}} {V : S.Opens} (pV : V' ⟶ V.toScheme) (
     exact cancel_mono V.ι
 
 /-- The object of the small étale site given by an affine open is affine. -/
-instance isAffine_openObj {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+instance isAffine_openObj {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (V : S.affineOpens) :
-    IsAffine ((SmallEtale.toScheme B S hS).obj (openObj B S hS (V : S.Opens))) :=
+    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj (openObj B S hS (V : S.Opens))) :=
   V.property
 
 /-- The solution of `P` read off a morphism over `Y'` depends only on the underlying
 morphism. -/
-theorem homOverEquivSolutions_congr {Y' U V : Scheme.{u}} [IsAffine Y'] [IsAffine V] {pV : V ⟶ Y'}
+theorem homOverEquivSolutions_congr {Y' U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y'] [AlgebraicGeometry.IsAffine V] {pV : V ⟶ Y'}
     {pU : U ⟶ Y'} {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y', ⊤)}
     (pres : Stacks.EtaleCohomology.StandardPresentationOver V pV P)
     {m m' : {m : U ⟶ V // m ≫ pV = pU}} (h : m.val = m'.val) (i : Fin n) :
@@ -64,7 +66,7 @@ theorem homOverEquivSolutions_congr {Y' U V : Scheme.{u}} [IsAffine Y'] [IsAffin
 section Target
 
 variable {B : BigEtaleSite.{u}} {Y : B.Scheme} (V : Y.obj.affineOpens)
-  {V' : SmallEtale B Y.obj Y.property} [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
+  {V' : SmallEtale B Y.obj Y.property} [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
   (k : V' ⟶ openObj B Y.obj Y.property V) {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n)
     Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤))
@@ -74,7 +76,7 @@ variable {B : BigEtaleSite.{u}} {Y : B.Scheme} (V : Y.obj.affineOpens)
 
 /-- The structure map of an object of the small étale site lying over an open `W` factors
 through `W`. -/
-theorem smallEtaleMap_eq_comp {S : Scheme.{u}} {hS : B.Contains S} {U : SmallEtale B S hS}
+theorem smallEtaleMap_eq_comp {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : SmallEtale B S hS}
     {W : S.Opens} (k : U ⟶ openObj B S hS W) :
     smallEtaleMap B S hS U = (SmallEtale.toScheme B S hS).map k ≫ W.ι :=
   (smallEtaleStructureHom_comp B S hS k).symm
@@ -97,7 +99,7 @@ def targetRelPresentation :
       smallEtaleRestrict B Y.obj Y.property j
         ((pres.iso.inv ≫ ((SmallEtale.toScheme B Y.obj Y.property).map f).appTop).hom
           (Ideal.Quotient.mk (Ideal.span (Set.range P)) (MvPolynomial.X i)))
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 end Target
@@ -108,7 +110,7 @@ variable {B : BigEtaleSite.{u}} {X Y : B.Scheme}
   (g : RingedToposHom (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
   (V : Y.obj.affineOpens)
-  {V' : SmallEtale B Y.obj Y.property} [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
+  {V' : SmallEtale B Y.obj Y.property} [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
   (k : V' ⟶ openObj B Y.obj Y.property V) {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n)
     Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤))
@@ -137,7 +139,7 @@ theorem smallEtaleSectionRingEquiv_symm_openRingHomObj (V : Y.obj.Opens) (b) :
           g.fSharpSet :=
   smallEtaleSectionRingEquiv_symm_openRingHom g V b
 
-omit [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
 /-- The base change `X ×_Y V'` lies over `W_V`. -/
 theorem nonempty_baseChange_over (hg : g.IsLocallyRinged) (k : V' ⟶ openObj B Y.obj Y.property V) :
     Nonempty ((smallEtaleBaseChange B (glueHom g)).obj V' ⟶
@@ -146,7 +148,7 @@ theorem nonempty_baseChange_over (hg : g.IsLocallyRinged) (k : V' ⟶ openObj B 
   rintro _ ⟨z, rfl⟩
   let U := (smallEtaleBaseChange B (glueHom g)).obj V'
   have hz := congrArg (fun m => m z) (baseChangeSchemeHom_comp (glueHom g) U V' (𝟙 U))
-  simp only [Scheme.Hom.comp_apply] at hz
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hz
   change B.inclusion.map (glueHom g) (B.inclusion.map U.obj.hom z) ∈ (V : Y.obj.Opens)
   rw [← hz]
   exact (nonempty_hom_opensToBoundedEtale_iff B Y.obj Y.property V' V).1 ⟨k⟩ ⟨_, rfl⟩
@@ -165,10 +167,10 @@ theorem smallEtaleMap_comp_glueHom {U : SmallEtale B X.obj X.property}
 
 /-- Global functions of a morphism into `W_V` followed by `f_V`: the map on global functions is
 `φ_V` followed by that of `m`. -/
-theorem appTop_comp_openSchemeHom {T : Scheme.{u}}
+theorem appTop_comp_openSchemeHom {T : AlgebraicGeometry.Scheme.{u}}
     (m : T ⟶ (inverseImageOpen B X Y g V).toScheme) :
     (m ≫ openSchemeHom g V).appTop.hom = m.appTop.hom.comp (openRingHom g V) := by
-  rw [Scheme.Hom.comp_appTop, openSchemeHom_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, openSchemeHom_appTop]
   rfl
 
 /-- **The source row: `X ×_Y V'` as a solution presentation relative to `W_V`, with the
@@ -193,7 +195,7 @@ def sourceRelPresentation (hg : g.IsLocallyRinged) :
     have h := smallEtaleBaseChangeSchemeHomEquiv_naturality (glueHom g) j V' f
     rw [smallEtaleBaseChangeSchemeHomEquiv_apply_coe,
       smallEtaleBaseChangeSchemeHomEquiv_apply_coe] at h
-    rw [h, Scheme.Hom.comp_appTop]
+    rw [h, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 end Source
@@ -201,3 +203,4 @@ end Source
 end AlgebraicGeometry
 
 end
+end Stacks

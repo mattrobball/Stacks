@@ -53,11 +53,13 @@ one affine open of one stage.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventualLimit
 
@@ -65,37 +67,37 @@ namespace EventualLimit
 
 /-- Two morphisms into an open subscheme agree as soon as their composites with the inclusion
 of that open subscheme agree. -/
-lemma hom_ext_opens {X Y : Scheme.{u}} {V : Y.Opens} {a b : X ⟶ V.toScheme}
+lemma hom_ext_opens {X Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} {a b : X ⟶ V.toScheme}
     (h : a ≫ V.ι = b ≫ V.ι) : a = b :=
   (cancel_mono V.ι).mp h
 
 /-! ### The diagram of preimages of an open of a stage -/
 
-attribute [local simp] Scheme.Hom.resLE_comp_resLE
+attribute [local simp] AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE
 
-variable {I : Type w} [Category.{v} I] (D : I ⥤ Scheme.{u})
+variable {I : Type w} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- Given a diagram `{ Dᵢ }` of schemes and an open `U ⊆ Dᵢ`, this is the diagram of the
 preimages `{ Dⱼᵢ⁻¹ U }` indexed by the objects over `i`.  This is the universe polymorphic
 version of `AlgebraicGeometry.opensDiagram`. -/
 @[simps]
-noncomputable def preimageDiagram (i : I) (U : (D.obj i).Opens) : Over i ⥤ Scheme.{u} where
+noncomputable def preimageDiagram (i : I) (U : (D.obj i).Opens) : Over i ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := D.map j.hom ⁻¹ᵁ U
   map {j k} g := (D.map g.left).resLE _ _
-    (by rw [← Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g])
-  map_id _ := hom_ext_opens (by simp [Scheme.Hom.resLE_comp_ι])
-  map_comp _ _ := hom_ext_opens (by simp [Scheme.Hom.resLE_comp_ι])
+    (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g])
+  map_id _ := hom_ext_opens (by simp [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι])
+  map_comp _ _ := hom_ext_opens (by simp [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι])
 
 /-- The inclusion of `preimageDiagram` into the original diagram. -/
 noncomputable def preimageDiagramι (i : I) (U : (D.obj i).Opens) :
     preimageDiagram D i U ⟶ Over.forget i ⋙ D where
-  app _ := Scheme.Opens.ι _
-  naturality _ _ _ := Scheme.Hom.resLE_comp_ι _ _
+  app _ := AlgebraicGeometry.Scheme.Opens.ι _
+  naturality _ _ _ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 /-- Each component of `preimageDiagramι` is an open immersion. -/
 instance (i : I) (U : (D.obj i).Opens) (j : Over i) :
-    IsOpenImmersion ((preimageDiagramι D i U).app j) :=
-  inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι _))
+    AlgebraicGeometry.IsOpenImmersion ((preimageDiagramι D i U).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι _))
 
 /-- Given a cone `c` on `D` and an open `U ⊆ Dᵢ`, this is the cone on `preimageDiagram D i U`
 with vertex the preimage of `U` in `c.pt`. -/
@@ -104,9 +106,9 @@ noncomputable def preimageCone (c : Cone D) (i : I) (U : (D.obj i).Opens) :
     Cone (preimageDiagram D i U) where
   pt := c.π.app i ⁻¹ᵁ U
   π :=
-  { app j := (c.π.app j.left).resLE _ _ (by rw [← Scheme.Hom.comp_preimage, c.w])
+  { app j := (c.π.app j.left).resLE _ _ (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w])
     naturality _ _ _ :=
-      hom_ext_opens (by simp [preimageDiagram, Scheme.Hom.resLE_comp_ι, c.w]) }
+      hom_ext_opens (by simp [preimageDiagram, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, c.w]) }
 
 attribute [local instance] CategoryTheory.isConnected_of_hasTerminal
 
@@ -117,12 +119,12 @@ noncomputable def preimageConeι (c : Cone D) (i : I) (U : (D.obj i).Opens) :
     (Cone.postcompose (preimageDiagramι D i U)).obj (preimageCone D c i U) ⟶
       Cone.whisker (Over.forget i) c where
   hom := (c.π.app i ⁻¹ᵁ U).ι
-  w j := (Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm
+  w j := (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm
 
 /-- The morphism of cone points underlying `preimageConeι` is an open immersion. -/
 instance (c : Cone D) (i : I) (U : (D.obj i).Opens) :
-    IsOpenImmersion (preimageConeι D c i U).hom :=
-  inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι _))
+    AlgebraicGeometry.IsOpenImmersion (preimageConeι D c i U).hom :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι _))
 
 /-- The preimage of `U ⊆ Dᵢ` in the limit is the limit of the preimages of `U` in the stages
 over `i`.  This is the universe polymorphic version of
@@ -131,34 +133,34 @@ noncomputable def isLimitPreimageCone (c : Cone D) (hc : IsLimit c) [IsCofiltere
     (i : I) (U : (D.obj i).Opens) : IsLimit (preimageCone D c i U) :=
   isLimitOfIsPullbackOfIsConnected (preimageDiagramι D i U) (preimageCone D c i U)
     (Cone.whisker (Over.forget i) c) (preimageConeι D c i U)
-    (fun j => IsOpenImmersion.isPullback _ _ _ _
-      ((Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm)
+    (fun j => AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _
+      ((AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm)
       (by
-        change c.π.app j.left ⁻¹ᵁ Scheme.Hom.opensRange (Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U)) =
-          Scheme.Hom.opensRange (Scheme.Opens.ι (c.π.app i ⁻¹ᵁ U))
-        rw [Scheme.Opens.opensRange_ι, Scheme.Opens.opensRange_ι,
-          ← Scheme.Hom.comp_preimage, c.w]))
+        change c.π.app j.left ⁻¹ᵁ AlgebraicGeometry.Scheme.Hom.opensRange (AlgebraicGeometry.Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U)) =
+          AlgebraicGeometry.Scheme.Hom.opensRange (AlgebraicGeometry.Scheme.Opens.ι (c.π.app i ⁻¹ᵁ U))
+        rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+          ← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]))
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) c).symm hc)
 
 /-- If `U` is an affine open of the stage `Dᵢ` and the transition morphisms are affine, then
 every stage of `preimageDiagram D i U` is affine. -/
-lemma isAffine_preimageDiagram_obj [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (i : I) {U : (D.obj i).Opens} (hU : IsAffineOpen U) (j : Over i) :
-    IsAffine ((preimageDiagram D i U).obj j) :=
+lemma isAffine_preimageDiagram_obj [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (i : I) {U : (D.obj i).Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (j : Over i) :
+    AlgebraicGeometry.IsAffine ((preimageDiagram D i U).obj j) :=
   hU.preimage (D.map j.hom)
 
 /-- If the transition morphisms of `D` are closed immersions, then so are the transition
 morphisms of the diagram of preimages of an open of a stage. -/
 instance preimageDiagram_isClosedImmersion
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
     (i : I) (U : (D.obj i).Opens) {j k : Over i} (g : j ⟶ k) :
-    IsClosedImmersion ((preimageDiagram D i U).map g) := by
+    AlgebraicGeometry.IsClosedImmersion ((preimageDiagram D i U).map g) := by
   have h : D.map j.hom ⁻¹ᵁ U = D.map g.left ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g]
-  change IsClosedImmersion ((D.map g.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map j.hom ⁻¹ᵁ U) _)
-  rw [Scheme.Hom.resLE_congr (D.map g.left) _ rfl h (@IsClosedImmersion),
-    Scheme.Hom.resLE_eq_morphismRestrict]
-  exact IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance _
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g]
+  change AlgebraicGeometry.IsClosedImmersion ((D.map g.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map j.hom ⁻¹ᵁ U) _)
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_congr (D.map g.left) _ rfl h (@AlgebraicGeometry.IsClosedImmersion),
+    AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance _
 
 /-- If the transition morphisms of `D` are affine, then so are the transition morphisms of the
 diagram of preimages of an open of a stage.  This is the proof of
@@ -166,35 +168,35 @@ diagram of preimages of an open of a stage.  This is the proof of
 `IsZariskiLocalAtTarget @IsAffineHom` is not an instance and has to be produced from
 `AlgebraicGeometry.HasAffineProperty`. -/
 instance preimageDiagram_isAffineHom
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (i : I) (U : (D.obj i).Opens) {j k : Over i} (g : j ⟶ k) :
-    IsAffineHom ((preimageDiagram D i U).map g) := by
-  have : IsZariskiLocalAtTarget (@IsAffineHom : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
+    AlgebraicGeometry.IsAffineHom ((preimageDiagram D i U).map g) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
   have h : D.map j.hom ⁻¹ᵁ U = D.map g.left ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g]
-  change IsAffineHom ((D.map g.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map j.hom ⁻¹ᵁ U) _)
-  rw [Scheme.Hom.resLE_congr (D.map g.left) _ rfl h (@IsAffineHom),
-    Scheme.Hom.resLE_eq_morphismRestrict]
-  exact IsZariskiLocalAtTarget.restrict (P := @IsAffineHom) inferInstance _
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← D.map_comp, Over.w g]
+  change AlgebraicGeometry.IsAffineHom ((D.map g.left).resLE (D.map k.hom ⁻¹ᵁ U) (D.map j.hom ⁻¹ᵁ U) _)
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_congr (D.map g.left) _ rfl h (@AlgebraicGeometry.IsAffineHom),
+    AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsAffineHom) inferInstance _
 
 /-- The preimage of an affine open of a stage under a limit projection is affine. -/
 lemma isAffineOpen_preimage_π_app [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (c : Cone D) (hc : IsLimit c) (i : I) {U : (D.obj i).Opens} (hU : IsAffineOpen U) :
-    IsAffineOpen (c.π.app i ⁻¹ᵁ U) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (c : Cone D) (hc : IsLimit c) (i : I) {U : (D.obj i).Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.IsAffineOpen (c.π.app i ⁻¹ᵁ U) := by
   have := isAffine_preimageDiagram_obj D i hU
-  exact Scheme.isAffine_of_isLimit _ (isLimitPreimageCone D c hc i U)
+  exact AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitPreimageCone D c hc i U)
 
 /-- The projections from a cofiltered limit of schemes with affine transition morphisms are
 affine.  This is the universe polymorphic version of `AlgebraicGeometry.isAffineHom_π_app`. -/
 lemma isAffineHom_π_app [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (c : Cone D) (hc : IsLimit c) (i : I) : IsAffineHom (c.π.app i) := by
-  refine isAffineHom_of_forall_exists_isAffineOpen _ fun x => ?_
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (c : Cone D) (hc : IsLimit c) (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app i) := by
+  refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen _ fun x => ?_
   obtain ⟨a, ha⟩ := (D.obj i).affineCover.isOpenCover_opensRange.exists_mem x
-  refine ⟨_, ha, isAffineOpen_opensRange ((D.obj i).affineCover.f a), ?_⟩
-  exact isAffineOpen_preimage_π_app D c hc i (isAffineOpen_opensRange _)
+  refine ⟨_, ha, AlgebraicGeometry.isAffineOpen_opensRange ((D.obj i).affineCover.f a), ?_⟩
+  exact isAffineOpen_preimage_π_app D c hc i (AlgebraicGeometry.isAffineOpen_opensRange _)
 
 /-! ### Filtered colimits of rings with surjective structure maps -/
 
@@ -366,3 +368,4 @@ end Kernel
 end EventualLimit
 
 end AlgebraicGeometry
+end Stacks

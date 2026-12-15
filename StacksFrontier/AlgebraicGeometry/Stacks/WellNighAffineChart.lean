@@ -45,15 +45,17 @@ with the comparison of Stacks 04T4 (5) between the canonical morphism and the ch
 * [Stacks Project, Tag 04WY](https://stacks.math.columbia.edu/tag/04WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A chart of a well-nigh affine algebraic stack together with its affine finite locally
 free relation.** The chart `x : U ⟶ 𝒳` from an affine object of the site is surjective, flat,
@@ -65,11 +67,11 @@ structure WellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   /-- The affine object of the site carrying the chart. -/
   U : BigFppfOver B S hS
   /-- The object `U` is an affine scheme. -/
-  isAffine_U : IsAffine ((BigFppfOver.toScheme B S hS).obj U)
+  isAffine_U : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)
   /-- The affine object of the site representing the self-intersection. -/
   V : BigFppfOver B S hS
   /-- The object `V` is an affine scheme. -/
-  isAffine_V : IsAffine ((BigFppfOver.toScheme B S hS).obj V)
+  isAffine_V : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)
   /-- The source of the relation. -/
   s : V ⟶ U
   /-- The target of the relation. -/
@@ -118,10 +120,10 @@ theorem obj_eq_of_isHomLift_id_fibredCategory {𝒵 : BasedCategory.{v, t} (BigF
     {a b : 𝒵.obj} (φ : a ⟶ b) {T : BigFppfOver B S hS} (hφ : 𝒵.p.IsHomLift (𝟙 T) φ) :
     D.obj a = D.obj b :=
   congrArg Subtype.val
-    ((PresheafOfCategories.isDiscrete_fiber_discreteProjection W T).eq_of_hom
+    ((CategoryTheory.PresheafOfCategories.isDiscrete_fiber_discreteProjection W T).eq_of_hom
     (X := ⟨D.obj a, (Functor.congr_obj D.w a).trans (IsHomLift.domain_eq 𝒵.p (𝟙 T) φ)⟩)
     (Y := ⟨D.obj b, (Functor.congr_obj D.w b).trans (IsHomLift.codomain_eq 𝒵.p (𝟙 T) φ)⟩)
-    ⟨D.toFunctor.map φ, Functor.isHomLift_map_of_comp_eq D.w (𝟙 T) φ⟩)
+    ⟨D.toFunctor.map φ, CategoryTheory.Functor.isHomLift_map_of_comp_eq D.w (𝟙 T) φ⟩)
 
 variable (B S hS)
 
@@ -136,13 +138,13 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
   obtain ⟨U, hU, f, hsurj, hflat, hfin, hrfp⟩ := h𝒳
   obtain ⟨hrep, hfinR⟩ := hfin
   obtain ⟨-, hfp⟩ := hrfp
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS U
   let F : 𝒰 ⟶ 𝒳.val := f.hom
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      𝒰.val.p (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
       B S hS 𝒰 𝒳.val F.hom 𝒳.property
@@ -150,7 +152,7 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let R₀ : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR₀' : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
   have hfinP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.finiteMorphismProperty B S hS) F hrep := hfinR
   have hflatP : HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -173,8 +175,8 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let Rₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
-    eR₀'.trans (PresheafOfCategories.equivalenceOverOfIso (asIso i).symm)
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
+    eR₀'.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso (asIso i).symm)
   obtain ⟨E⟩ := SelfIntersection.nonempty_isEquivalenceOver_canonicalMap eU eR 𝒳.property
     (fun T y hy G hG he => ⟨hsurjP T y hy G hG he, hflatP T y hy G hG he,
       hlfpP T y hy G hG he⟩)
@@ -215,7 +217,7 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
     fun h _ hT => by
       have := IsHomLift.eqToHom_domain_lift_id
         (p := (fibredCategory B S hS P.groupoid.objects.obj).val.p) h hT
-      exact Functor.isHomLift_map_of_comp_eq (Stack.quotientStackProjection P.groupoid).w _ _
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (Stack.quotientStackProjection P.groupoid).w _ _
   refine ⟨{
     U := U
     isAffine_U := hU
@@ -275,7 +277,7 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
         ((Stack.quotientStackProjection P.groupoid).toFunctor.map (eqToHom h₁) ≫
           (quotientStackTwoArrow P.groupoid).app a ≫
           (Stack.quotientStackProjection P.groupoid).toFunctor.map (eqToHom h₂))) :=
-      Functor.isHomLift_map_of_comp_eq P.canonicalMap.w (𝟙 r.left) _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq P.canonicalMap.w (𝟙 r.left) _
     change 𝒳.val.val.p.IsHomLift (𝟙 r.left) _
     exact @IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p r.left _ _ _ _ _ (hv z₁)
       (@IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p r.left _ _ _ _ _ hc hv₃)
@@ -289,10 +291,10 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
       exact hφ.symm
     let D := quotientStackOfInvariant P.groupoid φ' hφ'
     refine ⟨BasedFunctor.comp ⟨E.inv, E.inv_over⟩ D, ?_⟩
-    have : (fibredCategory B S hS W.obj).val.p.IsFiberedInSets :=
-      inferInstanceAs (PresheafOfCategories.discreteProjection W.obj).IsFiberedInSets
-    refine BasedCategory.BasedFunctor.ext' ?_
-    refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
+    have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS W.obj).val.p) :=
+      inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection W.obj))
+    refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+    refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
       (BasedFunctor.comp f.hom.hom (BasedFunctor.comp ⟨E.inv, E.inv_over⟩ D)).w
       (BasedFunctor.comp (sliceElementsComparison B S hS U)
         (associatedMap B S hS φ).val.hom).w (fun z => ?_)
@@ -305,7 +307,7 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
       (P.sourcePresentation.hom.functor.obj z)
     have h₁ : (Stack.quotientStack P.groupoid).p.IsHomLift (𝟙 z.left)
         (E.inv.map (P.extends_f.val.inv.app z)) :=
-      Functor.isHomLift_map_of_comp_eq E.inv_over (𝟙 z.left) _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq E.inv_over (𝟙 z.left) _
     have hx : (Stack.quotientStack P.groupoid).p.obj
         ((P.canonicalMap.toFunctor ⋙ E.inv).obj y) = z.left := by
       change ((P.canonicalMap.toFunctor ⋙ E.inv) ⋙ (Stack.quotientStack P.groupoid).p).obj y = _
@@ -322,3 +324,4 @@ theorem nonempty_wellNighAffineChart (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

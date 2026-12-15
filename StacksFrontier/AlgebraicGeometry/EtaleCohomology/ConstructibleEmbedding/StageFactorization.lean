@@ -38,7 +38,7 @@ variable (Λ : Type (u + 1)) [CommRing Λ]
 /-- The étale `X`-scheme `W` attached to an étale morphism `j : W ⟶ X`, as the image of the final
 object of the small étale site of `W` under composition with `j`. -/
 abbrev etaleObjOfEtale {W X : Scheme.{u}} (j : W ⟶ X) [Etale j] : X.Etale :=
-  (Scheme.Etale.smallEtaleCompose j).obj (etaleSiteTerminal W)
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (etaleSiteTerminal W)
 
 /-- **`j_! Λ` corepresents sections over `W`.** For an étale `j : W ⟶ X` and a sheaf of modules
 `H` on `X_étale`, `Hom(j_! Λ, H) ≃ H(W)`. -/
@@ -113,10 +113,10 @@ theorem exists_sigma_comp_stageMap_eq {n : ℕ} {Wd : Fin n → Scheme.{u}} (e :
     [∀ k, Etale (e k)] [∀ k, IsAffine (Wd k)]
     (χ : (∐ fun k => extensionByZeroConstant Λ (e k)) ⟶
       (etaleModuleDirectImage.{u, u + 1} Λ f).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :
     ∃ (i : P.indexTypeᵒᵖ) (ψ : (∐ fun k => extensionByZeroConstant Λ (e k)) ⟶
         (etaleModuleDirectImage.{u, u + 1} Λ (stage P i)).obj
-          (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i) M)),
+          (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i) M)),
       ψ ≫ stageMap Λ M P i = χ := by
   classical
   let σ : ∀ k, _ := fun k => extensionByZeroConstantHomEquiv Λ (e k) _
@@ -128,7 +128,7 @@ theorem exists_sigma_comp_stageMap_eq {n : ℕ} {Wd : Fin n → Scheme.{u}} (e :
   have hτ₀ : ∀ k, (stageMap Λ M P i₀).hom.app _ (τ₀ k) = σ k := fun k => by
     rw [← hτ k, ← transitionMap_comp_stageMap Λ M P (g k)]
     rfl
-  refine ⟨i₀, Sigma.desc fun k => (extensionByZeroConstantHomEquiv Λ (e k) _).symm (τ₀ k), ?_⟩
+  refine ⟨i₀, Limits.Sigma.desc fun k => (extensionByZeroConstantHomEquiv Λ (e k) _).symm (τ₀ k), ?_⟩
   refine sigma_hom_ext_extensionByZeroConstantHomEquiv Λ e fun k => ?_
   rw [Sigma.ι_comp_desc_assoc, extensionByZeroConstantHomEquiv_comp, Equiv.apply_symm_apply, hτ₀]
 
@@ -139,7 +139,7 @@ theorem exists_comp_transitionMap_eq_zero {m : ℕ} {Wd' : Fin m → Scheme.{u}}
     (e' : ∀ l, Wd' l ⟶ X) [∀ l, Etale (e' l)] [∀ l, IsAffine (Wd' l)] {i₀ : P.indexTypeᵒᵖ}
     (χ : (∐ fun l => extensionByZeroConstant Λ (e' l)) ⟶
       (etaleModuleDirectImage.{u, u + 1} Λ (stage P i₀)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i₀) M))
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i₀) M))
     (hχ : χ ≫ stageMap Λ M P i₀ = 0) :
     ∃ (i₁ : P.indexTypeᵒᵖ) (γ₀ : i₁ ⟶ i₀), χ ≫ transitionMap Λ M P γ₀ = 0 := by
   classical
@@ -175,9 +175,9 @@ theorem exists_comp_stageMap_eq {F : EtaleModules.{u, u + 1} Λ X} {n : ℕ}
     [∀ l, IsAffine (Wd' l)] (q : (∐ fun l => extensionByZeroConstant Λ (e' l)) ⟶ kernel p)
     [Epi q]
     (φ : F ⟶ (etaleModuleDirectImage.{u, u + 1} Λ f).obj
-      (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :
+      (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :
     ∃ (i : P.indexTypeᵒᵖ) (φ' : F ⟶ (etaleModuleDirectImage.{u, u + 1} Λ (stage P i)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i) M)),
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (P.diagram.obj i) M)),
       φ' ≫ stageMap Λ M P i = φ := by
   obtain ⟨i₀, ψ, hψ⟩ := exists_sigma_comp_stageMap_eq Λ M P e (p ≫ φ)
   obtain ⟨i₁, γ₀, hγ₀⟩ := exists_comp_transitionMap_eq_zero Λ M P e' (q ≫ kernel.ι p ≫ ψ) (by

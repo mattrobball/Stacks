@@ -89,14 +89,14 @@ theorem chowCodimPart_chowCodimTotal (i : ℕ) (α : codimensionChowGroup k sX i
 
 /-- On `X` equidimensional of dimension `d`, the Chow groups of the part `X_{d'}` with `d' ≠ d`
 are subsingletons. -/
-private theorem chowGroup_partBase_eq_of_ne {d d' : ℕ} (hX : RelativeDimension sX d)
+private theorem chowGroup_partBase_eq_of_ne {d d' : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
     (hd' : d' ≠ d) (n : ℤ) (x y : chowGroup (fieldChowSituation k) (partBase sX d') n) : x = y :=
   have := isEmpty_dimPart_of_ne sX hX hd'
   (subsingleton_chowGroup_of_isEmpty _ _ _).elim _ _
 
 /-- On `X` equidimensional of dimension `d`, a codimension-`i` class has no component in
 dimensions `n ≠ d - i`: `α_{(n)} = 0`. -/
-theorem chowCodimTotal_eq_zero_of_ne {d : ℕ} (hX : RelativeDimension sX d) (i : ℕ) {n : ℤ}
+theorem chowCodimTotal_eq_zero_of_ne {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (i : ℕ) {n : ℤ}
     (hn : n ≠ (d : ℤ) - i) (α : codimensionChowGroup k sX i) : chowCodimTotal k sX i n α = 0 := by
   refine (chowGroupDimPartEquiv k sX n).injective (funext fun d' ↦ ?_)
   change chowGroupDimPartEquiv k sX n ((chowGroupDimPartEquiv k sX n).symm _) d' = _
@@ -109,7 +109,7 @@ theorem chowCodimTotal_eq_zero_of_ne {d : ℕ} (hX : RelativeDimension sX d) (i 
 /-- **`chowCodimTotal ∘ chowCodimPart = id` in the degree of `Y`**: on `Y` equidimensional of
 dimension `e`, the class in dimension `n = e - j` of the codimension-`j` part of a family
 `β_n ∈ CH_n(Y)` is `β_n`. -/
-theorem chowCodimTotal_chowCodimPart {e : ℕ} (hY : RelativeDimension sY e) (j : ℕ) {n : ℤ}
+theorem chowCodimTotal_chowCodimPart {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY e) (j : ℕ) {n : ℤ}
     (hn : (e : ℤ) - j = n) (β : ∀ n : ℤ, chowGroup (fieldChowSituation k) sY n) :
     chowCodimTotal k sY j n (chowCodimPart k sY β j) = β n := by
   refine (chowGroupDimPartEquiv k sY n).injective (funext fun d' ↦ ?_)
@@ -180,8 +180,8 @@ theorem chowCodimPushforward_sub (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX)
 /-- On `X` equidimensional of dimension `d` and `Y` equidimensional of dimension `e`, with
 `d - r = e - s`, the class in dimension `n` of `f_*α ∈ CH^s(Y)` is the pushforward of the class
 in dimension `n` of `α ∈ CH^r(X)`. -/
-theorem chowCodimTotal_chowCodimPushforward {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (r s : ℕ)
+theorem chowCodimTotal_chowCodimPushforward {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (r s : ℕ)
     (hrs : (d : ℤ) - r = e - s) (n : ℤ) (α : codimensionChowGroup k sX r) :
     chowCodimTotal k sY s n (chowCodimPushforward k sX sY f hf r s α) =
       properChowPushforward (fieldChowSituation k) sX sY f hf n

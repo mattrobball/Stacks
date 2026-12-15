@@ -48,11 +48,13 @@ transports being collapsed by `CategoryTheory.Cat.eqToHom_chain₃`.
 * [Stacks Project, Tag 02XA](https://stacks.math.columbia.edu/tag/02XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t v w
 
@@ -74,7 +76,7 @@ colimits. -/
 noncomputable def twoFibreProductStage (j : J) :
     CategoricalPullback (α.app j).toFunctor (γ.app j).toFunctor ⥤
       CategoricalPullback (colimMap α).toFunctor (colimMap γ).toFunctor :=
-  CategoricalPullback.map (α.app j).toFunctor (γ.app j).toFunctor
+  Limits.CategoricalPullback.map (α.app j).toFunctor (γ.app j).toFunctor
     (colimit.ι X j).toFunctor (colimit.ι Z j).toFunctor (colimit.ι Y j).toFunctor
     (colimMap α).toFunctor (colimMap γ).toFunctor
     (eqToIso (ι_colimMap_toFunctor γ j))
@@ -231,3 +233,4 @@ end Comparison
 end CategoryTheory.Cat
 
 end
+end Stacks

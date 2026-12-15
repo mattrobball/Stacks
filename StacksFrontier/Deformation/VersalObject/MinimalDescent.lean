@@ -48,9 +48,10 @@ object below a given one.
 * [Stacks Project, Tag 06T1](https://stacks.math.columbia.edu/tag/06T1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁ uF vF
 
@@ -385,3 +386,4 @@ theorem isMinimal_descentPushforward
 end Deformation
 
 end
+end Stacks

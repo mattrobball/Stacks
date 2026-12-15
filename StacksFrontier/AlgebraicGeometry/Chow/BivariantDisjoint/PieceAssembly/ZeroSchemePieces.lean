@@ -209,17 +209,17 @@ to the test scheme `T`: the projection to the piece `T_{a(i)}` of the test schem
 inclusion. It is the composite of the `i`-th piece immersion with the projection of `X ×_Y T`, by
 `Stacks.Chow.pieceImmersion_comp_snd`. -/
 abbrev pieceTestProjection (i : I) :
-    pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ⟶ T :=
+    Limits.pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ⟶ T :=
   pullback.snd (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ≫
     (g ⁻¹ᵁ UY (a i)).ι
 
 /-- The zero scheme of the section pulled back to the `i`-th piece
 `X_i ×_{Y_{a(i)}} T_{a(i)}` of the base change `X ×_Y T`. -/
 abbrev zeroSchemePiece (i : I) :
-    (pullback (pieceMap f UX UY a ha i)
+    (Limits.pullback (pieceMap f UX UY a ha i)
       (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl)).IdealSheafData :=
   Stacks.Divisors.zeroScheme
-    (pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
+    (Limits.pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
     ((Scheme.Modules.pullback (pieceTestProjection f UX UY a ha g i)).obj L)
     (AlgebraicGeometry.pullbackGlobalSections (pieceTestProjection f UX UY a ha g i) L s)
 
@@ -227,7 +227,7 @@ abbrev zeroSchemePiece (i : I) :
 to `X ×_Y T`: the zero scheme of the section pulled back to the `i`-th piece of `X ×_Y T`. -/
 def zeroSchemePieceImmersion (i : I) :
     (zeroSchemePiece f UX UY a ha g L s i).subscheme ⟶
-      (Stacks.Divisors.zeroScheme (pullback f g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme :=
   zeroSchemeRestrictMap (pieceTestProjection f UX UY a ha g i) (pullback.snd f g)
@@ -241,7 +241,7 @@ instance isOpenImmersion_zeroSchemePieceImmersion (i : I) :
 /-- The `i`-th piece of the zero scheme lies over the `i`-th piece of `X ×_Y T`. -/
 theorem zeroSchemePieceImmersion_comp_subschemeι (i : I) :
     zeroSchemePieceImmersion f UX UY a ha g L s i ≫
-        (Stacks.Divisors.zeroScheme (pullback f g)
+        (Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       (zeroSchemePiece f UX UY a ha g L s i).subschemeι ≫ pieceImmersion f UX UY a ha g i :=
@@ -253,7 +253,7 @@ theorem zeroSchemePieceImmersion_comp_subschemeι (i : I) :
 piece `X_i`. -/
 theorem opensRange_zeroSchemePieceImmersion (i : I) :
     (zeroSchemePieceImmersion f UX UY a ha g L s i).opensRange =
-      (Stacks.Divisors.zeroScheme (pullback f g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ⁻¹ᵁ
         (pullback.fst f g ⁻¹ᵁ UX i) := by
@@ -272,7 +272,7 @@ theorem isClopenDecomposition_opensRange_zeroSchemePieceImmersion
       fun i ↦ (zeroSchemePieceImmersion f UX UY a ha g L s i).opensRange := by
   simp only [opensRange_zeroSchemePieceImmersion]
   exact (hX.preimage (pullback.fst f g)).preimage
-    (Stacks.Divisors.zeroScheme (pullback f g)
+    (Stacks.Divisors.zeroScheme (Limits.pullback f g)
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι
 
@@ -345,10 +345,10 @@ theorem zeroSchemeTestPieceIso_inv_comp_resLE (i : I) :
 /-- The comparison of the two base changes of `f_i` along the two presentations of the `i`-th
 piece of the zero scheme `Z(s)` on the test scheme. -/
 def zeroSchemeTestPieceBaseChange (i : I) :
-    pullback (pieceMap f UX UY a ha i)
+    Limits.pullback (pieceMap f UX UY a ha i)
         (((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g).resLE (UY (a i))
           (((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ⁻¹ᵁ UY (a i)) le_rfl) ⟶
-      pullback (pieceMap f UX UY a ha i)
+      Limits.pullback (pieceMap f UX UY a ha i)
         ((zeroSchemeTestPiece UY a g L s i).subschemeι ≫
           g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) :=
   pullback.lift
@@ -417,7 +417,7 @@ instance isIso_zeroSchemeTestPieceBaseChange (i : I) :
 pulling it back along the composite projection. -/
 theorem zeroScheme_pieceTestProjection (i : I) :
     Stacks.Divisors.zeroScheme
-        (pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
+        (Limits.pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
         ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))).obj
           ((Scheme.Modules.pullback (g ⁻¹ᵁ UY (a i)).ι).obj L))
@@ -434,7 +434,7 @@ zero scheme `Z(s)` on the test scheme is the `i`-th piece of the zero scheme of 
 pulled back to `X ×_Y T`; the two zero schemes on that piece are literally equal, by
 `Stacks.Chow.zeroScheme_pullback_pullback`. -/
 def zeroSchemePieceIso (i : I) :
-    pullback (pieceMap f UX UY a ha i)
+    Limits.pullback (pieceMap f UX UY a ha i)
         ((zeroSchemeTestPiece UY a g L s i).subschemeι ≫
           g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ≅
       (zeroSchemePiece f UX UY a ha g L s i).subscheme :=
@@ -462,7 +462,7 @@ theorem zeroSchemePieceIso_hom_comp_subschemeι (i : I) :
 the base change of `f_i` along the `i`-th piece of the zero scheme `Z(s)` read as an open
 subscheme of `Z(s)`. -/
 def zeroSchemePieceComparison (i : I) :
-    pullback (pieceMap f UX UY a ha i)
+    Limits.pullback (pieceMap f UX UY a ha i)
         (((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g).resLE (UY (a i))
           (((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ⁻¹ᵁ UY (a i)) le_rfl) ≅
       (zeroSchemePiece f UX UY a ha g L s i).subscheme :=
@@ -475,7 +475,7 @@ identification `Stacks.Chow.zeroSchemeBaseChangeIso` downstairs. -/
 theorem zeroSchemePieceComparison_hom_comp (i : I) :
     (zeroSchemePieceComparison f UX UY a ha g L s i).hom ≫
         (zeroSchemePieceImmersion f UX UY a ha g L s i ≫
-          (Stacks.Divisors.zeroScheme (pullback f g)
+          (Stacks.Divisors.zeroScheme (Limits.pullback f g)
             ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι) =
       pieceImmersion f UX UY a ha ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) i ≫
@@ -514,7 +514,7 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType g] in
 read through the inclusion into the `i`-th piece of `X ×_Y T`. -/
 theorem zeroSchemePieceImmersion_comp_structureMorphism (i : I) :
     zeroSchemePieceImmersion f UX UY a ha g L s i ≫
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
             ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           (pullback.fst f g ≫ sX)) =
@@ -531,7 +531,7 @@ being restriction of Chow classes along the inclusions of the pieces of the zero
 This is `Stacks.Chow.chowGroupClopenRestrictEquiv` for the decomposition supplied by
 `Stacks.Chow.isClopenDecomposition_opensRange_zeroSchemePieceImmersion`. -/
 def chowGroupZeroSchemePieceEquiv (k : ℤ) :
-    chowGroup C ((Stacks.Divisors.zeroScheme (pullback f g)
+    chowGroup C ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
       (pullback.fst f g ≫ sX)) k ≃+
@@ -550,12 +550,12 @@ def chowGroupZeroSchemePieceEquiv (k : ℤ) :
 inclusions of the pieces of the zero scheme. -/
 @[simp]
 theorem chowGroupZeroSchemePieceEquiv_apply (k : ℤ)
-    (α : chowGroup C ((Stacks.Divisors.zeroScheme (pullback f g)
+    (α : chowGroup C ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
       (pullback.fst f g ≫ sX)) k) (i : I) :
     chowGroupZeroSchemePieceEquiv C sX f UX UY a ha hX g L s k α i =
-      chowGroupRestrict C ((Stacks.Divisors.zeroScheme (pullback f g)
+      chowGroupRestrict C ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         (pullback.fst f g ≫ sX))
@@ -638,7 +638,7 @@ and needs none. -/
 theorem BivariantClass.cap_chowGroupRestrict (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (v : T' ⟶ T) [IsOpenImmersion v]
     (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : v ≫ g = m)
-    (v' : pullback f m ⟶ pullback f g) [IsOpenImmersion v']
+    (v' : Limits.pullback f m ⟶ Limits.pullback f g) [IsOpenImmersion v']
     (sq : IsPullback (pullback.snd f m) v' v (pullback.snd f g))
     (hfst : v' ≫ pullback.fst f g = pullback.fst f m) (k : ℤ)
     (hvY : v ≫ (g ≫ sY) = m ≫ sY)

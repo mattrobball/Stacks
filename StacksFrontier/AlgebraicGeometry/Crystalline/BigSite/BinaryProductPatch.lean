@@ -64,14 +64,16 @@ in this file changes those signatures; the hypothesis is simply now derivable.
 * [Stacks Project, Tag 07I9](https://stacks.math.columbia.edu/tag/07I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A global section of a quasi-compact scheme which is nilpotent in every local ring is
 nilpotent.**  The basic open of the section is the locus where it is a unit, and a nilpotent
@@ -384,3 +386,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

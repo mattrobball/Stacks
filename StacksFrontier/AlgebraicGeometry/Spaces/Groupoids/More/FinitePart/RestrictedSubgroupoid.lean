@@ -35,13 +35,15 @@ open finite subgroupoid of `R|_{U'}`.
 * [Stacks Project, Tag 04RU](https://stacks.math.columbia.edu/tag/04RU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting a pointwise groupoid along bijections -/
 
@@ -156,12 +158,12 @@ private theorem inverseArrow_involutive {J : Type w} [Category.{v} J]
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_restrictedSubgroupoid
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The target morphism of a groupoid in algebraic spaces is finite as soon as its source
@@ -483,3 +485,4 @@ theorem nonempty_openFiniteSubgroupoid_restrict
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

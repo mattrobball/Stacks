@@ -30,6 +30,7 @@ pullback projection.
 * [Stacks Project, Tag 05F5](https://stacks.math.columbia.edu/tag/05F5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -37,33 +38,34 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05F5.** A finite type morphism to an irreducible scheme
 with nonempty generic fibre is surjective over some nonempty open subscheme of
 the target. -/
 @[stacks 05F5, ega "IV 1.8.6" "first assertion"]
 theorem exists_nonempty_open_surjective_baseChange
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ) (h : Nonempty (f.fiber η)) :
-    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ Surjective (pullback.snd f V.ι) := by
+    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ AlgebraicGeometry.Surjective (pullback.snd f V.ι) := by
   classical
   let x : X := f.fiberι η (Classical.choice h)
   have hxη : f x = η := (f.range_fiberι η).subset ⟨Classical.choice h, rfl⟩
   obtain ⟨V₀, hV₀, hηV₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := η) (U := ⊤) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := η) (U := ⊤) (by simp)
   have hxV₀ : x ∈ f ⁻¹ᵁ V₀ := by
     change f x ∈ (V₀ : Set Y)
     rwa [hxη]
   obtain ⟨U₀, hU₀, hxU₀, hU₀V₀⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V₀) hxV₀
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V₀) hxV₀
   let φ := (f.appLE V₀ U₀ hU₀V₀).hom
-  have hφ : φ.FiniteType := LocallyOfFiniteType.finiteType_appLE f hV₀ hU₀ hU₀V₀
+  have hφ : φ.FiniteType := AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE f hV₀ hU₀ hU₀V₀
   let ξ : PrimeSpectrum Γ(Y, V₀) := hV₀.primeIdealOf ⟨η, hηV₀⟩
   let q : PrimeSpectrum Γ(X, U₀) := hU₀.primeIdealOf ⟨x, hxU₀⟩
   have hqξ : q.comap φ = ξ := by
     dsimp [q, ξ, φ]
-    have hqfx := IsAffineOpen.comap_primeIdealOf_appLE V₀ hV₀ U₀ hU₀ hU₀V₀ hxU₀
+    have hqfx := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V₀ hV₀ U₀ hU₀ hU₀V₀ hxU₀
     have hsub : (⟨f x, hU₀V₀ hxU₀⟩ : V₀) = ⟨η, hηV₀⟩ := Subtype.ext hxη
     simpa [hsub] using hqfx
   have hξgen : IsGenericPoint ξ (Set.univ : Set (PrimeSpectrum Γ(Y, V₀))) := by
@@ -94,14 +96,15 @@ theorem exists_nonempty_open_surjective_baseChange
     obtain ⟨r', -, hr'⟩ :=
       (hDimg ⟨⟨r, by rw [hclosure]; trivial⟩, by rwa [← hWpre], rfl⟩).2
     refine ⟨hU₀.fromSpec r', ?_⟩
-    have hpt := congrArg (fun g : Spec Γ(X, U₀) ⟶ Y => g r')
-      (IsAffineOpen.SpecMap_appLE_fromSpec f hV₀ hU₀ hU₀V₀)
+    have hpt := congrArg (fun g : AlgebraicGeometry.Spec Γ(X, U₀) ⟶ Y => g r')
+      (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV₀ hU₀ hU₀V₀)
     change hV₀.fromSpec (PrimeSpectrum.comap φ r') = f (hU₀.fromSpec r') at hpt
     rwa [hr', eq_comm] at hpt
   refine ⟨V, hV_nonempty, ⟨fun y => Set.mem_range.mp ?_⟩⟩
-  rw [Scheme.Pullback.range_snd]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
   exact hV_range y.property
 
 end AlgebraicGeometry
 
 end
+end Stacks

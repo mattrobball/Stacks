@@ -28,13 +28,15 @@ flat pullback preserves.
 * [Stacks Project, Tag 0EQB](https://stacks.math.columbia.edu/tag/0EQB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X Y : D.Ambient} (sX : X ⟶ D.space)
   (hX : D.IsGood sX) (sY : Y ⟶ D.space) (hY : D.IsGood sY) (f : X ⟶ Y) (hbase : f ≫ sY = sX)
@@ -64,3 +66,4 @@ theorem flatPullbackChow_of_chowClass (k : ℤ) (α : CycleGroup D sY k) :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

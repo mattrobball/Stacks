@@ -39,8 +39,8 @@ isomorphisms.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ sums, and colimits over `ℕ` of `𝒪_S`-modules are exact. -/
 theorem partBHomologyColimit_of_isHomotopyColimitWith {U S : Scheme.{u}} {g : U ⟶ S}
     {G : CochainComplex (TModules U.toRingedSpace) ℤ} {E : DStd U} (D : PartBApproxSystem g G E)
     [HasCoproduct (partBSystem D).obj] {L : DStd S} {d : ∀ n, (partBSystem D).obj n ⟶ L}
-    (hL : IsHomotopyColimitWith (partBSystem D) L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (partBSystem D) L d)
     [∀ i : ℤ, HasColimit (partBSystem D ⋙ @DerivedCategory.homologyFunctor (SheafOfModules.{u}
       (structureSheafRing S.toRingedSpace)) _ _ (HasDerivedCategory.standard _) i)] :
     PartBHomologyColimit D L d := by
@@ -75,7 +75,7 @@ theorem partBHomologyColimit_of_isHomotopyColimitWith {U S : Scheme.{u}} {g : U 
       (structureSheafRing S.toRingedSpace)) _ _ (HasDerivedCategory.standard _) i) p q hT
   exact ⟨e, fun n => (he n).trans (congrArg _ (hc n))⟩
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
 
 /-- **The data of the construction of [Stacks, Tag 08IF] (B).** A quasi-compact (hence
 Noetherian) open `V ⊇ Supp 𝒢` of `X` on which restriction of the relative `Ext` groups is
@@ -88,7 +88,7 @@ structure PartBWitness (E : DStd X) (G : CochainComplex (TModules X.toRingedSpac
   /-- The open `V ⊇ Supp 𝒢`. -/
   V : X.Opens
   isCompact : IsCompact (V : Set X)
-  isNoetherian : IsNoetherian (V : Scheme.{u})
+  isNoetherian : AlgebraicGeometry.IsNoetherian (V : Scheme.{u})
   quasiCompact : QuasiCompact (V.ι ≫ f)
   quasiSeparated : QuasiSeparated (V.ι ≫ f)
   /-- The stalks of `𝒢` vanish off `V`. -/
@@ -114,7 +114,7 @@ structure PartBWitness (E : DStd X) (G : CochainComplex (TModules X.toRingedSpac
   L : DStd S
   /-- The coprojections `dₙ : Lₙ ⟶ L`. -/
   d : ∀ n, (partBSystem D).obj n ⟶ L
-  hocolim : letI := hasCoproduct; IsHomotopyColimitWith (partBSystem D) L d
+  hocolim : letI := hasCoproduct; CategoryTheory.Pretriangulated.IsHomotopyColimitWith (partBSystem D) L d
   hasColimit : ∀ i : ℤ, HasColimit (partBSystem D ⋙ @DerivedCategory.homologyFunctor
     (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) _ _ (HasDerivedCategory.standard _) i)
   homologyColimit : letI := hasColimit; PartBHomologyColimit D L d
@@ -137,10 +137,10 @@ theorem nonempty_partBWitness (E : DStd X) (hE : IsBoundedAboveCoherent E)
   obtain ⟨b, -, hb, -⟩ := hG.bounded
   obtain ⟨Z, hZp, hZs⟩ := hG.properSupport
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hZc : IsCompact (Z : Set X) := isCompact_of_isProperOver f Z hZp
+  have hZc : IsCompact (Z : Set X) := AlgebraicGeometry.isCompact_of_isProperOver f Z hZp
   obtain ⟨V, hZV, hVc⟩ := exists_isCompact_open_superset X Z hZc
   have : CompactSpace V := isCompact_iff_compactSpace.mp hVc
-  have hVN : IsNoetherian (V : Scheme.{u}) := {}
+  have hVN : AlgebraicGeometry.IsNoetherian (V : Scheme.{u}) := {}
   have hqc : QuasiCompact (V.ι ≫ f) := inferInstance
   have hqs : QuasiSeparated (V.ι ≫ f) := inferInstance
   have hGU := flatProperSupportComplex_restrictComplex f V G hG Z hZp hZs hZV
@@ -282,7 +282,7 @@ chosen open `V`, composition with the glued unit `η : E|_V ⟶ Φ_V(L)`; then `
 (`pullbackTensorDerivedRestrictIso`); then the inverse of restriction to `V`, bijective because
 `Φ N` is supported on `Z ⊆ V`. -/
 def pseudoCoherentRepresentativeHomEquiv :
-    ShiftedHom.NaturalHomEquiv (𝟭 (DStd S))
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S))
       (pullbackTensorDerivedFunctor (isBoundedFlatOver_of_flatProperSupportComplex hG))
       (pseudoCoherentRepresentative f E hE G hG) E (plusQCohDerived S) where
   equiv N hN :=

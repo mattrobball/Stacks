@@ -87,9 +87,10 @@ cotangent-complex files.
   condition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 universe u
@@ -97,6 +98,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] diagonalAlgebra
 
@@ -231,3 +233,4 @@ end Vanishing
 end CommAlgCat
 
 end
+end Stacks

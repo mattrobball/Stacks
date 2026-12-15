@@ -54,9 +54,10 @@ faithful `CategoryTheory.gmodulePresheaf`, where
 * [Stacks Project, Tag 0DV6](https://stacks.math.columbia.edu/tag/0DV6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w u
 
@@ -64,6 +65,7 @@ attribute [local instance] discreteForget₂Type discreteForget₂AddCommGrpCat
   cartesianMonoidalContinuousGSet braidedContinuousGSet
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {G H : Type u} [Group G] [TopologicalSpace G] [Group H] [TopologicalSpace H]
   (φ : G →ₜ* H)
@@ -88,8 +90,8 @@ public theorem ContinuousGSet.res_comp_forget :
 /-- Restriction of continuous `H`-sets, read as a presheaf on the one-object category of the
 group, is precomposition with the induced functor of one-object categories. -/
 public theorem ContinuousGSet.res_comp_gsetPresheaf :
-    ContinuousGSet.res.{w} φ ⋙ gsetPresheaf.{u, w} (G := G) =
-      gsetPresheaf.{u, w} (G := H) ⋙
+    ContinuousGSet.res.{w} φ ⋙ CategoryTheory.gsetPresheaf.{u, w} (G := G) =
+      CategoryTheory.gsetPresheaf.{u, w} (G := H) ⋙
         (Functor.whiskeringLeft (SingleObj G) (SingleObj H) (Type w)).obj
           (SingleObj.mapHom G H φ.toMonoidHom) := rfl
 
@@ -186,3 +188,4 @@ public def resCommGrpContinuousGSetEquivalenceSquare :
 end CategoryTheory
 
 end
+end Stacks

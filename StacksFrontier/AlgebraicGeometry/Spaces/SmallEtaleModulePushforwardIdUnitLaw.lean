@@ -136,11 +136,13 @@ constructed.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 universe v₀ w₀ u₀ t₀
 
@@ -174,10 +176,11 @@ theorem transportCompApp_of_idIso (e : A₀ ≌ B₀) {p : A₀ ⥤ A₀} (P : p
 end CategoryTheory.Equivalence
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The spaces-étale site -/
@@ -287,7 +290,7 @@ theorem smallToposMorphismTypeU_comp_id_id_hom_app (X : AlgebraicSpaces B S hS)
       (smallEtaleDirectImage B S hS (𝟙 X)).map
         ((smallEtaleDirectImageIdIso B S hS X).hom.app G) := by
   rw [smallEtaleDirectImageIdIso_hom_app]
-  exact Equivalence.transportCompApp_of_idIso
+  exact CategoryTheory.Equivalence.transportCompApp_of_idIso
     (smallEtaleToposEquivTypeU B S hS X)
     (spacesBaseChange_pushforward_compTypeU B S hS (𝟙 X) (𝟙 X))
     (spacesDirectImageIdIso B S hS X)
@@ -309,15 +312,15 @@ identity is the unit law for the direct image of sheaves of sets.**  This is the
 two isomorphisms with the same inverse have the same forward map. -/
 theorem moduleSheafFunctor_map_modulePushforwardIdIso_hom_app (X : AlgebraicSpaces B S hS)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePushforwardIdIso B S hS X).hom.app M) =
       (smallEtaleDirectImageIdIso B S hS X).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) :=
   (Iso.inv_eq_inv
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).mapIso
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).mapIso
         ((modulePushforwardIdIso B S hS X).app M))
       ((smallEtaleDirectImageIdIso B S hS X).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M))).1
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M))).1
     (moduleSheafFunctor_map_modulePushforwardIdIso_inv_app B S hS X M)
 
 end Reducible
@@ -335,18 +338,18 @@ obeys the unit law, by
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_map`. -/
 theorem moduleSheafFunctor_map_compIsoCongr_id_id_hom_app (X : AlgebraicSpaces B S hS)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((CategoryTheory.Functor.compIsoCongr
           (pushforwardModules_eq_modulePushforward B S hS (𝟙 X))
           (pushforwardModules_eq_modulePushforward B S hS (𝟙 X))
           (pushforwardModules_eq_modulePushforward B S hS (𝟙 X ≫ 𝟙 X))
           (pushforwardModulesCompAt B S hS (𝟙 X) (𝟙 X))).hom.app M) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePushforward B S hS (𝟙 X)).map
           ((modulePushforwardIdIso B S hS X).hom.app M)) :=
   ((moduleSheafFunctor_map_compIsoCongr_hom_app B S hS (𝟙 X) (𝟙 X) M).trans
       (smallToposMorphismTypeU_comp_id_id_hom_app B S hS X
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M))).trans
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M))).trans
     ((congrArg (smallEtaleDirectImage B S hS (𝟙 X)).map
         (moduleSheafFunctor_map_modulePushforwardIdIso_hom_app B S hS X M).symm).trans
       (moduleSheafFunctor_map_modulePushforward_map B S hS (𝟙 X)
@@ -395,11 +398,11 @@ pair of identities is that unit law itself.**  So the `idIso` field of
 pseudofunctoriality data of 03LU that the repository constructs is the data of the
 identifications that carry the tag, and not of a correction of them. -/
 theorem idIsoOfCompIso_modulePushforwardIdIso_eq (X : AlgebraicSpaces B S hS) :
-    Functor.idIsoOfCompIso (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X))
+    CategoryTheory.Functor.idIsoOfCompIso (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X))
         (modulePushforwardIdIso B S hS X) =
       modulePushforwardIdIso B S hS X := by
   refine Iso.ext (NatTrans.ext (funext fun M ↦ ?_))
-  rw [Functor.idIsoOfCompIso_hom_app, modulePushforwardCompIso_id_id_hom_app,
+  rw [CategoryTheory.Functor.idIsoOfCompIso_hom_app, modulePushforwardCompIso_id_id_hom_app,
     ← Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id_app,
     CategoryTheory.Functor.map_id, Category.id_comp]
 
@@ -434,3 +437,4 @@ end ReducibleCoherence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

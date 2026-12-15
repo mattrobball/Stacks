@@ -63,22 +63,24 @@ proof of a proposition any two choices give the same degree. Invertibility is
 * [Stacks Project, Tag 0BUG](https://stacks.math.columbia.edu/tag/0BUG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **On a scheme proper and integral over an algebraically closed field the only global regular
 functions are the constants.** The ring of global functions is a finite-dimensional `k`-algebra
 ([Stacks, Tag 0BUG] (1)) and a domain, hence integral over `k`, hence equal to `k`. -/
-theorem isIso_globalSections_of_isAlgClosed [IsAlgClosed k] [IsProper f] [IsIntegral X] :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+theorem isIso_globalSections_of_isAlgClosed [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X] :
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have : Module.Finite k Γ(X, ⊤) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k f
   have : Algebra.IsIntegral k Γ(X, ⊤) := Algebra.IsIntegral.of_finite k _
@@ -94,8 +96,8 @@ functions are the constants, `h⁰(ℒ) - h¹(ℒ) = deg ℒ + 1 - g` for every 
 The degree is `χ(ℒ) - χ(𝒪_X)` by definition, both Euler characteristics stop at `H¹` by
 [Stacks, Tag 02UZ], and `h⁰(𝒪_X) = 1`. -/
 theorem finrank_cohomologyOverField_zero_sub_one_eq_invertibleCurveDegree_add_one_sub_genus
-    [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) -
         Module.finrank k (cohomologyOverField k f L 1) =
@@ -107,10 +109,10 @@ theorem finrank_cohomologyOverField_zero_sub_one_eq_invertibleCurveDegree_add_on
 /-- **Riemann-Roch, as an identity of Euler characteristics**: `χ(ℒ) = deg ℒ + 1 - g` for every
 invertible `ℒ` on a proper scheme of dimension at most one over `k` whose only global functions
 are the constants. -/
-theorem eulerCharacteristic_eq_invertibleCurveDegree_add_one_sub_genus [IsProper f]
-    (hdim : topologicalKrullDim X ≤ 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem eulerCharacteristic_eq_invertibleCurveDegree_add_one_sub_genus [AlgebraicGeometry.IsProper f]
+    (hdim : topologicalKrullDim X ≤ 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (L : X.Modules) [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    [L.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent L)] :
     eulerCharacteristic k f L = invertibleCurveDegree k f hdim L + 1 - genus f := by
   rw [eulerCharacteristic_eq_sub_of_isZero k f L fun m hm =>
     isZero_cohomologyOverField_of_topologicalKrullDim_le k f L (d := 1) (i := m) hdim hm]
@@ -119,8 +121,8 @@ theorem eulerCharacteristic_eq_invertibleCurveDegree_add_one_sub_genus [IsProper
 
 /-- **The lower bound of Riemann-Roch**: `deg ℒ + 1 - g ≤ h⁰(ℒ)`. -/
 @[sga "4 XVIII 1.3.2.1" "special case"]
-theorem invertibleCurveDegree_add_one_sub_genus_le_finrank_cohomologyOverField_zero [IsProper f]
-    (hdim : topologicalKrullDim X ≤ 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem invertibleCurveDegree_add_one_sub_genus_le_finrank_cohomologyOverField_zero [AlgebraicGeometry.IsProper f]
+    (hdim : topologicalKrullDim X ≤ 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (L : X.Modules) [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     invertibleCurveDegree k f hdim L + 1 - genus f ≤
       (Module.finrank k (cohomologyOverField k f L 0) : ℤ) := by
@@ -134,7 +136,7 @@ theorem invertibleCurveDegree_add_one_sub_genus_le_finrank_cohomologyOverField_z
 `H¹(X, ℒ) = 0` for every invertible `ℒ` with `deg ℒ > 2g - 2`. This is [Stacks, Tag 0B90]. -/
 @[sga "4 XVIII 1.3.2.1" "special case"]
 theorem isZero_cohomologyOverField_one_of_two_mul_genus_sub_two_lt_invertibleCurveDegree
-    [IsAlgClosed k] [IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
+    [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : 2 * (genus f : ℤ) - 2 < invertibleCurveDegree k f hdim L) :
     IsZero (cohomologyOverField k f L 1) :=
@@ -146,12 +148,12 @@ algebraically closed field, `h⁰(ℒ) = deg ℒ + 1 - g` for every invertible `
 `2g - 1`. -/
 @[sga "4 XVIII 1.3.2.1" "special case"]
 theorem finrank_cohomologyOverField_zero_eq_of_two_mul_genus_sub_two_lt_invertibleCurveDegree
-    [IsAlgClosed k] [IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
+    [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : 2 * (genus f : ℤ) - 2 < invertibleCurveDegree k f hdim L) :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) =
       invertibleCurveDegree k f hdim L + 1 - genus f := by
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
     isIso_globalSections_of_isAlgClosed k f
   have hrr := finrank_cohomologyOverField_zero_sub_one_eq_invertibleCurveDegree_add_one_sub_genus
     k f hdim L
@@ -169,7 +171,7 @@ theorem finrank_cohomologyOverField_zero_eq_of_two_mul_genus_sub_two_lt_invertib
 integral scheme of dimension at most one over `k`, `H⁰(X, ℒ) = 0` when `deg ℒ < 0`. A nonzero
 section would make the degree nonnegative, by part (1) of [Stacks, Tag 0B40]. -/
 @[sga "7 X 1.13" "more general"]
-theorem isZero_cohomologyOverField_zero_of_invertibleCurveDegree_neg [IsProper f] [IsIntegral X]
+theorem isZero_cohomologyOverField_zero_of_invertibleCurveDegree_neg [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : invertibleCurveDegree k f hdim L < 0) :
@@ -187,9 +189,9 @@ functions are the constants, `h⁰(ℒ) ≤ deg ℒ + 1` for every invertible `�
 
 When `H⁰(X, ℒ) ≠ 0` the whole of `H⁰(X, ℒ)` is a linear series of degree `deg ℒ` and dimension
 `h⁰(ℒ) - 1`, and [Stacks, Tag 0CCS] bounds that dimension by the degree. -/
-theorem finrank_cohomologyOverField_zero_le_invertibleCurveDegree_add_one [IsProper f]
+theorem finrank_cohomologyOverField_zero_le_invertibleCurveDegree_add_one [AlgebraicGeometry.IsProper f]
     [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : 0 ≤ invertibleCurveDegree k f hdim L) :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) ≤
@@ -209,3 +211,4 @@ theorem finrank_cohomologyOverField_zero_le_invertibleCurveDegree_add_one [IsPro
 end AlgebraicGeometry
 
 end
+end Stacks

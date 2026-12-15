@@ -80,9 +80,10 @@ coordinates.
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u v w uA uI uM
@@ -261,3 +262,4 @@ end CompletedConnections
 end Crystalline
 
 end
+end Stacks

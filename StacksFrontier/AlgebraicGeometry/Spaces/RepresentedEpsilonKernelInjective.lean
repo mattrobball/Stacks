@@ -33,7 +33,7 @@ identification `𝒪_X(ε Z) = 𝒪_{X₀}(Z)`.
   `c(ρ t) = 0` restricts to `0` on a covering, and so does `ρ t`.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
 
 @[expose] public noncomputable section
 
@@ -172,358 +172,358 @@ end Stacks.PullbackLeftAdjoint
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
-  (φ : U ⟶ V) {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-  {W : ((BigFppfOver.toScheme B S hS).obj V).Opens}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  (φ : U ⟶ V) {Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens}
+  {W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens}
 
 /-- **`h ↦ m_h` is additive.** -/
-theorem representedZariskiKernelSection_add
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (h₁ h₂ : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    representedZariskiKernelSection B S hS φ hZW (h₁ + h₂) =
-      representedZariskiKernelSection B S hS φ hZW h₁ +
-        representedZariskiKernelSection B S hS φ hZW h₂ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_add
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (h₁ h₂ : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW (h₁ + h₂) =
+      Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW h₁ +
+        Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW h₂ := by
   apply Stacks.SheafOfModules.injective_app_kernel_ι _ (op Z)
-  refine (kernel_ι_representedZariskiKernelSection B S hS φ hZW _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.kernel_ι_representedZariskiKernelSection B S hS φ hZW _).trans ?_
   refine Eq.trans ?_ (map_add ((kernel.ι
-    ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app (op Z)).hom
+    ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app (op Z)).hom
       _ _).symm
   refine (congrArg _ (map_add _ h₁ h₂)).trans
     ((Stacks.SheafOfModules.sectionsH1NaiveCotangent_add.{u, u, u, u + 1} _ _ _ _ _ _ _).trans ?_)
-  exact congrArg₂ (· + ·) (kernel_ι_representedZariskiKernelSection B S hS φ hZW h₁).symm
-    (kernel_ι_representedZariskiKernelSection B S hS φ hZW h₂).symm
+  exact congrArg₂ (· + ·) (Stacks.AlgebraicGeometry.Space.kernel_ι_representedZariskiKernelSection B S hS φ hZW h₁).symm
+    (Stacks.AlgebraicGeometry.Space.kernel_ι_representedZariskiKernelSection B S hS φ hZW h₂).symm
 
 /-- **`h ↦ m_h` is semilinear** over the identification `𝒪_X(ε Z) = 𝒪_{X₀}(Z)`. -/
-theorem representedZariskiKernelSection_smul
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (a : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).U)))
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    letI := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)
-    representedZariskiKernelSection B S hS φ hZW (a • h) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_smul
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)))
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+    Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW (a • h) =
       (show ToType ((Stacks.SheafOfModules.Tensor.ringSheaf
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).obj.obj (op Z)) from
-        (Scheme.Opens.topIso Z).hom.hom a) • representedZariskiKernelSection B S hS φ hZW h := by
-  let := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW)
-  let := representedZariskiAlgebra B S hS φ Z
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).obj.obj (op Z)) from
+        (Scheme.Opens.topIso Z).hom.hom a) • Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW h := by
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+  let := Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra B S hS φ Z
   apply Stacks.SheafOfModules.injective_app_kernel_ι _ (op Z)
-  refine (kernel_ι_representedZariskiKernelSection B S hS φ hZW _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.kernel_ι_representedZariskiKernelSection B S hS φ hZW _).trans ?_
   refine Eq.trans ?_ (map_smul ((kernel.ι
-    ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app (op Z)).hom
+    ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app (op Z)).hom
       _ _).symm
   refine (congrArg _ (Stacks.NaiveCotangent.h1CotangentMapOfSquare_smul _ _ _ a h)).trans
     ((Stacks.SheafOfModules.sectionsH1NaiveCotangent_smul.{u, u, u, u + 1} _ _ _ _ _ _ _).trans ?_)
-  exact congrArg (_ • ·) (kernel_ι_representedZariskiKernelSection B S hS φ hZW h).symm
+  exact congrArg (_ • ·) (Stacks.AlgebraicGeometry.Space.kernel_ι_representedZariskiKernelSection B S hS φ hZW h).symm
 
 /-- **The transposed ring map of `ε^♯` on the restriction of a function on `Z`**, over the
 lifted rings: for a chart `V` over `ε Z`, the function `a ∈ 𝒪_X(ε Z) = 𝒪_{X₀}(Z)` restricted to
 `L V` is sent to `a|_V`. -/
-theorem representedTransposeRingHom_map_topIso (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (a : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).U))) :
-    ((Stacks.PullbackLeftAdjoint.transposeRingHom (representedImageOpenEpsilonAdjunction B S hS U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedTransposeRingHom_map_topIso (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U))) :
+    ((Stacks.PullbackLeftAdjoint.transposeRingHom (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
         (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-          (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).app (op V.left)).hom
+          (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).app (op V.left)).hom
       (((Stacks.UniverseLift.sheafRingULift.{u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).obj.map
-        (((representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op).hom
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).obj.map
+        (((Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op).hom
         (ULift.up ((Scheme.Opens.topIso Z).hom.hom a))) =
-      ULift.up (chartDiagramRestrictO B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V a) := by
+      ULift.up (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V a) := by
   refine (Stacks.PullbackLeftAdjoint.transposeRingHom_app_map _ _ V.hom _).trans ?_
-  have h1 := representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z
+  have h1 := Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z
     ((Scheme.Opens.topIso Z).hom.hom a)
-  change ULift.up (((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
-    V.hom.op).hom (((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
+  change ULift.up (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.map
+    V.hom.op).hom (((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
       ((Scheme.Opens.topIso Z).hom.hom a))) = _
   rw [h1]
-  exact congrArg (fun x => ULift.up (((smallEtaleRingedTopos B S hS
-    (representedAlgebraicSpace B S hS U)).O.obj.map V.hom.op).hom x))
+  exact congrArg (fun x => ULift.up (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+    (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.map V.hom.op).hom x))
     (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).hom_inv_id a)
 
 /-- `m_h` restricted to the image open `L V` of a chart `V` over `ε Z`, in the lifted spelling. -/
-abbrev representedZariskiKernelSectionAt (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :=
   ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-      (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
-    (((representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op
-    (representedZariskiKernelSection B S hS φ hZW h)
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+      (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
+    (((Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op
+    (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW h)
 
 /-- The section `m_h` attached to `h = 0` is zero. -/
-theorem representedZariskiKernelSection_zero
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
-    representedZariskiKernelSection B S hS φ hZW 0 = 0 := by
-  have e := representedZariskiKernelSection_add B S hS φ hZW 0 0
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_zero
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
+    Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW 0 = 0 := by
+  have e := Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_add B S hS φ hZW 0 0
   rw [add_zero] at e
   exact (add_eq_left.mp e.symm)
 
 /-- The transposed ring map `𝒪_{X₀}(L V)↑ ⟶ 𝒪_X(V)↑` of `ε^♯` at a chart `V`, over the lifted
 rings. -/
-abbrev representedLiftedTranspose (V : SmallEtale B S hS (yoneda.obj U)) :=
-  ((Stacks.PullbackLeftAdjoint.transposeRingHom (representedImageOpenEpsilonAdjunction B S hS U)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedLiftedTranspose (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U)) :=
+  ((Stacks.PullbackLeftAdjoint.transposeRingHom (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
     (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-      (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).app (op V)).hom
+      (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).app (op V)).hom
 
 /-- The restriction of `m_h` to `L V` vanishes for `h = 0`. -/
-theorem representedZariskiKernelSectionAt_zero
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U) :
-    representedZariskiKernelSectionAt B S hS φ hZW V 0 = 0 :=
-  (congrArg _ (representedZariskiKernelSection_zero B S hS φ hZW)).trans (map_zero _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_zero
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U) :
+    Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V 0 = 0 :=
+  (congrArg _ (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_zero B S hS φ hZW)).trans (map_zero _)
 
 /-- The restriction of `m_h` to `L V` is additive in `h`. -/
-theorem representedZariskiKernelSectionAt_add
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (h₁ h₂ : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    representedZariskiKernelSectionAt B S hS φ hZW V (h₁ + h₂) =
-      representedZariskiKernelSectionAt B S hS φ hZW V h₁ +
-        representedZariskiKernelSectionAt B S hS φ hZW V h₂ :=
-  (congrArg _ (representedZariskiKernelSection_add B S hS φ hZW h₁ h₂)).trans (map_add _ _ _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_add
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (h₁ h₂ : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V (h₁ + h₂) =
+      Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h₁ +
+        Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h₂ :=
+  (congrArg _ (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_add B S hS φ hZW h₁ h₂)).trans (map_add _ _ _)
 
 /-- **The tensor model `ρ : 𝒪_X(V) ⊗_A H ⟶ 𝒪_X(V) ⊗_{𝒪_{X₀}(L V)} 𝒦₀(L V)`**,
 `s ⊗ h ↦ s ⊗ m_h|_{L V}`, for a chart `V` over `ε Z` of an affine Zariski square. -/
-def representedKernelTensorModel (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U) :
-    chartLocalTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V →+
+def _root_.Stacks.AlgebraicGeometry.Space.representedKernelTensorModel (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U) :
+    Stacks.AlgebraicGeometry.Space.chartLocalTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V →+
       ToType (((Stacks.PullbackLeftAdjoint.pullbackModel
-        (representedImageOpenEpsilonAdjunction B S hS U)
+        (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
         (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-          (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
+          (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
         ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).obj
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).obj
         (op V.left)) :=
-  letI := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW)
-  letI := chartDiagramRestrictAlgebra B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) V
+  letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+  letI := Stacks.AlgebraicGeometry.Space.chartDiagramRestrictAlgebra B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V
   TensorProduct.liftAddHom
     { toFun := fun s =>
-        { toFun := fun h => Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V.left)
-            (ULift.up.{u + 1} s) (representedZariskiKernelSectionAt B S hS φ hZW V h)
+        { toFun := fun h => Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left)
+            (ULift.up.{u + 1} s) (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h)
           map_zero' := (congrArg (Stacks.PullbackModel.tmul
-              (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
-              (representedZariskiKernelSectionAt_zero B S hS φ hZW V)).trans
+              (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
+              (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_zero B S hS φ hZW V)).trans
             (Stacks.PullbackModel.tmul_zero_right _ _)
           map_add' := fun h₁ h₂ => (congrArg (Stacks.PullbackModel.tmul
-              (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
-              (representedZariskiKernelSectionAt_add B S hS φ hZW V h₁ h₂)).trans
+              (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
+              (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_add B S hS φ hZW V h₁ h₂)).trans
             (Stacks.PullbackModel.tmul_add_right _ _ _ _) }
       map_zero' := AddMonoidHom.ext fun h => Stacks.PullbackModel.tmul_zero_left _ _
       map_add' := fun s₁ s₂ => AddMonoidHom.ext fun h =>
-        Stacks.PullbackModel.tmul_add_left (representedLiftedTranspose B S hS V.left)
+        Stacks.PullbackModel.tmul_add_left (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left)
           (ULift.up.{u + 1} s₁) (ULift.up.{u + 1} s₂) _ }
     (fun a s h => by
-      change Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V.left)
-          (ULift.up.{u + 1} (chartDiagramRestrictO B S hS (representedSpaceMap B S hS φ)
-            (representedEpsilonChartDiagram B S hS φ hZW) V a * s))
-          (representedZariskiKernelSectionAt B S hS φ hZW V h) =
-        Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
-          (representedZariskiKernelSectionAt B S hS φ hZW V (a • h))
+      change Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left)
+          (ULift.up.{u + 1} (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V a * s))
+          (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h) =
+        Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
+          (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V (a • h))
       refine Eq.trans ?_ (congrArg (fun m => Stacks.PullbackModel.tmul
-        (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
+        (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
         (((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
-          (((representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op m))
-        (representedZariskiKernelSection_smul B S hS φ hZW a h)).symm
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
+          (((Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op m))
+        (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection_smul B S hS φ hZW a h)).symm
       refine Eq.trans ?_ (congrArg (Stacks.PullbackModel.tmul
-        (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
+        (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s))
         (Stacks.UniverseLift.ringTransportEquivalence_map_smul.{u, u, u, u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))
-          (((representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))
+          (((Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U).homEquiv V.left Z).symm V.hom).op
           ((Scheme.Opens.topIso Z).hom.hom a)
-          (representedZariskiKernelSection B S hS φ hZW h))).symm
+          (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSection B S hS φ hZW h))).symm
       refine Eq.trans ?_ (Stacks.PullbackModel.tmul_smul_right _ _ _ _).symm
-      refine congrArg (fun b => Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V.left)
-        b (representedZariskiKernelSectionAt B S hS φ hZW V h)) ?_
+      refine congrArg (fun b => Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left)
+        b (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h)) ?_
       exact (congrArg (· * ULift.up.{u + 1} s)
-        (representedTransposeRingHom_map_topIso B S hS φ hZW V a)).symm)
+        (Stacks.AlgebraicGeometry.Space.representedTransposeRingHom_map_topIso B S hS φ hZW V a)).symm)
 
 /-- **The model map on `s ⊗ m_h|`** is the comparison of the chart on `s ⊗ h`, through `e`. -/
-theorem representedEpsilonKernelModel_app_tmul_representedZariskiKernelSectionAt
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (s : ToType ((chartSliceRing B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)).obj.obj (op V)))
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    (representedEpsilonKernelModel B S hS φ).app (op V.left)
-        (Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
-          (representedZariskiKernelSectionAt B S hS φ hZW V h)) =
-      (representedNaiveCotangentKernelIso B S hS φ).hom.val.app (op V.left)
-        (((chartKernelPresheafHom B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom
-          (s ⊗ₜ[chartGlobalRing B S hS (representedSpaceMap B S hS φ)
-            (representedEpsilonChartDiagram B S hS φ hZW)]
-              chartH1Up B S hS (representedSpaceMap B S hS φ)
-                (representedEpsilonChartDiagram B S hS φ hZW) h)) := by
-  let T := representedLiftedTranspose B S hS V.left
-  let x := representedZariskiKernelSectionAt B S hS φ hZW V h
-  refine (congrArg ((representedEpsilonKernelModel B S hS φ).app (op V.left))
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_app_tmul_representedZariskiKernelSectionAt
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (s : ToType ((Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)).obj.obj (op V)))
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V.left)
+        (Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left) (ULift.up.{u + 1} s)
+          (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h)) =
+      (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app (op V.left)
+        (((Stacks.AlgebraicGeometry.Space.chartKernelPresheafHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom
+          (s ⊗ₜ[Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)]
+              Stacks.AlgebraicGeometry.Space.chartH1Up B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+                (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h)) := by
+  let T := Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V.left
+  let x := Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V h
+  refine (congrArg ((Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V.left))
     ((congrArg (Stacks.PullbackModel.tmul T · x) (mul_one _).symm).trans
       (Stacks.PullbackModel.smul_tmul T _ 1 x).symm)).trans ?_
-  refine (((representedEpsilonKernelModel B S hS φ).app (op V.left)).hom.map_smul _ _).trans ?_
+  refine (((Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V.left)).hom.map_smul _ _).trans ?_
   refine (congrArg (@HSMul.hSMul _ _ _ _ _)
-    (representedEpsilonKernelModel_app_tmul_one_representedZariskiKernelSection B S hS φ hZW
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_app_tmul_one_representedZariskiKernelSection B S hS φ hZW
       h V.left V.hom)).trans ?_
-  refine Eq.trans ?_ (congrArg ((representedNaiveCotangentKernelIso B S hS φ).hom.val.app
-    (op V.left)).hom (chartKernelPresheafHom_app_tmul B S hS
-      (representedSpaceMap B S hS φ) (representedEpsilonChartDiagram B S hS φ hZW) V s
-        (chartH1Up B S hS _ _ h)).symm)
-  refine Eq.trans ?_ (((representedNaiveCotangentKernelIso B S hS φ).hom.val.app
+  refine Eq.trans ?_ (congrArg ((Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app
+    (op V.left)).hom (Stacks.AlgebraicGeometry.Space.chartKernelPresheafHom_app_tmul B S hS
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ) (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V s
+        (Stacks.AlgebraicGeometry.Space.chartH1Up B S hS _ _ h)).symm)
+  refine Eq.trans ?_ (((Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app
     (op V.left)).hom.map_smul _ _).symm
   exact congrArg (@HSMul.hSMul _ _ _ _ _) (PresheafOfModules.naturality_apply
-    (representedNaiveCotangentKernelIso B S hS φ).hom.val V.hom.op _).symm
+    (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val V.hom.op _).symm
 
 /-- **`c ∘ ρ = e ∘ (comparison of the chart)`** on `𝒪_X(V) ⊗_A H`. -/
-theorem representedEpsilonKernelModel_app_representedKernelTensorModel
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (V : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (t : chartLocalTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V) :
-    (representedEpsilonKernelModel B S hS φ).app (op V.left)
-        (representedKernelTensorModel B S hS φ hZW V t) =
-      (representedNaiveCotangentKernelIso B S hS φ).hom.val.app (op V.left)
-        (((chartKernelPresheafHom B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom
-          (chartTensorOfLocal B S hS (representedSpaceMap B S hS φ)
-            (representedEpsilonChartDiagram B S hS φ hZW) V t)) := by
-  let := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW)
-  let := chartDiagramRestrictAlgebra B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) V
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_app_representedKernelTensorModel
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (V : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (t : Stacks.AlgebraicGeometry.Space.chartLocalTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V) :
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V.left)
+        (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V t) =
+      (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app (op V.left)
+        (((Stacks.AlgebraicGeometry.Space.chartKernelPresheafHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom
+          (Stacks.AlgebraicGeometry.Space.chartTensorOfLocal B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V t)) := by
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramRestrictAlgebra B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V
   exact DFunLike.congr_fun (Stacks.PullbackModel.addMonoidHom_tensor_ext
-    (g := ((representedEpsilonKernelModel B S hS φ).app (op V.left)).hom.toAddMonoidHom.comp
-      (representedKernelTensorModel B S hS φ hZW V))
-    (h := (((representedNaiveCotangentKernelIso B S hS φ).hom.val.app
+    (g := ((Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V.left)).hom.toAddMonoidHom.comp
+      (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V))
+    (h := (((Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app
       (op V.left)).hom.toAddMonoidHom.comp
-        ((chartKernelPresheafHom B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom.toAddMonoidHom).comp
-      (chartTensorOfLocal B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V))
-    fun s h => representedEpsilonKernelModel_app_tmul_representedZariskiKernelSectionAt B S hS φ
+        ((Stacks.AlgebraicGeometry.Space.chartKernelPresheafHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)).app (op V)).hom.toAddMonoidHom).comp
+      (Stacks.AlgebraicGeometry.Space.chartTensorOfLocal B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V))
+    fun s h => Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_app_tmul_representedZariskiKernelSectionAt B S hS φ
       hZW V s h) t
 
 /-- `m_h|_{L V}` restricted along a morphism of charts over `ε Z` is `m_h|_{L V'}`. -/
-theorem representedZariskiKernelSectionAt_map (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    {V₁ V₂ : Over (representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_map (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    {V₁ V₂ : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
     ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-        (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
-      ((representedImageOpenFunctor B S hS U).map g.left).op
-      (representedZariskiKernelSectionAt B S hS φ hZW V₁ h) =
-      representedZariskiKernelSectionAt B S hS φ hZW V₂ h :=
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+        (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val.map
+      ((Stacks.AlgebraicGeometry.Space.representedImageOpenFunctor B S hS U).map g.left).op
+      (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V₁ h) =
+      Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt B S hS φ hZW V₂ h :=
   Stacks.PresheafOfModules.map_map_of_comp_eq
     ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-      (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val _ _ _
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+      (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val _ _ _
     rfl _
 
 /-- **`ρ` commutes with restriction.** -/
-theorem representedKernelTensorModel_restrict
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    {V₁ V₂ : Over (representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
-    (t : chartLocalTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V₁) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedKernelTensorModel_restrict
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    {V₁ V₂ : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
+    (t : Stacks.AlgebraicGeometry.Space.chartLocalTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V₁) :
     ((Stacks.PullbackLeftAdjoint.pullbackModel
-        (representedImageOpenEpsilonAdjunction B S hS U)
+        (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
         (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-          (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
+          (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
         ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
-        g.left.op (representedKernelTensorModel B S hS φ hZW V₁ t) =
-      representedKernelTensorModel B S hS φ hZW V₂
-        (chartRestrictTensor B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW) g t) := by
-  let := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW)
-  let := chartDiagramRestrictAlgebra B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) V₁
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
+        g.left.op (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₁ t) =
+      Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₂
+        (Stacks.AlgebraicGeometry.Space.chartRestrictTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) g t) := by
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramRestrictAlgebra B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V₁
   have key := Stacks.PullbackModel.addMonoidHom_tensor_ext
     (g := (((Stacks.PullbackLeftAdjoint.pullbackModel
-        (representedImageOpenEpsilonAdjunction B S hS U)
+        (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
         (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-          (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
+          (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
         ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
-        g.left.op).hom.toAddMonoidHom.comp (representedKernelTensorModel B S hS φ hZW V₁))
-    (h := (representedKernelTensorModel B S hS φ hZW V₂).comp
-      (chartRestrictTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) g).toAddMonoidHom)
-    (fun s h => congrArg (Stacks.PullbackModel.tmul (representedLiftedTranspose B S hS V₂.left) _)
-      (representedZariskiKernelSectionAt_map B S hS φ hZW g h))
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
+        g.left.op).hom.toAddMonoidHom.comp (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₁))
+    (h := (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₂).comp
+      (Stacks.AlgebraicGeometry.Space.chartRestrictTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) g).toAddMonoidHom)
+    (fun s h => congrArg (Stacks.PullbackModel.tmul (Stacks.AlgebraicGeometry.Space.representedLiftedTranspose B S hS V₂.left) _)
+      (Stacks.AlgebraicGeometry.Space.representedZariskiKernelSectionAt_map B S hS φ hZW g h))
   exact DFunLike.congr_fun key t
 
 /-- **An element of `𝒪_X(V) ⊗_A H` whose image under `c ∘ ρ` vanishes vanishes locally**: it
 restricts to `0` on a covering of `V`. -/
-theorem chartTensorVanishingSieve_mem_of_representedEpsilonKernelModel
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) (hZ : IsAffineOpen Z)
-    (hW : IsAffineOpen W) (V' : Over (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (t : chartLocalTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V')
-    (ht : (representedEpsilonKernelModel B S hS φ).app (op V'.left)
-        (representedKernelTensorModel B S hS φ hZW V' t) = 0) :
-    chartTensorVanishingSieve B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V' t ∈
-      (SmallEtale.topology B S hS (yoneda.obj U)).over
-        (representedEpsilonChartDiagram B S hS φ hZW).U V' := by
-  let o := chartTensorOfLocal B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) V' t
-  have h0 : ((chartKernelPresheafHom B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)).app (op V')).hom o = 0 := by
-    have e1 := (representedEpsilonKernelModel_app_representedKernelTensorModel B S hS φ hZW V'
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartTensorVanishingSieve_mem_of_representedEpsilonKernelModel
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) (hZ : IsAffineOpen Z)
+    (hW : IsAffineOpen W) (V' : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (t : Stacks.AlgebraicGeometry.Space.chartLocalTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V')
+    (ht : (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel B S hS φ).app (op V'.left)
+        (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V' t) = 0) :
+    Stacks.AlgebraicGeometry.Space.chartTensorVanishingSieve B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V' t ∈
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)).over
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U V' := by
+  let o := Stacks.AlgebraicGeometry.Space.chartTensorOfLocal B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V' t
+  have h0 : ((Stacks.AlgebraicGeometry.Space.chartKernelPresheafHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)).app (op V')).hom o = 0 := by
+    have e1 := (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelModel_app_representedKernelTensorModel B S hS φ hZW V'
       t).symm.trans ht
-    have e2 := congrArg ((representedNaiveCotangentKernelIso B S hS φ).inv.val.app
+    have e2 := congrArg ((Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).inv.val.app
       (op V'.left)).hom e1
     refine (ConcreteCategory.congr_hom (congrArg (fun a => a.val.app (op V'.left))
-      (representedNaiveCotangentKernelIso B S hS φ).hom_inv_id) _).symm.trans
+      (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom_inv_id) _).symm.trans
       (e2.trans (map_zero _))
-  have hmem := chartTensorVanishingSieve_mem_of_chartKernelPresheafHom B S hS
-    (representedSpaceMap B S hS φ) (representedEpsilonChartDiagram B S hS φ hZW)
-    (isAffine_representedEpsilonFunctor_obj B S hS U hZ)
-    (isAffine_representedEpsilonFunctor_obj B S hS V hW) V' o h0
-  have e3 : chartTensorToLocal B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW) V' o = t :=
-    (chartTensorEquiv B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW) V').apply_symm_apply t
+  have hmem := Stacks.AlgebraicGeometry.Space.chartTensorVanishingSieve_mem_of_chartKernelPresheafHom B S hS
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ) (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+    (Stacks.AlgebraicGeometry.Space.isAffine_representedEpsilonFunctor_obj B S hS U hZ)
+    (Stacks.AlgebraicGeometry.Space.isAffine_representedEpsilonFunctor_obj B S hS V hW) V' o h0
+  have e3 : Stacks.AlgebraicGeometry.Space.chartTensorToLocal B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V' o = t :=
+    (Stacks.AlgebraicGeometry.Space.chartTensorEquiv B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V').apply_symm_apply t
   rwa [e3] at hmem
 
 /-- On the vanishing sieve of `t`, the restriction of `ρ t` is `ρ 0`. -/
-theorem representedKernelTensorModel_restrict_eq_zero
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    {V₁ V₂ : Over (representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
-    (t : chartLocalTensor B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V₁)
-    (hg : chartTensorVanishingSieve B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) V₁ t g) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedKernelTensorModel_restrict_eq_zero
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    {V₁ V₂ : Over (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U} (g : V₂ ⟶ V₁)
+    (t : Stacks.AlgebraicGeometry.Space.chartLocalTensor B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V₁)
+    (hg : Stacks.AlgebraicGeometry.Space.chartTensorVanishingSieve B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) V₁ t g) :
     ((Stacks.PullbackLeftAdjoint.pullbackModel
-        (representedImageOpenEpsilonAdjunction B S hS U)
+        (Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U)
         (Stacks.PullbackLeftAdjoint.commRingHom (Stacks.UniverseLift.liftedRingHom.{u + 1}
-          (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
+          (Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharpRing))).obj
         ((Stacks.UniverseLift.ringTransportEquivalence.{u + 1, u + 1}
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O).functor.obj
-          (kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
-        g.left.op (representedKernelTensorModel B S hS φ hZW V₁ t) =
-      representedKernelTensorModel B S hS φ hZW V₂ 0 :=
-  (representedKernelTensorModel_restrict B S hS φ hZW g t).trans
-    (congrArg (representedKernelTensorModel B S hS φ hZW V₂) hg)
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O).functor.obj
+          (kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0))).val).map
+        g.left.op (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₁ t) =
+      Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₂ 0 :=
+  (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel_restrict B S hS φ hZW g t).trans
+    (congrArg (Stacks.AlgebraicGeometry.Space.representedKernelTensorModel B S hS φ hZW V₂) hg)
 
 end AlgebraicGeometry.Space
 

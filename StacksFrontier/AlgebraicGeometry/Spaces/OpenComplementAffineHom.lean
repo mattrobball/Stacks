@@ -38,15 +38,17 @@ the open complement. Then `U ⟶ X` is an affine morphism (Stacks 083D).
 * [Stacks Project, Tag 07ZT](https://stacks.math.columbia.edu/tag/07ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The point set of a closed subspace on a chart -/
@@ -101,14 +103,14 @@ site carrying an étale chart `q` of `X`. Then `AlgebraicGeometry.Space.chartCom
 affine open of `A`. -/
 theorem isAffineOpen_chartComplement (hZ : IsLocallyPrincipal B S hS X Z)
     {A : BigFppfOver B S hS} (q : yoneda.obj A ⟶ X.obj) (hq : IsEtale B S hS q)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
-    IsAffineOpen (chartComplement B S hS X Z q) := by
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
+    AlgebraicGeometry.IsAffineOpen (chartComplement B S hS X Z q) := by
   let UA : SmallEtale B S hS X.obj :=
     ⟨CostructuredArrow.mk q, (isEtale_iff_presheaf_of_yoneda B S hS q).mp hq⟩
   have hUAhom : UA.obj.hom = q := rfl
   have hcharts : ∀ x : (BigFppfOver.toScheme B S hS).obj A,
       ∃ (W : SmallEtale B S hS X.obj) (g : W ⟶ UA),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X.obj).map g)) ∧
         ∃ a : Γ((BigFppfOver.toScheme B S hS).obj W.obj.left, ⊤),
@@ -130,13 +132,13 @@ theorem isAffineOpen_chartComplement (hZ : IsLocallyPrincipal B S hS X Z)
         (((BigFppfOver.toScheme B S hS).obj W.obj.left).basicOpen a :
           Set ((BigFppfOver.toScheme B S hS).obj W.obj.left)) := by
       rw [Set.preimage_compl, ← hUAhom, preimage_range_rep_snd B S hS X Z g, hzl,
-        Scheme.zeroLocus_singleton, compl_compl]
+        AlgebraicGeometry.Scheme.zeroLocus_singleton, compl_compl]
     exact TopologicalSpace.Opens.ext hset
   choose W g hWaff hmem a hbasic using hcharts
   have hopen : ∀ x, IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map (g x)))) := by
     intro x
-    have : Etale ((BigFppfOver.toScheme B S hS).map
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map (g x))) := etale_toScheme_toOver_map B S hS X.obj (g x)
     exact ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map (g x))).isOpenMap.isOpen_range
@@ -167,17 +169,17 @@ theorem isAffineHom_ι_openComplement (hZ : IsLocallyPrincipal B S hS X Z) :
   refine ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (openComplement B S hS Z.val).ι
     hsrc X.property).out 3 2).mp ?_
   intro V g hg
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
   obtain ⟨b, i, hiopen, hirange, hiuniv⟩ := exists_restrict_bigFppfOver
     ((BigAffineFppf.inclusion B S hS).obj V) (chartComplement B S hS X Z g)
-  have haff : IsAffineOpen (chartComplement B S hS X Z g) :=
+  have haff : AlgebraicGeometry.IsAffineOpen (chartComplement B S hS X Z g) :=
     isAffineOpen_chartComplement B S hS X Z hZ g hg hVaff
-  have _ : IsAffine (chartComplement B S hS X Z g).toScheme := haff
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj b) :=
-    IsAffine.of_isIso (IsOpenImmersion.isoOfRangeEq
+  have _ : AlgebraicGeometry.IsAffine (chartComplement B S hS X Z g).toScheme := haff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj b) :=
+    AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq
       ((BigFppfOver.toScheme B S hS).map i) (chartComplement B S hS X Z g).ι
-      (hirange.trans (Scheme.Opens.range_ι _).symm)).hom
+      (hirange.trans (AlgebraicGeometry.Scheme.Opens.range_ι _).symm)).hom
   have hrange : Subfunctor.range (yoneda.map i) =
       (openComplement B S hS Z.val).preimage g := by
     rw [openComplement_eq_openSubspaceOfPoints_compl]
@@ -196,9 +198,9 @@ theorem isAffineHom_ι_openComplement (hZ : IsLocallyPrincipal B S hS X Z) :
     have h1 : i ∈ (Subfunctor.range (yoneda.map i)).obj (op b) := ⟨𝟙 b, by simp⟩
     rw [hrange] at h1
     rwa [hnat]
-  refine ⟨⟨b, ‹IsAffine ((BigFppfOver.toScheme B S hS).obj b)›⟩,
+  refine ⟨⟨b, ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj b)›⟩,
     yonedaEquiv.symm (⟨_, hmem⟩ : (openComplement B S hS Z.val).toFunctor.obj (op b)), i, ?_⟩
-  have hsq := Subfunctor.isPullback_yoneda_of_forall_exists
+  have hsq := CategoryTheory.Subfunctor.isPullback_yoneda_of_forall_exists
     (openComplement B S hS Z.val) i (yonedaEquiv g) (⟨_, hmem⟩) rfl
     (fun T t ht => (by rw [hrange]; rwa [hnat] at ht :
       t ∈ (Subfunctor.range (yoneda.map i)).obj (op T)))
@@ -207,3 +209,4 @@ theorem isAffineHom_ι_openComplement (hZ : IsLocallyPrincipal B S hS X Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,17 +43,18 @@ of first-order deformations of `X₀` over `k[V]` with extensions of `𝒪_{X₀
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace Deformation.Artin
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {iΛ : Spec (.of Λ) ⟶ S}
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) {x₀ : X}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {iΛ : Spec (.of Λ) ⟶ S}
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) {x₀ : X}
   {hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
@@ -80,8 +81,8 @@ to zero, this is a square-zero closed immersion of the big fppf site. -/
 theorem isSquareZeroClosedImmersion_map_arrow
     (x : DeformationObject iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀)
     (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥) :
-    Space.IsSquareZeroClosedImmersion B S hS (p.map x.arrow) := by
-  refine Space.isSquareZeroClosedImmersion_of_specMap B S hS
+    AlgebraicGeometry.Space.IsSquareZeroClosedImmersion B S hS (p.map x.arrow) := by
+  refine AlgebraicGeometry.Space.isSquareZeroClosedImmersion_of_specMap B S hS
     (CommRingCat.ofHom (residueMap x.algebra)) (residueMap_surjective' x.algebra) hsq _ _ _
     (eqToIso (congrArg Over.left hx₀)) (eqToIso (congrArg Over.left x.base)) ?_
   exact left_map_arrow p x
@@ -365,3 +366,4 @@ def deformationBaseExtension :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

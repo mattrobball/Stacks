@@ -76,15 +76,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity of the algebraic space represented by an object of the site, written so that its
 underlying morphism of presheaves is the identity on the nose. -/
@@ -113,7 +115,7 @@ theorem reprGlobalFunctionsSection_val {T : BigFppfOver B S hS}
     (V : SmallEtale B S hS (yoneda.obj T))
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
     (reprGlobalFunctionsSection B S hS T s).val (op V) =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage V.obj.hom))) s := by
   refine (pullbackToGlobalFunctions_apply_chart B S hS (representedAlgebraicSpace B S hS T) T
     (reprSpaceId B S hS T) V s).trans ?_
@@ -129,7 +131,7 @@ theorem globalFunctionsChartRestriction_eq_of_idChart {T : BigFppfOver B S hS}
     (V : SmallEtale B S hS (yoneda.obj T))
     (s : globalFunctions B S hS (yoneda.obj T)) :
     globalFunctionsChartRestriction B S hS (representedAlgebraicSpace B S hS T) V s =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS (yoneda.obj T)).map
           ((isTerminal_idChart B S hS T).from V))))
         (reprGlobalFunctionsRestriction B S hS T s) :=
@@ -153,7 +155,7 @@ theorem reprGlobalFunctionsRestriction_section (T : BigFppfOver B S hS)
     reprGlobalFunctionsRestriction B S hS T
         (reprGlobalFunctionsSection B S hS T s) = s := by
   refine (reprGlobalFunctionsSection_val B S hS (idChart B S hS T) s).trans ?_
-  change Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (𝟙 (yoneda.obj T)) : T ⟶ T))) s = s
   rw [Functor.preimage_id, CategoryTheory.Functor.map_id]
   rfl
@@ -212,7 +214,7 @@ site with affine underlying scheme, and the global functions of the latter are t
 functions on that scheme. -/
 theorem nonempty_globalFunctionsEquiv_of_isAffineSpace
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAffineSpace B S hS F) :
-    ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+    ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty (globalFunctions B S hS F ≃+*
         Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) := by
   have hFalg : IsAlgebraicSpace B S hS F := hF.isAlgebraicSpace
@@ -226,3 +228,4 @@ theorem nonempty_globalFunctionsEquiv_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

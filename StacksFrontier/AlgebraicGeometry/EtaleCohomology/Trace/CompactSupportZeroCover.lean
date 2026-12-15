@@ -40,8 +40,8 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {U V : Scheme.{u}} (fU : U ⟶ Spec (.of k))
-  [IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU]
-  (j : CompactificationOf (Over.mk fU)) (f : V ⟶ U) [IsFinite f] [Etale f] [ConnectedSpace V]
+  [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk fU)) (f : V ⟶ U) [IsFinite f] [Etale f] [ConnectedSpace V]
   [IsAffine V] (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
   (Λ : Type) [CommRing Λ]
 
@@ -62,14 +62,14 @@ connected finite étale cover `f : V ⟶ U` with `V` affine, given the smooth pr
 compactification `V̄` of `V` over the compactification of `U`. -/
 theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_of_cover [Finite k] [PerfectField k]
     [LocallyOfFiniteType (f ≫ fU)] [QuasiCompact (f ≫ fU)] [IsSeparated (f ≫ fU)]
-    (C : CoverCompactification k j.toBase j.immersion f) (G : EtaleModules.{u, 0} Λ U)
+    (C : AlgebraicGeometry.CoverCompactification k j.toBase j.immersion f) (G : EtaleModules.{u, 0} Λ U)
     (M : ModuleCat.{u + 1} Λ)
     (e : (etaleModuleInverseImage.{u, 0} Λ f).obj G ≅
       (constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M) :
     IsZero (compactSupportFrobeniusCohomologyGroup.{u, 0} Λ fU j kbar
       ⟨(CochainComplex.singleFunctor _ 0).obj G, CochainComplex.plus_singleFunctor_obj G⟩ 0) := by
   have hjU : j.immersion ≫ j.toBase = fU := Over.w j.obj.hom
-  have : IsIntegral U := IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
+  have : AlgebraicGeometry.IsIntegral U := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
   have : Surjective f := by
     rw [surjective_iff]
     have : Nonempty V := ConnectedSpace.toNonempty

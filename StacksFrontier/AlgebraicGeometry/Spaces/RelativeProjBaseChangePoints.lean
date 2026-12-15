@@ -119,9 +119,10 @@ pseudofunctoriality of the inverse image of graded algebras.
 * [Stacks Project, Tag 085F](https://stacks.math.columbia.edu/tag/085F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjTwists
@@ -131,38 +132,39 @@ open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist (pbAlgS)
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_RelativeProjBaseChangePoints
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- The pullback of a cospan of presheaves on the big fppf site, found at once. -/
 local instance (priority := high) hasPullback_presheaf_RelativeProjBaseChangePoints
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transport along an equality of the graded algebra -/
 
 /-- The sections of the scheme-level relative Proj of Stacks 01NQ over a fixed morphism of the
 base, transported along an equality of the graded algebra. -/
-def projOverCongr {Z : Scheme.{u}} :
-    ∀ {A A' : SheafGradedAlgebra Z}, A = A' → ∀ {W : Scheme.{u}} (m : W ⟶ Z),
+def projOverCongr {Z : AlgebraicGeometry.Scheme.{u}} :
+    ∀ {A A' : SheafGradedAlgebra Z}, A = A' → ∀ {W : AlgebraicGeometry.Scheme.{u}} (m : W ⟶ Z),
       ({x : W ⟶ (relativeProj A).scheme // x ≫ (relativeProj A).toBase = m} ≃
         {x : W ⟶ (relativeProj A').scheme // x ≫ (relativeProj A').toBase = m})
   | _, _, rfl, _, _ => Equiv.refl _
 
 /-- The transport commutes with precomposition by a morphism of the source. -/
-theorem projOverCongr_comp {Z W V : Scheme.{u}} {A A' : SheafGradedAlgebra Z}
+theorem projOverCongr_comp {Z W V : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra Z}
     (h : A = A') (k : V ⟶ W) {m : W ⟶ Z} {m' : V ⟶ Z}
     (y : {x : W ⟶ (relativeProj A).scheme // x ≫ (relativeProj A).toBase = m})
     (hy : (k ≫ y.val) ≫ (relativeProj A).toBase = m') :
@@ -172,7 +174,7 @@ theorem projOverCongr_comp {Z W V : Scheme.{u}} {A A' : SheafGradedAlgebra Z}
 
 /-- Under an equality of the graded algebras, the transport of the schemes carries the structure
 morphism of one relative Proj to that of the other. -/
-theorem eqToHom_comp_relativeProj_toBase {Z : Scheme.{u}} {A A' : SheafGradedAlgebra Z}
+theorem eqToHom_comp_relativeProj_toBase {Z : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra Z}
     (h : A = A') :
     eqToHom (congrArg (fun a : SheafGradedAlgebra Z => (relativeProj a).scheme) h) ≫
         (relativeProj A').toBase = (relativeProj A).toBase := by
@@ -188,7 +190,7 @@ the inverse image of `W` along the resulting isomorphism of the presented scheme
 
 This is the shape in which the `θ` of Stacks 085C is obtained below: the two sides are the twists
 of the two relative Projs, and `W` is the twist algebra of Stacks 01NR. -/
-def thetaOfAlgebraEq {Z Y Y' : Scheme.{u}} {A A' : SheafGradedAlgebra Z} (h : A = A')
+def thetaOfAlgebraEq {Z Y Y' : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra Z} (h : A = A')
     (W : ∀ a : SheafGradedAlgebra Z, SchemeGradedAlgebra (relativeProj a).scheme)
     (iso' : Y ≅ (relativeProj A).scheme) (iso : Y' ≅ (relativeProj A').scheme) :
     pbAlgS (iso'.hom ≫ eqToHom (congrArg (fun a : SheafGradedAlgebra Z =>
@@ -284,7 +286,7 @@ def basePointEquiv (T : BigFppfOver B S hS) :
 over a `T`-point `f` of `X'` is a `T`-point of `P` lying over the image `f ∘ g` of `f` in `X`;
 this is the universal property of the fibre product. -/
 def pullbackFibrePointEquiv (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X') :
-    {u : yoneda.obj T ⟶ pullback g π // u ≫ pullback.fst g π = f} ≃
+    {u : yoneda.obj T ⟶ Limits.pullback g π // u ≫ pullback.fst g π = f} ≃
       {v : yoneda.obj T ⟶ P // v ≫ π = f ≫ g} where
   toFun u := ⟨u.val ≫ pullback.snd g π, by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, u.property]⟩
@@ -296,10 +298,10 @@ def pullbackFibrePointEquiv (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X') :
 /-- **The points of the fibre product at a test object.** A `T`-point of `X' ×_X P` is a
 `T`-point of `X'` together with a `T`-point of `P` lying over its image in `X`. -/
 def pullbackPointEquiv (T : BigFppfOver B S hS) :
-    (yoneda.obj T ⟶ pullback g π) ≃
+    (yoneda.obj T ⟶ Limits.pullback g π) ≃
       Σ f : yoneda.obj T ⟶ X', {u : yoneda.obj T ⟶ P // u ≫ π = f ≫ g} :=
   (Equiv.sigmaFiberEquiv
-      (fun u : yoneda.obj T ⟶ pullback g π => u ≫ pullback.fst g π)).symm.trans
+      (fun u : yoneda.obj T ⟶ Limits.pullback g π => u ≫ pullback.fst g π)).symm.trans
     (Equiv.sigmaCongrRight fun f => pullbackFibrePointEquiv g T f)
 
 /-- **The comparison on all points of a test object.** At every object `T` of the site the
@@ -311,7 +313,7 @@ property of the fibre product.  Under the compatibility of
 the isomorphism of algebraic spaces
 `AlgebraicGeometry.Space.RelativeProjBaseChangePoints.baseChangeIso`. -/
 def basePointEquivPullback (T : BigFppfOver B S hS) :
-    (yoneda.obj T ⟶ P') ≃ (yoneda.obj T ⟶ pullback g π) :=
+    (yoneda.obj T ⟶ P') ≃ (yoneda.obj T ⟶ Limits.pullback g π) :=
   (basePointEquiv d d' g halg T).trans (pullbackPointEquiv g T).symm
 
 /-! ### `r` and `θ` after base change to a scheme point of `X'` -/
@@ -423,7 +425,7 @@ The presentation it is available for is of course the fibre product itself, so t
 not make the comparison interesting — it makes it non-vacuous. -/
 def comapBaseChangePointEquiv (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X')
     {T' : BigFppfOver B S hS} (r : T' ⟶ T) :
-    {u : yoneda.obj T' ⟶ pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f} ≃
+    {u : yoneda.obj T' ⟶ Limits.pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f} ≃
       {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ (f ≫ g)} :=
   baseChangePointEquiv d (d.comap g) g (fun _ _ => rfl) T f r
 
@@ -431,7 +433,7 @@ def comapBaseChangePointEquiv (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X')
 
 /-- The transport of a section along an equality of the graded algebra is composition with the
 resulting identification of the two relative Projs. -/
-theorem projOverCongr_val {Z W : Scheme.{u}} {A A' : SheafGradedAlgebra Z} (h : A = A')
+theorem projOverCongr_val {Z W : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra Z} (h : A = A')
     (m : W ⟶ Z)
     (y : {x : W ⟶ (relativeProj A).scheme // x ≫ (relativeProj A).toBase = m}) :
     (projOverCongr h m y).val =
@@ -443,7 +445,7 @@ theorem projOverCongr_val {Z W : Scheme.{u}} {A A' : SheafGradedAlgebra Z} (h : 
 `X' ×_X P` over `f` is the one attached to its second component `u ∘ pr₂`. -/
 theorem comap_pointEquivOver (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X')
     {T' : BigFppfOver B S hS} (r : T' ⟶ T)
-    (u : {u : yoneda.obj T' ⟶ pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f}) :
+    (u : {u : yoneda.obj T' ⟶ Limits.pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f}) :
     ((d.comap g).pointEquivOver T f r u).val =
       (d.pointEquivOver T (f ≫ g) r ⟨u.val ≫ pullback.snd g π, by
         rw [Category.assoc, ← pullback.condition, ← Category.assoc, u.property,
@@ -462,7 +464,7 @@ of `X' ×_X P`, for the presentation `AlgebraicGeometry.Space.RelativeProjPoints
 `u ∘ pr₂`, over every point of `X'` and along every morphism of test objects. -/
 theorem comap_baseChangePointEquiv (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X')
     {T' : BigFppfOver B S hS} (r : T' ⟶ T)
-    (u : {u : yoneda.obj T' ⟶ pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f}) :
+    (u : {u : yoneda.obj T' ⟶ Limits.pullback g π // u ≫ pullback.fst g π = yoneda.map r ≫ f}) :
     (baseChangePointEquiv d (d.comap g) g (fun _ _ => rfl) T f r u).val =
       u.val ≫ pullback.snd g π := by
   have key : (d.comap g).pointEquivProjOver T f r u =
@@ -567,7 +569,7 @@ include halg in
 `Proj_Z(k^*f^*g^*𝒜) ⟶ Proj_T(f^*g^*𝒜)` with the twists of `Proj_Z(k^*f^*g^*𝒜)`
 (`AlgebraicGeometry.Space.RelativeProjPoints.pointTwistTheta`) is, for `Proj_{X'}(g^*𝒜)` at `f`,
 the one for `Proj_X(𝒜)` at `f ∘ g`. -/
-theorem pointTwistTheta_heq (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X') {Z : Scheme.{u}}
+theorem pointTwistTheta_heq (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X') {Z : AlgebraicGeometry.Scheme.{u}}
     (k : Z ⟶ (BigFppfOver.toScheme B S hS).obj T) :
     HEq (d'.pointTwistTheta T f k) (d.pointTwistTheta T (f ≫ g) k) := by
   exact congr_arg_heq (fun A =>
@@ -580,7 +582,7 @@ end RelativeProjPoints
 
 section Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' P P' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X} {π' : P' ⟶ X'}
 
 open RelativeProjPoints
@@ -685,14 +687,14 @@ constructed from `𝒜` in this library, because Stacks 084B is not proved. -/
 isomorphism of presheaves on the big fppf site (that is, of algebraic spaces), natural in the \
 test object; Proj_X(A) and Proj_{X'}(g^*A) are given by Stacks 084B's presentations over the \
 scheme points of the base, Proj_X(A) not being constructed from A in this library (084B)"]
-def baseChangeIso : P' ≅ pullback g π :=
+def baseChangeIso : P' ≅ Limits.pullback g π :=
   NatIso.ofComponents
     (fun Y => (yonedaEquiv.symm.trans
       ((basePointEquivPullback d d' g h.algebra_eq Y.unop).trans yonedaEquiv)).toIso)
     (fun {Y Z} i => TypeCat.homEquiv.injective (funext fun x => by
       change yonedaEquiv (basePointEquivPullback d d' g h.algebra_eq Z.unop
           (yonedaEquiv.symm (P'.map i x))) =
-        (pullback g π).map i (yonedaEquiv (basePointEquivPullback d d' g h.algebra_eq Y.unop
+        (Limits.pullback g π).map i (yonedaEquiv (basePointEquivPullback d d' g h.algebra_eq Y.unop
           (yonedaEquiv.symm x)))
       rw [yonedaEquiv_symm_map, yonedaEquiv_naturality',
         h.basePointEquivPullback_restrict Y.unop Z.unop i.unop]))
@@ -739,7 +741,7 @@ theorem baseChangeIso_hom_snd (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X')
 /-- **`r` is the only morphism over `X'` with that description.**  A morphism
 `P' ⟶ X' ×_X P` over `X'` whose second component, on every `T`-point of `P'`, is the point of
 `P` that the identifications of Stacks 084B attach to it, is `r`. -/
-theorem baseChangeIso_hom_unique (φ : P' ⟶ pullback g π)
+theorem baseChangeIso_hom_unique (φ : P' ⟶ Limits.pullback g π)
     (hfst : φ ≫ pullback.fst g π = π')
     (hsnd : ∀ (T : BigFppfOver B S hS) (u : yoneda.obj T ⟶ P'),
       u ≫ φ ≫ pullback.snd g π =
@@ -797,3 +799,4 @@ end Space
 end AlgebraicGeometry.Space
 
 end
+end Stacks

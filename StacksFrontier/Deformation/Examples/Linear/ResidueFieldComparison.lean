@@ -34,7 +34,8 @@ object of a deformation problem of chapter 93.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -77,3 +78,4 @@ public noncomputable def residueFieldBaseIso :
     inv_hom_id := ArtinianLocalAlgCat.hom_ext (AlgHom.ext e.symm_apply_apply) }
 
 end Deformation.Examples
+end Stacks

@@ -52,6 +52,7 @@ exist a natural number `r` and elements `a₀, …, aᵣ ∈ A` such that
   is `f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -249,3 +250,4 @@ theorem main_00JZ {A : Type*} [AddCommGroup A] (f : ℤ → A)
     exact (IsNP'.const _).add (hbase.add (IsNP'.shift m c))
 
 end
+end Stacks

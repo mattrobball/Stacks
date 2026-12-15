@@ -40,6 +40,7 @@ scheme below an object is exact, and on a small étale site quasi-coherence at s
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,27 +51,28 @@ attribute [local instance high]
 -- a `max` pattern which the module universe `u + 1` below does not match syntactically.
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The restriction of a locally quasi-coherent sheaf to the small étale site below any object
 is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_restrictSheafToSmallEtale_obj
-    {B : BigFppfSite.{u}} {E : BigEtaleSite.{u}} {h : E.cutoff = B.cutoff} {S : Scheme.{u}}
+    {B : BigFppfSite.{u}} {E : BigEtaleSite.{u}} {h : E.cutoff = B.cutoff} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS}
-    {hp : p.IsFiberedInGroupoids}
+    {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
     {F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B))}
     (hF : IsLocallyQuasicoherent B E h S hS p hp F.val) (x : 𝒳) :
-    ((restrictSheafToSmallEtale.{u, u + 1, u, u + 1} B E h S hS p hp x).obj
-      F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((restrictSheafToSmallEtale.{u, u + 1, u, u + 1} B E h S hS p hp x).obj
+      F)) :=
   (isLocallyQuasicoherent_iff B E h S hS p hp _).1 hF x
 
 /-- **Local quasi-coherence at section universe `u + 1` is closed under kernels.** -/
@@ -140,7 +142,7 @@ closed under isomorphisms, kernels, cokernels and extensions. -/
 theorem isWeakSerreClass_isLocallyQuasicoherent_succ_of_category :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS p
-    (isLocallyQuasicoherent.{u, u + 1, u, u + 1} B E h S hS p hp).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (isLocallyQuasicoherent.{u, u + 1, u, u + 1} B E h S hS p hp)) := by
   let := hasSheafify_associatedTopology_of_category_succ B S hS p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS p
   have := containsZero_isLocallyQuasicoherent_succ_of_category B E h S hS p hp
@@ -166,3 +168,4 @@ theorem isWeakSerre_locallyQuasicoherentRule :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

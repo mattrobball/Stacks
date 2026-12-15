@@ -112,22 +112,22 @@ The induced homomorphism is the action on automorphism groups of precomposition 
 conjugated by the fibre projections; conjugation is injective, so `γ` restricts to the identity
 along base change, and naturality against the given isomorphism carries that to the cover
 itself. -/
-theorem app_eq_id_of_etaleFundamentalGroupMap_eq_one_of_essImage {X Y : Scheme.{u}}
-    [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X)
-    {γ : EtaleFundamentalGroup X x} (hγ : etaleFundamentalGroupMap f x γ = 1)
-    (A : FiniteEtaleOver X)
-    (hA : ∃ B : FiniteEtaleOver Y, Nonempty ((finiteEtaleBaseChange f).obj B ≅ A)) :
-    γ.asIso.hom.app A = 𝟙 ((finiteEtaleFiberFunctor x).obj A) := by
-  let W := (Functor.whiskeringLeft (FiniteEtaleOver Y) (FiniteEtaleOver X) (Type u)).obj
-    (finiteEtaleBaseChange f)
-  have hone : W.mapAut (finiteEtaleFiberFunctor x) γ = 1 :=
-    (finiteEtaleFiberProjectionIso f x).conjAut.map_eq_one_iff.mp hγ
-  have hres : ∀ B : FiniteEtaleOver Y, γ.asIso.hom.app ((finiteEtaleBaseChange f).obj B) = 𝟙 _ :=
+theorem _root_.Stacks.AlgebraicGeometry.app_eq_id_of_etaleFundamentalGroupMap_eq_one_of_essImage {X Y : Scheme.{u}}
+    [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    {γ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x} (hγ : Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x γ = 1)
+    (A : Stacks.AlgebraicGeometry.FiniteEtaleOver X)
+    (hA : ∃ B : Stacks.AlgebraicGeometry.FiniteEtaleOver Y, Nonempty ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange f).obj B ≅ A)) :
+    γ.asIso.hom.app A = 𝟙 ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj A) := by
+  let W := (Functor.whiskeringLeft (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) (Stacks.AlgebraicGeometry.FiniteEtaleOver X) (Type u)).obj
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+  have hone : W.mapAut (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x) γ = 1 :=
+    (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x).conjAut.map_eq_one_iff.mp hγ
+  have hres : ∀ B : Stacks.AlgebraicGeometry.FiniteEtaleOver Y, γ.asIso.hom.app ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange f).obj B) = 𝟙 _ :=
     fun B ↦ NatTrans.congr_app (congrArg (fun a => a.asIso.hom) hone) B
   obtain ⟨B, ⟨e⟩⟩ := hA
   have hnat := γ.asIso.hom.naturality e.hom
   rw [hres B, Category.id_comp] at hnat
-  exact (cancel_epi ((finiteEtaleFiberFunctor x).mapIso e).hom).mp
+  exact (cancel_epi ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).mapIso e).hom).mp
     (hnat.trans (Category.comp_id _).symm)
 
 /-! ### The descent hypothesis `hlift` from the descent of prime-to-`p` Galois covers -/
@@ -151,48 +151,48 @@ from `X`, hence from `X_A` for the strict henselization `A` of `𝒪_{S,s}` pres
 kernel of the map `π₁(X_{s̄'}) ⟶ π₁(X_A)` — which contains the kernel of `sp`, by the equation
 defining a specialization map — acts trivially there and is contained in `N`. Then
 `Stacks.FundamentalGroup.exists_open_normal_comap_eq_of_ker_le` applies. -/
-theorem forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S) (p : ℕ)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp) (hsurj : Function.Surjective sp)
-    (hgal : ∀ A : FiniteEtaleOver (fiberOverGeometricPoint f s'), IsGalois A →
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois {X S : Scheme.{u}}
+    (f : X ⟶ S) [IsProper f] [GeometricallyConnected f] (s' s : Stacks.AlgebraicGeometry.GeometricPoint S) (p : ℕ)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp) (hsurj : Function.Surjective sp)
+    (hgal : ∀ A : Stacks.AlgebraicGeometry.FiniteEtaleOver (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'), PreGaloisCategory.IsGalois A →
       ¬ p ∣ Nat.card (Aut A) →
-      ∃ B : FiniteEtaleOver X,
-        Nonempty ((finiteEtaleBaseChange (pullback.fst f s'.hom)).obj B ≅ A)) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')) →
+      ∃ B : Stacks.AlgebraicGeometry.FiniteEtaleOver X,
+        Nonempty ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f s'.hom)).obj B ≅ A)) :
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)) ∧
           M.comap sp.toMonoidHom = N := by
   obtain ⟨A, hAc, hAloc, hAlg, -, p', hp', pp, hpp, -, hXA, -, t, hform⟩ := hsp
-  have : CompactSpace (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x') :=
-    compactSpace_etaleFundamentalGroup _ x'
-  have : T2Space (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x) :=
-    t2Space_etaleFundamentalGroup _ x
+  have : CompactSpace (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x') :=
+    Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup _ x'
+  have : T2Space (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x) :=
+    Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup _ x
   intro N hnorm hopen hindex
   -- a Galois cover of degree `[π₁ : N]` with `N` as a point stabilizer
   obtain ⟨Y, y, hYgal, hcard, hstab⟩ :=
-    EtaleFundamentalGroup.exists_isGalois_card_fiber_eq_index_stabilizer_eq_of_isOpen x' N hnorm
+    Stacks.AlgebraicGeometry.EtaleFundamentalGroup.exists_isGalois_card_fiber_eq_index_stabilizer_eq_of_isOpen x' N hnorm
       hopen
   -- it descends to `X`, hence to `X_A`
   obtain ⟨C, ⟨e⟩⟩ := hgal Y hYgal
-    (by rwa [EtaleFundamentalGroup.card_aut_eq_card_fiber_of_isGalois x' Y, hcard])
+    (by rwa [Stacks.AlgebraicGeometry.EtaleFundamentalGroup.card_aut_eq_card_fiber_of_isGalois x' Y, hcard])
   -- the kernel of `sp` is contained in `N`
   have hker : MonoidHom.ker sp.toMonoidHom ≤ N := by
     intro γ hγ
     have hγ' : sp γ = 1 := hγ
-    have h1 : etaleFundamentalGroupMap (fiberOverGeometricPointMap f s' _ p' hp') x' γ = 1 := by
+    have h1 : Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' _ p' hp') x' γ = 1 := by
       have h0 := hform γ
       rw [hγ', map_one] at h0
-      exact (etaleFundamentalGroupMulEquiv t).map_eq_one_iff.mp h0.symm
-    have h2 := app_eq_id_of_etaleFundamentalGroupMap_eq_one_of_essImage
-      (fiberOverGeometricPointMap f s' _ p' hp') x' h1 Y
-      ⟨(finiteEtaleBaseChange (pullback.fst f _)).obj C,
-        ⟨((finiteEtaleBaseChangeComp (fiberOverGeometricPointMap f s' _ p' hp')
+      exact (Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t).map_eq_one_iff.mp h0.symm
+    have h2 := Stacks.AlgebraicGeometry.app_eq_id_of_etaleFundamentalGroupMap_eq_one_of_essImage
+      (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' _ p' hp') x' h1 Y
+      ⟨(Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f _)).obj C,
+        ⟨((Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' _ p' hp')
           (pullback.fst f _) (pullback.fst f s'.hom)
           (pullback.lift_fst _ _ _).symm).app C).symm ≪≫ e⟩⟩
     rw [← hstab, MulAction.mem_stabilizer_iff]
@@ -227,24 +227,24 @@ No hypothesis ties `p` to the residue characteristic: the reduction is uniform i
 descent hypothesis is plausible only when `p` is the residue characteristic, as in Tag 0C0R.
 
 **No `@[stacks 0C0R]` attribute is attached**: `Hgal` is an input, not a theorem. -/
-theorem surjective_and_exists_continuousMulEquiv_primeToP_of_essImage_isGalois {X S : Scheme.{u}}
-    (f : X ⟶ S) [Smooth f] [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
-    (p : ℕ) (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
-    (hgal : ∀ A : FiniteEtaleOver (fiberOverGeometricPoint f s'), IsGalois A →
+theorem _root_.Stacks.AlgebraicGeometry.surjective_and_exists_continuousMulEquiv_primeToP_of_essImage_isGalois {X S : Scheme.{u}}
+    (f : X ⟶ S) [Smooth f] [IsProper f] [GeometricallyConnected f] (s' s : Stacks.AlgebraicGeometry.GeometricPoint S)
+    (p : ℕ) (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
+    (hgal : ∀ A : Stacks.AlgebraicGeometry.FiniteEtaleOver (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'), PreGaloisCategory.IsGalois A →
       ¬ p ∣ Nat.card (Aut A) →
-      ∃ B : FiniteEtaleOver X,
-        Nonempty ((finiteEtaleBaseChange (pullback.fst f s'.hom)).obj B ≅ A)) :
+      ∃ B : Stacks.AlgebraicGeometry.FiniteEtaleOver X,
+        Nonempty ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f s'.hom)).obj B ≅ A)) :
     Function.Surjective sp ∧
-      ∃ e : PrimeToP p (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x') ≃ₜ*
-          PrimeToP p (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
+      ∃ e : PrimeToP p (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x') ≃ₜ*
+          PrimeToP p (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
         ∀ g, e (primeToPMk p _ g) = primeToPMk p _ (sp g) :=
-  exists_continuousMulEquiv_primeToP_of_forall_lift f s' s p x' x sp hsp
-    (forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois f s' s p x' x sp hsp
-      (surjective_specializationMap_of_smooth f s' s x' x sp hsp) hgal)
+  Stacks.AlgebraicGeometry.exists_continuousMulEquiv_primeToP_of_forall_lift f s' s p x' x sp hsp
+    (Stacks.AlgebraicGeometry.forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois f s' s p x' x sp hsp
+      (Stacks.AlgebraicGeometry.surjective_specializationMap_of_smooth f s' s x' x sp hsp) hgal)
 
 end AlgebraicGeometry
 

@@ -45,9 +45,10 @@ every coefficient universe containing `u + 1`.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -58,8 +59,9 @@ attribute [local instance high] AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Restriction of abelian étale sheaves along the étale morphism `U ⟶ X`. -/
@@ -110,8 +112,9 @@ public def abelianExtensionByZeroAdjunctionUniv :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- The supports finite over an étale test object are small at the coefficient universe, so
 the colimit of Stacks 0F6M defining the finite-support direct image exists. -/
@@ -655,3 +658,4 @@ public def abelianExtensionByZeroIsoFShriekUniv :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

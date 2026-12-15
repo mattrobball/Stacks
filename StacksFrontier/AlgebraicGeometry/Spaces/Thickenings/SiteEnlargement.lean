@@ -36,18 +36,20 @@ bounded by the covering bound, and both conditions survive enlarging the two car
 * [Stacks Project, Tag 021R](https://stacks.math.columbia.edu/tag/021R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every big fppf site is contained in one containing a prescribed small set of schemes.**
 The site is the common enlargement of Stacks 022J of `B` and of a big fppf site containing the
 schemes of `S₀`. -/
-theorem exists_isContained_contains (B : BigFppfSite.{u}) (S₀ : Set Scheme.{u})
+theorem exists_isContained_contains (B : BigFppfSite.{u}) (S₀ : Set AlgebraicGeometry.Scheme.{u})
     [Small.{u} S₀] :
     ∃ B' : BigFppfSite.{u}, IsContained (τ := .fppf) B B' ∧ ∀ X ∈ S₀, B'.Contains X := by
   obtain ⟨B₁, hB₁⟩ := exists_containing S₀
@@ -59,8 +61,8 @@ theorem exists_isContained_contains (B : BigFppfSite.{u}) (S₀ : Set Scheme.{u}
 small set of schemes**, with the base scheme read in the larger site through the containment.
 This is `exists_isContained_contains` together with the transport of the containment of the base
 scheme along it. -/
-theorem exists_isContained_contains_base (B : BigFppfSite.{u}) {S : Scheme.{u}}
-    (hS : B.Contains S) (S₀ : Set Scheme.{u}) [Small.{u} S₀] :
+theorem exists_isContained_contains_base (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
+    (hS : B.Contains S) (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] :
     ∃ (B' : BigFppfSite.{u}) (_ : IsContained (τ := .fppf) B B'),
       B'.Contains S ∧ ∀ X ∈ S₀, B'.Contains X := by
   obtain ⟨B', h, hX⟩ := exists_isContained_contains B S₀
@@ -69,3 +71,4 @@ theorem exists_isContained_contains_base (B : BigFppfSite.{u}) {S : Scheme.{u}}
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

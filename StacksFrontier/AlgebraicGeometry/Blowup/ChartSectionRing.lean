@@ -69,7 +69,7 @@ through `Spec`, is the immersion.** For `j : Spec T ⟶ Y` an open immersion, th
 over the image of `j` are identified with `T` by `j.appIso` followed by `Scheme.ΓSpecIso`, and
 `Spec` of that identification, followed by the affine identification of the image open, is `j`
 again. -/
-theorem SpecMap_appIso_ΓSpecIso_fromSpec {Y : Scheme.{u}} {T : CommRingCat.{u}} (j : Spec T ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.SpecMap_appIso_ΓSpecIso_fromSpec {Y : Scheme.{u}} {T : CommRingCat.{u}} (j : Spec T ⟶ Y)
     [IsOpenImmersion j] :
     Spec.map ((j.appIso ⊤).hom ≫ (Scheme.ΓSpecIso T).hom) ≫
         ((isAffineOpen_top (Spec T)).image_of_isOpenImmersion j).fromSpec = j := by
@@ -89,7 +89,7 @@ the identification of those sections with `T`, is `φ`.
 Both sides are maps out of `Γ(Z, W)` into `T` and both schemes are affine, so they agree as soon
 as their spectra do; and there they agree after composing with the affine identification of `W`,
 which is a monomorphism. -/
-theorem appLE_appIso_ΓSpecIso_of_comp {Y Z : Scheme.{u}} {T : CommRingCat.{u}} (j : Spec T ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.appLE_appIso_ΓSpecIso_of_comp {Y Z : Scheme.{u}} {T : CommRingCat.{u}} (j : Spec T ⟶ Y)
     [IsOpenImmersion j] (g : Y ⟶ Z) {W : Z.Opens} (hW : IsAffineOpen W)
     (hle : (j ''ᵁ ⊤ : Y.Opens) ≤ g ⁻¹ᵁ W) {φ : Γ(Z, W) ⟶ T}
     (hφ : j ≫ g = Spec.map φ ≫ hW.fromSpec) :
@@ -99,7 +99,7 @@ theorem appLE_appIso_ΓSpecIso_of_comp {Y Z : Scheme.{u}} {T : CommRingCat.{u}} 
   rw [Spec.map_comp, Category.assoc,
     IsAffineOpen.SpecMap_appLE_fromSpec (hV :=
       (isAffineOpen_top (Spec T)).image_of_isOpenImmersion j),
-    ← Category.assoc, SpecMap_appIso_ΓSpecIso_fromSpec, hφ]
+    ← Category.assoc, Stacks.AlgebraicGeometry.SpecMap_appIso_ΓSpecIso_fromSpec, hφ]
 
 end AlgebraicGeometry
 
@@ -134,7 +134,7 @@ theorem SpecMap_chartSectionRingIso_hom_fromSpec (U : S.affineOpens) {a : Γ(S, 
     Spec.map (chartSectionRingIso ℐ U ha).hom ≫
         ((isAffineOpen_top _).image_of_isOpenImmersion (blowUpAffineChart ℐ U ha)).fromSpec
       = blowUpAffineChart ℐ U ha :=
-  SpecMap_appIso_ΓSpecIso_fromSpec (blowUpAffineChart ℐ U ha)
+  AlgebraicGeometry.SpecMap_appIso_ΓSpecIso_fromSpec (blowUpAffineChart ℐ U ha)
 
 /-- **The section ring of an affine chart of the blowup is the affine blowup algebra as a
 `Γ(S, U)`-algebra.** The structure map of the chart over the base, read through
@@ -148,7 +148,7 @@ theorem blowUpToBase_appLE_chartSectionRingIso_hom (U : S.affineOpens) {a : Γ(S
     (blowUpToBase ℐ).appLE U.val (blowUpAffineChart ℐ U ha ''ᵁ ⊤)
           (blowUpAffineChart_image_le_preimage ℐ U ha) ≫ (chartSectionRingIso ℐ U ha).hom
       = CommRingCat.ofHom (algebraMap Γ(S, U.val) (affineBlowup (ℐ.ideal U) a)) :=
-  appLE_appIso_ΓSpecIso_of_comp (blowUpAffineChart ℐ U ha) (blowUpToBase ℐ)
+  AlgebraicGeometry.appLE_appIso_ΓSpecIso_of_comp (blowUpAffineChart ℐ U ha) (blowUpToBase ℐ)
     (Stacks.RelativeProj.isAffineOpen U) (blowUpAffineChart_image_le_preimage ℐ U ha)
     (blowUpAffineChart_blowUpToBase ℐ U ha)
 

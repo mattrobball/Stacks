@@ -44,15 +44,17 @@ of Stacks 04QZ; that structure is obtained from locality on the source alone by
 * [Stacks Project, Tag 06BZ](https://stacks.math.columbia.edu/tag/06BZ)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -74,7 +76,7 @@ theorem IsPerfect.of_isPullback_of_isFlat
     (sq : IsPullback f' g' g f) (hflat : IsFlat B S hS f.hom) (hf : IsPerfect B S hS g.hom) :
     IsPerfect B S hS g'.hom :=
   isPerfect_of_isPullback_of_isFlat B S hS
-    _root_.AlgebraicGeometry.Perfect.isLocalAtSource_etalePrecoverage sq hflat hf
+    Perfect.isLocalAtSource_etalePrecoverage sq hflat hf
 
 /-- **Stacks 06C0** in the `pullback` spelling: if `f : X ⟶ Y` is a perfect morphism of algebraic
 spaces over `S` and `g : Y' ⟶ Y` is flat, then the projection `X ×_Y Y' ⟶ Y'` is perfect. -/
@@ -83,7 +85,7 @@ theorem IsPerfect.pullback_snd {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (
     (hg : IsFlat B S hS g.hom) (hf : IsPerfect B S hS f.hom) :
     IsPerfect B S hS (Limits.pullback.snd f.hom g.hom) :=
   isPerfect_pullback_snd B S hS
-    _root_.AlgebraicGeometry.Perfect.isLocalAtSource_etalePrecoverage f g hg hf
+    Perfect.isLocalAtSource_etalePrecoverage f g hg hf
 
 /-- **Stacks 06C1.** A composition of perfect morphisms of algebraic spaces over `S` is
 perfect. -/
@@ -94,10 +96,11 @@ theorem IsPerfect.comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hf : IsPerfect B S hS f) (hg : IsPerfect B S hS g) :
     IsPerfect B S hS (f ≫ g) :=
   isPerfect_comp B S hS
-    (_root_.AlgebraicGeometry.perfect_isEtaleLocalOnSourceAndTarget
-      _root_.AlgebraicGeometry.Perfect.isLocalAtSource_etalePrecoverage)
+    (perfect_isEtaleLocalOnSourceAndTarget
+      Perfect.isLocalAtSource_etalePrecoverage)
     hX hY hZ f g hf hg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

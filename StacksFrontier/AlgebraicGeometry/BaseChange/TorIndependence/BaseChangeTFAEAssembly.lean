@@ -55,20 +55,22 @@ equivalence.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Extension of scalars along a ring isomorphism of the target ring.** For `p : B →+* C` and
 `e : C →+* D` with a two-sided inverse `e'`, the `B`-modules `C ⊗_B M` and `D ⊗_B M` have the
@@ -82,7 +84,7 @@ module along the two. -/
 public def extendScalarsTargetEquiv {B C D : Type u} [CommRing B] [CommRing C] [CommRing D]
     (p : B →+* C) (e : C →+* D) (e' : D →+* C)
     (he : ∀ c, e' (e c) = c) (he' : ∀ d, e (e' d) = d) (M : ModuleCat.{u} B) :
-    ((extendScalars.{u, u, u} p).obj M) ≃+ ((extendScalars.{u, u, u} (e.comp p)).obj M) :=
+    ((_root_.ModuleCat.extendScalars.{u, u, u} p).obj M) ≃+ ((_root_.ModuleCat.extendScalars.{u, u, u} (e.comp p)).obj M) :=
   letI : Algebra B C := p.toAlgebra
   letI : Algebra B D := (e.comp p).toAlgebra
   (Stacks.TensorProductPushout.baseCongr (A := B) (M := M) e e' he he'
@@ -111,16 +113,16 @@ public theorem iso_hom_inv_apply {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (
 /-- **A pure tensor of an extension of scalars is a scalar times the unit.** -/
 public theorem extendScalars_tmul_eq_smul_one_tmul {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (M : ModuleCat.{u} R) (s : S) (m : M) :
-    (show (extendScalars.{u, u, u} f).obj M from (s ⊗ₜ[R, f] m)) =
-      s • (show (extendScalars.{u, u, u} f).obj M from ((1 : S) ⊗ₜ[R, f] m)) :=
-  (congrArg (fun t : S => (show (extendScalars.{u, u, u} f).obj M from (t ⊗ₜ[R, f] m)))
-    (mul_one s)).symm.trans (ExtendScalars.smul_tmul f s 1 m).symm
+    (show (_root_.ModuleCat.extendScalars.{u, u, u} f).obj M from (s ⊗ₜ[R, f] m)) =
+      s • (show (_root_.ModuleCat.extendScalars.{u, u, u} f).obj M from ((1 : S) ⊗ₜ[R, f] m)) :=
+  (congrArg (fun t : S => (show (_root_.ModuleCat.extendScalars.{u, u, u} f).obj M from (t ⊗ₜ[R, f] m)))
+    (mul_one s)).symm.trans (_root_.ModuleCat.ExtendScalars.smul_tmul f s 1 m).symm
 
 /-- **Extension of scalars along equal ring maps, on pure tensors.** The transport of the
 identification of the two extensions is the identity on pure tensors. -/
 public theorem eqToHom_extendScalars_tmul {B D : Type u} [CommRing B] [CommRing D]
     {p₁ p₂ : B →+* D} (h : p₁ = p₂) (M : ModuleCat.{u} B) (d : D) (m : M) :
-    (eqToHom (congrArg (fun p : B →+* D => (extendScalars.{u, u, u} p).obj M) h)).hom
+    (eqToHom (congrArg (fun p : B →+* D => (_root_.ModuleCat.extendScalars.{u, u, u} p).obj M) h)).hom
         (d ⊗ₜ[B, p₁] m) = d ⊗ₜ[B, p₂] m := by
   subst h
   rfl
@@ -144,10 +146,11 @@ public theorem inv_comm_of_hom_comm {R : Type u} [Ring R] {M N : ModuleCat.{u} R
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The source identification of the cube at a chart, on the generators `1 ⊗ m`.** The
 composite
@@ -166,7 +169,7 @@ Its target is the module the source of the pointwise map of Stacks 0DJ7 at `x'` 
 and its source the module the source of the germ-localized chart map of Stacks 0DJ8 (2) is built
 from. The source identification itself is this map transposed along
 `𝒪_X(U) ⊗_{𝒪_S(V)} 𝒪_{S'}(V') → 𝒪_{X,g'x'} ⊗_{𝒪_{S,s}} 𝒪_{S',s'}`. -/
-public def localRingsSourceMap (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
+public def localRingsSourceMap (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A')
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
@@ -189,10 +192,10 @@ public def localRingsSourceMap (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
   letI := (ch.toStalkR' y).toAlgebra
   letI := ((ch.toStalkA y).comp ch.a.hom).toAlgebra
   letI := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-  letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+  letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+  letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
   haveI : IsScalarTower ch.R ch.A
-      (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+      (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
     IsScalarTower.of_algebraMap_eq' rfl
   fun m =>
     ((DerivedCategory.homologyFunctor
@@ -205,7 +208,7 @@ public def localRingsSourceMap (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
         ((RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
             (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
             ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ch.A)
-              (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+              (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
               ((affineDerivedSections ch.incU).obj K))).hom
           ((ch.homologyBaseChangeLocalizedIso y K n).inv.hom
             ((1 : ToType (S'.presheaf.stalk (f' (ch.incU' y))))
@@ -213,7 +216,7 @@ public def localRingsSourceMap (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
 
 /-- **The source identification on generators is additive.** -/
 public theorem localRingsSourceMap_add (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -226,12 +229,12 @@ public theorem localRingsSourceMap_add (ch : BaseChangeChart f g f' g')
         ch.localRingsSourceMap y w K hK n x + ch.localRingsSourceMap y w K hK n z := by
   let := ch.a.hom.toAlgebra
   let := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
+  let := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
   -- abbreviations for the three cohomology-level factors of the source identification
   let nu2 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
     ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ch.A)
-      (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+      (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
       ((affineDerivedSections ch.incU).obj K))
   let nu3 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
@@ -252,7 +255,7 @@ public theorem localRingsSourceMap_add (ch : BaseChangeChart f g f' g')
 carries the action of `𝒪_X(U)` through `𝒪_X(U) ⊗_{𝒪_S(V)} 𝒪_{S'}(V')` to the action of
 `𝒪_{X,g'x'}` through `𝒪_{X,g'x'} ⊗_{𝒪_{S,s}} 𝒪_{S',s'}`, along the germ map at `g' x'`. -/
 public theorem localRingsSourceMap_includeLeft_smul (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -284,12 +287,12 @@ public theorem localRingsSourceMap_includeLeft_smul (ch : BaseChangeChart f g f'
   let := (f.stalkMap (g' (ch.incU' y))).hom.toAlgebra
   let := (baseStalkMap f g f' g' w (ch.incU' y)).toAlgebra
   let := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
+  let := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
   -- abbreviations for the three cohomology-level factors of the source identification
   let nu2 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
     ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ch.A)
-      (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+      (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
       ((affineDerivedSections ch.incU).obj K))
   let nu3 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
@@ -380,7 +383,7 @@ public theorem localRingsSourceMap_includeLeft_smul (ch : BaseChangeChart f g f'
 carries the action of `𝒪_{S'}(V')` to the action of `𝒪_{S',f'x'}`, along the germ map at
 `f' x'`. -/
 public theorem localRingsSourceMap_includeRight_smul (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -412,12 +415,12 @@ public theorem localRingsSourceMap_includeRight_smul (ch : BaseChangeChart f g f
   let := (f.stalkMap (g' (ch.incU' y))).hom.toAlgebra
   let := (baseStalkMap f g f' g' w (ch.incU' y)).toAlgebra
   let := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
+  let := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
   -- abbreviations for the three cohomology-level factors of the source identification
   let nu2 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
     ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ch.A)
-      (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+      (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
       ((affineDerivedSections ch.incU).obj K))
   let nu3 := RingTheory.TorIndependence.baseChangeCohomologyMap (R := ch.R)
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y)))) n
@@ -494,7 +497,7 @@ through the whole chain of corner moves; the other half, that
 is `localRingsSourceMap_add`, `localRingsSourceMap_includeLeft_smul` and
 `localRingsSourceMap_includeRight_smul`. -/
 public def localRingsSourceTranspose (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -651,7 +654,7 @@ public def localRingsSourceTranspose (ch : BaseChangeChart f g f' g')
 source, which is the only thing about the transpose the final assembly of Stacks 0DJ8 uses
 beyond its linearity. -/
 public theorem localRingsSourceTranspose_one_tmul (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -710,8 +713,8 @@ Through `𝒪_{X'}(U')` and the germ map at `y`, or through the pushout
 `AlgebraicGeometry.BaseChangeChart.toStalkA'_c` and
 `AlgebraicGeometry.BaseChangeChart.toStalkA'_d`. -/
 public theorem chartPushoutRingMap_eq (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) :
     letI := ch.a.hom.toAlgebra
@@ -748,10 +751,10 @@ public theorem chartPushoutRingMap_eq (ch : BaseChangeChart f g f' g')
     haveI : IsScalarTower ch.R (ToType (S.presheaf.stalk (f (g' (ch.incU' y)))))
         (ToType (S'.presheaf.stalk (f' (ch.incU' y)))) :=
       IsScalarTower.of_algebraMap_eq' (ch.toStalkR'_b y w).symm
-    letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-    letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+    letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+    letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
     haveI : IsScalarTower ch.R ch.A
-        (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+        (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
       IsScalarTower.of_algebraMap_eq' rfl
     letI : Algebra (ch.A ⊗[ch.R] ch.R')
         (ToType (X.presheaf.stalk (g' (ch.incU' y))) ⊗[ToType (S.presheaf.stalk
@@ -827,9 +830,9 @@ crossed by `ModuleCat.extendScalarsTargetEquiv`, the two spellings of
 the pushout of the local rings, where
 `AlgebraicGeometry.BaseChangeChart.localRingsSourceTranspose` acts. -/
 public def sourceBridgeMap (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
-    (n : ℤ) (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (n : ℤ) (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) :
     letI := ch.a.hom.toAlgebra
@@ -978,3 +981,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

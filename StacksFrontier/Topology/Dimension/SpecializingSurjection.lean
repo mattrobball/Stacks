@@ -33,9 +33,11 @@ closed subsets of `Y` is matched by one at least as long in `X`.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 namespace TopologicalSpace.IrreducibleCloseds
+open scoped _root_.TopologicalSpace.IrreducibleCloseds
 
 /-- The closure of a singleton `{x}`, viewed as an irreducible closed subset of `X`. -/
 noncomputable def closureSingleton {X : Type*} [TopologicalSpace X] (x : X) :
@@ -51,6 +53,7 @@ lemma coe_closureSingleton {X : Type*} [TopologicalSpace X] (x : X) :
 end TopologicalSpace.IrreducibleCloseds
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- The generic points of a strict chain of irreducible closed subsets form a chain for the
 specialization relation: the generic point of the larger member specializes to the generic
@@ -147,7 +150,7 @@ lemma exists_lift_specializes_chain
 
 /-- If `x` specializes to `y`, then `closure {y}` is contained in `closure {x}`. -/
 private lemma closureSingleton_le_of_specializes {X : Type*} [TopologicalSpace X] {x y : X}
-    (h : x ⤳ y) : IrreducibleCloseds.closureSingleton y ≤ IrreducibleCloseds.closureSingleton x :=
+    (h : x ⤳ y) : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x :=
   specializes_iff_closure_subset.mp h
 
 /-- Every member of a chain of irreducible closed subsets of a sober space has a generic
@@ -166,14 +169,14 @@ lemma closureSingleton_lt_closureSingleton_of_isGenericPoint
     (hy : ∀ i, IsGenericPoint (y i) (p.toFun i).carrier)
     (x : Fin (p.length + 1) → X) (hfx : ∀ i, f (x i) = y i)
     (hxspec : ∀ i : Fin p.length, x i.succ ⤳ x i.castSucc) (i : Fin p.length) :
-    IrreducibleCloseds.closureSingleton (x i.castSucc) <
-      IrreducibleCloseds.closureSingleton (x i.succ) := by
+    Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (x i.castSucc) <
+      Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (x i.succ) := by
   refine lt_of_le_of_ne ?_ ?_
   · exact closureSingleton_le_of_specializes (hxspec i)
   · intro heq
     have hclosure : closure ({x i.castSucc} : Set X) = closure {x i.succ} := by
       have := congr_arg (·.carrier) heq
-      simpa only [IrreducibleCloseds.closureSingleton] using this
+      simpa only [Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton] using this
     have h1 : x i.castSucc ⤳ x i.succ := by
       rw [specializes_iff_mem_closure, hclosure]
       exact subset_closure rfl
@@ -199,7 +202,7 @@ theorem topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingM
   obtain ⟨x, hfx, hxspec⟩ := exists_lift_specializes_chain f hsurj h y
     (specializes_succ_castSucc_of_isGenericPoint p y hy)
   exact le_iSup (fun r : LTSeries (IrreducibleCloseds X) => (↑r.length : WithBot ℕ∞))
-    ⟨p.length, fun i => IrreducibleCloseds.closureSingleton (x i),
+    ⟨p.length, fun i => Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (x i),
       closureSingleton_lt_closureSingleton_of_isGenericPoint f hf p y hy x hfx hxspec⟩
 
 /-- If specializations lift along `f` and `x₀` lies over a generic point of `Y`, then the Krull
@@ -209,7 +212,7 @@ lemma topologicalKrullDim_le_height_closureSingleton_of_specializingMap
     (f : X → Y) (hf : Continuous f) (h : SpecializingMap f)
     {x₀ : X} {η : Y} (hη : IsGenericPoint η (Set.univ : Set Y)) (hx₀ : f x₀ = η) :
     topologicalKrullDim Y ≤
-      (Order.height (IrreducibleCloseds.closureSingleton x₀) : WithBot ℕ∞) := by
+      (Order.height (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x₀) : WithBot ℕ∞) := by
   unfold topologicalKrullDim
   simp only [Order.krullDim]
   refine iSup_le fun p => ?_
@@ -218,11 +221,12 @@ lemma topologicalKrullDim_le_height_closureSingleton_of_specializingMap
   obtain ⟨x, hxlast, hfx, hxspec⟩ := exists_chain_of_specializingMap f h y
     (specializes_succ_castSucc_of_isGenericPoint p y hy) xl hfxl
   refine WithBot.coe_mono (Order.length_le_height
-    (p := ⟨p.length, fun i => IrreducibleCloseds.closureSingleton (x i),
+    (p := ⟨p.length, fun i => Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (x i),
       closureSingleton_lt_closureSingleton_of_isGenericPoint f hf p y hy x hfx hxspec⟩)
-    (x := IrreducibleCloseds.closureSingleton x₀) ?_)
-  change IrreducibleCloseds.closureSingleton (x (Fin.last p.length)) ≤ _
+    (x := Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x₀) ?_)
+  change Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (x (Fin.last p.length)) ≤ _
   rw [hxlast]
   exact closureSingleton_le_of_specializes hx₀xl
 
 end Topology
+end Stacks

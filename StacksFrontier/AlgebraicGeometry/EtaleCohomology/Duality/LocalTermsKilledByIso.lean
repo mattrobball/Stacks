@@ -20,7 +20,7 @@ the fibres of the Fourier family ([Tag 03VH](https://stacks.math.columbia.edu/ta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.Frobenius
 
 universe u
@@ -29,25 +29,25 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {U : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {U : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian U.obj] [Fact ℓ.Prime]
-  {k : Type u} [Field k] {f : U.obj ⟶ Spec (.of k)} {j : CompactificationOf (Over.mk f)}
+  [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime]
+  {k : Type u} [Field k] {f : U.obj ⟶ Spec (.of k)} {j : AlgebraicGeometry.CompactificationOf (Over.mk f)}
   {kbar : Type u} [Field kbar] [Algebra k kbar]
 
 /-- The level `Fₙ ≅ Gₙ` of an isomorphism of ℓ-adic sheaves, on Mathlib's small étale site. -/
 def LAdicSheaf.etaleLevelIso {F G : LAdicSheaf.{u, u + 1} B U ℓ} (e : F ≅ G) (n : ℕ) :
     LAdicSheaf.etaleLevel B U ℓ F n ≅ LAdicSheaf.etaleLevel B U ℓ G n :=
-  (SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.mapIso
+  (sheafEquiv B U.obj U.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.mapIso
     { hom := e.hom.app n
       inv := e.inv.app n
       hom_inv_id := congrArg (fun φ : F ⟶ F => φ.app n) e.hom_inv_id

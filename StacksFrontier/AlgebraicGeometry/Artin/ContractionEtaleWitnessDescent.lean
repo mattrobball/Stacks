@@ -65,25 +65,27 @@ locally", carries the argument; the witness over `V` is assembled as follows.
 * [Stacks Project, Tag 0GI1](https://stacks.math.columbia.edu/tag/0GI1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 /-- Pullbacks of fppf sheaves (in `Type (u + 1)`, where completions live), found once: instance
 search for them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionEtaleWitnessDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks (Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) := by
   infer_instance
 
 local instance (priority := high) hasLimit_cospan_sheaf_ContractionEtaleWitnessDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -91,19 +93,19 @@ local instance (priority := high) hasLimit_cospan_sheaf_ContractionEtaleWitnessD
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_ContractionEtaleWitnessDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := by
   infer_instance
 
 local instance (priority := high) hasLimit_cospan_presheaf_ContractionEtaleWitnessDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS}
 
 /-- In the situation of Stacks 0GH8, the part of a compatibility witness that does not involve
@@ -362,7 +364,7 @@ end Pullback
 Noetherian `V`, for two data `D` and `D'` of the same `Z` and `x̂` there is a morphism
 `ψ : V'₁ ⟶ V'₂` over `V` compatible with the two morphisms `j` and with the two morphisms
 `x̂'`. -/
-theorem exists_hom (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+theorem exists_hom (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     (hZ : IsClosed Z) (D D' : DilatationWitness c V Z xhat) :
     ∃ ψ : Over.mk D.p ⟶ Over.mk D'.p, D.j ≫ ψ.left = D'.j ∧
       Space.completionOverMap B S hS Z ψ ≫ D'.xhat' = D.xhat' := by
@@ -402,7 +404,7 @@ theorem exists_hom (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj 
 the uniqueness statement of Stacks 0GI1 for the dilatation `V'` of a locally Noetherian `V`:
 `V'` is locally Noetherian, being locally of finite type over `V`, and the restriction of a
 morphism to `V' ∖ p⁻¹Z` is its restriction to `V ∖ Z` through the identification `j`. -/
-theorem hom_ext (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+theorem hom_ext (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     (hZ : IsClosed Z) (D : DilatationWitness c V Z xhat)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) (a b : D.V' ⟶ Y)
     (hj : D.j ≫ a = D.j ≫ b)
@@ -436,7 +438,7 @@ locally Noetherian formal algebraic space (Stacks 0AQ1) and `x̂` is adic, the b
 formal modification `g` along `x̂` is a formal modification of `V_{/Z}` (Stacks 0GDN), and the
 existence half of the main theorem on dilatations (Stacks 0GDU) algebraizes it. -/
 theorem nonempty_dilatationWitness (c : ContractionSituation B S hS) {V : BigFppfOver B S hS}
-    (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
     (hadic : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS xhat.hom) :
@@ -530,7 +532,7 @@ condition that uses Stacks 0GI1. Let `D` be a dilatation datum over `V`, let `V�
 the two morphisms `O ×_V V' ⟶ X'` they induce agree: both restrict to `u'` and to `x̂'`. -/
 theorem DilatationWitness.eq_of_overlap {V₁ V₂ O : BigFppfOver B S hS} (f₁ : V₁ ⟶ V)
     (f₂ : V₂ ⟶ V) (o₁ : O ⟶ V₁) (o₂ : O ⟶ V₂) (ho : o₁ ≫ f₁ = o₂ ≫ f₂)
-    (hO : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj O)) (hZ : IsClosed Z)
+    (hO : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj O)) (hZ : IsClosed Z)
     (D : DilatationWitness c V Z xhat)
     (y₁ : (D.pullback f₁).V' ⟶ c.X') (y₂ : (D.pullback f₂).V' ⟶ c.X')
     (hy₁ : (D.pullback f₁).j ≫ y₁ =
@@ -652,13 +654,13 @@ The dilatation `V' ⟶ V` of the base change of `g` along `x̂` exists by Stacks
 by Stacks 0GI1 (`DilatationWitness.eq_of_overlap`), glue because `X'` is an fppf sheaf, and the
 glued `x'` restricts correctly because it does so on the members of covering families. -/
 theorem nonempty_compatibilityWitness_of_cover (c : ContractionSituation B S hS)
-    {V : BigFppfOver B S hS} (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {I : Type*} (Vi : I → BigFppfOver B S hS) (f : ∀ i, Vi i ⟶ V)
     (hf : Sieve.ofArrows Vi f ∈ BigFppfOver.topology B S hS V)
-    (hVi : ∀ i, IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Vi i)))
+    (hVi : ∀ i, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Vi i)))
     (O : I → I → BigFppfOver B S hS) (o₁ : ∀ i j, O i j ⟶ Vi i) (o₂ : ∀ i j, O i j ⟶ Vi j)
     (ho : ∀ i j, o₁ i j ≫ f i = o₂ i j ≫ f j)
-    (hO : ∀ i j, IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (O i j)))
+    (hO : ∀ i j, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (O i j)))
     (hlift : ∀ i j (Y : BigFppfOver B S hS) (a : Y ⟶ Vi i) (b : Y ⟶ Vi j),
       a ≫ f i = b ≫ f j → ∃ l : Y ⟶ O i j, l ≫ o₁ i j = a ∧ l ≫ o₂ i j = b)
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
@@ -802,7 +804,7 @@ theorem nonempty_compatibilityWitness_of_isEtaleCovering (c : ContractionSituati
       (Space.completionSheafRestrict B S hS (yoneda.map (E.2.f i).hom) _ Z
         (fun _ hz => hz) ≫ xhat))) :
     Nonempty (CompatibilityWitness c E.1.obj Z u xhat) := by
-  have hetale : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) := fun i =>
+  have hetale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) := fun i =>
     LocallyNoetherianOver.etale_of_isEtaleCovering B S hS hE i
   exact nonempty_compatibilityWitness_of_cover c E.1.property (fun i => (E.2.X i).obj)
     (fun i => (E.2.f i).hom)
@@ -827,3 +829,4 @@ end ContractionSituation
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

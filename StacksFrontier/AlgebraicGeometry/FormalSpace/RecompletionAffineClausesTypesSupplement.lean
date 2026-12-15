@@ -25,15 +25,17 @@ properties of being countably indexed, adic\*, and Noetherian; the first two req
   `X_{/T}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sheaf isomorphic to the formal spectrum of a quotient system on the adic completion of `A`
 along `J` has that completion as a presenting ring. -/
@@ -175,3 +177,4 @@ theorem isNoetherian_completionAlong' {X Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

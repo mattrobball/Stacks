@@ -27,17 +27,19 @@ it is universally injective (Stacks 0GRL), and `C ⊗_R C ≅ C ⊗_A Γ(U ×_�
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
   AlgebraicStacks.quasicoherentSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : IsAffineHom B S hS g)
   {R : Type u} [CommRing R]
@@ -50,8 +52,8 @@ commuting with direct sums and `g : U ⟶ 𝒳` flat, surjective and affine with
 is universally injective by Stacks 0GRL (`universallyInjective_affineTensorAlgebra`), and
 `C ⊗_R C ≅ C ⊗_A Γ(U ×_𝒳 U)` with `Γ(U ×_𝒳 U)` flat over `A`, so Stacks 0GRM applies. -/
 theorem faithfullyFlat_affineTensorAlgebra
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS 𝒳) (hU : IsAffineOver B S hS U)
     (hflat : IsFlat B S hS g) (hsurj : IsSurjective B S hS g) :
@@ -63,3 +65,4 @@ theorem faithfullyFlat_affineTensorAlgebra
     (selfTensorEquivBaseChange g hg F hU)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

@@ -52,6 +52,7 @@ the one of `e` evaluated at sections.
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,6 +60,7 @@ open CategoryTheory CategoryTheory.Limits
 universe va vb a b v u v' u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- An equivalence `e : A ≌ B` of coefficient categories induces an equivalence
 `Sheaf J A ≌ Sheaf J B`: postcompose the underlying presheaf with `e.functor` or with
@@ -149,6 +151,7 @@ public def constantSheafCoefficientIso {C : Type u} [Category.{v} C]
 end CategoryTheory.Sheaf
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- Abelian groups are the same thing as `ℤ`-modules: the forgetful functor from `ℤ`-modules is
 an equivalence, and this is its inverse direction. -/
@@ -167,3 +170,4 @@ public theorem moduleFinite_moduleCatIntEquivalence_obj (A : AddCommGrpCat.{a}) 
 end AddCommGrpCat
 
 end
+end Stacks

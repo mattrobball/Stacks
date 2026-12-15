@@ -43,9 +43,9 @@ while the split form carries it as
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
-open RingTheory.TorIndependence
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingTheory.TorIndependence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -62,8 +62,7 @@ variable {Z' X' Z X : Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X}
 
 attribute [local instance] isLeftDerived_alphaG isLeftDerived_alphaH
 
-open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition
-  StacksDraft.DerivedStalkAssemblyChase in
+open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition in
 /-- The local identity `LocalBaseChangeIdentityAt` at `w` and `P` implies the open equality
 `DerivedStalkBaseChangeEqQAt` of Stacks 0E23 below `DerivedCategory.Q` at `w` and `P`. -/
 theorem derivedStalkBaseChangeEqQAt_of_local (sq : IsPullback i' g f i)
@@ -80,7 +79,7 @@ theorem derivedStalkBaseChangeEqQAt_of_local (sq : IsPullback i' g f i)
       (derivedPullback_diagonal_obj_eq sq
         ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P))))
     (AlgebraicGeometry.pullbackComparisonOnComplex g P)
-  have key := lhsKeyChaseGeom sq w P (splitHead
+  have key := lhsKeyChaseGeom sq w P (Stacks.StacksDraft.DerivedStalkAssemblyChase.splitHead
     ((AlgebraicGeometry.derivedStalkFunctor w).map_comp
       ((derivedPullbackCompIsoCanonical i'.toLRSHom.toShHom f.toLRSHom.toShHom).hom.app
         ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P)))
@@ -98,9 +97,11 @@ theorem derivedStalkBaseChangeEqQAt_of_local (sq : IsPullback i' g f i)
     (AlgebraicGeometry.derivedStalkGermAdjunction i' w)
       ((AlgebraicGeometry.derivedPullbackStalkIso f (i' w)).hom.app
         ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P)))).symm
-  refine combine _ _ _ _ _ _ _ _ _ _ _ ?_ (rhsChaseGeom (i' := i') (f := f) (i := i) w P) hloc
-  exact lhsChaseUnit _ _ _ _ _ _ _ _
-    (lhsChaseEm _ _ _ _ _ _ _ _ _ (lhsChaseMid _ _ _ _ _ _ _ _ _ _ h1 key)) h9
+  refine Stacks.StacksDraft.DerivedStalkAssemblyChase.combine _ _ _ _ _ _ _ _ _ _ _ ?_
+    (rhsChaseGeom (i' := i') (f := f) (i := i) w P) hloc
+  exact Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseUnit _ _ _ _ _ _ _ _
+    (Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseEm _ _ _ _ _ _ _ _ _
+      (Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseMid _ _ _ _ _ _ _ _ _ _ h1 key)) h9
 
 end Square
 

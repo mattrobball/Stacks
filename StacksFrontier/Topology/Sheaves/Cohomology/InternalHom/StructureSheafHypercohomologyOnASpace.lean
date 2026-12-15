@@ -58,8 +58,8 @@ def derivedStructureSheafGlobalSectionsDegreeEquiv
     (Z : DerivedCategory (StructureSheafModules Rc)) (n : ℤ) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
         ((derivedModuleGlobalSections (ringedSite Rc)).obj Z) : Type u) ≃+
-      (RingedSite.derivedStructureSheaf (ringedSite Rc) ⟶ Z⟦n⟧) :=
-  RingedSite.derivedStructureSheafGlobalSectionsDegreeEquiv (ringedSite Rc) Z n
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) ⟶ Z⟦n⟧) :=
+  AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsDegreeEquiv (ringedSite Rc) Z n
 
 /-- **A nonzero morphism out of the structure sheaf makes the hypercohomology of a ringed space
 nonzero.** If there is a nonzero morphism `O_X[0] ⟶ Z[n]` in `D(O_X)` then `H^n(X, Z) ≠ 0`.
@@ -71,10 +71,10 @@ already on the `n`-th cohomology sheaf, and what the tag asserts is that a hyper
 does not vanish. -/
 theorem not_isZero_homology_derivedModuleGlobalSections_of_ne_zero
     (Z : DerivedCategory (StructureSheafModules Rc)) (n : ℤ)
-    (φ : RingedSite.derivedStructureSheaf (ringedSite Rc) ⟶ Z⟦n⟧) (hφ : φ ≠ 0) :
+    (φ : AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) ⟶ Z⟦n⟧) (hφ : φ ≠ 0) :
     ¬ IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
       ((derivedModuleGlobalSections (ringedSite Rc)).obj Z)) :=
-  RingedSite.not_isZero_homology_derivedModuleGlobalSections_of_ne_zero
+  AlgebraicGeometry.RingedSite.not_isZero_homology_derivedModuleGlobalSections_of_ne_zero
     (ringedSite Rc) Z n φ hφ
 
 end Stacks.SheafOfModules

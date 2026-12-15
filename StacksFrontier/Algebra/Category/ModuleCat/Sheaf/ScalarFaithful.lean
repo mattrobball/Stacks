@@ -28,11 +28,13 @@ global sections admits no nonzero `x` with `N A = x · 1`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -69,7 +71,7 @@ site with a terminal object `T`, let `A` be a matrix over `O(T)`. If the kernel 
 is scalar faithful and `N A = x · 1`, then `x = 0`: multiplication by `x` is zero on the kernel. -/
 theorem IsScalarFaithful.eq_zero_of_mul_eq_smul_one {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) (O.obj.obj (op T))}
-    (hK : IsScalarFaithful (kernel (matrixHomMatrixKernelSplitting
+    (hK : IsScalarFaithful (kernel (CategoryTheory.matrixHomMatrixKernelSplitting
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf O)))
       (unitEndRingHom O hT) A)))
     {N : Matrix (Fin n) (Fin m) (O.obj.obj (op T))} {x : O.obj.obj (op T)}
@@ -87,7 +89,7 @@ theorem IsScalarFaithful.eq_zero_of_mul_eq_smul_one {m n : ℕ}
     change ((Stacks.SheafOfModules.Tensor.ringSheaf O)).obj.map (hT.from T).op x * 1 = x
     rw [mul_one, show hT.from T = 𝟙 T from hT.hom_ext _ _, op_id, CategoryTheory.Functor.map_id]
     rfl
-  have hK0 := app_kernel_matrixHom_eq_zero_matrixKernelSplitting μ hunit hN
+  have hK0 := CategoryTheory.app_kernel_matrixHom_eq_zero_matrixKernelSplitting μ hunit hN
   refine hK (op T) x fun V i k => ?_
   obtain rfl : i = (hT.from V.unop).op := Quiver.Hom.unop_inj (hT.hom_ext _ _)
   have := congrArg (fun φ => φ.val.app V k) hK0
@@ -135,3 +137,4 @@ theorem isScalarFaithful_of_isFiniteLocallyFreeOfIntRank_one (M : _root_.SheafOf
   exact (mul_one t).symm.trans h1
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

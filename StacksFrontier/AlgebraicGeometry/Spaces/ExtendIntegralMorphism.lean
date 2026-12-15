@@ -87,15 +87,17 @@ the hypothesis "quasi-compact open immersion".
 * [Stacks Project, Tag 07VZ](https://stacks.math.columbia.edu/tag/07VZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {V Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0G2D.** Let `j : V ⟶ Y` be a quasi-compact open immersion of algebraic spaces over
@@ -139,16 +141,16 @@ theorem exists_isIntegralHom_isPullback_of_isOpenImmersion
   obtain ⟨U, u, husurj, huet⟩ := hV.exists_atlas
   have huet' : IsEtale B S hS u := (isEtale_iff_presheaf_of_yoneda B S hS u).2 huet
   have hwet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (u ≫ j) :=
     (isEtale_iff_presheaf_of_yoneda B S hS (u ≫ j)).1
       (isEtale_comp B S hS huet' (isEtale_of_isOpenImmersion B S hS hj))
   -- the chart base change of `f` along `u ≫ j`
   have hsq : IsPullback (hrep.fst (u ≫ j)) (yoneda.map (hrep.snd (u ≫ j))) (π ≫ j) (u ≫ j) :=
     hrep.isPullback (u ≫ j)
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd (u ≫ j))) :=
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd (u ≫ j))) :=
     NormalizationGluing.quasiCompact_hrep_snd_of_isQuasiCompact B S hS hrep hfqc (u ≫ j)
-  have : QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd (u ≫ j))) :=
+  have : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd (u ≫ j))) :=
     NormalizationGluing.quasiSeparated_hrep_snd_of_isQuasiSeparated B S hS hrep hZ hY hfqs (u ≫ j)
   -- it is also the chart base change of `π` along `u`, because `j` is a monomorphism
   have hcomm : hrep.fst (u ≫ j) ≫ π = yoneda.map (hrep.snd (u ≫ j)) ≫ u := by
@@ -177,7 +179,7 @@ theorem exists_isIntegralHom_isPullback_of_isOpenImmersion
   have hrq : r ≫ q = hrep.snd (u ≫ j) := by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, ← heq, ← Category.assoc, hre,
-      Scheme.Hom.toNormalization_fromNormalization]
+      AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
   -- so the outer rectangle is cartesian
   have houter := (IsPullback.of_horiz_isIso
     (P := yoneda.obj (hrep.pullback (u ≫ j))) (fst := yoneda.map r)
@@ -193,3 +195,4 @@ theorem exists_isIntegralHom_isPullback_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

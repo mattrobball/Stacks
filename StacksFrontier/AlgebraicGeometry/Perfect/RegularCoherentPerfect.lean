@@ -85,12 +85,14 @@ therefore not needed.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace (restrictModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (restrictModules)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
@@ -104,19 +106,19 @@ sheaf associated to the `Γ(X, V)`-module `Γ(ℱ, V)`.
 This is `Stacks.Modules.tildeIsoRestrictFromSpec`, which states the same for the restriction
 along `AlgebraicGeometry.IsAffineOpen.fromSpec`, carried across the factorisation
 `AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec` of the inclusion of `V`. -/
-def restrictIsoTilde {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
-    (V : X.Opens) (hV : IsAffineOpen V) :
+def restrictIsoTilde {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     (restrictModules X.toRingedSpace V).obj F ≅
-      (Scheme.Modules.pullback hV.isoSpec.hom).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback hV.isoSpec.hom).obj
         ((AlgebraicGeometry.tilde.functor Γ(X, V)).obj (ModuleCat.of Γ(X, V) Γ(F, V))) :=
-  letI : IsAffine V.toScheme := hV
+  letI : AlgebraicGeometry.IsAffine V.toScheme := hV
   (Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X V).app F ≪≫
-    (Scheme.Modules.restrictFunctorCongr (f := hV.isoSpec.hom ≫ hV.fromSpec) (g := V.ι)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (f := hV.isoSpec.hom ≫ hV.fromSpec) (g := V.ι)
       hV.isoSpec_hom_fromSpec).symm.app F ≪≫
-    (Scheme.Modules.restrictFunctorComp hV.isoSpec.hom hV.fromSpec).app F ≪≫
-    (Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapIso
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp hV.isoSpec.hom hV.fromSpec).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapIso
       (Stacks.Modules.tildeIsoRestrictFromSpec F hV).symm ≪≫
-    (Scheme.Modules.restrictFunctorIsoPullback hV.isoSpec.hom).app _
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hV.isoSpec.hom).app _
 
 /-- **A strictly perfect model over an affine open with regular ring of sections.** Let `ℱ` be a
 quasi-coherent `𝒪_X`-module of finite type and let `V` be an affine open of `X` whose ring of
@@ -126,9 +128,9 @@ restriction to `V`, isomorphic in the derived category to a strictly perfect com
 The sections `Γ(ℱ, V)` form a finite, hence perfect, `Γ(X, V)`-module; a bounded resolution of it
 by finite projective modules sheafifies to a strictly perfect complex on `Spec Γ(X, V)`, and
 pulling that back along `V ≅ Spec Γ(X, V)` gives the model. -/
-theorem exists_isStrictlyPerfect_restrictComplex_single {X : Scheme.{u}}
+theorem exists_isStrictlyPerfect_restrictComplex_single {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-    (V : X.Opens) (hV : IsAffineOpen V) (hreg : IsRegularRing Γ(X, V)) :
+    (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hreg : IsRegularRing Γ(X, V)) :
     ∃ P : CochainComplex (OXMod.{u, u} (X.toRingedSpace.restrict V.isOpenEmbedding)) ℤ,
       IsStrictlyPerfect P ∧ Nonempty (DerivedCategory.Q.obj P ≅
         DerivedCategory.Q.obj (RingedSpace.restrictComplex
@@ -143,15 +145,15 @@ theorem exists_isStrictlyPerfect_restrictComplex_single {X : Scheme.{u}}
       u} (R := R)).1 Γ(F, V)).mpr hfin
   obtain ⟨P₀, hP₀, ⟨e₀⟩⟩ := exists_isStrictlyPerfect_tilde_model M hM
   let eV := hV.isoSpec
-  let H := Scheme.Modules.pullback eV.hom
+  let H := AlgebraicGeometry.Scheme.Modules.pullback eV.hom
   let : H.Additive := by infer_instance
-  let : H.IsLeftAdjoint := (Scheme.Modules.pullbackPushforwardAdjunction eV.hom).isLeftAdjoint
+  let : H.IsLeftAdjoint := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction eV.hom).isLeftAdjoint
   let : PreservesFiniteColimits H := ⟨fun _ _ _ => inferInstance⟩
-  let : PreservesFiniteLimits (Scheme.Modules.restrictFunctor eV.hom) :=
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor eV.hom) :=
     preservesFiniteLimits_restrictFunctor eV.hom
   let : PreservesFiniteLimits H := preservesFiniteLimits_of_natIso
-    (F := Scheme.Modules.restrictFunctor eV.hom) (G := H)
-    (Scheme.Modules.restrictFunctorIsoPullback eV.hom)
+    (F := AlgebraicGeometry.Scheme.Modules.restrictFunctor eV.hom) (G := H)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback eV.hom)
   let G := restrictModules X.toRingedSpace V
   refine ⟨(H.mapHomologicalComplex (ComplexShape.up ℤ)).obj P₀,
     isStrictlyPerfect_pullback_of_iso eV P₀ hP₀, ⟨?_⟩⟩
@@ -173,9 +175,9 @@ is not assumed: the affine opens with regular ring of sections provided by
 `AlgebraicGeometry.exists_isStrictlyPerfect_restrictComplex_single` supplies a strictly perfect
 model, which is all the local criterion for perfectness needs. -/
 @[sga "6 I 5.11" "special case"]
-theorem isPerfect_single_of_isCoherent_of_isRegular {X : Scheme.{u}} (hX : IsRegular X)
+theorem isPerfect_single_of_isCoherent_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} (hX : IsRegular X)
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     RingedSpace.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F) := by
   classical
@@ -192,3 +194,4 @@ theorem isPerfect_single_of_isCoherent_of_isRegular {X : Scheme.{u}} (hX : IsReg
 end AlgebraicGeometry
 
 end
+end Stacks

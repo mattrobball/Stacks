@@ -29,13 +29,14 @@ epimorphisms.  This is the injectivity of the classifying map in the proof of St
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -56,8 +57,9 @@ theorem eqToHom_conj_conj_eq {C : Type*} [Category* C] {X Y X₁ Y₁ X₂ Y₂ 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -82,10 +84,10 @@ theorem kernelSubobject_pullMapOf_of_epi {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (α : (modulePullback B S hS (D.relativeMap h)).obj M ⟶ M') (hα : IsIso α)
     (v : D.baseChangeModule T ⟶ M) (hv : Epi v) :
     kernelSubobject (D.pullMapOf h α v) = D.quotientPullback h (kernelSubobject v) := by
-  let e : D.quotientModule T (kernelSubobject v) ≅ M := Abelian.cokernelKernelSubobjectIso v
+  let e : D.quotientModule T (kernelSubobject v) ≅ M := CategoryTheory.Abelian.cokernelKernelSubobjectIso v
   have hv' : v = D.quotientProjection T (kernelSubobject v) ≫ e.hom := by
     have h₀ : v ≫ e.inv = D.quotientProjection T (kernelSubobject v) :=
-      Abelian.cokernelKernelSubobjectIso_inv_comp v
+      CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp v
     rw [← h₀, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have hiso : IsIso ((modulePullback B S hS (D.relativeMap h)).map e.hom ≫ α) :=
     @IsIso.comp_isIso _ _ _ _ _ _ _ (Functor.map_isIso _ e.hom) hα
@@ -273,7 +275,7 @@ theorem exists_hom_of_fibreClassMap_eq {P Q : (D.fibreProduct y).val.obj} (a : P
       eqToHom P.hx.symm ≫ a.left ≫ eqToHom Q.hx := by
     have hbl : b.base = g.left := rfl
     rw [hbl, hgl]
-    exact eqToHom_conj_conj_eq _ _ _ _ _ _ _ _ _
+    exact CategoryTheory.eqToHom_conj_conj_eq _ _ _ _ _ _ _ _ _
   let qb : CoherentHom (D.cohObjectOfFamily P.y.fiber.as) (D.cohObjectOfFamily Q.y.fiber.as) :=
     D.cohHomOfData (D.familyBaseMap b.base Q.y.fiber.as hfib)
       (D.quotientPullback_familyBaseMap b.base Q.y.fiber.as hfib) Q.y.fiber.as.mem
@@ -295,10 +297,11 @@ theorem exists_hom_of_fibreClassMap_eq {P Q : (D.fibreProduct y).val.obj} (a : P
       (D.familyBaseMap b.base Q.y.fiber.as hfib)
       (D.quotientPullback_familyBaseMap b.base Q.y.fiber.as hfib) qb rfl
     exact (congrArg (D.pullMapOf φP.base φP.fibre) e6.symm).trans e5.symm
-  exact ⟨TwoFibreProductOver.Hom.mk' a b hbase hw, rfl⟩
+  exact ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b hbase hw, rfl⟩
 
 end QuotSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

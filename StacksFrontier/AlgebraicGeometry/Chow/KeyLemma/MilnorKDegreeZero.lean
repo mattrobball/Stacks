@@ -35,6 +35,7 @@ comparison map.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- The augmentation of the tensor algebra on `kˣ`, sending every generator to zero. -/
@@ -142,3 +143,4 @@ theorem milnorKTheoryZeroAddEquiv_milnorKTransport {k₁ k₂ : Type u} [Field k
   obtain ⟨n, rfl⟩ := milnorKZeroMap_surjective k₁ y
   rw [milnorKTransport_milnorKZeroMap, milnorKTheoryZeroAddEquiv_milnorKZeroMap,
     milnorKTheoryZeroAddEquiv_milnorKZeroMap]
+end Stacks

@@ -50,19 +50,21 @@ commutes (`AlgebraicGeometry.Stack.smallModelPullbackSquareIso`), by
 * [Stacks Project, Tag 07B8](https://stacks.math.columbia.edu/tag/07B8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.additive_etaleModulesSmallModelEquivalence
 attribute [local instance] AlgebraicGeometry.Stack.additive_fppfModulesSmallModelEquivalence
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.SmallModelSite Stacks.Cohomology.CompareTopologies
 
 universe u w t₁ t₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] hasSheafify_associatedTopology_algebraicStack
@@ -105,9 +107,9 @@ theorem exists_etaleCovering_smallModelAffineObjects (U : (fppfSmallModel B S hS
   rintro _ _ ⟨j⟩
   let g : e.inverse.obj (y j) ⟶ U := e.functor.preimage (e.counitIso.hom.app (y j) ≫ φ j)
   have hg : e.inverse.obj (y j) ∈ smallModelAffineObjects B S hS 𝒳 := by
-    have : IsAffine (B.inclusion.obj ((Over.forget (B.obj hS)).obj
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget (B.obj hS)).obj
         (𝒳.val.val.p.obj ((𝟭 𝒳.val.val.obj).obj (y j))))) := hy j
-    exact IsAffine.of_isIso (B.inclusion.map
+    exact AlgebraicGeometry.IsAffine.of_isIso (B.inclusion.map
       ((Over.forget (B.obj hS)).map (𝒳.val.val.p.map (e.counitIso.hom.app (y j)))))
   refine ⟨e.inverse.obj (y j), g, e.counitIso.inv.app (y j),
     ⟨_, 𝟙 _, g, Presieve.ofArrows.mk (⟨⟨_, g⟩, hg⟩ : 𝒰.I₀), Category.id_comp _⟩, ?_⟩
@@ -131,7 +133,7 @@ evaluation functors agreeing definitionally). -/
 theorem isZero_moduleCohomology_fppfSmallModel
     (hvan : ∀ F : fppfModules B S hS 𝒳, L F → ∀ x : 𝒳.val.val.obj,
       IsAffineOver B S hS (𝒳.val.val.p.obj x) → ∀ n : ℕ, 0 < n →
-        IsZero (((SheafOfModules.evaluation
+        IsZero (((_root_.SheafOfModules.evaluation
           (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) (op x)).rightDerived
             n).obj F))
     (U : (fppfSmallModel B S hS 𝒳).C) (hU : U ∈ smallModelAffineObjects B S hS 𝒳) (n : ℕ)
@@ -139,13 +141,13 @@ theorem isZero_moduleCohomology_fppfSmallModel
     IsZero (Stacks.Cohomology.moduleCohomology
       (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O) U n F) := by
   have h₁ : IsZero ((((fppfModulesSmallModelEquivalence B S hS 𝒳).functor ⋙
-      SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+      _root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
         (fppfSmallModel B S hS 𝒳).O) (op U)).rightDerived n).obj
       ((fppfModulesSmallModelEquivalence B S hS 𝒳).inverse.obj F)) := hvan _ hF _ hU n hn
-  exact (h₁.of_iso (((fppfModulesSmallModelEquivalence B S hS 𝒳).compRightDerivedIso
-    (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
-      (fppfSmallModel B S hS 𝒳).O) (op U)) n).app _).symm).of_iso
-    (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+  exact (h₁.of_iso (((CategoryTheory.Equivalence.compRightDerivedIso (fppfModulesSmallModelEquivalence B S hS 𝒳)
+    (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+      (fppfSmallModel B S hS 𝒳).O) (op U)) n)).app _).symm).of_iso
+    (((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       (fppfSmallModel B S hS 𝒳).O) (op U)).rightDerived n).mapIso
     ((fppfModulesSmallModelEquivalence B S hS 𝒳).counitIso.app F)).symm
 
@@ -153,10 +155,10 @@ end SmallModel
 
 section SmallModelDerived
 
-variable (L : ObjectProperty (fppfModules B S hS 𝒳)) [L.IsWeakSerreClass]
+variable (L : ObjectProperty (fppfModules B S hS 𝒳)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass L)]
   (hvan : ∀ F : fppfModules B S hS 𝒳, L F → ∀ x : 𝒳.val.val.obj,
       IsAffineOver B S hS (𝒳.val.val.p.obj x) → ∀ n : ℕ, 0 < n →
-        IsZero (((SheafOfModules.evaluation
+        IsZero (((_root_.SheafOfModules.evaluation
           (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) (op x)).rightDerived
             n).obj F))
 
@@ -189,7 +191,7 @@ model. The statement for arbitrary models on `𝒳` itself is
 theorem isEquivalence_smallModelPullbackDerivedLift :
     (@DerivedCategoryB.mapDerivedCategoryLift _ _ _ (HasDerivedCategory.standard _) _ _ _
       (HasDerivedCategory.standard _)
-      (pullback (etaleSmallModelTopology_le B S hS 𝒳)
+      (Cohomology.CompareTopologies.pullback (etaleSmallModelTopology_le B S hS 𝒳)
         (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O)) _ _ _
       (etaleSmallModelClass B S hS 𝒳 L) (fppfSmallModelClass B S hS 𝒳 L) _
       (fun _ hN ↦ prop_pullback_obj _ _ _ inferInstance hN)).IsEquivalence := by
@@ -215,7 +217,7 @@ theorem isEquivalence_smallModelPullbackDerivedLift :
     (smallModelAffineObjects B S hS 𝒳) hB hv
   let α : e.inverse ⋙ (DerivedCategoryB.derivedCategoryB (fppfSmallModelClass B S hS 𝒳 L)).ι ≅
       (DerivedCategoryB.derivedCategoryB (etaleSmallModelClass B S hS 𝒳 L)).ι ⋙
-        (pullback (etaleSmallModelTopology_le B S hS 𝒳) (Stacks.SheafOfModules.Tensor.ringSheaf
+        (Cohomology.CompareTopologies.pullback (etaleSmallModelTopology_le B S hS 𝒳) (Stacks.SheafOfModules.Tensor.ringSheaf
           (fppfSmallModel B S hS 𝒳).O)).mapDerivedCategory :=
     derivedEquivalenceImageOfLEInverseCompιIso (fppfSmallModel B S hS 𝒳)
         (etaleSmallModelTopology_le B S hS 𝒳) (fppfSmallModelClass B S hS 𝒳 L)
@@ -225,7 +227,7 @@ theorem isEquivalence_smallModelPullbackDerivedLift :
           (HasDerivedCategory.standard _) _ _ _ (HasDerivedCategory.standard _)
           (fppfSmallModel B S hS 𝒳 |>.coarseningHom
             (etaleSmallModelTopology_le B S hS 𝒳)).toRingedToposSiteHom.pullbackTopos
-          (pullback (etaleSmallModelTopology_le B S hS 𝒳)
+          (Cohomology.CompareTopologies.pullback (etaleSmallModelTopology_le B S hS 𝒳)
             (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O))
           ha hl hc
           (additive_pullback (etaleSmallModelTopology_le B S hS 𝒳)
@@ -244,10 +246,10 @@ end SmallModelDerived
 
 section Transport
 
-variable (L : ObjectProperty (fppfModules B S hS 𝒳)) [L.IsWeakSerreClass]
+variable (L : ObjectProperty (fppfModules B S hS 𝒳)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass L)]
   (hvan : ∀ F : fppfModules B S hS 𝒳, L F → ∀ x : 𝒳.val.val.obj,
       IsAffineOver B S hS (𝒳.val.val.p.obj x) → ∀ n : ℕ, 0 < n →
-        IsZero (((SheafOfModules.evaluation
+        IsZero (((_root_.SheafOfModules.evaluation
           (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) (op x)).rightDerived
             n).obj F))
   (L' : ObjectProperty (etaleModules B S hS 𝒳))
@@ -305,7 +307,7 @@ theorem isEquivalence_epsilonPullbackDerivedLift_of_vanishing :
   have := isEquivalence_smallModelPullbackDerivedLift B S hS 𝒳 L hvan
   exact DerivedCategoryB.isEquivalence_mapDerivedCategoryLift_of_transport
     (epsilonPullback B S hS 𝒳)
-    (pullback (etaleSmallModelTopology_le B S hS 𝒳)
+    (Cohomology.CompareTopologies.pullback (etaleSmallModelTopology_le B S hS 𝒳)
       (Stacks.SheafOfModules.Tensor.ringSheaf (fppfSmallModel B S hS 𝒳).O))
     (etaleModulesSmallModelEquivalence B S hS 𝒳) (fppfModulesSmallModelEquivalence B S hS 𝒳)
     (smallModelPullbackSquareIso B S hS 𝒳) L' L
@@ -320,3 +322,4 @@ end Transport
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

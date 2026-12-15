@@ -36,6 +36,7 @@ whose source and target lie in the same universe.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 private lemma localizedTensorMk_injective {R : Type u} [CommRing R]
@@ -126,3 +127,4 @@ theorem Algebra.UniversallyInjective.pi_localizationAway
     rw [hrtensor]
     exact hm.comp (_root_.TensorProduct.lid R Q).injective
   exact hm'
+end Stacks

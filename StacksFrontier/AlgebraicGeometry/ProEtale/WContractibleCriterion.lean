@@ -116,13 +116,15 @@ reduction of Lemma 0982 to Proposition 097Z, Lemma 09AZ and Lemma 097A, not Lemm
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **Lemma 0982, (2) ⇒ (1), assuming Proposition 097Z.** If every faithfully flat ind-étale
 algebra over `A` has a retraction, then `A` is w-contractible.
@@ -397,3 +399,4 @@ theorem wContractible_tfae_of_upstream (A : Type u) [CommRing A]
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

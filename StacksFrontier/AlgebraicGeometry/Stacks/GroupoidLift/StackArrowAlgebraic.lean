@@ -19,18 +19,20 @@ space over `S` it defines through the smaller base (Stacks 04SG).
 * `AlgebraicGeometry.Stack.GroupoidLift.StackChart.isAlgebraicSpace_arrSpace`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -51,7 +53,7 @@ theorem isAlgebraicSpace_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.v
     ((Functor.FullyFaithful.ofFullyFaithful uliftFunctor.{u, u}).whiskeringRight _).preimageIso e
   let E := (Over.iteratedSliceEquiv V).op.congrLeft (E := Type u)
   let e'' : E.inverse.obj F ≅ pairIsom a ι := E.inverse.mapIso e' ≪≫ (E.unitIso.app _).symm
-  exact isAlgebraicSpace_of_iso B S hS (OverShriek.presheafFunctor.mapIso e''.symm)
+  exact isAlgebraicSpace_of_iso B S hS (CategoryTheory.OverShriek.presheafFunctor.mapIso e''.symm)
     ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩).property
 
 end StackChart
@@ -59,3 +61,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

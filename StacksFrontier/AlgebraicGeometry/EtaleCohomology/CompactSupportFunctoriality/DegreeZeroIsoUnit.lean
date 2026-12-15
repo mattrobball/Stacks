@@ -153,14 +153,14 @@ action is the inverse of `Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso`:
 `E.mapDerivedCategoryPlusFactorsh ≪≫ asIso E.rightDerivedFunctorPlusUnith` along the
 localization. -/
 theorem rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_eq_exact :
-    E.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus =
+    (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus E) =
       (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso E).symm := by
   have : IsIso E.rightDerivedFunctorPlusUnith :=
-    E.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology E)
   refine Iso.ext (Localization.natTrans_ext DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso A) (fun N => ?_))
   rw [Iso.symm_hom, Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso_inv_app_Qh]
-  simp [Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus]
+  simp [CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus]
   rfl
 
 omit [EnoughInjectives A] in
@@ -213,7 +213,7 @@ theorem singleFunctorCompRightDerivedFunctorPlusIso_inv_app_eq (M : A) :
   rw [Stacks.DerivedFunctor.ι_map_exactMapDerivedCategoryPlusSingle_inv_app]
   exact (Functor.FullyFaithful.ofFullyFaithful DerivedCategory.Plus.ι).map_preimage
     (X := (DerivedCategory.Plus.singleFunctor B 0).obj (E.obj M))
-    (Y := E.mapDerivedCategoryPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj M))
+    (Y := (CategoryTheory.Functor.mapDerivedCategoryPlus E).obj ((DerivedCategory.Plus.singleFunctor A 0).obj M))
     ((E.mapDerivedCategorySingleFunctor 0).inv.app M)
 
 /-- **For an exact functor, `E X ≅ H⁰(RE(X[0])) ≅ E(H⁰(X[0]))` is `E` of `X ≅ H⁰(X[0])`.** -/
@@ -255,7 +255,7 @@ theorem rightDerivedPlusUnitSingle_comp_compIsoOfIso_hom_app (F : A ⥤ B) (G : 
     rw [rightDerivedFunctorPlusCompIsoOfIso, Iso.trans_hom, Iso.symm_hom,
       rightDerivedFunctorPlusIsoOfCompIso_eq,
       Stacks.DerivedIndexing.rightDerivedFunctorPlusNatIso_inv_eq,
-      Functor.rightDerivedFunctorPlusCompIso_hom]
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
     rfl
   rw [h₁, NatTrans.comp_app,
     ← reassoc_of% (Stacks.DerivedIndexing.rightDerivedPlusUnitSingle_natTrans_app e.inv M),

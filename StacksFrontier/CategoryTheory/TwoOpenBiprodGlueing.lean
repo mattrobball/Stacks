@@ -58,7 +58,7 @@ theorem biprodShiftIsoOfObjIso_hom_fst (H : C₁ ⥤ C₃) (hH : H.Additive)
       H.map (biprod.fst : G ⊞ G⟦(1 : ℤ)⟧ ⟶ G) ≫ i.hom := by
   let := hH
   let := cH
-  simp [biprodShiftIsoOfObjIso, biprodShiftIsoOfFunctorIso, Functor.biprodIsoOfAdditive]
+  simp [biprodShiftIsoOfObjIso, biprodShiftIsoOfFunctorIso, CategoryTheory.Functor.biprodIsoOfAdditive]
 
 /-! ### The step -/
 

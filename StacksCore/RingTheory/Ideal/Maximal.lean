@@ -13,6 +13,7 @@ see `StacksCore.RingTheory.LocalRing.MaximalIdeal.Basic`.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00E0 "2" Ideal.exists_maximal
 
 /-- A ring with a maximal ideal is nontrivial: a maximal ideal is proper, so `1 ∉ m`, and in
@@ -26,4 +27,5 @@ lemma Ideal.IsMaximal.nontrivial {R : Type*} [Semiring R] {m : Ideal R} (hm : m.
 `Ideal.exists_maximal` (Zorn); backwards is `Ideal.IsMaximal.nontrivial`. -/
 lemma Ideal.nontrivial_iff_exists_maximal {R : Type*} [Semiring R] :
     Nontrivial R ↔ ∃ m : Ideal R, m.IsMaximal :=
-  ⟨fun _ ↦ Ideal.exists_maximal R, fun ⟨_, hm⟩ ↦ hm.nontrivial⟩
+  ⟨fun _ ↦ Ideal.exists_maximal R, fun ⟨_, hm⟩ ↦ (IsMaximal.nontrivial hm)⟩
+end Stacks

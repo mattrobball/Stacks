@@ -19,7 +19,7 @@ the fixed stage (`RestrictHomDescent`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 open Stacks.Cohomology.DerivedPushforwardAssociativity (derivedPullbackCompIsoCanonical_assoc
@@ -330,52 +330,52 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{v, u} I)
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I)
 
 /-! ### Factorisations of the transition and projection morphisms -/
 
 /-- The transition morphism to a later stage lies over `X₀`: `f_{ji} ≫ f_{i0} = f_{j0}`. -/
-theorem transition_comp_toFixedStage {i j : D.LaterIndex} (h : i.val ≤ j.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.transition_comp_toFixedStage {i j : D.LaterIndex} (h : i.val ≤ j.val) :
     D.transition h ≫ D.toFixedStage i = D.toFixedStage j :=
   pullback.lift_fst _ _ _
 
 /-- The projection from the limit lies over `X₀`: `fᵢ ≫ f_{i0} = f₀`. -/
-theorem projection_comp_toFixedStage (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.projection_comp_toFixedStage (i : D.LaterIndex) :
     D.projection i ≫ D.toFixedStage i = D.limitToFixedStage :=
   pullback.lift_fst _ _ _
 
 /-- The transition morphism from a stage to itself is the identity. -/
-theorem transition_refl (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.transition_refl (i : D.LaterIndex) :
     D.transition (le_refl i.val) = 𝟙 (D.schemeAt i) := by
-  apply pullback.hom_ext <;> simp [transition]
+  apply pullback.hom_ext <;> simp [Stacks.AlgebraicGeometry.RelativeDescentSituation.transition]
 
 /-- The transition morphisms compose: `f_{kj} ≫ f_{ji} = f_{ki}`. -/
-theorem transition_comp_transition {i j k : D.LaterIndex} (hij : i.val ≤
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.transition_comp_transition {i j k : D.LaterIndex} (hij : i.val ≤
     j.val) (hjk : j.val ≤ k.val) :
     D.transition hjk ≫ D.transition hij = D.transition (hij.trans hjk) := by
   apply pullback.hom_ext
-  · simp only [transition, Category.assoc, pullback.lift_fst]
-  · simp only [transition, pullback.lift_snd, pullback.lift_snd_assoc, Category.assoc,
+  · simp only [Stacks.AlgebraicGeometry.RelativeDescentSituation.transition, Category.assoc, pullback.lift_fst]
+  · simp only [Stacks.AlgebraicGeometry.RelativeDescentSituation.transition, pullback.lift_snd, pullback.lift_snd_assoc, Category.assoc,
       ← Functor.map_comp]
     exact congrArg (fun m ↦ pullback.snd D.X₀.hom (D.baseMap k) ≫ D.descent.system.map m)
       (Subsingleton.elim _ _)
 
 /-- The projections from the limit are compatible with the transition morphisms:
 `fⱼ ≫ f_{ji} = fᵢ`. -/
-theorem projection_comp_transition {i j : D.LaterIndex} (h : i.val ≤ j.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.projection_comp_transition {i j : D.LaterIndex} (h : i.val ≤ j.val) :
     D.projection j ≫ D.transition h = D.projection i := by
   apply pullback.hom_ext
-  · simp only [transition, projection, Category.assoc, pullback.lift_fst]
-  · simp only [transition, projection, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
+  · simp only [Stacks.AlgebraicGeometry.RelativeDescentSituation.transition, Stacks.AlgebraicGeometry.RelativeDescentSituation.projection, Category.assoc, pullback.lift_fst]
+  · simp only [Stacks.AlgebraicGeometry.RelativeDescentSituation.transition, Stacks.AlgebraicGeometry.RelativeDescentSituation.projection, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
     exact congrArg (fun m ↦ pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base))
       ≫ m) (D.descent.limitCone.w (homOfLE h).op)
 
 /-- The fixed stage is a stage at or beyond itself. -/
-theorem nonempty_laterIndex : Nonempty D.LaterIndex :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.nonempty_laterIndex : Nonempty D.LaterIndex :=
   ⟨⟨D.descent.base, le_refl _⟩⟩
 
 /-- The stages at or beyond the fixed stage are directed. -/
-theorem isDirected_laterIndex : IsDirected D.LaterIndex (· ≤ ·) := by
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isDirected_laterIndex : IsDirected D.LaterIndex (· ≤ ·) := by
   constructor
   intro i j
   obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.val j.val
@@ -383,11 +383,11 @@ theorem isDirected_laterIndex : IsDirected D.LaterIndex (· ≤ ·) := by
 
 /-! ### The system of derived morphism sets -/
 
-variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- The transition map from `Hom_{D(𝒪_{Xᵢ})}(Lf_{i0}^*K₀, Lf_{i0}^*L₀)` to
 `Hom_{D(𝒪_{Xⱼ})}(Lf_{j0}^*K₀, Lf_{j0}^*L₀)` for `i ≤ j`, given by applying `Lf_{ji}^*`. -/
-def homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     (derivedPullback (D.toFixedStage j).toLRSHom.toShHom).obj K₀ ⟶
@@ -397,7 +397,7 @@ def homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
 
 /-- The comparison map from `Hom_{D(𝒪_{Xᵢ})}(Lf_{i0}^*K₀, Lf_{i0}^*L₀)` to
 `Hom_{D(𝒪_X)}(Lf₀^*K₀, Lf₀^*L₀)`, given by applying `Lfᵢ^*`. -/
-def homComparison (i : D.LaterIndex)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison (i : D.LaterIndex)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj K₀ ⟶
@@ -407,13 +407,13 @@ def homComparison (i : D.LaterIndex)
 
 /-- The transition map of the system of derived morphism sets at a stage to itself is the
 identity. -/
-theorem homTransition_refl (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_refl (i : D.LaterIndex) :
     D.homTransition K₀ L₀ (le_refl i.val) = id :=
   funext fun φ ↦ Stacks.DerivedPullback.schemeFactorHom_id (D.transition_refl i)
     (D.toFixedStage i) (D.transition_comp_toFixedStage (le_refl i.val)) K₀ L₀ φ
 
 /-- The transition maps of the system of derived morphism sets compose. -/
-theorem homTransition_homTransition {i j k : D.LaterIndex} (hij : i.val ≤
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_homTransition {i j k : D.LaterIndex} (hij : i.val ≤
     j.val) (hjk : j.val ≤ k.val)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
@@ -427,7 +427,7 @@ theorem homTransition_homTransition {i j k : D.LaterIndex} (hij : i.val ≤
 
 /-- The comparison maps of the system of derived morphism sets are compatible with its transition
 maps, so they define a map out of the colimit over the stages. -/
-theorem homComparison_homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     D.homComparison K₀ L₀ j (D.homTransition K₀ L₀ h φ) = D.homComparison K₀ L₀ i φ :=
@@ -439,7 +439,7 @@ theorem homComparison_homTransition {i j : D.LaterIndex} (h : i.val ≤ j.val)
 /-- Descent for derived morphism sets: every morphism `Lf₀^*K₀ ⟶ Lf₀^*L₀` is the comparison of a
 morphism at some stage, and two morphisms at a stage with the same comparison agree at some later
 stage. Equivalently `colim_i Hom_{D(𝒪_{Xᵢ})}(Kᵢ, Lᵢ) ⟶ Hom_{D(𝒪_X)}(K, L)` is bijective. -/
-def HomDescent : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.HomDescent : Prop :=
   (∀ ψ : (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj K₀ ⟶
         (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj L₀,
       ∃ (i : D.LaterIndex)
@@ -457,7 +457,7 @@ def HomDescent : Prop :=
 
 /-- The system `i ↦ Hom_{D(𝒪_{Xᵢ})}(Lf_{i0}^*K₀, Lf_{i0}^*L₀)` of derived morphism sets over the
 stages at or beyond the fixed stage, with transition maps `homTransition`. -/
-def homFunctor : D.LaterIndex ⥤ Type (u + 1) where
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homFunctor : D.LaterIndex ⥤ Type (u + 1) where
   obj i := (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
     (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀
   map h := TypeCat.ofHom (D.homTransition K₀ L₀ (leOfHom h))
@@ -470,7 +470,7 @@ def homFunctor : D.LaterIndex ⥤ Type (u + 1) where
 
 /-- The cocone on `homFunctor` with vertex `Hom_{D(𝒪_X)}(Lf₀^*K₀, Lf₀^*L₀)` whose leg at a stage
 is the comparison map `homComparison`. -/
-def homCocone : Cocone (D.homFunctor K₀ L₀) where
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homCocone : Cocone (D.homFunctor K₀ L₀) where
   pt := (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj K₀ ⟶
     (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj L₀
   ι :=
@@ -481,7 +481,7 @@ def homCocone : Cocone (D.homFunctor K₀ L₀) where
 
 /-- `HomDescent` holds exactly when the comparison maps exhibit `Hom_{D(𝒪_X)}(Lf₀^*K₀, Lf₀^*L₀)` as
 the colimit of the system of derived morphism sets over the stages at or beyond the fixed stage. -/
-theorem homDescent_iff_nonempty_isColimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_iff_nonempty_isColimit :
     D.HomDescent K₀ L₀ ↔ Nonempty (IsColimit (D.homCocone K₀ L₀)) := by
   have _ : Nonempty D.LaterIndex := D.nonempty_laterIndex
   have _ : IsDirected D.LaterIndex (· ≤ ·) := D.isDirected_laterIndex
@@ -505,8 +505,8 @@ theorem homDescent_iff_nonempty_isColimit :
 
 /-- The relative descent situation restricted to a quasi-compact open `U₀ ⊆ X₀`. The inverse system
 and its limit are unchanged, and `U₀ ⟶ S₀` is again flat of finite presentation. -/
-def restrict (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left)) :
-    RelativeDescentSituation.{v, u} I where
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left)) :
+    Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I where
   descent := D.descent
   X₀ := Over.mk (U₀.ι ≫ D.X₀.hom)
   flat := by
@@ -522,46 +522,46 @@ def restrict (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.le
       (inferInstance : QuasiCompact (U₀.ι ≫ D.X₀.hom)),
       (inferInstance : QuasiSeparated (U₀.ι ≫ D.X₀.hom))⟩
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
 variable (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
 
 /-- The restricted situation has the same inverse system, limit and fixed stage, hence the same
 stages at or beyond it. -/
-theorem restrict_descent : (D.restrict U₀ hU₀).descent = D.descent :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict_descent : (D.restrict U₀ hU₀).descent = D.descent :=
   rfl
 
 /-- The scheme over the fixed stage of the restricted situation is `U₀`. -/
-theorem restrict_X₀_left : (D.restrict U₀ hU₀).X₀.left = U₀.toScheme :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict_X₀_left : (D.restrict U₀ hU₀).X₀.left = U₀.toScheme :=
   rfl
 
 /-- The structure morphism of the restricted situation is `U₀ ⟶ X₀ ⟶ S₀`. -/
-theorem restrict_X₀_hom : (D.restrict U₀ hU₀).X₀.hom = U₀.ι ≫ D.X₀.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict_X₀_hom : (D.restrict U₀ hU₀).X₀.hom = U₀.ι ≫ D.X₀.hom :=
   rfl
 
 /-- The canonical morphism `Uᵢ = Sᵢ ×_{S₀} U₀ ⟶ Xᵢ = Sᵢ ×_{S₀} X₀`, the base change of the
 inclusion `U₀ ⟶ X₀` along `f_{i0}`. -/
-def restrictToAmbient (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient (i : D.LaterIndex) :
     (D.restrict U₀ hU₀).schemeAt i ⟶ D.schemeAt i :=
   (pullbackRightPullbackFstIso D.X₀.hom (D.baseMap i) U₀.ι).inv ≫
     pullback.snd U₀.ι (D.toFixedStage i)
 
 /-- The stage of the restricted situation is an open subscheme of the corresponding stage. -/
-instance isOpenImmersion_restrictToAmbient (i : D.LaterIndex) :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isOpenImmersion_restrictToAmbient (i : D.LaterIndex) :
     IsOpenImmersion (D.restrictToAmbient U₀ hU₀ i) := by
   change IsOpenImmersion ((pullbackRightPullbackFstIso D.X₀.hom (D.baseMap i) U₀.ι).inv ≫
     pullback.snd U₀.ι (D.toFixedStage i))
   infer_instance
 
 /-- The inclusion `Uᵢ ⟶ Xᵢ` lies over the inclusion `U₀ ⟶ X₀`. -/
-theorem restrictToAmbient_comp_toFixedStage (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient_comp_toFixedStage (i : D.LaterIndex) :
     D.restrictToAmbient U₀ hU₀ i ≫ D.toFixedStage i =
       (D.restrict U₀ hU₀).toFixedStage i ≫ U₀.ι :=
   (Category.assoc _ _ _).trans
     (pullbackRightPullbackFstIso_inv_snd_fst D.X₀.hom (D.baseMap i) U₀.ι)
 
 /-- The inclusion `Uᵢ ⟶ Xᵢ` is a morphism over `Sᵢ`. -/
-theorem restrictToAmbient_comp_snd (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient_comp_snd (i : D.LaterIndex) :
     D.restrictToAmbient U₀ hU₀ i ≫ pullback.snd D.X₀.hom (D.baseMap i) =
       pullback.snd (U₀.ι ≫ D.X₀.hom) (D.baseMap i) :=
   (Category.assoc _ _ _).trans
@@ -569,7 +569,7 @@ theorem restrictToAmbient_comp_snd (i : D.LaterIndex) :
 
 /-- The base change of an open inclusion `U ⟶ X` along `pullback.fst f g` has range the preimage
 of `U`. -/
-private theorem opensRange_pullbackRightPullbackFstIso_inv_comp_snd {S X Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_pullbackRightPullbackFstIso_inv_comp_snd {S X Y : Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (U : X.Opens) :
     ((pullbackRightPullbackFstIso f g U.ι).inv ≫ pullback.snd U.ι (pullback.fst f g)).opensRange =
       pullback.fst f g ⁻¹ᵁ U := by
@@ -578,18 +578,18 @@ private theorem opensRange_pullbackRightPullbackFstIso_inv_comp_snd {S X Y : Sch
   rwa [Scheme.Hom.opensRange_pullbackSnd, Scheme.Opens.opensRange_ι] at h
 
 /-- The stage of the restricted situation is the preimage of `U₀` in `Xᵢ`. -/
-theorem opensRange_restrictToAmbient (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToAmbient (i : D.LaterIndex) :
     (D.restrictToAmbient U₀ hU₀ i).opensRange = D.toFixedStage i ⁻¹ᵁ U₀ :=
-  opensRange_pullbackRightPullbackFstIso_inv_comp_snd D.X₀.hom (D.baseMap i) U₀
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_pullbackRightPullbackFstIso_inv_comp_snd D.X₀.hom (D.baseMap i) U₀
 
 /-- The canonical morphism `U = S ×_{S₀} U₀ ⟶ X = S ×_{S₀} X₀`, the base change of the inclusion
 `U₀ ⟶ X₀` along `f₀`. -/
-def restrictToAmbientLimit : (D.restrict U₀ hU₀).limitScheme ⟶ D.limitScheme :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbientLimit : (D.restrict U₀ hU₀).limitScheme ⟶ D.limitScheme :=
   (pullbackRightPullbackFstIso D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)) U₀.ι).inv ≫
     pullback.snd U₀.ι D.limitToFixedStage
 
 /-- The limit of the restricted situation is an open subscheme of the limit. -/
-instance isOpenImmersion_restrictToAmbientLimit :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isOpenImmersion_restrictToAmbientLimit :
     IsOpenImmersion (D.restrictToAmbientLimit U₀ hU₀) := by
   change IsOpenImmersion ((pullbackRightPullbackFstIso D.X₀.hom
       (D.descent.limitCone.π.app (op D.descent.base)) U₀.ι).inv ≫
@@ -597,14 +597,14 @@ instance isOpenImmersion_restrictToAmbientLimit :
   infer_instance
 
 /-- The inclusion `U ⟶ X` lies over the inclusion `U₀ ⟶ X₀`. -/
-theorem restrictToAmbientLimit_comp_limitToFixedStage :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbientLimit_comp_limitToFixedStage :
     D.restrictToAmbientLimit U₀ hU₀ ≫ D.limitToFixedStage =
       (D.restrict U₀ hU₀).limitToFixedStage ≫ U₀.ι :=
   (Category.assoc _ _ _).trans (pullbackRightPullbackFstIso_inv_snd_fst D.X₀.hom
     (D.descent.limitCone.π.app (op D.descent.base)) U₀.ι)
 
 /-- The inclusion `U ⟶ X` is a morphism over `S`. -/
-theorem restrictToAmbientLimit_comp_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbientLimit_comp_snd :
     D.restrictToAmbientLimit U₀ hU₀ ≫
         pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)) =
       pullback.snd (U₀.ι ≫ D.X₀.hom) (D.descent.limitCone.π.app (op D.descent.base)) :=
@@ -612,13 +612,13 @@ theorem restrictToAmbientLimit_comp_snd :
     (D.descent.limitCone.π.app (op D.descent.base)) U₀.ι)
 
 /-- The limit of the restricted situation is the preimage of `U₀` in `X`. -/
-theorem opensRange_restrictToAmbientLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToAmbientLimit :
     (D.restrictToAmbientLimit U₀ hU₀).opensRange = D.limitToFixedStage ⁻¹ᵁ U₀ :=
-  opensRange_pullbackRightPullbackFstIso_inv_comp_snd D.X₀.hom
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_pullbackRightPullbackFstIso_inv_comp_snd D.X₀.hom
     (D.descent.limitCone.π.app (op D.descent.base)) U₀
 
 /-- The inclusions `Uᵢ ⟶ Xᵢ` are compatible with the transition morphisms. -/
-theorem restrictToAmbient_transition {i j : D.LaterIndex} (h : i.val ≤ j.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient_transition {i j : D.LaterIndex} (h : i.val ≤ j.val) :
     (D.restrict U₀ hU₀).transition h ≫ D.restrictToAmbient U₀ hU₀ i =
       D.restrictToAmbient U₀ hU₀ j ≫ D.transition h := by
   apply pullback.hom_ext
@@ -633,7 +633,7 @@ theorem restrictToAmbient_transition {i j : D.LaterIndex} (h : i.val ≤ j.val) 
     exact pullback.lift_snd _ _ _
 
 /-- The inclusions `Uᵢ ⟶ Xᵢ` and `U ⟶ X` are compatible with the projections from the limit. -/
-theorem restrictToAmbient_projection (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient_projection (i : D.LaterIndex) :
     (D.restrict U₀ hU₀).projection i ≫ D.restrictToAmbient U₀ hU₀ i =
       D.restrictToAmbientLimit U₀ hU₀ ≫ D.projection i := by
   apply pullback.hom_ext
@@ -653,7 +653,7 @@ theorem restrictToAmbient_projection (i : D.LaterIndex) :
 /-- The derived pullback to a stage commutes with restriction to a quasi-compact open. The derived
 pullback along `f_{i0} : Uᵢ ⟶ U₀` of the restriction to `U₀` of an object of `D(𝒪_{X₀})` is its
 derived pullback along `f_{i0} : Xᵢ ⟶ X₀` restricted to `Uᵢ`. -/
-def restrictDerivedPullbackIso (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictDerivedPullbackIso (i : D.LaterIndex) :
     derivedPullback U₀.ι.toLRSHom.toShHom ⋙
         derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom ≅
       derivedPullback (D.toFixedStage i).toLRSHom.toShHom ⋙
@@ -664,7 +664,7 @@ def restrictDerivedPullbackIso (i : D.LaterIndex) :
 /-- The derived pullback to the limit commutes with restriction to a quasi-compact open. The
 derived pullback along `f₀ : U ⟶ U₀` of the restriction to `U₀` of an object of `D(𝒪_{X₀})` is its
 derived pullback along `f₀ : X ⟶ X₀` restricted to `U`. -/
-def restrictDerivedPullbackLimitIso :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictDerivedPullbackLimitIso :
     derivedPullback U₀.ι.toLRSHom.toShHom ⋙
         derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom ≅
       derivedPullback D.limitToFixedStage.toLRSHom.toShHom ⋙
@@ -676,7 +676,7 @@ def restrictDerivedPullbackLimitIso :
 /-- Restriction to `Uᵢ` on derived morphism sets, from `Hom_{D(𝒪_{Xᵢ})}(Lf_{i0}^*K₀, Lf_{i0}^*L₀)`
 to `Hom_{D(𝒪_{Uᵢ})}(Lf_{i0}^*(K₀|_{U₀}), Lf_{i0}^*(L₀|_{U₀}))`: apply the derived pullback along
 `Uᵢ ⟶ Xᵢ` and transport along `restrictDerivedPullbackIso`. -/
-def homRestrictToOpen (i : D.LaterIndex)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToOpen (i : D.LaterIndex)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -690,7 +690,7 @@ def homRestrictToOpen (i : D.LaterIndex)
 /-- Restriction to `U` on derived morphism sets,
 `Hom_{D(𝒪_X)}(Lf₀^*K₀, Lf₀^*L₀) ⟶ Hom_{D(𝒪_U)}(Lf₀^*(K₀|_{U₀}), Lf₀^*(L₀|_{U₀}))`: apply the
 derived pullback along `U ⟶ X` and transport along `restrictDerivedPullbackLimitIso`. -/
-def homRestrictToOpenLimit
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToOpenLimit
     (φ : (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj L₀) :
     (derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom).obj
@@ -703,7 +703,7 @@ def homRestrictToOpenLimit
 
 /-- Restriction to `U₀` is a map of systems of derived morphism sets. It commutes with the
 transition maps of the ambient situation and of the restricted one. -/
-theorem homTransition_homRestrictToOpen {i j : D.LaterIndex} (h : i.val ≤ j.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_homRestrictToOpen {i j : D.LaterIndex} (h : i.val ≤ j.val)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     (D.restrict U₀ hU₀).homTransition ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
@@ -721,7 +721,7 @@ theorem homTransition_homRestrictToOpen {i j : D.LaterIndex} (h : i.val ≤ j.va
 
 /-- Restriction to `U₀` is a map of cocones on the systems of derived morphism sets. It commutes
 with the comparison maps to the limit of the ambient situation and of the restricted one. -/
-theorem homComparison_homRestrictToOpen (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_homRestrictToOpen (i : D.LaterIndex)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     (D.restrict U₀ hU₀).homComparison ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
@@ -739,7 +739,7 @@ theorem homComparison_homRestrictToOpen (i : D.LaterIndex)
 
 /-- Restriction to `U₀` as a morphism of the systems of derived morphism sets over the stages at
 or beyond the fixed stage. -/
-def homFunctorRestrictToOpen :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homFunctorRestrictToOpen :
     D.homFunctor K₀ L₀ ⟶ (D.restrict U₀ hU₀).homFunctor
       ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
       ((derivedPullback U₀.ι.toLRSHom.toShHom).obj L₀) where
@@ -751,14 +751,14 @@ def homFunctorRestrictToOpen :
 /-- `HomDescent` for the restriction to a quasi-compact open `U₀ ⊆ X₀`, as a predicate on `U₀`: the
 morphism sets between the derived pullbacks of `K₀|_{U₀}` and `L₀|_{U₀}` over the stages at or
 beyond the fixed stage have colimit the morphism set over `U`. -/
-def RestrictHomDescent : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.RestrictHomDescent : Prop :=
   (D.restrict U₀ hU₀).HomDescent ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
     ((derivedPullback U₀.ι.toLRSHom.toShHom).obj L₀)
 
 /-- `RestrictHomDescent` holds exactly when the comparison maps exhibit
 `Hom_{D(𝒪_U)}(Lf₀^*(K₀|_{U₀}), Lf₀^*(L₀|_{U₀}))` as the colimit of the system of derived
 morphism sets of the restricted situation. -/
-theorem restrictHomDescent_iff_nonempty_isColimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_iff_nonempty_isColimit :
     D.RestrictHomDescent K₀ L₀ U₀ hU₀ ↔
       Nonempty (IsColimit ((D.restrict U₀ hU₀).homCocone
         ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)

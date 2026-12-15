@@ -110,8 +110,8 @@ theorem tensorPowerSystem_map_succ (F : X.Modules) (s : F.sections) (n : ℕ) :
 
 section Restrict
 
-variable [IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules) (V : X.Opens)
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules) (V : X.Opens)
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (s : F.sections)

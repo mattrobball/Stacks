@@ -39,15 +39,17 @@ point of the composite differing by `CategoryTheory.Over.w g`, in the type of th
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For an object `U` of the big fppf site over `S`, an algebraically closed field `Ω` whose
 spectrum the site contains, a morphism `tb : Spec Ω ⟶ S` and a morphism of schemes
@@ -55,8 +57,8 @@ spectrum the site contains, a morphism `tb : Spec Ω ⟶ S` and a morphism of sc
 structure morphism to `S` is `tb` and whose section is `σ`. -/
 @[stacks 0486 "part (1): a geometric point of a representable algebraic space"]
 def geometricPointOfSpecHom (U : BigFppfOver B S hS) {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
-    (hΩ : B.Contains (Spec (.of Ω))) (tb : Spec (.of Ω) ⟶ S)
-    (σ : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω))) (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σ : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (hσ : σ ≫ B.inclusion.map U.hom = tb) :
     GeometricPoint B S hS (yoneda.obj U) :=
   ⟨{ carrier := Ω
@@ -67,8 +69,8 @@ def geometricPointOfSpecHom (U : BigFppfOver B S hS) {Ω : Type u} [Field Ω] [I
 /-- The morphism of schemes underlying the section of
 `AlgebraicGeometry.Space.geometricPointOfSpecHom` is the morphism it was built from. -/
 theorem toScheme_map_geometricPointOfSpecHom_value (U : BigFppfOver B S hS) {Ω : Type u}
-    [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω))) (tb : Spec (.of Ω) ⟶ S)
-    (σ : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω))) (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σ : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (hσ : σ ≫ B.inclusion.map U.hom = tb) :
     (BigFppfOver.toScheme B S hS).map
         (geometricPointOfSpecHom B S hS U hΩ tb σ hσ).val.value = σ :=
@@ -78,8 +80,8 @@ theorem toScheme_map_geometricPointOfSpecHom_value (U : BigFppfOver B S hS) {Ω 
 `AlgebraicGeometry.Space.geometricPointOfSpecHom` is the image of the closed point of
 `Spec Ω`. -/
 theorem chartPoint_geometricPointOfSpecHom (U : BigFppfOver B S hS) {Ω : Type u}
-    [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω))) (tb : Spec (.of Ω) ⟶ S)
-    (σ : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω))) (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σ : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (hσ : σ ≫ B.inclusion.map U.hom = tb) :
     chartPoint B S hS (yoneda.obj U)
         (yonedaIdentityNeighborhood U (geometricPointOfSpecHom B S hS U hΩ tb σ hσ)) =
@@ -90,9 +92,9 @@ theorem chartPoint_geometricPointOfSpecHom (U : BigFppfOver B S hS) {Ω : Type u
 `AlgebraicGeometry.Space.geometricPointOfSpecHom` of `σ` under `yoneda.map g` is the geometric
 point of the composite `σ ≫ g`, with the same structure morphism to the base. -/
 theorem geometricPointMap_geometricPointOfSpecHom {U W : BigFppfOver B S hS} (g : U ⟶ W)
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω)))
-    (tb : Spec (.of Ω) ⟶ S)
-    (σ : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω)))
+    (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σ : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (hσ : σ ≫ B.inclusion.map U.hom = tb)
     (hσ' : (σ ≫ (BigFppfOver.toScheme B S hS).map g) ≫ B.inclusion.map W.hom = tb) :
     geometricPointMap (yoneda.map g) (geometricPointOfSpecHom B S hS U hΩ tb σ hσ) =
@@ -103,3 +105,4 @@ theorem geometricPointMap_geometricPointOfSpecHom {U W : BigFppfOver B S hS} (g 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

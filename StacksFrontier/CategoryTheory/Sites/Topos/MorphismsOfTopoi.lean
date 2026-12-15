@@ -134,25 +134,25 @@ private lemma pullback_mem_of_functorPushforward {X U : C} {S : Sieve X} (a : U 
 and with `G(i) ↦ h_i^#`, then `G` is locally full. -/
 private lemma imageSieve_mem_of_hat
     (hat : ∀ U V : C, (G.obj U ⟶ G.obj V) ≃
-      ((Sheaf.sheafifiedYoneda J).obj U ⟶ (Sheaf.sheafifiedYoneda J).obj V))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V))
     (hcomp : ∀ {U V W : C} (g : G.obj U ⟶ G.obj V) (h : G.obj V ⟶ G.obj W),
       hat U W (g ≫ h) = hat U V g ≫ hat V W h)
-    (hmap : ∀ {U V : C} (i : U ⟶ V), hat U V (G.map i) = (Sheaf.sheafifiedYoneda J).map i)
+    (hmap : ∀ {U V : C} (i : U ⟶ V), hat U V (G.map i) = (CategoryTheory.Sheaf.sheafifiedYoneda J).map i)
     {U V : C} (g : G.obj U ⟶ G.obj V) : G.imageSieve g ∈ J U := by
   have h : G.imageSieve g =
       Presheaf.imageSieve (toSheafify J (uliftYoneda.{u}.obj V))
-        (Sheaf.sectionEquiv J (hat U V g)) := by
+        (CategoryTheory.Sheaf.sectionEquiv J (hat U V g)) := by
     ext W i
     constructor
     · rintro ⟨l, hl⟩
       refine ⟨ULift.up l, ?_⟩
-      rw [← Sheaf.sectionEquiv_sheafifiedYoneda_map, ← hmap, hl, hcomp, hmap,
-        Sheaf.sectionEquiv_map_comp]
+      rw [← CategoryTheory.Sheaf.sectionEquiv_sheafifiedYoneda_map, ← hmap, hl, hcomp, hmap,
+        CategoryTheory.Sheaf.sectionEquiv_map_comp]
       rfl
     · rintro ⟨t, ht⟩
-      refine ⟨t.down, (hat W V).injective ((Sheaf.sectionEquiv J).injective ?_)⟩
-      rw [hmap, hcomp, hmap, Sheaf.sectionEquiv_sheafifiedYoneda_map,
-        Sheaf.sectionEquiv_map_comp]
+      refine ⟨t.down, (hat W V).injective ((CategoryTheory.Sheaf.sectionEquiv J).injective ?_)⟩
+      rw [hmap, hcomp, hmap, CategoryTheory.Sheaf.sectionEquiv_sheafifiedYoneda_map,
+        CategoryTheory.Sheaf.sectionEquiv_map_comp]
       exact ht
   rw [h]
   exact Presheaf.imageSieve_mem J _ _
@@ -160,15 +160,15 @@ private lemma imageSieve_mem_of_hat
 /-- Under the hypotheses of `imageSieve_mem_of_hat`, `G` is locally faithful. -/
 private lemma equalizer_mem_of_hat
     (hat : ∀ U V : C, (G.obj U ⟶ G.obj V) ≃
-      ((Sheaf.sheafifiedYoneda J).obj U ⟶ (Sheaf.sheafifiedYoneda J).obj V))
-    (hmap : ∀ {U V : C} (i : U ⟶ V), hat U V (G.map i) = (Sheaf.sheafifiedYoneda J).map i)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V))
+    (hmap : ∀ {U V : C} (i : U ⟶ V), hat U V (G.map i) = (CategoryTheory.Sheaf.sheafifiedYoneda J).map i)
     {U V : C} (a b : U ⟶ V) (h : G.map a = G.map b) :
     Sieve.equalizer a b ∈ J U := by
   refine J.superset_covering (fun W i hi => congrArg ULift.down hi)
     (Presheaf.equalizerSieve_mem J (toSheafify J (uliftYoneda.{u}.obj V))
       (ULift.up a : (uliftYoneda.{u}.obj V).obj (op U))
       (ULift.up b : (uliftYoneda.{u}.obj V).obj (op U)) ?_)
-  rw [← Sheaf.sectionEquiv_sheafifiedYoneda_map, ← Sheaf.sectionEquiv_sheafifiedYoneda_map,
+  rw [← CategoryTheory.Sheaf.sectionEquiv_sheafifiedYoneda_map, ← CategoryTheory.Sheaf.sectionEquiv_sheafifiedYoneda_map,
     ← hmap, ← hmap, h]
 
 end Reflects
@@ -256,7 +256,7 @@ section Site
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {D : Type max u v}
   [SmallCategory D] {ι : D ⥤ Sheaf J (Type max u v)} [ι.Full] [ι.Faithful] {v : C ⥤ D}
-  (e : v ⋙ ι ≅ Sheaf.sheafifiedYoneda J)
+  (e : v ⋙ ι ≅ CategoryTheory.Sheaf.sheafifiedYoneda J)
 
 /-- `v` is cover-dense. -/
 private lemma isCoverDense (J : GrothendieckTopology C) (v : C ⥤ D) : v.IsCoverDense (top J v)
@@ -284,8 +284,8 @@ private lemma isCocontinuous (J : GrothendieckTopology C) (v : C ⥤ D) :
 /-- Yoneda for sheaves on the subcategory: the morphisms `v(U) ⟶ X` of `C'` are the sections of
 `ι(X)` over `U`. -/
 private noncomputable def hom (X : D) (U : C) : (v.obj U ⟶ X) ≃ (ι.obj X).obj.obj (op U) where
-  toFun g := Sheaf.sectionEquiv J (e.inv.app U ≫ ι.map g)
-  invFun s := ι.preimage (e.hom.app U ≫ (Sheaf.sectionEquiv J).symm s)
+  toFun g := CategoryTheory.Sheaf.sectionEquiv J (e.inv.app U ≫ ι.map g)
+  invFun s := ι.preimage (e.hom.app U ≫ (CategoryTheory.Sheaf.sectionEquiv J).symm s)
   left_inv g :=
     ι.map_injective
       (by rw [Functor.map_preimage, Equiv.symm_apply_apply, Iso.hom_inv_id_app_assoc])
@@ -294,31 +294,31 @@ private noncomputable def hom (X : D) (U : C) : (v.obj U ⟶ X) ≃ (ι.obj X).o
     rw [Functor.map_preimage, Iso.inv_hom_id_app_assoc, Equiv.apply_symm_apply]
 
 private lemma hom_apply {X : D} {U : C} (g : v.obj U ⟶ X) :
-    hom e X U g = Sheaf.sectionEquiv J (e.inv.app U ≫ ι.map g) :=
+    hom e X U g = CategoryTheory.Sheaf.sectionEquiv J (e.inv.app U ≫ ι.map g) :=
   rfl
 
 /-- Restricting the section of `ι(X)` attached to `g : v(U) ⟶ X` along `i : U' ⟶ U` gives the
 section attached to `v(i) ≫ g`. -/
 private lemma hom_map {X : D} {U U' : C} (i : U' ⟶ U) (g : v.obj U ⟶ X) :
     (ι.obj X).obj.map i.op (hom e X U g) = hom e X U' (v.map i ≫ g) := by
-  rw [hom_apply, hom_apply, ← Sheaf.sectionEquiv_map_comp,
+  rw [hom_apply, hom_apply, ← CategoryTheory.Sheaf.sectionEquiv_map_comp,
     show ι.map (v.map i ≫ g) = ι.map (v.map i) ≫ ι.map g from ι.map_comp _ _]
   congr 1
-  have h : (Sheaf.sheafifiedYoneda J).map i ≫ e.inv.app U = e.inv.app U' ≫ ι.map (v.map i) :=
+  have h : (CategoryTheory.Sheaf.sheafifiedYoneda J).map i ≫ e.inv.app U = e.inv.app U' ≫ ι.map (v.map i) :=
     e.inv.naturality i
   rw [← Category.assoc, h, Category.assoc]
 
 /-- Composing `g : v(U) ⟶ X` with `k : X ⟶ X'` acts on the corresponding sections by `ι(k)`. -/
 private lemma hom_comp {X X' : D} (k : X ⟶ X') {U : C} (g : v.obj U ⟶ X) :
     (ι.map k).hom.app (op U) (hom e X U g) = hom e X' U (g ≫ k) := by
-  rw [hom_apply, hom_apply, ← Sheaf.sectionEquiv_comp, ι.map_comp, Category.assoc]
+  rw [hom_apply, hom_apply, ← CategoryTheory.Sheaf.sectionEquiv_comp, ι.map_comp, Category.assoc]
 
 /-! ### `v` is locally fully faithful -/
 
 /-- The bijection between morphisms `v(U) ⟶ v(V)` of `C'` and morphisms `h_U^# ⟶ h_V^#` of
 sheafified representables. -/
 private noncomputable def hat (U V : C) :
-    (v.obj U ⟶ v.obj V) ≃ ((Sheaf.sheafifiedYoneda J).obj U ⟶ (Sheaf.sheafifiedYoneda J).obj V) :=
+    (v.obj U ⟶ v.obj V) ≃ ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V) :=
   (Functor.FullyFaithful.ofFullyFaithful ι).homEquiv.trans ((e.app U).homCongr (e.app V))
 
 private lemma hat_apply {U V : C} (g : v.obj U ⟶ v.obj V) :
@@ -333,7 +333,7 @@ private lemma hat_comp {U V W : C} (g : v.obj U ⟶ v.obj V) (h : v.obj V ⟶ v.
 
 /-- `hat` takes `v(i)` to `h_i^#`. -/
 private lemma hat_v_map {U V : C} (i : U ⟶ V) :
-    hat e U V (v.map i) = (Sheaf.sheafifiedYoneda J).map i := by
+    hat e U V (v.map i) = (CategoryTheory.Sheaf.sheafifiedYoneda J).map i := by
   rw [hat_apply, show ι.map (v.map i) = (v ⋙ ι).map i from rfl, e.hom.naturality i, ←
     Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
 
@@ -763,10 +763,10 @@ of sheaves. Then
   is a surjection of sheaves; that site is subcanonical, `U ↦ h_U^#` is a special cocontinuous
   functor, and the induced equivalence of topoi matches the representables of the two sides. This
   is all five conclusions, with (5) stated for every object of the subcategory."]
-public theorem exists_isDenseSubsite_subcanonical {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) {D : Type max u v} [SmallCategory D]
     (ι : D ⥤ Sheaf J (Type max u v)) [ι.Full] [ι.Faithful] [HasPullbacks D]
-    [PreservesLimitsOfShape WalkingCospan ι] (v : C ⥤ D) (e : v ⋙ ι ≅ Sheaf.sheafifiedYoneda J) :
+    [PreservesLimitsOfShape WalkingCospan ι] (v : C ⥤ D) (e : v ⋙ ι ≅ Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J) :
     ∃ K : GrothendieckTopology D,
       (∀ {X : D} {α : Type max u v} (Y : α → D) (p : ∀ a, Y a ⟶ X) {c : Cofan fun a ↦ ι.obj (Y a)}
           (hc : IsColimit c),
@@ -844,8 +844,8 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₁} [Category.{v₁} D]
 inverse images `f⁻¹h_V^#` for `V` in `D`. -/
 @[reducible]
 private noncomputable def emb : ULift.{v₁} (C ⊕ D) → Sheaf J (Type max u₁ v₁)
-  | ⟨.inl U⟩ => (Sheaf.sheafifiedYoneda J).obj U
-  | ⟨.inr V⟩ => f.inverseImage.obj ((Sheaf.sheafifiedYoneda K).obj V)
+  | ⟨.inl U⟩ => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U
+  | ⟨.inr V⟩ => f.inverseImage.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V)
 
 /-- The site `C'`: the full subcategory of `Sh(C)` on the objects `emb f`. -/
 private noncomputable abbrev Site : Type max u₁ v₁ :=
@@ -858,14 +858,14 @@ private noncomputable abbrev incl : Site f ⥤ Sheaf J (Type max u₁ v₁) :=
 /-- The functor `v : C ⥤ C'`, `U ↦ h_U^#`. -/
 private noncomputable def vv : C ⥤ Site f where
   obj U := ULift.up (Sum.inl U)
-  map i := InducedCategory.homMk ((Sheaf.sheafifiedYoneda J).map i)
-  map_id U := InducedCategory.hom_ext ((Sheaf.sheafifiedYoneda J).map_id U)
-  map_comp i j := InducedCategory.hom_ext ((Sheaf.sheafifiedYoneda J).map_comp i j)
+  map i := InducedCategory.homMk ((CategoryTheory.Sheaf.sheafifiedYoneda J).map i)
+  map_id U := InducedCategory.hom_ext ((CategoryTheory.Sheaf.sheafifiedYoneda J).map_id U)
+  map_comp i j := InducedCategory.hom_ext ((CategoryTheory.Sheaf.sheafifiedYoneda J).map_comp i j)
 
 /-- The functor `u : D ⥤ C'`, `V ↦ f⁻¹h_V^#`. -/
 private noncomputable def uu : D ⥤ Site f where
   obj V := ULift.up (Sum.inr V)
-  map k := InducedCategory.homMk (f.inverseImage.map ((Sheaf.sheafifiedYoneda K).map k))
+  map k := InducedCategory.homMk (f.inverseImage.map ((CategoryTheory.Sheaf.sheafifiedYoneda K).map k))
   map_id V := by
     apply InducedCategory.hom_ext
     rw [InducedCategory.homMk_hom, InducedCategory.id_hom, CategoryTheory.Functor.map_id,
@@ -929,13 +929,13 @@ private lemma isDenseSubsite_vv : (vv f).IsDenseSubsite J (top f)
 
 /-! ### `u` commutes with fibre products and with the final object -/
 
-private lemma uu_comp_incl : uu f ⋙ incl f = Sheaf.sheafifiedYoneda K ⋙ f.inverseImage :=
+private lemma uu_comp_incl : uu f ⋙ incl f = CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ f.inverseImage :=
   rfl
 
 /-- `u` preserves finite limits, in particular fibre products and the final object. -/
 private lemma preservesFiniteLimits_uu : PreservesFiniteLimits (uu f) := by
   have : PreservesFiniteLimits f.inverseImage := f.preservesFiniteLimits
-  have : PreservesFiniteLimits (Sheaf.sheafifiedYoneda K) :=
+  have : PreservesFiniteLimits (CategoryTheory.Sheaf.sheafifiedYoneda K) :=
     inferInstanceAs (PreservesFiniteLimits (uliftYoneda.{u₁} ⋙ presheafToSheaf K _))
   have : PreservesFiniteLimits (uu f ⋙ incl f) := by
     rw [uu_comp_incl]
@@ -947,35 +947,35 @@ private lemma preservesFiniteLimits_uu : PreservesFiniteLimits (uu f) := by
 /-- Restricting a section of `f_*H` along `k : V' ⟶ V` corresponds, under the adjunction
 `f⁻¹ ⊣ f_*` followed by Yoneda for sheaves on `D`, to precomposition with `f⁻¹h_k^#`. -/
 private lemma sectionEquiv_homEquiv_map_comp {H : Sheaf J (Type max u₁ v₁)} {V V' : D} (k : V' ⟶ V)
-    (φ : f.inverseImage.obj ((Sheaf.sheafifiedYoneda K).obj V) ⟶ H) :
-    Sheaf.sectionEquiv K
-        (f.adj.homEquiv ((Sheaf.sheafifiedYoneda K).obj V') H
-          (f.inverseImage.map ((Sheaf.sheafifiedYoneda K).map k) ≫ φ)) =
+    (φ : f.inverseImage.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) ⟶ H) :
+    CategoryTheory.Sheaf.sectionEquiv K
+        (f.adj.homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V') H
+          (f.inverseImage.map ((CategoryTheory.Sheaf.sheafifiedYoneda K).map k) ≫ φ)) =
       (f.pushforward.obj H).obj.map k.op
-        (Sheaf.sectionEquiv K (f.adj.homEquiv ((Sheaf.sheafifiedYoneda K).obj V) H φ)) := by
-  rw [Adjunction.homEquiv_naturality_left, Sheaf.sectionEquiv_map_comp]
+        (CategoryTheory.Sheaf.sectionEquiv K (f.adj.homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) H φ)) := by
+  rw [Adjunction.homEquiv_naturality_left, CategoryTheory.Sheaf.sectionEquiv_map_comp]
 
 /-- The action of `ψ : H ⟶ H'` on the sections of `f_*H` corresponds, under the same
 identification, to postcomposition with `ψ`. -/
 private lemma sectionEquiv_homEquiv_comp {H H' : Sheaf J (Type max u₁ v₁)} (ψ : H ⟶ H') {V : D}
-    (φ : f.inverseImage.obj ((Sheaf.sheafifiedYoneda K).obj V) ⟶ H) :
-    Sheaf.sectionEquiv K (f.adj.homEquiv ((Sheaf.sheafifiedYoneda K).obj V) H' (φ ≫ ψ)) =
+    (φ : f.inverseImage.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) ⟶ H) :
+    CategoryTheory.Sheaf.sectionEquiv K (f.adj.homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) H' (φ ≫ ψ)) =
       (f.pushforward.map ψ).hom.app (op V)
-        (Sheaf.sectionEquiv K (f.adj.homEquiv ((Sheaf.sheafifiedYoneda K).obj V) H φ)) := by
-  rw [Adjunction.homEquiv_naturality_right, Sheaf.sectionEquiv_comp]
+        (CategoryTheory.Sheaf.sectionEquiv K (f.adj.homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V) H φ)) := by
+  rw [Adjunction.homEquiv_naturality_right, CategoryTheory.Sheaf.sectionEquiv_comp]
 
 /-- Yoneda for sheaves on `D` together with the adjunction `f⁻¹ ⊣ f_*`: the presheaf
 `V ↦ Mor_{Sh(C)}(f⁻¹h_V^#, H)` on `D` is `f_*H`, naturally in the sheaf `H` on `C`. -/
 private noncomputable def natB :
-    yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (Sheaf.sheafifiedYoneda K ⋙ f.inverseImage).op ≅
+    yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (CategoryTheory.Sheaf.sheafifiedYoneda K ⋙ f.inverseImage).op ≅
       f.pushforward ⋙ sheafToPresheaf K (Type max u₁ v₁) :=
   NatIso.ofComponents
     (fun H =>
       NatIso.ofComponents
         (fun V =>
           Equiv.toIso
-            ((f.adj.homEquiv ((Sheaf.sheafifiedYoneda K).obj V.unop) H).trans
-              (Sheaf.sectionEquiv K)))
+            ((f.adj.homEquiv ((CategoryTheory.Sheaf.sheafifiedYoneda K).obj V.unop) H).trans
+              (CategoryTheory.Sheaf.sectionEquiv K)))
         (by
           intro V V' k
           ext φ
@@ -999,7 +999,7 @@ private noncomputable abbrev gStar : Sheaf J (Type max u₁ v₁) ⥤ Sheaf (top
 
 omit inst in
 /-- The functor `v : C ⥤ C'` followed by the inclusion is `U ↦ h_U^#`. -/
-private noncomputable def vvIncl : vv f ⋙ incl f ≅ Sheaf.sheafifiedYoneda J := Iso.refl _
+private noncomputable def vvIncl : vv f ⋙ incl f ≅ CategoryTheory.Sheaf.sheafifiedYoneda J := Iso.refl _
 
 /-- `bigEquiv` as a natural isomorphism in both variables. -/
 private noncomputable def natA :
@@ -1030,7 +1030,7 @@ private noncomputable def Phi :
       Functor.isoWhiskerLeft (gInv f) (natB f) ≪≫
       (Functor.associator (gInv f) f.pushforward (sheafToPresheaf K (Type max u₁ v₁))).symm)
 
-private lemma isMorphismOfSites_uu : _root_.IsMorphismOfSites.{max u₁ v₁} (uu f) K (top f) := by
+private lemma isMorphismOfSites_uu : IsMorphismOfSites.{max u₁ v₁} (uu f) K (top f) := by
   let := isContinuous_uu f
   let e := (gInv f).asEquivalence
   have hadj : f.inverseImage ⋙ e.inverse ⊣ gInv f ⋙ f.pushforward := f.adj.comp e.symm.toAdjunction
@@ -1078,12 +1078,12 @@ of topoi. Then there are a site `(C', J')` and functors `v : C ⥤ C'` and `u : 
 @[stacks 03A2 "Every morphism of topoi is the composition of the equivalence induced by a special
   cocontinuous functor with the morphism of topoi induced by a morphism of sites. The conclusion
   also records, from Stacks 03CJ, that `u` preserves the final object."]
-public theorem exists_isDenseSubsite_isMorphismOfSites_pushforward_iso {C : Type u₁}
+public theorem _root_.Stacks.MorphismOfTopoi.exists_isDenseSubsite_isMorphismOfSites_pushforward_iso {C : Type u₁}
     [Category.{v₁} C] {D : Type u₁} [Category.{v₁} D] {J : GrothendieckTopology C}
     {K : GrothendieckTopology D}
-    (f : MorphismOfTopoi (Sheaf J (Type max u₁ v₁)) (Sheaf K (Type max u₁ v₁))) :
+    (f : Stacks.MorphismOfTopoi (Sheaf J (Type max u₁ v₁)) (Sheaf K (Type max u₁ v₁))) :
     ∃ (C' : Type max u₁ v₁) (_ : SmallCategory C') (J' : GrothendieckTopology C') (v : C ⥤ C') (u :
-      D ⥤ C') (_ : v.IsDenseSubsite J J') (_ : _root_.IsMorphismOfSites.{max u₁ v₁} u K J'),
+      D ⥤ C') (_ : v.IsDenseSubsite J J') (_ : Stacks.IsMorphismOfSites.{max u₁ v₁} u K J'),
       PreservesLimitsOfShape WalkingCospan u ∧
         PreservesLimitsOfShape (Discrete PEmpty.{1}) u ∧
           Nonempty
@@ -1345,7 +1345,7 @@ private noncomputable abbrev adjG : gInv F ⊣ gStar F :=
 
 omit inst in
 /-- The functor `G : C ⥤ D` followed by the inclusion is `U ↦ h_U^#`. -/
-private noncomputable def vvIncl : vv F ⋙ incl F ≅ Sheaf.sheafifiedYoneda J := Iso.refl _
+private noncomputable def vvIncl : vv F ⋙ incl F ≅ CategoryTheory.Sheaf.sheafifiedYoneda J := Iso.refl _
 
 /-- `bigEquiv` as a natural isomorphism in both variables. -/
 private noncomputable def natA : sheafToPresheaf (top F) (Type max u v) ≅ gInv F ⋙ Theta F :=
@@ -1429,7 +1429,7 @@ moreover `G` preserves all finite limits that exist in `C`. -/
   `ofArrows_mem_iff_isLocallySurjective_sigmaDesc_uliftYoneda_map`. The functor is also recorded
   to preserve all finite limits that exist in the given site.",
   sga "4 IV 1.2" "i) => i')"]
-public theorem exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable {C : Type u}
     [Category.{v} C] (J : GrothendieckTopology C) {ι : Type max u v}
     (F : ι → Sheaf J (Type max u v)) :
     ∃ (D : Type max u v) (_ : SmallCategory D) (K : GrothendieckTopology D) (G : C ⥤ D) (_ :

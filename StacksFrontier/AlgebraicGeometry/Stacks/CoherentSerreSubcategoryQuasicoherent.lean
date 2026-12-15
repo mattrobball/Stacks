@@ -82,17 +82,19 @@ cartesian property gives a finite presentation on the slice.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatFppf
 
 attribute [local instance] hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
@@ -106,10 +108,10 @@ theorem isPresentedByGlobalSections_restrictedModuleRestrictionAlong_kernel
     {F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (φ : F ⟶ G)
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F)
     (hG : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids G) (y : FlatFppf B S hS 𝒳)
-    (hyaff : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj)) :
-    ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
+    (hyaff : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj)) :
+    (SheafOfModules.IsPresentedByGlobalSections ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
       (isFlat_ambientSliceMorphism B S hS y)).obj
-        ((moduleInverseImageU B S hS 𝒳).obj (kernel φ))).IsPresentedByGlobalSections := by
+        ((moduleInverseImageU B S hS 𝒳).obj (kernel φ)))) := by
   classical
   let p := 𝒳.val.val.p
   let hp := 𝒳.val.isFiberedInGroupoids
@@ -124,32 +126,32 @@ theorem isPresentedByGlobalSections_restrictedModuleRestrictionAlong_kernel
     Functor.isContinuous_comp _ _ _ (topology B S hS 𝒳) _
   let K := kernel φ
   let t : FlatFppf B S hS 𝒵 := ⟨Over.mk (𝟙 _), flatObject_schemeStack_id.{u, w} B S hS _⟩
-  let ht : IsTerminal t := ObjectProperty.isTerminalFullSubcategory _ (Over.isTerminalMkId _) _
+  let ht : IsTerminal t := CategoryTheory.ObjectProperty.isTerminalFullSubcategory _ (CategoryTheory.Over.isTerminalMkId _) _
   have hpobj : ∀ V : FlatFppf B S hS 𝒵, p.obj (Fn.obj V) = V.obj.left := fun V ↦
     Functor.congr_obj f.hom.hom.w V.obj
   have hpmap : ∀ {V W : FlatFppf B S hS 𝒵} (h : V ⟶ W),
       p.map (Fn.map h) = eqToHom (hpobj V) ≫ h.hom.left ≫ eqToHom (hpobj W).symm :=
     fun h ↦ Functor.congr_hom f.hom.hom.w h.hom
   have haffV : ∀ V : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
-      IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj V)) := fun V hV ↦ by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V)))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
+      AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj V)) := fun V hV ↦ by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V)))
     rwa [hpobj V]
-  have hy₀aff : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj t)) := by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t)))
+  have hy₀aff : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj t)) := by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t)))
     rwa [hpobj t]
   have hflat : ∀ V : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
       let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) (Fn.map (ht.from V))
       Module.Flat (fibredSectionRing B S hS p (Fn.obj t))
         (fibredSectionRing B S hS p (Fn.obj V)) := by
     intro V hV
-    have hm : Flat ((BigFppfOver.toScheme B S hS).map (p.map (Fn.map (ht.from V)))) :=
+    have hm : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map (Fn.map (ht.from V)))) :=
       flat_toScheme_map_of_eq B S hS (hpobj V) (hpobj t) _ _ (hpmap _)
         (flat_of_flatObject_schemeStack.{u, w} B S hS _ V.obj V.property)
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V))) := haffV V hV
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t))) := hy₀aff
-    exact Scheme.Hom.flat_appTop _
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V))) := haffV V hV
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t))) := hy₀aff
+    exact AlgebraicGeometry.Scheme.Hom.flat_appTop _
   let A := fibredSectionRing B S hS p (Fn.obj t)
   let := fibredSectionsModule hp K (Fn.obj t)
   let s : K.val.obj (op (Fn.obj t)) → K.val.obj (op (Fn.obj t)) := id
@@ -163,7 +165,7 @@ theorem isPresentedByGlobalSections_restrictedModuleRestrictionAlong_kernel
     have hi := i.property
     rwa [LinearMap.mem_ker, Finsupp.linearCombination_apply] at hi
   have hbc : ∀ W : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj W.obj)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj W.obj)) →
       Function.Bijective (fibredSectionsBaseChange hp K (Fn.map (ht.from W))) := fun W hW ↦
     bijective_fibredSectionsBaseChange_kernel hp φ (Fn.map (ht.from W))
       (hF _ hy₀aff (haffV W hW)) (hG _ hy₀aff (haffV W hW)) (hflat W hW)
@@ -227,8 +229,8 @@ algebraic stack: over every object lying over an affine scheme and mapping to a 
 lying over an affine scheme it has a global presentation, and those objects cover. -/
 theorem isQuasicoherentOnSite_coherator_kernel
     {F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)}
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) (φ : F ⟶ G) :
-    ((lowerShriekInverseImageCoherator B S hS 𝒳).obj (kernel φ)).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : F ⟶ G) :
+    (SheafOfModules.IsQuasicoherentOnSite ((lowerShriekInverseImageCoherator B S hS 𝒳).obj (kernel φ))) := by
   refine ⟨fun U ↦ ⟨Σ w : 𝒳.val.val.obj, {g : w ⟶ U // goodPresieve 𝒳 U g}, fun i ↦ i.1,
     fun i ↦ i.2.val, ?_, fun i ↦ ?_⟩⟩
   · refine GrothendieckTopology.superset_covering _ ?_ (goodPresieve_generate_mem 𝒳 U)
@@ -247,7 +249,7 @@ theorem isQuasicoherentOnSite_coherator_kernel
 with sections in the universe of the schemes. -/
 abbrev qcohModules :
     ObjectProperty (_root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)) :=
-  _root_.SheafOfModules.isQuasicoherentOnSite (ambientRingStructureSheaf B S hS 𝒳)
+  SheafOfModules.isQuasicoherentOnSite (ambientRingStructureSheaf B S hS 𝒳)
 
 /-- The quasi-coherent modules are closed under cokernels in `Mod(𝒪_𝒳)` (Stacks 06WV). -/
 theorem isClosedUnderCokernels_qcohModules : (qcohModules 𝒳).IsClosedUnderCokernels :=
@@ -274,7 +276,7 @@ theorem isClosedUnderFiniteProducts_qcohModules : (qcohModules 𝒳).IsClosedUnd
 themselves and the restriction `g^{-1}` to the flat-fppf site: the kernel of a map of
 quasi-coherent modules in `QCoh(𝒪_𝒳)` is `Q(Ker φ)`. -/
 theorem relKernelData_qcohModules :
-    ObjectProperty.RelKernelData (qcohModules 𝒳) (qcohModules 𝒳)
+    CategoryTheory.ObjectProperty.RelKernelData (qcohModules 𝒳) (qcohModules 𝒳)
       (moduleInverseImageU B S hS 𝒳) := by
   have hcok := isClosedUnderCokernels_qcohModules 𝒳
   have : PreservesLimitsOfSize.{u, u} (moduleInverseImageU B S hS 𝒳) :=
@@ -375,7 +377,7 @@ module. -/
 theorem moduleFinite_sections_of_isCoherent
     {M : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)}
     (hM : IsCoherent B S hS 𝒳 M) {x : 𝒳.val.val.obj}
-    (hx : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x)) :
+    (hx : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x)) :
     letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids M x
     Module.Finite (fibredSectionRing B S hS 𝒳.val.val.p x) (M.val.obj (op x)) :=
   moduleFinite_sections_of_isFiniteTypeOnSite_fibred 𝒳.val.isFiberedInGroupoids M
@@ -388,11 +390,11 @@ is coherent: over such an object `y` its sections are finitely presented, so by 
 property it has a finite global presentation on the slice at `y`, and on a locally Noetherian
 stack the objects mapping to such `y` cover. -/
 theorem isCoherent_of_moduleFinite_sections
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {M : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)}
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfin : ∀ y : FlatFppf B S hS 𝒳,
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj) →
+      AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj) →
       IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p y.obj) →
       letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids M y.obj
       Module.Finite (fibredSectionRing B S hS 𝒳.val.val.p y.obj) (M.val.obj (op y.obj))) :
@@ -419,7 +421,7 @@ and its target is coherent, the sections of its source over `y` are a finite mod
 theorem moduleFinite_sections_of_injective
     {M N : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (φ : M ⟶ N)
     (hN : IsCoherent B S hS 𝒳 N) (y : FlatFppf B S hS 𝒳)
-    (hyaff : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
+    (hyaff : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
     (hnoeth : IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p y.obj))
     (hinj : Function.Injective (φ.val.app (op y.obj))) :
     letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids M y.obj
@@ -438,7 +440,7 @@ variable {𝒳} in
 /-- **Closure under subobjects.** On a locally Noetherian algebraic stack, a subobject in
 `QCoh(𝒪_𝒳)` of a coherent module is coherent. -/
 theorem isCoherent_of_mono_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {X Y : (qcohModules 𝒳).FullSubcategory} (m : X ⟶ Y) [Mono m]
     (hY : IsCoherent B S hS 𝒳 Y.obj) : IsCoherent B S hS 𝒳 X.obj := by
   let := abelianQCoh 𝒳
@@ -461,9 +463,9 @@ locally Noetherian stack, a quasi-coherent module of finite type is coherent (St
 @[stacks 0GRB "part (1): if F is coherent and φ : F → G is a surjection of quasi-coherent \
   modules then G is coherent"]
 theorem isCoherent_of_epi
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (φ : F ⟶ G) [Epi φ]
-    (hF : IsCoherent B S hS 𝒳 F) (hG : G.IsQuasicoherentOnSite) :
+    (hF : IsCoherent B S hS 𝒳 F) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsCoherent B S hS 𝒳 G :=
   ((isCoherent_tfae B S hS 𝒳 h𝒳 G).out 1 2).2
     (show IsQuasicoherentFiniteTypeModule B S hS 𝒳 G from
@@ -484,7 +486,7 @@ variable {𝒳} in
 /-- **Closure under quotients.** On a locally Noetherian algebraic stack, a quotient in
 `QCoh(𝒪_𝒳)` of a coherent module is coherent. -/
 theorem isCoherent_of_epi_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {X Y : (qcohModules 𝒳).FullSubcategory} (e : X ⟶ Y) [Epi e]
     (hX : IsCoherent B S hS 𝒳 X.obj) : IsCoherent B S hS 𝒳 Y.obj :=
   have := epi_hom_of_epi_qcoh e
@@ -494,7 +496,7 @@ variable {𝒳} in
 /-- **Closure under extensions.** On a locally Noetherian algebraic stack, the middle term of a
 short exact sequence in `QCoh(𝒪_𝒳)` with coherent outer terms is coherent. -/
 theorem isCoherent_X₂_of_shortExact_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {T : ShortComplex (qcohModules 𝒳).FullSubcategory} (hT : T.ShortExact)
     (h₁ : IsCoherent B S hS 𝒳 T.X₁.obj) (h₃ : IsCoherent B S hS 𝒳 T.X₃.obj) :
     IsCoherent B S hS 𝒳 T.X₂.obj := by
@@ -527,7 +529,7 @@ theorem isCoherent_X₂_of_shortExact_qcoh
 variable {𝒳} in
 /-- A coherent zero object of `QCoh(𝒪_𝒳)`: the cokernel of the identity of `𝒪_𝒳`. -/
 theorem containsZero_cohInQCoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳) :
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳) :
     (cohInQCoh 𝒳).ContainsZero := by
   have hcoh := isCoherent_cokernel_id_unit h𝒳
   exact ⟨⟨⟨_, hcoh.1.1⟩, IsZero.of_full_of_faithful_of_isZero (qcohModules 𝒳).ι
@@ -538,7 +540,7 @@ end FlatFppf
 attribute [local instance] FlatFppf.hasSheafify_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0GRB: `Coh(𝒪_𝒳)` is a Serre subcategory of `QCoh(𝒪_𝒳)`**, for a locally
@@ -550,7 +552,7 @@ computed in `Mod(𝒪_𝒳)`), and `Coh(𝒪_𝒳)` is cut out by `AlgebraicGeom
 a coherent zero object, and closure under subobjects, quotients and extensions in `QCoh(𝒪_𝒳)`. -/
 @[stacks 0GRB "Coh(O_X) is a Serre subcategory of QCoh(O_X)"]
 theorem isSerreClass_coh_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳) :
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳) :
     letI := FlatFppf.abelianQCoh 𝒳
     (FlatFppf.cohInQCoh 𝒳).IsSerreClass := by
   let := FlatFppf.abelianQCoh 𝒳
@@ -574,7 +576,7 @@ the clause. -/
   the image computed in Mod(O_X) need not be quasi-coherent \
   (exists_not_isCoherent_image_of_isCoherent)"]
 theorem isCoherent_image_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : (FlatFppf.qcohModules 𝒳).FullSubcategory} (φ : F ⟶ G)
     (hF : IsCoherent B S hS 𝒳 F.obj) :
     letI := FlatFppf.abelianQCoh 𝒳
@@ -595,15 +597,15 @@ module, which suffices on a locally Noetherian stack
 @[stacks 0GRB "part (3): if G is coherent and Ker(φ), computed in Mod(O_X), is parasitic, then F \
   is coherent"]
 theorem isCoherent_of_isParasitic_kernel
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳)}
-    (hF : F.IsQuasicoherentOnSite) (φ : F ⟶ G) (hG : IsCoherent B S hS 𝒳 G)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (φ : F ⟶ G) (hG : IsCoherent B S hS 𝒳 G)
     (hK : IsParasitic B S hS 𝒳 .fppf (kernel φ).val) :
     IsCoherent B S hS 𝒳 F := by
   refine FlatFppf.isCoherent_of_moduleFinite_sections h𝒳 hF fun y hyaff hnoeth ↦
     FlatFppf.moduleFinite_sections_of_injective φ hG y hyaff hnoeth ?_
   refine (injective_iff_map_eq_zero (φ.val.app (op y.obj)).hom).2 fun x hx ↦ ?_
-  obtain ⟨z, rfl⟩ := _root_.SheafOfModules.exists_kernel_val_app φ (op y.obj) x hx
+  obtain ⟨z, rfl⟩ := SheafOfModules.exists_kernel_val_app φ (op y.obj) x hx
   have := hK y.obj y.property
   rw [Subsingleton.elim z 0, map_zero]
 
@@ -615,7 +617,7 @@ coherent. -/
 @[stacks 0GRB "part (3), the kernel read in QCoh(O_X): if G is coherent and the kernel of φ in \
   QCoh(O_X) is parasitic, then F is coherent"]
 theorem isCoherent_of_isParasitic_kernel_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : (FlatFppf.qcohModules 𝒳).FullSubcategory} (φ : F ⟶ G)
     (hG : IsCoherent B S hS 𝒳 G.obj) :
     letI := FlatFppf.abelianQCoh 𝒳
@@ -629,3 +631,4 @@ theorem isCoherent_of_isParasitic_kernel_qcoh
   rw [hz, map_zero]
 
 end AlgebraicGeometry.Stack
+end Stacks

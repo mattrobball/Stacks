@@ -63,12 +63,12 @@ theorem exists_supported_lift_biprod_shift_hom_of_isAffine
     (U : X.Opens) (hU : IsCompact (U : Set X))
     (F : DerivedCategory U.toScheme.Modules)
     (hF : IsPerfect (X := U.toScheme.toRingedSpace) F)
-    (hFT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F)
+    (hFT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F)
     (G : DerivedCategory (SheafOfModules X.ringCatSheaf))
     (hG : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj G).IsQuasicoherent)
     (α : F ⟶ (derivedRestrict U.ι).obj G) :
     ∃ Q : DerivedCategory (SheafOfModules X.ringCatSheaf),
-      IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) Q ∧ CohomologySupportedOn X.ringCatSheaf T Q ∧
+      IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) Q ∧ AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Q ∧
         ∃ (c : F ⊞ F⟦(1 : ℤ)⟧ ≅ (derivedRestrict U.ι).obj Q) (b : Q ⟶ G),
           c.hom ≫ (derivedRestrict U.ι).map b = biprod.fst ≫ α := by
   let := Stacks.SheafOfModules.derivedMonoidalStructure X.sheaf

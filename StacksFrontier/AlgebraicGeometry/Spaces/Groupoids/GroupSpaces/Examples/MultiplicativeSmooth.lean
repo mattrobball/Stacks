@@ -38,13 +38,15 @@ for every algebraic space `B` over `Spec ℤ`.
 * [Stacks Project, Tag 043I](https://stacks.math.columbia.edu/tag/043I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- **Stacks 022U.** The structure morphism of the integral multiplicative group scheme is a
 smooth morphism of schemes: `AlgebraicGeometry.smooth_multiplicativeGroupULift`. -/
@@ -58,37 +60,37 @@ variable (𝒞 : BigFppfSite.{u})
 /-- The integral multiplicative group scheme, read as an object of the big fppf site over
 `Spec ℤ` through its own structure morphism. -/
 noncomputable def multiplicativeGroupULiftSiteObject :
-    BigFppfOver 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞) :=
-  siteObject 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
-    (contains_multiplicativeGroupULift 𝒞) (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
+    BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞) :=
+  siteObject 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
+    (contains_multiplicativeGroupULift 𝒞) (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
 
 /-- `AlgebraicGeometry.Space.multiplicativeGroupULiftSiteObject`, read as a scheme over
 `Spec ℤ`, is the slice object `Gₘ.asOver (Spec ℤ)` on the nose. -/
 theorem toSchemeOver_obj_multiplicativeGroupULiftSiteObject :
-    (toSchemeOver 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)).obj
+    (toSchemeOver 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)).obj
         (multiplicativeGroupULiftSiteObject 𝒞) =
-      (multiplicativeGroupULift : Scheme.{u}).asOver (Spec (.of (ULift.{u} ℤ))) :=
+      (multiplicativeGroupULift : AlgebraicGeometry.Scheme.{u}).asOver (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
   rfl
 
 /-- The group-scheme structure of **Stacks 022U** on
 `AlgebraicGeometry.Space.multiplicativeGroupULiftSiteObject`. -/
 @[instance_reducible]
 noncomputable def multiplicativeGroupULiftSiteObjectGrpObj :
-    GrpObj ((toSchemeOver 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)).obj
+    GrpObj ((toSchemeOver 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)).obj
       (multiplicativeGroupULiftSiteObject 𝒞)) :=
-  instGrpObjSpecAsOverSpec (R := .of (ULift.{u} ℤ))
+  AlgebraicGeometry.instGrpObjSpecAsOverSpec (R := .of (ULift.{u} ℤ))
     (A := .of (LaurentPolynomial (ULift.{u} ℤ)))
 
 /-- **The structure morphism of the multiplicative group scheme is a smooth morphism of
 algebraic spaces over `Spec ℤ`.** -/
 @[sga "3 I 4.4.4" "special case", sga "3 VIII 2.1" "2.1(e), special case"]
 theorem isSmooth_multiplicativeGroupULiftSiteObject :
-    IsSmooth 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
+    IsSmooth 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
       (yoneda.map (Over.mkIdTerminal.from (multiplicativeGroupULiftSiteObject 𝒞))) :=
   isSmooth_yoneda_map_mkIdTerminal_from 𝒞 _ _ _
-    ((toScheme_map_mkIdTerminal_from_siteObject 𝒞 (Spec (.of (ULift.{u} ℤ)))
+    ((toScheme_map_mkIdTerminal_from_siteObject 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
       (contains_specULiftZ 𝒞) (contains_multiplicativeGroupULift 𝒞)
-      (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))) ▸
+      (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) ▸
       smooth_multiplicativeGroupULift.{u})
 
 /-- The structure morphism of the group algebraic space `Gₘ,B = B ×_{Spec ℤ} Gₘ` over an
@@ -96,10 +98,10 @@ arbitrary algebraic space `B` over `Spec ℤ` is a smooth morphism of algebraic 
 @[stacks 043I "the structure morphism of the multiplicative group algebraic space is smooth",
   sga "3 VIII 2.1" "(e), special case"]
 theorem isSmooth_prod_fst_multiplicativeGroupULift
-    (B : (BigFppfOver 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞))ᵒᵖ ⥤ Type u)
-    (hB : IsAlgebraicSpace 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞) B) :
-    IsSmooth 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
-      (prod.fst : B ⨯ (pointsOnSite 𝒞 (Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
+    (B : (BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞))ᵒᵖ ⥤ Type u)
+    (hB : IsAlgebraicSpace 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞) B) :
+    IsSmooth 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
+      (prod.fst : B ⨯ (pointsOnSite 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (contains_specULiftZ 𝒞)
         (multiplicativeGroupULiftSiteObject 𝒞)
         (multiplicativeGroupULiftSiteObjectGrpObj 𝒞) ⋙ forget GrpCat) ⟶ B) :=
   isSmooth_prod_fst_pointsOnSite 𝒞 _ _ B hB _ _ (isSmooth_multiplicativeGroupULiftSiteObject 𝒞)
@@ -109,3 +111,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

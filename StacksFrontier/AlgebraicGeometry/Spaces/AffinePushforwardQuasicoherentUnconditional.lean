@@ -83,15 +83,17 @@ The module universe is the universe `u` of the structure rings, which is the onl
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct image along the inverse of an isomorphism -/
 
@@ -114,8 +116,8 @@ def modulePushforwardInvIsoModulePullback {X Y : AlgebraicSpaces B S hS} (e : X 
 By `AlgebraicGeometry.Space.modulePushforwardInvIsoModulePullback` this is the inverse image
 `e^*F`, and an isomorphism is étale, so Stacks 03GA along an étale morphism applies. -/
 theorem isQuasicoherentOnSite_modulePushforward_of_isIso {X Y : AlgebraicSpaces B S hS}
-    (e : X ≅ Y) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS e.inv).obj F).IsQuasicoherentOnSite :=
+    (e : X ≅ Y) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS e.inv).obj F)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((modulePushforwardInvIsoModulePullback B S hS e).app F).symm
     (isQuasicoherentOnSite_modulePullback_of_isEtale B S hS e.hom
@@ -148,7 +150,7 @@ theorem schemeTargetAffinePushforwardQuasicoherent :
     X.property (schemeSpace V).property hf
   obtain ⟨T', g, fst, hsq⟩ := hrel (a := V) (𝟙 (schemeSpace V).obj)
   have hgaff : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
     hprop.2 (𝟙 (schemeSpace V).obj) fst g hsq
   have hfst : IsIso fst := hsq.isIso_fst_of_isIso (IsIso.id _)
   have hemb : IsIso (ObjectProperty.homMk fst : schemeSpace T' ⟶ X) :=
@@ -175,8 +177,8 @@ hypothesis supplied by
 @[stacks 07U8 "quasi-coherence of the direct image"]
 theorem isQuasicoherentOnSite_modulePushforward_isAffineHom {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) :=
   isQuasicoherentOnSite_modulePushforward_of_isAffineHom B S hS
     (schemeTargetAffinePushforwardQuasicoherent B S hS) f hf F hF
 
@@ -195,3 +197,4 @@ theorem pushforwardPreservesQuasicoherence_of_isAffineHom {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

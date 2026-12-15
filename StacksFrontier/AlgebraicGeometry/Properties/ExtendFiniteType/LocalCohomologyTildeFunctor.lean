@@ -70,7 +70,7 @@ hypothesis of `rightDerivedCohomologyWithSupportTildeIso`.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Modules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.LocalCohomology (sectionsWithSupportIn sectionsWithSupportInFunctor)
 
@@ -203,7 +203,7 @@ theorem mem_sectionsWithSupportIn_iff_res_eq_zero (M : ModuleCat.{u} A) (m : M) 
           (homOfLE (le_top : openComplement (supportSubset T) hT ≤ ⊤)).op).hom
         ((tilde.toOpen M ⊤) m) = 0 := by
   refine (mem_sectionsWithSupportIn_iff M T m).trans ?_
-  refine (mem_supportedSectionsSubmodule_iff (supportSubset T) (tilde M) ⊤ _).trans ?_
+  refine (AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff (supportSubset T) (tilde M) ⊤ _).trans ?_
   have hg := fun x (hx : x ∈ openComplement (supportSubset T) hT) =>
     TopCat.Presheaf.germ_res_apply (tilde M).val.presheaf
       (homOfLE (le_top : openComplement (supportSubset T) hT ≤ ⊤)) x hx ((tilde.toOpen M ⊤) m)

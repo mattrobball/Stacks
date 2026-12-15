@@ -34,6 +34,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -43,7 +44,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
@@ -51,6 +52,7 @@ attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A composite of fibres `Functor.fibreComp τ a b` with an identity left factor. -/
 theorem fibreComp_id_left_eq {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁]
@@ -62,8 +64,9 @@ theorem fibreComp_id_left_eq {C₀ C₁ C₂ : Type*} [Category* C₀] [Category
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Objects on an algebraic space over a disjoint union of schemes -/
 
@@ -94,7 +97,7 @@ theorem exists_iso_pull_of_isPullback_cofan (M : ∀ k, derivedModules B S hS (V
   have := isEquivalence_pi'_etaleModulePullback_of_isPullback_cofan hW hsq hj
   have := fun k => hasDerivedModulePullbacks B S hS (j k)
   let Φ := Functor.pi' fun k => (etaleModulePullback.{u, u} B S hS (j k) (hj k)).mapDerivedCategory
-  have : Φ.IsEquivalence := Functor.isEquivalence_pi'_mapDerivedCategory _
+  have : Φ.IsEquivalence := CategoryTheory.Functor.isEquivalence_pi'_mapDerivedCategory _
   exact ⟨Φ.objPreimage M, ⟨fun k =>
     (smallEtaleDerivedModulePullbackIsoEtale B S hS (j k) (hj k)).app _ ≪≫
       Pi.isoApp (Φ.objObjPreimageIso M) k⟩⟩
@@ -142,14 +145,14 @@ pieces (`AlgebraicGeometry.Space.ofArrows_counit_mem_topology_of_isPullback_cofa
 presentations over the charts of a piece are global presentations over the composite charts of
 `V` (`AlgebraicGeometry.Space.hasGlobalPresentation_over_postcomp_iff`). -/
 theorem isQuasicoherentOnSite_of_isPullback_cofan (M : Modules.{u, u} B S hS V.obj V.property)
-    (h : ∀ k, ((etaleModulePullback B S hS (j k)
-      (isEtale_hom_of_isPullback_cofan hW hsq k)).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : ∀ k, (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (j k)
+      (isEtale_hom_of_isPullback_cofan hW hsq k)).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   have hj := isEtale_hom_of_isPullback_cofan hW hsq
   have hrep := fun k => relativelyRepresentable_hom_of_isPullback_cofan hsq k
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
-    M).2 ⟨{Z : (smallEtaleRingedSite B S hS V.obj V.property).C // (M.over
-        Z).HasGlobalPresentation},
+    M).2 ⟨{Z : (smallEtaleRingedSite B S hS V.obj V.property).C // (SheafOfModules.HasGlobalPresentation (M.over
+        Z))},
       fun z => z.val, fun W => ?_, fun z => z.property⟩
   refine (smallEtaleRingedSite B S hS V.obj V.property).J.transitive
     (ofArrows_counit_mem_topology_of_isPullback_cofan hW hsq hj hrep W) _ ?_
@@ -162,7 +165,7 @@ theorem isQuasicoherentOnSite_of_isPullback_cofan (M : Modules.{u, u} B S hS V.o
   have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS (j k) (hj k))
       (Sieve.ofArrows V₁ q₁) ≤
       Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS V.obj V.property).C //
-        (M.over Z).HasGlobalPresentation} => z.val)
+        (SheafOfModules.HasGlobalPresentation (M.over Z))} => z.val)
         ((ringedSitePostcomp B S hS (j k) (hj k)).obj Vk) := by
     rintro T r ⟨Z₀, r₀, q, hr₀, rfl⟩
     obtain ⟨i, b, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hr₀
@@ -179,16 +182,16 @@ include hW hsq in
 checked on the pieces.** -/
 theorem isSmallEtaleQuasicoherent_of_isPullback_cofan (K : derivedModules B S hS V)
     (h : ∀ k (n : ℤ),
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (V' k).obj (V' k).property)
-      n).obj (((smallEtaleDerivedPullbackData B S hS).pull (j k)).obj K)).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (V' k).obj (V' k).property)
+      n).obj (((smallEtaleDerivedPullbackData B S hS).pull (j k)).obj K))))
     (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
-      K).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
+      K)) := by
   have hj := isEtale_hom_of_isPullback_cofan hW hsq
   have := fun k => hasDerivedModulePullbacks B S hS (j k)
   refine isQuasicoherentOnSite_of_isPullback_cofan hW hsq _ fun k => ?_
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS (j k) (hj k)) n).app K) ?_
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS (j k) (hj k)) n).app K) ?_
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((DerivedCategory.homologyFunctor _ n).mapIso
       ((smallEtaleDerivedModulePullbackIsoEtale B S hS (j k) (hj k)).app K)) (h k n)
@@ -262,16 +265,16 @@ theorem complexesHom_cancel_right (Φ : ComplexesHom y x) {m n : ComplexesHom z 
   change mb = nb at hb
   subst hb
   have hiso := Φ.isIso_fibre
-  have h1 : Functor.fibreComp (D.compComparison mb Φ.base) mf Φ.fibre =
-      Functor.fibreComp (D.compComparison mb Φ.base) nf Φ.fibre := by
+  have h1 : CategoryTheory.Functor.fibreComp (D.compComparison mb Φ.base) mf Φ.fibre =
+      CategoryTheory.Functor.fibreComp (D.compComparison mb Φ.base) nf Φ.fibre := by
     have h0 : (ComplexesHom.comp (⟨mb, mf, mi⟩ : ComplexesHom z y) Φ).fibre =
         (ComplexesHom.comp (⟨mb, nf, ni⟩ : ComplexesHom z y) Φ).fibre :=
       eq_of_heq (heq_fibre_of_eq h)
     dsimp only [ComplexesHom.comp] at h0
     exact h0
   refine ComplexesHom.ext rfl ?_
-  refine (eqToHom_self_comp _ _).trans ?_
-  exact Functor.fibreComp_left_injective (D.compComparison mb Φ.base) Φ.fibre h1
+  refine (CategoryTheory.eqToHom_self_comp _ _).trans ?_
+  exact CategoryTheory.Functor.fibreComp_left_injective (D.compComparison mb Φ.base) Φ.fibre h1
 
 end Lift
 
@@ -560,7 +563,7 @@ theorem complexesHom_ext_pieces {g g' : ComplexesHom A X} (hb : g.base = g'.base
         ((restrictComplexHom A (R.pieceHom c k)).comp (⟨b, f', hf'⟩ : ComplexesHom A X)).fibre :=
       eq_of_heq (heq_fibre_of_eq (h k))
     dsimp only [ComplexesHom.comp] at h0
-    exact Functor.map_eq_of_fibreComp_eq _ _ h0
+    exact CategoryTheory.Functor.map_eq_of_fibreComp_eq _ _ h0
   subst hfib
   rfl
 
@@ -583,7 +586,7 @@ theorem exists_complexesHom_of_pieces (b : A.T ⟶ X.T)
   simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom] at hk
   refine complexesHom_eq_of_heq rfl (heq_of_eq ?_)
   dsimp only [ComplexesHom.comp]
-  exact Functor.fibreComp_id_left_eq _ _ hk
+  exact CategoryTheory.Functor.fibreComp_id_left_eq _ _ hk
 
 end PiecesHom
 
@@ -597,3 +600,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

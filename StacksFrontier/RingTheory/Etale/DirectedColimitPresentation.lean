@@ -61,11 +61,12 @@ directed system of rings is a bare ring map, not an `Algebra` instance.
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 /-! ### The Jacobian determinant of a square family of polynomials -/
 
@@ -82,7 +83,7 @@ of the image family and taking its determinant is the same as taking the image o
 determinant. -/
 theorem map_detJacobian {R : Type u} [CommRing R] {S : Type v} [CommRing S] (ψ : R →+* S)
     {κ : Type*} [Fintype κ] [DecidableEq κ] (g : κ → MvPolynomial κ R) :
-    map ψ (detJacobian g) = detJacobian fun k ↦ map ψ (g k) := by
+    _root_.MvPolynomial.map ψ (detJacobian g) = detJacobian fun k ↦ _root_.MvPolynomial.map ψ (g k) := by
   rw [detJacobian, detJacobian, RingHom.map_det]
   congr 1
   ext a b
@@ -93,6 +94,7 @@ end MvPolynomial
 /-! ### The standard-étale criterion -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **A square family of polynomials with invertible Jacobian determinant presents an étale
 algebra.**  If `g : κ → R[x_k : k ∈ κ]` is a family of polynomials indexed by the variables, with
@@ -102,21 +104,21 @@ via `Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero`. -/
 @[sga "1 I 7.4" "(F)"]
 theorem etale_mvPolynomialQuotient_of_isUnit_det {R : Type u} [CommRing R] {κ : Type*} [Fintype κ]
     [DecidableEq κ] (g : κ → MvPolynomial κ R)
-    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g))) :
+    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (Stacks.MvPolynomial.detJacobian g))) :
     Algebra.Etale R (MvPolynomial κ R ⧸ Ideal.span (Set.range g)) := by
-  have hmat : (PreSubmersivePresentation.naive (v := g) (R := R) _root_.id
+  have hmat : (_root_.Algebra.PreSubmersivePresentation.naive (v := g) (R := R) _root_.id
       Function.injective_id).jacobiMatrix = Matrix.of fun a b ↦ pderiv a (g b) := by
     ext a b
-    simp [PreSubmersivePresentation.jacobiMatrix_naive]
-  have hjac : (PreSubmersivePresentation.naive (v := g) (R := R) _root_.id
+    simp [_root_.Algebra.PreSubmersivePresentation.jacobiMatrix_naive]
+  have hjac : (_root_.Algebra.PreSubmersivePresentation.naive (v := g) (R := R) _root_.id
       Function.injective_id).jacobian
-      = Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g) := by
-    rw [PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hmat, detJacobian]
+      = Ideal.Quotient.mk (Ideal.span (Set.range g)) (Stacks.MvPolynomial.detJacobian g) := by
+    rw [_root_.Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hmat, Stacks.MvPolynomial.detJacobian]
     rfl
-  have : IsStandardSmoothOfRelativeDimension 0 R (MvPolynomial κ R ⧸ Ideal.span (Set.range g)) :=
-    SubmersivePresentation.isStandardSmoothOfRelativeDimension
-      { __ := PreSubmersivePresentation.naive (v := g) _root_.id Function.injective_id
-        jacobian_isUnit := hjac ▸ hg } (by simp [Presentation.dimension])
+  have : _root_.Algebra.IsStandardSmoothOfRelativeDimension 0 R (MvPolynomial κ R ⧸ Ideal.span (Set.range g)) :=
+    _root_.Algebra.SubmersivePresentation.isStandardSmoothOfRelativeDimension
+      { __ := _root_.Algebra.PreSubmersivePresentation.naive (v := g) _root_.id Function.injective_id
+        jacobian_isUnit := hjac ▸ hg } (by simp [_root_.Algebra.Presentation.dimension])
   infer_instance
 
 end Algebra
@@ -139,11 +141,11 @@ theorem exists_ge_isUnit_detJacobian_of_directed [IsDirectedOrder ι]
     (hsurj : ∀ a : A, ∃ (i : ι) (x : G i), φ i x = a)
     (hzero : ∀ (i : ι) (x : G i), φ i x = 0 → ∃ (j : ι) (h : i ≤ j), f i j h x = 0)
     {κ : Type*} [Fintype κ] [DecidableEq κ] {i : ι} (g : κ → MvPolynomial κ (G i))
-    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range fun k ↦ map (φ i) (g k)))
-      (detJacobian fun k ↦ map (φ i) (g k)))) :
+    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (φ i) (g k)))
+      (detJacobian fun k ↦ _root_.MvPolynomial.map (φ i) (g k)))) :
     ∃ (j : ι) (h : i ≤ j), IsUnit (Ideal.Quotient.mk
-      (Ideal.span (Set.range fun k ↦ map (f i j h) (g k)))
-      (detJacobian fun k ↦ map (f i j h) (g k))) := by
+      (Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (f i j h) (g k)))
+      (detJacobian fun k ↦ _root_.MvPolynomial.map (f i j h) (g k))) := by
   rw [← map_detJacobian] at hg
   obtain ⟨j, hij, hj⟩ :=
     exists_ge_isUnit_quotientMk_of_directed hφ hsurj hzero g (detJacobian g) hg
@@ -161,10 +163,10 @@ theorem exists_ge_etale_quotient_of_directed [IsDirectedOrder ι]
     (hsurj : ∀ a : A, ∃ (i : ι) (x : G i), φ i x = a)
     (hzero : ∀ (i : ι) (x : G i), φ i x = 0 → ∃ (j : ι) (h : i ≤ j), f i j h x = 0)
     {κ : Type*} [Fintype κ] [DecidableEq κ] {i : ι} (g : κ → MvPolynomial κ (G i))
-    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range fun k ↦ map (φ i) (g k)))
-      (detJacobian fun k ↦ map (φ i) (g k)))) :
+    (hg : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (φ i) (g k)))
+      (detJacobian fun k ↦ _root_.MvPolynomial.map (φ i) (g k)))) :
     ∃ (j : ι) (h : i ≤ j), Algebra.Etale (G j)
-      (MvPolynomial κ (G j) ⧸ Ideal.span (Set.range fun k ↦ map (f i j h) (g k))) := by
+      (MvPolynomial κ (G j) ⧸ Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (f i j h) (g k))) := by
   obtain ⟨j, hij, hj⟩ :=
     exists_ge_isUnit_detJacobian_of_directed hφ hsurj hzero g hg
   exact ⟨j, hij, Algebra.etale_mvPolynomialQuotient_of_isUnit_det _ hj⟩
@@ -178,7 +180,7 @@ theorem exists_ge_forall_map_eq_square_of_directed [IsDirectedOrder ι] [Nonempt
     (hφ : ∀ i j (h : i ≤ j) (x : G i), φ j (f i j h x) = φ i x)
     (hsurj : ∀ a : A, ∃ (i : ι) (x : G i), φ i x = a)
     {κ : Type*} [Finite κ] (g : κ → MvPolynomial κ A) (i₀ : ι) :
-    ∃ (j : ι) (_ : i₀ ≤ j) (q : κ → MvPolynomial κ (G j)), ∀ k, map (φ j) (q k) = g k :=
+    ∃ (j : ι) (_ : i₀ ≤ j) (q : κ → MvPolynomial κ (G j)), ∀ k, _root_.MvPolynomial.map (φ j) (q k) = g k :=
   exists_ge_forall_map_eq_of_directed hφ hsurj g i₀
 
 end MvPolynomial
@@ -186,6 +188,7 @@ end MvPolynomial
 /-! ### Base change of a finitely presented quotient of a polynomial ring -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Base change of a quotient of a polynomial ring.**  For a commutative ring `R`, an `R`-algebra
 `T` and a family `v` of polynomials over `R`, the base change to `T` of `R[x] ⧸ (v)` is
@@ -197,9 +200,9 @@ noncomputable def tensorQuotientSpanEquiv (R : Type u) [CommRing R] (T : Type v)
       ≃ₐ[T] MvPolynomial σ T ⧸
         Ideal.span (Set.range fun k ↦ MvPolynomial.map (algebraMap R T) (v k)) :=
   (AlgEquiv.restrictScalars T
-      ((Presentation.naive (v := v)).baseChange T).quotientEquiv).symm.trans
+      ((_root_.Algebra.Presentation.naive (v := v)).baseChange T).quotientEquiv).symm.trans
     (Ideal.quotientEquivAlgOfEq T
-      ((Presentation.naive (v := v)).baseChange T).span_range_relation_eq_ker.symm)
+      ((_root_.Algebra.Presentation.naive (v := v)).baseChange T).span_range_relation_eq_ker.symm)
 
 /-- `Algebra.tensorQuotientSpanEquiv` is the natural map: its inverse sends the class of a
 polynomial `p` over `T` to `p` evaluated at the elements `1 ⊗ x_s`. -/
@@ -225,7 +228,7 @@ theorem nonempty_quotientSpanEquiv_tensor_of_le {κ : Type*} {σ : Type*} {i j :
     (g : κ → MvPolynomial σ (G i)) :
     letI := (f i j h).toAlgebra
     Nonempty ((G j) ⊗[G i] (MvPolynomial σ (G i) ⧸ Ideal.span (Set.range g))
-      ≃ₐ[G j] MvPolynomial σ (G j) ⧸ Ideal.span (Set.range fun k ↦ map (f i j h) (g k))) :=
+      ≃ₐ[G j] MvPolynomial σ (G j) ⧸ Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (f i j h) (g k))) :=
   letI := (f i j h).toAlgebra
   ⟨Algebra.tensorQuotientSpanEquiv (G i) (G j) g⟩
 
@@ -254,7 +257,7 @@ theorem exists_ge_surjective_comap_quotient_of_directed [IsDirectedOrder ι]
     (hD : Function.Surjective (PrimeSpectrum.comap χ)) :
     ∃ (j : ι) (h : i ≤ j), Function.Surjective (PrimeSpectrum.comap
       (algebraMap (G j) (MvPolynomial κ (G j) ⧸
-        Ideal.span (Set.range fun k ↦ map (f i j h) (g k))))) := by
+        Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (f i j h) (g k))))) := by
   have hfp : (algebraMap (G i)
       (MvPolynomial κ (G i) ⧸ Ideal.span (Set.range g))).FinitePresentation := by
     rw [RingHom.finitePresentation_algebraMap]
@@ -272,10 +275,11 @@ theorem nonempty_quotientSpanEquiv_tensor_of_directed {κ : Type*} {σ : Type*} 
     (g : κ → MvPolynomial σ (G i)) :
     letI := (φ i).toAlgebra
     Nonempty (A ⊗[G i] (MvPolynomial σ (G i) ⧸ Ideal.span (Set.range g))
-      ≃ₐ[A] MvPolynomial σ A ⧸ Ideal.span (Set.range fun k ↦ map (φ i) (g k))) :=
+      ≃ₐ[A] MvPolynomial σ A ⧸ Ideal.span (Set.range fun k ↦ _root_.MvPolynomial.map (φ i) (g k))) :=
   letI := (φ i).toAlgebra
   ⟨Algebra.tensorQuotientSpanEquiv (G i) A g⟩
 
 end MvPolynomial
 
 end
+end Stacks

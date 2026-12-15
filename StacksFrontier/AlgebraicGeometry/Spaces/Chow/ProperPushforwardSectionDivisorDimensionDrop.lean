@@ -31,26 +31,28 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0EQT](https://stacks.math.columbia.edu/tag/0EQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra
 
 section GenericPoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (hXdec : IsDecentSpace B S hS X.obj) (hXint : IsIntegralSpace B S hS X.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
     (hYint : IsIntegralSpace B S hS Y.obj)
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
 
 include hXdec hXint hXN hYN in
 /-- **A pulled-back meromorphic section has order zero along a prime divisor over the generic
@@ -108,7 +110,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_zero_of_genericPoi
   have hφ : ((chartScheme d.V).presheaf.stalk v)⁰ ≤
       ((chartScheme d.U).presheaf.stalk u)⁰.comap (g.stalkMap u).hom := fun x hx =>
     ((hunit x (nonZeroDivisors.ne_zero hx)).map (g.stalkMap u).hom).mem_nonZeroDivisors
-  have : IsLocallyNoetherian (chartScheme d.U) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.U) :=
     isLocallyNoetherian_chartScheme B S hS (X := X) hXN d.U
   have : Ring.KrullDimLE 1 ((chartScheme d.U).presheaf.stalk u) :=
     Z.krullDimLE_chartStalk B S hS X.property hXdec d.U u hu
@@ -246,3 +248,4 @@ end DimensionDrop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

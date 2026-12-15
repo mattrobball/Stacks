@@ -163,13 +163,13 @@ theorem isIso_sigmaComparison_comp_homology_singleFunctor
       (preservesColimitsOfShape_iff_of_natIso
         (singleCompDerivedPushforwardHomologyIso f a m n hn)).2 hRn
     have h₂ : IsIso (sigmaComparison (DerivedCategory.singleFunctor X.Modules a) M) :=
-      isIso_sigmaComparison_of_preservesColimit _ M
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M
         (preservesColimitsOfShape_discrete_singleFunctor a α).preservesColimit
     have h₁ : IsIso (sigmaComparison (DerivedCategory.singleFunctor X.Modules a ⋙
         (Stacks.Duality.derivedPushforward f ⋙
           DerivedCategory.homologyFunctor Y.Modules m)) M) :=
-      isIso_sigmaComparison_of_preservesColimit _ M hcomp.preservesColimit
-    rw [sigmaComparison_comp] at h₁
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M hcomp.preservesColimit
+    rw [CategoryTheory.Limits.sigmaComparison_comp] at h₁
     have h₃ := h₂
     exact IsIso.of_isIso_comp_right _
       ((Stacks.Duality.derivedPushforward f ⋙
@@ -194,9 +194,9 @@ theorem isIso_sigmaComparison_singleFunctor_obj (a : ℤ) {α : Type u} (M : α 
       (fun j ↦ (DerivedCategory.singleFunctor X.Modules a).obj (M j))) := by
   rw [DerivedCategory.isIso_iff]
   intro m
-  refine isIso_map_sigmaComparison_of_isIso_comp _ _ _
+  refine CategoryTheory.Limits.isIso_map_sigmaComparison_of_isIso_comp _ _ _
     (isIso_sigmaComparison_comp_homology_singleFunctor f a m M) ?_
-  exact isIso_sigmaComparison_of_preservesColimit _ _
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _
     (Stacks.Duality.preservesColimitsOfShape_derivedHomologyFunctor Y.Modules m).preservesColimit
 
 /-- The direct-sum comparison morphism of `Rf_*` is invertible at a family concentrated in a
@@ -221,7 +221,7 @@ theorem isIso_sigmaComparison_of_isGE_isLE_self (a : ℤ) {α : Type u}
   have hdiag : (Discrete.functor fun j ↦ (DerivedCategory.singleFunctor X.Modules a).obj (N j))
       ≅ Discrete.functor E :=
     Discrete.natIso fun i ↦ ((hN i.as).some).symm
-  exact isIso_sigmaComparison_of_preservesColimit _ E
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ E
     (preservesColimit_of_iso_diagram (Stacks.Duality.derivedPushforward f) hdiag)
 
 /-! ### The dévissage -/
@@ -258,7 +258,7 @@ theorem isIso_sigmaComparison_of_isGE_isLE_aux {α : Type u} :
         · infer_instance
         · have := hle j
           infer_instance
-      exact isIso_sigmaComparison_of_distTriang (Stacks.Duality.derivedPushforward f)
+      exact CategoryTheory.Pretriangulated.isIso_sigmaComparison_of_distTriang (Stacks.Duality.derivedPushforward f)
         (fun j ↦ (DerivedCategory.TStructure.t.truncLEι a).app (E j))
         (fun j ↦ (DerivedCategory.TStructure.t.truncGTπ a).app (E j))
         (fun j ↦ (DerivedCategory.TStructure.t.truncGTδLE a).app (E j))

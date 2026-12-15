@@ -42,11 +42,13 @@ cone. The five lemma on the induced morphism of triangles then concludes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] HasDerivedCategory.standard
@@ -81,9 +83,9 @@ def lsMapB : cotangentComplex.{u, u} R (CommAlgCat.of R B) ⟶
 
 /-- The canonical map `L_{A ⊗_R B/A} → L_A` of Tag 09CG, out of the cotangent complex itself. -/
 def lsMapC : cotangentComplex.{u, u} A (CommAlgCat.of A (A ⊗[R] B)) ⟶
-    (Algebra.Presentation.lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex :=
+    (Algebra.Presentation.lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).complex :=
   (cotangentComplexULiftSelfIso A (A ⊗[R] B)).hom ≫
-    Algebra.Presentation.lsChainMap.{u, u, u} (P.tensorBaseChange A)
+    Algebra.Presentation.lsChainMap.{u, u, u} ((Stacks.Algebra.Presentation.tensorBaseChange P A))
 
 /-- The universe lift commutes with the map of cotangent complexes of a square. -/
 theorem uliftComplexIso_hom_comp_cotangentComplexULiftSquareMap :
@@ -100,16 +102,16 @@ theorem uliftComplexIso_hom_comp_cotangentComplexULiftSquareMap :
 `L → L_A` of Lichtenbaum–Schlessinger complexes is homotopic to the map
 `L_{B/R} → L_{A ⊗_R B/A}` of the square followed by the canonical map `L_{A ⊗_R B/A} → L_A`. -/
 def lsHomotopyB :
-    Homotopy (lsMapB R B P ≫ (P.tensorBaseChangeHom A).complexMap)
+    Homotopy (lsMapB R B P ≫ ((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).complexMap)
       (squareCotangentComplexMap.{u, u, u}
           (algebraSquareOfAlgHom (tensorProductIncludeRight R A B)) ≫
         ((ModuleCat.restrictScalars (algebraMap B (A ⊗[R] B))).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (lsMapC R A B P)) := by
   let H₀ := Algebra.Presentation.homotopyOfIsLichtenbaumSchlessingerRelativeComparison.{u, u, u, u}
-    (P.tensorBaseChange A)
-    ((P.tensorBaseChangeHom A).isLichtenbaumSchlessingerRelativeComparison_outer)
+    ((Stacks.Algebra.Presentation.tensorBaseChange P A))
+    (((Stacks.Algebra.Presentation.tensorBaseChangeHom P A)).isLichtenbaumSchlessingerRelativeComparison_outer)
     (Algebra.Presentation.isLichtenbaumSchlessingerRelativeComparison_inner.{u, u, u, u}
-      (A := R) (B := B) (P.tensorBaseChange A))
+      (A := R) (B := B) ((Stacks.Algebra.Presentation.tensorBaseChange P A)))
   let x := (cotangentComplexULiftSelfIso R B).hom ≫
     (Algebra.Presentation.cotangentComplexULiftIso.{u, u, u, u} R B).hom
   refine (Homotopy.ofEq ?_).trans ((H₀.compLeft x).trans (Homotopy.ofEq ?_))
@@ -127,12 +129,12 @@ def lsHomotopyB :
 by the map `(A ⊗_R B) ⊗_B L ⟶ L_A`. -/
 def lsHomotopy :
     Homotopy (cotangentExtendScalarsComplexMap (tensorProductIncludeRight R A B) ≫ lsMapC R A B P)
-      ((tensorExt R A B).map (lsMapB R B P) ≫ P.tensorBaseChangeComplexMap A) := by
+      ((tensorExt R A B).map (lsMapB R B P) ≫ (Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)) := by
   let H := ((ModuleCat.extendScalars (algebraMap B (A ⊗[R] B))).mapHomotopy
     (lsHomotopyB R A B P)).compRight
       (ModuleCat.extendRestrictScalarsAdjCounitComplex (algebraMap B (A ⊗[R] B))
         (ComplexShape.up ℤ)
-        (Algebra.Presentation.lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex)
+        (Algebra.Presentation.lichtenbaumSchlessingerComplex ((Stacks.Algebra.Presentation.tensorBaseChange P A))).complex)
   refine (Homotopy.ofEq ?_).trans (H.symm.trans (Homotopy.ofEq ?_))
   · rw [cotangentExtendScalarsComplexMap_eq_counit]
     exact (Category.assoc _ _ _).trans ((whisker_eq _
@@ -147,7 +149,7 @@ theorem Q_map_lsSquare :
     DerivedCategory.Q.map
         (cotangentExtendScalarsComplexMap (tensorProductIncludeRight R A B) ≫ lsMapC R A B P) =
       DerivedCategory.Q.map ((tensorExt R A B).map (lsMapB R B P) ≫
-        P.tensorBaseChangeComplexMap A) :=
+        (Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)) :=
   DerivedCategory.Q_map_eq_of_homotopy (h := lsHomotopy R A B P)
 
 /-! ### Cohomology of the two comparison maps -/
@@ -196,7 +198,7 @@ theorem isIso_homologyFunctor_map_Q_map_lsMapC (n : ℤ) (hn : -2 ≤ n) :
       (DerivedCategory.Q.map (lsMapC R A B P))) := by
   exact isIso_homologyFunctor_map_Q_map_iso_comp (cotangentComplexULiftSelfIso A (A ⊗[R] B)) _ n
     (Algebra.Presentation.isIso_homologyFunctor_map_canonicalCotangentToLichtenbaumSchlessinger
-      (P.tensorBaseChange A) n hn)
+      ((Stacks.Algebra.Presentation.tensorBaseChange P A)) n hn)
 
 /-- **Tag 09CG over `B`.** The canonical map `L_{B/R} → L` is an isomorphism on cohomology in
 every degree `≥ -2`. -/
@@ -272,15 +274,15 @@ theorem homologyFunctor_map_Q_map_tensorExt_lsMapB
 /-- The short exact sequence `0 → Im ⟶ L_A ⟶ Coker → 0` of the map
 `(A ⊗_R B) ⊗_B L ⟶ L_A`. -/
 abbrev tensorBaseChangeImageSES : ShortComplex (CochainComplex (ModuleCat.{u} (A ⊗[R] B)) ℤ) :=
-  ShortComplex.mk (Abelian.image.ι (P.tensorBaseChangeComplexMap A))
-    (cokernel.π (P.tensorBaseChangeComplexMap A)) (kernel.condition _)
+  ShortComplex.mk (Abelian.image.ι ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)))
+    (cokernel.π ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) (kernel.condition _)
 
 /-- The sequence `0 → Im ⟶ L_A ⟶ Coker → 0` of the map `(A ⊗_R B) ⊗_B L ⟶ L_A` is short exact. -/
 theorem tensorBaseChangeImageSES_shortExact : (tensorBaseChangeImageSES R A B P).ShortExact :=
   ShortComplex.ShortExact.mk'
     (ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel _))
-    (inferInstance : Mono (kernel.ι (cokernel.π (P.tensorBaseChangeComplexMap A))))
-    (inferInstance : Epi (cokernel.π (P.tensorBaseChangeComplexMap A)))
+    (inferInstance : Mono (kernel.ι (cokernel.π ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)))))
+    (inferInstance : Epi (cokernel.π ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))))
 
 /-- The degree `n` term of the cokernel of a map of complexes is the cokernel of its degree `n`
 component. -/
@@ -289,13 +291,13 @@ def cokernelXIso {S : Type u} [Ring S] {K L : CochainComplex (ModuleCat.{u} S) �
   PreservesCokernel.iso (HomologicalComplex.eval _ _ n) f
 
 variable {R A B P}
-variable (hepi : ∀ n : ℤ, n ≠ -2 → Epi ((P.tensorBaseChangeComplexMap A).f n))
-  (hmono : ∀ n : ℤ, -2 < n → Mono ((P.tensorBaseChangeComplexMap A).f n))
+variable (hepi : ∀ n : ℤ, n ≠ -2 → Epi (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n))
+  (hmono : ∀ n : ℤ, -2 < n → Mono (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n))
 
 include hepi in
 /-- The cokernel of `(A ⊗_R B) ⊗_B L ⟶ L_A` vanishes in every degree `n ≠ -2`. -/
 theorem isZero_cokernel_tensorBaseChangeComplexMap_X (n : ℤ) (hn : n ≠ -2) :
-    IsZero ((cokernel (P.tensorBaseChangeComplexMap A)).X n) := by
+    IsZero ((cokernel ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))).X n) := by
   have := hepi n hn
   exact (isZero_cokernel_of_epi _).of_iso (cokernelXIso _ n)
 
@@ -303,11 +305,11 @@ include hmono in
 /-- The map from `(A ⊗_R B) ⊗_B L` onto the image of `(A ⊗_R B) ⊗_B L ⟶ L_A` is injective in
 every degree `> -2`. -/
 theorem mono_factorThruImage_f (n : ℤ) (hn : -2 < n) :
-    Mono ((Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)).f n) := by
+    Mono ((Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))).f n) := by
   have := hmono n hn
-  have h : (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)).f n ≫
-      (Abelian.image.ι (P.tensorBaseChangeComplexMap A)).f n =
-        (P.tensorBaseChangeComplexMap A).f n := by
+  have h : (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))).f n ≫
+      (Abelian.image.ι ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))).f n =
+        ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f n := by
     rw [← HomologicalComplex.comp_f, Abelian.image.fac]
   exact mono_of_mono_fac h
 
@@ -316,8 +318,8 @@ include hmono in
 on homology in every degree `≥ -1`. -/
 theorem isIso_homologyMap_factorThruImage (n : ℤ) (hn : -1 ≤ n) :
     IsIso (HomologicalComplex.homologyMap
-      (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)) n) := by
-  let p := Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)
+      (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) n) := by
+  let p := Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))
   have h₁ : Epi (p.f (n - 1)) := inferInstance
   have : Mono (p.f n) := mono_factorThruImage_f hmono n (by omega)
   have : Epi (p.f n) := inferInstance
@@ -333,7 +335,7 @@ include hmono in
 in degree `-2`. -/
 theorem epi_homologyMap_factorThruImage :
     Epi (HomologicalComplex.homologyMap
-      (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)) (-2)) :=
+      (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) (-2)) :=
   HomologicalComplex.epi_homologyMap_of_epi_f _ (-2) inferInstance
     (by rw [CochainComplex.next]; exact mono_factorThruImage_f hmono (-2 + 1) (by omega))
 
@@ -344,10 +346,10 @@ variable (R A B P) in
 the image of `(A ⊗_R B) ⊗_B L ⟶ L_A` through the base change of `L_{B/R} → L`. -/
 def comparisonMor₁ :
     cotangentComplexDerivedBaseChange R (CommAlgCat.of R B) (A ⊗[R] B) ⟶
-      DerivedCategory.Q.obj (Abelian.image (P.tensorBaseChangeComplexMap A)) :=
+      DerivedCategory.Q.obj (Abelian.image ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) :=
   (cotangentComplexDerivedBaseChangeTermwiseIso R (CommAlgCat.of R B) (A ⊗[R] B)).hom ≫
     DerivedCategory.Q.map ((tensorExt R A B).map (lsMapB R B P) ≫
-      Abelian.factorThruImage (P.tensorBaseChangeComplexMap A))
+      Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)))
 
 variable (R A B P) in
 /-- The square formed by the canonical map `L_{B/R} ⊗^L_B (A ⊗_R B) ⟶ L_{A ⊗_R B/A}`, the
@@ -356,14 +358,14 @@ commutes in `D(A ⊗_R B)`. -/
 theorem comparison_comm :
     cotangentTensorProductBaseChangeMapRight R A B ≫ DerivedCategory.Q.map (lsMapC R A B P) =
       comparisonMor₁ R A B P ≫
-        DerivedCategory.Q.map (Abelian.image.ι (P.tensorBaseChangeComplexMap A)) := by
+        DerivedCategory.Q.map (Abelian.image.ι ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) := by
   have h : DerivedCategory.Q.map
       (cotangentExtendScalarsComplexMap (tensorProductIncludeRight R A B) ≫ lsMapC R A B P) =
       DerivedCategory.Q.map (((tensorExt R A B).map (lsMapB R B P) ≫
-        Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)) ≫
-          Abelian.image.ι (P.tensorBaseChangeComplexMap A)) :=
+        Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) ≫
+          Abelian.image.ι ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))) :=
     (Q_map_lsSquare R A B P).trans (congrArg DerivedCategory.Q.map
-      ((whisker_eq _ (Abelian.image.fac (P.tensorBaseChangeComplexMap A)).symm).trans
+      ((whisker_eq _ (Abelian.image.fac ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))).symm).trans
         (Category.assoc _ _ _).symm))
   exact (Category.assoc _ _ _).trans ((whisker_eq _ ((Functor.map_comp _ _ _).symm.trans
     (h.trans (Functor.map_comp _ _ _)))).trans (Category.assoc _ _ _).symm)
@@ -401,7 +403,7 @@ include hmono in
 on cohomology in `D(A ⊗_R B)` in every degree `≥ -1`. -/
 theorem isIso_homologyFunctor_map_Q_map_factorThruImage (n : ℤ) (hn : -1 ≤ n) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) n).map
-      (DerivedCategory.Q.map (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)))) :=
+      (DerivedCategory.Q.map (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))))) :=
   (NatIso.isIso_map_iff (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} (A ⊗[R] B)) n)
     _).2 (isIso_homologyMap_factorThruImage hmono n hn)
 
@@ -410,7 +412,7 @@ include hmono in
 cohomology in `D(A ⊗_R B)` in every degree `≥ -2`. -/
 theorem epi_homologyFunctor_map_Q_map_factorThruImage (n : ℤ) (hn : -2 ≤ n) :
     Epi ((DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) n).map
-      (DerivedCategory.Q.map (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A)))) := by
+      (DerivedCategory.Q.map (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))))) := by
   by_cases h : n = -2
   · rw [h]
     exact (epi_homologyFunctor_map_Q_map_iff _ _).2 (epi_homologyMap_factorThruImage hmono)
@@ -427,7 +429,7 @@ theorem homologyFunctor_map_comparisonMor₁_eq (n : ℤ) :
         (DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) n).map
           (DerivedCategory.Q.map ((tensorExt R A B).map (lsMapB R B P))) ≫
           (DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) n).map
-            (DerivedCategory.Q.map (Abelian.factorThruImage (P.tensorBaseChangeComplexMap A))) :=
+            (DerivedCategory.Q.map (Abelian.factorThruImage ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)))) :=
   (Functor.map_comp _ _ _).trans (whisker_eq _
     ((congrArg (DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) n).map
       (DerivedCategory.Q.map_comp _ _)).trans (Functor.map_comp _ _ _)))
@@ -493,9 +495,9 @@ include hepi hmono hproj hE in
 degree `-2` cohomology of `E` is the cokernel of that map in degree `-2`. -/
 def homologyNegTwoIsoCokernel :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (A ⊗[R] B)) (-2)).obj E ≅
-      cokernel ((P.tensorBaseChangeComplexMap A).f (-2)) :=
+      cokernel (((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A)).f (-2)) :=
   have := isIso_homologyMap_comparisonMor₃ hmono hproj hE (-2) le_rfl
-  let K := cokernel (P.tensorBaseChangeComplexMap A)
+  let K := cokernel ((Stacks.Algebra.Presentation.tensorBaseChangeComplexMap P A))
   asIso ((DerivedCategory.homologyFunctor _ (-2)).map (comparisonTriangleHom P hE).hom₃) ≪≫
     (DerivedCategory.homologyFunctorFactors _ (-2)).app K ≪≫
     (K.isoHomologyπ (-3) (-2) (by simp)
@@ -505,3 +507,4 @@ def homologyNegTwoIsoCokernel :
     cokernelXIso _ (-2)
 
 end CommAlgCat
+end Stacks

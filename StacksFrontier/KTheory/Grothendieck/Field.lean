@@ -38,6 +38,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -114,3 +115,4 @@ theorem K0toK0'_field_bijective_and_isoZ (k : Type u) [Field k] :
     change rankHom k (K0PrimeOfFinPres.mk k p.val) = _
     rw [rankHom_mk, K0'Gen.rankZ, ← ep.finrank_eq]
     rfl
+end Stacks

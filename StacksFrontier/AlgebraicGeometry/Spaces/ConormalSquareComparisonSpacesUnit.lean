@@ -100,19 +100,21 @@ image to its construction by sheafification, or the comparison to
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- See the implementation notes: these keep the elaborator from unfolding the inverse image and
 -- the composition comparison to their constructions, which does not terminate.
 attribute [local irreducible] modulePullback modulePullbackCompIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X Z' X' : AlgebraicSpaces B S hS}
 
 /-- **`AlgebraicGeometry.Space.squarePullbackCompIso` written out**, as the composition
@@ -135,7 +137,7 @@ theorem squarePullbackCompIso_hom_app (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ 
         (eqToHom (congrArg (fun h : Z ⟶ X' => modulePullback B S hS h) hsq.symm)).app M ≫
           (modulePullbackCompIso B S hS i g).inv.app M :=
   (NatTrans.congr_app (squarePullbackCompIso_hom B S hS i i' f g hsq) M).trans
-    (natTrans_comp_comp_app _ _ _ M)
+    (CategoryTheory.natTrans_comp_comp_app _ _ _ M)
 
 /-- **`AlgebraicGeometry.Space.squarePullbackCompIso` read at one module, with its middle factor
 already a plain transport of the two objects** rather than the `CategoryTheory.NatTrans.app` of an
@@ -221,8 +223,9 @@ theorem squarePullbackCompIso_hom_comp_structureModulePullbackMap (i : Z ⟶ X) 
   have hcancel := Iso.hom_inv_id_app (modulePullbackCompIso B S hS f i')
     (SheafOfModules.unit (structureRingSheaf B S hS X'))
   exact Eq.symm (Eq.trans (eq_whisker hsplit _)
-    (eq_square_comp_of_cancel _ _ _ _ _ _ _ _ hcancel hig htr hfi).symm)
+    (CategoryTheory.eq_square_comp_of_cancel _ _ _ _ _ _ _ _ hcancel hig htr hfi).symm)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

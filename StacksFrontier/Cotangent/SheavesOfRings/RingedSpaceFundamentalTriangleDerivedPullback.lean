@@ -94,7 +94,7 @@ theorem baseStructureMap_eq (f : X ⟶ Y) (g : Y ⟶ Z) :
     baseStructureMap f g =
       (sheafPullbackCompIso f.hom.base g.hom.base CommRingCat.{u}).hom.app Z.sheaf ≫
         (TopCat.Sheaf.pullback CommRingCat.{u} f.hom.base).map (inverseImageStructureMap g) := by
-  have h := Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (sheafAdjunction (f ≫ g))
+  have h := CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (sheafAdjunction (f ≫ g))
     (((sheafAdjunction g).comp (sheafAdjunction f)).ofNatIsoRight
       (sheafPushforwardCompIso f.hom.base g.hom.base CommRingCat.{u}).symm)
     (structureSheafMap g ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} g.hom.base).map
@@ -109,7 +109,7 @@ theorem baseStructureMap_eq (f : X ⟶ Y) (g : Y ⟶ Z) :
         ((sheafAdjunction f).unit.app Y.sheaf) :=
     Category.comp_id _
   refine (congrArg (⇑(((sheafAdjunction g).comp (sheafAdjunction f)).homEquiv _ _).symm) e).trans
-    ((Adjunction.comp_homEquiv_symm_comp _ _ _ _).trans ?_)
+    ((CategoryTheory.Adjunction.comp_homEquiv_symm_comp _ _ _ _).trans ?_)
   exact (congrArg (fun k => _ ≫ k) (Adjunction.homEquiv_symm_unit _ _)).trans (Category.comp_id _)
 
 /-- The identification `(g ∘ f)⁻¹𝒪_Z ≅ φ⁻¹g⁻¹𝒪_Z` of sheaves of rings on `X`, where `φ⁻¹` is the
@@ -155,7 +155,7 @@ def degreewisePullbackCotangentComplexIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     degreewisePullbackCotangentComplex f g ≅ baseChangedCotangentComplex f g :=
   (toposPullbackModulesComplexIso f (cotangentComplex g)).symm ≪≫
     (NatIso.mapHomologicalComplex (eqToIso (congrArg (·.pullbackModules)
-      (RingedToposHom.toModulesHom_eq_toRingedToposModulesHom
+      (AlgebraicGeometry.RingedToposHom.toModulesHom_eq_toRingedToposModulesHom
         (Stacks.ToposBridge.ringedToposHom f)))) (ComplexShape.up ℤ)).app _ ≪≫
     CategoryTheory.Sheaf.pullbackModulesCotangentComplexIso.{u, u, u, u, u, u}
       (Stacks.ToposBridge.ringedToposHom f) (inverseImageStructureMap g) ≪≫

@@ -30,12 +30,14 @@ source's proof of Stacks 07B0 (2) which involve `g_!`:
 * [Stacks Project, Tag 07B0](https://stacks.math.columbia.edu/tag/07B0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -44,7 +46,7 @@ namespace FlatFppf
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Terminal
 
@@ -109,8 +111,8 @@ include ht in
 a terminal object of the big site. -/
 theorem isPresentedByGlobalSections_moduleLowerShriekU
     {N : _root_.SheafOfModules.{u} (subsiteRingStructureSheaf B S hS 𝒵)}
-    (hN : N.IsPresentedByGlobalSections) :
-    ((moduleLowerShriekU B S hS 𝒵).obj N).IsPresentedByGlobalSections :=
+    (hN : (SheafOfModules.IsPresentedByGlobalSections N)) :
+    (SheafOfModules.IsPresentedByGlobalSections ((moduleLowerShriekU B S hS 𝒵).obj N)) :=
   (Stacks.Sheaves.GlobalTypeComparison.isPresentedByGlobalSections_iff _
     (moduleLowerShriekUUnitIso B S hS 𝒵 t ht) N).1 hN
 
@@ -119,8 +121,8 @@ include ht in
 contains a terminal object of the big site. -/
 theorem isFinitelyPresentedByGlobalSections_moduleLowerShriekU
     {N : _root_.SheafOfModules.{u} (subsiteRingStructureSheaf B S hS 𝒵)}
-    (hN : N.IsFinitelyPresentedByGlobalSections) :
-    ((moduleLowerShriekU B S hS 𝒵).obj N).IsFinitelyPresentedByGlobalSections :=
+    (hN : (SheafOfModules.IsFinitelyPresentedByGlobalSections N)) :
+    (SheafOfModules.IsFinitelyPresentedByGlobalSections ((moduleLowerShriekU B S hS 𝒵).obj N)) :=
   (Stacks.Sheaves.GlobalTypeComparison.isFinitelyPresentedByGlobalSections_iff _
     (moduleLowerShriekUUnitIso B S hS 𝒵 t ht) N).1 hN
 
@@ -141,9 +143,9 @@ abbrev sliceTerminal : (objectProperty B S hS
 `(g_!N)|_{𝒳/y}` is `f^{-1}g_!N` read through `(Sch/T) ≌ 𝒳/y`. -/
 theorem isPresentedByGlobalSections_over_moduleLowerShriekU
     (N : _root_.SheafOfModules.{u} (subsiteRingStructureSheaf B S hS 𝒳))
-    (hN : ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
-      (isFlat_ambientSliceMorphism B S hS y)).obj N).IsPresentedByGlobalSections) :
-    (((moduleLowerShriekU B S hS 𝒳).obj N).over y.obj).IsPresentedByGlobalSections :=
+    (hN : (SheafOfModules.IsPresentedByGlobalSections ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
+      (isFlat_ambientSliceMorphism B S hS y)).obj N))) :
+    (SheafOfModules.IsPresentedByGlobalSections (((moduleLowerShriekU B S hS 𝒳).obj N).over y.obj)) :=
   (isPresentedByGlobalSections_over_iff B S hS y _).2
     (Stacks.SheafOfModules.isPresentedByGlobalSections_of_iso
       ((moduleLowerShriekUCompRestrictionAlongIso B S hS (ambientSliceMorphism B S hS y)
@@ -155,9 +157,9 @@ theorem isPresentedByGlobalSections_over_moduleLowerShriekU
 object `y` of `𝒳`. -/
 theorem isFinitelyPresentedByGlobalSections_over_moduleLowerShriekU
     (N : _root_.SheafOfModules.{u} (subsiteRingStructureSheaf B S hS 𝒳))
-    (hN : ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
-      (isFlat_ambientSliceMorphism B S hS y)).obj N).IsFinitelyPresentedByGlobalSections) :
-    (((moduleLowerShriekU B S hS 𝒳).obj N).over y.obj).IsFinitelyPresentedByGlobalSections :=
+    (hN : (SheafOfModules.IsFinitelyPresentedByGlobalSections ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
+      (isFlat_ambientSliceMorphism B S hS y)).obj N))) :
+    (SheafOfModules.IsFinitelyPresentedByGlobalSections (((moduleLowerShriekU B S hS 𝒳).obj N).over y.obj)) :=
   (isFinitelyPresentedByGlobalSections_over_iff B S hS y _).2
     (Stacks.SheafOfModules.isFinitelyPresentedByGlobalSections_of_iso
       ((moduleLowerShriekUCompRestrictionAlongIso B S hS (ambientSliceMorphism B S hS y)
@@ -172,3 +174,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

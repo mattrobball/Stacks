@@ -81,19 +81,21 @@ sections in the universe of the coefficient rings.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A slice of a slice of the small étale site is essentially small, because a slice of an
@@ -250,7 +252,7 @@ whose underlying scheme is affine is of finite type. -/
 theorem isFiniteType_iff_forall_affine_over (M : Modules.{u, u} B S hS F hF) :
     M.IsFiniteType ↔
       ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
         SheafOfModules.IsFiniteType
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
             ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U) := by
@@ -259,7 +261,7 @@ theorem isFiniteType_iff_forall_affine_over (M : Modules.{u, u} B S hS F hF) :
     fun h => ?_⟩
   exact (Stacks.SheafOfModules.isFiniteType_iff_exists_cover_isFiniteType M).2
     ⟨{U : SmallEtale B S hS F //
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U))},
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U))},
       fun U => U.val, SmallEtale.coversTop_affineCharts B S hS F, fun U => h U.val U.property⟩
 
 /-- **Finite presentation on the small étale site is tested on one surjective étale chart.**
@@ -291,16 +293,17 @@ theorem isFinitePresentation_iff_forall_over (M : Modules.{u, u} B S hS F hF) :
 theorem isFinitePresentation_iff_forall_affine_over (M : Modules.{u, u} B S hS F hF) :
     M.IsFinitePresentation ↔
       ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
         SheafOfModules.IsFinitePresentation
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
             ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U) := by
   refine ⟨fun hM U _ => Stacks.SheafOfModules.isFinitePresentation_over M hM U, fun h => ?_⟩
   exact (Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_isFinitePresentation M).2
     ⟨{U : SmallEtale B S hS F //
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U))},
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U))},
       fun U => U.val, SmallEtale.coversTop_affineCharts B S hS F, fun U => h U.val U.property⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

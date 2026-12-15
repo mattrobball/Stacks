@@ -57,15 +57,17 @@ discharged by `isRepresentableByAlgebraicSpacesULift_of_comp_of_isFormalAlgebrai
 * [Stacks Project, Tag 0AQ0](https://stacks.math.columbia.edu/tag/0AQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Representability by algebraic spaces transports along isomorphisms of fppf sheaves. -/
 private theorem isRepresentableByAlgebraicSpacesULift_of_iso_sheaf
@@ -173,3 +175,4 @@ theorem isTautOnEveryAffineEtaleDiagram_of_isRepresentableByAlgebraicSpaces
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

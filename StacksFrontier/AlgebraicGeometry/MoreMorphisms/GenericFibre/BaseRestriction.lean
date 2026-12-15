@@ -74,23 +74,25 @@ No Stacks tag is attached: Steps E and F are not themselves tags of the source.
   first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of an irreducible open subscheme of an irreducible scheme lies over the
 generic point of the scheme. -/
-theorem Scheme.Opens.ι_genericPoint {Y : Scheme.{u}} [IrreducibleSpace Y] (W : Y.Opens)
+theorem Scheme.Opens.ι_genericPoint {Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace Y] (W : Y.Opens)
     [IrreducibleSpace W.toScheme] : W.ι (genericPoint W.toScheme) = genericPoint Y :=
   apply_genericPoint_of_isOpenMap W.ι W.ι.isOpenEmbedding.isOpenMap
 
 /-- An isomorphism of schemes with irreducible source and target matches up the generic
 points. -/
-theorem apply_genericPoint_of_isIso {Y Z : Scheme.{u}} (e : Y ≅ Z) [IrreducibleSpace Y]
+theorem apply_genericPoint_of_isIso {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ Z) [IrreducibleSpace Y]
     [IrreducibleSpace Z] : e.hom (genericPoint Y) = genericPoint Z :=
   apply_genericPoint_of_isOpenMap e.hom e.hom.homeomorph.isOpenMap
 
@@ -99,12 +101,12 @@ geometrically irreducible carries the generic point of the source to `η`. The f
 nonempty, so `η` is in the range of the morphism; the closure of the range is therefore the whole
 target, and it is also the closure of the image of the generic point. -/
 @[ega "0 2.1.8" "special case"]
-theorem map_genericPoint_of_geometricallyIrreducible_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem map_genericPoint_of_geometricallyIrreducible_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IrreducibleSpace X] {η : Y} (hη : IsGenericPoint η Set.univ)
-    (hfib : GeometricallyIrreducible (f.fiberToSpecResidueField η)) :
+    (hfib : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField η)) :
     f (genericPoint X) = η := by
   have hirr : IrreducibleSpace (f.fiber η) :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
       (f := f.fiberToSpecResidueField η)
   obtain ⟨z⟩ := hirr.toNonempty
   have hmem : η ∈ Set.range f :=
@@ -124,28 +126,28 @@ generic point of `X` lying over the generic point of `Spec R`, and let `W` be a 
 base is available for morphisms to `Spec A`, then `f` has geometrically irreducible fibres over a
 nonempty open subscheme of `Spec R`. -/
 theorem exists_open_geometricallyIrreducible_of_opensIsoSpec {R : CommRingCat.{u}} [IsDomain R]
-    {X : Scheme.{u}} (f : X ⟶ Spec R) [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f]
-    [Flat f] (hfp : FinitePresentation f) (hgen : f (genericPoint X) = genericPoint (Spec R))
-    (hgi : GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))))
-    (hgr : GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (Spec R))))
-    {W : (Spec R).Opens} (hW : (W : Set (Spec R)).Nonempty) {A : CommRingCat.{u}} [IsDomain A]
-    (e : W.toScheme ≅ Spec A)
-    (H : ∀ {X' : Scheme.{u}} (g : X' ⟶ Spec A), IsIntegral X' → LocallyOfFiniteType g →
-      QuasiCompact g → Flat g → FinitePresentation g →
-      GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (Spec A))) →
-      GeometricallyReduced (g.fiberToSpecResidueField (genericPoint (Spec A))) →
-      ∃ V : (Spec A).Opens, Nonempty V ∧ GeometricallyIrreducible (g ∣_ V)) :
-    ∃ V : (Spec R).Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) := by
-  have hri : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
+    (hgr : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
+    {W : (AlgebraicGeometry.Spec R).Opens} (hW : (W : Set (AlgebraicGeometry.Spec R)).Nonempty) {A : CommRingCat.{u}} [IsDomain A]
+    (e : W.toScheme ≅ AlgebraicGeometry.Spec A)
+    (H : ∀ {X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ AlgebraicGeometry.Spec A), AlgebraicGeometry.IsIntegral X' → AlgebraicGeometry.LocallyOfFiniteType g →
+      AlgebraicGeometry.QuasiCompact g → AlgebraicGeometry.Flat g → FinitePresentation g →
+      AlgebraicGeometry.GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) →
+      AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) →
+      ∃ V : (AlgebraicGeometry.Spec A).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (g ∣_ V)) :
+    ∃ V : (AlgebraicGeometry.Spec R).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) := by
+  have hri : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hrr : MorphismProperty.RespectsIso @GeometricallyReduced.{u} :=
+  have hrr : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyReduced.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hlfp : LocallyOfFinitePresentation f := hfp.1
-  have hqs : QuasiSeparated f := hfp.2.2
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
+  have hqs : AlgebraicGeometry.QuasiSeparated f := hfp.2.2
   have hWne : Nonempty W.toScheme := ⟨⟨hW.choose, hW.choose_spec⟩⟩
   have hWirr : IrreducibleSpace W.toScheme := W.ι.isOpenEmbedding.irreducibleSpace
-  have hgW : W.ι (genericPoint W.toScheme) = genericPoint (Spec R) := W.ι_genericPoint
-  have hgA : e.hom (genericPoint W.toScheme) = genericPoint (Spec A) :=
+  have hgW : W.ι (genericPoint W.toScheme) = genericPoint (AlgebraicGeometry.Spec R) := (AlgebraicGeometry.Scheme.Opens.ι_genericPoint W)
+  have hgA : e.hom (genericPoint W.toScheme) = genericPoint (AlgebraicGeometry.Spec A) :=
     apply_genericPoint_of_isIso e
   -- The restricted source is a nonempty open of `X`, hence integral.
   have hmem : genericPoint X ∈ f ⁻¹ᵁ W := by
@@ -154,34 +156,34 @@ theorem exists_open_geometricallyIrreducible_of_opensIsoSpec {R : CommRingCat.{u
     exact (genericPoint W.toScheme).property
   have : Nonempty (f ⁻¹ᵁ W).toScheme := ⟨⟨genericPoint X, hmem⟩⟩
   -- The two fibrewise hypotheses, read at the generic point of `Spec A`.
-  have hgi' : GeometricallyIrreducible
-      ((f ∣_ W ≫ e.hom).fiberToSpecResidueField (genericPoint (Spec A))) := by
+  have hgi' : AlgebraicGeometry.GeometricallyIrreducible
+      ((f ∣_ W ≫ e.hom).fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) := by
     rw [← hgA]
-    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyIrreducible)
+    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyIrreducible)
       (f ∣_ W) e _).mpr ((prop_fiberToSpecResidueField_of_morphismRestrict
-        (P := @GeometricallyIrreducible) f W _).mpr ?_)
+        (P := @AlgebraicGeometry.GeometricallyIrreducible) f W _).mpr ?_)
     rwa [hgW]
-  have hgr' : GeometricallyReduced
-      ((f ∣_ W ≫ e.hom).fiberToSpecResidueField (genericPoint (Spec A))) := by
+  have hgr' : AlgebraicGeometry.GeometricallyReduced
+      ((f ∣_ W ≫ e.hom).fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) := by
     rw [← hgA]
-    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyReduced)
+    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyReduced)
       (f ∣_ W) e _).mpr ((prop_fiberToSpecResidueField_of_morphismRestrict
-        (P := @GeometricallyReduced) f W _).mpr ?_)
+        (P := @AlgebraicGeometry.GeometricallyReduced) f W _).mpr ?_)
     rwa [hgW]
   obtain ⟨V, hVne, hV⟩ := H (f ∣_ W ≫ e.hom) inferInstance inferInstance inferInstance
     inferInstance ⟨inferInstance, inferInstance, inferInstance⟩ hgi' hgr'
   -- Push the open of `Spec A` forward to `Spec R`.
   have key : ∀ y : W.toScheme, e.hom y ∈ V →
-      GeometricallyIrreducible (f.fiberToSpecResidueField (W.ι y)) := by
+      AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (W.ι y)) := by
     intro y hy
     refine (prop_fiberToSpecResidueField_of_morphismRestrict
-      (P := @GeometricallyIrreducible) f W y).mp
-      ((prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyIrreducible)
+      (P := @AlgebraicGeometry.GeometricallyIrreducible) f W y).mp
+      ((prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyIrreducible)
         (f ∣_ W) e y).mp ?_)
     simpa using (geometricallyIrreducible_morphismRestrict_iff_forall _ V).mp hV ⟨e.hom y, hy⟩
   obtain ⟨v⟩ := hVne
   obtain ⟨y₀, hy₀⟩ : ∃ y₀ : W.toScheme, e.hom y₀ = V.ι v := e.hom.homeomorph.surjective _
-  refine ⟨⟨W.ι '' (e.hom ⁻¹' (V : Set (Spec A))),
+  refine ⟨⟨W.ι '' (e.hom ⁻¹' (V : Set (AlgebraicGeometry.Spec A))),
     W.ι.isOpenEmbedding.isOpenMap _ (V.isOpen.preimage e.hom.continuous)⟩,
     ⟨⟨W.ι y₀, y₀, ?_, rfl⟩⟩, ?_⟩
   · rw [Set.mem_preimage, hy₀]
@@ -195,8 +197,8 @@ theorem exists_open_geometricallyIrreducible_of_opensIsoSpec {R : CommRingCat.{u
 /-- The basic open of a nonzero element of a domain contains the generic point of the spectrum;
 in particular it is nonempty. -/
 theorem genericPoint_mem_basicOpen (R : CommRingCat.{u}) [IsDomain R] {a : R} (ha : a ≠ 0) :
-    genericPoint (Spec R) ∈ (PrimeSpectrum.basicOpen a : (Spec R).Opens) := by
-  rw [show genericPoint (Spec R) = (⊥ : PrimeSpectrum R) from genericPoint_eq_bot_of_affine R]
+    genericPoint (AlgebraicGeometry.Spec R) ∈ (PrimeSpectrum.basicOpen a : (AlgebraicGeometry.Spec R).Opens) := by
+  rw [show genericPoint (AlgebraicGeometry.Spec R) = (⊥ : PrimeSpectrum R) from AlgebraicGeometry.genericPoint_eq_bot_of_affine R]
   exact (PrimeSpectrum.mem_basicOpen a ⊥).mpr fun h ↦ ha (Ideal.mem_bot.mp h)
 
 /-- **The base restriction of Stacks Tag 0559 along a basic open.** The form in which Step F of
@@ -206,21 +208,22 @@ from `a` (`AlgebraicGeometry.basicOpenIsoSpecAway`). Nonemptiness of `D(a)`, the
 of `AlgebraicGeometry.exists_open_geometricallyIrreducible_of_opensIsoSpec` that is not immediate
 in this situation, is what this specialization supplies. -/
 theorem exists_open_geometricallyIrreducible_of_basicOpen {R : CommRingCat.{u}} [IsDomain R]
-    {X : Scheme.{u}} (f : X ⟶ Spec R) [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f]
-    [Flat f] (hfp : FinitePresentation f) (hgen : f (genericPoint X) = genericPoint (Spec R))
-    (hgi : GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))))
-    (hgr : GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (Spec R))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
+    (hgr : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
     {a : R} (ha : a ≠ 0) {A : CommRingCat.{u}} [IsDomain A]
-    (e : Scheme.Opens.toScheme (X := Spec R) (PrimeSpectrum.basicOpen a) ≅ Spec A)
-    (H : ∀ {X' : Scheme.{u}} (g : X' ⟶ Spec A), IsIntegral X' → LocallyOfFiniteType g →
-      QuasiCompact g → Flat g → FinitePresentation g →
-      GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (Spec A))) →
-      GeometricallyReduced (g.fiberToSpecResidueField (genericPoint (Spec A))) →
-      ∃ V : (Spec A).Opens, Nonempty V ∧ GeometricallyIrreducible (g ∣_ V)) :
-    ∃ V : (Spec R).Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) :=
+    (e : AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen a) ≅ AlgebraicGeometry.Spec A)
+    (H : ∀ {X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ AlgebraicGeometry.Spec A), AlgebraicGeometry.IsIntegral X' → AlgebraicGeometry.LocallyOfFiniteType g →
+      AlgebraicGeometry.QuasiCompact g → AlgebraicGeometry.Flat g → FinitePresentation g →
+      AlgebraicGeometry.GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) →
+      AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) →
+      ∃ V : (AlgebraicGeometry.Spec A).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (g ∣_ V)) :
+    ∃ V : (AlgebraicGeometry.Spec R).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) :=
   exists_open_geometricallyIrreducible_of_opensIsoSpec f hfp hgen hgi hgr
-    ⟨genericPoint (Spec R), genericPoint_mem_basicOpen R ha⟩ e H
+    ⟨genericPoint (AlgebraicGeometry.Spec R), genericPoint_mem_basicOpen R ha⟩ e H
 
 end AlgebraicGeometry
 
 end
+end Stacks

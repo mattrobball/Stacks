@@ -38,6 +38,7 @@ descends along the faithfully flat, finitely presented étale base change.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -325,3 +326,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

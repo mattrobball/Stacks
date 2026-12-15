@@ -69,7 +69,7 @@ If `g` is a family of homogeneous elements of positive degree which generates `�
 over its degree-zero part, the standard opens `D₊(g i)` cover `Proj 𝒜`, and the chart over
 `D₊(g i)` is `Spec (Away 𝒜 (g i))` over `Spec (𝒜 0)`. Flatness being Zariski-local at the
 source, flatness of each `Away 𝒜 (g i)` as an `𝒜 0`-module is enough. -/
-theorem flat_toSpecZero_of_flat_away {ι : Type*} (g : ι → A) (m : ι → ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_of_flat_away {ι : Type*} (g : ι → A) (m : ι → ℕ)
     (hm : ∀ i, 0 < m i) (hg : ∀ i, g i ∈ 𝒜 (m i))
     (hadj : Algebra.adjoin (𝒜 0) (Set.range g) = ⊤)
     (hflat : ∀ i, Module.Flat (𝒜 0) (Away 𝒜 (g i))) :
@@ -105,7 +105,7 @@ theorem flat_toBase_of_flat_away (hb : ∀ U : S.affineOpens, IsIso (d.base U))
     (hflat : ∀ U i, Module.Flat (𝒜 U 0) (Away (𝒜 U) (g U i))) :
     Flat d.toBase :=
   d.flat_toBase hb fun U ↦
-    Proj.flat_toSpecZero_of_flat_away (𝒜 U) (g U) (m U) (hm U) (hg U) (hadj U) (hflat U)
+    AlgebraicGeometry.Proj.flat_toSpecZero_of_flat_away (𝒜 U) (g U) (m U) (hm U) (hg U) (hadj U) (hflat U)
 
 end Stacks.RelativeProj.Data
 

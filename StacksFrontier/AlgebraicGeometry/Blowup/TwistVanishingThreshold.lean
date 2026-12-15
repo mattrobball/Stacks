@@ -63,7 +63,7 @@ declarations used.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 
@@ -156,7 +156,7 @@ the spelling consumed by `Stacks.Blowup.derivedGlobalSectionsTwistedPullbackIso`
 built on it. -/
 theorem exists_forall_isZero_rightDerivedPlus_twistingSheaf_reesGrading [IsNoetherianRing A] :
     ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → ∀ j : ℤ, 0 < j →
-      IsZero (((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus j).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j)).obj
         (twistingSheaf (reesGrading I) (q : ℤ))) := by
   obtain ⟨q₀, hq₀⟩ := exists_forall_isZero_Hgroup_twistingSheaf_reesGrading I
   refine ⟨q₀, fun q hq j hj => ?_⟩
@@ -164,8 +164,8 @@ theorem exists_forall_isZero_rightDerivedPlus_twistingSheaf_reesGrading [IsNoeth
   have hz := (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
       (blowUpSpec I).ringCatSheaf ⊤ j.toNat (twistingSheaf (reesGrading I) (q : ℤ))).mpr
         (hq₀ q hq j.toNat (by omega))
-  have hz' : IsZero ((((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus
-      ((j.toNat : ℕ) : ℤ)).obj (twistingSheaf (reesGrading I) (q : ℤ)))) :=
+  have hz' : IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤)
+      ((j.toNat : ℕ) : ℤ))).obj (twistingSheaf (reesGrading I) (q : ℤ)))) :=
     hz.of_iso (((Stacks.DerivedIndexing.rightDerivedIso
       (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j.toNat).app
         (twistingSheaf (reesGrading I) (q : ℤ))).symm)

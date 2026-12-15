@@ -199,7 +199,7 @@ private theorem exists_shortExact_projective [HasExt.{w} (ModuleCat.{v} R)]
   have hS : S.ShortExact :=
     { exact := S.exact_of_f_is_kernel (kernelIsKernel e) }
   have hA : HasProjectiveDimensionLT A 2 :=
-    hasProjectiveDimensionLT_of_forall_ext_eq_zero A 2 fun B x => hExt B A x
+    CategoryTheory.hasProjectiveDimensionLT_of_forall_ext_eq_zero A 2 fun B x => hExt B A x
   have h₂ : HasProjectiveDimensionLT S.X₂ 1 :=
     projective_iff_hasProjectiveDimensionLT_one.mp (inferInstance : Projective S.X₂)
   exact ⟨S, hS, projective_iff_hasProjectiveDimensionLT_one.mpr

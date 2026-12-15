@@ -49,7 +49,7 @@ This file identifies them, with no hypothesis on `i`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -74,7 +74,7 @@ theorem kernel_structureModuleHom_eq_idealSheaf (i : Z ⟶ X) :
 section of `𝒪_X` over an open `V` lies in `CategoryTheory.SheafOfModules.kerSubmodule` of the
 structure map of `i` exactly when the ring map `Γ(X, V) ⟶ Γ(Z, i⁻¹V)` induced by `i` kills it. -/
 theorem mem_kerSubmodule_structureModuleHom_iff (i : Z ⟶ X) (V : X.Opens) (s : Γ(X, V)) :
-    s ∈ (SheafOfModules.kerSubmodule (structureModuleHom i)).obj (op V) ↔
+    s ∈ (Root.SheafOfModules.kerSubmodule (structureModuleHom i)).obj (op V) ↔
       i.app V s = 0 :=
   SheafOfModules.mem_kerSubmodule (structureModuleHom i) (op V) s
 
@@ -85,14 +85,14 @@ structure map.** -/
 @[sga "3 VIIA 1.3" "partial"]
 def idealSheafIsoKerSubmodule (i : Z ⟶ X) :
     Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom ≅
-      (SheafOfModules.kerSubmodule (structureModuleHom i)).toSheafOfModules :=
+      (Root.SheafOfModules.kerSubmodule (structureModuleHom i)).toSheafOfModules :=
   Stacks.SheafOfModules.kernelIsoKerObj (structureModuleHom i)
 
 /-- The isomorphism `Stacks.Divisors.idealSheafIsoKerSubmodule` is compatible with the two
 inclusions into `𝒪_X`. -/
 theorem idealSheafIsoKerSubmodule_hom_comp_ι (i : Z ⟶ X) :
     (idealSheafIsoKerSubmodule i).hom ≫
-        (SheafOfModules.kerSubmodule (structureModuleHom i)).ι =
+        (Root.SheafOfModules.kerSubmodule (structureModuleHom i)).ι =
       kernel.ι (structureModuleHom i) :=
   IsLimit.conePointUniqueUpToIso_hom_comp (kernelIsKernel (structureModuleHom i))
     (SheafOfModules.kerIsLimit (structureModuleHom i)) WalkingParallelPair.zero

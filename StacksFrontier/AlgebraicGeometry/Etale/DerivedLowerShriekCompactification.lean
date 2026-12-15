@@ -94,13 +94,15 @@ the lift of the abelian one by `Stacks.ModuleCatLift.moduleLiftNatIso`.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme contained in a big étale site, as an object of that site.
 
@@ -124,9 +126,9 @@ variable (B : BigEtaleSite.{u})
 target, has an open immersion for its structure morphism. This is the same statement as the
 hypothesis, but in the shape in which instance search meets it. -/
 public instance isOpenImmersion_ofEtaleHom_obj_hom {X T : B.Scheme} (j : X ⟶ T)
-    [IsOpenImmersion (B.inclusion.map j)] :
-    IsOpenImmersion (B.inclusion.map (SmallEtale.ofEtaleHom B j).obj.hom) :=
-  inferInstanceAs (IsOpenImmersion (B.inclusion.map j))
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (SmallEtale.ofEtaleHom B j).obj.hom) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j))
 
 /-- **Zariski's main theorem inside a big étale site.** A quasi-finite separated morphism
 `f : X ⟶ Y` of a big étale site whose target is quasi-compact and quasi-separated factors as an
@@ -141,11 +143,11 @@ scheme belongs to the site by Stacks 000R (5), being of finite type over the tar
   ega "IV 18.12.13" "special case",
   sga "3 VIB 5.6.0" "(ii), special case"]
 public theorem exists_isOpenImmersion_isFinite_factorization {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
     [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] :
     ∃ (Xbar : B.Scheme) (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-      (_ : IsOpenImmersion (B.inclusion.map j)) (_ : IsFinite (B.inclusion.map fbar)),
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map fbar)),
       f = j ≫ fbar := by
   have : CompactSpace ↥(B.inclusion.obj Y) := inferInstanceAs (CompactSpace ↥Y.obj)
   have : QuasiSeparatedSpace ↥(B.inclusion.obj Y) :=
@@ -153,8 +155,8 @@ public theorem exists_isOpenImmersion_isFinite_factorization {X Y : B.Scheme} (f
   obtain ⟨T, jm, π, hjm, hjmqc, hπ, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization
       (B.inclusion.map f)
-  have hjm' : IsOpenImmersion jm := hjm
-  have hπ' : IsFinite π := hπ
+  have hjm' : AlgebraicGeometry.IsOpenImmersion jm := hjm
+  have hπ' : AlgebraicGeometry.IsFinite π := hπ
   have hT : B.Contains T := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact π Y.property
   exact ⟨B.objOfContains T hT, ObjectProperty.homMk jm, ObjectProperty.homMk π, hjm, hπ,
     B.inclusion.map_injective hfac⟩
@@ -174,8 +176,8 @@ with compact support along `f = j ≫ f̄`, for `f̄ : X̄ ⟶ Y` proper and loc
 The first factor is extension by zero along `j` of Stacks 03S3, by Stacks 0F6Q in the form
 `AlgebraicGeometry.SmallEtale.abelianExtensionByZeroIsoFShriek`. -/
 public def fShriekFunctorIsoCompactificationHom
-    [IsOpenImmersion (B.inclusion.map j)] [IsProper (B.inclusion.map fbar)]
-    [LocallyQuasiFinite (B.inclusion.map fbar)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsProper (B.inclusion.map fbar)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map fbar)] :
     fShriekFunctor.{u, u} B (j ≫ fbar) ≅
       fShriekFunctor.{u, u} B j ⋙ etalePushforward.{u, u + 1} B fbar :=
   fShriekFunctorIsoCompactification.{u} B fbar (SmallEtale.ofEtaleHom B j) ≪≫
@@ -188,7 +190,7 @@ with compact support along the open immersion `j`: the derived lower shriek
 `Rf_! = R f̄_* ∘ j_!` of Stacks 0F7H agrees with the functor induced on unbounded derived
 categories of abelian étale sheaves by `f_!`. -/
 public def derivedLowerShriekIsoOfOpenImmersion
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B X)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Xbar)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Y)] :
@@ -203,7 +205,7 @@ for every choice of derived category of the abelian étale sheaves on `X̄`, the
 shriek `R f̄_* ∘ j_!` agrees with the functor induced on unbounded derived categories by the
 direct image with compact support along `j ≫ f̄`. -/
 public def DerivedLowerShriekAgrees
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B X)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Y)] : Prop :=
   ∀ [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Xbar)],
@@ -213,7 +215,7 @@ public def DerivedLowerShriekAgrees
 
 /-- Every compactification satisfies the assertion of Stacks 0GKM. -/
 public theorem derivedLowerShriekAgrees
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B X)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Y)] :
     DerivedLowerShriekAgrees.{w} B j fbar :=
@@ -239,13 +241,13 @@ Stacks 05K0. The statement of Stacks 0GKM itself, for every compactification, is
 @[ega "IV 18.12.13" "special case"]
 public theorem exists_compactification_derivedLowerShriekIso (B : BigEtaleSite.{u})
     {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
     [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B X)]
     [HasDerivedCategory.{w} (AbelianSheaf.{u, u} B Y)] :
     ∃ (Xbar : B.Scheme) (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-      (_ : IsOpenImmersion (B.inclusion.map j)) (_ : IsFinite (B.inclusion.map fbar)),
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map fbar)),
       f = j ≫ fbar ∧ DerivedLowerShriekAgrees.{w} B j fbar := by
   obtain ⟨Xbar, j, fbar, hoi, hfin, hfac⟩ :=
     exists_isOpenImmersion_isFinite_factorization B f
@@ -313,14 +315,14 @@ public instance preservesFiniteColimits_etaleModuleLift {X Y : B.Scheme}
 /-- The `Λ`-linear direct image with compact support of the repository is the `Λ`-linear lift of
 `f_!`. -/
 public lemma fShriekMod_eq_etaleModuleLift {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
     fShriekMod.{u, u, u} B Λ f = etaleModuleLift B Λ (fShriekFunctor.{u, u} B f) :=
   rfl
 
 /-- The `Λ`-linear direct image with compact support is right exact, `f_!` being exact by
 Stacks 0F5F. -/
 public instance preservesFiniteColimits_fShriekMod {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
     PreservesFiniteColimits (fShriekMod.{u, u, u} B Λ f) :=
   preservesFiniteColimits_etaleModuleLift B Λ (fShriekFunctor.{u, u} B f)
 
@@ -354,8 +356,8 @@ and `f̄` proper and locally quasi-finite, the `Λ`-linear direct image with com
 `f` is the `Λ`-linear `j_!` followed by the `Λ`-linear direct image along `f̄`. This is the lift
 of the identification of abelian sheaves. -/
 public def fShriekModIsoCompactificationHom
-    [IsOpenImmersion (B.inclusion.map j)] [IsProper (B.inclusion.map fbar)]
-    [LocallyQuasiFinite (B.inclusion.map fbar)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsProper (B.inclusion.map fbar)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map fbar)] :
     fShriekMod.{u, u, u} B Λ (j ≫ fbar) ≅
       fShriekMod.{u, u, u} B Λ j ⋙ etalePushforwardMod B Λ fbar :=
   etaleModuleLiftNatIso B Λ (fShriekFunctor.{u, u} B (j ≫ fbar))
@@ -368,7 +370,7 @@ public def fShriekModIsoCompactificationHom
 lower shriek `Rf_! = R f̄_* ∘ j_!` of Stacks 0F7H agrees with the functor induced on
 `D(X_étale, Λ) ⥤ D(Y_étale, Λ)` by the `Λ`-linear direct image with compact support. -/
 public def derivedLowerShriekModIsoOfOpenImmersion
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)] :
@@ -383,7 +385,7 @@ public def derivedLowerShriekModIsoOfOpenImmersion
 lower shriek `R f̄_* ∘ j_!` agrees with the functor `D(X_étale, Λ) ⥤ D(Y_étale, Λ)` induced by
 the `Λ`-linear direct image with compact support along `j ≫ f̄`. -/
 public def ModuleDerivedLowerShriekAgrees
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)] : Prop :=
   ∀ [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)],
@@ -393,7 +395,7 @@ public def ModuleDerivedLowerShriekAgrees
 
 /-- Every compactification satisfies the assertion of Stacks 0GKM with coefficients in `Λ`. -/
 public theorem moduleDerivedLowerShriekAgrees
-    [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)] :
     ModuleDerivedLowerShriekAgrees.{w} B Λ j fbar :=
@@ -419,13 +421,13 @@ functors `Rf_!` of Stacks 0F7H, is
 @[ega "IV 18.12.13" "special case"]
 public theorem exists_compactification_moduleDerivedLowerShriekIso (B : BigEtaleSite.{u})
     (Λ : Type u) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
     [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)] :
     ∃ (Xbar : B.Scheme) (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-      (_ : IsOpenImmersion (B.inclusion.map j)) (_ : IsFinite (B.inclusion.map fbar)),
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map fbar)),
       f = j ≫ fbar ∧ ModuleDerivedLowerShriekAgrees.{w} B Λ j fbar := by
   obtain ⟨Xbar, j, fbar, hoi, hfin, hfac⟩ :=
     exists_isOpenImmersion_isFinite_factorization B f
@@ -436,3 +438,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

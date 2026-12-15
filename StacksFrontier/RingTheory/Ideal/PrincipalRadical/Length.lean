@@ -73,7 +73,8 @@ dimension of the ring.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 open Stacks.HilbertSamuel.DimensionTheorem
   (length_quotient_le_add length_quotient_smul_top length_quotient_sup_eq)
 
@@ -409,7 +410,7 @@ end MinimalPrimeCount
 
 section ParameterMultiplicity
 
-open Polynomial
+open _root_.Polynomial
 
 private lemma leadingCoeff_le_of_eventually_eval_le (P Q : ℚ[X])
     (h : ∀ᶠ n : ℕ in Filter.atTop, P.eval (n : ℚ) ≤ Q.eval (n : ℚ))
@@ -521,7 +522,7 @@ private lemma hilbertSamuelDegree_eq_degree_of_computesHilbertSamuel
     {R M : Type*} [CommRing R] [IsLocalRing R]
     [AddCommGroup M] [Module R M]
     {I : Ideal R} {P : ℚ[X]} (hP : ComputesHilbertSamuel R I M P) :
-    I.hilbertSamuelDegree M = P.degree := by
+    (Stacks.Ideal.hilbertSamuelDegree I M) = P.degree := by
   have hex : ∃ Q : ℚ[X], ComputesHilbertSamuel R I M Q := ⟨P, hP⟩
   rw [Ideal.hilbertSamuelDegree, dite_eq_left hex]
   apply congrArg Polynomial.degree
@@ -547,7 +548,7 @@ private lemma degree_map_eq_supportDim
   have hQe : Q.degree = e :=
     (he (maximalIdeal R) ((maximalIdeal.isMaximal R).isPrime.radical) Q).2 hQ
   have hdeg : Module.hilbertSamuelDegree R M = P.degree := by
-    change (maximalIdeal R).hilbertSamuelDegree M = P.degree
+    change (Stacks.Ideal.hilbertSamuelDegree (maximalIdeal R) M) = P.degree
     rw [hilbertSamuelDegree_eq_degree_of_computesHilbertSamuel hQ, hQe, hPe]
   rw [← hdeg]
   exact Module.hilbertSamuelDegree_eq_supportDim R M
@@ -671,7 +672,7 @@ of its Hilbert–Samuel polynomial is `e / d!`, then `e ≤ length_R(R / I)`. -/
 @[stacks 0BWW]
 theorem multiplicity_le_length_quotient_of_isSystemOfParameters
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    {gs : List R} (hgs : IsSystemOfParameters gs) {P : ℚ[X]}
+    {gs : List R} (hgs : Stacks.IsLocalRing.IsSystemOfParameters gs) {P : ℚ[X]}
     (hP : HilbertSamuel.IsHilbertSamuelPoly (Ideal.ofList gs) R P) {e : ℕ}
     (hlead : P.leadingCoeff = (e : ℚ) / gs.length.factorial) :
     (e : ℕ∞) ≤ Module.length R (R ⧸ Ideal.ofList gs) := by
@@ -757,7 +758,7 @@ end ParameterMultiplicity
 
 section FullDimensionalMinimalPrimes
 
-open Polynomial Filter
+open _root_.Polynomial Filter
 
 /-- The normalized leading coefficient of an eventually integer-valued polynomial is an
 integer. -/
@@ -1196,7 +1197,7 @@ parameters. -/
 @[stacks 0BWX]
 theorem natCard_fullDimensionalMinimalPrimes_le_length_quotient_of_isSystemOfParameters
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    {gs : List R} (hgs : IsSystemOfParameters gs) :
+    {gs : List R} (hgs : Stacks.IsLocalRing.IsSystemOfParameters gs) :
     Module.length R (R ⧸ Ideal.ofList gs) ≠ ⊤ ∧
       (Nat.card {p : Ideal R // p ∈ minimalPrimes R ∧
         ringKrullDim (R ⧸ p) = ringKrullDim R} : ℕ∞) ≤
@@ -1253,3 +1254,4 @@ theorem natCard_fullDimensionalMinimalPrimes_le_length_quotient_of_isSystemOfPar
       (Nat.card (FullDimensionalMinimalPrime R) : ℕ∞) ≤ e).trans hmult
 
 end FullDimensionalMinimalPrimes
+end Stacks

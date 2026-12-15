@@ -38,13 +38,15 @@ the index type of the degree-`n` term. The mate is pinned down by
 two pairings are assumed.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 noncomputable section
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 universe v u
 
@@ -164,3 +166,4 @@ end CategoryTheory.ExactPairing
 end
 
 end
+end Stacks

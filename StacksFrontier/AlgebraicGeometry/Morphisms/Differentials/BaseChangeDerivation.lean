@@ -85,15 +85,17 @@ Stacks 01UV, whose mathematics is attributed where those are proved.
   of the sheaf of relative differentials.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
   (hcomm : f ≫ p = p' ≫ g)
 
 /-- **The `S`-derivation `f_*d_{X'/S'} ∘ f♯` of `𝒪_X`**: the transpose across `f^* ⊣ f_*` of the
@@ -101,9 +103,9 @@ canonical map of Stacks 01UV, read as a derivation through the universal propert
 `Ω_{X/S}`. -/
 def pushforwardRelativeDerivation :
     SheafOfModules.SheafDerivation (inverseImageStructureMap p)
-      ((Scheme.Modules.pushforward f).obj (relativeDifferentials p')) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (relativeDifferentials p')) :=
   (universalRelativeDerivation p).postcomp
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p)
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p)
       (relativeDifferentials p') (relativeDifferentialsMap f p p' g hcomm)).val)
 
 /-- The value of `AlgebraicGeometry.Scheme.Hom.pushforwardRelativeDerivation` on a local section
@@ -120,18 +122,18 @@ morphism `θ : Ω_{X'/S'} ⟶ C` of `𝒪_{X'}`-modules, the `S`-derivation of `
 followed by `θ`. -/
 def restrictRelativeDerivation (C : X'.Modules) (θ : relativeDifferentials p' ⟶ C) :
     SheafOfModules.SheafDerivation (inverseImageStructureMap p)
-      ((Scheme.Modules.pushforward f).obj C) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj C) :=
   (pushforwardRelativeDerivation f p p' g hcomm).postcomp
-    ((Scheme.Modules.pushforward f).map θ).val
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).map θ).val
 
 /-- The value of restriction of derivations on a local section `a` of `𝒪_X` is `θ` applied to the
 universal differential of `f♯ a`. -/
 theorem restrictRelativeDerivation_d (C : X'.Modules) (θ : relativeDifferentials p' ⟶ C)
     (U : X.Opens) (a : Γ(X, U)) :
     (restrictRelativeDerivation f p p' g hcomm C θ).d a =
-      (((Scheme.Modules.pushforward f).map θ).val.app (.op U)).hom
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).map θ).val.app (.op U)).hom
         ((universalRelativeDerivation p').d ((f.app U).hom a)) :=
-  congrArg (fun z ↦ (((Scheme.Modules.pushforward f).map θ).val.app (.op U)).hom z)
+  congrArg (fun z ↦ (((AlgebraicGeometry.Scheme.Modules.pushforward f).map θ).val.app (.op U)).hom z)
     (pushforwardRelativeDerivation_d f p p' g hcomm U a)
 
 /-- **Restriction of derivations along `f` is precomposition with the canonical map of
@@ -140,7 +142,7 @@ Stacks 01UV**, read through the adjunction `f^* ⊣ f_*` and the universal prope
 theorem restrictRelativeDerivation_eq (C : X'.Modules) (θ : relativeDifferentials p' ⟶ C) :
     restrictRelativeDerivation f p p' g hcomm C θ =
       (universalRelativeDerivation p).postcomp
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p) C
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p) C
           (relativeDifferentialsMap f p p' g hcomm ≫ θ)).val) := by
   rw [Adjunction.homEquiv_naturality_right]
   rfl
@@ -166,15 +168,15 @@ theorem bijective_restrictRelativeDerivation_of_isPullback (h : IsPullback f p' 
     Function.Bijective (restrictRelativeDerivation f p p' g h.w C) := by
   have := isIso_relativeDifferentialsMap_of_isPullback f p' p g h
   have hcomp : restrictRelativeDerivation f p p' g h.w C =
-      (fun α : relativeDifferentials p ⟶ (Scheme.Modules.pushforward f).obj C ↦
+      (fun α : relativeDifferentials p ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj C ↦
           (universalRelativeDerivation p).postcomp α.val) ∘
-        ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
           (relativeDifferentials p) C) ∘
         fun θ ↦ relativeDifferentialsMap f p p' g h.w ≫ θ :=
     funext fun θ ↦ restrictRelativeDerivation_eq f p p' g h.w C θ
   rw [hcomp]
   refine (bijective_universalRelativeDerivation_postcomp p _).comp
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
       (relativeDifferentials p) C).bijective.comp ⟨fun θ₁ θ₂ hθ ↦ ?_, fun c ↦ ?_⟩)
   · exact (cancel_epi (relativeDifferentialsMap f p p' g h.w)).1 hθ
   · refine ⟨inv (relativeDifferentialsMap f p p' g h.w) ≫ c, ?_⟩
@@ -187,7 +189,7 @@ square every `S`-derivation of `𝒪_X` with values in `f_*C` is the restriction
 exactly one morphism `Ω_{X'/S'} ⟶ C`. -/
 theorem exists_unique_restrictRelativeDerivation (h : IsPullback f p' p g) (C : X'.Modules)
     (D : SheafOfModules.SheafDerivation (inverseImageStructureMap p)
-      ((Scheme.Modules.pushforward f).obj C)) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj C)) :
     ∃! θ : relativeDifferentials p' ⟶ C, restrictRelativeDerivation f p p' g h.w C θ = D :=
   (Function.bijective_iff_existsUnique _).1
     (bijective_restrictRelativeDerivation_of_isPullback f p p' g h C) D
@@ -195,3 +197,4 @@ theorem exists_unique_restrictRelativeDerivation (h : IsPullback f p' p g) (C : 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -39,13 +39,15 @@ The base changes `X_i = S_i ×_{S_{i₀}} X₀` for `i ≥ i₀` form again such
 * `AlgebraicGeometry.Scheme.baseChangeDescentSituation`: the system `j ↦ S_j ×_{S_{j₀}} X₀`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {J : Type u} [Preorder J]
 
@@ -93,9 +95,9 @@ def baseChangeDescentSituation [IsDirected J (· ≤ ·)] (D : DescentSituation.
     DescentSituation.{u, u} {j : J // D.base ≤ j} :=
   haveI : Nonempty J := ⟨D.base⟩
   haveI : IsFiltered J := inferInstance
-  haveI : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D.system.map e) := D.transition_affine
-  haveI : QuasiCompact X₀.hom := hX₀.quasiCompact
-  haveI : QuasiSeparated X₀.hom := hX₀.quasiSeparated
+  haveI : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map e) := D.transition_affine
+  haveI : AlgebraicGeometry.QuasiCompact X₀.hom := hX₀.quasiCompact
+  haveI : AlgebraicGeometry.QuasiSeparated X₀.hom := hX₀.quasiSeparated
   { system := overOpFunctor D.base ⋙ baseChangeDiagram D.system (op D.base) X₀
     transition_affine := fun _ => isAffineHom_baseChangeDiagram_map D.system (op D.base) X₀ _
     quasiCompact := fun j =>
@@ -106,8 +108,8 @@ def baseChangeDescentSituation [IsDirected J (· ≤ ·)] (D : DescentSituation.
         D.quasiSeparated j.val
       haveI := D.quasiCompact D.base
       haveI := D.quasiSeparated D.base
-      haveI : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace X₀.hom
-      haveI : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated X₀.hom
+      haveI : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X₀.hom
+      haveI : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X₀.hom
       (compactSpace_and_quasiSeparatedSpace_pullback _ _).1
     quasiSeparated := fun j =>
       haveI : CompactSpace ((Over.post D.system).obj ((overOpFunctor D.base).obj (op j))).left :=
@@ -117,8 +119,8 @@ def baseChangeDescentSituation [IsDirected J (· ≤ ·)] (D : DescentSituation.
         D.quasiSeparated j.val
       haveI := D.quasiCompact D.base
       haveI := D.quasiSeparated D.base
-      haveI : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace X₀.hom
-      haveI : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated X₀.hom
+      haveI : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X₀.hom
+      haveI : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X₀.hom
       (compactSpace_and_quasiSeparatedSpace_pullback _ _).2
     limitCone := (baseChangeCone D.system (op D.base) X₀ D.limitCone).whisker
       (overOpFunctor D.base)
@@ -131,11 +133,11 @@ def baseChangeDescentSituation [IsDirected J (· ≤ ·)] (D : DescentSituation.
 
 section Steps
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- **One base change step.** If `X` is the base change of `p : Y ⟶ T` along `π : S ⟶ T`, and
 `π` factors as `S ⟶ T' ⟶ T`, then `X` is the base change of `Y ×_T T' ⟶ T'` along `S ⟶ T'`. -/
-theorem isPullback_lift_snd {Y T T' : Scheme.{u}} {p : Y ⟶ T} {g : X ⟶ Y} {π : S ⟶ T}
+theorem isPullback_lift_snd {Y T T' : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ T} {g : X ⟶ Y} {π : S ⟶ T}
     (hsq : IsPullback g f p π) (b : T' ⟶ T) (b' : S ⟶ T') (hb : b' ≫ b = π) :
     IsPullback (pullback.lift g (f ≫ b') (by rw [Category.assoc, hb, hsq.w]))
       f (pullback.snd p b) b' :=
@@ -143,19 +145,19 @@ theorem isPullback_lift_snd {Y T T' : Scheme.{u}} {p : Y ⟶ T} {g : X ⟶ Y} {�
     (IsPullback.of_hasPullback p b)
 
 /-- The pullback of a module along a lift through a fibre product. -/
-def pullbackLiftFstIso {Y T T' : Scheme.{u}} {p : Y ⟶ T} {g : X ⟶ Y} (b : T' ⟶ T) (k : X ⟶ T')
+def pullbackLiftFstIso {Y T T' : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ T} {g : X ⟶ Y} (b : T' ⟶ T) (k : X ⟶ T')
     (w : g ≫ p = k ≫ b) (N : Y.Modules) :
-    (Scheme.Modules.pullback (pullback.lift g k w)).obj
-        ((Scheme.Modules.pullback (pullback.fst p b)).obj N) ≅
-      (Scheme.Modules.pullback g).obj N :=
-  (Scheme.Modules.pullbackComp _ _).app N ≪≫
-    (Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app N
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.lift g k w)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p b)).obj N) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback g).obj N :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app N ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app N
 
 /-- **Properness of a scheme-theoretic support over the base, read along `Over.pullback`.** -/
-theorem isProper_schemeTheoreticSupport_overPullback_iff {Y T T' : Scheme.{u}} (p : Y ⟶ T)
-    [LocallyOfFiniteType p] (b : T' ⟶ T) (N : (pullback p b).Modules) [N.IsQuasicoherent]
+theorem isProper_schemeTheoreticSupport_overPullback_iff {Y T T' : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ T)
+    [AlgebraicGeometry.LocallyOfFiniteType p] (b : T' ⟶ T) (N : (Limits.pullback p b).Modules) [N.IsQuasicoherent]
     [N.IsFiniteType] :
-    IsProper ((Scheme.Modules.schemeTheoreticSupport N).subschemeι ≫
+    AlgebraicGeometry.IsProper ((Scheme.Modules.schemeTheoreticSupport N).subschemeι ≫
         ((Over.pullback b).map (Over.homMk p : Over.mk p ⟶ Over.mk (𝟙 T))).left) ↔
       IsProperOver (pullback.snd p b) ⟨SheafOfModules.supp N, SheafOfModules.isClosed_supp N⟩ := by
   have hm : ((Over.pullback b).map (Over.homMk p : Over.mk p ⟶ Over.mk (𝟙 T))).left ≫
@@ -165,46 +167,46 @@ theorem isProper_schemeTheoreticSupport_overPullback_iff {Y T T' : Scheme.{u}} (
     exact pullback.lift_snd _ _ _
   rw [Scheme.Modules.isProperOver_supp_iff_isProper_schemeTheoreticSupport, ← hm,
     ← Category.assoc]
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @IsProper) _ _).symm
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsProper) _ _).symm
 
 end Steps
 
 section Limit
 
 /-- A module of finite presentation on a scheme is of finite type. -/
-local instance isFiniteType_of_isFinitePresentation_scheme {Z : Scheme.{u}} (M : Z.Modules)
+local instance isFiniteType_of_isFinitePresentation_scheme {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     [M.IsFinitePresentation] : M.IsFiniteType :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation M
     inferInstance).2
 
 /-- A module of finite presentation on a scheme is quasi-coherent. -/
-local instance isQuasicoherent_of_isFinitePresentation_scheme {Z : Scheme.{u}} (M : Z.Modules)
+local instance isQuasicoherent_of_isFinitePresentation_scheme {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     [M.IsFinitePresentation] : M.IsQuasicoherent :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation M
     inferInstance).1
 
-variable {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J] (D : Jᵒᵖ ⥤ Scheme.{u})
-  [∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i : Jᵒᵖ, CompactSpace (D.obj i)]
+variable {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J] (D : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : Jᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i : Jᵒᵖ, CompactSpace (D.obj i)]
   [∀ i : Jᵒᵖ, QuasiSeparatedSpace (D.obj i)] (c : Cone D) (hc : IsLimit c)
 
 include hc in
 /-- **Properness of the support at a stage** ([Stacks, Tag 081G] with [Stacks, Tag 0CYS]). If
 the support of the pullback of a finitely presented module on `Y` over `D.obj i` is proper over
 the limit, then it is proper over some later stage. -/
-theorem exists_isProperOver_supp_baseChange (i : Jᵒᵖ) {Y : Scheme.{u}} (p : Y ⟶ D.obj i)
-    [LocallyOfFinitePresentation p] [QuasiCompact p] [QuasiSeparated p]
+theorem exists_isProperOver_supp_baseChange (i : Jᵒᵖ) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ D.obj i)
+    [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
     (N : Y.Modules) [N.IsFinitePresentation]
     (hlim : IsProperOver (pullback.snd p (c.π.app i))
-        ⟨SheafOfModules.supp ((Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N),
+        ⟨SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N),
           SheafOfModules.isClosed_supp _⟩) :
     ∃ (k : Jᵒᵖ) (e : k ⟶ i), IsProperOver (pullback.snd p (D.map e))
-        ⟨SheafOfModules.supp ((Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N),
+        ⟨SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N),
           SheafOfModules.isClosed_supp _⟩ := by
   have : IsFiltered J := inferInstance
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
-  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated p
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
+  have : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated p
   let f₀ : Over.mk p ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk p
-  have : LocallyOfFiniteType f₀.left := inferInstanceAs (LocallyOfFiniteType p)
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType p)
   have : CompactSpace (Over.mk p).left := ‹_›
   have : QuasiSeparatedSpace (Over.mk p).left := ‹_›
   have : CompactSpace (Over.mk (𝟙 (D.obj i))).left := inferInstanceAs (CompactSpace (D.obj i))
@@ -218,50 +220,50 @@ theorem exists_isProperOver_supp_baseChange (i : Jᵒᵖ) {Y : Scheme.{u}} (p : 
 include hc in
 /-- **Flatness at a stage** ([Stacks, Tag 05LY]). If the pullback of a finitely presented module
 on `Y` over `D.obj i` is flat over the limit, then it is flat over some later stage. -/
-theorem exists_isFlatOver_baseChange (i : Jᵒᵖ) {Y : Scheme.{u}} (p : Y ⟶ D.obj i)
-    [LocallyOfFinitePresentation p] [QuasiCompact p] [QuasiSeparated p]
+theorem exists_isFlatOver_baseChange (i : Jᵒᵖ) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ D.obj i)
+    [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
     (N : Y.Modules) [N.IsFinitePresentation]
     (hlim : IsFlatOver (pullback.snd p (c.π.app i)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N)) :
     ∃ (k : Jᵒᵖ) (e : k ⟶ i), IsFlatOver (pullback.snd p (D.map e)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N) := by
   have : IsFiltered J := inferInstance
   obtain ⟨k, e, hk⟩ := @eventually_isFlatOver_modulePullback Jᵒᵖ _ _ _ D c hc _ _ _ i
-    (Over.mk p) (Over.mk (𝟙 _)) ⟨inferInstanceAs (LocallyOfFinitePresentation p),
-      inferInstanceAs (QuasiCompact p), inferInstanceAs (QuasiSeparated p)⟩
-    ⟨inferInstanceAs (LocallyOfFinitePresentation (𝟙 _)),
-      inferInstanceAs (QuasiCompact (𝟙 _)), inferInstanceAs (QuasiSeparated (𝟙 _))⟩
+    (Over.mk p) (Over.mk (𝟙 _)) ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation p),
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact p), inferInstanceAs (AlgebraicGeometry.QuasiSeparated p)⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 _)),
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact (𝟙 _)), inferInstanceAs (AlgebraicGeometry.QuasiSeparated (𝟙 _))⟩
     (Over.homMk p) N (inferInstanceAs N.IsQuasicoherent) ‹N.IsFinitePresentation›
     ((isFlatOver_overPullback_map_iff (Over.mk p) (c.π.app i) _).2 hlim)
   exact ⟨k, e, (isFlatOver_overPullback_map_iff (Over.mk p) (D.map e) _).1 hk⟩
 
-omit [IsDirected J (· ≤ ·)] [Nonempty J] [∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsDirected J (· ≤ ·)] [Nonempty J] [∀ {i j : Jᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : Jᵒᵖ, CompactSpace (D.obj i)] [∀ i : Jᵒᵖ, QuasiSeparatedSpace (D.obj i)] in
 /-- **The conditions at the limit.** If `X ⟶ S` is the base change of `p : Y ⟶ D.obj i` along the
 projection from the limit and `M ≅ g^*N` is flat over `S` with support proper over `S`, then the
 pullback of `N` to `Y ×_{D.obj i} S` is flat over `S` with support proper over `S`. -/
-theorem limit_isFlatOver_and_isProperOver (i : Jᵒᵖ) {X Y : Scheme.{u}} {f : X ⟶ c.pt}
-    {p : Y ⟶ D.obj i} [LocallyOfFinitePresentation p] [QuasiCompact p] [QuasiSeparated p]
-    [LocallyOfFiniteType f] {g : X ⟶ Y} (hsq : IsPullback g f p (c.π.app i)) (N : Y.Modules)
+theorem limit_isFlatOver_and_isProperOver (i : Jᵒᵖ) {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ c.pt}
+    {p : Y ⟶ D.obj i} [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
+    [AlgebraicGeometry.LocallyOfFiniteType f] {g : X ⟶ Y} (hsq : IsPullback g f p (c.π.app i)) (N : Y.Modules)
     [N.IsFinitePresentation] {M : X.Modules} [M.IsFinitePresentation]
-    (eM : (Scheme.Modules.pullback g).obj N ≅ M) (hflat : IsFlatOver f.toLRSHom.toShHom M)
+    (eM : (AlgebraicGeometry.Scheme.Modules.pullback g).obj N ≅ M) (hflat : IsFlatOver f.toLRSHom.toShHom M)
     (hsupp : IsProperOver f ⟨SheafOfModules.supp M, SheafOfModules.isClosed_supp M⟩) :
     IsFlatOver (pullback.snd p (c.π.app i)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N) ∧
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N) ∧
       IsProperOver (pullback.snd p (c.π.app i))
-        ⟨SheafOfModules.supp ((Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N),
+        ⟨SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N),
           SheafOfModules.isClosed_supp _⟩ := by
   have := (isPullback_lift_snd hsq (c.π.app i) (𝟙 _) (Category.id_comp _)).isIso_fst_of_isIso
   let γ := pullback.lift g (f ≫ 𝟙 c.pt) (by rw [Category.assoc, Category.id_comp, hsq.w])
   have : IsIso (𝟙 c.pt) := IsIso.id _
   have hsq' : IsPullback (inv γ) (pullback.snd p (c.π.app i)) f (𝟙 c.pt) :=
     IsPullback.of_horiz_isIso ⟨by simp [IsIso.inv_comp_eq, γ]⟩
-  let N' := (Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N
-  have eN : N' ≅ (Scheme.Modules.pullback (inv γ)).obj M :=
-    (Scheme.Modules.pullbackId _).symm.app N' ≪≫
-      (Scheme.Modules.pullbackCongr (IsIso.inv_hom_id γ)).symm.app N' ≪≫
-      ((Scheme.Modules.pullbackComp (inv γ) γ).app N').symm ≪≫
-      (Scheme.Modules.pullback (inv γ)).mapIso (pullbackLiftFstIso _ _ _ N ≪≫ eM)
+  let N' := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N
+  have eN : N' ≅ (AlgebraicGeometry.Scheme.Modules.pullback (inv γ)).obj M :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackId _).symm.app N' ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (IsIso.inv_hom_id γ)).symm.app N' ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (inv γ) γ).app N').symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (inv γ)).mapIso (pullbackLiftFstIso _ _ _ N ≪≫ eM)
   refine ⟨(isFlatOver_iff_of_moduleIso _ eN).2 (@modulePullback_isFlatOver _ _ _ _ _ _ _ _ hsq' M
     (isQuasicoherent_of_isFinitePresentation_scheme M) hflat), ?_⟩
   convert isProperOver_preimage_baseChange (inv γ) (pullback.snd p (c.π.app i)) f (𝟙 c.pt)
@@ -276,24 +278,24 @@ include hc in
 support proper over `S`, then at some later stage `k` there is a base change
 `Y' = Y ×_{D.obj i} D.obj k` and a finitely presented module on it, flat over `D.obj k` with
 support proper over `D.obj k`, pulling back to `M`. -/
-theorem exists_stage_isFlatOver_isProperOver (i : Jᵒᵖ) {X Y : Scheme.{u}} {f : X ⟶ c.pt}
-    {p : Y ⟶ D.obj i} [LocallyOfFinitePresentation p] [QuasiCompact p] [QuasiSeparated p]
-    [LocallyOfFiniteType f] {g : X ⟶ Y} (hsq : IsPullback g f p (c.π.app i)) (N : Y.Modules)
+theorem exists_stage_isFlatOver_isProperOver (i : Jᵒᵖ) {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ c.pt}
+    {p : Y ⟶ D.obj i} [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
+    [AlgebraicGeometry.LocallyOfFiniteType f] {g : X ⟶ Y} (hsq : IsPullback g f p (c.π.app i)) (N : Y.Modules)
     [N.IsFinitePresentation] {M : X.Modules} [M.IsFinitePresentation]
-    (eM : (Scheme.Modules.pullback g).obj N ≅ M) (hflat : IsFlatOver f.toLRSHom.toShHom M)
+    (eM : (AlgebraicGeometry.Scheme.Modules.pullback g).obj N ≅ M) (hflat : IsFlatOver f.toLRSHom.toShHom M)
     (hsupp : IsProperOver f ⟨SheafOfModules.supp M, SheafOfModules.isClosed_supp M⟩) :
-    ∃ (k : Jᵒᵖ) (Y' : Scheme.{u}) (p' : Y' ⟶ D.obj k) (t : Y' ⟶ Y) (g' : X ⟶ Y')
-      (_ : LocallyOfFinitePresentation p') (_ : QuasiCompact p') (_ : QuasiSeparated p'),
+    ∃ (k : Jᵒᵖ) (Y' : AlgebraicGeometry.Scheme.{u}) (p' : Y' ⟶ D.obj k) (t : Y' ⟶ Y) (g' : X ⟶ Y')
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation p') (_ : AlgebraicGeometry.QuasiCompact p') (_ : AlgebraicGeometry.QuasiSeparated p'),
         IsPullback g' f p' (c.π.app k) ∧ g' ≫ t = g ∧
         ∃ (N' : Y'.Modules) (_ : N'.IsFinitePresentation),
           IsFlatOver p'.toLRSHom.toShHom N' ∧
             IsProperOver p' ⟨SheafOfModules.supp N', SheafOfModules.isClosed_supp N'⟩ ∧
-            Nonempty ((Scheme.Modules.pullback g').obj N' ≅ M) := by
+            Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj N' ≅ M) := by
   -- the support becomes proper at a stage
   obtain ⟨k₄, e₄, h₄⟩ := exists_isProperOver_supp_baseChange D c hc i p N
     (limit_isFlatOver_and_isProperOver D c i hsq N eM hflat hsupp).2
   have hsq₄ := isPullback_lift_snd hsq (D.map e₄) (c.π.app k₄) (c.w e₄)
-  let N₄ := (Scheme.Modules.pullback (pullback.fst p (D.map e₄))).obj N
+  let N₄ := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p (D.map e₄))).obj N
   let eM₄ := pullbackLiftFstIso (D.map e₄) (f ≫ c.π.app k₄)
     (by rw [Category.assoc, c.w e₄, hsq.w]) N ≪≫ eM
   -- then the module becomes flat at a further stage
@@ -304,7 +306,7 @@ theorem exists_stage_isFlatOver_isProperOver (i : Jᵒᵖ) {X Y : Scheme.{u}} {f
     pullback.fst (pullback.snd p (D.map e₄)) (D.map e₅) ≫ pullback.fst p (D.map e₄), _,
     inferInstance, inferInstance, inferInstance, hsq₅,
     by rw [← Category.assoc, pullback.lift_fst, pullback.lift_fst],
-    (Scheme.Modules.pullback (pullback.fst (pullback.snd p (D.map e₄)) (D.map e₅))).obj N₄,
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (pullback.snd p (D.map e₄)) (D.map e₅))).obj N₄,
     inferInstance, h₅, isProperOver_supp_pullback _ _ _ _ (IsPullback.of_hasPullback _ _) N₄ h₄,
     ⟨pullbackLiftFstIso (D.map e₅) _ _ N₄ ≪≫ eM₄⟩⟩
 
@@ -321,7 +323,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 variable {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
 
 /-- A cartesian square stays cartesian when two of its sides are replaced by equal morphisms. -/
-theorem isPullback_of_eq {P A B Z : Scheme.{u}} {fst fst' : P ⟶ A} {snd : P ⟶ B} {f : A ⟶ Z}
+theorem isPullback_of_eq {P A B Z : AlgebraicGeometry.Scheme.{u}} {fst fst' : P ⟶ A} {snd : P ⟶ B} {f : A ⟶ Z}
     {g g' : B ⟶ Z} (h : IsPullback fst snd f g) (hf : fst = fst') (hg : g = g') :
     IsPullback fst' snd f g' := by
   subst hf hg
@@ -353,18 +355,18 @@ of a descent situation. A perfect object of `D(𝒪_X)` and a finitely presented
 pullbacks of a perfect object and of a finitely presented module on a base change of `Y` to some
 later stage ([Stacks, Tag 09RF] and [Stacks, Tag 01ZR]). -/
 @[ega "IV 8.1.1" "partial"]
-theorem exists_stage_perfect_finitePresentation (D : DescentSituation.{u, u} J) {X Y : Scheme.{u}}
+theorem exists_stage_perfect_finitePresentation (D : DescentSituation.{u, u} J) {X Y : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ D.limitCone.pt} {p : Y ⟶ D.system.obj (op D.base)} (hp : FinitePresentation p)
     {g : X ⟶ Y} (hsq : IsPullback g f p (D.limitCone.π.app (op D.base)))
     (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (M : X.Modules) [M.IsFinitePresentation] :
-    ∃ (j : J) (_ : D.base ≤ j) (Y' : Scheme.{u}) (p' : Y' ⟶ D.system.obj (op j)) (g' : X ⟶ Y')
-      (_ : LocallyOfFinitePresentation p') (_ : QuasiCompact p') (_ : QuasiSeparated p'),
+    ∃ (j : J) (_ : D.base ≤ j) (Y' : AlgebraicGeometry.Scheme.{u}) (p' : Y' ⟶ D.system.obj (op j)) (g' : X ⟶ Y')
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation p') (_ : AlgebraicGeometry.QuasiCompact p') (_ : AlgebraicGeometry.QuasiSeparated p'),
       IsPullback g' f p' (D.limitCone.π.app (op j)) ∧
         (∃ E' : DerivedCategory Y'.Modules, RingedSpace.IsPerfect (X := Y'.toRingedSpace) E' ∧
           Nonempty ((derivedPullback g'.toLRSHom.toShHom).obj E' ≅ E)) ∧
         ∃ (N : Y'.Modules) (_ : N.IsFinitePresentation),
-          Nonempty ((Scheme.Modules.pullback g').obj N ≅ M) := by
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj N ≅ M) := by
   let X₀ : Over (D.system.obj (op D.base)) := Over.mk p
   let D' := baseChangeDescentSituation D X₀ hp
   have : Nonempty J := ⟨D.base⟩
@@ -375,8 +377,8 @@ theorem exists_stage_perfect_finitePresentation (D : DescentSituation.{u, u} J) 
   obtain ⟨j₁, hj₁, E₁, hE₁, ⟨eE⟩⟩ := D'.exists_isPerfect_derivedPullback_iso EP
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE)
   -- descend `M`
-  let MP := (Scheme.Modules.pullback φ.inv).obj M
-  have : ∀ {i j : {j : J // D.base ≤ j}ᵒᵖ} (e : i ⟶ j), IsAffineHom (D'.system.map e) :=
+  let MP := (AlgebraicGeometry.Scheme.Modules.pullback φ.inv).obj M
+  have : ∀ {i j : {j : J // D.base ≤ j}ᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D'.system.map e) :=
     D'.transition_affine
   have : ∀ j : {j : J // D.base ≤ j}ᵒᵖ, CompactSpace (D'.system.obj j) :=
     fun j => D'.quasiCompact j.unop
@@ -408,20 +410,20 @@ theorem exists_stage_perfect_finitePresentation (D : DescentSituation.{u, u} J) 
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hb hp.2.2, hsqY,
     ⟨(derivedPullback t₁.toLRSHom.toShHom).obj E₁,
       RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₁ hE₁, ⟨?_⟩⟩,
-    (Scheme.Modules.pullback t₂).obj M₂, inferInstance, ⟨?_⟩⟩
+    (AlgebraicGeometry.Scheme.Modules.pullback t₂).obj M₂, inferInstance, ⟨?_⟩⟩
   · exact (Stacks.DerivedPullback.schemeFactorIso _ t₁ _ (hw j₁ h₁₃)).app E₁ ≪≫
       ((Stacks.DerivedPullback.schemeFactorIso φ.hom (D'.limitCone.π.app (op j₁)) _ rfl).app
         E₁).symm ≪≫
       (derivedPullback φ.hom.toLRSHom.toShHom).mapIso eE ≪≫
       (Stacks.DerivedPullback.schemeFactorIso φ.hom φ.inv (𝟙 _) φ.hom_inv_id).app E ≪≫
       (Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPullbackIdIso _).app E
-  · exact (Scheme.Modules.pullbackComp _ t₂).app M₂ ≪≫
-      (Scheme.Modules.pullbackCongr (hw k.unop h₂₃)).app M₂ ≪≫
-      ((Scheme.Modules.pullbackComp φ.hom (D'.limitCone.π.app k)).app M₂).symm ≪≫
-      (Scheme.Modules.pullback φ.hom).mapIso eM.symm ≪≫
-      (Scheme.Modules.pullbackComp φ.hom φ.inv).app M ≪≫
-      (Scheme.Modules.pullbackCongr φ.hom_inv_id).app M ≪≫
-      (Scheme.Modules.pullbackId _).app M
+  · exact (AlgebraicGeometry.Scheme.Modules.pullbackComp _ t₂).app M₂ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hw k.unop h₂₃)).app M₂ ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom (D'.limitCone.π.app k)).app M₂).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback φ.hom).mapIso eM.symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.hom φ.inv).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr φ.hom_inv_id).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId _).app M
 
 end Descent
 
@@ -437,22 +439,22 @@ open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
 /-- A module of finite presentation on a scheme is quasi-coherent. -/
-local instance isQuasicoherent_of_isFinitePresentation_scheme' {Z : Scheme.{u}} (M : Z.Modules)
+local instance isQuasicoherent_of_isFinitePresentation_scheme' {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     [M.IsFinitePresentation] : M.IsQuasicoherent :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation M
     inferInstance).1
 
 /-- A module of finite presentation on a scheme is of finite type. -/
-local instance isFiniteType_of_isFinitePresentation_scheme' {Z : Scheme.{u}} (M : Z.Modules)
+local instance isFiniteType_of_isFinitePresentation_scheme' {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     [M.IsFinitePresentation] : M.IsFiniteType :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation M
     inferInstance).2
 
 /-- The pullback of a module placed in degree zero is the pullback of the module placed in degree
 zero. -/
-def pullbackComplexSingleDegreeIso {X Y : Scheme.{u}} (g : X ⟶ Y) (N : Y.Modules) :
+def pullbackComplexSingleDegreeIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (N : Y.Modules) :
     (pullbackComplex g.toLRSHom.toShHom).obj (ProperFlatBaseChange.singleDegreeComplex N) ≅
-      ProperFlatBaseChange.singleDegreeComplex ((Scheme.Modules.pullback g).obj N) :=
+      ProperFlatBaseChange.singleDegreeComplex ((AlgebraicGeometry.Scheme.Modules.pullback g).obj N) :=
   (HomologicalComplex.singleMapHomologicalComplex
     (StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom) (ComplexShape.up ℤ) 0).app N
 
@@ -462,8 +464,8 @@ def pullbackComplexSingleDegreeIso {X Y : Scheme.{u}} (g : X ⟶ Y) (N : Y.Modul
 data descend to a Noetherian stage of an approximation of `S` ([Stacks, Tag 01ZM],
 [Stacks, Tag 01ZR], [Stacks, Tag 09RF], [Stacks, Tag 05LY], [Stacks, Tag 081G]), where
 [Stacks, Tag 0DJQ] applies, and the conclusion is transported back by [Stacks, Tag 0A1D]. -/
-theorem isPerfect_derivedPushforward_tensor_singleDegree_of_isAffine {X S : Scheme.{u}}
-    [IsAffine S] (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+theorem isPerfect_derivedPushforward_tensor_singleDegree_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (M : X.Modules)
     [M.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom M)
@@ -474,8 +476,8 @@ theorem isPerfect_derivedPushforward_tensor_singleDegree_of_isAffine {X S : Sche
           (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex M)))) := by
   have hf : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨J, _, _, _, D₀, rfl, -, -⟩ := exists_limitNoetherianSituation_of_isAffine S
-  have : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D₀.system.map e) := D₀.transition_affine
-  have (j : Jᵒᵖ) : IsNoetherian (D₀.system.obj j) := D₀.noetherian j.unop
+  have : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D₀.system.map e) := D₀.transition_affine
+  have (j : Jᵒᵖ) : AlgebraicGeometry.IsNoetherian (D₀.system.obj j) := D₀.noetherian j.unop
   have : IsFiltered J := inferInstance
   obtain ⟨i, Y, p, g, hp, hsq⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation D₀.system D₀.limitCone D₀.isLimit f hf
@@ -510,3 +512,4 @@ end Affine
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -51,9 +51,10 @@ Each of these specialises to the corresponding result of
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -108,6 +109,7 @@ theorem isIso_prod_map_of_hom_of_isSubterminal {Z U W V : C} (hZ : IsSubterminal
   · simp
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable (J : GrothendieckTopology C)
 
@@ -138,10 +140,10 @@ noncomputable def mayerVietorisSquareProdOfHom {Z U W V : C} (hZ : IsSubterminal
     (hU : IsSubterminal U) (hW : IsSubterminal W) {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U}
     {iW : V ⟶ W} (hV : IsPullback iU iW jU jW) (hcov : Sieve.ofTwoArrows jU jW ∈ J Z) {X : C}
     (p : X ⟶ Z) : J.MayerVietorisSquare :=
-  haveI : Mono (prodSquare iU iW X).f₂₄ := hU.mono_prod_snd X
-  haveI : Mono (prodSquare iU iW X).f₃₄ := hW.mono_prod_snd X
-  MayerVietorisSquare.mk_of_isPullback (J := J) (prodSquare iU iW X)
-    (hV.prod_map_snd_of_isSubterminal hZ X) (J.ofTwoArrows_prod_snd_mem_of_hom hcov p)
+  haveI : Mono (prodSquare iU iW X).f₂₄ := (CategoryTheory.IsSubterminal.mono_prod_snd hU X)
+  haveI : Mono (prodSquare iU iW X).f₃₄ := (CategoryTheory.IsSubterminal.mono_prod_snd hW X)
+  GrothendieckTopology.MayerVietorisSquare.mk_of_isPullback (J := J) (prodSquare iU iW X)
+    ((CategoryTheory.IsPullback.prod_map_snd_of_isSubterminal hV hZ X)) ((GrothendieckTopology.ofTwoArrows_prod_snd_mem_of_hom J hcov p))
 
 /-- The underlying square of `mayerVietorisSquareProdOfHom` is `prodSquare iU iW X`, with vertices
 `V ⨯ X`, `U ⨯ X`, `W ⨯ X` and `X`. -/
@@ -150,7 +152,7 @@ theorem mayerVietorisSquareProdOfHom_toSquare {Z U W V : C} (hZ : IsSubterminal 
     (hU : IsSubterminal U) (hW : IsSubterminal W) {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U}
     {iW : V ⟶ W} (hV : IsPullback iU iW jU jW) (hcov : Sieve.ofTwoArrows jU jW ∈ J Z) {X : C}
     (p : X ⟶ Z) :
-    (J.mayerVietorisSquareProdOfHom hZ hU hW hV hcov p).toSquare = prodSquare iU iW X :=
+    ((GrothendieckTopology.mayerVietorisSquareProdOfHom J hZ hU hW hV hcov p)).toSquare = prodSquare iU iW X :=
   rfl
 
 /-- **The sections of a sheaf over an object `X` lying over a subterminal base are the
@@ -163,9 +165,9 @@ noncomputable def mayerVietorisSectionsEquivOfHom {Z U W V : C} (hZ : IsSubtermi
     F.obj (op X) ≃
       Types.PullbackObj (F.map (prod.map iU (𝟙 X)).op) (F.map (prod.map iW (𝟙 X)).op) :=
   Equiv.ofBijective _
-    (((J.mayerVietorisSquareProdOfHom hZ hU hW hV hcov p).sheafCondition_iff_bijective_toPullbackObj
+    ((((GrothendieckTopology.mayerVietorisSquareProdOfHom J hZ hU hW hV hcov p)).sheafCondition_iff_bijective_toPullbackObj
         F).1
-      (MayerVietorisSquare.sheafCondition_of_sheaf _ ⟨F, hF⟩))
+      (GrothendieckTopology.MayerVietorisSquare.sheafCondition_of_sheaf _ ⟨F, hF⟩))
 
 end GrothendieckTopology
 
@@ -191,12 +193,13 @@ end Square
 end CategoryTheory
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.SubterminalGlueing
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z U W V : BigFppfOver B S hS} (hZ : IsSubterminal Z) (hU : IsSubterminal U)
   (hW : IsSubterminal W) {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U} {iW : V ⟶ W}
   (hV : IsPullback iU iW jU jW)
@@ -211,7 +214,7 @@ noncomputable def mayerVietorisSquareOfHom
     (hcov : Sieve.ofTwoArrows jU jW ∈ BigFppfOver.topology B S hS Z)
     {X : BigFppfOver B S hS} (p : X ⟶ Z) :
     (BigFppfOver.topology B S hS).MayerVietorisSquare :=
-  (BigFppfOver.topology B S hS).mayerVietorisSquareProdOfHom hZ hU hW hV hcov p
+  (CategoryTheory.GrothendieckTopology.mayerVietorisSquareProdOfHom (BigFppfOver.topology B S hS) hZ hU hW hV hcov p)
 
 /-- The sheaf condition of an fppf sheaf at the Mayer--Vietoris square of an object lying over a
 subterminal base. -/
@@ -264,8 +267,8 @@ theorem over_hom_ext_of_pullback_map_eq_of_isSubterminal
     f = g := by
   refine Over.OverMorphism.ext ?_
   refine natTrans_ext_of_prod_app_of_isSubterminal B S hS hZ hU hW hV hcov X.hom hY ?_ ?_
-  · exact Over.app_prod_eq_of_pullback_map_eq_of_isSubterminal hZ jU hU hfgU
-  · exact Over.app_prod_eq_of_pullback_map_eq_of_isSubterminal hZ jW hW hfgW
+  · exact CategoryTheory.Over.app_prod_eq_of_pullback_map_eq_of_isSubterminal hZ jU hU hfgU
+  · exact CategoryTheory.Over.app_prod_eq_of_pullback_map_eq_of_isSubterminal hZ jW hW hfgW
 
 include hZ hU hW in
 /-- **The comparison functor into the `2`-fibre product is faithful over a subterminal base.**
@@ -291,3 +294,4 @@ theorem faithful_glueingFunctor_of_isSubterminal
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

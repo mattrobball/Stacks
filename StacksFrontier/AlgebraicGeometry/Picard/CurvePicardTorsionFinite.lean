@@ -49,7 +49,7 @@ theorem finite_and_natCard_globalSections_divisor [Finite E] (D : Z.IdealSheafDa
       Nat.card Γ(D.subscheme, ⊤) = Nat.card E ^ Module.finrank E Γ(D.subscheme, ⊤) := by
   let : Algebra E Γ(D.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of E)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
-  have : IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme E f hdim D
+  have : IsFinite (D.subschemeι ≫ f) := AlgebraicGeometry.isFinite_divisorSubscheme E f hdim D
   have : IsAffine D.subscheme := isAffine_of_isAffineHom (D.subschemeι ≫ f)
   have hfin : Module.Finite E Γ(D.subscheme, ⊤) := by
     have hiso : Function.Surjective ((Scheme.ΓSpecIso (CommRingCat.of E)).inv).hom :=
@@ -67,7 +67,7 @@ theorem finite_and_natCard_globalSections_divisor [Finite E] (D : Z.IdealSheafDa
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
     Module.card_eq_pow_finrank (K := E) (V := Γ(D.subscheme, ⊤))]
 
-variable [IsCurve E f] [Smooth f]
+variable [AlgebraicGeometry.IsCurve E f] [Smooth f]
 
 include f in
 /-- **The torsion of the Picard group of a smooth proper curve over a finite field is finite.** -/
@@ -75,16 +75,16 @@ theorem finite_setOf_isOfFinAddOrder [Finite E] :
     {z : ofScheme Z | IsOfFinAddOrder z}.Finite := by
   classical
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian f
-  have hdim : topologicalKrullDim Z ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have hdim : topologicalKrullDim Z ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
   have hdvr : ∀ x : Z, IsClosed ({x} : Set Z) → IsDiscreteValuationRing (Z.presheaf.stalk x) :=
-    fun x hx => IsCurve.isDiscreteValuationRing_stalk_of_isClosed E f hx
+    fun x hx => AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed E f hx
   -- a closed point and its divisor
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨P₀, -, hP₀⟩ := (isClosed_univ (X := Z)).exists_closed_singleton Set.univ_nonempty
   have := hdvr P₀ hP₀
   set D₀ := Scheme.IdealSheafData.vanishingIdeal (⟨{P₀}, hP₀⟩ : Closeds Z)
   have hD₀ : Stacks.Divisors.IsEffectiveCartierDivisor D₀ :=
-    isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hP₀
+    AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hP₀
   set c₀ := Stacks.Divisors.picardClass D₀
   set δ := picardDegree f hdim c₀
   have hδ : 1 ≤ δ := by
@@ -101,7 +101,7 @@ theorem finite_setOf_isOfFinAddOrder [Finite E] :
     have hpos : 0 < Module.finrank E Γ(D₀.subscheme, ⊤) := Module.finrank_pos
     rw [show δ = _ from picardDegree_divisorPicardClass f hdim D₀]
     exact_mod_cast hpos
-  set g := genus f
+  set g := AlgebraicGeometry.genus f
   -- the effective representatives
   set M := Nat.card E ^ (g * δ.toNat)
   set Φ : Z.IdealSheafData → ofScheme Z := fun D =>

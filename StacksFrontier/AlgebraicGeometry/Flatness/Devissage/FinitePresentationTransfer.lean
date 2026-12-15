@@ -68,90 +68,92 @@ equivalences compose with those statements without a bridge.
 * [Stacks Project, Tag 05B8](https://stacks.math.columbia.edu/tag/05B8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of modules is of finite presentation *near* a point if it is of finite presentation
 on some open neighbourhood of that point. -/
-def IsFinitePresentationNear {X : Scheme.{u}} (F : X.Modules) (x : X) : Prop :=
+def IsFinitePresentationNear {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) : Prop :=
   ∃ U : X.Opens, x ∈ U ∧ (F.restrict U.ι).IsFinitePresentation
 
 namespace IsFinitePresentationNear
 
 /-- Finite presentation near a point only depends on the isomorphism class of the module. -/
-theorem of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) {x : X}
+theorem of_iso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) {x : X}
     (hF : IsFinitePresentationNear F x) : IsFinitePresentationNear G x := by
   obtain ⟨U, hxU, hU⟩ := hF
-  exact ⟨U, hxU, (SheafOfModules.isFinitePresentation (U : Scheme).ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctor U.ι).mapIso e) hU⟩
+  exact ⟨U, hxU, (SheafOfModules.isFinitePresentation (U : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso e) hU⟩
 
 /-- Finite presentation near a point is invariant under an isomorphism of modules. -/
-theorem iff_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) (x : X) :
+theorem iff_of_iso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) (x : X) :
     IsFinitePresentationNear F x ↔ IsFinitePresentationNear G x :=
   ⟨of_iso e, of_iso e.symm⟩
 
 /-- Finite presentation of the restriction to an open passes to the pullback along any morphism
 whose range lies in that open. -/
-private theorem isFinitePresentation_pullback_of_range_subset {X T : Scheme.{u}} (F : X.Modules)
+private theorem isFinitePresentation_pullback_of_range_subset {X T : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {U : X.Opens} (k : T ⟶ X) (hk : Set.range k ⊆ Set.range U.ι)
     (hU : (F.restrict U.ι).IsFinitePresentation) :
-    ((Scheme.Modules.pullback k).obj F).IsFinitePresentation := by
-  let g : T ⟶ (U : Scheme) := IsOpenImmersion.lift U.ι k hk
-  have hgi : g ≫ U.ι = k := IsOpenImmersion.lift_fac U.ι k hk
-  have hU' : ((Scheme.Modules.pullback U.ι).obj F).IsFinitePresentation :=
-    (SheafOfModules.isFinitePresentation (U : Scheme).ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F) hU
-  have hG : ((Scheme.Modules.pullback g).obj
-      ((Scheme.Modules.pullback U.ι).obj F)).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback k).obj F).IsFinitePresentation := by
+  let g : T ⟶ (U : AlgebraicGeometry.Scheme) := AlgebraicGeometry.IsOpenImmersion.lift U.ι k hk
+  have hgi : g ≫ U.ι = k := AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι k hk
+  have hU' : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsFinitePresentation :=
+    (SheafOfModules.isFinitePresentation (U : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F) hU
+  have hG : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)).IsFinitePresentation :=
     @Stacks.StalkFiniteType.isFinitePresentation_pullback _ _ g _ hU'
   have h₁ := (SheafOfModules.isFinitePresentation T.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.pullbackComp g U.ι).app F) hG
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g U.ι).app F) hG
   exact (SheafOfModules.isFinitePresentation T.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.pullbackCongr hgi).app F) h₁
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hgi).app F) h₁
 
 /-- Finite presentation on an open subscheme passes to a smaller open subscheme. -/
-theorem restrict_le {X : Scheme.{u}} (F : X.Modules) {U V : X.Opens} (hVU : V ≤ U)
+theorem restrict_le {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {U V : X.Opens} (hVU : V ≤ U)
     (hU : (F.restrict U.ι).IsFinitePresentation) :
     (F.restrict V.ι).IsFinitePresentation := by
   have hrange : Set.range V.ι ⊆ Set.range U.ι := by
     rintro _ ⟨y, rfl⟩
     exact ⟨⟨y.val, hVU y.property⟩, rfl⟩
-  exact (SheafOfModules.isFinitePresentation (V : Scheme).ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app F).symm
+  exact (SheafOfModules.isFinitePresentation (V : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app F).symm
     (isFinitePresentation_pullback_of_range_subset F V.ι hrange hU)
 
 /-- Finite presentation near a point is inherited by a pullback at any preimage of that
 point. -/
-theorem pullback {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) (y : X)
+theorem pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) (y : X)
     (hF : IsFinitePresentationNear F (f y)) :
-    IsFinitePresentationNear ((Scheme.Modules.pullback f).obj F) y := by
+    IsFinitePresentationNear ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y := by
   obtain ⟨U, hyU, hU⟩ := hF
   refine ⟨f ⁻¹ᵁ U, hyU, ?_⟩
   set V : X.Opens := f ⁻¹ᵁ U
   have hrange : Set.range (V.ι ≫ f) ⊆ Set.range U.ι := by
     rintro _ ⟨y', rfl⟩
     exact ⟨⟨f y'.val, y'.property⟩, rfl⟩
-  have hrestr : ((Scheme.Modules.pullback V.ι).obj
-      ((Scheme.Modules.pullback f).obj F)).IsFinitePresentation :=
-    (SheafOfModules.isFinitePresentation (V : Scheme).ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.pullbackComp V.ι f).app F).symm
+  have hrestr : ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).IsFinitePresentation :=
+    (SheafOfModules.isFinitePresentation (V : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).app F).symm
       (isFinitePresentation_pullback_of_range_subset F (V.ι ≫ f) hrange hU)
-  exact (SheafOfModules.isFinitePresentation (V : Scheme).ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app
-      ((Scheme.Modules.pullback f).obj F)).symm hrestr
+  exact (SheafOfModules.isFinitePresentation (V : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).symm hrestr
 
 /-- **Finite presentation near a point descends along an étale morphism.** An étale morphism is
 open and flat, so a neighbourhood of `y` on which `e^* F` is of finite presentation gives a
 one-element fpqc covering of a neighbourhood of `e y`, and Stacks 05B0 descends finite
 presentation along it. -/
-theorem of_etale_pullback {X Y : Scheme.{u}} (e : Y ⟶ X) [Etale e] (y : Y) (x : X)
+theorem of_etale_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ X) [AlgebraicGeometry.Etale e] (y : Y) (x : X)
     (hey : e y = x) (F : X.Modules) [F.IsQuasicoherent]
-    (hF : IsFinitePresentationNear ((Scheme.Modules.pullback e).obj F) y) :
+    (hF : IsFinitePresentationNear ((AlgebraicGeometry.Scheme.Modules.pullback e).obj F) y) :
     IsFinitePresentationNear F x := by
   obtain ⟨A, hyA, hA⟩ := hF
   obtain ⟨_, ⟨B₀, -, rfl⟩, hyB, hBA⟩ :=
@@ -160,20 +162,20 @@ theorem of_etale_pullback {X Y : Scheme.{u}} (e : Y ⟶ X) [Etale e] (y : Y) (x 
   let eB : B.toScheme ⟶ X := B.ι ≫ e
   let V : X.Opens := ⟨Set.range eB, eB.isOpenMap.isOpen_range⟩
   have hrange : Set.range eB ⊆ Set.range V.ι := fun z hz ↦ ⟨⟨z, hz⟩, rfl⟩
-  let g : B.toScheme ⟶ V.toScheme := IsOpenImmersion.lift V.ι eB hrange
-  have hgi : g ≫ V.ι = eB := IsOpenImmersion.lift_fac V.ι eB hrange
+  let g : B.toScheme ⟶ V.toScheme := AlgebraicGeometry.IsOpenImmersion.lift V.ι eB hrange
+  have hgi : g ≫ V.ι = eB := AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι eB hrange
   have hxV : x ∈ V := ⟨⟨y, hyB⟩, by
     change e (B.ι ⟨y, hyB⟩) = x
-    rw [Scheme.Opens.ι_apply]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_apply]
     exact hey⟩
-  have : Etale (g ≫ V.ι) := by
+  have : AlgebraicGeometry.Etale (g ≫ V.ι) := by
     rw [hgi]
-    exact inferInstanceAs (Etale (B.ι ≫ e))
-  have : Etale g := Etale.of_comp g V.ι
-  have : Scheme.JointlySurjective (Scheme.precoverage @Flat) :=
-    @Scheme.instJointlySurjectivePrecoverage.{u} (@Flat.{u})
-  let 𝒰₀ : (V : Scheme).Cover (Scheme.precoverage @Flat) :=
-    Scheme.Cover.mkOfCovers (P := @Flat) PUnit (fun _ ↦ B.toScheme) (fun _ ↦ g)
+    exact inferInstanceAs (AlgebraicGeometry.Etale (B.ι ≫ e))
+  have : AlgebraicGeometry.Etale g := AlgebraicGeometry.Etale.of_comp g V.ι
+  have : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat) :=
+    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@AlgebraicGeometry.Flat.{u})
+  let 𝒰₀ : (V : AlgebraicGeometry.Scheme).Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.Flat) PUnit (fun _ ↦ B.toScheme) (fun _ ↦ g)
       (fun v ↦ by
         obtain ⟨b, hb⟩ := v.property
         refine ⟨(), b, Subtype.ext ?_⟩
@@ -181,22 +183,22 @@ theorem of_etale_pullback {X Y : Scheme.{u}} (e : Y ⟶ X) [Etale e] (y : Y) (x 
         rw [hgi]
         exact hb)
       (fun _ ↦ inferInstance)
-  have : QuasiCompactCover 𝒰₀.toPreZeroHypercover :=
-    QuasiCompactCover.of_isOpenMap (𝒰 := 𝒰₀) (fun _ ↦ g.isOpenMap)
-  let 𝒰 : (V : Scheme).Cover Scheme.fpqcPrecoverage := by
-    change (V : Scheme).Cover (Scheme.propQCPrecoverage @Flat)
+  have : AlgebraicGeometry.QuasiCompactCover 𝒰₀.toPreZeroHypercover :=
+    AlgebraicGeometry.QuasiCompactCover.of_isOpenMap (𝒰 := 𝒰₀) (fun _ ↦ g.isOpenMap)
+  let 𝒰 : (V : AlgebraicGeometry.Scheme).Cover AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+    change (V : AlgebraicGeometry.Scheme).Cover (AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.Flat)
     exact 𝒰₀.ofQuasiCompactCover
-  have hG : ((Scheme.Modules.pullback g).obj (F.restrict V.ι)).IsFinitePresentation :=
+  have hG : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (F.restrict V.ι)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation B.toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.pullbackComp B.ι e).app F ≪≫
-        ((Scheme.Modules.pullbackCongr hgi).app F).symm ≪≫
-        ((Scheme.Modules.pullbackComp g V.ι).app F).symm ≪≫
-        (Scheme.Modules.pullback g).mapIso
-          ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app F).symm)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp B.ι e).app F ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hgi).app F).symm ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g V.ι).app F).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app F).symm)
       ((SheafOfModules.isFinitePresentation B.toScheme.ringCatSheaf).prop_of_iso
-        ((Scheme.Modules.restrictFunctorIsoPullback B.ι).app ((Scheme.Modules.pullback e).obj F))
-        (restrict_le ((Scheme.Modules.pullback e).obj F) (show B ≤ A from hBA) hA))
-  have : (F.restrict V.ι).IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor V.ι F
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback B.ι).app ((AlgebraicGeometry.Scheme.Modules.pullback e).obj F))
+        (restrict_le ((AlgebraicGeometry.Scheme.Modules.pullback e).obj F) (show B ≤ A from hBA) hA))
+  have : (F.restrict V.ι).IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor V.ι F
   exact ⟨V, hxV, isFinitePresentation_of_pullback_fpqcCover (F.restrict V.ι) 𝒰
     fun _ ↦ hG⟩
 
@@ -208,35 +210,35 @@ finite presentation near `y`.
 The fibre hypothesis supplies, through Stacks 05B8, a neighbourhood of `y` whose inverse image
 lies in a prescribed neighbourhood of `x`; Stacks 05B4 compares finite presentation of a module
 with that of its direct image along the restricted morphism. -/
-theorem iff_pushforward_of_finite {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+theorem iff_pushforward_of_finite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (hf : FinitePresentation f) (F : X.Modules) [F.IsQuasicoherent]
     (x : X) (y : Y) (hxy : f x = y) (hfiber : f ⁻¹' {y} = {x}) :
     IsFinitePresentationNear F x ↔
-      IsFinitePresentationNear ((Scheme.Modules.pushforward f).obj F) y := by
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
-  have : QuasiSeparated f := hf.2.2
+      IsFinitePresentationNear ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) y := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.QuasiSeparated f := hf.2.2
   constructor
   · rintro ⟨U, hxU, hU⟩
     obtain ⟨V, hyV, hpre⟩ := exists_open_preimage_le f x y hxy hfiber U hxU
     set W : X.Opens := f ⁻¹ᵁ V
     have : (F.restrict W.ι).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor W.ι F
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor W.ι F
     have hfpV : FinitePresentation (f ∣_ V) :=
       FinitePresentation.mk inferInstance inferInstance inferInstance
     have hpush := (isFinitePresentation_iff_pushforward_isFinitePresentation (f ∣_ V) hfpV
       (F.restrict W.ι)).mp (restrict_le F hpre hU)
-    exact ⟨V, hyV, (SheafOfModules.isFinitePresentation (V : Scheme).ringCatSheaf).prop_of_iso
+    exact ⟨V, hyV, (SheafOfModules.isFinitePresentation (V : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
       ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso f V).app F).symm hpush⟩
   · rintro ⟨V, hyV, hV⟩
     set W : X.Opens := f ⁻¹ᵁ V
     have : (F.restrict W.ι).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor W.ι F
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor W.ι F
     have hfpV : FinitePresentation (f ∣_ V) :=
       FinitePresentation.mk inferInstance inferInstance inferInstance
-    have hpush : ((Scheme.Modules.pushforward (f ∣_ V)).obj
+    have hpush : ((AlgebraicGeometry.Scheme.Modules.pushforward (f ∣_ V)).obj
         (F.restrict W.ι)).IsFinitePresentation :=
-      (SheafOfModules.isFinitePresentation (V : Scheme).ringCatSheaf).prop_of_iso
+      (SheafOfModules.isFinitePresentation (V : AlgebraicGeometry.Scheme).ringCatSheaf).prop_of_iso
         ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso f V).app F) hV
     exact ⟨W, show f x ∈ V from hxy ▸ hyV,
       (isFinitePresentation_iff_pushforward_isFinitePresentation (f ∣_ V) hfpV
@@ -247,7 +249,7 @@ end IsFinitePresentationNear
 section Stalks
 
 /-- Finite presentation of a stalk at a point only depends on the point. -/
-private theorem finitePresentation_stalk_congr {X : Scheme.{u}} (F : X.Modules) {x y : X}
+private theorem finitePresentation_stalk_congr {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {x y : X}
     (h : x = y) :
     Module.FinitePresentation (ToType (X.presheaf.stalk x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) ↔
@@ -260,25 +262,25 @@ private theorem finitePresentation_stalk_congr {X : Scheme.{u}} (F : X.Modules) 
 morphism is a flat local homomorphism of local rings and Stacks 0098 identifies the stalk of the
 pullback with the base change, so finite presentation ascends by base change and descends by
 `Stacks.StalkFiniteType.finitePresentation_stalk_of_flat`. -/
-private theorem finitePresentation_stalk_pullback_iff {X' X : Scheme.{u}} (g : X' ⟶ X) [Flat g]
+private theorem finitePresentation_stalk_pullback_iff {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) [AlgebraicGeometry.Flat g]
     (F : X.Modules) (x' : X') :
     Module.FinitePresentation (ToType (X.presheaf.stalk (g x')))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf (g x'))) ↔
       Module.FinitePresentation (ToType (X'.presheaf.stalk x'))
         (ToType (TopCat.Presheaf.stalk
-          ((Scheme.Modules.pullback g).obj F).val.presheaf x')) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).val.presheaf x')) := by
   refine ⟨fun _ => ?_, Stacks.StalkFiniteType.finitePresentation_stalk_of_flat g F x'⟩
   let _ : Algebra (ToType (X.presheaf.stalk (g x'))) (ToType (X'.presheaf.stalk x')) :=
     (g.stalkMap x').hom.toAlgebra
   have e : TensorProduct (ToType (X.presheaf.stalk (g x'))) (ToType (X'.presheaf.stalk x'))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf (g x')))
       ≃ₗ[ToType (X'.presheaf.stalk x')]
-        ToType (TopCat.Presheaf.stalk ((Scheme.Modules.pullback g).obj F).val.presheaf x') :=
+        ToType (TopCat.Presheaf.stalk ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).val.presheaf x') :=
     Stacks.ModuleSkyscraper.pullbackStalkLinearEquiv g x' F
   exact (LinearEquiv.finitePresentation_iff e).mp inferInstance
 
 /-- Finite presentation of a stalk is invariant under an isomorphism of modules. -/
-private theorem finitePresentation_stalk_iff_of_iso {X : Scheme.{u}} {F G : X.Modules}
+private theorem finitePresentation_stalk_iff_of_iso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) (x : X) :
     Module.FinitePresentation (ToType (X.presheaf.stalk x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) ↔
@@ -291,14 +293,14 @@ fibre.** For `f : X ⟶ Y` finite and of finite presentation whose fibre over `f
 stalk map `𝒪_{Y,f x} → 𝒪_{X,x}` is finite and of finite presentation (Stacks 05B8), so finite
 presentation of `F_x` over the two rings agree (Stacks 0564); and `F_x` is the stalk of `f_* F`
 at `f x` as an `𝒪_{Y,f x}`-module, again by Stacks 05B8. -/
-private theorem finitePresentation_stalk_pushforward_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsFinite f] (hf : FinitePresentation f) (F : X.Modules) [F.IsQuasicoherent] (x : X)
+private theorem finitePresentation_stalk_pushforward_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsFinite f] (hf : FinitePresentation f) (F : X.Modules) [F.IsQuasicoherent] (x : X)
     (hfiber : f ⁻¹' ({f x} : Set Y) = {x}) :
     Module.FinitePresentation (ToType (X.presheaf.stalk x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) ↔
       Module.FinitePresentation (ToType (Y.presheaf.stalk (f x)))
         (ToType (TopCat.Presheaf.stalk
-          ((Scheme.Modules.pushforward f).obj F).val.presheaf (f x))) := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val.presheaf (f x))) := by
   let _ : Algebra (ToType (Y.presheaf.stalk (f x))) (ToType (X.presheaf.stalk x)) :=
     (f.stalkMap x).hom.toAlgebra
   let _ : Module (ToType (Y.presheaf.stalk (f x)))
@@ -322,9 +324,9 @@ end Stalks
 
 namespace ElementaryDevissage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
   {hx : f.asFiber x ∈
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
 
 /-- **Stacks Project, Tag 057T.** The finite morphism `π` of an elementary dévissage of a
 morphism locally of finite presentation is of finite presentation.
@@ -335,19 +337,19 @@ because the closed immersion `i` is, `U ⟶ X` is étale and `f` is; the structu
 finite presentation. A finite morphism is quasi-compact and quasi-separated, so `π` is of finite
 presentation. -/
 @[stacks 057T "finite presentation of π"]
-theorem finitePresentation_π [LocallyOfFinitePresentation f] (D : ElementaryDevissage f F x hx) :
+theorem finitePresentation_π [AlgebraicGeometry.LocallyOfFinitePresentation f] (D : ElementaryDevissage f F x hx) :
     FinitePresentation D.π := by
-  have : LocallyOfFinitePresentation D.i := D.finitePresentation.locallyOfFinitePresentation
-  have : Smooth D.h := D.smooth.smooth
-  have : IsFinite D.π := D.finite_π
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.i := D.finitePresentation.locallyOfFinitePresentation
+  have : AlgebraicGeometry.Smooth D.h := D.smooth.smooth
+  have : AlgebraicGeometry.IsFinite D.π := D.finite_π
   have hcomp : (D.π ≫ D.h) ≫ D.V.toBase = (D.i ≫ D.U.toBase) ≫ f := by
     simp only [← D.commutes_closed, Category.assoc, D.commutes_base]
-  have : LocallyOfFinitePresentation ((D.π ≫ D.h) ≫ D.V.toBase) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((D.π ≫ D.h) ≫ D.V.toBase) := by
     rw [hcomp]
     infer_instance
-  have : LocallyOfFinitePresentation (D.π ≫ D.h) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (D.π ≫ D.h) :=
     locallyOfFinitePresentation_of_comp (D.π ≫ D.h) D.V.toBase
-  have : LocallyOfFinitePresentation D.π := locallyOfFinitePresentation_of_comp D.π D.h
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.π := locallyOfFinitePresentation_of_comp D.π D.h
   exact FinitePresentation.mk inferInstance inferInstance inferInstance
 
 /-- **Stacks Project, Tag 057T**, the equivalence of conditions (1) and (2). In an elementary
@@ -362,7 +364,7 @@ theorem isFinitePresentationNear_iff_closed [F.IsQuasicoherent]
     (D : ElementaryDevissage f F x hx) :
     IsFinitePresentationNear F x ↔ IsFinitePresentationNear D.G D.z := by
   have : D.G.IsQuasicoherent := D.quasicoherent_G
-  have : IsClosedImmersion D.i := D.closedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
   have hbridge := IsFinitePresentationNear.iff_pushforward_of_finite D.i D.finitePresentation
     D.G D.z D.U.point D.point_closed D.preimage_i_singleton
   exact ⟨fun hF ↦ hbridge.mpr ((IsFinitePresentationNear.iff_of_iso D.sheafIso D.U.point).mpr
@@ -379,11 +381,11 @@ The morphism `π` is finite, of finite presentation by
 `AlgebraicGeometry.ElementaryDevissage.finitePresentation_π`, and its fibre over `π z` is `{z}`,
 so this is the transfer across a finite morphism with a singleton fibre. -/
 @[stacks 057T "equivalence of (1), (2) and (3)"]
-theorem isFinitePresentationNear_iff_pushforward [LocallyOfFinitePresentation f]
+theorem isFinitePresentationNear_iff_pushforward [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ElementaryDevissage f F x hx) :
     IsFinitePresentationNear D.G D.z ↔
-      IsFinitePresentationNear ((Scheme.Modules.pushforward D.π).obj D.G) (D.π D.z) := by
-  have : IsFinite D.π := D.finite_π
+      IsFinitePresentationNear ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G) (D.π D.z) := by
+  have : AlgebraicGeometry.IsFinite D.π := D.finite_π
   have : D.G.IsQuasicoherent := D.quasicoherent_G
   exact IsFinitePresentationNear.iff_pushforward_of_finite D.π D.finitePresentation_π D.G D.z
     (D.π D.z) rfl D.preimage_π_singleton
@@ -403,7 +405,7 @@ theorem finitePresentation_stalk_iff_closed (D : ElementaryDevissage f F x hx) :
       Module.FinitePresentation (ToType (D.Z.presheaf.stalk D.z))
         (ToType (TopCat.Presheaf.stalk D.G.val.presheaf D.z)) := by
   have : D.G.IsQuasicoherent := D.quasicoherent_G
-  have : IsClosedImmersion D.i := D.closedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
   have hpoint : D.U.toBase (D.i D.z) = x := by rw [D.point_closed, D.U.map_point]
   have hfiber : D.i ⁻¹' ({D.i D.z} : Set D.U.scheme) = {D.z} := by
     rw [D.point_closed, D.preimage_i_singleton]
@@ -422,14 +424,14 @@ The morphism `π` is finite, of finite presentation by
 so this is the transfer of finite presentation of a stalk across a finite morphism with a
 singleton fibre. -/
 @[stacks 057T "equivalence of (a), (b) and (c)"]
-theorem finitePresentation_stalk_iff_pushforward [LocallyOfFinitePresentation f]
+theorem finitePresentation_stalk_iff_pushforward [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ElementaryDevissage f F x hx) :
     Module.FinitePresentation (ToType (D.Z.presheaf.stalk D.z))
         (ToType (TopCat.Presheaf.stalk D.G.val.presheaf D.z)) ↔
       Module.FinitePresentation (ToType (D.Y.presheaf.stalk (D.π D.z)))
         (ToType (TopCat.Presheaf.stalk
-          ((Scheme.Modules.pushforward D.π).obj D.G).val.presheaf (D.π D.z))) := by
-  have : IsFinite D.π := D.finite_π
+          ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G).val.presheaf (D.π D.z))) := by
+  have : AlgebraicGeometry.IsFinite D.π := D.finite_π
   have : D.G.IsQuasicoherent := D.quasicoherent_G
   exact finitePresentation_stalk_pushforward_iff D.π D.finitePresentation_π D.G D.z
     D.preimage_π_singleton
@@ -439,3 +441,4 @@ end ElementaryDevissage
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,7 +23,8 @@ endomorphisms on its graded pieces. This is the determinant analogue of
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open scoped BigOperators
 
 universe u v
@@ -76,7 +77,7 @@ public theorem charSeries_eq_prod_grP
   obtain ⟨b, hb⟩ := P.property.exists_isZero_obj
   let q := max a b
   have hzeroQ : Limits.IsZero (P.obj.filtration.obj (op q)) :=
-    P.obj.filtration.isZero_obj_of_le (le_max_right a b) hb
+    (Filtration.isZero_obj_of_le P.obj.filtration (le_max_right a b) hb)
   have hstep (p : ℤ) :
       (Module.Finite R (P.obj.filtration.obj (op (p + 1))) ∧
         Projective (P.obj.filtration.obj (op (p + 1)))) →
@@ -105,8 +106,8 @@ public theorem charSeries_eq_prod_grP
         Projective (P.obj.filtration.obj (op p)) := by
     by_cases hp : p ≤ q
     · exact hall p hp
-    · exact finite_and_projective_of_isZero <| P.obj.filtration.isZero_obj_of_le
-        (le_trans (le_max_right a b) (le_of_lt (lt_of_not_ge hp))) hb
+    · exact finite_and_projective_of_isZero <| (Filtration.isZero_obj_of_le P.obj.filtration
+        (le_trans (le_max_right a b) (le_of_lt (lt_of_not_ge hp))) hb)
   let U : ℤ → PowerSeries R := fun p =>
     (let : Module.Finite R (P.obj.filtration.obj (op p)) := (hmodules p).1;
      let : Projective (P.obj.filtration.obj (op p)) := (hmodules p).2;
@@ -205,8 +206,9 @@ public theorem charSeries_eq_prod_grP
       Finset.mem_coe.2 (Finset.mem_Ico.2 ⟨not_lt.1 fun h => hp (hGzeroLow p h),
         not_le.1 fun h => hp (hGzeroHigh p h)⟩)
     rw [finprod_eq_prod_of_mulSupport_subset G hsupport, htel b hab, hUzero b hb, one_mul]
-  · rw [hUzero a (P.obj.filtration.isZero_obj_of_le (le_of_not_ge hab) hb),
+  · rw [hUzero a ((Filtration.isZero_obj_of_le P.obj.filtration (le_of_not_ge hab) hb)),
       finprod_eq_one_of_forall_eq_one fun p => if hp : p < a then hGzeroLow p hp
         else hGzeroHigh p (by omega)]
 
 end CategoryTheory.FilteredDerived
+end Stacks

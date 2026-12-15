@@ -59,7 +59,9 @@ and that complex is exact, so the multiplicity vanishes.
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -919,3 +921,4 @@ theorem sum_ord_heightOneSymbol_eq_zero
     _ = 0 := hdetSum
 
 end AlgebraicGeometry
+end Stacks

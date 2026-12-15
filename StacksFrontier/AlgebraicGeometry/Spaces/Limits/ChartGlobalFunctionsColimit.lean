@@ -55,16 +55,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 01Z0](https://stacks.math.columbia.edu/tag/01Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) (V : BigAffineFppf B S hS)
   (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V) ⟶ A.system.obj (op A.base))
 
@@ -89,7 +91,7 @@ theorem isStagesColimit_chartStages_appTop (hI : #A.I < B.cutoff.ord.cof) :
       (fun (a b : A.Stages) (h : a ≤ b) x =>
         ((A.chartStagesDiagram V g).map (homOfLE h).op).appTop.hom x)
       (fun (a : A.Stages) x => ((A.chartStagesCone V g hI).π.app (op a)).appTop.hom x) := by
-  have : ∀ a, IsAffine ((A.chartStagesDiagram V g).obj a) :=
+  have : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram V g).obj a) :=
     A.isAffine_chartStagesDiagram_obj V g
   exact isStagesColimit_appTop_of_isLimit_of_directed (A.chartStagesDiagram V g)
     (A.chartStagesCone V g hI) (A.isLimit_chartStagesCone V g hI)
@@ -97,3 +99,4 @@ theorem isStagesColimit_chartStages_appTop (hI : #A.I < B.cutoff.ord.cof) :
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

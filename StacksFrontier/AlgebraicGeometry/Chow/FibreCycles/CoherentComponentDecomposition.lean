@@ -71,7 +71,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
-  (F : (projectiveLineProduct f).Modules) [F.IsCoherent]
+  (F : (projectiveLineProduct f).Modules) [(Root.SheafOfModules.IsCoherent F)]
 
 /-! ### The family of components of the support -/
 
@@ -103,7 +103,7 @@ omit [LocallyOfFiniteType f] in
 /-- **Condition (1) of the decomposition.** Every member of the family is an integral closed
 subscheme. -/
 theorem isIntegral_coherentComponentFamily (j : coherentComponentIndex C f k F) :
-    IsIntegral (coherentComponentFamily C f k F j).subscheme :=
+    AlgebraicGeometry.IsIntegral (coherentComponentFamily C f k F j).subscheme :=
   isIntegral_integralComponentAt _
 
 omit [LocallyOfFiniteType f] in
@@ -223,7 +223,7 @@ private theorem mem_support_of_cycleAssociatedToComap_apply_ne_zero
 /-- A bound on the delta-dimension of the reduced support of a coherent sheaf on `X` bounds the
 relative dimension at every point of the support. -/
 theorem relativeDimension_le_of_schemeDeltaDimension_reducedSupport_le {G : X.Modules}
-    [G.IsCoherent] (h : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ f) ≤ (k : EInt))
+    [(Root.SheafOfModules.IsCoherent G)] (h : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ f) ≤ (k : EInt))
     {y : X} (hy : y ∈ SheafOfModules.supp G) :
     relativeDimension C.dimensionFunction f y ≤ k := by
   obtain ⟨z, rfl⟩ : y ∈ Set.range (reducedSupport G).subschemeι := by
@@ -236,7 +236,7 @@ section Section
 
 variable (g : X ⟶ projectiveLineProduct f) [IsClosedImmersion g]
 
-omit [LocallyOfFiniteType f] [F.IsCoherent] in
+omit [LocallyOfFiniteType f] [(Root.SheafOfModules.IsCoherent F)] in
 /-- The relative dimension over the base at a point of the image of a section of the projection
 is the relative dimension at the point below. -/
 theorem relativeDimension_apply_of_section
@@ -280,7 +280,7 @@ theorem cycleAssociatedToComap_apply_eq_length_of_mem_support
     (cycleAssociatedToClosedSubscheme C f (W.comap g).subschemeι k).val x =
       ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
         ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
-          (RingHom.ker (g.stalkMap x).hom ⊔ IdealSheafData.stalk W (g x)))).toNat : ℤ) := by
+          (RingHom.ker (g.stalkMap x).hom ⊔ AlgebraicGeometry.IdealSheafData.stalk W (g x)))).toNat : ℤ) := by
   have hxmem : x ∈ ((W.comap g).support : Set X) := by
     rwa [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage]
   rw [← Scheme.IdealSheafData.range_subschemeι] at hxmem
@@ -300,7 +300,7 @@ theorem length_quotient_ker_sup_eq_cycleAssociatedToComap_integralComponentAt
       relativeDimension C.dimensionFunction f y ≤ k)
     {x : X} (hx : relativeDimension C.dimensionFunction f x = k)
     (Q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (g x)))
-    (hQ : IdealSheafData.stalk (reducedSupport F) (g x) ≤ Q.asIdeal) :
+    (hQ : AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) (g x) ≤ Q.asIdeal) :
     ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
         ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
           (RingHom.ker (g.stalkMap x).hom ⊔ Q.asIdeal))).toNat : ℤ) =
@@ -380,7 +380,7 @@ theorem relativeDimension_of_mem_componentGenericPointsThrough
     intro hηgx
     have hgxsupp : g x ∈ SheafOfModules.supp F := by
       simpa only [coe_support_reducedSupport, hηgx] using hη.1
-    refine hassoc (mem_associatedPoints_of_mem_supp_of_specialization _ F (g x) hgxsupp ?_)
+    refine hassoc (AlgebraicGeometry.mem_associatedPoints_of_mem_supp_of_specialization _ F (g x) hgxsupp ?_)
     intro y hy hyx
     have hy' : y ∈ ((reducedSupport F).support : Set (projectiveLineProduct f)) := by
       rwa [coe_support_reducedSupport]
@@ -416,7 +416,7 @@ of `Supp(F)` through `g x`: each summand's first factor is the coefficient of th
 the corresponding component and its second factor is the multiplicity of `F` there, which the
 `Fin n` fibres of the index type turn into that many copies of the first. -/
 theorem cycleAssociatedToCoherentPullback_apply_eq_finsum_coherentComponentFamily
-    [((Scheme.Modules.pullback g).obj F).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g).obj F))]
     (hgf : g ≫ pullback.fst f (relativeProjectiveLine C.S ↘ C.S) ≫ f = f)
     (hprin : ∀ y : X, ∃ t : (projectiveLineProduct f).presheaf.stalk (g y),
       RingHom.ker (g.stalkMap y).hom = Ideal.span {t})
@@ -532,7 +532,7 @@ theorem cycleAssociatedToCoherentPullback_apply_eq_finsum_coherentComponentFamil
       finsum_mem_eq_of_bijOn (fun η : componentPoints C f k (reducedSupport F) =>
         (reducedSupport F).subschemeι η.val.val) hbij₂ fun η _ => rfl
     have hval₁ : ∀ Q ∈ {Q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (g x)) |
-          Q.asIdeal ∈ (IdealSheafData.stalk (reducedSupport F) (g x)).minimalPrimes},
+          Q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) (g x)).minimalPrimes},
         ((Module.length ((projectiveLineProduct f).presheaf.stalk (g x))
             ((projectiveLineProduct f).presheaf.stalk (g x) ⧸
               (Ideal.span {t} ⊔ Q.asIdeal))).toNat : ℤ) *
@@ -541,7 +541,7 @@ theorem cycleAssociatedToCoherentPullback_apply_eq_finsum_coherentComponentFamil
         coherentComponentSummand C f k F g x
           ((projectiveLineProduct f).fromSpecStalk (g x) Q) := by
       intro Q hQ
-      have hQ' : IdealSheafData.stalk (reducedSupport F) (g x) ≤ Q.asIdeal := hQ.1.2
+      have hQ' : AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) (g x) ≤ Q.asIdeal := hQ.1.2
       have h2 := length_localizedModule_stalk_eq_sheafMultiplicity F Q
       rw [coherentComponentSummand, ← ht,
         length_quotient_ker_sup_eq_cycleAssociatedToComap_integralComponentAt C f k F g hfib hx
@@ -554,7 +554,7 @@ theorem cycleAssociatedToCoherentPullback_apply_eq_finsum_coherentComponentFamil
           Minimal (· ∈ Module.support ((projectiveLineProduct f).presheaf.stalk (g x))
             (F.presheaf.stalk (g x))) Q} =
         {Q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk (g x)) |
-          Q.asIdeal ∈ (IdealSheafData.stalk (reducedSupport F) (g x)).minimalPrimes} :=
+          Q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) (g x)).minimalPrimes} :=
       Set.ext fun Q => minimal_moduleSupport_stalk_iff_mem_minimalPrimes_reducedSupport F Q
     rw [cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq C f _ k h₀ hx,
       sheafMultiplicity_pullback_eq_toNat_finsum_minimal_support g F x t ht hassoc hxG hfinlen,

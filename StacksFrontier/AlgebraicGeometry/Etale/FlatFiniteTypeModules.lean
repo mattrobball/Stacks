@@ -74,33 +74,35 @@ hypothesis `U.scheme.fromSpecStalk U.point y = U.point`, rather than by writing
 * [Stacks Project, Tag 05KU](https://stacks.math.columbia.edu/tag/05KU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec 𝒪_{X, x}` has a point lying over `x`, namely the closed point. -/
-theorem exists_fromSpecStalk_eq {X : Scheme.{u}} (x : X) :
-    ∃ y : ↥(Spec (X.presheaf.stalk x)), X.fromSpecStalk x y = x :=
-  ⟨IsLocalRing.closedPoint _, Scheme.fromSpecStalk_closedPoint⟩
+theorem exists_fromSpecStalk_eq {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    ∃ y : ↥(AlgebraicGeometry.Spec (X.presheaf.stalk x)), X.fromSpecStalk x y = x :=
+  ⟨IsLocalRing.closedPoint _, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint⟩
 
 /-- For a morphism `g : U ⟶ S` inducing an isomorphism of residue fields at `u`, the composite
 `Spec 𝒪_{U, u} ⟶ U ⟶ S` induces an isomorphism of residue fields at the point lying over `u`:
 the morphism `Spec 𝒪_{U, u} ⟶ U` is a preimmersion, hence surjective on stalks. -/
-theorem isIso_residueFieldMap_fromSpecStalk_comp {U S : Scheme.{u}} (g : U ⟶ S) (u : U)
-    (hg : IsIso (g.residueFieldMap u)) {y : ↥(Spec (U.presheaf.stalk u))}
+theorem isIso_residueFieldMap_fromSpecStalk_comp {U S : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ S) (u : U)
+    (hg : IsIso (g.residueFieldMap u)) {y : ↥(AlgebraicGeometry.Spec (U.presheaf.stalk u))}
     (hy : U.fromSpecStalk u y = u) :
     IsIso ((U.fromSpecStalk u ≫ g).residueFieldMap y) := by
-  rw [Scheme.residueFieldMap_comp]
-  exact IsIso.comp_isIso' ((g.isIso_residueFieldMap_congr hy).mpr hg)
-    ((U.fromSpecStalk u).isIso_residueFieldMap_of_surjectiveOnStalks y)
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
+  exact IsIso.comp_isIso' (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr g hy)).mpr hg)
+    ((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks (U.fromSpecStalk u) y))
 
 /-- An étale neighbourhood of `(S, s)` is an étale neighbourhood of `(S, s')` for any point
 `s'` equal to `s`. -/
-def EtaleNeighborhood.congrPoint {S : Scheme.{u}} {s s' : S} (U : EtaleNeighborhood S s)
+def EtaleNeighborhood.congrPoint {S : AlgebraicGeometry.Scheme.{u}} {s s' : S} (U : EtaleNeighborhood S s)
     (h : s = s') : EtaleNeighborhood S s' where
   scheme := U.scheme
   point := U.point
@@ -109,32 +111,32 @@ def EtaleNeighborhood.congrPoint {S : Scheme.{u}} {s s' : S} (U : EtaleNeighborh
 
 /-- The scheme of `U.congrPoint h` is the scheme of `U`. -/
 @[simp]
-theorem EtaleNeighborhood.congrPoint_scheme {S : Scheme.{u}} {s s' : S}
+theorem EtaleNeighborhood.congrPoint_scheme {S : AlgebraicGeometry.Scheme.{u}} {s s' : S}
     (U : EtaleNeighborhood S s) (h : s = s') : (U.congrPoint h).scheme = U.scheme := rfl
 
 /-- The point of `U.congrPoint h` is the point of `U`. -/
 @[simp]
-theorem EtaleNeighborhood.congrPoint_point {S : Scheme.{u}} {s s' : S}
+theorem EtaleNeighborhood.congrPoint_point {S : AlgebraicGeometry.Scheme.{u}} {s s' : S}
     (U : EtaleNeighborhood S s) (h : s = s') : (U.congrPoint h).point = U.point := rfl
 
 /-- The structure morphism of `U.congrPoint h` is that of `U`. -/
 @[simp]
-theorem EtaleNeighborhood.congrPoint_toBase {S : Scheme.{u}} {s s' : S}
+theorem EtaleNeighborhood.congrPoint_toBase {S : AlgebraicGeometry.Scheme.{u}} {s s' : S}
     (U : EtaleNeighborhood S s) (h : s = s') : (U.congrPoint h).toBase = U.toBase := rfl
 
 /-- Being elementary does not depend on the spelling of the base point. -/
-theorem EtaleNeighborhood.IsElementary.congrPoint {S : Scheme.{u}} {s s' : S}
+theorem EtaleNeighborhood.IsElementary.congrPoint {S : AlgebraicGeometry.Scheme.{u}} {s s' : S}
     {U : EtaleNeighborhood S s} (hU : U.IsElementary) (h : s = s') :
     (U.congrPoint h).IsElementary := by
   rw [EtaleNeighborhood.isElementary_iff] at hU ⊢; assumption
 
 /-- Flatness over the base of the restriction of a module to an open subscheme is flatness of
 the module itself at the corresponding point: an open immersion is flat, so Tag 02JZ applies. -/
-theorem isFlatOverAt_pullback_ι_iff {P T : Scheme.{u}} (h : P ⟶ T) (V : P.Opens)
+theorem isFlatOverAt_pullback_ι_iff {P T : AlgebraicGeometry.Scheme.{u}} (h : P ⟶ T) (V : P.Opens)
     (G : P.Modules) (p : V) :
-    IsFlatOverAt (V.ι ≫ h).toLRSHom.toShHom ((Scheme.Modules.pullback V.ι).obj G) p ↔
+    IsFlatOverAt (V.ι ≫ h).toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj G) p ↔
       IsFlatOverAt h.toLRSHom.toShHom G (V.ι p) :=
-  (isFlatOverAt_iff_modulePullback_isFlatOverAt V.ι h G p (Flat.stalkMap V.ι p)).symm
+  (isFlatOverAt_iff_modulePullback_isFlatOverAt V.ι h G p (AlgebraicGeometry.Flat.stalkMap V.ι p)).symm
 
 /-- **The fibre does not change under a base change which is trivial on residue fields.** If
 `b : T ⟶ S` carries `y` to `s` and induces an isomorphism `κ(s) ⟶ κ(y)`, then the fibre of
@@ -142,18 +144,18 @@ theorem isFlatOverAt_pullback_ι_iff {P T : Scheme.{u}} (h : P ⟶ T) (V : P.Ope
 `X`. This is the step "`X_{s'} = X_s` as `κ(s) = κ(s')`" in the proofs of Tags 05M9 and 05KU.
 
 Stated for the underlying homeomorphism, which is all its consumers use. -/
-theorem exists_homeomorph_fiber {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S) {y : T} {s : S}
+theorem exists_homeomorph_fiber {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S) {y : T} {s : S}
     (hb : b y = s) (hres : IsIso (b.residueFieldMap y)) :
     ∃ e : f.fiber s ≃ₜ (pullback.snd f b).fiber y, ∀ w : f.fiber s,
       pullback.fst f b ((pullback.snd f b).fiberι y (e w)) = f.fiberι s w := by
   subst hb
-  set g₁ : Spec (T.residueField y) ⟶ S := T.fromSpecResidueField y ≫ b with hg₁
-  set g₂ : Spec (S.residueField (b y)) ⟶ S := S.fromSpecResidueField (b y) with hg₂
-  let k := Scheme.Spec.mapIso (asIso (b.residueFieldMap y)).op
+  set g₁ : AlgebraicGeometry.Spec (T.residueField y) ⟶ S := T.fromSpecResidueField y ≫ b with hg₁
+  set g₂ : AlgebraicGeometry.Spec (S.residueField (b y)) ⟶ S := S.fromSpecResidueField (b y) with hg₂
+  let k := AlgebraicGeometry.Scheme.Spec.mapIso (asIso (b.residueFieldMap y)).op
   have hk : k.hom ≫ g₂ = g₁ := by
     rw [hg₁, hg₂, Functor.mapIso_hom]
-    exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b y
-  let m₂ : pullback f g₁ ⟶ pullback f g₂ :=
+    exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b y
+  let m₂ : Limits.pullback f g₁ ⟶ Limits.pullback f g₂ :=
     pullback.map f g₁ f g₂ (𝟙 X) k.hom (𝟙 S) (by simp) hk.symm
   have hm₂ : IsIso m₂ := pullback.map_isIso f g₁ f g₂ (𝟙 X) k.hom (𝟙 S) (by simp) hk.symm
   let e₁ := pullbackLeftPullbackSndIso f b (T.fromSpecResidueField y)
@@ -165,48 +167,48 @@ theorem exists_homeomorph_fiber {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
     change e₁.hom ≫ m₂ ≫ pullback.fst f g₂ = _
     rw [he₂]
     exact pullbackLeftPullbackSndIso_hom_fst f b (T.fromSpecResidueField y)
-  refine ⟨(Scheme.homeoOfIso e).symm, fun w => ?_⟩
-  simpa [Scheme.Hom.comp_apply] using (congrArg (fun m : (pullback.snd f b).fiber y ⟶ X =>
-    m ((Scheme.homeoOfIso e).symm w)) hcomp).symm
+  refine ⟨(AlgebraicGeometry.Scheme.homeoOfIso e).symm, fun w => ?_⟩
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun m : (pullback.snd f b).fiber y ⟶ X =>
+    m ((AlgebraicGeometry.Scheme.homeoOfIso e).symm w)) hcomp).symm
 
 /-- **Flatness over a flat base descends.** If the pullback of `F` to `X ×_S T` is flat over `T`
 at a point and `T ⟶ S` is flat, then `F` is flat over `S` at the image of that point in `X`:
 flatness over `T` and flatness of `T` over `S` compose, and the projection `X ×_S T ⟶ X` is
 flat, so Tag 02JZ carries the conclusion back to `F`. -/
-theorem isFlatOverAt_of_isFlatOverAt_pullback {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
-    [Flat b] (F : X.Modules) {p : ↑(pullback f b)}
+theorem isFlatOverAt_of_isFlatOverAt_pullback {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
+    [AlgebraicGeometry.Flat b] (F : X.Modules) {p : ↑(Limits.pullback f b)}
     (hp : IsFlatOverAt (pullback.snd f b).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f b)).obj F) p) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F) p) :
     IsFlatOverAt f.toLRSHom.toShHom F (pullback.fst f b p) := by
   have hcomp := IsFlatOverAt.comp (pullback.snd f b).toLRSHom.toShHom b.toLRSHom.toShHom
-    ((Scheme.Modules.pullback (pullback.fst f b)).obj F) p hp
-    (Flat.stalkMap b (pullback.snd f b p))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F) p hp
+    (AlgebraicGeometry.Flat.stalkMap b (pullback.snd f b p))
   have hOverS : IsFlatOverAt (pullback.fst f b ≫ f).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f b)).obj F) p := by
-    simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom,
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F) p := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom,
       pullback.condition] using hcomp
   exact (isFlatOverAt_iff_modulePullback_isFlatOverAt (pullback.fst f b) f F p
-    (Flat.stalkMap (pullback.fst f b) p)).mpr hOverS
+    (AlgebraicGeometry.Flat.stalkMap (pullback.fst f b) p)).mpr hOverS
 
 /-- The conclusion of **Stacks Project, Tags 05I5 and 05KT** at a single point: there is an
 elementary étale neighbourhood `U` of `(S, f a)` and an open subscheme
 `V ⊆ X ×_S Spec 𝒪_{U, u}` containing the unique point of `X ×_S Spec 𝒪_{U, u}` over `a` on which
 the pullback of `F` is flat over `Spec 𝒪_{U, u}`. -/
-def ExistsElementaryEtaleNeighborhoodFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+def ExistsElementaryEtaleNeighborhoodFlatOverAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (a : X) : Prop :=
   ∃ (U : EtaleNeighborhood S (f a)) (_ : U.IsElementary),
-    let b : Spec (U.scheme.presheaf.stalk U.point) ⟶ S :=
+    let b : AlgebraicGeometry.Spec (U.scheme.presheaf.stalk U.point) ⟶ S :=
       U.scheme.fromSpecStalk U.point ≫ U.toBase
-    ∃ (V : (pullback f b).Opens) (v : V),
+    ∃ (V : (Limits.pullback f b).Opens) (v : V),
       (pullback.fst f b ⁻¹' {a} = {V.ι v}) ∧
       IsFlatOver
-        (LocallyRingedSpace.forgetToSheafedSpace.map (V.ι ≫ pullback.snd f b).toLRSHom)
-        ((Scheme.Modules.pullback (V.ι ≫ pullback.fst f b)).obj F)
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map (V.ι ≫ pullback.snd f b).toLRSHom)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ pullback.fst f b)).obj F)
 
 /-- Tag 05I5 implies its own conclusion with the finite-presentation clause dropped. -/
 theorem ExistsElementaryEtaleNeighborhoodFlatOverAt.of_finitePresentation
     (h : ExistsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (a : X)
     (ha : IsFlatOverAt f.toLRSHom.toShHom F a) :
     ExistsElementaryEtaleNeighborhoodFlatOverAt f F a := by
@@ -221,15 +223,15 @@ containing the unique point over `x` on which the pullback of `F` is flat over `
 This is Tag 05I5 with the finite-presentation hypothesis on `f` relaxed to finite type and the
 finite-presentation clause of the conclusion dropped. -/
 def ExistsElementaryEtaleNeighborhoodFlatOver : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules)
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
       [F.IsQuasicoherent] [F.IsFiniteType] (x : X),
     IsFlatOverAt f.toLRSHom.toShHom F x → ExistsElementaryEtaleNeighborhoodFlatOverAt f F x
 
 /-- There is a unique point of `X ×_S Spec 𝒪_{U, u}` over a point `x` of `X` over `s`, for an
 elementary étale neighbourhood `U` of `(S, s)`. -/
-private theorem existsUnique_pullback_fst_eq {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+private theorem existsUnique_pullback_fst_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) {x : X} (hx : f x = s) :
-    ∃! p : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+    ∃! p : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
       pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p = x := by
   obtain ⟨v, hv⟩ := EtaleNeighborhood.exists_preimage_fst_eq_singleton f x
     (U.congrPoint hx.symm) (hU.congrPoint hx.symm)
@@ -238,9 +240,9 @@ private theorem existsUnique_pullback_fst_eq {X S : Scheme.{u}} (f : X ⟶ S) {s
 /-- **The unique point over a point of the fibre.** For an elementary étale neighbourhood `U` of
 `(S, s)` and a point `x` of `X` over `s`, the fibre of `X ×_S Spec 𝒪_{U, u} ⟶ X` over `x` is a
 single point, so any two points over `x` agree. -/
-theorem eq_of_pullback_fst_eq {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem eq_of_pullback_fst_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) {x : X} (hx : f x = s)
-    {p q : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))}
+    {p q : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))}
     (hp : pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p = x)
     (hq : pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) q = x) : p = q :=
   (existsUnique_pullback_fst_eq f U hU hx).unique hp hq
@@ -253,54 +255,54 @@ contains the point over `x'` for every `x'` in an open neighbourhood of `x` in `
 
 The neighbourhood in `X_s` is the inverse image of `V` under the identification of `X_s` with
 the fibre of `X ×_S Spec 𝒪_{S', s'} ⟶ Spec 𝒪_{S', s'}` over the point lying over `s'`. -/
-theorem exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds {X S : Scheme.{u}} (f : X ⟶ S)
+theorem exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) {s : S} (w : f.fiber s)
     (hw : ExistsElementaryEtaleNeighborhoodFlatOverAt f F (f.fiberι s w)) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (W : Set (f.fiber s)),
       IsOpen W ∧ w ∈ W ∧
-      ∃ V : (pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens,
-        (∀ p : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)), p ∈ V →
+      ∃ V : (Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens,
+        (∀ p : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)), p ∈ V →
           IsFlatOverAt (pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).toLRSHom.toShHom
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
               (pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F) p) ∧
-        (∀ w' ∈ W, ∀ p : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+        (∀ w' ∈ W, ∀ p : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
           pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p = f.fiberι s w' →
             p ∈ V) := by
-  have hfa : f (f.fiberι s w) = s := f.apply_fiberι s w
+  have hfa : f (f.fiberι s w) = s := (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)
   obtain ⟨U₀, hU₀, V, v, huniq, hflat⟩ := hw
   set U : EtaleNeighborhood S s := U₀.congrPoint hfa
   have hU : U.IsElementary := hU₀.congrPoint hfa
-  set b : Spec (U.scheme.presheaf.stalk U.point) ⟶ S :=
+  set b : AlgebraicGeometry.Spec (U.scheme.presheaf.stalk U.point) ⟶ S :=
     U.scheme.fromSpecStalk U.point ≫ U.toBase with hb
-  have : Flat b := Stacks.Flatness.flat_fromSpecStalk_comp_toBase U
+  have : AlgebraicGeometry.Flat b := Stacks.Flatness.flat_fromSpecStalk_comp_toBase U
   obtain ⟨y, hy⟩ := exists_fromSpecStalk_eq U.point
-  have hby : b y = s := by rw [hb, Scheme.Hom.comp_apply, hy, U.map_point]
+  have hby : b y = s := by rw [hb, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, U.map_point]
   have hres : IsIso (b.residueFieldMap y) :=
     isIso_residueFieldMap_fromSpecStalk_comp U.toBase U.point
       ((EtaleNeighborhood.isElementary_iff U).mp hU) hy
   obtain ⟨e, he⟩ := exists_homeomorph_fiber f b hby hres
-  set G := (Scheme.Modules.pullback (pullback.fst f b)).obj F
+  set G := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F
   refine ⟨U, hU, {z | (pullback.snd f b).fiberι y (e z) ∈ V}, V.is_open'.preimage
     (((pullback.snd f b).fiberι y).continuous.comp e.continuous), ?_, V, ?_, ?_⟩
   · have huniq' : pullback.fst f b ⁻¹' {f.fiberι s w} = {V.ι v} := huniq
     have hmem : (pullback.snd f b).fiberι y (e w) ∈
-        ({V.ι v} : Set ↑(pullback f b)) := huniq' ▸ he w
+        ({V.ι v} : Set ↑(Limits.pullback f b)) := huniq' ▸ he w
     change (pullback.snd f b).fiberι y (e w) ∈ V.carrier
     rw [Set.eq_of_mem_singleton hmem]
     exact v.property
   · intro p hp
     exact (isFlatOverAt_pullback_ι_iff (pullback.snd f b) V G ⟨p, hp⟩).mp
       (isFlatOverAt_of_moduleIso (V.ι ≫ pullback.snd f b).toLRSHom.toShHom
-        ((Scheme.Modules.pullbackComp V.ι (pullback.fst f b)).app F).symm _ (hflat ⟨p, hp⟩))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι (pullback.fst f b)).app F).symm _ (hflat ⟨p, hp⟩))
   · intro w' hw' p hp
-    rwa [eq_of_pullback_fst_eq f U hU (f.apply_fiberι s w') hp (he w')]
+    rwa [eq_of_pullback_fst_eq f U hU ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w')) hp (he w')]
 
 /-- **A point of `X` over `s` in the base change to the local ring.** For an elementary étale
 neighbourhood `U` of `(S, s)` and a point `x` of `X` over `s`, some point of
 `X ×_S Spec 𝒪_{U, u}` lies over `x`. -/
-theorem exists_pullback_fst_eq {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem exists_pullback_fst_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) {x : X} (hx : f x = s) :
-    ∃ p : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+    ∃ p : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
       pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p = x :=
   (existsUnique_pullback_fst_eq f U hU hx).exists
 
@@ -313,18 +315,18 @@ At a point of that locus, `V` contains the point over every point of an open nei
 `X_s` by `AlgebraicGeometry.exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds`, and there the
 pullback of `F` is flat over `𝒪_{S', s'}`, hence `F` is flat over `S` by
 `AlgebraicGeometry.isFlatOverAt_of_isFlatOverAt_pullback`. -/
-theorem isOpen_isFlatOverAt_fiber_of_forall {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem isOpen_isFlatOverAt_fiber_of_forall {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (s : S) (h : ∀ a : X, f a = s → IsFlatOverAt f.toLRSHom.toShHom F a →
       ExistsElementaryEtaleNeighborhoodFlatOverAt f F a) :
     IsOpen {w : f.fiber s | IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s w)} := by
   rw [isOpen_iff_mem_nhds]
   intro w hw
   obtain ⟨U, hU, W, hWo, hwW, V, hVflat, hVmem⟩ :=
-    exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds f F w (h _ (f.apply_fiberι s w) hw)
-  have : Flat (U.scheme.fromSpecStalk U.point ≫ U.toBase) :=
+    exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds f F w (h _ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)) hw)
+  have : AlgebraicGeometry.Flat (U.scheme.fromSpecStalk U.point ≫ U.toBase) :=
     Stacks.Flatness.flat_fromSpecStalk_comp_toBase U
   refine Filter.mem_of_superset (hWo.mem_nhds hwW) fun w' hw' => ?_
-  obtain ⟨p, hp⟩ := exists_pullback_fst_eq f U hU (f.apply_fiberι s w')
+  obtain ⟨p, hp⟩ := exists_pullback_fst_eq f U hU ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w'))
   have hflat := isFlatOverAt_of_isFlatOverAt_pullback f
     (U.scheme.fromSpecStalk U.point ≫ U.toBase) F (hVflat p (hVmem w' hw' p hp))
   rwa [hp] at hflat
@@ -337,8 +339,8 @@ assumes locally of finite presentation. For `f` only locally of finite type the 
 needs Tag 05KT in place of Tag 05I5; that deduction is
 `AlgebraicGeometry.isOpen_isFlatOverAt_fiber_of_exists`. -/
 @[stacks 05M9 "for f locally of finite presentation"]
-theorem isOpen_isFlatOverAt_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+theorem isOpen_isFlatOverAt_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (s : S) :
     IsOpen {w : f.fiber s | IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s w)} :=
   isOpen_isFlatOverAt_fiber_of_forall f F s fun a _ ha =>
@@ -349,7 +351,7 @@ theorem isOpen_isFlatOverAt_fiber {X S : Scheme.{u}} (f : X ⟶ S)
 locus where a finite type quasi-coherent `𝒪_X`-module is flat over the base is open, granted the
 statement of Tag 05KT. -/
 theorem isOpen_isFlatOverAt_fiber_of_exists (h : ExistsElementaryEtaleNeighborhoodFlatOver.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (s : S) :
     IsOpen {w : f.fiber s | IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s w)} :=
   isOpen_isFlatOverAt_fiber_of_forall f F s fun a _ ha => h f F a ha
@@ -357,3 +359,4 @@ theorem isOpen_isFlatOverAt_fiber_of_exists (h : ExistsElementaryEtaleNeighborho
 end AlgebraicGeometry
 
 end
+end Stacks

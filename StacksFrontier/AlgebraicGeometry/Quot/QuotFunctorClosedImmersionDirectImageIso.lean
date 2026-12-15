@@ -34,14 +34,16 @@ All in the namespace `AlgebraicGeometry.Space.QuotPushforwardSituation`:
 * [Stacks Project, Tag 0DN9](https://stacks.math.columbia.edu/tag/0DN9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuotPushforwardSituation
 
@@ -49,7 +51,7 @@ universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotPushforwardSituation B S hS)
 
 /-- The base change map `G_T ⟶ π_{T,*}F_T` is an isomorphism (Stacks 07U8). -/
@@ -79,7 +81,7 @@ theorem directImageQuotFunctorMap_app (H : D.PushforwardIsCoherent) (T : Schemes
           (modulePushforward B S hS (D.baseChangeOfMap T)).map
             (D.sourceSituation.quotientProjection T K.val)) := by
   change D.directImageQuotient T K.val = _
-  unfold directImageQuotient Functor.conjSubobjectOfHom Functor.conjQuotientProjectionOfHom
+  unfold directImageQuotient CategoryTheory.Functor.conjSubobjectOfHom CategoryTheory.Functor.conjQuotientProjectionOfHom
   rw [directImageBaseChange_eq]
   rfl
 
@@ -101,7 +103,7 @@ isomorphism. -/
 theorem isIso_pushforwardQuotFunctorMap_ofIsClosedImmersion (base X Y : AlgebraicSpaces B S hS)
     (π : X ⟶ Y) (hπ : IsClosedImmersion B S hS π.hom) (structureX : X ⟶ base)
     (structureY : Y ⟶ base) (comp : π ≫ structureY = structureX)
-    (F : Modules.{u, u} B S hS X.obj X.property) (quasicoherent : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F))
     (separatedX : IsSeparated B S hS structureX.hom)
     (separatedY : IsSeparated B S hS structureY.hom)
     (finitePresentationX : IsFinitePresentation B S hS structureX.hom)
@@ -115,3 +117,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

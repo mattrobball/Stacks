@@ -45,8 +45,8 @@ is therefore not used; the statement keeps it because the source does.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -85,7 +85,7 @@ The sheaf `F` is killed by `ℓ`, hence torsion, so this is the reduction theore
 @[stacks 0A3Q]
 theorem curveStatements_extensionByZero_constantSheaf_of_prime {k : Type u} [Field k]
     [IsAlgClosed k] {X U : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π]
-    [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
+    [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
     (j : U ⟶ X) [IsOpenImmersion j] {ℓ : ℕ} (hℓ : ℓ.Prime) (E : AddCommGrpCat.{max (u + 1) v})
     (hE : Nonempty (E ≃+ ZMod ℓ))
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :

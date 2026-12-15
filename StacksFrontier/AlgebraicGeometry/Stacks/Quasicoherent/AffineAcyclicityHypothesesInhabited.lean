@@ -47,9 +47,10 @@ instance-implicit binders at module universe `u` leaves the universe constraint
 `max u v =?= max (u + 1) v` unsolved.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,7 +58,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type u} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Abelian sheaves on the fppf site of a `u`-small category fibred in groupoids sheafify at
 the universe of the schemes.** -/
@@ -104,3 +105,4 @@ theorem hasExt_fppfSiteModules_of_small :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

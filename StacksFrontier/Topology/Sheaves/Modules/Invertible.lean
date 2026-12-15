@@ -60,7 +60,8 @@ site.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 universe v u w
 
@@ -141,3 +142,4 @@ noncomputable abbrev IsTrivial
     (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

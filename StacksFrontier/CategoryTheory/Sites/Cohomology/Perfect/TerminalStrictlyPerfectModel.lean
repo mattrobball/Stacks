@@ -32,7 +32,8 @@ the identity chart of a representable algebraic space, Stacks 04M0).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -134,3 +135,4 @@ theorem exists_isStrictlyPerfect_quasiIso_of_isTerminal {t : X.C} (ht : IsTermin
     (G.mapHomologicalComplex (ComplexShape.up ℤ)).map q ≫ c.hom, inferInstance⟩
 
 end AlgebraicGeometry.RingedSite
+end Stacks

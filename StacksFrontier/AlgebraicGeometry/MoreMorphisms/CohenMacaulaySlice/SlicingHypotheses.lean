@@ -63,7 +63,7 @@ This is the implication `(1) → (12)` of Stacks tag 063I for the ideal sheaf
 `Scheme.IdealSheafData.ofIdealTop (Ideal.ofList b)`. -/
 abbrev Statement063I : Prop :=
   ∀ {Z : Scheme.{u}}, IsLocallyNoetherian Z → ∀ (b : List Γ(Z, ⊤)) (z : Z),
-    IsRegular (Z.presheaf.stalk z) (b.map (Z.presheaf.germ ⊤ z trivial)) →
+    RingTheory.Sequence.IsRegular (Z.presheaf.stalk z) (b.map (Z.presheaf.germ ⊤ z trivial)) →
       ∃ V : Z.Opens, z ∈ V ∧ IsQuasiRegularImmersion
         ((Scheme.IdealSheafData.ofIdealTop (Ideal.ofList b)).comap V.ι).subschemeι
 

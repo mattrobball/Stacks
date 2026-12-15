@@ -100,7 +100,7 @@ stores `isMorphismOfSites`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -134,7 +134,7 @@ theorem rightDerivedUnit_isIso_of_quasiIso_resolution_degreewise (G : A ⥤ B) [
   change IsIso (DerivedCategory.Qh.map ((G.mapHomotopyCategory (ComplexShape.up ℤ)).map
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map q)))
   rw [Functor.mapHomotopyCategory_map]
-  exact _root_.isIso_Qh_map_quotient_map_of_quasiIso _
+  exact isIso_Qh_map_quotient_map_of_quasiIso _
 
 /-- **A right-derived unit is invertible at a complex whose chosen K-injective resolution the
 degreewise functor already turns into a quasi-isomorphism.** -/
@@ -219,7 +219,7 @@ theorem quasiIso_abelianPushforward_map_of_isKInjective
     change QuasiIso ((CategoryTheory.shiftFunctor
       (CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ) n).map q)
     infer_instance
-  have := _root_.isIso_Qh_map_quotient_map_of_quasiIso (q⟦n⟧')
+  have := isIso_Qh_map_quotient_map_of_quasiIso (q⟦n⟧')
   refine DerivedLowerShriek.bijective_postcomp_of_qh_bijective _
     (qh_map_bijective_single_of_isKInjective J O _
       (fun V => isTorsionFree_sheafify J _ (fun W => by
@@ -247,7 +247,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_additive
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- The canonical unit comparison for the unbounded derived direct image after forgetting the
 module structure, assembled from the identity identification `f_*(M_ab) = (f_*M)_ab` of the

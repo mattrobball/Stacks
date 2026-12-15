@@ -18,6 +18,7 @@ support of `M` is one of the maximal ideals `𝔪_i`, hence minimal in the suppo
 
 /-! ### The full statement of Stacks 00J3 -/
 
+namespace Stacks
 /-- **Stacks 00J3**. Let `M` be an `R`-module and `0 = M_0 ⊂ M_1 ⊂ … ⊂ M_n = M` a maximal
 chain of submodules with `M_i ≠ M_{i-1}`. Then
 
@@ -94,3 +95,4 @@ theorem length_eq_and_subQuot_isSimpleModule_and_exists_quot_maximal_and_ncard_e
       intro h
       exact hq (h ▸ hmemSupp i)
     simp [this]
+end Stacks

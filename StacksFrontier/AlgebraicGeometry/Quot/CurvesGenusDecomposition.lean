@@ -56,11 +56,13 @@ and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -98,20 +100,20 @@ theorem isGenusCurveFamily_of_hom (g : ℕ) {F G : CurveFamily B hZ} (a : F ⟶ 
 at most one over a field `k` is in `Curves_n` exactly when `dim(X) = 1`, `k = H⁰(X, 𝒪_X)` and the
 genus of `X` (Stacks 0BY7) is `n`. -/
 theorem isGenusCurveFamily_curveFamilyOfScheme_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) (n : ℕ) :
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) (n : ℕ) :
     IsGenusCurveFamily B hZ n (curveFamilyOfScheme X B hZ hk hdim) ↔
       (topologicalKrullDim X.left = 1 ∧ Function.Bijective X.hom.appTop) ∧ genus X.hom = n := by
   let g := integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk
     X.hom
   have hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom :=
     Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ g
-      (inferInstanceAs (QuasiCompact X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom))
   have hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom :=
-    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (IsSeparated X.hom))
+    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom))
   have hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom :=
     (Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ g).2
-      (inferInstanceAs (QuasiSeparated X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))
   have hstruct := fun {X Y : AlgebraicSpaces B integerBase hZ} (f : X ⟶ Y) hf hfl hfp h =>
     Space.isIso_structureSharp_and_baseChange_of_bijective_algebraMap_fibre B integerBase hZ f hf
       hfl hfp h
@@ -119,8 +121,8 @@ theorem isGenusCurveFamily_curveFamilyOfScheme_iff
     (fun Y hY =>
       CurveFamily.hasUniversallyBijectiveGlobalFunctions_of_hasBijectiveGlobalFunctionsOnFieldFibres
         hstruct hY)
-    g k rfl (inferInstanceAs (Flat X.hom)) (inferInstanceAs (IsProper X.hom))
-    (inferInstanceAs (LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim n
+    g k rfl (inferInstanceAs (AlgebraicGeometry.Flat X.hom)) (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim n
   exact h.trans (and_congr_left' and_comm)
 
 /-! ### Stacks 0E6K -/
@@ -165,8 +167,8 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition :
             ObjectProperty.FullSubcategory (IsGenusCurveFamily B hZ g),
             z ⋙ ObjectProperty.ι (IsGenusCurveFamily B hZ g) = y) ↔
           IsGenusCurveFamily B hZ g (y.obj (Over.mk (𝟙 U.left))))) ∧
-      (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-        (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+      (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
         (U : BigFppfOver B integerBase hZ)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
         y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -178,7 +180,7 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition :
             genus X.hom = g))) ∧
     ∀ G : CurveFamily B hZ, IsH01CurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsGenusCurveFamily B hZ g F ↔
@@ -199,3 +201,4 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition :
       (fun _ => firstHigherDirectImageCommutesWithBaseChange_of_hasResidueFieldGlobalFunctions)⟩
 
 end AlgebraicGeometry
+end Stacks

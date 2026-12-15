@@ -39,15 +39,17 @@ squares are cartesian; Stacks 0DT9 makes `M' = Spec C' ⟶ M = Spec C` étale wi
   **Stacks 0DUQ**.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -96,19 +98,19 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
 /-- **The self-intersection of a finite chart from an affine object is represented by an affine
 object of the site.** -/
 theorem exists_isAffine_representation_rel (x : schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hfin : AlgebraicStacks.IsFinite B S hS x) :
-    ∃ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+    ∃ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver (rel x).val.p
-        (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
   obtain ⟨hrep, hfinR⟩ := hfin
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     (schemeStack.{u, w} B S hS U).val
   let F : 𝒰 ⟶ 𝒳.val := x.hom
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      𝒰.val.p (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
       B S hS 𝒰 𝒳.val F.hom 𝒳.property
@@ -116,7 +118,7 @@ theorem exists_isAffine_representation_rel (x : schemeStack.{u, w} B S hS U ⟶ 
   let R₀ : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR₀' : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
   have hfinP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.finiteMorphismProperty B S hS) F hrep := hfinR
   have ht₀ : Space.IsFinite B S hS (SelfIntersection.relationTarget eU eR₀').hom :=
@@ -124,7 +126,7 @@ theorem exists_isAffine_representation_rel (x : schemeStack.{u, w} B S hS U ⟶ 
       (Space.finiteMorphismProperty B S hS) hrep hfinP
   obtain ⟨V, p, i, hV, -, hpb⟩ := ht₀ U hU (𝟙 _)
   have hi : IsIso i := hpb.flip.isIso_snd_of_isIso
-  exact ⟨V, hV, ⟨eR₀'.trans (PresheafOfCategories.equivalenceOverOfIso (asIso i).symm)⟩⟩
+  exact ⟨V, hV, ⟨eR₀'.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso (asIso i).symm)⟩⟩
 
 /-- An object `(z.left, φ z.hom)` of the category attached to a presheaf, for `z` over `U` with
 `z.left = T` naming the section `a`, is `(T, φ a)`. -/
@@ -155,8 +157,8 @@ variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳) {U W 
 of `𝒳'` to `M` are determined by their restriction to the chart `x'`. -/
 theorem moduliSquare_comm (fU : W ⟶ U)
     (hfU : yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK))
     (q : U ⟶ M) (q' : W ⟶ M')
     (hq : BasedFunctor.comp x.hom.hom f.hom = BasedFunctor.comp (sliceElementsComparison B S hS U)
       (associatedMap B S hS (yoneda.map q)).val.hom)
@@ -168,15 +170,15 @@ theorem moduliSquare_comm (fU : W ⟶ U)
       BasedFunctor.comp (chart' h x eK).hom D₁ = BasedFunctor.comp (chart' h x eK).hom D₂ →
         D₁ = D₂) :
     f' ≫ (associatedMap B S hS (yoneda.map gM)).val = h.hom ≫ f := by
-  have hset : (fibredCategory B S hS (yoneda.obj M)).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection (yoneda.obj M)).IsFiberedInSets
+  have hset : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS (yoneda.obj M)).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection (yoneda.obj M)))
   let K := eK.hom.functor
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   apply Bicategory.InducedBicategory.hom_ext
   apply huniq
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
     (BasedFunctor.comp (chart' h x eK).hom
       (f' ≫ (associatedMap B S hS (yoneda.map gM)).val).hom).w
     (BasedFunctor.comp (chart' h x eK).hom (h.hom ≫ f).hom).w (fun o => ?_)
@@ -205,9 +207,9 @@ theorem moduliSquare_comm (fU : W ⟶ U)
   have hsec : eqToHom hz.symm ≫ ((chartMap h x eK).hom.obj o).hom = o.hom ≫ fU := by
     have e := representingMap_app_sectionOfObj eW eU (chartMap h x eK) o rfl
     have e' := (congrArg (fun m => m.app (op o.left)
-      (PresheafOfCategories.sectionOfObj eW o rfl)) hfU).trans e
+      (CategoryTheory.PresheafOfCategories.sectionOfObj eW o rfl)) hfU).trans e
     have a₁ := sectionOfObj_sliceElementsEquivalenceOver' ((chartMap h x eK).hom.obj o) hz
-    have a₂ : PresheafOfCategories.sectionOfObj eW o rfl = o.hom :=
+    have a₂ : CategoryTheory.PresheafOfCategories.sectionOfObj eW o rfl = o.hom :=
       (sectionOfObj_sliceElementsEquivalenceOver' o rfl).trans (by simp)
     exact a₁.symm.trans (e'.symm.trans
       (congrArg (fun y => (yoneda.map fU).app (op o.left) y) a₂))
@@ -252,8 +254,8 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
       (f' : 𝒳' ⟶
         algebraicSpaceStack.{u, w} B S hS (yoneda.obj M') (isAlgebraicSpace_yoneda B S hS M'))
       (g : M' ⟶ M) (hcomm : f'.hom ≫ (associatedMap B S hS (yoneda.map g)).val = h.hom ≫ f.hom),
-      Etale ((BigFppfOver.toScheme B S hS).map g) ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) ∧
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (ChartBaseChange.moduliSquare h g f.hom f'.hom hcomm)) ∧
       (IsUniformCategoricalModuliSpaceIn B S hS (fun W => Space.IsAffineSpace B S hS W.obj)
           (schemeSpace M) f.hom ∧
@@ -275,13 +277,13 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
     inertiaPullbackComparison_isEquivalenceOver_of_inducesIsomorphismAt B S hS h hu hauto
   have := Ein.isEquivalence
   have hAut : ∀ a : 𝒳'.val.val.obj, Function.Surjective (automorphismGroupMap B S hS h a) :=
-    fun a => (Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor h.hom) (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+    fun a => (CategoryTheory.Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
         a).2
   -- a chart `x : U ⟶ 𝒳` and an affine representing object `V` of `R = U ×_𝒳 U`
   obtain ⟨U, hU, x, hsurj, hflat, hfin, hrfp⟩ := h𝒳
   obtain ⟨V, hV, ⟨eR⟩⟩ := ChartBaseChange.exists_isAffine_representation_rel x hU hfin
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨s, hs⟩ : ∃ s : V ⟶ U, yoneda.map s = SelfIntersection.relationSourceMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩) eU eR :=
@@ -295,12 +297,12 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
   obtain ⟨W, hW, ⟨eK⟩⟩ := exists_isAffine_equivalenceOver_chartBaseChange h x hrep h𝒳' hfin
   let k : schemeStack.{u, w} B S hS W ⟶ (chartBaseChangeSquare h x).pt :=
     Bicategory.InducedBicategory.mkHom (ChartBaseChange.comparison h x eK)
-  have hk : (CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence :=
+  have hk : (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence :=
     eK.toEquivalence.isEquivalence_functor
   obtain ⟨hsurj', hflat', hfin', hrfp'⟩ :=
     chartBaseChange_properties h x k hk hsurj hflat hfin hrfp
   let x' : schemeStack.{u, w} B S hS W ⟶ 𝒳' := k ≫ (chartBaseChangeSquare h x).fst
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   obtain ⟨fU, hfU⟩ : ∃ fU : W ⟶ U, yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W)
       (yoneda.obj U) eW eU (ChartBaseChange.chartMap h x eK) := ⟨_, yoneda.map_preimage _⟩
   -- `R' = U' ×_{𝒳'} U'` is represented by the affine `V' = V ×_{s, U} U'`
@@ -309,10 +311,10 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
       K.isFiniteLocallyFree_t hW fU hfU
   let K' := WellNighAffineChart.ofRepresentation x' hsurj' hflat' hfin' hrfp' eR' s' t' hs' ht'
     hW hV'
-  have hset : (schemeStack.{u, w} B S hS U).val.val.p.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS U).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) eU
-  have hset' : (schemeStack.{u, w} B S hS W).val.val.p.IsFiberedInSetoids :=
+  have hset' : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS W).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩) eW
   -- the morphism of groupoid schemes `(U', R', s', t', c') ⟶ (U, R, s, t, c)`
@@ -383,12 +385,12 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
         (congrArg (r ≫ ·) ((Space.siteToOver B hS).map_comp _ _)).trans
           (hr.trans (congrArg (r ≫ ·) ((Space.siteToOver B hS).map_comp _ _)).symm)
       exact Space.comp_eq_of_forall_site B hS (fV ≫ t) (fV ≫ s) t' s' hstabsite r hr')
-  have : Etale F.mapObjects.left :=
+  have : AlgebraicGeometry.Etale F.mapObjects.left :=
     ChartBaseChange.etale_toScheme_map_of_chartMap h x eK hrep he fU hfU
   -- Stacks 0DT9: `C ⟶ C'` is étale and `U' = M' ×_M U`
   have hEt := AlgebraicGeometry.GroupoidScheme.etale_invariantRingMap F hsource htarget hstab
   have hpb := AlgebraicGeometry.GroupoidScheme.isPullback_mapObjects F hsource htarget hstab
-  have hover : Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) ≫
+  have hover : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) ≫
       AlgebraicGeometry.GroupoidScheme.invariantSpectrumToBase K.groupoidScheme =
         AlgebraicGeometry.GroupoidScheme.invariantSpectrumToBase K'.groupoidScheme := by
     apply AlgebraicGeometry.GroupoidScheme.ext_of_comp_objectsToInvariantSpectrum
@@ -399,11 +401,11 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
     exact Over.w F.mapObjects
   let gO : Over.mk (AlgebraicGeometry.GroupoidScheme.invariantSpectrumToBase K'.groupoidScheme) ⟶
       Over.mk (AlgebraicGeometry.GroupoidScheme.invariantSpectrumToBase K.groupoidScheme) :=
-    Over.homMk (Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)))
+    Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)))
       hover
   let gM : K'.moduliObject ⟶ K.moduliObject := (Space.siteToOver B hS).preimage gO
   have hgM : (BigFppfOver.toScheme B S hS).map gM =
-      Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) :=
     congrArg Over.Hom.left
       ((Space.siteToOver B hS).map_preimage (X := K'.moduliObject) (Y := K.moduliObject) gO)
   have hpb' : IsPullback ((BigFppfOver.toScheme B S hS).map fU)
@@ -412,9 +414,9 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_inducesIsomorphismAt
     ChartBaseChange.isPullback_of_eq hpb rfl K'.toScheme_map_quotientMap
       K.toScheme_map_quotientMap hgM
   have hH2 := ChartBaseChange.isPullback_yoneda_of_isPullback_toScheme hpb'
-  have hgEt : Etale ((BigFppfOver.toScheme B S hS).map gM) := by
+  have hgEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map gM) := by
     rw [hgM]
-    exact HasRingHomProperty.Spec_iff.mpr hEt
+    exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr hEt
   -- the moduli maps, their restrictions to the charts, and the cartesian square
   have hq := K.chart_comp_moduliMap
   have hq' := K'.chart_comp_moduliMap
@@ -444,3 +446,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

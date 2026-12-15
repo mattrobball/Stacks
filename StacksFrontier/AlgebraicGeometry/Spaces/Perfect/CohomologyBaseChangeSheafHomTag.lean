@@ -50,6 +50,7 @@ Stacks 0DKI (3), which fails for the same reason; with `g` of finite Tor dimensi
 * [Stacks Project, Tag 0DKH](https://stacks.math.columbia.edu/tag/0DKH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -59,11 +60,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
@@ -71,7 +73,7 @@ on it, so the statements here must be too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
 
 /-- **Formation of `Rf_*R𝓗om(E, 𝒢^•)` commutes with base change of finite Tor dimension, for
@@ -87,7 +89,7 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_of_isPseudoCoherent
     (hE : RingedSite.IsPseudoCoherent (smallEtaleRingedSite B S hS X.obj X.property) E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (hGb : ∃ a b : ℤ, ∀ i, (i < a ∨ b < i) → IsZero (G.X i))
-    (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) :
     IsIso (smallEtaleDerivedSheafHomBaseChangeMap f g f' g' sq.w E G) := by
   obtain ⟨a, b, hab⟩ := hGb
@@ -163,7 +165,7 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_tag
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) :
     (RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E →
       (∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) →
@@ -184,3 +186,4 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_tag
 end AlgebraicGeometry.Space
 
 end
+end Stacks

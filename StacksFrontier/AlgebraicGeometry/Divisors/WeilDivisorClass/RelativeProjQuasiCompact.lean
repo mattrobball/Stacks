@@ -88,7 +88,7 @@ theorem compactSpace_proj_of_finset_generators
     (fun x => Classical.choose (ht x.val x.property))
     (fun x => (Classical.choose_spec (ht x.val x.property)).1)
     (fun x => (Classical.choose_spec (ht x.val x.property)).2)).mp (by simpa using hadj)
-  refine (Proj.compactSpace_iff 𝒜).2 ⟨t, ht, ?_⟩
+  refine (AlgebraicGeometry.Proj.compactSpace_iff 𝒜).2 ⟨t, ht, ?_⟩
   rw [← show Ideal.span (t : Set A) = (HomogeneousIdeal.irrelevant 𝒜).toIdeal by simpa using hspan]
   exact Ideal.le_radical
 
@@ -221,7 +221,7 @@ private theorem compactSpace_proj_of_nilpotent {U : s.base.Opens} (hU : IsAffine
         Set (s.sectionRing U)) :=
     (Ideal.span_le.mpr fun x hx => hFle hx).trans
       (span_le_span_homogeneousComponentFinset (s.sectionRingGrading U) t)
-  refine (Proj.compactSpace_iff (s.sectionRingGrading U)).2
+  refine (AlgebraicGeometry.Proj.compactSpace_iff (s.sectionRingGrading U)).2
     ⟨_, homogeneousComponentFinset_pos (s.sectionRingGrading U) htirr, fun x hx => ?_⟩
   obtain ⟨n, hn⟩ := hnilpotent U hU x hx
   exact Ideal.mem_radical_iff.mpr ⟨n, hspan hn⟩

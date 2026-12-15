@@ -96,7 +96,7 @@ end Derived
 section CompactSupport
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
   [HasDerivedCategory.{w₁} (EtaleModules.{u, 0} Λ (Over.mk j.toBase).left)]
   [HasDerivedCategory.{w₂} (GaloisModules Λ k kbar)]
@@ -154,8 +154,8 @@ omit [HasDerivedCategory.{w₁} (EtaleModules.{u, 0} Λ Y.left)]
 Stacks 015M: the unit of `RΓ(Y_k̄, -)` is invertible at it. -/
 theorem rightAcyclic_etaleModuleGlobalSections_fieldBaseChange (I : EtaleModules.{u, 0} Λ Y.left)
     [Injective I] :
-    (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightAcyclic
-      ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar))
+      ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).obj I)) :=
   (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun q hq =>
     isZero_rightDerived_fieldBaseChange_of_injective Λ Y kbar I q hq
 
@@ -170,22 +170,22 @@ comparison is `RΓ^Gal ⋙ U ≅ RΓ^Gal ⋙ RU ≅ R(Γ^Gal ⋙ U) = R(Γ(Y_k̄
 with `RU ≅ U` and `R(-|) ≅ (-|)` for the exact `U` and `-|_{Y_k̄}`. -/
 def galoisDerivedGlobalSectionsForgetIso :
     galoisDerivedGlobalSections Λ Y kbar ⋙
-        (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k]
-            kbar)).mapDerivedCategoryPlus ≅
-      (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k]
+            kbar))) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))) ⋙
         (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightDerivedFunctorPlus :=
-  Functor.isoWhiskerLeft _ (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-      (kbar ≃ₐ[k] kbar)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.symm ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (galoisGlobalSections Λ Y kbar)
+  Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+      (kbar ≃ₐ[k] kbar))).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (galoisGlobalSections Λ Y kbar)
       (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar))
-      (fun _ _ => (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).rightAcyclic_of_exact _)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
+      (fun _ _ => (CategoryTheory.Functor.rightAcyclic_of_exact (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar)) _))).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
       (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
       (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar))
       (fun I _ => rightAcyclic_etaleModuleGlobalSections_fieldBaseChange Λ Y kbar I) ≪≫
-    Functor.isoWhiskerRight (etaleModuleInverseImage.{u, 0} Λ
-      (fieldBaseChangeProj Y kbar)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus _
+    Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ
+      (fieldBaseChangeProj Y kbar))) _
 
 end Forget
 

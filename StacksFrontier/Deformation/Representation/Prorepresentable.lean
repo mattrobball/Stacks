@@ -77,9 +77,10 @@ models of the tangent space, with rank-one module `k` and `ULift k`, are compare
 * [Stacks Project, Tag 06JM](https://stacks.math.columbia.edu/tag/06JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Representation
+open _root_.CategoryTheory Representation
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] HasExt.standard
@@ -357,3 +358,4 @@ public theorem isProrepresentableULift_isomorphismClasses_representation
 end Deformation
 
 end
+end Stacks

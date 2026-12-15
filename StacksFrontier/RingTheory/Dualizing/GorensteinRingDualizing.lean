@@ -48,9 +48,10 @@ is equivalent to a statement about the module `A`, which has no module universe 
 * [Stacks Project, Tag 0A7H](https://stacks.math.columbia.edu/tag/0A7H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -78,7 +79,7 @@ private theorem exists_hasInjectiveDimensionLE_of_hasFiniteInjectiveDimension_si
   change CategoryTheory.HasInjectiveDimensionLT M (b.toNat + 1)
   rw [CategoryTheory.hasInjectiveDimensionLT_iff]
   intro i hi N x
-  have : Subsingleton (DerivedCategory.Ext
+  have : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{w} A) 0).obj N) K (i : ℤ)) :=
     hExt N (i : ℤ) (Or.inr (by omega))
   exact (Equiv.subsingleton (CategoryTheory.Abelian.Ext.homEquiv
@@ -225,3 +226,4 @@ theorem exists_isDualizingComplex_iff_regularModule
 end Dualizing
 
 end
+end Stacks

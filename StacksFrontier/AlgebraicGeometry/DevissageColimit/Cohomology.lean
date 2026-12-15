@@ -73,7 +73,7 @@ The dévissage sequence is required only for the smaller class `Q`; its first te
 lie in the larger class `P`, and the passage from `Q` to `P` in a fixed positive degree is the
 hypothesis `hred`. -/
 theorem isZero_hgroup_of_descending_devissage_of_reduction_of_deltaFunctor {U : Opens X}
-    {D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
+    {D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
     (hD : Stacks.CohomologyVanishing.IsCohomologyDeltaFunctor R U D)
     (P Q : SheafOfModules.{w} R → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ F : SheafOfModules.{w} R, P F → IsZero (Hgroup R U p F))

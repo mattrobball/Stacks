@@ -53,15 +53,17 @@ chart sheaf, which the direct-image description of Stacks 03G8 supplies only for
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -71,7 +73,7 @@ The presheaf of such morphisms on the big fppf site of `S` is a sheaf
 (`AlgebraicGeometry.Space.isSheaf_schemePoints`), and restriction along the inclusion of the
 small étale site of `X` into the big fppf site preserves sheaves
 (`AlgebraicGeometry.Space.SmallEtale.isSheaf_comp_toOver`). -/
-abbrev chartPointsSheaf (X : AlgebraicSpaces B S hS) (T : Scheme.{u}) :
+abbrev chartPointsSheaf (X : AlgebraicSpaces B S hS) (T : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (SmallEtale.topology B S hS X.obj) (Type u) :=
   ⟨(SmallEtale.toOver B S hS X.obj).op ⋙ schemePoints B S hS T,
     SmallEtale.isSheaf_comp_toOver B S hS X.obj (isSheaf_schemePoints B S hS T)⟩
@@ -81,7 +83,7 @@ variable (f : X ⟶ Y)
 /-- The chart morphism `f_s : U ⟶ V` of `(f_small, f♯)` followed by the structure morphism of
 `V` to the base, as a map from `f_small⁻¹h_V` into
 `AlgebraicGeometry.Space.chartPointsSheaf`. -/
-def chartSchemeHomOverMap (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] :
+def chartSchemeHomOverMap (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] :
     (invRep (smallEtaleRingedToposHom B S hS f) V).obj ⟶
       (chartPointsSheaf X (B.inclusion.obj (B.obj hS))).obj where
   app U := ↾fun s ↦ chartSchemeHom (smallEtaleRingedToposHom B S hS f) V U.unop s ≫
@@ -105,7 +107,7 @@ def chartStructureMap (V : SmallEtale B S hS Y.obj) :
 
 /-- The value of `AlgebraicGeometry.Space.chartSchemeHomOverMap` at a section `s` over `U` is
 `f_s` followed by the structure morphism of `V` to the base. -/
-theorem chartSchemeHomOverMap_app (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSchemeHomOverMap_app (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj)
     (s : (invRep (smallEtaleRingedToposHom B S hS f) V).obj.obj (op U)) :
     (chartSchemeHomOverMap f V).app (op U) s =
@@ -124,7 +126,7 @@ theorem chartStructureMap_app (V : SmallEtale B S hS Y.obj) (U : SmallEtale B S 
 `AlgebraicGeometry.Space.chartStructureMap` agree on the sections coming from chart maps over
 `f`. -/
 theorem chartFiberToInvRep_comp_chartSchemeHomOverMap (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] :
+    [AlgebraicGeometry.IsAffine (chartSch V)] :
     chartFiberToInvRep f V ≫ chartSchemeHomOverMap f V =
       chartFiberToInvRep f V ≫ chartStructureMap f V := by
   ext U c
@@ -135,7 +137,7 @@ theorem chartFiberToInvRep_comp_chartSchemeHomOverMap (V : SmallEtale B S hS Y.o
 /-- `AlgebraicGeometry.Space.chartSchemeHomOverMap` and
 `AlgebraicGeometry.Space.chartStructureMap` are equal. -/
 theorem chartSchemeHomOverMap_eq_chartStructureMap (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] :
+    [AlgebraicGeometry.IsAffine (chartSch V)] :
     chartSchemeHomOverMap f V = chartStructureMap f V :=
   ((W_chartFiberToInvRep f V).homEquiv
       (chartPointsSheaf X (B.inclusion.obj (B.obj hS))).obj
@@ -156,3 +158,4 @@ theorem isChartOverBase_smallEtaleRingedToposHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

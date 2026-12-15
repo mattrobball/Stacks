@@ -258,10 +258,10 @@ theorem exists_cuttingSection
     (hffmem : ffj ∈ Algebra.adjoin (((symAlgebra E).grading (⊤ : S.Opens)) 0)
       (Set.range fun j => ((Y j : (symAlgebra E).sectionRing ⊤))))
     {f : X ⟶ S} (hf : α ≫ projStructureHom (symAlgebra E) hS = f)
-    (p : X ⟶ projectiveSpaceOver n S)
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     (hCtop : (α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
       ((symAlgebra E).grading (⊤ : S.Opens))
@@ -282,12 +282,12 @@ theorem exists_cuttingSection
             (Away.mk ((symAlgebra E).grading (⊤ : S.Opens)) hgg 1
               ((Y i : (symAlgebra E).sectionRing ⊤) ^ (1 + dj))
               (by simpa using SetLike.pow_mem_graded (1 + dj) (Y i).property))})) :
-    ∃ t : Γ(projectiveSpaceOver n S,
+    ∃ t : Γ(AlgebraicGeometry.projectiveSpaceOver n S,
         Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤),
-      p ⁻¹ᵁ (projectiveSpaceOver n S).basicOpen t =
+      p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver n S).basicOpen t =
           α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen ((symAlgebra E).grading (⊤ : S.Opens))
             (qq * ffj) ∧
-        IsClosedImmersion (p ∣_ (projectiveSpaceOver n S).basicOpen t) := by
+        IsClosedImmersion (p ∣_ (AlgebraicGeometry.projectiveSpaceOver n S).basicOpen t) := by
   classical
   subst hqq
   have hq : ((Y i : (symAlgebra E).sectionRing ⊤)) ∈
@@ -315,7 +315,7 @@ theorem exists_cuttingSection
         ((Y i : (symAlgebra E).sectionRing ⊤)) := fun x hx => hgq hx
   -- the chart of the target, its affineness and the inverse image of it
   have hUch : Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤ =
-      projectiveSpaceOver.standardChart n S i :=
+      AlgebraicGeometry.projectiveSpaceOver.standardChart n S i :=
     le_antisymm (Stacks.ChartDictionary.chartOpenOver_le_standardChart n S i ⊤)
       (le_inf le_rfl le_top)
   have hgU : p ⁻¹ᵁ Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤ = nvCover s i := by
@@ -371,7 +371,7 @@ theorem exists_cuttingSection
         ((symAlgebra E).grading (⊤ : S.Opens)) hq hgg hdgg hgq, map_one]
   -- the generation hypothesis of the closure-to-surjectivity step
   have hgenclosure : Subring.closure (Set.range (fun z :
-        Γ(projectiveSpaceOver n S, Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤) =>
+        Γ(AlgebraicGeometry.projectiveSpaceOver n S, Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤) =>
       resO hCnv ((p.appLE (Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤)
         (nvCover s i) hgU.ge).hom z)) ∪
       {pullbackAway ((symAlgebra E).grading (⊤ : S.Opens)) α le_rfl
@@ -383,7 +383,7 @@ theorem exists_cuttingSection
     rintro z ((⟨r, rfl⟩ | ⟨m, rfl⟩) | rfl)
     · exact Subring.subset_closure (Set.mem_union_left _
         ⟨(pullback.fst (terminal.from S)
-            (terminal.from (projectiveSpaceAtUniverse.{u} n))).appLE ⊤
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appLE ⊤
             (Stacks.ChartImmersionAssembly.chartOpenOver n S i ⊤)
             (Stacks.ChartDictionary.chartOpenOver_le_preimage n S i ⊤) r,
           (congrArg (fun z => resO hCnv z)
@@ -540,12 +540,12 @@ theorem projCoordinateImmersion : ProjCoordinateImmersion.{u} := by
       ((symAlgebra E).grading (⊤ : S.Opens)) α hgen ee Y s hsy (idx ij.1))
   have hWitop : ∀ i : Fin (n + 1), nvCover s i ≤ f ⁻¹ᵁ ⊤ := fun _ => le_top
   have hchoice : ∀ ij : Fin (n₀ + 1) × Fin m,
-      ∃ t : Γ(projectiveSpaceOver n S,
+      ∃ t : Γ(AlgebraicGeometry.projectiveSpaceOver n S,
           Stacks.ChartImmersionAssembly.chartOpenOver n S (idx ij.1) ⊤),
-        p ⁻¹ᵁ (projectiveSpaceOver n S).basicOpen t =
+        p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver n S).basicOpen t =
             α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen ((symAlgebra E).grading (⊤ : S.Opens))
               (y₀ ij.1 * ff ij.2) ∧
-          IsClosedImmersion (p ∣_ (projectiveSpaceOver n S).basicOpen t) := by
+          IsClosedImmersion (p ∣_ (AlgebraicGeometry.projectiveSpaceOver n S).basicOpen t) := by
     intro ij
     refine exists_cuttingSection hS E α hgen ee Y s hsy hgens (idx ij.1) (hidx ij.1)
       (hff ij.2) (hggmem ij) (hcobff ij.2) (hTff ij.2) hover p hpf hchart (hCtop ij)
@@ -558,7 +558,7 @@ theorem projCoordinateImmersion : ProjCoordinateImmersion.{u} := by
     (fun ij : Fin (n₀ + 1) × Fin m =>
       α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen ((symAlgebra E).grading (⊤ : S.Opens))
         (y₀ ij.1 * ff ij.2)) ?_
-    (fun ij => (projectiveSpaceOver n S).basicOpen (tsec ij))
+    (fun ij => (AlgebraicGeometry.projectiveSpaceOver n S).basicOpen (tsec ij))
     (fun ij => (htsec1 ij).ge) fun ij => ?_
   · rw [eq_top_iff]
     intro x _

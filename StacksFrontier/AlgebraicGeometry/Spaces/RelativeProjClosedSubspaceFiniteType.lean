@@ -102,13 +102,15 @@ rather than assuming it.
 * [Stacks Project, Tag 0849](https://stacks.math.columbia.edu/tag/0849)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Products
 
@@ -320,3 +322,4 @@ end ClosedSubspaceDegreeQuotientPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

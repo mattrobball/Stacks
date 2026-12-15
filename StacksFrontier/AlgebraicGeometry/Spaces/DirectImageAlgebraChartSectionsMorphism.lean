@@ -63,15 +63,17 @@ comes out constrained but not identified.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart value of the direct-image map of a morphism over `X` is a map of
 `Γ(V)`-algebras.**  Let `f : Y ⟶ Z` be a morphism of algebraic spaces over `X` whose two
@@ -115,3 +117,4 @@ theorem cartesianProjectionAppTop_comp_pushforwardRingMap_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

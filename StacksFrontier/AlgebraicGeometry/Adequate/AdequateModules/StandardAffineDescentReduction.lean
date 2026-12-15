@@ -95,10 +95,10 @@ The base change `AdequateFunctor.cechBaseChange` is a pushout of commutative rin
 by `Cardinal.mk_tensorProduct_le`, and `AlgebraicGeometry.Scheme.size_Spec` turns that into the
 size bound. -/
 public theorem siteBaseChangeClosed {κ : Cardinal.{u}} {A A' : Type u} [CommRing A]
-    [CommRing A'] (f : A →+* A') (hA' : (Spec (CommRingCat.of A')).size < κ) :
-    AdequateFunctor.SiteBaseChangeClosed f (schemeSizeBelow κ) := by
+    [CommRing A'] (f : A →+* A') (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < κ) :
+    AdequateFunctor.SiteBaseChangeClosed f (AlgebraicGeometry.schemeSizeBelow κ) := by
   intro X
-  have hX : (Spec (CommRingCat.of ↥X.obj)).size < κ := X.property
+  have hX : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of ↥X.obj))) < κ := X.property
   let : Algebra A A' := f.toAlgebra
   set B : CommAlgCat.{u} A := X.obj
   set B' : Type u := ↥((AdequateFunctor.baseChangeFunctor f).obj B)
@@ -118,9 +118,9 @@ public theorem siteBaseChangeClosed {κ : Cardinal.{u}} {A A' : Type u} [CommRin
   have : Algebra.IsPushout A ↥B A' B' :=
     (CommRingCat.isPushout_iff_isPushout (R := A) (R' := ↥B) (S := A') (S' := B')).mp
       ⟨⟨hcomm⟩, ⟨pushoutIsPushout U.hom (CommRingCat.ofHom f)⟩⟩
-  have hten : (Spec (CommRingCat.of (TensorProduct A ↥B A'))).size < κ := by
-    rw [Scheme.size_Spec]
-    rw [Scheme.size_Spec, max_lt_iff] at hX hA'
+  have hten : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (TensorProduct A ↥B A')))) < κ := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
+    rw [AlgebraicGeometry.Scheme.size_Spec, max_lt_iff] at hX hA'
     exact max_lt hX.1 (lt_of_le_of_lt Cardinal.mk_tensorProduct_le
       (max_lt hX.1 (max_lt hX.2 hA'.2)))
   let r : CommRingCat.of (TensorProduct A ↥B A') ≅ CommRingCat.of B' :=
@@ -130,7 +130,7 @@ public theorem siteBaseChangeClosed {κ : Cardinal.{u}} {A A' : Type u} [CommRin
       inv := Spec.map r.inv
       hom_inv_id := by rw [← Spec.map_comp, r.inv_hom_id, Spec.map_id]
       inv_hom_id := by rw [← Spec.map_comp, r.hom_inv_id, Spec.map_id] }
-  exact (Scheme.size_congr hiso).trans_lt hten
+  exact (AlgebraicGeometry.Scheme.size_congr hiso).trans_lt hten
 
 /-! ### Tag 06VH in the geometric setting -/
 
@@ -143,28 +143,28 @@ clause `Stacks.Adequate.siteBaseChangeClosed`; the identification of `F_{F, A'}`
 restriction of `F_{F, A}` to `A'`-algebras, `Stacks.Adequate.affineSectionRestriction`; and
 closure of adequacy under kernels on the site's algebras,
 `Stacks.Adequate.affineAdequateKernels`. -/
-public theorem isAdequate_affineSectionFunctor_of_cechExactOn {τ : CoveringTopology}
+public theorem isAdequate_affineSectionFunctor_of_cechExactOn {τ : AlgebraicGeometry.CoveringTopology}
     {S : Scheme.{u}} (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
-    (A : CommRingCat.{u}) (f : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A))
-    (A' : CommRingCat.{u}) (φ : A ⟶ A') (hA' : schemeSizeBelow B.cutoff (Spec A'))
+    (A : CommRingCat.{u}) (f : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    (A' : CommRingCat.{u}) (φ : A ⟶ A') (hA' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A'))
     (hadq : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion ↥A' (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion ↥A' (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A' (Spec.map φ ≫ f)))
     (hexact : AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion ↥A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion ↥A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f)
-      (AdequateFunctor.baseAlgebraOn φ.hom (schemeSizeBelow B.cutoff) hA')) :
+      (AdequateFunctor.baseAlgebraOn φ.hom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA')) :
     AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion ↥A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion ↥A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) := by
   obtain ⟨e⟩ := affineSectionRestriction.{u, m} B F A A' φ f
-  exact AdequateFunctor.isAdequate_of_descent_on.{m} φ.hom (schemeSizeBelow B.cutoff)
+  exact AdequateFunctor.isAdequate_of_descent_on.{m} φ.hom (AlgebraicGeometry.schemeSizeBelow B.cutoff)
     (siteBaseChangeClosed φ.hom hA') hA'
     (affineSectionFunctor B F A f) (affineSectionFunctor B F A' (Spec.map φ ≫ f)) hadq
     ⟨e ≪≫ (AdequateFunctor.restrictFunctorOn.{max u m, u} φ.hom
-        (schemeSizeBelow B.cutoff)).mapIso
+        (AlgebraicGeometry.schemeSizeBelow B.cutoff)).mapIso
           (AdequateFunctor.presheafOfModulesUliftIso.{u, max u m} _ _) ≪≫
-      (AdequateFunctor.restrictZeroOnIso.{max u m} φ.hom (schemeSizeBelow B.cutoff) _).symm⟩
+      (AdequateFunctor.restrictZeroOnIso.{max u m} φ.hom (AlgebraicGeometry.schemeSizeBelow B.cutoff) _).symm⟩
     (fun ψ hX hY => affineAdequateKernels.{u, m} B A hA ψ hX hY) hexact
 
 /-! ### The remaining input, and the reduction to it -/
@@ -196,17 +196,17 @@ domain of algebras [Stacks, Tag 06VB] itself is not what is needed:
 `A'`-algebras of the site, and `Stacks.Adequate.affineAdequateFiniteProducts` makes a finite
 product of such adequate; all that is left is the identification of `F_{F, A'}` with that
 product, which is the Zariski sheaf condition for `Spec A' = ⨆ⱼ Spec A'ⱼ`. -/
-public abbrev StandardAffineProductAdequacy {τ : CoveringTopology} {S : Scheme.{u}}
+public abbrev StandardAffineProductAdequacy {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) : Prop :=
-  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ (n : ℕ) (A' : Fin n → CommRingCat.{u}) (g : ∀ j, Spec (A' j) ⟶ Spec A),
-      IsStandardCovering τ (fun j => Spec (A' j)) g →
-      (∀ j, schemeSizeBelow B.cutoff (Spec (A' j))) →
+      AlgebraicGeometry.IsStandardCovering τ (fun j => Spec (A' j)) g →
+      (∀ j, AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (A' j))) →
       (∀ j, AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion ↥(A' j) (schemeSizeBelow B.cutoff))
+        (AdequateFunctor.siteAlgebraInclusion ↥(A' j) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
         (affineSectionFunctor B F (A' j) (g j ≫ f))) →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion ↥(coveringPi A' g) (schemeSizeBelow B.cutoff))
+        (AdequateFunctor.siteAlgebraInclusion ↥(coveringPi A' g) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
         (affineSectionFunctor B F (CommRingCat.of ↥(coveringPi A' g))
           (Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(coveringPi A' g))) ≫ f))
 
@@ -220,18 +220,18 @@ The Čech condition is proved at the product algebra carrying `Pi.algebra`, whil
 asks for it at `AdequateFunctor.baseAlgebra` of the structure map, which carries
 `RingHom.toAlgebra`; the identity is an isomorphism between the two, and
 `AdequateFunctor.CechExactOn.of_iso` moves the condition across it. -/
-public theorem standardAffineDescent_of_productAdequacy {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem standardAffineDescent_of_productAdequacy {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hprod : StandardAffineProductAdequacy.{u, m} B F) :
     StandardAffineDescent.{u, m} B F := by
   intro A f hA n A' g hstd hsize hadq
-  have hPi : schemeSizeBelow B.cutoff (Spec (CommRingCat.of ↥(coveringPi A' g))) :=
+  have hPi : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of ↥(coveringPi A' g))) :=
     schemeSizeBelow_Spec_pi B A' hsize
   have hg : ∀ j, Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(coveringAlgebra A' g j))) =
       g j := fun j => by
     change Spec.map (CommRingCat.ofHom (Spec.preimage (g j)).hom) = g j
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-  have hstd' : IsStandardCovering τ
+  have hstd' : AlgebraicGeometry.IsStandardCovering τ
       (fun j => Spec (CommRingCat.of ↥(coveringAlgebra A' g j)))
       (fun j => Spec.map (CommRingCat.ofHom
         (algebraMap ↥A ↥(coveringAlgebra A' g j)))) := by
@@ -242,7 +242,7 @@ public theorem standardAffineDescent_of_productAdequacy {τ : CoveringTopology} 
     (hprod A f hA n A' g hstd hsize hadq) ?_
   exact AdequateFunctor.CechExactOn.of_iso
     (ObjectProperty.isoMk (P := AdequateFunctor.algebraInSite.{u, u} ↥A
-      (schemeSizeBelow B.cutoff))
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (CommAlgCat.isoMk (AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl)))
     (cechExactOn_affineSectionFunctor_pi.{u, m} B F A f hA (coveringAlgebra A' g) hstd')
 

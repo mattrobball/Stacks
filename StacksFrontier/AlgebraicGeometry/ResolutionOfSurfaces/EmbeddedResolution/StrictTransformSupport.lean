@@ -41,24 +41,24 @@ namespace Stacks.ResolutionOfSurfaces
 /-- The support of the strict transform of a closed subscheme under the blowup at a closed point
 is the closure of the part of the inverse image of that subscheme lying off the exceptional
 fibre. -/
-public theorem coe_support_transformIdeal {X : Scheme.{u}} [IsNoetherian X]
+public theorem coe_support_transformIdeal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (p : X) (hp : IsClosed ({p} : Set X)) :
     ((AlgebraicGeometry.transformIdeal I p hp).support :
-        Set (blowUp (AlgebraicGeometry.centerIdeal p hp))) =
-      closure ((blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' (I.support : Set X) \
-        (blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' {p}) := by
+        Set (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp))) =
+      closure ((AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' (I.support : Set X) \
+        (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' {p}) := by
   have hci : ((AlgebraicGeometry.centerIdeal p hp).support : Set X) = {p} :=
     Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  set b := blowUpToBase (AlgebraicGeometry.centerIdeal p hp) with hb
-  set P : Scheme.{u} := pullback I.subschemeι b with hP
+  set b := AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp) with hb
+  set P : Scheme.{u} := Limits.pullback I.subschemeι b with hP
   set pr₁ : P ⟶ I.subscheme := pullback.fst I.subschemeι b with hpr₁
-  set pr₂ : P ⟶ blowUp (AlgebraicGeometry.centerIdeal p hp) := pullback.snd I.subschemeι b
+  set pr₂ : P ⟶ AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp) := pullback.snd I.subschemeι b
     with hpr₂
   have : IsClosedImmersion pr₂ := by rw [hpr₂]; infer_instance
   have : IsClosedImmersion (AlgebraicGeometry.transformToBlowUp I p hp) :=
     AlgebraicGeometry.isClosedImmersion_transformToBlowUp I p hp
-  have : IsNoetherian (blowUp (AlgebraicGeometry.centerIdeal p hp)) := isNoetherian_blowUp _
-  have : IsLocallyNoetherian (blowUp (AlgebraicGeometry.centerIdeal p hp)) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) := isNoetherian_blowUp _
+  have : IsLocallyNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) :=
     IsNoetherian.toIsLocallyNoetherian
   have : IsLocallyNoetherian P :=
     AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion pr₂
@@ -100,11 +100,11 @@ public theorem coe_support_transformIdeal {X : Scheme.{u}} [IsNoetherian X]
 /-- If the strict transform `AlgebraicGeometry.transformIdeal I p hp` is reduced, it is equal to
 `Stacks.ResolutionOfSurfaces.reducedStrictTransform p hp I`, the reduced structure on the closure
 of the part of the inverse image of `I` lying off the exceptional fibre. -/
-public theorem reducedStrictTransform_eq_transformIdeal {X : Scheme.{u}} [IsNoetherian X]
+public theorem reducedStrictTransform_eq_transformIdeal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (p : X) (hp : IsClosed ({p} : Set X))
-    [IsReduced (AlgebraicGeometry.transformIdeal I p hp).subscheme] :
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.transformIdeal I p hp).subscheme] :
     reducedStrictTransform p hp I = AlgebraicGeometry.transformIdeal I p hp :=
-  (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
+  (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
     (AlgebraicGeometry.transformIdeal I p hp) _
     (Closeds.ext (coe_support_transformIdeal I p hp))).symm
 

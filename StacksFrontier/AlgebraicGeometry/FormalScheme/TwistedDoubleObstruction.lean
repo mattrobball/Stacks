@@ -39,13 +39,15 @@ the opens inside `pt n` are isomorphisms, and `k n ≫ h true = k n ≫ σ n ≫
 (`AlgebraicGeometry.TwistedDouble.k_comp_h_true`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a presheaf on a space, two successive restrictions are the restriction along any arrow with
 the same endpoints: arrows between opens are unique. -/
@@ -58,7 +60,7 @@ theorem TopCat.Presheaf.map_map_apply_of_subsingleton {Z : TopCat.{u}}
 
 /-- Equal morphisms of presheafed spaces have the same components, in the form: if `β` sends `x`
 over `V` to the restriction of a global section `y`, so does `α = β`. -/
-theorem PresheafedSpace.c_app_apply_eq_of_eq {X Y : PresheafedSpace TopCommRingCat.{u}}
+theorem PresheafedSpace.c_app_apply_eq_of_eq {X Y : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}}
     {α β : X ⟶ Y} (h : α = β) (V : Opens Y) (x : (Y.presheaf.obj (op V)).α)
     (y : (X.presheaf.obj (op ⊤)).α)
     (hβ : (β.c.app (op V)).val x = (X.presheaf.map (homOfLE le_top).op).val y) :
@@ -67,7 +69,7 @@ theorem PresheafedSpace.c_app_apply_eq_of_eq {X Y : PresheafedSpace TopCommRingC
   exact hβ
 
 /-- The components of a morphism of presheafed spaces commute with restriction, elementwise. -/
-theorem PresheafedSpace.c_app_map_homOfLE_apply {X Y : PresheafedSpace TopCommRingCat.{u}}
+theorem PresheafedSpace.c_app_map_homOfLE_apply {X Y : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}}
     (f : X ⟶ Y) {V W : Opens Y} (hVW : V ≤ W) (x : (Y.presheaf.obj (op W)).α) :
     (f.c.app (op V)).val ((Y.presheaf.map (homOfLE hVW).op).val x) =
       (X.presheaf.map
@@ -116,7 +118,7 @@ over `U₀` is a neighbourhood of zero. If every open ideal of `𝒪_X(U₁)` ha
 restriction to some open `η` inside `U₀ ∩ U₁` is not killed by `p`, then no fundamental system of
 ideals of definition on `𝒜` consists of ideal sheaves cut out by their sections over `𝒜`. -/
 theorem not_exists_isCutOutOn_isFundamentalSystemOfIdealsOfDefinitionOn {X : LTRS.{u}}
-    {𝒜 : Opens X → Prop} {U₀ U₁ : Opens X} (hU₀ : 𝒜 U₀) (hU₁ : 𝒜 U₁) {T : Scheme.{u}}
+    {𝒜 : Opens X → Prop} {U₀ U₁ : Opens X} (hU₀ : 𝒜 U₀) (hU₁ : 𝒜 U₁) {T : AlgebraicGeometry.Scheme.{u}}
     (p : schemeToLTRSObj T ⟶ X) (hp : Set.range p.toHom.base ⊆ (U₀ : Set X))
     (hker : ((IdealSheaf.ker p).ideal U₀ : Set (X.presheaf.obj (op U₀)).α) ∈ nhds 0)
     (ht : ∀ L : Ideal (X.presheaf.obj (op U₁)).α, IsOpen (L : Set (X.presheaf.obj (op U₁)).α) →
@@ -140,7 +142,7 @@ open LocallyTopologicallyRingedSpace PowerSeriesFormalSpectrum
 open PowerSeries (X C)
 
 /-- A morphism of topological rings which is an isomorphism is injective. -/
-theorem _root_.TopCommRingCat.injective_of_isIso {B B' : TopCommRingCat.{u}} (f : B ⟶ B')
+theorem _root_.Stacks.TopCommRingCat.injective_of_isIso {B B' : TopCommRingCat.{u}} (f : B ⟶ B')
     [IsIso f] : Function.Injective f.val :=
   (ConcreteCategory.bijective_of_isIso f).1
 
@@ -191,7 +193,7 @@ theorem h_true_c_app_res_sec (n M : ℕ) :
   have hsub : (V' : Set Y) ⊆ Set.range (k n).toHom.base := by
     rw [range_k, hV', map_h_η]
   have : IsIso ((k n).toHom.c.app (op V')) :=
-    PresheafedSpace.IsOpenImmersion.c_iso' (k n).toHom ((Opens.map (k n).toHom.base).obj V')
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.c_iso' (k n).toHom ((Opens.map (k n).toHom.base).obj V')
       (Opens.ext (Set.image_preimage_eq_of_subset hsub).symm)
   refine TopCommRingCat.injective_of_isIso ((k n).toHom.c.app (op V')) ?_
   refine (PresheafedSpace.c_app_apply_eq_of_eq (congrArg Hom.toHom (k_comp_h_true n)) (η n) _ _
@@ -200,7 +202,7 @@ theorem h_true_c_app_res_sec (n M : ℕ) :
     ((spfGammaHom A.α).val ((X - C (BouquetRing.ε n)) ^ M))).symm
 
 /-- The point `Spec (R⟦X⟧/(X)) ⟶ D` of the copy `true` at the ideal of definition `(X)`. -/
-noncomputable def pointTrue : schemeToLTRSObj (Spec (spfQuotient A.α (idealX BouquetRing.R))) ⟶ D :=
+noncomputable def pointTrue : schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α (idealX BouquetRing.R))) ⟶ D :=
   spfChartPoint (isPreAdmissible BouquetRing.R) (e true) (idealX BouquetRing.R)
 
 /-- The point `pointTrue` lands in the copy `U true`. -/
@@ -268,3 +270,4 @@ end TwistedDouble
 end AlgebraicGeometry
 
 end
+end Stacks

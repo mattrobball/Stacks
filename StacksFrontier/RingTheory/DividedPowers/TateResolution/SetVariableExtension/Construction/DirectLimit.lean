@@ -26,7 +26,9 @@ corresponding finite-variable subring of the limit.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -790,3 +792,4 @@ private theorem finiteVariable_insert_inverse_lifts {R : Type u} [CommRing R]
   exact ⟨g,r,hg.1,hg.2,hrg,hgr⟩
 
 end DividedPowers.TateResolution
+end Stacks

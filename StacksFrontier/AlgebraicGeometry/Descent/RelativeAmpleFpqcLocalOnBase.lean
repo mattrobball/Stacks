@@ -118,7 +118,7 @@ graded algebra, its multiplication not being built; the module docstring of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule unitModule)
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
@@ -244,7 +244,7 @@ theorem isRelativelyAmple_iff_forall_of_fpqcCover_of_iso_unitModule {S : Scheme.
     Stacks.RelativeAmple.IsRelativelyAmple f L ↔
       ∀ i, Stacks.RelativeAmple.IsRelativelyAmple (f' i) (pullbackModule (p i) L) := by
   rw [Stacks.AmplePullback.isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule f L e,
-    forall_iff_of_fpqcCover (P := @IsQuasiAffineHom) hg hsq]
+    forall_iff_of_fpqcCover (P := @AlgebraicGeometry.IsQuasiAffineHom) hg hsq]
   exact forall_congr' fun i =>
     (Stacks.AmplePullback.isRelativelyAmple_iff_isQuasiAffineHom_of_iso_unitModule (f' i)
       (pullbackModule (p i) L) (Stacks.AmplePullback.modulePullbackIsoUnitModule (p i) L e)).symm

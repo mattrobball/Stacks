@@ -165,7 +165,7 @@ affine `n`-space has dimension at most `n`. -/
 quasi-finite is weakened to `Algebra.QuasiFinite (MvPolynomial σ k) S` with `Finite σ`, which the
 source's hypotheses imply (tag 00PM); neither finite type nor injectivity is used. See the module
 docstring."]
-public theorem ringKrullDim_le_natCard_of_quasiFinite_mvPolynomial (k : Type*) [Field k]
+public theorem _root_.Stacks.ringKrullDim_le_natCard_of_quasiFinite_mvPolynomial (k : Type*) [Field k]
     {σ S : Type*} [Finite σ] [CommRing S] [Algebra (MvPolynomial σ k) S]
     [Algebra.QuasiFinite (MvPolynomial σ k) S] : ringKrullDim S ≤ Nat.card σ :=
   Stacks.QuasiFinite.AffineSpaceDimension.solution k

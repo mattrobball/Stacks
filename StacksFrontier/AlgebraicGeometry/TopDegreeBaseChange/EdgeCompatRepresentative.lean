@@ -79,7 +79,7 @@ open Stacks.RepresentativeHomology
 
 namespace Stacks.EdgeCompat
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe vA uA vB uB
 
@@ -205,7 +205,7 @@ theorem classOfRepresentative_comp_unit_comp_edge
         α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj
           ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
     ((congrArg (fun z => e.hom ≫ dadj.unit.app K ≫ z) (R.map_comp _ _)).trans
-      (comp₃_prefix_eq _ _ _ hmor _)).trans hunit
+      (CategoryTheory.comp₃_prefix_eq _ _ _ hmor _)).trans hunit
   have hfold : (homologyFunctor B q).map e.hom ≫
         (homologyFunctor B q).map (dadj.unit.app K) ≫
         (homologyFunctor B q).map (R.map (L.map e.inv ≫ cmp P)) =
@@ -287,11 +287,11 @@ theorem classOfRepresentative_comp_unit_comp_edge
     ((comp₂_seg₂_eq _ _ ((homologyFunctorFactorsh B q).hom.naturality
           ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map u)) _).trans
         (comp_tail_eq _
-          (comp_cancel_id ((homologyFunctorFactorsh B q).inv_hom_id_app _) _))).trans
+          (CategoryTheory.comp_cancel_id ((homologyFunctorFactorsh B q).inv_hom_id_app _) _))).trans
       ((comp_tail_eq _
           ((HomotopyCategory.homologyFunctorFactors B (ComplexShape.up ℤ) q).hom.naturality
             u)).trans
-        (comp_cancel_id
+        (CategoryTheory.comp_cancel_id
           ((HomotopyCategory.homologyFunctorFactors B (ComplexShape.up ℤ) q).inv_hom_id_app P) _))
   exact (comp_tail_eq₂ _ _ hedge).trans
     ((comp₃_expand rfl _ _ hfold _).trans

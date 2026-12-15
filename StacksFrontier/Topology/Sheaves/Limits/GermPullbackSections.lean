@@ -45,6 +45,7 @@ the germ model is Mathlib's `TopCat.Sheaf.pullback` (`GermPullback.sheafPullback
 * [Stacks Project, Tag 09X3](https://stacks.math.columbia.edu/tag/09X3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -70,7 +71,7 @@ def toPushforwardPresheafOfSets :
     refine ConcreteCategory.hom_ext _ _ fun s ↦ ?_
     refine GermPullback.ext fun z ↦ ?_
     exact congrArg (fun t ↦ (⟨ConcreteCategory.hom g z.val, t⟩ : Germs 𝒢))
-      (𝒢.germOfSize_res_apply i.unop _ z.property s)
+      ((Stacks.TopCat.Presheaf.germOfSize_res_apply 𝒢 i.unop _ z.property s))
 
 /-- The unit sends `s ∈ 𝒢(V)` to its family of germs, i.e. to `GermPullback.ofSection`. -/
 lemma toPushforwardPresheafOfSets_app_apply (V : Opens Y) (s : 𝒢.obj (op V)) :
@@ -93,7 +94,7 @@ variable {g 𝒢} {H : Z.Presheaf (Type (max u t))}
 
 /-- Two germs of `𝒢` based at the same point which are equal as points of the total space of
 germs are equal. -/
-lemma snd_eq_of_mk_eq {y : Y} {a b : 𝒢.stalkOfSize y} (h : (⟨y, a⟩ : Germs 𝒢) = ⟨y, b⟩) : a = b :=
+lemma snd_eq_of_mk_eq {y : Y} {a b : (Stacks.TopCat.Presheaf.stalkOfSize 𝒢 y)} (h : (⟨y, a⟩ : Germs 𝒢) = ⟨y, b⟩) : a = b :=
   eq_of_heq ((Sigma.mk.injEq _ _ _ _).mp h).2
 
 /-- Restriction of a germwise pullback is the germwise pullback of the same section. -/
@@ -115,13 +116,13 @@ lemma germ_eq_of_restrict_eq {W : Opens Z}
     (e₁ : (sheaf (ConcreteCategory.hom g) 𝒢).presheaf.map i₁.op σ = ofSection h₁ s₁)
     (e₂ : (sheaf (ConcreteCategory.hom g) 𝒢).presheaf.map i₂.op σ = ofSection h₂ s₂)
     {x : Z} (hx₁ : x ∈ W₁) (hx₂ : x ∈ W₂) :
-    𝒢.germOfSize V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁ =
-      𝒢.germOfSize V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂ := by
+    (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁) =
+      (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂) := by
   have k₁ : σ.val (i₁ ⟨x, hx₁⟩) =
-      ⟨(ConcreteCategory.hom g) x, 𝒢.germOfSize V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁⟩ :=
+      ⟨(ConcreteCategory.hom g) x, (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁)⟩ :=
     congrArg (fun τ ↦ τ.val ⟨x, hx₁⟩) e₁
   have k₂ : σ.val (i₂ ⟨x, hx₂⟩) =
-      ⟨(ConcreteCategory.hom g) x, 𝒢.germOfSize V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂⟩ :=
+      ⟨(ConcreteCategory.hom g) x, (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂)⟩ :=
     congrArg (fun τ ↦ τ.val ⟨x, hx₂⟩) e₂
   have hi : i₁ ⟨x, hx₁⟩ = i₂ ⟨x, hx₂⟩ := Subtype.ext rfl
   exact snd_eq_of_mk_eq ((k₁.symm.trans (congrArg σ.val hi)).trans k₂)
@@ -170,9 +171,9 @@ lemma localValue_map_section {W : Opens Z} {V V' : Opens Y} (k : V' ⟶ V)
 section, taken over the full inverse image `g⁻¹V`. -/
 lemma germ_localValue {W : Opens Z} {V : Opens Y}
     (hV : ∀ z : W, (ConcreteCategory.hom g) z.val ∈ V) (s : 𝒢.obj (op V)) {x : Z} (hx : x ∈ W) :
-    H.germOfSize W x hx (localValue φ hV s) =
-      H.germOfSize ((Opens.map g).obj V) x (hV ⟨x, hx⟩) (φ.app (op V) s) :=
-  H.germOfSize_res_apply _ x hx _
+    (Stacks.TopCat.Presheaf.germOfSize H W x hx (localValue φ hV s)) =
+      (Stacks.TopCat.Presheaf.germOfSize H ((Opens.map g).obj V) x (hV ⟨x, hx⟩) (φ.app (op V) s)) :=
+  (Stacks.TopCat.Presheaf.germOfSize_res_apply H _ x hx _)
 
 /-- **Local values with the same generating germ have the same germ.** If `s₁ ∈ 𝒢(V₁)` and
 `s₂ ∈ 𝒢(V₂)` have the same germ at `g x`, then their local values have the same germ at `x`. -/
@@ -180,21 +181,21 @@ lemma germ_localValue_eq {W₁ W₂ : Opens Z} {V₁ V₂ : Opens Y}
     (h₁ : ∀ z : W₁, (ConcreteCategory.hom g) z.val ∈ V₁)
     (h₂ : ∀ z : W₂, (ConcreteCategory.hom g) z.val ∈ V₂)
     (s₁ : 𝒢.obj (op V₁)) (s₂ : 𝒢.obj (op V₂)) {x : Z} (hx₁ : x ∈ W₁) (hx₂ : x ∈ W₂)
-    (he : 𝒢.germOfSize V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁ =
-      𝒢.germOfSize V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂) :
-    H.germOfSize W₁ x hx₁ (localValue φ h₁ s₁) = H.germOfSize W₂ x hx₂ (localValue φ h₂ s₂) := by
+    (he : (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₁ ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) s₁) =
+      (Stacks.TopCat.Presheaf.germOfSize 𝒢 V₂ ((ConcreteCategory.hom g) x) (h₂ ⟨x, hx₂⟩) s₂)) :
+    (Stacks.TopCat.Presheaf.germOfSize H W₁ x hx₁ (localValue φ h₁ s₁)) = (Stacks.TopCat.Presheaf.germOfSize H W₂ x hx₂ (localValue φ h₂ s₂)) := by
   obtain ⟨V₃, hxV₃, k₁, k₂, hk⟩ :=
-    𝒢.germOfSize_eq ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) (h₂ ⟨x, hx₂⟩) s₁ s₂ he
+    (Stacks.TopCat.Presheaf.germOfSize_eq 𝒢 ((ConcreteCategory.hom g) x) (h₁ ⟨x, hx₁⟩) (h₂ ⟨x, hx₂⟩) s₁ s₂ he)
   have hx₃ : x ∈ (Opens.map g).obj V₃ := hxV₃
   have key : ∀ {V V' : Opens Y} (k : V' ⟶ V) (hxV' : x ∈ (Opens.map g).obj V')
       (s : 𝒢.obj (op V)),
-      H.germOfSize ((Opens.map g).obj V) x (k.le hxV') (φ.app (op V) s) =
-        H.germOfSize ((Opens.map g).obj V') x hxV' (φ.app (op V') (𝒢.map k.op s)) := by
+      (Stacks.TopCat.Presheaf.germOfSize H ((Opens.map g).obj V) x (k.le hxV') (φ.app (op V) s)) =
+        (Stacks.TopCat.Presheaf.germOfSize H ((Opens.map g).obj V') x hxV' (φ.app (op V') (𝒢.map k.op s))) := by
     intro V V' k hxV' s
     rw [app_map_apply φ k s]
-    exact (H.germOfSize_res_apply ((Opens.map g).map k) x hxV' _).symm
+    exact ((Stacks.TopCat.Presheaf.germOfSize_res_apply H ((Opens.map g).map k) x hxV' _)).symm
   rw [germ_localValue, germ_localValue, key k₁ hx₃ s₁, key k₂ hx₃ s₂]
-  exact congrArg (fun t ↦ H.germOfSize ((Opens.map g).obj V₃) x hx₃ (φ.app (op V₃) t)) hk
+  exact congrArg (fun t ↦ (Stacks.TopCat.Presheaf.germOfSize H ((Opens.map g).obj V₃) x hx₃ (φ.app (op V₃) t))) hk
 
 /-- Local values generated by equal germwise pullbacks over the same open are equal. -/
 lemma localValue_eq_of_ofSection_eq (hH : TopCat.Presheaf.IsSheaf H) {W : Opens Z}
@@ -248,8 +249,8 @@ theorem existsUnique_isAppValue (hH : TopCat.Presheaf.IsSheaf H) {W : Opens Z}
     refine TopCat.Presheaf.sectionOfSize_ext (⟨H, hH⟩ : Z.Sheaf (Type (max u t))) W₁ _ _
       fun x hx ↦ ?_
     have hxW : x ∈ W := i₁.le hx
-    rw [H.germOfSize_res_apply i₁ x hx t,
-      ← H.germOfSize_res_apply (ii ⟨x, hxW⟩) x (hmem ⟨x, hxW⟩) t, hts ⟨x, hxW⟩]
+    rw [(Stacks.TopCat.Presheaf.germOfSize_res_apply H i₁ x hx t),
+      ← (Stacks.TopCat.Presheaf.germOfSize_res_apply H (ii ⟨x, hxW⟩) x (hmem ⟨x, hxW⟩) t), hts ⟨x, hxW⟩]
     exact germ_localValue_eq φ (hV ⟨x, hxW⟩) hV₁ (s ⟨x, hxW⟩) s₁ (hmem ⟨x, hxW⟩) hx
       (germ_eq_of_restrict_eq σ (ii ⟨x, hxW⟩) i₁ (hV ⟨x, hxW⟩) hV₁ (s ⟨x, hxW⟩) s₁
         (hres ⟨x, hxW⟩) he₁ (hmem ⟨x, hxW⟩) hx)
@@ -454,3 +455,4 @@ lemma bijective_comap_of_homeomorph {T T' : TopCat.{u}} {ℋ : Y.Presheaf (Type 
 end GermPullback
 
 end
+end Stacks

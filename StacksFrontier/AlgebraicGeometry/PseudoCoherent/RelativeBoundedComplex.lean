@@ -63,31 +63,34 @@ same declaration.
 * [The Stacks Project, Lemma 20.46.14 (09V7)](https://stacks.math.columbia.edu/tag/09V7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Vanishing of a sheaf of modules on an open subscheme -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Vanishing of the restriction of a sheaf of modules to an open subscheme is a condition on
 stalks.** The restriction of `M` to `U` is a zero object exactly when the stalk of `M` at every
 point of `U` vanishes, because restriction along an open immersion commutes with taking stalks
 (`AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso`) and a sheaf of modules with vanishing
 stalks is a zero object (`AlgebraicGeometry.isZero_of_forall_isZero_stalk`). -/
-public theorem isZero_restrict_iff_forall_isZero_stalk {X : Scheme.{u}} (U : X.Opens)
+public theorem isZero_restrict_iff_forall_isZero_stalk {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (M : X.Modules) :
-    IsZero ((restrictFunctor U.ι).obj M) ↔ ∀ x ∈ U, IsZero (M.presheaf.stalk x) := by
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M) ↔ ∀ x ∈ U, IsZero (M.presheaf.stalk x) := by
   refine ⟨fun h x hx => ?_, fun h => isZero_of_forall_isZero_stalk _ fun y =>
-    (h (U.ι.base y) y.property).of_iso ((restrictStalkNatIso U.ι y).app M)⟩
+    (h (U.ι.base y) y.property).of_iso ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).app M)⟩
   have h₁ := (Functor.map_isZero (TopCat.Presheaf.stalkFunctor Ab.{u} (⟨x, hx⟩ : U.toScheme))
-    (Functor.map_isZero (toPresheaf U.toScheme) h)).of_iso
-      ((restrictStalkNatIso U.ι (⟨x, hx⟩ : U.toScheme)).app M).symm
+    (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheaf U.toScheme) h)).of_iso
+      ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι (⟨x, hx⟩ : U.toScheme)).app M).symm
   exact h₁
 
 end Scheme.Modules
@@ -101,15 +104,15 @@ Vanishing on `U` is checked on stalks through
 `AlgebraicGeometry.Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk`, which is what makes
 the two restrictions — to a member of the cover and to `U` — comparable without a base-change
 isomorphism. -/
-public theorem exists_isZero_restrict_of_isCompact {X : Scheme.{u}} (M : ℤ → X.Modules)
+public theorem exists_isZero_restrict_of_isCompact {X : AlgebraicGeometry.Scheme.{u}} (M : ℤ → X.Modules)
     (U : X.Opens) (hU : IsCompact (U : Set X))
     (hM : ∀ x ∈ U, ∃ O : X.Opens, x ∈ O ∧ ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor O.ι).obj (M i))) :
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).obj (M i))) :
     ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor U.ι).obj (M i)) := by
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (M i)) := by
   classical
   have hM' : ∀ x : (U : Set X), ∃ O : X.Opens, (x : X) ∈ O ∧ ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor O.ι).obj (M i)) := fun x => hM x x.property
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).obj (M i)) := fun x => hM x x.property
   choose O hO b hb using hM'
   obtain ⟨t, ht⟩ := hU.elim_finite_subcover (fun x : (U : Set X) => (O x : Set X))
     (fun x => (O x).isOpen) fun y hy => Set.mem_iUnion.2 ⟨⟨y, hy⟩, hO ⟨y, hy⟩⟩
@@ -125,8 +128,9 @@ public theorem exists_isZero_restrict_of_isCompact {X : Scheme.{u}} (M : ℤ →
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks 09UP.** Let `f : X ⟶ S` be a morphism of schemes locally of finite type, let `m` be
 an integer and let `𝓕` be a complex of `𝒪_X`-modules which is bounded above on a neighbourhood of
@@ -141,10 +145,10 @@ are `m`-pseudo-coherent in their degrees because each `𝓕ⁱ` is relatively `(
 at the same pair and the same closed immersion, and the complex is bounded above on all of the
 quasi-compact `U`. -/
 @[stacks 09UP]
-public theorem isPseudoCoherentFrom_Q_of_locally_boundedAbove [LocallyOfFiniteType f] (m : ℤ)
+public theorem isPseudoCoherentFrom_Q_of_locally_boundedAbove [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
     (F : CochainComplex X.Modules ℤ)
     (hbdd : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor U.ι).obj (F.X i)))
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (F.X i)))
     (hterms : ∀ i : ℤ, IsModulePseudoCoherentFrom f (F.X i) (m - i)) :
     IsPseudoCoherentFrom f (DerivedCategory.Q.obj F) m := by
   refine isPseudoCoherentFrom_of_forall_affinePair f _ m fun U V hUV => ?_
@@ -152,12 +156,12 @@ public theorem isPseudoCoherentFrom_Q_of_locally_boundedAbove [LocallyOfFiniteTy
   refine ⟨n, i, hi, hio, (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff i _ _).2 ?_⟩
   obtain ⟨B, hB⟩ := exists_isZero_restrict_of_isCompact F.X U.val U.property.isCompact
     fun x _ => hbdd x
-  set R := Scheme.Modules.restrictFunctor U.val.ι
-  set P := Scheme.Modules.pushforward i
+  set R := AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι
+  set P := AlgebraicGeometry.Scheme.Modules.pushforward i
   set C := (P.mapHomologicalComplex (ComplexShape.up ℤ)).obj
     ((R.mapHomologicalComplex (ComplexShape.up ℤ)).obj F)
   have hterm : ∀ j : ℤ, RingedSpace.IsPseudoCoherentFrom
-      (X := (AffineSpace (ULift.{u} (Fin n)) (V.val : Scheme.{u})).toRingedSpace)
+      (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).toRingedSpace)
       ((DerivedCategory.singleFunctor _ j).obj (C.X j)) m := by
     intro j
     refine RingedSpace.isPseudoCoherentFrom_singleFunctor_of_singleFunctor_zero.{u + 1, u}
@@ -170,7 +174,7 @@ public theorem isPseudoCoherentFrom_Q_of_locally_boundedAbove [LocallyOfFiniteTy
         ((Functor.mapDerivedCategorySingleFunctor R 0).app (F.X j)))).of_iso
       ((Functor.mapDerivedCategorySingleFunctor P 0).app (R.obj (F.X j)))
   have hmain : RingedSpace.IsPseudoCoherentFrom
-      (X := (AffineSpace (ULift.{u} (Fin n)) (V.val : Scheme.{u})).toRingedSpace)
+      (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).toRingedSpace)
       (DerivedCategory.Q.obj C) m :=
     RingedSpace.isPseudoCoherentFrom_Q_of_boundedAbove m C B
       (fun p hp => Functor.map_isZero P (hB p hp)) hterm
@@ -184,3 +188,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

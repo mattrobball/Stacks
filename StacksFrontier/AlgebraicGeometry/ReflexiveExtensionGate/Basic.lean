@@ -92,15 +92,15 @@ instance isReflexive_isClosedUnderIsomorphisms (X : Scheme.{u}) :
 /-- **Coherence transports along an isomorphism of modules.**  This is the already-proved
 closure of the root coherence predicate under isomorphisms, in the form a transport argument
 wants it. -/
-theorem isCoherent_of_iso {F G : X.Modules} (e : F ≅ G) (hF : F.IsCoherent) :
-    G.IsCoherent :=
-  ObjectProperty.prop_of_iso (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent) e hF
+theorem isCoherent_of_iso {F G : X.Modules} (e : F ≅ G) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent G) :=
+  ObjectProperty.prop_of_iso (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) e hF
 
 /-! ### The packaged assertion, and what it forces -/
 
 /-- Being coherent and reflexive, as a property of objects of the category of modules. -/
 abbrev reflexiveCoherentProperty (X : Scheme.{u}) : ObjectProperty X.Modules :=
-  fun F => F.IsCoherent ∧ IsReflexive F
+  fun F => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F
 
 /-- The full category of coherent reflexive modules on a scheme. -/
 abbrev ReflexiveCoherentModules (X : Scheme.{u}) :=
@@ -142,15 +142,15 @@ noncomputable def inverseObjIso (p : DepthTwoExtension X U)
 reflexive modules.**  This is the open-immersion instance of Stacks Tag 0EBF, coherence of the
 pullback, restricted to reflexive modules. -/
 theorem isCoherent_pullback_of_extension (p : DepthTwoExtension X U)
-    (F : X.Modules) (hc : F.IsCoherent) (hr : IsReflexive F) :
-    ((Scheme.Modules.pullback U.ι).obj F).IsCoherent :=
+    (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F)) (hr : IsReflexive F) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback U.ι).obj F)) :=
   isCoherent_of_iso (functorObjIso p ⟨F, hc, hr⟩) (p.1.functor.obj ⟨F, hc, hr⟩).property.1
 
 /-- **An extension package forces pullback along `U.ι` to preserve reflexivity of coherent
 reflexive modules.**  This is the open-immersion instance of Stacks Tag 0EBF, reflexivity of
 the pullback. -/
 theorem isReflexive_pullback_of_extension (p : DepthTwoExtension X U)
-    (F : X.Modules) (hc : F.IsCoherent) (hr : IsReflexive F) :
+    (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F)) (hr : IsReflexive F) :
     IsReflexive ((Scheme.Modules.pullback U.ι).obj F) :=
   isReflexive_of_iso (functorObjIso p ⟨F, hc, hr⟩) (p.1.functor.obj ⟨F, hc, hr⟩).property.2
 
@@ -158,14 +158,14 @@ theorem isReflexive_pullback_of_extension (p : DepthTwoExtension X U)
 reflexive modules.**  Unlike the pullback statements this one is genuinely global: it is the
 assertion that a coherent reflexive module on `U` extends to a coherent module on `X`. -/
 theorem isCoherent_pushforward_of_extension (p : DepthTwoExtension X U)
-    (G : U.toScheme.Modules) (hc : G.IsCoherent) (hr : IsReflexive G) :
-    ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent :=
+    (G : U.toScheme.Modules) (hc : (Root.SheafOfModules.IsCoherent G)) (hr : IsReflexive G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) :=
   isCoherent_of_iso (inverseObjIso p ⟨G, hc, hr⟩) (p.1.inverse.obj ⟨G, hc, hr⟩).property.1
 
 /-- **An extension package forces pushforward along `U.ι` to preserve reflexivity of coherent
 reflexive modules.** -/
 theorem isReflexive_pushforward_of_extension (p : DepthTwoExtension X U)
-    (G : U.toScheme.Modules) (hc : G.IsCoherent) (hr : IsReflexive G) :
+    (G : U.toScheme.Modules) (hc : (Root.SheafOfModules.IsCoherent G)) (hr : IsReflexive G) :
     IsReflexive ((Scheme.Modules.pushforward U.ι).obj G) :=
   isReflexive_of_iso (inverseObjIso p ⟨G, hc, hr⟩) (p.1.inverse.obj ⟨G, hc, hr⟩).property.2
 
@@ -173,11 +173,11 @@ theorem isReflexive_pushforward_of_extension (p : DepthTwoExtension X U)
 the assertion of Tag 0EBJ can be proved below this: both of its functors are specified, and
 both are required to land in the coherent reflexive modules. -/
 theorem forced_preservation (p : DepthTwoExtension X U) :
-    (∀ (F : X.Modules), F.IsCoherent → IsReflexive F →
-        ((Scheme.Modules.pullback U.ι).obj F).IsCoherent ∧
+    (∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) → IsReflexive F →
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback U.ι).obj F)) ∧
           IsReflexive ((Scheme.Modules.pullback U.ι).obj F)) ∧
-      ∀ (G : U.toScheme.Modules), G.IsCoherent → IsReflexive G →
-        ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+      ∀ (G : U.toScheme.Modules), (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
           IsReflexive ((Scheme.Modules.pushforward U.ι).obj G) :=
   ⟨fun F hc hr =>
       ⟨isCoherent_pullback_of_extension p F hc hr,

@@ -361,9 +361,9 @@ end LeftColumn
 
 section RightColumn
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
-variable (X : Scheme.{u}) (sbar : GeometricPoint X)
+variable (X : Scheme.{u}) (sbar : AlgebraicGeometry.GeometricPoint X)
 
 /-- **Stacks Project, Tag 0BSW.** The right vertical arrow `π₁(U) → π₁(X)` of the diagram is
 surjective, and its kernel is the subgroup fixing the maximal subextension `M` unramified with
@@ -386,21 +386,21 @@ normal X. The other objects and arrows of the diagram, the square and the kernel
 Stacks.RamificationTheory.inertiaDiagram_translation, which also proves that its right vertical \
 arrow, for X = Spec A, is this one"]
 theorem surjective_and_ker_absoluteGaloisToFundamentalGroup
-    [IsIntegral X] [IsNormal X]
-    (hs : GeometricPoint.IsAlgebraic sbar)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
+    (hs : AlgebraicGeometry.GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X) :
-    let _ : Normal (X.residueField (sbar.hom default)) (maximalEtaleExtension X sbar) :=
-      normal_maximalEtaleExtension X sbar hs
-    Function.Surjective (absoluteGaloisToFundamentalGroup X sbar) ∧
-      (absoluteGaloisToFundamentalGroup X sbar).toMonoidHom.ker =
-        (maximalEtaleExtension X sbar).fixingSubgroup := by
-  let : Normal (X.residueField (sbar.hom default)) (maximalEtaleExtension X sbar) :=
-    normal_maximalEtaleExtension X sbar hs
-  set e := fundamentalGroupIsoGalMaximalEtaleExtension X sbar hs hgeneric
-  have hap := fundamentalGroupIsoGalMaximalEtaleExtension_apply X sbar hs hgeneric
+    let _ : Normal (X.residueField (sbar.hom default)) (AlgebraicGeometry.maximalEtaleExtension X sbar) :=
+      AlgebraicGeometry.normal_maximalEtaleExtension X sbar hs
+    Function.Surjective (AlgebraicGeometry.absoluteGaloisToFundamentalGroup X sbar) ∧
+      (AlgebraicGeometry.absoluteGaloisToFundamentalGroup X sbar).toMonoidHom.ker =
+        (AlgebraicGeometry.maximalEtaleExtension X sbar).fixingSubgroup := by
+  let : Normal (X.residueField (sbar.hom default)) (AlgebraicGeometry.maximalEtaleExtension X sbar) :=
+    AlgebraicGeometry.normal_maximalEtaleExtension X sbar hs
+  set e := AlgebraicGeometry.fundamentalGroupIsoGalMaximalEtaleExtension X sbar hs hgeneric
+  have hap := AlgebraicGeometry.fundamentalGroupIsoGalMaximalEtaleExtension_apply X sbar hs hgeneric
   refine ⟨fun ρ => ?_, ?_⟩
   · obtain ⟨σ, hσ⟩ := AlgEquiv.restrictNormalHom_surjective
-      (F := X.residueField (sbar.hom default)) (K₁ := maximalEtaleExtension X sbar)
+      (F := X.residueField (sbar.hom default)) (K₁ := AlgebraicGeometry.maximalEtaleExtension X sbar)
       (E := sbar.residueField) (e ρ)
     exact ⟨σ, e.injective ((hap σ).trans hσ)⟩
   · ext σ
@@ -457,15 +457,15 @@ theorem comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia
     [Algebra.IsAlgebraic K Ω]
     (q : Ideal (integralClosure A L)) [q.IsPrime]
     [q.LiesOver (maximalIdeal A)] :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
     letI := IsIntegralClosure.galAction A K L
-    Subgroup.comap (galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
-        (MonoidHom.ker (etaleFundamentalGroupMap
+    Subgroup.comap (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
+        (MonoidHom.ker (AlgebraicGeometry.etaleFundamentalGroupMap
           (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-          (algebraicClosureGeometricPoint K Ω)).toMonoidHom) =
+          (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)).toMonoidHom) =
       (Subgroup.normalClosure
         ((q.inertia Gal(L/K) : Subgroup Gal(L/K)) : Set Gal(L/K))).topologicalClosure := by
-  let : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+  let : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
   have : IsSepClosed L := IsSepClosure.sep_closed K
@@ -477,14 +477,14 @@ theorem comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia
     (Kh := (IsIntegralClosure.inertiaFixedField A K L q : Type u)) (L := L) (Ω := Ω)
   rw [← IsIntegralClosure.fixingSubgroup_inertiaFixedField A K L q,
     ← fieldRange_isScalarTower_toAlgHom (IsIntegralClosure.inertiaFixedField A K L q)]
-  refine comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup A K
+  refine AlgebraicGeometry.comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup A K
     (IsIntegralClosure.inertiaFixedField A K L q : Type u) L Ω fun z hz => ?_
   subst hz
-  exact (isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization A
+  exact (AlgebraicGeometry.isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization A
     (IsIntegralClosure.inertiaInvariants A K L q)
     (ResidueField (IsIntegralClosure.inertiaInvariants A K L q)) K
     (IsIntegralClosure.inertiaFixedField A K L q : Type u)
-    (algebraicClosureGeometricPoint
+    (AlgebraicGeometry.algebraicClosureGeometricPoint
       (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω)).2.2
 
 /-- **Part of Stacks Project, Tag 0BSW.** The kernel of the right vertical arrow
@@ -501,15 +501,15 @@ theorem isLeast_ker_etaleFundamentalGroupMap_inertia
     [Algebra.IsAlgebraic K Ω]
     (q : Ideal (integralClosure A L)) [q.IsPrime]
     [q.LiesOver (maximalIdeal A)] :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
     letI := IsIntegralClosure.galAction A K L
     IsLeast {N : Subgroup Gal(L/K) |
         N.Normal ∧ IsClosed (N : Set Gal(L/K)) ∧ q.inertia Gal(L/K) ≤ N}
-      (Subgroup.comap (galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
-        (MonoidHom.ker (etaleFundamentalGroupMap
+      (Subgroup.comap (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
+        (MonoidHom.ker (AlgebraicGeometry.etaleFundamentalGroupMap
           (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-          (algebraicClosureGeometricPoint K Ω)).toMonoidHom)) := by
-  let : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+          (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)).toMonoidHom)) := by
+  let : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
   let := IsIntegralClosure.galAction A K L
   rw [comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia A K L Ω q]
   refine ⟨⟨Subgroup.is_normal_topologicalClosure _, Subgroup.isClosed_topologicalClosure _,
@@ -572,31 +572,31 @@ theorem existsUnique_bottomArrow_square
       [Algebra κ κmsep] [IsScalarTower (A ⧸ maximalIdeal A) κ κmsep]
     (κmsh : Type us) [Field κmsh] [Algebra κ κmsh] [IsSepClosure κ κmsh]
       [Algebra κmsh κmsep] [IsScalarTower κ κmsh κmsep] :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
     letI := IsIntegralClosure.isFractionRing_integralClosure A K L
     letI := IsIntegralClosure.galAction A K L
     letI := IsIntegralClosure.galSMulCommClass A K L
     ∃! h : Gal(κmsh/κ) →*
-        EtaleFundamentalGroup (Spec (.of A))
-          ((algebraicClosureGeometricPoint K Ω).map
+        AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A))
+          ((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap A K)))),
       ∀ σ : MulAction.stabilizer Gal(L/K) q,
         h (decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh σ) =
-          etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-            (algebraicClosureGeometricPoint K Ω)
-            (galoisEquivEtaleFundamentalGroup K L Ω (σ : Gal(L/K))) := by
-  let : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+          AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+            (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)
+            (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω (σ : Gal(L/K))) := by
+  let : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
   let := IsIntegralClosure.isFractionRing_integralClosure A K L
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
   set D := MulAction.stabilizer Gal(L/K) q
   set ρ : Gal(L/K) →*
-      EtaleFundamentalGroup (Spec (.of A))
-        ((algebraicClosureGeometricPoint K Ω).map
+      AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A))
+        ((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap A K)))) :=
-    (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-        (algebraicClosureGeometricPoint K Ω)).toMonoidHom.comp
-      (galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
+    (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+        (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)).toMonoidHom.comp
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
   have hkerρ : q.inertia Gal(L/K) ≤ ρ.ker := fun σ hσ =>
     (comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia A K L Ω q).ge
       (Subgroup.le_topologicalClosure _ (Subgroup.subset_normalClosure hσ))
@@ -655,28 +655,28 @@ theorem exists_continuousMulEquiv_etaleFundamentalGroup_henselianLocalRing
     [Algebra κsh Ω] [Algebra (ResidueField Ah) Ω]
     [IsScalarTower (ResidueField Ah) κsh Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic (ResidueField Ah) Ω] :
-    letI : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+    letI : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
     letI : ConnectedSpace (Spec (.of (ResidueField Ah))) :=
-      connectedSpace_spec_of_isLocalRing (ResidueField Ah)
+      AlgebraicGeometry.connectedSpace_spec_of_isLocalRing (ResidueField Ah)
     ∃ e : Gal(κsh / ResidueField Ah) ≃ₜ*
-        EtaleFundamentalGroup (Spec (.of Ah))
-          ((algebraicClosureGeometricPoint (ResidueField Ah) Ω).map
+        AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Ah))
+          ((AlgebraicGeometry.algebraicClosureGeometricPoint (ResidueField Ah) Ω).map
             (Spec.map (CommRingCat.ofHom (residue Ah)))),
       ∀ σ : Gal(κsh / ResidueField Ah),
-        e σ = etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (residue Ah)))
-            (algebraicClosureGeometricPoint (ResidueField Ah) Ω)
-            (galoisEquivEtaleFundamentalGroup (ResidueField Ah) κsh Ω σ) := by
-  let : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+        e σ = AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (residue Ah)))
+            (AlgebraicGeometry.algebraicClosureGeometricPoint (ResidueField Ah) Ω)
+            (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (ResidueField Ah) κsh Ω σ) := by
+  let : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
   let : ConnectedSpace (Spec (.of (ResidueField Ah))) :=
-    connectedSpace_spec_of_isLocalRing (ResidueField Ah)
+    AlgebraicGeometry.connectedSpace_spec_of_isLocalRing (ResidueField Ah)
   have heq :
-      (finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom (residue Ah)))).IsEquivalence :=
-    finiteEtaleBaseChange_isEquivalence_of_henselianPair Ah (maximalIdeal Ah)
+      (AlgebraicGeometry.finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom (residue Ah)))).IsEquivalence :=
+    AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_henselianPair Ah (maximalIdeal Ah)
       (henselianPair_maximalIdeal Ah)
-  obtain ⟨e, he⟩ := fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange
+  obtain ⟨e, he⟩ := AlgebraicGeometry.fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange
     (Spec.map (CommRingCat.ofHom (residue Ah))) heq
-    (algebraicClosureGeometricPoint (ResidueField Ah) Ω)
-  exact ⟨(galoisEquivEtaleFundamentalGroup (ResidueField Ah) κsh Ω).trans e, fun σ => he _⟩
+    (AlgebraicGeometry.algebraicClosureGeometricPoint (ResidueField Ah) Ω)
+  exact ⟨(AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (ResidueField Ah) κsh Ω).trans e, fun σ => he _⟩
 
 /-! ### The identification `π₁(U^h) = D` -/
 
@@ -718,13 +718,13 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap_decomposition
     (hcompat : ∀ x : Ah, algebraMap Kh L (algebraMap Ah Kh x) =
       IsIntegralClosure.henselizationToField A K L q Ah x) :
     letI := IsIntegralClosure.galAction A K L
-    ∃ hx : (algebraicClosureGeometricPoint Kh Ω).map
-        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = algebraicClosureGeometricPoint K Ω,
-      (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-          Set.range (fun τ : EtaleFundamentalGroup (Spec (.of Kh))
-              (algebraicClosureGeometricPoint Kh Ω) =>
-            hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
-              (algebraicClosureGeometricPoint Kh Ω) τ) =
+    ∃ hx : (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
+        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = AlgebraicGeometry.algebraicClosureGeometricPoint K Ω,
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
+          Set.range (fun τ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Kh))
+              (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) =>
+            hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
+              (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) τ) =
         (MulAction.stabilizer Gal(L/K) q : Set Gal(L/K)) := by
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
@@ -732,7 +732,7 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap_decomposition
     rw [IsScalarTower.algebraMap_apply K L Ω, IsScalarTower.algebraMap_apply K Kh L,
       ← IsScalarTower.algebraMap_apply Kh L Ω]
   obtain ⟨_, _⟩ := isSepClosure_and_isAlgebraic_of_tower (K := K) (Kh := Kh) (L := L) (Ω := Ω)
-  obtain ⟨hx, hrange⟩ := galoisEquiv_preimage_range_etaleFundamentalGroupMap K Kh L Ω
+  obtain ⟨hx, hrange⟩ := AlgebraicGeometry.galoisEquiv_preimage_range_etaleFundamentalGroupMap K Kh L Ω
   refine ⟨hx, hrange.trans ?_⟩
   congr 1
   obtain ⟨j, hcj, hfix, -⟩ :=
@@ -767,19 +767,19 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap_inertia
     [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
     (q : Ideal (integralClosure A L)) [q.IsPrime] :
     letI := IsIntegralClosure.galAction A K L
-    ∃ hx : (algebraicClosureGeometricPoint
+    ∃ hx : (AlgebraicGeometry.algebraicClosureGeometricPoint
           (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap K
             (IsIntegralClosure.inertiaFixedField A K L q : Type u)))) =
-        algebraicClosureGeometricPoint K Ω,
-      (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-          Set.range (fun τ : EtaleFundamentalGroup
+        AlgebraicGeometry.algebraicClosureGeometricPoint K Ω,
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
+          Set.range (fun τ : AlgebraicGeometry.EtaleFundamentalGroup
               (Spec (.of (IsIntegralClosure.inertiaFixedField A K L q : Type u)))
-              (algebraicClosureGeometricPoint
+              (AlgebraicGeometry.algebraicClosureGeometricPoint
                 (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω) =>
-            hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K
+            hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K
                 (IsIntegralClosure.inertiaFixedField A K L q : Type u))))
-              (algebraicClosureGeometricPoint
+              (AlgebraicGeometry.algebraicClosureGeometricPoint
                 (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω) τ) =
         (q.inertia Gal(L/K) : Set Gal(L/K)) := by
   let := IsIntegralClosure.galAction A K L
@@ -787,7 +787,7 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap_inertia
   have : IsSepClosed L := IsSepClosure.sep_closed K
   obtain ⟨_, _⟩ := isSepClosure_and_isAlgebraic_of_tower (K := K)
     (Kh := (IsIntegralClosure.inertiaFixedField A K L q : Type u)) (L := L) (Ω := Ω)
-  obtain ⟨hx, hrange⟩ := galoisEquiv_preimage_range_etaleFundamentalGroupMap K
+  obtain ⟨hx, hrange⟩ := AlgebraicGeometry.galoisEquiv_preimage_range_etaleFundamentalGroupMap K
     (IsIntegralClosure.inertiaFixedField A K L q : Type u) L Ω
   refine ⟨hx, hrange.trans ?_⟩
   congr 1
@@ -800,7 +800,7 @@ end TopRow
 
 section RightArrowComparison
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
 /-- **The two descriptions of the right vertical arrow agree.** For a ring `A` with fraction field
 `K` (any ring map `A → K` will do) and `X = Spec A` with the geometric point `x̄` induced by
@@ -817,18 +817,18 @@ theorem exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap
     [Field K] [Field L] [Field Ω] [Algebra A K] [Algebra K L] [IsSepClosure K L]
     [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
     (σ : Gal(L/K)) :
-    ∃ τ : Gal(((algebraicClosureGeometricPoint K Ω).map
+    ∃ τ : Gal(((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap A K)))).residueField /
-        (Spec (.of A)).residueField (((algebraicClosureGeometricPoint K Ω).map
+        (Spec (.of A)).residueField (((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap A K)))).hom default)),
       (∀ y : L, τ (algebraMap L Ω y) = algebraMap L Ω (σ y)) ∧
-      absoluteGaloisToFundamentalGroup (Spec (.of A))
-          ((algebraicClosureGeometricPoint K Ω).map
+      AlgebraicGeometry.absoluteGaloisToFundamentalGroup (Spec (.of A))
+          ((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap A K)))) τ =
-        etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-          (algebraicClosureGeometricPoint K Ω) (galoisEquivEtaleFundamentalGroup K L Ω σ) := by
+        AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+          (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω) (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ) := by
   set f := Spec.map (CommRingCat.ofHom (algebraMap A K))
-  set x := algebraicClosureGeometricPoint K Ω
+  set x := AlgebraicGeometry.algebraicClosureGeometricPoint K Ω
   have : IsAlgClosure K Ω := ⟨inferInstance, inferInstance⟩
   have : IsGalois K L := inferInstance
   set τ₀ : Gal(Ω/K) := σ.liftNormal Ω
@@ -839,16 +839,16 @@ theorem exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap
         Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     exact congrArg (fun g => Spec.map (CommRingCat.ofHom g)) (RingHom.ext fun c => τ₀.commutes c)
-  have hres : ∀ c, τ₀ (GeometricPoint.residueFieldHom (x.map f) c) =
-      GeometricPoint.residueFieldHom (x.map f) c := by
-    have h := geometricPoint_factorization (Spec (.of A)) (x.map f)
+  have hres : ∀ c, τ₀ (AlgebraicGeometry.GeometricPoint.residueFieldHom (x.map f) c) =
+      AlgebraicGeometry.GeometricPoint.residueFieldHom (x.map f) c := by
+    have h := AlgebraicGeometry.geometricPoint_factorization (Spec (.of A)) (x.map f)
     have hK' : Spec.map (CommRingCat.ofHom τ₀.toAlgHom.toRingHom) ≫
         (Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ f) =
           Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ f :=
       (Category.assoc _ _ _).symm.trans (congrArg (· ≫ f) hK)
     have h2 : Spec.map (CommRingCat.ofHom τ₀.toAlgHom.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (GeometricPoint.residueFieldHom (x.map f))) =
-        Spec.map (CommRingCat.ofHom (GeometricPoint.residueFieldHom (x.map f))) :=
+        Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GeometricPoint.residueFieldHom (x.map f))) =
+        Spec.map (CommRingCat.ofHom (AlgebraicGeometry.GeometricPoint.residueFieldHom (x.map f))) :=
       (cancel_mono ((Spec (.of A)).fromSpecResidueField ((x.map f).hom default))).1
         (((Category.assoc _ _ _).trans
           ((congrArg (Spec.map (CommRingCat.ofHom τ₀.toAlgHom.toRingHom) ≫ ·) h).trans
@@ -865,25 +865,25 @@ theorem exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap
   apply ConcreteCategory.hom_ext
   intro p
   apply Subtype.ext
-  refine (absoluteGaloisToFundamentalGroup_apply (Spec (.of A)) (x.map f) τ Y p).trans ?_
-  obtain ⟨pE, hpE⟩ := (finiteEtaleFiberProjectionEquiv f x Y).surjective p
-  have hp : finiteEtaleFiberProjection f x Y pE = p := hpE
+  refine (AlgebraicGeometry.absoluteGaloisToFundamentalGroup_apply (Spec (.of A)) (x.map f) τ Y p).trans ?_
+  obtain ⟨pE, hpE⟩ := (AlgebraicGeometry.finiteEtaleFiberProjectionEquiv f x Y).surjective p
+  have hp : AlgebraicGeometry.finiteEtaleFiberProjection f x Y pE = p := hpE
   have hp1 : p.val = pE.val ≫ Limits.pullback.fst Y.hom f := (congrArg Subtype.val hp).symm
   -- lift the point of the fibre over `Spec K` through `Spec L`
   obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso
-    ((finiteEtaleFiberIso K L Ω).hom.app ((finiteEtaleBaseChange f).obj Y))).2 pE
-  set r := (separableFiberEquiv K L Ω _ y).val
+    ((AlgebraicGeometry.finiteEtaleFiberIso K L Ω).hom.app ((AlgebraicGeometry.finiteEtaleBaseChange f).obj Y))).2 pE
+  set r := (AlgebraicGeometry.separableFiberEquiv K L Ω _ y).val
   have hr : pE.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
     rw [← hy]
-    exact finiteEtaleFiberIso_apply K L Ω _ y
-  have hR : (((etaleFundamentalGroupMap f x (galoisEquivEtaleFundamentalGroup K L Ω σ)).asIso.app
+    exact AlgebraicGeometry.finiteEtaleFiberIso_apply K L Ω _ y
+  have hR : (((AlgebraicGeometry.etaleFundamentalGroupMap f x (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ)).asIso.app
       Y).hom p).val = (Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ r) ≫ Limits.pullback.fst Y.hom f := by
-    rw [← hp, ← etaleFundamentalGroupMap_finiteEtaleFiberProjection]
-    change (((galoisEquivEtaleFundamentalGroup K L Ω σ).asIso.app _).hom pE).val ≫
+    rw [← hp, ← AlgebraicGeometry.etaleFundamentalGroupMap_finiteEtaleFiberProjection]
+    change (((AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ).asIso.app _).hom pE).val ≫
       Limits.pullback.fst Y.hom f = _
     exact congrArg (· ≫ Limits.pullback.fst Y.hom f)
-      (galoisEquivEtaleFundamentalGroup_apply K L Ω _ σ pE r hr)
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_apply K L Ω _ σ pE r hr)
   refine Eq.trans ?_ hR.symm
   rw [hp1, hr]
   have hring : CommRingCat.ofHom (algebraMap L Ω) ≫ CommRingCat.ofHom τ₀.toAlgHom.toRingHom =
@@ -905,7 +905,7 @@ section LeftArrow
 
 open scoped Pointwise
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
 variable (A K L Ω : Type u) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [IsLocalRing A]
     [Field K] [Field L] [Field Ω]
@@ -958,9 +958,9 @@ variable [Algebra Kh Ω] [IsScalarTower Kh L Ω]
 /-- Transporting an element of a fundamental group along an equality of base points does not
 change its image under an induced map, up to the corresponding transport. -/
 private theorem heq_etaleFundamentalGroupMap_of_eq {X Y : Scheme.{u}} [ConnectedSpace X]
-    [ConnectedSpace Y] (g : X ⟶ Y) {z z' : GeometricPoint X} (h : z = z')
-    (a : EtaleFundamentalGroup X z) :
-    HEq (etaleFundamentalGroupMap g z a) (etaleFundamentalGroupMap g z' (h ▸ a)) := by
+    [ConnectedSpace Y] (g : X ⟶ Y) {z z' : AlgebraicGeometry.GeometricPoint X} (h : z = z')
+    (a : AlgebraicGeometry.EtaleFundamentalGroup X z) :
+    HEq (AlgebraicGeometry.etaleFundamentalGroupMap g z a) (AlgebraicGeometry.etaleFundamentalGroupMap g z' (h ▸ a)) := by
   subst h
   rfl
 
@@ -979,17 +979,17 @@ theorem surjective_and_comap_ker_etaleFundamentalGroupMap_henselization
     [IsSepClosure Kh L] [Algebra.IsAlgebraic Kh Ω]
     (hcompat : ∀ x : Ah, algebraMap Kh L (algebraMap Ah Kh x) =
       IsIntegralClosure.henselizationToField A K L q Ah x) :
-    letI : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+    letI : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
     letI := IsIntegralClosure.galAction A K L
-    Function.Surjective (etaleFundamentalGroupMap
+    Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap
         (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
-        (algebraicClosureGeometricPoint Kh Ω)) ∧
-      Subgroup.comap (galoisEquivEtaleFundamentalGroup Kh L Ω).toMonoidHom
-          (MonoidHom.ker (etaleFundamentalGroupMap
+        (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω)) ∧
+      Subgroup.comap (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).toMonoidHom
+          (MonoidHom.ker (AlgebraicGeometry.etaleFundamentalGroupMap
             (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
-            (algebraicClosureGeometricPoint Kh Ω)).toMonoidHom) =
+            (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω)).toMonoidHom) =
         (q.inertia Gal(L/K)).comap (AlgEquiv.restrictScalarsHom K) := by
-  let : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+  let : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
   obtain ⟨_, _⟩ := IsIntegralClosure.isDomain_and_isIntegrallyClosed_henselization A Ah
@@ -1071,24 +1071,24 @@ theorem surjective_and_comap_ker_etaleFundamentalGroupMap_henselization
       (AlgEquiv.restrictScalarsHom K : Gal(L/Kh) →* Gal(L/K))) : Set Gal(L/Kh)) := by
     rw [← hS]
     exact InfiniteGalois.fixingSubgroup_isClosed _
-  obtain ⟨hx', -⟩ := galoisEquivEtaleFundamentalGroup_naturality Kh
+  obtain ⟨hx', -⟩ := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_naturality Kh
     (IsIntegralClosure.inertiaFixedField A K L q : Type u) L Ω
-  have hexact := isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization Ah
+  have hexact := AlgebraicGeometry.isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization Ah
     (IsIntegralClosure.inertiaInvariants A K L q)
     (ResidueField (IsIntegralClosure.inertiaInvariants A K L q)) Kh
     (IsIntegralClosure.inertiaFixedField A K L q : Type u)
-    (algebraicClosureGeometricPoint (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω)
+    (AlgebraicGeometry.algebraicClosureGeometricPoint (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω)
   refine ⟨?_, ?_⟩
-  · have key : ∀ z (hz : (algebraicClosureGeometricPoint
+  · have key : ∀ z (hz : (AlgebraicGeometry.algebraicClosureGeometricPoint
           (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap Kh
             (IsIntegralClosure.inertiaFixedField A K L q)))) = z),
-        Function.Surjective (etaleFundamentalGroupMap
+        Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap
           (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))) z) := by
       rintro z rfl
       exact hexact.1
     exact key _ hx'
-  · rw [comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup Ah Kh
+  · rw [AlgebraicGeometry.comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup Ah Kh
       (IsIntegralClosure.inertiaFixedField A K L q : Type u) L Ω (fun z hz => by
         subst hz
         exact hexact.2.2), hS, Subgroup.normalClosure_eq_self]
@@ -1115,11 +1115,11 @@ include q in
 /-- The right vertical arrow `Gal(K^sep/K) = π₁(U) → π₁(X)` is surjective, by the local exact
 sequence of Stacks Tag 0BSM. -/
 theorem surjective_etaleFundamentalGroupMap_fractionField_comp_galoisEquiv :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
     Function.Surjective (fun σ : Gal(L/K) =>
-      etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-        (algebraicClosureGeometricPoint K Ω) (galoisEquivEtaleFundamentalGroup K L Ω σ)) := by
-  let : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
+      AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+        (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω) (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ)) := by
+  let : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
   let := IsIntegralClosure.galAction A K L
   have : IsSepClosed L := IsSepClosure.sep_closed K
   let : IsFractionRing (IsIntegralClosure.inertiaInvariants A K L q)
@@ -1128,22 +1128,22 @@ theorem surjective_etaleFundamentalGroupMap_fractionField_comp_galoisEquiv :
   obtain ⟨_, _⟩ := IsIntegralClosure.isHenselization_inertiaInvariants A K L q
   obtain ⟨_, _⟩ := isSepClosure_and_isAlgebraic_of_tower (K := K)
     (Kh := (IsIntegralClosure.inertiaFixedField A K L q : Type u)) (L := L) (Ω := Ω)
-  have key : ∀ z (hz : (algebraicClosureGeometricPoint
+  have key : ∀ z (hz : (AlgebraicGeometry.algebraicClosureGeometricPoint
         (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω).map
         (Spec.map (CommRingCat.ofHom (algebraMap K
           (IsIntegralClosure.inertiaFixedField A K L q)))) = z),
-      Function.Surjective (etaleFundamentalGroupMap
+      Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap
         (Spec.map (CommRingCat.ofHom (algebraMap A K))) z) := by
     rintro z rfl
-    exact (isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization A
+    exact (AlgebraicGeometry.isExactSequence_etaleFundamentalGroupMap_fractionField_of_isHenselization A
       (IsIntegralClosure.inertiaInvariants A K L q)
       (ResidueField (IsIntegralClosure.inertiaInvariants A K L q)) K
       (IsIntegralClosure.inertiaFixedField A K L q : Type u) _).1
-  obtain ⟨hxK, -⟩ := galoisEquivEtaleFundamentalGroup_naturality K
+  obtain ⟨hxK, -⟩ := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_naturality K
     (IsIntegralClosure.inertiaFixedField A K L q : Type u) L Ω
   intro ρ
   obtain ⟨γ, hγ⟩ := key _ hxK ρ
-  obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup K L Ω).surjective γ
+  obtain ⟨σ, rfl⟩ := (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).surjective γ
   exact ⟨σ, hγ⟩
 
 omit [Algebra A Kh] [IsScalarTower A Ah Kh] [IsScalarTower A K Kh] in
@@ -1166,20 +1166,20 @@ theorem exists_mulEquiv_etaleFundamentalGroup_henselization [q.IsMaximal]
       [Algebra κ κmsep] [IsScalarTower (A ⧸ maximalIdeal A) κ κmsep]
     (κmsh : Type us) [Field κmsh] [Algebra κ κmsh] [IsSepClosure κ κmsh]
       [Algebra κmsh κmsep] [IsScalarTower κ κmsh κmsep] :
-    letI : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+    letI : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
     letI := IsIntegralClosure.isFractionRing_integralClosure A K L
     letI := IsIntegralClosure.galAction A K L
     letI := IsIntegralClosure.galSMulCommClass A K L
-    ∃ e : Gal(κmsh/κ) ≃* EtaleFundamentalGroup (Spec (.of Ah))
-        ((algebraicClosureGeometricPoint Kh Ω).map
+    ∃ e : Gal(κmsh/κ) ≃* AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Ah))
+        ((AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
           (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))),
       ∀ σ : Gal(L/Kh),
         e (decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh
             ⟨σ.restrictScalars K,
               restrictScalars_mem_stabilizer_of_henselization A K L q Ah Kh hcompat σ⟩) =
-          etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
-            (algebraicClosureGeometricPoint Kh Ω) (galoisEquivEtaleFundamentalGroup Kh L Ω σ) := by
-  let : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+          AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
+            (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω σ) := by
+  let : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
   let := IsIntegralClosure.isFractionRing_integralClosure A K L
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
@@ -1192,14 +1192,14 @@ theorem exists_mulEquiv_etaleFundamentalGroup_henselization [q.IsMaximal]
     obtain ⟨σ, hσ⟩ := exists_restrictScalars_eq_of_mem_stabilizer A K L q Ah Kh hcompat τ τ.property
     exact ⟨σ, Subtype.ext hσ⟩
   let f := decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh
-  let g := (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
-    (algebraicClosureGeometricPoint Kh Ω)).toMonoidHom.comp
-      (galoisEquivEtaleFundamentalGroup Kh L Ω).toMonoidHom
+  let g := (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
+    (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω)).toMonoidHom.comp
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).toMonoidHom
   have hf : Function.Surjective (f.comp rD) :=
     (surjective_decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh).comp hrD
   have hg : Function.Surjective g := fun y => by
     obtain ⟨γ, rfl⟩ := hφ y
-    obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
+    obtain ⟨σ, rfl⟩ := (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
     exact ⟨σ, rfl⟩
   have hkk : (f.comp rD).ker = g.ker := by
     rw [← MonoidHom.comap_ker, ← MonoidHom.comap_ker,
@@ -1215,30 +1215,30 @@ omit [IsDomain A] [IsIntegrallyClosed A] [IsLocalRing A] [IsFractionRing A K] [I
 /-- The top arrow `π₁(U^h) → π₁(U)` is injective, since `Gal(K^sep/K^h) → Gal(K^sep/K)` is. -/
 theorem injective_etaleFundamentalGroupMap_fractionField_tower [IsSepClosure Kh L]
     [IsScalarTower K Kh Ω] [Algebra.IsAlgebraic Kh Ω]
-    (hx : (algebraicClosureGeometricPoint Kh Ω).map
-        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = algebraicClosureGeometricPoint K Ω) :
-    Function.Injective (fun γ : EtaleFundamentalGroup (Spec (.of Kh))
-        (algebraicClosureGeometricPoint Kh Ω) =>
-      hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
-        (algebraicClosureGeometricPoint Kh Ω) γ) := by
+    (hx : (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
+        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = AlgebraicGeometry.algebraicClosureGeometricPoint K Ω) :
+    Function.Injective (fun γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Kh))
+        (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) =>
+      hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
+        (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) γ) := by
   -- The casts `_ ▸ _` are only ever rewritten, never compared: the kernel checks a comparison
   -- of two casts that are not syntactically equal (along different proofs of the equation, or one
   -- of them under a `β`-redex) by first trying K-like reduction of `Eq.rec`, which compares the two
   -- geometric points of `Spec K` and exceeds its budget. So injectivity is proved for the map
   -- itself, and the cast in the goal is removed by generalizing its target point.
-  obtain ⟨_, hn⟩ := galoisEquivEtaleFundamentalGroup_naturality K Kh L Ω
-  have hinj : Function.Injective (etaleFundamentalGroupMap
-      (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) (algebraicClosureGeometricPoint Kh Ω)) := by
+  obtain ⟨_, hn⟩ := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_naturality K Kh L Ω
+  have hinj : Function.Injective (AlgebraicGeometry.etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω)) := by
     intro γ γ' h
-    obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
-    obtain ⟨σ', rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ'
-    have h' : galoisEquivEtaleFundamentalGroup K L Ω (σ.restrictScalars K) =
-        galoisEquivEtaleFundamentalGroup K L Ω (σ'.restrictScalars K) := by
+    obtain ⟨σ, rfl⟩ := (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
+    obtain ⟨σ', rfl⟩ := (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ'
+    have h' : AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω (σ.restrictScalars K) =
+        AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω (σ'.restrictScalars K) := by
       rw [← hn σ, ← hn σ', h]
     congr 1
     exact AlgEquiv.ext fun x =>
-      DFunLike.congr_fun ((galoisEquivEtaleFundamentalGroup K L Ω).injective h') x
-  generalize algebraicClosureGeometricPoint K Ω = b at hx ⊢
+      DFunLike.congr_fun ((AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).injective h') x
+  generalize AlgebraicGeometry.algebraicClosureGeometricPoint K Ω = b at hx ⊢
   subst hx
   exact hinj
 
@@ -1320,38 +1320,38 @@ theorem inertiaDiagram_translation [q.IsMaximal]
       [Algebra κ κmsep] [IsScalarTower (A ⧸ maximalIdeal A) κ κmsep]
     (κmsh : Type us) [Field κmsh] [Algebra κ κmsh] [IsSepClosure κ κmsh]
       [Algebra κmsh κmsep] [IsScalarTower κ κmsh κmsep] :
-    letI : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
-    letI : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+    letI : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
+    letI : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
     letI := IsIntegralClosure.isFractionRing_integralClosure A K L
     letI := IsIntegralClosure.galAction A K L
     letI := IsIntegralClosure.galSMulCommClass A K L
-    ∃ hx : (algebraicClosureGeometricPoint Kh Ω).map
-        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = algebraicClosureGeometricPoint K Ω,
+    ∃ hx : (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
+        (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) = AlgebraicGeometry.algebraicClosureGeometricPoint K Ω,
       -- the top row: `π₁(U^h) = D`, the top arrow being the inclusion
-      (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-          Set.range (fun γ : EtaleFundamentalGroup (Spec (.of Kh))
-              (algebraicClosureGeometricPoint Kh Ω) =>
-            hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
-              (algebraicClosureGeometricPoint Kh Ω) γ) =
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
+          Set.range (fun γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Kh))
+              (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) =>
+            hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
+              (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) γ) =
         (MulAction.stabilizer Gal(L/K) q : Set Gal(L/K)) ∧
-      Function.Injective (fun γ : EtaleFundamentalGroup (Spec (.of Kh))
-          (algebraicClosureGeometricPoint Kh Ω) =>
-        hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
-          (algebraicClosureGeometricPoint Kh Ω) γ) ∧
+      Function.Injective (fun γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Kh))
+          (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) =>
+        hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
+          (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) γ) ∧
       -- the top row: the image of `π₁(U^sh)` is `I`
-      (∃ hx' : (algebraicClosureGeometricPoint
+      (∃ hx' : (AlgebraicGeometry.algebraicClosureGeometricPoint
             (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap K
               (IsIntegralClosure.inertiaFixedField A K L q : Type u)))) =
-          algebraicClosureGeometricPoint K Ω,
-        (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-            Set.range (fun τ : EtaleFundamentalGroup
+          AlgebraicGeometry.algebraicClosureGeometricPoint K Ω,
+        (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
+            Set.range (fun τ : AlgebraicGeometry.EtaleFundamentalGroup
                 (Spec (.of (IsIntegralClosure.inertiaFixedField A K L q : Type u)))
-                (algebraicClosureGeometricPoint
+                (AlgebraicGeometry.algebraicClosureGeometricPoint
                   (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω) =>
-              hx' ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K
+              hx' ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K
                   (IsIntegralClosure.inertiaFixedField A K L q : Type u))))
-                (algebraicClosureGeometricPoint
+                (AlgebraicGeometry.algebraicClosureGeometricPoint
                   (IsIntegralClosure.inertiaFixedField A K L q : Type u) Ω) τ) =
           (q.inertia Gal(L/K) : Set Gal(L/K))) ∧
       -- the left vertical arrow `D → Gal(κ(𝔪^sh)/κ)`: surjective with kernel `I`
@@ -1360,47 +1360,47 @@ theorem inertiaDiagram_translation [q.IsMaximal]
         q.inertia (MulAction.stabilizer Gal(L/K) q) ∧
       -- the right vertical arrow: surjective, kernel the closed normal subgroup generated by `I`
       Function.Surjective (fun σ : Gal(L/K) =>
-        etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-          (algebraicClosureGeometricPoint K Ω) (galoisEquivEtaleFundamentalGroup K L Ω σ)) ∧
-      Subgroup.comap (galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
-          (MonoidHom.ker (etaleFundamentalGroupMap
+        AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+          (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω) (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ)) ∧
+      Subgroup.comap (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
+          (MonoidHom.ker (AlgebraicGeometry.etaleFundamentalGroupMap
             (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-            (algebraicClosureGeometricPoint K Ω)).toMonoidHom) =
+            (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)).toMonoidHom) =
         (Subgroup.normalClosure
           ((q.inertia Gal(L/K) : Subgroup Gal(L/K)) : Set Gal(L/K))).topologicalClosure ∧
       -- the right vertical arrow is the arrow `absoluteGaloisToFundamentalGroup` of Tag 0BQM,
       -- whose target is `Gal(M/K)` through `fundamentalGroupIsoGalMaximalEtaleExtension`
-      (∀ σ : Gal(L/K), ∃ τ : Gal(((algebraicClosureGeometricPoint K Ω).map
+      (∀ σ : Gal(L/K), ∃ τ : Gal(((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap A K)))).residueField /
-          (Spec (.of A)).residueField (((algebraicClosureGeometricPoint K Ω).map
+          (Spec (.of A)).residueField (((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap A K)))).hom default)),
         (∀ y : L, τ (algebraMap L Ω y) = algebraMap L Ω (σ y)) ∧
-        absoluteGaloisToFundamentalGroup (Spec (.of A))
-            ((algebraicClosureGeometricPoint K Ω).map
+        AlgebraicGeometry.absoluteGaloisToFundamentalGroup (Spec (.of A))
+            ((AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
               (Spec.map (CommRingCat.ofHom (algebraMap A K)))) τ =
-          etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-            (algebraicClosureGeometricPoint K Ω) (galoisEquivEtaleFundamentalGroup K L Ω σ)) ∧
+          AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+            (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω) (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ)) ∧
       -- `π₁(X^h) = Gal(κ(𝔪^sh)/κ)`, carrying the left arrows to each other, and the square
-      ∃ e : Gal(κmsh/κ) ≃* EtaleFundamentalGroup (Spec (.of Ah))
-          ((algebraicClosureGeometricPoint Kh Ω).map
+      ∃ e : Gal(κmsh/κ) ≃* AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Ah))
+          ((AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
             (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))),
-        ∀ (γ : EtaleFundamentalGroup (Spec (.of Kh)) (algebraicClosureGeometricPoint Kh Ω))
+        ∀ (γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Kh)) (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω))
           (τ : MulAction.stabilizer Gal(L/K) q),
-          galoisEquivEtaleFundamentalGroup K L Ω τ =
-              hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
-                (algebraicClosureGeometricPoint Kh Ω) γ →
+          AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω τ =
+              hx ▸ AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
+                (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) γ →
             e (decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh τ) =
-                etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
-                  (algebraicClosureGeometricPoint Kh Ω) γ ∧
-              HEq (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A Ah)))
-                  ((algebraicClosureGeometricPoint Kh Ω).map
+                AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
+                  (AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω) γ ∧
+              HEq (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A Ah)))
+                  ((AlgebraicGeometry.algebraicClosureGeometricPoint Kh Ω).map
                     (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))))
                   (e (decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh τ)))
-                (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-                  (algebraicClosureGeometricPoint K Ω)
-                  (galoisEquivEtaleFundamentalGroup K L Ω τ)) := by
-  let : ConnectedSpace (Spec (.of A)) := connectedSpace_spec_of_isLocalRing A
-  let : ConnectedSpace (Spec (.of Ah)) := connectedSpace_spec_of_isLocalRing Ah
+                (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+                  (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω)
+                  (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω τ)) := by
+  let : ConnectedSpace (Spec (.of A)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing A
+  let : ConnectedSpace (Spec (.of Ah)) := AlgebraicGeometry.connectedSpace_spec_of_isLocalRing Ah
   let := IsIntegralClosure.isFractionRing_integralClosure A K L
   let := IsIntegralClosure.galAction A K L
   let := IsIntegralClosure.galSMulCommClass A K L
@@ -1409,7 +1409,7 @@ theorem inertiaDiagram_translation [q.IsMaximal]
     rw [IsScalarTower.algebraMap_apply K L Ω, IsScalarTower.algebraMap_apply K Kh L,
       ← IsScalarTower.algebraMap_apply Kh L Ω]
   obtain ⟨_, _⟩ := isSepClosure_and_isAlgebraic_of_tower (K := K) (Kh := Kh) (L := L) (Ω := Ω)
-  obtain ⟨hx, hn⟩ := galoisEquivEtaleFundamentalGroup_naturality K Kh L Ω
+  obtain ⟨hx, hn⟩ := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_naturality K Kh L Ω
   obtain ⟨e, he⟩ := exists_mulEquiv_etaleFundamentalGroup_henselization A K L Ω q Ah Kh hcompat
     κ κmsep κmsh
   refine ⟨hx, ?_, ?_, galoisEquiv_preimage_range_etaleFundamentalGroupMap_inertia A K L Ω q,
@@ -1426,15 +1426,15 @@ theorem inertiaDiagram_translation [q.IsMaximal]
     rw [show hx₀ = hx from rfl] at h₀
     exact h₀
   · exact injective_etaleFundamentalGroupMap_fractionField_tower K L Ω Kh hx
-  · obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
+  · obtain ⟨σ, rfl⟩ := (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
     have hτ : τ = ⟨σ.restrictScalars K,
         restrictScalars_mem_stabilizer_of_henselization A K L q Ah Kh hcompat σ⟩ :=
-      Subtype.ext ((galoisEquivEtaleFundamentalGroup K L Ω).injective (hγ.trans (hn σ)))
+      Subtype.ext ((AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω).injective (hγ.trans (hn σ)))
     have hleft := he σ
     rw [← hτ] at hleft
     refine ⟨hleft, ?_⟩
     rw [hleft, hγ]
-    exact (etaleFundamentalGroupMap_inertiaSquare A Ah K Kh _ _).symm.trans
+    exact (AlgebraicGeometry.etaleFundamentalGroupMap_inertiaSquare A Ah K Kh _ _).symm.trans
       (heq_etaleFundamentalGroupMap_of_eq _ hx _)
 
 end LeftArrow

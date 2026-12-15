@@ -46,10 +46,10 @@ namespace Stacks.NormalizationStalkAmbient
 public abbrev normalizationPushforwardStalk (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : CommRingCat.{u} :=
-  let ν := Scheme.normalization X hX
+  let ν := AlgebraicGeometry.Scheme.normalization X hX
   (TopCat.Presheaf.stalkFunctor CommRingCat x).obj
     ((TopCat.Sheaf.pushforward CommRingCat ν.base).obj
-      (Scheme.normalizationScheme X hX).sheaf).presheaf
+      (AlgebraicGeometry.Scheme.normalizationScheme X hX).sheaf).presheaf
 
 /-- The canonical `𝒪_{X,x}`-algebra structure on the stalk of the pushforward of the structure
 sheaf of the normalization. -/
@@ -57,7 +57,7 @@ sheaf of the normalization. -/
 public noncomputable def normalizationPushforwardStalkAlgebra (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
-  let ν := Scheme.normalization X hX
+  let ν := AlgebraicGeometry.Scheme.normalization X hX
   ((TopCat.Presheaf.stalkFunctor CommRingCat x).map ν.c).hom.toAlgebra
 
 /-- The description of the normalization stalk by the total ring of fractions of the reduction

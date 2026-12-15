@@ -228,13 +228,13 @@ the stalk of the coproduct. -/
 def directSumModStalkProdEquiv :
     (⨁ i : ι, modStalk (P i) x) ≃ₗ[ringStalk Rc x] modStalk (∏ᶜ P) x :=
   (modStalkCoprodEquiv P x).trans
-    (modStalkMapEquiv (RingedSite.productCoproductIsoOfFiniteSupport P s hs).symm x)
+    (modStalkMapEquiv (AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport P s hs).symm x)
 
 /-- `directSumModStalkProdEquiv` is the stalk map of the inverse of
 `productCoproductIsoOfFiniteSupport` applied after `modStalkCoprodEquiv`. -/
 lemma directSumModStalkProdEquiv_apply (u : ⨁ i : ι, modStalk (P i) x) :
     directSumModStalkProdEquiv P x s hs u =
-      modStalkMap (RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv x
+      modStalkMap (AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv x
         (modStalkCoprodEquiv P x u) := rfl
 
 /-- The `i`-th projection of the comparison `directSumModStalkProdEquiv` reads off the `i`-th
@@ -250,14 +250,14 @@ lemma modStalkMap_π_directSumModStalkProdEquiv (i : ι) (u : ⨁ i : ι, modSta
   · intro t
     rw [directSumModStalkProdEquiv_apply,
       modStalkMap_modStalkMap_modStalkCoprodEquiv_of P x
-        (RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv (Pi.π P i) i t,
-      RingedSite.productCoproductIsoOfFiniteSupport_inv_π_self P s hs i, modStalkMap_id]
+        (AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv (Pi.π P i) i t,
+      AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport_inv_π_self P s hs i, modStalkMap_id]
     rfl
   · intro j t hji
     rw [directSumModStalkProdEquiv_apply,
       modStalkMap_modStalkMap_modStalkCoprodEquiv_of P x
-        (RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv (Pi.π P i) j t,
-      RingedSite.productCoproductIsoOfFiniteSupport_inv_π_of_ne P s hs hji, modStalkMap_zero]
+        (AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport P s hs).inv (Pi.π P i) j t,
+      AlgebraicGeometry.RingedSite.productCoproductIsoOfFiniteSupport_inv_π_of_ne P s hs hji, modStalkMap_zero]
     rfl
 
 /-- **The product half of the stalk/limit interchange.** For a family `P` of `O_X`-modules all
@@ -328,8 +328,8 @@ omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
 zero. -/
 lemma isZero_internalHomSheaf_of_notMem_homDegreeSupport (q : ℤ)
     (hq : q ∉ homDegreeSupport Rc E hE) :
-    IsZero (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) := by
-  apply RingedSite.internalHomSheaf_isZero_of_isZero
+    IsZero (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) := by
+  apply AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero
   by_contra h
   exact hq ((Set.Finite.mem_toFinset _).2 ⟨-q, h, neg_neg q⟩)
 
@@ -342,11 +342,11 @@ which needs only boundedness of `E`, followed by Stacks 01AH for the stalk of a 
 needs nothing. There is no hypothesis on the terms of `E` and none on `F`. -/
 def sheafHomDegreeStalkCoprodEquiv :
     (⨁ q : ℤ, modStalk
-        (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x)
+        (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x)
       ≃ₗ[ringStalk Rc x]
-      modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x :=
+      modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x :=
   (modStalkCoprodEquiv
-      (fun q : ℤ => RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q)))
+      (fun q : ℤ => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q)))
       x).trans
     (modStalkMapEquiv (strictlyPerfectHomDegreeIso Rc E F hE n).symm x)
 
@@ -354,12 +354,12 @@ def sheafHomDegreeStalkCoprodEquiv :
 `strictlyPerfectHomDegreeIso` applied after `modStalkCoprodEquiv`. -/
 lemma sheafHomDegreeStalkCoprodEquiv_apply
     (u : ⨁ q : ℤ, modStalk
-      (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x) :
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x) :
     sheafHomDegreeStalkCoprodEquiv Rc E F hE n x u =
       modStalkMap (strictlyPerfectHomDegreeIso Rc E F hE n).inv x
         (modStalkCoprodEquiv
           (fun q : ℤ =>
-            RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x u) := rfl
+            AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x u) := rfl
 
 /-- The stalk map of the `q`-th degree projection reads off the `q`-th component of the direct
 sum. This is the computation behind the product half at the degree-`n` term: by the
@@ -368,32 +368,32 @@ inclusion, of the inverse of that isomorphism and of `homDegreeProjection X E F 
 identity for `r = q` and zero otherwise. -/
 lemma modStalkMap_homDegreeProjection_sheafHomDegreeStalkCoprodEquiv (q : ℤ)
     (u : ⨁ q : ℤ, modStalk
-      (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x) :
-    modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x) :
+    modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x
         (sheafHomDegreeStalkCoprodEquiv Rc E F hE n x u) = u q := by
   refine comp_apply_eq_component_apply (R := ringStalk Rc x)
     (fun r : ℤ => (modStalk
-      (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x : Type u))
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x : Type u))
     (sheafHomDegreeStalkCoprodEquiv Rc E F hE n x)
-    (modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x) ?_ ?_ u
+    (modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x) ?_ ?_ u
   · intro t
     rw [sheafHomDegreeStalkCoprodEquiv_apply]
     refine Eq.trans (modStalkMap_modStalkMap_modStalkCoprodEquiv_of
-      (fun r : ℤ => RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x
+      (fun r : ℤ => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x
       (strictlyPerfectHomDegreeIso Rc E F hE n).inv
-      (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) q t) ?_
+      (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) q t) ?_
     exact (congrArg (fun φ => modStalkMap φ x t)
-      (RingedSite.strictlyPerfectHomDegreeIso_inv_homDegreeProjection
+      (AlgebraicGeometry.RingedSite.strictlyPerfectHomDegreeIso_inv_homDegreeProjection
         (ringedSite Rc) E F hE n q)).trans
       (LinearMap.congr_fun (modStalkMap_id x) t)
   · intro r t hr
     rw [sheafHomDegreeStalkCoprodEquiv_apply]
     refine Eq.trans (modStalkMap_modStalkMap_modStalkCoprodEquiv_of
-      (fun r : ℤ => RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x
+      (fun r : ℤ => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x
       (strictlyPerfectHomDegreeIso Rc E F hE n).inv
-      (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) r t) ?_
+      (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) r t) ?_
     exact (congrArg (fun φ => modStalkMap φ x t)
-      (RingedSite.strictlyPerfectHomDegreeIso_inv_homDegreeProjection_of_ne
+      (AlgebraicGeometry.RingedSite.strictlyPerfectHomDegreeIso_inv_homDegreeProjection_of_ne
         (ringedSite Rc) E F hE n hr)).trans
       (LinearMap.congr_fun (modStalkMap_zero x) t)
 
@@ -409,13 +409,13 @@ The only hypothesis is `hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite`, the boundedn
 `homDegreeSupport Rc E hE` the internal Hom sheaves vanish, hence so do their stalks, and the
 direct sum of the stalks is then the full product. -/
 def sheafHomDegreeStalkProdEquiv :
-    modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x ≃ₗ[ringStalk Rc x]
+    modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x ≃ₗ[ringStalk Rc x]
       ∀ q : ℤ, modStalk
-        (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x :=
+        (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x :=
   (sheafHomDegreeStalkCoprodEquiv Rc E F hE n x).symm.trans
     (directSumLequivPiOfFiniteSupport (R := ringStalk Rc x)
       (fun q : ℤ => (modStalk
-        (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x : Type u))
+        (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) x : Type u))
       (homDegreeSupport Rc E hE) fun q hq =>
         subsingleton_modStalk_of_isZero
           (isZero_internalHomSheaf_of_notMem_homDegreeSupport Rc E F hE n q hq) x)
@@ -424,14 +424,14 @@ def sheafHomDegreeStalkProdEquiv :
 germ `t` under the stalk map of the `q`-th degree projection `homDegreeProjection`. -/
 @[simp]
 lemma sheafHomDegreeStalkProdEquiv_apply
-    (t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) (q : ℤ) :
+    (t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) (q : ℤ) :
     sheafHomDegreeStalkProdEquiv Rc E F hE n x t q =
-      modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t := by
+      modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t := by
   exact symm_trans_directSumLequivPiOfFiniteSupport_apply (R := ringStalk Rc x)
     (fun r : ℤ => (modStalk
-      (RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x : Type u))
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) (F.X (n - r))) x : Type u))
     (sheafHomDegreeStalkCoprodEquiv Rc E F hE n x)
-    (fun r => modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n r) x)
+    (fun r => modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n r) x)
     (modStalkMap_homDegreeProjection_sheafHomDegreeStalkCoprodEquiv Rc E F hE n x) _ _ t q
 
 include hE in
@@ -445,9 +445,9 @@ none on the terms of `E` and none on `F`. This is the form in which the product 
 terms, and joint injectivity of the stalk maps of its projections says that a germ of a local
 cochain is determined by the stalks of its components. -/
 theorem modStalkMap_homDegreeProjection_jointly_injective
-    {t t' : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x}
-    (h : ∀ q : ℤ, modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t =
-      modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t') : t = t' :=
+    {t t' : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x}
+    (h : ∀ q : ℤ, modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t =
+      modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t') : t = t' :=
   (sheafHomDegreeStalkProdEquiv Rc E F hE n x).injective <| funext fun q => by
     simpa only [sheafHomDegreeStalkProdEquiv_apply] using h q
 
@@ -455,9 +455,9 @@ include hE in
 /-- The zero form of joint injectivity: a germ of the degree-`n` term all of whose degree
 projections have vanishing stalk is itself zero. Hypothesis: `E` bounded. -/
 theorem eq_zero_of_modStalkMap_homDegreeProjection_eq_zero
-    {t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x}
+    {t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x}
     (h : ∀ q : ℤ,
-      modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t = 0) :
+      modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x t = 0) :
     t = 0 :=
   modStalkMap_homDegreeProjection_jointly_injective Rc E F hE n x fun q =>
     (h q).trans (map_zero _).symm

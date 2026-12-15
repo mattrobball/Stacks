@@ -34,17 +34,19 @@ section of `𝒪_Y` over an étale `V` *is* a generalized element of shape `h_V`
 * [Stacks Project, Tag 04I7](https://stacks.math.columbia.edu/tag/04I7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure sheaf of the small étale site of `S`, as a sheaf of rings.  Its underlying
 sheaf of sets is `AlgebraicGeometry.setStructureSheaf B S hS` by `rfl`. -/
@@ -55,38 +57,38 @@ abbrev smallEtaleSchemeRingSheaf : Sheaf (SmallEtale.topology B S hS) RingCat.{u
 /-- The sections of `AlgebraicGeometry.smallEtaleSchemeRingSheaf` commute: they are the global
 functions of a scheme. -/
 theorem smallEtaleRingSheaf_sections_mul_comm (U : (SmallEtale B S hS)ᵒᵖ)
-    (x y : (Sheaf.sectionsFunctor (SmallEtale.topology B S hS) U).obj
-      (Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS))) : x * y = y * x :=
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS) U).obj
+      (CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS))) : x * y = y * x :=
   mul_comm (G := ↥Γ((SmallEtale.toScheme B S hS).obj U.unop, ⊤)) x y
 
 /-- The generalized elements of the small étale structure sheaf of a fixed shape form a
 commutative ring. -/
 instance smallEtaleHomCommRing (Z : Sheaf (SmallEtale.topology B S hS) (Type u)) :
-    CommRing (Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :=
-  Sheaf.homCommRing (smallEtaleRingSheaf_sections_mul_comm B S hS) Z
+    CommRing (Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :=
+  CategoryTheory.Sheaf.homCommRing (smallEtaleRingSheaf_sections_mul_comm B S hS) Z
 
 /-- Evaluation of a generalized element of shape `h_U` at the identity of `U`, as a ring
 homomorphism to `Γ(U, ⊤)`. -/
 def smallEtaleSectionRingHom (U : SmallEtale B S hS) :
-    ((smallEtaleYoneda B S hS).obj U ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →+*
+    ((smallEtaleYoneda B S hS).obj U ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →+*
       ↥Γ((SmallEtale.toScheme B S hS).obj U, ⊤) :=
-  Sheaf.sectionsEvalRingHom (J := SmallEtale.topology B S hS) (op U)
+  CategoryTheory.Sheaf.sectionsEvalRingHom (J := SmallEtale.topology B S hS) (op U)
     (Z := (smallEtaleYoneda B S hS).obj U) (𝟙 U)
 
 /-- **The Yoneda isomorphism for the small étale structure sheaf, as rings.**  A generalized
 element of shape `h_U` of `𝒪_S` is a section of `𝒪_S` over `U`, and the ring operations of the
 two sides correspond. -/
 def smallEtaleSectionRingEquiv (U : SmallEtale B S hS) :
-    ((smallEtaleYoneda B S hS).obj U ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) ≃+*
+    ((smallEtaleYoneda B S hS).obj U ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) ≃+*
       ↥Γ((SmallEtale.toScheme B S hS).obj U, ⊤) :=
   RingEquiv.ofBijective (smallEtaleSectionRingHom B S hS U)
     ((SmallEtale.topology B S hS).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS))).bijective
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS))).bijective
 
 /-- The Yoneda isomorphism of the small étale structure sheaf is evaluation at the identity of
 `U`. -/
 theorem smallEtaleSectionRingEquiv_apply (U : SmallEtale B S hS)
-    (a : (smallEtaleYoneda B S hS).obj U ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
+    (a : (smallEtaleYoneda B S hS).obj U ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
     smallEtaleSectionRingEquiv B S hS U a = a.hom.app (op U) (𝟙 U) :=
   rfl
 
@@ -102,13 +104,13 @@ theorem smallEtaleSectionRingEquiv_symm_hom_app (U : SmallEtale B S hS)
       (SmallEtale.topology B S hS).yonedaEquiv.symm b :=
     (smallEtaleSectionRingEquiv B S hS U).symm_apply_eq.2
       (Equiv.apply_symm_apply ((SmallEtale.topology B S hS).yonedaEquiv
-        (F := Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)) b).symm
+        (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)) b).symm
   rw [h]
   rfl
 
 /-- Two generalized elements of shape `h_U` with the same value at the identity agree. -/
 theorem smallEtaleSectionRingEquiv_symm_apply_eq (U : SmallEtale B S hS)
-    (a : (smallEtaleYoneda B S hS).obj U ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
+    (a : (smallEtaleYoneda B S hS).obj U ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
     (smallEtaleSectionRingEquiv B S hS U).symm (a.hom.app (op U) (𝟙 U)) = a :=
   (smallEtaleSectionRingEquiv B S hS U).symm_apply_apply a
 
@@ -126,7 +128,7 @@ theorem yoneda_map_comp_smallEtaleSectionRingEquiv_symm {U U' : SmallEtale B S h
 section over `U` of the generalized element obtained by precomposing with the morphism `h_U ⟶ Z`
 that names `z`. -/
 theorem hom_app_eq_smallEtaleSectionRingEquiv {Z : Sheaf (SmallEtale.topology B S hS) (Type u)}
-    (a : Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (U : SmallEtale B S hS)
+    (a : Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (U : SmallEtale B S hS)
     (z : Z.obj.obj (op U)) :
     a.hom.app (op U) z = smallEtaleSectionRingEquiv B S hS U
       ((SmallEtale.topology B S hS).yonedaEquiv.symm z ≫ a) :=
@@ -149,10 +151,10 @@ and multiplicative is `Stacks.Sheaves.ToposPullback.inverseImageRingEltRingHom` 
 def transportRingHom {Z : Sheaf (SmallEtale.topology B Y.obj Y.property) (Type u)}
     {W : Sheaf (SmallEtale.topology B X.obj X.property) (Type u)}
     (c : W ⟶ g.toToposHom.inverseImage.obj Z) :
-    (Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) →+*
-      (W ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property)) :=
+    (Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) →+*
+      (W ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property)) :=
   letI := g.toToposHom.preservesFiniteLimits
-  (Sheaf.postcompRingHomOfSheaf (RingedToposHom.fSharpInverseImageRing.{u, u + 1, u, u, u + 1, u} g)
+  (CategoryTheory.Sheaf.postcompRingHomOfSheaf (RingedToposHom.fSharpInverseImageRing.{u, u + 1, u, u, u + 1, u} g)
       W).comp
     (Stacks.Sheaves.ToposPullback.inverseImageRingEltRingHom _ g.toToposHom.inverseImage c)
 
@@ -160,7 +162,7 @@ def transportRingHom {Z : Sheaf (SmallEtale.topology B Y.obj Y.property) (Type u
 theorem transportRingHom_apply {Z : Sheaf (SmallEtale.topology B Y.obj Y.property) (Type u)}
     {W : Sheaf (SmallEtale.topology B X.obj X.property) (Type u)}
     (c : W ⟶ g.toToposHom.inverseImage.obj Z)
-    (a : Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) :
+    (a : Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) :
     transportRingHom g c a = c ≫ g.toToposHom.inverseImage.map a ≫ g.fSharpSet :=
   rfl
 
@@ -169,3 +171,4 @@ end Transport
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,11 +23,13 @@ ample invertible sheaf (Stacks 02NS).
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **Stacks Project, Tag 02NS.** Let `X` be a scheme, `ℐ ⊆ 𝒪_X` a quasi-coherent sheaf of ideals
 of finite type and `b : X' ⟶ X` the blowup of `X` in `ℐ`. Then
@@ -41,10 +43,11 @@ the base to the absolute `𝒪(1)` there (`AlgebraicGeometry.blowUpTwistChartIso
 @[stacks 02NS "(1) `b` is projective and (2) `𝒪_{X'}(1)` is a `b`-relatively ample invertible \
 sheaf"]
 public theorem isProjective_blowUpToBase_and_isRelativelyAmple_blowUpTwist
-    (hI : I.IsFiniteType) :
+    (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
     IsProjective (blowUpToBase I) ∧
       ∃ _ : Stacks.Ample.IsInvertibleModule (blowUp I) (blowUpTwist I 1),
         Stacks.RelativeAmple.IsRelativelyAmple (blowUpToBase I) (blowUpTwist I 1) :=
   ⟨isProjective_blowUpToBase I hI, exists_isInvertibleModule_isRelativelyAmple_blowUpTwist I hI⟩
 
 end AlgebraicGeometry
+end Stacks

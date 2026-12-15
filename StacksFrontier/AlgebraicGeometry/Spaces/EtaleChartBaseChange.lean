@@ -107,15 +107,17 @@ only input the Stacks 03MJ to 0AMM to 03ZE chain still lacks.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersions are relatively étale -/
 
@@ -123,10 +125,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 open immersion is étale: an open immersion of schemes is étale. -/
 theorem inverseImage_isOpenImmersion_le_inverseImage_etale :
     MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
   intro U V i hi
   have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) := hi
@@ -137,7 +139,7 @@ after every representable base change. -/
 theorem presheaf_etale_of_isOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : IsOpenImmersion B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
   MorphismProperty.relative_monotone
     (inverseImage_isOpenImmersion_le_inverseImage_etale B S hS) _ hf
@@ -157,12 +159,12 @@ after every representable base change.
 
 The square is the one with `p` over `f` and `q` over `g`, so `p : W ⟶ Z` is the base change
 of `f` and `q : W ⟶ X` is the base change of `g`. -/
-theorem holdsOnEveryEtaleChart_of_isPullback {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {W X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y}
     (sq : IsPullback p q g f)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P p := by
@@ -177,10 +179,10 @@ theorem holdsOnEveryEtaleChart_of_isPullback {P : MorphismProperty Scheme.{u}}
 /-- A property of scheme morphisms which holds on every étale chart of `f : X ⟶ Y` holds on
 every étale chart of the first projection of `Z ×[Y] X`, when `g : Z ⟶ Y` is étale after
 every representable base change. -/
-theorem holdsOnEveryEtaleChart_pullback_fst {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_pullback_fst {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Z ⟶ Y) (f : X ⟶ Y)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P (pullback.fst g f) :=
@@ -199,7 +201,7 @@ theorem isLocallyOfFiniteType_of_isPullback
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y}
     (sq : IsPullback p q g f)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyOfFiniteType B S hS p :=
@@ -216,7 +218,7 @@ theorem isLocallyQuasiFinite_of_isPullback
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y}
     (sq : IsPullback p q g f)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : IsLocallyQuasiFinite B S hS f) :
     IsLocallyQuasiFinite B S hS p :=
@@ -233,7 +235,7 @@ theorem isFlat_of_isPullback
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y}
     (sq : IsPullback p q g f)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : IsFlat B S hS f) :
     IsFlat B S hS p :=
@@ -247,7 +249,7 @@ algebraic spaces over `S`, namely the condition that it hold on every commuting 
 charts. -/
 @[stacks 0AMM]
 theorem holdsOnEveryEtaleChart_isStableUnderBaseChange
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange] :
     MorphismProperty.IsStableUnderBaseChange
@@ -257,10 +259,10 @@ theorem holdsOnEveryEtaleChart_isStableUnderBaseChange
   intro X Y Y' Z f g f' g' sq hf
   let T := BigFppfOver.toScheme B S hS
   let QEtale : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let QSurjective : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let E := QEtale.presheaf
   let R := QSurjective.presheaf
   have : QEtale.IsStableUnderBaseChange :=
@@ -352,7 +354,7 @@ theorem isSmooth_isStableUnderBaseChange_of_isEtaleLocal
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsSmooth B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) hP
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) hP
 
 /-- Stacks 03ZE reduced to a single statement about morphisms of *schemes*: if smoothness of
 morphisms of schemes is local on the source for the étale topology, then smoothness of
@@ -364,7 +366,7 @@ bypassing Stacks 04R2, and Stacks 03MJ and 0AMM carry it to algebraic spaces. Th
 is Stacks 036U restricted to étale coverings; it is the only input the chain lacks. -/
 theorem isSmooth_isStableUnderBaseChange_of_isLocalAtSource
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Smooth.{u}) Scheme.etalePrecoverage) :
+      (@AlgebraicGeometry.Smooth.{u}) AlgebraicGeometry.Scheme.etalePrecoverage) :
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsSmooth B S hS f.hom) :=
   isSmooth_isStableUnderBaseChange_of_isEtaleLocal B S hS
@@ -373,3 +375,4 @@ theorem isSmooth_isStableUnderBaseChange_of_isLocalAtSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

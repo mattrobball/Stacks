@@ -40,7 +40,7 @@ open Stacks.EtaleCohomology.BaseChangeAlgebraSystem Stacks.EtaleCohomology.Affin
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (T : Scheme.{u}) [IsAffine T] (X : Over T) (Z : Iᵒᵖ ⥤ Over T) [∀ i, IsAffine (Z.obj i).left]
   (F : Sheaf X.left.smallEtaleTopology Ab.{u + 1})
-  (cY : Cone (baseChange T X Z)) (hcY : IsLimit cY)
+  (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (hcY : IsLimit cY)
   (p : cY.pt ⟶ X.left) (hp : ∀ i, p = cY.π.app i ≫ levelProj T X Z i)
 
 attribute [local instance] isContinuous_levelEtale
@@ -48,13 +48,13 @@ attribute [local instance] isContinuous_levelEtale
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse' (Y : Scheme.{u}) :
     HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] [IsAffine T] [∀ i, IsAffine (Z.obj i).left] in
 /-- A big étale site containing every level of the system of base changes and its limit. -/
 theorem exists_bigEtaleSite_contains :
-    ∃ B : BigEtaleSite.{u}, (∀ i, B.Contains ((baseChange T X Z).obj i)) ∧ B.Contains cY.pt := by
-  let S₀ : Set Scheme.{u} := Set.range (baseChange T X Z).obj ∪ {cY.pt}
+    ∃ B : AlgebraicGeometry.BigEtaleSite.{u}, (∀ i, B.Contains ((BaseChangeAlgebraSystem.baseChange T X Z).obj i)) ∧ B.Contains cY.pt := by
+  let S₀ : Set Scheme.{u} := Set.range (BaseChangeAlgebraSystem.baseChange T X Z).obj ∪ {cY.pt}
   have : Small.{u} S₀ := small_union _ _
   obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small S₀
   exact ⟨B, fun i ↦ hB _ (Or.inl ⟨i, rfl⟩), hB _ (Or.inr rfl)⟩
@@ -62,7 +62,7 @@ theorem exists_bigEtaleSite_contains :
 omit [Nonempty I] [IsDirected I (· ≤ ·)] [IsAffine T] in
 /-- Every level of the system of base changes is quasi-separated when `X ⟶ T` is. -/
 theorem quasiSeparatedSpace_baseChange_obj [QuasiSeparated X.hom] (i : Iᵒᵖ) :
-    QuasiSeparatedSpace ((baseChange T X Z).obj i) :=
+    QuasiSeparatedSpace ((BaseChangeAlgebraSystem.baseChange T X Z).obj i) :=
   @quasiSeparatedSpace_of_quasiSeparated _ _ (Limits.pullback.fst (Z.obj i).hom X.hom) inferInstance
     (quasiSeparated_baseChange_fst T X Z i)
 
@@ -73,14 +73,14 @@ theorem subsingleton_sheafH_limit_of_levels' [QuasiCompact X.hom] [QuasiSeparate
     (n : ℕ) (h : ∀ i, Subsingleton (Sheaf.H.{u + 1, u + 1} (levelSheaf T X Z F i) n)) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((smallEtalePullbackAb p).obj F) n) := by
   obtain ⟨B, hD, hY⟩ := exists_bigEtaleSite_contains T X Z cY
-  let E := affineEtaleSiteColimit.{u, u} (baseChange T X Z) cY B hD hY hcY
-  let i₀ : (sys.{u, u} (baseChange T X Z) cY B hD hY hcY).I :=
+  let E := affineEtaleSiteColimit.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY
+  let i₀ : (sys.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY).I :=
     E.indexEquiv.inverse.obj (Opposite.op (Classical.arbitrary I))
-  have : CompactSpace (levelScheme.{u, u} (baseChange T X Z) cY B hD hY hcY i₀) :=
+  have : CompactSpace (levelScheme.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY i₀) :=
     compactSpace_baseChange_obj T X Z _
-  have : QuasiSeparatedSpace (levelScheme.{u, u} (baseChange T X Z) cY B hD hY hcY i₀) :=
+  have : QuasiSeparatedSpace (levelScheme.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY i₀) :=
     quasiSeparatedSpace_baseChange_obj T X Z _
-  exact subsingleton_sheafH_limit_of_levels.{u, u} (baseChange T X Z) cY B hD hY hcY
+  exact subsingleton_sheafH_limit_of_levels.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY
     (baseChangeCoconeToX T X Z) p (fun _ ↦ hp _) F i₀ n (fun _ ↦ h _)
 
 include hcY hp in
@@ -88,7 +88,7 @@ include hcY hp in
 degree `n` on every level `π_i⁻¹ F`, they vanish in degree `n` on `p⁻¹ F` over the limit. -/
 theorem isZero_rightDerivedΓ_limit_of_levels [QuasiCompact X.hom] [QuasiSeparated X.hom] (n : ℕ)
     (h : ∀ i, IsZero
-      (((Sheaf.Γ ((baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).rightDerived n).obj
+      (((Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).rightDerived n).obj
         (levelSheaf T X Z F i))) :
     IsZero (((Sheaf.Γ cY.pt.smallEtaleTopology Ab.{u + 1}).rightDerived n).obj
       ((smallEtalePullbackAb p).obj F)) :=

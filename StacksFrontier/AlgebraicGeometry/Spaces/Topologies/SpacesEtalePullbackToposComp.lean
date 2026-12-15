@@ -26,18 +26,20 @@ composition.
 * `AlgebraicGeometry.BigEtaleSpaceSite.etaleModulePullbackCompToSpacesEtaleModulesIso_comp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] Space.SmallEtale.instHasSheafify
   Space.SmallEtale.instWEqualsLocallyBijective
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
 
 open Space.SimplicialSpacesEtaleSite
 
@@ -185,3 +187,4 @@ theorem etaleModulePullbackCompToSpacesEtaleModulesIso_comp
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

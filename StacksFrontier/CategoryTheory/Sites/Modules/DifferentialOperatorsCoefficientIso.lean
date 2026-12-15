@@ -32,9 +32,10 @@ most `k` between two modules are those between any pair of isomorphic modules.
 * `DiffOp.isGlobalDiffOpOfOrder_postcomp_precomp_iff`: the same statement for global operators.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w m
 
@@ -178,3 +179,4 @@ theorem isGlobalDiffOpOfOrder_precomp (φ : O₁ ⟶ O₂) (k : ℕ) (D : Global
 end DiffOp
 
 end
+end Stacks

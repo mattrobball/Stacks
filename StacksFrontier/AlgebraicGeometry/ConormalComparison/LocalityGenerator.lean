@@ -87,7 +87,7 @@ A single universe `u`, as in the statements of Tag 01R3.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.AffinePushforward
 
 universe u

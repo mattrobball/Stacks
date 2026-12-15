@@ -51,17 +51,19 @@ bijectivity for `A`-valued presheaves and that the forgetful functor reflects is
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w uA vA u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Specialization
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A : Type uA} [Category.{vA} A] {FC : A → A → Type*} {CC : A → Type w}
   [∀ X Y : A, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory.{w} A FC]
@@ -152,7 +154,7 @@ end Specialization
 
 section Constant
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type uA} [Category.{vA} A] {FC : A → A → Type*} {CC : A → Type w}
   [∀ X Y : A, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory.{w} A FC]
   [HasColimitsOfSize.{u, u} A] [PreservesFilteredColimitsOfSize.{u, u} (forget A)]
@@ -300,3 +302,4 @@ end Constant
 end AlgebraicGeometry
 
 end
+end Stacks

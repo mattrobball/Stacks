@@ -165,7 +165,7 @@ public def frobeniusRestrictionDerivedMap
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj C))
         ((NatTrans.mapHomologicalComplex
           (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard) (ComplexShape.up ℤ)).app C.obj)) ≫
-    (Functor.mapCochainComplexPlusDerivedUnit
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))).app
       ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj C)
 
@@ -181,7 +181,7 @@ public lemma frobeniusRestrictionDerivedMap_naturality
           (DerivedCategory.Plus.Q.map
             ((etaleModuleInverseImage.{u, r} Λ
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map φ)) := by
-  have hu := (Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, r} Λ
+  have hu := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, r} Λ
     (geometricFrobeniusBaseChange Y kbar p q hcard))).naturality
       ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
         φ)
@@ -228,7 +228,7 @@ end Frobenius
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 

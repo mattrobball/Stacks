@@ -123,27 +123,27 @@ namespace AlgebraicGeometry
 /-- The `n`-fold fibre power of the projective line over `S`, realised as an iterated
 projective line: `ℙ¹_T ≅ ℙ¹_S ×_S T` for an `S`-scheme `T`, so the `(n+1)`-st stage is the
 projective line over the `n`-th. -/
-public def projectiveLineTower (S : Scheme.{u}) : ℕ → Scheme.{u}
+public def _root_.Stacks.AlgebraicGeometry.projectiveLineTower (S : Scheme.{u}) : ℕ → Scheme.{u}
   | 0 => S
-  | n + 1 => ProjectiveSpace 1 (projectiveLineTower S n)
+  | n + 1 => Stacks.AlgebraicGeometry.ProjectiveSpace 1 (Stacks.AlgebraicGeometry.projectiveLineTower S n)
 
 /-- The projection of the `n`-fold fibre power of the projective line over `S` down to `S`, a
 composite of `n` projective lines. -/
-public def projectiveLineTowerHom (S : Scheme.{u}) : (n : ℕ) → projectiveLineTower S n ⟶ S
+public def _root_.Stacks.AlgebraicGeometry.projectiveLineTowerHom (S : Scheme.{u}) : (n : ℕ) → Stacks.AlgebraicGeometry.projectiveLineTower S n ⟶ S
   | 0 => 𝟙 S
-  | n + 1 => (ProjectiveSpace 1 (projectiveLineTower S n) ↘ projectiveLineTower S n) ≫
-      projectiveLineTowerHom S n
+  | n + 1 => (Stacks.AlgebraicGeometry.ProjectiveSpace 1 (Stacks.AlgebraicGeometry.projectiveLineTower S n) ↘ Stacks.AlgebraicGeometry.projectiveLineTower S n) ≫
+      Stacks.AlgebraicGeometry.projectiveLineTowerHom S n
 
 /-- The projection of the `n`-fold fibre power of the projective line to `S` is proper, being a
 composite of projective lines. -/
-public instance isProper_projectiveLineTowerHom (S : Scheme.{u}) (n : ℕ) :
-    IsProper (projectiveLineTowerHom S n) := by
+public instance _root_.Stacks.AlgebraicGeometry.isProper_projectiveLineTowerHom (S : Scheme.{u}) (n : ℕ) :
+    IsProper (Stacks.AlgebraicGeometry.projectiveLineTowerHom S n) := by
   induction n with
   | zero => exact inferInstanceAs (IsProper (𝟙 S))
   | succ n ih =>
       have := ih
-      change IsProper ((ProjectiveSpace 1 (projectiveLineTower S n) ↘
-        projectiveLineTower S n) ≫ projectiveLineTowerHom S n)
+      change IsProper ((Stacks.AlgebraicGeometry.ProjectiveSpace 1 (Stacks.AlgebraicGeometry.projectiveLineTower S n) ↘
+        Stacks.AlgebraicGeometry.projectiveLineTower S n) ≫ Stacks.AlgebraicGeometry.projectiveLineTowerHom S n)
       infer_instance
 
 end AlgebraicGeometry
@@ -179,14 +179,14 @@ public def BaseChangeDescendsAlongProperSurjective : Prop :=
 
 /-- **Chow's lemma, [Stacks, Tag 0202], for a proper morphism with affine target.** -/
 public def ChowModificationOverAffine : Prop :=
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsAffine Y → IsProper f → HasChowModification f
+  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsAffine Y → IsProper f → AlgebraicGeometry.HasChowModification f
 
 /-- **The finite surjective cover of `ℙⁿ_S` by the `n`-fold power of `ℙ¹_S`**, the display in
 the last paragraph of [Stacks, Tag 0A4F]. -/
 public def HasProjectiveLineTowerCover : Prop :=
-  ∀ (S : Scheme.{u}) (n : ℕ), ∃ c : projectiveLineTower S n ⟶ ProjectiveSpace n S,
+  ∀ (S : Scheme.{u}) (n : ℕ), ∃ c : AlgebraicGeometry.projectiveLineTower S n ⟶ AlgebraicGeometry.ProjectiveSpace n S,
     IsFinite c ∧ Surjective c ∧
-      c ≫ (ProjectiveSpace n S ↘ S) = projectiveLineTowerHom S n
+      c ≫ (AlgebraicGeometry.ProjectiveSpace n S ↘ S) = AlgebraicGeometry.projectiveLineTowerHom S n
 
 /-- **Cohomology commutes with base change for the projection of the `n`-fold power of the
 projective line.** Induction on `n`: the projection of the `(n+1)`-st stage is the projective
@@ -194,17 +194,17 @@ line over the `n`-th stage followed by the projection of the `n`-th stage. -/
 public theorem cohomologyCommutesWithBaseChange_projectiveLineTowerHom
     (hfin : BaseChangeForFinite.{u, v}) (hcomp : BaseChangeForComp.{u, v})
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     (S : Scheme.{u}) (n : ℕ) :
-    CohomologyCommutesWithBaseChange.{u, v} (projectiveLineTowerHom S n) := by
+    CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.projectiveLineTowerHom S n) := by
   induction n with
   | zero => exact hfin (𝟙 S) inferInstance
   | succ n ih =>
       change CohomologyCommutesWithBaseChange.{u, v}
-        ((ProjectiveSpace 1 (projectiveLineTower S n) ↘ projectiveLineTower S n) ≫
-          projectiveLineTowerHom S n)
-      exact hcomp _ _ inferInstance (isProper_projectiveLineTowerHom S n)
-        (hline (projectiveLineTower S n)) ih
+        ((AlgebraicGeometry.ProjectiveSpace 1 (AlgebraicGeometry.projectiveLineTower S n) ↘ AlgebraicGeometry.projectiveLineTower S n) ≫
+          AlgebraicGeometry.projectiveLineTowerHom S n)
+      exact hcomp _ _ inferInstance (AlgebraicGeometry.isProper_projectiveLineTowerHom S n)
+        (hline (AlgebraicGeometry.projectiveLineTower S n)) ih
 
 /-- **Cohomology commutes with base change for `ℙⁿ_S ⟶ S`.** The `n`-fold power of the
 projective line covers `ℙⁿ_S` by a finite surjective morphism over `S`, so the condition for
@@ -214,9 +214,9 @@ public theorem cohomologyCommutesWithBaseChange_projectiveSpace
     (hdesc : BaseChangeDescendsAlongProperSurjective.{u, v})
     (hcover : HasProjectiveLineTowerCover.{u})
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     (n : ℕ) (S : Scheme.{u}) :
-    CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace n S ↘ S) := by
+    CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace n S ↘ S) := by
   obtain ⟨c, hcfin, hcsurj, hctri⟩ := hcover S n
   have : IsFinite c := hcfin
   refine hdesc c _ inferInstance inferInstance hcsurj (hfin c hcfin) ?_
@@ -244,33 +244,33 @@ public theorem cohomologyCommutesWithBaseChange_of_isAffine
     (hchow : ChowModificationOverAffine.{u})
     (hcover : HasProjectiveLineTowerCover.{u})
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [IsProper f] :
     CohomologyCommutesWithBaseChange.{u, v} f := by
   obtain ⟨n, X', π, i, hπ, hπsurj, hi, hcomm⟩ := hchow f ‹_› ‹_›
   have : IsProper π := hπ
   have : IsImmersion i := hi
   -- `X' ⟶ ℙⁿ_Y` is proper, hence a closed immersion, hence finite.
-  have : IsProper (i ≫ (ProjectiveSpace n Y ↘ Y)) := hcomm ▸ inferInstance
-  have : IsProper i := IsProper.of_comp i (ProjectiveSpace n Y ↘ Y)
+  have : IsProper (i ≫ (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y)) := hcomm ▸ inferInstance
+  have : IsProper i := IsProper.of_comp i (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y)
   -- hence cohomology commutes with base change for `X' ⟶ Y`.
   have hXY : CohomologyCommutesWithBaseChange.{u, v} (π ≫ f) :=
     CohomologyCommutesWithBaseChange.of_eq hcomm.symm
       (comp_of_isImmersion_of_isProper hfin hcomp i _
         (cohomologyCommutesWithBaseChange_projectiveSpace hfin hcomp hdesc hcover hline n Y))
   -- the induced morphism `X' ⟶ ℙⁿ_X = X ×_Y ℙⁿ_Y` is proper, hence finite by the same route.
-  set j : X' ⟶ pullback (ProjectiveSpace n Y ↘ Y) f := pullback.lift i π hcomm.symm with hj
-  have hjfst : j ≫ pullback.fst (ProjectiveSpace n Y ↘ Y) f = i := pullback.lift_fst _ _ _
-  have hjsnd : j ≫ pullback.snd (ProjectiveSpace n Y ↘ Y) f = π := pullback.lift_snd _ _ _
-  have : IsImmersion (j ≫ pullback.fst (ProjectiveSpace n Y ↘ Y) f) := hjfst ▸ ‹IsImmersion i›
+  set j : X' ⟶ pullback (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f := pullback.lift i π hcomm.symm with hj
+  have hjfst : j ≫ pullback.fst (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f = i := pullback.lift_fst _ _ _
+  have hjsnd : j ≫ pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f = π := pullback.lift_snd _ _ _
+  have : IsImmersion (j ≫ pullback.fst (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) := hjfst ▸ ‹IsImmersion i›
   have : IsImmersion j := IsImmersion.of_comp j (pullback.fst _ _)
-  have : IsProper (j ≫ pullback.snd (ProjectiveSpace n Y ↘ Y) f) := hjsnd ▸ ‹IsProper π›
+  have : IsProper (j ≫ pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) := hjsnd ▸ ‹IsProper π›
   have : IsProper j := IsProper.of_comp j (pullback.snd _ _)
   -- the second projection of that pullback is `ℙⁿ_X ⟶ X` up to the canonical isomorphism.
   have hsnd : CohomologyCommutesWithBaseChange.{u, v}
-      (pullback.snd (ProjectiveSpace n Y ↘ Y) f) :=
-    CohomologyCommutesWithBaseChange.of_eq (ProjectiveSpace.baseChangeIso_hom_over n f)
-      (hcomp (ProjectiveSpace.baseChangeIso n f).hom _ inferInstance inferInstance
+      (pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) :=
+    CohomologyCommutesWithBaseChange.of_eq (AlgebraicGeometry.ProjectiveSpace.baseChangeIso_hom_over n f)
+      (hcomp (AlgebraicGeometry.ProjectiveSpace.baseChangeIso n f).hom _ inferInstance inferInstance
         (hfin _ inferInstance)
         (cohomologyCommutesWithBaseChange_projectiveSpace hfin hcomp hdesc hcover hline n X))
   have hπbc : CohomologyCommutesWithBaseChange.{u, v} π :=
@@ -290,7 +290,7 @@ public theorem cohomologyCommutesWithBaseChange_of_projectiveLine
     (hchow : ChowModificationOverAffine.{u})
     (hcover : HasProjectiveLineTowerCover.{u})
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsProper f) :
     CohomologyCommutesWithBaseChange.{u, v} f := by
   have := hf

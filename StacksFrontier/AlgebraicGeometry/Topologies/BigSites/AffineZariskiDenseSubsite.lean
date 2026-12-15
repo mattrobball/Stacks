@@ -47,7 +47,8 @@ and cover density holds because every scheme is covered by affine opens.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -126,7 +127,7 @@ private theorem finite_standard_refinement
     exact V.mem_pretopology
   obtain ⟨⟨T₀, G⟩, hG, hT, hcomb⟩ := B.covering_representative ⟨T, Q⟩ hQ
   obtain rfl : T = T₀ := hT
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q G := hcomb
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q G := hcomb
   let F := deduplicateFamily Q
   have hFz : IsZariskiCovering ⟨T, F⟩ := by
     change (F.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology T'
@@ -339,7 +340,7 @@ public theorem BigAffineZariski.inclusion_isSpecialCocontinuous
     intro U' U c
     rw [← u.map_preimage c, Functor.imageSieve_map]
     exact J.top_mem _
-  exact Functor.isDenseSubsite_of_isCocontinuous u J K
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K
     (inclusion_coverPreserving B S hS) hfaithful hfull
 
 private noncomputable def affineInclusion_sheafEquiv
@@ -355,3 +356,4 @@ private noncomputable def affineInclusion_sheafEquiv
 
 
 end AlgebraicGeometry
+end Stacks

@@ -74,15 +74,17 @@ small ones.
 * [Stacks Project, Tag 0H79](https://stacks.math.columbia.edu/tag/0H79)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X Y S' S : Scheme.{u}}
+variable {X' X Y S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The sheaf of relative differentials of a morphism of schemes in the sheafified description:
 the sheafification of the presheaf of sectionwise Kähler differentials of the structural map of
@@ -94,7 +96,7 @@ noncomputable def sectionwiseRelativeDifferentials (f : X ⟶ S) : X.Modules :=
 description. -/
 noncomputable def sectionwiseRelativeDifferentialsMap (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S')
     (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
-    (Scheme.Modules.pullback f).obj (sectionwiseRelativeDifferentials p) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (sectionwiseRelativeDifferentials p) ⟶
       sectionwiseRelativeDifferentials p' :=
   Stacks.Sheaves.RingedSpaceDifferentials.differentialMap f.toLRSHom.toShHom p.toLRSHom.toShHom
     p'.toLRSHom.toShHom g.toLRSHom.toShHom (toShHom_comm hcomm)
@@ -109,7 +111,7 @@ noncomputable def toSectionwiseRelativeDifferentials (f : X ⟶ Y) (g : Y ⟶ S)
 /-- The sheaf of relative differentials of a morphism of schemes is the sheafification of the
 presheaf of sectionwise Kähler differentials of its structural map. -/
 noncomputable def relativeDifferentialsIsoSectionwise (f : X ⟶ S) :
-    f.relativeDifferentials ≅ f.sectionwiseRelativeDifferentials where
+    (relativeDifferentials f) ≅ (Hom.sectionwiseRelativeDifferentials f) where
   hom := (SheafOfModules.relativeDifferentialsIsoSectionwise f.toLRSHom.toShHom).hom
   inv := (SheafOfModules.relativeDifferentialsIsoSectionwise f.toLRSHom.toShHom).inv
   hom_inv_id := (SheafOfModules.relativeDifferentialsIsoSectionwise f.toLRSHom.toShHom).hom_inv_id
@@ -131,7 +133,7 @@ theorem relativeDifferentialsMap_eq_ringedSpace (f : X' ⟶ X) (p : X ⟶ S) (p'
 theorem relativeDifferentialsMap_eq_sectionwise (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S')
     (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
     relativeDifferentialsMap f p p' g hcomm =
-      (Scheme.Modules.pullback f).map (relativeDifferentialsIsoSectionwise p).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map (relativeDifferentialsIsoSectionwise p).hom ≫
         sectionwiseRelativeDifferentialsMap f p p' g hcomm ≫
         (relativeDifferentialsIsoSectionwise p').inv := by
   rw [relativeDifferentialsMap_eq_ringedSpace]
@@ -140,11 +142,11 @@ theorem relativeDifferentialsMap_eq_sectionwise (f : X' ⟶ X) (p : X ⟶ S) (p'
 
 /-- **The canonical maps to the differentials over an intermediate space agree.** -/
 theorem toRelativeDifferentials_eq_sectionwise (f : X ⟶ Y) (g : Y ⟶ S) :
-    f.toRelativeDifferentials g =
+    (toRelativeDifferentials f g) =
       (relativeDifferentialsIsoSectionwise (f ≫ g)).hom ≫
         toSectionwiseRelativeDifferentials f g ≫
         (relativeDifferentialsIsoSectionwise f).inv := by
-  have hnat := ((Scheme.Modules.pullbackId X).inv.naturality
+  have hnat := ((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.naturality
     (relativeDifferentialsIsoSectionwise (f ≫ g)).hom).symm
   rw [toRelativeDifferentials,
     relativeDifferentialsMap_eq_sectionwise (𝟙 X) (f ≫ g) f g (Category.id_comp (f ≫ g)),
@@ -179,7 +181,7 @@ morphisms of schemes is an epimorphism; equivalently, the canonical sequence
 this is Stacks Project, Tag 0H79. -/
 @[stacks 01UX "exactness at the right term"]
 theorem toRelativeDifferentials_epi (f : X ⟶ Y) (g : Y ⟶ S) :
-    Epi (f.toRelativeDifferentials g) := by
+    Epi ((toRelativeDifferentials f g)) := by
   rw [toRelativeDifferentials_eq_sectionwise]
   exact epi_comp' inferInstance
     (epi_comp' (toSectionwiseRelativeDifferentials_epi f g) inferInstance)
@@ -194,7 +196,7 @@ Project, Tag 0H79. -/
 @[stacks 01UX "exactness at the middle term"]
 theorem toRelativeDifferentials_exact (f : X ⟶ Y) (g : Y ⟶ S) :
     ∃ h : relativeDifferentialsMap f g (f ≫ g) (𝟙 S) (Category.comp_id (f ≫ g)).symm ≫
-        f.toRelativeDifferentials g = 0,
+        (toRelativeDifferentials f g) = 0,
       (ShortComplex.mk _ _ h).Exact := by
   obtain ⟨hsec, hexact⟩ := toSectionwiseRelativeDifferentials_exact f g
   have hdm := relativeDifferentialsMap_eq_sectionwise f g (f ≫ g) (𝟙 S)
@@ -202,13 +204,13 @@ theorem toRelativeDifferentials_exact (f : X ⟶ Y) (g : Y ⟶ S) :
   have htr := toRelativeDifferentials_eq_sectionwise f g
   have hmono : Mono (relativeDifferentialsIsoSectionwise f).hom := inferInstance
   set c := relativeDifferentialsMap f g (f ≫ g) (𝟙 S) (Category.comp_id (f ≫ g)).symm
-  set t := f.toRelativeDifferentials g
+  set t := (toRelativeDifferentials f g)
   set d := sectionwiseRelativeDifferentialsMap f g (f ≫ g) (𝟙 S)
     (Category.comp_id (f ≫ g)).symm
   set v := toSectionwiseRelativeDifferentials f g
   set e₂ := (relativeDifferentialsIsoSectionwise (f ≫ g)).hom
   set e₃ := (relativeDifferentialsIsoSectionwise f).hom
-  set P := (Scheme.Modules.pullback f).map (relativeDifferentialsIsoSectionwise g).hom
+  set P := (AlgebraicGeometry.Scheme.Modules.pullback f).map (relativeDifferentialsIsoSectionwise g).hom
   have hcomm₁₂ : P ≫ d = c ≫ e₂ := by
     rw [hdm]; simp
   have hcomm₂₃ : e₂ ≫ v = t ≫ e₃ := by
@@ -218,7 +220,7 @@ theorem toRelativeDifferentials_exact (f : X ⟶ Y) (g : Y ⟶ S) :
       Category.assoc, hsec, comp_zero, zero_comp]
   exact ⟨hzero, ShortComplex.exact_of_iso
     (ShortComplex.isoMk
-        ((Scheme.Modules.pullback f).mapIso (relativeDifferentialsIsoSectionwise g))
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).mapIso (relativeDifferentialsIsoSectionwise g))
         (relativeDifferentialsIsoSectionwise (f ≫ g))
         (relativeDifferentialsIsoSectionwise f) hcomm₁₂ hcomm₂₃
       (S₁ := ShortComplex.mk _ _ hzero) (S₂ := ShortComplex.mk d v hsec)).symm hexact⟩
@@ -226,3 +228,4 @@ theorem toRelativeDifferentials_exact (f : X ⟶ Y) (g : Y ⟶ S) :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

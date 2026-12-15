@@ -79,7 +79,7 @@ categories as variables (`Stacks.Duality.compositionChase`, `Stacks.Duality.natu
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -119,13 +119,13 @@ end Chases
 /-! ### Twisted inverse image and derived pullback between Noetherian schemes -/
 
 /-- The source of `Over.mk h` is the source of `h`. -/
-instance isNoetherian_overMk_left {A B : Scheme.{u}} [IsNoetherian A] (h : A ⟶ B) :
-    IsNoetherian (Over.mk h).left :=
-  inferInstanceAs (IsNoetherian A)
+instance isNoetherian_overMk_left {A B : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] (h : A ⟶ B) :
+    AlgebraicGeometry.IsNoetherian (Over.mk h).left :=
+  inferInstanceAs (AlgebraicGeometry.IsNoetherian A)
 
 section Noetherian
 
-variable {A B : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] (h : A ⟶ B)
+variable {A B : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] (h : A ⟶ B)
 
 /-- [Stacks, Tag 08D5] part (1) for a morphism of Noetherian schemes. -/
 theorem noethPush : ∀ (K : quasiCoherentDerivedCategory A) (i : ℤ),
@@ -137,7 +137,7 @@ theorem noethPush : ∀ (K : quasiCoherentDerivedCategory A) (i : ℤ),
 /-- [Stacks, Tag 0A9E] for a morphism of Noetherian schemes. -/
 theorem noethAdj : (quasiCoherentDerivedPushforward h (noethPush h)).IsLeftAdjoint :=
   let : QuasiSeparated h := QuasiSeparated.of_quasiSeparatedSpace h
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward h
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward h
 
 /-- The twisted inverse image `h^×` of a morphism of Noetherian schemes. -/
 abbrev tw : quasiCoherentDerivedCategory B ⥤ quasiCoherentDerivedCategory A :=
@@ -152,7 +152,7 @@ end Noetherian
 
 section NoetherianMaps
 
-variable {A B C : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] [IsNoetherian C]
+variable {A B C : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] [AlgebraicGeometry.IsNoetherian C]
 
 /-- The comparison `(a ≫ b)^× ≅ b^× ⋙ a^×` of [Stacks, Tag 0ATX] for the twisted inverse image,
 between Noetherian schemes. -/
@@ -179,7 +179,7 @@ abbrev pbCompN (a : A ⟶ B) (b : B ⟶ C) : pb b ⋙ pb a ≅ pb (a ≫ b) :=
     (isQuasicoherent_homology_derivedPullback' (a ≫ b))
 
 /-- The identification `(𝟙_A)^× ≅ 𝟭` for a Noetherian scheme. -/
-abbrev idN (A : Scheme.{u}) [IsNoetherian A] : tw (𝟙 A) ≅ 𝟭 _ :=
+abbrev idN (A : Scheme.{u}) [AlgebraicGeometry.IsNoetherian A] : tw (𝟙 A) ≅ 𝟭 _ :=
   twistedInverseImageIdIso A (noethPush (𝟙 A))
 
 /-- The transport along a reflexivity is the identity. -/
@@ -227,8 +227,8 @@ end NoetherianMaps
 
 section BaseChangeN
 
-variable {X' X Y' Y : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] [IsNoetherian Y']
-  [IsNoetherian Y]
+variable {X' X Y' Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y']
+  [AlgebraicGeometry.IsNoetherian Y]
 
 /-- The transformation `ξ` of [Stacks, Tag 0A9K] for a cartesian square of Noetherian schemes. -/
 abbrev xiN {t : X' ⟶ X} {l : X' ⟶ Y'} {r : X ⟶ Y} {b : Y' ⟶ Y} (sq : IsPullback t l r b) :=
@@ -280,13 +280,13 @@ end BaseChangeN
 
 section Coherence
 
-variable {X₁ X₂ Y₁ Y₂ Zs : Scheme.{u}} [IsNoetherian X₁] [IsNoetherian X₂] [IsNoetherian Y₁]
-  [IsNoetherian Y₂] [IsNoetherian Zs]
+variable {X₁ X₂ Y₁ Y₂ Zs : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X₁] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y₁]
+  [AlgebraicGeometry.IsNoetherian Y₂] [AlgebraicGeometry.IsNoetherian Zs]
 
 /-- The cocycle identity of [Stacks, Tag 0ATY] for the twisted inverse image between Noetherian
 schemes. -/
-theorem compN_cocycle {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] [IsNoetherian C]
-    [IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) (K : quasiCoherentDerivedCategory D) :
+theorem compN_cocycle {A B C D : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] [AlgebraicGeometry.IsNoetherian C]
+    [AlgebraicGeometry.IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) (K : quasiCoherentDerivedCategory D) :
     (compN (a ≫ b) c).hom.app K =
       (compN a (b ≫ c)).hom.app K ≫ (tw a).map ((compN b c).hom.app K) ≫
         (compN a b).inv.app ((tw c).obj K) := by
@@ -300,8 +300,8 @@ theorem compN_cocycle {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] [
     (noethPush (a ≫ b)) (noethPush (b ≫ c)) (noethPush (a ≫ b ≫ c)) K
 
 /-- The transport along the associativity of composition is the identity. -/
-theorem congrN_assoc_app {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B]
-    [IsNoetherian C] [IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D)
+theorem congrN_assoc_app {A B C D : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B]
+    [AlgebraicGeometry.IsNoetherian C] [AlgebraicGeometry.IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D)
     (K : quasiCoherentDerivedCategory D) :
     (congrN (Category.assoc a b c).symm).hom.app K = 𝟙 ((tw (a ≫ b ≫ c)).obj K) := by
   simp only [congrN, twistedInverseImageCongrIso, eqToIso.hom, eqToHom_app]
@@ -309,8 +309,8 @@ theorem congrN_assoc_app {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B
 
 /-- The cocycle identity of [Stacks, Tag 0ATY] with the reassociation made explicit, so that no
 two spellings of a triple composite of morphisms of schemes have to be compared. -/
-theorem compN_cocycleR {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] [IsNoetherian C]
-    [IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) (K : quasiCoherentDerivedCategory D) :
+theorem compN_cocycleR {A B C D : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] [AlgebraicGeometry.IsNoetherian C]
+    [AlgebraicGeometry.IsNoetherian D] (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) (K : quasiCoherentDerivedCategory D) :
     (compN a (b ≫ c)).hom.app K ≫ (tw a).map ((compN b c).hom.app K) =
       (congrN (Category.assoc a b c).symm).hom.app K ≫ (compN (a ≫ b) c).hom.app K ≫
         (compN a b).hom.app ((tw c).obj K) := by
@@ -372,8 +372,8 @@ end Coherence
 
 section CongrGeneral
 
-variable {X' X Y' Y : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] [IsNoetherian Y']
-  [IsNoetherian Y]
+variable {X' X Y' Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y']
+  [AlgebraicGeometry.IsNoetherian Y]
 
 /-- **The base change map of [Stacks, Tag 0AA6] along a square whose horizontal edges are replaced
 by equal ones.** -/
@@ -413,8 +413,8 @@ end CongrGeneral
 
 section Stacking
 
-variable {X' X Y' Y Z' Z : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] [IsNoetherian Y']
-  [IsNoetherian Y] [IsNoetherian Z'] [IsNoetherian Z]
+variable {X' X Y' Y Z' Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y']
+  [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z'] [AlgebraicGeometry.IsNoetherian Z]
 
 open scoped CategoryTheory.TwoSquare in
 /-- **[Stacks, Tag 0ATQ] between Noetherian schemes**, for a vertical stack of two cartesian
@@ -438,8 +438,8 @@ theorem bcN_vcomp {k : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {l : Y' ⟶ Y} {
 open scoped CategoryTheory.TwoSquare in
 /-- **[Stacks, Tag 0ATR] between Noetherian schemes**, for a row of two cartesian squares whose
 horizontal edges are open immersions. -/
-theorem bcN_hcomp {Xa Xb Xc Ya Yb Yc : Scheme.{u}} [IsNoetherian Xa] [IsNoetherian Xb]
-    [IsNoetherian Xc] [IsNoetherian Ya] [IsNoetherian Yb] [IsNoetherian Yc]
+theorem bcN_hcomp {Xa Xb Xc Ya Yb Yc : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Xa] [AlgebraicGeometry.IsNoetherian Xb]
+    [AlgebraicGeometry.IsNoetherian Xc] [AlgebraicGeometry.IsNoetherian Ya] [AlgebraicGeometry.IsNoetherian Yb] [AlgebraicGeometry.IsNoetherian Yc]
     {k' : Xa ⟶ Xb} {k : Xb ⟶ Xc} {f'' : Xa ⟶ Ya} {f' : Xb ⟶ Yb} {f : Xc ⟶ Yc}
     {l' : Ya ⟶ Yb} {l : Yb ⟶ Yc} [IsOpenImmersion k'] [IsOpenImmersion k] [IsOpenImmersion l']
     [IsOpenImmersion l] (sq₁ : IsPullback k' f'' f' l') (sq₂ : IsPullback k f' f l) :
@@ -457,31 +457,31 @@ end Stacking
 
 /-- **Derived pullback along an open immersion preserves bounded-below cohomology**: it is exact,
 so its cohomology sheaves are the restrictions of those of the object. -/
-theorem isBoundedBelow_pb_obj {A B : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] (j : A ⟶ B)
+theorem isBoundedBelow_pb_obj {A B : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] (j : A ⟶ B)
     [IsOpenImmersion j] (M : quasiCoherentDerivedCategory B)
     (hM : DerivedCategoryB.IsBoundedBelow M.obj) :
     DerivedCategoryB.IsBoundedBelow ((pb j).obj M).obj := by
   obtain ⟨n₀, h⟩ := hM
-  have := pullback_preservesFiniteLimits_of_isOpenImmersion j
+  have := AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion j
   exact ⟨n₀, fun n hn => ((Scheme.Modules.pullback j).map_isZero (h n hn)).of_iso
     (homologyDerivedPullbackIso j M.obj n).symm⟩
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y Z : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
 
 section Refinement
 
-variable {Xf Yf : FTS S} (h : Xf ⟶ Yf) {j k : CompactificationOf (Over.mk h.left)} (c : j ⟶ k)
+variable {Xf Yf : AlgebraicGeometry.FTS S} (h : Xf ⟶ Yf) {j k : AlgebraicGeometry.CompactificationOf (Over.mk h.left)} (c : j ⟶ k)
 
 /-- `Stacks.Duality.refinementTwistedCompIso` in the spelling of this file. -/
 theorem refinementTwistedCompIso_eq_noeth :
     refinementTwistedCompIso h c =
-      congrN (CompactificationOf.homMap_comp_toBase c).symm ≪≫
-        compN (CompactificationOf.Hom.map c) k.toBase := rfl
+      congrN (AlgebraicGeometry.CompactificationOf.homMap_comp_toBase c).symm ≪≫
+        compN (AlgebraicGeometry.CompactificationOf.Hom.map c) k.toBase := rfl
 
 /-- `Stacks.Duality.refinementBaseChange` in the spelling of this file. -/
-theorem refinementBaseChange_eq_noeth (hc : CompactificationOf.PreservesInterior c) :
+theorem refinementBaseChange_eq_noeth (hc : AlgebraicGeometry.CompactificationOf.PreservesInterior c) :
     refinementBaseChange h c hc =
-      bcN (CompactificationOf.isPullback_of_preservesInterior c hc).flip := rfl
+      bcN (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior c hc).flip := rfl
 
 end Refinement
 
@@ -490,7 +490,7 @@ namespace CompositionData
 variable (D : CompositionData f g)
 
 /-- `U` is Noetherian. -/
-instance : IsNoetherian D.innerSpace := inferInstanceAs (IsNoetherian D.inner.space)
+instance : AlgebraicGeometry.IsNoetherian D.innerSpace := inferInstanceAs (AlgebraicGeometry.IsNoetherian D.inner.space)
 
 /-- `U ⟶ X̄` is an open immersion. -/
 instance : IsOpenImmersion D.innerFst := inferInstanceAs (IsOpenImmersion (pullback.fst _ _))
@@ -595,30 +595,30 @@ end Plus
 
 namespace Hom
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 variable {D₁ D₂ : CompositionData f g} (φ : Hom D₁ D₂)
-  (hb : CompactificationOf.PreservesInterior φ.base)
-  (ho : CompactificationOf.PreservesInterior φ.outerHom)
+  (hb : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.base)
+  (ho : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.outerHom)
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 include ho in
 /-- The square `A` of the source: `X ⟶ U₁` over `X ⟶ U₂`. -/
 theorem sqA : IsPullback D₁.innerImmersion (𝟙 X.left) φ.innerMap D₂.innerImmersion :=
-  (CompactificationOf.isPullback_of_preservesInterior φ.innerHom
+  (isPullback_of_preservesInterior φ.innerHom
     (φ.preservesInterior_innerHom ho)).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 include ho in
 /-- The square `E` of the source: `X ⟶ X̄₁` over `X ⟶ X̄₂`. -/
 theorem sqE : IsPullback D₁.topImm (𝟙 X.left) φ.top D₂.topImm :=
-  (CompactificationOf.isPullback_of_preservesInterior φ.outerHom ho).flip
+  (isPullback_of_preservesInterior φ.outerHom ho).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 include hb in
 /-- The square `D` of the source: `Y ⟶ Ȳ₁` over `Y ⟶ Ȳ₂`. -/
 theorem sqD : IsPullback D₁.baseImm (𝟙 Y.left) (Hom.map φ.base) D₂.baseImm :=
-  (CompactificationOf.isPullback_of_preservesInterior φ.base hb).flip
+  (isPullback_of_preservesInterior φ.base hb).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 include hb in
@@ -649,13 +649,13 @@ theorem hq' : D₁.innerSnd ≫ 𝟙 Y.left = φ.innerMap ≫ D₂.innerSnd :=
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The right vertical edges of the two stacks of the source agree. -/
-theorem hp' : D₁.top.toBase ≫ CompactificationOf.Hom.map φ.base = φ.top ≫ D₂.top.toBase :=
+theorem hp' : D₁.top.toBase ≫ Hom.map φ.base = φ.top ≫ D₂.top.toBase :=
   φ.top_comp_toBase.symm
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The structure morphism of `X̄₁` over `Z` factors through `X̄₂`. -/
 theorem hk : D₁.top.toBase ≫ D₁.base.toBase = φ.top ≫ D₂.top.toBase ≫ D₂.base.toBase :=
-  (CompactificationOf.homMap_comp_toBase φ.outerHom).symm
+  (homMap_comp_toBase φ.outerHom).symm
 
 /-- The comparison `ā₁ ≅ ā₂ ⋙ c̄` for the compactifications of `f ≫ g`. -/
 abbrev eK : tw (D₁.top.toBase ≫ D₁.base.toBase) ≅
@@ -663,9 +663,9 @@ abbrev eK : tw (D₁.top.toBase ≫ D₁.base.toBase) ≅
   congrN φ.hk ≪≫ compN φ.top (D₂.top.toBase ≫ D₂.base.toBase)
 
 /-- The comparison for the compactifications of `g`. -/
-abbrev eB : tw D₁.base.toBase ≅ tw D₂.base.toBase ⋙ tw (CompactificationOf.Hom.map φ.base) :=
-  congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-    compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase
+abbrev eB : tw D₁.base.toBase ≅ tw D₂.base.toBase ⋙ tw (Hom.map φ.base) :=
+  congrN (homMap_comp_toBase φ.base).symm ≪≫
+    compN (Hom.map φ.base) D₂.base.toBase
 
 /-- The comparison for the compactifications of `f`. -/
 abbrev eQ : tw D₁.innerSnd ≅ tw D₂.innerSnd ⋙ tw φ.innerMap :=
@@ -688,12 +688,12 @@ include hb in
 `Stacks.Duality.compositionChase`, from [Stacks, Tag 0ATQ]. -/
 theorem h₃ (N : quasiCoherentDerivedCategory D₂.base.space) :
     (bcO (D₁.isPullback_innerFst.paste_vert (φ.sqD hb))).app N =
-      (pb D₁.innerFst).map ((compN D₁.top.toBase (CompactificationOf.Hom.map φ.base)).hom.app N) ≫
-        D₁.baseChange.app ((tw (CompactificationOf.Hom.map φ.base)).obj N) ≫
+      (pb D₁.innerFst).map ((compN D₁.top.toBase (Hom.map φ.base)).hom.app N) ≫
+        D₁.baseChange.app ((tw (Hom.map φ.base)).obj N) ≫
           (tw D₁.innerSnd).map ((bcO (φ.sqD hb)).app N) ≫
             (compN D₁.innerSnd (𝟙 Y.left)).inv.app ((pb D₂.baseImm).obj N) :=
   stackChase (bcO (φ.sqD hb)) D₁.baseChange
-    (compN D₁.top.toBase (CompactificationOf.Hom.map φ.base))
+    (compN D₁.top.toBase (Hom.map φ.base))
     (compN D₁.innerSnd (𝟙 Y.left)) _ (bcN_vcomp D₁.isPullback_innerFst (φ.sqD hb)) N
 
 include hb in
@@ -711,14 +711,14 @@ theorem h₅ (K : quasiCoherentDerivedCategory Z.left) :
     (congrN φ.hk ≪≫ compN φ.top (D₂.top.toBase ≫ D₂.base.toBase)).hom.app K ≫
         (tw φ.top).map ((compN D₂.top.toBase D₂.base.toBase).hom.app K) =
       (compN D₁.top.toBase D₁.base.toBase).hom.app K ≫
-        (tw D₁.top.toBase).map ((congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-          compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase).hom.app K) ≫
-        (compN D₁.top.toBase (CompactificationOf.Hom.map φ.base)).inv.app
+        (tw D₁.top.toBase).map ((congrN (homMap_comp_toBase φ.base).symm ≪≫
+          compN (Hom.map φ.base) D₂.base.toBase).hom.app K) ≫
+        (compN D₁.top.toBase (Hom.map φ.base)).inv.app
           ((tw D₂.base.toBase).obj K) ≫
           (congrN φ.hp').hom.app ((tw D₂.base.toBase).obj K) ≫
             (compN φ.top D₂.top.toBase).hom.app ((tw D₂.base.toBase).obj K) :=
-  compN_square D₁.top.toBase D₂.top.toBase φ.top (CompactificationOf.Hom.map φ.base)
-    D₁.base.toBase D₂.base.toBase (CompactificationOf.homMap_comp_toBase φ.base) φ.hp' φ.hk K
+  compN_square D₁.top.toBase D₂.top.toBase φ.top (Hom.map φ.base)
+    D₁.base.toBase D₂.base.toBase (homMap_comp_toBase φ.base) φ.hp' φ.hk K
 
 /-- The hypothesis `h₆` of `Stacks.Duality.compositionChase`, from `Stacks.Duality.compN_unit`. -/
 theorem h₆ (M : quasiCoherentDerivedCategory Y.left) :
@@ -748,19 +748,19 @@ theorem chase (K : quasiCoherentDerivedCategory Z.left) :
           (idN X.left).hom.app ((pb D₂.innerImmersion).obj ((tw D₂.innerSnd).obj
             ((pb D₁.baseImm).obj ((tw D₁.base.toBase).obj K))))) ≫
         (pb D₂.innerImmersion).map ((tw D₂.innerSnd).map
-          ((pb D₁.baseImm).map ((congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-              compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase).hom.app K) ≫
+          ((pb D₁.baseImm).map ((congrN (homMap_comp_toBase φ.base).symm ≪≫
+              compN (Hom.map φ.base) D₂.base.toBase).hom.app K) ≫
             (bcO (φ.sqD hb)).app ((tw D₂.base.toBase).obj K) ≫
               (idN Y.left).hom.app ((pb D₂.baseImm).obj ((tw D₂.base.toBase).obj K)))) := by
   rw [D₁.compMap_app, D₂.compMap_app]
   exact compositionChase (compN D₁.top.toBase D₁.base.toBase) (compN D₂.top.toBase D₂.base.toBase)
     D₁.restrictCompIso D₂.restrictCompIso D₁.baseChange D₂.baseChange
     (congrN φ.hk ≪≫ compN φ.top (D₂.top.toBase ≫ D₂.base.toBase)) (bcO (φ.sqE ho)) (idN X.left)
-    (congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-      compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb)) (idN Y.left)
+    (congrN (homMap_comp_toBase φ.base).symm ≪≫
+      compN (Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb)) (idN Y.left)
     (congrN φ.innerMap_snd.symm ≪≫ compN φ.innerMap D₂.innerSnd) (bcO (φ.sqA ho)) (bcO (φ.sqF hb))
     (compN φ.top D₂.top.toBase) (compN φ.innerMap D₂.innerSnd)
-    (compN D₁.top.toBase (CompactificationOf.Hom.map φ.base)) (compN D₁.innerSnd (𝟙 Y.left))
+    (compN D₁.top.toBase (Hom.map φ.base)) (compN D₁.innerSnd (𝟙 Y.left))
     (congrN φ.hp') (congrN φ.hq') (bcO ((φ.sqF hb).paste_vert D₂.isPullback_innerFst))
     (bcO (D₁.isPullback_innerFst.paste_vert (φ.sqD hb))) (φ.h₁ hb ho) (φ.h₂ hb) (φ.h₃ hb)
     (φ.h₄ hb) φ.h₅ φ.h₆ K
@@ -771,8 +771,8 @@ end CompositionData
 
 section RefinementShape
 
-variable {Xf Yf : FTS S} (h : Xf ⟶ Yf) {j k : CompactificationOf (Over.mk h.left)} (c : j ⟶ k)
-  (hc : CompactificationOf.PreservesInterior c)
+variable {Xf Yf : AlgebraicGeometry.FTS S} (h : Xf ⟶ Yf) {j k : AlgebraicGeometry.CompactificationOf (Over.mk h.left)} (c : j ⟶ k)
+  (hc : AlgebraicGeometry.CompactificationOf.PreservesInterior c)
 
 /-- The comparison `α_c` of [Stacks, Tag 0AA0] has the shape `Stacks.Duality.alphaShape`. -/
 theorem refinementIso_eq_alphaShape [hβ : IsIso (refinementBaseChangePlus h c hc)] :
@@ -790,8 +790,8 @@ namespace CompositionData
 namespace Hom
 
 variable {D₁ D₂ : CompositionData f g} (φ : Hom D₁ D₂)
-  (hb : CompactificationOf.PreservesInterior φ.base)
-  (ho : CompactificationOf.PreservesInterior φ.outerHom)
+  (hb : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.base)
+  (ho : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.outerHom)
 
 /-- The comparison of twisted inverse images of `α_E`, in the spelling of this file. -/
 theorem refinementTwistedCompIso_outer :
@@ -815,8 +815,8 @@ theorem naturality :
         (alphaNat (congrN φ.innerMap_snd.symm ≪≫ compN φ.innerMap D₂.innerSnd) (bcO (φ.sqA ho))
           (idN X.left)) ≫
         Functor.whiskerRight
-          (alphaNat (congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-            compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb))
+          (alphaNat (congrN (AlgebraicGeometry.CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
+            compN (AlgebraicGeometry.CompactificationOf.Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb))
           (idN Y.left)) (tw D₂.innerSnd ⋙ pb D₂.innerImmersion) :=
   naturalityShape _ _ _ _ _ _ _ _ D₁.compMap D₂.compMap (φ.chase hb ho)
 
@@ -825,8 +825,8 @@ include hb in
 theorem refinementIso_base_hom [IsIso (refinementBaseChangePlus g φ.base hb)] :
     (refinementIso g φ.base hb).hom =
       Functor.whiskerLeft (ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Z.left))
-        (alphaNat (congrN (CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
-            compN (CompactificationOf.Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb))
+        (alphaNat (congrN (AlgebraicGeometry.CompactificationOf.homMap_comp_toBase φ.base).symm ≪≫
+            compN (AlgebraicGeometry.CompactificationOf.Hom.map φ.base) D₂.base.toBase) (bcO (φ.sqD hb))
           (idN Y.left)) := by
   rw [refinementIso_eq_alphaShape, alphaShape_hom]
   rfl
@@ -859,7 +859,7 @@ end CompositionData
 /-- **`g^!` maps `D⁺_QCoh(𝒪_Z)` into `D⁺_QCoh(𝒪_Y)`**: the twisted inverse image of the proper
 structure morphism of a compactification preserves bounded-below cohomology by
 [Stacks, Tag 0A9I], and so does derived pullback along its open immersion, which is exact. -/
-theorem isBoundedBelow_compactificationUpperShriek_obj (j : CompactificationOf (Over.mk g.left))
+theorem isBoundedBelow_compactificationUpperShriek_obj (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
     (K : quasiCoherentDerivedCategoryPlusAtModel Z.left) :
     DerivedCategoryB.IsBoundedBelow ((compactificationUpperShriek g j).obj K).obj :=
   isBoundedBelow_pb_obj j.immersion _
@@ -898,8 +898,8 @@ theorem compIso_hom : (D.compIso).hom =
 namespace Hom
 
 variable {D₁ D₂ : CompositionData f g} (φ : Hom D₁ D₂)
-  (hb : CompactificationOf.PreservesInterior φ.base)
-  (ho : CompactificationOf.PreservesInterior φ.outerHom)
+  (hb : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.base)
+  (ho : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.outerHom)
 
 /-- The comparison `α_D` of [Stacks, Tag 0AA0] for the compactifications of `g`, read in
 `D⁺_QCoh(𝒪_Y)`. -/
@@ -987,7 +987,7 @@ theorem compIso_independent (D₁ D₂ : CompositionData f g) :
   have n₁ := (domFst D₁ D₂).compIso_naturality hp₁.1 hp₁.2
   have n₂ := (domSnd D₁ D₂).compIso_naturality hp₂.1 hp₂.2
   rw [independenceShape _ _ _ _ _ _ _ _ _ n₁ n₂]
-  have coh := fun {Xf Yf : FTS S} (h : Xf ⟶ Yf) =>
+  have coh := fun {Xf Yf : AlgebraicGeometry.FTS S} (h : Xf ⟶ Yf) =>
     coherent_eq_symm_trans (compactificationUpperShriekIso h)
       (compactificationUpperShriekIso_refl h) (compactificationUpperShriekIso_trans h)
   have ha : (refinementIso (f ≫ g) (domFst D₁ D₂).outerHom hp₁.2).symm ≪≫
@@ -1030,7 +1030,7 @@ end CompositionData
 section Canonical
 
 /-- `g^! : D⁺_QCoh(𝒪_Z) ⥤ D⁺_QCoh(𝒪_Y)` of a compactification `i` of `g`. -/
-abbrev upperShriekPlusAtModel (i : CompactificationOf (Over.mk g.left)) :
+abbrev upperShriekPlusAtModel (i : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     quasiCoherentDerivedCategoryPlusAtModel Z.left ⥤
       quasiCoherentDerivedCategoryPlusAtModel Y.left :=
   (isBoundedBelowQuasiCoherentAtModel Y.left).lift (compactificationUpperShriek g i)
@@ -1044,7 +1044,7 @@ def CompositionData.compIsoAPI (D : CompositionData f g) :
   D.compIso
 
 /-- The comparison of `g^!` read in `D⁺_QCoh(𝒪_Y)`. -/
-abbrev basePlusIsoAPI (i i' : CompactificationOf (Over.mk g.left)) :
+abbrev basePlusIsoAPI (i i' : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     upperShriekPlusAtModel i ≅ upperShriekPlusAtModel i' :=
   liftIsoOf _ (isBoundedBelow_compactificationUpperShriek_obj i)
     (isBoundedBelow_compactificationUpperShriek_obj i') (compactificationUpperShriekIso g i i')
@@ -1076,8 +1076,8 @@ choice of compactifications whose compactification of `Y` is `i` (that one exist
   Stacks.Duality.upperShriekCompIsoAtModel_naturality says it is compatible with the comparisons \
   of Stacks 0AA0 in all three compactifications. The compactifications are arguments, as in Stacks \
   0AA0; that they exist is Stacks 0F41"]
-def upperShriekCompIsoAtModel (k : CompactificationOf (Over.mk (f ≫ g).left))
-    (j : CompactificationOf (Over.mk f.left)) (i : CompactificationOf (Over.mk g.left)) :
+def upperShriekCompIsoAtModel (k : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     compactificationUpperShriek (f ≫ g) k ≅
       upperShriekPlusAtModel i ⋙ compactificationUpperShriek f j :=
   compactificationUpperShriekIso (f ≫ g) k (CompositionData.ofCompactifications k i).outer ≪≫
@@ -1086,8 +1086,8 @@ def upperShriekCompIsoAtModel (k : CompactificationOf (Over.mk (f ≫ g).left))
         (compactificationUpperShriekIso f (CompositionData.ofCompactifications k i).inner j)
 
 /-- The comparisons of [Stacks, Tag 0AA0] are inverse to each other. -/
-theorem coherent_symm {Xf Yf : FTS S} (h : Xf ⟶ Yf)
-    (j k : CompactificationOf (Over.mk h.left)) :
+theorem coherent_symm {Xf Yf : AlgebraicGeometry.FTS S} (h : Xf ⟶ Yf)
+    (j k : AlgebraicGeometry.CompactificationOf (Over.mk h.left)) :
     (compactificationUpperShriekIso h j k).symm = compactificationUpperShriekIso h k j := by
   rw [coherent_eq_symm_trans (compactificationUpperShriekIso h)
       (compactificationUpperShriekIso_refl h) (compactificationUpperShriekIso_trans h) j k j,
@@ -1111,8 +1111,8 @@ theorem upperShriekCompIsoAtModel_choice (D : CompositionData f g) :
 /-- **The canonical isomorphism is compatible with the comparisons of [Stacks, Tag 0AA0]** in all
 three compactifications: changing the compactification of `g ∘ f` before, or those of `f` and of
 `g` after, gives the same isomorphism. -/
-theorem upperShriekCompIsoAtModel_naturality (k k' : CompactificationOf (Over.mk (f ≫ g).left))
-    (j j' : CompactificationOf (Over.mk f.left)) (i i' : CompactificationOf (Over.mk g.left)) :
+theorem upperShriekCompIsoAtModel_naturality (k k' : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
+    (j j' : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i i' : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     compactificationUpperShriekIso (f ≫ g) k k' ≪≫ upperShriekCompIsoAtModel k' j' i' =
       upperShriekCompIsoAtModel k j i ≪≫
         NatIso.hcomp (basePlusIsoAPI i i') (compactificationUpperShriekIso f j j') :=
@@ -1140,8 +1140,8 @@ all three compactifications — so it is independent of the choices made. The fa
   compactifications themselves, which are arguments as in Stacks 0AA0 (their existence is Stacks \
   0F41)"]
 theorem exists_canonical_upperShriekCompIso :
-    ∃ e : ∀ (k : CompactificationOf (Over.mk (f ≫ g).left))
-        (j : CompactificationOf (Over.mk f.left)) (i : CompactificationOf (Over.mk g.left)),
+    ∃ e : ∀ (k : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
+        (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : AlgebraicGeometry.CompactificationOf (Over.mk g.left)),
         compactificationUpperShriek (f ≫ g) k ≅ upperShriekPlusAtModel i ⋙
             compactificationUpperShriek f j,
       (∀ D : CompositionData f g, e D.outer D.inner D.base = D.compIsoAPI) ∧

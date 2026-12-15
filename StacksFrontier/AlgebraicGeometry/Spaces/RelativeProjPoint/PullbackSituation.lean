@@ -61,16 +61,18 @@ over `U` are the global sections of the pullback of `ℳ` along the composite, w
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An étale chart `U = (V, u)` of `X'` is the image of the identity chart of `V` under
 postcomposition with `u`. -/
@@ -88,7 +90,7 @@ of `X'` the sections of `g^*ℳ` over it are the global sections of the pullback
 scheme point `u ≫ g` of `X`, by Stacks 03LW and the composition law of pullbacks, and those are
 bounded by `AlgebraicGeometry.Space.exists_mk_modulePullback_sections_le`. -/
 theorem hasCardinalLT_modulePullback_sections {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hbound : ∀ U : (SmallEtale B S hS X.obj)ᵒᵖ, HasCardinalLT (M.val.obj U) B.cutoff)
     (U : (SmallEtale B S hS X'.obj)ᵒᵖ) :
     HasCardinalLT (((modulePullback B S hS g).obj M).val.obj U) B.cutoff := by
@@ -181,3 +183,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

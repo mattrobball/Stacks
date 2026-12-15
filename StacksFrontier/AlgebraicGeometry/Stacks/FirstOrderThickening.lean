@@ -52,16 +52,18 @@ the property being tested here is a property of a *subfunctor of the target*, no
 * [Stacks Project, Tag 03YK](https://stacks.math.columbia.edu/tag/03YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒳' : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0BPQ.** A closed immersion `i : 𝒳 ⟶ 𝒳'` of algebraic stacks over `S` exhibits `𝒳'`
@@ -79,9 +81,9 @@ abbrev IsFirstOrderThickening (i : 𝒳 ⟶ 𝒳') : Prop :=
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒳'.val.val.p y
-          (CatFiberedInGroupoids.homFunctor i.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒳'.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsFirstOrderThickening B S hS
         ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩
         (Subfunctor.range
@@ -92,3 +94,4 @@ abbrev IsFirstOrderThickening (i : 𝒳 ⟶ 𝒳') : Prop :=
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

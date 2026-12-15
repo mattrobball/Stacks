@@ -52,11 +52,13 @@ its integral closure.  Several such factors may lie over the same maximal ideal 
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁ uR
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A ring is a nonempty finite product of finite field extensions of `K`. -/
 abbrev IsNonemptyFiniteProductOfFiniteFieldExtensions
@@ -1003,3 +1005,4 @@ theorem integralClosures_after_finite_fraction_field_extension
       φ, hφ, inferInstance, fun x => Localization.localRingHom_to_map p q _ rfl x⟩
 
 end IsDiscreteValuationRing
+end Stacks

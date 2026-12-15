@@ -136,7 +136,7 @@ noncomputable def freeTensorFreeIso (I K : Type w) :
       (fun _ : I => _root_.SheafOfModules.unit (Stacks.commRingSheafToRingSheaf Osharp)) ≪≫
     Sigma.mapIso (fun _ : I => Stacks.TensorCoherence.tensorSheafUnitIso
       (_root_.SheafOfModules.free (R := Stacks.commRingSheafToRingSheaf Osharp) K)) ≪≫
-    _root_.SheafOfModules.freeSigmaIso (fun _ : I => K) ≪≫
+    freeSigmaIso (fun _ : I => K) ≪≫
     (_root_.SheafOfModules.freeFunctor).mapIso (Equiv.sigmaEquivProd I K).toIso
 
 /-- **The tensor product of two sheaves of modules isomorphic to free ones is free**, on the
@@ -182,7 +182,7 @@ private theorem exists_finite_nonempty_tensor_iso_free_of_finite
 `M₂` and `M₁` are isomorphic to finite free sheaves of modules. The object is spelled as
 `SheafOfModules.GradedAlgebra.presentationShortComplex_X₁` gives it. -/
 theorem exists_finite_nonempty_iso_free_tensor_symmetricPower (k : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+    (A : TensorExteriorSymmetricAlgebras J F)
     {M₂ : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (I₂ I₁ : Type w) [Finite I₂] [Finite I₁]
     (e₂ : M₂ ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I₂)
@@ -197,7 +197,7 @@ theorem exists_finite_nonempty_iso_free_tensor_symmetricPower (k : ℕ)
 /-- **The first term `M₂ ⊗ ⋀^k(M₁)` of the exterior sequence of Tag 01CJ is free of finite
 rank** when `M₂` and `M₁` are isomorphic to finite free sheaves of modules. -/
 theorem exists_finite_nonempty_iso_free_tensor_exteriorPower (k : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+    (A : TensorExteriorSymmetricAlgebras J F)
     {M₂ : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (I₂ I₁ : Type w) [Finite I₂] [Finite I₁]
     (e₂ : M₂ ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I₂)

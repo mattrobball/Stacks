@@ -72,9 +72,10 @@ clause is therefore proved for a surjective `φ`.
 * [Stacks Project, Tag 0A7U](https://stacks.math.columbia.edu/tag/0A7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -94,11 +95,11 @@ the Ext group needs. -/
 noncomputable def extremalExtLinearEquiv {A : Type u} [CommRing A]
     (X Y : DerivedCategory (ModuleCat.{u} A)) (a b n a' : ℤ) [X.IsLE a] [Y.IsGE b]
     (ha' : n + a = a') (hab : a' ≤ b) :
-    DerivedCategory.Ext X Y n ≃ₗ[A]
+    CategoryTheory.DerivedCategory.Ext X Y n ≃ₗ[A]
       (((DerivedCategory.homologyFunctor (ModuleCat.{u} A) a).obj X) →ₗ[A]
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) a').obj Y)) :=
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0
-  let f : DerivedCategory.Ext X Y n →ₗ[A]
+  let f : CategoryTheory.DerivedCategory.Ext X Y n →ₗ[A]
       (((DerivedCategory.homologyFunctor (ModuleCat.{u} A) a).obj X) ⟶
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) a').obj Y)) :=
     { toFun := fun g => (H.shiftMap g a a' ha' :
@@ -220,14 +221,14 @@ theorem propertySkModule_of_linearEquiv_extremalExt {A : Type u} [CommRing A] [I
     (hX : Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) a).obj X))
     (han : n + a ≤ -(d : ℤ))
     {N : Type u} [AddCommGroup N] [Module A N] [Module.Finite A N]
-    (e : N ≃ₗ[A] DerivedCategory.Ext X K n) :
+    (e : N ≃ₗ[A] CategoryTheory.DerivedCategory.Ext X K n) :
     PropertySkModule A N 2 := by
   have : K.IsGE (-(d : ℤ)) := isGE_of_isNormalizedDualizingComplex K hK d hd
   have : Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (n + a)).obj K) :=
     hK.1.finiteCohomology _
   let eExt := extremalExtLinearEquiv X K a (-(d : ℤ)) n (n + a) rfl han
-  have : Module.Finite A (DerivedCategory.Ext X K n) := Module.Finite.equiv eExt.symm
+  have : Module.Finite A (CategoryTheory.DerivedCategory.Ext X K n) := Module.Finite.equiv eExt.symm
   exact propertySkModule_of_linearEquiv e 2
     (propertySkModule_of_linearEquiv eExt 2
       (propertySkModule_linearMap_homology_of_le K hK d hd _ (n + a) han))
@@ -268,7 +269,7 @@ theorem propertySkModule_of_linearEquiv_extremalExt_upperShriek
     (han : n + a ≤ -(d : ℤ))
     {N : Type u} [AddCommGroup N] [Module (Localization.AtPrime m) N]
     [Module.Finite (Localization.AtPrime m) N]
-    (e : N ≃ₗ[Localization.AtPrime m] DerivedCategory.Ext X
+    (e : N ≃ₗ[Localization.AtPrime m] CategoryTheory.DerivedCategory.Ext X
       ((StacksDraft.PseudoCoherence.derivedExtensionScalars
         (algebraMap A (Localization.AtPrime m))).obj (p.upperShriekFunctor.{u, u}.obj K)) n) :
     PropertySkModule (Localization.AtPrime m) N 2 :=
@@ -279,3 +280,4 @@ theorem propertySkModule_of_linearEquiv_extremalExt_upperShriek
 end Dualizing
 
 end
+end Stacks

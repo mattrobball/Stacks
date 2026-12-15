@@ -41,11 +41,13 @@ member of the bind.
 * [Stacks Project, Tag 06DV](https://stacks.math.columbia.edu/tag/06DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ u₂ u₃ u₄ v₁ v₂
 
@@ -64,7 +66,7 @@ theorem locallyEssSurjOnFibers_comp_iff
     {p : X ⥤ D} {q : Y ⥤ D} {r : Z ⥤ D}
     (hq : q.IsFibered) (hr : r.IsFibered)
     {F : X ⥤ Y} {G : Y ⥤ Z}
-    (hF : p.IsFibredOneMorphism q F) (hG : q.IsFibredOneMorphism r G)
+    (hF : (IsFibredOneMorphism p q F)) (hG : (IsFibredOneMorphism q r G))
     (J : GrothendieckTopology D)
     (hess : Functor.LocallyEssSurjOnFibers hq hF.comp_eq J) :
     Functor.LocallyEssSurjOnFibers hr (hF.comp hG).comp_eq J ↔
@@ -135,10 +137,11 @@ noncomputable def fiberIsoPullbackFiber {𝒮 : Type u₁} [Category.{v₁} 𝒮
   have := hψ
   have hbase : f = (Iso.refl V).hom ≫ f := by simp
   refine Fiber.isoMk
-    (IsStronglyCartesian.domainIsoOfBaseIso p hbase (IsPreFibered.pullbackMap x.property f) ψ) ?_
-  rw [IsStronglyCartesian.domainIsoOfBaseIso_hom p hbase (IsPreFibered.pullbackMap x.property f) ψ]
-  simpa using IsStronglyCartesian.map_isHomLift p f (IsPreFibered.pullbackMap x.property f) hbase ψ
+    (Functor.IsStronglyCartesian.domainIsoOfBaseIso p hbase (Functor.IsPreFibered.pullbackMap x.property f) ψ) ?_
+  rw [Functor.IsStronglyCartesian.domainIsoOfBaseIso_hom p hbase (Functor.IsPreFibered.pullbackMap x.property f) ψ]
+  simpa using Functor.IsStronglyCartesian.map_isHomLift p f (Functor.IsPreFibered.pullbackMap x.property f) hbase ψ
 
 end CategoryTheory.Functor
 
 end
+end Stacks

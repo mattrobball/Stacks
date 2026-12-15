@@ -21,9 +21,10 @@ the image of a morphism `I ⟶ W`, then every morphism `F X ⟶ F Z` is, after p
 * `CategoryTheory.exists_map_whiskerRight_leftUnitor_comp_eq_map`: the lifting statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open _root_.CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory
 
@@ -83,3 +84,4 @@ def Functor.monoidalCompOf {C' D' E' : Type*} [Category C'] [Category D'] [Categ
 end CategoryTheory
 
 end
+end Stacks

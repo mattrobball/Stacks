@@ -54,13 +54,15 @@ image subsheaf needs it, exactly as in the ringed-sites
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -122,3 +124,4 @@ instance isFiniteType_inverseImageIdealSheaf_of_instance [I.toSheafOfModules.IsF
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

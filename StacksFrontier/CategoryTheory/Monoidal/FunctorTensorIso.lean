@@ -22,6 +22,7 @@ isomorphisms, is a natural isomorphism `F(T_C(Q, P)) ≅ T_D(F Q, F P)` of funct
   `(P, Q)` is `F(eC) ≫ δ F Q P ≫ eD⁻¹`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Functor.OplaxMonoidal
@@ -29,6 +30,7 @@ open CategoryTheory MonoidalCategory Functor.OplaxMonoidal
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.Monoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.Monoidal
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
@@ -37,7 +39,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 /-- The component at `(P, Q)` of `swapTensorIso`: `F(T_C(Q, P)) ≅ T_D(F Q, F P)`. -/
 abbrev swapTensorIsoApp (P Q : C) :
     F.obj ((TC.obj Q).obj P) ≅ (TD.obj (F.obj Q)).obj (F.obj P) :=
-  F.mapIso ((eC.app Q).app P) ≪≫ (μIso F Q P).symm ≪≫ (eD.symm.app (F.obj Q)).app (F.obj P)
+  F.mapIso ((eC.app Q).app P) ≪≫ (Functor.Monoidal.μIso F Q P).symm ≪≫ (eD.symm.app (F.obj Q)).app (F.obj P)
 
 /-- The isomorphisms `swapTensorIsoApp F eC eD P Q` are natural in `P` and `Q`. -/
 lemma swapTensorIsoApp_naturality {P P' Q Q' : C} (p : P ⟶ P') (q : Q ⟶ Q') :
@@ -54,7 +56,7 @@ lemma swapTensorIsoApp_naturality {P P' Q Q' : C} (p : P ⟶ P') (q : Q ⟶ Q') 
   have hD₂ : (eD.inv.app (F.obj Q')).app (F.obj P) ≫ (TD.obj (F.obj Q')).map (F.map p) =
       F.obj Q' ◁ F.map p ≫ (eD.inv.app (F.obj Q')).app (F.obj P') :=
     ((eD.inv.app (F.obj Q')).naturality (F.map p)).symm
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Iso.app_hom, μIso_inv,
+  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Iso.app_hom, Functor.Monoidal.μIso_inv,
     Category.assoc]
   rw [reassoc_of% hD₁, hD₂, ← F.map_comp_assoc, Category.assoc, hC₂,
     reassoc_of% hC₁, F.map_comp_assoc, F.map_comp_assoc, ← δ_natural_right_assoc,
@@ -65,8 +67,8 @@ tensorator `δ` of `F`, conjugated by `eC : T_C ≅ curriedTensor C` and
 `eD : T_D ≅ curriedTensor D`, as a natural isomorphism `F(T_C(Q, P)) ≅ T_D(F Q, F P)` of functors
 of `(P, Q) ∈ C × C`. -/
 def swapTensorIso :
-    Prod.swap C C ⋙ Functor.uncurry.obj TC ⋙ F ≅
-      F.prod F ⋙ Prod.swap D D ⋙ Functor.uncurry.obj TD :=
+    CategoryTheory.Prod.swap C C ⋙ Functor.uncurry.obj TC ⋙ F ≅
+      F.prod F ⋙ CategoryTheory.Prod.swap D D ⋙ Functor.uncurry.obj TD :=
   NatIso.ofComponents (fun PQ ↦ swapTensorIsoApp F eC eD PQ.1 PQ.2)
     (fun {_ _} pq ↦ swapTensorIsoApp_naturality F eC eD pq.1 pq.2)
 
@@ -80,3 +82,4 @@ lemma swapTensorIso_hom_app (P Q : C) :
 end CategoryTheory.Functor.Monoidal
 
 end
+end Stacks

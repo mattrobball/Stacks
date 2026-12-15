@@ -176,7 +176,7 @@ theorem isCoherent_of_basis (M : SheafOfModules.{u} R) [M.IsFiniteType] (P : Ope
     (hbasis : ∀ (W : Opens X) (x : X), x ∈ W → ∃ V, P V ∧ x ∈ V ∧ V ≤ W)
     (hP : ∀ (V : Opens X), P V → ∀ (B : Type u) (_ : Finite B)
       (ψ : (free B : SheafOfModules.{u} (R.over V)) ⟶ M.over V), (kernel ψ).IsFiniteType) :
-    _root_.SheafOfModules.IsCoherent M where
+    Root.SheafOfModules.IsCoherent M where
   isFiniteType := inferInstance
   kernel_isFiniteType U _A hA φ :=
     have := hA

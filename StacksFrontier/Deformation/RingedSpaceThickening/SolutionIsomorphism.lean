@@ -94,9 +94,10 @@ spaces by definition.
 * [Stacks Project, Tag 05QB](https://stacks.math.columbia.edu/tag/05QB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -413,3 +414,4 @@ lemma isomorphic_refl (Q : DeformationSolution t ht f G c) : Isomorphic Q Q :=
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

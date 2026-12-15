@@ -80,11 +80,12 @@ followed by [Stacks, Tag 0FNT].
 * [Stacks Project, Tag 068W](https://stacks.math.columbia.edu/tag/068W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -145,7 +146,7 @@ direct sum of its shifted cohomology modules by [Stacks, Tag 0GM4]. -/
 theorem nonempty_iso_of_isInvertible_of_homology_iso {B : Type u} [CommRing B]
     (X Y : DerivedCategory (ModuleCat.{u} B))
     (hY : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible Y)
+      CategoryTheory.MonoidalCategory.IsInvertible Y)
     (h : ∀ i : ℤ, Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj X ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj Y)) :
     Nonempty (X ≅ Y) := by
@@ -189,10 +190,10 @@ private theorem nonempty_iso_relativeDualizing_baseChange_of_isInvertible {R A :
     (hflat : (algebraMap R A).Flat) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       (TensorProduct R R' A)).choose
-    (MonoidalCategory.IsInvertible ((totalDerivedExtensionScalars.{u, u, u}
+    (CategoryTheory.MonoidalCategory.IsInvertible ((totalDerivedExtensionScalars.{u, u, u}
           (Algebra.TensorProduct.includeRight :
             A →ₐ[R] TensorProduct R R' A).toRingHom).functor.obj (relativeDualizing p)) ∨
-      MonoidalCategory.IsInvertible (relativeDualizing (p.baseChange (R' := R')))) →
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizing (p.baseChange (R' := R')))) →
     Nonempty ((totalDerivedExtensionScalars.{u, u, u}
           (Algebra.TensorProduct.includeRight :
             A →ₐ[R] TensorProduct R R' A).toRingHom).functor.obj (relativeDualizing p) ≅
@@ -310,7 +311,7 @@ private theorem exists_finrank_derivedFibre_relativeDualizing {R A : Type u} [Co
   have : IsNoetherianRing (q.Fiber A) := isNoetherianRing_baseChange q.ResidueField p
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     (q.Fiber A)).choose
-  have hInvFibre : MonoidalCategory.IsInvertible
+  have hInvFibre : CategoryTheory.MonoidalCategory.IsInvertible
       (relativeDualizing (p.baseChange (R' := q.ResidueField))) :=
     (isGorensteinRing_iff_isInvertible_canonical _
       (isDualizingComplex_relativeDualizing_baseChange q.ResidueField p)).mp (hGor q)
@@ -382,7 +383,7 @@ theorem isGorensteinRing_fiber_iff_isInvertible_upperShriekFunctor_unit
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
     (∀ (q : Ideal R) [q.IsPrime], letI := isNoetherianRing_baseChange q.ResidueField p
         IsGorensteinRing (q.Fiber A)) ↔
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         (p.upperShriekFunctor.{u, 0}.obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
@@ -413,3 +414,4 @@ theorem isGorensteinRing_fiber_iff_isInvertible_upperShriekFunctor_unit
 end Dualizing
 
 end
+end Stacks

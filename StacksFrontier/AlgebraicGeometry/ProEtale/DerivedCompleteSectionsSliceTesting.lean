@@ -62,9 +62,10 @@ under the suffix `_of_sliceTestingFamily`.
 * [Stacks Project, Tag 0947](https://stacks.math.columbia.edu/tag/0947)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -72,6 +73,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 private theorem evaluation_additive_ofSize
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -256,7 +258,7 @@ private noncomputable def overEvaluationMapDerivedCategoryIsoOfSize
       (J.over U)
   let F := SheafOfModules.overFunctor.{max u v w} R U
   let G := SheafOfModules.evaluation.{max u v w} (R.over U) (op V)
-  letI : F.Additive := SheafOfModules.overFunctor_additive R U
+  letI : F.Additive := Root.SheafOfModules.overFunctor_additive R U
   letI : G.Additive := evaluation_additive_ofSize (R.over U) V
   letI : (F ⋙ G).Additive := inferInstance
   let e : F ⋙ G ≅ SheafOfModules.evaluation.{max u v w} R (op V.left) :=
@@ -279,7 +281,7 @@ private theorem evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFami
         SheafOfModules.evaluation.{max u v w} R (op V.val)) := by
   let : Abelian (SheafOfModules.{max u v w} R) := SheafOfModules.instAbelian R
   let : HasZeroObject (SheafOfModules.{max u v w} R) := by infer_instance
-  let : Balanced (SheafOfModules.{max u v w} R) := by infer_instance
+  let : CategoryTheory.Balanced (SheafOfModules.{max u v w} R) := by infer_instance
   refine ⟨?_⟩
   intro M N g hg
   have hexact : ∀ S : ShortComplex (SheafOfModules.{max u v w} R),
@@ -382,7 +384,7 @@ private theorem overFunctor_preservesFiniteLimits_of_sliceTestingFamily
     AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
       (J.over U)
   let F := SheafOfModules.overFunctor.{max u v w} R U
-  let : F.Additive := SheafOfModules.overFunctor_additive R U
+  let : F.Additive := Root.SheafOfModules.overFunctor_additive R U
   let hOver := Stacks.WeaklyContractible.SliceTestingFamily.over J h U
   have hExact : ∀ (S : ShortComplex (SheafOfModules.{max u v w} R)),
       S.Exact → (S.map F).Exact := by
@@ -559,7 +561,7 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
         PreservesLimitsOfShape (Discrete ℕ) (EV V) := fun V =>
-      Functor.preservesProducts_mapDerivedCategory ℕ (Eval V)
+      CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ (Eval V)
     let hJointD : JointlyReflectIsomorphisms EV :=
       jointlyReflectsIsomorphisms_mapDerivedCategory Eval hJoint
     let hEvalComplete :=
@@ -619,7 +621,7 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
     let A := SheafOfModules.{max u v w} ROver
     let F := SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
     let hOver := Stacks.WeaklyContractible.SliceTestingFamily.over X.J h U
-    let : F.Additive := SheafOfModules.overFunctor_additive _ U
+    let : F.Additive := Root.SheafOfModules.overFunctor_additive _ U
     let : PreservesFiniteLimits F :=
       overFunctor_preservesFiniteLimits_of_sliceTestingFamily
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) h U
@@ -674,7 +676,7 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
         PreservesLimitsOfShape (Discrete ℕ) (EV V) := fun V =>
-      Functor.preservesProducts_mapDerivedCategory ℕ (Eval V)
+      CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ (Eval V)
     have hJointD : JointlyReflectIsomorphisms EV :=
       jointlyReflectsIsomorphisms_mapDerivedCategory Eval
         (evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFamily ROver hOver)
@@ -712,3 +714,4 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

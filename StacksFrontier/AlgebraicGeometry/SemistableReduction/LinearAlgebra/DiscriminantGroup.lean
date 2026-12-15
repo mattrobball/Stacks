@@ -48,7 +48,9 @@ of an adjoint composite with a discriminant group.
 
 @[expose] public section
 
+namespace Stacks
 namespace LinearMap.BilinForm
+open scoped _root_.LinearMap _root_.LinearMap.BilinForm
 
 /-! ### Discriminant groups and orthogonal complements -/
 
@@ -382,3 +384,4 @@ public theorem torsionCokernelEquiv_discriminantGroup_range
     hqt_surj⟩).symm⟩
 
 end LinearMap.BilinForm
+end Stacks

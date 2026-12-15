@@ -44,9 +44,10 @@ by `exists_isKInjective_model`, that is every object at all.
 * [The Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -149,7 +150,7 @@ isomorphic to the restriction-of-scalars transport of `DerivedCategory.Q` of a *
 complex of `ULift R`-modules. This supplies the hypothesis `hL : L.KFlat` of
 `derivedTensorModelIso` at an arbitrary second argument of the transpose. -/
 theorem exists_kFlat_model (Y : DerivedCategory (ModuleCat.{max u v} R)) :
-    ∃ L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ, L.KFlat ∧
+    ∃ L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ, (Stacks.CochainComplex.KFlat L) ∧
       Nonempty ((derivedScalarEquivalence.{u, v, w} R).functor.obj
         (DerivedCategory.Q.obj L) ≅ Y) := by
   obtain ⟨L, p, hL, -, hp, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{max u v, max u v}
@@ -159,7 +160,7 @@ theorem exists_kFlat_model (Y : DerivedCategory (ModuleCat.{max u v} R)) :
 
 end Model
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **Chain-level transpose for Stacks 0A63 at an arbitrary target.** The hypothesis
 `[I.IsKInjective]` of `derivedHomAdjunctionOverRing_homEquiv_apply` constrains the *target* of the
 transpose, which in a consumer is typically a derived tensor product and never K-injective. Given
@@ -171,7 +172,7 @@ the localized chain map `Φ_{K,L}` of Stacks 0A62 followed by postcomposition wi
 No K-injectivity is asserted of `Z`. -/
 theorem derivedHomAdjunctionOverRing_homEquiv_apply_of_resolution {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (h : K ⊗ L ⟶ I)
     (Z : DerivedCategory (ModuleCat.{max u v} R))
     (φ : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj I) ≅ Z) :
@@ -199,14 +200,14 @@ theorem derivedHomAdjunctionOverRing_homEquiv_apply_of_resolution {R : Type u} [
     (derivedHomAdjunctionOverRing.{u, v, w} R).homEquiv_naturality_right φ.hom,
     derivedHomAdjunctionOverRing_homEquiv_apply.{u, v, w} K L I hL h, Category.assoc]
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- The inverse reading of `derivedHomAdjunctionOverRing_homEquiv_apply_of_resolution`: at a
 target `Z` with a chosen K-injective resolution `φ`, the inverse transpose of a morphism
 presented through `φ` is the localized chain-level transpose, read through `derivedHomModelIso`
 and `φ`. -/
 theorem derivedHomAdjunctionOverRing_homEquiv_symm_apply_of_resolution {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (h : K ⊗ L ⟶ I)
     (Z : DerivedCategory (ModuleCat.{max u v} R))
     (φ : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj I) ≅ Z) :
@@ -251,7 +252,7 @@ theorem exists_eq_Q_map_of_isKInjective {C : Type u} [CategoryTheory.Category.{v
   rw [hg']
   simp
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **The unconditional chain-level value of the transpose of Stacks 0A63.** At a K-flat second
 argument `L`, the transpose of *any* morphism `a`, into the derived Hom object at *any* target
 `Z`, is the localization of a map of complexes `h : K ⊗ L ⟶ I` into a K-injective resolution `I`
@@ -263,7 +264,7 @@ resolution is `exists_isKInjective_model`, the existence of `h` is
 is then the one computed by `derivedHomAdjunctionOverRing_homEquiv_apply_of_resolution`. -/
 theorem derivedHomAdjunctionOverRing_homEquiv_eq_model {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    (K L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     (Z : DerivedCategory (ModuleCat.{max u v} R))
     (a : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj K) ⟶
       (derivedHomAdjunctionOverRing.{u, v, w} R).hom.obj
@@ -292,7 +293,7 @@ theorem derivedHomAdjunctionOverRing_homEquiv_eq_model {R : Type u} [CommRing R]
   rw [hψ, ← Category.assoc, ← Category.assoc, Iso.hom_inv_id, Category.id_comp,
     Category.assoc, φ.inv_hom_id, Category.comp_id]
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **The chain-level value of the transpose of Stacks 0A63 at completely arbitrary arguments.**
 For any three objects `X`, `Y`, `Z` of `D(R)` and any morphism `a : X ⟶ RHom(Y, Z)`, the
 transpose of `a` is the localization of a map of complexes `h : K ⊗ L ⟶ I`, where `K` and `L` are
@@ -313,7 +314,7 @@ theorem derivedHomAdjunctionOverRing_homEquiv_eq_model_general {R : Type u} [Com
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
     (X Y Z : DerivedCategory (ModuleCat.{max u v} R))
     (a : X ⟶ (derivedHomAdjunctionOverRing.{u, v, w} R).hom.obj (Opposite.op Y, Z)) :
-    ∃ (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    ∃ (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
       (α : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj K) ≅ X)
       (β : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj L) ≅ Y)
       (φ : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj I) ≅ Z)
@@ -364,3 +365,4 @@ theorem derivedHomAdjunctionOverRing_homEquiv_apply_eq_of_resolution {R : Type u
 end StacksDraft.DerivedHom
 
 end
+end Stacks

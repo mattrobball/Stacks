@@ -50,15 +50,17 @@ hypotheses on the presentation.
 * [Stacks Project, Tag 095N](https://stacks.math.columbia.edu/tag/095N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 universe u r w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Presheaves of `R`-modules on a small étale site have sheafification, provided the module
 universe contains both the universe of the site and that of the ring.
@@ -117,3 +119,4 @@ public def HasFiniteShriekPresentation (B : BigEtaleSite.{u}) (X : B.Scheme)
 end AlgebraicGeometry
 
 end
+end Stacks

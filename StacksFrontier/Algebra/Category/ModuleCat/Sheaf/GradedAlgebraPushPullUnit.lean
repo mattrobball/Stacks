@@ -87,7 +87,7 @@ that file rather than to this one.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open Stacks.PullbackGradedAlgebra
 
 universe v₁ v₂ u₁ u₂ u w
@@ -107,8 +107,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -125,10 +125,10 @@ bijection applied to the identity, and
 `SheafOfModules.GradedAlgebra.transportAdjunction_homEquiv` says that bijection is degreewise the
 hom-set bijection of `adj`. Both sides are typed by
 `SheafOfModules.GradedAlgebra.transport_piece`, which is `rfl`. -/
-theorem transportAdjunction_unit_app_app (B : GradedAlgebra.{w, w} (toRingCat K Psharp)) (n : ℤ) :
-    ((transportAdjunction adj hO hP).unit.app B).app n = adj.unit.app (B.piece n) := by
-  rw [← (transportAdjunction adj hO hP).homEquiv_id B]
-  simp only [transportAdjunction_homEquiv]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_unit_app_app (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) (n : ℤ) :
+    ((Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B).app n = adj.unit.app (B.piece n) := by
+  rw [← (Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).homEquiv_id B]
+  simp only [Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_homEquiv]
   exact adj.homEquiv_id (B.piece n)
 
 end Adjunction

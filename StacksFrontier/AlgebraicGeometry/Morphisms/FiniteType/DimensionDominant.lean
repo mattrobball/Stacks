@@ -67,17 +67,19 @@ point is `AlgebraicGeometry.residueFieldTranscendenceDegree`.
 * [Stacks Project, Tag 0066](https://stacks.math.columbia.edu/tag/0066)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] specializationOrder
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The image of the generic point of an irreducible scheme is a generic point of the
 scheme-theoretic fibre through it: the fibre inclusion is an embedding, and the generic point of
@@ -96,7 +98,7 @@ irreducible. -/
 theorem Scheme.Hom.irreducibleSpace_fiber_genericPoint (f : X ⟶ Y) [IrreducibleSpace X] :
     IrreducibleSpace (f.fiber (f (genericPoint X))) := by
   have hirr : IsIrreducible (Set.univ : Set (f.fiber (f (genericPoint X)))) := by
-    rw [← f.isGenericPoint_asFiber_genericPoint]
+    rw [← (isGenericPoint_asFiber_genericPoint f)]
     exact isIrreducible_singleton.closure
   exact { toPreirreducibleSpace := ⟨hirr.2⟩
           toNonempty := ⟨f.asFiber (genericPoint X)⟩ }
@@ -112,12 +114,12 @@ and at a closed point the local dimension is the dimension of the local ring. -/
   ega "IV 13.3.4" "special case",
   ega "IV 5.5.8" "special case"]
 theorem ringKrullDim_stalk_fiber_eq_residueFieldTrdeg (f : X ⟶ Y) [IrreducibleSpace X]
-    [LocallyOfFiniteType f] (q : f.fiber (f (genericPoint X)))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (q : f.fiber (f (genericPoint X)))
     (hq : IsClosed ({q} : Set (f.fiber (f (genericPoint X))))) :
     ringKrullDim ((f.fiber (f (genericPoint X))).presheaf.stalk q) =
       (residueFieldTranscendenceDegree f (genericPoint X) : WithBot ℕ∞) := by
   have _ : IrreducibleSpace (f.fiber (f (genericPoint X))) :=
-    f.irreducibleSpace_fiber_genericPoint
+    (Scheme.Hom.irreducibleSpace_fiber_genericPoint f)
   rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk (Y.residueField (f (genericPoint X)))
       (f.fiber (f (genericPoint X))) (f.fiberToSpecResidueField (f (genericPoint X))) q hq,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
@@ -125,14 +127,14 @@ theorem ringKrullDim_stalk_fiber_eq_residueFieldTrdeg (f : X ⟶ Y) [Irreducible
       (f.fiberToSpecResidueField (f (genericPoint X))) q,
     topologicalKrullDim_eq_trdeg_residueField (Y.residueField (f (genericPoint X)))
       (f.fiber (f (genericPoint X))) (f.fiberToSpecResidueField (f (genericPoint X)))
-      (f.asFiber (genericPoint X)) f.isGenericPoint_asFiber_genericPoint,
-    f.trdeg_residueField_fiber (genericPoint X)]
+      (f.asFiber (genericPoint X)) (Scheme.Hom.isGenericPoint_asFiber_genericPoint f),
+    (Scheme.Hom.trdeg_residueField_fiber f (genericPoint X))]
   rfl
 
 /-- The transcendence degree of the function-field extension of a dominant morphism of integral
 schemes is the transcendence degree of the residue-field extension at the generic point. -/
 private theorem toENat_trdeg_functionField_eq_residueFieldTrdeg (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     letI := (functionFieldMap f).toAlgebra
     Cardinal.toENat (Algebra.trdeg Y.functionField X.functionField) =
       residueFieldTranscendenceDegree f (genericPoint X) := by
@@ -159,8 +161,8 @@ private theorem iSup_residueFieldTrdeg_genericPoints (f : X ⟶ Y) [IrreducibleS
 type over a locally Noetherian base, the dimension of the source is at most the dimension of the
 target plus the transcendence degree of the extension of function fields. -/
 @[stacks 02JX "dimension inequality"]
-theorem topologicalKrullDim_le_add_trdeg (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] :
+theorem topologicalKrullDim_le_add_trdeg (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f] :
     letI := (functionFieldMap f).toAlgebra
     topologicalKrullDim X ≤ topologicalKrullDim Y +
       (Cardinal.toENat (Algebra.trdeg Y.functionField X.functionField) : WithBot ℕ∞) := by
@@ -172,10 +174,10 @@ theorem topologicalKrullDim_le_add_trdeg (f : X ⟶ Y) [IsLocallyNoetherian Y]
 /-- The coheight of a point of a scheme is the coheight of the closure of that point in the
 poset of irreducible closed subsets. -/
 private theorem coheight_closureSingleton (x : X) :
-    Order.coheight (IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
-  have h : IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
+    Order.coheight (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
+  have h : TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
     IrreducibleCloseds.ext (by
-      rw [IrreducibleCloseds.coe_closureSingleton, coe_irreducibleEquivPoints_symm_apply])
+      rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton, coe_irreducibleEquivPoints_symm_apply])
   rw [h]
   exact Order.coheight_orderIso irreducibleSetEquivPoints.symm x
 
@@ -187,30 +189,30 @@ Both terms are realised at a single point `x₀` of `X`, a closed point of the f
 generic point of `Y`: the first as a lower bound for its height, the second for its coheight. -/
 @[ega "IV 5.6.8" "partial, special case", sga "3 VIB 1.5" "partial"]
 private theorem add_residueFieldTrdeg_le_topologicalKrullDim (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] (hf : IsClosedMap f) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f] (hf : IsClosedMap f) :
     topologicalKrullDim Y + (residueFieldTranscendenceDegree f (genericPoint X) : WithBot ℕ∞) ≤
       topologicalKrullDim X := by
   set η := genericPoint X
   set F := f.fiber (f η)
-  have _ : IrreducibleSpace F := f.irreducibleSpace_fiber_genericPoint
+  have _ : IrreducibleSpace F := (Scheme.Hom.irreducibleSpace_fiber_genericPoint f)
   -- A closed point of the fibre over the generic point of `Y`: the fibre is Jacobson.
   obtain ⟨q, hq⟩ : ∃ q : F, IsClosed ({q} : Set F) := by
     obtain ⟨q, hq⟩ := nonempty_inter_closedPoints (X := F) (Z := (Set.univ : Set F))
       ⟨f.asFiber η, Set.mem_univ _⟩ isOpen_univ.isLocallyClosed
     exact ⟨q, hq.2⟩
   set x₀ : X := f.fiberι (f η) q
-  set Q := IrreducibleCloseds.closureSingleton x₀ with hQdef
+  set Q := TopologicalSpace.IrreducibleCloseds.closureSingleton x₀ with hQdef
   -- The local ring of `X` at `x₀` surjects onto that of the fibre at `q`, whose dimension is
   -- the transcendence degree.
   have hco : (residueFieldTranscendenceDegree f η : WithBot ℕ∞) ≤
       (Order.coheight Q : WithBot ℕ∞) := by
     rw [← ringKrullDim_stalk_fiber_eq_residueFieldTrdeg f q hq, hQdef,
-      coheight_closureSingleton, ← ringKrullDim_stalk_eq_coheight]
+      coheight_closureSingleton, ← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     exact ringKrullDim_le_of_surjective _ ((f.fiberι (f η)).stalkMap_surjective q)
   -- Chains in `Y` lift to chains of specializations of `x₀`, as `f` is closed.
   have hx₀ : f x₀ = genericPoint Y := by
     have hmem : x₀ ∈ f ⁻¹' {f η} := by
-      rw [← Scheme.Hom.range_fiberι f (f η)]
+      rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι f (f η)]
       exact ⟨q, rfl⟩
     exact hmem.trans (map_genericPoint_of_isDominant f)
   have hheight : topologicalKrullDim Y ≤ (Order.height Q : WithBot ℕ∞) :=
@@ -230,8 +232,8 @@ private theorem add_residueFieldTrdeg_le_topologicalKrullDim (f : X ⟶ Y)
 finite type over a locally Noetherian base — in particular for a proper one — the bound on the
 dimension of the source is an equality. -/
 @[stacks 02JX "equality for closed morphisms"]
-theorem topologicalKrullDim_eq_add_trdeg_of_isClosedMap (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] (hf : IsClosedMap f) :
+theorem topologicalKrullDim_eq_add_trdeg_of_isClosedMap (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f] (hf : IsClosedMap f) :
     letI := (functionFieldMap f).toAlgebra
     topologicalKrullDim X = topologicalKrullDim Y +
       (Cardinal.toENat (Algebra.trdeg Y.functionField X.functionField) : WithBot ℕ∞) := by
@@ -243,3 +245,4 @@ theorem topologicalKrullDim_eq_add_trdeg_of_isClosedMap (f : X ⟶ Y) [IsLocally
 end AlgebraicGeometry
 
 end
+end Stacks

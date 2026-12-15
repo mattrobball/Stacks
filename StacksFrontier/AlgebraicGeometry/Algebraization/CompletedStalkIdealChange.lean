@@ -182,14 +182,14 @@ variable {X : Scheme.{u}} {ℐ 𝒥 : X.IdealSheafData}
 
 /-- The stalk of an ideal sheaf is monotone in the ideal sheaf. -/
 public theorem IdealSheafData.stalk_mono (h : 𝒥 ≤ ℐ) (x : X) :
-    IdealSheafData.stalk 𝒥 x ≤ IdealSheafData.stalk ℐ x :=
+    AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ≤ AlgebraicGeometry.IdealSheafData.stalk ℐ x :=
   iSup₂_mono fun U _ => Ideal.map_mono (h U)
 
 /-- A power containment of ideal sheaves holds on stalks. -/
 public theorem IdealSheafData.stalk_pow_le {a : ℕ} (h : ℐ ^ a ≤ 𝒥) (x : X) :
-    IdealSheafData.stalk ℐ x ^ a ≤ IdealSheafData.stalk 𝒥 x := by
-  obtain ⟨U, hxU, -⟩ := exists_affineOpen_mem_le x ⊤ trivial
-  rw [IdealSheafData.stalk_eq_map_germ ℐ x U hxU, IdealSheafData.stalk_eq_map_germ 𝒥 x U hxU,
+    AlgebraicGeometry.IdealSheafData.stalk ℐ x ^ a ≤ AlgebraicGeometry.IdealSheafData.stalk 𝒥 x := by
+  obtain ⟨U, hxU, -⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x ⊤ trivial
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ ℐ x U hxU, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ 𝒥 x U hxU,
     ← Ideal.map_pow]
   exact Ideal.map_mono (h U)
 
@@ -199,7 +199,7 @@ end Stalks
 
 section Transfer
 
-variable {X : Scheme.{u}} [IsNoetherian X] {ℐ 𝒥 : X.IdealSheafData} {a : ℕ}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {ℐ 𝒥 : X.IdealSheafData} {a : ℕ}
   (hpow : ℐ ^ a ≤ 𝒥) (hle : 𝒥 ≤ ℐ) (F : Stacks.Coherent.CoherentAdicSystems ℐ) (x : X)
 
 /-- The projection from the limit of the stalk tower of `(ℱₙ)` onto the `n`-th stalk of its
@@ -225,15 +225,15 @@ public theorem exists_linearEquiv_limit_transfer :
           modulesStalkFunctor X x) (op n)).hom (ψ l) = transferStalkProjection 𝒥 a F x n l := by
   have hsurjF := fun k => surjective_stalk_coherentAdicTransition F x k
   have hkerF := fun k => ker_stalk_coherentAdicTransition F x k
-  have hIfg : (IdealSheafData.stalk ℐ x).FG := Ideal.fg_of_isNoetherianRing _
-  have hJfg : (IdealSheafData.stalk 𝒥 x).FG := Ideal.fg_of_isNoetherianRing _
-  have hcI : IsAdicComplete (IdealSheafData.stalk ℐ x)
+  have hIfg : (AlgebraicGeometry.IdealSheafData.stalk ℐ x).FG := Ideal.fg_of_isNoetherianRing _
+  have hJfg : (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x).FG := Ideal.fg_of_isNoetherianRing _
+  have hcI : IsAdicComplete (AlgebraicGeometry.IdealSheafData.stalk ℐ x)
       (limit (F.obj ⋙ modulesStalkFunctor X x) : ModuleCat.{u} (X.presheaf.stalk x)) :=
     Stacks.Coherent.moduleLimit_isAdicComplete (F.obj ⋙ modulesStalkFunctor X x) hsurjF hkerF hIfg
-  have : IsAdicComplete (IdealSheafData.stalk 𝒥 x)
+  have : IsAdicComplete (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x)
       (limit (F.obj ⋙ modulesStalkFunctor X x) : ModuleCat.{u} (X.presheaf.stalk x)) :=
     isAdicComplete_of_le_of_fg_of_isAdicComplete (IdealSheafData.stalk_mono hle x) hcI hJfg
-  refine exists_linearEquiv_limit_of_isAdicComplete (J := IdealSheafData.stalk 𝒥 x)
+  refine exists_linearEquiv_limit_of_isAdicComplete (J := AlgebraicGeometry.IdealSheafData.stalk 𝒥 x)
     (((Stacks.Coherent.transferFunctor ℐ 𝒥 a hpow).obj F).obj ⋙ modulesStalkFunctor X x)
     (transferStalkProjection 𝒥 a F x) ?_ ?_ ?_
   · intro n l
@@ -262,29 +262,29 @@ public theorem exists_linearEquiv_limit_transfer :
       (F.property : Stacks.Coherent.IsCoherentAdicSystem ℐ F.obj).isQuasicoherent _
     have hπsurj := Stacks.Coherent.moduleLimit_projection_surjective
       (F.obj ⋙ modulesStalkFunctor X x) hsurjF (Stacks.Coherent.transferIndex a n)
-    have hπker := Stacks.Coherent.moduleLimit_projection_ker (I := IdealSheafData.stalk ℐ x)
+    have hπker := Stacks.Coherent.moduleLimit_projection_ker (I := AlgebraicGeometry.IdealSheafData.stalk ℐ x)
       (F.obj ⋙ modulesStalkFunctor X x) hsurjF hkerF hIfg (Stacks.Coherent.transferIndex a n)
     have hqker : LinearMap.ker ((modulesStalkFunctor X x).map
         (Stacks.Coherent.transferProjection 𝒥 a F.obj n)).hom =
-        IdealSheafData.stalk 𝒥 x ^ (n + 1) • ⊤ := by
+        AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ^ (n + 1) • ⊤ := by
       rw [← range_stalk_submodule_ι_eq_ker_stalk_cokernel_π, stalk_idealPowerMultiple]
     set p := (limit.π (F.obj ⋙ modulesStalkFunctor X x)
       (op (Stacks.Coherent.transferIndex a n))).hom
-    have hIJ : IdealSheafData.stalk ℐ x ^ (Stacks.Coherent.transferIndex a n + 1) ≤
-        IdealSheafData.stalk 𝒥 x ^ (n + 1) := by
-      calc IdealSheafData.stalk ℐ x ^ (Stacks.Coherent.transferIndex a n + 1)
-          ≤ IdealSheafData.stalk ℐ x ^ Stacks.Coherent.transferIndex a n :=
+    have hIJ : AlgebraicGeometry.IdealSheafData.stalk ℐ x ^ (Stacks.Coherent.transferIndex a n + 1) ≤
+        AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ^ (n + 1) := by
+      calc AlgebraicGeometry.IdealSheafData.stalk ℐ x ^ (Stacks.Coherent.transferIndex a n + 1)
+          ≤ AlgebraicGeometry.IdealSheafData.stalk ℐ x ^ Stacks.Coherent.transferIndex a n :=
             Ideal.pow_le_pow_right (Nat.le_succ _)
-        _ = (IdealSheafData.stalk ℐ x ^ a) ^ (n + 1) := by
+        _ = (AlgebraicGeometry.IdealSheafData.stalk ℐ x ^ a) ^ (n + 1) := by
             rw [Stacks.Coherent.transferIndex, pow_mul]
-        _ ≤ IdealSheafData.stalk 𝒥 x ^ (n + 1) :=
+        _ ≤ AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ^ (n + 1) :=
             pow_le_pow_left' (IdealSheafData.stalk_pow_le hpow x) (n + 1)
     change LinearMap.ker (((modulesStalkFunctor X x).map
       (Stacks.Coherent.transferProjection 𝒥 a F.obj n)).hom.comp p) = _
-    have hmap : (IdealSheafData.stalk 𝒥 x ^ (n + 1) •
+    have hmap : (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ^ (n + 1) •
           (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj
             (F.obj.obj (op (Stacks.Coherent.transferIndex a n)))))) =
-        Submodule.map p (IdealSheafData.stalk 𝒥 x ^ (n + 1) • ⊤) := by
+        Submodule.map p (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x ^ (n + 1) • ⊤) := by
       rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr hπsurj]
     rw [LinearMap.ker_comp, hqker, hmap, Submodule.comap_map_eq, hπker,
       sup_eq_left.mpr (Submodule.smul_mono_left hIJ)]
@@ -312,7 +312,7 @@ public theorem completedStalkTransferEquiv_smul (r : completedLocalRing 𝒥 x)
     (m : completedStalk 𝒥 ((Stacks.Coherent.transferFunctor ℐ 𝒥 a hpow).obj F) x) :
     completedStalkTransferEquiv hpow hle F x (r • m) =
       completedLocalRingTransferEquiv hpow hle x r • completedStalkTransferEquiv hpow hle F x m :=
-  map_smul_of_isHausdorff (I := IdealSheafData.stalk ℐ x) (J := IdealSheafData.stalk 𝒥 x)
+  map_smul_of_isHausdorff (I := AlgebraicGeometry.IdealSheafData.stalk ℐ x) (J := AlgebraicGeometry.IdealSheafData.stalk 𝒥 x)
     (Ideal.fg_of_isNoetherianRing _) (IdealSheafData.stalk_mono hle x)
     (completedLocalRingTransferEquiv hpow hle x).toAlgHom
     (completedStalkTransferEquiv hpow hle F x).toLinearMap r m
@@ -489,7 +489,7 @@ include hpow hle in
 /-- A prime of the `ℐ`-adic completion contains `𝒥_x` exactly when it contains `ℐ𝒪_{X,x}^∧`. -/
 theorem map_stalk_le_iff_completedLocalIdeal_le (Q : Ideal (completedLocalRing ℐ x))
     [Q.IsPrime] :
-    (IdealSheafData.stalk 𝒥 x).map (algebraMap (X.presheaf.stalk x) (completedLocalRing ℐ x)) ≤ Q ↔
+    (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x).map (algebraMap (X.presheaf.stalk x) (completedLocalRing ℐ x)) ≤ Q ↔
       completedLocalIdeal ℐ x ≤ Q := by
   refine ⟨fun h => Ideal.IsPrime.le_of_pow_le (n := a) (le_trans ?_ h),
     le_trans (Ideal.map_mono (IdealSheafData.stalk_mono hle x))⟩
@@ -500,7 +500,7 @@ omit [AlgebraicGeometry.IsNoetherian X] in
 /-- An ideal contains `𝒥𝒪_{X,x}^∧` exactly when its image contains `𝒥_x`. -/
 theorem completedLocalIdeal_le_iff_map_le (q : Ideal (completedLocalRing 𝒥 x)) :
     completedLocalIdeal 𝒥 x ≤ q ↔
-      (IdealSheafData.stalk 𝒥 x).map (algebraMap (X.presheaf.stalk x) (completedLocalRing ℐ x)) ≤
+      (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x).map (algebraMap (X.presheaf.stalk x) (completedLocalRing ℐ x)) ≤
         q.map ((completedLocalRingTransferRingEquiv hpow hle x : completedLocalRing 𝒥 x →+*
           completedLocalRing ℐ x)) := by
   rw [← completedLocalRingTransferRingEquiv_comp_algebraMap hpow hle x, ← Ideal.map_map,

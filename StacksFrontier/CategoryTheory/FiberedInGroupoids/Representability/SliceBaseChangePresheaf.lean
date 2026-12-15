@@ -72,9 +72,10 @@ of `C/A` has image `A → (𝟙 A ≫ a) → X` rather than `A → a → X`; thi
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -120,8 +121,8 @@ include hθ hσ in
 /-- The base change of `θ` along a point of `El Gp` with values in `A` is fibred in groupoids
 over `C/A`. -/
 theorem isFiberedInGroupoids_fst_overMap :
-    (TwoFibreProductOver.fst (Over.map a) (discreteProjection Hp) (discreteProjection Gp)
-      σ θ).IsFiberedInGroupoids := by
+    (Functor.IsFiberedInGroupoids (TwoFibreProductOver.fst (Over.map a) (discreteProjection Hp) (discreteProjection Gp)
+      σ θ)) := by
   refine (Functor.isFiberedInGroupoids_comp_overMap_iff a _).1 ?_
   rw [TwoFibreProductOver.fst_comp_eq]
   exact TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
@@ -236,7 +237,7 @@ slice at `X`, equivalent over that slice to the category of elements of a preshe
 category of elements, names exactly the family of restrictions of `β` along the tautological
 morphisms. -/
 theorem exists_pointOverMap_sectionOfBasedFunctor_eq (q : 𝒟 ⥤ Over X)
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (Functor.IsFiberedInGroupoids q))
     (e : StacksRepresentableCFG.EquivalenceOver q (discreteProjection Gp))
     (β : yoneda.obj (Over.mk a) ⟶ Gp) :
     ∃ (y : Over A ⥤ 𝒟) (_ : y ⋙ q = Over.map a)
@@ -263,3 +264,4 @@ end TwoYoneda
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

@@ -221,7 +221,7 @@ def Situation.gradedSubmoduleAt (p : ℕ) (k : ℤ) : (D.pushforwardAt (p : ℤ)
 /-- The degree-`k` part `Ω^p_{L^⋆/S, k}` as a sheaf of modules at that indexing: the subsheaf of
 the pushed-forward forms it cuts out. -/
 def Situation.gradedAt (p : ℕ) (k : ℤ) :
-    _root_.SheafOfModules.{u} (structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
+    _root_.SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf D.X.sheaf.obj D.X.ringCatSheaf.property) :=
   (D.gradedSubmoduleAt p k).toSheafOfModules
 
 /-- **The comparison map of clause (1) of Tag 0FUH, before corestriction**: multiplication by the
@@ -292,7 +292,7 @@ a graded piece being local. -/
 def Situation.gradedTwistComparison (p : ℕ) (m n : ℤ) :
     ((sheafTensor D.X.sheaf).obj (D.gradedAt p m)).obj (D.tensorPowerAt n) ⟶
       D.gradedAt p (n + m) :=
-  (D.gradedSubmoduleAt p (n + m)).factorThru (D.gradedTwistHom p m n)
+  (SheafOfModules.Submodule.factorThru (D.gradedSubmoduleAt p (n + m)) (D.gradedTwistHom p m n))
     fun X t => (D.gradedSubmoduleAt p (n + m)).isSheaf _
       (D.gradedTwistHom_mem_sieve p m n X t)
 
@@ -301,7 +301,7 @@ multiplication by the homogeneous functions.** -/
 theorem Situation.gradedTwistComparison_ι (p : ℕ) (m n : ℤ) :
     D.gradedTwistComparison p m n ≫ (D.gradedSubmoduleAt p (n + m)).ι =
       D.gradedTwistHom p m n :=
-  (D.gradedSubmoduleAt p (n + m)).factorThru_ι (D.gradedTwistHom p m n) _
+  (SheafOfModules.Submodule.factorThru_ι (D.gradedSubmoduleAt p (n + m)) (D.gradedTwistHom p m n) _)
 
 
 /-! ### The comparison is an isomorphism -/

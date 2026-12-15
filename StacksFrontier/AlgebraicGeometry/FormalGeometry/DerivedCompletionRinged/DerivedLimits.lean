@@ -50,9 +50,10 @@ derived limits are therefore phrased with the predicate, as [Stacks, Tag 0A0E] a
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,15 +85,16 @@ theorem exists_isDerivedLimit_ringSheaf :
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
     ∃ (_ : HasProduct fun n : ℕ => F.obj ⟨n⟩)
       (K : DerivedCategory (SheafOfModules.{max u v w}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O))), IsDerivedLimit F K :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf X.O))), CategoryTheory.Pretriangulated.IsDerivedLimit F K :=
   haveI := hasSheafifyAddCommGroup.{u, v, max u v w} X.J
   haveI := wEqualsLocallyBijectiveAddCommGroup.{u, v, max u v w} X.J
   fun F =>
   have : HasProductsOfShape ℕ (DerivedCategory (SheafOfModules.{max u v w}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
     hasProductsOfShape_nat_derivedCategory_ringSheaf.{u, v, w} X
-  ⟨inferInstance, exists_isDerivedLimit F⟩
+  ⟨inferInstance, CategoryTheory.Pretriangulated.exists_isDerivedLimit F⟩
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

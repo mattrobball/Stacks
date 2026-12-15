@@ -27,11 +27,13 @@ the differential of `K`, the second being annihilated by every differential out 
   isomorphisms and `K` vanishes outside the degrees `i₀` and `i₁`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section ZeroObjects
 
@@ -53,12 +55,12 @@ open scoped Classical in
 /-- A morphism from the image under an additive functor of a two-term complex, given by its two
 components in the two degrees where the complex is nonzero. -/
 noncomputable def homFromMapDouble :
-    (F.mapHomologicalComplex c).obj (double g hi₀₁) ⟶ K where
+    (F.mapHomologicalComplex c).obj (HomologicalComplex.double g hi₀₁) ⟶ K where
   f k :=
     if hk₀ : k = i₀ then
-      eqToHom (by rw [hk₀]; rfl) ≫ F.map (doubleXIso₀ g hi₀₁).hom ≫ φ₀ ≫ eqToHom (by rw [hk₀])
+      eqToHom (by rw [hk₀]; rfl) ≫ F.map (HomologicalComplex.doubleXIso₀ g hi₀₁).hom ≫ φ₀ ≫ eqToHom (by rw [hk₀])
     else if hk₁ : k = i₁ then
-      eqToHom (by rw [hk₁]; rfl) ≫ F.map (doubleXIso₁ g hi₀₁ h).hom ≫ φ₁ ≫ eqToHom (by rw [hk₁])
+      eqToHom (by rw [hk₁]; rfl) ≫ F.map (HomologicalComplex.doubleXIso₁ g hi₀₁ h).hom ≫ φ₁ ≫ eqToHom (by rw [hk₁])
     else 0
   comm' k₀ k₁ hk := by
     by_cases h₀ : k₀ = i₀
@@ -67,18 +69,18 @@ noncomputable def homFromMapDouble :
       obtain rfl := c.next_eq hk hi₀₁
       simp only [dite_eq_right h.symm, Category.id_comp, Category.comp_id, eqToHom_refl]
       dsimp
-      rw [double_d g hi₀₁ h, F.map_comp, F.map_comp]
+      rw [HomologicalComplex.double_d g hi₀₁ h, F.map_comp, F.map_comp]
       simp only [Category.assoc]
-      rw [← F.map_comp_assoc (doubleXIso₁ g hi₀₁ h).inv (doubleXIso₁ g hi₀₁ h).hom,
+      rw [← F.map_comp_assoc (HomologicalComplex.doubleXIso₁ g hi₀₁ h).inv (HomologicalComplex.doubleXIso₁ g hi₀₁ h).hom,
         Iso.inv_hom_id, F.map_id, Category.id_comp]
-      exact congrArg (F.map (doubleXIso₀ g hi₀₁).hom ≫ ·) comm
+      exact congrArg (F.map (HomologicalComplex.doubleXIso₀ g hi₀₁).hom ≫ ·) comm
     · rw [dite_eq_right h₀]
       by_cases h₁ : k₀ = i₁
       · subst h₁
         dsimp
         rw [ite_eq_left rfl, Category.comp_id, Category.id_comp, Category.assoc, hφ k₁ hk,
-          Limits.comp_zero, double_d_eq_zero₀ _ _ _ _ h.symm, F.map_zero, Limits.zero_comp]
-      · exact (Functor.map_isZero F (isZero_double_X g hi₀₁ k₀ h₀ h₁)).eq_of_src _ _
+          Limits.comp_zero, HomologicalComplex.double_d_eq_zero₀ _ _ _ _ h.symm, F.map_zero, Limits.zero_comp]
+      · exact (Functor.map_isZero F (HomologicalComplex.isZero_double_X g hi₀₁ k₀ h₀ h₁)).eq_of_src _ _
 
 omit [HasZeroObject D] in
 open scoped Classical in
@@ -86,7 +88,7 @@ open scoped Classical in
 of the image of the double complex's term in that degree. -/
 @[simp]
 lemma homFromMapDouble_f₀ :
-    (homFromMapDouble F g hi₀₁ h φ₀ φ₁ comm hφ).f i₀ = F.map (doubleXIso₀ g hi₀₁).hom ≫ φ₀ := by
+    (homFromMapDouble F g hi₀₁ h φ₀ φ₁ comm hφ).f i₀ = F.map (HomologicalComplex.doubleXIso₀ g hi₀₁).hom ≫ φ₀ := by
   simp [homFromMapDouble]
 
 omit [HasZeroObject D] in
@@ -96,7 +98,7 @@ of the image of the double complex's term in that degree. -/
 @[simp]
 lemma homFromMapDouble_f₁ :
     (homFromMapDouble F g hi₀₁ h φ₀ φ₁ comm hφ).f i₁ =
-      F.map (doubleXIso₁ g hi₀₁ h).hom ≫ φ₁ := by
+      F.map (HomologicalComplex.doubleXIso₁ g hi₀₁ h).hom ≫ φ₁ := by
   simp [homFromMapDouble, h.symm]
 
 omit [HasZeroObject D] in
@@ -114,7 +116,7 @@ theorem isIso_homFromMapDouble [IsIso φ₀] [IsIso φ₁]
       · subst h₁
         rw [homFromMapDouble_f₁]
         infer_instance
-      · exact (Functor.map_isZero F (isZero_double_X g hi₀₁ k h₀ h₁)).isIso (hK k h₀ h₁) _
+      · exact (Functor.map_isZero F (HomologicalComplex.isZero_double_X g hi₀₁ k h₀ h₁)).isIso (hK k h₀ h₁) _
   exact HomologicalComplex.Hom.isIso_of_components _
 
 /-- The isomorphism from the image under an additive functor of a two-term complex to a complex
@@ -124,7 +126,7 @@ noncomputable def isoFromMapDouble (e₀ : F.obj X₀ ≅ K.X i₀) (e₁ : F.ob
     (comm' : e₀.hom ≫ K.d i₀ i₁ = F.map g ≫ e₁.hom)
     (hφ' : ∀ k, c.Rel i₁ k → e₁.hom ≫ K.d i₁ k = 0)
     (hK : ∀ k, k ≠ i₀ → k ≠ i₁ → IsZero (K.X k)) :
-    (F.mapHomologicalComplex c).obj (double g hi₀₁) ≅ K :=
+    (F.mapHomologicalComplex c).obj (HomologicalComplex.double g hi₀₁) ≅ K :=
   letI := isIso_homFromMapDouble F g hi₀₁ h e₀.hom e₁.hom comm' hφ' hK
   asIso (homFromMapDouble F g hi₀₁ h e₀.hom e₁.hom comm' hφ')
 
@@ -133,3 +135,4 @@ end HomFromMapDouble
 end HomologicalComplex
 
 end
+end Stacks

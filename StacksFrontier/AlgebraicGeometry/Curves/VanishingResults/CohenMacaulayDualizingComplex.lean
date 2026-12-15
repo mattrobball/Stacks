@@ -39,7 +39,7 @@ support `X`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -201,9 +201,9 @@ theorem eq_zero_of_subsingleton_stalk_of_mem {X : Scheme.{u}} (U : X.Opens)
     fun y m => ?_
   by_cases hy : y ∈ U
   · exact @Subsingleton.elim _ (hF y hy) _ _
-  · have hsub := subsingleton_stalk_pushforward_of_notMemRange' U.ι G y
+  · have hsub := AlgebraicGeometry.subsingleton_stalk_pushforward_of_notMemRange' U.ι G y
       (by rwa [Scheme.Opens.range_ι])
-    have hm : m = (0 : ↑(SheafOfModules.stalkObj X.ringCatSheaf y
+    have hm : m = (0 : ↑(AlgebraicGeometry.SheafOfModules.stalkObj X.ringCatSheaf y
         ((Scheme.Modules.pushforward U.ι).obj G))) := @Subsingleton.elim _ hsub _ _
     rw [hm, map_zero]
 
@@ -226,17 +226,17 @@ theorem nontrivial_stalk_dualizingSheafOverField_of_isCohenMacaulay
   have hzero := eq_zero_of_subsingleton_stalk_of_mem U (F := dualizingSheafOverField f)
     fun y hy => not_nontrivial_iff_subsingleton.mp hy
   have hvan : ∀ G : U.toScheme.Modules, G.IsQuasicoherent →
-      Subsingleton (cohomologyOverField k (U.ι ≫ f) G 1) := by
+      Subsingleton (AlgebraicGeometry.cohomologyOverField k (U.ι ≫ f) G 1) := by
     intro G hG
-    have hFq := ProperCoherentFiniteType.isQuasicoherent_pushforward U.ι G hG
+    have hFq := AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward U.ι G hG
     have hhom : Subsingleton
         ((Scheme.Modules.pushforward U.ι).obj G ⟶ dualizingSheafOverField f) :=
       ⟨fun a b => (hzero G a).trans (hzero G b).symm⟩
-    have hdual : Subsingleton (cohomologyOverField k f
+    have hdual : Subsingleton (AlgebraicGeometry.cohomologyOverField k f
         ((Scheme.Modules.pushforward U.ι).obj G) 1 →ₗ[k] k) :=
       (clauseFiveAddEquiv f hdim.le _ hFq).symm.injective.subsingleton
     have := subsingleton_of_subsingleton_dual_field hdual
-    exact (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k U.ι f G 1).toLinearEquiv.toEquiv
+    exact (AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k U.ι f G 1).toLinearEquiv.toEquiv
       |>.subsingleton
   have : CompactSpace U.toScheme := QuasiCompact.compactSpace_of_compactSpace (U.ι ≫ f)
   have : IsAffine U.toScheme :=

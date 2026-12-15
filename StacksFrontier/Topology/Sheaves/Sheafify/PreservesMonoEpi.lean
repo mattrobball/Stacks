@@ -39,11 +39,13 @@ the right value category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}} {F G : X.Presheaf (Type u)} (φ : F ⟶ G)
 
@@ -84,9 +86,9 @@ theorem injective_app_presheafToSheaf_map_of_injective
 surjection on the stalk at every point. -/
 theorem surjective_stalkFunctor_map_presheafToSheaf_map_of_surjective
     (hφ : ∀ U, Function.Surjective (φ.app U)) (x : X) :
-    Function.Surjective ((stalkFunctor (Type u) x).map
+    Function.Surjective ((_root_.TopCat.Presheaf.stalkFunctor (Type u) x).map
       ((presheafToSheaf (Opens.grothendieckTopology X) (Type u)).map φ).hom) :=
-  (locally_surjective_iff_surjective_on_stalks _).1
+  (_root_.TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks _).1
     (isLocallySurjective_presheafToSheaf_map_of_surjective φ hφ) x
 
 /-- Sheafification carries an injective morphism of presheaves of sets to a monomorphism of
@@ -104,3 +106,4 @@ theorem epi_presheafToSheaf_map_of_surjective (hφ : ∀ U, Function.Surjective 
   inferInstance
 
 end TopCat.Presheaf
+end Stacks

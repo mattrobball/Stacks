@@ -141,15 +141,17 @@ conclusion, and nothing below is a step of Stacks 06N2 — only a reading of its
 * [Stacks Project, Tag 0CIL](https://stacks.math.columbia.edu/tag/0CIL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The forward 1-morphism of a representing equivalence -/
 
@@ -162,24 +164,24 @@ groupoids.
 chart *out of* `𝒳` has to be crossed along when the chart whose property is known is the one out
 of the category of elements. -/
 def equivalenceOverHomMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     𝒳 ⟶ fibredCategory B S hS F :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨eX.hom.functor, eX.hom.w⟩
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨eX.hom.functor, eX.hom.w⟩
 
 /-- **The forward 1-morphism of a representing equivalence has an equivalence of categories for
 its underlying functor.** By **Stacks 02XS**, clause (2), that functor is the one the 1-morphism
 is built from, which is the forward functor of the underlying equivalence of categories of the
 equivalence over the site. -/
 theorem isEquivalence_homFunctor_equivalenceOverHomMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverHomMap B S hS F eX)) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverHomMap B S hS F eX)) :=
   eX.toEquivalence.isEquivalence_functor
 
 /-- **The forward 1-morphism of a representing equivalence is surjective on objects** in the
@@ -193,12 +195,12 @@ of the unit. The membership datum is restated in the `fibredCategory` spelling o
 functor before the object's base is substituted: the two spellings are definitionally equal but
 not syntactically, so the rewrite does not see the `presheafOfCategories` one. -/
 theorem isSurjectiveOnObjects_equivalenceOverHomMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsSurjectiveOnObjects B S hS 𝒳.val.p (fibredCategory B S hS F).val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverHomMap B S hS F eX)) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverHomMap B S hS F eX)) := by
   intro U hU y hy
   refine ⟨U, hU, 𝟙 U, eX.inv.functor.obj y,
     (Functor.congr_obj eX.inv.w y).trans hy, (eX.counitIso.app y).hom, ?_⟩
@@ -223,9 +225,9 @@ noncomputable def siteObjectAlgebraicSpaceStackMap
     schemeStack.{u, w} B S hS V₀ ⟶ algebraicSpaceStack.{u, w} B S hS F hF :=
   Bicategory.InducedBicategory.mkHom
     (equivalenceOverHomMap B S hS F
-      ((PresheafOfCategories.sliceElementsEquivalenceOver V₀).trans
-        (PresheafOfCategories.equivalenceOverOfPointwiseEquiv
-          (PresheafOfCategories.PointwiseEquiv.ofUliftIso
+      ((CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀).trans
+        (CategoryTheory.PresheafOfCategories.equivalenceOverOfPointwiseEquiv
+          (CategoryTheory.PresheafOfCategories.PointwiseEquiv.ofUliftIso
             (Functor.isoWhiskerRight e uliftFunctor.{u, u})))))
 
 /-- **The comparison is surjective on points**, being surjective on objects in the sense of
@@ -317,9 +319,9 @@ theorem exists_siteObject_isRelativelyEtale_chart_of_mem_range
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map z) ∧
         IsRelativelyEtale B S hS c.hom ∧
           x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-            ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
               (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+                (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   obtain ⟨V₀, v, ε, hvoi, -, -, hsize⟩ :=
     Space.exists_siteObject_iso_mono_of_isOpenSubspace B S hS ρ hV
   refine ⟨V₀, v, siteObjectAlgebraicSpaceStackMap.{u, w} B S hS hV.1 ε ≫
@@ -359,13 +361,13 @@ beyond `AlgebraicGeometry.Space.exists_siteObject_iso_mono_of_isOpenSubspace` an
 theorem exists_siteObject_isRelativelyEtale_chart_of_fibreIsUnramifiedNear
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
     (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-      (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
     {U₀ : BigFppfOver B S hS} (ρ : yoneda.obj U₀ ≅ U)
     (hflat : AlgebraicStacks.IsFlat B S hS f)
     (hfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
@@ -384,9 +386,9 @@ theorem exists_siteObject_isRelativelyEtale_chart_of_fibreIsUnramifiedNear
             IsRelativelyEtale B S hS
               (siteObjectAlgebraicSpaceStackMap.{u, w} B S hS hV.1 ε ≫
                 algebraicSpaceStackMap.{u, w} B S hS hV.1 hU V.ι ≫ f).hom ∧
-            ((BigFppfOver.toScheme B S hS).obj V₀).size ≤
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀)) ≤
               (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+                (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   obtain ⟨V, hV, hmem, het⟩ :=
     exists_isOpenSubspace_isEtale_mem_range_pointsMap_ι.{u, w} B S hS 𝒳 U hU k hk toBase f g
       Fsp eF hflat hfp x hx
@@ -397,7 +399,7 @@ theorem exists_siteObject_isRelativelyEtale_chart_of_fibreIsUnramifiedNear
 
 /-! ### The substantial direction of Stacks 06N3, reduced to the open-subspace chart -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The substantial direction of Stacks 06N3 reduced to the étale chart on an open subspace.**
 Suppose that for every DM algebraic stack `𝒳`, every smooth surjective chart
@@ -455,3 +457,4 @@ theorem existsEtalePresentationOfIsAbsolutelyDM_of_forall_exists_isOpenSubspace_
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

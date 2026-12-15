@@ -127,13 +127,13 @@ public theorem hasTorsionOrdersInvertibleOn_homology_single {S X : Scheme.{u}}
 
 /-- A dominant morphism from the spectrum of a field to an integral scheme factors through
 the spectrum of its function field, by the canonical morphism `Spec K(S') ⟶ S'`. -/
-public theorem exists_specMap_comp_fromSpecStalk_genericPoint {S' : Scheme.{u}} [IsIntegral S']
+public theorem exists_specMap_comp_fromSpecStalk_genericPoint {S' : Scheme.{u}} [AlgebraicGeometry.IsIntegral S']
     {K : Type u} [Field K] (g : Spec (.of K) ⟶ S') [IsDominant g] :
     ∃ φ : S'.functionField ⟶ CommRingCat.of K,
       Spec.map φ ≫ S'.fromSpecStalk (genericPoint S') = g := by
   have hgen : g (IsLocalRing.closedPoint (CommRingCat.of K)) = genericPoint S' := by
     have hg : g (genericPoint (Spec (.of K))) = genericPoint S' :=
-      ((tfae_isDominant_of_isIntegral g).out 1 2).mp (inferInstance : IsDominant g)
+      ((AlgebraicGeometry.tfae_isDominant_of_isIntegral g).out 1 2).mp (inferInstance : IsDominant g)
     rwa [Subsingleton.elim (genericPoint (Spec (.of K)))
       (IsLocalRing.closedPoint (CommRingCat.of K))] at hg
   suffices H : ∀ x : S', g (IsLocalRing.closedPoint (CommRingCat.of K)) = x →
@@ -147,7 +147,7 @@ public theorem exists_specMap_comp_fromSpecStalk_genericPoint {S' : Scheme.{u}} 
 `π ≫ h₀ = h` the higher direct images `R^r h_*(ℤ/dℤ)` and `R^r h₀_*(ℤ/dℤ)` are isomorphic. -/
 public def rightDerivedConstantZModIsoOfIsIsoUnit {Y Y₀ X' : Scheme.{u}} (π : Y ⟶ Y₀)
     (h₀ : Y₀ ⟶ X') (h : Y ⟶ X') (w : π ≫ h₀ = h) (d : ℕ)
-    (hUnit : IsIso ((Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb π)).unit.app
+    (hUnit : IsIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb π)).unit.app
       ((DerivedCategory.Plus.singleFunctor _ 0).obj (constantZMod Y₀ d))))
     (r : ℕ) :
     ((smallEtalePushforwardAb h).rightDerived r).obj (constantZMod Y d) ≅
@@ -167,7 +167,7 @@ public def rightDerivedConstantZModIsoOfIsIsoUnit {Y Y₀ X' : Scheme.{u}} (π :
       ((DerivedCategory.Plus.singleFunctor (Sheaf (smallEtaleTopology Y) Ab.{u + 1}) 0).obj
         (constantZMod Y d)) ≅ E :=
     (P.rightDerivedFunctorPlus.mapIso ePull).symm ≪≫
-      (asIso ((Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb π)).unit.app E)).symm
+      (asIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb π)).unit.app E)).symm
   haveI : P.PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
       (smallEtaleAdjunctionAb π)

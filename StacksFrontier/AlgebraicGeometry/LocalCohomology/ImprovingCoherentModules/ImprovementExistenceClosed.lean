@@ -89,14 +89,16 @@ so that the statements fit together without transport.
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local dimension of the reduced closure of a point -/
 
@@ -111,30 +113,30 @@ hence immediate in `X` because `W → X` is a closed embedding. -/
 @[sga "2 VIII 2.5" "partial"]
 public theorem
     two_le_ringKrullDim_pointClosureStalk_of_not_isImmediateSpecialization_subscheme
-    {X : Scheme.{u}} (x : X)
-    (z : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme)
-    (hne : (Scheme.IdealSheafData.vanishingIdeal
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (z : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme)
+    (hne : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι z ≠ x)
     (himm : ¬ TopologicalSpace.IsImmediateSpecialization x
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subschemeι z)) :
-    2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+    2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk z) := by
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   -- coheight one would give an immediate specialization `x ⤳ z` in `X`
   have h1 : Order.coheight z ≠ 1 := fun h =>
     himm (((Stacks.Chow.coheight_eq_one_iff_isImmediateSpecialization_pointClosure x z).mp
       h).map_of_isClosedEmbedding
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subschemeι.isClosedEmbedding)
   -- coheight zero would make `z` the generic point of the closure, which is `x`
   have h0 : Order.coheight z ≠ 0 := by
     intro h
-    have hle : z ≤ genericPoint (Scheme.IdealSheafData.vanishingIdeal
+    have hle : z ≤ genericPoint (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme :=
-      Scheme.le_iff_specializes.mpr (genericPoint_specializes z)
+      AlgebraicGeometry.Scheme.le_iff_specializes.mpr (genericPoint_specializes z)
     rw [Stacks.Chow.scheme_eq_of_le_of_le hle (Order.coheight_eq_zero.mp h hle)] at hne
     exact hne (Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x)
   have h2 : (2 : ℕ∞) ≤ Order.coheight z := by
@@ -153,9 +155,9 @@ This is
 read at the point of the subscheme given by `y`. -/
 @[sga "2 VIII 2.5" "Converse"]
 public theorem two_le_ringKrullDim_pointClosureStalk_of_not_isImmediateSpecialization
-    {X : Scheme.{u}} {x y : X} (hxy : x ⤳ y) (hne : y ≠ x)
+    {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (hxy : x ⤳ y) (hne : y ≠ x)
     (himm : ¬ TopologicalSpace.IsImmediateSpecialization x y) :
-    2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+    2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk
       ⟨y, specializes_iff_mem_closure.mp hxy⟩) :=
   two_le_ringKrullDim_pointClosureStalk_of_not_isImmediateSpecialization_subscheme x
@@ -179,8 +181,8 @@ private theorem isAssociatedPrimeStacks_congr_of_bijective {R M N : Type*} [Comm
 The stalk maps of an open immersion are isomorphisms, so the base change in
 `Stacks.Divisors.isAssociatedPoint_pullback_iff` does nothing to the associated-prime
 condition. -/
-public theorem associatedPoints_pullback_opensι {X : Scheme.{u}} (U : X.Opens) (G : X.Modules) :
-    Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback U.ι).obj G) =
+public theorem associatedPoints_pullback_opensι {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (G : X.Modules) :
+    Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj G) =
       U.ι ⁻¹' Stacks.Divisors.associatedPoints G := by
   ext x
   have hbij : Function.Bijective (U.ι.stalkMap x).hom :=
@@ -199,12 +201,12 @@ associated points of `F` lying outside `Z`.
 Outside `Z` the quotient map is an isomorphism on stalks, which carries associated primes both
 ways; at a point of `Z` the quotient has depth at least one, so the maximal ideal is not an
 associated prime of its stalk there. -/
-public theorem associatedPoints_depthOneQuotient_eq (X : Scheme.{u}) [IsNoetherian X]
-    (Z : Set X) (hZ : StableUnderSpecialization Z) (F : X.Modules) [F.IsCoherent] :
+public theorem associatedPoints_depthOneQuotient_eq (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (Z : Set X) (hZ : StableUnderSpecialization Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Stacks.Divisors.associatedPoints (depthOneQuotient X Z hZ F) =
       Stacks.Divisors.associatedPoints F \ Z := by
   have hq := depthOneQuotient_spec X Z hZ F
-  let : (depthOneQuotient X Z hZ F).IsCoherent := hq.1
+  let : (Root.SheafOfModules.IsCoherent (depthOneQuotient X Z hZ F)) := hq.1
   -- depth at least one along `Z` keeps the points of `Z` out of the associated points
   have hZno : ∀ x : X, x ∈ Z →
       x ∉ Stacks.Divisors.associatedPoints (depthOneQuotient X Z hZ F) := by
@@ -267,15 +269,15 @@ reached from `x`; and
 `AlgebraicGeometry.two_le_ringKrullDim_pointClosureStalk_of_not_isImmediateSpecialization` gives
 the bound. -/
 public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_notReachedFromOutside
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens)
     (hU : ((U : Set X))ᶜ ⊆ NotReachedFromOutside Z F)
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
-    ((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))).IsCoherent := by
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)))) := by
   refine isCoherent_pushforward_restrict_depthOneQuotient_of_universallyCatenary
     X Z hZ F U hX (fun z _ => hFibres z) ?_
   intro x hxass y hy
@@ -283,7 +285,7 @@ public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_notReachedFro
   rw [associatedPoints_pullback_opensι, associatedPoints_depthOneQuotient_eq] at hxass
   obtain ⟨hxF, hxZ⟩ := hxass
   -- the point of the closure outside `U` is a point of `Z` not reached from outside `Z`
-  rw [Scheme.Opens.opensRange_ι] at hy
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hy
   obtain ⟨hwZ, hwnr⟩ := hU hy
   -- distinct from the associated point, and not an immediate specialization of it
   exact two_le_ringKrullDim_pointClosureStalk_of_not_isImmediateSpecialization_subscheme
@@ -297,8 +299,8 @@ depth-one quotient `F'` of `F` along `Z` does not already have depth at least tw
 These are exactly the points at which an improvement of `F` along `Z` has to differ from `F'`:
 condition (3) of [Stacks, Tag 0DX5] asks for depth at least two at every point of `Z` which is
 not reached from outside `Z`, and the construction leaves `F'` untouched elsewhere. -/
-public def LowDepthNotReached {X : Scheme.{u}} [IsNoetherian X] (Z : Set X)
-    (hZ : StableUnderSpecialization Z) (F : X.Modules) [F.IsCoherent] : Set X :=
+public def LowDepthNotReached {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (Z : Set X)
+    (hZ : StableUnderSpecialization Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : Set X :=
   {x | x ∈ NotReachedFromOutside Z F ∧
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) (depthOneQuotient X Z hZ F).val.presheaf x) :=
@@ -311,8 +313,8 @@ public def LowDepthNotReached {X : Scheme.{u}} [IsNoetherian X] (Z : Set X)
 /-- A point lies in `LowDepthNotReached Z hZ F` if and only if it is not reached from outside `Z`
 and the stalk of `depthOneQuotient X Z hZ F` there has depth less than two. -/
 @[simp]
-public theorem mem_lowDepthNotReached {X : Scheme.{u}} [IsNoetherian X] (Z : Set X)
-    (hZ : StableUnderSpecialization Z) (F : X.Modules) [F.IsCoherent] (x : X) :
+public theorem mem_lowDepthNotReached {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (Z : Set X)
+    (hZ : StableUnderSpecialization Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X) :
     x ∈ LowDepthNotReached Z hZ F ↔ x ∈ NotReachedFromOutside Z F ∧
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) (depthOneQuotient X Z hZ F).val.presheaf x) :=
@@ -324,8 +326,8 @@ public theorem mem_lowDepthNotReached {X : Scheme.{u}} [IsNoetherian X] (Z : Set
   Iff.rfl
 
 /-- The bad locus lies in `Z`, hence so does its closure when `Z` is closed. -/
-public theorem closure_lowDepthNotReached_subset {X : Scheme.{u}} [IsNoetherian X] {Z : Set X}
-    (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent] :
+public theorem closure_lowDepthNotReached_subset {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {Z : Set X}
+    (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     closure (LowDepthNotReached Z hZ.stableUnderSpecialization F) ⊆ Z :=
   closure_minimal (fun _ hx => hx.1.1) hZ
 
@@ -364,12 +366,12 @@ source's hypotheses, in `CorrectedImprovement.lean`:
 pointwise as an equivalence, and `AlgebraicGeometry.existsUnique_isCorrectedImprovement` corrects
 the conditions instead so that existence holds unconditionally. -/
 public theorem existsUnique_improvement_of_disjoint_closure_lowDepthNotReached
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdisj : Disjoint (closure (LowDepthNotReached Z hZ.stableUnderSpecialization F))
       {x : X | ReachedFromOutside Z F x}) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ ∧
@@ -405,8 +407,8 @@ Indeed the bad locus misses `U` by the depth hypothesis, so its closure lies in 
 `X ∖ U`, which the first hypothesis keeps away from the reached points of `Z`; and the closure
 lies in `Z`, so it has no reached point outside `Z` either. -/
 public theorem disjoint_closure_lowDepthNotReached_of_open
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens)
     (hreached : ∀ x : X, x ∈ Z → ReachedFromOutside Z F x → x ∈ (U : Set X))
     (hdepth : ∀ x : X, x ∈ (U : Set X) → x ∈ Z → ¬ ReachedFromOutside Z F x →
       letI : Module (X.presheaf.stalk x)
@@ -450,12 +452,12 @@ theorem does; registering the tag here as well would record the same clause twic
 weaker statement.  It is kept because a caller who happens to know the non-reached locus is closed
 can use it without computing the bad locus. -/
 public theorem existsUnique_improvement_of_isClosed_notReachedFromOutside
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hclosed : IsClosed (NotReachedFromOutside Z F)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ ∧
       ∀ (H : X.Modules) (ψ : F ⟶ H), IsImprovement Z ψ → ∃! e : G ≅ H, φ ≫ e.hom = ψ :=
@@ -466,3 +468,4 @@ public theorem existsUnique_improvement_of_isClosed_notReachedFromOutside
 end AlgebraicGeometry
 
 end
+end Stacks

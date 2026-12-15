@@ -56,16 +56,16 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
 /-- The natural transformation of functors on bounded below complexes induced degreewise by a
 natural transformation of additive functors. -/
-def mapCochainComplexPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive] (τ : F ⟶ G) :
+def _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive] (τ : F ⟶ G) :
     F.mapCochainComplexPlus ⟶ G.mapCochainComplexPlus where
   app K := ObjectProperty.homMk ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app K.obj)
   naturality _ _ φ := ObjectProperty.hom_ext _
     ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).naturality φ.hom)
 
 /-- The transformation induced degreewise on bounded below complexes commutes with the shift. -/
-instance commShift_mapCochainComplexPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive]
-    (τ : F ⟶ G) : NatTrans.CommShift (mapCochainComplexPlusNatTrans τ) ℤ := by
-  refine NatTrans.commShift_of_whiskerRight _ (CochainComplex.Plus.ι B) ?_
+instance _root_.Stacks.CategoryTheory.Functor.commShift_mapCochainComplexPlusNatTrans {F G : A ⥤ B} [F.Additive] [G.Additive]
+    (τ : F ⟶ G) : NatTrans.CommShift (Stacks.CategoryTheory.Functor.mapCochainComplexPlusNatTrans τ) ℤ := by
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_whiskerRight _ (CochainComplex.Plus.ι B) ?_
   let eF : F.mapCochainComplexPlus ⋙ CochainComplex.Plus.ι B ≅
       CochainComplex.Plus.ι A ⋙ F.mapHomologicalComplex (ComplexShape.up ℤ) :=
     ObjectProperty.liftCompιIso ..
@@ -74,21 +74,21 @@ instance commShift_mapCochainComplexPlusNatTrans {F G : A ⥤ B} [F.Additive] [G
     ObjectProperty.liftCompιIso ..
   have : NatTrans.CommShift eF.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift eG.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  refine NatTrans.commShift_of_eq_conj eF eG
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_eq_conj eF eG
     (Functor.whiskerLeft (CochainComplex.Plus.ι A)
       (NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ))) ?_
   ext K
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
 /-- A composite of `x` with identities and the image of an identity is `x`. -/
-private theorem comp_map_id_chain {C D : Type*} [Category* C] [Category* D] (H : C ⥤ D) {a : D}
+private theorem _root_.Stacks.CategoryTheory.Functor.comp_map_id_chain {C D : Type*} [Category* C] [Category* D] (H : C ⥤ D) {a : D}
     {b : C} (x : a ⟶ H.obj b) :
     ((((x ≫ 𝟙 _) ≫ H.map (𝟙 b)) ≫ 𝟙 _) ≫ 𝟙 _) ≫ 𝟙 _ = x := by
   simp
 
 /-- The natural transformation `F⁺ ⟶ G⁺ ⋙ H⁺` of functors on bounded below complexes induced
 degreewise by a natural transformation `F ⟶ G ⋙ H` of additive functors. -/
-def mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [Abelian E] {F : A ⥤ E}
+def _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [Abelian E] {F : A ⥤ E}
     {G : A ⥤ B} {H : B ⥤ E} [F.Additive] [G.Additive] [H.Additive] (τ : F ⟶ G ⋙ H) :
     F.mapCochainComplexPlus ⟶ G.mapCochainComplexPlus ⋙ H.mapCochainComplexPlus where
   app K := ObjectProperty.homMk ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app K.obj)
@@ -96,10 +96,10 @@ def mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [Abelian E] {F :
     ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).naturality φ.hom)
 
 /-- **The transformation `F⁺ ⟶ G⁺ ⋙ H⁺` induced degreewise commutes with the shift.** -/
-instance commShift_mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [Abelian E]
+instance _root_.Stacks.CategoryTheory.Functor.commShift_mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [Abelian E]
     {F : A ⥤ E} {G : A ⥤ B} {H : B ⥤ E} [F.Additive] [G.Additive] [H.Additive]
-    (τ : F ⟶ G ⋙ H) : NatTrans.CommShift (mapCochainComplexPlusNatTransComp τ) ℤ := by
-  refine NatTrans.commShift_of_whiskerRight _ (CochainComplex.Plus.ι E) ?_
+    (τ : F ⟶ G ⋙ H) : NatTrans.CommShift (Stacks.CategoryTheory.Functor.mapCochainComplexPlusNatTransComp τ) ℤ := by
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_whiskerRight _ (CochainComplex.Plus.ι E) ?_
   let eF : F.mapCochainComplexPlus ⋙ CochainComplex.Plus.ι E ≅
       CochainComplex.Plus.ι A ⋙ F.mapHomologicalComplex (ComplexShape.up ℤ) :=
     ObjectProperty.liftCompιIso ..
@@ -124,7 +124,7 @@ instance commShift_mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [
     dsimp only [eGH, Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
       Functor.isoWhiskerRight_hom]
     infer_instance
-  refine NatTrans.commShift_of_eq_conj eF eGH
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_eq_conj eF eGH
     (Functor.whiskerLeft (CochainComplex.Plus.ι A)
       (NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ))) ?_
   refine NatTrans.ext (funext fun K => ?_)
@@ -143,7 +143,7 @@ instance commShift_mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [
     have hx : eG.inv.app K = 𝟙 _ := rfl
     have hy : eH.inv.app (G.mapCochainComplexPlus.obj K) = 𝟙 _ := rfl
     rw [hx, hy]
-    exact comp_map_id_chain (H.mapHomologicalComplex (ComplexShape.up ℤ)) _
+    exact Stacks.CategoryTheory.Functor.comp_map_id_chain (H.mapHomologicalComplex (ComplexShape.up ℤ)) _
   rw [h₂, h₃, h₁]
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
@@ -184,7 +184,7 @@ instance natTransCommShift_rightDerivedFunctorPlusCompIsoOfIso [F.PreservesInjec
     NatTrans.CommShift (rightDerivedFunctorPlusCompIsoOfIso F G H e).hom ℤ := by
   have := CategoryTheory.Functor.natTransCommShift_rightDerivedFunctorPlusComp F G
   dsimp only [rightDerivedFunctorPlusCompIsoOfIso, Iso.trans_hom, Iso.symm_hom,
-    Functor.rightDerivedFunctorPlusCompIso_hom]
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
   infer_instance
 
 end CommShift
@@ -222,7 +222,7 @@ end HomologyShift
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -237,7 +237,7 @@ complexes commutes with the shift. -/
 instance natTransCommShift_mapCochainComplexPlusDerivedUnit_local {A B : Type*} [Category* A]
     [Category* B] [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B]
     [EnoughInjectives A] (T : A ⥤ B) [T.Additive] :
-    NatTrans.CommShift (Functor.mapCochainComplexPlusDerivedUnit T) ℤ :=
+    NatTrans.CommShift (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T) ℤ :=
   Stacks.DerivedIndexing.natTransCommShift_mapCochainComplexPlusDerivedUnit T
 
 /-- The canonical morphism `C|_{Y_k̄} ⟶ Rπ̄_*(C|_{Y_k̄})`, as a natural transformation. -/
@@ -246,13 +246,13 @@ def frobeniusRestrictionDerivedNatTrans (Y : Over (Spec (.of k))) :
       fieldBaseChangeRestrictionFunctor.{u, r} Λ Y kbar ⋙
         etaleModuleDerivedDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard) :=
   Functor.whiskerRight
-      (Functor.mapCochainComplexPlusNatTransComp
+      (CategoryTheory.Functor.mapCochainComplexPlusNatTransComp
         (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard))
       DerivedCategory.Plus.Q ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft
       (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus
-      (Functor.mapCochainComplexPlusDerivedUnit
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))) ≫
     (Functor.associator _ _ _).inv
 
@@ -263,7 +263,7 @@ theorem frobeniusRestrictionDerivedNatTrans_app (Y : Over (Spec (.of k)))
     (frobeniusRestrictionDerivedNatTrans.{u, r} Λ kbar p q hcard Y).app C =
       frobeniusRestrictionDerivedMap.{u, r} Λ Y kbar p q hcard C := by
   simp [frobeniusRestrictionDerivedNatTrans, frobeniusRestrictionDerivedMap,
-    Functor.mapCochainComplexPlusNatTransComp]
+    CategoryTheory.Functor.mapCochainComplexPlusNatTransComp]
 
 /-- The canonical morphism `C|_{Y_k̄} ⟶ Rπ̄_*(C|_{Y_k̄})` commutes with the shift. -/
 instance natTransCommShift_frobeniusRestrictionDerivedNatTrans (Y : Over (Spec (.of k))) :

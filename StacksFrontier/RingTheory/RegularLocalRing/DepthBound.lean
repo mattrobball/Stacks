@@ -38,9 +38,11 @@ at `dim R = 2` exactly; nothing in the repository stated it as a lemma, or for a
 * [Stacks Project, Tag 00NF](https://stacks.math.columbia.edu/tag/00NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 variable (R : Type*) [CommRing R] [IsRegularLocalRing R]
 
@@ -66,3 +68,4 @@ theorem two_le_depth_of_two_le_ringKrullDim (hdim : (2 : WithBot ℕ∞) ≤ rin
 end IsRegularLocalRing
 
 end
+end Stacks

@@ -38,18 +38,20 @@ is the hypothesis `hD1`, and the semisimplicity of `ρ` is the hypothesis `hss`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.LAdic
+namespace Stacks
+open _root_.CategoryTheory Stacks.LAdic
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace Matrix.ultraNormedRing
   Matrix.ultraNormedAlgebra Matrix.isUltrametricDist Matrix.completeSpace_of_ultra
 
 variable {k : Type u} [Field k] [Fintype k] (p n : ℕ) [Fact p.Prime] [CharP k p]
   (hq : Fintype.card k = p ^ n)
-  {X : Scheme.{u}} [ConnectedSpace X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+  {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
   (x : GeometricPoint X)
   (ℓ : ℕ) [Fact ℓ.Prime]
   {K : Type*} [NontriviallyNormedField K] [CharZero K] [IsUltrametricDist K]
@@ -152,3 +154,4 @@ theorem exists_geometricFrobeniusFamily_determinantal_weight_of_irreducible (ι 
   rw [← detCharacter_top_apply ρ htop, hr y, finrank_top, Module.finrank_fintype_fun_eq_card]
 
 end AlgebraicGeometry
+end Stacks

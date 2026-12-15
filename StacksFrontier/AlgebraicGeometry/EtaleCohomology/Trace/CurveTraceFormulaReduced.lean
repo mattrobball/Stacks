@@ -60,7 +60,7 @@ public theorem exists_disjoint_irreducible_opens_of_topologicalKrullDim_le_one {
     (hdim : topologicalKrullDim X ≤ 1) (P : Set X → Prop)
     (hP : ∀ (x : X) (U : Set X), IsOpen U → x ∈ U → ∃ V, P V ∧ IsOpen V ∧ x ∈ V ∧ V ⊆ U)
     (O : Set X) (hO : IsOpen O) (hgen : ∀ x ∈ genericPoints X, ¬ IsClosed ({x} : Set X) → x ∈ O) :
-    ∃ (ι : Type u) (_ : Finite ι) (Z : ι → Set X), Pairwise (Function.onFun Disjoint Z) ∧
+    ∃ (ι : Type u) (_ : Finite ι) (Z : ι → Set X), _root_.Pairwise (Function.onFun Disjoint Z) ∧
       (∀ i, P (Z i) ∧ IsOpen (Z i) ∧ Z i ⊆ O ∧ IsIrreducible (Z i) ∧
         ∃ x ∈ Z i, ¬ IsClosed ({x} : Set X)) ∧
       ((⋃ i, Z i)ᶜ).Finite ∧ ∀ x ∈ (⋃ i, Z i)ᶜ, IsClosed ({x} : Set X) := by
@@ -137,7 +137,7 @@ public theorem exists_disjoint_irreducible_opens_of_topologicalKrullDim_le_one {
 end Stacks.Topology.Dimension
 
 open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.Frobenius
-  CategoryTheory.FilteredDerived
+  _root_.Stacks.CategoryTheory.FilteredDerived
 
 namespace Stacks.EtaleCohomology
 
@@ -176,8 +176,8 @@ open `O` of `X`. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_dense_of_bounded
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsReduced X]
-    (hdim : topologicalKrullDim X ≤ 1) (J : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [AlgebraicGeometry.IsReduced X]
+    (hdim : topologicalKrullDim X ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hFs : HasPerfectStalks Λ K) (a : ℤ)
     (N : ℕ) (hlo : ∀ n, n < a → IsZero (K.obj.X n)) (hhi : ∀ n, a + N < n → IsZero (K.obj.X n))
     (O : X.Opens) (hO : Dense (O : Set X))
@@ -189,7 +189,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_dense_of_
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := { }
+  have : AlgebraicGeometry.IsNoetherian X := { }
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have := finite_rationalPoints f
   let R : Set X := Set.range fun y : rationalPoints f => y.val.base default
@@ -218,7 +218,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_dense_of_
   have : ∀ i, IsAffine (Z i) := fun i => (Ua i).property
   have : ∀ i, IrreducibleSpace (Z i) := fun i =>
     isIrreducible_iff_irreducibleSpace.mp ((hZs i).symm ▸ (hZ i).2.2.2.1)
-  have : ∀ i, IsIntegral (Z i) := fun i => isIntegral_of_irreducibleSpace_of_isReduced _
+  have : ∀ i, AlgebraicGeometry.IsIntegral (Z i) := fun i => isIntegral_of_irreducibleSpace_of_isReduced _
   have : ∀ i, Smooth ((Z i).ι ≫ f) := fun i => by
     rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq]
     refine top_le_iff.1 fun x _ => ?_
@@ -287,8 +287,8 @@ constant with finite projective values on a dense open `O` of `X`. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_dense
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsReduced X]
-    (hdim : topologicalKrullDim X ≤ 1) (J : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [AlgebraicGeometry.IsReduced X]
+    (hdim : topologicalKrullDim X ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X)
     (hFs : HasPerfectStalks Λ
       ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩)

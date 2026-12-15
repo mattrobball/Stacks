@@ -42,13 +42,15 @@ Stacks 00YK (2) deliberately does not ask for.
 * [Stacks Project, Tag 00YK](https://stacks.math.columbia.edu/tag/00YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace Opens
+open scoped _root_.Opens
 
 /-- **The site of opens of a topological space has enough points.** The points of `X` form a
 conservative family of points of `(Opens X, grothendieckTopology X)`: a map of sheaves of sets
@@ -59,10 +61,11 @@ into the shape of Stacks 00YK (2), which asks only for the existence of a conser
 and imposes no smallness condition on it. -/
 @[sga "4 IV 7.8" "(c)", sga "4 IV 9.8.2" "f), special case"]
 theorem hasConservativeFamily_grothendieckTopology (X : TopCat.{u}) :
-    (grothendieckTopology X).HasConservativeFamily.{u} :=
-  (GrothendieckTopology.hasConservativeFamily_iff_exists _).2
-    ⟨_, isConservativeFamilyOfPoints_pointsGrothendieckTopology X⟩
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (Opens.grothendieckTopology X)) :=
+  (CategoryTheory.GrothendieckTopology.hasConservativeFamily_iff_exists _).2
+    ⟨_, Opens.isConservativeFamilyOfPoints_pointsGrothendieckTopology X⟩
 
 end Opens
 
 end
+end Stacks

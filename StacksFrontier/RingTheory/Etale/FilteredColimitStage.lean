@@ -7,6 +7,7 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Smooth.NoetherianDescent
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+namespace Stacks
 @[expose] public section
 
 universe t w u
@@ -154,3 +155,4 @@ theorem Algebra.Etale.exists_etale_stage_of_isColimit_of_smallCategory {J : Type
   Algebra.Etale.exists_etale_stage_of_isColimit F hc B
 
 end
+end Stacks

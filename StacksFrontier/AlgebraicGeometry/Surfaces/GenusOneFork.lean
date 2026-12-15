@@ -49,9 +49,11 @@ source's list:
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The Diophantine condition of a chain -/
 
@@ -239,3 +241,4 @@ public theorem exists_affine_extension_of_three_le_neighborCount (T : NumericalT
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

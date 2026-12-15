@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.Koszul.Concatenation.KoszulRegularAppend
 import all StacksFrontier.RingTheory.Koszul.Concatenation.KoszulRegularAppend
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
@@ -17,7 +18,7 @@ namespace Koszul
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ## Koszul-regularity in the quotient (Tag 068M)
 
@@ -56,7 +57,7 @@ private theorem koszulAugmentation_tensorRight_quasiIso
 
 section TensorComparison
 
-open HomologicalComplex MonoidalCategory
+open _root_.HomologicalComplex MonoidalCategory
 
 variable {A : Type u} [CommRing A]
 
@@ -216,3 +217,4 @@ end Quotient
 end Koszul
 
 end
+end Stacks

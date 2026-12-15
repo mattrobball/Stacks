@@ -37,15 +37,17 @@ an algebraic space.
 * [Stacks Project, Tag 03KE](https://stacks.math.columbia.edu/tag/03KE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-compactness of a morphism of algebraic spaces over `S` is invariant under an
 isomorphism of its source: if `e : A ≅ A'` carries a quasi-compact `f : A ⟶ T` to
@@ -82,10 +84,10 @@ theorem isVeryReasonableSpace_of_isZariskiCover
     have hdloc : Presheaf.IsLocallySurjective J d := by
       refine ⟨?_⟩
       intro T s
-      obtain ⟨i, y, hy⟩ := Presheaf.exists_sigmaι_app_eq W₀ (op T) s
+      obtain ⟨i, y, hy⟩ := CategoryTheory.Presheaf.exists_sigmaι_app_eq W₀ (op T) s
       apply J.superset_covering ?_ ((hsurj i).imageSieve_mem y)
       rintro T' f ⟨t, ht⟩
-      obtain ⟨j, v, hv⟩ := Presheaf.exists_sigmaι_app_eq (fun j ↦ yoneda.obj (U i j)) (op T') t
+      obtain ⟨j, v, hv⟩ := CategoryTheory.Presheaf.exists_sigmaι_app_eq (fun j ↦ yoneda.obj (U i j)) (op T') t
       have hlocal : (φ i j).app (op T') v = (Xᵢ i).toFunctor.map f.op y := by
         rw [← hv] at ht
         change ((Sigma.ι (fun j ↦ yoneda.obj (U i j)) j ≫ Sigma.desc (φ i)).app
@@ -124,10 +126,10 @@ theorem isVeryReasonableSpace_of_isZariskiCover
         (pullbackIsPullbackOfCompMono (φ k.1 k.2) (φ k.1 k.2) (Xᵢ k.1).ι)
     refine ⟨?_, ?_, ?_⟩
     · set P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) with hP
       have hle : MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS) ≤ P :=
         MorphismProperty.monotone_inverseImage _ fun _ _ f hf ↦ by
           have : AlgebraicGeometry.IsOpenImmersion f := hf
@@ -150,3 +152,4 @@ theorem isVeryReasonableSpace_of_isZariskiCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

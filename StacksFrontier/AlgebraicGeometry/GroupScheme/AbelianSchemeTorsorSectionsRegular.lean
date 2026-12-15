@@ -49,23 +49,25 @@ follows from part (1) as in the source
 * [Stacks Project, Tag 0H8E](https://stacks.math.columbia.edu/tag/0H8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 /-- **An fppf torsor under an abelian scheme over a regular integral Noetherian scheme with a
 section over the generic point is trivial.** No bound on the dimension of the base enters: the
 rational sections of the abelian scheme over the integral étale neighbourhoods of the base extend
 by `AlgebraicGeometry.GroupScheme.exists_section_extending_of_regular`. -/
 public theorem isTrivial_of_nonempty_sections_genericPoint_of_isRegular
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG))
     (hne : Nonempty (F.val.presheaf.obj (op (genericPointObj B W hW hK)))) :
@@ -81,9 +83,9 @@ restriction of a section of `G ⟶ W`, by
 torsor under the sheaf of points of `G` are the points of `G`, so this is the restriction map of
 the trivial torsor. -/
 public theorem surjective_torsorSectionsRestrictGenericPoint_trivialTorsor
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
-    (G : Over W) [GrpObj G] [IsCommMonObj G] [IsProper G.hom] (hG : B.Contains G.left) :
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
+    (G : Over W) [GrpObj G] [IsCommMonObj G] [AlgebraicGeometry.IsProper G.hom] (hG : B.Contains G.left) :
     Function.Surjective (torsorSectionsRestrictGenericPoint B W hW hK G hG
       ⟨trivialTorsor _, trivialTorsor_isTorsor _⟩) := by
   intro a
@@ -127,8 +129,8 @@ dimension of the local rings (the surface case of Stacks 0AF9, then Krull's heig
 algebraic Hartogs) in place of the Picard-scheme argument the source sketches; part (2) is \
 fppfH1_restriction_genericPoint_injective_of_isRegular"]
 public theorem bijective_torsorSectionsRestrictGenericPoint
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
     Function.Bijective (torsorSectionsRestrictGenericPoint B W hW hK G hG F) := by
@@ -167,8 +169,8 @@ part (1), bijective_torsorSectionsRestrictGenericPoint, as in the source. The so
 remarks, that regularity may be weakened to local factoriality of smooth W-schemes and the \
 attribution of the argument, carry no assertion"]
 public theorem fppfH1_restriction_genericPoint_injective_of_isRegular
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     [HasSheafify (BigFppfOver.topology B W hW) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B W hW) AddCommGrpCat.{u})] :
@@ -180,3 +182,4 @@ public theorem fppfH1_restriction_genericPoint_injective_of_isRegular
 end AlgebraicGeometry
 
 end
+end Stacks

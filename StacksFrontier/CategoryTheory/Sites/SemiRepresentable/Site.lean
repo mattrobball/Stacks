@@ -48,6 +48,7 @@ site, two semi-representable objects and a morphism between them is packaged as
 * [Stacks Project, Tag 0D89](https://stacks.math.columbia.edu/tag/0D89)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -164,3 +165,4 @@ end LocalizationSites
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

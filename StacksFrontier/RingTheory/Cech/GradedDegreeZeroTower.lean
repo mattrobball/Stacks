@@ -42,7 +42,7 @@ open CategoryTheory
 
 universe u v w t
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.GradedDegreeZeroTower
 
@@ -77,17 +77,17 @@ variable {R : Type u} [CommRing R] {r : ℕ} {σ' : Type w} {τ : Type t}
   (g : Fin r → R) {c : Fin r → ℕ} (hc : ∀ i, g i ∈ 𝒜 (c i)) {f : R} (hf : f ∈ 𝒜 1)
 
 /-- The degree-`m` part of the Čech complex without its augmentation term, in Čech degree `p`. -/
-abbrev degreePart (p : ℕ) (m : ℤ) : AddSubgroup (Cech.cechTerm g M (p + 1)) :=
+abbrev degreePart (p : ℕ) (m : ℤ) : AddSubgroup (Root.Cech.cechTerm g M (p + 1)) :=
   Cech.gradedCechTerm 𝒜 𝒨 g m (p + 1)
 
 /-- The differential of the Čech complex without its augmentation term. -/
-noncomputable abbrev cechDiff (p : ℕ) : Cech.cechTerm g M (p + 1) →ₗ[R] Cech.cechTerm g M (p + 2) :=
+noncomputable abbrev cechDiff (p : ℕ) : Root.Cech.cechTerm g M (p + 1) →ₗ[R] Root.Cech.cechTerm g M (p + 2) :=
   Cech.cechD g M (p + 1)
 
 omit [DirectSum.Decomposition 𝒨] in
 include hc hf in
 /-- Multiplication by `f` raises the degree of a Čech cochain by one. -/
-theorem smul_mem_gradedCechTerm {p : ℕ} {m : ℤ} {z : Cech.cechTerm g M p}
+theorem smul_mem_gradedCechTerm {p : ℕ} {m : ℤ} {z : Root.Cech.cechTerm g M p}
     (hz : z ∈ Cech.gradedCechTerm 𝒜 𝒨 g m p) :
     f • z ∈ Cech.gradedCechTerm 𝒜 𝒨 g (m + 1) p := by
   classical
@@ -147,7 +147,7 @@ omit [SetLike σ' R] [AddSubgroupClass σ' R] [GradedRing 𝒜] [SetLike τ M] [
 /-- The torsion bound passes to the terms of the Čech complex. -/
 theorem cechTerm_torsion_bound (f : R) {t : ℕ}
     (ht : ∀ (x : M) (n : ℕ), f ^ (t + n) • x = 0 → f ^ t • x = 0) (p : ℕ)
-    (z : Cech.cechTerm g M p) (n : ℕ) (hz : f ^ (t + n) • z = 0) : f ^ t • z = 0 := by
+    (z : Root.Cech.cechTerm g M p) (n : ℕ) (hz : f ^ (t + n) • z = 0) : f ^ t • z = 0 := by
   classical
   refine DFinsupp.ext fun s => ?_
   rw [DFinsupp.smul_apply, DFinsupp.zero_apply]
@@ -159,7 +159,7 @@ theorem cechTerm_torsion_bound (f : R) {t : ℕ}
 omit [DirectSum.Decomposition 𝒨] in
 include hc hf in
 /-- Multiplication by `f ^ n` raises the degree of a Čech cochain by `n`. -/
-theorem pow_smul_mem_gradedCechTerm {p : ℕ} {m : ℤ} {z : Cech.cechTerm g M p}
+theorem pow_smul_mem_gradedCechTerm {p : ℕ} {m : ℤ} {z : Root.Cech.cechTerm g M p}
     (hz : z ∈ Cech.gradedCechTerm 𝒜 𝒨 g m p) (n : ℕ) :
     f ^ n • z ∈ Cech.gradedCechTerm 𝒜 𝒨 g (m + n) p :=
   DegreeZeroTower.pow_smul_mem (D := fun p m => Cech.gradedCechTerm 𝒜 𝒨 g m p) f
@@ -173,15 +173,15 @@ vanishes in negative degrees. Then `f ^ c'` carries every degree-`m` cocycle in 
 makes that coboundary zero: the would-be preimage lives in the augmentation term `M`, in the
 negative degree `m + c'`. -/
 theorem annihilation (hneg : ∀ j : ℤ, j < 0 → ∀ x ∈ 𝒨 j, x = 0) {c' σ : ℕ}
-    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
-    ∀ p, p ≤ σ → ∀ m (z : Cech.cechTerm g M (p + 1)), z ∈ degreePart 𝒜 𝒨 g p m →
+    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Root.Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
+    ∀ p, p ≤ σ → ∀ m (z : Root.Cech.cechTerm g M (p + 1)), z ∈ degreePart 𝒜 𝒨 g p m →
       cechDiff g p z = 0 → (1 ≤ p ∨ m + c' < 0) →
         f ^ c' • z ∈ DegreeZeroTower.bd (cechDiff g) (degreePart 𝒜 𝒨 g) p (m + c') := by
   classical
   intro p hp m z hz hdz hcases
-  obtain ⟨y, hy⟩ := exists_cechD_eq_smul_of_homology (Cech.cechComplex g M) p (f ^ c')
-    (hH (p + 1) (by omega)) z (by rwa [Cech.cechComplex_d])
-  rw [Cech.cechComplex_d] at hy
+  obtain ⟨y, hy⟩ := exists_cechD_eq_smul_of_homology (Root.Cech.cechComplex g M) p (f ^ c')
+    (hH (p + 1) (by omega)) z (by rwa [Root.Cech.cechComplex_d])
+  rw [Root.Cech.cechComplex_d] at hy
   obtain ⟨w, hw, hdw⟩ := Cech.exists_eq_cechD_mem_gradedCechTerm 𝒜 𝒨 g hc (m + c') p
     (pow_smul_mem_gradedCechTerm 𝒜 𝒨 g hc hf hz c') hy
   cases p with
@@ -207,15 +207,15 @@ include hc hf in
 /-- **The injectivity half, for the Čech complex of a graded module.** -/
 theorem mem_bd_of_sub_pow_smul_mem_bd [IsNoetherian R M]
     (hneg : ∀ j : ℤ, j < 0 → ∀ x ∈ 𝒨 j, x = 0) {c' σ : ℕ}
-    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
-    ∃ N₀ : ℕ, ∀ p, p ≤ σ → ∀ N, N₀ ≤ N → ∀ z u : Cech.cechTerm g M (p + 1),
+    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Root.Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
+    ∃ N₀ : ℕ, ∀ p, p ≤ σ → ∀ N, N₀ ≤ N → ∀ z u : Root.Cech.cechTerm g M (p + 1),
       z ∈ degreePart 𝒜 𝒨 g p 0 → cechDiff g p z = 0 → u ∈ degreePart 𝒜 𝒨 g p (-N) →
       z - f ^ N • u ∈ DegreeZeroTower.bd (cechDiff g) (degreePart 𝒜 𝒨 g) p 0 →
       z ∈ DegreeZeroTower.bd (cechDiff g) (degreePart 𝒜 𝒨 g) p 0 := by
   obtain ⟨t, ht⟩ := exists_pow_smul_torsion_bound (M := M) f
   refine ⟨t + c' + 1, fun p hp N hN z u hz hdz hu hzu => ?_⟩
   exact DegreeZeroTower.mem_bd_of_sub_pow_smul_mem_bd
-    (C := fun p => Cech.cechTerm g M (p + 1)) (d := cechDiff g) (D := degreePart 𝒜 𝒨 g) f
+    (C := fun p => Root.Cech.cechTerm g M (p + 1)) (d := cechDiff g) (D := degreePart 𝒜 𝒨 g) f
     (fun p x => LinearMap.congr_fun (Cech.cechD_comp_cechD g M (p + 1)) x)
     (fun p m x hx => smul_mem_gradedCechTerm 𝒜 𝒨 g hc hf hx)
     (fun p x n hx => cechTerm_torsion_bound g f ht (p + 1) x n hx)
@@ -225,8 +225,8 @@ include hc hf in
 /-- **The surjectivity half, for the Čech complex of a graded module.** -/
 theorem exists_cocycle_sub_eq_pow_smul [IsNoetherian R M]
     (hneg : ∀ j : ℤ, j < 0 → ∀ x ∈ 𝒨 j, x = 0) {c' σ : ℕ}
-    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
-    ∃ e : ℕ, ∀ p, p + 1 ≤ σ → ∀ n (y : Cech.cechTerm g M (p + 1)) (u : Cech.cechTerm g M (p + 2)),
+    (hH : ∀ j : ℕ, j ≤ σ + 1 → ∀ x : (Root.Cech.cechComplex g M).homology j, f ^ c' • x = 0) :
+    ∃ e : ℕ, ∀ p, p + 1 ≤ σ → ∀ n (y : Root.Cech.cechTerm g M (p + 1)) (u : Root.Cech.cechTerm g M (p + 2)),
       y ∈ degreePart 𝒜 𝒨 g p 0 → u ∈ degreePart 𝒜 𝒨 g (p + 1) (-(n + e : ℕ)) →
       cechDiff g p y = f ^ (n + e) • u →
       ∃ x ∈ degreePart 𝒜 𝒨 g p 0, cechDiff g p x = 0 ∧
@@ -236,7 +236,7 @@ theorem exists_cocycle_sub_eq_pow_smul [IsNoetherian R M]
   have hu' : u ∈ degreePart 𝒜 𝒨 g (p + 1) (-(n + t + c' : ℕ)) := by
     rwa [show n + t + c' = n + (t + c') by omega]
   exact DegreeZeroTower.exists_cocycle_sub_eq_pow_smul
-    (C := fun p => Cech.cechTerm g M (p + 1)) (d := cechDiff g) (D := degreePart 𝒜 𝒨 g) f
+    (C := fun p => Root.Cech.cechTerm g M (p + 1)) (d := cechDiff g) (D := degreePart 𝒜 𝒨 g) f
     (fun p x => LinearMap.congr_fun (Cech.cechD_comp_cechD g M (p + 1)) x)
     (fun p m x hx => smul_mem_gradedCechTerm 𝒜 𝒨 g hc hf hx)
     (fun p x n hx => cechTerm_torsion_bound g f ht (p + 1) x n hx)

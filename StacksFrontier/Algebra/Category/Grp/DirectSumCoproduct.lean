@@ -26,6 +26,7 @@ identification `⨁ i, A i ≅ ∐ A` is natural in the family.
 * `AddCommGrpCat.directSumCoproductIso_natural` — the identification is natural in the family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -35,6 +36,7 @@ open scoped DirectSum
 universe w t
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {ι : Type w} (A A' : ι → AddCommGrpCat.{max w t})
 
@@ -103,3 +105,4 @@ public theorem directSumCoproductIso_natural (g : ∀ i, A i ⟶ A' i) :
 end AddCommGrpCat
 
 end
+end Stacks

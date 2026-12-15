@@ -62,17 +62,19 @@ space, obtained along Stacks 03LQ; the general statement is not proved here.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- **Stacks 03F3 for the small étale site of an algebraic space, in its topos-theoretic form.**
@@ -89,7 +91,7 @@ abelian coefficients.  Injectivity is invariant under isomorphism, so the transp
 `CategoryTheory.Injective.of_iso` applied to that isomorphism at the sheaf. -/
 theorem preservesInjectiveObjects_abelianInverseImage {U V : AlgebraicSpaces B S hS}
     (h : U ⟶ V) (hh : IsEtale B S hS h.hom) :
-    (Sites.abelianInverseImage (smallToposMorphism B S hS h)).PreservesInjectiveObjects where
+    (CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS h)).PreservesInjectiveObjects where
   injective_obj {G} hG := by
     have := preservesInjectiveObjects_etaleAbelianRestriction B S hS h hh
     have := hG
@@ -109,12 +111,12 @@ This is `AlgebraicGeometry.Space.smallEtaleHigherPushforwardBaseChangeIso` with 
 the étaleness of `i` being Stacks 03FU for the flipped square. -/
 noncomputable def smallEtaleHigherPushforwardBaseChangeIso' (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) (n : ℕ) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
         (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X'.obj)
           (smallToposMorphism B S hS f')).rightDerived n ≅
       (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
           (smallToposMorphism B S hS f)).rightDerived n ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS g) :=
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) :=
   smallEtaleHigherPushforwardBaseChangeIso B S hS i f' f g sq hg
     (preservesInjectiveObjects_abelianInverseImage B S hS i
       (isEtale_of_isPullback B S hS f' i g f sq.flip hg)) n
@@ -127,12 +129,12 @@ hypothesis `h03F3` discharged exactly as in
 `AlgebraicGeometry.Space.smallEtaleHigherPushforwardBaseChangeIso'`. -/
 noncomputable def smallEtaleHigherPushforwardPlusBaseChangeIso' (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) (n : ℕ) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
-        (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X'.obj)
-          (smallToposMorphism B S hS f')).rightDerivedPlus (n : ℤ) ≅
-      (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
-          (smallToposMorphism B S hS f)).rightDerivedPlus (n : ℤ) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS g) :=
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
+        (CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X'.obj)
+          (smallToposMorphism B S hS f')) (n : ℤ)) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
+          (smallToposMorphism B S hS f)) (n : ℤ)) ⋙
+        CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) :=
   smallEtaleHigherPushforwardPlusBaseChangeIso B S hS i f' f g sq hg
     (preservesInjectiveObjects_abelianInverseImage B S hS i
       (isEtale_of_isPullback B S hS f' i g f sq.flip hg)) n
@@ -140,3 +142,4 @@ noncomputable def smallEtaleHigherPushforwardPlusBaseChangeIso' (sq : IsPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

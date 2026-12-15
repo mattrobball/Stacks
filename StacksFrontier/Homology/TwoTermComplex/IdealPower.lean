@@ -42,7 +42,8 @@ modules use the canonical `LocalizedModule` over `Localization.Away`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplex
 
@@ -289,7 +290,7 @@ private lemma ext_power_iff_cohomology
     (hK : ∀ i : ℤ, i ≠ -1 → i ≠ 0 →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) i).obj K)) :
     (∃ c : ℕ, ∀ (N : ModuleCat.{v} R) (a : R), a ∈ I ^ c →
-      ∀ ξ : DerivedCategory.Ext K
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0) ↔
     ∃ c : ℕ,
       (∀ a ∈ I ^ c, ∀ x : (DerivedCategory.homologyFunctor (ModuleCat.{v} R) (-1)).obj K,
@@ -319,7 +320,7 @@ private lemma ext_power_iff_cohomology
           fun a ha => (cohomology_of_differentialSplit d (hd a ha)).2)
   · rintro ⟨c, hn, hz⟩
     have hbot : ∀ (N : ModuleCat.{v} R) (a : R), a ∈ (⊥ : Ideal R) →
-        ∀ ξ : DerivedCategory.Ext K
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0 := by
       intro N a ha ξ
       have ha' : a = 0 := ha
@@ -369,13 +370,13 @@ public theorem exists_power_ext_one_annihilated_iff_cohomology_conditions
     let moduleObject := fun N : ModuleCat.{v} R ↦
       (DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N
     let extAnnihilatedBySomePower := ∃ c : ℕ, ∀ (N : ModuleCat.{v} R) (a : R),
-      a ∈ I ^ c → ∀ ξ : DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
+      a ∈ I ^ c → ∀ ξ : CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
     let cohomologyCondition := ∃ c : ℕ,
       (∀ (a : R), a ∈ I ^ c → ∀ x : Hneg, a • x = 0) ∧
         Module.IsIProjective R (I ^ c) Hzero
     let finiteExtAnnihilatedBySomePower := ∃ c : ℕ, ∀ (N : ModuleCat.{v} R),
       Module.Finite R N → ∀ (a : R), a ∈ I ^ c →
-        ∀ ξ : DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1, a • ξ = 0
     let localizedProjectiveOnNeighborhood :=
       IsIPowerTorsion R Hneg I ∧ ∃ (n : ℕ) (f : Fin n → R),
         I.radical ≤ (Ideal.span (Set.range f)).radical ∧
@@ -437,3 +438,4 @@ public theorem exists_power_ext_one_annihilated_iff_cohomology_conditions
     ⟨fun h => hEV (hNE h), hVN⟩, ⟨fun h => hNE (hVN h), hEV⟩⟩
 
 end TwoTermComplex
+end Stacks

@@ -39,18 +39,20 @@ definitions rather than instances and are made local instances here.
 * [Stacks Project, Tag 04Y9](https://stacks.math.columbia.edu/tag/04Y9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- An algebraic stack `𝒳` over `S` admits a chart `f` by an algebraic space `F` whose map on
 points `|F| → |𝒳|` is continuous, open and surjective. -/
@@ -100,8 +102,8 @@ theorem hasBasis_nhds_isOpen_isCompact (h𝒳 : IsAlgebraicStack.{u, w} B S hS �
       (fun W : Set (points B S hS 𝒳.val 𝒳.property) ↦ IsOpen W ∧ IsCompact W ∧ x ∈ W) id := by
   obtain ⟨F, hF, f, hcont, hopen, hsurj⟩ :=
     exists_spaceChart_isOpenMap_surjective B S hS 𝒳 h𝒳
-  exact hopen.hasBasis_nhds_isOpen_isCompact hcont hsurj
-    (Space.hasBasis_nhds_isOpen_isCompact B S hS F hF) x
+  exact (IsOpenMap.hasBasis_nhds_isOpen_isCompact hopen hcont hsurj
+    (Space.hasBasis_nhds_isOpen_isCompact B S hS F hF) x)
 
 /-- The space of points of an algebraic stack over `S` is locally quasi-compact, that is, a
 `LocallyCompactSpace`. -/
@@ -114,3 +116,4 @@ theorem locallyCompactSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

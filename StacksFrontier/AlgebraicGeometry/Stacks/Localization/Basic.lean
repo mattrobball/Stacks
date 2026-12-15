@@ -55,21 +55,23 @@ no bridging lemma.
 * [Stacks Project, Tag 06W0](https://stacks.math.columbia.edu/tag/06W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 
 /-- **Stacks 06W0**, the equivalence of categories: for a category `𝒳` fibred in groupoids over
 the big fppf category of schemes over `S` and an object `x` of `𝒳`, the canonical functor
 `𝒳/x ⥤ Sch/p x` induced by the structure functor is an equivalence of categories. -/
-public theorem overPost_isEquivalence (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem overPost_isEquivalence (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
   Stack.isEquivalence_overPost B S hS p hp x
 
@@ -77,9 +79,9 @@ public theorem overPost_isEquivalence (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
 `𝒳/x ⥤ Sch/p x` carries the localization at `p x` of any of the five big topologies on the
 chosen category of schemes to the localization at `x` of the topology `𝒳` inherits from the
 corresponding big site over `S`. -/
-public theorem overPost_inducedTopology (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem overPost_inducedTopology (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind) (x : 𝒳) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) (x : 𝒳) :
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inducedTopology
         ((B.baseTopology τ).over (p.obj x).left) =
       (associatedTopology B S hS p τ).over x :=
@@ -88,3 +90,4 @@ public theorem overPost_inducedTopology (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -36,15 +36,17 @@ valuation rings. The sieve, being closed under precomposition, then contains the
 * [Stacks Project, Tag 0DNJ](https://stacks.math.columbia.edu/tag/0DNJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A covering sieve over the spectrum of a valuation ring contains the spectrum of an
 extension.** Let `R` be a valuation ring whose spectrum belongs to the big fppf site, over `S`
@@ -53,12 +55,12 @@ through `base`. Every covering sieve of `Spec R` for the fppf topology contains 
 site. -/
 theorem exists_valuationRing_extension_mem_of_mem_topology
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
-    (ring_mem : B.Contains (Spec (.of R))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {Sv : Sieve (siteObject B S hS ring_mem base)}
     (hSv : Sv ∈ BigFppfOver.topology B S hS (siteObject B S hS ring_mem base)) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (φ : R →+* R'), ValuationRing.IsExtension φ ∧
-      ∃ ring_mem' : B.Contains (Spec (.of R')),
+      ∃ ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R')),
         Sv.arrows (specSiteObjectMap φ ring_mem ring_mem' base) := by
   obtain ⟨I, W, m, hmem, hflat, _, hsurj⟩ := exists_family_of_mem_topology B S hS hSv
   obtain ⟨i, w, hw⟩ := hsurj (IsLocalRing.closedPoint R)
@@ -77,15 +79,15 @@ theorem exists_valuationRing_extension_mem_of_mem_topology
       (siteObject B S hS ring_mem base) (Iso.refl _) (𝟙 _) p hpt
       ⟨(schemePointRepresentative B S hS Wi w).class B S hS (yoneda.obj Wi), by
         rw [pointsMap_class, pointsMap_class, FieldValuedPoint.map_id]⟩
-  have ring_mem' : B.Contains (Spec (.of R')) :=
+  have ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R')) :=
     Scheme.size_lt_of_mono_quasiCompact e'.inv V'.left.property
   refine ⟨R', inferInstance, inferInstance, inferInstance, φ, hext, ring_mem', ?_⟩
-  have hj' : (BigFppfOver.toScheme B S hS).map j = e'.hom ≫ Spec.map (CommRingCat.ofHom φ) := by
+  have hj' : (BigFppfOver.toScheme B S hS).map j = e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
     simpa using hj
   have hV'hom : B.inclusion.map V'.hom = (BigFppfOver.toScheme B S hS).map j ≫ base := by
     rw [← Over.w j]
     rfl
-  set k : siteObject B S hS ring_mem' (Spec.map (CommRingCat.ofHom φ) ≫ base) ⟶ V' :=
+  set k : siteObject B S hS ring_mem' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ base) ⟶ V' :=
     Over.homMk (B.inclusion.preimage (X := B.obj ring_mem') (Y := V'.left) e'.inv) (by
       apply B.inclusion.map_injective
       rw [Functor.map_comp, Functor.map_preimage, hV'hom, hj', Category.assoc,
@@ -97,7 +99,7 @@ theorem exists_valuationRing_extension_mem_of_mem_topology
   have heq : specSiteObjectMap φ ring_mem ring_mem' base =
       k ≫ j := by
     apply siteObject_hom_ext
-    change Spec.map (CommRingCat.ofHom φ) =
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
       B.inclusion.map (B.inclusion.preimage (X := B.obj ring_mem') (Y := V'.left) e'.inv) ≫
         (BigFppfOver.toScheme B S hS).map j
     rw [Functor.map_preimage, hj', Iso.inv_hom_id_assoc]
@@ -107,3 +109,4 @@ theorem exists_valuationRing_extension_mem_of_mem_topology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,22 +47,24 @@ Stacks 025Z (`AlgebraicGeometry.isAlgebraicSpace_yoneda`).
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The big fppf site of a scheme `U` over `S`, as an object of the 2-category of categories
 fibred in groupoids over the big fppf site of `S`: its structure functor is postcomposition with
 the structure morphism of `U`, which is fibred in groupoids. -/
-def schemeSlice : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map U.hom))
-    (Functor.IsFiberedInGroupoids.over_map U.hom)
+def schemeSlice : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map U.hom))
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
 
 /-- The structure functor of `schemeSlice B S hS U` is postcomposition with the structure
 morphism of `U`. -/
@@ -73,8 +75,8 @@ lemma schemeSlice_val_p : (schemeSlice B S hS U).val.p = Over.map U.hom := rfl
 equivalence in the 2-category of categories over the big fppf site of `S`. -/
 def schemeSliceEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (schemeSlice B S hS U).val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
-  PresheafOfCategories.overMapElementsEquivalenceOver U.hom
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
+  CategoryTheory.PresheafOfCategories.overMapElementsEquivalenceOver U.hom
 
 /-- **Stacks 04SV for a scheme over the base.** The big fppf site of a scheme `U` over `S`, viewed
 as a category fibred in groupoids over the big fppf site of `S`, is representable by an algebraic
@@ -86,3 +88,4 @@ theorem isRepresentableByAlgebraicSpace_schemeSlice :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

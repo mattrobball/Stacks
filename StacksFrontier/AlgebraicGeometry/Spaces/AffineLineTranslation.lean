@@ -37,17 +37,19 @@ written as an action of `Multiplicative ℤ`, so that its group law is addition.
 * [Stacks Project, Tag 02Z7](https://stacks.math.columbia.edu/tag/02Z7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Multiplicative
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Multiplicative
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transporting the evaluation of a global section at a point along an equality of points
 is the evaluation at the other point. -/
-theorem Scheme.residueFieldCongr_Γevaluation_apply {X : Scheme.{u}} {x y : X} (h : x = y)
+theorem Scheme.residueFieldCongr_Γevaluation_apply {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x = y)
     (s : Γ(X, ⊤)) :
     (X.residueFieldCongr h).hom (X.Γevaluation x s) = X.Γevaluation y s := by
   subst h
@@ -63,23 +65,23 @@ variable (k : Type u) [Field k]
 coordinate plus one. -/
 def translationByOne : Aut (affineLine k) :=
   .of <| Over.isoMk
-    { hom := AffineSpace.homOfVector (affineLine k).hom
-        (fun _ => AffineSpace.coord (Spec (.of k)) PUnit.unit +
-          (1 : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤)))
-      inv := AffineSpace.homOfVector (affineLine k).hom
-        (fun _ => AffineSpace.coord (Spec (.of k)) PUnit.unit -
-          (1 : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤)))
+    { hom := AlgebraicGeometry.AffineSpace.homOfVector (affineLine k).hom
+        (fun _ => AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit +
+          (1 : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤)))
+      inv := AlgebraicGeometry.AffineSpace.homOfVector (affineLine k).hom
+        (fun _ => AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit -
+          (1 : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤)))
       hom_inv_id := by
-        apply AffineSpace.hom_ext
+        apply AlgebraicGeometry.AffineSpace.hom_ext
         · simp [affineLine]
         · intro i
-          simp [AffineSpace.comp_homOfVector, AffineSpace.homOfVector_appTop_coord]
+          simp [AlgebraicGeometry.AffineSpace.comp_homOfVector, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
       inv_hom_id := by
-        apply AffineSpace.hom_ext
+        apply AlgebraicGeometry.AffineSpace.hom_ext
         · simp [affineLine]
         · intro i
-          simp [AffineSpace.comp_homOfVector, AffineSpace.homOfVector_appTop_coord] }
-    (AffineSpace.homOfVector_over _ _)
+          simp [AlgebraicGeometry.AffineSpace.comp_homOfVector, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord] }
+    (AlgebraicGeometry.AffineSpace.homOfVector_over _ _)
 
 /-- **Stacks 02Z7.** The action of the integers on the affine line over `k` by
 translation. -/
@@ -92,11 +94,11 @@ def translationAction : Multiplicative ℤ →* Aut (affineLine k) :=
 @[stacks 02Z7 "translation_quotient"]
 theorem translationAction_apply (n : ℤ) :
     ((translationAction k (Multiplicative.ofAdd n)).asIso.hom.left).appTop
-      (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
-      AffineSpace.coord (Spec (.of k)) PUnit.unit +
-        (n : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤)) := by
+      (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
+      AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit +
+        (n : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤)) := by
   let a := translationByOne k
-  let c : Γ((affineLine k).left, ⊤) := AffineSpace.coord (Spec (.of k)) PUnit.unit
+  let c : Γ((affineLine k).left, ⊤) := AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit
   change ((a ^ n).asIso.hom.left).appTop c = c + (n : Γ((affineLine k).left, ⊤))
   have hgen : a.asIso.hom.left.appTop c = c + ((1 : ℤ) : Γ((affineLine k).left, ⊤)) := by
     change ((translationByOne k).asIso.hom.left).appTop c = _
@@ -109,13 +111,13 @@ theorem translationAction_apply (n : ℤ) :
         (x * y).asIso.hom.left.appTop c = c + (p + q : ℤ) := by
     intro x y p q hx hy
     change (y.asIso.hom.left ≫ x.asIso.hom.left).appTop c = _
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hx, map_add, map_intCast, hy]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hx, map_add, map_intCast, hy]
     push_cast
     ring
   induction n using Int.induction_on with
   | zero =>
       rw [zpow_zero]
-      change Scheme.Hom.appTop (𝟙 (affineLine k).left) c = _
+      change AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (affineLine k).left) c = _
       simp
   | succ i ih =>
       rw [zpow_add_one]
@@ -125,17 +127,17 @@ theorem translationAction_apply (n : ℤ) :
       simpa [sub_eq_add_neg] using hmul _ _ (-i) (-1) ih hgen_inv
 
 /-- The affine line over `k` as an object of a big fppf site over `Spec k` containing it. -/
-def siteAffineLine (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (hU : B.Contains (affineLine k).left) : BigFppfOver B (Spec (.of k)) hS :=
+def siteAffineLine (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hU : B.Contains (affineLine k).left) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
   Over.mk (ObjectProperty.homMk (affineLine k).hom : B.obj hU ⟶ B.obj hS)
 
 /-- **Stacks 02Z7.** The fppf sheaf quotient of the affine line over `k` by integer
 translations. -/
 @[stacks 02Z7 "translation_quotient"]
-abbrev translationQuotient (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+abbrev translationQuotient (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hU : B.Contains (affineLine k).left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
   Space.actionQuotient (Multiplicative ℤ) B hS (siteAffineLine k B hS hU)
     (translationAction k)
 
@@ -149,23 +151,23 @@ theorem translationAction_residueFieldFaithful [CharZero k] :
     intro hzero
     exact hne (by simpa [hzero] using (ofAdd_toAdd g).symm)
   have hg : Multiplicative.ofAdd g.toAdd = g := by simp
-  set U : Scheme.{u} := AffineSpace PUnit.{u + 1} (Spec (.of k)) with hU
+  set U : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) with hU
   set f : U ⟶ U := (translationAction k g).asIso.hom.left with hf
-  have heval : U.Γevaluation x (f.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)) =
-      U.Γevaluation x (AffineSpace.coord (Spec (.of k)) PUnit.unit) := by
+  have heval : U.Γevaluation x (f.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) =
+      U.Γevaluation x (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) := by
     calc
-      U.Γevaluation x (f.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)) =
+      U.Γevaluation x (f.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) =
           (f.residueFieldMap x).hom (U.Γevaluation (f x)
-            (AffineSpace.coord (Spec (.of k)) PUnit.unit)) :=
-        (Scheme.Γevaluation_naturality_apply f x _).symm
+            (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) :=
+        (AlgebraicGeometry.Scheme.Γevaluation_naturality_apply f x _).symm
       _ = (U.residueFieldCongr hx).hom (U.Γevaluation (f x)
-            (AffineSpace.coord (Spec (.of k)) PUnit.unit)) :=
+            (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) :=
         congrArg (fun φ : CommRingCat.Hom _ _ =>
-          φ.hom (U.Γevaluation (f x) (AffineSpace.coord (Spec (.of k)) PUnit.unit))) hres
-      _ = U.Γevaluation x (AffineSpace.coord (Spec (.of k)) PUnit.unit) :=
+          φ.hom (U.Γevaluation (f x) (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))) hres
+      _ = U.Γevaluation x (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) :=
         Scheme.residueFieldCongr_Γevaluation_apply hx _
-  have hformula : f.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
-      AffineSpace.coord (Spec (.of k)) PUnit.unit + (g.toAdd : Γ(U, ⊤)) := by
+  have hformula : f.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
+      AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit + (g.toAdd : Γ(U, ⊤)) := by
     simpa [hf, hg] using translationAction_apply k g.toAdd
   have hcoord := congrArg (fun s : Γ(U, ⊤) => U.Γevaluation x s) hformula
   simp only [map_add, map_intCast] at hcoord
@@ -175,17 +177,17 @@ theorem translationAction_residueFieldFaithful [CharZero k] :
     linear_combination -hcoord
   have hunit : IsUnit ((g.toAdd : ℤ) : Γ(U, ⊤)) := by
     simpa using IsUnit.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ (U ↘ Spec (.of k)).appTop).hom : k →+* Γ(U, ⊤))
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U ↘ AlgebraicGeometry.Spec (.of k)).appTop).hom : k →+* Γ(U, ⊤))
       (isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr hn))
   exact (IsUnit.map (U.Γevaluation x).hom hunit).ne_zero hzero
 
 /-- The affine line over `k` satisfies the size cutoff of any big fppf site containing
 `Spec k`. -/
-theorem contains_affineLine (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) :
+theorem contains_affineLine (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) :
     B.Contains (affineLine k).left := by
   rw [affineLine]
-  change (AffineSpace PUnit.{u + 1} (Spec (.of k))).size < B.cutoff
-  rw [Scheme.size_congr (AffineSpace.SpecIso PUnit.{u + 1} (.of k))]
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)))) < B.cutoff
+  rw [Scheme.size_congr (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k))]
   exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
     (MvPolynomial PUnit.{u + 1} k) hS
 
@@ -194,3 +196,4 @@ end AffineLineTranslation
 end AlgebraicGeometry
 
 end
+end Stacks

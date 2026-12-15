@@ -184,10 +184,11 @@ What is **not** proved:
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -377,7 +378,7 @@ instance additive_bigDirectImage : (bigDirectImage S).Additive :=
 def smallRestrictionAdjunction :
     Functor.sheafPullbackConstruction.sheafPullback (CrystallineThickening.ι S)
         AddCommGrpCat.{u + 1} (smallTopology S) (topology S) ⊣ smallRestriction S :=
-  (CrystallineThickening.ι S).sheafAdjunctionLowerShriek AddCommGrpCat.{u + 1}
+  (CategoryTheory.Functor.sheafAdjunctionLowerShriek (CrystallineThickening.ι S) AddCommGrpCat.{u + 1})
     (smallTopology S) (topology S)
 
 /-- Restriction to the small crystalline site commutes with every limit that exists, being a right
@@ -407,9 +408,9 @@ def changeBaseDirectImage :
 /-- **[Stacks, Tag 00XL] for `f_CRIS` on abelian sheaves.**  The sheaf pullback along the
 cocontinuous change of divided power base is left adjoint to the abelian direct image. -/
 def changeBaseDirectImageAdjunction :
-    (changeBase S S' fS fX hf).sheafPullbackCocontinuous AddCommGrpCat.{u + 1}
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (changeBase S S' fS fX hf) AddCommGrpCat.{u + 1})
         (topology S) (topology S') ⊣ changeBaseDirectImage S S' fS fX hf :=
-  (changeBase S S' fS fX hf).sheafAdjunctionPullbackCocontinuous AddCommGrpCat.{u + 1}
+  (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (changeBase S S' fS fX hf) AddCommGrpCat.{u + 1})
     (topology S) (topology S')
 
 /-- `f_{CRIS, *}` commutes with every limit that exists, being a right adjoint. -/
@@ -561,7 +562,7 @@ def derivedCrisDirectImage :
 def higherCrisDirectImagePlus (i : ℤ) :
     Sheaf (smallTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (smallTopology S') AddCommGrpCat.{u + 1} :=
-  (crisDirectImage S S' fS fX hf).rightDerivedPlus i
+  (CategoryTheory.Functor.rightDerivedPlus (crisDirectImage S S' fS fX hf) i)
 
 /-- Taking the degree-`i` cohomology of `Rf_{cris, *}` is the `ℤ`-indexed higher direct image, by
 definition of the latter. -/
@@ -589,7 +590,7 @@ theorem isZero_homology_derivedCrisDirectImage_of_injective
     IsZero ((DerivedCategory.Plus.homologyFunctor
       (Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) i).obj
         ((derivedCrisDirectImage S S' fS fX hf).obj F)) :=
-  Functor.isZero_rightDerivedPlus_obj_injective (crisDirectImage S S' fS fX hf) i hi F
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (crisDirectImage S S' fS fX hf) i hi F
 
 end Derived
 
@@ -600,3 +601,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -28,15 +28,17 @@ Stacks 0GE3 (`AlgebraicGeometry.ExtendingFunctors.faithful_limitPreservingRestri
 * [Stacks Project, Tag 0GE3](https://stacks.math.columbia.edu/tag/0GE3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}} {P₁ P₂ : ObjectProperty (Over S)}
+variable {S : AlgebraicGeometry.Scheme.{u}} {P₁ P₂ : ObjectProperty (Over S)}
 
 /-! ### The conditions of Stacks 0EUW pass to a smaller full subcategory -/
 
@@ -144,3 +146,4 @@ theorem existsUnique_hom_whiskerLeft_ιOfLE_eq (h : P₂ ≤ P₁)
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

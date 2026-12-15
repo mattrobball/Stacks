@@ -96,15 +96,17 @@ image points.
 * [Stacks Project, Tag 03MF](https://stacks.math.columbia.edu/tag/03MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Surjectivity and base change -/
 
@@ -180,14 +182,14 @@ theorem exists_pointsMap_eq_of_isSurjective_pullback_snd (f : X ⟶ Y) (g : Z �
 whose base change along every morphism from an affine scheme in the site is surjective is
 itself surjective. No algebraicity is needed. -/
 theorem isSurjective_of_isSurjective_affine_baseChange (f : X ⟶ Y)
-    (h : ∀ (W : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+    (h : ∀ (W : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
       ∀ g : yoneda.obj W ⟶ Y, IsSurjective B S hS (pullback.snd f g)) :
     IsSurjective B S hS f := by
   intro y
   obtain ⟨p, rfl⟩ := Quot.exists_rep y
   set A : BigFppfOver B S hS := p.siteObject B S hS Y with hA
-  have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj A) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   let q : FieldValuedPoint B S hS (yoneda.obj A) :=
     { carrier := p.carrier, field := p.field, contained := p.contained
       toBase := p.toBase, value := 𝟙 A }
@@ -236,7 +238,7 @@ theorem isSurjective_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpac
       [IsSurjective B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
           IsSurjective B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ g : yoneda.obj Z ⟶ Y, IsSurjective B S hS (pullback.snd f g),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
           IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -317,7 +319,7 @@ This is the converse of `AlgebraicGeometry.Space.surjective_pointsMap_yoneda_map
 case of a morphism of schemes of Stacks 03H5. -/
 theorem surjective_of_surjective_pointsMap_yoneda_map {U V : BigFppfOver B S hS} (σ : U ⟶ V)
     (h : Function.Surjective (pointsMap B S hS (yoneda.obj U) (yoneda.map σ))) :
-    Surjective ((BigFppfOver.toScheme B S hS).map σ) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map σ) := by
   classical
   refine ⟨fun v ↦ ?_⟩
   obtain ⟨y, hy⟩ := h ((canonicalSiteFieldPoint B S hS V v).class B S hS (yoneda.obj V))
@@ -337,7 +339,7 @@ surjectivity in the relative sense, is the only one used. -/
 theorem surjective_iff_pointsMap_surjective_of_representable
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : yoneda.relativelyRepresentable f) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Function.Surjective (pointsMap B S hS F f) := by
   constructor
@@ -368,3 +370,4 @@ end Representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

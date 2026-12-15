@@ -131,14 +131,16 @@ written down without them, and each appears in the conclusion.
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The ambient category -/
 
@@ -151,12 +153,12 @@ abbrev BaseSpaceDimensionSituation.Ambient (D : BaseSpaceDimensionSituation.{u})
 
 /-- Pullbacks of presheaves on a big fppf category (instance search times out without this
 shortcut). -/
-instance hasPullbacks_bigFppfOver_presheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance hasPullbacks_bigFppfOver_presheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
 instance (priority := high) hasPullback_bigFppfOver_presheaf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -248,7 +250,7 @@ def ChowGroupSystem.chowCongr {D : BaseSpaceDimensionSituation.{u}} (G : ChowGro
 morphism `h : Y'' ⟶ Y'` of their bases. -/
 abbrev bivariantBaseChangeMap (D : BaseSpaceDimensionSituation.{u}) {X Y Y' Y'' : D.Ambient}
     (f : X ⟶ Y) (g : Y' ⟶ Y) (h : Y'' ⟶ Y') :
-    pullback f (h ≫ g) ⟶ pullback f g :=
+    Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g :=
   pullback.map f (h ≫ g) f g (𝟙 X) h (𝟙 Y) (by simp) (by simp)
 
 /-! ### Bivariant classes -/
@@ -275,7 +277,7 @@ structure BivariantClass (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSys
   proper_naturality : ∀ {Y' Y'' : D.Ambient} (g : Y' ⟶ Y) (hY' : D.IsGood (g ≫ sY))
     (hX' : D.IsGood (pullback.fst f g ≫ sX)) (h : Y'' ⟶ Y')
     (hY'' : D.IsGood ((h ≫ g) ≫ sY)) (hX'' : D.IsGood (pullback.fst f (h ≫ g) ≫ sX))
-    (hh : IsProper D.site D.base D.base_mem h) (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (hh : IsProper D.site D.base D.base_mem h) (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (_sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g))
     (hh' : IsProper D.site D.base D.base_mem h') (k : ℤ)
@@ -292,7 +294,7 @@ structure BivariantClass (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSys
     (hY'' : D.IsGood ((h ≫ g) ≫ sY)) (hX'' : D.IsGood (pullback.fst f (h ≫ g) ≫ sX))
     (hh : IsFlat D.site D.base D.base_mem h) (r : ℕ)
     (hr : HasRelativeDimension r D.site D.base D.base_mem h)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (_sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g))
     (hh' : IsFlat D.site D.base D.base_mem h')
@@ -312,7 +314,7 @@ structure BivariantClass (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSys
     (hd : G.IsGysinDatum (g ≫ sY) hY' d) (e : GysinDatum D (pullback.fst f g ≫ sX))
     (he : G.IsGysinDatum (pullback.fst f g ≫ sX) hX' e)
     (hXd : D.IsGood (pullback.fst f (d.ι ≫ g) ≫ sX))
-    (iso : pullback f (d.ι ≫ g) ≅ e.locus)
+    (iso : Limits.pullback f (d.ι ≫ g) ≅ e.locus)
     (_hiso : iso.hom ≫ e.ι = bivariantBaseChangeMap D f g d.ι)
     (hbase : iso.hom ≫ (e.ι ≫ pullback.fst f g ≫ sX) = pullback.fst f (d.ι ≫ g) ≫ sX)
     (hisoProper : IsProper D.site D.base D.base_mem iso.hom) (k : ℤ)
@@ -542,3 +544,4 @@ theorem BivariantClass.zsmul_cap (n : ℤ) (c : BivariantClass D G sX hX sY hY f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,9 +64,10 @@ hypothesis the morphism clauses above consume.
 * [Stacks Project, Tag 04IH](https://stacks.math.columbia.edu/tag/04IH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -88,3 +89,4 @@ theorem localizedRingedTopos_isLocallyRinged (X : RingedSite.{u, u, u}) (F : X.T
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

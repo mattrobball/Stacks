@@ -52,15 +52,17 @@ nothing of the index.
   a cartesian system of representable presheaves étale over the stages to a system of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-! ### From a cartesian system of representable presheaves to a system of schemes -/
 
@@ -72,40 +74,40 @@ stages, and whose limit is the representable presheaf of `W`, compatibly with th
 properties asked for in the step of Stacks 07SU. -/
 theorem exists_etaleSchemeSystem_of_stages
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hconv : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ D)
-    (hD : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj j))
-    (hAff : ∀ {j j' : Iᵒᵖ} (e : j ⟶ j'), IsAffineHom B (⊤_ Scheme.{u}) hZ (D.map e))
-    (hDft : ∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (D.obj j))))
-    {Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hconv : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D)
+    (hD : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j))
+    (hAff : ∀ {j j' : Iᵒᵖ} (e : j ⟶ j'), IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.map e))
+    (hDft : ∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.obj j))))
+    {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (uπ : (Functor.const Iᵒᵖ).obj Y ⟶ D)
-    (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (gW : yoneda.obj W ⟶ Y) (k : I)
-    (E : (LimitTail I k)ᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (gW : yoneda.obj W ⟶ Y) (k : I)
+    (E : (LimitTail I k)ᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
     (p : E ⟶ (Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D)
     (hpb : ∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'), IsPullback (E.map e) (p.app j)
       (p.app j') (((Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D).map e))
     (hrep : ∀ j, (E.obj j).IsRepresentable)
-    (hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (E.obj j))
-    (hEet : ∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (p.app j))
+    (hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (E.obj j))
+    (hEet : ∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (p.app j))
     (c : (Functor.const (LimitTail I k)ᵒᵖ).obj (yoneda.obj W) ⟶ E)
     (hc : IsLimit (Cone.mk _ c))
     (hcomp : ∀ j, c.app j ≫ p.app j = gW ≫ uπ.app (op j.unop.val))
     (hcart : ∀ j, IsPullback (c.app j) gW (p.app j) (uπ.app (op j.unop.val))) :
-    ∃ (Ws : (LimitTail I k)ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    ∃ (Ws : (LimitTail I k)ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (g : Ws ⋙ yoneda ⟶ (Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D)
       (wπ : (Functor.const (LimitTail I k)ᵒᵖ).obj W ⟶ Ws),
-      (∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (g.app j)) ∧
+      (∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (g.app j)) ∧
       (∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'), IsPullback (yoneda.map (Ws.map e))
         (g.app j) (g.app j') (((Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D).map e)) ∧
-      (∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj j))) ∧
-      (∀ j, LocallyOfFiniteType
-        (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj j)))) ∧
+      (∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj j))) ∧
+      (∀ j, AlgebraicGeometry.LocallyOfFiniteType
+        (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj j)))) ∧
       (∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'), _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Ws.map e))) ∧
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Ws.map e))) ∧
       (∀ j, yoneda.map (wπ.app j) ≫ g.app j = gW ≫ uπ.app (op j.unop.val)) ∧
       (∀ j, IsPullback (yoneda.map (wπ.app j)) gW (g.app j) (uπ.app (op j.unop.val))) ∧
-      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
         (Cone.mk W wπ))) := by
   classical
   have _ : Nonempty (LimitTail I k) := ⟨⟨k, le_rfl⟩⟩
@@ -126,12 +128,12 @@ theorem exists_etaleSchemeSystem_of_stages
         rfl) }
   have hyw : ∀ j, yoneda.map (wπ.app j) = c.app j ≫ α.inv.app j := fun j =>
     Functor.map_preimage _ _
-  have hWs : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (yoneda.obj (Ws.obj j)) := fun j =>
-    isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ _
-  have hG : ∀ j : (LimitTail I k)ᵒᵖ, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ
+  have hWs : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.obj (Ws.obj j)) := fun j =>
+    isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _
+  have hG : ∀ j : (LimitTail I k)ᵒᵖ, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (((Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D).obj j) := fun j => hD _
-  have het : ∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (g.app j) := fun j =>
-    isEtale_comp B (⊤_ Scheme.{u}) hZ (isEtale_of_iso B (⊤_ Scheme.{u}) hZ (α.app j)) (hEet j)
+  have het : ∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (g.app j) := fun j =>
+    isEtale_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (isEtale_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (α.app j)) (hEet j)
   have hsq : ∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'), IsPullback (yoneda.map (Ws.map e))
       (g.app j) (g.app j') (((Subtype.val_monotone fun i => k ≤ i).functor.op ⋙ D).map e) := by
     intro j j' e
@@ -141,28 +143,28 @@ theorem exists_etaleSchemeSystem_of_stages
     · simp [g]
     · simp
   have hAffSp : ∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'),
-      IsAffineHom B (⊤_ Scheme.{u}) hZ (yoneda.map (Ws.map e)) := fun e =>
+      IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (Ws.map e)) := fun e =>
     IsAffineHom.of_isPullback (hsq e).flip (hAff _)
   have hAffSch : ∀ {j j' : (LimitTail I k)ᵒᵖ} (e : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Ws.map e)) := fun {j j'} e => by
-    have h := ((isAffineHom_tfae_of_isAlgebraicSpace B (⊤_ Scheme.{u}) hZ
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Ws.map e)) := fun {j j'} e => by
+    have h := ((isAffineHom_tfae_of_isAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (yoneda.map (Ws.map e)) (hWs j) (hWs j')).out 2 1).mp (hAffSp e)
-    exact (presheaf_yoneda_map_iff B (⊤_ Scheme.{u}) hZ inferInstance (Ws.map e)).mp h.2
+    exact (presheaf_yoneda_map_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ inferInstance (Ws.map e)).mp h.2
   have hinit : ∀ j : (LimitTail I k)ᵒᵖ,
       (Over.post (X := j) (Subtype.val_monotone fun i => k ≤ i).functor.op).Initial :=
     fun j => initial_post_limitTailForget k j
-  have hconvWs : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ (Ws ⋙ yoneda) :=
+  have hconvWs : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Ws ⋙ yoneda) :=
     SiteContainsBaseChangeLimits.of_isPullback _ g hsq hAff hconv
   have hlimY : IsLimit (yoneda.mapCone (Cone.mk W wπ)) :=
     ((IsLimit.postcomposeInvEquiv α _).symm hc).ofIsoLimit
       (Cone.ext (Iso.refl _) (fun j => by simp [hyw]))
   refine ⟨Ws, g, wπ, het, hsq, fun j => ?_, fun j => ?_, hAffSch, fun j => ?_, fun j => ?_,
     ⟨isLimitMapConeToSchemeOfIsLimitMapConeYoneda Ws hAffSch hconvWs _ hlimY⟩⟩
-  · exact compactSpace_of_isQuasiCompactSpace_yoneda_obj B (⊤_ Scheme.{u}) hZ
-      (isQuasiCompactSpace_of_iso B (⊤_ Scheme.{u}) hZ (α.app j).symm (hEqc j))
+  · exact compactSpace_of_isQuasiCompactSpace_yoneda_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (isQuasiCompactSpace_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (α.app j).symm (hEqc j))
   · exact GluedEtaleQuotient.locallyOfFiniteType_of_etale (hDft _) (g.app j)
-      ((isEtale_iff_presheaf_of_yoneda B (⊤_ Scheme.{u}) hZ (g.app j)).mp (het j))
+      ((isEtale_iff_presheaf_of_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (g.app j)).mp (het j))
   · rw [hyw]
     simp [g, hcomp]
   · refine (hcart j).of_iso (Iso.refl _) (α.app j).symm (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -185,34 +187,34 @@ is a scheme, hence so are all later ones, their transition morphisms being affin
 a system of objects of the site is `AlgebraicGeometry.Space.exists_etaleSchemeSystem_of_stages`. -/
 theorem exists_etaleSchemeSystem_of_isLimit
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hconv : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ D)
-    (hD : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj j))
-    (hAff : ∀ {j j' : Iᵒᵖ} (e : j ⟶ j'), IsAffineHom B (⊤_ Scheme.{u}) hZ (D.map e))
-    (hDqc : ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (D.obj j))
-    (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (D.obj j))
-    (hDft : ∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (D.obj j))))
-    {Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hconv : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D)
+    (hD : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j))
+    (hAff : ∀ {j j' : Iᵒᵖ} (e : j ⟶ j'), IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.map e))
+    (hDqc : ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j))
+    (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.obj j))
+    (hDft : ∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.obj j))))
+    {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (uπ : (Functor.const Iᵒᵖ).obj Y ⟶ D) (huπ : IsLimit (Cone.mk Y uπ))
-    (W : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hWc : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W))
-    (hWqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W))
-    (gW : yoneda.obj W ⟶ Y) (hgW : IsEtale B (⊤_ Scheme.{u}) hZ gW) :
-    ∃ (i₀ : I) (Ws : (LimitTail I i₀)ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hWc : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W))
+    (hWqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W))
+    (gW : yoneda.obj W ⟶ Y) (hgW : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ gW) :
+    ∃ (i₀ : I) (Ws : (LimitTail I i₀)ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (g : Ws ⋙ yoneda ⟶ (Subtype.val_monotone fun i => i₀ ≤ i).functor.op ⋙ D)
       (wπ : (Functor.const (LimitTail I i₀)ᵒᵖ).obj W ⟶ Ws),
-      (∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (g.app j)) ∧
+      (∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (g.app j)) ∧
       (∀ {j j' : (LimitTail I i₀)ᵒᵖ} (e : j ⟶ j'), IsPullback (yoneda.map (Ws.map e))
         (g.app j) (g.app j') (((Subtype.val_monotone fun i => i₀ ≤ i).functor.op ⋙ D).map e)) ∧
-      (∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj j))) ∧
-      (∀ j, LocallyOfFiniteType
-        (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj j)))) ∧
+      (∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj j))) ∧
+      (∀ j, AlgebraicGeometry.LocallyOfFiniteType
+        (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj j)))) ∧
       (∀ {j j' : (LimitTail I i₀)ᵒᵖ} (e : j ⟶ j'), _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Ws.map e))) ∧
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Ws.map e))) ∧
       (∀ j, yoneda.map (wπ.app j) ≫ g.app j = gW ≫ uπ.app (op j.unop.val)) ∧
       (∀ j, IsPullback (yoneda.map (wπ.app j)) gW (g.app j) (uπ.app (op j.unop.val))) ∧
-      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
         (Cone.mk W wπ))) := by
   classical
   have _ : IsCofiltered Iᵒᵖ := inferInstance
@@ -220,32 +222,32 @@ theorem exists_etaleSchemeSystem_of_isLimit
   let e : Y ≅ limit D := huπ.conePointUniqueUpToIso (limit.isLimit D)
   have he : ∀ j, e.hom ≫ limit.π D j = uπ.app j := fun j =>
     huπ.conePointUniqueUpToIso_hom_comp (limit.isLimit D) j
-  have hlimAlg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (limit D) :=
-    isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ D hconv hD hAff
+  have hlimAlg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit D) :=
+    isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D hconv hD hAff
       hDqc
   obtain ⟨i⟩ := ‹Nonempty I›
-  have hπaff : ∀ j, IsAffineHom B (⊤_ Scheme.{u}) hZ (limit.π D j) :=
-    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ D hconv hAff
-  have hlimqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (limit D) :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ hlimAlg (hDqs (op i))
-      (isQuasiSeparated_of_isAffineHom B (⊤_ Scheme.{u}) hZ (limit.π D (op i)) hlimAlg (hD _)
+  have hπaff : ∀ j, IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit.π D j) :=
+    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D hconv hAff
+  have hlimqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (limit D) :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hlimAlg (hDqs (op i))
+      (isQuasiSeparated_of_isAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit.π D (op i)) hlimAlg (hD _)
         (hπaff _))
   -- `W ⟶ U` is of finite presentation
-  have hWalg := isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ W
-  have hWqs' : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (yoneda.obj W) :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ Scheme.{u}) hZ _ hZ
+  have hWalg := isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W
+  have hWqs' : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (yoneda.obj W) :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hZ
       ⟨W, hWqs, ⟨Functor.RepresentableBy.yoneda W⟩⟩
-  have hWqc' := isQuasiCompactSpace_yoneda B (⊤_ Scheme.{u}) hZ W hWc
-  have hEt : IsEtale B (⊤_ Scheme.{u}) hZ (gW ≫ e.hom) :=
-    isEtale_comp B (⊤_ Scheme.{u}) hZ hgW (isEtale_of_iso B (⊤_ Scheme.{u}) hZ e)
-  have hFp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (gW ≫ e.hom) :=
-    ⟨isLocallyOfFinitePresentation_of_isEtale B (⊤_ Scheme.{u}) hZ hEt,
-      isQuasiCompact_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ hlimAlg hlimqs hWqc' _,
-      isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ Scheme.{u}) hZ hZ hWalg
+  have hWqc' := isQuasiCompactSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W hWc
+  have hEt : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (gW ≫ e.hom) :=
+    isEtale_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hgW (isEtale_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e)
+  have hFp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (gW ≫ e.hom) :=
+    ⟨isLocallyOfFinitePresentation_of_isEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hEt,
+      isQuasiCompact_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hlimAlg hlimqs hWqc' _,
+      isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hWalg
         hWqs' _⟩
   -- Stacks 07SK: a model `W₀ ⟶ U₀` of finite presentation
   obtain ⟨i₀, Y₀, hY₀alg, hY₀fp, ⟨φ⟩⟩ :=
-    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ hZ
+    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
       D hD hAff hDqc hDqs hconv hlimAlg (Over.mk (gW ≫ e.hom)) hWalg hFp
   let a : yoneda.obj W ⟶ Y₀.left := φ.hom.left ≫ pullback.fst Y₀.hom (limit.π D i₀)
   have hsq : IsPullback a (gW ≫ e.hom) Y₀.hom (limit.π D i₀) := by
@@ -263,14 +265,14 @@ theorem exists_etaleSchemeSystem_of_isLimit
     · simp
     · simp
     · simp [← he]
-  have hY₀qc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y₀.left :=
-    isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ Scheme.{u}) hZ (hD i₀) (hDqc i₀)
+  have hY₀qc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y₀.left :=
+    isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hD i₀) (hDqc i₀)
       hY₀fp.2.1
-  have hY₀qs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y₀.left :=
-    isAbsolutelyQuasiSeparated_of_isFinitePresentation B (⊤_ Scheme.{u}) hZ hZ hY₀alg (hDqs i₀)
+  have hY₀qs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y₀.left :=
+    isAbsolutelyQuasiSeparated_of_isFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hY₀alg (hDqs i₀)
       hY₀fp
   -- the situation of Stacks 084W for `W₀ ⟶ U₀` over the system `D`
-  let M : MorphismDescentSituation B (⊤_ Scheme.{u}) hZ hZ I :=
+  let M : MorphismDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I :=
     { base := D
       base_isAlgebraicSpace := fun j => hD _
       transition_affine := hAff
@@ -291,11 +293,11 @@ theorem exists_etaleSchemeSystem_of_isLimit
       target₀_quasiCompact := hDqc i₀
       target₀_quasiSeparated := hDqs i₀ }
   -- its base change to the limit is `W ⟶ U`, which is étale
-  have hEtLim : IsEtale B (⊤_ Scheme.{u}) hZ M.mapLimit := by
-    have hfstEt : IsEtale B (⊤_ Scheme.{u}) hZ (pullback.fst (limit.π D i₀) Y₀.hom) := by
+  have hEtLim : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ M.mapLimit := by
+    have hfstEt : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (limit.π D i₀) Y₀.hom) := by
       rw [← hsq.flip.isoPullback_inv_fst]
-      exact isEtale_comp B (⊤_ Scheme.{u}) hZ
-        (isEtale_of_iso B (⊤_ Scheme.{u}) hZ hsq.flip.isoPullback.symm) hEt
+      exact isEtale_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (isEtale_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq.flip.isoPullback.symm) hEt
     have _ : IsIso M.targetToBase := (inferInstance : IsIso (𝟙 (D.obj i₀)))
     have _ : IsIso (pullback.fst (limit.π M.base (op M.initial)) M.targetToBase) :=
       (IsPullback.of_hasPullback _ _).isIso_fst_of_isIso
@@ -304,7 +306,7 @@ theorem exists_etaleSchemeSystem_of_isLimit
       (IsIso.eq_comp_inv
         (pullback.fst (limit.π M.base (op M.initial)) M.targetToBase)).2 M.mapLimit_fst
     rw [hfst]
-    exact isEtale_comp B (⊤_ Scheme.{u}) hZ hfstEt (isEtale_of_iso B (⊤_ Scheme.{u}) hZ
+    exact isEtale_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hfstEt (isEtale_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (asIso (inv (pullback.fst (limit.π M.base (op M.initial)) M.targetToBase))))
   -- Stacks 07SL: the base change to some stage is étale
   obtain ⟨i₁, hi₁, hEt₁⟩ :=
@@ -324,43 +326,43 @@ theorem exists_etaleSchemeSystem_of_isLimit
       naturality := fun j j' f => by
         simp only [G, Functor.comp_map, Functor.const_obj_map, ← D.map_comp]
         rfl }
-  let E := baseChangeOverSystem B (⊤_ Scheme.{u}) hZ G t Y₀.hom
-  let p := baseChangeOverProj B (⊤_ Scheme.{u}) hZ G t Y₀.hom
+  let E := baseChangeOverSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ G t Y₀.hom
+  let p := baseChangeOverProj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ G t Y₀.hom
   have hpb : ∀ {j j' : (LimitTail I k)ᵒᵖ} (f : j ⟶ j'), IsPullback (E.map f) (p.app j)
       (p.app j') (G.map f) := fun {j j'} f =>
-    isPullback_baseChangeOverMap B (⊤_ Scheme.{u}) hZ (t.app j) (t.app j') (G.map f)
+    isPullback_baseChangeOverMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (t.app j) (t.app j') (G.map f)
       ((t.naturality f).trans (Category.comp_id _)) Y₀.hom
   have hrep : ∀ j, (E.obj j).IsRepresentable := by
     intro j
-    have _ : (pullback (M.baseAtToInitial j₂.val j₂.property) Y₀.hom).IsRepresentable := hj₂
+    have _ : (Limits.pullback (M.baseAtToInitial j₂.val j₂.property) Y₀.hom).IsRepresentable := hj₂
     have hcomm : D.map (homOfLE
         (hk₂.trans j.unop.property)).op ≫ M.baseAtToInitial j₂.val j₂.property =
         t.app j := by
       change D.map _ ≫ D.map _ = D.map _
       rw [← D.map_comp]
       rfl
-    let f := baseChangeOverMap B (⊤_ Scheme.{u}) hZ (t.app j) (M.baseAtToInitial j₂.val j₂.property)
+    let f := baseChangeOverMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (t.app j) (M.baseAtToInitial j₂.val j₂.property)
       _ hcomm Y₀.hom
-    exact isRepresentable_of_isAffineHom B (⊤_ Scheme.{u}) hZ f
-      (isAlgebraicSpace_pullback B (⊤_ Scheme.{u}) hZ _ _ (hD _) hY₀alg (hD _))
-      (isAlgebraicSpace_pullback B (⊤_ Scheme.{u}) hZ _ _ (hD _) hY₀alg (hD _))
-      (IsAffineHom.of_isPullback (isPullback_baseChangeOverMap B (⊤_ Scheme.{u}) hZ _ _ _
+    exact isRepresentable_of_isAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f
+      (isAlgebraicSpace_pullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (hD _) hY₀alg (hD _))
+      (isAlgebraicSpace_pullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (hD _) hY₀alg (hD _))
+      (IsAffineHom.of_isPullback (isPullback_baseChangeOverMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ _
         hcomm Y₀.hom).flip (hAff _))
-  have hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (E.obj j) := fun j =>
-    isQuasiCompactSpace_pullback B (⊤_ Scheme.{u}) hZ hZ (t.app j) Y₀.hom (hD _) (hD _)
+  have hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (E.obj j) := fun j =>
+    isQuasiCompactSpace_pullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (t.app j) Y₀.hom (hD _) (hD _)
       (hDqc _) hY₀qc (hDqs _)
-  have hEet : ∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (p.app j) := by
+  have hEet : ∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (p.app j) := by
     intro j
     have h := M.isEtale_mapAt_of_le hi₁ (hk₁.trans j.unop.property) hEt₁
     have hfst := M.mapAt_fst j.unop.val (hi₁.trans (hk₁.trans j.unop.property))
-    change IsEtale B (⊤_ Scheme.{u}) hZ (pullback.fst (t.app j) Y₀.hom)
+    change IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (t.app j) Y₀.hom)
     change _ ≫ pullback.fst (t.app j) (𝟙 (D.obj i₀)) = pullback.fst (t.app j) Y₀.hom at hfst
     have _ : IsIso (𝟙 (D.obj i₀)) := inferInstance
     have _ : IsIso (pullback.fst (t.app j) (𝟙 (D.obj i₀))) :=
       (IsPullback.of_hasPullback _ _).isIso_fst_of_isIso
     rw [← hfst]
-    exact isEtale_comp B (⊤_ Scheme.{u}) hZ h
-      (isEtale_of_iso B (⊤_ Scheme.{u}) hZ (asIso (pullback.fst (t.app j) (𝟙 (D.obj i₀)))))
+    exact isEtale_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h
+      (isEtale_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (asIso (pullback.fst (t.app j) (𝟙 (D.obj i₀)))))
   -- the limit of the `W_i` is `W`
   have _ : Nonempty (LimitTail I k) := ⟨⟨k, le_rfl⟩⟩
   have _ : ((Subtype.val_monotone fun i => k ≤ i).functor).Final := by
@@ -372,14 +374,14 @@ theorem exists_etaleSchemeSystem_of_isLimit
   have hg : ∀ j, ((Cone.mk Y uπ).whisker (Subtype.val_monotone fun i => k ≤ i).functor.op).π.app j ≫
       t.app j = uπ.app i₀ := fun j => by
     simpa using (uπ.naturality (homOfLE (hik.trans j.unop.property)).op).symm
-  let bc := baseChangeOverCone B (⊤_ Scheme.{u}) hZ G t Y₀.hom
+  let bc := baseChangeOverCone B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ G t Y₀.hom
     ((Cone.mk Y uπ).whisker (Subtype.val_monotone fun i => k ≤ i).functor.op) (uπ.app i₀) hg
-  have hbc : IsLimit bc := isLimit_baseChangeOverCone B (⊤_ Scheme.{u}) hZ G t Y₀.hom _ _ hg hcG
+  have hbc : IsLimit bc := isLimit_baseChangeOverCone B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ G t Y₀.hom _ _ hg hcG
   have hc : IsLimit (bc.extend hsq'.flip.isoPullback.hom) :=
     hbc.ofIsoLimit (Cone.extendIso bc hsq'.flip.isoPullback.symm)
   have hcart : ∀ j, IsPullback ((bc.extend hsq'.flip.isoPullback.hom).π.app j) gW (p.app j)
       (uπ.app (op j.unop.val)) := fun j => by
-    have h := isPullback_baseChangeOverMap B (⊤_ Scheme.{u}) hZ (uπ.app i₀) (t.app j)
+    have h := isPullback_baseChangeOverMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (uπ.app i₀) (t.app j)
       (((Cone.mk Y uπ).whisker (Subtype.val_monotone fun i => k ≤ i).functor.op).π.app j) (hg j)
       Y₀.hom
     refine h.of_iso hsq'.flip.isoPullback.symm (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -391,7 +393,7 @@ theorem exists_etaleSchemeSystem_of_isLimit
   obtain ⟨Ws, g, wπ, h₁, h₂, h₃, h₄, h₅, h₆, h₈, h₇⟩ :=
     exists_etaleSchemeSystem_of_stages D hconv hD hAff hDft uπ W gW k E p hpb hrep hEqc hEet
       (bc.extend hsq'.flip.isoPullback.hom).π hc (fun j => by
-        change (hsq'.flip.isoPullback.hom ≫ baseChangeOverMap B (⊤_ Scheme.{u}) hZ _ _ _ (hg j)
+        change (hsq'.flip.isoPullback.hom ≫ baseChangeOverMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ _ (hg j)
           Y₀.hom) ≫ pullback.fst (t.app j) Y₀.hom = _
         rw [Category.assoc, baseChangeOverMap_fst, ← Category.assoc,
           IsPullback.isoPullback_hom_fst]
@@ -401,3 +403,4 @@ theorem exists_etaleSchemeSystem_of_isLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

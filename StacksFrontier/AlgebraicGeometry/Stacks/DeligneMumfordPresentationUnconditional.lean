@@ -139,15 +139,17 @@ Section 04XB notion, not the stack-level `...AlgebraicStacks.IsLocallyQuasiFinit
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A surjective 1-morphism from a scheme of the site to an algebraic stack is relatively
 surjective**, in the longhand form of Properties of Stacks, Section 04XB that
@@ -293,7 +295,7 @@ cover the finite type points of `𝒳`. Then `𝒳` is a Deligne–Mumford stack
 theorem isDeligneMumfordStack_of_forall_isRelativelyEtale_of_forall_size_le
     (𝒳 : AlgebraicStacks.{u, w} B S hS) {I : Type u} (hI : Cardinal.mk I < B.cutoff)
     (Z : I → BigFppfOver B S hS) (c : Cardinal.{u}) (hc : c < B.cutoff)
-    (hsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (Z i)).size ≤ c)
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Z i))) ≤ c)
     (f : ∀ i, schemeStack.{u, w} B S hS (Z i) ⟶ 𝒳)
     (hetale : ∀ i, IsRelativelyEtale B S hS (f i).hom)
     (hft : finiteTypePoints B S hS 𝒳 ⊆
@@ -318,7 +320,7 @@ theorem isDeligneMumfordStack_of_forall_isRelativelyEtale_of_lt_cof
   isDeligneMumfordStack_of_forall_isRelativelyEtale.{u, w} B S hS 𝒳 Z
     (B.contains_sigma_of_lt_cof hI _ fun i => (Z i).left.property) f hetale hft
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The chart construction of Stacks 06N3.** Every DM algebraic stack admits a family of
 relatively étale charts by schemes of the site whose images cover its finite type points and
@@ -451,15 +453,15 @@ theorem hasQuasiDMPresentation_of_isAbsolutelyQuasiDM (𝒳 : AlgebraicStacks.{u
     AlgebraicStacks.isQuasiDMOver_of_isAbsolutelyQuasiDM B S hS hZ 𝒳 h𝒳
   obtain ⟨U₀, a₀, ha₀sm, ha₀surj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
   let := pointTopology B S hS (schemeFibredCategory B S hS U₀)
-  have hU₀ : ((BigFppfOver.toScheme B S hS).obj U₀).size < B.cutoff := U₀.left.property
+  have hU₀ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) < B.cutoff := U₀.left.property
   have hc : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-      ((BigFppfOver.toScheme B S hS).obj U₀).size < B.cutoff :=
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) < B.cutoff :=
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hU₀)
   have hI : Cardinal.mk {v : (BigFppfOver.toScheme B S hS).obj U₀ //
       IsFiniteTypePoint.{u, w} B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS a₀
         ((pointsHomeomorphScheme B S hS U₀).symm v))} < B.cutoff :=
     (Cardinal.mk_subtype_le _).trans_lt
-      (((BigFppfOver.toScheme B S hS).obj U₀).mk_le_two_pow_size.trans_lt
+      ((AlgebraicGeometry.Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj U₀)).trans_lt
         (B.cutoff_isStrongPrelimit hU₀))
   choose Z f hflat hlfp hlqf hmem hsize using fun
       (i : {v : (BigFppfOver.toScheme B S hS).obj U₀ //
@@ -496,3 +498,4 @@ theorem isAbsolutelyQuasiDM_iff_hasQuasiDMPresentation_unconditional
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -64,15 +64,17 @@ The tag proved here belongs to Chapter 74.
 * [Stacks Project, Tag 041N](https://stacks.math.columbia.edu/tag/041N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism property of algebraic spaces over `S` which respects isomorphisms holds for the
 second projection of the chosen fibre product exactly when it holds for the underlying morphism of
@@ -117,15 +119,15 @@ theorem isQuasiCompact_diagonal_pullback
     (hf : IsQuasiSeparated B S hS (pullback.snd f g)) :
     IsQuasiCompact B S hS (pullback.snd (pullback.diagonal f)
       (pullback.snd g (pullback.fst f f ≫ f))) := by
-  have hcomp := isPullback_pullbackSelfProductMap f g
+  have hcomp := CategoryTheory.Limits.isPullback_pullbackSelfProductMap f g
   have hchosen := IsPullback.of_hasPullback g (pullback.fst f f ≫ f)
   have he : (hcomp.isoIsPullback _ _ hchosen).hom ≫
-      pullback.snd g (pullback.fst f f ≫ f) = pullbackSelfProductMap f g :=
+      pullback.snd g (pullback.fst f f ≫ f) = CategoryTheory.Limits.pullbackSelfProductMap f g :=
     hcomp.isoIsPullback_hom_snd _ _ hchosen
   have hdiag : IsPullback (pullback.fst f g)
       (pullback.diagonal (pullback.snd f g) ≫ (hcomp.isoIsPullback _ _ hchosen).hom)
       (pullback.diagonal f) (pullback.snd g (pullback.fst f f ≫ f)) := by
-    refine (isPullback_diagonal_pullbackSnd f g).of_iso (Iso.refl _) (Iso.refl _)
+    refine (CategoryTheory.Limits.isPullback_diagonal_pullbackSnd f g).of_iso (Iso.refl _) (Iso.refl _)
       (hcomp.isoIsPullback _ _ hchosen) (Iso.refl _) (by simp) (by simp) (by simp) ?_
     simp [he]
   have h₂ : quasiCompactPresheafProperty B S hS
@@ -183,3 +185,4 @@ instance isQuasiSeparated_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -101,8 +101,8 @@ base change `a'` of `a`, which is again affine and affine over `S'`; such a modu
 for `f'_*`. -/
 theorem rightAcyclic_pullback_pushforward (A : Over X) [IsAffineHom A.hom]
     [IsAffineHom (A.hom ≫ f)] (M : A.left.Modules) [M.IsQuasicoherent] :
-    (Scheme.Modules.pushforward f').rightAcyclic ((Scheme.Modules.pullback g').obj
-      ((Scheme.Modules.pushforward A.hom).obj M)) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f') ((Scheme.Modules.pullback g').obj
+      ((Scheme.Modules.pushforward A.hom).obj M))) := by
   have Hi := IsPullback.of_hasPullback A.hom g'
   have : IsAffineHom (pullback.snd A.hom g') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback Hi inferInstance
@@ -121,16 +121,16 @@ include hsq in
 for the direct image along the base change**: the inverse image preserves the finite product, and
 every factor is handled by `rightAcyclic_pullback_pushforward`. -/
 theorem rightAcyclic_pullback_cechComplex_X (p : ℕ) :
-    (Scheme.Modules.pushforward f').rightAcyclic ((Scheme.Modules.pullback g').obj
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f') ((Scheme.Modules.pullback g').obj
       (((cechComplexFunctor fun i ↦ (Over.mk (T.f i) : Over X)).obj
-        ((CechPushforwardComplex.absoluteCechPresheaf X).obj F)).X p)) := by
+        ((CechPushforwardComplex.absoluteCechPresheaf X).obj F)).X p))) := by
   refine RightAcyclicProduct.rightAcyclic_of_isLimit_fan _
     (isLimitFanMkObjOfIsLimit (Scheme.Modules.pullback g') _ _
       (isLimitFan (fun i ↦ (Over.mk (T.f i) : Over X))
         ((CechPushforwardComplex.absoluteCechPresheaf X).obj F) p)) fun x => ?_
-  change (Scheme.Modules.pushforward f').rightAcyclic ((Scheme.Modules.pullback g').obj
+  change (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f') ((Scheme.Modules.pullback g').obj
     ((Scheme.Modules.pushforward (inter (fun i ↦ (Over.mk (T.f i) : Over X)) x).hom).obj
-      ((Scheme.Modules.pullback (inter (fun i ↦ (Over.mk (T.f i) : Over X)) x).hom).obj F.obj)))
+      ((Scheme.Modules.pullback (inter (fun i ↦ (Over.mk (T.f i) : Over X)) x).hom).obj F.obj))))
   obtain ⟨_, _, _⟩ := inter_hom_facts (f := f) T F x
   exact rightAcyclic_pullback_pushforward hsq _ _
 

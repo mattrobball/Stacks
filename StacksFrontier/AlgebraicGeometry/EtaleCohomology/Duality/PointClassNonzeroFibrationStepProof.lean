@@ -67,7 +67,7 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
   have : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsSeparated f := by
-    rw [← CompactificationOf.immersion_toBase jc]; infer_instance
+    rw [← AlgebraicGeometry.CompactificationOf.immersion_toBase jc]; infer_instance
   have : CompactSpace W := inferInstance
   have : QuasiCompact f := inferInstance
   have : QuasiCompact q := inferInstance
@@ -82,9 +82,9 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
     simpa using QuasiCompact.isCompact_preimage (f := jc.toBase) Set.univ isOpen_univ
       isCompact_univ⟩
   have : IsLocallyNoetherian jc.space := LocallyOfFiniteType.isLocallyNoetherian jc.toBase
-  have : IsNoetherian jc.space := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian jc.space := ⟨⟩
   -- the point is the spectrum of `k`, a section `x` of `W`, lifting to a section `p` of `U`
-  obtain ⟨s₀, hs₀, _⟩ := exists_isIso_section_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f)
+  obtain ⟨s₀, hs₀, _⟩ := AlgebraicGeometry.exists_isIso_section_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f)
   refine pointClassNonzeroAt_of_comp_isIso ℓ (e + 1) f jc n i s₀ ?_
   let x : Spec (.of k) ⟶ W := s₀ ≫ i ≫ n
   have hxf : x ≫ f = 𝟙 _ := by simpa only [x, Category.assoc] using hs₀
@@ -102,7 +102,7 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
   have hi'q : i' ≫ q = 𝟙 _ := by simpa only [i', Category.assoc] using hpf
   have : IsClosedImmersion i' := isClosedImmersion_of_comp_eq_id q i' hi'q
   -- the class of `i'` on `S` is nonzero
-  obtain ⟨jS⟩ : Nonempty (CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
+  obtain ⟨jS⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
   have : SmoothOfRelativeDimension 0 (i' ≫ 𝟙 S ≫ q) := by
     rw [Category.id_comp, hi'q]; infer_instance
   have hS' : PointClassNonzeroAt ℓ e q jS (𝟙 S) i' := hS jS S (Spec (.of k)) (𝟙 S) i'
@@ -112,8 +112,8 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
   have := hsm
   have := hgi
   have : IsOpenImmersion j := hj
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
-  let jg : CompactificationOf (Over.mk g) :=
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
+  let jg : AlgebraicGeometry.CompactificationOf (Over.mk g) :=
     ⟨StructuredArrow.mk (Y := Over.mk fbar) (Over.homMk (U := Over.mk g) j hjf),
       ⟨hj, inferInstanceAs (IsProper fbar)⟩⟩
   have : IsSeparated g := by rw [← hjf]; infer_instance
@@ -122,7 +122,7 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
   have : SmoothOfRelativeDimension 1 g := by
     rw [← hjf, show (1 : ℕ) = 0 + 1 from rfl]; infer_instance
   have hfib : ∀ y : S, topologicalKrullDim (jg.toBase.fiber y) ≤ (1 : WithBot ℕ∞) := fun y =>
-    topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
+    AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
   let ν := (relativeTraceOfElementaryFibration k ℓ hℓ U.toScheme S q g e hg jg).some
   -- the fibre `C` of `g` over `i'`: an open of the irreducible fibre of `fbar`, containing `p`
   let b := pullback.fst fbar i'
@@ -131,24 +131,24 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
     (IsPullback.of_hasPullback j b).paste_vert (IsPullback.of_hasPullback fbar i')
   have hsq : IsPullback (pullback.fst j b) (pullback.snd j b ≫ pullback.snd fbar i') g i' := by
     rw [← hjf]; exact hsq₀
-  have : IrreducibleSpace ↥(pullback fbar i') :=
+  have : IrreducibleSpace ↥(Limits.pullback fbar i') :=
     GeometricallyIrreducible.geometrically_irreducibleSpace _ _ _ (.of_hasPullback _ _)
   obtain ⟨y₀⟩ : Nonempty (Spec (.of k)) := inferInstance
-  have : Nonempty ↥(pullback j b) :=
+  have : Nonempty ↥(Limits.pullback j b) :=
     ⟨(hsq.lift p (𝟙 _) (by rw [Category.id_comp])).base y₀⟩
-  have : IrreducibleSpace ↥(pullback j b) :=
+  have : IrreducibleSpace ↥(Limits.pullback j b) :=
     (pullback.snd j b).isOpenEmbedding.irreducibleSpace
   -- the class on the fibre curve splits the top trace
   obtain ⟨δ, hδ⟩ := exists_ext_homology_map_ne_zero_of_fibre ℓ hℓ g jg i' p rfl hsq
   obtain ⟨σ, hσ⟩ := exists_section_of_homology_map_ne_zero ℓ g jg hfib ν i' p rfl δ hδ
   -- the class of `p` in `U`, for every compactification of `U → Spec k`
   have hUp : ∀ (φ : U.toScheme ⟶ Spec (.of k)) (_ : g ≫ q = φ)
-      (jφ : CompactificationOf (Over.mk φ)),
+      (jφ : AlgebraicGeometry.CompactificationOf (Over.mk φ)),
         PointClassNonzeroAt ℓ (e + 1) φ jφ (𝟙 U.toScheme) p := by
     rintro φ rfl jφ
     exact pointClassNonzeroAt_of_fibration_of_section ℓ g q jg jS jφ hfib ν e p i' hS' δ σ hσ
   -- excision: the complement of `U` has dimension at most `e`
-  obtain ⟨Zc, iC, hiC, hrange⟩ := exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
+  obtain ⟨Zc, iC, hiC, hrange⟩ := AlgebraicGeometry.exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
     U.isOpen.isClosed_compl
   have := hiC
   have : Nonempty W := ⟨x.base y₀⟩
@@ -159,8 +159,8 @@ theorem pointClassNonzeroFibrationStep (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u)
   have hint : interior ((U : Set W)ᶜ) = ∅ := by
     rw [interior_compl, (U.isOpen.dense hUne).closure_eq, Set.compl_univ]
   have hdimW : topologicalKrullDim W ≤ (e + 1 : ℕ) :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) f).le
-  have hlt := topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) f).le
+  have hlt := AlgebraicGeometry.topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
     hint hdimW iC.isEmbedding.isInducing hrange.le
   have hdimZ : topologicalKrullDim Zc ≤ (e : WithBot ℕ∞) := by
     rcases hZ : topologicalKrullDim Zc with _ | y

@@ -36,22 +36,24 @@ in degree zero for the internal hom `𝓗om(M, N)`, that is, from bijectivity of
   the reduction.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasCokernels_modules hasCokernels_modules_succ
 
 section Reduction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -103,9 +105,9 @@ theorem bijective_smallEtaleAdicQuotientSystemHomToAdicQuotientSystemHom
     rw [smallEtaleAdicQuotientSystem_map_succ, smallEtaleAdicQuotientSystem_map_succ]
     exact δ.naturality (homOfLE (n.le_add_right 1)).op
 
-variable [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-  (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
-  (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
+  (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
   (M N : CoherentModules.{u, u} B S hS X.obj X.property)
 
 include hZ hFN in
@@ -214,27 +216,27 @@ section ProperSupport
 attribute [local instance] pointTopology
 
 variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] [IsNoetherianRing A]
-  {hA : B.Contains (Spec (.of A))} (X : AlgebraicSpaces B (Spec (.of A)) hA)
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
 
 /-- An algebraic space locally of finite type over a Noetherian ring is locally Noetherian, in the
 form of the `Fact` instance the completion functor of Stacks 08B4 is stated with. -/
 theorem fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase
-    (hft : IsLocallyOfFiniteType B (Spec (.of A)) hA
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj)) :
-    Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+    Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
   ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B _ hA X.property
       (isAlgebraicSpace_yoneda B _ hA _) _
       hft (hasEtaleLocalProperty_isLocallyNoetherian_base A)⟩
 
 /-- An algebraic space separated and of finite type over a Noetherian ring is Noetherian. -/
 theorem isNoetherian_of_isFiniteType_of_isSeparated_toBase
-    (hft : IsFiniteType B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
-    (hsep : IsSeparated B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj)) :
-    IsNoetherian B (Spec (.of A)) hA B.contains_terminal X.obj :=
+    (hft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj)) :
+    IsNoetherian B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X.obj :=
   ⟨isQuasiCompactSpace_of_isQuasiCompact_toBase B _ hA _ hft.2,
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace B _ hA B.contains_terminal _
-      X.property (isAffineSpace_yoneda B _ hA _ (inferInstanceAs (IsAffine (Spec (.of A)))))
+      X.property (isAffineSpace_yoneda B _ hA _ (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))))
       (isQuasiSeparated_of_isSeparated B _ hA hsep),
     isLocallyNoetherian_of_isLocallyOfFiniteType B _ hA X.property
         (isAlgebraicSpace_yoneda B _ hA _) _
@@ -253,37 +255,37 @@ statement for `G` on the proper `Z` is
 direct image by
 `AlgebraicGeometry.Space.bijective_adicSectionsOfSections_closedSubspacePushforward`. -/
 theorem bijective_adicSectionsOfSections_of_hasProperSupport
-    (hft : IsLocallyOfFiniteType B (Spec (.of A)) hA
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
-    (K : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+    (K : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property K]
-    (hK : HasProperSupport B (Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
+    (hK : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft ((SheafOfModules.toSheaf _).obj K)) :
     Function.Bijective
-      (adicSectionsOfSections B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) K) := by
-  have hqc : K.IsQuasicoherentOnSite :=
+      (adicSectionsOfSections B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) K) := by
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite K) :=
     (inferInstance : IsCoherent _ _ _ _ _ K).toIsQuasicoherentOnSite
   have hKft : SheafOfModules.IsFiniteTypeOnSite K :=
     Stacks.SheafOfModules.isFiniteTypeOnSite_of_presheaf_isFiniteType K inferInstance
-  obtain ⟨Zc, G, hGqc, -, hZp, ⟨e⟩⟩ := ((hasProperSupport_tfae B (Spec (.of A)) hA X
+  obtain ⟨Zc, G, hGqc, -, hZp, ⟨e⟩⟩ := ((hasProperSupport_tfae B (AlgebraicGeometry.Spec (.of A)) hA X
     (schemeSpace (baseObject A B hA)) ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft K hqc
     hKft (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteTypeOnSite _ hKft)).out 1 3).1 hK
-  have hGcoh := isCoherent_of_modulePushforward_closedSubspace B (Spec (.of A)) hA X
+  have hGcoh := isCoherent_of_modulePushforward_closedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X
     (fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft).out K Zc G hGqc e
-  have hZp' : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from
-      (closedSubspaceToSpace B (Spec (.of A)) hA X Zc).obj) := by
+  have hZp' : IsProper B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from
+      (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA X Zc).obj) := by
     have h : (isTerminal_yoneda_obj_base B _ hA).from
-        (closedSubspaceToSpace B (Spec (.of A)) hA X Zc).obj =
+        (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA X Zc).obj =
         Zc.val.ι ≫ (isTerminal_yoneda_obj_base B _ hA).from X.obj :=
       (isTerminal_yoneda_obj_base B _ hA).hom_ext _ _
     rwa [h]
-  have h3 : Function.Bijective (adicSectionsOfSections B (Spec (.of A)) hA X.obj X.property
-      (baseIdealSheaf A X I) ((modulePushforward B (Spec (.of A)) hA
-        (closedSubspaceInclusion B (Spec (.of A)) hA X Zc)).obj G)) :=
+  have h3 : Function.Bijective (adicSectionsOfSections B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
+      (baseIdealSheaf A X I) ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA
+        (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of A)) hA X Zc)).obj G)) :=
     bijective_adicSectionsOfSections_closedSubspacePushforward X Zc I G hGqc
       (bijective_adicSectionsOfSections_of_isProper
-        (closedSubspaceToSpace B (Spec (.of A)) hA X Zc) hZp' I G)
-  exact bijective_adicSectionsOfSections_of_iso.{u, u} B (Spec (.of A)) hA X.obj X.property
+        (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of A)) hA X Zc) hZp' I G)
+  exact bijective_adicSectionsOfSections_of_iso.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
     (baseIdealSheaf A X I) e h3
 
 end ProperSupport
@@ -295,10 +297,10 @@ section FullyFaithful
 attribute [local instance] pointTopology
 
 variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] [IsNoetherianRing A]
-  {hA : B.Contains (Spec (.of A))} (X : AlgebraicSpaces B (Spec (.of A)) hA)
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (I : Ideal A) [IsAdicComplete I A]
-  (hft : IsFiniteType B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
-  (hsep : IsSeparated B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+  (hft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+  (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
 
 include hsep in
 /-- **Stacks 08B9.**  In Situation 08B7 — `A` a Noetherian ring complete with respect to an ideal
@@ -319,26 +321,26 @@ functions in degree zero for a coherent module with proper support identifies th
 read on the universe lift of `𝓗` by
 `AlgebraicGeometry.Space.bijective_adicSectionsOfSections_of_moduleULift_iso`). -/
 theorem bijective_completionFunctor_map_of_isProperOver_inter
-    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
+    (M N : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
     (hcl : IsClosed (supportOfSheaf B _ hA X.obj ((SheafOfModules.toSheaf _).obj M.obj) ∩
       supportOfSheaf B _ hA X.obj ((SheafOfModules.toSheaf _).obj N.obj)))
-    (hMN : IsProperOver B (Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
+    (hMN : IsProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1 _ hcl) :
     letI := fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft.1
-    Function.Bijective (fun a : M ⟶ N => (completionFunctor B (Spec (.of A)) hA X.obj X.property
+    Function.Bijective (fun a : M ⟶ N => (completionFunctor B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
       (baseIdealSheaf A X I) (isQuasicoherentOnSite_baseIdealSheaf A X I)).map a) := by
   let := fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft.1
   have hFN := isNoetherian_of_isFiniteType_of_isSeparated_toBase X hft hsep
-  refine bijective_completionFunctor_map_of_bijective_adicSectionsOfSections B (Spec (.of A)) hA X
+  refine bijective_completionFunctor_map_of_bijective_adicSectionsOfSections B (AlgebraicGeometry.Spec (.of A)) hA X
     _ B.contains_terminal hFN _ M N ?_
-  have : IsCoherent B (Spec (.of A)) hA X.obj X.property M.obj := M.property
-  have : IsCoherent B (Spec (.of A)) hA X.obj X.property N.obj := N.property
-  have := isCoherent_smallEtaleInternalHomSmall B (Spec (.of A)) hA X.obj X.property M.obj N.obj
-  have hH := hasProperSupport_smallEtaleInternalHomSmall B (Spec (.of A)) hA X
+  have : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj := M.property
+  have : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property N.obj := N.property
+  have := isCoherent_smallEtaleInternalHomSmall B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj N.obj
+  have hH := hasProperSupport_smallEtaleInternalHomSmall B (AlgebraicGeometry.Spec (.of A)) hA X
     (isAlgebraicSpace_yoneda B _ hA _) _ hft.1 M.obj N.obj hcl hMN
-  exact bijective_adicSectionsOfSections_of_moduleULift_iso B (Spec
+  exact bijective_adicSectionsOfSections_of_moduleULift_iso B (AlgebraicGeometry.Spec
       (.of A)) hA X.obj X.property _ _ _
-    (smallEtaleInternalHomSmallIso B (Spec (.of A)) hA X.obj X.property M.obj N.obj)
+    (smallEtaleInternalHomSmallIso B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj N.obj)
     (bijective_adicSectionsOfSections_of_hasProperSupport X I hft.1 _ hH)
 
 include hsep in
@@ -346,14 +348,14 @@ include hsep in
 proper over `Spec A`, so is `Supp M ∩ Supp N`, and the completion functor is bijective on
 `Hom(M, N)`. -/
 theorem bijective_completionFunctor_map_of_hasProperSupport
-    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
-    (hN : HasProperSupport B (Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
+    (M N : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (hN : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property (isAlgebraicSpace_yoneda B _ hA _)
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1
       ((SheafOfModules.toSheaf _).obj N.obj)) :
     letI := fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft.1
-    Function.Bijective (fun a : M ⟶ N => (completionFunctor B (Spec (.of A)) hA X.obj X.property
+    Function.Bijective (fun a : M ⟶ N => (completionFunctor B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
       (baseIdealSheaf A X I) (isQuasicoherentOnSite_baseIdealSheaf A X I)).map a) := by
-  have : IsCoherent B (Spec (.of A)) hA X.obj X.property M.obj := M.property
+  have : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj := M.property
   have hMft : SheafOfModules.IsFiniteTypeOnSite M.obj :=
     Stacks.SheafOfModules.isFiniteTypeOnSite_of_presheaf_isFiniteType M.obj inferInstance
   obtain ⟨hNcl, hNp⟩ := hN
@@ -368,19 +370,19 @@ include hsep in
 (Stacks 08B8) is fully faithful. -/
 noncomputable def completionFunctorProperOverToBaseFullyFaithful :
     letI := fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft.1
-    (completionFunctorProperOver B (Spec (.of A)) hA X.obj _ X.property
+    (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj _ X.property
         (isAlgebraicSpace_yoneda B _ hA _)
       ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1 (baseIdealSheaf A X I)
       (isQuasicoherentOnSite_baseIdealSheaf A X I)).FullyFaithful := by
   letI := fact_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase X hft.1
-  have hb := fun (M N : CoherentModulesProperOver B (Spec (.of A)) hA X.property
+  have hb := fun (M N : CoherentModulesProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
       (isAlgebraicSpace_yoneda B _ hA _) ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1) =>
     bijective_completionFunctor_map_of_hasProperSupport X I hft hsep M.obj N.obj N.property
-  haveI : (completionFunctorProperOver B (Spec (.of A)) hA X.obj _ X.property
+  haveI : (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj _ X.property
       (isAlgebraicSpace_yoneda B _ hA _) ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1
       (baseIdealSheaf A X I) (isQuasicoherentOnSite_baseIdealSheaf A X I)).Faithful :=
     ⟨fun {M N} a b hab => InducedCategory.hom_ext ((hb M N).1 (congrArg (fun k => k.hom) hab))⟩
-  haveI : (completionFunctorProperOver B (Spec (.of A)) hA X.obj _ X.property
+  haveI : (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj _ X.property
       (isAlgebraicSpace_yoneda B _ hA _) ((isTerminal_yoneda_obj_base B _ hA).from X.obj) hft.1
       (baseIdealSheaf A X I) (isQuasicoherentOnSite_baseIdealSheaf A X I)).Full :=
     ⟨fun {M N} g => by
@@ -393,3 +395,4 @@ end FullyFaithful
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,7 +30,7 @@ open scoped ZeroObject
 universe u r
 
 /-- An object of `D⁺(C)` lying in degrees `≥ a` for every `a` is zero. -/
-theorem DerivedCategory.Plus.isZero_ι_obj_of_forall_isGE {C : Type*} [Category C] [Abelian C]
+theorem _root_.Stacks.DerivedCategory.Plus.isZero_ι_obj_of_forall_isGE {C : Type*} [Category C] [Abelian C]
     [HasDerivedCategory C] (K : DerivedCategory.Plus C) (h : ∀ a : ℤ, K.IsGE a) :
     IsZero (DerivedCategory.Plus.ι.obj K) := by
   have hK : ∀ i : ℤ, IsZero ((DerivedCategory.homologyFunctor C i).obj
@@ -49,14 +49,14 @@ namespace Stacks.EtaleCohomology
 /-- **A sheaf of modules on the small étale site of an empty scheme is zero.** -/
 theorem isZero_smallEtaleModuleSheaf_of_isEmpty (Λ : Type r) [Ring Λ] {X : Scheme.{u}} [IsEmpty X]
     (F : EtaleModules.{u, r} Λ X) : IsZero F :=
-  Sheaf.isZero_of_forall_isZero_sections F fun V =>
+  CategoryTheory.Sheaf.isZero_of_forall_isZero_sections F fun V =>
     have : IsEmpty V.left := ⟨fun x => IsEmpty.false (show X from V.hom.base x)⟩
-    (F.isTerminalOfBotCover V (Scheme.Etale.bot_mem_smallEtaleTopology_of_isEmpty V)).isZero
+    (F.isTerminalOfBotCover V (AlgebraicGeometry.Scheme.Etale.bot_mem_smallEtaleTopology_of_isEmpty V)).isZero
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] in

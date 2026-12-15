@@ -27,15 +27,16 @@ standing for `Rf_*𝒪_X` restricted to the affine open.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -48,7 +49,7 @@ to `Spec R_a`, the derived pushforward of the structure sheaf along `g'` splits 
 `h ∉ p` divisible by `a` such that `B ⊗_R Γ(Y, 𝒪_Y)` is finite and étale over every localization
 `B` of `R` away from `h`. -/
 theorem exists_away_splitting_and_finiteEtale {R : Type u} [CommRing R] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of R)) (hfp : FinitePresentation g) [IsProper g] [Flat g]
+    (g : Y ⟶ Spec (.of R)) (hfp : AlgebraicGeometry.FinitePresentation g) [IsProper g] [Flat g]
     (p : Ideal R) [p.IsPrime] (hred : FibreGeometricallyReducedAt g p) :
     ∃ a : R, a ∉ p ∧
       (∃ b : ℤ, ∀ {Y' : Scheme.{u}} {g' : Y' ⟶ Spec (.of (Localization.Away a))} {q : Y' ⟶ Y}
@@ -57,8 +58,8 @@ theorem exists_away_splitting_and_finiteEtale {R : Type u} [CommRing R] {Y : Sch
         letI := HasDerivedCategory.standard Y'.Modules
         letI := HasDerivedCategory.standard (Spec (.of (Localization.Away a))).Modules
         ∃ X₁ P' : DerivedCategory (Spec (.of (Localization.Away a))).Modules,
-          Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
-            (Scheme.unitModule Y') ≅ X₁ ⊞ P') ∧
+          Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
+            (AlgebraicGeometry.Scheme.unitModule Y') ≅ X₁ ⊞ P') ∧
           HasTorAmplitudeStd (Spec (.of (Localization.Away a))) X₁ 0 0 ∧
           Stacks.Duality.CompactBoundedness.IsPerfectStd P' ∧
           HasTorAmplitudeStd (Spec (.of (Localization.Away a))) P' 1 b) ∧
@@ -70,20 +71,20 @@ theorem exists_away_splitting_and_finiteEtale {R : Type u} [CommRing R] {Y : Sch
   let := HasDerivedCategory.standard (ModuleCat.{u} R)
   have : LocallyOfFinitePresentation g := hfp.1
   obtain ⟨I, hI, hlin, U, hU, hUaff, haff⟩ := exists_finiteAffineCover_of_isProper g
-  have : (Scheme.unitModule Y).IsFinitePresentation :=
+  have : (AlgebraicGeometry.Scheme.unitModule Y).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_unit Y
-  have hflat : IsFlatOver g.toLRSHom.toShHom (Scheme.unitModule Y) := fun x =>
+  have hflat : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule Y) := fun x =>
     (AlgebraicGeometry.MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit g x).1
       (Flat.stalkMap g x)
-  let D := baseAlternatingCechComplex g U hU (Scheme.unitModule Y)
+  let D := baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)
   have hDflat : ∀ i, Module.Flat R (D.X i) :=
-    flat_baseAlternatingCechComplex_X g U hU (Scheme.unitModule Y) hUaff hflat
+    flat_baseAlternatingCechComplex_X g U hU (AlgebraicGeometry.Scheme.unitModule Y) hUaff hflat
   have : D.IsStrictlyLE (Fintype.card I : ℤ) :=
-    isStrictlyLE_baseAlternatingCechComplex g U hU (Scheme.unitModule Y)
+    isStrictlyLE_baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)
   have hD : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj D) :=
     StacksDraft.Perfect.isPerfect_of_iso
-      (alternatingCechIsoDerivedGlobalSectionsOverBase g U hU (Scheme.unitModule Y) haff)
-      (isPerfect_derivedGlobalSectionsOverBase_of_isProper g (Scheme.unitModule Y) hflat)
+      (alternatingCechIsoDerivedGlobalSectionsOverBase g U hU (AlgebraicGeometry.Scheme.unitModule Y) haff)
+      (isPerfect_derivedGlobalSectionsOverBase_of_isProper g (AlgebraicGeometry.Scheme.unitModule Y) hflat)
   have hS := degreeZeroCyclesSurjective_residueField g p hred U hU hUaff
   obtain ⟨a, ha, P, b, hPge, hPle, hPfin, hPproj, ⟨hfin, hfree, ⟨e⟩⟩, hinj⟩ :=
     exists_away_splitting p D (Fintype.card I) hS hD
@@ -93,7 +94,7 @@ theorem exists_away_splitting_and_finiteEtale {R : Type u} [CommRing R] {Y : Sch
   have hsqp := IsPullback.of_hasPullback g
     (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))
   let fp := pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))
-  have : GeometricallyReduced fp := geometricallyReduced_of_fibreGeometricallyReducedAt hred hsqp
+  have : AlgebraicGeometry.GeometricallyReduced fp := geometricallyReduced_of_fibreGeometricallyReducedAt hred hsqp
   have : IsProper fp := inferInstance
   let : Algebra R Γ(Y, ⊤) := (Stacks.Cech.globalRingHom g).hom.toAlgebra
   have hét : let := (Stacks.Cech.globalRingHom fp).hom.toAlgebra
@@ -121,3 +122,4 @@ theorem exists_away_splitting_and_finiteEtale {R : Type u} [CommRing R] {Y : Sch
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

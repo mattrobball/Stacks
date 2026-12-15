@@ -20,13 +20,14 @@ morphism of small étale ringed topoi); the two functors are equal.
   agree.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -40,6 +41,7 @@ theorem CategoryTheory.Functor.totalRightDerived_eq_of_eq {C D H : Type*} [Categ
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -47,14 +49,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The two spellings of `Rf_*` agree**: the total right derived functor of the direct image of
 modules is the derived direct image of the morphism of small étale ringed topoi. -/
 theorem totalRightDerived_modulePushforward_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     Stacks.DerivedFunctor.totalRightDerived (modulePushforward B S hS f) =
       derivedModulePushforward B S hS f :=
-  Functor.totalRightDerived_eq_of_eq _ _ (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS f)
+  CategoryTheory.Functor.totalRightDerived_eq_of_eq _ _ (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS f)
     (hG := inferInstanceAs ((Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy
       (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
       (smallEtaleRingedToposHom B S hS f)).HasRightDerivedFunctor
@@ -64,3 +66,4 @@ theorem totalRightDerived_modulePushforward_eq {X Y : AlgebraicSpaces B S hS} (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -12,9 +12,11 @@ identification is natural in the object `N`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v₁ v₂ v u₁ u₂ u
 
@@ -23,8 +25,8 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} [Category.{v₁} C�
   (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms]
   [∀ M : C₁, (F.obj M).PreservesZeroMorphisms]
   {N N' : C₁} (n : N ⟶ N') (K : CochainComplex C₂ ℤ)
-  [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj N) K F (ComplexShape.up ℤ)]
-  [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj N') K F (ComplexShape.up ℤ)]
+  [HomologicalComplex.HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj N) K F (ComplexShape.up ℤ)]
+  [HomologicalComplex.HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj N') K F (ComplexShape.up ℤ)]
 
 /-- **`singleLeftIsoMapBifunctor` is natural in the object placed in degree zero**: the map
 `F(n, -)` applied degreewise corresponds to the map of total complexes induced by `n[0]`. -/
@@ -33,15 +35,16 @@ theorem singleLeftIsoMapBifunctor_hom_naturality_single [(F.obj N).Additive] [(F
     (NatTrans.mapHomologicalComplex (F.map n) (ComplexShape.up ℤ)).app K ≫
         (singleLeftIsoMapBifunctor F N' K).hom =
       (singleLeftIsoMapBifunctor F N K).hom ≫
-        mapBifunctorMap ((CochainComplex.singleFunctor C₁ 0).map n) (𝟙 K) F
+        HomologicalComplex.mapBifunctorMap ((CochainComplex.singleFunctor C₁ 0).map n) (𝟙 K) F
           (ComplexShape.up ℤ) := by
   ext i
-  simp only [singleLeftIsoMapBifunctor, Hom.isoOfComponents_hom_f, Iso.symm_hom,
-    singleLeftXIso_inv, comp_f, NatTrans.mapHomologicalComplex_app_f, singleLeftι,
-    Category.assoc, ι_mapBifunctorMap, id_f]
+  simp only [singleLeftIsoMapBifunctor, HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom,
+    singleLeftXIso_inv, HomologicalComplex.comp_f, NatTrans.mapHomologicalComplex_app_f, singleLeftι,
+    Category.assoc, HomologicalComplex.ι_mapBifunctorMap, HomologicalComplex.id_f]
   rw [← NatTrans.comp_app_assoc, ← F.map_comp, ← NatTrans.comp_app_assoc, ← F.map_comp]
   congr 3
-  · simp [CochainComplex.singleFunctor, single_map_f_self]
+  · simp [CochainComplex.singleFunctor, HomologicalComplex.single_map_f_self]
   · rw [CategoryTheory.Functor.map_id, Category.id_comp]
 
 end HomologicalComplex
+end Stacks

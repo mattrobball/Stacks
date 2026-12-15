@@ -44,19 +44,21 @@ same trivialisation into one of the restriction, whence of the pullback.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A module finite locally free over an open has, over a member of its trivialising covering
 family whose underlying open contains a given point of that open, an isomorphism with a free
 module on a finite index type. -/
 private theorem exists_freeIso_over_of_isFiniteLocallyFree_over
-    {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (V : X.Opens)
     (hV : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (M.over V)) {z : X} (hz : z ∈ V) :
     ∃ (W : Over V) (_ : z ∈ W.left) (I : Type u) (_ : Finite I),
       Nonempty (SheafOfModules.free.{u} I ≅ (M.over V).over W) := by
@@ -69,7 +71,7 @@ private theorem exists_freeIso_over_of_isFiniteLocallyFree_over
 On an open neighbourhood `W` of the point there are generating sections of `M.over W`, indexed
 by a finite type, whose structure map is an isomorphism. -/
 theorem exists_generatingSections_of_isFiniteLocallyFree_over
-    {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (V : X.Opens)
     (hV : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (M.over V)) {z : X} (hz : z ∈ V) :
     ∃ (W : X.Opens) (_ : z ∈ W) (σ : (M.over W).GeneratingSections),
       IsIso σ.π ∧ Finite σ.I := by
@@ -83,31 +85,31 @@ theorem exists_generatingSections_of_isFiniteLocallyFree_over
 has generating sections over an open `W`, indexed by a finite type and with invertible structure
 map, then at every point of `W` its stalk is finite free over the local ring, and it is of finite
 presentation on a neighbourhood. -/
-theorem free_stalk_finitePresentation_of_generatingSections {X : Scheme.{u}} (M : X.Modules)
+theorem free_stalk_finitePresentation_of_generatingSections {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (W : X.Opens) (σ : (M.over W).GeneratingSections) (hσ : IsIso σ.π) (hIfin : Finite σ.I)
     (z : X) (hz : z ∈ W) :
     Module.Free (X.presheaf.stalk z) (M.presheaf.stalk z) ∧
       Module.Finite (X.presheaf.stalk z) (M.presheaf.stalk z) ∧
       ∃ V₂ : X.Opens, z ∈ V₂ ∧
-        ((Scheme.Modules.pullback V₂.ι).obj M).IsFinitePresentation := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback V₂.ι).obj M).IsFinitePresentation := by
   obtain ⟨e⟩ := Stacks.StalkFreeBridge.nonempty_stalkLinearEquiv W M σ hz
   let b : Module.Basis σ.I (X.presheaf.stalk z) (M.presheaf.stalk z) := Module.Basis.ofRepr e
   refine ⟨Module.Free.of_basis b, Module.Finite.of_basis b, W, hz, ?_⟩
   exact (SheafOfModules.isFinitePresentation W.toScheme.ringCatSheaf).prop_of_iso
     ((Stacks.Modules.restrictIsoFree W M σ.I (asIso σ.π)).symm ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback W.ι).app M)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app M)
     (Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_free_of_finite W.toScheme σ.I)
 
 /-- **The consequences of the conclusion of [Stacks, Tag 0811] at a point of the free open.**
 Where a module is finite locally free, in the slice-site spelling, its stalk is finite free over
 the local ring there, and the module is of finite presentation on a neighbourhood. -/
 theorem free_stalk_finitePresentation_of_isFiniteLocallyFree_over
-    {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (V : X.Opens)
     (hV : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (M.over V)) (z : X) (hz : z ∈ V) :
     Module.Free (X.presheaf.stalk z) (M.presheaf.stalk z) ∧
       Module.Finite (X.presheaf.stalk z) (M.presheaf.stalk z) ∧
       ∃ V₂ : X.Opens, z ∈ V₂ ∧
-        ((Scheme.Modules.pullback V₂.ι).obj M).IsFinitePresentation := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback V₂.ι).obj M).IsFinitePresentation := by
   obtain ⟨W, hzW, σ, hσ, hIfin⟩ :=
     exists_generatingSections_of_isFiniteLocallyFree_over M V hV hz
   exact free_stalk_finitePresentation_of_generatingSections M W σ hσ hIfin z hzW
@@ -115,3 +117,4 @@ theorem free_stalk_finitePresentation_of_isFiniteLocallyFree_over
 end AlgebraicGeometry
 
 end
+end Stacks

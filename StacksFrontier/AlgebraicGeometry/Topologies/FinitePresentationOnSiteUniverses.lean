@@ -82,7 +82,7 @@ namespace SheafOfModules
 
 /-- A colimiting cofan over a constant family stays one after reindexing the index type along an
 equivalence. -/
-private noncomputable def isColimitCofanOfEquiv {D : Type*} [Category D] {β γ : Type*} {A P : D}
+private noncomputable def _root_.Stacks.SheafOfModules.isColimitCofanOfEquiv {D : Type*} [Category D] {β γ : Type*} {A P : D}
     (q : γ ≃ β) (inj : ∀ _ : β, A ⟶ P)
     (h : IsColimit (Cofan.mk (f := fun _ : β => A) P inj)) :
     IsColimit (Cofan.mk (f := fun _ : γ => A) P fun i => inj (q i)) := by
@@ -100,12 +100,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {S : Sheaf J
 
 /-- A functor preserving colimits carries the free cofan on `I` to a colimiting cofan, which stays
 colimiting after reindexing along an equivalence. -/
-private theorem nonempty_isColimit_map_freeCofan_of_equiv {D : Type*} [Category D]
+private theorem _root_.Stacks.SheafOfModules.nonempty_isColimit_map_freeCofan_of_equiv {D : Type*} [Category D]
     (U : SheafOfModules.{m} S ⥤ D)
     [PreservesColimitsOfSize.{m, m} U] {γ : Type*} (I : Type m) (q : γ ≃ I) :
     Nonempty (IsColimit (Cofan.mk (f := fun _ : γ => U.obj (unit S)) (U.obj (free I))
       fun i => U.map ((freeCofan I).inj (q i)))) :=
-  ⟨isColimitCofanOfEquiv q (fun i => U.map ((freeCofan I).inj i))
+  ⟨Stacks.SheafOfModules.isColimitCofanOfEquiv q (fun i => U.map ((freeCofan I).inj i))
     ((Cofan.isColimitMapCoconeEquiv U _ (freeCofan I))
       (isColimitOfPreserves U (isColimitFreeCofan I)))⟩
 
@@ -114,28 +114,28 @@ A sheaf of modules presented as the cokernel of a map between free modules on fi
 is the cokernel of a map between finite coproducts of copies of the structure sheaf, in the sense
 of Stacks 03DE(7): the universe lift of the sections carries both colimits to colimits of the
 same shape, and the finite index types are reindexed along `ULift`. -/
-theorem HasFiniteGlobalPresentation.of_presentation' {M : SheafOfModules.{m} S}
-    (p : M.Presentation) (hp : p.IsFinite) : M.HasFiniteGlobalPresentation := by
+theorem _root_.Stacks.SheafOfModules.HasFiniteGlobalPresentation.of_presentation' {M : SheafOfModules.{m} S}
+    (p : M.Presentation) (hp : p.IsFinite) : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M) := by
   have hgen : Finite p.generators.I := hp.isFiniteType_generators.finite
   have hrel : Finite p.relations.I := hp.isFiniteType_relations.finite
   obtain ⟨n, ⟨eg⟩⟩ := Finite.exists_equiv_fin p.generators.I
   obtain ⟨k, ⟨er⟩⟩ := Finite.exists_equiv_fin p.relations.I
   let : HasSheafify J AddCommGrpCat.{m} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let : HasSheafify J AddCommGrpCat.{max u v m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max u v m} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
-  let U := uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
+  let U := Stacks.SheafOfModules.uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
   have hU : PreservesColimitsOfSize.{m, m} U :=
-    uliftForPresentationFunctor_preservesColimits.{u, v, m, m, max u v m} (R := S)
+    Stacks.SheafOfModules.uliftForPresentationFunctor_preservesColimits.{u, v, m, m, max u v m} (R := S)
   have := hU
   have : PreservesColimitsOfSize.{0, 0} U := preservesColimitsOfSize_shrink U
   have : U.PreservesZeroMorphisms :=
-    preservesZeroMorphisms_uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
+    Stacks.SheafOfModules.preservesZeroMorphisms_uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
   have hcok := isColimitCoforkMapOfIsColimit' U _ p.isColimit
-  obtain ⟨hP⟩ := nonempty_isColimit_map_freeCofan_of_equiv U p.generators.I eg.symm
-  obtain ⟨hQ⟩ := nonempty_isColimit_map_freeCofan_of_equiv U p.relations.I er.symm
+  obtain ⟨hP⟩ := Stacks.SheafOfModules.nonempty_isColimit_map_freeCofan_of_equiv U p.generators.I eg.symm
+  obtain ⟨hQ⟩ := Stacks.SheafOfModules.nonempty_isColimit_map_freeCofan_of_equiv U p.relations.I er.symm
   exact ⟨n, k, U.obj (freeCofan p.generators.I).pt, U.obj (freeCofan p.relations.I).pt,
     (fun i => U.map ((freeCofan p.generators.I).inj (eg.symm i))),
     (fun i => U.map ((freeCofan p.relations.I).inj (er.symm i))),
@@ -148,27 +148,27 @@ The universe lift of the sections is full and faithful and preserves colimits, s
 presenting coproducts of the given finite global presentation are identified with the lifts of
 the free modules on the lifted finite index types, the two presenting morphisms come from
 morphisms of those free modules, and the cokernel property descends. -/
-theorem exists_isFinite_presentation_of_hasFiniteGlobalPresentation'
-    {M : SheafOfModules.{m} S} (h : M.HasFiniteGlobalPresentation) :
+theorem _root_.Stacks.SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation'
+    {M : SheafOfModules.{m} S} (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M)) :
     ∃ p : M.Presentation, p.IsFinite := by
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := h
   let : HasSheafify J AddCommGrpCat.{m} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let : HasSheafify J AddCommGrpCat.{max u v m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max u v m} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
-  let U := uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
+  let U := Stacks.SheafOfModules.uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
   have hU : PreservesColimitsOfSize.{m, m} U :=
-    uliftForPresentationFunctor_preservesColimits.{u, v, m, m, max u v m} (R := S)
+    Stacks.SheafOfModules.uliftForPresentationFunctor_preservesColimits.{u, v, m, m, max u v m} (R := S)
   have := hU
   have : PreservesColimitsOfSize.{0, 0} U := preservesColimitsOfSize_shrink U
   have : U.PreservesZeroMorphisms :=
-    preservesZeroMorphisms_uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
-  have : U.Full := full_uliftForPresentationFunctor S
-  have : U.Faithful := faithful_uliftForPresentationFunctor S
-  obtain ⟨hPd⟩ := nonempty_isColimit_map_freeCofan_of_equiv U (ULift.{m} (Fin n)) Equiv.ulift.symm
-  obtain ⟨hQd⟩ := nonempty_isColimit_map_freeCofan_of_equiv U (ULift.{m} (Fin k)) Equiv.ulift.symm
+    Stacks.SheafOfModules.preservesZeroMorphisms_uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
+  have : U.Full := Stacks.SheafOfModules.full_uliftForPresentationFunctor S
+  have : U.Faithful := Stacks.SheafOfModules.faithful_uliftForPresentationFunctor S
+  obtain ⟨hPd⟩ := Stacks.SheafOfModules.nonempty_isColimit_map_freeCofan_of_equiv U (ULift.{m} (Fin n)) Equiv.ulift.symm
+  obtain ⟨hQd⟩ := Stacks.SheafOfModules.nonempty_isColimit_map_freeCofan_of_equiv U (ULift.{m} (Fin k)) Equiv.ulift.symm
   obtain ⟨eP⟩ : Nonempty (U.obj (free (ULift.{m} (Fin n))) ≅ P) :=
     ⟨hPd.coconePointUniqueUpToIso hP⟩
   obtain ⟨eQ⟩ : Nonempty (U.obj (free (ULift.{m} (Fin k))) ≅ Q) :=
@@ -242,29 +242,29 @@ has a finite global presentation: by hypothesis every object of the site is cove
 objects, so that family covers the final object, and on each of its members
 `SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation'` supplies a finite
 presentation. -/
-theorem isFinitePresentation_of_isFinitePresentationOnSite'
+theorem _root_.Stacks.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite'
     [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{m}]
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{m}]
-    (M : SheafOfModules.{m} S) (hM : M.IsFinitePresentationOnSite) :
+    (M : SheafOfModules.{m} S) (hM : (Stacks.SheafOfModules.IsFinitePresentationOnSite M)) :
     M.IsFinitePresentation := by
   rw [Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_finite_presentations]
-  refine ⟨{V : C | (M.over V).HasFiniteGlobalPresentation}, fun i => i.val, ?_, fun i => ?_⟩
+  refine ⟨{V : C | (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over V))}, fun i => i.val, ?_, fun i => ?_⟩
   · intro W
     obtain ⟨I, V, f, hV, hp⟩ := hM.locally_hasFiniteGlobalPresentation W
     have hRange : Set.range V ⊆
-        Set.range (fun i : {V : C | (M.over V).HasFiniteGlobalPresentation} => i.val) := by
+        Set.range (fun i : {V : C | (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over V))} => i.val) := by
       rintro x ⟨i, rfl⟩
       exact ⟨⟨V i, hp i⟩, rfl⟩
     exact J.superset_covering
       ((Sieve.ofArrows_le_ofObjects V f).trans (Sieve.ofObjects_mono hRange)) hV
-  · exact exists_isFinite_presentation_of_hasFiniteGlobalPresentation' (M :=
+  · exact Stacks.SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation' (M :=
       M.over i.val) i.property
 
 end SheafOfModules
 
 namespace Stacks.Sheaves.FinitePresentation
 
-open AlgebraicGeometry Stacks.Sheaves.PresentationTransport
+open _root_.AlgebraicGeometry Stacks.Sheaves.PresentationTransport
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 
 universe v' u' w
@@ -283,7 +283,7 @@ the two ends differ, and they are the comparison of the two renderings of Stacks
 `SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite'` to enter and
 `SheafOfModules.HasFiniteGlobalPresentation.of_presentation'` to leave. -/
 theorem pullbackModules_isFinitePresentationOnSite
-    {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+    {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -298,8 +298,8 @@ theorem pullbackModules_isFinitePresentationOnSite
     [∀ Z : X.C, (X.J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     [∀ Z : Y.C, (Y.J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (f : RingedToposHom X Y) (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsFinitePresentationOnSite) :
-    ((f.pullbackModules).obj F).IsFinitePresentationOnSite := by
+    (hF : (Stacks.SheafOfModules.IsFinitePresentationOnSite F)) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite ((f.pullbackModules).obj F)) := by
   have hFP : F.IsFinitePresentation :=
     SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' F hF
   have := hFP

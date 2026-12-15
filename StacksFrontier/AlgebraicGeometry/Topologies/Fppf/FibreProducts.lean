@@ -54,11 +54,13 @@ to schemes follows from preservation by each factor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being of size below a cardinal cutoff is invariant under isomorphism of schemes. -/
 public instance schemeSizeBelow_isClosedUnderIsomorphisms (κ : Cardinal.{u}) :
@@ -79,17 +81,17 @@ public instance schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan (κ : C
     WidePullbackShape.functorExt (Iso.refl _)
       (fun j => eqToIso (by cases j <;> rfl)) (fun j => by cases j <;> simp [cospan, f, g])
   let w := (WidePullbackShape.diagramIsoWideCospan F).trans w'
-  have hpull : (limit (cospan f g)).size < κ := by
-    change (pullback f g).size < κ
+  have hpull : (AlgebraicGeometry.Scheme.size (limit (cospan f g))) < κ := by
+    change (AlgebraicGeometry.Scheme.size (pullback f g)) < κ
     exact Scheme.size_pullback_lt f g (hF WalkingCospan.left)
       (hF WalkingCospan.right)
-  change (limit F).size < κ
+  change (AlgebraicGeometry.Scheme.size (limit F)) < κ
   exact (Scheme.size_congr (HasLimit.isoOfNatIso w)).trans_lt hpull
 
 add_to_stacks 021U "closure of size-bounded schemes under fibre products"
   schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan
 
-variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying category of a big fppf site admits fibre products. -/
 @[stacks 021U "fibre products in the big fppf site"]
@@ -125,13 +127,13 @@ private noncomputable instance createsPullbacks_bigAffineFppfInclusion :
   CreatesLimit := fun {F} => by
     let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
     let D := F ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS
-    letI (j : WalkingCospan) : IsAffine (G.obj (D.obj j)) := (F.obj j).property
+    letI (j : WalkingCospan) : AlgebraicGeometry.IsAffine (G.obj (D.obj j)) := (F.obj j).property
     let t := pullback.cone (D.map WalkingCospan.Hom.inl) (D.map WalkingCospan.Hom.inr)
     exact createsLimitFullSubcategoryInclusion' F
       ((IsLimit.postcomposeInvEquiv (diagramIsoCospan D) t).symm (limit.isLimit _)) (by
       let e := PreservesPullback.iso G (D.map WalkingCospan.Hom.inl)
         (D.map WalkingCospan.Hom.inr)
-      exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
+      exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
 
 /-- The category of affine objects in the big fppf category over `S` admits fibre products. -/
 @[stacks 021U "fibre products in the big affine fppf site"]
@@ -154,3 +156,4 @@ public instance hasBinaryProducts_bigFppfOver :
   hasBinaryProducts_of_hasTerminal_and_pullbacks _
 
 end AlgebraicGeometry
+end Stacks

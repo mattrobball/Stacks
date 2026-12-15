@@ -22,7 +22,8 @@ thickening, and the description of the map `ℐ₂ ⟶ ℐ₁` of a morphism of 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -313,3 +314,4 @@ theorem modulePushforwardComp_eqToHom_naturality {A B C D : RingedSpace.{u, u}} 
 end Units
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

@@ -17,9 +17,10 @@ This module states strengthened forms, under primed names, of declarations of
 results on the same subject.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -28,8 +29,9 @@ namespace TopologicalRing
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs this library does not carry -/
 
@@ -85,3 +87,4 @@ theorem isLocallyOfFiniteType_of_isRigEtale' {X Y : FppfSheaf B S hS} (f : X ⟶
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

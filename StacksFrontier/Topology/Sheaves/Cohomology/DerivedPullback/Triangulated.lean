@@ -93,7 +93,7 @@ private copies, is a dedup target; it is not done here because it would rewrite 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace RingedSpaceModuleAdjunction
+open TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.KFlatDerivedPullback
 
@@ -170,7 +170,7 @@ theorem isIso_derivedPullbackComparison_app_of_isKFlat
     (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (hK : IsKFlat Y K) :
     IsIso ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app K) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (IsKFlat Y) (hasResolutions_isKFlat Y)
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy f)
@@ -192,22 +192,22 @@ is exactly the input of `CategoryTheory.Functor.isTriangulated_of_rightExtension
 instance derivedPullback_isTriangulated :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).IsTriangulated := by
   have hP := hasResolutions_isKFlat Y
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
       (IsKFlat Y)).HasLeftResolutions := fun M => by
     obtain ⟨K, hK, s, hs⟩ := hP M
     exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (IsKFlat Y)
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (IsKFlat Y)
   have : ((IsKFlat Y).ι ⋙ DerivedCategory.Qh).IsLocalization
       ((HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y))
         (ComplexShape.up ℤ)).inverseImage (IsKFlat Y).ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
         (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
         (IsKFlat Y)) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions

@@ -195,7 +195,7 @@ open Stacks.RelativeVeryAmple (tensorModules tensorModulesMapIso pullbackTensorM
 open Stacks.SheafOfModules (tensorSheafAssociator tensorLeftFunctorObjUnitIso)
 open Stacks.SheafOfModules.TensorPower (coherentMulIso tensorPowerReindex tensorSheafMapIso
   isEquivalence_tensorRightFunctor)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
 
 universe u t
 

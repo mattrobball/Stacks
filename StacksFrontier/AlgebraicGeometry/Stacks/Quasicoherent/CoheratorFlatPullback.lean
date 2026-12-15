@@ -58,18 +58,20 @@ adjunction map `Q_𝒴(𝓕) ⟶ 𝓕` has (**Stacks 0779**), that `f^*` keeps t
 * [Stacks Project, Tag 06WH](https://stacks.math.columbia.edu/tag/06WH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.isContinuous_inclusion' FlatFppf.isCocontinuous_inclusion'
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusions `i : QCoh ⊆ LQCoh^fbc` of **Stacks 0778** commute with the inverse images
 along a 1-morphism of algebraic stacks: both composites are the inverse image of modules,
@@ -190,3 +192,4 @@ theorem quasicoherentToLqcohFbc_map_lqcohFbcCoheratorPullbackComparison_app_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

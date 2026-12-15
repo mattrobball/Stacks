@@ -67,16 +67,18 @@ to one in such a universe.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf DerivedCategoryB
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf DerivedCategoryB
 
 universe w u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory derivedMonoidal
   derivedSymmetric
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Change of coefficient rings -/
 
@@ -87,7 +89,7 @@ variable {R S : Type (max (u + 1) w)} [CommRing R] [CommRing S] (f : R →+* S)
 /-- **`ε⁻¹` commutes with restriction of scalars**: both composites are left adjoint to
 coextension of scalars followed by `ε_*`. -/
 def etaleInverseImageCompRestrictScalarsIso :
-    Scheme.etaleInverseImage.{u, w} X S ⋙ restrictScalars (Scheme.ProEt.topology X) f ≅
+    Scheme.etaleInverseImage.{u, w} X S ⋙ restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f ≅
       restrictScalars X.smallEtaleTopology f ⋙ Scheme.etaleInverseImage.{u, w} X R :=
   restrictScalarsSheafPullbackIso f (Scheme.etaleInverseImageAdjunction.{w} X S)
     (Scheme.etaleInverseImageAdjunction.{w} X R)
@@ -98,9 +100,9 @@ variable {f}
 exactly when its restriction of scalars does.** If `F|_R ≅ ε⁻¹𝒢`, then `ε⁻¹ε_* F`, read over
 `R`, is `ε⁻¹ε_*ε⁻¹𝒢 ≅ ε⁻¹𝒢 ≅ F|_R`, and restriction of scalars is fully faithful. -/
 theorem etaleInverseImage_essImage_restrictScalars_iff (hf : Function.Surjective f)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S)) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S)) :
     (Scheme.etaleInverseImage.{u, w} X R).essImage
-        ((restrictScalars (Scheme.ProEt.topology X) f).obj F) ↔
+        ((restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f).obj F) ↔
       (Scheme.etaleInverseImage.{u, w} X S).essImage F := by
   refine ⟨fun ⟨G, ⟨e⟩⟩ => ?_, fun ⟨G, ⟨e⟩⟩ =>
     ⟨_, ⟨((etaleInverseImageCompRestrictScalarsIso.{w} f).app G).symm ≪≫
@@ -118,14 +120,14 @@ theorem etaleInverseImage_essImage_restrictScalars_iff (hf : Function.Surjective
 cohomology sheaves coming from `X_étale` exactly when its restriction of scalars is**:
 restriction of scalars commutes with cohomology and detects the vanishing of a sheaf. -/
 theorem derivedCategoryBPlus_essImage_restrictScalars_iff (hf : Function.Surjective f)
-    (L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))) :
+    (L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))) :
     derivedCategoryBPlus (Scheme.etaleInverseImage.{u, w} X R).essImage
-        ((restrictScalars (Scheme.ProEt.topology X) f).mapDerivedCategory.obj L) ↔
+        ((restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f).mapDerivedCategory.obj L) ↔
       derivedCategoryBPlus (Scheme.etaleInverseImage.{u, w} X S).essImage L := by
-  let ρ := restrictScalars (Scheme.ProEt.topology X) f
+  let ρ := restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f
   let e : ∀ i, (DerivedCategory.homologyFunctor _ i).obj (ρ.mapDerivedCategory.obj L) ≅
       ρ.obj ((DerivedCategory.homologyFunctor _ i).obj L) :=
-    fun i => (ρ.mapDerivedCategoryHomologyIso i).app L
+    fun i => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ρ i)).app L
   have hz : ∀ i, IsZero ((DerivedCategory.homologyFunctor _ i).obj (ρ.mapDerivedCategory.obj L)) ↔
       IsZero ((DerivedCategory.homologyFunctor _ i).obj L) := fun i =>
     ⟨fun h => isZero_of_isZero_restrictScalars_obj f (h.of_iso (e i).symm),
@@ -157,17 +159,17 @@ bounded below with cohomology sheaves coming from `X_étale`: it is `M ⊗_{Λ/I
 read over `Λ`, which is bounded below by the Tor amplitude, and `ε⁻¹` commutes with the derived
 tensor product by the constant sheaf `M`, which comes from `X_étale`. -/
 theorem derivedCategoryBPlus_essImage_tensor_of_isTorsionBySet
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (a : ℤ)
     (h₁ : (Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I)).mapDerivedCategory.essImage
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K))
-    (h₂ : HasTorAmplitude (J := Scheme.ProEt.topology X)
+    (h₂ : HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) (Set.Ici a))
     (M : ModuleCat.{max (u + 1) w} Λ) (hkill : Module.IsTorsionBySet Λ M I) :
     derivedCategoryBPlus (Scheme.etaleInverseImage.{u, w} X Λ).essImage
       ((DerivedCategory.singleFunctor _ 0).obj
-        ((constantSheaf (Scheme.ProEt.topology X) _).obj M) ⊗ K) := by
-  let J := Scheme.ProEt.topology X
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj M) ⊗ K) := by
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let π := Ideal.Quotient.mk I
   let ρ := restrictScalars J π
   let K₁ := (derivedExtendScalars J π).obj K
@@ -196,7 +198,7 @@ theorem derivedCategoryBPlus_essImage_tensor_of_isTorsionBySet
     ((DerivedCategory.homologyFunctor _ i).mapIso (β_ L₁ K₁))⟩, fun i => ?_⟩
   -- the cohomology sheaves of `M ⊗_{Λ/I}^L K₁` come from `X_étale`
   obtain ⟨N, ⟨eN⟩⟩ := h₁
-  let G := X.etaleToProetale
+  let G := (Scheme.etaleToProetale X)
   have : RepresentablyFlat G := flat_of_preservesFiniteLimits _
   have (V : X.ProEtᵒᵖ) : IsFiltered (CostructuredArrow G.op V) :=
     IsFiltered.of_equivalence (structuredArrowOpEquivalence G (Opposite.unop V))
@@ -229,34 +231,34 @@ theorem derivedCategoryBPlus_essImage_tensor_of_isTorsionBySet
 `[a, ∞)`, then `Λ/Iⁿ ⊗_Λ^L K` is bounded below with cohomology sheaves coming from `X_étale`, for
 every `n`. -/
 theorem derivedCategoryBPlus_essImage_tensor_quotient_pow
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (a : ℤ)
     (h₁ : (Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I)).mapDerivedCategory.essImage
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K))
-    (h₂ : HasTorAmplitude (J := Scheme.ProEt.topology X)
+    (h₂ : HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) (Set.Ici a))
     (n : ℕ) :
     derivedCategoryBPlus (Scheme.etaleInverseImage.{u, w} X Λ).essImage
       ((DerivedCategory.singleFunctor _ 0).obj
-        ((constantSheaf (Scheme.ProEt.topology X) _).obj (ModuleCat.of Λ (Λ ⧸ I ^ n))) ⊗ K) := by
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj (ModuleCat.of Λ (Λ ⧸ I ^ n))) ⊗ K) := by
   have hB := isWeakSerre_etaleInverseImage_essImage.{w} (X := X) Λ
-  obtain ⟨s, hs⟩ := exists_commShift_isTriangulated_tensorRight (Scheme.ProEt.topology X) Λ K
+  obtain ⟨s, hs⟩ := exists_commShift_isTriangulated_tensorRight (AlgebraicGeometry.Scheme.ProEt.topology X) Λ K
   let := s
   induction n with
   | zero =>
     have : Subsingleton (Λ ⧸ I ^ 0) :=
       Ideal.Quotient.subsingleton_iff.2 (by rw [pow_zero, Ideal.one_eq_top])
     have hz : IsZero ((DerivedCategory.singleFunctor _ 0).obj
-        ((constantSheaf (Scheme.ProEt.topology X) _).obj
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj
           (ModuleCat.of Λ (Λ ⧸ I ^ 0))) ⊗ K) :=
-      (tensorRight K).map_isZero (Functor.map_isZero _ (Functor.map_isZero _
+      (MonoidalCategory.tensorRight K).map_isZero (Functor.map_isZero _ (Functor.map_isZero _
         (@ModuleCat.isZero_of_subsingleton _ _ _ this)))
     exact ⟨isBoundedBelow_of_isZero hz, fun i =>
       zero_mem_of_isWeakSerre _ hB _ ((DerivedCategory.homologyFunctor _ i).map_isZero hz)⟩
   | succ n ih =>
     obtain ⟨_, _, _, hT⟩ := Stacks.ConstantSheaf.exists_distTriang_map_singleTriangle
-      (tensorRight K) ((Stacks.ConstantSheaf.idealPowShortComplex Λ I n).map
-        (constantSheaf (Scheme.ProEt.topology X) _))
+      (MonoidalCategory.tensorRight K) ((Stacks.ConstantSheaf.idealPowShortComplex Λ I n).map
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _))
       ((Stacks.ConstantSheaf.shortExact_idealPowShortComplex Λ I n).map_of_exact _)
     have h := derivedCategoryBPlus_essImage_tensor_of_isTorsionBySet I K a h₁ h₂ _
       (fun x a => Stacks.ConstantSheaf.smul_eq_zero_idealPowSuccQuot Λ I n a a.property x)
@@ -276,23 +278,23 @@ sheaf of modules `F`. -/
 @[stacks 09B2]
 theorem essImage_mapDerivedCategory_and_hasTorAmplitude_derivedExtendScalars
     [IsNoetherianRing Λ]
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (a : ℤ)
     (h₁ : (Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I)).mapDerivedCategory.essImage
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K))
-    (h₂ : HasTorAmplitude (J := Scheme.ProEt.topology X)
+    (h₂ : HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) (Set.Ici a))
     (n : ℕ) :
     (Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I ^ n)).mapDerivedCategory.essImage
         ((derivedExtendScalars _ (Ideal.Quotient.mk (I ^ n))).obj K) ∧
-      HasTorAmplitude (J := Scheme.ProEt.topology X)
+      HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
         ((derivedExtendScalars _ (Ideal.Quotient.mk (I ^ n))).obj K)
         (Set.Ici a) := by
   have hn := h₂.derivedExtendScalars_pow I (IsNoetherian.noetherian I) n
   refine ⟨?_, hn⟩
   obtain ⟨e⟩ := nonempty_restrictScalars_derivedExtendScalars_iso (Ideal.Quotient.mk (I ^ n)) K
   let e' := e ≪≫ ((DerivedCategory.singleFunctor _ 0).mapIso
-    ((constantSheaf (Scheme.ProEt.topology X) _).mapIso
+    ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).mapIso
       (ModuleCat.restrictScalarsAlgebraMapIso (R := Λ) (ModuleCat.of (Λ ⧸ I ^ n) (Λ ⧸ I ^ n))))
     ⊗ᵢ Iso.refl K)
   have h := (derivedCategoryBPlus_isClosedUnderIsomorphisms _
@@ -307,3 +309,4 @@ theorem essImage_mapDerivedCategory_and_hasTorAmplitude_derivedExtendScalars
 end Reduction
 
 end AlgebraicGeometry.ProEtale
+end Stacks

@@ -36,6 +36,7 @@ is.
 * [Stacks Project, Tag 04L1](https://stacks.math.columbia.edu/tag/04L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,12 +44,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme over a field is a variety when it is integral and its structure morphism is
 separated and of finite type. -/
 @[stacks 020D, stacks 03RE "the variety clause"]
-class IsVariety (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : Prop
-    extends IsIntegral X, IsSeparated f, LocallyOfFiniteType f, QuasiCompact f
+class IsVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop
+    extends AlgebraicGeometry.IsIntegral X, AlgebraicGeometry.IsSeparated f, AlgebraicGeometry.LocallyOfFiniteType f, AlgebraicGeometry.QuasiCompact f
 
 add_to_stacks 04L1 "affine_variety_2" AlgebraicGeometry.IsAffine
 add_to_ega "I 1.7.1" AlgebraicGeometry.IsAffine
@@ -56,43 +58,44 @@ add_to_ega "I 1.7.1" AlgebraicGeometry.IsAffine
 /-- A variety over a field is proper when its structure morphism to the spectrum of the field
 is proper. -/
 @[stacks 04L1 "proper_variety"]
-class IsProperVariety (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop
-    extends IsVariety k f, IsProper f
+class IsProperVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop
+    extends IsVariety k f, AlgebraicGeometry.IsProper f
 
 /-- A proper variety is exactly a variety whose structure morphism is proper. -/
-theorem isProperVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    IsProperVariety k f ↔ IsVariety k f ∧ IsProper f :=
+theorem isProperVariety_iff (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    IsProperVariety k f ↔ IsVariety k f ∧ AlgebraicGeometry.IsProper f :=
   ⟨fun h => ⟨h.toIsVariety, h.toIsProper⟩,
     fun ⟨_, _⟩ => IsProperVariety.mk⟩
 
 /-- For a variety, being a proper variety is equivalent to properness of its
 structure morphism. -/
 @[simp]
-theorem isProperVariety_iff_isProper (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
-    IsProperVariety k f ↔ IsProper f :=
+theorem isProperVariety_iff_isProper (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
+    IsProperVariety k f ↔ AlgebraicGeometry.IsProper f :=
   (isProperVariety_iff k f).trans (and_iff_right inferInstance)
 
 /-- A variety over a field is smooth when its structure morphism to the spectrum of the field
 is smooth. -/
 @[stacks 04L1 "smooth_variety"]
-class IsSmoothVariety (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop extends IsVariety k f, Smooth f
+class IsSmoothVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop extends IsVariety k f, AlgebraicGeometry.Smooth f
 
 /-- A smooth variety is exactly a variety whose structure morphism is smooth. -/
-public theorem isSmoothVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : IsSmoothVariety k f ↔ IsVariety k f ∧ Smooth f :=
+public theorem isSmoothVariety_iff (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : IsSmoothVariety k f ↔ IsVariety k f ∧ AlgebraicGeometry.Smooth f :=
   ⟨fun h => ⟨h.toIsVariety, h.toSmooth⟩, fun ⟨hv, hs⟩ => { toIsVariety := hv, toSmooth := hs }⟩
 
 /-- For a variety, being a smooth variety is equivalent to smoothness of its
 structure morphism. -/
 @[simp]
-public theorem isSmoothVariety_iff_smooth (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] : IsSmoothVariety k f ↔ Smooth f :=
+public theorem isSmoothVariety_iff_smooth (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] : IsSmoothVariety k f ↔ AlgebraicGeometry.Smooth f :=
   ⟨fun h => h.toSmooth, fun hs => { toIsVariety := inferInstance, toSmooth := hs }⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

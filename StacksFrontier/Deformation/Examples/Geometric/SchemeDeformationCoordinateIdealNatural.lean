@@ -31,9 +31,10 @@ naturality behind the `k`-linear form of the second display of [Stacks Project, 
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -113,7 +114,7 @@ theorem coordIdealSheafIso_hom_app_top
   set f := SheafOfModules.unitToPushforwardObjUnit
     (RingedSpaceModuleAdjunction.structureSheafHom
       (residueSpecMap (coordBase (Λ := Λ) V)).toLRSHom.toShHom)
-  set F := SheafOfModules.evaluation
+  set F := _root_.SheafOfModules.evaluation
     (structureSheafRing (baseSpec (coordBase (Λ := Λ) V)).toRingedSpace) (op ⊤)
   have hF : F.PreservesZeroMorphisms := ⟨fun _ _ ↦ rfl⟩
   have h1 := ModuleCat.kernelIsoKer_hom_ker_subtype_apply (F.map f)
@@ -201,7 +202,7 @@ theorem baseChangeIdealMap_coordPulledIdealIso (X : Over (Spec (CommRingCat.of k
         (residueSpecMap_toShHom_comp_baseSpecMap
           ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g)) ≫
         (coordPulledIdealIso (Λ := Λ) W X).hom =
-      (coordPulledIdealIso (Λ := Λ) V X).hom ≫ (coefficientSheafFunctor X.hom).map g := by
+      (coordPulledIdealIso (Λ := Λ) V X).hom ≫ (AlgebraicGeometry.coefficientSheafFunctor X.hom).map g := by
   have e2 := (Stacks.ProjectiveBundleQuotients.pullbackIso X.hom).inv.naturality (tildeCoeffMap g)
   change (modulePullback X.hom.toLRSHom.toShHom).map (baseChangeIdealMapOnBase _
       (residueSpecMap_toShHom_comp_baseSpecMap
@@ -221,3 +222,4 @@ theorem baseChangeIdealMap_coordPulledIdealIso (X : Over (Spec (CommRingCat.of k
 end Deformation.Examples
 
 end
+end Stacks

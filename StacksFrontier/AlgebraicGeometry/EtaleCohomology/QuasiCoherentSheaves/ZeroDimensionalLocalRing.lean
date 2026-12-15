@@ -539,13 +539,13 @@ private noncomputable def presentation_of_isSeparator
 
 /-- Every slice of the small étale site of `S` is essentially `u`-small, the site itself
 being so. -/
-public instance essentiallySmallOverSmallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public instance essentiallySmallOverSmallEtale (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicGeometry.SmallEtale B S hS) :
     EssentiallySmall.{u} (Over X) :=
   CostructuredArrow.essentiallySmall (S := 𝟭 (AlgebraicGeometry.SmallEtale B S hS)) (T := X)
 
 /-- Abelian presheaves on a slice of the small étale site of `S` have a sheafification. -/
-public instance hasWeakSheafifyOverSmallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public instance hasWeakSheafifyOverSmallEtale (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicGeometry.SmallEtale B S hS) :
     HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B S hS).over X)
       AddCommGrpCat.{u} :=
@@ -555,7 +555,7 @@ public instance hasWeakSheafifyOverSmallEtale (B : BigEtaleSite.{u}) (S : Scheme
 
 /-- Weak equivalences of abelian presheaves on a slice of the small étale site of `S` are the
 locally bijective maps. -/
-public instance wEqualsLocallyBijectiveOverSmallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public instance wEqualsLocallyBijectiveOverSmallEtale (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicGeometry.SmallEtale B S hS) :
     ((AlgebraicGeometry.SmallEtale.topology B S hS).over X).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
@@ -607,7 +607,7 @@ private lemma locallyQuasiFinite_of_etale
 private lemma smallEtale_discreteTopology
     (R : Type u) [CommRing R] [IsLocalRing R]
     (hdim : ringKrullDim R = 0)
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     (U : AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS) :
     DiscreteTopology ((AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).obj U) := by
   have : Subsingleton (Spec (.of R)) := baseSpectrum_subsingleton R hdim
@@ -675,7 +675,7 @@ private lemma finiteEtale_globalSections_of_affine
 private noncomputable def finiteEtaleSpec
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     [Module.Finite R A] [Algebra.Etale R A]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R))) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R))) :
     AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS := by
   let f : Spec (.of A) ⟶ Spec (.of R) :=
     Spec.map (CommRingCat.ofHom (algebraMap R A))
@@ -689,7 +689,7 @@ private noncomputable def finiteEtaleSpec
       (CommRingCat.ofHom (algebraMap R A))).mpr
       (RingHom.finite_algebraMap.mpr inferInstance)
   let hA : B.Contains (Spec (.of A)) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
   let g : B.obj (Spec (.of A)) hA ⟶ B.obj (Spec (.of R)) hS :=
     ObjectProperty.homMk f
   refine ⟨Over.mk g, ?_⟩
@@ -702,7 +702,7 @@ private noncomputable def finiteEtaleSpecMap
     [Algebra R A] [Algebra R T]
     [Module.Finite R A] [Algebra.Etale R A]
     [Module.Finite R T] [Algebra.Etale R T]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     (φ : A →ₐ[R] T) :
     finiteEtaleSpec R T B hS ⟶ finiteEtaleSpec R A B hS := by
   let p : (finiteEtaleSpec R T B hS).obj.left ⟶
@@ -722,7 +722,7 @@ private noncomputable def finiteEtaleSpecMap
 private lemma finiteEtaleSpecMap_id
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     [Module.Finite R A] [Algebra.Etale R A]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R))) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R))) :
     finiteEtaleSpecMap R A A B hS (AlgHom.id R A) = 𝟙 _ := by
   apply (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map_injective
   change Spec.map (𝟙 (.of A)) = 𝟙 _
@@ -734,7 +734,7 @@ private lemma finiteEtaleSpecMap_comp
     [Module.Finite R A] [Algebra.Etale R A]
     [Module.Finite R D] [Algebra.Etale R D]
     [Module.Finite R E] [Algebra.Etale R E]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     (f : A →ₐ[R] D) (g : D →ₐ[R] E) :
     finiteEtaleSpecMap R D E B hS g ≫ finiteEtaleSpecMap R A D B hS f =
       finiteEtaleSpecMap R A E B hS (g.comp f) := by
@@ -746,7 +746,7 @@ private lemma finiteEtaleSpecMap_comp
 private noncomputable def finiteEtaleSpecAction
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     [Module.Finite R A] [Algebra.Etale R A]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     {G : Type*} [Group G] (ρ : G →* (A ≃ₐ[R] A)) :
     G →* Aut (op (finiteEtaleSpec R A B hS)) where
   toFun g := .of {
@@ -822,7 +822,7 @@ private lemma exists_galois_graph_point
   exact (congrArg (fun k : Spec (.of A) ⟶ Spec (.of (A ⊗[R] A)) ↦ k y) heq).trans hq
 
 private lemma smallEtale_generate_mem_of_etaleCovering
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : AlgebraicGeometry.SmallEtale B S hS)
     {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B S hS)
     (f : ∀ i, V i ⟶ T)
@@ -837,8 +837,8 @@ private lemma smallEtale_generate_mem_of_etaleCovering
   let T₀ := K.obj T
   let E : PreZeroHypercover.{u + 1} T₀ :=
     ⟨I, fun i ↦ K.obj (V i), fun i ↦ K.map (f i)⟩
-  have hE : IsEtaleCovering ⟨T₀, E⟩ := by
-    simpa [IsEtaleCovering, PreZeroHypercover.presieve₀_map,
+  have hE : AlgebraicGeometry.IsEtaleCovering ⟨T₀, E⟩ := by
+    simpa [AlgebraicGeometry.IsEtaleCovering, PreZeroHypercover.presieve₀_map,
       PreZeroHypercover.presieve₀, PreZeroHypercover.map, K, E,
       AlgebraicGeometry.SmallEtale.toScheme, AlgebraicGeometry.BigEtaleOver.toScheme, T₀] using h
   obtain ⟨⟨Wtarget, Wfamily⟩, hW, hTarget, hCE⟩ := B.exists_covering_rep ⟨T₀, E⟩ hE
@@ -878,7 +878,7 @@ private lemma smallEtale_generate_mem_of_etaleCovering
 private lemma smallEtale_exists_onePoint_cover
     (R : Type u) [CommRing R] [IsLocalRing R]
     (hdim : ringKrullDim R = 0)
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     (T : AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS) :
     ∃ (I : Type (u + 1))
       (V : I → AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS)
@@ -894,7 +894,7 @@ private lemma smallEtale_exists_onePoint_cover
   let V (i : ULift.{u + 1, u} X) :
       AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS := by
     let hs : B.Contains (O i.down).toScheme :=
-      Scheme.size_lt_of_isOpenImmersion (O i.down).ι T.obj.left.property
+      AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (O i.down).ι T.obj.left.property
     let g : B.obj (O i.down).toScheme hs ⟶ B.obj (Spec (.of R)) hS :=
       ObjectProperty.homMk ((O i.down).ι ≫ B.inclusion.map T.obj.hom)
     refine ⟨Over.mk g, ?_⟩
@@ -902,7 +902,7 @@ private lemma smallEtale_exists_onePoint_cover
     infer_instance
   let f (i : ULift.{u + 1, u} X) : V i ⟶ T := by
     let hs : B.Contains (O i.down).toScheme :=
-      Scheme.size_lt_of_isOpenImmersion (O i.down).ι T.obj.left.property
+      AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (O i.down).ι T.obj.left.property
     let p : B.obj (O i.down).toScheme hs ⟶ T.obj.left :=
       ObjectProperty.homMk (O i.down).ι
     exact ObjectProperty.homMk
@@ -924,7 +924,7 @@ private lemma smallEtale_exists_onePoint_cover
       exact (Set.subsingleton_singleton : Set.Subsingleton ({i.down} : Set X)).coe_sort
 
 private lemma smallEtale_ofArrows_mem_of_jointly_surjective
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {Y : AlgebraicGeometry.SmallEtale B S hS} {I : Type u}
     (X : I → AlgebraicGeometry.SmallEtale B S hS) (f : ∀ i, X i ⟶ Y)
     (h : ∀ y : (AlgebraicGeometry.SmallEtale.toScheme B S hS).obj Y,
@@ -952,7 +952,7 @@ private lemma smallEtale_ofArrows_mem_of_jointly_surjective
   exact (Sieve.mem_ofArrows_iff _ _ _).mpr ⟨i.down, a, rfl⟩
 
 private lemma smallEtaleOver_ofArrows_mem_of_jointly_surjective
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : AlgebraicGeometry.SmallEtale B S hS)
     {Y : Over T} {I : Type u} (X : I → Over T) (f : ∀ i, X i ⟶ Y)
     (h : ∀ y : (AlgebraicGeometry.SmallEtale.toScheme B S hS).obj Y.left,
@@ -963,7 +963,7 @@ private lemma smallEtaleOver_ofArrows_mem_of_jointly_surjective
     (fun i ↦ (X i).left) (fun i ↦ (f i).left) h
 
 private lemma smallEtaleOver_generate_singleton_mem_of_surjective
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : AlgebraicGeometry.SmallEtale B S hS)
     {Y W : Over T} (f : W ⟶ Y)
     (h : ∀ y : (AlgebraicGeometry.SmallEtale.toScheme B S hS).obj Y.left,
@@ -975,7 +975,7 @@ private lemma smallEtaleOver_generate_singleton_mem_of_surjective
       (fun _ : PUnit.{u + 1} ↦ W) (fun _ ↦ f) fun y ↦ ⟨PUnit.unit, h y⟩
 
 private lemma smallEtale_toScheme_to_final
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicGeometry.SmallEtale B S hS}
     (f : X ⟶ AlgebraicGeometry.SmallEtale.final B S hS) :
     (AlgebraicGeometry.SmallEtale.toScheme B S hS).map f = B.inclusion.map X.obj.hom := by
@@ -1011,7 +1011,7 @@ private lemma span_eq_top_of_fixedPoints_mem
 private lemma span_sections_finiteEtale_galois
     (R A : Type u) [CommRing R] [CommRing A] [Nontrivial A] [Algebra R A]
     [Module.Finite R A] [Algebra.Etale R A] [Subsingleton (Spec (.of R))]
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     {G : Type u} [Group G] [Finite G] (ρ : G →* (A ≃ₐ[R] A))
     (hc : Function.Bijective (actionTensorMap R A ρ))
     (F : SheafOfModules.{u} ((AlgebraicGeometry.SmallEtale.structureSheaf B (Spec (.of R)) hS).over
@@ -1140,7 +1140,7 @@ private lemma exists_galois_finiteEtale_extension_of_isLocalRing
 
 private lemma exists_cover_span_sections_of_onePoint
     (R : Type u) [CommRing R] [HenselianLocalRing R] (hdim : ringKrullDim R = 0)
-    (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of R)))
     (M : SheafOfModules.{u} ((AlgebraicGeometry.SmallEtale.structureSheaf B (Spec (.of R)) hS).over
       (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS)))
     (V : Over (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS))
@@ -1198,7 +1198,7 @@ quasi-coherent. -/
 @[stacks 0D1W]
 public theorem allModules_isQuasicoherent
     (R : Type u) [CommRing R] [IsLocalRing R] (hdim : ringKrullDim R = 0)
-    (B : BigEtaleSite.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hS : B.Contains (Spec (.of R)))
     (F : SheafOfModules.{u}
       (AlgebraicGeometry.SmallEtale.structureSheaf B (Spec (.of R)) hS)) :

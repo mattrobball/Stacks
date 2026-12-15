@@ -17,14 +17,14 @@ equivalent to zero for every `β` intersecting `α` properly, it suffices to tre
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsLocallyNoetherian X] [CompactSpace X] (hX : IsRegular X)
+  [IsLocallyNoetherian X] [CompactSpace X] (hX : AlgebraicGeometry.IsRegular X)
 
 /-- **Reduction to prime cycles in the second variable.** If `α · [z] ∈ R_m` for every point `z`
 of relative dimension `s` whose prime cycle meets `α` properly, then `α · β ∈ R_m` for every
@@ -32,13 +32,13 @@ of relative dimension `s` whose prime cycle meets `α` properly, then `α · β 
 theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_single [DecidableEq X] (m s : ℤ)
     (α : AlgebraicCycle X ℤ)
     (h : ∀ z : X, relativeDimension C.dimensionFunction p z = s →
-      AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z (1 : ℤ)) →
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z (1 : ℤ)) →
       torFormulaCycleIntersectionProduct C p hX m α
         (Function.locallyFinsuppWithin.single z (1 : ℤ)) ∈ ratCycles C p m)
-    (β : CycleGroup C p s) (hαβ : AlgebraicCycle.IntersectProperly α β.val) :
+    (β : CycleGroup C p s) (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α β.val) :
     torFormulaCycleIntersectionProduct C p hX m α β.val ∈ ratCycles C p m := by
   have hfin := finite_support_of_compactSpace β.val
-  rw [AlgebraicCycle.eq_sum_zsmul_single hfin]
+  rw [AlgebraicGeometry.AlgebraicCycle.eq_sum_zsmul_single hfin]
   change cycleIntersectionProductRightHom (torFormulaSubvarietyProductTotal C p hX m) α _ ∈ _
   rw [map_sum]
   refine AddSubgroup.sum_mem _ fun z hz => ?_

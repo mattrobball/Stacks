@@ -22,9 +22,10 @@ on the inverse image of the `j`-th basis section of `ℰ(V)` at the chart `U_V` 
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -33,6 +34,7 @@ attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
   AlgebraicGeometry.Space.CartesianChartFamily.site
@@ -40,12 +42,12 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
     AlgebraicGeometry.Space.CartesianChartFamily.siteToChart
   AlgebraicGeometry.BigFppfOver.siteMapOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)]
-    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [IsAffine (chartScheme V)]
+    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
   (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] in
@@ -60,13 +62,13 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
   (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] in
 /-- The ranges of the two spellings of the morphism of schemes of a morphism of the site. -/
 theorem range_schemeHom_left_eq_range_toScheme_map {T T' : BigFppfOver B S hS} (g : T ⟶ T') :
-    Set.range (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    Set.range (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
       g.left).base =
       Set.range ((BigFppfOver.toScheme B S hS).map g).base :=
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The open immersion `U ×_X V ⟶ 𝐏((ℰ ⊕ 𝒪)|_V)` lands in the complement of `𝐏(ℰ|_V)`. -/
 theorem range_chartBundleHomOfSite_affinePart_subset :
     Set.range (@chartBundleHomOfSite B S hS X (addUnit X.property E)
@@ -87,10 +89,10 @@ theorem range_chartBundleHomOfSite_affinePart_subset :
         (chartModuleMap (biprod.fst : addUnit X.property E ⟶ E) V)
         (epi_chartModuleMap biprod.fst biprod.inl biprod.inl_fst V) : Set _) :=
   ((range_schemeHom_left_eq_range_toScheme_map _).trans
-    ((range_affinePartOverChartToChartBundle E hr m).trans (Scheme.Opens.range_ι _))).le
+    ((range_affinePartOverChartToChartBundle E hr m).trans (AlgebraicGeometry.Scheme.Opens.range_ι _))).le
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The chart diagram `U_V ⟶ V` over `u`, in the spelling of the quotient readings. -/
 theorem affinePartChartOverChart_comm_site :
     (affinePartChartOverChart E hr m).obj.hom ≫
@@ -115,7 +117,7 @@ theorem affinePartChartOverChart_comm_site :
   affinePartChartOverChart_comm E hr m
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The identification `u^*𝒪_X ≅ 𝒪_U` through `ι^*𝒪_P` sends the inverse image of `1` at the
 chart `U_V` to `1`. -/
 theorem modulePullbackUnitCompIso_inv_comp_unitIso_chartSection_one :
@@ -165,7 +167,7 @@ theorem modulePullbackUnitCompIso_inv_comp_unitIso_chartSection_one :
       (presentationChart_projectiveCompletion_hom_comp E hr)
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The chart `U_V ⟶ V ⟶ X` is `U_V ⟶ U ⟶ X`, in the spelling of the quotient readings. -/
 theorem representedSpaceMap_affinePartChartToChartSite_comp :
     representedSpaceMap B S hS
@@ -196,7 +198,7 @@ theorem representedSpaceMap_affinePartChartToChartSite_comp :
   representedSpaceMap_affinePartOverChartToChart_comp E hr m
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The section `s : 𝒪_P ⟶ 𝒪_P(1)`, in the spelling of the projective bundle. -/
 theorem projectiveCompletionSectionHom_eq_bundle :
     projectiveCompletionSectionHom E hr =
@@ -215,7 +217,7 @@ theorem projectiveCompletionSectionHom_eq_bundle :
   with_reducible rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `s` is invertible on the affine part, in the spelling of the projective bundle. -/
 theorem isIso_modulePullback_projectiveCompletionAffinePartHom_sectionHom_bundle :
     IsIso ((modulePullback B S hS (projectiveCompletionAffinePartHomBundle E hr)).map
@@ -234,7 +236,7 @@ theorem isIso_modulePullback_projectiveCompletionAffinePartHom_sectionHom_bundle
   exact isIso_modulePullback_projectiveCompletionAffinePartHom_projectiveCompletionSectionHom E hr
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `AlgebraicGeometry.Space.chartUnitReadingIso` is the composite of `schemeReadingChartIso` and
 `restrictToChartSchemeUnitIso`. -/
 theorem chartUnitReadingIso_eq (W : SmallEtale B S hS X.obj) :
@@ -245,7 +247,7 @@ theorem chartUnitReadingIso_eq (W : SmallEtale B S hS X.obj) :
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The section `σ : 𝒪_V ⟶ (ℰ ⊕ 𝒪)|_V` of the split datum on a chart. -/
 theorem completionChartUnitSplitting_σ_eq :
     (completionChartUnitSplitting E V).σ =
@@ -260,7 +262,7 @@ theorem completionChartUnitSplitting_σ_eq :
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The section `σ' : ℰ|_V ⟶ (ℰ ⊕ 𝒪)|_V` of the split datum on a chart. -/
 theorem completionChartUnitSplitting_σ'_eq :
     (completionChartUnitSplitting E V).σ' =
@@ -369,7 +371,7 @@ theorem projectiveCompletionAffinePartQuotient_chartSection_eq_coordVector_site 
             (isQuasicoherentOnSite_addUnit hr)
       (isFiniteLocallyFreeOnSite_addUnit hr)).hom
     (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr)
-    (SheafOfModules.isQuasicoherentOnSite_unit _) biprod.inl
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) biprod.inl
     (addUnitInr X.property E : (SheafOfModules.unit (structureRingSheaf B S hS X) :
         Modules.{u, u} B S hS X.obj X.property) ⟶ addUnit X.property E)
     (affinePartChartOverChart E hr m) V
@@ -430,3 +432,4 @@ theorem projectiveCompletionAffinePartQuotient_chartSection_eq_coordVector_site 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

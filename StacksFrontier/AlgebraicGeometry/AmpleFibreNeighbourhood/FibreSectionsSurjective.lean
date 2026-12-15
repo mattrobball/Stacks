@@ -101,12 +101,12 @@ Naturality of `AlgebraicGeometry.pullbackGlobalSections` in the module
 (`AlgebraicGeometry.pullbackGlobalSections_natural`) conjugates the two maps by the isomorphism
 on sections upstairs and its pullback downstairs. -/
 theorem surjective_pullbackGlobalSections_congr {P Q : Scheme.{u}} (i : P ⟶ Q) {N N' : Q.Modules}
-    (e : N ≅ N') (h : Function.Surjective (pullbackGlobalSections i N)) :
-    Function.Surjective (pullbackGlobalSections i N') := by
+    (e : N ≅ N') (h : Function.Surjective (AlgebraicGeometry.pullbackGlobalSections i N)) :
+    Function.Surjective (AlgebraicGeometry.pullbackGlobalSections i N') := by
   intro z
   obtain ⟨w, hw⟩ := h (((Scheme.Modules.pullback i).map e.inv).app ⊤ z)
   refine ⟨e.hom.app ⊤ w, ?_⟩
-  rw [pullbackGlobalSections_natural i e.hom w, hw]
+  rw [AlgebraicGeometry.pullbackGlobalSections_natural i e.hom w, hw]
   have hcomp : ((Scheme.Modules.pullback i).map e.inv ≫
       (Scheme.Modules.pullback i).map e.hom) = 𝟙 _ := by
     rw [← Functor.map_comp, e.inv_hom_id]
@@ -131,14 +131,14 @@ theorem exists_surjective_pullbackGlobalSections_baseFibre
         (baseIdealSheaf A (IsLocalRing.maximalIdeal A) (pullback.snd f c)).subschemeι
         (pullbackModule (pullback.fst f c) L))) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      Function.Surjective (pullbackGlobalSections
+      Function.Surjective (AlgebraicGeometry.pullbackGlobalSections
         (baseIdealSheaf A (IsLocalRing.maximalIdeal A) (pullback.snd f c)).subschemeι
         (pullbackModule (pullback.fst f c) (tensorPowModule X L d))) := by
   have : IsLocallyNoetherian (Limits.pullback f c) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f c)
   have : IsInvertibleModule (Limits.pullback f c) (pullbackModule (pullback.fst f c) L) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback _ L
-  have : (unitModule (Limits.pullback f c)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule (Limits.pullback f c))) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit _
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.Cohomology.FormalFunctions.exists_surjective_fibreCohomology_twistModule
@@ -167,7 +167,7 @@ theorem exists_surjective_pullbackGlobalSections_stalkFibre
     (L : X.Modules) [IsInvertibleModule X L] (y : S)
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      Function.Surjective (pullbackGlobalSections
+      Function.Surjective (AlgebraicGeometry.pullbackGlobalSections
         (stalkBaseChangeFibreIdeal f y).subschemeι
         (pullbackModule (pullback.fst f (S.fromSpecStalk y)) (tensorPowModule X L d))) :=
   exists_surjective_pullbackGlobalSections_baseFibre f ↥(S.presheaf.stalk y)

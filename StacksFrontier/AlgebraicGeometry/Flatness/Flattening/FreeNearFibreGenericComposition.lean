@@ -69,9 +69,10 @@ into flatness over the base there.
 * [Stacks Project, Tag 0811](https://stacks.math.columbia.edu/tag/0811)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -132,7 +133,7 @@ private def pullbackIsoFreeOfOverIso {X : Scheme.{u}} (M : X.Modules) (V : X.Ope
     (Scheme.Modules.pullback V.ι).obj M ≅ SheafOfModules.free.{u} I :=
   ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫
     (Stacks.AlgebraicGeometry.IrreducibleDevissage.restrictFunctorIsoOfOverIso V I M e).symm ≪≫
-      _root_.restrictFunctor_obj_free_iso V.ι I
+      restrictFunctor_obj_free_iso V.ι I
 
 /-- A module whose pullback along an open immersion `k` is free of finite rank is free of that
 rank on the image open of `k`. -/
@@ -325,7 +326,7 @@ with the strict transform in `J` of the strict transform in `I`, and
 `AlgebraicGeometry.freeNearFibreGeneric_strictTransformSheaf` handles the latter. Geometric
 integrality of `f` is not used; see the implementation notes. -/
 theorem freeNearFibreGeneric_strictTransformSheaf_comp_blowUp {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [GeometricallyIntegral f] (I K : S.IdealSheafData)
+    [Flat f] [AlgebraicGeometry.GeometricallyIntegral f] (I K : S.IdealSheafData)
     (J : (AlgebraicGeometry.blowUp I).IdealSheafData)
     (hK : K.supportSet = I.supportSet ∪
       (AlgebraicGeometry.blowUpToBase I).base '' J.supportSet)
@@ -351,7 +352,7 @@ two hypotheses are discharged unconditionally by
 `AlgebraicGeometry.supportSet_mul_eq_union_image_comap` and
 `AlgebraicGeometry.blowUpMulIso`. -/
 theorem freeNearFibreGeneric_strictTransformSheaf_mul {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [GeometricallyIntegral f] (I J : S.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
+    [AlgebraicGeometry.GeometricallyIntegral f] (I J : S.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
     (h : FreeNearFibreGeneric (Limits.pullback.snd f (blowUpToBase I))
       (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F)) :
     FreeNearFibreGeneric (Limits.pullback.snd f (blowUpToBase (I * J)))
@@ -362,3 +363,4 @@ theorem freeNearFibreGeneric_strictTransformSheaf_mul {X S : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

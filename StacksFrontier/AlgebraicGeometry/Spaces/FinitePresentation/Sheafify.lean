@@ -51,22 +51,24 @@ universe of the chosen big fppf site, where sheafification is available.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w' z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a limit-preserving presheaf, two sections at a stage of a cofiltered system of
 affines that agree at the limit already agree at some earlier stage. -/
 theorem eventually_eq_of_limitPreserving
-    {C : Type z} [Category C] (toScheme : C ⥤ Scheme.{u})
+    {C : Type z} [Category C] (toScheme : C ⥤ AlgebraicGeometry.Scheme.{u})
     (F : Cᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w', z} toScheme F)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (toScheme.mapCone c))
-    (hD : ∀ i, IsAffine (toScheme.obj (D.obj i)))
-    (hC : IsAffine (toScheme.obj c.pt)) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (toScheme.obj (D.obj i)))
+    (hC : AlgebraicGeometry.IsAffine (toScheme.obj c.pt)) (i : I)
     (x y : F.obj (Opposite.op (D.obj i)))
     (hxy : F.map (c.π.app i).op x = F.map (c.π.app i).op y) :
     ∃ (j : I) (f : j ⟶ i), F.map (D.map f).op x = F.map (D.map f).op y := by
@@ -148,13 +150,13 @@ stage again gives a limit cone, computed after passing to schemes. -/
 @[no_expose]
 noncomputable def isLimit_mapCone_pullback_overPost
     {C : Type z} [Category.{v} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     {I : Type w} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
     (i : I) {X : C} (f : X ⟶ D.obj i) :
     IsLimit (T.mapCone ((Over.forget X).mapCone
       ((Over.pullback f).mapCone (c.overPost i)))) := by
-  letI : IsConnected (Over i) := IsCofiltered.isConnected (Over i)
+  letI : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected (Over i)
   let E : Over i ⥤ C := Over.post D ⋙ Over.pullback f ⋙ Over.forget X
   let cb : Cone E := (Over.forget X).mapCone ((Over.pullback f).mapCone (c.overPost i))
   let α : E ⟶ Over.forget i ⋙ D :=
@@ -185,28 +187,28 @@ noncomputable def isLimit_mapCone_pullback_overPost
 that preserves pullbacks. -/
 theorem isAffine_obj_pullback
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
-    [IsAffine (T.obj X)] [IsAffine (T.obj Y)] [IsAffine (T.obj Z)] :
-    IsAffine (T.obj (pullback f g)) :=
+    [AlgebraicGeometry.IsAffine (T.obj X)] [AlgebraicGeometry.IsAffine (T.obj Y)] [AlgebraicGeometry.IsAffine (T.obj Z)] :
+    AlgebraicGeometry.IsAffine (T.obj (pullback f g)) :=
   .of_isIso (PreservesPullback.iso T f g).hom
 
 /-- A limit-preserving presheaf sends the base change of a cofiltered limit cone along an
 affine morphism to a colimit cocone. -/
 theorem isColimit_pullback_overPost_of_limitPreserving
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (F : Cᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w', z} T F)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
-    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : IsAffine (T.obj X)) :
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
+    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : AlgebraicGeometry.IsAffine (T.obj X)) :
     Nonempty (IsColimit (F.mapCocone
       ((Over.forget X).mapCone ((Over.pullback f).mapCone (c.overPost i))).op)) := by
-  let : ∀ i, IsAffine (T.obj (D.obj i)) := hD
-  let : IsAffine (T.obj c.pt) := hC
-  let : IsAffine (T.obj X) := hX
+  let : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i)) := hD
+  let : AlgebraicGeometry.IsAffine (T.obj c.pt) := hC
+  let : AlgebraicGeometry.IsAffine (T.obj X) := hX
   exact hF (Over i) (Over.post D ⋙ Over.pullback f ⋙ Over.forget X)
     ((Over.forget X).mapCone ((Over.pullback f).mapCone (c.overPost i)))
     (isLimit_mapCone_pullback_overPost T D c hc i f)
@@ -217,14 +219,14 @@ theorem isColimit_pullback_overPost_of_limitPreserving
 limit is defined at a single common stage. -/
 theorem exists_sections_pullback_of_limitPreserving
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (F : Cᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w', z} T F)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
     (i : I) {K : Type*} [Finite K] (X : K → C)
-    (f : ∀ k, X k ⟶ D.obj i) (hX : ∀ k, IsAffine (T.obj (X k)))
+    (f : ∀ k, X k ⟶ D.obj i) (hX : ∀ k, AlgebraicGeometry.IsAffine (T.obj (X k)))
     (x : ∀ k, F.obj (Opposite.op (pullback (c.π.app i) (f k)))) :
     ∃ (j : Over i) (y : ∀ k, F.obj (Opposite.op (pullback (D.map j.hom) (f k)))),
       ∀ k, F.map (((Over.pullback (f k)).map ((c.overPost i).π.app j)).left.op)
@@ -247,7 +249,7 @@ theorem exists_sections_pullback_of_limitPreserving
 /-- Every covering sieve of an affine object of a big fppf site is refined by a chosen
 covering family which is a standard fppf covering. -/
 private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
-    {T : B.Schemes} [IsAffine (B.inclusion.obj T)] {R : Sieve T}
+    {T : B.Schemes} [AlgebraicGeometry.IsAffine (B.inclusion.obj T)] {R : Sieve T}
     (hR : R ∈ B.topology T) :
     ∃ Q : PreZeroHypercover T,
       B.IsCovering ⟨T, Q⟩ ∧
@@ -258,53 +260,53 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
   obtain ⟨E, hE, hER⟩ := AlgebraicGeometry.Space.exists_covering_refining_sieve B hR
   have hEfp : IsFppfCovering ⟨T, E⟩ :=
     B.isFppfCovering_of_isCovering hE
-  let T₀ : Scheme := T.obj
-  have hEfp' : (E.map B.inclusion).presieve₀ ∈ Scheme.fppfPrecoverage T₀ := by
-    simpa [IsFppfCovering, Scheme.fppfPrecoverage,
+  let T₀ : AlgebraicGeometry.Scheme := T.obj
+  have hEfp' : (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T₀ := by
+    simpa [IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage,
       PreZeroHypercover.presieve₀_map, T₀] using hEfp
-  let U : T₀.Cover Scheme.fppfPrecoverage :=
+  let U : T₀.Cover AlgebraicGeometry.Scheme.fppfPrecoverage :=
     ⟨E.map B.inclusion, hEfp'⟩
-  have hUfp := (Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀
-  let : Scheme.JointlySurjective Scheme.fppfPrecoverage := by
-    change Scheme.JointlySurjective (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation))
+  have hUfp := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀
+  let : AlgebraicGeometry.Scheme.JointlySurjective AlgebraicGeometry.Scheme.fppfPrecoverage := by
+    change AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation))
     infer_instance
   let : MorphismProperty.IsStableUnderComposition
-      (@Flat ⊓ @LocallyOfFinitePresentation) :=
-    ⟨fun f g hf hg ↦ ⟨MorphismProperty.comp_mem (@Flat) f g hf.1 hg.1,
-      MorphismProperty.comp_mem (@LocallyOfFinitePresentation) f g hf.2 hg.2⟩⟩
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
+    ⟨fun f g hf hg ↦ ⟨MorphismProperty.comp_mem (@AlgebraicGeometry.Flat) f g hf.1 hg.1,
+      MorphismProperty.comp_mem (@AlgebraicGeometry.LocallyOfFinitePresentation) f g hf.2 hg.2⟩⟩
   let : MorphismProperty.RespectsLeft
-      (@Flat ⊓ @LocallyOfFinitePresentation) @IsOpenImmersion :=
-    ⟨fun i _ f hf ↦ MorphismProperty.comp_mem (@Flat ⊓ @LocallyOfFinitePresentation) i f
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) @AlgebraicGeometry.IsOpenImmersion :=
+    ⟨fun i _ f hf ↦ MorphismProperty.comp_mem (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) i f
       (by constructor <;> infer_instance) hf⟩
-  let : QuasiCompactCover U.toPreZeroHypercover := by
-    apply QuasiCompactCover.of_isOpenMap
+  let : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover := by
+    apply AlgebraicGeometry.QuasiCompactCover.of_isOpenMap
     intro i
     have hf := hUfp.2 i
-    let : Flat (U.f i) := hf.1
-    let : LocallyOfFinitePresentation (U.f i) := hf.2
-    exact Scheme.Hom.isOpenMap (U.f i)
-  let : IsAffine T₀ := by
-    change IsAffine (B.inclusion.obj T)
+    let : AlgebraicGeometry.Flat (U.f i) := hf.1
+    let : AlgebraicGeometry.LocallyOfFinitePresentation (U.f i) := hf.2
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap (U.f i)
+  let : AlgebraicGeometry.IsAffine T₀ := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj T)
     infer_instance
-  let : CompactSpace (Spec Γ(T₀, ⊤)) := inferInstance
+  let : CompactSpace (AlgebraicGeometry.Spec Γ(T₀, ⊤)) := inferInstance
   let : CompactSpace T₀ :=
-    @Homeomorph.compactSpace _ _ _ _ (inferInstance : CompactSpace (Spec Γ(T₀, ⊤)))
+    @Homeomorph.compactSpace _ _ _ _ (inferInstance : CompactSpace (AlgebraicGeometry.Spec Γ(T₀, ⊤)))
       (TopCat.homeoOfIso (asIso T₀.isoSpec.inv.base))
-  obtain ⟨V, φ, hVfinite, hφopen⟩ := QuasiCompactCover.exists_hom U
+  obtain ⟨V, φ, hVfinite, hφopen⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom U
   let P := V.cover.toPreZeroHypercover
   let : Finite P.I₀ := hVfinite
-  let hPaff : ∀ i, IsAffine (P.X i) := by
+  let hPaff : ∀ i, AlgebraicGeometry.IsAffine (P.X i) := by
     intro i
-    change IsAffine (Spec (V.X i))
-    exact isAffine_Spec _
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X i))
+    exact AlgebraicGeometry.isAffine_Spec _
   have hPstandard : IsStandardFppfCovering P.X P.f := by
     refine ⟨hVfinite, inferInstance, hPaff, ?_, ?_, ?_⟩
     · exact fun i ↦ (V.map_prop i).1
     · intro i
-      let : IsAffine (P.X i) := hPaff i
+      let : AlgebraicGeometry.IsAffine (P.X i) := hPaff i
       refine ⟨(V.map_prop i).2, ?_, ?_⟩ <;> infer_instance
     · exact Set.eq_univ_iff_forall.mpr fun x ↦
-        Set.mem_iUnion.mpr (((Scheme.presieve₀_mem_precoverage_iff P).mp V.cover.mem₀).1 x)
+        Set.mem_iUnion.mpr (((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff P).mp V.cover.mem₀).1 x)
   obtain ⟨W, hW, hWP⟩ :=
     exists_isCovering_tautologicallyEquivalent_standardFppfCovering
       B T P V.cover.mem₀ hPstandard
@@ -326,36 +328,36 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
     { I₀ := I
       X := fun i ↦ W.X i.val
       f := fun i ↦ W.f i.val }
-  have hQaff : ∀ i, IsAffine (B.inclusion.obj (Q.X i)) := by
+  have hQaff : ∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (Q.X i)) := by
     intro i
     obtain ⟨e, _⟩ := hβ' i.val
-    let : IsAffine (P.X (β' i.val)) := hPaff _
+    let : AlgebraicGeometry.IsAffine (P.X (β' i.val)) := hPaff _
     exact .of_isIso e.hom
-  have hWprops := (Scheme.presieve₀_mem_precoverage_iff
+  have hWprops := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (W.map B.inclusion)).mp (by
-        simpa [IsFppfCovering, Scheme.fppfPrecoverage,
+        simpa [IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage,
           PreZeroHypercover.presieve₀_map] using B.isFppfCovering_of_isCovering hW)
   have hQstandard : IsStandardFppfCovering
       (fun i ↦ B.inclusion.obj (Q.X i)) (fun i ↦ B.inclusion.map (Q.f i)) := by
     refine IsStandardFppfCovering.mk inferInstance inferInstance hQaff ?_ ?_ ?_
     · exact fun i ↦ (hWprops.2 i.val).1
     · intro i
-      let : IsAffine (B.inclusion.obj (Q.X i)) := hQaff i
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj (Q.X i)) := hQaff i
       refine ⟨(hWprops.2 i.val).2, ?_, ?_⟩ <;> infer_instance
     · apply Set.eq_univ_iff_forall.mpr
       intro x
       obtain ⟨i, y, hy⟩ :=
-        ((Scheme.presieve₀_mem_precoverage_iff P).mp V.cover.mem₀).1 x
+        ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff P).mp V.cover.mem₀).1 x
       obtain ⟨e, he⟩ := hα' i
       let j : I := ⟨α' i, ⟨i, rfl⟩⟩
       refine Set.mem_iUnion.mpr ⟨j, Set.mem_range.mpr ⟨e.hom y, ?_⟩⟩
       change (B.inclusion.map (W.f j.val)) (e.hom y) = x
-      rw [← Scheme.Hom.comp_apply, he]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he]
       exact hy
   have hQfp : IsFppfCovering ⟨T, Q⟩ := by
-    simpa [IsFppfCovering, Scheme.fppfPrecoverage,
+    simpa [IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage,
       PreZeroHypercover.presieve₀_map] using
-      (Scheme.presieve₀_mem_precoverage_iff (Q.map B.inclusion)).2
+      (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (Q.map B.inclusion)).2
         ⟨fun x ↦ Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hQstandard.jointly_surjective x),
           fun i ↦ ⟨hQstandard.flat i, (hQstandard.finite_presentation i).1⟩⟩
   have hQcard : Cardinal.mk Q.I₀ ≤ B.coveringBound :=
@@ -382,9 +384,9 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
 /-- Every covering of an affine object of the big fppf site over `S` is refined by a chosen
 standard fppf covering of its underlying scheme. -/
 private theorem exists_standard_refinement_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
     (U : (BigFppfOver.topology B S hS).Cover X) :
     ∃ (V : PreZeroHypercover.{u + 1} X.left),
       B.IsCovering ⟨X.left, V⟩ ∧
@@ -393,8 +395,8 @@ private theorem exists_standard_refinement_over
         (fun i => B.inclusion.map (V.f i)) ∧
     ∀ i : V.I₀,
         U (Over.homMk (V.f i) : Over.mk (V.f i ≫ X.hom) ⟶ X) := by
-  let : IsAffine (B.inclusion.obj X.left) := by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj X)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj X.left) := by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)
     infer_instance
   have hU : (Sieve.overEquiv X) U.val ∈ B.topology X.left :=
     (CategoryTheory.GrothendieckTopology.mem_over_iff _ U.val).mp U.property
@@ -407,17 +409,17 @@ private theorem exists_standard_refinement_over
 /-- A covering of the limit of a cofiltered system of affine objects is refined by the base
 change of a standard fppf covering defined at one of the stages. -/
 private theorem exists_descended_standard_refinement_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type w} [Category.{w'} I] [IsCofiltered I] [EssentiallySmall.{u} I]
     (D : I ⥤ BigFppfOver B S hS)
     (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hDi : ∀ i, IsAffine
+    (hDi : ∀ i, AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hC : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hC : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (U : (BigFppfOver.topology B S hS).Cover c.pt) :
     ∃ (Q : PreZeroHypercover.{u + 1} c.pt.left)
-      (i : I) (Uᵢ : Q.I₀ → Scheme.{u}) (fᵢ : ∀ j, Uᵢ j ⟶
+      (i : I) (Uᵢ : Q.I₀ → AlgebraicGeometry.Scheme.{u}) (fᵢ : ∀ j, Uᵢ j ⟶
         (BigFppfOver.toScheme B S hS).obj (D.obj i)),
       IsStandardFppfCovering Uᵢ fᵢ ∧
       B.IsCovering ⟨c.pt.left, Q⟩ ∧
@@ -430,19 +432,19 @@ private theorem exists_descended_standard_refinement_over
         U (Over.homMk (Q.f j) :
           Over.mk (Q.f j ≫ c.pt.hom) ⟶ c.pt)) := by
   obtain ⟨Q, hQ, hQstd, hQU⟩ := exists_standard_refinement_over B S hS c.pt U
-  let : IsAffine ((BigFppfOver.toScheme B S hS).mapCone c).pt := hC
-  let : ∀ i, IsAffine
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).mapCone c).pt := hC
+  let : ∀ i, AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (D.obj i)) := hDi
   let : Finite Q.I₀ := hQstd.finite_index
-  let : ∀ i, IsAffine
+  let : ∀ i, AlgebraicGeometry.IsAffine
       ((D ⋙ BigFppfOver.toScheme B S hS).obj i) := fun i => hDi i
   let e : I ≌ SmallModel.{u} I := equivSmallModel I
   let : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
   let Ds := e.inverse ⋙ D ⋙ BigFppfOver.toScheme B S hS
   let cs := ((BigFppfOver.toScheme B S hS).mapCone c).whisker e.inverse
   have hcs : IsLimit cs := hc.whiskerEquivalence e.symm
-  let : IsAffine cs.pt := hC
-  let : ∀ i, IsAffine (Ds.obj i) := fun i ↦ hDi (e.inverse.obj i)
+  let : AlgebraicGeometry.IsAffine cs.pt := hC
+  let : ∀ i, AlgebraicGeometry.IsAffine (Ds.obj i) := fun i ↦ hDi (e.inverse.obj i)
   obtain ⟨i, Uᵢ, fᵢ, hUᵢ, hiso⟩ :=
     exists_standardFppfCovering_of_isLimit
       Ds cs hcs (fun j ↦ B.inclusion.obj (Q.X j))
@@ -453,7 +455,7 @@ private theorem exists_descended_standard_refinement_over
 /-- A family in the big fppf category over `S` whose underlying family is a chosen covering
 generates a covering sieve for the localized topology. -/
 private theorem covering_sieve_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} X)
     (hE : B.IsCovering ⟨X.left, E.map (Over.forget (B.obj hS))⟩) :
     E.sieve₀ ∈ BigFppfOver.topology B S hS X := by
@@ -465,12 +467,12 @@ private theorem covering_sieve_over
 /-- Every covering of an affine object of the big fppf site over `S` is refined by a finite
 family with affine sources. -/
 private theorem finite_cover_refinement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : BigFppfOver B S hS)
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
     (R : (BigFppfOver.topology B S hS).Cover X) :
     ∃ E : PreZeroHypercover.{u + 1} X, Finite E.I₀ ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.X k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.X k))) ∧
       E.sieve₀ ∈ BigFppfOver.topology B S hS X ∧ ∀ k, R (E.f k) := by
   let := hX
   obtain ⟨Q, hQ, hstd, hQR⟩ := exists_standard_refinement_over B S hS X R
@@ -481,15 +483,15 @@ private theorem finite_cover_refinement
 /-- Every covering of the limit of a cofiltered system of affine objects is refined, after
 base change along the limit cone, by a finite affine family defined at one of the stages. -/
 private theorem finite_cover_descends
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type w} [Category.{w'} I] [IsCofiltered I] [EssentiallySmall.{u} I]
     (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hC : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hC : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (R : (BigFppfOver.topology B S hS).Cover c.pt) :
     ∃ (i : I) (E : PreZeroHypercover.{u + 1} (D.obj i)), Finite E.I₀ ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.X k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.X k))) ∧
       E.sieve₀ ∈ BigFppfOver.topology B S hS (D.obj i) ∧
       ∀ k, R (pullback.fst (c.π.app i) (E.f k)) := by
   classical
@@ -497,8 +499,8 @@ private theorem finite_cover_descends
   obtain ⟨Q, i, U, f, hstd, hQ, he, hQR⟩ :=
     exists_descended_standard_refinement_over B S hS D c hc hD hC R
   have hU (k : Q.I₀) : B.Contains (U k) := by
-    let : LocallyOfFinitePresentation (f k) := (hstd.finite_presentation k).1
-    let : QuasiCompact (f k) := (hstd.finite_presentation k).2.1
+    let : AlgebraicGeometry.LocallyOfFinitePresentation (f k) := (hstd.finite_presentation k).1
+    let : AlgebraicGeometry.QuasiCompact (f k) := (hstd.finite_presentation k).2.1
     exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (f k) (D.obj i).left.property
   let fB (k : Q.I₀) : B.obj (hU k) ⟶ (D.obj i).left := B.inclusion.preimage (f k)
   have hfB (k) : B.inclusion.map (fB k) = f k := B.inclusion.map_preimage _
@@ -507,11 +509,11 @@ private theorem finite_cover_descends
   have hE : B.IsCovering ⟨(D.obj i).left, E.map (Over.forget (B.obj hS))⟩ := by
     refine ⟨?_, hQ.2⟩
     change (E.map (Over.forget (B.obj hS))).presieve₀ ∈
-      Scheme.fppfPrecoverage.comap B.inclusion (D.obj i).left
+      AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion (D.obj i).left
     rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-    apply (Scheme.presieve₀_mem_precoverage_iff _).2
+    apply (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).2
     change (∀ x, ∃ k y, B.inclusion.map (fB k) y = x) ∧
-      ∀ k, Flat (B.inclusion.map (fB k)) ∧ LocallyOfFinitePresentation (B.inclusion.map (fB k))
+      ∀ k, AlgebraicGeometry.Flat (B.inclusion.map (fB k)) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (fB k))
     simp only [hfB]
     exact ⟨fun x ↦ Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hstd.jointly_surjective x),
       fun k ↦ ⟨hstd.flat k, (hstd.finite_presentation k).1⟩⟩
@@ -570,11 +572,11 @@ theorem sheaf_eq_of_cover
 /-- The property of a transformation that, for every cofiltered system of affine objects, two
 sections at a stage whose images agree at the limit have images agreeing at a later stage. -/
 abbrev ImagesEventuallyEqual
-    {C : Type z} [Category.{z'} C] (T : C ⥤ Scheme.{u})
+    {C : Type z} [Category.{z'} C] (T : C ⥤ AlgebraicGeometry.Scheme.{u})
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G) : Prop :=
   ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D), IsLimit (T.mapCone c) →
-    (∀ i, IsAffine (T.obj (D.obj i))) → IsAffine (T.obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) → AlgebraicGeometry.IsAffine (T.obj c.pt) →
     ∀ (i : I) (x y : F.obj (Opposite.op (D.obj i))),
       G.map (c.π.app i).op (η.app _ x) = G.map (c.π.app i).op (η.app _ y) →
       ∃ (j : I) (f : j ⟶ i), G.map (D.map f).op (η.app _ x) =
@@ -584,12 +586,12 @@ abbrev ImagesEventuallyEqual
 objects is refined by the base change of a finite affine family from a stage. -/
 abbrev AffineCoversDescend
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) (J : GrothendieckTopology C) : Prop :=
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology C) : Prop :=
   ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D), IsLimit (T.mapCone c) →
-    (∀ i, IsAffine (T.obj (D.obj i))) → IsAffine (T.obj c.pt) →
+    (∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) → AlgebraicGeometry.IsAffine (T.obj c.pt) →
     ∀ R : J.Cover c.pt, ∃ (i : I) (E : PreZeroHypercover.{z} (D.obj i)),
-      Finite E.I₀ ∧ (∀ k, IsAffine (T.obj (E.X k))) ∧ E.sieve₀ ∈ J (D.obj i) ∧
+      Finite E.I₀ ∧ (∀ k, AlgebraicGeometry.IsAffine (T.obj (E.X k))) ∧ E.sieve₀ ∈ J (D.obj i) ∧
       ∀ k, R (pullback.fst (c.π.app i) (E.f k))
 
 /-- Equality of two base-changed sections along `g'` passes to the base change along any `g`
@@ -608,21 +610,21 @@ private theorem pullback_snd_eq_of_factor
 morphism to a stage. -/
 theorem images_eventually_equal_pullback
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (hη : ImagesEventuallyEqual.{u, v, w, w'} T η)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
-    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : IsAffine (T.obj X))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
+    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : AlgebraicGeometry.IsAffine (T.obj X))
     (x y : F.obj (Opposite.op X))
     (hxy : G.map (pullback.snd (c.π.app i) f).op (η.app _ x) =
       G.map (pullback.snd (c.π.app i) f).op (η.app _ y)) :
     ∃ j : Over i, G.map (pullback.snd (D.map j.hom) f).op (η.app _ x) =
       G.map (pullback.snd (D.map j.hom) f).op (η.app _ y) := by
-  let : ∀ i, IsAffine (T.obj (D.obj i)) := hD
-  let : IsAffine (T.obj c.pt) := hC
-  let : IsAffine (T.obj X) := hX
+  let : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i)) := hD
+  let : AlgebraicGeometry.IsAffine (T.obj c.pt) := hC
+  let : AlgebraicGeometry.IsAffine (T.obj X) := hX
   let E := Over.post D ⋙ Over.pullback f ⋙ Over.forget X
   let cb := (Over.forget X).mapCone ((Over.pullback f).mapCone (c.overPost i))
   let j₀ : Over i := Over.mk (𝟙 i)
@@ -652,13 +654,13 @@ theorem images_eventually_equal_pullback
 over the base change of the limit agree over the base change of a later stage. -/
 theorem eventually_eq_pullback_sections
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (F : Cᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w', z} T F)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
-    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : IsAffine (T.obj X))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
+    (i : I) {X : C} (f : X ⟶ D.obj i) (hX : AlgebraicGeometry.IsAffine (T.obj X))
     (x y : F.obj (Opposite.op X))
     (hxy : F.map (pullback.snd (c.π.app i) f).op x =
       F.map (pullback.snd (c.π.app i) f).op y) :
@@ -673,7 +675,7 @@ theorem eventually_eq_pullback_sections
 eventually equal images, by descending the equalizer covering to a stage. -/
 theorem images_eventually_equal_of_locally_injective
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (J : GrothendieckTopology C)
     (hdesc : AffineCoversDescend.{u, w, w'} T J)
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G)
@@ -727,23 +729,23 @@ theorem images_eventually_equal_of_locally_injective
 family with affine sources. -/
 abbrev FiniteAffineRefinements
     {C : Type z} [Category.{z'} C]
-    (T : C ⥤ Scheme.{u}) (J : GrothendieckTopology C) : Prop :=
-  ∀ (X : C), IsAffine (T.obj X) → ∀ R : J.Cover X,
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology C) : Prop :=
+  ∀ (X : C), AlgebraicGeometry.IsAffine (T.obj X) → ∀ R : J.Cover X,
     ∃ E : PreZeroHypercover.{z} X, Finite E.I₀ ∧
-      (∀ k, IsAffine (T.obj (E.X k))) ∧ E.sieve₀ ∈ J X ∧ ∀ k, R (E.f k)
+      (∀ k, AlgebraicGeometry.IsAffine (T.obj (E.X k))) ∧ E.sieve₀ ∈ J X ∧ ∀ k, R (E.f k)
 
 /-- Eventual equality of images for finitely many base changes at once, obtained by taking a
 common refinement of the stages. -/
 theorem images_eventually_equal_pullback_finite
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (hη : ImagesEventuallyEqual.{u, v, w, w'} T η)
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
     (i : I) {K : Type*} [Finite K] (X : K → C)
-    (f : ∀ k, X k ⟶ D.obj i) (hX : ∀ k, IsAffine (T.obj (X k)))
+    (f : ∀ k, X k ⟶ D.obj i) (hX : ∀ k, AlgebraicGeometry.IsAffine (T.obj (X k)))
     (x y : ∀ k, F.obj (Opposite.op (X k)))
     (hxy : ∀ k, G.map (pullback.snd (c.π.app i) (f k)).op (η.app _ (x k)) =
       G.map (pullback.snd (c.π.app i) (f k)).op (η.app _ (y k))) :
@@ -762,7 +764,7 @@ theorem images_eventually_equal_pullback_finite
 then the sheaf itself has eventually equal sections. -/
 theorem images_eventually_equal_of_locally_surjective
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (J : GrothendieckTopology C) (hfin : FiniteAffineRefinements T J)
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G)
     [Presheaf.IsLocallySurjective J η] (hG : Presieve.IsSheaf J G)
@@ -883,7 +885,7 @@ theorem pullback_family_compatible
 restriction of a section at one of the stages. -/
 theorem exists_sheaf_section_at_stage
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
-    (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (J : GrothendieckTopology C) (hdesc : AffineCoversDescend.{u, w, w'} T J)
     {F G : Cᵒᵖ ⥤ Type v} (η : F ⟶ G) [Presheaf.IsLocallySurjective J η]
     (hG : Presieve.IsSheaf J G)
@@ -891,12 +893,12 @@ theorem exists_sheaf_section_at_stage
     (hinj : ImagesEventuallyEqual.{u, v, w, w'} T (𝟙 G))
     {I : Type (max w w')} [Category.{w'} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) (hc : IsLimit (T.mapCone c))
-    (hD : ∀ i, IsAffine (T.obj (D.obj i))) (hC : IsAffine (T.obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i))) (hC : AlgebraicGeometry.IsAffine (T.obj c.pt))
     (x : G.obj (Opposite.op c.pt)) :
     ∃ (i : I) (y : G.obj (Opposite.op (D.obj i))), G.map (c.π.app i).op y = x := by
   classical
-  let : ∀ i, IsAffine (T.obj (D.obj i)) := hD
-  let : IsAffine (T.obj c.pt) := hC
+  let : ∀ i, AlgebraicGeometry.IsAffine (T.obj (D.obj i)) := hD
+  let : AlgebraicGeometry.IsAffine (T.obj c.pt) := hC
   let R : J.Cover c.pt := ⟨Presheaf.imageSieve η x, Presheaf.imageSieve_mem J η x⟩
   obtain ⟨i, E, hEfin, hEaff, hE, hER⟩ := hdesc I D c hc hD hC R
   let := hEfin
@@ -906,7 +908,7 @@ theorem exists_sheaf_section_at_stage
   let Ej := E.pullback₁ (D.map j.hom)
   let : Finite Ej.I₀ := hEfin
   have hEj : Ej.sieve₀ ∈ J (D.obj j.left) := pullback_cover_mem J E hE _
-  have hEjaff (k : Ej.I₀) : IsAffine (T.obj (Ej.X k)) := by
+  have hEjaff (k : Ej.I₀) : AlgebraicGeometry.IsAffine (T.obj (Ej.X k)) := by
     let := hEaff k
     exact isAffine_obj_pullback T (D.map j.hom) (E.f k)
   let z (k : Ej.I₀) : G.obj (Opposite.op (Ej.X k)) := η.app _ (y k)
@@ -928,7 +930,7 @@ theorem exists_sheaf_section_at_stage
     G.map (pullback.fst (Ej.f kl.1) (Ej.f kl.2)).op (z kl.1)
   let yO (kl : Ej.I₀ × Ej.I₀) : G.obj (Opposite.op (O kl)) :=
     G.map (pullback.snd (Ej.f kl.1) (Ej.f kl.2)).op (z kl.2)
-  have hO (kl) : IsAffine (T.obj (O kl)) := by
+  have hO (kl) : AlgebraicGeometry.IsAffine (T.obj (O kl)) := by
     let := hEjaff kl.1
     let := hEjaff kl.2
     exact isAffine_obj_pullback T (Ej.f kl.1) (Ej.f kl.2)
@@ -969,7 +971,7 @@ the limit of a cofiltered system of affine objects of the big fppf site over `S`
 universe below that of the schemes, is refined by the base change of a finite family of affine
 objects which covers a stage of the system. -/
 public theorem affineCoversDescend_bigFppfOver [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     AffineCoversDescend.{u, w, w'} (BigFppfOver.toScheme B S hS)
       (BigFppfOver.topology B S hS) :=
   have : UnivLE.{w', u} := UnivLE.trans.{w', max w w', u}
@@ -977,7 +979,7 @@ public theorem affineCoversDescend_bigFppfOver [UnivLE.{max w w', u}]
 
 /-- **Coverings of an affine object of the big fppf site have finite affine refinements.** -/
 public theorem finiteAffineRefinements_bigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     FiniteAffineRefinements (BigFppfOver.toScheme B S hS) (BigFppfOver.topology B S hS) :=
   finite_cover_refinement B S hS
 
@@ -986,7 +988,7 @@ limit preserving. Local injectivity makes sections that agree at the limit agree
 stage, and local surjectivity puts every section of the sheaf at a finite stage. -/
 @[stacks 049O "locally bijective comparison"]
 public theorem limitPreserving_of_isLocallyBijective [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (η : F ⟶ G)
     [Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) η]
     [Presheaf.IsLocallyInjective (BigFppfOver.topology B S hS) η]
@@ -1010,7 +1012,7 @@ public theorem limitPreserving_of_isLocallyBijective [UnivLE.{max w w', u}]
 /-- Fppf sheafification of a limit-preserving presheaf is limit preserving. -/
 @[stacks 049O]
 public theorem limitPreserving_sheafify [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v))
     (hF : LimitPreserving.{u, max (u + 1) v, w, w', u + 1}
       (BigFppfOver.toScheme B S hS) F) :
@@ -1024,3 +1026,4 @@ public theorem limitPreserving_sheafify [UnivLE.{max w w', u}]
     (J.sheafify_isSheaf F) hF
 
 end AlgebraicGeometry
+end Stacks

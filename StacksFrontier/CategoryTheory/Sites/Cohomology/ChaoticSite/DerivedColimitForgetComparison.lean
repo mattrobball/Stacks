@@ -246,10 +246,10 @@ and so is the action of `Ψ` on a quotient, so this is the previous statement un
 theorem colimitPost_colimConstAdj_unit_mapHomotopyCategory
     (X : HomotopyCategory (Cᵒᵖ ⥤ ModuleCat.{u} B) (ComplexShape.up ℤ)) :
     ((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
-          Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app X) =
-      ((colimConstAdj : (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ _) ⊣
-              Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app
+        (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
+          Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app X) =
+      ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ _) ⊣
+              Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app
           (((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj X) ≫
         ((Functor.const Cᵒᵖ : AddCommGrpCat.{u} ⥤ _).mapHomotopyCategory
@@ -366,8 +366,8 @@ private theorem unit_comp_map_derivedColimitForgetComparison_comp_counit
       (forgetModuleDiagrams (C := C) (B := B)).mapDerivedCategoryFactorsh.hom.app X ≫
         DerivedCategory.Qh.map
             (((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory (ComplexShape.up ℤ)).map
-              (((colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
-                Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app X)) ≫
+              (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
+                Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app X)) ≫
           (Functor.const Cᵒᵖ : AddCommGrpCat.{u} ⥤ _).mapDerivedCategoryFactorsh.inv.app
             (((forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj
@@ -389,8 +389,8 @@ private theorem unit_comp_map_derivedColimitForgetComparison_comp_counit
           (ComplexShape.up ℤ)).obj X)))
     ((forgetModuleDiagrams (C := C) (B := B)).mapDerivedCategory.map
       (DerivedCategory.Qh.map
-        (((colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
-          Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app X)))
+        (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
+          Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app X)))
     ((forgetModuleDiagrams (C := C) (B := B)).mapDerivedCategory.map
       ((Functor.const Cᵒᵖ : ModuleCat.{u} B ⥤ _).mapDerivedCategoryFactorsh.inv.app
         (((colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ ModuleCat.{u} B).mapHomotopyCategory
@@ -406,8 +406,8 @@ private theorem unit_comp_map_derivedColimitForgetComparison_comp_counit
       (((colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ ModuleCat.{u} B).mapHomotopyCategory
         (ComplexShape.up ℤ)).obj X))
     ((forgetModuleDiagrams (C := C) (B := B)).mapDerivedCategoryFactorsh.hom.naturality
-      (((colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
-        Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app X))
+      (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
+        Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app X))
 
 private theorem unit_comp_map_colimitForgetPost_counit
     (X : HomotopyCategory (Cᵒᵖ ⥤ ModuleCat.{u} B) (ComplexShape.up ℤ)) :
@@ -427,8 +427,8 @@ private theorem unit_comp_map_colimitForgetPost_counit
       (forgetModuleDiagrams (C := C) (B := B)).mapDerivedCategoryFactorsh.hom.app X ≫
         DerivedCategory.Qh.map
             (((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory (ComplexShape.up ℤ)).map
-              (((colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
-                Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app X)) ≫
+              (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ ModuleCat.{u} B) ⥤ _) ⊣
+                Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app X)) ≫
           (Functor.const Cᵒᵖ : AddCommGrpCat.{u} ⥤ _).mapDerivedCategoryFactorsh.inv.app
             (((forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj
@@ -441,8 +441,8 @@ private theorem unit_comp_map_colimitForgetPost_counit
         (((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj X)))
     (DerivedCategory.Qh.map
-      (((colimConstAdj : (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ _) ⊣
-          Functor.const Cᵒᵖ).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app
+      (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ _) ⊣
+          Functor.const Cᵒᵖ) (ComplexShape.up ℤ))).unit.app
         (((forgetModuleDiagrams (C := C) (B := B)).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj X)))
     ((Functor.const Cᵒᵖ : AddCommGrpCat.{u} ⥤ _).mapDerivedCategoryFactorsh.inv.app

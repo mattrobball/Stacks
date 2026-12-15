@@ -60,9 +60,10 @@ the modules all live in a single universe `u`, following the Stacks Tag 09JJ for
   [Tag 09KL](https://stacks.math.columbia.edu/tag/09KL), of which it is the dual.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MulOpposite
+open _root_.CategoryTheory MulOpposite
 
 universe u
 
@@ -271,3 +272,4 @@ theorem exists_isAdmissibleShortExact_telescope {I P : DifferentialGradedModule 
 end DifferentialGradedModule
 
 end
+end Stacks

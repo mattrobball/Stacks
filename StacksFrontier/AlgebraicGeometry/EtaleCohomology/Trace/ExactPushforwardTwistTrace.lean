@@ -30,15 +30,17 @@ image along a closed immersion, used in Steps 1 and 2 of the proof of [Stacks, T
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Lift
 
@@ -217,3 +219,4 @@ end Transfer
 end CategoryTheory.Functor
 
 end
+end Stacks

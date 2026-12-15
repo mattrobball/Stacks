@@ -32,33 +32,35 @@ kernel.
 * [Stacks Project, Tag 02L6](https://stacks.math.columbia.edu/tag/02L6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- A morphism lands in the closed subscheme of an ideal sheaf exactly when the pullback of the
 ideal sheaf along it is zero. -/
-theorem comap_eq_bot_iff_exists {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) :
+theorem comap_eq_bot_iff_exists {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) :
     I.comap f = ⊥ ↔ ∃ g : X ⟶ I.subscheme, g ≫ I.subschemeι = f := by
   constructor
   · intro h
     have : IsIso (pullback.fst f I.subschemeι) :=
-      IsClosedImmersion.isIso_iff_ker_eq_bot.mpr h
+      AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr h
     exact ⟨inv (pullback.fst f I.subschemeι) ≫ pullback.snd f I.subschemeι, by
       rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
   · rintro ⟨g, rfl⟩
-    rw [comap_comp, show I.comap I.subschemeι = ⊥ from ?_, comap_bot]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, show I.comap I.subschemeι = ⊥ from ?_, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
     change (pullback.fst I.subschemeι I.subschemeι).ker = ⊥
     have := isIso_fst_of_mono I.subschemeι
-    exact Scheme.Hom.ker_eq_bot_of_isIso _
+    exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
 
 /-- Pulling back along `a ≫ f` instead of `f` is compatible with the projections to the fibre
 product. -/
-private theorem exists_pullback_map_comp {A B S T : Scheme.{u}} (a : T ⟶ A) (f : A ⟶ B)
+private theorem exists_pullback_map_comp {A B S T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ A) (f : A ⟶ B)
     (g : S ⟶ B) : ∃ φ : pullback (a ≫ f) g ⟶ pullback f g,
       φ ≫ pullback.fst f g = pullback.fst (a ≫ f) g ≫ a ∧
         φ ≫ pullback.snd f g = pullback.snd (a ≫ f) g :=
@@ -68,26 +70,26 @@ private theorem exists_pullback_map_comp {A B S T : Scheme.{u}} (a : T ⟶ A) (f
 /-- Given ideal sheaves `J i` on the members of a family `q i : U i ⟶ B` whose pullbacks to the
 pairwise fibre products agree, a morphism `t : T ⟶ U i` pulls `J i` back to zero exactly when every
 base change of `t ≫ q i` along `q j` pulls `J j` back to zero. -/
-private theorem forall_comap_pullbackSnd_eq_bot_iff {B : Scheme.{u}} {ι : Type*}
-    {U : ι → Scheme.{u}} (q : ∀ i, U i ⟶ B) (J : ∀ i, (U i).IdealSheafData)
+private theorem forall_comap_pullbackSnd_eq_bot_iff {B : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
+    {U : ι → AlgebraicGeometry.Scheme.{u}} (q : ∀ i, U i ⟶ B) (J : ∀ i, (U i).IdealSheafData)
     (hJ : ∀ i j, (J i).comap (pullback.fst (q i) (q j)) = (J j).comap (pullback.snd (q i) (q j)))
-    (i : ι) {T : Scheme.{u}} (t : T ⟶ U i) :
+    (i : ι) {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ U i) :
     (∀ j, (J j).comap (pullback.snd (t ≫ q i) (q j)) = ⊥) ↔ (J i).comap t = ⊥ := by
   constructor
   · intro h
     let l : T ⟶ pullback (t ≫ q i) (q i) := pullback.lift (𝟙 _) t (by simp)
     have hl : l ≫ pullback.snd (t ≫ q i) (q i) = t := pullback.lift_snd _ _ _
-    rw [← hl, comap_comp, h i, comap_bot]
+    rw [← hl, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, h i, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
   · intro ht j
     obtain ⟨φ, hφ', hφ⟩ := exists_pullback_map_comp t (q i) (q j)
-    rw [← hφ, comap_comp, ← hJ i j, ← comap_comp, hφ', comap_comp, ht, comap_bot]
+    rw [← hφ, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← hJ i j, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hφ', AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ht, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 /-- **Ideal sheaves descend along fpqc coverings.** Let `{q i : U i ⟶ B}` be an fpqc covering
 and let `J i` be ideal sheaves on the `U i` whose pullbacks to the pairwise fibre products agree.
 Then there is an ideal sheaf on `B` pulling back to each `J i`. -/
 @[sga "1 VIII 1.9" "partial"]
-theorem exists_comap_eq_of_fpqc {B : Scheme.{u}} {I : Type u} {U : I → Scheme.{u}}
-    (q : ∀ i, U i ⟶ B) (hq : Presieve.ofArrows U q ∈ Scheme.fpqcPrecoverage B)
+theorem exists_comap_eq_of_fpqc {B : AlgebraicGeometry.Scheme.{u}} {I : Type u} {U : I → AlgebraicGeometry.Scheme.{u}}
+    (q : ∀ i, U i ⟶ B) (hq : Presieve.ofArrows U q ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage B)
     (J : ∀ i, (U i).IdealSheafData)
     (hJ : ∀ i j, (J i).comap (pullback.fst (q i) (q j)) = (J j).comap (pullback.snd (q i) (q j))) :
     ∃ K : B.IdealSheafData, ∀ i, K.comap (q i) = J i := by
@@ -95,15 +97,15 @@ theorem exists_comap_eq_of_fpqc {B : Scheme.{u}} {I : Type u} {U : I → Scheme.
   have hP : ∀ {T T' : Over B}, (T' ⟶ T) → P T → P T' := by
     intro T T' a hT j
     obtain ⟨φ, -, hφ⟩ := exists_pullback_map_comp a.left T.hom (q j)
-    rw [← Over.w a, ← hφ, comap_comp, hT j, comap_bot]
+    rw [← Over.w a, ← hφ, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hT j, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
   let W : ∀ i, Over (U i) := fun i ↦ Over.mk (J i).subschemeι
   have hW : ∀ i, Mono (W i).hom := fun i ↦ inferInstanceAs (Mono (J i).subschemeι)
   have h : ∀ i, ∀ T : Over (U i), P ((Over.map (q i)).obj T) ↔ Nonempty (T ⟶ W i) :=
     fun i T ↦ (forall_comap_pullbackSnd_eq_bot_iff q J hJ i T.hom).trans <|
       (comap_eq_bot_iff_exists _ _).trans
         ⟨fun ⟨g, hg⟩ ↦ ⟨Over.homMk g hg⟩, fun ⟨g⟩ ↦ ⟨g.left, Over.w g⟩⟩
-  have hWc : ∀ i, IsClosedImmersion (W i).hom := fun i ↦
-    inferInstanceAs (IsClosedImmersion (J i).subschemeι)
+  have hWc : ∀ i, AlgebraicGeometry.IsClosedImmersion (W i).hom := fun i ↦
+    inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (J i).subschemeι)
   let d := Stacks.Flatness.localRepresentativeDescentData' P hP q W h
   obtain ⟨Z, ⟨e⟩⟩ := DescentData.isFamilyEffective_of_isClosedImmersion q hq d hWc
   let ei (i : I) : (Over.pullback (q i)).obj Z ≅ W i :=
@@ -112,20 +114,21 @@ theorem exists_comap_eq_of_fpqc {B : Scheme.{u}} {I : Type u} {U : I → Scheme.
   have hw (i : I) : (ei i).hom.left ≫ (J i).subschemeι = pullback.snd Z.hom (q i) :=
     Over.w (ei i).hom
   have hiso (i : I) : IsIso (ei i).hom.left := Functor.map_isIso (Over.forget (U i)) (ei i).hom
-  have hZ : IsClosedImmersion Z.hom := by
+  have hZ : AlgebraicGeometry.IsClosedImmersion Z.hom := by
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (P := @IsClosedImmersion) hq ?_
+      (P := @AlgebraicGeometry.IsClosedImmersion) hq ?_
     rintro V' g' _ ⟨i⟩
     rw [← hw i]
     infer_instance
   refine ⟨Z.hom.ker, fun i ↦ ?_⟩
-  rw [← ker_fst_of_isClosedImmersion]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
   have hsw : pullback.fst (q i) Z.hom =
       (pullbackSymmetry (q i) Z.hom).hom ≫ (ei i).hom.left ≫ (J i).subschemeι := by
     rw [hw i]
     simp
-  rw [hsw, Scheme.Hom.ker_comp_of_isIso, Scheme.Hom.ker_comp_of_isIso, ker_subschemeι]
+  rw [hsw, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

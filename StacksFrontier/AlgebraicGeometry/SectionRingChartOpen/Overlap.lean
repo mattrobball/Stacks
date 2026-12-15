@@ -111,11 +111,11 @@ public theorem chartRingMap_comp_awayMap {j k m : ℕ} (g : powSections L j) (h 
     (hc : DirectSum.of (powSections L) m c
       = DirectSum.of (powSections L) j g * DirectSum.of (powSections L) k h) :
     (Stacks.SectionRingChartMap.chartRingMap L c hVc).comp
-        (HomogeneousLocalization.awayMap (grading L)
+        (HomogeneousLocalization.awayMap (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand k h) hc)
       = Stacks.SectionRingChartMap.chartRingMap L g hVg := by
   refine RingHom.ext fun x ↦ ?_
-  obtain ⟨n, y, hy, rfl⟩ := HomogeneousLocalization.Away.mk_surjective (grading L)
+  obtain ⟨n, y, hy, rfl⟩ := HomogeneousLocalization.Away.mk_surjective (AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand j g) x
   -- the two generators, and the open they are both nonvanishing on
   have hGg := Stacks.SectionRingChartMap.le_nvOpen_powSec L g hVg (n + 1) (Nat.le_add_left 1 n)
@@ -133,14 +133,14 @@ public theorem chartRingMap_comp_awayMap {j k m : ℕ} (g : powSections L j) (h 
       = DirectSum.of (powSections L) j g * y * DirectSum.of (powSections L) k h ^ (n + 1) := by
     rw [hc, pow_succ]
     ring
-  have hz : DirectSum.of (powSections L) j g * y ∈ grading L (j * (n + 1)) := by
+  have hz : DirectSum.of (powSections L) j g * y ∈ AmpleFiniteAvoidance.grading L (j * (n + 1)) := by
     rw [show j * (n + 1) = j + n • j from by rw [smul_eq_mul]; ring]
     exact SetLike.mul_mem_graded (Stacks.ExternalGrading.of_mem_summand j g) hy
-  have hw : DirectSum.of (powSections L) k h ^ (n + 1) ∈ grading L (k * (n + 1)) := by
+  have hw : DirectSum.of (powSections L) k h ^ (n + 1) ∈ AmpleFiniteAvoidance.grading L (k * (n + 1)) := by
     rw [← Stacks.SectionRingChartMap.of_powSec_eq_pow]
     exact Stacks.ExternalGrading.of_mem_summand _ _
   change Stacks.SectionRingChartMap.chartRingMap L c hVc
-      (HomogeneousLocalization.awayMap (grading L)
+      (HomogeneousLocalization.awayMap (AmpleFiniteAvoidance.grading L)
         (Stacks.ExternalGrading.of_mem_summand k h) hc _) = _
   rw [HomogeneousLocalization.awayMap_mk, chartRingMap_mk' L c hVc hm.symm,
     Stacks.SectionRingChartMap.chartRingMap_mk, Stacks.SectionRingChartMap.chartFamily_apply,
@@ -167,11 +167,11 @@ private theorem chartHomOn_eq_awayι_of_mul {j k m : ℕ} (g : powSections L j) 
     (chartHomOn L g hj hVg).val
       = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
             (Stacks.SectionRingChartMap.chartRingMap L c hVc)) ≫
-          Proj.awayι (grading L) (DirectSum.of (powSections L) m c)
+          Proj.awayι (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) m c)
             (Stacks.ExternalGrading.of_mem_summand m c) hm0 := by
   rw [chartHomOn_val, ← chartRingMap_comp_awayMap L g h c hm hVg hVh hVc hc,
     CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc,
-    Proj.SpecMap_awayMap_awayι (grading L) (Stacks.ExternalGrading.of_mem_summand j g) hj
+    Proj.SpecMap_awayMap_awayι (AmpleFiniteAvoidance.grading L) (Stacks.ExternalGrading.of_mem_summand j g) hj
       (Stacks.ExternalGrading.of_mem_summand k h) hc]
   rfl
 
@@ -184,7 +184,7 @@ public theorem chartHomOn_eq_awayι {d e : ℕ} (a : powSections L d) (b : powSe
     (chartHomOn L a hd hVa).val
       = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
             (Stacks.SectionRingChartMap.chartRingMap L (mul a b) hV)) ≫
-          Proj.awayι (grading L) (DirectSum.of (powSections L) (d + e) (mul a b))
+          Proj.awayι (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) (d + e) (mul a b))
             (Stacks.ExternalGrading.of_mem_summand (d + e) (mul a b)) hde := by
   exact chartHomOn_eq_awayι_of_mul L a b (mul a b) rfl hd hde hVa hVb hV
     (Stacks.SectionRingChartMap.of_mul_eq L a b)

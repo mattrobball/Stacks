@@ -51,9 +51,10 @@ that map. This is the delegation the strong-system statements of Stacks 0A35 and
 Tags covered: 0EXZ.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w t
 
@@ -96,3 +97,4 @@ theorem AbelianSheafSystem.exists_mono_to_pointwise_injective
 end InverseSystemOfSites
 
 end
+end Stacks

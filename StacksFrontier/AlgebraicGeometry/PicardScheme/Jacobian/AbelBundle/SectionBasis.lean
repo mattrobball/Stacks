@@ -41,13 +41,13 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation 
   (hdim : ∀ s : S, topologicalKrullDim ↥(f.fiber s) ≤ 1) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
   (A : Grp (Over S)) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
 
 omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 include hθ in
 /-- **The translated universal class has degree `d` on every fibre of `X_A ⟶ A`.** -/
 theorem relativeInvertibleDegreeHomAt_abelTranslatedClass (w : A.X.left) :
-    relativeInvertibleDegreeHomAt (bcProj f A.X) (topologicalKrullDim_fiber_bcProj_le f hdim A.X) w
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f A.X) (topologicalKrullDim_fiber_bcProj_le f hdim A.X) w
       (abelTranslatedClass f hdim σ hσ A e θ) = d := by
   have h0 := (mem_groupZero_iff f hdim σ hσ A.X _).1
     (Multiplicative.toAdd (abelUniversalElement f hdim σ hσ A e)).property w
@@ -60,7 +60,7 @@ end General
 section Field
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
 
 /-- The pullback of an invertible module along a morphism of schemes has the pulled-back class. -/
 theorem picardClass_pullback {Y Z : Scheme.{u}} (h : Y ⟶ Z) (L : Z.Modules)
@@ -88,13 +88,13 @@ theorem fibre_cohomology_of_degree {T : Over (Spec (.of k))} {K : Type u} [Field
     (F : (bc f T).Modules)
     (hF : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f T).toRingedSpace) F)
-    {d : ℕ} (hd : 2 * (genus f : ℤ) - 1 ≤ d)
-    (hdeg : ∀ t : Spec (.of K), relativeInvertibleDegreeHomAt (bcProj f T)
+    {d : ℕ} (hd : 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d)
+    (hdeg : ∀ t : Spec (.of K), AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
       (topologicalKrullDim_fiber_bcProj_le f hdim T) (s t)
       (Stacks.SheafOfModules.picardClass _ _ F hF) = d) :
-    (∀ i : ℕ, 0 < i → IsZero (cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj F) i)) ∧
-      (Module.finrank K (cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj F) 0) : ℤ) =
-        d + 1 - genus f := by
+    (∀ i : ℕ, 0 < i → IsZero (AlgebraicGeometry.cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj F) i)) ∧
+      (Module.finrank K (AlgebraicGeometry.cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj F) 0) : ℤ) =
+        d + 1 - AlgebraicGeometry.genus f := by
   have hbig : IsPullback (gp ≫ pullback.fst f T.hom) fp f
       (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
     rw [← hs]
@@ -103,16 +103,16 @@ theorem fibre_cohomology_of_degree {T : Over (Spec (.of k))} {K : Type u} [Field
   have hdimX : topologicalKrullDim X ≤ 1 :=
     AlgebraicGeometry.topologicalKrullDim_le_one_of_smoothOfRelativeDimension f
   have hdim' : topologicalKrullDim Xp ≤ 1 := by
-    rwa [topologicalKrullDim_baseChange k K _ fp f hbig]
+    rwa [AlgebraicGeometry.topologicalKrullDim_baseChange k K _ fp f hbig]
   have hM := Stacks.Modules.isInvertible_pullback gp F
-  have hdeg' : invertibleCurveDegreeHom K fp hdim'
+  have hdeg' : AlgebraicGeometry.invertibleCurveDegreeHom K fp hdim'
       (Stacks.SheafOfModules.picardClass _ _ ((Scheme.Modules.pullback gp).obj F) hM) = d := by
     have hfib : ∀ t, topologicalKrullDim ↥(fp.fiber t) ≤ 1 := fun t => by
       rwa [topologicalKrullDim_fiber_spec fp t]
     have t : Spec (.of K) := show PrimeSpectrum K from IsLocalRing.closedPoint K
     rw [← relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom fp hfib hdim' t,
       picardClass_pullback gp F hF hM]
-    exact (relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback hsq
+    exact (AlgebraicGeometry.relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback hsq
         (topologicalKrullDim_fiber_bcProj_le f hdim T) hfib t _).trans (hdeg t)
   obtain ⟨h1, h0⟩ := AlgebraicGeometry.isZero_cohomologyOverField_one_and_finrank_zero_of_baseChange
     k f (gp ≫ pullback.fst f T.hom) fp hbig hdim' _ hM (by rwa [hdeg'])
@@ -120,36 +120,36 @@ theorem fibre_cohomology_of_degree {T : Over (Spec (.of k))} {K : Type u} [Field
   rcases i with _ | _ | i
   · omega
   · exact h1
-  · exact isZero_cohomologyOverField_of_topologicalKrullDim_le K fp _ (d := 1) hdim' (by omega)
+  · exact AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le K fp _ (d := 1) hdim' (by omega)
 
 end Field
 
 section Basis
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
   (A : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
 
 include hθ in
 /-- On the base change of `X` to an open `W ⊆ A`, the restriction of the translated universal
 class to the fibre over a field point of `W` has no higher cohomology and `d + 1 - g` sections. -/
-theorem fibre_cohomology_abelTranslatedClass (hd : 2 * (genus f : ℤ) - 1 ≤ d) (W : A.X.left.Opens)
+theorem fibre_cohomology_abelTranslatedClass (hd : 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d) (W : A.X.left.Opens)
     {K : Type u} [Field K] {Xp : Scheme.{u}} (gp : Xp ⟶ bc f (Over.mk (W.ι ≫ A.X.hom)))
     (fp : Xp ⟶ Spec (.of K)) (s : Spec (.of K) ⟶ W.toScheme)
     (hsq : IsPullback gp fp (bcProj f (Over.mk (W.ι ≫ A.X.hom))) s) :
     letI : Algebra k K := (Spec.preimage (s ≫ W.ι ≫ A.X.hom)).hom.toAlgebra
-    (∀ i : ℕ, 0 < i → IsZero (cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj
+    (∀ i : ℕ, 0 < i → IsZero (AlgebraicGeometry.cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj
       ((Scheme.Modules.pullback (bcMap f (Over.homMk W.ι rfl : Over.mk (W.ι ≫ A.X.hom) ⟶ A.X))).obj
         (Stacks.Picard.picardRepresentative (bc f A.X).toRingedSpace
           (abelTranslatedClass f hdim σ hσ A e θ)).obj)) i)) ∧
-      (Module.finrank K (cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj
+      (Module.finrank K (AlgebraicGeometry.cohomologyOverField K fp ((Scheme.Modules.pullback gp).obj
       ((Scheme.Modules.pullback (bcMap f (Over.homMk W.ι rfl : Over.mk (W.ι ≫ A.X.hom) ⟶ A.X))).obj
         (Stacks.Picard.picardRepresentative (bc f A.X).toRingedSpace
-          (abelTranslatedClass f hdim σ hσ A e θ)).obj)) 0) : ℤ) = d + 1 - genus f := by
+          (abelTranslatedClass f hdim σ hσ A e θ)).obj)) 0) : ℤ) = d + 1 - AlgebraicGeometry.genus f := by
   let : Algebra k K := (Spec.preimage (s ≫ W.ι ≫ A.X.hom)).hom.toAlgebra
   set ι : Over.mk (W.ι ≫ A.X.hom) ⟶ A.X := Over.homMk W.ι rfl
   set L := Stacks.Picard.picardRepresentative (bc f A.X).toRingedSpace
@@ -161,7 +161,7 @@ theorem fibre_cohomology_abelTranslatedClass (hd : 2 * (genus f : ℤ) - 1 ≤ d
     exact (Spec.map_preimage _).symm
   · rw [picardClass_pullback (bcMap f ι) L.obj L.property hF,
       Stacks.Picard.classOf_picardRepresentative,
-      relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback (bcMap_isPullback_proj f ι)
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback (bcMap_isPullback_proj f ι)
         (topologicalKrullDim_fiber_bcProj_le f hdim A.X)]
     exact relativeInvertibleDegreeHomAt_abelTranslatedClass f hdim σ hσ A e θ hθ _
 
@@ -172,12 +172,12 @@ theorem finrank_cohomologyOverField_zero_eq_of_bijective {K : Type u} [Field K] 
     (p : Y ⟶ Spec (.of K)) (M : Y.Modules) {n : ℕ} (s : Fin n → Γ(M, ⊤))
     (hbij : Function.Bijective (fun c : Fin n → Γ(Spec (.of K), ⊤) =>
       ∑ i, (p.appTop (c i) : Γ(Y, ⊤)) • s i)) :
-    Module.finrank K (cohomologyOverField K p M 0) = n := by
-  rw [← finrank_globalSectionsOverField]
+    Module.finrank K (AlgebraicGeometry.cohomologyOverField K p M 0) = n := by
+  rw [← AlgebraicGeometry.finrank_globalSectionsOverField]
   let ψ : K →+* Γ(Spec (.of K), ⊤) := (Scheme.ΓSpecIso (.of K)).inv.hom
   have hψ : Function.Bijective ψ :=
     ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of K)).inv
-  let Φ : (Fin n → K) →ₗ[K] globalSectionsOverField K p M :=
+  let Φ : (Fin n → K) →ₗ[K] AlgebraicGeometry.globalSectionsOverField K p M :=
     { toFun := fun c => (∑ i, (p.appTop (ψ (c i)) : Γ(Y, ⊤)) • s i : Γ(M, ⊤))
       map_add' := fun c c' => by
         simp only [Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
@@ -200,10 +200,10 @@ include hθ in
 `d ≥ 2g - 1` and `y ∈ A`, there are an affine open `W ∋ y`, `g ∈ Γ(W, 𝒪)` with `y ∈ D(g)`, and
 sections `e₁, …, e_{d+1-g}` of the translated universal class on `X_W` whose pullbacks form a
 basis of the sections of its pullback over every affine scheme mapping into `D(g)`. -/
-theorem exists_abelSectionBasis [LocallyOfFiniteType A.X.hom] (hd : 2 * (genus f : ℤ) - 1 ≤ d)
+theorem exists_abelSectionBasis [LocallyOfFiniteType A.X.hom] (hd : 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d)
     (y : A.X.left) :
     ∃ (W : A.X.left.Opens) (_ : IsAffineOpen W) (hyW : y ∈ W) (g : Γ(W, ⊤))
-      (eW : Fin (d + 1 - genus f) → Γ((Scheme.Modules.pullback (bcMap f
+      (eW : Fin (d + 1 - AlgebraicGeometry.genus f) → Γ((Scheme.Modules.pullback (bcMap f
         (Over.homMk W.ι rfl : Over.mk (W.ι ≫ A.X.hom) ⟶ A.X))).obj
           (Stacks.Picard.picardRepresentative (bc f A.X).toRingedSpace
             (abelTranslatedClass f hdim σ hσ A e θ)).obj, ⊤)),
@@ -212,8 +212,8 @@ theorem exists_abelSectionBasis [LocallyOfFiniteType A.X.hom] (hd : 2 * (genus f
         Set.range h ⊆ (W.toScheme.basicOpen g : Set W.toScheme) →
         ∀ (p' : Y' ⟶ T') (g' : Y' ⟶ bc f (Over.mk (W.ι ≫ A.X.hom))),
           IsPullback g' p' (bcProj f (Over.mk (W.ι ≫ A.X.hom))) h →
-          Function.Bijective (fun c : Fin (d + 1 - genus f) → Γ(T', ⊤) =>
-            ∑ i, (p'.appTop (c i) : Γ(Y', ⊤)) • pullbackGlobalSections g' _ (eW i)) := by
+          Function.Bijective (fun c : Fin (d + 1 - AlgebraicGeometry.genus f) → Γ(T', ⊤) =>
+            ∑ i, (p'.appTop (c i) : Γ(Y', ⊤)) • AlgebraicGeometry.pullbackGlobalSections g' _ (eW i)) := by
   obtain ⟨W, hW, hyW, -⟩ : ∃ W : A.X.left.Opens, W ∈ A.X.left.affineOpens ∧ y ∈ W ∧ W ≤ ⊤ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       A.X.left.isBasis_affineOpens) (show y ∈ (⊤ : A.X.left.Opens) from trivial)
@@ -239,7 +239,7 @@ theorem exists_abelSectionBasis [LocallyOfFiniteType A.X.hom] (hd : 2 * (genus f
           ((fibre_cohomology_abelTranslatedClass f hdim σ hσ A e θ hθ hd W gp fp _ hpull).1 i hi)
         exact this)
   -- the rank is `d + 1 - g`, read on the fibre over `y`
-  have hn : n = d + 1 - genus f := by
+  have hn : n = d + 1 - AlgebraicGeometry.genus f := by
     set y₀ : W.toScheme := ⟨y, hyW⟩
     let h := W.toScheme.fromSpecResidueField y₀
     have hsq := IsPullback.of_hasPullback (bcProj f (Over.mk (W.ι ≫ A.X.hom))) h

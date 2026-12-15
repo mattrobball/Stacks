@@ -218,11 +218,11 @@ omit [PreservesFiniteColimits F] in
 `Stacks.DerivedIndexing.rightDerivedPlusUnitSingle` read by `H⁰`**, after the identification of the
 cohomology of `F(N)[0]` with `F(N)`. -/
 theorem isoRightDerivedPlusSingle_zero_hom_app (N : A) :
-    (F.isoRightDerivedPlusSingle 0).hom.app N =
+    ((CategoryTheory.Functor.isoRightDerivedPlusSingle F 0)).hom.app N =
       (DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso 0).inv.app (F.obj N) ≫
         (DerivedCategory.Plus.homologyFunctor B 0).map
           ((Stacks.DerivedIndexing.rightDerivedPlusUnitSingle F).app N) := by
-  rw [F.isoRightDerivedPlusSingle_hom_app 0 N]
+  rw [(CategoryTheory.Functor.isoRightDerivedPlusSingle_hom_app F 0 N)]
   change _ = _ ≫ (DerivedCategory.Plus.homologyFunctor B 0).map (_ ≫ _ ≫ _)
   rw [Functor.map_comp, Functor.map_comp]
   rfl
@@ -253,12 +253,12 @@ isomorphism `CategoryTheory.Functor.isoRightDerivedPlusSingle F 0` of [Stacks, T
 followed by the comparison `Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso F 0` at the
 complex `N[0]`, is `F` of the identification of the cohomology of `N[0]` with `N`. -/
 theorem isoRightDerivedPlusSingle_hom_app_comp_exactRightDerivedPlusHomologyIso (N : A) :
-    (F.isoRightDerivedPlusSingle 0).hom.app N ≫
+    ((CategoryTheory.Functor.isoRightDerivedPlusSingle F 0)).hom.app N ≫
         (exactRightDerivedPlusHomologyIso F 0).hom.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj N) =
       F.map ((DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso 0).inv.app N) := by
   let H := DerivedCategory.Plus.homologyFunctor B 0
-  have hI := F.isoRightDerivedPlusSingle_hom_app 0 N
+  have hI := (CategoryTheory.Functor.isoRightDerivedPlusSingle_hom_app F 0 N)
   have hE : (exactRightDerivedPlusHomologyIso F 0).hom.app
         ((DerivedCategory.Plus.singleFunctor A 0).obj N) =
       H.map ((exactMapDerivedCategoryPlusIso F).inv.app
@@ -266,32 +266,32 @@ theorem isoRightDerivedPlusSingle_hom_app_comp_exactRightDerivedPlusHomologyIso 
         (derivedHomologyIso F 0).hom.app
           (DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor A 0).obj N)) := rfl
   have h₁ := (exactMapDerivedCategoryPlusIso F).inv.naturality
-    ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N)
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N)
   have h₂ : F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj N) ≫
       (exactMapDerivedCategoryPlusIso F).inv.app
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor A 0).obj N)) =
-      F.mapDerivedCategoryPlusFactorsh.inv.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app
         ((HomotopyCategory.Plus.singleFunctor A 0).obj N) := by
     rw [exactMapDerivedCategoryPlusIso_inv_app_Qh]
     simp
   have h₃ := exactSingleFunctorRightDerivedPlusIso_residual F N
-  have h₄ := F.mapDerivedCategoryPlusFactorsh.hom_inv_id_app
+  have h₄ := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom_inv_id_app
     ((HomotopyCategory.Plus.singleFunctor A 0).obj N)
-  have h₅ : F.mapDerivedCategoryPlus.map
-        ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app N) ≫
-      F.mapDerivedCategoryPlus.map ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N) =
+  have h₅ : (CategoryTheory.Functor.mapDerivedCategoryPlus F).map
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app N) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus F).map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N) =
         𝟙 _ :=
-    (F.mapDerivedCategoryPlus.map_comp _ _).symm.trans
-      ((congrArg F.mapDerivedCategoryPlus.map
-        ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom_inv_id_app N)).trans
-          (F.mapDerivedCategoryPlus.map_id _))
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map_comp _ _).symm.trans
+      ((congrArg (CategoryTheory.Functor.mapDerivedCategoryPlus F).map
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom_inv_id_app N)).trans
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map_id _))
   have hX := plus_algebra h₁ h₂ h₃ h₄ h₅
   have hU := singleFunctorCompHomologyFunctorIso_inv_comp_derivedHomologyIso F N
   have hι := ι_map_exactMapDerivedCategoryPlusSingle_inv_app F 0 N
-  have h : H.map ((Functor.mapSingleFunctorCompQhIso F).inv.app N) ≫
+  have h : H.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIso F).inv.app N) ≫
       H.map (F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj N)) ≫
         H.map (F.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N)) ≫
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N)) ≫
           H.map ((exactMapDerivedCategoryPlusIso F).inv.app
             ((DerivedCategory.Plus.singleFunctor A 0).obj N)) =
       H.map ((exactMapDerivedCategoryPlusSingle F 0).inv.app N) := by

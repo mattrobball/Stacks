@@ -246,23 +246,23 @@ theorem conjugateRestrict_scalar (H : X.Modules) (r : Γ(U.toScheme, ⊤))
     (τ τ' : Scheme.Modules.restrict F (f ⁻¹ᵁ U).ι ⟶ Scheme.Modules.restrict H (f ⁻¹ᵁ U).ι)
     (hτ : τ' = preimageScalar f U r (Scheme.Modules.restrict F (f ⁻¹ᵁ U).ι) ≫ τ) :
     (rightDerivedPlusRestrictObjIso f U n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map τ' ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map τ' ≫
           (rightDerivedPlusRestrictObjIso f U n H).hom =
       openScalar U r ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)) ≫
         ((rightDerivedPlusRestrictObjIso f U n F).inv ≫
-          ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map τ ≫
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map τ ≫
             (rightDerivedPlusRestrictObjIso f U n H).hom) := by
-  have hlin : ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map
+  have hlin : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map
         (preimageScalar f U r ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj F)) =
-      openScalar U r (((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).obj
+      openScalar U r (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj F)) :=
     rightDerivedPlus_pushforward_map_baseScalar_toSpecΓ (f ∣_ U) n r _
   have hnat : (rightDerivedPlusRestrictObjIso f U n F).inv ≫
-        openScalar U r (((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).obj
+        openScalar U r (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj F)) =
       openScalar U r ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)) ≫
         (rightDerivedPlusRestrictObjIso f U n F).inv :=
     (AlgebraicGeometry.baseScalar ↑Γ(U.toScheme, ⊤)
       (Over.mk U.toScheme.toSpecΓ :
@@ -283,16 +283,16 @@ theorem higherDirectImageTensorSection_smul (r : Γ(Y, U)) (s : Γ(G, U)) :
     higherDirectImageTensorSection f F G n U (r • s) =
       @CategoryStruct.comp _ _
         ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))
         ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))
         ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
             (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
               X.toRingedSpace.IsSheaf⟩).obj F).obj ((Scheme.Modules.pullback f).obj G))))
         (openScalar U (Y.presheaf.map (eqToHom U.ι_image_top).op r)
           ((Scheme.Modules.restrictFunctor U.ι).obj
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)))
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)))
         (higherDirectImageTensorSection f F G n U s) := by
   rw [higherDirectImageTensorSection_eq f F G n U (r • s),
     higherDirectImageTensorSection_eq f F G n U s]

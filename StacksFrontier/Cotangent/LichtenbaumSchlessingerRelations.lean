@@ -57,6 +57,7 @@ Lichtenbaum–Schlessinger complex with `Ker(I ⊗ I → I²)` modulo antisymmet
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct Stacks.Cotangent
 
 universe u v w
@@ -64,6 +65,7 @@ universe u v w
 noncomputable section
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 variable {X T : Type w} (P : Algebra.Presentation A B X T)
@@ -372,7 +374,7 @@ theorem exists_kerTensorRelation_eq (r : T →₀ P.Ring) (hr : relationMap P r 
 
 section Tensor
 
-open KaehlerDifferential
+open _root_.KaehlerDifferential
 
 /-- For a `P`-module `M`, `p ∈ P` and `m ∈ M`, `1 ⊗ p m = p̄ (1 ⊗ m)` in `B ⊗_P M`, where `p̄` is
 the image of `p` in `B`. -/
@@ -597,3 +599,4 @@ end Twisted
 end Algebra.Presentation
 
 end
+end Stacks

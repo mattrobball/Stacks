@@ -72,27 +72,29 @@ wants it; the casts are definitional and the `have`s carry no proof obligation.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits SheafOfModules TopologicalSpace
+open _root_.CategoryTheory Limits _root_.SheafOfModules TopologicalSpace
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Restriction along an open immersion -/
 
 /-- **Restriction along an open immersion preserves finite type.** Restriction is isomorphic to
 the pullback functor, and pullback preserves finite type on any ringed space. -/
-theorem isFiniteType_restrict (f : Y ⟶ X) [IsOpenImmersion f] (M : X.Modules)
+theorem isFiniteType_restrict (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (M : X.Modules)
     [M.IsFiniteType] : (M.restrict f).IsFiniteType :=
-  have h : ((Scheme.Modules.pullback f).obj M).IsFiniteType :=
+  have h : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom M
-  have : ((Scheme.Modules.pullback f).obj M).IsFiniteType := h
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).IsFiniteType := h
   Stacks.SheafOfModules.isFiniteType_of_iso.{u}
-    ((Scheme.Modules.restrictFunctorIsoPullback f).app M).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app M).symm
 
 /-- Quasi-coherence is invariant under isomorphism of `𝒪_X`-modules. -/
 theorem isQuasicoherent_of_modulesIso {M N : X.Modules} (e : M ≅ N) (h : M.IsQuasicoherent) :
@@ -103,23 +105,23 @@ theorem isQuasicoherent_of_modulesIso {M N : X.Modules} (e : M ≅ N) (h : M.IsQ
 
 /-- For an open immersion `f : Y ⟶ X` and an open `W` of `X` contained in the image of `f`, the
 open subscheme `f ⁻¹ᵁ W` of `Y` is isomorphic to the open subscheme `W` of `X`. -/
-noncomputable def preimageIsoOfLeOpensRange (f : Y ⟶ X) [IsOpenImmersion f] {W : X.Opens}
+noncomputable def preimageIsoOfLeOpensRange (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] {W : X.Opens}
     (hW : W ≤ f.opensRange) : (f ⁻¹ᵁ W : Y.Opens).toScheme ≅ (W : X.Opens).toScheme :=
   f.isoImage (f ⁻¹ᵁ W) ≪≫ X.isoOfEq (by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hW])
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hW])
 
 /-- The isomorphism `preimageIsoOfLeOpensRange f hW` followed by the inclusion of `W` is the
 inclusion of `f ⁻¹ᵁ W` followed by `f`. -/
 @[reassoc]
-lemma preimageIsoOfLeOpensRange_hom_ι (f : Y ⟶ X) [IsOpenImmersion f] {W : X.Opens}
+lemma preimageIsoOfLeOpensRange_hom_ι (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] {W : X.Opens}
     (hW : W ≤ f.opensRange) :
     (preimageIsoOfLeOpensRange f hW).hom ≫ W.ι = (f ⁻¹ᵁ W).ι ≫ f := by
-  rw [preimageIsoOfLeOpensRange, Iso.trans_hom, Category.assoc, Scheme.isoOfEq_hom_ι,
-    Scheme.Hom.isoImage_hom_ι]
+  rw [preimageIsoOfLeOpensRange, Iso.trans_hom, Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι,
+    AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι]
 
 /-- An open contained in the image of an open immersion is quasi-compact exactly when its
 preimage is: an open immersion is a topological embedding. -/
-lemma isCompact_preimage_of_le_opensRange (f : Y ⟶ X) [IsOpenImmersion f] {W : X.Opens}
+lemma isCompact_preimage_of_le_opensRange (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] {W : X.Opens}
     (hW : W ≤ f.opensRange) (hc : IsCompact (W : Set X)) :
     IsCompact ((f ⁻¹ᵁ W : Y.Opens) : Set Y) := by
   rw [f.isOpenEmbedding.isEmbedding.isCompact_iff]
@@ -131,20 +133,20 @@ lemma isCompact_preimage_of_le_opensRange (f : Y ⟶ X) [IsOpenImmersion f] {W :
 /-- **The two readings of "restrict to `W`" agree.** For an open immersion `f : Y ⟶ X` and an
 open `W` of `X` inside the image of `f`, restricting to `Y` and then to `f ⁻¹ᵁ W` is restricting
 to `W` and then transporting along `AlgebraicGeometry.preimageIsoOfLeOpensRange`. -/
-noncomputable def restrictFunctorPreimageIso (f : Y ⟶ X) [IsOpenImmersion f] {W : X.Opens}
+noncomputable def restrictFunctorPreimageIso (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] {W : X.Opens}
     (hW : W ≤ f.opensRange) :
-    Scheme.Modules.restrictFunctor f ⋙ Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W).ι ≅
-      Scheme.Modules.restrictFunctor W.ι ⋙
-        Scheme.Modules.restrictFunctor (preimageIsoOfLeOpensRange f hW).hom :=
-  (Scheme.Modules.restrictFunctorComp (f ⁻¹ᵁ W).ι f).symm ≪≫
-    Scheme.Modules.restrictFunctorCongr (preimageIsoOfLeOpensRange_hom_ι f hW).symm ≪≫
-    Scheme.Modules.restrictFunctorComp (preimageIsoOfLeOpensRange f hW).hom W.ι
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor f ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W).ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (preimageIsoOfLeOpensRange f hW).hom :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (f ⁻¹ᵁ W).ι f).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (preimageIsoOfLeOpensRange_hom_ι f hW).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (preimageIsoOfLeOpensRange f hW).hom W.ι
 
 /-! ### Transport along an isomorphism of schemes -/
 
 open Stacks.AlgebraicGeometry.CoherentTFAE in
 /-- Restriction along an isomorphism of schemes reflects finite type. -/
-theorem isFiniteType_of_restrict_iso {A : Scheme.{u}} (e : A ≅ Y) (G : Y.Modules)
+theorem isFiniteType_of_restrict_iso {A : AlgebraicGeometry.Scheme.{u}} (e : A ≅ Y) (G : Y.Modules)
     (h : (G.restrict e.hom).IsFiniteType) : G.IsFiniteType :=
   have _h0 : (G.restrict e.hom).IsFiniteType := h
   have h1 : ((G.restrict e.hom).restrict e.inv).IsFiniteType := isFiniteType_restrict _ _
@@ -153,7 +155,7 @@ theorem isFiniteType_of_restrict_iso {A : Scheme.{u}} (e : A ≅ Y) (G : Y.Modul
 
 open Stacks.AlgebraicGeometry.CoherentTFAE in
 /-- Restriction along an isomorphism of schemes reflects quasi-coherence. -/
-theorem isQuasicoherent_of_restrict_iso {A : Scheme.{u}} (e : A ≅ Y) (G : Y.Modules)
+theorem isQuasicoherent_of_restrict_iso {A : AlgebraicGeometry.Scheme.{u}} (e : A ≅ Y) (G : Y.Modules)
     (h : (G.restrict e.hom).IsQuasicoherent) : G.IsQuasicoherent :=
   have _h0 : (G.restrict e.hom).IsQuasicoherent := h
   have h1 : ((G.restrict e.hom).restrict e.inv).IsQuasicoherent := inferInstance
@@ -163,38 +165,38 @@ theorem isQuasicoherent_of_restrict_iso {A : Scheme.{u}} (e : A ≅ Y) (G : Y.Mo
 
 /-- Finite type on an open passes to any smaller open. -/
 theorem isFiniteType_restrict_of_le (M : X.Modules) {W Z : X.Opens} (hWZ : W ≤ Z)
-    (hZ : ((Scheme.Modules.restrictFunctor Z.ι).obj M).IsFiniteType) :
-    ((Scheme.Modules.restrictFunctor W.ι).obj M).IsFiniteType := by
+    (hZ : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.ι).obj M).IsFiniteType) :
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).IsFiniteType := by
   have hW : W ≤ Z.ι.opensRange := by simpa using hWZ
   have h1 : ((M.restrict Z.ι).restrict (Z.ι ⁻¹ᵁ W).ι).IsFiniteType := isFiniteType_restrict _ _
-  have _h2 : ((Scheme.Modules.restrictFunctor Z.ι ⋙
-      Scheme.Modules.restrictFunctor (Z.ι ⁻¹ᵁ W).ι).obj M).IsFiniteType := h1
-  have h3 : ((Scheme.Modules.restrictFunctor W.ι ⋙ Scheme.Modules.restrictFunctor
+  have _h2 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (Z.ι ⁻¹ᵁ W).ι).obj M).IsFiniteType := h1
+  have h3 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (preimageIsoOfLeOpensRange Z.ι hW).hom).obj M).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} ((restrictFunctorPreimageIso Z.ι hW).app M)
   exact isFiniteType_of_restrict_iso _ _ h3
 
 /-- Finite type of `M|_W`, read on the open subscheme `Z.ι ⁻¹ᵁ W` of `Z` for `W ≤ Z`. -/
 theorem isFiniteType_restrict_preimage_of_le (M : X.Modules) {W Z : X.Opens}
-    (hWZ : W ≤ Z) (hW : ((Scheme.Modules.restrictFunctor W.ι).obj M).IsFiniteType) :
-    (((Scheme.Modules.restrictFunctor Z.ι).obj M).restrict (Z.ι ⁻¹ᵁ W).ι).IsFiniteType := by
+    (hWZ : W ≤ Z) (hW : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).IsFiniteType) :
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.ι).obj M).restrict (Z.ι ⁻¹ᵁ W).ι).IsFiniteType := by
   have hWr : W ≤ Z.ι.opensRange := by simpa using hWZ
-  have h1 : (((Scheme.Modules.restrictFunctor W.ι).obj M).restrict
+  have h1 : (((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).restrict
       (preimageIsoOfLeOpensRange Z.ι hWr).hom).IsFiniteType := isFiniteType_restrict _ _
-  have _h2 : ((Scheme.Modules.restrictFunctor W.ι ⋙ Scheme.Modules.restrictFunctor
+  have _h2 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (preimageIsoOfLeOpensRange Z.ι hWr).hom).obj M).IsFiniteType := h1
   exact Stacks.SheafOfModules.isFiniteType_of_iso.{u}
     ((restrictFunctorPreimageIso Z.ι hWr).app M).symm
 
 /-- Quasi-coherence of `M|_W`, read on the open subscheme `Z.ι ⁻¹ᵁ W` of `Z` for `W ≤ Z`. -/
 theorem isQuasicoherent_restrict_preimage_of_le (M : X.Modules) {W Z : X.Opens}
-    (hWZ : W ≤ Z) (hW : ((Scheme.Modules.restrictFunctor W.ι).obj M).IsQuasicoherent) :
-    (((Scheme.Modules.restrictFunctor Z.ι).obj M).restrict (Z.ι ⁻¹ᵁ W).ι).IsQuasicoherent := by
+    (hWZ : W ≤ Z) (hW : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).IsQuasicoherent) :
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.ι).obj M).restrict (Z.ι ⁻¹ᵁ W).ι).IsQuasicoherent := by
   have hWr : W ≤ Z.ι.opensRange := by simpa using hWZ
-  have _h0 : ((Scheme.Modules.restrictFunctor W.ι).obj M).IsQuasicoherent := hW
-  have h1 : (((Scheme.Modules.restrictFunctor W.ι).obj M).restrict
+  have _h0 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).IsQuasicoherent := hW
+  have h1 : (((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M).restrict
       (preimageIsoOfLeOpensRange Z.ι hWr).hom).IsQuasicoherent := inferInstance
-  have h2 : ((Scheme.Modules.restrictFunctor W.ι ⋙ Scheme.Modules.restrictFunctor
+  have h2 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (preimageIsoOfLeOpensRange Z.ι hWr).hom).obj M).IsQuasicoherent := h1
   exact isQuasicoherent_of_modulesIso ((restrictFunctorPreimageIso Z.ι hWr).app M).symm h2
 
@@ -207,15 +209,15 @@ sections.** This is [Stacks, Tag 01PB] for an affine open of an arbitrary scheme
 `AlgebraicGeometry.tilde_isFiniteType_iff` turns finite type for a `tilde` into finiteness of
 the module. -/
 theorem finite_specModule_of_isFiniteType (F : X.Modules) [F.IsQuasicoherent] {V : X.Opens}
-    (hV : IsAffineOpen V)
-    (h : ((Scheme.Modules.restrictFunctor V.ι).obj F).IsFiniteType) :
+    (hV : AlgebraicGeometry.IsAffineOpen V)
+    (h : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F).IsFiniteType) :
     Module.Finite Γ(X, V) (specModule F hV) := by
-  have _h0 : ((Scheme.Modules.restrictFunctor V.ι).obj F).IsFiniteType := h
+  have _h0 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F).IsFiniteType := h
   have _h1 : (specRestrict F hV).IsFiniteType := isFiniteType_restrict _ _
   have hqc : (specRestrict F hV).IsQuasicoherent := inferInstance
   have hiso : IsIso (specRestrict F hV).fromTildeΓ :=
-    (isQuasicoherent_iff_isIso_fromTildeΓ _).mp hqc
-  have h2 : (tilde (specModule F hV)).IsFiniteType :=
+    (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ _).mp hqc
+  have h2 : (AlgebraicGeometry.tilde (specModule F hV)).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} (@asIso _ _ _ _ _ hiso).symm
   exact (tilde_isFiniteType_iff _).mp h2
 
@@ -238,13 +240,13 @@ quasi-coherence hypothesis, by the generating-sections route; this is the quasi-
 form, whose proof factors through the affine shape of [Stacks, Tag 01XZ] (4). -/
 theorem isFiniteType_of_restrict_of_isQuasicoherent (M : X.Modules) [M.IsQuasicoherent]
     {I : Type w} (U : I → X.Opens) (hU : iSup U = ⊤)
-    (h : ∀ i, ((Scheme.Modules.restrictFunctor (U i).ι).obj M).IsFiniteType) :
+    (h : ∀ i, ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U i).ι).obj M).IsFiniteType) :
     M.IsFiniteType := by
-  have hcov : IsOpenCover (fun s : {V : X.Opens // IsAffineOpen V ∧ ∃ i, V ≤ U i} => s.val) := by
+  have hcov : IsOpenCover (fun s : {V : X.Opens // AlgebraicGeometry.IsAffineOpen V ∧ ∃ i, V ≤ U i} => s.val) := by
     rw [IsOpenCover, eq_top_iff]
     intro x _
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (show x ∈ iSup U from hU ▸ trivial)
-    obtain ⟨V, hVaff, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset hi
+    obtain ⟨V, hVaff, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hi
     exact Opens.mem_iSup.mpr ⟨⟨V, hVaff, i, hVU⟩, hxV⟩
   refine isFiniteType_of_cover_isFiniteTildeOn M _ hcov (fun s => s.property.1) fun s => ?_
   obtain ⟨i, hi⟩ := s.property.2
@@ -264,9 +266,9 @@ private lemma isOpenCover_preimage_sup (U V : X.Opens) :
 
 /-- **Quasi-coherence over a union of two opens.** -/
 theorem isQuasicoherent_restrict_sup (M : X.Modules) {U V : X.Opens}
-    (hU : ((Scheme.Modules.restrictFunctor U.ι).obj M).IsQuasicoherent)
-    (hV : ((Scheme.Modules.restrictFunctor V.ι).obj M).IsQuasicoherent) :
-    ((Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsQuasicoherent := by
+    (hU : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M).IsQuasicoherent)
+    (hV : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M).IsQuasicoherent) :
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsQuasicoherent := by
   refine Stacks.Modules.isQuasicoherent_of_restrict _ _
     (isOpenCover_preimage_sup U V) fun b => ?_
   cases b with
@@ -276,12 +278,12 @@ theorem isQuasicoherent_restrict_sup (M : X.Modules) {U V : X.Opens}
 /-- **Finite type over a union of two opens**, for a module which is quasi-coherent on each of
 them. -/
 theorem isFiniteType_restrict_sup (M : X.Modules) {U V : X.Opens}
-    (hUqc : ((Scheme.Modules.restrictFunctor U.ι).obj M).IsQuasicoherent)
-    (hVqc : ((Scheme.Modules.restrictFunctor V.ι).obj M).IsQuasicoherent)
-    (hU : ((Scheme.Modules.restrictFunctor U.ι).obj M).IsFiniteType)
-    (hV : ((Scheme.Modules.restrictFunctor V.ι).obj M).IsFiniteType) :
-    ((Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsFiniteType := by
-  have _hqc : ((Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsQuasicoherent :=
+    (hUqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M).IsQuasicoherent)
+    (hVqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M).IsQuasicoherent)
+    (hU : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M).IsFiniteType)
+    (hV : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M).IsFiniteType) :
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsFiniteType := by
+  have _hqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U ⊔ V).ι).obj M).IsQuasicoherent :=
     isQuasicoherent_restrict_sup M hUqc hVqc
   refine isFiniteType_of_restrict_of_isQuasicoherent _ _ (isOpenCover_preimage_sup U V)
     fun b => ?_
@@ -300,15 +302,15 @@ noncomputable def generatingSectionsRestrictImage {M : X.Modules} (U : X.Opens)
     (W : U.toScheme.Opens) (σ : ((M.restrict U.ι).restrict W.ι).GeneratingSections) :
     (M.restrict (U.ι ''ᵁ W).ι).GeneratingSections :=
   let e := U.ι.isoImage W
-  let iso₁ : Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.restrictFunctor W.ι ≅
-      Scheme.Modules.restrictFunctor (U.ι ''ᵁ W).ι ⋙ Scheme.Modules.restrictFunctor e.hom :=
-    (Scheme.Modules.restrictFunctorComp W.ι U.ι).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr (Scheme.Hom.isoImage_hom_ι U.ι W)).symm ≪≫
-      Scheme.Modules.restrictFunctorComp e.hom (U.ι ''ᵁ W).ι
-  let iso₂ : Scheme.Modules.restrictFunctor e.hom ⋙
-      Scheme.Modules.restrictFunctor e.inv ≅ 𝟭 _ :=
-    (Scheme.Modules.restrictFunctorComp e.inv e.hom).symm ≪≫
-      Scheme.Modules.restrictFunctorCongr e.inv_hom_id ≪≫ Scheme.Modules.restrictFunctorId
+  let iso₁ : AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ''ᵁ W).ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp W.ι U.ι).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι U.ι W)).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom (U.ι ''ᵁ W).ι
+  let iso₂ : AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv ≅ 𝟭 _ :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.inv e.hom).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorId
   GeneratingSections.equivOfIso (iso₂.app (M.restrict (U.ι ''ᵁ W).ι))
     (Stacks.AlgebraicGeometry.CoherentTFAE.generatingSectionsRestrict e.inv
       (GeneratingSections.equivOfIso (iso₁.app M) σ))
@@ -328,7 +330,7 @@ private theorem isFiniteType_of_iSup_eq_top_aux (M : X.Modules) {I : Type u} (W 
   have hcov (i : I) : ⨆ k, (D i).X k = ⊤ :=
     (Opens.coversTop_iff (T := (W i).toScheme.carrier) (D i).X).mp (D i).coversTop
   have key (i : I) : ⨆ k, (W i).ι ''ᵁ (D i).X k = W i :=
-    (Scheme.Hom.image_iSup (W i).ι (D i).X).symm.trans <| by
+    (AlgebraicGeometry.Scheme.Hom.image_iSup (W i).ι (D i).X).symm.trans <| by
       rw [hcov i]; exact (W i).ι_image_top
   have hcover : ⨆ j : Σ i, (D i).I, (W j.1).ι ''ᵁ (D j.1).X j.2 = ⊤ := by
     rw [iSup_sigma]
@@ -383,3 +385,4 @@ theorem isFiniteType_restrict_top_iff (M : X.Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

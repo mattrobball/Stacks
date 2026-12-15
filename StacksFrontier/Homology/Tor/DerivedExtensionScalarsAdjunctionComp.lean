@@ -33,11 +33,13 @@ of the composite, by uniqueness of left adjoints, and adjoint transposes compose
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w wR wA w₀ w₁ w₂
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 namespace TotalDerivedExtensionScalars
 
@@ -146,3 +148,4 @@ end TotalDerivedExtensionScalars
 end Comp
 
 end CochainComplex.DerivedExtensionScalars
+end Stacks

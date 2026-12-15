@@ -88,7 +88,7 @@ instance isIntegralHom_toBase [UniversallyClosed f] [QuasiSeparated f] :
   rw [toBase_app]
   exact MorphismProperty.RespectsIso.postcomp
     (RingHom.toMorphismProperty RingHom.IsIntegral) _ _
-    (isIntegral_app_of_universallyClosed f hU)
+    (Root.AlgebraicGeometry.isIntegral_app_of_universallyClosed f hU)
 
 /-! ### The canonical morphism is an isomorphism on sections -/
 
@@ -169,7 +169,7 @@ instance isIso_normalizationToRelativeSpec : IsIso (normalizationToRelativeSpec 
   have ht : IsIso (f.toNormalization.app (normalizationToRelativeSpec f ⁻¹ᵁ
       ((gluedSpectrum (pushforwardSituation f)).toBase ⁻¹ᵁ U))) := by
     rw [hV]
-    exact Scheme.Hom.isIso_toNormalization_app f hU
+    exact AlgebraicGeometry.Scheme.Hom.isIso_toNormalization_app f hU
   have hcan : IsIso ((toRelativeSpec f).app
       ((gluedSpectrum (pushforwardSituation f)).toBase ⁻¹ᵁ U)) :=
     isIso_toRelativeSpec_app f ⟨U, hU⟩

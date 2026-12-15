@@ -36,9 +36,10 @@ condition for an arbitrary pair of structure functors, and `preservedByAlong_con
 along equalities of them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t s
 
@@ -95,33 +96,33 @@ with the structure functor of `𝒴`. -/
 private theorem homFunctor_snd_comp_p_eq_homFunctor_fst_comp_p
     {𝒳 𝒰 𝒴 : AlgebraicStacks.{u, t} B S hS}
     (f : 𝒳 ⟶ 𝒴) (v : 𝒰 ⟶ 𝒴) :
-    CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).snd.hom ⋙
-        CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p =
-      CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom ⋙
-        CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p := by
-  simp only [CatFiberedInGroupoids.homFunctor_comp_p]
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).snd.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p =
+      CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p := by
+  simp only [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
 
 /-- The 2-cell of the 2-fibre product square of `f : 𝒳 ⟶ 𝒴` and `v : 𝒰 ⟶ 𝒴` is vertical. -/
 private theorem twoSquareIsVertical_twoFibreProductSquareAlgebraicStacks
     {𝒳 𝒰 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) (v : 𝒰 ⟶ 𝒴) :
     TwoSquareIsVertical B S hS
-      (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom ⋙
-        CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom)
-      (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).snd.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor v.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).fst.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS f v).snd.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom)
       rfl (homFunctor_snd_comp_p_eq_homFunctor_fst_comp_p B S hS f v) rfl rfl
-      (TwoFibreProductOver.psiIso 𝒳.val.val.p 𝒰.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor v.hom)).hom :=
+      (CategoryTheory.TwoFibreProductOver.psiIso 𝒳.val.val.p 𝒰.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom)).hom :=
   fun z => by
-    have := TwoFibreProductOver.psiIso_hom_vertical (p𝒳 := 𝒳.val.val.p) (p𝒴 := 𝒰.val.val.p)
-      (p𝒮 := 𝒴.val.val.p) (F := CatFiberedInGroupoids.homFunctor f.hom)
-      (G := CatFiberedInGroupoids.homFunctor v.hom) z
-    change 𝒴.val.val.p.map ((TwoFibreProductOver.psiIso _ _ _ _ _).hom.app z) = _
+    have := CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical (p𝒳 := 𝒳.val.val.p) (p𝒴 := 𝒰.val.val.p)
+      (p𝒮 := 𝒴.val.val.p) (F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (G := CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom) z
+    change 𝒴.val.val.p.map ((CategoryTheory.TwoFibreProductOver.psiIso _ _ _ _ _).hom.app z) = _
     rw [IsHomLift.fac' 𝒴.val.val.p (𝟙 z.base)
-      ((TwoFibreProductOver.psiIso _ _ _ _ _).hom.app z)]
+      ((CategoryTheory.TwoFibreProductOver.psiIso _ _ _ _ _).hom.app z)]
     simp
     rfl
 
@@ -134,7 +135,7 @@ members of the rule on the associated étale site of `p` to members of the rule 
 (`preservedBy_iff_preservedByAlong`). -/
 noncomputable abbrev PreservedByAlong (M : StackEtaleModuleRule B S hS) {𝒳 𝒴 : Type (u + 1)}
     [Category.{u} 𝒳] [Category.{u} 𝒴] (φ : 𝒳 ⥤ 𝒴) (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hφ : φ ⋙ q = p) (i : ℕ) : Prop :=
   letI := hasSheafify_associatedTopology_of_category_succ B S hS p
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS p
@@ -151,16 +152,16 @@ the underlying functor of `f`, with structure functors `f ⋙ p_𝒴` and `p_�
 theorem preservedBy_iff_preservedByAlong (M : StackEtaleModuleRule B S hS)
     {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) (i : ℕ) :
     PreservedBy B S hS M f i ↔
-      PreservedByAlong B S hS M (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+      PreservedByAlong B S hS M (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids rfl i :=
   Iff.rfl
 
 /-- `PreservedByAlong` depends on the structure functors only up to equality. -/
 theorem preservedByAlong_congr (M : StackEtaleModuleRule B S hS) {𝒳 𝒴 : Type (u + 1)}
     [Category.{u} 𝒳] [Category.{u} 𝒴] (φ : 𝒳 ⥤ 𝒴) {p p' : 𝒳 ⥤ BigFppfOver B S hS}
-    {q q' : 𝒴 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hp' : p'.IsFiberedInGroupoids) (hq' : q'.IsFiberedInGroupoids)
+    {q q' : 𝒴 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hp' : (CategoryTheory.Functor.IsFiberedInGroupoids p')) (hq' : (CategoryTheory.Functor.IsFiberedInGroupoids q'))
     (hφ : φ ⋙ q = p) (hφ' : φ ⋙ q' = p') (epp : p = p') (eqq : q = q') (i : ℕ)
     (h : PreservedByAlong B S hS M φ p q hp hq hφ i) :
     PreservedByAlong B S hS M φ p' q' hp' hq' hφ' i := by
@@ -174,9 +175,9 @@ theorem stackModulePresheafPullback_obj_val {𝒵 𝒳 : AlgebraicStacks.{u, t} 
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B))) :
     (stackModulePresheafPullback.{u, t, u + 1} B S hS g).obj X.val =
       ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-        (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p) 𝒳.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p) 𝒳.val.val.p
         (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) 𝒳.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor g.hom) rfl (etaleTopology B)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) rfl (etaleTopology B)
         (etaleTopology_le_topology B)).obj X).val :=
   rfl
 
@@ -195,60 +196,60 @@ theorem mem_pullback_higherDirectImage_of_baseChange (M : StackEtaleModuleRule B
     (hpull : IsStableUnderSmoothPullback.{u, t} B S hS M)
     {𝒳 𝒰 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) (v : 𝒰 ⟶ 𝒴)
     (hv : AlgebraicStacks.IsSmooth B S hS v)
-    [(CatFiberedInGroupoids.homFunctor v.hom).Faithful] (i : ℕ)
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom).Faithful] (i : ℕ)
     (hbc : PreservedBy B S hS M (twoFibreProductSquareAlgebraicStacks B S hS f v).snd i)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)))
-    (hF : M (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (hF : M (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
-    M (CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p)
+    M (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS v.hom)
       ((stackModulePresheafPullback.{u, t, u + 1} B S hS v).obj
         ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
           (etaleTopology_le_topology B) i).obj F).val) := by
   let P := twoFibreProductSquareAlgebraicStacks B S hS f v
-  let a := CatFiberedInGroupoids.homFunctor P.fst.hom
-  let b := CatFiberedInGroupoids.homFunctor P.snd.hom
-  let pZ := a ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p
-  let pY' := CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p
-  have hpZ : pZ.IsFiberedInGroupoids :=
+  let a := CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom
+  let b := CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom
+  let pZ := a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p
+  let pY' := CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom ⋙ 𝒴.val.val.p
+  have hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ) :=
     isFiberedInGroupoids_homFunctor_comp B S hS (strictChart B S hS P.fst f).hom
   have hb : b ⋙ pY' = pZ := homFunctor_snd_comp_p_eq_homFunctor_fst_comp_p B S hS f v
-  let w : TwoSquare a b (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor v.hom) :=
-    (TwoFibreProductOver.psiIso 𝒳.val.val.p 𝒰.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor v.hom)).hom
+  let w : TwoSquare a b (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom) :=
+    (CategoryTheory.TwoFibreProductOver.psiIso 𝒳.val.val.p 𝒰.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom)).hom
   have : w.GuitartExact :=
-    TwoFibreProductOver.guitartExact_twoFibreProductSquare 𝒳.val.val.p 𝒰.val.val.p
+    CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare 𝒳.val.val.p 𝒰.val.val.p
       𝒴.val.val.p _ _ 𝒳.val.isFiberedInGroupoids 𝒰.val.isFiberedInGroupoids
-      𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p v.hom)
-  have : a.Faithful := TwoFibreProductOver.faithful_fst_of_faithful
+      𝒴.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p v.hom)
+  have : a.Faithful := CategoryTheory.TwoFibreProductOver.faithful_fst_of_faithful
   have : HasEqualizers P.pt.val.val.obj := AlgebraicStacks.hasEqualizers B S hS P.pt
   let := hasSheafify_associatedTopology_of_category_succ B S hS pZ
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS pZ
   let := hasSheafify_associatedTopology_of_category_succ B S hS pY'
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS pY'
   let e := moduleHigherDirectImageGuitartBaseChangeIso B S hS pZ
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) pY' 𝒴.val.val.p hpZ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) pY' 𝒴.val.val.p hpZ
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (isFiberedInGroupoids_homFunctor_comp B S hS v.hom) 𝒴.val.isFiberedInGroupoids a b
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor v.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor v.hom)
     rfl hb rfl rfl w (etaleTopology B) (etaleTopology_le_topology B)
     (twoSquareIsVertical_twoFibreProductSquareAlgebraicStacks B S hS f v) i F
   have hmem : M pZ hpZ ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS pZ
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) hpZ
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) hpZ
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) a rfl (etaleTopology B)
       (etaleTopology_le_topology B)).obj F).val :=
     hpull (strictChart B S hS P.fst f) (isSmooth_strictChart B S hS P.fst f
@@ -257,16 +258,16 @@ theorem mem_pullback_higherDirectImage_of_baseChange (M : StackEtaleModuleRule B
   have hbc' := preservedByAlong_congr B S hS M b (p := b ⋙ 𝒰.val.val.p) (p' := pZ)
     (q := 𝒰.val.val.p) (q' := pY') (isFiberedInGroupoids_homFunctor_comp B S hS P.snd.hom)
     𝒰.val.isFiberedInGroupoids hpZ (isFiberedInGroupoids_homFunctor_comp B S hS v.hom) rfl hb
-    ((congrArg (b ⋙ ·) (CatFiberedInGroupoids.homFunctor_comp_p v.hom).symm).trans hb)
-    (CatFiberedInGroupoids.homFunctor_comp_p v.hom).symm i
+    ((congrArg (b ⋙ ·) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p v.hom).symm).trans hb)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p v.hom).symm i
     ((preservedBy_iff_preservedByAlong B S hS M P.snd i).1 hbc)
   let : Abelian (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
       (AlgebraicStacks.strictSource B S hS v).val.val.p
       (AlgebraicStacks.strictSource B S hS v).val.isFiberedInGroupoids (etaleTopology B)
       (etaleTopology_le_topology B))) :=
     SheafOfModules.instAbelian.{u + 1, u, u, u + 1} _
-  have : (toObjectProperty.{u, t} B S hS M
-      (AlgebraicStacks.strictSource B S hS v)).IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (toObjectProperty.{u, t} B S hS M
+      (AlgebraicStacks.strictSource B S hS v))) :=
     hserre _
   rw [stackModulePresheafPullback_obj_val]
   exact (toObjectProperty.{u, t} B S hS M (AlgebraicStacks.strictSource B S hS v)).prop_of_iso
@@ -303,17 +304,17 @@ theorem preservedBy_of_affineTarget (M : StackEtaleModuleRule B S hS)
   · refine (Set.eq_univ_of_forall fun y => ?_).symm
     obtain ⟨j, x, hx⟩ := hcov y
     exact Set.mem_iUnion.2 ⟨⟨j⟩, x, hx⟩
-  · have : (CatFiberedInGroupoids.homFunctor (v j.down).hom ⋙ 𝒴.val.val.p).Faithful := by
-      rw [CatFiberedInGroupoids.homFunctor_comp_p]
+  · have : (CategoryTheory.CatFiberedInGroupoids.homFunctor (v j.down).hom ⋙ 𝒴.val.val.p).Faithful := by
+      rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
       exact inferInstanceAs (Over.forget _).Faithful
-    have : (CatFiberedInGroupoids.homFunctor (v j.down).hom).Faithful :=
+    have : (CategoryTheory.CatFiberedInGroupoids.homFunctor (v j.down).hom).Faithful :=
       Functor.Faithful.of_comp _ 𝒴.val.val.p
     let P := twoFibreProductSquareAlgebraicStacks B S hS f (v j.down)
     have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (v j.down)
     exact mem_pullback_higherDirectImage_of_baseChange B S hS M hserre hpull f (v j.down)
       (hvsm j.down) i (haff (hUaff j.down) P.snd
         (isQuasiCompactMorphism_baseChange B S hS f (v j.down) P.swap
-          (Bicategory.isTwoFibreProduct_swap hP) hqc)
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hqc)
         (AlgebraicStacks.isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f (v j.down)
           P hP hqs) i) F hF
 
@@ -322,3 +323,4 @@ end StackEtaleModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

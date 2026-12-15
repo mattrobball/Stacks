@@ -35,15 +35,17 @@ condition.
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The quasi-coherent module `(x^*ℱ|_{U_étale}, α)` on `G` attached to a quasi-coherent module
@@ -153,3 +155,4 @@ noncomputable def fullyFaithfulQuotientStackToGroupoid :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

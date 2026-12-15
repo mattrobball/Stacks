@@ -66,15 +66,17 @@ lost.  See the implementation notes of
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse image at the inverse-image ideal -/
 
@@ -90,14 +92,14 @@ algebraic spaces whose source is locally Noetherian: termwise inverse image of m
 carries coherent modules to coherent modules on the locally Noetherian source and is compatible
 with the ideal-power multiples of `𝓘` and of the inverse-image ideal. -/
 abbrev coherentAdicInverseImage
-    (hLN : HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hLN : HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     CoherentAdicSystems B S hS X.obj X.property 𝓘 ⥤
       CoherentAdicSystems B S hS X'.obj X'.property (pullbackIdealImage B S hS f 𝓘) :=
   coherentAdicPullback B S hS f 𝓘 (pullbackIdealImage B S hS f 𝓘)
     (idealPowerMultipleCompatible_pullbackIdealImage B S hS f 𝓘)
     (isCoherent_modulePullback_of_hasEtaleLocalProperty B S hS f hLN)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ X.obj) (hN' : IsNoetherian B S hS hZ X'.obj)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 
@@ -126,14 +128,14 @@ variable (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 
 /-- **The restriction `Coh(X, 𝓘) ⥤ Coh(U, 𝓘 · 𝒪_U)` to an affine étale chart `U` of a
 Noetherian algebraic space, at the inverse-image ideal `𝓘 · 𝒪_U`, is the inverse image along
 the chart morphism.** -/
 theorem coherentAdicRestrictToChart_pullbackIdealImage (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     coherentAdicRestrictToChart B S hS X V 𝓘
         (pullbackIdealImage B S hS (chartToSpace B S hS X V) 𝓘) hZ hN hV
         (idealPowerMultipleCompatible_pullbackIdealImage B S hS (chartToSpace B S hS X V) 𝓘) =
@@ -149,7 +151,7 @@ its restriction `E|_{U i} ⟶ G|_{U i} ⟶ H|_{U i}` to `Coh(U i, 𝓘 · 𝒪_{
 `i`. -/
 @[stacks 089P "part (2): exactness can be checked on an étale covering by affine charts"]
 theorem exact_iff_forall_exact_coherentAdicChartRestriction {I : Type v}
-    (U : I → SmallEtale B S hS X.obj) (hU : ∀ i, IsAffine (chartScheme (U i)))
+    (U : I → SmallEtale B S hS X.obj) (hU : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (U i)))
     (hcov : IsEtaleCovering B S hS (fun i => (chartSpace B S hS X (U i)).obj)
       (fun i => (chartToSpace B S hS X (U i)).hom))
     (T : ShortComplex (CoherentAdicSystems B S hS X.obj X.property 𝓘)) :
@@ -179,7 +181,7 @@ quasi-coherent sheaf of ideals.
 @[stacks 089P]
 theorem coherentAdicSystems_abelian_and_exact :
     Nonempty (Abelian (CoherentAdicSystems B S hS X.obj X.property 𝓘)) ∧
-    (∀ {I : Type v} (U : I → SmallEtale B S hS X.obj) (hU : ∀ i, IsAffine (chartScheme (U i))),
+    (∀ {I : Type v} (U : I → SmallEtale B S hS X.obj) (hU : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (U i))),
       IsEtaleCovering B S hS (fun i => (chartSpace B S hS X (U i)).obj)
           (fun i => (chartToSpace B S hS X (U i)).hom) →
         ∀ T : ShortComplex (CoherentAdicSystems B S hS X.obj X.property 𝓘),
@@ -202,3 +204,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

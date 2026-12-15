@@ -57,11 +57,13 @@ isomorphism in the target back into one in the source. Still no coherence is use
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory.MonoidalCategory
 
 open scoped MonoidalCategory
 
@@ -74,8 +76,8 @@ object inverts both, the two isomorphisms being whiskered by `e⁻¹` on the app
 Nothing else is used — no braiding, and no monoidal structure beyond the whiskerings. -/
 def hasInverse_of_iso {X X' : C} (e : X ≅ X') (h : HasInverse X) : HasInverse X' where
   inv := h.inv
-  isoLeft := whiskerRightIso e.symm h.inv ≪≫ h.isoLeft
-  isoRight := whiskerLeftIso h.inv e.symm ≪≫ h.isoRight
+  isoLeft := MonoidalCategory.whiskerRightIso e.symm h.inv ≪≫ h.isoLeft
+  isoRight := MonoidalCategory.whiskerLeftIso h.inv e.symm ≪≫ h.isoRight
 
 omit [MonoidalCategory D] [BraidedCategory D] in
 /-- **Invertibility of an object of a monoidal category depends only on its isomorphism
@@ -133,8 +135,9 @@ theorem isInvertible_of_isInvertible_obj_of_tensorComparison [BraidedCategory C]
   Nonempty.elim h fun hX =>
     isInvertible_of_tensorIsoUnit (Y := F.objPreimage hX.inv)
       (F.preimageIso (μ X (F.objPreimage hX.inv) ≪≫
-        whiskerLeftIso (F.obj X) (F.objObjPreimageIso hX.inv) ≪≫ hX.isoLeft ≪≫ ε.symm))
+        MonoidalCategory.whiskerLeftIso (F.obj X) (F.objObjPreimageIso hX.inv) ≪≫ hX.isoLeft ≪≫ ε.symm))
 
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

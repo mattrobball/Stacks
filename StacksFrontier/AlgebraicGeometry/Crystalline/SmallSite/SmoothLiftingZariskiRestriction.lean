@@ -82,6 +82,7 @@ Everything lives in the namespace
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -94,7 +95,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' w'' w''' u
 
@@ -276,9 +277,9 @@ theorem ambientPushforwardGlobalSectionsIso_hom_app_comp_ΓRes
     (ambientPushforwardGlobalSectionsIso A).hom.app F ≫ Sheaf.ΓRes F (op ⊤) =
       Sheaf.ΓRes ((ambientPushforward A).obj F) (op ⊤) := by
   have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  have h₁ := Sheaf.ΓNatIsoSheafSections_hom_app_general
+  have h₁ := CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general
     (isTerminalTop (α := A.obj.thickening.target.scheme.Opens)) F
-  have h₂ := Sheaf.ΓNatIsoSheafSections_hom_app_general
+  have h₂ := CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general
     (isTerminalTop (α := S.X.Opens)) ((ambientPushforward A).obj F)
   rw [← h₁, ← h₂]
   exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id_app _ F)).trans
@@ -298,7 +299,7 @@ theorem zariskiDirectImageToAmbient_globalSections
   have hR : (globalSectionsToAmbient A).app G ≫
       Sheaf.ΓRes ((abelianAmbientRestriction A).obj G) (op ⊤) =
       Sheaf.ΓRes G (op (A.restrictOpen (ambientToXPreimage A ⊤))) := by
-    rw [← Sheaf.ΓNatIsoLim_hom_app_comp_π, ← Sheaf.ΓNatIsoLim_hom_app_comp_π]
+    rw [← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π, ← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π]
     exact globalSectionsToAmbient_app_comp A G ⊤
   have hL := zariskiGlobalSectionsDirectImageIso_hom_app_comp_ΓRes S G
     (A.restrictOpen (ambientToXPreimage A ⊤))
@@ -314,7 +315,7 @@ theorem zariskiDirectImageToAmbient_globalSections
       (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1}
       (isTerminalTop (α := A.obj.thickening.target.scheme.Opens))).app
         ((abelianAmbientRestriction A).obj G)), Iso.app_hom,
-    Sheaf.ΓNatIsoSheafSections_hom_app_general, hR]
+    CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general, hR]
   simp only [Category.assoc]
   rw [ambientPushforwardGlobalSectionsIso_hom_app_comp_ΓRes]
   exact (congrArg (_ ≫ ·) (Sheaf.ΓRes_naturality ((zariskiDirectImageToAmbient A).app G)
@@ -344,7 +345,7 @@ being exact. -/
 instance preservesInjectiveObjects_ambientPushforward :
     (ambientPushforward A).PreservesInjectiveObjects :=
   haveI : HasSheafify (Opens.grothendieckTopology A.obj.thickening.target.scheme)
-      AddCommGrpCat.{u + 1} := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+      AddCommGrpCat.{u + 1} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   haveI : HasSheafify (Opens.grothendieckTopology S.X.carrier) AddCommGrpCat.{u + 1} :=
     instHasSheafifyOpensAddCommGrpCat S
   Stacks.Topology.preservesInjectiveObjects_sheafPushforwardOpensMap.{u + 1} (ambientToX A)
@@ -356,23 +357,23 @@ statement typechecks because the functors induced by a composite and the composi
 induced functors agree on objects. -/
 theorem mapHomotopyCategoryPlus_zariskiDirectImageToAmbient_globalSections
     (K : HomotopyCategory.Plus (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})) :
-    (Functor.mapHomotopyCategoryPlusNatIso (zariskiGlobalSectionsDirectImageIso S)).inv.app K ≫
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (zariskiGlobalSectionsDirectImageIso S)).inv.app K ≫
         (zariskiGlobalSections S).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
-        (Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app
           ((abelianAmbientRestriction A).mapHomotopyCategoryPlus.obj K) =
-      (Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K := by
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K := by
   have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  have hz : (Functor.mapHomotopyCategoryPlusNatIso
+  have hz : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
       (zariskiGlobalSectionsDirectImageIso S)).inv.app K =
       (Stacks.Cohomology.BaseChange.mapPlus (zariskiGlobalSectionsDirectImageIso S).inv).app K :=
     rfl
   have hη : (zariskiGlobalSections S).mapHomotopyCategoryPlus.map
-      ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) =
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) =
       (Stacks.Cohomology.BaseChange.mapPlus (Functor.whiskerRight (zariskiDirectImageToAmbient A)
         (zariskiGlobalSections S))).app K :=
     (Stacks.Cohomology.BaseChange.mapPlus_whiskerRight_app _ _ K).symm
-  have hw : (Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app
+  have hw : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app
       ((abelianAmbientRestriction A).mapHomotopyCategoryPlus.obj K) =
       (Stacks.Cohomology.BaseChange.mapPlus (Functor.whiskerLeft (abelianAmbientRestriction A)
         (ambientPushforwardGlobalSectionsIso A).hom)).app K :=
@@ -383,7 +384,7 @@ theorem mapHomotopyCategoryPlus_zariskiDirectImageToAmbient_globalSections
     rw [show (Functor.associator (abelianAmbientRestriction A) (ambientPushforward A)
       (zariskiGlobalSections S)).hom = 𝟙 _ from rfl, Stacks.Cohomology.BaseChange.mapPlus_id]
     rfl
-  have hγ : (Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K =
+  have hγ : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K =
       (Stacks.Cohomology.BaseChange.mapPlus (globalSectionsToAmbient A)).app K := rfl
   rw [hz, hη, hw, hγ, ← zariskiDirectImageToAmbient_globalSections_natTrans,
     Stacks.Cohomology.BaseChange.mapPlus_comp, Stacks.Cohomology.BaseChange.mapPlus_comp,
@@ -423,7 +424,7 @@ def zariskiDirectImageToAmbientComparison :
   haveI := instHasSheafifyOpensAddCommGrpCat S
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   Functor.whiskerRight
-      (Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A))
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A))
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv DerivedCategory.Plus.Qh ≫
@@ -442,7 +443,7 @@ theorem zariskiDirectImageToAmbientComparison_app
     haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
     (zariskiDirectImageToAmbientComparison A).app K =
       DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
         DerivedCategory.Plus.Qh.map
           ((Functor.mapHomotopyCategoryPlusCompIso
             (Iso.refl (abelianAmbientRestriction A ⋙ ambientPushforward A))).inv.app K) ≫
@@ -496,9 +497,9 @@ def derivedAmbientPushforwardGlobalSectionsIso :
       derivedAmbientGlobalSectionsFunctor A :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  (Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
       (zariskiGlobalSections S)).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso (ambientPushforwardGlobalSectionsIso A)
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (ambientPushforwardGlobalSectionsIso A)
 
 /-- **The derived comparison on a bounded below complex.**  The canonical map
 `Γ(Cris(X/S), K) ⟶ RΓ(Cris(X/S), K)`, followed by `RΓ(Cris(X/S), K) ≅ RΓ(X_Zar, Ru_{X/S, *}K)`,
@@ -516,20 +517,20 @@ theorem derivedZariskiDirectImageToAmbient_globalSections_fac
       (globalSectionsToAmbientComparison A).app K := by
   have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   let M := (abelianAmbientRestriction A).mapHomotopyCategoryPlus.obj K
-  have h1 := Functor.rightDerivedFunctorPlusNatIso_inv_fac_app
+  have h1 := CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_inv_fac_app
     (zariskiGlobalSectionsDirectImageIso S) K
-  have h2 := Functor.rightDerivedFunctorPlusComp_fac_app (zariskiDirectImage S)
+  have h2 := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app (zariskiDirectImage S)
     (zariskiGlobalSections S) K
   have h3 := derivedZariskiDirectImageToAmbient_fac_app A K
   rw [zariskiDirectImageToAmbientComparison_app] at h3
   have h4 := (zariskiGlobalSections S).rightDerivedFunctorPlusUnith.naturality
-    ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K)
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K)
   simp only [Functor.comp_map] at h4
   have h4' := (zariskiGlobalSections S).rightDerivedFunctorPlusUnith.naturality
     ((Functor.mapHomotopyCategoryPlusCompIso
       (Iso.refl (abelianAmbientRestriction A ⋙ ambientPushforward A))).inv.app K)
   simp only [Functor.comp_map] at h4'
-  have h5 := Functor.rightDerivedFunctorPlusComp_fac_app (ambientPushforward A)
+  have h5 := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app (ambientPushforward A)
     (zariskiGlobalSections S) M
   have h5' : (zariskiGlobalSections S).rightDerivedFunctorPlusUnith.app
         ((ambientPushforward A).mapHomotopyCategoryPlus.obj M) ≫
@@ -538,31 +539,31 @@ theorem derivedZariskiDirectImageToAmbient_globalSections_fac
       DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl (ambientPushforward A ⋙ zariskiGlobalSections S))).hom.app M) ≫
         (ambientPushforward A ⋙ zariskiGlobalSections S).rightDerivedFunctorPlusUnith.app M ≫
-          (Functor.rightDerivedFunctorPlusComp (ambientPushforward A) (zariskiGlobalSections S)).app
+          (CategoryTheory.Functor.rightDerivedFunctorPlusComp (ambientPushforward A) (zariskiGlobalSections S)).app
             (DerivedCategory.Plus.Qh.obj M) := by
     rw [h5, ← DerivedCategory.Plus.Qh.map_comp_assoc, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
-  have h6 := Functor.rightDerivedFunctorPlusNatIso_hom_fac_app
+  have h6 := CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_hom_fac_app
     (ambientPushforwardGlobalSectionsIso A) M
-  have h7a := (Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
+  have h7a := (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
     (zariskiGlobalSections S)).inv.naturality ((derivedAmbientRestrictionFactorsh A).inv.app K)
-  have h7b := (Functor.rightDerivedFunctorPlusNatIso
+  have h7b := (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
     (ambientPushforwardGlobalSectionsIso A)).hom.naturality
       ((derivedAmbientRestrictionFactorsh A).inv.app K)
   simp only [Functor.comp_map, Functor.comp_obj] at h7a h7b
-  have h8 : (Functor.mapHomotopyCategoryPlusNatIso
+  have h8 : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (zariskiGlobalSectionsDirectImageIso S)).inv.app K ≫
       (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (zariskiDirectImage S ⋙ zariskiGlobalSections S))).inv.app K ≫
       (zariskiGlobalSections S).mapHomotopyCategoryPlus.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (zariskiDirectImageToAmbient A)).app K) ≫
       (zariskiGlobalSections S).mapHomotopyCategoryPlus.map
         ((Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl (abelianAmbientRestriction A ⋙ ambientPushforward A))).inv.app K) ≫
       (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (ambientPushforward A ⋙ zariskiGlobalSections S))).hom.app M ≫
-      (Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app M =
-      (Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K ≫
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (ambientPushforwardGlobalSectionsIso A)).hom.app M =
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K ≫
         (Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl (abelianAmbientRestriction A ⋙ ambientGlobalSections A))).inv.app K := by
     rw [Stacks.Cohomology.BaseChange.mapHomotopyCategoryPlusCompIso_refl_inv_comp,
@@ -574,15 +575,15 @@ theorem derivedZariskiDirectImageToAmbient_globalSections_fac
   have hQ := congrArg (fun f => DerivedCategory.Plus.Qh.map f) h8
   simp only [CategoryTheory.Functor.map_comp] at hQ
   have h9 : ∀ {Z} (h : _ ⟶ Z),
-      (Functor.rightDerivedFunctorPlusComp (ambientPushforward A) (zariskiGlobalSections S)).app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp (ambientPushforward A) (zariskiGlobalSections S)).app
           (DerivedCategory.Plus.Qh.obj M) ≫
-        (Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
+        (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A)
           (zariskiGlobalSections S)).inv.app (DerivedCategory.Plus.Qh.obj M) ≫ h = h :=
     fun h => Iso.hom_inv_id_app_assoc
-      (Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A) (zariskiGlobalSections S)) _ h
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (ambientPushforward A) (zariskiGlobalSections S)) _ h
   have hR : (globalSectionsToAmbientComparison A).app K =
       DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A)).app K) ≫
         DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl (abelianAmbientRestriction A ⋙ ambientGlobalSections A))).inv.app K) ≫
         (ambientGlobalSections A).rightDerivedFunctorPlusUnith.app M ≫
@@ -597,7 +598,7 @@ theorem derivedZariskiDirectImageToAmbient_globalSections_fac
     derivedZariskiGlobalSectionsFunctor derivedAmbientGlobalSectionsFunctor
     derivedGlobalSectionsIsoDerivedZariskiDirectImage derivedAmbientPushforwardGlobalSectionsIso
   simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc,
-    Functor.rightDerivedFunctorPlusCompIso_hom]
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
   rw [reassoc_of% h1, reassoc_of% h2,
     ← CategoryTheory.Functor.map_comp_assoc (zariskiGlobalSections S).rightDerivedFunctorPlus, h3]
   simp only [CategoryTheory.Functor.map_comp, Category.assoc]
@@ -635,3 +636,5 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

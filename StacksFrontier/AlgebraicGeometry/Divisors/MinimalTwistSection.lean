@@ -187,8 +187,8 @@ curve over `k`, locally Noetherian and integral, let `x` be a closed point at wh
 a discrete valuation ring, and let `s₁` be a global section of `𝒪_X(n·x)` whose germ at `x`
 generates the stalk. Then `X ∖ {x}` is affine. -/
 theorem isAffineOpen_compl_singleton_of_mem_nonvanishingChart
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     {n : ℕ} (hn : 0 < n) [IsDiscreteValuationRing (X.presheaf.stalk x)]
     (s₁ : (invertibleSheaf
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)).sections)
@@ -217,8 +217,8 @@ the two inclusions into `𝒪_X`, the local statement that a non-generating germ
 global section of `𝒪_X((p+1)x)` that is not a section of `𝒪_X`, the open `X ∖ {x}` is
 affine. -/
 theorem isAffineOpen_compl_singleton_of_minimal
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     [IsDiscreteValuationRing (X.presheaf.stalk x)] {p : ℕ}
     (g : negativeTwist
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1)) ⟶

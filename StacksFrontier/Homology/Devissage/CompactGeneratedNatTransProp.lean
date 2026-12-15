@@ -14,10 +14,11 @@ Declarations built on `StacksFrontier.Homology.Devissage.CompactGeneratedNatTran
 * `isIso_app_op_of_isCompactlyGenerated`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.CompactDevissage
 
@@ -109,7 +110,7 @@ theorem prop_of_isCompactlyGenerated (P : ObjectProperty D) [P.IsClosedUnderIsom
     (hshift : ∀ (X : D) (n : ℤ), P X → P (X⟦n⟧))
     (hcone : ∀ T ∈ distTriang D, P T.obj₁ → P T.obj₂ → P T.obj₃)
     (hsum : ∀ (J : Type v) (X : D), P.colimitsOfShape (Discrete J) X → P X)
-    {ι : Type v} (E : ι → D) (hEc : ∀ i, IsCompactObject.{v} (E i))
+    {ι : Type v} (E : ι → D) (hEc : ∀ i, CategoryTheory.IsCompactObject.{v} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hgen : ∀ i, P (E i)) (X : D) : P X := by
   have := hEc
@@ -123,7 +124,7 @@ theorem prop_of_isCompactlyGenerated (P : ObjectProperty D) [P.IsClosedUnderIsom
     obtain ⟨J, ⟨p⟩⟩ := hY
     exact hsum J Y ⟨p.ofLE hsc⟩
   obtain ⟨W, hcolim, h₀, hstep⟩ :=
-    Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
+    CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
   have hW : ∀ n : ℕ, P (W.obj n) := by
     intro n
     induction n with
@@ -165,7 +166,7 @@ theorem isIso_app_op_of_isCompactlyGenerated {F G : Dᵒᵖ ⥤ D'}
     (hFc : ∀ J : Type v, PreservesColimitsOfShape (Discrete J) F.rightOp)
     (hGc : ∀ J : Type v, PreservesColimitsOfShape (Discrete J) G.rightOp)
     (τ : F ⟶ G) (hτs : letI := hFs; letI := hGs; NatTrans.CommShift (NatTrans.rightOp τ) ℤ)
-    {ι : Type v} (E : ι → D) (hEc : ∀ i, IsCompactObject.{v} (E i))
+    {ι : Type v} (E : ι → D) (hEc : ∀ i, CategoryTheory.IsCompactObject.{v} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hτ : ∀ i, IsIso (τ.app (Opposite.op (E i)))) (X : D) :
     IsIso (τ.app (Opposite.op X)) := by
@@ -199,3 +200,4 @@ end DerivedModuleCat
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

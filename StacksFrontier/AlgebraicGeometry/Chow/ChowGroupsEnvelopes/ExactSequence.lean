@@ -99,8 +99,8 @@ theorem properChowPushforward_congr_of_eq (C : ChowSituation.{u}) {X Y : Scheme.
 /-- The lifts along a completely decomposed `f : Y ⟶ X` of a locally finite family of integral
 closed subschemes of `X` form a locally finite family on `Y`. -/
 theorem locallyFinite_envelopeSubschemeLift {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) {J : Type u} (W : J → X.IdealSheafData)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) :
     LocallyFinite fun j ↦ ((envelopeSubschemeLift f hcd (W j) (hW j)).support : Set Y) := by
   intro y
@@ -114,8 +114,8 @@ theorem locallyFinite_envelopeSubschemeLift {X Y : Scheme.{u}} (f : Y ⟶ X)
 divisors is the cycle presented by the original family. -/
 theorem properPushforward_apply_of_envelopeSubschemeLift_family (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) {J : Type u} (W : J → X.IdealSheafData)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (δ : CycleGroup C (f ≫ sX) k)
@@ -197,7 +197,7 @@ to `X` of a `k`-cycle `α` on `Y` is rationally equivalent to zero, then `α` is
 equivalent to a `k`-cycle whose pushforward to `X` is zero. -/
 theorem exists_rationallyEquivalent_properPushforward_eq_zero (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (α : CycleGroup C (f ≫ sX) k)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (α : CycleGroup C (f ≫ sX) k)
     (hα : properPushforward C (f ≫ sX) sX f rfl k α ∈ rationalEquivalences C sX k) :
     ∃ α' : CycleGroup C (f ≫ sX) k, α - α' ∈ rationalEquivalences C (f ≫ sX) k ∧
       properPushforward C (f ≫ sX) sX f rfl k α' = 0 := by
@@ -270,7 +270,7 @@ theorem envelope_chow_comp_eq_zero (γ : chowGroup C (pullback.fst f f ≫ f ≫
 `A_k(Y)` pushes forward to zero in `A_k(X)` exactly when it is the difference of the pushforwards
 of a single class in `A_k(Y ×_X Y)` along the two projections. -/
 @[stacks 0GU8 "exactness at the middle term"]
-theorem envelope_chow_exact (hcd : IsCompletelyDecomposed f) (β : chowGroup C (f ≫ sX) k) :
+theorem envelope_chow_exact (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (β : chowGroup C (f ≫ sX) k) :
     properChowPushforward C (f ≫ sX) sX f rfl k
         (properPushforwardFactorsThroughRationalEquivalence C (f ≫ sX) sX f rfl k) β = 0 ↔
       ∃ γ : chowGroup C (pullback.fst f f ≫ f ≫ sX) k,
@@ -311,7 +311,7 @@ square, the sequence
 is exact for every `k ∈ ℤ`: the composite of the two maps is zero, a class killed by `f_*` is a
 difference `p_* γ - q_* γ`, and `f_*` is surjective. -/
 @[stacks 0GU8 "the exact sequence of Chow groups of an envelope"]
-theorem envelope_chow_exactSequence (hcd : IsCompletelyDecomposed f) :
+theorem envelope_chow_exactSequence (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) :
     (∀ γ : chowGroup C (pullback.fst f f ≫ f ≫ sX) k,
         properChowPushforward C (f ≫ sX) sX f rfl k
           (properPushforwardFactorsThroughRationalEquivalence C (f ≫ sX) sX f rfl k)
@@ -352,7 +352,7 @@ include hs in
 /-- Exactness at the middle term of the sequence of Chow groups of an envelope, with the
 structure morphism of the source presented as a morphism `sY` *equal* to the composite `f ≫ sX`
 rather than as that composite itself. -/
-theorem envelope_chow_exact_of_comp_eq (hcd : IsCompletelyDecomposed f) (β : chowGroup C sY k) :
+theorem envelope_chow_exact_of_comp_eq (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (β : chowGroup C sY k) :
     properChowPushforward C sY sX f hs k
         (properPushforwardFactorsThroughRationalEquivalence C sY sX f hs k) β = 0 ↔
       ∃ γ : chowGroup C (pullback.fst f f ≫ sY) k,
@@ -371,7 +371,7 @@ include hs in
 /-- Surjectivity of proper pushforward along an envelope, with the structure morphism of the
 source presented as a morphism `sY` equal to the composite `f ≫ sX` rather than as the composite
 itself. -/
-theorem envelope_chow_surjective_of_comp_eq (hf : IsEnvelope f) :
+theorem envelope_chow_surjective_of_comp_eq (hf : AlgebraicGeometry.IsEnvelope f) :
     Function.Surjective (properChowPushforward C sY sX f hs k
       (properPushforwardFactorsThroughRationalEquivalence C sY sX f hs k)) := by
   subst hs

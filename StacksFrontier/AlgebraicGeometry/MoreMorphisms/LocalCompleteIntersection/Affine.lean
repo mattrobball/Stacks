@@ -70,15 +70,15 @@ namespace AlgebraicGeometry
 /-! ### Quotients of smooth algebras by Koszul-regular ideals -/
 
 /-- Koszul-regularity of a finite family is preserved by a flat ring homomorphism. -/
-private theorem koszulRegular_of_flat {R S : Type u} [CommRing R] [CommRing S]
-    (ψ : R →+* S) (hψ : ψ.Flat) {r : ℕ} (f : Fin r → R) (hf : Koszul.IsKoszulRegular f) :
-    Koszul.IsKoszulRegular fun i => ψ (f i) := by
+private theorem _root_.Stacks.AlgebraicGeometry.koszulRegular_of_flat {R S : Type u} [CommRing R] [CommRing S]
+    (ψ : R →+* S) (hψ : ψ.Flat) {r : ℕ} (f : Fin r → R) (hf : Stacks.Koszul.IsKoszulRegular f) :
+    Stacks.Koszul.IsKoszulRegular fun i => ψ (f i) := by
   let _ := ψ.toAlgebra
   have : Module.Flat R S := hψ
-  simpa only [RingHom.algebraMap_toAlgebra] using Koszul.isKoszulRegular_map_of_flat (S := S) f hf
+  simpa only [RingHom.algebraMap_toAlgebra] using Stacks.Koszul.isKoszulRegular_map_of_flat (S := S) f hf
 
 /-- The ideal spanned by a concatenation of two families is the sum of the two spans. -/
-private theorem span_range_append {R : Type*} [CommRing R] {n m : ℕ} (f : Fin n → R)
+private theorem _root_.Stacks.AlgebraicGeometry.span_range_append {R : Type*} [CommRing R] {n m : ℕ} (f : Fin n → R)
     (g : Fin m → R) :
     Ideal.span (Set.range (Fin.append f g)) =
       Ideal.span (Set.range f) ⊔ Ideal.span (Set.range g) := by
@@ -93,7 +93,7 @@ private theorem span_range_append {R : Type*} [CommRing R] {n m : ℕ} (f : Fin 
     exact Ideal.subset_span ⟨Fin.natAdd n j, by simp⟩
 
 /-- The image of the ideal spanned by a family is spanned by the image family. -/
-private theorem map_span_range {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) {r : ℕ}
+private theorem _root_.Stacks.AlgebraicGeometry.map_span_range {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) {r : ℕ}
     (fam : Fin r → R) :
     Ideal.map g (Ideal.span (Set.range fam)) = Ideal.span (Set.range fun i => g (fam i)) := by
   rw [Ideal.map_span, ← Set.range_comp]
@@ -101,11 +101,11 @@ private theorem map_span_range {R S : Type*} [CommRing R] [CommRing S] (g : R �
 
 /-- If `p` presents `C` over `A` and `φ : C → D` is surjective with Koszul-regular kernel of
 `φ ∘ p`, then `φ ∘ algebraMap A C` is a local complete intersection. -/
-private theorem isLocalCompleteIntersection_comp_of_ker {A C D : Type u} [CommRing A] [CommRing C]
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_comp_of_ker {A C D : Type u} [CommRing A] [CommRing C]
     [CommRing D] [Algebra A C] {φ : C →+* D} (hφ : Function.Surjective φ) {n : ℕ}
     (p : MvPolynomial (Fin n) A →ₐ[A] C) (hp : Function.Surjective p)
-    (hk : Ideal.IsKoszulRegular (RingHom.ker (φ.comp p.toRingHom))) :
-    RingHom.IsLocalCompleteIntersection (φ.comp (algebraMap A C)) := by
+    (hk : Stacks.Ideal.IsKoszulRegular (RingHom.ker (φ.comp p.toRingHom))) :
+    Stacks.RingHom.IsLocalCompleteIntersection (φ.comp (algebraMap A C)) := by
   let _ : Algebra A D := (φ.comp (algebraMap A C)).toAlgebra
   let p' : MvPolynomial (Fin n) A →ₐ[A] D :=
     { toRingHom := φ.comp p.toRingHom, commutes' := fun x => congrArg φ (p.commutes x) }
@@ -113,35 +113,35 @@ private theorem isLocalCompleteIntersection_comp_of_ker {A C D : Type u} [CommRi
 
 /-- A smooth ring homomorphism is a local complete intersection homomorphism, because a smooth
 algebra is syntomic and a syntomic ring map is flat and a local complete intersection. -/
-private theorem isLocalCompleteIntersection_of_smooth {A C : Type u} [CommRing A] [CommRing C]
-    {a : A →+* C} (ha : a.Smooth) : RingHom.IsLocalCompleteIntersection a := by
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_smooth {A C : Type u} [CommRing A] [CommRing C]
+    {a : A →+* C} (ha : a.Smooth) : Stacks.RingHom.IsLocalCompleteIntersection a := by
   let _ : Algebra A C := a.toAlgebra
   have : Algebra.Smooth A C := ha
-  exact ((RingHom.syntomic_iff_flat_and_isLocalCompleteIntersection a).mp
-    (Algebra.Smooth.syntomic A C)).2
+  exact ((Stacks.RingHom.syntomic_iff_flat_and_isLocalCompleteIntersection a).mp
+    (Stacks.Algebra.Smooth.syntomic A C)).2
 
 /-- **The quotient of a smooth algebra by a Koszul-regular ideal is a local complete
 intersection.** If `A → C` is smooth and `C → D` is surjective with kernel spanned by a
 Koszul-regular family, then `A → D` is a local complete intersection homomorphism. -/
-private theorem isLocalCompleteIntersection_of_smooth_of_ker_eq_span
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_smooth_of_ker_eq_span
     {A C D : Type u} [CommRing A] [CommRing C] [CommRing D]
     {a : A →+* C} (ha : a.Smooth) {φ : C →+* D} (hφ : Function.Surjective φ)
-    {r : ℕ} (fam : Fin r → C) (hfam : Koszul.IsKoszulRegular fam)
+    {r : ℕ} (fam : Fin r → C) (hfam : Stacks.Koszul.IsKoszulRegular fam)
     (hker : RingHom.ker φ = Ideal.span (Set.range fam)) :
-    RingHom.IsLocalCompleteIntersection (φ.comp a) := by
+    Stacks.RingHom.IsLocalCompleteIntersection (φ.comp a) := by
   classical
   let _ : Algebra A C := a.toAlgebra
-  obtain ⟨-, n, p, hp, hkerp⟩ := isLocalCompleteIntersection_of_smooth ha
+  obtain ⟨-, n, p, hp, hkerp⟩ := Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_smooth ha
   choose famhat hfamhat using fun i => hp (fam i)
   have hmapfam : Ideal.map p.toRingHom (Ideal.span (Set.range famhat)) =
       Ideal.span (Set.range fam) := by
-    rw [map_span_range]
+    rw [Stacks.AlgebraicGeometry.map_span_range]
     exact congrArg _ (congrArg Set.range (funext hfamhat))
   have hkerq : RingHom.ker (φ.comp p.toRingHom)
       = Ideal.span (Set.range famhat) ⊔ RingHom.ker p.toRingHom := by
     rw [← RingHom.comap_ker, hker, ← hmapfam, Ideal.comap_map_of_surjective p.toRingHom hp,
       ← RingHom.ker_eq_comap_bot]
-  have hkosq : Ideal.IsKoszulRegular (RingHom.ker (φ.comp p.toRingHom)) := by
+  have hkosq : Stacks.Ideal.IsKoszulRegular (RingHom.ker (φ.comp p.toRingHom)) := by
     intro P hP
     have hle : RingHom.ker p.toRingHom ≤ P.asIdeal :=
       le_trans (by rw [hkerq]; exact le_sup_right) hP
@@ -150,11 +150,11 @@ private theorem isLocalCompleteIntersection_of_smooth_of_ker_eq_span
         (Ideal.span (Set.range famhat))
         = Ideal.span (Set.range fun i =>
             algebraMap (MvPolynomial (Fin n) A) (Localization.Away g) (famhat i)) :=
-      map_span_range _ _
+      Stacks.AlgebraicGeometry.map_span_range _ _
     refine ⟨g, hg, s + r,
       Fin.append e fun i => algebraMap (MvPolynomial (Fin n) A) (Localization.Away g) (famhat i),
       ?_, ?_⟩
-    · refine Koszul.koszul_regular_append e _ he ?_
+    · refine Stacks.Koszul.koszul_regular_append e _ he ?_
       rw [← hspan]
       have hzero : ∀ x ∈ RingHom.ker p.toRingHom,
           ((Ideal.Quotient.mk (Ideal.map
@@ -200,45 +200,45 @@ private theorem isLocalCompleteIntersection_of_smooth_of_ker_eq_span
           (RingHom.ker p.toRingHom))
             (algebraMap (MvPolynomial (Fin n) A) (Localization.Away g) (famhat i))
           = ρ (fam i) := fun i => by rw [← hfamhat i, hρ]
-      simpa only [heq] using koszulRegular_of_flat ρ hflat fam hfam
-    · rw [hkerq, Ideal.map_sup, hspan, hmaphat, span_range_append, sup_comm]
-  exact isLocalCompleteIntersection_comp_of_ker hφ p hp hkosq
+      simpa only [heq] using Stacks.AlgebraicGeometry.koszulRegular_of_flat ρ hflat fam hfam
+    · rw [hkerq, Ideal.map_sup, hspan, hmaphat, Stacks.AlgebraicGeometry.span_range_append, sup_comm]
+  exact Stacks.AlgebraicGeometry.isLocalCompleteIntersection_comp_of_ker hφ p hp hkosq
 
 /-- A local complete intersection homomorphism stays one after an isomorphism of the target. -/
-private theorem isLocalCompleteIntersection_ringEquiv
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_ringEquiv
     {A D D' : Type u} [CommRing A] [CommRing D] [CommRing D']
-    {ψ : A →+* D} (ε : D ≃+* D') (h : RingHom.IsLocalCompleteIntersection ψ) :
-    RingHom.IsLocalCompleteIntersection (ε.toRingHom.comp ψ) := by
+    {ψ : A →+* D} (ε : D ≃+* D') (h : Stacks.RingHom.IsLocalCompleteIntersection ψ) :
+    Stacks.RingHom.IsLocalCompleteIntersection (ε.toRingHom.comp ψ) := by
   let _ : Algebra A D := ψ.toAlgebra
   obtain ⟨-, n, p, hp, hk⟩ := h
-  exact isLocalCompleteIntersection_comp_of_ker ε.surjective p hp
+  exact Stacks.AlgebraicGeometry.isLocalCompleteIntersection_comp_of_ker ε.surjective p hp
     (by rwa [RingHom.ker_equiv_comp])
 
 /-- A local complete intersection homomorphism into a ring is one into any other model of the
 same principal localization. -/
-private theorem isLocalCompleteIntersection_of_away
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_away
     {A B T T' : Type u} [CommRing A] [CommRing B] [CommRing T] [CommRing T']
     [Algebra B T] [Algebra B T'] (ψ : A →+* B) (b : B)
     [IsLocalization.Away b T] [IsLocalization.Away b T']
-    (h : RingHom.IsLocalCompleteIntersection ((algebraMap B T).comp ψ)) :
-    RingHom.IsLocalCompleteIntersection ((algebraMap B T').comp ψ) := by
+    (h : Stacks.RingHom.IsLocalCompleteIntersection ((algebraMap B T).comp ψ)) :
+    Stacks.RingHom.IsLocalCompleteIntersection ((algebraMap B T').comp ψ) := by
   have hcomp : (algebraMap B T').comp ψ
       = (IsLocalization.algEquiv (Submonoid.powers b) T T').toRingEquiv.toRingHom.comp
         ((algebraMap B T).comp ψ) := by
     ext x
     exact ((IsLocalization.algEquiv (Submonoid.powers b) T T').commutes (ψ x)).symm
   rw [hcomp]
-  exact isLocalCompleteIntersection_ringEquiv _ h
+  exact Stacks.AlgebraicGeometry.isLocalCompleteIntersection_ringEquiv _ h
 
 /-- **The principal localizations of a quotient of a smooth algebra by a Koszul-regular ideal are
 local complete intersections.** -/
-private theorem isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
     {A C D Dd : Type u} [CommRing A] [CommRing C] [CommRing D] [CommRing Dd] [Algebra D Dd]
     {a : A →+* C} (ha : a.Smooth) {φ : C →+* D} (hφ : Function.Surjective φ)
-    {r : ℕ} (fam : Fin r → C) (hfam : Koszul.IsKoszulRegular fam)
+    {r : ℕ} (fam : Fin r → C) (hfam : Stacks.Koszul.IsKoszulRegular fam)
     (hker : RingHom.ker φ = Ideal.span (Set.range fam))
     (c : C) (hc : IsLocalization.Away (φ c) Dd) :
-    RingHom.IsLocalCompleteIntersection ((algebraMap D Dd).comp (φ.comp a)) := by
+    Stacks.RingHom.IsLocalCompleteIntersection ((algebraMap D Dd).comp (φ.comp a)) := by
   classical
   let _ := hc
   have hmp : (Submonoid.powers c).map φ = Submonoid.powers (φ c) := Submonoid.map_powers φ c
@@ -256,10 +256,10 @@ private theorem isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
       algebraMap C (Localization.Away c) (fam i)) := by
     have h := IsLocalization.ker_map (M := Submonoid.powers c) (S := Localization.Away c) Dd φ
       (rfl : (Submonoid.powers c).map φ = (Submonoid.powers c).map φ)
-    rw [show φ' = _ from rfl, h, hker, map_span_range]
-  have hfam' : Koszul.IsKoszulRegular fun i => algebraMap C (Localization.Away c) (fam i) :=
-    koszulRegular_of_flat _ hflatc fam hfam
-  have hmain := isLocalCompleteIntersection_of_smooth_of_ker_eq_span ha' hφ' _ hfam' hkerφ'
+    rw [show φ' = _ from rfl, h, hker, Stacks.AlgebraicGeometry.map_span_range]
+  have hfam' : Stacks.Koszul.IsKoszulRegular fun i => algebraMap C (Localization.Away c) (fam i) :=
+    Stacks.AlgebraicGeometry.koszulRegular_of_flat _ hflatc fam hfam
+  have hmain := Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_smooth_of_ker_eq_span ha' hφ' _ hfam' hkerφ'
   have hcomp : φ'.comp ((algebraMap C (Localization.Away c)).comp a)
       = (algebraMap D Dd).comp (φ.comp a) := by
     rw [← RingHom.comp_assoc, show φ'.comp (algebraMap C (Localization.Away c))
@@ -270,10 +270,10 @@ private theorem isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
 
 /-- At a point where a morphism to an affine scheme is Koszul, every principal open of a suitable
 affine open neighbourhood is a local complete intersection over the target. -/
-private theorem isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt
-    {X S : Scheme.{u}} [IsAffine S] {f : X ⟶ S} {x : X} (hx : KoszulAt f x) :
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt
+    {X S : Scheme.{u}} [IsAffine S] {f : X ⟶ S} {x : X} (hx : Stacks.AlgebraicGeometry.KoszulAt f x) :
     ∃ V : X.affineOpens, x ∈ V.val ∧ ∀ d : Γ(X, V.val),
-      RingHom.IsLocalCompleteIntersection (f.appLE ⊤ (X.basicOpen d) le_top).hom := by
+      Stacks.RingHom.IsLocalCompleteIntersection (f.appLE ⊤ (X.basicOpen d) le_top).hom := by
   obtain ⟨-, U, hxU, P, i, π, hi, hreg, hπ, hfact⟩ := hx
   let _ := hi
   let _ := hπ
@@ -301,7 +301,7 @@ private theorem isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt
     rw [hiapp]; exact hkerfam
   -- and the morphism factors through it on sections
   have h1 : (U.ι ≫ f).appLE ⊤ (i.liftCoborder ⁻¹ᵁ V₀.val) le_top = f.appLE ⊤ VX le_top :=
-    appLE_opens_ι_comp f U ⊤ _ le_top le_top
+    Stacks.AlgebraicGeometry.appLE_opens_ι_comp f U ⊤ _ le_top le_top
   have h2 : (i ≫ π).appLE ⊤ (i.liftCoborder ⁻¹ᵁ V₀.val) le_top = a ≫ φ :=
     (Scheme.Hom.appLE_comp_appLE i π ⊤ (i.coborderRange.ι ''ᵁ V₀.val)
       (i.liftCoborder ⁻¹ᵁ V₀.val) le_top eWO).symm
@@ -317,7 +317,7 @@ private theorem isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt
   intro d
   have hinst : IsLocalization.Away d Γ(X, X.basicOpen d) := hVXaff.isLocalization_basicOpen d
   obtain ⟨c, hc⟩ := hψsurj d
-  have hmain := isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
+  have hmain := Stacks.AlgebraicGeometry.isLocalCompleteIntersection_away_of_smooth_of_ker_eq_span
     (Dd := Γ(X, X.basicOpen d)) hasm hψsurj fam hfam hψker c (by rw [hc]; exact hinst)
   have hstep : f.appLE ⊤ VX le_top ≫ X.presheaf.map (homOfLE (X.basicOpen_le d)).op
       = f.appLE ⊤ (X.basicOpen d) le_top :=
@@ -332,16 +332,16 @@ private theorem isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt
 
 /-- A local complete intersection morphism of affine schemes induces a local complete
 intersection homomorphism on global sections. -/
-private theorem isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectionMorphism
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectionMorphism
     {X S : Scheme.{u}} [IsAffine X] [IsAffine S] {f : X ⟶ S}
-    (hf : IsLocalCompleteIntersectionMorphism f) :
-    RingHom.IsLocalCompleteIntersection f.appTop.hom := by
+    (hf : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
+    Stacks.RingHom.IsLocalCompleteIntersection f.appTop.hom := by
   classical
   have key : ∀ x : X, ∃ b : Γ(X, ⊤), x ∈ X.basicOpen b ∧
-      RingHom.IsLocalCompleteIntersection
+      Stacks.RingHom.IsLocalCompleteIntersection
         ((algebraMap Γ(X, ⊤) (Localization.Away b)).comp f.appTop.hom) := by
     intro x
-    obtain ⟨V, hxV, H⟩ := isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt (hf x)
+    obtain ⟨V, hxV, H⟩ := Stacks.AlgebraicGeometry.isLocalCompleteIntersection_appLE_basicOpen_of_koszulAt (hf x)
     obtain ⟨b, hbV, hxb⟩ :=
       (isAffineOpen_top X).exists_basicOpen_le (V := V.val) ⟨x, hxV⟩ (Set.mem_univ x)
     refine ⟨b, hxb, ?_⟩
@@ -358,7 +358,7 @@ private theorem isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectio
       rw [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp]
       rfl
     rw [heq] at hH
-    exact isLocalCompleteIntersection_of_away (T := Γ(X, X.basicOpen b)) f.appTop.hom b hH
+    exact Stacks.AlgebraicGeometry.isLocalCompleteIntersection_of_away (T := Γ(X, X.basicOpen b)) f.appTop.hom b hH
   choose b hxb hlci using key
   have hspan : Ideal.span (Set.range b) = ⊤ := by
     rw [← (isAffineOpen_top X).self_le_iSup_basicOpen_iff]
@@ -366,7 +366,7 @@ private theorem isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectio
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨b x, Set.mem_range_self x⟩, hxb x⟩
   obtain ⟨t, hts, ht1⟩ := Submodule.mem_span_finite_of_mem_span
     (show (1 : Γ(X, ⊤)) ∈ Ideal.span (Set.range b) by rw [hspan]; trivial)
-  refine RingHom.isLocalCompleteIntersection_of_localization_away f.appTop.hom
+  refine Stacks.RingHom.isLocalCompleteIntersection_of_localization_away f.appTop.hom
     (fun j : Fin (Fintype.card ↥t) => ((Fintype.equivFin ↥t).symm j : Γ(X, ⊤))) ?_ ?_
   · have hr : Set.range (fun j : Fin (Fintype.card ↥t) =>
         ((Fintype.equivFin ↥t).symm j : Γ(X, ⊤))) = (t : Set Γ(X, ⊤)) := by
@@ -384,9 +384,9 @@ private theorem isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectio
 /-! ### The affine bridge for the converse -/
 
 /-- Koszul-regularity of an ideal is invariant under a ring isomorphism. -/
-private theorem isKoszulRegular_map_ringEquiv {R T : Type u} [CommRing R] [CommRing T]
-    (ε : R ≃+* T) {I : Ideal R} (hI : Ideal.IsKoszulRegular I) :
-    Ideal.IsKoszulRegular (I.map (ε : R →+* T)) := by
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegular_map_ringEquiv_private {R T : Type u} [CommRing R] [CommRing T]
+    (ε : R ≃+* T) {I : Ideal R} (hI : Stacks.Ideal.IsKoszulRegular I) :
+    Stacks.Ideal.IsKoszulRegular (I.map (ε : R →+* T)) := by
   intro q hq
   obtain ⟨g, hg, r, e, he, hspan⟩ := hI (PrimeSpectrum.comap ε.toRingHom q)
     (Ideal.map_le_iff_le_comap.mp hq)
@@ -401,21 +401,21 @@ private theorem isKoszulRegular_map_ringEquiv {R T : Type u} [CommRing R] [CommR
       IsLocalization.ringEquivOfRingEquiv_eq (S := Localization.Away g)
         (Q := Localization.Away (ε g)) hM x
   refine ⟨ε g, hg, r, fun i => ε' (e i), ?_, ?_⟩
-  · exact koszulRegular_of_flat ε'.toRingHom (RingHom.Flat.of_bijective ε'.bijective) e he
-  · rw [Ideal.map_map, ← hcomm, ← Ideal.map_map, hspan, map_span_range]
+  · exact Stacks.AlgebraicGeometry.koszulRegular_of_flat ε'.toRingHom (RingHom.Flat.of_bijective ε'.bijective) e he
+  · rw [Ideal.map_map, ← hcomm, ← Ideal.map_map, hspan, Stacks.AlgebraicGeometry.map_span_range]
     rfl
 
 /-- Koszul-regularity of an ideal is invariant under pulling back along a ring isomorphism. -/
-private theorem isKoszulRegular_comap_ringEquiv {R T : Type u} [CommRing R] [CommRing T]
-    (ε : R ≃+* T) {I : Ideal T} (hI : Ideal.IsKoszulRegular I) :
-    Ideal.IsKoszulRegular (I.comap (ε : R →+* T)) := by
-  have h := isKoszulRegular_map_ringEquiv ε.symm hI
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegular_comap_ringEquiv {R T : Type u} [CommRing R] [CommRing T]
+    (ε : R ≃+* T) {I : Ideal T} (hI : Stacks.Ideal.IsKoszulRegular I) :
+    Stacks.Ideal.IsKoszulRegular (I.comap (ε : R →+* T)) := by
+  have h := Stacks.AlgebraicGeometry.isKoszulRegular_map_ringEquiv_private ε.symm hI
   rwa [Ideal.map_comap_of_equiv ε.symm, RingEquiv.symm_symm] at h
 
 /-- A closed immersion whose defining ideal sheaf on the target is Koszul-regular is a
 Koszul-regular immersion: for a closed immersion the canonical open of Stacks 063J is the whole
 target, so it places no constraint on the witnessing neighbourhoods. -/
-private theorem isKoszulRegularImmersion_of_isKoszulRegularIdealSheaf
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isKoszulRegularIdealSheaf
     {Z Y : Scheme.{u}} (j : Z ⟶ Y) [IsClosedImmersion j]
     (hj : IsKoszulRegularIdealSheaf Y.toLocallyRingedSpace.toRingedSpace
       (definingIdealOfHom j)) :
@@ -436,23 +436,23 @@ private theorem isKoszulRegularImmersion_of_isKoszulRegularIdealSheaf
 /-- **The affine criterion for a Koszul-regular closed immersion.** A closed immersion into an
 affine scheme whose kernel on global sections is a Koszul-regular ideal is a Koszul-regular
 immersion. -/
-private theorem isKoszulRegularImmersion_of_isKoszulRegular_ker
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isKoszulRegular_ker
     {Z Y : Scheme.{u}} [IsAffine Y] (j : Z ⟶ Y) [IsClosedImmersion j]
-    (hj : Ideal.IsKoszulRegular (RingHom.ker j.appTop.hom)) :
+    (hj : Stacks.Ideal.IsKoszulRegular (RingHom.ker j.appTop.hom)) :
     IsKoszulRegularImmersion j :=
-  isKoszulRegularImmersion_of_isKoszulRegularIdealSheaf j
-    ((isKoszulRegularIdealSheaf_iff_kerGeneratedBy j).mpr
-      (kerGeneratedBy_of_isLocallySpannedBy
-        (by intro A B _ _ φ hφ r fam hfam; exact koszulRegular_of_flat φ hφ fam hfam) j
-        ((Ideal.isKoszulRegular_iff_isLocallySpannedBy _).mp hj)))
+  Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isKoszulRegularIdealSheaf j
+    ((Stacks.AlgebraicGeometry.isKoszulRegularIdealSheaf_iff_kerGeneratedBy j).mpr
+      (Stacks.AlgebraicGeometry.kerGeneratedBy_of_isLocallySpannedBy
+        (by intro A B _ _ φ hφ r fam hfam; exact Stacks.AlgebraicGeometry.koszulRegular_of_flat φ hφ fam hfam) j
+        ((Stacks.Ideal.isKoszulRegular_iff_isLocallySpannedBy _).mp hj)))
 
 /-- The spectrum of a surjection with Koszul-regular kernel is a Koszul-regular immersion. -/
-private theorem isKoszulRegularImmersion_specMap {A B : CommRingCat.{u}} (φ : A ⟶ B)
-    (hφ : Function.Surjective φ) (hk : Ideal.IsKoszulRegular (RingHom.ker φ.hom)) :
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_specMap {A B : CommRingCat.{u}} (φ : A ⟶ B)
+    (hφ : Function.Surjective φ) (hk : Stacks.Ideal.IsKoszulRegular (RingHom.ker φ.hom)) :
     letI : IsClosedImmersion (Spec.map φ) := IsClosedImmersion.spec_of_surjective φ hφ
     IsKoszulRegularImmersion (Spec.map φ) := by
   have : IsClosedImmersion (Spec.map φ) := IsClosedImmersion.spec_of_surjective φ hφ
-  refine isKoszulRegularImmersion_of_isKoszulRegular_ker (Spec.map φ) ?_
+  refine Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isKoszulRegular_ker (Spec.map φ) ?_
   have hker : RingHom.ker (Spec.map φ).appTop.hom
       = (RingHom.ker φ.hom).comap
         ((Scheme.ΓSpecIso A).commRingCatIsoToRingEquiv : Γ(Spec A, ⊤) →+* A) := by
@@ -463,21 +463,21 @@ private theorem isKoszulRegularImmersion_specMap {A B : CommRingCat.{u}} (φ : A
       ← CommRingCat.hom_comp, Scheme.ΓSpecIso_naturality, CommRingCat.hom_comp,
       RingHom.comap_ker]
   rw [hker]
-  exact isKoszulRegular_comap_ringEquiv
+  exact Stacks.AlgebraicGeometry.isKoszulRegular_comap_ringEquiv
     (Scheme.ΓSpecIso A).commRingCatIsoToRingEquiv hk
 
 /-- The spectrum of a surjection of rings with Koszul-regular kernel is a Koszul-regular
 immersion. -/
-alias isKoszulRegularImmersion_specMap_of_surjective := isKoszulRegularImmersion_specMap
+alias _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_specMap_of_surjective := Stacks.AlgebraicGeometry.isKoszulRegularImmersion_specMap
 
 /-! ### The converse implication -/
 
 /-- A local complete intersection homomorphism of the rings of global sections makes a morphism of
 affine schemes a local complete intersection morphism. -/
-private theorem isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersection_appTop
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersection_appTop
     {X S : Scheme.{u}} [IsAffine X] [IsAffine S] {f : X ⟶ S}
-    (hf : RingHom.IsLocalCompleteIntersection f.appTop.hom) :
-    IsLocalCompleteIntersectionMorphism f := by
+    (hf : Stacks.RingHom.IsLocalCompleteIntersection f.appTop.hom) :
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
   obtain ⟨hft, n, p, hp, hkerp⟩ := hf
   -- the presentation of `f` by affine space over `S`
@@ -486,7 +486,7 @@ private theorem isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersecti
   have hφ : Function.Surjective φ := hp
   have : IsClosedImmersion (Spec.map φ) := IsClosedImmersion.spec_of_surjective φ hφ
   have hreg0 : IsKoszulRegularImmersion (Spec.map φ) :=
-    isKoszulRegularImmersion_specMap φ hφ hkerp
+    Stacks.AlgebraicGeometry.isKoszulRegularImmersion_specMap φ hφ hkerp
   let i : X ⟶ Spec (CommRingCat.of (MvPolynomial (Fin n) Γ(S, ⊤))) := X.isoSpec.hom ≫ Spec.map φ
   have hi : IsClosedImmersion i := IsClosedImmersion.comp _ _
   have hregi : IsKoszulRegularImmersion i :=
@@ -534,11 +534,11 @@ private theorem isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersecti
 exactly when the induced homomorphism of the rings of global sections is a local complete
 intersection homomorphism. -/
 @[stacks 07DB]
-theorem isLocalCompleteIntersectionMorphism_iff_appTop {X S : Scheme.{u}} [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_iff_appTop {X S : Scheme.{u}} [IsAffine X]
     [IsAffine S] (f : X ⟶ S) :
-    IsLocalCompleteIntersectionMorphism f ↔ f.appTop.hom.IsLocalCompleteIntersection :=
-  ⟨isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectionMorphism,
-    isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersection_appTop⟩
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f ↔ (Stacks.RingHom.IsLocalCompleteIntersection f.appTop.hom) :=
+  ⟨Stacks.AlgebraicGeometry.isLocalCompleteIntersection_appTop_of_isLocalCompleteIntersectionMorphism,
+    Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isLocalCompleteIntersection_appTop⟩
 
 end AlgebraicGeometry
 

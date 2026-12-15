@@ -46,21 +46,23 @@ along an equality of objects to carry.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
 variable (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (eX : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eY : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
 
 /-- **Stacks 04SW on isomorphism classes.** Under the identification of the presheaf of
 isomorphism classes of `𝒳` with `F` and of `𝒴` with `G` by naming sections, the morphism
@@ -73,10 +75,10 @@ theorem morphismSpaceEquiv_app_isoClassSection
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ)).app (op W)
-        (PresheafOfCategories.isoClassSection eX W c) =
-      PresheafOfCategories.isoClassSection eY W
-        ((Functor.isoClassMap (p := 𝒳.val.p) (q := 𝒴.val.p)
-          (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property Φ.property)).app
+        (CategoryTheory.PresheafOfCategories.isoClassSection eX W c) =
+      CategoryTheory.PresheafOfCategories.isoClassSection eY W
+        ((CategoryTheory.Functor.isoClassMap (p := 𝒳.val.p) (q := 𝒴.val.p)
+          (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property Φ.property)).app
               (op W) c) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -88,8 +90,8 @@ every object `z` of `𝒳` to the section named by `Φ z` is the morphism induce
 theorem morphismSpaceEquiv_eq_of_sectionOfObj
     (Φ : {H : 𝒳.val.obj ⥤ 𝒴.val.obj // H ⋙ 𝒴.val.p = 𝒳.val.p}) (m : F ⟶ G)
     (h : ∀ (z : 𝒳.val.obj) (W : BigFppfOver B S hS) (hz : 𝒳.val.p.obj z = W),
-      m.app (op W) (PresheafOfCategories.sectionOfObj eX z hz) =
-        PresheafOfCategories.sectionOfObj eY (Φ.val.obj z)
+      m.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eX z hz) =
+        CategoryTheory.PresheafOfCategories.sectionOfObj eY (Φ.val.obj z)
           ((Functor.congr_obj Φ.property z).trans hz)) :
     morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ) = m := by
   refine natTrans_eq_of_forall_sectionOfObj B S hS 𝒳 F G eX _ m (fun z W hz => ?_)
@@ -102,12 +104,13 @@ morphism induced by `Φ`. This is the form the criterion is applied in: the comm
 usually an identity of functors. -/
 theorem morphismSpaceEquiv_eq_of_comp_eq
     (Φ : {H : 𝒳.val.obj ⥤ 𝒴.val.obj // H ⋙ 𝒴.val.p = 𝒳.val.p}) (m : F ⟶ G)
-    (h : eX.hom.functor ⋙ PresheafOfCategories.elementsMap m = Φ.val ⋙ eY.hom.functor) :
+    (h : eX.hom.functor ⋙ CategoryTheory.PresheafOfCategories.elementsMap m = Φ.val ⋙ eY.hom.functor) :
     morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ) = m :=
   morphismSpaceEquiv_eq_of_sectionOfObj B S hS 𝒳 𝒴 F G eX eY Φ m
     (fun z _ hz =>
-      PresheafOfCategories.natTrans_app_sectionOfObj_of_comp_eq m eX eY Φ.val h z hz _)
+      CategoryTheory.PresheafOfCategories.natTrans_app_sectionOfObj_of_comp_eq m eX eY Φ.val h z hz _)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,15 +41,17 @@ The inductive step of the proof of [Stacks, Tag 0BGN] is
 * [Stacks Project, Tag 0BGP](https://stacks.math.columbia.edu/tag/0BGP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The completion of a Noetherian local ring with normal completion is a normal domain and
 adically complete. -/
@@ -74,8 +76,8 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isAdicComplete_of_inputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -83,8 +85,8 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isAdicComplete_of_inputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hseparable : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B] [Module.Finite A B]
@@ -103,11 +105,11 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isAdicComplete_of_inputs
       IsReductionToRationalSingularitiesPossible A)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
   have hBGM : ∀ (C : Type u) [CommRing C] [IsNoetherianRing C] [IsLocalRing C]
       [IsNormalDomain C], ringKrullDim C = 2 →
-      (∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of C)), IsResolution f) →
-      HasResolutionByNormalizedBlowUps (Spec (.of C)) := fun C _ _ _ _ hC hres =>
+      (∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of C)), IsResolution f) →
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of C)) := fun C _ _ _ _ hC hres =>
     hasResolutionByNormalizedBlowUps_of_isResolution_of_lipmanInputs hregular hgorenstein
       hdoublePoint definesRationalSingularity_of_essFiniteType C hC hres
   refine hBGM A hdim (Stacks.ResolutionOfSurfaces.exists_isResolution_of_steps ?_ ?_ A hdim)
@@ -132,8 +134,8 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion_of_
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -141,8 +143,8 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion_of_
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hseparable : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B] [Module.Finite A B]
@@ -161,7 +163,7 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion_of_
       IsReductionToRationalSingularitiesPossible A)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2) (hnormal : IsNormalRing (AdicCompletion (maximalIdeal A) A)) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
   obtain ⟨_, _⟩ := isNormalDomain_and_isAdicComplete_adicCompletion A hnormal
   have hdimB : ringKrullDim (AdicCompletion (maximalIdeal A) A) = 2 := by
     rw [IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal, hdim]
@@ -180,8 +182,8 @@ theorem hasResolutionByNormalizedBlowUps_of_finite_normalization_of_inputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -189,8 +191,8 @@ theorem hasResolutionByNormalizedBlowUps_of_finite_normalization_of_inputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hseparable : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B] [Module.Finite A B]
@@ -207,20 +209,20 @@ theorem hasResolutionByNormalizedBlowUps_of_finite_normalization_of_inputs
        Module.finrank (FractionRing R) (FractionRing A) = p ∧
         ¬ Algebra.IsSeparable (FractionRing R) (FractionRing A)) →
       IsReductionToRationalSingularitiesPossible A)
-    (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim Y = 2)
-    (hfin : IsFinite (Scheme.normalization Y hY))
-    (hsing : (singularLocus (Y.normalizationScheme hY)).Finite)
-    (hnormal : ∀ y ∈ singularLocus (Y.normalizationScheme hY),
-      IsNormalRing (AdicCompletion (maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-        ((Y.normalizationScheme hY).presheaf.stalk y))) :
+    (hfin : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY))
+    (hsing : (singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))).Finite)
+    (hnormal : ∀ y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)),
+      IsNormalRing (AdicCompletion (maximalIdeal (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+        (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))) :
     HasResolutionByNormalizedBlowUps Y := by
-  let N := Y.normalizationScheme hY
-  have : IsFinite (Scheme.normalization Y hY) := hfin
+  let N := (AlgebraicGeometry.Scheme.normalizationScheme Y hY)
+  have : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) := hfin
   have : IsNormal N := Scheme.isNormal_normalizationScheme Y hY
-  have : IsLocallyNoetherian N :=
-    LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
+  have : AlgebraicGeometry.IsLocallyNoetherian N :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Scheme.normalization Y hY)
   have hdimN : topologicalKrullDim N ≤ 2 :=
     (topologicalKrullDim_le_of_isIntegralHom (Scheme.normalization Y hY)).trans_eq hdim
   refine hasResolutionByNormalizedBlowUps_of_adicCompletion_stalks Y hY hdim hfin hsing
@@ -235,3 +237,4 @@ theorem hasResolutionByNormalizedBlowUps_of_finite_normalization_of_inputs
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -82,7 +82,7 @@ on `Proj R[T₀, T₁]` rather than as an `R`-module. -/
 theorem isZero_lineCohomology_zero_of_neg {d : ℤ} (hd : d < 0) :
     IsZero (((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading R 1)) ⊤).rightDerived 0).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d)) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d)) := by
   have h := ModuleCat.subsingleton_of_isZero (isZero_twistCohomology_zero_of_neg R hd)
   exact ModuleCat.isZero_iff_subsingleton.2 h
 
@@ -91,7 +91,7 @@ on `Proj R[T₀, T₁]` rather than as an `R`-module. -/
 theorem isZero_lineCohomology_one_of_neg_one_le {d : ℤ} (hd : -1 ≤ d) :
     IsZero (((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading R 1)) ⊤).rightDerived 1).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d)) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 1) d)) := by
   have h := ModuleCat.subsingleton_of_isZero (isZero_twistCohomology_one_of_neg_one_le R hd)
   exact ModuleCat.isZero_iff_subsingleton.2 h
 

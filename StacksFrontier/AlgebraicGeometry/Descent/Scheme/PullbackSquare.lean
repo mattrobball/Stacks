@@ -36,11 +36,13 @@ one.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open MorphismOfSchemeFamilies
 
 private lemma eqToHom_symm_comp_id {C : Type*} [Category C] {A B : C} (h : A = B) :
@@ -62,7 +64,7 @@ private lemma conjugate_comp {C : Type*} [Category C]
 /-- A pullback functor on descent data, together with the equations specifying the source
 construction. -/
 public structure PullbackFunctor
-    {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
+    {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
     (f : X' ⟶ X) (comm : f ≫ a = a' ≫ h) where
   /-- The functor on descent data. -/
   functor :
@@ -105,7 +107,7 @@ is base change along `f`; the gluing isomorphism is pulled back along the induce
 self-fibre products. -/
 @[stacks 02VR "the pullback functor on descent data"]
 noncomputable def pullbackFunctor
-    {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
+    {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
     (f : X' ⟶ X) (comm : f ≫ a = a' ≫ h) :
     PullbackFunctor a a' h f comm :=
   by
@@ -223,3 +225,4 @@ noncomputable def pullbackFunctor
           exact hQ' }
 
 end AlgebraicGeometry.DescentData
+end Stacks

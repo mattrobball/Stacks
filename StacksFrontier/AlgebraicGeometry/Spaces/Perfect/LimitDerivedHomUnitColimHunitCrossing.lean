@@ -55,6 +55,7 @@ it is not weakened and it is not assumed anywhere else.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,18 +68,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived pullbacks along the morphisms of models of the ringed spaces-étale sites, as a
 pullback pseudofunctor datum.**  The inverse image along `f` is the derived pullback along
@@ -87,7 +89,7 @@ pullback pseudofunctor datum.**  The inverse image along `f` is the derived pull
 the inverse of `AlgebraicGeometry.Space.spacesEtaleModelDerivedPullbackCompIso`, which is
 Stacks 0D6D on the models. -/
 def spacesEtaleModelDerivedPullbackData :
-    PullbackData (AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS)
       (fun X => DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules) where
   pull f := derivedPullback (spacesEtaleModelHom B S hS f)
   idIso X := spacesEtaleModelDerivedPullbackIdIso B S hS X
@@ -108,10 +110,10 @@ the inverse of a threefold composite. -/
 def spacesEtaleModelCrossing
     (hχ : ∀ {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z),
       SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g) :
-    PullbackData.Crossing (spacesEtaleModelDerivedPullbackData B S hS)
+    CategoryTheory.PullbackData.Crossing (spacesEtaleModelDerivedPullbackData B S hS)
       (smallEtaleDerivedPullbackData B S hS)
       (fun X => spacesEtaleModelModulesDerivedFunctor B S hS X) :=
-  PullbackData.Crossing.ofCompIso
+  CategoryTheory.PullbackData.Crossing.ofCompIso
     (fun f => smallEtaleDerivedPullbackDataModelIso B S hS f)
     (fun {X Y Z} f g K => by
       refine (Iso.inv_eq_inv
@@ -143,7 +145,7 @@ theorem isColim_spacesEtaleModelDerivedPullbackData_iff
     (hχ : ∀ {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z),
       SpacesEtaleModelPullbackHomotopyIsoCocycle B S hS f g)
     {X₀ : AlgebraicSpaces B S hS} {J : Type w} [Preorder J]
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) X₀ J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) X₀ J)
     (Xm Ym : DerivedCategory (spacesEtaleModelRingedTopos B S hS X₀).Modules) :
     Sys.IsColim (spacesEtaleModelDerivedPullbackData B S hS) Xm Ym ↔
       Sys.IsColim (smallEtaleDerivedPullbackData B S hS)
@@ -155,3 +157,4 @@ theorem isColim_spacesEtaleModelDerivedPullbackData_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

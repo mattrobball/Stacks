@@ -60,6 +60,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,7 +73,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -122,12 +123,12 @@ So `pullbackAbelianSheaf` and `pullbackAbelianRestriction` are the same functor;
 def crisInverseImageIsoSmallChangeBaseAbelianRestriction :
     crisInverseImage S S' f g h ≅ smallChangeBaseAbelianRestriction S S' f g h :=
   haveI : IsIso (smallRestrictionAdjunction S').unit :=
-    Functor.isIso_unit_of_sheafPushforwardContinuous (CrystallineThickening.ι S')
+    CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous (CrystallineThickening.ι S')
       AddCommGrpCat.{u + 1} (smallTopology S') (topology S') (smallRestrictionAdjunction S')
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight
-        ((changeBase S S' f g h).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-          AddCommGrpCat.{u + 1} (topology S) (topology S')) (smallRestriction S) ≪≫
+        ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (changeBase S S' f g h)
+          AddCommGrpCat.{u + 1}) (topology S) (topology S')) (smallRestriction S) ≪≫
       changeBaseAbelianRestrictionCompSmallRestrictionIso S S' f g h) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (asIso (smallRestrictionAdjunction S').unit).symm
@@ -173,3 +174,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

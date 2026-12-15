@@ -84,7 +84,7 @@ universe u
 
 namespace Stacks.Divisors
 
-variable {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 
 omit [SheafOfModules.IsQuasicoherent F] in
 /-- **The canonical map `F_η → 𝒦_X(F)_η` is bijective.** The stalk of `𝒦_X(F)` at the generic
@@ -95,7 +95,7 @@ theorem bijective_toMeromorphicSectionStalk_genericPoint :
   let _mFg : Module (X.sheaf.presheaf.stalk (genericPoint X))
       ((presheafOn F.val).stalk (genericPoint X)) := moduleStalk F.val (genericPoint X)
   let _mKg : Module (X.sheaf.presheaf.stalk (genericPoint X))
-      ((presheafOn (meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
+      ((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val).stalk (genericPoint X)) :=
     moduleStalkMeromorphicSectionSheaf X.sheaf F (genericPoint X)
   have := isLocalizedModule_toMeromorphicSectionStalk X.sheaf F (genericPoint X)
   Stacks.Localization.bijective_of_isLocalizedModule_of_isUnit
@@ -109,7 +109,7 @@ theorem genericValue_eq_of_toMeromorphicSectionStalk_eq
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf F)
     (v : (presheafOn F.val).stalk (genericPoint X))
     (h : toMeromorphicSectionStalk X.sheaf F (genericPoint X) v =
-      germ (meromorphicSectionSheaf X.sheaf F).val ⊤ (genericPoint X) trivial (s.val (op ⊤))) :
+      germ (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).val ⊤ (genericPoint X) trivial (s.val (op ⊤))) :
     genericValue F s = v :=
   (bijective_toMeromorphicSectionStalk_genericPoint F).injective
     ((toMeromorphicSectionStalk_genericValue F s).trans h.symm)
@@ -125,88 +125,88 @@ omit [IsIntegral X] in
 `𝒪_X ⟶ K_X` followed by the identification `K_X ≅ 𝒦_X(𝒪_X)`. This is
 `AlgebraicGeometry.unit_comp_meromorphicUnitToUnit` with the identification moved to the other
 side. -/
-theorem toMeromorphicSectionSheafAsModule_eq :
-    toMeromorphicSectionSheafAsModule X (unitModule X) =
-      toKUnit X ≫ (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map
-        (unitIsoMeromorphicSectionSheafUnit X).hom :=
+theorem _root_.Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule_eq :
+    Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X (unitModule X) =
+      Stacks.AlgebraicGeometry.toKUnit X ≫ (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom :=
   ((((Category.comp_id _).symm.trans
-    (congrArg (fun q => toMeromorphicSectionSheafAsModule X (unitModule X) ≫ q)
-      ((SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map_id _).symm)).trans
-    (congrArg (fun q => toMeromorphicSectionSheafAsModule X (unitModule X) ≫
-        (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map q)
-      (unitIsoMeromorphicSectionSheafUnit X).inv_hom_id.symm)).trans
-    (congrArg (fun q => toMeromorphicSectionSheafAsModule X (unitModule X) ≫ q)
-      ((SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map_comp
-        (unitIsoMeromorphicSectionSheafUnit X).inv
-        (unitIsoMeromorphicSectionSheafUnit X).hom))).trans
+    (congrArg (fun q => Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X (unitModule X) ≫ q)
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map_id _).symm)).trans
+    (congrArg (fun q => Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X (unitModule X) ≫
+        (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map q)
+      (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).inv_hom_id.symm)).trans
+    (congrArg (fun q => Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X (unitModule X) ≫ q)
+      ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map_comp
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).inv
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom))).trans
     ((Category.assoc _ _ _).symm.trans
-      (congrArg (fun q => q ≫ (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map
-        (unitIsoMeromorphicSectionSheafUnit X).hom) (unit_comp_meromorphicUnitToUnit X)))
+      (congrArg (fun q => q ≫ (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom) (Stacks.AlgebraicGeometry.unit_comp_meromorphicUnitToUnit X)))
 
 /-- The section over the top open set of the meromorphic section attached to `g`: the image of
 `g` in `K_X(X)` under the identification `K_X ≅ 𝒦_X(𝒪_X)`. -/
-theorem meromorphicSectionOfFunctionField_val_top :
-    (meromorphicSectionOfFunctionField X g).val (op ⊤) =
-      (unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op ⊤)
-        ((functionFieldToTotalQuotientSheaf X).app (op ⊤) (g : X.functionField)) :=
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField_val_top :
+    (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g).val (op ⊤) =
+      (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op ⊤)
+        ((Stacks.AlgebraicGeometry.functionFieldToTotalQuotientSheaf X).app (op ⊤) (g : X.functionField)) :=
   (SheafOfModules.unitHomEquiv_apply_coe
-      (meromorphicSectionSheaf X.sheaf (unitModule X))
-      ((unitIsoOfFunctionFieldUnit X g).hom ≫
-        (unitIsoMeromorphicSectionSheafUnit X).hom) (op ⊤)).trans
-    (congrArg (fun y => (unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op ⊤) y)
-      (one_smul _ ((meromorphicFunctionsSectionOfFunctionField X
+      (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X))
+      ((Stacks.AlgebraicGeometry.unitIsoOfFunctionFieldUnit X g).hom ≫
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom) (op ⊤)).trans
+    (congrArg (fun y => (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op ⊤) y)
+      (one_smul _ ((Stacks.AlgebraicGeometry.meromorphicFunctionsSectionOfFunctionField X
         (g : X.functionField)).eval (op ⊤))))
 
 /-- The stalk map of `𝒪_X ⟶ K_X ≅ 𝒦_X(𝒪_X)` sends the germ of a section `t` of `𝒪_X` to the
 germ of the image of `t` in `K_X`. -/
-theorem stalkMap_toKUnit_comp_germ (W : X.Opens) (hW : genericPoint X ∈ W) (t : Γ(X, W)) :
-    stalkMap ((toKUnit X ≫ (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map
-          (unitIsoMeromorphicSectionSheafUnit X).hom).val) (genericPoint X)
+theorem _root_.Stacks.AlgebraicGeometry.stalkMap_toKUnit_comp_germ (W : X.Opens) (hW : genericPoint X ∈ W) (t : Γ(X, W)) :
+    stalkMap ((Stacks.AlgebraicGeometry.toKUnit X ≫ (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map
+          (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom).val) (genericPoint X)
         (germ (unitModule X).val W (genericPoint X) hW (show Γ(unitModule X, W) from t)) =
-      germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val W (genericPoint X) hW
-        ((unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W)
-          ((toTotalQuotientRingSheaf X).hom.app (op W) t)) :=
+      germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val W (genericPoint X) hW
+        ((Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W)
+          ((Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W) t)) :=
   (Stacks.ModuleStalk.stalkMap_germ
-      ((toKUnit X ≫ (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map
-        (unitIsoMeromorphicSectionSheafUnit X).hom).val) (genericPoint X) W hW
+      ((Stacks.AlgebraicGeometry.toKUnit X ≫ (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom).val) (genericPoint X) W hW
       (show Γ(unitModule X, W) from t)).trans
-    (congrArg (fun y => germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val W
+    (congrArg (fun y => germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val W
         (genericPoint X) hW
-        ((unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W) y))
-      (toKUnit_val_app_apply X (op W) (show Γ(unitModule X, W) from t)))
+        ((Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W) y))
+      (Stacks.AlgebraicGeometry.toKUnit_val_app_apply X (op W) (show Γ(unitModule X, W) from t)))
 
 /-- The germ at the generic point of the section over the top open set, read on a neighbourhood
 `W` on which `g` is the germ of a section `t` of `𝒪_X`. -/
-theorem germ_meromorphicSectionOfFunctionField_val_top (W : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.germ_meromorphicSectionOfFunctionField_val_top (W : X.Opens)
     (hW : genericPoint X ∈ W) (t : Γ(X, W))
     (ht : X.presheaf.germ W (genericPoint X) hW t = (g : X.functionField)) :
-    germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val ⊤ (genericPoint X) trivial
-        ((meromorphicSectionOfFunctionField X g).val (op ⊤)) =
-      germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val W (genericPoint X) hW
-        ((unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W)
-          ((toTotalQuotientRingSheaf X).hom.app (op W) t)) := by
-  refine (congrArg (fun y => germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val ⊤
-      (genericPoint X) trivial y) (meromorphicSectionOfFunctionField_val_top X g)).trans ?_
+    germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val ⊤ (genericPoint X) trivial
+        ((Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g).val (op ⊤)) =
+      germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val W (genericPoint X) hW
+        ((Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W)
+          ((Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W) t)) := by
+  refine (congrArg (fun y => germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val ⊤
+      (genericPoint X) trivial y) (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField_val_top X g)).trans ?_
   refine (Stacks.ModuleStalk.germ_res
-    (M := ((SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).obj
-      (meromorphicSectionSheaf X.sheaf (unitModule X))).val)
+    (M := ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).obj
+      (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X))).val)
     (le_top : W ≤ ⊤) hW _).symm.trans ?_
-  refine congrArg (fun y => germ (meromorphicSectionSheaf X.sheaf (unitModule X)).val W
+  refine congrArg (fun y => germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf (unitModule X)).val W
       (genericPoint X) hW y) ?_
   refine (Stacks.ModuleStalk.res_app
-      (((SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).map
-        (unitIsoMeromorphicSectionSheafUnit X).hom).val) (le_top : W ≤ ⊤) _).trans ?_
+      (((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.toTotalQuotientRingSheaf X)).map
+        (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom).val) (le_top : W ≤ ⊤) _).trans ?_
   refine congrArg
-    (fun y => (unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W) y) ?_
+    (fun y => (Stacks.AlgebraicGeometry.unitIsoMeromorphicSectionSheafUnit X).hom.val.app (op W) y) ?_
   refine (ConcreteCategory.congr_hom
-    ((functionFieldToTotalQuotientSheaf X).naturality
+    ((Stacks.AlgebraicGeometry.functionFieldToTotalQuotientSheaf X).naturality
       (homOfLE (le_top : W ≤ ⊤)).op) (g : X.functionField)).symm.trans ?_
-  exact (congrArg (fun y => (functionFieldToTotalQuotientSheaf X).app (op W) y) ht).symm.trans
-    (functionFieldToTotalQuotientSheaf_germ X W t hW)
+  exact (congrArg (fun y => (Stacks.AlgebraicGeometry.functionFieldToTotalQuotientSheaf X).app (op W) y) ht).symm.trans
+    (Stacks.AlgebraicGeometry.functionFieldToTotalQuotientSheaf_germ X W t hW)
 
 /-- **The generic value of the meromorphic section attached to `g` is `g`.** -/
-theorem genericValue_meromorphicSectionOfFunctionField :
-    genericValue (unitModule X) (meromorphicSectionOfFunctionField X g) =
+theorem _root_.Stacks.AlgebraicGeometry.genericValue_meromorphicSectionOfFunctionField :
+    genericValue (unitModule X) (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g) =
       (unitStalkEquiv X (genericPoint X)).symm (g : X.functionField) := by
   obtain ⟨W, hW, t, ht⟩ := X.presheaf.exists_germ_eq (g : X.functionField)
   have hv : (unitStalkEquiv X (genericPoint X)).symm (g : X.functionField) =
@@ -218,26 +218,26 @@ theorem genericValue_meromorphicSectionOfFunctionField :
   refine Stacks.Divisors.genericValue_eq_of_toMeromorphicSectionStalk_eq _ _ _ ?_
   exact (congrArg (fun y => toMeromorphicSectionStalk X.sheaf (unitModule X)
         (genericPoint X) y) hv).trans
-    ((congrArg (fun φ : unitModule X ⟶ meromorphicSectionSheafAsModule X (unitModule X) =>
+    ((congrArg (fun φ : unitModule X ⟶ Stacks.AlgebraicGeometry.meromorphicSectionSheafAsModule X (unitModule X) =>
           stalkMap φ.val (genericPoint X)
             (germ (unitModule X).val W (genericPoint X) hW (show Γ(unitModule X, W) from t)))
-        (toMeromorphicSectionSheafAsModule_eq X)).trans
-      ((stalkMap_toKUnit_comp_germ X W hW t).trans
-        (germ_meromorphicSectionOfFunctionField_val_top X g W hW t ht).symm))
+        (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule_eq X)).trans
+      ((Stacks.AlgebraicGeometry.stalkMap_toKUnit_comp_germ X W hW t).trans
+        (Stacks.AlgebraicGeometry.germ_meromorphicSectionOfFunctionField_val_top X g W hW t ht).symm))
 
 variable [IsLocallyNoetherian X]
 
 /-- **Stacks 02SF for a rational function.** The order of vanishing along a prime divisor `Z` of
 the meromorphic section of `𝒪_X` attached to `g` is the order of vanishing of `g` at the generic
 point of `Z`. -/
-theorem orderOfVanishingMeromorphic_meromorphicSectionOfFunctionField
-    (Z : AlgebraicGeometry.PrimeDivisor X) :
+theorem _root_.Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_meromorphicSectionOfFunctionField
+    (Z : Stacks.AlgebraicGeometry.PrimeDivisor X) :
     Stacks.Divisors.orderOfVanishingMeromorphic X (unitModule X)
-        (meromorphicSectionOfFunctionField X g)
-        (isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z =
+        (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g)
+        (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z =
       X.ord (g : X.functionField) Z.genericPoint :=
-  orderOfVanishingMeromorphic_unitModule_eq_ord X (g : X.functionField) _ _
-    (genericValue_meromorphicSectionOfFunctionField X g) Z
+  Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_unitModule_eq_ord X (g : X.functionField) _ _
+    (Stacks.AlgebraicGeometry.genericValue_meromorphicSectionOfFunctionField X g) Z
 
 /-- **The coefficient identity of the proof of Stacks 0FDS at one prime divisor.** The
 multiplicity of `𝒪_X/gI` minus the multiplicity of `𝒪_X/I` at the generic point of a prime
@@ -247,16 +247,16 @@ of `g`.
 This is the orientation that the distance function of Stacks 02MG actually gives: additivity
 along `𝒪_X ⊇ I, gI` reads `d(𝒪_X, gI) − d(𝒪_X, I) = d(I, gI) = ord(g)`. The source states the
 difference the other way round. -/
-theorem sheafMultiplicity_denominator_sub_eq_orderOfVanishing
-    (Z : AlgebraicGeometry.PrimeDivisor X) :
-    Stacks.Chow.sheafMultiplicity (cokernel (denominatorIdealMul X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) Z.genericPoint -
-        Stacks.Chow.sheafMultiplicity (cokernel (denominatorIdealι X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) Z.genericPoint =
+theorem _root_.Stacks.AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_orderOfVanishing
+    (Z : Stacks.AlgebraicGeometry.PrimeDivisor X) :
+    Stacks.Chow.sheafMultiplicity (cokernel (Stacks.AlgebraicGeometry.denominatorIdealMul X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) Z.genericPoint -
+        Stacks.Chow.sheafMultiplicity (cokernel (Stacks.AlgebraicGeometry.denominatorIdealι X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) Z.genericPoint =
       Stacks.Divisors.orderOfVanishingMeromorphic X (unitModule X)
-        (meromorphicSectionOfFunctionField X g)
-        (isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z :=
-  sheafMultiplicity_denominator_sub_eq_orderOfVanishingMeromorphic X g
-    (genericValue_meromorphicSectionOfFunctionField X g) Z
+        (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g)
+        (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfFunctionField X g) Z :=
+  Stacks.AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_orderOfVanishingMeromorphic X g
+    (Stacks.AlgebraicGeometry.genericValue_meromorphicSectionOfFunctionField X g) Z
 
 end AlgebraicGeometry

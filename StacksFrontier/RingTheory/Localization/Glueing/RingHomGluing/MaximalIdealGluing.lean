@@ -47,7 +47,7 @@ universe w v u
 namespace Stacks.RingHomGluing
 
 open scoped ChangeOfRings TensorProduct
-open FormalGlueing CategoryTheory
+open FormalGlueing _root_.CategoryTheory
 open TensorProduct
 
 private theorem flat_pi_of_finite {R : Type*} [CommSemiring R]
@@ -325,13 +325,13 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 
 @[ega "IV 2.5.8.8" "partial", sga "3 XXII 5.9.10" "partial"]
 private noncomputable def quotientInfEquivPiQuotient
-    (hm : Pairwise fun i j ↦ m i ≠ m j) :
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     A ⧸ ⨅ i, m i ≃+* (∀ i, A ⧸ m i) :=
   Ideal.quotientInfRingEquivPiQuotient m (fun _ _ hij ↦
     Ideal.isCoprime_of_isMaximal (hm hij))
 
 omit [IsNoetherianRing A] [Finite I] in
-private theorem inf_eq_prod [Fintype I] (hm : Pairwise fun i j ↦ m i ≠ m j) :
+private theorem inf_eq_prod [Fintype I] (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     (⨅ i, m i) = ∏ i ∈ (Finset.univ : Finset I), m i := by
   have h := Ideal.prod_eq_iInf_of_pairwise_isCoprime
     (s := (Finset.univ : Finset I)) (J := m)
@@ -393,7 +393,7 @@ private theorem quotientPiEquiv_apply_mk {ι : Type*} {S : ι → Type*}
 
 omit [IsNoetherianRing A] in
 private theorem map_inf_atPrime_eq
-    (hm : Pairwise fun i j ↦ m i ≠ m j) (i : I) :
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) (i : I) :
     Ideal.map (algebraMap A (Localization.AtPrime (m i))) (⨅ j, m j) =
       Ideal.map (algebraMap A (Localization.AtPrime (m i))) (m i) := by
   let := Fintype.ofFinite I
@@ -410,7 +410,7 @@ private theorem map_inf_atPrime_eq
 
 omit [IsNoetherianRing A] in
 private theorem map_inf_pi_eq_pi_max
-    (hm : Pairwise fun i j ↦ m i ≠ m j) :
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     Ideal.map (RingHom.pi (fun i ↦ algebraMap A (Localization.AtPrime (m i))))
         (⨅ j, m j) =
       Ideal.pi (fun i ↦ Ideal.map
@@ -432,7 +432,7 @@ private noncomputable def quotientMaximalEquivLocalizationQuotient (i : I) :
 
 omit [IsNoetherianRing A] in
 private theorem quotientMap_inf_bijective
-    (hm : Pairwise fun i j ↦ m i ≠ m j) :
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     Function.Bijective (Ideal.quotientMap
       ((⨅ i, m i).map
         (RingHom.pi (fun i ↦ algebraMap A (Localization.AtPrime (m i)))))
@@ -592,7 +592,7 @@ intersection, and it inherits finiteness, injectivity, or surjectivity when all 
 have the corresponding property. -/
 @[stacks 0EAE]
 theorem exists_ringHom_inducing_at_maximal_ideal
-    (hm : Pairwise fun i j ↦ m i ≠ m j)
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j)
     (f : ∀ i, Localization.AtPrime (m i) →+* B i)
     (hker : ∀ i, KernelIsKilledByIdealPower (f i)
       ((m i).map (algebraMap A (Localization.AtPrime (m i)))))

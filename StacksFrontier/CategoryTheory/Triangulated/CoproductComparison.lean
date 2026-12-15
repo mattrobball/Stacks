@@ -79,9 +79,10 @@ projections of the mapped triangle.
 * [Stacks Project, Tag 0CRG](https://stacks.math.columbia.edu/tag/0CRG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v v' u u' v'' u''
 
@@ -192,20 +193,21 @@ end Comp
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-! ### The coproduct of a family of triangles -/
 
 section Coproduct
 
-variable {C : Type u} [Category.{v} C] [HasShift C ℤ] {J : Type w} (T : J → Triangle C)
+variable {C : Type u} [Category.{v} C] [HasShift C ℤ] {J : Type w} (T : J → Pretriangulated.Triangle C)
   [HasCoproduct fun j ↦ (T j).obj₁] [HasCoproduct fun j ↦ (T j).obj₂]
   [HasCoproduct fun j ↦ (T j).obj₃]
 
 /-- **The coproduct of a family of triangles**: the triangle
 `∐ Xᵢ ⟶ ∐ Yᵢ ⟶ ∐ Zᵢ ⟶ (∐ Xᵢ)⟦1⟧` whose first two morphisms are the direct sums of the given
 ones and whose third is induced by them and the coprojections. -/
-def coproductTriangle : Triangle C :=
-  Triangle.mk (Limits.Sigma.map fun j ↦ (T j).mor₁) (Limits.Sigma.map fun j ↦ (T j).mor₂)
+def coproductTriangle : Pretriangulated.Triangle C :=
+  Pretriangulated.Triangle.mk (Limits.Sigma.map fun j ↦ (T j).mor₁) (Limits.Sigma.map fun j ↦ (T j).mor₂)
     (Sigma.desc fun j ↦ (T j).mor₃ ≫ (Sigma.ι (fun j ↦ (T j).obj₁) j)⟦(1 : ℤ)⟧')
 
 end Coproduct
@@ -214,7 +216,7 @@ section Distinguished
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
-  {J : Type w} (T : J → Triangle C)
+  {J : Type w} (T : J → Pretriangulated.Triangle C)
   [HasCoproduct fun j ↦ (T j).obj₁] [HasCoproduct fun j ↦ (T j).obj₂]
   [HasCoproduct fun j ↦ (T j).obj₃]
 
@@ -245,7 +247,7 @@ theorem shift_ι_comp_shift_sigmaComparison (X : J → C) [HasCoproduct X]
   ((CategoryTheory.shiftFunctor D n).map_comp _ _).symm.trans
     (congrArg (fun u ↦ (CategoryTheory.shiftFunctor D n).map u) (ι_comp_sigmaComparison R X j))
 
-variable [R.CommShift ℤ] (T : J → Triangle C)
+variable [R.CommShift ℤ] (T : J → Pretriangulated.Triangle C)
   [HasCoproduct fun j ↦ (T j).obj₁] [HasCoproduct fun j ↦ (T j).obj₂]
   [HasCoproduct fun j ↦ (T j).obj₃]
   [HasCoproduct fun j ↦ R.obj ((T j).obj₁)] [HasCoproduct fun j ↦ R.obj ((T j).obj₂)]
@@ -268,15 +270,15 @@ instance hasCoproduct_mapTriangle_obj₃ :
 
 /-- The third morphism of the image of a triangle under a functor commuting with the shift:
 the image of the third morphism, followed by the shift-commutation isomorphism. -/
-theorem mapTriangle_obj_mor₃ (X : Triangle C) :
+theorem mapTriangle_obj_mor₃ (X : Pretriangulated.Triangle C) :
     (R.mapTriangle.obj X).mor₃
       = R.map X.mor₃ ≫ (R.commShiftIso (1 : ℤ)).hom.app X.obj₁ := rfl
 
 /-- **The coproduct of the images under `R` of a family of triangles.** This is
 `CategoryTheory.Pretriangulated.coproductTriangle` of the family of image triangles, written out
 with the vertices spelled as the images `R Xᵢ` of the vertices. -/
-def coproductMapTriangle : Triangle D :=
-  Triangle.mk (Limits.Sigma.map fun j ↦ R.map ((T j).mor₁))
+def coproductMapTriangle : Pretriangulated.Triangle D :=
+  Pretriangulated.Triangle.mk (Limits.Sigma.map fun j ↦ R.map ((T j).mor₁))
     (Limits.Sigma.map fun j ↦ R.map ((T j).mor₂))
     (Sigma.desc fun j ↦ (R.map ((T j).mor₃) ≫ (R.commShiftIso (1 : ℤ)).hom.app ((T j).obj₁)) ≫
       (Sigma.ι (fun j ↦ R.obj ((T j).obj₁)) j)⟦(1 : ℤ)⟧')
@@ -309,10 +311,10 @@ triangles to the image of their coproduct, whose three components are the direct
 morphisms at the three families of vertices. -/
 def coproductMapTriangleHom :
     coproductMapTriangle R T ⟶ R.mapTriangle.obj (coproductTriangle T) :=
-  Triangle.homMk _ _ (sigmaComparison R fun j ↦ (T j).obj₁)
+  Pretriangulated.Triangle.homMk _ _ (sigmaComparison R fun j ↦ (T j).obj₁)
     (sigmaComparison R fun j ↦ (T j).obj₂) (sigmaComparison R fun j ↦ (T j).obj₃)
-    (sigmaComparison_naturality R fun j ↦ (T j).mor₁)
-    (sigmaComparison_naturality R fun j ↦ (T j).mor₂)
+    (Limits.sigmaComparison_naturality R fun j ↦ (T j).mor₁)
+    (Limits.sigmaComparison_naturality R fun j ↦ (T j).mor₂)
     (by
       refine Sigma.hom_ext _ _ fun j ↦ ?_
       change Sigma.ι (fun j ↦ R.obj ((T j).obj₃)) j ≫
@@ -356,7 +358,7 @@ theorem isIso_sigmaComparison_hom₂ [Preadditive C] [HasZeroObject C]
     (h₁ : IsIso (sigmaComparison R fun j ↦ (T j).obj₁))
     (h₃ : IsIso (sigmaComparison R fun j ↦ (T j).obj₃)) :
     IsIso (sigmaComparison R fun j ↦ (T j).obj₂) :=
-  isIso₂_of_isIso₁₃ (coproductMapTriangleHom R T)
+  Pretriangulated.isIso₂_of_isIso₁₃ (coproductMapTriangleHom R T)
     (coproductMapTriangle_mem_distTriang R T hT)
     (R.map_distinguished _ (coproductTriangle_distinguished T hT)) h₁ h₃
 
@@ -379,25 +381,26 @@ theorem isIso_sigmaComparison_of_distTriang {X Y Z : J → C}
     [HasCoproduct fun j ↦ R.obj (X j)] [HasCoproduct fun j ↦ R.obj (Y j)]
     [HasCoproduct fun j ↦ R.obj (Z j)]
     (f : ∀ j, X j ⟶ Y j) (g : ∀ j, Y j ⟶ Z j) (h : ∀ j, Z j ⟶ (X j)⟦(1 : ℤ)⟧)
-    (hT : ∀ j, Triangle.mk (f j) (g j) (h j) ∈ distTriang C)
+    (hT : ∀ j, Pretriangulated.Triangle.mk (f j) (g j) (h j) ∈ distTriang C)
     (h₁ : IsIso (sigmaComparison R X)) (h₃ : IsIso (sigmaComparison R Z)) :
     IsIso (sigmaComparison R Y) := by
-  let i₁ : HasCoproduct fun j ↦ (Triangle.mk (f j) (g j) (h j)).obj₁ :=
+  let i₁ : HasCoproduct fun j ↦ (Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₁ :=
     inferInstanceAs (HasCoproduct X)
-  let i₂ : HasCoproduct fun j ↦ (Triangle.mk (f j) (g j) (h j)).obj₂ :=
+  let i₂ : HasCoproduct fun j ↦ (Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₂ :=
     inferInstanceAs (HasCoproduct Y)
-  let i₃ : HasCoproduct fun j ↦ (Triangle.mk (f j) (g j) (h j)).obj₃ :=
+  let i₃ : HasCoproduct fun j ↦ (Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₃ :=
     inferInstanceAs (HasCoproduct Z)
-  let j₁ : HasCoproduct fun j ↦ R.obj ((Triangle.mk (f j) (g j) (h j)).obj₁) :=
+  let j₁ : HasCoproduct fun j ↦ R.obj ((Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₁) :=
     inferInstanceAs (HasCoproduct fun j ↦ R.obj (X j))
-  let j₂ : HasCoproduct fun j ↦ R.obj ((Triangle.mk (f j) (g j) (h j)).obj₂) :=
+  let j₂ : HasCoproduct fun j ↦ R.obj ((Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₂) :=
     inferInstanceAs (HasCoproduct fun j ↦ R.obj (Y j))
-  let j₃ : HasCoproduct fun j ↦ R.obj ((Triangle.mk (f j) (g j) (h j)).obj₃) :=
+  let j₃ : HasCoproduct fun j ↦ R.obj ((Pretriangulated.Triangle.mk (f j) (g j) (h j)).obj₃) :=
     inferInstanceAs (HasCoproduct fun j ↦ R.obj (Z j))
-  exact isIso_sigmaComparison_hom₂ R (fun j ↦ Triangle.mk (f j) (g j) (h j)) hT h₁ h₃
+  exact isIso_sigmaComparison_hom₂ R (fun j ↦ Pretriangulated.Triangle.mk (f j) (g j) (h j)) hT h₁ h₃
 
 end Families
 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

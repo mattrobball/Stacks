@@ -27,14 +27,16 @@ affine schemes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The higher direct images along a 1-morphism of algebraic stacks represented by affine
 schemes vanish on locally quasi-coherent modules.** For `f : 𝒳 ⟶ 𝒴` with `𝒳` and `𝒴`
@@ -57,3 +59,4 @@ theorem isZero_stackModuleHigherDirectImage_of_isAffineRepresentable
       𝒳.val.isFiberedInGroupoids E h F hF) i hi
 
 end AlgebraicGeometry.Stack
+end Stacks

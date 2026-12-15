@@ -115,7 +115,7 @@ open Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.CategoryTheory
 
-open _root_.CategoryTheory
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory
 
 universe v₁ u₁ v₂ u₂
 
@@ -192,7 +192,7 @@ open Stacks.Sheaves.LocallyRingedTopos
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {X : RingedSite.{u₁, v₁, w₁}} {Y : RingedSite.{u₂, v₂, w₂}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})]
   [Y.J.HasSheafCompose (forget RingCat.{w₂})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
@@ -202,7 +202,7 @@ variable {X : RingedSite.{u₁, v₁, w₁}} {Y : RingedSite.{u₂, v₂, w₂}}
 `AlgebraicGeometry.RingedToposHom.fSharpInverseImage` is by definition the adjunct of `fSharp`
 along `Stacks.Sheaves.ToposPushforward.commRingImageAdjunction`, so transposing it back returns
 `fSharp`.  This is the only property of it any of this file uses. -/
-theorem homEquiv_fSharpInverseImage (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_fSharpInverseImage (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     (commRingImageAdjunction f.toToposHom).homEquiv Y.O X.O f.fSharpInverseImage = f.fSharp :=
   Equiv.apply_symm_apply _ _
 
@@ -212,32 +212,32 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct image of the structure map of a closed immersion, for commutative rings -/
 
 section Push
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **On underlying sheaves of rings, the direct image of the structure map of `k` along `f`
 for sheaves of commutative rings is the direct image of the structure map of `k` for sheaves of
 rings.**  Both are the transport of the ring operations along the same functor of sheaves of
 sets. -/
-theorem forget₂_pushforwardCommRingFunctor_map_structureSharpCommRing (f : X ⟶ Y) (k : Z ⟶ X) :
-    (sheafCompose (SmallEtale.topology B S hS Y.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget₂_pushforwardCommRingFunctor_map_structureSharpCommRing (f : X ⟶ Y) (k : Z ⟶ X) :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map
         ((pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-            (smallToposMorphismTypeU B S hS f)).map
-          (structureSharpCommRing B S hS k)) =
-      pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS Y.obj)
-        (smallEtaleDirectImage B S hS f) (structureSharp B S hS k) :=
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f)).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS k)) =
+      pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) (Stacks.AlgebraicGeometry.Space.structureSharp B S hS k) :=
   (forgetCommRingSheaf_map_pullbackCommRingSheafMap.{u, u, u, u + 1, u, u + 1}
-      (SmallEtale.topology B S hS Y.obj) (smallToposMorphismTypeU B S hS f).pushforward
-      (structureSharpCommRing B S hS k)).trans
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward
+      (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS k)).trans
     (congrArg (fun m ↦ pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1}
-      (SmallEtale.topology B S hS Y.obj) (smallEtaleDirectImage B S hS f) m)
-      (map_structureSharpCommRing B S hS k))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) m)
+      (Stacks.AlgebraicGeometry.Space.map_structureSharpCommRing B S hS k))
 
 end Push
 
@@ -245,9 +245,9 @@ end Push
 
 section Restrict
 
-variable {X' Y' : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
-  (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
-  (h : IsThickening.inclusion B S hS hG ≫ a' = IsThickening.inclusion B S hS hG ≫ b')
+variable {X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
+  (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
+  (h : Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ a' = Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ b')
 
 /-- **On underlying sheaves of rings the comparison of Tag 05ZM for sheaves of commutative
 rings is the comparison for sheaves of rings.**  Both
@@ -255,12 +255,12 @@ rings is the comparison for sheaves of rings.**  Both
 `AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq` are the transport of the
 ring operations of `𝒪_{X'}` along `AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq`,
 so forgetting commutativity in the first gives the second. -/
-theorem forget₂_pushforwardCommRingFunctorIsoOfRestrictEq :
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget₂_pushforwardCommRingFunctorIsoOfRestrictEq :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map
-        ((pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          (smallEtaleRingedTopos B S hS X').O) =
-      (structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom :=
+        ((Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O) =
+      (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h).hom :=
   rfl
 
 /-- **The two structure maps of two lifts agree after the structure map of the thickening**, for
@@ -268,28 +268,28 @@ sheaves of *commutative* rings.  This is
 `AlgebraicGeometry.Space.structureSharpOfRestrictEq_comp_pushforward_structureSharp` at the
 level where the adjunction between the inverse image and the direct image of a structure map
 lives, obtained from it by faithfulness of forgetting commutativity. -/
-theorem structureSharpCommRing_comp_pushforwardCommRingFunctorIsoOfRestrictEq :
-    structureSharpCommRing B S hS a' ≫
-        (pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          (smallEtaleRingedTopos B S hS X').O ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpCommRing_comp_pushforwardCommRingFunctorIsoOfRestrictEq :
+    Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS a' ≫
+        (Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O ≫
         (pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-            (smallToposMorphismTypeU B S hS b')).map
-          (structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG)) =
-      structureSharpCommRing B S hS b' ≫
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b')).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) =
+      Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS b' ≫
         (pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-            (smallToposMorphismTypeU B S hS b')).map
-          (structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG)) :=
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b')).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) :=
   Stacks.CategoryTheory.eq_of_faithful_map_eq
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget₂ CommRingCat.{u} RingCat.{u}))
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (forget₂ CommRingCat.{u} RingCat.{u}))
     (fun _ _ ↦ (fullyFaithfulForgetCommRingSheaf.{u, u, u + 1}
-      (SmallEtale.topology B S hS Y'.obj)).map_injective)
-    (map_structureSharpCommRing B S hS a')
-    (forget₂_pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h)
-    (forget₂_pushforwardCommRingFunctor_map_structureSharpCommRing B S hS b'
-      (IsThickening.inclusion B S hS hG))
-    (map_structureSharpCommRing B S hS b')
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)).map_injective)
+    (Stacks.AlgebraicGeometry.Space.map_structureSharpCommRing B S hS a')
+    (Stacks.AlgebraicGeometry.Space.forget₂_pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.forget₂_pushforwardCommRingFunctor_map_structureSharpCommRing B S hS b'
+      (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG))
+    (Stacks.AlgebraicGeometry.Space.map_structureSharpCommRing B S hS b')
     ((Category.assoc _ _ _).symm.trans
-      (structureSharpOfRestrictEq_comp_pushforward_structureSharp B S hS hG a' b' h))
+      (Stacks.AlgebraicGeometry.Space.structureSharpOfRestrictEq_comp_pushforward_structureSharp B S hS hG a' b' h))
 
 /-- **The comparison of the two inverse images of sheaves of commutative rings.**  For a
 thickening `G ⊂ X'` with inclusion `i : X ⟶ X'` and two morphisms `a', b' : X' ⟶ Y'` with
@@ -302,16 +302,16 @@ This is the mate of the direct-image comparison
 adjunction along that comparison, so uniqueness of left adjoints compares them.  The same
 construction for sheaves of sets is
 `AlgebraicGeometry.Space.smallEtaleInverseImageIsoOfRestrictEq`. -/
-noncomputable def commRingInverseImageIsoOfRestrictEq :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.commRingInverseImageIsoOfRestrictEq :
     inverseImageCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-        (smallToposMorphismTypeU B S hS a') ≅
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a') ≅
       inverseImageCommRingFunctor.{u, u, u, u + 1, u, u + 1}
-        (smallToposMorphismTypeU B S hS b') :=
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b') :=
   Adjunction.leftAdjointUniq
-    (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (smallToposMorphismTypeU B S hS a'))
+    (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a'))
     ((commRingImageAdjunction.{u, u, u, u + 1, u, u + 1}
-        (smallToposMorphismTypeU B S hS b')).ofNatIsoRight
-      (pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).symm)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b')).ofNatIsoRight
+      (Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).symm)
 
 /-- **The structure map of `a'` in inverse-image form, read on `(b')^{-1}𝒪_{Y'}`.**  Through
 `AlgebraicGeometry.Space.commRingInverseImageIsoOfRestrictEq` the inverse-image form
@@ -322,11 +322,11 @@ This pair of parallel homomorphisms *into* `𝒪_{X'}` is the shape which
 `AlgebraicGeometry.Space.liftDifference` consumes, and which
 `AlgebraicGeometry.Space.structureSharpOfRestrictEq` — the same pair in direct-image form — is
 not. -/
-noncomputable def inverseImageStructureSharpOfRestrictEq :
-    inverseImageStructureSheaf B S hS b' ⟶ (smallEtaleRingedTopos B S hS X').O :=
-  (commRingInverseImageIsoOfRestrictEq B S hS hG a' b' h).inv.app
-      (smallEtaleRingedTopos B S hS Y').O ≫
-    structureSharpInverseImage B S hS a'
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq :
+    Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b' ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O :=
+  (Stacks.AlgebraicGeometry.Space.commRingInverseImageIsoOfRestrictEq B S hS hG a' b' h).inv.app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y').O ≫
+    Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS a'
 
 /-- **The two structure maps of two lifts, in inverse-image form, agree after the structure map
 of the thickening.**  For sheaves of commutative rings: the structure map of `a'` read on
@@ -337,23 +337,23 @@ Both are morphisms out of the inverse image, hence determined by their transpose
 transposes are the two sides of
 `AlgebraicGeometry.Space.structureSharpCommRing_comp_pushforwardCommRingFunctorIsoOfRestrictEq`.
 The comparison of the two inverse images is never computed. -/
-theorem inverseImageStructureSharpOfRestrictEq_comp_structureSharpCommRing :
-    inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h ≫
-        structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG) =
-      structureSharpInverseImage B S hS b' ≫
-        structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq_comp_structureSharpCommRing :
+    Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h ≫
+        Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) =
+      Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b' ≫
+        Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) :=
   (Category.assoc _ _ _).trans
     (Stacks.CategoryTheory.comp_natIso_inv_app_eq_of_transpose
-      (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (smallToposMorphismTypeU B S hS a'))
-      (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (smallToposMorphismTypeU B S hS b'))
-      (pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h)
-      (smallEtaleRingedTopos B S hS Y').O
-      (structureSharpInverseImage B S hS a') (structureSharpInverseImage B S hS b')
-      (structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG))
-      (structureSharpCommRing B S hS a') (structureSharpCommRing B S hS b')
-      (RingedToposHom.homEquiv_fSharpInverseImage (smallEtaleRingedToposHom B S hS a'))
-      (RingedToposHom.homEquiv_fSharpInverseImage (smallEtaleRingedToposHom B S hS b'))
-      (structureSharpCommRing_comp_pushforwardCommRingFunctorIsoOfRestrictEq
+      (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a'))
+      (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b'))
+      (Stacks.AlgebraicGeometry.Space.pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y').O
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS a') (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b')
+      (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG))
+      (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS a') (Stacks.AlgebraicGeometry.Space.structureSharpCommRing B S hS b')
+      (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_fSharpInverseImage (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a'))
+      (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_fSharpInverseImage (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS b'))
+      (Stacks.AlgebraicGeometry.Space.structureSharpCommRing_comp_pushforwardCommRingFunctorIsoOfRestrictEq
         B S hS hG a' b' h))
 
 /-- **The hypothesis `hfg` of `AlgebraicGeometry.Space.liftDifference` at the pair of structure
@@ -365,18 +365,18 @@ lives.
 The forgetful functor is applied to the whole equation, so nothing has to be known about what it
 does to the comparison of the two inverse images — only about the structure map of the
 inclusion, which is `AlgebraicGeometry.Space.map_structureSharpCommRing`. -/
-theorem inverseImageStructureSharpOfRestrictEq_comp_structureSharp :
-    (sheafCompose (SmallEtale.topology B S hS X'.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq_comp_structureSharp :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-          (inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h) ≫
-        structureSharp B S hS (subspaceInclusion B S hS X' ⟨G, hG.1⟩) =
-      (sheafCompose (SmallEtale.topology B S hS X'.obj)
+          (Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h) ≫
+        Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' ⟨G, hG.1⟩) =
+      (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-          (structureSharpInverseImage B S hS b') ≫
-        structureSharp B S hS (subspaceInclusion B S hS X' ⟨G, hG.1⟩) :=
+          (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b') ≫
+        Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' ⟨G, hG.1⟩) :=
   Stacks.CategoryTheory.map_comp_eq_of_eq _
-    (map_structureSharpCommRing B S hS (IsThickening.inclusion B S hS hG))
-    (inverseImageStructureSharpOfRestrictEq_comp_structureSharpCommRing B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.map_structureSharpCommRing B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG))
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq_comp_structureSharpCommRing B S hS hG a' b' h)
 
 /-- **The difference of the two structure maps of two lifts**, as a section of the defining
 ideal of the thickening.  This is the derivation `D` of [Stacks Project, Tag 0618] for two
@@ -388,19 +388,19 @@ Its four defining equations are `AlgebraicGeometry.Space.liftDifference_add`,
 `AlgebraicGeometry.Space.liftDifference_smul_add_smul`,
 `AlgebraicGeometry.Space.liftDifference_app_eq_zero` and
 `AlgebraicGeometry.Space.liftDifference_naturality`, which apply to it verbatim. -/
-noncomputable def liftPairDifference (U : (SmallEtale B S hS X'.obj)ᵒᵖ)
-    (r : ((sheafCompose (SmallEtale.topology B S hS X'.obj)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftPairDifference (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)ᵒᵖ)
+    (r : ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj
-        (inverseImageStructureSheaf B S hS b')).obj.obj U) :
-    definingIdealAt B S hS X' ⟨G, hG.1⟩ U :=
-  liftDifference B S hS ⟨G, hG.1⟩
-    ((sheafCompose (SmallEtale.topology B S hS X'.obj)
+        (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b')).obj.obj U) :
+    Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X' ⟨G, hG.1⟩ U :=
+  Stacks.AlgebraicGeometry.Space.liftDifference B S hS ⟨G, hG.1⟩
+    ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
         (forget₂ CommRingCat.{u} RingCat.{u})).map
-      (inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h))
-    ((sheafCompose (SmallEtale.topology B S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h))
+    ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
         (forget₂ CommRingCat.{u} RingCat.{u})).map
-      (structureSharpInverseImage B S hS b'))
-    (inverseImageStructureSharpOfRestrictEq_comp_structureSharp B S hS hG a' b' h) U r
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b'))
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq_comp_structureSharp B S hS hG a' b' h) U r
 
 end Restrict
 

@@ -22,11 +22,13 @@ fibre over `U`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
   [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
@@ -77,14 +79,14 @@ private theorem map_eq_of_fibreHom {C S : Type*} [Category C] [Category S] (p : 
 
 /-- In a category fibred in groupoids, a morphism with invertible base image is invertible. -/
 private theorem isIso_of_isIso_map {C S : Type*} [Category C] [Category S] {p : S ⥤ C}
-    (hp : p.IsFiberedInGroupoids) {a b : S} (φ : a ⟶ b) [IsIso (p.map φ)] : IsIso φ :=
+    (hp : (IsFiberedInGroupoids p)) {a b : S} (φ : a ⟶ b) [IsIso (p.map φ)] : IsIso φ :=
   haveI := hp.isStronglyCartesian φ
   Functor.IsStronglyCartesian.isIso_of_base_isIso p (p.map φ) φ
 
 /-- In a category fibred in groupoids, two parallel morphisms with the same base image agree
 once they agree after composing with a further morphism. -/
 private theorem eq_of_map_eq_of_comp_eq {C S : Type*} [Category C] [Category S] {q : S ⥤ C}
-    (hq : q.IsFiberedInGroupoids) {a b c : S} (h : b ⟶ c) {u g : a ⟶ b}
+    (hq : (IsFiberedInGroupoids q)) {a b c : S} (h : b ⟶ c) {u g : a ⟶ b}
     (hu : q.map u = q.map g) (hpost : u ≫ h = g ≫ h) : u = g :=
   haveI := hq.isStronglyCartesian h
   haveI : q.IsHomLift (q.map g) g := CategoryTheory.IsHomLift.map q g
@@ -107,7 +109,7 @@ theorem effective_descent_of_isFiberedInGroupoids
     (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
     (hp : IsStackInGroupoids.{w} p J) (hq : IsStackInGroupoids.{w} q J)
     (hF₁ : F ⋙ q = p)
-    (hF₂ : F.IsFiberedInGroupoids)
+    (hF₂ : (IsFiberedInGroupoids F))
     (hJ𝒴 : IsInheritedTopology.{w} q J J𝒴)
     {U : 𝒴} {I : Type w} (V : I → 𝒴) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ J𝒴 U)
@@ -895,3 +897,4 @@ theorem effective_descent_of_isFiberedInGroupoids
     rw [hψjr']
 
 end CategoryTheory.Functor
+end Stacks

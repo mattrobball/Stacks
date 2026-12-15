@@ -70,7 +70,7 @@ variable {S X Y Z : Scheme.{u}} (sX : X ⟶ S) (sZ : Z ⟶ S) {sY : Y ⟶ S} (u 
 /-- The canonical identification `Y ×_Z (X ×_S Z) ≅ X ×_S Y`, for `u : Y ⟶ Z` a morphism over
 `S`. -/
 def exteriorCapIso :
-    (pullback u (pullback.snd sX sZ) : Scheme.{u}) ≅ (pullback sX sY : Scheme.{u}) :=
+    (Limits.pullback u (pullback.snd sX sZ) : Scheme.{u}) ≅ (Limits.pullback sX sY : Scheme.{u}) :=
   pullbackSymmetry u (pullback.snd sX sZ) ≪≫
     pullbackLeftPullbackSndIso sX sZ u ≪≫ pullback.congrHom rfl hu
 
@@ -157,7 +157,7 @@ end CapTarget
 
 section Statement
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]

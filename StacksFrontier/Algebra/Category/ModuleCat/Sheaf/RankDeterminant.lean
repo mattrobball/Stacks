@@ -134,7 +134,7 @@ variable {X : TopCat.{u}} (Osharp : Sheaf (Opens.grothendieckTopology X) CommRin
 /-- **`Vect(X)`**: the finite locally free sheaves of modules on the ringed space `(X, O_X)`, as
 a property of objects of the category of `O_X`-modules. -/
 abbrev Vect : ObjectProperty
-    (_root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)) :=
+    (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)) :=
   fun E => AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E
 
 instance : (Vect Osharp).IsClosedUnderIsomorphisms where
@@ -150,7 +150,7 @@ instance : (Vect Osharp).IsClosedUnderExtensions where
 
 instance : (Vect Osharp).ContainsZero where
   exists_zero := by
-    let R := toRingCat (Opens.grothendieckTopology X) Osharp
+    let R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp
     have hZ : IsZero (_root_.SheafOfModules.free (R := R) PEmpty) := isZero_free_pempty
     refine ⟨_, hZ, AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_coversTop
       (V := fun _ : PUnit.{u + 1} => (⊤ : Opens X))
@@ -179,7 +179,7 @@ noncomputable def vectRank (hO : LocallyFreeRank.StalksNontrivial X Osharp)
 /-- The stalk of a sheaf of modules at a point of an open over which it is free on `I` is free on
 `Fin (Nat.card I)`. -/
 theorem nonempty_stalk_linearEquiv_of_iso
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp))
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp))
     {V : Opens X} (I : Type u) [Finite I] (e : _root_.SheafOfModules.free.{u} I ≅ E.over V)
     (y : X) (hy : y ∈ V) :
     Nonempty (↑(TopCat.Presheaf.stalk E.val.presheaf y)
@@ -213,7 +213,7 @@ theorem finrank_stalk_eq_vectRank (hO : LocallyFreeRank.StalksNontrivial X Oshar
 
 /-- **The rank is additive in short exact sequences of finite locally free modules.** -/
 theorem vectRank_X₂ (hO : LocallyFreeRank.StalksNontrivial X Osharp)
-    (S : ShortComplex (_root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)))
+    (S : ShortComplex (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)))
     (hS : S.ShortExact) (h₁ : Vect Osharp S.X₁) (h₂ : Vect Osharp S.X₂) (h₃ : Vect Osharp S.X₃) :
     vectRank hO (mkObj S.X₂ h₂) = vectRank hO (mkObj S.X₁ h₁) + vectRank hO (mkObj S.X₃ h₃) := by
   ext x
@@ -241,18 +241,18 @@ theorem rankHom_of (hO : LocallyFreeRank.StalksNontrivial X Osharp)
 /-- **The determinant `det(E)`** of a sheaf of modules: the annihilator of the degree-one part
 inside its exterior algebra ([Stacks, Tag 0FJN]), for the chosen package of algebras. -/
 noncomputable abbrev determinant
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)) :
-    _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp) :=
-  (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) E).determinant
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)) :
+    _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp) :=
+  (algebras (Opens.grothendieckTopology X) E).determinant
 
 /-- A morphism of sheaves of modules on a ringed space which is bijective on the stalks at all
 points of an open is an isomorphism after restriction to that open. -/
 theorem isIso_over_of_bijective_stalkMapL
-    {M N : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)}
+    {M N : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)}
     (φ : M ⟶ N) (W : Opens X)
     (h : ∀ x ∈ W, Function.Bijective (PresheafOfModules.stalkMapL x φ.val)) :
     IsIso (φ.over W) := by
-  let R := toRingCat (Opens.grothendieckTopology X) Osharp
+  let R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp
   have key : ∀ U : (Over W)ᵒᵖ, IsIso
       (((PresheafOfModules.toPresheaf (R.over W).obj).map
         ((_root_.SheafOfModules.forget (R.over W)).map (φ.over W))).app U) := fun U =>
@@ -271,14 +271,14 @@ theorem isIso_over_of_bijective_stalkMapL
 `r`-th exterior power**: the inclusions `det(E) ⟵ det(E)_r ⟶ ⋀ʳ E` of the degree-`r` summand
 are isomorphisms there, being bijective on stalks. -/
 noncomputable def determinantOverIso
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp))
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp))
     {V : Opens X} (r : ℕ)
     (hV : ∀ y ∈ V, Nonempty (↑(TopCat.Presheaf.stalk E.val.presheaf y)
       ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj y)]
       (Fin r →₀ ↑(TopCat.Presheaf.stalk Osharp.obj y)))) :
     (determinant E).over V ≅
-      ((_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) E).exteriorPower r).over V :=
-  let A := _root_.SheafOfModules.algebras (Opens.grothendieckTopology X) E
+      ((algebras (Opens.grothendieckTopology X) E).exteriorPower r).over V :=
+  let A := algebras (Opens.grothendieckTopology X) E
   have : IsIso ((A.determinantSummand r).over V) :=
     isIso_over_of_bijective_stalkMapL _ V fun x hx =>
       TopWedge.bijective_stalkMapL_determinantSummand A x r (Module.Basis.ofRepr (hV x hx).some)
@@ -290,7 +290,7 @@ noncomputable def determinantOverIso
 
 /-- **The determinant of a finite locally free module is finite locally free of rank one.** -/
 theorem isFiniteLocallyFreeOfRank_one_determinant
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp))
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp))
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (determinant E) 1 := by
   classical
@@ -301,7 +301,7 @@ theorem isFiniteLocallyFreeOfRank_one_determinant
   have hV := fun y hy => nonempty_stalk_linearEquiv_of_iso E (I x) (e x).some y hy
   refine ⟨Set.powersetCard (I x) (Nat.card (I x)), ⟨Finite.equivFinOfCardEq ?_⟩,
     ⟨(exteriorPowerOverFreeIsoOfIsoFree
-      (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) E) (W x)
+      (algebras (Opens.grothendieckTopology X) E) (W x)
       (Nat.card (I x)) (I x) (e x).some.symm).symm ≪≫ (determinantOverIso E _ hV).symm⟩⟩
   rw [Set.powersetCard.card, Nat.choose_self]
 
@@ -309,11 +309,11 @@ theorem isFiniteLocallyFreeOfRank_one_determinant
 theorem isSheaf_structureRingPresheaf :
     Presheaf.IsSheaf (Opens.grothendieckTopology X)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj) :=
-  (toRingCat (Opens.grothendieckTopology X) Osharp).property
+  (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).property
 
 /-- **The determinant of a finite locally free module is invertible.** -/
 theorem isInvertible_determinant
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp))
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp))
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsInvertible Osharp.obj isSheaf_structureRingPresheaf (determinant E) := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -327,10 +327,10 @@ theorem nonempty_determinant_over_rankStratum_iso
     (hO : LocallyFreeRank.StalksNontrivial X Osharp) (E : (Vect Osharp).FullSubcategory)
     (i : ℕ) :
     Nonempty ((determinant E.obj).over (@rankStratum X Osharp E.obj hO E.property i) ≅
-      (_root_.SheafOfModules.algebras
+      (algebras
         (Osharp := Osharp.over (@rankStratum X Osharp E.obj hO E.property i))
         ((Opens.grothendieckTopology X).over (@rankStratum X Osharp E.obj hO E.property i))
-        (show _root_.SheafOfModules.{u} (toRingCat
+        (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat
           ((Opens.grothendieckTopology X).over (@rankStratum X Osharp E.obj hO E.property i))
           (Osharp.over (@rankStratum X Osharp E.obj hO E.property i))) from
           E.obj.over (@rankStratum X Osharp E.obj hO E.property i))).exteriorPower i) := by
@@ -341,10 +341,10 @@ theorem nonempty_determinant_over_rankStratum_iso
     have hy' : vectRank hO E y = i := hy
     rw [← hy']
     exact nonempty_stalk_linearEquiv_vectRank hO E y
-  let A := _root_.SheafOfModules.algebras (Opens.grothendieckTopology X) E.obj
-  let B := _root_.SheafOfModules.algebras (Osharp := Osharp.over U)
+  let A := algebras (Opens.grothendieckTopology X) E.obj
+  let B := algebras (Osharp := Osharp.over U)
     ((Opens.grothendieckTopology X).over U)
-    (show _root_.SheafOfModules.{u} (toRingCat ((Opens.grothendieckTopology X).over U)
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology X).over U)
       (Osharp.over U)) from E.obj.over U)
   exact ⟨determinantOverIso E.obj i hV ≪≫ exteriorPowerOverIso E.obj U i A.exterior
     A.exteriorGenerator A.exterior_isExteriorAlgebra B.exterior B.exteriorGenerator
@@ -364,9 +364,9 @@ noncomputable def detHom :
       have := hS.mono_f
       have := hS.epi_g
       let φ := TopWedge.determinantTensorDeterminantIsoOfFiniteLocallyFree
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) S.X₁)
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) S.X₂)
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) S.X₃) S.f S.g S.zero
+        (algebras (Opens.grothendieckTopology X) S.X₁)
+        (algebras (Opens.grothendieckTopology X) S.X₂)
+        (algebras (Opens.grothendieckTopology X) S.X₃) S.f S.g S.zero
         hS.exact
       have := isInvertible_determinant S.X₂
       have hT := isInvertible_of_iso Osharp.obj isSheaf_structureRingPresheaf φ.symm
@@ -421,7 +421,7 @@ theorem rank_and_determinant_of_vect :
             Nonempty (IsLimit (KernelFork.ofι i.hom w))) ∧
     ObjectProperty.EssentiallySmall.{u} (Vect Osharp) ∧
     (∀ (S : ShortComplex
-        (_root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)))
+        (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)))
         (_ : S.ShortExact) (h₁ : Vect Osharp S.X₁) (h₂ : Vect Osharp S.X₂)
         (h₃ : Vect Osharp S.X₃),
       KZero.of (mkObj S.X₂ h₂) = KZero.of (mkObj S.X₁ h₁) + KZero.of (mkObj S.X₃ h₃)) ∧
@@ -430,7 +430,7 @@ theorem rank_and_determinant_of_vect :
         Module.finrank ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk E.obj.val.presheaf x) = vectRank hO E x) ∧
       (∀ (S : ShortComplex
-          (_root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp)))
+          (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp)))
           (_ : S.ShortExact) (h₁ : Vect Osharp S.X₁) (h₂ : Vect Osharp S.X₂)
           (h₃ : Vect Osharp S.X₃),
         vectRank hO (mkObj S.X₂ h₂) = vectRank hO (mkObj S.X₁ h₁) + vectRank hO (mkObj S.X₃ h₃)) ∧
@@ -439,7 +439,7 @@ theorem rank_and_determinant_of_vect :
       ∀ E : (Vect Osharp).FullSubcategory,
         IsLocallyConstant (⇑(vectRank hO E)) ∧
         (∀ i : ℕ, IsClopen (@rankStratum X Osharp E.obj hO E.property i : Set X)) ∧
-        Pairwise (Function.onFun Disjoint
+        _root_.Pairwise (Function.onFun Disjoint
           fun i : ℕ => (@rankStratum X Osharp E.obj hO E.property i : Set X)) ∧
         (⨆ i : ℕ, @rankStratum X Osharp E.obj hO E.property i) = ⊤ ∧
         (∀ (i : ℕ) (x : X), x ∈ @rankStratum X Osharp E.obj hO E.property i →
@@ -447,10 +447,10 @@ theorem rank_and_determinant_of_vect :
             (I : Type u), Nonempty (I ≃ Fin i) ∧
               Nonempty (_root_.SheafOfModules.free.{u} I ≅ E.obj.over V)) ∧
         ∀ i : ℕ, Nonempty ((determinant E.obj).over (@rankStratum X Osharp E.obj hO E.property i) ≅
-          (_root_.SheafOfModules.algebras
+          (algebras
             (Osharp := Osharp.over (@rankStratum X Osharp E.obj hO E.property i))
             ((Opens.grothendieckTopology X).over (@rankStratum X Osharp E.obj hO E.property i))
-            (show _root_.SheafOfModules.{u} (toRingCat
+            (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat
               ((Opens.grothendieckTopology X).over (@rankStratum X Osharp E.obj hO E.property i))
               (Osharp.over (@rankStratum X Osharp E.obj hO E.property i))) from
               E.obj.over (@rankStratum X Osharp E.obj hO E.property i))).exteriorPower i)) ∧

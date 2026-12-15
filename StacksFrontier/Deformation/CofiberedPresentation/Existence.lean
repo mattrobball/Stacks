@@ -62,6 +62,7 @@ hom-set universe of `ℱ` does not exceed that of `𝒞_Λ`.
 * [Stacks Project, Tag 06L8](https://stacks.math.columbia.edu/tag/06L8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -69,7 +70,7 @@ namespace Deformation
 /-! ### An equivalence over the base read as a presentation -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe uC vC uG uF vF
 
 /-- A fully faithful and essentially surjective functor over `C` out of the quotient of a
@@ -87,10 +88,10 @@ noncomputable def presentationOfQuotientEquivalence {C : Type uC} [Category.{vC}
       (BasedCategory.ofFunctor p) := ⟨K, hw⟩
   let : φ.toFunctor.EssSurj := inferInstanceAs K.EssSurj
   have hess : ∀ A : C,
-      (Fiber.mapOfComp (Grothendieck.forget (evaluationFunctor G)) p K hw A).EssSurj :=
+      (CategoryTheory.Functor.Fiber.mapOfComp (Grothendieck.forget (evaluationFunctor G)) p K hw A).EssSurj :=
     fun A => essSurj_fiberFunctor (quotientProjection_cofibered G) φ A
-  let e := isEquivalenceOver_of_exists_vertical_iso hw
-    (exists_vertical_iso_of_fiber_essSurj hw hess)
+  let e := CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso hw
+    (CategoryTheory.Functor.exists_vertical_iso_of_fiber_essSurj hw hess)
   refine ⟨⟨K, hw⟩, ⟨e.inv, e.inv_over⟩, e.unitIso.symm, e.counitIso, ?_, ?_⟩
   · ext X
     let : (Grothendieck.forget (evaluationFunctor G)).IsHomLift
@@ -100,7 +101,7 @@ noncomputable def presentationOfQuotientEquivalence {C : Type uC} [Category.{vC}
       ((K ⋙ e.inv).obj X).base (e.unitIso.hom.app X)
     simpa using IsHomLift.fac'
       (Grothendieck.forget (evaluationFunctor G))
-      (𝟙 ((K ⋙ e.inv).obj X).base) (inv (e.unitIso.hom.app X))
+      (𝟙 ((K ⋙ e.inv).obj X).base) (CategoryTheory.inv (e.unitIso.hom.app X))
   · ext X
     let : p.IsHomLift (𝟙 (p.obj ((e.inv ⋙ K).obj X)))
         (e.counitIso.hom.app X) := e.counit_vertical X
@@ -112,7 +113,7 @@ end
 /-! ### Existence of a smooth prorepresentable presentation -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u w uF
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
@@ -221,3 +222,4 @@ end
 end Deformation
 
 end
+end Stacks

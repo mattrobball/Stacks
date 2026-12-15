@@ -122,42 +122,42 @@ theorem smoothAt_or_isNode_complementaryCurve_of_notMem_support
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C) (hyc : IsClosed ({y} : Set (complementaryCurve C)))
-    (hy : (complementaryCurveι C).base y ∈ (C.support.compl : X.Opens)) :
-    letI : (complementaryCurve C).Over (Spec (.of k)) :=
-      ⟨complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
-    InfinitesimalLifting.SmoothAt (complementaryCurveι C ≫ (X ↘ Spec (.of k))) y ∨
-      IsNode k (complementaryCurve C) y := by
-  have hdim' : topologicalKrullDim (complementaryCurve C) = 1 :=
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C) (hyc : IsClosed ({y} : Set (AlgebraicGeometry.complementaryCurve C)))
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y ∈ (C.support.compl : X.Opens)) :
+    letI : (AlgebraicGeometry.complementaryCurve C).Over (Spec (.of k)) :=
+      ⟨AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
+    InfinitesimalLifting.SmoothAt (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) y ∨
+      IsNode k (AlgebraicGeometry.complementaryCurve C) y := by
+  have hdim' : topologicalKrullDim (AlgebraicGeometry.complementaryCurve C) = 1 :=
     topologicalKrullDim_complementaryCurve k X hdim C hC
   -- `y` as a point of the complement of the attaching locus in `X'`
-  have hyV : y ∈ (complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens) := hy
+  have hyV : y ∈ (AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens) := hy
   -- the identification of the two open subschemes, read as an equality of morphisms to `X`
-  have hιeq : Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
-        complementaryCurveι C =
+  have hιeq : Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
+        AlgebraicGeometry.complementaryCurveι C =
       (tailComplementIso k X C).inv ≫ Scheme.Opens.ι (C.support.compl : X.Opens) :=
     (((tailComplementIso k X C).inv_comp_eq).2 (tailComplementIso_hom_ι k X C).symm).symm
-  have hcomm : Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
-        (complementaryCurveι C ≫ (X ↘ Spec (.of k))) =
+  have hcomm : Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
+        (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) =
       ((tailComplementIso k X C).inv ≫ Scheme.Opens.ι (C.support.compl : X.Opens)) ≫
         (X ↘ Spec (.of k)) := by
     rw [← Category.assoc, hιeq]
   have hab : ((tailComplementIso k X C).inv ≫
         Scheme.Opens.ι (C.support.compl : X.Opens)).base ⟨y, hyV⟩ =
-      (complementaryCurveι C).base y := by
+      (AlgebraicGeometry.complementaryCurveι C).base y := by
     rw [← hιeq]
     rfl
   -- the image point in `X` is closed, so `X` is smooth there over `k` or has a node there
-  have hxclosed : IsClosed ({(complementaryCurveι C).base y} : Set X) := by
-    have h := (complementaryCurveι C).isClosedEmbedding.isClosedMap _ hyc
+  have hxclosed : IsClosed ({(AlgebraicGeometry.complementaryCurveι C).base y} : Set X) := by
+    have h := (AlgebraicGeometry.complementaryCurveι C).isClosedEmbedding.isClosedMap _ hyc
     rwa [Set.image_singleton] at h
-  have hX := hnodal ((complementaryCurveι C).base y) hxclosed
+  have hX := hnodal ((AlgebraicGeometry.complementaryCurveι C).base y) hxclosed
   rw [← hab] at hX
   exact smoothAt_or_isNode_of_etale_of_comm k (X ↘ Spec (.of k))
-    (complementaryCurveι C ≫ (X ↘ Spec (.of k))) hdim hdim'
+    (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) hdim hdim'
     ((tailComplementIso k X C).inv ≫ Scheme.Opens.ι (C.support.compl : X.Opens))
-    (Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)))
+    (Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)))
     hcomm ⟨y, hyV⟩ hX
 
 /-! ### Reduction of the clause to the attaching point -/
@@ -167,13 +167,13 @@ exactly when it is the attaching point, since the scheme-theoretic intersection 
 single reduced attaching point. -/
 private theorem mem_support_and_mem_range_iff
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) (x : X) :
-    (x ∈ (C.support : Set X) ∧ x ∈ Set.range (complementaryCurveι C).base) ↔
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) (x : X) :
+    (x ∈ (C.support : Set X) ∧ x ∈ Set.range (AlgebraicGeometry.complementaryCurveι C).base) ↔
       x = C.subschemeι hC.attachingPoint := by
   have h := congrArg (x ∈ ·) (congrArg (fun I : X.IdealSheafData => (I.support : Set X))
     hC.intersectionWithComplementaryCurveIdeal_eq)
   rw [Scheme.IdealSheafData.coe_support_vanishingIdeal] at h
-  simp only [intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
+  simp only [AlgebraicGeometry.intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
     TopologicalSpace.Closeds.coe_inf, Set.mem_inter_iff, ← Scheme.IdealSheafData.range_subschemeι,
     eq_iff_iff] at h
   simpa using h
@@ -184,9 +184,9 @@ closure `X'` of its complement, and for a rational tail that intersection is the
 point at which the tail is attached. -/
 theorem base_eq_attachingPoint_of_mem_support
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y ∈ (C.support : Set X)) :
-    (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y ∈ (C.support : Set X)) :
+    (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint :=
   (mem_support_and_mem_range_iff hC _).1 ⟨hy, y, rfl⟩
 
 /-- **The attaching point of a rational tail lies on the closure of the complement.** It is a
@@ -196,9 +196,9 @@ subscheme of both. So the hypothesis of
 at a point that exists, and is not vacuous. -/
 theorem exists_base_eq_attachingPoint
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
-    ∃ y : complementaryCurve C,
-      (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    ∃ y : AlgebraicGeometry.complementaryCurve C,
+      (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint :=
   ((mem_support_and_mem_range_iff hC _).2 rfl).2
 
 /-- **Stacks 0E3H, the at-worst-nodal clause for `X'`, reduced to the attaching point.** Let `X`
@@ -216,17 +216,17 @@ theorem hasAtWorstNodalSingularities_complementaryCurve_of_attachingPoint
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (hattach : ∀ y : complementaryCurve C, IsClosed ({y} : Set (complementaryCurve C)) →
-      (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint →
-      InfinitesimalLifting.SmoothAt (complementaryCurveι C ≫ (X ↘ Spec (.of k))) y ∨
-        @IsNode k _ (complementaryCurve C)
-          ⟨complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩ y) :
-    letI : (complementaryCurve C).Over (Spec (.of k)) :=
-      ⟨complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
-    HasAtWorstNodalSingularities k (complementaryCurve C) := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (hattach : ∀ y : AlgebraicGeometry.complementaryCurve C, IsClosed ({y} : Set (AlgebraicGeometry.complementaryCurve C)) →
+      (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint →
+      InfinitesimalLifting.SmoothAt (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) y ∨
+        @IsNode k _ (AlgebraicGeometry.complementaryCurve C)
+          ⟨AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩ y) :
+    letI : (AlgebraicGeometry.complementaryCurve C).Over (Spec (.of k)) :=
+      ⟨AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
+    HasAtWorstNodalSingularities k (AlgebraicGeometry.complementaryCurve C) := by
   intro y hyc
-  by_cases hy : (complementaryCurveι C).base y ∈ (C.support : Set X)
+  by_cases hy : (AlgebraicGeometry.complementaryCurveι C).base y ∈ (C.support : Set X)
   · exact hattach y hyc (base_eq_attachingPoint_of_mem_support hC y hy)
   · exact smoothAt_or_isNode_complementaryCurve_of_notMem_support k X hdim hnodal C hC y hyc hy
 

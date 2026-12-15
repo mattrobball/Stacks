@@ -32,22 +32,24 @@ replaced by "after an extension of valuation rings".
 * [Stacks Project, Tag 0D25](https://stacks.math.columbia.edu/tag/0D25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The test scheme over an algebraic space `Z` given by the spectrum of an extension `R'` of a
 valuation-ring test scheme `Spec R ⟶ Z`, and the morphism of test schemes to `Spec R`. -/
 abbrev valuationRingExtensionHom {Z : AlgebraicSpaces B S hS}
     {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R')
-    (ring_mem : B.Contains (Spec (.of R))) (ring_mem' : B.Contains (Spec (.of R')))
-    (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R')))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base) ⟶ Z) :
     (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map
         (specSiteObjectMap φ ring_mem ring_mem' base) ≫ h) : SchemesOver Z) ⟶
@@ -61,20 +63,20 @@ morphism of test schemes `Spec R' ⟶ Spec R` of an extension of valuation rings
 spectrum belongs to the site. -/
 theorem exists_valuationRing_extension_mem_of_mem_restrictedTopology
     {Z : AlgebraicSpaces B S hS} (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
-    (ring_mem : B.Contains (Spec (.of R))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base) ⟶ Z)
     {Sv : Sieve (CostructuredArrow.mk h : SchemesOver Z)}
     (hSv : Sv ∈ (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Z).restrictedTopology
       (BigFppfOver.topology B S hS) (CostructuredArrow.mk h)) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (φ : R →+* R'), ValuationRing.IsExtension φ ∧
-      ∃ ring_mem' : B.Contains (Spec (.of R')),
+      ∃ ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R')),
         Sv.arrows (valuationRingExtensionHom φ ring_mem ring_mem' base h) := by
-  rw [CostructuredArrow.mem_restrictedTopology_proj_iff] at hSv
+  rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff] at hSv
   obtain ⟨R', _, _, _, φ, hext, ring_mem', hmem⟩ :=
     exists_valuationRing_extension_mem_of_mem_topology R ring_mem base hSv
   exact ⟨R', inferInstance, inferInstance, inferInstance, φ, hext, ring_mem',
-    (CostructuredArrow.mem_functorPushforward_proj_iff _ _ Sv
+    (CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff _ _ Sv
       (valuationRingExtensionHom φ ring_mem ring_mem' base h)).mp hmem⟩
 
 namespace PicardSituation
@@ -88,12 +90,12 @@ element `x` of the relative Picard functor at it there are an extension of valua
 `Pic_{X/B}(Spec R')` is the restriction of `x`. -/
 theorem exists_valuationRing_extension_picardClassMap_eq
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
-    (ring_mem : B.Contains (Spec (.of R))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base) ⟶ s.base)
     (x : s.picardFunctor.obj (Opposite.op (CostructuredArrow.mk h))) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (φ : R →+* R'), ValuationRing.IsExtension φ ∧
-      ∃ (ring_mem' : B.Contains (Spec (.of R'))) (y : s.picardAt _),
+      ∃ (ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R'))) (y : s.picardAt _),
         s.picardClassMap _ y =
           s.picardFunctor.map (valuationRingExtensionHom φ ring_mem ring_mem' base h).op x := by
   obtain ⟨R', _, _, _, φ, hext, ring_mem', ⟨y, hy⟩⟩ :=
@@ -108,13 +110,13 @@ extension of valuation rings `R ⟶ R'` whose spectrum belongs to the site over 
 pullbacks to `Pic(X_{Spec R'})` agree. -/
 theorem exists_valuationRing_extension_picardMap_eq
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
-    (ring_mem : B.Contains (Spec (.of R))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base) ⟶ s.base)
     (x y : s.picardAt (CostructuredArrow.mk h))
     (hxy : s.picardClassMap _ x = s.picardClassMap _ y) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (φ : R →+* R'), ValuationRing.IsExtension φ ∧
-      ∃ ring_mem' : B.Contains (Spec (.of R')),
+      ∃ ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R')),
         s.picardMap (valuationRingExtensionHom φ ring_mem ring_mem' base h) x =
           s.picardMap (valuationRingExtensionHom φ ring_mem ring_mem' base h) y :=
   exists_valuationRing_extension_mem_of_mem_restrictedTopology R ring_mem base h
@@ -126,3 +128,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

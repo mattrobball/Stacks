@@ -73,7 +73,7 @@ variable {B : ℕ → Type u}
 comparison read through it. -/
 public theorem IsSectionsComplete.via (hβ : ∀ n : ℕ, Function.Bijective (β n))
     (hcompat : ∀ (n m : ℕ) (h : n ≤ m) (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)),
-      β n (pullbackSectionsMap E (T.trans n m h) x) = τ n m h (β m x))
+      β n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) x) = τ n m h (β m x))
     (hE : T.IsSectionsComplete E) : T.IsSectionsCompleteVia E B β τ where
   exists_section := by
     intro b hb
@@ -88,7 +88,7 @@ public theorem IsSectionsComplete.via (hβ : ∀ n : ℕ, Function.Bijective (β
 the comparison itself. -/
 public theorem IsSectionsCompleteVia.isSectionsComplete (hβ : ∀ n : ℕ, Function.Bijective (β n))
     (hcompat : ∀ (n m : ℕ) (h : n ≤ m) (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)),
-      β n (pullbackSectionsMap E (T.trans n m h) x) = τ n m h (β m x))
+      β n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) x) = τ n m h (β m x))
     (hE : T.IsSectionsCompleteVia E B β τ) : T.IsSectionsComplete E where
   exists_section := fun s hs => by
     obtain ⟨W, hW, t, ht⟩ := hE.exists_section (fun n => β n (s n)) (fun n m h =>
@@ -136,8 +136,8 @@ public theorem IsSectionsComplete.ofTowerMap {Z Z' : Scheme.{u}} (S : Infinitesi
     (hδ : ∀ n : ℕ, Function.Bijective (δ n))
     (hδtrans : ∀ (n m : ℕ) (h : n ≤ m)
       (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E', ⊤)),
-      δ n (pullbackSectionsMap E' (T.trans n m h) x) =
-        pullbackSectionsMap E (S.trans n m h) (δ m x))
+      δ n (AlgebraicGeometry.pullbackSectionsMap E' (T.trans n m h) x) =
+        AlgebraicGeometry.pullbackSectionsMap E (S.trans n m h) (δ m x))
     (hcompat : ∀ (W : Z'.Opens) (hW : T.support ⊆ W) (n : ℕ) (t : Γ(E', W)),
       δ n (T.sectionsAt E' hW n t) = S.sectionsAt E (hisupp W hW) n (γ W hW t))
     (hS : S.IsSectionsComplete E) : T.IsSectionsComplete E' where

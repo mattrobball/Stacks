@@ -249,13 +249,13 @@ theorem preservesFiniteColimits_comp_qcohCohomology_of_isZero_image (d : ℕ)
       (SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T]
     (hvan : ∀ M : ModuleCat.{u} R,
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj
         ((ObjectProperty.ι (SheafOfModules.isQuasicoherent W.left.ringCatSheaf)).obj
           (T.obj M)))) :
     PreservesFiniteColimits (T ⋙ qcohCohomology W.left d) := by
   rw [Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi]
   intro S hS
-  exact exact_and_epi_map_rightDerived_of_isZero (moduleGlobalSections W.left)
+  exact exact_and_epi_map_rightDerived_of_isZero (Cohomology.AffineBase.moduleGlobalSections W.left)
     (shortExact_map_ι_isQuasicoherent W.left (ShortComplex.ShortExact.map_of_exact hS T)) d
     (hvan S.X₁)
 
@@ -267,7 +267,7 @@ theorem preservesFiniteColimits_affineTopDegreeFunctor_of_isZero_image (d : ℕ)
       (SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T]
     (hvan : ∀ M : ModuleCat.{u} R,
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj
         ((ObjectProperty.ι (SheafOfModules.isQuasicoherent W.left.ringCatSheaf)).obj
           (T.obj M)))) :
     PreservesFiniteColimits (affineTopDegreeFunctor R W d T) := by
@@ -289,12 +289,12 @@ theorem preservesFiniteLimits_qcohCohomology_zero (X : Scheme.{u}) :
     PreservesFiniteLimits (qcohCohomology X 0) := by
   let iotaP : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤ X.Modules :=
     ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-  let H : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) := (moduleGlobalSections X).rightDerived 0
+  let H : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) := (Cohomology.AffineBase.moduleGlobalSections X).rightDerived 0
   have hι : PreservesFiniteLimits iotaP :=
     inferInstanceAs (PreservesFiniteLimits
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf)))
   have hH : PreservesFiniteLimits H :=
-    preservesFiniteLimits_of_natIso ((moduleGlobalSections X).rightDerivedZeroIsoSelf).symm
+    preservesFiniteLimits_of_natIso ((Cohomology.AffineBase.moduleGlobalSections X).rightDerivedZeroIsoSelf).symm
   exact inferInstanceAs (PreservesFiniteLimits (iotaP ⋙ H))
 
 /-- **`Φ` is left exact in degree zero as soon as the geometric factor is.** Restriction of
@@ -326,7 +326,7 @@ modules alone. -/
 theorem preservesFiniteColimits_structureSheafZeroFunctor [Flat W.hom]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G)) :
     PreservesFiniteColimits (structureSheafZeroFunctor R W) := by
   have := preservesFiniteLimits_structureSheafFactor R W
   refine preservesFiniteColimits_affineTopDegreeFunctor_of_isZero_image R W 0
@@ -343,7 +343,7 @@ def structureSheafZeroTensorIso [Flat W.hom]
     [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.left : Type u)]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G)) :
     MonoidalCategory.tensorLeft ((structureSheafZeroFunctor R W).obj (ModuleCat.of R R)) ≅
       structureSheafZeroFunctor R W :=
   haveI := additive_affineTopDegreeFunctor R W 0 (structureSheafFactor R W)
@@ -364,7 +364,7 @@ def structureSheafZeroFunctorObjSelfIso :
         (ModuleCat.of Γ(W.left, ⊤) Γ(W.left, ⊤)) :=
   affineTopDegreeFunctorObjSelfIso R W 0 (structureSheafQcoh W.left) ≪≫
     (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).mapIso
-      (((moduleGlobalSections W.left).rightDerivedZeroIsoSelf).app
+      (((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerivedZeroIsoSelf).app
         (SheafOfModules.unit W.left.ringCatSheaf))
 
 /-- **The tensor identity of the affine computation of [Stacks, Tag 0E7K] (b).** For
@@ -379,7 +379,7 @@ def structureSheafZeroTensorGlobalSectionsIso [Flat W.hom]
     [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.left : Type u)]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G)) :
     MonoidalCategory.tensorLeft
         ((ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
           (ModuleCat.of Γ(W.left, ⊤) Γ(W.left, ⊤))) ≅
@@ -400,7 +400,7 @@ theorem flat_globalSections_of_generatingSectionsVanishing [Flat W.hom]
     [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.left : Type u)]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G)) :
     Module.Flat R Γ(W.left, ⊤) := by
   have hlex : PreservesFiniteLimits (structureSheafZeroFunctor R W) :=
     have := preservesFiniteLimits_structureSheafFactor R W
@@ -420,7 +420,7 @@ direct image is vanishing cohomology ([Stacks, Tag 01XK]). -/
 theorem isZero_firstCohomology_preimage_of_isZero_firstDirectImage {X Y : Scheme.{u}} (f : X ⟶ Y)
     [QuasiCompact f] [QuasiSeparated f] (V : Y.Opens) [IsAffine V.toScheme]
     (h : IsZero (firstDirectImageStructureSheaf f)) :
-    IsZero (((moduleGlobalSections (f ⁻¹ᵁ V).toScheme).rightDerivedPlus 1).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V).toScheme) 1)).obj
       (SheafOfModules.unit (f ⁻¹ᵁ V).toScheme.ringCatSheaf)) :=
   isZero_cohomology_of_isZero_rightDerivedPlus_pushforward (f ∣_ V) 1
     (SheafOfModules.unit (f ⁻¹ᵁ V).toScheme.ringCatSheaf)
@@ -437,7 +437,7 @@ carried hypothesis `hcoh`. -/
 theorem flat_globalSections_of_isProper (hcoh : CohomologyVanishesAboveOne.{u})
     [Flat W.hom] {Y : Scheme.{u}} (f : W.left ⟶ Y) [IsProper f] [IsAffine Y]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (hunit : IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj
+    (hunit : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj
       (SheafOfModules.unit W.left.ringCatSheaf))) :
     Module.Flat R Γ(W.left, ⊤) := by
   have _ : CompactSpace (W.left : Type u) := QuasiCompact.compactSpace_of_compactSpace f
@@ -453,7 +453,7 @@ discharged**: under the hypotheses of `flat_globalSections_of_isProper`, the end
 def globalSectionsTensorIso_of_isProper (hcoh : CohomologyVanishesAboveOne.{u})
     [Flat W.hom] {Y : Scheme.{u}} (f : W.left ⟶ Y) [IsProper f] [IsAffine Y]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (hunit : IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj
+    (hunit : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj
       (SheafOfModules.unit W.left.ringCatSheaf))) :
     MonoidalCategory.tensorLeft
         ((ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj

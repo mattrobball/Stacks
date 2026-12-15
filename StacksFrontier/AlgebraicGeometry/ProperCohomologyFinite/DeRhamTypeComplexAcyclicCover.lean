@@ -47,14 +47,16 @@ acyclic sheaf are exact away from degree zero
 * [Stacks Project, Tag 01ET](https://stacks.math.columbia.edu/tag/01ET)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite TopologicalSpace
 open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamTypeComplex
+open scoped _root_.AlgebraicGeometry
 
 variable (X : TopCat.{u}) (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
   {I : Type u} (U : Opens X) (Ui : I → Opens X) (hU : U = ⨆ i, Ui i)
@@ -81,13 +83,13 @@ right derived functors of the Čech cochain functor vanish on it. -/
 theorem rightAcyclic_cechTermFunctor (n : ℕ) (F : SheafOfModules.{u} O)
     (hac : ∀ (r : ℕ) (s : Fin (r + 1) → I) (m : ℕ), 0 < m →
       IsZero (((SheafOfModules.evaluation.{u} O (op (⨅ k, Ui (s k)))).rightDerived m).obj F)) :
-    (Stacks.Cohomology.CechAcyclic.cechTermFunctor O U Ui hU n).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (Stacks.Cohomology.CechAcyclic.cechTermFunctor O U Ui hU n) F) := by
   rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
   intro m hm
   let G := Stacks.Cohomology.CechAcyclic.cechTermFunctor O U Ui hU n
   let J := injectiveResolution F
   have hex' := (Stacks.Cohomology.CechAcyclic.exactAt_cechTerm_cochainComplex O U Ui hU J n hac
-    (m : ℤ) (by omega)).of_iso (G.mapExtendIso J.cocomplex embeddingUpNat)
+    (m : ℤ) (by omega)).of_iso ((CategoryTheory.Functor.mapExtendIso G J.cocomplex embeddingUpNat))
   rw [HomologicalComplex.extend_exactAt_iff _ embeddingUpNat (embeddingUpNat_f m)] at hex'
   exact ((HomologicalComplex.exactAt_iff_isZero_homology _ m).1 hex').of_iso
     (J.isoRightDerivedObj G m)
@@ -124,9 +126,9 @@ theorem quasiIso_cechComplexIntFunctor_eval_map (p : ℤ)
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hpos
     let G := Stacks.Cohomology.CechAcyclic.cechTermFunctor O U Ui hU n
     have hq : QuasiIso ((G.mapHomologicalComplex (up ℤ)).map φ) :=
-      Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic G φ hK hL
+      CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic G φ hK hL
         (fun q => rightAcyclic_cechTermFunctor X O U Ui hU n (K.X q) (hac q))
-        (fun q => haveI := hLinj q; Functor.rightAcyclic_of_injective _ _)
+        (fun q => haveI := hLinj q; CategoryTheory.Functor.rightAcyclic_of_injective _ _)
     let α := NatIso.mapHomologicalComplex
       (Stacks.Cohomology.CechAcyclic.cechEvalIso O U Ui hU n) (up ℤ)
     have hnat : ((cechComplexIntFunctor O U Ui hU ⋙
@@ -190,7 +192,7 @@ theorem isIso_cechToDerivedSections_app
         (L.obj.isStrictlyGE_of_ge _ b (min_le_right a b)) hLinj hac)
   have hunit : IsIso ((Stacks.Cech.Linear.sectionsToDerivedNat X O U).app L) :=
     Stacks.Cech.Linear.isIso_sectionsToDerived_of_rightAcyclic X O U L fun n =>
-      haveI := hLinj n; Functor.rightAcyclic_of_injective _ _
+      haveI := hLinj n; CategoryTheory.Functor.rightAcyclic_of_injective _ _
   change IsIso ((Stacks.Cech.Linear.totalCechToDerivedSections X O U Ui hU).app K)
   rw [Stacks.Cech.Linear.totalCechToDerivedSections_app]
   infer_instance
@@ -198,3 +200,4 @@ theorem isIso_cechToDerivedSections_app
 end AlgebraicGeometry.DeRhamTypeComplex
 
 end
+end Stacks

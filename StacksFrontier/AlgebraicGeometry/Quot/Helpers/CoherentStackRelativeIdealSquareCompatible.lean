@@ -64,6 +64,7 @@ ends of its own composite.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseBottom_hasWeakSheafify
 attribute [local instance 10000]
@@ -75,7 +76,7 @@ attribute [local instance 10000]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
@@ -84,6 +85,7 @@ open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 `CategoryTheory.Arrow.mk_eq_mk_iff` in Mathlib's `Mathlib/CategoryTheory/Comma/Arrow.lean`. -/
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type*} [Category C]
 
@@ -118,6 +120,7 @@ end CategoryTheory.Arrow
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 /-! Instance search on the small étale sites finds the generic sheafification instances at the
 universe `max (u + 1) ?u` and gets stuck on the universe constraint, so the first two shortcuts are
@@ -130,14 +133,14 @@ attribute [local instance 10000] smallEtaleRingedTopos_hasSheafify_addCommGrpCat
   smallEtaleRingedTopos_hasSheafCompose_forget₂_commRingCat
   smallEtaleRingedTopos_hasSheafCompose_forget_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T'₁ T'₂ : SchemesOver D.Y} (h₁ : ξ.T ⟶ T'₁) (h₂ : ξ.T ⟶ T'₂)
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 variable (hfl₁ : IsFlat B S hS (D.projection T'₁).hom) (hfl₂ : IsFlat B S hS (D.projection T'₂).hom)
 
@@ -188,21 +191,21 @@ theorem relativeIdealSquareCompatible_of_comp_idealMap
     exact relativeSquareIdealTranspose_comp_map_eq_comp_unitStructureMap h₁ h₂ g hg hh₁ hh₂ H₁
   case hm =>
     refine Eq.trans ?_ (congrArg Arrow.mk (relativeSquareIdealMap_eq h₁ h₂ g hg hh₁ hh₂).symm)
-    refine Arrow.mk_comp_eq_mk_comp rfl (Arrow.mk_comp_eq_mk_comp ?_ rfl)
-    exact Arrow.mk_map_eq_mk_map_of_eq rfl rfl
+    refine CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl (CategoryTheory.Arrow.mk_comp_eq_mk_comp ?_ rfl)
+    exact CategoryTheory.Arrow.mk_map_eq_mk_map_of_eq rfl rfl
   case hν =>
     refine Eq.trans ?_ (congrArg Arrow.mk (relativeSquareIdealTranspose_eq h₁ h₂ g hg hh₁ hh₂).symm)
-    unfold cubeIdealTranspose isoConjugateMap
+    unfold cubeIdealTranspose CategoryTheory.isoConjugateMap
     -- Each arrow takes the ends of its own composite. Without this step the kernel compares the
     -- two composites by unfolding them and runs out of heartbeats: about 1,960,000 for this
     -- theorem, against 55,000 with it (see the implementation notes).
-    apply Arrow.mk_map_eq_mk_map (𝟭 _)
-    refine Arrow.mk_comp_eq_mk_comp rfl ?_
-    refine Arrow.mk_comp_eq_mk_comp rfl ?_
-    refine Arrow.mk_comp_eq_mk_comp rfl ?_
-    refine Arrow.mk_comp_eq_mk_comp rfl ?_
-    refine Arrow.mk_map_eq_mk_map_of_eq rfl ?_
-    exact Arrow.mk_comp_eq_mk_comp rfl (Arrow.mk_comp_eq_mk_comp rfl rfl)
+    apply CategoryTheory.Arrow.mk_map_eq_mk_map (𝟭 _)
+    refine CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl ?_
+    refine CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl ?_
+    refine CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl ?_
+    refine CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl ?_
+    refine CategoryTheory.Arrow.mk_map_eq_mk_map_of_eq rfl ?_
+    exact CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl (CategoryTheory.Arrow.mk_comp_eq_mk_comp rfl rfl)
   case hc' =>
     -- `c'` and `c` are components of one transformation at two spellings of one object; through
     -- `congrArg`, only the two spellings of the object are compared.
@@ -213,9 +216,9 @@ theorem relativeIdealSquareCompatible_of_comp_idealMap
   -- The seven identifications of the pieces, `hL₁` to `hBi₂`, by `rfl`.
   all_goals rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 /-- **The ideal-square compatibility of `λ` from the ideal maps, for all affine first order
 thickenings.** The property
 `AlgebraicGeometry.Space.CoherentSituation.RelativeIdealSquareCompatibleOfIdealMaps` holds for `D`:
@@ -227,3 +230,5 @@ theorem relativeIdealSquareCompatible_of_idealMaps (D : CoherentSituation B S hS
     relativeIdealSquareCompatible_of_comp_idealMap h₁ h₂ g hg hh₁ hh₂ hfl₁ hfl₂ H
 
 end AlgebraicGeometry.Space.CoherentSituation
+end
+end Stacks

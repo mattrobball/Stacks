@@ -55,11 +55,13 @@ The homogeneous pieces of the algebra and of the modules share one universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u m₁ v₁ u₁ m₂ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -74,7 +76,7 @@ variable {R : Sheaf J RingCat.{t}} {B : DifferentialGradedAlgebra.{t, m} R}
 
 /-- An integer multiple commutes with a heterogeneous equality between two sections of the pieces
 of one graded family. -/
-theorem _root_.SheafOfModules.LeftDifferentialGradedModule.heq_zsmul_of_heq (X : ℤ → Type*)
+theorem _root_.Stacks.SheafOfModules.LeftDifferentialGradedModule.heq_zsmul_of_heq (X : ℤ → Type*)
     [∀ k, AddCommGroup (X k)] {k k' : ℤ} (hk : k = k') {a : X k} {b : X k'} (hab : a ≍ b)
     (s : ℤ) : s • a ≍ s • b := by
   subst hk
@@ -85,7 +87,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] [HasWeakSheafif
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}] in
 /-- Reading a left differential graded `B`-module as a right `B.op`-module and back gives the
 module one started from: the two Koszul signs cancel. -/
-theorem _root_.SheafOfModules.LeftDifferentialGradedModule.opRight_unopLeft
+theorem _root_.Stacks.SheafOfModules.LeftDifferentialGradedModule.opRight_unopLeft
     (N : LeftDifferentialGradedModule.{t, m, m} B) : N.opRight.unopLeft = N := by
   have hmul : ∀ (n p : ℤ), N.opRight.unopLeft.mul n p = N.mul n p := by
     intro n p
@@ -101,7 +103,7 @@ theorem _root_.SheafOfModules.LeftDifferentialGradedModule.opRight_unopLeft
   change LeftDifferentialGradedModule.mk c _ _ _ _ = _
   congr
 
-variable {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-! ### The tensor product with a good acyclic module -/
 
@@ -141,8 +143,8 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] {J₁ : GrothendieckTopology 
   [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] [HasWeakSheafify J₁ (Type m₁)]
   [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
   {Osharp₁ : Sheaf J₁ CommRingCat.{t}} {w₁ : C ⥤ C₁}
-  {ρ₁ : (toRingCat J Osharp).obj ⟶ w₁.op ⋙ (toRingCat J₁ Osharp₁).obj}
-  {A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁)}
+  {ρ₁ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ w₁.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj}
+  {A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)}
   {φ₁ : DifferentialGradedAlgebra.SemilinearHom w₁ ρ₁ A A₁}
 
 /-- An identification `f^*P ≅ f⁻¹P ⊗_{f⁻¹A} A'` of the pullback of `P` with a relative tensor
@@ -153,7 +155,7 @@ structure PullbackAcyclicityData
     (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ₁)
     (P : DifferentialGradedModule.{t, m, m} A) where
   /-- The inverse image `f⁻¹A`, a sheaf of differential graded algebras on the second site. -/
-  invAlg : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁)
+  invAlg : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)
   /-- The inverse image `f⁻¹P`, a right differential graded `f⁻¹A`-module. -/
   invObj : DifferentialGradedModule.{t, m₁, m₁} invAlg
   /-- `A'` as a left differential graded `f⁻¹A`-module. -/
@@ -189,8 +191,8 @@ theorem isGood_pullback_of_isGood {P : DifferentialGradedModule.{t, m, m} A}
     (huniv : ∀ {C₂ : Type u₂} [Category.{v₂} C₂] {J₂ : GrothendieckTopology C₂}
       [J₂.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
       {Osharp₂ : Sheaf J₂ CommRingCat.{t}} {w₂ : C₁ ⥤ C₂}
-      {ρ₂ : (toRingCat J₁ Osharp₁).obj ⟶ w₂.op ⋙ (toRingCat J₂ Osharp₂).obj}
-      {A₂ : DifferentialGradedAlgebra.{t, m₂} (toRingCat J₂ Osharp₂)}
+      {ρ₂ : (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj ⟶ w₂.op ⋙ (CategoryTheory.Sheaf.toRingCat J₂ Osharp₂).obj}
+      {A₂ : DifferentialGradedAlgebra.{t, m₂} (CategoryTheory.Sheaf.toRingCat J₂ Osharp₂)}
       (φ₂ : DifferentialGradedAlgebra.SemilinearHom w₂ ρ₂ A₁ A₂)
       (M : DifferentialGradedModule.{t, m, m} A)
       (N : DifferentialGradedModule.{t, m₂, m₂} A₂), (PD.unit M).IsUniversal φ₂ N) :
@@ -217,7 +219,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A₀ : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A₀ : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 /-- If `P` is a good (in the sense of `SheafOfModules.IsGoodToposBaseChange`) acyclic right
 differential graded `A₀`-module, then `P ⊗_{A₀} N` is acyclic for every left differential graded
@@ -233,3 +235,4 @@ end ToposGood
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

@@ -29,7 +29,8 @@ the cocycle-level product `ChainHomologyProduct` on homology and its agreement w
 and the structures `ResolutionModel` and `System` specifying a Tor cross product.
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped TensorProduct
 
 universe uR uA v w x
@@ -231,7 +232,7 @@ public def ChainHomologyProduct.AgreesWith068H
   let B := ULift.{w} A
   let P := liftedCochain.{uA, w} A K
   let Q := liftedCochain.{uA, w} A L
-  ∃ (hP : P.KFlat) (hQ : Q.KFlat)
+  ∃ (hP : (CochainComplex.KFlat P)) (hQ : (CochainComplex.KFlat Q))
     (t : LiftedTensorComparison.{uA, w} A K L),
     ((liftedCochainHomologyIso.{uA, w} A K n (-(n : ℤ)) rfl).hom ⊗ₘ
         (liftedCochainHomologyIso.{uA, w} A L m (-(m : ℤ)) rfl).hom) ≫
@@ -370,3 +371,4 @@ public structure System (f : R →+* A) where
 end TorCrossProduct
 
 end
+end Stacks

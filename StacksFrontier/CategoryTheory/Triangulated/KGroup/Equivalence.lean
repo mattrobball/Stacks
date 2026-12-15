@@ -36,11 +36,13 @@ The isomorphism is assembled as a structure with both maps given, rather than th
 `mapEquiv_symm_cls` holds by the same computation as `mapEquiv_cls`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Pretriangulated.K0
+open scoped _root_.CategoryTheory.Pretriangulated
 
 universe v u v' u'
 
@@ -92,3 +94,4 @@ theorem mapEquiv_symm_cls (Y : D) : (mapEquiv e).symm (cls Y) = cls (e.inverse.o
 end CategoryTheory.Pretriangulated.K0
 
 end
+end Stacks

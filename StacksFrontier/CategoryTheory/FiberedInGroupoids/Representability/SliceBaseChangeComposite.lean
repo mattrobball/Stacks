@@ -59,15 +59,17 @@ along a point of `𝒴` with values in `A`.
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
 
 namespace CategoryTheory
 
 universe v u v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C]
 
@@ -207,9 +209,9 @@ end Relocalize
 whose first factor is a slice `C/A`, is fibred in groupoids over that slice. -/
 theorem isFiberedInGroupoids_fst_overMap_of {𝒜 : Type u₁} [Category.{v₁} 𝒜]
     {ℬ : Type u₂} [Category.{v₂} ℬ] {p𝒜 : 𝒜 ⥤ Over X} {pℬ : ℬ ⥤ Over X}
-    {G : Over A ⥤ ℬ} {F : 𝒜 ⥤ ℬ} (hp𝒜 : p𝒜.IsFiberedInGroupoids)
-    (hpℬ : pℬ.IsFiberedInGroupoids) (hG : G ⋙ pℬ = Over.map a) (hF : F ⋙ pℬ = p𝒜) :
-    (TwoFibreProductOver.fst (Over.map a) p𝒜 pℬ G F).IsFiberedInGroupoids := by
+    {G : Over A ⥤ ℬ} {F : 𝒜 ⥤ ℬ} (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜))
+    (hpℬ : (Functor.IsFiberedInGroupoids pℬ)) (hG : G ⋙ pℬ = Over.map a) (hF : F ⋙ pℬ = p𝒜) :
+    (Functor.IsFiberedInGroupoids (TwoFibreProductOver.fst (Over.map a) p𝒜 pℬ G F)) := by
   refine (Functor.isFiberedInGroupoids_comp_overMap_iff a _).1 ?_
   rw [TwoFibreProductOver.fst_comp_eq]
   exact TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
@@ -341,8 +343,8 @@ there is a presheaf `fib` on `C/A` such that
   `y = w ⋙ π₂` of `𝒴` underlying `w`. -/
 theorem exists_isPullback_baseChangeNatTrans_of_point
     (hFg : Fg ⋙ p𝒵 = p𝒴) (hz : zz ⋙ p𝒵 = Over.map uu)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒵 : p𝒵.IsFiberedInGroupoids) (A : C) (t : A ⟶ X)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒵 : (Functor.IsFiberedInGroupoids p𝒵)) (A : C) (t : A ⟶ X)
     (w : Over A ⥤ TwoFibreProductOver (Over.map uu) p𝒴 p𝒵 zz Fg)
     (hw' : w ⋙ TwoFibreProductOver.structureFunctor (Over.map uu) p𝒴 p𝒵 zz Fg = Over.map t)
     (hσ : (w ⋙ (EG.hom.functor ⋙ relocalizeToElements uu Gq)) ⋙
@@ -452,8 +454,8 @@ The point `y` is the second projection of the point of `Uo ×_{z, 𝒵, g} 𝒴`
 from `β`. -/
 theorem exists_isPullback_baseChangeNatTrans
     (hFg : Fg ⋙ p𝒵 = p𝒴) (hz : zz ⋙ p𝒵 = Over.map uu)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒵 : p𝒵.IsFiberedInGroupoids) (A : C) (t : A ⟶ X)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒵 : (Functor.IsFiberedInGroupoids p𝒵)) (A : C) (t : A ⟶ X)
     (β : yoneda.obj (Over.mk t) ⟶ (relocalizePresheafFunctor uu).obj Gq) :
     ∃ (fib : (Over A)ᵒᵖ ⥤ Type v)
       (c : (relocalizePresheafFunctor t).obj fib ⟶ (relocalizePresheafFunctor uu).obj Fp)
@@ -464,8 +466,8 @@ theorem exists_isPullback_baseChangeNatTrans
           (TwoFibreProductOver.fst (Over.map t) p𝒳 p𝒴 y Ff) (discreteProjection fib)) := by
   have hsfY := TwoFibreProductOver.isFiberedInGroupoids (Over.map uu) p𝒴 p𝒵 zz Fg
     (Functor.IsFiberedInGroupoids.over_map uu) h𝒴 h𝒵 hz hFg
-  have hq : (TwoFibreProductOver.fst (Over.map uu) p𝒴 p𝒵 zz Fg ⋙
-      Over.map uu).IsFiberedInGroupoids := by
+  have hq : (Functor.IsFiberedInGroupoids (TwoFibreProductOver.fst (Over.map uu) p𝒴 p𝒵 zz Fg ⋙
+      Over.map uu)) := by
     rw [TwoFibreProductOver.fst_comp_eq]
     exact hsfY
   obtain ⟨w, hw, hσ0, hβ0⟩ := exists_pointOverMap_sectionOfBasedFunctor_eq t
@@ -492,3 +494,4 @@ end PresheafOfCategories
 end CategoryTheory
 
 end
+end Stacks

@@ -35,10 +35,10 @@ namespace Stacks.SheafOfModules.InternalHom
 
 universe u
 
-variable {X Y Z : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
-  (ψ : RingedToposHom (RingedSite.ringedTopos Y) (RingedSite.ringedTopos Z))
-  (χ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Z))
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
+  (ψ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y) (AlgebraicGeometry.RingedSite.ringedTopos Z))
+  (χ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Z))
   (τ : φ.toModulesHom.toToposHom.pushforward ⋙ ψ.toModulesHom.toToposHom.pushforward ≅
     χ.toModulesHom.toToposHom.pushforward)
   (hτ : fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫ τ.hom.app _ =
@@ -67,27 +67,27 @@ variable (F G : SheafOfModules.{u} (Tensor.ringSheaf Z.O))
 /-- The comparison `φ_* ⋙ ψ_* ≅ χ_*` of direct images attached to a 2-isomorphism `t` from the
 composite `ψ ∘ φ` to `χ`. -/
 def toposCompositeComparisonOfTwoIso
-    (t : RingedToposHom.TwoIso (A := RingedSite.ringedTopos X)
-      (B := RingedSite.ringedTopos Z)
-      (RingedToposHom.comp (X := RingedSite.ringedTopos X)
-        (Y := RingedSite.ringedTopos Y) (Z := RingedSite.ringedTopos Z) ψ φ) χ) :
+    (t : AlgebraicGeometry.RingedToposHom.TwoIso (A := AlgebraicGeometry.RingedSite.ringedTopos X)
+      (B := AlgebraicGeometry.RingedSite.ringedTopos Z)
+      (AlgebraicGeometry.RingedToposHom.comp (X := AlgebraicGeometry.RingedSite.ringedTopos X)
+        (Y := AlgebraicGeometry.RingedSite.ringedTopos Y) (Z := AlgebraicGeometry.RingedSite.ringedTopos Z) ψ φ) χ) :
     φ.toModulesHom.toToposHom.pushforward ⋙ ψ.toModulesHom.toToposHom.pushforward ≅
       χ.toModulesHom.toToposHom.pushforward :=
-  RingedToposHom.toModulesHomPushforwardIso φ ψ ≪≫ t.e
+  AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ ≪≫ t.e
 
 /-- The comparison of direct images attached to a 2-isomorphism carries the composite structure
 map of `ψ ∘ φ` to the structure map of `χ`. -/
 theorem fSharpSet_toposCompositeComparisonOfTwoIso
-    (t : RingedToposHom.TwoIso (A := RingedSite.ringedTopos X)
-      (B := RingedSite.ringedTopos Z)
-      (RingedToposHom.comp (X := RingedSite.ringedTopos X)
-        (Y := RingedSite.ringedTopos Y) (Z := RingedSite.ringedTopos Z) ψ φ) χ) :
+    (t : AlgebraicGeometry.RingedToposHom.TwoIso (A := AlgebraicGeometry.RingedSite.ringedTopos X)
+      (B := AlgebraicGeometry.RingedSite.ringedTopos Z)
+      (AlgebraicGeometry.RingedToposHom.comp (X := AlgebraicGeometry.RingedSite.ringedTopos X)
+        (Y := AlgebraicGeometry.RingedSite.ringedTopos Y) (Z := AlgebraicGeometry.RingedSite.ringedTopos Z) ψ φ) χ) :
     fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫
       (toposCompositeComparisonOfTwoIso φ ψ χ t).hom.app _ = fSharpSet χ.toModulesHom := by
   change fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫
-    ((RingedToposHom.toModulesHomPushforwardIso φ ψ).hom.app _ ≫ t.e.hom.app _) = _
+    ((AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ).hom.app _ ≫ t.e.hom.app _) = _
   exact (Category.assoc _ _ _).symm.trans <| (congrArg (fun m ↦ m ≫ t.e.hom.app _)
-    (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).trans t.commutes
+    (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).trans t.commutes
 
 include τ hτ in
 /-- If the canonical map of `ψ` at `(F, G)` and the canonical map of `φ` at `(ψ^*F, ψ^*G)` are

@@ -50,15 +50,17 @@ between variables.  The inverse-image form is the transpose of the direct-image 
 composite adjunction, through `Stacks.AlgebraicGeometry.RelativeCech.homEquiv_pullbackComp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The restriction map of a presheaf of modules on the small étale site along
@@ -118,7 +120,7 @@ theorem restrictToChartSchemePushforwardComparison_comp {U V W : SmallEtale B S 
     (g : V ⟶ U) (g' : W ⟶ V) :
     restrictToChartSchemePushforwardComparison B S hS F hF M (g' ≫ g) =
       restrictToChartSchemePushforwardComparison B S hS F hF M g ≫
-        (Scheme.Modules.pushforward (chartSchemeMap g)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).map
           (restrictToChartSchemePushforwardComparison B S hS F hF M g') := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun Oop => ?_)
   obtain ⟨O⟩ := Oop
@@ -144,19 +146,19 @@ theorem restrictToChartSchemePushforwardComparison_comp {U V W : SmallEtale B S 
 schemes: if `p_{u ≫ v} = p_v ≫ v_* p_u` for morphisms `p_v : A ⟶ v_* B`, `p_u : B ⟶ u_* C` and
 `p_{u ≫ v} : A ⟶ (u ≫ v)_* C`, then the transposes satisfy the cocycle law through the canonical
 comparison `u^* v^* A ≅ (u ≫ v)^* A`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_comp_homEquiv_symm
-    {X Y Z : Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z) {A : Z.Modules} {B : Y.Modules}
-    {C : X.Modules} {pv : A ⟶ (Scheme.Modules.pushforward v).obj B}
-    {pu : B ⟶ (Scheme.Modules.pushforward u).obj C}
-    {puv : A ⟶ (Scheme.Modules.pushforward (u ≫ v)).obj C}
-    (h : puv = pv ≫ (Scheme.Modules.pushforward v).map pu) :
-    (Scheme.Modules.pullbackComp u v).hom.app A ≫
-        ((Scheme.Modules.pullbackPushforwardAdjunction (u ≫ v)).homEquiv _ _).symm puv =
-      (Scheme.Modules.pullback u).map
-          (((Scheme.Modules.pullbackPushforwardAdjunction v).homEquiv _ _).symm pv) ≫
-        ((Scheme.Modules.pullbackPushforwardAdjunction u).homEquiv _ _).symm pu := by
-  apply (((Scheme.Modules.pullbackPushforwardAdjunction v).comp
-    (Scheme.Modules.pullbackPushforwardAdjunction u)).homEquiv _ _).injective
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_comp_homEquiv_symm
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z) {A : Z.Modules} {B : Y.Modules}
+    {C : X.Modules} {pv : A ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward v).obj B}
+    {pu : B ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward u).obj C}
+    {puv : A ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (u ≫ v)).obj C}
+    (h : puv = pv ≫ (AlgebraicGeometry.Scheme.Modules.pushforward v).map pu) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp u v).hom.app A ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (u ≫ v)).homEquiv _ _).symm puv =
+      (AlgebraicGeometry.Scheme.Modules.pullback u).map
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction v).homEquiv _ _).symm pv) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction u).homEquiv _ _).symm pu := by
+  apply (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction v).comp
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction u)).homEquiv _ _).injective
   rw [Stacks.AlgebraicGeometry.RelativeCech.homEquiv_pullbackComp u v _ _ (fun _ => rfl),
     Stacks.AlgebraicGeometry.RelativeCech.comp_homEquiv_apply,
     Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right,
@@ -175,10 +177,10 @@ of the comparisons along `g` and `g'` by naturality of the two transpositions, a
 by `AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison_comp`. -/
 theorem restrictToChartSchemePullbackComparison_comp {U V W : SmallEtale B S hS F}
     (g : V ⟶ U) (g' : W ⟶ V) :
-    (Scheme.Modules.pullbackComp (chartSchemeMap g') (chartSchemeMap g)).hom.app
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMap g') (chartSchemeMap g)).hom.app
           (restrictToChartScheme B S hS F hF M U) ≫
         restrictToChartSchemePullbackComparison B S hS F hF M (g' ≫ g) =
-      (Scheme.Modules.pullback (chartSchemeMap g')).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g')).map
           (restrictToChartSchemePullbackComparison B S hS F hF M g) ≫
         restrictToChartSchemePullbackComparison B S hS F hF M g' :=
   Scheme.Modules.pullbackComp_hom_app_comp_homEquiv_symm (chartSchemeMap g') (chartSchemeMap g)
@@ -187,3 +189,4 @@ theorem restrictToChartSchemePullbackComparison_comp {U V W : SmallEtale B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

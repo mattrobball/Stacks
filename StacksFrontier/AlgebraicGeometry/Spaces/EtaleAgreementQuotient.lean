@@ -40,17 +40,19 @@ Noetherian space.
   relation `E ×_{X'} E ⟶ E ×_X E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_bigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Quasi-separatedness from the relation -/
 
@@ -83,7 +85,7 @@ theorem isQuasiSeparated_of_isPullback_of_isQuasiCompact
     (hX : IsAlgebraicSpace B S hS X) {ε : E ⟶ X'} {q : X' ⟶ X} {s t : R ⟶ E}
     (hst : IsPullback s t ε ε) (hεs : IsSurjective B S hS ε) (hεf : IsFlat B S hS ε)
     (hεl : IsLocallyOfFinitePresentation B S hS ε)
-    {π : E ⟶ X} (hεq : ε ≫ q = π) (j : R ⟶ pullback π π)
+    {π : E ⟶ X} (hεq : ε ≫ q = π) (j : R ⟶ Limits.pullback π π)
     (hj₁ : j ≫ pullback.fst π π = s) (hj₂ : j ≫ pullback.snd π π = t)
     (hj : IsQuasiCompact B S hS j) :
     IsQuasiSeparated B S hS q := by
@@ -95,9 +97,9 @@ theorem isQuasiSeparated_of_isPullback_of_isQuasiCompact
   let Xs : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let εs : Es ⟶ X's := ObjectProperty.homMk ε
   let qs : X's ⟶ Xs := ObjectProperty.homMk q
-  have hPq : IsAlgebraicSpace B S hS (pullback (ε ≫ q) (ε ≫ q)) :=
+  have hPq : IsAlgebraicSpace B S hS (Limits.pullback (ε ≫ q) (ε ≫ q)) :=
     isAlgebraicSpace_pullback B S hS _ _ hE hE hX
-  let Ps : AlgebraicSpaces B S hS := ⟨pullback (ε ≫ q) (ε ≫ q), hPq⟩
+  let Ps : AlgebraicSpaces B S hS := ⟨Limits.pullback (ε ≫ q) (ε ≫ q), hPq⟩
   have hr : IsPullback (ObjectProperty.homMk s : Rs ⟶ Es) (ObjectProperty.homMk t : Rs ⟶ Es)
       εs εs :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hst.w) hst
@@ -191,7 +193,7 @@ surjection `ε : E ⟶ X'`, an étale, quasi-compact, quasi-separated `q : X' �
 `X'` is the quotient sheaf `E/K`, an algebraic space étale over `X` by Stacks 0DU1. -/
 theorem exists_isEtale_quotient_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
     (hX : IsAlgebraicSpace B S hS X)
-    (hXn : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXn : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {π : E ⟶ X}
     (hπ : IsEtale B S hS π) (hπqc : IsQuasiCompact B S hS π) (ψ : E ⟶ Y) :
     ∃ (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X')
@@ -201,7 +203,7 @@ theorem exists_isEtale_quotient_etaleAgreementLocus (hE : IsAlgebraicSpace B S h
       ∀ {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : T ⟶ E) (h : a ≫ π = b ≫ π),
         Subfunctor.range (pullback.lift a b h) ≤ etaleAgreementLocus π ψ →
           a ≫ ε = b ≫ ε := by
-  have hP : IsAlgebraicSpace B S hS (pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
   have hK : IsOpenSubspace B S hS (etaleAgreementLocus π ψ) :=
     isOpenSubspace_agreementOpenSubspace hP _ _
   have hagree := etaleAgreementLocus_ι_comp_eq hY π ψ
@@ -263,7 +265,7 @@ theorem exists_isEtale_quotient_etaleAgreementLocus (hE : IsAlgebraicSpace B S h
     refine isQuasiCompact_of_isImmersion_yoneda B S hS (isImmersion_of_isOpenImmersion B S hS ?_) hV
     exact (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (IsPullback.of_hasPullback (etaleAgreementLocus π ψ).ι φ) hK.2
   have hpb : IsPullback sK tK ε ε := isPullback_toQuotientSheaf jG hrel
@@ -294,3 +296,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,25 +34,27 @@ adjunction was defined with.
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The adjunction of Stacks 08J8 on an algebraic space is, by definition, the adjunction of its
 model transported along the derived equivalence. -/
 theorem smallEtaleDerivedTensorSheafHomAdjunction_eq_transported
     (P : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
     smallEtaleDerivedTensorSheafHomAdjunction B S hS X P =
-      TransportedTensorHom.adjunction (smallEtaleModelDerivedEquivalence B S hS X)
+      CategoryTheory.TransportedTensorHom.adjunction (smallEtaleModelDerivedEquivalence B S hS X)
         (smallEtaleDerivedTensor B S hS X)
         (Stacks.SheafOfModules.derivedTensorProductFunctor
           (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -76,7 +78,7 @@ theorem smallEtaleDerivedTensorSheafHomAdjunction_homEquiv_symm_dinatural
         ((smallEtaleDerivedTensorSheafHomAdjunction B S hS X P).homEquiv A C).symm ψ := by
   rw [smallEtaleDerivedTensorSheafHomAdjunction_eq_transported,
     smallEtaleDerivedTensorSheafHomAdjunction_eq_transported]
-  refine TransportedTensorHom.adjunction_homEquiv_symm_dinatural
+  refine CategoryTheory.TransportedTensorHom.adjunction_homEquiv_symm_dinatural
     (smallEtaleModelDerivedEquivalence B S hS X) (smallEtaleDerivedTensor B S hS X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -103,3 +105,4 @@ theorem smallEtaleDerivedTensorSheafHomAdjunction_homEquiv_symm_dinatural
 end AlgebraicGeometry.Space
 
 end
+end Stacks

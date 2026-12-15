@@ -44,15 +44,17 @@ and of inverse images of modules are not unfolded in this file.
 * [Stacks Project, Tag 01OB](https://stacks.math.columbia.edu/tag/01OB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.PrivateChern.isQuasicoherentOnSite_pullbackModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
@@ -99,8 +101,8 @@ private theorem map_heq_map {C₁ C₂ : Type w} {D : Type*} [i₁ : Category.{w
   cases hf
   rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The comparison `φ : 𝐏(f^*ℰ) ⟶ 𝐏(ℰ)`**, as a morphism of algebraic spaces. -/
@@ -357,3 +359,4 @@ theorem exists_iso_projectiveBundlePullbackMap_twist :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

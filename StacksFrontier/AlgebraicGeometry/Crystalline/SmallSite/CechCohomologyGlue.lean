@@ -146,11 +146,11 @@ elsewhere in the library.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public section
 
@@ -211,7 +211,7 @@ namespace Crystalline
 
 /-! ### The cosimplicial object `D(•)` read in the site `𝒞^∧` -/
 
-variable (s : AffineCrystallineSituation.{u, v}) {ι : Type w}
+variable (s : Stacks.Crystalline.AffineCrystallineSituation.{u, v}) {ι : Type w}
   (g : MvPolynomial ι s.A →ₐ[s.A] s.C) (hg : Function.Surjective g)
 
 /-- **The cosimplicial object `D(0) → D(1) → ⋯` of [Stacks, Tag 07L4], read as a simplicial
@@ -219,66 +219,66 @@ object of the site `𝒞^∧`.**  Taking opposites turns the cosimplicial object
 `Crystalline.envelopeCosimplicial` of `Cris^∧(C/A)` into a simplicial object of
 `(Cris^∧(C/A))ᵒᵖ`, and `CategoryTheory.AsSmall.up` carries it into the small model
 `Crystalline.CompletedSmallSite` on which [Stacks, Tag 07JM] is run. -/
-def envelopeSimplicialSite : SimplicialObject (CompletedSmallSite.{u, v, max u w} s) :=
-  (envelopeCosimplicial s g hg).op ⋙ AsSmall.up
+def _root_.Stacks.Crystalline.envelopeSimplicialSite : SimplicialObject (Stacks.Crystalline.CompletedSmallSite.{u, v, max u w} s) :=
+  (Stacks.Crystalline.envelopeCosimplicial s g hg).op ⋙ AsSmall.up
 
 /-- The degree-`n` object of `Crystalline.envelopeSimplicialSite` is the envelope thickening
 `D(n)`, viewed in the small site. -/
 @[simp]
-lemma envelopeSimplicialSite_obj (n : SimplexCategoryᵒᵖ) :
-    (envelopeSimplicialSite s g hg).obj n =
-      AsSmall.up.obj (op (tensorPowerEnvelopeThickening s g hg n.unop.len).thickening) :=
+lemma _root_.Stacks.Crystalline.envelopeSimplicialSite_obj (n : SimplexCategoryᵒᵖ) :
+    (Stacks.Crystalline.envelopeSimplicialSite s g hg).obj n =
+      AsSmall.up.obj (op (Stacks.Crystalline.tensorPowerEnvelopeThickening s g hg n.unop.len).thickening) :=
   rfl
 
 /-- The fan of [Stacks, Tag 07L4] in degree `n`, with its apex spelled as the degree-`n` part of
 `Crystalline.envelopeSimplicialSite`.  This is `Crystalline.generatorPowerFan` with the apex
 written in the form the simplicial structure maps use, which is what lets the two be composed. -/
-def envelopeFan (n : SimplexCategoryᵒᵖ) :
-    Fan (fun _ : Fin (n.unop.len + 1) => generator s g hg) :=
-  Fan.mk ((envelopeSimplicialSite s g hg).obj n)
-    (fun j => (generatorPowerFan s g hg n.unop.len).proj j)
+def _root_.Stacks.Crystalline.envelopeFan (n : SimplexCategoryᵒᵖ) :
+    Fan (fun _ : Fin (n.unop.len + 1) => Stacks.Crystalline.generator s g hg) :=
+  Fan.mk ((Stacks.Crystalline.envelopeSimplicialSite s g hg).obj n)
+    (fun j => (Stacks.Crystalline.generatorPowerFan s g hg n.unop.len).proj j)
 
 /-- The `j`-th projection of `Crystalline.envelopeFan` is the `j`-th projection of
 `Crystalline.generatorPowerFan`. -/
 @[simp]
-lemma envelopeFan_proj (n : SimplexCategoryᵒᵖ) (j : Fin (n.unop.len + 1)) :
-    (envelopeFan s g hg n).proj j = (generatorPowerFan s g hg n.unop.len).proj j :=
+lemma _root_.Stacks.Crystalline.envelopeFan_proj (n : SimplexCategoryᵒᵖ) (j : Fin (n.unop.len + 1)) :
+    (Stacks.Crystalline.envelopeFan s g hg n).proj j = (Stacks.Crystalline.generatorPowerFan s g hg n.unop.len).proj j :=
   rfl
 
 /-- **The simplicial structure maps of `D(•)` in the site are characterised on the projections**:
 in `𝒞^∧` the map `D(n) ⟶ D(m)` induced by `φ : ⦋m⦌ ⟶ ⦋n⦌` followed by the `j`-th projection of
 `D(m)` is the `φ(j)`-th projection of `D(n)`.  This is
 `Crystalline.envelopeCosimplicial_coprojection_comp_map` with every opposite taken. -/
-lemma envelopeSimplicialSite_map_comp_proj {n m : SimplexCategoryᵒᵖ} (φ : n ⟶ m)
+lemma _root_.Stacks.Crystalline.envelopeSimplicialSite_map_comp_proj {n m : SimplexCategoryᵒᵖ} (φ : n ⟶ m)
     (j : Fin (m.unop.len + 1)) :
-    (envelopeSimplicialSite s g hg).map φ ≫ (envelopeFan s g hg m).proj j =
-      (envelopeFan s g hg n).proj (φ.unop.toOrderHom j) :=
+    (Stacks.Crystalline.envelopeSimplicialSite s g hg).map φ ≫ (Stacks.Crystalline.envelopeFan s g hg m).proj j =
+      (Stacks.Crystalline.envelopeFan s g hg n).proj (φ.unop.toOrderHom j) :=
   (congrArg ULift.up) <| Quiver.Hom.unop_inj <|
-    envelopeCosimplicial_coprojection_comp_map s g hg φ.unop j
+    Stacks.Crystalline.envelopeCosimplicial_coprojection_comp_map s g hg φ.unop j
 
 section Cech
 
 /-- `D(n)` is the `(n + 1)`-fold power of the generator, with the apex spelled as the degree-`n`
 part of `Crystalline.envelopeSimplicialSite`.  This is
 `Crystalline.isLimitGeneratorPowerFan`. -/
-def isLimitEnvelopeFan (n : SimplexCategoryᵒᵖ) : IsLimit (envelopeFan s g hg n) :=
-  isLimitGeneratorPowerFan s g hg n.unop.len
+def _root_.Stacks.Crystalline.isLimitEnvelopeFan (n : SimplexCategoryᵒᵖ) : IsLimit (Stacks.Crystalline.envelopeFan s g hg n) :=
+  Stacks.Crystalline.isLimitGeneratorPowerFan s g hg n.unop.len
 
 /-- **`D^{n + 1} ≅ D(n)` in the site `𝒞^∧`**, in degree `n`: the degree-`n` part of the
 simplicial object of powers of the generator, which is what the Čech complex of
 [Stacks, Tag 07JM] is built from, is the degree-`n` part of `D(•)`. -/
-def generatorPowerSimplicialIsoApp (n : SimplexCategoryᵒᵖ) :
-    (Stacks.Cohomology.powerSimplicial (generator s g hg)).obj n ≅
-      (envelopeSimplicialSite s g hg).obj n :=
-  generatorPowerIso s g hg n.unop.len
+def _root_.Stacks.Crystalline.generatorPowerSimplicialIsoApp (n : SimplexCategoryᵒᵖ) :
+    (Stacks.Cohomology.powerSimplicial (Stacks.Crystalline.generator s g hg)).obj n ≅
+      (Stacks.Crystalline.envelopeSimplicialSite s g hg).obj n :=
+  Stacks.Crystalline.generatorPowerIso s g hg n.unop.len
 
 /-- The isomorphism `Crystalline.generatorPowerSimplicialIsoApp` followed by the `j`-th projection
 of `D(n)` is the `j`-th projection of the product `D^{n + 1}`. -/
 @[simp]
-lemma generatorPowerSimplicialIsoApp_hom_comp_proj (n : SimplexCategoryᵒᵖ)
+lemma _root_.Stacks.Crystalline.generatorPowerSimplicialIsoApp_hom_comp_proj (n : SimplexCategoryᵒᵖ)
     (j : Fin (n.unop.len + 1)) :
-    (generatorPowerSimplicialIsoApp s g hg n).hom ≫ (envelopeFan s g hg n).proj j =
-      Pi.π (fun _ : Fin (n.unop.len + 1) => generator s g hg) j :=
+    (Stacks.Crystalline.generatorPowerSimplicialIsoApp s g hg n).hom ≫ (Stacks.Crystalline.envelopeFan s g hg n).proj j =
+      Pi.π (fun _ : Fin (n.unop.len + 1) => Stacks.Crystalline.generator s g hg) j :=
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ _
 
 /-- **The simplicial object of powers of the generator is `D(•)`.**  The isomorphisms
@@ -288,30 +288,30 @@ sides are determined by their projections to `D`, and on the `j`-th projection b
 
 This is the identification the match of the Čech complex of [Stacks, Tag 07JM] with the complex
 `M(0) → M(1) → ⋯` was waiting for; see the module docstring. -/
-def generatorPowerSimplicialIso :
-    Stacks.Cohomology.powerSimplicial (generator s g hg) ≅ envelopeSimplicialSite s g hg :=
-  NatIso.ofComponents (generatorPowerSimplicialIsoApp s g hg) (by
+def _root_.Stacks.Crystalline.generatorPowerSimplicialIso :
+    Stacks.Cohomology.powerSimplicial (Stacks.Crystalline.generator s g hg) ≅ Stacks.Crystalline.envelopeSimplicialSite s g hg :=
+  NatIso.ofComponents (Stacks.Crystalline.generatorPowerSimplicialIsoApp s g hg) (by
     intro n m φ
-    refine Fan.IsLimit.hom_ext (isLimitEnvelopeFan s g hg m) _ _ fun j => ?_
-    have hL : (Stacks.Cohomology.powerSimplicial (generator s g hg)).map φ ≫
-        ((generatorPowerSimplicialIsoApp s g hg m).hom ≫ (envelopeFan s g hg m).proj j) =
-        Pi.π (fun _ : Fin (n.unop.len + 1) => generator s g hg) (φ.unop.toOrderHom j) := by
-      rw [generatorPowerSimplicialIsoApp_hom_comp_proj,
+    refine Fan.IsLimit.hom_ext (Stacks.Crystalline.isLimitEnvelopeFan s g hg m) _ _ fun j => ?_
+    have hL : (Stacks.Cohomology.powerSimplicial (Stacks.Crystalline.generator s g hg)).map φ ≫
+        ((Stacks.Crystalline.generatorPowerSimplicialIsoApp s g hg m).hom ≫ (Stacks.Crystalline.envelopeFan s g hg m).proj j) =
+        Pi.π (fun _ : Fin (n.unop.len + 1) => Stacks.Crystalline.generator s g hg) (φ.unop.toOrderHom j) := by
+      rw [Stacks.Crystalline.generatorPowerSimplicialIsoApp_hom_comp_proj,
         Stacks.Cohomology.powerSimplicial_map_comp_π]
-    have hR : (generatorPowerSimplicialIsoApp s g hg n).hom ≫
-        ((envelopeSimplicialSite s g hg).map φ ≫ (envelopeFan s g hg m).proj j) =
-        Pi.π (fun _ : Fin (n.unop.len + 1) => generator s g hg) (φ.unop.toOrderHom j) := by
-      rw [envelopeSimplicialSite_map_comp_proj, generatorPowerSimplicialIsoApp_hom_comp_proj]
+    have hR : (Stacks.Crystalline.generatorPowerSimplicialIsoApp s g hg n).hom ≫
+        ((Stacks.Crystalline.envelopeSimplicialSite s g hg).map φ ≫ (Stacks.Crystalline.envelopeFan s g hg m).proj j) =
+        Pi.π (fun _ : Fin (n.unop.len + 1) => Stacks.Crystalline.generator s g hg) (φ.unop.toOrderHom j) := by
+      rw [Stacks.Crystalline.envelopeSimplicialSite_map_comp_proj, Stacks.Crystalline.generatorPowerSimplicialIsoApp_hom_comp_proj]
     exact ((Category.assoc _ _ _).trans hL).trans (((Category.assoc _ _ _).trans hR).symm))
 
 /-- `Crystalline.generatorPowerSimplicialIso` read as an isomorphism of cosimplicial objects of
 `(𝒞^∧)ᵒᵖ`, which is the shape in which an abelian presheaf is evaluated on it. -/
-def envelopeRightOpIso :
-    (Stacks.Cohomology.powerSimplicial (generator s g hg)).rightOp ≅
-      (envelopeSimplicialSite s g hg).rightOp :=
+def _root_.Stacks.Crystalline.envelopeRightOpIso :
+    (Stacks.Cohomology.powerSimplicial (Stacks.Crystalline.generator s g hg)).rightOp ≅
+      (Stacks.Crystalline.envelopeSimplicialSite s g hg).rightOp :=
   NatIso.ofComponents
-    (fun n => ((generatorPowerSimplicialIso s g hg).app (op n)).op.symm)
-    fun φ => Quiver.Hom.unop_inj ((generatorPowerSimplicialIso s g hg).inv.naturality φ.op).symm
+    (fun n => ((Stacks.Crystalline.generatorPowerSimplicialIso s g hg).app (op n)).op.symm)
+    fun φ => Quiver.Hom.unop_inj ((Stacks.Crystalline.generatorPowerSimplicialIso s g hg).inv.naturality φ.op).symm
 
 /-- **The Čech complex of [Stacks, Tag 07JM] is the alternating coface map complex of
 `[n] ↦ 𝓖(D(n))`.**  For an abelian presheaf `𝓖` on `Cris^∧(C/A)`, read as an abelian sheaf on the
@@ -325,28 +325,28 @@ of [Stacks, Tag 07JM] is the complex attached to the cosimplicial abelian group
 The degreewise statement is `Crystalline.powerCechComplexXIsoSections`; what is added here is the
 match of the differentials, which is the content of
 `Crystalline.generatorPowerSimplicialIso`. -/
-def powerCechComplexIsoEnvelopeCofaceComplex
-    (𝓖 : CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) :
-    Stacks.Cohomology.powerCechComplex (smallSheafOfPresheaf s 𝓖).obj (generator s g hg) ≅
+def _root_.Stacks.Crystalline.powerCechComplexIsoEnvelopeCofaceComplex
+    (𝓖 : Stacks.Crystalline.CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) :
+    Stacks.Cohomology.powerCechComplex (Stacks.Crystalline.smallSheafOfPresheaf s 𝓖).obj (Stacks.Crystalline.generator s g hg) ≅
       (AlgebraicTopology.alternatingCofaceMapComplex Ab.{max u v (max u w + 1)}).obj
-        (envelopeCosimplicial s g hg ⋙ 𝓖) :=
+        (Stacks.Crystalline.envelopeCosimplicial s g hg ⋙ 𝓖) :=
   (AlgebraicTopology.alternatingCofaceMapComplex Ab.{max u v (max u w + 1)}).mapIso
-    (Functor.isoWhiskerRight (envelopeRightOpIso s g hg) (smallSheafOfPresheaf s 𝓖).obj)
+    (Functor.isoWhiskerRight (Stacks.Crystalline.envelopeRightOpIso s g hg) (Stacks.Crystalline.smallSheafOfPresheaf s 𝓖).obj)
 
 /-- **The comparison of [Stacks, Tag 07JM] in cosimplicial form, named.**  The isomorphism of
 `H^n(𝒞^∧, 𝓖)` with the degree-`n` cohomology of `𝓖(D(0)) → 𝓖(D(1)) → ⋯`, as a `def`: the named
 comparison on the powers of the generator, followed by the identification of the two complexes.
 
 The existence statement is `nonempty_addEquiv_sheafH_homology_envelopeCofaceComplex` below. -/
-def addEquivSheafHHomologyEnvelopeCofaceComplex
-    (𝓖 : CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) (n : ℕ) :
-    Sheaf.H (smallSheafOfPresheaf s 𝓖) n ≃+
+def _root_.Stacks.Crystalline.addEquivSheafHHomologyEnvelopeCofaceComplex
+    (𝓖 : Stacks.Crystalline.CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) (n : ℕ) :
+    Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf s 𝓖) n ≃+
       ((AlgebraicTopology.alternatingCofaceMapComplex Ab.{max u v (max u w + 1)}).obj
-        (envelopeCosimplicial s g hg ⋙ 𝓖)).homology n :=
-  (addEquivSheafHHomologyPowerCechComplexGenerator s g hg (smallSheafOfPresheaf s 𝓖) n).trans
+        (Stacks.Crystalline.envelopeCosimplicial s g hg ⋙ 𝓖)).homology n :=
+  (Stacks.Crystalline.addEquivSheafHHomologyPowerCechComplexGenerator s g hg (Stacks.Crystalline.smallSheafOfPresheaf s 𝓖) n).trans
     ((HomologicalComplex.homologyFunctor Ab.{max u v (max u w + 1)}
       (ComplexShape.up ℕ) n).mapIso
-        (powerCechComplexIsoEnvelopeCofaceComplex s g hg 𝓖)).addCommGroupIsoToAddEquiv
+        (Stacks.Crystalline.powerCechComplexIsoEnvelopeCofaceComplex s g hg 𝓖)).addCommGroupIsoToAddEquiv
 
 /-- **[Stacks, Tag 07JM] on the completed affine crystalline site, in cosimplicial form.**  For
 an abelian presheaf `𝓖` on `Cris^∧(C/A)` the cohomology `H^n(𝒞^∧, 𝓖)` is the degree-`n`
@@ -357,12 +357,12 @@ This is `Crystalline.nonempty_addEquiv_sheafH_homology_powerCechComplex_generato
 powers of the generator replaced by the objects `D(n)` and their cosimplicial structure.
 
 The comparison is `Crystalline.addEquivSheafHHomologyEnvelopeCofaceComplex` below. -/
-theorem nonempty_addEquiv_sheafH_homology_envelopeCofaceComplex
-    (𝓖 : CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) (n : ℕ) :
-    Nonempty (Sheaf.H (smallSheafOfPresheaf s 𝓖) n ≃+
+theorem _root_.Stacks.Crystalline.nonempty_addEquiv_sheafH_homology_envelopeCofaceComplex
+    (𝓖 : Stacks.Crystalline.CompletedCrystallineThickening.{u, v, max u w} s ⥤ Ab.{max u v (max u w + 1)}) (n : ℕ) :
+    Nonempty (Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf s 𝓖) n ≃+
       ((AlgebraicTopology.alternatingCofaceMapComplex Ab.{max u v (max u w + 1)}).obj
-        (envelopeCosimplicial s g hg ⋙ 𝓖)).homology n) :=
-  ⟨addEquivSheafHHomologyEnvelopeCofaceComplex s g hg 𝓖 n⟩
+        (Stacks.Crystalline.envelopeCosimplicial s g hg ⋙ 𝓖)).homology n) :=
+  ⟨Stacks.Crystalline.addEquivSheafHHomologyEnvelopeCofaceComplex s g hg 𝓖 n⟩
 
 end Cech
 
@@ -378,22 +378,22 @@ order to turn the vanishing `R^p g_* = 0` into the Leray comparison
 
 It is the general `Stacks.Sites.cocontinuousGlobalSectionsIso` instantiated at the
 functor of [Stacks, Tag 07JL]; no property of the crystalline categories is used. -/
-def gammaCompAbelianSheafPushforwardIso :
-    abelianSheafPushforward.{u, v, w} s ⋙
-        Sheaf.Γ (⊥ : GrothendieckTopology (CompletedCrystallineThickening.{u, v, w} s)ᵒᵖ)
+def _root_.Stacks.Crystalline.gammaCompAbelianSheafPushforwardIso :
+    Stacks.Crystalline.abelianSheafPushforward.{u, v, w} s ⋙
+        Sheaf.Γ (⊥ : GrothendieckTopology (Stacks.Crystalline.CompletedCrystallineThickening.{u, v, w} s)ᵒᵖ)
           Ab.{max u v (w + 1)} ≅
-      Sheaf.Γ (⊥ : GrothendieckTopology (CrystallineThickening.{u, v, w} s)ᵒᵖ)
+      Sheaf.Γ (⊥ : GrothendieckTopology (Stacks.Crystalline.CrystallineThickening.{u, v, w} s)ᵒᵖ)
         Ab.{max u v (w + 1)} :=
   Stacks.Sites.cocontinuousGlobalSectionsIso _ _ _ _
 
 /-- **The inverse image of [Stacks, Tag 07JL] carries the constant abelian sheaf of `𝒞^∧` to the
 constant abelian sheaf of `𝒞`.**  This is the statement to which uniqueness of right adjoints
 reduces `gammaCompAbelianSheafPushforwardIso`; here it is deduced from it. -/
-def constantSheafCompRestrictionIso :
-    constantSheaf (⊥ : GrothendieckTopology (CompletedCrystallineThickening.{u, v, w} s)ᵒᵖ)
+def _root_.Stacks.Crystalline.constantSheafCompRestrictionIso :
+    constantSheaf (⊥ : GrothendieckTopology (Stacks.Crystalline.CompletedCrystallineThickening.{u, v, w} s)ᵒᵖ)
           Ab.{max u v (w + 1)} ⋙
-        (crystallineToCompleted s).op.sheafPushforwardContinuous Ab.{max u v (w + 1)} ⊥ ⊥ ≅
-      constantSheaf (⊥ : GrothendieckTopology (CrystallineThickening.{u, v, w} s)ᵒᵖ)
+        (Stacks.Crystalline.crystallineToCompleted s).op.sheafPushforwardContinuous Ab.{max u v (w + 1)} ⊥ ⊥ ≅
+      constantSheaf (⊥ : GrothendieckTopology (Stacks.Crystalline.CrystallineThickening.{u, v, w} s)ᵒᵖ)
         Ab.{max u v (w + 1)} :=
   Stacks.ConstantSheaf.constantSheafCompRestrictionIsoCocontinuous _ _ _ _
 
@@ -405,8 +405,8 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 open Crystalline
 
-variable (S : GlobalCrystallineSituation.{u}) (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
-  [WholeSpacePresentation S hp]
+variable (S : Stacks.Crystalline.GlobalCrystallineSituation.{u}) (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
+  [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.WholeSpacePresentation S hp]
   [IsAffine S.X] [IsAffine S.S.scheme]
 
 /-- **The presheaf `B ↦ lim_e F(B/(p)^{N + e})` on `Cris^∧(C/A)`** attached to an abelian
@@ -419,20 +419,20 @@ This is the presheaf whose values on the objects `D(n)` are the terms `M(n)` of
 [Stacks, Tag 07JN], by `sectionsComplex_wholeSpaceSystem_eq`.  The source identifies it with the
 direct image `g_* F` of [Stacks, Tag 07JL]; that identification is not available here, and is the
 one step of [Stacks, Tag 07JN] this file does not supply — see the module docstring. -/
-def levelLimitSections (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    CompletedCrystallineThickening.{u, u, u} (affineSituation S hp) ⥤ AddCommGrpCat.{u + 1} :=
-  Functor.curryObj (levelFunctor (affineSituation S hp)) ⋙
-    (Functor.whiskeringRight ℕᵒᵖ _ _).obj (affineSections S hp F) ⋙ lim
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
+    Stacks.Crystalline.CompletedCrystallineThickening.{u, u, u} (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp) ⥤ AddCommGrpCat.{u + 1} :=
+  Functor.curryObj (Stacks.Crystalline.levelFunctor (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)) ⋙
+    (Functor.whiskeringRight ℕᵒᵖ _ _).obj (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineSections S hp F) ⋙ lim
 
-omit [WholeSpacePresentation S hp] in
+omit [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.WholeSpacePresentation S hp] in
 /-- The value of `levelLimitSections` at a completed thickening `B` is the limit over `e` of the
 sections of `F` on the finite levels of `B`. -/
 @[simp]
-lemma levelLimitSections_obj (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
-    (B : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)) :
-    (levelLimitSections S hp F).obj B =
-      limit ((Functor.curryObj (levelFunctor (affineSituation S hp))).obj B ⋙
-        affineSections S hp F) :=
+lemma _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections_obj (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+    (B : Stacks.Crystalline.CompletedCrystallineThickening.{u, u, u} (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F).obj B =
+      limit ((Functor.curryObj (Stacks.Crystalline.levelFunctor (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp))).obj B ⋙
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.affineSections S hp F) :=
   rfl
 
 /-- **The complex `M(0) → M(1) → M(2) → ⋯` of the system `(X, T(n)_e, δ(n))` is the complex of
@@ -440,12 +440,12 @@ the cosimplicial abelian group `[n] ↦ (lim_e F(B/(p)^{N + e}))(D(n))`.**  Both
 alternating coface map complex of the same cosimplicial abelian group, so the identification is
 definitional: the system `(X, T(n)_e, δ(n))` is by construction the finite levels of `D(•)`
 carried across the affine-to-global equivalence. -/
-theorem sectionsComplex_wholeSpaceSystem_eq
-    (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    sectionsComplex (wholeSpaceSystem S hp) F =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex_wholeSpaceSystem_eq
+    (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F =
       (AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat.{u + 1}).obj
-        (envelopeCosimplicial (affineSituation S hp) (wholeSpacePresentation S hp)
-          (wholeSpacePresentation_surjective S hp) ⋙ levelLimitSections S hp F) :=
+        (Stacks.Crystalline.envelopeCosimplicial (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation S hp)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation_surjective S hp) ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F) :=
   rfl
 
 section Cech
@@ -458,14 +458,14 @@ This is the second of the two interfaces of this file, and it is exactly what wa
 degreewise identification of the terms was `Crystalline.powerCechComplexXIsoSections`, and the
 differentials are matched by `Crystalline.generatorPowerSimplicialIso` through
 `Crystalline.powerCechComplexIsoEnvelopeCofaceComplex`. -/
-def sectionsComplexIsoPowerCechComplex (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    sectionsComplex (wholeSpaceSystem S hp) F ≅
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplexIsoPowerCechComplex (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F ≅
       Stacks.Cohomology.powerCechComplex
-        (smallSheafOfPresheaf (affineSituation S hp) (levelLimitSections S hp F)).obj
-        (generator (affineSituation S hp) (wholeSpacePresentation S hp)
-          (wholeSpacePresentation_surjective S hp)) :=
-  (powerCechComplexIsoEnvelopeCofaceComplex (affineSituation S hp) (wholeSpacePresentation S hp)
-    (wholeSpacePresentation_surjective S hp) (levelLimitSections S hp F)).symm
+        (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F)).obj
+        (Stacks.Crystalline.generator (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation S hp)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation_surjective S hp)) :=
+  (Stacks.Crystalline.powerCechComplexIsoEnvelopeCofaceComplex (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation S hp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation_surjective S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F)).symm
 
 /-- **The comparison of `M(0) → M(1) → M(2) → ⋯` with the cohomology of the completed site,
 named.**  The isomorphism
@@ -478,14 +478,14 @@ as a `def`: it is `addEquivSheafHHomologyEnvelopeCofaceComplex` at the canonical
 This is the half of [Stacks, Tag 07JN] that the library proves, and naming it is what lets the
 whole tag's comparison be assembled as a *map* rather than asserted to exist; see
 `computesCohomologyMapsWholeSpaceSystem`. -/
-def addEquivSheafHHomologySectionsComplex
-    (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (n : ℕ) :
-    Sheaf.H (smallSheafOfPresheaf (affineSituation S hp)
-        (levelLimitSections S hp F)) n ≃+
-      (sectionsComplex (wholeSpaceSystem S hp) F).homology n :=
-  addEquivSheafHHomologyEnvelopeCofaceComplex (affineSituation S hp)
-    (wholeSpacePresentation S hp) (wholeSpacePresentation_surjective S hp)
-    (levelLimitSections S hp F) n
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.addEquivSheafHHomologySectionsComplex
+    (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (n : ℕ) :
+    Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F)) n ≃+
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F).homology n :=
+  Stacks.Crystalline.addEquivSheafHHomologyEnvelopeCofaceComplex (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation S hp) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpacePresentation_surjective S hp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F) n
 
 /-- **`M(0) → M(1) → M(2) → ⋯` computes the cohomology of the completed site.**  For every `n`
 the degree-`n` cohomology of the complex `M(0) → M(1) → ⋯` of the system `(X, T(n)_e, δ(n))` is
@@ -497,12 +497,12 @@ This is [Stacks, Tag 07JM] run on `Cris^∧(C/A)` — where the generator `D` of
 `H^n(Cris(X/S), F)`, which is `IsCompletedSiteComparison` below.
 
 The comparison is named: `addEquivSheafHHomologySectionsComplex` below. -/
-theorem nonempty_addEquiv_sheafH_homology_sectionsComplex
-    (F : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (n : ℕ) :
-    Nonempty (Sheaf.H (smallSheafOfPresheaf (affineSituation S hp)
-        (levelLimitSections S hp F)) n ≃+
-      (sectionsComplex (wholeSpaceSystem S hp) F).homology n) :=
-  ⟨addEquivSheafHHomologySectionsComplex S hp F n⟩
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.nonempty_addEquiv_sheafH_homology_sectionsComplex
+    (F : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (n : ℕ) :
+    Nonempty (Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F)) n ≃+
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F).homology n) :=
+  ⟨Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.addEquivSheafHHomologySectionsComplex S hp F n⟩
 
 /-- **The one step of [Stacks, Tag 07JN] that is not available**, as an explicit hypothesis: the
 cohomology of the completed site `𝒞^∧` with coefficients in the presheaf
@@ -513,9 +513,9 @@ The source proves this by combining [Stacks, Tag 07JK], the Leray degeneration a
 and whose vanishing input comes from hypothesis (2) of [Stacks, Tag 07JN] — and the computation
 of the direct image of [Stacks, Tag 07JL] as the limit over the finite levels.  It is the last of
 these that is blocked; see the module docstring for the `private` declarations involved. -/
-def IsCompletedSiteComparison (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) : Prop :=
-  ∀ j : ℕ, Nonempty (Sheaf.H (smallSheafOfPresheaf (affineSituation S hp)
-    (levelLimitSections S hp F.obj)) j ≃+ cohomology S F j)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparison (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) : Prop :=
+  ∀ j : ℕ, Nonempty (Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F.obj)) j ≃+ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cohomology S F j)
 
 /-- **[Stacks, Tag 07JN] for the system `(X, T(n)_e, δ(n))`, conditional on
 `IsCompletedSiteComparison`.**  Granted the comparison of the cohomology of the completed site
@@ -531,12 +531,12 @@ vanishing `R^p g_* = 0`, and so do not appear here.
 The comparison of the conclusion is named, and it is not an arbitrary one:
 `computesCohomologyMapsWholeSpaceSystem` builds it out of a named comparison for the missing
 step and the named half the library proves. -/
-theorem computesCohomology_wholeSpaceSystem
-    (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    (h : IsCompletedSiteComparison S hp F) :
-    ComputesCohomology (wholeSpaceSystem S hp) F := fun j => by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.computesCohomology_wholeSpaceSystem
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    (h : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparison S hp F) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ComputesCohomology (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F := fun j => by
   obtain ⟨c⟩ := h j
-  exact ⟨((addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.trans c).toAddCommGrpIso⟩
+  exact ⟨((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.trans c).toAddCommGrpIso⟩
 
 /-! ### The missing step of [Stacks, Tag 07JN] with its comparison map named -/
 
@@ -550,9 +550,9 @@ one in each degree.
 `IsCompletedSiteComparison` asserts that the two groups are *isomorphic* in each degree, which
 names no map; a term of this type is a named map, and `IsCompletedSiteComparisonVia` is the
 assertion about it that the step amounts to. -/
-abbrev IsCompletedSiteComparisonMaps (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) :=
-  ∀ j : ℕ, Sheaf.H (smallSheafOfPresheaf (affineSituation S hp)
-    (levelLimitSections S hp F.obj)) j →+ cohomology S F j
+abbrev _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) :=
+  ∀ j : ℕ, Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F.obj)) j →+ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cohomology S F j
 
 /-- **The missing step of [Stacks, Tag 07JN] *via* a named comparison**: the carried family `c`
 is bijective in every degree.
@@ -560,40 +560,40 @@ is bijective in every degree.
 By `isCompletedSiteComparison_iff_exists_isCompletedSiteComparisonVia` this is, as a statement
 about `F`, exactly `IsCompletedSiteComparison`; what it adds is a name for the comparison, which
 an existence statement about isomorphisms cannot supply. -/
-def IsCompletedSiteComparisonVia (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    (c : IsCompletedSiteComparisonMaps S hp F) : Prop :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    (c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F) : Prop :=
   ∀ j : ℕ, Function.Bijective (c j)
 
 /-- The isomorphism of degree `j` named by a bijective comparison family. -/
-noncomputable def IsCompletedSiteComparisonVia.equiv
-    {S : GlobalCrystallineSituation.{u}} {hp : IsNilpotent (S.p : Γ(S.X, ⊤))}
-    [IsAffine S.X] [IsAffine S.S.scheme] {F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}}
-    {c : IsCompletedSiteComparisonMaps S hp F} (hc : IsCompletedSiteComparisonVia S hp F c)
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia.equiv
+    {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} {hp : IsNilpotent (S.p : Γ(S.X, ⊤))}
+    [IsAffine S.X] [IsAffine S.S.scheme] {F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}}
+    {c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F} (hc : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia S hp F c)
     (j : ℕ) :
-    Sheaf.H (smallSheafOfPresheaf (affineSituation S hp)
-      (levelLimitSections S hp F.obj)) j ≃+ cohomology S F j :=
+    Sheaf.H (Stacks.Crystalline.smallSheafOfPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.affineSituation S hp)
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelLimitSections S hp F.obj)) j ≃+ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cohomology S F j :=
   AddEquiv.ofBijective (c j) (hc j)
 
-omit [WholeSpacePresentation S hp] in
+omit [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.WholeSpacePresentation S hp] in
 /-- **A named bijective comparison gives the missing step of [Stacks, Tag 07JN]**: forget the
 map and keep the isomorphism. -/
-theorem isCompletedSiteComparison_of_via
-    (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    {c : IsCompletedSiteComparisonMaps S hp F} (hc : IsCompletedSiteComparisonVia S hp F c) :
-    IsCompletedSiteComparison S hp F :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isCompletedSiteComparison_of_via
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    {c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F} (hc : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia S hp F c) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparison S hp F :=
   fun j => ⟨hc.equiv j⟩
 
-omit [WholeSpacePresentation S hp] in
+omit [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.WholeSpacePresentation S hp] in
 /-- **The missing step of [Stacks, Tag 07JN] is exactly the existence of a named bijective
 comparison.**  So passing to the named shape neither weakens nor strengthens the statement about
 `F`; it only gives the comparison a name, and a statement about a *given* map can be discharged
 only by a named one. -/
-theorem isCompletedSiteComparison_iff_exists_isCompletedSiteComparisonVia
-    (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) :
-    IsCompletedSiteComparison S hp F ↔
-      ∃ c : IsCompletedSiteComparisonMaps S hp F, IsCompletedSiteComparisonVia S hp F c :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isCompletedSiteComparison_iff_exists_isCompletedSiteComparisonVia
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparison S hp F ↔
+      ∃ c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia S hp F c :=
   ⟨fun h => ⟨fun j => (h j).some.toAddMonoidHom, fun j => (h j).some.bijective⟩,
-    fun ⟨_, hc⟩ => isCompletedSiteComparison_of_via S hp F hc⟩
+    fun ⟨_, hc⟩ => Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isCompletedSiteComparison_of_via S hp F hc⟩
 
 /-- **The comparison of the conclusion of [Stacks, Tag 07JN], as a map.**  Given a named
 comparison `c` for the one step the library does not prove, this is the comparison
@@ -607,28 +607,28 @@ This is the point of naming the chain.  `computesCohomology_wholeSpaceSystem` pr
 `Nonempty`, so the isomorphism it asserts is no particular map and cannot be compared with any
 given one; this is a map, and `computesCohomologyVia_computesCohomologyMapsWholeSpaceSystem`
 says it is invertible exactly when `c` is. -/
-noncomputable def computesCohomologyMapsWholeSpaceSystem
-    (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    (c : IsCompletedSiteComparisonMaps S hp F) (j : ℕ) :
-    (sectionsComplex (wholeSpaceSystem S hp) F.obj).homology j ⟶
-      (cohomologyFunctor S j).obj F :=
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.computesCohomologyMapsWholeSpaceSystem
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    (c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F) (j : ℕ) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F.obj).homology j ⟶
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cohomologyFunctor S j).obj F :=
   AddCommGrpCat.ofHom
-    ((c j).comp (addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.toAddMonoidHom)
+    ((c j).comp (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.toAddMonoidHom)
 
 /-- **The named comparison of the conclusion of [Stacks, Tag 07JN] is invertible as soon as the
 named comparison of the missing step is.**  This is the composition step that a `Nonempty`
 destroys: the two factors are named, so the composite is a named map, and its invertibility
 follows from theirs. -/
-theorem isIso_computesCohomologyMapsWholeSpaceSystem
-    (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    {c : IsCompletedSiteComparisonMaps S hp F} (hc : IsCompletedSiteComparisonVia S hp F c)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isIso_computesCohomologyMapsWholeSpaceSystem
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    {c : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonMaps S hp F} (hc : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsCompletedSiteComparisonVia S hp F c)
     (j : ℕ) :
-    IsIso (computesCohomologyMapsWholeSpaceSystem S hp F c j) := by
-  let e : (sectionsComplex (wholeSpaceSystem S hp) F.obj).homology j ≅
-      (cohomologyFunctor S j).obj F :=
-    ((addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.trans
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.computesCohomologyMapsWholeSpaceSystem S hp F c j) := by
+  let e : (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp) F.obj).homology j ≅
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cohomologyFunctor S j).obj F :=
+    ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.addEquivSheafHHomologySectionsComplex S hp F.obj j).symm.trans
       (hc.equiv j)).toAddCommGrpIso
-  have he : computesCohomologyMapsWholeSpaceSystem S hp F c j = e.hom := rfl
+  have he : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.computesCohomologyMapsWholeSpaceSystem S hp F c j = e.hom := rfl
   rw [he]
   infer_instance
 

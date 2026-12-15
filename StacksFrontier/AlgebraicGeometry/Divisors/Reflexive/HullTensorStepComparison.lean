@@ -183,8 +183,8 @@ theorem mulSectionHom_comp_tensorSheafMap {F : SheafOfModules.{u} (structureShea
 
 section Hull
 
-open AlgebraicGeometry.CoherentReflexive (ordinaryTensor tensorObj unitObj unitTensorObj)
-open _root_.AlgebraicGeometry (hullReflection)
+open _root_.Stacks.AlgebraicGeometry.CoherentReflexive (ordinaryTensor tensorObj unitObj unitTensorObj)
+open _root_.Stacks.AlgebraicGeometry (hullReflection)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules)
 open Stacks.AlgebraicGeometry.ReflexiveModules (reflexiveHull toDoubleDual reflexiveHullFunctor)
 

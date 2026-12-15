@@ -44,13 +44,15 @@ than as an equality of object properties.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]
 
@@ -83,16 +85,16 @@ instance isClosedUnderCokernels_inverseImage (P : ObjectProperty D) [P.IsClosedU
 All five conditions of [Stacks, Tag 0754] pull back: containing zero, strict fullness and
 closure under extensions are Mathlib instances, and closure under kernels and cokernels are
 `isClosedUnderKernels_inverseImage` and `isClosedUnderCokernels_inverseImage`. -/
-instance isWeakSerreClass_inverseImage (P : ObjectProperty D) [P.IsWeakSerreClass]
+instance isWeakSerreClass_inverseImage (P : ObjectProperty D) [(IsWeakSerreClass P)]
     (F : C ⥤ D) [F.PreservesZeroMorphisms] [PreservesFiniteLimits F]
-    [PreservesFiniteColimits F] : (P.inverseImage F).IsWeakSerreClass where
+    [PreservesFiniteColimits F] : (IsWeakSerreClass (P.inverseImage F)) where
 
 /-- **A class corresponding pointwise to a weak Serre class across an exact functor is a weak
 Serre class.** This is `isWeakSerreClass_inverseImage` with the inverse image presented by the
 `iff` that identifies it. -/
 theorem isWeakSerreClass_of_iff {P : ObjectProperty C} (Q : ObjectProperty D)
-    [Q.IsWeakSerreClass] (F : C ⥤ D) [F.PreservesZeroMorphisms] [PreservesFiniteLimits F]
-    [PreservesFiniteColimits F] (h : ∀ A : C, P A ↔ Q (F.obj A)) : P.IsWeakSerreClass := by
+    [(IsWeakSerreClass Q)] (F : C ⥤ D) [F.PreservesZeroMorphisms] [PreservesFiniteLimits F]
+    [PreservesFiniteColimits F] (h : ∀ A : C, P A ↔ Q (F.obj A)) : (IsWeakSerreClass P) := by
   have hPQ : P = Q.inverseImage F := funext fun A ↦ propext (h A)
   subst hPQ
   infer_instance
@@ -100,3 +102,4 @@ theorem isWeakSerreClass_of_iff {P : ObjectProperty C} (Q : ObjectProperty D)
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

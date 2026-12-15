@@ -118,11 +118,11 @@ proper projection, the invertible twist, the pullback stability of the tautologi
 the finite local freeness of its kernel and the value of that kernel's rank, and the section
 over a nonempty open — is built here out of what is in the library. -/
 theorem exists_modification_hasInvertibleFiltration_of_epi
-    (hepi : ∀ (Y : Scheme.{u}) [IsIntegral Y] (F : Y.Modules) [F.IsQuasicoherent]
+    (hepi : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (F : Y.Modules) [F.IsQuasicoherent]
       (hqcF : IsQuasicoherentPieces F), Epi (tautologicalMap F hqcF))
-    (r : ℕ) (X : Scheme.{u}) [IsIntegral X] (E : X.Modules)
+    (r : ℕ) (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), IsModification f ∧
+    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), AlgebraicGeometry.IsModification f ∧
       HasInvertibleFiltration X' ((Scheme.Modules.pullback f).obj E) r := by
   refine exists_modification_hasInvertibleFiltration ?_ r X E hE
   intro Y _ F m hF

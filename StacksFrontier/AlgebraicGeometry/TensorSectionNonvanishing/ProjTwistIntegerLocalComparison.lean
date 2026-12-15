@@ -144,7 +144,7 @@ variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
 
 /-- The degree-`k` component of an element of `⨁_{n ∈ ℤ} Γ(X, ℱ(n))`. -/
 def degreeComponent (k : ℤ) :
-    twistedGlobalSections 𝒮 F →+ twistedSectionsComponent 𝒮 F k :=
+    ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F →+ twistedSectionsComponent 𝒮 F k :=
   (DirectSum.component ℤ ℤ (fun m : ℤ => twistedSectionsComponent 𝒮 F m) k).toAddMonoidHom
 
 /-- The degree-`k` component of the image of `s ∈ Γ(X, ℱ(k))` in the direct sum is `s`. -/
@@ -154,13 +154,13 @@ def degreeComponent (k : ℤ) :
   DirectSum.of_eq_same k s
 
 /-- An element of the degree-`k` grading piece is the image of a section in `Γ(X, ℱ(k))`. -/
-private theorem exists_of_mem_grading {k : ℤ} {x : twistedGlobalSections 𝒮 F}
+private theorem exists_of_mem_grading {k : ℤ} {x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F}
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F k) :
     ∃ s : twistedSectionsComponent 𝒮 F k,
       x = DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) k s :=
   (DirectSum.mem_rangeGrading ℤ (fun m : ℤ => twistedSectionsComponent 𝒮 F m) k x).mp hx
 
-variable [Module S (twistedGlobalSections 𝒮 F)]
+variable [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
 
 /-- **The degree-`j` component of `r • x` for `x` homogeneous of degree `n`**: it is the global
 sections of the morphism `ℱ(n) ⟶ ℱ(j)` that multiplication by the homogeneous `r` induces. This
@@ -170,7 +170,7 @@ theorem degreeComponent_smul_of (hsmul : IsTwistedSectionsSMul 𝒮 F) {i : ℕ}
     (hr : r ∈ 𝒮 i) (hj : (i : ℤ) + n = j) (s : twistedSectionsComponent 𝒮 F n) :
     degreeComponent 𝒮 F j
         (r • (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) n s :
-          twistedGlobalSections 𝒮 F)) =
+          ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       (twistSheafScalarMap 𝒮 F i n j hj ⟨r, hr⟩).val.app (op ⊤) s := by
   subst hj
   rw [hsmul i n ⟨r, hr⟩ s, degreeComponent_of]
@@ -183,7 +183,7 @@ rather than off the `SetLike.GradedSMul` instance, which is stated for the shift
 theorem smul_of_mem_grading (hsmul : IsTwistedSectionsSMul 𝒮 F) {i : ℕ} {n j : ℤ} {r : S}
     (hr : r ∈ 𝒮 i) (hj : (i : ℤ) + n = j) (s : twistedSectionsComponent 𝒮 F n) :
     r • (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) n s :
-        twistedGlobalSections 𝒮 F) ∈ twistedGlobalSectionsGrading 𝒮 F j := by
+        ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) ∈ twistedGlobalSectionsGrading 𝒮 F j := by
   subst hj
   rw [hsmul i n ⟨r, hr⟩ s]
   exact (DirectSum.mem_rangeGrading ℤ (fun m : ℤ => twistedSectionsComponent 𝒮 F m) _ _).mpr
@@ -195,12 +195,12 @@ the twists, applied to the restriction of `x`. -/
 theorem restrict_degreeComponent_smul (hsmul : IsTwistedSectionsSMul 𝒮 F) {i : ℕ} {n j : ℤ}
     {r : S} (hr : r ∈ 𝒮 i) (hj : (i : ℤ) + n = j) (s : twistedSectionsComponent 𝒮 F n)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} :
-    (twistSheafOfModules 𝒮 F j).val.map (homOfLE (le_top : W ≤ ⊤)).op
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F j).val.map (homOfLE (le_top : W ≤ ⊤)).op
         (degreeComponent 𝒮 F j
           (r • (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) n s :
-            twistedGlobalSections 𝒮 F))) =
+            ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F))) =
       (twistSheafScalarMap 𝒮 F i n j hj ⟨r, hr⟩).val.app (op W)
-        ((twistSheafOfModules 𝒮 F n).val.map (homOfLE (le_top : W ≤ ⊤)).op s) := by
+        ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F n).val.map (homOfLE (le_top : W ≤ ⊤)).op s) := by
   rw [degreeComponent_smul_of 𝒮 F hsmul hr hj s]
   exact (PresheafOfModules.naturality_apply
     (twistSheafScalarMap 𝒮 F i n j hj ⟨r, hr⟩).val (homOfLE (le_top : W ≤ ⊤)).op s).symm
@@ -218,10 +218,10 @@ variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
 to the degree-zero localization. -/
 def numerSection (hf : f ∈ 𝒮 d) (n : ℕ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) :
-    twistedGlobalSections 𝒮 F →+ F.val.obj (op W) :=
+    ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F →+ F.val.obj (op W) :=
   AddMonoidHom.mk'
     (fun x => divTriv 𝒮 F hf n hW
-      ((twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op
+      ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op
         (degreeComponent 𝒮 F ((n * d : ℕ) : ℤ) x)))
     (fun x y => by
       simp only [map_add]
@@ -231,9 +231,9 @@ def numerSection (hf : f ∈ 𝒮 d) (n : ℕ) {W : Opens (ProjectiveSpectrum.to
 component. -/
 theorem mulTrivSection_numerSection (hf : f ∈ 𝒮 d) (n : ℕ)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (x : twistedGlobalSections 𝒮 F) :
+    (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) :
     mulTrivSection 𝒮 hf (n : ℤ) F hW (numerSection 𝒮 F hf n hW x) =
-      (twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op
         (degreeComponent 𝒮 F ((n * d : ℕ) : ℤ) x) :=
   mulTrivSection_divTriv 𝒮 F hf n hW _
 
@@ -244,16 +244,16 @@ private theorem mulTrivSection_numerSection_of (hf : f ∈ 𝒮 d) (n : ℕ)
     (s : twistedSectionsComponent 𝒮 F ((n * d : ℕ) : ℤ)) :
     mulTrivSection 𝒮 hf (n : ℤ) F hW (numerSection 𝒮 F hf n hW
         (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((n * d : ℕ) : ℤ) s)) =
-      (twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op s := by
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE (le_top : W ≤ ⊤)).op s := by
   rw [mulTrivSection_numerSection, degreeComponent_of]
 
-variable [Module S (twistedGlobalSections 𝒮 F)]
+variable [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
 
 /-- **The numerator maps are compatible with multiplying numerator and denominator by `f`**:
 this is what makes them descend to the degree-zero localization. -/
 theorem numerSection_pow_smul (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (n k : ℕ)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (x : twistedGlobalSections 𝒮 F)
+    (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ)) :
     numerSection 𝒮 F hf (n + k) hW (f ^ k • x) = numerSection 𝒮 F hf n hW x := by
   obtain ⟨s, rfl⟩ := exists_of_mem_grading 𝒮 F hx
@@ -275,14 +275,14 @@ end Numerator
 section ChartLift
 
 variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
-  [Module S (twistedGlobalSections 𝒮 F)]
+  [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
 
 /-- **The numerator maps are semilinear** over the comparison map
 `A₍f₎ → Γ(D₊(f), 𝒪)`: acting by a homogeneous `r` of degree `m d` on a numerator of degree
 `n d` and then dividing by `f ^ (m + n)` is multiplication by the degree-zero fraction
 `r / f ^ m`. -/
 theorem numerSection_smul (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (m n : ℕ) (r : S)
-    (x : twistedGlobalSections 𝒮 F) (hr : r ∈ 𝒮 (m • d))
+    (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) (hr : r ∈ 𝒮 (m • d))
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ)) :
     numerSection 𝒮 F hf (m + n) (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f)) (r • x) =
       (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom
@@ -324,9 +324,9 @@ def chartLift (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) :
 degree `n d` goes to the restriction of `x` divided by `f ^ n`. -/
 theorem chartLift_fraction (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d)
     (z : GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f)
-    (n : ℕ) (x : twistedGlobalSections 𝒮 F)
+    (n : ℕ) (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ))
-    (hz : (z : LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+    (hz : (z : LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     chartLift 𝒮 F hsmul hf z =
       numerSection 𝒮 F hf n (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f)) x :=
@@ -351,28 +351,28 @@ end ChartLift
 section ChartHom
 
 variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
-  [Module S (twistedGlobalSections 𝒮 F)]
+  [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
   [SetLike.GradedSMul 𝒮 (twistedGlobalSectionsGrading 𝒮 F)]
 
 /-- The chart comparison, read on the sections of `M̃` over `D₊(f)` through the standard-open
 identification with `M₍f₎`. -/
 def chartAddHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 < d) :
-    (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒮 f)) →+
       F.val.obj (op (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
   (chartLift 𝒮 F hsmul hf).comp
-    (associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
       hf hd).toLinearMap.toAddMonoidHom
 
 /-- The chart comparison is semilinear over the comparison map `A₍f₎ → Γ(D₊(f), 𝒪)`. -/
 theorem chartAddHom_smul (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
     (a : HomogeneousLocalization.Away 𝒮 f)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
     chartAddHom 𝒮 F hsmul hf hd (a • z) =
       (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom a • chartAddHom 𝒮 F hsmul hf hd z := by
   change chartLift 𝒮 F hsmul hf
-      (associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F) hf hd
+      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F) hf hd
         (a • z)) = _
   rw [map_smul]
   exact chartLift_smul 𝒮 F hsmul hf a _
@@ -381,7 +381,7 @@ theorem chartAddHom_smul (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮
 `Γ(D₊(f), 𝒪)`: the linearity is the transfer of the semilinearity above along the surjection
 `A₍f₎ → Γ(D₊(f), 𝒪)`. -/
 def chartHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 < d) :
-    (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒮 f)) ⟶
       F.val.obj (op (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
   ModuleCat.ofHom (R := ((ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj
@@ -395,7 +395,7 @@ def chartHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 
 
 /-- The chart comparison `chartHom` agrees, as a function, with `chartAddHom`. -/
 @[simp] theorem chartHom_apply (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
     chartHom 𝒮 F hsmul hf hd z = chartAddHom 𝒮 F hsmul hf hd z := rfl
 
@@ -425,18 +425,18 @@ of the degree-`n d` component of `x`. By
 `Stacks.AlgebraicGeometry.ProjTwistRestriction.bijective_mulTrivSection` that pins the image
 down. -/
 theorem mulTrivSection_chartHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
-    (n : ℕ) (x : twistedGlobalSections 𝒮 F)
+    (n : ℕ) (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     mulTrivSection 𝒮 hf (n : ℤ) F
           (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f)) (chartHom 𝒮 F hsmul hf hd z) =
-      (twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
         (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)).op
         (degreeComponent 𝒮 F ((n * d : ℕ) : ℤ) x) := by
   refine Eq.trans (congrArg (mulTrivSection 𝒮 hf (n : ℤ) F
@@ -450,38 +450,38 @@ section `z` of `M̃` over `D₊(f)` is the fraction `s / f ^ n` with `s` in the 
 summand, then the product of its image with `f ^ n` is the restriction of `s`. -/
 theorem mulTrivSection_chartHom_of (hsmul : IsTwistedSectionsSMul 𝒮 F) (hf : f ∈ 𝒮 d)
     (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
     (n : ℕ) (s : twistedSectionsComponent 𝒮 F ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f)
         (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((n * d : ℕ) : ℤ) s)
         ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     mulTrivSection 𝒮 hf (n : ℤ) F
           (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f)) (chartHom 𝒮 F hsmul hf hd z) =
-      (twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
         (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)).op s := by
   refine Eq.trans (mulTrivSection_chartHom 𝒮 F hsmul hf hd z n _
     ((DirectSum.mem_rangeGrading ℤ (fun m : ℤ => twistedSectionsComponent 𝒮 F m)
       ((n * d : ℕ) : ℤ) _).mpr ⟨s, rfl⟩) hz) ?_
-  exact congrArg ((twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
+  exact congrArg ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
     (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)).op)
     (degreeComponent_of 𝒮 F ((n * d : ℕ) : ℤ) s)
 
 /-- Every section of `M̃` over `D₊(f)` is a fraction `x / f ^ n` with `x` homogeneous of degree
 `n d`. -/
 theorem exists_fraction (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
-    ∃ (n : ℕ) (x : twistedGlobalSections 𝒮 F),
+    ∃ (n : ℕ) (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F),
       x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ) ∧
-      ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+      ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
             hf hd z :
           GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-          LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+          LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
         LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩ :=
   Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree 𝒮
     (twistedGlobalSectionsGrading 𝒮 F) hf _
@@ -493,42 +493,42 @@ end ChartHom
 section Compatibility
 
 variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
-  [Module S (twistedGlobalSections 𝒮 F)]
+  [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
   [SetLike.GradedSMul 𝒮 (twistedGlobalSectionsGrading 𝒮 F)]
 
 /-- The chart comparisons agree on an overlap, with the rewritten fraction supplied. -/
 private theorem chartHom_restrict_aux (hsmul : IsTwistedSectionsSMul 𝒮 F) {g : S} {e : ℕ}
     (hf : f ∈ 𝒮 d) (hd : 0 < d) (hg : g ∈ 𝒮 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒮 g ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
     (n b : ℕ) {c : S} (hc : c ^ n ∈ 𝒮 (n * (b * e - d)))
     (hgm : g ^ (n * b) = f ^ n * c ^ n)
     (hdeg : ((n * (b * e - d) : ℕ) : ℤ) + (n : ℤ) * (d : ℤ) = ((n * b : ℕ) : ℤ) * (e : ℤ))
-    (x : twistedGlobalSections 𝒮 F)
+    (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     chartHom 𝒮 F hsmul hg he
-        ((associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
+        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
           (homOfLE hfg).op z) =
       (F.val.map (homOfLE hfg).op).hom (chartHom 𝒮 F hsmul hf hd z) := by
   obtain ⟨s, rfl⟩ := exists_of_mem_grading 𝒮 F hx
   have hcx : c ^ n •
       (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((n * d : ℕ) : ℤ) s :
-        twistedGlobalSections 𝒮 F) ∈
+        ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) ∈
       twistedGlobalSectionsGrading 𝒮 F ((n * b * e : ℕ) : ℤ) :=
     smul_of_mem_grading 𝒮 F hsmul hc hdeg s
-  have hz' : associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F) hg he
-      ((associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
+  have hz' : ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F) hg he
+      ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
         (homOfLE hfg).op z) =
       ⟨LocalizedModule.mk (S := Submonoid.powers g)
           (c ^ n •
             (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((n * d : ℕ) : ℤ) s :
-              twistedGlobalSections 𝒮 F))
+              ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F))
           ⟨g ^ (n * b), by exact ⟨n * b, rfl⟩⟩,
         Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree 𝒮
           (twistedGlobalSectionsGrading 𝒮 F) hg (n * b) _ hcx⟩ :=
@@ -547,7 +547,7 @@ private theorem chartHom_restrict_aux (hsmul : IsTwistedSectionsSMul 𝒮 F) {g 
       ⟨c ^ n, hc⟩).val.app (op (ProjectiveSpectrum.basicOpen 𝒮 g)) y) ?_
   refine Eq.trans ?_ (mulTrivSection_restrict 𝒮 F hf (n : ℤ)
     (le_refl (ProjectiveSpectrum.basicOpen 𝒮 f)) hfg (chartHom 𝒮 F hsmul hf hd z))
-  refine Eq.trans ?_ (congrArg ((twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
+  refine Eq.trans ?_ (congrArg ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map
     (homOfLE hfg).op) (mulTrivSection_chartHom_of 𝒮 F hsmul hf hd z n s hz).symm)
   exact (map_map 𝒮 F (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤) hfg _).symm
 
@@ -555,17 +555,17 @@ private theorem chartHom_restrict_aux (hsmul : IsTwistedSectionsSMul 𝒮 F) {g 
 private theorem chartHom_restrict_of_fraction (hsmul : IsTwistedSectionsSMul 𝒮 F) {g : S}
     {e : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d) (hg : g ∈ 𝒮 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒮 g ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
-    (n : ℕ) (x : twistedGlobalSections 𝒮 F)
+    (n : ℕ) (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 F ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     chartHom 𝒮 F hsmul hg he
-        ((associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
+        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
           (homOfLE hfg).op z) =
       (F.val.map (homOfLE hfg).op).hom (chartHom 𝒮 F hsmul hf hd z) := by
   obtain ⟨b, c, hc, hgm, _, hdeg⟩ := exists_rewrite_data 𝒮 hf hd hg he hfg n
@@ -583,10 +583,10 @@ applied to the restriction of `x`. -/
 theorem chartHom_restrict (hsmul : IsTwistedSectionsSMul 𝒮 F) {g : S} {e : ℕ} (hf : f ∈ 𝒮 d)
     (hd : 0 < d) (hg : g ∈ 𝒮 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒮 g ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
     chartHom 𝒮 F hsmul hg he
-        ((associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
+        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
           (homOfLE hfg).op z) =
       (F.val.map (homOfLE hfg).op).hom (chartHom 𝒮 F hsmul hf hd z) := by
   obtain ⟨n, x, hx, hz⟩ := exists_fraction 𝒮 F hf hd z
@@ -603,13 +603,13 @@ open Stacks.AlgebraicGeometry.ProjTwistComparison (PositiveElem positiveBasicOpe
   eq_homOfStandardOpenHomData isBasis_positiveBasicOpen)
 
 variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
-  [Module S (twistedGlobalSections 𝒮 F)]
+  [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
   [SetLike.GradedSMul 𝒮 (twistedGlobalSectionsGrading 𝒮 F)]
 
 /-- The comparison map on the standard open of a positive-degree homogeneous element: the chart
 comparison for a degree witnessing that the element is homogeneous of positive degree. -/
 def positiveChartHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (p : PositiveElem 𝒮) :
-    (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
         (op (positiveBasicOpen 𝒮 p)) ⟶
       F.val.obj (op (positiveBasicOpen 𝒮 p)) :=
   chartHom 𝒮 F hsmul p.property.choose_spec.2 p.property.choose_spec.1
@@ -618,10 +618,10 @@ def positiveChartHom (hsmul : IsTwistedSectionsSMul 𝒮 F) (p : PositiveElem �
 restriction. -/
 theorem positiveChartHom_restrict (hsmul : IsTwistedSectionsSMul 𝒮 F) (p q : PositiveElem 𝒮)
     (h : positiveBasicOpen 𝒮 q ≤ positiveBasicOpen 𝒮 p)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.obj
       (op (positiveBasicOpen 𝒮 p))) :
     positiveChartHom 𝒮 F hsmul q
-        ((associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
+        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 F)).val.map
           (homOfLE h).op z) =
       F.val.map (homOfLE h).op (positiveChartHom 𝒮 F hsmul p z) :=
   chartHom_restrict 𝒮 F hsmul p.property.choose_spec.2 p.property.choose_spec.1
@@ -740,10 +740,10 @@ theorem twistSheafMap_mulTrivSection (hf : f ∈ 𝒮 d) (n : ℤ) (ψ : E ⟶ F
     (twistSheafMap 𝒮 ψ (n * d)).val.app (op W) (mulTrivSection 𝒮 hf n E hW t) =
       mulTrivSection 𝒮 hf n F hW (ψ.val.app (op W) t) :=
   tensorSheafMap_app_toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-    E (twistingSheaf 𝒮 (n * d)) F (twistingSheaf 𝒮 (n * d)) ψ
-    (𝟙 (twistingSheaf 𝒮 (n * d))) W t (trivializingSection 𝒮 hf n hW)
+    E (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) ψ
+    (𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))) W t (trivializingSection 𝒮 hf n hW)
 
-variable [Module S (twistedGlobalSections 𝒮 E)] [Module S (twistedGlobalSections 𝒮 F)]
+variable [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 E)] [Module S (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)]
   [SetLike.GradedSMul 𝒮 (twistedGlobalSectionsGrading 𝒮 E)]
   [SetLike.GradedSMul 𝒮 (twistedGlobalSectionsGrading 𝒮 F)]
 
@@ -753,22 +753,22 @@ the degree-`n d` twist of `ψ` on global sections. -/
 private theorem standardOpenEquiv_associatedModuleSheafMap_mk
     (hE : IsTwistedSectionsSMul 𝒮 E) (hF : IsTwistedSectionsSMul 𝒮 F) (ψ : E ⟶ F)
     (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
     (n : ℕ) (s : twistedSectionsComponent 𝒮 E ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 E) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 E)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 E)) =
       LocalizedModule.mk (S := Submonoid.powers f)
         (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 E m) ((n * d : ℕ) : ℤ) s)
         ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
-    ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
+    ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 F)
           hf hd ((associatedModuleSheafMap 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
             (twistedGlobalSectionsGrading 𝒮 F) (twistedSectionsLinearMap 𝒮 hE hF ψ)
             (twistedSectionsMap_mem_grading 𝒮 ψ)).val.app _ z) :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 F) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 F)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) =
       LocalizedModule.mk (S := Submonoid.powers f)
         (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((n * d : ℕ) : ℤ)
           (twistedSectionsMapComponent 𝒮 ψ ((n * d : ℕ) : ℤ) s))
@@ -783,13 +783,13 @@ private theorem standardOpenEquiv_associatedModuleSheafMap_mk
 fraction. -/
 private theorem chartHom_naturality_of_fraction (hE : IsTwistedSectionsSMul 𝒮 E)
     (hF : IsTwistedSectionsSMul 𝒮 F) (ψ : E ⟶ F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
     (n : ℕ) (s : twistedSectionsComponent 𝒮 E ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 E) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 E)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 E)) =
       LocalizedModule.mk (S := Submonoid.powers f)
         (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 E m) ((n * d : ℕ) : ℤ) s)
         ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
@@ -815,14 +815,14 @@ private theorem chartHom_naturality_of_fraction (hE : IsTwistedSectionsSMul 𝒮
 given as a homogeneous element. -/
 private theorem chartHom_naturality_of_mem (hE : IsTwistedSectionsSMul 𝒮 E)
     (hF : IsTwistedSectionsSMul 𝒮 F) (ψ : E ⟶ F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)))
-    (n : ℕ) (x : twistedGlobalSections 𝒮 E)
+    (n : ℕ) (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 E)
     (hx : x ∈ twistedGlobalSectionsGrading 𝒮 E ((n * d : ℕ) : ℤ))
-    (hz : ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
+    (hz : ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
           hf hd z :
         GradedModuleDegreeZeroLocalization 𝒮 (twistedGlobalSectionsGrading 𝒮 E) f) :
-        LocalizedModule.Away f (twistedGlobalSections 𝒮 E)) =
+        LocalizedModule.Away f (ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 E)) =
       LocalizedModule.mk (S := Submonoid.powers f) x ⟨f ^ n, by exact ⟨n, rfl⟩⟩) :
     chartHom 𝒮 F hF hf hd
         ((associatedModuleSheafMap 𝒮 (twistedGlobalSectionsGrading 𝒮 E)
@@ -839,7 +839,7 @@ comparison of `ℰ`: both send the fraction `x / f ^ n` to the restriction of th
 component of `ψ x`, divided by `f ^ n`. -/
 theorem chartHom_naturality (hE : IsTwistedSectionsSMul 𝒮 E) (hF : IsTwistedSectionsSMul 𝒮 F)
     (ψ : E ⟶ F) (hf : f ∈ 𝒮 d) (hd : 0 < d)
-    (z : (associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
+    (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (twistedGlobalSectionsGrading 𝒮 E)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
     chartHom 𝒮 F hF hf hd
         ((associatedModuleSheafMap 𝒮 (twistedGlobalSectionsGrading 𝒮 E)

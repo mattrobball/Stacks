@@ -129,17 +129,19 @@ what would let the normalization step of a tower be restricted to an étale neig
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Normality of an algebraic space transports along an isomorphism of the underlying
 presheaves: a surjective étale chart of the one, followed by the isomorphism, is a surjective
@@ -254,7 +256,7 @@ in which each `Z_{j+1} ⟶ Z_j` is the normalized blowing up of `Z_j` at a close
 indexed by its top `Zₘ`.  The bottom identification `Z₀ = X` is carried as an isomorphism
 `Z₀ ≅ X`, and each step carries the standing hypotheses of Stacks 0BHJ on the space it blows
 up. -/
-inductive NormalizedBlowupTower (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+inductive NormalizedBlowupTower (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) : AlgebraicSpaces B S hS → Type (u + 1)
   /-- The empty tower: `Z₀` together with its identification with `X`. -/
   | base {Z : AlgebraicSpaces B S hS} (e : Z ≅ X) : NormalizedBlowupTower B S hS X Z
@@ -424,7 +426,7 @@ given morphism as a finite sequence of normalized blowings up at closed points l
 given set of points. The equivalence itself is not proved: its proof is the argument of
 Tag 0BHF, which this library does carry, together with a comparison of a normalization with an
 étale base change of it, which it does not."]
-structure NormalizedBlowupFactorization (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure NormalizedBlowupFactorization (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (T : Set (points B S hS X.obj))
     (f : Y ⟶ X) where
   /-- The top `Zₘ` of the tower. -/
@@ -544,3 +546,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,15 +85,16 @@ Nothing below asks `u` to be left exact: the localized morphism of Stacks 04J0 e
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 /-- **Stacks 04IY on sheaves.** Restriction along `Over.iteratedSliceForward W` is left adjoint
 to restriction along `Over.iteratedSliceBackward W`: the two functors of sites are the two
@@ -129,7 +130,7 @@ instance isContinuous_overPost_overPost :
     (Over.post (X := Over.mk b) (Over.post (X := V) f.u)).IsContinuous
       ((Y.J.over V).over (Over.mk b))
       ((X.J.over (f.u.obj V)).over ((Over.post (X := V) f.u).obj (Over.mk b))) :=
-  Functor.isContinuous_overPost_of_isContinuous (Y.J.over V) (X.J.over (f.u.obj V))
+  CategoryTheory.Functor.isContinuous_overPost_of_isContinuous (Y.J.over V) (X.J.over (f.u.obj V))
     (Over.post (X := V) f.u) (Over.mk b)
 
 /-- Continuity of `Over.iteratedSliceBackward (V'/V)` with its source topology spelled at `V'`
@@ -474,3 +475,4 @@ noncomputable def Hom.iteratedSliceLocalizedSquare :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

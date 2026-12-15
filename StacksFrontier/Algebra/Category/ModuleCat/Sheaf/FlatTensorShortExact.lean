@@ -27,6 +27,7 @@ modules: flatness of `F` makes the character-module dual of `F'' → F'` a split
 * [Stacks Project, Tag 00HL](https://stacks.math.columbia.edu/tag/00HL)
 -/
 
+namespace Stacks
 open LinearMap TensorProduct CharacterModule
 
 /-- `LinearMap.rTensor M f` is injective if and only if `LinearMap.lTensor M f` is injective. -/
@@ -133,3 +134,4 @@ theorem tensor_flat_quotient_shortExact
   obtain ⟨s, hs⟩ := dual_map_split_of_flat a b ha hexact hb hFflat
   exact dual_lTensor_surjective_of_postcomp a G fun ξ =>
     ⟨s ∘ₗ ξ, by rw [← LinearMap.comp_assoc, hs, LinearMap.id_comp]⟩
+end Stacks

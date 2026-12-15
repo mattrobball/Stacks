@@ -31,9 +31,10 @@ deformation over the identity of `Spec A[M]` is zero.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -42,10 +43,10 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 namespace Deformation.Artin
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- The base of a lift of `x` along `Spec A ⟶ Spec A[M]` is `Spec A[M]`. -/
@@ -75,7 +76,7 @@ def IsTrivialLift {M : SiteModule A B}
     p.map r = eqToHom (squareZeroLift_right_eq A B S hS toS hA p x hx y) ≫
       squareZeroRetraction A B S hS toS hA M ≫ eqToHom hx.symm
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- A lift with a map onto `x` lying over the retraction is trivial. -/
@@ -139,7 +140,7 @@ theorem isIsomorphic_of_isTrivialLift {M : SiteModule A B}
       Under.eqToHom_right y.property.symm, Under.eqToHom_right y'.property, Category.id_comp, φ]
     rw [hpe, eqToHom_trans]
   have := isIso_of_isHomLift_id_fibered _ (underPost_isFiberedInGroupoids p hp x) φ hφ
-  exact ⟨Functor.Fiber.isoMk (asIso φ) hφ⟩
+  exact ⟨CategoryTheory.Functor.Fiber.isoMk (asIso φ) hφ⟩
 
 
 include hp in
@@ -176,3 +177,4 @@ theorem eq_zero_of_hom_trivialDeformation (T : TangentFunctorData A B S hS toS h
 end Deformation.Artin
 
 end
+end Stacks

@@ -49,11 +49,13 @@ hypothesis.
 * [Stacks Project, Tag 032W](https://stacks.math.columbia.edu/tag/032W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +65,7 @@ local ring is a Nagata scheme: such a ring is Nagata by Tag 032W. -/
   completeness is `IsPrecomplete (IsLocalRing.maximalIdeal R) R`, the hypothesis of Tag 032W."]
 theorem isNagataScheme_of_locallyOfFiniteType_over_isPrecomplete (R : Type u) [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (IsLocalRing.maximalIdeal R) R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] : IsNagataScheme X :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsNagataScheme X :=
   isNagataScheme_of_isNagataRing f IsNagataRing.of_isPrecomplete_maximalIdeal
 
 /-- **Stacks Project, Tag 035B (3).** A scheme locally of finite type over `ℤ` is a Nagata
@@ -71,16 +73,16 @@ scheme: `ℤ` is a Nagata ring by Tag 0335 (3). -/
 @[stacks 035B "(3) A scheme locally of finite type over `ℤ`, for the base `Spec ℤ`, which forces \
   the source to live at universe 0; `isNagataScheme_of_locallyOfFiniteType_over_uliftInt` is the \
   same statement for a source at an arbitrary universe."]
-theorem isNagataScheme_of_locallyOfFiniteType_over_int {X : Scheme.{0}} (f : X ⟶ Spec (.of ℤ))
-    [LocallyOfFiniteType f] : IsNagataScheme X :=
+theorem isNagataScheme_of_locallyOfFiniteType_over_int {X : AlgebraicGeometry.Scheme.{0}} (f : X ⟶ AlgebraicGeometry.Spec (.of ℤ))
+    [AlgebraicGeometry.LocallyOfFiniteType f] : IsNagataScheme X :=
   isNagataScheme_of_isNagataRing f Int.isNagataRing
 
 /-- **Stacks Project, Tag 035B (3), at an arbitrary universe.** A scheme locally of finite type
 over `Spec (ULift ℤ)`, the terminal scheme, is a Nagata scheme. -/
 @[stacks 035B "(3) A scheme locally of finite type over `ℤ` with the source at an arbitrary \
   universe, the base being `Spec (ULift ℤ)`, the terminal scheme."]
-theorem isNagataScheme_of_locallyOfFiniteType_over_uliftInt {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of (ULift.{u} ℤ))) [LocallyOfFiniteType f] : IsNagataScheme X :=
+theorem isNagataScheme_of_locallyOfFiniteType_over_uliftInt {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) [AlgebraicGeometry.LocallyOfFiniteType f] : IsNagataScheme X :=
   isNagataScheme_of_isNagataRing f
     (MonogenicN1.isNagataRing_of_ringEquiv ULift.ringEquiv.symm Int.isNagataRing)
 
@@ -90,8 +92,8 @@ Tag 0335 (4). -/
 @[stacks 035B "(4) A scheme locally of finite type over a Dedekind ring of characteristic zero, \
   the characteristic condition read as `CharZero R` as in Tag 0335 (4)."]
 theorem isNagataScheme_of_locallyOfFiniteType_over_isDedekindDomain_of_charZero (R : Type u)
-    [CommRing R] [IsDedekindDomain R] [CharZero R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] : IsNagataScheme X :=
+    [CommRing R] [IsDedekindDomain R] [CharZero R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] : IsNagataScheme X :=
   isNagataScheme_of_isNagataRing f IsNagataRing.of_isDedekindDomain_of_charZero
 
 /- Item (5) of the source, *and so on*, is the statement over an arbitrary Nagata ring, which is
@@ -102,3 +104,4 @@ add_to_stacks 035B "(5) \"And so on\": a scheme locally of finite type over an a
 end AlgebraicGeometry
 
 end
+end Stacks

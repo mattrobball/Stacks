@@ -88,15 +88,17 @@ omits.
 * [Stacks Project, Tag 0H24](https://stacks.math.columbia.edu/tag/0H24)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism of represented algebraic stacks inducing a monomorphism of representing
 presheaves is a monomorphism of algebraic stacks (Stacks 04ZW).**
@@ -114,9 +116,9 @@ theorem AlgebraicStacks.isMonomorphism_of_mono_representingMap
     (Z F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hZ : IsAlgebraicSpace B S hS Z) (hF : IsAlgebraicSpace B S hS F)
     (eZ : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hmono : Mono (representingMap B S hS 𝒵.val 𝒴.val Z F eZ eF a.hom)) :
     AlgebraicStacks.IsMonomorphism B S hS a := by
   refine ⟨isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS a.hom
@@ -160,7 +162,7 @@ theorem hasSingletonPointMonomorphism_of_isRepresentableByAlgebraicSpace
     Space.exists_isResidualSpaceAt B S hS hF pF
   set 𝒵 : AlgebraicStacks.{u, w} B S hS := algebraicSpaceStack.{u, w} B S hS Z hZ
   let eZ : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-    (presheafOfCategories (Z ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+    (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
   obtain ⟨a', ha'⟩ := exists_oneMorphism_representingMap_eq' B S hS 𝒵.val 𝒴.val Z F eZ eF g
   let a : 𝒵 ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom a'
   have hamono : AlgebraicStacks.IsMonomorphism B S hS a :=
@@ -196,3 +198,4 @@ theorem hasSingletonPointMonomorphism_of_isGerbe
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

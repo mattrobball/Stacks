@@ -327,7 +327,7 @@ theorem constantSheafSection_comp_restrictionConstantSheafIso (E : ModuleCat.{u 
     constantSheafSection S E (Scheme.Etale.mk (𝟙 U)) ≫
         (restrictionConstantSheafIso S j E).hom.hom.app (op (Scheme.Etale.mk (𝟙 U))) =
       constantSheafSection S E
-        ((Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U))) := by
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U))) := by
   let F := (constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} S)).obj E
   let hGT := (isTerminalEtaleMkId C).isTerminalObj (smallEtaleBaseChange j)
   let ρ : Scheme.Etale.mk (𝟙 U) ⟶ (smallEtaleBaseChange j).obj (Scheme.Etale.mk (𝟙 C)) :=
@@ -339,8 +339,8 @@ theorem constantSheafSection_comp_restrictionConstantSheafIso (E : ModuleCat.{u 
       (etaleModuleRestrictionDirectImageAdj.{u, 0} S j) F)
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app] at h3
   have h4 := constantSheafSection_comp_map S E
-    ((Scheme.Etale.smallEtaleCompose j).map ρ ≫
-      (Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app (Scheme.Etale.mk (𝟙 C)))
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).map ρ ≫
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app (Scheme.Etale.mk (𝟙 C)))
   rw [op_comp, Functor.map_comp] at h4
   refine Eq.trans ?_ h4
   calc constantSheafSection S E (Scheme.Etale.mk (𝟙 U)) ≫
@@ -400,7 +400,7 @@ theorem restrictScalars_restrictionConstantSheafIso (E : ModuleCat.{u + 1} Λ) :
   have hΛ := congrArg (ModuleCat.restrictScalars.{u + 1} ψ).map
     (constantSheafSection_comp_restrictionConstantSheafIso Λ j E)
   have hκC := constantSheafSection_comp_constantSheafRestrictScalarsIso ψ C E
-    ((Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U)))
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U)))
   have hR := constantSheafSection_comp_restrictionConstantSheafIso R j
     ((ModuleCat.restrictScalars.{u + 1} ψ).obj E)
   refine Eq.trans ?_ hR.symm
@@ -418,7 +418,7 @@ theorem restrictScalars_restrictionConstantSheafIso (E : ModuleCat.{u + 1} Λ) :
           (ModuleCat.restrictScalars.{u + 1} ψ).map
             ((restrictionConstantSheafIso Λ j E).hom.hom.app (op (Scheme.Etale.mk (𝟙 U)))) ≫
           (constantSheafRestrictScalarsIso ψ C E).hom.hom.app
-            (op ((Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U)))) := by
+            (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 U)))) := by
     simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app, Category.assoc]
     rfl
   refine e1.trans ?_
@@ -435,7 +435,7 @@ theorem extensionByZeroAdj_unit_comp_restrictScalars (G : EtaleModules.{u, 0} Λ
       (etaleModuleRestrictScalars ψ U).map
           ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).unit.app G) ≫
         (restrictionRestrictScalarsIso ψ j _).hom :=
-  (Stacks.Sites.coefficientPullbackTwoSquare_unit (Scheme.Etale.smallEtaleCompose j)
+  (Stacks.Sites.coefficientPullbackTwoSquare_unit (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     U.smallEtaleTopology C.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} ψ) G).trans
       (Category.comp_id _).symm
 
@@ -515,8 +515,8 @@ variable {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ) (Y : Scheme.{u})
 /-- **`Hⁱ(Y, N) ≃+ Hⁱ(Y, res_ψ N)`**, the cohomology computed over `Λ` and over `R`, through the
 cohomology of the underlying abelian sheaf, which `res_ψ` does not change. -/
 def etaleModuleCohomologyRestrictScalars (N : EtaleModules.{u, 0} Λ Y) (i : ℕ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N ≃+
-      ((etaleModuleGlobalSections.{u, 0} R Y).rightDerivedPlus (i : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N ≃+
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R Y) (i : ℤ))).obj
         ((etaleModuleRestrictScalars ψ Y).obj N) :=
   (etaleModuleCohomologyAddEquivSheafH Y N i).trans
     ((sheafHAddEquivOfIso (underlyingAbelianRestrictScalarsIso ψ Y N).symm i).trans
@@ -525,7 +525,7 @@ def etaleModuleCohomologyRestrictScalars (N : EtaleModules.{u, 0} Λ Y) (i : ℕ
 /-- `Hⁱ(Y, N) ≃+ Hⁱ(Y, res_ψ N)` is the identity on the cohomology of the underlying abelian
 sheaf. -/
 theorem etaleModuleCohomologyAddEquivSheafH_restrictScalars (N : EtaleModules.{u, 0} Λ Y) (i : ℕ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     etaleModuleCohomologyAddEquivSheafH Y ((etaleModuleRestrictScalars ψ Y).obj N) i
         (etaleModuleCohomologyRestrictScalars ψ Y N i x) =
       Sheaf.H.map (underlyingAbelianRestrictScalarsIso ψ Y N).inv i
@@ -536,10 +536,10 @@ theorem etaleModuleCohomologyAddEquivSheafH_restrictScalars (N : EtaleModules.{u
 /-- **`Hⁱ(Y, N) ≃+ Hⁱ(Y, res_ψ N)` is natural in `N`.** -/
 theorem etaleModuleCohomologyRestrictScalars_naturality {N N' : EtaleModules.{u, 0} Λ Y}
     (g : N ⟶ N') (i : ℕ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     etaleModuleCohomologyRestrictScalars ψ Y N' i
-        ((((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).map g).hom x) =
-      (((etaleModuleGlobalSections.{u, 0} R Y).rightDerivedPlus (i : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).map g).hom x) =
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R Y) (i : ℤ))).map
         ((etaleModuleRestrictScalars ψ Y).map g)).hom
           (etaleModuleCohomologyRestrictScalars ψ Y N i x) := by
   apply (etaleModuleCohomologyAddEquivSheafH Y
@@ -553,10 +553,10 @@ theorem etaleModuleCohomologyRestrictScalars_naturality {N N' : EtaleModules.{u,
 /-- `Hⁱ(Y, -)` of a composite, evaluated at a class. -/
 private theorem rightDerivedPlus_map_comp_apply {S : Type} [Ring S]
     {N N' N'' : EtaleModules.{u, 0} S Y} (f : N ⟶ N') (g : N' ⟶ N'') (i : ℕ)
-    (x : ((etaleModuleGlobalSections.{u, 0} S Y).rightDerivedPlus (i : ℤ)).obj N) :
-    (((etaleModuleGlobalSections.{u, 0} S Y).rightDerivedPlus (i : ℤ)).map g).hom
-        ((((etaleModuleGlobalSections.{u, 0} S Y).rightDerivedPlus (i : ℤ)).map f).hom x) =
-      (((etaleModuleGlobalSections.{u, 0} S Y).rightDerivedPlus (i : ℤ)).map (f ≫ g)).hom x := by
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S Y) (i : ℤ))).obj N) :
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S Y) (i : ℤ))).map g).hom
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S Y) (i : ℤ))).map f).hom x) =
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S Y) (i : ℤ))).map (f ≫ g)).hom x := by
   rw [Functor.map_comp]
   rfl
 
@@ -565,7 +565,7 @@ end Cohomology
 section ClassCongr
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {ζ : K}
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {ζ : K}
 
 /-- The inverse of `Hom(ℤ/n, A) ≅ H²(C, A)` followed by evaluation at `1` depends only on `n`, not
 on the proofs of its hypotheses. -/
@@ -585,7 +585,7 @@ end ClassCongr
 section TraceCompare
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {R Λ : Type} [Ring R] [Ring Λ] [Fintype R] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {R Λ : Type} [Ring R] [Ring Λ] [Fintype R] [Fintype Λ]
   (ψ : R →+* Λ) (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K}
   (hζ : IsPrimitiveRoot ζ (Fintype.card Λ)) (hnR : IsUnit ((Fintype.card R : ℕ) : K))
   (hζR : IsPrimitiveRoot ζ (Fintype.card R))
@@ -597,10 +597,10 @@ of the image of `w ∈ H²(C, E_C)` under `H²(C, E_C) ≃+ H²(C, res_ψ (E_C))
 theorem curveConstantModuleTraceAddEquiv_restrictScalars (hcard : Fintype.card R = Fintype.card Λ)
     (E : ModuleCat.{u + 1} Λ) [Finite E] (E' : ModuleCat.{u + 1} R) [Finite E']
     (h : (ModuleCat.restrictScalars.{u + 1} ψ).obj E ⟶ E')
-    (w : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) :
     curveConstantModuleTraceAddEquiv q R hnR hζR E'
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((constantSheafRestrictScalarsIso ψ C E).hom ≫
             (constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} R)).map h)).hom
           (etaleModuleCohomologyRestrictScalars ψ C _ 2 w)) =
@@ -651,7 +651,7 @@ end TraceCompare
 section SheafTraceCompare
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {R Λ : Type} [Ring R] [Ring Λ] [Fintype R] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {R Λ : Type} [Ring R] [Ring Λ] [Fintype R] [Fintype Λ]
   (ψ : R →+* Λ) (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K}
   (hζ : IsPrimitiveRoot ζ (Fintype.card Λ)) (hnR : IsUnit ((Fintype.card R : ℕ) : K))
   (hζR : IsPrimitiveRoot ζ (Fintype.card R))
@@ -661,12 +661,12 @@ omit [Fintype R] in
 /-- `Stacks.EtaleCohomology.curveExtensionByZeroConstantTrace` is the trace of `E_C` after the map
 `j_!(E_U) ≅ j_! j^{-1}(E_C) ⟶ E_C`. -/
 theorem curveExtensionByZeroConstantTrace_eq (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
         ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin E z =
       curveConstantModuleTraceAddEquiv q Λ hn hζ E
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map (restrictionConstantSheafIso Λ jC E).hom ≫
             (etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
               ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))).hom z) := by
@@ -699,11 +699,11 @@ trace of `z` over `Λ`. -/
 theorem curveExtensionByZeroConstantTrace_restrictScalars (hcard : Fintype.card R = Fintype.card Λ)
     (E : ModuleCat.{u + 1} Λ) [Finite E] (E' : ModuleCat.{u + 1} R) [Finite E']
     (h : (ModuleCat.restrictScalars.{u + 1} ψ).obj E ⟶ E')
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
         ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q R hnR hζR jC hfin E'
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroRestrictScalars ψ jC).inv.app
               ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≫
             (etaleModuleExtensionByZero.{u, 0} R jC).map
@@ -747,22 +747,22 @@ theorem curveExtensionByZeroConstantTrace_restrictScalars (hcard : Fintype.card 
       _ = _ := by
           rw [hK]
           simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  have hz : (((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hz : (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} R jC).map (restrictionConstantSheafIso R jC E').hom ≫
           (etaleModuleExtensionByZeroAdj.{u, 0} R jC).counit.app
             ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} R)).obj E'))).hom
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroRestrictScalars ψ jC).inv.app
               ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≫
             (etaleModuleExtensionByZero.{u, 0} R jC).map
               ((constantSheafRestrictScalarsIso ψ U E).hom ≫
                 (constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} R)).map h))).hom
           (etaleModuleCohomologyRestrictScalars ψ C _ 2 z)) =
-      (((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((constantSheafRestrictScalarsIso ψ C E).hom ≫
             (constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} R)).map h)).hom
         (etaleModuleCohomologyRestrictScalars ψ C _ 2
-          ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+          ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ jC).map (restrictionConstantSheafIso Λ jC E).hom ≫
               (etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
                 ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))).hom z)) := by
@@ -801,10 +801,10 @@ theorem curveExtensionByZeroSheafTrace_restrictScalars (hcard : Fintype.card R =
     (hG' : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} R)).counit.app G'))
     (hE' : Finite ((etaleModuleGlobalSections.{u, 0} R U).obj G'))
     (φ : (etaleModuleRestrictScalars ψ U).obj G ⟶ G')
-    (y : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (y : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)) :
     curveExtensionByZeroSheafTrace q R hnR hζR jC hfin G' hG' hE'
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroRestrictScalars ψ jC).inv.app G ≫
             (etaleModuleExtensionByZero.{u, 0} R jC).map φ)).hom
           (etaleModuleCohomologyRestrictScalars ψ C _ 2 y)) =
@@ -846,14 +846,14 @@ theorem curveExtensionByZeroSheafTrace_restrictScalars (hcard : Fintype.card R =
       (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     simp only [Functor.comp_map] at hv
     rw [← Functor.map_comp, hφ, reassoc_of% hv, Functor.map_comp]
-  have hz : (((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hz : (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} R jC).map
           (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} R)).counit.app G')))).hom
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroRestrictScalars ψ jC).inv.app G ≫
             (etaleModuleExtensionByZero.{u, 0} R jC).map φ)).hom
           (etaleModuleCohomologyRestrictScalars ψ C _ 2 y)) =
-      (((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroRestrictScalars ψ jC).inv.app
               ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj
                 ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)) ≫
@@ -866,7 +866,7 @@ theorem curveExtensionByZeroSheafTrace_restrictScalars (hcard : Fintype.card R =
         (etaleModuleCohomologyRestrictScalars ψ C ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
             ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj
               ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))) 2
-          ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+          ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
               (inv ((constantSheafΓAdj U.smallEtaleTopology
                 (ModuleCat.{u + 1} Λ)).counit.app G)))).hom y)) := by
@@ -877,23 +877,23 @@ theorem curveExtensionByZeroSheafTrace_restrictScalars (hcard : Fintype.card R =
     ((etaleModuleGlobalSections.{u, 0} Λ U).obj G) ((etaleModuleGlobalSections.{u, 0} R U).obj G')
     (((etaleModuleGlobalSectionsRestrictScalars ψ U).app G).hom ≫
       (etaleModuleGlobalSections.{u, 0} R U).map φ)
-    ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
         (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom y)
   rw [curveExtensionByZeroSheafTrace_apply, curveExtensionByZeroSheafTrace_apply, hz]
   convert key using 2
 
-omit [IsCurve K q] [IsProper q] [Fintype R] [Fintype Λ] in
+omit [AlgebraicGeometry.IsCurve K q] [IsProper q] [Fintype R] [Fintype Λ] in
 include q hfin in
 /-- `H²(C, j_! j^{-1} H) ≅ H²(C, H)` through the counit, as a surjection. -/
 theorem exists_rightDerivedPlus_two_counit_eq (S : Type) [Ring S] (H : EtaleModules.{u, 0} S C)
-    (v : ((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H) :
-    ∃ w : ((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (v : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).obj H) :
+    ∃ w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} S jC).obj ((etaleModuleRestriction.{u, 0} S jC).obj H)),
-      (((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZeroAdj.{u, 0} S jC).counit.app H)).hom w = v := by
   have := isIso_rightDerivedPlus_two_counit_of_finite_compl' q S jC hfin H
-  exact ⟨(inv (((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  exact ⟨(inv (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} S jC).counit.app H))).hom v,
     IsIso.inv_hom_id_apply _ _⟩
 
@@ -906,18 +906,18 @@ theorem curveExtensionByZeroRestrictionTrace_counit (S : Type) [Ring S] [Fintype
     (l : (etaleModuleRestriction.{u, 0} S jC).obj H ≅ G)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} S)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} S U).obj G))
-    (w : ((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} S jC).obj ((etaleModuleRestriction.{u, 0} S jC).obj H))) :
     curveExtensionByZeroRestrictionTrace q S hnS hζS jC hfin H G l hG hE
-        ((((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroAdj.{u, 0} S jC).counit.app H)).hom w) =
       curveExtensionByZeroSheafTrace q S hnS hζS jC hfin G hG hE
-        ((((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} S jC).map l.hom)).hom w) := by
   have := isIso_rightDerivedPlus_two_counit_of_finite_compl' q S jC hfin H
-  have hinv : (inv (((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hinv : (inv (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} S jC).counit.app H))).hom
-      ((((etaleModuleGlobalSections.{u, 0} S C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZeroAdj.{u, 0} S jC).counit.app H)).hom w) = w := by
     exact IsIso.hom_inv_id_apply _ _
   rw [curveExtensionByZeroRestrictionTrace_apply, hinv]
@@ -940,9 +940,9 @@ theorem curveExtensionByZeroRestrictionTrace_restrictScalars
     (φ : (etaleModuleRestrictScalars ψ U).obj G ⟶ G')
     (hΦ : (restrictionRestrictScalarsIso ψ jC H).hom ≫ (etaleModuleRestriction.{u, 0} R jC).map Φ ≫
         l'.hom = (etaleModuleRestrictScalars ψ U).map l.hom ≫ φ)
-    (v : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H) :
+    (v : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj H) :
     curveExtensionByZeroRestrictionTrace q R hnR hζR jC hfin H' G' l' hG' hE'
-        ((((etaleModuleGlobalSections.{u, 0} R C).rightDerivedPlus ((2 : ℕ) : ℤ)).map Φ).hom
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R C) ((2 : ℕ) : ℤ))).map Φ).hom
           (etaleModuleCohomologyRestrictScalars ψ C _ 2 v)) =
       globalSectionsRestrictScalarsAddHom ψ U G G' φ
         (curveExtensionByZeroRestrictionTrace q Λ hn hζ jC hfin H G l hG hE v) := by

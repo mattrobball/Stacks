@@ -43,7 +43,7 @@ open immersion `j` the germ map is bijective, so the stalk of `H^n(Lb^*M)` at `y
 
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory _root_.Stacks.StrictlyPerfect AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -86,9 +86,9 @@ stalk of `H^n(E)` (Stacks 0098). -/
 theorem freeAndFiniteStalk_and_finrank_homology_derivedPullback
     (E : DerivedCategory (OXMod.{u, u} Y)) (x : X.carrier) (n : ℤ)
     [Nontrivial (ToType (X.presheaf.stalk x))]
-    (h : RingedSpace.FreeAndFiniteStalk
+    (h : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) n).obj E) (f.hom.base x)) :
-    RingedSpace.FreeAndFiniteStalk
+    AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) n).obj ((derivedPullback f).obj E)) x ∧
       Module.finrank (ToType (X.presheaf.stalk x))
           (ToType (TopCat.Presheaf.stalk ((DerivedCategory.homologyFunctor (OXMod.{u, u} X)
@@ -114,9 +114,9 @@ theorem freeAndFiniteStalk_and_finrank_homology_of_derivedPullback
     (E : DerivedCategory (OXMod.{u, u} Y)) (x : X.carrier) (n : ℤ)
     [Nontrivial (ToType (X.presheaf.stalk x))]
     (hbij : Function.Bijective (f.hom.stalkMap x).hom)
-    (h : RingedSpace.FreeAndFiniteStalk
+    (h : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) n).obj ((derivedPullback f).obj E)) x) :
-    RingedSpace.FreeAndFiniteStalk
+    AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) n).obj E) (f.hom.base x) ∧
       Module.finrank (ToType (X.presheaf.stalk x))
           (ToType (TopCat.Presheaf.stalk ((DerivedCategory.homologyFunctor (OXMod.{u, u} X)
@@ -134,14 +134,14 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
 open Stacks.BlowUpComplexes
 
-variable (S : ComplexAndDivisorSituation.{u, d})
+variable (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
 
 /-- At a point `y` of `b⁻¹W`, where `b⁻¹W ↪ X' ⟶ X` is flat, the stalk of `H^n(Lb^*M)` is finite
 free of the rank of `H^n(M)_{b(y)}`. -/
-theorem freeAndFiniteStalk_and_finrank_homology_derivedPullbackObject {X' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.freeAndFiniteStalk_and_finrank_homology_derivedPullbackObject {X' : Scheme.{u}}
     (b : X' ⟶ S.X) (hflat : AlgebraicGeometry.Flat ((b ⁻¹ᵁ S.locallyFreeLocus).ι ≫ b))
     (y : X') (hy : b.base y ∈ S.locallyFreeLocus) (n : ℤ) :
-    RingedSpace.FreeAndFiniteStalk
+    Stacks.AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X'.toRingedSpace) n).obj
           (S.derivedPullbackObject b)) y ∧
       Module.finrank (ToType (X'.presheaf.stalk y))
@@ -154,7 +154,7 @@ theorem freeAndFiniteStalk_and_finrank_homology_derivedPullbackObject {X' : Sche
   let z : (b ⁻¹ᵁ S.locallyFreeLocus).toScheme := ⟨y, hy⟩
   let fj := j.toLRSHom.toShHom
   let fb := b.toLRSHom.toShHom
-  have flat_exact : ∀ {A B : RingedSpace.{u, u}} (g : A ⟶ B), AlgebraicGeometry.IsFlat g →
+  have flat_exact : ∀ {A B : RingedSpace.{u, u}} (g : A ⟶ B), Stacks.AlgebraicGeometry.IsFlat g →
       Limits.PreservesFiniteLimits (modulePullback g) ∧
         Limits.PreservesFiniteColimits (modulePullback g) := fun g hg =>
     ⟨preservesFiniteLimits_modulePullback_of_isFlat _ hg, preservesFiniteColimits_modulePullback _⟩
@@ -162,7 +162,7 @@ theorem freeAndFiniteStalk_and_finrank_homology_derivedPullbackObject {X' : Sche
   obtain ⟨_, _⟩ := flat_exact fj (Flat.stalkMap j)
   let eM := homologyUniqIso S.hasDerivedCategory
     (HasDerivedCategory.standard (OXMod.{u, u} S.X.toRingedSpace)) S.M n
-  have hE : RingedSpace.FreeAndFiniteStalk
+  have hE : Stacks.AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} S.X.toRingedSpace) n).obj S.standardM)
       ((fj ≫ fb).hom.base z) := FreeAndFiniteStalk.of_iso eM (hy n)
   -- along the flat composite `j ≫ b`
@@ -182,9 +182,9 @@ theorem freeAndFiniteStalk_and_finrank_homology_derivedPullbackObject {X' : Sche
 
 /-- At a point `y` of `X'` over the locally free locus `W`, for the morphism `b` of tag 0GTY,
 the stalk of `H^n(Lb^*M)` is finite free of the rank of `H^n(M)_{b(y)}`. -/
-theorem freeAndFiniteStalk_and_finrank_homology_goodBlowup (y : S.goodBlowup)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.freeAndFiniteStalk_and_finrank_homology_goodBlowup (y : S.goodBlowup)
     (hy : S.goodBlowupToBase.base y ∈ S.locallyFreeLocus) (n : ℤ) :
-    RingedSpace.FreeAndFiniteStalk
+    Stacks.AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} S.goodBlowup.toRingedSpace) n).obj
           (S.derivedPullbackObject S.goodBlowupToBase)) y ∧
       Module.finrank (ToType (S.goodBlowup.presheaf.stalk y))

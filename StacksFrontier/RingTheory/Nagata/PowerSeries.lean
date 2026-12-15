@@ -72,7 +72,7 @@ definition the `IsJapaneseRing` of Tag 032F.
 
 namespace Stacks.Nagata.PowerSeriesAscent
 
-open PowerSeries
+open _root_.PowerSeries
 
 section Coefficients
 
@@ -259,8 +259,8 @@ a finite `R⟦X⟧`-module.
 Together with `PowerSeries.instIsNoetherianRing` and `PowerSeries.instIsDomain` this says that
 `R⟦X⟧` is a Noetherian N-2 domain. -/
 @[stacks 032Q, ega "0 23.1.4" "case r = 1"]
-public theorem isJapaneseRing {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
-    (hR : IsJapaneseRing R) : IsJapaneseRing R⟦X⟧ :=
+public theorem _root_.Stacks.PowerSeries.isJapaneseRing {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    (hR : Stacks.IsJapaneseRing R) : Stacks.IsJapaneseRing R⟦X⟧ :=
       by apply Stacks.Nagata.PowerSeriesAscent.solution ; assumption
 
 end PowerSeries

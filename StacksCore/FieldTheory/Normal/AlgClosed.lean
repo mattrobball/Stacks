@@ -11,7 +11,8 @@ public import StacksCore.FieldTheory.Normal.Closure
 
 @[expose] public section
 
-open IntermediateField
+namespace Stacks
+open _root_.IntermediateField
 
 @[stacks 09HQ]
 theorem normal_iff_forall_fieldRange_eq
@@ -24,12 +25,12 @@ theorem normal_iff_forall_fieldRange_eq
   let f' : E ≃ₐ[F] f.fieldRange := .ofInjectiveField _
   let f'' := f.comp f'.symm.toAlgHom
   have h : f''.fieldRange = f.fieldRange := by
-    simp [f'', fieldRange_comp, ← AlgHom.fieldRange_eq_map]
+    simp [f'', IntermediateField.fieldRange_comp, ← AlgHom.fieldRange_eq_map]
   simp_rw [f'.transfer_normal, IntermediateField.normal_iff_forall_fieldRange_eq,
     φ.surjective.forall, (f'.symm.arrowCongr .refl).surjective.forall, ← h]
   simp only [AlgEquiv.arrowCongr_apply, AlgEquiv.refl_toAlgHom, AlgHom.id_comp,
-    AlgEquiv.symm_symm, algHomEquivAlgHomOfSplits_apply, fieldRange_comp,
-    AlgEquiv.fieldRange_eq_top, ← AlgHom.fieldRange_eq_map, map_inj, φ]
+    AlgEquiv.symm_symm, algHomEquivAlgHomOfSplits_apply, IntermediateField.fieldRange_comp,
+    AlgEquiv.fieldRange_eq_top, ← AlgHom.fieldRange_eq_map, IntermediateField.map_inj, φ]
   grind
 
 @[stacks 09DT "the absolute normal closure", stacks 0BMF "absolute"]
@@ -40,7 +41,7 @@ theorem isNormalClosure_algebraicClosure_iff
     (F E N : Type*) [Field F] [Field E] [Field N]
     [Algebra F E] [Algebra F N] :
     IsNormalClosure F (algebraicClosure F E) N ↔ IsNormalClosure F E N := by
-  simp_rw [isNormalClosure_iff, ← minpoly.algHom_eq _ (algebraicClosure F E).val.injective]
+  simp_rw [Stacks.isNormalClosure_iff, ← minpoly.algHom_eq _ (algebraicClosure F E).val.injective]
   refine and_congr ⟨fun h x ↦ ?_, fun h x ↦ h x⟩ ?_
   · by_cases hx : IsIntegral F x
     · exact h ⟨x, hx⟩
@@ -63,7 +64,7 @@ instance IsNormalClosure.normalClosure (F E : Type*) [Field F] [Field E] [Algebr
 @[stacks 09DT "unique"]
 noncomputable def IsNormalClosure.algEquiv (F E N : Type*) [Field F] [Field E] [Field N]
     [Algebra F E] [Algebra F N] [IsNormalClosure F E N] :
-    N ≃ₐ[F] NormalClosure F E := equiv (K := E)
+    N ≃ₐ[F] NormalClosure F E := _root_.IsNormalClosure.equiv (K := E)
 
 @[stacks 09DT]
 noncomputable instance NormalClosure.algebra
@@ -90,9 +91,9 @@ noncomputable def IsNormalClosure.lift'
     [IsNormalClosure F E N] [Normal F L] : N →ₐ[F] L :=
   open scoped Classical in
   if _ : Algebra.IsAlgebraic F E then
-    (Algebra.algHom F E L).liftNormalClosure (of F E N)
+    (AlgHom.liftNormalClosure (Algebra.algHom F E L) (of F E N))
   else
-    (Algebra.algHom F (algebraicClosure F E) L).liftNormalClosure (of F (algebraicClosure F E) N)
+    (AlgHom.liftNormalClosure (Algebra.algHom F (algebraicClosure F E) L) (of F (algebraicClosure F E) N))
 
 @[simp] theorem IsNormalClosure.lift'_commutes
     (F E N L : Type*) [Field F] [Field E] [Field N] [Field L]
@@ -100,3 +101,4 @@ noncomputable def IsNormalClosure.lift'
     [IsNormalClosure F E N] [Normal F L] [Algebra.IsAlgebraic F E]
     (x : E) : lift' F E N L (of F E N x) = algebraMap E L x := by
   simp [lift', dite_eq_left ‹_›, Algebra.algHom]
+end Stacks

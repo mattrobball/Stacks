@@ -44,17 +44,19 @@ product with the differential graded `(A, B)`-bimodule `Hom^•(L, K)` of
 * [Stacks Project, Tag 09ST](https://stacks.math.columbia.edu/tag/09ST)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 universe u v w t s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
@@ -171,3 +173,5 @@ def derivedTensorComplexHomBimoduleIsoEquivalence :
   derivedTensorComplexHomBimoduleIso R hL hK ≪≫ tensorWithComplexDerivedCompDerivedHomIso R hL hK
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

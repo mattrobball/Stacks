@@ -57,53 +57,53 @@ variable {X Y : Scheme.{u}}
 
 /-- A direct image has the same global sections as the module it comes from:
 `Γ(f_*N, ⊤) ≅ Γ(N, ⊤)`. -/
-def pushforwardGammaTopIso (f : X ⟶ Y) (N : X.Modules) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardGammaTopIso (f : X ⟶ Y) (N : X.Modules) :
     Γ((pushforward f).obj N, ⊤) ≅ Γ(N, ⊤) :=
   N.presheaf.mapIso (eqToIso (show (⊤ : X.Opens) = f ⁻¹ᵁ ⊤ by simp)).op
 
 /-- If `f : X ⟶ Y` is an isomorphism of schemes and `f^*M ≅ N`, then `Γ(M, ⊤) ≅ Γ(N, ⊤)`. -/
-def gammaTopIsoOfPullbackIso (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
     (e : (pullback f).obj M ≅ N) : Γ(M, ⊤) ≅ Γ(N, ⊤) :=
   haveI : IsIso ((pullbackPushforwardAdjunction f).unit.app M) :=
     Adjunction.isIso_unit_app_of_iso _
       (((pushforwardComp (inv f) f ≪≫ pushforwardCongr (IsIso.inv_hom_id f) ≪≫
           pushforwardId Y).app M).symm)
   asIso ((asIso ((pullbackPushforwardAdjunction f).unit.app M) ≪≫
-      (pushforward f).mapIso e).hom.app ⊤) ≪≫ pushforwardGammaTopIso f N
+      (pushforward f).mapIso e).hom.app ⊤) ≪≫ Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardGammaTopIso f N
 
 /-- The section attached to a global section over `⊤` takes that value over `⊤`. -/
-theorem sectionsTopEquiv_eval_top (M : X.Modules) (x : Γ(M, ⊤)) :
-    (sectionsTopEquiv M x).eval (op ⊤) = x :=
-  (sectionsTopEquiv M).symm_apply_apply x
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_eval_top (M : X.Modules) (x : Γ(M, ⊤)) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv M x).eval (op ⊤) = x :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv M).symm_apply_apply x
 
 /-- For an isomorphism `f : X ⟶ Y` of schemes and an isomorphism `f^*M ≅ N`, the sections of `M`
 and of `N` correspond, through their values over `⊤`. -/
-def sectionsEquivOfPullbackIso (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
     (e : (pullback f).obj M ≅ N) : M.sections ≃ N.sections :=
-  (sectionsTopEquiv M).symm.trans
+  (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv M).symm.trans
     ((Equiv.ofBijective _
-        (ConcreteCategory.bijective_of_isIso (gammaTopIsoOfPullbackIso f e).hom)).trans
-      (sectionsTopEquiv N))
+        (ConcreteCategory.bijective_of_isIso (Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e).hom)).trans
+      (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv N))
 
 /-- The transported section is the one whose value over `⊤` is the transported value. -/
-theorem sectionsEquivOfPullbackIso_apply (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso_apply (f : X ⟶ Y) [IsIso f] {M : Y.Modules} {N : X.Modules}
     (e : (pullback f).obj M ≅ N) (s : M.sections) :
-    sectionsEquivOfPullbackIso f e s =
-      sectionsTopEquiv N ((gammaTopIsoOfPullbackIso f e).hom (s.eval (op ⊤))) := rfl
+    Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso f e s =
+      Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv N ((Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e).hom (s.eval (op ⊤))) := rfl
 
 /-- The transported section vanishes over `⊤` exactly when the original one does. -/
-theorem eval_top_sectionsEquivOfPullbackIso_eq_zero_iff (f : X ⟶ Y) [IsIso f] {M : Y.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.eval_top_sectionsEquivOfPullbackIso_eq_zero_iff (f : X ⟶ Y) [IsIso f] {M : Y.Modules}
     {N : X.Modules} (e : (pullback f).obj M ≅ N) (s : M.sections) :
-    (sectionsEquivOfPullbackIso f e s).eval (op ⊤) = 0 ↔ s.eval (op ⊤) = 0 := by
-  have key : (sectionsEquivOfPullbackIso f e s).eval (op ⊤) =
-      (gammaTopIsoOfPullbackIso f e).hom (s.eval (op ⊤)) :=
+    (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso f e s).eval (op ⊤) = 0 ↔ s.eval (op ⊤) = 0 := by
+  have key : (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso f e s).eval (op ⊤) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e).hom (s.eval (op ⊤)) :=
     (congrArg (fun t ↦ PresheafOfModules.sections.eval t (op ⊤))
-      (sectionsEquivOfPullbackIso_apply f e s)).trans (sectionsTopEquiv_eval_top N _)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso_apply f e s)).trans (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_eval_top N _)
   refine ⟨fun h ↦ ?_, fun h ↦ key.trans ?_⟩
-  · exact (Iso.hom_inv_id_apply (gammaTopIsoOfPullbackIso f e) (s.eval (op ⊤))).symm.trans
-      ((congrArg (ConcreteCategory.hom (gammaTopIsoOfPullbackIso f e).inv)
+  · exact (Iso.hom_inv_id_apply (Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e) (s.eval (op ⊤))).symm.trans
+      ((congrArg (ConcreteCategory.hom (Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e).inv)
         (key.symm.trans h)).trans (map_zero _))
-  · exact (congrArg (ConcreteCategory.hom (gammaTopIsoOfPullbackIso f e).hom) h).trans
+  · exact (congrArg (ConcreteCategory.hom (Stacks.AlgebraicGeometry.Scheme.Modules.gammaTopIsoOfPullbackIso f e).hom) h).trans
       (map_zero _)
 
 end AlgebraicGeometry.Scheme.Modules
@@ -123,7 +123,7 @@ twisting sheaf `𝒪(d)` of `S[T₀, …, Tₙ]`. -/
 def pullbackProjModelIsoHomTwistOverIso (d : ℤ) :
     (Scheme.Modules.pullback (projModelIso S n).hom).obj
         (Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistOver n (Spec (CommRingCat.of S)) d) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d :=
   pullbackProjModelIsoHomProjectiveTwistingSheafIso S n d ≪≫
     (Stacks.AlgebraicGeometry.TwistChartLocality.hasPolyTwistTransport S n d).some
 
@@ -133,8 +133,8 @@ coefficient ring. -/
 def twistSectionsEquiv (d : ℤ) :
     (Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistOver n
         (Spec (CommRingCat.of S)) d).sections ≃
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).sections :=
-  Scheme.Modules.sectionsEquivOfPullbackIso (projModelIso S n).hom
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).sections :=
+  AlgebraicGeometry.Scheme.Modules.sectionsEquivOfPullbackIso (projModelIso S n).hom
     (pullbackProjModelIsoHomTwistOverIso S n d)
 
 /-- The transport of global sections of `𝒪(d)` carries a section vanishing over `⊤` to one
@@ -143,7 +143,7 @@ theorem eval_top_twistSectionsEquiv_eq_zero_iff (d : ℤ)
     (s : (Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistOver n
       (Spec (CommRingCat.of S)) d).sections) :
     (twistSectionsEquiv S n d s).eval (op ⊤) = 0 ↔ s.eval (op ⊤) = 0 :=
-  Scheme.Modules.eval_top_sectionsEquivOfPullbackIso_eq_zero_iff (projModelIso S n).hom
+  AlgebraicGeometry.Scheme.Modules.eval_top_sectionsEquivOfPullbackIso_eq_zero_iff (projModelIso S n).hom
     (pullbackProjModelIsoHomTwistOverIso S n d) s
 
 end TwoModels
@@ -154,10 +154,10 @@ variable (k : Type u) [Field k] (n : ℕ)
 
 /-- Over a field, the global section `T₀ / 1` of `𝒪(1)` on `Proj k[T₀, …, Tₙ]` is nonzero. -/
 theorem degreeSection_X_one_ne_zero :
-    ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1
         ⟨MvPolynomial.X 0, Stacks.AlgebraicGeometry.ProjPolyChart.X_mem_one k n 0⟩ ≠ 0 := by
   intro hz
-  obtain ⟨N, hN⟩ := (ProjectiveSpectrum.Proj.degreeSection_eq_zero_iff (polyGrading k n)
+  obtain ⟨N, hN⟩ := (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection_eq_zero_iff (polyGrading k n)
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) k) _).mp hz
   have hmem : (MvPolynomial.X 0 : MvPolynomial (Fin (n + 1)) k) ^ N ∈ polyGrading k n N := by
     simpa using SetLike.pow_mem_graded N
@@ -169,7 +169,7 @@ theorem degreeSection_X_one_ne_zero :
 /-- For every field `k`, `𝒪(1)` on `Proj k[T₀, …, Tₙ]` has a global section that is nonzero over
 `⊤`. -/
 theorem exists_eval_top_ne_zero_twistingSheaf_polyGrading :
-    ∃ s : (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) (1 : ℤ)).sections,
+    ∃ s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) (1 : ℤ)).sections,
       s.eval (op ⊤) ≠ 0 :=
   ⟨Stacks.ProjTwistSection.homogeneousSection (polyGrading k n) (MvPolynomial.X 0)
       (Stacks.AlgebraicGeometry.ProjPolyChart.X_mem_one k n 0),

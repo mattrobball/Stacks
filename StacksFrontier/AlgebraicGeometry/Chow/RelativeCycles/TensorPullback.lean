@@ -69,9 +69,10 @@ structures instance search finds, and no local `Module` instance has to be suppl
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace (tensorStalkIso)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -88,6 +89,7 @@ theorem nontrivial_and_nontrivial_of_nontrivial {R M N : Type*} [CommSemiring R]
 end TensorProduct
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- Let `A` be a local ring with residue field `κ`, let `B` be an `A`-algebra and let `N` be a
 `B`-module which is flat as an `A`-module. For every `A`-module `M` of finite length,
@@ -104,12 +106,12 @@ theorem length_tensorProduct_of_flat {A B N M : Type*} [CommRing A] [IsLocalRing
     [SMulCommClass A B N] [Module.Flat A N] [AddCommGroup M] [Module A M]
     (hM : IsFiniteLength A M) :
     Module.length B (N ⊗[A] M) =
-      Module.length A M * Module.length B (N ⊗[A] (A ⧸ maximalIdeal A)) := by
+      Module.length A M * Module.length B (N ⊗[A] (A ⧸ IsLocalRing.maximalIdeal A)) := by
   classical
   obtain ⟨s, hs₀, hs₁⟩ := isFiniteLength_iff_exists_compositionSeries.mp hM
   have hstep (p q : Submodule A M) (hc : p ⋖ q) :
       Module.length B (N ⊗[A] q) =
-        Module.length B (N ⊗[A] p) + Module.length B (N ⊗[A] (A ⧸ maximalIdeal A)) := by
+        Module.length B (N ⊗[A] p) + Module.length B (N ⊗[A] (A ⧸ IsLocalRing.maximalIdeal A)) := by
     let f : p →ₗ[A] q := Submodule.inclusion hc.le
     let g : q →ₗ[A] q ⧸ LinearMap.range f := f.range.mkQ
     have hexact : Function.Exact f g :=
@@ -127,10 +129,10 @@ theorem length_tensorProduct_of_flat {A B N M : Type*} [CommRing A] [IsLocalRing
     have hsimple : IsSimpleModule A (q ⧸ LinearMap.range f) := by
       rwa [Submodule.range_inclusion, ← covBy_iff_quot_is_simple hc.le]
     obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp hsimple
-    rw [eq_maximalIdeal hI] at e
+    rw [IsLocalRing.eq_maximalIdeal hI] at e
     rw [hlen, (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl B N) e).length_eq]
   suffices h : ∀ k,
-      Module.length B (N ⊗[A] s k) = k * Module.length B (N ⊗[A] (A ⧸ maximalIdeal A)) by
+      Module.length B (N ⊗[A] s k) = k * Module.length B (N ⊗[A] (A ⧸ IsLocalRing.maximalIdeal A)) by
     rw [← Module.length_compositionSeries s hs₀ hs₁, ← Fin.val_last s.length, ← h,
       ← RelSeries.last, hs₁]
     exact (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl B N)
@@ -143,8 +145,9 @@ theorem length_tensorProduct_of_flat {A B N M : Type*} [CommRing A] [IsLocalRing
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The module structure on the stalk of a module on a ringed space used in Stacks 01CB is the
 one instance search finds on the stalk of a module on a scheme. This is
@@ -159,33 +162,33 @@ theorem stalkModule_toRingedSpace_eq (F : X.Modules) (x : X) :
 abbrev tensorPullback (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) : X.Modules :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
-    ((Scheme.Modules.pullback f).obj G)
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)
 
 /-- If `X` is locally Noetherian and `F`, `G` are coherent, then `F ⊗_{𝒪_X} f^* G` is coherent:
 the pullback `f^* G` is coherent by Stacks 0EBF, and the tensor product of two coherent modules
 is coherent by Stacks 01Y2. -/
-instance tensorPullback_isCoherent [IsLocallyNoetherian X] (f : X ⟶ Y) (F : X.Modules)
-    [F.IsCoherent] (G : Y.Modules) [G.IsCoherent] : (tensorPullback f F G).IsCoherent :=
-  @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F ((Scheme.Modules.pullback f).obj G)
-    ‹F.IsCoherent› (isCoherent_pullback f G)
+instance tensorPullback_isCoherent [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ Y) (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] : (Root.SheafOfModules.IsCoherent (tensorPullback f F G)) :=
+  @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)
+    ‹(Root.SheafOfModules.IsCoherent F)› (isCoherent_pullback f G)
 
 /-- **Stacks 01CB.** The stalk of `F ⊗_{𝒪_X} f^* G` at `x` is the tensor product of the stalk of
 `F` with the stalk of `f^* G`, over the local ring of `X` at `x`. -/
 def tensorPullbackStalkEquiv (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (x : X) :
     (tensorPullback f F G).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x ⊗[X.presheaf.stalk x]
-        ((Scheme.Modules.pullback f).obj G).presheaf.stalk x := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).presheaf.stalk x := by
   rw [← stalkModule_toRingedSpace_eq (tensorPullback f F G) x,
     ← stalkModule_toRingedSpace_eq F x,
-    ← stalkModule_toRingedSpace_eq ((Scheme.Modules.pullback f).obj G) x]
-  exact tensorStalkIso X.toRingedSpace x F ((Scheme.Modules.pullback f).obj G)
+    ← stalkModule_toRingedSpace_eq ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) x]
+  exact tensorStalkIso X.toRingedSpace x F ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)
 
 /-- The support of `F ⊗_{𝒪_X} f^* G` is contained in the intersection of the support of `F` with
 the support of `f^* G`: the stalk of the tensor product is the tensor product of the stalks, and
 that vanishes as soon as one of them does. -/
 theorem supp_tensorPullback_subset_inter (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) :
     SheafOfModules.supp (tensorPullback f F G) ⊆
-      SheafOfModules.supp F ∩ SheafOfModules.supp ((Scheme.Modules.pullback f).obj G) := by
+      SheafOfModules.supp F ∩ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) := by
   intro x hx
   have hT := TensorProduct.nontrivial_and_nontrivial_of_nontrivial
     ((tensorPullbackStalkEquiv f F G x).toEquiv.nontrivial_congr.mp
@@ -206,12 +209,12 @@ theorem supp_tensorPullback_subset (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules)
 /-- **Stacks 0098.** For `i : Z ⟶ X` and a point `z` of `Z` lying over `x`, the stalk at `z` of
 the pullback of an `𝒪_X`-module `F` is the base change along the induced map of local rings of
 the stalk of `F` at `x`. -/
-def pullbackStalkEquivOfEq {Z : Scheme.{u}} (i : Z ⟶ X) (F : X.Modules) (z : Z) (x : X)
+def pullbackStalkEquivOfEq {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (F : X.Modules) (z : Z) (x : X)
     (hx : i z = x) :
     letI : Algebra (X.presheaf.stalk x) (Z.presheaf.stalk z) :=
       ((i.stalkMap z).hom.comp
         (X.presheaf.stalkCongr (.of_eq hx.symm)).hom.hom).toAlgebra
-    ((Scheme.Modules.pullback i).obj F).presheaf.stalk z ≃ₗ[Z.presheaf.stalk z]
+    ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F).presheaf.stalk z ≃ₗ[Z.presheaf.stalk z]
       Z.presheaf.stalk z ⊗[X.presheaf.stalk x] F.presheaf.stalk x := by
   subst hx
   dsimp only
@@ -233,14 +236,14 @@ theorem sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι (f : X ⟶ Y) (
     (hGlen : IsFiniteLength (Y.presheaf.stalk (f x)) (G.presheaf.stalk (f x))) :
     Stacks.Chow.sheafMultiplicity G (f x) *
         Stacks.Chow.sheafMultiplicity
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x) =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x) =
       Stacks.Chow.sheafMultiplicity (tensorPullback f F G) x := by
   classical
   let y : Y := f x
   let z : f.fiber y := f.asFiber x
   let i : f.fiber y ⟶ X := f.fiberι y
   let T : X.Modules := tensorPullback f F G
-  let Gx : X.Modules := (Scheme.Modules.pullback f).obj G
+  let Gx : X.Modules := (AlgebraicGeometry.Scheme.Modules.pullback f).obj G
   let A := Y.presheaf.stalk y
   let B := X.presheaf.stalk x
   let D := (f.fiber y).presheaf.stalk z
@@ -248,7 +251,7 @@ theorem sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι (f : X ⟶ Y) (
   let N := F.presheaf.stalk x
   let Mx := Gx.presheaf.stalk x
   let TX := T.presheaf.stalk x
-  let FN := ((Scheme.Modules.pullback i).obj F).presheaf.stalk z
+  let FN := ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F).presheaf.stalk z
   let φ : A →+* B := (f.stalkMap x).hom
   let θ : B →+* D :=
     (i.stalkMap z).hom.comp (X.presheaf.stalkCongr (.of_eq (f.fiberι_asFiber x).symm)).hom.hom
@@ -291,3 +294,4 @@ theorem sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι (f : X ⟶ Y) (
   exact_mod_cast hnat.symm
 
 end AlgebraicGeometry
+end Stacks

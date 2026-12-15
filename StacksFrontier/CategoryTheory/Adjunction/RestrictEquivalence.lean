@@ -28,10 +28,12 @@ and of `Q`: the counit at an object `Y` of `Q` is inverted by `G`, by the triang
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D} {G : D ⥤ C}
-  (adj : F ⊣ G) (P : ObjectProperty C) (Q : ObjectProperty D)
+  (adj : F ⊣ G) (P : CategoryTheory.ObjectProperty C) (Q : CategoryTheory.ObjectProperty D)
   (hF : ∀ X, P X → Q (F.obj X)) (hG : ∀ Y, Q Y → P (G.obj Y))
 
 /-- **The adjunction `F ⊣ G` restricted to full subcategories** carried into each other. -/
@@ -44,83 +46,84 @@ noncomputable def restrictObjectProperty :
 /-- The unit of the restricted adjunction at `X` is, under the inclusion, the unit of `F ⊣ G` at
 `X`. -/
 theorem ι_map_restrictObjectProperty_unit_app (X : P.FullSubcategory) :
-    P.ι.map ((adj.restrictObjectProperty P Q hF hG).unit.app X) = adj.unit.app X.obj := by
-  rw [restrictObjectProperty, map_restrictFullyFaithful_unit_app]
-  simp [ObjectProperty.liftCompιIso]
+    P.ι.map (((Adjunction.restrictObjectProperty adj P Q hF hG)).unit.app X) = adj.unit.app X.obj := by
+  rw [restrictObjectProperty, CategoryTheory.Adjunction.map_restrictFullyFaithful_unit_app]
+  simp [CategoryTheory.ObjectProperty.liftCompιIso]
 
 /-- The counit of the restricted adjunction at `Y` is, under the inclusion, the counit of `F ⊣ G`
 at `Y`. -/
 theorem ι_map_restrictObjectProperty_counit_app (Y : Q.FullSubcategory) :
-    Q.ι.map ((adj.restrictObjectProperty P Q hF hG).counit.app Y) = adj.counit.app Y.obj := by
-  rw [restrictObjectProperty, map_restrictFullyFaithful_counit_app]
-  simp [ObjectProperty.liftCompιIso]
+    Q.ι.map (((Adjunction.restrictObjectProperty adj P Q hF hG)).counit.app Y) = adj.counit.app Y.obj := by
+  rw [restrictObjectProperty, CategoryTheory.Adjunction.map_restrictFullyFaithful_counit_app]
+  simp [CategoryTheory.ObjectProperty.liftCompιIso]
 
 variable {P Q}
 
 /-- If the unit of `F ⊣ G` is invertible at the objects of `P`, then the unit of the restricted
 adjunction is invertible. -/
 theorem isIso_restrictObjectProperty_unit_app
-    (hu : ∀ X, P X → IsIso (adj.unit.app X)) (X : P.FullSubcategory) :
-    IsIso ((adj.restrictObjectProperty P Q hF hG).unit.app X) := by
-  rw [← isIso_iff_of_reflects_iso _ P.ι, ι_map_restrictObjectProperty_unit_app]
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X)) (X : P.FullSubcategory) :
+    CategoryTheory.IsIso (((Adjunction.restrictObjectProperty adj P Q hF hG)).unit.app X) := by
+  rw [← CategoryTheory.isIso_iff_of_reflects_iso _ P.ι, ι_map_restrictObjectProperty_unit_app]
   exact hu X.obj X.property
 
 /-- If the unit of `F ⊣ G` is invertible at the objects of `P` and `G` reflects isomorphisms
 between objects of `Q`, then the counit of the restricted adjunction is invertible. -/
 theorem isIso_restrictObjectProperty_counit_app
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g)
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g)
     (Y : Q.FullSubcategory) :
-    IsIso ((adj.restrictObjectProperty P Q hF hG).counit.app Y) := by
+    CategoryTheory.IsIso (((Adjunction.restrictObjectProperty adj P Q hF hG)).counit.app Y) := by
   have := hu (G.obj Y.obj) (hG _ Y.property)
-  have hc : IsIso (adj.counit.app Y.obj) := by
+  have hc : CategoryTheory.IsIso (adj.counit.app Y.obj) := by
     refine hr _ (hF _ (hG _ Y.property)) Y.property ?_
-    have heq : inv (adj.unit.app (G.obj Y.obj)) = G.map (adj.counit.app Y.obj) :=
-      IsIso.inv_eq_of_hom_inv_id (adj.right_triangle_components Y.obj)
+    have heq : CategoryTheory.inv (adj.unit.app (G.obj Y.obj)) = G.map (adj.counit.app Y.obj) :=
+      CategoryTheory.IsIso.inv_eq_of_hom_inv_id (adj.right_triangle_components Y.obj)
     rw [← heq]
     infer_instance
-  rw [← isIso_iff_of_reflects_iso _ Q.ι, ι_map_restrictObjectProperty_counit_app]
+  rw [← CategoryTheory.isIso_iff_of_reflects_iso _ Q.ι, ι_map_restrictObjectProperty_counit_app]
   exact hc
 
 /-- **An adjunction whose unit is invertible on `P` and whose right adjoint reflects isomorphisms
 between objects of `Q` restricts to an equivalence between the full subcategories of `P` and
 `Q`.** -/
 noncomputable def restrictEquivalence
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g) :
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g) :
     P.FullSubcategory ≌ Q.FullSubcategory :=
-  have := adj.isIso_restrictObjectProperty_unit_app hF hG hu
-  have := adj.isIso_restrictObjectProperty_counit_app hF hG hu hr
-  (adj.restrictObjectProperty P Q hF hG).toEquivalence
+  have := (isIso_restrictObjectProperty_unit_app adj hF hG hu)
+  have := (isIso_restrictObjectProperty_counit_app adj hF hG hu hr)
+  ((Adjunction.restrictObjectProperty adj P Q hF hG)).toEquivalence
 
 /-- The functor of the restricted equivalence sends `X` to `F.obj X`. -/
 @[simp] theorem restrictEquivalence_functor_obj
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g)
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g)
     (X : P.FullSubcategory) :
-    ((adj.restrictEquivalence hF hG hu hr).functor.obj X).obj = F.obj X.obj := rfl
+    (((restrictEquivalence adj hF hG hu hr)).functor.obj X).obj = F.obj X.obj := rfl
 
 /-- The inverse of the restricted equivalence sends `Y` to `G.obj Y`. -/
 @[simp] theorem restrictEquivalence_inverse_obj
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g)
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g)
     (Y : Q.FullSubcategory) :
-    ((adj.restrictEquivalence hF hG hu hr).inverse.obj Y).obj = G.obj Y.obj := rfl
+    (((restrictEquivalence adj hF hG hu hr)).inverse.obj Y).obj = G.obj Y.obj := rfl
 
 /-- The functor of the restricted equivalence, followed by the inclusion, is `F` on the
 inclusion. -/
 def restrictEquivalenceFunctorCompι
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g) :
-    (adj.restrictEquivalence hF hG hu hr).functor ⋙ Q.ι ≅ P.ι ⋙ F :=
-  Iso.refl _
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g) :
+    ((restrictEquivalence adj hF hG hu hr)).functor ⋙ Q.ι ≅ P.ι ⋙ F :=
+  CategoryTheory.Iso.refl _
 
 /-- The inverse of the restricted equivalence, followed by the inclusion, is `G` on the
 inclusion. -/
 def restrictEquivalenceInverseCompι
-    (hu : ∀ X, P X → IsIso (adj.unit.app X))
-    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → IsIso (G.map g) → IsIso g) :
-    (adj.restrictEquivalence hF hG hu hr).inverse ⋙ P.ι ≅ Q.ι ⋙ G :=
-  Iso.refl _
+    (hu : ∀ X, P X → CategoryTheory.IsIso (adj.unit.app X))
+    (hr : ∀ ⦃Y Y' : D⦄ (g : Y ⟶ Y'), Q Y → Q Y' → CategoryTheory.IsIso (G.map g) → CategoryTheory.IsIso g) :
+    ((restrictEquivalence adj hF hG hu hr)).inverse ⋙ P.ι ≅ Q.ι ⋙ G :=
+  CategoryTheory.Iso.refl _
 
 end CategoryTheory.Adjunction
+end Stacks

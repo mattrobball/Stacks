@@ -36,12 +36,14 @@ and `ℱ|_Y` is finite type locally constant, so
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Stacks.GroupCohomology Stacks.Frobenius
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Stacks.GroupCohomology Stacks.Frobenius
 open Stacks.EtaleCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Contains
 
@@ -49,13 +51,13 @@ variable (B : BigEtaleSite.{u})
 
 /-- A scheme of finite type over a scheme of a big étale site lies in the site
 (Stacks 000R (5)). -/
-theorem contains_of_locallyOfFiniteType_of_quasiCompact {T S : Scheme.{u}} (g : T ⟶ S)
-    [LocallyOfFiniteType g] [QuasiCompact g] (hS : B.Contains S) : B.Contains T :=
+theorem contains_of_locallyOfFiniteType_of_quasiCompact {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] (hS : B.Contains S) : B.Contains T :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g hS
 
 /-- The base field of a nonempty scheme of a big étale site lies in the site. -/
-theorem contains_spec_of_nonempty {k : Type u} [Field k] {X : Scheme.{u}} [Nonempty X]
-    (f : X ⟶ Spec (.of k)) (hX : B.Contains X) : B.Contains (Spec (.of k)) :=
+theorem contains_spec_of_nonempty {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [Nonempty X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hX : B.Contains X) : B.Contains (AlgebraicGeometry.Spec (.of k)) :=
   Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of k) hX
     ((mk_le_size_of_nonempty f).trans (self_le_power _ one_le_aleph0))
 
@@ -63,12 +65,12 @@ end Contains
 
 section Square
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (j : CompactificationOf (Over.mk f)) (K : Type u) [Field K] [Algebra k K]
 
 /-- The restriction of `j : X ⟶ X̄` to `X̄_K`: the fibre product `X ×_{X̄} X̄_K`. -/
-abbrev compactificationRestrictionSource : Scheme.{u} :=
-  pullback j.immersion (fieldBaseChangeProj (Over.mk j.toBase) K)
+abbrev compactificationRestrictionSource : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback j.immersion (fieldBaseChangeProj (Over.mk j.toBase) K)
 
 /-- **`X ×_{X̄} X̄_K` is `X_K`**, by pasting the two cartesian squares. -/
 def compactificationRestrictionSourceIso :
@@ -99,7 +101,7 @@ section DegreeZero
 
 attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
 
-variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (j : CompactificationOf (Over.mk f)) (K : Type u) [Field K] [Algebra k K]
 
 /-- **Degree zero of `RΓ_c(X_K, ℱ)` in the sense of Remark 03UI (2)** is the module of global
@@ -126,14 +128,14 @@ section Vanishing
 
 attribute [local instance] moduleCat_hasLimitsOfSize HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
   (K : Type u) [Field K] [Algebra k K] [Algebra.IsAlgebraic k K] (Λ : Type r) [Ring Λ] [Finite Λ]
 
 omit [Finite Λ] in
 /-- Sheafification of presheaves of `Λ`-modules on a slice of Mathlib's small étale site of an
 arbitrary scheme, at the module universe `u + 1`. -/
-local instance hasWeakSheafify_etaleOver_moduleCatU (S : Scheme.{u}) (W : S.Etale) :
+local instance hasWeakSheafify_etaleOver_moduleCatU (S : AlgebraicGeometry.Scheme.{u}) (W : S.Etale) :
     HasWeakSheafify (S.smallEtaleTopology.over W) (ModuleCat.{u + 1} Λ) :=
   letI := Stacks.ConstantSheaf.hasSheafify_over_moduleCat.{u + 1, u, r, u + 1}
     S.smallEtaleTopology Λ W
@@ -142,7 +144,7 @@ local instance hasWeakSheafify_etaleOver_moduleCatU (S : Scheme.{u}) (W : S.Etal
 omit [Finite Λ] in
 /-- Sheafification of presheaves of `Λ`-modules on Mathlib's small étale site of an arbitrary
 scheme, at the module universe `u + 1`. -/
-local instance hasSheafify_etale_moduleCatU (S : Scheme.{u}) :
+local instance hasSheafify_etale_moduleCatU (S : AlgebraicGeometry.Scheme.{u}) :
     HasSheafify S.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   Stacks.ModuleSheaf.hasSheafify_moduleCat.{u + 1} Λ _
 
@@ -176,10 +178,10 @@ theorem isZero_galoisCompactSupportCohomologyGroup_zero_of_not_isProjective
     Scheme.size_pullback_lt _ _ X.property hXbarK
   let hK := contains_fieldBaseChange_of_isCurve B X f K
   let e := compactificationRestrictionSourceIso f j K
-  have : IsIntegral (compactificationRestrictionSource f j K) := IsIntegral.of_isIso e.inv
+  have : AlgebraicGeometry.IsIntegral (compactificationRestrictionSource f j K) := AlgebraicGeometry.IsIntegral.of_isIso e.inv
   have : ConnectedSpace (compactificationRestrictionSource f j K) :=
     e.inv.homeomorph.surjective.connectedSpace e.inv.homeomorph.continuous
-  have hf : ¬ IsProper (pullback.snd j.immersion (fieldBaseChangeProj (Over.mk j.toBase) K) ≫
+  have hf : ¬ AlgebraicGeometry.IsProper (pullback.snd j.immersion (fieldBaseChangeProj (Over.mk j.toBase) K) ≫
       pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k K)) := by
     rw [← compactificationRestrictionSourceIso_hom_snd]
     intro h
@@ -205,7 +207,7 @@ theorem isZero_galoisCompactSupportCohomologyGroup_zero_of_not_isProjective
         u + 1, u + 1, r} (compactificationRestrictionSource f j K).smallEtaleTopology Λ
     ObjectProperty.prop_of_iso _ ((etaleSiteSheafPullbackModuleIsoSheafPullback B eB Λ).app HK.obj)
       (isFiniteTypeLocallyConstant_etaleSiteSheafPullbackModule B eB Λ HK.obj HK.property)
-  have : IsProper (Over.mk j.toBase).hom := inferInstanceAs (IsProper j.toBase)
+  have : AlgebraicGeometry.IsProper (Over.mk j.toBase).hom := inferInstanceAs (AlgebraicGeometry.IsProper j.toBase)
   have h := subsingleton_globalSections_extensionByZero_uliftFunctor Λ
     (pullback.snd j.immersion (fieldBaseChangeProj (Over.mk j.toBase) K)) K
     (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k K)) hf _ hH'
@@ -240,3 +242,4 @@ theorem isZero_galoisCompactSupportCohomologyGroup_zero_of_not_isProjective
 end Vanishing
 
 end AlgebraicGeometry
+end Stacks

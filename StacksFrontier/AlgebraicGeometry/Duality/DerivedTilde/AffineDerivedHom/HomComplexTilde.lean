@@ -87,14 +87,16 @@ of the internal Hom complex is the sheafification of its global sections.
 * [Stacks Project, Tag 08JH](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry.RingedSite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.tilde.preservesFiniteLimits
@@ -105,20 +107,20 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The ringed site of `Spec R`: the site of its opens with the open-cover topology and its
 structure sheaf. -/
 public abbrev specSite (R : CommRingCat.{u}) : RingedSite.{u, u, u} :=
-  Stacks.SheafOfModules.ringedSite (Spec R).sheaf
+  Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf
 
 /-- The complex of `𝒪_{Spec R}`-modules associated degreewise to a complex of `R`-modules. -/
 public abbrev tildeCx (R : CommRingCat.{u}) :
     CochainComplex (ModuleCat.{u} R) ℤ ⥤
-      CochainComplex ((Spec R).Modules) ℤ :=
-  (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
+      CochainComplex ((AlgebraicGeometry.Spec R).Modules) ℤ :=
+  (AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- Sheafification followed by restriction to the largest open of `Spec R`. It is fully
 faithful and additive, so module Hom cochains are the same thing as sheaf Hom cochains over the
 whole space. -/
 public abbrev tildeTop (R : CommRingCat.{u}) :=
-  tilde.functor R ⋙ SheafOfModules.overFunctor
-    (structureSheaf (Spec.structureSheaf R)) (⊤ : Opens (PrimeSpectrum.Top R))
+  AlgebraicGeometry.tilde.functor R ⋙ SheafOfModules.overFunctor
+    (structureSheaf (AlgebraicGeometry.Spec.structureSheaf R)) (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R))
 
 public instance tildeTop_additive (R : CommRingCat.{u}) : (tildeTop R).Additive :=
   ⟨by intros; exact tildeOverTop_map_add R _ _⟩
@@ -129,8 +131,8 @@ public instance tildeTop_additive (R : CommRingCat.{u}) : (tildeTop R).Additive 
 the axiomatic sense of [Stacks, Tag 01CO]. Its sections over `U` are *by definition* the
 morphisms of the restrictions to the slice site over `U`, so all three fields hold by `rfl`. -/
 public def affineInternalHomSheafPackage (R : CommRingCat.{u}) (M N : ModuleCat.{u} R) :
-    SheafHom (Spec.structureSheaf R) (tilde M) (tilde N) where
-  obj := internalHomSheaf (specSite R) ((tilde.functor R).obj M) ((tilde.functor R).obj N)
+    SheafHom (AlgebraicGeometry.Spec.structureSheaf R) (AlgebraicGeometry.tilde M) (AlgebraicGeometry.tilde N) where
+  obj := internalHomSheaf (specSite R) ((AlgebraicGeometry.tilde.functor R).obj M) ((AlgebraicGeometry.tilde.functor R).obj N)
   sectionsEquiv U :=
     { toFun := fun s => ⟨s⟩
       invFun := fun f => f.val
@@ -144,8 +146,8 @@ public def affineInternalHomSheafPackage (R : CommRingCat.{u}) (M N : ModuleCat.
 the associated sheaves of `M` and `N` is the sheaf associated to `Hom_R(M, N)`. -/
 public def affineInternalHomTildeIso (R : CommRingCat.{u}) (M N : ModuleCat.{u} R)
     [Module.FinitePresentation R M] :
-    internalHomSheaf (specSite R) ((tilde.functor R).obj M) ((tilde.functor R).obj N) ≅
-      (tilde.functor R).obj (ModuleCat.of R (M ⟶ N)) :=
+    internalHomSheaf (specSite R) ((AlgebraicGeometry.tilde.functor R).obj M) ((AlgebraicGeometry.tilde.functor R).obj N) ≅
+      (AlgebraicGeometry.tilde.functor R).obj (ModuleCat.of R (M ⟶ N)) :=
   (internalHomTildeIso R M N (affineInternalHomSheafPackage R M N)).iso
 
 /-- A product indexed by a type on which all but finitely many factors vanish agrees with the
@@ -202,15 +204,15 @@ public def cochainFamilyLinearEquiv {R : Type u} [CommRing R]
 
 /-- Sheafification preserves `ℤ`-indexed coproducts, being a left adjoint. -/
 private def affineTildeCoproductIso (R : CommRingCat.{u}) (A : ℤ → ModuleCat.{u} R) :
-    (∐ fun q => (tilde.functor R).obj (A q)) ≅ (tilde.functor R).obj (∐ A) :=
-  (HasColimit.isoOfNatIso (Discrete.compNatIsoDiscrete A (tilde.functor R))).symm ≪≫
-    (preservesColimitIso (tilde.functor R) (Discrete.functor A)).symm
+    (∐ fun q => (AlgebraicGeometry.tilde.functor R).obj (A q)) ≅ (AlgebraicGeometry.tilde.functor R).obj (∐ A) :=
+  (HasColimit.isoOfNatIso (Discrete.compNatIsoDiscrete A (AlgebraicGeometry.tilde.functor R))).symm ≪≫
+    (preservesColimitIso (AlgebraicGeometry.tilde.functor R) (Discrete.functor A)).symm
 
 /-- The terms of a complex vanish wherever the terms of its sheafification do. -/
 private lemma tildeC_support_subset (R : CommRingCat.{u})
     (P : CochainComplex (ModuleCat.{u} R) ℤ) :
     {i : ℤ | ¬ IsZero (((tildeCx R).obj P).X i)} ⊆ {i : ℤ | ¬ IsZero (P.X i)} :=
-  fun _ hi hzero => hi ((tilde.functor R).map_isZero hzero)
+  fun _ hi hzero => hi ((AlgebraicGeometry.tilde.functor R).map_isZero hzero)
 
 /-- **[Stacks, Tag 08JH] and [Stacks, Tag 01I8] combined, degreewise.** For `P` a bounded
 complex of finite projective modules, the `n`-th term of the internal Hom complex of `P̃` into
@@ -219,8 +221,8 @@ private def affineHomDegreeTildeIso (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (n : ℤ) :
-    (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n ≅
-      (tilde.functor R).obj ((CochainComplex.HomComplexR R P L).X n) := by
+    (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n ≅
+      (AlgebraicGeometry.tilde.functor R).obj ((CochainComplex.HomComplexR R P L).X n) := by
   classical
   let E := (tildeCx R).obj P
   let F := (tildeCx R).obj L
@@ -235,7 +237,7 @@ private def affineHomDegreeTildeIso (R : CommRingCat.{u})
       Subsingleton.intro fun f g => hPzero.eq_of_src _ _
     exact ModuleCat.isZero_of_subsingleton _
   have hterms : ∀ q : ℤ,
-      internalHomSheaf (specSite R) (E.X (-q)) (F.X (n - q)) ≅ (tilde.functor R).obj (A q) := by
+      internalHomSheaf (specSite R) (E.X (-q)) (F.X (n - q)) ≅ (AlgebraicGeometry.tilde.functor R).obj (A q) := by
     intro q
     letI : Module.FinitePresentation R (P.X (-q)) :=
       Module.finitePresentation_of_projective R (P.X (-q))
@@ -246,8 +248,8 @@ private def affineHomDegreeTildeIso (R : CommRingCat.{u})
       (hP.subset (tildeC_support_subset R P)) n).trans
     ((Sigma.mapIso hterms).trans
       ((affineTildeCoproductIso R A) ≪≫
-        (tilde.functor R).mapIso eA.symm ≪≫
-        (tilde.functor R).mapIso (cochainFamilyLinearEquiv P L n).toModuleIso.symm))
+        (AlgebraicGeometry.tilde.functor R).mapIso eA.symm ≪≫
+        (AlgebraicGeometry.tilde.functor R).mapIso (cochainFamilyLinearEquiv P L n).toModuleIso.symm))
 
 /-! ### The sections argument -/
 
@@ -275,29 +277,29 @@ def fullyFaithfulCochainAddEquiv {C D : Type*} [Category C] [Category D]
 through [Stacks, Tag 01I8] at the level of global sections. -/
 public def affineHomSectionsLinearMap (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    (moduleSpecΓFunctor (R := R)).obj
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n) →ₗ[R]
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n) →ₗ[R]
       CochainComplex.HomComplex.Cochain P L n :=
   (cochainFamilyLinearEquiv P L n).symm.toLinearMap.comp
     (LinearMap.pi fun q =>
       (sheafHomTildeΓLinearEquiv R (P.X (-q)) (L.X (n - q))
         (affineInternalHomSheafPackage R (P.X (-q)) (L.X (n - q)))).toLinearMap.comp
-          ((moduleSpecΓFunctor (R := R)).map (homDegreeProjection (specSite R)
+          ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map (homDegreeProjection (specSite R)
             ((tildeCx R).obj P) ((tildeCx R).obj L) n q)).hom)
 
 /-- The components of `affineHomSectionsLinearMap`: they are the components of the section,
 read as a sheaf Hom cochain over the whole space, pulled back along `tildeTop`. -/
 public lemma affineHomSectionsLinearMap_v (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n p q : ℤ) (hpq : p + n = q)
-    (s : (moduleSpecΓFunctor (R := R)).obj
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
+    (s : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
     (affineHomSectionsLinearMap R P L n s).v p q hpq =
       (fullyFaithfulTildeOverTop R).preimage
-        (((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv
+        (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv
           ⊤ n s).v p q hpq) := by
   have hv (t : ℤ) : (affineHomSectionsLinearMap R P L n s).v (-t) (n - t) (by omega) =
       (fullyFaithfulTildeOverTop R).preimage
-        (((sheafHomComplex (specSite R) ((tildeCx R).obj P)
+        (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P)
           ((tildeCx R).obj L)).sectionsEquiv ⊤ n s).v (-t) (n - t) (by omega)) :=
     congrFun ((cochainFamilyLinearEquiv P L n).apply_symm_apply _) t
   obtain ⟨t, rfl⟩ : ∃ t : ℤ, p = -t := ⟨-p, by omega⟩
@@ -308,10 +310,10 @@ public lemma affineHomSectionsLinearMap_v (R : CommRingCat.{u})
 section itself, read as a sheaf Hom cochain over the whole space. -/
 public lemma affineHomSectionsLinearMap_map (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
-    (s : (moduleSpecΓFunctor (R := R)).obj
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
+    (s : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
     (affineHomSectionsLinearMap R P L n s).map (tildeTop R) =
-      (sheafHomComplex (specSite R) ((tildeCx R).obj P)
+      (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P)
         ((tildeCx R).obj L)).sectionsEquiv ⊤ n s := by
   ext p q hpq : 1
   rw [CochainComplex.HomComplex.Cochain.map_v, affineHomSectionsLinearMap_v]
@@ -321,10 +323,10 @@ public lemma affineHomSectionsLinearMap_map (R : CommRingCat.{u})
 conjugated by the identification of sections of the internal Hom complex with Hom cochains. -/
 public def affineHomSectionsLinearEquiv (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    (moduleSpecΓFunctor (R := R)).obj
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n) ≃ₗ[R]
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n) ≃ₗ[R]
       CochainComplex.HomComplex.Cochain P L n := by
-  let e := (sheafHomComplex (specSite R) ((tildeCx R).obj P)
+  let e := (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P)
     ((tildeCx R).obj L)).sectionsEquiv ⊤ n
   let e' := fullyFaithfulCochainAddEquiv (tildeTop R) (fullyFaithfulTildeOverTop R) P L n
   apply LinearEquiv.ofBijective (affineHomSectionsLinearMap R P L n)
@@ -341,9 +343,9 @@ private lemma isIso_fromTildeΓ_sheafHomComplex (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (n : ℤ) :
-    IsIso (Scheme.Modules.fromTildeΓ
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :=
-  isIso_fromTildeΓ_iff.mpr
+    IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :=
+  AlgebraicGeometry.isIso_fromTildeΓ_iff.mpr
     ⟨(CochainComplex.HomComplexR R P L).X n,
       ⟨(affineHomDegreeTildeIso R P L hP n).symm⟩⟩
 
@@ -353,12 +355,12 @@ private def affineHomCanonicalDegreeIso (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (n : ℤ) :
-    (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n ≅
-      (tilde.functor R).obj ((CochainComplex.HomComplexR R P L).X n) := by
+    (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n ≅
+      (AlgebraicGeometry.tilde.functor R).obj ((CochainComplex.HomComplexR R P L).X n) := by
   have := isIso_fromTildeΓ_sheafHomComplex R P L hP n
-  exact (asIso (Scheme.Modules.fromTildeΓ
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n))).symm ≪≫
-    (tilde.functor R).mapIso (affineHomSectionsLinearEquiv R P L n).toModuleIso
+  exact (asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n))).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapIso (affineHomSectionsLinearEquiv R P L n).toModuleIso
 
 /-- The inverse of the canonical degreewise comparison sends the canonical global section
 attached to a Hom cochain `α` to the section whose components are the sheaf maps induced by the
@@ -368,16 +370,16 @@ private lemma affineHomCanonicalDegreeIso_inv_sections (R : CommRingCat.{u})
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
     (n p q : ℤ) (hpq : p + n = q) (α : CochainComplex.HomComplex.Cochain P L n) :
-    (((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
+    (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
         (((affineHomCanonicalDegreeIso R P L hP n).inv).val.app (op ⊤)
-          (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
-      (tilde.map (α.v p q hpq)).over ⊤ := by
-  let H := sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
+          (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
+      (AlgebraicGeometry.tilde.map (α.v p q hpq)).over ⊤ := by
+  let H := RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
   let e := affineHomSectionsLinearEquiv R P L n
   set s := ((affineHomCanonicalDegreeIso R P L hP n).inv).val.app (op ⊤)
-    (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α) with hs
+    (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α) with hs
   have hc := congrArg (fun k : (CochainComplex.HomComplexR R P L).X n ⟶
-      (moduleSpecΓFunctor (R := R)).obj (H.obj.X n) => k α)
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj (H.obj.X n) => k α)
     (tilde_adjunction_unit_map_counit (R := R) (H.obj.X n) e.toModuleIso.inv)
   have he : affineHomSectionsLinearMap R P L n s = α := by
     change e _ = α
@@ -392,27 +394,27 @@ private lemma affineHomCanonicalDegreeIso_inv_sections (R : CommRingCat.{u})
 /-- Two morphisms out of a sheafification agree as soon as they agree on the canonical global
 sections. -/
 public lemma tildeHom_ext_globalSections (R : CommRingCat.{u}) {M : ModuleCat.{u} R}
-    {Q : (Spec R).Modules} (f g : tilde M ⟶ Q)
-    (h : ∀ x : M, f.val.app (op ⊤) (tilde.toOpen M ⊤ x) =
-      g.val.app (op ⊤) (tilde.toOpen M ⊤ x)) : f = g :=
-  ((tilde.adjunction (R := R)).homEquiv M Q).injective (ModuleCat.hom_ext (LinearMap.ext h))
+    {Q : (AlgebraicGeometry.Spec R).Modules} (f g : AlgebraicGeometry.tilde M ⟶ Q)
+    (h : ∀ x : M, f.val.app (op ⊤) (AlgebraicGeometry.tilde.toOpen M ⊤ x) =
+      g.val.app (op ⊤) (AlgebraicGeometry.tilde.toOpen M ⊤ x)) : f = g :=
+  ((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv M Q).injective (ModuleCat.hom_ext (LinearMap.ext h))
 
 /-- The module Hom cochain attached to a section commutes with the differentials. -/
 public lemma affineHomSectionsLinearMap_δ (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n m : ℤ)
-    (s : (moduleSpecΓFunctor (R := R)).obj
-      ((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
+    (s : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj
+      ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj.X n)) :
     CochainComplex.HomComplex.δ n m (affineHomSectionsLinearMap R P L n s) =
       affineHomSectionsLinearMap R P L m
-        (((moduleSpecΓFunctor (R := R)).map ((sheafHomComplex (specSite R) ((tildeCx R).obj P)
+        (((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P)
           ((tildeCx R).obj L)).obj.d n m)).hom s) := by
-  let H := sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
+  let H := RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
   apply (fullyFaithfulCochainAddEquiv (tildeTop R)
     (fullyFaithfulTildeOverTop R) P L m).injective
   change (CochainComplex.HomComplex.δ n m
       (affineHomSectionsLinearMap R P L n s)).map (tildeTop R) =
     (affineHomSectionsLinearMap R P L m
-      (((moduleSpecΓFunctor (R := R)).map (H.obj.d n m)).hom s)).map (tildeTop R)
+      (((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map (H.obj.d n m)).hom s)).map (tildeTop R)
   rw [← CochainComplex.HomComplex.δ_map, affineHomSectionsLinearMap_map,
     affineHomSectionsLinearMap_map]
   exact (H.sectionsEquiv_d ⊤ n m s).symm
@@ -423,8 +425,8 @@ public lemma affineHomSectionsLinearEquiv_comm (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (n m : ℤ) :
     (affineHomSectionsLinearEquiv R P L n).toModuleIso.hom ≫
         (CochainComplex.HomComplexR R P L).d n m =
-      (((moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj).d n m ≫
+      (((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+          (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj).d n m ≫
         (affineHomSectionsLinearEquiv R P L m).toModuleIso.hom :=
   ModuleCat.hom_ext (LinearMap.ext fun s => affineHomSectionsLinearMap_δ R P L n m s)
 
@@ -432,8 +434,8 @@ public lemma affineHomSectionsLinearEquiv_comm (R : CommRingCat.{u})
 the module Hom complex. -/
 public def affineHomSectionsComplexIso (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) :
-    ((moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj ≅
+    ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj ≅
       CochainComplex.HomComplexR R P L :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => (affineHomSectionsLinearEquiv R P L n).toModuleIso)
@@ -442,20 +444,20 @@ public def affineHomSectionsComplexIso (R : CommRingCat.{u})
 /-- The degreewise counit of the sheafification adjunction, assembled into a morphism from the
 sheafification of the complex of global sections. -/
 public def fromTildeΓComplex (R : CommRingCat.{u})
-    (K : CochainComplex ((Spec R).Modules) ℤ) :
+    (K : CochainComplex ((AlgebraicGeometry.Spec R).Modules) ℤ) :
     (tildeCx R).obj
-      (((moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ⟶
+      (((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ⟶
       K where
-  f n := Scheme.Modules.fromTildeΓ (K.X n)
-  comm' n m _ := (Scheme.Modules.fromTildeΓNatTrans.naturality (K.d n m)).symm
+  f n := AlgebraicGeometry.Scheme.Modules.fromTildeΓ (K.X n)
+  comm' n m _ := (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality (K.d n m)).symm
 
 /-- A complex of modules on an affine scheme whose terms are all sheafifications of their
 global sections is the sheafification of its complex of global sections. -/
 public def tildeΓComplexIso (R : CommRingCat.{u})
-    (K : CochainComplex ((Spec R).Modules) ℤ)
-    (hiso : ∀ n, IsIso (Scheme.Modules.fromTildeΓ (K.X n))) :
+    (K : CochainComplex ((AlgebraicGeometry.Spec R).Modules) ℤ)
+    (hiso : ∀ n, IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ (K.X n))) :
     (tildeCx R).obj
-      (((moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
+      (((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       K := by
   haveI : ∀ n, IsIso ((fromTildeΓComplex R K).f n) := hiso
   haveI := HomologicalComplex.Hom.isIso_of_components (fromTildeΓComplex R K)
@@ -476,7 +478,7 @@ public def affineHomComplexTildeIso (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite) :
-    (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj ≅
+    (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj ≅
       (tildeCx R).obj (CochainComplex.HomComplexR R P L) :=
   (tildeΓComplexIso R _
       (fun n => isIso_fromTildeΓ_sheafHomComplex R P L hP n)).symm ≪≫
@@ -491,12 +493,13 @@ public theorem affineHomComplexTildeIso_inv_toOpen (R : CommRingCat.{u})
     [∀ i, Projective (P.X i)] [∀ i, Module.Finite R (P.X i)]
     (hP : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
     (n p q : ℤ) (hpq : p + n = q) (α : CochainComplex.HomComplex.Cochain P L n) :
-    (((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
+    (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
         (((affineHomComplexTildeIso R P L hP).inv.f n).val.app (op ⊤)
-          (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
-      (tilde.map (α.v p q hpq)).over ⊤ :=
+          (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
+      (AlgebraicGeometry.tilde.map (α.v p q hpq)).over ⊤ :=
   affineHomCanonicalDegreeIso_inv_sections R P L hP n p q hpq α
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,13 +59,15 @@ is tagged at its own definition is infrastructure, not a tag.
 * [Stacks Project, Tag 00YT](https://stacks.math.columbia.edu/tag/00YT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -125,12 +127,12 @@ public def moduleShriekConstantForget₂Iso (Λ : Type (u + 1)) [Ring Λ]
         (smallEtalePostcompose B X.obj X.property U) (ModuleCat.{u + 1} Λ)
         (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
         (SmallEtale.topology B X.obj X.property)).app _).symm) ≪≫ ?_
-  refine ((smallEtalePostcompose B X.obj X.property U).sheafPullbackSheafComposeIso
+  refine ((CategoryTheory.Functor.sheafPullbackSheafComposeIso (smallEtalePostcompose B X.obj X.property U)
     (ModuleCat.{u + 1} Λ) (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X.obj X.property)
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
     ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-      (ModuleCat.{u + 1} Λ)).obj (ModuleCat.of Λ (ULift.{u + 1} Λ)))).symm ≪≫ ?_
+      (ModuleCat.{u + 1} Λ)).obj (ModuleCat.of Λ (ULift.{u + 1} Λ))))).symm ≪≫ ?_
   refine ((smallEtalePostcompose B X.obj X.property U).sheafPullback AddCommGrpCat.{u + 1}
       (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (SmallEtale.topology B X.obj X.property)).mapIso
@@ -167,3 +169,4 @@ public def abelianShriekZModIsoForget₂ModuleShriekConstant (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

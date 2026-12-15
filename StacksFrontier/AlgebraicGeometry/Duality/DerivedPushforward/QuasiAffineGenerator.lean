@@ -71,8 +71,8 @@ affine derived Spec–Γ equivalence and the open-immersion adjunction are avail
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -102,8 +102,8 @@ structure sheaf is the structure sheaf (`pullbackUnitIso`). -/
 def restrictFunctorObjUnitIso :
     (Scheme.Modules.restrictFunctor j).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf :=
-  (Scheme.Modules.restrictFunctorIsoPullback j).app (Scheme.unitModule Y) ≪≫
-    Scheme.Modules.pullbackUnitIso j
+  (Scheme.Modules.restrictFunctorIsoPullback j).app (AlgebraicGeometry.Scheme.unitModule Y) ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso j
 
 /-- **`Lj^*𝒪_Y ≅ 𝒪_X` in `D_QCoh`, for an open immersion of schemes.** `Lj^*` is restriction,
 restriction is exact so it carries a module in degree zero to its restriction in degree zero, and
@@ -140,10 +140,10 @@ def derivedTildeObjUnitIso (R : CommRingCat.{u}) :
 of `D(R)`, derived sheafification is an equivalence `D(R) ≌ D_QCoh(𝒪_{Spec R})` commuting with
 the shift ([Stacks, Tag 06Z0]), and it carries `R[0]` to `𝒪_{Spec R}[0]`. -/
 theorem isWeakTriangulatedGenerator_derivedStructureSheaf_spec (R : CommRingCat.{u}) :
-    (ObjectProperty.singleton (derivedStructureSheaf (Spec R))).IsWeakTriangulatedGenerator := by
-  have hM : (ObjectProperty.singleton
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (derivedStructureSheaf (Spec R)))) := by
+  have hM : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        (ModuleCat.of R R))).IsWeakTriangulatedGenerator :=
+        (ModuleCat.of R R)))) :=
     StacksDraft.Perfect.isWeakTriangulatedGenerator_regularModule
   have hE := CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_obj_of_equivalence
     (AlgebraicGeometry.derivedTildeQuasicoherentEquivalence R) _ hM
@@ -164,7 +164,7 @@ a generator on the affine target by
   the structure sheaf O_X is a generator for D_QCoh(O_X)"]
 theorem isWeakTriangulatedGenerator_derivedStructureSheaf_of_isQuasiAffine (X : Scheme.{u})
     [X.IsQuasiAffine] :
-    (ObjectProperty.singleton (derivedStructureSheaf X)).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (derivedStructureSheaf X))) := by
   have : IsOpenImmersion X.toSpecΓ := inferInstance
   have : CompactSpace X := inferInstance
   have : QuasiSeparatedSpace X := inferInstance

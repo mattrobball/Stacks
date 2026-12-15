@@ -108,14 +108,16 @@ through, so the composite is not recognised as type-correct.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.SchemeModuleGlue
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
@@ -135,6 +137,7 @@ theorem map_map_eq_map_map (N : PresheafOfModules.{u} 𝒪) {A B C D : Opens X}
 end PresheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The sections of a chart module over an open of the base -/
 
@@ -143,9 +146,9 @@ module over the functions on `W`.  By `rfl` the underlying type is the sections 
 `V.ι ⁻¹ᵁ W`; passing through the pushforward is what makes the scalars `𝒪_Y(W)`, so that every
 open of `Y` carries its sections over one ring and the transition data below needs no
 transport. -/
-abbrev overlapChartSections {Y : Scheme.{u}} (V : Y.Opens) (L : V.toScheme.Modules)
+abbrev overlapChartSections {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) (L : V.toScheme.Modules)
     (W : Y.Opens) : ModuleCat.{u} (ToType (Y.ringCatSheaf.obj.obj (op W))) :=
-  ((Scheme.Modules.pushforward V.ι).obj L).val.obj (op W)
+  ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj L).val.obj (op W)
 
 /-! ### The gluing -/
 
@@ -160,7 +163,7 @@ The hypotheses are exactly the data fields of
 `Stacks.AlgebraicGeometry.SchemeModuleGlue.ChartGlueData`; the module is its `glued` and the
 isomorphisms are its `chartIso`.  See `AlgebraicGeometry.transOfRestrictIso` and its two
 companion lemmas for the converse, which builds the hypotheses out of the conclusion. -/
-theorem exists_module_of_overlapCompatible {Y : Scheme.{u}} {ι : Type u}
+theorem exists_module_of_overlapCompatible {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
     (V : ι → Y.Opens) (L : ∀ i, (V i).toScheme.Modules)
     (φ : ∀ (i j : ι) {W : Y.Opens}, W ≤ V i → W ≤ V j →
       overlapChartSections (V i) (L i) W ≃ₗ[Y.ringCatSheaf.obj.obj (op W)]
@@ -168,12 +171,12 @@ theorem exists_module_of_overlapCompatible {Y : Scheme.{u}} {ι : Type u}
     (φ_map : ∀ (i j : ι) {W W' : Y.Opens} (hi : W ≤ V i) (hj : W ≤ V j) (hW : W' ≤ W)
       (s : overlapChartSections (V i) (L i) W),
       φ i j (hW.trans hi) (hW.trans hj)
-          (((Scheme.Modules.pushforward (V i).ι).obj (L i)).val.resLE hW s)
-        = ((Scheme.Modules.pushforward (V j).ι).obj (L j)).val.resLE hW (φ i j hi hj s))
+          ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V i).ι).obj (L i)).val hW s))
+        = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V j).ι).obj (L j)).val hW (φ i j hi hj s)))
     (φ_trans : ∀ (i j k : ι) {W : Y.Opens} (hi : W ≤ V i) (hj : W ≤ V j) (hk : W ≤ V k)
       (s : overlapChartSections (V i) (L i) W),
       φ j k hj hk (φ i j hi hj s) = φ i k hi hk s) :
-    ∃ M : Y.Modules, ∀ i, Nonempty (Scheme.Modules.restrict M (V i).ι ≅ L i) :=
+    ∃ M : Y.Modules, ∀ i, Nonempty (AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) :=
   let G : ChartGlueData Y V :=
     { chart := fun i => (V i).toScheme
       hom := fun i => (V i).ι
@@ -194,7 +197,7 @@ Together with `AlgebraicGeometry.exists_schemeIso_of_isOpenCover_of_overlapCompa
 `StacksFrontier/AlgebraicGeometry/QuasiCoherent/ReconstructionGluedIso.lean` this is the whole last
 step of [Stacks, Tag 0GPJ], reduced to the two overlap compatibilities for the schemes and the
 transition data for the modules. -/
-theorem exists_invertibleModule_of_isOpenCover_of_overlapCompatible {Y : Scheme.{u}} {ι : Type u}
+theorem exists_invertibleModule_of_isOpenCover_of_overlapCompatible {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
     (V : ι → Y.Opens) (hV : IsOpenCover V) (L : ∀ i, (V i).toScheme.Modules)
     (hL : ∀ i, Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
       (V i).toScheme.ringCatSheaf.property (L i))
@@ -204,12 +207,12 @@ theorem exists_invertibleModule_of_isOpenCover_of_overlapCompatible {Y : Scheme.
     (φ_map : ∀ (i j : ι) {W W' : Y.Opens} (hi : W ≤ V i) (hj : W ≤ V j) (hW : W' ≤ W)
       (s : overlapChartSections (V i) (L i) W),
       φ i j (hW.trans hi) (hW.trans hj)
-          (((Scheme.Modules.pushforward (V i).ι).obj (L i)).val.resLE hW s)
-        = ((Scheme.Modules.pushforward (V j).ι).obj (L j)).val.resLE hW (φ i j hi hj s))
+          ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V i).ι).obj (L i)).val hW s))
+        = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V j).ι).obj (L j)).val hW (φ i j hi hj s)))
     (φ_trans : ∀ (i j k : ι) {W : Y.Opens} (hi : W ≤ V i) (hj : W ≤ V j) (hk : W ≤ V k)
       (s : overlapChartSections (V i) (L i) W),
       φ j k hj hk (φ i j hi hj s) = φ i k hi hk s) :
-    ∃ M : Y.Modules, (∀ i, Nonempty (Scheme.Modules.restrict M (V i).ι ≅ L i)) ∧
+    ∃ M : Y.Modules, (∀ i, Nonempty (AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i)) ∧
       Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M := by
   obtain ⟨M, hM⟩ := exists_module_of_overlapCompatible V L φ φ_map φ_trans
   refine ⟨M, hM, Stacks.Modules.isInvertible_of_isInvertible_restrict_isOpenCover M V hV
@@ -221,15 +224,15 @@ theorem exists_invertibleModule_of_isOpenCover_of_overlapCompatible {Y : Scheme.
 /-! ### The sections comparison for a restriction -/
 
 /-- An open of `Y` contained in `V` is the image of its preimage in the open subscheme `V`. -/
-theorem image_preimage_ι_eq_self {Y : Scheme.{u}} (V : Y.Opens) {W : Y.Opens} (h : W ≤ V) :
+theorem image_preimage_ι_eq_self {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) {W : Y.Opens} (h : W ≤ V) :
     V.ι ''ᵁ (V.ι ⁻¹ᵁ W) = W := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact inf_eq_right.mpr h
 
 /-- Two restrictions of a function between two equal opens compose to the identity.  This is
 the statement of `PresheafOfModules.map_map_eq_self` for the structure sheaf, which is what the
 scalars of the sections comparison need. -/
-theorem ringPresheaf_map_map_self {Y : Scheme.{u}} {A B : Y.Opens}
+theorem ringPresheaf_map_map_self {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Opens}
     (f : (op A : (Opens Y)ᵒᵖ) ⟶ op B) (g : (op B : (Opens Y)ᵒᵖ) ⟶ op A)
     (r : Y.presheaf.obj (op A)) : (Y.presheaf.map g) ((Y.presheaf.map f) r) = r := by
   rw [← CommRingCat.comp_apply, ← Functor.map_comp,
@@ -242,9 +245,9 @@ theorem ringPresheaf_map_map_self {Y : Scheme.{u}} {A B : Y.Opens}
 
 This is the only non-formal ingredient of the converse below: it is what makes the two chart
 descriptions of a global module comparable. -/
-def pushforwardRestrictSectionsEquiv {Y : Scheme.{u}} (M : Y.Modules)
+def pushforwardRestrictSectionsEquiv {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     (V : Y.Opens) {W : Y.Opens} (h : W ≤ V) :
-    overlapChartSections V (Scheme.Modules.restrict M V.ι) W
+    overlapChartSections V (AlgebraicGeometry.Scheme.Modules.restrict M V.ι) W
       ≃ₗ[Y.ringCatSheaf.obj.obj (op W)] M.val.obj (op W) where
   toFun x := M.val.map (eqToHom (image_preimage_ι_eq_self V h).symm).op x
   invFun y := M.val.map (eqToHom (image_preimage_ι_eq_self V h)).op y
@@ -255,7 +258,7 @@ def pushforwardRestrictSectionsEquiv {Y : Scheme.{u}} (M : Y.Modules)
       (((V.ι.appIso (V.ι ⁻¹ᵁ W)).inv).hom ((V.ι.app W).hom r))
       (x : M.val.obj (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ W))))) ?_
     congr 1
-    simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, Scheme.Opens.ι_app]
+    simp only [AlgebraicGeometry.Scheme.Opens.ι_appIso, Iso.refl_inv, AlgebraicGeometry.Scheme.Opens.ι_app]
     exact ringPresheaf_map_map_self _ _ r
   left_inv x :=
     PresheafOfModules.map_map_eq_self M.val (eqToHom (image_preimage_ι_eq_self V h).symm).op
@@ -266,28 +269,28 @@ def pushforwardRestrictSectionsEquiv {Y : Scheme.{u}} (M : Y.Modules)
       (eqToHom (image_preimage_ι_eq_self V h).symm).op y
 
 /-- `AlgebraicGeometry.pushforwardRestrictSectionsEquiv` acts by the restriction map of `M`. -/
-theorem pushforwardRestrictSectionsEquiv_apply {Y : Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
+theorem pushforwardRestrictSectionsEquiv_apply {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
     {W : Y.Opens} (h : W ≤ V)
-    (x : overlapChartSections V (Scheme.Modules.restrict M V.ι) W) :
+    (x : overlapChartSections V (AlgebraicGeometry.Scheme.Modules.restrict M V.ι) W) :
     pushforwardRestrictSectionsEquiv M V h x
       = M.val.map (eqToHom (image_preimage_ι_eq_self V h).symm).op
           (x : M.val.obj (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ W)))) := rfl
 
 /-- The sections comparison commutes with restriction to a smaller open: both sides are two
 restriction maps of `M` between the same pair of opens. -/
-theorem pushforwardRestrictSectionsEquiv_resLE {Y : Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
+theorem pushforwardRestrictSectionsEquiv_resLE {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) (V : Y.Opens)
     {W W' : Y.Opens} (h : W ≤ V) (hW : W' ≤ W)
-    (x : overlapChartSections V (Scheme.Modules.restrict M V.ι) W) :
+    (x : overlapChartSections V (AlgebraicGeometry.Scheme.Modules.restrict M V.ι) W) :
     pushforwardRestrictSectionsEquiv M V (hW.trans h)
-        (((Scheme.Modules.pushforward V.ι).obj (Scheme.Modules.restrict M V.ι)).val.resLE hW x)
-      = M.val.resLE hW (pushforwardRestrictSectionsEquiv M V h x) := by
+        ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (AlgebraicGeometry.Scheme.Modules.restrict M V.ι)).val hW x))
+      = (Stacks.PresheafOfModules.resLE M.val hW (pushforwardRestrictSectionsEquiv M V h x)) := by
   have hL : pushforwardRestrictSectionsEquiv M V (hW.trans h)
-        (((Scheme.Modules.pushforward V.ι).obj (Scheme.Modules.restrict M V.ι)).val.resLE hW x)
+        ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (AlgebraicGeometry.Scheme.Modules.restrict M V.ι)).val hW x))
       = M.val.map (eqToHom (image_preimage_ι_eq_self V (hW.trans h)).symm).op
           (M.val.map (homOfLE (show V.ι ''ᵁ (V.ι ⁻¹ᵁ W') ≤ V.ι ''ᵁ (V.ι ⁻¹ᵁ W) from
-            Scheme.Hom.image_mono _ ((Opens.map V.ι.base).map (homOfLE hW)).le)).op
+            AlgebraicGeometry.Scheme.Hom.image_mono _ ((Opens.map V.ι.base).map (homOfLE hW)).le)).op
             (x : M.val.obj (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ W))))) := rfl
-  have hR : M.val.resLE hW (pushforwardRestrictSectionsEquiv M V h x)
+  have hR : (Stacks.PresheafOfModules.resLE M.val hW (pushforwardRestrictSectionsEquiv M V h x))
       = M.val.map (homOfLE hW).op
           (M.val.map (eqToHom (image_preimage_ι_eq_self V h).symm).op
             (x : M.val.obj (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ W))))) := rfl
@@ -295,38 +298,38 @@ theorem pushforwardRestrictSectionsEquiv_resLE {Y : Scheme.{u}} (M : Y.Modules) 
   exact PresheafOfModules.map_map_eq_map_map M.val _ _ _ _ _
 
 /-- `AlgebraicGeometry.pushforwardRestrictSectionsEquiv_resLE` read through the inverse. -/
-theorem pushforwardRestrictSectionsEquiv_symm_resLE {Y : Scheme.{u}} (M : Y.Modules)
+theorem pushforwardRestrictSectionsEquiv_symm_resLE {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     (V : Y.Opens) {W W' : Y.Opens} (h : W ≤ V) (hW : W' ≤ W) (y : M.val.obj (op W)) :
-    (pushforwardRestrictSectionsEquiv M V (hW.trans h)).symm (M.val.resLE hW y)
-      = ((Scheme.Modules.pushforward V.ι).obj (Scheme.Modules.restrict M V.ι)).val.resLE hW
-          ((pushforwardRestrictSectionsEquiv M V h).symm y) := by
+    (pushforwardRestrictSectionsEquiv M V (hW.trans h)).symm ((Stacks.PresheafOfModules.resLE M.val hW y))
+      = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (AlgebraicGeometry.Scheme.Modules.restrict M V.ι)).val hW
+          ((pushforwardRestrictSectionsEquiv M V h).symm y)) := by
   rw [LinearEquiv.symm_apply_eq, pushforwardRestrictSectionsEquiv_resLE M V h hW,
     LinearEquiv.apply_symm_apply]
 
 /-- An isomorphism of modules on the open subscheme `V`, read on the sections above an open `W`
 of `Y`.  It is the evaluation at `W` of the pushforward of the isomorphism. -/
-def chartSectionsEquivOfIso {Y : Scheme.{u}} {V : Y.Opens}
+def chartSectionsEquivOfIso {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
     {L L' : V.toScheme.Modules} (e : L ≅ L') (W : Y.Opens) :
     overlapChartSections V L W ≃ₗ[Y.ringCatSheaf.obj.obj (op W)] overlapChartSections V L' W :=
-  ((Scheme.Modules.pushforward V.ι ⋙
-    SheafOfModules.evaluation Y.ringCatSheaf (op W)).mapIso e).toLinearEquiv
+  ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι ⋙
+    _root_.SheafOfModules.evaluation Y.ringCatSheaf (op W)).mapIso e).toLinearEquiv
 
 /-- `AlgebraicGeometry.chartSectionsEquivOfIso` commutes with restriction to a smaller open,
 being the component of a morphism of presheaves of modules. -/
-theorem chartSectionsEquivOfIso_resLE {Y : Scheme.{u}} {V : Y.Opens}
+theorem chartSectionsEquivOfIso_resLE {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
     {L L' : V.toScheme.Modules} (e : L ≅ L') {W W' : Y.Opens} (hW : W' ≤ W)
     (x : overlapChartSections V L W) :
-    chartSectionsEquivOfIso e W' (((Scheme.Modules.pushforward V.ι).obj L).val.resLE hW x)
-      = ((Scheme.Modules.pushforward V.ι).obj L').val.resLE hW (chartSectionsEquivOfIso e W x) :=
-  PresheafOfModules.app_resLE ((Scheme.Modules.pushforward V.ι).map e.hom).val hW x
+    chartSectionsEquivOfIso e W' ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj L).val hW x))
+      = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj L').val hW (chartSectionsEquivOfIso e W x)) :=
+  PresheafOfModules.app_resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).map e.hom).val hW x
 
 /-- `AlgebraicGeometry.chartSectionsEquivOfIso_resLE` read through the inverse. -/
-theorem chartSectionsEquivOfIso_symm_resLE {Y : Scheme.{u}} {V : Y.Opens}
+theorem chartSectionsEquivOfIso_symm_resLE {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
     {L L' : V.toScheme.Modules} (e : L ≅ L') {W W' : Y.Opens} (hW : W' ≤ W)
     (y : overlapChartSections V L' W) :
-    (chartSectionsEquivOfIso e W').symm (((Scheme.Modules.pushforward V.ι).obj L').val.resLE hW y)
-      = ((Scheme.Modules.pushforward V.ι).obj L).val.resLE hW
-          ((chartSectionsEquivOfIso e W).symm y) := by
+    (chartSectionsEquivOfIso e W').symm ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj L').val hW y))
+      = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj L).val hW
+          ((chartSectionsEquivOfIso e W).symm y)) := by
   rw [LinearEquiv.symm_apply_eq, chartSectionsEquivOfIso_resLE, LinearEquiv.apply_symm_apply]
 
 /-! ### The converse: the transition data carried by a glued module -/
@@ -339,9 +342,9 @@ This is the first of the three transition hypotheses of
 `AlgebraicGeometry.exists_module_of_overlapCompatible`, built out of its conclusion.  The other
 two are `AlgebraicGeometry.transOfRestrictIso_resLE` and
 `AlgebraicGeometry.transOfRestrictIso_trans`. -/
-def transOfRestrictIso {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
+def transOfRestrictIso {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
     {L : ∀ i, (V i).toScheme.Modules} (M : Y.Modules)
-    (e : ∀ i, Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W : Y.Opens}
+    (e : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W : Y.Opens}
     (hi : W ≤ V i) (hj : W ≤ V j) :
     overlapChartSections (V i) (L i) W ≃ₗ[Y.ringCatSheaf.obj.obj (op W)]
       overlapChartSections (V j) (L j) W :=
@@ -352,15 +355,15 @@ def transOfRestrictIso {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
 
 /-- **The second transition hypothesis holds for `AlgebraicGeometry.transOfRestrictIso`.**  Each
 of the four comparisons it is composed of commutes with restriction to a smaller open. -/
-theorem transOfRestrictIso_resLE {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
+theorem transOfRestrictIso_resLE {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
     {L : ∀ i, (V i).toScheme.Modules} (M : Y.Modules)
-    (e : ∀ i, Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W W' : Y.Opens}
+    (e : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W W' : Y.Opens}
     (hi : W ≤ V i) (hj : W ≤ V j) (hW : W' ≤ W)
     (s : overlapChartSections (V i) (L i) W) :
     transOfRestrictIso M e i j (hW.trans hi) (hW.trans hj)
-        (((Scheme.Modules.pushforward (V i).ι).obj (L i)).val.resLE hW s)
-      = ((Scheme.Modules.pushforward (V j).ι).obj (L j)).val.resLE hW
-          (transOfRestrictIso M e i j hi hj s) := by
+        ((Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V i).ι).obj (L i)).val hW s))
+      = (Stacks.PresheafOfModules.resLE ((AlgebraicGeometry.Scheme.Modules.pushforward (V j).ι).obj (L j)).val hW
+          (transOfRestrictIso M e i j hi hj s)) := by
   simp only [transOfRestrictIso, LinearEquiv.trans_apply]
   rw [chartSectionsEquivOfIso_symm_resLE, pushforwardRestrictSectionsEquiv_resLE,
     pushforwardRestrictSectionsEquiv_symm_resLE, chartSectionsEquivOfIso_resLE]
@@ -368,9 +371,9 @@ theorem transOfRestrictIso_resLE {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Op
 /-- **The cocycle condition holds for `AlgebraicGeometry.transOfRestrictIso`.**  The two
 comparisons attached to `j` cancel, because both are the single description of the sections of
 `M` over `W` coming from the chart `V j`. -/
-theorem transOfRestrictIso_trans {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
+theorem transOfRestrictIso_trans {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
     {L : ∀ i, (V i).toScheme.Modules} (M : Y.Modules)
-    (e : ∀ i, Scheme.Modules.restrict M (V i).ι ≅ L i) (i j k : ι) {W : Y.Opens}
+    (e : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) (i j k : ι) {W : Y.Opens}
     (hi : W ≤ V i) (hj : W ≤ V j) (hk : W ≤ V k)
     (s : overlapChartSections (V i) (L i) W) :
     transOfRestrictIso M e j k hj hk (transOfRestrictIso M e i j hi hj s)
@@ -386,31 +389,31 @@ module on `Y`, let `L` be a module on the open subscheme `V` isomorphic to `M|_V
 
 This is the composite of `Scheme.Modules.restrictFunctorCongr` along `(W ⟶ V) ≫ V.ι = W.ι`,
 `Scheme.Modules.restrictFunctorComp`, and the given isomorphism restricted to `W`. -/
-def restrictOfLEIso {Y : Scheme.{u}} {V : Y.Opens} (M : Y.Modules) (L : V.toScheme.Modules)
-    (e : Scheme.Modules.restrict M V.ι ≅ L) {W : Y.Opens} (h : W ≤ V) :
-    Scheme.Modules.restrict M W.ι ≅ Scheme.Modules.restrict L (Y.homOfLE h) :=
-  ((Scheme.Modules.restrictFunctorCongr (Y.homOfLE_ι h)).app M).symm ≪≫
-    (Scheme.Modules.restrictFunctorComp (Y.homOfLE h) V.ι).app M ≪≫
-    (Scheme.Modules.restrictFunctor (Y.homOfLE h)).mapIso e
+def restrictOfLEIso {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} (M : Y.Modules) (L : V.toScheme.Modules)
+    (e : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L) {W : Y.Opens} (h : W ≤ V) :
+    AlgebraicGeometry.Scheme.Modules.restrict M W.ι ≅ AlgebraicGeometry.Scheme.Modules.restrict L (Y.homOfLE h) :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (Y.homOfLE_ι h)).app M).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (Y.homOfLE h) V.ι).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (Y.homOfLE h)).mapIso e
 
 /-- **A global module restricting to the `L i` makes them agree over every open contained in two
 members of the cover.**  This is the content of `AlgebraicGeometry.transOfRestrictIso` in the
 `restrict` spelling, where it reads as an isomorphism of sheaves of modules on the open
 subscheme `W` rather than as a map of sections. -/
-def restrictHomOfLEIso {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
+def restrictHomOfLEIso {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
     {L : ∀ i, (V i).toScheme.Modules} (M : Y.Modules)
-    (e : ∀ i, Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W : Y.Opens}
+    (e : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) (i j : ι) {W : Y.Opens}
     (hi : W ≤ V i) (hj : W ≤ V j) :
-    Scheme.Modules.restrict (L i) (Y.homOfLE hi) ≅
-      Scheme.Modules.restrict (L j) (Y.homOfLE hj) :=
+    AlgebraicGeometry.Scheme.Modules.restrict (L i) (Y.homOfLE hi) ≅
+      AlgebraicGeometry.Scheme.Modules.restrict (L j) (Y.homOfLE hj) :=
   (restrictOfLEIso M (L i) (e i) hi).symm ≪≫ restrictOfLEIso M (L j) (e j) hj
 
 /-- **The cocycle condition for `AlgebraicGeometry.restrictHomOfLEIso`.**  The three comparisons
 attached to `i`, `j`, `k` over one open `W` compose, because each is obtained from the single
 description of `M|_W`. -/
-theorem restrictHomOfLEIso_trans {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
+theorem restrictHomOfLEIso_trans {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {V : ι → Y.Opens}
     {L : ∀ i, (V i).toScheme.Modules} (M : Y.Modules)
-    (e : ∀ i, Scheme.Modules.restrict M (V i).ι ≅ L i) (i j k : ι) {W : Y.Opens}
+    (e : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) (i j k : ι) {W : Y.Opens}
     (hi : W ≤ V i) (hj : W ≤ V j) (hk : W ≤ V k) :
     restrictHomOfLEIso M e i j hi hj ≪≫ restrictHomOfLEIso M e j k hj hk =
       restrictHomOfLEIso M e i k hi hk := by
@@ -419,3 +422,4 @@ theorem restrictHomOfLEIso_trans {Y : Scheme.{u}} {ι : Type u} {V : ι → Y.Op
 end AlgebraicGeometry
 
 end
+end Stacks

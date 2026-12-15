@@ -26,15 +26,17 @@ point* of its source when it is smooth on some open subspace containing that poi
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of algebraic spaces over `S` is *smooth* when the scheme morphism underlying every
@@ -42,7 +44,7 @@ commuting square of étale scheme charts of it is smooth. -/
 @[stacks 03ZC "part (1): smooth morphisms"]
 abbrev IsSmooth (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- A morphism of algebraic spaces over `S` is *smooth at* a point `x` of its source when it is
 smooth on some open subspace of the source having a point over `x`. -/
@@ -55,3 +57,4 @@ abbrev IsSmoothAt (f : X ⟶ Y) (x : points B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

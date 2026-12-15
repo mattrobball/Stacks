@@ -46,17 +46,19 @@ structure sheaf is a sheaf of `𝔽_p`-algebras, which is what the source assume
 * [Stacks Project, Tag 0EU1](https://stacks.math.columbia.edu/tag/0EU1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0EVL.** Let `p` be a prime number and let `S` be a scheme over `𝔽_p`, contained in a
 big h site `B`.  Then `X ↦ lim_F Γ(X, 𝒪_X)`, the limit of the `p`-power map on global functions,
@@ -77,3 +79,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

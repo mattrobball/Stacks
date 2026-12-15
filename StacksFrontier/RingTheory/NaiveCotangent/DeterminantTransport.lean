@@ -32,10 +32,11 @@ does not depend on the span, and it commutes with base change.
 * `NaiveCotangent.detTransport_baseChange`: `detTransport` commutes with base change.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Algebra TwoTermDeterminant
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Algebra _root_.CategoryTheory.Algebra TwoTermDeterminant
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace NaiveCotangent
 
@@ -244,7 +245,7 @@ theorem ChainMap.isDegreewiseSurjective_toHom {g : ChainMap C D}
 end ChainMap
 
 /-- Morphisms of two-term complexes are determined by their two components. -/
-theorem _root_.TwoTermComplex.Hom.ext_neg_zero {K₁ K₀ L₁ L₀ : Type*}
+theorem _root_.Stacks.TwoTermComplex.Hom.ext_neg_zero {K₁ K₀ L₁ L₀ : Type*}
     [AddCommGroup K₁] [Module B K₁] [AddCommGroup K₀] [Module B K₀]
     [AddCommGroup L₁] [Module B L₁] [AddCommGroup L₀] [Module B L₀]
     {K : K₁ →ₗ[B] K₀} {L : L₁ →ₗ[B] L₀} {a b : TwoTermComplex.Hom K L}
@@ -298,7 +299,7 @@ theorem doubleHom_comp_hom (g : ChainMap C D) {K L : DerivedCategory (ModuleCat.
   rfl
 
 /-- `TwoTermComplex.Hom.detEquiv` depends only on the morphism. -/
-theorem _root_.TwoTermComplex.Hom.detEquiv_congr {K₁ K₀ L₁ L₀ : Type u}
+theorem _root_.Stacks.TwoTermComplex.Hom.detEquiv_congr {K₁ K₀ L₁ L₀ : Type u}
     [AddCommGroup K₁] [Module B K₁] [Module.Finite B K₁] [Module.Projective B K₁]
     [AddCommGroup K₀] [Module B K₀] [Module.Finite B K₀] [Module.Projective B K₀]
     [AddCommGroup L₁] [Module B L₁] [Module.Finite B L₁] [Module.Projective B L₁]
@@ -666,3 +667,4 @@ end BaseChange
 end NaiveCotangent
 
 end
+end Stacks

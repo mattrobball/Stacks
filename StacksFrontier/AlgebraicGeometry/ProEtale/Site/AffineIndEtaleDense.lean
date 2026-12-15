@@ -59,8 +59,9 @@ universe by `AlgebraicGeometry.ProEtale.AffineIndEtaleProetale.essentiallySmall`
 
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -118,8 +119,8 @@ namespace AffineIndEtaleProetale
 
 /-- Every affine object of the small pro-étale site of an affine `S` is covered by a single
 affine ind-étale object. -/
-private theorem exists_cover_affine [IsAffine S.obj]
-    (X : SmallProetale B S.obj S.property) (hX : IsAffine (B.inclusion.obj X.obj.left)) :
+private theorem exists_cover_affine [AlgebraicGeometry.IsAffine S.obj]
+    (X : SmallProetale B S.obj S.property) (hX : AlgebraicGeometry.IsAffine (B.inclusion.obj X.obj.left)) :
     ∃ (V : AffineIndEtaleProetale B S) (f : (inclusion B S).obj V ⟶ X),
       SmallProetale.IsCovering B S.obj S.property
         ⟨X, PreZeroHypercover.singleton.{u + 1} f⟩ ∧
@@ -133,34 +134,34 @@ private theorem exists_cover_affine [IsAffine S.obj]
   let fr : A →+* D := fX.appTop.hom
   have hfr : let := fr.toAlgebra; Algebra.WeaklyEtale A D :=
     @weaklyEtale_appTop_of_isAffine _ _ _ _ fX X.property
-  have hκ : Cardinal.aleph0 ≤ U.size := by
+  have hκ : Cardinal.aleph0 ≤ (Scheme.size U) := by
     rw [Scheme.size_of_isAffine U]
     exact le_max_left _ _
-  have hD : Cardinal.mk D ≤ U.size := by
+  have hD : Cardinal.mk D ≤ (Scheme.size U) := by
     rw [Scheme.size_of_isAffine U]
     exact le_max_right _ _
   obtain ⟨E, hE, g, hff, hindDE, hindAE, hsize⟩ :=
-    exists_bounded_faithfullyFlat_indEtale_extension fr hfr U.size hκ hD
+    exists_bounded_faithfullyFlat_indEtale_extension fr hfr (Scheme.size U) hκ hD
   let _ : Algebra D E := g.toAlgebra
   let _ : Algebra A D := fr.toAlgebra
   let _ : Algebra A E := (g.comp fr).toAlgebra
   let φ : CommRingCat.of A ⟶ CommRingCat.of E := CommRingCat.ofHom (g.comp fr)
-  let P : Scheme := Scheme.Spec.obj (op (CommRingCat.of E))
-  let q : P ⟶ U := Scheme.Spec.map (CommRingCat.ofHom g).op ≫ U.isoSpec.inv
+  let P : AlgebraicGeometry.Scheme := AlgebraicGeometry.Scheme.Spec.obj (op (CommRingCat.of E))
+  let q : P ⟶ U := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op ≫ U.isoSpec.inv
   let p : P ⟶ S.obj := q ≫ fX
-  have hκbound : Cardinal.aleph0 ≤ Cardinal.proetaleBound U.size := by
-    have hbound : U.size ^ Cardinal.aleph0 ≤ Cardinal.proetaleBound U.size := by
-      change U.size ^ Cardinal.aleph0 ≤
-        max (U.size ^ ((2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ U.size))))
-          (max (U.size ^ Cardinal.aleph0) (Order.succ U.size))
+  have hκbound : Cardinal.aleph0 ≤ Cardinal.proetaleBound (Scheme.size U) := by
+    have hbound : (Scheme.size U) ^ Cardinal.aleph0 ≤ Cardinal.proetaleBound (Scheme.size U) := by
+      change (Scheme.size U) ^ Cardinal.aleph0 ≤
+        max ((Scheme.size U) ^ ((2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (Scheme.size U)))))
+          (max ((Scheme.size U) ^ Cardinal.aleph0) (Order.succ (Scheme.size U)))
       exact (le_max_left _ _).trans (le_max_right _ _)
-    exact hκ.trans ((Cardinal.self_le_power U.size Cardinal.one_le_aleph0).trans hbound)
-  have hPsize : P.size ≤ Cardinal.proetaleBound U.size := by
-    have hspec : P.size = max Cardinal.aleph0 (Cardinal.mk E) := by
+    exact hκ.trans ((Cardinal.self_le_power (Scheme.size U) Cardinal.one_le_aleph0).trans hbound)
+  have hPsize : (Scheme.size P) ≤ Cardinal.proetaleBound (Scheme.size U) := by
+    have hspec : (Scheme.size P) = max Cardinal.aleph0 (Cardinal.mk E) := by
       simpa [P] using Scheme.size_Spec (CommRingCat.of E)
     rw [hspec]
     exact max_le hκbound hsize
-  have hPcut : P.size < B.cutoff := B.closed_under_proetaleBound X.obj.left.property hPsize
+  have hPcut : (Scheme.size P) < B.cutoff := B.closed_under_proetaleBound X.obj.left.property hPsize
   let YB : B.Scheme := ⟨P, hPcut⟩
   let qB : YB ⟶ X.obj.left :=
     B.inclusion.preimage (show B.inclusion.obj YB ⟶ B.inclusion.obj X.obj.left from q)
@@ -174,23 +175,23 @@ private theorem exists_cover_affine [IsAffine S.obj]
       (show B.inclusion.obj YB ⟶ B.inclusion.obj (⟨S.obj, S.property⟩ : B.Scheme) from p)
   have hindP : ObjectProperty.ind.{u}
       (fun C : Under (CommRingCat.of A) ↦ C.hom.hom.Etale) (Under.mk p.appTop) := by
-    let e := (Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv
-    have heq : p.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of E)).hom = φ := by
-      change (fX.appTop ≫ q.appTop) ≫ (Scheme.ΓSpecIso (CommRingCat.of E)).hom = φ
-      have hinv : U.isoSpec.inv.appTop = (Scheme.ΓSpecIso D).inv := by
-        apply (cancel_mono (Scheme.ΓSpecIso D).hom).1
-        have hh : U.isoSpec.hom.appTop = (Scheme.ΓSpecIso D).hom := Scheme.toSpecΓ_appTop U
-        rw [Iso.inv_hom_id, ← hh, ← Scheme.Hom.comp_appTop, U.isoSpec.hom_inv_id]
+    let e := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv
+    have heq : p.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom = φ := by
+      change (fX.appTop ≫ q.appTop) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom = φ
+      have hinv : U.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso D).inv := by
+        apply (cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso D).hom).1
+        have hh : U.isoSpec.hom.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso D).hom := AlgebraicGeometry.Scheme.toSpecΓ_appTop U
+        rw [Iso.inv_hom_id, ← hh, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, U.isoSpec.hom_inv_id]
         rfl
-      have hqmap : q.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of E)).hom =
+      have hqmap : q.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom =
           CommRingCat.ofHom g := by
-        change (U.isoSpec.inv.appTop ≫ (Scheme.Spec.map (CommRingCat.ofHom g).op).appTop) ≫
-          (Scheme.ΓSpecIso (CommRingCat.of E)).hom = CommRingCat.ofHom g
+        change (U.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).appTop) ≫
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom = CommRingCat.ofHom g
         rw [hinv]
-        have hnat := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom g)
-        change (Scheme.Spec.map (CommRingCat.ofHom g).op).appTop ≫
-          (Scheme.ΓSpecIso (CommRingCat.of E)).hom =
-          (Scheme.ΓSpecIso D).hom ≫ CommRingCat.ofHom g at hnat
+        have hnat := AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom g)
+        change (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).appTop ≫
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom =
+          (AlgebraicGeometry.Scheme.ΓSpecIso D).hom ≫ CommRingCat.ofHom g at hnat
         rw [Category.assoc, hnat]
         simp
       rw [Category.assoc, hqmap]
@@ -203,7 +204,7 @@ private theorem exists_cover_affine [IsAffine S.obj]
       apply e.injective
       rw [RingEquiv.apply_symm_apply]
       symm
-      change (Scheme.ΓSpecIso (CommRingCat.of E)).hom (p.appTop.hom a) = (g.comp fr) a
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom (p.appTop.hom a) = (g.comp fr) a
       have := congrArg (fun h : CommRingCat.of A ⟶ CommRingCat.of E => h.hom a) heq
       simpa [CommRingCat.comp_apply, φ, e] using this
     refine (indEtale_iff_ind_etale_underMk (R := CommRingCat.of A) (B := Γ(P, ⊤))).1 ?_
@@ -211,33 +212,33 @@ private theorem exists_cover_affine [IsAffine S.obj]
       (indEtale_iff_ind_etale_underMk.2 hindAE)
   have hweakg : @Algebra.WeaklyEtale D E _ _ g.toAlgebra :=
     Algebra.weaklyEtale_of_ind_etale (indEtale_iff_ind_etale_underMk.2 hindDE)
-  have hweakq : WeaklyEtale q := by
-    have hs : WeaklyEtale (Scheme.Spec.map (CommRingCat.ofHom g).op) := by
+  have hweakq : AlgebraicGeometry.WeaklyEtale q := by
+    have hs : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op) := by
       simpa using (weaklyEtale_specMap_iff (CommRingCat.ofHom g)).2 hweakg
     exact inferInstance
-  let _ : AlgebraicGeometry.Surjective (Scheme.Spec.map (CommRingCat.ofHom g).op) := by
-    exact ((flat_and_surjective_SpecMap_iff (CommRingCat.ofHom g)).mpr hff).2
+  let _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op) := by
+    exact ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom g)).mpr hff).2
   let _ : AlgebraicGeometry.Surjective q := by
     dsimp [q]
     exact ⟨(U.isoSpec.inv).surjective.comp
-      (Scheme.Hom.surjective (Scheme.Spec.map (CommRingCat.ofHom g).op))⟩
-  let _ : QuasiCompact q := by
+      (AlgebraicGeometry.Scheme.Hom.surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op))⟩
+  let _ : AlgebraicGeometry.QuasiCompact q := by
     dsimp [q]
     infer_instance
   have hbound : Cardinal.mk PUnit ≤ B.coveringBound := by
     simpa using (B.covering_isSite.1 (𝟙 X.obj.left)).2
   let raw : PreZeroHypercover X.obj.left := { I₀ := PUnit, X _ := YB, f _ := qB }
   have hraw : B.IsProetaleCovering ⟨X.obj.left, raw⟩ := by
-    change (raw.map B.inclusion).presieve₀ ∈ Scheme.proetalePrecoverage X.obj.left.obj
+    change (raw.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage X.obj.left.obj
     have heq : (raw.map B.inclusion).presieve₀ = Presieve.singleton q := by
       change Presieve.ofArrows (fun _ : PUnit => B.inclusion.obj YB)
         (fun _ => B.inclusion.map qB) = _
       rw [hqB, Presieve.ofArrows_pUnit]
     rw [heq]
-    exact Scheme.Hom.singleton_mem_propQCPrecoverage hweakq
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage hweakq
   let Vsmall : SmallProetale B S.obj S.property :=
     ⟨Over.mk pB, by
-      change WeaklyEtale (B.inclusion.map pB)
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map pB)
       rw [hpB]
       exact inferInstance⟩
   have hVind : ObjectProperty.ind.{u} (fun C : Under Γ(S.obj, ⊤) ↦ C.hom.hom.Etale)
@@ -245,7 +246,7 @@ private theorem exists_cover_affine [IsAffine S.obj]
     have hmor : B.inclusion.map Vsmall.obj.hom = p := hpB
     rw [hmor]
     exact hindP
-  let V : AffineIndEtaleProetale B S := ⟨Vsmall, ⟨isAffine_Spec _, hVind⟩⟩
+  let V : AffineIndEtaleProetale B S := ⟨Vsmall, ⟨AlgebraicGeometry.isAffine_Spec _, hVind⟩⟩
   let aSmall : Vsmall ⟶ X := ObjectProperty.homMk <| Over.homMk qB (by
     change qB ≫ X.obj.hom = pB
     apply B.inclusion.map_injective
@@ -281,7 +282,7 @@ private theorem exists_cover_affine [IsAffine S.obj]
 /-- A covering of an object of the small pro-étale site pulls back, along a morphism to it from
 an affine ind-étale object, to a standard pro-étale covering each member of which factors
 through the given covering. -/
-private theorem finite_pullback_refinement [IsAffine S.obj] (X : AffineIndEtaleProetale B S)
+private theorem finite_pullback_refinement [AlgebraicGeometry.IsAffine S.obj] (X : AffineIndEtaleProetale B S)
     {U : SmallProetale B S.obj S.property} (a : (inclusion B S).obj X ⟶ U)
     (E : PreZeroHypercover.{u + 1} U)
     (hE : SmallProetale.IsCovering B S.obj S.property ⟨U, E⟩) :
@@ -302,14 +303,14 @@ private theorem finite_pullback_refinement [IsAffine S.obj] (X : AffineIndEtaleP
   let P₀ : PreZeroHypercover T := { I₀ := E₀.2.I₀, X i := P i, f i := p₂ i }
   have hP₀ : B.IsProetaleCovering ⟨T, P₀⟩ := by
     simpa [P₀, E₀, PreZeroHypercover.map] using hP.1
-  let _ : IsAffine (B.inclusion.obj T) := X.property.1
+  let _ : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := X.property.1
   obtain ⟨Fstd, hF, hfinite, hFaff, hrefine⟩ := finite_standard_refinement B T P₀ hP₀
-  have hweakF (i : Fstd.I₀) : WeaklyEtale (B.inclusion.map (Fstd.f i)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (@WeaklyEtale)).mp hF.1.2).2 i
+  have hweakF (i : Fstd.I₀) : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (Fstd.f i)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.WeaklyEtale)).mp hF.1.2).2 i
   let W (i : Fstd.I₀) : SmallProetale B S.obj S.property :=
     { obj := Over.mk (Fstd.f i ≫ (G.obj X).obj.hom)
       property := by
-        change WeaklyEtale (B.inclusion.map (Fstd.f i ≫ (G.obj X).obj.hom))
+        change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (Fstd.f i ≫ (G.obj X).obj.hom))
         rw [Functor.map_comp]
         exact inferInstance }
   choose V g hEi hEiGen using fun i => exists_cover_affine B S (W i) (hFaff i)
@@ -383,7 +384,7 @@ private theorem finite_pullback_refinement [IsAffine S.obj] (X : AffineIndEtaleP
 
 /-- A covering sieve of the small pro-étale site pulls back, along any morphism from an affine
 ind-étale object, to a covering sieve of the affine ind-étale site. -/
-private theorem inclusion_lifts_saturate [IsAffine S.obj]
+private theorem inclusion_lifts_saturate [AlgebraicGeometry.IsAffine S.obj]
     {U : SmallProetale B S.obj S.property} {R : Sieve U}
     (hR : (SmallProetale.precoverage B S.obj S.property).Saturate U R) :
     ∀ {X : AffineIndEtaleProetale B S} (a : (inclusion B S).obj X ⟶ U),
@@ -417,7 +418,7 @@ private theorem inclusion_lifts_saturate [IsAffine S.obj]
 /-- **Stacks 098X.** The affine ind-étale objects are cover-dense in the small pro-étale site:
 every object is covered by affine ones, and every affine one is covered by an affine ind-étale
 one. -/
-theorem inclusion_isCoverDense [IsAffine S.obj] :
+theorem inclusion_isCoverDense [AlgebraicGeometry.IsAffine S.obj] :
     (inclusion B S).IsCoverDense (SmallProetale.topology B S.obj S.property) := by
   classical
   let G := inclusion B S
@@ -453,11 +454,11 @@ theorem inclusion_isCoverDense [IsAffine S.obj] :
       change (Q.map B.inclusion).presieve₀ (A.toPreZeroHypercover.f i)
       rw [← heq]
       exact (Q.map B.inclusion).presieve₀_f _
-  have hzle : Scheme.zariskiPrecoverage ≤ Scheme.proetalePrecoverage := by
-    rw [Scheme.proetalePrecoverage]
-    change Scheme.zariskiPrecoverage ≤ Scheme.qcPrecoverage ⊓ Scheme.precoverage @WeaklyEtale
-    refine le_inf Scheme.zariskiPrecoverage_le_qcPrecoverage ?_
-    exact Scheme.precoverage_mono fun Y Z f hf => by infer_instance
+  have hzle : AlgebraicGeometry.Scheme.zariskiPrecoverage ≤ AlgebraicGeometry.Scheme.proetalePrecoverage := by
+    rw [AlgebraicGeometry.Scheme.proetalePrecoverage]
+    change AlgebraicGeometry.Scheme.zariskiPrecoverage ≤ AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale
+    refine le_inf AlgebraicGeometry.Scheme.zariskiPrecoverage_le_qcPrecoverage ?_
+    exact AlgebraicGeometry.Scheme.precoverage_mono fun Y Z f hf => by infer_instance
   have hQ : B.IsProetaleCovering ⟨X.obj.left, Q⟩ := by
     rw [B.isProetaleCovering_iff, hpres]
     exact hzle _ A.mem₀
@@ -468,14 +469,14 @@ theorem inclusion_isCoverDense [IsAffine S.obj] :
   let EObj (i : F.I₀) : SmallProetale B S.obj S.property :=
     { obj := Over.mk (F.f i ≫ X.obj.hom)
       property := by
-        change WeaklyEtale (B.inclusion.map (F.f i ≫ X.obj.hom))
+        change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (F.f i ≫ X.obj.hom))
         rw [Functor.map_comp]
-        have hopen : IsOpenImmersion (B.inclusion.map (Q.f (β i))) := by
-          change IsOpenImmersion (B.inclusion.map (B.inclusion.preimage (show
+        have hopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (Q.f (β i))) := by
+          change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (B.inclusion.preimage (show
             B.inclusion.obj (Q.X (β i)) ⟶ B.inclusion.obj X.obj.left from A.f (β i).down)))
           rw [Functor.map_preimage]
           exact A.map_prop (β i).down
-        have hweakF : WeaklyEtale (B.inclusion.map (F.f i)) := by
+        have hweakF : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (F.f i)) := by
           rw [hf i, Functor.map_comp]
           infer_instance
         infer_instance }
@@ -496,9 +497,9 @@ theorem inclusion_isCoverDense [IsAffine S.obj] :
   have hgen : Sieve.generate E.presieve₀ ∈ K X :=
     Precoverage.generate_mem_toGrothendieck ⟨E, rfl, hE⟩
   let T := Sieve.coverByImage G X
-  have hAffine (i : F.I₀) : IsAffine (B.inclusion.obj (F.X i)) := by
+  have hAffine (i : F.I₀) : AlgebraicGeometry.IsAffine (B.inclusion.obj (F.X i)) := by
     rw [hX i]
-    change IsAffine (A.X (β i).down)
+    change AlgebraicGeometry.IsAffine (A.X (β i).down)
     infer_instance
   have hpull (i : F.I₀) : T.pullback (E.f i) ∈ K (E.X i) := by
     obtain ⟨V, g, -, hg⟩ := exists_cover_affine B S (E.X i) (hAffine i)
@@ -514,7 +515,7 @@ theorem inclusion_isCoverDense [IsAffine S.obj] :
 
 /-- **Stacks 098X.** The topology of the affine ind-étale site is the topology induced from the
 small pro-étale site. -/
-theorem topology_eq_restricted [IsAffine S.obj] :
+theorem topology_eq_restricted [AlgebraicGeometry.IsAffine S.obj] :
     topology B S = (inclusion B S).restrictedTopology
       (SmallProetale.topology B S.obj S.property) := by
   let G := inclusion B S
@@ -540,7 +541,7 @@ theorem topology_eq_restricted [IsAffine S.obj] :
 
 /-- The inclusion of the affine ind-étale site into the small pro-étale site preserves covering
 sieves. -/
-theorem inclusion_coverPreserving [IsAffine S.obj] :
+theorem inclusion_coverPreserving [AlgebraicGeometry.IsAffine S.obj] :
     CoverPreserving (topology B S) (SmallProetale.topology B S.obj S.property)
       (inclusion B S) := by
   let G := inclusion B S
@@ -552,7 +553,7 @@ theorem inclusion_coverPreserving [IsAffine S.obj] :
 /-- **Stacks 098X.** Restriction along the inclusion takes pro-étale sheaves to sheaves on the
 affine ind-étale site. -/
 @[stacks 098X "restriction preserves sheaves"]
-instance inclusion_isContinuous [IsAffine S.obj] :
+instance inclusion_isContinuous [AlgebraicGeometry.IsAffine S.obj] :
     (inclusion B S).IsContinuous (topology B S)
       (SmallProetale.topology B S.obj S.property) := by
   let G := inclusion B S
@@ -563,7 +564,7 @@ instance inclusion_isContinuous [IsAffine S.obj] :
 /-- **Stacks 098X.** Restriction from the small pro-étale site to the affine ind-étale subsite
 is an equivalence of categories of sheaves of sets. -/
 @[stacks 098X "restriction is an equivalence of topoi"]
-instance isEquivalence_restriction [IsAffine S.obj] :
+instance isEquivalence_restriction [AlgebraicGeometry.IsAffine S.obj] :
     ((inclusion B S).sheafPushforwardContinuous (Type (max u v))
       (topology B S) (SmallProetale.topology B S.obj S.property)).IsEquivalence := by
   let _ : (inclusion B S).IsCoverDense (SmallProetale.topology B S.obj S.property) :=
@@ -584,3 +585,4 @@ instance isEquivalence_restriction [IsAffine S.obj] :
 end AffineIndEtaleProetale
 
 end AlgebraicGeometry.ProEtale
+end Stacks

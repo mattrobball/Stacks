@@ -54,7 +54,8 @@ locally groupoidal `B`, exactly the 2-fibre products `IsFinalTwoCommSq` of Stack
 
 @[expose] public section
 
-open CategoryTheory Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory Bicategory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
 
@@ -336,3 +337,4 @@ theorem isBiterminal_mk_iff [IsLocallyGroupoid B] (P : TwoCommSq f g) :
 end TwoCommSqBicat
 
 end CategoryTheory.Bicategory
+end Stacks

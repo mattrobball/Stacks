@@ -57,7 +57,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -160,16 +160,16 @@ variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 /-- The direct image along a closed immersion of a coherent module, as a coherent module. -/
 public theorem isCoherent_pushforward_obj [IsLocallyNoetherian X]
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf) :
-    ((Scheme.Modules.pushforward i).obj G.obj).IsCoherent :=
-  have _ : G.obj.IsCoherent := G.property
-  isCoherent_pushforward_of_isClosedImmersion i G.obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G.obj)) :=
+  have _ : (Root.SheafOfModules.IsCoherent G.obj) := G.property
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i G.obj
 
 /-- **Direct image along a closed immersion as a functor `Coh(𝒪_Z) ⥤ Coh(𝒪_X)`.** -/
 public def coherentPushforwardClosed [IsLocallyNoetherian X] :
     AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf ⥤
       AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
   ObjectProperty.lift _
-    (ObjectProperty.ι (fun N : _root_.SheafOfModules Z.ringCatSheaf => N.IsCoherent) ⋙
+    (ObjectProperty.ι (fun N : _root_.SheafOfModules Z.ringCatSheaf => (Root.SheafOfModules.IsCoherent N)) ⋙
       Scheme.Modules.pushforward i)
     (isCoherent_pushforward_obj i)
 
@@ -188,9 +188,9 @@ public theorem coherentPushforwardClosed_map_hom [IsLocallyNoetherian X]
 public def fullyFaithfulCoherentPushforwardClosed [IsLocallyNoetherian X] :
     (coherentPushforwardClosed i).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful
-    (G := ObjectProperty.ι (fun N : _root_.SheafOfModules X.ringCatSheaf => N.IsCoherent))
+    (G := ObjectProperty.ι (fun N : _root_.SheafOfModules X.ringCatSheaf => (Root.SheafOfModules.IsCoherent N)))
     (((ObjectProperty.fullyFaithfulι
-        (fun N : _root_.SheafOfModules Z.ringCatSheaf => N.IsCoherent)).comp
+        (fun N : _root_.SheafOfModules Z.ringCatSheaf => (Root.SheafOfModules.IsCoherent N))).comp
       (Stacks.ClosedImmersion.fullyFaithfulPushforward i)).ofIso
         (ObjectProperty.liftCompιIso _ _ _).symm)
 
@@ -209,10 +209,10 @@ public def fullyFaithfulCoherentAdicPushforwardClosed [IsLocallyNoetherian X]
 /-- **Direct image along a closed immersion commutes with completion**, as an isomorphism of
 functors `Coh(𝒪_Z) ⥤ Coh(X, ℐ)`. -/
 public def completionPushforwardNatIso [IsLocallyNoetherian X] (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     coherentPushforwardClosed i ⋙ completionFunctor X I ≅
       completionFunctor Z (I.comap i) ⋙ coherentAdicPushforwardClosed i I := by
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   refine NatIso.ofComponents (fun G => ObjectProperty.isoMk (IsCoherentAdicSystem I)
     (completionPushforwardIso i I G (isCoherent_pushforward_obj i G))) ?_
   intro G G' f
@@ -264,10 +264,10 @@ scheme is. -/
 public def fullyFaithful_completionFunctor_comap
     (hff : (completionFunctor X I).FullyFaithful) :
     letI : IsLocallyNoetherian J.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion J.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
     (completionFunctor J.subscheme (I.comap J.subschemeι)).FullyFaithful :=
   letI : IsLocallyNoetherian J.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion J.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
   letI : (coherentAdicPushforwardClosed J.subschemeι I).Faithful :=
     (fullyFaithfulCoherentAdicPushforwardClosed J.subschemeι I).faithful
   Functor.FullyFaithful.ofCompFaithful
@@ -285,10 +285,10 @@ public theorem isEquivalence_completionFunctor_subscheme_of_essImage
     (hJ : ∀ 𝓕 : CoherentAdicSystems I, IsSystemAnnihilatedBy J 𝓕.obj →
       (completionFunctor X I).essImage 𝓕) :
     letI : IsLocallyNoetherian J.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion J.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
     (completionFunctor J.subscheme (I.comap J.subschemeι)).IsEquivalence := by
   let : IsLocallyNoetherian J.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion J.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
   set i : J.subscheme ⟶ X := J.subschemeι
   have hkerJ : i.ker = J := Scheme.IdealSheafData.ker_subschemeι J
   let hffZ := fullyFaithful_completionFunctor_comap I J hff
@@ -347,7 +347,7 @@ morphism `α : (F_n) ⟶ H ^∧_ℐ` from a coherent `𝒪_X`-module `H` whose l
 cokernels are annihilated by a power of `𝒦` — hypothesis (2). If the completion functor is fully
 faithful and every object of `Coh(X, ℐ)` killed by a positive power of `𝒦` is in its essential
 image, then `(F_n)` is in the essential image too. -/
-public theorem essImage_completionFunctor_of_essImage_annihilated [IsNoetherian X]
+public theorem essImage_completionFunctor_of_essImage_annihilated [AlgebraicGeometry.IsNoetherian X]
     (I K : X.IdealSheafData) (Fsys : CoherentAdicSystems I)
     (hff : (completionFunctor X I).FullyFaithful)
     (hK : ∀ e : ℕ, ∀ 𝓖 : CoherentAdicSystems I,

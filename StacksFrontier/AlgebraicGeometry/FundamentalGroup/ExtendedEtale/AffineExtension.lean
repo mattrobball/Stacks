@@ -42,19 +42,19 @@ module on `Spec R`. -/
 @[sga "6 0 2.5" "special case"]
 public theorem exists_isCoherent_restrict_iso_spec {R : CommRingCat.{u}} [IsNoetherianRing R]
     (U : (Spec R).Opens) (G : U.toScheme.Modules)
-    [_root_.SheafOfModules.IsCoherent G] :
-    ∃ E : (Spec R).Modules, _root_.SheafOfModules.IsCoherent E ∧
+    [Root.SheafOfModules.IsCoherent G] :
+    ∃ E : (Spec R).Modules, Root.SheafOfModules.IsCoherent E ∧
       Nonempty (E.restrict U.ι ≅ G) := by
   have hU : IsCompact U.carrier := NoetherianSpace.isCompact _
-  have : QuasiCompact U.ι := quasiCompact_ι_of_isCompact U hU
+  have : QuasiCompact U.ι := AlgebraicGeometry.quasiCompact_ι_of_isCompact U hU
   have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  have hGft : G.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-  obtain ⟨F, hFq, ⟨eF⟩⟩ := exists_quasicoherent_restrict_iso U.ι G
+  have hGft : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  obtain ⟨F, hFq, ⟨eF⟩⟩ := AlgebraicGeometry.exists_quasicoherent_restrict_iso U.ι G
   have : F.IsQuasicoherent := hFq
   have hFU : (F.restrict U.ι).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} eF.symm
   obtain ⟨K, hKq, hKft, hKiso⟩ :=
-    exists_finiteTypeQuasicoherentSubobject_isIso_restrict F U hU hFU
+    AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_isIso_restrict F U hU hFU
   have : (K : (Spec R).Modules).IsQuasicoherent := hKq
   have : (K : (Spec R).Modules).IsFiniteType := hKft
   have : IsIso ((Scheme.Modules.restrictFunctor U.ι).map K.arrow) := hKiso
@@ -68,8 +68,8 @@ public theorem exists_isCoherent_restrict_iso_spec {R : CommRingCat.{u}} [IsNoet
 coherent module on an open `U` of `X` is the restriction to `U` of a coherent module on `X`. -/
 public theorem exists_isCoherent_restrict_iso {X : Scheme.{u}} [IsLocallyNoetherian X]
     [IsAffine X] (U : X.Opens) (G : U.toScheme.Modules)
-    [_root_.SheafOfModules.IsCoherent G] :
-    ∃ E : X.Modules, _root_.SheafOfModules.IsCoherent E ∧
+    [Root.SheafOfModules.IsCoherent G] :
+    ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
       Nonempty (E.restrict U.ι ≅ G) := by
   have hR : IsNoetherianRing Γ(X, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
@@ -79,10 +79,10 @@ public theorem exists_isCoherent_restrict_iso {X : Scheme.{u}} [IsLocallyNoether
   have hφ : φ.hom ≫ U'.ι = U.ι ≫ ε.hom := Scheme.Hom.isoImage_hom_ι ε.hom U
   have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   let G' : U'.toScheme.Modules := (Scheme.Modules.pushforward φ.hom).obj G
-  have hG'c : _root_.SheafOfModules.IsCoherent G' :=
+  have hG'c : Root.SheafOfModules.IsCoherent G' :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite φ.hom G
   obtain ⟨E', hE'c, ⟨e'⟩⟩ := exists_isCoherent_restrict_iso_spec U' G'
-  have : _root_.SheafOfModules.IsCoherent E' := hE'c
+  have : Root.SheafOfModules.IsCoherent E' := hE'c
   have hE'q : E'.IsQuasicoherent := isQuasicoherent_of_isCoherent E'
   refine ⟨(Scheme.Modules.pushforward ε.inv).obj E',
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite ε.inv E',

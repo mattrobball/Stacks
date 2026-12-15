@@ -75,45 +75,45 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The identification `sheafifyIsoTensorObj` of the sheafification of the sectionwise tensor
 product with the monoidal one is natural in both variables. -/
 theorem sheafifyIsoTensorObj_hom_tensorHom
-    {F F' G G' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (f : F ⟶ F') (g : G ⟶ G') :
+    {F F' G G' : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (f : F ⟶ F') (g : G ⟶ G') :
     (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom ≫ (f ⊗ₘ g : F ⊗ G ⟶ F' ⊗ G') =
-      (sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F' G').hom := by
+      (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F' G').hom := by
   have hmid : ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G).hom) ≫ (f ⊗ₘ g) =
-      ((sheafify 𝒪 h𝒪).map f.val ⊗ₘ (sheafify 𝒪 h𝒪).map g.val) ≫
+      ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map f.val ⊗ₘ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val) ≫
         ((sheafifyValIso 𝒪 h𝒪 F').hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G').hom) := by
     rw [MonoidalCategory.tensorHom_comp_tensorHom, MonoidalCategory.tensorHom_comp_tensorHom,
       Stacks.SectionTensorFormula.sheafifyCounit_naturality,
       Stacks.SectionTensorFormula.sheafifyCounit_naturality]
-  calc Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
+  calc Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
           ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G).hom) ≫ (f ⊗ₘ g)
-      = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
-          ((sheafify 𝒪 h𝒪).map f.val ⊗ₘ (sheafify 𝒪 h𝒪).map g.val) ≫
+      = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map f.val ⊗ₘ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val) ≫
             ((sheafifyValIso 𝒪 h𝒪 F').hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G').hom) :=
-        whisker_eq (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val) hmid
-    _ = (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
-          ((sheafify 𝒪 h𝒪).map f.val ⊗ₘ (sheafify 𝒪 h𝒪).map g.val)) ≫
+        whisker_eq (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val) hmid
+    _ = (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map f.val ⊗ₘ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val)) ≫
             ((sheafifyValIso 𝒪 h𝒪 F').hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G').hom) :=
         (Category.assoc _ _ _).symm
-    _ = ((sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F'.val G'.val) ≫
+    _ = ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F'.val G'.val) ≫
             ((sheafifyValIso 𝒪 h𝒪 F').hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G').hom) :=
-        eq_whisker (Functor.OplaxMonoidal.δ_natural (sheafify 𝒪 h𝒪) f.val g.val) _
-    _ = (sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F'.val G'.val ≫
+        eq_whisker (Functor.OplaxMonoidal.δ_natural (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) f.val g.val) _
+    _ = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F'.val G'.val ≫
             ((sheafifyValIso 𝒪 h𝒪 F').hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G').hom) :=
         Category.assoc _ _ _
 
 /-- The comparison `Stacks.SectionTensorFormula.toTensorSection` from the presheaf tensor product
 to the underlying presheaf of the monoidal tensor product is natural in both variables. -/
 theorem toTensorSection_comp_tensorHom_val
-    {F F' G G' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (f : F ⟶ F') (g : G ⟶ G') :
+    {F F' G G' : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (f : F ⟶ F') (g : G ⟶ G') :
     Stacks.SectionTensorFormula.toTensorSection 𝒪 h𝒪 F G ≫ (f ⊗ₘ g).val =
       (f.val ⊗ₘ g.val) ≫ Stacks.SectionTensorFormula.toTensorSection 𝒪 h𝒪 F' G' :=
-  have hunit : toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ ((sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val)).val =
-      (f.val ⊗ₘ g.val) ≫ toSheafify 𝒪 h𝒪 (F'.val ⊗ G'.val) :=
+  have hunit : Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (f.val ⊗ₘ g.val)).val =
+      (f.val ⊗ₘ g.val) ≫ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F'.val ⊗ G'.val) :=
     ((sheafifyAdjunction 𝒪 h𝒪).unit.naturality (f.val ⊗ₘ g.val)).symm
   have hstep := congrArg SheafOfModules.Hom.val (sheafifyIsoTensorObj_hom_tensorHom 𝒪 h𝒪 f g)
-  (whisker_eq (toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) hstep).trans
+  (whisker_eq (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) hstep).trans
     (eq_whisker hunit (sheafifyIsoTensorObj 𝒪 h𝒪 F' G').hom.val)
 
 end General

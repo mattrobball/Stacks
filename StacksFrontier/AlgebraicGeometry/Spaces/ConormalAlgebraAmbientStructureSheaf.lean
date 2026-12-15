@@ -60,15 +60,17 @@ inclusion of a sheaf of ideals lands in.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' : AlgebraicSpaces B S hS} (i : Z ⟶ X) (g : X ⟶ X')
 
 /-- **The map `g^*(𝓙ⁿ) ⟶ 𝓘ⁿ` of the ambient factor, read inside the structure sheaf.**  The map
@@ -131,3 +133,4 @@ theorem mono_kernelIdealSheafZPowPullbackMap_of_mono_comp (n : ℤ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

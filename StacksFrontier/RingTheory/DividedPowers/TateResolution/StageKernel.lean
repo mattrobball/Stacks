@@ -45,9 +45,11 @@ Index sets of successor stages are described by their membership rather than wri
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w x z
 
@@ -217,3 +219,4 @@ public theorem mem_ker_iff_mul_of_gradedDividedPowerPolynomial_map
 end DividedPowers.TateResolution
 
 end
+end Stacks

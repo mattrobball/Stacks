@@ -57,9 +57,9 @@ namespace AlgebraicGeometry
 
 /-- **A quasi-compact regular scheme is Noetherian.** This is the parenthetical identification
 made by [Stacks, Tag 0FDC]: for a regular scheme, quasi-compactness is Noetherianity. -/
-theorem isNoetherian_of_isRegular {X : Scheme.{u}} (hX : IsRegular X) [CompactSpace X] :
+theorem _root_.Stacks.AlgebraicGeometry.isNoetherian_of_isRegular {X : Scheme.{u}} (hX : Stacks.AlgebraicGeometry.IsRegular X) [CompactSpace X] :
     IsNoetherian X :=
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  have : IsLocallyNoetherian X := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   ⟨⟩
 
 end AlgebraicGeometry
@@ -82,8 +82,8 @@ theorem isBoundedCoherent_of_isPerfect_of_isRegular
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) K :=
-  have : IsNoetherian X := isNoetherian_of_isRegular hX
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) K :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isRegular hX
   isBoundedCoherent_of_isPerfect X K hK
 
 end Stacks.AlgebraicGeometry.PerfectCohomology

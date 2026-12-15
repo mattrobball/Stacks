@@ -41,9 +41,10 @@ functors, is exact and **reflects isomorphisms**.
 * [Stacks Project, Tag 06ZR](https://stacks.math.columbia.edu/tag/06ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
 universe u u₁ v₁
@@ -211,3 +212,4 @@ end Reflection
 end AdequateFunctor
 
 end
+end Stacks

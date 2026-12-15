@@ -58,19 +58,21 @@ zero locus of an ideal, which is the shape Stacks 0AIY presents the completion i
 * [Stacks Project, Tag 0GVV](https://stacks.math.columbia.edu/tag/0GVV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem sectionEquiv_eq_toSheafify {X : BigFppfOver B S hS} {F : FppfSheaf B S hS}
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X ⟶ F) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS) α =
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X ⟶ F) :
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) α =
       (toSheafify (BigFppfOver.topology B S hS) (yoneda.obj X ⋙ uliftFunctor.{u + 1}) ≫
         α.hom).app (op X) ⟨𝟙 X⟩ := rfl
 
@@ -79,7 +81,7 @@ of the site is the fppf sheaf represented by `V`: both are sheafifications of on
 compared by `CategoryTheory.plusPlusSheafIsoPresheafToSheaf`. -/
 private def sheafifiedULiftIsoRepresented (V : BigFppfOver B S hS) :
     Space.sheafifiedULift B S hS (yoneda.obj V) ≅
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
   (plusPlusSheafIsoPresheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).app
     (yoneda.obj V ⋙ uliftFunctor.{u + 1})
 
@@ -93,7 +95,7 @@ private theorem toSheafify_comp_sheafifiedULiftIsoRepresented_inv (V : BigFppfOv
         (yoneda.obj V ⋙ uliftFunctor.{u + 1})).symm
 
 private theorem sectionEquiv_sheafifiedULiftIsoRepresented_inv (V : BigFppfOver B S hS) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (sheafifiedULiftIsoRepresented B S hS V).inv =
       ((BigFppfOver.topology B S hS).toSheafify
         (yoneda.obj V ⋙ uliftFunctor.{u + 1})).app (op V) ⟨𝟙 V⟩ := by
@@ -103,14 +105,14 @@ private theorem sectionEquiv_sheafifiedULiftIsoRepresented_inv (V : BigFppfOver 
 
 section Affine
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
   (I : Ideal A)
 
 /-- On each quotient stage of the completion of `Spec A` along `V(I)`, the morphism into the
 completion followed by the inclusion of the completion into `Spec A` is the section given by
 the morphism `Spec (A ⧸ K) ⟶ Spec A`. -/
 private theorem sectionEquiv_supportStageToCompletion_comp_inclusion (K : SupportIdeal I) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (supportStageToCompletion B S hS hA f I K ≫
         Space.completionSheafInclusion B S hS (yoneda.obj (affineOver B S hS hA f))
           (zeroLocusPoints B S hS hA f I)) =
@@ -118,16 +120,16 @@ private theorem sectionEquiv_supportStageToCompletion_comp_inclusion (K : Suppor
         (yoneda.obj (affineOver B S hS hA f) ⋙ uliftFunctor.{u + 1})).app
           (op ((BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I K)))
           ⟨supportStageToAffine B S hS hA f I K⟩ := by
-  have hsec : Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+  have hsec : CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (supportStageToCompletion B S hS hA f I K) =
       supportStageSection B S hS hA f I K :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (X := (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I K))
         (F := Space.completionSheaf B S hS
           (yoneda.obj (affineOver B S hS hA f))
           (zeroLocusPoints B S hS hA f I))).apply_symm_apply
       (supportStageSection B S hS hA f I K)
-  refine Eq.trans ((Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
       (supportStageToCompletion B S hS hA f I K)
       (Space.completionSheafInclusion B S hS (yoneda.obj (affineOver B S hS hA f))
         (zeroLocusPoints B S hS hA f I))).trans
@@ -165,7 +167,7 @@ private theorem isClosedImmersion_supportStageToAffine (K : SupportIdeal I) :
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (supportStageToAffine B S hS hA f I K)) := by
   change _root_.AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)))
   exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     Ideal.Quotient.mk_surjective
 
@@ -174,12 +176,12 @@ private theorem supportStageToCompletion_comp_inclusion (K : SupportIdeal I) :
     supportStageToCompletion B S hS hA f I K ≫
         Space.completionSheafInclusion B S hS (yoneda.obj (affineOver B S hS hA f))
           (zeroLocusPoints B S hS hA f I) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (supportStageToAffine B S hS hA f I K) ≫
         (sheafifiedULiftIsoRepresented B S hS (affineOver B S hS hA f)).inv := by
-  apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+  apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
   refine (sectionEquiv_supportStageToCompletion_comp_inclusion B S hS hA f I K).trans ?_
-  refine Eq.trans ?_ (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS)
+  refine Eq.trans ?_ (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS)
     (supportStageToAffine B S hS hA f I K)
     (sheafifiedULiftIsoRepresented B S hS (affineOver B S hS hA f)).inv).symm
   have hnat := NatTrans.naturality_apply
@@ -196,23 +198,23 @@ theorem isClosedImmersionInto_sheafifiedYoneda_map {a b : BigFppfOver B S hS} (g
     (hg : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map g)) :
     IsClosedImmersionInto B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g) := by
   let _ := preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let ff := Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ff := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
   let _ := ff.full
   let _ := ff.faithful
   let _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   exact MorphismProperty.relative_map hg
 
 /-- **The affine case of the key step of clause (2) of Stacks 0GVV, for a zero locus.** A closed
 immersion of an object of the site into the completion of `Spec A` along `V(I)` composes with
 the inclusion of that completion into `Spec A` to a closed immersion. -/
 private theorem isClosedImmersionInto_comp_inclusion_zeroLocus (Z : BigFppfOver B S hS)
-    (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶
+    (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶
       zeroLocusCompletion B S hS hA f I)
     (hc : IsClosedImmersionInto B S hS c) :
     IsClosedImmersionInto B S hS (c ≫ Space.completionSheafInclusion B S hS
@@ -225,7 +227,7 @@ private theorem isClosedImmersionInto_comp_inclusion_zeroLocus (Z : BigFppfOver 
     (fun {_ _} g ↦ isThickening_supportDiagram_map B S hS hA f I g) e c hc
   let L : SupportIdeal I := K.down
   have heK : colimit.ι (supportDiagram B S hS hA f I ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ e.inv =
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ e.inv =
       supportStageToCompletion B S hS hA f I L :=
     supportComparison_stage B S hS hA f I L
   have hstage : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -233,19 +235,19 @@ private theorem isClosedImmersionInto_comp_inclusion_zeroLocus (Z : BigFppfOver 
     isClosedImmersion_supportStageToAffine B S hS hA f I L
   have hcomp : c ≫ Space.completionSheafInclusion B S hS
         (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (supportStageToAffine B S hS hA f I L) ≫
           (sheafifiedULiftIsoRepresented B S hS (affineOver B S hS hA f)).inv) := by
     calc c ≫ Space.completionSheafInclusion B S hS
             (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I)
-        = ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
+        = ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
             (colimit.ι (supportDiagram B S hS hA f I ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ e.inv)) ≫
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ e.inv)) ≫
             Space.completionSheafInclusion B S hS
               (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I) := by
           rw [hfac]
-      _ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
+      _ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
             (supportStageToCompletion B S hS hA f I L ≫
               Space.completionSheafInclusion B S hS
                 (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I)) := by
@@ -274,7 +276,7 @@ theorem isClosedImmersionInto_comp_completionSheafInclusion_affineOver
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hA f))))
     (hT : @IsClosed _ (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS hA f))) T)
     (Z : BigFppfOver B S hS)
-    (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶
+    (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶
       Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hA f)) T)
     (hc : IsClosedImmersionInto B S hS c) :
     IsClosedImmersionInto B S hS (c ≫ Space.completionSheafInclusion B S hS
@@ -299,3 +301,4 @@ end Affine
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

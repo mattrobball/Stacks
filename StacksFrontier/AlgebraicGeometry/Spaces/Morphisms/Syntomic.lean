@@ -90,13 +90,15 @@ read in the `Space` namespace.
 * [Stacks Project, Tag 0DEZ](https://stacks.math.columbia.edu/tag/0DEZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04R3, syntomic case.** Being a syntomic morphism of schemes is étale
 local on the source and target.
@@ -107,13 +109,13 @@ change is Tag 01UI. The local criterion comes from étale source-locality of syn
 of schemes, `AlgebraicGeometry.Syntomic.isLocalAtSource_etalePrecoverage`. -/
 @[stacks 04R3 "syntomic"]
 theorem syntomic_isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@Syntomic.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := Syntomic.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Flatness and local finite presentation -/
@@ -128,7 +130,7 @@ charts. -/
 theorem isLocallyOfFinitePresentation_of_isSyntomic {f : X ⟶ Y}
     (hf : IsSyntomic B S hS f) : IsLocallyOfFinitePresentation B S hS f :=
   fun U V a b h ha hb hsq =>
-    _root_.AlgebraicGeometry.locallyOfFinitePresentation (hf U V a b h ha hb hsq)
+    locallyOfFinitePresentation (hf U V a b h ha hb hsq)
 
 /-- **Stacks 0DEZ.** A syntomic morphism of algebraic spaces over `S` is flat.
 
@@ -137,7 +139,7 @@ statement is the scheme-level implication of [Stacks Project, Tag 01UL] quantifi
 charts. -/
 @[stacks 0DEZ]
 theorem isFlat_of_isSyntomic {f : X ⟶ Y} (hf : IsSyntomic B S hS f) : IsFlat B S hS f :=
-  fun U V a b h ha hb hsq => _root_.AlgebraicGeometry.flat (hf U V a b h ha hb hsq)
+  fun U V a b h ha hb hsq => flat (hf U V a b h ha hb hsq)
 
 /-- **Stacks 06C9.** A morphism of algebraic spaces over `S` is syntomic if and only if it is
 flat and a local complete intersection morphism.
@@ -148,7 +150,7 @@ the statement is the scheme-level equivalence of Tag 069K quantified over the ch
 theorem isSyntomic_iff_isFlat_and_isLocalCompleteIntersection (f : X ⟶ Y) :
     IsSyntomic B S hS f ↔ IsFlat B S hS f ∧ IsLocalCompleteIntersection B S hS f := by
   simp only [IsSyntomic, IsFlat, IsLocalCompleteIntersection, HoldsOnEveryEtaleChart,
-    _root_.AlgebraicGeometry.syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism, forall_and]
+    syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism, forall_and]
 
 /-! ### Composition and base change -/
 
@@ -165,8 +167,8 @@ theorem isSyntomic_comp
     (hf : IsSyntomic B S hS f) (hg : IsSyntomic B S hS g) :
     IsSyntomic B S hS (f ≫ g) :=
   holdsOnEveryEtaleChart_comp B S hS
-    (@_root_.AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget hX hY hZ f g hf hg
+    (@AlgebraicGeometry.Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget hX hY hZ f g hf hg
 
 /-- **Stacks 03Z9.** Syntomic morphisms of algebraic spaces over `S` are stable under base
 change.
@@ -179,8 +181,8 @@ theorem isSyntomic_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsSyntomic B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-    (@_root_.AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget
 
 /-- **Stacks 06CP.** A smooth morphism of algebraic spaces over `S` is syntomic.
 
@@ -196,3 +198,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

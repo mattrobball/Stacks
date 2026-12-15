@@ -55,7 +55,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -113,12 +113,12 @@ abbrev conormalToImage : conormalComplex A B ⟶ conormalImageComplex A B :=
     (ComplexShape.embeddingUpIntLE (0 : ℤ))
 
 /-- The inclusion `Im(d) ⟶ Ω` in cohomological degrees. -/
-abbrev conormalImageIota : conormalImageComplex A B ⟶ cotangentComplex A B :=
+abbrev conormalImageIota : conormalImageComplex A B ⟶ CommAlgCat.cotangentComplex A B :=
   HomologicalComplex.extendMap (Abelian.image.ι (conormalToCotangentMoore A B))
     (ComplexShape.embeddingUpIntLE (0 : ℤ))
 
 /-- The projection `Ω ⟶ Coker(d)` in cohomological degrees. -/
-abbrev conormalToCokernel : cotangentComplex A B ⟶ conormalCokernelComplex A B :=
+abbrev conormalToCokernel : CommAlgCat.cotangentComplex A B ⟶ conormalCokernelComplex A B :=
   HomologicalComplex.extendMap (cokernel.π (conormalToCotangentMoore A B))
     (ComplexShape.embeddingUpIntLE (0 : ℤ))
 

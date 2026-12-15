@@ -49,7 +49,7 @@ end Iso
 variable {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k))) (K : Type u) [Field K]
   [Algebra k K] [IsAlgClosed K] (p f : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ f)
-  [IsCurve K (pullback.snd Y.hom (specAlgebraMap k K))]
+  [AlgebraicGeometry.IsCurve K (pullback.snd Y.hom (specAlgebraMap k K))]
 
 omit [IsAlgClosed K] in
 /-- The morphism `π̄ = π_Y × id` of the curve `Y_K` is not constant. -/
@@ -63,7 +63,7 @@ theorem not_constant_geometricFrobeniusBaseChange :
     ⟨fun a b => hinj ((hy a).trans (hy b).symm)⟩
   have : DiscreteTopology (fieldBaseChange Y K : Type u) := Subsingleton.discreteTopology
   have hle := topologicalKrullDim_zero_of_discreteTopology (fieldBaseChange Y K : Type u)
-  rw [IsCurve.topologicalKrullDim_eq_one (pullback.snd Y.hom (specAlgebraMap k K))] at hle
+  rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (pullback.snd Y.hom (specAlgebraMap k K))] at hle
   norm_num at hle
 
 variable [Smooth (pullback.snd Y.hom (specAlgebraMap k K))]
@@ -74,16 +74,16 @@ proper curve `Y_K` over an algebraically closed extension `K` of the finite fiel
 theorem picardDegree_schemePullbackClassHom_geometricFrobeniusBaseChange
     (L : Picard.ofScheme (fieldBaseChange Y K)) :
     Picard.picardDegree (pullback.snd Y.hom (specAlgebraMap k K))
-        (IsCurve.topologicalKrullDim_eq_one (f := pullback.snd Y.hom (specAlgebraMap k K))).le
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := pullback.snd Y.hom (specAlgebraMap k K))).le
         (Picard.schemePullbackClassHom (geometricFrobeniusBaseChange Y K p f hcard) L) =
       (Fintype.card k : ℤ) * Picard.picardDegree (pullback.snd Y.hom (specAlgebraMap k K))
-        (IsCurve.topologicalKrullDim_eq_one (f := pullback.snd Y.hom (specAlgebraMap k K))).le
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := pullback.snd Y.hom (specAlgebraMap k K))).le
         L := by
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hX := isInCharacteristic_fieldBaseChange Y K p
   have hnc := not_constant_geometricFrobeniusBaseChange Y K p f hcard
   have w := geometricFrobeniusBaseChange_comp_snd Y K p f hcard
-  have hdeg := degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow (k := K) p
+  have hdeg := AlgebraicGeometry.degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow (k := K) p
     (pullback.snd Y.hom (specAlgebraMap k K)) hX (geometricFrobeniusBaseChange Y K p f hcard) w
     hnc f (Nat.pos_of_ne_zero (ne_zero_of_card_eq_pow hcard))
     (galoisBaseChangeIso Y K (arithmeticFrobenius k K p f hcard))

@@ -268,7 +268,7 @@ add_to_sga "4 XVII 6.3.15" "Clause (v), special case" Algebra.trace_comp_trace
 add_to_sga "4 XVII 6.3.15" "Clause (v), special case" Algebra.trace_comp_trace_of_basis
 add_to_sga "4 XVII 6.3.15" "Clause (v), special case" Algebra.trace_trace
 add_to_sga "4 XVII 6.3.15" "Clause (v), special case" Algebra.trace_trace_of_basis
-add_to_sga "4 XVII 6.3.15" "(v)" trace_trace
+add_to_sga "4 XVII 6.3.15" "(v)" Stacks.trace_trace
 add_to_sga "4 XVII 7.0.5" "more general" CategoryTheory.SimplicialObject.augmentedCechNerve
 add_to_sga "4 XVII 7.0.5" "partial" CategoryTheory.SimplicialObject.cechNerve
 add_to_sga "4 XVII 7.1.2" "partial" CategoryTheory.SimplicialObject.augmentedCechNerve

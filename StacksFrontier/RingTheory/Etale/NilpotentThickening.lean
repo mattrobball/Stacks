@@ -39,7 +39,8 @@ public import StacksFrontier.RingTheory.Etale.Basic
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 /-- **A homomorphism of formally étale algebras which is bijective modulo a nilpotent ideal of
 the base is bijective.**  Let `φ : E₁ → E₂` be a homomorphism of `R`-algebras, `E₁` formally
@@ -430,3 +431,4 @@ theorem etale_and_bijective_lift_of_isBaseChange [Algebra.Etale A B]
       (by rw [← hJI]; rfl) σ ψ hψker hψ₁ hψ₂
 
 end Descent
+end Stacks

@@ -60,7 +60,7 @@ variable {Z Y X : Scheme.{u}}
 
 section Algebra
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Koszul-regularity only depends on the sequence. -/
 private lemma koszulRegular_congr {R : Type*} [CommRing R] {r : ℕ} {f g : Fin r → R} (h : f = g)

@@ -38,7 +38,7 @@ induces bijections on `H^k(W, -)` for all opens `W ⊆ h(X')` restricts to an is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
 open scoped Stacks.StandardDerivedModel
@@ -77,7 +77,7 @@ theorem pullbackUnitQ_eq_unit_app
   have hu := Stacks.DerivedFunctor.derivedAdjunction_unit_app
     (modulePullbackPushforwardAdjunction h) (derivedPushforward h) (derivedPushforwardUnit h)
     (exists_quasiIso_isKInjective X') ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M)
-  rw [Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient] at hu
+  rw [CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient] at hu
   have hn : DerivedCategory.Q.map (pullbackUnitComplex h M) ≫
       (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (structureSheafRing X))).inv.app
         (((modulePushforward h).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -144,7 +144,7 @@ theorem imageOpen_subset_range (V : Opens X'.carrier) :
 
 /-- The preimage under `h` of the image `h(V)` of an open `V` of `X'` is `V`. -/
 theorem opensMap_obj_imageOpen (V : Opens X'.carrier) :
-    (opensMap h).obj (imageOpen h V) = V :=
+    (RingedSpaceModuleAdjunction.opensMap h).obj (imageOpen h V) = V :=
   Opens.ext (Set.preimage_image_eq _ hh.base_open.injective)
 
 /-- **A morphism of `D(𝒪_X)` inducing bijections on hypercohomology over the opens inside the

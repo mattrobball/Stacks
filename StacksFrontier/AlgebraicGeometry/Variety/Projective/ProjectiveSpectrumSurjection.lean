@@ -39,11 +39,13 @@ subset of `Proj 𝒜` only needs the homeomorphism of underlying spaces, and tha
 * [Stacks Project, Tag 01N0](https://stacks.math.columbia.edu/tag/01N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Graded HomogeneousIdeal ProjectiveSpectrum Topology
 
 namespace AlgebraicGeometry.ProjectiveSpectrum
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 variable {A B σ τ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
@@ -53,23 +55,23 @@ variable {A B σ τ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 /-- The homogeneous prime of the image of a point under `comap f` is the pullback of its own
 homogeneous prime. -/
 theorem comap_asHomogeneousIdeal (p : ProjectiveSpectrum ℬ) :
-    (comap f hf p).asHomogeneousIdeal = p.asHomogeneousIdeal.comap f := rfl
+    (AlgebraicGeometry.ProjectiveSpectrum.comap f hf p).asHomogeneousIdeal = p.asHomogeneousIdeal.comap f := rfl
 
 /-- An element lies in the homogeneous prime of the image of a point under `comap f` exactly when
 its image lies in the homogeneous prime of the point. -/
 theorem mem_comap_asHomogeneousIdeal (p : ProjectiveSpectrum ℬ) (a : A) :
-    a ∈ (comap f hf p).asHomogeneousIdeal ↔ f a ∈ p.asHomogeneousIdeal := Iff.rfl
+    a ∈ (AlgebraicGeometry.ProjectiveSpectrum.comap f hf p).asHomogeneousIdeal ↔ f a ∈ p.asHomogeneousIdeal := Iff.rfl
 
 /-- **The preimage of a projective zero locus under `comap f` is the zero locus of the image.** -/
 theorem preimage_comap_zeroLocus (s : Set A) :
-    comap f hf ⁻¹' zeroLocus 𝒜 s = zeroLocus ℬ (f '' s) := by
+    AlgebraicGeometry.ProjectiveSpectrum.comap f hf ⁻¹' zeroLocus 𝒜 s = zeroLocus ℬ (f '' s) := by
   ext p
   simp only [Set.mem_preimage, mem_zeroLocus, Set.image_subset_iff]
   exact Iff.rfl
 
 /-- The kernel of `f` vanishes at every point in the range of `comap f`. -/
 theorem ker_le_comap_asHomogeneousIdeal (p : ProjectiveSpectrum ℬ) :
-    RingHom.ker f ≤ (comap f hf p).asHomogeneousIdeal.toIdeal := fun a ha =>
+    RingHom.ker f ≤ (AlgebraicGeometry.ProjectiveSpectrum.comap f hf p).asHomogeneousIdeal.toIdeal := fun a ha =>
   (mem_comap_asHomogeneousIdeal f hf p a).mpr (RingHom.mem_ker.mp ha ▸ zero_mem _)
 
 /-- Pushing a relevant homogeneous prime containing `ker f` forward along a surjective `f` and
@@ -87,7 +89,7 @@ prime of `ℬ` which pulls back to it: primeness is preserved because `f` is sur
 inside the ideal, and relevance because a positive-degree element of `𝒜` whose image lay in the
 pushforward would itself lie in the ideal. -/
 theorem range_comap_of_surjective (hfs : Function.Surjective f) :
-    Set.range (comap f hf) = zeroLocus 𝒜 (RingHom.ker f) := by
+    Set.range (AlgebraicGeometry.ProjectiveSpectrum.comap f hf) = zeroLocus 𝒜 (RingHom.ker f) := by
   ext q
   rw [mem_zeroLocus]
   constructor
@@ -108,7 +110,7 @@ theorem range_comap_of_surjective (hfs : Function.Surjective f) :
 /-- `comap f` for a surjective `f` is injective: a relevant homogeneous prime of `ℬ` is the
 pushforward of its own pullback. -/
 theorem comap_injective_of_surjective (hfs : Function.Surjective f) :
-    Function.Injective (comap f hf) := fun _ _ h =>
+    Function.Injective (AlgebraicGeometry.ProjectiveSpectrum.comap f hf) := fun _ _ h =>
   ProjectiveSpectrum.ext (HomogeneousIdeal.toIdeal_injective
     (Ideal.comap_injective_of_surjective _ hfs
       (congrArg (·.asHomogeneousIdeal.toIdeal) h)))
@@ -116,18 +118,18 @@ theorem comap_injective_of_surjective (hfs : Function.Surjective f) :
 /-- `comap f` for a surjective `f` is inducing: every closed subset of `Proj ℬ` is the zero locus
 of some set `s`, and `zeroLocus ℬ s` is the preimage of `zeroLocus 𝒜 (f ⁻¹' s)`. -/
 theorem isInducing_comap_of_surjective (hfs : Function.Surjective f) :
-    IsInducing (comap f hf) where
+    IsInducing (AlgebraicGeometry.ProjectiveSpectrum.comap f hf) where
   eq_induced := by
     refine TopologicalSpace.ext_isClosed fun Z => ⟨fun hZ => ?_, fun hZ => ?_⟩
     · obtain ⟨s, rfl⟩ := (isClosed_iff_zeroLocus ℬ Z).mp hZ
       refine isClosed_induced_iff.mpr ⟨zeroLocus 𝒜 (f ⁻¹' s), isClosed_zeroLocus _ _, ?_⟩
       rw [preimage_comap_zeroLocus, hfs.image_preimage]
     · obtain ⟨U, hU, rfl⟩ := isClosed_induced_iff.mp hZ
-      exact hU.preimage (comap f hf).continuous
+      exact hU.preimage (AlgebraicGeometry.ProjectiveSpectrum.comap f hf).continuous
 
 /-- **`comap f` for a surjective `f` is a topological embedding.** -/
 theorem isEmbedding_comap_of_surjective (hfs : Function.Surjective f) :
-    IsEmbedding (comap f hf) :=
+    IsEmbedding (AlgebraicGeometry.ProjectiveSpectrum.comap f hf) :=
   ⟨isInducing_comap_of_surjective f hf hfs, comap_injective_of_surjective f hf hfs⟩
 
 /-- **`Proj ℬ` is homeomorphic to the zero locus of `ker f` in `Proj 𝒜`** when `f` is
@@ -149,3 +151,4 @@ theorem topologicalKrullDim_zeroLocus_ker (hfs : Function.Surjective f) :
 end AlgebraicGeometry.ProjectiveSpectrum
 
 end
+end Stacks

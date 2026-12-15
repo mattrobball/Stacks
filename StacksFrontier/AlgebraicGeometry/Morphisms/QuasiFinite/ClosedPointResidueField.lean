@@ -32,13 +32,15 @@ one induced by `Scheme.Hom.residueFieldMap`, introduced by a `letI` inside the s
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point closed in the source of a morphism of schemes is closed in its scheme-theoretic
 fibre, since the fibre maps to the source by a topological embedding carrying the point to it. -/
@@ -54,10 +56,11 @@ public theorem isClosed_asFiber_of_isClosed (f : X ⟶ S) {x : X}
 
 /-- For a morphism locally of finite type, the residue field at a point closed in the source is
 a finite extension of the residue field at its image. -/
-public theorem finite_residueField_of_isClosed (f : X ⟶ S) [LocallyOfFiniteType f] {x : X}
+public theorem finite_residueField_of_isClosed (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X}
     (hx : IsClosed ({x} : Set X)) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (S.residueField (f x)) (X.residueField x) :=
   (isClosed_asFiber_iff_finite_residueField f x).mp (isClosed_asFiber_of_isClosed f hx)
 
 end AlgebraicGeometry
+end Stacks

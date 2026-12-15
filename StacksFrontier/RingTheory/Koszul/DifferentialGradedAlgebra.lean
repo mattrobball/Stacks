@@ -49,6 +49,7 @@ definition.
 @[expose] public section
 
 
+namespace Stacks
 namespace Koszul
 
 universe u v
@@ -161,3 +162,4 @@ theorem differentialGradedAlgebra_toChainComplex (φ : E →ₗ[R] R) :
     (differentialGradedAlgebra φ).toChainComplex = Koszul.complex φ := rfl
 
 end Koszul
+end Stacks

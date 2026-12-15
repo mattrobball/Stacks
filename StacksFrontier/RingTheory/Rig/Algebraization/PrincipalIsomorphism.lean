@@ -73,9 +73,10 @@ The two are distinct constants with distinct names.
 * [Stacks Project, Tag 0AJU](https://stacks.math.columbia.edu/tag/0AJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -237,3 +238,4 @@ end Main
 end Rig
 
 end
+end Stacks

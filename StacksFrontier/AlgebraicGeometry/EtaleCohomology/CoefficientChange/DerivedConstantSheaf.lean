@@ -59,7 +59,7 @@ surjective.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme CochainComplex.KFlatBifunctor
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -264,7 +264,7 @@ transformation of functors on `D(Λ)` may be given on them. -/
 instance constantSheafKFlatObjects_isLocalization :
     ((constantSheafKFlatObjects.{u, r} Λ).ι ⋙ DerivedCategory.Qh).IsLocalization
       (constantSheafKFlatQuasiIso.{u, r} Λ) := by
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
       (constantSheafKFlatObjects.{u, r} Λ)).HasLeftResolutions := fun K ↦ by
     obtain ⟨N, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
@@ -272,10 +272,10 @@ instance constantSheafKFlatObjects_isLocalization :
     exact ⟨{ X₁ := ⟨(HomotopyCategory.quotient _ _).obj P, hP⟩
              w := (HomotopyCategory.quotient _ _).map p
              hw := (HomotopyCategory.quotient_map_mem_quasiIso_iff p).2 hp }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) (constantSheafKFlatObjects.{u, r} Λ)
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) (constantSheafKFlatObjects.{u, r} Λ))
     DerivedCategory.Qh
 
@@ -326,7 +326,7 @@ homotopy equivalences onto their classes. -/
 instance constantSheafKFlatComplexes_isLocalization :
     ((constantSheafKFlatComplexes.{u, r} Λ).ι ⋙ DerivedCategory.Q).IsLocalization
       (constantSheafKFlatComplexesQuasiIso.{u, r} Λ) :=
-  ObjectProperty.ι_comp_Q_isLocalization (constantSheafKFlatObjects.{u, r} Λ)
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization (constantSheafKFlatObjects.{u, r} Λ)
 
 /-- **The derived tensor product of étale sheaves of `Λ`-modules commutes with direct sums in
 its second variable**: `K ⊗^L -` preserves coproducts, the sheaf tensor product `G ⊗ -` being a

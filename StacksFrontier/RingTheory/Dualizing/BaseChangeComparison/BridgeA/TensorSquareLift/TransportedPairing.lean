@@ -10,9 +10,10 @@ along a comparison with the lifted complex, and the projection formula at the tw
 pushout square, `Dualizing.derivedExtendRestrictScalarsTensorIso_square`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom
 open StacksDraft.DerivedExtensionScalarsModelComp
 
@@ -108,7 +109,7 @@ def liftTransportFactors (f : R →+* A) (L : CochainComplex (ModuleCat.{max v u
 `CategoryTheory.Functor.flipObjConjugate` at the universe-lift equivalence over `R` and at the
 algebra. -/
 def liftFlipConjugate (f : R →+* A) :=
-  Functor.flipObjConjugate
+  CategoryTheory.Functor.flipObjConjugate
     (uliftDerivedEquivalence.{uR, max v uR uA, max v uR uA, max v uR uA + 1,
       max v uR uA + 1} R)
     (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))
@@ -127,7 +128,7 @@ def liftCoeffIso (f : R →+* A) :=
   (Functor.curry.mapIso
       (DerivedInternalHom.Model.adjunction
         (ULift.{max v uR uA} R)).toDerivedHomAdjunction.tensorSymmetry).app Bd ≪≫
-    Functor.curryObjSwapFlip _ _ ≪≫
+    CategoryTheory.Functor.curryObjSwapFlip _ _ ≪≫
     ((Functor.curry.obj
       (DerivedInternalHom.Model.tensor
         (ULift.{max v uR uA} R))).flip.mapIso
@@ -314,7 +315,7 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app_q_obj_chainPairing
           R).toRingHom).mapDerivedCategoryFactors.app K
     (derivedExtendRestrictScalarsTensorIso.{uR, uA, v} f F comparison).hom.app
             (DerivedCategory.Q.obj K) ≫
-          ((Functor.flipObjConjugate
+          ((CategoryTheory.Functor.flipObjConjugate
               (uliftDerivedEquivalence.{uR, max v uR uA, max v uR uA, max v uR uA + 1,
                 max v uR uA + 1} R)
               (DerivedInternalHom.Model.tensor (ULift.{max v uR uA} R))
@@ -323,7 +324,7 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app_q_obj_chainPairing
               (((Functor.curry.mapIso
                   (DerivedInternalHom.Model.adjunction
                     (ULift.{max v uR uA} R)).toDerivedHomAdjunction.tensorSymmetry).app Bd ≪≫
-                Functor.curryObjSwapFlip _ _ ≪≫
+                CategoryTheory.Functor.curryObjSwapFlip _ _ ≪≫
                 ((Functor.curry.obj
                   (DerivedInternalHom.Model.tensor
                     (ULift.{max v uR uA} R))).flip.mapIso i).symm).inv.app
@@ -761,3 +762,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

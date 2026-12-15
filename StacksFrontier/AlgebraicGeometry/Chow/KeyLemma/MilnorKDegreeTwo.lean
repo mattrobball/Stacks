@@ -43,6 +43,7 @@ generated in degree two, so its own degree-two part is the plain span of the gen
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct DirectSum
 
 universe u
@@ -334,3 +335,4 @@ theorem milnorKTwoEquivTensorProductQuotient_toKGroup (k : Type u) [Field k]
       Submodule.Quotient.mk z :=
   (milnorKTwoEquivTensorProductQuotient k).symm.injective
     ((milnorKTwoEquivTensorProductQuotient k).symm_apply_apply _)
+end Stacks

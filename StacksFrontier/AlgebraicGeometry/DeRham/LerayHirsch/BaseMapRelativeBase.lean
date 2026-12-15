@@ -29,9 +29,10 @@ continuous map and its composite with the projection to `S`
 * [Stacks Project, Tag 0FMR](https://stacks.math.columbia.edu/tag/0FMR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,3 +54,4 @@ theorem baseMap_eq_relativeBase : baseMap f g = Stacks.DeRhamSmooth.relativeBase
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

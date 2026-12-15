@@ -22,6 +22,7 @@ computations agree.
 * [Stacks Project, Tag 0B2P](https://stacks.math.columbia.edu/tag/0B2P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -29,6 +30,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B2P (dimension).** Projective `n`-space over a field has Krull
 dimension `n` as a topological space. -/
@@ -42,3 +44,4 @@ theorem topologicalKrullDim_projectiveSpaceOverRing (k : Type u) [Field k] (n : 
 end AlgebraicGeometry
 
 end
+end Stacks

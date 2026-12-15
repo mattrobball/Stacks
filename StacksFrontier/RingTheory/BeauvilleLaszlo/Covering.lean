@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Module.IPowerTorsion.ScalarExtension
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -191,11 +192,11 @@ public theorem tensorProduct_prod_away_nontrivial_of_quotientMap_bijective
   constructor
   · intro S _ _ hS M _ _ _
     exact tensorProduct_prod_away_nontrivial R f S M fun hM =>
-      (_root_.tensorProduct_mk_bijective_of_ideal_power_torsion
+      (tensorProduct_mk_bijective_of_ideal_power_torsion
         R (Ideal.span {f}) M hM).1 S hS
   · intro M _ _ _
     exact tensorProduct_prod_away_nontrivial R f (AdicCompletion (Ideal.span {f}) R) M fun hM => by
-      have hK := _root_.tensorProduct_mk_bijective_of_ideal_power_torsion
+      have hK := tensorProduct_mk_bijective_of_ideal_power_torsion
         R (Ideal.span {f}) M hM
       have _hfix := hK.1 R
       exact hK.2 (Submodule.fg_span_singleton f)
@@ -367,3 +368,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

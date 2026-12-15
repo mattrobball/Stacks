@@ -32,7 +32,7 @@ universe u
 namespace Stacks.Zeta
 
 /-- Pullback of rational functions along an automorphism `Ψ`. -/
-abbrev tau {C : Scheme.{u}} [IsIntegral C] (Ψ : C ≅ C) : C.functionField ≃+* C.functionField :=
+abbrev tau {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (Ψ : C ≅ C) : C.functionField ≃+* C.functionField :=
   (Stacks.Chow.functionFieldRingEquivOfIso Ψ).symm
 
 /-- The divisor `D ∘ σ`, written as `D.mapDomain σ⁻¹`, takes the value `D (σ x)` at `x`. -/
@@ -42,7 +42,7 @@ theorem mapDomain_closedPointPerm_symm_apply {C : Scheme.{u}} (Ψ : C ≅ C)
   rw [Finsupp.mapDomain_equiv_apply, Equiv.symm_symm]
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C]
 
 omit [IsAlgClosed Ω] [IsProper g] in
 /-- **Every Picard class is the class of a divisor**: that of a meromorphic section of its
@@ -54,7 +54,7 @@ theorem exists_divisorClass_eq (c : Stacks.Picard.ofScheme C) :
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).property
   have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry
-  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral C L
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_isRegularMeromorphicSection_of_isIntegral C L
   exact ⟨_, (divisorClass_sectionDivisor g L s hs hL).trans
     (Stacks.Picard.classOf_picardRepresentative C.toRingedSpace c)⟩
 

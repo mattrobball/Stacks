@@ -37,15 +37,17 @@ topoi. This file sets up the category of triples `(G, H, α)` with `G ∈ Sh(X_�
 * [Stacks Project, Tag 0DGL](https://stacks.math.columbia.edu/tag/0DGL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) {X Y : T.Spaces} (f : X ⟶ Y)
 
 /-- **The canonical isomorphism `can : f_small⁻¹ ⋙ a_X⁻¹ ≅ a_Y⁻¹ ⋙ f_{big,fppf}⁻¹`** of the
@@ -92,3 +94,4 @@ theorem isEquivalence_fppfSmallEtaleTripleFunctor_of_essImage
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

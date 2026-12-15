@@ -39,20 +39,22 @@ lying in the `g ≫ i`-fibre lies in the `g`-fibre by the first result.
 * [Stacks Project, Tag 02NT](https://stacks.math.columbia.edu/tag/02NT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X T S : Scheme.{u}}
+variable {X T S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The fibres of an integral morphism carry no nontrivial specializations.**  If `t ⤳ t'` and
 the two points have the same image under an integral morphism, they are equal: `t'` lies in the
 closure of `{t}` taken in the fibre, and that closure is `{t}` by Tag 02NT. -/
-theorem eq_of_specializes_of_base_eq_of_isIntegralHom (i : T ⟶ S) [IsIntegralHom i] {t t' : T}
+theorem eq_of_specializes_of_base_eq_of_isIntegralHom (i : T ⟶ S) [AlgebraicGeometry.IsIntegralHom i] {t t' : T}
     (h : t ⤳ t') (hi : i.base t = i.base t') : t = t' := by
   have hF : i.asFiber t ⤳ (i.fiberHomeo (i.base t)).symm ⟨t', hi.symm⟩ := by
     change (i.fiberHomeo (i.base t)).symm ⟨t, rfl⟩ ⤳ _
@@ -71,14 +73,15 @@ same fibre.  A generalization `x'` of `x` with `i (g x') = i (g x)` has `g x' �
 `g x' = g x` by `AlgebraicGeometry.eq_of_specializes_of_base_eq_of_isIntegralHom`, and then
 `x' = x` by the hypothesis. -/
 theorem mem_genericPoints_asFiber_comp_of_isIntegralHom (g : X ⟶ T) (i : T ⟶ S)
-    [IsIntegralHom i] {x : X}
+    [AlgebraicGeometry.IsIntegralHom i] {x : X}
     (hx : g.asFiber x ∈ genericPoints ↥(g.fiber (g.base x))) :
     (g ≫ i).asFiber x ∈ genericPoints ↥((g ≫ i).fiber ((g ≫ i).base x)) := by
   rw [mem_genericPoints_asFiber_iff] at hx ⊢
   intro x' hspec hfx
   refine hx x' hspec (eq_of_specializes_of_base_eq_of_isIntegralHom i (hspec.map g.continuous) ?_)
-  simpa only [Scheme.Hom.comp_apply] using hfx
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hfx
 
 end AlgebraicGeometry
 
 end
+end Stacks

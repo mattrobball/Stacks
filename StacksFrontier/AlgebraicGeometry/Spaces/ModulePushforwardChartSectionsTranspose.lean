@@ -117,15 +117,17 @@ applied, not a deferred assertion.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### A cartesian square as a chart diagram -/
@@ -238,9 +240,9 @@ epimorphism from `ℰ` covers is a value on that chart of the composite `ℰ ⟶
 Surjectivity of `φ` on the sections over an affine chart is Descent, Proposition 03DW in the
 form `AlgebraicGeometry.Space.surjective_val_app_of_epi_of_isQuasicoherentOnSite`; see the
 implementation notes on the quasi-coherence hypotheses. -/
-theorem exists_comp_ι_val_app_eq_of_mem (hφ : Epi φ) (hE : E.IsQuasicoherentOnSite)
-    (hG : G.toSheafOfModules.IsQuasicoherentOnSite) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine (chartScheme V))
+theorem exists_comp_ι_val_app_eq_of_mem (hφ : Epi φ) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (V : SmallEtale B S hS Y.obj)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (σ : ((modulePushforward B S hS f).obj F).val.obj (op V)) (hσ : σ ∈ G.obj (op V)) :
     ∃ ε : E.val.obj (op V), (φ ≫ G.ι).val.app (op V) ε = σ := by
   obtain ⟨ε, hε⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite φ hφ hE hG V hV
@@ -259,9 +261,9 @@ characterisation of `ψ` supports: the adjunction equation is turned into a stat
 sections by `AlgebraicGeometry.Space.modulePushforwardCounitApp_homEquiv_app`, and the section
 of `ℰ` it is applied to comes from surjectivity of `φ` on the sections over the affine chart. -/
 theorem exists_modulePullbackUnitSection_eq_of_homEquiv_eq (hφ : Epi φ)
-    (hE : E.IsQuasicoherentOnSite) (hG : G.toSheafOfModules.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules))
     (hψ : (modulePullbackAdjunction B S hS f).homEquiv E F ψ = φ ≫ G.ι)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (hV : IsAffine (chartScheme d.V))
+    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (σ : ((modulePushforward B S hS f).obj F).val.obj (op d.V)) (hσ : σ ∈ G.obj (op d.V)) :
     ∃ ε : E.val.obj (op d.V),
       ψ.val.app (op d.U) (modulePullbackUnitSection B S hS f E d ε) =
@@ -276,9 +278,9 @@ the chartwise transpose.**  This is
 `AlgebraicGeometry.Space.epi_of_spanSieve_moduleFMapSpanningSet_mem` consumes: the value is its
 own restriction along the identity of the chart. -/
 theorem mem_moduleFMapSpanningSet_modulePushforwardCounitApp (hφ : Epi φ)
-    (hE : E.IsQuasicoherentOnSite) (hG : G.toSheafOfModules.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules))
     (hψ : (modulePullbackAdjunction B S hS f).homEquiv E F ψ = φ ≫ G.ι)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (hV : IsAffine (chartScheme d.V))
+    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (σ : ((modulePushforward B S hS f).obj F).val.obj (op d.V)) (hσ : σ ∈ G.obj (op d.V)) :
     modulePushforwardCounitApp B S hS f F d σ ∈
       moduleFMapSpanningSet B S hS f E F (modulePullbackHomFMap B S hS f E F ψ) (op d.U) := by
@@ -299,11 +301,11 @@ The preimage exists and is unique by
 `AlgebraicGeometry.Space.bijective_modulePushforwardCounitApp_of_isPullback`, and lies in the
 image of `ψ` by `AlgebraicGeometry.Space.exists_modulePullbackUnitSection_eq_of_homEquiv_eq`. -/
 theorem exists_modulePullbackUnitSection_eq_of_isPullback (hφ : Epi φ)
-    (hE : E.IsQuasicoherentOnSite) (hG : G.toSheafOfModules.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules))
     (hψ : (modulePullbackAdjunction B S hS f).homEquiv E F ψ = φ ≫ G.ι)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (hsq : IsPullback d.U.obj.hom (yoneda.map d.g) f.hom d.V.obj.hom)
-    (hV : IsAffine (chartScheme d.V)) (τ : F.val.obj (op d.U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) (τ : F.val.obj (op d.U))
     (hτ : ∀ σ : ((modulePushforward B S hS f).obj F).val.obj (op d.V),
       modulePushforwardCounitApp B S hS f F d σ = τ → σ ∈ G.obj (op d.V)) :
     ∃ ε : E.val.obj (op d.V),
@@ -319,3 +321,4 @@ end Image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

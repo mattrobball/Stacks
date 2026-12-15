@@ -91,13 +91,13 @@ theorem restrictFreeIso_inv_comp_restrictCompIso_hom_of_unit
   have hk' := ιFree_restrictFreeIso_inv k I i
   have hh' := ιFree_restrictFreeIso_inv h I i
   have hg' := ιFree_restrictFreeIso_inv g I i
-  have hnat := restrictCompIso_naturality h g hk (SheafOfModules.ιFree (R := S.ringCatSheaf) i)
+  have hnat := AlgebraicGeometry.restrictCompIso_naturality h g hk (SheafOfModules.ιFree (R := S.ringCatSheaf) i)
   have t1 :=
     (Category.assoc (SheafOfModules.ιFree (R := T'.ringCatSheaf) i) (restrictFreeIso k I).inv
-      (restrictCompIso h g hk (SheafOfModules.free (R := S.ringCatSheaf) I)).hom).symm
+      (AlgebraicGeometry.restrictCompIso h g hk (SheafOfModules.free (R := S.ringCatSheaf) I)).hom).symm
   have t2 :=
     t1.trans (congrArg
-      (· ≫ (restrictCompIso h g hk (SheafOfModules.free (R := S.ringCatSheaf) I)).hom) hk')
+      (· ≫ (AlgebraicGeometry.restrictCompIso h g hk (SheafOfModules.free (R := S.ringCatSheaf) I)).hom) hk')
   have t3 := t2.trans (Category.assoc _ _ _)
   have t4 := t3.trans (congrArg ((Scheme.Modules.restrictUnitIso k).inv ≫ ·) hnat)
   have t5 := t4.trans (Category.assoc _ _ _).symm

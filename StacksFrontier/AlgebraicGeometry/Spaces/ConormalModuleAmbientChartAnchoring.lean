@@ -277,15 +277,17 @@ unification.
   conormal sheaves this is to be compared with.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The ambient chart, at the `schemeSpace` spelling -/
 
@@ -620,12 +622,12 @@ def modulePullbackConormalModuleChartZariskiIso :
         (conormalModule B S hS X Z) ≅
       (representedAssociatedModule B S hS (Z.property.2.rep.pullback U.obj.hom)
           (isAlgebraicSpace_yoneda B S hS (Z.property.2.rep.pullback U.obj.hom))).obj
-        ((Scheme.Modules.pullback (B.inclusion.map (Z.property.2.rep.snd U.obj.hom).left)).obj
-          (schemeSpaceIdeal B S hS U.obj.left
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (Z.property.2.rep.snd U.obj.hom).left)).obj
+          (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS U.obj.left
             ⟨Z.val.preimage (chartToSchemeSpace B S hS X U).hom,
               isClosedSubspace_preimage B S hS (chartToSchemeSpace B S hS X U).hom Z.val X.property
                 (isAlgebraicSpace_yoneda B S hS U.obj.left)
-                Z.property⟩).unitSubmodule.toSheafOfModules) :=
+                Z.property⟩)).toSheafOfModules) :=
   modulePullbackConormalModuleChartIso B S hS Z U ≪≫
     (modulePullback B S hS (schemeSpaceMap (Z.property.2.rep.snd U.obj.hom))).mapIso
       (chartModulePullbackDefiningIdealSheafIso B S hS Z U.obj.left
@@ -637,3 +639,4 @@ def modulePullbackConormalModuleChartZariskiIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

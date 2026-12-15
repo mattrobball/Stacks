@@ -102,7 +102,7 @@ theorem totalChern_shortExact (S : ShortComplex Y.Modules) (hS : S.ShortExact) (
   rw [TotalChowClass.op_mul, op_totalChern, op_totalChern, op_totalChern]
   exact GenuineChern.chernFamily_eq_mul_of_shortExact C (g ≫ sY)
     (S.map (Scheme.Modules.pullback g))
-    (Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS) r s
+    (AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS) r s
 
 /-- **The Whitney sum formula for a direct sum, on total classes**: `c(ℰ ⊕ ℱ) = c(ℰ) c(ℱ)`. -/
 theorem totalChern_biprod (M N : Y.Modules) (r s : ℕ)

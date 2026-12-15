@@ -42,15 +42,17 @@ schemes and changes of base point, whose underlying morphisms `Y ⟶ X` agree, a
   induced by base changes along equal morphisms are inner conjugate.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y Z : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
 
 /-- **`Φ : π₁(Y, ȳ) → π₁(X, x̄)` is induced by the functor `H : FÉt_X ⥤ FÉt_Y`**: for some
 isomorphism `T : H ⋙ F_ȳ ≅ F_x̄` of fibre functors, `Φ(γ)` acts on `F_x̄(V)` as
@@ -125,7 +127,7 @@ public theorem of_iso {H H' : FiniteEtaleOver X ⥤ FiniteEtaleOver Y} (ν : H �
 public theorem isInnerConjugate {H : FiniteEtaleOver X ⥤ FiniteEtaleOver Y}
     {Φ Φ' : EtaleFundamentalGroup Y y →* EtaleFundamentalGroup X x}
     (h : IsEtaleFundamentalGroupHomInducedBy H Φ) (h' : IsEtaleFundamentalGroupHomInducedBy H Φ') :
-    IsInnerConjugate Φ Φ' := by
+    CategoryTheory.IsInnerConjugate Φ Φ' := by
   obtain ⟨T, hT⟩ := h
   obtain ⟨T', hT'⟩ := h'
   let c : EtaleFundamentalGroup X x := Aut.of (T.symm ≪≫ T')
@@ -140,7 +142,7 @@ public theorem isInnerConjugate_of_eq {f f' : Y ⟶ X}
     {Φ Φ' : EtaleFundamentalGroup Y y →* EtaleFundamentalGroup X x}
     (h : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f) Φ)
     (h' : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f') Φ') (hf : f = f') :
-    IsInnerConjugate Φ Φ' := by
+    CategoryTheory.IsInnerConjugate Φ Φ' := by
   subst hf
   exact h.isInnerConjugate h'
 
@@ -166,3 +168,4 @@ public theorem isEtaleFundamentalGroupHomInducedBy_basePointHom_id {x x' : Geome
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -71,11 +71,13 @@ coordinate is negative once `x.2 + 1 < r`.  Neither needs `x` itself to lie in t
 * [Stacks Project, Tag 01F6](https://stacks.math.columbia.edu/tag/01F6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ComplexShape
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.ComplexShape
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 universe v u
 
@@ -101,7 +103,7 @@ abbrev shiftStart (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) : Spectral
 /-- The pages of a start-shifted spectral sequence are the pages of the original one. -/
 @[simp]
 lemma shiftStart_page (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (r : ℤ) (hr : r₁ ≤ r) :
-    (E.shiftStart h).page r hr = E.page r (h.trans hr) :=
+    ((CategoryTheory.SpectralSequence.shiftStart E h)).page r hr = E.page r (h.trans hr) :=
   rfl
 
 /-- **A morphism of spectral sequences, read between the start-shifted sequences.**  The
@@ -112,7 +114,7 @@ This is `Stacks.Cohomology.CechSpectral.restrictR₀` on morphisms, spelled here
 need not depend on the Čech spectral sequence development of Stacks Tag 01ES; the two agree by
 definition. -/
 abbrev shiftStartMap {E E' : SpectralSequence C c r₀} (f : E ⟶ E') (h : r₀ ≤ r₁) :
-    E.shiftStart h ⟶ E'.shiftStart h where
+    (CategoryTheory.SpectralSequence.shiftStart E h) ⟶ (CategoryTheory.SpectralSequence.shiftStart E' h) where
   hom r hr := f.hom r (h.trans hr)
   comm r r' pq hrr' hr := f.comm r r' pq hrr' (h.trans hr)
 
@@ -126,32 +128,32 @@ lemma shiftStartMap_hom {E E' : SpectralSequence C c r₀} (f : E ⟶ E') (h : r
 /-- Vanishing of the differentials into `pq` on the page `r` transports to a start-shifted
 spectral sequence, as soon as `r` is an admissible page there. -/
 lemma shiftStart_hasEdgeMonoAt (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (pq : κ) (r : ℤ)
-    (hr : r₁ ≤ r) [E.HasEdgeMonoAt pq r] :
-    (E.shiftStart h).HasEdgeMonoAt pq r where
+    (hr : r₁ ≤ r) [(HasEdgeMonoAt E pq r)] :
+    (HasEdgeMonoAt ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r) where
   le := hr
-  zero pq' := E.d_eq_zero_of_hasEdgeMonoAt pq' pq r
+  zero pq' := (d_eq_zero_of_hasEdgeMonoAt E pq' pq r)
 
 /-- Vanishing of the differentials out of `pq` on the page `r` transports to a start-shifted
 spectral sequence, as soon as `r` is an admissible page there. -/
 lemma shiftStart_hasEdgeEpiAt (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (pq : κ) (r : ℤ)
-    (hr : r₁ ≤ r) [E.HasEdgeEpiAt pq r] :
-    (E.shiftStart h).HasEdgeEpiAt pq r where
+    (hr : r₁ ≤ r) [(HasEdgeEpiAt E pq r)] :
+    (HasEdgeEpiAt ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r) where
   le := hr
-  zero pq' := E.d_eq_zero_of_hasEdgeEpiAt pq pq' r
+  zero pq' := (d_eq_zero_of_hasEdgeEpiAt E pq pq' r)
 
 /-- **A start-shifted spectral sequence stabilises wherever the original one does.**  The page
 from which the differentials vanish is pushed up to `max r₁ r`, which is admissible on both
 sides. -/
 instance shiftStart_hasPageInfinityAt (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (pq : κ)
-    [E.HasPageInfinityAt pq] :
-    (E.shiftStart h).HasPageInfinityAt pq where
+    [(HasPageInfinityAt E pq)] :
+    (HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart E h)) pq) where
   nonempty_hasEdgeMonoSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeMonoSet pq
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeMonoSet E pq)
     refine ⟨max r₁ r, le_max_left _ _, fun r' hr' => ?_⟩
     have := hr.2 r' ((le_max_right _ _).trans hr')
     exact shiftStart_hasEdgeMonoAt E h pq r' ((le_max_left _ _).trans hr')
   nonempty_hasEdgeEpiSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeEpiSet pq
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeEpiSet E pq)
     refine ⟨max r₁ r, le_max_left _ _, fun r' hr' => ?_⟩
     have := hr.2 r' ((le_max_right _ _).trans hr')
     exact shiftStart_hasEdgeEpiAt E h pq r' ((le_max_left _ _).trans hr')
@@ -167,10 +169,10 @@ pages on a *single* page.  This is the same device as
 `shiftStart_pageInfinityIsoAt_naturality` needs.  `shiftStart_pageInfinityIso` is this
 definition at the page `max (E.rMin pq) ((E.shiftStart h).rMin pq)`. -/
 def shiftStart_pageInfinityIsoAt (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (pq : κ) (r : ℤ)
-    [E.HasPageInfinityAt pq] [E.HasEdgeMonoAtFrom pq r] [E.HasEdgeEpiAtFrom pq r]
-    [(E.shiftStart h).HasEdgeMonoAtFrom pq r] [(E.shiftStart h).HasEdgeEpiAtFrom pq r] :
-    (E.shiftStart h).pageInfinity pq ≅ E.pageInfinity pq :=
-  (E.shiftStart h).pageInfinityIso pq r ≪≫ (E.pageInfinityIso pq r).symm
+    [(HasPageInfinityAt E pq)] [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r)] :
+    (pageInfinity ((CategoryTheory.SpectralSequence.shiftStart E h)) pq) ≅ (pageInfinity E pq) :=
+  (pageInfinityIso ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r) ≪≫ ((pageInfinityIso E pq r)).symm
 
 /-- **The infinity page is unchanged by a start-page shift.**  Both sides are the common page
 `E_r^{pq}` for `r` beyond the stabilisation point of either sequence, where the page objects agree
@@ -179,15 +181,15 @@ by definition of `shiftStart`.
 This is `shiftStart_pageInfinityIsoAt` at the page `max (E.rMin pq) ((E.shiftStart h).rMin pq)`,
 so that there is one comparison and not two. -/
 def shiftStart_pageInfinityIso (E : SpectralSequence C c r₀) (h : r₀ ≤ r₁) (pq : κ)
-    [E.HasPageInfinityAt pq] :
-    (E.shiftStart h).pageInfinity pq ≅ E.pageInfinity pq :=
-  letI r := max (E.rMin pq) ((E.shiftStart h).rMin pq)
-  haveI : E.HasEdgeMonoAtFrom pq r := E.hasEdgeMonoAtFrom_of_GE _ _ _ (le_max_left _ _)
-  haveI : E.HasEdgeEpiAtFrom pq r := E.hasEdgeEpiAtFrom_of_GE _ _ _ (le_max_left _ _)
-  haveI : (E.shiftStart h).HasEdgeMonoAtFrom pq r :=
-    (E.shiftStart h).hasEdgeMonoAtFrom_of_GE _ _ _ (le_max_right _ _)
-  haveI : (E.shiftStart h).HasEdgeEpiAtFrom pq r :=
-    (E.shiftStart h).hasEdgeEpiAtFrom_of_GE _ _ _ (le_max_right _ _)
+    [(HasPageInfinityAt E pq)] :
+    (pageInfinity ((CategoryTheory.SpectralSequence.shiftStart E h)) pq) ≅ (pageInfinity E pq) :=
+  letI r := max ((rMin E pq)) ((rMin ((CategoryTheory.SpectralSequence.shiftStart E h)) pq))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq r) := (hasEdgeMonoAtFrom_of_GE E _ _ _ (le_max_left _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r) := (hasEdgeEpiAtFrom_of_GE E _ _ _ (le_max_left _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r) :=
+    (hasEdgeMonoAtFrom_of_GE ((CategoryTheory.SpectralSequence.shiftStart E h)) _ _ _ (le_max_right _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r) :=
+    (hasEdgeEpiAtFrom_of_GE ((CategoryTheory.SpectralSequence.shiftStart E h)) _ _ _ (le_max_right _ _))
   shiftStart_pageInfinityIsoAt E h pq r
 
 /-- **The identification of the infinity pages across a start-page shift is natural in the
@@ -198,11 +200,11 @@ Both induced maps are computed on the page `r` by
 `shiftStartMap f h` has the components of `f`. -/
 theorem shiftStart_pageInfinityIsoAt_naturality {E E' : SpectralSequence C c r₀} (f : E ⟶ E')
     (h : r₀ ≤ r₁) (pq : κ) (r : ℤ) (hr : r₁ ≤ r)
-    [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq]
-    [E.HasEdgeMonoAtFrom pq r] [E.HasEdgeEpiAtFrom pq r]
-    [E'.HasEdgeMonoAtFrom pq r] [E'.HasEdgeEpiAtFrom pq r]
-    [(E.shiftStart h).HasEdgeMonoAtFrom pq r] [(E.shiftStart h).HasEdgeEpiAtFrom pq r]
-    [(E'.shiftStart h).HasEdgeMonoAtFrom pq r] [(E'.shiftStart h).HasEdgeEpiAtFrom pq r] :
+    [(HasPageInfinityAt E pq)] [(HasPageInfinityAt E' pq)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E' h)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E' h)) pq r)] :
     Hom.mapPageInfinity (shiftStartMap f h) pq ≫
         (shiftStart_pageInfinityIsoAt E' h pq r).hom =
       (shiftStart_pageInfinityIsoAt E h pq r).hom ≫ Hom.mapPageInfinity f pq := by
@@ -214,7 +216,7 @@ theorem shiftStart_pageInfinityIsoAt_naturality {E E' : SpectralSequence C c r�
 /-- A start-page shift preserves first-quadrant vanishing: it has fewer pages to check. -/
 lemma shiftStart_isFirstQuadrant {u : ℤ → ℤ × ℤ}
     (E : SpectralSequence C (fun r => up' (u r)) r₀) (h : r₀ ≤ r₁) (hE : IsFirstQuadrant E) :
-    IsFirstQuadrant (E.shiftStart h) :=
+    IsFirstQuadrant ((CategoryTheory.SpectralSequence.shiftStart E h)) :=
   fun r hr x hx => hE r (h.trans hr) x hx
 
 end ShiftStart
@@ -232,7 +234,7 @@ include hE
 page `r` as soon as `x.1 < r`**, because their source `(x.1 - r, x.2 - 1 + r)` then has negative
 first coordinate and is therefore a zero object. -/
 lemma hasEdgeMonoAt_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r₀ ≤ r) (hr : x.1 < r) :
-    E.HasEdgeMonoAt x r where
+    (HasEdgeMonoAt E x r) where
   le := hr₀
   zero x' := by
     by_cases h : (up' ((r, 1 - r) : ℤ × ℤ)).Rel x' x
@@ -247,7 +249,7 @@ lemma hasEdgeMonoAt_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r₀ 
 the page `r` as soon as `x.2 + 1 < r`**, because their target `(x.1 + r, x.2 + 1 - r)` then has
 negative second coordinate and is therefore a zero object. -/
 lemma hasEdgeEpiAt_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r₀ ≤ r) (hr : x.2 + 1 < r) :
-    E.HasEdgeEpiAt x r where
+    (HasEdgeEpiAt E x r) where
   le := hr₀
   zero x' := by
     by_cases h : (up' ((r, 1 - r) : ℤ × ℤ)).Rel x x'
@@ -263,7 +265,7 @@ every bidegree.**  This is the `ℤ × ℤ` counterpart of
 `CategoryTheory.CohomologicalSpectralSequenceNat.instHasPageInfinityAtProdNat`; note that
 it holds at *every* `x : ℤ × ℤ` and not only in the first quadrant, since the arguments look at the
 source and the target of the differentials rather than at `x` itself. -/
-lemma hasPageInfinityAt_of_isFirstQuadrant (x : ℤ × ℤ) : E.HasPageInfinityAt x where
+lemma hasPageInfinityAt_of_isFirstQuadrant (x : ℤ × ℤ) : (HasPageInfinityAt E x) where
   nonempty_hasEdgeMonoSet :=
     ⟨max r₀ (x.1 + 1), le_max_left _ _, fun r hr =>
       have := max_le_iff.1 hr
@@ -278,8 +280,8 @@ vanished for good from the page `x.1 + 1` on.**  The bound depends on the bidegr
 is the form in which *one* page serves a whole family of spectral sequences -- which is what a
 naturality statement about the infinity page needs. -/
 lemma hasEdgeMonoAtFrom_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r₀ ≤ r) (hr : x.1 < r)
-    [E.HasPageInfinityAt x] :
-    E.HasEdgeMonoAtFrom x r :=
+    [(HasPageInfinityAt E x)] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E x r) :=
   HasEdgeMonoAtFrom.mk' E x r
     (fun k => hasEdgeMonoAt_of_isFirstQuadrant E hE x (r + k) (by omega) (by omega)) hr₀
 
@@ -287,8 +289,8 @@ lemma hasEdgeMonoAtFrom_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r
 vanished for good from the page `x.2 + 2` on.**  As with `hasEdgeMonoAtFrom_of_isFirstQuadrant`,
 the bound depends on the bidegree alone. -/
 lemma hasEdgeEpiAtFrom_of_isFirstQuadrant (x : ℤ × ℤ) (r : ℤ) (hr₀ : r₀ ≤ r) (hr : x.2 + 1 < r)
-    [E.HasPageInfinityAt x] :
-    E.HasEdgeEpiAtFrom x r :=
+    [(HasPageInfinityAt E x)] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E x r) :=
   HasEdgeEpiAtFrom.mk' E x r
     (fun k => hasEdgeEpiAt_of_isFirstQuadrant E hE x (r + k) (by omega) (by omega)) hr₀
 
@@ -303,26 +305,26 @@ variable {r₀ : ℤ} {u : ℤ → ℤ × ℤ} (E : SpectralSequence C (fun r =>
 
 /-- Vanishing of the differentials into `natEmb pq` transports to the first-quadrant restriction:
 the restriction has fewer sources of differentials into `pq`. -/
-lemma natRestrict_hasEdgeMonoAt (pq : ℕ × ℕ) (r : ℤ) [E.HasEdgeMonoAt (natEmb pq) r] :
-    (E.natRestrict hE).HasEdgeMonoAt pq r where
-  le := E.le₀_of_hasEdgeMonoAt (natEmb pq) r
-  zero pq' := E.d_eq_zero_of_hasEdgeMonoAt (natEmb pq') (natEmb pq) r
+lemma natRestrict_hasEdgeMonoAt (pq : ℕ × ℕ) (r : ℤ) [(HasEdgeMonoAt E (Stacks.ComplexShape.natEmb pq) r)] :
+    (HasEdgeMonoAt ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r) where
+  le := (le₀_of_hasEdgeMonoAt E (Stacks.ComplexShape.natEmb pq) r)
+  zero pq' := (d_eq_zero_of_hasEdgeMonoAt E (Stacks.ComplexShape.natEmb pq') (Stacks.ComplexShape.natEmb pq) r)
 
 /-- Vanishing of the differentials out of `natEmb pq` transports to the first-quadrant
 restriction: the restriction has fewer targets of differentials out of `pq`. -/
-lemma natRestrict_hasEdgeEpiAt (pq : ℕ × ℕ) (r : ℤ) [E.HasEdgeEpiAt (natEmb pq) r] :
-    (E.natRestrict hE).HasEdgeEpiAt pq r where
-  le := E.le₀_of_hasEdgeEpiAt (natEmb pq) r
-  zero pq' := E.d_eq_zero_of_hasEdgeEpiAt (natEmb pq) (natEmb pq') r
+lemma natRestrict_hasEdgeEpiAt (pq : ℕ × ℕ) (r : ℤ) [(HasEdgeEpiAt E (Stacks.ComplexShape.natEmb pq) r)] :
+    (HasEdgeEpiAt ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r) where
+  le := (le₀_of_hasEdgeEpiAt E (Stacks.ComplexShape.natEmb pq) r)
+  zero pq' := (d_eq_zero_of_hasEdgeEpiAt E (Stacks.ComplexShape.natEmb pq) (Stacks.ComplexShape.natEmb pq') r)
 
 /-- **The first-quadrant restriction stabilises wherever the ambient sequence does.** -/
-instance natRestrict_hasPageInfinityAt (pq : ℕ × ℕ) [E.HasPageInfinityAt (natEmb pq)] :
-    (E.natRestrict hE).HasPageInfinityAt pq where
+instance natRestrict_hasPageInfinityAt (pq : ℕ × ℕ) [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))] :
+    (HasPageInfinityAt ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq) where
   nonempty_hasEdgeMonoSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeMonoSet (natEmb pq)
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeMonoSet E (Stacks.ComplexShape.natEmb pq))
     exact ⟨r, hr.1, fun r' hr' => have := hr.2 r' hr'; natRestrict_hasEdgeMonoAt E hE pq r'⟩
   nonempty_hasEdgeEpiSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeEpiSet (natEmb pq)
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeEpiSet E (Stacks.ComplexShape.natEmb pq))
     exact ⟨r, hr.1, fun r' hr' => have := hr.2 r' hr'; natRestrict_hasEdgeEpiAt E hE pq r'⟩
 
 /-- **The page object of the first-quadrant restriction at `pq` is the page object of the ambient
@@ -336,7 +338,7 @@ to touch it -- the error reads "the target expression is not type-correct under 
 transparency level".  Mediating every crossing by this identity keeps each composite well typed
 where the tactics can see it. -/
 def natRestrict_pageXIso (pq : ℕ × ℕ) (r : ℤ) (hr : r₀ ≤ r) :
-    ((E.natRestrict hE).page r hr).X pq ≅ (E.page r hr).X (natEmb pq) :=
+    (((CategoryTheory.SpectralSequence.natRestrict E hE)).page r hr).X pq ≅ (E.page r hr).X (Stacks.ComplexShape.natEmb pq) :=
   Iso.refl _
 
 /-- `natRestrict_pageXIso` is the identity.  Deliberately *not* a `simp` lemma: rewriting it away
@@ -353,23 +355,23 @@ spellings of it being mediated by `natRestrict_pageXIso`.
 As with `shiftStart_pageInfinityIsoAt`, the page is an argument rather than a choice, so that one
 page can serve two spectral sequences at once; this is what
 `natRestrict_pageInfinityIsoAt_naturality` needs. -/
-def natRestrict_pageInfinityIsoAt (pq : ℕ × ℕ) (r : ℤ) [E.HasPageInfinityAt (natEmb pq)]
-    [E.HasEdgeMonoAtFrom (natEmb pq) r] [E.HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E.natRestrict hE).HasEdgeMonoAtFrom pq r] [(E.natRestrict hE).HasEdgeEpiAtFrom pq r] :
-    (E.natRestrict hE).pageInfinity pq ≅ E.pageInfinity (natEmb pq) :=
-  (E.natRestrict hE).pageInfinityIso pq r ≪≫
-    natRestrict_pageXIso E hE pq r (E.le₀_of_hasEdgeEpiAtFrom (natEmb pq) r) ≪≫
-    (E.pageInfinityIso (natEmb pq) r).symm
+def natRestrict_pageInfinityIsoAt (pq : ℕ × ℕ) (r : ℤ) [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)] :
+    (pageInfinity ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq) ≅ (pageInfinity E (Stacks.ComplexShape.natEmb pq)) :=
+  (pageInfinityIso ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r) ≪≫
+    natRestrict_pageXIso E hE pq r ((le₀_of_hasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)) ≪≫
+    ((pageInfinityIso E (Stacks.ComplexShape.natEmb pq) r)).symm
 
 /-- `natRestrict_pageInfinityIsoAt`, as a composition of morphisms rather than of
 isomorphisms. -/
-lemma natRestrict_pageInfinityIsoAt_hom (pq : ℕ × ℕ) (r : ℤ) [E.HasPageInfinityAt (natEmb pq)]
-    [E.HasEdgeMonoAtFrom (natEmb pq) r] [E.HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E.natRestrict hE).HasEdgeMonoAtFrom pq r] [(E.natRestrict hE).HasEdgeEpiAtFrom pq r] :
+lemma natRestrict_pageInfinityIsoAt_hom (pq : ℕ × ℕ) (r : ℤ) [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)] :
     (natRestrict_pageInfinityIsoAt E hE pq r).hom =
-      ((E.natRestrict hE).pageInfinityIso pq r).hom ≫
-        (natRestrict_pageXIso E hE pq r (E.le₀_of_hasEdgeEpiAtFrom (natEmb pq) r)).hom ≫
-          (E.pageInfinityIso (natEmb pq) r).inv :=
+      ((pageInfinityIso ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)).hom ≫
+        (natRestrict_pageXIso E hE pq r ((le₀_of_hasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r))).hom ≫
+          ((pageInfinityIso E (Stacks.ComplexShape.natEmb pq) r)).inv :=
   rfl
 
 /-- **The infinity page transports along the first-quadrant reindexing.**  At `pq : ℕ × ℕ` the
@@ -381,15 +383,15 @@ sequence, where the page objects agree on the nose because
 This is `natRestrict_pageInfinityIsoAt` at the page
 `max (E.rMin (natEmb pq)) ((E.natRestrict hE).rMin pq)`, so that there is one comparison and not
 two. -/
-def natRestrict_pageInfinityIso (pq : ℕ × ℕ) [E.HasPageInfinityAt (natEmb pq)] :
-    (E.natRestrict hE).pageInfinity pq ≅ E.pageInfinity (natEmb pq) :=
-  letI r := max (E.rMin (natEmb pq)) ((E.natRestrict hE).rMin pq)
-  haveI : E.HasEdgeMonoAtFrom (natEmb pq) r := E.hasEdgeMonoAtFrom_of_GE _ _ _ (le_max_left _ _)
-  haveI : E.HasEdgeEpiAtFrom (natEmb pq) r := E.hasEdgeEpiAtFrom_of_GE _ _ _ (le_max_left _ _)
-  haveI : (E.natRestrict hE).HasEdgeMonoAtFrom pq r :=
-    (E.natRestrict hE).hasEdgeMonoAtFrom_of_GE _ _ _ (le_max_right _ _)
-  haveI : (E.natRestrict hE).HasEdgeEpiAtFrom pq r :=
-    (E.natRestrict hE).hasEdgeEpiAtFrom_of_GE _ _ _ (le_max_right _ _)
+def natRestrict_pageInfinityIso (pq : ℕ × ℕ) [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))] :
+    (pageInfinity ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq) ≅ (pageInfinity E (Stacks.ComplexShape.natEmb pq)) :=
+  letI r := max ((rMin E (Stacks.ComplexShape.natEmb pq))) ((rMin ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r) := (hasEdgeMonoAtFrom_of_GE E _ _ _ (le_max_left _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r) := (hasEdgeEpiAtFrom_of_GE E _ _ _ (le_max_left _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r) :=
+    (hasEdgeMonoAtFrom_of_GE ((CategoryTheory.SpectralSequence.natRestrict E hE)) _ _ _ (le_max_right _ _))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r) :=
+    (hasEdgeEpiAtFrom_of_GE ((CategoryTheory.SpectralSequence.natRestrict E hE)) _ _ _ (le_max_right _ _))
   natRestrict_pageInfinityIsoAt E hE pq r
 
 end NatRestrict
@@ -405,9 +407,9 @@ the component of `natRestrictMap f hE hE'` at `pq` is the component of `f` at
 @[reassoc]
 lemma natRestrictMap_pageXIso_naturality (pq : ℕ × ℕ) (r : ℤ) (hr : r₀ ≤ r) :
     ((natRestrictMap f hE hE').hom r hr).f pq ≫ (natRestrict_pageXIso E' hE' pq r hr).hom =
-      (natRestrict_pageXIso E hE pq r hr).hom ≫ (f.hom r hr).f (natEmb pq) := by
+      (natRestrict_pageXIso E hE pq r hr).hom ≫ (f.hom r hr).f (Stacks.ComplexShape.natEmb pq) := by
   change ((natRestrictMap f hE hE').hom r hr).f pq ≫ 𝟙 _ =
-    𝟙 _ ≫ (f.hom r hr).f (natEmb pq)
+    𝟙 _ ≫ (f.hom r hr).f (Stacks.ComplexShape.natEmb pq)
   rw [Category.comp_id, Category.id_comp]
   rfl
 
@@ -419,16 +421,16 @@ Both induced maps are computed on the page `r` by
 component of `natRestrictMap f hE hE'` at `pq` is the component of `f` at
 `ComplexShape.natEmb pq`. -/
 theorem natRestrict_pageInfinityIsoAt_naturality (pq : ℕ × ℕ) (r : ℤ) (hr : r₀ ≤ r)
-    [E.HasPageInfinityAt (natEmb pq)] [E'.HasPageInfinityAt (natEmb pq)]
-    [E.HasEdgeMonoAtFrom (natEmb pq) r] [E.HasEdgeEpiAtFrom (natEmb pq) r]
-    [E'.HasEdgeMonoAtFrom (natEmb pq) r] [E'.HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E.natRestrict hE).HasEdgeMonoAtFrom pq r] [(E.natRestrict hE).HasEdgeEpiAtFrom pq r]
-    [(E'.natRestrict hE').HasEdgeMonoAtFrom pq r] [(E'.natRestrict hE').HasEdgeEpiAtFrom pq r] :
+    [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))] [(HasPageInfinityAt E' (Stacks.ComplexShape.natEmb pq))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict E hE)) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict E' hE')) pq r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict E' hE')) pq r)] :
     Hom.mapPageInfinity (natRestrictMap f hE hE') pq ≫
         (natRestrict_pageInfinityIsoAt E' hE' pq r).hom =
-      (natRestrict_pageInfinityIsoAt E hE pq r).hom ≫ Hom.mapPageInfinity f (natEmb pq) := by
+      (natRestrict_pageInfinityIsoAt E hE pq r).hom ≫ Hom.mapPageInfinity f (Stacks.ComplexShape.natEmb pq) := by
   rw [Hom.mapPageInfinity_eq (natRestrictMap f hE hE') pq r hr,
-    Hom.mapPageInfinity_eq f (natEmb pq) r hr, natRestrict_pageInfinityIsoAt_hom,
+    Hom.mapPageInfinity_eq f (Stacks.ComplexShape.natEmb pq) r hr, natRestrict_pageInfinityIsoAt_hom,
     natRestrict_pageInfinityIsoAt_hom]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rw [natRestrictMap_pageXIso_naturality_assoc f hE hE' pq r hr]
@@ -440,7 +442,7 @@ end NatRestrictNaturality
 section ShiftNatRestrict
 
 variable {r₀ r₁ : ℤ} {u : ℤ → ℤ × ℤ} {E E' : SpectralSequence C (fun r => up' (u r)) r₀}
-  (h : r₀ ≤ r₁) (hE : IsFirstQuadrant (E.shiftStart h)) (hE' : IsFirstQuadrant (E'.shiftStart h))
+  (h : r₀ ≤ r₁) (hE : IsFirstQuadrant ((CategoryTheory.SpectralSequence.shiftStart E h))) (hE' : IsFirstQuadrant ((CategoryTheory.SpectralSequence.shiftStart E' h)))
 
 /-- **The infinity page survives both the start-page shift and the first-quadrant reindexing, read
 at a supplied page `r`.**
@@ -451,15 +453,15 @@ particular `(0 : ℤ) ≤ 2` and `shiftStart_isFirstQuadrant` that `natRestrictE
 that no proof term is baked into the statement and the two naturality squares below compose by
 rewriting. -/
 def shiftNatRestrict_pageInfinityIsoAt (pq : ℕ × ℕ) (r : ℤ)
-    [E.HasPageInfinityAt (natEmb pq)]
-    [E.HasEdgeMonoAtFrom (natEmb pq) r] [E.HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E.shiftStart h).HasEdgeMonoAtFrom (natEmb pq) r]
-    [(E.shiftStart h).HasEdgeEpiAtFrom (natEmb pq) r]
-    [((E.shiftStart h).natRestrict hE).HasEdgeMonoAtFrom pq r]
-    [((E.shiftStart h).natRestrict hE).HasEdgeEpiAtFrom pq r] :
-    ((E.shiftStart h).natRestrict hE).pageInfinity pq ≅ E.pageInfinity (natEmb pq) :=
-  natRestrict_pageInfinityIsoAt (E.shiftStart h) hE pq r ≪≫
-    shiftStart_pageInfinityIsoAt E h (natEmb pq) r
+    [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E h)) hE)) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E h)) hE)) pq r)] :
+    (pageInfinity ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E h)) hE)) pq) ≅ (pageInfinity E (Stacks.ComplexShape.natEmb pq)) :=
+  natRestrict_pageInfinityIsoAt ((CategoryTheory.SpectralSequence.shiftStart E h)) hE pq r ≪≫
+    shiftStart_pageInfinityIsoAt E h (Stacks.ComplexShape.natEmb pq) r
 
 /-- **The identification of the infinity pages across the start-page shift followed by the
 first-quadrant reindexing is natural in the spectral sequence**, at a page `r` admissible for every
@@ -469,24 +471,24 @@ The two squares of `natRestrict_pageInfinityIsoAt_naturality` and
 `shiftStart_pageInfinityIsoAt_naturality`, pasted. -/
 theorem shiftNatRestrict_pageInfinityIsoAt_naturality (f : E ⟶ E') (pq : ℕ × ℕ) (r : ℤ)
     (hr : r₁ ≤ r)
-    [E.HasPageInfinityAt (natEmb pq)] [E'.HasPageInfinityAt (natEmb pq)]
-    [E.HasEdgeMonoAtFrom (natEmb pq) r] [E.HasEdgeEpiAtFrom (natEmb pq) r]
-    [E'.HasEdgeMonoAtFrom (natEmb pq) r] [E'.HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E.shiftStart h).HasEdgeMonoAtFrom (natEmb pq) r]
-    [(E.shiftStart h).HasEdgeEpiAtFrom (natEmb pq) r]
-    [(E'.shiftStart h).HasEdgeMonoAtFrom (natEmb pq) r]
-    [(E'.shiftStart h).HasEdgeEpiAtFrom (natEmb pq) r]
-    [((E.shiftStart h).natRestrict hE).HasEdgeMonoAtFrom pq r]
-    [((E.shiftStart h).natRestrict hE).HasEdgeEpiAtFrom pq r]
-    [((E'.shiftStart h).natRestrict hE').HasEdgeMonoAtFrom pq r]
-    [((E'.shiftStart h).natRestrict hE').HasEdgeEpiAtFrom pq r] :
+    [(HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq))] [(HasPageInfinityAt E' (Stacks.ComplexShape.natEmb pq))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' (Stacks.ComplexShape.natEmb pq) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart E' h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart E' h)) (Stacks.ComplexShape.natEmb pq) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E h)) hE)) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E h)) hE)) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E' h)) hE')) pq r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E' h)) hE')) pq r)] :
     Hom.mapPageInfinity (natRestrictMap (shiftStartMap f h) hE hE') pq ≫
         (shiftNatRestrict_pageInfinityIsoAt h hE' pq r).hom =
-      (shiftNatRestrict_pageInfinityIsoAt h hE pq r).hom ≫ Hom.mapPageInfinity f (natEmb pq) := by
+      (shiftNatRestrict_pageInfinityIsoAt h hE pq r).hom ≫ Hom.mapPageInfinity f (Stacks.ComplexShape.natEmb pq) := by
   rw [shiftNatRestrict_pageInfinityIsoAt, shiftNatRestrict_pageInfinityIsoAt, Iso.trans_hom,
     Iso.trans_hom, ← Category.assoc,
     natRestrict_pageInfinityIsoAt_naturality (shiftStartMap f h) hE hE' pq r hr, Category.assoc,
-    shiftStart_pageInfinityIsoAt_naturality f h (natEmb pq) r hr, ← Category.assoc]
+    shiftStart_pageInfinityIsoAt_naturality f h (Stacks.ComplexShape.natEmb pq) r hr, ← Category.assoc]
 
 end ShiftNatRestrict
 
@@ -503,8 +505,8 @@ presentation in which [Stacks, Tag 012W] and
 `CochainComplex.Filtered.nonempty_pageInfinityIso_gr` deliver a spectral sequence to the
 presentation a filtered abutment datum asks for. -/
 abbrev natRestrictE₂Shift : E₂CohomologicalSpectralSequenceNat C :=
-  (E.shiftStart (by omega : (0 : ℤ) ≤ 2)).natRestrict
-    (shiftStart_isFirstQuadrant E (by omega) hE)
+  (CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart E (by omega : (0 : ℤ) ≤ 2)))
+    (shiftStart_isFirstQuadrant E (by omega) hE))
 
 /-- **The infinity page survives both the start-page shift and the first-quadrant reindexing.**
 At `pq : ℕ × ℕ` the infinity page of `natRestrictE₂Shift E hE` is the infinity page of `E` at
@@ -515,13 +517,14 @@ This is the statement that lets `CochainComplex.Filtered.pageInfinityIsoGr` -- w
 `Stacks.Cohomology.Leray.FirstQuadrantAbutment`, which is about a
 `CohomologicalSpectralSequenceNat C 2`. -/
 def natRestrictE₂Shift_pageInfinityIso (pq : ℕ × ℕ) :
-    (natRestrictE₂Shift E hE).pageInfinity pq ≅ E.pageInfinity (natEmb pq) :=
-  haveI : E.HasPageInfinityAt (natEmb pq) := hasPageInfinityAt_of_isFirstQuadrant E hE _
+    (pageInfinity (natRestrictE₂Shift E hE) pq) ≅ (pageInfinity E (Stacks.ComplexShape.natEmb pq)) :=
+  haveI : (HasPageInfinityAt E (Stacks.ComplexShape.natEmb pq)) := hasPageInfinityAt_of_isFirstQuadrant E hE _
   natRestrict_pageInfinityIso _ (shiftStart_isFirstQuadrant E (by omega) hE) pq ≪≫
-    shiftStart_pageInfinityIso E (by omega) (natEmb pq)
+    shiftStart_pageInfinityIso E (by omega) (Stacks.ComplexShape.natEmb pq)
 
 end Composite
 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

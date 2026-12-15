@@ -77,15 +77,17 @@ three companions.
 * [Stacks Project, Tag 0DF3](https://stacks.math.columbia.edu/tag/0DF3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- Composing an étale object over `Y` with `f : Y ⟶ X` preserves fibre products. -/
 private instance inclusionFunctor_preservesPullbacks' {X Y : T.Spaces} (f : Y ⟶ X) :
@@ -204,3 +206,4 @@ theorem isKInjective_spacesEtaleRestrictionAlong {X Y : T.Spaces} (f : Y ⟶ X)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

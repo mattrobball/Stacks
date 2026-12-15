@@ -57,7 +57,7 @@ variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 /-- **`mapHomotopyCategoryPlusObjSingleIso`, seen in the homotopy category of complexes.** -/
 private theorem map_mapHomotopyCategoryPlusObjSingleIso_hom (F : A ⥤ B) [F.Additive]
     (n : ℤ) (X : A) :
-    (HomotopyCategory.Plus.ι B).map (F.mapHomotopyCategoryPlusObjSingleIso n X).hom =
+    (HomotopyCategory.Plus.ι B).map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso F n X)).hom =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) n).hom.app X) :=
   Functor.map_preimage _ _
@@ -68,14 +68,14 @@ private theorem mapHomotopyCategory_app_single_comp_mapHomotopyCategoryPlusObjSi
     (τ : T ⟶ S) (n : ℤ) (X : A) :
     (τ.mapHomotopyCategory (ComplexShape.up ℤ)).app
         ((HomotopyCategory.Plus.singleFunctor A n).obj X).obj ≫
-      (S.mapHomotopyCategoryPlusObjSingleIso n X).hom.hom =
-      (T.mapHomotopyCategoryPlusObjSingleIso n X).hom.hom ≫
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S n X)).hom.hom =
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso T n X)).hom.hom ≫
         ((HomotopyCategory.Plus.singleFunctor B n).map (τ.app X)).hom := by
   change (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app
           ((HomologicalComplex.single A (ComplexShape.up ℤ) n).obj X)) ≫
-      (HomotopyCategory.Plus.ι B).map (S.mapHomotopyCategoryPlusObjSingleIso n X).hom =
-      (HomotopyCategory.Plus.ι B).map (T.mapHomotopyCategoryPlusObjSingleIso n X).hom ≫
+      (HomotopyCategory.Plus.ι B).map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S n X)).hom =
+      (HomotopyCategory.Plus.ι B).map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso T n X)).hom ≫
         (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
           ((HomologicalComplex.single B (ComplexShape.up ℤ) n).map (τ.app X))
   rw [map_mapHomotopyCategoryPlusObjSingleIso_hom,
@@ -87,8 +87,8 @@ private theorem mapHomotopyCategory_app_single_comp_mapHomotopyCategoryPlusObjSi
 /-- **`F(X[n]) ≅ F(X)[n]` is natural in `X`** on bounded-below homotopy categories. -/
 private theorem mapHomotopyCategoryPlusObjSingleIso_hom_naturality (n : ℤ) {X X' : A} (g : X ⟶ X') :
     S.mapHomotopyCategoryPlus.map ((HomotopyCategory.Plus.singleFunctor A n).map g) ≫
-      (S.mapHomotopyCategoryPlusObjSingleIso n X').hom =
-      (S.mapHomotopyCategoryPlusObjSingleIso n X).hom ≫
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S n X')).hom =
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S n X)).hom ≫
         (HomotopyCategory.Plus.singleFunctor B n).map (S.map g) := by
   refine (HomotopyCategory.Plus.ι B).map_injective ?_
   have eg : (HomotopyCategory.Plus.ι B).map (S.mapHomotopyCategoryPlus.map
@@ -120,21 +120,21 @@ variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 `T̄(X[0]) ≅ T(X)[0]` and `S̄(X[0]) ≅ S(X)[0]`, the component of `τ̄` at `X[0]` is `τ_X[0]`. -/
 theorem mapDerivedCategoryPlusNatTrans_app_single (τ : T ⟶ S) (X : A) :
     (mapDerivedCategoryPlusNatTrans τ).app ((DerivedCategory.Plus.singleFunctor A 0).obj X) ≫
-        (S.mapDerivedCategoryPlusObjSingleIso X).hom =
-      (T.mapDerivedCategoryPlusObjSingleIso X).hom ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso S X)).hom =
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso T X)).hom ≫
         (DerivedCategory.Plus.singleFunctor B 0).map (τ.app X) := by
-  rw [Functor.mapDerivedCategoryPlusObjSingleIso_hom,
-    Functor.mapDerivedCategoryPlusObjSingleIso_hom]
+  rw [CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso_hom,
+    CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso_hom]
   have h1 := (mapDerivedCategoryPlusNatTrans τ).naturality
-    ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app X)
-  have h4 := (Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.naturality (τ.app X)
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app X)
+  have h4 := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.naturality (τ.app X)
   have h2 : DerivedCategory.Plus.ι.map ((mapDerivedCategoryPlusNatTrans τ).app
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor A 0).obj X))) ≫
       DerivedCategory.Plus.ι.map
-        (S.mapDerivedCategoryPlusFactorsh.hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh S).hom.app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) =
       DerivedCategory.Plus.ι.map
-        (T.mapDerivedCategoryPlusFactorsh.hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).hom.app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) ≫
       DerivedCategory.Qh.map ((τ.mapHomotopyCategory (ComplexShape.up ℤ)).app
         ((HomotopyCategory.Plus.singleFunctor A 0).obj X).obj) :=
@@ -143,9 +143,9 @@ theorem mapDerivedCategoryPlusNatTrans_app_single (τ : T ⟶ S) (X : A) :
   have h3' : DerivedCategory.Qh.map ((τ.mapHomotopyCategory (ComplexShape.up ℤ)).app
         ((HomotopyCategory.Plus.singleFunctor A 0).obj X).obj) ≫
       DerivedCategory.Plus.ι.map
-        (DerivedCategory.Plus.Qh.map (S.mapHomotopyCategoryPlusObjSingleIso 0 X).hom) =
+        (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S 0 X)).hom) =
       DerivedCategory.Plus.ι.map
-        (DerivedCategory.Plus.Qh.map (T.mapHomotopyCategoryPlusObjSingleIso 0 X).hom) ≫
+        (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso T 0 X)).hom) ≫
       DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
         ((HomotopyCategory.Plus.singleFunctor B 0).map (τ.app X))) :=
     (Functor.map_comp DerivedCategory.Qh _ _).symm.trans
@@ -163,16 +163,16 @@ theorem mapDerivedCategoryPlusNatTrans_app_single (τ : T ⟶ S) (X : A) :
 omit [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] in
 /-- **`F̄(X[0]) ≅ F(X)[0]` is natural in `X`.** -/
 theorem mapDerivedCategoryPlusObjSingleIso_hom_naturality {X X' : A} (g : X ⟶ X') :
-    S.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.singleFunctor A 0).map g) ≫
-        (S.mapDerivedCategoryPlusObjSingleIso X').hom =
-      (S.mapDerivedCategoryPlusObjSingleIso X).hom ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlus S).map ((DerivedCategory.Plus.singleFunctor A 0).map g) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso S X')).hom =
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso S X)).hom ≫
         (DerivedCategory.Plus.singleFunctor B 0).map (S.map g) := by
-  rw [Functor.mapDerivedCategoryPlusObjSingleIso_hom,
-    Functor.mapDerivedCategoryPlusObjSingleIso_hom]
-  have h1 := (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality g
-  have h2 := S.mapDerivedCategoryPlusFactorsh.hom.naturality
+  rw [CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso_hom,
+    CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso_hom]
+  have h1 := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality g
+  have h2 := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh S).hom.naturality
     ((HomotopyCategory.Plus.singleFunctor A 0).map g)
-  have h4 := (Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.naturality (S.map g)
+  have h4 := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.naturality (S.map g)
   have h3 := mapHomotopyCategoryPlusObjSingleIso_hom_naturality (S := S) 0 g
   simp only [Category.assoc]
   rw [← Functor.map_comp_assoc, h1, Functor.map_comp_assoc]
@@ -181,8 +181,8 @@ theorem mapDerivedCategoryPlusObjSingleIso_hom_naturality {X X' : A} (g : X ⟶ 
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   have h3' : (S.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).map
         ((HomotopyCategory.Plus.singleFunctor A 0).map g) ≫
-      DerivedCategory.Plus.Qh.map (S.mapHomotopyCategoryPlusObjSingleIso 0 X').hom =
-      DerivedCategory.Plus.Qh.map (S.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S 0 X')).hom =
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso S 0 X)).hom ≫
         (HomotopyCategory.Plus.singleFunctor B 0 ⋙ DerivedCategory.Plus.Qh).map (S.map g) :=
     (Functor.map_comp DerivedCategory.Plus.Qh _ _).symm.trans
       ((congrArg DerivedCategory.Plus.Qh.map h3).trans (Functor.map_comp _ _ _))

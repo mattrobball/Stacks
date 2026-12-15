@@ -30,15 +30,17 @@ propositional equality, which is how it arises for the iterated slices of a big 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w' z z' zC zD
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Limit preservation transports along an isomorphism of presheaves. -/
 public theorem limitPreserving_of_natIso
-    {C : Type z} [Category.{z', z} C] {toScheme : C ⥤ Scheme.{u}}
+    {C : Type z} [Category.{z', z} C] {toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}}
     {P Q : Cᵒᵖ ⥤ Type v} (e : P ≅ Q)
     (hP : LimitPreserving.{u, v, w, w', z, z'} toScheme P) :
     LimitPreserving.{u, v, w, w', z, z'} toScheme Q := by
@@ -84,7 +86,7 @@ public theorem limitPreserving_of_natIso
 underlying-scheme functors agree. -/
 public theorem limitPreserving_whiskerEquivalence
     {C : Type z} [Category.{zC, z} C] {D : Type z'} [Category.{zD, z'} D]
-    (e : C ≌ D) {toSchemeC : C ⥤ Scheme.{u}} {toSchemeD : D ⥤ Scheme.{u}}
+    (e : C ≌ D) {toSchemeC : C ⥤ AlgebraicGeometry.Scheme.{u}} {toSchemeD : D ⥤ AlgebraicGeometry.Scheme.{u}}
     (hTo : toSchemeC = e.functor ⋙ toSchemeD)
     (F : Dᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w', z', zD} toSchemeD F) :
@@ -96,3 +98,4 @@ public theorem limitPreserving_whiskerEquivalence
     hAffine hAffineLimit
 
 end AlgebraicGeometry
+end Stacks

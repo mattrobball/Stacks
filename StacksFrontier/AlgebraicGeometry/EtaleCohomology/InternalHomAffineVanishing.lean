@@ -143,13 +143,15 @@ is required to exist in the free `Ext` universe.
 * [Stacks Project, Tag 05JP](https://stacks.math.columbia.edu/tag/05JP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v₁ u₁ u w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cohomology of a direct summand and extension groups into a limit -/
 
@@ -177,7 +179,7 @@ private theorem subsingleton_ext_one_of_isLimit {D : Type u₁} [Category.{v₁}
   classical
   refine subsingleton_of_forall_eq 0 fun e => ?_
   obtain ⟨M, incl, proj, hzero, hse, rfl⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum D X fan.pt).1 e
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum D X fan.pt).1 e
   have lifts (i : I) : ∃ r : M ⟶ objects i, incl ≫ r = fan.proj i := by
     obtain ⟨b, hb⟩ := Abelian.Ext.contravariant_sequence_exact₁ hse (objects i)
       (Abelian.Ext.mk₀ (fan.proj i)) (add_zero 1) (Subsingleton.elim _ _)
@@ -194,7 +196,7 @@ private theorem subsingleton_ext_one_of_isLimit {D : Type u₁} [Category.{v₁}
 
 /-! ### The internal hom as a contravariant functor into abelian sheaves -/
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- **`𝓗om_𝒪(-, 𝓖)` on the small étale site of `T`**, as a functor from the opposite category of
 sheaves of modules to abelian sheaves: a morphism `𝓕' ⟶ 𝓕` acts on a local morphism
@@ -314,7 +316,7 @@ identifies `𝓗om_𝒪(𝒪, 𝓖)` with the universe lift of `𝓖` by
 `AlgebraicGeometry.SmallEtale.toSheafSheafHomUnitIso` and writes `𝓖` as an `Mᵃ` by Stacks 03DX
 part (2) at `τ = étale`. -/
 public theorem subsingleton_sheafH_one_sheafHom_unit [AlgebraicGeometry.IsAffine T]
-    (G : SheafOfModules.{u} (structureSheaf B T hT)) [G.IsQuasicoherentOnSite] :
+    (G : SheafOfModules.{u} (structureSheaf B T hT)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
     Subsingleton (Sheaf.H.{w}
       ((SheafOfModules.toSheaf (structureSheaf B T hT)).obj
         (sheafHom B T hT (SheafOfModules.unit (structureSheaf B T hT)) G)) 1) :=
@@ -327,7 +329,7 @@ of a free module, and the associated-module functor carries that decomposition t
 private theorem subsingleton_sheafH_one_sheafHom_of_retract_associatedModule
     [AlgebraicGeometry.IsAffine T] (M : T.Modules) [M.IsQuasicoherent]
     (hM : Scheme.Modules.IsLocallyProjective M) (F G : SheafOfModules.{u} (structureSheaf B T hT))
-    [G.IsQuasicoherentOnSite] (r : Retract F ((associatedModule B T hT).obj M)) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] (r : Retract F ((associatedModule B T hT).obj M)) :
     Subsingleton (Sheaf.H.{w}
       ((SheafOfModules.toSheaf (structureSheaf B T hT)).obj (sheafHom B T hT F G)) 1) := by
   obtain ⟨I, ⟨r'⟩⟩ := Scheme.Modules.exists_retract_free_of_isLocallyProjective T M hM
@@ -343,7 +345,7 @@ the associated module `M^a` to an `𝒪`-module `𝓖` on the small étale site 
 public theorem subsingleton_sheafH_one_sheafHom_associatedModule
     [AlgebraicGeometry.IsAffine T] (M : T.Modules)
     [M.IsQuasicoherent] (hM : Scheme.Modules.IsLocallyProjective M)
-    (G : SheafOfModules.{u} (structureSheaf B T hT)) [G.IsQuasicoherentOnSite] :
+    (G : SheafOfModules.{u} (structureSheaf B T hT)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
     Subsingleton (Sheaf.H.{w}
       ((SheafOfModules.toSheaf (structureSheaf B T hT)).obj
         (sheafHom B T hT ((associatedModule B T hT).obj M) G)) 1) := by
@@ -358,8 +360,8 @@ Stacks 060R defines local projectivity to mean — then the first cohomology of 
 @[stacks 061J]
 public theorem subsingleton_sheafH_one_sheafHom_of_isLocallyProjective
     [AlgebraicGeometry.IsAffine T]
-    (F G : SheafOfModules.{u} (structureSheaf B T hT)) [F.IsQuasicoherentOnSite]
-    [G.IsQuasicoherentOnSite]
+    (F G : SheafOfModules.{u} (structureSheaf B T hT)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)]
     (hF : Scheme.Modules.IsLocallyProjective ((restrictModule B T hT).obj F)) :
     Subsingleton (Sheaf.H.{w}
       ((SheafOfModules.toSheaf (structureSheaf B T hT)).obj (sheafHom B T hT F G)) 1) := by
@@ -377,3 +379,4 @@ public theorem subsingleton_sheafH_one_sheafHom_of_isLocallyProjective
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

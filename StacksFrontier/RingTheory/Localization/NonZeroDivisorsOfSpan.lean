@@ -28,6 +28,7 @@ hypothesis contains all zerodivisors.
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors
 
 /-- An ideal consisting of zerodivisors, in a ring with finitely many minimal primes containing
@@ -46,6 +47,7 @@ theorem Ideal.exists_mem_minimalPrimes_le_of_forall_notMem_nonZeroDivisors {A : 
   exact ⟨p, hfin.mem_toFinset.mp hpmem, hle⟩
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 /-- A minimal prime disjoint from `M` maps to a minimal prime of the localization at `M`. -/
 theorem map_mem_minimalPrimes_of_disjoint {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -187,3 +189,4 @@ theorem nonZeroDivisors_of_away_span
       IsScalarTower.algebraMap_apply A C, hab, ← IsScalarTower.algebraMap_apply A C]
 
 end IsLocalization
+end Stacks

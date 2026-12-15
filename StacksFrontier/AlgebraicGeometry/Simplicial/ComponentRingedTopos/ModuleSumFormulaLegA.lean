@@ -216,10 +216,11 @@ unfold the `def`, so the instance is passed by hand.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Pseudofunctor Stacks.SheafOfModules.RestrictRan
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Pseudofunctor Stacks.SheafOfModules.RestrictRan
 
 universe u
 
@@ -601,3 +602,4 @@ theorem moduleSumFormulaLegEqA (P : Sheaf (situation C).totalTopology CommRingCa
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

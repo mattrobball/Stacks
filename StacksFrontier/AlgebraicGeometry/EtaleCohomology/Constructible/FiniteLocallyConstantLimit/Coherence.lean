@@ -62,7 +62,7 @@ variable {A C₀ C₁ C₂ : Type*} [Category* A] [Category* C₀] [Category* C�
 
 /-- For `L ⊣ R`, `c₀ ⊣ Γ₀`, `c₁ ⊣ Γ₁` and `σ : R ⋙ Γ₀ ≅ Γ₁`, the comparison
 `c₀ ⋙ L ≅ c₁` of left adjoints of `Γ₁` is characterized by its effect on units. -/
-public theorem unit_leftAdjointUniq_ofNatIsoRight_comp {c₀ : A ⥤ C₀} {Γ₀ : C₀ ⥤ A} {c₁ : A ⥤ C₁}
+public theorem _root_.Stacks.CategoryTheory.Adjunction.unit_leftAdjointUniq_ofNatIsoRight_comp {c₀ : A ⥤ C₀} {Γ₀ : C₀ ⥤ A} {c₁ : A ⥤ C₁}
     {Γ₁ : C₁ ⥤ A} {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} (k₀ : c₀ ⊣ Γ₀) (k₁ : c₁ ⊣ Γ₁) (adj : L ⊣ R)
     (σ : R ⋙ Γ₀ ≅ Γ₁) (E : A) :
     k₀.unit.app E ≫ Γ₀.map (adj.unit.app (c₀.obj E)) ≫
@@ -76,7 +76,7 @@ public theorem unit_leftAdjointUniq_ofNatIsoRight_comp {c₀ : A ⥤ C₀} {Γ�
 `cᵢ ⊣ Γᵢ` and `Lᵢⱼ ⊣ Rⱼᵢ`, comparisons `σᵢⱼ : Rⱼᵢ ⋙ Γᵢ ≅ Γⱼ` and a composition comparison
 `μ : R₂₁ ⋙ R₁₀ ≅ R₂₀` compatible with the `σ`s, the induced comparison `c₀ ⋙ L₀₂ ≅ c₂` is the
 composite of `(leftAdjointCompIso μ)⁻¹` with the comparisons along `L₀₁` and `L₁₂`. -/
-public theorem leftAdjointCompIso_inv_leftAdjointUniq
+public theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointCompIso_inv_leftAdjointUniq
     {c₀ : A ⥤ C₀} {Γ₀ : C₀ ⥤ A} {c₁ : A ⥤ C₁} {Γ₁ : C₁ ⥤ A} {c₂ : A ⥤ C₂} {Γ₂ : C₂ ⥤ A}
     (k₀ : c₀ ⊣ Γ₀) (k₁ : c₁ ⊣ Γ₁) (k₂ : c₂ ⊣ Γ₂)
     {L₀₁ : C₀ ⥤ C₁} {R₁₀ : C₁ ⥤ C₀} {L₁₂ : C₁ ⥤ C₂} {R₂₁ : C₂ ⥤ C₁}
@@ -100,9 +100,9 @@ public theorem leftAdjointCompIso_inv_leftAdjointUniq
       Γ₀.map (μ.hom.app (c₂.obj E)) = σ₀₂.inv.app (c₂.obj E) := by
     rw [← cancel_mono (σ₀₂.hom.app _), Category.assoc, Category.assoc, hσ]
     simp
-  have e₀₂ := unit_leftAdjointUniq_ofNatIsoRight_comp k₀ k₂ adj₀₂ σ₀₂ E
-  have e₀₁ := unit_leftAdjointUniq_ofNatIsoRight_comp k₀ k₁ adj₀₁ σ₀₁ E
-  have e₁₂ := unit_leftAdjointUniq_ofNatIsoRight_comp k₁ k₂ adj₁₂ σ₁₂ E
+  have e₀₂ := Stacks.CategoryTheory.Adjunction.unit_leftAdjointUniq_ofNatIsoRight_comp k₀ k₂ adj₀₂ σ₀₂ E
+  have e₀₁ := Stacks.CategoryTheory.Adjunction.unit_leftAdjointUniq_ofNatIsoRight_comp k₀ k₁ adj₀₁ σ₀₁ E
+  have e₁₂ := Stacks.CategoryTheory.Adjunction.unit_leftAdjointUniq_ofNatIsoRight_comp k₁ k₂ adj₁₂ σ₁₂ E
   have nμ : ∀ {M N : C₂} (f : M ⟶ N), Γ₀.map (μ.hom.app M) ≫ Γ₀.map (R₂₀.map f) =
       Γ₀.map (R₁₀.map (R₂₁.map f)) ≫ Γ₀.map (μ.hom.app N) := fun f => by
     simp only [← Γ₀.map_comp]
@@ -121,7 +121,7 @@ public theorem leftAdjointCompIso_inv_leftAdjointUniq
 
 /-- `CategoryTheory.Adjunction.leftAdjointIdIso` is the comparison of the two left adjoints of
 the identity functor, by uniqueness of left adjoints. -/
-public theorem leftAdjointIdIso_eq_leftAdjointUniq {F G : C₀ ⥤ C₀} (adj : F ⊣ G)
+public theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointIdIso_eq_leftAdjointUniq {F G : C₀ ⥤ C₀} (adj : F ⊣ G)
     (e : G ≅ 𝟭 C₀) :
     leftAdjointIdIso adj e = leftAdjointUniq (adj.ofNatIsoRight e) Adjunction.id := by
   ext X
@@ -156,15 +156,15 @@ variable {C₀ : Type u₀} [Category.{v₀} C₀] {C₁ : Type u₁} [Category.
 `CategoryTheory.Functor.sheafPullbackComp'` inherits any associativity of the four isomorphisms of
 continuous functors it is applied to, stated on components of their inverses. -/
 @[reassoc]
-public theorem sheafPullbackComp'_assoc
+public theorem _root_.Stacks.CategoryTheory.Functor.sheafPullbackComp'_assoc
     (e₀₁₂ : F₀₁ ⋙ F₁₂ ≅ F₀₂) (e₁₂₃ : F₁₂ ⋙ F₂₃ ≅ F₁₃) (e₀₁₃ : F₀₁ ⋙ F₁₃ ≅ F₀₃)
     (e₀₂₃ : F₀₂ ⋙ F₂₃ ≅ F₀₃)
     (h : ∀ U : C₀, e₀₂₃.inv.app U ≫ F₂₃.map (e₀₁₂.inv.app U) =
       e₀₁₃.inv.app U ≫ e₁₂₃.inv.app (F₀₁.obj U)) (M : Sheaf J₀ A) :
-    (sheafPullbackComp' e₁₂₃ A J₁ J₂ J₃).hom.app ((F₀₁.sheafPullback A J₀ J₁).obj M) ≫
-        (sheafPullbackComp' e₀₁₃ A J₀ J₁ J₃).hom.app M =
-      (F₂₃.sheafPullback A J₂ J₃).map ((sheafPullbackComp' e₀₁₂ A J₀ J₁ J₂).hom.app M) ≫
-        (sheafPullbackComp' e₀₂₃ A J₀ J₂ J₃).hom.app M := by
+    (Stacks.CategoryTheory.Functor.sheafPullbackComp' e₁₂₃ A J₁ J₂ J₃).hom.app ((F₀₁.sheafPullback A J₀ J₁).obj M) ≫
+        (Stacks.CategoryTheory.Functor.sheafPullbackComp' e₀₁₃ A J₀ J₁ J₃).hom.app M =
+      (F₂₃.sheafPullback A J₂ J₃).map ((Stacks.CategoryTheory.Functor.sheafPullbackComp' e₀₁₂ A J₀ J₁ J₂).hom.app M) ≫
+        (Stacks.CategoryTheory.Functor.sheafPullbackComp' e₀₂₃ A J₀ J₂ J₃).hom.app M := by
   have hpf : isoWhiskerLeft (F₂₃.sheafPushforwardContinuous A J₂ J₃)
         (sheafPushforwardContinuousComp' e₀₁₂ A J₀ J₁ J₂) ≪≫
         sheafPushforwardContinuousComp' e₀₂₃ A J₀ J₂ J₃ =
@@ -186,7 +186,7 @@ public theorem sheafPullbackComp'_assoc
     (F₁₂.sheafAdjunctionContinuous A J₁ J₂) (F₂₃.sheafAdjunctionContinuous A J₂ J₃)
     (F₀₂.sheafAdjunctionContinuous A J₀ J₂) (F₁₃.sheafAdjunctionContinuous A J₁ J₃)
     (F₀₃.sheafAdjunctionContinuous A J₀ J₃) _ _ _ _ hpf
-  simpa [sheafPullbackComp'] using congrArg (fun i => i.hom.app M) this
+  simpa [Stacks.CategoryTheory.Functor.sheafPullbackComp'] using congrArg (fun i => i.hom.app M) this
 
 end CategoryTheory.Functor
 
@@ -212,12 +212,12 @@ public theorem sheafPullbackComp'_inv_app_constantSheaf (e : F₀₁ ⋙ F₁₂
     {T₀ : C₀} (hT₀ : IsTerminal T₀) {T₁ : C₁} (hT₁ : IsTerminal T₁) {T₂ : C₂}
     (hT₂ : IsTerminal T₂) (e₀₁ : F₀₁.obj T₀ ≅ T₁) (e₁₂ : F₁₂.obj T₁ ≅ T₂)
     (e₀₂ : F₀₂.obj T₀ ≅ T₂) (E : A) :
-    (Functor.sheafPullbackComp' e A J₀ J₁ J₂).inv.app ((constantSheaf J₀ A).obj E) ≫
+    (CategoryTheory.Functor.sheafPullbackComp' e A J₀ J₁ J₂).inv.app ((constantSheaf J₀ A).obj E) ≫
         (F₁₂.sheafPullback A J₁ J₂).map
           ((sheafPullbackConstantSheafIso F₀₁ A J₀ J₁ hT₀ hT₁ e₀₁).hom.app E) ≫
         (sheafPullbackConstantSheafIso F₁₂ A J₁ J₂ hT₁ hT₂ e₁₂).hom.app E =
       (sheafPullbackConstantSheafIso F₀₂ A J₀ J₂ hT₀ hT₂ e₀₂).hom.app E := by
-  refine Adjunction.leftAdjointCompIso_inv_leftAdjointUniq (constantSheafAdj J₀ A hT₀)
+  refine CategoryTheory.Adjunction.leftAdjointCompIso_inv_leftAdjointUniq (constantSheafAdj J₀ A hT₀)
     (constantSheafAdj J₁ A hT₁) (constantSheafAdj J₂ A hT₂) _ _ _ _ _ _ _ (fun M => ?_) E
   have hT : IsTerminal (F₁₂.obj (F₀₁.obj T₀)) :=
     hT₂.ofIso ((F₁₂.mapIso e₀₁ ≪≫ e₁₂).symm)
@@ -234,23 +234,23 @@ namespace AlgebraicGeometry
 
 /-- Associativity of the composition comparisons of small étale base change along *named*
 composites, in the form needed for the inverse images. -/
-public theorem smallEtaleBaseChange_factoredCompIso_inv_assoc (B : BigEtaleSite.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_inv_assoc (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     {X Y Z W : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) (fg : X ⟶ Z) (gh : Y ⟶ W)
     (fgh : X ⟶ W) (e₁ : f ≫ g = fg) (e₂ : g ≫ h = gh) (e₃ : fg ≫ h = fgh)
-    (e₄ : f ≫ gh = fgh) (U : SmallEtale B W.obj W.property) :
-    (smallEtaleBaseChange_factoredCompIso B X Y W f gh fgh e₄).inv.app U ≫
-        (smallEtaleBaseChange B f).map
-          ((smallEtaleBaseChange_factoredCompIso B Y Z W g h gh e₂).inv.app U) =
-      (smallEtaleBaseChange_factoredCompIso B X Z W fg h fgh e₃).inv.app U ≫
-        (smallEtaleBaseChange_factoredCompIso B X Y Z f g fg e₁).inv.app
-          ((smallEtaleBaseChange B h).obj U) := by
+    (e₄ : f ≫ gh = fgh) (U : Stacks.AlgebraicGeometry.SmallEtale B W.obj W.property) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Y W f gh fgh e₄).inv.app U ≫
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B Y Z W g h gh e₂).inv.app U) =
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Z W fg h fgh e₃).inv.app U ≫
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Y Z f g fg e₁).inv.app
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).obj U) := by
   subst e₁ e₂ e₄
-  have := baseChangeCompIso_assoc B f g h U
-  simp only [smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, eqToIso_refl, Iso.refl_inv,
+  have := Stacks.AlgebraicGeometry.baseChangeCompIso_assoc B f g h U
+  simp only [Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, eqToIso_refl, Iso.refl_inv,
     NatTrans.comp_app, Category.id_comp]
   rw [← cancel_mono
-    ((smallEtaleBaseChange_compIso B X Y Z f g).val.hom.app ((smallEtaleBaseChange B h).obj U) ≫
-      (smallEtaleBaseChange_compIso B X Z W (f ≫ g) h).val.hom.app U)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso B X Y Z f g).val.hom.app ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).obj U) ≫
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso B X Z W (f ≫ g) h).val.hom.app U)]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app, Category.comp_id]
   refine this.trans ?_
   simp only [eqToIso.inv, eqToHom_app]
@@ -258,29 +258,29 @@ public theorem smallEtaleBaseChange_factoredCompIso_inv_assoc (B : BigEtaleSite.
 
 /-- The identity comparison of small étale base change is the canonical comparison for slice
 pullback along an identity, after forgetting the étale condition. -/
-public theorem smallEtaleBaseChange_idIso_hom_inclusion (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (U : SmallEtale B X.obj X.property) :
-    (SmallEtale.inclusion B X.obj X.property).map ((smallEtaleBaseChange_idIso B X).hom.app U) =
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso_hom_inclusion (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property).map ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X).hom.app U) =
       Over.pullbackId.hom.app U.obj := by
-  simp only [ObjectProperty.ι_obj, smallEtaleBaseChange_obj_obj, id_obj, smallEtaleBaseChange_idIso,
+  simp only [ObjectProperty.ι_obj, Stacks.AlgebraicGeometry.smallEtaleBaseChange_obj_obj, id_obj, Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso,
     fullyFaithfulCancelRight_hom_app, Iso.trans_hom, eqToIso.hom, isoWhiskerLeft_hom, Iso.symm_hom,
     NatTrans.comp_app, comp_obj, eqToHom_app, whiskerLeft_app, rightUnitor_hom_app,
     leftUnitor_inv_app, Category.comp_id, ObjectProperty.ι_map]
-  exact (SmallEtale.inclusion B X.obj X.property).map_preimage _
+  exact (Stacks.AlgebraicGeometry.SmallEtale.inclusion B X.obj X.property).map_preimage _
 
 /-- The composition comparison against an identity on the right is inverse to the identity
 comparison. -/
-public theorem smallEtaleBaseChange_compIso_comp_id (B : BigEtaleSite.{u})
-    {Y X : B.Scheme} (r : Y ⟶ X) (U : SmallEtale B X.obj X.property) :
-    (smallEtaleBaseChange_compIso B Y X X r (𝟙 X)).val.inv.app U ≫
-        (smallEtaleBaseChange B r).map ((smallEtaleBaseChange_idIso B X).hom.app U) =
-      𝟙 ((smallEtaleBaseChange B r).obj U) := by
-  apply (SmallEtale.inclusion B _ _).map_injective
-  simp only [Functor.map_comp, baseChange_map_inclusion,
-    baseChangeComp_inv, smallEtaleBaseChange_idIso_hom_inclusion]
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso_comp_id (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
+    {Y X : B.Scheme} (r : Y ⟶ X) (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso B Y X X r (𝟙 X)).val.inv.app U ≫
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).map ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X).hom.app U) =
+      𝟙 ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).obj U) := by
+  apply (Stacks.AlgebraicGeometry.SmallEtale.inclusion B _ _).map_injective
+  simp only [Functor.map_comp, Stacks.AlgebraicGeometry.baseChange_map_inclusion,
+    Stacks.AlgebraicGeometry.baseChangeComp_inv, Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso_hom_inclusion]
   apply (Over.forget _).map_injective
   apply Limits.pullback.hom_ext <;>
-    simp only [ObjectProperty.ι_obj, smallEtaleBaseChange_obj_obj, Over.forget_obj,
+    simp only [ObjectProperty.ι_obj, Stacks.AlgebraicGeometry.smallEtaleBaseChange_obj_obj, Over.forget_obj,
       Over.pullback_obj_left, Functor.id_obj, Functor.comp_obj, Over.pullbackComp,
       conjugateIsoEquiv, conjugateEquiv, Iso.homCongr_symm, Equiv.trans_def, mateEquiv,
       Over.mapPullbackAdj, Over.map_obj_left, Equiv.trans_apply, Iso.homCongr_apply,
@@ -302,30 +302,30 @@ public theorem smallEtaleBaseChange_compIso_comp_id (B : BigEtaleSite.{u})
 
 /-- The factored composition comparison along `r ≫ 𝟙 = r` is base change of the identity
 comparison. -/
-public theorem smallEtaleBaseChange_factoredCompIso_comp_id_inv (B : BigEtaleSite.{u})
-    {Y X : B.Scheme} (r : Y ⟶ X) (U : SmallEtale B X.obj X.property) :
-    (smallEtaleBaseChange_factoredCompIso B Y X X r (𝟙 X) r (Category.comp_id r)).inv.app U =
-      (smallEtaleBaseChange B r).map ((smallEtaleBaseChange_idIso B X).inv.app U) := by
-  rw [← cancel_mono ((smallEtaleBaseChange B r).map ((smallEtaleBaseChange_idIso B X).hom.app U)),
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_comp_id_inv (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
+    {Y X : B.Scheme} (r : Y ⟶ X) (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B Y X X r (𝟙 X) r (Category.comp_id r)).inv.app U =
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).map ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X).inv.app U) := by
+  rw [← cancel_mono ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).map ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X).hom.app U)),
     ← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
-  simp only [smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, NatTrans.comp_app,
+  simp only [Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, NatTrans.comp_app,
     eqToIso.inv, eqToHom_app, Category.assoc]
-  rw [smallEtaleBaseChange_compIso_comp_id]
+  rw [Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso_comp_id]
   exact (Category.comp_id _).trans (eqToHom_refl _ _)
 
 /-- The composition comparison against an identity on the left is inverse to the identity
 comparison. -/
-public theorem smallEtaleBaseChange_compIso_id_comp (B : BigEtaleSite.{u})
-    {Y X : B.Scheme} (r : Y ⟶ X) (U : SmallEtale B X.obj X.property) :
-    (smallEtaleBaseChange_compIso B Y Y X (𝟙 Y) r).val.inv.app U ≫
-        (smallEtaleBaseChange_idIso B Y).hom.app ((smallEtaleBaseChange B r).obj U) =
-      𝟙 ((smallEtaleBaseChange B r).obj U) := by
-  apply (SmallEtale.inclusion B _ _).map_injective
-  simp only [Functor.map_comp, baseChangeComp_inv,
-    smallEtaleBaseChange_idIso_hom_inclusion]
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso_id_comp (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
+    {Y X : B.Scheme} (r : Y ⟶ X) (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso B Y Y X (𝟙 Y) r).val.inv.app U ≫
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B Y).hom.app ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).obj U) =
+      𝟙 ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).obj U) := by
+  apply (Stacks.AlgebraicGeometry.SmallEtale.inclusion B _ _).map_injective
+  simp only [Functor.map_comp, Stacks.AlgebraicGeometry.baseChangeComp_inv,
+    Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso_hom_inclusion]
   apply (Over.forget _).map_injective
   apply Limits.pullback.hom_ext <;>
-    simp only [ObjectProperty.ι_obj, smallEtaleBaseChange_obj_obj, Over.forget_obj,
+    simp only [ObjectProperty.ι_obj, Stacks.AlgebraicGeometry.smallEtaleBaseChange_obj_obj, Over.forget_obj,
       Over.pullback_obj_left, Functor.id_obj, Functor.comp_obj, Over.pullbackComp,
       conjugateIsoEquiv, conjugateEquiv, Iso.homCongr_symm, Equiv.trans_def, mateEquiv,
       Over.mapPullbackAdj, Over.map_obj_left, Equiv.trans_apply, Iso.homCongr_apply,
@@ -346,86 +346,86 @@ public theorem smallEtaleBaseChange_compIso_id_comp (B : BigEtaleSite.{u})
     cat_disch
 
 /-- The factored composition comparison along `𝟙 ≫ r = r` is the identity comparison. -/
-public theorem smallEtaleBaseChange_factoredCompIso_id_comp_inv (B : BigEtaleSite.{u})
-    {Y X : B.Scheme} (r : Y ⟶ X) (U : SmallEtale B X.obj X.property) :
-    (smallEtaleBaseChange_factoredCompIso B Y Y X (𝟙 Y) r r (Category.id_comp r)).inv.app U =
-      (smallEtaleBaseChange_idIso B Y).inv.app ((smallEtaleBaseChange B r).obj U) := by
-  rw [← cancel_mono ((smallEtaleBaseChange_idIso B Y).hom.app ((smallEtaleBaseChange B r).obj U)),
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_id_comp_inv (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
+    {Y X : B.Scheme} (r : Y ⟶ X) (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B Y Y X (𝟙 Y) r r (Category.id_comp r)).inv.app U =
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B Y).inv.app ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).obj U) := by
+  rw [← cancel_mono ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B Y).hom.app ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B r).obj U)),
     Iso.inv_hom_id_app]
-  simp only [smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, NatTrans.comp_app,
+  simp only [Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso, Iso.trans_inv, NatTrans.comp_app,
     eqToIso.inv, eqToHom_app, Category.assoc]
-  rw [smallEtaleBaseChange_compIso_id_comp]
+  rw [Stacks.AlgebraicGeometry.smallEtaleBaseChange_compIso_id_comp]
   exact (Category.comp_id _).trans (eqToHom_refl _ _)
 
 section Sheaves
 
-variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 /-- The comparison along a named composite is the inverse-image comparison of the factored
 comparison `AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso` of base changes. -/
-public theorem smallEtaleSheafPullbackCompIso'_eq {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_eq {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     (h : X ⟶ Z) (e : f ≫ g = h) :
-    smallEtaleSheafPullbackCompIso' B A f g h e =
-      Functor.sheafPullbackComp' (smallEtaleBaseChange_factoredCompIso B X Y Z f g h e) A
-        (SmallEtale.topology B Z.obj Z.property) (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property) := by
+    Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f g h e =
+      Stacks.CategoryTheory.Functor.sheafPullbackComp' (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Y Z f g h e) A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) := by
   subst e
-  simp [smallEtaleBaseChange_factoredCompIso, smallEtaleSheafPullbackCompIso]
+  simp [Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso, Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso]
 
 /-- **Associativity of the comparisons along named composites.** For `f : X ⟶ Y`, `g : Y ⟶ Z`,
 `h : Z ⟶ W` with named composites `fg`, `gh`, `fgh`, the two comparisons of
 `f⁻¹ g⁻¹ h⁻¹ F` with `fgh⁻¹ F` agree. -/
 @[reassoc]
-public theorem smallEtaleSheafPullbackCompIso'_assoc {X Y Z W : B.Scheme} (f : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_assoc {X Y Z W : B.Scheme} (f : X ⟶ Y)
     (g : Y ⟶ Z) (h : Z ⟶ W) (fg : X ⟶ Z) (gh : Y ⟶ W) (fgh : X ⟶ W) (e₁ : f ≫ g = fg)
     (e₂ : g ≫ h = gh) (e₃ : fg ≫ h = fgh) (e₄ : f ≫ gh = fgh)
-    (F : Sheaf (SmallEtale.topology B W.obj W.property) A) :
-    (smallEtaleSheafPullback B A f).map
-          ((smallEtaleSheafPullbackCompIso' B A g h gh e₂).hom.app F) ≫
-        (smallEtaleSheafPullbackCompIso' B A f gh fgh e₄).hom.app F =
-      (smallEtaleSheafPullbackCompIso' B A f g fg e₁).hom.app
-          ((smallEtaleSheafPullback B A h).obj F) ≫
-        (smallEtaleSheafPullbackCompIso' B A fg h fgh e₃).hom.app F := by
-  simp only [smallEtaleSheafPullbackCompIso'_eq]
-  exact (Functor.sheafPullbackComp'_assoc A _ _ _ _ _ _ _ _
-    (smallEtaleBaseChange_factoredCompIso_inv_assoc B f g h fg gh fgh e₁ e₂ e₃ e₄) F).symm
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B W.obj W.property) A) :
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A f).map
+          ((Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A g h gh e₂).hom.app F) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f gh fgh e₄).hom.app F =
+      (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f g fg e₁).hom.app
+          ((Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A h).obj F) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A fg h fgh e₃).hom.app F := by
+  simp only [Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_eq]
+  exact (Stacks.CategoryTheory.Functor.sheafPullbackComp'_assoc A _ _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_inv_assoc B f g h fg gh fgh e₁ e₂ e₃ e₄) F).symm
 
 /-- **Transport along an equality of named composites.** -/
-public theorem smallEtaleSheafPullbackCompIso'_trans_eqToIso {X Y Z : B.Scheme} (f : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_trans_eqToIso {X Y Z : B.Scheme} (f : X ⟶ Y)
     (g : Y ⟶ Z) {h h' : X ⟶ Z} (e : f ≫ g = h) (hh : h = h') :
-    smallEtaleSheafPullbackCompIso' B A f g h e ≪≫
-        eqToIso (congrArg (fun k => smallEtaleSheafPullback B A k) hh) =
-      smallEtaleSheafPullbackCompIso' B A f g h' (e.trans hh) := by
+    Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f g h e ≪≫
+        eqToIso (congrArg (fun k => Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A k) hh) =
+      Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f g h' (e.trans hh) := by
   subst hh
   simp
 
 /-- **Right unit law**: the comparison along `f ≫ 𝟙 = f` is inverse image along `f` of the
 identity comparison `AlgebraicGeometry.smallEtaleSheafPullbackIdIso`. -/
-public theorem smallEtaleSheafPullbackCompIso'_comp_id {X Y : B.Scheme} (f : X ⟶ Y)
-    (F : Sheaf (SmallEtale.topology B Y.obj Y.property) A) :
-    (smallEtaleSheafPullbackCompIso' B A f (𝟙 Y) f (Category.comp_id f)).hom.app F =
-      (smallEtaleSheafPullback B A f).map ((smallEtaleSheafPullbackIdIso B Y A).hom.app F) := by
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_comp_id {X Y : B.Scheme} (f : X ⟶ Y)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) A) :
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f (𝟙 Y) f (Category.comp_id f)).hom.app F =
+      (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A f).map ((Stacks.AlgebraicGeometry.smallEtaleSheafPullbackIdIso B Y A).hom.app F) := by
   have h := Adjunction.leftAdjointCompIso_id_comp
-    ((smallEtaleBaseChange B (𝟙 Y)).sheafAdjunctionContinuous A
-      (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B Y.obj Y.property))
-    ((smallEtaleBaseChange B f).sheafAdjunctionContinuous A
-      (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property))
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (𝟙 Y)).sheafAdjunctionContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property))
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafAdjunctionContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
     (sheafPushforwardContinuousComp'
-      (smallEtaleBaseChange_factoredCompIso B X Y Y f (𝟙 Y) f (Category.comp_id f)) A _ _ _)
-    (sheafPushforwardContinuousId' (smallEtaleBaseChange_idIso B Y) A _) ?_
-  · rw [smallEtaleSheafPullbackCompIso'_eq]
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Y Y f (𝟙 Y) f (Category.comp_id f)) A _ _ _)
+    (sheafPushforwardContinuousId' (Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B Y) A _) ?_
+  · rw [Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_eq]
     have := congrArg (fun i => i.hom.app F) h
     simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-      leftUnitor_hom_app, Adjunction.leftAdjointIdIso_eq_leftAdjointUniq] at this
+      leftUnitor_hom_app, Stacks.CategoryTheory.Adjunction.leftAdjointIdIso_eq_leftAdjointUniq] at this
     exact this.trans (Category.comp_id _)
   · refine Iso.ext (NatTrans.ext (funext fun M =>
       Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))))
     have := congrArg (fun x => M.obj.map x.op)
-      (smallEtaleBaseChange_factoredCompIso_comp_id_inv B f U.unop)
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_comp_id_inv B f U.unop)
     simp only [comp_obj, sheafPushforwardContinuousComp'_hom_app_hom_app, Iso.trans_hom,
       isoWhiskerLeft_hom, NatTrans.comp_app, id_obj, whiskerLeft_app, rightUnitor_hom_app,
       Category.comp_id, sheafPushforwardContinuousId'_hom_app_hom_app,
@@ -434,62 +434,62 @@ public theorem smallEtaleSheafPullbackCompIso'_comp_id {X Y : B.Scheme} (f : X �
 
 /-- **Left unit law**: the comparison along `𝟙 ≫ g = g` is the identity comparison
 `AlgebraicGeometry.smallEtaleSheafPullbackIdIso`. -/
-public theorem smallEtaleSheafPullbackCompIso'_id_comp {X Y : B.Scheme} (g : X ⟶ Y)
-    (F : Sheaf (SmallEtale.topology B Y.obj Y.property) A) :
-    (smallEtaleSheafPullbackCompIso' B A (𝟙 X) g g (Category.id_comp g)).hom.app F =
-      (smallEtaleSheafPullbackIdIso B X A).hom.app ((smallEtaleSheafPullback B A g).obj F) := by
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_id_comp {X Y : B.Scheme} (g : X ⟶ Y)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) A) :
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A (𝟙 X) g g (Category.id_comp g)).hom.app F =
+      (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackIdIso B X A).hom.app ((Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A g).obj F) := by
   have h := Adjunction.leftAdjointCompIso_comp_id
-    ((smallEtaleBaseChange B g).sheafAdjunctionContinuous A
-      (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property))
-    ((smallEtaleBaseChange B (𝟙 X)).sheafAdjunctionContinuous A
-      (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X.obj X.property))
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafAdjunctionContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (𝟙 X)).sheafAdjunctionContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
     (sheafPushforwardContinuousComp'
-      (smallEtaleBaseChange_factoredCompIso B X X Y (𝟙 X) g g (Category.id_comp g)) A _ _ _)
-    (sheafPushforwardContinuousId' (smallEtaleBaseChange_idIso B X) A _) ?_
-  · rw [smallEtaleSheafPullbackCompIso'_eq]
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X X Y (𝟙 X) g g (Category.id_comp g)) A _ _ _)
+    (sheafPushforwardContinuousId' (Stacks.AlgebraicGeometry.smallEtaleBaseChange_idIso B X) A _) ?_
+  · rw [Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_eq]
     have := congrArg (fun i => i.hom.app F) h
     simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerLeft_hom, whiskerLeft_app,
-      rightUnitor_hom_app, Adjunction.leftAdjointIdIso_eq_leftAdjointUniq] at this
+      rightUnitor_hom_app, Stacks.CategoryTheory.Adjunction.leftAdjointIdIso_eq_leftAdjointUniq] at this
     exact this.trans (Category.comp_id _)
   · refine Iso.ext (NatTrans.ext (funext fun M =>
       Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))))
     have := congrArg (fun x => M.obj.map x.op)
-      (smallEtaleBaseChange_factoredCompIso_id_comp_inv B g U.unop)
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_id_comp_inv B g U.unop)
     simp only [comp_obj, sheafPushforwardContinuousComp'_hom_app_hom_app, Iso.trans_hom,
       isoWhiskerRight_hom, NatTrans.comp_app, id_obj, whiskerRight_app, leftUnitor_hom_app,
       Category.comp_id, sheafPushforwardContinuous_map_hom_app,
       sheafPushforwardContinuousId'_hom_app_hom_app]
     exact this
 
-variable [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A]
+variable [∀ (S : B.Scheme), HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A]
 
 /-- **Constants versus composition.** For `f ≫ g = h`, the comparison of the inverse image
 along `h` of the constant sheaf on `E` with the constant sheaf is the composite of the comparisons
 along `g` and along `f`. -/
 @[reassoc]
-public theorem smallEtaleSheafPullbackCompIso'_inv_app_constantSheaf {X Y Z : B.Scheme}
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_inv_app_constantSheaf {X Y Z : B.Scheme}
     (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (e : f ≫ g = h) (E : A) :
-    (smallEtaleSheafPullbackCompIso' B A f g h e).inv.app
-        ((constantSheaf (SmallEtale.topology B Z.obj Z.property) A).obj E) ≫
-        (smallEtaleSheafPullback B A f).map (smallEtaleConstantPullbackIso B A g E).hom ≫
-        (smallEtaleConstantPullbackIso B A f E).hom =
-      (smallEtaleConstantPullbackIso B A h E).hom := by
-  rw [smallEtaleSheafPullbackCompIso'_eq]
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso' B A f g h e).inv.app
+        ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) A).obj E) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A f).map (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A g E).hom ≫
+        (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A f E).hom =
+      (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A h E).hom := by
+  rw [Stacks.AlgebraicGeometry.smallEtaleSheafPullbackCompIso'_eq]
   exact Stacks.ConstantSheaf.sheafPullbackComp'_inv_app_constantSheaf A _ _ _ _
-    (SmallEtale.finalIsTerminal B Z.obj Z.property) (SmallEtale.finalIsTerminal B Y.obj Y.property)
-    (SmallEtale.finalIsTerminal B X.obj X.property) (smallEtaleFinalBaseChangeIso B g)
-    (smallEtaleFinalBaseChangeIso B f) (smallEtaleFinalBaseChangeIso B h) E
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B Z.obj Z.property) (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B Y.obj Y.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B g)
+    (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B f) (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B h) E
 
 /-- **Naturality of the constant comparison** in the value. -/
 @[reassoc]
-public theorem smallEtaleConstantPullbackIso_hom_naturality {S T : B.Scheme} (f : T ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso_hom_naturality {S T : B.Scheme} (f : T ⟶ S)
     {E E' : A} (φ : E ⟶ E') :
-    (smallEtaleSheafPullback B A f).map
-        ((constantSheaf (SmallEtale.topology B S.obj S.property) A).map φ) ≫
-        (smallEtaleConstantPullbackIso B A f E').hom =
-      (smallEtaleConstantPullbackIso B A f E).hom ≫
-        (constantSheaf (SmallEtale.topology B T.obj T.property) A).map φ :=
-  (smallEtaleSheafPullbackConstantSheafIso B f A).hom.naturality φ
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A f).map
+        ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).map φ) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A f E').hom =
+      (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A f E).hom ≫
+        (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A).map φ :=
+  (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackConstantSheafIso B f A).hom.naturality φ
 
 end Sheaves
 

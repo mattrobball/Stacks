@@ -80,16 +80,18 @@ residue field is `k`.  Both halves are recorded separately,
 * [Stacks Project, Tag 0ECI](https://stacks.math.columbia.edu/tag/0ECI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y T : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
-  (y : T ⟶ Y) [IsClosedImmersion y]
+variable {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegralHom f]
+  (y : T ⟶ Y) [AlgebraicGeometry.IsClosedImmersion y]
 
 /-- The situation of [Stacks Project, Tag 0ECI] attached to an integral morphism `f : X ⟶ Y`
 and a closed immersion `y : Spec k ⟶ Y`: the fibre `X_y` sits in `X` as a closed subscheme and
@@ -109,17 +111,17 @@ abbrev glueingSituation : PushoutAlongClosedImmersionAndIntegralSituation.{u} wh
   fiber_preimage_subset_affine := by
     intro pt
     obtain ⟨V, hV, hmemV, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := Y) (x := y pt) (U := ⊤) trivial
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := y pt) (U := ⊤) trivial
     refine ⟨f ⁻¹ᵁ V, hV.preimage f, fun z hz => ?_⟩
     change f (pullback.fst f y z) ∈ V
     have hfy : f (pullback.fst f y z) = y (pullback.snd f y z) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
     rw [hfy, hz]
     exact hmemV
 
 /-- The scheme `X'` of the scheme case of [Stacks Project, Tag 0EDM]: the pushout
 `Spec k ⨿_{X_y} X`. -/
-abbrev glueingScheme : Scheme.{u} := pushoutScheme (glueingSituation f y)
+abbrev glueingScheme : AlgebraicGeometry.Scheme.{u} := pushoutScheme (glueingSituation f y)
 
 /-- The morphism `X ⟶ X'` of the scheme case of [Stacks Project, Tag 0EDM]. -/
 abbrev glueingToSource : X ⟶ glueingScheme f y := pushoutInl (glueingSituation f y)
@@ -157,7 +159,7 @@ theorem isIso_glueingToSource_restrict :
   simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hpt
   have hpt' : (glueingPoint f y ≫ glueingToBase f y) pt ∈ glueingAwayOpen y := by
-    rw [Scheme.Hom.comp_apply]; exact hpt
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]; exact hpt
   rw [glueingPoint_comp_glueingToBase] at hpt'
   exact hpt' ⟨pt, rfl⟩
 
@@ -170,19 +172,19 @@ theorem range_glueingPoint :
   apply Set.eq_of_subset_of_subset
   · rintro p ⟨pt, rfl⟩
     refine ⟨pt, ?_⟩
-    rw [← Scheme.Hom.comp_apply, glueingPoint_comp_glueingToBase]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, glueingPoint_comp_glueingToBase]
   · rintro p ⟨pt, hpt⟩
     rcases pushoutInl_inr_jointly_surjective (glueingSituation f y) p with ⟨x, hx⟩ | h
     · -- `p` comes from `X`; then `x` lies in the fibre, so `p` is the distinguished point.
       have hfx : f x = y pt := by
-        rw [hpt, ← hx, ← Scheme.Hom.comp_apply, glueingToSource_comp_glueingToBase]
-      obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback x pt hfx
+        rw [hpt, ← hx, ← AlgebraicGeometry.Scheme.Hom.comp_apply, glueingToSource_comp_glueingToBase]
+      obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x pt hfx
       refine ⟨pullback.snd f y z, ?_⟩
       have := (pushoutAlongClosedImmersionAndIntegral (glueingSituation f y)).isPushout.w
       have hcomm : ((glueingSituation f y).i ≫ glueingToSource f y) z =
           ((glueingSituation f y).j ≫ glueingPoint f y) z := by
         rw [this]
-      rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at hcomm
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply] at hcomm
       change glueingPoint f y (pullback.snd f y z) = p
       rw [← hcomm, hz1, hx]
     · exact h
@@ -207,22 +209,22 @@ variable (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
 around a point, together with the passage from the locally ringed space chart to a scheme
 chart carried out in `AlgebraicGeometry.exists_chart`. -/
 theorem isAffineOpen_of_isAffineOpen_preimages (W : (pushoutScheme s).Opens)
-    (hU : IsAffineOpen (pushoutInl s ⁻¹ᵁ W)) (hV : IsAffineOpen (pushoutInr s ⁻¹ᵁ W)) :
-    IsAffineOpen W := by
+    (hU : AlgebraicGeometry.IsAffineOpen (pushoutInl s ⁻¹ᵁ W)) (hV : AlgebraicGeometry.IsAffineOpen (pushoutInr s ⁻¹ᵁ W)) :
+    AlgebraicGeometry.IsAffineOpen W := by
   obtain ⟨R, -, -, g, -, -, -, -, -, hgoi, hgr⟩ :=
     Stacks.Pushout.exists_affineChart_of_isPushout s.i s.j
       (Stacks.Pushout.isPushout_map_pushoutObj s) W (pushoutInl s ⁻¹ᵁ W) (pushoutInr s ⁻¹ᵁ W)
       rfl rfl hU hV (Stacks.Pushout.pushout_preimage_eq s W)
-  obtain ⟨gS, hgS⟩ : ∃ gS : Spec R ⟶ pushoutScheme s,
-      Scheme.forgetToLocallyRingedSpace.map gS = g :=
-    ⟨Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimage g,
-      Scheme.fullyFaithfulForgetToLocallyRingedSpace.map_preimage _⟩
-  have hoi : IsOpenImmersion gS := by rw [← hgS] at hgoi; exact hgoi
+  obtain ⟨gS, hgS⟩ : ∃ gS : AlgebraicGeometry.Spec R ⟶ pushoutScheme s,
+      AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.map gS = g :=
+    ⟨AlgebraicGeometry.Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimage g,
+      AlgebraicGeometry.Scheme.fullyFaithfulForgetToLocallyRingedSpace.map_preimage _⟩
+  have hoi : AlgebraicGeometry.IsOpenImmersion gS := by rw [← hgS] at hgoi; exact hgoi
   have hrange : Set.range gS.base = (W : Set (pushoutScheme s)) :=
-    (congrArg (fun k : Scheme.forgetToLocallyRingedSpace.obj (Spec R) ⟶
-      Scheme.forgetToLocallyRingedSpace.obj (pushoutScheme s) ↦ Set.range k.base) hgS).trans hgr
+    (congrArg (fun k : AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.obj (AlgebraicGeometry.Spec R) ⟶
+      AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.obj (pushoutScheme s) ↦ Set.range k.base) hgS).trans hgr
   have hWeq : gS.opensRange = W := TopologicalSpace.Opens.ext hrange
-  exact hWeq ▸ isAffineOpen_opensRange gS
+  exact hWeq ▸ AlgebraicGeometry.isAffineOpen_opensRange gS
 
 /-- The first leg of the pushout followed by the structure morphism is the first structure
 morphism of the span. -/
@@ -237,20 +239,20 @@ private theorem pushoutInr_comp_pushoutToBase :
 /-- The structure morphism of the pushout is affine as soon as the two structure morphisms of
 the span are: the preimage of an affine open of the base has affine preimages in `X` and in
 `Y`, hence is affine. -/
-theorem pushoutToBase_isAffineHom [IsAffineHom s.pX] [IsAffineHom s.pY] :
-    IsAffineHom (pushoutToBase s) := by
+theorem pushoutToBase_isAffineHom [AlgebraicGeometry.IsAffineHom s.pX] [AlgebraicGeometry.IsAffineHom s.pY] :
+    AlgebraicGeometry.IsAffineHom (pushoutToBase s) := by
   refine ⟨fun U hU => ?_⟩
   refine isAffineOpen_of_isAffineOpen_preimages s _ ?_ ?_
-  · rw [← Scheme.Hom.comp_preimage, pushoutInl_comp_pushoutToBase]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, pushoutInl_comp_pushoutToBase]
     exact hU.preimage s.pX
-  · rw [← Scheme.Hom.comp_preimage, pushoutInr_comp_pushoutToBase]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, pushoutInr_comp_pushoutToBase]
     exact hU.preimage s.pY
 
 /-! #### The cone-point identification -/
 
 /-- Transporting an equality of opens through `AlgebraicGeometry.Scheme.Hom.appLE`. -/
 private theorem appLE_trans_eqToHom
-    {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
     {V W : X.Opens} (hV : V ≤ g ⁻¹ᵁ U) (hW : W ≤ g ⁻¹ᵁ U) (e : V = W) :
     g.appLE U V hV ≫ eqToHom (congrArg (fun V ↦ Γ(X, V)) e) = g.appLE U W hW := by
   subst W
@@ -326,23 +328,23 @@ theorem isIntegral_of_isPullback
 
 /-- The sections maps of two composable morphisms compose to that of any morphism equal to the
 composite. -/
-private theorem appLE_comp_appLE_of_comp_eq {X Y Z : Scheme.{u}} (g₁ : X ⟶ Y) (g₂ : Y ⟶ Z)
+private theorem appLE_comp_appLE_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} (g₁ : X ⟶ Y) (g₂ : Y ⟶ Z)
     (g₃ : X ⟶ Z) (h : g₁ ≫ g₂ = g₃) (U : Z.Opens) (V : Y.Opens) (W : X.Opens)
     (e₁ : V ≤ g₂ ⁻¹ᵁ U) (e₂ : W ≤ g₁ ⁻¹ᵁ V) (e₃ : W ≤ g₃ ⁻¹ᵁ U) :
     g₂.appLE U V e₁ ≫ g₁.appLE V W e₂ = g₃.appLE U W e₃ := by
   subst h
-  exact Scheme.Hom.appLE_comp_appLE ..
+  exact AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE ..
 
 /-- The sections of an integral morphism over an affine open, restricted to a subset equal to the
 preimage, form an integral algebra over the sections of the base. -/
-private theorem isIntegral_appLE_of_eq {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIntegralHom g]
-    (U : Y.Opens) (hU : IsAffineOpen U) (V : X.Opens) (hV : V = g ⁻¹ᵁ U) :
+private theorem isIntegral_appLE_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsIntegralHom g]
+    (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (hV : V = g ⁻¹ᵁ U) :
     @Algebra.IsIntegral Γ(Y, U) Γ(X, V) _ _ (g.appLE U V hV.le).hom.toAlgebra := by
   subst hV
   let := (g.appLE U (g ⁻¹ᵁ U) le_rfl).hom.toAlgebra
   refine ⟨fun x => ?_⟩
-  have h := IsIntegralHom.isIntegral_app g U hU
-  rw [Scheme.Hom.app_eq_appLE] at h
+  have h := AlgebraicGeometry.IsIntegralHom.isIntegral_app g U hU
+  rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] at h
   exact h x
 
 /-- **Integrality of the structure morphism of a pushout.**  In the standing situation of
@@ -354,17 +356,17 @@ The preimage of an affine open `U` of the base is affine by
 the sections on `X` and on `Y` over those on `Z` by
 `AlgebraicGeometry.pushoutStructureSheaf_isPullback`; a fibre product of two integral algebras
 is integral, being a subalgebra of their product. -/
-theorem pushoutToBase_isIntegralHom [IsIntegralHom s.pX] [IsIntegralHom s.pY] :
-    IsIntegralHom (pushoutToBase s) := by
-  have hAff : IsAffineHom (pushoutToBase s) := pushoutToBase_isAffineHom s
+theorem pushoutToBase_isIntegralHom [AlgebraicGeometry.IsIntegralHom s.pX] [AlgebraicGeometry.IsIntegralHom s.pY] :
+    AlgebraicGeometry.IsIntegralHom (pushoutToBase s) := by
+  have hAff : AlgebraicGeometry.IsAffineHom (pushoutToBase s) := pushoutToBase_isAffineHom s
   refine { toIsAffineHom := hAff, isIntegral_app := fun U hU => ?_ }
   set V : (pushoutScheme s).Opens := pushoutToBase s ⁻¹ᵁ U with hVdef
-  have hV : IsAffineOpen V := hU.preimage (pushoutToBase s)
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage (pushoutToBase s)
   set Vx : s.X.Opens := pushoutInl s ⁻¹ᵁ V with hVxdef
   set Vy : s.Y.Opens := pushoutInr s ⁻¹ᵁ V with hVydef
   set Vz : s.Z.Opens := s.j ⁻¹ᵁ Vy with hVzdef
-  have hVx : IsAffineOpen Vx := hV.preimage (pushoutInl s)
-  have hVy : IsAffineOpen Vy := hV.preimage (pushoutInr s)
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.preimage (pushoutInl s)
+  have hVy : AlgebraicGeometry.IsAffineOpen Vy := hV.preimage (pushoutInr s)
   have he : s.i ⁻¹ᵁ Vx = Vz :=
     congrArg (fun m : s.Z ⟶ pushoutScheme s ↦ m ⁻¹ᵁ V)
       (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
@@ -373,9 +375,9 @@ theorem pushoutToBase_isIntegralHom [IsIntegralHom s.pX] [IsIntegralHom s.pY] :
   have hVU : V ≤ pushoutToBase s ⁻¹ᵁ U := le_rfl
   -- `Vx` is exactly `s.pX ⁻¹ᵁ U`, and `Vy` exactly `s.pY ⁻¹ᵁ U`.
   have hVxEq : Vx = s.pX ⁻¹ᵁ U := by
-    rw [hVxdef, hVdef, ← Scheme.Hom.comp_preimage, hcompX]
+    rw [hVxdef, hVdef, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hcompX]
   have hVyEq : Vy = s.pY ⁻¹ᵁ U := by
-    rw [hVydef, hVdef, ← Scheme.Hom.comp_preimage, hcompY]
+    rw [hVydef, hVdef, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hcompY]
   have hXbase : Vx ≤ s.pX ⁻¹ᵁ U := hVxEq.le
   have hYbase : Vy ≤ s.pY ⁻¹ᵁ U := hVyEq.le
   have hZbase : Vz ≤ s.pZ ⁻¹ᵁ U := by
@@ -419,7 +421,7 @@ theorem pushoutToBase_isIntegralHom [IsIntegralHom s.pX] [IsIntegralHom s.pY] :
           eqToHom (congrArg (fun W : s.Z.Opens ↦ Γ(s.Z, W)) he)) :=
         congrArg (fun m : Γ(s.S, U) ⟶ Γ(s.Z, s.i ⁻¹ᵁ Vx) ↦
           m ≫ eqToHom (congrArg (fun W : s.Z.Opens ↦ Γ(s.Z, W)) he))
-          (Scheme.Hom.appLE_comp_appLE s.i s.pX U Vx (s.i ⁻¹ᵁ Vx) hXbase le_rfl)
+          (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE s.i s.pX U Vx (s.i ⁻¹ᵁ Vx) hXbase le_rfl)
       _ = s.pZ.appLE U Vz hZbase := by
         simpa only [s.i_over] using appLE_trans_eqToHom s.pZ U hZxbase hZbase he
   have hgcomp : gRing.comp β = γ :=
@@ -440,22 +442,22 @@ theorem pushoutToBase_isIntegralHom [IsIntegralHom s.pX] [IsIntegralHom s.pY] :
       (CommRingCat.ofHom fAlg.toRingHom) (CommRingCat.ofHom gAlg.toRingHom) := by
     have hPB' := (pushoutStructureSheaf_isPullback s V).flip
     simpa [pAAlg, pBAlg, fAlg, gAlg, pARing, pBRing, fRing, gRing, Vx, Vy, Vz,
-      Scheme.Hom.app_eq_appLE] using hPB'
+      AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using hPB'
   have hAint : Algebra.IsIntegral R A := isIntegral_appLE_of_eq s.pX U hU Vx hVxEq
   have hBint : Algebra.IsIntegral R Bring := isIntegral_appLE_of_eq s.pY U hU Vy hVyEq
   let := hAint
   let := hBint
   have hP : Algebra.IsIntegral R Pring :=
     isIntegral_of_isPullback fAlg gAlg pAAlg pBAlg hPB
-  rw [Scheme.Hom.app_eq_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   exact fun x => hP.isIntegral x
 
 /-! #### Base change of the base -/
 
 section BaseChange
 
-variable {Rbase : Scheme.{u}} (a : Rbase ⟶ s.S)
-  [Flat a] [IsSeparated a] [LocallyOfFiniteType a] [LocallyQuasiFinite a]
+variable {Rbase : AlgebraicGeometry.Scheme.{u}} (a : Rbase ⟶ s.S)
+  [AlgebraicGeometry.Flat a] [AlgebraicGeometry.IsSeparated a] [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyQuasiFinite a]
 
 /-- The base change of the pushout along `a`, as an object over the pushout. -/
 abbrev pushoutSpanBaseChangeOver : Over (pushoutScheme s) :=
@@ -464,9 +466,9 @@ abbrev pushoutSpanBaseChangeOver : Over (pushoutScheme s) :=
 /-- The base change of the pushout along `a` is flat, separated, locally of finite type and
 locally quasi-finite over the pushout, being a base change of `a`. -/
 theorem pushoutSpanBaseChangeOver_props :
-    Flat (pullback.fst (pushoutToBase s) a) ∧ IsSeparated (pullback.fst (pushoutToBase s) a) ∧
-      LocallyOfFiniteType (pullback.fst (pushoutToBase s) a) ∧
-      LocallyQuasiFinite (pullback.fst (pushoutToBase s) a) :=
+    AlgebraicGeometry.Flat (pullback.fst (pushoutToBase s) a) ∧ AlgebraicGeometry.IsSeparated (pullback.fst (pushoutToBase s) a) ∧
+      AlgebraicGeometry.LocallyOfFiniteType (pullback.fst (pushoutToBase s) a) ∧
+      AlgebraicGeometry.LocallyQuasiFinite (pullback.fst (pushoutToBase s) a) :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 /-- The cartesian diagram over `s` obtained by base change along `a`. -/
@@ -531,16 +533,16 @@ endomorphism of the single relation scheme — which is what the transitivity an
 conditions of an equivalence relation require — the transport along this equality has to be
 written explicitly, and a bare `rfl` at the use site will not do it.  That is the reason to keep
 the statement rather than inline it. -/
-theorem pushoutScheme_inducedSituation_eq_of_span {XR KR ZR : Scheme.{u}} (iR : ZR ⟶ XR)
+theorem pushoutScheme_inducedSituation_eq_of_span {XR KR ZR : AlgebraicGeometry.Scheme.{u}} (iR : ZR ⟶ XR)
     (jR : ZR ⟶ KR) {fa fb : XR ⟶ s.X} {ga gb : KR ⟶ s.Y} {ha hb : ZR ⟶ s.Z}
     (la : IsPullback iR ha fa s.i) (ra : IsPullback jR ha ga s.j)
     (lb : IsPullback iR hb fb s.i) (rb : IsPullback jR hb gb s.j)
-    [IsSeparated fa] [IsSeparated ga] [IsSeparated ha]
-    [LocallyOfFiniteType fa] [LocallyOfFiniteType ga] [LocallyOfFiniteType ha]
-    [LocallyQuasiFinite fa] [LocallyQuasiFinite ga] [LocallyQuasiFinite ha]
-    [IsSeparated fb] [IsSeparated gb] [IsSeparated hb]
-    [LocallyOfFiniteType fb] [LocallyOfFiniteType gb] [LocallyOfFiniteType hb]
-    [LocallyQuasiFinite fb] [LocallyQuasiFinite gb] [LocallyQuasiFinite hb] :
+    [AlgebraicGeometry.IsSeparated fa] [AlgebraicGeometry.IsSeparated ga] [AlgebraicGeometry.IsSeparated ha]
+    [AlgebraicGeometry.LocallyOfFiniteType fa] [AlgebraicGeometry.LocallyOfFiniteType ga] [AlgebraicGeometry.LocallyOfFiniteType ha]
+    [AlgebraicGeometry.LocallyQuasiFinite fa] [AlgebraicGeometry.LocallyQuasiFinite ga] [AlgebraicGeometry.LocallyQuasiFinite ha]
+    [AlgebraicGeometry.IsSeparated fb] [AlgebraicGeometry.IsSeparated gb] [AlgebraicGeometry.IsSeparated hb]
+    [AlgebraicGeometry.LocallyOfFiniteType fb] [AlgebraicGeometry.LocallyOfFiniteType gb] [AlgebraicGeometry.LocallyOfFiniteType hb]
+    [AlgebraicGeometry.LocallyQuasiFinite fb] [AlgebraicGeometry.LocallyQuasiFinite gb] [AlgebraicGeometry.LocallyQuasiFinite hb] :
     pushoutScheme (inducedSituation s
         { X' := XR, Y' := KR, Z' := ZR, i' := iR, j' := jR, f := fa, g := ga, h := ha,
           left_isPullback := la, right_isPullback := ra }) =
@@ -554,7 +556,7 @@ end PushoutBase
 
 /-- **Clause (1) of the scheme case of [Stacks Project, Tag 0EDM].** The morphism `X' ⟶ Y` is
 integral. -/
-theorem isIntegralHom_glueingToBase : IsIntegralHom (glueingToBase f y) :=
+theorem isIntegralHom_glueingToBase : AlgebraicGeometry.IsIntegralHom (glueingToBase f y) :=
   pushoutToBase_isIntegralHom (glueingSituation f y)
 
 /-- **The final statement of the scheme case of [Stacks Project, Tag 0EDM].** If `f` is finite
@@ -564,19 +566,20 @@ A finite morphism is an integral morphism which is locally of finite type, so th
 (1) together with Tag 0E27, `AlgebraicGeometry.pushoutToBase_locallyOfFiniteType`: the three
 schemes of the span are locally of finite type over `Y` because `f` is finite, `y` is a closed
 immersion, and the fibre `X_y` maps to `X` by a closed immersion. -/
-theorem isFinite_glueingToBase [IsFinite f] [IsLocallyNoetherian Y] :
-    IsFinite (glueingToBase f y) := by
-  have hX : LocallyOfFiniteType (glueingSituation f y).pX := inferInstanceAs
-    (LocallyOfFiniteType f)
-  have hY : LocallyOfFiniteType (glueingSituation f y).pY := inferInstanceAs
-    (LocallyOfFiniteType y)
-  have hZ : LocallyOfFiniteType (glueingSituation f y).pZ := inferInstanceAs
-    (LocallyOfFiniteType (pullback.fst f y ≫ f))
-  have hN : IsLocallyNoetherian (glueingSituation f y).S := inferInstanceAs
-    (IsLocallyNoetherian Y)
-  rw [IsFinite.iff_isIntegralHom_and_locallyOfFiniteType]
+theorem isFinite_glueingToBase [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsLocallyNoetherian Y] :
+    AlgebraicGeometry.IsFinite (glueingToBase f y) := by
+  have hX : AlgebraicGeometry.LocallyOfFiniteType (glueingSituation f y).pX := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType f)
+  have hY : AlgebraicGeometry.LocallyOfFiniteType (glueingSituation f y).pY := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType y)
+  have hZ : AlgebraicGeometry.LocallyOfFiniteType (glueingSituation f y).pZ := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFiniteType (pullback.fst f y ≫ f))
+  have hN : AlgebraicGeometry.IsLocallyNoetherian (glueingSituation f y).S := inferInstanceAs
+    (AlgebraicGeometry.IsLocallyNoetherian Y)
+  rw [AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType]
   exact ⟨isIntegralHom_glueingToBase f y, pushoutToBase_locallyOfFiniteType _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

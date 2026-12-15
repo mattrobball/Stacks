@@ -30,19 +30,21 @@ fibres `X ×_V Spec (A / I^n)`, and restriction of functions along these maps is
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -56,7 +58,7 @@ theorem globalSectionsRingHomSite_id (X : AlgebraicSpaces B S hS) :
       change U.unop.obj.hom ≫ 𝟙 _ = yoneda.map (𝟙 _) ≫ U.unop.obj.hom
       rw [Category.comp_id, CategoryTheory.Functor.map_id, Category.id_comp]⟩
   refine (globalSectionsRingHomSite_val_chartDiagram B S hS (𝟙 X) a d).trans ?_
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom (a.val (op U.unop)) =
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom (a.val (op U.unop)) =
     a.val U
   rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
   rfl
@@ -75,21 +77,21 @@ variable {V V' : BigFppfOver B S hS} (v : V' ⟶ V)
 
 include hII in
 /-- The morphism `Spec (A' / I'^n) ⟶ Spec (A / I^n)` over `v`. -/
-theorem exists_adicQuotientObj_map [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (n : ℕ) :
+theorem exists_adicQuotientObj_map [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (n : ℕ) :
     ∃ t : adicCompletionQuotientObj B S hS V' I' n ⟶ adicCompletionQuotientObj B S hS V I n,
       t ≫ adicCompletionQuotientObjHom B S hS V I n =
         adicCompletionQuotientObjHom B S hS V' I' n ≫ v := by
   refine (exists_comp_adicCompletionQuotientObjHom_iff (V := V) (K := I) _ n).2 ?_
   intro a ha
-  rw [RingHom.mem_ker, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+  rw [RingHom.mem_ker, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
     RingHom.comp_apply]
   have h1 : ((BigFppfOver.toScheme B S hS).map v).appTop.hom a ∈ I' ^ n :=
     map_pow_le_pow _ hII n (Ideal.mem_map_of_mem _ ha)
   rwa [← ker_appTop_adicCompletionQuotientObjHom (V := V') (K := I') n] at h1
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   {X X' : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V) (g' : X'.obj ⟶ yoneda.obj V')
   (h : X'.obj ⟶ X.obj) (hsq : h ≫ g = g' ≫ yoneda.map v)
 
@@ -149,7 +151,7 @@ theorem fibreTransition_comp_fibreMap {m n : ℕ} (hmn : m ≤ n) :
     _ ≫ Subfunctor.homOfLe (fibreThickening_le V I (spaceHom V g) hmn) ≫ _
   rw [Subfunctor.homOfLe_ι_assoc, Subfunctor.homOfLe_ι, fibreMap_hom_ι]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 /-- The `n + 1`-st component of an element of the tower ring restricts to its `n`-th component
 along the transition map of fibres. -/
 theorem towerRing_transition (n : ℕ) :
@@ -196,7 +198,7 @@ end Map
 
 section Functoriality
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {X : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V)
 
@@ -213,8 +215,8 @@ theorem towerRingMap_id (v : V ⟶ V)
   rw [towerRingMap_apply, e, globalSectionsRingHomSite_id]
   rfl
 
-variable {V' V'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V'')]
+variable {V' V'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V'')]
   {I' : Ideal Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)}
   {I'' : Ideal Γ((BigFppfOver.toScheme B S hS).obj V'', ⊤)}
   {X' X'' : AlgebraicSpaces B S hS} (g' : X'.obj ⟶ yoneda.obj V') (g'' : X''.obj ⟶ yoneda.obj V'')
@@ -257,7 +259,7 @@ private theorem globalSectionsRingHomSite_pullbackRingHom_of_comp_eq {V W : BigF
 
 section Naturality
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
 
@@ -270,20 +272,20 @@ theorem appTop_powStageToV (n : ℕ) (a : Γ((BigFppfOver.toScheme B S hS).obj V
   have e₁ : ((BigFppfOver.toScheme B S hS).map (powStageToV V I n)).appTop.hom a =
       ((BigFppfOver.toScheme B S hS).map (powStageToAffine V I n)).appTop.hom
         (((BigFppfOver.toScheme B S hS).map (affineModelHom V)).appTop.hom a) := by
-    rw [powStageToV, Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [powStageToV, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have e₂ : ((BigFppfOver.toScheme B S hS).map (affineModelHom V)).appTop.hom a =
-      (Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))).inv.hom a := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))).inv.hom a := by
     have hiso : ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv.appTop =
-        (Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).inv := by
-      rw [← cancel_mono (Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).hom,
-        Iso.inv_hom_id, ← Scheme.toSpecΓ_appTop, ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop,
+        (AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).inv := by
+      rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).hom,
+        Iso.inv_hom_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
         Iso.hom_inv_id]
       rfl
     rw [toScheme_map_affineModelHom, hiso]
     rfl
   rw [e₁, e₂]
-  exact (congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom
+  exact (congrArg (fun φ => φ.hom a) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom
     ((Ideal.Quotient.mk
       (FormalSpace.adicCompletionPowStageIdeal I I.fg_of_isNoetherianRing n).val).comp
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -333,7 +335,7 @@ variable {Z : Set (Space.points B S hS (yoneda.obj V))}
   (hZI : ∀ x, x ∈ Z ↔ Space.pointsToScheme B S hS V x ∈
     ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-  (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+  (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
 
 /-- **`α` on the image of `A`** is the restriction of the pullback of functions. -/
 theorem alpha_algebraMap (a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
@@ -349,7 +351,7 @@ theorem alphaComp_eq_zero {n : ℕ} {y : AdicCompletion I Γ((BigFppfOver.toSche
   change pullbackRingHom B _ _ (powStageRingHom' I n y) = 0
   rw [powStageRingHom'_eq_zero hy, map_zero]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- The map of adic completions induced by `f : A →+* A'` sends the image of `a` to the image
 of `f a`. -/
 theorem completionRingHom_algebraMap {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
@@ -359,7 +361,7 @@ theorem completionRingHom_algebraMap {A A' : Type u} [CommRing A] [CommRing A'] 
   rw [AdicCompletion.algebraMap_apply, AdicCompletion.algebraMap_apply, completionRingHom_of]
   rfl
 
-variable {V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)] (v : V' ⟶ V)
   {I' : Ideal Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)}
   (hII : I.map ((BigFppfOver.toScheme B S hS).map v).appTop.hom ≤ I')
@@ -389,9 +391,9 @@ theorem towerRingMap_comp_towerOf :
     ← RingHom.comp_apply, ← globalSectionsRingHomSite_comp, fibreMap_comp_fibreInclusion,
     globalSectionsRingHomSite_comp, RingHom.comp_apply]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)] in
 include hsq in
 /-- Restricting along `h` the pullback to `X` of a function on `V` is the pullback to `X'` of
@@ -408,7 +410,7 @@ variable {Z' : Set (Space.points B S hS (yoneda.obj V'))}
   (hZI' : ∀ x, x ∈ Z' ↔ Space.pointsToScheme B S hS V' x ∈
     ((BigFppfOver.toScheme B S hS).obj V').zeroLocus
       (I' : Set Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)))
-  (hqc' : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V' I' (spaceHom V' g') n).obj)
+  (hqc' : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V' I' (spaceHom V' g') n).obj)
 
 include hsq in
 /-- **The components of `α` are natural.** -/
@@ -488,7 +490,7 @@ variable {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   {DB : QuotientSystem B S hS Bt}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 include hZI' hsq in
 /-- If `Z'` maps into `Z`, then the points of the fibre `X' ×_{V'} Spec (A' / I'^{n+1})` map
@@ -549,3 +551,4 @@ end Naturality
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

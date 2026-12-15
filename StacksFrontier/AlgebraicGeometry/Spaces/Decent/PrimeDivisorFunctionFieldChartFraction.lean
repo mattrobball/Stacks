@@ -46,23 +46,25 @@ localization.
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **Restricting a regular function on `U` to `Spec(𝒪_{U, u})` is taking its germ at `u`**, once
 the global functions on `Spec(𝒪_{U, u})` are identified with `𝒪_{U, u}`.  Composed with the
@@ -75,20 +77,20 @@ theorem PrimeDivisor.genericStalkSectionsToHenselian_chartDiagramRestrict
       Z.chartSectionsToGenericHenselianLocalRing B S hS hX hdec a := by
   refine congrArg (stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
     (Z.genericChart B S hS hX hdec)) ?_
-  change (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.genericStalkSpecToChart B S hS hX hdec)).op).hom a) = _
-  rw [Scheme.Γ_map_op, Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec,
-    Scheme.fromSpecStalk_appTop]
-  change (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
-      (((Spec (Z.genericStalkRing B S hS hX hdec)).presheaf.map
+  rw [AlgebraicGeometry.Scheme.Γ_map_op, Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec,
+    AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+      (((AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec)).presheaf.map
           (homOfLE le_top).op).hom
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv.hom
           ((((BigFppfOver.toScheme B S hS).obj
             (Z.genericChart B S hS hX hdec).scheme).presheaf.germ ⊤
               (Z.genericChart B S hS hX hdec).point trivial).hom a))) = _
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.id_apply]
-  exact (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv_hom_id_apply _
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).inv_hom_id_apply _
 
 include hInt hN in
 /-- **The first route out of `𝒦_X(U)`**: pull a meromorphic function on the chart `U` back to
@@ -189,3 +191,4 @@ theorem PrimeDivisor.genericChartMeromorphicToGeneric_eq_mk'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

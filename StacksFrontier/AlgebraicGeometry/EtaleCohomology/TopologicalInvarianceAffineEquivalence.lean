@@ -44,7 +44,7 @@ of `X` is an equivalence. -/
 the affine schemes etale over the target and the affine schemes etale over the source",
   sga "4½ Th_finitude 2.7" "partial"]
 theorem affineEtalePullback_isEquivalence_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f :=
       ⟨fun _ _ ↦ inferInstance⟩
@@ -60,7 +60,7 @@ theorem affineEtalePullback_isEquivalence_of_universalHomeomorphism
     ∃ (h : ∀ V : PY.FullSubcategory, PX (F.obj V.obj)),
       (PX.lift (PY.ι ⋙ F) h).IsEquivalence := by
   obtain ⟨_, _, _⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp ‹_›
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp ‹_›
   refine affineEtalePullback_isEquivalence_of_essSurj_of_h09YZ f ?_ ?_
   · have := etalePullback_isEquivalence f
     infer_instance

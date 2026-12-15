@@ -59,6 +59,7 @@ found by instance search.
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 public noncomputable section
 
 open CategoryTheory Limits Opposite TopologicalSpace
@@ -66,6 +67,7 @@ open CategoryTheory Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `T` preserves homology, the right derived functors of `G ⋙ T` are obtained by applying
 `T` to the right derived functors of `G`: homology of the complex obtained from an injective
@@ -86,34 +88,34 @@ private def rightDerivedCompObjIso {C D E : Type*} [Category C] [Category D] [Ca
 /-- The two spellings of the ring map making the global functions on `X` an algebra over the
 ground field, through `Scheme.Hom.appTop` and through `Scheme.Hom.appLE` at the top opens,
 agree. -/
-private theorem comp_appTop_hom_eq_comp_appLE_hom (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom := by
+private theorem comp_appTop_hom_eq_comp_appLE_hom (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom := by
   have happ : f.appTop = f.appLE ⊤ ⊤ (by simp) := by
-    simpa [Scheme.Hom.appTop] using
-      (Scheme.Hom.app_eq_appLE (f := f) (U := (⊤ : (Spec (.of k)).Opens)))
-  exact congrArg (fun g => ((Scheme.ΓSpecIso (.of k)).inv ≫ g).hom) happ
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop] using
+      (AlgebraicGeometry.Scheme.Hom.app_eq_appLE (f := f) (U := (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens)))
+  exact congrArg (fun g => ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g).hom) happ
 
 /-- The two spellings of the ring map making the global functions on `X` an algebra over the
 ground field, through `Scheme.Hom.appTop` and through `Scheme.Hom.appLE` at the top opens,
 agree. -/
-public theorem comp_appTop_hom_eq_comp_appLE_hom' (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom :=
+public theorem comp_appTop_hom_eq_comp_appLE_hom' (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom :=
   comp_appTop_hom_eq_comp_appLE_hom k f
 
 /-- The cohomology of the structure sheaf that defines the genus, written as the cohomology of
 evaluation on `X` with scalars restricted along `Scheme.Hom.appTop`. -/
 private def structureSheafCohomologyIsoRestrictScalarsRightDerived (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (n : ℕ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) :
     structureSheafCohomology f n ≅
-      (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
         (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj
           (SheafOfModules.unit X.ringCatSheaf)) := by
   let E := SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))
-  let R := ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let R := ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
   have hEAdd : E.Additive := evaluationAdditive X
   have hRAdd : R.Additive := inferInstance
   have hRPres : R.PreservesHomology := inferInstance
@@ -122,8 +124,8 @@ private def structureSheafCohomologyIsoRestrictScalarsRightDerived (k : Type u) 
 
 /-- **The cohomology of the structure sheaf that defines the genus is the cohomology over the
 ground field.** -/
-public def structureSheafCohomologyIsoCohomologyOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (n : ℕ) :
+public def structureSheafCohomologyIsoCohomologyOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) :
     structureSheafCohomology f n ≅
       cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n :=
   structureSheafCohomologyIsoRestrictScalarsRightDerived k f n ≪≫
@@ -132,3 +134,4 @@ public def structureSheafCohomologyIsoCohomologyOverField (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

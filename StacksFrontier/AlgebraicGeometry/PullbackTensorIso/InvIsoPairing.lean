@@ -188,7 +188,7 @@ attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
+  (L : SheafOfModules.{w} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- `Stacks.TensorPowers.TensorInverse.pairingIso` over the object `L^{⊗ -1}`, for its tensor
 inverses `L` and `(L^{⊗ -1})^{⊗ -1}`: the isomorphism

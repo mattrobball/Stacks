@@ -37,15 +37,17 @@ witnesses the compatibility of `x̂` with that restriction.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -91,7 +93,7 @@ theorem closedPoint_mem_of_hasImageIn (A : FormalBase S) (hA : ∀ n, B.Contains
       (restrictionToBase B S hS A (A.contains_spec_of_contains_truncation hA) hA 0)) :
     (Space.pointsEquivScheme B S hS
       (baseOver B S hS A (A.contains_spec_of_contains_truncation hA))).symm
-        (IsLocalRing.closedPoint A.R : Spec (.of A.R)) ∈ Z := by
+        (IsLocalRing.closedPoint A.R : AlgebraicGeometry.Spec (.of A.R)) ∈ Z := by
   have : Nontrivial (A.R ⧸ maximalIdeal A.R ^ (0 + 1)) :=
     Ideal.Quotient.nontrivial_iff.2 (by simpa using (maximalIdeal.isMaximal A.R).ne_top)
   obtain ⟨a⟩ : Nonempty (PrimeSpectrum (A.R ⧸ maximalIdeal A.R ^ (0 + 1))) := inferInstance
@@ -106,7 +108,7 @@ theorem closedPoint_mem_of_hasImageIn (A : FormalBase S) (hA : ∀ n, B.Contains
   have h' := (Space.hasImageIn_yoneda_iff_forall_scheme Z _).1 hZ a
   have hmap : (BigFppfOver.toScheme B S hS).map
       (restrictionToBase B S hS A (A.contains_spec_of_contains_truncation hA) hA 0) a =
-      (IsLocalRing.closedPoint A.R : Spec (.of A.R)) := ha
+      (IsLocalRing.closedPoint A.R : AlgebraicGeometry.Spec (.of A.R)) := ha
   rwa [hmap] at h'
 
 /-- **Compatibility over complete local bases, from algebraization into `X'`.** -/
@@ -117,8 +119,8 @@ theorem hasCompatibilityOverCompleteLocalBase_of_hasCompletionAlgebraization
   let V := baseOver B S hS A hRS
   have := A.noetherian
   have hVsp := isAlgebraicSpace_yoneda B S hS V
-  have hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (.of A.R)))
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A.R)))
   have hVN' := Space.isLocallyNoetherian_yoneda B S hS V hVN
   -- the formal modification `V_{/Z} ×_{x̂, W, g} X'_{/T'} ⟶ V_{/Z}` (Stacks 0GDN)
   have h𝔣 : FormalSpace.IsFormalModification B S hS (pullback.snd c.g xhat) :=
@@ -129,7 +131,7 @@ theorem hasCompatibilityOverCompleteLocalBase_of_hasCompletionAlgebraization
   obtain ⟨V₃, hV₃, p, hp, hpU, ⟨e⟩⟩ :=
     FormalSpace.exists_isProper_completion_iso_of_isFormalModification hVsp hVN' Z hZ h𝔣
   let eL : Space.completionSheaf B S hS V₃ (Space.pointsMap B S hS V₃ p ⁻¹' Z) ≅
-      pullback c.g xhat :=
+      Limits.pullback c.g xhat :=
     (Over.forget _).mapIso e
   have hehom : eL.hom ≫ pullback.snd c.g xhat = Space.completionSheafMap B S hS p Z :=
     Over.w e.hom
@@ -165,3 +167,4 @@ theorem hasEffectiveFormalObjects_of_hasCompletionAlgebraization
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

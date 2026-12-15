@@ -53,9 +53,10 @@ which is the model `Dualizing.derivedRestrictBaseForgetIso` and Situation 0BZB u
   adjunction between extension and restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
 
 universe u
 
@@ -112,3 +113,4 @@ end DGAResolution
 end Dualizing
 
 end
+end Stacks

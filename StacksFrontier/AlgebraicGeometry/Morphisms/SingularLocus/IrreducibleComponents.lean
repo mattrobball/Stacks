@@ -47,8 +47,9 @@ local finite type.
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,3 +67,4 @@ public theorem finite_irreducibleComponents_of_smooth {X Y : Scheme.{u}} (f : X 
   exact finite_irreducibleComponents_of_flat_locallyOfFiniteType f hY
 
 end AlgebraicGeometry
+end Stacks

@@ -68,7 +68,7 @@ namespace Stacks.Chow
 `k` has codimension one. -/
 private theorem coheight_eq_one_of_relativeDimension
     (C : ChowSituation.{u}) {Y : Scheme.{u}}
-    (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (k : ℤ) (hn : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt))
     (y : Y) (hy : relativeDimension C.dimensionFunction p y = k) :
     Order.coheight y = 1 := by
@@ -104,7 +104,7 @@ private theorem coheight_eq_one_of_relativeDimension
 
 /-- At a codimension-one point the order of vanishing of a rational function is the order of that
 function in the local ring there. -/
-private theorem ord_eq_toAdd_unzeroD_ordFrac {Y : Scheme.{u}} [IsIntegral Y]
+private theorem ord_eq_toAdd_unzeroD_ordFrac {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (g : Y.functionField) (y : Y)
     (hy : Order.coheight y = 1) :
     letI : Ring.KrullDimLE 1 (Y.presheaf.stalk y) :=
@@ -515,7 +515,7 @@ private theorem isLocalizedModule_stalkSpecializes_of_eq {X : Scheme.{u}}
 of vanishing, in the local ring of an integral closed subscheme through the point, of the
 periodic determinant of the complex at the generic point of that subscheme. -/
 private theorem ordFrac_periodicDeterminant_stalk
-    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsIntegral Y]
+    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (i : Y ⟶ X) [IsClosedImmersion i] (y : Y) (x : X) (hy : i y = x)
     [Ring.KrullDimLE 1 (Y.presheaf.stalk y)]
     (F : X.Modules) [F.IsQuasicoherent] (a b : F ⟶ F)
@@ -619,7 +619,7 @@ in delta-dimension at most `k + 1` has dimension at most one. -/
 theorem supportDim_stalk_le_one_of_relativeDimension_support_le
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hsupport : ∀ y ∈ SheafOfModules.supp F,
       relativeDimension C.dimensionFunction f y ≤ k + 1)
     (x : X) (hx : relativeDimension C.dimensionFunction f x = k) :
@@ -694,7 +694,7 @@ private theorem supportDim_eq_one_of_mem_nonclosed
 /-- The generic point of an irreducible component of the support, read in the ambient scheme, is a
 generic point of the image of that component. -/
 private theorem supportComponent_isGenericPoint {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) :
     IsGenericPoint (Z.property.1.genericPoint).val
@@ -709,7 +709,7 @@ private theorem supportComponent_isGenericPoint {X : Scheme.{u}}
 /-- A component of the support passing through `x` is cut out by a minimal prime of the support of
 the stalk at `x`. -/
 private theorem exists_minimalSupportPrime_over_component {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (x : X)
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
     (hxZ : x ∈ Subtype.val '' (Z : Set (SheafOfModules.supp F))) :
@@ -748,7 +748,7 @@ private theorem exists_minimalSupportPrime_over_component {X : Scheme.{u}}
 /-- Conversely, every minimal prime of the support of the stalk at `x` is cut out by a component
 of the support passing through `x`. -/
 private theorem exists_component_over_minimalSupportPrime {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (x : X)
     (p : PrimeSpectrum (X.presheaf.stalk x))
     (hp : letI := stalkModule (X := X.toRingedSpace) F x

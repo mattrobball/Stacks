@@ -24,7 +24,7 @@ relations. Consequently `M[1/g]` is the base change of `M₍g₎` along `A₍g�
 
 namespace Stacks.DegreeOneUnitAway
 
-open HomogeneousLocalization Stacks.GradedLocalization TensorProduct
+open _root_.HomogeneousLocalization Stacks.GradedLocalization TensorProduct
 
 universe u v
 

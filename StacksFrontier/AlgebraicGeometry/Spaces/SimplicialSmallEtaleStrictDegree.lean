@@ -43,6 +43,7 @@ shows `e ∘ d_n ≅ g_n ∘ realize_n` (Stacks 0DE7), on derived pullbacks
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,7 +63,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -112,11 +113,12 @@ def derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree (S : SimplicialS
 end CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance]
-  SimplicialSiteSituation.hasLeftDerivedFunctor_pullbackOnHomotopy_componentRingedToposHom
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_pullbackOnHomotopy_componentRingedToposHom
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The comparison of total sites, with source spelled as the total category of the
@@ -140,10 +142,10 @@ instance componentTotalComparison_isContinuous :
 the degree inclusion and the comparison of total sites; it commutes. -/
 def componentRealizeSquare (n : SimplexCategory) :
     TwoSquare (componentRealize X n)
-      (SimplicialSiteSituation.componentFunctor (strictSituation X) n)
+      (CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) n)
       (degreeInclusion X n) (componentTotalComparison X) :=
   (NatIso.ofComponents (F := componentRealize X n ⋙ degreeInclusion X n)
-    (G := SimplicialSiteSituation.componentFunctor (strictSituation X) n ⋙
+    (G := CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) n ⋙
       componentTotalComparison X) (fun _ ↦ Iso.refl _) (fun g ↦
     (Category.comp_id _).trans ((strictTotalComparison_map_componentFunctor X n g).symm.trans
       (Category.id_comp _).symm))).hom
@@ -152,7 +154,7 @@ def componentRealizeSquare (n : SimplexCategory) :
 instance componentRealizeSquare_isIso (n : SimplexCategory) :
     IsIso (componentRealizeSquare X n) :=
   inferInstanceAs (IsIso (NatIso.ofComponents (F := componentRealize X n ⋙ degreeInclusion X n)
-    (G := SimplicialSiteSituation.componentFunctor (strictSituation X) n ⋙
+    (G := CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) n ⋙
       componentTotalComparison X) (fun _ ↦ Iso.refl _) (fun g ↦
     (Category.comp_id _).trans ((strictTotalComparison_map_componentFunctor X n g).symm.trans
       (Category.id_comp _).symm))).hom)
@@ -189,7 +191,7 @@ def strictDegreeTwoIso (n : SimplexCategory) :
       (forgetFSharp_comp.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
         ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
         (strictComponentRingedToposHom X n)).symm)
-    open SimplicialSiteSituation in
+    open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
     rw [forgetFSharp_degreeRingedToposHom,
       forgetFSharp_componentRingedToposHom_eq_unit_simplicialSmallEtaleStrictDegree]
     refine ObjectProperty.hom_ext _ ?_
@@ -202,10 +204,10 @@ def strictDegreeTwoIso (n : SimplexCategory) :
         have e1 := ((sheafToPresheaf (topology X) (Type (u + 1))).obj
           ((ringedTopos X).forgetRing.obj (ringedTopos X).O)).map_id
             (op ((componentTotalComparison X).obj
-              ((SimplicialSiteSituation.componentFunctor (strictSituation X) n).obj (unop U))))
+              ((componentFunctor (strictSituation X) n).obj (unop U))))
         refine (congrArg (_ ≫ ·) ((congrArg (· ≫ _) e1).trans (Category.id_comp _))).trans ?_
         exact Category.comp_id _)
-    have hid := (SimplicialSiteSituation.componentFunctor (strictSituation X) n).op.ran.map_id
+    have hid := (componentFunctor (strictSituation X) n).op.ran.map_id
       ((componentRealize X n).op ⋙ (degreeInclusion X n).op ⋙
         ((sheafToPresheaf (topology X) (Type (u + 1))).obj
           ((ringedTopos X).forgetRing.obj (ringedTopos X).O)))
@@ -221,7 +223,7 @@ def strictDegreeTwoIso (n : SimplexCategory) :
             (strictSituation X).totalTopology (topology X) (componentRealizeSquare X n)).inv.app
               ((spacesEtaleRingedTopos B S hS (X.obj (op n))).forgetRing.obj
                 (SpacesEtale.structureSheaf B S hS (X.obj (op n))))).hom =
-      (((SimplicialSiteSituation.componentFunctor (strictSituation X) n).sheafAdjunctionCocontinuous
+      (((componentFunctor (strictSituation X) n).sheafAdjunctionCocontinuous
           (Type (u + 1)) ((strictSituation X).componentTopology n)
           (strictSituation X).totalTopology).unit.app
             ((sheafCompose (strictSituation X).totalTopology (forget CommRingCat.{u + 1})).obj
@@ -241,7 +243,7 @@ def strictDegreeTwoIso (n : SimplexCategory) :
           (strictSituation X).totalTopology).unit.app
             ((sheafCompose (strictSituation X).totalTopology (forget CommRingCat.{u + 1})).obj
               (strictStructureSheaf X))).hom =
-        ((SimplicialSiteSituation.componentFunctor (strictSituation X) n).op.ranAdjunction
+        ((componentFunctor (strictSituation X) n).op.ranAdjunction
           (Type (u + 1))).unit.app
             ((sheafCompose (strictSituation X).totalTopology (forget CommRingCat.{u + 1})).obj
               (strictStructureSheaf X)).obj :=
@@ -388,3 +390,4 @@ end Augmentation
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

@@ -53,15 +53,17 @@ one, and isomorphisms found at earlier steps are pulled back along the later one
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point in the image of an open immersion `g` lies in the image of the inclusion of the
 range subfunctor of `g`. -/
@@ -89,8 +91,9 @@ theorem isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_of_isFinite
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A 1-morphism between the algebraic stacks of two algebraic spaces is the 1-morphism of a
 morphism of algebraic spaces** (Stacks 04SW): it is 2-isomorphic to the 1-morphism of the morphism
@@ -464,3 +467,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

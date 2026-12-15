@@ -42,6 +42,7 @@ public import Mathlib.Tactic.ReduceModChar
 @[expose] public section
 
 
+namespace Stacks
 variable {A : Type*} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A]
 variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
@@ -623,3 +624,5 @@ lemma continuous_specToProj : Continuous (specToProj (R := R)) := by
 theorem projToSpec_isHomeomorph : IsHomeomorph (projToSpec R) :=
   (Homeomorph.mk projToSpecEquiv continuous_projToSpec continuous_specToProj).isHomeomorph
 
+end
+end Stacks

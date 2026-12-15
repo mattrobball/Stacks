@@ -320,7 +320,7 @@ theorem chowCohomologyCap_chernClass {C : ChowSituation.{u}} {Y : Scheme.{u}} (s
 
 variable (E : X.Modules) (r : ℕ)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
-  (E' : (pullback sX B.g : Scheme.{u}).Modules)
+  (E' : (Limits.pullback sX B.g : Scheme.{u}).Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
   (eE : E' ≅ (Scheme.Modules.pullback (pullback.fst sX B.g)).obj E)
 

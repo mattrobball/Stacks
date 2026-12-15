@@ -87,7 +87,7 @@ nonzero abelian variety the statement is the source's. -/
 @[stacks 03RP "part (6), with the zero-dimensional case added", sga "3 XII 4.4.2" "partial"]
 theorem etale_torsion_iff (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
     [AlgebraicGeometry.IsAbelianVariety k A] (n : ℤ) :
-    Etale (GrpObj.torsion A n).X.hom ↔ topologicalKrullDim A.left = 0 ∨ IsUnit (n : k) := by
+    Etale (CategoryTheory.GrpObj.torsion A n).X.hom ↔ topologicalKrullDim A.left = 0 ∨ IsUnit (n : k) := by
   have := locallyOfFinitePresentation_zpow_id_left A n
   constructor
   · intro h
@@ -95,8 +95,8 @@ theorem etale_torsion_iff (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpO
     · right
       let s : Spec (.of k) := IsLocalRing.closedPoint k
       refine (unramifiedAt_zpow_id_identity_iff_isUnit k A hpos s n).mp ?_
-      rw [← torsionι_left_unit_apply A n s,
-        unramifiedAt_iff_of_isPullback (isPullback_torsion_left A n)]
+      rw [← AlgebraicGeometry.torsionι_left_unit_apply A n s,
+        AlgebraicGeometry.unramifiedAt_iff_of_isPullback (AlgebraicGeometry.isPullback_torsion_left A n)]
       exact ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt _ _).mp
         ((AlgebraicGeometry.etale_iff_forall_etaleAt _).mp h _)).2
     · left
@@ -108,12 +108,12 @@ theorem etale_torsion_iff (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpO
     · have := isIso_hom_of_topologicalKrullDim_eq_zero A h0
       have : IsIso (η[A]).left :=
         ⟨⟨A.hom, Over.w η[A], by rw [← cancel_mono A.hom, Category.assoc, Over.w η[A]]; simp⟩⟩
-      have : IsIso (GrpObj.torsionι A n).left :=
-        (isPullback_torsion_left A n).isIso_fst_of_isIso
-      rw [← Over.w (GrpObj.torsionι A n)]
+      have : IsIso (CategoryTheory.GrpObj.torsionι A n).left :=
+        (AlgebraicGeometry.isPullback_torsion_left A n).isIso_fst_of_isIso
+      rw [← Over.w (CategoryTheory.GrpObj.torsionι A n)]
       infer_instance
     · have := etale_zpow_id_of_isUnit k A n hu
-      exact etale_torsion_hom A n
+      exact AlgebraicGeometry.etale_torsion_hom A n
 
 end Stacks.Groupoids
 

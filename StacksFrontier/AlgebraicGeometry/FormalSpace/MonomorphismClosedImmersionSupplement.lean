@@ -9,15 +9,17 @@ Further results complementing
 `StacksFrontier.AlgebraicGeometry.FormalSpace.MonomorphismClosedImmersion`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07VS**, in the form in which it is used below: an algebraic space over `S`
 receiving a surjective *finite* morphism from an affine scheme of the site is an affine scheme.
@@ -42,7 +44,7 @@ outright as
 `AlgebraicGeometry.Space.isAffineSpace_of_isSurjective_of_universallyClosed_of_isAffineSpace`. -/
 abbrev Is07VS : Prop :=
   ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS} (c : yoneda.obj T ⟶ F),
-    IsAlgebraicSpace B S hS F → IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    IsAlgebraicSpace B S hS F → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     Space.IsSurjective B S hS c → Space.IsFinite B S hS c →
     Space.IsAffineSpace B S hS F
 
@@ -54,7 +56,7 @@ special case of `AlgebraicGeometry.FormalSpace.Is07VS` for closed immersions
 (`AlgebraicGeometry.FormalSpace.isAffineOfSurjectiveClosedImmersion_of_is07VS`). -/
 abbrev IsAffineOfSurjectiveClosedImmersion : Prop :=
   ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS} (c : yoneda.obj T ⟶ F),
-    IsAlgebraicSpace B S hS F → IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    IsAlgebraicSpace B S hS F → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     Space.IsSurjective B S hS c → Space.IsClosedImmersion B S hS c →
     Space.IsAffineSpace B S hS F
 
@@ -82,3 +84,4 @@ theorem is07VS_of_is07VT (h07VT : Is07VT B S hS) : Is07VS B S hS :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

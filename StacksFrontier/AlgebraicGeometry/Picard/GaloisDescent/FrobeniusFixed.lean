@@ -57,7 +57,7 @@ quasi-compact, quasi-separated scheme over the finite field `k` and `K/k` a Galo
 a class of `Pic(X_K)` is fixed by the twist `id_X × Spec(F)` along the Frobenius `F` of `K/k`,
 then it is fixed by the twist along every `τ ∈ Gal(K/k)`. -/
 theorem galoisFixed_of_frobenius_fixed (X : Over (Spec (.of k))) [CompactSpace X.left]
-    [QuasiSeparatedSpace X.left] (x : ofScheme (SchemeOver.baseChange k K X))
+    [QuasiSeparatedSpace X.left] (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X))
     (hx : schemePullbackClass (galoisTwist k K X (FiniteField.frobeniusAlgEquivOfAlgebraic k K))
       x = x) :
     x ∈ galoisFixedClasses k K X := by

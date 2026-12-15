@@ -79,15 +79,16 @@ that resolution.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
 namespace Dualizing.ProjectionFormula
 
-open CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
+open _root_.CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
@@ -155,15 +156,15 @@ lemma baseChange_tensor_isoX_naturality_left (φ : A →+* B)
       ModuleCat.liftedModuleMonoidal.{u, v}
     (ModuleCat.restrictScalars.{max u v} φ).map
           (GradedObject.Monoidal.ιTensorObj L.X
-            ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
         ((ModuleCat.restrictScalars.{max u v} φ).map
-            (((TrightCochain ((extendScalarsLarge.{v, u, u} φ).obj P)).map g).f n) ≫
+            (((TrightCochain ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).map g).f n) ≫
           (baseChange_tensor_isoX.{u, u, v} φ P L' n).hom) =
       (ModuleCat.restrictScalars.{max u v} φ).map
           (GradedObject.Monoidal.ιTensorObj L.X
-            ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
         ((baseChange_tensor_isoX.{u, u, v} φ P L n).hom ≫
-          ((TrightCochain P).map ((restrictScalarsLarge.{v, u, u} φ).map g)).f n) := by
+          ((TrightCochain P).map ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).map g)).f n) := by
   let : MonoidalCategoryStruct (ModuleCat.{max u v} A) :=
     ModuleCat.liftedModuleMonoidalStruct.{u, v}
   let : MonoidalCategory (ModuleCat.{max u v} A) :=
@@ -173,37 +174,37 @@ lemma baseChange_tensor_isoX_naturality_left (φ : A →+* B)
   let : MonoidalCategory (ModuleCat.{max u v} B) :=
     ModuleCat.liftedModuleMonoidal.{u, v}
   have hι : GradedObject.Monoidal.ιTensorObj L.X
-          ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h ≫
-        ((TrightCochain ((extendScalarsLarge.{v, u, u} φ).obj P)).map g).f n =
-      (g.f i ▷ ((extendScalarsLarge.{v, u, u} φ).obj P).X j) ≫
+          ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h ≫
+        ((TrightCochain ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).map g).f n =
+      (g.f i ▷ ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X j) ≫
         GradedObject.Monoidal.ιTensorObj L'.X
-          ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h :=
+          ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h :=
     ι_trightCochain_map _ g i j n h
   have hι2 : GradedObject.Monoidal.ιTensorObj
-          ((restrictScalarsLarge.{v, u, u} φ).obj L).X P.X i j n h ≫
-        ((TrightCochain P).map ((restrictScalarsLarge.{v, u, u} φ).map g)).f n =
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L).X P.X i j n h ≫
+        ((TrightCochain P).map ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).map g)).f n =
       ((ModuleCat.restrictScalars.{max u v} φ).map (g.f i) ▷ P.X j) ≫
         GradedObject.Monoidal.ιTensorObj
-          ((restrictScalarsLarge.{v, u, u} φ).obj L').X P.X i j n h :=
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L').X P.X i j n h :=
     ι_trightCochain_map P _ i j n h
   have hXL : (ModuleCat.restrictScalars.{max u v} φ).map
           (GradedObject.Monoidal.ιTensorObj L.X
-            ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
         (baseChange_tensor_isoX.{u, u, v} φ P L n).hom =
       (projectionFormulaIso.{u, u, v} φ (L.X i) (P.X j)).hom ≫
         GradedObject.Monoidal.ιTensorObj
-          ((restrictScalarsLarge.{v, u, u} φ).obj L).X P.X i j n h :=
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L).X P.X i j n h :=
     baseChange_tensor_isoX_hom_ι.{u, u, v} φ P L n i j h
   have hXL' : (ModuleCat.restrictScalars.{max u v} φ).map
           (GradedObject.Monoidal.ιTensorObj L'.X
-            ((extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X i j n h) ≫
         (baseChange_tensor_isoX.{u, u, v} φ P L' n).hom =
       (projectionFormulaIso.{u, u, v} φ (L'.X i) (P.X j)).hom ≫
         GradedObject.Monoidal.ιTensorObj
-          ((restrictScalarsLarge.{v, u, u} φ).obj L').X P.X i j n h :=
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L').X P.X i j n h :=
     baseChange_tensor_isoX_hom_ι.{u, u, v} φ P L' n i j h
   have hnat : (ModuleCat.restrictScalars.{max u v} φ).map
-          (g.f i ▷ ((extendScalarsLarge.{v, u, u} φ).obj P).X j) ≫
+          (g.f i ▷ ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X j) ≫
         (projectionFormulaIso.{u, u, v} φ (L'.X i) (P.X j)).hom =
       (projectionFormulaIso.{u, u, v} φ (L.X i) (P.X j)).hom ≫
         ((ModuleCat.restrictScalars.{max u v} φ).map (g.f i) ▷ P.X j) :=
@@ -217,15 +218,15 @@ homomorphism `φ : A →+* B` and a complex `P` of `A`-modules, the underlying c
 `A`-modules of `L ⊗_B (P ⊗_A B)` is `L ⊗_A P`, naturally in the complex `L` of `B`-modules. -/
 noncomputable def chainProjNatIso (φ : A →+* B)
     (P : CochainComplex (ModuleCat.{max u v} A) ℤ) :
-    tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P) ⋙
-        restrictScalarsLarge.{v, u, u} φ ≅
-      restrictScalarsLarge.{v, u, u} φ ⋙ tensorRightLarge.{u, v} P :=
+    Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P) ⋙
+        Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ ≅
+      Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ ⋙ Stacks.CochainComplex.tensorRightLarge.{u, v} P :=
   NatIso.ofComponents (fun L => baseChange_tensor_iso.{u, u, v} φ P L) (by
     intro L L' g
     ext n : 1
     let p : ℤ × ℤ → ℤ := fun x => x.1 + x.2
     let Z := ((GradedObject.mapBifunctor (curriedTensor (ModuleCat.{max u v} B)) ℤ ℤ).obj
-      L.X).obj ((extendScalarsLarge.{v, u, u} φ).obj P).X
+      L.X).obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P).X
     apply (isColimitOfPreserves (ModuleCat.restrictScalars.{max u v} φ)
       (Z.isColimitCofanMapObj p n)).hom_ext
     rintro ⟨⟨i, j⟩, (h : i + j = n)⟩
@@ -376,7 +377,7 @@ product of complexes. -/
 noncomputable def derivedTensorRightNatIso (R : Type u) [CommRing R]
     (N : CochainComplex (ModuleCat.{max u v} R) ℤ) (hN : CochainComplex.KFlat.{u, v} N) :
     DerivedCategory.Q ⋙ tensorRightDerived.{u, v} R (DerivedCategory.Q.obj N) ≅
-      tensorRightLarge.{u, v} N ⋙ DerivedCategory.Q :=
+      Stacks.CochainComplex.tensorRightLarge.{u, v} N ⋙ DerivedCategory.Q :=
   NatIso.ofComponents (fun X => derivedTensor_comparison.{u, v} R X N hN)
     (fun f => derivedTensor_comparison_naturality_left.{u, v} R f N hN)
 
@@ -384,7 +385,7 @@ noncomputable def derivedTensorRightNatIso (R : Type u) [CommRing R]
 [Stacks, Tag 06Y1]. -/
 lemma isKFlat_extendScalarsLarge (φ : A →+* B)
     (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : IsKFlat.{u, v} P) :
-    IsKFlat.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P) :=
+    IsKFlat.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P) :=
   CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{u, u, v} φ P hP
 
 /-- **The projection formula on complexes of `B`-modules, at a K-flat `P`.** The five
@@ -393,7 +394,7 @@ each of them is natural with no K-flatness hypothesis on that variable. -/
 noncomputable def derivedProjKFlatChain (φ : A →+* B)
     (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : IsKFlat.{u, v} P) :
     DerivedCategory.Q ⋙ (tensorRightDerived.{u, v} B
-          (DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P)) ⋙
+          (DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)) ⋙
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory) ≅
       DerivedCategory.Q ⋙ ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory ⋙
         tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)) :=
@@ -420,24 +421,24 @@ lemma derivedProjKFlatChain_hom_app (φ : A →+* B)
     (L : CochainComplex (ModuleCat.{max u v} B) ℤ) :
     (derivedProjKFlatChain.{u, v} φ P hP).hom.app L =
       (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
-          (derivedTensor_comparison.{u, v} B L ((extendScalarsLarge.{v, u, u} φ).obj P)
+          (derivedTensor_comparison.{u, v} B L ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)
             (isKFlat_extendScalarsLarge.{u, v} φ P hP)).hom ≫
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
-            ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
+            ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
           DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, v} φ P L).hom ≫
             (derivedTensor_comparison.{u, v} A
-              ((restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
+              ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
               (tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)).map
                 ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app L) := by
   have h : (derivedProjKFlatChain.{u, v} φ P hP).hom.app L =
       𝟙 _ ≫ (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
-          (derivedTensor_comparison.{u, v} B L ((extendScalarsLarge.{v, u, u} φ).obj P)
+          (derivedTensor_comparison.{u, v} B L ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)
             (isKFlat_extendScalarsLarge.{u, v} φ P hP)).hom ≫
         𝟙 _ ≫ (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
-            ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
+            ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
           𝟙 _ ≫ DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, v} φ P L).hom ≫
             𝟙 _ ≫ (derivedTensor_comparison.{u, v} A
-              ((restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
+              ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
               𝟙 _ ≫ (tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P)).map
                 ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app L) ≫
                 𝟙 _ := rfl
@@ -455,11 +456,11 @@ lemma derivedProjKFlatChain_naturality (φ : A →+* B)
     (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
           ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} B).tensor.map
             (X := (DerivedCategory.Q.obj L,
-              DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P)))
+              DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)))
             (Y := (DerivedCategory.Q.obj L,
-              DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P')))
+              DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P')))
             (𝟙 (DerivedCategory.Q.obj L),
-              DerivedCategory.Q.map ((extendScalarsLarge.{v, u, u} φ).map f))) ≫
+              DerivedCategory.Q.map ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f))) ≫
         (derivedProjKFlatChain.{u, v} φ P' hP').hom.app L =
       (derivedProjKFlatChain.{u, v} φ P hP).hom.app L ≫
         (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} A).tensor.map
@@ -473,72 +474,72 @@ lemma derivedProjKFlatChain_naturality (φ : A →+* B)
   have h1 : (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
           ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} B).tensor.map
             (X := (DerivedCategory.Q.obj L,
-              DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P)))
+              DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)))
             (Y := (DerivedCategory.Q.obj L,
-              DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P')))
+              DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P')))
             (𝟙 (DerivedCategory.Q.obj L),
-              DerivedCategory.Q.map ((extendScalarsLarge.{v, u, u} φ).map f))) ≫
+              DerivedCategory.Q.map ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f))) ≫
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
-          (derivedTensor_comparison.{u, v} B L ((extendScalarsLarge.{v, u, u} φ).obj P')
+          (derivedTensor_comparison.{u, v} B L ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P')
             (isKFlat_extendScalarsLarge.{u, v} φ P' hP')).hom =
       (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
-          (derivedTensor_comparison.{u, v} B L ((extendScalarsLarge.{v, u, u} φ).obj P)
+          (derivedTensor_comparison.{u, v} B L ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)
             (isKFlat_extendScalarsLarge.{u, v} φ P hP)).hom ≫
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
           (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 L)
-            ((extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
             (ComplexShape.up ℤ))) := by
     rw [← Functor.map_comp, ← Functor.map_comp]
     refine congrArg (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map ?_
     have h := derivedTensor_comparison_naturality.{u, v} B (𝟙 L)
-      ((extendScalarsLarge.{v, u, u} φ).map f)
+      ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f)
       (isKFlat_extendScalarsLarge.{u, v} φ P hP)
       (isKFlat_extendScalarsLarge.{u, v} φ P' hP')
     simpa using h
   have h2 : (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
           (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 L)
-            ((extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
             (ComplexShape.up ℤ))) ≫
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
-          ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P')).obj L) =
+          ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P')).obj L) =
       (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
-          ((tensorRightLarge.{u, v} ((extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
-        DerivedCategory.Q.map ((restrictScalarsLarge.{v, u, u} φ).map
+          ((Stacks.CochainComplex.tensorRightLarge.{u, v} ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)).obj L) ≫
+        DerivedCategory.Q.map ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).map
           (HomologicalComplex.mapBifunctorMap (𝟙 L)
-            ((extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
             (ComplexShape.up ℤ))) :=
     (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.naturality
       (HomologicalComplex.mapBifunctorMap (𝟙 L)
-        ((extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B) (ComplexShape.up ℤ))
-  have h3 : DerivedCategory.Q.map ((restrictScalarsLarge.{v, u, u} φ).map
+        ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B) (ComplexShape.up ℤ))
+  have h3 : DerivedCategory.Q.map ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).map
           (HomologicalComplex.mapBifunctorMap (𝟙 L)
-            ((extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
+            ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f) (moduleTensor.{u, v} B)
             (ComplexShape.up ℤ))) ≫
         DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, v} φ P' L).hom =
       DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, v} φ P L).hom ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          (𝟙 ((restrictScalarsLarge.{v, u, u} φ).obj L)) f (moduleTensor.{u, v} A)
+          (𝟙 ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L)) f (moduleTensor.{u, v} A)
           (ComplexShape.up ℤ)) :=
     (DerivedCategory.Q.map_comp _ _).symm.trans
       ((congrArg DerivedCategory.Q.map
         (baseChange_tensor_iso_naturality.{u, u, v} φ f L)).trans
           (DerivedCategory.Q.map_comp _ _))
   have h4 : DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          (𝟙 ((restrictScalarsLarge.{v, u, u} φ).obj L)) f (moduleTensor.{u, v} A)
+          (𝟙 ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L)) f (moduleTensor.{u, v} A)
           (ComplexShape.up ℤ)) ≫
         (derivedTensor_comparison.{u, v} A
-          ((restrictScalarsLarge.{v, u, u} φ).obj L) P' hP').inv =
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P' hP').inv =
       (derivedTensor_comparison.{u, v} A
-          ((restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
+          ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L) P hP).inv ≫
         (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} A).tensor.map
-          (X := (DerivedCategory.Q.obj ((restrictScalarsLarge.{v, u, u} φ).obj L),
+          (X := (DerivedCategory.Q.obj ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L),
             DerivedCategory.Q.obj P))
-          (Y := (DerivedCategory.Q.obj ((restrictScalarsLarge.{v, u, u} φ).obj L),
+          (Y := (DerivedCategory.Q.obj ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L),
             DerivedCategory.Q.obj P'))
-          (𝟙 (DerivedCategory.Q.obj ((restrictScalarsLarge.{v, u, u} φ).obj L)),
+          (𝟙 (DerivedCategory.Q.obj ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L)),
             DerivedCategory.Q.map f) := by
     have h := derivedTensor_comparison_naturality.{u, v} A
-      (𝟙 ((restrictScalarsLarge.{v, u, u} φ).obj L)) f hP hP'
+      (𝟙 ((Stacks.CochainComplex.restrictScalarsLarge.{v, u, u} φ).obj L)) f hP hP'
     rw [CategoryTheory.Functor.map_id] at h
     rw [Iso.comp_inv_eq, Category.assoc, h, Iso.inv_hom_id_assoc]
   have h5 := (((Functor.curry.obj (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v,
@@ -552,7 +553,7 @@ scalars carries `- ⊗_B^L (P ⊗_A B)` to `- ⊗_A^L P`. -/
 noncomputable def derivedProjKFlat (φ : A →+* B)
     (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : IsKFlat.{u, v} P) :
     tensorRightDerived.{u, v} B
-          (DerivedCategory.Q.obj ((extendScalarsLarge.{v, u, u} φ).obj P)) ⋙
+          (DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).obj P)) ⋙
         (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory ≅
       (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory ⋙
         tensorRightDerived.{u, v} A (DerivedCategory.Q.obj P) :=
@@ -578,7 +579,7 @@ lemma derivedProjKFlat_naturality (φ : A →+* B)
     Functor.whiskerRight
           ((Functor.curry.obj (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v,
               max u v + 1} B).tensor).flip.map
-            (DerivedCategory.Q.map ((extendScalarsLarge.{v, u, u} φ).map f)))
+            (DerivedCategory.Q.map ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f)))
           (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory ≫
         (derivedProjKFlat.{u, v} φ P' hP').hom =
       (derivedProjKFlat.{u, v} φ P hP).hom ≫
@@ -667,13 +668,13 @@ lemma derivedProjKFlatRep_naturality (φ : A →+* B)
   have s₁ : iStar.map (CX.map (E.functor.map (DerivedCategory.Q.map f))) ≫
         iStar.map (CX.map (E.comparison.app P')) =
       iStar.map (CX.map (E.comparison.app P)) ≫
-        iStar.map (CX.map (DerivedCategory.Q.map ((extendScalarsLarge.{v, u, u} φ).map f))) :=
+        iStar.map (CX.map (DerivedCategory.Q.map ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f))) :=
     (iStar.map_comp _ _).symm.trans
       ((congrArg iStar.map (CX.map_comp _ _).symm).trans
         ((congrArg (fun g => iStar.map (CX.map g)) (E.comparison.naturality f)).trans
           ((congrArg iStar.map (CX.map_comp _ _)).trans (iStar.map_comp _ _))))
   have s₂ := u.hom.naturality
-    (CX.map (DerivedCategory.Q.map ((extendScalarsLarge.{v, u, u} φ).map f)))
+    (CX.map (DerivedCategory.Q.map ((Stacks.CochainComplex.extendScalarsLarge.{v, u, u} φ).map f)))
   have s₃ := NatTrans.congr_app (derivedProjKFlat_naturality.{u, v} φ f hP hP') X
   have s₄ := (((Functor.curry.obj (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v,
     max u v + 1} A).tensor).flip.map (DerivedCategory.Q.map f)).naturality (u.inv.app X)).symm
@@ -812,3 +813,4 @@ end Dualizing.ProjectionFormula
 
 
 end
+end Stacks

@@ -580,7 +580,7 @@ theorem exists_le_mem_support [IsLocallyNoetherian X]
     exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) (by trivial)
   have : IsAffine W.toScheme := hWaff
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hWaff.isCompact
-  have : IsNoetherian W.toScheme := (isNoetherian_iff W.toScheme).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsNoetherian W.toScheme := (AlgebraicGeometry.isNoetherian_iff W.toScheme).2 ⟨inferInstance, inferInstance⟩
   have hUS : U ≤ p.support := p.le_support p.base_mem
   have hrange : Set.range ((W.ι ⁻¹ᵁ p.support).ι ≫ W.ι).base
       = Set.range (p.support ⊓ W : X.Opens).ι.base := by
@@ -606,7 +606,7 @@ theorem exists_le_mem_support [IsLocallyNoetherian X]
     (W.stalkIso y).commRingCatIsoToRingEquiv.toMulEquiv.symm.uniqueFactorizationMonoid
       (hUFD _ fun h => hy (hUS h))
   obtain ⟨M, hM, ⟨eM⟩⟩ :=
-    exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization (W := W.toScheme)
+    AlgebraicGeometry.exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization (W := W.toScheme)
       (W.ι ⁻¹ᵁ p.support) (p.glued.restrict ((W.ι ⁻¹ᵁ p.support).ι ≫ W.ι)) hUFDW
   have hA : AlgebraicGeometry.SheafOfModules.IsInvertible W.toScheme.sheaf.obj
       W.toScheme.ringCatSheaf.property
@@ -625,9 +625,9 @@ theorem exists_le_mem_support [IsLocallyNoetherian X]
     Stacks.UFDExtensionGlobal.restrictIsoCongr hfac' e₁
   have hVnew : ∀ c ∈ p.charts, c.opn ≠ W := fun c hc h => hx (p.le_support hc (h ▸ hxW))
   refine ⟨p.insertChart W ((Scheme.Modules.pushforward W.ι).obj M)
-    (fun Z hZW hZS => localAppEquiv ψ Z (le_inf hZS hZW)) ?_ hVnew hA, ?_, ?_⟩
+    (fun Z hZW hZS => AlgebraicGeometry.localAppEquiv ψ Z (le_inf hZS hZW)) ?_ hVnew hA, ?_, ?_⟩
   · intro Z Z' hZW hZS hZ'Z s
-    exact (localAppFun_naturality ψ.hom (le_inf hZS hZW)
+    exact (AlgebraicGeometry.localAppFun_naturality ψ.hom (le_inf hZS hZW)
       (le_inf (hZ'Z.trans hZS) (hZ'Z.trans hZW)) (homOfLE hZ'Z) s).symm
   · exact p.le_insertChart W _ _ _ hVnew hA
   · exact Sys.le_support _ (p.mem_insertChart W _ _ _ hVnew hA) hxW
@@ -674,13 +674,13 @@ subscheme, and let `L` be an invertible `𝒪_U`-module. If the local ring `𝒪
 factorization domain at every point `x` outside `U`, then `L` is the restriction of an invertible
 `𝒪_X`-module. -/
 @[stacks 0BD9 "the locally Noetherian case, i.e. the tag itself"]
-theorem exists_isInvertible_pullback_iso_of_isLocallyNoetherian {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isInvertible_pullback_iso_of_isLocallyNoetherian {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens) (L : U.toScheme.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property L]
     (hUFD : ∀ x : X, x ∉ U → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     ∃ L' : X.Modules,
-      AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
+      Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
         Nonempty (L ≅ (Scheme.Modules.pullback U.ι).obj L') := by
   have c : ((Scheme.Modules.pushforward U.ι).obj L).restrict U.ι ≅ L :=
     (Scheme.Modules.restrictFunctorAdjCounitIso U.ι).app L

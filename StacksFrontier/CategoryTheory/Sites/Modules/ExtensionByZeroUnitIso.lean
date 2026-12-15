@@ -30,7 +30,7 @@ is an isomorphism, and by the adjoint-triple argument so is the unit `G ⟶ j^* 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules.ExtensionByZero
 

@@ -46,11 +46,13 @@ morphism of the sheafifications is the image of the morphism of presentations un
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits DirectSum
 
 universe w t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -66,14 +68,14 @@ noncomputable def coeffPresAddHom (g : ∀ k : ℤ, X k ⟶ Y k) (n : ℤ) (U : 
     coeffSections S X n U →+ coeffSections S Y n U :=
   _root_.DirectSum.toAddMonoid fun p =>
     (_root_.DirectSum.of (fun q : S.Index U => ((Y (n - q.1)).val.obj U : Type a))
-      p).comp (homSections (g (n - p.1)) U)
+      p).comp (Root.SheafOfModules.homSections (g (n - p.1)) U)
 
 /-- The map `coeffPresAddHom S g n U` sends the section `x` in the summand indexed by `s` of
 degree `i` to `homSections (g (n - i)) U x` in the same summand. -/
 @[simp] theorem coeffPresAddHom_coeffOf (g : ∀ k : ℤ, X k ⟶ Y k) (n : ℤ) (U : Cᵒᵖ) (i : ℤ)
     (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) (x : (X (n - i)).val.obj U) :
     coeffPresAddHom S g n U (coeffOf S X n U i s hs x) =
-      coeffOf S Y n U i s hs (homSections (g (n - i)) U x) :=
+      coeffOf S Y n U i s hs (Root.SheafOfModules.homSections (g (n - i)) U x) :=
   _root_.DirectSum.toAddMonoid_of _ _ _
 
 /-- The map `coeffPresAddHom S g n U` is `R(U)`-linear. -/
@@ -169,3 +171,4 @@ theorem coeffPieceMap_comp (g : ∀ k : ℤ, X k ⟶ Y k) (h : ∀ k : ℤ, Y k 
 end Sheafify
 
 end SheafOfModules
+end Stacks

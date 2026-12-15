@@ -11,12 +11,14 @@ import StacksCore.Tactic.StacksAttribute
 # Wedderburn-Artin theorem for artinian simple rings
 -/
 
+namespace Stacks
 add_to_stacks 0747 IsSimpleRing.exists_algEquiv_matrix_divisionRing
 add_to_stacks 074E "(1), uniqueness" IsSimpleRing.nonempty_linearEquiv_of_isSimpleModule
 
 @[expose] public section
 
 namespace IsSimpleRing
+open scoped _root_.IsSimpleRing
 
 universe u v w
 
@@ -64,11 +66,13 @@ theorem wedderburn_artin_common_divisionring {n m : ℕ} [NeZero n] [NeZero m]
   have : Module.Finite k (Matrix (Fin m) (Fin m) B) := .equiv e.toLinearEquiv
   have : Module.Finite k B := Module.finite_of_matrix (Fin m) (Fin m)
   have : IsArtinianRing B := .of_finite k B
-  obtain ⟨p, hp, D, _, _, ⟨wdbA⟩⟩ := exists_algEquiv_matrix_divisionRing k (R := A)
-  obtain ⟨q, hq, D', _, _, ⟨wdbB⟩⟩ := exists_algEquiv_matrix_divisionRing k (R := B)
+  obtain ⟨p, hp, D, _, _, ⟨wdbA⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing k (R := A)
+  obtain ⟨q, hq, D', _, _, ⟨wdbB⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing k (R := B)
   obtain ⟨isoD⟩ := wedderburn_artin_divisionring_unique k (Matrix (Fin n) (Fin n) A)
     (wdbA.mapMatrix.trans <| Matrix.compFinAlgEquiv n p D k)
     (e.trans <| wdbB.mapMatrix.trans <| Matrix.compFinAlgEquiv m q D' k)
   exact ⟨D, _, _, p, q, hp, hq, ⟨wdbA⟩, ⟨wdbB.trans isoD.symm.mapMatrix⟩⟩
 
 end IsSimpleRing
+end
+end Stacks

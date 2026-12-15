@@ -71,7 +71,7 @@ variable {C : Type u} [Category.{v} C]
 /-- An isomorphism of simplicial objects is a homotopy equivalence: its inverse is a homotopy
 inverse on the nose, no homotopy being needed. -/
 lemma homotopyEquivalences_of_iso {X Y : SimplicialObject (Type v)} (e : X ≅ Y) :
-    SimplicialObject.homotopyEquivalences (Type v) e.hom :=
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) e.hom :=
   ⟨e.inv, by rw [e.hom_inv_id]; exact Relation.EqvGen.refl _,
     by rw [e.inv_hom_id]; exact Relation.EqvGen.refl _⟩
 

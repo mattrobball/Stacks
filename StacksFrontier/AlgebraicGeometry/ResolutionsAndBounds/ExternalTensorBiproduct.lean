@@ -37,27 +37,29 @@ along `Finite.equivFin` with no transport of morphisms.
 * [Stacks Project, Tag 0FZ0](https://stacks.math.columbia.edu/tag/0FZ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe u v
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A zero module on a scheme is finite locally free.** -/
-theorem isFiniteLocallyFree_zero (Z : Scheme.{u}) :
+theorem isFiniteLocallyFree_zero (Z : AlgebraicGeometry.Scheme.{u}) :
     SheafOfModules.IsFiniteLocallyFree (R := Z.ringCatSheaf) (0 : Z.Modules) :=
   Stacks.Perfect.BoundedLocallyFreeComplexes.finiteLocallyFree_of_isZero Z 0 (isZero_zero _)
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **Finitely many morphisms out of external tensor products of finite locally free modules
 factor through a single one.** For a family indexed by `Fin k`; the module on `X` is the
 biproduct of the `k` modules on `X` and likewise on `Y`. -/
-theorem exists_factor_externalTensorProduct_fin (F : (pullback f g).Modules) :
+theorem exists_factor_externalTensorProduct_fin (F : (Limits.pullback f g).Modules) :
     ∀ (k : ℕ) (E : Fin k → X.Modules) (G : Fin k → Y.Modules),
       (∀ l, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E l)) →
       (∀ l, SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) (G l)) →
@@ -96,7 +98,7 @@ theorem exists_factor_externalTensorProduct_fin (F : (pullback f g).Modules) :
 
 /-- **Finitely many morphisms out of external tensor products of finite locally free modules
 factor through a single one**, for a family indexed by an arbitrary finite type. -/
-theorem exists_factor_externalTensorProduct (F : (pullback f g).Modules)
+theorem exists_factor_externalTensorProduct (F : (Limits.pullback f g).Modules)
     {Λ : Type v} [Finite Λ] (E : Λ → X.Modules) (G : Λ → Y.Modules)
     (hE : ∀ l, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E l))
     (hG : ∀ l, SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) (G l))
@@ -122,3 +124,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

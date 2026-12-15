@@ -132,102 +132,102 @@ end Stacks.Sites.CocontinuousExchange
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : Scheme.{u}} {T : Stacks.AlgebraicGeometry.BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   (a : U ⟶ (SimplicialObject.const T.Spaces).obj X)
 
 /-- The structure sheaf `𝒪_{big,total}` of `(Spaces/U)_{fppf,total}`, `V/U_n ↦ Γ(V, 𝒪_V)`: the
 restriction of the big structure sheaf `𝒪_{big}` of `X` along `V/U_n ↦ V/X`. -/
-def bigFppfTotalStructureSheaf :
-    Sheaf (SimplicialOver.totalTopology T.topology U) CommRingCat.{u + 1} :=
-  ((SimplicialOver.augmentationFunctor U a).sheafPushforwardContinuous CommRingCat.{u + 1}
-    (SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X)).obj
-    (BigFppfSpaceSite.structureSheaf T X)
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureSheaf :
+    Sheaf (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) CommRingCat.{u + 1} :=
+  ((Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a).sheafPushforwardContinuous CommRingCat.{u + 1}
+    (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)).obj
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.structureSheaf T X)
 
 /-- The ringed topos `(Sh((Spaces/U)_{fppf,total}), 𝒪_{big,total})`. -/
-abbrev bigFppfTotalRingedTopos : RingedSite :=
-  (SimplicialOver.situation T.topology U).totalRingedTopos (bigFppfTotalStructureSheaf a)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos : Stacks.AlgebraicGeometry.RingedSite :=
+  (Stacks.CategoryTheory.SimplicialOver.situation T.topology U).totalRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureSheaf a)
 
 /-- The morphism of topoi `a_{fppf} : Sh((Spaces/U)_{fppf,total}) ⟶ Sh((Spaces/X)_fppf)` of the
 continuous and cocontinuous functor `V/U_n ↦ V/X`: its inverse image is restriction. -/
-def bigFppfAugmentationToposHom :
-    MorphismOfTopoi (Sheaf (SimplicialOver.totalTopology T.topology U) (Type (u + 1)))
-      (Sheaf (BigFppfSpaceOver.topology T X) (Type (u + 1))) :=
-  Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1}
-    (SimplicialOver.augmentationFunctor U a) _ _
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom :
+    Stacks.MorphismOfTopoi (Sheaf (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) (Type (u + 1)))
+      (Sheaf (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X) (Type (u + 1))) :=
+  Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1}
+    (Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a) _ _
 
 /-- The morphism of topoi `a_{fppf}` above is the augmentation of Stacks 09WL: the two have the
 same direct image. -/
-theorem bigFppfAugmentationToposHom_pushforward :
-    (bigFppfAugmentationToposHom a).pushforward =
-      (SimplicialOver.augmentationMorphismOfTopoi T.topology U a).pushforward :=
-  (SimplicialOver.augmentationMorphismOfTopoi_pushforward T.topology U a).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom_pushforward :
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a).pushforward =
+      (Stacks.CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi T.topology U a).pushforward :=
+  (Stacks.CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi_pushforward T.topology U a).symm
 
 /-- **The ringed augmentation `a_{fppf} : (Sh((Spaces/U)_{fppf,total}), 𝒪_{big,total}) ⟶
 (Sh((Spaces/X)_fppf), 𝒪_{big})`** of Stacks 0D9X: `𝒪_{big,total} = a_{fppf}⁻¹𝒪_{big}`. -/
-def bigFppfAugmentationRingedHom :
-    RingedToposHom (bigFppfTotalRingedTopos a) (BigFppfSpaceSite.bigFppfRingedTopos T X) :=
-  RingedToposHom.ofInverseImageIso (X := bigFppfTotalRingedTopos a)
-    (Y := BigFppfSpaceSite.bigFppfRingedTopos T X) (bigFppfAugmentationToposHom a)
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationRingedHom :
+    Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedTopos T X) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a)
+    (Y := Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedTopos T X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a)
     (Stacks.Sheaves.ToposPullback.restrictionCommRingIso
-      (SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X)
-      (SimplicialOver.augmentationFunctor U a) (BigFppfSpaceSite.structureSheaf T X))
+      (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)
+      (Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.structureSheaf T X))
 
 /-- The functor `V/U_n ↦ V/U_n ↦ V/X` does not change the underlying morphism. -/
-theorem augmentationFunctor_map_toBigFppfTotal_left
-    {V W : SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U} (g : V ⟶ W) :
-    ((SimplicialOver.augmentationFunctor U a).map ((toBigFppfTotal U).map g)).left = g.hom :=
-  (SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
-      ((toBigFppfTotal U).map g)).trans
-    (toBigFppfTotal_map_fiber_left U g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationFunctor_map_toBigFppfTotal_left
+    {V W : Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U} (g : V ⟶ W) :
+    ((Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a).map ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal U).map g)).left = g.hom :=
+  (Stacks.CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal U).map g)).trans
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal_map_fiber_left U g)
 
 /-- The structure sheaf `𝒪_U` of `U_{spaces,étale}` is the restriction of `𝒪_{big,total}` along
 `u`: both assign to `V/U_n` the ring `Γ(V, 𝒪_V)`. -/
-def bigFppfTotalStructureIso :
-    structureSheaf U ≅
-      ((toBigFppfTotal U).sheafPushforwardContinuous CommRingCat.{u + 1} (topology U)
-        (SimplicialOver.totalTopology T.topology U)).obj (bigFppfTotalStructureSheaf a) :=
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureIso :
+    Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.structureSheaf U ≅
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal U).sheafPushforwardContinuous CommRingCat.{u + 1} (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.topology U)
+        (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U)).obj (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureSheaf a) :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun {V W} g ↦ by
-    change (Space.globalFunctionsPresheaf T.schemeSite S T.scheme_mem).map g.unop.hom.op ≫ 𝟙 _ =
-      𝟙 _ ≫ (Space.globalFunctionsPresheaf T.schemeSite S T.scheme_mem).map
-        ((SimplicialOver.augmentationFunctor U a).map ((toBigFppfTotal U).map g.unop)).left.op
-    rw [Category.comp_id, Category.id_comp, augmentationFunctor_map_toBigFppfTotal_left]
+    change (Stacks.AlgebraicGeometry.Space.globalFunctionsPresheaf T.schemeSite S T.scheme_mem).map g.unop.hom.op ≫ 𝟙 _ =
+      𝟙 _ ≫ (Stacks.AlgebraicGeometry.Space.globalFunctionsPresheaf T.schemeSite S T.scheme_mem).map
+        ((Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a).map ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal U).map g.unop)).left.op
+    rw [Category.comp_id, Category.id_comp, Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationFunctor_map_toBigFppfTotal_left]
     rfl))
 
 /-- **The morphism of ringed topoi `h : (Sh((Spaces/U)_{fppf,total}), 𝒪_{big,total}) ⟶
 (Sh(U_{spaces,étale}), 𝒪_U)`** of Stacks 0DHC: the morphism of topoi of `u`, with the
 identification `𝒪_U = h_*𝒪_{big,total}` as structure map. -/
-def bigFppfTotalRingedHom : RingedToposHom (bigFppfTotalRingedTopos a) (ringedTopos U) where
-  toToposHom := bigFppfTotalToposHom U
-  fSharp := (bigFppfTotalStructureIso a ≪≫
-    (Stacks.Sheaves.ToposPullback.restrictionCommRingIso (topology U)
-      (SimplicialOver.totalTopology T.topology U) (toBigFppfTotal U)
-      (bigFppfTotalStructureSheaf a)).symm).hom
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedHom : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos U) where
+  toToposHom := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalToposHom U
+  fSharp := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureIso a ≪≫
+    (Stacks.Sheaves.ToposPullback.restrictionCommRingIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.topology U)
+      (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.toBigFppfTotal U)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalStructureSheaf a)).symm).hom
 
 section TwoIso
 
-open RingedToposHom Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom Stacks.Sheaves.ToposPushforward
 
 /-- The structure map of `a_{fppf}` is the unit of the adjunction `a_{fppf}⁻¹ ⊣ a_{fppf,*}`. -/
-theorem forgetFSharp_bigFppfAugmentationRingedHom :
-    forgetFSharp (bigFppfAugmentationRingedHom a) =
-      (bigFppfAugmentationToposHom a).adj.unit.app
-        ((BigFppfSpaceSite.bigFppfRingedTopos T X).forgetRing.obj
-          (BigFppfSpaceSite.structureSheaf T X)) := by
-  refine (forget_map_commRingImageAdjunction_homEquiv (bigFppfAugmentationToposHom a) _ _ _).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.forgetFSharp_bigFppfAugmentationRingedHom :
+    forgetFSharp (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationRingedHom a) =
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a).adj.unit.app
+        ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedTopos T X).forgetRing.obj
+          (Stacks.AlgebraicGeometry.BigFppfSpaceSite.structureSheaf T X)) := by
+  refine (forget_map_commRingImageAdjunction_homEquiv (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a) _ _ _).trans
     ?_
-  exact (congrArg ((bigFppfAugmentationToposHom a).adj.homEquiv _ _)
+  exact (congrArg ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a).adj.homEquiv _ _)
       (Stacks.Sheaves.ToposPullback.restrictionCommRingIso_hom_forget
-        (SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X)
-        (SimplicialOver.augmentationFunctor U a) (BigFppfSpaceSite.structureSheaf T X))).trans
-    (((bigFppfAugmentationToposHom a).adj.homEquiv_unit _ _ _).trans
-      ((whisker_eq _ ((bigFppfAugmentationToposHom a).pushforward.map_id _)).trans
+        (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U) (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)
+        (Stacks.CategoryTheory.SimplicialOver.augmentationFunctor U a) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.structureSheaf T X))).trans
+    (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a).adj.homEquiv_unit _ _ _).trans
+      ((whisker_eq _ ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationToposHom a).pushforward.map_id _)).trans
         (Category.comp_id _)))
 
 /-- At a sheaf `F` on `(Spaces/U)_{fppf,total}`, the inverse of the exchange isomorphism
 `bigFppfExchangeIso a` is the base change transformation of the square `bigFppfTwoSquare a`. -/
-theorem bigFppfExchangeIso_inv_app_hom (F : Sheaf (SimplicialOver.totalTopology T.topology U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfExchangeIso_inv_app_hom (F : Sheaf (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U)
       (Type (u + 1))) :
-    ((bigFppfExchangeIso a).inv.app F).hom = (bigFppfTwoSquare a).op.ranBaseChange.app F.obj :=
+    ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfExchangeIso a).inv.app F).hom = (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTwoSquare a).op.ranBaseChange.app F.obj :=
   Stacks.Sites.CocontinuousExchange.sheafIsoOfTwoSquare_inv_app_hom_andMorphismsTwoSquare
     _ _ _ _ _ _ F
 
@@ -243,44 +243,44 @@ commutes: `a ∘ h ≅ h_{-1} ∘ a_{fppf}` as morphisms of ringed topoi. Here `
 ringed topoi of `u : V/U_n ↦ V/U_n` with `h_*𝒪_{big,total} = 𝒪_U`, `a_{fppf}` the ringed
 augmentation with `a_{fppf}⁻¹𝒪_{big} = 𝒪_{big,total}`, `a` the ringed augmentation of Stacks
 0DE7 and `h_{-1} = a_X` the morphism of Stacks 0DGM. -/
-def bigFppfAugmentationSquareTwoIso :
-    TwoIso (A := bigFppfTotalRingedTopos a)
-      (B := spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
-      (RingedToposHom.comp (X := bigFppfTotalRingedTopos a) (Y := ringedTopos U)
-        (Z := spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
-        (augmentationRingedToposHom a) (bigFppfTotalRingedHom a))
-      (RingedToposHom.comp (X := bigFppfTotalRingedTopos a)
-        (Y := BigFppfSpaceSite.bigFppfRingedTopos T X)
-        (Z := spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
-        (BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X) (bigFppfAugmentationRingedHom a)) where
-  e := bigFppfExchangeIso a
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationSquareTwoIso :
+    TwoIso (A := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a)
+      (B := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
+      (comp (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos U)
+        (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedHom a))
+      (comp (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a)
+        (Y := Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedTopos T X)
+        (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
+        (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationRingedHom a)) where
+  e := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfExchangeIso a
   commutes := by
-    have ha : forgetFSharp (augmentationRingedToposHom a) =
-        forgetFSharp (constRingedToposHom X) ≫ (constRingedToposHom X).toToposHom.pushforward.map
-          (forgetFSharp (ringedToposHom a)) :=
+    have ha : forgetFSharp (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) =
+        forgetFSharp (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.constRingedToposHom X) ≫ (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.constRingedToposHom X).toToposHom.pushforward.map
+          (forgetFSharp (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedToposHom a)) :=
       forgetFSharp_comp.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1} _ _
     refine (eq_whisker (forgetFSharp_comp.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1,
-      u + 1, u + 1} (augmentationRingedToposHom a) (bigFppfTotalRingedHom a)) _).trans
+      u + 1, u + 1} (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedHom a)) _).trans
       (Eq.trans ?_ (forgetFSharp_comp.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1,
-        u + 1} (BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X)
-          (bigFppfAugmentationRingedHom a)).symm)
-    rw [ha, forgetFSharp_constRingedToposHom, forgetFSharp_bigFppfAugmentationRingedHom]
-    refine (Iso.eq_comp_inv ((bigFppfExchangeIso a).app
-      ((bigFppfTotalRingedTopos a).forgetRing.obj (bigFppfTotalRingedTopos a).O))).mp ?_
+        u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationRingedHom a)).symm)
+    rw [ha, Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.forgetFSharp_constRingedToposHom, Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.forgetFSharp_bigFppfAugmentationRingedHom]
+    refine (Iso.eq_comp_inv ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfExchangeIso a).app
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a).forgetRing.obj (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedTopos a).O))).mp ?_
     refine (Category.assoc _ _ _).trans ((whisker_eq _
-      ((constRingedToposHom X).toToposHom.pushforward.map_comp _ _).symm).trans ?_)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.constRingedToposHom X).toToposHom.pushforward.map_comp _ _).symm).trans ?_)
     have key := Stacks.Sites.CocontinuousExchange.sheafIso_unit_eq_simplicialSmallEtaleBigFppfRinged
-      (bigFppfTwoSquare a)
-      (topology ((SimplicialObject.const T.Spaces).obj X))
-      (SimplicialOver.totalTopology T.topology U)
-      (SpacesEtale.topology T.schemeSite S T.scheme_mem X) (BigFppfSpaceOver.topology T X)
-      (OD' := (spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X).forgetRing.obj
-        (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X))
-      (OD := (BigFppfSpaceSite.bigFppfRingedTopos T X).forgetRing.obj
-        (BigFppfSpaceSite.structureSheaf T X))
-      ((ringedToposHom a).forgetFSharp ≫ (ringedToposHom a).toToposHom.pushforward.map
-        (bigFppfTotalRingedHom a).forgetFSharp)
-      (BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X).forgetFSharp (fun V ↦
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTwoSquare a)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.topology ((SimplicialObject.const T.Spaces).obj X))
+      (Stacks.CategoryTheory.SimplicialOver.totalTopology T.topology U)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)
+      (OD' := (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X).forgetRing.obj
+        (Stacks.AlgebraicGeometry.Space.SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X))
+      (OD := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedTopos T X).forgetRing.obj
+        (Stacks.AlgebraicGeometry.BigFppfSpaceSite.structureSheaf T X))
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedToposHom a).forgetFSharp ≫ (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedToposHom a).toToposHom.pushforward.map
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfTotalRingedHom a).forgetFSharp)
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X).forgetFSharp (fun V ↦
         (Category.comp_id _).trans (Category.id_comp _).symm)
     exact key
 

@@ -38,7 +38,7 @@ the derived categories.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry
-open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatMonoidal _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂ u
 
@@ -80,13 +80,13 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [MonoidalCategory A]
 `CochainComplex.KFlatMonoidal.derivedFunctorMonoidal` are the same monoidal structure on `LF`
 when their liftings `kFlatQ ⋙ LF ≅ F ⋙ kFlatQ` have the same forward components: both are
 `CategoryTheory.Localization.Monoidal.functorMonoidalOfComp` of the K-flat localization. -/
-theorem Functor.kFlatComputedMonoidal_eq_derivedFunctorMonoidal
-    (e : kFlatQ (curriedTensor A) ⋙ LF ≅ Functor.kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
+theorem _root_.Stacks.CategoryTheory.Functor.kFlatComputedMonoidal_eq_derivedFunctorMonoidal
+    (e : kFlatQ (curriedTensor A) ⋙ LF ≅ Stacks.CategoryTheory.Functor.kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
     (e' : kFlatQ (curriedTensor A) ⋙ LF ≅
-      CochainComplex.KFlatMonoidal.kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
+      kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
     (h : ∀ P, e.hom.app P = e'.hom.app P) :
-    Functor.kFlatComputedMonoidal F hF hresA hresB LF e =
-      CochainComplex.KFlatMonoidal.derivedFunctorMonoidal F hF hresA hresB LF e' := by
+    Stacks.CategoryTheory.Functor.kFlatComputedMonoidal F hF hresA hresB LF e =
+      derivedFunctorMonoidal F hF hresA hresB LF e' := by
   obtain rfl : e = e' := Iso.ext (NatTrans.ext (funext h))
   rfl
 
@@ -111,7 +111,7 @@ categories: `Stacks.Cohomology.DerivedPullbackMonoidal.derivedPullbackMonoidal` 
 theorem derivedPullbackMonoidal_eq_derivedPullbackKFlatMonoidal :
     Stacks.Cohomology.DerivedPullbackMonoidal.derivedPullbackMonoidal f =
       derivedPullbackKFlatMonoidal f :=
-  Functor.kFlatComputedMonoidal_eq_derivedFunctorMonoidal (StacksDraft.KFlat.modulePullback f)
+  CategoryTheory.Functor.kFlatComputedMonoidal_eq_derivedFunctorMonoidal (StacksDraft.KFlat.modulePullback f)
     (kFlat_pullbackComplex f)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.sheaf)

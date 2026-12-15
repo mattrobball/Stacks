@@ -60,30 +60,32 @@ and the structural map of the induced morphism of ringed spaces are the same tra
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A morphism from the pullback of `Ω_{X/S}` to `Ω_{X'/S'}` is a map of relative
 differentials when its adjoint sends the universal differential of every local section to the
 universal differential of its pullback. -/
-def IsRelativeDifferentialsMap {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+def IsRelativeDifferentialsMap {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S')
-    (c : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
       relativeDifferentials p') : Prop :=
   ∀ (U : X.Opens) (h : Γ(X, U)),
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
         (relativeDifferentials p) (relativeDifferentials p') c).val.app (.op U)).hom
           ((universalRelativeDerivation p).d h) =
       (universalRelativeDerivation p').d ((f.app U).hom h)
 
 /-- Being a map of relative differentials of a square of schemes is being one for the induced
 square of ringed spaces. -/
-private lemma isRelativeDifferentialsMap_iff_ringedSpace {X' X S' S : Scheme.{u}}
+private lemma isRelativeDifferentialsMap_iff_ringedSpace {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S')
-    (c : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
       relativeDifferentials p') :
     IsRelativeDifferentialsMap f p p' c ↔
       SheafOfModules.IsDifferentialMap f.toLRSHom.toShHom p.toLRSHom.toShHom
@@ -91,14 +93,14 @@ private lemma isRelativeDifferentialsMap_iff_ringedSpace {X' X S' S : Scheme.{u}
   Iff.rfl
 
 /-- The square of ringed spaces underlying a commutative square of schemes commutes. -/
-lemma toShHom_comm {X' X S' S : Scheme.{u}} {f : X' ⟶ X} {p : X ⟶ S} {p' : X' ⟶ S'}
+lemma toShHom_comm {X' X S' S : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} {p : X ⟶ S} {p' : X' ⟶ S'}
     {g : S' ⟶ S} (hcomm : f ≫ p = p' ≫ g) :
     f.toLRSHom.toShHom ≫ p.toLRSHom.toShHom =
       p'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom := by
   have hL : f.toLRSHom ≫ p.toLRSHom = p'.toLRSHom ≫ g.toLRSHom := by
-    simpa only [Scheme.Hom.comp_toLRSHom] using congrArg Scheme.Hom.toLRSHom hcomm
-  simpa only [LocallyRingedSpace.comp_toShHom] using
-    congrArg LocallyRingedSpace.Hom.toShHom hL
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom] using congrArg AlgebraicGeometry.Scheme.Hom.toLRSHom hcomm
+  simpa only [AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+    congrArg AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom hL
 
 /-- A commutative square of schemes induces a unique morphism `f^* Ω_{X/S} ⟶ Ω_{X'/S'}`
 carrying the universal differential of every local section to the universal differential of
@@ -107,9 +109,9 @@ its pullback. -/
   ega "IV 16.5.13" "more general",
   ega "IV 17.3.6" "more general",
   sga "3 III 0.1.7" "partial"]
-theorem existsUnique_relativeDifferentialsMap {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+theorem existsUnique_relativeDifferentialsMap {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
-    ∃! c : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
+    ∃! c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
       relativeDifferentials p', IsRelativeDifferentialsMap f p p' c := by
   obtain ⟨c, hc, hu⟩ := SheafOfModules.existsUnique_differentialMap
     f.toLRSHom.toShHom p.toLRSHom.toShHom p'.toLRSHom.toShHom g.toLRSHom.toShHom
@@ -119,14 +121,14 @@ theorem existsUnique_relativeDifferentialsMap {X' X S' S : Scheme.{u}} (f : X' �
 
 /-- The canonical morphism `f^* Ω_{X/S} ⟶ Ω_{X'/S'}` associated to a commutative square of
 schemes. -/
-noncomputable def relativeDifferentialsMap {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+noncomputable def relativeDifferentialsMap {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
-    (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p' :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p' :=
   Classical.choose (existsUnique_relativeDifferentialsMap f p p' g hcomm)
 
 /-- The canonical morphism of a commutative square is compatible with the universal
 derivations. -/
-private lemma isRelativeDifferentialsMap_relativeDifferentialsMap {X' X S' S : Scheme.{u}}
+private lemma isRelativeDifferentialsMap_relativeDifferentialsMap {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
     IsRelativeDifferentialsMap f p p' (relativeDifferentialsMap f p p' g hcomm) :=
   (Classical.choose_spec (existsUnique_relativeDifferentialsMap f p p' g hcomm)).1
@@ -134,9 +136,9 @@ private lemma isRelativeDifferentialsMap_relativeDifferentialsMap {X' X S' S : S
 /-- Compatibility with the universal derivations characterizes the canonical morphism on
 relative differentials associated to a commutative square of schemes. -/
 @[stacks 01UV "characterization of the canonical map"]
-theorem isRelativeDifferentialsMap_iff_eq {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+theorem isRelativeDifferentialsMap_iff_eq {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g)
-    (c : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶
       relativeDifferentials p') :
     IsRelativeDifferentialsMap f p p' c ↔ c = relativeDifferentialsMap f p p' g hcomm := by
   refine ⟨fun hc => (Classical.choose_spec
@@ -147,37 +149,37 @@ theorem isRelativeDifferentialsMap_iff_eq {X' X S' S : Scheme.{u}} (f : X' ⟶ X
 /-- The canonical morphism `Ω_{X/S} ⟶ Ω_{X/Y}` of a composable pair `X ⟶ Y ⟶ S`, obtained
 from the canonical morphism of the square whose horizontal edges are the identity of `X` and
 `g`. -/
-noncomputable def toRelativeDifferentials {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) :
+noncomputable def toRelativeDifferentials {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) :
     relativeDifferentials (f ≫ g) ⟶ relativeDifferentials f :=
-  ((Scheme.Modules.pullbackId X).inv.app (relativeDifferentials (f ≫ g))) ≫
+  ((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app (relativeDifferentials (f ≫ g))) ≫
     relativeDifferentialsMap (𝟙 X) (f ≫ g) f g (by simp)
 
 /-- The transpose of a morphism out of the pullback along an identity is its action on sections,
 read through the component of the isomorphism identifying that pullback with the identity
 functor. -/
-theorem pullbackId_adjoint_apply {X : Scheme.{u}} (M N : X.Modules)
-    (b : (Scheme.Modules.pullback (𝟙 X)).obj M ⟶ N) (U : X.Opens)
+theorem pullbackId_adjoint_apply {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules)
+    (b : (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj M ⟶ N) (U : X.Opens)
     (s : M.presheaf.obj (.op U)) :
-    (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv M N b).val.app
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv M N b).val.app
       (.op U)).hom s =
-      (b.app U).hom ((((Scheme.Modules.pullbackId X).inv.app M).app U).hom s) := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)
-  let i := (Scheme.Modules.pullbackId X).inv.app M
-  have hu := unit_conjugateEquiv Adjunction.id adj (Scheme.Modules.pullbackId X).hom M
-  rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at hu
-  have hpid : (Scheme.Modules.pushforwardId X).inv.app M =
-      adj.unit.app M ≫ (Scheme.Modules.pushforward (𝟙 X)).map
-        ((Scheme.Modules.pullbackId X).hom.app M) := by simpa using hu
-  have hunit : adj.unit.app M = (Scheme.Modules.pushforwardId X).inv.app M ≫
-      (Scheme.Modules.pushforward (𝟙 X)).map i := by
-    have hc := congrArg (fun t => t ≫ (Scheme.Modules.pushforward (𝟙 X)).map i) hpid
+      (b.app U).hom ((((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M).app U).hom s) := by
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)
+  let i := (AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M
+  have hu := unit_conjugateEquiv Adjunction.id adj (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom M
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackId_hom] at hu
+  have hpid : (AlgebraicGeometry.Scheme.Modules.pushforwardId X).inv.app M =
+      adj.unit.app M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M) := by simpa using hu
+  have hunit : adj.unit.app M = (AlgebraicGeometry.Scheme.Modules.pushforwardId X).inv.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).map i := by
+    have hc := congrArg (fun t => t ≫ (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).map i) hpid
     simpa [Functor.map_comp, Category.assoc] using hc.symm
   rw [Adjunction.homEquiv_apply, hunit]
-  change (Scheme.Modules.Hom.app ((Scheme.Modules.pushforward (𝟙 X)).map b) U)
-      ((Scheme.Modules.Hom.app ((Scheme.Modules.pushforward (𝟙 X)).map i) U)
-        ((Scheme.Modules.Hom.app ((Scheme.Modules.pushforwardId X).inv.app M) U) s)) = _
-  rw [Scheme.Modules.pushforward_map_app, Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardId_inv_app_app]
+  change (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).map b) U)
+      ((AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).map i) U)
+        ((AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pushforwardId X).inv.app M) U) s)) = _
+  rw [AlgebraicGeometry.Scheme.Modules.pushforward_map_app, AlgebraicGeometry.Scheme.Modules.pushforward_map_app,
+    AlgebraicGeometry.Scheme.Modules.pushforwardId_inv_app_app]
   rfl
 
 /-- **The canonical morphisms of two squares stacked horizontally compose to the canonical
@@ -187,31 +189,31 @@ compatible for the square with structure morphisms `q` and `p'` whose source mor
 identity, then their composite is compatible for the square with structure morphisms `p` and
 `p'`. The composite is read through the component of the isomorphism identifying the pullback
 along an identity with the identity functor. -/
-theorem isRelativeDifferentialsMap_comp {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S)
+theorem isRelativeDifferentialsMap_comp {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S)
     (q : X' ⟶ S) (p' : X' ⟶ S')
-    (a : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials q)
-    (b : (Scheme.Modules.pullback (𝟙 X')).obj (relativeDifferentials q) ⟶
+    (a : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials q)
+    (b : (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X')).obj (relativeDifferentials q) ⟶
       relativeDifferentials p')
     (ha : IsRelativeDifferentialsMap f p q a)
     (hb : IsRelativeDifferentialsMap (𝟙 X') q p' b) :
     IsRelativeDifferentialsMap f p p'
-      (a ≫ ((Scheme.Modules.pullbackId X').inv.app (relativeDifferentials q) ≫ b)) := by
+      (a ≫ ((AlgebraicGeometry.Scheme.Modules.pullbackId X').inv.app (relativeDifferentials q) ≫ b)) := by
   intro U s
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction f
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f
   let Ωq : X'.Modules := relativeDifferentials q
   let Ωp' : X'.Modules := relativeDifferentials p'
-  let i := (Scheme.Modules.pullbackId X').inv.app Ωq
+  let i := (AlgebraicGeometry.Scheme.Modules.pullbackId X').inv.app Ωq
   have hn := adj.homEquiv_naturality_right a (i ≫ b)
   have hnval := congrArg (fun e => (e.val.app (.op U)).hom
     ((universalRelativeDerivation p).d s)) hn
   rw [hnval]
-  change (((Scheme.Modules.pushforward f).map (i ≫ b)).app U).hom
+  change (((AlgebraicGeometry.Scheme.Modules.pushforward f).map (i ≫ b)).app U).hom
       (((adj.homEquiv (relativeDifferentials p) Ωq a).val.app (.op U)).hom
         ((universalRelativeDerivation p).d s)) = _
   rw [ha U s]
-  have hmap : (((Scheme.Modules.pushforward f).map (i ≫ b)).app U).hom
+  have hmap : (((AlgebraicGeometry.Scheme.Modules.pushforward f).map (i ≫ b)).app U).hom
       ((universalRelativeDerivation q).d ((f.app U).hom s)) =
-      (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X')).homEquiv Ωq Ωp' b).val.app
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X')).homEquiv Ωq Ωp' b).val.app
         (.op (f ⁻¹ᵁ U))).hom ((universalRelativeDerivation q).d ((f.app U).hom s)) := by
     change ((i ≫ b).app (f ⁻¹ᵁ U)).hom
         ((universalRelativeDerivation q).d ((f.app U).hom s)) = _
@@ -224,10 +226,10 @@ theorem isRelativeDifferentialsMap_comp {X' X S' S : Scheme.{u}} (f : X' ⟶ X) 
 /-- **The canonical morphisms of two squares stacked horizontally compose to the canonical
 morphism of the outer square.** The intermediate structure morphism `q` is only required to
 satisfy `f ≫ p = q`. -/
-theorem relativeDifferentialsMap_comp {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S)
+theorem relativeDifferentialsMap_comp {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S)
     (q : X' ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hq : f ≫ p = q) (hcomm : q = p' ≫ g) :
     relativeDifferentialsMap f p q (𝟙 S) (hq.trans (Category.comp_id q).symm) ≫
-        ((Scheme.Modules.pullbackId X').inv.app (relativeDifferentials q) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId X').inv.app (relativeDifferentials q) ≫
           relativeDifferentialsMap (𝟙 X') q p' g ((Category.id_comp q).trans hcomm)) =
       relativeDifferentialsMap f p p' g (hq.trans hcomm) :=
   (isRelativeDifferentialsMap_iff_eq f p p' g (hq.trans hcomm) _).mp
@@ -239,11 +241,12 @@ theorem relativeDifferentialsMap_comp {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p
 the composable pair formed by its two right-hand edges.** This is
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_comp` in the case where the second square
 is the one defining `AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials`. -/
-theorem relativeDifferentialsMap_comp_toRelativeDifferentials {X' X Y S : Scheme.{u}}
+theorem relativeDifferentialsMap_comp_toRelativeDifferentials {X' X Y S : AlgebraicGeometry.Scheme.{u}}
     (r : X' ⟶ X) (p : X ⟶ S) (s : X' ⟶ Y) (f : Y ⟶ S) (hcomm : r ≫ p = s ≫ f) :
     relativeDifferentialsMap r p (s ≫ f) (𝟙 S) (hcomm.trans (Category.comp_id (s ≫ f)).symm) ≫
-        s.toRelativeDifferentials f =
+        (Hom.toRelativeDifferentials s f) =
       relativeDifferentialsMap r p s f hcomm :=
   relativeDifferentialsMap_comp r p (s ≫ f) s f hcomm rfl
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

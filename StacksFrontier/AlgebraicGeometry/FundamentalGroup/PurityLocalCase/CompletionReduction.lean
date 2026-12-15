@@ -77,14 +77,15 @@ equivalence of categories.
 * [Stacks Project, Tag 0BFR](https://stacks.math.columbia.edu/tag/0BFR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.FundamentalGroup
 open Stacks.LocalCohomology (localCohomologyDerived localCohomologyModule
   localCohomologyModuleFlatBaseChangeIso)
 open Stacks.Algebraization (enatToEInt krullDimToEInt)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -92,6 +93,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalLefschetzSituation
 
@@ -293,14 +295,14 @@ public lemma depthDim_completion (S : LocalLefschetzSituation.{u}) (h : S.DepthD
 
 /-- `Spec Â ⟶ Spec A`, the morphism of the `𝔪`-adic completion. -/
 public def completionMap (S : LocalLefschetzSituation.{u}) : S.completion.X ⟶ S.X :=
-  Spec.map (CommRingCat.ofHom (algebraMap S.A (AdicCompletion (maximalIdeal S.A) S.A)))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.A (AdicCompletion (maximalIdeal S.A) S.A)))
 
 /-- The preimage of the punctured spectrum of a Noetherian local ring `A` under
 `Spec Â ⟶ Spec A` is the punctured spectrum of `Â`: a prime of `Â` contracts to the maximal ideal
 of `A` exactly when it contains `𝔪Â`, and `𝔪Â` is the maximal ideal of `Â`. -/
 private lemma preimage_puncturedSpectrum_specMap_algebraMap (A : Type u) [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] :
-    Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion (maximalIdeal A) A))) ⁻¹ᵁ
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion (maximalIdeal A) A))) ⁻¹ᵁ
         Stacks.puncturedSpectrum A =
       Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A) := by
   ext x
@@ -321,11 +323,11 @@ private lemma preimage_puncturedSpectrum_specMap_algebraMap (A : Type u) [CommRi
 
 /-- An open whose formation as a preimage is known sits in a cartesian square: the restriction of
 `g` to the preimage of `V` exhibits that preimage as the base change of `V`. -/
-private lemma exists_isPullback_of_preimage_eq {X Y : Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
+private lemma exists_isPullback_of_preimage_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
     {W : X.Opens} (hW : g ⁻¹ᵁ V = W) :
     ∃ r : W.toScheme ⟶ V.toScheme, IsPullback r W.ι V.ι g := by
   subst hW
-  exact ⟨g ∣_ V, isPullback_morphismRestrict g V⟩
+  exact ⟨g ∣_ V, AlgebraicGeometry.isPullback_morphismRestrict g V⟩
 
 /-- The punctured spectrum of `Â` is the base change to `Spec Â` of the punctured spectrum
 `U` of `A`. -/
@@ -338,15 +340,15 @@ the image of `I ⊆ A`, then `Spec (B / J)` is the base change of `Spec (A / I)`
 `Spec B ⟶ Spec A`. On rings this is the identification `(A / I) ⊗_A B = B / IB`. -/
 private lemma exists_isPullback_specMap_quotient (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B] (I : Ideal A) {J : Ideal B} (hJ : I.map (algebraMap A B) = J) :
-    ∃ c : Spec (.of (B ⧸ J)) ⟶ Spec (.of (A ⧸ I)),
-      IsPullback c (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-        (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+    ∃ c : AlgebraicGeometry.Spec (.of (B ⧸ J)) ⟶ AlgebraicGeometry.Spec (.of (A ⧸ I)),
+      IsPullback c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
   subst hJ
   let e : CommRingCat.of ((A ⧸ I) ⊗[A] B) ≅ CommRingCat.of (B ⧸ I.map (algebraMap A B)) :=
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor B I).symm.toRingEquiv.toCommRingCatIso
-  refine ⟨Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫ e.hom),
-    isPullback_SpecMap_of_isPushout _ _ _ _ ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫ e.hom),
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ ?_⟩
   refine (CommRingCat.isPushout_tensorProduct A (A ⧸ I) B).of_iso (Iso.refl _) (Iso.refl _)
     (Iso.refl _) e (by simp) (by simp) (by simp) ?_
   ext b
@@ -388,7 +390,7 @@ public lemma exists_isPullback_completion_U₀ (S : LocalLefschetzSituation.{u})
 
 /-- Post-composition with an isomorphism is an equivalence on finite étale covers: the two
 composites are post-composition with an identity. -/
-private def finiteEtaleOverMapEquivalence {X Y : Scheme.{u}} (e : X ≅ Y) :
+private def finiteEtaleOverMapEquivalence {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     FiniteEtaleOver X ≌ FiniteEtaleOver Y :=
   .mk (MorphismProperty.Over.map ⊤ (MorphismProperty.of_isIso finiteEtale e.hom))
     (MorphismProperty.Over.map ⊤ (MorphismProperty.of_isIso finiteEtale e.inv))
@@ -401,7 +403,7 @@ private def finiteEtaleOverMapEquivalence {X Y : Scheme.{u}} (e : X ≅ Y) :
 
 /-- Base change of finite étale covers along an isomorphism is an equivalence: it is the right
 adjoint of post-composition with that isomorphism, which is an equivalence. -/
-private lemma isEquivalence_finiteEtaleBaseChange_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) :
+private lemma isEquivalence_finiteEtaleBaseChange_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (finiteEtaleBaseChange e.hom).IsEquivalence :=
   Functor.isEquivalence_of_iso ((MorphismProperty.Over.mapPullbackAdj finiteEtale ⊤ e.hom
       (MorphismProperty.of_isIso finiteEtale e.hom) trivial).rightAdjointUniq
@@ -410,7 +412,7 @@ private lemma isEquivalence_finiteEtaleBaseChange_of_iso {X Y : Scheme.{u}} (e :
 /-- Full faithfulness of base change of finite étale covers transports along an isomorphism of
 arrows: base change along the two isomorphisms is an equivalence, and base change along a
 composite is the composite of the base changes. -/
-private lemma nonempty_fullyFaithful_finiteEtaleBaseChange_of_iso {X Y X' Y' : Scheme.{u}}
+private lemma nonempty_fullyFaithful_finiteEtaleBaseChange_of_iso {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {u : X ⟶ Y} {u' : X' ⟶ Y'} (a : X ≅ X') (b : Y ≅ Y') (h : u ≫ b.hom = a.hom ≫ u')
     (H : Nonempty (finiteEtaleBaseChange u).FullyFaithful) :
     Nonempty (finiteEtaleBaseChange u').FullyFaithful := by
@@ -472,14 +474,14 @@ morphism whose restriction `V ×_U U₀` is the base change of `Y₀ ⟶ X₀`, 
 change of `U₀`, both over `U` and over `X₀`. Then the restriction `V' ×_{U'} U₀'` is the base
 change of `Y₀ ×_{X₀} X₀' ⟶ X₀'`. -/
 private lemma exists_isPullback_restriction_baseChange
-    {V U U₀ X₀ V' U' U₀' X₀' Y₀ : Scheme.{u}}
+    {V U U₀ X₀ V' U' U₀' X₀' Y₀ : AlgebraicGeometry.Scheme.{u}}
     {pi : V ⟶ U} {j : U₀ ⟶ U} {i : U₀ ⟶ X₀} {f₀ : Y₀ ⟶ X₀} {cU : U' ⟶ U} {c₀ : X₀' ⟶ X₀}
     {j' : U₀' ⟶ U'} {i' : U₀' ⟶ X₀'} {pi' : V' ⟶ U'} {u₀ : U₀' ⟶ U₀} {w : V' ⟶ V}
-    {g₀ : pullback pi j ⟶ Y₀}
+    {g₀ : Limits.pullback pi j ⟶ Y₀}
     (hV' : IsPullback w pi' pi cU) (hU₀U : IsPullback u₀ j' j cU)
     (hU₀X₀ : IsPullback u₀ i' i c₀)
     (h₀ : IsPullback (pullback.snd pi j) g₀ i f₀) :
-    ∃ e₀ : pullback pi' j' ⟶ pullback f₀ c₀,
+    ∃ e₀ : Limits.pullback pi' j' ⟶ Limits.pullback f₀ c₀,
       IsPullback (pullback.snd pi' j') e₀ i' (pullback.snd f₀ c₀) := by
   have hpaste : IsPullback (pullback.fst pi' j' ≫ w) (pullback.snd pi' j') pi (u₀ ≫ j) := by
     rw [hU₀U.w]
@@ -524,21 +526,21 @@ public theorem exists_finiteEtale_extension_of_isAdicCompleteCase
     (P : LocalLefschetzSituation.{u} → Prop) (hPS : P S)
     (hPcompletion : P S → P S.completion)
     (H : ∀ T : LocalLefschetzSituation.{u}, IsAdicComplete (Ideal.span {T.f}) T.A → P T →
-      ∀ (W : Scheme.{u}) (p : W ⟶ T.U), IsFinite p → Etale p →
-      ∀ (Z₀ : Scheme.{u}) (q₀ : Z₀ ⟶ T.X₀), IsFinite q₀ → Etale q₀ →
-      ∀ e₀ : pullback p T.U₀ToU ⟶ Z₀,
+      ∀ (W : AlgebraicGeometry.Scheme.{u}) (p : W ⟶ T.U), AlgebraicGeometry.IsFinite p → AlgebraicGeometry.Etale p →
+      ∀ (Z₀ : AlgebraicGeometry.Scheme.{u}) (q₀ : Z₀ ⟶ T.X₀), AlgebraicGeometry.IsFinite q₀ → AlgebraicGeometry.Etale q₀ →
+      ∀ e₀ : Limits.pullback p T.U₀ToU ⟶ Z₀,
         IsPullback (pullback.snd p T.U₀ToU) e₀ T.U₀Open.ι q₀ →
-        ∃ (Y : Scheme.{u}) (r : Y ⟶ T.X) (g : W ⟶ Y),
-          IsFinite r ∧ Etale r ∧ IsPullback p g T.UOpen.ι r)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+        ∃ (Y : AlgebraicGeometry.Scheme.{u}) (r : Y ⟶ T.X) (g : W ⟶ Y),
+          AlgebraicGeometry.IsFinite r ∧ AlgebraicGeometry.Etale r ∧ IsPullback p g T.UOpen.ι r)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
-  have key : ∃ (Yhat : Scheme.{u}) (rhat : Yhat ⟶ S.completion.X)
-      (ghat : pullback pi (pullback.fst S.UOpen.ι S.completionMap) ⟶ Yhat),
-      IsFinite rhat ∧ Etale rhat ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+  have key : ∃ (Yhat : AlgebraicGeometry.Scheme.{u}) (rhat : Yhat ⟶ S.completion.X)
+      (ghat : Limits.pullback pi (pullback.fst S.UOpen.ι S.completionMap) ⟶ Yhat),
+      AlgebraicGeometry.IsFinite rhat ∧ AlgebraicGeometry.Etale rhat ∧
         IsPullback (pullback.snd pi (pullback.fst S.UOpen.ι S.completionMap)) ghat
           (pullback.snd S.UOpen.ι S.completionMap) rhat := by
     obtain ⟨cU, c₀, u₀, hcU, hU₀U, hU₀X₀⟩ := S.exists_isPullback_completion_U₀
@@ -554,7 +556,7 @@ public theorem exists_finiteEtale_extension_of_isAdicCompleteCase
     obtain ⟨e₀, he₀⟩ := exists_isPullback_restriction_baseChange hV' hU₀U hU₀X₀ h₀
     obtain ⟨Y, r, g, hrfinite, hretale, hr⟩ :=
       H S.completion S.isAdicComplete_completion (hPcompletion hPS) _ _ hfiniteEtale.1
-        hfiniteEtale.2 (pullback f₀ c₀) (pullback.snd f₀ c₀) inferInstance inferInstance e₀ he₀
+        hfiniteEtale.2 (Limits.pullback f₀ c₀) (pullback.snd f₀ c₀) inferInstance inferInstance e₀ he₀
     exact ⟨Y, r, g, hrfinite, hretale,
       (isPullback_of_iso_comp hcU.isoPullback hr.flip (by simp)
         hcU.isoPullback_hom_snd).flip⟩
@@ -565,3 +567,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

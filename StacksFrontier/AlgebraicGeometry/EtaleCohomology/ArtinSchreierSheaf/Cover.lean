@@ -44,7 +44,7 @@ public instance etale_coverHom : Etale (coverHom k A g) := by
   exact RingHom.etale_algebraMap.2 inferInstance
 
 /-- **The Artin–Schreier cover** `t^q - t = g` of `Spec A`, a finite étale cover. -/
-public def cover : FiniteEtaleOver (Spec (.of A)) :=
+public def cover : AlgebraicGeometry.FiniteEtaleOver (Spec (.of A)) :=
   MorphismProperty.Over.mk ⊤ (coverHom k A g) ⟨inferInstance, inferInstance⟩
 
 /-- The translation `t ↦ t + a` as an automorphism of the cover over `Spec A`. -/
@@ -74,25 +74,25 @@ public theorem coverTranslate_add (a b : k) :
 variable {k A g}
 
 /-- The ring homomorphism `A[T]/(T^q - T - g) → Ω` of a point of a geometric fibre. -/
-public def fiberRingHom {s : GeometricPoint (Spec (.of A))}
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
+public def fiberRingHom {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) :
     CommRingCat.of (Ring k g) ⟶ .of s.residueField :=
   Spec.preimage p.val
 
-public theorem spec_map_fiberRingHom {s : GeometricPoint (Spec (.of A))}
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) : Spec.map (fiberRingHom p) = p.val :=
+public theorem spec_map_fiberRingHom {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) : Spec.map (fiberRingHom p) = p.val :=
   Spec.map_preimage _
 
 /-- Points of a geometric fibre are determined by their ring homomorphisms. -/
-public theorem fiber_ext {s : GeometricPoint (Spec (.of A))}
-    {p q : (finiteEtaleFiberFunctor s).obj (cover k A g)} (h : fiberRingHom p = fiberRingHom q) :
+public theorem fiber_ext {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    {p q : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)} (h : fiberRingHom p = fiberRingHom q) :
     p = q := by
   apply Subtype.ext
   rw [← spec_map_fiberRingHom p, ← spec_map_fiberRingHom q, h]
 
 /-- All points of a geometric fibre induce the same homomorphism on `A`. -/
-public theorem fiberRingHom_algebraMap {s : GeometricPoint (Spec (.of A))}
-    (p q : (finiteEtaleFiberFunctor s).obj (cover k A g)) (x : A) :
+public theorem fiberRingHom_algebraMap {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (p q : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) (x : A) :
     (fiberRingHom p).hom (algebraMap A (Ring k g) x) =
       (fiberRingHom q).hom (algebraMap A (Ring k g) x) := by
   have h : CommRingCat.ofHom (algebraMap A (Ring k g)) ≫ fiberRingHom p =
@@ -103,30 +103,30 @@ public theorem fiberRingHom_algebraMap {s : GeometricPoint (Spec (.of A))}
   exact congrArg (fun f => f.hom x) h
 
 /-- The action of a translation on the ring homomorphism of a fibre point. -/
-public theorem fiberRingHom_map_coverTranslate {s : GeometricPoint (Spec (.of A))} (a : k)
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
-    fiberRingHom ((finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
+public theorem fiberRingHom_map_coverTranslate {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (a : k)
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) :
+    fiberRingHom ((AlgebraicGeometry.finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
       CommRingCat.ofHom (translate k g a).toRingHom ≫ fiberRingHom p := by
   apply Spec.map_injective
   rw [spec_map_fiberRingHom, Spec.map_comp, spec_map_fiberRingHom]
   rfl
 
 /-- The value of the fibre point at the root `t`. -/
-public abbrev fiberRoot {s : GeometricPoint (Spec (.of A))}
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) : s.residueField :=
+public abbrev fiberRoot {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) : s.residueField :=
   (fiberRingHom p).hom (AdjoinRoot.root (poly k g))
 
-public theorem fiberRoot_pow_card {s : GeometricPoint (Spec (.of A))}
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
+public theorem fiberRoot_pow_card {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) :
     fiberRoot p ^ Fintype.card k =
       fiberRoot p + (fiberRingHom p).hom (algebraMap A (Ring k g) g) := by
   rw [fiberRoot, ← map_pow, root_pow_card, map_add]
 
 /-- **The Artin–Schreier cover is an `𝔽_q`-torsor**: `𝔽_q` acts simply transitively on every
 geometric fibre, the roots of `T^q - T - g(s̄)` differing by the roots of `T^q - T`. -/
-public theorem existsUnique_map_coverTranslate (s : GeometricPoint (Spec (.of A)))
-    (p q : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
-    ∃! a : k, (finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p = q := by
+public theorem existsUnique_map_coverTranslate (s : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p q : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) :
+    ∃! a : k, (AlgebraicGeometry.finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p = q := by
   let : Algebra k s.residueField :=
     ((fiberRingHom p).hom.comp (algebraMap k (Ring k g))).toAlgebra
   have hk : ∀ a : k,
@@ -135,7 +135,7 @@ public theorem existsUnique_map_coverTranslate (s : GeometricPoint (Spec (.of A)
   have hkq : ∀ a : k, (fiberRingHom q).hom (algebraMap k (Ring k g) a) =
       algebraMap k s.residueField a := fun a => by
     rw [← hk, IsScalarTower.algebraMap_apply k A (Ring k g), fiberRingHom_algebraMap q p]
-  have hval : ∀ a : k, fiberRoot ((finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
+  have hval : ∀ a : k, fiberRoot ((AlgebraicGeometry.finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
       fiberRoot p + algebraMap k s.residueField a := fun a => by
     rw [fiberRoot, fiberRingHom_map_coverTranslate]
     change (fiberRingHom p).hom (translate k g a (AdjoinRoot.root (poly k g))) = _
@@ -155,7 +155,7 @@ public theorem existsUnique_map_coverTranslate (s : GeometricPoint (Spec (.of A)
       change (fiberRingHom p).hom (translate k g a (algebraMap A (Ring k g) x)) = _
       rw [AlgHom.commutes, fiberRingHom_algebraMap p q]
       rfl
-    · change fiberRoot ((finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) = fiberRoot q
+    · change fiberRoot ((AlgebraicGeometry.finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) = fiberRoot q
       rw [hval, ha]
       ring
   · have h := congrArg fiberRoot hb
@@ -166,7 +166,7 @@ public theorem existsUnique_map_coverTranslate (s : GeometricPoint (Spec (.of A)
 
 /-- **The Artin–Schreier cover as a torsor cover** with group `𝔽_q`. -/
 public def torsorCover (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k A]
-    (g : A) [ConnectedSpace (Spec (.of A))] : TorsorCover (Spec (.of A)) k where
+    (g : A) [ConnectedSpace (Spec (.of A))] : AlgebraicGeometry.TorsorCover (Spec (.of A)) k where
   cover := cover k A g
   τ := coverTranslate k A g
   τ_zero := coverTranslate_zero k A g

@@ -18,6 +18,7 @@ functor to modules over `Γ(X, U)`.
   `X.Modules ⥤ ModuleCat Γ(X, ⊤)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -25,38 +26,39 @@ open CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Sections over an open.** Sections over `U ⊆ X` of a sheaf of `𝒪_X`-modules, as a module
 over the ring `Γ(U, 𝒪_X)` of functions on `U`. -/
-abbrev sectionsOn (X : Scheme.{u}) (U : X.Opens) : X.Modules ⥤ ModuleCat.{u} Γ(X, U) :=
+abbrev sectionsOn (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) : X.Modules ⥤ ModuleCat.{u} Γ(X, U) :=
   SheafOfModules.evaluation X.ringCatSheaf (op U)
 
 /-- Sections over an open form an additive functor; addition of sections of a sheaf of modules
 is computed open by open. -/
-instance sectionsOn_additive (X : Scheme.{u}) (U : X.Opens) : (sectionsOn X U).Additive where
+instance sectionsOn_additive (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) : (sectionsOn X U).Additive where
   map_add := rfl
 
 /-- The sections functor sends a module to its module of sections over `U`. -/
-@[simp] theorem sectionsOn_obj {X : Scheme.{u}} (U : X.Opens) (F : X.Modules) :
+@[simp] theorem sectionsOn_obj {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (F : X.Modules) :
     (sectionsOn X U).obj F = ModuleCat.of Γ(X, U) Γ(F, U) := rfl
 
 /-- The sections functor sends a morphism of modules to its action on sections over `U`. -/
-@[simp] theorem sectionsOn_map_apply {X : Scheme.{u}} (U : X.Opens) {F G : X.Modules} (φ : F ⟶ G)
+@[simp] theorem sectionsOn_map_apply {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) {F G : X.Modules} (φ : F ⟶ G)
     (x : Γ(F, U)) : ((sectionsOn X U).map φ).hom x = φ.app U x := rfl
 
 /-- **Global sections of sheaves of modules on a scheme.** `Γ(X, -)` as an additive functor from
 sheaves of `𝒪_X`-modules to modules over the ring `Γ(X, 𝒪_X)` of global functions. -/
-abbrev moduleGlobalSections (X : Scheme.{u}) : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) :=
+abbrev moduleGlobalSections (X : AlgebraicGeometry.Scheme.{u}) : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) :=
   SheafOfModules.evaluation X.ringCatSheaf (op ⊤)
 
 /-- Global sections of sheaves of modules is additive; addition of sections of a sheaf of
 modules is computed open by open. -/
-instance moduleGlobalSections_additive (X : Scheme.{u}) :
+instance moduleGlobalSections_additive (X : AlgebraicGeometry.Scheme.{u}) :
     (moduleGlobalSections X).Additive where
 
 /-- Global sections of sheaves of modules preserves finite limits; it is an evaluation, and
 evaluation of sheaves of modules is computed open by open. -/
-instance moduleGlobalSections_preservesFiniteLimits (X : Scheme.{u}) :
+instance moduleGlobalSections_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) :
     CategoryTheory.Limits.PreservesFiniteLimits (moduleGlobalSections X) := by
   change CategoryTheory.Limits.PreservesFiniteLimits
     (SheafOfModules.evaluation X.ringCatSheaf (op ⊤))
@@ -65,3 +67,4 @@ instance moduleGlobalSections_preservesFiniteLimits (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

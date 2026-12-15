@@ -27,21 +27,23 @@ over a point outside `Y`.
   derived pullbacks.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point of an algebraic space lies in the support of an `𝒪_X`-module exactly when the stalk of
 the module at the point of the small étale site of some geometric point over it is nonzero. -/
@@ -71,8 +73,8 @@ theorem isZero_geometricDerivedStalk_iff {X : AlgebraicSpaces B S hS}
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun i => ?_
   rw [← ModuleCat.isZero_iff_subsingleton]
-  exact (((Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj xbar X.property)
-    (smallEtaleRingedTopos B S hS X).O).mapDerivedCategoryHomologyFunctorIso i).app K
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj xbar X.property)
+    (smallEtaleRingedTopos B S hS X).O) i)).app K
     ).isZero_iff
 
 /-- **Supports and derived pullbacks.** If `E ∈ D(𝒪_X)` is supported on `Y ⊆ |X|`, then for every
@@ -103,3 +105,4 @@ theorem cohomologySupportedOn_smallEtaleDerivedModulePullback {X' X : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

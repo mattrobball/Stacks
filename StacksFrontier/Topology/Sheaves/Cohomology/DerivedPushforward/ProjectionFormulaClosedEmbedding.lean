@@ -117,7 +117,7 @@ projection formula applies to it with no extra assumption.  Full faithfulness of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped CategoryTheory.Prod
 
 universe u
@@ -151,9 +151,9 @@ projection-formula map `A (R G, H) ⟶ R (B (G, L H))` is invertible. -/
 theorem isIso_adjunctionTensorMap_of_isIso_unit (G : D) (H : C)
     [IsIso (α.app (R.obj G, H))] [IsIso (adj.counit.app G)]
     [IsIso (adj.unit.app (A.obj (R.obj G, H)))] :
-    IsIso (adjunctionTensorMap adj A B α G H) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G H) := by
   have htail := isIso_adjunctionTensorMap_tail adj A B α G H
-  rw [adjunctionTensorMap_eq_unit_comp adj A B α G H]
+  rw [CategoryTheory.adjunctionTensorMap_eq_unit_comp adj A B α G H]
   infer_instance
 
 /-- **The abstract projection formula map is invertible exactly when the unit is.**  With the
@@ -162,11 +162,11 @@ decomposition are an isomorphism, so nothing is lost in either direction: the co
 projection formula is precisely that `A (R G, H)` is taken to itself by `R L`. -/
 theorem isIso_adjunctionTensorMap_iff_isIso_unit (G : D) (H : C)
     [IsIso (α.app (R.obj G, H))] [IsIso (adj.counit.app G)] :
-    IsIso (adjunctionTensorMap adj A B α G H) ↔
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G H) ↔
       IsIso (adj.unit.app (A.obj (R.obj G, H))) := by
   refine ⟨fun h => ?_, fun _ => isIso_adjunctionTensorMap_of_isIso_unit adj A B α G H⟩
   have htail := isIso_adjunctionTensorMap_tail adj A B α G H
-  rw [adjunctionTensorMap_eq_unit_comp adj A B α G H] at h
+  rw [CategoryTheory.adjunctionTensorMap_eq_unit_comp adj A B α G H] at h
   exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ htail h
 
 /-- **The abstract projection formula for a fully faithful right adjoint.**  The counit is then
@@ -175,7 +175,7 @@ only hypothesis left is that `A (R G, H)` lie in that essential image. -/
 theorem isIso_adjunctionTensorMap_of_mem_essImage (G : D) (H : C)
     [R.Full] [R.Faithful] [IsIso (α.app (R.obj G, H))]
     (hmem : R.essImage (A.obj (R.obj G, H))) :
-    IsIso (adjunctionTensorMap adj A B α G H) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G H) := by
   have hcounit : IsIso (adj.counit.app G) :=
     Stacks.AffineProjectionFormula.isIso_counit_app adj G
   have hunit : IsIso (adj.unit.app (A.obj (R.obj G, H))) :=

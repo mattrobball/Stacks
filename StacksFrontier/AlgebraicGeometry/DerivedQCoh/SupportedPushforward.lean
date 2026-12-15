@@ -65,15 +65,16 @@ base-change lemma.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 -- `AlgebraicGeometry` also declares a `CohomologySupportedOn`; this file means the one of
 -- `Stacks.Cohomology.PushforwardRestriction`, opened selectively below, so the other is hidden.
-open AlgebraicGeometry hiding CohomologySupportedOn
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding CohomologySupportedOn
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology
 open Stacks.Cohomology.PushforwardRestriction (CohomologySupportedOn
   isZero_derived_restrict_compl_of_supported)
@@ -239,7 +240,7 @@ private def derivedPushforwardIsoQ {XU XX : RingedSpace.{u, u}} (f : XU ⟶ XX)
         (ComplexShape.up ℤ)).obj I) := by
   have := hRj
   have hα : IsIso (αj.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((modulePushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective XU)).2
       DerivedCategory.Qh Rj αj I hI

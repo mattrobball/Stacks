@@ -214,7 +214,7 @@ theorem isFiniteLocallyFreeOfRank_of_charts (hV : ∀ v, V.hom v ∉ W) [IsAffin
           exact RingHom.congr_fun (hcomp false) r }
   rw [isFiniteLocallyFreeOfRank_iff_module_of_isAffine κ (r₁ + r₂) rfl]
   exact (isFiniteLocallyFreeOfRank_prod m₁ m₂).of_linearEquiv (LinearEquiv.ofBijective L
-    (bijective_prod_appTop (subschemeChart I true) (subschemeChart I false))).symm
+    (AlgebraicGeometry.bijective_prod_appTop (subschemeChart I true) (subschemeChart I false))).symm
 
 end Stacks.Hilbert.DoubledLine
 

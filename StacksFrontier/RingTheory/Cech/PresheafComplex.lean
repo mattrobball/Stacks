@@ -78,7 +78,7 @@ variable {C : Type u} [Category.{v} C] (R : Cᵒᵖ ⥤ CommRingCat.{w}) {r s : 
 `V` it is `C^p(f₁|_V, …, f_r|_V; R(V))`, and restriction is the semilinear change of rings
 `Stacks.CechSemilinear.termMap`. -/
 def cechAddPresheaf (p : ℕ) : Cᵒᵖ ⥤ AddCommGrpCat.{w} where
-  obj V := AddCommGrpCat.of (Cech.cechTerm (f V) (R.obj V) p)
+  obj V := AddCommGrpCat.of (Root.Cech.cechTerm (f V) (R.obj V) p)
   map {V W} a := AddCommGrpCat.ofHom
     (CechSemilinear.termMap (R.map a).hom (f V) (f W) (hf a) p).toAddMonoidHom
   map_id V := by
@@ -104,7 +104,7 @@ def cechPresheafTerm (p : ℕ) :
     PresheafOfModules.{w} (R ⋙ forget₂ CommRingCat RingCat) := by
   letI : ∀ V, Module ((R ⋙ forget₂ CommRingCat RingCat).obj V)
       ((cechAddPresheaf R f hf p).obj V) := fun V =>
-    inferInstanceAs (Module (R.obj V) (Cech.cechTerm (f V) (R.obj V) p))
+    inferInstanceAs (Module (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) p))
   exact PresheafOfModules.ofPresheaf (cechAddPresheaf R f hf p)
     (fun {_V _W} a c x =>
       (CechSemilinear.termMap (R.map a).hom (f _) (f _) (hf a) p).map_smulₛₗ c x)
@@ -113,8 +113,8 @@ def cechPresheafTerm (p : ℕ) :
 def cechPresheafDifferential (p : ℕ) :
     cechPresheafTerm R f hf p ⟶ cechPresheafTerm R f hf (p + 1) where
   app V := by
-    change ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) p) ⟶
-      ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) (p + 1))
+    change ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) p) ⟶
+      ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) (p + 1))
     exact ModuleCat.ofHom (Cech.cechD (f V) (R.obj V) p)
   naturality {_V _W} a := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
@@ -132,12 +132,12 @@ def cechPresheafComplexNat :
 /-- **The sections of the presheaf of Čech complexes over an object are the Čech complex of its
 ring of sections**, at the restricted family. -/
 def cechComplexIsoEvaluation (V : Cᵒᵖ) :
-    Cech.cechComplex (f V) (R.obj V) ≅
+    Root.Cech.cechComplex (f V) (R.obj V) ≅
       ((PresheafOfModules.evaluation (R ⋙ forget₂ CommRingCat RingCat) V).mapHomologicalComplex
         (ComplexShape.up ℕ)).obj (cechPresheafComplexNat R f hf) :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) fun i j h => by
     obtain rfl : i + 1 = j := h
-    simp only [cechPresheafComplexNat, Cech.cechComplex, Functor.mapHomologicalComplex_obj_d,
+    simp only [cechPresheafComplexNat, Root.Cech.cechComplex, Functor.mapHomologicalComplex_obj_d,
       CochainComplex.of_d]
     rfl
 
@@ -146,7 +146,7 @@ of the degree-zero Čech term with the ring of sections. -/
 def cechPresheafAugmentationZero :
     cechPresheafTerm R f hf 0 ⟶ PresheafOfModules.unit (R ⋙ forget₂ CommRingCat RingCat) where
   app V := by
-    change ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) 0) ⟶
+    change ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) 0) ⟶
       ModuleCat.of (R.obj V) (R.obj V)
     exact ModuleCat.ofHom (Stacks.LocalCohomology.cechTermZeroEquiv (f V)
       (ModuleCat.of (R.obj V) (R.obj V))).toLinearMap
@@ -171,8 +171,8 @@ variable (g : ∀ V : Cᵒᵖ, Fin s → R.obj V)
 def cechPresheafTermRestrict (p : ℕ) :
     cechPresheafTerm R g hg p ⟶ cechPresheafTerm R f hf p where
   app V := by
-    change ModuleCat.of (R.obj V) (Cech.cechTerm (g V) (R.obj V) p) ⟶
-      ModuleCat.of (R.obj V) (Cech.cechTerm (f V) (R.obj V) p)
+    change ModuleCat.of (R.obj V) (Root.Cech.cechTerm (g V) (R.obj V) p) ⟶
+      ModuleCat.of (R.obj V) (Root.Cech.cechTerm (f V) (R.obj V) p)
     exact ModuleCat.ofHom (Cech.cechTermRestrict (f V) (R.obj V) (g V) e (he V) p)
   naturality {V W} a := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
@@ -209,7 +209,7 @@ theorem cechPresheafRestrictNat_comp_augmentation :
   change Stacks.LocalCohomology.cechTermZeroEquiv (f V) (ModuleCat.of (R.obj V) (R.obj V))
       (Cech.cechTermRestrict (f V) (R.obj V) (g V) e (he V) 0 x) =
     Stacks.LocalCohomology.cechTermZeroEquiv (g V) (ModuleCat.of (R.obj V) (R.obj V)) x
-  exact congrArg (fun m : (Cech.cechComplex (g V) (R.obj V)).X 0 ⟶
+  exact congrArg (fun m : (Root.Cech.cechComplex (g V) (R.obj V)).X 0 ⟶
       ModuleCat.of (R.obj V) (R.obj V) => m.hom x)
     (Stacks.IdealCechComplex.cechZeroIso_cechRestrict (f V) (g V) e (he V)
       (ModuleCat.of (R.obj V) (R.obj V)))

@@ -31,11 +31,13 @@ universe of the schemes, so this is a global presentation at the universe of the
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable {A Bc NT NW : Type*} [CommRing A] [CommRing Bc] [Algebra A Bc]
   [AddCommGroup NT] [Module A NT] [AddCommGroup NW] [Module A NW] [Module Bc NW]
@@ -124,9 +126,10 @@ def CategoryTheory.Over.isTerminalMkId {C : Type*} [Category C] (z : C) :
     (fun W m ↦ Over.OverMorphism.ext (by simpa using Over.w m))
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [EssentiallySmall.{u} 𝒳]
 
 /-- **A module cartesian between affine objects has a global presentation over each affine
@@ -135,11 +138,11 @@ the relations among them. -/
 theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hM : IsCartesianBetweenAffines hp M) {z : 𝒳}
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
-    (M.over z).IsPresentedByGlobalSections := by
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
+    (SheafOfModules.IsPresentedByGlobalSections (M.over z)) := by
   classical
   let := fibredSectionsModule hp M z
-  have hloc : ∀ {y : 𝒳} (h : y ⟶ z), IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y) →
+  have hloc : ∀ {y : 𝒳} (h : y ⟶ z), AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y) →
       letI := fibredSectionsModule hp M y
       (∀ m : M.val.obj (op y), ∃ c : M.val.obj (op z) →₀ fibredSectionRing B S hS p y,
         (c.sum fun i r ↦ r • (show M.val.obj (op y) from M.val.map h.op i)) = m) ∧
@@ -161,7 +164,7 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
       Module.BaseChange.exists_finsupp_relations_of_bijective_liftBaseChange
         (fibredSectionsRestrict hp M h) hb⟩
   refine (Stacks.SheafOfModules.FreeSheafification.isPresentedByGlobalSections_of_terminal
-    (Over.mk (𝟙 z)) (Over.isTerminalMkId z) (M.over z) (M.val.obj (op z))
+    (Over.mk (𝟙 z)) (CategoryTheory.Over.isTerminalMkId z) (M.over z) (M.val.obj (op z))
     (Module.BaseChange.Relations (fibredSectionRing B S hS p z) (M.val.obj (op z)))
     (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property) ?_ ?_).1
   · intro V x
@@ -220,3 +223,4 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
     rw [← fibredSectionRestrict_comp, ← Category.assoc, ← he, Over.w g]
 
 end AlgebraicGeometry.Stack
+end Stacks

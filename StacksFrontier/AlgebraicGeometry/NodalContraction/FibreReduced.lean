@@ -46,35 +46,37 @@ structure morphism is geometrically reduced.
 * [Stacks Project, Tag 030O](https://stacks.math.columbia.edu/tag/030O)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of the residue field of `Spec k` at a point is surjective. -/
 private theorem surjective_algebraMap_spec_residueField (k : Type u) [Field k]
-    (x : Spec (CommRingCat.of k)) :
-    letI : Algebra k ((Spec (CommRingCat.of k)).residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation x).hom.toAlgebra
-    Function.Surjective (algebraMap k ((Spec (CommRingCat.of k)).residueField x)) := by
-  let : Algebra k ((Spec (CommRingCat.of k)).residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation x).hom.toAlgebra
+    (x : AlgebraicGeometry.Spec (CommRingCat.of k)) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField x) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation x).hom.toAlgebra
+    Function.Surjective (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField x)) := by
+  let : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation x).hom.toAlgebra
   let q := x.asIdeal
-  let e := Scheme.Spec.residueFieldIso (.of k) x
+  let e := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) x
   have : q.IsPrime := x.isPrime
   have : q.IsMaximal := by
     change x.asIdeal.IsMaximal
     rw [x.asIdeal.eq_bot_of_prime]
     exact Ideal.bot_isMaximal
-  have key : (algebraMap k ((Spec (CommRingCat.of k)).residueField x)) =
+  have key : (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField x)) =
       e.inv.hom.comp (algebraMap k q.ResidueField) := by
     rw [RingHom.algebraMap_toAlgebra]
-    simpa [e, Scheme.Γevaluation, Scheme.evaluation, RingHom.comp_assoc] using
+    simpa [e, AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, RingHom.comp_assoc] using
       (congrArg CommRingCat.Hom.hom
-        (Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) x)).symm
+        (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) x)).symm
   rw [key]
   exact (ConcreteCategory.bijective_of_isIso e.inv).2.comp
     q.algebraMap_residueField_surjective
@@ -82,83 +84,83 @@ private theorem surjective_algebraMap_spec_residueField (k : Type u) [Field k]
 /-- Separability of the residue field extension at a point of a scheme over a field `k`, stated
 over the residue field of the image point of `Spec k`, implies separability over `k` itself. -/
 private theorem isTranscendentalSeparable_residueField_of_isSeparable (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (x : X)
-    (h : letI : Algebra ((Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (x : X)
+    (h : letI : Algebra ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x) :=
           (f.residueFieldMap x).hom.toAlgebra
-        Algebra.IsSeparable ((Spec (CommRingCat.of k)).residueField (f.base x))
+        Algebra.IsSeparable ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x))
           (X.residueField x)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Algebra.IsTranscendentalSeparable k (X.residueField x) := by
-  let : Algebra k ((Spec (CommRingCat.of k)).residueField (f.base x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f.base x)).hom.toAlgebra
+  let : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f.base x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let : Algebra ((Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let : Algebra ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
-  let : IsScalarTower k ((Spec (CommRingCat.of k)).residueField (f.base x))
+  let : IsScalarTower k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x))
       (X.residueField x) := residueField_isScalarTower k f x
-  let : Algebra.IsSeparable ((Spec (CommRingCat.of k)).residueField (f.base x))
+  let : Algebra.IsSeparable ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x))
       (X.residueField x) := h
   have : Algebra.IsTranscendentalSeparable k k :=
     Algebra.IsTranscendentalSeparable.of_isSeparable k k
   have : Algebra.IsTranscendentalSeparable k
-      ((Spec (CommRingCat.of k)).residueField (f.base x)) :=
+      ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)) :=
     Algebra.IsTranscendentalSeparable.of_algEquiv
-      (AlgEquiv.ofBijective (Algebra.ofId k ((Spec (CommRingCat.of k)).residueField (f.base x)))
-        ⟨(algebraMap k ((Spec (CommRingCat.of k)).residueField (f.base x))).injective,
+      (AlgEquiv.ofBijective (Algebra.ofId k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)))
+        ⟨(algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x))).injective,
           surjective_algebraMap_spec_residueField k (f.base x)⟩)
   exact Algebra.IsTranscendentalSeparable.trans_of_isSeparable k
-    ((Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x)
+    ((AlgebraicGeometry.Spec (CommRingCat.of k)).residueField (f.base x)) (X.residueField x)
 
 /-- **Condition (2) of Tag 0C4E gives at-worst-nodal singularities.** A locally algebraic scheme
 over a field, equidimensional of dimension one, which is a local complete intersection over that
 field and whose relative singular subscheme is unramified over it, has at-worst-nodal
 singularities. This combines Tag 0C4E with the equivalences of Tag 0C4D. -/
 private theorem hasAtWorstNodalSingularities_of_lci_of_unramified (k : Type u) [Field k]
-    (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (CommRingCat.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
-    (hlci : IsLocalCompleteIntersectionOverField (X ↘ Spec (CommRingCat.of k)))
-    (hZ : Unramified ((relativeSingularIdeal (X ↘ Spec (CommRingCat.of k))).subschemeι ≫
-      (X ↘ Spec (CommRingCat.of k)))) :
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (CommRingCat.of k))]
+    [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k))]
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hlci : IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))
+    (hZ : Unramified ((relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k))).subschemeι ≫
+      (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))) :
     Stacks.Curves.HasAtWorstNodalSingularities k X := by
   intro x hx
   rcases Stacks.Curves.smoothAt_or_isSeparable_and_depth_eq_one_and_fittingIdeal_eq_maximalIdeal
-      k (X ↘ Spec (CommRingCat.of k)) hequi hdim hlci hZ x hx with hsm | ⟨hsep, -, hdepth, hfit⟩
+      k (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) hequi hdim hlci hZ x hx with hsm | ⟨hsep, -, hdepth, hfit⟩
   · exact Or.inl hsm
   · refine Or.inr (((Stacks.Curves.isNode_tfae_of_isClosed k X hdim x hx).out 5 1).mp ?_)
     refine ⟨?_, hdepth, hfit⟩
     exact
-      isTranscendentalSeparable_residueField_of_isSeparable k (X ↘ Spec (CommRingCat.of k)) x hsep
+      isTranscendentalSeparable_residueField_of_isSeparable k (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) x hsep
 
 /-- **Condition (2) of Tag 0C4E gives geometric reducedness.** A locally algebraic scheme over a
 field, equidimensional of dimension one, which is a local complete intersection over that field
 and whose relative singular subscheme is unramified over it, is geometrically reduced
 (Tag 0E37). -/
 private theorem geometricallyReduced_of_lci_of_unramified (k : Type u) [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType g]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hlci : IsLocalCompleteIntersectionOverField g)
     (hZ : Unramified ((relativeSingularIdeal g).subschemeι ≫ g)) :
-    GeometricallyReduced g := by
-  let : X.Over (Spec (CommRingCat.of k)) := ⟨g⟩
-  have : LocallyOfFiniteType (X ↘ Spec (CommRingCat.of k)) :=
-    inferInstanceAs (LocallyOfFiniteType g)
+    AlgebraicGeometry.GeometricallyReduced g := by
+  let : X.Over (AlgebraicGeometry.Spec (CommRingCat.of k)) := ⟨g⟩
+  have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType g)
   exact Stacks.Curves.geometricallyReduced_of_hasAtWorstNodalSingularities k X hequi hdim
     (hasAtWorstNodalSingularities_of_lci_of_unramified k X hequi hdim hlci hZ)
 
 /-- **The fibres of an at-worst-nodal morphism of relative dimension one are geometrically
 reduced.** A nonempty fibre of such a morphism is geometrically reduced over the residue field of
 its base point (Tag 0E37). -/
-public theorem geometricallyReduced_fiber_of_nodal {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem geometricallyReduced_fiber_of_nodal {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) (s : S) (hs : Nonempty (f.fiber s)) :
-    GeometricallyReduced (f.fiberToSpecResidueField s) := by
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField s) := by
   obtain ⟨-, hlfp, hrd, hfib⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
-  let : LocallyOfFinitePresentation f := hlfp
-  have : LocallyOfFiniteType f := inferInstance
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfp
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f (S.fromSpecResidueField s)) inferInstance
   obtain ⟨hequi, hdim⟩ := hrd s hs
   obtain ⟨hlci, hZ⟩ := hfib s
@@ -166,28 +168,28 @@ public theorem geometricallyReduced_fiber_of_nodal {X S : Scheme.{u}} (f : X ⟶
     (f.fiberToSpecResidueField s) hequi hdim hlci hZ
 
 /-- **A nonempty fibre of an at-worst-nodal morphism of relative dimension one is reduced.** -/
-public theorem isReduced_fiber_of_nodal {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem isReduced_fiber_of_nodal {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) (s : S) (hs : Nonempty (f.fiber s)) :
-    IsReduced (f.fiber s) :=
-  have : GeometricallyReduced (f.fiberToSpecResidueField s) :=
+    AlgebraicGeometry.IsReduced (f.fiber s) :=
+  have : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField s) :=
     geometricallyReduced_fiber_of_nodal f hf s hs
   isReduced_of_geometricallyReduced (k := S.residueField s) (f.fiberToSpecResidueField s)
 
 /-- The closed subscheme cut out by the pullback of the vanishing ideal of a closed point is
 reduced when the scheme-theoretic fibre over that point is. -/
-private theorem isReduced_comap_closed_point_of_isReduced_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    (s : S) (hs : IsClosed ({s} : Set S)) [IsReduced (f.fiber s)] :
-    IsReduced ((Scheme.IdealSheafData.vanishingIdeal
+private theorem isReduced_comap_closed_point_of_isReduced_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (s : S) (hs : IsClosed ({s} : Set S)) [AlgebraicGeometry.IsReduced (f.fiber s)] :
+    AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{s}, hs⟩ : Closeds S)).comap f).subscheme :=
-  ObjectProperty.prop_of_iso IsReduced
+  ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced
     (exists_fiberIso_subscheme_comap_vanishingIdeal f s hs).choose inferInstance
 
 /-- The quotient of a local ring of a scheme by the stalk of an ideal sheaf whose closed
 subscheme is reduced is reduced. -/
-private theorem isReduced_quotient_idealStalk {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsReduced I.subscheme] (x : X) :
+private theorem isReduced_quotient_idealStalk {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsReduced I.subscheme] (x : X) :
     _root_.IsReduced ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk I x) := by
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
   let U' : X.affineOpens := ⟨U, hU⟩
   let e := (I.subschemeObjIso U').symm.commRingCatIsoToRingEquiv
   have : _root_.IsReduced (Γ(X, U) ⧸ I.ideal U') := isReduced_of_injective e e.injective
@@ -204,10 +206,10 @@ private theorem isReduced_quotient_idealStalk {X : Scheme.{u}} (I : X.IdealSheaf
 fibre is**, read as quotients of the local rings of the total space by the stalk of the pullback
 of the vanishing ideal of the point. -/
 public theorem isReduced_quotient_stalk_comap_vanishingIdeal
-    {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (hs : IsClosed ({s} : Set S))
-    [IsReduced (f.fiber s)] (d : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (hs : IsClosed ({s} : Set S))
+    [AlgebraicGeometry.IsReduced (f.fiber s)] (d : X) :
     _root_.IsReduced (X.presheaf.stalk d ⧸
-      IdealSheafData.stalk ((Scheme.IdealSheafData.vanishingIdeal
+      IdealSheafData.stalk ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{s}, hs⟩ : TopologicalSpace.Closeds S)).comap f) d) :=
   have := isReduced_comap_closed_point_of_isReduced_fiber f s hs
   isReduced_quotient_idealStalk _ d
@@ -218,24 +220,24 @@ factorization of the structure morphism. For `ν : P ⟶ Y` and `g : Y ⟶ Spec 
 geometrically reduced, if the local ring of `P` at `x` is a field then the residue field of `Y`
 at `ν x` is geometrically reduced over `k`. -/
 public theorem isGeometricallyReduced_residueField_of_isField_stalk
-    {k : Type u} [Field k] {P Y : Scheme.{u}}
-    (ν : P ⟶ Y) (g : Y ⟶ Spec (CommRingCat.of k))
-    [GeometricallyReduced (ν ≫ g)] (x : P) (hx : IsField (P.presheaf.stalk x)) :
-    letI : Algebra k ((Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))) :=
-      StructureSheaf.stalkAlgebra k (g (ν x))
+    {k : Type u} [Field k] {P Y : AlgebraicGeometry.Scheme.{u}}
+    (ν : P ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.GeometricallyReduced (ν ≫ g)] (x : P) (hx : IsField (P.presheaf.stalk x)) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (g (ν x))
     letI : Algebra k (Y.presheaf.stalk (ν x)) :=
       ((g.stalkMap (ν x)).hom.comp
-        (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
     Algebra.IsGeometricallyReduced k
       (IsLocalRing.ResidueField (Y.presheaf.stalk (ν x))) := by
-  let : Algebra k ((Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))) :=
-    StructureSheaf.stalkAlgebra k (g (ν x))
+  let : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (g (ν x))
   let : Algebra k (Y.presheaf.stalk (ν x)) :=
     ((g.stalkMap (ν x)).hom.comp
-      (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
   let : Algebra k (P.presheaf.stalk x) :=
     (((ν ≫ g).stalkMap x).hom.comp
-      (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (g (ν x))))).toAlgebra
   have : Algebra.IsGeometricallyReduced k (P.presheaf.stalk x) :=
     (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk (ν ≫ g) x).mp
       ((geometricallyReduced_iff_forall_isGeometricallyReducedAt _).mp inferInstance x)
@@ -252,7 +254,7 @@ public theorem isGeometricallyReduced_residueField_of_isField_stalk
         intro a
         change (ν.stalkMap x).hom ((g.stalkMap (ν x)).hom _) =
           ((ν ≫ g).stalkMap x).hom _
-        rw [Scheme.Hom.stalkMap_comp]
+        rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         rfl }
   have : IsLocalHom φ := ⟨fun a ha => (isUnit_map_iff (ν.stalkMap x).hom a).mp ha⟩
   exact Algebra.IsGeometricallyReduced.of_injective (IsLocalRing.ResidueField.mapAlgHom φ)
@@ -261,3 +263,4 @@ public theorem isGeometricallyReduced_residueField_of_isField_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

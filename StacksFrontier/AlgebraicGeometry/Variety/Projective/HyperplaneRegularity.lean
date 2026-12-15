@@ -107,13 +107,15 @@ field.
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -131,7 +133,7 @@ public def HasHyperplaneRestrictionSequences {k : Type u} [Field k] (n : ℕ)
     (j : projectiveSpaceOverRing (n - 1) (.of k) ⟶ projectiveSpaceOverRing n (.of k)) : Prop :=
   ∀ d : ℤ, ∃ (a : projectiveTwist n F (d - 1) ⟶ projectiveTwist n F d)
       (b : projectiveTwist n F d ⟶
-        (Scheme.Modules.pushforward j).obj (projectiveTwist (n - 1) G d))
+        (AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist (n - 1) G d))
       (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact
 
 /-- Vanishing of `H^i` of a sheaf on the hyperplane is equivalent to that of its pushforward,
@@ -139,12 +141,12 @@ since the inclusion `j` is affine. -/
 private theorem isZero_Hgroup_iff_isZero_pushforward {k : Type u} [Field k] {n : ℕ}
     (G : (projectiveSpaceOverRing (n - 1) (.of k)).Modules) [G.IsQuasicoherent]
     (j : projectiveSpaceOverRing (n - 1) (.of k) ⟶ projectiveSpaceOverRing n (.of k))
-    [IsAffineHom j] (i : ℕ) (d : ℤ) :
+    [AlgebraicGeometry.IsAffineHom j] (i : ℕ) (d : ℤ) :
     IsZero (Hgroup (projectiveSpaceOverRing (n - 1) (.of k)).ringCatSheaf ⊤ i
         (projectiveTwist (n - 1) G d)) ↔
       IsZero (((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
         (secF (projectiveSpaceOverRing n (.of k)).ringCatSheaf ⊤)).functor i).obj
-          ((Scheme.Modules.pushforward j).obj (projectiveTwist (n - 1) G d))) :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist (n - 1) G d))) :=
   ⟨fun h => IsZero.of_iso h
     ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso j i).app
       ⟨projectiveTwist (n - 1) G d, inferInstance⟩).symm,
@@ -168,10 +170,10 @@ The sequences are an input here. Tag 08A5 itself, with the hyperplane of [Stacks
 `StacksFrontier/AlgebraicGeometry/Variety/Projective/HyperplaneRestrictionRegularity.lean`. -/
 public theorem isMRegular_of_hyperplaneRestriction
     (k : Type u) [Field k] (n : ℕ) (hn : 1 ≤ n)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
-    (G : (projectiveSpaceOverRing (n - 1) (.of k)).Modules) [G.IsCoherent]
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
+    (G : (projectiveSpaceOverRing (n - 1) (.of k)).Modules) [(Root.SheafOfModules.IsCoherent G)]
     (j : projectiveSpaceOverRing (n - 1) (.of k) ⟶ projectiveSpaceOverRing n (.of k))
-    [IsAffineHom j]
+    [AlgebraicGeometry.IsAffineHom j]
     (hses : HasHyperplaneRestrictionSequences n F G j)
     (hF : IsMRegular k n F m) :
     IsMRegular k (n - 1) G m := by
@@ -198,16 +200,16 @@ records.
 An induction on the dimension needs the data in every dimension it passes through, which is why
 the dimension is quantified here rather than fixed. -/
 public def HasHyperplaneRestrictionData (k : Type u) [Field k] : Prop :=
-  ∀ N : ℕ, 1 ≤ N → ∀ F : (projectiveSpaceOverRing N (.of k)).Modules, F.IsCoherent →
-    ∃ (G : (projectiveSpaceOverRing (N - 1) (.of k)).Modules) (_ : G.IsCoherent)
+  ∀ N : ℕ, 1 ≤ N → ∀ F : (projectiveSpaceOverRing N (.of k)).Modules, (Root.SheafOfModules.IsCoherent F) →
+    ∃ (G : (projectiveSpaceOverRing (N - 1) (.of k)).Modules) (_ : (Root.SheafOfModules.IsCoherent G))
       (j : projectiveSpaceOverRing (N - 1) (.of k) ⟶ projectiveSpaceOverRing N (.of k))
-      (_ : IsAffineHom j), HasHyperplaneRestrictionSequences N F G j
+      (_ : AlgebraicGeometry.IsAffineHom j), HasHyperplaneRestrictionSequences N F G j
 
 /-- The induction on the dimension behind [Stacks, Tag 08A6], over a field that carries the
 hyperplane restriction data of [Stacks, Tag 08A0] in every positive dimension. -/
 private theorem isMRegular_add_one_of_hasData (k : Type u) [Field k]
     (hres : HasHyperplaneRestrictionData k) (n : ℕ) :
-    ∀ (F : (projectiveSpaceOverRing n (.of k)).Modules) (hF : F.IsCoherent) (m : ℤ),
+    ∀ (F : (projectiveSpaceOverRing n (.of k)).Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (m : ℤ),
       @IsMRegular k _ n F hF m → @IsMRegular k _ n F hF (m + 1) := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -275,14 +277,14 @@ above the dimension for `i = n`. -/
 @[stacks 08A6 "an m-regular coherent sheaf on projective space is (m+1)-regular"]
 public theorem isMRegular_add_one
     (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
     (hF : IsMRegular k n F m) :
     IsMRegular k n F (m + 1) := by
   let _ : Infinite (RatFunc k) := infinite_ratFunc k
-  let _ : IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of (RatFunc k)))
-  let hFK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F).IsCoherent :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of (RatFunc k)))
+  let hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) F
   exact (isMRegular_iff_fieldExtension k (RatFunc k) n F (m + 1)).mpr
     (isMRegular_add_one_of_hasData (RatFunc k) (hasHyperplaneRestrictionData (RatFunc k)) n _
@@ -291,3 +293,4 @@ public theorem isMRegular_add_one
 end AlgebraicGeometry
 
 end
+end Stacks

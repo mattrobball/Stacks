@@ -58,11 +58,13 @@ map, which is what makes a standard Zariski covering a covering in the sense abo
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The five topologies admitting standard affine coverings. -/
 public inductive CoveringTopology where
@@ -72,13 +74,13 @@ public inductive CoveringTopology where
 /-- The property required of morphisms in a covering family for the selected topology. -/
 @[stacks 03X8 "morphism property for each topology"]
 public abbrev coveringMorphismProperty (τ : CoveringTopology) :
-    MorphismProperty Scheme.{u} :=
+    MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   match τ with
-  | .fppf => @Flat ⊓ @LocallyOfFinitePresentation
+  | .fppf => @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation
   | .syntomic => @Syntomic
-  | .smooth => @Smooth
-  | .etale => @Etale
-  | .zariski => @IsOpenImmersion
+  | .smooth => @AlgebraicGeometry.Smooth
+  | .etale => @AlgebraicGeometry.Etale
+  | .zariski => @AlgebraicGeometry.IsOpenImmersion
 
 add_to_stacks 03X8 "precoverage of jointly surjective families"
   AlgebraicGeometry.Scheme.precoverage
@@ -91,22 +93,23 @@ add_to_sga "4 VII 1.2" "more general" AlgebraicGeometry.Scheme.ofArrows_mem_prec
 /-- A finite family of affine schemes covering an affine target, with morphisms of the standard
 form appropriate to the chosen topology. -/
 @[stacks 03X9]
-public structure IsStandardCovering (τ : CoveringTopology) {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
+public structure IsStandardCovering (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
   /-- The family has finitely many members. -/
   finite_index : Finite I
   /-- Every source is affine. -/
-  affine_source : ∀ i, IsAffine (U i)
+  affine_source : ∀ i, AlgebraicGeometry.IsAffine (U i)
   /-- The images of the members cover the target. -/
   jointly_surjective : (⋃ i, Set.range (f i)) = Set.univ
   /-- Every member has the standard affine form attached to the topology. -/
   standard : ∀ i,
     match τ with
-    | .fppf => Flat (f i) ∧ FinitePresentation (f i)
+    | .fppf => AlgebraicGeometry.Flat (f i) ∧ FinitePresentation (f i)
     | .syntomic => @IsStandardSyntomic (U i) T (affine_source i) inferInstance (f i)
     | .smooth => @IsStandardSmooth (U i) T (affine_source i) inferInstance (f i)
-    | .etale => Etale (f i)
+    | .etale => AlgebraicGeometry.Etale (f i)
     | .zariski => ∃ a : Γ(T, ⊤), ∃ e : U i ≅ (T.basicOpen a).toScheme,
         f i = e.hom ≫ (T.basicOpen a).ι
 
 end AlgebraicGeometry
+end Stacks

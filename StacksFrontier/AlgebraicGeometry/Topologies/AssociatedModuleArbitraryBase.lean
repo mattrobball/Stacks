@@ -73,11 +73,11 @@ the pullback map on morphisms, conjugated by `Stacks.Sites.pullComparison`. -/
 public theorem presheafHom_toOver_map {X Y : C} (q : Y ⟶ X)
     (φ : (Scheme.Modules.pullback (toOver.obj X).hom).obj M ⟶
       (Scheme.Modules.pullback (toOver.obj X).hom).obj N) :
-    (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map q.op φ =
+    (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map q.op φ =
       (pullComparison S toOver q).inv.app M ≫
         (Scheme.Modules.pullback (toOver.map q).left).map φ ≫
           (pullComparison S toOver q).hom.app N := by
-  refine (modulePullbackPseudofunctor_pullHom (toOver.map q).left (toOver.obj X).hom
+  refine (AlgebraicGeometry.modulePullbackPseudofunctor_pullHom (toOver.map q).left (toOver.obj X).hom
     (toOver.obj Y).hom (Over.w (toOver.map q)) M N φ).trans ?_
   simp only [pullComparison, Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app, Category.assoc]
   rfl
@@ -89,7 +89,7 @@ public theorem presheafHom_toOver_map_eq_iff {X Y : C} (q : Y ⟶ X)
       (Scheme.Modules.pullback (toOver.obj X).hom).obj N)
     (ψ : (Scheme.Modules.pullback (toOver.obj Y).hom).obj M ⟶
       (Scheme.Modules.pullback (toOver.obj Y).hom).obj N) :
-    (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map q.op φ = ψ ↔
+    (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map q.op φ = ψ ↔
       (Scheme.Modules.pullback (toOver.map q).left).map φ ≫
           (pullComparison S toOver q).hom.app N =
         (pullComparison S toOver q).hom.app M ≫ ψ := by
@@ -108,7 +108,7 @@ public theorem unit_comp_pullComparison_app_top (P : S.Modules) {X Y : C} (q : Y
           ((Scheme.Modules.pullback (toOver.obj X).hom).obj P) ≫
         (Scheme.Modules.pushforward (toOver.map q).left).map
           ((pullComparison S toOver q).hom.app P)).app ⊤ m =
-      pullbackSectionsMap P (toOver.map q) m := by
+      AlgebraicGeometry.pullbackSectionsMap P (toOver.map q) m := by
   have h := unit_comp_pushforward_map_app_top P (toOver.map q)
     (𝟙 ((Scheme.Modules.pullback (toOver.obj Y).hom).obj P)) m
   rw [Category.comp_id] at h
@@ -118,7 +118,7 @@ public theorem unit_comp_pullComparison_app_top (P : S.Modules) {X Y : C} (q : Y
 /-- **The restriction maps of the presheaf of morphisms fix the pullbacks of a morphism on the
 base.** -/
 public theorem presheafHom_toOver_map_pullbackMap {X Y : C} (q : Y ⟶ X) (φ : M ⟶ N) :
-    (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map q.op
+    (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map q.op
         ((Scheme.Modules.pullback (toOver.obj X).hom).map φ) =
       (Scheme.Modules.pullback (toOver.obj Y).hom).map φ := by
   rw [presheafHom_toOver_map_eq_iff]
@@ -166,12 +166,12 @@ public theorem presheafHom_toOver_map_localHom
     (a : associatedModulePresheaf S M toOver ⟶ associatedModulePresheaf S N toOver)
     {X Y : C} (f : Y ⟶ X) (hX : IsAffine (toOver.obj X).left)
     (hY : IsAffine (toOver.obj Y).left) :
-    (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map f.op
+    (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map f.op
         (localHom S toOver a X hX) = localHom S toOver a Y hY := by
   have := hX
   have := hY
   rw [presheafHom_toOver_map_eq_iff]
-  refine Scheme.Modules.hom_ext_of_unit_app_top (toOver.map f).left
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext_of_unit_app_top (toOver.map f).left
     ((Scheme.Modules.pullback (toOver.obj X).hom).obj M)
     ((Scheme.Modules.pullback (toOver.obj Y).hom).obj N) (fun m => ?_)
   have hnatu : (Scheme.Modules.pullbackPushforwardAdjunction (toOver.map f).left).unit.app
@@ -188,13 +188,13 @@ public theorem presheafHom_toOver_map_localHom
         (Scheme.Modules.pushforward (toOver.map f).left).map
           ((Scheme.Modules.pullback (toOver.map f).left).map (localHom S toOver a X hX) ≫
             (pullComparison S toOver f).hom.app N)).app ⊤) m =
-      pullbackSectionsMap N (toOver.map f) ((localHom S toOver a X hX).app ⊤ m) := by
+      AlgebraicGeometry.pullbackSectionsMap N (toOver.map f) ((localHom S toOver a X hX).app ⊤ m) := by
     rw [Functor.map_comp, ← Category.assoc, hnatu, Category.assoc]
     exact unit_comp_pullComparison_app_top S toOver N f ((localHom S toOver a X hX).app ⊤ m)
   refine hL.trans (Eq.trans ?_ (unit_comp_pushforward_map_app_top M (toOver.map f)
     (localHom S toOver a Y hY) m).symm)
   rw [localHom_app_top S toOver a X hX m,
-    localHom_app_top S toOver a Y hY (pullbackSectionsMap M (toOver.map f) m)]
+    localHom_app_top S toOver a Y hY (AlgebraicGeometry.pullbackSectionsMap M (toOver.map f) m)]
   exact (PresheafOfModules.naturality_apply a f.op m).symm
 
 /-! ### The presieve of the affine objects -/
@@ -222,26 +222,26 @@ its source. -/
 public noncomputable def localHomFamily
     (a : associatedModulePresheaf S M toOver ⟶ associatedModulePresheaf S N toOver) (X : C) :
     Presieve.FamilyOfElements
-      (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N) (affinePresieve S toOver X) :=
+      (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N) (affinePresieve S toOver X) :=
   fun _ _ hf => localHom S toOver a _ hf
 
 omit [M.IsQuasicoherent] [N.IsQuasicoherent] in
 /-- Two successive restriction maps of the presheaf of morphisms compose. -/
 public theorem presheafHom_map_map {X Y Z : C} (g : Z ⟶ Y) (v : X ⟶ Z)
-    (x : (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).obj (op Y)) :
-    (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map v.op
-        ((toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map g.op x) =
-      (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map (v ≫ g).op x := by
+    (x : (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).obj (op Y)) :
+    (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map v.op
+        ((toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map g.op x) =
+      (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map (v ≫ g).op x := by
   rw [op_comp, Functor.map_comp]
   rfl
 
 /-- The presheaf of morphisms is a sheaf for `Stacks.Sites.affinePresieve` as soon as it is a
 sheaf for the covering sieves of the affine objects. -/
 private theorem isSheafFor_affinePresieve {M N : S.Modules} (J : GrothendieckTopology C)
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X) (X : C) :
-    Presieve.IsSheafFor (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N)
+    Presieve.IsSheafFor (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N)
       (affinePresieve S toOver X) := by
   rw [Presieve.isSheafFor_iff_generate, generate_affinePresieve]
   exact hH _ (hcover X)
@@ -250,17 +250,17 @@ omit [M.IsQuasicoherent] [N.IsQuasicoherent] in
 /-- **The presheaf of morphisms is separated for `Stacks.Sites.affinePresieve`** as soon as it is
 a sheaf for the covering sieves of the affine objects. -/
 public theorem isSeparatedFor_affinePresieve (J : GrothendieckTopology C)
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X) (X : C) :
-    Presieve.IsSeparatedFor (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N)
+    Presieve.IsSeparatedFor (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N)
       (affinePresieve S toOver X) :=
   (isSheafFor_affinePresieve S toOver J hH hcover X).isSeparatedFor
 
 /-- **`Stacks.Sites.localHomFamily` is compatible**, as soon as the arrows factoring through an
 affine object cover every object and the presheaf of morphisms is a sheaf. -/
 public theorem localHomFamily_compatible (J : GrothendieckTopology C)
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X)
     (a : associatedModulePresheaf S M toOver ⟶ associatedModulePresheaf S N toOver) (X₀ : C) :
@@ -268,8 +268,8 @@ public theorem localHomFamily_compatible (J : GrothendieckTopology C)
   intro Y₁ Y₂ Z g₁ g₂ f₁ f₂ h₁ h₂ _
   refine (isSeparatedFor_affinePresieve S toOver J hH hcover Z).ext (fun V v hv => ?_)
   have key : ∀ (Y : C) (g : Z ⟶ Y) (hY : IsAffine (toOver.obj Y).left),
-      (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map v.op
-          ((toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map g.op
+      (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map v.op
+          ((toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map g.op
             (localHom S toOver a Y hY)) = localHom S toOver a V hv := by
     intro Y g hY
     exact (presheafHom_map_map S toOver g v (localHom S toOver a Y hY)).trans
@@ -289,7 +289,7 @@ morphism from every object.  Then every map `a : Mᵃ ⟶ Nᵃ` of associated pr
 agrees, over the objects with affine underlying scheme, with the map induced by some morphism
 `φ : M ⟶ N`. -/
 public theorem exists_hom_associatedModuleMap_app_eq_of_isPrestack
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X)
     (X₀ : C) [IsIso (toOver.obj X₀).hom] (hterm : ∀ X : C, Nonempty (X ⟶ X₀))
@@ -303,7 +303,7 @@ public theorem exists_hom_associatedModuleMap_app_eq_of_isPrestack
     (F := Scheme.Modules.pullback (toOver.obj X₀).hom) t
   refine ⟨φ, fun X hX => ?_⟩
   obtain ⟨f⟩ := hterm X
-  have h1 : (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N).map f.op t
+  have h1 : (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N).map f.op t
       = localHom S toOver a X hX := ht f hX
   rw [← hφ, presheafHom_toOver_map_pullbackMap] at h1
   refine ModuleCat.hom_ext (LinearMap.ext fun m => ?_)
@@ -315,7 +315,7 @@ public theorem exists_hom_associatedModuleMap_app_eq_of_isPrestack
 quasi-coherent modules on a base which is not assumed affine is determined by the induced maps on
 the sections of the associated presheaves of modules, on a site satisfying the same hypotheses. -/
 public theorem associatedModuleMap_injective_of_isPrestack
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X)
     (X₀ : C) [IsIso (toOver.obj X₀).hom] :
@@ -335,7 +335,7 @@ public theorem associatedModuleMap_injective_of_isPrestack
 of `Stacks.Sites.exists_hom_associatedModuleMap_app_eq_of_isPrestack` the map `φ ↦ φᵃ` is
 surjective on morphisms of quasi-coherent modules. -/
 public theorem surjective_associatedModuleMap_of_isPrestack
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hN : Presheaf.IsSheaf J (associatedPresheaf S N toOver))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X)
@@ -350,7 +350,7 @@ not assumed affine, satisfying the hypotheses of
 on morphisms of quasi-coherent modules, which is full faithfulness of `M ↦ Mᵃ` at the pair
 `(M, N)`. -/
 public theorem bijective_associatedModuleMap_of_isPrestack
-    (hH : Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N))
+    (hH : Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N))
     (hN : Presheaf.IsSheaf J (associatedPresheaf S N toOver))
     (hcover : ∀ X : C, Sieve.coverByImage
       (ObjectProperty.ι (fun Y : C ↦ IsAffine (toOver.obj Y).left)) X ∈ J X)
@@ -397,7 +397,7 @@ the coverings of the site**: for all quasi-coherent modules `M` and `N` on `S`, 
 morphisms of the pullbacks of `M` and `N` is a sheaf for `J`. -/
 public def IsPrestackOver : Prop :=
   ∀ (M N : S.Modules), M.IsQuasicoherent → N.IsQuasicoherent →
-    Presieve.IsSheaf J (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom M N)
+    Presieve.IsSheaf J (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom M N)
 
 /-- **Descent, Lemma 0GN7 over an arbitrary base, faithfulness clause, as a property of the
 functor.**  On a site satisfying the hypotheses of

@@ -120,7 +120,7 @@ section SiteMorphism
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -151,7 +151,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additiv
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- Mathlib's comparison `ν : f^*𝒪_D ⟶ 𝒪_C`, with its source and target ascribed at the monoidal
 unit of Tag 01CA and at the spelling of the two structure sheaves that
@@ -181,7 +181,7 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- `Stacks.Sheaves.DerivedPullback.pullbackModulesSiteIso_hom_app_unit_comp_pullbackObjUnitToUnit`
 at the ascribed spellings. -/
-private lemma unitComparison (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+private lemma unitComparison (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (pullbackModulesSiteIso f hmos).hom.app
         (𝟙_ (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) ≫
         unitComparisonAscribed f =
@@ -206,7 +206,7 @@ comparison of Stacks 03EL for the site-presented pullback is the one for the fou
 conjugated by the identification of the two, the action of the tensor bifunctor on the unit
 comparison is a left whiskering, and the unit law of
 `Stacks.SheafOfModules.sheafTensorUnitNatIso` is the right unitor. -/
-private lemma lhs_eq (hmos : f.u.IsMorphismOfSites Y.J X.J)
+private lemma lhs_eq (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     pullbackToposTensorMap f hmos A
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫
@@ -340,7 +340,7 @@ and leaves open. It is the transport of
 `Stacks.SheafOfModules.RingedToposPullback.rightUnitality` along the identification of the two
 pullbacks of sheaves of modules, the two unit comparisons and the two right unitors; see the
 implementation notes for the three identifications. -/
-theorem pullbackToposRightUnitorCoherence (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+theorem pullbackToposRightUnitorCoherence (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     PullbackToposRightUnitorCoherence f hmos := by
   intro A
   have h1 := lhs_eq f hmos A

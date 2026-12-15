@@ -54,15 +54,17 @@ epimorphism.
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two transformations from a representable presheaf on the big fppf category over `S` to an
 fppf sheaf which agree after restriction along the members of a jointly surjective family of
@@ -99,17 +101,17 @@ private theorem comp_eq_of_affine_etale_chart
     {z₁ z₂ : T'.obj ⟶ X.obj}
     (hz₁a : T.ι ≫ z₁ = a) (hz₁b : z₁ ≫ f.hom = b)
     (hz₂a : T.ι ≫ z₂ = a) (hz₂b : z₂ ≫ f.hom = b)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (q : yoneda.obj V ⟶ T'.obj)
-    (hq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     q ≫ z₁ = q ≫ z₂ := by
   obtain ⟨V₀, i, p, hpb, hci, hker⟩ :=
     exists_nthOrderThickening_chart_pullback B S hS hT V q hq
-  have hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := by
+  have hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := by
     have := hci
     have := hV
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
   have hw : yoneda.map i ≫ q = p ≫ T.ι := hpb.w.symm
   have hrestrict (z : T'.obj ⟶ X.obj) (hza : T.ι ≫ z = a) :
       X.obj.map i.op (yonedaEquiv (q ≫ z)) = yonedaEquiv (p ≫ a) := by
@@ -150,12 +152,12 @@ theorem FormallyUnramified.lifts_unique_of_firstOrderThickening
     obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk
       (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i))).surjective (e.inv.base x)
     refine ⟨i, y, ?_⟩
-    rw [← hje i, Scheme.Hom.comp_apply]
+    rw [← hje i, AlgebraicGeometry.Scheme.Hom.comp_apply]
     have : (Sigma.ι (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) i).base y =
         e.inv.base x := by
       rw [← hy]
       simp
-    rw [this, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [this, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     simp
   -- The chart is an epimorphism of fppf sheaves.
   let Usheaf : Sheaf (BigFppfOver.topology B S hS) (Type u) :=
@@ -174,3 +176,4 @@ theorem FormallyUnramified.lifts_unique_of_firstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

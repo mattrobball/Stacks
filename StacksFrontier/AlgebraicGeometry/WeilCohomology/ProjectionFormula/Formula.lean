@@ -41,29 +41,29 @@ namespace ExternallyGradedAlgebra
 
 /-- Transporting the right factor of a product along an equality of degrees does not change the
 product, heterogeneously. -/
-theorem mul_degreeCast_heq {R : Type v} [CommRing R] {A : ExternallyGradedAlgebra.{v, w} R}
+theorem _root_.Stacks.ExternallyGradedAlgebra.mul_degreeCast_heq {R : Type v} [CommRing R] {A : Stacks.ExternallyGradedAlgebra.{v, w} R}
     (i j j' : ℤ) (h : j = j') (x : A.piece i) (y : A.piece j) :
-    A.mul i j' x (ExternallyGraded.degreeCast (R := R) h y) ≍ A.mul i j x y := by
+    A.mul i j' x (Stacks.ExternallyGraded.degreeCast (R := R) h y) ≍ A.mul i j x y := by
   cases h
   rfl
 
 /-- Associativity of the product, read as an equation between elements of the piece of degree
 `d` after transporting both bracketings there. -/
-theorem degreeCast_mul_mul {R : Type v} [CommRing R] {A : ExternallyGradedAlgebra.{v, w} R}
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_mul {R : Type v} [CommRing R] {A : Stacks.ExternallyGradedAlgebra.{v, w} R}
     (d i j : ℤ) (x : A.piece i) (y : A.piece j) (z : A.piece (d - (i + j))) :
-    ExternallyGraded.degreeCast (R := R) (show i + (d - i) = d by omega)
+    Stacks.ExternallyGraded.degreeCast (R := R) (show i + (d - i) = d by omega)
         (A.mul i (d - i) x
-          (ExternallyGraded.degreeCast (R := R)
+          (Stacks.ExternallyGraded.degreeCast (R := R)
             (show j + (d - (i + j)) = d - i by omega) (A.mul j (d - (i + j)) y z))) =
-      ExternallyGraded.degreeCast (R := R) (show i + j + (d - (i + j)) = d by omega)
+      Stacks.ExternallyGraded.degreeCast (R := R) (show i + j + (d - (i + j)) = d by omega)
         (A.mul (i + j) (d - (i + j)) (A.mul i j x y) z) :=
   eq_of_heq <|
-    (ExternallyGraded.degreeCast_heq (R := R) (X := A.piece)
+    (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := A.piece)
           (show i + (d - i) = d by omega) _).trans <|
-      (mul_degreeCast_heq i (j + (d - (i + j))) (d - i) (by omega) x
+      (Stacks.ExternallyGradedAlgebra.mul_degreeCast_heq i (j + (d - (i + j))) (d - i) (by omega) x
             (A.mul j (d - (i + j)) y z)).trans <|
         (A.mul_assoc i j (d - (i + j)) x y z).symm.trans
-          (ExternallyGraded.degreeCast_heq (R := R) (X := A.piece)
+          (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := A.piece)
             (show i + j + (d - (i + j)) = d by omega) _).symm
 
 end ExternallyGradedAlgebra

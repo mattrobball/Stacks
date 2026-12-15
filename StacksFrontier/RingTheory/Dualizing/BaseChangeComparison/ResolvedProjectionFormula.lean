@@ -41,7 +41,8 @@ computable.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -404,3 +405,4 @@ theorem resolvedProjectionFormula_hom_app (K : CochainComplex (ModuleCat.{max v 
 end Clean
 
 end Dualizing
+end Stacks

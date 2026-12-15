@@ -104,15 +104,17 @@ and cancelling the fully faithful inclusion of `D_perf` into `D(𝒪_X)`.
 * [Stacks Project, Tag 0B55](https://stacks.math.columbia.edu/tag/0B55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the Fourier-Mukai
 -- functor, the convolution kernel and the diagonal kernel are all read at, over the locally
@@ -132,7 +134,7 @@ through the computation of `Φ_{Rs_*𝒪_Z}` at a section `s`, as
 `AlgebraicGeometry.fourierMukaiDiagonalKernelIso`. This is that statement in a shape with no free
 variables, for modules that want it as a single proposition. -/
 abbrev DiagonalFourierMukaiIsIdentity : Prop :=
-  ∀ {S X : Scheme.{u}} (f : X ⟶ S), IsSeparated f →
+  ∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), AlgebraicGeometry.IsSeparated f →
     Nonempty (fourierMukai f f (diagonalKernel f) ≅ 𝟭 (DerivedCategory X.Modules))
 
 /-- **[Stacks, Tag 0FYT], clause (3)**: if `X ⟶ S` is proper, flat and of finite presentation and
@@ -144,8 +146,8 @@ The clause is proved in the source's own form as
 This is that statement in a shape with no free variables, for modules that want it as a single
 proposition. -/
 abbrev FourierMukaiPreservesPerfect : Prop :=
-  ∀ {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), IsProper f → Flat f →
-    LocallyOfFinitePresentation f →
+  ∀ {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), AlgebraicGeometry.IsProper f → AlgebraicGeometry.Flat f →
+    AlgebraicGeometry.LocallyOfFinitePresentation f →
       ∀ K : DerivedCategory (Limits.pullback f g).Modules,
         IsPerfect (X := (Limits.pullback f g).toRingedSpace) K →
           ∀ M : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) M →
@@ -155,7 +157,7 @@ abbrev FourierMukaiPreservesPerfect : Prop :=
 
 section Kernels
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- An isomorphism of kernels induces an isomorphism of the Fourier-Mukai functors they define:
 `Φ_K` depends on `K` only through the functor `- ⊗^𝐋_{𝒪_{X ×_S Y}} K`, which is functorial in
@@ -170,7 +172,7 @@ private def fourierMukaiIsoOfKernelIso
 
 /-- The isomorphism of Fourier-Mukai functors induced by an isomorphism of kernels, read on the
 quasi-coherent derived categories. -/
-private def quasiCoherentFourierMukaiIsoOfKernelIso [QuasiCompact f] [QuasiSeparated f]
+private def quasiCoherentFourierMukaiIsoOfKernelIso [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     {K K' : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
     (hK' : IsQCohAll K') (e : K ≅ K') :
     quasiCoherentFourierMukai f g K hK ≅ quasiCoherentFourierMukai f g K' hK' := by
@@ -186,13 +188,13 @@ end Kernels
 
 section Composite
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The Fourier-Mukai functor of the diagonal kernel is the identity of `D_QCoh(𝒪_X)`, given the
 carried assertion of [Stacks, Tag 0FYV] that it is the identity of `D(𝒪_X)`: the two functors
 agree on underlying objects, so the isomorphism restricts componentwise. -/
-private def quasiCoherentFourierMukaiDiagonalIso [IsSeparated f] [QuasiCompact f]
-    [QuasiSeparated f]
+private def quasiCoherentFourierMukaiDiagonalIso [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f]
     (ediag : fourierMukai f f (diagonalKernel f) ≅ 𝟭 (DerivedCategory X.Modules)) :
     quasiCoherentFourierMukai f f (diagonalKernel f)
         (isQuasicoherent_homology_diagonalKernel f) ≅
@@ -212,8 +214,8 @@ and `K'`; the isomorphism `eX` of [Stacks, Tag 0G0I] rewrites that kernel as the
 [Stacks, Tag 0FYS] be applied at `(X, Y, X)`. -/
 private def quasiCoherentFourierMukaiCompIso
     (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [Flat f] [Flat g] [IsSeparated f]
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
     {K' : DerivedCategory (Limits.pullback g f).Modules} (hK' : IsQCohAll K')
     (ediag : fourierMukai f f (diagonalKernel f) ≅ 𝟭 (DerivedCategory X.Modules))
@@ -231,7 +233,7 @@ end Composite
 
 section Main
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The Fourier-Mukai kernel of a relative equivalence has quasi-coherent cohomology
 sheaves**, being perfect by the first clause of [Stacks, Tag 0G0I]. -/
@@ -246,8 +248,8 @@ theorem isQuasicoherent_homology_of_isRelativeEquivalenceKernel
 `Φ_K : D_perf(𝒪_X) ⥤ D_perf(𝒪_Y)` named in [Stacks, Tag 0FYQ]. It exists for a perfect `K` and a
 proper flat `X ⟶ S` of finite presentation by clause (3) of [Stacks, Tag 0FYT],
 `AlgebraicGeometry.isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlatFinitePresentation`. -/
-def perfectFourierMukai [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (K : DerivedCategory (Limits.pullback f g).Modules)
+def perfectFourierMukai [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K) :
     (Stacks.Duality.perfectDerivedObjects X).FullSubcategory ⥤
       (Stacks.Duality.perfectDerivedObjects Y).FullSubcategory :=
@@ -256,7 +258,7 @@ def perfectFourierMukai [IsProper f] [Flat f]
       M.property
 
 /-- A perfect complex has quasi-coherent cohomology, so `D_perf(𝒪_X)` maps to `D_QCoh(𝒪_X)`. -/
-private def perfectToQuasicoherent (X : Scheme.{u}) :
+private def perfectToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (Stacks.Duality.perfectDerivedObjects X).FullSubcategory ⥤ QuasicoherentDerivedCategory X :=
   (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)).lift
     (Stacks.Duality.perfectDerivedObjects X).ι fun M =>
@@ -264,7 +266,7 @@ private def perfectToQuasicoherent (X : Scheme.{u}) :
 
 /-- An isomorphism `F ⋙ G ≅ 𝟭` of functors on `D_QCoh` descends to `D_perf` along the fully
 faithful inclusions, once the functors on `D_perf` are compatible with those on `D_QCoh`. -/
-private def perfectCompIsoOfQuasiCoherent {X Y : Scheme.{u}}
+private def perfectCompIsoOfQuasiCoherent {X Y : AlgebraicGeometry.Scheme.{u}}
     {F : (Stacks.Duality.perfectDerivedObjects X).FullSubcategory ⥤
       (Stacks.Duality.perfectDerivedObjects Y).FullSubcategory}
     {G : (Stacks.Duality.perfectDerivedObjects Y).FullSubcategory ⥤
@@ -294,7 +296,7 @@ functors are the identities. [Stacks, Tag 0FYS] is used through
 `Φ_{𝒪_Δ}` is the identity is `AlgebraicGeometry.fourierMukaiDiagonalKernelIso`. -/
 @[stacks 0G0J "Phi_K : D_QCoh(O_X) -> D_QCoh(O_Y) is an equivalence"]
 theorem isEquivalence_quasiCoherentFourierMukai
-    [Smooth f] [Smooth g] [IsProper f] [IsProper g]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g]
     {K : DerivedCategory (Limits.pullback f g).Modules}
     (hK : IsRelativeEquivalenceKernel f g K) :
     (quasiCoherentFourierMukai f g K
@@ -323,7 +325,7 @@ functors on `D_perf` exist at all is clause (3) of [Stacks, Tag 0FYT], the theor
 appealed to inside `AlgebraicGeometry.perfectFourierMukai`. -/
 @[stacks 0G0J "Phi_K : D_perf(O_X) -> D_perf(O_Y) is an equivalence"]
 theorem isEquivalence_perfectFourierMukai
-    [Smooth f] [Smooth g] [IsProper f] [IsProper g]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g]
     {K : DerivedCategory (Limits.pullback f g).Modules}
     (hK : IsRelativeEquivalenceKernel f g K) :
     (perfectFourierMukai f g K hK.1).IsEquivalence := by
@@ -344,3 +346,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

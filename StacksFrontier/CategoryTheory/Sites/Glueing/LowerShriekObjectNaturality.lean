@@ -174,7 +174,7 @@ end Stacks.CategoryTheory
 
 namespace CategoryTheory.SemiRepresentable
 
-open CategoryTheory.OverShriek
+open _root_.Stacks.CategoryTheory.OverShriek
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C) {U V : C} (g : U ⟶ V)
 
@@ -182,8 +182,8 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C) {U V : C} (
 `Over.map g ⋙ Over.forget V = Over.forget U` on the nose, which is why
 `CategoryTheory.SemiRepresentable.overMapPullbackIso` is
 `CategoryTheory.Functor.sheafPushforwardContinuousComp'` at `Iso.refl`. -/
-theorem overMapPullbackIso_hom_app (Z : Sheaf J (Type u)) :
-    (overMapPullbackIso J g).hom.app Z = 𝟙 ((J.overPullback (Type u) U).obj Z) := by
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso_hom_app (Z : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g).hom.app Z = 𝟙 ((J.overPullback (Type u) U).obj Z) := by
   apply Sheaf.hom_ext
   change Functor.whiskerRight (NatTrans.op (𝟙 (Over.map g ⋙ Over.forget V)))
       ((sheafToPresheaf J (Type u)).obj Z) = 𝟙 (((J.overPullback (Type u) U).obj Z).obj)
@@ -196,15 +196,15 @@ by the one-object relocalization comparison gives the tautological section of `h
 `h_g^#`: over the object `A →φ U` of `C/U` both are the image of `φ ≫ g` under the sheafification
 unit of `h_V`, on the left because `Over.map g` sends `A →φ U` to `A →{φ ≫ g} V`, on the right by
 naturality of the sheafification unit along `h_g`. -/
-theorem overMapPullback_tautologicalSection (W : Sheaf (J.over V) (Type u)) :
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overMapPullback_tautologicalSection (W : Sheaf (J.over V) (Type u)) :
     ((Over.map g).sheafPushforwardContinuous (Type u) (J.over U) (J.over V)).map
           (tautologicalSection V J W) ≫
-        (overMapPullbackIso J g).hom.app ((presheafToSheaf J (Type u)).obj (yoneda.obj V)) =
+        (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g).hom.app ((presheafToSheaf J (Type u)).obj (yoneda.obj V)) =
       tautologicalSection U J
           (((Over.map g).sheafPushforwardContinuous (Type u) (J.over U) (J.over V)).obj W) ≫
         (localizationPullback U J).map
           ((presheafToSheaf J (Type u)).map ((yoneda (C := C)).map g)) := by
-  rw [overMapPullbackIso_hom_app]
+  rw [Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso_hom_app]
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun A => ?_)
   ext x
@@ -215,10 +215,10 @@ theorem overMapPullback_tautologicalSection (W : Sheaf (J.over V) (Type u)) :
 
 /-- The shriek transition of the one-object relocalization triangle of `g : U ⟶ V`:
 `j_{U!}j_U^{-1} ⟶ j_{V!}j_V^{-1}`. -/
-abbrev overShriekTransition :
-    OverShriek.localizationPullback U J ⋙ OverShriek.localizationShriek U J ⟶
-      OverShriek.localizationPullback V J ⋙ OverShriek.localizationShriek V J :=
-  Stacks.CategoryTheory.shriekTransition (overMapPullbackIso J g)
+abbrev _root_.Stacks.CategoryTheory.SemiRepresentable.overShriekTransition :
+    localizationPullback U J ⋙ localizationShriek U J ⟶
+      localizationPullback V J ⋙ localizationShriek V J :=
+  Stacks.CategoryTheory.shriekTransition (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g)
     ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
     ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J)
     ((Over.map g).sheafAdjunctionContinuous (Type u) (J.over U) (J.over V))
@@ -231,14 +231,14 @@ Both projections are adjuncts of tautological sections
 (`CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst`), so this is
 `Stacks.CategoryTheory.shriekTransition_comp_constant` at the two of them; the hypothesis it needs
 is `overMapPullback_tautologicalSection`. -/
-theorem overShriekTransition_comp_prod_fst (X : Sheaf J (Type u)) :
-    (overShriekTransition J g).app X ≫
-        (OverShriek.overShriekOverPullbackNatIso V J).hom.app X ≫ prod.fst =
-      ((OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst) ≫
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_prod_fst (X : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.SemiRepresentable.overShriekTransition J g).app X ≫
+        (overShriekOverPullbackNatIso V J).hom.app X ≫ prod.fst =
+      ((overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst) ≫
         (presheafToSheaf J (Type u)).map ((yoneda (C := C)).map g) := by
-  rw [OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst,
-    OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst]
-  exact Stacks.CategoryTheory.shriekTransition_comp_constant (overMapPullbackIso J g)
+  rw [overShriekOverPullbackNatIso_hom_app_prod_fst,
+    overShriekOverPullbackNatIso_hom_app_prod_fst]
+  exact Stacks.CategoryTheory.shriekTransition_comp_constant (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g)
     ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
     ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J)
     ((Over.map g).sheafAdjunctionContinuous (Type u) (J.over U) (J.over V))
@@ -246,20 +246,20 @@ theorem overShriekTransition_comp_prod_fst (X : Sheaf J (Type u)) :
     (tautologicalSection V J) (tautologicalSection U J)
     (fun {_ _} m => comp_tautologicalSection V J m)
     (fun {_ _} m => comp_tautologicalSection U J m)
-    (overMapPullback_tautologicalSection J g) X
+    (Stacks.CategoryTheory.SemiRepresentable.overMapPullback_tautologicalSection J g) X
 
 /-- **The `prod.snd` half of the naturality of Stacks 03EE in the object.** Both projections onto
 the sheaf are the counit of `j_! ⊣ j^{-1}`
 (`CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app_prod_snd`), and the shriek
 transition is a map over the identity
 (`Stacks.CategoryTheory.shriekTransition_comp_counit`). -/
-theorem overShriekTransition_comp_prod_snd (X : Sheaf J (Type u)) :
-    (overShriekTransition J g).app X ≫
-        (OverShriek.overShriekOverPullbackNatIso V J).hom.app X ≫ prod.snd =
-      (OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ prod.snd := by
-  rw [OverShriek.overShriekOverPullbackNatIso_hom_app_prod_snd,
-    OverShriek.overShriekOverPullbackNatIso_hom_app_prod_snd]
-  exact Stacks.CategoryTheory.shriekTransition_comp_counit (overMapPullbackIso J g)
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_prod_snd (X : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.SemiRepresentable.overShriekTransition J g).app X ≫
+        (overShriekOverPullbackNatIso V J).hom.app X ≫ prod.snd =
+      (overShriekOverPullbackNatIso U J).hom.app X ≫ prod.snd := by
+  rw [overShriekOverPullbackNatIso_hom_app_prod_snd,
+    overShriekOverPullbackNatIso_hom_app_prod_snd]
+  exact Stacks.CategoryTheory.shriekTransition_comp_counit (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g)
     ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
     ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J)
     ((Over.map g).sheafAdjunctionContinuous (Type u) (J.over U) (J.over V)) X
@@ -268,24 +268,24 @@ theorem overShriekTransition_comp_prod_snd (X : Sheaf J (Type u)) :
 transition `j_{U!}j_U^{-1} ⟶ j_{V!}j_V^{-1}` is carried by the two instances of Stacks 03EE to
 `h_g^# × -`. A map into a binary product is its two projections, and the two projections are
 `overShriekTransition_comp_prod_fst` and `overShriekTransition_comp_prod_snd`. -/
-theorem overShriekTransition_comp_overShriekOverPullbackNatIso_app (X : Sheaf J (Type u)) :
-    (overShriekTransition J g).app X ≫
-        (OverShriek.overShriekOverPullbackNatIso V J).hom.app X =
-      (OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_overShriekOverPullbackNatIso_app (X : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.SemiRepresentable.overShriekTransition J g).app X ≫
+        (overShriekOverPullbackNatIso V J).hom.app X =
+      (overShriekOverPullbackNatIso U J).hom.app X ≫
         prod.map ((presheafToSheaf J (Type u)).map ((yoneda (C := C)).map g)) (𝟙 X) := by
   refine prod.hom_ext ?_ ?_
   · exact (Category.assoc _ _ _).trans
-      ((overShriekTransition_comp_prod_fst J g X).trans
+      ((Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_prod_fst J g X).trans
         ((Category.assoc _ _ _).trans
           ((congrArg
-              (fun m => (OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ m)
+              (fun m => (overShriekOverPullbackNatIso U J).hom.app X ≫ m)
               (prod.map_fst ((presheafToSheaf J (Type u)).map ((yoneda (C := C)).map g))
                 (𝟙 X)).symm).trans
             (Category.assoc _ _ _).symm)))
   · exact (Category.assoc _ _ _).trans
-      ((overShriekTransition_comp_prod_snd J g X).trans
+      ((Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_prod_snd J g X).trans
         ((congrArg
-            (fun m => (OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ m)
+            (fun m => (overShriekOverPullbackNatIso U J).hom.app X ≫ m)
             ((Category.comp_id (prod.snd :
                 (presheafToSheaf J (Type u)).obj (yoneda.obj U) ⨯ X ⟶ X)).symm.trans
               (prod.map_snd ((presheafToSheaf J (Type u)).map ((yoneda (C := C)).map g))
@@ -294,12 +294,12 @@ theorem overShriekTransition_comp_overShriekOverPullbackNatIso_app (X : Sheaf J 
 
 /-- **Stacks 03EE is natural in the object.** The shriek transition of `g : U ⟶ V` is carried by
 the two instances of Stacks 03EE to `h_g^# × -`. -/
-theorem overShriekTransition_comp_overShriekOverPullbackNatIso :
-    overShriekTransition J g ≫ (OverShriek.overShriekOverPullbackNatIso V J).hom =
-      (OverShriek.overShriekOverPullbackNatIso U J).hom ≫
-        prod.functor.map (sheafifiedYonedaMap J g) :=
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_overShriekOverPullbackNatIso :
+    Stacks.CategoryTheory.SemiRepresentable.overShriekTransition J g ≫ (overShriekOverPullbackNatIso V J).hom =
+      (overShriekOverPullbackNatIso U J).hom ≫
+        prod.functor.map (Stacks.CategoryTheory.SemiRepresentable.sheafifiedYonedaMap J g) :=
   NatTrans.ext (funext fun X =>
-    overShriekTransition_comp_overShriekOverPullbackNatIso_app J g X)
+    Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_overShriekOverPullbackNatIso_app J g X)
 
 /-- **Stacks 0D7X is natural in the object, in restriction-transition form.** The conjugate
 `CategoryTheory.SemiRepresentable.pushPullContraMap` of `h_g^# × -` under the two push-pull
@@ -311,42 +311,42 @@ This is what identifies the abstract transition of
 restriction along `g`: the conjugate of the shriek transition is the restriction transition
 (`Stacks.CategoryTheory.conjugateEquiv_shriekTransition`), and the shriek transition corresponds
 to `h_g^# × -` by `overShriekTransition_comp_overShriekOverPullbackNatIso`. -/
-theorem pushPullContraMap_eq_restrictionTransition :
-    pushPullContraMap J g =
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullContraMap_eq_restrictionTransition :
+    Stacks.CategoryTheory.SemiRepresentable.pushPullContraMap J g =
       Stacks.CategoryTheory.restrictionTransition
         ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (J.over V) J)
         ((Over.forget U).sheafAdjunctionCocontinuous (Type u) (J.over U) J)
         ((Over.map g).sheafAdjunctionCocontinuous (Type u) (J.over U) (J.over V))
-        (overMapPullbackIso J g) := by
-  have h2 : (OverShriek.overShriekOverPullbackNatIso U J).hom ≫
-        prod.functor.map (sheafifiedYonedaMap J g) ≫
-          (OverShriek.overShriekOverPullbackNatIso V J).inv = overShriekTransition J g := by
-    rw [← Category.assoc, ← overShriekTransition_comp_overShriekOverPullbackNatIso,
+        (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g) := by
+  have h2 : (overShriekOverPullbackNatIso U J).hom ≫
+        prod.functor.map (Stacks.CategoryTheory.SemiRepresentable.sheafifiedYonedaMap J g) ≫
+          (overShriekOverPullbackNatIso V J).inv = Stacks.CategoryTheory.SemiRepresentable.overShriekTransition J g := by
+    rw [← Category.assoc, ← Stacks.CategoryTheory.SemiRepresentable.overShriekTransition_comp_overShriekOverPullbackNatIso,
       Category.assoc, Iso.hom_inv_id]
     exact Category.comp_id _
-  have h1 : pushPullContraMap J g =
+  have h1 : Stacks.CategoryTheory.SemiRepresentable.pushPullContraMap J g =
       conjugateEquiv
         (((Over.forget V).sheafAdjunctionCocontinuous (Type u) (J.over V) J).comp
           ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J))
         (((Over.forget U).sheafAdjunctionCocontinuous (Type u) (J.over U) J).comp
           ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J))
-        ((OverShriek.overShriekOverPullbackNatIso U J).hom ≫
-          prod.functor.map (sheafifiedYonedaMap J g) ≫
-            (OverShriek.overShriekOverPullbackNatIso V J).inv) :=
+        ((overShriekOverPullbackNatIso U J).hom ≫
+          prod.functor.map (Stacks.CategoryTheory.SemiRepresentable.sheafifiedYonedaMap J g) ≫
+            (overShriekOverPullbackNatIso V J).inv) :=
     Stacks.CategoryTheory.conjugateEquiv_ofNatIsoLeft
       (((Over.forget V).sheafAdjunctionCocontinuous (Type u) (J.over V) J).comp
         ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J))
       (((Over.forget U).sheafAdjunctionCocontinuous (Type u) (J.over U) J).comp
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J))
-      (OverShriek.overShriekOverPullbackNatIso V J)
-      (OverShriek.overShriekOverPullbackNatIso U J)
-      (prod.functor.map (sheafifiedYonedaMap J g))
+      (overShriekOverPullbackNatIso V J)
+      (overShriekOverPullbackNatIso U J)
+      (prod.functor.map (Stacks.CategoryTheory.SemiRepresentable.sheafifiedYonedaMap J g))
   rw [h1, h2]
   exact Stacks.CategoryTheory.conjugateEquiv_shriekTransition
     ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (J.over V) J)
     ((Over.forget U).sheafAdjunctionCocontinuous (Type u) (J.over U) J)
     ((Over.map g).sheafAdjunctionCocontinuous (Type u) (J.over U) (J.over V))
-    (overMapPullbackIso J g)
+    (Stacks.CategoryTheory.SemiRepresentable.overMapPullbackIso J g)
     ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
     ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J)
     ((Over.map g).sheafAdjunctionContinuous (Type u) (J.over U) (J.over V))

@@ -41,12 +41,13 @@ isomorphism.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 open Stacks.FlatDevissage
 open Stacks.SheafOfModules.Tensor (ringSheaf)
@@ -60,8 +61,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BaseChangeDiagram
 
@@ -90,10 +92,10 @@ variable (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom]
 
 /-- The `A`-linear isomorphism `H^i(X, 𝓕) ⊗_A B ≅ H^i(X', 𝓕')` sends `h ⊗ b` to the image of
 `b` in `Γ(Y', 𝒪_{Y'})` acting on the pullback map's value at `h`. -/
-theorem affineCohomologyBaseChangeIso_hom_tmul (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem affineCohomologyBaseChangeIso_hom_tmul (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] (i : ℕ)
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] (i : ℕ)
     (h : D.affineCohomologyOverBaseChart V₀ i) (b : baseChartRing B S hS D.Y' V₀') :
     have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
     have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
@@ -122,10 +124,10 @@ theorem affineCohomologyBaseChangeIso_hom_tmul (hZ : B.Contains (⊤_ Scheme.{u}
 /-- The comparison map `H^i(X, 𝓕) ⊗_A B ⟶ H^i(X', 𝓕')`, precomposed with
 `AlgebraicGeometry.Space.BaseChangeDiagram.chartTensorToSource`, is the `A`-linear isomorphism
 `AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyBaseChangeIso`. -/
-theorem affineCohomologyBaseChangeMap_chartTensorToSource (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem affineCohomologyBaseChangeMap_chartTensorToSource (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] (i : ℕ)
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] (i : ℕ)
     (z : have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
       ↥((tensorLeftFunctor.{u, u + 1, u} (D.affineCohomologyOverBaseChart V₀ i)).obj
         (D.baseModule V₀ V₀'))) :
@@ -161,10 +163,10 @@ theorem affineCohomologyBaseChangeMap_chartTensorToSource (hZ : B.Contains (⊤_
 /-- For a cartesian square with affine bases `Y = Spec(A)` and `Y' = Spec(B)` presented by the
 charts `V₀` and `V₀'`, `g` flat and `f` quasi-compact and quasi-separated, the comparison map
 `H^i(X, 𝓕) ⊗_A B ⟶ H^i(X', 𝓕')` is an isomorphism in every degree. -/
-theorem isIso_affineCohomologyBaseChangeMap (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_affineCohomologyBaseChangeMap (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] (i : ℕ) :
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
     have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
     have := enoughInjectives_modules B S hS D.X.obj D.X.property
@@ -197,3 +199,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

@@ -61,7 +61,8 @@ underlying ring equivalence, and its compatibility with the structure maps, hold
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -143,3 +144,4 @@ public theorem surjective_mapIsomorphismClasses_artinianDualNumbers_of_squareZer
 end Transport
 
 end Deformation.Artin
+end Stacks

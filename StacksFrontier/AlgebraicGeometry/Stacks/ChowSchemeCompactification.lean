@@ -34,15 +34,17 @@ the proper `𝒳' ⟶ 𝒳`, and `b` is surjective over `V`.
 * [Stacks Project, Tag 0CQ4](https://stacks.math.columbia.edu/tag/0CQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An object of the 2-fibre product with a subspace lies over the subspace.** For a subfunctor
 `W ⊆ Y` which is an algebraic space and a 1-morphism `g : 𝒳 ⟶ Y`, the `𝒳`-component of an object
@@ -51,14 +53,14 @@ of the object is vertical, hence an equality in the discrete fibres of `Y`. -/
 theorem fiber_mem_of_twoFibreProductSquare {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hY : IsAlgebraicSpace B S hS Y} (W : Subfunctor Y) (hW : IsAlgebraicSpace B S hS W.toFunctor)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
-    (s : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (s : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (algebraicSpaceStackMap.{u, w} B S hS hW hY W.ι).hom g.hom).pt.val.obj) :
     (g.hom.hom.obj s.y).fiber.as ∈ W.obj (op (g.hom.hom.obj s.y).base) := by
   have hX : ((algebraicSpaceStackMap.{u, w} B S hS hW hY W.ι).hom.hom.obj s.x).base = s.base :=
     (BasedFunctor.w_obj (algebraicSpaceStackMap.{u, w} B S hS hW hY W.ι).hom.hom s.x).trans s.hx
   have hY' : (g.hom.hom.obj s.y).base = s.base := (BasedFunctor.w_obj g.hom.hom s.y).trans s.hy
-  have he := PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y) hX hY'
-    ((PresheafOfCategories.elementOf_eq_map (P := Y) hX hY' (𝟙 _) s.iso.hom s.vertical).trans
+  have he := CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y) hX hY'
+    ((CategoryTheory.PresheafOfCategories.elementOf_eq_map (P := Y) hX hY' (𝟙 _) s.iso.hom s.vertical).trans
       (by simp))
   rw [← he]
   exact (s.x.fiber.as).property
@@ -76,12 +78,12 @@ The 2-fibre product of `b⁻¹(V)` with `𝒳'` is then that with `𝒳 ×_Y Y'`
 a gerbe over `b⁻¹(V)` and the flat case applies; the covers push forward along `b` and the proper
 `𝒳' ⟶ 𝒳` (Stacks 0CL6), and `b⁻¹(V)` maps onto `V`. -/
 theorem hasCompactifiableCovers_of_isGerbeOver_of_yoneda (T : BigFppfOver B S hS)
-    (hY : IsAlgebraicSpace B S hS (yoneda.obj T))
-    (hYqc : Space.IsQuasiCompactSpace B S hS (yoneda.obj T))
-    (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (yoneda.obj T))
+    (hY : IsAlgebraicSpace B S hS (CategoryTheory.yoneda.obj T))
+    (hYqc : Space.IsQuasiCompactSpace B S hS (CategoryTheory.yoneda.obj T))
+    (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (CategoryTheory.yoneda.obj T))
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS (yoneda.obj T) hY)
-    (hf : IsSeparated B S hS f) (hft : IsFiniteType B S hS f) (V : Subfunctor (yoneda.obj T))
+    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj T) hY)
+    (hf : IsSeparated B S hS f) (hft : IsFiniteType B S hS f) (V : Subfunctor (CategoryTheory.yoneda.obj T))
     (hV : Space.IsOpenSubspace B S hS V) (hVqc : Space.IsQuasiCompactSpace B S hS V.toFunctor)
     (hG : IsGerbeOver B S hS (twoFibreProductSquareAlgebraicStacks B S hS
       (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f).fst) :
@@ -92,7 +94,7 @@ theorem hasCompactifiableCovers_of_isGerbeOver_of_yoneda (T : BigFppfOver B S hS
       hYqs f hft (isQuasiSeparated_of_isSeparated B S hS hf) V hV hVqc hfl hlfp
   let R :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hR : IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let i := fullSubcategoryInclusion R.pt P hP
   let f' := i ≫ R.fst
   obtain ⟨hf'fl, hf'fp⟩ := hPfl hP
@@ -103,7 +105,7 @@ theorem hasCompactifiableCovers_of_isGerbeOver_of_yoneda (T : BigFppfOver B S hS
     Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS B.contains_terminal Y'.property hYqs
       (Space.isQuasiSeparated_of_isSeparated B S hS hbp.1)
   have hRsep : IsSeparated B S hS R.fst :=
-    isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ R.swap (isTwoFibreProduct_swap hR) hf
+    isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ R.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hf
   have hf'sep : IsSeparated B S hS f' :=
     isSeparated_comp B S hS i R.fst (isSeparated_of_isClosedImmersion B S hS i hci) hRsep
   have hf'ft : IsFiniteType B S hS f' :=
@@ -116,9 +118,9 @@ theorem hasCompactifiableCovers_of_isGerbeOver_of_yoneda (T : BigFppfOver B S hS
     Space.isQuasiCompactSpace_preimage_of_isQuasiCompact B S hS hY Y'.property b.hom
       hbp.2.1.2 hV hVqc
   let M := substackSquare (algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι) R.fst P hP
-  have hM : IsTwoFibreProduct M := isTwoFibreProduct_substackSquare _ _ P hP fun s =>
+  have hM : CategoryTheory.Bicategory.IsTwoFibreProduct M := isTwoFibreProduct_substackSquare _ _ P hP fun s =>
     hPV s.y (fiber_mem_of_twoFibreProductSquare V' hV'.1 R.fst s)
-  have hNp : IsTwoFibreProduct (R.pasteFst M) := isTwoFibreProduct_pasteFst R hR M hM
+  have hNp : CategoryTheory.Bicategory.IsTwoFibreProduct (R.pasteFst M) := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst R hR M hM
   let θ : algebraicSpaceStackMap.{u, w} B S hS hV'.1 hV.1 (V.fromPreimage b.hom) ≫
       algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι ≅
         algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι ≫
@@ -128,20 +130,21 @@ theorem hasCompactifiableCovers_of_isGerbeOver_of_yoneda (T : BigFppfOver B S hS
   have hG' : IsGerbeOver B S hS (twoFibreProductSquareAlgebraicStacks B S hS
       (algebraicSpaceStackMap.{u, w} B S hS hV'.1 Y'.property V'.ι) f').fst :=
     isGerbeOver_snd_of_isTwoFibreProduct hY f V hV hG _ _ θ (R.pasteFst M).swap
-      (isTwoFibreProduct_swap hNp)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hNp)
   -- the flat case, pushed forward
   have hcov :=
     hasCompactifiableCovers_of_isFlat Y'.property hY'qc hY'qs f' hf'sep hf'ft hf'fl hf'fp.1
       V' hV' hV'qc hG'
   have hRsnd : IsProper B S hS R.snd :=
     isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f R.swap
-      (isTwoFibreProduct_swap hR)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR)
       ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS Y'.property hY b.hom).2 hbp)
   exact hcov.of_proper b.hom hbp (i ≫ R.snd)
     (isProper_comp B S hS i R.snd (isProper_of_isClosedImmersion B S hS i hci) hRsnd)
     (α_ _ _ _ ≪≫ whiskerLeftIso i R.iso.symm ≪≫ (α_ _ _ _).symm)
-    (Space.range_pointsMap_subset_image_of_isAdmissibleBlowup (X := ⟨yoneda.obj T, hY⟩) ⟨V, hV⟩ hb)
+    (Space.range_pointsMap_subset_image_of_isAdmissibleBlowup (X := ⟨CategoryTheory.yoneda.obj T, hY⟩) ⟨V, hV⟩ hb)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

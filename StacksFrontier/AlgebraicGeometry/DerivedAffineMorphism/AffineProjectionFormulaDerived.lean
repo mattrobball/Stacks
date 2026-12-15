@@ -126,13 +126,13 @@ synthesised across the gap is either applied with every argument explicit, or li
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.ClosedEmbeddingProjectionFormulaComplexes
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
@@ -382,7 +382,7 @@ open Stacks.Cohomology.DerivedProjectionFormula (projectionFormulaMap
 
 section Bridge
 
-attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules structureSheafRing
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules Stacks.structureSheafRing
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
@@ -400,7 +400,7 @@ definitional-equality check to cross the two spellings unaided exhausts the elab
 
 This section is kept outside the reducibility attributes below for the same reason. -/
 @[sga "3 VIB 11.1" "more general"]
-lemma isIso_projectionFormulaMap'_of_isAffineHom [IsAffineHom f] (G : X.Modules) (H : Y.Modules)
+lemma _root_.Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_projectionFormulaMap'_of_isAffineHom [IsAffineHom f] (G : X.Modules) (H : Y.Modules)
     (hG : G.IsQuasicoherent) (hH : H.IsQuasicoherent) :
     IsIso (Stacks.ProjectionFormula.projectionFormulaMap' f.toLRSHom.toShHom G H) := by
   have h := Stacks.AlgebraicGeometry.ProjectionFormula.isIso_projectionFormulaMap f G H hG hH
@@ -412,7 +412,7 @@ end Bridge
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules structureSheafRing
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules Stacks.structureSheafRing
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
@@ -430,31 +430,31 @@ degreewise input being [Stacks, Tag 0FZE] and the single-nonzero-row input being
 concentrated in degree zero — and [Stacks, Tag 0G9N] twice for `hQA` and `hQT`, the second through
 the identification `Tot(𝒪_X[0] ⊗_{𝒪_X} f^*B^•) ≅ f^*B^•` and quasi-coherence of `f^*B^q`, which
 is [Stacks, Tag 01BG]. -/
-theorem isIso_projectionFormulaMap_Q_unit_of_isAffineHom [IsAffineHom f]
+theorem _root_.Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_projectionFormulaMap_Q_unit_of_isAffineHom [IsAffineHom f]
     (B : CochainComplex Y.Modules ℤ) (hBq : ∀ q : ℤ, (B.X q).IsQuasicoherent)
     (hB : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex Y.toRingedSpace B) :
     IsIso (projectionFormulaMap f.toLRSHom.toShHom
       (DerivedCategory.Q.obj (unitComplex X.toRingedSpace)) (DerivedCategory.Q.obj B)) := by
   have hP : ∀ p q : ℤ, IsIso (Stacks.ProjectionFormula.projectionFormulaMap'
       f.toLRSHom.toShHom ((unitComplex X.toRingedSpace).X p) (B.X q)) := fun p q =>
-    isIso_projectionFormulaMap'_of_isAffineHom f _ _ (isQuasicoherent_unitComplex_X _ p) (hBq q)
+    Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_projectionFormulaMap'_of_isAffineHom f _ _ (isQuasicoherent_unitComplex_X _ p) (hBq q)
   have hA : ∀ p, p ≠ (0 : ℤ) → IsZero ((unitComplex X.toRingedSpace).X p) := fun p hp =>
     HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ p hp
   have hpull : ∀ q : ℤ,
       ((((modulePullback f.toLRSHom.toShHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj B).X q).IsQuasicoherent := fun q =>
     have : (B.X q).IsQuasicoherent := hBq q
-    AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ (B.X q)
+    Stacks.AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ (B.X q)
   have hQT : IsIso (pushforwardComparisonQ f.toLRSHom.toShHom
       (((tensorComplex X.toRingedSpace.sheaf).obj (unitComplex X.toRingedSpace)).obj
         ((pullbackComplex f.toLRSHom.toShHom).obj B))) :=
     isIso_pushforwardComparisonQ_of_iso f.toLRSHom.toShHom
       (unitTensorComplexIso X.toRingedSpace ((pullbackComplex f.toLRSHom.toShHom).obj B))
-      (isIso_pushforwardComparisonQ_of_isAffineHom f _ hpull)
+      (Stacks.AlgebraicGeometry.isIso_pushforwardComparisonQ_of_isAffineHom f _ hpull)
   exact isIso_projectionFormulaMap_Q_of_iso f.toLRSHom.toShHom (unitComplex X.toRingedSpace) B
     (complexProjectionFormulaIsoOfIsIso f.toLRSHom.toShHom _ B hP 0 hA)
     (ι_complexProjectionFormulaIsoOfIsIso_hom f.toLRSHom.toShHom _ B hP 0 hA)
-    (isIso_pushforwardComparisonQ_of_isAffineHom f _
+    (Stacks.AlgebraicGeometry.isIso_pushforwardComparisonQ_of_isAffineHom f _
       (isQuasicoherent_unitComplex_X X.toRingedSpace)) hQT hB
 
 /-- **The morphism of [Stacks, Tag 08I9] is invertible for an affine morphism of schemes and any
@@ -471,8 +471,8 @@ projection-formula morphism of [Stacks, Tag 0B53] at the source complex `𝒪_X[
 `Stacks.Cohomology.DerivedProjectionFormula.isIso_pullbackPushforwardTensorMap`, and that is
 `isIso_projectionFormulaMap_Q_unit_of_isAffineHom` transported along the two representations by
 `isIso_projectionFormulaMap_congr_left` and `isIso_projectionFormulaMap_congr_right`. -/
-theorem isIso_pullbackPushforwardTensorMap_of_kFlatModel [IsAffineHom f]
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_pullbackPushforwardTensorMap_of_kFlatModel [IsAffineHom f]
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace)))
     (B : CochainComplex Y.Modules ℤ) (hBq : ∀ q : ℤ, (B.X q).IsQuasicoherent)
     (hB : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex Y.toRingedSpace B)
     (e : DerivedCategory.Q.obj B ≅ K) :
@@ -481,9 +481,9 @@ theorem isIso_pullbackPushforwardTensorMap_of_kFlatModel [IsAffineHom f]
   refine (isIso_projectionFormulaMap_congr_right f.toLRSHom.toShHom _ e).1 ?_
   refine isIso_projectionFormulaMap_congr_left f.toLRSHom.toShHom
     ((DerivedCategory.singleFunctorIsoCompQ
-      (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).app
-      (SheafOfModules.unit (structureSheafRing X.toRingedSpace))) _ |>.2 ?_
-  exact isIso_projectionFormulaMap_Q_unit_of_isAffineHom f B hBq hB
+      (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) 0).app
+      (SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace))) _ |>.2 ?_
+  exact Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_projectionFormulaMap_Q_unit_of_isAffineHom f B hBq hB
 
 /-- **The affine case of [Stacks, Tag 08I9], over a spectrum.**  Let `f : X ⟶ Spec R` be an
 affine morphism of schemes and let `K` be an object of `D_QCoh(𝒪_{Spec R})`, that is, an object
@@ -514,14 +514,14 @@ This declaration carries NO `@[stacks 08I9]` attribute. It is the affine case ov
 the second of the two steps of the source's proof — and a tag belongs only on a declaration
 stating the whole of it. The declaration that does so is
 `AlgebraicGeometry.AffineProjectionFormula.isIso_pullbackPushforwardTensorMap_unconditional`. -/
-theorem isIso_pullbackPushforwardTensorMap_of_isAffineHom {R : CommRingCat.{u}} {W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_pullbackPushforwardTensorMap_of_isAffineHom {R : CommRingCat.{u}} {W : Scheme.{u}}
     (g : W ⟶ Spec R) [IsAffineHom g] (K : DerivedCategory (Spec R).Modules)
     (hK : ∀ n : ℤ,
       ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj K).IsQuasicoherent) :
     IsIso (pullbackPushforwardTensorMap' g.toLRSHom.toShHom K) := by
   obtain ⟨C, hCq, -, hCk, ⟨e⟩⟩ :=
-    AlgebraicGeometry.StandardModel.exists_kFlat_isQuasicoherent_model R K hK
-  exact isIso_pullbackPushforwardTensorMap_of_kFlatModel g K C hCq hCk e
+    Stacks.AlgebraicGeometry.StandardModel.exists_kFlat_isQuasicoherent_model R K hK
+  exact Stacks.AlgebraicGeometry.AffineProjectionFormula.isIso_pullbackPushforwardTensorMap_of_kFlatModel g K C hCq hCk e
 
 end AlgebraicGeometry.AffineProjectionFormula
 

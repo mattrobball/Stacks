@@ -29,6 +29,7 @@ of `A / (f)`.
   `M / fM` drops.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Order
@@ -55,7 +56,7 @@ theorem ringKrullDim_quotient_span_singleton_lt_of_avoidsTopMinimalPrimes
     exact_mod_cast h
   have hpEq : p.length = d := Nat.le_antisymm (qlen ▸ hle q) (Nat.not_lt.mp hlen)
   obtain ⟨r, hrmin, hrle⟩ := Ideal.exists_minimalPrimes_le
-    (I := (⊥ : Ideal A)) (J := q.head.asIdeal) bot_le
+    (I := (⊥ : _root_.Ideal A)) (J := q.head.asIdeal) bot_le
   have hfmem : f ∈ q.head.asIdeal :=
     (PrimeSpectrum.mem_zeroLocus _ _).mp p.head.property (Ideal.subset_span (Set.mem_singleton f))
   rcases eq_or_ne r q.head.asIdeal with rfl | heq
@@ -101,3 +102,4 @@ theorem Module.supportDim_quotSMulTop_lt_of_avoidsTopMinimalPrimes
     (⟨p.val, hsupp p.property⟩ : Module.support A (A ⧸ Ideal.span {f}))) fun _ _ h => h
 
 end
+end Stacks

@@ -61,34 +61,34 @@ theorem forall_not_isRationalTail_of_pullback_iso_of_isAmple
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
     {Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
-    (hL : Scheme.Modules.IsAmple Y L)
+    (hL : AlgebraicGeometry.Scheme.Modules.IsAmple Y L)
     (e : (Scheme.Modules.pullback f).obj L ≅
       Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))
-    (C : X.IdealSheafData) : ¬ IsRationalTail k X C := by
+    (C : X.IdealSheafData) : ¬ AlgebraicGeometry.IsRationalTail k X C := by
   intro hC
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hCdim := topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC
-  have hneg := invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
+  have hneg := AlgebraicGeometry.invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
     hdim hnodal C hC
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have hωX := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim
+  have : ConnectedSpace X := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have hωX := AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim
     hnodal
   let := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι
     (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) hωX
   let : AlgebraicGeometry.SheafOfModules.IsInvertible C.subscheme.presheaf
       C.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback (C.subschemeι ≫ f)).obj L) :=
     Stacks.Modules.isInvertible_pullback _ _
-  rw [invertibleCurveDegree_eq_of_iso k _ _
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k _ _
     ((Scheme.Modules.pullback C.subschemeι).mapIso e.symm ≪≫
       (Scheme.Modules.pullbackComp C.subschemeι f).app L)] at hneg
   by_cases hsub : (Set.range (C.subschemeι ≫ f).base).Subsingleton
   · obtain ⟨z⟩ : Nonempty C.subscheme := inferInstance
-    exact hneg.ne (invertibleCurveDegree_pullback_eq_zero_of_forall_eq k
+    exact hneg.ne (AlgebraicGeometry.invertibleCurveDegree_pullback_eq_zero_of_forall_eq k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le (C.subschemeι ≫ f) L
       ((C.subschemeι ≫ f).base z) fun w => hsub ⟨w, rfl⟩ ⟨z, rfl⟩)
   · have := Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k
       (C.subschemeι ≫ (X ↘ Spec (.of k)))
-    exact lt_asymm hneg (invertibleCurveDegree_pos_of_isAmple_of_not_subsingleton_range k
+    exact lt_asymm hneg (AlgebraicGeometry.invertibleCurveDegree_pos_of_isAmple_of_not_subsingleton_range k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim (C.subschemeι ≫ f) hsub L hL)
 
 end Stacks.Curves
@@ -105,16 +105,16 @@ theorem topologicalKrullDim_eq_one_and_hasAtWorstNodalSingularities_baseChange (
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
       HasAtWorstNodalSingularities k X) :
     topologicalKrullDim
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 ∧
-      letI : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
+        (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 ∧
+      letI : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
           (Spec (.of K)) := ⟨pullback.snd f _⟩
       HasAtWorstNodalSingularities K
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
+        (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
   have : LocallyOfFiniteType (X ↘ Spec (.of k)) := inferInstanceAs (LocallyOfFiniteType f)
-  exact ⟨(topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback _ _)).trans hdim,
+  exact ⟨(AlgebraicGeometry.topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback _ _)).trans hdim,
     hasAtWorstNodalSingularities_baseChange k K X
-      (equidimensional_of_isIso_globalSections_of_dimension_one k f hdim) hdim hnodal⟩
+      (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k f hdim) hdim hnodal⟩
 
 /-- The dualizing sheaf of a proper one-dimensional nodal curve with `H⁰(X, 𝒪_X) = k` is
 invertible. -/
@@ -127,8 +127,8 @@ theorem isInvertible_dualizingSheafOverField_of_isIso_globalSections {X : Scheme
       (Stacks.Duality.dualizingSheafOverField f) := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
   have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k f
-  exact isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
+  have : ConnectedSpace X := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k f
+  exact AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
 
 variable {K : Type u} [Field K] [Algebra k K]
 
@@ -141,16 +141,16 @@ theorem isAmple_dualizingSheafOverField_of_isPullback {Y Y' : Scheme.{u}}
       (structureSheafRing Y.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField fY)]
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y'.toRingedSpace.presheaf
       (structureSheafRing Y'.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField fY')]
-    (hY : Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField fY)) :
-    Scheme.Modules.IsAmple Y' (Stacks.Duality.dualizingSheafOverField fY') := by
+    (hY : AlgebraicGeometry.Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField fY)) :
+    AlgebraicGeometry.Scheme.Modules.IsAmple Y' (Stacks.Duality.dualizingSheafOverField fY') := by
   let : AlgebraicGeometry.SheafOfModules.IsInvertible Y'.presheaf Y'.ringCatSheaf.property
       ((Scheme.Modules.pullback pY).obj (Stacks.Duality.dualizingSheafOverField fY)) :=
     Stacks.Modules.isInvertible_pullback _ _
   have : IsAffineHom pY := MorphismProperty.of_isPullback h.flip inferInstance
   have : CompactSpace Y' := QuasiCompact.compactSpace_of_compactSpace fY'
-  exact Scheme.Modules.isAmple_of_iso
+  exact AlgebraicGeometry.Scheme.Modules.isAmple_of_iso
     (Stacks.Duality.dualizingSheafOverFieldBaseChangeIso fY pY fY' h)
-    (Scheme.Modules.isAmple_pullback_of_isAffineHom pY _ hY)
+    (AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isAffineHom pY _ hY)
 
 /-- If `c : X ⟶ Y` over `k` satisfies `c^* ω_Y ≅ ω_X`, then so does any morphism
 `c' : X_K ⟶ Y_K` lying over it between the base changes along a field extension `K/k`. -/
@@ -188,7 +188,7 @@ theorem existsUnique_iso_of_isStableContraction_of_isAmple {X Y Z : Scheme.{u}}
       HasAtWorstNodalSingularities k Y)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField fY)]
-    (hY : Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField fY))
+    (hY : AlgebraicGeometry.Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField fY))
     (hd : StableModel.IsStableContraction fX fZ d)
     (φ : haveI := hd.isProper
       (Scheme.Modules.pullback c).obj (Stacks.Duality.dualizingSheafOverField fY) ≅
@@ -197,11 +197,11 @@ theorem existsUnique_iso_of_isStableContraction_of_isAmple {X Y Z : Scheme.{u}}
   have : IsProper fZ := hd.isProper
   have : IsProper c := isProper_of_comp_eq c fY hc
   have : IsProper d := isProper_of_comp_eq d fZ hd.comp_eq
-  have : Surjective c := c.surjective_of_isIso_app
-    (DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c hO)
-  have : Surjective d := d.surjective_of_isIso_app
+  have : Surjective c := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c
+    (DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c hO))
+  have : Surjective d := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app d
     (DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit d
-      hd.isIso_unitToPushforwardObjUnit)
+      hd.isIso_unitToPushforwardObjUnit))
   let : Y.Over (Spec (.of k)) := ⟨fY⟩
   have : LocallyOfFiniteType (Y ↘ Spec (.of k)) := inferInstanceAs (LocallyOfFiniteType fY)
   have := isReduced_of_hasAtWorstNodalSingularities k Y hnodal
@@ -212,7 +212,7 @@ theorem existsUnique_iso_of_isStableContraction_of_isAmple {X Y Z : Scheme.{u}}
   obtain ⟨e, he⟩ := Stacks.ContractionComparison.exists_iso_comp_eq_of_isAmple c d hO
     hd.isIso_unitToPushforwardObjUnit _ _ φ hY hωZample
   refine ⟨e, he, fun e' he' => Iso.ext ?_⟩
-  have : IsDominant c := c.isDominant_of_isIso_unitToPushforwardObjUnit hO
+  have : IsDominant c := (AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit c hO)
   exact ext_of_isDominant c (he'.trans he.symm)
 
 end Stacks.Curves
@@ -221,7 +221,7 @@ namespace AlgebraicGeometry.IsIteratedContractionOfRationalBridges
 
 variable {k : Type u} [Field k]
 variable {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
-  (hseq : IsIteratedContractionOfRationalBridges k fX fY c) [IsProper fX]
+  (hseq : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c) [IsProper fX]
   (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop)]
   (hnodal : letI : X.Over (Spec (.of k)) := ⟨fX⟩
     Stacks.Curves.HasAtWorstNodalSingularities k X)
@@ -236,20 +236,20 @@ over `K` such that `Z` has no rational bridge, there is a unique isomorphism `e 
 `c_K ≫ e.hom = d`: the morphism the construction produces for `X_K` is the base change of the one
 for `X`. -/
 @[stacks 0E3Q "formation of the morphism X ⟶ X' commutes with base field extensions"]
-theorem existsUnique_iso_baseChange
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.existsUnique_iso_baseChange
     (htail : letI : X.Over (Spec (.of k)) := ⟨fX⟩
-      ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hg : 2 ≤ genus fX)
+      ∀ C : X.IdealSheafData, ¬ Stacks.AlgebraicGeometry.IsRationalTail k X C)
+    (hg : 2 ≤ Stacks.AlgebraicGeometry.genus fX)
     (hterminal : ∀ C : Y.IdealSheafData,
       letI : Y.Over (Spec (.of k)) := ⟨fY⟩
-      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C)
+      ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y C)
     (K : Type u) [Field K] [Algebra k K] {Z : Scheme.{u}} {fZ : Z ⟶ Spec (.of K)}
     {d : pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z}
-    (hd : IsIteratedContractionOfRationalBridges K
+    (hd : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges K
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) fZ d)
     (hdterminal : ∀ C : Z.IdealSheafData,
       letI : Z.Over (Spec (.of K)) := ⟨fZ⟩
-      ∀ _ : IsProper (Z ↘ Spec (.of K)), ¬ IsRationalBridge K Z C) :
+      ∀ _ : IsProper (Z ↘ Spec (.of K)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge K Z C) :
     ∃! e : pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≅ Z,
       pullback.map fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) fY
           (Spec.map (CommRingCat.ofHom (algebraMap k K))) c (𝟙 _) (𝟙 _)
@@ -271,12 +271,12 @@ theorem existsUnique_iso_baseChange
   have hYsq : IsPullback pY fYK fY gK := IsPullback.of_hasPullback fY gK
   have hcfY : cK ≫ fYK = fXK := by simp [cK, fXK, fYK]
   have hcp : cK ≫ pY = pX ≫ c := by simp [cK, pX, pY]
-  have : IsProper fXK := isProper_of_isPullback_specMapAlgebraMap k K pX fXK fX hXsq
-  have : IsProper fYK := isProper_of_isPullback_specMapAlgebraMap k K pY fYK fY hYsq
+  have : IsProper fXK := Stacks.AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K pX fXK fX hXsq
+  have : IsProper fYK := Stacks.AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K pY fYK fY hYsq
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fXK.appTop) :=
-    isIso_globalSections_baseChange k K pX fXK fX hXsq
+    Stacks.AlgebraicGeometry.isIso_globalSections_baseChange k K pX fXK fX hXsq
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fYK.appTop) :=
-    isIso_globalSections_baseChange k K pY fYK fY hYsq
+    Stacks.AlgebraicGeometry.isIso_globalSections_baseChange k K pY fYK fY hYsq
   obtain ⟨hXKdim, hXKnodal⟩ :=
     Stacks.Curves.topologicalKrullDim_eq_one_and_hasAtWorstNodalSingularities_baseChange K fX hdim
       hnodal
@@ -296,13 +296,13 @@ theorem existsUnique_iso_baseChange
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fXK.appTop))
   have hdstab := hd.isStableContraction hXKdim hXKnodal
     (Stacks.Curves.forall_not_isRationalTail_of_pullback_iso_of_isAmple hXKdim hXKnodal cK _
-      hωYKample φ) (genus_baseChange k K pX fXK fX hXsq ▸ hg) hdterminal
+      hωYKample φ) (Stacks.AlgebraicGeometry.genus_baseChange k K pX fXK fX hXsq ▸ hg) hdterminal
   obtain ⟨eZ⟩ := hd.nonempty_pullback_dualizingSheafOverField_iso hXKdim hXKnodal
   have : Flat pY := MorphismProperty.of_isPullback hYsq.flip inferInstance
   have : IsProper c := Stacks.Curves.isProper_of_comp_eq c fY hseq.comp_structureMorphism
   exact Stacks.Curves.existsUnique_iso_of_isStableContraction_of_isAmple hcfY
-    (c.isIso_unitToPushforwardObjUnit_of_isPullback
-      (IsPullback.of_bot (by rwa [hcfY, hseq.comp_structureMorphism]) hcp.symm hYsq) hO)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isPullback c
+      (IsPullback.of_bot (by rwa [hcfY, hseq.comp_structureMorphism]) hcp.symm hYsq) hO))
     hYKnodal hωYKample hdstab (φ ≪≫ eZ.symm)
 
 end AlgebraicGeometry.IsIteratedContractionOfRationalBridges

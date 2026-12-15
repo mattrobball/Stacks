@@ -97,8 +97,8 @@ theorem powerSumTotal_of_rank_zero (E : X.Modules)
 theorem powerSumTotal_of_isZero {E : X.Modules} {r : ℕ}
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (hE : IsZero E)
     (p : ℕ) : powerSumTotal C sX E r p = 0 := by
-  have := isFiniteLocallyFreeOfRank_zero_of_isZero hE
-  rw [powerSumTotal_congr_rank C sX E ‹_› (isFiniteLocallyFreeOfRank_zero_of_isZero hE),
+  have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hE
+  rw [powerSumTotal_congr_rank C sX E ‹_› (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hE),
     powerSumTotal_of_rank_zero]
 
 /-- **The total Chern class of a zero module is `1`**, whatever rank it is presented with. -/
@@ -107,8 +107,8 @@ theorem totalChern_of_isZero {E : X.Modules} {r : ℕ}
     (hE : IsZero E) : totalChern C sX E r = 1 := by
   rcases isEmpty_or_nonempty X with hX | ⟨⟨x⟩⟩
   · exact (TotalChowClass.subsingleton_of_isEmpty sX).elim _ _
-  · obtain rfl := Scheme.Modules.isFiniteLocallyFreeOfRank_unique E hr
-      (isFiniteLocallyFreeOfRank_zero_of_isZero hE) x
+  · obtain rfl := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique E hr
+      (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hE) x
     exact totalChern_of_rank_zero C sX E
 
 end Normalization
@@ -250,7 +250,7 @@ theorem powerSumOfFiniteLocallyFree_eq_add_of_shortExact (S : ShortComplex X.Mod
   have := GenuineChern.isFiniteLocallyFree_of_shortExact S hS h₁ h₃
   refine TotalChowClass.eq_of_res_eq_of_constantRank₂ C sX S.X₁ S.X₃
     fun {T sT _} g _ hs r s hr hs' ↦ ?_
-  have hS' := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS
+  have hS' := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (S.map (Scheme.Modules.pullback g)).X₁ r := hr
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -341,7 +341,7 @@ theorem powerSumComplexBounded_congr {P' : CochainComplex Y.Modules ℤ} (e : �
   rcases isEmpty_or_nonempty Y with hY | ⟨⟨y⟩⟩
   · exact (TotalChowClass.subsingleton_of_isEmpty sY).elim _ _
   · obtain rfl : ρ = σ := Finsupp.ext fun n ↦
-      Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P'.X n)
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P'.X n)
         (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} (e n) (hP n))
         (hP' n) y
     refine Finset.sum_congr rfl fun n _ => ?_
@@ -447,8 +447,8 @@ theorem powerSumComplex_eq_sum_Icc (lo hi : ℤ)
       rw [Finset.mem_Icc, not_and_or, not_le, not_le] at hn
       have hzero : IsZero ((pullbackComplex (complexRankLoci hP ρ).ι P).X n) :=
         Functor.map_isZero _ (hz n hn)
-      exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ (hρ n)
-        (isFiniteLocallyFreeOfRank_zero_of_isZero hzero) y
+      exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ (hρ n)
+        (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hzero) y
     rw [powerSumComplexBounded_eq_sum C _ _ ρ.down hρ p (Finset.Icc lo hi) hs]
     refine Finset.sum_congr rfl fun n _ => ?_
     let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n) := hP.1 n
@@ -477,7 +477,7 @@ theorem powerSumComplex_congr {P' : CochainComplex Y.Modules ℤ}
 theorem powerSumComplex_of_isZero_X (h : ∀ n, IsZero (P.X n)) (p : ℕ) :
     powerSumComplex C sY hP p = 0 := by
   rw [powerSumComplex_eq_powerSumComplexBounded C sY hP 0
-    (fun n => isFiniteLocallyFreeOfRank_zero_of_isZero (h n)) p]
+    (fun n => AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (h n)) p]
   simp [powerSumComplexBounded]
 
 /-- **`P_p(ℰ^•) ∈ A^p(X)`** of a locally bounded complex of finite locally free modules. -/

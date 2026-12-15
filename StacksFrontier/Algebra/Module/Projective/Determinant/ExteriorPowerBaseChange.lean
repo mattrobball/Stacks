@@ -40,6 +40,7 @@ corresponding statement is `ProjectiveDeterminant.annihilatorPart_baseChange_map
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -230,3 +231,4 @@ theorem annihilatorPart_exteriorPowerBaseChange_map (n : ℕ) :
 end ProjectiveDeterminant
 
 end
+end Stacks

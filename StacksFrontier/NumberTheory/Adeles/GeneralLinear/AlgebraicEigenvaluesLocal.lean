@@ -30,7 +30,7 @@ universe u
 
 namespace Stacks.Drinfeld.Lattice
 
-open Stacks.Adeles Module
+open Stacks.Adeles _root_.Module
 
 variable {K : Type u} [Field K] {v : Place K}
 

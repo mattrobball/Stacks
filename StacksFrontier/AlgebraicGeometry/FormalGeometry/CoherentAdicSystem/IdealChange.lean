@@ -79,7 +79,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -140,7 +140,7 @@ public abbrev transferStep {X : Scheme.{u}} (J : X.IdealSheafData) (a : ℕ)
     (F : ℕᵒᵖ ⥤ X.Modules) (n : ℕ) :
     transferTerm J a F (n + 1) ⟶ transferTerm J a F n :=
   idealPowerQuotientMap J J (n + 2) (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ (n + 1)))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ (n + 1)))
     (F.map (homOfLE (transferIndex_le_succ a n)).op)
 
 /-- The reindexed-and-reduced inverse system `n ↦ F_{a(n+1)} / 𝒥 ⁿ⁺¹ F_{a(n+1)}`. -/
@@ -366,7 +366,7 @@ Coherence and annihilation are immediate from the construction. The quotient cla
 `F_{a(n+2)} ⟶ F_{a(n+1)}`, whose reduction modulo `𝒥 ⁿ⁺¹` is invertible by
 `IsCoherentAdicSystem.isIso_idealPowerQuotientMap_map`, the hypothesis `ℐ ᵃ⁽ⁿ⁺¹⁾⁺¹ ⊆ 𝒥 ⁿ⁺¹` coming
 from `ℐ ᵃ ⊆ 𝒥`. -/
-public theorem isCoherentAdicSystem_transferSystem {X : Scheme.{u}} [IsNoetherian X]
+public theorem isCoherentAdicSystem_transferSystem {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {I J : X.IdealSheafData} {a : ℕ} {F : ℕᵒᵖ ⥤ X.Modules} (hpow : I ^ a ≤ J)
     (hF : IsCoherentAdicSystem I F) :
     IsCoherentAdicSystem J (transferSystem J a F) := by
@@ -394,7 +394,7 @@ public theorem isCoherentAdicSystem_transferSystem {X : Scheme.{u}} [IsNoetheria
         (transferTransition_succ J a F n).symm⟩
 
 /-- The transfer functor `Coh(X, ℐ) ⥤ Coh(X, 𝒥)` attached to a containment `ℐ ᵃ ⊆ 𝒥`. -/
-public def transferFunctor {X : Scheme.{u}} [IsNoetherian X] (I J : X.IdealSheafData) (a : ℕ)
+public def transferFunctor {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I J : X.IdealSheafData) (a : ℕ)
     (hpow : I ^ a ≤ J) :
     CoherentAdicSystems I ⥤ CoherentAdicSystems J where
   obj F := ⟨transferSystem J a F.obj, isCoherentAdicSystem_transferSystem hpow F.property⟩
@@ -439,7 +439,7 @@ With `l = transferIndex b n` and `k = transferIndex a l`, the `n`-th term of the
 `Stacks.Algebraization.doubleIdealPowerQuotientIso` for the transition `F_k ⟶ F_n`: dividing `F_k`
 by `𝒥 ˡ⁺¹` is invisible modulo `ℐ ⁿ⁺¹` because `𝒥 ˡ⁺¹ ⊆ ℐ ⁿ⁺¹`, the transition is invertible modulo
 `ℐ ⁿ⁺¹`, and `F_n` is already its own `ℐ ⁿ⁺¹`-quotient since `ℐ ⁿ⁺¹ F_n = 0`. -/
-public def transferCompositeIsoData [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public def transferCompositeIsoData [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) (n : ℕ) :
     {e : transferTerm I b (transferSystem J a F) n ≅ F.obj (op n) //
       transferProjection J a F (transferIndex b n) ≫
@@ -463,13 +463,13 @@ public def transferCompositeIsoData [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ 
     (F.map (homOfLE hnk).op) (hF.idealPowerMultiple_eq_bot n)
 
 /-- The identification of the `n`-th term of the doubly-transferred system with `F_n`. -/
-public def transferCompositeIsoApp [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public def transferCompositeIsoApp [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) (n : ℕ) :
     transferTerm I b (transferSystem J a F) n ≅ F.obj (op n) :=
   (transferCompositeIsoData ha hb hJI hF n).val
 
 /-- The identification of the double transfer is compatible with the two projections. -/
-public theorem transferCompositeIsoApp_projection [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public theorem transferCompositeIsoApp_projection [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) (n : ℕ) :
     (transferProjection J a F (transferIndex b n) ≫
         transferProjection I b (transferSystem J a F) n) ≫
@@ -479,7 +479,7 @@ public theorem transferCompositeIsoApp_projection [IsNoetherian X] (ha : 1 ≤ a
   (Category.assoc (obj := X.Modules) _ _ _).trans (transferCompositeIsoData ha hb hJI hF n).property
 
 /-- The comparison morphism from the double transfer of an inverse system to the system itself. -/
-public def transferCompositeHom [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public def transferCompositeHom [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) :
     transferSystem I b (transferSystem J a F) ⟶ F :=
   NatTrans.ofOpSequence (F := transferSystem I b (transferSystem J a F)) (G := F)
@@ -538,14 +538,14 @@ public def transferCompositeHom [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
             Category.assoc (obj := X.Modules) _ _ _)
 
 /-- The components of `transferCompositeHom` are the identifications of the terms. -/
-public theorem transferCompositeHom_app [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public theorem transferCompositeHom_app [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) (n : ℕᵒᵖ) :
     (transferCompositeHom ha hb hJI hF).app n =
       (transferCompositeIsoApp ha hb hJI hF n.unop).hom :=
   NatTrans.ofOpSequence_app _ _ _
 
 /-- The double transfer of an inverse system is isomorphic to the system itself. -/
-public def transferCompositeIso [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
+public def transferCompositeIso [AlgebraicGeometry.IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hJI : J ^ b ≤ I) (hF : IsCoherentAdicSystem I F) :
     transferSystem I b (transferSystem J a F) ≅ F :=
   NatIso.ofComponents (fun n => transferCompositeIsoApp ha hb hJI hF n.unop) (fun {i j} f =>
@@ -555,7 +555,7 @@ public def transferCompositeIso [IsNoetherian X] (ha : 1 ≤ a) (hb : 1 ≤ b)
       (whiskerRight_eq (F.map f) (transferCompositeHom_app ha hb hJI hF i)))
 
 /-- The composite of the two transfer functors is isomorphic to the identity of `Coh(X, ℐ)`. -/
-public def transferFunctorCompIso [IsNoetherian X] (I J : X.IdealSheafData) (a b : ℕ)
+public def transferFunctorCompIso [AlgebraicGeometry.IsNoetherian X] (I J : X.IdealSheafData) (a b : ℕ)
     (ha : 1 ≤ a) (hb : 1 ≤ b) (hIJ : I ^ a ≤ J) (hJI : J ^ b ≤ I) :
     transferFunctor I J a hIJ ⋙ transferFunctor J I b hJI ≅ 𝟭 (CoherentAdicSystems I) := by
   refine NatIso.ofComponents
@@ -613,12 +613,12 @@ sheaves of ideals. If `V(ℐ) = V(𝒥)` as closed subsets of `X`, then the cate
 Equal supports give positive exponents with `ℐ ᵃ ⊆ 𝒥` and `𝒥 ᵇ ⊆ ℐ`, and the two transfer functors
 they define are mutually quasi-inverse. -/
 @[stacks 0EHR]
-public def coherentAdicSystemsEquivOfSupportEq (X : Scheme.{u}) [IsNoetherian X]
+public def coherentAdicSystemsEquivOfSupportEq (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (I J : X.IdealSheafData) (h : I.support = J.support) :
     CoherentAdicSystems I ≌ CoherentAdicSystems J := by
   refine Classical.choice ?_
   obtain ⟨a, b, ha, hb, hIJ, hJI⟩ :=
-    Scheme.IdealSheafData.exists_pos_pow_le_and_pow_le_of_support_eq h
+    AlgebraicGeometry.Scheme.IdealSheafData.exists_pos_pow_le_and_pow_le_of_support_eq h
   exact ⟨CategoryTheory.Equivalence.mk (transferFunctor I J a hIJ) (transferFunctor J I b hJI)
     (transferFunctorCompIso I J a b ha hb hIJ hJI).symm
     (transferFunctorCompIso J I b a hb ha hJI hIJ)⟩

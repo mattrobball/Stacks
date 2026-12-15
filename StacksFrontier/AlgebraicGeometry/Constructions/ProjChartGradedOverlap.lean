@@ -60,7 +60,7 @@ The unit axiom `ψ(1) = 1` is not used;
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedDivision (chartSection chartSectionOf chartSection_mk
   chartSectionOf_mul_pow divTop_congr_sections divTop_toFun_congr)

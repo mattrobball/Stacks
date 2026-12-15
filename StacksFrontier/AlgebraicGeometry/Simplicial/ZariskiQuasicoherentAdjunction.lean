@@ -73,33 +73,35 @@ is therefore carried as the hypothesis `ModulePushforwardQuasicoherence`.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- The object property cutting out the quasi-coherent sheaves of modules on the total Zariski
 site of a simplicial scheme, in the sense of Stacks 03DL (6). -/
-public abbrev isQuasicoherentOnSiteZariski (X : SimplicialObject Scheme.{u}) :
+public abbrev isQuasicoherentOnSiteZariski (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty (Modules X) :=
   SheafOfModules.isQuasicoherentOnSite _
 
 /-- The category `QCoh(X_Zar)` of quasi-coherent sheaves of modules on the total Zariski site of
 a simplicial scheme. -/
-public abbrev QuasicoherentModules (X : SimplicialObject Scheme.{u}) :=
+public abbrev QuasicoherentModules (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   (isQuasicoherentOnSiteZariski X).FullSubcategory
 
 /-- **The conclusion of Stacks 07TJ.** The direct image along a morphism of simplicial schemes
 carries quasi-coherent sheaves of modules on the total Zariski site of the source to
 quasi-coherent sheaves of modules on the total Zariski site of the target. -/
 public def ModulePushforwardQuasicoherence (f : V ⟶ U) : Prop :=
-  ∀ G : Modules V, G.IsQuasicoherentOnSite →
-    ((modulePushforward f).obj G).IsQuasicoherentOnSite
+  ∀ G : Modules V, (SheafOfModules.IsQuasicoherentOnSite G) →
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward f).obj G))
 
 /-- **Stacks 07TI as a functor on quasi-coherent modules.** Pullback along a morphism of
 simplicial schemes, restricted to the quasi-coherent modules on the two total Zariski sites. -/
@@ -121,3 +123,4 @@ public noncomputable def quasicoherentModulePushforward (f : V ⟶ U)
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

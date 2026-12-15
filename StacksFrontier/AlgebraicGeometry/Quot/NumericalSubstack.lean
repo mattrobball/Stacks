@@ -68,18 +68,20 @@ Noetherianness of `B`, local constancy of each `χ_i` giving it index by index.
 * [Stacks Project, Tag 03OJ](https://stacks.math.columbia.edu/tag/03OJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D : CoherentSituation B S hS)
     [HasSheafify (smallEtaleRingedSite B S hS D.X.obj D.X.property).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS D.X.obj D.X.property).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -161,3 +163,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

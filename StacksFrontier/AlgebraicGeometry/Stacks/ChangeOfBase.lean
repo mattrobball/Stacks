@@ -206,11 +206,13 @@ overlaps — is
 * [Stacks Project, Tag 06D7](https://stacks.math.columbia.edu/tag/06D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁
 
@@ -241,7 +243,7 @@ lemma exists_eq_map_of_comp_forget {V W : T} (F : Over V ⥤ Over W)
     simp only [Functor.id_obj, Functor.id_map, Over.map_obj_hom, Over.mk_left,
       Over.homMk_left] at hw ⊢
     simpa using hw
-  refine Functor.ext hobj ?_
+  refine CategoryTheory.Functor.ext hobj ?_
   intro A B φ
   apply Over.OverMorphism.ext
   rw [hmapleft]
@@ -267,10 +269,11 @@ lemma exists_eq_map_of_comp_map {V W W' : T} (g : W ⟶ W') (c : V ⟶ W')
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v₂ t₂ uX uY vX vY w vP
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Construction A of Stacks, Section 04WT for the big fppf sites of `S` and `S'`.** A category
@@ -309,15 +312,15 @@ lemma changeBase_p_eq_comp_forget_iteratedSlice
 fppf site of `S` is fibred in groupoids exactly when the category over the big fppf site of `S'`
 produced by Construction A is. -/
 theorem isFiberedInGroupoids_changeBase_iff (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳).p.IsFiberedInGroupoids ↔ 𝒳.p.IsFiberedInGroupoids :=
-  Functor.isFiberedInGroupoids_comp_overMap_iff g 𝒳.p
+    (CategoryTheory.Functor.IsFiberedInGroupoids (changeBase B S S' hS hS' g 𝒳).p) ↔ (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p) :=
+  CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff g 𝒳.p
 
 /-- Construction A on a category fibred in groupoids over the big fppf site of `S`, using
 `AlgebraicGeometry.Stack.isFiberedInGroupoids_changeBase_iff` to see that the result is again
 fibred in groupoids. -/
 def changeBaseFiberedInGroupoids
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS)) :
-    CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S' hS') :=
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS)) :
+    CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S' hS') :=
   ⟨changeBase B S S' hS hS' g 𝒳.val,
     (isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳.val).2 𝒳.property⟩
 
@@ -325,7 +328,7 @@ def changeBaseFiberedInGroupoids
 is `changeBase 𝒳.val`. -/
 @[simp]
 lemma changeBaseFiberedInGroupoids_val
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS)) :
     (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val =
       changeBase B S S' hS hS' g 𝒳.val :=
   rfl
@@ -356,7 +359,7 @@ lemma exists_comp_p_eq_map_of_changeBase (𝒳 : BasedCategory.{v, t} (BigFppfOv
     (V' : BigFppfOver B S' hS') (y : BigFppfOver B V'.left.obj V'.left.property ⥤ 𝒳.obj)
     (hy : y ⋙ (changeBase B S S' hS hS' g 𝒳).p = Over.map V'.hom) :
     ∃ h : V'.left ⟶ B.obj hS, y ⋙ 𝒳.p = Over.map h ∧ h ≫ g = V'.hom :=
-  Over.exists_eq_map_of_comp_map g V'.hom (y ⋙ 𝒳.p) (by rw [Functor.assoc]; exact hy)
+  CategoryTheory.Over.exists_eq_map_of_comp_map g V'.hom (y ⋙ 𝒳.p) (by rw [Functor.assoc]; exact hy)
 
 /-! ### Construction A on 1-morphisms, and representability by algebraic spaces -/
 
@@ -404,7 +407,7 @@ theorem isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff
       (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴 V y hy)
     refine ⟨F, hF, ⟨?_⟩⟩
     simp only [Over.map_obj_hom, changeBase_p, changeBaseFunctor_toFunctor] at E
-    exact TwoFibreProductOver.fstEquivalenceOver_trans g hy f.w E
+    exact CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.w E
   · intro h
     dsimp only [IsRepresentableByAlgebraicSpaces] at h ⊢
     intro V' y hy'
@@ -414,7 +417,7 @@ theorem isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff
     simp only [changeBase_p, changeBaseFunctor_toFunctor]
     rw [← hg, Over.mapComp_eq]
     simp only [Over.mk_hom] at E
-    exact TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.w E
+    exact CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.w E
 
 /-! ### Surjectivity and Construction A -/
 
@@ -458,13 +461,13 @@ theorem isSurjectiveOnObjects_comp_overMap_iff
     refine ⟨(Over.map g).obj V, (isFieldObject_overMap_iff B S S' hS hS' g V).2 hV,
       (Over.map g).map f, x, ?_, α, ?_⟩
     · simp only [Functor.comp_obj, hx]
-    · exact Functor.isHomLift_comp_map (g := g) pY f α hα
+    · exact CategoryTheory.Functor.isHomLift_comp_map (g := g) pY f α hα
 
 /-- **Construction A on a 1-morphism of the 2-category of categories fibred in groupoids over the
 big fppf site of `S`.** This is `AlgebraicGeometry.Stack.changeBaseFunctor` on the underlying
 based functor, read as a 1-morphism between the images of the source and target under
 `AlgebraicGeometry.Stack.changeBaseFiberedInGroupoids`. -/
-def changeBaseHom {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+def changeBaseHom {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) :
     changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳 ⟶
       changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴 :=
@@ -476,14 +479,14 @@ groupoids. The underlying functor is unchanged and the two structure functors ar
 `AlgebraicGeometry.Stack.isSurjectiveOnObjects_comp_overMap_iff` for the based functor
 underlying `f`. -/
 theorem isSurjectiveOnObjects_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsSurjectiveOnObjects B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴).val.p
-        (CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)) ↔
-      IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)) ↔
+      IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f) :=
   isSurjectiveOnObjects_comp_overMap_iff B S S' hS hS' g 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) f.hom.w
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) f.hom.w
 
 /-- **Relative surjectivity is unchanged by Construction A.** A 1-morphism of categories fibred
 in groupoids over the big fppf site of `S` which is representable by algebraic spaces has the
@@ -502,7 +505,7 @@ replaces the relative test by surjectivity on objects, Stacks 06D4, which
 `AlgebraicGeometry.Stack.isSurjectiveOnObjects_changeBaseHom_iff` transfers directly. -/
 @[stacks 04X5 "surjectivity of the presentation is unchanged by Construction A"]
 theorem hasRelativeProperty_surjective_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     HasRelativeProperty.{u, v, w, vP} B S' hS' (Space.surjectiveMorphismProperty B S' hS')
         (changeBaseHom B S S' hS hS' g f)
@@ -555,8 +558,8 @@ exactly when it does over `S'`. That is
 every-étale-chart condition of Stacks 03MJ for the structural morphism of the image of Stacks
 04SG's forward functor does not depend on the base at all. -/
 @[stacks 04X5 "smoothness of the presentation is unchanged by Construction A"]
-theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty Scheme.{u})
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (_hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     (∀ (U : BigFppfOver B S' hS')
         (y : BigFppfOver B U.left.obj U.left.property ⥤
@@ -565,11 +568,11 @@ theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty Schem
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
             (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴).val.p y
-            (CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g f)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.HoldsOnEveryEtaleChart B S' hS' Q
           (algebraicSpaceMap B S' hS' U
             ((spacesOverSmallerBaseFunctor B U.left.obj S' U.left.property hS' U.hom).obj
@@ -580,9 +583,9 @@ theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty Schem
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.HoldsOnEveryEtaleChart B S hS Q
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -593,7 +596,7 @@ theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty Schem
         U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl Q F hF).1 (hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
@@ -601,11 +604,11 @@ theorem hasRelativeProperty_smooth_changeBaseHom_iff (Q : MorphismProperty Schem
         U'.left.property
       hS h₀ S' hS' g U'.hom hg Q F hF).2
         (hsmall (Over.mk h₀) y hy F hF
-          ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
+          ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
 
 /-- Surjectivity and smoothness of the relative property are both unchanged by Construction A. -/
 private theorem hasRelativeProperty_surjective_and_smooth_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hf' : IsRepresentableByAlgebraicSpaces B S' hS' (changeBaseHom B S S' hS hS' g f).hom) :
     (HasRelativeProperty.{u, v, w, vP} B S' hS' (Space.surjectiveMorphismProperty B S' hS')
@@ -639,7 +642,7 @@ def factorSliceFunctor {U' : BigFppfOver B S' hS'} {h : U'.left ⟶ B.obj hS}
       Over.iteratedSliceBackward_forget U'
     have h2 : Over.iteratedSliceForward (Over.mk h : BigFppfOver B S hS) ⋙ Over.map h
         = Over.forget (Over.mk h) :=
-      Over.iteratedSliceForward_comp_map (Over.mk h)
+      CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk h)
     change (Over.iteratedSliceForward (Over.mk h) ⋙ Over.iteratedSliceBackward U') ⋙
       Over.forget U' = Over.forget (Over.mk h) ⋙ Over.map g
     rw [Functor.assoc, h1, ← hh, Over.mapComp_eq, ← Functor.assoc, h2]
@@ -660,7 +663,7 @@ def factorSliceInverse (V : BigFppfOver B S hS) :
     change (Over.iteratedSliceForward ((Over.map g).obj V) ⋙ Over.iteratedSliceBackward V) ⋙
       (Over.forget V ⋙ Over.map g) = Over.forget ((Over.map g).obj V)
     rw [Functor.assoc, h1, ← Over.mapComp_eq]
-    exact Over.iteratedSliceForward_comp_map ((Over.map g).obj V)
+    exact CategoryTheory.Over.iteratedSliceForward_comp_map ((Over.map g).obj V)
 
 /-- The underlying functor of `AlgebraicGeometry.Stack.factorSliceFunctor` is an equivalence of
 categories. -/
@@ -698,7 +701,7 @@ theorem exists_iteratedSliceBackward_comp_p_eq_map
     ∃ h : U'.left ⟶ B.obj hS,
       Over.iteratedSliceBackward U' ⋙ x.toFunctor ⋙ 𝒳.p = Over.map h ∧ h ≫ g = U'.hom := by
   have hx : x.toFunctor ⋙ (𝒳.p ⋙ Over.map g) = Over.forget U' := x.w
-  exact Over.exists_eq_map_of_comp_map g U'.hom
+  exact CategoryTheory.Over.exists_eq_map_of_comp_map g U'.hom
     (Over.iteratedSliceBackward U' ⋙ x.toFunctor ⋙ 𝒳.p)
     ((congrArg (Over.iteratedSliceBackward U' ⋙ ·) hx).trans
       (Over.iteratedSliceBackward_forget U'))
@@ -717,14 +720,14 @@ def factorSlicePoint {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} {U' : Bi
     change Over.iteratedSliceForward (Over.mk h) ⋙
         (Over.iteratedSliceBackward U' ⋙ x.toFunctor ⋙ 𝒳.p) = Over.forget (Over.mk h)
     rw [hF]
-    exact Over.iteratedSliceForward_comp_map (Over.mk h)
+    exact CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk h)
 
 /-- Precomposition with an equivalence of sources preserves representability by algebraic spaces
 (Stacks 0457), with the identity as comparison isomorphism. -/
 private theorem isRepresentableByAlgebraicSpaces_comp_iff
-    {𝒳' : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S' hS')}
-    {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, t₂} (BigFppfOver B S' hS')}
-    {𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S' hS')}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S' hS')}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, t₂} (BigFppfOver B S' hS')}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S' hS')}
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (a : 𝒳'.val ⥤ᵇ 𝒳.val) [Functor.IsEquivalence a.toFunctor] :
     IsRepresentableByAlgebraicSpaces B S' hS' f ↔
       IsRepresentableByAlgebraicSpaces B S' hS' (BasedFunctor.comp a f) :=
@@ -747,7 +750,7 @@ Stacks 0457 in the source variable
 implications use the comparison in the direction that makes the comparison isomorphism of 0457 the
 identity. -/
 theorem isRepresentableFromSchemes_changeBase_iff
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     IsRepresentableFromSchemes B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳) ↔
       IsRepresentableFromSchemes B S hS 𝒳 := by
   constructor
@@ -784,7 +787,7 @@ morphisms, which a direct comparison of the self-products would have to form, is
 already-proved equivalence of conditions (2) and (3). -/
 @[stacks 04X5 "representability of the diagonal is unchanged by Construction A"]
 theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_changeBase_iff
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     IsRepresentableByAlgebraicSpaces B S' hS'
         (diagonalBasedFunctor B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)) ↔
       IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳) :=
@@ -814,7 +817,7 @@ theorem eq_of_isCovering {U' : BigFppfOver B S' hS'} {I : Type w}
     {T : B.Schemes} (a b : U'.left ⟶ T)
     (hab : ∀ i, (f i).left ≫ a = (f i).left ≫ b) : a = b :=
   have _ := BigFppfSite.subcanonical_topology B
-  Over.eq_of_mem_over B.topology Z f hf a b hab
+  CategoryTheory.Over.eq_of_mem_over B.topology Z f hf a b hab
 
 /-- **A point of the big fppf site of `S'` covered by points coming from the site of `S` comes
 from the site of `S` itself.** If the structure morphism of every member of a covering family of
@@ -837,7 +840,7 @@ theorem exists_factorization_of_isCovering {U' : BigFppfOver B S' hS'} {I : Type
       u ≫ (f i).left = v ≫ (f j).left → u ≫ a i = v ≫ a j) :
     ∃ h : U'.left ⟶ B.obj hS, h ≫ g = U'.hom ∧ ∀ i, (f i).left ≫ h = a i :=
   have _ := BigFppfSite.subcanonical_topology B
-  Over.exists_factorization_of_mem_over B.topology g Z f hf a ha hcompat
+  CategoryTheory.Over.exists_factorization_of_mem_over B.topology g Z f hf a ha hcompat
 
 /-! ### The stack clause and Construction A -/
 
@@ -862,11 +865,11 @@ The converse implication is
 `AlgebraicGeometry.Stack.isStackInGroupoids_changeBase_iff`. -/
 @[stacks 04X5 "the stack clause transfers back along Construction A"]
 theorem isStackInGroupoids_of_changeBase (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
-    (h : (changeBase B S S' hS hS' g 𝒳).p.IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S' hS')) :
-    𝒳.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) :=
+    (h : (CategoryTheory.Functor.IsStackInGroupoids.{w} (changeBase B S S' hS hS' g 𝒳).p
+      (BigFppfOver.topology B S' hS'))) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p (BigFppfOver.topology B S hS)) :=
   have _ := BigFppfSite.subcanonical_topology B
-  Functor.isStackInGroupoids_of_comp_overMap 𝒳.p g B.topology h
+  CategoryTheory.Functor.isStackInGroupoids_of_comp_overMap 𝒳.p g B.topology h
 
 /-- **The stack-in-groupoids clause of Stacks 026O transfers along Construction A.** If a
 category over the big fppf site of `S` is a stack in groupoids for the fppf topology there, then
@@ -883,11 +886,11 @@ effective descent no factorization of `U'.hom` is given at all, and
 `AlgebraicGeometry.Stack.exists_factorization_of_isCovering` glues one out of those carried by
 the members of the covering family. -/
 theorem isStackInGroupoids_changeBase (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
-    (h : 𝒳.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳).p.IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S' hS') :=
+    (h : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p (BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (changeBase B S S' hS hS' g 𝒳).p
+      (BigFppfOver.topology B S' hS')) :=
   have _ := BigFppfSite.subcanonical_topology B
-  Functor.isStackInGroupoids_comp_overMap 𝒳.p g B.topology h
+  CategoryTheory.Functor.isStackInGroupoids_comp_overMap 𝒳.p g B.topology h
 
 /-- **The stack-in-groupoids clause of Stacks 026O is unchanged by Construction A.** A category
 over the big fppf site of `S` is a stack in groupoids for the fppf topology there exactly when
@@ -903,9 +906,9 @@ the fppf topology, `AlgebraicGeometry.BigFppfSite.subcanonical_topology`, which 
 down the morphism to `S` carried by an object of the site of `S'`. -/
 @[stacks 04X5 "the stack clause of Stacks 026O is unchanged by Construction A"]
 theorem isStackInGroupoids_changeBase_iff (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳).p.IsStackInGroupoids.{w}
-        (BigFppfOver.topology B S' hS') ↔
-      𝒳.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (changeBase B S S' hS hS' g 𝒳).p
+        (BigFppfOver.topology B S' hS')) ↔
+      (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p (BigFppfOver.topology B S hS)) :=
   ⟨isStackInGroupoids_of_changeBase B S S' hS hS' g 𝒳,
     isStackInGroupoids_changeBase B S S' hS hS' g 𝒳⟩
 
@@ -930,10 +933,10 @@ above the scheme universe, which is what `AlgebraicGeometry.Stack.IsAlgebraicSta
 at. -/
 @[stacks 04X5 "the sieve-indexed stack clause of Stacks 026O is unchanged by Construction A"]
 theorem isStack_changeBase_iff (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳).p.IsStack (BigFppfOver.topology B S' hS') ↔
-      𝒳.p.IsStack (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack (changeBase B S S' hS hS' g 𝒳).p (BigFppfOver.topology B S' hS')) ↔
+      (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)) :=
   have _ := BigFppfSite.subcanonical_topology B
-  Over.isStack_map_iff.{u, u, u + 1, u} g 𝒳.p
+  CategoryTheory.Over.isStack_map_iff.{u, u, u + 1, u} g 𝒳.p
 
 /-! ### The presentation clause as a pair of relative properties -/
 
@@ -950,7 +953,7 @@ morphism of presheaves, so the only content is that a universally quantified con
 conjunction of the universally quantified conjuncts. The representability hypothesis is not used
 by either side; it is present because Stacks 03YK carries it. -/
 theorem forall_isSurjective_and_isSmooth_iff_hasRelativeProperty
-    {𝒵 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒵.val ⥤ᵇ 𝒴.val) (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     (∀ (V : BigFppfOver B S hS)
       (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
@@ -958,8 +961,8 @@ theorem forall_isSurjective_and_isSmooth_iff_hasRelativeProperty
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒵.val.p 𝒴.val.p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒵.val.p 𝒴.val.p y f.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         (let m := (algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor
             B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
@@ -989,7 +992,7 @@ mentions only the point and the representing algebraic space — untouched. -/
 theorem hasRelativeProperty_iff_of_equivalence_source
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒵' 𝒵 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒵' 𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒵.val ⥤ᵇ 𝒴.val) (a : 𝒵'.val ⥤ᵇ 𝒵.val)
     [Functor.IsEquivalence a.toFunctor]
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -1002,9 +1005,9 @@ theorem hasRelativeProperty_iff_of_equivalence_source
       (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj),
       y ⋙ 𝒴.val.p = Over.map V.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒵'.val.p 𝒴.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒵'.val.p 𝒴.val.p y
           (a.toFunctor ⋙ f.toFunctor))
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒵.val.p 𝒴.val.p y f.toFunctor)) :=
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒵.val.p 𝒴.val.p y f.toFunctor)) :=
     fun V y hy => nonempty_equivalenceOver_fst_precompose_source V.hom y f.toFunctor
       a.toFunctor 𝒵'.isFiberedInGroupoids 𝒵.isFiberedInGroupoids
       𝒴.isFiberedInGroupoids a.w hy f.w
@@ -1020,7 +1023,7 @@ theorem hasRelativeProperty_iff_of_equivalence_source
 /-- The presentation clause (surjective and smooth relative properties) is unchanged by an
 equivalence of the source. -/
 private theorem hasRelativeProperty_surjective_and_smooth_iff_of_equivalence_source
-    {𝒵' 𝒵 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒵' 𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒵.val ⥤ᵇ 𝒴.val) (a : 𝒵'.val ⥤ᵇ 𝒵.val) [Functor.IsEquivalence a.toFunctor]
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
     (hf' : IsRepresentableByAlgebraicSpaces B S hS (BasedFunctor.comp a f)) :
@@ -1049,11 +1052,11 @@ theorem isAlgebraicStack_of_isAlgebraicStack_changeBase
   refine ⟨h𝒳, ⟨(isStack_changeBase_iff B S S' hS hS' g 𝒳).1 hsv,
       (isStackInGroupoids_changeBase_iff B S S' hS hS' g 𝒳).1 hsg⟩,
     (isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_changeBase_iff B S S' hS hS' g
-      (CatFiberedInGroupoids.mk 𝒳 h𝒳)).1 hdiag, ?_⟩
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳)).1 hdiag, ?_⟩
   obtain ⟨c, hc, hcg⟩ := exists_iteratedSliceBackward_comp_p_eq_map B S S' hS hS' g
     (𝒳 := 𝒳) f'
   let x₀ : (schemeFibredCategory B S hS (Over.mk c)).val ⥤ᵇ
-      (CatFiberedInGroupoids.mk 𝒳 h𝒳).val :=
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳).val :=
     factorSlicePoint B S S' hS hS' g (𝒳 := 𝒳) f' hc
   have hcomp : IsRepresentableByAlgebraicSpaces B S' hS'
       (BasedFunctor.comp (factorSliceFunctor B S S' hS hS' g hcg) f') :=
@@ -1062,7 +1065,7 @@ theorem isAlgebraicStack_of_isAlgebraicStack_changeBase
         (schemeFibredCategory B S hS (Over.mk c)))
       (𝒳 := schemeFibredCategory B S' hS' U')
       (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g
-        (CatFiberedInGroupoids.mk 𝒳 h𝒳))
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳))
       (f := f') (f' := BasedFunctor.comp (factorSliceFunctor B S S' hS hS' g hcg) f')
       (a := factorSliceFunctor B S S' hS hS' g hcg) (α := Iso.refl _)).1 hf'
   have hx₀ : IsRepresentableByAlgebraicSpaces B S hS x₀ :=
@@ -1070,18 +1073,18 @@ theorem isAlgebraicStack_of_isAlgebraicStack_changeBase
   refine ⟨Over.mk c, x₀, hx₀, ?_⟩
   refine (forall_isSurjective_and_isSmooth_iff_hasRelativeProperty.{u, u, u + 1, u} B S hS
     (𝒵 := schemeFibredCategory B S hS (Over.mk c))
-    (𝒴 := CatFiberedInGroupoids.mk 𝒳 h𝒳) x₀ hx₀).2 ?_
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳) x₀ hx₀).2 ?_
   refine (hasRelativeProperty_surjective_and_smooth_changeBaseHom_iff.{u, u, u + 1, u} B S S' hS
     hS' g (Bicategory.InducedBicategory.mkHom x₀) hx₀ hcomp).1 ?_
   exact (hasRelativeProperty_surjective_and_smooth_iff_of_equivalence_source.{u, u, u + 1, u} B S'
     hS' (𝒵' := changeBaseFiberedInGroupoids B S S' hS hS' g
       (schemeFibredCategory B S hS (Over.mk c)))
     (𝒵 := schemeFibredCategory B S' hS' U')
-    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CatFiberedInGroupoids.mk 𝒳 h𝒳))
+    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳))
     f' (factorSliceFunctor B S S' hS hS' g hcg) hf' hcomp).2
     ((forall_isSurjective_and_isSmooth_iff_hasRelativeProperty.{u, u, u + 1, u} B S' hS'
       (𝒵 := schemeFibredCategory B S' hS' U')
-      (𝒴 := CatFiberedInGroupoids.mk (changeBase B S S' hS hS' g 𝒳) h𝒳') f' hf').1 hpres)
+      (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (changeBase B S S' hS hS' g 𝒳) h𝒳') f' hf').1 hpres)
 
 /-- The backward direction of `AlgebraicGeometry.Stack.isAlgebraicStack_changeBase_iff`:
 Construction A carries an algebraic stack over `S` to an algebraic stack over `S'`. -/
@@ -1094,30 +1097,30 @@ theorem isAlgebraicStack_changeBase_of_isAlgebraicStack
   refine ⟨h𝒳', ⟨(isStack_changeBase_iff B S S' hS hS' g 𝒳).2 hsv,
       (isStackInGroupoids_changeBase_iff B S S' hS hS' g 𝒳).2 hsg⟩,
     (isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_changeBase_iff B S S' hS hS' g
-      (CatFiberedInGroupoids.mk 𝒳 h𝒳)).2 hdiag, ?_⟩
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳)).2 hdiag, ?_⟩
   have h₁ : IsRepresentableByAlgebraicSpaces B S' hS'
       (changeBaseFunctor B S S' hS hS' g f) :=
     (isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff B S S' hS hS' g f).2 hf
   have h₂ := (isRepresentableByAlgebraicSpaces_comp_iff B S' hS'
-    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CatFiberedInGroupoids.mk 𝒳 h𝒳))
+    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳))
     (changeBaseFunctor B S S' hS hS' g f) (factorSliceInverse B S S' hS hS' g U)).1 h₁
   refine ⟨(Over.map g).obj U, BasedFunctor.comp (factorSliceInverse B S S' hS hS' g U)
     (changeBaseFunctor B S S' hS hS' g f), h₂, ?_⟩
   refine (forall_isSurjective_and_isSmooth_iff_hasRelativeProperty.{u, u, u + 1, u} B S' hS'
     (𝒵 := schemeFibredCategory B S' hS' ((Over.map g).obj U))
-    (𝒴 := CatFiberedInGroupoids.mk (changeBase B S S' hS hS' g 𝒳) h𝒳')
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (changeBase B S S' hS hS' g 𝒳) h𝒳')
     (BasedFunctor.comp (factorSliceInverse B S S' hS hS' g U)
       (changeBaseFunctor B S S' hS hS' g f)) h₂).2 ?_
   refine (hasRelativeProperty_surjective_and_smooth_iff_of_equivalence_source.{u, u, u + 1, u}
     B S' hS' (𝒵' := schemeFibredCategory B S' hS' ((Over.map g).obj U))
     (𝒵 := changeBaseFiberedInGroupoids B S S' hS hS' g (schemeFibredCategory B S hS U))
-    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CatFiberedInGroupoids.mk 𝒳 h𝒳))
+    (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳))
     (changeBaseFunctor B S S' hS hS' g f) (factorSliceInverse B S S' hS hS' g U) h₁ h₂).2 ?_
   exact (hasRelativeProperty_surjective_and_smooth_changeBaseHom_iff.{u, u, u + 1, u} B S S' hS
     hS' g (Bicategory.InducedBicategory.mkHom f) hf h₁).2
     ((forall_isSurjective_and_isSmooth_iff_hasRelativeProperty.{u, u, u + 1, u} B S hS
       (𝒵 := schemeFibredCategory B S hS U)
-      (𝒴 := CatFiberedInGroupoids.mk 𝒳 h𝒳) f hf).1 hpres)
+      (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳) f hf).1 hpres)
 
 /-- **The algebraicity criterion of Stacks 04X5.** A category over the big fppf site of `S` is an
 algebraic stack over `S` exactly when the category over the big fppf site of `S'` produced by
@@ -1194,3 +1197,4 @@ lemma changeBaseAlgebraicStack_val (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

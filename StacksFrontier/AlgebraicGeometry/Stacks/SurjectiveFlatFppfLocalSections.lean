@@ -123,14 +123,16 @@ where the triangle is assembled.
 * [Stacks Project, Tag 06QA](https://stacks.math.columbia.edu/tag/06QA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.BasedFunctor.overMap
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -150,25 +152,25 @@ theorem exists_fibre_lift_of_twoCell {C : Type u₁} [Category.{v₁} C]
     (p : X ⥤ C) (r : Y ⥤ C)
     {U V : C} (y : r.Fiber U) (q : V ⟶ U)
     (g : BasedCategory.ofFunctor p ⥤ᵇ BasedCategory.ofFunctor r)
-    (a : BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor p)
-    (H : BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor r)
+    (a : CategoryTheory.BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor p)
+    (H : CategoryTheory.BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor r)
     (cy : H.obj (Over.mk (𝟙 U)) ⟶ y.val) (hcy : r.IsHomLift (𝟙 U) cy)
-    (η : BasedFunctor.comp a g ⟶ BasedFunctor.comp (BasedFunctor.overMap q) H) :
+    (η : BasedFunctor.comp a g ⟶ BasedFunctor.comp (CategoryTheory.BasedFunctor.overMap q) H) :
     ∃ (x : p.Fiber V) (α : g.obj x.val ⟶ y.val), r.IsHomLift q α := by
   have hβ : r.IsHomLift (𝟙 V) (η.app (Over.mk (𝟙 V))) := η.isHomLift' (Over.mk (𝟙 V))
-  have hκ : r.IsHomLift q (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver q))) :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver r q
+  have hκ : r.IsHomLift q (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver q))) :=
+    CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver r q
   have hκχ : r.IsHomLift q
-      (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver q)) ≫ cy) :=
+      (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver q)) ≫ cy) :=
     IsHomLift.comp_lift_id_right' r q
-      (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver q))) U cy
+      (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver q))) U cy
   refine ⟨⟨a.obj (Over.mk (𝟙 V)), a.w_obj (Over.mk (𝟙 V))⟩,
     η.app (Over.mk (𝟙 V)) ≫
-      H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver q)) ≫ cy, ?_⟩
+      H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver q)) ≫ cy, ?_⟩
   exact IsHomLift.comp_lift_id_left' r V (η.app (Over.mk (𝟙 V))) q
-    (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver q)) ≫ cy)
+    (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver q)) ≫ cy)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A lift along a morphism of the site is a lift along it with its source presented by its
 structure morphism.** A morphism `k : V ⟶ U` of the big fppf category of `S` agrees, under the
@@ -208,9 +210,9 @@ theorem exists_schemeMap_of_isSurjective_isFlat_isLfp {V U : BigFppfOver B S hS}
     (hflat : AlgebraicStacks.IsFlat B S hS h)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS h) :
     ∃ q : V ⟶ U,
-      Flat ((BigFppfOver.toScheme B S hS).map q) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
-          Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+          AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
             Nonempty (h.hom ≅ schemeFibredCategoryMap B S hS q) := by
   obtain ⟨q, hq⟩ : ∃ q : V ⟶ U, yoneda.map q =
       representingMap B S hS (schemeFibredCategory B S hS V) (schemeFibredCategory B S hS U)
@@ -239,7 +241,7 @@ theorem exists_schemeMap_of_isSurjective_isFlat_isLfp {V U : BigFppfOver B S hS}
       (schemeStack.{u, w} B S hS V).property (schemeStack.{u, w} B S hS U).property h.hom).1 hlfp
   · refine (Space.presheaf_yoneda_map_iff B S hS
       (inferInstance : MorphismProperty.IsStableUnderBaseChange
-        (@Surjective.{u} : MorphismProperty Scheme.{u})) q).1 ?_
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) q).1 ?_
     refine (Space.surjective_yonedaMap_iff_surjective_pointsMap B S hS q).2 ?_
     rw [hq]
     exact isSurjective_representingMap_of_isSurjective B S hS
@@ -270,24 +272,24 @@ theorem exists_scheme_lift_of_isSurjective_isFlat_isLfp
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (U : BigFppfOver B S hS) (y : 𝒴.val.val.p.Fiber U) :
     ∃ (T : B.Schemes) (m : T ⟶ U.left),
-      Flat (B.inclusion.map m) ∧ LocallyOfFinitePresentation (B.inclusion.map m) ∧
-        Surjective (B.inclusion.map m) ∧
-        ∃ (x : 𝒳.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+      AlgebraicGeometry.Flat (B.inclusion.map m) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧
+        AlgebraicGeometry.Surjective (B.inclusion.map m) ∧
+        ∃ (x : 𝒳.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
           𝒴.val.val.p.IsHomLift
             (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
   classical
   -- The 2-Yoneda 1-morphism of `y`, out of the algebraic stack of `U`.
   let Y : schemeFibredCategory B S hS U ⟶ 𝒴.val :=
     Bicategory.InducedBicategory.mkHom
-      (Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
   let b : schemeStack.{u, w} B S hS U ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom Y
   -- The 2-fibre product `𝒳 ×_𝒴 U` and its projection to `U`.
-  let P : Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  let P : CategoryTheory.Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b f
   have hPsurj : IsSurjective B S hS P.fst :=
     isSurjective_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsurj
   have hPflat : AlgebraicStacks.IsFlat B S hS P.fst :=
     AlgebraicStacks.isFlat_baseChange B S hS f b P hP hflat
   have hPlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS P.fst :=
@@ -309,10 +311,10 @@ theorem exists_scheme_lift_of_isSurjective_isFlat_isLfp
   -- The lift of `y`, read off the filler of the 2-fibre product square.
   obtain ⟨x, α, hα⟩ := exists_fibre_lift_of_twoCell 𝒳.val.val.p 𝒴.val.val.p
     y q f.hom.hom (c ≫ P.snd).hom.hom
-    (Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
       (Over.mk (𝟙 U))).φ
-    ((Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
+    ((CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
       (Over.mk (𝟙 U))).isStronglyCartesian.toIsHomLift)
     ((Bicategory.whiskerLeft c P.iso.inv).hom.hom ≫
       (Bicategory.whiskerRight e.hom Y).hom)
@@ -337,7 +339,7 @@ theorem exists_fppfCovering_fibre_lift
     ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ (x : 𝒳.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+          ∃ (x : 𝒳.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
             𝒴.val.val.p.IsHomLift k α :=
   localEssSurj_of_exists_scheme_lift B S hS f.hom
     (exists_scheme_lift_of_isSurjective_isFlat_isLfp B S hS f hsurj hflat hlfp)
@@ -345,3 +347,4 @@ theorem exists_fppfCovering_fibre_lift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

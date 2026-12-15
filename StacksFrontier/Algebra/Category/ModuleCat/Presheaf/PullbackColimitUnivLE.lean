@@ -62,7 +62,7 @@ universe r v₁ v₂ u₁ u₂
 
 namespace Stacks.PullbackColimitUnivLE
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 /-! ### Pure tensors in an extension of scalars -/
 
@@ -260,12 +260,12 @@ noncomputable def diagram (U : Dᵒᵖ) :
     refine extendScalars_hom_ext _ fun m => ?_
     change tmul (R.map T.hom).hom 1 (A.restrictₛₗ (𝟙 T.left) m)
         = tmul (R.map T.hom).hom 1 m
-    rw [restrictₛₗ_id_apply]
+    rw [Stacks.PresheafOfModules.restrictₛₗ_id_apply]
   map_comp {T T' T''} ψ χ := by
     refine extendScalars_hom_ext _ fun m => ?_
     change tmul (R.map T''.hom).hom 1 (A.restrictₛₗ (ψ.left ≫ χ.left) m)
         = diagramMap F R A χ (diagramMap F R A ψ (tmul (R.map T.hom).hom 1 m))
-    rw [diagramMap_tmul, diagramMap_tmul, restrictₛₗ_comp_apply]
+    rw [diagramMap_tmul, diagramMap_tmul, Stacks.PresheafOfModules.restrictₛₗ_comp_apply]
 
 omit [UnivLE.{max u₁ v₂, r + 1}] in
 /-- The maps of the diagram on a pure tensor. -/
@@ -569,7 +569,7 @@ noncomputable def descCocone
         change descLeg F R u T' (diagramMap F R A ψ (tmul (R.map T.hom).hom 1 a))
             = descLeg F R u T (tmul (R.map T.hom).hom 1 a)
         rw [diagramMap_tmul, descLeg_tmul, descLeg_tmul, pushforwardApp_restrict,
-          ← restrictₛₗ_comp_apply, CostructuredArrow.w ψ] }
+          ← Stacks.PresheafOfModules.restrictₛₗ_comp_apply, CostructuredArrow.w ψ] }
 
 /-- The inverse adjoint transpose, objectwise. -/
 noncomputable def descMap
@@ -601,7 +601,7 @@ noncomputable def fromPushforward
     rw [obj_map_germ, map_one, descMap_germ, descMap_germ]
     change M.restrictₛₗ (T.hom ≫ g) (pushforwardApp F R u T.left a)
         = M.restrictₛₗ g (M.restrictₛₗ T.hom (pushforwardApp F R u T.left a))
-    rw [restrictₛₗ_comp_apply]
+    rw [Stacks.PresheafOfModules.restrictₛₗ_comp_apply]
 
 /-- **Extension of scalars and the filtered colimit are left adjoint to the pushforward of
 presheaves of modules**, on hom sets: the bijection of the adjunction `L₀ ⊣ pushforward₀`. -/
@@ -629,7 +629,7 @@ noncomputable def homEquiv (A : PresheafOfModules.{r + 1} ((F.op ⋙ R) ⋙ forg
     rw [descMap_germ]
     change M.restrictₛₗ (𝟙 (F.op.obj V)) (pushforwardApp F R u V a)
         = pushforwardApp F R u V a
-    rw [restrictₛₗ_id_apply]
+    rw [Stacks.PresheafOfModules.restrictₛₗ_id_apply]
 
 /-- The adjunction bijection is natural in the target. -/
 lemma homEquiv_naturality (A : PresheafOfModules.{r + 1} ((F.op ⋙ R) ⋙ forget₂ _ _))

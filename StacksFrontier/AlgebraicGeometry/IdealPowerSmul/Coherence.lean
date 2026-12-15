@@ -68,11 +68,11 @@ coherent.** Coherence is tested on affine opens, where the ring of sections is N
 sections of the ambient module are finite, so a submodule of them is finite too; quasi-compactness
 of the scheme plays no part. -/
 theorem isCoherent_of_isQuasicoherent_submodule [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (G : F.Submodule) (hG : G.toSheafOfModules.IsQuasicoherent) :
-    G.toSheafOfModules.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent G.toSheafOfModules) := by
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hFft : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hFft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have := hG
   have hfin : ∀ U : X.affineOpens, Module.Finite Γ(X, U.val) Γ(G.toSheafOfModules, U.val) := by
     intro U
@@ -87,8 +87,8 @@ theorem isCoherent_of_isQuasicoherent_submodule [IsLocallyNoetherian X] (F : X.M
 
 /-- **`I ^ n • F` is coherent**, for `F` coherent on a locally Noetherian scheme. -/
 theorem isCoherent_idealPowSmul [IsLocallyNoetherian X] (I : X.IdealSheafData) (n : ℕ)
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent] :
-    (idealPowSmul I n F).toSheafOfModules.IsCoherent :=
+    (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (idealPowSmul I n F).toSheafOfModules) :=
   isCoherent_of_isQuasicoherent_submodule F (idealPowSmul I n F)
     (isQuasicoherent_idealPowSmul I n F)
 

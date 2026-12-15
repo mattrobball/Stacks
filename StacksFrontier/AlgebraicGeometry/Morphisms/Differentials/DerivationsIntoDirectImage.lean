@@ -54,15 +54,17 @@ reading the equation in both directions needs the bijection at a general module.
   the algebraic-spaces chapter.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Equation (04BV).**  For `a : X ⟶ Y`, `b : Y ⟶ Z` morphisms of schemes and an
 `𝒪_X`-module `C`, the `𝒪_X`-linear maps `θ : a^*Ω_{Y/Z} ⟶ C` correspond bijectively to the
@@ -71,24 +73,25 @@ adjunction `a^* ⊣ a_*`. -/
 @[stacks 04BV "the bijection `θ ↔ D = d_{Y/S} ∘ θ` at scheme level on the Zariski site, stated \
 at a general target module"]
 def derivationDirectImageEquiv (a : X ⟶ Y) (b : Y ⟶ Z) (C : X.Modules) :
-    ((Scheme.Modules.pullback a).obj (relativeDifferentials b) ⟶ C) ≃
+    ((AlgebraicGeometry.Scheme.Modules.pullback a).obj (relativeDifferentials b) ⟶ C) ≃
       SheafOfModules.SheafDerivation (inverseImageStructureMap b)
-        ((Scheme.Modules.pushforward a).obj C) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv _ _).trans
+        ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj C) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv _ _).trans
     (Equiv.ofBijective _ (bijective_universalRelativeDerivation_postcomp b
-      ((Scheme.Modules.pushforward a).obj C)))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj C)))
 
 /-- **Equation (04BV) itself.**  The derivation attached to `θ : a^*Ω_{Y/Z} ⟶ C` is the
 universal derivation `d_{Y/Z}` followed by the transpose of `θ` along `a^* ⊣ a_*`. -/
 @[stacks 04BV "the equation `D = d_{Y/S} ∘ θ` at scheme level on the Zariski site"]
 theorem derivationDirectImageEquiv_apply (a : X ⟶ Y) (b : Y ⟶ Z) (C : X.Modules)
-    (θ : (Scheme.Modules.pullback a).obj (relativeDifferentials b) ⟶ C) :
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback a).obj (relativeDifferentials b) ⟶ C) :
     derivationDirectImageEquiv a b C θ =
       (universalRelativeDerivation b).postcomp
-        (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
           (relativeDifferentials b) C) θ).val :=
   rfl
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

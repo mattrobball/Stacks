@@ -82,7 +82,7 @@ instance isProper_properPointFibreMap [IsProper h] : IsProper (properPointFibreM
   MorphismProperty.of_isPullback (isPullback_properPointFibreMap f g h x) inferInstance
 
 /-- A morphism into `X ×_S T` has the same structure morphism over `S` via either projection. -/
-private theorem comp_snd_comp_eq_comp_fst_comp {Z : Scheme.{u}} (ι : Z ⟶ pullback f g) :
+private theorem comp_snd_comp_eq_comp_fst_comp {Z : Scheme.{u}} (ι : Z ⟶ Limits.pullback f g) :
     (ι ≫ pullback.snd f g) ≫ g = ι ≫ (pullback.fst f g ≫ f) := by
   rw [Category.assoc, ← pullback.condition]
 

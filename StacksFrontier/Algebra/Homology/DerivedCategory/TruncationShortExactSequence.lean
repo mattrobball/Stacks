@@ -32,13 +32,15 @@ with the canonical truncation triangle `τ_{≤k-1}K ⟶ τ_{≤k}K ⟶ H^k(K)[-
 * [Stacks Project, Tag 0F8J](https://stacks.math.columbia.edu/tag/0F8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -141,3 +143,4 @@ end Derived
 end CochainComplex
 
 end
+end Stacks

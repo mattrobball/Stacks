@@ -79,9 +79,10 @@ The stack conditions then move across by Stacks 042X,
 * [Stacks Project, Tag 0370](https://stacks.math.columbia.edu/tag/0370)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -109,7 +110,7 @@ theorem hasEffectiveDescent_projection (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) :
     letI : (projection hB G).IsFibered :=
       (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-    Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
+    CategoryTheory.Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
   hasEffectiveDescent_projection_of_bootstrap hB G
     (isBootstrapAlgebraicSpaceAlongFlatSurjection 𝒞 S hS)
     (SheafTorsors.projection_hasEffectiveDescent G.obj hB.isSheaf G.property.isSheaf)
@@ -125,13 +126,13 @@ condition (2) is `AlgebraicGeometry.Space.FppfTorsors.projection_isomIsSheaf`, r
 @[stacks 04US "the three conditions of Stacks 026F together, with nothing carried"]
 theorem projection_isStack (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) :
-    Functor.IsStack (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
+    CategoryTheory.Functor.IsStack (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
   let : HasPullbacks (BigFppfOver 𝒞 S hS) := inferInstance
   let : (projection hB G).IsFibered :=
     (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
   { isFibered := inferInstance
     isMorSheaf :=
-      Functor.isMorSheaf_of_isomIsSheaf
+      CategoryTheory.Functor.isMorSheaf_of_isomIsSheaf
         (projection_isFiberedInGroupoids (hB := hB) (G := G))
         (fun {_U} a b ha hb {_K} V g hg Vij pr₁ pr₂ hVij ar br arij brij =>
           projection_isomIsSheaf a b ha hb V g hg Vij pr₁ pr₂ hVij ar br arij brij)
@@ -145,7 +146,7 @@ of Stacks 02ZJ, `CategoryTheory.Functor.IsStack.isStackInGroupoids`. -/
 @[stacks 04US "the stack in groupoids in the rendering of Stacks 02ZI, with nothing carried"]
 theorem projection_isStackInGroupoids (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) :
-    Functor.IsStackInGroupoids.{w} (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
   (projection_isStack hB G).isStackInGroupoids
     (projection_isFiberedInGroupoids (hB := hB) (G := G))
 
@@ -216,7 +217,7 @@ def torsorObjBasedComparisonInverse :
 categories over the big fppf site of `S`.  Both composites of the two comparison functors are
 the identity functor on the nose, so the unit and the counit are the identity. -/
 def torsorObjBasedEquivalence :
-    BasedCategory.Equivalence (BasedCategory.ofFunctor (FppfTorsors.projection hB G))
+    CategoryTheory.BasedCategory.Equivalence (BasedCategory.ofFunctor (FppfTorsors.projection hB G))
       (BasedCategory.ofFunctor (torsorProjection hB G)) where
   functor := torsorObjBasedComparison hB G
   inverse := torsorObjBasedComparisonInverse hB G
@@ -230,7 +231,7 @@ This is `AlgebraicGeometry.Space.FppfTorsors.projection_isFiberedInGroupoids` tr
 `AlgebraicGeometry.Space.torsorObjBasedEquivalence` by Stacks 042G. -/
 @[stacks 04US "condition (1) for the TorsorObj rendering, with nothing carried"]
 theorem torsorProjection_isFiberedInGroupoids :
-    (torsorProjection hB G).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (torsorProjection hB G)) :=
   (torsorObjBasedEquivalence hB G).isFiberedInGroupoids
     (FppfTorsors.projection_isFiberedInGroupoids (hB := hB) (G := G))
 
@@ -242,7 +243,7 @@ This is `AlgebraicGeometry.Space.FppfTorsors.projection_isStack` transported alo
 `AlgebraicGeometry.Space.torsorObjBasedEquivalence` by Stacks 042W. -/
 @[stacks 04US "the stack property for the TorsorObj rendering, with nothing carried"]
 theorem torsorProjection_isStack :
-    (torsorProjection hB G).IsStack (BigFppfOver.topology 𝒞 S hS) :=
+    (CategoryTheory.Functor.IsStack (torsorProjection hB G) (BigFppfOver.topology 𝒞 S hS)) :=
   (torsorObjBasedEquivalence hB G).isStack _ (FppfTorsors.projection_isStack hB G)
 
 /-! ### Stacks 0370 -/
@@ -259,7 +260,7 @@ arbitrary object `X` of `Over B`, and the situation asks that it be an algebraic
 fppf topology, with hB and G explicit"]
 theorem projection_isStackInGroupoids_of_isAlgebraicSpace (X : Over B) [ModObj G.obj.X X]
     (hX : IsAlgebraicSpace 𝒞 S hS X.left) :
-    Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) :=
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) :=
   projection_isStackInGroupoids_unconditional X hX
 
 end TorsorWithMap
@@ -267,3 +268,4 @@ end TorsorWithMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

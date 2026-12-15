@@ -49,11 +49,11 @@ theorem mem_locPiece_of_mem_awayGrading (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : �
   obtain ⟨k, b, hb, rfl⟩ := hz
   by_cases h : 0 ≤ ((k * d : ℕ) : ℤ) + i
   · have hb' : b ∈ grading 𝒜 (((k * d : ℕ) : ℤ) + i).toNat := by
-      simp only [integerGrading, h, ↓reduceIte] at hb
+      simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, h, ↓reduceIte] at hb
       exact hb
     exact ⟨k, (((k * d : ℕ) : ℤ) + i).toNat, b, by push_cast at h ⊢; omega, hb', rfl⟩
   · have hb0 : b = 0 := by
-      simpa only [integerGrading, h, ↓reduceIte, Submodule.mem_bot] using hb
+      simpa only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, h, ↓reduceIte, Submodule.mem_bot] using hb
     subst hb0
     convert zero_mem (locPiece 𝒜 d hf hd i)
     exact LocalizedModule.zero_mk _
@@ -67,7 +67,7 @@ theorem mem_awayGrading_of_mem_locPiece (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : �
   obtain ⟨k, n, b, hn, hb, rfl⟩ := hz
   refine ⟨k, b, ?_, rfl⟩
   have hn' : ((k * d : ℕ) : ℤ) + i = (n : ℤ) := by push_cast; omega
-  rw [hn', integerGrading_natCast]
+  rw [hn', AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
   exact hb
 
 /-- An element of `Stacks.Truncation.awayPieceInt` lies in the degree-`m` part of `A[1/f]`, in
@@ -78,7 +78,7 @@ theorem mem_awayGrading_of_mem_awayPieceInt (hf : f ∈ 𝒜 d) (hd : 0 < d) (m 
   obtain ⟨k, n, a, hn, ha, rfl⟩ := hz
   refine ⟨k, a, ?_, rfl⟩
   have hn' : ((k * d : ℕ) : ℤ) + m = (n : ℤ) := by push_cast; omega
-  rw [hn', integerGrading_natCast]
+  rw [hn', AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
   exact ha
 
 /-- An element of the degree-`m` part of `A[1/f]`, in the form
@@ -89,11 +89,11 @@ theorem mem_awayPieceInt_of_mem_awayGrading (hf : f ∈ 𝒜 d) (hd : 0 < d) (m 
   obtain ⟨k, a, ha, rfl⟩ := hz
   by_cases h : 0 ≤ ((k * d : ℕ) : ℤ) + m
   · have ha' : a ∈ 𝒜 (((k * d : ℕ) : ℤ) + m).toNat := by
-      simp only [integerGrading, h, ↓reduceIte] at ha
+      simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, h, ↓reduceIte] at ha
       exact ha
     exact ⟨k, (((k * d : ℕ) : ℤ) + m).toNat, a, by push_cast at h ⊢; omega, ha', rfl⟩
   · have ha0 : a = 0 := by
-      simpa only [integerGrading, h, ↓reduceIte, Submodule.mem_bot] using ha
+      simpa only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, h, ↓reduceIte, Submodule.mem_bot] using ha
     subst ha0
     convert zero_mem (awayPieceInt 𝒜 d hf hd m)
     exact LocalizedModule.zero_mk _

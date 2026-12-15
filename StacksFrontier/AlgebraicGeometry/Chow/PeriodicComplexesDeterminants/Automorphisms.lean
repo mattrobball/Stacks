@@ -38,13 +38,15 @@ separate lemmas.
 
 noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -355,3 +357,4 @@ theorem periodicDeterminant_zero_equiv
   exact eq_periodicDeterminant 0 (e : M →ₗ[R] M) h0e he0 hM hspec
 
 end AlgebraicGeometry
+end Stacks

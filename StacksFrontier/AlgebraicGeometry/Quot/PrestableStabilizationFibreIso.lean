@@ -30,11 +30,13 @@ proof of the uniqueness in Stacks 0E8A.
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,7 +76,7 @@ theorem existsUnique_fibreIso_of_hasStableContractionFibres {X Y₁ Y₂ : Curve
   have hgenus : 2 ≤ genus ((𝒯).map vX) := ((hgen p).genus_eq vX qX hqX).symm ▸ hg
   obtain ⟨e, he, heu⟩ := Stacks.Curves.StableModel.existsUnique_iso_of_isStableContraction
     ((𝒯).map vX) hdim hgenus hnodal hst₁ hst₂
-  let F := BigFppfOver.fullyFaithfulToScheme B integerBase hZ specULiftZIsTerminal
+  let F := BigFppfOver.fullyFaithfulToScheme B integerBase hZ AlgebraicGeometry.specULiftZIsTerminal
   refine ⟨F.preimageIso e, ?_, ?_, fun φ' hφ' => ?_⟩
   · apply F.map_injective
     rw [Functor.map_comp, Functor.FullyFaithful.preimageIso_hom, F.map_preimage, he]
@@ -93,3 +95,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

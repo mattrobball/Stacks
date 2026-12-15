@@ -27,9 +27,10 @@ right unitor of that derived functor.
   with the right unitor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -99,3 +100,4 @@ end WhiskerLeftId
 end CategoryTheory
 
 end
+end Stacks

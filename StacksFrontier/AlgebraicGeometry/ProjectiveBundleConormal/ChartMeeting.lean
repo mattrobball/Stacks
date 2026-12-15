@@ -258,7 +258,7 @@ conclusion, never restate it.**
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded
@@ -289,7 +289,7 @@ theorem conormalSheafIsoPullbackSelf_inv_pullbackSection {Z Y : Scheme.{u}} (i :
     [IsImmersion i] (O : Y.Opens) (U : Z.Opens) (hU : U ≤ i ⁻¹ᵁ O) (ν : U ⟶ i ⁻¹ᵁ O)
     (y : (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).val.obj (op O)) :
     (Stacks.CartierConormal.conormalSheafIsoPullbackSelf i).inv.val.app (op U)
-        (Scheme.Modules.pullbackSection i
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i
           (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom) O U hU y) =
       (Stacks.Conormal.conormalSheaf i).val.map ν.op
         ((Stacks.Immersion.canonicalConormalQuotientMap i).val.app (op O) y) := by
@@ -442,7 +442,7 @@ private theorem val_app_congr_hom {C : Type*} [Category C] {J : GrothendieckTopo
     (x : M.val.obj U) : φ.val.app U x = ψ.val.app U x :=
   congrArg (fun k : M ⟶ N => k.val.app U x) h
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 
 variable {W : X.Opens} (hW : IsAffineOpen W) (eL : Γ(Q.L, W) ≃ₗ[Γ(X, W)] Γ(X, W))
   (t : Γ(E, W)) (ht : chartLinearForm Q W eL t = 1)

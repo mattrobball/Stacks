@@ -40,7 +40,7 @@ of the canonical derived tensor product, which is the transported datum
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
@@ -61,17 +61,17 @@ theorem shiftedPairing_curriedComplexesDerivedTensor {K L : CochainComplex (Modu
       (DerivedCategory.Q.obj L) ⟶ M) (n m : ℤ) (h : n + m = 0) :
     letI := derivedTensorCommShift₂Int Z
     letI := curriedComplexesDerivedTensor_commShift₂Int Z
-    (curriedComplexesDerivedTensor Z).shiftedPairing φ n m h =
+    (CategoryTheory.Functor.shiftedPairing (curriedComplexesDerivedTensor Z) φ n m h) =
       ((derivedTensorProductFunctor Z.sheaf).map
           ((DerivedCategory.Q.commShiftIso n).hom.app K)).app (DerivedCategory.Q.obj (L⟦m⟧)) ≫
         ((derivedTensorProductFunctor Z.sheaf).obj ((DerivedCategory.Q.obj K)⟦n⟧)).map
           ((DerivedCategory.Q.commShiftIso m).hom.app L) ≫
-        (derivedTensorProductFunctor Z.sheaf).shiftedPairing φ n m h :=
+        (CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf) φ n m h) :=
   let := derivedTensorCommShift₂Int Z
-  (Functor.shiftedPairing_precomp₁ DerivedCategory.Q
+  (CategoryTheory.Functor.shiftedPairing_precomp₁ DerivedCategory.Q
       (derivedTensorProductFunctor Z.sheaf ⋙ (Functor.whiskeringLeft _ _ _).obj DerivedCategory.Q)
       φ n m h).trans
-    (congrArg (_ ≫ ·) (Functor.shiftedPairing_precomp₂ DerivedCategory.Q _ φ n m h))
+    (congrArg (_ ≫ ·) (CategoryTheory.Functor.shiftedPairing_precomp₂ DerivedCategory.Q _ φ n m h))
 
 /-- The shift of a pairing for the curried source of `derivedToTensorNatTrans` is the shift for
 the restriction of `- ⊗^L -` to cochain complexes. -/
@@ -81,18 +81,18 @@ theorem shiftedPairing_curryComplexesDerivedTensor {K L : CochainComplex (Module
       (DerivedCategory.Q.obj L) ⟶ M) (n m : ℤ) (h : n + m = 0) :
     letI := curriedComplexesDerivedTensor_commShift₂Int Z
     letI := curryComplexesDerivedTensor_commShift₂Int Z
-    (Functor.curry.obj (DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
-      (derivedTensorProductFunctor Z.sheaf))).shiftedPairing φ n m h =
-      (curriedComplexesDerivedTensor Z).shiftedPairing φ n m h := by
+    (CategoryTheory.Functor.shiftedPairing (Functor.curry.obj (DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
+      (derivedTensorProductFunctor Z.sheaf))) φ n m h) =
+      (CategoryTheory.Functor.shiftedPairing (curriedComplexesDerivedTensor Z) φ n m h) := by
   let := curriedComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesDerivedTensor_commShift₂Int Z
-  have := Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)
-  have e := Functor.shiftedPairing_natTrans (curryComplexesDerivedTensorIso Z).hom φ n m h
+  have := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)
+  have e := CategoryTheory.Functor.shiftedPairing_natTrans (curryComplexesDerivedTensorIso Z).hom φ n m h
   have e₁ : ((curryComplexesDerivedTensorIso Z).hom.app K).app L = 𝟙 _ := rfl
   have e₂ : ((curryComplexesDerivedTensorIso Z).hom.app (K⟦n⟧)).app (L⟦m⟧) = 𝟙 _ := rfl
   rw [e₁, e₂] at e
   exact (Category.id_comp _).symm.trans (e.symm.trans
-    (congrArg (fun x => (curriedComplexesDerivedTensor Z).shiftedPairing x n m h)
+    (congrArg (fun x => (CategoryTheory.Functor.shiftedPairing (curriedComplexesDerivedTensor Z) x n m h))
       (Category.id_comp φ)))
 
 /-- The shift of the pairing `Q(g)` for the curried target of `derivedToTensorNatTrans` is `Q` of
@@ -100,30 +100,30 @@ the shift of `g` for the total tensor complex. -/
 theorem shiftedPairing_curryComplexesTotal_map {K L M : CochainComplex (ModulesOn Z) ℤ}
     (g : ((tensorComplexBifunctorOn Z).obj K).obj L ⟶ M) (n m : ℤ) (h : n + m = 0) :
     letI := curryComplexesTotal_commShift₂Int Z
-    (Functor.curry.obj
+    (CategoryTheory.Functor.shiftedPairing (Functor.curry.obj
       (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) ⋙
-        DerivedCategory.Q)).shiftedPairing (DerivedCategory.Q.map g) n m h =
-      DerivedCategory.Q.map ((tensorComplexBifunctorOn Z).shiftedPairing g n m h) := by
+        DerivedCategory.Q)) (DerivedCategory.Q.map g) n m h) =
+      DerivedCategory.Q.map ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn Z) g n m h)) := by
   let := curryComplexesTotal_commShift₂Int Z
-  refine (Functor.shiftedPairing_curryObjUncurryObjComp (tensorComplexBifunctorOn Z)
+  refine (CategoryTheory.Functor.shiftedPairing_curryObjUncurryObjComp (tensorComplexBifunctorOn Z)
     DerivedCategory.Q (DerivedCategory.Q.map g) n m h).trans ?_
-  exact Functor.shiftedPairing_postcompInt (tensorComplexBifunctorOn Z) DerivedCategory.Q g n m h
+  exact CategoryTheory.Functor.shiftedPairing_postcompInt (tensorComplexBifunctorOn Z) DerivedCategory.Q g n m h
 
 /-- The compatibility of `derivedToTensorNatTrans` with the shifts, on a pairing `Q(g)`. -/
 theorem shiftedPairing_curryComplexesDerivedTensor_toTensor
     {K L M : CochainComplex (ModulesOn Z) ℤ}
     (g : ((tensorComplexBifunctorOn Z).obj K).obj L ⟶ M) (n m : ℤ) (h : n + m = 0) :
     letI := curryComplexesDerivedTensor_commShift₂Int Z
-    (Functor.curry.obj (DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
-      (derivedTensorProductFunctor Z.sheaf))).shiftedPairing
-        ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h =
+    (CategoryTheory.Functor.shiftedPairing (Functor.curry.obj (DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
+      (derivedTensorProductFunctor Z.sheaf)))
+        ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h) =
       (canonicalDerivedTensorProduct Z.sheaf).toTensor (K⟦n⟧) (L⟦m⟧) ≫
-        DerivedCategory.Q.map ((tensorComplexBifunctorOn Z).shiftedPairing g n m h) := by
+        DerivedCategory.Q.map ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn Z) g n m h)) := by
   let := curryComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesTotal_commShift₂Int Z
   have : NatTrans.CommShift₂Int (Functor.curry.map (derivedToTensorNatTrans Z)) :=
     derivedToTensorCommShift₂ Z
-  exact (Functor.shiftedPairing_natTrans (Functor.curry.map (derivedToTensorNatTrans Z))
+  exact (CategoryTheory.Functor.shiftedPairing_natTrans (Functor.curry.map (derivedToTensorNatTrans Z))
     (DerivedCategory.Q.map g) n m h).trans
     (congrArg (_ ≫ ·) (shiftedPairing_curryComplexesTotal_map Z g n m h))
 
@@ -140,10 +140,10 @@ theorem shiftedPairing_toTensor_comp {K L M : CochainComplex (ModulesOn Z) ℤ}
         ((DerivedCategory.Q.commShiftIso n).hom.app K)).app (DerivedCategory.Q.obj (L⟦m⟧)) ≫
       ((derivedTensorProductFunctor Z.sheaf).obj ((DerivedCategory.Q.obj K)⟦n⟧)).map
         ((DerivedCategory.Q.commShiftIso m).hom.app L) ≫
-      (derivedTensorProductFunctor Z.sheaf).shiftedPairing
-        ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h =
+      (CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf)
+        ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h) =
     (canonicalDerivedTensorProduct Z.sheaf).toTensor (K⟦n⟧) (L⟦m⟧) ≫
-      DerivedCategory.Q.map ((tensorComplexBifunctorOn Z).shiftedPairing g n m h) := by
+      DerivedCategory.Q.map ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn Z) g n m h)) := by
   have key : ∀ d : (derivedTensorProductFunctor Z.sheaf).CommShift₂Int,
       d = Stacks.SheafOfModules.DerivedMonoidal.canonicalTensor_commShift₂Int Z.sheaf →
       let := d
@@ -151,10 +151,10 @@ theorem shiftedPairing_toTensor_comp {K L M : CochainComplex (ModulesOn Z) ℤ}
           ((DerivedCategory.Q.commShiftIso n).hom.app K)).app (DerivedCategory.Q.obj (L⟦m⟧)) ≫
         ((derivedTensorProductFunctor Z.sheaf).obj ((DerivedCategory.Q.obj K)⟦n⟧)).map
           ((DerivedCategory.Q.commShiftIso m).hom.app L) ≫
-        (derivedTensorProductFunctor Z.sheaf).shiftedPairing
-          ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h =
+        (CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf)
+          ((canonicalDerivedTensorProduct Z.sheaf).toTensor K L ≫ DerivedCategory.Q.map g) n m h) =
       (canonicalDerivedTensorProduct Z.sheaf).toTensor (K⟦n⟧) (L⟦m⟧) ≫
-        DerivedCategory.Q.map ((tensorComplexBifunctorOn Z).shiftedPairing g n m h) := by
+        DerivedCategory.Q.map ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn Z) g n m h)) := by
     rintro _ rfl
     exact (shiftedPairing_curriedComplexesDerivedTensor Z _ n m h).symm.trans
       ((shiftedPairing_curryComplexesDerivedTensor Z _ n m h).symm.trans

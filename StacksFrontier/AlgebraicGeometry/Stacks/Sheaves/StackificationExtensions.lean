@@ -19,9 +19,10 @@ the base file is unchanged: 6 declaration(s) that the base file does not have, w
 variables, namespaces and options they are stated in.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u uC v₁ v₂ w t
 
@@ -30,6 +31,7 @@ namespace CategoryTheory
 end CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{w} C] {X : Type v₁} [Category.{w} X]
   {Y : Type v₂} [Category.{w} Y]
@@ -47,6 +49,7 @@ those of the base, such as the quotient stack of a groupoid in algebraic spaces.
 statements are derived from them. -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe wC
 
@@ -60,8 +63,8 @@ private theorem generate_ofArrows_mem_inheritedTopology {C : Type uC} [Category.
     {I : Type*} (Z : I → X) (g : ∀ i, Z i ⟶ a)
     (hg : ∀ i, r.IsStronglyCartesian (r.map (g i)) (g i))
     (h : Sieve.ofArrows (fun i => r.obj (Z i)) (fun i => r.map (g i)) ∈ J (r.obj a)) :
-    Sieve.generate (Presieve.ofArrows Z g) ∈ r.inheritedTopology J a := by
-  have hmem : Presieve.ofArrows Z g ∈ r.inheritedPrecoverage J.toPrecoverage a := by
+    Sieve.generate (Presieve.ofArrows Z g) ∈ (inheritedTopology r J a) := by
+  have hmem : Presieve.ofArrows Z g ∈ (inheritedPrecoverage r J.toPrecoverage a) := by
     refine ⟨fun _ _ hz => ?_, ?_⟩
     · obtain ⟨i⟩ := hz
       exact hg i
@@ -75,7 +78,7 @@ family, and each of them is in the pullback. -/
 theorem mem_inheritedTopology_functorPullback'
     {C : Type uC} [Category.{wC} C] {X : Type v₁} [Category.{w} X] (r : X ⥤ C) [r.IsFibered]
     (J : GrothendieckTopology C) (a : X) {R : Sieve (r.obj a)} (hR : R ∈ J (r.obj a)) :
-    R.functorPullback r ∈ r.inheritedTopology J a := by
+    R.functorPullback r ∈ (inheritedTopology r J a) := by
   let I : Type (max v₁ w) :=
     Σ c : X, {h : c ⟶ a // r.IsStronglyCartesian (r.map h) h ∧ R.arrows (r.map h)}
   let Z : I → X := fun i => i.1
@@ -92,7 +95,7 @@ theorem mem_inheritedTopology_functorPullback'
       obtain rfl : r.obj c = V := IsHomLift.domain_eq r k h
       obtain rfl : k = r.map h := IsHomLift.eq_of_isHomLift r k h
       exact Sieve.ofArrows_mk _ _ (⟨c, h, inferInstance, hk⟩ : I)
-  refine (r.inheritedTopology J).superset_covering ?_
+  refine ((inheritedTopology r J)).superset_covering ?_
     (generate_ofArrows_mem_inheritedTopology r J a Z g (fun i => i.2.property.1) (by rwa [himg]))
   rw [Sieve.generate_le_iff]
   rintro V k ⟨i⟩
@@ -119,7 +122,7 @@ def IsStackificationEquivalence'
     {C : Type uC} [Category.{wC} C] {X : Type v₁} [Category.{w} X]
     {Y : Type v₂} [Category.{w} Y]
     {p : X ⥤ C} {q : Y ⥤ C} [p.IsFibered] [q.IsFibered] {F : X ⥤ Y}
-    (hF : p.IsFibredOneMorphism q F)
+    (hF : (IsFibredOneMorphism p q F))
     (J : GrothendieckTopology C) : Prop :=
   (∀ (U : C) (x y : p.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
@@ -138,12 +141,12 @@ of `F` along a covering sieve.
 The surjectivity half of clause (1) of Stacks 02ZN gives a covering sieve of the base along
 which the arrow lifts; its strongly cartesian lifts cover the source, and over each of them the
 lift is composed with the comparison map of the chosen cartesian lift. -/
-theorem imageSieve_mem_inheritedTopology' [HasPullbacks C] (hp : p.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) (heq : hF.IsStackificationEquivalence' J)
+theorem imageSieve_mem_inheritedTopology' [HasPullbacks C] (hp : (IsFiberedInGroupoids p))
+    (hF : (IsFibredOneMorphism p q F)) (heq : hF.IsStackificationEquivalence' J)
     ⦃A Bb : X⦄ (c : F.obj A ⟶ F.obj Bb) :
-    F.imageSieve c ∈ p.inheritedTopology J A := by
+    F.imageSieve c ∈ (inheritedTopology p J A) := by
   obtain ⟨R, hR, hlift⟩ := CategoryTheory.exists_covering_lift_hom_of_baseHomUniverse hF J heq.1 c
-  refine (p.inheritedTopology J).superset_covering ?_
+  refine ((inheritedTopology p J)).superset_covering ?_
     (mem_inheritedTopology_functorPullback' p J A hR)
   intro Z g hg
   change R.arrows (p.map g) at hg
@@ -173,15 +176,15 @@ The two arrows lie over one and the same arrow `f` of the base, because `F` comm
 structure functors and is injective on the base by fibredness of the target; so each of them is
 the comparison map of a chosen cartesian lift of `f` composed with an arrow of a fibre, and the
 injectivity half of clause (1) of Stacks 02ZN applies to those two arrows of the fibre. -/
-theorem equalizerSieve_mem_inheritedTopology' (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (hF : p.IsFibredOneMorphism q F)
+theorem equalizerSieve_mem_inheritedTopology' (hp : (IsFiberedInGroupoids p))
+    (hq : (IsFiberedInGroupoids q)) (hF : (IsFibredOneMorphism p q F))
     (heq : hF.IsStackificationEquivalence' J)
     {A Bb : X} (a b : A ⟶ Bb) (hab : F.map a = F.map b) :
-    Sieve.equalizer a b ∈ p.inheritedTopology J A := by
+    Sieve.equalizer a b ∈ (inheritedTopology p J A) := by
   have hf : p.map b = p.map a := by
     rw [Functor.map_eq_of_comp_eq p q F hF.comp_eq a,
       Functor.map_eq_of_comp_eq p q F hF.comp_eq b, hab]
-  have hbLift : p.IsHomLift (p.map a) b := Functor.isHomLift_of_eq (IsHomLift.map b) hf
+  have hbLift : p.IsHomLift (p.map a) b := Functor.isHomLift_of_eq (Functor.IsHomLift.map b) hf
   have hone : p.map a = 𝟙 (p.obj A) ≫ p.map a := by simp
   let x : p.Fiber (p.obj A) := Functor.Fiber.mk rfl
   let y : p.Fiber (p.obj A) := Functor.Fiber.mk
@@ -219,7 +222,7 @@ theorem equalizerSieve_mem_inheritedTopology' (hp : p.IsFiberedInGroupoids)
         (F.map (Functor.Fiber.fiberInclusion.map β))).symm
   have hβLift : q.IsHomLift (q.map (F.map (Functor.Fiber.fiberInclusion.map α)))
       (F.map (Functor.Fiber.fiberInclusion.map β)) :=
-    Functor.isHomLift_of_eq (IsHomLift.map _) hbaseαβ.symm
+    Functor.isHomLift_of_eq (Functor.IsHomLift.map _) hbaseαβ.symm
   have hαβ : F.map (Functor.Fiber.fiberInclusion.map α) =
       F.map (Functor.Fiber.fiberInclusion.map β) :=
     Functor.IsStronglyCartesian.ext q (q.map (F.map cart)) (F.map cart)
@@ -231,7 +234,7 @@ theorem equalizerSieve_mem_inheritedTopology' (hp : p.IsFiberedInGroupoids)
   obtain ⟨R, hR, hloc⟩ :=
     CategoryTheory.exists_covering_eq_of_baseHomUniverse hF J
       (heq.1 (p.obj A) x y).1 α β hFiberαβ
-  refine (p.inheritedTopology J).superset_covering ?_
+  refine ((inheritedTopology p J)).superset_covering ?_
     (mem_inheritedTopology_functorPullback' p J A hR)
   intro Z g hg
   change R.arrows (p.map g) at hg
@@ -260,9 +263,9 @@ Clause (2) of Stacks 02ZN provides, over each member of a covering sieve of the 
 of `𝒳` whose image is isomorphic in the fibre to the chosen pullback; the composites of those
 isomorphisms with the comparison maps of the chosen pullbacks form a covering family of
 strongly cartesian morphisms, and they are images of `F` by construction. -/
-theorem isCoverDense_of_isStackificationEquivalence' (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) (heq : hF.IsStackificationEquivalence' J) :
-    F.IsCoverDense (q.inheritedTopology J) := by
+theorem isCoverDense_of_isStackificationEquivalence' (hq : (IsFiberedInGroupoids q))
+    (hF : (IsFibredOneMorphism p q F)) (heq : hF.IsStackificationEquivalence' J) :
+    F.IsCoverDense ((inheritedTopology q J)) := by
   refine ⟨fun y => ?_⟩
   obtain ⟨R, hR, hloc⟩ := heq.2 (q.obj y) (Functor.Fiber.mk rfl)
   let I := Σ V : C, {k : V ⟶ q.obj y // R.arrows k}
@@ -303,7 +306,7 @@ theorem isCoverDense_of_isStackificationEquivalence' (hq : q.IsFiberedInGroupoid
       simpa [z] using hdc
   have hgen := generate_ofArrows_mem_inheritedTopology q J y (fun z : I => F.obj (xx z).val) g
     (fun z => hq.isStronglyCartesian (g z)) (by rwa [hbase])
-  refine (q.inheritedTopology J).superset_covering ?_ hgen
+  refine ((inheritedTopology q J)).superset_covering ?_ hgen
   rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
   exact fun z => Presieve.in_coverByImage F (g z)
 
@@ -311,18 +314,18 @@ theorem isCoverDense_of_isStackificationEquivalence' (hq : q.IsFiberedInGroupoid
 a dense subsite inclusion for the inherited topologies of Stacks 06NV: it is cover-dense,
 locally full and locally faithful. -/
 theorem isDenseSubsite_of_isStackificationEquivalence' [HasPullbacks C]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) (heq : hF.IsStackificationEquivalence' J) :
-    F.IsDenseSubsite (p.inheritedTopology J) (q.inheritedTopology J) := by
-  have : F.IsContinuous (p.inheritedTopology J) (q.inheritedTopology J) :=
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
+    (hF : (IsFibredOneMorphism p q F)) (heq : hF.IsStackificationEquivalence' J) :
+    F.IsDenseSubsite ((inheritedTopology p J)) ((inheritedTopology q J)) := by
+  have : F.IsContinuous ((inheritedTopology p J)) ((inheritedTopology q J)) :=
     (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
-  have : F.IsCocontinuous (p.inheritedTopology J) (q.inheritedTopology J) :=
+  have : F.IsCocontinuous ((inheritedTopology p J)) ((inheritedTopology q J)) :=
     (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
-  have : F.IsCoverDense (q.inheritedTopology J) :=
+  have : F.IsCoverDense ((inheritedTopology q J)) :=
     isCoverDense_of_isStackificationEquivalence' J hq hF heq
-  exact Functor.isDenseSubsite_of_isCocontinuous F (p.inheritedTopology J)
-    (q.inheritedTopology J)
-    (CoverPreserving.of_isContinuous F (p.inheritedTopology J) (q.inheritedTopology J))
+  exact Functor.isDenseSubsite_of_isCocontinuous F ((inheritedTopology p J))
+    ((inheritedTopology q J))
+    (CoverPreserving.of_isContinuous F ((inheritedTopology p J)) ((inheritedTopology q J)))
     (fun _ _ => equalizerSieve_mem_inheritedTopology' J hp hq hF heq)
     (imageSieve_mem_inheritedTopology' J hp hF heq)
 
@@ -331,6 +334,7 @@ end IsFibredOneMorphism
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{w} C] {X : Type v₁} [Category.{w} X]
   {Y : Type v₂} [Category.{w} Y]
@@ -350,3 +354,4 @@ namespace AlgebraicGeometry.Stack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

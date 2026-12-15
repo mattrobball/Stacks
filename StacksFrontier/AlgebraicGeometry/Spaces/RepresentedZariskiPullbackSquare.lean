@@ -28,13 +28,15 @@ of ringed sites in Stacks 08GH.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The two transports of modules from the small étale site of the scheme underlying `U` to the
 small étale site of `yoneda.obj U` agree. -/
@@ -51,7 +53,7 @@ and `g_0` the underlying morphism of schemes. -/
 def representedZariskiModulePullbackCompIso :
     representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T ⋙
         modulePullback B S hS (representedSpaceMap B S hS g) ≅
-      Scheme.Modules.pullback (B.inclusion.map g.left) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left) ⋙
         representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T' :=
   Functor.isoWhiskerRight
       (representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
@@ -61,7 +63,7 @@ def representedZariskiModulePullbackCompIso :
         (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T) _ ≪≫
       representedSmallEtaleModuleEquivalencePullbackIso B S hS g) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+    Functor.isoWhiskerRight (SmallEtale.associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
@@ -70,3 +72,4 @@ def representedZariskiModulePullbackCompIso :
         B S hS T').symm)
 
 end AlgebraicGeometry.Space
+end Stacks

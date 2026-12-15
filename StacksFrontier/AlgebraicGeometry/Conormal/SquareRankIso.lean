@@ -30,7 +30,7 @@ a section of a smooth morphism of relative dimension `c`.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ConormalEquations
 
 namespace Stacks.Immersion

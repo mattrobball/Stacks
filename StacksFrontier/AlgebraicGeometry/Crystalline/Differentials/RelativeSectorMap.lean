@@ -71,9 +71,10 @@ term, and the Koszul direction acquires the sign `(-1)^i`.
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -156,18 +157,18 @@ variable (A : Type uA) [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W
 
 /-- The forms of the divided power polynomial algebra `P = B⟨x_w : w ∈ W⟩`. -/
 abbrev dividedPowerPolynomialForms (n : ℕ) : Type (max uB uW) :=
-  dividedPowerDifferentialForms (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) n
+  dividedPowerDifferentialForms (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
 
 /-- The coefficient inclusion `B → P`, as a morphism of `A`-algebras. -/
-abbrev coefficientAlgHom : (B : Type uB) →ₐ[A] setIndexedDividedPowerPolynomialAlgebra B W :=
-  IsScalarTower.toAlgHom A (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+abbrev coefficientAlgHom : (B : Type uB) →ₐ[A] DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W :=
+  IsScalarTower.toAlgHom A (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
 
 /-- The coefficient inclusion is a morphism of divided power rings, by [Stacks, Tag 07H6]. -/
 theorem coefficientAlgHom_isDPMorphism :
     DividedPowers.IsDPMorphism B.dividedPowers
-      (setIndexedDividedPowerPolynomialDividedPowers B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
       (coefficientAlgHom A B W).toRingHom :=
-  setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
+  DividedPowers.setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
 
 /-- **The comparison `ψ` of forms along the coefficient inclusion `B → P`**, as a `B`-linear
 map `Ωⁱ_{B/A,δ} → Ωⁱ_{P/A,δ'}`.
@@ -179,21 +180,21 @@ def coefficientFormsMap (i : ℕ) :
     dividedPowerDifferentialForms (A := A) B.dividedPowers i →ₗ[(B : Type uB)]
       dividedPowerPolynomialForms A B W i where
   toFun := mapDifferentialFormsOfDPMorphism (A := A) (J := B.ideal) (delta := B.dividedPowers)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) i
   map_add' := map_add _
   map_smul' b omega := by
     refine Eq.trans (map_smulₛₗ (mapDifferentialFormsOfDPMorphism (A := A) (J := B.ideal)
-      (delta := B.dividedPowers) (setIndexedDividedPowerPolynomialDividedPowers B W)
+      (delta := B.dividedPowers) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
       (coefficientAlgHom A B W) (coefficientAlgHom_isDPMorphism A B W) i) b omega) ?_
-    exact algebraMap_smul (setIndexedDividedPowerPolynomialAlgebra B W) b _
+    exact algebraMap_smul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b _
 
 /-- The comparison of forms, unfolded to `Crystalline.mapDifferentialFormsOfDPMorphism`. -/
 theorem coefficientFormsMap_apply (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
     coefficientFormsMap A B W i omega =
       mapDifferentialFormsOfDPMorphism (A := A) (J := B.ideal) (delta := B.dividedPowers)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
         (coefficientAlgHom_isDPMorphism A B W) i omega :=
   rfl
 
@@ -201,7 +202,7 @@ theorem coefficientFormsMap_apply (i : ℕ)
 theorem coefficientFormsMap_dividedPowerDeRham (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
     coefficientFormsMap A B W (i + 1) (dividedPowerDeRham B.dividedPowers i omega) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) i
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i
         (coefficientFormsMap A B W i omega) :=
   mapDifferentialFormsOfDPMorphism_deRham (A := A) (hJ := B.dividedPowers) _ _
     (coefficientAlgHom_isDPMorphism A B W) i omega
@@ -220,29 +221,29 @@ theorem coefficientFormsMap_wedgeMul (i j : ℕ)
 `IP + P₊` of `P` whatever the ideal `I` of the base is, so this is defined for an arbitrary
 divided power base. -/
 def variableDifferential (w : W) :
-    dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) :=
-  dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-    (dividedPowerPolynomialVariable (B : Type uB) w)
+    dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) :=
+  dividedPowerDifferential (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+    (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)
 
 /-- **The wedge `d x_{v 0} ∧ ⋯ ∧ d x_{v (j-1)}` of `j` variable differentials.** -/
 def variableWedge (j : ℕ) (v : Fin j → W) : dividedPowerPolynomialForms A B W j :=
-  exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+  exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
     variableDifferential A B W (v k)
 
 /-- A wedge of variable differentials is closed. -/
 theorem dividedPowerDeRham_variableWedge (j : ℕ) (v : Fin j → W) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) j
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) j
       (variableWedge A B W j v) = 0 :=
   dividedPowerDeRham_ιMulti_dividedPowerDifferential (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) j fun k ↦
-      dividedPowerPolynomialVariable (B : Type uB) (v k)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) j fun k ↦
+      DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (v k)
 
 /-- Wedging one more variable differential on the left of a wedge of variable differentials. -/
 theorem leftWedge_variableWedge (j : ℕ) (w : W) (v : Fin j → W) :
     leftWedge j (variableDifferential A B W w) (variableWedge A B W j v) =
       variableWedge A B W (j + 1) (Fin.cons w v) := by
   refine Eq.trans (leftWedge_ιMulti j _ _) ?_
-  refine (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W)
+  refine (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (j + 1)).congr_arg (funext fun k ↦ ?_)
   induction k using Fin.cases with
   | zero => rfl
@@ -259,7 +260,7 @@ the divided power de Rham differential preserves it. -/
 def sectorGenerator (L : W →₀ ℕ) (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) (j : ℕ) (v : Fin j → W) :
     dividedPowerPolynomialForms A B W (i + j) :=
-  dividedPowerPolynomialMonomial (B : Type uB) L •
+  DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L •
     exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega) (variableWedge A B W j v)
 
 /-- **The de Rham differential of a coefficient form wedged with variable differentials.**
@@ -268,7 +269,7 @@ differentials is closed, and what is left is the differential of the coefficient
 theorem dividedPowerDeRham_wedgeMul_variableWedge (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) (j : ℕ)
     (v : Fin j → W) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega)
           (variableWedge A B W j v)) =
       exteriorPower.degCongr (Nat.succ_add i j)
@@ -276,10 +277,10 @@ theorem dividedPowerDeRham_wedgeMul_variableWedge (i : ℕ)
           (coefficientFormsMap A B W (i + 1) (dividedPowerDeRham B.dividedPowers i omega))
           (variableWedge A B W j v)) := by
   refine Eq.trans (dividedPowerDeRham_wedgeMul_degCongr
-    (setIndexedDividedPowerPolynomialDividedPowers B W) i j _ _) ?_
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i j _ _) ?_
   have hfirst : exteriorPower.degCongr (Nat.succ_add i j)
         (exteriorPower.wedgeMul (i + 1) j
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) i
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i
             (coefficientFormsMap A B W i omega)) (variableWedge A B W j v)) =
       exteriorPower.degCongr (Nat.succ_add i j)
         (exteriorPower.wedgeMul (i + 1) j
@@ -289,13 +290,13 @@ theorem dividedPowerDeRham_wedgeMul_variableWedge (i : ℕ)
         exteriorPower.degCongr (Nat.succ_add i j)
           (exteriorPower.wedgeMul (i + 1) j z (variableWedge A B W j v)))
       (coefficientFormsMap_dividedPowerDeRham A B W i omega).symm
-  have hsecond : (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+  have hsecond : (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
         exteriorPower.degCongr (Nat.add_succ i j)
           (exteriorPower.wedgeMul i (j + 1) (coefficientFormsMap A B W i omega)
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) j
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) j
               (variableWedge A B W j v))) = 0 := by
     refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (j + 1) ↦
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (exteriorPower.wedgeMul i (j + 1) (coefficientFormsMap A B W i omega) z))
       (dividedPowerDeRham_variableWedge A B W j v)) ?_
@@ -311,13 +312,13 @@ theorem leftWedge_variableDifferential_wedgeMul (i : ℕ)
     leftWedge (i + j) (variableDifferential A B W w)
         (exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega)
           (variableWedge A B W j v)) =
-      (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+      (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
         exteriorPower.degCongr (Nat.add_succ i j)
           (exteriorPower.wedgeMul i (j + 1) (coefficientFormsMap A B W i omega)
             (variableWedge A B W (j + 1) (Fin.cons w v))) :=
   Eq.trans (leftWedge_wedgeMul i j _ _ _)
     (congrArg (fun z : dividedPowerPolynomialForms A B W (j + 1) ↦
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (exteriorPower.wedgeMul i (j + 1) (coefficientFormsMap A B W i omega) z))
       (leftWedge_variableWedge A B W j w v))
@@ -342,26 +343,26 @@ because a wedge of variable differentials is closed.  The sign `(-1)^i` is the c
 theorem sectorGenerator_dividedPowerDeRham (L : W →₀ ℕ) (i : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) (j : ℕ)
     (v : Fin j → W) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (sectorGenerator A B W L i omega j v) =
       exteriorPower.degCongr (Nat.succ_add i j)
           (sectorGenerator A B W L (i + 1)
             (dividedPowerDeRham B.dividedPowers i omega) j v) +
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           ∑ w ∈ L.support, exteriorPower.degCongr (Nat.add_succ i j)
             (sectorGenerator A B W (L.erase w + Finsupp.single w (L w - 1)) i omega (j + 1)
               (Fin.cons w v)) := by
   classical
   refine Eq.trans (dividedPowerDeRham_smul
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
-    (dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
   refine congrArg₂ (· + ·) ?_ ?_
   · refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (i + j + 1) ↦
-        dividedPowerPolynomialMonomial (B : Type uB) L • z)
+        DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L • z)
       (dividedPowerDeRham_wedgeMul_variableWedge A B W i omega j v)) ?_
     exact (map_smul (exteriorPower.degCongr (Nat.succ_add i j)) _ _).symm
   · refine Eq.trans (congrArg (fun y : dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) ↦
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) ↦
         leftWedge (i + j) y (exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega)
           (variableWedge A B W j v)))
       (dividedPowerDifferential_monomial_shift A B W L)) ?_
@@ -369,21 +370,21 @@ theorem sectorGenerator_dividedPowerDeRham (L : W →₀ ℕ) (i : ℕ)
     refine Eq.trans (LinearMap.sum_apply L.support _ _) ?_
     refine Eq.trans (Finset.sum_congr rfl fun w _ ↦ ?_) Finset.smul_sum.symm
     refine Eq.trans (congrArg (fun g : dividedPowerPolynomialForms A B W (i + j) →ₗ[
-          setIndexedDividedPowerPolynomialAlgebra B W]
+          DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
           dividedPowerPolynomialForms A B W (i + j + 1) ↦
         g (exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega)
           (variableWedge A B W j v)))
-      (map_smul (leftWedge (i + j)) (dividedPowerPolynomialMonomial (B : Type uB)
+      (map_smul (leftWedge (i + j)) (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB)
         (L.erase w + Finsupp.single w (L w - 1))) (variableDifferential A B W w))) ?_
     refine Eq.trans (LinearMap.smul_apply _ _ _) ?_
     refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (i + j + 1) ↦
-        dividedPowerPolynomialMonomial (B : Type uB)
+        DividedPowers.dividedPowerPolynomialMonomial (B : Type uB)
           (L.erase w + Finsupp.single w (L w - 1)) • z)
       (leftWedge_variableDifferential_wedgeMul A B W i omega j v w)) ?_
     refine Eq.trans (smul_comm _ _ _) ?_
     exact congrArg
       (fun z : dividedPowerPolynomialForms A B W (i + j + 1) ↦
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i • z)
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i • z)
       (map_smul (exteriorPower.degCongr (Nat.add_succ i j)) _ _).symm
 
 /-! ### The sector map -/
@@ -392,9 +393,9 @@ theorem sectorGenerator_dividedPowerDeRham (L : W →₀ ℕ) (i : ℕ)
 def sectorGeneratorMap (L : W →₀ ℕ) (i j : ℕ) (v : Fin j → W) :
     dividedPowerDifferentialForms (A := A) B.dividedPowers i →ₗ[(B : Type uB)]
       dividedPowerPolynomialForms A B W (i + j) :=
-  ((LinearMap.lsmul (setIndexedDividedPowerPolynomialAlgebra B W)
+  ((LinearMap.lsmul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           (dividedPowerPolynomialForms A B W (i + j))
-          (dividedPowerPolynomialMonomial (B : Type uB) L)).restrictScalars
+          (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L)).restrictScalars
         (B : Type uB)).comp
     ((((exteriorPower.wedgeMul i j).flip (variableWedge A B W j v)).restrictScalars
         (B : Type uB)).comp (coefficientFormsMap A B W i))
@@ -514,10 +515,10 @@ theorem sectorGenerator_comp_perm (L : W →₀ ℕ) (i : ℕ)
       sigma.sign • sectorGenerator A B W L i omega j v := by
   have hperm : variableWedge A B W j (v ∘ sigma) =
       sigma.sign • variableWedge A B W j v :=
-    (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j).map_perm
+    (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j).map_perm
       (fun k ↦ variableDifferential A B W (v k)) sigma
   refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W j ↦
-      dividedPowerPolynomialMonomial (B : Type uB) L •
+      DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L •
         exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega) z) hperm) ?_
   simp only [Units.smul_def, map_zsmul]
   exact smul_comm _ _ _
@@ -607,7 +608,7 @@ theorem relativeSectorMap_tmul_ιMulti (K : W →₀ ℕ) (i j : ℕ)
     refine Eq.symm (Eq.trans (sectorGeneratorMap_apply A B W
       (K - finsetMultiIndex (Finset.univ.image (Subtype.val ∘ v))) i j _ omega) ?_)
     refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W j ↦
-      dividedPowerPolynomialMonomial (B : Type uB)
+      DividedPowers.dividedPowerPolynomialMonomial (B : Type uB)
           (K - finsetMultiIndex (Finset.univ.image (Subtype.val ∘ v))) •
         exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega) z) hwzero) ?_
     rw [map_zero, smul_zero]
@@ -703,7 +704,7 @@ operator identity is proved from: on the wedge of the standard generators indexe
 theorem relativeSectorMap_dividedPowerDeRham_tmul_ιMulti (K : W →₀ ℕ) (i j : ℕ)
     (v : Fin j → (K.support : Type uW))
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (relativeSectorMap A B W K i j
           (exteriorPower.ιMulti (B : Type uB) j
             (fun k ↦ Finsupp.single (v k) (1 : (B : Type uB))) ⊗ₜ[(B : Type uB)] omega)) =
@@ -712,7 +713,7 @@ theorem relativeSectorMap_dividedPowerDeRham_tmul_ιMulti (K : W →₀ ℕ) (i 
             (exteriorPower.ιMulti (B : Type uB) j
                 (fun k ↦ Finsupp.single (v k) (1 : (B : Type uB))) ⊗ₜ[(B : Type uB)]
               dividedPowerDeRham B.dividedPowers i omega)) +
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (relativeSectorMap A B W K i (j + 1)
               (LinearMap.rTensor (dividedPowerDifferentialForms (A := A) B.dividedPowers i)
@@ -723,7 +724,7 @@ theorem relativeSectorMap_dividedPowerDeRham_tmul_ιMulti (K : W →₀ ℕ) (i 
   classical
   -- The left hand side, by the bigraded Leibniz computation.
   refine Eq.trans (congrArg (dividedPowerDeRham
-      (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j))
     (relativeSectorMap_tmul_ιMulti A B W K i j v omega)) ?_
   refine Eq.trans (sectorGenerator_dividedPowerDeRham A B W
     (K - finsetMultiIndex (Finset.univ.image (Subtype.val ∘ v))) i omega j
@@ -734,7 +735,7 @@ theorem relativeSectorMap_dividedPowerDeRham_tmul_ιMulti (K : W →₀ ℕ) (i 
         (dividedPowerDeRham B.dividedPowers i omega)).symm
   -- The Koszul term: wedging by the sector vector, expanded over `supp K`.
   refine congrArg (fun z : dividedPowerPolynomialForms A B W (i + j + 1) ↦
-    (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i • z) ?_
+    (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i • z) ?_
   refine Eq.trans ?_ (congrArg (fun z : sectorModule A B W K i (j + 1) ↦
     exteriorPower.degCongr (Nat.add_succ i j) (relativeSectorMap A B W K i (j + 1) z))
       (rTensor_wedgeLeft_sectorVector_tmul_ιMulti A B W K i j v omega)).symm
@@ -853,12 +854,12 @@ private theorem relativeSectorMap_dividedPowerDeRham_of_symm_single (K : W →�
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i)
     (y : sectorModule A B W K i j)
     (hy : (sectorModuleEquiv A B W K i j).symm (Finsupp.single I omega) = y) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (relativeSectorMap A B W K i j y) =
       exteriorPower.degCongr (Nat.succ_add i j)
           (relativeSectorMap A B W K (i + 1) j
             (relativeSectorCoefficientDifferential A B W K i j y)) +
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (relativeSectorMap A B W K i (j + 1)
               (LinearMap.rTensor (dividedPowerDifferentialForms (A := A) B.dividedPowers i)
@@ -888,7 +889,7 @@ private theorem relativeSectorMap_dividedPowerDeRham_of_symm_single (K : W →�
   exact congrArg (fun z : sectorModule A B W K (i + 1) j ↦
       exteriorPower.degCongr (Nat.succ_add i j)
           (relativeSectorMap A B W K (i + 1) j z) +
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (relativeSectorMap A B W K i (j + 1)
               (LinearMap.rTensor
@@ -909,12 +910,12 @@ which recovers the statement of the absolute argument that `d` *is* exterior mul
 the Koszul vector on each sector. -/
 theorem relativeSectorMap_dividedPowerDeRham (K : W →₀ ℕ) (i j : ℕ)
     (x : sectorModule A B W K i j) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (relativeSectorMap A B W K i j x) =
       exteriorPower.degCongr (Nat.succ_add i j)
           (relativeSectorMap A B W K (i + 1) j
             (relativeSectorCoefficientDifferential A B W K i j x)) +
-        (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
+        (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i •
           exteriorPower.degCongr (Nat.add_succ i j)
             (relativeSectorMap A B W K i (j + 1)
               (LinearMap.rTensor (dividedPowerDifferentialForms (A := A) B.dividedPowers i)
@@ -938,3 +939,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

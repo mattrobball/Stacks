@@ -24,13 +24,15 @@ It is `Space.exists_isPerfect_smallEtaleTensorCohomology_addEquiv_derivedCohomol
 through `A ≅ Γ(Spec A)` by `AlgebraicGeometry.Space.restrictScalarsRepresentedAffineAssociatedIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- One standard-model line, scoped to this file: the base declarations
 -- `Deformation.Artin.derivedCohomology`, `Deformation.Artin.boundaryMap` and
@@ -39,8 +41,8 @@ namespace AlgebraicGeometry.Space
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (toS : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- **`H^i(Spec A, K ⊗^L M~) ≅ H^i(K_A ⊗^L_A M)` for a perfect `K` on `(Spec A)_étale`**: there is
 a perfect complex `K_A` of `A`-modules and isomorphisms, natural in the `A`-module `M`, carrying
@@ -70,3 +72,4 @@ theorem exists_isPerfect_smallEtaleTensorCohomology_affineBaseTilde_addEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

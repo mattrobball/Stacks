@@ -48,13 +48,15 @@ universe at which the splitting principle provides the injectivity of flat pullb
 * W. Fulton, *Intersection theory*, Example 3.2.2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesMonoidalClosed
 
@@ -155,3 +157,4 @@ theorem chernCap_tensorObj_of_flatPullbackChow (hC : ChernCapProperties.{u, u + 
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

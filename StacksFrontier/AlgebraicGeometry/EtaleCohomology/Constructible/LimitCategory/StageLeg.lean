@@ -35,11 +35,13 @@ presentations of the small étale site, through
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -95,7 +97,7 @@ public theorem unit_comp_map_smallEtaleStageLeg {X Y Z : B.Scheme} (f : X ⟶ Y)
       (smallEtaleSheafAdjunction B A h).unit.app G ≫
         (smallEtalePushforwardCompHom B A f g h e).app ((smallEtaleSheafPullback B A h).obj G) := by
   simp only [smallEtaleStageLeg, smallEtalePushforwardCompHom, smallEtaleSheafPullbackCompIso'_eq]
-  exact Adjunction.unit_comp_map_leftAdjointCompIso_hom _ _ _ _ G
+  exact CategoryTheory.Adjunction.unit_comp_map_leftAdjointCompIso_hom _ _ _ _ G
 
 /-- The leg is natural in the sheaf. -/
 public theorem smallEtaleStageLeg_naturality {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -111,3 +113,4 @@ public theorem smallEtaleStageLeg_naturality {X Y Z : B.Scheme} (f : X ⟶ Y) (g
   exact (smallEtaleSheafPullbackCompIso' B A f g h e).hom.naturality a
 
 end AlgebraicGeometry
+end Stacks

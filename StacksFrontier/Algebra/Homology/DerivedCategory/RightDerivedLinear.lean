@@ -28,9 +28,11 @@ endomorphisms of `RF` given by `RF.map (r • 𝟙 -)` and by `r • 𝟙` agree
   `R`-linear functor along an `R`-linear localization functor is `R`-linear.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **The total right derived functor of an `R`-linear functor is `R`-linear.**
 
@@ -41,33 +43,34 @@ because `L` and `F` are `R`-linear and `α` is natural; so they are equal, which
 `R`-linearity of `RF`. -/
 theorem Functor.linear_of_isRightDerivedFunctor (R : Type*) [Ring R]
     {C D H : Type*} [Category* C] [Category* D] [Category* H]
-    [Preadditive C] [Preadditive D] [Preadditive H]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive H]
     [CategoryTheory.Linear R C] [CategoryTheory.Linear R D] [CategoryTheory.Linear R H]
-    {L : C ⥤ D} (W : MorphismProperty C) [L.IsLocalization W] [Functor.Linear R L]
+    {L : C ⥤ D} (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [CategoryTheory.Functor.Linear R L]
     {F : C ⥤ H} (RF : D ⥤ H) (α : F ⟶ L ⋙ RF) [RF.IsRightDerivedFunctor α W]
-    [Functor.Linear R F] : Functor.Linear R RF := by
-  rw [Functor.linear_iff]
+    [CategoryTheory.Functor.Linear R F] : CategoryTheory.Functor.Linear R RF := by
+  rw [CategoryTheory.Functor.linear_iff]
   intro Y r
   let γ₁ : RF ⟶ RF :=
     { app Z := RF.map (r • 𝟙 Z)
       naturality Z Z' g := by
         rw [← RF.map_comp, ← RF.map_comp]
         congr 1
-        simp [Linear.smul_comp, Linear.comp_smul] }
+        simp [CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul] }
   let γ₂ : RF ⟶ RF :=
     { app Z := r • 𝟙 (RF.obj Z)
-      naturality Z Z' g := by simp [Linear.smul_comp, Linear.comp_smul] }
-  have hcomp : α ≫ Functor.whiskerLeft L γ₁ = α ≫ Functor.whiskerLeft L γ₂ := by
+      naturality Z Z' g := by simp [CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul] }
+  have hcomp : α ≫ CategoryTheory.Functor.whiskerLeft L γ₁ = α ≫ CategoryTheory.Functor.whiskerLeft L γ₂ := by
     ext Z
     have h₁ : RF.map (r • 𝟙 (L.obj Z)) = (L ⋙ RF).map (r • 𝟙 Z) := by
-      rw [Functor.comp_map, L.map_smul, L.map_id]
+      rw [CategoryTheory.Functor.comp_map, L.map_smul, L.map_id]
     have h₂ : α.app Z ≫ (L ⋙ RF).map (r • 𝟙 Z) = r • α.app Z := by
-      rw [← α.naturality (r • 𝟙 Z), F.map_smul, F.map_id, Linear.smul_comp, Category.id_comp]
+      rw [← α.naturality (r • 𝟙 Z), F.map_smul, F.map_id, CategoryTheory.Linear.smul_comp, CategoryTheory.Category.id_comp]
     change α.app Z ≫ RF.map (r • 𝟙 (L.obj Z)) = α.app Z ≫ (r • 𝟙 (RF.obj (L.obj Z)))
     rw [h₁, h₂]
     simp
-  exact NatTrans.congr_app (RF.rightDerived_ext α W RF γ₁ γ₂ hcomp) Y
+  exact CategoryTheory.NatTrans.congr_app (RF.rightDerived_ext α W RF γ₁ γ₂ hcomp) Y
 
 end CategoryTheory
 
 end
+end Stacks

@@ -104,17 +104,19 @@ instance and is made a local instance here, as in
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 05VW at a point, for modules quasi-coherent on the charts -/
 
@@ -217,3 +219,4 @@ theorem flatLocus_modulePullback_eq_preimage_and_isOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

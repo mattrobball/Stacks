@@ -40,11 +40,12 @@ is a relative dualizing complex.
 * [Stacks Project, Tag 0BZW](https://stacks.math.columbia.edu/tag/0BZW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open CochainComplex.DerivedExtensionScalars
 
@@ -345,3 +346,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

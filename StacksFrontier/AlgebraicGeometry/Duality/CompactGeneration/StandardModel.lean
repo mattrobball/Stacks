@@ -46,7 +46,7 @@ ask.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -76,7 +76,7 @@ abbrev quasiCoherentModelEquiv :
       quasiCoherentDerivedCategory X :=
   StacksDraft.DerivedModel.derivedCategoryBModelEquiv
     (SheafOfModules.isQuasicoherent X.ringCatSheaf) (HasDerivedCategory.standard X.Modules)
-    (Scheme.Modules.hasDerivedCategory X)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
 
 /-- **[Stacks, Tag 0CR0] at the standard model.** For a quasi-compact quasi-separated scheme `X`
 the inclusion `D_QCoh(𝒪_X) ⥤ D(𝒪_X)` of the standard model has a right adjoint: it is conjugate,
@@ -88,7 +88,7 @@ instance isLeftAdjoint_quasiCoherentι [CompactSpace X] [QuasiSeparatedSpace X] 
   have := Stacks.Duality.Coherator.isLeftAdjoint_quasiCoherentι X
   exact isLeftAdjoint_of_comp_iso (F := (quasiCoherentModelEquiv X).functor)
     (H := (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard X.Modules)
-      (Scheme.Modules.hasDerivedCategory X)).functor)
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)).functor)
     (G' := Stacks.Duality.Coherator.quasiCoherentι X) (Iso.refl _)
 
 variable {X} {Y : Scheme.{u}} (f : X ⟶ Y)
@@ -100,9 +100,9 @@ def derivedPushforwardModelIso :
     @derivedPushforward X Y f (HasDerivedCategory.standard X.Modules)
         (HasDerivedCategory.standard Y.Modules) ⋙
       (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard Y.Modules)
-        (Scheme.Modules.hasDerivedCategory Y)).functor ≅
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y)).functor ≅
     (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard X.Modules)
-        (Scheme.Modules.hasDerivedCategory X)).functor ⋙ derivedPushforward f :=
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)).functor ⋙ derivedPushforward f :=
   StacksDraft.DerivedModel.rightDerivedModelIso
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
     (Functor.totalRightDerivedUnit

@@ -27,6 +27,7 @@ and the composite of `L` with the quotient functor are mutually inverse.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
@@ -98,7 +99,7 @@ theorem trW_counit_app (X : A.FullSubcategory) :
 /-- The quotient of `𝒜` by the morphisms with cone in `𝒩` is equivalent to `𝒜'`, by the functor
 `c` induced by `G`, with inverse `q ∘ L`. -/
 def quotientEquivalenceOfLeftAdjoint : Q ≌ A'.FullSubcategory :=
-  Equivalence.mk (quotientFunctorOfLeftAdjoint G A A' N hGA hN q)
+  CategoryTheory.Equivalence.mk (quotientFunctorOfLeftAdjoint G A A' N hGA hN q)
     (quotientInverseOfLeftAdjoint A A' hLA q) (by
     let W := N.trW.inverseImage A.ι
     let e₁ : q ⋙ quotientFunctorOfLeftAdjoint G A A' N hGA hN q ⋙
@@ -144,3 +145,4 @@ theorem quotientEquivalenceOfLeftAdjoint_inverse :
   rfl
 
 end CategoryTheory.Pretriangulated
+end Stacks

@@ -49,15 +49,17 @@ the comparison direction used is `AlgebraicGeometry.Space.smallToposMorphism_com
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The inverse image of ordinary sheaves of abelian groups along the morphism of small étale
@@ -65,7 +67,7 @@ topoi induced by a morphism `f : X ⟶ Y` of algebraic spaces. -/
 noncomputable abbrev abelianPullback :
     Sheaf (SmallEtale.topology B S hS Y.obj) AddCommGrpCat.{u + 1} ⥤
       Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1} :=
-  Sites.abelianInverseImage (smallToposMorphism B S hS f)
+  CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS f)
 
 /-- **Stacks 04K2.** Pullback of sheaves of abelian groups along a morphism of algebraic
 spaces is exact on the small étale sites. -/
@@ -75,7 +77,7 @@ theorem abelianPullback_exact :
       (Sheaf (SmallEtale.topology B S hS Y.obj) AddCommGrpCat.{u + 1})
       (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})
       (abelianPullback B S hS f) :=
-  Sites.abelianInverseImage_exact (smallToposMorphism B S hS f)
+  CategoryTheory.Sites.abelianInverseImage_exact (smallToposMorphism B S hS f)
 
 /-- **Stacks 04K2.** The inverse image of the small étale sheaf represented by an algebraic
 space `V` étale over `Y` is the sheaf represented by the cartesian base change `X ×_Y V`,
@@ -176,3 +178,4 @@ theorem smallEtaleInverseImage_exact :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

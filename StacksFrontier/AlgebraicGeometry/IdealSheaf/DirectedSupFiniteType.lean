@@ -21,17 +21,19 @@ family of ideal sheaves is contained in one member of the family.
   kernels of morphisms `H a ⟶ X`, then one of these morphisms factors through `Z`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
 /-- On a quasi-compact scheme, an ideal sheaf of finite type contained in the supremum of a
 nonempty directed family of ideal sheaves is contained in one member of the family. -/
-theorem exists_le_of_le_iSup_of_directed {X : Scheme.{u}} [CompactSpace X]
+theorem exists_le_of_le_iSup_of_directed {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (K : X.IdealSheafData) (hK : ∀ U : X.affineOpens, (K.ideal U).FG) {ι : Type*} [Nonempty ι]
     (J : ι → X.IdealSheafData) (hJ : Directed (· ≤ ·) J) (hle : K ≤ ⨆ i, J i) :
     ∃ i, K ≤ J i := by
@@ -47,14 +49,14 @@ theorem exists_le_of_le_iSup_of_directed {X : Scheme.{u}} [CompactSpace X]
         obtain ⟨l, hil, hjl⟩ := hJ i j
         exact ⟨_, ⟨l, rfl⟩, hil U, hjl U⟩)
       (by
-        rw [← iSup, ← iSup_apply (f := fun i => (J i).ideal) (a := U), ← ideal_iSup]
+        rw [← iSup, ← iSup_apply (f := fun i => (J i).ideal) (a := U), ← AlgebraicGeometry.Scheme.IdealSheafData.ideal_iSup]
         exact hle U)
     exact ⟨i, hi⟩
   choose iU hiU using hloc
-  obtain ⟨s, hs, hcov⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := ⊤)).mp
+  obtain ⟨s, hs, hcov⟩ := (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (U := ⊤)).mp
     (by simpa using (isCompact_univ : IsCompact (Set.univ : Set X)))
   obtain ⟨z, hz⟩ := hJ.finset_le (hs.toFinset.image iU)
-  refine ⟨z, le_of_iSup_eq_top (fun V : s => V.val) ?_ fun V => ?_⟩
+  refine ⟨z, AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top (fun V : s => V.val) ?_ fun V => ?_⟩
   · rw [hcov, iSup_subtype']
   · exact (hiU V.val).trans
       (hz (iU V.val) (Finset.mem_image_of_mem _ (hs.mem_toFinset.mpr V.property)) V.val)
@@ -62,29 +64,31 @@ theorem exists_le_of_le_iSup_of_directed {X : Scheme.{u}} [CompactSpace X]
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- On a quasi-compact scheme `X`, let `i : Z ⟶ X` be a closed immersion locally of finite
 presentation and `j a : H a ⟶ X` a family of morphisms whose kernels form a nonempty directed
 family with supremum containing the ideal sheaf of `Z`. Then some `j a` factors through `Z`. -/
-theorem exists_lift_of_ker_le_iSup_of_directed {X Z : Scheme.{u}} [CompactSpace X] (i : Z ⟶ X)
-    [IsClosedImmersion i] [LocallyOfFinitePresentation i] {ι : Type*} [Nonempty ι]
-    {H : ι → Scheme.{u}} (j : ∀ a, H a ⟶ X) (hdir : Directed (· ≤ ·) fun a => (j a).ker)
+theorem exists_lift_of_ker_le_iSup_of_directed {X Z : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.LocallyOfFinitePresentation i] {ι : Type*} [Nonempty ι]
+    {H : ι → AlgebraicGeometry.Scheme.{u}} (j : ∀ a, H a ⟶ X) (hdir : Directed (· ≤ ·) fun a => (j a).ker)
     (hle : i.ker ≤ ⨆ a, (j a).ker) : ∃ (a : ι) (t : H a ⟶ Z), t ≫ i = j a := by
   have hfg : ∀ U : X.affineOpens, (i.ker.ideal U).FG := by
-    let e : Z ⟶ i.ker.subscheme := IsClosedImmersion.lift i.ker.subschemeι i
-      (by rw [Scheme.IdealSheafData.ker_subschemeι])
-    have he : e ≫ i.ker.subschemeι = i := IsClosedImmersion.lift_fac _ _ _
-    have : IsIso e := IsClosedImmersion.isIso_of_ker_eq i i.ker.subschemeι e he
-      (by rw [Scheme.IdealSheafData.ker_subschemeι])
-    have : LocallyOfFinitePresentation i.ker.subschemeι := by
+    let e : Z ⟶ i.ker.subscheme := AlgebraicGeometry.IsClosedImmersion.lift i.ker.subschemeι i
+      (by rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
+    have he : e ≫ i.ker.subschemeι = i := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
+    have : IsIso e := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq i i.ker.subschemeι e he
+      (by rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
+    have : AlgebraicGeometry.LocallyOfFinitePresentation i.ker.subschemeι := by
       rw [← Category.id_comp i.ker.subschemeι, ← IsIso.inv_hom_id e, Category.assoc, he]
       infer_instance
     exact (Stacks.Flatness.locallyOfFinitePresentation_subschemeι_iff _).mp this
-  obtain ⟨a, ha⟩ := i.ker.exists_le_of_le_iSup_of_directed hfg _ hdir hle
-  exact ⟨a, IsClosedImmersion.lift i (j a) ha, IsClosedImmersion.lift_fac _ _ _⟩
+  obtain ⟨a, ha⟩ := (AlgebraicGeometry.Scheme.IdealSheafData.exists_le_of_le_iSup_of_directed i.ker hfg _ hdir hle)
+  exact ⟨a, AlgebraicGeometry.IsClosedImmersion.lift i (j a) ha, AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

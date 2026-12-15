@@ -39,13 +39,15 @@ on the open piece `X'` of `X`.
 * `AlgebraicGeometry.SmallEtale.compChartPresheafMap` — the morphism of presheaves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Pullback
 
@@ -56,7 +58,7 @@ private theorem presheaf_map_comp_eq {C : Type*} [Category C] (P : Cᵒᵖ ⥤ A
   rw [← ConcreteCategory.comp_apply, ← P.map_comp, ← ConcreteCategory.comp_apply, ← P.map_comp,
     ← op_comp, ← op_comp, h]
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- Morphisms into an open of an object of the small étale site agree when they agree after
@@ -75,7 +77,7 @@ public theorem supportOpen_preimage_le {P Q : SmallEtale B S hS} (k : P ⟶ Q)
     (hTT' : T' = ((SmallEtale.toScheme B S hS).map k).base ⁻¹' T) :
     (supportOpen B S hS P T' hT' : Set ((SmallEtale.toScheme B S hS).obj P)) ⊆
       ((SmallEtale.toScheme B S hS).map k).base ⁻¹' (supportOpen B S hS Q T hT) := by
-  have : Etale ((SmallEtale.toScheme B S hS).map k) := etale_toScheme_map k
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map k) := etale_toScheme_map k
   intro x hx
   have hx' : x ∈ coborder T' := hx
   rw [hTT'] at hx'
@@ -112,7 +114,7 @@ public def supportedSectionsPullback {P Q : SmallEtale B S hS} (k : P ⟶ Q)
     intro x hx
     have hx' := (hres.trans (Set.preimage_mono s.property)) hx
     have hc := congrArg (fun m => m.base x) (supportOpenMap_map B S hS k T hT T' hT' hTT')
-    simp only [Scheme.Hom.comp_apply] at hc
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hc
     change (supportOpen B S hS P T' hT').ι.base x ∈ T'
     have hmem : (SmallEtale.toScheme B S hS).map k ((supportOpen B S hS P T' hT').ι x) ∈ T :=
       hc ▸ hx'
@@ -150,8 +152,8 @@ public theorem supportedSectionsPullback_transition {P Q : SmallEtale B S hS} (k
         supportOpenMap B S hS k T hT T' hT' hTT' := by
     apply openObject_hom_ext
     simp only [Functor.map_comp]
-    rw [Category.assoc, openObjectHomOfLE_map, Scheme.homOfLE_ι, supportOpenMap_map,
-      Category.assoc, supportOpenMap_map, openObjectHomOfLE_map, Scheme.homOfLE_ι_assoc]
+    rw [Category.assoc, openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι, supportOpenMap_map,
+      Category.assoc, supportOpenMap_map, openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   apply AddMonoidHom.ext
   intro s
   apply Subtype.ext
@@ -198,8 +200,8 @@ section Generator
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
 
 /-- The morphism `W' ×_Z Y' ⟶ W ×_Z Y'` of the small étale site of `Y` induced by `W' ⟶ W`. -/
@@ -218,14 +220,14 @@ public theorem isFiniteSupport_compChartSupport (W : SmallEtale B Z.obj Z.proper
         (imageFiniteSupport B jX (f ≫ g) W T).val) := by
   rw [imageFiniteSupport_coe, compChartInclusion_preimage_image]
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := T.property
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   let κs : (SmallEtale.toScheme B X'.obj X'.property).obj (baseChange B (jX ≫ f ≫ g) W) ⟶
       (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f (compChartBase B g jY W)) :=
     (SmallEtale.toScheme B X.obj X.property).map (compChartIso B g sq hsq W).hom
   have : IsIso κs :=
     inferInstanceAs (IsIso ((SmallEtale.toScheme B X.obj X.property).map
       (compChartIso B g sq hsq W).hom))
-  have : IsImmersion κs := inferInstance
+  have : AlgebraicGeometry.IsImmersion κs := inferInstance
   refine ⟨Zs, i ≫ κs, inferInstance, ?_, ?_⟩
   · have hc : (i ≫ κs) ≫
         B.inclusion.map (pullback.fst (compChartBase B g jY W).obj.hom f) =
@@ -235,10 +237,10 @@ public theorem isFiniteSupport_compChartSupport (W : SmallEtale B Z.obj Z.proper
           ((B.inclusion.map_comp _ _).symm.trans
             (congrArg B.inclusion.map (compChartHom_proj B g sq W))))
     rw [hc]
-    have hsep : IsSeparated (B.inclusion.map (fiberProjection B (jY ≫ g) W)) :=
+    have hsep : AlgebraicGeometry.IsSeparated (B.inclusion.map (fiberProjection B (jY ≫ g) W)) :=
       MorphismProperty.of_isPullback
         ((isPullback_fiberProjection B (jY ≫ g) W).map B.inclusion).flip inferInstance
-    have hfin' : IsFinite ((i ≫ B.inclusion.map (compChartMap B g sq W)) ≫
+    have hfin' : AlgebraicGeometry.IsFinite ((i ≫ B.inclusion.map (compChartMap B g sq W)) ≫
         B.inclusion.map (fiberProjection B (jY ≫ g) W)) := by
       have he : (i ≫ B.inclusion.map (compChartMap B g sq W)) ≫
           B.inclusion.map (fiberProjection B (jY ≫ g) W) =
@@ -248,8 +250,8 @@ public theorem isFiniteSupport_compChartSupport (W : SmallEtale B Z.obj Z.proper
             (congrArg B.inclusion.map (compChartMap_fst B g sq W))))
       rw [he]
       exact hfin
-    exact @IsFinite.of_comp _ _ _ _ (B.inclusion.map (fiberProjection B (jY ≫ g) W)) hfin' hsep
-  · rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    exact @AlgebraicGeometry.IsFinite.of_comp _ _ _ _ (B.inclusion.map (fiberProjection B (jY ≫ g) W)) hfin' hsep
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
     rfl
 
 /-- The support finite over `W ×_Z Y'` attached to a support finite over `W`. -/
@@ -297,15 +299,15 @@ section Presheaf
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The transport of supported sections commutes with the transitions along inclusions of
 supports. -/
 public theorem compChartGenMap_transition (W : SmallEtale B Z.obj Z.property)
@@ -418,8 +420,8 @@ public theorem compChartApp_generator (W : SmallEtale B Z.obj Z.property)
   rw [colimit.ι_desc]
   rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The attached support is compatible with base change of the test object. -/
 public theorem compChartSupport_baseChange {W W' : SmallEtale B Z.obj Z.property} (φ : W' ⟶ W)
     (T : FiniteSupport B (jX ≫ f ≫ g) W) :
@@ -432,7 +434,7 @@ public theorem compChartSupport_baseChange {W W' : SmallEtale B Z.obj Z.property
     compChartSupport_coe]
   ext x
   simp only [Set.mem_preimage]
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
     compChartInclusion_naturality B g sq hsq φ]
 
 /-- **The transported generators are natural in the test object.** -/
@@ -526,3 +528,4 @@ end Presheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

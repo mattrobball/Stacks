@@ -73,31 +73,33 @@ base of the object, by `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_relocaliz
 * [Stacks Project, Tag 05YG](https://stacks.math.columbia.edu/tag/05YG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w v₁ u₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étaleness read over a cover and over a base -/
 
 section Relocalize
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Surjectivity of `W ⟶ *` over `X` gives surjectivity of the structural morphism of the
 lower-shriek extension of `W` along `h : X ⟶ Y`. -/
-private theorem isSurjective_relocalizeToYoneda_of_toYonedaId {X Y : Scheme.{u}}
+private theorem isSurjective_relocalizeToYoneda_of_toYonedaId {X Y : AlgebraicGeometry.Scheme.{u}}
     {hX : B.Contains X} {hY : B.Contains Y} (h : B.obj hX ⟶ B.obj hY)
     (W : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u)
     (hW : Space.IsSurjective B X hX (Space.toYonedaId B X hX W)) :
-    Space.IsSurjective B Y hY (OverShriek.relocalizeToYoneda h W) := by
+    Space.IsSurjective B Y hY (CategoryTheory.OverShriek.relocalizeToYoneda h W) := by
   have := isIso_relocalizeToYoneda_yonedaId B X Y hX hY h
   have h₄ := Space.isSurjective_comp B Y hY (Space.isSurjective_relocalize B X hX Y hY h _ hW)
     (Space.isSurjective_of_isIso B Y hY
-      (OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hX))))))
+      (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hX))))))
   rwa [relocalizeToYoneda_eq_map_toYonedaId B X Y hX hY h W] at h₄
 
 /-- A property of morphisms stable under postcomposition with isomorphisms, if it holds for
@@ -124,19 +126,19 @@ theorem isEtale_relocalizeToYoneda_of_isEtale_algebraicSpaceMap {Z U : BigFppfOv
     (hW : IsAlgebraicSpace B Z.left.obj Z.left.property W)
     (h : Space.IsEtale B S hS (algebraicSpaceMap B S hS Z
       ((spacesOverSmallerBaseFunctor B Z.left.obj S Z.left.property hS Z.hom).obj ⟨W, hW⟩)).hom) :
-    Space.IsEtale B U.left.obj U.left.property (OverShriek.relocalizeToYoneda q.left W) := by
-  have h₁ : Space.IsEtale B S hS (OverShriek.relocalizeToYoneda Z.hom W) :=
+    Space.IsEtale B U.left.obj U.left.property (CategoryTheory.OverShriek.relocalizeToYoneda q.left W) := by
+  have h₁ : Space.IsEtale B S hS (CategoryTheory.OverShriek.relocalizeToYoneda Z.hom W) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.etaleMorphisms B S hS) Z W hW).1 h
   have h₂ := (Space.isEtale_iff_holdsOnEveryEtaleChart B S hS
     (isAlgebraicSpace_viewOver B Z.left.obj S Z.left.property hS Z.hom W hW)
     (isAlgebraicSpace_yoneda B S hS Z) _).1 h₁
   have h₃ :=
     (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B Z.left.obj S Z.left.property hS Z.hom
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) W).1 h₂
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) W).1 h₂
   have h₄ :=
     (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B Z.left.obj U.left.obj Z.left.property
       U.left.property q.left
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) W).2 h₃
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) W).2 h₃
   exact (Space.isEtale_iff_holdsOnEveryEtaleChart B U.left.obj U.left.property
     (isAlgebraicSpace_viewOver B Z.left.obj U.left.obj Z.left.property U.left.property q.left W hW)
     (isAlgebraicSpace_yoneda B U.left.obj U.left.property (Over.mk q.left)) _).2 h₄
@@ -151,13 +153,13 @@ theorem isSurjective_relocalizeToYoneda_of_surjective_algebraicSpaceMap
     (hW : IsAlgebraicSpace B Z.left.obj Z.left.property W)
     (h : Space.surjectiveMorphismProperty B S hS (algebraicSpaceMap B S hS Z
       ((spacesOverSmallerBaseFunctor B Z.left.obj S Z.left.property hS Z.hom).obj ⟨W, hW⟩))) :
-    Space.IsSurjective B U.left.obj U.left.property (OverShriek.relocalizeToYoneda q.left W) := by
-  have h₁ : Space.IsSurjective B S hS (OverShriek.relocalizeToYoneda Z.hom W) :=
+    Space.IsSurjective B U.left.obj U.left.property (CategoryTheory.OverShriek.relocalizeToYoneda q.left W) := by
+  have h₁ : Space.IsSurjective B S hS (CategoryTheory.OverShriek.relocalizeToYoneda Z.hom W) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.surjectiveMorphismProperty B S hS) Z W hW).1 h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B Z.left.obj S Z.left.property hS Z.hom W] at h₁
-  have h₂ : Space.IsSurjective B S hS ((OverShriek.relocalizePresheafFunctor Z.hom).map
+  have h₂ : Space.IsSurjective B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).map
       (Space.toYonedaId B Z.left.obj Z.left.property W)) := by
-    let e := OverShriek.relocalizeToYoneda Z.hom (yoneda.obj (Over.mk (𝟙 (B.obj Z.left.property))))
+    let e := CategoryTheory.OverShriek.relocalizeToYoneda Z.hom (yoneda.obj (Over.mk (𝟙 (B.obj Z.left.property))))
     have : IsIso e := isIso_relocalizeToYoneda_yonedaId B Z.left.obj S Z.left.property hS Z.hom
     have hc := Space.isSurjective_comp B S hS h₁ (Space.isSurjective_of_isIso B S hS (inv e))
     rwa [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at hc
@@ -188,8 +190,8 @@ section HilbertFamily
 attribute [local implicit_reducible] BasedCategory.ofFunctor finiteHilbertCategory
   FiniteHilbert.Object.universalFamily
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳' 𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳' 𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
@@ -208,20 +210,20 @@ theorem FiniteHilbert.Object.isFinite_q (ξ : FiniteHilbert.Object B S hS 𝒳 �
 holds for some presheaf representing the fibre of `f` over each universal family, holds for every
 presheaf representing the fibre of `f` over an arbitrary scheme-valued point. -/
 private theorem prop_terminal_from_of_exists_sectionSpace
-    (R : ∀ (V : Scheme.{u}) (hV : B.Contains V), ((BigFppfOver B V hV)ᵒᵖ ⥤ Type u) → Prop)
+    (R : ∀ (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V), ((BigFppfOver B V hV)ᵒᵖ ⥤ Type u) → Prop)
     (hR : ∀ V hV (A A' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u), (A ≅ A') → R V hV A' → R V hV A)
     {𝒵 : BasedCategory (BigFppfOver B S hS)}
     (f : 𝒵 ⥤ᵇ finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+      (d := d)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (hfam : ∀ ξ : FiniteHilbert.Object B S hS 𝒳 𝒴 F d,
       ∃ A : (BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property)ᵒᵖ ⥤ Type u,
         (IsAlgebraicSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
           R (B.inclusion.obj ξ.U.left) ξ.U.left.property A) ∧
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
               (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
                 (d := d)).p ξ.universalFamily f.toFunctor)
-            (presheafOfCategories (A ⋙ typeToCat)).p))
+            (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p))
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
@@ -230,14 +232,14 @@ private theorem prop_terminal_from_of_exists_sectionSpace
       (d := d)).p = Over.map U.hom)
     (A : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
           (d := d)).p y f.toFunctor)
-      (presheafOfCategories (A ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)) :
     R U.left.obj U.left.property A := by
   have hξU : (y.obj (Over.mk (𝟙 U.left))).U = U :=
     (congrArg (fun K => K.obj (Over.mk (𝟙 U.left))) hy).trans
-      (Over.iteratedSliceBackward_obj_mk_id_left U)
+      (CategoryTheory.Over.iteratedSliceBackward_obj_mk_id_left U)
   obtain ⟨A', ⟨-, hA'⟩, ⟨e'⟩⟩ := exists_equivalenceOver_of_obj
     (fun V hV A => IsAlgebraicSpace B V hV A ∧ R V hV A) f h𝒵 hfam
     (y.obj (Over.mk (𝟙 U.left))) U hξU y hy rfl
@@ -256,9 +258,9 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isEtale
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom)
     (ξ : FiniteHilbert.Object B S hS 𝒳 𝒴 F d) :
@@ -266,13 +268,13 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isEtale
       (IsAlgebraicSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
         Space.IsEtale B (B.inclusion.obj ξ.U.left) ξ.U.left.property (terminal.from A)) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map ξ.U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom)
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
             (d := d)).p
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
             (d := d)).p ξ.universalFamily
           (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-        (presheafOfCategories (A ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) := by
   obtain ⟨W, hW, hfibre⟩ := hGrep ξ.Z ξ.sourcePoint ξ.sourcePoint_comp
   have hwet := isEtale_relocalizeToYoneda_of_isEtale_algebraicSpaceMap ξ.q W hW
     (hGet ξ.Z ξ.sourcePoint ξ.sourcePoint_comp W hW hfibre)
@@ -281,7 +283,7 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isEtale
         ξ.q.left W hW)
     hwet ξ.isFinite_q
   exact ⟨_, hsec, ξ.nonempty_equivalenceOver_sectionSpace W
-    (OverShriek.relocalizeToYoneda ξ.q.left W) (fun _ _ => rfl) γ hfibre⟩
+    (CategoryTheory.OverShriek.relocalizeToYoneda ξ.q.left W) (fun _ _ => rfl) γ hfibre⟩
 
 /-- The canonical 1-morphism `ℋ_d(𝒳'/𝒴) ⟶ ℋ_d(𝒳/𝒴)` of degree-`d` relative
 finite Hilbert stacks is representable by algebraic spaces as soon as `G : 𝒳' ⟶ 𝒳` is
@@ -297,9 +299,9 @@ theorem isRepresentableByAlgebraicSpaces_mapRelative
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom) :
     IsRepresentableByAlgebraicSpaces B S hS
@@ -323,9 +325,9 @@ theorem isEtale_mapRelative
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom) :
     ∀ (U : BigFppfOver B S hS)
@@ -337,13 +339,13 @@ theorem isEtale_mapRelative
       (A : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hA : IsAlgebraicSpace B U.left.obj U.left.property A),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
             (d := d)).p
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
             (d := d)).p y
           (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-        (presheafOfCategories (A ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨A, hA⟩)).hom := by
@@ -361,13 +363,13 @@ theorem isEtale_mapRelative
     (fun g _ hf => Space.isEtale_comp B U.left.obj U.left.property hf
       (Space.isEtale_of_isIso B U.left.obj U.left.property g)) A hterm
   -- read étaleness over `S` on the lower-shriek extension
-  have hrel : Space.IsEtale B S hS (OverShriek.relocalizeToYoneda U.hom A) := by
+  have hrel : Space.IsEtale B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom A) := by
     refine (Space.isEtale_iff_holdsOnEveryEtaleChart B S hS
       (isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom A hA)
       (isAlgebraicSpace_yoneda B S hS U) _).2 ?_
     refine (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B U.left.obj S
         U.left.property hS U.hom
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) A).2 ?_
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) A).2 ?_
     exact (Space.isEtale_iff_holdsOnEveryEtaleChart B U.left.obj U.left.property hA
       (isAlgebraicSpace_yoneda B U.left.obj U.left.property (Over.mk (𝟙 (B.obj U.left.property))))
           _).1 htoId
@@ -393,9 +395,9 @@ theorem isRepresentableByAlgebraicSpaces_and_isEtale_mapRelative
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom) :
     ∃ _ : IsRepresentableByAlgebraicSpaces B S hS
@@ -409,13 +411,13 @@ theorem isRepresentableByAlgebraicSpaces_and_isEtale_mapRelative
         (A : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hA : IsAlgebraicSpace B U.left.obj U.left.property A),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
               (d := d)).p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p y
             (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) →
         Space.IsEtale B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨A, hA⟩)).hom :=
@@ -434,9 +436,9 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isSurjective
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom)
     (hGsurj : IsSurjectiveOnObjects B S hS 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p G.toFunctor)
@@ -445,16 +447,16 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isSurjective
       (IsAlgebraicSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
         Space.IsSurjective B (B.inclusion.obj ξ.U.left) ξ.U.left.property (terminal.from A)) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map ξ.U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom)
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
             (d := d)).p
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
             (d := d)).p ξ.universalFamily
           (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-        (presheafOfCategories (A ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) := by
   obtain ⟨W, hW, hfibre⟩ := hGrep ξ.Z ξ.sourcePoint ξ.sourcePoint_comp
-  let G' : CatFiberedInGroupoids.mk 𝒳'.toBasedCategory 𝒳'.isStackInGroupoids.isFiberedInGroupoids ⟶
-      CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids :=
+  let G' : CategoryTheory.CatFiberedInGroupoids.mk 𝒳'.toBasedCategory 𝒳'.isStackInGroupoids.isFiberedInGroupoids ⟶
+      CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids :=
     Bicategory.InducedBicategory.mkHom G
   have hGrel := (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, _, _, u} B S hS G'
     hGrep).1 hGsurj
@@ -467,7 +469,7 @@ theorem FiniteHilbert.Object.exists_sectionSpace_isSurjective
   have hsec := Space.isAlgebraicSpace_sectionSpace_and_isEtale (Z := Over.mk ξ.q.left) hΛW hwet
     ξ.isFinite_q
   exact ⟨_, ⟨hsec.1, Space.isSurjective_sectionSpace hΛW hwS hwet ξ.isFinite_q⟩,
-    ξ.nonempty_equivalenceOver_sectionSpace W (OverShriek.relocalizeToYoneda ξ.q.left W)
+    ξ.nonempty_equivalenceOver_sectionSpace W (CategoryTheory.OverShriek.relocalizeToYoneda ξ.q.left W)
       (fun _ _ => rfl) γ hfibre⟩
 
 /-- If `G : 𝒳' ⟶ 𝒳` is representable by algebraic spaces, étale and surjective, then the
@@ -487,9 +489,9 @@ theorem isSurjectiveOnObjects_mapRelative
       (W : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hW : IsAlgebraicSpace B U.left.obj U.left.property W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p z
           G.toFunctor)
-        (presheafOfCategories (W ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨W, hW⟩)).hom)
     (hGsurj : IsSurjectiveOnObjects B S hS 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p
@@ -499,10 +501,10 @@ theorem isSurjectiveOnObjects_mapRelative
         (d := d)).p
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor := by
-  let M : CatFiberedInGroupoids.mk
+  let M : CategoryTheory.CatFiberedInGroupoids.mk
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F') (d := d))
       isFiberedInGroupoids_finiteHilbertProjection ⟶
-      CatFiberedInGroupoids.mk
+      CategoryTheory.CatFiberedInGroupoids.mk
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
         isFiberedInGroupoids_finiteHilbertProjection :=
     Bicategory.InducedBicategory.mkHom
@@ -524,3 +526,4 @@ end HilbertFamily
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

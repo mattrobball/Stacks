@@ -90,7 +90,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opp
 universe u₁ v₁ u
 
 /-- A function that is pointwise a bijection followed by a bijection is bijective. -/
-private theorem bijective_of_forall_eq_comp {α β γ : Type*} {e : β → γ} {g : α → β} {f : α → γ}
+private theorem _root_.Stacks.bijective_of_forall_eq_comp {α β γ : Type*} {e : β → γ} {g : α → β} {f : α → γ}
     (he : Function.Bijective e) (hg : Function.Bijective g) (h : ∀ a, f a = e (g a)) :
     Function.Bijective f := by
   obtain rfl : f = e ∘ g := funext h
@@ -217,13 +217,13 @@ namespace Crystalline.GlobalCrystallineSituation
 
 namespace Thickening
 
-variable {S : GlobalCrystallineSituation.{u}} (B : Thickening S) (X : Over B)
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B)
 
 /-- **The preimage functor on the opens of the ambient schemes of an object of a localised
 crystalline site and of its base**, localised at the greatest opens of the two schemes.  It is
 `CategoryTheory.Over.post` of the preimage functor followed by `CategoryTheory.Over.map` of the
 inclusion of the preimage of the greatest open. -/
-noncomputable def ambientOpensOverFunctor :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor :
     Over (⊤ : B.thickening.target.scheme.Opens) ⥤
       Over (⊤ : X.left.thickening.target.scheme.Opens) :=
   Over.post (X := (⊤ : B.thickening.target.scheme.Opens))
@@ -233,7 +233,7 @@ noncomputable def ambientOpensOverFunctor :
 
 /-- The functor induced on slices by the preimage functor on the opens of the ambient schemes is
 continuous. -/
-instance isContinuous_overPost_ambientOpensMap :
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_overPost_ambientOpensMap :
     (Over.post (X := (⊤ : B.thickening.target.scheme.Opens))
         (Opens.map X.hom.targetHom.hom.base)).IsContinuous
       ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
@@ -250,8 +250,8 @@ instance isContinuous_overPost_ambientOpensMap :
   infer_instance
 
 /-- The preimage functor on the localised opens of the ambient schemes is continuous. -/
-instance isContinuous_ambientOpensOverFunctor :
-    (ambientOpensOverFunctor B X).IsContinuous
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_ambientOpensOverFunctor :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).IsContinuous
       ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
       ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤) :=
   Functor.isContinuous_comp
@@ -267,268 +267,268 @@ instance isContinuous_ambientOpensOverFunctor :
 /-- The structure morphism of the image of an open of the ambient scheme under an ambient
 restriction: the restriction to that open, followed by the structure morphism of the object. -/
 @[simp]
-theorem ambientOverFunctor_obj_hom (Y : Over B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor_obj_hom (Y : Over B)
     (W : Over (⊤ : Y.left.thickening.target.scheme.Opens)) :
-    ((ambientOverFunctor B Y).obj W).hom =
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B Y).obj W).hom =
       Y.left.restrictOpenLE (leOfHom W.hom) ≫ Y.left.restrictOpenHom ⊤ ≫ Y.hom := rfl
 
 /-- An ambient restriction carries an inclusion of opens to the corresponding further
 restriction. -/
 @[simp]
-theorem ambientOverFunctor_map_left (Y : Over B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor_map_left (Y : Over B)
     {W W' : Over (⊤ : Y.left.thickening.target.scheme.Opens)} (k : W ⟶ W') :
-    ((ambientOverFunctor B Y).map k).left =
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B Y).map k).left =
       Y.left.restrictOpenLE (leOfHom k.left) := rfl
 
 /-- The preimage functor on the localised opens is the preimage of opens. -/
 @[simp]
-theorem ambientOpensOverFunctor_obj_left (V : Over (⊤ : B.thickening.target.scheme.Opens)) :
-    ((ambientOpensOverFunctor B X).obj V).left =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor_obj_left (V : Over (⊤ : B.thickening.target.scheme.Opens)) :
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).obj V).left =
       X.hom.targetHom.hom ⁻¹ᵁ V.left := rfl
 
 /-- **The ambient restrictions of the base object of a localised crystalline site**, named
 through the base rather than through its identity arrow. -/
-noncomputable def ambientSelfFunctor :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor :
     Over (⊤ : B.thickening.target.scheme.Opens) ⥤ Over B :=
-  ambientOverFunctor B (Over.mk (𝟙 B))
+  Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B (Over.mk (𝟙 B))
 
 /-- The ambient restrictions of the base object are the ambient restrictions at its identity
 arrow. -/
-theorem ambientSelfFunctor_eq (B : Thickening S) :
-    ambientSelfFunctor B = ambientOverFunctor B (Over.mk (𝟙 B)) := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor_eq (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor B = Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B (Over.mk (𝟙 B)) := rfl
 
 /-- The ambient restrictions of the base object form a continuous functor. -/
-instance isContinuous_ambientSelfFunctor :
-    (ambientSelfFunctor B).IsContinuous
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_ambientSelfFunctor :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor B).IsContinuous
       ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
-      ((topology S).over B) :=
-  isContinuous_ambientOverFunctor B (Over.mk (𝟙 B))
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_ambientOverFunctor B (Over.mk (𝟙 B))
 
 /-- **The restrictions of the structure morphism of an object of a localised crystalline site
 over the opens of the ambient scheme of the base**, as a natural transformation of functors of
 sites into that localised site: over an open `W` of the ambient scheme of the base it is the
 restriction `(U ∩ g⁻¹W, g⁻¹W, δ|) ⟶ (U' ∩ W, W, δ'|)` of the structure morphism. -/
-noncomputable def ambientOverRestrictionMap (B : Thickening S) (X : Over B) :
-    ambientOpensOverFunctor B X ⋙ ambientOverFunctor B X ⟶ ambientSelfFunctor B where
-  app V := Over.homMk (restrictOpenMap X.hom V.left) (by
-    have h1 : restrictOpenMap X.hom V.left ≫
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverRestrictionMap (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X ⋙ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X ⟶ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor B where
+  app V := Over.homMk (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap X.hom V.left) (by
+    have h1 : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap X.hom V.left ≫
           (B.restrictOpenLE (leOfHom V.hom) ≫ B.restrictOpenHom ⊤ ≫ 𝟙 B) =
         X.left.restrictOpenHom (X.hom.targetHom.hom ⁻¹ᵁ V.left) ≫ X.hom := by
-      rw [Category.comp_id, restrictOpenLE_restrictOpenHom, restrictOpenMap_restrictOpenHom]
+      rw [Category.comp_id, Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenHom, Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap_restrictOpenHom]
     have h2 : X.left.restrictOpenLE
           (le_top : X.hom.targetHom.hom ⁻¹ᵁ V.left ≤ ⊤) ≫
             X.left.restrictOpenHom ⊤ ≫ X.hom =
         X.left.restrictOpenHom (X.hom.targetHom.hom ⁻¹ᵁ V.left) ≫ X.hom := by
-      rw [restrictOpenLE_restrictOpenHom_assoc]
+      rw [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenHom_assoc]
     exact h1.trans h2.symm)
   naturality V V' i :=
-    Over.OverMorphism.ext (restrictOpenLE_restrictOpenMap X.hom (leOfHom i.left))
+    Over.OverMorphism.ext (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenMap X.hom (leOfHom i.left))
 
 /-- The preimage functor on the localised opens followed by the ambient restrictions of the object
 is continuous. -/
-instance isContinuous_ambientOpensOverFunctor_comp :
-    (ambientOpensOverFunctor B X ⋙ ambientOverFunctor B X).IsContinuous
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_ambientOpensOverFunctor_comp :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X ⋙ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).IsContinuous
       ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
-      ((topology S).over B) :=
-  Functor.isContinuous_comp (ambientOpensOverFunctor B X) (ambientOverFunctor B X)
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B) :=
+  Functor.isContinuous_comp (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X) (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X)
     ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
     ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-    ((topology S).over B)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)
 
 /-- **The comparison of structure sheaves along the ambient restrictions of the base object**,
 which is again the identity, named through the base rather than through its identity arrow. -/
-noncomputable def ambientOverSelfStructureHom :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom :
     (B.ringRestrictionSheaf).over ⊤ ⟶
-      ((ambientSelfFunctor B).sheafPushforwardContinuous RingCat.{u}
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSelfFunctor B).sheafPushforwardContinuous RingCat.{u}
         ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
-        ((topology S).over B)).obj ((crystallineStructureSheaf S).over B) :=
+        ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)).obj ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) :=
   𝟙 _
 
 /-- The comparison of structure sheaves along the ambient restrictions of the base object is an
 isomorphism. -/
-instance isIso_ambientOverSelfStructureHom (B : Thickening S) :
-    IsIso (ambientOverSelfStructureHom B) :=
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_ambientOverSelfStructureHom (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B) :=
   inferInstanceAs (IsIso (𝟙 ((B.ringRestrictionSheaf).over ⊤)))
 
 /-- The comparison of structure sheaves along the ambient restrictions of the base object is the
 one at its identity arrow. -/
-theorem ambientOverSelfStructureHom_eq (B : Thickening S) :
-    ambientOverSelfStructureHom B = ambientOverStructureHom B (Over.mk (𝟙 B)) := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom_eq (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B = Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B (Over.mk (𝟙 B)) := rfl
 
 /-- **The `f`-map of the restricted structure sheaves along the preimage functor on the localised
 opens.**  Over an open `W` of the ambient scheme of the base it is the restriction map of
 `𝒪_{X/S}` along the restriction of the structure morphism over `W`. -/
-noncomputable def ambientOpensOverRingHom :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom :
     (B.ringRestrictionSheaf).over ⊤ ⟶
-      ((ambientOpensOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
           ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
           ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)).obj
         ((X.left.ringRestrictionSheaf).over ⊤) :=
-  (Functor.sheafPushforwardContinuousNatTrans (ambientOverRestrictionMap B X) RingCat.{u}
+  (Functor.sheafPushforwardContinuousNatTrans (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverRestrictionMap B X) RingCat.{u}
     ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
-    ((topology S).over B)).app ((crystallineStructureSheaf S).over B)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)).app ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)
 
 /-- **The `f`-map of the restricted structure sheaves is compatible with the two comparisons of
 structure sheaves along the ambient restrictions.**  Both comparisons are identity morphisms, and
 composition with an identity in `RingCat`, hence componentwise in sheaves of rings, is
 definitionally the identity. -/
-theorem ambientOpensOverRingHom_comp :
-    ambientOverSelfStructureHom B ≫
-        (Functor.sheafPushforwardContinuousNatTrans (ambientOverRestrictionMap B X) RingCat.{u}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom_comp :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B ≫
+        (Functor.sheafPushforwardContinuousNatTrans (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverRestrictionMap B X) RingCat.{u}
           ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
-          ((topology S).over B)).app ((crystallineStructureSheaf S).over B) =
-      ambientOpensOverRingHom B X ≫
-        ((ambientOpensOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
+          ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)).app ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) =
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X ≫
+        ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
           ((Opens.grothendieckTopology ↥B.thickening.target.scheme).over ⊤)
           ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)).map
-            (ambientOverStructureHom B X) := rfl
+            (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X) := rfl
 
 /-- Pushforward of sheaves of modules along the `f`-map of the restricted structure sheaves is a
 right adjoint. -/
-instance isRightAdjoint_pushforward_ambientOpensOverRingHom (B : Thickening S) (X : Over B) :
-    (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).IsRightAdjoint := by
-  have : (PresheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X).hom).IsRightAdjoint :=
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isRightAdjoint_pushforward_ambientOpensOverRingHom (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).IsRightAdjoint := by
+  have : (PresheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X).hom).IsRightAdjoint :=
     inferInstanceAs (PresheafOfModules.pushforward.{u}
       (show ((B.ringRestrictionSheaf).over ⊤).obj ⟶
-          (ambientOpensOverFunctor B X).op ⋙ ((X.left.ringRestrictionSheaf).over ⊤).obj from
-        (ambientOpensOverRingHom B X).hom)).IsRightAdjoint
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).op ⋙ ((X.left.ringRestrictionSheaf).over ⊤).obj from
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X).hom)).IsRightAdjoint
   infer_instance
 
 /-- **The `f`-map `ρ_B(F) ⟶ g_* ρ_X(F)` of the ambient restrictions of a localised crystalline
 site**, natural in the sheaf of `𝒪_{X/S}`-modules `F`: it is restriction of sheaves of modules
 along the restrictions of the structure morphism over the opens of the ambient scheme of the
 base. -/
-noncomputable def ambientOverFMap (B : Thickening S) (X : Over B) :
-    SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B) ⟶
-      SheafOfModules.pushforward.{u} (ambientOverStructureHom B X) ⋙
-        SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X) :=
-  SheafOfModules.pushforwardNatTrans (ambientOverSelfStructureHom B)
-      (ambientOverRestrictionMap B X) ≫
-    (SheafOfModules.pushforwardCongr (ambientOpensOverRingHom_comp B X)).hom ≫
-      (SheafOfModules.pushforwardComp (ambientOpensOverRingHom B X)
-        (ambientOverStructureHom B X)).inv
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B) ⟶
+      SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X) :=
+  SheafOfModules.pushforwardNatTrans (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverRestrictionMap B X) ≫
+    (SheafOfModules.pushforwardCongr (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom_comp B X)).hom ≫
+      (SheafOfModules.pushforwardComp (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).inv
 
 /-- **The comparison `g^* ρ_B(F) ⟶ ρ_X(F)` of the ambient restrictions of a localised crystalline
 site**, natural in the sheaf of `𝒪_{X/S}`-modules `F`: the transpose of the `f`-map along the
 adjunction between pullback and pushforward of sheaves of modules over the `f`-map of the
 restricted structure sheaves. -/
-noncomputable def ambientOverComparison (B : Thickening S) (X : Over B) :
-    SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B) ⋙
-        SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X) ⟶
-      SheafOfModules.pushforward.{u} (ambientOverStructureHom B X) :=
-  Functor.whiskerRight (ambientOverFMap B X)
-      (SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X)) ≫
-    Functor.whiskerLeft (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X))
-      (SheafOfModules.pullbackPushforwardAdjunction.{u} (ambientOpensOverRingHom B X)).counit
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B) ⋙
+        SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X) ⟶
+      SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X) :=
+  Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X)
+      (SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)) ≫
+    Functor.whiskerLeft (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X))
+      (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).counit
 
 /-- On sections the `f`-map of the ambient restrictions is restriction of the module along the
 restriction of the structure morphism over the open in question. -/
 @[simp]
-theorem ambientOverFMap_app_val_app
-    (Z : SheafOfModules.{u} ((crystallineStructureSheaf S).over B))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_val_app
+    (Z : SheafOfModules.{u} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B))
     (V : (Over (⊤ : B.thickening.target.scheme.Opens))ᵒᵖ)
-    (x : ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).obj Z).val.obj V) :
-    ((ambientOverFMap B X).app Z).val.app V x =
-      Z.val.map ((ambientOverRestrictionMap B X).app V.unop).op x := rfl
+    (x : ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).obj Z).val.obj V) :
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app Z).val.app V x =
+      Z.val.map ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverRestrictionMap B X).app V.unop).op x := rfl
 
 /-- **The comparison of the ambient restrictions is the transpose of their `f`-map**, at every
 module. -/
-theorem ambientOverComparison_app
-    (Z : SheafOfModules.{u} ((crystallineStructureSheaf S).over B)) :
-    (ambientOverComparison B X).app Z =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_app
+    (Z : SheafOfModules.{u} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app Z =
       ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (ambientOpensOverRingHom B X)).homEquiv
-        ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).obj Z)
-        ((SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).obj Z)).symm
-          ((ambientOverFMap B X).app Z) :=
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).homEquiv
+        ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).obj Z)
+        ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).obj Z)).symm
+          ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app Z) :=
     by rw [Adjunction.homEquiv_counit]; rfl
 
 /-- **The `f`-map of the ambient restrictions is the transpose of their comparison**, at every
 module. -/
-theorem homEquiv_ambientOverComparison_app
-    (Z : SheafOfModules.{u} ((crystallineStructureSheaf S).over B)) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.homEquiv_ambientOverComparison_app
+    (Z : SheafOfModules.{u} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)) :
     ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-        (ambientOpensOverRingHom B X)).homEquiv
-      ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).obj Z)
-      ((SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).obj Z))
-        ((ambientOverComparison B X).app Z) = (ambientOverFMap B X).app Z := by
-  rw [ambientOverComparison_app, Equiv.apply_symm_apply]
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).homEquiv
+      ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).obj Z)
+      ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).obj Z))
+        ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app Z) = (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app Z := by
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_app, Equiv.apply_symm_apply]
 
 /-- The ambient restriction of a module restricted from the whole crystalline site is the
 restriction `F_T` of [Stacks, Tag 07IQ], localised at the greatest open. -/
-theorem pushforward_ambientOverStructureHom_obj_over
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) :
-    (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).obj (M.over B) =
-      (moduleRestrictionSheaf M X.left).over ⊤ := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOverStructureHom_obj_over
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).obj (M.over B) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left).over ⊤ := rfl
 
 /-- The ambient restriction of the base object of a module restricted from the whole crystalline
 site is the restriction `F_{T'}` of [Stacks, Tag 07IQ], localised at the greatest open. -/
-theorem pushforward_ambientOverSelfStructureHom_obj_over
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) :
-    (SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).obj (M.over B) =
-      (moduleRestrictionSheaf M B).over ⊤ := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOverSelfStructureHom_obj_over
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).obj (M.over B) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B).over ⊤ := rfl
 
 /-- **Pushforward of sheaves of modules along the preimage functor commutes with localisation at
 the greatest opens**, on the nose. -/
-theorem pushforward_ambientOpensOverRingHom_obj_over
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOpensOverRingHom_obj_over
     (N : SheafOfModules.{u} (X.left.ringRestrictionSheaf)) :
-    (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).obj (N.over ⊤) =
-      ((SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap X.hom)).obj N).over ⊤ := rfl
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).obj (N.over ⊤) =
+      ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap X.hom)).obj N).over ⊤ := rfl
 
 /-- **Pushforward of sheaves of modules along the preimage functor commutes with localisation at
 the greatest opens**, on morphisms as well as on objects. -/
-theorem pushforward_ambientOpensOverRingHom_map_over
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOpensOverRingHom_map_over
     {N N' : SheafOfModules.{u} (X.left.ringRestrictionSheaf)} (k : N ⟶ N') :
-    (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).map (k.over ⊤) =
-      ((SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap X.hom)).map k).over ⊤ := rfl
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map (k.over ⊤) =
+      ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap X.hom)).map k).over ⊤ := rfl
 
 /-- **The `f`-map of a crystal is universal**: for every sheaf of `𝒪_T`-modules `N`, every
 morphism `F_{T'} ⟶ g_* N` is uniquely the `f`-map followed by the pushforward of a morphism
 `F_T ⟶ N`.  This is the comparison map of [Stacks, Tag 07IQ] being invertible, read through the
 adjunction between pullback and pushforward. -/
-theorem bijective_comp_moduleFMapSheaf (M : SheafOfModules.{u} (crystallineStructureSheaf S))
-    {A₀ B₀ : Thickening S} (g : A₀ ⟶ B₀) (hg : IsIso (moduleComparisonSheaf M g))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_comp_moduleFMapSheaf (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
+    {A₀ B₀ : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S} (g : A₀ ⟶ B₀) (hg : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf M g))
     (N : SheafOfModules.{u} A₀.ringRestrictionSheaf) :
-    Function.Bijective (fun k : moduleRestrictionSheaf M A₀ ⟶ N ↦
-      moduleFMapSheaf M g ≫
-        (SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap g)).map k) := by
-  have hb := (isIso_iff_coyoneda_map_bijective (moduleComparisonSheaf M g)).1 hg N
-  refine bijective_of_forall_eq_comp
+    Function.Bijective (fun k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A₀ ⟶ N ↦
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M g ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).map k) := by
+  have hb := (isIso_iff_coyoneda_map_bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf M g)).1 hg N
+  refine Stacks.bijective_of_forall_eq_comp
     (Equiv.bijective ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (ringRestrictionSheafFMap g)).homEquiv (moduleRestrictionSheaf M B₀) N)) hb fun k ↦ ?_
-  rw [Adjunction.homEquiv_naturality_right, ← moduleFMapSheaf_eq_moduleComparisonSheaf]
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).homEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B₀) N)) hb fun k ↦ ?_
+  rw [Adjunction.homEquiv_naturality_right, ← Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf_eq_moduleComparisonSheaf]
 
 /-- **At a module restricted from the whole crystalline site, the `f`-map of the ambient
 restrictions is the `f`-map `F_{T'} ⟶ g_* F_T` of [Stacks, Tag 07IQ]**, localised at the greatest
 opens.  Both are restriction of the module along the restrictions of the structure morphism over
 the opens. -/
-theorem ambientOverFMap_app_over (M : SheafOfModules.{u} (crystallineStructureSheaf S)) :
-    (ambientOverFMap B X).app (M.over B) = (moduleFMapSheaf M X.hom).over ⊤ := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_over (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (M.over B) = (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M X.hom).over ⊤ := by
   refine SheafOfModules.Hom.ext ?_
   ext V
   rfl
 
 /-- The ambient restriction of the base object carries the structure sheaf of the localised
 crystalline site to the structure sheaf of the Zariski site of the ambient scheme. -/
-theorem pushforward_ambientOverSelfStructureHom_obj_unit :
-    (SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).obj
-        (SheafOfModules.unit ((crystallineStructureSheaf S).over B)) =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOverSelfStructureHom_obj_unit :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).obj
+        (SheafOfModules.unit ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)) =
       SheafOfModules.unit ((B.ringRestrictionSheaf).over ⊤) := rfl
 
 /-- The ambient restriction of any object carries the structure sheaf of the localised crystalline
 site to the structure sheaf of the Zariski site of its ambient scheme.  The unprimed name carries
 the same statement at module universe `u + 1`, for the universe lifts. -/
-theorem pushforward_ambientOverStructureHom_obj_unit' :
-    (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).obj
-        (SheafOfModules.unit ((crystallineStructureSheaf S).over B)) =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOverStructureHom_obj_unit' :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).obj
+        (SheafOfModules.unit ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)) =
       SheafOfModules.unit ((X.left.ringRestrictionSheaf).over ⊤) := rfl
 
 /-- **At the structure sheaf the `f`-map of the ambient restrictions is Mathlib's canonical map
 from the unit to the pushforward of the unit**, both being the `f`-map of the restricted structure
 sheaves read on the unit modules. -/
-theorem ambientOverFMap_app_unit :
-    (ambientOverFMap B X).app (SheafOfModules.unit ((crystallineStructureSheaf S).over B)) =
-      SheafOfModules.unitToPushforwardObjUnit (ambientOpensOverRingHom B X) := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_unit :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (SheafOfModules.unit ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)) =
+      SheafOfModules.unitToPushforwardObjUnit (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X) := by
   refine SheafOfModules.Hom.ext ?_
   ext V
   rfl
@@ -537,11 +537,11 @@ theorem ambientOverFMap_app_unit :
 localised open `V` of the ambient scheme of the object has the greatest open of the ambient scheme
 of the base as a terminal object: `V` is contained in its preimage, and the slices of the opens of
 a space over an open have at most one morphism between two objects. -/
-instance final_ambientOpensOverFunctor (B : Thickening S) (X : Over B) :
-    (ambientOpensOverFunctor B X).Final where
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.final_ambientOpensOverFunctor (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).Final where
   out V := isConnected_of_isTerminal _ (IsTerminal.ofUniqueHom
     (X := StructuredArrow.mk (Y := Over.mk (𝟙 (⊤ : B.thickening.target.scheme.Opens)))
-      (show V ⟶ (ambientOpensOverFunctor B X).obj
+      (show V ⟶ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverFunctor B X).obj
           (Over.mk (𝟙 (⊤ : B.thickening.target.scheme.Opens))) from
         Over.homMk (homOfLE le_top) (Subsingleton.elim _ _)))
     (fun _ ↦ StructuredArrow.homMk (Over.homMk (homOfLE le_top) (Subsingleton.elim _ _))
@@ -551,42 +551,42 @@ instance final_ambientOpensOverFunctor (B : Thickening S) (X : Over B) :
 /-- **The comparison of the ambient restrictions is an isomorphism at `F = 𝒪_{X/S}`.**  There it
 is Mathlib's canonical map from the pullback of the unit to the unit, which is invertible because
 the preimage functor on the localised opens is final. -/
-theorem isIso_ambientOverComparison_app_unit :
-    IsIso ((ambientOverComparison B X).app
-      (SheafOfModules.unit ((crystallineStructureSheaf S).over B))) := by
-  rw [ambientOverComparison_app, ambientOverFMap_app_unit]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_ambientOverComparison_app_unit :
+    IsIso ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app
+      (SheafOfModules.unit ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B))) := by
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_app, Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_unit]
   exact inferInstanceAs
-    (IsIso (SheafOfModules.pullbackObjUnitToUnit (ambientOpensOverRingHom B X)))
+    (IsIso (SheafOfModules.pullbackObjUnitToUnit (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)))
 
 /-- **The `f`-map of the ambient restrictions followed by the pushforward of a restricted morphism
 out of `F_T` is the localisation of the `f`-map `F_{T'} ⟶ g_* F_T` of [Stacks, Tag 07IQ] followed
 by the pushforward of that morphism.**  Both sides are restriction of the module along the
 restrictions of the structure morphism over the opens, followed by the morphism; the localisation
 of a composition is the composition of the localisations. -/
-theorem ambientOverFMap_app_over_comp (M : SheafOfModules.{u} (crystallineStructureSheaf S))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_over_comp (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
     (N : SheafOfModules.{u} (X.left.ringRestrictionSheaf))
-    (k : moduleRestrictionSheaf M X.left ⟶ N) :
-    (ambientOverFMap B X).app (M.over B) ≫
-        (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).map (k.over ⊤) =
-      (moduleFMapSheaf M X.hom ≫
-        (SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap X.hom)).map k).over ⊤ := by
+    (k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left ⟶ N) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (M.over B) ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map (k.over ⊤) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M X.hom ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap X.hom)).map k).over ⊤ := by
   refine SheafOfModules.Hom.ext ?_
   ext V
   rfl
 
 /-- `Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_over_comp` read as an
 equality of the two functions of the morphism `k`. -/
-theorem comp_ambientOverFMap_app_over_eq
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.comp_ambientOverFMap_app_over_eq
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
     (N : SheafOfModules.{u} (X.left.ringRestrictionSheaf)) :
-    (fun k : moduleRestrictionSheaf M X.left ⟶ N ↦
-        (ambientOverFMap B X).app (M.over B) ≫
-          (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).map (k.over ⊤)) =
-      (fun k : moduleRestrictionSheaf M X.left ⟶ N ↦
-        (moduleFMapSheaf M X.hom ≫
-            (SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap X.hom)).map k).over
+    (fun k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left ⟶ N ↦
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (M.over B) ≫
+          (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map (k.over ⊤)) =
+      (fun k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left ⟶ N ↦
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M X.hom ≫
+            (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap X.hom)).map k).over
           (⊤ : B.thickening.target.scheme.Opens)) :=
-  funext fun k ↦ ambientOverFMap_app_over_comp B X M N k
+  funext fun k ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap_app_over_comp B X M N k
 
 /-- **At the restriction of a crystal in `𝒪_{X/S}`-modules, the `f`-map of the ambient
 restrictions is universal**: for every sheaf of `𝒪_T`-modules `N`, composing the `f`-map with the
@@ -594,18 +594,18 @@ pushforward of the restriction to the slice at the greatest open of a morphism `
 bijective on those morphisms.  The crystal condition of [Stacks, Tag 07IS] gives this on the
 unlocalised Zariski site (`bijective_comp_moduleFMapSheaf`), and localisation at the greatest open
 is bijective on morphisms (`Stacks.ModuleSliceTop.bijective_hom_over`). -/
-theorem bijective_comp_ambientOverFMap_app_over
-    {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_comp_ambientOverFMap_app_over
+    {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (N : SheafOfModules.{u} (X.left.ringRestrictionSheaf)) :
-    Function.Bijective (fun k : moduleRestrictionSheaf M X.left ⟶ N ↦
-      (ambientOverFMap B X).app (M.over B) ≫
-        (SheafOfModules.pushforward.{u} (ambientOpensOverRingHom B X)).map (k.over ⊤)) := by
-  rw [comp_ambientOverFMap_app_over_eq B X M N]
+    Function.Bijective (fun k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left ⟶ N ↦
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (M.over B) ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map (k.over ⊤)) := by
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.comp_ambientOverFMap_app_over_eq B X M N]
   exact (Stacks.ModuleSliceTop.bijective_hom_over
       (Opens.grothendieckTopology ↥B.thickening.target.scheme) (B.ringRestrictionSheaf)
-      (moduleRestrictionSheaf M B)
-      ((SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap X.hom)).obj N)).comp
-    (bijective_comp_moduleFMapSheaf M X.hom (hM _ _ X.hom) N)
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B)
+      ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap X.hom)).obj N)).comp
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_comp_moduleFMapSheaf M X.hom (hM _ _ X.hom) N)
 
 /-- **The comparison of the ambient restrictions is an isomorphism at a module restricted from a
 crystal in `𝒪_{X/S}`-modules.**
@@ -621,34 +621,34 @@ pushforward of a morphism out of `F_T` is bijective on those morphisms, and
 out of `F_T` on the *unlocalised* Zariski site — into invertibility of the transpose on the
 localised one, localisation at the greatest open being an equivalence of categories of sheaves of
 modules. -/
-theorem isIso_ambientOverComparison_app_over
-    {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M) :
-    IsIso ((ambientOverComparison B X).app (M.over B)) :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_ambientOverComparison_app_over
+    {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) :
+    IsIso ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app (M.over B)) :=
   Stacks.ModuleSliceTop.isIso_of_bijective_comp_homEquiv
     (Opens.grothendieckTopology ↥X.left.thickening.target.scheme) (X.left.ringRestrictionSheaf)
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (ambientOpensOverRingHom B X))
-    (Q := moduleRestrictionSheaf M X.left)
-    ((ambientOverFMap B X).app (M.over B))
-    (homEquiv_ambientOverComparison_app B X (M.over B))
-    (bijective_comp_ambientOverFMap_app_over B X hM)
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X))
+    (Q := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M X.left)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFMap B X).app (M.over B))
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.homEquiv_ambientOverComparison_app B X (M.over B))
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_comp_ambientOverFMap_app_over B X hM)
 
 /-- **The ambient restriction at `X` of a module restricted from a crystal in `𝒪_{X/S}`-modules is
 the `g`-pullback of its ambient restriction at the base**, the isomorphism being the comparison of
 the ambient restrictions. -/
-noncomputable def ambientOverComparisonIso
-    {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M) :
-    (SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B) ⋙
-          SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X)).obj (M.over B) ≅
-      (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).obj (M.over B) :=
-  haveI := isIso_ambientOverComparison_app_over B X hM
-  asIso ((ambientOverComparison B X).app (M.over B))
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso
+    {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B) ⋙
+          SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).obj (M.over B) ≅
+      (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).obj (M.over B) :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_ambientOverComparison_app_over B X hM
+  asIso ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app (M.over B))
 
 /-- The isomorphism of ambient restrictions at a crystal is the comparison of the ambient
 restrictions. -/
 @[simp]
-theorem ambientOverComparisonIso_hom
-    {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M) :
-    (ambientOverComparisonIso B X hM).hom = (ambientOverComparison B X).app (M.over B) := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso_hom
+    {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso B X hM).hom = (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app (M.over B) := rfl
 
 /-- **The comparison of the ambient restrictions is compatible with every morphism of sheaves of
 modules on the localised crystalline site**: the ambient restriction at `X` of a morphism, read
@@ -656,43 +656,43 @@ through the comparison, is the `g`-pullback of its ambient restriction at the ba
 the two maps `a` and `b` of a presentation this says that their ambient restrictions at `X` are
 the `g`-pullbacks of their ambient restrictions at the base, which is what the step (2) ⇒ (1) of
 [Stacks, Tag 07IT] needs. -/
-theorem ambientOverComparison_naturality
-    {Z Z' : SheafOfModules.{u} ((crystallineStructureSheaf S).over B)} (φ : Z ⟶ Z') :
-    (SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X)).map
-          ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).map φ) ≫
-        (ambientOverComparison B X).app Z' =
-      (ambientOverComparison B X).app Z ≫
-        (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).map φ :=
-  (ambientOverComparison B X).naturality φ
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_naturality
+    {Z Z' : SheafOfModules.{u} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)} (φ : Z ⟶ Z') :
+    (SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map
+          ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).map φ) ≫
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app Z' =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).app Z ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map φ :=
+  (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison B X).naturality φ
 
 /-- **The isomorphisms of ambient restrictions at two crystals intertwine the ambient restriction
 at `X` of a morphism with the `g`-pullback of its ambient restriction at the base.**  This is
 `Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_naturality` at a morphism
 of restrictions of crystals. -/
-theorem ambientOverComparisonIso_hom_comp_pushforward_map
-    {M M' : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M)
-    (hM' : IsSheafCrystal M') (φ : M.over B ⟶ M'.over B) :
-    (ambientOverComparisonIso B X hM).hom ≫
-        (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).map φ =
-      (SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X)).map
-          ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).map φ) ≫
-        (ambientOverComparisonIso B X hM').hom :=
-  (ambientOverComparison_naturality B X φ).symm
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso_hom_comp_pushforward_map
+    {M M' : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
+    (hM' : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M') (φ : M.over B ⟶ M'.over B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso B X hM).hom ≫
+        (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map φ =
+      (SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map
+          ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).map φ) ≫
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso B X hM').hom :=
+  (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparison_naturality B X φ).symm
 
 /-- **The ambient restriction at `X` of a morphism of restrictions of crystals is the
 `g`-pullback of its ambient restriction at the base**, conjugated by the comparisons of the
 ambient restrictions. -/
-theorem pushforward_ambientOverStructureHom_map_over_eq
-    {M M' : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsSheafCrystal M)
-    (hM' : IsSheafCrystal M') (φ : M.over B ⟶ M'.over B) :
-    (SheafOfModules.pushforward.{u} (ambientOverStructureHom B X)).map φ =
-      (ambientOverComparisonIso B X hM).inv ≫
-        (SheafOfModules.pullback.{u} (ambientOpensOverRingHom B X)).map
-            ((SheafOfModules.pushforward.{u} (ambientOverSelfStructureHom B)).map φ) ≫
-          (ambientOverComparisonIso B X hM').hom := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.pushforward_ambientOverStructureHom_map_over_eq
+    {M M' : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
+    (hM' : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M') (φ : M.over B ⟶ M'.over B) :
+    (SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map φ =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso B X hM).inv ≫
+        (SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOpensOverRingHom B X)).map
+            ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverSelfStructureHom B)).map φ) ≫
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso B X hM').hom := by
   refine Eq.symm ?_
   rw [Iso.inv_comp_eq]
-  exact (ambientOverComparisonIso_hom_comp_pushforward_map B X hM hM' φ).symm
+  exact (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverComparisonIso_hom_comp_pushforward_map B X hM hM' φ).symm
 
 end Thickening
 

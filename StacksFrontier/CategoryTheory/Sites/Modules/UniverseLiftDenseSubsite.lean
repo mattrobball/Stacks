@@ -46,10 +46,10 @@ namespace AlgebraicGeometry.RingedSite
 
 /-- **A ringed site with its structure rings raised to the universe `max r z`**: the same site,
 with structure sheaf `U ↦ ULift (O_X(U))`. -/
-noncomputable abbrev uliftRing (X : RingedSite.{u, v, r}) : RingedSite.{u, v, max r z} where
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.uliftRing (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, r}) : Stacks.AlgebraicGeometry.RingedSite.{u, v, max r z} where
   C := X.C
   J := X.J
-  O := ⟨X.O.obj ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{r, z},
+  O := ⟨X.O.obj ⋙ Stacks.AlgebraicGeometry.SheafOfModules.commRingCatULift.{r, z},
     Stacks.UniverseLift.isSheaf_comp_commRingCatULift _ X.O.property⟩
 
 end AlgebraicGeometry.RingedSite
@@ -78,9 +78,9 @@ theorem isUniversalArrow_functor_obj_map_iff_of_refl
     (T : RingTransport (CategoryTheory.Equivalence.refl : C ≌ C) R₁ R₂)
     (M : PresheafOfModules.{m} R₁)
     {U V : Cᵒᵖ} (a : V ⟶ U) :
-    (ModuleCat.restrictScalars.{m} (R₂.map a).hom).IsUniversalArrow
-        ((T.functor.obj M).map a) ↔
-      (ModuleCat.restrictScalars.{m} (R₁.map a).hom).IsUniversalArrow (M.map a) := by
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{m} (R₂.map a).hom)
+        ((T.functor.obj M).map a)) ↔
+      (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{m} (R₁.map a).hom) (M.map a)) := by
   refine ⟨fun h => ?_, T.isUniversalArrow_functor_obj_map M a⟩
   have h' := T.symm.isUniversalArrow_functor_obj_map (T.functor.obj M) a h
   let i := (T.unitIso.app M).symm
@@ -93,7 +93,7 @@ section Comparison
 
 open Stacks.DenseSubsiteModules _root_.AlgebraicGeometry.RingedSite
 
-variable (X : _root_.AlgebraicGeometry.RingedSite.{u, v, r}) {C₀ : Type u₁} [Category.{v₁} C₀]
+variable (X : AlgebraicGeometry.RingedSite.{u, v, r}) {C₀ : Type u₁} [Category.{v₁} C₀]
   (J₀ : GrothendieckTopology C₀) (ι : C₀ ⥤ X.C) [ι.IsDenseSubsite J₀ X.J]
   [(ι.sheafPushforwardContinuous AddCommGrpCat.{max r z} J₀ X.J).IsEquivalence]
 
@@ -113,13 +113,13 @@ noncomputable def moduleRestrictionEquivalenceULift :
         (ringRestriction J₀ X.J ι (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   ((uliftRingTransport.{z} X.O.obj).sheafEquivalence
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (R' := (Stacks.SheafOfModules.Tensor.ringSheaf (uliftRing.{z} X).O))).trans
+      (R' := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.uliftRing.{z} X).O))).trans
     ((moduleRestrictionEquivalence.{max r z} J₀ X.J ι
-        (Stacks.SheafOfModules.Tensor.ringSheaf (uliftRing.{z} X).O)).trans
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.uliftRing.{z} X).O)).trans
       ((uliftRingTransport.{z} (ι.op ⋙ X.O.obj)).sheafEquivalence
         (R := ringRestriction J₀ X.J ι (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (R' := ringRestriction J₀ X.J ι
-          (Stacks.SheafOfModules.Tensor.ringSheaf (uliftRing.{z} X).O))).symm)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.uliftRing.{z} X).O))).symm)
 
 /-- The functor of `Stacks.UniverseLift.moduleRestrictionEquivalenceULift` is additive. -/
 instance moduleRestrictionEquivalenceULift_functor_additive :
@@ -132,9 +132,9 @@ theorem isCartesianPresheaf_moduleRestrictionEquivalenceULift_iff
     (G : SheafOfModules.{max r z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     IsCartesianPresheaf ((moduleRestrictionEquivalenceULift.{z} X J₀ ι).functor.obj G).val ↔
       ∀ ⦃U V : C₀ᵒᵖ⦄ (a : V ⟶ U),
-        (ModuleCat.restrictScalars.{max r z}
-          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (ι.op.map a)).hom).IsUniversalArrow
-            (G.val.map (ι.op.map a)) := by
+        (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max r z}
+          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map (ι.op.map a)).hom)
+            (G.val.map (ι.op.map a))) := by
   refine ((uliftRingTransport.{z} (ι.op ⋙ X.O.obj)).symm.isCartesianPresheaf_functor_obj_iff
     _).trans ?_
   refine forall_congr' fun U => forall_congr' fun V => forall_congr' fun a => ?_

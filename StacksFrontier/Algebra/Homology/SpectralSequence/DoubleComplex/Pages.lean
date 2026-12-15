@@ -18,11 +18,13 @@ identifications and the differentials, with their signs.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -110,7 +112,7 @@ private lemma ι_total_d_totalSummandπ_of_ne (a b n i' j' : ℤ) (hab : a + b =
 /-- The component `K^{p,q} ⟶ K^{p,q+1}` of the differential of `Tot` on `F_I^p` is `(-1)^p d_2`. -/
 private lemma totalProjector₁_d_totalSummandπ (p q n n' : ℤ) (h : p + q = n)
     (h' : p + (q + 1) = n') :
-    K.totalProjector (fun a (_ : ℤ) => p ≤ a) n ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
+    (totalProjector K (fun a (_ : ℤ) => p ≤ a) n) ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
         totalSummandπ p (q + 1) n' h' =
       totalSummandπ p q n h ≫ (p.negOnePow • (K.X p).d q (q + 1)) := by
   subst h
@@ -132,7 +134,7 @@ private lemma totalProjector₁_d_totalSummandπ (p q n n' : ℤ) (h : p + q = n
 /-- The component `K^{q,p} ⟶ K^{q+1,p}` of the differential of `Tot` on `F_{II}^p` is `d_1`. -/
 private lemma totalProjector₂_d_totalSummandπ (p q n n' : ℤ) (h : q + p = n)
     (h' : q + 1 + p = n') :
-    K.totalProjector (fun (_ : ℤ) b => p ≤ b) n ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
+    (totalProjector K (fun (_ : ℤ) b => p ≤ b) n) ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
         totalSummandπ (q + 1) p n' h' =
       totalSummandπ q p n h ≫ (K.d q (q + 1)).f p := by
   obtain rfl : n = p + q := by omega
@@ -167,7 +169,7 @@ abbrev row (p : ℤ) : CochainComplex C ℤ where
     rw [← HomologicalComplex.comp_f, K.d_comp_d, HomologicalComplex.zero_f]
 
 /-- The morphism of rows `K^{•,p} ⟶ K^{•,p'}` given by `d_2`. -/
-abbrev rowMap (p p' : ℤ) : K.row p ⟶ K.row p' where
+abbrev rowMap (p p' : ℤ) : (HomologicalComplex₂.row K p) ⟶ (HomologicalComplex₂.row K p') where
   f q := (K.X q).d p p'
   comm' q q' _ := ((K.d q q').comm p p').symm
 
@@ -179,8 +181,8 @@ section Cycles
 variable {K}
 
 lemma stepSubobject_factors_ιTotal (w : ℤ → ℤ → ℤ) (p i j n : ℤ) (hij : i + j = n)
-    (hp : p ≤ w i j) : (K.stepSubobject w p n).Factors (K.ιTotal (ComplexShape.up ℤ) i j n hij) :=
-  Subobject.factors_of_le _ (K.imageSubobject_ιTotal_le_totalProjector _ i j n hij hp)
+    (hp : p ≤ w i j) : ((stepSubobject K w p n)).Factors (K.ιTotal (ComplexShape.up ℤ) i j n hij) :=
+  Subobject.factors_of_le _ ((imageSubobject_ιTotal_le_totalProjector (K := K) _ i j n hij hp))
     (by simpa using imageSubobject_factors_comp_self (K.ιTotal (ComplexShape.up ℤ) i j n hij) (𝟙 _))
 
 /-- The differential of `Tot` on a cycle of the column `K^{p,•}`. -/
@@ -197,14 +199,14 @@ private lemma iCycles_ιTotal_d (p q n' : ℤ) (h : p + 1 + q = n') :
 
 /-- The differential of `Tot` on a cycle of the row `K^{•,p}`. -/
 lemma iCycles_row_ιTotal_d (p q n' : ℤ) (h : q + (p + 1) = n') :
-    (K.row p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (by dsimp; omega) ≫
+    ((HomologicalComplex₂.row K p)).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (by dsimp; omega) ≫
         (K.total (ComplexShape.up ℤ)).d (p + q) n' =
-      (q.negOnePow • HomologicalComplex.cyclesMap (K.rowMap p (p + 1)) q) ≫
-        (K.row (p + 1)).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q (p + 1) n' h := by
+      (q.negOnePow • HomologicalComplex.cyclesMap ((HomologicalComplex₂.rowMap K p (p + 1))) q) ≫
+        ((HomologicalComplex₂.row K (p + 1))).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q (p + 1) n' h := by
   obtain rfl : n' = p + q + 1 := by omega
   rw [ι_total_d, Preadditive.comp_add,
-    ← Category.assoc ((K.row p).iCycles q) ((K.d q (q + 1)).f p),
-    (K.row p).iCycles_d, zero_comp, zero_add, Linear.comp_units_smul,
+    ← Category.assoc (((HomologicalComplex₂.row K p)).iCycles q) ((K.d q (q + 1)).f p),
+    ((HomologicalComplex₂.row K p)).iCycles_d, zero_comp, zero_add, Linear.comp_units_smul,
     Linear.units_smul_comp, ← Category.assoc, ← Category.assoc,
     HomologicalComplex.cyclesMap_i]
 
@@ -253,7 +255,7 @@ private lemma zeroPage_d (p q q' n n' : ℤ) (hn : n = p + q) (hq' : q' = q + 1)
     (i j i' j' : ℤ) (hij : i + j = n) (hp : w i j = p)
     (hw : ∀ a b, a + b = n → w a b = p → a = i) (hij' : i' + j' = n') (hp' : w i' j' = p)
     (hw' : ∀ a b, a + b = n' → w a b = p → a = i') (d : (K.X i).X j ⟶ (K.X i').X j')
-    (hd : K.totalProjector (fun a b => p ≤ w a b) n ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
+    (hd : (totalProjector K (fun a b => p ≤ w a b) n) ≫ (K.total (ComplexShape.up ℤ)).d n n' ≫
       totalSummandπ i' j' n' hij' = totalSummandπ i j n hij ≫ d) :
     (E.page 0 le_rfl).d (p, q) (p, q') ≫
         (e 0 p q' n' le_rfl hn' ≪≫ zeroPageObjectIso K w h₁ h₂ p n' i' j' hij' hp' hw').hom =
@@ -262,7 +264,7 @@ private lemma zeroPage_d (p q q' n n' : ℤ) (hn : n = p + q) (hq' : q' = q + 1)
   have hA : Subobject.mk
       (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ)) (stepSubobject K w) 0 p
           n).arrow =
-      imageSubobject (K.totalProjector (fun a b => p ≤ w a b) n) := by
+      imageSubobject ((totalProjector K (fun a b => p ≤ w a b) n)) := by
     rw [Subobject.mk_arrow, cycles_zero_stepSubobject K w h₁ h₂]
   rw [Iso.trans_hom, Iso.trans_hom, ← cancel_epi (e 0 p q n le_rfl hn).inv,
     ← cancel_epi (cokernel.π _), ← cancel_epi (imageRetraction _ _ hA)]
@@ -297,7 +299,7 @@ lemma exists_iso_onePage (p : ℤ) (L : CochainComplex C ℤ) (s : ℤˣ)
       ∀ q, c q ≫ cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫
         (e 1 p q (p + q) zero_le_one rfl).inv ≫ (β q).hom = L.homologyπ q := by
   choose ψ hψ using fun q => CochainComplex.exists_iso_homology_page_of_mem_cycles
-    (K.totalFiltration w h₁ h₂) (stepSubobject K w) (stepSubobject_eq K w h₁ h₂) _
+    ((totalFiltration K w h₁ h₂)) (stepSubobject K w) (stepSubobject_eq K w h₁ h₂) _
     (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) E e
     (fun r p q n hr hn => hδ r p q n hr hn _ _ _ rfl rfl rfl) 0 1 p q (p + q) le_rfl rfl rfl
   have hφ : ∀ q : ℤ, (p, q) + ((0 : ℤ), 1 - 0) = (p, q + 1) :=
@@ -491,7 +493,7 @@ variable {K}
 filtration for `r ≤ 1`. -/
 private noncomputable def columnCycles (r p q : ℤ) (hr : r ≤ 1) :
     (K.X p).cycles q ⟶ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) r p (p + q) : C) :=
+      ((stepSubobject K) fun i (_ : ℤ) => i) r p (p + q) : C) :=
   Subobject.factorThru _ ((K.X p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) p q (p + q) rfl) (by
     rw [FilteredComplexSpectralSequence.cycles, Subobject.inf_factors, pullback_factors_iff]
     refine ⟨Subobject.factors_of_factors_right _
@@ -503,7 +505,7 @@ private noncomputable def columnCycles (r p q : ℤ) (hr : r ≤ 1) :
 @[reassoc]
 private lemma columnCycles_arrow (r p q : ℤ) (hr : r ≤ 1) :
     columnCycles r p q hr ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) r p (p + q)).arrow =
+      ((stepSubobject K) fun i (_ : ℤ) => i) r p (p + q)).arrow =
       (K.X p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) p q (p + q) rfl :=
   Subobject.factorThru_arrow _ _ _
 
@@ -528,7 +530,7 @@ class of a column cycle on `'E_1`, the induced map on `'E_2`), is
 `exists_iso_pages_totalFiltration₁_canonical`. -/
 public theorem exists_iso_pages_totalFiltration₁
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₁.filtration.ι.app (op p)).f n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₁ K).filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hZ : ∀ r p n : ℤ, Z r p n = F p n ⊓
       (Subobject.pullback ((K.total (ComplexShape.up ℤ)).d n (n + 1))).obj (F (p + r) (n + 1)))
@@ -561,30 +563,30 @@ public theorem exists_iso_pages_totalFiltration₁
     fun i _ => by dsimp only; omega
   have h₂ : ∀ i j : ℤ, (fun i (_ : ℤ) => i) i j ≤ (fun i (_ : ℤ) => i) i (j + 1) :=
     fun _ _ => le_rfl
-  have hF' : F = K.stepSubobject fun i (_ : ℤ) => i := by
+  have hF' : F = (stepSubobject K) fun i (_ : ℤ) => i := by
     funext p n
-    rw [hF, K.mk_totalFiltration_ι_f]
+    rw [hF, (mk_totalFiltration_ι_f K)]
   subst hF'
   have hZ' : Z = FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) := by
+      ((stepSubobject K) fun i (_ : ℤ) => i) := by
     funext r p n
     rw [hZ, FilteredComplexSpectralSequence.cycles]
   subst hZ'
   have hD' : D = FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) := by
+      ((stepSubobject K) fun i (_ : ℤ) => i) := by
     funext r p n
     rw [hD, FilteredComplexSpectralSequence.boundaries]
   subst hD'
   have hδ' : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
       (hq' : q' = q - r + 1) (hn' : n' = n + 1),
       ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p n : C) ⟶
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p n : C) ⟶
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p' n' : C),
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p' n' : C),
         δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p' n').arrow =
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p' n').arrow =
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p n).arrow ≫
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p n).arrow ≫
             (K.total (ComplexShape.up ℤ)).d n n' ∧
         cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
             (E.page r hr).d (p, q) (p', q') =
@@ -595,7 +597,7 @@ public theorem exists_iso_pages_totalFiltration₁
   -- the zeroth page
   let α : ∀ p q : ℤ, (E.page 0 le_rfl).X (p, q) ≅ (K.X p).X q := fun p q =>
     e 0 p q (p + q) le_rfl rfl ≪≫
-      K.zeroPageObjectIso _ h₁ h₂ p (p + q) p q rfl rfl fun _ _ _ ha => ha
+      (zeroPageObjectIso K _ h₁ h₂ p (p + q) p q rfl rfl) fun _ _ _ ha => ha
   have hα : ∀ p q q' : ℤ, q' = q + 1 → (E.page 0 le_rfl).d (p, q) (p, q') ≫ (α p q').hom =
       (α p q).hom ≫ (p.negOnePow • (K.X p).d q q') := by
     rintro p q _ rfl
@@ -639,21 +641,21 @@ variable (E : CohomologicalSpectralSequence C 0)
   (e : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
     cokernel (Subobject.ofLE _ _ (inf_le_right :
       FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p n ⊓
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p n ⊓
         FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p n ≤
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p n ≤
       FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-        (K.stepSubobject fun i (_ : ℤ) => i) r p n)))
+        ((stepSubobject K) fun i (_ : ℤ) => i) r p n)))
   (hδ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
     (hq' : q' = q - r + 1) (hn' : n' = n + 1),
     ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-        (K.stepSubobject fun i (_ : ℤ) => i) r p n : C) ⟶
+        ((stepSubobject K) fun i (_ : ℤ) => i) r p n : C) ⟶
         (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p' n' : C),
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p' n' : C),
       δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p' n').arrow =
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p' n').arrow =
         (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p n).arrow ≫
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p n).arrow ≫
           (K.total (ComplexShape.up ℤ)).d n n' ∧
       cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
           (E.page r hr).d (p, q) (p', q') =
@@ -666,8 +668,8 @@ zeroth page of the spectral sequence of the first filtration, induced by the pro
 noncomputable def isoZeroPageTotalFiltration₁ (p q : ℤ) :
     (E.page 0 le_rfl).X (p, q) ≅ (K.X p).X q :=
   e 0 p q (p + q) le_rfl rfl ≪≫
-    K.zeroPageObjectIso (fun i (_ : ℤ) => i) (fun _ _ => Int.le_add_one le_rfl)
-      (fun _ _ => le_rfl) p (p + q) p q rfl rfl fun _ _ _ ha => ha
+    (zeroPageObjectIso K (fun i (_ : ℤ) => i) (fun _ _ => Int.le_add_one le_rfl)
+      (fun _ _ => le_rfl) p (p + q) p q rfl rfl) fun _ _ _ ha => ha
 
 /-- **`isoZeroPageTotalFiltration₁` is the summand projection.** On an element of
 `Z_0^{p,q} = F_I^p Tot^{p+q}`, the identification `'E_0^{p,q} = K^{p,q}` is the projection onto
@@ -676,7 +678,7 @@ lemma π_isoZeroPageTotalFiltration₁_hom (p q : ℤ) :
     cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e 0 p q (p + q) le_rfl rfl).inv ≫
         (isoZeroPageTotalFiltration₁ K E e p q).hom =
       (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) 0 p (p + q)).arrow ≫
+          ((stepSubobject K) fun i (_ : ℤ) => i) 0 p (p + q)).arrow ≫
         totalSummandπ p q (p + q) rfl := by
   rw [isoZeroPageTotalFiltration₁, Iso.trans_hom, Iso.inv_hom_id_assoc, π_zeroPageObjectIso_hom]
 
@@ -706,9 +708,9 @@ element of `Z_1^{p,q} ⊆ Tot^{p+q}`, to the class of `z`. -/
 lemma exists_iso_onePage_totalFiltration₁ (p : ℤ) :
     ∃ β : ∀ q, (E.page 1 zero_le_one).X (p, q) ≅ (K.X p).homology q,
       ∀ (q : ℤ) (c : (K.X p).cycles q ⟶ (FilteredComplexSpectralSequence.cycles
-          (K.total (ComplexShape.up ℤ)) (K.stepSubobject fun i (_ : ℤ) => i) 1 p (p + q) : C)),
+          (K.total (ComplexShape.up ℤ)) ((stepSubobject K) fun i (_ : ℤ) => i) 1 p (p + q) : C)),
         c ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) 1 p (p + q)).arrow =
+            ((stepSubobject K) fun i (_ : ℤ) => i) 1 p (p + q)).arrow =
           (K.X p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) p q (p + q) rfl →
         c ≫ cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫
           (e 1 p q (p + q) zero_le_one rfl).inv ≫ (β q).hom = (K.X p).homologyπ q := by
@@ -735,9 +737,9 @@ column `K^{p,•}`, read as an element of `Z_1^{p,q}`, to the class of `z`. The 
 left is an epimorphism, so this property determines `isoOnePageTotalFiltration₁` uniquely. -/
 lemma isoOnePageTotalFiltration₁_spec (p q : ℤ)
     (c : (K.X p).cycles q ⟶ (FilteredComplexSpectralSequence.cycles
-      (K.total (ComplexShape.up ℤ)) (K.stepSubobject fun i (_ : ℤ) => i) 1 p (p + q) : C))
+      (K.total (ComplexShape.up ℤ)) ((stepSubobject K) fun i (_ : ℤ) => i) 1 p (p + q) : C))
     (hc : c ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-        (K.stepSubobject fun i (_ : ℤ) => i) 1 p (p + q)).arrow =
+        ((stepSubobject K) fun i (_ : ℤ) => i) 1 p (p + q)).arrow =
       (K.X p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) p q (p + q) rfl) :
     c ≫ cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫
         (e 1 p q (p + q) zero_le_one rfl).inv ≫ (isoOnePageTotalFiltration₁ K E e hδ p q).hom =
@@ -812,7 +814,7 @@ filtration containing the summands of weight `≥ p` is `isLeast_totalFiltration
 @[stacks 0130 "(1), (3) and (5), with the canonical identifications"]
 public theorem exists_iso_pages_totalFiltration₁_canonical
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₁.filtration.ι.app (op p)).f n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₁ K).filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hZ : ∀ r p n : ℤ, Z r p n = F p n ⊓
       (Subobject.pullback ((K.total (ComplexShape.up ℤ)).d n (n + 1))).obj (F (p + r) (n + 1)))
@@ -861,30 +863,30 @@ public theorem exists_iso_pages_totalFiltration₁_canonical
                 ((E.page 1 zero_le_one).iCycles (p, q) ≫ (β p q).hom) (p + 1) (by simp) hc ≫
               (((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) q).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K).homologyπ p := by
-  have hF' : F = K.stepSubobject fun i (_ : ℤ) => i := by
+  have hF' : F = (stepSubobject K) fun i (_ : ℤ) => i := by
     funext p n
-    rw [hF, K.mk_totalFiltration_ι_f]
+    rw [hF, (mk_totalFiltration_ι_f K)]
   subst hF'
   have hZ' : Z = FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) := by
+      ((stepSubobject K) fun i (_ : ℤ) => i) := by
     funext r p n
     rw [hZ, FilteredComplexSpectralSequence.cycles]
   subst hZ'
   have hD' : D = FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun i (_ : ℤ) => i) := by
+      ((stepSubobject K) fun i (_ : ℤ) => i) := by
     funext r p n
     rw [hD, FilteredComplexSpectralSequence.boundaries]
   subst hD'
   have hδ' : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
       (hq' : q' = q - r + 1) (hn' : n' = n + 1),
       ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun i (_ : ℤ) => i) r p n : C) ⟶
+          ((stepSubobject K) fun i (_ : ℤ) => i) r p n : C) ⟶
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p' n' : C),
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p' n' : C),
         δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p' n').arrow =
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p' n').arrow =
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun i (_ : ℤ) => i) r p n).arrow ≫
+            ((stepSubobject K) fun i (_ : ℤ) => i) r p n).arrow ≫
             (K.total (ComplexShape.up ℤ)).d n n' ∧
         cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
             (E.page r hr).d (p, q) (p', q') =
@@ -909,9 +911,9 @@ variable {K}
 /-- A cycle of the row `K^{•,p}` in degree `q`, as an element of `Z_r^{p,q}` of the second
 filtration for `r ≤ 1`. -/
 noncomputable def rowCycles (r p q : ℤ) (hr : r ≤ 1) :
-    (K.row p).cycles q ⟶ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) r p (p + q) : C) :=
-  Subobject.factorThru _ ((K.row p).iCycles q ≫
+    ((HomologicalComplex₂.row K p)).cycles q ⟶ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
+      ((stepSubobject K) fun (_ : ℤ) j => j) r p (p + q) : C) :=
+  Subobject.factorThru _ (((HomologicalComplex₂.row K p)).iCycles q ≫
     K.ιTotal (ComplexShape.up ℤ) q p (p + q) (by dsimp; omega)) (by
     rw [FilteredComplexSpectralSequence.cycles, Subobject.inf_factors, pullback_factors_iff]
     refine ⟨Subobject.factors_of_factors_right _
@@ -923,20 +925,20 @@ noncomputable def rowCycles (r p q : ℤ) (hr : r ≤ 1) :
 @[reassoc]
 lemma rowCycles_arrow (r p q : ℤ) (hr : r ≤ 1) :
     rowCycles r p q hr ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) r p (p + q)).arrow =
-      (K.row p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (by dsimp; omega) :=
+      ((stepSubobject K) fun (_ : ℤ) j => j) r p (p + q)).arrow =
+      ((HomologicalComplex₂.row K p)).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (by dsimp; omega) :=
   Subobject.factorThru_arrow _ _ _
 
 /-- The cohomology of the row `K^{•,p}` in degree `q` is the `p`-th term of `H^q_I(K^{•,•})`. -/
 noncomputable def rowHomologyIso (p q : ℤ) :
-    (K.row p).homology q ≅ (K.homology q).X p :=
+    ((HomologicalComplex₂.row K p)).homology q ≅ (K.homology q).X p :=
   (K.sc q).mapHomologyIso (HomologicalComplex.eval C (ComplexShape.up ℤ) p)
 
 omit [K.HasTotal (ComplexShape.up ℤ)] in
 /-- The map on the cohomology of the rows induced by `d_2` is the differential of the complex
 `H^q_I(K^{•,•})`. -/
 private lemma homologyMap_rowMap (p p' q : ℤ) :
-    HomologicalComplex.homologyMap (K.rowMap p p') q ≫ (rowHomologyIso p' q).hom =
+    HomologicalComplex.homologyMap ((HomologicalComplex₂.rowMap K p p')) q ≫ (rowHomologyIso p' q).hom =
       (rowHomologyIso p q).hom ≫ (K.homology q).d p p' :=
   (congrArg (· ≫ _) (ShortComplex.homologyMap_mapNatTrans (K.sc q)
       (HomologicalComplex.dNatTrans C (ComplexShape.up ℤ) p p'))).trans
@@ -957,21 +959,21 @@ variable (E : CohomologicalSpectralSequence C 0)
   (e : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
     cokernel (Subobject.ofLE _ _ (inf_le_right :
       FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p n ⊓
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p n ⊓
         FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p n ≤
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p n ≤
       FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-        (K.stepSubobject fun (_ : ℤ) j => j) r p n)))
+        ((stepSubobject K) fun (_ : ℤ) j => j) r p n)))
   (hδ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
     (hq' : q' = q - r + 1) (hn' : n' = n + 1),
     ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-        (K.stepSubobject fun (_ : ℤ) j => j) r p n : C) ⟶
+        ((stepSubobject K) fun (_ : ℤ) j => j) r p n : C) ⟶
         (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p' n' : C),
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p' n' : C),
       δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p' n').arrow =
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p' n').arrow =
         (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p n).arrow ≫
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p n).arrow ≫
           (K.total (ComplexShape.up ℤ)).d n n' ∧
       cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
           (E.page r hr).d (p, q) (p', q') =
@@ -983,15 +985,15 @@ zeroth page of the spectral sequence of the second filtration. -/
 noncomputable def isoZeroPageTotalFiltration₂ (p q : ℤ) :
     (E.page 0 le_rfl).X (p, q) ≅ (K.X q).X p :=
   e 0 p q (p + q) le_rfl rfl ≪≫
-    K.zeroPageObjectIso (fun (_ : ℤ) j => j) (fun _ _ => le_rfl)
-      (fun _ _ => Int.le_add_one le_rfl) p (p + q) q p (Int.add_comm q p) rfl
+    (zeroPageObjectIso K (fun (_ : ℤ) j => j) (fun _ _ => le_rfl)
+      (fun _ _ => Int.le_add_one le_rfl) p (p + q) q p (Int.add_comm q p) rfl)
       fun _ _ _ _ => by omega
 
 /-- `isoZeroPageTotalFiltration₂` unfolded. -/
 lemma isoZeroPageTotalFiltration₂_eq (p q : ℤ) :
     isoZeroPageTotalFiltration₂ K E e p q = e 0 p q (p + q) le_rfl rfl ≪≫
-      K.zeroPageObjectIso (fun (_ : ℤ) j => j) (fun _ _ => le_rfl)
-        (fun _ _ => Int.le_add_one le_rfl) p (p + q) q p (Int.add_comm q p) rfl
+      (zeroPageObjectIso K (fun (_ : ℤ) j => j) (fun _ _ => le_rfl)
+        (fun _ _ => Int.le_add_one le_rfl) p (p + q) q p (Int.add_comm q p) rfl)
         fun _ _ _ _ => by omega :=
   rfl
 
@@ -1008,7 +1010,7 @@ lemma isoZeroPageTotalFiltration₂_hom_d (p q q' : ℤ) (hq' : q' = q + 1) :
     (totalProjector₂_d_totalSummandπ p q (p + q) (p + (q + 1)) _ _)
 
 /-- The identification of the line `q ↦ ''E_0^{p,q}` with the row `K^{•,p}`. -/
-noncomputable def rowZeroPageIso (p : ℤ) : ∀ q, (E.page 0 le_rfl).X (p, q) ≅ (K.row p).X q :=
+noncomputable def rowZeroPageIso (p : ℤ) : ∀ q, (E.page 0 le_rfl).X (p, q) ≅ ((HomologicalComplex₂.row K p)).X q :=
   fun q => isoZeroPageTotalFiltration₂ K E e p q
 
 include hδ in
@@ -1016,7 +1018,7 @@ include hδ in
 differentials, with no sign. -/
 lemma rowZeroPageIso_hom_d (p : ℤ) : ∀ q q', q' = q + 1 →
     (E.page 0 le_rfl).d (p, q) (p, q') ≫ (rowZeroPageIso K E e p q').hom =
-      (rowZeroPageIso K E e p q).hom ≫ ((1 : ℤˣ) • (K.row p).d q q') := fun q q' hq' => by
+      (rowZeroPageIso K E e p q).hom ≫ ((1 : ℤˣ) • ((HomologicalComplex₂.row K p)).d q q') := fun q q' hq' => by
   rw [one_smul]
   exact isoZeroPageTotalFiltration₂_hom_d K E e hδ p q q' hq'
 
@@ -1024,7 +1026,7 @@ lemma rowZeroPageIso_hom_d (p : ℤ) : ∀ q q', q' = q + 1 →
 `isoZeroPageTotalFiltration₂`, is that cycle. -/
 lemma rowCycles_rowZeroPageIso (p : ℤ) : ∀ q, rowCycles 0 p q zero_le_one ≫
     cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e 0 p q (p + q) le_rfl rfl).inv ≫
-      (rowZeroPageIso K E e p q).hom = (K.row p).iCycles q := fun q => by
+      (rowZeroPageIso K E e p q).hom = ((HomologicalComplex₂.row K p)).iCycles q := fun q => by
   rw [rowZeroPageIso, isoZeroPageTotalFiltration₂_eq, Iso.trans_hom, Iso.inv_hom_id_assoc,
     π_zeroPageObjectIso_hom, rowCycles_arrow_assoc, ι_totalSummandπ, Category.comp_id]
 
@@ -1032,19 +1034,19 @@ lemma rowCycles_rowZeroPageIso (p : ℤ) : ∀ q, rowCycles 0 p q zero_le_one �
 element of `Z_1^{p,q}`, have the same image in `Tot^{p+q}`. -/
 lemma rowCycles_arrow_eq (p : ℤ) : ∀ q : ℤ, rowCycles 0 p q zero_le_one ≫
     (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) 0 p (p + q)).arrow =
+      ((stepSubobject K) fun (_ : ℤ) j => j) 0 p (p + q)).arrow =
       rowCycles 1 p q le_rfl ≫
         (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) 1 p (p + q)).arrow := fun q => by
+          ((stepSubobject K) fun (_ : ℤ) j => j) 1 p (p + q)).arrow := fun q => by
   rw [rowCycles_arrow, rowCycles_arrow]
 
 include hδ in
 /-- **Stacks 0130 (4), as a construction, on the row.** The identification
 `''E_1^{p,q} = H^q(K^{•,p})` of the first page; it is pinned down by `isoOnePageRow_spec`. -/
 noncomputable def isoOnePageRow (p q : ℤ) :
-    (E.page 1 zero_le_one).X (p, q) ≅ (K.row p).homology q :=
+    (E.page 1 zero_le_one).X (p, q) ≅ ((HomologicalComplex₂.row K p)).homology q :=
   isoOnePage K (fun (_ : ℤ) j => j) (fun _ _ => le_rfl) (fun _ _ => Int.le_add_one le_rfl) E e hδ p
-    (K.row p) 1 (rowZeroPageIso K E e p) (rowZeroPageIso_hom_d K E e hδ p)
+    ((HomologicalComplex₂.row K p)) 1 (rowZeroPageIso K E e p) (rowZeroPageIso_hom_d K E e hδ p)
     (fun q => rowCycles 1 p q le_rfl) (fun q => rowCycles 0 p q zero_le_one)
     (rowCycles_arrow_eq K p) (rowCycles_rowZeroPageIso K E e p) q
 
@@ -1054,9 +1056,9 @@ cycle of the row `K^{•,p}`, read in `Z_1^{p,q}`, to the class of that cycle. -
 lemma isoOnePageRow_spec (p q : ℤ) :
     rowCycles 1 p q le_rfl ≫ cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫
         (e 1 p q (p + q) zero_le_one rfl).inv ≫ (isoOnePageRow K E e hδ p q).hom =
-      (K.row p).homologyπ q :=
+      ((HomologicalComplex₂.row K p)).homologyπ q :=
   isoOnePage_spec K (fun (_ : ℤ) j => j) (fun _ _ => le_rfl) (fun _ _ => Int.le_add_one le_rfl) E e
-    hδ p (K.row p) 1 (rowZeroPageIso K E e p) (rowZeroPageIso_hom_d K E e hδ p)
+    hδ p ((HomologicalComplex₂.row K p)) 1 (rowZeroPageIso K E e p) (rowZeroPageIso_hom_d K E e hδ p)
     (fun q => rowCycles 1 p q le_rfl) (fun q => rowCycles 0 p q zero_le_one)
     (rowCycles_arrow_eq K p) (rowCycles_rowZeroPageIso K E e p) q
 
@@ -1082,10 +1084,10 @@ lemma isoOnePageTotalFiltration₂_hom_d (p p' q : ℤ) (hp' : p' = p + 1) :
   subst hp'
   have hβd : (E.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (isoOnePageRow K E e hδ (p + 1) q).hom =
       (isoOnePageRow K E e hδ p q).hom ≫
-        (q.negOnePow • HomologicalComplex.homologyMap (K.rowMap p (p + 1)) q) :=
-    onePage_d K (fun (_ : ℤ) j => j) E e hδ p (p + 1) q rfl ((K.row p).homologyπ q)
-      ((K.row (p + 1)).homologyπ q)
-      (q.negOnePow • HomologicalComplex.cyclesMap (K.rowMap p (p + 1)) q) _
+        (q.negOnePow • HomologicalComplex.homologyMap ((HomologicalComplex₂.rowMap K p (p + 1))) q) :=
+    onePage_d K (fun (_ : ℤ) j => j) E e hδ p (p + 1) q rfl (((HomologicalComplex₂.row K p)).homologyπ q)
+      (((HomologicalComplex₂.row K (p + 1))).homologyπ q)
+      (q.negOnePow • HomologicalComplex.cyclesMap ((HomologicalComplex₂.rowMap K p (p + 1))) q) _
       (by rw [Linear.comp_units_smul, Linear.units_smul_comp,
         HomologicalComplex.homologyπ_naturality])
       (isoOnePageRow K E e hδ p q) (isoOnePageRow K E e hδ (p + 1) q)
@@ -1136,7 +1138,7 @@ lemma π_isoZeroPageTotalFiltration₂_hom (p q : ℤ) :
     cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e 0 p q (p + q) le_rfl rfl).inv ≫
         (isoZeroPageTotalFiltration₂ K E e p q).hom =
       (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) 0 p (p + q)).arrow ≫
+          ((stepSubobject K) fun (_ : ℤ) j => j) 0 p (p + q)).arrow ≫
         totalSummandπ q p (p + q) (Int.add_comm q p) := by
   rw [isoZeroPageTotalFiltration₂_eq, Iso.trans_hom, Iso.inv_hom_id_assoc, π_zeroPageObjectIso_hom]
 
@@ -1146,11 +1148,11 @@ differential is `(-1)^q H^q(d_2^{•,p})`. -/
 lemma isoOnePageRow_hom_d (p p' q : ℤ) (hp' : p' = p + 1) :
     (E.page 1 zero_le_one).d (p, q) (p', q) ≫ (isoOnePageRow K E e hδ p' q).hom =
       (isoOnePageRow K E e hδ p q).hom ≫
-        (q.negOnePow • HomologicalComplex.homologyMap (K.rowMap p p') q) := by
+        (q.negOnePow • HomologicalComplex.homologyMap ((HomologicalComplex₂.rowMap K p p')) q) := by
   subst hp'
-  exact onePage_d K (fun (_ : ℤ) j => j) E e hδ p (p + 1) q rfl ((K.row p).homologyπ q)
-    ((K.row (p + 1)).homologyπ q)
-    (q.negOnePow • HomologicalComplex.cyclesMap (K.rowMap p (p + 1)) q) _
+  exact onePage_d K (fun (_ : ℤ) j => j) E e hδ p (p + 1) q rfl (((HomologicalComplex₂.row K p)).homologyπ q)
+    (((HomologicalComplex₂.row K (p + 1))).homologyπ q)
+    (q.negOnePow • HomologicalComplex.cyclesMap ((HomologicalComplex₂.rowMap K p (p + 1))) q) _
     (by rw [Linear.comp_units_smul, Linear.units_smul_comp,
       HomologicalComplex.homologyπ_naturality])
     (isoOnePageRow K E e hδ p q) (isoOnePageRow K E e hδ (p + 1) q)
@@ -1198,7 +1200,7 @@ filtration containing the summands of weight `≥ p` is `isLeast_totalFiltration
 @[stacks 0130 "(2), (4) and (6), with the canonical identifications"]
 public theorem exists_iso_pages_totalFiltration₂_canonical
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₂.filtration.ι.app (op p)).f n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₂ K).filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hZ : ∀ r p n : ℤ, Z r p n = F p n ⊓
       (Subobject.pullback ((K.total (ComplexShape.up ℤ)).d n (n + 1))).obj (F (p + r) (n + 1)))
@@ -1225,15 +1227,15 @@ public theorem exists_iso_pages_totalFiltration₂_canonical
         (Z 0 p (p + q)).arrow ≫ totalSummandπ q p (p + q) (Int.add_comm q p)) ∧
       ∀ p q : ℤ, (E.page 0 le_rfl).d (p, q) (p, q + 1) ≫ (α p (q + 1)).hom =
         (α p q).hom ≫ (K.d q (q + 1)).f p) ∧
-    ∃ β : ∀ p q : ℤ, (E.page 1 zero_le_one).X (p, q) ≅ (K.row p).homology q,
-      (∀ (p q : ℤ) (c : (K.row p).cycles q ⟶ (Z 1 p (p + q) : C)),
+    ∃ β : ∀ p q : ℤ, (E.page 1 zero_le_one).X (p, q) ≅ ((HomologicalComplex₂.row K p)).homology q,
+      (∀ (p q : ℤ) (c : ((HomologicalComplex₂.row K p)).cycles q ⟶ (Z 1 p (p + q) : C)),
         c ≫ (Z 1 p (p + q)).arrow =
-            (K.row p).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (Int.add_comm q p) →
+            ((HomologicalComplex₂.row K p)).iCycles q ≫ K.ιTotal (ComplexShape.up ℤ) q p (p + q) (Int.add_comm q p) →
           c ≫ cokernel.π (Subobject.ofLE _ _
               (inf_le_right : D 1 p (p + q) ⊓ Z 1 p (p + q) ≤ Z 1 p (p + q))) ≫
-            (e 1 p q (p + q) zero_le_one rfl).inv ≫ (β p q).hom = (K.row p).homologyπ q) ∧
+            (e 1 p q (p + q) zero_le_one rfl).inv ≫ (β p q).hom = ((HomologicalComplex₂.row K p)).homologyπ q) ∧
       (∀ p q : ℤ, (E.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
-        (β p q).hom ≫ (q.negOnePow • HomologicalComplex.homologyMap (K.rowMap p (p + 1)) q)) ∧
+        (β p q).hom ≫ (q.negOnePow • HomologicalComplex.homologyMap ((HomologicalComplex₂.rowMap K p (p + 1))) q)) ∧
       ∃ γ : ∀ p q : ℤ, (E.page 2 zero_le_two).X (p, q) ≅ (K.homology q).homology p,
         ∀ (p q : ℤ) (hc : ((E.page 1 zero_le_one).iCycles (p, q) ≫ (β p q).hom ≫
             (rowHomologyIso (K := K) p q).hom) ≫ (K.homology q).d p (p + 1) = 0),
@@ -1244,30 +1246,30 @@ public theorem exists_iso_pages_totalFiltration₂_canonical
                   (rowHomologyIso (K := K) p q).hom)
                 (p + 1) (by simp) hc ≫
               (K.homology q).homologyπ p := by
-  have hF' : F = K.stepSubobject fun (_ : ℤ) j => j := by
+  have hF' : F = (stepSubobject K) fun (_ : ℤ) j => j := by
     funext p n
-    rw [hF, K.mk_totalFiltration_ι_f]
+    rw [hF, (mk_totalFiltration_ι_f K)]
   subst hF'
   have hZ' : Z = FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) := by
+      ((stepSubobject K) fun (_ : ℤ) j => j) := by
     funext r p n
     rw [hZ, FilteredComplexSpectralSequence.cycles]
   subst hZ'
   have hD' : D = FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) := by
+      ((stepSubobject K) fun (_ : ℤ) j => j) := by
     funext r p n
     rw [hD, FilteredComplexSpectralSequence.boundaries]
   subst hD'
   have hδ' : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
       (hq' : q' = q - r + 1) (hn' : n' = n + 1),
       ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p n : C) ⟶
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p n : C) ⟶
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p' n' : C),
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p' n' : C),
         δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p' n').arrow =
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p' n').arrow =
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p n).arrow ≫
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p n).arrow ≫
             (K.total (ComplexShape.up ℤ)).d n n' ∧
         cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
             (E.page r hr).d (p, q) (p', q') =
@@ -1288,3 +1290,4 @@ public theorem exists_iso_pages_totalFiltration₂_canonical
 end SecondFiltration
 
 end HomologicalComplex₂
+end Stacks

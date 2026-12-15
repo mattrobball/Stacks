@@ -63,9 +63,10 @@ the closed fibre of a proper scheme over a henselian pair.
 * [Stacks Project, Tag 0GS2](https://stacks.math.columbia.edu/tag/0GS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -83,7 +84,7 @@ theorem eq_univ_of_isOpen_of_forall_exists_specializes {α : Type*} [Topological
 Given a cover of `α` by two open sets, `Z` lies in one of them unless they already meet inside
 `Z`; and an open set containing `Z` is everything, so it meets the other one. -/
 theorem connectedSpace_of_isConnected_of_forall_exists_specializes {α : Type*}
-    [TopologicalSpace α] {Z : Set α} (hZ : ∀ x : α, ∃ z ∈ Z, x ⤳ z) (hc : IsConnected Z) :
+    [TopologicalSpace α] {Z : Set α} (hZ : ∀ x : α, ∃ z ∈ Z, x ⤳ z) (hc : _root_.IsConnected Z) :
     ConnectedSpace α := by
   obtain ⟨z₀, hz₀⟩ := hc.nonempty
   have : Nonempty α := ⟨z₀⟩
@@ -104,8 +105,9 @@ theorem connectedSpace_of_isConnected_of_forall_exists_specializes {α : Type*}
     exact ⟨x, Set.mem_univ x, hxu, hv' ▸ Set.mem_univ x⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X₀ : Scheme.{u}}
+variable {X X₀ : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open subscheme of `X` containing the image of `g : X₀ ⟶ X` is the whole of `X`, when every
 point of `X` specializes into that image. -/
@@ -114,7 +116,7 @@ theorem opens_eq_top_of_forall_exists_specializes (g : X₀ ⟶ X)
     (hV : Set.range g.base ⊆ Set.range V.ι.base) : V = ⊤ := by
   rw [← TopologicalSpace.Opens.coe_eq_univ]
   refine eq_univ_of_isOpen_of_forall_exists_specializes hsp V.isOpen ?_
-  rw [← Scheme.Opens.range_ι]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
   exact hV
 
 /-- The inclusion of an open subscheme containing the image of `g : X₀ ⟶ X` is an isomorphism,
@@ -123,15 +125,15 @@ whole of `X`. -/
 theorem isIso_opens_ι_of_forall_exists_specializes (g : X₀ ⟶ X)
     (hsp : ∀ x : X, ∃ x' ∈ Set.range g.base, x ⤳ x') (V : X.Opens)
     (hV : Set.range g.base ⊆ Set.range V.ι.base) : IsIso V.ι := by
-  refine (isIso_iff_isOpenImmersion_and_surjective V.ι).2 ⟨inferInstance, ⟨?_⟩⟩
-  rw [← Set.range_eq_univ, Scheme.Opens.range_ι,
+  refine (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective V.ι).2 ⟨inferInstance, ⟨?_⟩⟩
+  rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.Opens.range_ι,
     TopologicalSpace.Opens.coe_eq_univ]
   exact opens_eq_top_of_forall_exists_specializes g hsp V hV
 
 /-- **Essential surjectivity of base change is unchanged by postcomposing the base-change
 morphism with an isomorphism.** This is the companion of
 `AlgebraicGeometry.essSurj_finiteEtaleBaseChange_comp_of_isIso`, which precomposes. -/
-theorem essSurj_finiteEtaleBaseChange_comp_isIso {Y₁ Y₂ P : Scheme.{u}} (g : Y₁ ⟶ Y₂)
+theorem essSurj_finiteEtaleBaseChange_comp_isIso {Y₁ Y₂ P : AlgebraicGeometry.Scheme.{u}} (g : Y₁ ⟶ Y₂)
     (θ : Y₂ ⟶ P) [IsIso θ] (h : (finiteEtaleBaseChange g).EssSurj) :
     (finiteEtaleBaseChange (g ≫ θ)).EssSurj :=
   have h₁ : (finiteEtaleBaseChange θ).EssSurj := essSurj_finiteEtaleBaseChange_of_isIso θ
@@ -149,11 +151,11 @@ subscheme. -/
 theorem essSurj_finiteEtaleBaseChange_of_essSurj_opens (g : X₀ ⟶ X)
     (hsp : ∀ x : X, ∃ x' ∈ Set.range g.base, x ⤳ x') (V : X.Opens)
     (hV : Set.range g.base ⊆ Set.range V.ι.base)
-    (h : (finiteEtaleBaseChange (IsOpenImmersion.lift V.ι g hV)).EssSurj) :
+    (h : (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hV)).EssSurj) :
     (finiteEtaleBaseChange g).EssSurj := by
   have : IsIso V.ι := isIso_opens_ι_of_forall_exists_specializes g hsp V hV
-  have hc := essSurj_finiteEtaleBaseChange_comp_isIso (IsOpenImmersion.lift V.ι g hV) V.ι h
-  rwa [IsOpenImmersion.lift_fac] at hc
+  have hc := essSurj_finiteEtaleBaseChange_comp_isIso (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hV) V.ι h
+  rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac] at hc
 
 /-- The same transfer for the full equivalence: in the situation of
 `AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_essSurj_opens`, base change along `g` is an
@@ -161,12 +163,12 @@ equivalence as soon as base change along its factorisation through `V` is. -/
 theorem isEquivalence_finiteEtaleBaseChange_of_isEquivalence_opens (g : X₀ ⟶ X)
     (hsp : ∀ x : X, ∃ x' ∈ Set.range g.base, x ⤳ x') (V : X.Opens)
     (hV : Set.range g.base ⊆ Set.range V.ι.base)
-    (h : (finiteEtaleBaseChange (IsOpenImmersion.lift V.ι g hV)).IsEquivalence) :
+    (h : (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hV)).IsEquivalence) :
     (finiteEtaleBaseChange g).IsEquivalence := by
   have : IsIso V.ι := isIso_opens_ι_of_forall_exists_specializes g hsp V hV
   have hc := isEquivalence_finiteEtaleBaseChange_comp_isIso
-    (IsOpenImmersion.lift V.ι g hV) V.ι h
-  rwa [IsOpenImmersion.lift_fac] at hc
+    (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hV) V.ι h
+  rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac] at hc
 
 /-- **`X` is connected as soon as the image of `g` is**, when every point of `X` specializes into
 that image. -/
@@ -185,19 +187,19 @@ variable (A : Type u) [CommRing A] (I : Ideal A)
 /-- **An open subscheme containing the closed fibre is everything.** If `(A, I)` is a henselian
 pair and `X` is proper over `Spec A`, then an open subscheme of `X` containing the closed fibre
 `X ×_{Spec A} Spec (A ⧸ I)` is the whole of `X`. -/
-theorem opens_eq_top_of_isProper_of_henselianPair (hI : HenselianPair A I) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f] (V : X.Opens)
+theorem opens_eq_top_of_isProper_of_henselianPair (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] (V : X.Opens)
     (hV : Set.range
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base
       ⊆ Set.range V.ι.base) :
     V = ⊤ :=
   opens_eq_top_of_forall_exists_specializes _
     (exists_specializes_mem_range_pullback_fst_of_isProper A hI.le_jacobson f) V hV
 
 /-- **A proper scheme over a henselian pair with connected closed fibre is connected.** -/
-theorem connectedSpace_of_isProper_of_henselianPair (hI : HenselianPair A I) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))] :
+theorem connectedSpace_of_isProper_of_henselianPair (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    [ConnectedSpace ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))] :
     ConnectedSpace X :=
   connectedSpace_of_forall_exists_specializes _
     (exists_specializes_mem_range_pullback_fst_of_isProper A hI.le_jacobson f)
@@ -210,22 +212,22 @@ projection of the closed fibre is an isomorphism of schemes and
 This witnesses the hypothesis of
 `AlgebraicGeometry.finiteEtaleBaseChange_essSurj_of_isEquivalence_of_isProper`, which is therefore
 not vacuous. -/
-theorem isEquivalence_finiteEtaleBaseChange_closedFibre_bot {Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of A)) :
+theorem isEquivalence_finiteEtaleBaseChange_closedFibre_bot {Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) :
     (finiteEtaleBaseChange (pullback.fst p
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))))).IsEquivalence := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))))).IsEquivalence := by
   have heq : CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A))
       = (RingEquiv.toCommRingCatIso (RingEquiv.quotientBot A).symm).hom := by
     apply CommRingCat.hom_ext
     ext a
     rfl
-  have hq : IsIso (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))) := by
+  have hq : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))) := by
     have : IsIso (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A))) := by
       rw [heq]; exact Iso.isIso_hom _
     infer_instance
   have : IsIso (pullback.fst p
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A))))) :=
-    (MorphismProperty.isomorphisms Scheme).pullback_fst _ _ hq
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A))))) :=
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).pullback_fst _ _ hq
   exact isEquivalence_finiteEtaleBaseChange_of_isIso _
 
 /-- **The reduction of Tag 0GS2 to essential surjectivity is tight.** If base change to the closed
@@ -238,13 +240,13 @@ holds, because a scheme finite étale over a proper `X` is itself proper over `S
 So what that reduction leaves open is exactly the essential-surjectivity half of Tag 0GS2 for the
 proper schemes finite étale over `X`, and nothing weaker than it. -/
 theorem finiteEtaleBaseChange_essSurj_of_isEquivalence_of_isProper
-    (h : ∀ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of A)), IsProper p →
+    (h : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)), AlgebraicGeometry.IsProper p →
       (finiteEtaleBaseChange
-        (pullback.fst p (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] (P : FiniteEtaleOver X) :
+        (pullback.fst p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] (P : FiniteEtaleOver X) :
     (finiteEtaleBaseChange
       (pullback.fst (P.hom ≫ f)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj :=
   (h P.left (P.hom ≫ f) (isProper_comp_of_finiteEtaleOver f P)).essSurj
 
 end Henselian
@@ -252,3 +254,4 @@ end Henselian
 end AlgebraicGeometry
 
 end
+end Stacks

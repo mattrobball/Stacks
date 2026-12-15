@@ -65,11 +65,13 @@ at its sectionwise universe `moduleOfDifferentials.{u, u, u}`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits PresheafOfModules TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits PresheafOfModules TopologicalSpace Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical map from sectionwise Kähler differentials to their associated sheaf, that is,
 the unit of the sheafification adjunction for presheaves of modules. -/
@@ -690,3 +692,4 @@ noncomputable instance moduleStalkModuleOfDifferentials {X : TopCat.{u}}
         (moduleOfDifferentials.{u, u, u} phi).val).presheaf x)))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

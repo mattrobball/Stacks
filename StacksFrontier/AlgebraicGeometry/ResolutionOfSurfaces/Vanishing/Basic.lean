@@ -34,6 +34,7 @@ components are recorded by an equivalence from `Fin r` to the subtype of
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open TopologicalSpace
@@ -41,6 +42,7 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0AX8.** The standing data for the vanishing results: a
 two-dimensional Noetherian normal local domain, a modification of its spectrum, and an
@@ -60,9 +62,9 @@ structure VanishingSituation where
   /-- The ring `A` has Krull dimension two. -/
   dimension_two : ringKrullDim A = 2
   /-- The source of the modification. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The morphism from `X` to the spectrum of `A`. -/
-  f : X ⟶ Spec (.of A)
+  f : X ⟶ AlgebraicGeometry.Spec (.of A)
   /-- The morphism `f` is a modification. -/
   modification : IsModification f
   /-- The number of irreducible components of the special fibre. -/
@@ -83,8 +85,8 @@ abbrev maximalIdeal (V : VanishingSituation) : Ideal V.A :=
   IsLocalRing.maximalIdeal V.A
 
 /-- The affine base `S = Spec(A)`. -/
-abbrev base (V : VanishingSituation) : Scheme.{u} :=
-  Spec (.of V.A)
+abbrev base (V : VanishingSituation) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of V.A)
 
 /-- The closed point `s` of the affine local scheme `S`. -/
 abbrev closedPoint (V : VanishingSituation) : V.base :=
@@ -95,11 +97,11 @@ def puncturedSpectrumOpen (V : VanishingSituation) : V.base.Opens :=
   ⟨{V.closedPoint}ᶜ, (IsLocalRing.isClosed_singleton_closedPoint V.A).isOpen_compl⟩
 
 /-- The punctured spectrum `U = S ∖ {s}`. -/
-abbrev puncturedSpectrum (V : VanishingSituation) : Scheme.{u} :=
+abbrev puncturedSpectrum (V : VanishingSituation) : AlgebraicGeometry.Scheme.{u} :=
   V.puncturedSpectrumOpen.toScheme
 
 /-- The special fibre `X_s` of the modification. -/
-abbrev specialFiber (V : VanishingSituation) : Scheme.{u} :=
+abbrev specialFiber (V : VanishingSituation) : AlgebraicGeometry.Scheme.{u} :=
   V.f.fiber V.closedPoint
 
 /-- The `i`-th irreducible component of the special fibre. -/
@@ -124,11 +126,11 @@ theorem exists_component_eq (V : VanishingSituation)
   ⟨V.components.symm ⟨Z, hZ⟩, congrArg Subtype.val (V.components.apply_symm_apply ⟨Z, hZ⟩)⟩
 
 /-- The source of the modification is integral. -/
-instance source_isIntegral (V : VanishingSituation) : IsIntegral V.X :=
+instance source_isIntegral (V : VanishingSituation) : AlgebraicGeometry.IsIntegral V.X :=
   V.modification.source_isIntegral
 
 /-- The modification is proper. -/
-instance isProper (V : VanishingSituation) : IsProper V.f :=
+instance isProper (V : VanishingSituation) : AlgebraicGeometry.IsProper V.f :=
   V.modification.isProper
 
 end VanishingSituation
@@ -136,3 +138,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

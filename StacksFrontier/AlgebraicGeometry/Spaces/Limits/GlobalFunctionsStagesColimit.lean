@@ -44,17 +44,19 @@ equivalence beyond `.2` is used, and the equivalence is never inverted.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The value of a global function at an étale chart is the value at that chart of the all-chart
 family it corresponds to. This is the defining property of
@@ -98,7 +100,7 @@ theorem globalFunctionsMap_val_of_yoneda_map_comp {U V : AlgebraicSpaces B S hS}
 
 namespace LimitSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   {t : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj R₀) ⟶
@@ -277,9 +279,9 @@ theorem isStagesColimit_globalFunctions_of_chartsBounded (hX : IsAlgebraicSpace 
       (fun (i j : A.Stages) (h : i ≤ j) x =>
         globalFunctionsMap B S hS (A.transition (show i.val ≤ j.val from h)) x)
       (fun (i : A.Stages) x => globalFunctionsMap B S hS (A.projection hX i.val) x) := by
-  have haffU : ∀ a, IsAffine ((A.chartStagesDiagram U₀ f₀).obj a) := fun a =>
+  have haffU : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram U₀ f₀).obj a) := fun a =>
     A.isAffine_chartStagesDiagram_obj U₀ f₀ a
-  have haffR : ∀ a, IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀)).obj a) := fun a =>
+  have haffR : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀)).obj a) := fun a =>
     A.isAffine_chartStagesDiagram_obj R₀ (t ≫ f₀) a
   exact Stacks.IsStagesColimit.ofEquiv _ _
     (A.stageGlobalFunctionsEquiv hf₀ hsurj hpb)
@@ -307,3 +309,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

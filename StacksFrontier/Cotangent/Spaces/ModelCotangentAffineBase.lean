@@ -46,15 +46,17 @@ presheaf-base form of Tag 08SX, `AlgebraicGeometry.Sheaf.presheafBaseCohomologyS
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-! ### The tower `f⁻¹Λ̲ ⟶ f⁻¹𝒪_T ⟶ 𝒪_X` on the model -/
@@ -82,7 +84,7 @@ abbrev modelTowerLower : modelTowerBase f ⟶ modelTowerMiddle f :=
 /-- **The lower map of the tower has acyclic stalkwise cotangent complex**: at the point of a
 geometric point `x̄` of `X` its stalk is the stalk map `Λ → 𝒪_{T, f(x̄)}` of `T` (Stacks 04K2). -/
 theorem isCotangentAcyclicAt_modelTowerLower
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (x : GeometricPoint B S hS X.obj) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (x : GeometricPoint B S hS X.obj) :
     CategoryTheory.Sheaf.IsCotangentAcyclicAt.{u, u, u} (modelTowerLower f)
       (modelSitePoint B S hS X x) := by
   let y := geometricPointMap f.hom x
@@ -108,10 +110,10 @@ change-of-base map of the tower `f⁻¹Λ̲ ⟶ f⁻¹𝒪_T ⟶ 𝒪_X`, formed
 site of `X`. The first vertex of the fundamental triangle of the tower (Tag 08SZ) vanishes,
 stalkwise at the geometric points of `X`, which are a conservative family of points of the
 model. -/
-theorem quasiIso_modelTowerChangeOfBase (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+theorem quasiIso_modelTowerChangeOfBase (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     QuasiIso (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} (modelTopos X).J
       (modelTowerLower f) (modelRingedToposHom f).fSharpInverseImage) := by
-  let := HasDerivedCategory.standard (Sheaf.targetModules.{u, u, u} (modelTopos X).J
+  let := HasDerivedCategory.standard (CategoryTheory.Sheaf.targetModules.{u, u, u} (modelTopos X).J
     (modelTopos X).O)
   have hz := CategoryTheory.Sheaf.isZero_Q_obj_baseChangedCotangentComplex_of_isCotangentAcyclicAt
     (modelTowerLower f) (isConservativeFamilyOfPoints_modelSitePoint B S hS X)
@@ -220,3 +222,4 @@ theorem modelConstantBaseMap_comp :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

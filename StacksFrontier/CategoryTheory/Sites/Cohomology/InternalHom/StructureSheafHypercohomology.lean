@@ -40,9 +40,10 @@ the first step being derived global sections of the identification `RSheafHom(O[
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
@@ -99,3 +100,4 @@ theorem not_isZero_homology_derivedModuleGlobalSections_of_ne_zero
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

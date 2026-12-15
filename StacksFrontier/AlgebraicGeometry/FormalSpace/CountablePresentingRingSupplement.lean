@@ -22,15 +22,17 @@ but kept in a module of their own, so that that module stays as it is on the bas
   algebraic space over `S` is countably indexed.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine implication from adic\* to countably indexed of the list of **Stacks 0AKY**: every
 adic\* affine formal algebraic space over `S` is countably indexed. It is proved by
@@ -59,3 +61,4 @@ theorem isCountablyIndexedOfIsAdicStar' : IsCountablyIndexedOfIsAdicStar' B S hS
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

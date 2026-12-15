@@ -64,7 +64,7 @@ space, declared local instances for this file.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.AssociatedSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AssociatedSheaf
 
 namespace Stacks.Bouquet
 

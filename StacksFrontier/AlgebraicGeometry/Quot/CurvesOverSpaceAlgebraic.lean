@@ -39,13 +39,15 @@ the stack `Curves` is algebraic, then so is the stack `A-Curves` of families of 
 * [Stacks Project, Tag 026O](https://stacks.math.columbia.edu/tag/026O)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -53,7 +55,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 section SchemesOverSpace
 
-variable (S : Scheme.{u}) (hS : B.Contains S) (A : AlgebraicSpaces B S hS)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (A : AlgebraicSpaces B S hS)
 
 /-- The category of schemes over the algebraic space `A`, as a category over the big fppf site
 of `S`. -/
@@ -74,8 +76,8 @@ def schemesOverSpaceToElements :
       A.obj.map m.left.op (yonedaEquiv (yonedaHom B S hS A Z'))
     rw [yonedaEquiv_naturality]
     exact congrArg yonedaEquiv (congrArg (fun q => q.hom) (CostructuredArrow.w m)).symm)⟩
-  map_id _ := PresheafOfCategories.elements_hom_ext _ _ rfl
-  map_comp _ _ := PresheafOfCategories.elements_hom_ext _ _ rfl
+  map_id _ := CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl
+  map_comp _ _ := CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl
 
 /-- The functor `schemesOverSpaceToElements` commutes with the projections to the big fppf site
 of `S`. -/
@@ -100,7 +102,7 @@ instance : (schemesOverSpaceToElements B S hS A).Full where
       change yonedaEquiv (yoneda.map g ≫ yonedaHom B S hS A Z') =
         yonedaEquiv (yonedaHom B S hS A Z)
       rw [hu, yonedaEquiv_naturality]
-    · exact PresheafOfCategories.elements_hom_ext _ _ rfl
+    · exact CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl
 
 /-- The functor `schemesOverSpaceToElements` is essentially surjective. -/
 instance : (schemesOverSpaceToElements B S hS A).EssSurj where
@@ -108,7 +110,7 @@ instance : (schemesOverSpaceToElements B S hS A).EssSurj where
     refine ⟨CostructuredArrow.mk (Y := W.base)
       (ObjectProperty.homMk (yonedaEquiv.symm W.fiber.as) :
         (schemeSpaceFunctor B S hS).obj W.base ⟶ A), ⟨?_⟩⟩
-    refine PresheafOfCategories.elementsIsoOfBaseIso (Iso.refl _) ?_
+    refine CategoryTheory.PresheafOfCategories.elementsIsoOfBaseIso (Iso.refl _) ?_
     change yonedaEquiv (yonedaEquiv.symm W.fiber.as) = A.obj.map (𝟙 W.base).op W.fiber.as
     simp
 
@@ -121,7 +123,7 @@ fibred in groupoids of the presheaf `A`, which is an algebraic stack. -/
 theorem isAlgebraicStack_schemesOverSpace :
     Stack.IsAlgebraicStack.{u, w} B S hS (schemesOverAlgebraicSpaceBased B S hS A) := by
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) A)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) A)
     (Stack.fibredCategory B S hS A.obj).isFiberedInGroupoids
     (schemesOverSpaceToElements B S hS A) (schemesOverSpaceToElements_comp B S hS A)
     inferInstance
@@ -137,7 +139,7 @@ variable (A : AlgebraicSpaces B integerBase hZ)
 /-- The 2-fibre product, over the final object of the categories over the big fppf site of
 `Spec(ℤ)`, of the families of curves with the schemes over `A`. -/
 abbrev curvesTwoFibreProduct :=
-  TwoFibreProductOver (curvesProjectionOver B hZ)
+  CategoryTheory.TwoFibreProductOver (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
     (𝟭 (BigFppfOver B integerBase hZ)) (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
@@ -145,7 +147,7 @@ abbrev curvesTwoFibreProduct :=
 /-- The canonical comparison from families of curves over `A` to the 2-fibre product over the
 final object of the families of curves with the schemes over `A`. -/
 def toCurvesTwoFibreProduct : CurveFamilyOver B hZ A ⥤ curvesTwoFibreProduct B hZ A :=
-  TwoFibreProductOver.lift (curvesProjectionOver B hZ)
+  CategoryTheory.TwoFibreProductOver.lift (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
     (𝟭 (BigFppfOver B integerBase hZ)) (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
@@ -157,7 +159,7 @@ def toCurvesTwoFibreProduct : CurveFamilyOver B hZ A ⥤ curvesTwoFibreProduct B
 /-- The comparison `toCurvesTwoFibreProduct` commutes with the projections to the big fppf site
 of `Spec(ℤ)`. -/
 theorem toCurvesTwoFibreProduct_comp_structureFunctor :
-    toCurvesTwoFibreProduct B hZ A ⋙ TwoFibreProductOver.structureFunctor
+    toCurvesTwoFibreProduct B hZ A ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor
         (curvesProjectionOver B hZ)
         (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
         (𝟭 (BigFppfOver B integerBase hZ)) (curvesProjectionOver B hZ)
@@ -169,7 +171,7 @@ theorem toCurvesTwoFibreProduct_comp_structureFunctor :
 theorem isEquivalence_toCurvesTwoFibreProduct :
     (toCurvesTwoFibreProduct B hZ A).IsEquivalence := by
   have hfaithful : (toCurvesTwoFibreProduct B hZ A).Faithful :=
-    ⟨fun h => CostructuredArrow.hom_ext _ _ (congrArg TwoFibreProductOver.Hom.a h)⟩
+    ⟨fun h => CostructuredArrow.hom_ext _ _ (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h)⟩
   have hfull : (toCurvesTwoFibreProduct B hZ A).Full := by
     constructor
     intro X Y m
@@ -184,7 +186,7 @@ theorem isEquivalence_toCurvesTwoFibreProduct :
     · change (curveBaseSpace B hZ).map m.a ≫ Y.hom = X.hom
       rw [hspace]
       exact m.b.w
-    · apply TwoFibreProductOver.Hom.ext'
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext'
       · rfl
       · exact CostructuredArrow.hom_ext _ _ hbase
   have hessSurj : (toCurvesTwoFibreProduct B hZ A).EssSurj := by
@@ -223,8 +225,8 @@ theorem isEquivalence_toCurvesTwoFibreProduct :
       rw [hvertical, hbmap]
       exact eqToHom_trans _ _
     let f : (toCurvesTwoFibreProduct B hZ A).obj Z ⟶ P :=
-      TwoFibreProductOver.Hom.mk' (𝟙 P.x) bIso.hom hbaseMap hw
-    have : IsIso f := TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ f
+      CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 P.x) bIso.hom hbaseMap hw
+    have : IsIso f := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ f
       (inferInstanceAs (IsIso (𝟙 P.x))) (inferInstanceAs (IsIso bIso.hom))
     exact ⟨Z, ⟨asIso f⟩⟩
   exact { }
@@ -254,16 +256,16 @@ theorem curveFamilyOver_isAlgebraicStack_of_isAlgebraicStack
     ⟨curvesProjectionOver B hZ, rfl⟩
     ⟨CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A, rfl⟩
     hTst hTdiag hcurves (isAlgebraicStack_schemesOverSpace.{u, w} B integerBase hZ A)
-  have h₁ : (CostructuredArrow.proj (curveBaseSpace B hZ) A ⋙
-      curvesProjectionOver B hZ).IsFiberedInGroupoids :=
-    Functor.IsFiberedInGroupoids.comp _ _ (Functor.IsFiberedInGroupoids.costructuredArrow_proj _ A)
+  have h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids (CostructuredArrow.proj (curveBaseSpace B hZ) A ⋙
+      curvesProjectionOver B hZ)) :=
+    CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj _ A)
       (curvesFiberedCategory B hZ).property
-  have h₂ := TwoFibreProductOver.isFiberedInGroupoids (curvesProjectionOver B hZ)
+  have h₂ := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
     (𝟭 (BigFppfOver B integerBase hZ)) (curvesProjectionOver B hZ)
     (CostructuredArrow.proj (schemeSpaceFunctor B integerBase hZ) A)
     (curvesFiberedCategory B hZ).property
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj _ A) hTfib rfl rfl
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj _ A) hTfib rfl rfl
   have := isEquivalence_toCurvesTwoFibreProduct B hZ A
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h₁ h₂
     (toCurvesTwoFibreProduct B hZ A) (toCurvesTwoFibreProduct_comp_structureFunctor B hZ A)
@@ -273,3 +275,4 @@ theorem curveFamilyOver_isAlgebraicStack_of_isAlgebraicStack
 end AlgebraicGeometry
 
 end
+end Stacks

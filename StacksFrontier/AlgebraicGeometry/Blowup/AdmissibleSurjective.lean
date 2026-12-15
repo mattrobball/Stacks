@@ -68,7 +68,7 @@ theorem IsAdmissibleBlowup.surjective {X X' : Scheme.{u}} {U : X.Opens} {b : X' 
   have hmem : (U : Set X) ⊆ Set.range b.base := by
     intro x hx
     obtain ⟨y, hy⟩ :=
-      exists_blowUpToBase_eq_of_notMem_support I (Set.disjoint_left.mp hIdisj hx)
+      AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support I (Set.disjoint_left.mp hIdisj hx)
     refine ⟨e.inv.base y, ?_⟩
     rw [← hy, ← he, ← Scheme.Hom.comp_apply, e.inv_hom_id_assoc]
   exact (surjective_iff b).mpr

@@ -39,9 +39,11 @@ Specializing to a weighted polynomial grading with `a = 1`, `b = 2` gives the id
 * [Stacks Project, Tag 01ML](https://stacks.math.columbia.edu/tag/01ML)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe u v
 
@@ -67,3 +69,4 @@ public theorem map_lid_span_shift_tmul {R : Type u} {S : Type v}
 end GradedAlgebra
 
 end
+end Stacks

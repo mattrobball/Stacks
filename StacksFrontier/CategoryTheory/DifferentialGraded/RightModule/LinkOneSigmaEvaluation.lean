@@ -80,9 +80,10 @@ goal.
 * [Stacks Project, Tag 0FQF](https://stacks.math.columbia.edu/tag/0FQF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DGCategory.RightModule
 
@@ -145,6 +146,7 @@ private theorem mk_eq_comp_two {X Y Z : C.K} (u : X ⟶ Y) (v : Y ⟶ Z) (L : X 
 end DGCategory.RightModule
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -213,3 +215,4 @@ theorem homShiftEquivEvaluationGradedCohomology_yonedaOnK_map_comp_commShiftIso
 end CochainComplex
 
 end
+end Stacks

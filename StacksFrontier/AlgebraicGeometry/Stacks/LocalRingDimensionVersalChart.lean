@@ -36,9 +36,10 @@ That the integer is the only one is the chart independence of Stacks 0DS9,
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
 
@@ -178,3 +179,4 @@ theorem hasLocalRingDimensionAtSomeChart_iff_of_versalCogroupoid (D : VersalSitu
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

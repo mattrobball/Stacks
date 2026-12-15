@@ -148,17 +148,17 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 /-- **The comparison commutes with the projections onto the graded pieces.** -/
 theorem iso_decompose (X : (SmoothProjectiveScheme k).FullSubcategory) (a : 𝔇.H X) (n : ℤ) :
     Φ.iso X (1 ⊗ₜ (decompose (𝔇.grade X) a n : 𝔇.H X)) =
-      (decompose (𝔇'.grade ((baseChange k k').obj X)) (Φ.iso X (1 ⊗ₜ a)) n : _) :=
+      (decompose (𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) (Φ.iso X (1 ⊗ₜ a)) n : _) :=
   baseChange_decompose (Φ.iso X).toLinearEquiv (Φ.iso_grade X) a n
 
 /-- **`a ∈ H^n(X)` if and only if its image lies in `(H')^n(X_{k'})`.** -/
 theorem mem_grade_iff (X : (SmoothProjectiveScheme k).FullSubcategory) (a : 𝔇.H X) (n : ℤ) :
-    a ∈ 𝔇.grade X n ↔ Φ.iso X (1 ⊗ₜ a) ∈ 𝔇'.grade ((baseChange k k').obj X) n :=
+    a ∈ 𝔇.grade X n ↔ Φ.iso X (1 ⊗ₜ a) ∈ 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) n :=
   mem_iff_baseChange_mem (Φ.iso X).toLinearEquiv (Φ.iso_grade X) a n
 
 /-- **The comparison on graded pieces**, `F' ⊗_F H^n(X) ≅ (H')^n(X_{k'})`. -/
 def gradeEquiv (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) :
-    F' ⊗[F] 𝔇.grade X n ≃ₗ[F'] 𝔇'.grade ((baseChange k k').obj X) n :=
+    F' ⊗[F] 𝔇.grade X n ≃ₗ[F'] 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) n :=
   baseChangeGradeEquiv (Φ.iso X).toLinearEquiv (Φ.iso_grade X) n
 
 /-- The comparison on graded pieces sends `c ⊗ a` to the image of `c ⊗ a` under the comparison,

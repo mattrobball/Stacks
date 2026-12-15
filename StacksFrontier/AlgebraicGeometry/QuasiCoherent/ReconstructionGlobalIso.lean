@@ -99,13 +99,15 @@ corresponding statement for `g'` is *proved*, not assumed, by
 * [Stacks Project, Lemma 28.5.5 (Tag 056J)](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -123,13 +125,13 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 /-- **A zero sheaf of modules has empty support.**  The stalk of the underlying sheaf of abelian
 groups at any point is the image of a zero object under two additive functors, hence has only
 one element. -/
-theorem supportSet_eq_empty_of_isZero {X : Scheme.{u}} {M : X.Modules} (hM : IsZero M) :
+theorem supportSet_eq_empty_of_isZero {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} (hM : IsZero M) :
     supportSet M = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.2 fun x hx => ?_
   obtain ⟨a, ha⟩ := hx
   exact ha ((AddCommGrpCat.subsingleton_of_isZero
     (Functor.map_isZero (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)
-      (Functor.map_isZero (Scheme.Modules.toPresheaf X) hM))).elim a 0)
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheaf X) hM))).elim a 0)
 
 /-! ### Localising the target of `pullbackTensorFunctor` to an open -/
 
@@ -143,28 +145,28 @@ The three steps are: the inclusion of the quasi-coherent modules composed with
 `CategoryTheory.ObjectProperty.liftCompιIso`; restriction along an open immersion is inverse
 image, by `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`; and two successive
 inverse images compose, by `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
-def pullbackTensorFunctorQuasicoherentRestrictIso {W S : Scheme.{u}} (U : S.Opens)
+def pullbackTensorFunctorQuasicoherentRestrictIso {W S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens)
     (β : W ⟶ U.toScheme) (N : SheafOfModules.{u} W.ringCatSheaf) :
     quasicoherentRestriction U.ι ⋙ pullbackTensorFunctor β N ≅
       pullbackTensorFunctor (β ≫ U.ι) N :=
   Functor.isoWhiskerRight
       ((SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).liftCompιIso
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.ringCatSheaf) ⋙
-          Scheme.Modules.restrictFunctor U.ι)
-        (fun M ↦ Scheme.Modules.isQuasicoherent_restrictFunctor U.ι M.obj))
-      (Scheme.Modules.pullback β ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι)
+        (fun M ↦ AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor U.ι M.obj))
+      (AlgebraicGeometry.Scheme.Modules.pullback β ⋙
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
             (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj N) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.ringCatSheaf))
-        (Scheme.Modules.restrictFunctorIsoPullback U.ι))
-      (Scheme.Modules.pullback β ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι))
+      (AlgebraicGeometry.Scheme.Modules.pullback β ⋙
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
             (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj N) ≪≫
     Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.ringCatSheaf))
-      (Functor.isoWhiskerRight (Scheme.Modules.pullbackComp β U.ι)
+      (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp β U.ι)
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
             (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj N))
@@ -183,7 +185,7 @@ quasi-coherent module `G` with `Supp G = S \ U`.  Then `Supp (g^*G) = g^{-1}(S \
 [Stacks, Tag 056J], so `g^*G` is zero and so is `g^*G ⊗ N`; the isomorphism carries that to
 `g'^*G ⊗ N'`, and tensoring with the invertible `N'` is an equivalence, so `g'^*G` is zero and
 `g'^{-1}(S \ U)` is empty. -/
-theorem range_subset_of_iso_pullbackTensorFunctor {W S : Scheme.{u}} [CompactSpace S]
+theorem range_subset_of_iso_pullbackTensorFunctor {W S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S]
     [QuasiSeparatedSpace S] (g g' : W ⟶ S) (N N' : SheafOfModules.{u} W.ringCatSheaf)
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N]
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N']
@@ -193,7 +195,7 @@ theorem range_subset_of_iso_pullbackTensorFunctor {W S : Scheme.{u}} [CompactSpa
   obtain ⟨G, hGfp, hGsupp⟩ := exists_isFinitePresentation_supportSet_eq_compl U hU
   have := hGfp
   -- `g^*G` has empty support, hence is zero.
-  have hz : IsZero ((Scheme.Modules.pullback g).obj G.obj) := by
+  have hz : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback g).obj G.obj) := by
     refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ ?_
     rw [Stacks.Modules.supp_pullback g G.obj,
       show SheafOfModules.supp G.obj = (U : Set S)ᶜ from hGsupp]
@@ -204,7 +206,7 @@ theorem range_subset_of_iso_pullbackTensorFunctor {W S : Scheme.{u}} [CompactSpa
       ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
         (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj N) hz
   -- Transport along `θ` and reflect through the equivalence given by the invertible `N'`.
-  have hz4 : IsZero ((Scheme.Modules.pullback g').obj G.obj) :=
+  have hz4 : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback g').obj G.obj) :=
     IsZero.of_full_of_faithful_of_isZero
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
@@ -233,37 +235,37 @@ removed.  That `g'` also lands in `U` is
 `U`; restriction
 `QCoh(𝒪_X) ⥤ QCoh(𝒪_U)` is a localization by [Stacks, Tag 0GPH], so the isomorphism of functors
 descends to `QCoh(𝒪_U)` by `CategoryTheory.Localization.liftNatIso`, and `U` is affine. -/
-theorem eq_of_iso_pullbackTensorFunctor_of_range_subset {W X : Scheme.{u}} [IsAffine W]
-    [CompactSpace X] [QuasiSeparatedSpace X] (g g' : W ⟶ X) (U : X.Opens) (hU : IsAffineOpen U)
+theorem eq_of_iso_pullbackTensorFunctor_of_range_subset {W X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
+    [CompactSpace X] [QuasiSeparatedSpace X] (g g' : W ⟶ X) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (L M : ModuleCat.{u} Γ(W, ⊤)) [Module.Invertible Γ(W, ⊤) L] [Module.Invertible Γ(W, ⊤) M]
     (θ : pullbackTensorFunctor g ((Stacks.RingedSpace.pullbackFunctor
-          W.isoSpec.hom.toLRSHom.toShHom).obj (tilde L)) ≅
+          W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L)) ≅
         pullbackTensorFunctor g' ((Stacks.RingedSpace.pullbackFunctor
-          W.isoSpec.hom.toLRSHom.toShHom).obj (tilde M)))
+          W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M)))
     (hg : Set.range g ⊆ (U : Set X)) :
     g = g' := by
   have hinv : ∀ (L : ModuleCat.{u} Γ(W, ⊤)) [Module.Invertible Γ(W, ⊤) L],
       Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property
-        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (tilde L)) :=
+        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L)) :=
     fun L _ => @Stacks.RingedSpace.modulePullback_isInvertible _ _
-      W.isoSpec.hom.toLRSHom.toShHom (tilde L) (isInvertible_tilde _ _)
+      W.isoSpec.hom.toLRSHom.toShHom (AlgebraicGeometry.tilde L) (isInvertible_tilde _ _)
   have := hinv L
   have := hinv M
   have hg' : Set.range g' ⊆ (U : Set X) :=
     range_subset_of_iso_pullbackTensorFunctor g g' _ _ θ U hU.isCompact hg
   have hlift : ∀ h : W ⟶ X, Set.range h ⊆ (U : Set X) → ∃ β : W ⟶ U.toScheme, β ≫ U.ι = h :=
-    fun h hh => ⟨IsOpenImmersion.lift U.ι h (by rwa [Scheme.Opens.range_ι]),
-      IsOpenImmersion.lift_fac _ _ _⟩
+    fun h hh => ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι h (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]),
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨β, hβ⟩ := hlift g hg
   obtain ⟨β', hβ'⟩ := hlift g' hg'
   subst hβ hβ'
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hloc := quasicoherentRestriction_isLocalization X ((U : Set X)ᶜ) U
     (compl_compl _).symm hU.isCompact
   have θ' : quasicoherentRestriction U.ι ⋙ pullbackTensorFunctor β
-        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (tilde L)) ≅
+        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L)) ≅
       quasicoherentRestriction U.ι ⋙ pullbackTensorFunctor β'
-        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (tilde M)) :=
+        ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M)) :=
     pullbackTensorFunctorQuasicoherentRestrictIso U β _ ≪≫ θ ≪≫
       (pullbackTensorFunctorQuasicoherentRestrictIso U β' _).symm
   have hββ' : β = β' :=
@@ -271,12 +273,13 @@ theorem eq_of_iso_pullbackTensorFunctor_of_range_subset {W X : Scheme.{u}} [IsAf
       (Localization.liftNatIso (quasicoherentRestriction U.ι)
         (quasicoherentSupportedOn X ((U : Set X)ᶜ)).isoModSerre _ _
         (pullbackTensorFunctor β
-          ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (tilde L)))
+          ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L)))
         (pullbackTensorFunctor β'
-          ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (tilde M)))
+          ((Stacks.RingedSpace.pullbackFunctor W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M)))
         θ')
   rw [hββ']
 
 end AlgebraicGeometry
 
 end
+end Stacks

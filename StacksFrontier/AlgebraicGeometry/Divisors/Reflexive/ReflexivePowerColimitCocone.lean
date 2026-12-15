@@ -192,8 +192,8 @@ theorem isIso_stalk_tensorSheafMap_id_right
           (⟨X.presheaf, X.IsSheaf⟩ : Sheaf (JX X) CommRingCat.{u}))).map
             ((φ, (𝟙 B : B ⟶ B)) : (_, _) ⟶ (_, _)))).val)) :=
   isIso_stalk_tensorSheafMap X φ (𝟙 B : B ⟶ B) x hφ
-    (Functor.isIso_map_of_isIso (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) _
-      (Functor.isIso_map_of_isIso (PresheafOfModules.toPresheaf (O X)) (𝟙 B.val) inferInstance))
+    (CategoryTheory.Functor.isIso_map_of_isIso (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) _
+      (CategoryTheory.Functor.isIso_map_of_isIso (PresheafOfModules.toPresheaf (O X)) (𝟙 B.val) inferInstance))
 
 end Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -206,26 +206,26 @@ open Stacks.CategoryTheory (isIso_map_comp isIso_map_of_isIso_square invSeqLeg c
 open Stacks.SheafOfModules.TensorStalkRingedSpace (isIso_stalk_tensorSheafMap_id_right)
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
-  (F : CoherentReflexiveModules X) (σ : unitObj X ⟶ F)
+  (F : CoherentReflexiveModules X) (σ : Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X ⟶ F)
 
 omit [IsIntegral X] [IsLocallyNoetherian X] in
 /-- The underlying `𝒪_X`-module morphism of a morphism of coherent reflexive modules which is an
 isomorphism is an isomorphism. -/
-theorem isIso_hom_hom {A B : CoherentReflexiveModules X} (f : A ⟶ B) (h : IsIso f) :
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_hom_hom {A B : CoherentReflexiveModules X} (f : A ⟶ B) (h : IsIso f) :
     IsIso f.hom.hom :=
-  Functor.isIso_map_of_isIso (inclusion X ⋙ ObjectProperty.ι _) f h
+  Stacks.CategoryTheory.Functor.isIso_map_of_isIso (Stacks.AlgebraicGeometry.ReflexiveHull.inclusion X ⋙ ObjectProperty.ι _) f h
 
 /-- **The underlying `𝒪_X`-module morphism of the hull tensor product of a morphism with an
 identity is the double dual of the ordinary one.** -/
-theorem tensorObjMap_id_right_hom_hom {A A' : CoherentReflexiveModules X} (f : A ⟶ A')
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap_id_right_hom_hom {A A' : CoherentReflexiveModules X} (f : A ⟶ A')
     (B : CoherentReflexiveModules X) :
-    (tensorObjMap f (𝟙 B)).hom.hom
+    (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap f (𝟙 B)).hom.hom
       = (reflexiveHullFunctor X).map
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
             (X := (A.obj.obj, B.obj.obj)) (Y := (A'.obj.obj, B.obj.obj))
             (f.hom.hom, 𝟙 B.obj.obj)) :=
-  hullReflection_map_hom_hom X (S := ordinaryTensor A B) (S' := ordinaryTensor A' B)
+  Stacks.AlgebraicGeometry.hullReflection_map_hom_hom X (S := Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor A B) (S' := Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor A' B)
     (ObjectProperty.homMk
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
@@ -234,206 +234,206 @@ theorem tensorObjMap_id_right_hom_hom {A A' : CoherentReflexiveModules X} (f : A
 
 /-- **Multiplication by a section is the left unit constraint followed by the hull tensor product
 with an identity**, on underlying `𝒪_X`-module morphisms. -/
-theorem reflexivePowerStep_hom_hom (n : ℕ) :
-    (reflexivePowerStep F σ n).hom.hom
-      = ((unitTensorObj (reflexivePower F n)).inv).hom.hom
-        ≫ (tensorObjMap σ (𝟙 (reflexivePower F n))).hom.hom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_hom_hom (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom
+      = ((Stacks.AlgebraicGeometry.CoherentReflexive.unitTensorObj (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n)).inv).hom.hom
+        ≫ (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap σ (𝟙 (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n))).hom.hom := rfl
 
 omit [IsIntegral X] in
 /-- **The *ordinary* tensor product of a section with an identity restricts to an isomorphism on
 an open on which the section is a stalkwise isomorphism.** -/
-theorem isIso_restrict_ordinaryTensorMap (P : CoherentReflexiveModules X)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_ordinaryTensorMap (P : CoherentReflexiveModules X)
     (hσ : ∀ x : X, x ∈ U → IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((Scheme.Modules.toPresheaf X).map σ.hom.hom))) :
     IsIso ((Scheme.Modules.restrictFunctor U.ι).map
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
-        (X := ((unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
+        (X := ((Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
         (σ.hom.hom, 𝟙 P.obj.obj)))) :=
-  isIso_restrictFunctor_map_of_forall_mem_isIso U _ fun x hx =>
+  Stacks.AlgebraicGeometry.isIso_restrictFunctor_map_of_forall_mem_isIso U _ fun x hx =>
     isIso_stalk_tensorSheafMap_id_right X.toRingedSpace σ.hom.hom P.obj.obj x (hσ x hx)
 
 omit [IsIntegral X] in
 /-- **The canonical map to the double dual of an ordinary tensor product restricts to an
 isomorphism on an open on which both factors are trivial.** -/
-theorem isIso_restrict_toDoubleDual_ordinaryTensor (A B : CoherentReflexiveModules X)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_toDoubleDual_ordinaryTensor (A B : CoherentReflexiveModules X)
     (eA : Scheme.Modules.restrict A.obj.obj U.ι ≅ unitModule U.toScheme)
     (eB : Scheme.Modules.restrict B.obj.obj U.ι ≅ unitModule U.toScheme) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual (ordinaryTensor A B).obj)) :=
-  have : _root_.SheafOfModules.IsCoherent (ordinaryTensor A B).obj :=
-    (ordinaryTensor A B).property
+    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor A B).obj)) :=
+  have : Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor A B).obj :=
+    (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor A B).property
   Stacks.AlgebraicGeometry.ReflexiveEquivalence.isIso_restrict_toDoubleDual U _
-    (isReflexive_restrict_tensorObj_of_unitIso U A B eA eB)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isReflexive_restrict_tensorObj_of_unitIso U A B eA eB)
 
 /-- **The naturality square of the canonical map to the double dual, with its bottom edge written
 as the hull tensor product of `σ` with an identity.** -/
-theorem toDoubleDual_naturality_tensorObjMap (P : CoherentReflexiveModules X) :
-    toDoubleDual (ordinaryTensor (unitObj X) P).obj ≫ (tensorObjMap σ (𝟙 P)).hom.hom
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.toDoubleDual_naturality_tensorObjMap (P : CoherentReflexiveModules X) :
+    toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor (Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X) P).obj ≫ (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap σ (𝟙 P)).hom.hom
       = ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
-        (X := ((unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
+        (X := ((Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
         (σ.hom.hom, 𝟙 P.obj.obj))
-        ≫ toDoubleDual (ordinaryTensor F P).obj :=
+        ≫ toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor F P).obj :=
   (congrArg
-    (fun m : (reflexiveHullFunctor X).obj (ordinaryTensor (unitObj X) P).obj ⟶
-        (reflexiveHullFunctor X).obj (ordinaryTensor F P).obj =>
-      toDoubleDual (ordinaryTensor (unitObj X) P).obj ≫ m)
-    (tensorObjMap_id_right_hom_hom σ P)).symm.trans
+    (fun m : (reflexiveHullFunctor X).obj (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor (Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X) P).obj ⟶
+        (reflexiveHullFunctor X).obj (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor F P).obj =>
+      toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor (Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X) P).obj ≫ m)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap_id_right_hom_hom σ P)).symm.trans
     (Stacks.AlgebraicGeometry.ReflexiveModules.toDoubleDual_naturality _).symm
 
 /-- **The hull tensor product of a section with an identity restricts to an isomorphism on an
 open on which both factors are trivial.** -/
-theorem isIso_restrict_tensorObjMap (P : CoherentReflexiveModules X)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_tensorObjMap (P : CoherentReflexiveModules X)
     (hσ : ∀ x : X, x ∈ U → IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((Scheme.Modules.toPresheaf X).map σ.hom.hom)))
     (eF : Scheme.Modules.restrict F.obj.obj U.ι ≅ unitModule U.toScheme)
     (eP : Scheme.Modules.restrict P.obj.obj U.ι ≅ unitModule U.toScheme) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (tensorObjMap σ (𝟙 P)).hom.hom) :=
+    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap σ (𝟙 P)).hom.hom) :=
   isIso_map_of_isIso_square (Scheme.Modules.restrictFunctor U.ι)
     (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
-        (X := ((unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
+        (X := ((Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X).obj.obj, P.obj.obj)) (Y := (F.obj.obj, P.obj.obj))
         (σ.hom.hom, 𝟙 P.obj.obj)))
-    (toDoubleDual (ordinaryTensor (unitObj X) P).obj)
-    (tensorObjMap σ (𝟙 P)).hom.hom
-    (toDoubleDual (ordinaryTensor F P).obj)
-    (toDoubleDual_naturality_tensorObjMap F σ P)
-    (isIso_restrict_ordinaryTensorMap U F σ P hσ)
-    (isIso_restrict_toDoubleDual_ordinaryTensor U F P eF eP)
-    (isIso_restrict_toDoubleDual_ordinaryTensor U (unitObj X) P
+    (toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor (Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X) P).obj)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap σ (𝟙 P)).hom.hom
+    (toDoubleDual (Stacks.AlgebraicGeometry.CoherentReflexive.ordinaryTensor F P).obj)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.toDoubleDual_naturality_tensorObjMap F σ P)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_ordinaryTensorMap U F σ P hσ)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_toDoubleDual_ordinaryTensor U F P eF eP)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_toDoubleDual_ordinaryTensor U (Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X) P
       (Scheme.Modules.restrictUnitIso U.ι) eP)
 
 /-- **Multiplication by `σ` restricts to an isomorphism `ℱ^{[n]}|_U ⟶ ℱ^{[n + 1]}|_U`** on an
 open on which `σ` is a stalkwise isomorphism and `ℱ` is trivial. -/
-theorem isIso_restrict_reflexivePowerStep
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep
     (hσ : ∀ x : X, x ∈ U → IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((Scheme.Modules.toPresheaf X).map σ.hom.hom)))
     (eF : Scheme.Modules.restrict F.obj.obj U.ι ≅ unitModule U.toScheme) (n : ℕ) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (reflexivePowerStep F σ n).hom.hom) :=
+    IsIso ((Scheme.Modules.restrictFunctor U.ι).map (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom) :=
   Eq.mpr (congrArg
-    (fun k : (reflexivePower F n).obj.obj ⟶ (reflexivePower F (n + 1)).obj.obj =>
+    (fun k : (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj ⟶ (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F (n + 1)).obj.obj =>
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map k))
-    (reflexivePowerStep_hom_hom F σ n))
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_hom_hom F σ n))
     (isIso_map_comp (Scheme.Modules.restrictFunctor U.ι)
-      ((unitTensorObj (reflexivePower F n)).inv).hom.hom
-      (tensorObjMap σ (𝟙 (reflexivePower F n))).hom.hom
-      (Functor.isIso_map_of_isIso (Scheme.Modules.restrictFunctor U.ι) _
-        (isIso_hom_hom _ (Iso.isIso_inv (unitTensorObj (reflexivePower F n)))))
-      (isIso_restrict_tensorObjMap U F σ (reflexivePower F n) hσ eF
-        (reflexivePowerRestrictUnitIso U F eF n)))
+      ((Stacks.AlgebraicGeometry.CoherentReflexive.unitTensorObj (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n)).inv).hom.hom
+      (Stacks.AlgebraicGeometry.CoherentReflexive.tensorObjMap σ (𝟙 (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n))).hom.hom
+      (Stacks.CategoryTheory.Functor.isIso_map_of_isIso (Scheme.Modules.restrictFunctor U.ι) _
+        (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_hom_hom _ (Iso.isIso_inv (Stacks.AlgebraicGeometry.CoherentReflexive.unitTensorObj (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n)))))
+      (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_tensorObjMap U F σ (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n) hσ eF
+        (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictUnitIso U F eF n)))
 
 /-! ### The cocone -/
 
 variable (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
-  (reflexivePowerStep F σ n).hom.hom))
+  (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom))
 
 /-- **The trivializations `ℱ^{[n]}|_U ⟶ 𝒪_U`, compatible with multiplication by `σ`.**  In
 degree zero it is the canonical identification `𝒪_X|_U ≅ 𝒪_U` of
 `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`, and each further one is the inverse of the
 restricted multiplication map followed by the previous one. -/
-def reflexivePowerRestrictLeg (n : ℕ) :
-    Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι ⟶ unitModule U.toScheme :=
-  invSeqLeg (Z := fun n => Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι)
-    (fun n => (Scheme.Modules.restrictFunctor U.ι).map (reflexivePowerStep F σ n).hom.hom)
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg (n : ℕ) :
+    Scheme.Modules.restrict (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj U.ι ⟶ unitModule U.toScheme :=
+  invSeqLeg (Z := fun n => Scheme.Modules.restrict (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj U.ι)
+    (fun n => (Scheme.Modules.restrictFunctor U.ι).map (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom)
     hstep (Scheme.Modules.restrictUnitIso U.ι).hom n
 
 /-- **The trivializations are compatible with multiplication by `σ`.** -/
-theorem reflexivePowerStep_comp_reflexivePowerRestrictLeg (n : ℕ) :
-    (Scheme.Modules.restrictFunctor U.ι).map (reflexivePowerStep F σ n).hom.hom ≫
-        reflexivePowerRestrictLeg U F σ hstep (n + 1)
-      = reflexivePowerRestrictLeg U F σ hstep n :=
-  comp_invSeqLeg (Z := fun n => Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι)
-    (fun n => (Scheme.Modules.restrictFunctor U.ι).map (reflexivePowerStep F σ n).hom.hom)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_comp_reflexivePowerRestrictLeg (n : ℕ) :
+    (Scheme.Modules.restrictFunctor U.ι).map (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom ≫
+        Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep (n + 1)
+      = Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep n :=
+  comp_invSeqLeg (Z := fun n => Scheme.Modules.restrict (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj U.ι)
+    (fun n => (Scheme.Modules.restrictFunctor U.ι).map (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom)
     hstep (Scheme.Modules.restrictUnitIso U.ι).hom n
 
 /-- **The legs `ℱ^{[n]} ⟶ j_*𝒪_U` of the cocone**, the adjoints of the trivializations under the
 restriction–pushforward adjunction `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`. -/
-def reflexivePowerPushforwardLeg (n : ℕ) :
-    (reflexivePower F n).obj.obj ⟶
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj ⟶
       (Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme) :=
-  (Scheme.Modules.restrictAdjunction U.ι).homEquiv _ _ (reflexivePowerRestrictLeg U F σ hstep n)
+  (Scheme.Modules.restrictAdjunction U.ι).homEquiv _ _ (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep n)
 
 /-- **The legs are compatible with multiplication by `σ`.** -/
-theorem reflexivePowerStep_comp_reflexivePowerPushforwardLeg (n : ℕ) :
-    (reflexivePowerStep F σ n).hom.hom ≫ reflexivePowerPushforwardLeg U F σ hstep (n + 1)
-      = reflexivePowerPushforwardLeg U F σ hstep n :=
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_comp_reflexivePowerPushforwardLeg (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom ≫ Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep (n + 1)
+      = Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n :=
   ((Scheme.Modules.restrictAdjunction U.ι).homEquiv_naturality_left
-      (reflexivePowerStep F σ n).hom.hom
-      (reflexivePowerRestrictLeg U F σ hstep (n + 1))).symm.trans
-    (congrArg (fun t : Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι ⟶
+      (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom
+      (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep (n + 1))).symm.trans
+    (congrArg (fun t : Scheme.Modules.restrict (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj U.ι ⟶
           unitModule U.toScheme =>
-        (Scheme.Modules.restrictAdjunction U.ι).homEquiv (reflexivePower F n).obj.obj
+        (Scheme.Modules.restrictAdjunction U.ι).homEquiv (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj
           (unitModule U.toScheme) t)
-      (reflexivePowerStep_comp_reflexivePowerRestrictLeg U F σ hstep n))
+      (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_comp_reflexivePowerRestrictLeg U F σ hstep n))
 
 /-- The transition map of the directed system read in `X.Modules` is the underlying morphism of
 multiplication by `σ`. -/
-theorem reflexivePowerModules_map_succ (n : ℕ) :
-    (reflexivePowerModules F σ).map (homOfLE (n.le_add_right 1))
-      = (reflexivePowerStep F σ n).hom.hom :=
-  congrArg (fun k : reflexivePower F n ⟶ reflexivePower F (n + 1) => k.hom.hom)
-    (Functor.ofSequence_map_homOfLE_succ (reflexivePowerStep F σ) n)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules_map_succ (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F σ).map (homOfLE (n.le_add_right 1))
+      = (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom :=
+  congrArg (fun k : Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n ⟶ Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F (n + 1) => k.hom.hom)
+    (Functor.ofSequence_map_homOfLE_succ (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ) n)
 
 /-- **The cocone `𝒪_X →ˢ ℱ →ˢ ℱ^{[2]} →ˢ ⋯ ⟶ j_*𝒪_U`** of the colimit assertion of
 [Stacks, Tag 0EBN], on the directed system `reflexivePowerModules` of reflexive powers under
 multiplication by `σ`.  Its legs are the adjoints of the trivializations
 `reflexivePowerRestrictLeg`. -/
-def reflexivePowerCocone : Limits.Cocone (reflexivePowerModules F σ) :=
-  coconeOfSequence (reflexivePowerModules F σ)
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone : Limits.Cocone (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F σ) :=
+  coconeOfSequence (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F σ)
     ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme))
-    (fun n => reflexivePowerPushforwardLeg U F σ hstep n) fun n =>
+    (fun n => Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n) fun n =>
       (congrArg
-        (fun k : (reflexivePower F n).obj.obj ⟶ (reflexivePower F (n + 1)).obj.obj =>
-          k ≫ reflexivePowerPushforwardLeg U F σ hstep (n + 1))
-        (reflexivePowerModules_map_succ F σ n)).trans
-      (reflexivePowerStep_comp_reflexivePowerPushforwardLeg U F σ hstep n)
+        (fun k : (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj ⟶ (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F (n + 1)).obj.obj =>
+          k ≫ Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep (n + 1))
+        (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules_map_succ F σ n)).trans
+      (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_comp_reflexivePowerPushforwardLeg U F σ hstep n)
 
 /-- The point of the cocone is `j_*𝒪_U`. -/
-theorem reflexivePowerCocone_pt :
-    (reflexivePowerCocone U F σ hstep).pt
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone_pt :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone U F σ hstep).pt
       = (Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme) := rfl
 
 /-- The `n`-th leg of the cocone is the adjoint of the `n`-th trivialization. -/
-theorem reflexivePowerCocone_ι_app (n : ℕ) :
-    (reflexivePowerCocone U F σ hstep).ι.app n = reflexivePowerPushforwardLeg U F σ hstep n := rfl
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone_ι_app (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone U F σ hstep).ι.app n = Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n := rfl
 
 /-! ### The cocone on the open of [Stacks, Tag 0EBN] -/
 
 /-- The morphism `𝒪_X ⟶ ℱ` of coherent reflexive modules attached to a global section of a
 coherent reflexive module, through Mathlib's `SheafOfModules.unitHomEquiv`. -/
-def sectionObjHom (s : F.obj.obj.sections) : unitObj X ⟶ F :=
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom (s : F.obj.obj.sections) : Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X ⟶ F :=
   ObjectProperty.homMk (ObjectProperty.homMk (F.obj.obj.unitHomEquiv.symm s))
 
 omit [IsIntegral X] in
 /-- The underlying `𝒪_X`-module morphism of `sectionObjHom` is the one
 `SheafOfModules.unitHomEquiv` attaches to the section. -/
-theorem sectionObjHom_hom_hom (s : F.obj.obj.sections) :
-    (sectionObjHom F s).hom.hom = F.obj.obj.unitHomEquiv.symm s := rfl
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom_hom_hom (s : F.obj.obj.sections) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s).hom.hom = F.obj.obj.unitHomEquiv.symm s := rfl
 
-variable [IsNormal X] [_root_.SheafOfModules.IsCoherent F.obj.obj]
+variable [Stacks.AlgebraicGeometry.IsNormal X] [Stacks.Root.SheafOfModules.IsCoherent F.obj.obj]
 
 /-- **At a point of its isomorphism locus the section is a stalkwise isomorphism.** -/
-theorem isIso_stalk_sectionObjHom (s : F.obj.obj.sections) (x : X)
-    (hx : x ∈ sectionIsomorphismOpen X F.obj.obj s) :
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_stalk_sectionObjHom (s : F.obj.obj.sections) (x : X)
+    (hx : x ∈ Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((Scheme.Modules.toPresheaf X).map (sectionObjHom F s).hom.hom)) := hx
+      ((Scheme.Modules.toPresheaf X).map (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s).hom.hom)) := hx
 
 /-- **Multiplication by a section restricts to an isomorphism on the open `U` of
 [Stacks, Tag 0EBN]**, the isomorphism locus of the section itself. -/
-theorem isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen (s : F.obj.obj.sections)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen (s : F.obj.obj.sections)
     (n : ℕ) :
-    IsIso ((Scheme.Modules.restrictFunctor (sectionIsomorphismOpen X F.obj.obj s).ι).map
-      (reflexivePowerStep F (sectionObjHom F s) n).hom.hom) :=
-  isIso_restrict_reflexivePowerStep (sectionIsomorphismOpen X F.obj.obj s) F (sectionObjHom F s)
-    (isIso_stalk_sectionObjHom F s) (sectionIsomorphismOpenTrivialization F.obj.obj s).symm n
+    IsIso ((Scheme.Modules.restrictFunctor (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s).ι).map
+      (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s) n).hom.hom) :=
+  Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s) F (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_stalk_sectionObjHom F s) (Stacks.AlgebraicGeometry.sectionIsomorphismOpenTrivialization F.obj.obj s).symm n
 
 /-- **The cocone `ℱ^{[n]} ⟶ j_*𝒪_U` on the open `U` of [Stacks, Tag 0EBN]** attached to a global
 section `s` of a coherent reflexive module `ℱ`, `U` being the locus where `s` induces an
 isomorphism on stalks. -/
-def sectionIsomorphismOpenCocone (s : F.obj.obj.sections) :
-    Limits.Cocone (reflexivePowerModules F (sectionObjHom F s)) :=
-  reflexivePowerCocone (sectionIsomorphismOpen X F.obj.obj s) F (sectionObjHom F s)
-    (isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s)
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.sectionIsomorphismOpenCocone (s : F.obj.obj.sections) :
+    Limits.Cocone (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)) :=
+  Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s) F (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)
+    (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s)
 
 end AlgebraicGeometry.CoherentReflexive
 

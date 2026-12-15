@@ -119,21 +119,23 @@ identification of two spellings of one presheaf.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical functor from the size-bounded small étale site of `S` to the schemes over
 `S` factors through Mathlib's small étale site.**  Both sides forget the size bound and keep the
 structure morphism, so this is a definitional identity. -/
 public theorem toOver_eq_toEtaleSite_comp_forget :
-    toOver B S hS = toEtaleSite B S hS ⋙ Scheme.Etale.forget S :=
+    toOver B S hS = toEtaleSite B S hS ⋙ AlgebraicGeometry.Scheme.Etale.forget S :=
   rfl
 
 variable (F : S.Modules) [F.IsQuasicoherent]
@@ -171,7 +173,7 @@ underlying presheaf is the restriction on the nose. -/
 public def associatedModuleSheafIsoRestriction :
     associatedModuleAbelianSheaf B S hS F ≅
       ((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (topology B S hS) (Scheme.smallEtaleTopology S)).obj (smallEtaleAssociatedSheaf S F) where
+        (topology B S hS) (AlgebraicGeometry.Scheme.smallEtaleTopology S)).obj (smallEtaleAssociatedSheaf S F) where
   hom := ⟨(associatedModulePresheafIsoRestriction B S hS F).hom⟩
   inv := ⟨(associatedModulePresheafIsoRestriction B S hS F).inv⟩
   hom_inv_id := Sheaf.hom_ext (associatedModulePresheafIsoRestriction B S hS F).hom_inv_id
@@ -191,8 +193,8 @@ public theorem preservesLimitsOfShape_walkingCospan_toEtaleSite :
   have h1 : PreservesLimitsOfShape WalkingCospan (toOver B S hS) :=
     preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget S)
   have h2 : PreservesLimitsOfShape WalkingCospan
-      (toEtaleSite B S hS ⋙ Scheme.Etale.forget S) := h1
-  exact preservesLimitsOfShape_of_reflects_of_preserves _ (Scheme.Etale.forget S)
+      (toEtaleSite B S hS ⋙ AlgebraicGeometry.Scheme.Etale.forget S) := h1
+  exact preservesLimitsOfShape_of_reflects_of_preserves _ (AlgebraicGeometry.Scheme.Etale.forget S)
 
 /-- **The comparison of the iterated fibre products of a family of the size-bounded small
 étale site with those of its image family on Mathlib's is invertible.**  This is the hypothesis
@@ -246,3 +248,4 @@ public theorem isZero_cechCohomology_succ_associatedModule {T : SmallEtale B S h
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

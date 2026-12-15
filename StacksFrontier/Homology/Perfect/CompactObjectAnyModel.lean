@@ -4,6 +4,7 @@ public import StacksFrontier.Homology.DerivedCategory.ModelComparison
 public import StacksFrontier.Homology.Perfect.LargeUniverse
 import all StacksFrontier.Homology.Perfect.Characterizing
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -53,7 +54,7 @@ the homotopy-colimit presentation is met.
 * [The Stacks Project, Tag 07LT](https://stacks.math.columbia.edu/tag/07LT)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.DerivedModel
 
 universe u v w z
@@ -79,11 +80,11 @@ types in the module universe. -/
 theorem isPerfect_iff_isCompactObject_max {R : Type u} [CommRing R]
     [h : HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
     (K : DerivedCategory (ModuleCat.{max u v} R)) :
-    IsPerfect K ↔ IsCompactObject.{max u v} K := by
+    IsPerfect K ↔ CategoryTheory.IsCompactObject.{max u v} K := by
   let hstd := HasDerivedCategory.standard (ModuleCat.{max u v} R)
   let := modelEquiv_functor_additive h hstd
   rw [isPerfect_iff_isPerfect_modelEquiv h hstd K,
-    isCompactObject_iff_isCompactObject_obj (modelEquiv h hstd).functor K]
+    CategoryTheory.isCompactObject_iff_isCompactObject_obj (modelEquiv h hstd).functor K]
   exact StacksDraft.Perfect.isPerfect_iff_isCompactObject_max.{u, v} _
 
 /-- A chosen derived category of `R`-modules whose morphisms live in the module universe itself.
@@ -109,3 +110,4 @@ theorem nonempty_locallySmallDerivedCategory {R : Type u} [CommRing R] :
 end StacksDraft.Perfect.AnyModel
 
 end
+end Stacks

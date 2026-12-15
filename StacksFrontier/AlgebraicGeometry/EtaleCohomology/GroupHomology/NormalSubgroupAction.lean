@@ -98,7 +98,7 @@ public theorem const_smul_eq (hV : IsSmoothFor G V) (a : Λ) (v : V) :
 omit [IsTopologicalGroup Γ] [G.Normal] in
 /-- The group elements of `Λ[[G]]` act on `V` through the action of `G`. -/
 public theorem of_smul_eq (hV : IsSmoothFor G V) (g : G) (v : V) :
-    (letI := completedGroupAlgebraModule Λ hV; (of g : CompletedGroupAlgebra Λ G) • v) =
+    (letI := completedGroupAlgebraModule Λ hV; (GroupHomology.CompletedGroupAlgebra.of g : CompletedGroupAlgebra Λ G) • v) =
       (g : Γ) • v := by
   rw [completedGroupAlgebra_smul_def, toAddMonoidEnd_of]
   rfl
@@ -109,7 +109,7 @@ public theorem smul_completedGroupAlgebra_smul (hV : IsSmoothFor G V) (γ : Γ)
     (a : CompletedGroupAlgebra Λ G) (v : V) :
     γ • (CompletedGroupAlgebra.toAddMonoidEnd (Λ := Λ) (G := G) V hV a v) =
       CompletedGroupAlgebra.toAddMonoidEnd (Λ := Λ) (G := G) V hV
-        (mapRingEquiv (conjContinuousMulEquiv G γ) a) (γ • v) := by
+        (GroupHomology.CompletedGroupAlgebra.mapRingEquiv (conjContinuousMulEquiv G γ) a) (γ • v) := by
   obtain ⟨U, hU⟩ := hV
   have hU' : ∀ g ∈ U, ∀ v : V, g • v = v := hU
   set c := conjContinuousMulEquiv G γ

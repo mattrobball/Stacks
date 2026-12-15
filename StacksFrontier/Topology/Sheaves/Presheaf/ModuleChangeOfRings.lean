@@ -71,7 +71,7 @@ open CategoryTheory PresheafOfModules
 variable {C : Type u} [SmallCategory C]
 
 /-- The presheaf of (general) rings underlying a presheaf of commutative rings. -/
-abbrev toRingCat (R : Cᵒᵖ ⥤ CommRingCat.{u}) : Cᵒᵖ ⥤ RingCat.{u} :=
+abbrev _root_.Stacks.toRingCat (R : Cᵒᵖ ⥤ CommRingCat.{u}) : Cᵒᵖ ⥤ RingCat.{u} :=
   R ⋙ forget₂ CommRingCat RingCat
 
 /-- The morphism of presheaves of (general) rings underlying a morphism of
@@ -80,15 +80,15 @@ presheaves of commutative rings.
 The target type is `(𝟭 C).op ⋙ toRingCat 𝒪₂` rather than `toRingCat 𝒪₂` (which
 is definitionally equal) so that this map plugs directly into Mathlib's
 `F`-indexed pullback/pushforward API with `F = 𝟭 C`. -/
-abbrev toRingCatMap {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
-    toRingCat 𝒪₁ ⟶ (𝟭 C).op ⋙ toRingCat 𝒪₂ :=
+abbrev _root_.Stacks.toRingCatMap {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
+    Stacks.toRingCat 𝒪₁ ⟶ (𝟭 C).op ⋙ Stacks.toRingCat 𝒪₂ :=
   Functor.whiskerRight α (forget₂ CommRingCat RingCat)
 
 /-- **Definition (Presheaf of modules).** The category of presheaves of `R`-modules
 over a presheaf of commutative rings `R : Cᵒᵖ ⥤ CommRingCat`. -/
 @[sga "4 II 6.7" "special case", sga "7 VI 3.1(a)" "more general"]
-abbrev PModuleStruct (R : Cᵒᵖ ⥤ CommRingCat.{u}) : Type _ :=
-  PresheafOfModules.{u} (toRingCat R)
+abbrev _root_.Stacks.PModuleStruct (R : Cᵒᵖ ⥤ CommRingCat.{u}) : Type _ :=
+  PresheafOfModules.{u} (Stacks.toRingCat R)
 
 /-- **Definition (Restriction of scalars).** Restriction of scalars along a morphism
 of presheaves of (commutative) rings `α : 𝒪₁ ⟶ 𝒪₂` is the functor
@@ -98,10 +98,10 @@ Sectionwise, `((restrictionFunctor α).obj ℱ).obj U` is the abelian group `ℱ
 with the `𝒪₁(U)`-module structure obtained from the `𝒪₂(U)`-module structure on
 `ℱ(U)` by restriction along the ring morphism `α.app U : 𝒪₁(U) ⟶ 𝒪₂(U)`. -/
 @[sga "4 XVIII 3.1.12.1" "partial"]
-noncomputable abbrev restrictionFunctor
+noncomputable abbrev _root_.Stacks.restrictionFunctor
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
-    PModuleStruct 𝒪₂ ⥤ PModuleStruct 𝒪₁ :=
-  PresheafOfModules.pushforward.{u} (F := 𝟭 C) (toRingCatMap α)
+    Stacks.PModuleStruct 𝒪₂ ⥤ Stacks.PModuleStruct 𝒪₁ :=
+  PresheafOfModules.pushforward.{u} (F := 𝟭 C) (Stacks.toRingCatMap α)
 
 /-- **Definition (Tensor product / change-of-rings functor).** Given a morphism
 `α : 𝒪₁ ⟶ 𝒪₂` of presheaves of commutative rings, the change-of-rings functor
@@ -111,10 +111,10 @@ Constructed as Mathlib's `PresheafOfModules.pullback`, an abstract left adjoint 
 restriction functor; nothing in this definition computes its sections. On the site of opens of a
 topological space it is isomorphic to the explicit sectionwise tensor product presheaf
 `U ↦ 𝒪₂(U) ⊗_{𝒪₁(U)} 𝒢(U)`, by `tensorPresheafIsoTensorPresheafFunctor`. -/
-noncomputable abbrev tensorPresheaf
+noncomputable abbrev _root_.Stacks.tensorPresheaf
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
-    PModuleStruct 𝒪₁ ⥤ PModuleStruct 𝒪₂ :=
-  PresheafOfModules.pullback.{u} (F := 𝟭 C) (toRingCatMap α)
+    Stacks.PModuleStruct 𝒪₁ ⥤ Stacks.PModuleStruct 𝒪₂ :=
+  PresheafOfModules.pullback.{u} (F := 𝟭 C) (Stacks.toRingCatMap α)
 
 /-- The abstract change of rings adjunction: given a morphism `α : 𝒪₁ ⟶ 𝒪₂` of presheaves of
 commutative rings on a small category `C`, Mathlib's pullback `tensorPresheaf α` is left adjoint
@@ -123,51 +123,51 @@ to the restriction-of-scalars functor `restrictionFunctor α = (-)_{𝒪₁}`.
 This is Mathlib's `PresheafOfModules.pullbackPushforwardAdjunction`, specialised to `F = 𝟭 C`,
 and holds by construction of the pullback. Stacks 006R, about the explicit sectionwise tensor
 product presheaf, is `Stacks.Sheafify.ChangeOfRingsAdjunction.tensorPresheafAdjunction`. -/
-noncomputable def tensorPresheafAdj
+noncomputable def _root_.Stacks.tensorPresheafAdj
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
-    PresheafOfModules.pullback.{u} (F := 𝟭 C) (toRingCatMap α) ⊣
-      PresheafOfModules.pushforward.{u} (F := 𝟭 C) (toRingCatMap α) :=
-  PresheafOfModules.pullbackPushforwardAdjunction.{u} (F := 𝟭 C) (toRingCatMap α)
+    PresheafOfModules.pullback.{u} (F := 𝟭 C) (Stacks.toRingCatMap α) ⊣
+      PresheafOfModules.pushforward.{u} (F := 𝟭 C) (Stacks.toRingCatMap α) :=
+  PresheafOfModules.pullbackPushforwardAdjunction.{u} (F := 𝟭 C) (Stacks.toRingCatMap α)
 
 /-- The hom-set bijection `Hom(tensorPresheaf α 𝒢, ℱ) ≃ Hom_{𝒪₁}(𝒢, ℱ_{𝒪₁})` of the abstract
 adjunction `tensorPresheafAdj`, natural in both variables `𝒢` and `ℱ`. Stacks 006R, about the
 explicit sectionwise tensor product presheaf, is
 `Stacks.Sheafify.ChangeOfRingsAdjunction.tensorPresheafHomEquiv`. -/
-noncomputable def tensorHomEquiv
+noncomputable def _root_.Stacks.Root.tensorHomEquiv
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂)
-    (𝒢 : PModuleStruct 𝒪₁) (ℱ : PModuleStruct 𝒪₂) :
-    ((tensorPresheaf α).obj 𝒢 ⟶ ℱ) ≃ (𝒢 ⟶ (restrictionFunctor α).obj ℱ) :=
-  (tensorPresheafAdj α).homEquiv 𝒢 ℱ
+    (𝒢 : Stacks.PModuleStruct 𝒪₁) (ℱ : Stacks.PModuleStruct 𝒪₂) :
+    ((Stacks.tensorPresheaf α).obj 𝒢 ⟶ ℱ) ≃ (𝒢 ⟶ (Stacks.restrictionFunctor α).obj ℱ) :=
+  (Stacks.tensorPresheafAdj α).homEquiv 𝒢 ℱ
 
 /-- Mathlib's pullback `tensorPresheaf α` is a left adjoint; a direct consequence of
 `tensorPresheafAdj`. -/
-theorem tensorPresheaf_isLeftAdjoint
+theorem _root_.Stacks.tensorPresheaf_isLeftAdjoint
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂) :
-    (tensorPresheaf α).IsLeftAdjoint :=
-  (tensorPresheafAdj α).isLeftAdjoint
+    (Stacks.tensorPresheaf α).IsLeftAdjoint :=
+  (Stacks.tensorPresheafAdj α).isLeftAdjoint
 
 /-- **Naturality of `tensorHomEquiv` in `ℱ`.**
 
 For a morphism `g : ℱ ⟶ ℱ'` in `PModuleStruct 𝒪₂` and a morphism
 `Φ : 𝒪₂ ⊗_{p,𝒪₁} 𝒢 ⟶ ℱ`, postcomposition by `g` corresponds via
 `tensorHomEquiv` to postcomposition with `(restrictionFunctor α).map g`. -/
-theorem tensorHomEquiv_naturality_right
+theorem _root_.Stacks.tensorHomEquiv_naturality_right
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂)
-    (𝒢 : PModuleStruct 𝒪₁) {ℱ ℱ' : PModuleStruct 𝒪₂} (g : ℱ ⟶ ℱ')
-    (Φ : (tensorPresheaf α).obj 𝒢 ⟶ ℱ) :
-    tensorHomEquiv α 𝒢 ℱ' (Φ ≫ g) =
-      tensorHomEquiv α 𝒢 ℱ Φ ≫ (restrictionFunctor α).map g :=
-  (tensorPresheafAdj α).homEquiv_naturality_right Φ g
+    (𝒢 : Stacks.PModuleStruct 𝒪₁) {ℱ ℱ' : Stacks.PModuleStruct 𝒪₂} (g : ℱ ⟶ ℱ')
+    (Φ : (Stacks.tensorPresheaf α).obj 𝒢 ⟶ ℱ) :
+    Stacks.Root.tensorHomEquiv α 𝒢 ℱ' (Φ ≫ g) =
+      Stacks.Root.tensorHomEquiv α 𝒢 ℱ Φ ≫ (Stacks.restrictionFunctor α).map g :=
+  (Stacks.tensorPresheafAdj α).homEquiv_naturality_right Φ g
 
 /-- **Naturality of `tensorHomEquiv` in `𝒢`.**
 
 For a morphism `h : 𝒢 ⟶ 𝒢'` in `PModuleStruct 𝒪₁` and a morphism
 `ψ : 𝒢' ⟶ (restrictionFunctor α).obj ℱ`, precomposition by `h` corresponds via
 `tensorHomEquiv.symm` to precomposition with `(tensorPresheaf α).map h`. -/
-theorem tensorHomEquiv_naturality_left_symm
+theorem _root_.Stacks.tensorHomEquiv_naturality_left_symm
     {𝒪₁ 𝒪₂ : Cᵒᵖ ⥤ CommRingCat.{u}} (α : 𝒪₁ ⟶ 𝒪₂)
-    {𝒢 𝒢' : PModuleStruct 𝒪₁} (h : 𝒢 ⟶ 𝒢') (ℱ : PModuleStruct 𝒪₂)
-    (ψ : 𝒢' ⟶ (restrictionFunctor α).obj ℱ) :
-    (tensorHomEquiv α 𝒢 ℱ).symm (h ≫ ψ) =
-      (tensorPresheaf α).map h ≫ (tensorHomEquiv α 𝒢' ℱ).symm ψ :=
-  (tensorPresheafAdj α).homEquiv_naturality_left_symm h ψ
+    {𝒢 𝒢' : Stacks.PModuleStruct 𝒪₁} (h : 𝒢 ⟶ 𝒢') (ℱ : Stacks.PModuleStruct 𝒪₂)
+    (ψ : 𝒢' ⟶ (Stacks.restrictionFunctor α).obj ℱ) :
+    (Stacks.Root.tensorHomEquiv α 𝒢 ℱ).symm (h ≫ ψ) =
+      (Stacks.tensorPresheaf α).map h ≫ (Stacks.Root.tensorHomEquiv α 𝒢' ℱ).symm ψ :=
+  (Stacks.tensorPresheafAdj α).homEquiv_naturality_left_symm h ψ

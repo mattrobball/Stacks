@@ -36,12 +36,13 @@ an equivalence too, quasi-inverse to `i_*`, so it induces bijections on `Ext¹`.
 * [Stacks Project, Tag 08MM](https://stacks.math.columbia.edu/tag/08MM)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -52,6 +53,7 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe e u
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
 universe w w' w'' v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -66,20 +68,21 @@ theorem mapExactFunctor_one_comp {C : Type u₁} [Category.{v₁} C] [Abelian C]
     (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (G : D ⥤ E) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     [PreservesFiniteLimits (F ⋙ G)] [PreservesFiniteColimits (F ⋙ G)] {A B : C}
-    (x : Ext.{w} A B 1) :
-    ((x.mapExactFunctor F : Ext.{w'} (F.obj A) (F.obj B) 1).mapExactFunctor G :
-        Ext.{w''} (G.obj (F.obj A)) (G.obj (F.obj B)) 1) =
-      (x.mapExactFunctor (F ⋙ G) : Ext.{w''} ((F ⋙ G).obj A) ((F ⋙ G).obj B) 1) := by
+    (x : CategoryTheory.Abelian.Ext.{w} A B 1) :
+    ((x.mapExactFunctor F : CategoryTheory.Abelian.Ext.{w'} (F.obj A) (F.obj B) 1).mapExactFunctor G :
+        CategoryTheory.Abelian.Ext.{w''} (G.obj (F.obj A)) (G.obj (F.obj B)) 1) =
+      (x.mapExactFunctor (F ⋙ G) : CategoryTheory.Abelian.Ext.{w''} ((F ⋙ G).obj A) ((F ⋙ G).obj B) 1) := by
   obtain ⟨X, i, p, w, hX, rfl⟩ := (extClass_surjective_and_eq_iff_iso_and_baerSum.{w} C A B).1 x
-  rw [mapExactFunctor_extClass, mapExactFunctor_extClass, mapExactFunctor_extClass]
+  rw [CategoryTheory.Abelian.Ext.mapExactFunctor_extClass, CategoryTheory.Abelian.Ext.mapExactFunctor_extClass, CategoryTheory.Abelian.Ext.mapExactFunctor_extClass]
 
 end CategoryTheory.Abelian.Ext
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {T T' : SchemesOver D.Y} (h : T ⟶ T') (r : T' ⟶ T) (hr : h ≫ r = 𝟙 T)
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -256,7 +259,7 @@ theorem retractionExt_mapExtAddHom {M N : SheafOfModules.{u} (Stacks.SheafOfModu
   have := preservesFiniteColimits_retraction_pushforwardModules h r hr hh
   have := preservesFiniteLimits_thickenedRetraction h r hr hh
   have := preservesFiniteColimits_thickenedRetraction h r hr hh
-  exact Abelian.Ext.mapExactFunctor_one_comp
+  exact CategoryTheory.Abelian.Ext.mapExactFunctor_one_comp
     (structureRestrict (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap h)))
     (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap r)).pushforwardModules x
 
@@ -276,7 +279,7 @@ theorem bijective_thickenedRetractionExt
   have := preservesFiniteColimits_thickenedRetraction h r hr hh
   have : (thickenedRetraction (D := D) h r).Full := Functor.IsEquivalence.full
   have : (thickenedRetraction (D := D) h r).Faithful := Functor.IsEquivalence.faithful
-  exact Functor.mapExtAddHom_one_bijective.{e, e} (thickenedRetraction h r) N M
+  exact CategoryTheory.Functor.mapExtAddHom_one_bijective.{e, e} (thickenedRetraction h r) N M
     (fun E _ _ _ _ => ⟨_, ⟨(thickenedRetraction h r).objObjPreimageIso E⟩⟩)
 
 end Ext
@@ -284,3 +287,4 @@ end Ext
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

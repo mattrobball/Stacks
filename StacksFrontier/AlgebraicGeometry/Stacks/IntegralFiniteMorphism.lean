@@ -91,15 +91,17 @@ projection is `𝒵 ×_𝒴 𝒳 ⟶ 𝒳`, which is the 1-morphism the source's
 * [Stacks Project, Tag 0CHW](https://stacks.math.columbia.edu/tag/0CHW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Definition
 
@@ -118,9 +120,9 @@ abbrev IsIntegralHom (f : 𝒳 ⟶ 𝒴) : Prop :=
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsIntegralHom B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -161,11 +163,11 @@ of Stacks 04XB by **Stacks 045C**, which applies because integrality of morphism
 spaces is stable under base change and local at the target for the fppf precoverage. -/
 @[stacks 0CHV "integral"]
 theorem isIntegralHom_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsIntegralHom B S hS g) :
     IsIntegralHom B S hS P.fst := by
   obtain ⟨hgr, hPg⟩ := hg
-  have hD : Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
     isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP
   exact ⟨Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       𝒵.val 𝒴.val 𝒳.val g.hom f.hom (toCatFiberedInGroupoids B S hS P) hD hgr,
@@ -182,11 +184,11 @@ of Stacks 04XB by **Stacks 045C**, which applies because finiteness of morphisms
 spaces is stable under base change and local at the target for the fppf precoverage. -/
 @[stacks 0CHV "finite"]
 theorem isFinite_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsFinite B S hS g) :
     IsFinite B S hS P.fst := by
   obtain ⟨hgr, hPg⟩ := hg
-  have hD : Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
     isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP
   exact ⟨Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       𝒵.val 𝒴.val 𝒳.val g.hom f.hom (toCatFiberedInGroupoids B S hS P) hD hgr,
@@ -239,3 +241,4 @@ end Composition
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

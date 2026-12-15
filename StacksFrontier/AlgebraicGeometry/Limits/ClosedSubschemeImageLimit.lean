@@ -30,19 +30,21 @@ canonical cone with vertex `Z` on that system is a limit cone: `lim Z_k = Z`.
 * [Stacks Project, Tag 056A](https://stacks.math.columbia.edu/tag/056A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inverse system of scheme-theoretic images -/
 
 section System
 
-variable {K : Type v} [Category.{w} K] (N : K ⥤ Scheme.{u}) (c : Cone N) {Z : Scheme.{u}}
+variable {K : Type v} [Category.{w} K] (N : K ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone N) {Z : AlgebraicGeometry.Scheme.{u}}
   (i : Z ⟶ c.pt)
 
 /-- The transition morphism of the system of scheme-theoretic images of `Z` in the stages: the
@@ -72,13 +74,13 @@ lemma toImage_closedSubschemeImageTransition {j k : K} (a : j ⟶ k) :
 
 /-- The transition morphisms of the system of images are affine when those of the diagram
 are. -/
-lemma isAffineHom_closedSubschemeImageTransition {j k : K} (a : j ⟶ k) [IsAffineHom (N.map a)] :
-    IsAffineHom (closedSubschemeImageTransition N c i a) :=
+lemma isAffineHom_closedSubschemeImageTransition {j k : K} (a : j ⟶ k) [AlgebraicGeometry.IsAffineHom (N.map a)] :
+    AlgebraicGeometry.IsAffineHom (closedSubschemeImageTransition N c i a) :=
   Scheme.Hom.isAffineHom_imageMap _ _ _ _ _
 
 /-- The inverse system of the scheme-theoretic images of the closed subscheme `Z` of the limit in
 the stages of the diagram. -/
-@[reducible] noncomputable def closedSubschemeImageSystem : K ⥤ Scheme.{u} where
+@[reducible] noncomputable def closedSubschemeImageSystem : K ⥤ AlgebraicGeometry.Scheme.{u} where
   obj k := (i ≫ c.π.app k).image
   map a := closedSubschemeImageTransition N c i a
   map_id k := by
@@ -92,7 +94,7 @@ the stages of the diagram. -/
 
 /-- The transition morphisms of the system of images are affine when those of the diagram are. -/
 instance isAffineHom_closedSubschemeImageSystem_map {j k : K} (a : j ⟶ k)
-    [IsAffineHom (N.map a)] : IsAffineHom ((closedSubschemeImageSystem N c i).map a) :=
+    [AlgebraicGeometry.IsAffineHom (N.map a)] : AlgebraicGeometry.IsAffineHom ((closedSubschemeImageSystem N c i).map a) :=
   isAffineHom_closedSubschemeImageTransition N c i a
 
 /-- The closed immersions of the images into the stages, as a morphism of systems. -/
@@ -108,8 +110,8 @@ lemma closedSubschemeImageSystemι_app (k : K) :
 
 /-- Each component of `closedSubschemeImageSystemι` is a closed immersion. -/
 instance isClosedImmersion_closedSubschemeImageSystemι_app (k : K) :
-    IsClosedImmersion ((closedSubschemeImageSystemι N c i).app k) :=
-  inferInstanceAs (IsClosedImmersion (i ≫ c.π.app k).imageι)
+    AlgebraicGeometry.IsClosedImmersion ((closedSubschemeImageSystemι N c i).app k) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (i ≫ c.π.app k).imageι)
 
 /-- The cone with vertex the closed subscheme `Z` on the system of its images in the stages, whose
 leg at `k` is the canonical morphism from `Z` to its image in `N.obj k`. -/
@@ -129,7 +131,7 @@ into `N.obj k`, is `i ≫ c.π.app k`. -/
 lemma closedSubschemeImageCone_π_app_comp_imageι (k : K) :
     (closedSubschemeImageCone N c i).π.app k ≫ (closedSubschemeImageSystemι N c i).app k =
       i ≫ c.π.app k :=
-  Scheme.Hom.toImage_imageι _
+  AlgebraicGeometry.Scheme.Hom.toImage_imageι _
 
 end System
 
@@ -137,17 +139,17 @@ end System
 
 section IsLimit
 
-variable {K : Type v} [Category.{w} K] [IsCofiltered K] (N : K ⥤ Scheme.{u})
-  [∀ {a b : K} (h : a ⟶ b), IsAffineHom (N.map h)] (c : Cone N) {Z : Scheme.{u}}
-  (i : Z ⟶ c.pt) [IsClosedImmersion i]
+variable {K : Type v} [Category.{w} K] [IsCofiltered K] (N : K ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {a b : K} (h : a ⟶ b), AlgebraicGeometry.IsAffineHom (N.map h)] (c : Cone N) {Z : AlgebraicGeometry.Scheme.{u}}
+  (i : Z ⟶ c.pt) [AlgebraicGeometry.IsClosedImmersion i]
 
-omit [IsClosedImmersion i] in
+omit [AlgebraicGeometry.IsClosedImmersion i] in
 /-- The ideal sheaf of `Z` in the limit is contained in the supremum of the inverse images of the
 ideal sheaves of the images of `Z` at the stages. -/
 private lemma ker_le_iSup_ker_comap (hc : IsLimit c) :
     i.ker ≤ ⨆ k : K, (i ≫ c.π.app k).ker.comap (c.π.app k) := by
   refine (le_iSup_comap_map_of_isLimit N c hc i.ker).trans (iSup_le fun k => ?_)
-  rw [← Scheme.Hom.ker_comp]
+  rw [← AlgebraicGeometry.Scheme.Hom.ker_comp]
   exact le_iSup (fun k : K => (i ≫ c.π.app k).ker.comap (c.π.app k)) k
 
 /-- The morphism to the limit induced by a cone on the system of images. -/
@@ -155,13 +157,13 @@ private noncomputable def coneLiftAux (hc : IsLimit c)
     (s : Cone (closedSubschemeImageSystem N c i)) : s.pt ⟶ c.pt :=
   hc.lift ((Cone.postcompose (closedSubschemeImageSystemι N c i)).obj s)
 
-omit [IsCofiltered K] [∀ {a b : K} (h : a ⟶ b), IsAffineHom (N.map h)] [IsClosedImmersion i] in
+omit [IsCofiltered K] [∀ {a b : K} (h : a ⟶ b), AlgebraicGeometry.IsAffineHom (N.map h)] [AlgebraicGeometry.IsClosedImmersion i] in
 private lemma coneLiftAux_comp_π_app (hc : IsLimit c)
     (s : Cone (closedSubschemeImageSystem N c i)) (k : K) :
     coneLiftAux N c i hc s ≫ c.π.app k = s.π.app k ≫ (i ≫ c.π.app k).imageι :=
   hc.fac _ k
 
-omit [IsCofiltered K] [∀ {a b : K} (h : a ⟶ b), IsAffineHom (N.map h)] [IsClosedImmersion i] in
+omit [IsCofiltered K] [∀ {a b : K} (h : a ⟶ b), AlgebraicGeometry.IsAffineHom (N.map h)] [AlgebraicGeometry.IsClosedImmersion i] in
 /-- The supremum of the inverse images of the ideal sheaves of the images of `Z` is contained in
 the kernel of the morphism to the limit induced by a cone on the system of images. -/
 private lemma iSup_ker_comap_le_ker_coneLiftAux (hc : IsLimit c)
@@ -173,30 +175,30 @@ private lemma iSup_ker_comap_le_ker_coneLiftAux (hc : IsLimit c)
     _ ≤ (pullback.lift (coneLiftAux N c i hc s) (s.π.app k)
             (coneLiftAux_comp_π_app N c i hc s k) ≫
           pullback.fst (c.π.app k) (i ≫ c.π.app k).imageι).ker :=
-        Scheme.Hom.le_ker_comp _ _
-    _ = (coneLiftAux N c i hc s).ker := congrArg Scheme.Hom.ker (pullback.lift_fst _ _ _)
+        AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+    _ = (coneLiftAux N c i hc s).ker := congrArg AlgebraicGeometry.Scheme.Hom.ker (pullback.lift_fst _ _ _)
 
 /-- The morphism from the vertex of a cone on the system of images to `Z`. -/
 private noncomputable def coneLift (hc : IsLimit c)
     (s : Cone (closedSubschemeImageSystem N c i)) : s.pt ⟶ Z :=
-  IsClosedImmersion.lift i (coneLiftAux N c i hc s)
+  AlgebraicGeometry.IsClosedImmersion.lift i (coneLiftAux N c i hc s)
     ((ker_le_iSup_ker_comap N c i hc).trans (iSup_ker_comap_le_ker_coneLiftAux N c i hc s))
 
 private lemma coneLift_comp (hc : IsLimit c) (s : Cone (closedSubschemeImageSystem N c i)) :
     coneLift N c i hc s ≫ i = coneLiftAux N c i hc s :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 private lemma coneLift_fac (hc : IsLimit c) (s : Cone (closedSubschemeImageSystem N c i))
     (k : K) : coneLift N c i hc s ≫ (i ≫ c.π.app k).toImage = s.π.app k := by
   refine (cancel_mono (i ≫ c.π.app k).imageι).mp ?_
-  rw [Category.assoc, Scheme.Hom.toImage_imageι, ← Category.assoc, coneLift_comp,
+  rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, ← Category.assoc, coneLift_comp,
     coneLiftAux_comp_π_app]
 
 private lemma coneLift_uniq (hc : IsLimit c) (s : Cone (closedSubschemeImageSystem N c i))
     (m : s.pt ⟶ Z) (hm : ∀ k, m ≫ (i ≫ c.π.app k).toImage = s.π.app k) :
     m = coneLift N c i hc s := by
   have key (k : K) : m ≫ i ≫ c.π.app k = coneLiftAux N c i hc s ≫ c.π.app k := by
-    rw [coneLiftAux_comp_π_app, ← hm k, Category.assoc, Scheme.Hom.toImage_imageι]
+    rw [coneLiftAux_comp_π_app, ← hm k, Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   refine (cancel_mono i).mp (hc.hom_ext fun k => ?_)
   rw [Category.assoc, key k, coneLift_comp]
 
@@ -215,3 +217,4 @@ end IsLimit
 end AlgebraicGeometry
 
 end
+end Stacks

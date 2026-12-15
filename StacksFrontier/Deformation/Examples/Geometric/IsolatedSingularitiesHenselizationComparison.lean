@@ -93,7 +93,8 @@ win. The low priority plays the role of an `attribute [-instance]` on the compet
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w v₁ u₁
 
@@ -1183,3 +1184,4 @@ public theorem nonempty_basedIso_henselizationPi
 end FamilyComparison
 
 end Deformation.Examples
+end Stacks

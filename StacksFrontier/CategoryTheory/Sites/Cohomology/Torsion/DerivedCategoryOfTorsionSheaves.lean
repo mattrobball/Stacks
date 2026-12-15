@@ -77,7 +77,7 @@ universe w v u
 
 open HomologicalComplex Opposite
 
-private lemma quasiIso_unop_inverse {A : Type*} [Category A] [Abelian A]
+private lemma _root_.Stacks.quasiIso_unop_inverse {A : Type*} [Category A] [Abelian A]
     {K L : CochainComplex Aᵒᵖ ℤ} (f : K ⟶ L) [QuasiIso f] :
     QuasiIso (((CochainComplex.opEquivalence A).inverse.map f).unop) := by
   rw [quasiIso_iff]
@@ -86,7 +86,7 @@ private lemma quasiIso_unop_inverse {A : Type*} [Category A] [Abelian A]
   exact (ShortComplex.quasiIso_opMap_iff _).mp ((quasiIsoAt_iff' f (-(i+1)) (-i) (-(i-1))
     (by simp; omega) (by simp; omega)).mp (inferInstance : QuasiIsoAt f (-i)))
 
-private lemma mono_nsmul_mappingCone {A : Type*} [Category A] [Abelian A]
+private lemma _root_.Stacks.mono_nsmul_mappingCone {A : Type*} [Category A] [Abelian A]
     {K L : CochainComplex A ℤ} (f : K ⟶ L) (i : ℤ) (n : ℕ)
     [Mono (n • 𝟙 (K.X (i + 1)))] [Mono (n • 𝟙 (L.X i))] :
     Mono (n • 𝟙 ((CochainComplex.mappingCone f).X i)) := by
@@ -103,7 +103,7 @@ private lemma mono_nsmul_mappingCone {A : Type*} [Category A] [Abelian A]
   rw [← Category.comp_id g, ← CochainComplex.mappingCone.id_X f i (i+1) rfl]
   simp [Preadditive.comp_add, ← Category.assoc, h₁, h₂]
 
-private lemma exists_divisible_complex_replacement {A : Type*} [Category A] [Abelian A]
+private lemma _root_.Stacks.exists_divisible_complex_replacement {A : Type*} [Category A] [Abelian A]
     {K D : CochainComplex A ℤ} (f : K ⟶ D) [Mono f]
     (hD : ∀ i (n : ℕ), 0 < n → Epi (n • 𝟙 (D.X i))) :
     ∃ (I : CochainComplex A ℤ) (g : K ⟶ I), QuasiIso g ∧
@@ -122,7 +122,7 @@ private lemma exists_divisible_complex_replacement {A : Type*} [Category A] [Abe
   let g : K ⟶ I := (E.unitIso.app (op K)).inv.unop ≫ (E.inverse.map q).unop
   refine ⟨I, g, ?_, ?_⟩
   · have : QuasiIso ((E.unitIso.app (op K)).inv.unop) := inferInstance
-    exact quasiIso_comp (hφ' := quasiIso_unop_inverse q) _ _
+    exact quasiIso_comp (hφ' := Stacks.quasiIso_unop_inverse q) _ _
   · intro i n hn
     have hQ (j : ℤ) : Epi (n • 𝟙 ((cokernel f).X j)) := by
       have := hD j n hn
@@ -137,7 +137,7 @@ private lemma exists_divisible_complex_replacement {A : Type*} [Category A] [Abe
       have := hD (-(-i)) n hn
       change Mono ((n • 𝟙 (D.X (-(-i)))).op)
       infer_instance
-    have := mono_nsmul_mappingCone S'.f (-i) n
+    have := Stacks.mono_nsmul_mappingCone S'.f (-i) n
     change Epi ((n • 𝟙 (M.X (-i))).unop)
     infer_instance
 
@@ -152,7 +152,7 @@ variable {A B D E : Type*} [Category A] [Category B] [Category D] [Category E]
   (M : B ⥤ E) [M.IsLocalization V] [M.Additive]
   (F : A ⥤ B) [F.Additive]
 
-private lemma localized_homMap_eq_zero_of_replacements
+private lemma _root_.Stacks.localized_homMap_eq_zero_of_replacements
     (hW : ∀ {X Y : A} (f : X ⟶ Y), W f ↔ V (F.map f))
     (hR : ∀ (Y : A) (Z : B) (s : F.obj Y ⟶ Z), V s →
       ∃ (Z' : B) (i : Z ⟶ Z') (R : A) (c : F.obj R ⟶ Z'),
@@ -188,7 +188,7 @@ private lemma localized_homMap_eq_zero_of_replacements
 
 omit [Preadditive A] [Preadditive B] [Preadditive D] [Preadditive E]
   [W.HasLeftCalculusOfFractions] [L.Additive] in
-private lemma localized_homMap_surjective_of_replacements
+private lemma _root_.Stacks.localized_homMap_surjective_of_replacements
     (hW : ∀ {X Y : A} (f : X ⟶ Y), W f ↔ V (F.map f))
     (hR : ∀ (Y : A) (Z : B) (s : F.obj Y ⟶ Z), V s →
       ∃ (Z' : B) (i : Z ⟶ Z') (R : A) (c : F.obj R ⟶ Z'),
@@ -221,7 +221,7 @@ private lemma localized_homMap_surjective_of_replacements
 
 end LocalizedReplacements
 
-private lemma localized_full_faithful_of_replacements
+private lemma _root_.Stacks.localized_full_faithful_of_replacements
     {A B D E : Type*} [Category A] [Category B] [Category D] [Category E]
     [Preadditive A] [Preadditive B] [Preadditive D] [Preadditive E]
     (W : MorphismProperty A) (V : MorphismProperty B)
@@ -242,7 +242,7 @@ private lemma localized_full_faithful_of_replacements
   constructor
   · apply G.full_of_comp_essSurj L
     intro X Y a
-    obtain ⟨b, hb⟩ := localized_homMap_surjective_of_replacements W V L M F hW hR
+    obtain ⟨b, hb⟩ := Stacks.localized_homMap_surjective_of_replacements W V L M F hW hR
       (e.hom.app X ≫ a ≫ e.inv.app Y)
     refine ⟨b, ?_⟩
     change Φ.homMap L M b = _ at hb
@@ -251,12 +251,12 @@ private lemma localized_full_faithful_of_replacements
   · apply G.faithful_of_comp_essSurj L
     intro X Y f g hfg
     apply sub_eq_zero.mp
-    apply localized_homMap_eq_zero_of_replacements W V L M F hW hR
+    apply Stacks.localized_homMap_eq_zero_of_replacements W V L M F hW hR
     change Φ.homMap L M _ = 0
     rw [Φ.homMap_apply L M G e, G.map_sub, hfg, sub_self]
     simp
 
-private theorem homotopyCategory_quasiIso_hasTwoOutOfThreeProperty
+private theorem _root_.Stacks.homotopyCategory_quasiIso_hasTwoOutOfThreeProperty
     {A : Type*} [Category A] [Abelian A] :
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).HasTwoOutOfThreeProperty where
   of_postcomp f g hg hfg i := by
@@ -299,7 +299,7 @@ public abbrev TorsionSheaf := (torsionSheafProperty J).FullSubcategory
 
 /- The torsion subsheaf is the sheafification of the pointwise torsion subgroup. -/
 private def pointwiseTorsionSubfunctor (F : Sheaf J AddCommGrpCat.{w}) :
-    Subfunctor (F.obj ⋙ forget AddCommGrpCat.{w}) where
+    Subfunctor (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{w}) where
   obj U := {x | ∃ n : ℕ, 0 < n ∧ n • x = 0}
   map {U V} f x hx := by
     obtain ⟨n, hn, hnx⟩ := hx
@@ -312,7 +312,7 @@ private def pointwiseTorsionSubfunctor (F : Sheaf J AddCommGrpCat.{w}) :
       _ = 0 := (F.obj.map f).hom'.map_zero
 
 private def locallyTorsionSubfunctor (F : Sheaf J AddCommGrpCat.{w}) :
-    Subfunctor (F.obj ⋙ forget AddCommGrpCat.{w}) :=
+    Subfunctor (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{w}) :=
   (pointwiseTorsionSubfunctor J F).sheafify J
 
 omit [HasSheafify J AddCommGrpCat.{w}] in
@@ -392,7 +392,7 @@ private def torsionSubfunctorPresheafι (F : Sheaf J AddCommGrpCat.{w}) :
 omit [HasSheafify J AddCommGrpCat.{w}] in
 private theorem torsionSubfunctorPresheaf_isSheaf (F : Sheaf J AddCommGrpCat.{w}) :
     Presheaf.IsSheaf J (torsionSubfunctorPresheaf J F) := by
-  apply Presheaf.isSheaf_of_isSheaf_comp J (s := forget AddCommGrpCat.{w})
+  apply Presheaf.isSheaf_of_isSheaf_comp J (s := CategoryTheory.forget AddCommGrpCat.{w})
   rw [isSheaf_iff_isSheaf_of_type]
   change Presieve.IsSheaf J (locallyTorsionSubfunctor J F).toFunctor
   apply Subfunctor.sheafify_isSheaf
@@ -571,10 +571,10 @@ private theorem exists_local_kernel_lift {S : ShortComplex (Sheaf J AddCommGrpCa
 public instance torsionSheafProperty_isSerreClass :
     (torsionSheafProperty J).IsSerreClass where
   exists_zero := by
-    refine ⟨0, isZero_zero _, fun U x => ⟨⊤, J.top_mem U, fun V f hf => ⟨1, by omega, ?_⟩⟩⟩
+    refine ⟨0, Limits.isZero_zero _, fun U x => ⟨⊤, J.top_mem U, fun V f hf => ⟨1, by omega, ?_⟩⟩⟩
     have hx : x = 0 := (AddCommGrpCat.isZero_iff_subsingleton.mp
       (((sheafSections J AddCommGrpCat.{w}).obj (op U)).map_isZero
-        (isZero_zero (Sheaf J AddCommGrpCat.{w})))).elim _ _
+        (Limits.isZero_zero (Sheaf J AddCommGrpCat.{w})))).elim _ _
     simp [hx]
   prop_of_mono := by
     intro F G f hf hG U x
@@ -646,7 +646,7 @@ public instance torsionSheafProperty_preservesFiniteLimits :
     PreservesFiniteLimits.{max u w, max u w,
       max (max (max (w + 1) u) w) v, max (max (max (w + 1) u) w) v}
       (torsionSheafProperty J).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
     (C := Sheaf J AddCommGrpCat.{w}) _
 
 /-- The inclusion of torsion sheaves into abelian sheaves preserves finite colimits. -/
@@ -654,7 +654,7 @@ public instance torsionSheafProperty_preservesFiniteColimits :
     PreservesFiniteColimits.{max u w, max u w,
       max (max (max (w + 1) u) w) v, max (max (max (w + 1) u) w) v}
       (torsionSheafProperty J).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
     (C := Sheaf J AddCommGrpCat.{w}) _
 
 omit [HasSheafify J AddCommGrpCat.{w}] in
@@ -675,7 +675,7 @@ private lemma section_eq_zero_of_locally_zero (F : Sheaf J AddCommGrpCat.{w})
     (hx : ∀ (V : C) (f : V ⟶ U), R f → F.obj.map f.op x = 0) : x = 0 := by
   have hF := (isSheaf_iff_isSheaf_of_type J _).mp
     (GrothendieckTopology.HasSheafCompose.isSheaf F.obj F.property
-      (F := forget AddCommGrpCat.{w}))
+      (F := CategoryTheory.forget AddCommGrpCat.{w}))
   apply (hF.isSeparated _ hR).ext
   intro V f hf
   change F.obj.map f.op x = F.obj.map f.op 0
@@ -870,7 +870,7 @@ private def reducedCharacterInclusion :
   app A := AddCommGrpCat.ofHom {
     toFun := fun a => ⟨fun χ => χ a, rfl⟩
     map_zero' := by ext χ; exact map_zero χ
-    map_add' := by intro a b; ext χ; exact map_add χ a b }
+    map_add' := by intro a b; ext χ; exact _root_.map_add χ a b }
   naturality A B f := by ext a; rfl
 
 private lemma reducedCharacterInclusion_mono (A : AddCommGrpCat.{w}) :
@@ -1070,7 +1070,7 @@ private lemma inclusionMapDerived_full_faithful :
       (torsionSheafProperty J).ι.mapDerivedCategory.Faithful := by
   let F := (torsionSheafProperty J).ι
   let c := ComplexShape.up ℤ
-  let adj := (torsionSubsheafAdjunction.{v, u, w} J).mapHomotopyCategory c
+  let adj := (CategoryTheory.Adjunction.mapHomotopyCategory (torsionSubsheafAdjunction.{v, u, w} J) c)
   have : (HomotopyCategory.quasiIso (Sheaf J AddCommGrpCat.{w}) c).HasTwoOutOfThreeProperty :=
     homotopyCategory_quasiIso_hasTwoOutOfThreeProperty
   apply localized_full_faithful_of_replacements

@@ -152,10 +152,11 @@ only `deformationSolutionAddTorsor` below puts the solution type back at
 * [Stacks Project, Tag 08UB](https://stacks.math.columbia.edu/tag/08UB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe w v u v' u'
 
@@ -214,7 +215,7 @@ def setoid : Setoid Sol where
       trans := fun {Q₁ Q₂ Q₃} h₁ h₂ => by rw [← T.o_add Q₁ Q₂ Q₃, h₁, h₂, add_zero] }
 
 /-- The set of isomorphism classes of solutions. -/
-abbrev IsomorphismClasses : Type u := Quotient T.setoid
+abbrev IsomorphismClasses : Type u := _root_.Quotient T.setoid
 
 /-- The isomorphism class of a solution. -/
 abbrev isoClass (Q : Sol) : T.IsomorphismClasses := Quotient.mk T.setoid Q
@@ -469,3 +470,4 @@ end Deformation
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

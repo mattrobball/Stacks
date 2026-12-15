@@ -83,7 +83,7 @@ section DerivedIso
 
 variable (K I : CochainComplex (StructureSheafModules Rc) ℤ) [I.IsKInjective]
   (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-  (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
+  (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
 
 /-- **The two models of the self-Ext algebra are isomorphic as sheaves of graded algebras, from a
 derived-category identification alone.**
@@ -119,7 +119,7 @@ Neither side mentions a K-injective complex or a comparison morphism: this is
 def selfExtAlgebraIsoOfStrictlyPerfect (A : DerivedCategory (StructureSheafModules Rc))
     (K : CochainComplex (StructureSheafModules Rc) ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
+    (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i))
     (η : DerivedCategory.Q.obj K ≅ A) :
     selfExtAlgebra Rc A ≅ homologyGradedAlgebra Rc K :=
   haveI := isKInjective_kInjectiveModel Rc A
@@ -142,7 +142,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 
 /-- **The object of `D(O♯)` that the Koszul complex presents**, namely the quotient `O♯/𝓘` when

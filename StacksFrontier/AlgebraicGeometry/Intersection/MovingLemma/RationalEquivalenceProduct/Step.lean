@@ -18,7 +18,7 @@ excess (Tags 0B0E, 0B1T, 0B1M and 0B60). This is the inductive step of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula AlgebraicGeometry.ProjectiveSpaceOfModule
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 
 universe u
 
@@ -67,12 +67,12 @@ theorem add_le_of_add_le_of_add_eq {x : WithBot ℕ∞} {N n a b : ℕ}
 section Step
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}} (N : ℕ)
-  (iX : Xb ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
-  [IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
+  (iX : Xb ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
+  [AlgebraicGeometry.IsVariety k (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
   {n : ℕ} (hn : topologicalKrullDim Xb = (n : WithBot ℕ∞))
-  {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (hU : Set.range j₀.base ⊆ regularLocus Xb)
-  (p : Y ⟶ Spec (.of k)) [IsVariety k p]
-  (hp : j₀ ≫ iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p) (hY : IsRegular Y)
+  {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (hU : Set.range j₀.base ⊆ AlgebraicGeometry.regularLocus Xb)
+  (p : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p]
+  (hp : j₀ ≫ iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p) (hY : AlgebraicGeometry.IsRegular Y)
 
 include hn hU hp in
 open scoped Classical in
@@ -83,15 +83,15 @@ is a cycle `γ` (the restriction to `Y` of `C · X̄` for the cone `C` of Tag 0B
 `α · γ` rationally trivial and `[Z] = γ - ∑ m_j [Z_j]` for closed subvarieties `Z_j` of
 dimension `s` meeting `α` properly and of excess at most `m`. -/
 theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
-    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, IsIntegral (W i).subscheme]
+    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme]
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
     (hInf : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (infinitySection p))
     (c : ι → ℤ) :
-    haveI : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+    haveI : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
     ∀ (m : ℕ) (z : Y), topologicalKrullDim (closure ({z} : Set Y)) = (s : WithBot ℕ∞) →
-      AlgebraicCycle.IntersectProperly
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
             (zeroFiber p (W i)).subschemeι r).val -
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
@@ -111,7 +111,7 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
             (infinityFiber p (W i)).subschemeι r).val)) γ ∈
           ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) ∧
         ∀ j ∈ S, topologicalKrullDim (closure ({w j} : Set Y)) = (s : WithBot ℕ∞) ∧
-          AlgebraicCycle.IntersectProperly
+          AlgebraicGeometry.AlgebraicCycle.IntersectProperly
             (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
               (zeroFiber p (W i)).subschemeι r).val -
             (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
@@ -120,7 +120,7 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
           ∀ T ∈ fibreComponentSets k p W, topologicalKrullDim ↥(closure ({w j} : Set Y) ∩ T) +
             (n : WithBot ℕ∞) ≤ ((s + r + m : ℕ) : WithBot ℕ∞) := by
   intro m z hz hαz hm hnot
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+  have : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
   have hαmem : ∀ x : Y, (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
       (zeroFiber p (W i)).subschemeι r).val -
@@ -138,8 +138,8 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
   -- `Y` has the dimension of `X̄`
   obtain ⟨y₁⟩ : Nonempty Y := ⟨z⟩
   have hdY : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
-    have h := ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k
-      (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀ isClosed_univ
+    have h := topologicalKrullDim_closure_image_of_isOpenImmersion k
+      (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀ isClosed_univ
       (IrreducibleSpace.isIrreducible_univ Y)
     have hdense : closure (j₀.base '' (Set.univ : Set Y)) = Set.univ := by
       rw [Set.image_univ]
@@ -201,21 +201,21 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
   refine ⟨IrreducibleCloseds Y, S, fun V => V.isIrreducible.genericPoint, mW,
     cycleComap j₀ j₀.isOpenEmbedding.injective (cycleComap iX iX.isClosedEmbedding.injective
       (torFormulaCycleIntersectionProduct (fieldChowSituation k)
-        (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+        (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
         (isRegular_projectiveSpaceOfModule k _) (s : ℤ)
         (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint 1)
         (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) 1))), ?_, ?_, ?_⟩
   · rw [hdisp, add_sub_cancel_right]
   · -- `α · (C · X̄)|_Y` is rationally trivial
-    have hPd : topologicalKrullDim (projectiveSpaceOfModule k (Fin (N + 1) → k)) =
+    have hPd : topologicalKrullDim (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) =
         (N : WithBot ℕ∞) :=
-      topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k)
-    by_cases hne : ∃ y₀ : Y, iX.base (j₀.base y₀) ∈ (C : Set (projectiveSpaceOfModule k _))
+      AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq (Module.finrank_fin_fun k)
+    by_cases hne : ∃ y₀ : Y, iX.base (j₀.base y₀) ∈ (C : Set (AlgebraicGeometry.projectiveSpaceOfModule k _))
     swap
     · have hγ0 : cycleComap j₀ j₀.isOpenEmbedding.injective
           (cycleComap iX iX.isClosedEmbedding.injective
             (torFormulaCycleIntersectionProduct (fieldChowSituation k)
-              (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+              (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
               (isRegular_projectiveSpaceOfModule k _) (s : ℤ)
               (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint 1)
               (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) 1))) = 0 := by
@@ -223,7 +223,7 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
         rw [cycleComap_apply, cycleComap_apply]
         by_contra hy
         have hm := mem_inter_of_torFormula_single_single_ne_zero k
-          (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
+          (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
           (isRegular_projectiveSpaceOfModule k _) hPd (s : ℤ) _ _ _ hy
         rw [C.isIrreducible.closure_genericPoint C.isClosed'] at hm
         exact hne ⟨y, hm.1.1⟩
@@ -241,24 +241,24 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
       rw [← Set.image_univ]
       exact (IrreducibleSpace.isIrreducible_univ Y).image _ (j₀ ≫ iX).continuous.continuousOn
     have hdimXs : topologicalKrullDim ↥(Set.range (j₀ ≫ iX).base) = (n : WithBot ℕ∞) := by
-      rw [← Set.image_univ, topologicalKrullDim_image_eq_of_isEmbedding hemb,
+      rw [← Set.image_univ, AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding hemb,
         topologicalKrullDim_univ, hdY]
     have hdR : topologicalKrullDim ↥(Set.range iX.base) = (n : WithBot ℕ∞) := by
-      rw [← Set.image_univ, topologicalKrullDim_image_eq_of_isEmbedding
+      rw [← Set.image_univ, AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding
         iX.isClosedEmbedding.isEmbedding, topologicalKrullDim_univ, hn]
-    have hCX : topologicalKrullDim ↥((C : Set (projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
+    have hCX : topologicalKrullDim ↥((C : Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
           Set.range (j₀ ≫ iX).base) +
-        topologicalKrullDim (projectiveSpaceOfModule k (Fin (N + 1) → k)) ≤
-        topologicalKrullDim ↥(C : Set (projectiveSpaceOfModule k (Fin (N + 1) → k))) +
+        topologicalKrullDim (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) ≤
+        topologicalKrullDim ↥(C : Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) +
           topologicalKrullDim ↥(Set.range (j₀ ≫ iX).base) := by
       have h := intersectProperly_closure_of_single hCprop
       rw [AlgebraicGeometry.intersectProperly_iff] at h
       change topologicalKrullDim ↥(closure ({C.isIrreducible.genericPoint} :
-          Set (projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
+          Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k))) ∩
           closure {iX.base (genericPoint Xb)}) +
-          topologicalKrullDim (projectiveSpaceOfModule k (Fin (N + 1) → k)) ≤
+          topologicalKrullDim (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) ≤
         topologicalKrullDim ↥(closure ({C.isIrreducible.genericPoint} :
-          Set (projectiveSpaceOfModule k (Fin (N + 1) → k)))) +
+          Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)))) +
           topologicalKrullDim ↥(closure {iX.base (genericPoint Xb)}) at h
       rw [C.isIrreducible.closure_genericPoint C.isClosed', ← range_eq_closure_singleton iX,
         hdR] at h
@@ -267,7 +267,7 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
         (Set.inter_subset_inter_right _ ?_)) _) h
       rintro _ ⟨y, rfl⟩
       exact ⟨j₀.base y, rfl⟩
-    let T' : ↥(fibreComponentSets k p W) → Set (projectiveSpaceOfModule k (Fin (N + 1) → k)) :=
+    let T' : ↥(fibreComponentSets k p W) → Set (AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) :=
       fun i => (j₀ ≫ iX).base '' (T i : Set Y)
     have hTX : ∀ i, T' i ⊆ Set.range (j₀ ≫ iX).base := fun i => Set.image_subset_range _ _
     have hTc : ∀ i, IsClosed {x : Set.range (j₀ ≫ iX).base | x.val ∈ T' i} := by
@@ -283,13 +283,13 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
     have hTirr : ∀ i, IsIrreducible (T' i) := fun i =>
       (T i).isIrreducible.image _ (j₀ ≫ iX).continuous.continuousOn
     have hTd' : ∀ i, topologicalKrullDim ↥(T' i) = (r : WithBot ℕ∞) := fun i => by
-      rw [topologicalKrullDim_image_eq_of_isEmbedding hemb]; exact hTd i
+      rw [AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding hemb]; exact hTd i
     obtain ⟨Cfam, -, hzero, hfam, hrdfam, hinf⟩ := exists_family_data k (Fin (N + 1) → k) N
       (Module.finrank_fin_fun k) C (Set.range (j₀ ≫ iX).base) hXlc hXirr hCX T' hTX hTc hTirr r
       hTd'
     -- Tag 0B1M: `(C · X̄)|_Y = ∑ b(e) [E_{e,0}]_s`
     obtain ⟨Se, b, hγeq, hE⟩ := exists_zeroFiber_presentation k
-      (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) (isRegular_projectiveSpaceOfModule k _)
       hPd iX hn j₀ p hp hY C hCprop hrdC y₀ hy₀ Cfam hzero hfam hrdfam
     rw [hγeq]
     change cycleIntersectionProductRightHom (torFormulaSubvarietyProductTotal
@@ -301,10 +301,10 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
     obtain ⟨hrel, h₀e, hzs, his⟩ := hE e he
     have := isIntegral_integralComponentAt e
     have hcn : (relativeDimension (fieldChowSituation k).dimensionFunction
-        (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint).toNat +
+        (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint).toNat +
           r + n = N + (s + r) := by
       have := relativeDimension_fieldChowSituation_nonneg k
-        (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint
+        (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) C.isIrreducible.genericPoint
       omega
     rw [← hαdef]
     refine torFormulaCycleIntersectionProduct_zeroFiber_mem_ratCycles k p hY n r s hdY W hDim h₀
@@ -332,9 +332,9 @@ theorem exists_step (r s : ℕ) {ι : Type*} [Fintype ι]
     · intro A hA
       have h1 : topologicalKrullDim ↥(((infinityFiber p (integralComponentAt e)).support :
           Set Y) ∩ A) ≤ topologicalKrullDim ↥((infinitySection
-            (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))).base ⁻¹'
+            (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))).base ⁻¹'
             (Cfam : Set _) ∩ T' ⟨A, hA⟩) := by
-        rw [← topologicalKrullDim_image_eq_of_isEmbedding hemb]
+        rw [← AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding hemb]
         refine topologicalKrullDim_le_of_subset ?_
         rintro _ ⟨y, ⟨hy1, hy2⟩, rfl⟩
         exact ⟨his y hy1, ⟨y, hy2, rfl⟩⟩

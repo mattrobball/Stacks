@@ -100,9 +100,10 @@ The hypothesis that `X` is locally Noetherian is read as local Noetherianity of 
 * [Stacks Project, Tag 0GDH](https://stacks.math.columbia.edu/tag/0GDH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -122,10 +123,11 @@ local instance (priority := high) hasPullback_presheaf_completionRigEtale
   (hasPullbacks_presheaf_completionRigEtale B S hS).has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The open complement of a set of points and the restriction to it -/
@@ -184,7 +186,7 @@ theorem isPullback_openComplementRestriction (f : X' ⟶ X) (T : Set (points B S
       IsPullback V.ι (Subfunctor.lift (V.ι ≫ f) hle) f
         (openSubspaceOfPoints B S hS X Tᶜ).ι := by
     rintro V rfl hle
-    exact (Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS X Tᶜ) f).flip
+    exact (CategoryTheory.Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS X Tᶜ) f).flip
   exact key _ (preimage_openSubspaceOfPoints B S hS f Tᶜ).symm _
 
 /-- If the base change of `f` to `U` is an isomorphism, then so is the restriction `U' ⟶ U`:
@@ -209,8 +211,9 @@ theorem isEtale_openComplementRestriction (f : X' ⟶ X) (T : Set (points B S hS
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The reduction to the affine case -/
@@ -437,3 +440,4 @@ end Completion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

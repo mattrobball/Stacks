@@ -37,13 +37,15 @@ Hom complex `SheafHom(E, M[-b])` of Stacks 0A8Z to a single internal Hom sheaf.
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -87,7 +89,7 @@ def homSingleTargetDegreeIso
   (strictlyPerfectHomDegreeIso X E
       ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) (n - r)).obj M) hE n).trans
-    ((coprodIsoOfSingleSupport
+    ((CategoryTheory.Limits.coprodIsoOfSingleSupport
         (fun q : ℤ => internalHomSheaf X (E.X (-q))
           (((HomologicalComplex.single
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -108,7 +110,7 @@ def homStructureSheafDegreeIso
       internalHomSheaf X (E.X (-n))
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   (strictlyPerfectHomDegreeIso X E (structureSheafComplex X) hE n).trans
-    ((coprodIsoOfSingleSupport
+    ((CategoryTheory.Limits.coprodIsoOfSingleSupport
         (fun q : ℤ => internalHomSheaf X (E.X (-q)) ((structureSheafComplex X).X (n - q))) n
         (fun q hq => internalHomSheaf_isZero_of_isZero_target X
           (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ (n - q)
@@ -130,25 +132,25 @@ theorem homStructureSheafDegreeIso_hom
       IsZero (internalHomSheaf X (E.X (-q)) ((structureSheafComplex X).X (n - q))) :=
     fun q hq => internalHomSheaf_isZero_of_isZero_target X
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ (n - q) (by omega))
-  have hdesc : (coprodIsoOfSingleSupport
+  have hdesc : (CategoryTheory.Limits.coprodIsoOfSingleSupport
         (fun q : ℤ => internalHomSheaf X (E.X (-q)) ((structureSheafComplex X).X (n - q))) n
         hvan).hom =
       Sigma.desc (fun i : ℤ =>
         Sigma.ι (fun q : ℤ => internalHomSheaf X (E.X (-q))
             ((structureSheafComplex X).X (n - q))) i ≫
-          (coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
+          (CategoryTheory.Limits.coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
             ((structureSheafComplex X).X (n - q))) n hvan).hom) :=
     Sigma.hom_ext _ _ fun i => by rw [Sigma.ι_comp_desc]
   have hkey : (strictlyPerfectHomDegreeIso X E (structureSheafComplex X) hE n).hom ≫
-      (coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
+      (CategoryTheory.Limits.coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
         ((structureSheafComplex X).X (n - q))) n hvan).hom =
       homDegreeProjection X E (structureSheafComplex X) n n := by
     have hid : Sigma.ι (fun q : ℤ => internalHomSheaf X (E.X (-q))
           ((structureSheafComplex X).X (n - q))) n ≫
-        (coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
+        (CategoryTheory.Limits.coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
           ((structureSheafComplex X).X (n - q))) n hvan).hom =
         𝟙 (internalHomSheaf X (E.X (-n)) ((structureSheafComplex X).X (n - n))) :=
-      (coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
+      (CategoryTheory.Limits.coprodIsoOfSingleSupport (fun q : ℤ => internalHomSheaf X (E.X (-q))
         ((structureSheafComplex X).X (n - q))) n hvan).inv_hom_id
     rw [hdesc, strictlyPerfectHomDegreeIso_hom_comp_desc X E (structureSheafComplex X) hE n n
       hvan, hid, Category.comp_id]
@@ -205,3 +207,4 @@ theorem sheafHomComplex_structureSheaf_bounded
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

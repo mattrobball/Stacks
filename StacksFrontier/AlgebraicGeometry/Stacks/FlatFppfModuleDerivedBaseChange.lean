@@ -77,23 +77,25 @@ flat-fppf sites the structure map of `f'_*` is again such a transpose
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 open Stacks.Cohomology.DerivedLowerShriek
   (alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     exists_quasiIso_isKInjective_of_isGrothendieckAbelian)
 open Stacks.Cohomology.SupportedComplexes (derivedAdjunctionOfExactLeftAdjoint)
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
   isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionRingCat
   AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionAddCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hf : AlgebraicStacks.IsFlat B S hS f)
 
@@ -135,10 +137,10 @@ theorem isIso_moduleSquareComparison :
   intro N
   have hsq : (Stacks.Sites.CocontinuousExchange.twoSquare
       (primedSiteFunctor_comp_ι B S hS f hf)).op =
-      SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+      CategoryTheory.SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf) := by
     ext X
-    simp [Stacks.Sites.CocontinuousExchange.twoSquare, SubsitePushforward.subsiteRanSquare]
+    simp [Stacks.Sites.CocontinuousExchange.twoSquare, CategoryTheory.SubsitePushforward.subsiteRanSquare]
     rfl
   have h1 : IsIso (((Stacks.Sites.CocontinuousExchange.twoSquare
       (primedSiteFunctor_comp_ι B S hS f hf)).op.ranBaseChange
@@ -320,11 +322,11 @@ abbrev derivedModuleSubsiteInverseImage :
   haveI := isContinuous_subsiteFunctor_topology B S hS f hf
   haveI := isCocontinuous_subsiteFunctor_topology B S hS f hf
   haveI : PreservesFiniteLimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
   haveI : PreservesFiniteColimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
   (moduleSubsiteInverseImage B S hS f hf).mapDerivedCategory
@@ -372,11 +374,11 @@ def moduleDerivedLowerShriekBaseChangeIso :
   haveI := isContinuous_subsiteFunctor_topology B S hS f hf
   haveI := isCocontinuous_subsiteFunctor_topology B S hS f hf
   haveI : PreservesFiniteLimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
   haveI : PreservesFiniteColimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
       (primedSiteFunctor B S hS f hf)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
@@ -409,3 +411,4 @@ def moduleDerivedLowerShriekBaseChangeIso :
 end Derived
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

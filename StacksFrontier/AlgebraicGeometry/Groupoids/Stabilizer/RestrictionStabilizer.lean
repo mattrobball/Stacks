@@ -33,9 +33,10 @@ restricting morphism; the right-hand object is the chosen pullback.
 * [Stacks Project, Tag 04ML](https://stacks.math.columbia.edu/tag/04ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -297,3 +298,4 @@ noncomputable def restrictStabilizerIso {S : Scheme.{u}} (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

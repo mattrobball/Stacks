@@ -58,20 +58,20 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
 theorem ι_comp_unitRingMap_comp_π :
     I.ι ≫ unitRingMap α ≫
       (_root_.SheafOfModules.restrictScalars (ringSheafHom (O := O) (O' := O') α)).map
-        (cokernel.π (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) = 0 := by
+        (cokernel.π (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) = 0 := by
   refine (_root_.SheafOfModules.forget _).map_injective
     (PresheafOfModules.hom_ext fun X ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
-  have hx := RingedSite.mem_extendIdeal_of_mem (ringSheafHom (O := O) (O' := O') α) I X _ x.property
+  have hx := AlgebraicGeometry.RingedSite.mem_extendIdeal_of_mem (ringSheafHom (O := O) (O' := O') α) I X _ x.property
   exact congrArg (fun k ↦ k.val.app X ⟨_, hx⟩)
-    (cokernel.condition (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι)
+    (cokernel.condition (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι)
 
 /-- **The canonical map `q : 𝒪/ℐ ⟶ 𝒪'/ℐ𝒪'`** of `𝒪`-modules induced by `α`. -/
 def quotientMap :
     cokernel I.ι ⟶ (_root_.SheafOfModules.restrictScalars (ringSheafHom (O := O) (O' := O') α)).obj
-      (cokernel (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) :=
+      (cokernel (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) :=
   cokernel.desc I.ι (unitRingMap α ≫
     (_root_.SheafOfModules.restrictScalars (ringSheafHom (O := O) (O' := O') α)).map
-      (cokernel.π (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι))
+      (cokernel.π (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι))
     (ι_comp_unitRingMap_comp_π α I)
 
 /-- `q` is induced by `α`: the quotient map `𝒪 ⟶ 𝒪/ℐ` followed by `q` is `α` followed by the
@@ -81,7 +81,7 @@ theorem π_comp_quotientMap :
     cokernel.π I.ι ≫ quotientMap α I =
       unitRingMap α ≫
         (_root_.SheafOfModules.restrictScalars (ringSheafHom (O := O) (O' := O') α)).map
-          (cokernel.π (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) :=
+          (cokernel.π (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I).ι) :=
   cokernel.π_desc _ _ _
 
 /-- The quotient map `𝒪 ⟶ 𝒪/ℐ` followed by `q` is `x ↦ x ⊗ 1` followed by the quotient map and

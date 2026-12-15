@@ -124,7 +124,7 @@ theorem topologicalKrullDim_le_of_subset {α : Type*} [TopologicalSpace α] {s t
 /-- If the generic point of a one-dimensional component lies in the image of a closed immersion
 with integral source, that image is the component. -/
 theorem range_eq_closure_genericPointsOne {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (ξ : genericPointsOne X)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : genericPointsOne X)
     (hmem : ξ.val ∈ Set.range i.base) : Set.range i.base = closure ({ξ.val} : Set X) := by
   rw [← Stacks.AffineClosedUnion.support_ker_eq_range i,
     support_ker_eq_closure_genericPoint i,
@@ -133,7 +133,7 @@ theorem range_eq_closure_genericPointsOne {X Z : Scheme.{u}} (i : Z ⟶ X)
 /-- **An integral closed subscheme of dimension at most zero misses every generic point of a
 one-dimensional component**: it would otherwise be that component, which has dimension one. -/
 theorem notMem_range_of_topologicalKrullDim_le_zero {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (hZ : topologicalKrullDim Z ≤ 0)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (hZ : topologicalKrullDim Z ≤ 0)
     (ξ : genericPointsOne X) : ξ.val ∉ Set.range i.base := by
   intro hmem
   have hone : topologicalKrullDim (closure ({ξ.val} : Set X)) = 1 :=
@@ -151,7 +151,7 @@ theorem curveDegree_congr_hom (k : Type u) [Field k] {X : Scheme.{u}}
     {g g' : X ⟶ Spec (.of k)} (h : g = g') [IsProper g] [IsProper g']
     (hg : topologicalKrullDim X ≤ 1) (hg' : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     @curveDegree k _ X g ‹_› hg E rank ‹_› = @curveDegree k _ X g' ‹_› hg' E rank ‹_› := by
   subst h; rfl
 
@@ -163,33 +163,33 @@ is carried across the isomorphism by `AlgebraicGeometry.curveDegree_pullback`. -
 theorem curveDegree_pullback_eq_componentDegree (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hZ : topologicalKrullDim Z = 1) :
     @curveDegree k _ Z (i ≫ f) inferInstance (le_of_eq hZ)
         ((Scheme.Modules.pullback i).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) =
+        (isFiniteLocallyFreeOfRank_pullback i E rank) =
       componentDegree k f hX E rank ⟨i (genericPoint (Z : Type u)),
         genericPoint_mem_genericPointsOne i hX hZ⟩ := by
   set ξ : genericPointsOne X :=
     ⟨i (genericPoint (Z : Type u)), genericPoint_mem_genericPointsOne i hX hZ⟩ with hξdef
   obtain ⟨ψ, hψ, hfac⟩ := exists_isIso_hom_to_reducedComponent i ξ rfl
   have := hψ
-  let : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  let : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback i).obj E) rank :=
-    _root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank
+    isFiniteLocallyFreeOfRank_pullback i E rank
   have : IsProper (reducedComponentι X ξ ≫ f) := isProper_reducedComponentι_comp k f ξ
   have hmorph : i ≫ f = ψ ≫ (reducedComponentι X ξ ≫ f) := by rw [← Category.assoc, hfac]
   have : IsProper (ψ ≫ (reducedComponentι X ξ ≫ f)) := hmorph ▸ inferInstance
   have hC : topologicalKrullDim (reducedComponent X ξ) ≤ 1 :=
     topologicalKrullDim_reducedComponent_le X hX ξ
-  let : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  let : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank :=
     isFiniteLocallyFreeOfRank_pullback_reducedComponentι ξ E rank
-  let : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  let : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback ψ).obj
         ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)) rank :=
-    _root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback ψ _ rank
+    isFiniteLocallyFreeOfRank_pullback ψ _ rank
   have e : (Scheme.Modules.pullback ψ).obj
         ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) ≅
       (Scheme.Modules.pullback i).obj E :=
@@ -197,10 +197,10 @@ theorem curveDegree_pullback_eq_componentDegree (k : Type u) [Field k] {X : Sche
       eqToIso (congrArg (fun m => (Scheme.Modules.pullback m).obj E) hfac)
   have h1 : @curveDegree k _ Z (i ≫ f) inferInstance (le_of_eq hZ)
         ((Scheme.Modules.pullback i).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) =
+        (isFiniteLocallyFreeOfRank_pullback i E rank) =
       @curveDegree k _ Z (ψ ≫ (reducedComponentι X ξ ≫ f)) ‹_› (le_of_eq hZ)
         ((Scheme.Modules.pullback i).obj E) rank
-        (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) :=
+        (isFiniteLocallyFreeOfRank_pullback i E rank) :=
     curveDegree_congr_hom k hmorph _ _ _ _
   rw [h1, ← curveDegree_eq_of_iso k (ψ ≫ (reducedComponentι X ξ ≫ f)) (le_of_eq hZ) rank e]
   exact curveDegree_pullback k ψ (reducedComponentι X ξ ≫ f) (le_of_eq hZ) hC _ rank
@@ -221,26 +221,26 @@ component lies in that image, so every weight on the right is zero. -/
 theorem eulerCharacteristicTensorSheafSub_pushforward_eq_finsum_of_le_zero
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (E : X.Modules)
-    (hE : _root_.SheafOfModules.IsCoherent E) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hE : Root.SheafOfModules.IsCoherent E) (rank : ℕ)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hZ : topologicalKrullDim Z ≤ 0) (I : Z.Modules)
-    (hpush : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (hpush : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
+    eulerCharacteristicTensorSheafSub k f E hE rank
         ((Scheme.Modules.pushforward i).obj I) hpush =
       ∑ᶠ ξ : genericPointsOne X,
         ((stalkLength ((Scheme.Modules.pushforward i).obj I) ξ.val).toNat : ℤ) *
           componentDegree k f hX E rank ξ := by
-  have : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I) := hpush
+  have : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I) := hpush
   have hsupp : topologicalKrullDim
-      (_root_.SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I)) ≤ 0 := by
+      (SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I)) ≤ 0 := by
     refine le_trans (topologicalKrullDim_le_of_subset (t := Set.range i.base) ?_) ?_
     · exact (Stacks.AlgebraicGeometry.CoherentDevissageGlue.supp_pushforward_subset_support_ker
         i I).trans (Stacks.AffineClosedUnion.support_ker_eq_range i).subset
     · rw [topologicalKrullDim_range_eq i]; exact hZ
-  obtain ⟨hT, hχ⟩ := _root_.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_rank_mul
+  obtain ⟨hT, hχ⟩ := exists_eulerCharacteristic_tensorSheaf_eq_rank_mul
     k f ((Scheme.Modules.pushforward i).obj I) hsupp E rank
-  rw [_root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub, hχ, sub_self]
+  rw [eulerCharacteristicTensorSheafSub, hχ, sub_self]
   exact (finsum_eq_zero_of_forall_eq_zero fun ξ => toNat_stalkLength_pushforward_mul_eq_zero i I
     (notMem_range_of_topologicalKrullDim_le_zero i hZ ξ) _).symm
 
@@ -254,32 +254,32 @@ locally finite sum has the single term at `ξ = i(generic point)`, whose weight 
 theorem eulerCharacteristicTensorSheafSub_pushforward_eq_finsum_of_eq_one
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (E : X.Modules)
-    (hE : _root_.SheafOfModules.IsCoherent E) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hE : Root.SheafOfModules.IsCoherent E) (rank : ℕ)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hZ : topologicalKrullDim Z = 1) (I : Z.Modules)
-    (hI : _root_.SheafOfModules.IsCoherent I)
-    (hpush : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (hI : Root.SheafOfModules.IsCoherent I)
+    (hpush : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
+    eulerCharacteristicTensorSheafSub k f E hE rank
         ((Scheme.Modules.pushforward i).obj I) hpush =
       ∑ᶠ ξ : genericPointsOne X,
         ((stalkLength ((Scheme.Modules.pushforward i).obj I) ξ.val).toNat : ℤ) *
           componentDegree k f hX E rank ξ := by
-  have : _root_.SheafOfModules.IsCoherent I := hI
+  have : Root.SheafOfModules.IsCoherent I := hI
   have : I.IsFiniteType := hI.isFiniteType
-  have : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I) := hpush
+  have : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I) := hpush
   have : IsLocallyNoetherian X :=
     _root_.AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsLocallyNoetherian Z :=
-    _root_.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
-  have hEZflf : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    isLocallyNoetherian_of_isClosedImmersion i
+  have hEZflf : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback i).obj E) rank :=
-    _root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank
-  have hEZ : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E) :=
-    _root_.AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank _ rank
+    isFiniteLocallyFreeOfRank_pullback i E rank
+  have hEZ : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E) :=
+    isCoherent_of_isFiniteLocallyFreeOfRank _ rank
   have : IsProper (i ≫ f) := inferInstance
-  have hcurve : _root_.AlgebraicGeometry.IsCurve k (i ≫ f) :=
-    _root_.AlgebraicGeometry.isCurve_of_topologicalKrullDim_eq_one k (i ≫ f) hZ
+  have hcurve : IsCurve k (i ≫ f) :=
+    isCurve_of_topologicalKrullDim_eq_one k (i ≫ f) hZ
   set ξ₀ : genericPointsOne X :=
     ⟨i (genericPoint (Z : Type u)), genericPoint_mem_genericPointsOne i hX hZ⟩ with hξ₀
   have hweight : stalkLength ((Scheme.Modules.pushforward i).obj I) ξ₀.val =
@@ -300,25 +300,25 @@ theorem eulerCharacteristicTensorSheafSub_pushforward_eq_finsum_of_eq_one
   obtain ⟨hT, hv⟩ :=
     exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_isCurve
       k (i ≫ f) ((Scheme.Modules.pullback i).obj E) rank I
-  have htens : @_root_.AlgebraicGeometry.eulerCharacteristic k _ X f _
+  have htens : @eulerCharacteristic k _ X f _
         (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
               ((Scheme.Modules.pushforward i).obj I)).obj E)
-        (@_root_.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E
+        (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E
           hpush hE) =
-      @_root_.AlgebraicGeometry.eulerCharacteristic k _ Z (i ≫ f) _
+      @eulerCharacteristic k _ Z (i ≫ f) _
         (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩).obj
               ((Scheme.Modules.pullback i).obj E)).obj I) hT :=
-    (_root_.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion
+    (eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion
         k i f I E hI hE hpush hEZ).trans
-      (@_root_.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_comm k _ Z (i ≫ f) _ I
+      (@eulerCharacteristic_tensorSheaf_comm k _ Z (i ≫ f) _ I
         ((Scheme.Modules.pullback i).obj E) hI hEZ)
-  have hbase : @_root_.AlgebraicGeometry.eulerCharacteristic k _ X f _
+  have hbase : @eulerCharacteristic k _ X f _
         ((Scheme.Modules.pushforward i).obj I) hpush =
-      @_root_.AlgebraicGeometry.eulerCharacteristic k _ Z (i ≫ f) _ I hI :=
-    _root_.AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion k i f I hI hpush
-  rw [_root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub, htens, hbase, hv]
+      @eulerCharacteristic k _ Z (i ≫ f) _ I hI :=
+    eulerCharacteristic_pushforward_of_isClosedImmersion k i f I hI hpush
+  rw [eulerCharacteristicTensorSheafSub, htens, hbase, hv]
   ring
 
 /-- **Step 3 of the dévissage.** At a layer `(i : Z ⟶ X, ℐ)` of [Stacks, Tag 01YF] the quantity
@@ -329,12 +329,12 @@ the two statements above. -/
 theorem eulerCharacteristicTensorSheafSub_pushforward_eq_finsum
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (E : X.Modules)
-    (hE : _root_.SheafOfModules.IsCoherent E) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
-    (I : Z.Modules) (hI : _root_.SheafOfModules.IsCoherent I)
-    (hpush : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (hE : Root.SheafOfModules.IsCoherent E) (rank : ℕ)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
+    (I : Z.Modules) (hI : Root.SheafOfModules.IsCoherent I)
+    (hpush : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I)) :
+    eulerCharacteristicTensorSheafSub k f E hE rank
         ((Scheme.Modules.pushforward i).obj I) hpush =
       ∑ᶠ ξ : genericPointsOne X,
         ((stalkLength ((Scheme.Modules.pushforward i).obj I) ξ.val).toNat : ℤ) *
@@ -368,21 +368,21 @@ theorem fin_sum_telescope_add' {M : Type*} [AddCommMonoid M] {n : ℕ}
 /-- **The quantity of [Stacks, Tag 0AYU] is an isomorphism invariant.** -/
 theorem eulerCharacteristicTensorSheafSub_eq_of_iso (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (E : X.Modules)
-    (hE : _root_.SheafOfModules.IsCoherent E) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    {P Q : X.Modules} (hP : _root_.SheafOfModules.IsCoherent P)
-    (hQ : _root_.SheafOfModules.IsCoherent Q) (e : P ≅ Q) :
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank P hP =
-      _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank Q hQ := by
-  rw [_root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub,
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub]
+    (hE : Root.SheafOfModules.IsCoherent E) (rank : ℕ)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    {P Q : X.Modules} (hP : Root.SheafOfModules.IsCoherent P)
+    (hQ : Root.SheafOfModules.IsCoherent Q) (e : P ≅ Q) :
+    eulerCharacteristicTensorSheafSub k f E hE rank P hP =
+      eulerCharacteristicTensorSheafSub k f E hE rank Q hQ := by
+  rw [eulerCharacteristicTensorSheafSub,
+    eulerCharacteristicTensorSheafSub]
   congr 1
-  · exact @_root_.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _
-      (@_root_.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hP hE)
-      (@_root_.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hQ hE)
+  · exact @eulerCharacteristic_eq_of_iso k _ X f _ _ _
+      (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hP hE)
+      (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hQ hE)
       (Stacks.Tag01VSPullbackTensor.tensorSheafMapIso e (Iso.refl E))
   · exact congrArg (fun z : ℤ => (rank : ℤ) * z)
-      (@_root_.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ hP hQ e)
+      (@eulerCharacteristic_eq_of_iso k _ X f _ _ _ hP hQ e)
 
 /-- **Step 2 of the dévissage**: the quantity of [Stacks, Tag 0AYU] at `ℱ` is the sum of its
 values on the successive quotients of a finite monotone chain of subobjects of `ℱ` from `⊥` to
@@ -390,34 +390,34 @@ values on the successive quotients of a finite monotone chain of subobjects of `
 quotients beyond coherence. -/
 theorem eulerCharacteristicTensorSheafSub_eq_sum_of_subobject_filtration
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (E : X.Modules) (hE : _root_.SheafOfModules.IsCoherent E) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    (h02O6 : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
-      ∀ m, FiniteDimensional k (_root_.AlgebraicGeometry.cohomologyOverField k f G m))
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) {n : ℕ}
+    (E : X.Modules) (hE : Root.SheafOfModules.IsCoherent E) (rank : ℕ)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) {n : ℕ}
     (G : Fin (n + 1) → CategoryTheory.Subobject F) (hG : Monotone G)
     (hbot : G 0 = ⊥) (htop : G (Fin.last n) = ⊤)
-    (hcoh : ∀ j, _root_.SheafOfModules.IsCoherent (G j : X.Modules))
-    (hq : ∀ j : Fin n, _root_.SheafOfModules.IsCoherent (filtrationQuotient G hG j)) :
-    _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank F hF =
-      ∑ j : Fin n, _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (hcoh : ∀ j, Root.SheafOfModules.IsCoherent (G j : X.Modules))
+    (hq : ∀ j : Fin n, Root.SheafOfModules.IsCoherent (filtrationQuotient G hG j)) :
+    eulerCharacteristicTensorSheafSub k f E hE rank F hF =
+      ∑ j : Fin n, eulerCharacteristicTensorSheafSub k f E hE rank
         (filtrationQuotient G hG j) (hq j) := by
   have hlast : ((G (Fin.last n) : CategoryTheory.Subobject F) : X.Modules) ≅ F :=
     CategoryTheory.Subobject.isoOfEq _ _ htop ≪≫
       asIso (⊤ : CategoryTheory.Subobject F).arrow
-  have hzero : _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+  have hzero : eulerCharacteristicTensorSheafSub k f E hE rank
       ((G 0 : CategoryTheory.Subobject F) : X.Modules) (hcoh 0) = 0 := by
-    refine _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub_eq_zero_of_isZero
+    refine eulerCharacteristicTensorSheafSub_eq_zero_of_isZero
       k f E hE rank _ (hcoh 0) ?_ h02O6
     rw [hbot]
     exact (CategoryTheory.Limits.isZero_zero X.Modules).of_iso
       CategoryTheory.Subobject.botCoeIsoZero
   have hadd := fin_sum_telescope_add'
-    (fun j => _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (fun j => eulerCharacteristicTensorSheafSub k f E hE rank
       ((G j : CategoryTheory.Subobject F) : X.Modules) (hcoh j))
-    (fun j => _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    (fun j => eulerCharacteristicTensorSheafSub k f E hE rank
       (filtrationQuotient G hG j) (hq j))
-    (fun j => _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub_add_of_shortExact
+    (fun j => eulerCharacteristicTensorSheafSub_add_of_shortExact
       k f E hE rank (shortExact_filtrationStep G hG j) (hcoh j.castSucc) (hcoh j.succ) (hq j)
       h02O6)
   rw [eulerCharacteristicTensorSheafSub_eq_of_iso k f E hE rank hF (hcoh (Fin.last n))
@@ -456,41 +456,41 @@ multiplicities. -/
 theorem curveDegree_eq_finsum_componentDegree_of_isProper (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
-    _root_.AlgebraicGeometry.curveDegree k f hX E rank =
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X,
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ := by
   classical
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
   have : IsLocallyNoetherian X :=
     _root_.AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
-  have hE : _root_.SheafOfModules.IsCoherent E :=
-    _root_.AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank E rank
-  have hunit : _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit X.ringCatSheaf) :=
+  have hE : Root.SheafOfModules.IsCoherent E :=
+    isCoherent_of_isFiniteLocallyFreeOfRank E rank
+  have hunit : Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit X.ringCatSheaf) :=
     inferInstance
   have h02O6 :=
-    _root_.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f
+    forall_finiteDimensional_cohomologyOverField_of_isProper k f
   obtain ⟨n, G, hG, hbot, htop, hcoh, hquot⟩ :=
     Stacks.AlgebraicGeometry.CoherentDevissage.exists_filtration_by_integral_ideal_pushforwards X
       (_root_.SheafOfModules.unit X.ringCatSheaf)
   have hq : ∀ j : Fin n,
-      _root_.SheafOfModules.IsCoherent (filtrationQuotient G hG j) := by
+      Root.SheafOfModules.IsCoherent (filtrationQuotient G hG j) := by
     intro j
     have := hcoh j.castSucc
     have := hcoh j.succ
-    exact _root_.SheafOfModules.cokernel_isCoherent _
-  have hstep1 : _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+    exact SheafOfModules.cokernel_isCoherent _
+  have hstep1 : eulerCharacteristicTensorSheafSub k f E hE rank
       (_root_.SheafOfModules.unit X.ringCatSheaf) hunit =
-      _root_.AlgebraicGeometry.curveDegree k f hX E rank :=
-    (congrArg (fun z : ℤ => z - (rank : ℤ) * @_root_.AlgebraicGeometry.eulerCharacteristic k _ X
+      curveDegree k f hX E rank :=
+    (congrArg (fun z : ℤ => z - (rank : ℤ) * @eulerCharacteristic k _ X
         f _ (_root_.SheafOfModules.unit X.ringCatSheaf) hunit)
-      (_root_.AlgebraicGeometry.eulerCharacteristic_unit_tensorSheaf k f E hE hunit)).trans
-      (@_root_.AlgebraicGeometry.curveDegree_eq_eulerCharacteristic_sub k _ X f _ hX E rank
+      (eulerCharacteristic_unit_tensorSheaf k f E hE hunit)).trans
+      (@curveDegree_eq_eulerCharacteristic_sub k _ X f _ hX E rank
         _ hE hunit).symm
   have hstep2 := eulerCharacteristicTensorSheafSub_eq_sum_of_subobject_filtration
     k f E hE rank h02O6 (_root_.SheafOfModules.unit X.ringCatSheaf) hunit G hG hbot htop hcoh hq
   have hlayer : ∀ j : Fin n,
-      _root_.AlgebraicGeometry.eulerCharacteristicTensorSheafSub k f E hE rank
+      eulerCharacteristicTensorSheafSub k f E hE rank
           (filtrationQuotient G hG j) (hq j) =
         ∑ᶠ ξ : genericPointsOne X,
           ((stalkLength (filtrationQuotient G hG j) ξ.val).toNat : ℤ) *
@@ -500,9 +500,9 @@ theorem curveDegree_eq_finsum_componentDegree_of_isProper (k : Type u) [Field k]
     have := hi
     have := hZint
     have := hIcoh
-    have hpush : _root_.SheafOfModules.IsCoherent
+    have hpush : Root.SheafOfModules.IsCoherent
         ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) :=
-      _root_.AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i _
+      isCoherent_pushforward_of_isClosedImmersion i _
     rw [eulerCharacteristicTensorSheafSub_eq_of_iso k f E hE rank (hq j) hpush e,
       eulerCharacteristicTensorSheafSub_pushforward_eq_finsum k f hX E hE rank i
         I.toSheafOfModules hIcoh hpush]
@@ -527,13 +527,13 @@ holds with respect to those three proofs. -/
 theorem exists_curveDegree_eq_finsum_of_isProper (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
     ∃ (hproperC : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
       (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
       (hrank : ∀ ξ : genericPointsOne X,
-        _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank),
-      _root_.AlgebraicGeometry.curveDegree k f hX E rank =
+      curveDegree k f hX E rank =
         ∑ᶠ ξ : genericPointsOne X,
           (componentMultiplicity X ξ : ℤ) *
             @curveDegree k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f)

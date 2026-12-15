@@ -25,6 +25,6 @@ This file attaches [Stacks, Tag 0D3X] to `AlgebraicGeometry.openVersalityOf_cart
 
 add_to_stacks 0D3X "both assertions: over any locally Noetherian base scheme, in particular \
 `Spec(ℤ)` and, after base change, any Noetherian scheme `S`"
-  AlgebraicGeometry.openVersalityOf_cartesianProperFlat
+  Stacks.AlgebraicGeometry.openVersalityOf_cartesianProperFlat
 
 end

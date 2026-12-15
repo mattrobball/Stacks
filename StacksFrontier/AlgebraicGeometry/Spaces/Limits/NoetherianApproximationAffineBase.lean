@@ -54,19 +54,21 @@ proper morphism to a Noetherian affine scheme.
 * [Stacks Project, Tag 09RH](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.BigAffineFppf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} (T : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal)
+variable {B : BigFppfSite.{u}} (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
 
 /-- The ring of global functions of an affine object of the site. -/
 noncomputable abbrev globalRing : CommRingCat.{u} :=
-  Γ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj T, ⊤)
+  Γ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).obj T, ⊤)
 
 /-- The finitely generated `ℤ`-subalgebras of the ring of global functions, ordered by
 inclusion. -/
@@ -135,38 +137,38 @@ noncomputable def isColimit_fgRingCocone : IsColimit (fgRingCocone T) := by
 
 /-- The spectrum of a finitely generated subalgebra of `Γ(T)` is no larger than `T`. -/
 theorem size_spec_fgIndex_le (μ : FgIndex T) :
-    (Spec (CommRingCat.of μ.val)).size ≤
-      ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj T).size := by
+    (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of μ.val))) ≤
+      (Scheme.size ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).obj T)) := by
   rw [Scheme.size_Spec, Scheme.size_of_isAffine]
   exact max_le_max le_rfl (mk_le_of_injective Subtype.val_injective)
 
 /-- The spectrum of a finitely generated subalgebra of `Γ(T)` lies in the site: its size is at
 most that of `T`. -/
-theorem contains_spec_fgIndex (μ : (FgIndex T)) : B.Contains (Spec (CommRingCat.of μ.val)) :=
+theorem contains_spec_fgIndex (μ : (FgIndex T)) : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of μ.val)) :=
   (size_spec_fgIndex_le T μ).trans_lt T.obj.left.property
 
 /-- The stage `Spec R_μ` as an affine object of the site. -/
-noncomputable def fgStage (μ : (FgIndex T)) : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal :=
+noncomputable def fgStage (μ : (FgIndex T)) : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   ⟨BigFppfOver.mk B _ _ ((contains_spec_fgIndex T) μ) (terminal.from _),
-    (inferInstance : IsAffine (Spec (CommRingCat.of μ.val)))⟩
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of μ.val)))⟩
 
 /-- **The approximating system** `μ ↦ Spec R_μ` of affine objects of the site. -/
 noncomputable def fgStageDiagram :
-    (FgIndex T)ᵒᵖ ⥤ BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal where
+    (FgIndex T)ᵒᵖ ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal where
   obj μ := (fgStage T) μ.unop
   map {μ ν} f := ObjectProperty.homMk (BigFppfOver.homMk B _ _ ((contains_spec_fgIndex T) ν.unop)
-    (terminal.from _) (Spec.map ((fgRingDiagram T).map f.unop)) (terminal.hom_ext _ _))
+    (terminal.from _) (AlgebraicGeometry.Spec.map ((fgRingDiagram T).map f.unop)) (terminal.hom_ext _ _))
   map_id μ := by
     apply ObjectProperty.hom_ext
     apply BigFppfOver.map_toScheme_injective
-    change Spec.map ((fgRingDiagram T).map (𝟙 μ.unop)) = 𝟙 _
-    rw [CategoryTheory.Functor.map_id, Spec.map_id]
+    change AlgebraicGeometry.Spec.map ((fgRingDiagram T).map (𝟙 μ.unop)) = 𝟙 _
+    rw [CategoryTheory.Functor.map_id, AlgebraicGeometry.Spec.map_id]
   map_comp {μ ν ρ} f g := by
     apply ObjectProperty.hom_ext
     apply BigFppfOver.map_toScheme_injective
-    change Spec.map ((fgRingDiagram T).map (g.unop ≫ f.unop)) =
-      Spec.map ((fgRingDiagram T).map f.unop) ≫ Spec.map ((fgRingDiagram T).map g.unop)
-    rw [CategoryTheory.Functor.map_comp, Spec.map_comp]
+    change AlgebraicGeometry.Spec.map ((fgRingDiagram T).map (g.unop ≫ f.unop)) =
+      AlgebraicGeometry.Spec.map ((fgRingDiagram T).map f.unop) ≫ AlgebraicGeometry.Spec.map ((fgRingDiagram T).map g.unop)
+    rw [CategoryTheory.Functor.map_comp, AlgebraicGeometry.Spec.map_comp]
 
 /-- The cone with vertex `T` over the approximating system, its legs the morphisms
 `T ≅ Spec Γ(T) ⟶ Spec R_μ`. -/
@@ -175,47 +177,47 @@ noncomputable def fgStageCone : Cone (fgStageDiagram T) where
   π :=
     { app μ := ObjectProperty.homMk (BigFppfOver.homMk B _ _ ((contains_spec_fgIndex T) μ.unop)
         (terminal.from _) (((BigAffineFppf.toScheme B _ _).obj T).isoSpec.hom ≫
-          Spec.map ((fgRingCocone T).ι.app μ.unop)) (terminal.hom_ext _ _))
+          AlgebraicGeometry.Spec.map ((fgRingCocone T).ι.app μ.unop)) (terminal.hom_ext _ _))
       naturality μ ν f := by
         apply ObjectProperty.hom_ext
         apply BigFppfOver.map_toScheme_injective
         change ((BigAffineFppf.toScheme B _ _).obj T).isoSpec.hom ≫
-            Spec.map ((fgRingCocone T).ι.app ν.unop) =
+            AlgebraicGeometry.Spec.map ((fgRingCocone T).ι.app ν.unop) =
           (𝟙 _ ≫ ((BigAffineFppf.toScheme B _ _).obj T).isoSpec.hom ≫
-            Spec.map ((fgRingCocone T).ι.app μ.unop)) ≫ Spec.map ((fgRingDiagram T).map f.unop)
+            AlgebraicGeometry.Spec.map ((fgRingCocone T).ι.app μ.unop)) ≫ AlgebraicGeometry.Spec.map ((fgRingDiagram T).map f.unop)
         rw [Category.id_comp, Category.assoc]
-        exact congrArg (_ ≫ ·) ((congrArg Spec.map ((fgRingCocone T).w f.unop).symm).trans
-          (Spec.map_comp _ _)) }
+        exact congrArg (_ ≫ ·) ((congrArg AlgebraicGeometry.Spec.map ((fgRingCocone T).w f.unop).symm).trans
+          (AlgebraicGeometry.Spec.map_comp _ _)) }
 
 /-- The underlying schemes of the approximating system are the spectra of the subalgebras. -/
 noncomputable def fgStageDiagramToSchemeIso :
-    (fgRingDiagram T).op ⋙ Scheme.Spec ≅
-      (fgStageDiagram T) ⋙ BigAffineFppf.toScheme B (⊤_ Scheme.{u}) B.contains_terminal :=
+    (fgRingDiagram T).op ⋙ AlgebraicGeometry.Scheme.Spec ≅
+      (fgStageDiagram T) ⋙ BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun _ =>
     (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- **`T = lim Spec R_μ`.** The spectrum functor turns the colimit `Γ(T) = colim R_μ` into a
 limit of schemes, and `T ≅ Spec Γ(T)` as `T` is affine. -/
 noncomputable def isLimit_toScheme_mapCone_fgStageCone :
-    IsLimit ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).mapCone
+    IsLimit ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).mapCone
       (fgStageCone T)) :=
-  let hS := isLimitOfPreserves Scheme.Spec (isColimit_fgRingCocone T).op
+  let hS := isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimit_fgRingCocone T).op
   IsLimit.ofIsoLimit ((IsLimit.postcomposeHomEquiv (fgStageDiagramToSchemeIso T) _).symm hS)
     (Cone.ext ((BigAffineFppf.toScheme B _ _).obj T).isoSpec.symm fun μ => by
-      change Spec.map ((fgRingCocone T).ι.app μ.unop) ≫ 𝟙 _ = _ ≫
+      change AlgebraicGeometry.Spec.map ((fgRingCocone T).ι.app μ.unop) ≫ 𝟙 _ = _ ≫
         ((BigAffineFppf.toScheme B _ _).obj T).isoSpec.hom ≫
-          Spec.map ((fgRingCocone T).ι.app μ.unop)
+          AlgebraicGeometry.Spec.map ((fgRingCocone T).ι.app μ.unop)
       rw [Category.comp_id]
       exact (Iso.inv_hom_id_assoc _ _).symm)
 
 /-- Every stage of the approximating system is Noetherian, being of finite type over `ℤ`. -/
 theorem isNoetherianRing_fgStage (μ : (FgIndex T)) :
-    IsNoetherianRing Γ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj
+    IsNoetherianRing Γ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).obj
       ((fgStage T) μ), ⊤) := by
   have : Algebra.FiniteType ℤ μ.val := μ.val.fg_iff_finiteType.mp μ.property
   have : IsNoetherianRing μ.val := Algebra.FiniteType.isNoetherianRing ℤ μ.val
   exact isNoetherianRing_of_ringEquiv _
-    (Scheme.ΓSpecIso (CommRingCat.of μ.val)).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of μ.val)).commRingCatIsoToRingEquiv.symm
 
 /-! ### The approximating system above a stage -/
 
@@ -247,7 +249,7 @@ instance : (fgIndexAboveInclusion T μ₀).Final :=
 
 /-- **The approximating system of presheaves** `μ ↦ h_{Spec R_μ}`, `μ ≥ μ₀`. -/
 noncomputable def yonedaStageSystem : (FgIndexAbove T μ₀)ᵒᵖ ⥤
-    (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u :=
+    (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u :=
   (fgIndexAboveInclusion T μ₀).op ⋙
     ((fgStageDiagram T ⋙ BigAffineFppf.inclusion B _ _) ⋙ yoneda)
 
@@ -267,8 +269,8 @@ noncomputable def isLimit_yonedaStageCone : IsLimit (yonedaStageCone T μ₀) :=
 affine point `U₀ ⟶ Spec R_{μ}` along a transition `Spec R_ν ⟶ Spec R_μ` is no larger than the
 larger of `U₀` and `T`. The index may well exceed the cofinality of the cutoff. -/
 theorem chartsBounded_yonedaStageSystem :
-    Space.ChartsBounded B (⊤_ Scheme.{u}) B.contains_terminal (yonedaStageSystem T μ₀) := by
-  have hT : ((BigAffineFppf.toScheme B _ _).obj T).size < B.cutoff := T.obj.left.property
+    Space.ChartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (yonedaStageSystem T μ₀) := by
+  have hT : (Scheme.size ((BigAffineFppf.toScheme B _ _).obj T)) < B.cutoff := T.obj.left.property
   have hI : #(FgIndexAbove T μ₀)ᵒᵖ < B.cutoff :=
     calc #(FgIndexAbove T μ₀)ᵒᵖ = #(FgIndexAbove T μ₀) :=
           mk_congr (Opposite.equivToOpposite (α := FgIndexAbove T μ₀)).symm
@@ -283,16 +285,16 @@ theorem chartsBounded_yonedaStageSystem :
       (fun _ _ => (Cardinal.le_one_iff_subsingleton.2 inferInstance).trans
         Cardinal.one_le_aleph0) i) ?_
   intro i₀ U₀ f₀
-  refine ⟨max ((BigAffineFppf.toScheme B _ _).obj T).size
-      ((BigFppfOver.toScheme B _ _).obj ((BigAffineFppf.inclusion B _ _).obj U₀)).size,
+  refine ⟨max (Scheme.size ((BigAffineFppf.toScheme B _ _).obj T))
+      (Scheme.size ((BigFppfOver.toScheme B _ _).obj ((BigAffineFppf.inclusion B _ _).obj U₀))),
     max_lt hT U₀.obj.left.property, fun j a W e => ?_⟩
   obtain ⟨g, rfl⟩ : ∃ g, yoneda.map g = f₀ := ⟨yoneda.preimage f₀, yoneda.map_preimage f₀⟩
   let m := (BigAffineFppf.inclusion B _ _).map
     ((fgStageDiagram T).map ((fgIndexAboveInclusion T μ₀).op.map a))
   have hpb := (IsPullback.of_hasPullback m g).map yoneda
-  let e' : W ≅ pullback m g := Yoneda.fullyFaithful.preimageIso (e ≪≫ hpb.isoPullback.symm)
-  calc ((BigFppfOver.toScheme B _ _).obj W).size
-      = ((BigFppfOver.toScheme B _ _).obj (pullback m g)).size :=
+  let e' : W ≅ Limits.pullback m g := Yoneda.fullyFaithful.preimageIso (e ≪≫ hpb.isoPullback.symm)
+  calc (Scheme.size ((BigFppfOver.toScheme B _ _).obj W))
+      = (Scheme.size ((BigFppfOver.toScheme B _ _).obj (Limits.pullback m g))) :=
         Scheme.size_congr ((BigFppfOver.toScheme B _ _).mapIso e')
     _ ≤ _ := Space.size_pullback_le B _ _ m g
     _ ≤ _ := max_le_max (size_spec_fgIndex_le T j.unop.val) le_rfl
@@ -300,6 +302,7 @@ theorem chartsBounded_yonedaStageSystem :
 end AlgebraicGeometry.BigAffineFppf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open BigAffineFppf
 
@@ -323,15 +326,15 @@ The family descends to a stage by `AlgebraicGeometry.properFlatFamilyDescendsAlo
 (Stacks 07SK, 0851, 08K1 and 08K0 over an affine limit), and the stages are its base changes
 along the approximating system. -/
 theorem exists_descentSituation_noetherianApproximation
-    (T : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal)
-    (X : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u)
+    (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B _ _ X)
     (f : X ⟶ yoneda.obj ((BigAffineFppf.inclusion B _ _).obj T))
     (hfp : IsFinitePresentation B _ _ f) (hfl : IsFlat B _ _ f) (hpr : IsProper B _ _ f) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (D : DescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal I)
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal I)
       (π : (Functor.const Iᵒᵖ).obj X ⟶ D.system)
-      (Tsys : Iᵒᵖ ⥤ BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal)
+      (Tsys : Iᵒᵖ ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
       (tπ : (Functor.const Iᵒᵖ).obj T ⟶ Tsys)
       (fsys : D.system ⟶ Tsys ⋙ BigAffineFppf.inclusion B _ _ ⋙ yoneda),
       D.limitCone = Cone.mk X π ∧
@@ -345,7 +348,7 @@ theorem exists_descentSituation_noetherianApproximation
       (∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsPullback (D.system.map a) (fsys.app i) (fsys.app j)
         (yoneda.map ((BigAffineFppf.inclusion B _ _).map (Tsys.map a)))) := by
   obtain ⟨i, Zi, hZi, fi, g, hfpi, hfli, hpri, hsq⟩ :=
-    properFlatFamilyDescendsAlongAffineLimit B (⊤_ Scheme.{u}) B.contains_terminal
+    properFlatFamilyDescendsAlongAffineLimit B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
       (FgIndex T)ᵒᵖ (fgStageDiagram T) (fgStageCone T) (isLimit_toScheme_mapCone_fgStageCone T)
       X hX f hfp hfl hpr
   let μ₀ : FgIndex T := i.unop
@@ -354,7 +357,7 @@ theorem exists_descentSituation_noetherianApproximation
   let E := yonedaStageSystem T μ₀
   let Y := G.obj i
   have hstage (j : (FgIndex T)ᵒᵖ) :
-      IsAffine ((BigFppfOver.toScheme B _ _).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj
         ((fgStageDiagram T ⋙ BigAffineFppf.inclusion B _ _).obj j)) :=
     ((fgStageDiagram T).obj j).property
   have hGalg (j) : IsAlgebraicSpace B _ _ (G.obj j) := isAlgebraicSpace_yoneda B _ _ _
@@ -381,7 +384,7 @@ theorem exists_descentSituation_noetherianApproximation
   let bc := baseChangeOverCone B _ _ E t fi cE gT hg
   have hbc : IsLimit bc := isLimit_baseChangeOverCone B _ _ E t fi cE gT hg
     (isLimit_yonedaStageCone T μ₀)
-  let e : X ≅ pullback gT fi := hsq.flip.isoPullback
+  let e : X ≅ Limits.pullback gT fi := hsq.flip.isoPullback
   let π : (Functor.const (FgIndexAbove T μ₀)ᵒᵖ).obj X ⟶ sys :=
     (Functor.const _).map e.hom ≫ bc.π
   have hπ : IsLimit (Cone.mk X π) :=
@@ -399,7 +402,7 @@ theorem exists_descentSituation_noetherianApproximation
     isProper_pullback_fst B _ _ hZi (hGalg _) (hGalg _) fi (t.app j) hpri
   have htrans {j k : (FgIndexAbove T μ₀)ᵒᵖ} (a : j ⟶ k) :=
     isPullback_baseChangeOverMap B _ _ (t.app j) (t.app k) (E.map a) (by simp) fi
-  let D : DescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal
+  let D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal
       (FgIndexAbove T μ₀) :=
     { system := sys
       algebraicSpace := fun j => hsysalg (op j)
@@ -431,3 +434,4 @@ theorem exists_descentSituation_noetherianApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

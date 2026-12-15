@@ -48,6 +48,7 @@ of the transported glueing statements here.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance]
@@ -63,19 +64,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparisons of derived étale pullbacks on the models and on the small étale sites are
 compatible with composition**: for étale `f : X ⟶ Y` and `g : Y ⟶ Z`, the comparison
@@ -126,7 +128,7 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
 
 /-- **Stacks 08HB, glueing of objects, on the small étale sites.** -/
 theorem objectsGlue_eds :
-    RestrictionSquare.ObjectsGlue (edsRestrictOpen B S hS hsq).mapDerivedCategory
+    CategoryTheory.RestrictionSquare.ObjectsGlue (edsRestrictOpen B S hS hsq).mapDerivedCategory
       (edsRestrictEtale B S hS hsq).mapDerivedCategory
       (edsRestrictFst B S hS hsq).mapDerivedCategory
       (edsRestrictSnd B S hS hsq).mapDerivedCategory (edsDerivedRestrictSquareIso B S hS hsq) :=
@@ -137,7 +139,7 @@ theorem objectsGlue_eds :
 
 /-- **Stacks 08HB, glueing of morphisms, on the small étale sites.** -/
 theorem homsGlue_eds :
-    RestrictionSquare.HomsGlue (edsRestrictOpen B S hS hsq).mapDerivedCategory
+    CategoryTheory.RestrictionSquare.HomsGlue (edsRestrictOpen B S hS hsq).mapDerivedCategory
       (edsRestrictEtale B S hS hsq).mapDerivedCategory
       (edsRestrictFst B S hS hsq).mapDerivedCategory
       (edsRestrictSnd B S hS hsq).mapDerivedCategory (edsDerivedRestrictSquareIso B S hS hsq) := by
@@ -161,9 +163,9 @@ theorem homsGlue_eds :
 /-- **On the small étale sites the restrictions to the two members of an elementary distinguished
 square jointly reflect isomorphisms.** -/
 theorem reflectsIso_eds :
-    RestrictionSquare.ReflectsIso (edsRestrictOpen B S hS hsq).mapDerivedCategory
+    CategoryTheory.RestrictionSquare.ReflectsIso (edsRestrictOpen B S hS hsq).mapDerivedCategory
       (edsRestrictEtale B S hS hsq).mapDerivedCategory :=
-  RestrictionSquare.reflectsIso_of_isZero fun M hU hV =>
+  CategoryTheory.RestrictionSquare.reflectsIso_of_isZero fun M hU hV =>
     isZero_of_isZero_edsDerivedRestrict B S hS hsq M hU hV
 
 end Small
@@ -210,7 +212,7 @@ theorem mapDerivedCategoryIsoOfNatIso_hom_eq (F G : C₁ ⥤ C₂)
   refine Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ)) fun K => ?_
   rw [Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso_hom_app_Q,
-    NatTrans.mapDerivedCategory_app_Q]
+    CategoryTheory.NatTrans.mapDerivedCategory_app_Q]
   rfl
 
 /-- The inverse of the derived isomorphism
@@ -222,8 +224,8 @@ theorem mapDerivedCategoryIsoOfNatIso_inv_eq (F G : C₁ ⥤ C₂)
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso F G e).inv =
       NatTrans.mapDerivedCategory e.inv := by
   refine Iso.inv_ext ?_
-  rw [mapDerivedCategoryIsoOfNatIso_hom_eq, ← NatTrans.mapDerivedCategory_comp, e.hom_inv_id,
-    NatTrans.mapDerivedCategory_id]
+  rw [mapDerivedCategoryIsoOfNatIso_hom_eq, ← CategoryTheory.NatTrans.mapDerivedCategory_comp, e.hom_inv_id,
+    CategoryTheory.NatTrans.mapDerivedCategory_id]
 
 end Bridge
 
@@ -241,7 +243,7 @@ theorem spacesEtaleModelDerivedPullbackOfEtaleTransportIso_congr {X Y : Algebrai
   subst hk
   change (spacesEtaleModelModulesEquiv B S hS X).functor.mapDerivedCategory.map (𝟙 _) ≫ _ =
     _ ≫ (NatTrans.mapDerivedCategory (𝟙 _)).app _
-  rw [CategoryTheory.Functor.map_id, NatTrans.mapDerivedCategory_id, Category.id_comp,
+  rw [CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.mapDerivedCategory_id, Category.id_comp,
     NatTrans.id_app, Category.comp_id]
 
 section ModelSquare
@@ -277,7 +279,7 @@ theorem edsDerivedRestrictCompOpen_eq_smallEtaleDerivedEtalePullbackCompIso :
   ext1
   simp only [edsDerivedRestrictCompOpen, smallEtaleDerivedEtalePullbackCompIso, Iso.trans_hom,
     Iso.symm_hom, asIso_hom, mapDerivedCategoryIsoOfNatIso_hom_eq,
-    Functor.mapDerivedCategoryComp_eq]
+    CategoryTheory.Functor.mapDerivedCategoryComp_eq]
   rfl
 
 /-- The identification of `D(pr₂^*) ∘ D(j_V^*)` with the derived pullback to the intersection of an
@@ -304,7 +306,7 @@ theorem edsDerivedRestrictCompEtale_eq_smallEtaleDerivedEtalePullbackCompIso :
   simp only [edsDerivedRestrictCompEtale, edsRestrictCompEtale,
     smallEtaleDerivedEtalePullbackCompIso,
     Iso.trans_hom, Iso.symm_hom, asIso_hom, mapDerivedCategoryIsoOfNatIso_hom_eq,
-    Functor.mapDerivedCategoryComp_eq, NatTrans.mapDerivedCategory_comp, Category.assoc]
+    CategoryTheory.Functor.mapDerivedCategoryComp_eq, CategoryTheory.NatTrans.mapDerivedCategory_comp, Category.assoc]
   rw [mapDerivedCategoryIsoOfNatIso_inv_eq]
   congr 3
   exact hc (isPullback_edsInter B S hS hsq).w _ _
@@ -314,7 +316,7 @@ variable {B S hS} in
 intersection** of an elementary distinguished square, given their compatibility with
 composition. -/
 theorem coherent_spacesEtaleModel_eds (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.Coherent
+    CategoryTheory.RestrictionSquare.Coherent
       (eX := (spacesEtaleModelModulesEquiv B S hS W).functor.mapDerivedCategory)
       (spacesEtaleModelEdsSquareIso B S hS hsq) (edsDerivedRestrictSquareIso B S hS hsq)
       (spacesEtaleModelDerivedPullbackOfEtaleTransportIso B S hS (edsOpenHom B S hS hsq)
@@ -328,7 +330,7 @@ theorem coherent_spacesEtaleModel_eds (hT : SpacesEtaleModelEtaleTransportCohere
   have hVe := isEtale_comp B S hS (isEtale_edsSnd B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)
   have hUe : IsEtale B S hS (edsFst B S hS hsq ≫ edsOpenHom B S hS hsq).hom :=
     isEtale_edsInterHom B S hS hsq
-  refine RestrictionSquare.Coherent.of_comp
+  refine CategoryTheory.RestrictionSquare.Coherent.of_comp
     (spacesEtaleModelDerivedPullbackCompIso B S hS (edsFst B S hS hsq) (edsOpenHom B S hS hsq))
     (spacesEtaleModelDerivedPullbackCompIso B S hS (edsSnd B S hS hsq) (edsEtaleHom B S hS hsq))
     (spacesEtaleModelDerivedPullbackCongr B S hS (isPullback_edsInter B S hS hsq).w)
@@ -356,20 +358,20 @@ variable {B S hS} in
 /-- **Stacks 08HB, glueing of morphisms, on the models of the spaces-étale sites**, given the
 compatibility of the comparisons of Stacks 03G1 with composition. -/
 theorem homsGlue_spacesEtaleModel_eds (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.HomsGlue _ _ _ _ (spacesEtaleModelEdsSquareIso B S hS hsq) :=
+    CategoryTheory.RestrictionSquare.HomsGlue _ _ _ _ (spacesEtaleModelEdsSquareIso B S hS hsq) :=
   (homsGlue_eds B S hS hsq).transport (coherent_spacesEtaleModel_eds hsq hT)
 
 variable {B S hS} in
 /-- **Stacks 08HB, glueing of objects, on the models of the spaces-étale sites**, given the
 compatibility of the comparisons of Stacks 03G1 with composition. -/
 theorem objectsGlue_spacesEtaleModel_eds (hT : SpacesEtaleModelEtaleTransportCoherent B S hS) :
-    RestrictionSquare.ObjectsGlue _ _ _ _ (spacesEtaleModelEdsSquareIso B S hS hsq) :=
+    CategoryTheory.RestrictionSquare.ObjectsGlue _ _ _ _ (spacesEtaleModelEdsSquareIso B S hS hsq) :=
   (objectsGlue_eds B S hS hsq).transport (coherent_spacesEtaleModel_eds hsq hT)
 
 /-- **On the models of the spaces-étale sites the derived pullbacks to the two members of an
 elementary distinguished square jointly reflect isomorphisms.** -/
 theorem reflectsIso_spacesEtaleModel_eds :
-    RestrictionSquare.ReflectsIso
+    CategoryTheory.RestrictionSquare.ReflectsIso
       (derivedPullback.{u} (spacesEtaleModelHom B S hS (edsOpenHom B S hS hsq)))
       (derivedPullback.{u} (spacesEtaleModelHom B S hS (edsEtaleHom B S hS hsq))) :=
   (reflectsIso_eds B S hS hsq).transport
@@ -415,3 +417,4 @@ end ModelSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

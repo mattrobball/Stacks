@@ -69,10 +69,11 @@ complex of modules, for which the homology object is literally `ker g / range f`
 * [Stacks Project, Tag 09KP](https://stacks.math.columbia.edu/tag/09KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule
 
@@ -649,3 +650,4 @@ theorem exists_propertyP_resolution (A : DifferentialGradedAlgebra.{u, u} R)
 end DifferentialGradedModule
 
 end
+end Stacks

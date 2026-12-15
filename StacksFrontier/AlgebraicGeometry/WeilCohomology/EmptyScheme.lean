@@ -208,7 +208,7 @@ theorem subsingleton_cohomology_of_empty [CharZero F]
       Smooth pT → IsProper pT → FiniteDimensional F (H T))
     (kunneth : ∀ (T T' : Scheme.{u}) (pT : T ⟶ (fieldChowSituation k).S)
       (pT' : T' ⟶ (fieldChowSituation k).S), Smooth pT → IsProper pT → Smooth pT' →
-      IsProper pT' → (TensorProduct F (H T) (H T') ≃ₗ[F] H (pullback pT pT')))
+      IsProper pT' → (TensorProduct F (H T) (H T') ≃ₗ[F] H (Limits.pullback pT pT')))
     (pairing : ∀ (T : Scheme.{u}) (pT : T ⟶ (fieldChowSituation k).S) (_ : Smooth pT)
       (_ : IsProper pT) (d : ℕ), AlgebraicGeometry.RelativeDimension pT d →
       (Hgr T 0 →ₗ[F] Hgr T (2 * (d : ℤ)) →ₗ[F] F))
@@ -238,26 +238,26 @@ theorem subsingleton_cohomology_of_empty [CharZero F]
             pT (𝟙 _) pT (Category.comp_id pT) 0) β))
     {E : Scheme.{u}} [IsEmpty (E : Type u)] (pE : E ⟶ (fieldChowSituation k).S) :
     Subsingleton (H E) := by
-  set pY : projectiveLine k ⟶ (fieldChowSituation k).S := projectiveLine k ↘ Spec (.of k) with hpY
-  have hsmY : Smooth pY := projectiveLine_smooth k
-  have hprY : IsProper pY := projectiveLine_isProper k
-  have hdY : AlgebraicGeometry.RelativeDimension pY 1 := projectiveLine_relativeDimension k
+  set pY : AlgebraicGeometry.projectiveLine k ⟶ (fieldChowSituation k).S := AlgebraicGeometry.projectiveLine k ↘ Spec (.of k) with hpY
+  have hsmY : Smooth pY := AlgebraicGeometry.projectiveLine_smooth k
+  have hprY : IsProper pY := AlgebraicGeometry.projectiveLine_isProper k
+  have hdY : AlgebraicGeometry.RelativeDimension pY 1 := AlgebraicGeometry.projectiveLine_relativeDimension k
   have : FiniteDimensional F (H E) :=
     finiteDimensional E pE inferInstance inferInstance
-  have : FiniteDimensional F (H (projectiveLine k)) :=
-    finiteDimensional (projectiveLine k) pY hsmY hprY
-  have hY : 1 < Module.finrank F (H (projectiveLine k)) :=
+  have : FiniteDimensional F (H (AlgebraicGeometry.projectiveLine k)) :=
+    finiteDimensional (AlgebraicGeometry.projectiveLine k) pY hsmY hprY
+  have hY : 1 < Module.finrank F (H (AlgebraicGeometry.projectiveLine k)) :=
     one_lt_finrank_cohomology_of_pos_dim Hpt HptZero degreeZeroPoint kunnethPoint cycleClassPoint
       integrationPoint integration_cycleClassPoint cycleClassPoint_mul pY 1 one_ne_zero
-      (Hgr (projectiveLine k)) (grading (projectiveLine k))
-      (pairing (projectiveLine k) pY hsmY hprY 1 hdY)
-      (pairing_perfect (projectiveLine k) pY hsmY hprY 1 hdY) (one (projectiveLine k))
-      (cup (projectiveLine k) (2 * (1 : ℤ))) (cup_one (projectiveLine k) (2 * (1 : ℤ)))
-      (cycleClass (projectiveLine k) pY hsmY hprY 1 hdY)
-      (pushforward (projectiveLine k) pY hsmY hprY 1 hdY)
-      (cycleClass_pushforward (projectiveLine k) pY hsmY hprY 1 hdY)
-  have habs : TensorProduct F (H E) (H (projectiveLine k)) ≃ₗ[F] H E :=
-    (kunneth E (projectiveLine k) pE pY inferInstance inferInstance hsmY hprY).trans
+      (Hgr (AlgebraicGeometry.projectiveLine k)) (grading (AlgebraicGeometry.projectiveLine k))
+      (pairing (AlgebraicGeometry.projectiveLine k) pY hsmY hprY 1 hdY)
+      (pairing_perfect (AlgebraicGeometry.projectiveLine k) pY hsmY hprY 1 hdY) (one (AlgebraicGeometry.projectiveLine k))
+      (cup (AlgebraicGeometry.projectiveLine k) (2 * (1 : ℤ))) (cup_one (AlgebraicGeometry.projectiveLine k) (2 * (1 : ℤ)))
+      (cycleClass (AlgebraicGeometry.projectiveLine k) pY hsmY hprY 1 hdY)
+      (pushforward (AlgebraicGeometry.projectiveLine k) pY hsmY hprY 1 hdY)
+      (cycleClass_pushforward (AlgebraicGeometry.projectiveLine k) pY hsmY hprY 1 hdY)
+  have habs : TensorProduct F (H E) (H (AlgebraicGeometry.projectiveLine k)) ≃ₗ[F] H E :=
+    (kunneth E (AlgebraicGeometry.projectiveLine k) pE pY inferInstance inferInstance hsmY hprY).trans
       (Hcongr (asIso (pullback.fst pE pY))).symm
   refine (Module.finrank_zero_iff (R := F)).mp ?_
   have h := habs.finrank_eq

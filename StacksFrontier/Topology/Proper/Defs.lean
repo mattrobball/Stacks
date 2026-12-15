@@ -59,9 +59,10 @@ used here at a single universe; the topological fibre product `Z ×_Y X` is Math
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open StacksDraft.Topology (IsBourbakiProperMap IsQuasiProperMap IsUniversallyClosedMap)
+open _root_.Stacks.StacksDraft.Topology (IsBourbakiProperMap IsQuasiProperMap IsUniversallyClosedMap)
 
 /-! ### The main equivalence -/
 
@@ -100,8 +101,9 @@ theorem isProperMap_tfae {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y
     (StacksDraft.Topology.isProperMap_iff_isBourbakiProperMap.trans (and_iff_right hf)).symm
   -- Step (3) ↔ proper map.
   have h3_iff_proper : IsUniversallyClosedMap.{u, u, u} f ↔ IsProperMap f :=
-    ⟨fun h => h.isProperMap hf, fun h => h.isUniversallyClosedMap⟩
+    ⟨fun h => h.isProperMap hf, fun h => (IsProperMap.isUniversallyClosedMap h)⟩
   tfae_have 1 ↔ 2 := h1_iff_proper.trans h2_iff_proper.symm
   tfae_have 2 ↔ 3 := h2_iff_proper.trans h3_iff_proper.symm
   tfae_have 1 ↔ 4 := h1_iff_proper.trans h4_iff_proper.symm
   tfae_finish
+end Stacks

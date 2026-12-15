@@ -16,6 +16,7 @@ Tags covered: 04EI.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -24,8 +25,8 @@ universe u v
 it sends an object `U` to the type of functions `u U → E`, and a morphism `f : V ⟶ U` to
 precomposition with `u f`. -/
 @[stacks 04EI, sga "4 I 1.3" "special case"]
-def pushforwardPresheaf04EI {C : Type u} [Category.{v} C] (u : Functor C (Type v)) (E : Type v) :
-    Functor Cᵒᵖ (Type v) where
+def pushforwardPresheaf04EI {C : Type u} [Category.{v} C] (u : CategoryTheory.Functor C (Type v)) (E : Type v) :
+    CategoryTheory.Functor Cᵒᵖ (Type v) where
   obj U := u.obj U.unop → E
   map f := ↾(fun φ x => φ (u.map f.unop x))
   map_id U := by
@@ -40,14 +41,15 @@ attribute [implicit_reducible] pushforwardPresheaf04EI
 /-- The sections of `u^p E` over `U` are the functions `u U → E`. -/
 @[sga "4 I 1.3" "special case"]
 theorem pushforwardPresheaf_obj {C : Type u} [Category.{v} C]
-    (u : Functor C (Type v)) (E : Type v) (U : Cᵒᵖ) :
+    (u : CategoryTheory.Functor C (Type v)) (E : Type v) (U : Cᵒᵖ) :
     (pushforwardPresheaf04EI u E).obj U = (u.obj U.unop → E) := rfl
 
 /-- The restriction map of `u^p E` along `f.op`, for `f : U ⟶ V`, is precomposition with `u f`:
 it sends `φ : u V → E` to `φ ∘ u f`. -/
 @[sga "4 I 1.3" "(f), special case"]
 theorem pushforwardPresheaf_map {C : Type u} [Category.{v} C]
-    (u : Functor C (Type v)) (E : Type v) {U V : C} (f : U ⟶ V)
+    (u : CategoryTheory.Functor C (Type v)) (E : Type v) {U V : C} (f : U ⟶ V)
     (φ : u.obj V → E) :
     (pushforwardPresheaf04EI u E).map f.op φ = φ ∘ u.map f :=
   rfl
+end Stacks

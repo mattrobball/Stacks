@@ -101,7 +101,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -131,7 +131,7 @@ only the equation between the two *functions* is cheap to check — asking the e
 an *application* of one against an application of the other, with the image a metavariable,
 exhausts its recursion budget. -/
 theorem sliceCurryEquiv_eq :
-    sliceCurryEquiv X U L M = @RingedSite.derivedCurryHomEquiv (X.over U)
+    sliceCurryEquiv X U L M = @AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
       (inferInstance : (sheafTensor.{u, u, u, u, u} (X.O.over U)).Additive)
@@ -139,7 +139,7 @@ theorem sliceCurryEquiv_eq :
       (inferInstance : ∀ first second : CochainComplex (Modules (X.O.over U)) ℤ,
         HomologicalComplex.HasMapBifunctor first second
           (sheafTensor.{u, u, u, u, u} (X.O.over U)) (ComplexShape.up ℤ))
-      ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+      ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
       ((restrictD X U).obj L) ((restrictD X U).obj M) :=
   rfl
 
@@ -168,7 +168,7 @@ not permitted here. Inside the proof the composite is never written: it arrives 
 right-hand side of the rewrite. -/
 theorem isIso_derivedSheafHomRestrictionDatum_of_isIso_transpose
     (htr : IsIso (derivedSheafHomRestrictionTranspose X U L M))
-    (hev : IsIso (@RingedSite.derivedSheafHomCounit (X.over U)
+    (hev : IsIso (@AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
       (inferInstance : (sheafTensor.{u, u, u, u, u} (X.O.over U)).Additive)
@@ -181,7 +181,7 @@ theorem isIso_derivedSheafHomRestrictionDatum_of_isIso_transpose
     IsIso (derivedSheafHomRestrictionDatum X U L M) := by
   have := htr
   have := hev
-  have computation := @RingedSite.derivedCurryHomEquiv_apply (X.over U)
+  have computation := @AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply (X.over U)
     (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
     (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
     (inferInstance : (sheafTensor.{u, u, u, u, u} (X.O.over U)).Additive)
@@ -189,7 +189,7 @@ theorem isIso_derivedSheafHomRestrictionDatum_of_isIso_transpose
     (inferInstance : ∀ first second : CochainComplex (Modules (X.O.over U)) ℤ,
       HomologicalComplex.HasMapBifunctor first second
         (sheafTensor.{u, u, u, u, u} (X.O.over U)) (ComplexShape.up ℤ))
-    ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+    ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
     ((restrictD X U).obj L) ((restrictD X U).obj M)
     (derivedSheafHomRestrictionTranspose X U L M)
   have curryEquation := DFunLike.congr_fun (sliceCurryEquiv_eq X U L M)
@@ -210,7 +210,7 @@ the mate statement — that the comparison of [Stacks, Tag 08DL] equals the mate
 reduction that makes the difference is [Stacks, Tag 08J8]. -/
 theorem isIso_map_derivedSheafHomCounit_of_isIso_transpose
     (htr : IsIso (derivedSheafHomRestrictionTranspose X U L M))
-    (hev : IsIso (@RingedSite.derivedSheafHomCounit (X.over U)
+    (hev : IsIso (@AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
       (inferInstance : (sheafTensor.{u, u, u, u, u} (X.O.over U)).Additive)
@@ -220,7 +220,7 @@ theorem isIso_map_derivedSheafHomCounit_of_isIso_transpose
           (sheafTensor.{u, u, u, u, u} (X.O.over U)) (ComplexShape.up ℤ))
       ((restrictD X U).obj L)
       ((restrictD X U).obj M))) :
-    IsIso ((restrictD X U).map (RingedSite.derivedSheafHomCounit X L M)) :=
+    IsIso ((restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)) :=
   isIso_map_derivedSheafHomCounit X U L M
     (isIso_derivedSheafHomRestrictionDatum_of_isIso_transpose X U L M htr hev)
 

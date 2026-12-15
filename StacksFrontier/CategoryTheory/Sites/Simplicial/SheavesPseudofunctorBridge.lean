@@ -48,15 +48,17 @@ general lemma applied once.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe u
 
 namespace CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -64,14 +66,14 @@ variable {C D : Type*} [Category* C] [Category* D]
 canonical isomorphism of their left adjoints into the conjugate of that isomorphism. -/
 theorem leftAdjointUniq_ofNatIsoRight {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
     (adjA : L₁ ⊣ R₁) (adjB : L₂ ⊣ R₂) (e : R₂ ≅ R₁) :
-    leftAdjointUniq adjA (adjB.ofNatIsoRight e) =
+    Adjunction.leftAdjointUniq adjA (adjB.ofNatIsoRight e) =
       ((conjugateIsoEquiv adjA adjB).symm e.symm).symm := by
   apply Iso.ext
   apply NatTrans.ext
   funext X
   apply (adjA.homEquiv X _).injective
-  rw [homEquiv_leftAdjointUniq_hom_app]
-  simp only [ofNatIsoRight_unit, homEquiv_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app]
+  simp only [Adjunction.ofNatIsoRight_unit, Adjunction.homEquiv_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Iso.symm_hom, conjugateIsoEquiv_symm_apply_inv, Iso.symm_inv]
   exact unit_conjugateEquiv_symm adjB adjA e.hom X
 
@@ -126,3 +128,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

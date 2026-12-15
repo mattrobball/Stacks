@@ -51,24 +51,26 @@ the two étaleness hypotheses of the square in the other order.
 * [Stacks Project, Tag 03XT](https://stacks.math.columbia.edu/tag/03XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03XT, condition (7).** A morphism of algebraic spaces over `S` is étale if and
 only if, for every commuting square of étale scheme charts of it, the morphism of schemes
 between the charts is étale. -/
 theorem isEtale_iff_holdsOnEveryEtaleChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsEtale B S hS f ↔
       HoldsOnEveryEtaleChart B S hS
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) f := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   refine ⟨fun hf U V p q α hp hq hcomm =>
     etale_of_etale_charts B S hS (p ≫ f) q (hf U p hp) hq α hcomm, fun hcharts => ?_⟩
   obtain ⟨V, q, hqSurj, hqEtale⟩ := hY.exists_atlas
@@ -81,3 +83,4 @@ theorem isEtale_iff_holdsOnEveryEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

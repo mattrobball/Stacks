@@ -64,24 +64,26 @@ file presents both sides as stacks in groupoids over that site.
 * [Stacks Project, Tag 04WV](https://stacks.math.columbia.edu/tag/04WV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### `Spaces'_{fp, flat, proper}` as a stack in groupoids -/
 
 section ProperFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Spaces'_{fp, flat, proper}` over the big fppf site of `S`, as a stack in groupoids
 (Stacks 0D1G). -/
 def properFlatSpacesStackInGroupoids :
-    StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS) where
+    CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS) where
   toBasedCategory := BasedCategory.ofFunctor (cartesianProperFlatProjection B S hS)
   isStackInGroupoids := cartesianProperFlatProjection_isStackInGroupoids B S hS
 
@@ -103,24 +105,24 @@ abbrev polarizedIntegerProjection :
 /-- The projection of `Polarized` to the big fppf site of the terminal scheme is fibred in
 groupoids (Stacks 0D3Z, read over the slice at the terminal scheme, Stacks 02XT). -/
 theorem polarizedIntegerProjection_isFiberedInGroupoids :
-    (polarizedIntegerProjection B).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.of_comp_over _ (polarizedProjection B) _ rfl
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedIntegerProjection B)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over _ (polarizedProjection B) _ rfl
     polarizedProjection_isFiberedInGroupoids_unconditional
 
 /-- If the polarized families form a stack over the big fppf site (the second assertion of
 Stacks 0D40), they form a stack over the big fppf site of the terminal scheme (Construction B of
 Stacks 04WV). -/
-theorem polarizedIntegerProjection_isStack (h : (polarizedProjection B).IsStack B.topology) :
-    (polarizedIntegerProjection B).IsStack
-      (BigFppfOver.topology B integerBase B.contains_integerBase) :=
-  Over.isStack_of_comp_forget _
+theorem polarizedIntegerProjection_isStack (h : (CategoryTheory.Functor.IsStack (polarizedProjection B) B.topology)) :
+    (CategoryTheory.Functor.IsStack (polarizedIntegerProjection B)
+      (BigFppfOver.topology B integerBase B.contains_integerBase)) :=
+  CategoryTheory.Over.isStack_of_comp_forget _
     ((isSheaf_iff_isSheaf_of_type B.topology _).2
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)) h
 
 /-- `Polarized` as a stack in groupoids over the big fppf site of the terminal scheme, from the
 second assertion `h` of Stacks 0D40. -/
-def polarizedStackInGroupoids (h : (polarizedProjection B).IsStack B.topology) :
-    StackInGroupoids.{w} (BigFppfOver B integerBase B.contains_integerBase)
+def polarizedStackInGroupoids (h : (CategoryTheory.Functor.IsStack (polarizedProjection B) B.topology)) :
+    CategoryTheory.StackInGroupoids.{w} (BigFppfOver B integerBase B.contains_integerBase)
       (BigFppfOver.topology B integerBase B.contains_integerBase) where
   toBasedCategory := BasedCategory.ofFunctor (polarizedIntegerProjection B)
   isStackInGroupoids := (polarizedIntegerProjection_isStack B h).isStackInGroupoids
@@ -140,3 +142,4 @@ end Polarized
 end AlgebraicGeometry
 
 end
+end Stacks

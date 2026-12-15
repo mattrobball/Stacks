@@ -16,11 +16,13 @@ invertible module `σ_⊤^*L_⊤`, read along the family of test schemes over th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 /-- A conjugation identity for isomorphisms: transporting along `G` and then undoing a cocycle
 `Θ₁ = τ_n ≪≫ G Θ₂ ≪≫ Θ` is transporting the composite with `Θ₂⁻¹` and undoing `τ`. -/
@@ -46,8 +48,9 @@ theorem trans_trans_symm_cancel {C : Type*} [Category* C] {X Y Z : C} (β : X �
 end CategoryTheory.Iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
   (hc : ModulePushforwardCoherence B S hS)
 
@@ -156,8 +159,8 @@ def trivializationsAlongIso :
       { toFun := fun β ↦ β ≪≫ (PicardSituation.sectionTransportIso σ hσ
           (ymap (htop.from V.unop))).symm
         invFun := fun α ↦ α ≪≫ PicardSituation.sectionTransportIso σ hσ (ymap (htop.from V.unop))
-        left_inv := fun β ↦ Iso.trans_symm_trans_cancel _ _
-        right_inv := fun α ↦ Iso.trans_trans_symm_cancel _ _ })
+        left_inv := fun β ↦ CategoryTheory.Iso.trans_symm_trans_cancel _ _
+        right_inv := fun α ↦ CategoryTheory.Iso.trans_trans_symm_cancel _ _ })
     (fun {V₁ V₂} g ↦ by
       apply ConcreteCategory.hom_ext
       intro β
@@ -166,9 +169,10 @@ def trivializationsAlongIso :
       have hp : ymap (htop.from V₂.unop) =
           PicardHom.comp (ymap g.unop) (ymap (htop.from V₁.unop)) := by
         rw [← ymap_comp, htop.hom_ext (g.unop ≫ htop.from V₁.unop) (htop.from V₂.unop)]
-      exact Iso.trans_mapIso_trans_trans_symm _ _ β _ _ _
+      exact CategoryTheory.Iso.trans_mapIso_trans_trans_symm _ _ β _ _ _
         (sectionTransportIso_eq_of_eq_comp σ hσ hc _ _ _ hp _))
 
 end Comparison
 
 end AlgebraicGeometry.Space
+end Stacks

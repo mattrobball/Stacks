@@ -66,15 +66,17 @@ directly to `𝒪_X`.
 * [Stacks Project, Tag 03LR](https://stacks.math.columbia.edu/tag/03LR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v w
 
@@ -101,10 +103,11 @@ theorem isIso_of_forall_exists_mem_isIso_app [J.HasSheafCompose (forget RingCat.
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The charts in the image of a surjective étale morphism cover.** For an étale surjective
 `c : Z ⟶ Y` of algebraic spaces, every étale scheme chart `W` of `Y` has a covering sieve whose
@@ -127,7 +130,7 @@ theorem exists_mem_forall_smallEtalePostcomp_iso {Z Y : AlgebraicSpaces B S hS} 
   have hcov := SmallEtale.coversTop_of_isSurjective B S hS Y.obj Y.property U hUsurj
   refine ⟨_, hcov W, ?_⟩
   rintro W' g ⟨_, ⟨φ⟩⟩
-  have hφ : Etale ((BigFppfOver.toScheme B S hS).map φ.hom.left) :=
+  have hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ.hom.left) :=
     etale_toScheme_toOver_map B S hS Y.obj φ
   have hW'' : IsEtale B S hS (yoneda.map φ.hom.left ≫ t) :=
     isEtale_of_presheaf_etale B S hS (etale_comp_of_scheme B S hS φ.hom.left t hφ
@@ -146,7 +149,7 @@ theorem isIso_of_isIso_smallEtaleRingRestriction_map {Z Y : AlgebraicSpaces B S 
     (hc : IsEtale B S hS c.hom) (hsurj : IsSurjective B S hS c.hom)
     {F G : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}} (φ : F ⟶ G)
     (hφ : IsIso ((smallEtaleRingRestriction B S hS c hc).map φ)) : IsIso φ := by
-  refine Sheaf.isIso_of_forall_exists_mem_isIso_app φ fun W => ?_
+  refine CategoryTheory.Sheaf.isIso_of_forall_exists_mem_isIso_app φ fun W => ?_
   obtain ⟨R, hR, hRW⟩ := exists_mem_forall_smallEtalePostcomp_iso B S hS c hc hsurj W
   refine ⟨R, hR, fun W' a ha => ?_⟩
   obtain ⟨W'', ⟨e⟩⟩ := hRW a ha
@@ -272,3 +275,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

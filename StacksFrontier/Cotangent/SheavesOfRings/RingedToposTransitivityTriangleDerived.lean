@@ -75,14 +75,16 @@ site; so in Tag 08V1 itself the sites of the source and the middle topos share t
   for sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjunction)
 
 universe v u w v' u' w' v'' u'' w'' t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -105,6 +107,7 @@ noncomputable def restrictScalarsIdComplexIso (α : R ⟶ R) (hα : α = 𝟙 R)
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 /-! ## The middle vertex is `L_{g ∘ f}` -/
 
@@ -139,7 +142,7 @@ cotangent complex `L_{𝒪₁/f⁻¹g⁻¹𝒪₃}` of the tower, across the ide
 `(g ∘ f)⁻¹𝒪₃ = f⁻¹g⁻¹𝒪₃`. -/
 def compCotangentComplexIso :
     (F.comp G).cotangentComplex ≅ compositeCotangentComplex F G :=
-  @Sheaf.squareCotangentComplexIso.{u, v, w} X.C X.category X.J _ _ _ _ _ _ _ _
+  @CategoryTheory.Sheaf.squareCotangentComplexIso.{u, v, w} X.C X.category X.J _ _ _ _ _ _ _ _
     (comp_fSharpInverseImage_eq_tower F G)
     (inferInstance : IsIso ((inverseImageCommRingComp F.toToposHom G.toToposHom).app Z.O).inv)
     inferInstance ≪≫
@@ -194,14 +197,14 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{max u v w})]
 arrows are the canonical maps `L_{f⁻¹𝒪₂/f⁻¹g⁻¹𝒪₃} ⊗_{f⁻¹𝒪₂} 𝒪₁ ⟶ L_{𝒪₁/f⁻¹g⁻¹𝒪₃} ⟶ L_f`. -/
 theorem exists_distTriang_tower :
     ∃ δ : G.cotangentComplexDerived ⟶ (DerivedCategory.Q.obj
-        (Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G)
+        (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G)
           G.fSharpInverseImage))⟦(1 : ℤ)⟧,
-      Triangle.mk (DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, v, w} X.J
+      Triangle.mk (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, v, w} X.J
           (towerBaseMap F G) G.fSharpInverseImage))
-        (DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J
+        (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J
           (towerBaseMap F G) G.fSharpInverseImage)) δ ∈
-        distTriang (DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O)) :=
-  Sheaf.exists_distTriang_towerCotangent X.J (towerBaseMap F G) G.fSharpInverseImage
+        distTriang (DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)) :=
+  CategoryTheory.Sheaf.exists_distTriang_towerCotangent X.J (towerBaseMap F G) G.fSharpInverseImage
 
 section DerivedPullback
 
@@ -210,8 +213,8 @@ variable [Y.J.HasSheafCompose (forget AddCommGrpCat.{max u' v' w'})]
 
 /-- The derived pullback `Lf^* : D(𝒪₂) ⥤ D(𝒪₁)` of Tag 06YY. -/
 abbrev derivedPullback :
-    DerivedCategory (Sheaf.targetModules.{u', v', w'} Y.J Y.O) ⥤
-      DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O) :=
+    DerivedCategory (CategoryTheory.Sheaf.targetModules.{u', v', w'} Y.J Y.O) ⥤
+      DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback G
 
 /-- The degreewise pullback `f^*L_g` is the first vertex `L_{f⁻¹𝒪₂/f⁻¹g⁻¹𝒪₃} ⊗_{f⁻¹𝒪₂} 𝒪₁` of the
@@ -219,10 +222,10 @@ fundamental triangle of the tower. -/
 def degreewisePullbackCotangentComplexIso :
     ((G.toModulesHom.pullbackModules).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         F.cotangentComplex ≅
-      Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G) G.fSharpInverseImage :=
+      CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G) G.fSharpInverseImage :=
   (NatIso.mapHomologicalComplex (eqToIso (congrArg (·.pullbackModules)
       (toModulesHom_eq_toRingedToposModulesHom G))) (ComplexShape.up ℤ)).app _ ≪≫
-    Sheaf.pullbackModulesCotangentComplexIso.{u, v, w, u', v', w'} G F.fSharpInverseImage
+    CategoryTheory.Sheaf.pullbackModulesCotangentComplexIso.{u, v, w, u', v', w'} G F.fSharpInverseImage
 
 /-- The degreewise pullback `f^* L_g` is the first vertex
 `L_{f⁻¹𝒪₂/f⁻¹g⁻¹𝒪₃} ⊗_{f⁻¹𝒪₂} 𝒪₁` of the fundamental triangle of the tower: `L_g` is a bounded
@@ -231,7 +234,7 @@ degreewise pullback of `L_g` is that first vertex by Tag 08SV. -/
 def derivedPullbackCotangentComplexIso :
     (derivedPullback G).obj F.cotangentComplexDerived ≅
       DerivedCategory.Q.obj
-        (Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G) G.fSharpInverseImage) :=
+        (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, v, w} X.J (towerBaseMap F G) G.fSharpInverseImage) :=
   haveI : IsIso ((Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackComparison G).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj F.cotangentComplex)) :=
     Stacks.Cohomology.DerivedPullbackOfToposHom.isIso_derivedPullbackComparison_app G
@@ -241,7 +244,7 @@ def derivedPullbackCotangentComplexIso :
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat (Y := Y) N
       exact ⟨K, hK, t, ht⟩)
     (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackInvertsQuasiIso_isKFlat G)
-    _ (Sheaf.isKFlat_cotangentComplex' Y.J F.fSharpInverseImage)
+    _ (CategoryTheory.Sheaf.isKFlat_cotangentComplex' Y.J F.fSharpInverseImage)
   (derivedPullback G).mapIso ((DerivedCategory.quotientCompQhIso _).app _).symm ≪≫
     asIso ((Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackComparison G).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj F.cotangentComplex)) ≪≫
@@ -255,11 +258,11 @@ read through `derivedPullbackCotangentComplexIso`. -/
 theorem exists_distTriang_derivedPullback_tower :
     ∃ δ : G.cotangentComplexDerived ⟶ ((derivedPullback G).obj F.cotangentComplexDerived)⟦(1 : ℤ)⟧,
       Triangle.mk ((derivedPullbackCotangentComplexIso F G).hom ≫
-          DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, v, w} X.J
+          DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, v, w} X.J
             (towerBaseMap F G) G.fSharpInverseImage))
-        (DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J
+        (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J
           (towerBaseMap F G) G.fSharpInverseImage)) δ ∈
-        distTriang (DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O)) := by
+        distTriang (DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)) := by
   obtain ⟨δ, hT⟩ := exists_distTriang_tower F G
   exact ⟨_, distinguished_of_iso_obj₁ _ hT (derivedPullbackCotangentComplexIso F G)⟩
 
@@ -298,7 +301,7 @@ fundamental triangle of the tower `f⁻¹g⁻¹𝒪₃ ⟶ f⁻¹𝒪₂ ⟶ �
 noncomputable def transitivityUnit :
     (derivedPullback G).obj F.cotangentComplexDerived ⟶ (F.comp G).cotangentComplexDerived :=
   ((derivedPullbackCotangentComplexIso F G).hom ≫
-    DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, v, w} X.J (towerBaseMap F G)
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, v, w} X.J (towerBaseMap F G)
       G.fSharpInverseImage)) ≫
     DerivedCategory.Q.map (compCotangentComplexIso F G).inv
 
@@ -307,7 +310,7 @@ of the fundamental triangle of the tower (Tag 08SZ), read through `L_{g ∘ f} �
 noncomputable def transitivityCounit :
     (F.comp G).cotangentComplexDerived ⟶ G.cotangentComplexDerived :=
   DerivedCategory.Q.map (compCotangentComplexIso F G).hom ≫
-    DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J (towerBaseMap F G)
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, v, w} X.J (towerBaseMap F G)
       G.fSharpInverseImage)
 
 /-- **Stacks 08V1.** Let `f : (Sh(C₁), 𝒪₁) ⟶ (Sh(C₂), 𝒪₂)` and `g : (Sh(C₂), 𝒪₂) ⟶ (Sh(C₃), 𝒪₃)`
@@ -324,7 +327,7 @@ is distinguished in `D(𝒪₁)`. Its first two arrows are `transitivityUnit` an
 theorem exists_distTriang_transitivity :
     ∃ δ : G.cotangentComplexDerived ⟶ ((derivedPullback G).obj F.cotangentComplexDerived)⟦(1 : ℤ)⟧,
       Triangle.mk (transitivityUnit F G) (transitivityCounit F G) δ ∈
-        distTriang (DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O)) := by
+        distTriang (DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)) := by
   obtain ⟨δ, hT⟩ := exists_distTriang_derivedPullback_tower F G
   refine ⟨δ, ?_⟩
   have h := distinguished_of_iso_obj₂ _ hT
@@ -336,3 +339,4 @@ end Transitivity
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

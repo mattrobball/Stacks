@@ -34,9 +34,10 @@ degreewise-projective internal-Hom source
 (`DerivedInternalHom.Model.diagonal_projective_comparison`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Pretriangulated ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,7 +58,7 @@ namespace DerivedInternalHom.Model
 set_option backward.isDefEq.respectTransparency false
 section Complexes
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -66,8 +67,8 @@ variable [HasDerivedCategory (ModuleCat R)]
 /-- For `L` K-flat and `I` K-injective, the derived transpose of the image of
 `f : K ⟶ Hom(L, I)` is the image of `uncurry f`, through the tensor comparison. -/
 lemma homEquiv_map_uncurry
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective]
-    (f : K ⟶ HomComplexR R L I) :
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective]
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) :
     homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)
         (DerivedCategory.Q.map f ≫ ((adjunction R).homIso L I).inv) =
       ((adjunction R).tensorIso K L hL).hom ≫ DerivedCategory.Q.map (uncurry f) := by
@@ -115,15 +116,15 @@ lemma homIso_precomp_inv {K K' I : CochainComplex (ModuleCat R) ℤ}
 through the comparisons with Hom complexes and followed by the chain-level currying isomorphism,
 is the comparison of `RHom(B ⊗ K, I)` with the Hom complex `Hom(B ⊗ K, I)`. -/
 lemma currying_inv_comparison
-    (B K I : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat)
-    [I.IsKInjective] [(HomComplexR R K I).IsKInjective] :
+    (B K I : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
+    [I.IsKInjective] [(Stacks.CochainComplex.HomComplexR R K I).IsKInjective] :
     (hom R).map ((((adjunction R).tensorIso B K hK).hom).op,
         𝟙 (DerivedCategory.Q.obj I)) ≫
       (curryingIso (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj I)).inv ≫
       (hom R).map (𝟙 (Opposite.op (DerivedCategory.Q.obj B)),
         ((adjunction R).homIso K I).hom) ≫
-      ((adjunction R).homIso B (HomComplexR R K I)).hom ≫
+      ((adjunction R).homIso B (Stacks.CochainComplex.HomComplexR R K I)).hom ≫
       DerivedCategory.Q.map (Stacks.HomComplex.Currying.curryIso B K I).hom =
         ((adjunction R).homIso (B ⊗ K) I).hom := by
   rw [← (StacksDraft.DerivedHom.derivedHomCurrying (R := R)).representative_comparison B K I hK]
@@ -138,15 +139,15 @@ lemma currying_inv_comparison
 to the comparison `Hom(L, I) ⟶ RHom(L, I)` and the image of `f : B ⟶ Hom(K, L)`, is computed on
 representatives by `(𝟙 ⊗ₘ f) ≫ compMor K L I`. -/
 lemma composition_map_comparison_of_kFlat
-    (K L I B : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hB : B.KFlat)
-    [L.IsKInjective] [I.IsKInjective] (f : B ⟶ HomComplexR R K L) :
+    (K L I B : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hB : (Stacks.CochainComplex.KFlat B))
+    [L.IsKInjective] [I.IsKInjective] (f : B ⟶ Stacks.CochainComplex.HomComplexR R K L) :
     (tensor R).map
         (((adjunction R).homIso L I).inv,
           DerivedCategory.Q.map f ≫ ((adjunction R).homIso K L).inv) ≫
         composition (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj I) =
-      ((adjunction R).tensorIso (HomComplexR R L I) B hB).hom ≫
-        DerivedCategory.Q.map ((𝟙 (HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I) ≫
+      ((adjunction R).tensorIso (Stacks.CochainComplex.HomComplexR R L I) B hB).hom ≫
+        DerivedCategory.Q.map ((𝟙 (Stacks.CochainComplex.HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I) ≫
         ((adjunction R).homIso K I).inv := by
   let := StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat K I hK
   rw [composition_map, homEquiv_map_uncurry B K L hK]
@@ -154,26 +155,26 @@ lemma composition_map_comparison_of_kFlat
   rw [AddEquiv.symm_apply_apply]
   simp only [← Category.assoc]
   rw [homEquiv_symm_naturality_right]
-  have hc := (adjunction R).homEquiv_symm_map_eq (HomComplexR R L I) B
-    (HomComplexR R K I) hB ((𝟙 (HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I)
+  have hc := (adjunction R).homEquiv_symm_map_eq (Stacks.CochainComplex.HomComplexR R L I) B
+    (Stacks.CochainComplex.HomComplexR R K I) hB ((𝟙 (Stacks.CochainComplex.HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I)
   erw [hc]
   rw [← cancel_mono ((hom R).mapIso
     ((Iso.refl (Opposite.op (DerivedCategory.Q.obj B))).prod
       ((adjunction R).homIso K I))).hom]
-  rw [← cancel_mono ((adjunction R).homIso B (HomComplexR R K I)).hom]
+  rw [← cancel_mono ((adjunction R).homIso B (Stacks.CochainComplex.HomComplexR R K I)).hom]
   rw [← cancel_mono (DerivedCategory.Q.mapIso
     (Stacks.HomComplex.Currying.curryIso B K I)).hom]
   simp only [Category.assoc]
   change _ = DerivedCategory.Q.map
-    (Stacks.HomComplex.TensorHomMap.Phi R (HomComplexR R L I) B ≫
-      Stacks.HomComplex.TensorHomMap.postcomp R B (HomComplexR R L I ⊗ B) (HomComplexR R K I)
-        ((𝟙 (HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I)) ≫
-      ((adjunction R).homIso B (HomComplexR R K I)).inv ≫
+    (Stacks.HomComplex.TensorHomMap.Phi R (Stacks.CochainComplex.HomComplexR R L I) B ≫
+      Stacks.HomComplex.TensorHomMap.postcomp R B (Stacks.CochainComplex.HomComplexR R L I ⊗ B) (Stacks.CochainComplex.HomComplexR R K I)
+        ((𝟙 (Stacks.CochainComplex.HomComplexR R L I) ⊗ₘ f) ≫ compMor K L I)) ≫
+      ((adjunction R).homIso B (Stacks.CochainComplex.HomComplexR R K I)).inv ≫
         ((hom R).mapIso ((Iso.refl (Opposite.op (DerivedCategory.Q.obj B))).prod
           ((adjunction R).homIso K I))).inv ≫
         ((hom R).mapIso ((Iso.refl (Opposite.op (DerivedCategory.Q.obj B))).prod
           ((adjunction R).homIso K I))).hom ≫
-        ((adjunction R).homIso B (HomComplexR R K I)).hom ≫
+        ((adjunction R).homIso B (Stacks.CochainComplex.HomComplexR R K I)).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.Currying.curryIso B K I).hom
   simp only [Iso.inv_hom_id_assoc]
   have hm : (hom R).map
@@ -198,11 +199,11 @@ lemma composition_map_comparison_of_kFlat
 
 private lemma composition_comparison
     (K L I : CochainComplex (ModuleCat R) ℤ) [L.IsKInjective] [I.IsKInjective]
-    (h : (HomComplexR R K L).KFlat) :
+    (h : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR R K L))) :
     composition (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj I) =
       (tensor R).map (((adjunction R).homIso L I).hom, ((adjunction R).homIso K L).hom) ≫
-        ((adjunction R).tensorIso (HomComplexR R L I) (HomComplexR R K L) h).hom ≫
+        ((adjunction R).tensorIso (Stacks.CochainComplex.HomComplexR R L I) (Stacks.CochainComplex.HomComplexR R K L) h).hom ≫
         DerivedCategory.Q.map (compMor K L I) ≫ ((adjunction R).homIso K I).inv := by
   obtain ⟨P, f, hP, _, hf, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution K
   let : QuasiIso f := hf
@@ -214,7 +215,7 @@ private lemma composition_comparison
   let e' := (hom R).mapIso ((asIso (DerivedCategory.Q.map f)).op.prod
     (Iso.refl (DerivedCategory.Q.obj I)))
   apply (cancel_mono e'.hom).1
-  have hc := composition_map_comparison_of_kFlat P L I (HomComplexR R K L) hP h
+  have hc := composition_map_comparison_of_kFlat P L I (Stacks.CochainComplex.HomComplexR R K L) hP h
     (Stacks.HomComplex.TensorHomMap.precomp R P K L f)
   rw [homIso_precomp_inv, compMor_precomp] at hc
   simp only [Functor.map_comp, Category.assoc] at hc
@@ -227,7 +228,7 @@ private lemma composition_comparison
     (adjunction R).tensor_map_comp, Category.comp_id] using hc
 
 private lemma coevaluation_comparison (K L : CochainComplex (ModuleCat R) ℤ)
-    (hL : L.KFlat) [(K ⊗ L).IsKInjective] :
+    (hL : (Stacks.CochainComplex.KFlat L)) [(K ⊗ L).IsKInjective] :
     coevaluation (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) ≫
         (hom R).map (𝟙 (Opposite.op (DerivedCategory.Q.obj L)),
           ((adjunction R).tensorIso K L hL).hom) =
@@ -240,11 +241,11 @@ private lemma coevaluation_comparison (K L : CochainComplex (ModuleCat R) ℤ)
 
 private lemma diagonal_comparison
     (K L M : CochainComplex (ModuleCat R) ℤ) [L.IsKInjective]
-    [(K ⊗ L).IsKInjective] (hL : L.KFlat) (h : (HomComplexR R M L).KFlat) :
+    [(K ⊗ L).IsKInjective] (hL : (Stacks.CochainComplex.KFlat L)) (h : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR R M L))) :
     diagonal (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj M) =
       (tensor R).map (𝟙 (DerivedCategory.Q.obj K), ((adjunction R).homIso M L).hom) ≫
-        ((adjunction R).tensorIso K (HomComplexR R M L) h).hom ≫
+        ((adjunction R).tensorIso K (Stacks.CochainComplex.HomComplexR R M L) h).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.TensorHomComparison.theta K L M) ≫
         ((adjunction R).homIso M (K ⊗ L)).inv ≫
         (hom R).map (𝟙 (Opposite.op (DerivedCategory.Q.obj M)),
@@ -270,12 +271,12 @@ private lemma diagonal_comparison
   rw [Category.assoc (DerivedCategory.Q.map (Stacks.HomComplex.TensorHomMap.Phi R K L)),
     Iso.inv_hom_id, Category.comp_id]
   have hn := (adjunction R).tensorIso_naturality (Stacks.HomComplex.TensorHomMap.Phi R K L)
-    (𝟙 (HomComplexR R M L)) h h
+    (𝟙 (Stacks.CochainComplex.HomComplexR R M L)) h h
   simp only [DerivedCategory.Q.map_id] at hn
   have hn' := congrArg ((tensor R).map (show
     (DerivedCategory.Q.obj K, (hom R).obj
       (Opposite.op (DerivedCategory.Q.obj M), DerivedCategory.Q.obj L)) ⟶
-    (DerivedCategory.Q.obj K, DerivedCategory.Q.obj (HomComplexR R M L)) from
+    (DerivedCategory.Q.obj K, DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R M L)) from
     (𝟙 (DerivedCategory.Q.obj K), ((adjunction R).homIso M L).hom)) ≫ ·) hn
   simp only [← Category.assoc, (adjunction R).tensor_map_comp,
     Category.id_comp, Category.comp_id] at hn'
@@ -283,7 +284,7 @@ private lemma diagonal_comparison
   simp only [Category.assoc, ← Functor.map_comp, Phi_tensor_compMor]
 
 /-- The specified comparison when the left tensor factor is K-flat. -/
-def tensorLeftIso (K L : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) :
+def tensorLeftIso (K L : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (tensor R).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
   (adjunction R).tensorSwap _ _ ≪≫ (adjunction R).tensorIso L K hK ≪≫
@@ -292,7 +293,7 @@ def tensorLeftIso (K L : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) :
 /-- The comparison `tensorLeftIso` is natural in both factors. -/
 lemma tensorLeftIso_naturality
     {K K' L L' : CochainComplex (ModuleCat R) ℤ} (f : K ⟶ K') (g : L ⟶ L')
-    (hK : K.KFlat) (hK' : K'.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) :
     (tensor R).map (DerivedCategory.Q.map f, DerivedCategory.Q.map g) ≫
         (tensorLeftIso K' L' hK').hom =
       (tensorLeftIso K L hK).hom ≫ DerivedCategory.Q.map (f ⊗ₘ g) := by
@@ -308,7 +309,7 @@ lemma tensorLeftIso_naturality
 /-- When both factors are K-flat, `tensorLeftIso` agrees with the comparison for a K-flat right
 factor. -/
 lemma tensorLeftIso_eq (K L : CochainComplex (ModuleCat R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     tensorLeftIso K L hK = (adjunction R).tensorIso K L hL := by
   let := CochainComplex.Koszul.koszulSymmetric R
   apply Iso.ext
@@ -323,7 +324,7 @@ lemma tensorLeftIso_eq (K L : CochainComplex (ModuleCat R) ℤ)
 
 /-- `tensorLeftIso` is natural in the right factor, with the left factor fixed. -/
 private lemma tensorLeftIso_naturality_right
-    {K L L' : CochainComplex (ModuleCat R) ℤ} (g : L ⟶ L') (hK : K.KFlat) :
+    {K L L' : CochainComplex (ModuleCat R) ℤ} (g : L ⟶ L') (hK : (Stacks.CochainComplex.KFlat K)) :
     (tensor R).map (𝟙 (DerivedCategory.Q.obj K), DerivedCategory.Q.map g) ≫
         (tensorLeftIso K L' hK).hom =
       (tensorLeftIso K L hK).hom ≫ DerivedCategory.Q.map (𝟙 K ⊗ₘ g) := by
@@ -369,7 +370,7 @@ lemma precomp_postcomp (A B C D : CochainComplex (ModuleCat R) ℤ)
 /-- For `K` K-flat and `I` K-injective, the derived transpose of the image of `f : K ⊗ L ⟶ I`
 is the image of the unit `K ⟶ Hom(L, K ⊗ L)` followed by postcomposition with `f`. -/
 lemma homEquiv_symm_map_leftFlat
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) [I.IsKInjective]
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
     (f : K ⊗ L ⟶ I) :
     (homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
       (DerivedCategory.Q.obj I)).symm
@@ -409,7 +410,7 @@ omit [HasDerivedCategory (ModuleCat R)] in
 /-- The composition map of Hom complexes is natural in the target. -/
 lemma compMor_postcomp (M L J J' : CochainComplex (ModuleCat R) ℤ)
     (g : J ⟶ J') :
-    (Stacks.HomComplex.TensorHomMap.postcomp R L J J' g ⊗ₘ 𝟙 (HomComplexR R M L)) ≫ compMor M L J' =
+    (Stacks.HomComplex.TensorHomMap.postcomp R L J J' g ⊗ₘ 𝟙 (Stacks.CochainComplex.HomComplexR R M L)) ≫ compMor M L J' =
       compMor M L J ≫ Stacks.HomComplex.TensorHomMap.postcomp R M J J' g := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj_ext
@@ -418,12 +419,12 @@ lemma compMor_postcomp (M L J J' : CochainComplex (ModuleCat R) ℤ)
   apply TensorProduct.ext'
   intro a b
   change (compMor M L J').f n
-    ((Stacks.HomComplex.TensorHomMap.postcomp R L J J' g ⊗ₘ 𝟙 (HomComplexR R M L)).f n
-      ((HomologicalComplex.ιTensorObj (HomComplexR R L J) (HomComplexR R M L)
+    ((Stacks.HomComplex.TensorHomMap.postcomp R L J J' g ⊗ₘ 𝟙 (Stacks.CochainComplex.HomComplexR R M L)).f n
+      ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L J) (Stacks.CochainComplex.HomComplexR R M L)
         p q n hpq).hom (a ⊗ₜ[R] b))) =
     (Stacks.HomComplex.TensorHomMap.postcomp R M J J' g).f n
       ((compMor M L J).f n
-        ((HomologicalComplex.ιTensorObj (HomComplexR R L J) (HomComplexR R M L)
+        ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L J) (Stacks.CochainComplex.HomComplexR R M L)
           p q n hpq).hom (a ⊗ₜ[R] b)))
   rw [tensorHom_apply]
   simp only [HomologicalComplex.id_f, ModuleCat.id_apply]
@@ -438,9 +439,9 @@ lemma compMor_postcomp (M L J J' : CochainComplex (ModuleCat R) ℤ)
 to the images of `a : A ⟶ Hom(L, J)` and `b : B ⟶ Hom(K, L)`, is computed on representatives by
 `(a ⊗ₘ b) ≫ compMor K L J`. -/
 lemma composition_pair_comparison
-    (K L J A B : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hB : B.KFlat)
+    (K L J A B : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hB : (Stacks.CochainComplex.KFlat B))
     [L.IsKInjective] [J.IsKInjective]
-    (a : A ⟶ HomComplexR R L J) (b : B ⟶ HomComplexR R K L) :
+    (a : A ⟶ Stacks.CochainComplex.HomComplexR R L J) (b : B ⟶ Stacks.CochainComplex.HomComplexR R K L) :
     (tensor R).map
         (DerivedCategory.Q.map a ≫ ((adjunction R).homIso L J).inv,
           DerivedCategory.Q.map b ≫ ((adjunction R).homIso K L).inv) ≫
@@ -451,7 +452,7 @@ lemma composition_pair_comparison
         ((adjunction R).homIso K J).inv := by
   have hc := congrArg ((tensor R).map (show
     (DerivedCategory.Q.obj A, DerivedCategory.Q.obj B) ⟶
-    (DerivedCategory.Q.obj (HomComplexR R L J), DerivedCategory.Q.obj B) from
+    (DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L J), DerivedCategory.Q.obj B) from
       (DerivedCategory.Q.map a, 𝟙 _)) ≫ ·)
     (composition_map_comparison_of_kFlat K L J B hK hB b)
   simp only [← Category.assoc, (adjunction R).tensor_map_comp, Category.id_comp] at hc
@@ -460,7 +461,7 @@ lemma composition_pair_comparison
   simp only [DerivedCategory.Q.map_id] at ht
   rw [← Category.assoc ((tensor R).map _), ht] at hc
   have hab : (a ⊗ₘ b) ≫ compMor K L J =
-      (a ⊗ₘ 𝟙 B) ≫ ((𝟙 (HomComplexR R L J) ⊗ₘ b) ≫ compMor K L J) := by
+      (a ⊗ₘ 𝟙 B) ≫ ((𝟙 (Stacks.CochainComplex.HomComplexR R L J) ⊗ₘ b) ≫ compMor K L J) := by
     simp only [← Category.assoc, tensorHom_comp_tensorHom,
       Category.comp_id, Category.id_comp]
   rw [hab, Functor.map_comp]
@@ -469,19 +470,19 @@ lemma composition_pair_comparison
 /-- Transport the diagonal to a specified K-injective target, including the actual map
 from the tensor model to that target. -/
 lemma diagonal_injective_model
-    (K I M J : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hM : M.KFlat)
+    (K I M J : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hM : (Stacks.CochainComplex.KFlat M))
     [I.IsKInjective] [J.IsKInjective] (q : K ⊗ I ⟶ J) :
     diagonal (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj I)
         (DerivedCategory.Q.obj M) ≫
       (hom R).map (𝟙 (Opposite.op (DerivedCategory.Q.obj M)),
         (tensorLeftIso K I hK).hom ≫ DerivedCategory.Q.map q) =
     (tensor R).map (𝟙 (DerivedCategory.Q.obj K), ((adjunction R).homIso M I).hom) ≫
-      (tensorLeftIso K (HomComplexR R M I) hK).hom ≫
+      (tensorLeftIso K (Stacks.CochainComplex.HomComplexR R M I) hK).hom ≫
       DerivedCategory.Q.map (Stacks.HomComplex.TensorHomComparison.theta K I M ≫
         Stacks.HomComplex.TensorHomMap.postcomp R M (K ⊗ I) J q) ≫ ((adjunction R).homIso M J).inv
           := by
   obtain ⟨B, b, hB, _, hb, _⟩ :=
-    CochainComplex.KFlat.exists_kFlat_resolution (HomComplexR R M I)
+    CochainComplex.KFlat.exists_kFlat_resolution (Stacks.CochainComplex.HomComplexR R M I)
   let : QuasiIso b := hb
   let e := (tensor R).mapIso ((Iso.refl (DerivedCategory.Q.obj K)).prod
     (asIso (DerivedCategory.Q.map b) ≪≫ ((adjunction R).homIso M I).symm))
@@ -543,7 +544,7 @@ private lemma hom_map_target_comp {A B C M : DerivedCategory (ModuleCat R)}
   simp only [← Functor.map_comp, prod_comp, Category.comp_id]
 
 private lemma diagonal_projective_injective
-    (K I M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : K.KFlat) (hM : M.KFlat)
+    (K I M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hM : (Stacks.CochainComplex.KFlat M))
     [M.IsStrictlyLE d] [∀ i, Projective (M.X i)] [I.IsKInjective] :
     diagonal (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj I)
         (DerivedCategory.Q.obj M) ≫
@@ -554,7 +555,7 @@ private lemma diagonal_projective_injective
     (tensor R).map (𝟙 (DerivedCategory.Q.obj K),
       ((Stacks.DerivedTensorHomDiagonal.ProjectiveComparison.projectiveHomComparison (R := R)).iso M
         I d).hom) ≫
-      (tensorLeftIso K (HomComplexR R M I) hK).hom ≫
+      (tensorLeftIso K (Stacks.CochainComplex.HomComplexR R M I) hK).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.TensorHomComparison.theta K I M) := by
   obtain ⟨J, q, hq, hJ⟩ := CochainComplex.exists_quasiIso_isKInjective (K ⊗ I)
   let : QuasiIso q := hq
@@ -586,7 +587,7 @@ private lemma projective_naturality (M L L' : CochainComplex (ModuleCat R) ℤ)
       R)).naturality M M L L' d d (𝟙 M) f
 
 private lemma diagonal_projective_normalized
-    (K L M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : K.KFlat) (hM : M.KFlat)
+    (K L M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hM : (Stacks.CochainComplex.KFlat M))
     [M.IsStrictlyLE d] [∀ i, Projective (M.X i)] :
     diagonal (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj M) ≫
@@ -597,7 +598,7 @@ private lemma diagonal_projective_normalized
     (tensor R).map (𝟙 (DerivedCategory.Q.obj K),
       ((Stacks.DerivedTensorHomDiagonal.ProjectiveComparison.projectiveHomComparison (R := R)).iso M
         L d).hom) ≫
-      (tensorLeftIso K (HomComplexR R M L) hK).hom ≫
+      (tensorLeftIso K (Stacks.CochainComplex.HomComplexR R M L) hK).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.TensorHomComparison.theta K L M) := by
   obtain ⟨I, i, hi, hI⟩ := CochainComplex.exists_quasiIso_isKInjective L
   let : QuasiIso i := hi
@@ -644,9 +645,9 @@ private lemma diagonal_projective_normalized
   apply congrArg ((tensor R).map (show
     (DerivedCategory.Q.obj K, (hom R).obj
       (Opposite.op (DerivedCategory.Q.obj M), DerivedCategory.Q.obj L)) ⟶
-    (DerivedCategory.Q.obj K, DerivedCategory.Q.obj (HomComplexR R M L)) from
+    (DerivedCategory.Q.obj K, DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R M L)) from
       (𝟙 (DerivedCategory.Q.obj K), (E.iso M L d).hom)) ≫ ·)
-  apply congrArg ((tensorLeftIso K (HomComplexR R M L) hK).hom ≫ ·)
+  apply congrArg ((tensorLeftIso K (Stacks.CochainComplex.HomComplexR R M L) hK).hom ≫ ·)
   simpa only [Functor.map_comp, id_tensorHom] using
     congrArg DerivedCategory.Q.map (Stacks.HomComplex.TensorHomComparison.theta_natural_L K L I M
       i).symm
@@ -657,7 +658,7 @@ source, the canonical diagonal is represented by the fixed chain map
   `Stacks.HomComplex.TensorHomComparison.theta`. No
 condition is imposed on the target complex, and invertibility of `theta` is not assumed. -/
 private lemma diagonal_projective_comparison
-    (K L M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : K.KFlat)
+    (K L M : CochainComplex (ModuleCat R) ℤ) (d : ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     [M.IsStrictlyLE d] [∀ i, Projective (M.X i)] :
     diagonal (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj M) =
@@ -680,7 +681,7 @@ private lemma diagonal_projective_comparison
               (adjunction R).tensorIso L K hK ≪≫
               DerivedCategory.Q.mapIso
                 (StacksDraft.DerivedHom.Model.complexSwap R L K)).inv) := by
-  have hM : M.KFlat := CochainComplex.KFlat.kFlat_of_flat M d
+  have hM : (Stacks.CochainComplex.KFlat M) := CochainComplex.KFlat.kFlat_of_flat M d
   let E := Stacks.DerivedTensorHomDiagonal.ProjectiveComparison.projectiveHomComparison (R := R)
   let e := (hom R).mapIso ((Iso.refl (Opposite.op (DerivedCategory.Q.obj M))).prod
     (tensorLeftIso K L hK))
@@ -703,3 +704,4 @@ end DerivedInternalHom.Model
 end StacksDraft.DerivedHom
 
 end
+end Stacks

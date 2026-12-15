@@ -89,17 +89,17 @@ private alias ker_ι_comap := AlgebraicGeometry.ker_comap_opens_ι
 sheaf supported on the exceptional divisor: its kernel ideal vanishes. This is the case of the
 identity in [Stacks, Tag 080F], where the strict transform is the whole base change. -/
 private lemma ker_ι_exceptional_compl_eq_bot {S : Scheme.{u}} (I : S.IdealSheafData) :
-    (Scheme.Opens.ι (⟨(exceptionalIdeal I).supportᶜ,
-      (exceptionalIdeal I).support.isClosed.isOpen_compl⟩ : (blowUp I).Opens)).ker = ⊥ := by
-  let p : pullback (𝟙 S) (blowUpToBase I) ⟶ blowUp I := pullback.snd (𝟙 S) (blowUpToBase I)
+    (Scheme.Opens.ι (⟨(AlgebraicGeometry.exceptionalIdeal I).supportᶜ,
+      (AlgebraicGeometry.exceptionalIdeal I).support.isClosed.isOpen_compl⟩ : (AlgebraicGeometry.blowUp I).Opens)).ker = ⊥ := by
+  let p : Limits.pullback (𝟙 S) (AlgebraicGeometry.blowUpToBase I) ⟶ AlgebraicGeometry.blowUp I := pullback.snd (𝟙 S) (AlgebraicGeometry.blowUpToBase I)
   have : IsIso p := by
-    change IsIso (pullback.snd (𝟙 S) (show blowUp I ⟶ S from blowUpToBase I))
+    change IsIso (pullback.snd (𝟙 S) (show AlgebraicGeometry.blowUp I ⟶ S from AlgebraicGeometry.blowUpToBase I))
     infer_instance
-  let U : (blowUp I).Opens :=
-    ⟨(exceptionalIdeal I).supportᶜ, (exceptionalIdeal I).support.isClosed.isOpen_compl⟩
-  have hI := strictTransformIdeal_eq_bot_of_flat_at_exceptional (𝟙 S) I
+  let U : (AlgebraicGeometry.blowUp I).Opens :=
+    ⟨(AlgebraicGeometry.exceptionalIdeal I).supportᶜ, (AlgebraicGeometry.exceptionalIdeal I).support.isClosed.isOpen_compl⟩
+  have hI := AlgebraicGeometry.strictTransformIdeal_eq_bot_of_flat_at_exceptional (𝟙 S) I
     (fun x _ => (Flat.iff_flat_stalkMap (𝟙 S)).mp inferInstance x)
-  have hker : (p ⁻¹ᵁ U).ι.ker = ⊥ := (strictTransform_ideal_eq_ker (𝟙 S) I).symm.trans hI
+  have hker : (p ⁻¹ᵁ U).ι.ker = ⊥ := (AlgebraicGeometry.strictTransform_ideal_eq_ker (𝟙 S) I).symm.trans hI
   change U.ι.ker = ⊥
   calc
     U.ι.ker = ((p ∣_ U) ≫ U.ι).ker := (Scheme.Hom.ker_comp_of_isIso _ _).symm
@@ -132,28 +132,28 @@ change of `f` admits a section, provided the open `U` cutting out the exceptiona
 complement is retrocompact and the base change is an isomorphism above `U ⊓ W`. -/
 private lemma isIso_morphismRestrict_strictTransformToBlowUp_of_lift
     {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    (I : S.IdealSheafData) (U W : (blowUp I).Opens)
-    (hU : (U : Set (blowUp I)) = ((exceptionalIdeal I).support : Set (blowUp I))ᶜ)
-    [QuasiCompact U.ι] [QuasiCompact ((pullback.snd f (blowUpToBase I)) ⁻¹ᵁ U).ι]
-    (g : W.toScheme ⟶ X) (hg : g ≫ f = W.ι ≫ blowUpToBase I)
-    [IsIso (((pullback.snd f (blowUpToBase I)) ∣_ W) ∣_ (W.ι ⁻¹ᵁ U))] :
-    IsIso (strictTransformToBlowUp f I ∣_ W) := by
-  let p := pullback.snd f (blowUpToBase I)
-  let j : W.toScheme ⟶ Stacks.StrictTransform.baseChange f (blowUpToBase I) :=
+    (I : S.IdealSheafData) (U W : (AlgebraicGeometry.blowUp I).Opens)
+    (hU : (U : Set (AlgebraicGeometry.blowUp I)) = ((AlgebraicGeometry.exceptionalIdeal I).support : Set (AlgebraicGeometry.blowUp I))ᶜ)
+    [QuasiCompact U.ι] [QuasiCompact ((pullback.snd f (AlgebraicGeometry.blowUpToBase I)) ⁻¹ᵁ U).ι]
+    (g : W.toScheme ⟶ X) (hg : g ≫ f = W.ι ≫ AlgebraicGeometry.blowUpToBase I)
+    [IsIso (((pullback.snd f (AlgebraicGeometry.blowUpToBase I)) ∣_ W) ∣_ (W.ι ⁻¹ᵁ U))] :
+    IsIso (AlgebraicGeometry.strictTransformToBlowUp f I ∣_ W) := by
+  let p := pullback.snd f (AlgebraicGeometry.blowUpToBase I)
+  let j : W.toScheme ⟶ Stacks.StrictTransform.baseChange f (AlgebraicGeometry.blowUpToBase I) :=
     pullback.lift g W.ι hg
   have hj : j ≫ p = W.ι := pullback.lift_snd _ _ _
-  have hUeq : U = (⟨(exceptionalIdeal I).supportᶜ,
-      (exceptionalIdeal I).support.isClosed.isOpen_compl⟩ : (blowUp I).Opens) :=
+  have hUeq : U = (⟨(AlgebraicGeometry.exceptionalIdeal I).supportᶜ,
+      (AlgebraicGeometry.exceptionalIdeal I).support.isClosed.isOpen_compl⟩ : (AlgebraicGeometry.blowUp I).Opens) :=
     SetLike.coe_injective hU
   have hker : U.ι.ker = ⊥ := by rw [hUeq]; exact ker_ι_exceptional_compl_eq_bot I
   have hkerW : (W.ι ⁻¹ᵁ U).ι.ker = ⊥ := by
     rw [← ker_ι_comap W.ι U, hker, Scheme.IdealSheafData.comap_bot]
-  have hJ : Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I) =
+  have hJ : Stacks.StrictTransform.ideal f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) =
       (p ⁻¹ᵁ U).ι.ker := by
     rw [hUeq]
-    exact strictTransform_ideal_eq_ker f I
-  change IsIso (((Stacks.StrictTransform.ideal f (blowUpToBase I)
-    (exceptionalIdeal I)).subschemeι ≫ p) ∣_ W)
+    exact AlgebraicGeometry.strictTransform_ideal_eq_ker f I
+  change IsIso (((Stacks.StrictTransform.ideal f (AlgebraicGeometry.blowUpToBase I)
+    (AlgebraicGeometry.exceptionalIdeal I)).subschemeι ≫ p) ∣_ W)
   rw [hJ]
   exact isIso_morphismRestrict_ker_subschemeι_comp_of_section p U W j hj hkerW
 
@@ -175,7 +175,7 @@ containing a subset `T` closed in a quasi-compact open `V` becomes, after a `V`-
 blowup, a morphism whose strict transform is an isomorphism over an open neighbourhood of the
 closure of the inverse image of `T`. -/
 @[stacks 0F3W]
-theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     [CompactSpace X] [QuasiSeparatedSpace X]
     [CompactSpace Y] [QuasiSeparatedSpace Y]
@@ -184,11 +184,11 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
     (hT : IsClosed (V.ι.base ⁻¹' T))
     (hiso : ∃ W : Y.Opens, W ≤ V ∧ T ⊆ (W : Set Y) ∧ IsIso (f ∣_ W)) :
     ∃ I : Y.IdealSheafData,
-      FinitePresentation I.subschemeι ∧
+      Stacks.AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (V : Set Y) (I.support : Set Y) ∧
-      ∃ W : (blowUp I).Opens,
-        closure ((blowUpToBase I).base ⁻¹' T) ⊆ (W : Set (blowUp I)) ∧
-        IsIso (strictTransformToBlowUp f I ∣_ W) := by
+      ∃ W : (Stacks.AlgebraicGeometry.blowUp I).Opens,
+        closure ((Stacks.AlgebraicGeometry.blowUpToBase I).base ⁻¹' T) ⊆ (W : Set (Stacks.AlgebraicGeometry.blowUp I)) ∧
+        IsIso (Stacks.AlgebraicGeometry.strictTransformToBlowUp f I ∣_ W) := by
   classical
   obtain ⟨W, hWV, hTW, hWiso⟩ := hiso
   have : IsIso (f ∣_ W) := hWiso
@@ -202,12 +202,12 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
       (W.is_open'.preimage V.ι.continuous).isClosed_compl
       (Set.disjoint_left.mpr fun x hxA hxB => hxB (hTW hxA))
   obtain ⟨Y₁, b₁, hb₁, hclosures⟩ :=
-    exists_isAdmissibleBlowup_disjoint_closures V hV A' B' hA'closed hB'closed
+    Stacks.AlgebraicGeometry.exists_isAdmissibleBlowup_disjoint_closures V hV A' B' hA'closed hB'closed
       hA'constructible hB'constructible hdisj'
   have : IsSeparated b₁ := Stacks.Blowup.IsAdmissibleBlowup.isSeparated hb₁
-  have : IsIso (b₁ ∣_ V) := isIso_morphismRestrict_of_isAdmissibleBlowup V b₁ hb₁
+  have : IsIso (b₁ ∣_ V) := Stacks.AlgebraicGeometry.isIso_morphismRestrict_of_isAdmissibleBlowup V b₁ hb₁
   have hV₁ : IsCompact ((b₁ ⁻¹ᵁ V : Y₁.Opens) : Set Y₁) :=
-    isCompact_preimage_of_isIso_morphismRestrict b₁ V hV
+    Stacks.AlgebraicGeometry.isCompact_preimage_of_isIso_morphismRestrict b₁ V hV
   let Y₀ : Y₁.Opens :=
     ⟨(closure (b₁.base ⁻¹' (V.ι.base '' B')))ᶜ, isClosed_closure.isOpen_compl⟩
   have hTY₀ : closure (b₁.base ⁻¹' T) ⊆ (Y₀ : Set Y₁) := by
@@ -218,7 +218,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
     intro x hx
     by_contra hxW
     exact hx.2 (subset_closure ⟨⟨b₁ x, hx.1⟩, hBB' hxW, rfl⟩)
-  have : IsProper b₁ := isProper_of_isAdmissibleBlowup V b₁ hb₁
+  have : IsProper b₁ := Stacks.AlgebraicGeometry.isProper_of_isAdmissibleBlowup V b₁ hb₁
   have : CompactSpace Y₁ := QuasiCompact.compactSpace_of_compactSpace b₁
   have : QuasiSeparatedSpace Y₁ := quasiSeparatedSpace_of_quasiSeparated b₁
   obtain ⟨Kset, hKopen, hKcompact, hTK, hKY₀⟩ :=
@@ -243,7 +243,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
   let f₀ := pullback.snd f (K.ι ≫ b₁)
   have : IsProper f₀ := by dsimp only [f₀]; infer_instance
   have : IsIso (f₀ ∣_ ((K.ι ≫ b₁) ⁻¹ᵁ W)) :=
-    isIso_morphismRestrict_pullback_snd_preimage f (K.ι ≫ b₁) W
+    Stacks.AlgebraicGeometry.isIso_morphismRestrict_pullback_snd_preimage f (K.ι ≫ b₁) W
   have : IsIso (f₀ ∣_ V₀) := by
     refine Stacks.RestrictIso.isIso_morphismRestrict_of_le f₀
       (Ω := (K.ι ≫ b₁) ⁻¹ᵁ W) ?_ inferInstance
@@ -253,14 +253,14 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
   have : QuasiCompact f₀ := by dsimp only [f₀]; infer_instance
   have : LocallyOfFiniteType f₀ := by dsimp only [f₀]; infer_instance
   obtain ⟨Z₀, c₀, hc₀, g₀, hg₀⟩ :=
-    exists_isAdmissibleBlowup_dominating_of_isCompact f₀ V₀ hV₀
-      (strictTransformOpenImmersion_of_isIso_morphismRestrict f₀ V₀ hV₀)
+    Stacks.AlgebraicGeometry.exists_isAdmissibleBlowup_dominating_of_isCompact f₀ V₀ hV₀
+      (Stacks.AlgebraicGeometry.strictTransformOpenImmersion_of_isIso_morphismRestrict f₀ V₀ hV₀)
   obtain ⟨Y₂, b₂, hb₂, j₀, H⟩ :=
     Stacks.Blowup.exists_admissibleBlowup_isPullback V₁ K hV₁ hKcompact c₀ hc₀
   have hb : Stacks.Blowup.IsAdmissibleBlowup V (b₂ ≫ b₁) :=
     Stacks.Blowup.IsAdmissibleBlowup.comp V b₁ b₂ hb₁ hb₂
-  obtain ⟨I, hI, hIV, a, ha⟩ := exists_centre_support_eq_compl_dominating V hV _ hb
-  let b : blowUp I ⟶ Y := blowUpToBase I
+  obtain ⟨I, hI, hIV, a, ha⟩ := Stacks.AlgebraicGeometry.exists_centre_support_eq_compl_dominating V hV _ hb
+  let b : Stacks.AlgebraicGeometry.blowUp I ⟶ Y := Stacks.AlgebraicGeometry.blowUpToBase I
   let W' := (a ≫ b₂) ⁻¹ᵁ K
   let q : W'.toScheme ⟶ Z₀ := H.lift ((a ≫ b₂) ∣_ K) (W'.ι ≫ a)
     (by rw [morphismRestrict_ι]; exact (Category.assoc _ _ _).symm)
@@ -280,7 +280,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
     rw [← hab]
     exact fun x hx => hTK ((a ≫ b₂).continuous.closure_preimage_subset _ hx)
   · let U := b ⁻¹ᵁ V
-    have hU : (U : Set (blowUp I)) = ((exceptionalIdeal I).support : Set (blowUp I))ᶜ := by
+    have hU : (U : Set (Stacks.AlgebraicGeometry.blowUp I)) = ((Stacks.AlgebraicGeometry.exceptionalIdeal I).support : Set (Stacks.AlgebraicGeometry.blowUp I))ᶜ := by
       ext x
       change b x ∈ V ↔ x ∉ (I.comap b).support
       rw [Scheme.IdealSheafData.support_comap]
@@ -288,16 +288,16 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
       rw [hIV]
       simp
     have : IsProper b :=
-      isProper_blowUpToBase_of_fg I ((finitePresentation_subschemeι_iff_isFiniteType I).mp hI)
-    have : QuasiSeparatedSpace (blowUp I) := quasiSeparatedSpace_of_quasiSeparated b
-    have : IsIso (b ∣_ V) := isIso_morphismRestrict_of_isAdmissibleBlowup V b
+      Stacks.AlgebraicGeometry.isProper_blowUpToBase_of_fg I ((Stacks.AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType I).mp hI)
+    have : QuasiSeparatedSpace (Stacks.AlgebraicGeometry.blowUp I) := quasiSeparatedSpace_of_quasiSeparated b
+    have : IsIso (b ∣_ V) := Stacks.AlgebraicGeometry.isIso_morphismRestrict_of_isAdmissibleBlowup V b
       ((Stacks.Blowup.isAdmissibleBlowup_iff V b).mpr
         ⟨I, hI, hdisj, Iso.refl _, by simp [b]⟩)
-    have hUc : IsCompact (U : Set (blowUp I)) :=
-      isCompact_preimage_of_isIso_morphismRestrict b V hV
+    have hUc : IsCompact (U : Set (Stacks.AlgebraicGeometry.blowUp I)) :=
+      Stacks.AlgebraicGeometry.isCompact_preimage_of_isIso_morphismRestrict b V hV
     have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hUc
     have : QuasiCompact U.ι := inferInstance
-    let p : Stacks.StrictTransform.baseChange f b ⟶ blowUp I := pullback.snd f b
+    let p : Stacks.StrictTransform.baseChange f b ⟶ Stacks.AlgebraicGeometry.blowUp I := pullback.snd f b
     have : IsProper p := by dsimp only [p]; infer_instance
     have : QuasiSeparatedSpace (Stacks.StrictTransform.baseChange f b) :=
       quasiSeparatedSpace_of_quasiSeparated p
@@ -305,7 +305,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
         Set (Stacks.StrictTransform.baseChange f b)) := p.isCompact_preimage hUc
     have : CompactSpace (p ⁻¹ᵁ U).toScheme := isCompact_iff_compactSpace.mp hpc
     have : QuasiCompact (p ⁻¹ᵁ U).ι := inferInstance
-    have : IsIso (p ∣_ (b ⁻¹ᵁ W)) := isIso_morphismRestrict_pullback_snd_preimage f b W
+    have : IsIso (p ∣_ (b ⁻¹ᵁ W)) := Stacks.AlgebraicGeometry.isIso_morphismRestrict_pullback_snd_preimage f b W
     have : IsIso ((p ∣_ W') ∣_ (W'.ι ⁻¹ᵁ U)) := by
       refine isIso_morphismRestrict_restrict_of_inf_le p U W' (b ⁻¹ᵁ W) ?_ inferInstance
       intro x hx

@@ -83,11 +83,13 @@ direct-image identity for the outer square back into the vanishing clause for `D
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe t₀ w₀ v₀ u₀ u
 
@@ -116,76 +118,76 @@ variable {C : Type u₀} [Category.{v₀} C] {J : GrothendieckTopology C}
 /-- The zero morphism from the sheaf of sets underlying a sheaf of rings to the sheaf of sets
 underlying a sheaf of modules over it. -/
 noncomputable def zeroDerivationHom (R : Sheaf J RingCat.{w₀}) (G : SheafOfModules.{w₀} R) :
-    ringSheaf R ⟶ moduleSheaf R G :=
-  terminal.from (ringSheaf R) ≫ moduleZeroHom R G
+    CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.moduleSheaf R G :=
+  terminal.from (CategoryTheory.Sheaf.ringSheaf R) ≫ CategoryTheory.Sheaf.moduleZeroHom R G
 
 /-- **Additivity of a derivation as an identity of morphisms out of a product.**  A morphism of
 the underlying sheaves of sets which is additive on sections commutes with the addition
 morphisms. -/
-theorem ringAddHom_comp_derivationHom (δ : ringSheaf R ⟶ moduleSheaf R G)
-    (hadd : ∀ (U : Cᵒᵖ) (a b : (sectionsFunctor J U).obj (ringSheaf R)),
-      (sectionsFunctor J U).map δ (a + b) =
-        (sectionsFunctor J U).map δ a + (sectionsFunctor J U).map δ b) :
-    ringAddHom R ≫ δ = prod.map δ δ ≫ moduleAddHom R G := by
-  refine hom_ext_sections (fun U s ↦ ?_)
-  rw [(sectionsFunctor J U).map_comp_apply, (sectionsFunctor J U).map_comp_apply,
-    ← prodObjMk_map_fst_map_snd (P := sectionsFunctor J U) s, sectionsFunctor_map_ringAddHom,
-    map_prodMap_apply, map_fst_prodObjMk, map_snd_prodObjMk, sectionsFunctor_map_moduleAddHom]
+theorem ringAddHom_comp_derivationHom (δ : CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.moduleSheaf R G)
+    (hadd : ∀ (U : Cᵒᵖ) (a b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R)),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map δ (a + b) =
+        (CategoryTheory.Sheaf.sectionsFunctor J U).map δ a + (CategoryTheory.Sheaf.sectionsFunctor J U).map δ b) :
+    CategoryTheory.Sheaf.ringAddHom R ≫ δ = prod.map δ δ ≫ CategoryTheory.Sheaf.moduleAddHom R G := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun U s ↦ ?_)
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply, (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply,
+    ← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J U) s, CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom,
+    CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   exact hadd U _ _
 
 /-- **The Leibniz rule as an identity of morphisms out of a product.**  A morphism of the
 underlying sheaves of sets which satisfies the Leibniz rule on sections factors the
 multiplication morphism through the two scalar multiplications and the addition. -/
-theorem ringMulHom_comp_derivationHom (δ : ringSheaf R ⟶ moduleSheaf R G)
-    (hmul : ∀ (U : Cᵒᵖ) (a b : (sectionsFunctor J U).obj (ringSheaf R)),
-      (sectionsFunctor J U).map δ (a * b) =
-        a • (sectionsFunctor J U).map δ b + b • (sectionsFunctor J U).map δ a) :
-    ringMulHom R ≫ δ =
-      prod.lift (prod.lift prod.fst (prod.snd ≫ δ) ≫ moduleSMulHom R G)
-          (prod.lift prod.snd (prod.fst ≫ δ) ≫ moduleSMulHom R G) ≫ moduleAddHom R G := by
-  refine hom_ext_sections (fun U s ↦ ?_)
-  rw [(sectionsFunctor J U).map_comp_apply, (sectionsFunctor J U).map_comp_apply,
-    ← prodObjMk_map_fst_map_snd (P := sectionsFunctor J U) s, sectionsFunctor_map_ringMulHom,
-    map_lift_apply, sectionsFunctor_map_moduleAddHom,
-    (sectionsFunctor J U).map_comp_apply, (sectionsFunctor J U).map_comp_apply,
-    map_lift_apply, map_lift_apply, (sectionsFunctor J U).map_comp_apply,
-    (sectionsFunctor J U).map_comp_apply, map_fst_prodObjMk, map_snd_prodObjMk,
-    sectionsFunctor_map_moduleSMulHom, sectionsFunctor_map_moduleSMulHom]
+theorem ringMulHom_comp_derivationHom (δ : CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.moduleSheaf R G)
+    (hmul : ∀ (U : Cᵒᵖ) (a b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.ringSheaf R)),
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map δ (a * b) =
+        a • (CategoryTheory.Sheaf.sectionsFunctor J U).map δ b + b • (CategoryTheory.Sheaf.sectionsFunctor J U).map δ a) :
+    CategoryTheory.Sheaf.ringMulHom R ≫ δ =
+      prod.lift (prod.lift prod.fst (prod.snd ≫ δ) ≫ CategoryTheory.Sheaf.moduleSMulHom R G)
+          (prod.lift prod.snd (prod.fst ≫ δ) ≫ CategoryTheory.Sheaf.moduleSMulHom R G) ≫ CategoryTheory.Sheaf.moduleAddHom R G := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun U s ↦ ?_)
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply, (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply,
+    ← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J U) s, CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom,
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply, (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply,
+    CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_lift_apply, (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply,
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
   exact hmul U _ _
 
 variable (R G) in
 /-- Additivity of a derivation transports along a finite-product-preserving functor to types. -/
 theorem map_ringAddObj_derivationHom (P : Sheaf J (Type w₀) ⥤ Type t₀)
-    [PreservesFiniteProducts P] (δ : ringSheaf R ⟶ moduleSheaf R G)
-    (hδ : ringAddHom R ≫ δ = prod.map δ δ ≫ moduleAddHom R G)
-    (x y : P.obj (ringSheaf R)) :
-    P.map δ (ringAddObj R P x y) = moduleAddObj R G P (P.map δ x) (P.map δ y) := by
-  rw [ringAddObj, ← P.map_comp_apply, hδ, P.map_comp_apply, map_prodMap_apply,
-    map_fst_prodObjMk, map_snd_prodObjMk, moduleAddObj]
+    [PreservesFiniteProducts P] (δ : CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.moduleSheaf R G)
+    (hδ : CategoryTheory.Sheaf.ringAddHom R ≫ δ = prod.map δ δ ≫ CategoryTheory.Sheaf.moduleAddHom R G)
+    (x y : P.obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    P.map δ (CategoryTheory.Sheaf.ringAddObj R P x y) = CategoryTheory.Sheaf.moduleAddObj R G P (P.map δ x) (P.map δ y) := by
+  rw [CategoryTheory.Sheaf.ringAddObj, ← P.map_comp_apply, hδ, P.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Sheaf.moduleAddObj]
 
 variable (R G) in
 /-- The Leibniz rule transports along a finite-product-preserving functor to types. -/
 theorem map_ringMulObj_derivationHom (P : Sheaf J (Type w₀) ⥤ Type t₀)
-    [PreservesFiniteProducts P] (δ : ringSheaf R ⟶ moduleSheaf R G)
-    (hδ : ringMulHom R ≫ δ =
-      prod.lift (prod.lift prod.fst (prod.snd ≫ δ) ≫ moduleSMulHom R G)
-          (prod.lift prod.snd (prod.fst ≫ δ) ≫ moduleSMulHom R G) ≫ moduleAddHom R G)
-    (x y : P.obj (ringSheaf R)) :
-    P.map δ (ringMulObj R P x y) =
-      moduleAddObj R G P (moduleSMulObj R G P x (P.map δ y))
-        (moduleSMulObj R G P y (P.map δ x)) := by
-  rw [ringMulObj, ← P.map_comp_apply, hδ, P.map_comp_apply, map_lift_apply,
-    P.map_comp_apply, P.map_comp_apply, map_lift_apply, map_lift_apply,
-    P.map_comp_apply, P.map_comp_apply, map_fst_prodObjMk, map_snd_prodObjMk,
-    moduleAddObj, moduleSMulObj, moduleSMulObj]
+    [PreservesFiniteProducts P] (δ : CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.moduleSheaf R G)
+    (hδ : CategoryTheory.Sheaf.ringMulHom R ≫ δ =
+      prod.lift (prod.lift prod.fst (prod.snd ≫ δ) ≫ CategoryTheory.Sheaf.moduleSMulHom R G)
+          (prod.lift prod.snd (prod.fst ≫ δ) ≫ CategoryTheory.Sheaf.moduleSMulHom R G) ≫ CategoryTheory.Sheaf.moduleAddHom R G)
+    (x y : P.obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    P.map δ (CategoryTheory.Sheaf.ringMulObj R P x y) =
+      CategoryTheory.Sheaf.moduleAddObj R G P (CategoryTheory.Sheaf.moduleSMulObj R G P x (P.map δ y))
+        (CategoryTheory.Sheaf.moduleSMulObj R G P y (P.map δ x)) := by
+  rw [CategoryTheory.Sheaf.ringMulObj, ← P.map_comp_apply, hδ, P.map_comp_apply, CategoryTheory.Functor.map_lift_apply,
+    P.map_comp_apply, P.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_lift_apply,
+    P.map_comp_apply, P.map_comp_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Sheaf.moduleAddObj, CategoryTheory.Sheaf.moduleSMulObj, CategoryTheory.Sheaf.moduleSMulObj]
 
 variable (R G) in
 /-- The zero morphism transports to the zero section along a finite-product-preserving functor
 to types. -/
 theorem map_zeroDerivationHom (P : Sheaf J (Type w₀) ⥤ Type t₀) [PreservesFiniteProducts P]
-    (x : P.obj (ringSheaf R)) :
-    P.map (zeroDerivationHom R G) x = moduleZeroObj R G P := by
-  rw [zeroDerivationHom, P.map_comp_apply, map_terminalFrom_apply, moduleZeroObj]
+    (x : P.obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    P.map (zeroDerivationHom R G) x = CategoryTheory.Sheaf.moduleZeroObj R G P := by
+  rw [zeroDerivationHom, P.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply, CategoryTheory.Sheaf.moduleZeroObj]
 
 end Transport
 
@@ -206,7 +208,7 @@ end CategoryAlgebra
 
 /-! ### The two forms of the structure map -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section StructureMap
 
@@ -324,7 +326,7 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS}
 on sheaves of sets on the small étale site of `X'`. -/
 noncomputable def smallEtaleDirectImageSections (f : X' ⟶ X) (U : (SmallEtale B S hS X.obj)ᵒᵖ) :
     Sheaf (SmallEtale.topology B S hS X'.obj) (Type u) ⥤ Type u :=
-  smallEtaleDirectImage B S hS f ⋙ sectionsFunctor (SmallEtale.topology B S hS X.obj) U
+  smallEtaleDirectImage B S hS f ⋙ CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U
 
 /-- Taking sections over `U` of the direct image along `f` preserves finite products. -/
 instance smallEtaleDirectImageSections_preservesFiniteProducts (f : X' ⟶ X)
@@ -335,37 +337,37 @@ instance smallEtaleDirectImageSections_preservesFiniteProducts (f : X' ⟶ X)
 
 /-- Additivity of the universal derivation, as an identity of morphisms out of a product. -/
 theorem ringAddHom_comp_universalDerivationHom (p' : X' ⟶ Y') :
-    ringAddHom (structureRingSheaf B S hS X') ≫ universalDerivationHom B S hS p' =
+    CategoryTheory.Sheaf.ringAddHom (structureRingSheaf B S hS X') ≫ universalDerivationHom B S hS p' =
       prod.map (universalDerivationHom B S hS p') (universalDerivationHom B S hS p') ≫
-        moduleAddHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p') :=
+        CategoryTheory.Sheaf.moduleAddHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p') :=
   ringAddHom_comp_derivationHom (universalDerivationHom B S hS p')
     (fun V a b ↦ _root_.map_add ((universalDerivation B S hS p').d (X := V)) a b)
 
 /-- The Leibniz rule for the universal derivation, as an identity of morphisms out of a
 product. -/
 theorem ringMulHom_comp_universalDerivationHom (p' : X' ⟶ Y') :
-    ringMulHom (structureRingSheaf B S hS X') ≫ universalDerivationHom B S hS p' =
+    CategoryTheory.Sheaf.ringMulHom (structureRingSheaf B S hS X') ≫ universalDerivationHom B S hS p' =
       prod.lift
           (prod.lift prod.fst (prod.snd ≫ universalDerivationHom B S hS p') ≫
-            moduleSMulHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p'))
+            CategoryTheory.Sheaf.moduleSMulHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p'))
           (prod.lift prod.snd (prod.fst ≫ universalDerivationHom B S hS p') ≫
-            moduleSMulHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')) ≫
-        moduleAddHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p') :=
+            CategoryTheory.Sheaf.moduleSMulHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')) ≫
+        CategoryTheory.Sheaf.moduleAddHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p') :=
   ringMulHom_comp_derivationHom (universalDerivationHom B S hS p')
     (fun V a b ↦ (universalDerivation B S hS p').d_mul (X := V) a b)
 
 /-- The composite `f_*d_{X'/Y'} ∘ f♯` is additive on sections. -/
 theorem pushforwardUniversalDerivationHom_add (f : X' ⟶ X) (p' : X' ⟶ Y')
     (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a b : (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+    (a b : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
       (structureSetSheaf B S hS X)) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (pushforwardUniversalDerivationHom B S hS f p') (a + b) =
-      moduleAddObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+      CategoryTheory.Sheaf.moduleAddObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
         (smallEtaleDirectImageSections B S hS f U)
-        ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
           (pushforwardUniversalDerivationHom B S hS f p') a)
-        ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
           (pushforwardUniversalDerivationHom B S hS f p') b) :=
   (congrArg ((smallEtaleDirectImageSections B S hS f U).map (universalDerivationHom B S hS p'))
       (_root_.map_add ((structureSharp B S hS f).hom.app U).hom a b)).trans
@@ -376,23 +378,23 @@ theorem pushforwardUniversalDerivationHom_add (f : X' ⟶ X) (p' : X' ⟶ Y')
 /-- The composite `f_*d_{X'/Y'} ∘ f♯` satisfies the Leibniz rule on sections. -/
 theorem pushforwardUniversalDerivationHom_mul (f : X' ⟶ X) (p' : X' ⟶ Y')
     (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a b : (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+    (a b : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
       (structureSetSheaf B S hS X)) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (pushforwardUniversalDerivationHom B S hS f p') (a * b) =
-      moduleAddObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+      CategoryTheory.Sheaf.moduleAddObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
         (smallEtaleDirectImageSections B S hS f U)
-        (moduleSMulObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+        (CategoryTheory.Sheaf.moduleSMulObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
           (smallEtaleDirectImageSections B S hS f U)
-          ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+          ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
             (structureSharpSet B S hS f) a)
-          ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+          ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
             (pushforwardUniversalDerivationHom B S hS f p') b))
-        (moduleSMulObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+        (CategoryTheory.Sheaf.moduleSMulObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
           (smallEtaleDirectImageSections B S hS f U)
-          ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+          ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
             (structureSharpSet B S hS f) b)
-          ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+          ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
             (pushforwardUniversalDerivationHom B S hS f p') a)) :=
   (congrArg ((smallEtaleDirectImageSections B S hS f U).map (universalDerivationHom B S hS p'))
       (_root_.map_mul ((structureSharp B S hS f).hom.app U).hom a b)).trans
@@ -405,7 +407,7 @@ of `f` followed by the direct image of the zero morphism, so that it has the sam
 `AlgebraicGeometry.Space.pushforwardUniversalDerivationHom`. -/
 noncomputable def pushforwardZeroDerivationHom (f : X' ⟶ X) (p' : X' ⟶ Y') :
     structureSetSheaf B S hS X ⟶
-      moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS f).obj (sheafOfDifferentials B S hS p')) :=
   structureSharpSet B S hS f ≫ (smallEtaleDirectImage B S hS f).map
     (zeroDerivationHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p'))
@@ -413,11 +415,11 @@ noncomputable def pushforwardZeroDerivationHom (f : X' ⟶ X) (p' : X' ⟶ Y') :
 /-- The zero derivation vanishes on sections. -/
 theorem pushforwardZeroDerivationHom_app (f : X' ⟶ X) (p' : X' ⟶ Y')
     (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
       (structureSetSheaf B S hS X)) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (pushforwardZeroDerivationHom B S hS f p') a =
-      moduleZeroObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+      CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
         (smallEtaleDirectImageSections B S hS f U) :=
   map_zeroDerivationHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
     (smallEtaleDirectImageSections B S hS f U) _
@@ -428,13 +430,13 @@ theorem structureSharpInverseImageSet_comp_universalDerivationHom (p' : X' ⟶ Y
     structureSharpInverseImageSet B S hS p' ≫ universalDerivationHom B S hS p' =
       structureSharpInverseImageSet B S hS p' ≫
         zeroDerivationHom (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p') := by
-  refine hom_ext_sections (fun V s ↦ ?_)
-  rw [(sectionsFunctor (SmallEtale.topology B S hS X'.obj) V).map_comp_apply,
-    (sectionsFunctor (SmallEtale.topology B S hS X'.obj) V).map_comp_apply]
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun V s ↦ ?_)
+  rw [(CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) V).map_comp_apply,
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) V).map_comp_apply]
   refine Eq.trans ((universalDerivation B S hS p').d_app _) ?_
   exact (map_zeroDerivationHom (structureRingSheaf B S hS X')
     (sheafOfDifferentials B S hS p')
-    (sectionsFunctor (SmallEtale.topology B S hS X'.obj) V) _).symm
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X'.obj) V) _).symm
 
 /-- **The vanishing clause for the pushed-forward universal derivation, in direct-image form.**
 If a morphism `r : X' ⟶ Y` factors through `p' : X' ⟶ Y'`, then the universal `Y'`-derivation
@@ -478,20 +480,20 @@ theorem structureSharpInverseImageSet_comp_pushforwardUniversalDerivationHom (f 
 the composite `f_*d_{X'/Y'} ∘ f♯` kills the image of `p♯ : p^{-1}𝒪_Y ⟶ 𝒪_X`. -/
 theorem pushforwardUniversalDerivationHom_app_eq_zero (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y')
     (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
       ((smallEtaleRingedToposHom B S hS p).toToposHom.inverseImage.obj
         (structureSetSheaf B S hS Y))) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (structureSharpInverseImageSet B S hS p ≫
           pushforwardUniversalDerivationHom B S hS f p') a =
-      moduleZeroObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
+      CategoryTheory.Sheaf.moduleZeroObj (structureRingSheaf B S hS X') (sheafOfDifferentials B S hS p')
         (smallEtaleDirectImageSections B S hS f U) := by
   refine Eq.trans (congrArg
-    (fun m ↦ (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m a)
+    (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m a)
     (structureSharpInverseImageSet_comp_pushforwardUniversalDerivationHom
       B S hS f p p' q hcomm)) ?_
   exact pushforwardZeroDerivationHom_app B S hS f p' U
-    ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
       (structureSharpInverseImageSet B S hS p) a)
 
 /-- **Stacks 04CX.**  For a commutative square with top edge `f : X' ⟶ X`, the composite
@@ -508,7 +510,7 @@ noncomputable def pushforwardUniversalDerivation (f : X' ⟶ X) (p : X ⟶ Y) (p
     (pushforwardUniversalDerivationHom_add B S hS f p' U)
   d_mul {U} a b := pushforwardUniversalDerivationHom_mul B S hS f p' U a b
   d_map {_U _V} g x :=
-    (natTrans_app_map_apply (sectionsRestrict (J := SmallEtale.topology B S hS X.obj) g)
+    (CategoryTheory.Functor.natTrans_app_map_apply (CategoryTheory.Sheaf.sectionsRestrict (J := SmallEtale.topology B S hS X.obj) g)
       (pushforwardUniversalDerivationHom B S hS f p') x).symm
   d_app {U} a :=
     pushforwardUniversalDerivationHom_app_eq_zero B S hS f p p' q hcomm U a
@@ -553,3 +555,4 @@ theorem isSheafOfDifferentialsMap_sheafOfDifferentialsMap (f : X' ⟶ X) (p : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,23 +21,25 @@ locus of the annihilator ideal sheaf (Stacks 07U0, part (4)), so the support of 
   and `G`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The support of a finite type quasi-coherent module is the zero locus of its annihilator
 ideal sheaf.** -/
 theorem supportOfSheaf_eq_idealZeroLocus_annihilatorIdealSheaf
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) =
       idealZeroLocus B S hS X (annihilatorIdealSheaf B S hS X F) := by
@@ -86,9 +88,9 @@ theorem annihilatorIdealSheaf_source_le_internalHom (F G : Modules.{u, u} B S hS
 finite type quasi-coherent `F`, `G` with `𝓗om(F, G)` finite type quasi-coherent. -/
 theorem supportOfSheaf_smallEtaleInternalHomSmall_subset (F G : Modules.{u, u} B S hS X.obj
     X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
-    (hG : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
-    (hH : (smallEtaleInternalHomSmall B S hS X.obj X.property F G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHomSmall B S hS X.obj X.property F G)))
     (hHft : SheafOfModules.IsFiniteTypeOnSite
         (smallEtaleInternalHomSmall B S hS X.obj X.property F G)) :
     supportOfSheaf B S hS X.obj
@@ -105,3 +107,4 @@ theorem supportOfSheaf_smallEtaleInternalHomSmall_subset (F G : Modules.{u, u} B
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

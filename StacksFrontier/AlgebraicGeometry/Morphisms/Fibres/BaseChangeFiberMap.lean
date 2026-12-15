@@ -51,57 +51,59 @@ can be its instance without that module's development becoming a prerequisite fo
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of scheme-theoretic fibres induced by a commutative square `j ≫ f = fU ≫ i`:
 from the fibre of `fU` at a point `t` of `V` to the fibre of `f` at `i t`. -/
-def restrictedFiberMap {X S U V : Scheme.{u}} (f : X ⟶ S)
+def restrictedFiberMap {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (fU : U ⟶ V) (j : U ⟶ X) (i : V ⟶ S)
     (h : j ≫ f = fU ≫ i) (t : V) :
     fU.fiber t ⟶ f.fiber (i t) :=
   pullback.map fU (V.fromSpecResidueField t) f (S.fromSpecResidueField (i t)) j
-    (Spec.map (i.residueFieldMap t)) i h.symm (by simp)
+    (AlgebraicGeometry.Spec.map (i.residueFieldMap t)) i h.symm (by simp)
 
 /-- The fibre map of a commutative square is compatible with the inclusions of the fibres into
 the total spaces. -/
-theorem restrictedFiberMap_fiberι {X S U V : Scheme.{u}} (f : X ⟶ S)
+theorem restrictedFiberMap_fiberι {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (fU : U ⟶ V) (j : U ⟶ X) (i : V ⟶ S) (h : j ≫ f = fU ≫ i) (t : V) :
     restrictedFiberMap f fU j i h t ≫ f.fiberι (i t) = fU.fiberι t ≫ j := by
-  dsimp only [restrictedFiberMap, Scheme.Hom.fiber, Scheme.Hom.fiberι, pullback.map]
+  dsimp only [restrictedFiberMap, AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberι, pullback.map]
   rw [pullback.lift_fst]
 
 /-- The fibre map of a square of open immersions is itself an open immersion. -/
-theorem restrictedFiberMap_isOpenImmersion {X S U V : Scheme.{u}} (f : X ⟶ S)
-    (fU : U ⟶ V) (j : U ⟶ X) [IsOpenImmersion j] (i : V ⟶ S) [IsOpenImmersion i]
+theorem restrictedFiberMap_isOpenImmersion {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (fU : U ⟶ V) (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (i : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion i]
     (h : j ≫ f = fU ≫ i) (t : V) :
-    IsOpenImmersion (restrictedFiberMap f fU j i h t) := by
-  have : IsOpenImmersion (Spec.map (i.residueFieldMap t)) := inferInstance
-  change IsOpenImmersion (pullback.map fU (V.fromSpecResidueField t) f
-    (S.fromSpecResidueField (i t)) j (Spec.map (i.residueFieldMap t)) i h.symm (by simp))
+    AlgebraicGeometry.IsOpenImmersion (restrictedFiberMap f fU j i h t) := by
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (i.residueFieldMap t)) := inferInstance
+  change AlgebraicGeometry.IsOpenImmersion (pullback.map fU (V.fromSpecResidueField t) f
+    (S.fromSpecResidueField (i t)) j (AlgebraicGeometry.Spec.map (i.residueFieldMap t)) i h.symm (by simp))
   infer_instance
 
 /-- The fibre map of a commutative square lies over the residue field map of `i`: it carries the
 structure morphism of the fibre of `f` to the structure morphism of the fibre of `fU` followed
 by `Spec` of the residue field map of `i` at `t`. -/
-theorem restrictedFiberMap_comp_fiberToSpecResidueField {X S U V : Scheme.{u}} (f : X ⟶ S)
+theorem restrictedFiberMap_comp_fiberToSpecResidueField {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (fU : U ⟶ V) (j : U ⟶ X) (i : V ⟶ S) (h : j ≫ f = fU ≫ i) (t : V) :
     restrictedFiberMap f fU j i h t ≫ f.fiberToSpecResidueField (i t) =
-      fU.fiberToSpecResidueField t ≫ Spec.map (i.residueFieldMap t) := by
+      fU.fiberToSpecResidueField t ≫ AlgebraicGeometry.Spec.map (i.residueFieldMap t) := by
   change (pullback.lift
     (pullback.fst fU (V.fromSpecResidueField t) ≫ j)
-    (pullback.snd fU (V.fromSpecResidueField t) ≫ Spec.map (i.residueFieldMap t))
+    (pullback.snd fU (V.fromSpecResidueField t) ≫ AlgebraicGeometry.Spec.map (i.residueFieldMap t))
     _) ≫ pullback.snd f (S.fromSpecResidueField (i t)) =
-    pullback.snd fU (V.fromSpecResidueField t) ≫ Spec.map (i.residueFieldMap t)
+    pullback.snd fU (V.fromSpecResidueField t) ≫ AlgebraicGeometry.Spec.map (i.residueFieldMap t)
   rw [pullback.lift_snd]
 
 /-- The canonical morphism from the fibre at `z` of the base change of `f` along `g` to the
 fibre of `f` at `g z`, induced by the map of residue fields `κ(g z) ⟶ κ(z)`: the fibre map of
 the pullback square. -/
-def baseChangeFiberMap {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y') :
+def baseChangeFiberMap {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y') :
     (pullback.snd f g).fiber z ⟶ f.fiber (g z) :=
   restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition z
 
@@ -110,7 +112,7 @@ inclusions of the two fibres into the two total spaces: composing it with the in
 fibre of `f` at `g z` is the inclusion of the fibre of the base change at `z` followed by the
 projection to `X`. -/
 @[reassoc]
-theorem baseChangeFiberMap_comp_fiberι {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y') :
+theorem baseChangeFiberMap_comp_fiberι {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y') :
     baseChangeFiberMap f g z ≫ f.fiberι (g z) =
       (pullback.snd f g).fiberι z ≫ pullback.fst f g :=
   restrictedFiberMap_fiberι ..
@@ -119,9 +121,10 @@ theorem baseChangeFiberMap_comp_fiberι {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g :
 change the fibre over that point: the fibre square at `z` is the fibre square at `g z` pulled
 back along the isomorphism `Spec κ(z) ⟶ Spec κ(g z)`, so the comparison morphism is the base
 change of an isomorphism. -/
-instance isIso_baseChangeFiberMap {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y')
+instance isIso_baseChangeFiberMap {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y')
     [IsIso (g.residueFieldMap z)] : IsIso (baseChangeFiberMap f g z) :=
-  (isPullback_fiberToSpecResidueField_of_isPullback
+  (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) z).isIso_fst_of_isIso
 
 end AlgebraicGeometry
+end Stacks

@@ -51,7 +51,7 @@ open Stacks.AlgebraicGeometry.FlatBaseChangeDerived
 
 /-- **The cohomology sheaves `H^q(Rb_*(-))` of a module placed in degree zero**, as a functor. -/
 abbrev higherImage {Y X : Scheme.{u}} (b : Y ⟶ X) (q : ℤ) : Y.Modules ⥤ X.Modules :=
-  DerivedCategory.singleFunctor Y.Modules 0 ⋙ schemeDerivedPushforward b ⋙
+  DerivedCategory.singleFunctor Y.Modules 0 ⋙ AlgebraicGeometry.schemeDerivedPushforward b ⋙
     DerivedCategory.homologyFunctor X.Modules q
 
 section Transfer
@@ -165,26 +165,26 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
 finite locally free `ℰ`. -/
 theorem isZero_higherDirectImage_pullbackTwist_of_isZero
     [Stacks.Divisors.IsEffectiveCartierDivisor D]
-    (hR : ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
+    (hR : ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
       (Stacks.Divisors.invertibleSheaf' D)))
     (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
         (Stacks.Divisors.invertibleSheaf' D))) := by
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = i := ⟨i.toNat, by omega⟩
   have hstd : IsZero (((Scheme.Modules.pushforward b).rightDerived q).obj
       (Stacks.Divisors.invertibleSheaf' D)) :=
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ q _).2 (hR q hi)
   have hsm := (@Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ _ _ _ _ _ _
-    (Scheme.Modules.pushforward b) _ (Scheme.Modules.hasDerivedCategory L)
-    (Scheme.Modules.hasDerivedCategory X) q _).1 hstd
+    (Scheme.Modules.pushforward b) _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory L)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) q _).1 hstd
   have h₁ := (Functor.map_isZero (Stacks.ProjectionFormula.tensorRightInvertible X E) hsm).of_iso
     ((Stacks.ProjectionFormula.higherDirectImageTensorRightFiniteLocallyFreeIso b E q).app
       (Stacks.Divisors.invertibleSheaf' D))
   have h₂ := (@Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ _ _ _ _ _ _
-    (Scheme.Modules.pushforward b) _ (Scheme.Modules.hasDerivedCategory L)
-    (Scheme.Modules.hasDerivedCategory X) q _).2 h₁
+    (Scheme.Modules.pushforward b) _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory L)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) q _).2 h₁
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ q _).1
     (h₂.of_iso (((Scheme.Modules.pushforward b).rightDerived q).mapIso
       (pullbackTwistCommIso b D E)))
@@ -197,18 +197,18 @@ theorem isIso_twistDerivedMap_of_isZero_higherDirectImage [QuasiCompact b] [Quas
     [Stacks.Divisors.IsEffectiveCartierDivisor D]
     (h0 : IsIso (Stacks.DeRham.BlowupTwist.twistUnitComparison b
       (Stacks.Divisors.invertibleSheaf' D) (Stacks.Divisors.canonicalSectionHom D)))
-    (hR : ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
+    (hR : ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
       (Stacks.Divisors.invertibleSheaf' D)))
     (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsIso (twistDerivedMap b D E) := by
   have := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
   have := isQuasicoherent_pullbackTwist b D E
-  have hac : (Scheme.Modules.pushforward b).rightAcyclic
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
-        (Stacks.Divisors.invertibleSheaf' D)) := by
+  have hac : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward b)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+        (Stacks.Divisors.invertibleSheaf' D))) := by
     have hfin : PreservesFiniteLimits (Scheme.Modules.pushforward b) := inferInstance
-    exact (((Scheme.Modules.pushforward b).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-      _).2 hfin).mpr (isZero_higherDirectImage_pullbackTwist_of_isZero b D hR E)
+    exact (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.Modules.pushforward b)
+      _)).2 hfin).mpr (isZero_higherDirectImage_pullbackTwist_of_isZero b D hR E)
   have := isIso_twistUnderivedMap b D E h0
   have := isIso_pushforwardSingleToDerived b _ hac
   rw [twistDerivedMap_eq]
@@ -217,7 +217,7 @@ theorem isIso_twistDerivedMap_of_isZero_higherDirectImage [QuasiCompact b] [Quas
 /-- If `H^i(Rb_*M)` vanishes, then so does `R^i b_*M`. -/
 theorem isZero_rightDerivedPlus_of_isZero_higherImage (M : L.Modules) (i : ℤ)
     (h : IsZero ((higherImage b i).obj M)) :
-    IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj M) := by
   obtain ⟨e⟩ := Stacks.AffineHigherDirectImage.nonempty_homologyFunctor_derivedPushforward_iso b M i
   exact h.of_iso e.symm
 
@@ -226,7 +226,7 @@ theorem isZero_of_isZero_pullback_ι {Y : Scheme.{u}} {ι : Type*} (U : ι → Y
     (hU : iSup U = ⊤) (M : Y.Modules)
     (h : ∀ i, IsZero ((Scheme.Modules.pullback (U i).ι).obj M)) : IsZero M := by
   have : IsIso (0 : M ⟶ M) := by
-    refine Scheme.Modules.isIso_of_isIso_pullback_ι U hU _ fun i ↦ ?_
+    refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι U hU _ fun i ↦ ?_
     rw [Functor.map_zero, (h i).eq_of_src 0 (𝟙 _)]
     infer_instance
   exact IsZero.of_mono_zero M M
@@ -267,19 +267,19 @@ theorem isIso_canonicalSectionHom_top (Y : Scheme.{u}) :
 
 /-- `𝒪_X ⟶ b_*𝒪_L` is an isomorphism as soon as `Ω^0_{X/S} ⟶ b_*Ω^0_{L/S}` is. -/
 theorem isIso_unitToPushforwardObjUnit_of_forms {L X S : Scheme.{u}} (b : L ⟶ X) (π : X ⟶ S)
-    (h : IsIso (Scheme.Hom.formsDirectImageComparison b π 0)) :
+    (h : IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison b π 0)) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit b.toRingCatSheafHom) := by
-  have hzX : IsIso (Scheme.Hom.relativeDifferentialFormsZeroIso π).hom :=
-    Iso.isIso_hom (Scheme.Hom.relativeDifferentialFormsZeroIso π)
+  have hzX : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom :=
+    Iso.isIso_hom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π)
   have hpush : IsIso ((Scheme.Modules.pushforward b).map
-      (Scheme.Hom.relativeDifferentialFormsZeroIso (b ≫ π)).hom) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (b ≫ π)).hom) :=
     ((Scheme.Modules.pushforward b).mapIso
-      (Scheme.Hom.relativeDifferentialFormsZeroIso (b ≫ π))).isIso_hom
-  have h1 : IsIso ((Scheme.Hom.relativeDifferentialFormsZeroIso π).hom ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (b ≫ π))).isIso_hom
+  have h1 : IsIso ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom ≫
       SheafOfModules.unitToPushforwardObjUnit b.toRingCatSheafHom) := by
-    rw [← Scheme.Hom.formsDirectImageComparison_zero b π]
+    rw [← AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_zero b π]
     exact IsIso.comp_isIso' h hpush
-  exact IsIso.of_isIso_comp_left (Scheme.Hom.relativeDifferentialFormsZeroIso π).hom _
+  exact IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom _
 
 /-- `H^0(Rb_*φ)` is invertible as soon as `b_*φ` is. -/
 theorem isIso_higherImage_of_isIso_pushforward_map {L X : Scheme.{u}} (b : L ⟶ X)
@@ -350,30 +350,30 @@ variable {S X Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
 `H^q(Rb_*𝒪(𝒟))` vanish for `q > 0` and the pullback of `H^0(Rb_*)` of the canonical section of
 `𝒟` is invertible. -/
 theorem higherImage_inputs_chart [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)]
-    (hint : interior (Set.range i.base) = ∅) (𝒟 : (blowUp i.ker).IdealSheafData)
+    (hint : interior (Set.range i.base) = ∅) (𝒟 : (AlgebraicGeometry.blowUp i.ker).IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor 𝒟] (c : BlowupEtaleChart f i) {x : X}
     (hx : x ∈ c.U)
-    (hc : 𝒟.comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+    (hc : 𝒟.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
       (coordinateExceptional c.R c.m c.n ^ (c.n - 1)).comap c.blowupMap) :
     (∀ q : ℤ, 0 < q → IsZero ((Scheme.Modules.pullback c.U.ι).obj
-      ((higherImage (blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
+      ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
     IsIso ((Scheme.Modules.pullback c.U.ι).map
-      ((higherImage (blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
+      ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
   let := c.commRing
   have hn := c.one_le_n hint hx
   have := quasiCompact_blowUpToBase (f := f) (i := i)
-  have : QuasiSeparated (blowUpToBase i.ker) :=
+  have : QuasiSeparated (AlgebraicGeometry.blowUpToBase i.ker) :=
     have := Stacks.AlgebraicGeometry.BlowUpSeparatedInput.isSeparated_blowUpToBase i.ker
     inferInstance
   have : Stacks.Divisors.IsEffectiveCartierDivisor
       (coordinateExceptional c.R c.m c.n ^ (c.n - 1)) :=
     Stacks.Divisors.isEffectiveCartierDivisor_pow inferInstance (c.n - 1)
-  have : Stacks.Divisors.IsPullbackDefined (blowUpToBase i.ker ⁻¹ᵁ c.U).ι 𝒟 :=
+  have : Stacks.Divisors.IsPullbackDefined (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι 𝒟 :=
     Stacks.Divisors.isPullbackDefined_of_flat _ _ inferInstance
   have : Stacks.Divisors.IsPullbackDefined c.blowupMap
       (coordinateExceptional c.R c.m c.n ^ (c.n - 1)) :=
     Stacks.Divisors.isPullbackDefined_of_flat _ _ inferInstance
-  have H₁ := (isPullback_morphismRestrict (blowUpToBase i.ker) c.U).flip
+  have H₁ := (isPullback_morphismRestrict (AlgebraicGeometry.blowUpToBase i.ker) c.U).flip
   have H₂ := c.isPullback_blowupMap.flip
   refine ⟨fun q hq ↦ ?_, ?_⟩
   · refine (isZero_pullback_higherImage_twist_iff H₁ 𝒟 q).2 ?_
@@ -390,24 +390,24 @@ theorem higherImage_inputs_chart [IsClosedImmersion i] [Smooth f] [Smooth (i ≫
 vanish for `q > 0` and the pullback of `H^0(Rb_*)` of the canonical section of `𝒟` is
 invertible. -/
 theorem higherImage_inputs_compl [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)]
-    (𝒟 : (blowUp i.ker).IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor 𝒟]
-    (hoff : 𝒟.comap (blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι = ⊤) :
+    (𝒟 : (AlgebraicGeometry.blowUp i.ker).IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor 𝒟]
+    (hoff : 𝒟.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι = ⊤) :
     (∀ q : ℤ, 0 < q → IsZero
       ((Scheme.Modules.pullback (Scheme.Opens.ι (X := X) i.ker.support.compl)).obj
-        ((higherImage (blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
+        ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
     IsIso ((Scheme.Modules.pullback (Scheme.Opens.ι (X := X) i.ker.support.compl)).map
-      ((higherImage (blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
+      ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
   have := quasiCompact_blowUpToBase (f := f) (i := i)
-  have : QuasiSeparated (blowUpToBase i.ker) :=
+  have : QuasiSeparated (AlgebraicGeometry.blowUpToBase i.ker) :=
     have := Stacks.AlgebraicGeometry.BlowUpSeparatedInput.isSeparated_blowUpToBase i.ker
     inferInstance
   have : Stacks.Divisors.IsPullbackDefined
-      (blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι 𝒟 :=
+      (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι 𝒟 :=
     Stacks.Divisors.isPullbackDefined_of_flat _ _ inferInstance
-  have : IsIso (blowUpToBase i.ker ∣_ i.ker.support.compl) :=
-    isIso_blowUpToBase_restrict_of_subset_compl_support i.ker _ fun _ h ↦ h
-  have H₁ := (isPullback_morphismRestrict (blowUpToBase i.ker) i.ker.support.compl).flip
-  obtain ⟨h₁, h₂⟩ := higherImage_inputs_of_isIso (blowUpToBase i.ker ∣_ i.ker.support.compl)
+  have : IsIso (AlgebraicGeometry.blowUpToBase i.ker ∣_ i.ker.support.compl) :=
+    AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support i.ker _ fun _ h ↦ h
+  have H₁ := (isPullback_morphismRestrict (AlgebraicGeometry.blowUpToBase i.ker) i.ker.support.compl).flip
+  obtain ⟨h₁, h₂⟩ := higherImage_inputs_of_isIso (AlgebraicGeometry.blowUpToBase i.ker ∣_ i.ker.support.compl)
   refine ⟨fun q hq ↦ (isZero_pullback_higherImage_twist_iff H₁ 𝒟 q).2 ?_,
     (isIso_pullback_higherImage_canonicalSectionHom_iff H₁ 𝒟 0).2 ?_⟩
   · rw [hoff]
@@ -429,23 +429,23 @@ with centre of codimension `n` (`hchart`). Then for every `a ≥ 0` the canonica
 `Ω^a_{X/S} ⟶ Rb_*(b^*Ω^a_{X/S} ⊗ 𝒪_{X'}(𝒟))` is an isomorphism in `D(𝒪_X)`. -/
 theorem isIso_twistDerivedMap_forms_of_etaleLocal [IsClosedImmersion i] [Smooth f]
     [Smooth (i ≫ f)] (hint : interior (Set.range i.base) = ∅)
-    (𝒟 : (blowUp i.ker).IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor 𝒟] (a : ℕ)
-    (hoff : 𝒟.comap (blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι = ⊤)
+    (𝒟 : (AlgebraicGeometry.blowUp i.ker).IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor 𝒟] (a : ℕ)
+    (hoff : 𝒟.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ i.ker.support.compl).ι = ⊤)
     (hchart : ∀ z : Z, ∃ c : BlowupEtaleChart f i, i.base z ∈ c.U ∧
-      𝒟.comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+      𝒟.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
         (coordinateExceptional c.R c.m c.n ^ (c.n - 1)).comap c.blowupMap) :
-    IsIso (twistDerivedMap (blowUpToBase i.ker) 𝒟 (Scheme.Hom.relativeDifferentialForms f a)) := by
+    IsIso (twistDerivedMap (AlgebraicGeometry.blowUpToBase i.ker) 𝒟 (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) := by
   classical
   have := quasiCompact_blowUpToBase (f := f) (i := i)
-  have : QuasiSeparated (blowUpToBase i.ker) :=
+  have : QuasiSeparated (AlgebraicGeometry.blowUpToBase i.ker) :=
     have := Stacks.AlgebraicGeometry.BlowUpSeparatedInput.isSeparated_blowUpToBase i.ker
     inferInstance
   have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f a
   have hloc : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
       (∀ q : ℤ, 0 < q → IsZero ((Scheme.Modules.pullback V.ι).obj
-        ((higherImage (blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
+        ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) q).obj (Stacks.Divisors.invertibleSheaf' 𝒟)))) ∧
       IsIso ((Scheme.Modules.pullback V.ι).map
-        ((higherImage (blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
+        ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) 0).map (Stacks.Divisors.canonicalSectionHom 𝒟))) := by
     intro x
     by_cases hx : x ∈ Set.range i.base
     · obtain ⟨z, rfl⟩ := hx
@@ -457,15 +457,15 @@ theorem isIso_twistDerivedMap_forms_of_etaleLocal [IsClosedImmersion i] [Smooth 
   choose V hxV hV using hloc
   have hcov : iSup V = ⊤ :=
     top_le_iff.1 fun x _ ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨x, hxV x⟩
-  have hiso : IsIso ((higherImage (blowUpToBase i.ker) 0).map
+  have hiso : IsIso ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) 0).map
       (Stacks.Divisors.canonicalSectionHom 𝒟)) :=
-    Scheme.Modules.isIso_of_isIso_pullback_ι V hcov _ fun x ↦ (hV x).2
-  have hzero : ∀ q : ℤ, 0 < q → IsZero ((higherImage (blowUpToBase i.ker) q).obj
+    AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι V hcov _ fun x ↦ (hV x).2
+  have hzero : ∀ q : ℤ, 0 < q → IsZero ((higherImage (AlgebraicGeometry.blowUpToBase i.ker) q).obj
       (Stacks.Divisors.invertibleSheaf' 𝒟)) :=
     fun q hq ↦ isZero_of_isZero_pullback_ι V hcov _ fun x ↦ (hV x).1 q hq
-  have hu := isIso_unitToPushforwardObjUnit_of_forms (blowUpToBase i.ker) f
+  have hu := isIso_unitToPushforwardObjUnit_of_forms (AlgebraicGeometry.blowUpToBase i.ker) f
     (Stacks.DeRham.isIso_formsDirectImageComparison_blowUpToBase hint 0)
-  have hp := isIso_pushforward_map_of_isIso_higherImage (blowUpToBase i.ker) _ hiso
+  have hp := isIso_pushforward_map_of_isIso_higherImage (AlgebraicGeometry.blowUpToBase i.ker) _ hiso
   refine isIso_twistDerivedMap_of_isZero_higherDirectImage _ _ ?_
     (fun q hq ↦ isZero_rightDerivedPlus_of_isZero_higherImage _ _ q (hzero q hq)) _
   rw [twistUnitComparison_eq]

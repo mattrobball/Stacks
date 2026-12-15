@@ -315,7 +315,7 @@ add_to_ega "I 2.4.1" "more general" IsLocalRing.closedPoint_mem_iff
 add_to_ega "I 2.4.1" "more general" IsLocalRing.closed_point_mem_iff
 add_to_ega "I 2.4.1" "partial" IsLocalRing.isClosed_singleton_closedPoint
 add_to_ega "I 2.4.1" "more general" IsLocalRing.specializes_closedPoint
-add_to_ega "I 2.4.1" "more general" isLocalRing_iff_existsUnique_isClosed_singleton
+add_to_ega "I 2.4.1" "more general" Stacks.isLocalRing_iff_existsUnique_isClosed_singleton
 add_to_ega "I 2.4.2" AlgebraicGeometry.IsAffineOpen.fromSpecStalk
 add_to_ega "I 2.4.2" AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem
 add_to_ega "I 2.4.2" "image of ψ equals S_y" AlgebraicGeometry.Scheme.range_fromSpecStalk

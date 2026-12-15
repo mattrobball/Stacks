@@ -84,19 +84,19 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 /-- The isomorphism of short complexes between `kernel f → M → N` and `ker f → M → N`: the
 identity on the last two terms, and `SheafOfModules.Submodule.kerIsoKernel` backwards on the
 first. -/
-noncomputable def kerShortComplexIso {M N : SheafOfModules.{v} R} (f : M ⟶ N) :
+noncomputable def _root_.Stacks.SheafOfModules.Submodule.kerShortComplexIso {M N : SheafOfModules.{v} R} (f : M ⟶ N) :
     ShortComplex.mk (kernel.ι f) f (by simp) ≅
-      ShortComplex.mk (ker f).ι f (ker_ι_comp f) :=
-  ShortComplex.isoMk (kerIsoKernel f).symm (Iso.refl _) (Iso.refl _)
+      ShortComplex.mk (Stacks.SheafOfModules.Submodule.ker f).ι f (Stacks.SheafOfModules.Submodule.ker_ι_comp f) :=
+  ShortComplex.isoMk (Stacks.SheafOfModules.Submodule.kerIsoKernel f).symm (Iso.refl _) (Iso.refl _)
     (by simp) (by simp)
 
 /-- **The short complex `ker f → M → N` is exact**, where the first map is the inclusion of the
 kernel submodule of `f`. This is exactness of the kernel fork of `f`, read through the
 identification of the two spellings of the kernel, and it is what lets a statement about an
 exact short complex of sheaves of modules be applied to `SheafOfModules.Submodule.ker`. -/
-theorem exact_ker_shortComplex {M N : SheafOfModules.{v} R} (f : M ⟶ N) :
-    (ShortComplex.mk (ker f).ι f (ker_ι_comp f)).Exact :=
-  ShortComplex.exact_of_iso (kerShortComplexIso f) (CategoryTheory.ShortComplex.exact_kernel f)
+theorem _root_.Stacks.SheafOfModules.Submodule.exact_ker_shortComplex {M N : SheafOfModules.{v} R} (f : M ⟶ N) :
+    (ShortComplex.mk (Stacks.SheafOfModules.Submodule.ker f).ι f (Stacks.SheafOfModules.Submodule.ker_ι_comp f)).Exact :=
+  ShortComplex.exact_of_iso (Stacks.SheafOfModules.Submodule.kerShortComplexIso f) (CategoryTheory.ShortComplex.exact_kernel f)
 
 end SheafOfModules.Submodule
 
@@ -109,10 +109,10 @@ submodule being a monomorphism. -/
 theorem injective_stalkMapL_submoduleKer_ι
     {A B : _root_.SheafOfModules.{u} (structureSheafRing X)} (P : A ⟶ B) (x : X.carrier) :
     Function.Injective (stalkMapL X
-      (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val A.val
-      (_root_.SheafOfModules.Submodule.ker P).ι.val x) :=
+      (Submodule.ker P).toSheafOfModules.val A.val
+      (Submodule.ker P).ι.val x) :=
   (AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap
-    (_root_.SheafOfModules.Submodule.ker P).ι).1 inferInstance x
+    (Submodule.ker P).ι).1 inferInstance x
 
 /-- **The stalk of the kernel submodule is the kernel of the stalk.** The germs of sections of
 `A` represented by a section that `P` annihilates are exactly the germs killed by the stalk of
@@ -120,13 +120,13 @@ theorem injective_stalkMapL_submoduleKer_ι
 theorem range_stalkMapL_submoduleKer_ι
     {A B : _root_.SheafOfModules.{u} (structureSheafRing X)} (P : A ⟶ B) (x : X.carrier) :
     LinearMap.range (stalkMapL X
-        (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val A.val
-        (_root_.SheafOfModules.Submodule.ker P).ι.val x)
+        (Submodule.ker P).toSheafOfModules.val A.val
+        (Submodule.ker P).ι.val x)
       = LinearMap.ker (stalkMapL X A.val B.val P.val x) := by
   have h := ((AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact
-    (ShortComplex.mk (_root_.SheafOfModules.Submodule.ker P).ι P
-      (_root_.SheafOfModules.Submodule.ker_ι_comp P))).1
-      (_root_.SheafOfModules.Submodule.exact_ker_shortComplex P) x).moduleCat_range_eq_ker
+    (ShortComplex.mk (Submodule.ker P).ι P
+      (Submodule.ker_ι_comp P))).1
+      (Submodule.exact_ker_shortComplex P) x).moduleCat_range_eq_ker
   have h' := SetLike.ext_iff.1 h
   simp only [LinearMap.mem_range, LinearMap.mem_ker] at h'
   refine SetLike.ext fun m => ?_
@@ -136,7 +136,7 @@ theorem range_stalkMapL_submoduleKer_ι
 /-- The stalk of the kernel submodule of `P` as the kernel of the stalk of `P`. -/
 noncomputable def submoduleKerStalkLinearEquiv
     {A B : _root_.SheafOfModules.{u} (structureSheafRing X)} (P : A ⟶ B) (x : X.carrier) :
-    grpStalk X (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val x
+    grpStalk X (Submodule.ker P).toSheafOfModules.val x
       ≃ₗ[ringStalk X x] LinearMap.ker (stalkMapL X A.val B.val P.val x) :=
   (LinearEquiv.ofInjective _ (injective_stalkMapL_submoduleKer_ι X P x)).trans
     (LinearEquiv.ofEq _ _ (range_stalkMapL_submoduleKer_ι X P x))
@@ -146,11 +146,11 @@ noncomputable def submoduleKerStalkLinearEquiv
 @[simp]
 lemma coe_submoduleKerStalkLinearEquiv_apply
     {A B : _root_.SheafOfModules.{u} (structureSheafRing X)} (P : A ⟶ B) (x : X.carrier)
-    (m : grpStalk X (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val x) :
+    (m : grpStalk X (Submodule.ker P).toSheafOfModules.val x) :
     ((submoduleKerStalkLinearEquiv X P x m :
           LinearMap.ker (stalkMapL X A.val B.val P.val x)) : grpStalk X A.val x)
-      = stalkMapL X (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val A.val
-          (_root_.SheafOfModules.Submodule.ker P).ι.val x m := rfl
+      = stalkMapL X (Submodule.ker P).toSheafOfModules.val A.val
+          (Submodule.ker P).ι.val x m := rfl
 
 /-- Composing `submoduleKerStalkLinearEquiv` with the inclusion of the kernel of the stalk of
 `P` into the stalk of `A` recovers the stalk of `(ker P).ι`. -/
@@ -158,10 +158,10 @@ lemma subtype_comp_submoduleKerStalkLinearEquiv
     {A B : _root_.SheafOfModules.{u} (structureSheafRing X)} (P : A ⟶ B) (x : X.carrier) :
     (LinearMap.ker (stalkMapL X A.val B.val P.val x)).subtype ∘ₗ
         (submoduleKerStalkLinearEquiv X P x :
-          grpStalk X (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val x
+          grpStalk X (Submodule.ker P).toSheafOfModules.val x
             →ₗ[ringStalk X x] _)
-      = stalkMapL X (_root_.SheafOfModules.Submodule.ker P).toSheafOfModules.val A.val
-          (_root_.SheafOfModules.Submodule.ker P).ι.val x :=
+      = stalkMapL X (Submodule.ker P).toSheafOfModules.val A.val
+          (Submodule.ker P).ι.val x :=
   LinearMap.ext fun _ => rfl
 
 end Stacks.SheafOfModules.TensorStalkRingedSpace

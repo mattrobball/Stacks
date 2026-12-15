@@ -48,7 +48,7 @@ open FirstChernClassData
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom)
 
@@ -58,7 +58,7 @@ include hA1 hA3 in
 `ch^H_n(ψ²(α')) = 2^n ch^H_n(α')` (Lemma 0FIA). -/
 theorem coeff_rationalCohomologicalChernCharacter_eq_zero_of_rationalSecondAdams
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    {a : ℚ ⊗[ℤ] VectorBundleKZero ((toScheme k).obj X)} {i : ℕ}
+    {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)} {i : ℕ}
     (ha : rationalSecondAdams ((toScheme k).obj X) a = (2 ^ i : ℚ) • a) {n : ℕ} (hn : n ≠ i) :
     PowerSeries.coeff n (h.rationalLift X a) = 0 := by
   have key := h.coeff_rationalLift_rationalSecondAdams hA1 hA3 X a n

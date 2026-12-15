@@ -80,12 +80,14 @@ presentation by the constructed one.
 * [Stacks Project, Tag 0AX6](https://stacks.math.columbia.edu/tag/0AX6)
 -/
 
+namespace Stacks
 public noncomputable section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
-open Polynomial
-open scoped KaehlerDifferential
+open _root_.Polynomial
+open scoped KaehlerDifferential _root_.KaehlerDifferential
 
 /-- Appending a scalar multiple of a vector to a fixed wedge pulls the scalar out. -/
 private theorem exterior_snoc_smul {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -210,13 +212,13 @@ theorem map_mapTower_of_base {Λ Λ' Λ'' B L : Type*} [CommRing Λ] [CommRing �
     [CommRing B] [CommRing L] [Algebra Λ Λ'] [Algebra Λ' Λ''] [Algebra Λ Λ''] [Algebra Λ B]
     [Algebra Λ' L] [Algebra Λ'' L] [Algebra Λ L] [Algebra B L] [IsScalarTower Λ Λ' Λ'']
     [IsScalarTower Λ' Λ'' L] [IsScalarTower Λ Λ' L] [IsScalarTower Λ Λ'' L]
-    [IsScalarTower Λ B L] (n : ℕ) {g : Ω[L⁄Λ'] →ₗ[L] Ω[L⁄Λ'']} (hg : g = map Λ' Λ'' L L)
+    [IsScalarTower Λ B L] (n : ℕ) {g : Ω[L⁄Λ'] →ₗ[L] Ω[L⁄Λ'']} (hg : g = KaehlerDifferential.map Λ' Λ'' L L)
     (ω : ⋀[B]^n (Ω[B⁄Λ])) :
-    exteriorPower.map n g (exteriorPower.mapTower (S := L) n (map Λ Λ' B L) ω) =
-      exteriorPower.mapTower (S := L) n (map Λ Λ'' B L) ω := by
+    exteriorPower.map n g (exteriorPower.mapTower (S := L) n (KaehlerDifferential.map Λ Λ' B L) ω) =
+      exteriorPower.mapTower (S := L) n (KaehlerDifferential.map Λ Λ'' B L) ω := by
   subst hg
   have hcomp := LinearMap.congr_fun
-    (exteriorPower.map_comp_mapTower L (map Λ Λ' B L) (map Λ' Λ'' L L) n) ω
+    (exteriorPower.map_comp_mapTower L (KaehlerDifferential.map Λ Λ' B L) (KaehlerDifferential.map Λ' Λ'' L L) n) ω
   rwa [map_base_comp_map Λ Λ' Λ'' B L] at hcomp
 
 end BaseTransport
@@ -242,13 +244,13 @@ omit [IsScalarTower Λ A L] [SMulCommClass Λ' A L] [SMulCommClass Λ' B L] in
 /-- The two routes `Ω[A⁄Λ] → Ω[B⁄Λ] → Ω[L⁄Λ']` and `Ω[A⁄Λ] → Ω[K⁄Λ'] → Ω[L⁄Λ']` agree: both are
 the map induced by the square `Λ → Λ'`, `A → L`. -/
 private theorem map_map_eq_map_map (α : Ω[A⁄Λ]) :
-    map Λ Λ' B L (map Λ Λ A B α) = map Λ' Λ' K L (map Λ Λ' A K α) := by
+    KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ A B α) = KaehlerDifferential.map Λ' Λ' K L (KaehlerDifferential.map Λ Λ' A K α) := by
   refine LinearMap.congr_fun (LinearMap.ext_on_range
-    (f := (map Λ Λ' B L).restrictScalars A ∘ₗ map Λ Λ A B)
-    (g := (map Λ' Λ' K L).restrictScalars A ∘ₗ map Λ Λ' A K) (span_range_derivation Λ A)
+    (f := (KaehlerDifferential.map Λ Λ' B L).restrictScalars A ∘ₗ KaehlerDifferential.map Λ Λ A B)
+    (g := (KaehlerDifferential.map Λ' Λ' K L).restrictScalars A ∘ₗ KaehlerDifferential.map Λ Λ' A K) (KaehlerDifferential.span_range_derivation Λ A)
     fun c => ?_) α
   simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply]
-  rw [map_D Λ Λ A B, map_D Λ Λ' B L, map_D Λ Λ' A K, map_D Λ' Λ' K L,
+  rw [KaehlerDifferential.map_D Λ Λ A B, KaehlerDifferential.map_D Λ Λ' B L, KaehlerDifferential.map_D Λ Λ' A K, KaehlerDifferential.map_D Λ' Λ' K L,
     ← IsScalarTower.algebraMap_apply A B L, ← IsScalarTower.algebraMap_apply A K L]
 
 omit [Algebra Λ L] [Algebra A L] [IsScalarTower Λ Λ' L] [IsScalarTower Λ A L]
@@ -259,20 +261,20 @@ private theorem higherTrace_snoc_pow_mem_range (hp : p.Prime) [CharP Λ' p] {a :
     (e : AdjoinRoot (X ^ p - C (algebraMap A K a)) ≃ₐ[K] L) (η : Fin t → Ω[A⁄Λ]) (i : Fin p) :
     higherTrace (t := t) (Λ := Λ') hp (algebraMap A K a) e
         (exteriorPower.ιMulti L (t + 1)
-          (Fin.snoc (fun j => map Λ' Λ' K L (map Λ Λ' A K (η j)))
+          (Fin.snoc (fun j => KaehlerDifferential.map Λ' Λ' K L (KaehlerDifferential.map Λ Λ' A K (η j)))
             (e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))) ^ (i : ℕ) •
-              D Λ' L (e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))))))) ∈
-      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (map Λ Λ' A K)) := by
+              KaehlerDifferential.D Λ' L (e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))))))) ∈
+      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (KaehlerDifferential.map Λ Λ' A K)) := by
   rcases eq_or_lt_of_le (Nat.le_sub_one_of_lt i.isLt) with hi | hi
   · -- the top power: the value is a form pulled back from `A`
-    have hfun : (fun j => map Λ Λ' A K
-          ((Fin.snoc η (D Λ A a) : Fin (t + 1) → Ω[A⁄Λ]) j)) =
-        Fin.snoc (fun j => map Λ Λ' A K (η j)) (D Λ' K (algebraMap A K a)) := by
+    have hfun : (fun j => KaehlerDifferential.map Λ Λ' A K
+          ((Fin.snoc η (KaehlerDifferential.D Λ A a) : Fin (t + 1) → Ω[A⁄Λ]) j)) =
+        Fin.snoc (fun j => KaehlerDifferential.map Λ Λ' A K (η j)) (KaehlerDifferential.D Λ' K (algebraMap A K a)) := by
       funext j
       refine Fin.lastCases ?_ (fun j => ?_) j
-      · simp [map_D Λ Λ' A K]
+      · simp [KaehlerDifferential.map_D Λ Λ' A K]
       · simp
-    refine ⟨exteriorPower.ιMulti A (t + 1) (Fin.snoc η (D Λ A a)), ?_⟩
+    refine ⟨exteriorPower.ιMulti A (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ A a)), ?_⟩
     rw [exteriorPower.mapTower_ιMulti, hfun, hi]
     exact (higherTrace_apply_top hp (algebraMap A K a) e _).symm
   · -- below the top power: the value is zero
@@ -292,31 +294,31 @@ theorem higherTrace_mem_range_mapExteriorPowerTower (hp : p.Prime) [CharP Λ' p]
     (he : e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))) = algebraMap B L x)
     (ω : ⋀[B]^(t + 1) (Ω[B⁄Λ])) :
     higherTrace (t := t) (Λ := Λ') hp (algebraMap A K a) e
-        (exteriorPower.mapTower (S := L) (t + 1) (map Λ Λ' B L) ω) ∈
-      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (map Λ Λ' A K)) := by
+        (exteriorPower.mapTower (S := L) (t + 1) (KaehlerDifferential.map Λ Λ' B L) ω) ∈
+      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (KaehlerDifferential.map Λ Λ' A K)) := by
   classical
   set T := higherTrace (t := t) (Λ := Λ') hp (algebraMap A K a) e with hT
-  set g := exteriorPower.mapTower (S := K) (t + 1) (map Λ Λ' A K)
+  set g := exteriorPower.mapTower (S := K) (t + 1) (KaehlerDifferential.map Λ Λ' A K)
   obtain ⟨xL, hxL⟩ : ∃ y : L, y = e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))) :=
     ⟨_, rfl⟩
   have hpowspan : Submodule.span A (Set.range fun i : Fin p => x ^ (i : ℕ)) = ⊤ :=
     Algebra.span_range_pow_eq_top_of_adjoin_singleton_eq_top hp.pos hxp hgen
-  have hξ : map Λ Λ' B L (D Λ B x) = D Λ' L xL := by
-    rw [map_D Λ Λ' B L, hxL, he]
+  have hξ : KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.D Λ B x) = KaehlerDifferential.D Λ' L xL := by
+    rw [KaehlerDifferential.map_D Λ Λ' B L, hxL, he]
   -- the base-form family, after the two identifications
   have hbasefun {s : ℕ} (η : Fin s → Ω[A⁄Λ]) :
-      (fun j => map Λ Λ' B L (map Λ Λ A B (η j))) =
-        fun j => map Λ' Λ' K L (map Λ Λ' A K (η j)) :=
-    funext fun j => map_map_eq_map_map (η j)
-  refine forall_mem_of_span_union_singleton t (⇑(map Λ Λ A B)) (D Λ B x)
-    (span_union_range_map_D_of_adjoin_singleton_eq_top Λ A B hgen) (map Λ Λ' B L)
+      (fun j => KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ A B (η j))) =
+        fun j => KaehlerDifferential.map Λ' Λ' K L (KaehlerDifferential.map Λ Λ' A K (η j)) :=
+    _root_.funext fun j => map_map_eq_map_map (η j)
+  refine forall_mem_of_span_union_singleton t (⇑(KaehlerDifferential.map Λ Λ A B)) (KaehlerDifferential.D Λ B x)
+    (span_union_range_map_D_of_adjoin_singleton_eq_top Λ A B hgen) (KaehlerDifferential.map Λ Λ' B L)
     T.toAddMonoidHom (LinearMap.range g).toAddSubgroup ?_ ?_ ω
   · -- a wedge of forms pulled back from `A`: the trace kills it
     intro b η
     have hsmul : (b : B) • exteriorPower.ιMulti L (t + 1)
-          (fun j => map Λ Λ' B L (map Λ Λ A B (η j))) =
+          (fun j => KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ A B (η j))) =
         (algebraMap B L b) • exteriorPower.ιMulti L (t + 1)
-          (fun j => map Λ' Λ' K L (map Λ Λ' A K (η j))) := by
+          (fun j => KaehlerDifferential.map Λ' Λ' K L (KaehlerDifferential.map Λ Λ' A K (η j))) := by
       rw [hbasefun η, algebraMap_smul]
     change T _ ∈ _
     rw [hsmul, hT, higherTrace_smul_baseForm]
@@ -330,10 +332,10 @@ theorem higherTrace_mem_range_mapExteriorPowerTower (hp : p.Prime) [CharP Λ' p]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Algebra.smul_def, map_mul, map_pow, ← IsScalarTower.algebraMap_apply A B L, hxL, he]
     have hsnoc : (b : B) • exteriorPower.ιMulti L (t + 1)
-          (Fin.snoc (fun j => map Λ Λ' B L (map Λ Λ A B (η j))) (map Λ Λ' B L (D Λ B x))) =
+          (Fin.snoc (fun j => KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ A B (η j))) (KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.D Λ B x))) =
         ∑ i : Fin p, (algebraMap A L (c i)) • exteriorPower.ιMulti L (t + 1)
-          (Fin.snoc (fun j => map Λ' Λ' K L (map Λ Λ' A K (η j)))
-            (xL ^ (i : ℕ) • D Λ' L xL)) := by
+          (Fin.snoc (fun j => KaehlerDifferential.map Λ' Λ' K L (KaehlerDifferential.map Λ Λ' A K (η j)))
+            (xL ^ (i : ℕ) • KaehlerDifferential.D Λ' L xL)) := by
       rw [hbasefun η, hξ, ← algebraMap_smul L b, hbL, Finset.sum_smul]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [mul_smul, exterior_snoc_smul]
@@ -346,35 +348,35 @@ theorem higherTrace_mem_range_mapExteriorPowerTower (hp : p.Prime) [CharP Λ' p]
 omit [SMulCommClass Λ' B L] in
 /-- The two routes `Ω[B₀⁄Λ] → Ω[B⁄Λ] → Ω[L⁄Λ']` and `Ω[B₀⁄Λ] → Ω[L⁄Λ']` agree. -/
 private theorem map_map_eq_map_tower (α : Ω[B₀⁄Λ]) :
-    map Λ Λ' B L (map Λ Λ B₀ B α) = map Λ Λ' B₀ L α := by
+    KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ B₀ B α) = KaehlerDifferential.map Λ Λ' B₀ L α := by
   refine LinearMap.congr_fun (LinearMap.ext_on_range
-    (f := (map Λ Λ' B L).restrictScalars B₀ ∘ₗ map Λ Λ B₀ B) (g := map Λ Λ' B₀ L)
-    (span_range_derivation Λ B₀) fun c => ?_) α
+    (f := (KaehlerDifferential.map Λ Λ' B L).restrictScalars B₀ ∘ₗ KaehlerDifferential.map Λ Λ B₀ B) (g := KaehlerDifferential.map Λ Λ' B₀ L)
+    (KaehlerDifferential.span_range_derivation Λ B₀) fun c => ?_) α
   simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply]
-  rw [map_D Λ Λ B₀ B, map_D Λ Λ' B L, map_D Λ Λ' B₀ L, ← IsScalarTower.algebraMap_apply B₀ B L]
+  rw [KaehlerDifferential.map_D Λ Λ B₀ B, KaehlerDifferential.map_D Λ Λ' B L, KaehlerDifferential.map_D Λ Λ' B₀ L, ← IsScalarTower.algebraMap_apply B₀ B L]
 
 /-- `exteriorPower.mapTower` of `KaehlerDifferential.map` composes along a tower
 `B₀ → B → L`. -/
 private theorem mapTower_map_tower (n : ℕ) (ω : ⋀[B₀]^n (Ω[B₀⁄Λ])) :
-    exteriorPower.mapTower (S := L) n (map Λ Λ' B₀ L) ω =
-      exteriorPower.mapTower (S := L) n (map Λ Λ' B L)
-        (exteriorPower.mapTower (S := B) n (map Λ Λ B₀ B) ω) := by
+    exteriorPower.mapTower (S := L) n (KaehlerDifferential.map Λ Λ' B₀ L) ω =
+      exteriorPower.mapTower (S := L) n (KaehlerDifferential.map Λ Λ' B L)
+        (exteriorPower.mapTower (S := B) n (KaehlerDifferential.map Λ Λ B₀ B) ω) := by
   have hmem : ω ∈ Submodule.span B₀ (Set.range (exteriorPower.ιMulti B₀ n)) := by
     rw [exteriorPower.ιMulti_span]
     exact Submodule.mem_top
   induction hmem using Submodule.span_induction with
   | mem ω hω =>
     obtain ⟨v, rfl⟩ := hω
-    have hfun : (fun j => map Λ Λ' B₀ L (v j)) =
-        fun j => map Λ Λ' B L (map Λ Λ B₀ B (v j)) :=
-      funext fun j => (map_map_eq_map_tower (v j)).symm
+    have hfun : (fun j => KaehlerDifferential.map Λ Λ' B₀ L (v j)) =
+        fun j => KaehlerDifferential.map Λ Λ' B L (KaehlerDifferential.map Λ Λ B₀ B (v j)) :=
+      _root_.funext fun j => (map_map_eq_map_tower (v j)).symm
     rw [exteriorPower.mapTower_ιMulti, exteriorPower.mapTower_ιMulti,
       exteriorPower.mapTower_ιMulti, hfun]
   | zero => simp
   | add ω ν _ _ hω hν => simp [hω, hν]
   | smul c ω _ hω =>
-    have e1 : exteriorPower.mapTower (S := B) n (map Λ Λ B₀ B) (c • ω) =
-        (algebraMap B₀ B c) • exteriorPower.mapTower (S := B) n (map Λ Λ B₀ B) ω := by
+    have e1 : exteriorPower.mapTower (S := B) n (KaehlerDifferential.map Λ Λ B₀ B) (c • ω) =
+        (algebraMap B₀ B c) • exteriorPower.mapTower (S := B) n (KaehlerDifferential.map Λ Λ B₀ B) ω := by
       rw [map_smul, algebraMap_smul]
     rw [map_smul, e1, map_smul, hω, ← algebraMap_smul L c,
       ← algebraMap_smul L (algebraMap B₀ B c), ← IsScalarTower.algebraMap_apply B₀ B L]
@@ -395,8 +397,8 @@ theorem higherTrace_mem_range_mapExteriorPowerTower_of_tower (hp : p.Prime) [Cha
     (he : e (AdjoinRoot.root (X ^ p - C (algebraMap A K a))) = algebraMap B L x)
     (ω : ⋀[B₀]^(t + 1) (Ω[B₀⁄Λ])) :
     higherTrace (t := t) (Λ := Λ') hp (algebraMap A K a) e
-        (exteriorPower.mapTower (S := L) (t + 1) (map Λ Λ' B₀ L) ω) ∈
-      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (map Λ Λ' A K)) := by
+        (exteriorPower.mapTower (S := L) (t + 1) (KaehlerDifferential.map Λ Λ' B₀ L) ω) ∈
+      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (KaehlerDifferential.map Λ Λ' A K)) := by
   rw [mapTower_map_tower (B := B) (t + 1) ω]
   exact higherTrace_mem_range_mapExteriorPowerTower hp e hxp hgen he _
 
@@ -438,8 +440,8 @@ theorem higherTrace_mem_range_mapExteriorPowerTower_of_isPurelyInseparable
     (hp : p.Prime) [CharP Λ' p] (hdegree : Module.finrank K L = p) (a : K)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[K] L) (ω : ⋀[B₀]^(t + 1) (Ω[B₀⁄Λ])) :
     higherTrace (t := t) (Λ := Λ') hp a e
-        (exteriorPower.mapTower (S := L) (t + 1) (map Λ Λ' B₀ L) ω) ∈
-      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (map Λ Λ' A K)) := by
+        (exteriorPower.mapTower (S := L) (t + 1) (KaehlerDifferential.map Λ Λ' B₀ L) ω) ∈
+      LinearMap.range (exteriorPower.mapTower (S := K) (t + 1) (KaehlerDifferential.map Λ Λ' A K)) := by
   obtain ⟨xL, a', e', hxp, hmem, he'⟩ :=
     IsDiscreteValuationRing.exists_algEquiv_adjoinRoot_and_mem_adjoin_of_isPurelyInseparable
       A K L B₀ hp hdegree
@@ -480,3 +482,4 @@ end PurelyInseparable
 end KaehlerDifferential
 
 end
+end Stacks

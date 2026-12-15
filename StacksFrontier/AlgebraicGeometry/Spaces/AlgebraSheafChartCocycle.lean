@@ -154,31 +154,31 @@ end Stacks.AffineAlgebraEquivalence
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The morphism of chart schemes is functorial on the nose -/
 
 /-- The morphism of chart schemes of an identity morphism of étale charts is the identity.  This
 holds by `rfl`, and not only up to `CategoryTheory.Functor.map_id`: `chartSchemeMap` is two
 functors applied in succession, and both preserve identities definitionally. -/
-theorem chartSchemeMap_id (V : SmallEtale B S hS F) :
-    chartSchemeMap (𝟙 V) = 𝟙 (chartScheme V) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeMap_id (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeMap (𝟙 V) = 𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V) :=
   rfl
 
 /-- The morphism of chart schemes of a composite of morphisms of étale charts is the composite.
 This holds by `rfl`, and not only up to `CategoryTheory.Functor.map_comp`. -/
-theorem chartSchemeMap_comp {U V W : SmallEtale B S hS F} (h : W ⟶ V) (g : V ⟶ U) :
-    chartSchemeMap (h ≫ g) = chartSchemeMap h ≫ chartSchemeMap g :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeMap_comp {U V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (h : W ⟶ V) (g : V ⟶ U) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeMap (h ≫ g) = Stacks.AlgebraicGeometry.Space.chartSchemeMap h ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap g :=
   rfl
 
 /-! ### Functoriality of the restriction of a chart morphism to an open -/
 
 /-- Morphisms between Zariski opens of charts are equal when their underlying morphisms of schemes
 are. -/
-private theorem chartOpens_hom_ext {U V : SmallEtale B S hS F} {O : (chartScheme U).Opens}
-    {P : (chartScheme V).Opens} {f g : (chartOpens B S hS U).obj O ⟶ (chartOpens B S hS V).obj P}
-    (h : chartSchemeMap f = chartSchemeMap g) : f = g := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartOpens_hom_ext {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} {O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens}
+    {P : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens} {f g : (Stacks.AlgebraicGeometry.Space.chartOpens B S hS U).obj O ⟶ (Stacks.AlgebraicGeometry.Space.chartOpens B S hS V).obj P}
+    (h : Stacks.AlgebraicGeometry.Space.chartSchemeMap f = Stacks.AlgebraicGeometry.Space.chartSchemeMap g) : f = g := by
   apply ObjectProperty.hom_ext
   apply CostructuredArrow.hom_ext
   apply Over.OverMorphism.ext
@@ -187,39 +187,39 @@ private theorem chartOpens_hom_ext {U V : SmallEtale B S hS F} {O : (chartScheme
 /-- **The restriction of an identity morphism of charts to an open is the identity.**  Under
 `AlgebraicGeometry.Space.chartSchemeMap_chartOpensRestrict` the underlying morphism of schemes is
 `𝟙 (chartScheme V) ∣_ O`, and `AlgebraicGeometry.morphismRestrict_id` is the whole proof. -/
-theorem chartOpensRestrict_id (V : SmallEtale B S hS F) (O : (chartScheme V).Opens) :
-    chartOpensRestrict B S hS (𝟙 V) O = 𝟙 _ := by
-  exact chartOpens_hom_ext B S hS (morphismRestrict_id O)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartOpensRestrict_id (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (O : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens) :
+    Stacks.AlgebraicGeometry.Space.chartOpensRestrict B S hS (𝟙 V) O = 𝟙 _ := by
+  exact Stacks.AlgebraicGeometry.Space.chartOpens_hom_ext B S hS (morphismRestrict_id O)
 
 /-- **The restriction of a composite of morphisms of charts to an open is the composite of the
 restrictions**, the inner one taken at the preimage of the open.  Under
 `AlgebraicGeometry.Space.chartSchemeMap_chartOpensRestrict` the underlying morphisms of schemes
 are the restrictions of the chart morphisms, and
 `AlgebraicGeometry.morphismRestrict_comp` is the whole proof. -/
-theorem chartOpensRestrict_comp {U V W : SmallEtale B S hS F} (h : W ⟶ V) (g : V ⟶ U)
-    (O : (chartScheme U).Opens) :
-    chartOpensRestrict B S hS (h ≫ g) O =
-      chartOpensRestrict B S hS h (chartSchemeMap g ⁻¹ᵁ O) ≫
-        chartOpensRestrict B S hS g O := by
-  exact chartOpens_hom_ext B S hS (morphismRestrict_comp _ _ _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartOpensRestrict_comp {U V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (h : W ⟶ V) (g : V ⟶ U)
+    (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens) :
+    Stacks.AlgebraicGeometry.Space.chartOpensRestrict B S hS (h ≫ g) O =
+      Stacks.AlgebraicGeometry.Space.chartOpensRestrict B S hS h (Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O) ≫
+        Stacks.AlgebraicGeometry.Space.chartOpensRestrict B S hS g O := by
+  exact Stacks.AlgebraicGeometry.Space.chartOpens_hom_ext B S hS (morphismRestrict_comp _ _ _)
 
 /-! ### The cocycle laws for a sheaf of commutative rings -/
 
-variable {X : AlgebraicSpaces B S hS}
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The transition comparison of the chart restrictions of a sheaf of commutative rings at an
 identity chart morphism is the identity.**  The two sides have the same type because the direct
 image along `chartSchemeMap (𝟙 V) = 𝟙 (chartScheme V)` is the identity functor, by
 `Stacks.AffineAlgebraEquivalence.algebraPushforward_id`'s ring-level counterpart. -/
-theorem chartOpensPushforwardTransition_id (V : SmallEtale B S hS X.obj)
-    (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
-    (chartOpensPushforwardTransition B S hS (𝟙 V)).app A = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition_id (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
+    (Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition B S hS (𝟙 V)).app A = 𝟙 _ := by
   apply Sheaf.hom_ext
   apply NatTrans.ext
   funext O
   obtain ⟨O⟩ := O
   exact (A.obj.congr_map (congrArg Quiver.Hom.op
-    (chartOpensRestrict_id B S hS V O))).trans (A.obj.map_id _)
+    (Stacks.AlgebraicGeometry.Space.chartOpensRestrict_id B S hS V O))).trans (A.obj.map_id _)
 
 /-- **The transition comparison of the chart restrictions of a sheaf of commutative rings at a
 composite of chart morphisms is the composite of the comparisons**, the outer one followed by the
@@ -228,19 +228,19 @@ direct image along `chartSchemeMap g` of the inner one.
 On sections over a Zariski open `O` of the largest chart both sides are the restriction map of
 `A` along `AlgebraicGeometry.Space.chartOpensRestrict`, and the law is
 `AlgebraicGeometry.Space.chartOpensRestrict_comp` carried through the presheaf. -/
-theorem chartOpensPushforwardTransition_comp {V W Z : SmallEtale B S hS X.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition_comp {V W Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (h : Z ⟶ W) (g : W ⟶ V)
-    (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
-    (chartOpensPushforwardTransition B S hS (h ≫ g)).app A =
-      (chartOpensPushforwardTransition B S hS g).app A ≫
-        (TopCat.Sheaf.pushforward CommRingCat.{u} (chartSchemeMap g).base).map
-          ((chartOpensPushforwardTransition B S hS h).app A) := by
+    (A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
+    (Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition B S hS (h ≫ g)).app A =
+      (Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition B S hS g).app A ≫
+        (TopCat.Sheaf.pushforward CommRingCat.{u} (Stacks.AlgebraicGeometry.Space.chartSchemeMap g).base).map
+          ((Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition B S hS h).app A) := by
   apply Sheaf.hom_ext
   apply NatTrans.ext
   funext O
   obtain ⟨O⟩ := O
   exact (A.obj.congr_map (congrArg Quiver.Hom.op
-    (chartOpensRestrict_comp B S hS h g O))).trans (A.obj.map_comp _ _)
+    (Stacks.AlgebraicGeometry.Space.chartOpensRestrict_comp B S hS h g O))).trans (A.obj.map_comp _ _)
 
 /-! ### The cocycle laws for a sheaf of algebras -/
 
@@ -251,11 +251,11 @@ The statement typechecks with no transport because the direct image of algebra s
 `chartSchemeMap (𝟙 V)` is the identity functor, by
 `AlgebraicGeometry.Space.chartSchemeMap_id` and
 `Stacks.AffineAlgebraEquivalence.algebraPushforward_id`. -/
-theorem AlgebraSheaf.restrictToChartSchemeTransition_id
-    (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (V : SmallEtale B S hS X.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.restrictToChartSchemeTransition_id
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     A.restrictToChartSchemeTransition B S hS (𝟙 V) = 𝟙 _ := by
   apply Under.UnderMorphism.ext
-  exact chartOpensPushforwardTransition_id B S hS V A.right
+  exact Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition_id B S hS V A.right
 
 /-- **The second cocycle law of the algebra-level chart transition: the transition at a composite
 of chart morphisms is the composite of the transitions.**
@@ -270,21 +270,21 @@ of anything: `AlgebraicGeometry.Space.chartSchemeMap_comp` and
 `Stacks.AffineAlgebraEquivalence.algebraPushforward_comp` are both `rfl`.  See the implementation
 notes of this file, which correct the note of
 `StacksFrontier.AlgebraicGeometry.Spaces.AlgebraSheafChartTransition` on this point. -/
-theorem AlgebraSheaf.restrictToChartSchemeTransition_comp
-    (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) {V W Z : SmallEtale B S hS X.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.restrictToChartSchemeTransition_comp
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property) {V W Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (h : Z ⟶ W) (g : W ⟶ V) :
     A.restrictToChartSchemeTransition B S hS (h ≫ g) =
       A.restrictToChartSchemeTransition B S hS g ≫
-        (Stacks.AffineAlgebraEquivalence.algebraPushforward (chartSchemeMap g)).map
+        (Stacks.AffineAlgebraEquivalence.algebraPushforward (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map
           (A.restrictToChartSchemeTransition B S hS h) := by
   apply Under.UnderMorphism.ext
-  exact chartOpensPushforwardTransition_comp B S hS h g A.right
+  exact Stacks.AlgebraicGeometry.Space.chartOpensPushforwardTransition_comp B S hS h g A.right
 
 /-- The first cocycle law for the natural-transformation form of the transition, which is the
 shape glueing data consumes. -/
-theorem AlgebraSheaf.restrictToChartSchemeTransitionNatTrans_id (V : SmallEtale B S hS X.obj) :
-    AlgebraSheaf.restrictToChartSchemeTransitionNatTrans B S hS (𝟙 V) = 𝟙 _ :=
-  NatTrans.ext (funext fun A => AlgebraSheaf.restrictToChartSchemeTransition_id B S hS A V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.restrictToChartSchemeTransitionNatTrans_id (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.restrictToChartSchemeTransitionNatTrans B S hS (𝟙 V) = 𝟙 _ :=
+  NatTrans.ext (funext fun A => Stacks.AlgebraicGeometry.Space.AlgebraSheaf.restrictToChartSchemeTransition_id B S hS A V)
 
 end AlgebraicGeometry.Space
 

@@ -22,7 +22,7 @@ the identifications of the stalks, the map `J/J² ⟶ C ⊗_A Ω_{A/R}` of Mathl
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
@@ -46,11 +46,11 @@ theorem exists_addEquiv_stalk_conormalDifferential (z : Z) :
         ((i.coborderRange.ι ≫ p).base (i.liftCoborder.base z))))
         (ToType (Z.presheaf.stalk z)) :=
       algebraStalkMap (i.liftCoborder ≫ (i.coborderRange.ι ≫ p)) z
-    letI := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
+    letI := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
     ∃ (eL : ToType (TopCat.Presheaf.stalk (C := Ab.{u}) (conormalRetyped i).presheaf z) ≃+
         (RingHom.ker (i.liftCoborder.stalkMap z).hom).Cotangent)
       (Φ : ToType (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf z) ≃+
+          ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf z) ≃+
         ToType (Z.presheaf.stalk z) ⊗[ToType ((i.coborderRange.toScheme).presheaf.stalk
           (i.liftCoborder.base z))]
           Ω[ToType ((i.coborderRange.toScheme).presheaf.stalk (i.liftCoborder.base z))⁄
@@ -65,10 +65,10 @@ theorem exists_addEquiv_stalk_conormalDifferential (z : Z) :
   let : Algebra R A := algebraStalkMap q (i.liftCoborder.base z)
   let : Algebra A C := (i.liftCoborder.stalkMap z).hom.toAlgebra
   let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ q) z
-  let : IsScalarTower R A C := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
+  let : IsScalarTower R A C := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
   obtain ⟨eL, heL⟩ := exists_conormalSheafStalkCotangentEquiv i z
   obtain ⟨eM, heMgerm, -⟩ :=
-    Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
+    AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
   let ψ := ((stalkAb Z z).mapIso (coborderPullbackDifferentialsIso i p)).addCommGroupIsoToAddEquiv
   refine ⟨eL, ψ.symm.trans eM, fun m => ?_⟩
   obtain ⟨V, hz, s, rfl⟩ := exists_germ_unit_eq i z m
@@ -81,14 +81,14 @@ theorem exists_addEquiv_stalk_conormalDifferential (z : Z) :
         (stalkAb Z z).map (coborderPullbackDifferentialsIso i p).hom
           (TopCat.Presheaf.germ (C := Ab.{u})
           ((Scheme.Modules.pullback i.liftCoborder).obj
-            (Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-            ((Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
     refine Eq.trans (stalkAb_map_germ (conormalDifferential i p) z
       (i.liftCoborder ⁻¹ᵁ V) hz _) ?_
     refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
       (i.liftCoborder ⁻¹ᵁ V) z hz)
       (congrArg (fun m => (m.val.app (op V)).hom s)
         (conormalComparison_comp_conormalDifferential i p))) ?_
@@ -101,10 +101,10 @@ theorem exists_addEquiv_stalk_conormalDifferential (z : Z) :
           ((definingIdeal i).toSheafOfModules)).val.app (op V) s))) =
       TopCat.Presheaf.germ (C := Ab.{u})
           ((Scheme.Modules.pullback i.liftCoborder).obj
-            (Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-            ((Scheme.Hom.universalRelativeDerivation q).d s.val)) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val)) := by
     rw [hcgerm]
     exact ψ.symm_apply_apply _
   have h5 := KaehlerDifferential.kerCotangentToTensor_toCotangent R A C
@@ -135,7 +135,7 @@ theorem smoothAt_iff_injective_and_projective [IsLocallyNoetherian S] [Smooth p]
         (letI : DecidableEq (OrderDual (TopologicalSpace.OpenNhds z)) := Classical.decEq _;
           Module.Projective (ToType (Z.sheaf.presheaf.stalk z))
             (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-              (Scheme.Hom.relativeDifferentials (i ≫ p)).val.presheaf z))) := by
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p)).val.presheaf z))) := by
   classical
   set q : i.coborderRange.toScheme ⟶ S := i.coborderRange.ι ≫ p with hqdef
   have hr : i.liftCoborder ≫ q = i ≫ p := by
@@ -146,7 +146,7 @@ theorem smoothAt_iff_injective_and_projective [IsLocallyNoetherian S] [Smooth p]
   let : Algebra R A := algebraStalkMap q (i.liftCoborder.base z)
   let : Algebra A C := (i.liftCoborder.stalkMap z).hom.toAlgebra
   let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ q) z
-  let : IsScalarTower R A C := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
+  let : IsScalarTower R A C := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
   have hsurj : Function.Surjective (algebraMap A C) := i.liftCoborder.stalkMap_surjective z
   have : Smooth q := by
     rw [hqdef]
@@ -155,7 +155,7 @@ theorem smoothAt_iff_injective_and_projective [IsLocallyNoetherian S] [Smooth p]
     ((Stacks.Smooth.smooth_iff_locallyOfFinitePresentation_and_formallySmooth q).mp
       inferInstance).2
   have : Algebra.FormallySmooth R A :=
-    Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hqfs (i.liftCoborder.base z)
+    AlgebraicGeometry.Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hqfs (i.liftCoborder.base z)
   obtain ⟨eL, Φ, hΦ⟩ := exists_addEquiv_stalk_conormalDifferential i p z
   have hinj : Function.Injective ((stalkAb Z z).map (conormalDifferential i p)) ↔
       Function.Injective (KaehlerDifferential.kerCotangentToTensor R A C) := by
@@ -195,7 +195,7 @@ theorem smoothAt_iff_injective_and_projective [IsLocallyNoetherian S] [Smooth p]
     exact InfinitesimalLifting.formallySmooth_stalkMap_smoothAt (i ≫ p) z
       ((Algebra.formallySmooth_iff _ _).2 ⟨hP, h1⟩)
 
-open CategoryTheory.Sheaf in
+open _root_.CategoryTheory.Sheaf in
 /-- **Smoothness at a point at constant ranks.** For an immersion `i : Z ⟶ X` over a smooth
 `p : X ⟶ S` with `S` locally Noetherian, whose conormal sheaf and `i^*Ω_{X/S}` are finite locally
 free of ranks `c` and `d`, the morphism `i ≫ p` is smooth at `z` if and only if `c ≤ d` and the
@@ -203,17 +203,17 @@ stalk of `Ω_{Z/S}` at `z` is free of rank `d - c`. -/
 theorem smoothAt_iff_nonempty_basis [IsLocallyNoetherian S] [Smooth p]
     [LocallyOfFiniteType (i ≫ p)] (c d : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
         Z.toLocallyRingedSpace.toRingedSpace.sheaf) (conormalSheaf i : Z.Modules) c]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Z.toLocallyRingedSpace.toRingedSpace.carrier)
         Z.toLocallyRingedSpace.toRingedSpace.sheaf)
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) d] (z : Z) :
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) d] (z : Z) :
     InfinitesimalLifting.SmoothAt (i ≫ p) z ↔
       c ≤ d ∧ Nonempty (Module.Basis (Fin (d - c))
         ↑(TopCat.Presheaf.stalk Z.toLocallyRingedSpace.toRingedSpace.sheaf.obj z)
         ↑(TopCat.Presheaf.stalk
-          (Scheme.Hom.relativeDifferentials (i ≫ p)).val.presheaf z)) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p)).val.presheaf z)) := by
   classical
   let Sc := conormalShortComplex i p
   let f := PresheafOfModules.stalkMapL z (conormalDifferential i p).val
@@ -231,7 +231,7 @@ theorem smoothAt_iff_nonempty_basis [IsLocallyNoetherian S] [Smooth p]
   obtain ⟨e₀⟩ := Stacks.SheafOfModules.TopWedge.nonempty_stalkLinearEquiv_finsupp
     (X := Z.toLocallyRingedSpace.toRingedSpace.carrier)
     (Osharp := Z.toLocallyRingedSpace.toRingedSpace.sheaf)
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) d z
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) d z
   have : IsLocalRing ↑(TopCat.Presheaf.stalk Z.toLocallyRingedSpace.toRingedSpace.sheaf.obj z) :=
     Z.toLocallyRingedSpace.isLocalRing z
   rw [smoothAt_iff_injective_and_projective i p z]

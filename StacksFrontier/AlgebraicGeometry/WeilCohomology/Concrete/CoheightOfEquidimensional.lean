@@ -42,13 +42,13 @@ variable {k : Type u} [Field k] {Z X : (SmoothProjectiveScheme k).FullSubcategor
 
 /-- The dimension formula at the image of the generic point of a component of `Z`:
 `n = e + coheight(i z)`. -/
-theorem coheight_add_eq_of_relativeDimension {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) (z : Z.obj.left)
+theorem coheight_add_eq_of_relativeDimension {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (z : Z.obj.left)
     (hz : closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left) :
     ∃ m : ℕ, Order.coheight (i.hom.left z) = m ∧ n = e + m := by
   have hloc := (relativeDimension_iff_forall_topologicalKrullDimAt_of_field Z.obj.hom e).1 hZ z
   obtain ⟨W, hW, hzW, hWdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z.obj.left
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Z.obj.left
       Z.obj.hom z
   have hsub : closure ({z} : Set Z.obj.left) ⊆ W :=
     closure_minimal (Set.singleton_subset_iff.mpr hzW) (isClosed_of_mem_irreducibleComponents W hW)
@@ -56,7 +56,7 @@ theorem coheight_add_eq_of_relativeDimension {n e : ℕ} (hX : RelativeDimension
   have hδ := Stacks.Chow.relativeDimension_comp_closedImmersion
     (Stacks.Chow.fieldChowSituation k).dimensionFunction i.hom.left X.obj.hom z
   rw [Over.w i.hom] at hδ
-  have h3 := topologicalKrullDimAt_eq_add_ringKrullDim_stalk k X.obj.hom (i.hom.left z)
+  have h3 := AlgebraicGeometry.topologicalKrullDimAt_eq_add_ringKrullDim_stalk k X.obj.hom (i.hom.left z)
   rw [Stacks.Chow.topologicalKrullDim_closure_singleton_eq k X.obj.hom, ← hδ,
     ← Stacks.Chow.topologicalKrullDim_closure_singleton_eq k Z.obj.hom z, hcl, hWdim, hloc,
     (relativeDimension_iff_forall_topologicalKrullDimAt_of_field X.obj.hom n).1 hX,
@@ -73,8 +73,8 @@ theorem coheight_add_eq_of_relativeDimension {n e : ℕ} (hX : RelativeDimension
 /-- **Every component of `Z` has codimension `n - e` in `X`**: the image of the generic point of
 each irreducible component of `Z` has coheight `n - e`, for `X` and `Z` equidimensional of
 dimensions `n` and `e`. This is the hypothesis of Lemma 0FIH with `r = n - e`. -/
-theorem coheight_eq_of_relativeDimension {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) :
+theorem coheight_eq_of_relativeDimension {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) :
     ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = ((n - e : ℕ) : ℕ∞) := by
   intro z hz
@@ -84,7 +84,7 @@ theorem coheight_eq_of_relativeDimension {n e : ℕ} (hX : RelativeDimension X.o
 include i in
 /-- **`dim Z ≤ dim X`** for a closed immersion of nonempty equidimensional schemes. -/
 theorem le_of_relativeDimension [Nonempty Z.obj.left] {n e : ℕ}
-    (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e) : e ≤ n := by
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) : e ≤ n := by
   obtain ⟨z₀⟩ := ‹Nonempty Z.obj.left›
   have hC := irreducibleComponent_mem_irreducibleComponents z₀
   have hz : closure {hC.1.genericPoint} = irreducibleComponent z₀ :=

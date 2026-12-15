@@ -34,9 +34,10 @@ is weakened by it.
 * [Stacks Project, Tag 0A7Q](https://stacks.math.columbia.edu/tag/0A7Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -781,3 +782,4 @@ public theorem derivedHomFiniteLengthIsoMatlisDual
 end Dualizing
 
 end
+end Stacks

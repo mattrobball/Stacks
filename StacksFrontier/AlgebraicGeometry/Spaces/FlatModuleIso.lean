@@ -39,9 +39,10 @@ in the modules of the chart scheme only there, which is what
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -74,3 +75,4 @@ theorem IsFlatOver.of_iso {f : X ⟶ Y} {F G : Modules.{u, u} B S hS X hX} (e : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

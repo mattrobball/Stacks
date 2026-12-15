@@ -113,9 +113,9 @@ instance final_fiberOpToCostructuredArrow (p : C ⥤ D) [p.IsFibered] (V : D) :
   intro z
   let b := z.hom.unop
   let x : p.Fiber (p.obj z.left.unop) := ⟨z.left.unop, rfl⟩
-  let y : p.Fiber V := (Functor.chosenPullbacks p).obj b x
-  let cart : y.val ⟶ z.left.unop := (Functor.chosenPullbacks p).map b x
-  let : p.IsStronglyCartesian b cart := (Functor.chosenPullbacks p).isStronglyCartesian b x
+  let y : p.Fiber V := (CategoryTheory.Functor.chosenPullbacks p).obj b x
+  let cart : y.val ⟶ z.left.unop := (CategoryTheory.Functor.chosenPullbacks p).map b x
+  let : p.IsStronglyCartesian b cart := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian b x
   let η : z ⟶ (fiberOpToCostructuredArrow p V).obj (Opposite.op y) :=
     CostructuredArrow.homMk (op cart) (by
       apply Quiver.Hom.unop_inj
@@ -223,9 +223,9 @@ structure FiberwiseColimitFormula
       (h : V' ⟶ V) (x : s.p.Fiber V) :
     colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F) (op x) ≫
         (comparison F V).inv ≫ (presheafFunctor.obj F).map h.op ≫ (comparison F V').hom =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h x)) ≫
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x)) ≫
         colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V')).op ⋙ F)
-          (.op ((Functor.chosenPullbacks s.p).obj h x))
+          (.op ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x))
   /-- The lower shriek is the sheafification of the fibrewise presheaf. -/
   sheafIso :
     Functor.sheafPullbackConstruction.sheafPullback s.p
@@ -260,13 +260,13 @@ theorem leftKanExtensionUnit_comp_map_chosenPullbacks
     (x : s.p.Fiber V) :
     (s.p.op.leftKanExtensionUnit F).app (op x.val) ≫ (s.p.op.leftKanExtension F).map
         (((fiberOpToCostructuredArrow s.p V).obj (op x)).hom ≫ h.op) =
-      F.map (op ((Functor.chosenPullbacks s.p).map h x)) ≫
-        (s.p.op.leftKanExtensionUnit F).app (op ((Functor.chosenPullbacks s.p).obj h x).val) ≫
+      F.map (op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x)) ≫
+        (s.p.op.leftKanExtensionUnit F).app (op ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x).val) ≫
           (s.p.op.leftKanExtension F).map ((fiberOpToCostructuredArrow s.p V').obj
-            (op ((Functor.chosenPullbacks s.p).obj h x))).hom := by
-  let y := (Functor.chosenPullbacks s.p).obj h x
-  let cart := (Functor.chosenPullbacks s.p).map h x
-  let _ : s.p.IsStronglyCartesian h cart := (Functor.chosenPullbacks s.p).isStronglyCartesian h x
+            (op ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x))).hom := by
+  let y := (CategoryTheory.Functor.chosenPullbacks s.p).obj h x
+  let cart := (CategoryTheory.Functor.chosenPullbacks s.p).map h x
+  let _ : s.p.IsStronglyCartesian h cart := (CategoryTheory.Functor.chosenPullbacks s.p).isStronglyCartesian h x
   let P := CostructuredArrow.proj s.p.op (op V')
   let xArr := (fiberOpToCostructuredArrow s.p V).obj (op x)
   let yArr := (fiberOpToCostructuredArrow s.p V').obj (op y)
@@ -308,11 +308,11 @@ theorem ι_fiberColimitIso_inv_lan_map_hom (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max
     colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F) (op x) ≫
         (fiberColimitIso s F V).inv ≫ (s.p.op.lan.obj F).map h.op ≫
           (fiberColimitIso s F V').hom =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h x)) ≫
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x)) ≫
         colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V')).op ⋙ F)
-          (.op ((Functor.chosenPullbacks s.p).obj h x)) := by
-  let y := (Functor.chosenPullbacks s.p).obj h x
-  let cart := (Functor.chosenPullbacks s.p).map h x
+          (.op ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x)) := by
+  let y := (CategoryTheory.Functor.chosenPullbacks s.p).obj h x
+  let cart := (CategoryTheory.Functor.chosenPullbacks s.p).map h x
   apply (cancel_mono (fiberColimitIso s F V').inv).mp
   simp only [Category.assoc, Iso.hom_inv_id]
   change (colimit.ι ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F)

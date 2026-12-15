@@ -35,13 +35,15 @@ each point `x` contributing the length of `F` at `x` times the residue degree `[
 * [Stacks Project, Tag 0EE6](https://stacks.math.columbia.edu/tag/0EE6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -74,7 +76,7 @@ include sX hX in
 /-- A good algebraic space is étale locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isGood :
     HasEtaleLocalProperty D.site D.base D.base_mem X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base
     D.base_mem hX.1 D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian
 
@@ -245,3 +247,4 @@ theorem finite_moduleSupport_fibre {f : X ⟶ Y} (hfB : f ≫ sY = sX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

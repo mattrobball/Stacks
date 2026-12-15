@@ -177,7 +177,7 @@ theorem exists_immersion_proj_of_isRelativelyVeryAmple {X : Scheme.{u}}
       ∃ α : X ⟶ AlgebraicGeometry.Proj ((symAlgebra E).grading (⊤ : S.Opens)),
         IsImmersion α ∧ α ≫ projStructureHom (symAlgebra E) hS = f ∧
           Nonempty (L ≅ (Scheme.Modules.pullback α).obj
-            (twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) := by
+            (ProjectiveSpectrum.Proj.twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) := by
   obtain ⟨E, hE, i, him, hover, ⟨e⟩⟩ := hL
   have := hE
   have := him
@@ -217,7 +217,7 @@ def ProjCoordinateCut : Prop :=
     (α : X ⟶ AlgebraicGeometry.Proj ((symAlgebra E).grading (⊤ : S.Opens))),
     IsImmersion α → α ≫ projStructureHom (symAlgebra E) hS = f →
       (L ≅ (Scheme.Modules.pullback α).obj
-        (twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) →
+        (ProjectiveSpectrum.Proj.twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) →
       AmpleProjectiveImmersion.HasImmersionTwistOver f L
 
 /-- **Stacks Tag 02NP, reduced to `Stacks.VeryAmpleAffineBase.ProjCoordinateCut`.** A relatively

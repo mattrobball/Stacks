@@ -45,15 +45,17 @@ as the two hypotheses `hsrc` and `htgt`: they are the source's hypothesis that `
 * [Stacks Project, Tag 0GBC](https://stacks.math.columbia.edu/tag/0GBC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GBD, for a given proof of the étale case of Stacks 0AJH.** Let `P` be a local
 property of morphisms of `WAdm^count` (Situation 0CBA, which asks `P` to be invariant under
@@ -81,7 +83,7 @@ theorem hasProperty_pullback_snd_of_isLocallyCountablyIndexed_of_etale
     (hZ : IsLocallyCountablyIndexed B S hS Z)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible P f) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) ∧
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) ∧
       HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
         (pullback.snd f g) ∧
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
@@ -127,7 +129,7 @@ theorem hasProperty_pullback_snd_of_isLocallyCountablyIndexed
     (hZ : IsLocallyCountablyIndexed B S hS Z)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible P f) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) ∧
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) ∧
       HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
         (pullback.snd f g) ∧
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
@@ -140,3 +142,4 @@ theorem hasProperty_pullback_snd_of_isLocallyCountablyIndexed
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

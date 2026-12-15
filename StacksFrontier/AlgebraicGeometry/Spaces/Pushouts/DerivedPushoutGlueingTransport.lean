@@ -235,27 +235,27 @@ variable {𝒟 𝒟₁ 𝒟₂ 𝒟₀ : Type*} {_ : Category.{v₁} 𝒟} {_ : 
 `(M₁, K₁, α₁)` and `(M₂, K₂, α₂)` are isomorphic triples, and for every distinguished triangle on
 the glueing map of the first the maps adjoint to the components of its first map are
 isomorphisms, the same holds for the second. -/
-theorem isIso_homEquiv_symm_of_iso_triple [Preadditive 𝒟] [HasBinaryBiproducts 𝒟]
+theorem _root_.Stacks.MilnorPatching.isIso_homEquiv_symm_of_iso_triple [Preadditive 𝒟] [HasBinaryBiproducts 𝒟]
     [HasShift 𝒟 ℤ] [HasZeroObject 𝒟] [∀ n : ℤ, (shiftFunctor 𝒟 n).Additive] [Pretriangulated 𝒟]
     (c : Rf ⋙ Rj ≅ Ri ⋙ Rf') {M₁ M₂ : 𝒟₁} {K₁ K₂ : 𝒟₂} (eM : M₁ ≅ M₂) (eK : K₁ ≅ K₂)
     (α₁ : Lf.obj M₁ ⟶ Li.obj K₁) (α₂ : Lf.obj M₂ ⟶ Li.obj K₂)
     (hα : Lf.map eM.hom ≫ α₂ = α₁ ≫ Li.map eK.hom)
     (hA : ∀ {M' : 𝒟} (u : M' ⟶ Rj.obj M₁ ⊞ Rf'.obj K₁)
       (v : Rj.obj (Rf.obj (Li.obj K₁)) ⟶ M'⟦(1 : ℤ)⟧),
-      Triangle.mk u (glueingMap adjF adjI c M₁ K₁ α₁) v ∈ distTriang 𝒟 →
+      Triangle.mk u (Stacks.MilnorPatching.glueingMap adjF adjI c M₁ K₁ α₁) v ∈ distTriang 𝒟 →
         IsIso ((adjJ.homEquiv _ _).symm (u ≫ biprod.fst)) ∧
           IsIso ((adjF'.homEquiv _ _).symm (u ≫ biprod.snd)))
     {M' : 𝒟} (u : M' ⟶ Rj.obj M₂ ⊞ Rf'.obj K₂) (v : Rj.obj (Rf.obj (Li.obj K₂)) ⟶ M'⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk u (glueingMap adjF adjI c M₂ K₂ α₂) v ∈ distTriang 𝒟) :
+    (hT : Triangle.mk u (Stacks.MilnorPatching.glueingMap adjF adjI c M₂ K₂ α₂) v ∈ distTriang 𝒟) :
     IsIso ((adjJ.homEquiv _ _).symm (u ≫ biprod.fst)) ∧
       IsIso ((adjF'.homEquiv _ _).symm (u ≫ biprod.snd)) := by
   let bm : Rj.obj M₁ ⊞ Rf'.obj K₁ ≅ Rj.obj M₂ ⊞ Rf'.obj K₂ :=
     biprod.mapIso (Rj.mapIso eM) (Rf'.mapIso eK)
   let e₃ := Rj.mapIso (Rf.mapIso (Li.mapIso eK))
-  have hT₁ : Triangle.mk (u ≫ bm.inv) (glueingMap adjF adjI c M₁ K₁ α₁) (e₃.hom ≫ v) ∈
+  have hT₁ : Triangle.mk (u ≫ bm.inv) (Stacks.MilnorPatching.glueingMap adjF adjI c M₁ K₁ α₁) (e₃.hom ≫ v) ∈
       distTriang 𝒟 := by
     refine isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ (Iso.refl _) bm e₃ (by simp)
-      (biprod_map_comp_glueingMap adjF adjI c eM.hom eK.hom α₁ α₂ hα).symm (by simp))
+      (Stacks.MilnorPatching.biprod_map_comp_glueingMap adjF adjI c eM.hom eK.hom α₁ α₂ hα).symm (by simp))
   obtain ⟨ha, hb⟩ := hA _ _ hT₁
   have hfst : (u ≫ bm.inv) ≫ biprod.fst = (u ≫ biprod.fst) ≫ Rj.map eM.inv := by simp [bm]
   have hsnd : (u ≫ bm.inv) ≫ biprod.snd = (u ≫ biprod.snd) ≫ Rf'.map eK.inv := by simp [bm]
@@ -276,12 +276,12 @@ variable {𝒟 𝒟₁ 𝒟₂ 𝒲 𝒲₁ 𝒲₂ : Type*} {_ : Category.{v₁
 
 /-- If `w` has invertible transpose and the mate of `θ` is invertible at `M`, then `Φ w` followed by
 that mate, precomposed with an isomorphism, has invertible transpose. -/
-private theorem isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app
+private theorem _root_.Stacks.MilnorPatching.isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app
     (θ : TwoSquare Φ Lj LjW Φ₁) [∀ N, IsIso (θ.app N)] {N : 𝒟} {X : 𝒲} (a : X ⟶ Φ.obj N) [IsIso a]
     {M : 𝒟₁} [IsIso ((mateEquiv adjJ adjJW θ).app M)] (p : Φ.obj N ⟶ RjW.obj (Φ₁.obj M))
     (w : N ⟶ Rj.obj M) (hp : p = Φ.map w ≫ (mateEquiv adjJ adjJW θ).app M)
     (hw : IsIso ((adjJ.homEquiv _ _).symm w)) : IsIso ((adjJW.homEquiv _ _).symm (a ≫ p)) := by
-  rw [hp, Adjunction.homEquiv_naturality_left_symm, homEquiv_symm_map_comp_mateEquiv_app]
+  rw [hp, Adjunction.homEquiv_naturality_left_symm, Stacks.MilnorPatching.homEquiv_symm_map_comp_mateEquiv_app]
   infer_instance
 
 /-- **The isomorphism step of Stacks 0DL7 is carried along a triangulated functor.** Let `Φ` be a
@@ -293,7 +293,7 @@ isomorphism `e₃` of the targets (`h₁`, `h₂`: the conclusion of
 for `gW`: for every distinguished triangle on `gW` the maps adjoint to the two components of its
 first map are isomorphisms. The given triangle is compared with the image under `Φ` of a
 distinguished triangle on `g`. -/
-theorem isIso_homEquiv_symm_of_transport [Preadditive 𝒟] [Preadditive 𝒲]
+theorem _root_.Stacks.MilnorPatching.isIso_homEquiv_symm_of_transport [Preadditive 𝒟] [Preadditive 𝒲]
     [HasBinaryBiproducts 𝒟] [HasBinaryBiproducts 𝒲] [HasShift 𝒟 ℤ] [HasShift 𝒲 ℤ]
     [HasZeroObject 𝒟] [HasZeroObject 𝒲] [∀ n : ℤ, (shiftFunctor 𝒟 n).Additive]
     [∀ n : ℤ, (shiftFunctor 𝒲 n).Additive] [Pretriangulated 𝒟] [Pretriangulated 𝒲]
@@ -362,9 +362,9 @@ theorem isIso_homEquiv_symm_of_transport [Preadditive 𝒟] [Preadditive 𝒲]
   rw [hu]
   constructor
   · rw [Category.assoc]
-    exact isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app adjJ adjJW θj (inv a) _ _ hfst ha
+    exact Stacks.MilnorPatching.isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app adjJ adjJW θj (inv a) _ _ hfst ha
   · rw [Category.assoc]
-    exact isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app adjF' adjF'W θf' (inv a) _ _ hsnd
+    exact Stacks.MilnorPatching.isIso_homEquiv_symm_comp_of_eq_map_comp_mateEquiv_app adjF' adjF'W θf' (inv a) _ _ hsnd
       hb
 
 end Transport
@@ -380,7 +380,7 @@ variable {𝒟 𝒟₁ 𝒟₂ 𝒟₀ 𝒲 𝒲₁ 𝒲₂ 𝒲₀ : Type*}
 
 /-- Transport along an equality, read on the inverse: the inverse of `eqToIso (congrArg F h)` is
 `eqToIso (congrArg F h.symm)`. -/
-theorem eqToIso_congrArg_symm {α : Sort*} {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.MilnorPatching.eqToIso_congrArg_symm {α : Sort*} {C D : Type*} [Category* C] [Category* D]
     (F : α → C ⥤ D) {a b : α} (h : a = b) :
     (eqToIso (congrArg F h)).symm = eqToIso (congrArg F h.symm) := by
   subst h
@@ -392,7 +392,7 @@ the two composites of the 2-cells `θ` around the square, through the compositio
 to an automorphism `t` of the identity of the last corner, then the cube with bottom
 `c₁ ≪≫ c₂⁻¹`, top `d₁ ≪≫ e' ≪≫ d₃⁻¹` (for `e' = e⁻¹`) and the last 2-cell `θi` twisted by `t` has
 equal pastings. -/
-theorem pasting_of_compat {LeW : 𝒲 ⥤ 𝒲₀} (θj : Φ ⋙ LjW ≅ Lj ⋙ Φ₁) (θf : Φ₁ ⋙ LfW ≅ Lf ⋙ Φ₀)
+theorem _root_.Stacks.MilnorPatching.pasting_of_compat {LeW : 𝒲 ⥤ 𝒲₀} (θj : Φ ⋙ LjW ≅ Lj ⋙ Φ₁) (θf : Φ₁ ⋙ LfW ≅ Lf ⋙ Φ₀)
     (θf' : Φ ⋙ Lf'W ≅ Lf' ⋙ Φ₂) (θi : Φ₂ ⋙ LiW ≅ Li ⋙ Φ₀) (c₁ : Lj ⋙ Lf ≅ Lc)
     (c₂ : Lf' ⋙ Li ≅ Lc) (d₁ : LjW ⋙ LfW ≅ LcW) (d₂ : Lf'W ⋙ LiW ≅ LcW)
     (d₃ : Lf'W ⋙ LiW ≅ LeW) (e : LeW ≅ LcW) (hd : d₂ = d₃ ≪≫ e)
@@ -449,7 +449,7 @@ triangulated and `Φ₀` fully faithful. Read the second square at other models 
 `eW, eW₁, eW₂, eW₀`. If the isomorphism step holds on rings for
 `(m, k)` and every isomorphism `α_r`, then it holds for every triple `(M, K', α)` with
 `M ≅ eW₁ (Φ₁ m)` and `K' ≅ eW₂ (Φ₂ k)`. -/
-theorem isIso_homEquiv_symm_of_transport_models [Preadditive 𝒟] [Preadditive 𝒲]
+theorem _root_.Stacks.MilnorPatching.isIso_homEquiv_symm_of_transport_models [Preadditive 𝒟] [Preadditive 𝒲]
     [Preadditive 𝒲'] [HasBinaryBiproducts 𝒟] [HasBinaryBiproducts 𝒲'] [HasShift 𝒟 ℤ]
     [HasShift 𝒲 ℤ] [HasShift 𝒲' ℤ] [HasZeroObject 𝒟] [HasZeroObject 𝒲] [HasZeroObject 𝒲']
     [∀ n : ℤ, (shiftFunctor 𝒟 n).Additive] [∀ n : ℤ, (shiftFunctor 𝒲 n).Additive]
@@ -471,7 +471,7 @@ theorem isIso_homEquiv_symm_of_transport_models [Preadditive 𝒟] [Preadditive 
     (hR : ∀ (αr : Lf.obj m ≅ Li.obj k) {M' : 𝒟} (u : M' ⟶ Rj.obj m ⊞ Rf'.obj k)
       (v : Rj.obj (Rf.obj (Li.obj k)) ⟶ M'⟦(1 : ℤ)⟧),
       Pretriangulated.Triangle.mk u
-          (glueingMap adjF adjI (glueingConjugateIso adjF adjI adjJ adjF' σ) m k αr.hom) v ∈
+          (Stacks.MilnorPatching.glueingMap adjF adjI (Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ) m k αr.hom) v ∈
         distTriang 𝒟 →
         IsIso ((adjJ.homEquiv _ _).symm (u ≫ biprod.fst)) ∧
           IsIso ((adjF'.homEquiv _ _).symm (u ≫ biprod.snd)))
@@ -483,8 +483,8 @@ theorem isIso_homEquiv_symm_of_transport_models [Preadditive 𝒟] [Preadditive 
     (v : (eW₁.inverse ⋙ RjW ⋙ eW.functor).obj ((eW₀.inverse ⋙ RfW ⋙ eW₁.functor).obj
       ((eW₂.inverse ⋙ LiW ⋙ eW₀.functor).obj K')) ⟶ M'⟦(1 : ℤ)⟧)
     (hT : Pretriangulated.Triangle.mk u
-      (glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
-        (glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+      (Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+        (Stacks.MilnorPatching.glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
           (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W)
           (Functor.isoWhiskerLeft eW.inverse (Functor.isoWhiskerRight
             (Functor.isoWhiskerLeft LjW (Functor.isoWhiskerRight eW₁.unitIso.symm LfW ≪≫
@@ -539,18 +539,18 @@ theorem isIso_homEquiv_symm_of_transport_models [Preadditive 𝒟] [Preadditive 
       Iso.trans_hom, Iso.symm_hom, asIso_inv, Iso.app_hom, Category.assoc, Iso.hom_inv_id_app,
       IsIso.hom_inv_id_assoc]
     exact Category.comp_id _
-  obtain ⟨h₁, h₂⟩ := map_glueingMap_comp_mate adjJ adjF' adjF adjI (conjAdj eW eW₁ adjJW)
+  obtain ⟨h₁, h₂⟩ := Stacks.MilnorPatching.map_glueingMap_comp_mate adjJ adjF' adjF adjI (conjAdj eW eW₁ adjJW)
     (conjAdj eW eW₂ adjF'W) (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) σ σWm θj' θf''
     θf₂ θi' h' m k αr.hom
   have := mj m
   have := mf' k
   have := mj (Rf.obj (Li.obj k))
   have := mf (Li.obj k)
-  refine isIso_homEquiv_symm_of_iso_triple (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W)
+  refine Stacks.MilnorPatching.isIso_homEquiv_symm_of_iso_triple (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W)
     (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) _ eM eK _ α.hom ?_
-    (fun u v hT ↦ isIso_homEquiv_symm_of_transport adjJ adjF' (conjAdj eW eW₁ adjJW)
-      (conjAdj eW eW₂ adjF'W) θj' θf₂ (glueingMap adjF adjI
-        (glueingConjugateIso adjF adjI adjJ adjF' σ) m k αr.hom) _ _ h₁ h₂ (hR αr) u v hT)
+    (fun u v hT ↦ Stacks.MilnorPatching.isIso_homEquiv_symm_of_transport adjJ adjF' (conjAdj eW eW₁ adjJW)
+      (conjAdj eW eW₂ adjF'W) θj' θf₂ (Stacks.MilnorPatching.glueingMap adjF adjI
+        (Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ) m k αr.hom) _ _ h₁ h₂ (hR αr) u v hT)
     u v hT
   rw [hαr]
   simp [αW]

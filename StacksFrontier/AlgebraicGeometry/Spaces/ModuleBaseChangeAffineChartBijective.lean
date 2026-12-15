@@ -52,15 +52,17 @@ for an affine morphism of algebraic spaces.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sections
 
@@ -83,7 +85,7 @@ theorem appTop_hom_map_comp {U V W : BigFppfOver B S hS} (a : U ⟶ V) (b : V �
     ((BigFppfOver.toScheme B S hS).map (a ≫ b)).appTop.hom =
       (((BigFppfOver.toScheme B S hS).map a).appTop.hom).comp
         (((BigFppfOver.toScheme B S hS).map b).appTop.hom) := by
-  rw [CategoryTheory.Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
 
 end Sections
 
@@ -112,14 +114,14 @@ theorem bijective_moduleBaseChangeMap_val_app_of_affineChartDiagram
     (hf : yoneda.relativelyRepresentable f.hom) (hf' : yoneda.relativelyRepresentable f'.hom)
     (sq : IsPullback i f' f g) (haff : IsAffineHom B S hS f.hom)
     (haff' : IsAffineHom B S hS f'.hom) (K : Modules.{u, u} B S hS X.obj X.property)
-    (hK : K.IsQuasicoherentOnSite) (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective ((((moduleBaseChangeMap f g f' i sq.w).app K).val.app (op d.U))) := by
-  have hV0 : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hV0 : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (chartDiagramOfSquare B S hS i f' f g hf hf' d sq.w).V) :=
     isAffine_smallBaseChange_obj B S hS f hf haff d.V hV
-  have hW : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (chartDiagramOfSquare B S hS i f' f g hf hf' d sq.w).U) :=
     isAffine_smallBaseChange_obj B S hS f' hf' haff' d.U hU
   let algRS : Algebra (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
@@ -276,7 +278,7 @@ along `f`. -/
 theorem nonempty_iso_modulePushforward_modulePullback_of_isAffineHom
     (sq : IsPullback i f' f g) (haff : IsAffineHom B S hS f.hom)
     (haff' : IsAffineHom B S hS f'.hom) (K : Modules.{u, u} B S hS X.obj X.property)
-    (hK : K.IsQuasicoherentOnSite) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) :
     Nonempty ((modulePushforward B S hS f').obj ((modulePullback B S hS i).obj K) ≅
       (modulePullback B S hS g).obj ((modulePushforward B S hS f).obj K)) :=
   nonempty_iso_modulePushforward_modulePullback_of_bijective_affineChartDiagram B S hS f g f' i
@@ -288,3 +290,4 @@ theorem nonempty_iso_modulePushforward_modulePullback_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

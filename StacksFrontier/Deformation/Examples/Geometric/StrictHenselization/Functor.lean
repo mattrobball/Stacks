@@ -40,10 +40,11 @@ follows from Nakayama: the two flat algebras agree after the nilpotent base chan
 * [Stacks Project, Tag 0DYU](https://stacks.math.columbia.edu/tag/0DYU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -412,9 +413,9 @@ private theorem strictMap_unique_of_residue
   obtain ⟨_, _, huniq⟩ :=
     StacksDraft.existsUnique_isLocalHom_comp_residue_of_indEtale hind φ hφ
   have hlocF : IsLocalHom f := ⟨fun x hx =>
-    (isLocalHom_of_residue_eq f.toRingHom φ (RingHom.congr_fun hf)).map_nonunit x hx⟩
+    (IsLocalRing.isLocalHom_of_residue_eq f.toRingHom φ (RingHom.congr_fun hf)).map_nonunit x hx⟩
   have hlocG : IsLocalHom g := ⟨fun x hx =>
-    (isLocalHom_of_residue_eq g.toRingHom φ (RingHom.congr_fun hg)).map_nonunit x hx⟩
+    (IsLocalRing.isLocalHom_of_residue_eq g.toRingHom φ (RingHom.congr_fun hg)).map_nonunit x hx⟩
   exact (huniq f ⟨hlocF, hf⟩).trans (huniq g ⟨hlocG, hg⟩).symm
 
 omit [Algebra k Psh] [IsScalarTower k P Psh] in
@@ -807,3 +808,4 @@ noncomputable def strictHenselizationFunctor
 end Deformation.Examples
 
 end
+end Stacks

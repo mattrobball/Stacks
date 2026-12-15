@@ -63,31 +63,33 @@ sections, and the families available for the big sites, such as
 * [Stacks Project, Tag 0GZV](https://stacks.math.columbia.edu/tag/0GZV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Units among the global functions of a scheme -/
 
 /-- A global function pulls back to a unit along any morphism whose image lies in the standard
 open of that function: the standard open of the pullback is then the whole source, so the germ
 of the pullback is a unit at every point, and invertibility of a section is local. -/
-public theorem Scheme.isUnit_appTop_of_range_subset_basicOpen {Y Z : Scheme.{u}} (φ : Z ⟶ Y)
+public theorem Scheme.isUnit_appTop_of_range_subset_basicOpen {Y Z : AlgebraicGeometry.Scheme.{u}} (φ : Z ⟶ Y)
     (b : Γ(Y, ⊤)) (h : Set.range φ.base ⊆ (Y.basicOpen b : Set Y)) :
     IsUnit (φ.appTop b) := by
   have hb : Z.basicOpen (φ.appTop b) = ⊤ := by
-    rw [← Scheme.preimage_basicOpen_top]
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     exact le_antisymm le_top fun z _ => h ⟨z, rfl⟩
   exact Z.toRingedSpace.isUnit_of_isUnit_germ ⊤ (φ.appTop b) fun z _ =>
     (Z.mem_basicOpen_top _ z).1 (by rw [hb]; trivial)
 
 /-- The standard opens of a function and of its complement cover: at every point one of the two
 germs is a unit, because their sum is `1`. -/
-public theorem Scheme.basicOpen_sup_basicOpen_one_sub (X : Scheme.{u}) (U : X.Opens)
+public theorem Scheme.basicOpen_sup_basicOpen_one_sub (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (a : Γ(X, U)) : X.basicOpen a ⊔ X.basicOpen (1 - a) = U := by
   refine le_antisymm (sup_le (X.basicOpen_le _) (X.basicOpen_le _)) ?_
   calc U = X.basicOpen (1 : Γ(X, U)) := X.basicOpen_one.symm
@@ -98,20 +100,20 @@ public theorem Scheme.basicOpen_sup_basicOpen_one_sub (X : Scheme.{u}) (U : X.Op
 
 namespace RingedSite
 
-variable {C : Type (u + 1)} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+variable {C : Type (u + 1)} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- Every global function on the scheme underlying an object of the site is, on a covering,
 either a unit or has unit complement: the two standard opens of the function and of its
 complement cover, and an open cover is refined by a covering family. -/
 public theorem locallyEitherUnit_globalFunctions
-    (hsh : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+    (hsh : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (hOpen : ∀ {T : C} (U : F.obj T → (F.obj T).Opens), IsOpenCover U →
       ∃ (I : Type (u + 1)) (W : I → C) (a : ∀ i, W i ⟶ T) (r : I → F.obj T),
         Sieve.ofArrows W a ∈ J T ∧ ∀ i y, F.map (a i) y ∈ U (r i)) :
-    LocallyEitherUnit (J := J) ⟨F.op ⋙ Scheme.Γ, hsh⟩ := by
+    LocallyEitherUnit (J := J) ⟨F.op ⋙ AlgebraicGeometry.Scheme.Γ, hsh⟩ := by
   classical
   intro T a
-  set Y : Scheme.{u} := F.obj T with hY
+  set Y : AlgebraicGeometry.Scheme.{u} := F.obj T with hY
   set b : Γ(Y, ⊤) := a with hb
   set U : Y → Y.Opens := fun x => if x ∈ Y.basicOpen b then Y.basicOpen b
     else Y.basicOpen (1 - b) with hU
@@ -120,7 +122,7 @@ public theorem locallyEitherUnit_globalFunctions
     by_cases hx : x ∈ Y.basicOpen b
     · simpa only [hU, ite_eq_left hx] using hx
     · have h1 : x ∈ (Y.basicOpen b ⊔ Y.basicOpen (1 - b) : Y.Opens) := by
-        rw [Y.basicOpen_sup_basicOpen_one_sub]; trivial
+        rw [(AlgebraicGeometry.Scheme.basicOpen_sup_basicOpen_one_sub Y)]; trivial
       have h2 : x ∈ Y.basicOpen b ∨ x ∈ Y.basicOpen (1 - b) := by
         simpa only [← SetLike.mem_coe, Opens.coe_sup, Set.mem_union] using h1
       simpa only [hU, ite_eq_right hx] using h2.resolve_left hx
@@ -133,10 +135,10 @@ public theorem locallyEitherUnit_globalFunctions
   have hrange : Set.range (F.map (g i)).base ⊆ (U (r i) : Set Y) := by
     rintro y ⟨z, rfl⟩
     exact hmaps i z
-  have hmap : ((F.op ⋙ Scheme.Γ).map (e ≫ g i).op) =
+  have hmap : ((F.op ⋙ AlgebraicGeometry.Scheme.Γ).map (e ≫ g i).op) =
       (F.map (g i)).appTop ≫ (F.map e).appTop := by
     change (F.map (e ≫ g i)).appTop = _
-    rw [F.map_comp, Scheme.Hom.comp_appTop]
+    rw [F.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   by_cases hx : r i ∈ Y.basicOpen b
   · refine Or.inl ?_
     have h0 : IsUnit ((F.map (g i)).appTop b) :=
@@ -155,14 +157,14 @@ public theorem locallyEitherUnit_globalFunctions
 its structure sheaf is locally ringed, as soon as every open cover of the scheme underlying an
 object is refined by a covering family of the site. -/
 public theorem isLocallyRinged_globalFunctions
-    (hsh : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+    (hsh : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (hOpen : ∀ {T : C} (U : F.obj T → (F.obj T).Opens), IsOpenCover U →
       ∃ (I : Type (u + 1)) (W : I → C) (a : ∀ i, W i ⟶ T) (r : I → F.obj T),
         Sieve.ofArrows W a ∈ J T ∧ ∀ i y, F.map (a i) y ∈ U (r i)) :
-    IsLocallyRinged (⟨C, J, ⟨F.op ⋙ Scheme.Γ, hsh⟩⟩ : RingedSite.{u + 1, u, u}) := by
+    IsLocallyRinged (⟨C, J, ⟨F.op ⋙ AlgebraicGeometry.Scheme.Γ, hsh⟩⟩ : RingedSite.{u + 1, u, u}) := by
   refine ⟨?_, locallyEitherUnit_globalFunctions J F hsh hOpen⟩
   refine (Stacks.Sheaves.LocallyRingedSite.isIso_oneIsNeverZero_iff
-    (⟨F.op ⋙ Scheme.Γ, hsh⟩ : Sheaf J CommRingCat.{u})).2 ?_
+    (⟨F.op ⋙ AlgebraicGeometry.Scheme.Γ, hsh⟩ : Sheaf J CommRingCat.{u})).2 ?_
   intro T hT h01
   refine hT (openCoverData_bottom F J hOpen ⟨fun x => ?_⟩)
   have h0 : (0 : Γ(F.obj T, ⊤)) = 1 := h01
@@ -176,35 +178,35 @@ end RingedSite
 
 /-- **The big Zariski site of a scheme is locally ringed.** -/
 public theorem bigZariskiOverRingedSite_isLocallyRinged (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     RingedSite.IsLocallyRinged (bigZariskiOverRingedSite B S hS) :=
   RingedSite.isLocallyRinged_globalFunctions _ (BigZariskiOver.toScheme B S hS)
     (bigZariskiOverRingedSite B S hS).O.property (bigZariskiOver_openCoverData B S hS)
 
 /-- **The big étale site of a scheme is locally ringed.** -/
 public theorem bigEtaleOverRingedSite_isLocallyRinged (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     RingedSite.IsLocallyRinged (bigEtaleOverRingedSite B S hS) :=
   RingedSite.isLocallyRinged_globalFunctions _ (BigEtaleOver.toScheme B S hS)
     (bigEtaleOverRingedSite B S hS).O.property (bigEtaleOver_openCoverData B S hS)
 
 /-- **The big smooth site of a scheme is locally ringed.** -/
 public theorem bigSmoothOverRingedSite_isLocallyRinged (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     RingedSite.IsLocallyRinged (bigSmoothOverRingedSite B S hS) :=
   RingedSite.isLocallyRinged_globalFunctions _ (BigSmoothOver.toScheme B S hS)
     (bigSmoothOverRingedSite B S hS).O.property (bigSmoothOver_openCoverData B S hS)
 
 /-- **The big syntomic site of a scheme is locally ringed.** -/
 public theorem bigSyntomicOverRingedSite_isLocallyRinged (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     RingedSite.IsLocallyRinged (bigSyntomicOverRingedSite B S hS) :=
   RingedSite.isLocallyRinged_globalFunctions _ (BigSyntomicOver.toScheme B S hS)
     (bigSyntomicOverRingedSite B S hS).O.property (bigSyntomicOver_openCoverData B S hS)
 
 /-- **The big fppf site of a scheme is locally ringed.** -/
 public theorem bigFppfOverRingedSite_isLocallyRinged (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     RingedSite.IsLocallyRinged (bigFppfOverRingedSite B S hS) :=
   RingedSite.isLocallyRinged_globalFunctions _ (BigFppfOver.toScheme B S hS)
     (bigFppfOverRingedSite B S hS).O.property (bigFppfOver_openCoverData B S hS)
@@ -212,3 +214,4 @@ public theorem bigFppfOverRingedSite_isLocallyRinged (B : BigFppfSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

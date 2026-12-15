@@ -134,10 +134,10 @@ section PointGSet
 
 variable (G : Type u') [Group G] [TopologicalSpace G]
 
-attribute [local instance] discreteForget₂Type
+attribute [local instance] Stacks.discreteForget₂Type
 
 /-- The one-point continuous `G`-set. -/
-def ContinuousGSet.point : ContinuousGSet.{u', w} G := by
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.point : Stacks.AlgebraicGeometry.ContinuousGSet.{u', w} G := by
   let A : Action (Type w) G :=
     { V := PUnit.{w + 1}
       ρ := 1 }
@@ -147,19 +147,19 @@ def ContinuousGSet.point : ContinuousGSet.{u', w} G := by
     continuous_prod_of_discrete_right.mpr fun _ ↦ continuous_const
 
 /-- The one-point continuous `G`-set, as a finite continuous `G`-set. -/
-def ContinuousGSet.finitePoint : (ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
-  ⟨ContinuousGSet.point.{w, u'} G, (inferInstance : Finite PUnit.{w + 1})⟩
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.finitePoint : (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
+  ⟨Stacks.AlgebraicGeometry.ContinuousGSet.point.{w, u'} G, (inferInstance : Finite PUnit.{w + 1})⟩
 
 /-- The point of the one-point continuous `G`-set. -/
-def ContinuousGSet.finitePointPt : (ContinuousGSet.finitePoint.{w, u'} G).obj.obj.obj.V :=
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.finitePointPt : (Stacks.AlgebraicGeometry.ContinuousGSet.finitePoint.{w, u'} G).obj.obj.obj.V :=
   PUnit.unit
 
 /-- The one-point finite continuous `G`-set is terminal. -/
-def ContinuousGSet.isTerminalFinitePoint :
-    IsTerminal (ContinuousGSet.finitePoint.{w, u'} G) :=
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.isTerminalFinitePoint :
+    IsTerminal (Stacks.AlgebraicGeometry.ContinuousGSet.finitePoint.{w, u'} G) :=
   IsTerminal.ofUniqueHom
     (fun _ ↦ ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk
-      { hom := TypeCat.ofHom fun _ ↦ ContinuousGSet.finitePointPt G
+      { hom := TypeCat.ofHom fun _ ↦ Stacks.AlgebraicGeometry.ContinuousGSet.finitePointPt G
         comm := fun _ ↦ rfl })))
     (fun _ _ ↦ by
       apply ObjectProperty.hom_ext
@@ -172,14 +172,14 @@ def ContinuousGSet.isTerminalFinitePoint :
 variable {G}
 
 /-- The fixed points of a continuous `G`-set. -/
-def ContinuousGSet.fixedPoints (M : ContinuousGSet.{u', w} G) : Set M.obj.obj.V :=
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.fixedPoints (M : Stacks.AlgebraicGeometry.ContinuousGSet.{u', w} G) : Set M.obj.obj.V :=
   {x | ∀ g : G, M.obj.obj.ρ g x = x}
 
 /-- **A morphism out of the one-point `G`-set is a fixed point.** -/
-def ContinuousGSet.homFinitePointEquiv (M : (ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
-    (ContinuousGSet.finitePoint.{w, u'} G ⟶ M) ≃ ContinuousGSet.fixedPoints M.obj where
-  toFun f := ⟨f.hom.hom.hom.hom (ContinuousGSet.finitePointPt G), fun g ↦
-    (ConcreteCategory.congr_hom (f.hom.hom.hom.comm g) (ContinuousGSet.finitePointPt G)).symm⟩
+def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.homFinitePointEquiv (M : (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
+    (Stacks.AlgebraicGeometry.ContinuousGSet.finitePoint.{w, u'} G ⟶ M) ≃ Stacks.AlgebraicGeometry.ContinuousGSet.fixedPoints M.obj where
+  toFun f := ⟨f.hom.hom.hom.hom (Stacks.AlgebraicGeometry.ContinuousGSet.finitePointPt G), fun g ↦
+    (ConcreteCategory.congr_hom (f.hom.hom.hom.comm g) (Stacks.AlgebraicGeometry.ContinuousGSet.finitePointPt G)).symm⟩
   invFun x := ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk
     { hom := TypeCat.ofHom fun _ ↦ x.val
       comm := fun g ↦ by
@@ -195,11 +195,11 @@ def ContinuousGSet.homFinitePointEquiv (M : (ContinuousGSet.isFinite.{u', w} G).
   right_inv x := rfl
 
 /-- The bijection `ContinuousGSet.homFinitePointEquiv` is natural in the `G`-set. -/
-theorem ContinuousGSet.homFinitePointEquiv_naturality
-    {M M' : (ContinuousGSet.isFinite.{u', w} G).FullSubcategory}
-    (f : ContinuousGSet.finitePoint.{w, u'} G ⟶ M) (h : M ⟶ M') :
-    (ContinuousGSet.homFinitePointEquiv M' (f ≫ h)).val =
-      h.hom.hom.hom.hom (ContinuousGSet.homFinitePointEquiv M f).val :=
+theorem _root_.Stacks.AlgebraicGeometry.ContinuousGSet.homFinitePointEquiv_naturality
+    {M M' : (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory}
+    (f : Stacks.AlgebraicGeometry.ContinuousGSet.finitePoint.{w, u'} G ⟶ M) (h : M ⟶ M') :
+    (Stacks.AlgebraicGeometry.ContinuousGSet.homFinitePointEquiv M' (f ≫ h)).val =
+      h.hom.hom.hom.hom (Stacks.AlgebraicGeometry.ContinuousGSet.homFinitePointEquiv M f).val :=
   rfl
 
 end PointGSet
@@ -211,9 +211,9 @@ namespace CategoryTheory
 variable (G : Type u') [Group G] [TopologicalSpace G]
 
 /-- **The invariants of a finite discrete `G`-module**, as a functor to abelian groups. -/
-def ContinuousGAddCommGrp.finiteInvariants :
-    (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory ⥤ AddCommGrpCat.{w} where
-  obj M := AddCommGrpCat.of M.obj.obj.obj.addInvariants
+def _root_.Stacks.CategoryTheory.ContinuousGAddCommGrp.finiteInvariants :
+    (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory ⥤ AddCommGrpCat.{w} where
+  obj M := AddCommGrpCat.of (_root_.Stacks.CategoryTheory.Action.addInvariants M.obj.obj.obj)
   map f := AddCommGrpCat.ofHom
     { toFun := fun x ↦ ⟨f.hom.hom.hom.hom x.val, fun g ↦
         (ConcreteCategory.congr_hom (f.hom.hom.hom.comm g) x.val).symm.trans
@@ -310,11 +310,11 @@ is the one of `Stacks.ConstantSheaf.finiteLocallyConstantAbelianEquivalenceOfSet
 and the sections are taken over a terminal object `T` of the site. -/
 def finiteLocallyConstantAbelianSectionsIsoInvariants :
     (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor ⋙
-        ContinuousGAddCommGrp.finiteInvariants G ≅
+        CategoryTheory.ContinuousGAddCommGrp.finiteInvariants G ≅
       finiteLocallyConstantAbelianSections J (T := T) :=
   haveI : HasBinaryBiproducts (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory :=
     HasBinaryBiproducts.of_hasBinaryProducts
-  natIsoOfForgetAddCommGrpCat <| Iso.symm <| NatIso.ofComponents
+  CategoryTheory.natIsoOfForgetAddCommGrpCat <| Iso.symm <| NatIso.ofComponents
     (fun F ↦ (sectionsEquivFixedPoints J hT G e F).toIso) (fun {F F'} f ↦ by
       ext s
       exact Subtype.ext (sectionsEquivFixedPoints_naturality J hT G e f s))

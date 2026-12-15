@@ -65,15 +65,17 @@ is assumed about `X` beyond being an algebraic space.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **Finite type of the chart restriction on the chart's scheme gives finite type of the chart
@@ -86,9 +88,9 @@ and `AlgebraicGeometry.Space.chartSchemeModule` is the image of
 counit identifies the two. -/
 theorem isFiniteTypeOnSite_chartSmallEtaleRestriction_of_isFiniteType_chartSchemeModule
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj)
     (hft : SheafOfModules.IsFiniteType (chartSchemeModule B S hS X M hM V)) :
-    (chartSmallEtaleRestriction B S hS X M V).IsFiniteTypeOnSite :=
+    (SheafOfModules.IsFiniteTypeOnSite (chartSmallEtaleRestriction B S hS X M V)) :=
   Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
     ((ObjectProperty.ι _).mapIso
       ((representedQuasicoherentSchemeEquivalence B S hS
@@ -107,7 +109,7 @@ This is the converse of `AlgebraicGeometry.Space.isFiniteTypeOnCharts_of_isFinit
 at one surjective chart, and the étale-locality of finite type that Stacks 084Q appeals to. -/
 theorem isFiniteTypeOnSite_of_isFiniteType_chartSchemeModule_of_isSurjective
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj)
     (hsurj : IsSurjective B S hS V.obj.hom)
     (hft : SheafOfModules.IsFiniteType (chartSchemeModule B S hS X M hM V)) :
     SheafOfModules.IsFiniteTypeOnSite M :=
@@ -119,3 +121,4 @@ theorem isFiniteTypeOnSite_of_isFiniteType_chartSchemeModule_of_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

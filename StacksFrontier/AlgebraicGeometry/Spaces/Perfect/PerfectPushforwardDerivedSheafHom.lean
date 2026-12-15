@@ -51,6 +51,7 @@ right derived functor of the pushforward of modules, as in Stacks 0DKJ.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -64,17 +65,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat pointTopology isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_* RSheafHom(E, 𝒢^•) ≅ Rf_*(E^∨ ⊗^L 𝒢^•)` for a perfect `E`**: the direct image of the
 identification `RSheafHom(E, 𝒢^•) ≅ E^∨ ⊗^L 𝒢^•` of Stacks 08JJ. -/
@@ -95,7 +97,7 @@ quasi-separated.  Let `E` be a perfect object of `D(𝒪_X)` and `𝒢^•` a bo
 complex of coherent `𝒪_X`-modules, flat over `Y`, with support proper over `Y`.  Then
 `K = Rf_* RSheafHom(E, 𝒢^•)` is a perfect object of `D(𝒪_Y)`. -/
 theorem isPerfect_derivedModulePushforward_smallEtaleDerivedSheafHom
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -114,3 +116,4 @@ theorem isPerfect_derivedModulePushforward_smallEtaleDerivedSheafHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

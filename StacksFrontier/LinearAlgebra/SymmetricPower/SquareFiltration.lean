@@ -33,6 +33,7 @@ kernel of `μ_f`, with no hypothesis on `2`.
   cokernel is projective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -335,3 +336,4 @@ theorem ιOne_bijective : Function.Bijective (ιOne S N) :=
 end SymPow
 
 end
+end Stacks

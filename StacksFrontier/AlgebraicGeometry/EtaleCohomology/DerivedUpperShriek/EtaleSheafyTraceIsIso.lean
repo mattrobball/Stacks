@@ -55,8 +55,8 @@ unit of the étale adjunction is read off the one of the constant ringed topoi b
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -97,16 +97,16 @@ theorem isIso_etaleDerivedTensor_map_unit_app_extensionByZero
     exact IsIso.of_isIso_comp_right _
       ((etaleModuleDerivedInverseImageAdj.{u, r} Λ j).counit.app
         ((etaleModuleDerivedInverseImage.{u, r} Λ j).obj N))
-  have hP := extensionProjectionMapApp_naturality_left (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
+  have hP := CategoryTheory.extensionProjectionMapApp_naturality_left (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
     (etaleDerivedTensor.{u, r} Λ X) (etaleDerivedTensor.{u, r} Λ U)
     (etaleDerivedInverseImageTensorIso.{u, r} Λ j)
     ((etaleModuleDerivedInverseImageAdj.{u, r} Λ j).unit.app N) Z
-  have h₁ : IsIso (extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
+  have h₁ : IsIso (CategoryTheory.extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
       (etaleDerivedTensor.{u, r} Λ X) (etaleDerivedTensor.{u, r} Λ U)
       (etaleDerivedInverseImageTensorIso.{u, r} Λ j)
       ((𝟭 (DerivedCategory (EtaleModules.{u, r} Λ X))).obj N) Z) :=
     isIso_etaleDerivedProjectionMap_app_app.{u, r} Λ j N Z
-  have h₂ : IsIso (extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
+  have h₂ : IsIso (CategoryTheory.extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
       (etaleDerivedTensor.{u, r} Λ X) (etaleDerivedTensor.{u, r} Λ U)
       (etaleDerivedInverseImageTensorIso.{u, r} Λ j)
       ((etaleModuleDerivedInverseImage.{u, r} Λ j ⋙
@@ -154,7 +154,7 @@ theorem isIso_etaleDerivedTensor_map_unit_comp_relativeCupProduct
           ((etaleDerivedEquivalence.{u, r} Λ Y).functor.obj M) ≫
         (etaleRingedDerivedPushforward.{u, r} Λ g).map
           ((etaleRingedDerivedPullbackIso.{u, r} Λ g).hom.app M) :=
-    Adjunction.map_transportedUnit_comp _ _ _ _ _ M
+    CategoryTheory.Adjunction.map_transportedUnit_comp _ _ _ _ _ M
   rw [hX, Functor.map_comp, NatTrans.comp_app, Category.assoc]
   have hcup : ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
         (etaleRingedSite.{u, r} Λ Y).O).map ((etaleRingedDerivedPushforward.{u, r} Λ g).map
@@ -207,7 +207,7 @@ end CupProduct
 
 section SheafyTrace
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   [(derivedLowerShriekUnbounded.{u, r} f j Λ).IsLeftAdjoint]
 
 /-- **The proof of [Stacks, Tag 0GLC], given [Stacks, Tag 0GL5].** If the map

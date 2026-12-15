@@ -43,40 +43,42 @@ generic fibre.
 * [Stacks Project, Tag 054W](https://stacks.math.columbia.edu/tag/054W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `g` is flat over an open `U`, then a specialization `y ⤳ g x` inside `U` lifts to a
 specialization `x' ⤳ x` with `g x' = y`. -/
-theorem exists_specializes_of_flat_resLE {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
-    [Flat (g.resLE U (g ⁻¹ᵁ U) le_rfl)] {x : X} {y : Y} (hy : y ∈ U) (hx : g x ∈ U)
+theorem exists_specializes_of_flat_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
+    [AlgebraicGeometry.Flat (g.resLE U (g ⁻¹ᵁ U) le_rfl)] {x : X} {y : Y} (hy : y ∈ U) (hx : g x ∈ U)
     (h : y ⤳ g x) : ∃ x' : X, g x' = y ∧ x' ⤳ x := by
   let gU := g.resLE U (g ⁻¹ᵁ U) le_rfl
-  have : Flat gU := ‹_›
+  have : AlgebraicGeometry.Flat gU := ‹_›
   let xU : (g ⁻¹ᵁ U).toScheme := ⟨x, hx⟩
   let ηU : U.toScheme := ⟨y, hy⟩
   have hres (a : (g ⁻¹ᵁ U).toScheme) : (gU a).val = g a.val := by
-    simpa [gU] using Scheme.Hom.coe_resLE_apply (f := g) (e := le_rfl) a
+    simpa [gU] using AlgebraicGeometry.Scheme.Hom.coe_resLE_apply (f := g) (e := le_rfl) a
   have hspecU : ηU ⤳ gU xU := (subtype_specializes_iff _ _).2 (by rwa [hres])
-  obtain ⟨xgenU, hgenSpec, hgenMap⟩ := Flat.generalizingMap gU hspecU
+  obtain ⟨xgenU, hgenSpec, hgenMap⟩ := AlgebraicGeometry.Flat.generalizingMap gU hspecU
   exact ⟨xgenU.val, (hres xgenU).symm.trans (congrArg Subtype.val hgenMap),
     (subtype_specializes_iff xgenU xU).1 hgenSpec⟩
 
 /-- Let `f : X ⟶ Y` be a finite type morphism with `Y` irreducible with generic point `η`.
 Over some nonempty open subset of `Y`, every point of `X` specializes from a point over `η`. -/
 theorem exists_open_forall_exists_specializes_generic_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ ∀ x : X, f x ∈ V → ∃ x' : X, f x' = η ∧ x' ⤳ x := by
   let Y₀ := Y.nilradical.subscheme
   let r : Y₀ ⟶ Y := Y.nilradical.subschemeι
-  let X₀ := pullback f r
+  let X₀ := Limits.pullback f r
   let p : X₀ ⟶ X := pullback.fst f r
   let g : X₀ ⟶ Y₀ := pullback.snd f r
   have hr : IsHomeomorph r :=
@@ -85,8 +87,8 @@ theorem exists_open_forall_exists_specializes_generic_fiber
   have hpull : IsPullback p g f r := IsPullback.of_hasPullback f r
   have hp : IsHomeomorph p :=
     (inferInstance : UniversalHomeomorphism r).universally_isHomeomorph _ _ _ hpull
-  have _ : IsReduced Y₀ := by
-    simpa only [Y₀, ← Scheme.IdealSheafData.vanishingIdeal_top] using
+  have _ : AlgebraicGeometry.IsReduced Y₀ := by
+    simpa only [Y₀, ← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := Y) ⊤
   let F : X₀.Modules := SheafOfModules.unit X₀.ringCatSheaf
   have _ : F.IsQuasicoherent :=
@@ -115,8 +117,8 @@ irreducible with generic point `η`. If the subsets `Z i` cover the generic fibr
 some nonempty open subset of `Y` the closures in `X` of their images cover every fibre. -/
 @[stacks 054Y]
 theorem exists_open_fiber_covered_by_closures
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     {ι : Type v}
     (Z : ι → Set (f.fiber η))
@@ -127,18 +129,18 @@ theorem exists_open_fiber_covered_by_closures
   obtain ⟨V, hVopen, hVne, hV⟩ := exists_open_forall_exists_specializes_generic_fiber f η hη
   refine ⟨V, hVopen, hVne, fun y hy x => ?_⟩
   have hfx : f (f.fiberι y x) = y := by
-    simpa using congrArg (fun k : f.fiber y ⟶ Y => k x) (Scheme.Hom.fiber_fac f y)
+    simpa using congrArg (fun k : f.fiber y ⟶ Y => k x) (AlgebraicGeometry.Scheme.Hom.fiber_fac f y)
   obtain ⟨x', hx', hspec⟩ := hV (f.fiberι y x) (by rwa [hfx])
   obtain ⟨aη, haη⟩ : x' ∈ Set.range (f.fiberι η) := by
-    rwa [Scheme.Hom.range_fiberι]
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι]
   obtain ⟨i, hi⟩ := hcover aη
   exact ⟨i, hspec.mem_closed isClosed_closure (subset_closure ⟨aη, hi, haη⟩)⟩
 
 /-- If the fibre of a finite type morphism over a generic point `η` of `Y` is empty, then the
 fibres over some nonempty open subset of `Y` are all empty. -/
 theorem exists_open_isEmpty_fiber_of_isEmpty_generic_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ) (hempty : IsEmpty (f.fiber η)) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, IsEmpty (f.fiber y) := by
   obtain ⟨V, hVopen, hVne, hV⟩ :=
@@ -152,8 +154,8 @@ irreducible with generic point `η`. If the fibre over `η` is empty, then the b
 to some nonempty open subset `V` of `Y` is empty, that is, `f ⁻¹ᵁ V = ⊥`. -/
 @[stacks 054W]
 theorem exists_open_preimage_eq_bot_of_isEmpty_generic_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ) (hempty : IsEmpty (f.fiber η)) :
     ∃ V : Y.Opens, Nonempty V ∧ f ⁻¹ᵁ V = ⊥ := by
   obtain ⟨V, hVopen, hVne, hV⟩ :=
@@ -164,3 +166,4 @@ theorem exists_open_preimage_eq_bot_of_isEmpty_generic_fiber
 end AlgebraicGeometry
 
 end
+end Stacks

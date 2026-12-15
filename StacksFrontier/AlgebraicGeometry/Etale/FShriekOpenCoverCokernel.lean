@@ -53,13 +53,15 @@ that same cancellation.
 * [Stacks Project, Tag 0F6N](https://stacks.math.columbia.edu/tag/0F6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale.OpenCoverShriek
+open scoped _root_.AlgebraicGeometry
 
 section SeparatedCover
 
@@ -68,10 +70,10 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 /-- An open subscheme of `X` contained in an open which is affine is separated over `Y`: it is an
 open immersion, hence separated, over an affine open which is itself separated over `Y`. -/
 public theorem isSeparated_openSchemeι_comp_of_le {V W : (B.inclusion.obj X).Opens} (h : V ≤ W)
-    (hW : IsAffineOpen W) :
-    IsSeparated (B.inclusion.map (openSchemeι B V ≫ f)) := by
-  have : IsSeparated (B.inclusion.map (openSchemeι B W ≫ f)) := isSeparated_compCover B f W hW
-  have : IsSeparated (B.inclusion.map (openSchemeLE B h)) := IsSeparated.isSeparated_of_mono _
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
+    AlgebraicGeometry.IsSeparated (B.inclusion.map (openSchemeι B V ≫ f)) := by
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (openSchemeι B W ≫ f)) := isSeparated_compCover B f W hW
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (openSchemeLE B h)) := AlgebraicGeometry.IsSeparated.isSeparated_of_mono _
   have he : openSchemeLE B h ≫ openSchemeι B W ≫ f = openSchemeι B V ≫ f := by
     rw [← Category.assoc, openSchemeLE_ι]
   rw [← he]
@@ -85,9 +87,9 @@ public theorem coverOpen_le {n : ℕ} (t : Fin n → I) (k : Fin n) :
   iInf_le _ k
 
 /-- Along a covering by affine opens every restriction `f_{i₀…i_p}` is separated. -/
-public theorem isSeparated_coverOpen (hU : ∀ i, IsAffineOpen (U i)) {n : ℕ}
+public theorem isSeparated_coverOpen (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) {n : ℕ}
     (t : Fin (n + 1) → I) :
-    IsSeparated (B.inclusion.map (openSchemeι B (coverOpen B U t) ≫ f)) :=
+    AlgebraicGeometry.IsSeparated (B.inclusion.map (openSchemeι B (coverOpen B U t) ≫ f)) :=
   isSeparated_openSchemeι_comp_of_le B f (coverOpen_le B U t 0) (hU (t 0))
 
 /-- **Stacks 0F5I.** A locally quasi-finite morphism `f : X ⟶ Y` admits an open covering
@@ -96,13 +98,13 @@ covering of `X` by its affine opens is one. -/
 @[stacks 0F5I "the covering with every restriction separated, by affine opens"]
 public theorem exists_isSeparated_openCover :
     ∃ (J : Type (max (u + 1) v)) (V : J → (B.inclusion.obj X).Opens),
-      (⨆ j, V j) = ⊤ ∧ (∀ j, IsAffineOpen (V j)) ∧
+      (⨆ j, V j) = ⊤ ∧ (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
         ∀ {n : ℕ} (t : Fin (n + 1) → J),
-          IsSeparated (B.inclusion.map (openSchemeι B (coverOpen B V t) ≫ f)) := by
+          AlgebraicGeometry.IsSeparated (B.inclusion.map (openSchemeι B (coverOpen B V t) ≫ f)) := by
   refine ⟨ULift.{max (u + 1) v} (B.inclusion.obj X).affineOpens, fun j => j.down, ?_,
     fun j => j.down.property, ?_⟩
   · rw [iSup_ulift]
-    exact iSup_affineOpens_eq_top _
+    exact AlgebraicGeometry.iSup_affineOpens_eq_top _
   · exact fun t => isSeparated_coverOpen B f _ (fun j => j.down.property) t
 
 end SeparatedCover
@@ -110,7 +112,7 @@ end SeparatedCover
 section Terms
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
 
 /-- **Stacks 0F5I.** Along a covering by affine opens the term of the Čech complex at a tuple of
@@ -118,7 +120,7 @@ indices is the proper-support direct image of Section 0F4W: the restriction `f_{
 separated, so the two models of the direct image with compact support agree on it by
 Stacks 0F6N. -/
 @[stacks 0F5I "each term is the construction of Section 0F4W, the restrictions being separated"]
-public def cechFamilyIsoProperSupport (hU : ∀ i, IsAffineOpen (U i)) {n : ℕ}
+public def cechFamilyIsoProperSupport (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) {n : ℕ}
     (t : Fin (n + 1) → I) :
     cechFamily.{u, v} B f U (n + 1) t ≅
       openRestriction.{u, v} B (openSchemeι B (coverOpen B U t)) ⋙
@@ -131,7 +133,7 @@ end Terms
 section Cokernel
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
 
 /-- The differentials of the Čech complex of an abelian sheaf are the components of the
@@ -217,3 +219,4 @@ end Cokernel
 end AlgebraicGeometry.SmallEtale.OpenCoverShriek
 
 end
+end Stacks

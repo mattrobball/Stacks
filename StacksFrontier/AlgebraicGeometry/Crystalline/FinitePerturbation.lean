@@ -131,6 +131,7 @@ the last of which is the contraction identity read at `ι' x` once the first two
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -927,3 +928,4 @@ end FinitePerturbation
 end Crystalline
 
 end
+end Stacks

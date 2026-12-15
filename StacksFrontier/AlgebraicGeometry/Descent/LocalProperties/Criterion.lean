@@ -55,28 +55,30 @@ affine schemes the two agree.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of schemes invariant under isomorphism is Zariski local as soon as it
 passes to open subschemes and can be read off any open cover by open subschemes. -/
-theorem isLocal_zariskiPrecoverage_of_openCover (P : ObjectProperty Scheme.{u})
+theorem isLocal_zariskiPrecoverage_of_openCover (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
     [ObjectProperty.IsClosedUnderIsomorphisms P]
-    (hOpen : ∀ {X : Scheme.{u}} (U : X.Opens), P X → P U.toScheme)
-    (hCover : ∀ {X : Scheme.{u}} (U : X → X.Opens), IsOpenCover U →
+    (hOpen : ∀ {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens), P X → P U.toScheme)
+    (hCover : ∀ {X : AlgebraicGeometry.Scheme.{u}} (U : X → X.Opens), IsOpenCover U →
       (∀ x, P (U x).toScheme) → P X) :
-    ObjectProperty.IsLocal P Scheme.zariskiPrecoverage := by
+    ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage := by
   refine ObjectProperty.IsLocal.mk_of_zeroHypercover fun X 𝒰 => ?_
   have hdata : (∀ x : X, ∃ i, x ∈ Set.range (𝒰.f i).base) ∧
-      ∀ i, IsOpenImmersion (𝒰.f i) := by
-    simpa [Scheme.zariskiPrecoverage] using 𝒰.mem₀
+      ∀ i, AlgebraicGeometry.IsOpenImmersion (𝒰.f i) := by
+    simpa [AlgebraicGeometry.Scheme.zariskiPrecoverage] using 𝒰.mem₀
   let V : 𝒰.I₀ → X.Opens := fun i => (𝒰.f i).opensRange
   have he (i : 𝒰.I₀) : 𝒰.X i ≅ (V i).toScheme :=
-    have : IsOpenImmersion (𝒰.f i) := hdata.2 i
-    IsOpenImmersion.isoOfRangeEq (𝒰.f i) (V i).ι (by simp [V])
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f i) := hdata.2 i
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (𝒰.f i) (V i).ι (by simp [V])
   let j : X → 𝒰.I₀ := fun x => Classical.choose (hdata.1 x)
   exact ⟨fun hX i => ObjectProperty.IsClosedUnderIsomorphisms.of_iso (he i).symm
       (hOpen (V i) hX),
@@ -86,25 +88,25 @@ theorem isLocal_zariskiPrecoverage_of_openCover (P : ObjectProperty Scheme.{u})
       fun x => ObjectProperty.IsClosedUnderIsomorphisms.of_iso (he (j x)) (hU (j x))⟩
 
 /-- A Zariski-local property of schemes passes to an open subscheme. -/
-private lemma objectProperty_of_isOpenImmersion (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    {V X : Scheme.{u}} (i : V ⟶ X) (hi : IsOpenImmersion i) (hX : P X) : P V := by
+private lemma objectProperty_of_isOpenImmersion (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    {V X : AlgebraicGeometry.Scheme.{u}} (i : V ⟶ X) (hi : AlgebraicGeometry.IsOpenImmersion i) (hX : P X) : P V := by
   have := hi
   exact (ObjectProperty.iff_of_zeroHypercover (X.affineCover.add i)).mp hX none
 
 /-- A Zariski-local property of schemes holds for an affine scheme covered by the open
 images of a family of morphisms from affine schemes along which it descends. -/
-private lemma objectProperty_of_affine_covering_family (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (M : MorphismProperty Scheme.{u}) [M.IsStableUnderBaseChange]
-    (hOpen : ∀ {V U : Scheme.{u}} (f : V ⟶ U), M f → UniversallyOpen f)
-    (hDesc : ∀ {V U : Scheme.{u}} [IsAffine V] [IsAffine U] (f : V ⟶ U),
-      M f → Surjective f → P V → P U)
-    {U : Scheme.{u}} [IsAffine U] {ι : Type*} {V : ι → Scheme.{u}}
-    (hAffine : ∀ i, IsAffine (V i))
+private lemma objectProperty_of_affine_covering_family (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (M : MorphismProperty AlgebraicGeometry.Scheme.{u}) [M.IsStableUnderBaseChange]
+    (hOpen : ∀ {V U : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U), M f → AlgebraicGeometry.UniversallyOpen f)
+    (hDesc : ∀ {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] (f : V ⟶ U),
+      M f → AlgebraicGeometry.Surjective f → P V → P U)
+    {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] {ι : Type*} {V : ι → AlgebraicGeometry.Scheme.{u}}
+    (hAffine : ∀ i, AlgebraicGeometry.IsAffine (V i))
     (f : ∀ i, V i ⟶ U) (hM : ∀ i, M (f i)) (hV : ∀ i, P (V i))
     (hCover : ∀ x : U, ∃ i y, f i y = x) : P U := by
-  have instOpen (i : ι) : UniversallyOpen (f i) := hOpen (f i) (hM i)
+  have instOpen (i : ι) : AlgebraicGeometry.UniversallyOpen (f i) := hOpen (f i) (hM i)
   let O (i : ι) : U.Opens := ⟨Set.range (f i), (f i).isOpenMap.isOpen_range⟩
   have hO : IsOpenCover O :=
     TopologicalSpace.IsOpenCover.mk (top_le_iff.mp fun x _ => Opens.mem_iSup.mpr (hCover x))
@@ -112,44 +114,44 @@ private lemma objectProperty_of_affine_covering_family (P : ObjectProperty Schem
   refine (ObjectProperty.iff_of_zeroHypercover 𝒪).2 fun i => ?_
   refine (ObjectProperty.iff_of_zeroHypercover ((𝒪.X i).affineCover)).2 fun j => ?_
   let a : (𝒪.X i).affineCover.X j ⟶ U := (𝒪.X i).affineCover.f j ≫ 𝒪.f i
-  have hsurj : Surjective (pullback.fst a (f i)) := by
+  have hsurj : AlgebraicGeometry.Surjective (pullback.fst a (f i)) := by
     refine ⟨fun w => ?_⟩
     obtain ⟨v, hv⟩ : a w ∈ Set.range (f i) := ((𝒪.X i).affineCover.f j w).property
     obtain ⟨z, hzW, -⟩ :=
-      Scheme.Pullback.exists_preimage_pullback (f := a) (g := f i) w v hv.symm
+      AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := a) (g := f i) w v hv.symm
     exact ⟨z, hzW⟩
-  have : IsAffine (V i) := hAffine i
-  have : IsAffineHom a := isAffineHom_of_isAffine a
+  have : AlgebraicGeometry.IsAffine (V i) := hAffine i
+  have : AlgebraicGeometry.IsAffineHom a := AlgebraicGeometry.isAffineHom_of_isAffine a
   exact hDesc (pullback.fst a (f i)) (MorphismProperty.pullback_fst a (f i) (hM i)) hsurj
     (objectProperty_of_isOpenImmersion P (pullback.snd a (f i)) inferInstance (hV i))
 
 /-- The ascent half of the criterion: a Zariski-local property of schemes which ascends
 along morphisms of affine schemes in `M` ascends along every morphism in `M`. -/
-private lemma objectProperty_of_morphismProperty (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (M : MorphismProperty Scheme.{u}) [M.IsStableUnderBaseChange]
-    [IsZariskiLocalAtSource M]
-    (hAsc : ∀ {V U : Scheme.{u}} [IsAffine V] [IsAffine U] (f : V ⟶ U),
+private lemma objectProperty_of_morphismProperty (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (M : MorphismProperty AlgebraicGeometry.Scheme.{u}) [M.IsStableUnderBaseChange]
+    [AlgebraicGeometry.IsZariskiLocalAtSource M]
+    (hAsc : ∀ {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] (f : V ⟶ U),
       M f → P U → P V)
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (hMf : M f) (hX : P X) : P Y := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (hMf : M f) (hX : P X) : P Y := by
   let 𝒰 := X.affineCover
   refine ObjectProperty.of_zeroHypercover (𝒰.pullback₁ f) fun i => ?_
-  have : IsAffine (𝒰.X i) := Scheme.isAffine_affineCover X i
+  have : AlgebraicGeometry.IsAffine (𝒰.X i) := AlgebraicGeometry.Scheme.isAffine_affineCover X i
   let Z := pullback f (𝒰.f i)
   refine ObjectProperty.of_zeroHypercover Z.affineCover fun j => ?_
-  exact hAsc _ (IsZariskiLocalAtSource.comp (MorphismProperty.pullback_snd f (𝒰.f i) hMf)
+  exact hAsc _ (AlgebraicGeometry.IsZariskiLocalAtSource.comp (MorphismProperty.pullback_snd f (𝒰.f i) hMf)
     (Z.affineCover.f j)) ((ObjectProperty.iff_of_zeroHypercover 𝒰).mp hX i)
 
 /-- The descent half of the criterion: a Zariski-local property of schemes which descends
 along surjective morphisms of affine schemes in `M` descends from any `M`-cover. -/
-private lemma objectProperty_of_cover (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (M : MorphismProperty Scheme.{u}) [M.IsStableUnderBaseChange]
-    [IsZariskiLocalAtSource M]
-    (hOpen : ∀ {V U : Scheme.{u}} (f : V ⟶ U), M f → UniversallyOpen f)
-    (hDesc : ∀ {V U : Scheme.{u}} [IsAffine V] [IsAffine U] (f : V ⟶ U),
-      M f → Surjective f → P V → P U)
-    {X : Scheme.{u}} (E : X.Cover (Scheme.precoverage M))
+private lemma objectProperty_of_cover (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (M : MorphismProperty AlgebraicGeometry.Scheme.{u}) [M.IsStableUnderBaseChange]
+    [AlgebraicGeometry.IsZariskiLocalAtSource M]
+    (hOpen : ∀ {V U : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U), M f → AlgebraicGeometry.UniversallyOpen f)
+    (hDesc : ∀ {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] (f : V ⟶ U),
+      M f → AlgebraicGeometry.Surjective f → P V → P U)
+    {X : AlgebraicGeometry.Scheme.{u}} (E : X.Cover (AlgebraicGeometry.Scheme.precoverage M))
     (hPX : ∀ i, P (E.X i)) : P X := by
   let 𝒰 := X.affineCover
   refine ObjectProperty.of_zeroHypercover 𝒰 fun a => ?_
@@ -163,84 +165,84 @@ private lemma objectProperty_of_cover (P : ObjectProperty Scheme.{u})
         (MorphismProperty.pullback_snd _ _ inferInstance) (hPX p.1))
   have hM (p : Σ i, (A i).I₀) : M (g p) := by
     have hMi : M (E'.f p.1) := MorphismProperty.pullback_fst _ _ (E.map_prop p.1)
-    exact IsZariskiLocalAtSource.comp hMi ((A p.1).f p.2)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp hMi ((A p.1).f p.2)
   have hCover (x : 𝒰.X a) : ∃ p w, g p w = x := by
-    obtain ⟨i, z, hz⟩ := Scheme.Cover.exists_eq E' x
+    obtain ⟨i, z, hz⟩ := AlgebraicGeometry.Scheme.Cover.exists_eq E' x
     obtain ⟨j, w, hw⟩ := (E'.X i).affineCover.exists_eq z
     exact ⟨⟨i, j⟩, w, show E'.f i ((A i).f j w) = x by rw [hw, hz]⟩
   exact objectProperty_of_affine_covering_family P M hOpen hDesc (U := 𝒰.X a)
     (ι := Σ i, (A i).I₀) (V := V)
-    (fun p => Scheme.isAffine_affineCover (E'.X p.1) p.2) g hM hV hCover
+    (fun p => AlgebraicGeometry.Scheme.isAffine_affineCover (E'.X p.1) p.2) g hM hV hCover
 
 /-- A Zariski-local property of schemes is local for the precoverage of a class `M` of
 morphisms which is stable under base change, Zariski local at the source and universally
 open, provided it ascends along morphisms of affine schemes in `M` and descends along the
 surjective ones. -/
-private theorem isLocal_precoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (M : MorphismProperty Scheme.{u}) [M.IsStableUnderBaseChange]
-    [IsZariskiLocalAtSource M]
-    (hOpen : ∀ {V U : Scheme.{u}} (f : V ⟶ U), M f → UniversallyOpen f)
-    (hAsc : ∀ {V U : Scheme.{u}} [IsAffine V] [IsAffine U] (f : V ⟶ U),
+private theorem isLocal_precoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (M : MorphismProperty AlgebraicGeometry.Scheme.{u}) [M.IsStableUnderBaseChange]
+    [AlgebraicGeometry.IsZariskiLocalAtSource M]
+    (hOpen : ∀ {V U : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U), M f → AlgebraicGeometry.UniversallyOpen f)
+    (hAsc : ∀ {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] (f : V ⟶ U),
       M f → P U → P V)
-    (hDesc : ∀ {V U : Scheme.{u}} [IsAffine V] [IsAffine U] (f : V ⟶ U),
-      M f → Surjective f → P V → P U) :
-    ObjectProperty.IsLocal P (Scheme.precoverage M) where
+    (hDesc : ∀ {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] (f : V ⟶ U),
+      M f → AlgebraicGeometry.Surjective f → P V → P U) :
+    ObjectProperty.IsLocal P (AlgebraicGeometry.Scheme.precoverage M) where
   of_iso := ObjectProperty.IsClosedUnderIsomorphisms.of_iso
   component {X R} hR {Y} f hf hX :=
     objectProperty_of_morphismProperty P M hAsc f (hR.2 hf) hX
   of_presieve {X R} hR h := by
     obtain ⟨E, rfl⟩ :=
-      (Precoverage.mem_iff_exists_zeroHypercover (J := Scheme.precoverage M)).mp hR
+      (Precoverage.mem_iff_exists_zeroHypercover (J := AlgebraicGeometry.Scheme.precoverage M)).mp hR
     exact objectProperty_of_cover P M hOpen hDesc E fun i => h (E.presieve₀_f i)
 
 /-- The range of an open subscheme followed by a morphism is the image of the open. -/
-lemma range_ι_comp {X Y : Scheme.{u}} (U : X.Opens) (f : X ⟶ Y) :
+lemma range_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (f : X ⟶ Y) :
     Set.range (U.ι ≫ f) = f '' (U : Set X) := by
   ext x
-  simp only [Scheme.Hom.comp_apply, Set.mem_range, Set.mem_image, SetLike.mem_coe]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, Set.mem_range, Set.mem_image, SetLike.mem_coe]
   exact ⟨fun ⟨y, hy⟩ => ⟨y.val, y.property, hy⟩, fun ⟨y, hy, hyx⟩ => ⟨⟨y, hy⟩, by simpa using hyx⟩⟩
 
 /-- **Stacks Project, Tag 0349.** A Zariski-local property of schemes which ascends along
 flat morphisms of affine schemes and descends along the surjective ones is fpqc local. -/
 @[stacks 0349 "fpqc case"]
-theorem isLocal_fpqcPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (ascends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Flat f → P S → P X)
-    (descends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Flat f → Surjective f → P X → P S) :
-    ObjectProperty.IsLocal P Scheme.fpqcPrecoverage where
+theorem isLocal_fpqcPrecoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (ascends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Flat f → P S → P X)
+    (descends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Flat f → AlgebraicGeometry.Surjective f → P X → P S) :
+    ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.fpqcPrecoverage where
   of_iso := ObjectProperty.IsClosedUnderIsomorphisms.of_iso
   component {X R} hR {Y} f hf hX :=
-    have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat) (Q := RingHom.Flat)
-    objectProperty_of_morphismProperty P @Flat ascends f (hR.2.2 hf) hX
+    have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat) (Q := RingHom.Flat)
+    objectProperty_of_morphismProperty P @AlgebraicGeometry.Flat ascends f (hR.2.2 hf) hX
   of_presieve {X R} hR h := by
     obtain ⟨E, rfl⟩ :=
-      (Precoverage.mem_iff_exists_zeroHypercover (J := Scheme.fpqcPrecoverage)).mp hR
-    let E : X.Cover Scheme.fpqcPrecoverage := E
-    have : QuasiCompactCover E.toPreZeroHypercover :=
-      Scheme.presieve₀_mem_qcPrecoverage_iff.mp hR.1
+      (Precoverage.mem_iff_exists_zeroHypercover (J := AlgebraicGeometry.Scheme.fpqcPrecoverage)).mp hR
+    let E : X.Cover AlgebraicGeometry.Scheme.fpqcPrecoverage := E
+    have : AlgebraicGeometry.QuasiCompactCover E.toPreZeroHypercover :=
+      AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hR.1
     let 𝒰 := X.affineCover
     refine ObjectProperty.of_zeroHypercover 𝒰 fun a => ?_
     let E' := Precoverage.ZeroHypercover.pullback₁ (𝒰.f a) E
-    have : IsAffine (𝒰.X a) := Scheme.isAffine_affineCover X a
+    have : AlgebraicGeometry.IsAffine (𝒰.X a) := AlgebraicGeometry.Scheme.isAffine_affineCover X a
     have : MorphismProperty.IsStableUnderBaseChangeAlong
-        (@Flat : MorphismProperty Scheme.{u}) (𝒰.f a) :=
+        (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝒰.f a) :=
       ⟨fun pb hg => MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
-    have : QuasiCompactCover E'.toPreZeroHypercover :=
-      inferInstanceAs (QuasiCompactCover ((E.toPreZeroHypercover).pullback₁ (𝒰.f a)))
+    have : AlgebraicGeometry.QuasiCompactCover E'.toPreZeroHypercover :=
+      inferInstanceAs (AlgebraicGeometry.QuasiCompactCover ((E.toPreZeroHypercover).pullback₁ (𝒰.f a)))
     have hCompact : IsCompact ((⊤ : Opens (𝒰.X a)) : Set (𝒰.X a)) := isCompact_univ
     obtain ⟨n, idx, Wopen, hWopen, hWcover⟩ :=
-      QuasiCompactCover.exists_isAffineOpen_of_isCompact E'.toPreZeroHypercover hCompact
-    let W (j : Fin n) : Scheme.{u} := (Wopen j).toScheme
+      AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact E'.toPreZeroHypercover hCompact
+    let W (j : Fin n) : AlgebraicGeometry.Scheme.{u} := (Wopen j).toScheme
     let g (j : Fin n) : W j ⟶ 𝒰.X a := (Wopen j).ι ≫ E'.f (idx j)
-    have instAff (j : Fin n) : IsAffine (W j) := hWopen j
+    have instAff (j : Fin n) : AlgebraicGeometry.IsAffine (W j) := hWopen j
     have hWP (j : Fin n) : P (W j) :=
       objectProperty_of_isOpenImmersion P (Wopen j).ι inferInstance
         (objectProperty_of_isOpenImmersion P (pullback.snd (𝒰.f a) (E.f (idx j)))
           (MorphismProperty.pullback_snd _ _ inferInstance) (h (E.presieve₀_f (idx j))))
-    have instFlat (j : Fin n) : Flat (g j) :=
+    have instFlat (j : Fin n) : AlgebraicGeometry.Flat (g j) :=
       MorphismProperty.comp_mem _ _ _ inferInstance
         (MorphismProperty.pullback_fst (𝒰.f a) (E.f (idx j)) (hR.2.2 (E.presieve₀_f (idx j))))
     have hRanges : (⋃ j, Set.range (g j)) = Set.univ := by
@@ -251,34 +253,34 @@ theorem isLocal_fpqcPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
         _ = (⊤ : Opens (𝒰.X a)) := hWcover
         _ = Set.univ := by simp
     exact descends (Sigma.desc g) inferInstance
-      (Surjective.sigmaDesc_of_union_range_eq_univ hRanges)
+      (AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hRanges)
       ((ObjectProperty.iff_of_zeroHypercover (AlgebraicGeometry.sigmaOpenCover W)).2 hWP)
 
 /-- **Stacks Project, Tag 0349.** A Zariski-local property of schemes which ascends along
 flat morphisms of finite presentation of affine schemes and descends along the surjective
 ones is fppf local. -/
 @[stacks 0349 "fppf case"]
-theorem isLocal_fppfPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (ascends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Flat f → FinitePresentation f → P S → P X)
-    (descends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Flat f → FinitePresentation f → Surjective f → P X → P S) :
-    ObjectProperty.IsLocal P Scheme.fppfPrecoverage := by
+theorem isLocal_fppfPrecoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (ascends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Flat f → FinitePresentation f → P S → P X)
+    (descends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Flat f → FinitePresentation f → AlgebraicGeometry.Surjective f → P X → P S) :
+    ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.fppfPrecoverage := by
   have : MorphismProperty.IsStableUnderBaseChange
-      ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) :=
+      ((@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
-      (P := @Flat) (Q := @LocallyOfFinitePresentation)
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat) (Q := RingHom.Flat)
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation)
+      (P := @AlgebraicGeometry.Flat) (Q := @AlgebraicGeometry.LocallyOfFinitePresentation)
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat) (Q := RingHom.Flat)
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     (Q := RingHom.FinitePresentation)
-  have : IsZariskiLocalAtSource
-      ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) :=
-    MorphismProperty.IsLocalAtSource.inf (@Flat) (@LocallyOfFinitePresentation)
-  refine isLocal_precoverage_of_affine P (@Flat ⊓ @LocallyOfFinitePresentation)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource
+      ((@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    MorphismProperty.IsLocalAtSource.inf (@AlgebraicGeometry.Flat) (@AlgebraicGeometry.LocallyOfFinitePresentation)
+  refine isLocal_precoverage_of_affine P (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)
     (fun f hf => ?_) (fun f hf hU => ?_) (fun f hf hsurj hV => ?_)
-  · have : Flat f := hf.1
-    have : LocallyOfFinitePresentation f := hf.2
+  · have : AlgebraicGeometry.Flat f := hf.1
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.2
     infer_instance
   · exact ascends f hf.1 ⟨hf.2, inferInstance, inferInstance⟩ hU
   · exact descends f hf.1 ⟨hf.2, inferInstance, inferInstance⟩ hsurj hV
@@ -286,44 +288,45 @@ theorem isLocal_fppfPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
 /-- **Stacks Project, Tag 0349.** A Zariski-local property of schemes which ascends along
 étale morphisms of affine schemes and descends along the surjective ones is étale local. -/
 @[stacks 0349 "étale case"]
-theorem isLocal_etalePrecoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (ascends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Etale f → P S → P X)
-    (descends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Etale f → Surjective f → P X → P S) :
-    ObjectProperty.IsLocal P Scheme.etalePrecoverage := by
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  exact isLocal_precoverage_of_affine P @Etale
-    (fun f hf => have : Etale f := hf; inferInstance) ascends descends
+theorem isLocal_etalePrecoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (ascends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Etale f → P S → P X)
+    (descends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Etale f → AlgebraicGeometry.Surjective f → P X → P S) :
+    ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  exact isLocal_precoverage_of_affine P @AlgebraicGeometry.Etale
+    (fun f hf => have : AlgebraicGeometry.Etale f := hf; inferInstance) ascends descends
 
 /-- **Stacks Project, Tag 0349.** A Zariski-local property of schemes which ascends along
 smooth morphisms of affine schemes and descends along the surjective ones is smooth
 local. -/
 @[stacks 0349 "smooth case"]
-theorem isLocal_smoothPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (ascends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Smooth f → P S → P X)
-    (descends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Smooth f → Surjective f → P X → P S) :
-    ObjectProperty.IsLocal P (Scheme.precoverage @Smooth) := by
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth) (Q := RingHom.Smooth)
-  exact isLocal_precoverage_of_affine P @Smooth
-    (fun f hf => have : Smooth f := hf; inferInstance) ascends descends
+theorem isLocal_smoothPrecoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (ascends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Smooth f → P S → P X)
+    (descends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      AlgebraicGeometry.Smooth f → AlgebraicGeometry.Surjective f → P X → P S) :
+    ObjectProperty.IsLocal P (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := by
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Smooth) (Q := RingHom.Smooth)
+  exact isLocal_precoverage_of_affine P @AlgebraicGeometry.Smooth
+    (fun f hf => have : AlgebraicGeometry.Smooth f := hf; inferInstance) ascends descends
 
 /-- **Stacks Project, Tag 0349.** A Zariski-local property of schemes which ascends along
 syntomic morphisms of affine schemes and descends along the surjective ones is syntomic
 local. -/
 @[stacks 0349 "syntomic case"]
-theorem isLocal_syntomicPrecoverage_of_affine (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P Scheme.zariskiPrecoverage]
-    (ascends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
+theorem isLocal_syntomicPrecoverage_of_affine (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P AlgebraicGeometry.Scheme.zariskiPrecoverage]
+    (ascends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
       Syntomic f → P S → P X)
-    (descends : ∀ {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S),
-      Syntomic f → Surjective f → P X → P S) :
-    ObjectProperty.IsLocal P (Scheme.precoverage @Syntomic) :=
+    (descends : ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S),
+      Syntomic f → AlgebraicGeometry.Surjective f → P X → P S) :
+    ObjectProperty.IsLocal P (AlgebraicGeometry.Scheme.precoverage @Syntomic) :=
   isLocal_precoverage_of_affine P @Syntomic (fun _ hf => universallyOpen_of_syntomic hf)
     ascends descends
 
 end AlgebraicGeometry
+end Stacks

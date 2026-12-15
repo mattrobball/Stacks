@@ -61,9 +61,10 @@ before the map exists at all.
 * [Stacks Project, Tag 0E28](https://stacks.math.columbia.edu/tag/0E28)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open StacksDraft.PseudoCoherence
 
 attribute [local instance] HasDerivedCategory.standard
@@ -146,3 +147,4 @@ theorem derivedHomBaseChangeCanonical_app
 end Dualizing
 
 end
+end Stacks

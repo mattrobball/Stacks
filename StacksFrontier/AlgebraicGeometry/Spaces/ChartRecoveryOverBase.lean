@@ -28,15 +28,17 @@ big fppf site over `S`, that is, a morphism over `S`.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an étale chart to the base is represented by the terminal morphism of
 the site. -/
@@ -111,3 +113,4 @@ theorem exists_chartHom_twoIso_chartRelocalized (hψ : ψ.IsLocallyRinged)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

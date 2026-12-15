@@ -43,19 +43,21 @@ the genus used in Stacks 0E6V and 0E6K.
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatFibreEulerCharacteristic
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] (hf : FinitePresentation f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] (hf : FinitePresentation f)
 
 include hf
 
@@ -75,14 +77,14 @@ theorem isPseudoCoherent_derivedPushforwardModule_unit :
 omit hf in
 /-- The cohomology over a field of the pullback of the structure sheaf along a morphism is that of
 the structure sheaf. -/
-theorem finrank_cohomologyOverField_pullback_unit (K : Type u) [Field K] {Y : Scheme.{u}}
-    (q : Y ⟶ X) (g : Y ⟶ Spec (.of K)) (n : ℕ) :
+theorem finrank_cohomologyOverField_pullback_unit (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (q : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (n : ℕ) :
     Module.finrank K (cohomologyOverField K g
-        ((Scheme.Modules.pullback q).obj (SheafOfModules.unit X.ringCatSheaf)) n) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback q).obj (SheafOfModules.unit X.ringCatSheaf)) n) =
       Module.finrank K (cohomologyOverField K g (SheafOfModules.unit Y.ringCatSheaf) n) :=
   ((ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom).mapIso
-      (((SheafOfModules.evaluation Y.ringCatSheaf
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom).mapIso
+      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf
         (Opposite.op (⊤ : Y.Opens))).rightDerived n).mapIso
         (Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom))).toLinearEquiv.finrank_eq
 
@@ -90,8 +92,8 @@ theorem finrank_cohomologyOverField_pullback_unit (K : Type u) [Field K] {Y : Sc
 square with `p : Spec K ⟶ S`, the `n`-th derived-fibre Betti number of `Rf_*𝒪_X` at the image of
 the point of `Spec K` is `dim_K Hⁿ(Y, 𝒪_Y)` for the base change `Y = X ×_S Spec K`. -/
 theorem derivedFiberBetti_eq_finrank_cohomologyOverField (K : Type u) [Field K]
-    (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ Spec (.of K))
-    (hsq : IsPullback q g f p) (pt : Spec (.of K)) (n : ℕ) :
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (hsq : IsPullback q g f p) (pt : AlgebraicGeometry.Spec (.of K)) (n : ℕ) :
     DerivedFibreBetti.derivedFiberBetti S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
         (isPseudoCoherent_derivedPushforwardModule_unit f hf) n (p.base pt) =
@@ -101,8 +103,8 @@ theorem derivedFiberBetti_eq_finrank_cohomologyOverField (K : Type u) [Field K]
   have hpc := isPseudoCoherent_derivedPushforwardModule_unit f hf
   obtain ⟨e⟩ := baseChangeDerivedPushforward f p g q hsq hf inferInstance _ hF hflat
   have hpc₁ := DerivedFibreBetti.isPseudoCoherent_derivedPullback p _ hpc
-  let : HasDerivedCategory.{u + 1} (StrictlyPerfect.OXMod.{u, u} (Spec (.of K)).toRingedSpace) :=
-    HasDerivedCategory.standard (Spec (.of K)).Modules
+  let : HasDerivedCategory.{u + 1} (StrictlyPerfect.OXMod.{u, u} (AlgebraicGeometry.Spec (.of K)).toRingedSpace) :=
+    HasDerivedCategory.standard (AlgebraicGeometry.Spec (.of K)).Modules
   have hpc₂ := RingedSpace.IsPseudoCoherent.of_iso.{u, u + 1} hpc₁ e
   have h1 := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback p _ hpc n) pt
   rw [Function.comp_apply] at h1
@@ -113,9 +115,9 @@ theorem derivedFiberBetti_eq_finrank_cohomologyOverField (K : Type u) [Field K]
 /-- **The zeroth derived-fibre Betti number is the dimension of the global functions of the
 fibre.** -/
 theorem derivedFiberBetti_zero_eq_finrank_globalSections (K : Type u) [Field K]
-    (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ Spec (.of K))
-    (hsq : IsPullback q g f p) (pt : Spec (.of K)) :
-    letI : Algebra K Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (hsq : IsPullback q g f p) (pt : AlgebraicGeometry.Spec (.of K)) :
+    letI : Algebra K Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
     DerivedFibreBetti.derivedFiberBetti S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
         (isPseudoCoherent_derivedPushforwardModule_unit f hf) 0 (p.base pt) =
@@ -123,16 +125,16 @@ theorem derivedFiberBetti_zero_eq_finrank_globalSections (K : Type u) [Field K]
   have h := derivedFiberBetti_eq_finrank_cohomologyOverField f hf K p q g hsq pt 0
   rwa [finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections K g] at h
 
-omit [IsProper f] [Flat f] hf in
+omit [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] hf in
 /-- A morphism to the spectrum of a field is bijective on global functions exactly when the
 global functions form a one-dimensional vector space over the field. -/
-theorem bijective_appTop_iff_finrank_eq_one (K : Type u) [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) :
-    letI : Algebra K Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
+theorem bijective_appTop_iff_finrank_eq_one (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) :
+    letI : Algebra K Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
     Function.Bijective g.appTop ↔ Module.finrank K Γ(Y, ⊤) = 1 := by
-  let : Algebra K Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
+  let : Algebra K Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop).hom.toAlgebra
   have hcomp : Function.Bijective (algebraMap K Γ(Y, ⊤)) ↔ Function.Bijective g.appTop := by
-    change Function.Bijective (g.appTop ∘ (Scheme.ΓSpecIso (.of K)).inv) ↔ _
+    change Function.Bijective (g.appTop ∘ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv) ↔ _
     exact Function.Bijective.of_comp_iff _ (ConcreteCategory.bijective_of_isIso _)
   rw [← hcomp]
   refine ⟨fun hb =>
@@ -148,8 +150,8 @@ theorem bijective_appTop_iff_finrank_eq_one (K : Type u) [Field K] {Y : Scheme.{
 point `p : Spec K ⟶ S` with fibre `Y`, the map `K ⟶ Γ(Y, 𝒪_Y)` is bijective exactly when the
 zeroth derived-fibre Betti number of `Rf_*𝒪_X` at the image of `p` is one. -/
 theorem bijective_appTop_iff_derivedFiberBetti_zero_eq_one (K : Type u) [Field K]
-    (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ Spec (.of K))
-    (hsq : IsPullback q g f p) (pt : Spec (.of K)) :
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (hsq : IsPullback q g f p) (pt : AlgebraicGeometry.Spec (.of K)) :
     Function.Bijective g.appTop ↔
       DerivedFibreBetti.derivedFiberBetti S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
@@ -167,7 +169,7 @@ private theorem derivedFiberBetti_zero_eq_finrank_fiber (s : S) :
         (cohomologyOverField _ (f.fiberToSpecResidueField s)
         (SheafOfModules.unit (f.fiber s).ringCatSheaf) 0) := by
   obtain ⟨pt, hpt⟩ : ∃ pt, (S.fromSpecResidueField s).base pt = s :=
-    ⟨IsLocalRing.closedPoint (S.residueField s), Scheme.fromSpecResidueField_apply _ _⟩
+    ⟨IsLocalRing.closedPoint (S.residueField s), AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _⟩
   have h := derivedFiberBetti_eq_finrank_cohomologyOverField f hf _ _ _ _
     (isPullback_fiberι_fiberToSpecResidueField f s) pt 0
   exact (congrArg (DerivedFibreBetti.derivedFiberBetti S _ _ 0) hpt.symm).trans h
@@ -176,7 +178,7 @@ private theorem derivedFiberBetti_zero_eq_finrank_fiber (s : S) :
 Stacks 0E0R at `i = 0`). The points of `S` at which the zeroth derived-fibre Betti number of
 `Rf_*𝒪_X` is one form an open subset: it is the intersection of the open locus where that Betti
 number is at most one (Stacks 0BDI) with the open image of `f`, on which it is at least one. -/
-theorem isOpen_setOf_derivedFiberBetti_zero_eq_one [LocallyOfFinitePresentation f] :
+theorem isOpen_setOf_derivedFiberBetti_zero_eq_one [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsOpen {s : S | DerivedFibreBetti.derivedFiberBetti S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
         (isPseudoCoherent_derivedPushforwardModule_unit f hf) 0 s = 1} := by
@@ -187,17 +189,17 @@ theorem isOpen_setOf_derivedFiberBetti_zero_eq_one [LocallyOfFinitePresentation 
   have hU : IsOpen (β ⁻¹' Set.Iio 2) :=
     (upperSemicontinuous_iff_isOpen_preimage.1
       (DerivedFibreBetti.upperSemicontinuous_derivedFiberBetti S _ _ 0)) 2
-  have hR : IsOpen (Set.range f.base) := (Scheme.Hom.isOpenMap f).isOpen_range
+  have hR : IsOpen (Set.range f.base) := (AlgebraicGeometry.Scheme.Hom.isOpenMap f).isOpen_range
   have hpos : ∀ s ∈ Set.range f.base, 1 ≤ β s := by
     rintro s ⟨x, rfl⟩
     rw [hβ]
     set g := f.fiberToSpecResidueField (f.base x)
-    have hgp : IsProper g := MorphismProperty.of_isPullback (P := @IsProper)
+    have hgp : AlgebraicGeometry.IsProper g := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper)
       (isPullback_fiberι_fiberToSpecResidueField f (f.base x)) inferInstance
     have := @forall_finiteDimensional_cohomologyOverField_unit_of_isProper _ _ _ g hgp 0
     have : Nonempty (f.fiber (f.base x)) := by
       have : x ∈ Set.range (f.fiberι (f.base x)).base := by
-        rw [Scheme.Hom.range_fiberι]; rfl
+        rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]; rfl
       obtain ⟨y, -⟩ := this
       exact ⟨y⟩
     have : Nonempty (⊤ : (f.fiber (f.base x)).Opens) := ⟨⟨Classical.arbitrary _, trivial⟩⟩
@@ -217,7 +219,7 @@ theorem isOpen_setOf_derivedFiberBetti_zero_eq_one [LocallyOfFinitePresentation 
       by_contra hs
       have hmem : ∀ y, f.base ((f.fiberι s).base y) = s := fun y => by
         have : (f.fiberι s).base y ∈ Set.range (f.fiberι s).base := ⟨y, rfl⟩
-        rwa [Scheme.Hom.range_fiberι] at this
+        rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at this
       have : IsEmpty (f.fiber s) := ⟨fun y => hs ⟨_, hmem y⟩⟩
       have e := (cohomologyOverFieldZeroIsoSections _ (f.fiberToSpecResidueField s)
         (SheafOfModules.unit (f.fiber s).ringCatSheaf)).toLinearEquiv
@@ -246,19 +248,19 @@ square with `p : Spec K ⟶ S` whose base change `Y` has dimension at most one a
 the derived-fibre Euler characteristic of `Rf_*𝒪_X` at the image of the point of `Spec K` is
 `1 - g`, where `g` is the genus of `Y` over `K` (Stacks 0B9T and 0BY7). -/
 theorem chiDerivedFibre_eq_one_sub_genus (K : Type u) [Field K]
-    (p : Spec (.of K) ⟶ S) {Y : Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ Spec (.of K))
-    (hsq : IsPullback q g f p) (pt : Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1)
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (hsq : IsPullback q g f p) (pt : AlgebraicGeometry.Spec (.of K)) (hdim : topologicalKrullDim Y ≤ 1)
     (hΓ : Function.Bijective g.appTop) :
     DerivedFibreBetti.chiDerivedFibre S
         (derivedPushforwardModule f (SheafOfModules.unit X.ringCatSheaf))
         (isPseudoCoherent_derivedPushforwardModule_unit f hf) (p.base pt) = 1 - genus g := by
   have hF := Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_unit X
   have h₁ := chiDerivedFibre_eq_eulerSum f hf _ hF (isFlatOver_unit_of_flat f) K p q g hsq pt
-  have i : (Scheme.Modules.pullback q).obj (SheafOfModules.unit X.ringCatSheaf) ≅
+  have i : (AlgebraicGeometry.Scheme.Modules.pullback q).obj (SheafOfModules.unit X.ringCatSheaf) ≅
       SheafOfModules.unit Y.ringCatSheaf :=
     Stacks.PullbackAlgebra.pullbackUnitIso q.toLRSHom.toShHom
   rw [eulerSum_congr K g i] at h₁
-  have hgp : IsProper g := MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
+  have hgp : AlgebraicGeometry.IsProper g := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
   have e₁ := @one_sub_genus_eq_eulerCharacteristic_unit K _ Y g hgp hdim
     ((bijective_appTop_iff_finrank_eq_one K g).1 hΓ)
   exact h₁.trans e₁.symm
@@ -268,10 +270,10 @@ Two field-valued points of `S` with the same value of the derived-fibre Euler ch
 `Rf_*𝒪_X` — for instance two points of a connected open — whose fibres have dimension at most
 one and `H⁰` the field have fibres of the same genus. -/
 theorem genus_eq_of_chiDerivedFibre_eq {K₁ K₂ : Type u} [Field K₁] [Field K₂]
-    (p₁ : Spec (.of K₁) ⟶ S) (p₂ : Spec (.of K₂) ⟶ S) {Y₁ Y₂ : Scheme.{u}}
-    (q₁ : Y₁ ⟶ X) (g₁ : Y₁ ⟶ Spec (.of K₁)) (hsq₁ : IsPullback q₁ g₁ f p₁)
-    (q₂ : Y₂ ⟶ X) (g₂ : Y₂ ⟶ Spec (.of K₂)) (hsq₂ : IsPullback q₂ g₂ f p₂)
-    (pt₁ : Spec (.of K₁)) (pt₂ : Spec (.of K₂))
+    (p₁ : AlgebraicGeometry.Spec (.of K₁) ⟶ S) (p₂ : AlgebraicGeometry.Spec (.of K₂) ⟶ S) {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}}
+    (q₁ : Y₁ ⟶ X) (g₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of K₁)) (hsq₁ : IsPullback q₁ g₁ f p₁)
+    (q₂ : Y₂ ⟶ X) (g₂ : Y₂ ⟶ AlgebraicGeometry.Spec (.of K₂)) (hsq₂ : IsPullback q₂ g₂ f p₂)
+    (pt₁ : AlgebraicGeometry.Spec (.of K₁)) (pt₂ : AlgebraicGeometry.Spec (.of K₂))
     (hdim₁ : topologicalKrullDim Y₁ ≤ 1) (hdim₂ : topologicalKrullDim Y₂ ≤ 1)
     (hΓ₁ : Function.Bijective g₁.appTop) (hΓ₂ : Function.Bijective g₂.appTop)
     (hχ : DerivedFibreBetti.chiDerivedFibre S
@@ -288,3 +290,4 @@ theorem genus_eq_of_chiDerivedFibre_eq {K₁ K₂ : Type u} [Field K₁] [Field 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

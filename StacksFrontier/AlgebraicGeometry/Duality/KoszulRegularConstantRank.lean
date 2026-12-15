@@ -26,7 +26,7 @@ complex `⋀^r 𝒩` placed in degree `r`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace ExtensionByZeroModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -60,14 +60,14 @@ change `⋀^r 𝒩`: the counit of `j_! ⊣ j^*` there is an isomorphism, the lo
 theorem isIso_counit_normalExteriorTerm :
     IsIso ((jShriekAdjunction (normalRankLocus i hi r)
       (structureSheaf X.toRingedSpace.sheaf)).counit.app
-      (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r)) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r)) :=
   counit_isIso_of_stalk_isZero _ _ _ fun x hx =>
     absurd ((mem_normalRankLocus i hi).2 (by rw [hr x])) hx
 
 include hr in
 /-- If the normal sheaf has constant rank `r`, the degree-`r` term of `⋀^r 𝒩 [-r]` is `⋀^r 𝒩`. -/
 def normalExteriorTermIsoOfConstantRank :
-    normalExteriorTerm i hi r ≅ Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r :=
+    normalExteriorTerm i hi r ≅ AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r :=
   @asIso _ _ _ _ _ (isIso_counit_normalExteriorTerm i hi r hr)
 
 include hr in
@@ -75,7 +75,7 @@ include hr in
 degree `r`. -/
 def normalExteriorComplexIsoSingle :
     normalExteriorComplex i hi ≅ (HomologicalComplex.single _ (ComplexShape.up ℤ) (r : ℤ)).obj
-      (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => if h : n = r then
         eqToIso (congrArg (normalExteriorTerm i hi) h) ≪≫

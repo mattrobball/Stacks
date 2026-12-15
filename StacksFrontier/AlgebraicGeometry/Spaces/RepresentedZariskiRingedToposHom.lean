@@ -40,17 +40,19 @@ whose inverse image computes the equivalence of Stacks 071Q.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The scheme underlying an object `U` of the big fppf site over `S`. -/
-abbrev representedSchemeRepresentedZariskiRingedToposHom : Scheme.{u} :=
+abbrev representedSchemeRepresentedZariskiRingedToposHom : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj U
 
 /-- The comparison of the small étale site of `yoneda.obj U` with the small étale site of the
@@ -94,7 +96,7 @@ def representedSmallEtaleToposMorphismRepresentedZariskiRingedToposHom :
   adj := (Equivalence.sheafCongr (representedSchemeSmallEtaleTopology B S hS U)
     (SmallEtale.topology B S hS (yoneda.obj U))
     (representedSmallEtaleEquivalence B S hS U).symm (Type u)).toAdjunction
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
     (SmallEtale.topology B S hS (yoneda.obj U)) (representedSchemeSmallEtaleTopology B S hS U)
     (representedSmallEtaleEquivalence B S hS U).functor (Type u)
 
@@ -129,11 +131,11 @@ of small étale sites followed by `ε = id_{small, étale, Zar}` of Stacks 070R.
 @[sga "4 VII 4.2.2"]
 abbrev representedZariskiRingedToposHomRepresentedZariskiRingedToposHom :
     RingedToposHom (smallEtaleRingedTopos B S hS (representedSpace U))
-      (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)) :=
   RingedToposHom.comp (X := smallEtaleRingedTopos B S hS (representedSpace U))
     (Y := representedSchemeRingedTopos B S hS U)
-    (Z := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
+    (Z := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
+    (SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property)
     (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
 
@@ -141,7 +143,7 @@ abbrev representedZariskiRingedToposHomRepresentedZariskiRingedToposHom :
 abbrev representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom :
     (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Opens ⥤
       SmallEtale B S hS (yoneda.obj U) :=
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property ⋙
     (representedSmallEtaleEquivalence B S hS U).inverse
 
@@ -153,7 +155,7 @@ theorem representedZariskiRingedToposHom_pushforward_representedZariskiRingedTop
       (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous (Type u)
           (representedSchemeSmallEtaleTopology B S hS U)
           (SmallEtale.topology B S hS (yoneda.obj U)) ⋙
-        (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
             U.left.property).sheafPushforwardContinuous (Type u)
           (Opens.grothendieckTopology ↥(representedSchemeRepresentedZariskiRingedToposHom B S hS U))
@@ -161,3 +163,4 @@ theorem representedZariskiRingedToposHom_pushforward_representedZariskiRingedTop
   rfl
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -84,8 +84,8 @@ open Stacks.AlgebraicGeometry.ProjPolyChart
 
 /-- The integral model of projective `n`-space is smooth of relative dimension `n` over the
 terminal scheme. -/
-public theorem smoothOfRelativeDimension_terminalFrom_projectiveSpaceAtUniverse (n : ℕ) :
-    SmoothOfRelativeDimension n (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_terminalFrom_projectiveSpaceAtUniverse (n : ℕ) :
+    SmoothOfRelativeDimension n (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
   have : IsIso (terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ)))) :=
     isIso_of_isTerminal specULiftZIsTerminal terminalIsTerminal _
   have := smoothOfRelativeDimension_projToSpecCoeff (ULift.{u} ℤ) n
@@ -93,18 +93,18 @@ public theorem smoothOfRelativeDimension_terminalFrom_projectiveSpaceAtUniverse 
       terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ)))) := inferInstance
   rwa [Nat.add_zero, show projToSpecCoeff (ULift.{u} ℤ) n ≫
       terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ))) =
-      terminal.from (projectiveSpaceAtUniverse.{u} n) from terminalIsTerminal.hom_ext _ _] at h
+      terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) from terminalIsTerminal.hom_ext _ _] at h
 
 namespace projectiveSpaceOver
 
 /-- **Projective `n`-space over a scheme `S` is smooth of relative dimension `n` over `S`.** It
 is the base change of the integral model. -/
-public instance smoothOfRelativeDimension (n : ℕ) (S : Scheme.{u}) :
-    SmoothOfRelativeDimension n (projectiveSpaceOver n S ↘ S) :=
+public instance _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.smoothOfRelativeDimension (n : ℕ) (S : Scheme.{u}) :
+    SmoothOfRelativeDimension n (Stacks.AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
   (smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback
     (IsPullback.of_hasPullback (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))).flip
-    (smoothOfRelativeDimension_terminalFrom_projectiveSpaceAtUniverse n)
+      (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).flip
+    (Stacks.AlgebraicGeometry.smoothOfRelativeDimension_terminalFrom_projectiveSpaceAtUniverse n)
 
 end projectiveSpaceOver
 

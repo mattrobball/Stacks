@@ -52,13 +52,15 @@ lower-shriek extension.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Stack
 
@@ -66,7 +68,7 @@ namespace Stack
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity 1-morphism of an algebraic stack is quasi-compact**: the base change of the
 identity along a 1-morphism `k : 𝒵 ⟶ 𝒴` is `𝒵` itself, by the 2-fibre product of the identity
@@ -74,13 +76,13 @@ cospan. -/
 theorem isQuasiCompactMorphism_id_algebraicStack (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) :
     IsQuasiCompactMorphism B S hS (𝟙 𝒴) := fun _ k h𝒵 =>
   isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_idCospan k))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan k))
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k (𝟙 𝒴)) h𝒵
 
 /-- **An equivalence is a monomorphism** (Stacks 04ZZ): its underlying functor is fully
 faithful. -/
 theorem isMonomorphism_of_isEquivalence_homFunctor {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (e : 𝒳 ⟶ 𝒴) (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom)) :
+    (e : 𝒳 ⟶ 𝒴) (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)) :
     AlgebraicStacks.IsMonomorphism B S hS e :=
   isMonomorphism_of_full_and_faithful B S hS e inferInstance inferInstance
 
@@ -90,15 +92,15 @@ presentation, being the identity precomposed with an equivalence; quasi-compact,
 quasi-inverse `e'` is surjective and `e' ≫ e ≅ 𝟙` is quasi-compact (Stacks 050X); and
 quasi-separated, since it is a monomorphism, being fully faithful (Stacks 04ZZ). -/
 theorem isFinitePresentation_of_isEquivalence_homFunctor {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (e : 𝒳 ⟶ 𝒴) (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom)) :
+    (e : 𝒳 ⟶ 𝒴) (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)) :
     IsFinitePresentation B S hS e := by
   obtain ⟨F, hF, η, ε, -, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.val.val.p 𝒴.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.val.val.p 𝒴.val.val.p
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor e.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
   have hFe : Functor.IsEquivalence F :=
-    (CategoryTheory.Equivalence.mk F (CatFiberedInGroupoids.homFunctor e.hom) ε.symm
+    (CategoryTheory.Equivalence.mk F (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ε.symm
       η).isEquivalence_functor
   let e' : 𝒴 ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩)
@@ -122,7 +124,7 @@ end AlgebraicStacks
 
 section ChangeOfBase
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- An algebraic stack is quasi-compact if a scheme-stack on a compact scheme maps to it by a
@@ -167,7 +169,7 @@ theorem isQuasiCompactStack_changeBaseAlgebraicStacks_iff (𝒳 : AlgebraicStack
       Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
         ⟨Over.iteratedSliceForward U ⋙ (Over.iteratedSliceBackward U' ⋙ a'.hom.hom.toFunctor),
           (Functor.assoc _ _ _).trans ((congrArg (Over.iteratedSliceForward U ⋙ ·) hy₀).trans
-            (Over.iteratedSliceForward_comp_map U))⟩)
+            (CategoryTheory.Over.iteratedSliceForward_comp_map U))⟩)
     have : CompactSpace ((BigFppfOver.toScheme B S' hS').obj U') := inferInstance
     refine isQuasiCompactStack_of_compactSpace_of_isSurjectiveOnObjects B S hS a this ?_
     refine (isSurjectiveOnObjects_changeBaseHom_iff B S S' hS hS' g a.hom).1 ?_
@@ -212,7 +214,7 @@ theorem isQuasiCompactMorphism_of_changeBaseHomAlgebraicStacks
     ((isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S S' hS hS' g 𝒵).2 h𝒵)
   refine (isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S S' hS hS' g
     (twoFibreProductAlgebraicStack B S hS k f)).1 ?_
-  have key := TwoFibreProductOver.unrelocalizeBase_comp_relocalizeBase g
+  have key := CategoryTheory.TwoFibreProductOver.unrelocalizeBase_comp_relocalizeBase g
     (F := k.hom.hom.toFunctor) (G := f.hom.hom.toFunctor) k.hom.hom.w f.hom.hom.w
   let c : twoFibreProductAlgebraicStack B S' hS'
       (changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g k)
@@ -220,19 +222,19 @@ theorem isQuasiCompactMorphism_of_changeBaseHomAlgebraicStacks
       changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
         (twoFibreProductAlgebraicStack B S hS k f) :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-      ⟨TwoFibreProductOver.unrelocalizeBase g k.hom.hom.w f.hom.hom.w, by
-        have h2 : TwoFibreProductOver.unrelocalizeBase g k.hom.hom.w f.hom.hom.w ⋙
-            (TwoFibreProductOver.relocalizeBase g ⋙
-              TwoFibreProductOver.structureFunctor (𝒵.val.val.p ⋙ Over.map g)
+      ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeBase g k.hom.hom.w f.hom.hom.w, by
+        have h2 : CategoryTheory.TwoFibreProductOver.unrelocalizeBase g k.hom.hom.w f.hom.hom.w ⋙
+            (CategoryTheory.TwoFibreProductOver.relocalizeBase g ⋙
+              CategoryTheory.TwoFibreProductOver.structureFunctor (𝒵.val.val.p ⋙ Over.map g)
                 (𝒳.val.val.p ⋙ Over.map g) (𝒴.val.val.p ⋙ Over.map g)
                 k.hom.hom.toFunctor f.hom.hom.toFunctor) =
-            TwoFibreProductOver.structureFunctor (𝒵.val.val.p ⋙ Over.map g)
+            CategoryTheory.TwoFibreProductOver.structureFunctor (𝒵.val.val.p ⋙ Over.map g)
                 (𝒳.val.val.p ⋙ Over.map g) (𝒴.val.val.p ⋙ Over.map g)
                 k.hom.hom.toFunctor f.hom.hom.toFunctor := by
           rw [← Functor.assoc, key, Functor.id_comp]
         exact h2⟩)
   have : c.hom.hom.toFunctor.EssSurj :=
-    (TwoFibreProductOver.relocalizeBaseEquivalence g k.hom.hom.w
+    (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g k.hom.hom.w
       f.hom.hom.w).isEquivalence_inverse.essSurj
   exact isQuasiCompactStack_of_essSurj B S' hS' c hP
 
@@ -241,7 +243,7 @@ theorem isQuasiCompactMorphism_of_changeBaseHomAlgebraicStacks
 /-- **Relative smoothness is unchanged by Construction A**: representability by algebraic spaces
 and the relative property of Stacks 03YK at smoothness both are. -/
 theorem isRelativelySmooth_changeBaseHom_of_isRelativelySmooth
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒳 ⟶ 𝒴)
     (ha : IsRelativelySmooth B S hS a) :
     IsRelativelySmooth B S' hS' (changeBaseHom B S S' hS hS' g a) :=
   ⟨(isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff B S S' hS hS' g a.hom).2 ha.1,
@@ -260,12 +262,12 @@ theorem representingMap_changeBaseHom_eq_relocalizeMap (W Y : (BigFppfOver B S h
     representingMap B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS W))
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS Y))
-        ((OverShriek.relocalizePresheafFunctor g).obj W)
-        ((OverShriek.relocalizePresheafFunctor g).obj Y)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
         (changeBaseHom B S S' hS hS' g q) =
-      (OverShriek.relocalizePresheafFunctor g).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
         (representingMap B S hS (fibredCategory B S hS W) (fibredCategory B S hS Y) W Y
           (StacksRepresentableCFG.EquivalenceOver.refl _)
           (StacksRepresentableCFG.EquivalenceOver.refl _) q) := by
@@ -276,23 +278,23 @@ theorem representingMap_changeBaseHom_eq_relocalizeMap (W Y : (BigFppfOver B S h
   have h1 : representingMap B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS W))
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS Y))
-        ((OverShriek.relocalizePresheafFunctor g).obj W)
-        ((OverShriek.relocalizePresheafFunctor g).obj Y)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
         (changeBaseHom B S S' hS hS' g (associatedMap B S hS m).val) =
       representingMap B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS W))
         (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS Y))
-        ((OverShriek.relocalizePresheafFunctor g).obj W)
-        ((OverShriek.relocalizePresheafFunctor g).obj Y)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g W)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
         (changeBaseHom B S S' hS hS' g q) := by
-    let e := CatFiberedInGroupoids.underlyingIso θ
+    let e := CategoryTheory.CatFiberedInGroupoids.underlyingIso θ
     refine congrArg (morphismSpaceEquiv B S' hS' _ _ _ _ _ _) (Quotient.sound ?_)
     exact ⟨e, fun x =>
-      (Functor.isHomLift_overMap_iff (fibredCategory B S hS Y).val.p g
+      (CategoryTheory.Functor.isHomLift_overMap_iff (fibredCategory B S hS Y).val.p g
         (𝟙 ((fibredCategory B S hS W).val.p.obj x)) _
         (BasedFunctor.w_obj (associatedMap B S hS m).val.hom x)
         (BasedFunctor.w_obj q.hom x)).2 (θ.hom.hom.isHomLift' x)⟩
@@ -337,8 +339,8 @@ theorem AlgebraicStacks.isLocallyOfFiniteType_changeBaseHomAlgebraicStacks
     (fun _ _ h => Space.IsLocallyOfFiniteType B S' hS' h) _ _
     (isAlgebraicSpace_viewOver B S S' hS hS' g U hU)
     (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g U)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g U)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
     (changeBaseHom B S S' hS hS' g (a ≫ f.hom)) hP'
   refine (hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S' hS' _
     (Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType B S' hS')
@@ -358,23 +360,23 @@ with the algebraic stack of the lower-shriek extension `Λ_g Y`: the forward fun
 noncomputable def viewAlgebraicSpaceStackToRelocalized (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hY : IsAlgebraicSpace B S hS Y) :
     changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS Y hY) ⟶
-      algebraicSpaceStack.{u, w} B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj Y)
+      algebraicSpaceStack.{u, w} B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
         (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY) :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).hom.functor
-      w := (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).hom.w })
+    { toFunctor := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).hom.functor
+      w := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).hom.w })
 
 /-- The comparison in the other direction: the backward functor of
 `CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver`. -/
 noncomputable def relocalizedToViewAlgebraicSpaceStack (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hY : IsAlgebraicSpace B S hS Y) :
-    algebraicSpaceStack.{u, w} B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj Y)
+    algebraicSpaceStack.{u, w} B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
         (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY) ⟶
       changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
         (algebraicSpaceStack.{u, w} B S hS Y hY) :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).inv.functor
-      w := (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).inv.w })
+    { toFunctor := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).inv.functor
+      w := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).inv.w })
 
 /-- The two comparisons compose to the identity of the view of the algebraic stack of `Y`, up to
 the unit of `CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver`, whose
@@ -384,9 +386,9 @@ noncomputable def viewAlgebraicSpaceStackRoundTripIso
     viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g Y hY ≫
         relocalizedToViewAlgebraicSpaceStack.{u, w} B S S' hS hS' g Y hY ≅ 𝟙 _ :=
   Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
-    (BasedNatIso.mkNatIso (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).unitIso.symm
+    (BasedNatIso.mkNatIso (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).unitIso.symm
       fun a =>
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).isHomLift_unitIso_inv_app a))
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y).isHomLift_unitIso_inv_app a))
 
 /-- **Both comparisons are of finite presentation and monomorphisms**, being equivalences. -/
 theorem isFinitePresentation_viewAlgebraicSpaceStackComparisons
@@ -399,14 +401,14 @@ theorem isFinitePresentation_viewAlgebraicSpaceStackComparisons
         (relocalizedToViewAlgebraicSpaceStack.{u, w} B S S' hS hS' g Y hY) ∧
       AlgebraicStacks.IsMonomorphism B S' hS'
         (relocalizedToViewAlgebraicSpaceStack.{u, w} B S S' hS hS' g Y hY) := by
-  have he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+  have he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g Y hY).hom) :=
     StacksRepresentableCFG.EquivalenceOver.isEquivalence_hom_functor
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
-  have he' : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+  have he' : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (relocalizedToViewAlgebraicSpaceStack.{u, w} B S S' hS hS' g Y hY).hom) :=
     StacksRepresentableCFG.EquivalenceOver.isEquivalence_inv_functor
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
   exact ⟨AlgebraicStacks.isFinitePresentation_of_isEquivalence_homFunctor B S' hS' _ he,
     AlgebraicStacks.isMonomorphism_of_isEquivalence_homFunctor B S' hS' _ he,
     AlgebraicStacks.isFinitePresentation_of_isEquivalence_homFunctor B S' hS' _ he',
@@ -419,3 +421,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -82,7 +82,7 @@ rather than a `def` so that the `DirectSum` simp set applies to it.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory DirectSum Finset
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 
@@ -100,7 +100,7 @@ graded commutative ring lies in degree `d • N`, provided every coefficient map
 
 Mathlib's `SetLike.prod_pow_mem_graded` is this statement for a single monomial; the content
 here is that the degree of each monomial of `p` is the degree of `p`, which is homogeneity. -/
-theorem eval₂_mem_graded {g : R →+* A} (hg : ∀ r, g r ∈ 𝒜 0) {x : σ → A} {N : ι}
+theorem _root_.Stacks.MvPolynomial.IsHomogeneous.eval₂_mem_graded {g : R →+* A} (hg : ∀ r, g r ∈ 𝒜 0) {x : σ → A} {N : ι}
     (hx : ∀ i, x i ∈ 𝒜 N) {p : MvPolynomial σ R} {d : ℕ} (hp : p.IsHomogeneous d) :
     MvPolynomial.eval₂ g x p ∈ 𝒜 (d • N) := by
   classical
@@ -125,11 +125,11 @@ variable {σ A ι S : Type*} [CommRing A] [AddCommMonoid ι] [SetLike S A] [AddS
 of degree `N` of an internally graded commutative ring, lies in degree `d • N`. The hypothesis
 of `MvPolynomial.IsHomogeneous.eval₂_mem_graded` on the coefficients is automatic: an integer is
 an integer multiple of `1`, which has degree `0`. -/
-theorem aeval_mem_graded {x : σ → A} {N : ι} (hx : ∀ i, x i ∈ 𝒜 N)
+theorem _root_.Stacks.MvPolynomial.IsHomogeneous.aeval_mem_graded {x : σ → A} {N : ι} (hx : ∀ i, x i ∈ 𝒜 N)
     {p : MvPolynomial σ ℤ} {d : ℕ} (hp : p.IsHomogeneous d) :
     MvPolynomial.aeval x p ∈ 𝒜 (d • N) := by
   rw [MvPolynomial.aeval_def]
-  refine hp.eval₂_mem_graded 𝒜 (fun r => ?_) hx
+  refine (Stacks.MvPolynomial.IsHomogeneous.eval₂_mem_graded (hp := hp) 𝒜 (fun r => ?_) hx)
   have h : (algebraMap ℤ A) r = r • (1 : A) := by simp
   rw [h]
   exact zsmul_mem (SetLike.one_mem_graded 𝒜) r
@@ -209,8 +209,8 @@ theorem exists_aeval_eq_of_isHomogeneous {σ : Type*} {N : ℕ} (x : σ → (�
       DirectSum.of (fun n : ℕ => 𝟙_ C ⟶ S.obj n) (d * N) t =
         MvPolynomial.aeval
           (fun i => DirectSum.of (fun n : ℕ => 𝟙_ C ⟶ S.obj n) N (x i)) P := by
-  have h := hP.aeval_mem_graded S.sectionGrading
-    (x := fun i => DirectSum.of (fun n : ℕ => 𝟙_ C ⟶ S.obj n) N (x i)) (N := N)
+  have h := (Stacks.MvPolynomial.IsHomogeneous.aeval_mem_graded (hp := hP) S.sectionGrading
+    (x := fun i => DirectSum.of (fun n : ℕ => 𝟙_ C ⟶ S.obj n) N (x i)) (N := N))
     fun i => S.of_mem_sectionGrading (x i)
   rw [smul_eq_mul] at h
   exact h

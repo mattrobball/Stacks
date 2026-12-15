@@ -61,9 +61,10 @@ single Artinian affine scheme rather than one for each summand.
 * [Stacks Project, Tag 09TI](https://stacks.math.columbia.edu/tag/09TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -745,7 +746,7 @@ public theorem exists_filtered_colimit_pushforwards_artinian
         (∀ i, ∃ (R : CommRingCat.{u}) (hR : IsArtinianRing R),
           letI := hR
           ∃ (f : Spec R ⟶ S) (G : (Spec R).Modules),
-            G.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G) ∧
               Nonempty ((D.obj i).obj ≅ (Scheme.Modules.pushforward f).obj G)) ∧
           Nonempty (IsColimit (Cocone.mk J φ)) := by
   classical
@@ -779,3 +780,4 @@ public theorem exists_filtered_colimit_pushforwards_artinian
 end AlgebraicGeometry
 
 end
+end Stacks

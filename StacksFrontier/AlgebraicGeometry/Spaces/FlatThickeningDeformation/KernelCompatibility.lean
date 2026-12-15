@@ -27,9 +27,10 @@ of [Stacks Project, Tag 0D17].
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u v w
@@ -38,17 +39,17 @@ universe u v w
 
 section GenericCompatibility
 
-open Deformation Deformation.ToposThickening AlgebraicGeometry
+open Deformation Deformation.ToposThickening _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {X : RingedSite.{u₁, v₁, w₁}} {D : RingedSite.{u₂, v₂, w₂}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {D : AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})] [D.J.HasSheafCompose (forget RingCat.{w₂})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [D.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w₁})]
   [D.J.HasSheafCompose (forget AddCommGrpCat.{w₂})]
-  (f : RingedToposHom X D) {A : Sheaf D.J CommRingCat.{w₂}} {a : A ⟶ D.O}
+  (f : AlgebraicGeometry.RingedToposHom X D) {A : Sheaf D.J CommRingCat.{w₂}} {a : A ⟶ D.O}
   {M : SheafOfModules.{w₂} ((sheafCompose D.J (forget₂ CommRingCat.{w₂} RingCat.{w₂})).obj D.O)}
   (E : AlgebraExtension a M)
   (G : SheafOfModules.{w₁} ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj X.O))
@@ -68,36 +69,37 @@ variable {X : RingedSite.{u₁, v₁, w₁}} {D : RingedSite.{u₂, v₂, w₂}}
 with `𝒢` along `φ` induces `c`. -/
 theorem isCompatible_transportKernel_of_factorization (Q₀ : AlgebraExtension a₁ N) (φ : G ⟶ N)
     [hφi : IsIso φ]
-    (cS : f.toToposHom.inverseImage.obj (Sheaf.moduleSheaf
+    (cS : f.toToposHom.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose D.J
           (forget₂ CommRingCat.{w₂} RingCat.{w₂})).map E.reduction)).obj M)) ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj G)
-    (φS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (φS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj G ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj N)
-    (ιS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (ιS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj N ⟶ X.forgetRing.obj Q₀.extension)
     (h : f.toToposHom.inverseImage.map E.inclSheafSets ≫ X.forgetRing.map (θ.inv ≫ Q₀.algebraMap) =
       cS ≫ φS ≫ ιS)
     (hc : ∀ (U : X.Cᵒᵖ) (x : (inverseImageExtensionIdeal f (M := M)).val.obj U),
-      (Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
-    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (Sheaf.sectionsFunctor X.J U).map φS m = φ.val.app U m)
-    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (Sheaf.sectionsFunctor X.J U).map ιS m = Q₀.incl m) :
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
+    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map φS m = φ.val.app U m)
+    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ιS m = Q₀.incl m) :
     (RingedToposExtensionProblem.ofBaseAlgebraExtension f E G c).IsCompatible θ c
       (Q₀.transportKernel (asIso φ).symm) :=
   isCompatible_transportKernel_of_sheaf_eq f E G c θ Q₀ (asIso φ).symm h fun U x ↦
-    (congrArg (fun y ↦ (Sheaf.sectionsFunctor X.J U).map ιS y)
+    (congrArg (fun y ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ιS y)
       ((hφ U _).trans (congrArg (φ.val.app U) (hc U x)))).trans (hι U _)
 
 end GenericCompatibility
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
   {X' : AlgebraicSpaces B S hS} (Z₂ : ClosedSubspaces B S hS X'.obj)
@@ -112,11 +114,11 @@ omit hZ in
 `ι₂⁻¹𝒪_{X'}` is the kernel inclusion of the first-order algebra extension of `Z₂ ⊂ X'`. -/
 theorem sections_conormalSetInclusion (U : (SmallEtale B S hS Z₂.val.toFunctor)ᵒᵖ)
     (m : (conormalModule B S hS X' Z₂).val.obj U) :
-    (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map
         (conormalSetInclusion B S hS Z₂ hZ₂) m =
       (firstOrderAlgebraExtension B S hS Z₂ hZ₂ g).incl m :=
   (congrArg
-      (fun φ ↦ (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map φ m)
+      (fun φ ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map φ m)
     (moduleSheafFunctor_map_conormalInverseImageι B S hS Z₂ hZ₂).symm).trans
     (firstOrderAlgebraExtension_incl Z₂ hZ₂ g m).symm
 
@@ -125,7 +127,7 @@ omit hZ₂ in
 `problem e₀ hZ`. -/
 theorem problemCSets_sections (U : (SmallEtale B S hS Z₂.val.toFunctor)ᵒᵖ)
     (x : (problem e₀ hZ).I.val.obj U) :
-    (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map (problemCSets hZ Z₂
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map (problemCSets hZ Z₂
         e₀) x =
       (problem e₀ hZ).c.val.app U x :=
   rfl
@@ -134,8 +136,8 @@ theorem problemCSets_sections (U : (SmallEtale B S hS Z₂.val.toFunctor)ᵒᵖ)
 `e₀^*𝒞_{Z/Y'} ⟶ 𝒞_{Z₂/X'}` is the conormal map itself. -/
 theorem sections_conormalMap (U : (SmallEtale B S hS Z₂.val.toFunctor)ᵒᵖ)
     (m : ((modulePullback B S hS e₀).obj (conormalModule B S hS Y' Z)).val.obj U) :
-    (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z₂.val.toFunctor) U).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS))).map
           (conormalMap B S hS Z₂ Z g e₀ hsq)) m =
       (conormalMap B S hS Z₂ Z g e₀ hsq).val.app U m :=
@@ -168,3 +170,4 @@ theorem isCompatible_transportKernel [IsIso (conormalMap B S hS Z₂ Z g e₀ hs
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

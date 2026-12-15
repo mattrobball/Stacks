@@ -33,24 +33,26 @@ inverse images, then the identification of the localization functors again.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_smallEtaleModulePullbackModules
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identification of the two inverse images of `𝒪`-modules on homotopy categories.**
 `AlgebraicGeometry.Space.spacesEtaleModelModulesPullbackIso` applied degreewise, read between the
@@ -104,3 +106,4 @@ theorem spacesEtaleModelTransportedPullbackComparison_app {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

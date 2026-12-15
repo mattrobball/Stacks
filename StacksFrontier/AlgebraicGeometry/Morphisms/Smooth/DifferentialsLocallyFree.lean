@@ -32,22 +32,24 @@ isomorphic to a free sheaf of modules on a finite index type.
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- If `f` maps the affine open `U` into the affine open `V` and the induced map
 `Γ(S, V) → Γ(X, U)` is standard smooth of relative dimension `n`, then the restriction of the sheaf
 of relative differentials of `f` to `U` is isomorphic to a free sheaf of modules on a finite index
 type with `n` elements. -/
 theorem exists_restrict_relativeDifferentials_iso_free
-    (f : X ⟶ S) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    (f : X ⟶ S) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) {n : ℕ}
     (hstd : (f.appLE V U hUV).hom.IsStandardSmoothOfRelativeDimension n) :
     ∃ ρ : Type u, Finite ρ ∧ Nat.card ρ = n ∧
@@ -56,7 +58,7 @@ theorem exists_restrict_relativeDifferentials_iso_free
   classical
   have hqc : (Scheme.Hom.relativeDifferentials f).IsQuasicoherent :=
     Scheme.Hom.isQuasicoherent_relativeDifferentials f
-  have hUaff : IsAffine (U : Scheme.{u}) := hU
+  have hUaff : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have hsm : Algebra.IsStandardSmoothOfRelativeDimension n Γ(S, V) Γ(X, U) := hstd
   obtain ⟨ι, σ, _, _, P, hP⟩ := hsm.out
@@ -74,15 +76,15 @@ theorem exists_restrict_relativeDifferentials_iso_free
   let eSections : ModuleCat.of Γ(X, U) Γ(Scheme.Hom.relativeDifferentials f, U) ≅
       ModuleCat.of Γ(X, U) (ρ →₀ Γ(X, U)) := eAff ≪≫ b.repr.toModuleIso
   let eFree : (Scheme.Hom.relativeDifferentials f).restrict hU.fromSpec ≅
-      SheafOfModules.free (R := (Spec Γ(X, U)).ringCatSheaf) ρ :=
+      SheafOfModules.free (R := (AlgebraicGeometry.Spec Γ(X, U)).ringCatSheaf) ρ :=
     (Stacks.Modules.tildeIsoRestrictFromSpec (Scheme.Hom.relativeDifferentials f) hU).symm ≪≫
-      (tilde.functor Γ(X, U)).mapIso eSections ≪≫ tildeFinsupp ρ
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapIso eSections ≪≫ AlgebraicGeometry.tildeFinsupp ρ
   have hcomp : hU.isoSpec.hom ≫ hU.fromSpec = U.ι := by
     rw [← hU.isoSpec_inv_ι, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
-  have hopen : IsOpenImmersion hU.isoSpec.hom := IsOpenImmersion.of_isIso _
-  exact ⟨(Scheme.Modules.restrictFunctorCongr hcomp).symm.app _ ≪≫
-    (Scheme.Modules.restrictFunctorComp hU.isoSpec.hom hU.fromSpec).app _ ≪≫
-    (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapIso eFree ≪≫
+  have hopen : AlgebraicGeometry.IsOpenImmersion hU.isoSpec.hom := AlgebraicGeometry.IsOpenImmersion.of_isIso _
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hcomp).symm.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp hU.isoSpec.hom hU.fromSpec).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapIso eFree ≪≫
     (Stacks.Modules.freeRestrictIso hU.isoSpec.hom ρ).symm⟩
 
 /-- The sheaf of relative differentials of a smooth morphism of
@@ -93,11 +95,11 @@ schemes is finite locally free. -/
   sga "1 II 4.3" "(ii) local freeness",
   ega "IV 17.15.5" "a) => c) (free)",
   sga "3 XI 1.9" "finite locally free"]
-theorem Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (f : X ⟶ S) [Smooth f] :
+theorem Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (f : X ⟶ S) [AlgebraicGeometry.Smooth f] :
     SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf)
       (Scheme.Hom.relativeDifferentials f) := by
   refine (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators _).mp fun x => ?_
-  obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ := Smooth.exists_isStandardSmooth f x
+  obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ := AlgebraicGeometry.Smooth.exists_isStandardSmooth f x
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have hsm : Algebra.IsStandardSmooth Γ(S, V) Γ(X, U) := hstd
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := hsm.out
@@ -109,3 +111,4 @@ theorem Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (f : X ⟶ S) [Smoo
 end AlgebraicGeometry
 
 end
+end Stacks

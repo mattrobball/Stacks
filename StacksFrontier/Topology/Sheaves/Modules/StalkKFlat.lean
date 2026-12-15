@@ -90,15 +90,17 @@ it to be additive, which is `stalkFunctor_additive` and is not synthesizable.
 * [Stacks Project, Tag 06YB](https://stacks.math.columbia.edu/tag/06YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u v
 
 noncomputable section
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -122,6 +124,7 @@ theorem kFlat_iff_kFlatBifunctor (K : CochainComplex (ModuleCat.{max u v} R) ℤ
 end CochainComplex
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (R : CategoryTheory.Sheaf.{u, u, u, u + 1} (Opens.grothendieckTopology X) CommRingCat.{u})
@@ -176,3 +179,4 @@ end AlgebraicGeometry.SheafOfModules
 end
 
 end
+end Stacks

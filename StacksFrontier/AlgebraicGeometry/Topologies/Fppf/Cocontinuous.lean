@@ -53,13 +53,15 @@ beyond the statement for the inclusion itself has to be proved.
 * [Stacks Project, Tag 03WX](https://stacks.math.columbia.edu/tag/03WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
@@ -73,9 +75,9 @@ is tautologically equivalent to one of the site's own chosen covering families b
 03WX; that family generates a covering sieve of the site, and each of its members factors
 through a member of the open covering, hence lies in the pullback of the given sieve. -/
 instance isCocontinuous_inclusion_zariskiTopology (B : BigFppfSite.{u}) :
-    B.inclusion.IsCocontinuous B.topology Scheme.zariskiTopology.{u} where
+    B.inclusion.IsCocontinuous B.topology AlgebraicGeometry.Scheme.zariskiTopology.{u} where
   cover_lift {T} {R} hR := by
-    obtain ⟨𝒰, h𝒰⟩ := Scheme.mem_grothendieckTopology_iff.1 hR
+    obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff.1 hR
     obtain ⟨V, hV, htaut⟩ := exists_isCovering_tautologicallyEquivalent_openCover B T 𝒰
     refine B.topology.superset_covering ?_
       (Precoverage.generate_mem_toGrothendieck
@@ -92,7 +94,7 @@ end BigFppfSite
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical functor from the big fppf site of `S` to all schemes is cocontinuous**
 for the Zariski topology on schemes.
@@ -102,7 +104,7 @@ localized topology by Mathlib, with the inclusion of the site into all schemes, 
 `AlgebraicGeometry.BigFppfSite.isCocontinuous_inclusion_zariskiTopology`. -/
 instance isCocontinuous_toScheme_zariskiTopology :
     (BigFppfOver.toScheme B S hS).IsCocontinuous (BigFppfOver.topology B S hS)
-      Scheme.zariskiTopology.{u} :=
+      AlgebraicGeometry.Scheme.zariskiTopology.{u} :=
   isCocontinuous_comp (BigFppfOver.forget B S hS) B.inclusion
     (BigFppfOver.topology B S hS) B.topology
 
@@ -111,3 +113,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

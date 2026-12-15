@@ -46,7 +46,7 @@ family at once.
 
 open CategoryTheory MonoidalCategory
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication

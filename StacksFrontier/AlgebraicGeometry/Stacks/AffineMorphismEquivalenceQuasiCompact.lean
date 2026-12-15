@@ -36,15 +36,17 @@ by the same passage on the diagonal (**Stacks 04YT**).
 * `AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_of_hasAffineDiagonal`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism whose underlying functor is an equivalence is affine** in the sense of
 Properties of Stacks, Section 04XB. At a scheme-valued point `y` of the target over `U`, the
@@ -55,15 +57,15 @@ isomorphism to the image of `y`. A representing presheaf therefore has exactly o
 every object, its structural morphism to `h_U` is bijective on sections, and an isomorphism of
 algebraic spaces is affine. -/
 theorem isAffineHom_of_isEquivalence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
-    (hj : (CatFiberedInGroupoids.homFunctor j).IsEquivalence) : IsAffineHom B S hS j := by
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).IsEquivalence) : IsAffineHom B S hS j := by
   intro U y hy F hF he
   have hsub := subsingleton_representing_of_full_and_faithful B S hS j inferInstance
     inferInstance U y F he
   obtain ⟨e⟩ := he
-  obtain ⟨G, hG, -, ε, -, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.val.p
-    𝒴.val.p 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor j)
-    (CatFiberedInGroupoids.homFunctor_comp_p j) hj
+  obtain ⟨G, hG, -, ε, -, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.val.p
+    𝒴.val.p 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j) hj
   have hne : ∀ V : BigFppfOver B U.left.obj U.left.property, Nonempty (F.obj (op V)) := by
     intro V
     have h1 : 𝒴.val.p.obj (y.obj V) = (Over.map U.hom).obj V := Functor.congr_obj hy V
@@ -72,8 +74,8 @@ theorem isAffineHom_of_isEquivalence
     have hlift' : 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj V)) (ε.app (y.obj V)).hom := hlift
     have hinv : 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj V)) (ε.app (y.obj V)).inv :=
       IsHomLift.lift_id_inv 𝒴.val.p _ (ε.app (y.obj V))
-    let P : TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor j) :=
+    let P : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor j) :=
       { base := (Over.map U.hom).obj V
         x := V
         y := G.obj (y.obj V)
@@ -81,8 +83,8 @@ theorem isAffineHom_of_isEquivalence
         hy := (Functor.congr_obj hG (y.obj V)).trans h1
         iso := (ε.app (y.obj V)).symm
         vertical := hinv }
-    exact ⟨PresheafOfCategories.elementsFiberEquiv F V
-      ((PresheafOfCategories.fiberFunctorOfComp e.hom.w V).obj ⟨P, rfl⟩)⟩
+    exact ⟨CategoryTheory.PresheafOfCategories.elementsFiberEquiv F V
+      ((CategoryTheory.PresheafOfCategories.fiberFunctorOfComp e.hom.w V).obj ⟨P, rfl⟩)⟩
   let Fy := (spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩
   have hiso : IsIso (algebraicSpaceMap B S hS U Fy).hom := by
     rw [NatTrans.isIso_iff_isIso_app]
@@ -101,7 +103,7 @@ theorem isAffineHom_of_isEquivalence
 Section 04XB: each represented base change is an affine morphism of algebraic spaces, hence a
 quasi-compact one (**Stacks 03HE**). -/
 theorem isQuasiCompact_catFibered_of_isAffineHom
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsAffineHom B S hS f) : IsQuasiCompact B S hS f :=
   fun U y hy F hF he =>
     Space.isQuasiCompact_of_isAffineHom' B S hS _
@@ -134,3 +136,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

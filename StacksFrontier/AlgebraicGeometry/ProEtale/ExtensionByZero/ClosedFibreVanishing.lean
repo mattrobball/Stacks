@@ -42,42 +42,44 @@ to the object itself.
 * [Stacks Project, Tag 09AG](https://stacks.math.columbia.edu/tag/09AG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
 universe u v u₁ u₂ v₁ v₂
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 private lemma exists_finite_affine_refinement_of_ProEt_presieve
-    {X : Scheme.{u}} {V : X.ProEt} [IsAffine V.left] (R : Presieve V)
-    (hR : R ∈ Scheme.ProEt.precoverage X V) :
-    ∃ (U : Scheme.Cover.{u + 1} (Scheme.precoverage @WeaklyEtale) V.left),
-      U.presieve₀ = R.map (Scheme.ProEt.forget X ⋙ Over.forget X) ∧
-        QuasiCompactCover U.toPreZeroHypercover ∧
-        ∃ (A : Scheme.AffineCover @WeaklyEtale V.left) (q : A.cover ⟶ U),
-          Finite A.I₀ ∧ ∀ i, IsOpenImmersion (q.h₀ i) := by
+    {X : AlgebraicGeometry.Scheme.{u}} {V : X.ProEt} [AlgebraicGeometry.IsAffine V.left] (R : Presieve V)
+    (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.precoverage X V) :
+    ∃ (U : AlgebraicGeometry.Scheme.Cover.{u + 1} (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) V.left),
+      U.presieve₀ = R.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) ∧
+        AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover ∧
+        ∃ (A : AlgebraicGeometry.Scheme.AffineCover @AlgebraicGeometry.WeaklyEtale V.left) (q : A.cover ⟶ U),
+          Finite A.I₀ ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (q.h₀ i) := by
   have hscheme :
-      (R.map (Scheme.ProEt.forget X ⋙ Over.forget X)) ∈
-        Scheme.proetalePrecoverage V.left := by
-    change _ ∈ Scheme.proetalePrecoverage V.left at hR
+      (R.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X)) ∈
+        AlgebraicGeometry.Scheme.proetalePrecoverage V.left := by
+    change _ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage V.left at hR
     exact hR
   have hqc :
-      (R.map (Scheme.ProEt.forget X ⋙ Over.forget X)) ∈
-        Scheme.propQCPrecoverage @WeaklyEtale V.left := by
-    simpa [Scheme.proetalePrecoverage] using hscheme
+      (R.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X)) ∈
+        AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale V.left := by
+    simpa [AlgebraicGeometry.Scheme.proetalePrecoverage] using hscheme
   obtain ⟨U, hcover, hUeq⟩ :=
-    (Scheme.mem_propQCPrecoverage_iff_exists_quasiCompactCover).mp hqc
-  let : MorphismProperty.RespectsLeft @WeaklyEtale @IsOpenImmersion := by
+    (AlgebraicGeometry.Scheme.mem_propQCPrecoverage_iff_exists_quasiCompactCover).mp hqc
+  let : MorphismProperty.RespectsLeft @AlgebraicGeometry.WeaklyEtale @AlgebraicGeometry.IsOpenImmersion := by
     constructor
     intro A C D i hi f hf
-    let : WeaklyEtale i := by infer_instance
+    let : AlgebraicGeometry.WeaklyEtale i := by infer_instance
     exact inferInstance
   let : CompactSpace V.left := inferInstance
-  let : QuasiCompactCover U.toPreZeroHypercover := hcover
-  obtain ⟨A, q, hfin, hopen⟩ := QuasiCompactCover.exists_hom U
+  let : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover := hcover
+  obtain ⟨A, q, hfin, hopen⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom U
   exact ⟨U, hUeq.symm, hcover, A, q, hfin, hopen⟩
 
 private lemma localizedPoint_has_specialization
@@ -108,19 +110,19 @@ private lemma localizedPoint_has_specialization
 /-- A ring map that is weakly étale as an algebra map has weakly étale spectrum map. -/
 private lemma weaklyEtale_specMap_of_algebra {R S : CommRingCat.{u}} (f : R ⟶ S)
     (h : @Algebra.WeaklyEtale R S _ _ f.hom.toAlgebra) :
-    WeaklyEtale (Spec.map f) := by
+    AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f) := by
   let : Algebra R S := f.hom.toAlgebra
-  refine ⟨(Flat.SpecMap_iff).mpr h.flat, ?_⟩
-  rw [show f = CommRingCat.ofHom (algebraMap R S) from rfl, diagonal_SpecMap]
-  exact MorphismProperty.comp_mem @Flat _ _
-    ((Flat.SpecMap_iff).mpr h.flat_lmul') inferInstance
+  refine ⟨(AlgebraicGeometry.Flat.SpecMap_iff).mpr h.flat, ?_⟩
+  rw [show f = CommRingCat.ofHom (algebraMap R S) from rfl, AlgebraicGeometry.diagonal_SpecMap]
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _
+    ((AlgebraicGeometry.Flat.SpecMap_iff).mpr h.flat_lmul') inferInstance
 
 private lemma closed_fibre_point_of_kernel
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    (T : Scheme.{u}) [IsAffine T] (g : T ⟶ X)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (g : T ⟶ X)
     (q : PrimeSpectrum Γ(T, ⊤))
     (hq : RingHom.ker (pullback.fst g i).appTop.hom ≤ q.asIdeal) :
-    ∃ z : (pullback g i : Scheme.{u}),
+    ∃ z : (pullback g i : AlgebraicGeometry.Scheme.{u}),
       (pullback.fst g i).base z = T.isoSpec.inv.base q := by
   let f := pullback.fst g i
   let I : Ideal Γ(T, ⊤) := RingHom.ker f.appTop.hom
@@ -131,29 +133,29 @@ private lemma closed_fibre_point_of_kernel
       exact hq
     exact hpre
   have hker : (T.isoSpec.inv.base q) ∈ f.ker.support := by
-    rw [Scheme.ker_of_isAffine f]
-    apply (Scheme.IdealSheafData.mem_support_iff_of_mem
-      (I := Scheme.IdealSheafData.ofIdealTop I) (x := T.isoSpec.inv.base q)
-      (U := ⟨⊤, isAffineOpen_top T⟩) (Set.mem_univ _)).2
+    rw [AlgebraicGeometry.Scheme.ker_of_isAffine f]
+    apply (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem
+      (I := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I) (x := T.isoSpec.inv.base q)
+      (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩) (Set.mem_univ _)).2
     simpa using hzero
   have hrange : T.isoSpec.inv.base q ∈ Set.range f := by
     have hcl : T.isoSpec.inv.base q ∈ closure (Set.range f) := by
-      rw [← Scheme.Hom.support_ker]
+      rw [← AlgebraicGeometry.Scheme.Hom.support_ker]
       exact hker
     rw [f.isClosedEmbedding.isClosed_range.closure_eq] at hcl
     exact hcl
   simpa [f] using hrange
 
 private lemma localized_cover_point_specialization
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    (T : Scheme.{u}) [IsAffine T] (g : T ⟶ X)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (g : T ⟶ X)
     (I : Ideal Γ(T, ⊤))
     (hI : I = RingHom.ker (pullback.fst g i).appTop.hom)
-    (w : Spec (CommRingCat.of (localizationRing I 1))) :
-    ∃ q : Spec (CommRingCat.of (localizationRing I 1)),
+    (w : AlgebraicGeometry.Spec (CommRingCat.of (localizationRing I 1))) :
+    ∃ q : AlgebraicGeometry.Spec (CommRingCat.of (localizationRing I 1)),
       Specializes w q ∧
-      ∃ z : (pullback g i : Scheme.{u}),
-        ((Spec.map (CommRingCat.ofHom
+      ∃ z : (pullback g i : AlgebraicGeometry.Scheme.{u}),
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap Γ(T, ⊤) (localizationRing I 1))) ≫
           T.isoSpec.inv).base q) = (pullback.fst g i).base z := by
   let A := (Γ(T, ⊤)).carrier
@@ -165,30 +167,30 @@ private lemma localized_cover_point_specialization
   let qA : PrimeSpectrum A := PrimeSpectrum.comap (algebraMap A B) qB
   have hqA : I ≤ qA.asIdeal := by simpa [qA] using hqI
   obtain ⟨z, hz⟩ := closed_fibre_point_of_kernel i T g qA (by simpa [hI] using hqA)
-  have htop : (Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier =
+  have htop : (AlgebraicGeometry.Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier =
       PrimeSpectrum.zariskiTopology := rfl
-  have hpq' : @Specializes (Spec (CommRingCat.of B))
-      (Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB := by
+  have hpq' : @Specializes (AlgebraicGeometry.Spec (CommRingCat.of B))
+      (AlgebraicGeometry.Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB := by
     change @Specializes (PrimeSpectrum B)
-      (Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB
+      (AlgebraicGeometry.Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB
     have heq :
         (@Specializes (PrimeSpectrum B)
-          (Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB) =
+          (AlgebraicGeometry.Spec (CommRingCat.of B)).instTopologicalSpaceCarrierCarrier w qB) =
         (@Specializes (PrimeSpectrum B) PrimeSpectrum.zariskiTopology w qB) :=
       congrArg (fun t : TopologicalSpace (PrimeSpectrum B) =>
         @Specializes (PrimeSpectrum B) t w qB) htop
     exact heq.mpr (by simpa [B, p] using hpq)
-  have hpoint : (Spec.map φ ≫ T.isoSpec.inv).base qB = T.isoSpec.inv.base qA := by
-    change T.isoSpec.inv.base ((Spec.map φ).base qB) = _
-    rw [Spec.map_base]
+  have hpoint : (AlgebraicGeometry.Spec.map φ ≫ T.isoSpec.inv).base qB = T.isoSpec.inv.base qA := by
+    change T.isoSpec.inv.base ((AlgebraicGeometry.Spec.map φ).base qB) = _
+    rw [AlgebraicGeometry.Spec.map_base]
     rfl
   refine ⟨qB, hpq', z, ?_⟩
   exact hpoint.trans hz.symm
 
 private lemma kernel_le_of_point_in_closed_fibre
-    {X Z T : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : T ⟶ X) [IsAffine T]
-    (z : (pullback g i : Scheme.{u})) :
+    {X Z T : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : T ⟶ X) [AlgebraicGeometry.IsAffine T]
+    (z : (pullback g i : AlgebraicGeometry.Scheme.{u})) :
     RingHom.ker (pullback.fst g i).appTop.hom ≤
       (T.isoSpec.hom.base ((pullback.fst g i).base z)).asIdeal := by
   let f := pullback.fst g i
@@ -196,12 +198,12 @@ private lemma kernel_le_of_point_in_closed_fibre
   let x := f.base z
   let p := T.isoSpec.hom.base x
   have hs : x ∈ f.ker.support := f.range_subset_ker_support ⟨z, rfl⟩
-  rw [Scheme.ker_of_isAffine f] at hs
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine f] at hs
   have hz : x ∈ T.zeroLocus (I : Set Γ(T, ⊤)) := by
-    change x ∈ (Scheme.IdealSheafData.ofIdealTop I).support at hs
-    have hm := (Scheme.IdealSheafData.mem_support_iff
-      (I := Scheme.IdealSheafData.ofIdealTop I) (x := x)).1 hs
-    simpa using hm ⟨⊤, isAffineOpen_top T⟩
+    change x ∈ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).support at hs
+    have hm := (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff
+      (I := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I) (x := x)).1 hs
+    simpa using hm ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩
   have hp : p ∈ PrimeSpectrum.zeroLocus I := by
     have himage : T.isoSpec.hom.base x ∈
         T.isoSpec.hom.base '' T.zeroLocus (I : Set Γ(T, ⊤)) := ⟨x, hz, rfl⟩
@@ -211,20 +213,20 @@ private lemma kernel_le_of_point_in_closed_fibre
   exact (PrimeSpectrum.mem_zeroLocus p I).mp hp
 
 private lemma localized_affineCover
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    {V : X.ProEt} [IsAffine V.left]
-    (A : Scheme.AffineCover.{u + 1, u} @WeaklyEtale V.left) (hfinite : Finite A.I₀)
-    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : Scheme.{u}),
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    {V : X.ProEt} [AlgebraicGeometry.IsAffine V.left]
+    (A : AlgebraicGeometry.Scheme.AffineCover.{u + 1, u} @AlgebraicGeometry.WeaklyEtale V.left) (hfinite : Finite A.I₀)
+    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes x ((pullback.fst V.hom i).base z)) :
-    ∃ (B : Scheme.AffineCover.{u + 1, u} @WeaklyEtale V.left),
+    ∃ (B : AlgebraicGeometry.Scheme.AffineCover.{u + 1, u} @AlgebraicGeometry.WeaklyEtale V.left),
       Finite B.I₀ ∧
-        (∀ k, ∃ a : A.I₀, ∃ l : Spec (B.X k) ⟶ Spec (A.X a),
+        (∀ k, ∃ a : A.I₀, ∃ l : AlgebraicGeometry.Spec (B.X k) ⟶ AlgebraicGeometry.Spec (A.X a),
           B.f k = l ≫ A.f a) ∧
-        ∀ k (w : Spec (B.X k)),
-        ∃ z : (pullback (B.f k ≫ V.hom) i : Scheme.{u}),
+        ∀ k (w : AlgebraicGeometry.Spec (B.X k)),
+        ∃ z : (pullback (B.f k ≫ V.hom) i : AlgebraicGeometry.Scheme.{u}),
           Specializes w ((pullback.fst (B.f k ≫ V.hom) i).base z) := by
   classical
-  let T (k : A.I₀) : Scheme := Spec (A.X k)
+  let T (k : A.I₀) : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (A.X k)
   let g (k : A.I₀) : T k ⟶ X := A.f k ≫ V.hom
   let I (k : A.I₀) : Ideal Γ(T k, ⊤) :=
     RingHom.ker (pullback.fst (g k) i).appTop.hom
@@ -232,9 +234,9 @@ private lemma localized_affineCover
   let B (k : A.I₀) := localizationRing (I k) 1
   let φ (k : A.I₀) : CommRingCat.of (Γ(T k, ⊤)).carrier ⟶
       CommRingCat.of (B k) := CommRingCat.ofHom (algebraMap _ _)
-  let f (k : A.I₀) : Spec (CommRingCat.of (B k)) ⟶ V.left :=
-    Spec.map (φ k) ≫ (T k).isoSpec.inv ≫ A.f k
-  let localized : Scheme.AffineCover.{u + 1, u} @WeaklyEtale V.left := {
+  let f (k : A.I₀) : AlgebraicGeometry.Spec (CommRingCat.of (B k)) ⟶ V.left :=
+    AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv ≫ A.f k
+  let localized : AlgebraicGeometry.Scheme.AffineCover.{u + 1, u} @AlgebraicGeometry.WeaklyEtale V.left := {
     I₀ := A.I₀
     X := fun k => CommRingCat.of (B k)
     f := f
@@ -247,9 +249,9 @@ private lemma localized_affineCover
       let k := A.idx xZ
       change x ∈ Set.range (f k)
       obtain ⟨p, hp⟩ := A.covers xZ
-      let : WeaklyEtale (A.f k) := A.map_prop k
-      have : Flat (A.f k) := inferInstance
-      let hgen : GeneralizingMap (A.f k).base := Flat.generalizingMap (A.f k)
+      let : AlgebraicGeometry.WeaklyEtale (A.f k) := A.map_prop k
+      have : AlgebraicGeometry.Flat (A.f k) := inferInstance
+      let hgen : GeneralizingMap (A.f k).base := AlgebraicGeometry.Flat.generalizingMap (A.f k)
       have hrel : x ⤳ (A.f k) p := by rw [hp]; exact hxz
       obtain ⟨p', hp', hmap⟩ := hgen hrel
       let gk := g k
@@ -261,10 +263,10 @@ private lemma localized_affineCover
           _ = i.base y := by
             simpa [xZ, y] using congrArg (fun h : pullback V.hom i ⟶ X => h.base z)
               (pullback.condition)
-      obtain ⟨zT, hfst, _⟩ := Scheme.Pullback.exists_preimage_pullback
+      obtain ⟨zT, hfst, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
         (f := gk) (g := i) p y hcompat
       let S := T k
-      let : IsAffine S := inferInstance
+      let : AlgebraicGeometry.IsAffine S := inferInstance
       let p₀ := S.isoSpec.hom.base p
       let p₁ := S.isoSpec.hom.base p'
       have hpI : I k ≤ p₀.asIdeal := by
@@ -281,19 +283,19 @@ private lemma localized_affineCover
         exact p₀.isPrime.ne_top ((Ideal.eq_top_iff_one p₀.asIdeal).2 hone)
       obtain ⟨q, hq⟩ := hloc
       refine ⟨q, ?_⟩
-      have hqmap : (Spec.map (φ k)).base q = p₁ := by
+      have hqmap : (AlgebraicGeometry.Spec.map (φ k)).base q = p₁ := by
         change PrimeSpectrum.comap (algebraMap (Γ(S, ⊤)).carrier (B k)) q = _
         rw [hq]
-      have hpoint : (Spec.map (φ k) ≫ S.isoSpec.inv).base q = p' := by
-        change S.isoSpec.inv.base ((Spec.map (φ k)).base q) = p'
+      have hpoint : (AlgebraicGeometry.Spec.map (φ k) ≫ S.isoSpec.inv).base q = p' := by
+        change S.isoSpec.inv.base ((AlgebraicGeometry.Spec.map (φ k)).base q) = p'
         rw [hqmap]
-        exact Scheme.hom_inv_apply S.isoSpec p'
-      change (A.f k).base ((Spec.map (φ k) ≫ S.isoSpec.inv).base q) = x
+        exact AlgebraicGeometry.Scheme.hom_inv_apply S.isoSpec p'
+      change (A.f k).base ((AlgebraicGeometry.Spec.map (φ k) ≫ S.isoSpec.inv).base q) = x
       rw [hpoint]
       exact hmap
     map_prop := by
       intro k
-      let : WeaklyEtale (A.f k) := A.map_prop k
+      let : AlgebraicGeometry.WeaklyEtale (A.f k) := A.map_prop k
       let : Algebra (Γ(T k, ⊤)).carrier (B k) := (φ k).hom.toAlgebra
       let : IsLocalization (M k) (B k) := by
         rw [isLocalization_iff_isLocalizationMap]
@@ -302,20 +304,20 @@ private lemma localized_affineCover
       let : Algebra.WeaklyEtale (Γ(T k, ⊤)).carrier (B k) :=
         (@weaklyEtale_of_isLocalization_etale_filteredColimit.{u, u, u}
           (Γ(T k, ⊤)).carrier).1 (B k) (M k)
-      have hSpecWeak : WeaklyEtale (Spec.map (φ k)) :=
+      have hSpecWeak : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (φ k)) :=
         weaklyEtale_specMap_of_algebra (φ k) inferInstance
-      let : WeaklyEtale (Spec.map (φ k)) := hSpecWeak
-      have hcomp : WeaklyEtale (Spec.map (φ k) ≫ (T k).isoSpec.inv) := inferInstance
-      let : WeaklyEtale (Spec.map (φ k) ≫ (T k).isoSpec.inv) := hcomp
-      change WeaklyEtale ((Spec.map (φ k) ≫ (T k).isoSpec.inv) ≫ A.f k)
+      let : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (φ k)) := hSpecWeak
+      have hcomp : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv) := inferInstance
+      let : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv) := hcomp
+      change AlgebraicGeometry.WeaklyEtale ((AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv) ≫ A.f k)
       exact inferInstance
   }
   refine ⟨localized, ?_, ?_, ?_⟩
   · exact hfinite
   · intro k
-    exact ⟨k, Spec.map (φ k) ≫ (T k).isoSpec.inv, rfl⟩
+    exact ⟨k, AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv, rfl⟩
   · intro k w
-    let : IsAffine (T k) := inferInstance
+    let : AlgebraicGeometry.IsAffine (T k) := inferInstance
     obtain ⟨q, hwq, zT, hzT⟩ := localized_cover_point_specialization
       (i := i) (T := T k) (g := g k) (I k) rfl w
     let y := (pullback.snd (g k) i).base zT
@@ -324,11 +326,11 @@ private lemma localized_affineCover
     change (g k).base ((pullback.fst (g k) i).base zT) = i.base y at hcompat
     have hxy : (f k ≫ V.hom).base q = i.base y := by
       have hbase : (f k ≫ V.hom).base q =
-          (g k).base ((Spec.map (φ k) ≫ (T k).isoSpec.inv).base q) := by
-        simp [f, g, Scheme.Hom.comp_base]
+          (g k).base ((AlgebraicGeometry.Spec.map (φ k) ≫ (T k).isoSpec.inv).base q) := by
+        simp [f, g, AlgebraicGeometry.Scheme.Hom.comp_base]
       rw [hbase, hzT]
       exact hcompat
-    obtain ⟨zW, hfst, _⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨zW, hfst, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := f k ≫ V.hom) (g := i) q y hxy
     refine ⟨zW, ?_⟩
     change Specializes w ((pullback.fst (f k ≫ V.hom) i).base zW)
@@ -336,28 +338,28 @@ private lemma localized_affineCover
     exact hwq
 
 private lemma no_scheme_arrow_over_disjoint_fibre
-    {U X Z : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    (i : Z ⟶ X) [IsClosedImmersion i]
-    (hdisjoint : IsEmpty (pullback j i : Scheme.{u}))
+    {U X Z : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hdisjoint : IsEmpty (pullback j i : AlgebraicGeometry.Scheme.{u}))
     {T : U.ProEt} {W : X.ProEt} (g : W.left ⟶ T.left)
-    (hg : g ≫ T.hom ≫ j = W.hom) (z : (pullback W.hom i : Scheme.{u})) : False := by
+    (hg : g ≫ T.hom ≫ j = W.hom) (z : (pullback W.hom i : AlgebraicGeometry.Scheme.{u})) : False := by
   let x := (pullback.fst W.hom i).base z
   let y := (pullback.snd W.hom i).base z
   have hcomp := congrArg (fun f : W.left ⟶ X => f.base x) hg
   have hxy : j.base (T.hom.base (g.base x)) = i.base y := by
-    simpa [Scheme.Hom.comp_base, x, y] using hcomp.trans (by
-        simpa [Scheme.Hom.comp_base, x, y] using
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, x, y] using hcomp.trans (by
+        simpa [AlgebraicGeometry.Scheme.Hom.comp_base, x, y] using
         congrArg (fun f : pullback W.hom i ⟶ X => f.base z)
           (pullback.condition))
-  obtain ⟨w, _⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨w, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := j) (g := i) (T.hom.base (g.base x)) y hxy
   exact hdisjoint.false w
 
 private lemma isEmpty_costructuredArrow_of_specializing_closed_fibre
-    {U X Z : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    (i : Z ⟶ X) [IsClosedImmersion i]
-    (hdisjoint : IsEmpty (pullback j i : Scheme.{u}))
-    {W : X.ProEt} (hW : ∀ w : W.left, ∃ z : (pullback W.hom i : Scheme.{u}),
+    {U X Z : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hdisjoint : IsEmpty (pullback j i : AlgebraicGeometry.Scheme.{u}))
+    {W : X.ProEt} (hW : ∀ w : W.left, ∃ z : (pullback W.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes w ((pullback.fst W.hom i).base z)) (hne : Nonempty W.left) :
     IsEmpty (CostructuredArrow (proetalePostcompose j).op (op W)) := by
   refine ⟨fun c => ?_⟩
@@ -460,17 +462,17 @@ private lemma isZero_sheafPullback_obj_of_refinably_no_costructured_arrows
   simpa [Functor.sheafPullbackConstruction.sheafPullback, P, H] using hH
 
 private lemma exists_no_arrow_refinement_of_proetale_cover
-    {U X Z : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    (i : Z ⟶ X) [IsClosedImmersion i]
-    (hdisjoint : IsEmpty (pullback j i : Scheme.{u}))
-    (V : X.ProEt) [IsAffine V.left]
-    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : Scheme.{u}),
+    {U X Z : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hdisjoint : IsEmpty (pullback j i : AlgebraicGeometry.Scheme.{u}))
+    (V : X.ProEt) [AlgebraicGeometry.IsAffine V.left]
+    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes x ((pullback.fst V.hom i).base z))
     (S : Sieve V)
-    (R : Presieve V) (hR : R ∈ Scheme.ProEt.precoverage X V)
+    (R : Presieve V) (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.precoverage X V)
     (hRS : ∀ ⦃Y : X.ProEt⦄ (f : Y ⟶ V), R f → S f) :
     ∃ R' : Presieve V,
-      Sieve.generate R' ∈ Scheme.ProEt.topology X V ∧
+      Sieve.generate R' ∈ AlgebraicGeometry.Scheme.ProEt.topology X V ∧
       Sieve.generate R' ≤ S ∧
       ∀ ⦃Y : X.ProEt⦄ (f : Y ⟶ V), R' f →
         IsEmpty (CostructuredArrow (proetalePostcompose j).op (op Y)) := by
@@ -479,9 +481,9 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
     exists_finite_affine_refinement_of_ProEt_presieve R hR
   obtain ⟨B, hBfin, hBfact, hBW⟩ := localized_affineCover i A hAfin hV
   let : Finite B.I₀ := hBfin
-  let J := {k : B.I₀ // Nonempty (Spec (B.X k))}
+  let J := {k : B.I₀ // Nonempty (AlgebraicGeometry.Spec (B.X k))}
   let : Finite J := Finite.of_injective Subtype.val Subtype.val_injective
-  let B' : Scheme.AffineCover @WeaklyEtale V.left := {
+  let B' : AlgebraicGeometry.Scheme.AffineCover @AlgebraicGeometry.WeaklyEtale V.left := {
     I₀ := J
     X := fun k => B.X k.val
     f := fun k => B.f k.val
@@ -493,75 +495,75 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
     map_prop := fun k => B.map_prop k.val
   }
   let W (k : J) : X.ProEt := by
-    let : WeaklyEtale (B'.f k) := B'.map_prop k
-    exact Scheme.ProEt.mk (B'.f k ≫ V.hom)
+    let : AlgebraicGeometry.WeaklyEtale (B'.f k) := B'.map_prop k
+    exact AlgebraicGeometry.Scheme.ProEt.mk (B'.f k ≫ V.hom)
   let gen (k : J) : W k ⟶ V := MorphismProperty.Over.homMk
-    (P := @WeaklyEtale) (Q := ⊤) (B'.f k) (by rfl)
+    (P := @AlgebraicGeometry.WeaklyEtale) (Q := ⊤) (B'.f k) (by rfl)
   let R' : Presieve V := Presieve.ofArrows W gen
-  have hbase : Presieve.ofArrows (fun k : J => Spec (B'.X k))
-      (fun k => B'.f k) ∈ Scheme.proetalePrecoverage V.left := by
+  have hbase : Presieve.ofArrows (fun k : J => AlgebraicGeometry.Spec (B'.X k))
+      (fun k => B'.f k) ∈ AlgebraicGeometry.Scheme.proetalePrecoverage V.left := by
     let : Finite B'.cover.I₀ := by
       change Finite J
       infer_instance
-    let : ∀ k, IsAffine (B'.cover.X k) := by
+    let : ∀ k, AlgebraicGeometry.IsAffine (B'.cover.X k) := by
       intro k
-      exact isAffine_Spec (B'.X k)
-    let : ∀ k, IsAffineHom (B'.cover.f k) := by
+      exact AlgebraicGeometry.isAffine_Spec (B'.X k)
+    let : ∀ k, AlgebraicGeometry.IsAffineHom (B'.cover.f k) := by
       intro k
-      have : IsAffine (B'.cover.X k) := isAffine_Spec (B'.X k)
-      have : IsAffine V.left := ‹IsAffine V.left›
+      have : AlgebraicGeometry.IsAffine (B'.cover.X k) := AlgebraicGeometry.isAffine_Spec (B'.X k)
+      have : AlgebraicGeometry.IsAffine V.left := ‹AlgebraicGeometry.IsAffine V.left›
       infer_instance
-    let : ∀ k, QuasiCompact (B'.cover.f k) := by
+    let : ∀ k, AlgebraicGeometry.QuasiCompact (B'.cover.f k) := by
       intro k
       infer_instance
-    let : Scheme.JointlySurjective (Scheme.precoverage @WeaklyEtale) := by
+    let : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) := by
       constructor
       intro T R hR x
-      change R ∈ Scheme.jointlySurjectivePrecoverage T ∧ _ at hR
-      rw [Scheme.jointlySurjectivePrecoverage,
+      change R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage T ∧ _ at hR
+      rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
         Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hR
       exact hR.1 x
-    have : QuasiCompactCover B'.cover.toPreZeroHypercover := QuasiCompactCover.of_finite
+    have : AlgebraicGeometry.QuasiCompactCover B'.cover.toPreZeroHypercover := AlgebraicGeometry.QuasiCompactCover.of_finite
     let C := B'.cover.ofQuasiCompactCover
     exact C.mem₀
-  have hsmall : R' ∈ Scheme.ProEt.precoverage X V := by
-    change R'.map (Scheme.ProEt.forget X ⋙ Over.forget X) ∈
-      Scheme.proetalePrecoverage V.left
+  have hsmall : R' ∈ AlgebraicGeometry.Scheme.ProEt.precoverage X V := by
+    change R'.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage V.left
     rw [Presieve.map_ofArrows]
     have harrowEq : Presieve.ofArrows
-      (fun k : J => (Scheme.ProEt.forget X ⋙ Over.forget X).obj (W k))
-      (fun k => (Scheme.ProEt.forget X ⋙ Over.forget X).map (gen k)) =
-      Presieve.ofArrows (fun k : J => Spec (B'.X k)) (fun k => B'.f k) := by
+      (fun k : J => (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).obj (W k))
+      (fun k => (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).map (gen k)) =
+      Presieve.ofArrows (fun k : J => AlgebraicGeometry.Spec (B'.X k)) (fun k => B'.f k) := by
       congr 1
     rw [harrowEq]
     exact hbase
-  have hgen : Sieve.generate R' ∈ Scheme.ProEt.topology X V := by
-    rw [Scheme.ProEt.topology]
+  have hgen : Sieve.generate R' ∈ AlgebraicGeometry.Scheme.ProEt.topology X V := by
+    rw [AlgebraicGeometry.Scheme.ProEt.topology]
     exact Precoverage.generate_mem_toGrothendieck hsmall
   have hle : Sieve.generate R' ≤ S := by
     rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
     intro k
     obtain ⟨a, l, hfac⟩ := hBfact k.val
     let Aobj : X.ProEt := by
-      let : WeaklyEtale (A.f a) := A.map_prop a
-      exact Scheme.ProEt.mk (A.f a ≫ V.hom)
+      let : AlgebraicGeometry.WeaklyEtale (A.f a) := A.map_prop a
+      exact AlgebraicGeometry.Scheme.ProEt.mk (A.f a ≫ V.hom)
     let uidx := aq.s₀ a
     let Uobj : X.ProEt := by
-      let : WeaklyEtale (Acover.f uidx) := Acover.map_prop uidx
-      exact Scheme.ProEt.mk (Acover.f uidx ≫ V.hom)
+      let : AlgebraicGeometry.WeaklyEtale (Acover.f uidx) := Acover.map_prop uidx
+      exact AlgebraicGeometry.Scheme.ProEt.mk (Acover.f uidx ≫ V.hom)
     have hqcomp : aq.h₀ a ≫ Acover.f uidx = A.f a := by
-      simpa [uidx, Scheme.AffineCover.cover] using aq.w₀ a
+      simpa [uidx, AlgebraicGeometry.Scheme.AffineCover.cover] using aq.w₀ a
     have hqcompV : aq.h₀ a ≫ (Acover.f uidx ≫ V.hom) = A.f a ≫ V.hom :=
       (Category.assoc (aq.h₀ a) (Acover.f uidx) V.hom).symm.trans
         (congrArg (fun f => f ≫ V.hom) hqcomp)
     let aToU : Aobj ⟶ Uobj := MorphismProperty.Over.homMk
-      (P := @WeaklyEtale) (Q := ⊤) (aq.h₀ a) hqcompV
-    let memU : R.map (Scheme.ProEt.forget X ⋙ Over.forget X) (Acover.f uidx) := by
+      (P := @AlgebraicGeometry.WeaklyEtale) (Q := ⊤) (aq.h₀ a) hqcompV
+    let memU : R.map (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) (Acover.f uidx) := by
       rw [← hAeq]
       exact Presieve.ofArrows.mk uidx
     have memPush : Presieve.functorPushforward
-        (Scheme.ProEt.forget X ⋙ Over.forget X) R (Acover.f uidx) :=
-      Presieve.map_le_functorPushforward (Scheme.ProEt.forget X ⋙ Over.forget X) R _ _ memU
+        (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) R (Acover.f uidx) :=
+      Presieve.map_le_functorPushforward (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) R _ _ memU
     let liftData := Presieve.getFunctorPushforwardStructure memPush
     let T₀ := liftData.preobj
     let r := liftData.premap
@@ -569,7 +571,7 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
     have hr : R r := liftData.cover
     have hfacU' : Acover.f uidx = g₀ ≫ r.left := liftData.fac
     let gToT : Uobj ⟶ T₀ := MorphismProperty.Over.homMk
-      (P := @WeaklyEtale) (Q := ⊤) g₀ (by
+      (P := @AlgebraicGeometry.WeaklyEtale) (Q := ⊤) g₀ (by
         have hrw : r.left ≫ V.hom = T₀.hom := r.w.trans (by simp [T₀])
         calc
           g₀ ≫ T₀.hom = g₀ ≫ (r.left ≫ V.hom) :=
@@ -580,7 +582,7 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
     have hUmem : S (gToT ≫ r) := S.downward_closed hrS gToT
     have hfac' : B'.f k = l ≫ A.f a := by simpa [B'] using hfac
     let bToA : W k ⟶ Aobj := MorphismProperty.Over.homMk
-      (P := @WeaklyEtale) (Q := ⊤) l (by
+      (P := @AlgebraicGeometry.WeaklyEtale) (Q := ⊤) l (by
         change l ≫ (A.f a ≫ V.hom) = B'.f k ≫ V.hom
         rw [hfac']
         simp [Category.assoc])
@@ -601,14 +603,14 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
   refine ⟨R', hgen, hle, ?_⟩
   intro Y f hf
   rcases hf with ⟨k⟩
-  let : IsAffine (W k).left := by
-    change IsAffine (Spec (B'.X k))
+  let : AlgebraicGeometry.IsAffine (W k).left := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (B'.X k))
     infer_instance
   have hWk : ∀ w : (W k).left,
-      ∃ z : (pullback (W k).hom i : Scheme.{u}),
+      ∃ z : (pullback (W k).hom i : AlgebraicGeometry.Scheme.{u}),
         Specializes w ((pullback.fst (W k).hom i).base z) := by
     intro w
-    change ∃ z : (pullback (B'.f k ≫ V.hom) i : Scheme.{u}),
+    change ∃ z : (pullback (B'.f k ≫ V.hom) i : AlgebraicGeometry.Scheme.{u}),
       Specializes w ((pullback.fst (B'.f k ≫ V.hom) i).base z)
     exact hBW k.val w
   exact isEmpty_costructuredArrow_of_specializing_closed_fibre j i hdisjoint
@@ -618,67 +620,67 @@ private lemma exists_no_arrow_refinement_of_proetale_cover
 specialize to a closed fibre disjoint from the weakly étale source. -/
 @[stacks 09AG]
 theorem isZero_extensionByZero_sections_of_specializes_to_closed
-    {U X Z : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    (i : Z ⟶ X) [IsClosedImmersion i]
-    (hdisjoint : IsEmpty (pullback j i : Scheme.{u}))
-    (V : X.ProEt) [IsAffine V.left]
-    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : Scheme.{u}),
+    {U X Z : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hdisjoint : IsEmpty (pullback j i : AlgebraicGeometry.Scheme.{u}))
+    (V : X.ProEt) [AlgebraicGeometry.IsAffine V.left]
+    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes x ((pullback.fst V.hom i).base z))
-    (F : Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v}) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v}) :
     IsZero (((Abelian.extensionByZero j).obj F).obj.obj (op V)) := by
   let G := proetalePostcompose j
   let := proetalePostcompose_isContinuous j
-  let : HasSheafify (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+  let : HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
     hasSheafifyEssentiallySmallSite _ _
-  let : (Scheme.ProEt.topology X).WEqualsLocallyBijective
+  let : (AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) v} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let : Scheme.proetalePrecoverage.HasIsos := by
+  let : AlgebraicGeometry.Scheme.proetalePrecoverage.HasIsos := by
     infer_instance
-  let : Scheme.proetalePrecoverage.IsStableUnderComposition := by
+  let : AlgebraicGeometry.Scheme.proetalePrecoverage.IsStableUnderComposition := by
     infer_instance
-  let : Scheme.proetalePrecoverage.IsStableUnderBaseChange := by
+  let : AlgebraicGeometry.Scheme.proetalePrecoverage.IsStableUnderBaseChange := by
     infer_instance
-  let : (Scheme.ProEt.precoverage X).HasIsos := by
-    unfold Scheme.ProEt.precoverage
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).HasIsos := by
+    unfold AlgebraicGeometry.Scheme.ProEt.precoverage
     infer_instance
-  let : (Scheme.ProEt.precoverage X).IsStableUnderComposition := by
-    unfold Scheme.ProEt.precoverage
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderComposition := by
+    unfold AlgebraicGeometry.Scheme.ProEt.precoverage
     infer_instance
-  let : (Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
-    unfold Scheme.ProEt.precoverage
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
+    unfold AlgebraicGeometry.Scheme.ProEt.precoverage
     infer_instance
-  let : (Scheme.ProEt.precoverage X).HasPullbacks := by infer_instance
-  have hRefine : ∀ (S : Sieve V), S ∈ Scheme.ProEt.topology X V →
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).HasPullbacks := by infer_instance
+  have hRefine : ∀ (S : Sieve V), S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V →
       ∃ R' : Presieve V,
-        Sieve.generate R' ∈ Scheme.ProEt.topology X V ∧
+        Sieve.generate R' ∈ AlgebraicGeometry.Scheme.ProEt.topology X V ∧
         Sieve.generate R' ≤ S ∧
         ∀ ⦃Y : X.ProEt⦄ (f : Y ⟶ V), R' f →
           IsEmpty (CostructuredArrow G.op (op Y)) := by
     intro S hS
-    have htop : S ∈ (Scheme.ProEt.precoverage X).toGrothendieck V := by
-      simpa [Scheme.ProEt.topology] using hS
+    have htop : S ∈ (AlgebraicGeometry.Scheme.ProEt.precoverage X).toGrothendieck V := by
+      simpa [AlgebraicGeometry.Scheme.ProEt.topology] using hS
     rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at htop
     obtain ⟨R, hR, hRS⟩ := htop
     exact exists_no_arrow_refinement_of_proetale_cover j i hdisjoint V hV S R hR hRS
   have hpull : IsZero (((Functor.sheafPullbackConstruction.sheafPullback G
-      AddCommGrpCat.{max (u + 1) v} (Scheme.ProEt.topology U)
-      (Scheme.ProEt.topology X)).obj F).obj.obj (op V)) :=
+      AddCommGrpCat.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology U)
+      (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.obj (op V)) :=
     isZero_sheafPullback_obj_of_refinably_no_costructured_arrows
       (C := U.ProEt) (D := X.ProEt) (G := G)
-      (J := Scheme.ProEt.topology U) (K := Scheme.ProEt.topology X)
+      (J := AlgebraicGeometry.Scheme.ProEt.topology U) (K := AlgebraicGeometry.Scheme.ProEt.topology X)
       (F := F) (Y := V) hRefine
   have hAdj :
       Abelian.extensionByZero j ⊣
         G.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) := by
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) := by
     change Abelian.extensionByZero j ⊣ Abelian.proetaleRestriction j
     exact Abelian.extensionByZero_adjunction j
   let hAdj₂ := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous G
-    AddCommGrpCat.{max (u + 1) v} (Scheme.ProEt.topology U)
-    (Scheme.ProEt.topology X)
+    AddCommGrpCat.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology U)
+    (AlgebraicGeometry.Scheme.ProEt.topology X)
   let e := Adjunction.leftAdjointUniq hAdj hAdj₂
-  let eP := (sheafToPresheaf (Scheme.ProEt.topology X)
+  let eP := (sheafToPresheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
     AddCommGrpCat.{max (u + 1) v}).mapIso (e.app F)
   have hpoint : IsIso (eP.hom.app (op V)) := by infer_instance
   exact IsZero.of_iso hpull (asIso (eP.hom.app (op V)))
@@ -686,3 +688,4 @@ theorem isZero_extensionByZero_sections_of_specializes_to_closed
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

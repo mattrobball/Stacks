@@ -28,10 +28,11 @@ this file therefore also imports with `import all`: that lemma cannot be made pu
 * [StacksProject 04Y2](https://stacks.math.columbia.edu/tag/04Y2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory
+open _root_.CategoryTheory
 universe vb v u₀ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace CategoryTheory.TwoFibreProductOver
@@ -69,20 +70,20 @@ open Opposite _root_.CategoryTheory.Functor in
 morphism of `𝒴` between the chosen pullbacks of their images along `W'.hom`; the comparison
 isomorphism is that morphism, read through the comparisons of Stacks 042V and invertible because
 `p𝒴` is fibred in groupoids. -/
-private noncomputable def objOf (h𝒴 : p𝒴.IsFiberedInGroupoids) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
+private noncomputable def objOf (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
     {z : 𝒵} (hzV : p𝒵.obj z = V) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W')) :
     TwoFibreProductOver p𝒳 p𝒵 p𝒴 f g :=
   have : IsGroupoid (p𝒴.Fiber W'.left) := h𝒴.fiber_isGroupoid W'.left
   have : IsIso ψW := IsGroupoid.all_isIso ψW
   { base := W'.left
-    x := (pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).val
-    y := (pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).val
-    hx := (pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).property
-    hy := (pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).property
+    x := (Functor.pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).val
+    y := (Functor.pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).val
+    hx := (Functor.pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).property
+    hy := (Functor.pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).property
     iso :=
       Fiber.fiberInclusion.mapIso
         ((hf₁.mapPullbackFiberIso (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).symm ≪≫
@@ -95,11 +96,11 @@ include hf₁ hg₁ in
 open Opposite _root_.CategoryTheory.Functor in
 omit [(structureFunctor p𝒳 p𝒵 p𝒴 f g).IsFibered] in
 @[simp]
-private lemma objOf_base (h𝒴 : p𝒴.IsFiberedInGroupoids) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
+private lemma objOf_base (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
     {z : 𝒵} (hzV : p𝒵.obj z = V) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W')) :
     (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).base = W'.left :=
   rfl
@@ -108,37 +109,37 @@ include hf₁ hg₁ in
 open Opposite _root_.CategoryTheory.Functor in
 omit [(structureFunctor p𝒳 p𝒵 p𝒴 f g).IsFibered] in
 @[simp]
-private lemma objOf_x (h𝒴 : p𝒴.IsFiberedInGroupoids) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V) {z : 𝒵}
+private lemma objOf_x (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V) {z : 𝒵}
     (hzV : p𝒵.obj z = V) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W')) :
-    (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).x = (pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).val :=
+    (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).x = (Functor.pullbackFiber p𝒳 (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).val :=
   rfl
 
 include hf₁ hg₁ in
 open Opposite _root_.CategoryTheory.Functor in
 omit [(structureFunctor p𝒳 p𝒵 p𝒴 f g).IsFibered] in
 @[simp]
-private lemma objOf_y (h𝒴 : p𝒴.IsFiberedInGroupoids) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V) {z : 𝒵}
+private lemma objOf_y (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V) {z : 𝒵}
     (hzV : p𝒵.obj z = V) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W')) :
-    (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).y = (pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).val :=
+    (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).y = (Functor.pullbackFiber p𝒵 (⟨z, hzV⟩ : p𝒵.Fiber V) W'.hom).val :=
   rfl
 
 include hf₁ hg₁ in
 open Opposite _root_.CategoryTheory.Functor in
 omit [(structureFunctor p𝒳 p𝒵 p𝒴 f g).IsFibered] in
 /-- The comparison isomorphism of `CategoryTheory.TwoFibreProductOver.objOf`, in `𝒴`. -/
-private lemma objOf_iso_hom (h𝒴 : p𝒴.IsFiberedInGroupoids) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
+private lemma objOf_iso_hom (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) {V : 𝒞} {x : 𝒳} (hxV : p𝒳.obj x = V)
     {z : 𝒵} (hzV : p𝒵.obj z = V) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W')) :
     (objOf hf₁ hg₁ h𝒴 hxV hzV W' ψW).iso.hom =
       Fiber.fiberInclusion.map (hf₁.mapPullbackFiberIso (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).inv ≫
@@ -167,8 +168,8 @@ cartesian morphisms over `u` from the two components of `P'`, a vertical `ω` fi
 square, and a morphism `ψW` of `𝒴` between the chosen pullbacks of `f x` and `g z` whose image
 under `j` is `ω` base changed, this produces `CategoryTheory.TwoFibreProductOver.objOf` together
 with a morphism `H P ⟶ P'` strongly cartesian over `W'.hom ≫ u`. -/
-private lemma objStepConstruct (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (hq' : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFiberedInGroupoids)
+private lemma objStepConstruct (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (hq' : (Functor.IsFiberedInGroupoids (structureFunctor p𝒳' p𝒵' p𝒴' f' g')))
     (_hf'₁ : Functor.IsFibredOneMorphism p𝒳' p𝒴' f')
     (_hg'₁ : Functor.IsFibredOneMorphism p𝒵' p𝒴' g')
     (α : i ⋙ f' ≅ f ⋙ j) (β : k ⋙ g' ≅ g ⋙ j)
@@ -182,17 +183,17 @@ private lemma objStepConstruct (h𝒴 : p𝒴.IsFiberedInGroupoids)
     (hb : p𝒵'.IsHomLift u b) (hzV : p𝒵.obj z = V) (ω : f'.obj (i.obj x) ⟶ g'.obj (k.obj z))
     (hωfac : ω ≫ g'.map b = f'.map a ≫ P'.iso.hom) (W' : Over V)
     (ψW :
-      (morPresheaf p𝒴 ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
+      (Functor.morPresheaf p𝒴 ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)).obj
         (op W'))
     (hψW :
       j.map (Fiber.fiberInclusion.map ψW) ≫
           j.map
             (IsPreFibered.pullbackMap
-              ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)).property W'.hom) =
+              ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)).property W'.hom) =
         j.map
             (IsPreFibered.pullbackMap
-              ((fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)).property W'.hom) ≫
+              ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)).property W'.hom) ≫
           (α.inv.app x ≫ ω ≫ β.hom.app z)) :
     ∃ (P : TwoFibreProductOver p𝒳 p𝒵 p𝒴 f g) (φ : H.obj P ⟶ P'),
       (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsStronglyCartesian (W'.hom ≫ u) φ := by
@@ -238,13 +239,13 @@ private lemma objStepConstruct (h𝒴 : p𝒴.IsFiberedInGroupoids)
         j.map (g.map (IsPreFibered.pullbackMap (⟨z, hzV⟩ : p𝒵.Fiber V).property W'.hom)) =
       j.map
         (IsPreFibered.pullbackMap
-          ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)).property W'.hom) := by
+          ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)).property W'.hom) := by
     rw [← Functor.map_comp, Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac]
   have hMF :
     j.map (Fiber.fiberInclusion.map (hf₁.mapPullbackFiberIso (⟨x, hxV⟩ : p𝒳.Fiber V) W'.hom).inv) ≫
         j.map
           (IsPreFibered.pullbackMap
-            ((fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)).property W'.hom) =
+            ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)).property W'.hom) =
       j.map (f.map (IsPreFibered.pullbackMap (⟨x, hxV⟩ : p𝒳.Fiber V).property W'.hom)) := by
     rw [← Functor.map_comp, Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac]
   have hdag :
@@ -288,42 +289,42 @@ open Opposite _root_.CategoryTheory.Functor in
 `j` is that morphism base changed along `W'.hom`. -/
 private lemma sec_fac (hj₁ : Functor.IsFibredOneMorphism p𝒴 p𝒴' j) {V : 𝒞} (y w : p𝒴.Fiber V)
     (θsec :
-      (morPresheaf p𝒴' ((fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
-            ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).obj
+      (Functor.morPresheaf p𝒴' ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
+            ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).obj
         (op (Over.mk (𝟙 V))))
     (θ : j.obj y.val ⟶ j.obj w.val)
     (hθ :
       Fiber.fiberInclusion.map θsec ≫
-          IsPreFibered.pullbackMap ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w).property
+          IsPreFibered.pullbackMap ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w).property
             (Over.mk (𝟙 V) : Over V).hom =
-        IsPreFibered.pullbackMap ((fiberFunctorOfCompEq hj₁.comp_eq V).obj y).property
+        IsPreFibered.pullbackMap ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj y).property
             (Over.mk (𝟙 V) : Over V).hom ≫
           θ)
-    {W' : Over V} (h : W' ⟶ Over.mk (𝟙 V)) (ψW : (morPresheaf p𝒴 y w).obj (op W'))
+    {W' : Over V} (h : W' ⟶ Over.mk (𝟙 V)) (ψW : (Functor.morPresheaf p𝒴 y w).obj (op W'))
     (hap :
       (hj₁.morPresheafMap y w).app (op W') ψW =
-        (morPresheaf p𝒴' ((fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
-              ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).map
+        (Functor.morPresheaf p𝒴' ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
+              ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).map
           h.op θsec) :
     j.map (Fiber.fiberInclusion.map ψW) ≫ j.map (IsPreFibered.pullbackMap w.property W'.hom) =
       j.map (IsPreFibered.pullbackMap y.property W'.hom) ≫ θ := by
   have hrfl :
-    (morPresheaf p𝒴' ((fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
-            ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).map
+    (Functor.morPresheaf p𝒴' ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
+            ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w)).map
         h.op θsec =
-      morRestrict p𝒴' ((fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
-        ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w) h θsec :=
+      Functor.morRestrict p𝒴' ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj y)
+        ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w) h θsec :=
     rfl
   rw [hrfl] at hap
   have h1 :=
     congrArg
       (fun m =>
         Fiber.fiberInclusion.map m ≫
-          IsPreFibered.pullbackMap ((fiberFunctorOfCompEq hj₁.comp_eq V).obj w).property W'.hom)
+          IsPreFibered.pullbackMap ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj w).property W'.hom)
       hap
   simp only [fiberInclusion_morPresheafMap_app, Category.assoc,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac, morRestrict_fac, hθ] at h1
-  rw [pullbackFiberMap_fac_assoc, ←
+    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac, Functor.morRestrict_fac, hθ] at h1
+  rw [Functor.pullbackFiberMap_fac_assoc, ←
     Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac hj₁ y W'.hom, Category.assoc] at h1
   exact (cancel_epi _).mp h1
 
@@ -336,9 +337,9 @@ and `k z` to the two components of `P'`, the comparison isomorphism of `P'` yiel
 by the universal property of the second one; `ω` is locally in the image of `j` because `j`
 sheafifies the morphism presheaves, and on the covering where it is
 `CategoryTheory.TwoFibreProductOver.objStepConstruct` applies. -/
-lemma objStep (J : GrothendieckTopology 𝒞) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (hq' : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFiberedInGroupoids)
+lemma objStep (J : GrothendieckTopology 𝒞) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒴' : (Functor.IsFiberedInGroupoids p𝒴'))
+    (hq' : (Functor.IsFiberedInGroupoids (structureFunctor p𝒳' p𝒵' p𝒴' f' g')))
     (hf'₁ : Functor.IsFibredOneMorphism p𝒳' p𝒴' f') (hg'₁ : Functor.IsFibredOneMorphism p𝒵' p𝒴' g')
     (hj₁ : Functor.IsFibredOneMorphism p𝒴 p𝒴' j) (α : i ⋙ f' ≅ f ⋙ j)
     (hα : ∀ x : 𝒳, p𝒴'.IsHomLift (𝟙 (p𝒳.obj x)) (α.hom.app x)) (β : k ⋙ g' ≅ g ⋙ j)
@@ -388,44 +389,44 @@ lemma objStep (J : GrothendieckTopology 𝒞) (h𝒴 : p𝒴.IsFiberedInGroupoid
   have hαxi := isHomLift_inv_app α x hαx
   have hθ : p𝒴'.IsHomLift (𝟙 V) (α.inv.app x ≫ ω ≫ β.hom.app z) := inferInstance
   set θfib :
-    (fiberFunctorOfCompEq hj₁.comp_eq V).obj ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩) ⟶
-      (fiberFunctorOfCompEq hj₁.comp_eq V).obj
-        ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩) :=
+    (Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩) ⟶
+      (Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+        ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩) :=
     ⟨α.inv.app x ≫ ω ≫ β.hom.app z, hθ⟩ with hθfibdef
   set θsec :
-    (morPresheaf p𝒴'
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-            ((fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)))
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)))).obj
+    (Functor.morPresheaf p𝒴'
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+            ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)))
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)))).obj
       (op (Over.mk (𝟙 V))) :=
-    (pullbackFiberIdIso
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-            ((fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)))).hom ≫
+    (Functor.pullbackFiberIdIso
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+            ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V)))).hom ≫
       θfib ≫
-      (pullbackFiberIdIso
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)))).inv with
+      (Functor.pullbackFiberIdIso
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V)))).inv with
     hθsecdef
   have hLS :=
-    hmor𝒴 V ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-      ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)
+    hmor𝒴 V ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+      ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩)
   refine
     ⟨Sieve.overEquiv (Over.mk (𝟙 V))
         (Presheaf.imageSieve
-          (hj₁.morPresheafMap ((fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
-            ((fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩))
+          (hj₁.morPresheafMap ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj ⟨x, hxV⟩)
+            ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj ⟨z, hzV⟩))
           θsec),
       hLS.imageSieve_mem θsec, ?_⟩
   have hθprop :
     Fiber.fiberInclusion.map θsec ≫
         IsPreFibered.pullbackMap
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-              ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V))).property
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+              ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V))).property
           (𝟙 V) =
       IsPreFibered.pullbackMap
-          ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-              ((fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V))).property
+          ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+              ((Functor.fiberFunctorOfCompEq hf₁.comp_eq V).obj (⟨x, hxV⟩ : p𝒳.Fiber V))).property
           (𝟙 V) ≫
         (α.inv.app x ≫ ω ≫ β.hom.app z) := by
     have hθfibι : Fiber.fiberInclusion.map θfib = α.inv.app x ≫ ω ≫ β.hom.app z := by
@@ -434,13 +435,13 @@ lemma objStep (J : GrothendieckTopology 𝒞) (h𝒴 : p𝒴.IsFiberedInGroupoid
     have hid :
       β.hom.app z ≫
           𝟙
-            ((fiberFunctorOfCompEq hj₁.comp_eq V).obj
-                ((fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V))).val =
+            ((Functor.fiberFunctorOfCompEq hj₁.comp_eq V).obj
+                ((Functor.fiberFunctorOfCompEq hg₁.comp_eq V).obj (⟨z, hzV⟩ : p𝒵.Fiber V))).val =
         β.hom.app z :=
       Category.comp_id _
     rw [hθsecdef]
     simp only [Over.mk_hom, Over.mk_left, Functor.map_comp, Category.assoc, hθfibι,
-      pullbackFiberIdIso_inv_fac, pullbackFiberIdIso_hom_fac, hid]
+      Functor.pullbackFiberIdIso_inv_fac, Functor.pullbackFiberIdIso_hom_fac, hid]
   intro W t htmem
   rw [Sieve.overEquiv_iff] at htmem
   obtain ⟨ψW, hap⟩ := htmem
@@ -455,3 +456,4 @@ end
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

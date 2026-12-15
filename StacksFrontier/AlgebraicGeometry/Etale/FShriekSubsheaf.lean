@@ -81,17 +81,19 @@ The coefficient universe `v` is independent of the scheme universe `u`.
 * [Stacks Project, Tag 0F4X](https://stacks.math.columbia.edu/tag/0F4X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Support
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- A section and its negative have the same maximal zero open. -/
@@ -109,7 +111,7 @@ public theorem zeroOpen_zero (U : SmallEtale B S hS) :
   refine top_unique (le_sSup ?_)
   change IsZeroOpen B S hS F U 0 ⊤
   refine ⟨U, 𝟙 U, ?_, by simp, by simp⟩
-  simpa using (inferInstance : IsOpenImmersion (𝟙 ((SmallEtale.toScheme B S hS).obj U)))
+  simpa using (inferInstance : AlgebraicGeometry.IsOpenImmersion (𝟙 ((SmallEtale.toScheme B S hS).obj U)))
 
 /-- The maximal zero open of a restricted section is the inverse image of the maximal zero
 open. -/
@@ -156,15 +158,15 @@ public def properSupportSections (V : SmallEtale B Y.obj Y.property)
   let Z : Closeds ((SmallEtale.toScheme B X.obj X.property).obj
       ((smallEtaleBaseChange B f).obj V)) :=
     (zeroOpen B X.obj X.property F ((smallEtaleBaseChange B f).obj V) s).compl
-  exact IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
+  exact AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
     B.inclusion.map (pullback.fst V.obj.hom f))
 
 /-- The projection `X ×_Y V ⟶ V` of a base change of a morphism locally of finite type is
 locally of finite type. -/
 public theorem locallyOfFiniteType_baseChangeProjection
-    [LocallyOfFiniteType (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property) :
     haveI := hasPullbacks_bigEtaleSite B
-    LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) := by
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) := by
   have := hasPullbacks_bigEtaleSite B
   exact MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback V.obj.hom f).flip.map B.inclusion) inferInstance
@@ -209,16 +211,16 @@ private theorem preimage_compl_zeroOpen_baseChange {U V : SmallEtale B Y.obj Y.p
 /-- **Stacks 0F4X.** The proper-support condition is stable under restriction along an arrow of
 the small étale site of `Y`. -/
 @[stacks 0F4X "stability under restriction"]
-public theorem properSupportSections_restrict [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem properSupportSections_restrict [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (U V : SmallEtale B Y.obj Y.property) (a : V ⟶ U)
     (s : F.obj.obj (op ((smallEtaleBaseChange B f).obj U)))
     (hs : properSupportSections B f F U s) :
     properSupportSections B f F V (F.obj.map ((smallEtaleBaseChange B f).map a).op s) := by
   have := hasPullbacks_bigEtaleSite B
   have := preservesPullbacks_bigEtaleSiteInclusion B
-  have hfu : LocallyOfFiniteType (B.inclusion.map (pullback.fst U.obj.hom f)) :=
+  have hfu : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst U.obj.hom f)) :=
     locallyOfFiniteType_baseChangeProjection B f U
-  have hfv : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have hfv : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
     locallyOfFiniteType_baseChangeProjection B f V
   have hZ' := isProperOver_preimage_baseChange
     (B.inclusion.map ((Over.pullback f).map a.hom).left)
@@ -235,7 +237,7 @@ public theorem mem_fpqcPrecoverage_of_isCovering (U : SmallEtale B Y.obj Y.prope
     (E : PreZeroHypercover.{u + 1} U) (hE : SmallEtale.IsCovering B Y.obj Y.property ⟨U, E⟩) :
     Presieve.ofArrows (fun i => (SmallEtale.toScheme B Y.obj Y.property).obj (E.X i))
         (fun i => (SmallEtale.toScheme B Y.obj Y.property).map (E.f i)) ∈
-      Scheme.fpqcPrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj U) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj U) := by
   have hEtale := BigEtaleSite.IsCovering.etale
     (𝒰 := ⟨(SmallEtale.inclusion B Y.obj Y.property ⋙
       BigEtaleOver.forget B Y.obj Y.property).obj U,
@@ -243,20 +245,20 @@ public theorem mem_fpqcPrecoverage_of_isCovering (U : SmallEtale B Y.obj Y.prope
         BigEtaleOver.forget B Y.obj Y.property)⟩) hE
   refine Scheme.etalePrecoverage_le_fpqcPrecoverage _ ?_
   change (E.map (SmallEtale.toScheme B Y.obj Y.property)).presieve₀ ∈
-    Scheme.etalePrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj U)
+    AlgebraicGeometry.Scheme.etalePrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj U)
   exact hEtale
 
 /-- **Stacks 0F4X.** The proper-support condition is local for the fpqc topology on the test
 object. -/
 @[stacks 0F4X "locality of the proper support condition"]
-public theorem properSupportSections_descend [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem properSupportSections_descend [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (s : F.obj.obj (op ((smallEtaleBaseChange B f).obj V)))
     {ι : Type w} (W : ι → SmallEtale B Y.obj Y.property) (a : ∀ i, W i ⟶ V)
     (hcover : Presieve.ofArrows
       (fun i => (SmallEtale.toScheme B Y.obj Y.property).obj (W i))
       (fun i => (SmallEtale.toScheme B Y.obj Y.property).map (a i)) ∈
-        Scheme.fpqcPrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj V))
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((SmallEtale.toScheme B Y.obj Y.property).obj V))
     (hloc : ∀ i, properSupportSections B f F (W i)
       (F.obj.map ((smallEtaleBaseChange B f).map (a i)).op s)) :
     properSupportSections B f F V s := by
@@ -265,14 +267,14 @@ public theorem properSupportSections_descend [LocallyOfFiniteType (B.inclusion.m
   set fu := B.inclusion.map (pullback.fst V.obj.hom f)
   set Z : Closeds (B.inclusion.obj ((Over.pullback f).obj V.obj).left) :=
     (zeroOpen B X.obj X.property F ((smallEtaleBaseChange B f).obj V) s).compl
-  have hfu : LocallyOfFiniteType fu := locallyOfFiniteType_baseChangeProjection B f V
+  have hfu : AlgebraicGeometry.LocallyOfFiniteType fu := locallyOfFiniteType_baseChangeProjection B f V
   refine isProperOver_of_fpqc fu Z ⟨ι,
     fun i => (SmallEtale.toScheme B Y.obj Y.property).obj (W i),
     fun i => (SmallEtale.toScheme B Y.obj Y.property).map (a i), hcover, fun i => ?_⟩
   set gi := (SmallEtale.toScheme B Y.obj Y.property).map (a i)
   set fv := B.inclusion.map (pullback.fst (W i).obj.hom f)
   set q := B.inclusion.map ((Over.pullback f).map (a i).hom).left
-  have hfv : LocallyOfFiniteType fv := locallyOfFiniteType_baseChangeProjection B f (W i)
+  have hfv : AlgebraicGeometry.LocallyOfFiniteType fv := locallyOfFiniteType_baseChangeProjection B f (W i)
   have hsq : IsPullback q fv fu gi := isPullback_baseChange_projection B f (a i)
   have hloc_q : IsProperOver fv (Z.preimage q.continuous) :=
     (preimage_compl_zeroOpen_baseChange B f F (a i) s) ▸ hloc i
@@ -290,11 +292,11 @@ public theorem properSupportSections_descend [LocallyOfFiniteType (B.inclusion.m
 
 /-- The sections of `f_* F` over a test object whose support is proper over it, as an additive
 subgroup. -/
-public def properSupportSubgroup [LocallyOfFiniteType (B.inclusion.map f)]
+public def properSupportSubgroup [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) :
     AddSubgroup (F.obj.obj (op ((smallEtaleBaseChange B f).obj V))) := by
   have := hasPullbacks_bigEtaleSite B
-  have hq : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have hq : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
     locallyOfFiniteType_baseChangeProjection B f V
   refine
     { carrier := {s | properSupportSections B f F V s}
@@ -330,14 +332,14 @@ public abbrev directImageSheaf :
     (SmallEtale.topology B X.obj X.property)).obj F
 
 /-- The proper-support condition as a subfunctor of the underlying sets of the direct image. -/
-public def properSupportSubfunctor [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportSubfunctor [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Subfunctor ((directImageSheaf B f F).obj ⋙ forget AddCommGrpCat.{v}) where
   obj U := {s | properSupportSections B f F U.unop s}
   map {U V} g s hs := properSupportSections_restrict B f F U.unop V.unop g.unop s hs
 
 /-- A section whose proper-support condition holds locally on a saturated family has proper
 support. -/
-public theorem properSupport_of_saturate [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem properSupport_of_saturate [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (U : SmallEtale B Y.obj Y.property) (S : Sieve U)
     (hS : (SmallEtale.precoverage B Y.obj Y.property).Saturate U S)
     {V : SmallEtale B Y.obj Y.property} (g : V ⟶ U)
@@ -375,7 +377,7 @@ public theorem properSupport_of_saturate [LocallyOfFiniteType (B.inclusion.map f
 
 /-- The proper-support subfunctor is its own sheafification. -/
 public theorem properSupportSubfunctor_eq_sheafify
-    [LocallyOfFiniteType (B.inclusion.map f)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     properSupportSubfunctor B f F =
       (properSupportSubfunctor B f F).sheafify (SmallEtale.topology B Y.obj Y.property) := by
   refine le_antisymm (Subfunctor.le_sheafify _ _) fun U s hs => ?_
@@ -386,7 +388,7 @@ public theorem properSupportSubfunctor_eq_sheafify
   simpa using hg
 
 /-- The underlying sets of the direct image form a sheaf of types. -/
-public theorem directImageType_isSheaf [LocallyOfFiniteType (B.inclusion.map f)] :
+public theorem directImageType_isSheaf [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Presieve.IsSheaf (SmallEtale.topology B Y.obj Y.property)
       ((directImageSheaf B f F).obj ⋙ forget AddCommGrpCat.{v}) :=
   (isSheaf_iff_isSheaf_of_type (SmallEtale.topology B Y.obj Y.property)
@@ -397,14 +399,14 @@ public theorem directImageType_isSheaf [LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The proper-support subfunctor is a sheaf of types. -/
 public theorem properSupportSubfunctor_isSheaf
-    [LocallyOfFiniteType (B.inclusion.map f)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Presieve.IsSheaf (SmallEtale.topology B Y.obj Y.property)
       (properSupportSubfunctor B f F).toFunctor := by
   rw [properSupportSubfunctor_eq_sheafify B f F]
   exact (properSupportSubfunctor B f F).sheafify_isSheaf (directImageType_isSheaf B f F)
 
 /-- The presheaf of proper-support sections of the direct image. -/
-public def properSupportPresheaf [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportPresheaf [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     (SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ AddCommGrpCat.{v} where
   obj U := AddCommGrpCat.of (properSupportSubgroup B f F U.unop)
   map {U V} g := AddCommGrpCat.ofHom
@@ -423,19 +425,19 @@ public def properSupportPresheaf [LocallyOfFiniteType (B.inclusion.map f)] :
     exact congrArg (fun k => k s.val) ((directImageSheaf B f F).obj.map_comp g h)
 
 /-- The inclusion of the proper-support presheaf into the direct image. -/
-public def properSupportInclusion [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportInclusion [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     properSupportPresheaf B f F ⟶ (directImageSheaf B f F).obj where
   app U := AddCommGrpCat.ofHom (properSupportSubgroup B f F U.unop).subtype
   naturality {U V} g := by ext s; rfl
 
 /-- The inclusion of the proper-support presheaf is a monomorphism. -/
-public theorem properSupportInclusion_mono [LocallyOfFiniteType (B.inclusion.map f)] :
+public theorem properSupportInclusion_mono [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Mono (properSupportInclusion B f F) := by
   rw [NatTrans.mono_iff_mono_app]
   exact fun U => (AddCommGrpCat.mono_iff_injective _).mpr fun _ _ h => Subtype.ext h
 
 /-- The underlying sets of the proper-support presheaf are the proper-support subfunctor. -/
-public def properSupportUnderlyingIso [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportUnderlyingIso [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     properSupportPresheaf B f F ⋙ forget AddCommGrpCat.{v} ≅
       (properSupportSubfunctor B f F).toFunctor :=
   NatIso.ofComponents
@@ -447,7 +449,7 @@ public def properSupportUnderlyingIso [LocallyOfFiniteType (B.inclusion.map f)] 
     fun _ => by ext s; rfl
 
 /-- The proper-support sections form an abelian sheaf. -/
-public def properSupportSheaf [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportSheaf [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{v} :=
   ⟨properSupportPresheaf B f F,
     Presheaf.isSheaf_of_isSheaf_comp (SmallEtale.topology B Y.obj Y.property)
@@ -458,12 +460,12 @@ public def properSupportSheaf [LocallyOfFiniteType (B.inclusion.map f)] :
           (properSupportSubfunctor_isSheaf B f F)))⟩
 
 /-- The inclusion of the proper-support sheaf into the direct image. -/
-public def properSupportSheafInclusion [LocallyOfFiniteType (B.inclusion.map f)] :
+public def properSupportSheafInclusion [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     properSupportSheaf B f F ⟶ directImageSheaf B f F :=
   ⟨properSupportInclusion B f F⟩
 
 /-- The inclusion of the proper-support sheaf into the direct image is a monomorphism. -/
-public instance properSupportSheafInclusion_mono [LocallyOfFiniteType (B.inclusion.map f)] :
+public instance properSupportSheafInclusion_mono [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     Mono (properSupportSheafInclusion B f F) :=
   have : Mono (properSupportSheafInclusion B f F).hom := properSupportInclusion_mono B f F
   Sheaf.Hom.mono_of_presheaf_mono (SmallEtale.topology B Y.obj Y.property)
@@ -475,7 +477,7 @@ sectionwise description of its image. -/
 @[stacks 0F4X,
   stacks 0F4Z "the subsheaf f_! F of f_* F, the direct image with compact support",
   sga "4 XVII 6.3.16" "f_! as subsheaf of f_*", sga "4 XVII 6.1.2" "abelian sheaves"]
-public def fShriekSubsheaf [LocallyOfFiniteType (B.inclusion.map f)] :
+public def fShriekSubsheaf [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     {G : MonoOver ((smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{v} (SmallEtale.topology B Y.obj Y.property)
           (SmallEtale.topology B X.obj X.property) |>.obj F) //
@@ -490,18 +492,18 @@ public def fShriekSubsheaf [LocallyOfFiniteType (B.inclusion.map f)] :
 
 /-- The subsheaf chosen by `fShriekSubsheaf` is the sheaf of proper-support sections. -/
 @[simp]
-public theorem fShriekSubsheaf_obj_left [LocallyOfFiniteType (B.inclusion.map f)] :
+public theorem fShriekSubsheaf_obj_left [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     (fShriekSubsheaf B f F).val.obj.left = properSupportSheaf B f F :=
   rfl
 
 /-- The monomorphism chosen by `fShriekSubsheaf` is the inclusion of the proper-support sheaf. -/
 @[simp]
-public theorem fShriekSubsheaf_arrow [LocallyOfFiniteType (B.inclusion.map f)] :
+public theorem fShriekSubsheaf_arrow [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     (fShriekSubsheaf B f F).val.arrow = properSupportSheafInclusion B f F :=
   rfl
 
 /-- The zero section has proper support. -/
-public theorem properSupportSections_zero [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem properSupportSections_zero [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) :
     properSupportSections B f F V 0 :=
   (properSupportSubgroup B f F V).zero_mem
@@ -509,7 +511,7 @@ public theorem properSupportSections_zero [LocallyOfFiniteType (B.inclusion.map 
 /-- **Stacks 0F4X.** The sections of `f_! F` over an étale test object are exactly the sections
 of `f_* F` whose support is proper over that object. -/
 @[stacks 0F4X "the sectionwise characterization"]
-public theorem mem_range_fShriekSubsheaf_arrow_iff [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem mem_range_fShriekSubsheaf_arrow_iff [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (s : (directImageSheaf B f F).obj.obj (op V)) :
     s ∈ Set.range ((fShriekSubsheaf B f F).val.arrow.hom.app (op V)) ↔
@@ -522,3 +524,4 @@ end AlgebraicGeometry.SmallEtale
 
 end
 
+end Stacks

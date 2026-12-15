@@ -32,15 +32,17 @@ The naturality of the last two is the associativity coherence of `P`.
   triangles is conjugating along the comparison of the composite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace PullbackData
 
 universe v₁ u₁ v₂ u₂
 
-variable {A : Type u₁} [Category.{v₁} A] {D : A → Type u₂} [∀ a, Category.{v₂} (D a)]
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {D : A → Type u₂} [∀ a, CategoryTheory.Category.{v₂} (D a)]
     (P : PullbackData A D)
 
 /-- **Conjugation along two comparison triangles** is conjugation along the comparison of the
@@ -69,12 +71,12 @@ composed with the reindexing functor. -/
 def relHomFunctorReindexIso (hP : P.IsCoherent) {J : Type*} [Category* J] (G : J ⥤ I)
     (κ : ConeTo π a₀) (M N : D a₀) :
     G.op ⋙ P.relHomFunctor hP κ M N ≅ P.relHomFunctor hP (κ.reindex G) M N :=
-  Iso.refl _
+  CategoryTheory.Iso.refl _
 
 /-- The cone `κ ≫ r`: the legs of a cone over `b` followed by `r : b ⟶ a₀`. -/
 def ConeTo.postcomp {b : A} (κ : ConeTo π b) (r : b ⟶ a₀) : ConeTo π a₀ where
   leg i := κ.leg i ≫ r
-  w g := by rw [← Category.assoc, κ.w g]
+  w g := by rw [← CategoryTheory.Category.assoc, κ.w g]
 
 
 /-- The comparison of the relative Hom functors at a cone and at its postcomposition is natural:
@@ -88,16 +90,16 @@ theorem transportHom_conjHom_postcomp (hP : P.IsCoherent) {b : A} (κ : ConeTo �
         (Functor.transportHom (P.triangle (rfl : κ.leg i ≫ r = (κ.postcomp r).leg i)) β) := by
   rw [← Functor.conjHom_isoWhiskerLeft (P.pull r) (P.triangle (κ.w g)) β]
   refine Functor.transportHom_conjHom
-    (Functor.isoWhiskerLeft (P.pull r) (P.triangle (κ.w g)) ≪≫ (Functor.associator _ _ _).symm)
+    (CategoryTheory.Functor.isoWhiskerLeft (P.pull r) (P.triangle (κ.w g)) ≪≫ (CategoryTheory.Functor.associator _ _ _).symm)
     (P.triangle ((κ.postcomp r).w g)) (P.triangle (rfl : κ.leg i ≫ r = (κ.postcomp r).leg i))
     (P.triangle (rfl : κ.leg j ≫ r = (κ.postcomp r).leg j)) ?_ β
   have h := hP.triangle_comp (κ.w g) (rfl : κ.leg i ≫ r = _) ((κ.postcomp r).w g)
     (rfl : κ.leg j ≫ r = _)
-  rw [← Iso.trans_assoc, h]
+  rw [← CategoryTheory.Iso.trans_assoc, h]
   ext
-  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom,
-    Functor.whiskerRight_app,
-    Iso.symm_hom, Functor.associator_hom_app, Functor.associator_inv_app, Category.comp_id]
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.isoWhiskerRight_hom,
+    CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.associator_hom_app, CategoryTheory.Functor.associator_inv_app, CategoryTheory.Category.comp_id]
   rfl
 
 /-- **Postcomposition**: the relative Hom functor of `r^*M`, `r^*N` at a cone `κ` over `b` is the
@@ -106,7 +108,7 @@ relative Hom functor of `M`, `N` at the cone `κ ≫ r`, through the comparisons
 def relHomPostcompIso (hP : P.IsCoherent) {b : A} (κ : ConeTo π b) (r : b ⟶ a₀) (M N : D a₀) :
     P.relHomFunctor hP κ ((P.pull r).obj M) ((P.pull r).obj N) ≅
       P.relHomFunctor hP (κ.postcomp r) M N :=
-  NatIso.ofComponents
+  CategoryTheory.NatIso.ofComponents
     (fun i => (Functor.transportHomEquiv
       (P.triangle (rfl : κ.leg i.unop ≫ r = (κ.postcomp r).leg i.unop)) M N).toIso)
     (fun {i j} g => by
@@ -124,7 +126,7 @@ theorem conjHom_conjHom_of_iso (hP : P.IsCoherent) {π₁ π₂ : I ⥤ A} (κ�
       Functor.conjHom (P.triangle (κ₁.w g)) (Functor.conjHom (P.triangle (hφ i)) β) := by
   have hnat : φ.hom.app j ≫ π₂.map g = π₁.map g ≫ φ.hom.app i := (φ.hom.naturality g).symm
   have hkr : (π₁.map g ≫ φ.hom.app i) ≫ κ₂.leg i = κ₁.leg j := by
-    rw [Category.assoc, hφ, κ₁.w]
+    rw [CategoryTheory.Category.assoc, hφ, κ₁.w]
   rw [P.conjHom_triangle_comp hP hnat (κ₂.w g) (hφ j) hkr,
     P.conjHom_triangle_comp hP rfl (hφ i) (κ₁.w g) hkr]
 
@@ -135,10 +137,10 @@ along an isomorphism is an equivalence. -/
 def relHomIsoOfIso (hP : P.IsCoherent) {π₁ π₂ : I ⥤ A} (κ₁ : ConeTo π₁ a₀) (κ₂ : ConeTo π₂ a₀)
     (φ : π₁ ≅ π₂) (hφ : ∀ i, φ.hom.app i ≫ κ₂.leg i = κ₁.leg i) (M N : D a₀) :
     P.relHomFunctor hP κ₂ M N ≅ P.relHomFunctor hP κ₁ M N :=
-  NatIso.ofComponents
+  CategoryTheory.NatIso.ofComponents
     (fun i => Equiv.toIso
       (((P.pullEquivalence (φ.app i.unop)).fullyFaithfulFunctor.homEquiv).trans
-        (Iso.homCongr ((P.triangle (hφ i.unop)).app M).symm
+        (CategoryTheory.Iso.homCongr ((P.triangle (hφ i.unop)).app M).symm
           ((P.triangle (hφ i.unop)).app N).symm)))
     (fun {i j} g => by
       ext β
@@ -149,3 +151,4 @@ end PullbackData
 end CategoryTheory
 
 end
+end Stacks

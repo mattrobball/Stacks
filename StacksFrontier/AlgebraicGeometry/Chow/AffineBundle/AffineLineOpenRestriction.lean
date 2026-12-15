@@ -128,8 +128,8 @@ theorem chowGroupOpensRestrictOfIsOpenImmersion_mk_primeCycle
 
 /-- An open subscheme of an integral scheme which contains a point is integral: it is nonempty,
 and an open immersion into an integral scheme with nonempty source has integral source. -/
-theorem isIntegral_opens_of_mem {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) (x : U) :
-    IsIntegral U.toScheme :=
+theorem isIntegral_opens_of_mem {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (x : U) :
+    AlgebraicGeometry.IsIntegral U.toScheme :=
   have : Nonempty U.toScheme := ⟨x⟩
   isIntegral_of_isOpenImmersion U.ι
 
@@ -147,7 +147,7 @@ dimension function and `w` a nontrivial specialization of the generic point. On 
 is the relative dimension of `f w = ` the generic point of `Y`, namely `n`, plus a transcendence
 degree, hence at least `n`. -/
 theorem relativeDimension_eq_of_dominant_of_ne_genericPoint (C : ChowSituation.{u})
-    {Y : Scheme.{u}} [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {n : ℤ}
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {n : ℤ}
     (hn : schemeDeltaDimension C sY = (n : EInt)) (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y).base w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :

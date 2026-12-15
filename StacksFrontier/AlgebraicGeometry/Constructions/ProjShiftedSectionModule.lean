@@ -113,7 +113,7 @@ instance, so one is supplied file-locally here.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (ModuleFiber associatedModuleSheaf associatedModuleSheafSectionsEquiv moduleSections)
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
   (associatedModuleSheafStalkEquiv_germ degreeZeroToGlobalSections

@@ -37,12 +37,14 @@ a cartesian square over the target of a monomorphism is cartesian over its sourc
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,45 +64,46 @@ theorem quotientMap_comp_mk_eq_algebraMap :
 
 /-- Spectra of the two factorisations of the structure map of a quotient. -/
 theorem spec_map_algebraMap_quotient_eq :
-    Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ i))) =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap i (algebraMap C A) hi)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, quotientMap_comp_mk_eq_algebraMap hi]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ i))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap i (algebraMap C A) hi)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, quotientMap_comp_mk_eq_algebraMap hi]
 
 /-- **The quotient stage of a tensor product is a fibre product of spectra.** For ideals
 `i ⊆ A`, `j ⊆ B` and `l ⊆ C` with `l` mapping into both, `Spec (A ⧸ i ⊗_C B ⧸ j)` is the fibre
 product of `Spec (A ⧸ i)` and `Spec (B ⧸ j)` over `Spec (C ⧸ l)`. -/
 theorem isPullback_specQuotientTensor :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom : (A ⧸ i) →+* (A ⧸ i) ⊗[C] (B ⧸ j))))
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Algebra.TensorProduct.includeRight : (B ⧸ j) →ₐ[C] (A ⧸ i) ⊗[C] (B ⧸ j)).toRingHom)))
-      (Spec.map (CommRingCat.ofHom (Ideal.quotientMap i (algebraMap C A) hi)))
-      (Spec.map (CommRingCat.ofHom (Ideal.quotientMap j (algebraMap C B) hj))) := by
-  have hmono : Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l))) := by
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap i (algebraMap C A) hi)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap j (algebraMap C B) hj))) := by
+  have hmono : Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l))) := by
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk l))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   have hbase : IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom : (A ⧸ i) →+* (A ⧸ i) ⊗[C] (B ⧸ j))))
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Algebra.TensorProduct.includeRight : (B ⧸ j) →ₐ[C] (A ⧸ i) ⊗[C] (B ⧸ j)).toRingHom)))
-      (Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ i))))
-      (Spec.map (CommRingCat.ofHom (algebraMap C (B ⧸ j)))) := by
-    refine IsPullback.of_iso_pullback ⟨?_⟩ (pullbackSpecIso C (A ⧸ i) (B ⧸ j)).symm ?_ ?_
-    · rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ i))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C (B ⧸ j)))) := by
+    refine IsPullback.of_iso_pullback ⟨?_⟩ (AlgebraicGeometry.pullbackSpecIso C (A ⧸ i) (B ⧸ j)).symm ?_ ?_
+    · rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
       congr 2
       exact RingHom.ext fun c => by
         simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.TensorProduct.algebraMap_apply]
-    · exact pullbackSpecIso_inv_fst C (A ⧸ i) (B ⧸ j)
-    · exact pullbackSpecIso_inv_snd C (A ⧸ i) (B ⧸ j)
+    · exact AlgebraicGeometry.pullbackSpecIso_inv_fst C (A ⧸ i) (B ⧸ j)
+    · exact AlgebraicGeometry.pullbackSpecIso_inv_snd C (A ⧸ i) (B ⧸ j)
   rw [spec_map_algebraMap_quotient_eq hi, spec_map_algebraMap_quotient_eq hj] at hbase
-  exact isPullback_of_comp_mono _ hbase
+  exact CategoryTheory.isPullback_of_comp_mono _ hbase
 
 end
 
 end AlgebraicGeometry
 
 end
+end Stacks

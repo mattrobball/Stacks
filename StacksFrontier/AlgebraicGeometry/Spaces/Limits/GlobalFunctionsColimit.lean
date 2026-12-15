@@ -162,19 +162,21 @@ interchangeable.
 * [Stacks Project, Tag 01Z0](https://stacks.math.columbia.edu/tag/01Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chart restriction against pullback of global functions -/
 
 section ChartCompatibility
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The two spellings of the ring of global regular functions are the same type.**
 `AlgebraicGeometry.Space.globalFunctions` is the sections of
@@ -277,8 +279,8 @@ end ChartCompatibility
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-! ### The assertion of Stacks 07SI for the structure sheaf -/
@@ -428,8 +430,8 @@ theorem ringPackage_of_isGlobalFunctionsColimit (h : D.IsGlobalFunctionsColimit)
 
 section Transport
 
-variable {B' : BigFppfSite.{u}} {S' : Scheme.{u}} {hS' : B'.Contains S'}
-  {hZ' : B'.Contains (⊤_ Scheme.{u})} {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
+variable {B' : BigFppfSite.{u}} {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B'.Contains S'}
+  {hZ' : B'.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
   (E : DescentSituation B' S' hS' hZ' J)
 
 /-- **The reading of a descent situation in the category of algebraic spaces agrees with the
@@ -475,8 +477,8 @@ end Transport
 
 section Wiring
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 07SI for the structure sheaf**, for a descent situation whose index set lies in
@@ -498,3 +500,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

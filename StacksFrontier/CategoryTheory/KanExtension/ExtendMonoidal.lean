@@ -36,15 +36,17 @@ extension is unique as a tensor functor" in the proofs of Stacks 0GRJ and 0GRR.
 
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory Functor.LaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory Category Limits MonoidalCategory Functor.LaxMonoidal
 
 universe w v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (P : ObjectProperty C)
   [LocallySmall.{w} P.FullSubcategory]
-  (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
+  (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
 
 variable [MonoidalCategory D]
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
@@ -134,3 +136,4 @@ theorem isMonoidal_of_preservesFilteredColimits {G₁ G₂ : C ⥤ D} [G₁.LaxM
       rw [reassoc_of% h, μ_natural_right]
 
 end CategoryTheory.ObjectProperty
+end Stacks

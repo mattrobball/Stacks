@@ -67,7 +67,7 @@ theorem exists_mem_minimalPrimes_height_eq_two (c : D.Chart)
       p ∈ (Ideal.span {chartFunction c.triv h.v₂, chartFunction c.triv h.v₃}).minimalPrimes ∧
         p.height = 2 := by
   have hmem := mem_zeroLocus_span_pair_iff c h.v₂ h.v₃
-  obtain ⟨p, hp, hph⟩ := Scheme.exists_mem_minimalPrimes_height_eq_of_isAffineOpen c.U
+  obtain ⟨p, hp, hph⟩ := AlgebraicGeometry.Scheme.exists_mem_minimalPrimes_height_eq_of_isAffineOpen c.U
     ((D.isClosed_divisorSet h.v₂).inter (D.isClosed_divisorSet h.v₃)) h.Z_component hZ
     (I := Ideal.span {chartFunction c.triv h.v₂, chartFunction c.triv h.v₃})
     (by rintro _ ⟨x, hx, rfl⟩; exact (hmem x).mp hx)

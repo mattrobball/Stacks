@@ -43,6 +43,7 @@ step.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -56,46 +57,47 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S)
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
 
 /-- Perfectness of `E` is equivalent to perfectness of `M` when `E ≅ M̃`. -/
 private theorem isPerfect_iff_of_tilde_iso {R : CommRingCat.{u}}
-    {M : DerivedCategory (ModuleCat.{u} R)} {E : DerivedCategory (Spec R).Modules}
-    (e : (tilde.functor R).mapDerivedCategory.obj M ≅ E) :
-    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) E ↔
+    {M : DerivedCategory (ModuleCat.{u} R)} {E : DerivedCategory (AlgebraicGeometry.Spec R).Modules}
+    (e : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ E) :
+    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) E ↔
       StacksDraft.Perfect.IsPerfect M :=
   ⟨fun h => (isPerfect_tilde_iff M).1
-      (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (Spec R).toRingedSpace)
+      (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)
         e.symm h),
     fun h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (Spec R).toRingedSpace) e ((isPerfect_tilde_iff M).2 h)⟩
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) e ((isPerfect_tilde_iff M).2 h)⟩
 
 /-- **One affine chart.** Let `g : Spec A' ⟶ Spec A` be a flat morphism of the big fppf site whose
 represented morphism is étale, and `E` an object of `D(𝒪_{Spec A})` with quasi-coherent
 cohomology. If the restriction of `ε^*E` to `h_{Spec A'}` is represented by a strictly perfect
 complex, then the derived pullback `Lg^*E` is perfect on `Spec A'`. -/
 theorem isPerfect_derivedPullback_of_representedDerivedPullback_iso
-    {A' : Type u} [CommRing A'] (hA' : B.Contains (Spec (CommRingCat.of A')))
-    (p' : Spec (CommRingCat.of A') ⟶ S)
+    {A' : Type u} [CommRing A'] (hA' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A')))
+    (p' : AlgebraicGeometry.Spec (CommRingCat.of A') ⟶ S)
     (g : BigFppfOver.mk B S hS hA' p' ⟶ BigFppfOver.mk B S hS hA p)
-    [Flat ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
     (hφ : IsEtale B S hS (representedSpaceMap B S hS g).hom)
-    (E : DerivedCategory (Spec (CommRingCat.of A)).Modules)
+    (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj E).IsQuasicoherent)
     (P : CochainComplex (Modules.{u, u} B S hS (yoneda.obj (BigFppfOver.mk B S hS hA' p'))
       (isAlgebraicSpace_yoneda B S hS _)) ℤ)
@@ -103,16 +105,16 @@ theorem isPerfect_derivedPullback_of_representedDerivedPullback_iso
     (e : (representedDerivedPullback B S hS g hφ).obj
         ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj E) ≅
       DerivedCategory.Q.obj P) :
-    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec (CommRingCat.of A')).toRingedSpace)
+    Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec (CommRingCat.of A')).toRingedSpace)
       ((derivedPullback ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom).obj E) := by
   let f := (BigFppfOver.toScheme B S hS).map g
   have := preservesFiniteLimits_modulesPullback_of_flat f
-  have : PreservesFiniteColimits (Scheme.Modules.pullback f) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback f) :=
     AlgebraicGeometry.preservesFiniteColimits_modulesPullback f
   have hE' : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedPullback f.toLRSHom.toShHom).obj E)).IsQuasicoherent := fun i =>
     (SheafOfModules.isQuasicoherent _).prop_of_iso
-      ((((Scheme.Modules.pullback f).mapDerivedCategoryHomologyIso i).app E).symm ≪≫
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.pullback f) i)).app E).symm ≪≫
         (DerivedCategory.homologyFunctor _ i).mapIso
           ((Scheme.Modules.derivedPullbackIsoMapDerivedCategory f).app E).symm)
       (Stacks.Modules.isQuasicoherent_pullback f _ (hE i))
@@ -131,16 +133,16 @@ which is refined to finitely many affine étale charts (Stacks 03ED); each is is
 `(ε^*E)|_{h_{Spec A_i}} = ε^*(Lg_i^*E)`, and
 `AlgebraicGeometry.Space.isPerfect_derivedPullback_of_representedDerivedPullback_iso` applies. -/
 theorem exists_finite_affine_isPerfect_derivedPullback
-    (E : DerivedCategory (Spec (CommRingCat.of A)).Modules)
+    (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj E).IsQuasicoherent)
     (h : (smallEtaleRingedSite B S hS (yoneda.obj (BigFppfOver.mk B S hS hA p))
         (isAlgebraicSpace_yoneda B S hS _)).IsPerfect
       ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj E)) :
     ∃ (ι : Type) (_ : Finite ι) (A' : ι → Type u) (_ : ∀ i, CommRing (A' i))
-      (g : ∀ i, Spec (CommRingCat.of (A' i)) ⟶ Spec (CommRingCat.of A)),
-      (∀ i, Flat (g i)) ∧ (∀ x : Spec (CommRingCat.of A), ∃ i y, (g i).base y = x) ∧
+      (g : ∀ i, AlgebraicGeometry.Spec (CommRingCat.of (A' i)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)),
+      (∀ i, AlgebraicGeometry.Flat (g i)) ∧ (∀ x : AlgebraicGeometry.Spec (CommRingCat.of A), ∃ i y, (g i).base y = x) ∧
       ∀ i, Stacks.Cohomology.PerfectComplexes.IsPerfect
-        (X := (Spec (CommRingCat.of (A' i))).toRingedSpace)
+        (X := (AlgebraicGeometry.Spec (CommRingCat.of (A' i))).toRingedSpace)
         ((derivedPullback (g i).toLRSHom.toShHom).obj E) := by
   classical
   let T := BigFppfOver.mk B S hS hA p
@@ -149,7 +151,7 @@ theorem exists_finite_affine_isPerfect_derivedPullback
   let t := idEtaleChart B S hS T
   obtain ⟨Sp, hSp, hmod⟩ := hF t
   obtain ⟨ι, hι, V, f, haff, hle, hmem⟩ := SmallEtale.exists_finite_affine_refinement B S hS X.obj t
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))) (Sieve.generate Sp) hSp
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))) (Sieve.generate Sp) hSp
   have hloc : ∀ i, (smallEtaleRingedSite B S hS X.obj
       X.property).HasStrictlyPerfectQuasiIso F (V i) := by
     intro i
@@ -167,10 +169,10 @@ theorem exists_finite_affine_isPerfect_derivedPullback
     rw [h1]
     exact isEtale_yoneda_map_comp B S hS _ _ inferInstance
       (isEtale_of_presheaf_etale B S hS (V i).property)
-  have hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (g' i)) := fun i => by
-    have : Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map (f i))) :=
+  have hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g' i)) := fun i => by
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map (f i))) :=
       etale_of_comp_etale_chart B S hS (V i).property t.property (CostructuredArrow.w (f i).hom)
-    change Flat ((BigFppfOver.toScheme B S hS).map
+    change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       ((e i).some.inv ≫ (SmallEtale.toOver B S hS X.obj).map (f i)))
     rw [Functor.map_comp]
     infer_instance
@@ -205,42 +207,42 @@ theorem exists_finite_affine_isPerfect_derivedPullback
       ((representedDerivedPullback B S hS (g' i) (hφ i)).mapIso eF.symm ≪≫ eP.symm)
 
 /-- **Derived pullback of `K̃` along a flat `Spec A' ⟶ Spec A` is `(K ⊗_A A')~`.** -/
-def derivedPullbackSpecMapTildeIso {R R' : CommRingCat.{u}} (φ : R ⟶ R') [Flat (Spec.map φ)]
+def derivedPullbackSpecMapTildeIso {R R' : CommRingCat.{u}} (φ : R ⟶ R') [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ)]
     (K : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (derivedPullback (Spec.map φ).toLRSHom.toShHom).obj
-        ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj K)) ≅
-      (tilde.functor R').mapDerivedCategory.obj (DerivedCategory.Q.obj
+    (derivedPullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj K)) ≅
+      (AlgebraicGeometry.tilde.functor R').mapDerivedCategory.obj (DerivedCategory.Q.obj
         (((ModuleCat.extendScalars.{u, u, u} φ.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K)) :=
-  haveI : PreservesFiniteColimits (tilde.functor R) :=
+  haveI : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor R) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor R
-  haveI : PreservesFiniteColimits (tilde.functor R') :=
+  haveI : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor R') :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor R'
-  haveI : (tilde.functor R).Additive := ⟨by intros; exact tilde.map_add _ _⟩
-  haveI : (tilde.functor R').Additive := ⟨by intros; exact tilde.map_add _ _⟩
-  haveI : PreservesFiniteLimits (tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits _
-  haveI : PreservesFiniteLimits (tilde.functor R') :=
+  haveI : (AlgebraicGeometry.tilde.functor R).Additive := ⟨by intros; exact AlgebraicGeometry.tilde.map_add _ _⟩
+  haveI : (AlgebraicGeometry.tilde.functor R').Additive := ⟨by intros; exact AlgebraicGeometry.tilde.map_add _ _⟩
+  haveI : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits _
+  haveI : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R') :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   haveI : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u} φ.hom) :=
     StacksDraft.PseudoCoherence.preservesFiniteColimits_extendScalars φ.hom
   haveI : (ModuleCat.extendScalars.{u, u, u} φ.hom).Additive :=
     Functor.additive_of_preserves_binary_products _
-  haveI := preservesFiniteLimits_modulesPullback_of_flat (Spec.map φ)
-  haveI : PreservesFiniteColimits (Scheme.Modules.pullback (Spec.map φ)) :=
+  haveI := preservesFiniteLimits_modulesPullback_of_flat (AlgebraicGeometry.Spec.map φ)
+  haveI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) :=
     AlgebraicGeometry.preservesFiniteColimits_modulesPullback _
-  haveI : (Scheme.Modules.pullback (Spec.map φ)).Additive :=
+  haveI : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).Additive :=
     Functor.additive_of_preserves_binary_products _
-  (Scheme.Modules.derivedPullbackIsoMapDerivedCategory (Spec.map φ)).app _ ≪≫
-    (Scheme.Modules.pullback (Spec.map φ)).mapDerivedCategory.mapIso
-      ((tilde.functor R).mapDerivedCategoryFactors.app K) ≪≫
-    (Scheme.Modules.pullback (Spec.map φ)).mapDerivedCategoryFactors.app _ ≪≫
+  (Scheme.Modules.derivedPullbackIsoMapDerivedCategory (AlgebraicGeometry.Spec.map φ)).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory.mapIso
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app K) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso (F := tilde.functor R)
-          (G := Scheme.Modules.pullback (Spec.map φ))
+      ((Functor.mapHomologicalComplexCompIso (F := AlgebraicGeometry.tilde.functor R)
+          (G := AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ))
           (Stacks.Descent.extendScalarsCompTildeIso φ).symm (ComplexShape.up ℤ)).app K ≪≫
         ((Functor.mapHomologicalComplexCompIso (F := ModuleCat.extendScalars.{u, u, u} φ.hom)
-          (G := tilde.functor R') (Iso.refl _) (ComplexShape.up ℤ)).app K).symm) ≪≫
-    ((tilde.functor R').mapDerivedCategoryFactors.app _).symm
+          (G := AlgebraicGeometry.tilde.functor R') (Iso.refl _) (ComplexShape.up ℤ)).app K).symm) ≪≫
+    ((AlgebraicGeometry.tilde.functor R').mapDerivedCategoryFactors.app _).symm
 
 /-- **The converse of Stacks 08HG on an affine scheme, for quasi-coherent cohomology.** Let `E`
 be an object of `D(𝒪_{Spec A})` with quasi-coherent cohomology sheaves. If `ε^*E` is a perfect
@@ -254,36 +256,38 @@ which `E` becomes perfect
 and perfectness descends along the faithfully flat `A → ∏ A_i`
 (`StacksDraft.Perfect.isPerfect_of_finite_flat_family`). -/
 theorem isPerfect_spec_of_isPerfect_representedDerivedAssociatedModule
-    (E : DerivedCategory (Spec (CommRingCat.of A)).Modules)
+    (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj E).IsQuasicoherent)
     (h : (smallEtaleRingedSite B S hS (yoneda.obj (BigFppfOver.mk B S hS hA p))
         (isAlgebraicSpace_yoneda B S hS _)).IsPerfect
       ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj E)) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect
-      (X := (Spec (CommRingCat.of A)).toRingedSpace) E := by
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) E := by
   obtain ⟨ι, hι, A', instA', g, hflat, hsurj, hP⟩ :=
     exists_finite_affine_isPerfect_derivedPullback B S hS hA p E hE h
   obtain ⟨M, ⟨eM⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory
     (CommRingCat.of A) E hE
   let K := DerivedCategory.Q.objPreimage M
-  let eE : (tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj (DerivedCategory.Q.obj K) ≅
+  let eE : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj (DerivedCategory.Q.obj K) ≅
       E :=
-    (tilde.functor _).mapDerivedCategory.mapIso (DerivedCategory.Q.objObjPreimageIso M) ≪≫ eM
-  let φ : ∀ i, CommRingCat.of A ⟶ CommRingCat.of (A' i) := fun i => Spec.preimage (g i)
-  have hg : ∀ i, Spec.map (φ i) = g i := fun i => Spec.map_preimage (g i)
-  have hflat' : ∀ i, Flat (Spec.map (φ i)) := fun i => (hg i).symm ▸ hflat i
+    (AlgebraicGeometry.tilde.functor _).mapDerivedCategory.mapIso (DerivedCategory.Q.objObjPreimageIso M) ≪≫ eM
+  let φ : ∀ i, CommRingCat.of A ⟶ CommRingCat.of (A' i) := fun i => AlgebraicGeometry.Spec.preimage (g i)
+  have hg : ∀ i, AlgebraicGeometry.Spec.map (φ i) = g i := fun i => AlgebraicGeometry.Spec.map_preimage (g i)
+  have hflat' : ∀ i, AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (φ i)) := fun i => (hg i).symm ▸ hflat i
   have hK : ∀ i, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{u, u, u} (φ i).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K)) := fun i => by
     have hPi := hP i
     rw [← hg i] at hPi
     exact (isPerfect_iff_of_tilde_iso ((derivedPullbackSpecMapTildeIso (φ i) K).symm ≪≫
-      (derivedPullback (Spec.map (φ i)).toLRSHom.toShHom).mapIso eE)).1 hPi
+      (derivedPullback (AlgebraicGeometry.Spec.map (φ i)).toLRSHom.toShHom).mapIso eE)).1 hPi
   exact (isPerfect_iff_of_tilde_iso eE).2
     (StacksDraft.Perfect.isPerfect_of_finite_flat_family A' (fun i => (φ i).hom)
-      (fun i => (HasRingHomProperty.Spec_iff (P := @Flat)).1 (hflat' i))
+      (fun i => (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).1 (hflat' i))
       (fun x => by
         obtain ⟨i, y, rfl⟩ := hsurj x
         exact ⟨i, y, by rw [← hg i]; rfl⟩) K hK)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -68,13 +68,14 @@ a representative across, which is the same transport
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Divisors.Eta (idealSheaf idealSheafι derivedEtaData)
@@ -244,3 +245,4 @@ theorem nonempty_derivedPullback_derivedEta_iso (hgood : S.IsGoodTriple) {Y : Sc
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

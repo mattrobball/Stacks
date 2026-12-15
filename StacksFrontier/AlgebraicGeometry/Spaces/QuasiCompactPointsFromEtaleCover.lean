@@ -61,15 +61,17 @@ tag is claimed, and in particular the tag's six-fold equivalence is *not* proved
 * [Stacks Project, Tag 03JV](https://stacks.math.columbia.edu/tag/03JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -108,7 +110,7 @@ theorem HasFiniteFibresOnSomeEtaleCover.hasFiniteFibresOnEveryAffineEtaleChart
   have hone : HasFiniteRelationFiberAt B S hS F x := by
     refine ⟨V i, ψ i, c, c, hψ i, hc, hc, Set.Finite.subset (hfib i).2 ?_⟩
     rintro r ⟨hr₁, -⟩
-    change pointsMap B S hS (pullback (ψ i) (ψ i))
+    change pointsMap B S hS (Limits.pullback (ψ i) (ψ i))
       (pullback.fst (ψ i) (ψ i) ≫ ψ i) r = x
     rw [pointsMap_comp_apply, hr₁, hc]
   have hevery := HasFiniteRelationFiberAt.hasFiniteRelationFiberAtEveryEtaleChart B S hS F hF hone
@@ -116,16 +118,16 @@ theorem HasFiniteFibresOnSomeEtaleCover.hasFiniteFibresOnEveryAffineEtaleChart
   -- of the chart fibre.
   have hsub : relationFibre B S hS F φ x ⊆
       ⋃ a ∈ chartFibre B S hS F φ x, ⋃ b ∈ chartFibre B S hS F φ x,
-        {r : points B S hS (pullback φ φ) |
-          pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r = a ∧
-          pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r = b} := by
+        {r : points B S hS (Limits.pullback φ φ) |
+          pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r = a ∧
+          pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r = b} := by
     intro r hr
-    have hr' : pointsMap B S hS (pullback φ φ) (pullback.fst φ φ ≫ φ) r = x := hr
+    have hr' : pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ ≫ φ) r = x := hr
     have ha : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r) = x := by
       rw [← pointsMap_comp_apply]; exact hr'
     have hb : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r) = x := by
       rw [← pointsMap_comp_apply, ← pullback.condition, pointsMap_comp_apply]
       exact ha
     exact Set.mem_biUnion ha (Set.mem_biUnion hb ⟨rfl, rfl⟩)
@@ -158,3 +160,4 @@ theorem hasFiniteFibresOnEveryAffineEtaleChart_iff_onSomeEtaleCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

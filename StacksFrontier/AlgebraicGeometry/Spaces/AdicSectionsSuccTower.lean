@@ -39,15 +39,17 @@ while with nothing concrete in sight it costs nothing.
 * [Stacks Project, Tag 08B6](https://stacks.math.columbia.edu/tag/08B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (X Y : ℕ → Modules.{u, m} B S hS F hF) (trX : ∀ n, X (n + 1) ⟶ X n)
     (trY : ∀ n, Y (n + 1) ⟶ Y n) (β : ∀ n : ℕ, X n ⟶ Y n)
@@ -93,3 +95,4 @@ theorem bijective_adicSectionsMapAt_of_congr {T' U' : ℕ → Type w}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

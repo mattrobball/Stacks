@@ -66,11 +66,13 @@ carried here as an explicit hypothesis; nothing in this file asserts its existen
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -89,8 +91,8 @@ public def sheafPullbackConstructionIso (adj : W ⊣ G) [G.IsContinuous J K] [W.
     [HasWeakSheafify K A] [∀ F : Cᵒᵖ ⥤ A, G.op.HasLeftKanExtension F] :
     Functor.sheafPullbackConstruction.sheafPullback G A J K ≅
       W.sheafPushforwardContinuous A K J :=
-  leftAdjointUniq (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous G A J K)
-    (adj.sheafPushforwardAdjunction A)
+  Adjunction.leftAdjointUniq (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous G A J K)
+    ((sheafPushforwardAdjunction (adj := adj) A))
 
 /-- For a continuous functor of sites `G` with a continuous left adjoint `W`, the sections of
 `g_!F` over an object `V` of `D` are the sections of `F` over `W V`: the sheafification in the
@@ -120,6 +122,7 @@ public theorem isRightAdjoint_sheafPullbackConstruction (adj : W ⊣ G) [G.IsCon
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u v
 
@@ -131,15 +134,16 @@ For a closed immersion of affine schemes such a `W` is the fully faithful lift o
 and the conclusion is Stacks 09BL (3).  The hypothesis is the whole mathematical content: it is
 not proved here, and it is the only thing missing for 09BL (3), at every universe `v` of
 values. -/
-public theorem isRightAdjoint_proetaleInverseImage_of_adjunction {Z X : Scheme.{u}} (i : Z ⟶ X)
+public theorem isRightAdjoint_proetaleInverseImage_of_adjunction {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     (W : Z.ProEt ⥤ X.ProEt)
-    [W.IsContinuous (Scheme.ProEt.topology Z) (Scheme.ProEt.topology X)]
+    [W.IsContinuous (AlgebraicGeometry.Scheme.ProEt.topology Z) (AlgebraicGeometry.Scheme.ProEt.topology X)]
     (adj : W ⊣ Scheme.proetaleBaseChange i) :
     (Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
-      (Type (max (u + 1) v)) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).IsRightAdjoint :=
-  Adjunction.isRightAdjoint_sheafPullbackConstruction (A := Type (max (u + 1) v)) adj
+      (Type (max (u + 1) v)) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).IsRightAdjoint :=
+  CategoryTheory.Adjunction.isRightAdjoint_sheafPullbackConstruction (A := Type (max (u + 1) v)) adj
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

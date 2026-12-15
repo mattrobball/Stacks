@@ -74,7 +74,8 @@ is the form the trivial deformations use. They have the same underlying ring, an
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ u₂ v₁
 
@@ -476,16 +477,16 @@ end Deformation
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 section TangentComparison
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -588,10 +589,10 @@ section InfinitesimalComparison
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -692,3 +693,4 @@ public theorem finiteDimensional_infinitesimalAutomorphismFunctorData
 end InfinitesimalComparison
 
 end Deformation.Artin
+end Stacks

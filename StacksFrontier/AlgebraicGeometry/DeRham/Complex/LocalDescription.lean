@@ -57,7 +57,7 @@ intersection, which is the hypothesis imposed here.
 
 namespace Stacks.DeRham
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 add_to_stacks 0FL9 "conormal basis" Algebra.Presentation.exists_basis_cotangent_relation
 
@@ -149,7 +149,7 @@ variable {n : ℕ} (P : Algebra.Presentation A B (Fin n) (Fin n))
 /-- The determinant element of the relative naive cotangent complex of a square presentation,
 computed from the basis of the conormal module given by the classes of the relations. -/
 noncomputable def cotangentDeterminantElement
-    [P.IsRelativeGlobalCompleteIntersection] :
+    [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
     twoTermDeterminant B n P.toExtension.Cotangent P.toExtension.CotangentSpace :=
   twoTermDeterminantElement B P.toExtension.cotangentComplex
     ⟨(Algebra.Presentation.exists_basis_cotangent_relation P).choose⟩
@@ -189,7 +189,7 @@ structure CotangentDiagram where
 
 /-- The canonical diagram of Tag 0FL9 attached to a square presentation which is a relative
 global complete intersection. -/
-noncomputable def cotangentDiagram [P.IsRelativeGlobalCompleteIntersection] :
+noncomputable def cotangentDiagram [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
     CotangentDiagram P := by
   classical
   let hsurj := P.toExtension.algebraMap_surjective
@@ -320,7 +320,7 @@ theorem formsMap_comp (p : ℕ) (ω : ⋀[B]^p (B ⊗[A] Ω[A⁄ℤ])) :
 
 end CotangentDiagram
 
-variable [P.IsRelativeGlobalCompleteIntersection]
+variable [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- The canonical maps on absolute differential forms associated to a square presentation of `B`
 over `A` which is a relative global complete intersection:

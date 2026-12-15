@@ -48,10 +48,11 @@ Since `𝔪_A/𝔪_A²` carries no `k`-action on the nose, the maps out of and i
 * [Stacks Project, Tag 06S7](https://stacks.math.columbia.edu/tag/06S7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra KaehlerDifferential MvPolynomial
-open scoped TensorProduct
+open _root_.Algebra _root_.KaehlerDifferential _root_.MvPolynomial
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace Deformation
 
@@ -152,3 +153,4 @@ public theorem exact_cotangentSequence (h : Function.Surjective (algebraMap A k)
 end Deformation
 
 end
+end Stacks

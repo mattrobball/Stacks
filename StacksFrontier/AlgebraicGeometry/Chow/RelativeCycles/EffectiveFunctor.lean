@@ -72,7 +72,7 @@ instance isLocallyNoetherian_left_of_locallyOfFiniteTypeOver [IsLocallyNoetheria
 
 /-- The morphism `X ×_S S'' ⟶ X ×_S S'` induced by a morphism `h : S'' ⟶ S'` of schemes over
 `S`. -/
-abbrev overBaseChangeMap {T₁ T₂ : Over S} (h : T₂ ⟶ T₁) : pullback f T₂.hom ⟶ pullback f T₁.hom :=
+abbrev overBaseChangeMap {T₁ T₂ : Over S} (h : T₂ ⟶ T₁) : Limits.pullback f T₂.hom ⟶ Limits.pullback f T₁.hom :=
   pullback.lift (pullback.fst f T₂.hom) (pullback.snd f T₂.hom ≫ h.left)
     (by rw [pullback.condition, Category.assoc, Over.w h])
 

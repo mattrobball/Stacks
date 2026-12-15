@@ -46,9 +46,10 @@ universe `max v u` of the derived category, so it is applied to the universe-lif
 * [Stacks Project, Tag 0AWS](https://stacks.math.columbia.edu/tag/0AWS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -76,7 +77,7 @@ private instance : Projective (ModuleCat.of A (ULift.{v} A)) :=
 in degree zero corepresents `H^0`, so `Ext^i_A(A, K) = H^i(K)`. -/
 private noncomputable def extFromUliftRegular
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (ULift.{v} A))) K i ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj K) :=
@@ -87,7 +88,7 @@ private noncomputable def extFromUliftRegular
 
 private theorem subsingleton_ext_iff_isZero_homology
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (ULift.{v} A))) K i) ↔
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) i).obj K) := by
@@ -189,7 +190,7 @@ private theorem isZero_homology_of_ne_neg_dim
     have hcrit3 : Module.IsCohenMacaulayAtMaximalIdeal A (ULift.{v} A) ↔
         (∀ j : ℤ,
           ¬ (0 ≤ j ∧ Module.supportDim A (ULift.{v} A) = ((j.toNat : ℕ∞) : WithBot ℕ∞)) →
-            Subsingleton (DerivedCategory.Ext
+            Subsingleton (CategoryTheory.DerivedCategory.Ext
               ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
                 (ModuleCat.of A (ULift.{v} A))) K (-j))) :=
       (isCohenMacaulay_iff_ext_concentrated (M := ULift.{v} A) K hK).out 1 3
@@ -202,3 +203,4 @@ end Main
 end Dualizing
 
 end
+end Stacks

@@ -74,19 +74,21 @@ term.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A nonzero quasi-coherent module supported in the closure of a point -/
 
 section PointSupported
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The direct image of the structure sheaf along a closed immersion with integral source** is
 quasi-coherent, is supported inside the range of the immersion, and has the image of the generic
@@ -96,12 +98,12 @@ Quasi-coherence is the statement for an affine morphism; the containment of the 
 only closedness of the range; and the generic point is in the support because a closed immersion
 is injective, so the fibre over the image of the generic point is that point alone and the stalk
 there is the stalk of the structure sheaf of an integral scheme. -/
-theorem exists_isQuasicoherent_mem_supp_of_isClosedImmersion {W : Scheme.{u}} (i : W ⟶ Y)
-    [IsClosedImmersion i] [IsIntegral W] :
+theorem exists_isQuasicoherent_mem_supp_of_isClosedImmersion {W : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W] :
     ∃ N : Y.Modules, SheafOfModules.IsQuasicoherent N ∧
       i (genericPoint W) ∈ SheafOfModules.supp N ∧
       SheafOfModules.supp N ⊆ Set.range i.base := by
-  refine ⟨(Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf),
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf),
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom i _,
     ?_,
     Stacks.AlgebraicGeometry.FiniteSurjectiveCoherentSupport.supp_pushforward_subset i _
@@ -117,7 +119,7 @@ theorem exists_isQuasicoherent_mem_supp_subset_closure (y : Y) :
       SheafOfModules.supp N ⊆ closure ({y} : Set Y) := by
   let _ := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
   obtain ⟨N, hqc, hmem, hsub⟩ := exists_isQuasicoherent_mem_supp_of_isClosedImmersion
-    (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y))).subschemeι
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y))).subschemeι
   rw [Stacks.AlgebraicGeometry.FiniteSurjectiveCoherentSupport.subschemeι_genericPoint_closure
     y] at hmem
   rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal] at hsub
@@ -129,7 +131,7 @@ end PointSupported
 
 section Cover
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Support containment in a subset is invariant under isomorphism of quasi-coherent
 modules.**  The inclusion of the quasi-coherent modules carries the isomorphism to an
@@ -207,7 +209,7 @@ theorem isOpenCover_of_supportedCorrespondence {ι : Type v} (U : ι → X.Opens
     obtain ⟨a, ha⟩ := hyN
     exact ha ((AddCommGrpCat.subsingleton_of_isZero
       (Functor.map_isZero (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y)
-        (Functor.map_isZero (Scheme.Modules.toPresheaf Y) hNm))).elim a 0)
+        (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheaf Y) hNm))).elim a 0)
   have huniv : ⋃ i, (V i : Set Y) = Set.univ :=
     Set.eq_univ_of_forall fun y => Set.mem_iUnion.2 (key y)
   refine IsOpenCover.mk (SetLike.coe_injective ?_)
@@ -222,7 +224,7 @@ theorem isOpenCover_opensRange_of_supportedCorrespondence {ι : Type v} (U : ι 
       quasicoherentSupportedOn X (Z i) E ↔ quasicoherentSupportedOn Y (T i) (e.functor.obj E))
     (hUZ : ∀ i, (U i : Set X) = (Z i)ᶜ) (hVT : ∀ i, (V i : Set Y) = (T i)ᶜ)
     (hUcover : IsOpenCover U) : IsOpenCover fun i => ((V i).ι).opensRange := by
-  simpa only [Scheme.Opens.opensRange_ι] using
+  simpa only [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
     isOpenCover_of_supportedCorrespondence e U V Z T hcorr hUZ hVT hUcover
 
 end Cover
@@ -230,3 +232,4 @@ end Cover
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,15 +55,17 @@ factorization on the chart and hence no appeal to Tag 01NG.
 * [Stacks Project, Tag 0B5Q](https://stacks.math.columbia.edu/tag/0B5Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -76,10 +78,10 @@ The chart statement `AlgebraicGeometry.isPrincipal_ker_app_of_codimension_one` a
 Tag 01NG identifies the sections over `D₊(Tₖ)` with a polynomial ring over `R`. -/
 theorem projectiveSpace_isPrincipal_ker_app_of_codimension_one (R : Type u) [CommRing R]
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] (n : ℕ) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) [IsClosedImmersion i]
     (hno : HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1)
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1)
     (k : Fin (n + 1)) :
     (RingHom.ker (i.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
       (MvPolynomial.X k))).hom).IsPrincipal := by
@@ -93,3 +95,4 @@ theorem projectiveSpace_isPrincipal_ker_app_of_codimension_one (R : Type u) [Com
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

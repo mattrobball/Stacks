@@ -27,15 +27,17 @@ space `Y₀` with a proper `q₀ : Y₀ ⟶ Y`, the opens lie in `q₀⁻¹(W)` 
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A family of local sections over a proper base.** Over `q₀ : Y₀ ⟶ Y`: quasi-compact open
 subspaces `U i ⊆ q₀⁻¹(W)` covering `q₀⁻¹(W)` on points, and 1-morphisms `x i : U i ⟶ 𝒳` with
@@ -124,3 +126,4 @@ end SectionFamily
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

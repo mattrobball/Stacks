@@ -48,35 +48,37 @@ clause of the tag.
 * [Stacks Project, Tag 02FY](https://stacks.math.columbia.edu/tag/02FY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- **An algebraic extension of fields is an integral morphism on spectra.** -/
 instance isIntegralHom_spec_algebraMap [Algebra.IsAlgebraic k K] :
-    IsIntegralHom (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-  rw [IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
+    AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
   exact algebraMap_isIntegral_iff.mpr (Algebra.isAlgebraic_iff_isIntegral.mp ‹_›)
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **For `K/k` algebraic the projection `X_K ⟶ X` is a closed map.** It is a base change of
 `Spec K ⟶ Spec k`, which is integral, hence universally closed. -/
 theorem isClosedMap_pullback_fst_spec_algebraMap [Algebra.IsAlgebraic k K] :
-    IsClosedMap (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-  (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).isClosedMap
+    IsClosedMap (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).isClosedMap
 
 /-- **A closed point of `X_K` lies over a closed point of `X`**, for `K/k` algebraic. -/
 theorem isClosed_singleton_pullback_fst_spec_algebraMap [Algebra.IsAlgebraic k K]
-    {x' : ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))}
-    (hx' : IsClosed ({x'} : Set ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))) :
-    IsClosed ({(pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x'} :
+    {x' : ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))}
+    (hx' : IsClosed ({x'} : Set ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))) :
+    IsClosed ({(pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x'} :
       Set X) := by
   have h := isClosedMap_pullback_fst_spec_algebraMap k K f _ hx'
   rwa [Set.image_singleton] at h
@@ -88,16 +90,17 @@ points: such a point lies over a closed point of `X` by
 `AlgebraicGeometry.isClosed_singleton_pullback_fst_spec_algebraMap`, and the local dimension is
 unchanged along the projection by part (1) of [Stacks, Tag 02FY]. -/
 theorem topologicalKrullDimAt_pullback_spec_algebraMap_eq_of_isClosed [Algebra.IsAlgebraic k K]
-    [LocallyOfFiniteType f] {n : ℕ}
+    [AlgebraicGeometry.LocallyOfFiniteType f] {n : ℕ}
     (hdim : ∀ x : X, IsClosed ({x} : Set X) → topologicalKrullDimAt X x = (n : WithBot ℕ∞))
-    (x' : ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (hx' : IsClosed ({x'} : Set ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))) :
-    topologicalKrullDimAt ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) x' =
+    (x' : ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (hx' : IsClosed ({x'} : Set ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))) :
+    topologicalKrullDimAt ↑(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) x' =
       (n : WithBot ℕ∞) := by
   rw [← topologicalKrullDimAt_eq_of_isPullback_of_subsingleton
-    (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) x']
+    (IsPullback.of_hasPullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) x']
   exact hdim _ (isClosed_singleton_pullback_fst_spec_algebraMap k K f hx')
 
 end AlgebraicGeometry
 
 end
+end Stacks

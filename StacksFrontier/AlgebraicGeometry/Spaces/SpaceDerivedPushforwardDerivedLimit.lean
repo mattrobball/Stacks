@@ -21,6 +21,7 @@ a derived limit of the image system (Stacks 0A07): `Rf_*` is exact, and it is a 
 * [Stacks Project, Tag 0A07](https://stacks.math.columbia.edu/tag/0A07)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceDerivedPushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -28,24 +29,25 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*` carries derived limits to derived limits** (Stacks 0A07 for a morphism of algebraic
 spaces): it is exact and a right adjoint. -/
 theorem isDerivedLimit_spaceDerivedPushforward {Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (M : ℕᵒᵖ ⥤ spaceDerivedCategory B S hS X) [HasProduct fun n : ℕ => M.obj ⟨n⟩]
-    (K : spaceDerivedCategory B S hS X) (hK : IsDerivedLimit M K) :
+    (K : spaceDerivedCategory B S hS X) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit M K) :
     ∃ _ : HasProduct (fun n : ℕ => (spaceDerivedPushforward B S hS f).obj (M.obj ⟨n⟩)),
-      IsDerivedLimit (M ⋙ spaceDerivedPushforward B S hS f)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (M ⋙ spaceDerivedPushforward B S hS f)
         ((spaceDerivedPushforward B S hS f).obj K) :=
   have := (smallEtaleDerivedPullPushAdjunction B S hS f).isRightAdjoint
   Stacks.Injectives.isDerivedLimit_map_rightAdjoint _ M K hK
@@ -53,3 +55,4 @@ theorem isDerivedLimit_spaceDerivedPushforward {Y : AlgebraicSpaces B S hS} (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

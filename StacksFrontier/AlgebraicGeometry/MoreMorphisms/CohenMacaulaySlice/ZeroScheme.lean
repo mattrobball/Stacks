@@ -60,7 +60,7 @@ universe u
 sequence generates a proper ideal, since otherwise the whole ring would equal the ideal times
 itself. -/
 theorem mem_maximalIdeal_of_mem_of_isRegular {R : Type u} [CommRing R] [IsLocalRing R]
-    {rs : List R} (h : IsRegular R rs) {a : R} (ha : a ∈ rs) :
+    {rs : List R} (h : RingTheory.Sequence.IsRegular R rs) {a : R} (ha : a ∈ rs) :
     a ∈ IsLocalRing.maximalIdeal R := by
   have hproper : Ideal.ofList rs ≠ (⊤ : Ideal R) := by
     intro heq
@@ -75,7 +75,7 @@ variable {X : Scheme.{u}}
 forces every germ into the maximal ideal, so every section of the list vanishes at the
 point. -/
 theorem mem_support_ofIdealTop_of_isRegular_germ (x : X) (a : List Γ(X, ⊤))
-    (hr : IsRegular (X.presheaf.stalk x) (a.map (X.presheaf.germ ⊤ x trivial))) :
+    (hr : RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (a.map (X.presheaf.germ ⊤ x trivial))) :
     x ∈ (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList a)).support := by
   rw [← SetLike.mem_coe, Scheme.IdealSheafData.coe_support_ofIdealTop,
     Scheme.mem_zeroLocus_iff]

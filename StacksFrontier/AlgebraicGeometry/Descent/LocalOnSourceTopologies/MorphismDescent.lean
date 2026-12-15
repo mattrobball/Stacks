@@ -32,23 +32,26 @@ and the index type lives in a universe independent of the universe of schemes.
 * [Stacks Project, Tag 02W2](https://stacks.math.columbia.edu/tag/02W2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02W2.** Morphisms with property `P` satisfy descent for the coverings
 of a precoverage `K` if every descent datum relative to a `K`-covering whose components are
 `P`-morphisms is effective. -/
 @[stacks 02W2]
-abbrev SatisfiesDescent (P : MorphismProperty Scheme.{u}) (K : Precoverage Scheme.{u}) : Prop :=
-  ∀ {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S),
+abbrev SatisfiesDescent (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (K : Precoverage AlgebraicGeometry.Scheme.{u}) : Prop :=
+  ∀ {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S),
     Presieve.ofArrows X f ∈ K S → ∀ D : DescentData f,
       (∀ i, P (D.obj i).hom) → D.IsFamilyEffective
 
 end AlgebraicGeometry
 
 end
+end Stacks

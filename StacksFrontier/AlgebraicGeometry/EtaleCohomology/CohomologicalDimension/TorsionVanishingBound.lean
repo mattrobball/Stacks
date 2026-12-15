@@ -43,13 +43,15 @@ the form used by Stacks 0DC6. This file sets up the notion and its first propert
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -125,3 +127,4 @@ theorem isTorsionVanishingBound_spec_of_isSepClosed (k : Type u) [Field k] [IsSe
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

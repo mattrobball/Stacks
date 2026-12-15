@@ -75,7 +75,7 @@ is an affine open of `S₀`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -221,26 +221,26 @@ end Stacks.AlgebraicGeometry.CompactOpenInduction
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{v, u} I)
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
-variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-! ### The induction with the affine case taken over an affine open of the base -/
 
 /-- The affine opens of `X₀` contained in the preimage of an affine open of `S₀`. These are the
 affine opens over which Tag 0DI7 is the ring-theoretic Tag 0DHX. -/
-def IsAffineOpenOverAffine (V₀ : D.X₀.left.Opens) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.IsAffineOpenOverAffine (V₀ : D.X₀.left.Opens) : Prop :=
   ∃ W₀ : (D.descent.system.obj (op D.descent.base)).Opens,
     IsAffineOpen W₀ ∧ V₀ ≤ D.X₀.hom ⁻¹ᵁ W₀
 
 /-- The empty open lies over an affine open of `S₀`, namely over the empty one. -/
-theorem isAffineOpenOverAffine_bot : D.IsAffineOpenOverAffine ⊥ :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isAffineOpenOverAffine_bot : D.IsAffineOpenOverAffine ⊥ :=
   ⟨⊥, isAffineOpen_bot _, bot_le⟩
 
 /-- Lying over an affine open of `S₀` is inherited by smaller opens. -/
-theorem isAffineOpenOverAffine_mono {V₀ U₀ : D.X₀.left.Opens} (h : V₀ ≤ U₀)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isAffineOpenOverAffine_mono {V₀ U₀ : D.X₀.left.Opens} (h : V₀ ≤ U₀)
     (hU₀ : D.IsAffineOpenOverAffine U₀) : D.IsAffineOpenOverAffine V₀ :=
   let ⟨W₀, hW₀, hle⟩ := hU₀
   ⟨W₀, hW₀, h.trans hle⟩
@@ -248,7 +248,7 @@ theorem isAffineOpenOverAffine_mono {V₀ U₀ : D.X₀.left.Opens} (h : V₀ �
 /-- **Every point of `X₀` has an affine open neighbourhood lying over an affine open of `S₀`.**
 Choose an affine open of `S₀` around the image of the point, then an affine open of `X₀` around
 the point inside its preimage; the affine opens of a scheme are a basis of its topology. -/
-theorem exists_isAffineOpen_isAffineOpenOverAffine (x : D.X₀.left) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.exists_isAffineOpen_isAffineOpenOverAffine (x : D.X₀.left) :
     ∃ V₀ : D.X₀.left.Opens, IsAffineOpen V₀ ∧ D.IsAffineOpenOverAffine V₀ ∧ x ∈ V₀ := by
   have base := (Scheme.isBasis_affineOpens
       (D.descent.system.obj (op D.descent.base))).exists_subset_of_mem_open
@@ -261,7 +261,7 @@ theorem exists_isAffineOpen_isAffineOpenOverAffine (x : D.X₀.left) :
 
 /-- The induction of Stacks 08DR for an arbitrary property `P` of the quasi-compact opens of `X₀`,
 with the affine case taken over an affine open of the base. -/
-private theorem induction_of_isAffineOpen_over_affine
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.induction_of_isAffineOpen_over_affine
     (P : ∀ W : D.X₀.left.Opens, IsCompact (W : Set D.X₀.left) → Prop)
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → P V₀ hV₀.isCompact)
@@ -288,8 +288,8 @@ private theorem induction_of_isAffineOpen_over_affine
   exact hsup W V hW hV hVQ hinf hsupc (hPW hW) (hPV hV.isCompact) (hPinf hinf)
 
 /-- Tag 0DI7 follows from its restriction to the top open, once `X₀` is compact. -/
-private theorem homDescent_of_restrictHomDescent_top_aux (K L : DerivedCategory
-    (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_restrictHomDescent_top_aux (K L : DerivedCategory
+    (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (h : ∀ hTop : IsCompact ((⊤ : D.X₀.left.Opens) : Set D.X₀.left),
       D.RestrictHomDescent K L ⊤ hTop) : D.HomDescent K L := by
   have : QuasiCompact D.X₀.hom := D.finitePresentation.quasiCompact
@@ -305,7 +305,7 @@ private theorem homDescent_of_restrictHomDescent_top_aux (K L : DerivedCategory
 of the base.** If Tag 0DI7 holds for the restriction to every affine open of `X₀` lying over an
 affine open of `S₀`, and holds for `U₀ ⊔ V₀` whenever it holds for a quasi-compact `U₀`, such a
 `V₀` and `U₀ ⊓ V₀`, then it holds for the restriction to every quasi-compact open of `X₀`. -/
-theorem restrictHomDescent_of_isAffineOpen_over_affine_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_of_isAffineOpen_over_affine_of_sup
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → D.RestrictHomDescent K₀ L₀ V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
@@ -323,7 +323,7 @@ theorem restrictHomDescent_of_isAffineOpen_over_affine_of_sup
 /-- **Tag 0DI7 from the affine case over an affine open of the base and the Mayer--Vietoris union
 step.** `X₀` is quasi-compact and quasi-separated over the quasi-compact quasi-separated `S₀`, so
 the induction reaches `U₀ = X₀`, where restriction is an isomorphism. -/
-theorem homDescent_of_isAffineOpen_over_affine_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_isAffineOpen_over_affine_of_sup
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → D.RestrictHomDescent K₀ L₀ V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
@@ -341,14 +341,14 @@ theorem homDescent_of_isAffineOpen_over_affine_of_sup
 
 section Family
 
-variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- **The induction of Stacks 08DR for Tag 0DI7 over a family of second arguments.** The
 Mayer--Vietoris union step is a five lemma in the long exact sequence of Stacks 08BW, and the five
 lemma in degree `n` consumes degrees `n - 1` and `n + 1`; so the inducted property cannot be Tag
 0DI7 for a single pair `K₀`, `L₀` and is instead Tag 0DI7 for a whole family `L`, to be taken as
 the shifts `L n = L₀⟦n⟧` of the intended second argument. -/
-theorem restrictHomDescent_family_of_isAffineOpen_over_affine_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_family_of_isAffineOpen_over_affine_of_sup
     (haffine : ∀ (n : ℤ) (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → D.RestrictHomDescent K₀ (L n) V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
@@ -367,7 +367,7 @@ theorem restrictHomDescent_family_of_isAffineOpen_over_affine_of_sup
 /-- **Tag 0DI7 over a family of second arguments.** `X₀` is quasi-compact and quasi-separated
 over the quasi-compact quasi-separated `S₀`, so the induction reaches `U₀ = X₀`, where
 restriction is an isomorphism. -/
-theorem homDescent_family_of_isAffineOpen_over_affine_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_family_of_isAffineOpen_over_affine_of_sup
     (haffine : ∀ (n : ℤ) (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → D.RestrictHomDescent K₀ (L n) V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))

@@ -117,18 +117,20 @@ along `iₙ₊₁` and composed with `iₙ₊₁ ∘ tₙ = iₙ` it is the tran
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Duality Stacks.Duality.Coherator
 
 universe w u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The Milnor squeeze, from above -/
 
@@ -140,9 +142,9 @@ For an affine open `U` and `m > b + 1` both `m` and `m - 1` exceed `b`, so in th
 exact sequence `0 ⟶ R¹lim H^{m-1}(U, Lₙ) ⟶ H^m(U, R lim Lₙ) ⟶ lim H^m(U, Lₙ) ⟶ 0` of
 [Stacks, Tag 0D60] the outer terms are a quotient of a product of zero modules and a limit of
 zero modules. -/
-theorem affineAmplitudeLE_of_isDerivedLimit (X : Scheme.{u})
+theorem affineAmplitudeLE_of_isDerivedLimit (X : AlgebraicGeometry.Scheme.{u})
     (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules) [HasProduct fun n : ℕ => L.obj ⟨n⟩]
-    (K : DerivedCategory X.Modules) (hK : IsDerivedLimit L K) (b : ℤ)
+    (K : DerivedCategory X.Modules) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit L K) (b : ℤ)
     (hL : ∀ n : ℕ, AffineAmplitudeLE X b (L.obj ⟨n⟩)) :
     AffineAmplitudeLE X (b + 1) K := by
   intro U m hm
@@ -170,32 +172,32 @@ abbrev closedImmersion (n : ℕ) : schemeAt S.system S.X n ⟶ S.X.left :=
   schemeProjection S.system S.X n
 
 /-- Each `iₙ : Xₙ → X` is a closed immersion. -/
-instance (n : ℕ) : IsClosedImmersion (S.closedImmersion n) := S.closedSchemeProjection n
+instance (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (S.closedImmersion n) := S.closedSchemeProjection n
 
 /-- Each transition `tₙ : Xₙ → Xₙ₊₁` is a closed immersion. -/
-instance (n : ℕ) : IsClosedImmersion (S.transitionScheme n) := S.closedTransitionScheme n
+instance (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (S.transitionScheme n) := S.closedTransitionScheme n
 
 /-- The scheme of Situation [Stacks, Tag 0DIB] is quasi-compact, being of finite presentation over
 the affine inverse-limit base. -/
 instance compactSpace : CompactSpace S.X.left :=
-  have : QuasiCompact S.X.hom := S.finitePresentation.quasiCompact
-  QuasiCompact.compactSpace_of_compactSpace S.X.hom
+  have : AlgebraicGeometry.QuasiCompact S.X.hom := S.finitePresentation.quasiCompact
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.X.hom
 
 /-- The scheme of Situation [Stacks, Tag 0DIB] is quasi-separated over the inverse-limit base,
 being of finite presentation there; with
 `AlgebraicGeometry.GrothendieckExistence.quasiSeparatedSpace_left_of_quasiSeparated` this makes it
 quasi-separated. -/
-instance quasiSeparated_hom : QuasiSeparated S.X.hom := S.finitePresentation.quasiSeparated
+instance quasiSeparated_hom : AlgebraicGeometry.QuasiSeparated S.X.hom := S.finitePresentation.quasiSeparated
 
 /-- Each base change `Xₙ` is quasi-compact, being a closed subscheme of `X`. -/
 instance compactSpace_schemeAt (n : ℕ) : CompactSpace (schemeAt S.system S.X n) :=
-  QuasiCompact.compactSpace_of_compactSpace (S.closedImmersion n)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (S.closedImmersion n)
 
 /-- The affine base at level `n` lies over the affine base at level `n + 1`. -/
 theorem baseProjection_eq (n : ℕ) :
     baseProjection S.system n = baseTransition S.system n ≫ baseProjection S.system (n + 1) := by
-  change Spec.map _ = Spec.map _ ≫ Spec.map _
-  rw [← Spec.map_comp, limit.w]
+  change AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp, limit.w]
 
 /-- The transition `Spec Aₙ ⟶ Spec Aₙ₊₁` of affine bases is surjective: its ring map is surjective
 with locally nilpotent kernel, and every prime ideal contains every nilpotent element. -/
@@ -213,11 +215,11 @@ theorem surjective_baseTransition (n : ℕ) : Function.Surjective (baseTransitio
 /-- The closed subschemes `Xₙ` and `Xₙ₊₁` of `X` have the same underlying set. -/
 theorem range_closedImmersion_succ (n : ℕ) :
     Set.range (S.closedImmersion (n + 1)) = Set.range (S.closedImmersion n) := by
-  simp only [closedImmersion, schemeProjection, Scheme.Pullback.range_fst]
+  simp only [closedImmersion, schemeProjection, AlgebraicGeometry.Scheme.Pullback.range_fst]
   rw [S.baseProjection_eq n]
   congr 1
   ext y
-  simp only [Set.mem_range, Scheme.Hom.comp_apply]
+  simp only [Set.mem_range, AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine ⟨fun ⟨x, hx⟩ => ?_, fun ⟨x, hx⟩ => ⟨_, hx⟩⟩
   obtain ⟨z, rfl⟩ := S.surjective_baseTransition n x
   exact ⟨z, hx⟩
@@ -231,7 +233,7 @@ theorem surjective_transitionScheme (n : ℕ) :
     rw [← S.range_closedImmersion_succ n]
     exact ⟨x, rfl⟩
   refine ⟨z, (S.closedImmersion (n + 1)).isClosedEmbedding.injective ?_⟩
-  rw [← Scheme.Hom.comp_apply, S.transition_fst n]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, S.transition_fst n]
   exact hz
 
 /-! ### The tower `(R(iₙ)_* Kₙ)` at the model of the situation -/
@@ -263,7 +265,7 @@ lemma tower_map_succ (n : ℕ) :
 /-- `D(𝒪_X)` has countable products, at every model: `𝒪_X`-modules form a Grothendieck abelian
 category, so every complex has a K-injective resolution ([Stacks, Tag 079P]), and countable
 products of K-injective complexes compute products in the derived category. -/
-instance hasProductsOfShape_derivedCategory (X : Scheme.{u}) [HasDerivedCategory.{w} X.Modules] :
+instance hasProductsOfShape_derivedCategory (X : AlgebraicGeometry.Scheme.{u}) [HasDerivedCategory.{w} X.Modules] :
     HasProductsOfShape ℕ (DerivedCategory X.Modules) :=
   Stacks.KInjectiveProducts.hasProductsOfShape_derivedCategory_of_exists_quasiIso_isKInjective
     fun K => ⟨(Stacks.Injectives.kInjectiveResolutionFunctor _).obj K,
@@ -282,12 +284,12 @@ def towerLocallySmall : ℕᵒᵖ ⥤ DerivedCategory S.X.left.Modules :=
 derived limit is unique up to non-unique isomorphism; this is one of them, as `R lim Kₙ` is in
 the source. -/
 def derivedLimit : DerivedCategory S.X.left.Modules :=
-  (exists_isDerivedLimit S.towerLocallySmall).choose
+  (CategoryTheory.Pretriangulated.exists_isDerivedLimit S.towerLocallySmall).choose
 
 /-- `AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation.derivedLimit` is a derived
 limit of the system `(R(iₙ)_* Kₙ)`. -/
-theorem isDerivedLimit_derivedLimit : IsDerivedLimit S.towerLocallySmall S.derivedLimit :=
-  (exists_isDerivedLimit S.towerLocallySmall).choose_spec
+theorem isDerivedLimit_derivedLimit : CategoryTheory.Pretriangulated.IsDerivedLimit S.towerLocallySmall S.derivedLimit :=
+  (CategoryTheory.Pretriangulated.exists_isDerivedLimit S.towerLocallySmall).choose_spec
 
 /-- The map `R lim Kₙ ⟶ ∏ R(iₙ)_* Kₙ` of a distinguished triangle presenting the derived limit
 `AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation.derivedLimit`. -/
@@ -323,7 +325,7 @@ cohomology. -/
 def homologyTowerLocallySmallObjIso (n : ℕ) (j : ℤ) :
     letI := HasDerivedCategory.standard (schemeAt S.system S.X n).Modules
     (DerivedCategory.homologyFunctor S.X.left.Modules j).obj (S.towerLocallySmall.obj (op n)) ≅
-      (Scheme.Modules.pushforward (S.closedImmersion n)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)).obj
         ((DerivedCategory.homologyFunctor (schemeAt S.system S.X n).Modules j).obj (S.K n)) :=
   letI := HasDerivedCategory.standard (schemeAt S.system S.X n).Modules
   letI := HasDerivedCategory.standard S.X.left.Modules
@@ -331,9 +333,9 @@ def homologyTowerLocallySmallObjIso (n : ℕ) (j : ℤ) :
       (Scheme.Modules.hasDerivedCategory S.X.left) j).app (S.tower.obj (op n)) ≪≫
     (DerivedCategory.homologyFunctor S.X.left.Modules j).mapIso
       ((Stacks.ClosedImmersion.mapDerivedCategoryIsoTotalRightDerived
-        (Scheme.Modules.pushforward (S.closedImmersion n))).symm.app (S.K n)) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n))).symm.app (S.K n)) ≪≫
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (Scheme.Modules.pushforward (S.closedImmersion n)) j).app (S.K n)
+      (AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)) j).app (S.K n)
 
 /-- **The terms of the system have quasi-coherent cohomology.** The cohomology sheaves of the
 pseudo-coherent `Kₙ` are quasi-coherent ([Stacks, Tag 08E5]), and direct image along the closed
@@ -365,7 +367,7 @@ theorem isLE_towerLocallySmall_obj (n : ℕ) (a : ℤ)
   let := HasDerivedCategory.standard
     (StrictlyPerfect.OXMod.{u, u, u} (schemeAt S.system S.X n).toRingedSpace)
   refine (DerivedCategory.isLE_iff _ a).2 fun j hj => ?_
-  exact ((Scheme.Modules.pushforward (S.closedImmersion n)).map_isZero
+  exact ((AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)).map_isZero
     (@DerivedCategory.isZero_of_isLE _ _ _ _ (S.K n) a j hj h)).of_iso
       (S.homologyTowerLocallySmallObjIso n j)
 
@@ -431,7 +433,7 @@ exact, so it carries a derived-limit triangle to a derived-limit triangle
 (`Stacks.Duality.Coherator.isDerivedLimit_coherator_obj`). -/
 theorem isDerivedLimit_coheratorLimit :
     ∃ _ : HasProduct fun n : ℕ => S.qcohTower.obj (op n),
-      IsDerivedLimit S.qcohTower S.coheratorLimit :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit S.qcohTower S.coheratorLimit :=
   @Stacks.Duality.Coherator.isDerivedLimit_coherator_obj S.X.left
     (inferInstance : HasDerivedCategory S.X.left.Modules) (derivedCoherator S.X.left)
     (derivedCoheratorAdjunction S.X.left)
@@ -506,3 +508,4 @@ end DerivedExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

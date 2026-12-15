@@ -64,9 +64,10 @@ the chapter 17 form of this result and carry the Stacks 08RS tag.
 * [Stacks Project, Tag 08TR](https://stacks.math.columbia.edu/tag/08TR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w m
 
@@ -234,3 +235,4 @@ theorem mapDifferentials_comp_apply {O₁ O₂ O₁' O₂' O₁'' O₂'' : Sheaf
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

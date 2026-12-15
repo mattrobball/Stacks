@@ -70,7 +70,7 @@ def zariskiSlicePushforwardIso (A : Type a) [Category.{b} A]
         (S.zariskiTopology.over X) (S.zariskiTopology.over Y) ≅
       (Over.pullback f).sheafPushforwardContinuous A
         (S.zariskiTopology.over Y) (S.zariskiTopology.over X) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso A
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) A)
 
 /-- The direct image of the morphism of Zariski slice topoi `zariskiSliceMorphism` is
 restriction along `Over.pullback f`. -/

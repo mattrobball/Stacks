@@ -42,15 +42,17 @@ universe its locality hypothesis was stated at.
 * [Stacks Project, Tag 03YH](https://stacks.math.columbia.edu/tag/03YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of morphisms of algebraic spaces local on the base for the fppf topology may be
 tested on representable base changes.** If every base change of `m : F ⟶ G` to a representable
@@ -82,3 +84,4 @@ theorem prop_homMk_of_forall_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

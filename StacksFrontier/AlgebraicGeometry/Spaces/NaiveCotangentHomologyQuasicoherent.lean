@@ -58,15 +58,17 @@ universe of the sections.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **The degree `0` cohomology sheaf of `NL_{X/Y}` is `Ω_{X/Y}`**, the sheaf of differentials
@@ -81,7 +83,7 @@ def naiveCotangentComplexHomologyZeroIsoSheafOfDifferentials :
 
 /-- **The degree `0` cohomology sheaf of `NL_{X/Y}` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_homology_zero_naiveCotangentComplex :
-    ((naiveCotangentComplex B S hS f).homology 0).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((naiveCotangentComplex B S hS f).homology 0)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (naiveCotangentComplexHomologyZeroIsoSheafOfDifferentials B S hS f).symm
     (SheafOfModules.isQuasicoherentOnSite_uliftForPresentation
@@ -89,7 +91,7 @@ theorem isQuasicoherentOnSite_homology_zero_naiveCotangentComplex :
 
 /-- **Every cohomology sheaf of `NL_{X/Y}` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_homology_naiveCotangentComplex (i : ℤ) :
-    ((naiveCotangentComplex B S hS f).homology i).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((naiveCotangentComplex B S hS f).homology i)) := by
   by_cases hneg : i = -1
   · subst hneg
     exact isQuasicoherentOnSite_homology_negOne_naiveCotangentComplex B S hS f
@@ -107,7 +109,7 @@ zero outside degrees `-1` and `0`, and equal to `Ω_{X/Y}` in degree `0`.
 of the sections of `NL_{X/Y}`; see the implementation notes. -/
 @[stacks 0D0Y]
 theorem naiveCotangentComplex_homology :
-    (∀ i : ℤ, ((naiveCotangentComplex B S hS f).homology i).IsQuasicoherentOnSite) ∧
+    (∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((naiveCotangentComplex B S hS f).homology i))) ∧
       (∀ i : ℤ, i ≠ -1 → i ≠ 0 → IsZero ((naiveCotangentComplex B S hS f).homology i)) ∧
       Nonempty ((naiveCotangentComplex B S hS f).homology 0 ≅
         SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
@@ -117,3 +119,4 @@ theorem naiveCotangentComplex_homology :
     ⟨naiveCotangentComplexHomologyZeroIsoSheafOfDifferentials B S hS f⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

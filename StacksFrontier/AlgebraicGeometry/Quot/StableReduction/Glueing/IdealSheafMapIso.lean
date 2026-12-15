@@ -28,32 +28,34 @@ The identity `I.map f = I.comap (inv f)` is the base's
   image is the image of the support.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
 
 /-- Along an isomorphism, the direct image of ideal sheaves commutes with binary suprema. -/
 theorem map_sup_of_isIso (I J : X.IdealSheafData) : (I ⊔ J).map f = I.map f ⊔ J.map f := by
-  simp only [map_eq_comap_inv _ f, comap_sup]
+  simp only [map_eq_comap_inv _ f, AlgebraicGeometry.Scheme.IdealSheafData.comap_sup]
 
 /-- Along an isomorphism, the support of the direct image of an ideal sheaf is the image of its
 support. -/
 theorem coe_support_map_of_isIso (I : X.IdealSheafData) :
     ((I.map f).support : Set Y) = f '' I.support := by
-  rw [map_eq_comap_inv _ f, support_comap, TopologicalSpace.Closeds.coe_preimage]
+  rw [map_eq_comap_inv _ f, AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
   refine (congrFun (Set.image_eq_preimage_of_inverse (f := f) (g := inv f) (fun x => ?_)
-    (fun y => ?_)) _).symm <;> simp [← Scheme.Hom.comp_apply]
+    (fun y => ?_)) _).symm <;> simp [← AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- Along an isomorphism `f`, the closed subscheme cut out by an ideal sheaf `I` is isomorphic to
 the one cut out by its direct image. -/
 def subschemeMapIso (I : X.IdealSheafData) : I.subscheme ≅ (I.map f).subscheme :=
-  have : IsClosedImmersion (I.subschemeι ≫ f) := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion (I.subschemeι ≫ f) := inferInstance
   have h : IsIso (I.subschemeι ≫ f).toImage := inferInstance
   @asIso _ _ _ _ (I.subschemeι ≫ f).toImage h
 
@@ -61,16 +63,17 @@ def subschemeMapIso (I : X.IdealSheafData) : I.subscheme ≅ (I.map f).subscheme
 the closed immersions. -/
 @[reassoc (attr := simp)]
 theorem subschemeMapIso_hom_subschemeι (I : X.IdealSheafData) :
-    (I.subschemeMapIso f).hom ≫ (I.map f).subschemeι = I.subschemeι ≫ f :=
+    ((IdealSheafData.subschemeMapIso (I := I) f)).hom ≫ (I.map f).subschemeι = I.subschemeι ≫ f :=
   show (I.subschemeι ≫ f).toImage ≫ (I.subschemeι ≫ f).imageι = _ from
     (I.subschemeι ≫ f).toImage_imageι
 
 /-- The isomorphism `AlgebraicGeometry.Scheme.IdealSheafData.subschemeMapIso` is compatible with
 the closed immersions, pointwise. -/
 theorem subschemeι_subschemeMapIso_hom_apply (I : X.IdealSheafData) (x : I.subscheme) :
-    (I.map f).subschemeι ((I.subschemeMapIso f).hom x) = f (I.subschemeι x) := by
-  rw [← Scheme.Hom.comp_apply, subschemeMapIso_hom_subschemeι, Scheme.Hom.comp_apply]
+    (I.map f).subschemeι (((IdealSheafData.subschemeMapIso (I := I) f)).hom x) = f (I.subschemeι x) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, subschemeMapIso_hom_subschemeι, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

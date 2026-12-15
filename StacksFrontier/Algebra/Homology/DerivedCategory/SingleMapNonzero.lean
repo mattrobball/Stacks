@@ -34,11 +34,13 @@ component is done with `CategoryTheory.Limits.zero_of_epi_comp` rather than by r
 that passes through the zero morphism between them does not typecheck.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category C] [Abelian C] (H : CochainComplex C ℤ) (p : ℤ) {A : C}
 
@@ -50,25 +52,25 @@ The composite of the canonical identification `A ≅ Z^p(A[-p])` with `Z^p` of t
 vanishing of `f ≫ H.homologyπ p`. -/
 theorem homologyMap_mkHomFromSingle_ne_zero
     (f : A ⟶ H.cycles p) (hf : f ≫ H.homologyπ p ≠ 0) :
-    homologyMap (mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)) p ≠ 0 := by
-  let φ := mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)
-  have hcycles : (singleObjCyclesSelfIso (ComplexShape.up ℤ) p A).inv ≫
-      cyclesMap φ p = f := by
+    HomologicalComplex.homologyMap (HomologicalComplex.mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)) p ≠ 0 := by
+  let φ := HomologicalComplex.mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)
+  have hcycles : (HomologicalComplex.singleObjCyclesSelfIso (ComplexShape.up ℤ) p A).inv ≫
+      HomologicalComplex.cyclesMap φ p = f := by
     apply (cancel_mono (H.iCycles p)).mp
     simp [φ]
   intro h
   apply hf
-  rw [← hcycles, Category.assoc, ← homologyπ_naturality, h, comp_zero, comp_zero]
+  rw [← hcycles, Category.assoc, ← HomologicalComplex.homologyπ_naturality, h, comp_zero, comp_zero]
 
 /-- **The cochain map `A[-p] ⟶ H` attached to a cycle with nonzero class is nonzero in the
 derived category.** -/
 theorem derivedMap_mkHomFromSingle_ne_zero [HasDerivedCategory C]
     (f : A ⟶ H.cycles p) (hf : f ≫ H.homologyπ p ≠ 0) :
-    DerivedCategory.Q.map (mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)) ≠ 0 := by
+    DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp)) ≠ 0 := by
   intro h
   apply homologyMap_mkHomFromSingle_ne_zero H p f hf
   have hn := (DerivedCategory.homologyFunctorFactors C p).hom.naturality
-    (mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp))
+    (HomologicalComplex.mkHomFromSingle (f ≫ H.iCycles p) (fun k _ => by simp))
   dsimp at hn
   rw [h, Functor.map_zero, zero_comp] at hn
   exact zero_of_epi_comp
@@ -78,3 +80,4 @@ theorem derivedMap_mkHomFromSingle_ne_zero [HasDerivedCategory C]
 end HomologicalComplex
 
 end
+end Stacks

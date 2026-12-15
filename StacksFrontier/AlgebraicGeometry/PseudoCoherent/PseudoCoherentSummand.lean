@@ -64,23 +64,25 @@ through `CategoryTheory.Limits.biprod.braiding`.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 attribute [local instance] CategoryTheory.Limits.preservesBinaryBiproducts_of_preservesBiproducts
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Vanishing cohomology passes to the summands -/
 
 /-- Cohomology that vanishes on a biproduct vanishes on each summand: the identity of `H^j(A)` is
 `H^j` of the inclusion followed by `H^j` of the projection, and the object in the middle is
 zero. -/
-public theorem isZero_homology_of_isZero_homology_biprod {Y : RingedSpace.{u, u}}
+public theorem isZero_homology_of_isZero_homology_biprod {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] {A B : DerivedCategory (OXMod.{u, u} Y)} {j : ℤ}
     (h : IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj (A ⊞ B))) :
     IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj A) := by
@@ -92,7 +94,7 @@ public theorem isZero_homology_of_isZero_homology_biprod {Y : RingedSpace.{u, u}
 /-! ### The descending induction, with a global degree bound -/
 
 /-- Vanishing of cohomology in degree `j` transfers along an isomorphism. -/
-private theorem isZero_homology_of_iso {Y : RingedSpace.{u, u}}
+private theorem isZero_homology_of_iso {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] {A B : DerivedCategory (OXMod.{u, u} Y)} {j : ℤ}
     (e : A ≅ B) (h : IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj B)) :
     IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj A) :=
@@ -108,7 +110,7 @@ pseudo-coherent from that degree on
 `A ⟶ A ⊞ B ⟶ B ⟶ A⟦1⟧` and Stacks 08CD part (1) then carry that down one degree at a time: the
 triangle gives `B` in degree `i - 1` from `A` in degree `i` and `A ⊞ B` in degree `i - 1`, and the
 braided triangle gives `A`. -/
-public theorem isPseudoCoherentFrom_of_biprod_of_isZero_homology_gt {Y : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_of_biprod_of_isZero_homology_gt {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] (m b : ℤ)
     {A B : DerivedCategory (OXMod.{u, u} Y)} (hsum : IsPseudoCoherentFrom (A ⊞ B) m)
     (hb : ∀ j : ℤ, b < j →
@@ -137,7 +139,7 @@ public theorem isPseudoCoherentFrom_of_biprod_of_isZero_homology_gt {Y : RingedS
 
 /-! ### The localized statement -/
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ V : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict V.isOpenEmbedding))]
 
@@ -173,3 +175,4 @@ public theorem isPseudoCoherentFrom_of_biprod (m : ℤ)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

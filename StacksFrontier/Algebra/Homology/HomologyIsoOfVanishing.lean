@@ -51,11 +51,13 @@ For the special case, an isomorphism is a kernel of a zero map: the lift of a fo
 composing with the inverse.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {i1 : Type*} {c : ComplexShape i1}
   {X Y : HomologicalComplex C c} (u : X ⟶ Y)
@@ -65,8 +67,8 @@ of complexes in that degree.** -/
 theorem homologyMap_congr {f g : X ⟶ Y} (n : i1) (h : f.f n = g.f n) :
     HomologicalComplex.homologyMap f n = HomologicalComplex.homologyMap g n := by
   have hcyc : HomologicalComplex.cyclesMap f n = HomologicalComplex.cyclesMap g n := by
-    rw [← cancel_mono (Y.iCycles n), cyclesMap_i, cyclesMap_i, h]
-  rw [← cancel_epi (X.homologyπ n), homologyπ_naturality, homologyπ_naturality, hcyc]
+    rw [← cancel_mono (Y.iCycles n), _root_.HomologicalComplex.cyclesMap_i, _root_.HomologicalComplex.cyclesMap_i, h]
+  rw [← cancel_epi (X.homologyπ n), _root_.HomologicalComplex.homologyπ_naturality, _root_.HomologicalComplex.homologyπ_naturality, hcyc]
 
 /-- **A morphism of complexes which realizes the source as the cycles of the target induces an
 isomorphism on homology.** Let `i` be a degree with `c.prev i = j` and `c.next i = k`. If `X.X k`
@@ -85,11 +87,11 @@ theorem isIso_homologyMap_of_isKernel (i j k : i1) (hji : c.prev i = j) (hik : c
       WalkingParallelPair.zero
   have hc : HomologicalComplex.cyclesMap u i =
       X.iCycles i ≫ (IsLimit.conePointUniqueUpToIso hu (Y.cyclesIsKernel i k hik)).hom := by
-    rw [← cancel_mono (Y.iCycles i), Category.assoc, he, cyclesMap_i]
+    rw [← cancel_mono (Y.iCycles i), Category.assoc, he, _root_.HomologicalComplex.cyclesMap_i]
   have h4 : IsIso (HomologicalComplex.cyclesMap u i) := by rw [hc]; infer_instance
   have hm : HomologicalComplex.homologyMap u i =
       inv (X.homologyπ i) ≫ HomologicalComplex.cyclesMap u i ≫ Y.homologyπ i := by
-    rw [← homologyπ_naturality, IsIso.inv_hom_id_assoc]
+    rw [← _root_.HomologicalComplex.homologyπ_naturality, IsIso.inv_hom_id_assoc]
   rw [hm]
   infer_instance
 
@@ -111,3 +113,4 @@ theorem isIso_homologyMap_of_isIso_f_of_isZero (i j k : i1)
 end HomologicalComplex
 
 end
+end Stacks

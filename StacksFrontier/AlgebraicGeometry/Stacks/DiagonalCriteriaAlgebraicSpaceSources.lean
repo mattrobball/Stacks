@@ -67,16 +67,18 @@ factor is an arbitrary category fibred in groupoids.
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂ a₁ b₁ a₂ b₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **The 2-fibre product over `𝒳` is symmetric in its two factors.** The 2-fibre product of `x`
 and `y` over `𝒳` is representable by an algebraic space exactly when the 2-fibre product of `y`
@@ -86,26 +88,26 @@ and `x` is.
 isomorphism of an object; it is strictly over the site, so it is an equivalence in the 2-category
 of categories over the site. -/
 theorem isRepresentableByAlgebraicSpace_twoFibreProduct_swap_iff
-    (𝒯₁ : CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, a₂, u + 1, b₂} (BigFppfOver B S hS))
+    (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, a₂, u + 1, b₂} (BigFppfOver B S hS))
     (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.val ⥤ᵇ 𝒳.val) :
     IsRepresentableByAlgebraicSpace B S hS (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y) ↔
       IsRepresentableByAlgebraicSpace B S hS (twoFibreProduct B S hS 𝒳 𝒯₂ 𝒯₁ y x) := by
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    (TwoFibreProductOver.isFiberedInGroupoids 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor
       𝒯₁.isFiberedInGroupoids 𝒯₂.isFiberedInGroupoids 𝒳.isFiberedInGroupoids x.w y.w)
-    (TwoFibreProductOver.isFiberedInGroupoids 𝒯₂.val.p 𝒯₁.val.p 𝒳.val.p y.toFunctor x.toFunctor
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids 𝒯₂.val.p 𝒯₁.val.p 𝒳.val.p y.toFunctor x.toFunctor
       𝒯₂.isFiberedInGroupoids 𝒯₁.isFiberedInGroupoids 𝒳.isFiberedInGroupoids y.w x.w)
-    (TwoFibreProductOver.swap 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor)
-    (TwoFibreProductOver.swap_comp_structureFunctor _ _ _ _ _) inferInstance
+    (CategoryTheory.TwoFibreProductOver.swap 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor _ _ _ _ _) inferInstance
   exact (isRepresentableByAlgebraicSpace_iff_of_equivalenceOver k).symm
 
 /-- Stacks 0300 with the factors exchanged: the 2-fibre product of `f` and `g` over `𝒳` is
 representable by an algebraic space when `f` is representable by algebraic spaces and the source
 of `g` is representable by an algebraic space. -/
 private theorem isRepresentableByAlgebraicSpace_twoFibreProduct_of_right
-    (𝒯₁ : CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, a₂, u + 1, b₂} (BigFppfOver B S hS))
+    (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, a₂, u + 1, b₂} (BigFppfOver B S hS))
     (g : 𝒯₁.val ⥤ᵇ 𝒳.val) (f : 𝒯₂.val ⥤ᵇ 𝒳.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
     (h𝒯₁ : IsRepresentableByAlgebraicSpace B S hS 𝒯₁) :
@@ -118,7 +120,7 @@ groupoids over the big fppf site of `S` which is representable in the sense of S
 is, equivalent over the site to a slice — is representable by an algebraic space over `S`, namely
 by the algebraic space of points of the representing scheme. -/
 theorem isRepresentableByAlgebraicSpace_of_isRepresentableCFG
-    (𝒯 : CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
+    (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
     (h : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯.val.p) :
     IsRepresentableByAlgebraicSpace B S hS 𝒯 := by
   obtain ⟨X, E, hE⟩ := h
@@ -140,7 +142,7 @@ with becomes a 1-morphism out of the category represented by `V` along the itera
 equivalence, which `CategoryTheory.TwoFibreProductOver.precomposeFst` turns into an equivalence of
 the two 2-fibre products, and the change of base from `S` to `V` is Stacks 04SG. -/
 theorem isRepresentableByAlgebraicSpaces_of_forall_twoFibreProduct
-    (𝒯 : CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
+    (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, a₁, u + 1, b₁} (BigFppfOver B S hS))
     (x : 𝒯.val ⥤ᵇ 𝒳.val)
     (h : ∀ (V : BigFppfOver B S hS) (y : (schemeFibredCategory B S hS V).val ⥤ᵇ 𝒳.val),
       IsRepresentableByAlgebraicSpace B S hS
@@ -151,36 +153,36 @@ theorem isRepresentableByAlgebraicSpaces_of_forall_twoFibreProduct
   have hy : (Over.iteratedSliceForward V ⋙ z) ⋙ 𝒳.val.p =
       (schemeFibredCategory B S hS V).val.p :=
     (congrArg (fun F => Over.iteratedSliceForward V ⋙ F) hz).trans
-      (Over.iteratedSliceForward_comp_map V)
+      (CategoryTheory.Over.iteratedSliceForward_comp_map V)
   obtain ⟨G, hG, ⟨e⟩⟩ := h V ⟨Over.iteratedSliceForward V ⋙ z, hy⟩
-  have hstruct := TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom)
-    𝒯.val.p 𝒳.val.p z x.toFunctor (Functor.IsFiberedInGroupoids.over_map V.hom)
+  have hstruct := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom)
+    𝒯.val.p 𝒳.val.p z x.toFunctor (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
     𝒯.isFiberedInGroupoids 𝒳.isFiberedInGroupoids hz x.w
-  have hfstc : TwoFibreProductOver.fst (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor ⋙
+  have hfstc : CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor ⋙
         Over.map V.hom =
-      TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor :=
-    TwoFibreProductOver.fst_comp_eq
-  have hqf : (TwoFibreProductOver.fst (Over.map V.hom) 𝒯.val.p 𝒳.val.p z
-      x.toFunctor).IsFiberedInGroupoids :=
-    (Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 (by rwa [hfstc])
+      CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor :=
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq
+  have hqf : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒯.val.p 𝒳.val.p z
+      x.toFunctor)) :=
+    (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 (by rwa [hfstc])
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    (TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS V).val.p
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (schemeFibredCategory B S hS V).val.p
       𝒯.val.p 𝒳.val.p (Over.iteratedSliceForward V ⋙ z) x.toFunctor
       (schemeFibredCategory B S hS V).isFiberedInGroupoids 𝒯.isFiberedInGroupoids
       𝒳.isFiberedInGroupoids hy x.w)
     hstruct
-    (TwoFibreProductOver.precomposeFst (schemeFibredCategory B S hS V).val.p
+    (CategoryTheory.TwoFibreProductOver.precomposeFst (schemeFibredCategory B S hS V).val.p
       (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor
-      (Over.iteratedSliceForward V) (Over.iteratedSliceForward_comp_map V))
-    (TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
-    (TwoFibreProductOver.isEquivalence_precomposeFst
+      (Over.iteratedSliceForward V) (CategoryTheory.Over.iteratedSliceForward_comp_map V))
+    (CategoryTheory.TwoFibreProductOver.precomposeFst_comp_structureFunctor _ _ _ _ _ _ _ _)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst
       (schemeFibredCategory B S hS V).val.p (Over.map V.hom) 𝒯.val.p 𝒳.val.p z x.toFunctor
-      (Over.iteratedSliceForward V) (Over.iteratedSliceForward_comp_map V)
+      (Over.iteratedSliceForward V) (CategoryTheory.Over.iteratedSliceForward_comp_map V)
       𝒯.isFiberedInGroupoids (schemeFibredCategory B S hS V).isFiberedInGroupoids
-      (Functor.IsFiberedInGroupoids.over_map V.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
       (Over.iteratedSliceEquiv V).isEquivalence_functor hz)
   exact exists_isAlgebraicSpace_equivalenceOver_of_comp_overMap B S hS V _ hqf hG
-    (StacksRepresentableCFG.EquivalenceOver.ofEq TwoFibreProductOver.fst_comp_eq.symm
+    (StacksRepresentableCFG.EquivalenceOver.ofEq CategoryTheory.TwoFibreProductOver.fst_comp_eq.symm
       (k.symm.trans e))
 
 /-- **Stacks 045G, the implication from condition (3) to condition (7).** If every 1-morphism to
@@ -219,3 +221,4 @@ theorem hasAlgebraicSpaceRepresentableProducts_iff_isRepresentableFromAlgebraicS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

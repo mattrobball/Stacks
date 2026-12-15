@@ -270,11 +270,11 @@ projective. -/
   The base change is written `S ⊗[R] M`, Mathlib's order, the source writing `M ⊗_R S`.",
   sga "3 VIB 11.8.2" "countably generated case",
   sga "3 VIB 11.8.1" "(ii), special case"]
-public theorem countablyGenerated_and_projective_of_faithfullyFlat_baseChange {R : Type*}
+public theorem _root_.Stacks.Module.countablyGenerated_and_projective_of_faithfullyFlat_baseChange {R : Type*}
     [CommRing R] {S : Type*} [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S] {M : Type*}
     [AddCommGroup M] [Module R M] [Module.Projective S (S ⊗[R] M)]
-    (hM : Module.CountablyGenerated S (S ⊗[R] M)) :
-    Module.CountablyGenerated R M ∧ Module.Projective R M :=
+    (hM : Stacks.Module.CountablyGenerated S (S ⊗[R] M)) :
+    Stacks.Module.CountablyGenerated R M ∧ Module.Projective R M :=
   Stacks.Projective.CountablyGeneratedDescent.solution (S := S) hM
 
 end Module

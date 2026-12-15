@@ -41,13 +41,15 @@ the isomorphism `α` onto the sections of the base.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R S : Type u} [CommRing R] [CommRing S] {d : ℕ} [NeZero d]
 
@@ -75,7 +77,7 @@ structure is the cover attached to that structure.** The structure is given over
 `R` identified with the sections of the base by `α`, and the sections of the source are
 identified with its algebra by `β ∘ e⁻¹`; the cover is then formed from the structure with
 scalars extended along `α`. -/
-theorem exists_iso_cover_of_algEquiv {W Y : Scheme.{u}} [IsAffine W] [IsAffine Y] (g : Y ⟶ W)
+theorem exists_iso_cover_of_algEquiv {W Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine Y] (g : Y ⟶ W)
     {A : Type u} [CommRing A] [Algebra R A] (m : FiniteFreeAlgebra R d)
     (e : A ≃ₐ[R] Carrier m) (α : R ≃+* ↑Γ(W, ⊤)) (β : A ≃+* ↑Γ(Y, ⊤))
     (hαβ : ∀ r : R, β (algebraMap R A r) = g.appTop.hom (α r)) :
@@ -100,21 +102,21 @@ theorem exists_iso_cover_of_algEquiv {W Y : Scheme.{u}} [IsAffine W] [IsAffine Y
   have hiso : IsIso (ofHom (φ : Carrier (m.map (α : R →+* ↑Γ(W, ⊤))) →+* ↑Γ(Y, ⊤))) :=
     Iso.isIso_hom φ.toCommRingCatIso
   set θ : Y ⟶ (specCover (m.map (α : R →+* ↑Γ(W, ⊤)))).left :=
-    Y.toSpecΓ ≫ Spec.map (ofHom (φ : Carrier (m.map (α : R →+* ↑Γ(W, ⊤))) →+* ↑Γ(Y, ⊤)))
+    Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom (φ : Carrier (m.map (α : R →+* ↑Γ(W, ⊤))) →+* ↑Γ(Y, ⊤)))
     with hθdef
   have hθiso : IsIso θ := by rw [hθdef]; infer_instance
   have hsq : θ ≫ (specCover (m.map (α : R →+* ↑Γ(W, ⊤)))).hom = g ≫ W.toSpecΓ := by
     rw [hθdef, Category.assoc,
-      show Spec.map (ofHom (φ : Carrier (m.map (α : R →+* ↑Γ(W, ⊤))) →+* ↑Γ(Y, ⊤))) ≫
+      show AlgebraicGeometry.Spec.map (ofHom (φ : Carrier (m.map (α : R →+* ↑Γ(W, ⊤))) →+* ↑Γ(Y, ⊤))) ≫
           (specCover (m.map (α : R →+* ↑Γ(W, ⊤)))).hom =
-        Spec.map (ofHom g.appTop.hom) by
+        AlgebraicGeometry.Spec.map (ofHom g.appTop.hom) by
         rw [show (specCover (m.map (α : R →+* ↑Γ(W, ⊤)))).hom =
-            Spec.map (ofHom (algebraMap ↑Γ(W, ⊤)
+            AlgebraicGeometry.Spec.map (ofHom (algebraMap ↑Γ(W, ⊤)
               (Carrier (m.map (α : R →+* ↑Γ(W, ⊤)))))) from rfl,
-          ← Spec.map_comp]
+          ← AlgebraicGeometry.Spec.map_comp]
         congr 1
         exact CommRingCat.hom_ext hφ]
-    exact (Scheme.toSpecΓ_naturality g).symm
+    exact (AlgebraicGeometry.Scheme.toSpecΓ_naturality g).symm
   have hpb : IsPullback θ g (specCover (m.map (α : R →+* ↑Γ(W, ⊤)))).hom W.toSpecΓ :=
     IsPullback.of_horiz_isIso ⟨hsq⟩
   refine ⟨hpb.isoIsPullback _ _ (isPullback_cover W (m.map (α : R →+* ↑Γ(W, ⊤)))), ?_⟩
@@ -123,28 +125,28 @@ theorem exists_iso_cover_of_algEquiv {W Y : Scheme.{u}} [IsAffine W] [IsAffine Y
 /-! ### Clause (b) of the proof of Stacks 05YQ -/
 
 /-- A degree-`d` finite locally free morphism with `d` positive is surjective. -/
-theorem surjective_of_isFiniteLocallyFreeOfRank {X Z : Scheme.{u}} (π : Z ⟶ X)
-    [Stacks.Morphisms.IsFiniteLocallyFreeOfRank π d] : Surjective π := by
+theorem surjective_of_isFiniteLocallyFreeOfRank {X Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ X)
+    [Stacks.Morphisms.IsFiniteLocallyFreeOfRank π d] : AlgebraicGeometry.Surjective π := by
   have h := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     π).mp (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree π d)
-  have : IsFinite π := h.1
-  have : Flat π := h.2.1
+  have : AlgebraicGeometry.IsFinite π := h.1
+  have : AlgebraicGeometry.Flat π := h.2.1
   refine π.one_le_finrank_iff_surjective.mp fun y => ?_
-  have hfr : Scheme.Hom.finrank π y = d :=
+  have hfr : AlgebraicGeometry.Scheme.Hom.finrank π y = d :=
     (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq π d).mp inferInstance y
-  change 1 ≤ Scheme.Hom.finrank π y
+  change 1 ≤ AlgebraicGeometry.Scheme.Hom.finrank π y
   rw [hfr]
   exact Nat.pos_of_ne_zero (NeZero.ne d)
 
 /-- The compatibility of the sections of a restriction of a morphism over an open of the target
 with the sections of the morphism itself, read through
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
-theorem topIso_inv_app_eq {X Z : Scheme.{u}} (π : Z ⟶ X) (V : X.Opens) (r : ↑Γ(X, V)) :
+theorem topIso_inv_app_eq {X Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ X) (V : X.Opens) (r : ↑Γ(X, V)) :
     (π ⁻¹ᵁ V).topIso.inv.hom ((π.app V).hom r) =
       (π ∣_ V).appTop.hom (V.topIso.inv.hom r) := by
   have hres : (π ∣_ V).appTop = V.topIso.hom ≫ π.app V ≫ (π ⁻¹ᵁ V).topIso.inv := by
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict π (U := V), Scheme.Hom.appTop,
-      Scheme.Hom.resLE_app_top, Scheme.Hom.appLE_eq_app]
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict π (U := V), AlgebraicGeometry.Scheme.Hom.appTop,
+      AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   have hr : V.topIso.hom.hom (V.topIso.inv.hom r) = r :=
     congrArg (fun h : Γ(X, V) ⟶ Γ(X, V) => h.hom r) V.topIso.inv_hom_id
   rw [hres]
@@ -156,18 +158,18 @@ theorem topIso_inv_app_eq {X Z : Scheme.{u}} (π : Z ⟶ X) (V : X.Opens) (r : �
 locally free morphism has an affine open neighbourhood over which the morphism is the cover
 attached to a free `d`-dimensional algebra structure on the sections of that neighbourhood: the
 identification is a cartesian square over the open immersion of the neighbourhood. -/
-theorem exists_isAffineOpen_isPullback_cover {X Z : Scheme.{u}} (π : Z ⟶ X)
+theorem exists_isAffineOpen_isPullback_cover {X Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ X)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank π d] (u : X) :
-    ∃ (V : X.Opens) (_ : IsAffineOpen V) (_ : u ∈ V)
+    ∃ (V : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (_ : u ∈ V)
       (m : FiniteFreeAlgebra ↑Γ(V.toScheme, ⊤) d) (ψ : (cover V.toScheme m).left ⟶ Z),
       IsPullback ψ (cover V.toScheme m).hom π V.ι := by
   have : Stacks.Morphisms.IsFiniteLocallyFree π :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree π d
-  have hsurj : Surjective π := surjective_of_isFiniteLocallyFreeOfRank (d := d) π
+  have hsurj : AlgebraicGeometry.Surjective π := surjective_of_isFiniteLocallyFreeOfRank (d := d) π
   obtain ⟨V, hV, huV, d', hd', b, hb⟩ :=
     exists_isAffineOpen_basis_one π u (hsurj.surj u)
-  have : IsAffine V.toScheme := hV
-  have : IsAffine (π ⁻¹ᵁ V).toScheme := IsAffineHom.isAffine_preimage V hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine (π ⁻¹ᵁ V).toScheme := AlgebraicGeometry.IsAffineHom.isAffine_preimage V hV
   let : Algebra ↑Γ(X, V) ↑Γ(Z, π ⁻¹ᵁ V) := (π.app V).hom.toAlgebra
   obtain ⟨κ, hκ⟩ := exists_iso_cover_of_algEquiv (π ∣_ V) (ofBasis b hb)
     (algEquivCarrierOfBasis b hb) V.topIso.symm.commRingCatIsoToRingEquiv
@@ -178,7 +180,7 @@ theorem exists_isAffineOpen_isPullback_cover {X Z : Scheme.{u}} (π : Z ⟶ X)
         (isFiniteLocallyFreeOfRank_cover _ _)
     have h2 : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (π ∣_ V) d :=
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property_iff (π ∣_ V) d).mp
-        (IsZariskiLocalAtTarget.restrict
+        (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict
           (P := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property d)
           ((Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property_iff π d).mpr inferInstance) V)
     exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.rank_eq_of_point (π ∣_ V) ⟨u, huV⟩ h1 h2
@@ -189,9 +191,10 @@ theorem exists_isAffineOpen_isPullback_cover {X Z : Scheme.{u}} (π : Z ⟶ X)
         (V.topIso.symm.commRingCatIsoToRingEquiv : ↑Γ(X, V) →+* ↑Γ(V.toScheme, ⊤)))).hom
       (π ∣_ V) (𝟙 V.toScheme) :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ← hκ, Iso.inv_hom_id_assoc]⟩
-  have h := hleft.paste_horiz (isPullback_morphismRestrict π V).flip
+  have h := hleft.paste_horiz (AlgebraicGeometry.isPullback_morphismRestrict π V).flip
   rwa [Category.id_comp] at h
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

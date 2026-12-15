@@ -107,7 +107,7 @@ fails to elaborate at a universe that matches.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -153,18 +153,18 @@ def singlePushforwardUnit :
         DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0 ⟶
       DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0 ⋙
         (modulePushforward f).rightDerivedFunctorPlus :=
-  (Functor.mapSingleFunctorCompQhIso (modulePushforward f)).inv ≫
+  (CategoryTheory.Functor.mapSingleFunctorCompQhIso (modulePushforward f)).inv ≫
     Functor.whiskerLeft
       (HomotopyCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0)
       (modulePushforward f).rightDerivedFunctorPlusUnith ≫
-    Functor.whiskerRight (Functor.singleFunctorPlusIsoCompQh (A := SheafOfModules.{u}
+    Functor.whiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := SheafOfModules.{u}
       (structureSheafRing X)) 0).inv (modulePushforward f).rightDerivedFunctorPlus
 
 /-- **The component of `singlePushforwardUnit` at an `f_*`-acyclic module is invertible.** Right
 acyclicity *is* invertibility of the middle factor, and the two outer factors are components of
 isomorphisms. -/
 theorem isIso_singlePushforwardUnit_app {F : SheafOfModules.{u} (structureSheafRing X)}
-    (hF : (modulePushforward f).rightAcyclic F) :
+    (hF : (CategoryTheory.Functor.rightAcyclic (modulePushforward f) F)) :
     IsIso ((singlePushforwardUnit f).app F) := by
   have hu : IsIso ((modulePushforward f).rightDerivedFunctorPlusUnith.app
     ((HomotopyCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj
@@ -179,8 +179,8 @@ theorem isIso_singlePushforwardUnit_app {F : SheafOfModules.{u} (structureSheafR
 bounded below derived category, `R Γ(X, -) ≅ R f_* ⋙ R Γ(S, -)`; the only thing left to compare is
 `(f_* F)[0]` with `R f_*(F[0])`, which is `singlePushforwardUnit`. -/
 def derivedPlusPushforwardNatTrans (p : ℤ) :
-    modulePushforward f ⋙ (secF (structureSheafRing Y) ⊤).rightDerivedPlus p ⟶
-      (secF (structureSheafRing X) ⊤).rightDerivedPlus p :=
+    modulePushforward f ⋙ (CategoryTheory.Functor.rightDerivedPlus (secF (structureSheafRing Y) ⊤) p) ⟶
+      (CategoryTheory.Functor.rightDerivedPlus (secF (structureSheafRing X) ⊤) p) :=
   Functor.whiskerRight (singlePushforwardUnit f)
       ((secF (structureSheafRing Y) (⊤ : Opens Y.carrier)).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} p) ≫
@@ -193,7 +193,7 @@ def derivedPlusPushforwardNatTrans (p : ℤ) :
 are: the first is a functor applied to `isIso_singlePushforwardUnit_app`, the second a functor
 applied to a component of an isomorphism. -/
 theorem isIso_derivedPlusPushforwardNatTrans_app (p : ℤ)
-    {F : SheafOfModules.{u} (structureSheafRing X)} (hF : (modulePushforward f).rightAcyclic F) :
+    {F : SheafOfModules.{u} (structureSheafRing X)} (hF : (CategoryTheory.Functor.rightAcyclic (modulePushforward f) F)) :
     IsIso ((derivedPlusPushforwardNatTrans f p).app F) := by
   have hσ : IsIso ((singlePushforwardUnit f).app F) := isIso_singlePushforwardUnit_app f hF
   change IsIso
@@ -220,8 +220,12 @@ needed to read the ringed-space transformation at a morphism of schemes is `rfl`
 `Stacks.SchemeCohomology.ringSheaf_ringedSpace` and
 `Stacks.SchemeCohomology.modulePushforward_hom`. -/
 def schemeDerivedPlusNatTrans (p : ℤ) :
-    Scheme.Modules.pushforward f ⋙ (secF S.ringCatSheaf ⊤).rightDerivedPlus p ⟶
-      (secF X.ringCatSheaf ⊤).rightDerivedPlus p :=
+    Scheme.Modules.pushforward f ⋙ (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} S.ringCatSheaf (⊤ : S.Opens))
+          (Stacks.secFAdditive S.ringCatSheaf (⊤ : S.Opens)) inferInstance p) ⟶
+      (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} X.ringCatSheaf (⊤ : X.Opens))
+          (Stacks.secFAdditive X.ringCatSheaf (⊤ : X.Opens)) inferInstance p) :=
   derivedPlusPushforwardNatTrans (Stacks.SchemeCohomology.hom f) p
 
 /-- **The comparison is invertible at a quasi-coherent module when `f` is affine.** This is
@@ -234,9 +238,13 @@ theorem isIso_schemeDerivedPlusNatTrans_app [IsAffineHom f] (p : ℤ) (F : X.Mod
 /-- The comparison of derived global sections, restricted to the quasi-coherent modules. -/
 def quasicoherentDerivedPlusNatTrans (p : ℤ) :
     ObjectProperty.ι (SheafOfModules.isQuasicoherent (R := X.ringCatSheaf)) ⋙
-        Scheme.Modules.pushforward f ⋙ (secF S.ringCatSheaf ⊤).rightDerivedPlus p ⟶
+        Scheme.Modules.pushforward f ⋙ (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} S.ringCatSheaf (⊤ : S.Opens))
+          (Stacks.secFAdditive S.ringCatSheaf (⊤ : S.Opens)) inferInstance p) ⟶
       ObjectProperty.ι (SheafOfModules.isQuasicoherent (R := X.ringCatSheaf)) ⋙
-        (secF X.ringCatSheaf ⊤).rightDerivedPlus p :=
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} X.ringCatSheaf (⊤ : X.Opens))
+          (Stacks.secFAdditive X.ringCatSheaf (⊤ : X.Opens)) inferInstance p) :=
   Functor.whiskerLeft _ (schemeDerivedPlusNatTrans f p)
 
 /-- Every component of the restricted comparison is invertible. Declared as an instance so that
@@ -249,9 +257,13 @@ instance isIso_quasicoherentDerivedPlusNatTrans_app [IsAffineHom f] (p : ℤ)
 /-- The comparison restricted to the quasi-coherent modules, where it is a natural isomorphism. -/
 def quasicoherentDerivedPlusNatIso [IsAffineHom f] (p : ℤ) :
     ObjectProperty.ι (SheafOfModules.isQuasicoherent (R := X.ringCatSheaf)) ⋙
-        Scheme.Modules.pushforward f ⋙ (secF S.ringCatSheaf ⊤).rightDerivedPlus p ≅
+        Scheme.Modules.pushforward f ⋙ (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} S.ringCatSheaf (⊤ : S.Opens))
+          (Stacks.secFAdditive S.ringCatSheaf (⊤ : S.Opens)) inferInstance p) ≅
       ObjectProperty.ι (SheafOfModules.isQuasicoherent (R := X.ringCatSheaf)) ⋙
-        (secF X.ringCatSheaf ⊤).rightDerivedPlus p := by
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (secF.{u, u, u} X.ringCatSheaf (⊤ : X.Opens))
+          (Stacks.secFAdditive X.ringCatSheaf (⊤ : X.Opens)) inferInstance p) := by
   haveI := NatIso.isIso_of_isIso_app (quasicoherentDerivedPlusNatTrans f p)
   exact asIso (quasicoherentDerivedPlusNatTrans f p)
 

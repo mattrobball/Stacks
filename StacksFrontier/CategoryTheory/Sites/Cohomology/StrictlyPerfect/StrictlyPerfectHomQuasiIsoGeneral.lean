@@ -51,13 +51,15 @@ the small étale site of an algebraic space, a `AlgebraicGeometry.RingedSite.{u 
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex ZeroObject
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite.General
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.RingedSite
 
@@ -305,11 +307,12 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex ZeroObject
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite.General
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.RingedSite
 
@@ -1481,3 +1484,4 @@ end Terms
 end AlgebraicGeometry.RingedSite.General
 
 end
+end Stacks

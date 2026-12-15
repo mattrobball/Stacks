@@ -32,6 +32,7 @@ and the module is descended by Stacks 07V7 and 08K2 alone.
 * [Stacks Project, Tag 03MO](https://stacks.math.columbia.edu/tag/03MO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
@@ -39,18 +40,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ProductDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u})) {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
   [Nonempty J] (T : Jᵒᵖ ⥤ BigFppfOver B S hS)
-  [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+  [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
   {c : Cone T} (hc : IsLimit c) (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
   (X₀ : AlgebraicSpaces B S hS) {f₀ : X₀ ⟶ schemeSpace (Over.mk (𝟙 (B.obj hS)))}
   (hf₀ : IsFinitePresentation B S hS f₀.hom)
@@ -69,7 +71,7 @@ theorem exists_modulePullback_productSpaceConeMap_iso_of_hasProperSupport
         (isFinitePresentation_productSpaceFst hf₀ c.pt)).1 ((SheafOfModules.toSheaf _).obj G)) :
     ∃ (j : J) (N : Modules.{u, u} B S hS (productSpace X₀ (T.obj (op j))).obj
         (productSpace X₀ (T.obj (op j))).property),
-      N.IsFinitePresentation ∧ N.IsQuasicoherentOnSite ∧ N.IsFinitePresentationOnSite ∧
+      N.IsFinitePresentation ∧ (SheafOfModules.IsQuasicoherentOnSite N) ∧ (SheafOfModules.IsFinitePresentationOnSite N) ∧
       HasProperSupport B S hS (productSpace X₀ (T.obj (op j))).property (schemeSpace
           (T.obj (op j))).property
         (productSpaceFst X₀ (T.obj (op j))).hom (isFiniteType_of_isFinitePresentation B S hS
@@ -107,7 +109,7 @@ end ProductDescent
 
 section ModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
 
 /-- In a cartesian square, the pullback of a module of finite presentation with support proper
@@ -131,8 +133,8 @@ end ModulePullback
 
 section Model
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 
 include B in
 /-- **Noetherian approximation of a flat space of finite presentation with a module of finite
@@ -144,31 +146,31 @@ finite presentation over `Y₀` and an `𝒪_{X₀}`-module `F₀` of finite pre
 proper over `Y₀`, such that on the site over `Spec A₀` the lower-shriek extension `Λ X` of `X` is
 the base change `X₀ ×_{Y₀} Spec A` along a morphism `a : Λ X ⟶ X₀` and the module of `Λ X`
 attached to `F` is `a^* F₀`. -/
-theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hfp : IsFinitePresentation B (Spec (.of A)) hA f) (hfl : IsFlat B (Spec (.of A)) hA f)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X hX) (hF : F.IsFinitePresentation)
-    (hsupp : HasProperSupport B (Spec (.of A)) hA hX
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))) f
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f) (hfl : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (hF : F.IsFinitePresentation)
+    (hsupp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))) f
       (isFiniteType_of_isFinitePresentation B _ hA hfp).1 ((SheafOfModules.toSheaf _).obj F)) :
     ∃ (A₀ : Type u) (_ : CommRing A₀) (_ : Algebra A₀ A) (_ : Algebra.FiniteType ℤ A₀)
-      (hA₀ : B.Contains (Spec (.of A₀))) (g : B.obj hA ⟶ B.obj hA₀)
-      (_ : B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
-      (Y₀ : BigFppfOver B (Spec (.of A₀)) hA₀) (y : Over.mk g ⟶ Y₀)
-      (X₀ : AlgebraicSpaces B (Spec (.of A₀)) hA₀) (f₀ : X₀ ⟶ schemeSpace Y₀)
-      (hf₀ : IsFinitePresentation B (Spec (.of A₀)) hA₀ f₀.hom)
-      (F₀ : Modules.{u, u} B (Spec (.of A₀)) hA₀ X₀.obj X₀.property)
+      (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))) (g : B.obj hA ⟶ B.obj hA₀)
+      (_ : B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
+      (Y₀ : BigFppfOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀) (y : Over.mk g ⟶ Y₀)
+      (X₀ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A₀)) hA₀) (f₀ : X₀ ⟶ schemeSpace Y₀)
+      (hf₀ : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀.hom)
+      (F₀ : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀.obj X₀.property)
       (a : relocalizeSpace B hA hA₀ g ⟨X, hX⟩ ⟶ X₀),
-      IsAffine ((BigFppfOver.toScheme B _ hA₀).obj Y₀) ∧
-      IsNoetherian B (Spec (.of A₀)) hA₀ (BigFppfSite.contains_terminal B) (schemeSpace Y₀).obj ∧
-      IsFlat B (Spec (.of A₀)) hA₀ f₀.hom ∧
-      F₀.IsFinitePresentation ∧ F₀.IsQuasicoherentOnSite ∧ F₀.IsFinitePresentationOnSite ∧
-      HasProperSupport B (Spec (.of A₀)) hA₀ X₀.property (schemeSpace Y₀).property f₀.hom
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hA₀).obj Y₀) ∧
+      IsNoetherian B (AlgebraicGeometry.Spec (.of A₀)) hA₀ (BigFppfSite.contains_terminal B) (schemeSpace Y₀).obj ∧
+      IsFlat B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀.hom ∧
+      F₀.IsFinitePresentation ∧ (SheafOfModules.IsQuasicoherentOnSite F₀) ∧ (SheafOfModules.IsFinitePresentationOnSite F₀) ∧
+      HasProperSupport B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀.property (schemeSpace Y₀).property f₀.hom
         (isFiniteType_of_isFinitePresentation B _ hA₀ hf₀).1 ((SheafOfModules.toSheaf _).obj F₀) ∧
-      IsPullback a (ObjectProperty.homMk (OverShriek.viewStructureMap g X) :
+      IsPullback a (ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g X) :
           relocalizeSpace B hA hA₀ g ⟨X, hX⟩ ⟶ schemeSpace (Over.mk g)) f₀ (schemeSpaceMap y) ∧
       Nonempty ((relocalizeModulesEquivalence B hA hA₀ g X hX).functor.obj F ≅
-        (modulePullback B (Spec (.of A₀)) hA₀ a).obj F₀) := by
+        (modulePullback B (AlgebraicGeometry.Spec (.of A₀)) hA₀ a).obj F₀) := by
   classical
   obtain ⟨i, X₀, hX₀, f₀, hfp₀, -, hfl₀, hiso⟩ := exists_stageModel B hX f hfp
   let h₀ := contains_specAdjoinFinsetDiagram_obj B i
@@ -182,11 +184,11 @@ theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (Spec (.of A)
   let X₀s : AlgebraicSpaces B _ h₀ := ⟨X₀, hX₀⟩
   -- `Λ X` is the base change of `X₀` to `Spec A`
   let ψ : relocalizeSpace B hA h₀ g ⟨X, hX⟩ ≅ productSpace X₀s cT.pt :=
-    ObjectProperty.isoMk _ ((OverShriek.relocalizePresheafFunctor g).mapIso e ≪≫
-      OverShriek.relocalizeRestrictIsoProduct g X₀)
-  have hψ : (ψ.hom ≫ productSpaceFst X₀s cT.pt).hom = OverShriek.viewStructureMap g X := by
-    change ((OverShriek.relocalizePresheafFunctor g).map e.hom ≫
-      (OverShriek.relocalizeRestrictIsoProduct g X₀).hom) ≫ prod.fst = _
+    ObjectProperty.isoMk _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).mapIso e ≪≫
+      CategoryTheory.OverShriek.relocalizeRestrictIsoProduct g X₀)
+  have hψ : (ψ.hom ≫ productSpaceFst X₀s cT.pt).hom = CategoryTheory.OverShriek.viewStructureMap g X := by
+    change ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map e.hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrictIsoProduct g X₀).hom) ≫ prod.fst = _
     rw [Category.assoc, OverShriek.relocalizeRestrictIsoProduct_hom_fst,
       OverShriek.relocalize_map_viewStructureMap]
   -- the module of `Λ X` attached to `F`, read on the base change
@@ -230,3 +232,6 @@ theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (Spec (.of A)
 end Model
 
 end AlgebraicGeometry.Space
+end
+end
+end Stacks

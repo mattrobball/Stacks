@@ -27,9 +27,11 @@ monomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Limits.IsSystemColimit
+open scoped _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -63,8 +65,8 @@ include hTA hTB hf in
 shape `CategoryTheory.Limits.SystemLift I` preserves monomorphisms, for instance when filtered
 colimits are exact. -/
 theorem mono_of_isSystemColimit [IsDirected I (· ≤ ·)] [Nonempty I]
-    [HasColimitsOfShape (SystemLift I) 𝒞]
-    [(colim : (SystemLift I ⥤ 𝒞) ⥤ 𝒞).PreservesMonomorphisms]
+    [Limits.HasColimitsOfShape (SystemLift I) 𝒞]
+    [(Limits.colim : (SystemLift I ⥤ 𝒞) ⥤ 𝒞).PreservesMonomorphisms]
     [∀ i, Mono (f i)] {𝒜 ℬ : 𝒞} {α : ∀ i, A i ⟶ 𝒜} {β : ∀ i, B i ⟶ ℬ}
     (hα : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), TA a ≫ α i = α j)
     (hβ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), TB a ≫ β i = β j)
@@ -74,6 +76,7 @@ theorem mono_of_isSystemColimit [IsDirected I (· ≤ ·)] [Nonempty I]
   obtain ⟨cB⟩ := (SystemLift.isSystemColimit_iff hTB β hβ).mp hB
   have : ∀ x, Mono ((liftNatTrans hTA hTB f hf).app x) := fun x => inferInstanceAs (Mono (f _))
   have : Mono (liftNatTrans hTA hTB f hf) := NatTrans.mono_of_mono_app _
-  exact colim.map_mono' (liftNatTrans hTA hTB f hf) cA cB U (fun x => hU _)
+  exact Limits.colim.map_mono' (liftNatTrans hTA hTB f hf) cA cB U (fun x => hU _)
 
 end CategoryTheory.Limits.IsSystemColimit
+end Stacks

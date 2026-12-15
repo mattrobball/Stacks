@@ -53,7 +53,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace Stacks.DerivedAcyclic
 
-export CategoryTheory.Functor (stupidTruncTriangleh stupidTruncTriangleh_distinguished)
+export _root_.Stacks.CategoryTheory.Functor (stupidTruncTriangleh stupidTruncTriangleh_distinguished)
 
 section Truncations
 
@@ -128,7 +128,7 @@ theorem isTriangulated_of_isRightDerivedFunctor [IsGrothendieckAbelian A]
   let := Functor.IsRightDerivedFunctor.commShift RF α
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ℤ
   have hα :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian A)).2
       DerivedCategory.Qh RF α
@@ -161,11 +161,11 @@ theorem isTriangulated_of_isRightDerivedFunctor [IsGrothendieckAbelian A]
 either a term of the original complex or zero. -/
 lemma rightAcyclic_stupidTruncGE [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (K : CochainComplex A ℤ)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) (a n : ℤ) :
-    F.rightAcyclic ((K.stupidTrunc (ComplexShape.embeddingUpIntGE a)).X n) := by
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) (a n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F ((K.stupidTrunc (ComplexShape.embeddingUpIntGE a)).X n)) := by
   have : ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)).IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
       ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
         DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
   by_cases hn : ∃ i, (ComplexShape.embeddingUpIntGE a).f i = n
@@ -174,7 +174,7 @@ lemma rightAcyclic_stupidTruncGE [EnoughInjectives A]
       ((HomotopyCategory.Plus.singleFunctor A 0).mapIso
         (K.stupidTruncXIso (ComplexShape.embeddingUpIntGE a) hi).symm)).1
         (hacyclic n)
-  · exact Functor.isIso_app_of_isZero _
+  · exact CategoryTheory.Functor.isIso_app_of_isZero _
       ((HomotopyCategory.Plus.singleFunctor A 0).map_isZero
         (K.isZero_stupidTrunc_X (ComplexShape.embeddingUpIntGE a) n
           (by simpa using hn)))
@@ -193,7 +193,7 @@ lemma isIso_homologyMap_map_ιStupidTrunc
   change IsIso (ShortComplex.homologyMap
     ((HomologicalComplex.shortComplexFunctor B (ComplexShape.up ℤ) q).map g))
   have key (i : ℤ) (hi : a ≤ i) : IsIso (g.f i) := by
-    have := K.isIso_ιStupidTrunc_embeddingUpIntGE_f a i hi
+    have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a i hi)
     dsimp [g]
     infer_instance
   apply ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono'
@@ -273,7 +273,7 @@ lemma complexDerivedUnit_isIso [IsGrothendieckAbelian A]
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     IsIso ((complexDerivedUnit F RF α).app I) := by
   have :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian A)).2
       DerivedCategory.Qh RF α I inferInstance
@@ -294,7 +294,7 @@ theorem isIso_app_of_plus_of_rightAcyclic
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (K : CochainComplex A ℤ) (hK : CochainComplex.plus A K)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) := by
   let H' := F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι
   let R₂ := DerivedCategory.Plus.ι ⋙ RF
@@ -322,9 +322,9 @@ theorem isIso_app_of_plus_of_rightAcyclic
   let g : P ⟶ Q := (HomotopyCategory.Plus.quotient A).map s
   have hIinj (n : ℤ) : Injective (Ip.obj.X n) :=
     inferInstanceAs (Injective ((InjectiveObject.ι A).obj (J.obj.X n)))
-  have hacyclicI (n : ℤ) : F.rightAcyclic (Ip.obj.X n) :=
-    ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Ip.obj.X n)).2 inferInstance).2
-      fun i hi => F.isZero_rightDerivedPlus_obj_injective i (ne_of_gt hi) (Ip.obj.X n)
+  have hacyclicI (n : ℤ) : (CategoryTheory.Functor.rightAcyclic F (Ip.obj.X n)) :=
+    (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F (Ip.obj.X n))).2 inferInstance).2
+      fun i hi => (CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F i (ne_of_gt hi) (Ip.obj.X n))
   have hgW : HomotopyCategory.Plus.quasiIso A g := by
     rw [HomotopyCategory.Plus.quasiIso_iff, HomotopyCategory.Plus.quotient_map_hom]
     exact (HomotopyCategory.quotient_map_mem_quasiIso_iff s.hom).2 hs
@@ -332,9 +332,9 @@ theorem isIso_app_of_plus_of_rightAcyclic
     let η := (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
     have : IsIso (η.app P) :=
-      Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K Kp.property hacyclic
+      CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K Kp.property hacyclic
     have : IsIso (η.app Q) :=
-      Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F Ip.obj Ip.property hacyclicI
+      CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F Ip.obj Ip.property hacyclicI
     have : IsIso (DerivedCategory.Plus.Qh.map g) :=
       Localization.inverts DerivedCategory.Plus.Qh _ g hgW
     have : IsIso ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).map g ≫ η.app Q) := by

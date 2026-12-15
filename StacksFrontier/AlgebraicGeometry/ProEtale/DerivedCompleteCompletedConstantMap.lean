@@ -42,7 +42,7 @@ map `Λ̲^∧ ⟶ F`.
 * [Stacks Project, Tag 093L](https://stacks.math.columbia.edu/tag/093L)
 -/
 
-attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
+attribute [local instance] Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
@@ -171,7 +171,7 @@ omit [IsNoetherianRing R] [HasSheafify J (ModuleCat.{w} R)] [HasWeakSheafify J (
   [J.PreservesSheafification (forget (ModuleCat.{w} R))]
   [J.HasSheafCompose (forget (ModuleCat.{w} R))] in
 /-- The inclusion of a family of objects which covers every object of the site is cover dense. -/
-theorem isCoverDense_ι_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.HasEnoughObjects P) :
+theorem isCoverDense_ι_of_hasEnoughObjects (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) :
     P.ι.IsCoverDense J where
   is_cover U := by
     obtain ⟨ι, V, f, hf, hV⟩ := hP U
@@ -185,7 +185,7 @@ such that the sections of a sheaf of `R`-modules `F` over each member of `P` are
 with respect to `I`. Then every map `R̲ ⟶ F` factors uniquely through the canonical map
 `R̲ ⟶ R̲^∧`. -/
 theorem bijective_comp_completedConstantSheafStructureMap (P : ObjectProperty C)
-    (hP : J.HasEnoughObjects P) (F : Sheaf J (ModuleCat.{w} R))
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) (F : Sheaf J (ModuleCat.{w} R))
     (hF : ∀ W, P W → IsDerivedCompleteModule I (ModuleCat.of R (F.obj.obj (op W)))) :
     Function.Bijective (fun φ : completedConstantSheaf J I ⟶ F =>
       completedConstantSheafStructureMap J I ≫ φ) := by
@@ -232,29 +232,29 @@ end Stacks.ConstantSheaf
 namespace AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.hasSheafify_commRingCat
+  Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
+  Stacks.AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
 
 variable (X : Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ]
 
 /-- The scalar of `λ : Λ` in the sections of the constant coefficient ring sheaf over `U`. -/
-abbrev constantCoefficientScalar (U : X.ProEt) (l : Λ) :
+abbrev _root_.Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar (U : X.ProEt) (l : Λ) :
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.obj (op U) :=
-  (constantCoefficientRingMap.{u, u + 1, u} X Λ).app (op U) (ULift.up l)
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.obj (op U) :=
+  (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingMap.{u, u + 1, u} X Λ).app (op U) (ULift.up l)
 
 /-- In `toCoefficientModuleSheaf X Λ F`, the action of `l : Λ` on a section over `U` is the
 action of the scalar `constantCoefficientScalar X Λ U l` in `F`. -/
-theorem toCoefficientModuleSheaf_smul
-    (F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_smul
+    (F : Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u + 1} (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ))
     (U : X.ProEt) (l : Λ) (x : F.val.obj (op U)) :
     (show F.val.obj (op U) from
-      (l • (show ((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op U) from x))) =
-      constantCoefficientScalar X Λ U l • x := by
+      (l • (show ((Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op U) from x))) =
+      Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar X Λ U l • x := by
   change ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.map (terminal.from U).op
-        (toCoefficientSections.{u, u + 1, u} X Λ l)) • x = _
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ).O).obj.map (terminal.from U).op
+        (Stacks.AlgebraicGeometry.ProEtale.toCoefficientSections.{u, u + 1, u} X Λ l)) • x = _
   congr 1
   exact (congrArg (fun φ => CommRingCat.Hom.hom φ (ULift.up l))
     ((toSheafify (Scheme.ProEt.topology X) ((Functor.const X.ProEtᵒᵖ).obj
@@ -263,13 +263,13 @@ theorem toCoefficientModuleSheaf_smul
 variable (I : Ideal Λ)
 
 /-- The scalar of an element of `I` is a section of the ideal sheaf `IΛ̲`. -/
-theorem constantCoefficientScalar_mem (U : X.ProEt) {l : Λ} (hl : l ∈ I) :
-    constantCoefficientScalar X Λ U l ∈
-      (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I).toSubmodule.obj (op U) := by
-  change constantCoefficientScalar X Λ U l ∈
-    (_root_.SheafOfModules.kerIdeal (constantCoefficientRingReduction.{u, u + 1, u} X Λ I)).obj
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar_mem (U : X.ProEt) {l : Λ} (hl : l ∈ I) :
+    Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar X Λ U l ∈
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I).toSubmodule.obj (op U) := by
+  change Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar X Λ U l ∈
+    (Stacks.SheafOfModules.kerIdeal (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingReduction.{u, u + 1, u} X Λ I)).obj
       (op U)
-  refine (SheafOfModules.mem_kerIdeal _ (op U) _).mpr ?_
+  refine (Stacks.SheafOfModules.mem_kerIdeal _ (op U) _).mpr ?_
   rw [RingHom.mem_ker]
   let π : ULift.{u + 1} Λ →+* ULift.{u + 1} (Λ ⧸ I) :=
     (ULift.ringEquiv.{u + 1, u + 1} (R := Λ ⧸ I)).symm.toRingHom.comp
@@ -289,36 +289,36 @@ theorem constantCoefficientScalar_mem (U : X.ProEt) {l : Λ} (hl : l ∈ I) :
   rw [hπ]
   exact map_zero _
 
-attribute [local instance] KoszulCompletion.derivedCountableProducts
+attribute [local instance] Stacks.KoszulCompletion.derivedCountableProducts
 
 /-- Over an affine weakly contractible object of `X_proétale`, the sections of a derived complete
 sheaf of `Λ`-modules form a derived complete `Λ`-module. -/
-theorem isDerivedCompleteModule_toCoefficientModuleSheaf_obj
-    (F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
-    (hF : RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1}
-      (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
-      (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I)
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.isDerivedCompleteModule_toCoefficientModuleSheaf_obj
+    (F : Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u + 1} (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ))
+    (hF : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1}
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ)
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj F))
-    (W : X.ProEt) (hW : IsAffine W.left ∧ (Scheme.ProEt.topology X).IsWeaklyContractible W) :
-    IsDerivedCompleteModule I
-      (ModuleCat.of Λ (((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op W))) := by
-  have h := (RingedSite.isDerivedComplete_single_iff_sections_of_slicedObjectsSituation
-    (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
-    (Scheme.ProEt.slicedObjectsSituation X (Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, u + 1, u} X Λ).O))
-    (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I) F).mp hF W hW
-  rw [DerivedCompleteRecurrence.isDerivedCompleteModule_iff_forall_bijective_recurrence] at h ⊢
+    (W : X.ProEt) (hW : IsAffine W.left ∧ (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible (Scheme.ProEt.topology X) W)) :
+    Stacks.IsDerivedCompleteModule I
+      (ModuleCat.of Λ (((Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op W))) := by
+  have h := (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_single_iff_sections_of_slicedObjectsSituation
+    (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ)
+    (Stacks.AlgebraicGeometry.Scheme.ProEt.slicedObjectsSituation X (Stacks.SheafOfModules.Tensor.ringSheaf
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ).O))
+    (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I) F).mp hF W hW
+  rw [Stacks.DerivedCompleteRecurrence.isDerivedCompleteModule_iff_forall_bijective_recurrence] at h ⊢
   intro f hf
-  have hb := h (constantCoefficientScalar X Λ W f) (constantCoefficientScalar_mem X Λ I W hf)
+  have hb := h (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar X Λ W f) (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar_mem X Λ I W hf)
   have heq : ∀ a : ℕ → F.val.obj (op W),
-      DerivedCompleteRecurrence.recurrence (M := ModuleCat.of Λ
-        (((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op W))) f a =
-      DerivedCompleteRecurrence.recurrence (M := F.val.obj (op W))
-        (constantCoefficientScalar X Λ W f) a := by
+      Stacks.DerivedCompleteRecurrence.recurrence (M := ModuleCat.of Λ
+        (((Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F).obj.obj (op W))) f a =
+      Stacks.DerivedCompleteRecurrence.recurrence (M := F.val.obj (op W))
+        (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientScalar X Λ W f) a := by
     intro a
     funext n
-    rw [DerivedCompleteRecurrence.recurrence_apply]
-    exact congrArg (fun z => a n - z) (toCoefficientModuleSheaf_smul X Λ F W f (a (n + 1)))
+    rw [Stacks.DerivedCompleteRecurrence.recurrence_apply]
+    exact congrArg (fun z => a n - z) (Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_smul X Λ F W f (a (n + 1)))
   exact ⟨fun a b hab => hb.1 (((heq a).symm.trans hab).trans (heq b)),
     fun b => ⟨(hb.2 b).choose, (heq _).trans (hb.2 b).choose_spec⟩⟩
 
@@ -326,23 +326,23 @@ theorem isDerivedCompleteModule_toCoefficientModuleSheaf_obj
 of sheaves of `Λ`-modules from `G` to a sheaf of `Λ̲`-modules `F` read as a sheaf of `Λ`-modules
 induces a map of sheaves of `Λ̲`-modules out of `G` read over `Λ̲`, with the same image on the
 sections over every object. -/
-theorem exists_moduleSheafOverConstantCoefficientsFunctor_hom
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.exists_moduleSheafOverConstantCoefficientsFunctor_hom
     (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
-    (F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
-    (φ : G ⟶ (toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F) :
-    ∃ ψ : (moduleSheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj G ⟶ F,
+    (F : Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u + 1} (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ))
+    (φ : G ⟶ (Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F) :
+    ∃ ψ : (Stacks.AlgebraicGeometry.ProEtale.moduleSheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj G ⟶ F,
       ∀ U : X.ProEt, Set.range (ψ.val.app (op U)) =
         Set.range (fun x : G.obj.obj (op U) =>
           (show F.val.obj (op U) from φ.hom.app (op U) x)) := by
-  let a := constantCoefficientRingMap.{u, u + 1, u} X Λ
-  let P := (modulePresheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj G
+  let a := Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingMap.{u, u + 1, u} X Λ
+  let P := (Stacks.AlgebraicGeometry.ProEtale.modulePresheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj G
   let ψ₀ : P ⟶ (PresheafOfModules.restrictScalars a).obj F.val :=
     PresheafOfModules.homMk (Functor.whiskerRight φ.hom (forget₂ _ AddCommGrpCat.{u + 1}))
       (fun U r m => by
         change (φ.hom.app U).hom ((ULift.down r) • (show G.obj.obj U from m)) =
           (show F.val.obj U from a.app U r • (show F.val.obj U from (φ.hom.app U).hom m))
         rw [map_smul]
-        exact toCoefficientModuleSheaf_smul X Λ F U.unop (ULift.down r) _)
+        exact Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_smul X Λ F U.unop (ULift.down r) _)
   let ψ := (PresheafOfModules.sheafificationHomEquiv a).symm ψ₀
   have h := PresheafOfModules.toPresheaf_map_sheafificationHomEquiv_def a ψ
   have h2 := (congrArg (fun f => (PresheafOfModules.toPresheaf _).map f)
@@ -363,34 +363,34 @@ theorem exists_moduleSheafOverConstantCoefficientsFunctor_hom
 
 /-- Presheaves of modules in `Type (u + 1)` on the small pro-étale site of `X : Scheme.{u}` have
 a sheafification. -/
-theorem hasSheafify_proetale_moduleCat_succ (R : Type (u + 1)) [Ring R] :
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.hasSheafify_proetale_moduleCat_succ (R : Type (u + 1)) [Ring R] :
     HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{u + 1} R) :=
   Stacks.ConstantSheaf.hasSheafify_moduleCat.{u + 1, u, u + 1, u} _ R
 
 /-- Sheafification of presheaves of modules in `Type (u + 1)` on the small pro-étale site commutes
 with the forgetful functor to types. -/
-theorem preservesSheafification_proetale_forget_moduleCat_succ (R : Type (u + 1)) [Ring R] :
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.preservesSheafification_proetale_forget_moduleCat_succ (R : Type (u + 1)) [Ring R] :
     (Scheme.ProEt.topology X).PreservesSheafification (forget (ModuleCat.{u + 1} R)) :=
   Stacks.ConstantSheaf.preservesSheafification_forget_moduleCat_of_univLE.{u + 1, u, u + 1, u + 1}
     _ R
 
-attribute [local instance] hasSheafify_proetale_moduleCat_succ
-  preservesSheafification_proetale_forget_moduleCat_succ
+attribute [local instance] Stacks.AlgebraicGeometry.ProEtale.hasSheafify_proetale_moduleCat_succ
+  Stacks.AlgebraicGeometry.ProEtale.preservesSheafification_proetale_forget_moduleCat_succ
 
 variable [IsNoetherianRing Λ]
 
 /-- A global section of a sheaf of `Λ`-modules on `X_proétale` whose sections over the affine
 weakly contractible objects are derived complete lies in the image of a map out of `Λ̲^∧`. -/
-theorem exists_completedConstantSheaf_hom_mem_range
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.exists_completedConstantSheaf_hom_mem_range
     (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
-    (hF : ∀ W : X.ProEt, IsAffine W.left ∧ (Scheme.ProEt.topology X).IsWeaklyContractible W →
-      IsDerivedCompleteModule I (ModuleCat.of Λ (F.obj.obj (op W))))
+    (hF : ∀ W : X.ProEt, IsAffine W.left ∧ (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible (Scheme.ProEt.topology X) W) →
+      Stacks.IsDerivedCompleteModule I (ModuleCat.of Λ (F.obj.obj (op W))))
     (s : F.obj.obj (op (Scheme.ProEt.mk (𝟙 X)))) :
     ∃ φ : Stacks.ConstantSheaf.completedConstantSheaf (Scheme.ProEt.topology X) I ⟶ F,
       s ∈ Set.range (φ.hom.app (op (Scheme.ProEt.mk (𝟙 X)))) := by
   let J := Scheme.ProEt.topology X
   let T := Scheme.ProEt.mk (𝟙 X)
-  let adj := constantSheafAdj J (ModuleCat.{u + 1} Λ) (isTerminalProEtId X)
+  let adj := constantSheafAdj J (ModuleCat.{u + 1} Λ) (Stacks.AlgebraicGeometry.ProEtale.isTerminalProEtId X)
   let g : ModuleCat.of Λ Λ ⟶ F.obj.obj (op T) :=
     ModuleCat.ofHom (LinearMap.toSpanSingleton Λ (F.obj.obj (op T)) s)
   let σ := (adj.homEquiv _ _).symm g
@@ -398,8 +398,8 @@ theorem exists_completedConstantSheaf_hom_mem_range
     have := (adj.homEquiv _ _).apply_symm_apply g
     rwa [Adjunction.homEquiv_unit] at this
   obtain ⟨φ, hφ⟩ := (Stacks.ConstantSheaf.bijective_comp_completedConstantSheafStructureMap J I
-    (fun W => IsAffine W.left ∧ J.IsWeaklyContractible W)
-    (ProEtale.hasEnoughObjects_isAffine_isWeaklyContractible X) F hF).2 σ
+    (fun W => IsAffine W.left ∧ (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible J W))
+    (Stacks.AlgebraicGeometry.ProEtale.hasEnoughObjects_isAffine_isWeaklyContractible X) F hF).2 σ
   refine ⟨φ, (Stacks.ConstantSheaf.completedConstantSheafStructureMap J I).hom.app
     (op T) ((adj.unit.app (ModuleCat.of Λ Λ)).hom (1 : Λ)), ?_⟩
   have h1 := congrArg (fun f => (f.hom.app (op T)).hom
@@ -413,24 +413,24 @@ scheme, `Λ` a Noetherian ring, `I ⊂ Λ` an ideal and `F` a sheaf of `Λ̲`-mo
 which is derived complete along `IΛ̲`. Every global section of `F` lies in the image of a map
 `φ : Λ̲^∧ ⟶ F` of sheaves of `Λ̲`-modules. Moreover `φ` may be chosen to come from a map `φ'` of
 sheaves of `Λ`-modules, with the same image on the sections over every object. -/
-theorem exists_completedConstantSheaf_hom_of_isDerivedComplete
-    (F : RingedSite.Modules.{u + 1, u, u + 1} (constantCoefficientRingedSite.{u, u + 1, u} X Λ))
-    (hF : RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1}
-      (constantCoefficientRingedSite.{u, u + 1, u} X Λ)
-      (constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I)
+theorem _root_.Stacks.AlgebraicGeometry.ProEtale.exists_completedConstantSheaf_hom_of_isDerivedComplete
+    (F : Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u + 1} (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ))
+    (hF : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1}
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientRingedSite.{u, u + 1, u} X Λ)
+      (Stacks.AlgebraicGeometry.ProEtale.constantCoefficientIdealSheaf.{u, u + 1, u} X Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj F))
     (s : F.val.obj (op (Scheme.ProEt.mk (𝟙 X)))) :
     ∃ (φ' : Stacks.ConstantSheaf.completedConstantSheaf (Scheme.ProEt.topology X) I ⟶
-        (toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F)
-      (φ : (moduleSheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj
+        (Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F)
+      (φ : (Stacks.AlgebraicGeometry.ProEtale.moduleSheafOverConstantCoefficientsFunctor.{u, u + 1, u} X Λ).obj
         (Stacks.ConstantSheaf.completedConstantSheaf (Scheme.ProEt.topology X) I) ⟶ F),
       s ∈ Set.range (φ.val.app (op (Scheme.ProEt.mk (𝟙 X)))) ∧
       ∀ U : X.ProEt, Set.range (φ.val.app (op U)) =
         Set.range (fun x => (show F.val.obj (op U) from φ'.hom.app (op U) x)) := by
-  obtain ⟨φ', x, hx⟩ := exists_completedConstantSheaf_hom_mem_range X Λ I
-    ((toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F)
-    (fun W hW => isDerivedCompleteModule_toCoefficientModuleSheaf_obj X Λ I F hF W hW) s
-  obtain ⟨φ, hφ⟩ := exists_moduleSheafOverConstantCoefficientsFunctor_hom X Λ _ F φ'
+  obtain ⟨φ', x, hx⟩ := Stacks.AlgebraicGeometry.ProEtale.exists_completedConstantSheaf_hom_mem_range X Λ I
+    ((Stacks.AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf.{u, u + 1, u} X Λ).obj F)
+    (fun W hW => Stacks.AlgebraicGeometry.ProEtale.isDerivedCompleteModule_toCoefficientModuleSheaf_obj X Λ I F hF W hW) s
+  obtain ⟨φ, hφ⟩ := Stacks.AlgebraicGeometry.ProEtale.exists_moduleSheafOverConstantCoefficientsFunctor_hom X Λ _ F φ'
   refine ⟨φ', φ, ?_, hφ⟩
   rw [hφ]
   exact ⟨x, hx⟩

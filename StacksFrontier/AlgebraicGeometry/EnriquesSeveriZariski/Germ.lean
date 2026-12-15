@@ -58,7 +58,7 @@ theorem isClosed_germSupport (F : X.Modules) (t : Γ(F, ⊤)) : IsClosed (germSu
     simp only [Set.mem_compl_iff, germSupport, Set.mem_ofPred_eq, not_not]
     exact ⟨fun h => ⟨Opens.mem_top y, fun _ => h⟩, fun h => h.2 (Opens.mem_top y)⟩
   rw [hset]
-  exact isOpen_germ_eq_zero F ⊤ t
+  exact AlgebraicGeometry.isOpen_germ_eq_zero F ⊤ t
 
 /-- A point outside the support of a section has vanishing germ there. -/
 theorem germ_eq_zero_of_notMem_germSupport (F : X.Modules) (t : Γ(F, ⊤)) {y : X}
@@ -69,13 +69,13 @@ theorem germ_eq_zero_of_notMem_germSupport (F : X.Modules) (t : Γ(F, ⊤)) {y :
 the stalk of a coherent module lying in every power of the maximal ideal times the stalk is
 zero. -/
 theorem eq_zero_of_forall_mem_maximalIdeal_pow_smul [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (y : X) (m : F.presheaf.stalk y)
+    [(Root.SheafOfModules.IsCoherent F)] (y : X) (m : F.presheaf.stalk y)
     (hm : ∀ j : ℕ, m ∈ (IsLocalRing.maximalIdeal (X.presheaf.stalk y) ^ j) •
       (⊤ : Submodule (X.presheaf.stalk y) (F.presheaf.stalk y))) :
     m = 0 := by
   have : F.IsFiniteType := Stacks.Chow.isFiniteType_of_isCoherent F
   have hfin : Module.Finite (X.presheaf.stalk y) (F.presheaf.stalk y) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F y
+    SheafOfModules.finite_stalk X.sheaf F y
   have hbot := Ideal.iInf_pow_smul_eq_bot_of_isLocalRing
     (M := (F.presheaf.stalk y : Type u)) (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
     (IsLocalRing.maximalIdeal.isMaximal _).ne_top

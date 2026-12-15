@@ -60,9 +60,10 @@ records that, so that the canonical functor, not merely some functor, is the equ
 * [Stacks Project, Section 04UV](https://stacks.math.columbia.edu/tag/04UV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -177,3 +178,4 @@ def classifyingStackEquivalences :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

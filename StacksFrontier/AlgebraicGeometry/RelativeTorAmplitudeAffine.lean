@@ -178,9 +178,10 @@ Stacks 0652 predicates say `i ∉ Set.Icc a b`, while the Stacks 0DJF predicate 
 * [Stacks Project, Lemma 15.66.2 (Tag 0DJF)](https://stacks.math.columbia.edu/tag/0DJF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction StrictlyPerfect
 
 universe u
@@ -227,7 +228,7 @@ def relativeComplex (M : CochainComplex (ModuleCat.{u} A) ℤ) :
 
 section ModuleSide
 
-open StacksDraft.TorAmplitude CochainComplex.DerivedTensor CategoryTheory.MonoidalCategory
+open StacksDraft.TorAmplitude CochainComplex.DerivedTensor _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -263,7 +264,7 @@ are K-flat, so the comparison field of the canonical derived tensor product iden
 derived tensor product with the total tensor complex; the resolution is then replaced by `N[0]`
 along its augmentation, which the localization functor inverts. -/
 private noncomputable def canonicalHomologyIsoOfKFlat
-    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : P.KFlat) (N : ModuleCat.{u} S) (i : ℤ) :
+    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (N : ModuleCat.{u} S) (i : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} S) i).obj
         (((canonicalDerivedTensorProduct S).tensor.obj (DerivedCategory.Q.obj P)).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} S) 0).obj N)) ≅
@@ -296,7 +297,7 @@ private theorem hasTorAmplitudeCanonical_iff_explicit
 0DJF.** Both sides are the vanishing of the same cohomology modules outside `[a, b]`, in the two
 conventions `i ∉ Set.Icc a b` and `i < a ∨ b < i`. -/
 private theorem hasTorAmplitudeCanonical_iff_0DJF_of_kFlat
-    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : P.KFlat) (a b : ℤ) :
+    (P : CochainComplex (ModuleCat.{u} S) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (a b : ℤ) :
     HasTorAmplitudeCanonical S (DerivedCategory.Q.obj P) a b ↔
       FaithfullyFlat.HasTorAmplitude P a b := by
   rw [hasTorAmplitudeCanonical_iff_explicit]
@@ -313,7 +314,7 @@ private theorem hasTorAmplitude0DJF_of_quasiIso
   have key : ∀ (N : ModuleCat.{u} S) (i : ℤ),
       FaithfullyFlat.derivedTensorHomology K N i ≅
         FaithfullyFlat.derivedTensorHomology L N i := fun N i =>
-    homologyIsoOfQuasiIso ((tensorRight (FaithfullyFlat.projResComplex N)).map f)
+    homologyIsoOfQuasiIso ((MonoidalCategory.tensorRight (FaithfullyFlat.projResComplex N)).map f)
       (quasiIso_tensorRight_map (FaithfullyFlat.projResComplex_kFlat N) f) i
   exact ⟨fun h N i hi => (key N i).isZero_iff.mp (h N i hi),
     fun h N i hi => (key N i).isZero_iff.mpr (h N i hi)⟩
@@ -442,7 +443,7 @@ attribute [local instance] _root_.Stacks.Cohomology.TorAmplitude.hasDerivedCateg
 /-- `HasDerivedCategory` at the spelling of the universe-general ringed-site interface, for the
 same reason. -/
 local instance hasDerivedCategorySiteModules :
-    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X.ringedSite) :=
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (RingedSpace.ringedSite X)) :=
   inferInstanceAs (HasDerivedCategory.{d} (OXMod.{u} X))
 
 /-- **The derived tensor product of a ringed space, read at the universe-general ringed-site
@@ -451,7 +452,7 @@ K-flatness for complexes of sheaves of modules — `Stacks.SheafOfModules.IsKFla
 `Stacks.SheafOfModules.KFlat` — are the same condition there, so the canonical derived
 tensor product of Stacks 06YU transports field by field, with the same bifunctor. -/
 def derTensorSite :
-    Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d} X.ringedSite where
+    Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d} (RingedSpace.ringedSite X) where
   tensor := (Stacks.Cohomology.TorAmplitude.derTensor X).tensor
   comparison K L hK hL := (Stacks.Cohomology.TorAmplitude.derTensor X).comparison K L hK hL
   comparison_naturality f g hK hK' hL hL' :=
@@ -1079,7 +1080,7 @@ end Fibre
 
 section MainStatements
 
-open StacksDraft.TorAmplitude (HasTorAmplitudeCanonical HasFiniteTorDimensionCanonical)
+open _root_.Stacks.StacksDraft.TorAmplitude (HasTorAmplitudeCanonical HasFiniteTorDimensionCanonical)
 open Stacks.Cohomology.TorAmplitude (LocallyHasFiniteTorDimension)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -1146,3 +1147,4 @@ end MainStatements
 end AlgebraicGeometry.AffineRelativeTorAmplitude
 
 end
+end Stacks

@@ -32,9 +32,10 @@ about the topos rather than the site are declarations of the namespace
 * [Stacks, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w
 
@@ -50,3 +51,4 @@ noncomputable abbrev forgetRing (X : RingedSite.{u, v, w}) :=
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

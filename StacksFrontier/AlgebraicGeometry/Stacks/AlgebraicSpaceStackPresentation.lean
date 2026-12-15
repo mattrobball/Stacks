@@ -101,16 +101,18 @@ Bootstrap, Definition 03XZ, which this library does not have.
 * [Stacks Project, Tag 045A](https://stacks.math.columbia.edu/tag/045A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -158,12 +160,12 @@ theorem prop_relocalizeToYoneda_of_point
     (atl : Xp ⟶ F)
     (hatl : P (ObjectProperty.homMk atl : (⟨Xp, hXp⟩ : AlgebraicSpaces B S hS) ⟶ ⟨F, hF⟩))
     (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (hy : y ⋙ discreteProjection F = Over.map V.hom)
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (discreteProjection Xp) (discreteProjection F) y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (discreteProjection Xp) (discreteProjection F) y
         (elementsMap atl))
       (discreteProjection G))) :
     P (algebraicSpaceMap B S hS V
@@ -257,9 +259,9 @@ theorem prop_presentationBasedFunctor
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
         (fibredCategory B S hS F).val.p y (presentationBasedFunctor B S hS U atl).toFunctor)
-      (presheafOfCategories (G ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)) :
     P (algebraicSpaceMap B S hS V
       ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)) := by
   have : Functor.IsEquivalence
@@ -346,3 +348,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

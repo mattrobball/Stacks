@@ -36,6 +36,7 @@ Project's conventions `u` goes `D → C`, so `C` here is the Stacks Project's `D
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace CategoryTheory
@@ -49,7 +50,7 @@ namespace Limits
 /-- `Over.post F` preserves limits of a *connected* shape `J'` as soon as `F` does and `C` has
 them. -/
 instance preservesLimitsOfShape_overPost_of_isConnected {J' : Type w} [Category.{w'} J']
-    [IsConnected J'] [HasLimitsOfShape J' C] {X : C} (F : C ⥤ D)
+    [CategoryTheory.IsConnected J'] [HasLimitsOfShape J' C] {X : C} (F : C ⥤ D)
     [PreservesLimitsOfShape J' F] : PreservesLimitsOfShape J' (Over.post (X := X) F) := by
   constructor
   intro G
@@ -70,6 +71,7 @@ instance representablyFlat_overPost [HasFiniteLimits C] (u : C ⥤ D) [Preserves
   flat_of_preservesFiniteLimits _
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Let `u : C ⥤ D` be a continuous functor of sites, let `C` have pullbacks and let `u` preserve
 them. Then `Over.post u : Over V ⥤ Over (u.obj V)` is continuous for the localized topologies
@@ -77,11 +79,11 @@ them. Then `Over.post u : Over V ⥤ Over (u.obj V)` is continuous for the local
 theorem isContinuous_overPost_of_preservesPullbacks [HasPullbacks C] (u : C ⥤ D)
     [PreservesLimitsOfShape WalkingCospan u] [u.IsContinuous J K] (V : C) :
     (Over.post (X := V) u).IsContinuous (J.over V) (K.over (u.obj V)) :=
-  have : PreservesOneHypercovers.{max u v} (Over.post (X := V) u) (J.over V)
+  have : Functor.PreservesOneHypercovers.{max u v} (Over.post (X := V) u) (J.over V)
       (K.over (u.obj V)) :=
-    PreservesOneHypercovers.of_coverPreserving
+    Functor.PreservesOneHypercovers.of_coverPreserving
       ((CoverPreserving.of_isContinuous u J K).overPost V)
-  isContinuous_of_preservesOneHypercovers.{max u v} _ _ _
+  Functor.isContinuous_of_preservesOneHypercovers.{max u v} _ _ _
 
 /-- Let `u : C ⥤ D` be a continuous functor of sites such that
 `Over.post u : Over V ⥤ Over (u.obj V)` is representably flat. Then `Over.post u` is continuous for
@@ -92,7 +94,7 @@ the localized topologies `J.over V` and `K.over (u.obj V)`. -/
 theorem isContinuous_overPost_of_flat (u : C ⥤ D) [u.IsContinuous J K] (V : C)
     [RepresentablyFlat (Over.post (X := V) u)] :
     (Over.post (X := V) u).IsContinuous (J.over V) (K.over (u.obj V)) :=
-  isContinuous_iff_coverPreserving.2 ((CoverPreserving.of_isContinuous u J K).overPost V)
+  Functor.isContinuous_iff_coverPreserving.2 ((CoverPreserving.of_isContinuous u J K).overPost V)
 
 /-- If `C` has finite limits and the continuous functor `u : C ⥤ D` is left exact, then
 `Over.post u : Over V ⥤ Over (u.obj V)` is continuous for the localized topologies `J.over V` and
@@ -106,3 +108,4 @@ instance isContinuous_overPost_of_preservesFiniteLimits [HasFiniteLimits C] (u :
 end Functor
 
 end CategoryTheory
+end Stacks

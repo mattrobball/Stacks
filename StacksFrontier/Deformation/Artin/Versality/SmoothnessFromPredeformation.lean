@@ -68,9 +68,10 @@ of finite presentation over `S` by Stacks 06CX — is carried out in
 * [Stacks Project, Tag 07XX](https://stacks.math.columbia.edu/tag/07XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Deformation.Artin
 
@@ -341,7 +342,7 @@ private theorem contains_spec_artinianLocalAlg
   let : Algebra.FiniteType Λ A := artinianLocalAlg_finiteType A
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ A))) :=
     HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr ‹Algebra.FiniteType Λ A›)
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) hS
 
 
@@ -379,7 +380,7 @@ private theorem exists_scheme_lift_of_isSmoothOnPredeformationCategories
     dsimp [G, qV, qW]
     rw [← Functor.assoc, ← Over.mapComp_eq, g.w]
   have hk : B.Contains (Spec (.of k)) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hS
   have hA := contains_spec_artinianLocalAlg B S hS iΛ A
   have hA' := contains_spec_artinianLocalAlg B S hS iΛ A'
@@ -725,3 +726,4 @@ public theorem smooth_of_isSmoothOnPredeformationCategories
 end Deformation.Artin
 
 end
+end Stacks

@@ -37,16 +37,18 @@ triangle identity (`closedBiduality_triangle`).
 * [Stacks Project, Tag 003F](https://stacks.math.columbia.edu/tag/003F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.MonoidalCategory Opposite
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
-  [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
+  [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} B] [CategoryTheory.Category.{v₃} C] [CategoryTheory.Category.{v₄} D]
 
 /-- The conjugate `D_A ∘ P ∘ D_B` of a functor `P : B ⥤ A` by two contravariant functors. -/
 abbrev dualConj (DA : Aᵒᵖ ⥤ A) (DB : Bᵒᵖ ⥤ B) (P : B ⥤ A) : B ⥤ A :=
@@ -62,7 +64,7 @@ variable {DA : Aᵒᵖ ⥤ A} {DB : Bᵒᵖ ⥤ B} {DC : Cᵒᵖ ⥤ C} {DD : D�
 /-- For a contravariant functor `F`, `F a.op ≫ F b.op = F (b ≫ a).op`. -/
 theorem map_op_comp_map_op (F : Aᵒᵖ ⥤ A) {X Y Z : A} (a : Y ⟶ X) (b : Z ⟶ Y) :
     F.map a.op ≫ F.map b.op = F.map (b ≫ a).op := by
-  rw [← F.map_comp, ← op_comp]
+  rw [← F.map_comp, ← CategoryTheory.op_comp]
 
 /-- The comparison `f^! ∘ g^! ⟶ (f ≫ g)^!` of conjugates: `D_A` applied to the composition
 isomorphism of the `P` followed by `P_f(η_B)`. -/
@@ -79,12 +81,12 @@ def dualConjComp (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB) {Pf : B ⥤ A} {Pg : C ⥤
           Pk.map (DC.map φ.op) ≫ c.inv.app (DC.obj (op M)) ≫
             Pf.map (ηB.app (Pg.obj (DC.obj (op M)))) := by
       rw [← Pf.map_comp, h1, Pf.map_comp, reassoc_of% h2]
-    dsimp only [dualConj, Functor.comp_map, Functor.op_map, Functor.rightOp_map, Functor.comp_obj,
-      Functor.op_obj, Functor.rightOp_obj]
+    dsimp only [dualConj, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.op_map, CategoryTheory.Functor.rightOp_map, CategoryTheory.Functor.comp_obj,
+      CategoryTheory.Functor.op_obj, CategoryTheory.Functor.rightOp_obj]
     rw [← DA.map_comp, ← DA.map_comp]
     congr 1
     apply Quiver.Hom.unop_inj
-    simp only [unop_comp, Quiver.Hom.unop_op, Category.assoc]
+    simp only [CategoryTheory.unop_comp, Quiver.Hom.unop_op, CategoryTheory.Category.assoc]
     exact key
 
 /-- The component of `dualConjComp ηB c` at `M` is `D_A` of `c⁻¹_{D_C M} ≫ P_f(η_B)`. -/
@@ -113,12 +115,12 @@ theorem dualConjComp_assoc (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB) (ηC : 𝟭 C �
             cfhg.inv.app N ≫ Pf.map (cgh.inv.app N) := by simp
       _ = (cgfh.inv.app N ≫ cfg.inv.app (Ph.obj N)) ≫ (Pf.map (cgh.hom.app N) ≫ cfhg.hom.app N) ≫
             cfhg.inv.app N ≫ Pf.map (cgh.inv.app N) := by rw [hassoc]
-      _ = _ := by simp [← Functor.map_comp]
+      _ = _ := by simp [← CategoryTheory.Functor.map_comp]
   have h1 := ηB.naturality (cgh.inv.app (DD.obj (op M)) ≫
     Pg.map (ηC.app (Ph.obj (DD.obj (op M)))))
   have h2 := cfg.inv.naturality (ηC.app (Ph.obj (DD.obj (op M))))
-  simp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map,
-    Functor.rightOp_obj, Functor.rightOp_map] at h1 h2
+  simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map,
+    CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.rightOp_map] at h1 h2
   have key : cfhg.inv.app (DD.obj (op M)) ≫ Pf.map (ηB.app (Phg.obj (DD.obj (op M)))) ≫
       Pf.map (DB.map (DB.map (cgh.inv.app (DD.obj (op M)) ≫
         Pg.map (ηC.app (Ph.obj (DD.obj (op M))))).op).op) =
@@ -126,14 +128,14 @@ theorem dualConjComp_assoc (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB) (ηC : 𝟭 C �
         cfg.inv.app (DC.obj (op (DC.obj (op (Ph.obj (DD.obj (op M))))))) ≫
           Pf.map (ηB.app (Pg.obj (DC.obj (op (DC.obj (op (Ph.obj (DD.obj (op M))))))))) := by
     rw [← Pf.map_comp, ← h1, Pf.map_comp, Pf.map_comp]
-    simp only [Category.assoc]
+    simp only [CategoryTheory.Category.assoc]
     rw [reassoc_of% (hinv _), ← reassoc_of% h2]
-  dsimp only [dualConj, dualConjComp, Functor.comp_map, Functor.op_map, Functor.rightOp_map,
-      Functor.comp_obj, Functor.op_obj, Functor.rightOp_obj, Functor.id_obj, NatTrans.comp_app]
+  dsimp only [dualConj, dualConjComp, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.op_map, CategoryTheory.Functor.rightOp_map,
+      CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.op_obj, CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.id_obj, CategoryTheory.NatTrans.comp_app]
   rw [← DA.map_comp, ← DA.map_comp]
   congr 1
   apply Quiver.Hom.unop_inj
-  simp only [unop_comp, Quiver.Hom.unop_op, Category.assoc]
+  simp only [CategoryTheory.unop_comp, Quiver.Hom.unop_op, CategoryTheory.Category.assoc]
   exact key
 
 /-- The unit comparison `𝟭 ⟶ 𝟙^!`: `η` followed by `D_B` of an identification `P_𝟙 ≅ 𝟭`. -/
@@ -143,12 +145,12 @@ def dualConjUnit (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB) {Pid : B ⥤ B} (e : Pid �
   naturality M M' φ := by
     have h1 := ηB.naturality φ
     have h2 := e.hom.naturality (DB.map φ.op)
-    simp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map,
-      Functor.rightOp_obj, Functor.rightOp_map] at h1 h2
-    dsimp only [dualConj, Functor.comp_map, Functor.op_map, Functor.rightOp_map,
-        Functor.comp_obj, Functor.op_obj, Functor.rightOp_obj, Functor.id_obj, NatTrans.comp_app]
-    simp only [Functor.id_map, Category.assoc, Quiver.Hom.unop_op]
-    rw [reassoc_of% h1, ← DB.map_comp, ← DB.map_comp, ← op_comp, ← op_comp, h2]
+    simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map,
+      CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.rightOp_map] at h1 h2
+    dsimp only [dualConj, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.op_map, CategoryTheory.Functor.rightOp_map,
+        CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.op_obj, CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.id_obj, CategoryTheory.NatTrans.comp_app]
+    simp only [CategoryTheory.Functor.id_map, CategoryTheory.Category.assoc, Quiver.Hom.unop_op]
+    rw [reassoc_of% h1, ← DB.map_comp, ← DB.map_comp, ← CategoryTheory.op_comp, ← CategoryTheory.op_comp, h2]
 
 /-- The component of `dualConjUnit ηB e` at `M` is `η_M ≫ D_B(e_{D_B M})`. -/
 theorem dualConjUnit_app (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB) {Pid : B ⥤ B} (e : Pid ≅ 𝟭 B) (M : B) :
@@ -163,15 +165,15 @@ theorem dualConjUnit_comp_dualConjComp (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB)
     (hc : ∀ N, c.hom.app N = e.hom.app (Pg.obj N)) (M : C) :
     (dualConjUnit ηB e).app ((dualConj DB DC Pg).obj M) ≫ (dualConjComp ηB c).app M =
       𝟙 ((dualConj DB DC Pg).obj M) := by
-  rw [dualConjUnit_app, dualConjComp_app, Category.assoc, map_op_comp_map_op]
+  rw [dualConjUnit_app, dualConjComp_app, CategoryTheory.Category.assoc, map_op_comp_map_op]
   have h2 : Pid.map (ηB.app (Pg.obj (DC.obj (op M)))) ≫
       e.hom.app (DB.obj (op (DB.obj (op (Pg.obj (DC.obj (op M))))))) =
         e.hom.app (Pg.obj (DC.obj (op M))) ≫ ηB.app (Pg.obj (DC.obj (op M))) :=
     e.hom.naturality (ηB.app (Pg.obj (DC.obj (op M))))
   have hci : c.inv.app (DC.obj (op M)) ≫ e.hom.app (Pg.obj (DC.obj (op M))) = 𝟙 _ := by
-    rw [← hc, Iso.inv_hom_id_app]
-  dsimp only [Functor.comp_obj, Functor.op_obj, Functor.rightOp_obj, Functor.id_obj]
-  rw [Category.assoc, h2, reassoc_of% hci, hT]
+    rw [← hc, CategoryTheory.Iso.inv_hom_id_app]
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.op_obj, CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.id_obj]
+  rw [CategoryTheory.Category.assoc, h2, reassoc_of% hci, hT]
 
 /-- The right unit law: `f^!` of `M ⟶ 𝟙^! M` followed by the comparison `f^! ∘ 𝟙^! ⟶ f^!` is the
 identity, given the triangle identity of `η` and the right unit law of the `P`. -/
@@ -183,59 +185,60 @@ theorem map_dualConjUnit_comp_dualConjComp (ηB : 𝟭 B ⟶ DB.rightOp ⋙ DB)
       𝟙 ((dualConj DA DB Pf).obj M) := by
   rw [dualConjUnit_app, dualConjComp_app, dualConj_map, map_op_comp_map_op]
   have h1 := ηB.naturality (e.hom.app (DB.obj (op M)))
-  simp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map,
-    Functor.rightOp_obj, Functor.rightOp_map] at h1
+  simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map,
+    CategoryTheory.Functor.rightOp_obj, CategoryTheory.Functor.rightOp_map] at h1
   have hci : c.inv.app (DB.obj (op M)) ≫ Pf.map (e.hom.app (DB.obj (op M))) = 𝟙 _ := by
-    rw [← hc, Iso.inv_hom_id_app]
+    rw [← hc, CategoryTheory.Iso.inv_hom_id_app]
   have key : ηB.app (Pid.obj (DB.obj (op M))) ≫
       DB.map (ηB.app M ≫ DB.map (e.hom.app (DB.obj (op M))).op).op =
         e.hom.app (DB.obj (op M)) := by
-    rw [op_comp, DB.map_comp, ← Category.assoc, ← h1, Category.assoc, hT, Category.comp_id]
-  rw [Category.assoc, ← Pf.map_comp, key, hci, op_id]
+    rw [CategoryTheory.op_comp, DB.map_comp, ← CategoryTheory.Category.assoc, ← h1, CategoryTheory.Category.assoc, hT, CategoryTheory.Category.comp_id]
+  rw [CategoryTheory.Category.assoc, ← Pf.map_comp, key, hci, CategoryTheory.op_id]
   exact DA.map_id _
 
 /-! ### Biduality in a closed symmetric monoidal category -/
 
 namespace MonoidalClosed
+open scoped _root_.CategoryTheory.MonoidalClosed
 
-variable {E : Type u₁} [Category.{v₁} E] [MonoidalCategory E] [MonoidalClosed E]
+variable {E : Type u₁} [CategoryTheory.Category.{v₁} E] [CategoryTheory.MonoidalCategory E] [CategoryTheory.MonoidalClosed E]
 
 /-- The duality `[-, ω] : Eᵒᵖ ⥤ E`. -/
-def dualInto (ω : E) : Eᵒᵖ ⥤ E := internalHom.flip.obj ω
+def dualInto (ω : E) : Eᵒᵖ ⥤ E := CategoryTheory.MonoidalClosed.internalHom.flip.obj ω
 
 /-- The duality `[-, ω]` sends `K` to `[K, ω]`. -/
 @[simp]
-theorem dualInto_obj (ω K : E) : (dualInto ω).obj (op K) = (ihom K).obj ω :=
+theorem dualInto_obj (ω K : E) : (dualInto ω).obj (op K) = (CategoryTheory.ihom K).obj ω :=
   rfl
 
-variable [SymmetricCategory E]
+variable [CategoryTheory.SymmetricCategory E]
 
 /-- The biduality morphism `X ⟶ [[X, ω], ω]`: the transpose of the evaluation `[X, ω] ⊗ X ⟶ ω`
 after the symmetry. -/
-def closedBidualityApp (ω X : E) : X ⟶ (ihom ((ihom X).obj ω)).obj ω :=
-  curry ((β_ ((ihom X).obj ω) X).hom ≫ (ihom.ev X).app ω)
+def closedBidualityApp (ω X : E) : X ⟶ (CategoryTheory.ihom ((CategoryTheory.ihom X).obj ω)).obj ω :=
+  CategoryTheory.MonoidalClosed.curry ((β_ ((CategoryTheory.ihom X).obj ω) X).hom ≫ (CategoryTheory.ihom.ev X).app ω)
 
 /-- The uncurried biduality morphism is the symmetry followed by the evaluation. -/
 theorem uncurry_closedBidualityApp (ω X : E) :
-    uncurry (closedBidualityApp ω X) = (β_ ((ihom X).obj ω) X).hom ≫ (ihom.ev X).app ω :=
-  uncurry_curry _
+    CategoryTheory.MonoidalClosed.uncurry (closedBidualityApp ω X) = (β_ ((CategoryTheory.ihom X).obj ω) X).hom ≫ (CategoryTheory.ihom.ev X).app ω :=
+  CategoryTheory.MonoidalClosed.uncurry_curry _
 
 /-- The biduality morphisms `X ⟶ [[X, ω], ω]` are natural in `X`. -/
 theorem closedBidualityApp_naturality (ω : E) {X Y : E} (φ : X ⟶ Y) :
-    φ ≫ closedBidualityApp ω Y = closedBidualityApp ω X ≫ (pre ((pre φ).app ω)).app ω := by
-  apply uncurry_injective
-  rw [uncurry_natural_left, uncurry_closedBidualityApp, uncurry_pre_app,
-    uncurry_closedBidualityApp, BraidedCategory.braiding_naturality_right_assoc,
-    BraidedCategory.braiding_naturality_left_assoc, id_tensor_pre_app_comp_ev]
+    φ ≫ closedBidualityApp ω Y = closedBidualityApp ω X ≫ (CategoryTheory.MonoidalClosed.pre ((CategoryTheory.MonoidalClosed.pre φ).app ω)).app ω := by
+  apply CategoryTheory.MonoidalClosed.uncurry_injective
+  rw [CategoryTheory.MonoidalClosed.uncurry_natural_left, uncurry_closedBidualityApp, CategoryTheory.MonoidalClosed.uncurry_pre_app,
+    uncurry_closedBidualityApp, CategoryTheory.BraidedCategory.braiding_naturality_right_assoc,
+    CategoryTheory.BraidedCategory.braiding_naturality_left_assoc, CategoryTheory.MonoidalClosed.id_tensor_pre_app_comp_ev]
 
 /-- The triangle identity of biduality: `η_{[X, ω]} ≫ [η_X, ω] = 1`. -/
 theorem closedBidualityApp_triangle (ω X : E) :
-    closedBidualityApp ω ((ihom X).obj ω) ≫ (pre (closedBidualityApp ω X)).app ω =
-      𝟙 ((ihom X).obj ω) := by
-  apply uncurry_injective
-  rw [uncurry_pre_app, uncurry_id_eq_ev, uncurry_closedBidualityApp,
-    BraidedCategory.braiding_naturality_left_assoc, ← uncurry_eq, uncurry_closedBidualityApp,
-    SymmetricCategory.symmetry_assoc]
+    closedBidualityApp ω ((CategoryTheory.ihom X).obj ω) ≫ (CategoryTheory.MonoidalClosed.pre (closedBidualityApp ω X)).app ω =
+      𝟙 ((CategoryTheory.ihom X).obj ω) := by
+  apply CategoryTheory.MonoidalClosed.uncurry_injective
+  rw [CategoryTheory.MonoidalClosed.uncurry_pre_app, CategoryTheory.MonoidalClosed.uncurry_id_eq_ev, uncurry_closedBidualityApp,
+    CategoryTheory.BraidedCategory.braiding_naturality_left_assoc, ← CategoryTheory.MonoidalClosed.uncurry_eq, uncurry_closedBidualityApp,
+    CategoryTheory.SymmetricCategory.symmetry_assoc]
 
 /-- The biduality morphisms, as a natural transformation `𝟭 ⟶ [[-, ω], ω]`. -/
 def closedBiduality (ω : E) : 𝟭 E ⟶ (dualInto ω).rightOp ⋙ dualInto ω where
@@ -257,3 +260,4 @@ end MonoidalClosed
 end CategoryTheory
 
 end
+end Stacks

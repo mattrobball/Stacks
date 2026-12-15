@@ -109,9 +109,10 @@ is `Stacks.Blowup.IsAdmissibleBlowup` (tag 080K) and scheme-theoretic density is
 * [Stacks Project, Tag 080K](https://stacks.math.columbia.edu/tag/080K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StrictlyPerfect RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -121,12 +122,13 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The derived pullback of a module placed in degree zero -/
 
 section SingleModule
 
-variable {Y Z : RingedSpace.{u, u}} (f : Y ⟶ Z)
+variable {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (f : Y ⟶ Z)
 
 /-- **The canonical map `Lf^*(ℳ[d]) ⟶ (f^*ℳ)[d]` is invertible as soon as the derived-pullback
 comparison is invertible at the single complex on `ℳ`.** Three of the four factors of
@@ -167,15 +169,15 @@ theorem derivedToOrdinaryPullbackSingle_naturality
         (((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
           ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Z)) d).map ψ)) ≫
       DerivedCategory.Qh.map
-        (((modulePullback f).mapHomotopyCategorySingleFunctor d).hom.app N) =
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)).hom.app N) =
     DerivedCategory.Qh.map
-        (((modulePullback f).mapHomotopyCategorySingleFunctor d).hom.app M) ≫
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)).hom.app M) ≫
       DerivedCategory.Qh.map
         ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).map
           ((modulePullback f).map ψ)) := by
     rw [← Functor.map_comp, ← Functor.map_comp]
     exact congrArg _
-      (((modulePullback f).mapHomotopyCategorySingleFunctor d).hom.naturality ψ)
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d)).hom.naturality ψ)
   have h4 : DerivedCategory.Qh.map
         ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).map
           ((modulePullback f).map ψ)) ≫
@@ -307,7 +309,7 @@ end Triangle
 `D(𝒪_Y)` in the sense of Stacks tag 08CM and has Tor amplitude in `[-1, 0]` in the sense of Stacks
 tag 08CG. This is the spelling of the neighbouring tags 0ESN, 0ESQ and 0ESS in this
 repository. -/
-abbrev IsPerfectTorLEOne (Y : Scheme.{u}) (M : OXMod.{u, u} Y.toRingedSpace) : Prop :=
+abbrev IsPerfectTorLEOne (Y : AlgebraicGeometry.Scheme.{u}) (M : OXMod.{u, u} Y.toRingedSpace) : Prop :=
   Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1}
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj M) ∧
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
@@ -315,7 +317,7 @@ abbrev IsPerfectTorLEOne (Y : Scheme.{u}) (M : OXMod.{u, u} Y.toRingedSpace) : P
 
 /-- Being perfect of Tor dimension at most one depends only on the isomorphism class of the
 module. -/
-theorem IsPerfectTorLEOne.of_iso {Y : Scheme.{u}} {M N : OXMod.{u, u} Y.toRingedSpace}
+theorem IsPerfectTorLEOne.of_iso {Y : AlgebraicGeometry.Scheme.{u}} {M N : OXMod.{u, u} Y.toRingedSpace}
     (e : M ≅ N) (h : IsPerfectTorLEOne Y M) : IsPerfectTorLEOne Y N :=
   ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).mapIso e) h.1,
@@ -340,7 +342,7 @@ amplitude that triangle gives the vanishing in degrees `< -1`, through
 `H^{i - 1}(Coker(φ) ⊗^L 𝒩) ⟶ H^i(Im(φ) ⊗^L 𝒩) ⟶ H^i(𝒢 ⊗^L 𝒩)`, and the triangle of
 `0 ⟶ Ker(φ) ⟶ ℱ ⟶ Im(φ) ⟶ 0` gives it in degrees `> 0`, through
 `H^i(ℱ ⊗^L 𝒩) ⟶ H^i(Im(φ) ⊗^L 𝒩) ⟶ H^{i + 1}(Ker(φ) ⊗^L 𝒩)`. -/
-theorem isPerfectTorLEOne_abelianImage {Y : Scheme.{u}} {F G : OXMod.{u, u} Y.toRingedSpace}
+theorem isPerfectTorLEOne_abelianImage {Y : AlgebraicGeometry.Scheme.{u}} {F G : OXMod.{u, u} Y.toRingedSpace}
     (φ : F ⟶ G)
     (hF : Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj F) (-1) 0)
@@ -390,3 +392,4 @@ theorem isPerfectTorLEOne_abelianImage {Y : Scheme.{u}} {F G : OXMod.{u, u} Y.to
 end AlgebraicGeometry
 
 end
+end Stacks

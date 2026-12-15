@@ -34,22 +34,24 @@ Noetherian local ring is invariant under ring isomorphisms
 * [Stacks Project, Tag 0DW7](https://stacks.math.columbia.edu/tag/0DW7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0AWV "the definition of the section: a scheme is Gorenstein if it is locally \
   Noetherian and all of its local rings are Gorenstein" AlgebraicGeometry.IsGorenstein
 
 /-- The local ring of `Spec R` at `x` is isomorphic to the localization of `R` at `x`. -/
-private theorem nonempty_ringEquiv_stalk_Spec (R : CommRingCat.{u}) (x : Spec R)
+private theorem nonempty_ringEquiv_stalk_Spec (R : CommRingCat.{u}) (x : AlgebraicGeometry.Spec R)
     [x.asIdeal.IsPrime] :
-    Nonempty (Localization.AtPrime x.asIdeal ≃+* (Spec R).presheaf.stalk x) := by
-  let : Algebra R ((Spec R).presheaf.stalk x) := StructureSheaf.stalkAlgebra R x
-  have : IsLocalization.AtPrime ((Spec R).presheaf.stalk x) x.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R x
+    Nonempty (Localization.AtPrime x.asIdeal ≃+* (AlgebraicGeometry.Spec R).presheaf.stalk x) := by
+  let : Algebra R ((AlgebraicGeometry.Spec R).presheaf.stalk x) := AlgebraicGeometry.StructureSheaf.stalkAlgebra R x
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk x) x.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R x
   exact ⟨(IsLocalization.algEquiv x.asIdeal.primeCompl _ _).toRingEquiv⟩
 
 /-- **The definition of a Gorenstein scheme agrees with that of a Gorenstein ring** (Section
@@ -58,10 +60,10 @@ Gorenstein ring, i.e. all of its local rings are Gorenstein. -/
 @[stacks 0AWV "the definition makes sense: for a Noetherian ring R, Spec R is a Gorenstein scheme \
 if and only if R is a Gorenstein ring"]
 theorem isGorenstein_Spec_iff (R : CommRingCat.{u}) [IsNoetherianRing R] :
-    IsGorenstein (Spec R) ↔ Dualizing.IsGorensteinRing R := by
+    IsGorenstein (AlgebraicGeometry.Spec R) ↔ Dualizing.IsGorensteinRing R := by
   constructor
   · intro hX p hp
-    let x : Spec R := ⟨p, hp⟩
+    let x : AlgebraicGeometry.Spec R := ⟨p, hp⟩
     obtain ⟨e⟩ := nonempty_ringEquiv_stalk_Spec R x
     have := isNoetherianRing_of_ringEquiv _ e
     exact Dualizing.isGorensteinLocalRing_of_ringEquiv e (IsGorenstein.isGorensteinLocalRing x)
@@ -75,3 +77,4 @@ theorem isGorenstein_Spec_iff (R : CommRingCat.{u}) [IsNoetherianRing R] :
 end AlgebraicGeometry
 
 end
+end Stacks

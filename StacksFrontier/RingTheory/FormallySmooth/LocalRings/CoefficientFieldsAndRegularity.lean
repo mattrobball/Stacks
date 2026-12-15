@@ -89,6 +89,7 @@ topology. Smoothness at a prime is `Algebra.SmoothAt`.
 * [Stacks Project, Tag 07VH](https://stacks.math.columbia.edu/tag/07VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Coefficient fields -/
@@ -130,7 +131,7 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -178,7 +179,7 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Formal smoothness of a map from a discrete field to a local ring with its
 maximal-ideal-adic topology. -/
@@ -218,9 +219,9 @@ section
 
 @[expose] public section
 
-open scoped Topology Uniformity
+open scoped _root_.Topology Uniformity
 
-open Filter Set Function
+open Filter _root_.Set _root_.Function
 
 private theorem formallySmoothTop_comp_ringEquiv.{u, v, w, z}
     {R : Type v} {S : Type w} {T : Type z} [CommRing R] [CommRing S] [CommRing T]
@@ -656,7 +657,7 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Let `A → B` be a finite type map with `A` Noetherian, and let the prime
 `q ⊆ B` lie over the prime `p ⊆ A`. Then the map is smooth at `q` if and
@@ -815,3 +816,4 @@ end
 end
 
 end
+end Stacks

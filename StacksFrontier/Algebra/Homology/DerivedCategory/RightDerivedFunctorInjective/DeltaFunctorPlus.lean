@@ -66,11 +66,13 @@ morphism, followed by the commutation of `RF` with the shift.
 
 @[expose] public section
 
+namespace Stacks
 universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {S : ShortComplex (CochainComplex.Plus C)}
@@ -87,30 +89,30 @@ lemma shortExact_map_ι (hS : S.ShortExact) : (S.map (CochainComplex.Plus.ι C))
 `0 ⟶ A^• ⟶ B^• ⟶ C^• ⟶ 0` of bounded below complexes: the canonical connecting morphism
 `DerivedCategory.triangleOfSESδ = -p ∘ q⁻¹` of the derived category, read in `D⁺`. -/
 noncomputable def triangleOfSESδ (hS : S.ShortExact) :
-    Q.obj S.X₃ ⟶ (Q.obj S.X₁)⟦(1 : ℤ)⟧ :=
-  ι.preimage (DerivedCategory.triangleOfSESδ (shortExact_map_ι hS) ≫
-    (ι.commShiftIso (1 : ℤ)).inv.app (Q.obj S.X₁))
+    _root_.DerivedCategory.Plus.Q.obj S.X₃ ⟶ (_root_.DerivedCategory.Plus.Q.obj S.X₁)⟦(1 : ℤ)⟧ :=
+  _root_.DerivedCategory.Plus.ι.preimage (DerivedCategory.triangleOfSESδ (shortExact_map_ι hS) ≫
+    (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).inv.app (_root_.DerivedCategory.Plus.Q.obj S.X₁))
 
 /-- The defining property of `DerivedCategory.Plus.triangleOfSESδ`. -/
 lemma ι_map_triangleOfSESδ (hS : S.ShortExact) :
-    ι.map (triangleOfSESδ hS) ≫ (ι.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) =
+    _root_.DerivedCategory.Plus.ι.map (triangleOfSESδ hS) ≫ (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Plus.Q.obj S.X₁) =
       DerivedCategory.triangleOfSESδ (shortExact_map_ι hS) :=
-  (congrArg (· ≫ (ι.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁)) (ι.map_preimage _)).trans
+  (congrArg (· ≫ (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Plus.Q.obj S.X₁)) (_root_.DerivedCategory.Plus.ι.map_preimage _)).trans
     ((assoc _ _ _).trans ((congrArg (DerivedCategory.triangleOfSESδ (shortExact_map_ι hS) ≫ ·)
-      (Iso.inv_hom_id_app (ι.commShiftIso (1 : ℤ)) (Q.obj S.X₁))).trans (comp_id _)))
+      (Iso.inv_hom_id_app (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)) (_root_.DerivedCategory.Plus.Q.obj S.X₁))).trans (comp_id _)))
 
 /-- The triangle `Q⁺(A^•) ⟶ Q⁺(B^•) ⟶ Q⁺(C^•) ⟶ Q⁺(A^•)⟦1⟧` of a short exact sequence of
 bounded below complexes is distinguished. -/
 lemma triangleOfSES_distinguished (hS : S.ShortExact) :
-    Triangle.mk (Q.map S.f) (Q.map S.g) (triangleOfSESδ hS) ∈ distTriang (Plus C) := by
-  rw [← ι.map_distinguished_iff]
+    Triangle.mk (_root_.DerivedCategory.Plus.Q.map S.f) (_root_.DerivedCategory.Plus.Q.map S.g) (triangleOfSESδ hS) ∈ distTriang (_root_.DerivedCategory.Plus C) := by
+  rw [← _root_.DerivedCategory.Plus.ι.map_distinguished_iff]
   refine isomorphic_distinguished _
     (DerivedCategory.triangleOfSES_distinguished (shortExact_map_ι hS)) _
     (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_)
   · exact (comp_id _).trans (id_comp _).symm
   · exact (comp_id _).trans (id_comp _).symm
-  · exact (congrArg (fun w ↦ (ι.map (triangleOfSESδ hS) ≫
-          (ι.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁)) ≫ w)
+  · exact (congrArg (fun w ↦ (_root_.DerivedCategory.Plus.ι.map (triangleOfSESδ hS) ≫
+          (_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Plus.Q.obj S.X₁)) ≫ w)
         (CategoryTheory.Functor.map_id (shiftFunctor (DerivedCategory C) (1 : ℤ))
           (DerivedCategory.Q.obj S.X₁.obj))).trans
       ((comp_id _).trans ((ι_map_triangleOfSESδ hS).trans (id_comp _).symm))
@@ -119,10 +121,10 @@ lemma triangleOfSES_distinguished (hS : S.ShortExact) :
 sequence of bounded below complexes. -/
 lemma triangleOfSESδ_naturality {S₁ S₂ : ShortComplex (CochainComplex.Plus C)}
     (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) :
-    triangleOfSESδ h₁ ≫ (Q.map φ.τ₁)⟦(1 : ℤ)⟧' = Q.map φ.τ₃ ≫ triangleOfSESδ h₂ := by
-  apply ι.map_injective
+    triangleOfSESδ h₁ ≫ (_root_.DerivedCategory.Plus.Q.map φ.τ₁)⟦(1 : ℤ)⟧' = _root_.DerivedCategory.Plus.Q.map φ.τ₃ ≫ triangleOfSESδ h₂ := by
+  apply _root_.DerivedCategory.Plus.ι.map_injective
   rw [Functor.map_comp, Functor.map_comp, ← cancel_mono
-    ((ι.commShiftIso (1 : ℤ)).hom.app (Q.obj S₂.X₁)), assoc, assoc,
+    ((_root_.DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Plus.Q.obj S₂.X₁)), assoc, assoc,
     Functor.commShiftIso_hom_naturality, ← assoc, ι_map_triangleOfSESδ h₁, ← assoc]
   have h := ι_map_triangleOfSESδ h₂
   rw [assoc, h]
@@ -132,7 +134,7 @@ lemma triangleOfSESδ_naturality {S₁ S₂ : ShortComplex (CochainComplex.Plus 
 /-- **The `δ`-functor `Comp⁺(𝒜) ⥤ D⁺(𝒜)`** ([Stacks, Tag 0152], bounded below case): the
 localization functor `Q⁺` with the connecting morphisms `DerivedCategory.Plus.triangleOfSESδ`. -/
 noncomputable def deltaFunctorStructure :
-    Functor.DeltaFunctorStructure (CochainComplex.Plus C) (Plus C) Q where
+    CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex.Plus C) (_root_.DerivedCategory.Plus C) _root_.DerivedCategory.Plus.Q where
   δ hS := triangleOfSESδ hS
   distinguished hS := triangleOfSES_distinguished hS
   δ_naturality h₁ h₂ φ := triangleOfSESδ_naturality h₁ h₂ φ
@@ -140,8 +142,9 @@ noncomputable def deltaFunctorStructure :
 end DerivedCategory.Plus
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
-open _root_.DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.DerivedCategory
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] [Abelian C] [Abelian D]
   [HasDerivedCategory.{w₁} C] [HasDerivedCategory.{w₂} D] (F : C ⥤ D) [F.Additive]
@@ -171,11 +174,11 @@ theorem isTriangulated_and_deltaFunctorStructure_of_isRightDerivedFunctor
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)]
     [RF.CommShift ℤ] [NatTrans.CommShift α ℤ] :
     RF.IsTriangulated ∧ (Plus.Qh ⋙ RF).IsTriangulated ∧
-    (∃ h : (Plus.Q ⋙ RF).DeltaFunctorStructure (CochainComplex.Plus C) (Plus D),
+    (∃ h : (DeltaFunctorStructure (G := (Plus.Q ⋙ RF)) (CochainComplex.Plus C) (Plus D)),
       ∀ {S : ShortComplex (CochainComplex.Plus C)} (hS : S.ShortExact),
         h.δ hS = RF.map (Plus.triangleOfSESδ hS) ≫
           (RF.commShiftIso (1 : ℤ)).hom.app (Plus.Q.obj S.X₁)) ∧
-    (∃ h : (Plus.singleFunctor C 0 ⋙ RF).DeltaFunctorStructure C (Plus D),
+    (∃ h : (DeltaFunctorStructure (G := (Plus.singleFunctor C 0 ⋙ RF)) C (Plus D)),
       ∀ {S : ShortComplex C} (hS : S.ShortExact),
         h.δ hS = RF.map (Stacks.DerivedIndexing.singleδPlus hS) ≫
           (RF.commShiftIso (1 : ℤ)).hom.app ((Plus.singleFunctor C 0).obj S.X₁)) := by
@@ -220,12 +223,12 @@ the shift induced by the universal property (`commShiftRightDerivedFunctorPlus`)
 theorem isTriangulated_rightDerivedFunctorPlus_and_deltaFunctorStructure :
     F.rightDerivedFunctorPlus.IsTriangulated ∧
     (Plus.Qh ⋙ F.rightDerivedFunctorPlus).IsTriangulated ∧
-    (∃ h : (Plus.Q ⋙ F.rightDerivedFunctorPlus).DeltaFunctorStructure (CochainComplex.Plus C)
-        (Plus D),
+    (∃ h : (DeltaFunctorStructure (G := (Plus.Q ⋙ F.rightDerivedFunctorPlus)) (CochainComplex.Plus C)
+        (Plus D)),
       ∀ {S : ShortComplex (CochainComplex.Plus C)} (hS : S.ShortExact),
         h.δ hS = F.rightDerivedFunctorPlus.map (Plus.triangleOfSESδ hS) ≫
           (F.rightDerivedFunctorPlus.commShiftIso (1 : ℤ)).hom.app (Plus.Q.obj S.X₁)) ∧
-    (∃ h : (Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).DeltaFunctorStructure C (Plus D),
+    (∃ h : (DeltaFunctorStructure (G := (Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus)) C (Plus D)),
       ∀ {S : ShortComplex C} (hS : S.ShortExact),
         h.δ hS = F.rightDerivedFunctorPlus.map (Stacks.DerivedIndexing.singleδPlus hS) ≫
           (F.rightDerivedFunctorPlus.commShiftIso (1 : ℤ)).hom.app
@@ -237,3 +240,4 @@ theorem isTriangulated_rightDerivedFunctorPlus_and_deltaFunctorStructure :
 end RightDerivedFunctorPlus
 
 end CategoryTheory.Functor
+end Stacks

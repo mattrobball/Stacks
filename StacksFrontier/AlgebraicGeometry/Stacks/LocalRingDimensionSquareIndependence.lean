@@ -79,37 +79,39 @@ and to produce one of the two mediating 1-morphisms, `hT` for the other.
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (V : BigFppfOver B S hS)
-  (g : schemeStack.{u, w} B S hS V ⟶ 𝒳) (T T' : Bicategory.TwoCommSq g g)
+  (g : schemeStack.{u, w} B S hS V ⟶ 𝒳) (T T' : CategoryTheory.Bicategory.TwoCommSq g g)
   (Q Q' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eV eV' : StacksRepresentableCFG.EquivalenceOver
     (schemeStack.{u, w} B S hS V).val.val.p
-    (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
   (eQ : StacksRepresentableCFG.EquivalenceOver
-    T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
+    T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
   (eQ' : StacksRepresentableCFG.EquivalenceOver
-    T'.pt.val.val.p (presheafOfCategories (Q' ⋙ typeToCat)).p)
+    T'.pt.val.val.p (CategoryTheory.presheafOfCategories (Q' ⋙ typeToCat)).p)
 
 /-! ### The diagonal is a section of the source morphism -/
 
 /-- If `a ≫ c` is 2-isomorphic to the identity, the induced morphisms of representing presheaves
 compose to the identity. -/
 private theorem representingMap_comp_eq_id_of_iso
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (a : 𝒜 ⟶ ℬ) (c : ℬ ⟶ 𝒜) (η : a ≫ c ≅ 𝟙 𝒜) :
     representingMap B S hS 𝒜 ℬ F G eF eG a ≫ representingMap B S hS ℬ 𝒜 G F eG eF c = 𝟙 F := by
   rw [← representingMap_comp, representingMap_congr_twoIso B S hS F F eF eF η, representingMap_id]
@@ -123,18 +125,18 @@ morphism `s : R ⟶ V`.** The second leg of the tautological square
 
 Nothing about `T` being a 2-fibre product is used: only the comparison 2-cell carried by `δ`. -/
 theorem selfIntersectionDiagonalMap_comp_selfIntersectionSourceMap
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T) :
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T) :
     selfIntersectionDiagonalMap B S hS V g T Q eV eQ δ ≫
         selfIntersectionSourceMap B S hS V g T Q eV eQ = 𝟙 (yoneda.obj V) :=
   representingMap_comp_eq_id_of_iso B S hS (yoneda.obj V) Q eV eQ δ.hom.hom T.snd.hom
-    (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (f := δ.hom ≫ T.snd) (g := 𝟙 (schemeStack.{u, w} B S hS V)) δ.isoSnd.symm)
 
 /-- The image of the diagonal image of a point of the chart under the source morphism is the
 point itself: `s(e(ν)) = ν`, by
 `AlgebraicGeometry.Stack.selfIntersectionDiagonalMap_comp_selfIntersectionSourceMap`. -/
 theorem pointsMap_selfIntersectionSourceMap_diagonal
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
     (ν : Space.points B S hS (yoneda.obj V)) :
     Space.pointsMap B S hS Q (selfIntersectionSourceMap B S hS V g T Q eV eQ)
         (Space.pointsMap B S hS (yoneda.obj V)
@@ -153,7 +155,7 @@ drops out, because the diagonal is a section of it. This is the shape in which t
 the invariant on the presentation data can be seen: all of it is in the single term
 `dim(𝒪_{R, e(ν)})`. -/
 theorem hasRelationLocalRingDimension_diagonal_iff
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
     (ν : Space.points B S hS (yoneda.obj V)) (d : ℤ) :
     HasRelationLocalRingDimension B S hS V g T Q eV eQ
         (Space.pointsMap B S hS (yoneda.obj V)
@@ -170,7 +172,7 @@ theorem hasRelationLocalRingDimension_diagonal_iff
 
 section TransportSquare
 
-variable (hT : Bicategory.IsTwoFibreProduct T) (hT' : Bicategory.IsTwoFibreProduct T')
+variable (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T) (hT' : CategoryTheory.Bicategory.IsTwoFibreProduct T')
 
 include hT in
 /-- **The comparison morphism of the representing presheaves of two 2-fibre products of one
@@ -180,25 +182,25 @@ Stacks 04SW is functorial and constant on 2-isomorphism classes, so the two indu
 representing presheaves are mutually inverse. -/
 theorem isIso_representingMap_twoFibreProductPreHom :
     IsIso (representingMap B S hS T.pt.val T'.pt.val Q Q' eQ eQ'
-      (Bicategory.twoFibreProductPreHom hT' T).hom.hom) := by
+      (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom.hom) := by
   classical
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hT
-    ((Bicategory.twoFibreProductPreHom hT' T).comp (Bicategory.twoFibreProductPreHom hT T'))
-    (Bicategory.TwoCommSq.PreHom.id T)
-  obtain ⟨θ', -, -⟩ := Bicategory.twoFibreProductPreHom_rel hT'
-    ((Bicategory.twoFibreProductPreHom hT T').comp (Bicategory.twoFibreProductPreHom hT' T))
-    (Bicategory.TwoCommSq.PreHom.id T')
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hT
+    ((CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).comp (CategoryTheory.Bicategory.twoFibreProductPreHom hT T'))
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id T)
+  obtain ⟨θ', -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hT'
+    ((CategoryTheory.Bicategory.twoFibreProductPreHom hT T').comp (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T))
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id T')
   refine ⟨representingMap B S hS T'.pt.val T.pt.val Q' Q eQ' eQ
-    (Bicategory.twoFibreProductPreHom hT T').hom.hom, ?_, ?_⟩
+    (CategoryTheory.Bicategory.twoFibreProductPreHom hT T').hom.hom, ?_, ?_⟩
   · exact representingMap_comp_eq_id_of_iso B S hS Q Q' eQ eQ' _ _
-      (Bicategory.InducedBicategory.isoHom
-        (f := (Bicategory.twoFibreProductPreHom hT' T).hom ≫
-          (Bicategory.twoFibreProductPreHom hT T').hom)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
+        (f := (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom ≫
+          (CategoryTheory.Bicategory.twoFibreProductPreHom hT T').hom)
         (g := 𝟙 T.pt) θ)
   · exact representingMap_comp_eq_id_of_iso B S hS Q' Q eQ' eQ _ _
-      (Bicategory.InducedBicategory.isoHom
-        (f := (Bicategory.twoFibreProductPreHom hT T').hom ≫
-          (Bicategory.twoFibreProductPreHom hT' T).hom)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
+        (f := (CategoryTheory.Bicategory.twoFibreProductPreHom hT T').hom ≫
+          (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom)
         (g := 𝟙 T'.pt) θ')
 
 /-- **The diagonal of a second presented self-intersection is the first one followed by the
@@ -207,20 +209,20 @@ comparison morphism.** The mediating morphism `δ'` into `T'` may be replaced by
 `AlgebraicGeometry.Stack.selfIntersectionDiagonalMap_congr_preHom` — which is where terminality
 of `T'` is used — and Stacks 04SW is functorial. -/
 theorem selfIntersectionDiagonalMap_congr_twoFibreProduct
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
-    (δ' : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T') :
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T') :
     selfIntersectionDiagonalMap B S hS V g T' Q' eV eQ' δ' =
       selfIntersectionDiagonalMap B S hS V g T Q eV eQ δ ≫
         representingMap B S hS T.pt.val T'.pt.val Q Q' eQ eQ'
-          (Bicategory.twoFibreProductPreHom hT' T).hom.hom :=
+          (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom.hom :=
   calc selfIntersectionDiagonalMap B S hS V g T' Q' eV eQ' δ'
       = selfIntersectionDiagonalMap B S hS V g T' Q' eV eQ'
-          (δ.comp (Bicategory.twoFibreProductPreHom hT' T)) :=
+          (δ.comp (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T)) :=
         selfIntersectionDiagonalMap_congr_preHom B S hS V g T' Q' eV eQ' hT' δ'
-          (δ.comp (Bicategory.twoFibreProductPreHom hT' T))
+          (δ.comp (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T))
     _ = selfIntersectionDiagonalMap B S hS V g T Q eV eQ δ ≫
           representingMap B S hS T.pt.val T'.pt.val Q Q' eQ eQ'
-            (Bicategory.twoFibreProductPreHom hT' T).hom.hom :=
+            (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom.hom :=
         representingMap_comp B S hS (yoneda.obj V) Q Q' eV eQ eQ' δ.hom.hom _
 
 include hT hT' in
@@ -246,8 +248,8 @@ combined in
 @[stacks 0DS9
   "the invariant of the two conditions does not depend on the presented self-intersection"]
 theorem hasRelationLocalRingDimension_transport_twoFibreProduct
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
-    (δ' : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T')
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T')
     (ν : Space.points B S hS (yoneda.obj V)) (d : ℤ) :
     HasRelationLocalRingDimension B S hS V g T Q eV eQ
         (Space.pointsMap B S hS (yoneda.obj V)
@@ -260,7 +262,7 @@ theorem hasRelationLocalRingDimension_transport_twoFibreProduct
         (selfIntersectionDiagonalMap B S hS V g T' Q' eV eQ' δ') ν =
       Space.pointsMap B S hS Q
         (representingMap B S hS T.pt.val T'.pt.val Q Q' eQ eQ'
-          (Bicategory.twoFibreProductPreHom hT' T).hom.hom)
+          (CategoryTheory.Bicategory.twoFibreProductPreHom hT' T).hom.hom)
         (Space.pointsMap B S hS (yoneda.obj V)
           (selfIntersectionDiagonalMap B S hS V g T Q eV eQ δ) ν) := by
     simpa only [Space.pointsMap_comp_apply] using
@@ -294,8 +296,8 @@ the conditions of Stacks 0DS9 fix that equivalence to the canonical one instead 
 over it, and why only the quantifiers over `T`, `Q`, `eQ` and `δ` that they do carry are
 discharged by the previous theorem. -/
 theorem forall_hasRelationLocalRingDimension_transport_presentation
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
-    (δ' : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T')
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T')
     (d : ℤ) :
     (∀ ν : Space.points B S hS (yoneda.obj V),
         HasRelationLocalRingDimension B S hS V g T Q eV eQ
@@ -316,3 +318,4 @@ end TransportSquare
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

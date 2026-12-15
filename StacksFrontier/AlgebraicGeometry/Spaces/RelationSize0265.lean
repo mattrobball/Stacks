@@ -105,7 +105,7 @@ target, which the strong prelimit property of the cutoff bounds.
 `AlgebraicGeometry.BigFppfSite.contains_of_mono` reaches the same conclusion with no
 separatedness hypothesis at all, by reading the bound of Stacks 000R (8) off the strong
 prelimit property of the cutoff directly. -/
-theorem BigFppfSite.contains_of_mono_of_isSeparated (B : BigFppfSite.{u}) {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_of_mono_of_isSeparated (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {X Y : Scheme.{u}}
     (f : X ⟶ Y)
     [Mono f] [Scheme.IsSeparated Y] (hY : B.Contains Y) : B.Contains X := by
   classical
@@ -115,14 +115,14 @@ theorem BigFppfSite.contains_of_mono_of_isSeparated (B : BigFppfSite.{u}) {X Y :
       exact Subtype.ext (SetLike.coe_injective (Set.image_injective.mpr f.injective h))
     simpa only [mk_set] using mk_le_of_injective hinj
   have hpoints : #Y < B.cutoff :=
-    (Scheme.mk_le_two_pow_size Y).trans_lt (B.cutoff_isStrongPrelimit hY)
+    (Stacks.AlgebraicGeometry.Scheme.mk_le_two_pow_size Y).trans_lt (B.cutoff_isStrongPrelimit hY)
   have hidx : #X.affineOpens < B.cutoff :=
     ha.trans_lt (B.cutoff_isStrongPrelimit hpoints)
-  have hlocal (V : X.affineOpens) : (V.val : Scheme.{u}).size ≤ Y.size := by
+  have hlocal (V : X.affineOpens) : (Stacks.AlgebraicGeometry.Scheme.size (V.val : Scheme.{u})) ≤ (Stacks.AlgebraicGeometry.Scheme.size Y) := by
     have : IsAffine (V.val : Scheme.{u}) := V.property
-    exact Scheme.size_le_of_mono_quasiCompact (V.val.ι ≫ f)
+    exact Stacks.AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact (V.val.ι ≫ f)
   have : Nonempty X.affineOpens := ⟨⟨⊥, isAffineOpen_bot X⟩⟩
-  exact (Scheme.size_le_of_iSup_eq_top (fun V : X.affineOpens ↦ V.val)
+  exact (Stacks.AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top (fun V : X.affineOpens ↦ V.val)
     (iSup_affineOpens_eq_top X)).trans_lt (max_lt hidx ((ciSup_le' hlocal).trans_lt hY))
 
 end AlgebraicGeometry
@@ -136,7 +136,7 @@ belongs to that site.** The pre-relation is composed with the comparison from th
 product over `S` to the absolute product, which is an immersion and so a monomorphism; the
 absolute product of an affine scheme with itself is affine, hence separated, and lies in the
 site because the cutoff is closed under fibre products. -/
-theorem contains_left_of_mono (B : BigFppfSite.{u}) {R U : Over S} (j : PreRelation R U)
+theorem contains_left_of_mono (B : AlgebraicGeometry.BigFppfSite.{u}) {R U : Over S} (j : PreRelation R U)
     [Mono j] [IsAffine U.left] (hU : B.Contains U.left) : B.Contains R.left := by
   have hmono : Mono j.left := Functor.map_mono (Over.forget S) j
   set k := (Over.prodLeftIsoPullback U U).hom ≫
@@ -145,18 +145,18 @@ theorem contains_left_of_mono (B : BigFppfSite.{u}) {R U : Over S} (j : PreRelat
   have haff : IsAffineHom (U.hom ≫ terminal.from S) := inferInstance
   have : IsAffine (pullback (U.hom ≫ terminal.from S) (U.hom ≫ terminal.from S)) :=
     inferInstance
-  exact B.contains_of_mono_of_isSeparated (j.left ≫ k) (Scheme.size_pullback_lt _ _ hU hU)
+  exact B.contains_of_mono_of_isSeparated (j.left ≫ k) (AlgebraicGeometry.Scheme.size_pullback_lt _ _ hU hU)
 
 /-- **The relation scheme of an étale equivalence relation on an affine object of a big fppf
 site belongs to that site.** Monicity is not an extra hypothesis: it follows from the internal
 equivalence-relation structure, whose source and target maps are jointly monic. -/
-theorem contains_left_of_isEtaleEquivalenceRelation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] {R : Over S}
+theorem contains_left_of_isEtaleEquivalenceRelation (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U)) [IsEtaleEquivalenceRelation j] :
     B.Contains R.left := by
   have : IsAffine ((Over.post B.inclusion).obj U).left :=
-    ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U)›
+    ‹IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)›
   have := mono_of_isEquivalenceRelation j
   exact contains_left_of_mono B j U.left.property
 
@@ -198,13 +198,13 @@ theorem surjective_target_left [IsEquivalenceRelation j.target j.source] :
 
 section Site
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] {R : Over S}
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] {R : Over S}
   (j : PreRelation R ((Over.post B.inclusion).obj U)) [IsEtaleEquivalenceRelation j]
 
 /-- The relation scheme of an étale equivalence relation on an affine object of a big fppf
 site, as an object of that site over `S`. -/
-def siteObj : BigFppfOver B S hS :=
+def siteObj : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
     (X := B.obj (contains_left_of_isEtaleEquivalenceRelation B S hS U j))
     (Y := B.obj hS) R.hom)
@@ -234,7 +234,7 @@ theorem map_siteTarget :
 /-- **The source map of an étale equivalence relation is étale as a morphism of the big fppf
 site.** -/
 theorem etale_map_siteSource :
-    Etale ((BigFppfOver.toScheme B S hS).map (siteSource B S hS U j)) := by
+    Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (siteSource B S hS U j)) := by
   have h : IsEtaleEquivalenceRelation j := inferInstance
   change Etale ((Over.post B.inclusion).map (siteSource B S hS U j)).left
   rw [map_siteSource]
@@ -243,7 +243,7 @@ theorem etale_map_siteSource :
 /-- **The target map of an étale equivalence relation is étale as a morphism of the big fppf
 site.** -/
 theorem etale_map_siteTarget :
-    Etale ((BigFppfOver.toScheme B S hS).map (siteTarget B S hS U j)) := by
+    Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (siteTarget B S hS U j)) := by
   have h : IsEtaleEquivalenceRelation j := inferInstance
   change Etale ((Over.post B.inclusion).map (siteTarget B S hS U j)).left
   rw [map_siteTarget]
@@ -252,7 +252,7 @@ theorem etale_map_siteTarget :
 /-- **The source map of an étale equivalence relation is surjective as a morphism of the big
 fppf site.** -/
 theorem surjective_map_siteSource :
-    Surjective ((BigFppfOver.toScheme B S hS).map (siteSource B S hS U j)) := by
+    Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (siteSource B S hS U j)) := by
   change Surjective ((Over.post B.inclusion).map (siteSource B S hS U j)).left
   rw [map_siteSource]
   exact surjective_source_left j
@@ -260,7 +260,7 @@ theorem surjective_map_siteSource :
 /-- **The target map of an étale equivalence relation is surjective as a morphism of the big
 fppf site.** -/
 theorem surjective_map_siteTarget :
-    Surjective ((BigFppfOver.toScheme B S hS).map (siteTarget B S hS U j)) := by
+    Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (siteTarget B S hS U j)) := by
   change Surjective ((Over.post B.inclusion).map (siteTarget B S hS U j)).left
   rw [map_siteTarget]
   exact surjective_target_left j

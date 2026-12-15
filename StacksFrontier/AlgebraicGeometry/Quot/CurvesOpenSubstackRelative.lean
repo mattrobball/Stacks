@@ -40,13 +40,15 @@ points.
 * [Stacks Project, Tag 0E6M](https://stacks.math.columbia.edu/tag/0E6M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -55,12 +57,12 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimits_presheaf_CurvesOpenSubstackRelative
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     Limits.HasLimitsOfSize.{u, u} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Discrete limits of universe-`0` shape of presheaves on the big fppf site. -/
 local instance (priority := high) hasLimitsOfShapeDiscrete_presheaf_CurvesOpenSubstackRelative
-    {S : Scheme.{u}} {hS : B.Contains S} (J : Type) :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (J : Type) :
     Limits.HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   (Limits.hasLimitsOfSizeShrink.{0, 0, u, u} _).has_limits_of_shape _
 
@@ -81,12 +83,12 @@ theorem IsOpenCurvesLocus.and_of_baseLocus {P Q : ObjectProperty (CurveFamily B 
   obtain ⟨W, hW, hchar⟩ := hP G
   -- The open subspace `W` of the base is represented by an open subscheme `V` of the site.
   obtain ⟨V, j, hj, e, he⟩ : ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ G.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
     have key : ∀ (U' : BigFppfOver B integerBase hZ) (W' : Subfunctor (yoneda.obj U')),
         Space.IsOpenSubspace B integerBase hZ W' →
         ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ U'),
-          IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+          AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
           ∃ e : yoneda.obj V ≅ W'.toFunctor, e.hom ≫ W'.ι = yoneda.map j := by
       intro U' W' hW'
       let h := hW'.2.rep.isPullback (𝟙 (yoneda.obj U'))
@@ -96,7 +98,7 @@ theorem IsOpenCurvesLocus.and_of_baseLocus {P Q : ObjectProperty (CurveFamily B 
         asIso eMap, by simpa [eMap] using h.w⟩
     exact key G.base W hW
   -- The restriction of `G` to `V`, as a cartesian lift of `V ⟶ S`.
-  have hfib : (curvesProjectionOver B hZ).IsFiberedInGroupoids := (curvesFiberedCategory B
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)) := (curvesFiberedCategory B
       hZ).property
   obtain ⟨GV, φ, hφ⟩ := hfib.exists_lift j G rfl
   obtain ⟨i, hfac⟩ : ∃ i : GV.base ≅ V, φ.baseMap = i.hom ≫ j := by
@@ -115,7 +117,7 @@ theorem IsOpenCurvesLocus.and_of_baseLocus {P Q : ObjectProperty (CurveFamily B 
       Set.range (Space.pointsMap B integerBase hZ W.toFunctor W.ι) := by
     rw [hfactor]
     exact Space.range_pointsMap_comp_isIso B integerBase hZ (yoneda.mapIso i ≪≫ e).hom W.ι
-  have hetale : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) := by
+  have hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) := by
     rw [hfac, Functor.map_comp]
     infer_instance
   refine ⟨Set.range (Space.pointsMap B integerBase hZ W.toFunctor W.ι) ∩ L G, ?_,
@@ -134,3 +136,4 @@ theorem IsOpenCurvesLocus.and_of_baseLocus {P Q : ObjectProperty (CurveFamily B 
 end AlgebraicGeometry
 
 end
+end Stacks

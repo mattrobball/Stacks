@@ -42,9 +42,10 @@ limit vanishes, the termwise computation for complexes of right-acyclic terms, a
 Part of `ModuleInverseLimitFunctor`.
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u v
 
@@ -53,11 +54,11 @@ attribute [local instance] ModuleInverseLimit.moduleDiagramFunctor_additive
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CategoryTheory Limits ZeroObject DerivedCategory Pretriangulated
+open _root_.CategoryTheory Limits ZeroObject _root_.DerivedCategory Pretriangulated
 
 noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace ModuleInverseLimit.Naturality
 
@@ -509,3 +510,4 @@ end ModuleInverseLimit
 end
 
 end
+end Stacks

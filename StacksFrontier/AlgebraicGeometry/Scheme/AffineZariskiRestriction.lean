@@ -11,6 +11,7 @@ Zariski site, as a ring homomorphism, together with its functoriality.  This is 
 of rings indexed by the affine Zariski site is built from.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -18,22 +19,23 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.AffineZariskiSite
+open _root_.AlgebraicGeometry.Scheme.AffineZariskiSite
 
 /-- Restriction of sections of the structure sheaf along an inclusion of affine opens. -/
-def restrictionRingMap (X : Scheme.{u})
+def restrictionRingMap (X : AlgebraicGeometry.Scheme.{u})
     {U V : X.AffineZariskiSite} (i : U ⟶ V) : Γ(X, V.val) →+* Γ(X, U.val) :=
   (X.presheaf.map (homOfLE (toOpens_mono i.le)).op).hom
 
 /-- Restricting along the identity is the identity. -/
-theorem restrictionRingMap_id (X : Scheme.{u}) (U : X.AffineZariskiSite) :
+theorem restrictionRingMap_id (X : AlgebraicGeometry.Scheme.{u}) (U : X.AffineZariskiSite) :
     restrictionRingMap X (CategoryTheory.CategoryStruct.id U) = RingHom.id _ := by
   ext x
   simp [restrictionRingMap]
 
 /-- Restriction maps compose. -/
-theorem restrictionRingMap_comp (X : Scheme.{u})
+theorem restrictionRingMap_comp (X : AlgebraicGeometry.Scheme.{u})
     {U V W : X.AffineZariskiSite} (i : U ⟶ V) (j : V ⟶ W) :
     restrictionRingMap X (i ≫ j) =
       (restrictionRingMap X i).comp (restrictionRingMap X j) := by
@@ -49,3 +51,4 @@ theorem restrictionRingMap_comp (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

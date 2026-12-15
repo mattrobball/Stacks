@@ -170,7 +170,7 @@ theorem isLE_derivedTensor (X : Scheme.{u}) (K L : DerivedCategory X.Modules) (a
     have := h1
     have := h2
     exact Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProduct X.sheaf
-      (_root_.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite
+      (RingedSite.derivedTensorProductDatumOfSite
         (Stacks.SheafOfModules.ringedSite X.sheaf)
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct
           (Stacks.SheafOfModules.ringedSite X.sheaf)))
@@ -237,7 +237,7 @@ does not change the underlying abelian group, and on the site of opens a compati
 sections is its value at the terminal open `⊤`. -/
 def topSectionsForgetIso :
     siteTopSections X ⋙ forget₂ (ModuleCat.{u} Γ(X, ⊤)) AddCommGrpCat.{u} ≅
-      moduleGlobalSections (Stacks.SheafOfModules.ringedSite X.sheaf) :=
+      Cohomology.ModuleSections.moduleGlobalSections (Stacks.SheafOfModules.ringedSite X.sheaf) :=
   Stacks.Cohomology.ModuleComparison.evaluationCompForgetIso
       (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O) ⊤ ≪≫
     Functor.isoWhiskerLeft
@@ -307,11 +307,11 @@ theorem subsingleton_hom_shift_of_isZero (n : ℤ)
     (E K : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O)))
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
-      (((_root_.AlgebraicGeometry.RingedSite.globalDerivedHom
+      (((RingedSite.globalDerivedHom
         (Stacks.SheafOfModules.ringedSite X.sheaf)).obj (op E)).obj K))) :
     Subsingleton (E ⟶ K⟦n⟧) :=
   have := AddCommGrpCat.subsingleton_of_isZero h
-  (_root_.AlgebraicGeometry.RingedSite.globalDerivedHomDegreeEquiv
+  (RingedSite.globalDerivedHomDegreeEquiv
     (Stacks.SheafOfModules.ringedSite X.sheaf) E K n).toEquiv.symm.subsingleton
 
 end Bridge
@@ -362,8 +362,8 @@ theorem finite_setOf_not_subsingleton_ext_of_isPerfect
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K) :
-    {n : ℤ | ¬ Subsingleton (DerivedCategory.Ext E K n)}.Finite := by
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    {n : ℤ | ¬ Subsingleton (CategoryTheory.DerivedCategory.Ext E K n)}.Finite := by
   have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
   have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
   have hnoe : _root_.AlgebraicGeometry.IsNoetherian X.left :=
@@ -379,15 +379,15 @@ theorem finite_setOf_not_subsingleton_ext_of_isPerfect
   have hKLE : K.IsLE d := (DerivedCategory.isLE_iff K d).mpr hd
   obtain ⟨q, hq⟩ := isLE_derivedSheafHom_of_isPerfect X.left E K hE d hKLE
   obtain ⟨N, hN⟩ :=
-    _root_.AlgebraicGeometry.isLE_rightDerivedSections_obj_of_isQuasicoherent X.left RΓ α
-  have hcoh := _root_.AlgebraicGeometry.derivedCategoryBPlus_isCoherent_derivedSheafHom X.left E K
+    isLE_rightDerivedSections_obj_of_isQuasicoherent X.left RΓ α
+  have hcoh := derivedCategoryBPlus_isCoherent_derivedSheafHom X.left E K
     ⟨hEbc.1.2, fun m => CoherentAbelian.isCoherent_iff_stacksIsCoherent.mp (hEbc.2 m)⟩
     ⟨hK.1.1, fun m => CoherentAbelian.isCoherent_iff_stacksIsCoherent.mp (hK.2 m)⟩
   have hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.left.Modules i).obj
       (((Stacks.SheafOfModules.derivedSheafHom X.left.sheaf).obj
         (op E)).obj K)).IsQuasicoherent := by
     intro i
-    have hci : _root_.SheafOfModules.IsCoherent
+    have hci : Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.left.Modules i).obj
           (((Stacks.SheafOfModules.derivedSheafHom X.left.sheaf).obj (op E)).obj K)) :=
       CoherentAbelian.isCoherent_iff_stacksIsCoherent.mpr (hcoh.2 i)
@@ -396,7 +396,7 @@ theorem finite_setOf_not_subsingleton_ext_of_isPerfect
     q hqc hq
   refine Set.Finite.subset (Set.finite_Icc (c - bE) (q + N - 1)) ?_
   intro n hn
-  replace hn : ¬ Subsingleton (DerivedCategory.Ext E K n) := hn
+  replace hn : ¬ Subsingleton (CategoryTheory.DerivedCategory.Ext E K n) := hn
   by_contra hmem
   simp only [Set.mem_Icc, not_and_or, not_le] at hmem
   refine hn ?_
@@ -436,15 +436,15 @@ with no model binders at all; that is
 `cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded'`, which is where the tag sits. -/
 theorem cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded_of_model
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) < Cardinal.aleph0 := by
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) < Cardinal.aleph0 := by
   have hnoe : _root_.AlgebraicGeometry.IsNoetherian X.left :=
     ProperSupportCoherent.isNoetherian_of_isProper_over_field X
   have hEbc :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X.left E hE
-  have hfin : ∀ n : ℤ, Module.Finite k (DerivedCategory.Ext E K n) :=
+  have hfin : ∀ n : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E K n) :=
     ProperSupportCoherent.moduleFinite_ext_of_proper X E K ⟨hEbc.1.2, hEbc.2⟩ ⟨hK.1.1, hK.2⟩
   refine ProperSupportCoherent.lt_aleph0_cardinalSum ?_
     fun n => Module.rank_lt_aleph0_iff.2 (hfin n)
@@ -465,7 +465,7 @@ As above, this is the model-quantified form; the tag sits on the model-free
 `hasFiniteTotalExt_of_derivedCategoryBBounded'`. -/
 theorem hasFiniteTotalExt_of_derivedCategoryBBounded_of_model
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
     BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K :=
@@ -515,10 +515,10 @@ with coherent cohomology. In particular no model of derived global sections appe
 `canonicalDerivedSections`, whose existence is instance search. -/
 theorem cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded'
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) < Cardinal.aleph0 :=
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) < Cardinal.aleph0 :=
   cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded_of_model X
     (canonicalDerivedSections X.left) (canonicalDerivedSectionsUnit X.left) K hK E hE
 
@@ -526,7 +526,7 @@ theorem cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded'
 spelling**, with no model of derived global sections in the statement. -/
 theorem hasFiniteTotalExt_of_derivedCategoryBBounded'
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
     BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K :=

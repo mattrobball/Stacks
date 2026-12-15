@@ -26,29 +26,31 @@ object `R` of `D(𝒪_X)`, an isomorphism `R|_W ≅ A ⊕ A[1]` and a morphism `
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 open Stacks.Duality.QcqsGeneration Stacks.Duality.SupportedGeneration
 
 universe w u
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Duality.OpenImmersion (derivedRestrict derivedRestrictPushforwardAdjunction)
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 
 /-- A compact open of an open subscheme. -/
-private theorem isCompact_preimage_ι {X : Scheme.{u}} (V : X.Opens) (O : X.Opens)
+private theorem isCompact_preimage_ι {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (O : X.Opens)
     (h : IsCompact ((O : Set X) ∩ V)) : IsCompact ((V.ι ⁻¹ᵁ O : V.toScheme.Opens) :
       Set V.toScheme) := by
   rw [V.ι.isOpenEmbedding.isInducing.isCompact_iff]
   have : V.ι.base '' ((V.ι ⁻¹ᵁ O : V.toScheme.Opens) : Set V.toScheme) = (O : Set X) ∩ V := by
-    rw [TopologicalSpace.Opens.map_coe, Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
+    rw [TopologicalSpace.Opens.map_coe, Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι]
   rwa [this]
 
 /-- The stalks of the cohomology sheaves of `K ⊕ L[1]` vanish wherever those of `K` and `L` do. -/
@@ -78,8 +80,8 @@ with quasi-coherent cohomology and let `a : A ⟶ E|_W` be a morphism from a per
 `D(𝒪_W)`. Then there are a perfect object `R` of `D(𝒪_X)`, an isomorphism `R|_W ≅ A ⊕ A[1]` and
 a morphism `φ : R ⟶ E` whose restriction to `W` is `a` on the first summand and zero on the
 second. -/
-theorem exists_isPerfect_glueing {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
-    (hV : IsAffineOpen V) (hWVc : IsCompact ((W : Set X) ∩ V)) (E : DerivedCategory X.Modules)
+theorem exists_isPerfect_glueing {X : AlgebraicGeometry.Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hWVc : IsCompact ((W : Set X) ∩ V)) (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (A : DerivedCategory W.toScheme.Modules)
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toScheme.toRingedSpace) A)
@@ -87,11 +89,11 @@ theorem exists_isPerfect_glueing {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V
     ∃ (R : DerivedCategory X.Modules) (f : (derivedRestrict W.ι).obj R ≅ A ⊞ A⟦(1 : ℤ)⟧)
       (φ : R ⟶ E), Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) R ∧
         (derivedRestrict W.ι).map φ = f.hom ≫ biprod.fst ≫ a := by
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let W₂ : V.toScheme.Opens := V.ι ⁻¹ᵁ W
   let iU : W₂.toScheme ⟶ W.toScheme := V.ι ∣_ W
   let iV := W₂.ι
-  have hsq : IsPullback iU iV W.ι V.ι := isPullback_morphismRestrict V.ι W
+  have hsq : IsPullback iU iV W.ι V.ι := AlgebraicGeometry.isPullback_morphismRestrict V.ι W
   have hcov : ∀ y : X, (∃ x, W.ι x = y) ∨ (∃ x, V.ι x = y) := fun y => by
     rcases (hWV ▸ trivial : y ∈ W ⊔ V) with h | h
     exacts [Or.inl ⟨⟨y, h⟩, rfl⟩, Or.inr ⟨⟨y, h⟩, rfl⟩]
@@ -116,7 +118,7 @@ theorem exists_isPerfect_glueing {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V
   let φ₀ : (derivedRestrict iU).obj (A ⊞ A⟦(1 : ℤ)⟧) ≅ (derivedRestrict iV).obj c :=
     (derivedRestrict iU).mapBiprod _ _ ≪≫
       biprod.mapIso (Iso.refl _) (((derivedRestrict iU).commShiftIso (1 : ℤ)).app A) ≪≫ e.symm
-  obtain ⟨R₀, ⟨fU⟩, ⟨fV⟩⟩ := exists_glue adjU adjV adjV'
+  obtain ⟨R₀, ⟨fU⟩, ⟨fV⟩⟩ := CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV'
     (fun A' => baseChangeIso W.ι iU V.ι iV hsq A')
     (fun Q' => baseChangeIso V.ι iV W.ι iU hsq.flip Q') (A ⊞ A⟦(1 : ℤ)⟧) c φ₀
   let x : (derivedRestrict W.ι).obj R₀ ⟶ (derivedRestrict W.ι).obj E := fU.hom ≫ biprod.fst ≫ a
@@ -162,7 +164,7 @@ theorem exists_isPerfect_glueing {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V
       (show RingedSpace.IsPerfect (X := V.toScheme.toRingedSpace) _ from hR₀V).isPseudoCoherent⟩
   let K₂ : Stacks.Duality.quasiCoherentDerivedCategory V.toScheme :=
     ⟨(derivedRestrict V.ι).obj C₂, hC₂V⟩
-  have : IsCompactObject.{u} c₀ :=
+  have : CategoryTheory.IsCompactObject.{u} c₀ :=
     Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect _ c₀ hR₀V
   have hK₂ : IsZero ((Stacks.Duality.OpenImmersion.restrictedDerivedRestrict iV).obj K₂) :=
     CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
@@ -227,3 +229,4 @@ theorem exists_isPerfect_glueing {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

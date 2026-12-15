@@ -34,17 +34,19 @@ quasi-coherent modules are.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 variable (W : AlgebraicSpaces B S hS) (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
@@ -53,15 +55,15 @@ variable (W : AlgebraicSpaces B S hS) (F : SheafOfModules.{u} (structureRingShea
 topology of its small étale site, is quasi-coherence of the same module read as an `𝒪_W`-module on
 the small étale ringed site; the two topologies are the same by definition. -/
 theorem isQuasicoherentOnSite_modules_iff (M : SheafOfModules.{u} (structureRingSheaf B S hS W)) :
-    M.IsQuasicoherentOnSite ↔ (M : Modules.{u, u} B S hS W.obj W.property).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite (M : Modules.{u, u} B S hS W.obj W.property)) :=
   Iff.rfl
 
 /-- **The tensor powers of a quasi-coherent module on an algebraic space are quasi-coherent.** -/
-theorem isQuasicoherentOnSite_tensorPower (hF : F.IsQuasicoherentOnSite) (n : ℕ) :
-    (SheafOfModules.tensorPower (SmallEtale.topology B S hS W.obj)
-      (Osharp := (smallEtaleRingedSite B S hS W.obj W.property).O) F n).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_tensorPower (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.tensorPower (SmallEtale.topology B S hS W.obj)
+      (Osharp := (smallEtaleRingedSite B S hS W.obj W.property).O) F n)) := by
   obtain _ | n := n
-  · exact SheafOfModules.isQuasicoherentOnSite_unit _
+  · exact Root.SheafOfModules.isQuasicoherentOnSite_unit _
   induction n with
   | zero => exact hF
   | succ n ih =>
@@ -77,8 +79,8 @@ theorem isQuasicoherentOnSite_tensorPower (hF : F.IsQuasicoherentOnSite) (n : �
 coproduct is used. -/
 theorem isQuasicoherentOnSite_sigma {ι : Type} [Finite ι] (M : ι →
     Modules.{u, u} B S hS W.obj W.property)
-    (h : ∀ i, (M i).IsQuasicoherentOnSite) (inst : HasCoproduct M) :
-    (@sigmaObj _ _ _ M inst).IsQuasicoherentOnSite :=
+    (h : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M i))) (inst : HasCoproduct M) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (@sigmaObj _ _ _ M inst)) :=
   let : Abelian (Modules.{u, u} B S hS W.obj W.property) :=
     @SheafOfModules.instAbelian _ _ _ _ (smallEtaleRingedSite_hasSheafify B S hS W.obj W.property)
       (smallEtaleRingedSite_wEqualsLocallyBijective B S hS W.obj W.property)
@@ -93,8 +95,8 @@ theorem isQuasicoherentOnSite_sigma {ι : Type} [Finite ι] (M : ι →
 quasi-coherent**, in non-negative degrees: the piece of degree `n` is the cokernel of the
 sheafified slot-wise relator map `⊕_{p < n - 1} Tⁿ(ℱ) ⟶ Tⁿ(ℱ)`
 (`SheafOfModules.symmetricPowerCokernelIso`). -/
-theorem isQuasicoherentOnSite_symmetricAlgebra_piece_natCast (hF : F.IsQuasicoherentOnSite)
-    (k : ℕ) : ((symmetricAlgebra B S hS W F).piece (k : ℤ)).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_symmetricAlgebra_piece_natCast (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (k : ℕ) : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece (k : ℤ))) := by
   let J := SmallEtale.topology B S hS W.obj
   let A := SheafOfModules.sheafifiedAlgebras J
     (Osharp := (smallEtaleRingedSite B S hS W.obj W.property).O) F
@@ -112,11 +114,12 @@ theorem isQuasicoherentOnSite_symmetricAlgebra_piece_natCast (hF : F.IsQuasicohe
 /-- **Every piece of the symmetric algebra of a quasi-coherent module on an algebraic space is
 quasi-coherent**, in every integer degree; the negative pieces vanish. -/
 theorem isQuasicoherentOnSite_symmetricAlgebra_piece_of_isQuasicoherentOnSite
-    (hF : F.IsQuasicoherentOnSite) (n : ℤ) :
-    ((symmetricAlgebra B S hS W F).piece n).IsQuasicoherentOnSite :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (n : ℤ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece n)) :=
   isQuasicoherentOnSite_symmetricAlgebra_piece B S hS W F
     (isQuasicoherentOnSite_symmetricAlgebra_piece_natCast B S hS W F hF) n
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

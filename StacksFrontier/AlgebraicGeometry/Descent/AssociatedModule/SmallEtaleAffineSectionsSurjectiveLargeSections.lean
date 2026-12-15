@@ -29,13 +29,15 @@ in the same way as the closure properties of quasi-coherence.
 * [Stacks Project, Tag 03F8](https://stacks.math.columbia.edu/tag/03F8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe m u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Surjectivity on the sections over the objects of a class, of the right-hand map of a short
 exact sequence of modules whose left term is quasi-coherent, at the module universe
@@ -43,7 +45,7 @@ exact sequence of modules whose left term is quasi-coherent, at the module unive
 abbrev SurjectiveOnSectionsFreeModuleUniverse {C : Type (u + 1)} [Category.{u} C]
     {J : GrothendieckTopology C} (R : Sheaf J RingCat.{u}) (aff : C → Prop) : Prop :=
   ∀ T : ShortComplex (SheafOfModules.{max (u + 1) m} R), T.ShortExact →
-    T.X₁.IsQuasicoherentOnSite → ∀ W : C, aff W → Function.Surjective (T.g.val.app (op W))
+    (SheafOfModules.IsQuasicoherentOnSite T.X₁) → ∀ W : C, aff W → Function.Surjective (T.g.val.app (op W))
 
 /-- The surjectivity only depends on the underlying presheaf of rings and on the topology, which
 may be given by two propositionally equal terms. -/
@@ -73,7 +75,7 @@ theorem surjective_app_of_iso {C : Type*} [Category* C] {R : Cᵒᵖ ⥤ RingCat
 
 /-- **The surjectivity on the small étale site of a represented scheme.** -/
 theorem surjectiveOnSectionsFreeModuleUniverse_represented (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
     SurjectiveOnSectionsFreeModuleUniverse.{m} (Space.representedSchemeStructureSheaf B S hS U)
       (fun W => AlgebraicGeometry.IsAffine ((toScheme _ _ _).obj W)) := by
   intro T hT h₁ W hW
@@ -84,14 +86,14 @@ theorem surjectiveOnSectionsFreeModuleUniverse_represented (B : BigFppfSite.{u})
   have : Φ.functor.IsLeftAdjoint := Φ.toAdjunction.isLeftAdjoint
   have : Φ.functor.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint _
   let T' := T.map Φ.functor
-  have h₁' : T'.X₁.IsQuasicoherentOnSite :=
+  have h₁' : (SheafOfModules.IsQuasicoherentOnSite T'.X₁) :=
     (Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_transport_iff.{u + 1, u, u, u, m}
       e (Space.representedSchemeStructureSheaf B S hS U) T.X₁).2 h₁
   let c := e.counitIso.app W
   have hW' : AlgebraicGeometry.IsAffine ((Space.SmallEtale.toOver B S hS (yoneda.obj U) ⋙
       BigFppfOver.toScheme B S hS).obj (e.inverse.obj W)) :=
     have hc : IsIso ((toScheme _ _ _).map c.hom) := Functor.map_isIso _ _
-    @IsAffine.of_isIso _ _ ((toScheme _ _ _).map c.hom) hc hW
+    @AlgebraicGeometry.IsAffine.of_isIso _ _ ((toScheme _ _ _).map c.hom) hc hW
   exact surjective_app_of_iso T.g.val c
     (Space.surjective_g_val_app_of_shortExact_of_isQuasicoherentOnSite.{m, u} B S hS
       (yoneda.obj U) (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) T'
@@ -102,20 +104,20 @@ module universe `max (u + 1) m`.** For a short exact sequence `0 ⟶ 𝓕₁ ⟶
 the small étale site of a scheme with `𝓕₁` quasi-coherent, `𝓕₂(W) ⟶ 𝓕₃(W)` is surjective for every
 object `W` with affine underlying scheme. -/
 theorem surjective_val_app_of_shortExact_freeModuleUniverse (B : BigFppfSite.{u})
-    (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : Scheme.{u}) (hT : E.Contains T)
+    (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T)
     (Tc : ShortComplex (SheafOfModules.{max (u + 1) m} (structureSheaf E T hT)))
-    (hTc : Tc.ShortExact) (h₁ : Tc.X₁.IsQuasicoherentOnSite) (W : SmallEtale E T hT)
+    (hTc : Tc.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite Tc.X₁)) (W : SmallEtale E T hT)
     (hW : AlgebraicGeometry.IsAffine ((toScheme E T hT).obj W)) :
     Function.Surjective (Tc.g.val.app (op W)) := by
   have hT' : B.Contains T := lt_of_lt_of_eq hT h
   have key := surjectiveOnSectionsFreeModuleUniverse_represented.{m} B T hT'
     (Over.mk (𝟙 (B.obj hT')))
-  have hE : topology E T hT = (((Scheme.etalePrecoverage.comap E.inclusion).comap
+  have hE : topology E T hT = (((AlgebraicGeometry.Scheme.etalePrecoverage.comap E.inclusion).comap
       (Over.forget (E.obj T hT))).comap (inclusion E T hT)).toGrothendieck := by
     rw [topology, smallEtale_precoverage_eq_comap E ⟨T, hT⟩,
       bigEtaleOver_precoverage_eq_comap E T hT, bigEtalePrecoverage_eq_comap E]
   have hE' : topology (associatedBigEtaleSite B) T hT' =
-      (((Scheme.etalePrecoverage.comap (associatedBigEtaleSite B).inclusion).comap
+      (((AlgebraicGeometry.Scheme.etalePrecoverage.comap (associatedBigEtaleSite B).inclusion).comap
         (Over.forget ((associatedBigEtaleSite B).obj T hT'))).comap
           (inclusion (associatedBigEtaleSite B) T hT')).toGrothendieck := by
     rw [topology, smallEtale_precoverage_eq_comap (associatedBigEtaleSite B) ⟨T, hT'⟩,
@@ -131,3 +133,4 @@ theorem surjective_val_app_of_shortExact_freeModuleUniverse (B : BigFppfSite.{u}
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

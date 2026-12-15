@@ -87,16 +87,18 @@ here do not apply verbatim to `AlgebraicGeometry.Space.pushforwardStructureSheaf
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.RingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Flatness of the structure sheaf is flatness of the morphism -/
 
@@ -200,7 +202,7 @@ Quasi-coherence of `i_*𝒪_Z` is the hypothesis of Stacks 05VU on the ambient s
 itself it is automatic. -/
 theorem isFlat_comp_of_isFlatOver_chartDirectImage (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (g : X ⟶ T)
-    [(chartDirectImage B S hS i hi (structureSheafModule B S hS Z)).IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi (structureSheafModule B S hS Z)))]
     (h : IsFlatOver B S hS X.property g.hom
       (chartDirectImage B S hS i hi (structureSheafModule B S hS Z))) :
     IsFlat B S hS (i ≫ g).hom := by
@@ -226,7 +228,7 @@ Quasi-coherence of `i_*𝒪_Z` is the hypothesis of Stacks 07TZ on the ambient s
 itself it is automatic. -/
 theorem range_subset_supportOfSheaf_chartDirectImage_structureSheafModule (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom)
-    [(chartDirectImage B S hS i hi (structureSheafModule B S hS Z)).IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi (structureSheafModule B S hS Z)))] :
     Set.range (pointsMap B S hS Z.obj i.hom) ⊆
       supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
         (chartDirectImage B S hS i hi (structureSheafModule B S hS Z))) := by
@@ -243,7 +245,7 @@ restatement of
 the shape of `AlgebraicGeometry.Space.supportOfSheaf_chartDirectImage_inter_range`. -/
 theorem supportOfSheaf_chartDirectImage_structureSheafModule_inter_range (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom)
-    [(chartDirectImage B S hS i hi (structureSheafModule B S hS Z)).IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi (structureSheafModule B S hS Z)))] :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
           (chartDirectImage B S hS i hi (structureSheafModule B S hS Z))) ∩
         Set.range (pointsMap B S hS Z.obj i.hom) =
@@ -256,3 +258,4 @@ end DirectImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

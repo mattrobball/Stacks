@@ -60,19 +60,21 @@ derived pullback of Stacks 06YY is stated for.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section LiftedHom
 
@@ -114,7 +116,7 @@ theorem smallEtaleRingedToposHomULift_fSharpInverseImage :
 at the two universes, an isomorphism of the base rings. -/
 noncomputable def smallEtaleRingedToposHomULift_cotangentComplexIso :
     (smallEtaleRingedToposHomULift f).cotangentComplex ≅ cotangentComplex B S hS f :=
-  Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS X.obj)
+  CategoryTheory.Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS X.obj)
       (a := (smallEtaleInverseImageRingULiftIso f).inv.app (smallEtaleRingedTopos B S hS Y).O)
       (b := 𝟙 _)
       (by rw [smallEtaleRingedToposHomULift_fSharpInverseImage, Category.comp_id]; rfl) ≪≫
@@ -169,7 +171,7 @@ noncomputable def compCotangentComplexULiftIso :
     ((smallEtaleRingedToposHomULift f).comp (smallEtaleRingedToposHomULift p)).cotangentComplex ≅
       cotangentComplex B S hS (p ≫ f) :=
   RingedToposHom.compCotangentComplexIso.{u, u + 1, u, u, u + 1} _ _ ≪≫
-    Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS W.obj)
       (a := (towerBaseULiftIso p f).hom) (b := 𝟙 _)
       (by
         refine (Category.comp_id _).trans ?_
@@ -256,7 +258,7 @@ of flat modules, so `Lp^*` is computed on it degreewise (Stacks 06YY), and the d
 pullback is that base change by Stacks 08SV. -/
 noncomputable def derivedPullbackCotangentComplexIso :
     (derivedPullbackULift p).obj (cotangentComplexDerived B S hS f) ≅
-      DerivedCategory.Q.obj (Sheaf.baseChangedCotangentComplex.{u + 1, u, u}
+      DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u + 1, u, u}
         (SmallEtale.topology B S hS W.obj)
         (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
           (smallEtaleRingedToposHomULift f) (smallEtaleRingedToposHomULift p))
@@ -271,3 +273,4 @@ end Transitivity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

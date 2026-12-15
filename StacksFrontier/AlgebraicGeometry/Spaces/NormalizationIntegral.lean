@@ -63,17 +63,19 @@ no data assumed; that combination is
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace NormalizationData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 07U4, part (1): integrality.** The normalization morphism of an algebraic space
 over `S` equipped with normalization data is an integral morphism of algebraic spaces.
@@ -121,3 +123,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

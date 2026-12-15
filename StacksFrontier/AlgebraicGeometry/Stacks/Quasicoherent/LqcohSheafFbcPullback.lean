@@ -72,13 +72,15 @@ it is a prerequisite of **Stacks 0771** part (3).
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] {b : C ⥤ D}
   {R : Cᵒᵖ ⥤ RingCat.{u}} {R' : Dᵒᵖ ⥤ RingCat.{u}}
@@ -88,11 +90,11 @@ underlying presheaves. -/
 private theorem toPresheaf_square_iff {σ : R ⟶ b.op ⋙ R'}
     {M₁ M₂ : PresheafOfModules.{m} R} {N₁ N₂ : PresheafOfModules.{m} R'}
     (e : M₁ ⟶ M₂) (e' : N₁ ⟶ N₂)
-    (d₁ : M₁ ⟶ (pushforward.{m} σ).obj N₁) (d₂ : M₂ ⟶ (pushforward.{m} σ).obj N₂) :
-    (toPresheaf R).map e ≫ (toPresheaf R).map d₂ =
-      (toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((toPresheaf R').map e') ↔
-    e ≫ d₂ = d₁ ≫ (pushforward σ).map e' := by
-  rw [← (toPresheaf R).map_injective.eq_iff, Functor.map_comp, Functor.map_comp]
+    (d₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward.{m} σ).obj N₁) (d₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward.{m} σ).obj N₂) :
+    (_root_.PresheafOfModules.toPresheaf R).map e ≫ (_root_.PresheafOfModules.toPresheaf R).map d₂ =
+      (_root_.PresheafOfModules.toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((_root_.PresheafOfModules.toPresheaf R').map e') ↔
+    e ≫ d₂ = d₁ ≫ (_root_.PresheafOfModules.pushforward σ).map e' := by
+  rw [← (_root_.PresheafOfModules.toPresheaf R).map_injective.eq_iff, Functor.map_comp, Functor.map_comp]
   rfl
 
 /-- Let `d₁ : M₁ ⟶ b_* N₁` and `d₂ : M₂ ⟶ b_* N₂` be maps of presheaves of modules into direct
@@ -101,33 +103,33 @@ images along equal maps of rings `σ = σ'`, which correspond under isomorphisms
 locally surjective, so is the mate `b^* M₁ ⟶ N₁` of `d₁`. -/
 theorem isLocallyBijective_homEquiv_symm_of_comm (J : GrothendieckTopology D)
     {σ σ' : R ⟶ b.op ⋙ R'} (hσ : σ = σ')
-    [(pushforward.{m} (F := b) σ).IsRightAdjoint] [(pushforward.{m} (F := b) σ').IsRightAdjoint]
+    [(_root_.PresheafOfModules.pushforward.{m} (F := b) σ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{m} (F := b) σ').IsRightAdjoint]
     {M₁ M₂ : PresheafOfModules.{m} R} {N₁ N₂ : PresheafOfModules.{m} R'}
     (e : M₁ ≅ M₂) (e' : N₁ ≅ N₂)
-    (d₁ : M₁ ⟶ (pushforward σ).obj N₁) (d₂ : M₂ ⟶ (pushforward σ').obj N₂)
-    (hsq : (toPresheaf R).map e.hom ≫ (toPresheaf R).map d₂ =
-      (toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((toPresheaf R').map e'.hom))
+    (d₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward σ).obj N₁) (d₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward σ').obj N₂)
+    (hsq : (_root_.PresheafOfModules.toPresheaf R).map e.hom ≫ (_root_.PresheafOfModules.toPresheaf R).map d₂ =
+      (_root_.PresheafOfModules.toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((_root_.PresheafOfModules.toPresheaf R').map e'.hom))
     (h₂ : Presheaf.IsLocallyInjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂)) ∧
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂)) ∧
       Presheaf.IsLocallySurjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂))) :
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂))) :
     Presheaf.IsLocallyInjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) ∧
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) ∧
       Presheaf.IsLocallySurjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) := by
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) := by
   subst hσ
-  let adj := pullbackPushforwardAdjunction.{m} (F := b) σ
+  let adj := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} (F := b) σ
   have hsq' := (toPresheaf_square_iff e.hom e'.hom d₁ d₂).1 hsq
-  have hmate : (pullback σ).map e.hom ≫ (adj.homEquiv _ _).symm d₂ =
+  have hmate : (_root_.PresheafOfModules.pullback σ).map e.hom ≫ (adj.homEquiv _ _).symm d₂ =
       (adj.homEquiv _ _).symm d₁ ≫ e'.hom := by
     apply adj.homEquiv _ _ |>.injective
     rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_right, Equiv.apply_symm_apply,
       Equiv.apply_symm_apply, hsq']
   have hc₁ : (adj.homEquiv _ _).symm d₁ =
-      (pullback σ).map e.hom ≫ (adj.homEquiv _ _).symm d₂ ≫ e'.inv := by
+      (_root_.PresheafOfModules.pullback σ).map e.hom ≫ (adj.homEquiv _ _).symm d₂ ≫ e'.inv := by
     rw [← Category.assoc, hmate, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  change Presheaf.IsLocallyInjective J ((toPresheaf R').map ((adj.homEquiv _ _).symm d₁)) ∧
-    Presheaf.IsLocallySurjective J ((toPresheaf R').map ((adj.homEquiv _ _).symm d₁))
+  change Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R').map ((adj.homEquiv _ _).symm d₁)) ∧
+    Presheaf.IsLocallySurjective J ((_root_.PresheafOfModules.toPresheaf R').map ((adj.homEquiv _ _).symm d₁))
   rw [hc₁]
   obtain ⟨h₂i, h₂s⟩ := h₂
   simp only [Functor.map_comp]
@@ -137,25 +139,25 @@ theorem isLocallyBijective_homEquiv_symm_of_comm (J : GrothendieckTopology D)
 `d₁` is a local isomorphism if and only if the mate of `d₂` is. -/
 theorem isLocallyBijective_homEquiv_symm_iff_of_comm (J : GrothendieckTopology D)
     {σ σ' : R ⟶ b.op ⋙ R'} (hσ : σ = σ')
-    [(pushforward.{m} (F := b) σ).IsRightAdjoint] [(pushforward.{m} (F := b) σ').IsRightAdjoint]
+    [(_root_.PresheafOfModules.pushforward.{m} (F := b) σ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{m} (F := b) σ').IsRightAdjoint]
     {M₁ M₂ : PresheafOfModules.{m} R} {N₁ N₂ : PresheafOfModules.{m} R'}
     (e : M₁ ≅ M₂) (e' : N₁ ≅ N₂)
-    (d₁ : M₁ ⟶ (pushforward σ).obj N₁) (d₂ : M₂ ⟶ (pushforward σ').obj N₂)
-    (hsq : (toPresheaf R).map e.hom ≫ (toPresheaf R).map d₂ =
-      (toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((toPresheaf R').map e'.hom)) :
+    (d₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward σ).obj N₁) (d₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward σ').obj N₂)
+    (hsq : (_root_.PresheafOfModules.toPresheaf R).map e.hom ≫ (_root_.PresheafOfModules.toPresheaf R).map d₂ =
+      (_root_.PresheafOfModules.toPresheaf R).map d₁ ≫ Functor.whiskerLeft b.op ((_root_.PresheafOfModules.toPresheaf R').map e'.hom)) :
     (Presheaf.IsLocallyInjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) ∧
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁)) ∧
       Presheaf.IsLocallySurjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁))) ↔
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ).homEquiv _ _).symm d₁))) ↔
     (Presheaf.IsLocallyInjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂)) ∧
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂)) ∧
       Presheaf.IsLocallySurjective J
-        ((toPresheaf R').map (((pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂))) := by
+        ((_root_.PresheafOfModules.toPresheaf R').map (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} σ').homEquiv _ _).symm d₂))) := by
   refine ⟨fun h₁ => isLocallyBijective_homEquiv_symm_of_comm J hσ.symm e.symm e'.symm d₂ d₁ ?_ h₁,
     isLocallyBijective_homEquiv_symm_of_comm J hσ e e' d₁ d₂ hsq⟩
   subst hσ
   have hsq' := (toPresheaf_square_iff e.hom e'.hom d₁ d₂).1 hsq
-  have k : e.inv ≫ d₁ = d₂ ≫ (pushforward σ).map e'.inv := by
+  have k : e.inv ≫ d₁ = d₂ ≫ (_root_.PresheafOfModules.pushforward σ).map e'.inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, hsq', Category.assoc, ← Functor.map_comp,
       Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.comp_id]
   exact (toPresheaf_square_iff e.inv e'.inv d₂ d₁).2 k
@@ -171,8 +173,8 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 structure functor `f ⋙ q`, is the one below `f ψ` for `q`: both are the canonical map of the
 morphism of schemes below the arrow. -/
 theorem smallEtaleStructureComparison_comp {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
-    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids) {z z' : 𝒳} (ψ : z ⟶ z')
+    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) {z z' : 𝒳} (ψ : z ⟶ z')
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     smallEtaleStructureComparison B E h S hS (f ⋙ q) hp ψ τ hτ =
       smallEtaleStructureComparison B E h S hS q hq (f.map ψ) τ hτ := by
@@ -190,8 +192,8 @@ This is the module form of
 sections. -/
 theorem moduleInverseImageIso_hom_comp_pushforwardComparison
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
-    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hf : (f ⋙ q).IsFibredOneMorphism q f)
+    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
     (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hG : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
@@ -243,8 +245,8 @@ sheaf of modules `G` on `𝒴`. This is the identification behind **Stacks 0764 
 usable in both directions. -/
 theorem isLocallyBijective_pullbackComparison_modulePresheafPullback_iff
     [UnivLE.{u, m}] {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
-    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids)
+    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hGsh : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
@@ -271,7 +273,7 @@ theorem isLocallyBijective_pullbackComparison_modulePresheafPullback_iff
         ((PresheafOfModules.toPresheaf _).map
           (restrictModulePullbackComparisonUnivLE B E h S hS q hq (f.map ψ) (etaleTopology B)
             (etaleTopology_le_topology B) G))) := by
-  have hf : (f ⋙ q).IsFibredOneMorphism q f := hq.isFibredOneMorphism rfl
+  have hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f) := hq.isFibredOneMorphism rfl
   have : (PresheafOfModules.pushforward.{m}
       (F := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS (f ⋙ q) ψ))
       (smallEtaleStructureComparison B E h S hS q hq (f.map ψ) (etaleTopology B)
@@ -299,8 +301,8 @@ The comparison map of `f^{-1}G` at an arrow `ψ` is identified with that of `G` 
 source by way of **Stacks 075D**; see the implementation notes of this file. -/
 theorem hasSheafFlatBaseChangeProperty_modulePresheafPullback [UnivLE.{u, m}]
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
-    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids)
+    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hGsh : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
@@ -320,8 +322,8 @@ property by **Stacks 0764 (1)**
 (`AlgebraicGeometry.Stack.hasSheafFlatBaseChangeProperty_modulePresheafPullback`). -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePresheafPullback [UnivLE.{u, m}]
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
-    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids)
+    [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hG : IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS q hq G) :
@@ -335,8 +337,8 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePresheafPullback [Un
 `τ` below the fppf one, preserves membership in `LQCoh^fbc`. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePullback [UnivLE.{u, m}]
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (G : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq τ hτ))
     (hG : IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS q hq G.val) :
@@ -352,7 +354,7 @@ sheaves of modules along the identification of the structure sheaf of the source
 restriction of that of the target, and any two such identifications agree. -/
 theorem moduleInverseImage_eq_modulePullback {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'}
     [Category.{w'} 𝒴] (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (τ : SiteKind) :
     Stacks.RelativeCech.moduleInverseImage.{u, v, v', w, w', m} B S hS p q hp hq f hf τ =
       modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf (B.baseTopology τ)
@@ -380,7 +382,7 @@ theorem lqcohSheafFbcEtaleModules_stackModuleInverseImage (F : StackModules B S 
   dsimp only [stackModuleInverseImage, lqcohSheafFbcEtaleModules]
   rw [moduleInverseImage_eq_modulePullback]
   exact isLocallyQuasicoherentWithSheafFlatBaseChange_modulePullback B E h S hS 𝒳.val.val.p
-    𝒴.val.val.p _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _ F hF
+    𝒴.val.val.p _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _ F hF
 
 /-- **Stacks 0771, part (3)**, on `Mod(𝒪_𝒳)`: the inverse image along a 1-morphism of algebraic
 stacks of the fppf sites carries `LQCoh^fbc(𝒪_𝒴)` into `LQCoh^fbc(𝒪_𝒳)`. -/
@@ -392,7 +394,7 @@ theorem lqcohSheafFbcFppfModules_fppfModulesPullback (F : fppfModules B S hS �
     (hF : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴 F) :
     lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 ((fppfModulesPullback B S hS f).obj F) :=
   isLocallyQuasicoherentWithSheafFlatBaseChange_modulePullback B E h S hS 𝒳.val.val.p
-    𝒴.val.val.p _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _ F hF
+    𝒴.val.val.p _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _ F hF
 
 /-- **Stacks 0771, part (3)**, the functor
 `f^* : LQCoh^fbc(𝒪_𝒴) ⥤ LQCoh^fbc(𝒪_𝒳)` on the étale sites, induced by
@@ -435,3 +437,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

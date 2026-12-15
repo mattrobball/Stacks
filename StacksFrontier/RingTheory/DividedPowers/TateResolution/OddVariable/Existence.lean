@@ -36,6 +36,7 @@ operations satisfy the divided power axioms and deduces existence and uniqueness
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
@@ -704,3 +705,4 @@ public theorem oddVariableDividedPowerStructure_dpow
 end OddDividedPowers
 
 end DividedPowers.TateResolution
+end Stacks

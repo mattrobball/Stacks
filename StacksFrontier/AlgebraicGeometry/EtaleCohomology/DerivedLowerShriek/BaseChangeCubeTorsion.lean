@@ -45,7 +45,7 @@ variable (Λ : Type) [Ring Λ]
 
 /-- The comparison of `Rf_!` along the identity of a compactification is the identity. -/
 lemma derivedLowerShriekHomIso_id {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekHomIso Λ (𝟙 j) = Iso.refl _ := by
   have h := congrArg Iso.hom (derivedLowerShriekHomIso_comp Λ (𝟙 j) (𝟙 j))
   rw [Category.comp_id, Iso.trans_hom] at h
@@ -59,14 +59,14 @@ lemma derivedLowerShriekHomIso_id {X Y : Scheme.{u}} {f : X ⟶ Y}
 /-- The canonical comparison of `Rf_!` for a compactification with itself is the identity. -/
 lemma derivedLowerShriekCompactificationIso_self {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekCompactificationIso f j j Λ = Iso.refl _ := by
   rw [derivedLowerShriekCompactificationIso_of_hom f Λ (𝟙 j), derivedLowerShriekHomIso_id]
 
 /-- The canonical comparisons of `Rf_!` for two compactifications are inverse to each other. -/
 lemma derivedLowerShriekCompactificationIso_symm {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] (j k : CompactificationOf (Over.mk f)) :
+    [QuasiCompact f] (j k : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekCompactificationIso f j k Λ).symm =
       derivedLowerShriekCompactificationIso f k j Λ := by
   have h := derivedLowerShriekCompactificationIso_trans f Λ j k j
@@ -82,8 +82,8 @@ variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} 
 /-- On `D⁺_tors`, the base change map of a cube of compactifications is the base change map through
 the base change of the compactification, followed by the canonical comparison of the two
 compactifications of `f'`. -/
-theorem derivedLowerShriekBaseChangeCube_app_eq (j : CompactificationOf (Over.mk f))
-    (j' : CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
+theorem derivedLowerShriekBaseChangeCube_app_eq (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
     (hc : IsPullback g' j'.immersion j.immersion φ) (w : j'.toBase ≫ g = φ ≫ j.toBase)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (hK : isTorsionPlus.{u, 0} Λ X K) :
     (derivedLowerShriekBaseChangeCube Λ j j' φ hc w).app K =
@@ -91,10 +91,10 @@ theorem derivedLowerShriekBaseChangeCube_app_eq (j : CompactificationOf (Over.mk
         (derivedLowerShriekCompactificationIso f' (j.baseChange sq) j' Λ).hom.app
           ⟨(etaleModuleDerivedInverseImagePlus.{u, 0} Λ g').obj K,
             isTorsionPlus_etaleModuleDerivedInverseImagePlus_obj Λ g' K hK⟩ := by
-  let κ := CompactificationOf.toBaseChange sq j j' φ hc.w.symm w
+  let κ := AlgebraicGeometry.CompactificationOf.toBaseChange sq j j' φ hc.w.symm w
   have N := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ (𝟙 j) κ φ
     (pullback.fst j.toBase g) hc (j.isPullback_baseChange sq)
-    ((CompactificationOf.toBaseChange_map_fst sq j j' φ hc.w.symm w).trans
+    ((AlgebraicGeometry.CompactificationOf.toBaseChange_map_fst sq j j' φ hc.w.symm w).trans
       (Category.comp_id _).symm) w pullback.condition.symm) K
   have h1 : (derivedLowerShriekHom Λ (𝟙 j)).app K = 𝟙 _ := by
     simpa using congrArg (fun e ↦ e.hom.app (⟨K, hK⟩ : (isTorsionPlus.{u, 0} Λ X).FullSubcategory))
@@ -109,17 +109,17 @@ omit [CompactSpace Y'] [QuasiSeparatedSpace Y'] [IsSeparated f'] [LocallyOfFinit
   [QuasiCompact f'] in
 /-- The base change maps of two compactifications of `f` commute with the maps `Rf_!` induced by a
 morphism `ψ` of compactifications and by its base change. -/
-lemma derivedLowerShriekBaseChange_hom_app {j₁ j₂ : CompactificationOf (Over.mk f)}
+lemma derivedLowerShriekBaseChange_hom_app {j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)}
     (ψ : j₁ ⟶ j₂) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) :
     (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g).map ((derivedLowerShriekHom Λ ψ).app K) ≫
         (derivedLowerShriekBaseChange.{u, 0} Λ sq j₁).app K =
       (derivedLowerShriekBaseChange.{u, 0} Λ sq j₂).app K ≫
-        (derivedLowerShriekHom Λ (CompactificationOf.baseChangeHom sq ψ)).app
+        (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ)).app
           ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ g').obj K) := by
   have N := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ ψ
-    (CompactificationOf.baseChangeHom sq ψ) (pullback.fst j₁.toBase g) (pullback.fst j₂.toBase g)
+    (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ) (pullback.fst j₁.toBase g) (pullback.fst j₂.toBase g)
     (j₁.isPullback_baseChange sq) (j₂.isPullback_baseChange sq)
-    (CompactificationOf.baseChangeHom_map_fst sq ψ) pullback.condition.symm
+    (AlgebraicGeometry.CompactificationOf.baseChangeHom_map_fst sq ψ) pullback.condition.symm
     pullback.condition.symm) K
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at N
   exact N
@@ -129,7 +129,7 @@ lemma derivedLowerShriekBaseChange_hom_app {j₁ j₂ : CompactificationOf (Over
 for `f'`. -/
 theorem derivedLowerShriekBaseChange_compactificationIso [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j₁ j₂ : CompactificationOf (Over.mk f))
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (hK : isTorsionPlus.{u, 0} Λ X K) :
     (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g).map
         ((derivedLowerShriekCompactificationIso f j₁ j₂ Λ).hom.app ⟨K, hK⟩) ≫
@@ -146,9 +146,9 @@ theorem derivedLowerShriekBaseChange_compactificationIso [CompactSpace Y]
   have c1 := derivedLowerShriekCompactificationIso_of_hom f Λ ψ₁
   have c2 := derivedLowerShriekCompactificationIso_of_hom f Λ ψ₂
   have c1' :=
-    derivedLowerShriekCompactificationIso_of_hom f' Λ (CompactificationOf.baseChangeHom sq ψ₁)
+    derivedLowerShriekCompactificationIso_of_hom f' Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₁)
   have c2' :=
-    derivedLowerShriekCompactificationIso_of_hom f' Λ (CompactificationOf.baseChangeHom sq ψ₂)
+    derivedLowerShriekCompactificationIso_of_hom f' Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)
   rw [← derivedLowerShriekCompactificationIso_trans f Λ j₁ l j₂,
     ← derivedLowerShriekCompactificationIso_symm Λ f j₂ l,
     ← derivedLowerShriekCompactificationIso_trans f' Λ (j₁.baseChange sq) (l.baseChange sq)
@@ -161,7 +161,7 @@ theorem derivedLowerShriekBaseChange_compactificationIso [CompactSpace Y]
         ((derivedLowerShriekHomIso Λ ψ₂).inv.app ⟨K, hK⟩) ≫
         (derivedLowerShriekBaseChange.{u, 0} Λ sq j₂).app K =
       (derivedLowerShriekBaseChange.{u, 0} Λ sq l).app K ≫
-        (derivedLowerShriekHomIso Λ (CompactificationOf.baseChangeHom sq ψ₂)).inv.app
+        (derivedLowerShriekHomIso Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂)).inv.app
           ⟨(etaleModuleDerivedInverseImagePlus.{u, 0} Λ g').obj K,
             isTorsionPlus_etaleModuleDerivedInverseImagePlus_obj Λ g' K hK⟩ := by
     rw [← cancel_epi ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ g).map
@@ -169,7 +169,7 @@ theorem derivedLowerShriekBaseChange_compactificationIso [CompactSpace Y]
       Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
       derivedLowerShriekHomIso_hom_app, ← Category.assoc, e2, Category.assoc]
     have hi := Iso.hom_inv_id_app
-      (derivedLowerShriekHomIso Λ (CompactificationOf.baseChangeHom sq ψ₂))
+      (derivedLowerShriekHomIso Λ (AlgebraicGeometry.CompactificationOf.baseChangeHom sq ψ₂))
       ⟨(etaleModuleDerivedInverseImagePlus.{u, 0} Λ g').obj K,
         isTorsionPlus_etaleModuleDerivedInverseImagePlus_obj Λ g' K hK⟩
     rw [derivedLowerShriekHomIso_hom_app] at hi

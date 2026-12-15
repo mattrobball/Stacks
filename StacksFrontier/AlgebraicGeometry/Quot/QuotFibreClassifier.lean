@@ -30,15 +30,17 @@ attached to a morphism of test schemes gives the projection of the pulled-back q
   schemes is the projection onto the pulled-back quotient.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₀ : Type*} {D₁ : Type*} {D₂ : Type*} [Category* C] [Category* D₀]
   [Category* D₁] [Category* D₂]
@@ -49,16 +51,16 @@ factoring through `τ : L ≅ L₁ ⋙ L₂` conjugates by `τ`. -/
 theorem conj_pull_of_eq_compWhisker {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L₁ : D₀ ⥤ D₁}
     {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂} (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L)
     (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm) (X : C) {G : D₀} {M₁ : D₁} {M₂ : D₂}
+    (hfac : c = (c₂ ≪≫ Functor.isoWhiskerRight c₁ L₂ ≪≫ Functor.associator P₀ L₁ L₂) ≪≫
+      (Functor.isoWhiskerLeft P₀ τ).symm) (X : C) {G : D₀} {M₁ : D₁} {M₂ : D₂}
     (ψ : L₁.obj G ≅ M₁) (α : L₂.obj M₁ ≅ M₂) (v : P₁.obj X ⟶ M₁) :
     c.inv.app X ≫ (c₂.hom.app X ≫ L₂.map v ≫ α.hom) ≫
         (τ.app G ≪≫ L₂.mapIso ψ ≪≫ α).inv =
       τ.hom.app (P₀.obj X) ≫ L₂.map (c₁.inv.app X ≫ v ≫ ψ.inv) ≫ τ.inv.app G := by
   subst hfac
-  simp only [Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app, isoWhiskerLeft_hom,
-    whiskerLeft_app, associator_inv_app, isoWhiskerRight_inv, whiskerRight_app,
-    Iso.app_inv, mapIso_inv, Category.assoc, Category.id_comp, Functor.map_comp,
+  simp only [Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
+    Functor.whiskerLeft_app, Functor.associator_inv_app, Functor.isoWhiskerRight_inv, Functor.whiskerRight_app,
+    Iso.app_inv, Functor.mapIso_inv, Category.assoc, Category.id_comp, Functor.map_comp,
     Iso.hom_inv_id_assoc, Iso.inv_hom_id_app_assoc]
 
 /-- The characterization of a conjugated homomorphism through comparisons, for abstract
@@ -81,8 +83,9 @@ theorem conj_char_of_formulas {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **The pullback of a map `F_T ⟶ 𝒢` along a morphism `h : T' ⟶ T` of test schemes and a
 comparison `α : (X_h)^* 𝒢 ⟶ 𝒢'`**: `F_{T'} ≅ (X_h)^* F_T ⟶ (X_h)^* 𝒢 ⟶ 𝒢'`. -/
@@ -125,11 +128,11 @@ theorem pullMapOf_comp_of_factorization {T₂ T₁ T₀ : SchemesOver D.Y} (h : 
     (α : (modulePullback B S hS (D.relativeMap h)).obj M₁ ⟶ M₂)
     (β : (modulePullback B S hS (D.relativeMap k)).obj M₀ ⟶ M₁)
     (v : D.baseChangeModule T₀ ⟶ M₀) :
-    D.pullMapOf (h ≫ k) (Functor.fibreComp τ α β) v =
+    D.pullMapOf (h ≫ k) (CategoryTheory.Functor.fibreComp τ α β) v =
       D.pullMapOf h α (D.pullMapOf k β v) := by
   have hn := D.comparison_inv_naturality h k τ v
-  have hc := Functor.hom_app_of_eq_compWhisker _ _ _ τ hτ D.F
-  rw [pullMapOf_def, pullMapOf_def, pullMapOf_def, hc, Functor.fibreComp]
+  have hc := CategoryTheory.Functor.hom_app_of_eq_compWhisker _ _ _ τ hτ D.F
+  rw [pullMapOf_def, pullMapOf_def, pullMapOf_def, hc, CategoryTheory.Functor.fibreComp]
   simp only [Functor.map_comp, Category.assoc]
   rw [← reassoc_of% hn]
   simp only [Iso.inv_hom_id_app_assoc]
@@ -143,7 +146,7 @@ theorem pullMapOf_comp {T₂ T₁ T₀ : SchemesOver D.Y} (h : T₂ ⟶ T₁) (k
     (α : (modulePullback B S hS (D.relativeMap h)).obj M₁ ⟶ M₂)
     (β : (modulePullback B S hS (D.relativeMap k)).obj M₀ ⟶ M₁)
     (v : D.baseChangeModule T₀ ⟶ M₀) :
-    D.pullMapOf (h ≫ k) (Functor.fibreComp
+    D.pullMapOf (h ≫ k) (CategoryTheory.Functor.fibreComp
         (D.toCoherentSituation.compComparison h k) α β) v =
       D.pullMapOf h α (D.pullMapOf k β v) :=
   D.pullMapOf_comp_of_factorization h k (D.toCoherentSituation.compComparison h k)
@@ -217,7 +220,7 @@ theorem homOfPullMap_pullMapOf_of_factorization {T₂ T₁ T₀ : SchemesOver D.
       τ.hom.app ((modulePullback B S hS (D.sourceProjection T₀)).obj D.F) ≫
         (modulePullback B S hS (D.relativeMap k)).map
           ((D.baseChangeComparison h).inv.app D.F ≫ v ≫ ψ.inv) ≫ τ.inv.app G :=
-  Functor.conj_pull_of_eq_compWhisker (D.baseChangeComparison h)
+  CategoryTheory.Functor.conj_pull_of_eq_compWhisker (D.baseChangeComparison h)
     (D.baseChangeComparison k) (D.baseChangeComparison (k ≫ h)) τ hτ D.F ψ α v
 
 /-- The module comparison of a morphism of `Coh_{X/B}`, as an isomorphism. -/
@@ -247,11 +250,11 @@ theorem pullMapOf_conj_comp {E' E A : CoherentObject D.toCoherentSituation}
         (CoherentHom.comp a e).fibre =
       (D.baseChangeComparison a.base).hom.app D.F ≫
         (modulePullback B S hS (D.relativeMap a.base)).map v ≫ a.fibre :=
-  Functor.conj_char_of_formulas (D.baseChangeComparison e.base)
+  CategoryTheory.Functor.conj_char_of_formulas (D.baseChangeComparison e.base)
     (D.baseChangeComparison a.base) (D.baseChangeComparison (a.base ≫ e.base))
     (D.toCoherentSituation.compComparison a.base e.base) D.F e.fibre a.fibre
     (CoherentHom.comp a e).fibre
-    (Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison e.base)
+    (CategoryTheory.Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison e.base)
       (D.baseChangeComparison a.base) (D.baseChangeComparison (a.base ≫ e.base))
       (D.toCoherentSituation.compComparison a.base e.base)
       (D.baseChangeComparison_comp_compComparison (modulePushforwardCoherence B S hS)
@@ -305,3 +308,4 @@ theorem homOfPullMap_comp_eq {E' E A : CoherentObject D.toCoherentSituation}
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

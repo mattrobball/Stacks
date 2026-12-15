@@ -72,9 +72,10 @@ This is the first part of
   site representing a quasi-compact algebraic space has compact underlying scheme.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
@@ -83,11 +84,11 @@ namespace AlgebraicGeometry.Space
 theorem size_le_of_surjective_flat_locallyOfFinitePresentation
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : Flat f) (hfp : LocallyOfFinitePresentation f) (hs : Surjective f) :
-    Y.size ≤ X.size := by
+    (AlgebraicGeometry.Scheme.size Y) ≤ (AlgebraicGeometry.Scheme.size X) := by
   let E : FppfCovering.{0} Y :=
     ⟨PUnit, fun _ ↦ X, fun _ ↦ f, fun _ ↦ hf, fun _ ↦ hfp,
       fun y ↦ by obtain ⟨x, hx⟩ := hs.surj y; exact ⟨PUnit.unit, x, hx⟩⟩
-  have hE : _root_.AlgebraicGeometry.IsFpqcCovering E.X E.f := by
+  have hE : AlgebraicGeometry.IsFpqcCovering E.X E.f := by
     refine ⟨E.flat, ?_⟩
     intro U hU
     obtain ⟨n, a, A, hA, hc⟩ := E.exists_finite_affineOpens_cover ⟨U, hU⟩
@@ -524,7 +525,7 @@ private theorem compact_fiberPower
 noncomputable def fiberPowerPair
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
-    (n : ℕ) (i j : Fin (n + 1)) : yoneda.obj (fiberPower f hf n).1 ⟶ pullback f f :=
+    (n : ℕ) (i j : Fin (n + 1)) : yoneda.obj (fiberPower f hf n).1 ⟶ Limits.pullback f f :=
   pullback.lift (yoneda.map (fiberPowerProjection f hf n i))
     (yoneda.map (fiberPowerProjection f hf n j))
     ((fiberPowerProjection_comp f hf n i).trans (fiberPowerProjection_comp f hf n j).symm)
@@ -762,3 +763,4 @@ theorem mapsTo_distinctFiberPowerLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

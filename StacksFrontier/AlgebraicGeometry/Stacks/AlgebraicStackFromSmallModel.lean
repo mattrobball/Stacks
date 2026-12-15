@@ -40,15 +40,17 @@ identification of an algebraic stack with large hom types.
 * [Stacks Project, Tag 075U](https://stacks.math.columbia.edu/tag/075U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
 
 /-- The based functor underlying
@@ -79,7 +81,7 @@ noncomputable def AlgebraicStacks.fromSmallModel (h𝒳 : IsAlgebraicStack.{u, w
 comparison out of the small model followed by the given based functor. -/
 theorem AlgebraicStacks.fromSmallModel_toFunctor (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳)
     (𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒳 ⥤ᵇ 𝒵.val.val) :
-    CatFiberedInGroupoids.homFunctor (AlgebraicStacks.fromSmallModel B S hS h𝒳 𝒵 f).hom =
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicStacks.fromSmallModel B S hS h𝒳 𝒵 f).hom =
       (AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h𝒳).inv.functor ⋙ f.toFunctor :=
   rfl
 
@@ -89,7 +91,7 @@ The comparison out of the small model is an equivalence — it is
 theorem AlgebraicStacks.isEquivalence_fromSmallModel (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳)
     (𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒳 ⥤ᵇ 𝒵.val.val) (hf : f.toFunctor.IsEquivalence) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (AlgebraicStacks.fromSmallModel B S hS h𝒳 𝒵 f).hom) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicStacks.fromSmallModel B S hS h𝒳 𝒵 f).hom) := by
   rw [AlgebraicStacks.fromSmallModel_toFunctor]
   have := locallySmall_of_isAlgebraicStack B S hS h𝒳
   have : (AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h𝒳).inv.functor.IsEquivalence :=
@@ -99,3 +101,4 @@ theorem AlgebraicStacks.isEquivalence_fromSmallModel (h𝒳 : IsAlgebraicStack.{
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

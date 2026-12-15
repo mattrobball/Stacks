@@ -26,6 +26,7 @@ is bijective, where `u : R ⟶ H⁰(RΓ(U[0]))` is the class of `ε`. That is,
   resolutions, the map `Hom_{D(C)}(U[0], M) ⟶ Hom_R(R, H⁰(RΓ M))` is bijective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -371,3 +372,4 @@ theorem bijective_homToHomology
 end CategoryTheory.CorepresentedRightDerived
 
 end
+end Stacks

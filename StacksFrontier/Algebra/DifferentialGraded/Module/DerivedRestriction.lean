@@ -109,9 +109,10 @@ below depends on the universes being equal.
   [Tag 09LI](https://stacks.math.columbia.edu/tag/09LI).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -623,3 +624,4 @@ def regular (φ : A.Hom B) : Bimodule A B where
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

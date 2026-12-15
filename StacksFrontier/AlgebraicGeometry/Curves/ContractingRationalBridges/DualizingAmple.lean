@@ -23,13 +23,15 @@ whose genus is at least two. Then `ω_X` is invertible and ample ([Stacks, Tag 0
 * [Stacks Project, Tag 0E3P](https://stacks.math.columbia.edu/tag/0E3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
@@ -39,19 +41,19 @@ rational bridge, and the genus of `X` is at least two, then `ω_X` is an inverti
 and it is ample. -/
 @[stacks 0E3P]
 theorem isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities
-    (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
     (hbridge : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C)
-    (hg : 2 ≤ genus (X ↘ Spec (.of k))) :
+    (hg : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k))) :
     ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
         (structureSheafRing X.toRingedSpace).property
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) := by
-  let f := X ↘ Spec (.of k)
-  have : IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+      Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) := by
+  let f := X ↘ AlgebraicGeometry.Spec (.of k)
+  have : AlgebraicGeometry.IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have hXeq : TopologicalSpace.Equidimensional X :=
     equidimensional_of_isIso_globalSections_of_dimension_one k f hdim
   have : IsGorenstein X :=
@@ -63,15 +65,15 @@ theorem isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities
   refine ⟨hω, (isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos k f hdim.le
     (Stacks.Duality.dualizingSheafOverField f)).mpr fun ζ => ?_⟩
   let Z : TopologicalSpace.Closeds X := ⟨closure ({ζ.val} : Set X), isClosed_closure⟩
-  let C := Scheme.IdealSheafData.vanishingIdeal Z
-  have : IsIntegral C.subscheme := isIntegral_reducedComponent X ζ
+  let C := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
+  have : AlgebraicGeometry.IsIntegral C.subscheme := isIntegral_reducedComponent X ζ
   have hCdim : topologicalKrullDim C.subscheme = 1 := topologicalKrullDim_reducedComponent X ζ
   have hCeq : TopologicalSpace.Equidimensional C.subscheme :=
     TopologicalSpace.Equidimensional.of_preirreducibleSpace C.subscheme
   have hωC : let := isIntegral_reducedComponent X ζ
       let : Field Γ(reducedComponent X ζ, ⊤) :=
-        (isField_of_universallyClosed k (reducedComponentι X ζ ≫ f)).toField
-      have : IsProper (reducedComponent X ζ).toSpecΓ :=
+        (AlgebraicGeometry.isField_of_universallyClosed k (reducedComponentι X ζ ≫ f)).toField
+      have : AlgebraicGeometry.IsProper (reducedComponent X ζ).toSpecΓ :=
         Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ (reducedComponentι X ζ ≫ f)
       SheafOfModules.IsInvertible (reducedComponent X ζ).presheaf
         (reducedComponent X ζ).ringCatSheaf.property
@@ -89,3 +91,4 @@ theorem isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities
 end AlgebraicGeometry
 
 end
+end Stacks

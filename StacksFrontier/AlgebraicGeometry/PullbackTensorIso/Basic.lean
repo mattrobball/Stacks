@@ -84,7 +84,7 @@ universe u
 
 namespace Stacks.PullbackTensorIso
 
-open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf Stacks.RingedSpace
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules _root_.CategoryTheory.Sheaf Stacks.RingedSpace
 
 /-! ### Germs and the stalkwise criterion for invertibility -/
 

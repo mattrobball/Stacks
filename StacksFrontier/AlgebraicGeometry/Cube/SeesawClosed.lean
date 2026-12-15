@@ -54,9 +54,10 @@ exactly when its dimension is at least one.
 * D. Mumford, *Abelian varieties*, §5.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Invertible (tensorPowerModule mulNegOneIso)
 open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isCoherent)
 
@@ -126,7 +127,7 @@ exactly when it and its inverse both have nonzero global sections.** One directi
 global sections is a unit and trivializes the module. Conversely the structure sheaf has the
 nonzero global section `1`, and the inverse of a trivial module is trivial. -/
 theorem nonempty_iso_unit_iff_nontrivial_sections {κ : Type u} [Field κ] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of κ)) [IsIntegral X] [UniversallyClosed f] (L : X.Modules)
+    (f : X ⟶ Spec (.of κ)) [AlgebraicGeometry.IsIntegral X] [UniversallyClosed f] (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Nonempty (L ≅ SheafOfModules.unit X.ringCatSheaf) ↔
       Nontrivial Γ(L, ⊤) ∧ Nontrivial Γ(tensorPowerModule L (-1), ⊤) := by
@@ -208,7 +209,7 @@ This is upper semicontinuity of `𝔭 ↦ dim_{κ(𝔭)} H⁰(X_𝔭, F_𝔭)`: 
 finite affine cover is perfect ([Stacks, Tag 07VK]), its derived fibre at `𝔭` is the Čech model
 of the fibre, because the model is termwise flat, and the fibre dimensions of a perfect complex
 are upper semicontinuous ([Stacks, Tag 0BDI]). -/
-theorem isClosed_setOf_nontrivial_sections_fiber (F : X.Modules) [F.IsCoherent]
+theorem isClosed_setOf_nontrivial_sections_fiber (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsClosed {𝔭 : PrimeSpectrum A | Nontrivial Γ((Scheme.Modules.pullback (pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap A 𝔭.asIdeal.ResidueField))))).obj F, ⊤)} := by
@@ -224,13 +225,13 @@ theorem isClosed_setOf_nontrivial_sections_fiber (F : X.Modules) [F.IsCoherent]
   let κ := 𝔭.asIdeal.ResidueField
   let φ := Spec.map (CommRingCat.ofHom (algebraMap A κ))
   have hsq : IsPullback (pullback.fst f φ) (pullback.snd f φ) f φ := IsPullback.of_hasPullback f φ
-  have : IsLocallyNoetherian (pullback f φ) :=
+  have : IsLocallyNoetherian (Limits.pullback f φ) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f φ)
   let F' := (Scheme.Modules.pullback (pullback.fst f φ)).obj F
-  have : F'.IsCoherent := isCoherent_pullback (pullback.fst f φ) F
+  have : (Root.SheafOfModules.IsCoherent F') := isCoherent_pullback (pullback.fst f φ) F
   have : F'.IsQuasicoherent := (isQuasicoherent_isFiniteType_of_isCoherent F').1
-  let U' : I → (pullback f φ).Opens := fun i => pullback.fst f φ ⁻¹ᵁ U i
-  have hU' : (⊤ : (pullback f φ).Opens) = ⨆ i, U' i := top_eq_iSup_preimage _ U hU
+  let U' : I → (Limits.pullback f φ).Opens := fun i => pullback.fst f φ ⁻¹ᵁ U i
+  have hU' : (⊤ : (Limits.pullback f φ).Opens) = ⨆ i, U' i := top_eq_iSup_preimage _ U hU
   have haff' := iInf_preimage_isAffineOpen (algebraMap A κ) hsq U hUaff
   let e := (DerivedCategory.homologyFunctor _ 0).mapIso
       (totalDerivedExtensionScalarsModelIso f U hU F (algebraMap A κ) hUaff hflat) ≪≫
@@ -264,7 +265,7 @@ theorem isClosed_setOf_nontrivial_sections_fiber_of_isInvertible (L : X.Modules)
     IsClosed {𝔭 : PrimeSpectrum A | Nontrivial Γ((Scheme.Modules.pullback (pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap A 𝔭.asIdeal.ResidueField))))).obj L, ⊤)} := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
   have : L.IsQuasicoherent := (isQuasicoherent_isFiniteType_of_isCoherent L).1
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
     Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
@@ -287,35 +288,35 @@ closed set by upper semicontinuity of `𝔭 ↦ h⁰(L_𝔭)`
 theorem isClosed_setOf_isTrivial_fiber {k : Type u} [Field k] {P : Scheme.{u}}
     (π : P ⟶ Spec (.of k)) [IsProper π] [GeometricallyIntegral π]
     {R : Type u} [CommRing R] [IsNoetherianRing R] [Algebra k R]
-    (L : (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).Modules)
+    (L : (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatIsSheaf L) :
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R))))) L) :
     IsClosed {𝔭 : PrimeSpectrum R | Nonempty ((Scheme.Modules.pullback (pullback.fst
         (pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k R))))
         (Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj L ≅
       SheafOfModules.unit _)} := by
   set f := pullback.snd π (Spec.map (CommRingCat.ofHom (algebraMap k R)))
   have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L :=
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).sheaf.obj
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL'
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).sheaf.obj
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL'
   have : Stacks.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL
   have : Stacks.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).sheaf.obj
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).sheaf.obj
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L := hL
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property
       (tensorPowerModule L (-1)) :=
     Stacks.SheafOfModules.Invertible.tensorPower_isInvertible
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L (-1)
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatSheaf.property L (-1)
   convert (isClosed_setOf_nontrivial_sections_fiber_of_isInvertible f L).inter
     (isClosed_setOf_nontrivial_sections_fiber_of_isInvertible f (tensorPowerModule L (-1)))
     using 1
@@ -332,3 +333,4 @@ end Seesaw
 end AlgebraicGeometry.Cube
 
 end
+end Stacks

@@ -132,7 +132,7 @@ theorem classFibreRank_picardClass (fT : Y ⟶ T) (L : Y.Modules)
 /-- The fibre rank of a class is read on the pullback of the class to the fibre. -/
 theorem classFibreRank_eq_fibre (fT : Y ⟶ T) (x : Stacks.Picard.ofScheme Y) (t : T) (n : ℕ) :
     classFibreRank fT x t n =
-      Module.finrank (T.residueField t) (cohomologyOverField (T.residueField t)
+      Module.finrank (T.residueField t) (AlgebraicGeometry.cohomologyOverField (T.residueField t)
         (fibreAtProj fT t) (rep (Stacks.Picard.schemePullbackClass (fibreAtMap fT t) x)) n) :=
   LinearEquiv.finrank_eq (cohomologyOverFieldMapIso (T.residueField t) (fibreAtProj fT t)
     (nonempty_rep_schemePullbackClass_iso (fibreAtMap fT t) x).some.symm n).toLinearEquiv
@@ -168,17 +168,17 @@ namespace Stacks.PicardFunctor
 
 open Stacks.PicardCurve
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-  (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
 
 /-- If `X ⟶ S` is proper, then so is its base change `X_T ⟶ T` to every test scheme `T`. -/
-instance [IsProper (B.inclusion.map f)] (T : BigFppfOver B S hS) :
+instance [IsProper (B.inclusion.map f)] (T : AlgebraicGeometry.BigFppfOver B S hS) :
     IsProper (baseChangeProj B hX hS f T) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _) ‹_›
 
 /-- The base change square of a morphism of test schemes is cartesian. -/
-theorem isPullback_baseChangeMap {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+theorem isPullback_baseChangeMap {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     IsPullback (baseChangeMap B hX hS f g) (baseChangeProj B hX hS f T)
       (baseChangeProj B hX hS f U) (B.inclusion.map g.left) := by
   have hU := IsPullback.of_hasPullback (B.inclusion.map f) (B.inclusion.map U.hom)
@@ -194,7 +194,7 @@ theorem isPullback_baseChangeMap {T U : BigFppfOver B S hS} (g : T ⟶ U) :
 
 include σ hσ hOiso in
 /-- Two classes with the same image in the Picard functor differ by a class from the base. -/
-theorem exists_eq_add_of_toPicardFunctorHom_eq (T : BigFppfOver B S hS)
+theorem exists_eq_add_of_toPicardFunctorHom_eq (T : AlgebraicGeometry.BigFppfOver B S hS)
     {x x' : picardAt B hX hS f T}
     (h : toPicardFunctorHom B hX hS f T x = toPicardFunctorHom B hX hS f T x') :
     ∃ y, x' = x + Stacks.Picard.schemePullbackClass (baseChangeProj B hX hS f T) y := by
@@ -206,14 +206,14 @@ theorem exists_eq_add_of_toPicardFunctorHom_eq (T : BigFppfOver B S hS)
 /-- **The fibre rank of a point of the Picard functor**: `dim_{κ(t)} Hⁿ(X_t, L_t)` for any
 invertible module `L` on `X_T` whose class is the given point; see
 `Stacks.PicardFunctor.fibreRank_toPicardFunctorHom`. -/
-def fibreRank (T : BigFppfOver B S hS) (ξ : (picardFunctor B hX hS f).obj (Opposite.op T))
-    (t : (BigFppfOver.toScheme B S hS).obj T) (n : ℕ) : ℕ :=
+def fibreRank (T : AlgebraicGeometry.BigFppfOver B S hS) (ξ : (picardFunctor B hX hS f).obj (Opposite.op T))
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) (n : ℕ) : ℕ :=
   classFibreRank (baseChangeProj B hX hS f T)
     (Function.surjInv (surjective_toPicardFunctorHom B hX hS f σ hσ hOiso T) ξ) t n
 
 /-- The fibre rank of the class of an invertible module is its fibre cohomology dimension. -/
-theorem fibreRank_toPicardFunctorHom (T : BigFppfOver B S hS) (x : picardAt B hX hS f T)
-    (t : (BigFppfOver.toScheme B S hS).obj T) (n : ℕ) :
+theorem fibreRank_toPicardFunctorHom (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) (n : ℕ) :
     fibreRank B hX hS f σ hσ hOiso T (toPicardFunctorHom B hX hS f T x) t n =
       classFibreRank (baseChangeProj B hX hS f T) x t n := by
   obtain ⟨y, hy⟩ := exists_eq_add_of_toPicardFunctorHom_eq B hX hS f σ hσ hOiso T
@@ -222,16 +222,16 @@ theorem fibreRank_toPicardFunctorHom (T : BigFppfOver B S hS) (x : picardAt B hX
   rw [fibreRank, hy, classFibreRank_add_schemePullbackClass]
 
 /-- The canonical map to the Picard functor is natural in the test scheme. -/
-theorem picardFunctor_map_toPicardFunctorHom {T U : BigFppfOver B S hS} (g : T ⟶ U)
+theorem picardFunctor_map_toPicardFunctorHom {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U)
     (x : picardAt B hX hS f U) :
     (picardFunctor B hX hS f).map g.op (toPicardFunctorHom B hX hS f U x) =
       toPicardFunctorHom B hX hS f T (picardMap B hX hS f g x) :=
   (ConcreteCategory.congr_hom ((toPicardFunctor B hX hS f).naturality g.op) x).symm
 
 /-- **Fibre ranks of points of the Picard functor are compatible with base change.** -/
-theorem fibreRank_map [IsProper (B.inclusion.map f)] {T U : BigFppfOver B S hS} (g : T ⟶ U)
+theorem fibreRank_map [IsProper (B.inclusion.map f)] {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U)
     (ξ : (picardFunctor B hX hS f).obj (Opposite.op U))
-    (t : (BigFppfOver.toScheme B S hS).obj T) (n : ℕ) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) (n : ℕ) :
     fibreRank B hX hS f σ hσ hOiso T ((picardFunctor B hX hS f).map g.op ξ) t n =
       fibreRank B hX hS f σ hσ hOiso U ξ (B.inclusion.map g.left t) n := by
   obtain ⟨x, rfl⟩ := surjective_toPicardFunctorHom B hX hS f σ hσ hOiso U ξ
@@ -245,10 +245,10 @@ namespace Stacks.PicardFunctor
 
 open Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
   [IsProper (B.inclusion.map f)]
   (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
@@ -256,14 +256,14 @@ variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.C
 
 /-- **The fibre Euler characteristic** `χ(X_t, L_t) = h⁰ - h¹` of a point of the Picard functor
 of a curve. -/
-def fibreEuler (T : BigFppfOver B (Spec (.of k)) hk)
+def fibreEuler (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
   (fibreRank B hX hk f σ hσ hOiso T ξ t 0 : ℤ) - fibreRank B hX hk f σ hσ hOiso T ξ t 1
 
 include hU hUaff in
 /-- **The fibre Euler characteristic of a point of the Picard functor is locally constant.** -/
-theorem isLocallyConstant_fibreEuler (T : BigFppfOver B (Spec (.of k)) hk)
+theorem isLocallyConstant_fibreEuler (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T)) :
     IsLocallyConstant (fibreEuler B hX hk f σ hσ hOiso T ξ) := by
   obtain ⟨x, rfl⟩ := surjective_toPicardFunctorHom B hX hk f σ hσ hOiso T ξ
@@ -271,9 +271,9 @@ theorem isLocallyConstant_fibreEuler (T : BigFppfOver B (Spec (.of k)) hk)
     (B.inclusion.map f) U hU hUaff (B.inclusion.map T.hom) _ _
     (IsPullback.of_hasPullback (B.inclusion.map f) (B.inclusion.map T.hom)) (rep x)
   have he : fibreEuler B hX hk f σ hσ hOiso T (toPicardFunctorHom B hX hk f T x) = fun t =>
-      (Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).residueField t)
+      (Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).residueField t)
           (fibreCohomology (baseChangeProj B hX hk f T) (rep x) t 0) : ℤ) -
-        Module.finrank (((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).residueField t)
+        Module.finrank (((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).residueField t)
           (fibreCohomology (baseChangeProj B hX hk f T) (rep x) t 1) := by
     funext t
     rw [fibreEuler, fibreRank_toPicardFunctorHom, fibreRank_toPicardFunctorHom]
@@ -283,7 +283,7 @@ theorem isLocallyConstant_fibreEuler (T : BigFppfOver B (Spec (.of k)) hk)
 
 omit [IsProper (B.inclusion.map f)] in
 /-- The zero of the Picard functor is preserved by its restriction maps. -/
-theorem picardFunctor_map_zero {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
+theorem picardFunctor_map_zero {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     (picardFunctor B hX hk f).map g.op 0 = 0 := by
   rw [← toPicardFunctor_app_zero B hX hk f T]
   change (picardFunctor B hX hk f).map g.op (toPicardFunctorHom B hX hk f T 0) = _
@@ -293,23 +293,23 @@ theorem picardFunctor_map_zero {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' 
 
 /-- **The fibre degree** `deg(L_t) = χ(X_t, L_t) - χ(X_t, 𝒪)` of a point of the Picard functor
 of a curve. -/
-def fibreDegree (T : BigFppfOver B (Spec (.of k)) hk)
+def fibreDegree (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
   fibreEuler B hX hk f σ hσ hOiso T ξ t - fibreEuler B hX hk f σ hσ hOiso T 0 t
 
 include hU hUaff in
 /-- **The fibre degree of a point of the Picard functor is locally constant.** -/
-theorem isLocallyConstant_fibreDegree (T : BigFppfOver B (Spec (.of k)) hk)
+theorem isLocallyConstant_fibreDegree (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T)) :
     IsLocallyConstant (fibreDegree B hX hk f σ hσ hOiso T ξ) :=
   (isLocallyConstant_fibreEuler B hX hk f σ hσ hOiso U hU hUaff T ξ).sub
     (isLocallyConstant_fibreEuler B hX hk f σ hσ hOiso U hU hUaff T 0)
 
 /-- **The fibre degree is compatible with base change.** -/
-theorem fibreDegree_map {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+theorem fibreDegree_map {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T') :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T') :
     fibreDegree B hX hk f σ hσ hOiso T' ((picardFunctor B hX hk f).map g.op ξ) t =
       fibreDegree B hX hk f σ hσ hOiso T ξ (B.inclusion.map g.left t) := by
   have h0 := picardFunctor_map_zero B hX hk f g
@@ -333,12 +333,12 @@ namespace Stacks.PicardFunctor
 
 open Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-  [IsProper (B.inclusion.map f)] [X.IsSeparated] [IsNoetherian X]
+  [IsProper (B.inclusion.map f)] [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X]
   (hdim : topologicalKrullDim X ≤ 1)
 
 section Representable
@@ -352,7 +352,7 @@ abbrev universalPoint :
 
 omit [IsProper (B.inclusion.map f)] [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X] in
 /-- A morphism to the Picard scheme classifies the pullback of the universal point. -/
-theorem picardHomEquiv_eq_map {T : BigFppfOver B (Spec (.of k)) hk}
+theorem picardHomEquiv_eq_map {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (φ : T ⟶ picardSchemeOver B hX hk f) :
     picardHomEquiv B hX hk f φ =
       (picardFunctor B hX hk f).map φ.op (universalPoint B hX hk f) := by
@@ -361,8 +361,8 @@ theorem picardHomEquiv_eq_map {T : BigFppfOver B (Spec (.of k)) hk}
 omit [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X] in
 /-- The fibre degree of the point classified by a morphism to the Picard scheme is the fibre
 degree of the universal point at the image. -/
-theorem fibreDegree_picardHomEquiv {T : BigFppfOver B (Spec (.of k)) hk}
-    (φ : T ⟶ picardSchemeOver B hX hk f) (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+theorem fibreDegree_picardHomEquiv {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
+    (φ : T ⟶ picardSchemeOver B hX hk f) (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     fibreDegree B hX hk f σ hσ hOiso T (picardHomEquiv B hX hk f φ) t =
       fibreDegree B hX hk f σ hσ hOiso _ (universalPoint B hX hk f)
         (B.inclusion.map φ.left t) := by
@@ -413,7 +413,7 @@ theorem iSup_degreeLocus : ⨆ d, degreeLocus B hX hk f σ hσ hOiso hdim d = �
 
 /-- **A morphism to the Picard scheme lands in `Pic^d_{X/k}` exactly when the point it
 classifies has degree `d` on every fibre.** -/
-theorem range_subset_degreeLocus_iff {T : BigFppfOver B (Spec (.of k)) hk}
+theorem range_subset_degreeLocus_iff {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (φ : T ⟶ picardSchemeOver B hX hk f) (d : ℤ) :
     Set.range (B.inclusion.map φ.left) ⊆ degreeLocus B hX hk f σ hσ hOiso hdim d ↔
       picardHomEquiv B hX hk f φ ∈
@@ -432,47 +432,47 @@ end Stacks.PicardFunctor
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
 
 section Curve
 
-variable [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+variable [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)]
 
 include σ hσ in
 /-- **Tag 0B9U, read on the site**: for a smooth projective curve with a rational point the
 hypothesis of Tag 0B9N holds at every test scheme. -/
-theorem isIso_baseChangeProj_c_of_isCurve (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem isIso_baseChangeProj_c_of_isCurve (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     IsIso (baseChangeProj B hX hk f T).toLRSHom.toHom.c :=
-  isIso_c_baseChange_of_isCurve_of_section (B.inclusion.map f) σ hσ (B.inclusion.map T.hom)
+  AlgebraicGeometry.isIso_c_baseChange_of_isCurve_of_section (B.inclusion.map f) σ hσ (B.inclusion.map T.hom)
 
-omit [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
 include f in
 /-- A projective variety over `k` is a separated scheme. -/
 theorem isSeparated_of_isCurve : X.IsSeparated :=
   ⟨by
     have h : B.inclusion.map f ≫ terminal.from (Spec (.of k)) = terminal.from X :=
       terminal.comp_from _
-    have h1 : IsSeparated (B.inclusion.map f) := IsVariety.toIsSeparated (k := k)
+    have h1 : IsSeparated (B.inclusion.map f) := AlgebraicGeometry.IsVariety.toIsSeparated (k := k)
     have h2 : IsSeparated (terminal.from (Spec (.of k))) :=
       Scheme.IsSeparated.isSeparated_terminal_from
     have : IsSeparated (B.inclusion.map f ≫ terminal.from (Spec (.of k))) := inferInstance
     exact h ▸ this⟩
 
-omit [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
 include f in
 /-- A projective variety over `k` is a Noetherian scheme. -/
-theorem isNoetherian_of_isCurve : IsNoetherian X :=
-  have : IsNoetherian (Spec (.of k)) := inferInstance
-  isNoetherian_of_locallyOfFiniteType (Y := Spec (.of k)) (B.inclusion.map f)
+theorem isNoetherian_of_isCurve : AlgebraicGeometry.IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (.of k)) := inferInstance
+  AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (Y := Spec (.of k)) (B.inclusion.map f)
 
-omit [IsProjectiveVariety k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] [Smooth (B.inclusion.map f)] in
 include f in
 /-- A curve over `k` has topological Krull dimension at most one. -/
 theorem topologicalKrullDim_le_one_of_isCurve : topologicalKrullDim X ≤ 1 :=
-  (IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le
+  (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le
 
 section Representable
 
@@ -488,9 +488,9 @@ def picardDegreeLocus (d : ℤ) : (picardScheme B hX hk f).Opens :=
     (topologicalKrullDim_le_one_of_isCurve B hX hk f) d
 
 /-- The fibre degree of points of the Picard functor of a smooth projective curve. -/
-abbrev curveFibreDegree (T : BigFppfOver B (Spec (.of k)) hk)
+abbrev curveFibreDegree (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (Opposite.op T))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) : ℤ :=
   fibreDegree B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) T ξ t
 
 /-- A point lies in `Pic^d_{X/k}` exactly when the universal point has fibre degree `d` there. -/
@@ -521,7 +521,7 @@ theorem iSup_picardDegreeLocus : ⨆ d, picardDegreeLocus B hX hk f σ hσ d = �
 
 /-- **A morphism to the Picard scheme lands in `Pic^d_{X/k}` exactly when the point it classifies
 has degree `d` on every fibre.** -/
-theorem range_subset_picardDegreeLocus_iff {T : BigFppfOver B (Spec (.of k)) hk}
+theorem range_subset_picardDegreeLocus_iff {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (φ : T ⟶ picardSchemeOver B hX hk f) (d : ℤ) :
     Set.range (B.inclusion.map φ.left) ⊆ picardDegreeLocus B hX hk f σ hσ d ↔
       ∀ t, curveFibreDegree B hX hk f σ hσ T (picardHomEquiv B hX hk f φ) t = d :=
@@ -548,7 +548,7 @@ theorem nonempty_isColimit_picardDegreeLocus :
 /-- `Pic^d_{X/k}` is an object of the site. -/
 theorem contains_picardDegreeLocus (d : ℤ) :
     B.Contains (picardDegreeLocus B hX hk f σ hσ d : Scheme.{u}) :=
-  (Scheme.size_le_of_isOpenImmersion (picardDegreeLocus B hX hk f σ hσ d).ι).trans_lt
+  (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (picardDegreeLocus B hX hk f σ hσ d).ι).trans_lt
     (picardSchemeOver B hX hk f).left.property
 
 /-- The scheme `Pic^d_{X/k}` as an object of the underlying category of the site. -/
@@ -566,7 +566,7 @@ theorem inclusion_map_degreeLocusHom (d : ℤ) :
   B.inclusion.map_preimage _
 
 /-- **`Pic^d_{X/k}` as an object of the big fppf site over `k`.** -/
-def picardSchemeDegreeComponent (d : ℤ) : BigFppfOver B (Spec (.of k)) hk :=
+def picardSchemeDegreeComponent (d : ℤ) : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
   Over.mk (degreeLocusHom B hX hk f σ hσ d ≫ (picardSchemeOver B hX hk f).hom)
 
 /-- The inclusion `Pic^d_{X/k} ⟶ Pic_{X/k}` in the site. -/
@@ -584,7 +584,7 @@ theorem inclusion_map_picardSchemeDegreeComponentι (d : ℤ) :
 /-- **`Pic^d_{X/k}` represents the degree-`d` points of the Picard functor**: a morphism `T ⟶
 Pic_{X/k}` factors through `Pic^d_{X/k}` exactly when the point of `Pic_{X/k}(T)` it classifies
 has degree `d` on every fibre of `X_T ⟶ T`. -/
-theorem exists_comp_picardSchemeDegreeComponentι_iff {T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_comp_picardSchemeDegreeComponentι_iff {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (φ : T ⟶ picardSchemeOver B hX hk f) (d : ℤ) :
     (∃ ψ : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d,
         ψ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d = φ) ↔

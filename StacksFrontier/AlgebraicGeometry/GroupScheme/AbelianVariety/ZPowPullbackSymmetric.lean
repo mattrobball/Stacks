@@ -28,7 +28,7 @@ Let `A` be an abelian variety over a field and `L` an invertible `𝒪_A`-module
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory CartesianMonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (schemeTensor schemeTensorPower picardClass pullbackPicardClass)
 open scoped CategoryTheory.MonObj
 
@@ -38,7 +38,7 @@ namespace Stacks.Groupoids
 
 variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
   (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 /-- The symmetrization `L ⊗ [-1]^*L` of an invertible module on a group scheme. -/
 noncomputable abbrev symmetrize : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace) :=
@@ -47,7 +47,7 @@ noncomputable abbrev symmetrize : SheafOfModules.{u} (structureSheafRing A.left.
 include hL in
 /-- The symmetrization `L ⊗ [-1]^*L` of an invertible module is invertible. -/
 theorem isInvertible_symmetrize :
-    Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf (symmetrize A L) :=
+    Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) (symmetrize A L) :=
   Stacks.SheafOfModules.isInvertible_schemeTensor A.left _ _ hL
     (isInvertible_pullbackOver (ι : A ⟶ A) L hL)
 
@@ -59,9 +59,9 @@ theorem inv_left_comp_inv_left : (ι : A ⟶ A).left ≫ (ι : A ⟶ A).left = �
 
 /-- The class of the symmetrization is `[L] + [[-1]^*L]`. -/
 theorem picardClass_symmetrize :
-    picardClass A.left.presheaf A.left.ringCatIsSheaf (symmetrize A L)
+    picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) (symmetrize A L)
         (isInvertible_symmetrize A L hL) =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         pullbackPicardClass (ι : A ⟶ A).left L hL :=
   Stacks.SheafOfModules.picardClass_schemeTensor A.left _ _ hL
     (isInvertible_pullbackOver (ι : A ⟶ A) L hL)
@@ -69,7 +69,7 @@ theorem picardClass_symmetrize :
 /-- **The symmetrization is symmetric**: `[-1]^*𝓝` and `𝓝` have the same class. -/
 theorem pullbackPicardClass_inv_symmetrize :
     pullbackPicardClass (ι : A ⟶ A).left (symmetrize A L) (isInvertible_symmetrize A L hL) =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf (symmetrize A L)
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) (symmetrize A L)
         (isInvertible_symmetrize A L hL) := by
   rw [Stacks.SheafOfModules.pullbackPicardClass_schemeTensor _ _ _ hL
       (isInvertible_pullbackOver (ι : A ⟶ A) L hL),
@@ -88,7 +88,7 @@ theorem nonempty_zpowId_pullback_symmetrize_iso [AlgebraicGeometry.IsAbelianVari
     ← Stacks.SheafOfModules.picardClass_schemeTensorPower A.left _ hN (n * n),
     zpowIdPicardClass_def, Stacks.SheafOfModules.pullbackPicardClass_eq_picardClass _ _ _
       (isInvertible_pullbackOver _ _ hN)] at key
-  exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _ _ _).1
+  exact (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _ _ _).1
     key
 
 end Stacks.Groupoids

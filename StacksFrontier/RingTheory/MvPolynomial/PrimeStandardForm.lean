@@ -95,7 +95,7 @@ local notation3 "r" => fun (i : Fin (n + 1)) ↦ up ^ i.val
 /-- Nagata's substitution `X i ↦ X i + c • X 0 ^ r i` for `i ≠ 0`, fixing `X 0`. -/
 private noncomputable abbrev tilt1 (c : k) :
     MvPolynomial (Fin (n + 1)) k →ₐ[k] MvPolynomial (Fin (n + 1)) k :=
-  aeval fun i ↦ if i = 0 then X 0 else X i + c • X 0 ^ r i
+  _root_.MvPolynomial.aeval fun i ↦ if i = 0 then _root_.MvPolynomial.X 0 else _root_.MvPolynomial.X i + c • _root_.MvPolynomial.X 0 ^ r i
 
 private lemma tilt1_comp_tilt1_neg (c : k) :
     (tilt1 f c).comp (tilt1 f (-c)) = AlgHom.id _ _ := by
@@ -116,15 +116,15 @@ private lemma sum_r_mul_ne (vlt : ∀ i, v i < up) (wlt : ∀ i, w i < up) (ne :
   simpa only [ofDigits_eq_sum_mapIdx, mapIdx_eq_ofFn, get_ofFn, length_ofFn,
     Fin.val_cast, mul_comm, sum_ofFn] using! h
 
-private lemma degreeOf_zero_tilt {a : k} (ha : a ≠ 0) : ((tilt f) (monomial v a)).degreeOf 0 =
+private lemma degreeOf_zero_tilt {a : k} (ha : a ≠ 0) : ((tilt f) (_root_.MvPolynomial.monomial v a)).degreeOf 0 =
     ∑ i : Fin (n + 1), (r i) * v i := by
-  rw [← natDegree_finSuccEquiv, monomial_eq, Finsupp.prod_pow v fun a ↦ X a]
+  rw [← natDegree_finSuccEquiv, monomial_eq, Finsupp.prod_pow v fun a ↦ _root_.MvPolynomial.X a]
   simp only [Fin.prod_univ_succ, Fin.sum_univ_succ, map_mul, map_prod, map_pow,
     AlgEquiv.ofAlgHom_apply, MvPolynomial.aeval_C, MvPolynomial.aeval_X, ite_eq_left,
     Fin.succ_ne_zero, ite_false, one_smul, map_add, finSuccEquiv_X_zero, finSuccEquiv_X_succ,
-    algebraMap_eq]
+    _root_.MvPolynomial.algebraMap_eq]
   have h (i : Fin n) :
-      (Polynomial.C (X (R := k) i) + Polynomial.X ^ r i.succ) ^ v i.succ ≠ 0 :=
+      (Polynomial.C (_root_.MvPolynomial.X (R := k) i) + Polynomial.X ^ r i.succ) ^ v i.succ ≠ 0 :=
     pow_ne_zero (v i.succ) (leadingCoeff_ne_zero.mp <| by simp [add_comm, leadingCoeff_X_pow_add_C])
   rw [natDegree_mul (by simp [ha]) (mul_ne_zero (by simp) (Finset.prod_ne_zero_iff.mpr
     (fun i _ ↦ h i))), natDegree_mul (by simp) (Finset.prod_ne_zero_iff.mpr (fun i _ ↦ h i)),
@@ -135,24 +135,24 @@ private lemma degreeOf_zero_tilt {a : k} (ha : a ≠ 0) : ((tilt f) (monomial v 
 
 /-- The tilt sends distinct monomials of `f` to polynomials of distinct degrees in `X 0`. -/
 private lemma degreeOf_tilt_ne_of_ne (hv : v ∈ f.support) (hw : w ∈ f.support) (ne : v ≠ w) :
-    (tilt f <| monomial v <| f.coeff v).degreeOf 0 ≠
-    (tilt f <| monomial w <| f.coeff w).degreeOf 0 := by
-  rw [degreeOf_zero_tilt _ _ <| mem_support_iff.mp hv,
-    degreeOf_zero_tilt _ _ <| mem_support_iff.mp hw]
+    (tilt f <| _root_.MvPolynomial.monomial v <| f.coeff v).degreeOf 0 ≠
+    (tilt f <| _root_.MvPolynomial.monomial w <| f.coeff w).degreeOf 0 := by
+  rw [degreeOf_zero_tilt _ _ <| _root_.MvPolynomial.mem_support_iff.mp hv,
+    degreeOf_zero_tilt _ _ <| _root_.MvPolynomial.mem_support_iff.mp hw]
   refine sum_r_mul_ne f v w (fun i ↦ ?_) (fun i ↦ ?_) ne <;>
   exact lt_of_le_of_lt ((monomial_le_degreeOf i ‹_›).trans (degreeOf_le_totalDegree f i))
     (by lia)
 
 private lemma leadingCoeff_finSuccEquiv_tilt :
-    (finSuccEquiv k n ((tilt f) ((monomial v) (f.coeff v)))).leadingCoeff =
+    (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) ((_root_.MvPolynomial.monomial v) (f.coeff v)))).leadingCoeff =
     algebraMap k _ (f.coeff v) := by
   rw [monomial_eq, Finsupp.prod_fintype]
   · simp only [map_mul, map_prod, leadingCoeff_mul, leadingCoeff_prod]
-    rw [AlgEquiv.ofAlgHom_apply, algHom_C, algebraMap_eq, finSuccEquiv_apply,
+    rw [AlgEquiv.ofAlgHom_apply, algHom_C, _root_.MvPolynomial.algebraMap_eq, finSuccEquiv_apply,
       eval₂Hom_C, coe_comp]
     simp only [AlgEquiv.ofAlgHom_apply, Function.comp_apply, leadingCoeff_C, map_pow,
-      leadingCoeff_pow, algebraMap_eq]
-    have : ∀ j, ((finSuccEquiv k n) ((tilt1 f) 1 (X j))).leadingCoeff = 1 := fun j ↦ by
+      leadingCoeff_pow, _root_.MvPolynomial.algebraMap_eq]
+    have : ∀ j, ((_root_.MvPolynomial.finSuccEquiv k n) ((tilt1 f) 1 (_root_.MvPolynomial.X j))).leadingCoeff = 1 := fun j ↦ by
       by_cases h : j = 0
       · simp [h, finSuccEquiv_apply]
       · simp only [MvPolynomial.aeval_X, ite_eq_right h, one_smul, map_add, map_pow]
@@ -164,31 +164,31 @@ private lemma leadingCoeff_finSuccEquiv_tilt :
 /-- Nagata's tilting lemma: after the substitution `tilt f`, the nonzero polynomial `f` has an
 invertible leading coefficient as a polynomial in `X 0`. -/
 private lemma isUnit_leadingCoeff_finSuccEquiv_tilt (fne : f ≠ 0) :
-    IsUnit (finSuccEquiv k n (tilt f f)).leadingCoeff := by
+    IsUnit (_root_.MvPolynomial.finSuccEquiv k n (tilt f f)).leadingCoeff := by
   obtain ⟨v, vin, vs⟩ := Finset.exists_max_image f.support
-    (fun v ↦ (tilt f ((monomial v) (f.coeff v))).degreeOf 0) (support_nonempty.mpr fne)
+    (fun v ↦ (tilt f ((_root_.MvPolynomial.monomial v) (f.coeff v))).degreeOf 0) (_root_.MvPolynomial.support_nonempty.mpr fne)
   set h := fun w ↦ (MvPolynomial.monomial w) (f.coeff w)
   simp only [← natDegree_finSuccEquiv] at vs
-  replace vs : ∀ x ∈ f.support \ {v}, (finSuccEquiv k n ((tilt f) (h x))).degree <
-      (finSuccEquiv k n ((tilt f) (h v))).degree := by
+  replace vs : ∀ x ∈ f.support \ {v}, (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) (h x))).degree <
+      (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) (h v))).degree := by
     intro x hx
     obtain ⟨h1, h2⟩ := Finset.mem_sdiff.mp hx
     apply degree_lt_degree <| lt_of_le_of_ne (vs x h1) ?_
     simpa only [natDegree_finSuccEquiv]
       using degreeOf_tilt_ne_of_ne f _ _ h1 vin <| ne_of_not_mem_cons h2
-  have coeff : (finSuccEquiv k n ((tilt f) (h v + ∑ x ∈ f.support \ {v}, h x))).leadingCoeff =
-      (finSuccEquiv k n ((tilt f) (h v))).leadingCoeff := by
+  have coeff : (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) (h v + ∑ x ∈ f.support \ {v}, h x))).leadingCoeff =
+      (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) (h v))).leadingCoeff := by
     simp only [map_add, map_sum]
     rw [add_comm]
     apply leadingCoeff_add_of_degree_lt <| (lt_of_le_of_lt <| degree_sum_le _ _) ?_
-    have h2 : h v ≠ 0 := by simpa [h] using mem_support_iff.mp vin
-    replace h2 : (finSuccEquiv k n ((tilt f) (h v))) ≠ 0 := fun eq ↦ h2 <|
+    have h2 : h v ≠ 0 := by simpa [h] using _root_.MvPolynomial.mem_support_iff.mp vin
+    replace h2 : (_root_.MvPolynomial.finSuccEquiv k n ((tilt f) (h v))) ≠ 0 := fun eq ↦ h2 <|
       by simpa only [map_eq_zero_iff _ (AlgEquiv.injective _)] using eq
     exact (Finset.sup_lt_iff <| Ne.bot_lt (fun x ↦ h2 <| degree_eq_bot.mp x)).mpr vs
   nth_rw 2 [← f.support_sum_monomial_coeff]
   rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem vin h]
   rw [leadingCoeff_finSuccEquiv_tilt] at coeff
-  simpa only [coeff, algebraMap_eq] using (mem_support_iff.mp vin).isUnit.map MvPolynomial.C
+  simpa only [coeff, _root_.MvPolynomial.algebraMap_eq] using (_root_.MvPolynomial.mem_support_iff.mp vin).isUnit.map MvPolynomial.C
 
 end Tilt
 
@@ -213,7 +213,7 @@ private lemma finite_of_isIntegralElem {R S : Type*} [CommRing R] [CommRing S] (
     {x : S} {p : R[X]} (hp : p.Monic) (hpx : Polynomial.eval₂ f x p = 0)
     (hgen : ∀ y : S, ∃ q : R[X], Polynomial.eval₂ f x q = y) : f.Finite := by
   algebraize [f]
-  have hx : IsIntegral R x := ⟨p, hp, hpx⟩
+  have hx : _root_.IsIntegral R x := ⟨p, hp, hpx⟩
   have htop : Algebra.adjoin R {x} = ⊤ := top_le_iff.mp fun y _ ↦ by
     obtain ⟨q, hq⟩ := hgen y
     rw [← hq]
@@ -349,10 +349,10 @@ private lemma setOf_lt_succ_eq_insert (m d : ℕ) :
 `k[x_0, …, x_m]` to the ideal of polynomials over `k[x_0, …, x_{m - 1}]` whose constant
 coefficient lies in the ideal generated by the first `e` variables. -/
 private lemma map_finSuccEquiv_span_X_image {k : Type*} [CommRing k] {m e : ℕ} :
-    Ideal.map ((finSuccEquiv k m).toAlgHom)
-        (Ideal.span (X '' {i : Fin (m + 1) | (i : ℕ) < e + 1}))
+    Ideal.map ((_root_.MvPolynomial.finSuccEquiv k m).toAlgHom)
+        (Ideal.span (_root_.MvPolynomial.X '' {i : Fin (m + 1) | (i : ℕ) < e + 1}))
       = Ideal.comap Polynomial.constantCoeff
-          (Ideal.span (X '' {i : Fin m | (i : ℕ) < e})) := by
+          (Ideal.span (_root_.MvPolynomial.X '' {i : Fin m | (i : ℕ) < e})) := by
   rw [Ideal.map_span, comap_constantCoeff_eq, Ideal.map_span, setOf_lt_succ_eq_insert,
     Set.image_insert_eq, Set.image_insert_eq, Ideal.span_insert, sup_comm]
   congr 1
@@ -360,19 +360,19 @@ private lemma map_finSuccEquiv_span_X_image {k : Type*} [CommRing k] {m e : ℕ}
     congr 2
     funext i
     simp [finSuccEquiv_X_succ]
-  · rw [show ((finSuccEquiv k m).toAlgHom) (X 0) = (Polynomial.X : (MvPolynomial (Fin m) k)[X])
+  · rw [show ((_root_.MvPolynomial.finSuccEquiv k m).toAlgHom) (_root_.MvPolynomial.X 0) = (Polynomial.X : (MvPolynomial (Fin m) k)[X])
       from finSuccEquiv_X_zero]
 
 /-- The form of `map_finSuccEquiv_span_X_image` used in the induction: pulling back along
 `MvPolynomial.finSuccEquiv` the polynomials whose constant coefficient lies in the ideal
 generated by the first `e` variables gives the ideal generated by the first `e + 1`. -/
 private lemma comap_finSuccEquiv_comap_constantCoeff {k : Type*} [CommRing k] {m e : ℕ} :
-    Ideal.comap ((finSuccEquiv k m).toAlgHom)
+    Ideal.comap ((_root_.MvPolynomial.finSuccEquiv k m).toAlgHom)
         (Ideal.comap Polynomial.constantCoeff
-          (Ideal.span (X '' {i : Fin m | (i : ℕ) < e})))
-      = Ideal.span (X '' {i : Fin (m + 1) | (i : ℕ) < e + 1}) := by
+          (Ideal.span (_root_.MvPolynomial.X '' {i : Fin m | (i : ℕ) < e})))
+      = Ideal.span (_root_.MvPolynomial.X '' {i : Fin (m + 1) | (i : ℕ) < e + 1}) := by
   rw [← map_finSuccEquiv_span_X_image]
-  exact Ideal.comap_map_of_bijective _ (finSuccEquiv k m).bijective
+  exact Ideal.comap_map_of_bijective _ (_root_.MvPolynomial.finSuccEquiv k m).bijective
 
 /-- Reversing the coordinates turns the first `n - r` variables into the last `n - r`. -/
 private lemma image_revPerm_setOf_lt {n r : ℕ} (h : r ≤ n) :
@@ -391,15 +391,15 @@ private lemma image_revPerm_setOf_lt {n r : ℕ} (h : r ≤ n) :
 indexed by `s` to the one generated by the variables indexed by `e '' s`. -/
 private lemma map_renameEquiv_span_X_image {k : Type*} [CommRing k] {ι : Type*}
     (e : Equiv.Perm ι) (s : Set ι) :
-    Ideal.map (renameEquiv k e).toAlgHom (Ideal.span (X '' s)) = Ideal.span (X '' (e '' s)) := by
+    Ideal.map (renameEquiv k e).toAlgHom (Ideal.span (_root_.MvPolynomial.X '' s)) = Ideal.span (_root_.MvPolynomial.X '' (e '' s)) := by
   rw [Ideal.map_span, ← Set.image_comp, ← Set.image_comp]
   simp [Function.comp_def]
 
 /-- The contracted form of `map_renameEquiv_span_X_image`. -/
 private lemma comap_renameEquiv_span_X_image {k : Type*} [CommRing k] {ι : Type*}
     (e : Equiv.Perm ι) (s : Set ι) :
-    Ideal.comap (renameEquiv k e).toAlgHom (Ideal.span (X '' s))
-      = Ideal.span (X '' (e.symm '' s)) := by
+    Ideal.comap (renameEquiv k e).toAlgHom (Ideal.span (_root_.MvPolynomial.X '' s))
+      = Ideal.span (_root_.MvPolynomial.X '' (e.symm '' s)) := by
   have h := map_renameEquiv_span_X_image (k := k) e (e.symm '' s)
   rw [Equiv.image_symm_image] at h
   rw [← h]
@@ -516,13 +516,13 @@ private lemma exists_monic_natDegree_pos_mem_comap {k : Type u} [Field k] {m : �
   have hu := isUnit_leadingCoeff_finSuccEquiv_tilt f hf0
   set A := MvPolynomial (Fin m) k
   set ε : A[X] ≃ₐ[k] MvPolynomial (Fin (m + 1)) k :=
-    (finSuccEquiv k m).symm.trans (tilt f).symm
-  set F : A[X] := (↑hu.unit⁻¹ : A) • finSuccEquiv k m (tilt f f) with hF
+    (_root_.MvPolynomial.finSuccEquiv k m).symm.trans (tilt f).symm
+  set F : A[X] := (↑hu.unit⁻¹ : A) • _root_.MvPolynomial.finSuccEquiv k m (tilt f f) with hF
   have hFm : F.Monic := by
     simpa [hF, Units.smul_def] using monic_of_isUnit_leadingCoeff_inv_smul hu
   have hFQ : F ∈ q.comap ε.toAlgHom := by
     refine Submodule.smul_of_tower_mem _ _ ?_
-    change (tilt f).symm ((finSuccEquiv k m).symm (finSuccEquiv k m (tilt f f))) ∈ q
+    change (tilt f).symm ((_root_.MvPolynomial.finSuccEquiv k m).symm (_root_.MvPolynomial.finSuccEquiv k m (tilt f f))) ∈ q
     rw [AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
     exact hfq
   have hQ : (q.comap ε.toAlgHom).IsPrime := Ideal.comap_isPrime _ _
@@ -552,7 +552,7 @@ private lemma exists_finite_comap_bot {k : Type u} [Field k] {n d r : ℕ} (hdr 
       = (r : Cardinal.{u})) :
     ∃ φ : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin n) k, φ.toRingHom.Finite ∧
       (⊥ : Ideal (MvPolynomial (Fin n) k)).comap φ =
-        Ideal.span (X '' {i : Fin n | (i : ℕ) < d}) := by
+        Ideal.span (_root_.MvPolynomial.X '' {i : Fin n | (i : ℕ) < d}) := by
   obtain rfl : r = n := by
     exact_mod_cast hr.symm.trans (trdeg_residueField_bot k n)
   obtain rfl : d = 0 := by omega
@@ -575,12 +575,12 @@ private theorem key_step {k : Type u} [Field k] (m : ℕ)
     (IH : ∀ (p : Ideal (MvPolynomial (Fin m) k)) [p.IsPrime] (d r : ℕ), d + r = m →
       Algebra.trdeg k p.ResidueField = (r : Cardinal.{u}) →
       ∃ χ : MvPolynomial (Fin m) k →ₐ[k] MvPolynomial (Fin m) k,
-        χ.toRingHom.Finite ∧ p.comap χ = Ideal.span (X '' {i : Fin m | (i : ℕ) < d}))
+        χ.toRingHom.Finite ∧ p.comap χ = Ideal.span (_root_.MvPolynomial.X '' {i : Fin m | (i : ℕ) < d}))
     (q : Ideal (MvPolynomial (Fin (m + 1)) k)) [q.IsPrime] (hq : q ≠ ⊥) (d r : ℕ)
     (hdr : d + r = m + 1) (hr : Algebra.trdeg k q.ResidueField = (r : Cardinal.{u})) :
     ∃ φ : MvPolynomial (Fin (m + 1)) k →ₐ[k] MvPolynomial (Fin (m + 1)) k,
       φ.toRingHom.Finite ∧
-        q.comap φ = Ideal.span (X '' {i : Fin (m + 1) | (i : ℕ) < d}) := by
+        q.comap φ = Ideal.span (_root_.MvPolynomial.X '' {i : Fin (m + 1) | (i : ℕ) < d}) := by
   obtain ⟨ε, F, hFm, hFd, hFQ⟩ := exists_monic_natDegree_pos_mem_comap q hq
   set A := MvPolynomial (Fin m) k
   set Q : Ideal A[X] := q.comap ε.toAlgHom with hQ
@@ -595,8 +595,8 @@ private theorem key_step {k : Type u} [Field k] (m : ℕ)
   obtain ⟨χ, hχfin, hχ⟩ := IH (Q.comap (Polynomial.C : A →+* A[X])) e r (by omega) htr
   obtain ⟨Θ, hΘfin, hΘ⟩ :=
     exists_finite_comap_eq_comap_constantCoeff hFm hFQ hFd hχfin hχ
-  refine ⟨ε.toAlgHom.comp (Θ.comp (finSuccEquiv k m).toAlgHom),
-    finite_comp (finite_comp (finite_of_algEquiv (finSuccEquiv k m)) hΘfin)
+  refine ⟨ε.toAlgHom.comp (Θ.comp (_root_.MvPolynomial.finSuccEquiv k m).toAlgHom),
+    finite_comp (finite_comp (finite_of_algEquiv (_root_.MvPolynomial.finSuccEquiv k m)) hΘfin)
       (finite_of_algEquiv ε), ?_⟩
   rw [comap_comp, comap_comp, ← hQ, hΘ]
   exact comap_finSuccEquiv_comap_constantCoeff
@@ -608,7 +608,7 @@ private theorem key {k : Type u} [Field k] (n : ℕ) :
     ∀ (q : Ideal (MvPolynomial (Fin n) k)) [q.IsPrime] (d r : ℕ), d + r = n →
       Algebra.trdeg k q.ResidueField = (r : Cardinal.{u}) →
       ∃ φ : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin n) k,
-        φ.toRingHom.Finite ∧ q.comap φ = Ideal.span (X '' {i : Fin n | (i : ℕ) < d}) := by
+        φ.toRingHom.Finite ∧ q.comap φ = Ideal.span (_root_.MvPolynomial.X '' {i : Fin n | (i : ℕ) < d}) := by
   induction n with
   | zero =>
     intro q _ d r hdr hr
@@ -629,7 +629,7 @@ generated by the last `n - r` variables. -/
 public theorem solution {k : Type u} [Field k] {n : ℕ} (q : Ideal (MvPolynomial (Fin n) k))
     [q.IsPrime] {r : ℕ} (hr : Algebra.trdeg k q.ResidueField = r) :
     ∃ φ : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin n) k,
-      φ.toRingHom.Finite ∧ q.comap φ = Ideal.span (X '' {i : Fin n | r ≤ (i : ℕ)}) := by
+      φ.toRingHom.Finite ∧ q.comap φ = Ideal.span (_root_.MvPolynomial.X '' {i : Fin n | r ≤ (i : ℕ)}) := by
   have hrn : r ≤ n := by exact_mod_cast hr ▸ trdeg_residueField_le q
   set σ := renameEquiv k (Fin.revPerm : Equiv.Perm (Fin n)) with hσ
   have : (q.comap σ.toAlgHom).IsPrime := Ideal.comap_isPrime _ _
@@ -666,7 +666,7 @@ generated by the last `n - r` variables. -/
 `(y_{r + 1}, …, y_n)` spelled `Ideal.span (X '' {i | r ≤ (i : ℕ)})`; `φ` is a `k`-algebra
 map, as the source's construction gives, and `κ(q)` is the canonical
 `Ideal.ResidueField`. See the module docstring."]
-public theorem exists_finite_comap_eq_span_X_image_of_trdeg_eq {k : Type u} [Field k]
+public theorem _root_.Stacks.MvPolynomial.exists_finite_comap_eq_span_X_image_of_trdeg_eq {k : Type u} [Field k]
     {n : ℕ} (q : Ideal (MvPolynomial (Fin n) k)) [q.IsPrime] {r : ℕ}
     (hr : Algebra.trdeg k q.ResidueField = r) :
     ∃ φ : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin n) k,

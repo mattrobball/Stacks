@@ -90,16 +90,18 @@ one half of the equivalence and inherits the same first-order restriction.
 * [Stacks Project, Tag 07VV](https://stacks.math.columbia.edu/tag/07VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-! ### The inclusion of a thickening -/
@@ -364,3 +366,4 @@ theorem smallEtaleEquivalenceOfIsThickening_functor (hG : IsThickening B S hS X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,15 +50,17 @@ lifts of one morphism are canonically isomorphic in the fibre.
 * [Stacks Project, Tag 04UD](https://stacks.math.columbia.edu/tag/04UD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The converse half of Stacks 04U9.** A morphism of the comma category of Stacks 04U8 whose
 underlying square of presheaves is cartesian is strongly cartesian for the projection to the base
@@ -152,9 +154,9 @@ noncomputable def pullbackFiberSpacesBaseChangeIso
     [(spacesProjection B S hS).IsFibered]
     {U V : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) (g : V ⟶ U) :
-    Functor.pullbackFiber (spacesProjection B S hS) X g ≅
+    CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X g ≅
       ⟨spacesBaseChange B S hS X.val (g ≫ eqToHom X.property.symm), rfl⟩ :=
-  Functor.fiberIsoOfCartesian (p := spacesProjection B S hS) g
+  CategoryTheory.Functor.fiberIsoOfCartesian (p := spacesProjection B S hS) g
     (Functor.IsPreFibered.pullbackMap X.property g)
     (spacesBaseChangeMap B S hS X.val (g ≫ eqToHom X.property.symm))
     (Functor.IsPreFibered.pullbackMap.IsCartesian X.property g)
@@ -200,7 +202,7 @@ theorem finiteTypeSpacesBaseChangeMap_isCartesian {V : BigFppfOver B S hS}
     (A : FiniteTypeSpaces B S hS) (g : V ⟶ A.obj.right) :
     (finiteTypeSpacesProjection B S hS).IsCartesian g
       (finiteTypeSpacesBaseChangeMap B S hS A g) :=
-  Functor.isCartesian_of_isCartesian_map_ι (spacesProjection B S hS)
+  CategoryTheory.Functor.isCartesian_of_isCartesian_map_ι (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) g (finiteTypeSpacesBaseChangeMap B S hS A g)
     (spacesBaseChangeMap_isCartesian B S hS A.obj g)
 
@@ -211,9 +213,9 @@ noncomputable def pullbackFiberFiniteTypeSpacesBaseChangeIso
     [(finiteTypeSpacesProjection B S hS).IsFibered]
     {U V : BigFppfOver B S hS}
     (X : (finiteTypeSpacesProjection B S hS).Fiber U) (g : V ⟶ U) :
-    Functor.pullbackFiber (finiteTypeSpacesProjection B S hS) X g ≅
+    CategoryTheory.Functor.pullbackFiber (finiteTypeSpacesProjection B S hS) X g ≅
       ⟨finiteTypeSpacesBaseChange B S hS X.val (g ≫ eqToHom X.property.symm), rfl⟩ :=
-  Functor.fiberIsoOfCartesian (p := finiteTypeSpacesProjection B S hS) g
+  CategoryTheory.Functor.fiberIsoOfCartesian (p := finiteTypeSpacesProjection B S hS) g
     (Functor.IsPreFibered.pullbackMap X.property g)
     (finiteTypeSpacesBaseChangeMap B S hS X.val (g ≫ eqToHom X.property.symm))
     (Functor.IsPreFibered.pullbackMap.IsCartesian X.property g)
@@ -228,3 +230,4 @@ noncomputable def pullbackFiberFiniteTypeSpacesBaseChangeIso
 end AlgebraicGeometry
 
 end
+end Stacks

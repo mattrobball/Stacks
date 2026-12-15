@@ -151,7 +151,7 @@ theorem isRightDerivedFunctor_exactPostcomposeUnit (F : A ⥤ B) [F.Additive] (G
     fun I hI => ?_
   have hunit : IsIso (unit.app
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
       (L := DerivedCategory.Qh) RF unit I hI
   have : IsIso (G.mapDerivedCategory.map

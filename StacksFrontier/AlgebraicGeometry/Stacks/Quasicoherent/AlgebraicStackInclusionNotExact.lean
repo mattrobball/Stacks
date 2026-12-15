@@ -51,9 +51,10 @@ counterexample exists on each of them.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u
 
@@ -76,7 +77,7 @@ namespace AlgebraicGeometry.FibredSite
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
 
 /-- The inverse image `x^*` at an object `x` of `𝒳`, as a functor from the modules on `𝒳` to the
 modules on the big fppf site of the scheme `x` lies over: restriction to `𝒳_fppf/x` followed by
@@ -114,10 +115,10 @@ theorem not_preservesFiniteLimits_quasicoherentInclusion_of_isTerminal (hx : IsT
       (ringStructureSheafCore B S hS p hp .fppf) hx
     exact Functor.Faithful.comp _ _
   have : Ψ.Additive := by
-    have : L.functor.Additive := SheafOfModules.pushforward_additive _
+    have : L.functor.Additive := Root.SheafOfModules.pushforward_additive _
     have : L.inverse.Additive := L.toAdjunction.right_adjoint_additive
     have : (SheafOfModules.overFunctor.{u} (ringStructureSheafCore B S hS p hp .fppf) x).Additive :=
-      SheafOfModules.pushforward_additive _
+      Root.SheafOfModules.pushforward_additive _
     exact Functor.instAdditiveComp _ _
   have : PreservesFiniteLimits Ψ := by
     have : PreservesFiniteLimits
@@ -263,3 +264,4 @@ theorem quasicoherentInclusion_rightExact_not_exact :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

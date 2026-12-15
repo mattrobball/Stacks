@@ -35,15 +35,17 @@ describes its support in terms of `ℐ`.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
 
@@ -100,9 +102,9 @@ theorem disjoint_support_of_chartIdeal_openChart_eq_top (A : SmallEtale B S hS X
   have hz : x ∈ (chartScheme A).zeroLocus
       (U := V.val) ((idealSheafDataOfChart B S hS X N hN A).ideal V : Set
           Γ(chartScheme A, V.val)) :=
-    (Scheme.IdealSheafData.mem_support_iff_of_mem hxV).1 hxs
-  rw [Scheme.mem_zeroLocus_iff] at hz
-  exact hz 1 (by simp [htop]) (by rwa [Scheme.basicOpen_one])
+    (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem hxV).1 hxs
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hz
+  exact hz 1 (by simp [htop]) (by rwa [AlgebraicGeometry.Scheme.basicOpen_one])
 
 /-- For an affine open of the chart's scheme, `ℐ` is the whole structure sheaf over the étale
 chart it cuts out exactly when it misses the support of the chartwise sheaf of ideals. -/
@@ -143,8 +145,8 @@ theorem notMem_support_iff_exists_affineOpen_chartIdeal_eq_top (A : SmallEtale B
   have hz : x ∉ (chartScheme A).zeroLocus (U := V)
       ((idealSheafDataOfChart B S hS X N hN A).ideal ⟨V, hVmem⟩ :
         Set Γ(chartScheme A, V)) := fun h =>
-    hx ((Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVmem⟩) hxV).2 h)
-  rw [Scheme.mem_zeroLocus_iff] at hz
+    hx ((AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨V, hVmem⟩) hxV).2 h)
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hz
   push Not at hz
   obtain ⟨f, hfI, hxf⟩ := hz
   exact ⟨(chartScheme A).affineBasicOpen (U := ⟨V, hVmem⟩) f, hxf,
@@ -180,3 +182,4 @@ theorem exists_affineOpens_le_chartIdeal_eq_top (A : SmallEtale B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

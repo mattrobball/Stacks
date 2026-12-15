@@ -71,21 +71,23 @@ The identification `Lf^* ⋙ L(g')^* ≅ L(f' ≫ g)^*` around the square contai
 * [Stacks Project, Tag 0E5U](https://stacks.math.columbia.edu/tag/0E5U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Generic
 
@@ -197,7 +199,7 @@ theorem smallEtaleDerivedModulePullbackCompIso_hom_comp_squareIso_flip_inv
 
 end SquareIso
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 section Square
 
@@ -294,7 +296,7 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_structureSheaf
   have hg : IsAffineHom B S hS g.hom := isAffineHom_of_isAffineSpace B S hS g.hom hY' hY
   have hg' : IsAffineHom B S hS g'.hom :=
     isAffineHom_hom_of_isPullback sq.flip hg
-  let : IsIso (RightAdjointBaseChange.rightAdjointMate (squareAdjF hZ hXqc hXqs hYqs)
+  let : IsIso (CategoryTheory.RightAdjointBaseChange.rightAdjointMate (squareAdjF hZ hXqc hXqs hYqs)
       (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs) (squareAdjG hZ hYqs hY'qc hY'qs)
       (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)) :=
@@ -319,14 +321,14 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_structureSheaf
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hY'qc g.hom)
       (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y'.property hY'qs g.hom)).obj
         (derivedStructureSheaf B S hS Y'.obj Y'.property))
-  have : IsIso (adjunctionTensorMap (squareAdjG hZ hYqs hY'qc hY'qs)
+  have : IsIso (CategoryTheory.adjunctionTensorMap (squareAdjG hZ hYqs hY'qc hY'qs)
       (CategoryTheory.Prod.swap _ _ ⋙ Functor.uncurry.obj (quasicoherentDerivedTensor B S hS Y))
       (CategoryTheory.Prod.swap _ _ ⋙ Functor.uncurry.obj (quasicoherentDerivedTensor B S hS Y'))
       (quasicoherentDerivedPullbackTensorComparison g)
           (derivedStructureSheaf B S hS Y'.obj Y'.property)
       (derivedStructureSheaf B S hS Y.obj Y.property)) :=
     isIso_quasicoherentPullbackComparisonData_projectionFormulaMap g _ _ _ _
-  have : IsIso (adjunctionTensorMap (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
+  have : IsIso (CategoryTheory.adjunctionTensorMap (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (CategoryTheory.Prod.swap _ _ ⋙ Functor.uncurry.obj (quasicoherentDerivedTensor B S hS X))
       (CategoryTheory.Prod.swap _ _ ⋙ Functor.uncurry.obj (quasicoherentDerivedTensor B S hS X'))
       (quasicoherentDerivedPullbackTensorComparison g')
@@ -352,7 +354,7 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_structureSheaf
     @IsIso.of_isIso_comp_right _ _ _ _ _ _
       ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).map
         ((quasicoherentDerivedTensorRightUnitor B S hS Y).hom.app _)) _ h0
-  have key := RightAdjointBaseChange.isIso_map_map_app_of_isIso (squareAdjF hZ hXqc hXqs hYqs)
+  have key := CategoryTheory.RightAdjointBaseChange.isIso_map_map_app_of_isIso (squareAdjF hZ hXqc hXqs hYqs)
     (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs) (squareAdjG hZ hYqs hY'qc hY'qs)
     (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
     (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)
@@ -387,7 +389,7 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_structureSheaf
     (fun P Q => quasicoherentDerivedModulePullback_map_braiding_comp f' P Q)
   -- `Rg'_*` reflects isomorphisms (Stacks 08II)
   have h1 : IsIso ((derivedModulePushforward B S hS g').map
-      ((RightAdjointBaseChange.map (squareAdjF hZ hXqc hXqs hYqs)
+      ((CategoryTheory.RightAdjointBaseChange.map (squareAdjF hZ hXqc hXqs hYqs)
         (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs) (squareAdjG hZ hYqs hY'qc hY'qs)
         (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
         (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)).app
@@ -397,7 +399,7 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_structureSheaf
         (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc) g'.hom)
       (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ X'.property
         (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) g'.hom)).map
-      ((RightAdjointBaseChange.map (squareAdjF hZ hXqc hXqs hYqs)
+      ((CategoryTheory.RightAdjointBaseChange.map (squareAdjF hZ hXqc hXqs hYqs)
         (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs) (squareAdjG hZ hYqs hY'qc hY'qs)
         (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
         (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)).app
@@ -447,3 +449,4 @@ theorem nonempty_quasicoherentDerivedModulePullback_affineRelativeDualizingCompl
 end AlgebraicGeometry.Space
 
 end
+end Stacks

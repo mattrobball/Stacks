@@ -27,9 +27,10 @@ of the shift isomorphism of the inclusion `DerivedCategory.Bounded.ι`, which is
 `DerivedCategory.Bounded.ι.mapTriangle` send the lift back to the original triangle.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w v u
 
@@ -75,3 +76,4 @@ public lemma liftBoundedTriangle_distinguished
 end AlgebraicGeometry
 
 end
+end Stacks

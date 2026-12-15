@@ -33,12 +33,14 @@ identification is affordable on its own, and a single chain of them is not.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe w w' w'' v u v' u' v'' u''
 
@@ -60,11 +62,11 @@ variable (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
   (M : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 private theorem map_pushforwardModules_map_eq :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules g.toRingedToposModulesHom).map
         (f.pushforwardModulesIso.hom.app M)) =
       g.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           (f.pushforwardModulesIso.hom.app M)) :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_pushforwardModules_map
     g.toRingedToposModulesHom (f.pushforwardModulesIso.hom.app M)
@@ -72,48 +74,48 @@ private theorem map_pushforwardModules_map_eq :
 omit [Z.J.HasSheafCompose (forget AddCommGrpCat)] in
 private theorem map_moduleSheafFunctor_map_pushforwardModulesIso :
     g.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           (f.pushforwardModulesIso.hom.app M)) =
       g.toToposHom.pushforward.map
-        (𝟙 (f.toToposHom.pushforward.obj (Sheaf.moduleSheaf _ M))) :=
+        (𝟙 (f.toToposHom.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf _ M))) :=
   congrArg g.toToposHom.pushforward.map (moduleSheafFunctor_map_pushforwardModulesIso f M)
 
 omit [Y.J.HasSheafCompose (forget AddCommGrpCat)] [Z.J.HasSheafCompose (forget AddCommGrpCat)] in
 private theorem map_id_pushforward_pushforward :
     g.toToposHom.pushforward.map
         (𝟙 (f.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) =
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) =
       𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
   g.toToposHom.pushforward.map_id _
 
 private theorem map_pushforwardModules_map_pushforwardModulesIso :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules g.toRingedToposModulesHom).map
         (f.pushforwardModulesIso.hom.app M)) =
       𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
   (map_pushforwardModules_map_eq f g M).trans
     ((map_moduleSheafFunctor_map_pushforwardModulesIso f g M).trans
       (map_id_pushforward_pushforward f g M))
 
 private theorem map_pushforwardModulesIso_pushforward :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       (g.pushforwardModulesIso.hom.app (f.pushforwardModules.obj M)) =
       𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
   moduleSheafFunctor_map_pushforwardModulesIso g (f.pushforwardModules.obj M)
 
 private theorem map_pushforwardModulesIso_comp :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules g.toRingedToposModulesHom).map
         (f.pushforwardModulesIso.hom.app M)) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       (g.pushforwardModulesIso.hom.app (f.pushforwardModules.obj M)) =
       (𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
        𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) :=
   congrArg₂ (· ≫ ·) (map_pushforwardModules_map_pushforwardModulesIso f g M)
     (map_pushforwardModulesIso_pushforward f g M)
 
@@ -125,38 +127,38 @@ variable (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (h : RingedToposHom X
     (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ h.toToposHom.pushforward)
     (hτ : Stacks.Sheaves.RingedToposModules.fSharpSetComp f.toRingedToposModulesHom
         g.toRingedToposModulesHom ≫
-      τ.hom.app (Stacks.SheafOfModules.Tensor.ringSheaf X.O).ringSheaf =
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
         Stacks.Sheaves.RingedToposModules.fSharpSet h.toRingedToposModulesHom)
     (T : f.pushforwardModules ⋙ g.pushforwardModules ≅ h.pushforwardModules)
     (M : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hT : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (hT : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (T.hom.app M) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
 
 include hT in
 private theorem map_pushforwardModulesIso_comp_comp :
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules g.toRingedToposModulesHom).map
         (f.pushforwardModulesIso.hom.app M)) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       (g.pushforwardModulesIso.hom.app (f.pushforwardModules.obj M))) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map (T.hom.app M) =
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map (T.hom.app M) =
       (𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
        𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) ≫
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
   congrArg₂ (· ≫ ·) (map_pushforwardModulesIso_comp f g M) hT
 
 private theorem map_pushforwardModulesCompIso_comp :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((Stacks.Sheaves.RingedToposModules.pushforwardModulesCompIso f.toRingedToposModulesHom
         g.toRingedToposModulesHom h.toRingedToposModulesHom τ hτ).hom.app M) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (h.pushforwardModulesIso.hom.app M) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) ≫
         𝟙 (h.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
   congrArg₂ (· ≫ ·)
     (Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
       f.toRingedToposModulesHom g.toRingedToposModulesHom h.toRingedToposModulesHom τ hτ M)
@@ -165,13 +167,13 @@ private theorem map_pushforwardModulesCompIso_comp :
 omit [Y.J.HasSheafCompose (forget AddCommGrpCat)] [Z.J.HasSheafCompose (forget AddCommGrpCat)] in
 private theorem id_comp_id_comp_eq :
     (𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) ≫
        𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) ≫
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) =
-    τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)))) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) =
+    τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) ≫
         𝟙 (h.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) := by
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) := by
   simp
 
 end KeyFinal
@@ -188,13 +190,13 @@ theorem pushforwardModulesIso_comp_comparison (f : RingedToposHom X Y) (g : Ring
     (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ h.toToposHom.pushforward)
     (hτ : Stacks.Sheaves.RingedToposModules.fSharpSetComp f.toRingedToposModulesHom
         g.toRingedToposModulesHom ≫
-      τ.hom.app (Stacks.SheafOfModules.Tensor.ringSheaf X.O).ringSheaf =
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
         Stacks.Sheaves.RingedToposModules.fSharpSet h.toRingedToposModulesHom)
     (T : f.pushforwardModules ⋙ g.pushforwardModules ≅ h.pushforwardModules)
     (M : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hT : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (hT : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (T.hom.app M) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
     ((Stacks.Sheaves.RingedToposModules.pushforwardModules g.toRingedToposModulesHom).map
         (f.pushforwardModulesIso.hom.app M) ≫
       g.pushforwardModulesIso.hom.app (f.pushforwardModules.obj M)) ≫ T.hom.app M =
@@ -211,3 +213,4 @@ theorem pushforwardModulesIso_comp_comparison (f : RingedToposHom X Y) (g : Ring
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

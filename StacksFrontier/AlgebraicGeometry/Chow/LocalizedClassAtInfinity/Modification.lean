@@ -106,8 +106,8 @@ variable {X W W' Z S : Scheme.{u}} (f : X ⟶ S) (b : W ⟶ projectiveLineProduc
 
 /-- `E' = W'_∞ ×_X Z` is the inverse image `g_∞^{-1}(E)` of `E = W_∞ ×_X Z`. -/
 def infinityPreimageModificationIso :
-    pullback (preimageInclusion f b iZ) (infinityMap f b g) ≅
-      pullback (modificationProjectionAtInfinity f (g ≫ b)) iZ :=
+    Limits.pullback (preimageInclusion f b iZ) (infinityMap f b g) ≅
+      Limits.pullback (modificationProjectionAtInfinity f (g ≫ b)) iZ :=
   pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso (modificationProjectionAtInfinity f b) iZ (infinityMap f b g) ≪≫
       pullback.congrHom (infinityMap_comp_projection f b g) rfl
@@ -145,9 +145,9 @@ variable {T : Scheme.{u}} (t : T ⟶ X)
 /-- The base change of `E' ⟶ E` to a test scheme `t : T ⟶ X`, as a morphism
 `E ×_{W_∞} (W'_∞ ×_X T) ⟶ E ×_{W_∞} (W_∞ ×_X T)`. -/
 def infinityPreimageTestMap :
-    pullback (preimageInclusion f b iZ)
+    Limits.pullback (preimageInclusion f b iZ)
         (pullback.fst (modificationProjectionAtInfinity f (g ≫ b)) t ≫ infinityMap f b g) ⟶
-      pullback (preimageInclusion f b iZ) (pullback.fst (modificationProjectionAtInfinity f b) t) :=
+      Limits.pullback (preimageInclusion f b iZ) (pullback.fst (modificationProjectionAtInfinity f b) t) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ testInfinityMap f b g t)
     (by rw [pullback.condition, Category.assoc, testInfinityMap_fst])
 
@@ -180,9 +180,9 @@ theorem isPullback_infinityPreimageTestMap :
 
 /-- The identification `E ×_{W_∞} (W'_∞ ×_X T) ≅ E' ×_{W'_∞} (W'_∞ ×_X T)`. -/
 def infinityPreimageTestIso :
-    pullback (preimageInclusion f b iZ)
+    Limits.pullback (preimageInclusion f b iZ)
         (pullback.fst (modificationProjectionAtInfinity f (g ≫ b)) t ≫ infinityMap f b g) ≅
-      pullback (preimageInclusion f (g ≫ b) iZ)
+      Limits.pullback (preimageInclusion f (g ≫ b) iZ)
         (pullback.fst (modificationProjectionAtInfinity f (g ≫ b)) t) :=
   (pullbackLeftPullbackSndIso (preimageInclusion f b iZ) (infinityMap f b g)
       (pullback.fst (modificationProjectionAtInfinity f (g ≫ b)) t)).symm ≪≫
@@ -248,7 +248,7 @@ theorem localizedClassAtInfinityOf_modification {p : ℤ}
       (pullback.snd (pullback.snd iT (infinityMap f b g)) (preimageInclusion f (g ≫ b) iZ)) p
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) κ' = 0)
     (hκκ' : ∀ {V : Scheme.{u}}
-      (v : V ⟶ pullback (modificationProjectionAtInfinity f (g ≫ b)) iZ) [LocallyOfFiniteType v]
+      (v : V ⟶ Limits.pullback (modificationProjectionAtInfinity f (g ≫ b)) iZ) [LocallyOfFiniteType v]
       (k : ℤ) (α : chowGroup C (v ≫ (preimageInclusion f (g ≫ b) iZ ≫ (infinityMap f b g ≫ sW))) k),
       (ChernCapFamily.restrict C (preimageInclusion f b iZ ≫ sW)
           (preimageInclusion f (g ≫ b) iZ ≫ (infinityMap f b g ≫ sW))

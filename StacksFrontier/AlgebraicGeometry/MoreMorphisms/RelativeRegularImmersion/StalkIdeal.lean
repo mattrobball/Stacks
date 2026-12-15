@@ -161,7 +161,7 @@ theorem exists_span_eq_stalkIdeal_isQuasiRegular (I : X.IdealSheafData)
     (hI : IsQuasiRegularImmersion I.subschemeι) (x : X) (hx : x ∈ I.support) :
     ∃ (r : ℕ) (d : Fin r → X.presheaf.stalk x),
       stalkIdeal I x hx = Ideal.span (Set.range d) ∧
-        IsQuasiRegular (X.presheaf.stalk x) (List.ofFn d) := by
+        RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn d) := by
   have hqr := isQuasiRegularIdealSheaf_of_isQuasiRegularImmersion I.subschemeι hI
   have hsupp : x ∈ idealQuotientSupport X.toRingedSpace (definingIdealOfHom I.subschemeι) := by
     rw [definingIdealQuotient_support_eq_range]

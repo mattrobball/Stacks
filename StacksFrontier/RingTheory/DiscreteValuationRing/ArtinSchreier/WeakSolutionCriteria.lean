@@ -15,7 +15,8 @@ constant parameter, and integral closures of base changes of discrete valuation 
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -27,6 +28,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **An Artin--Schreier layer whose parameter is integral in the base ring is weakly
 unramified.**
@@ -624,3 +626,4 @@ private theorem adjoin_singleton_eq_top_of_adjoin_range_eq_top
   | mul x y _ _ hx hy => exact (Algebra.adjoin S {algebraMap M F z}).mul_mem hx hy
 
 end IsDiscreteValuationRing
+end Stacks

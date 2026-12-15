@@ -49,6 +49,7 @@ and `StacksFrontier.RingTheory.DividedPowers.TateResolution.OddVariable.Existenc
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
@@ -600,3 +601,4 @@ end OddVariableExtension
 end Extension
 
 end DividedPowers.TateResolution
+end Stacks

@@ -34,15 +34,17 @@ model equivalence on derived categories, this file identifies the groups
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -52,8 +54,8 @@ open Deformation.Artin
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -88,7 +90,7 @@ attribute [local instance] AlgebraicGeometry.Space.ProperFlatLift.isEquivalence_
 
 /-- `chartModelFunctor x` is additive. -/
 instance additive_chartModelFunctor : (chartModelFunctor x).Additive :=
-  Functor.additive_of_isEquivalence _
+  CategoryTheory.Functor.additive_of_isEquivalence _
 
 /-- The isomorphism `Φ(𝒪_X ⊗_A M) ≅ 𝒪_X ⊗_A M` on the model: the counit of the model equivalence,
 the module `𝒪_X ⊗_A M` on `X` being by definition the inverse of the model equivalence applied to
@@ -112,7 +114,7 @@ def chartExtTransport (E : DerivedCategory (SheafOfModules.{u}
     tensorPullbackExtGroup B S hS E (chartStructureMap x hx)
         (structureSingleComplex x.obj.obj.left) ((affineBaseTilde A B S hS toS hA).obj M) i ≃+
       (cotangentExtFunctor (chartStructureMap x hx) (chartBaseRingHom x hx) i).obj M :=
-  (ShiftedHom.coefficientAddEquiv (chartModelFunctor x) (chartCoefficientNatIso x hx)
+  (CategoryTheory.ShiftedHom.coefficientAddEquiv (chartModelFunctor x) (chartCoefficientNatIso x hx)
       (chartModelTensorIso x hx) ι M i).trans
     (cotangentExtFunctorObjEquiv (chartStructureMap x hx) (chartBaseRingHom x hx) i M).symm
 
@@ -127,7 +129,7 @@ theorem cotangentExtFunctorObjEquiv_chartExtTransport (E : DerivedCategory (Shea
         (structureSingleComplex x.obj.obj.left) ((affineBaseTilde A B S hS toS hA).obj M) i) :
     cotangentExtFunctorObjEquiv (chartStructureMap x hx) (chartBaseRingHom x hx) i M
         (chartExtTransport x hx E ι M i y) =
-      ShiftedHom.coefficientAddEquiv (chartModelFunctor x) (chartCoefficientNatIso x hx)
+      CategoryTheory.ShiftedHom.coefficientAddEquiv (chartModelFunctor x) (chartCoefficientNatIso x hx)
         (chartModelTensorIso x hx) ι M i y :=
   AddEquiv.apply_symm_apply
     (cotangentExtFunctorObjEquiv (chartStructureMap x hx) (chartBaseRingHom x hx) i M) _
@@ -162,7 +164,7 @@ theorem chartExtTransport_naturality (E : DerivedCategory (SheafOfModules.{u}
     (chartBaseRingHom x hx) i N (chartExtTransport x hx E ι N i w))
       (tensorPullbackExtGroupMap_affineBaseTilde_apply x hx E g i y)).trans ?_
   exact (cotangentExtFunctorObjEquiv_chartExtTransport x hx E ι N i _).trans
-    ((ShiftedHom.coefficientAddEquiv_naturality (chartModelFunctor x) (chartCoefficientNatIso x hx)
+    ((CategoryTheory.ShiftedHom.coefficientAddEquiv_naturality (chartModelFunctor x) (chartCoefficientNatIso x hx)
       (chartModelTensorIso x hx) ι g i y).trans
       ((congrArg (fun z => z ≫ ((DerivedCategory.singleFunctor (modelModules x.obj.obj.left) 0).map
           ((modelTensorFunctor (chartBaseRingHom x hx)).map g))⟦i⟧')
@@ -237,7 +239,7 @@ theorem chartExtTransport_delta (E : DerivedCategory (SheafOfModules.{u}
     (chartBaseRingHom x hx) 2 Sq.X₁ (chartExtTransport x hx E ι Sq.X₁ 2 w))
       (tensorPullbackExtGroupDelta_affineBaseTilde_apply x hx E _ y)).trans ?_
   exact (cotangentExtFunctorObjEquiv_chartExtTransport x hx E ι Sq.X₁ 2 _).trans
-    ((ShiftedHom.coefficientAddEquiv_comp_triangleOfSESδ (chartModelFunctor x)
+    ((CategoryTheory.ShiftedHom.coefficientAddEquiv_comp_triangleOfSESδ (chartModelFunctor x)
       (chartCoefficientNatIso x hx) (chartModelTensorIso x hx) ι hS₁ hQ 1 2
         (by norm_num) y).trans
       ((congrArg (fun z => ShiftedHom.comp z hQ.singleδ (show (1 : ℤ) + 1 = 2 by norm_num))
@@ -248,3 +250,4 @@ theorem chartExtTransport_delta (E : DerivedCategory (SheafOfModules.{u}
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

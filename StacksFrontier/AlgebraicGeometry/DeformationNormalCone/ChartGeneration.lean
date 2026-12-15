@@ -34,12 +34,12 @@ universe u
 
 /-- **A ring generated over `A` by two elements whose product comes from `A` has residue field
 extensions of transcendence degree at most one.** -/
-theorem trdeg_residueField_le_one_of_adjoin {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
+theorem _root_.Stacks.trdeg_residueField_le_one_of_adjoin {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (a c : B) (hgen : Algebra.adjoin A {a, c} = ⊤) (r : A) (hr : a * c = algebraMap A B r)
     (p : Ideal A) (q : Ideal B) [p.IsPrime] [q.IsPrime] [q.LiesOver p] :
-    letI := Ideal.ResidueField.algebraOfLiesOver p q
+    letI := Stacks.Ideal.ResidueField.algebraOfLiesOver p q
     Algebra.trdeg p.ResidueField q.ResidueField ≤ 1 := by
-  let := Ideal.ResidueField.algebraOfLiesOver p q
+  let := Stacks.Ideal.ResidueField.algebraOfLiesOver p q
   set K := p.ResidueField
   set L := q.ResidueField
   set φ : B →+* L := algebraMap B L

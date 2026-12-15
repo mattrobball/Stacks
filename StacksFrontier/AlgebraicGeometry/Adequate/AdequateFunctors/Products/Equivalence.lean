@@ -31,6 +31,7 @@ This is the third part of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u u₁ v₁
 
@@ -552,3 +553,4 @@ public noncomputable def adequateFunctorProductEquivalence (n : ℕ)
         (fun i => (G i).obj) (fun i => (H i).obj) (fun i => (η i).hom) B x i)⟩⟩⟩)
 
 end AdequateFunctor
+end Stacks

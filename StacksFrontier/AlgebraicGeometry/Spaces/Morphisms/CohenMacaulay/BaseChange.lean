@@ -70,26 +70,28 @@ the same for the chart morphism `V' ⟶ V` directly from the chart definition of
 * [Stacks Project, Tag 0CUW](https://stacks.math.columbia.edu/tag/0CUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-level transfer along an étale square -/
 
 /-- Cohen–Macaulayness of a morphism of schemes at a point transfers across a commuting square
 with étale verticals. -/
 private theorem schemeIsCohenMacaulayAt_iff_of_etale_square
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V)
-    (ha : Etale a) (hb : Etale b) (hcomm : a ≫ h = h' ≫ b) (x' : U')
-    (hf' : ∀ y, IsLocallyNoetherian (h'.fiber y))
-    (hf : ∀ y, IsLocallyNoetherian (h.fiber y)) :
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V)
+    (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b) (hcomm : a ≫ h = h' ≫ b) (x' : U')
+    (hf' : ∀ y, AlgebraicGeometry.IsLocallyNoetherian (h'.fiber y))
+    (hf : ∀ y, AlgebraicGeometry.IsLocallyNoetherian (h.fiber y)) :
     Scheme.Hom.IsCohenMacaulayAt h' hf' x' ↔ Scheme.Hom.IsCohenMacaulayAt h hf (a x') := by
   have hb' : b (h' x') = h (a x') := by
-    rw [← Scheme.Hom.comp_apply, ← hcomm, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have key : ∀ (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop),
       MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q →
       (Q (MorphismOfGerms.ofSchemeHom h (a x')) ↔
@@ -112,14 +114,14 @@ private theorem schemeIsCohenMacaulayAt_iff_of_etale_square
 
 /-! ### Shared chart machinery -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Cohen–Macaulayness of a morphism of algebraic spaces at a point of its source, read off a
 pointed étale chart whose chart morphism has locally Noetherian fibres. -/
 theorem isCohenMacaulayAt_iff_chart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (x : points B S hS X)
     (c : EtaleChartAtPoint B S hS f x)
-    (hc : ∀ y, IsLocallyNoetherian
+    (hc : ∀ y, AlgebraicGeometry.IsLocallyNoetherian
       (((BigFppfOver.toScheme B S hS).map c.h).fiber y)) :
     IsCohenMacaulayAt B S hS f x ↔
       Scheme.Hom.IsCohenMacaulayAt ((BigFppfOver.toScheme B S hS).map c.h) hc
@@ -151,8 +153,8 @@ section Statements
 chart morphisms. -/
 private theorem isCohenMacaulayAt_pull_iff_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x')
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x')
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
     IsCohenMacaulayAt B S hS (pullback.snd f g) x' ↔
       Scheme.Hom.IsCohenMacaulayAt
         (pullback.snd ((BigFppfOver.toScheme B S hS).map C.p)
@@ -176,7 +178,7 @@ private theorem isCohenMacaulayAt_pull_iff_of_chartData
 the base change to the chart point of the source. -/
 private theorem fst_iso_hom_chartPull_sourcePoint
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     (pullback.fst ((BigFppfOver.toScheme B S hS).map C.p)
       ((BigFppfOver.toScheme B S hS).map C.q))
       ((PreservesPullback.iso (BigFppfOver.toScheme B S hS) C.p C.q).hom
@@ -190,8 +192,8 @@ private theorem fst_iso_hom_chartPull_sourcePoint
 morphism. -/
 private theorem isCohenMacaulayAt_source_iff_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
-    IsCohenMacaulayAt B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) x') ↔
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    IsCohenMacaulayAt B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') ↔
       Scheme.Hom.IsCohenMacaulayAt ((BigFppfOver.toScheme B S hS).map C.p) C.pFiber
         ((pullback.fst ((BigFppfOver.toScheme B S hS).map C.p)
           ((BigFppfOver.toScheme B S hS).map C.q))
@@ -210,14 +212,14 @@ theorem isCohenMacaulayAt_pullback_snd
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
     (hcm : IsCohenMacaulayAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x')) :
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x')) :
     IsCohenMacaulayAt B S hS (pullback.snd f g) x' := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   exact (isCohenMacaulayAt_pull_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.isCohenMacaulayAt_pullback _ _ C.pFiber _
+    (isCohenMacaulayAt_pullback _ _ C.pFiber _
       ((isCohenMacaulayAt_source_iff_of_chartData B S hS C).mp hcm))
 
 /-- **Stacks 0E0Z, part (2).** Cohen–Macaulayness descends from the base change when the
@@ -228,11 +230,11 @@ theorem isCohenMacaulayAt_of_pullback_snd_of_isFlatAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
-    (hflat : IsFlatAt B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) x'))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
+    (hflat : IsFlatAt B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x'))
     (hcm : IsCohenMacaulayAt B S hS (pullback.snd f g) x') :
     IsCohenMacaulayAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x') := by
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   have hfst := fst_iso_hom_chartPull_sourcePoint B S hS C
@@ -241,7 +243,7 @@ theorem isCohenMacaulayAt_of_pullback_snd_of_isFlatAt
       (hflat C.chartSource)
   rw [← hfst] at hflatScheme
   exact (isCohenMacaulayAt_source_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.isCohenMacaulayAt_of_pullback_of_flat _ _ C.pFiber _
+    (isCohenMacaulayAt_of_pullback_of_flat _ _ C.pFiber _
       hflatScheme ((isCohenMacaulayAt_pull_iff_of_chartData B S hS C).mp hcm))
 
 /-- **Stacks 0E0Z, part (3).** Cohen–Macaulayness descends from the base change when the base
@@ -252,11 +254,11 @@ theorem isCohenMacaulayAt_of_pullback_snd_of_isFlatAt_base
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
-    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (pullback f g))
-    (hflat : IsFlatAt B S hS g (pointsMap B S hS (pullback f g) (pullback.snd f g) x'))
+    (hg : IsLocallyOfFiniteType B S hS g) (x' : points B S hS (Limits.pullback f g))
+    (hflat : IsFlatAt B S hS g (pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) x'))
     (hcm : IsCohenMacaulayAt B S hS (pullback.snd f g) x') :
     IsCohenMacaulayAt B S hS f
-      (pointsMap B S hS (pullback f g) (pullback.fst f g) x') := by
+      (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') := by
   obtain ⟨C⟩ := exists_baseChangeChartData B S hS hX hY hY' f g hf hg x'
   have := C.qLft
   have hsnd : (pullback.snd ((BigFppfOver.toScheme B S hS).map C.p)
@@ -272,7 +274,7 @@ theorem isCohenMacaulayAt_of_pullback_snd_of_isFlatAt_base
       (hflat C.chartBase)
   rw [← hsnd] at hflatScheme
   exact (isCohenMacaulayAt_source_iff_of_chartData B S hS C).mpr
-    (_root_.AlgebraicGeometry.isCohenMacaulayAt_of_pullback_of_flat_base _ _ C.pFiber _
+    (isCohenMacaulayAt_of_pullback_of_flat_base _ _ C.pFiber _
       hflatScheme ((isCohenMacaulayAt_pull_iff_of_chartData B S hS C).mp hcm))
 
 end Statements
@@ -280,3 +282,4 @@ end Statements
 end AlgebraicGeometry.Space
 
 end
+end Stacks

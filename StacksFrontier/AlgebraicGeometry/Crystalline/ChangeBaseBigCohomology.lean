@@ -44,6 +44,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 04BD](https://stacks.math.columbia.edu/tag/04BD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,8 +57,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -92,7 +93,7 @@ continuous functor of sites and hence a right adjoint: the left exact half of
 [Stacks, Tag 04BD](2). -/
 instance changeBaseBigModulePullback_preservesFiniteLimits :
     PreservesFiniteLimits (changeBaseBigModulePullback S S' f g h) :=
-  SheafOfModules.preservesFiniteLimits_pushforward _
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 /-- **The pullback preserves finite colimits**, change of divided power base being cocontinuous
 as well as continuous: the right exact half of [Stacks, Tag 04BD](2). -/
@@ -196,3 +197,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

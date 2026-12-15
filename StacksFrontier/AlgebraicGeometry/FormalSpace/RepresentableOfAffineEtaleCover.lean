@@ -42,15 +42,17 @@ makes it an algebraic space.
 * [Stacks Project, Tag 0AN4](https://stacks.math.columbia.edu/tag/0AN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves which is étale relative to the universe-lifted Yoneda embedding,
 that is representable by objects of the site with étale represented base changes, is
@@ -86,12 +88,12 @@ theorem isAffineFormalAlgebraicSpace_uliftYoneda (V : BigAffineFppf B S hS) :
         ((BigAffineFppf.inclusion B S hS).obj V)) := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
+  let F := BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   refine ⟨satisfiesSetTheoreticCondition_uliftYoneda_aux B S hS _,
     PUnit.{u + 2}, inferInstance, inferInstance, inferInstance,
     (Functor.const PUnit.{u + 2}).obj V, fun _ _ _ ↦ ?_, ⟨?_⟩⟩
-  · exact ⟨inferInstance, Scheme.Hom.surjective _⟩
-  · exact ((Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app _).symm ≪≫
+  · exact ⟨inferInstance, AlgebraicGeometry.Scheme.Hom.surjective _⟩
+  · exact ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app _).symm ≪≫
       IsColimit.coconePointUniqueUpToIso (isColimitConstCocone PUnit.{u + 2} (F.obj V))
         (colimit.isColimit _) ≪≫ HasColimit.isoOfNatIso (Functor.constComp _ V F).symm
 
@@ -116,22 +118,22 @@ theorem exists_isAffineEtaleCover_of_isAlgebraicSpaceULift (Z : FppfSheaf B S hS
     ⟨𝒰.X i, Scheme.size_lt_of_isOpenImmersion (𝒰.f i) W.left.property⟩
   let a₀ (i : 𝒰.I₀) : V₀ i ⟶ W.left := ObjectProperty.homMk (𝒰.f i)
   let V (i : 𝒰.I₀) : BigAffineFppf B S hS :=
-    ⟨Over.mk (a₀ i ≫ W.hom), inferInstanceAs (IsAffine (𝒰.X i))⟩
+    ⟨Over.mk (a₀ i ≫ W.hom), inferInstanceAs (AlgebraicGeometry.IsAffine (𝒰.X i))⟩
   let a (i : 𝒰.I₀) : (BigAffineFppf.inclusion B S hS).obj (V i) ⟶ W := Over.homMk (a₀ i)
   let qS : J.uliftYoneda.{u + 1}.obj W ⟶ Z := ⟨q⟩
   refine ⟨ULift.{u + 1} 𝒰.I₀, fun k ↦ V k.down, fun k ↦ J.uliftYoneda.{u + 1}.map (a k.down) ≫ qS,
     fun k ↦ isAffineFormalAlgebraicSpace_uliftYoneda B S hS (V k.down), fun k ↦ ?_, ?_⟩
   · exact isRepresentableEtale_of_relative_etale B S hS _ (MorphismProperty.comp_mem _ _ _
       (Space.relative_uliftYoneda_map B S hS _ (a k.down)
-        (inferInstanceAs (Etale (𝒰.f k.down)))) hqe)
+        (inferInstanceAs (AlgebraicGeometry.Etale (𝒰.f k.down)))) hqe)
   · -- the affine opens cover `W`, and the atlas covers `Z`
     have hmem : Sieve.ofArrows _ a ∈ J W :=
-      fppf_ofArrows_mem B S hS _ a (fun i ↦ inferInstanceAs (Flat (𝒰.f i)))
-        (fun i ↦ inferInstanceAs (LocallyOfFinitePresentation (𝒰.f i)))
+      fppf_ofArrows_mem B S hS _ a (fun i ↦ inferInstanceAs (AlgebraicGeometry.Flat (𝒰.f i)))
+        (fun i ↦ inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝒰.f i)))
         fun x ↦ 𝒰.exists_eq x
     have h₁ : Sheaf.IsLocallySurjective
         (Limits.Sigma.desc fun k : ULift.{u + 1} 𝒰.I₀ ↦ J.uliftYoneda.{u + 1}.map (a k.down)) := by
-      refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
+      refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
       refine ⟨_, J.pullback_stable s.down hmem, fun T g hg ↦ ?_⟩
       obtain ⟨_, c, _, ⟨i⟩, h⟩ := hg
       refine ⟨⟨i⟩, ⟨c⟩, ?_⟩
@@ -195,7 +197,7 @@ theorem isAffineEtaleCover_sigma {G : FppfSheaf B S hS} {I : Type (u + 1)}
     (hψ : ∀ i, IsRepresentableEtale B S hS (ψ' i))
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc ψ'))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc ψ'))
     {K : I → Type (u + 1)} {A : ∀ i, K i → FppfSheaf B S hS} {w : ∀ i k, A i k ⟶ H i}
     (hw : ∀ i, IsAffineEtaleCover B S hS (A i) (w i)) :
     IsAffineEtaleCover B S hS (fun p : (i : I) × K i ↦ A p.1 p.2)
@@ -203,14 +205,14 @@ theorem isAffineEtaleCover_sigma {G : FppfSheaf B S hS} {I : Type (u + 1)}
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨fun p ↦ (hw p.1).1 p.2,
     fun p ↦ IsRepresentableEtale.comp B S hS ((hw p.1).2.1 p.2) (hψ p.1), ?_⟩
-  have hepiψ : Epi (Sigma.desc ψ') := (Sheaf.isLocallySurjective_iff_epi _).1 hsurj
-  have hrepi : Epi (Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ Sigma.ι H p.1) := by
+  have hepiψ : Epi (Limits.Sigma.desc ψ') := (Sheaf.isLocallySurjective_iff_epi _).1 hsurj
+  have hrepi : Epi (Limits.Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ Sigma.ι H p.1) := by
     refine ⟨fun {Z} c d hcd ↦ Sigma.hom_ext _ _ fun i ↦ ?_⟩
     have := (Sheaf.isLocallySurjective_iff_epi _).1 (hw i).2.2
-    refine (cancel_epi (Sigma.desc (w i))).1 (Sigma.hom_ext _ _ fun k ↦ ?_)
+    refine (cancel_epi (Limits.Sigma.desc (w i))).1 (Sigma.hom_ext _ _ fun k ↦ ?_)
     simpa using congrArg (fun z ↦ Sigma.ι (fun p : (i : I) × K i ↦ A p.1 p.2) ⟨i, k⟩ ≫ z) hcd
-  have hfac : (Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ Sigma.ι H p.1) ≫
-      Sigma.desc ψ' = Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ ψ' p.1 :=
+  have hfac : (Limits.Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ Sigma.ι H p.1) ≫
+      Limits.Sigma.desc ψ' = Limits.Sigma.desc fun p : (i : I) × K i ↦ w p.1 p.2 ≫ ψ' p.1 :=
     Sigma.hom_ext _ _ fun p ↦ by simp
   refine (Sheaf.isLocallySurjective_iff_epi _).2 ?_
   rw [← hfac]
@@ -243,7 +245,7 @@ theorem isRepresentable_of_affineEtaleCover_of_isRepresentable_comp
       IsPullback (pullback.fst p q).hom (pullback.snd p q).hom p.hom q.hom :=
     fun p q ↦ (IsPullback.of_hasPullback p q).map L
   -- the base changes `T ×_Y Uᵢ` are algebraic spaces, so are covered by affine schemes
-  have hPi : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback (a i) s).obj := fun i ↦
+  have hPi : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback (a i) s).obj := fun i ↦
     Space.isAlgebraicSpaceULift_of_iso B S hS
       ((L.mapIso (pullbackSymmetry (a i) s ≪≫ pullbackLeftPullbackSndIso ξS f (a i)) ≪≫
         (hsq ξS (a i ≫ f)).isoPullback).symm) (h i T ξ)
@@ -251,22 +253,22 @@ theorem isRepresentable_of_affineEtaleCover_of_isRepresentable_comp
     exists_isAffineEtaleCover_of_isAlgebraicSpaceULift B S hS _ (hPi i)
   have hcover := isAffineEtaleCover_sigma B S hS
     (fun i ↦ isRepresentableEtale_pullback_snd B S hS (a i) s (ha.2.1 i))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd s a ha.2.2) hb
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd s a ha.2.2) hb
   -- the set-theoretic condition, from representable relative products
-  have hset : SatisfiesSetTheoreticCondition B S hS (pullback ξS f) :=
+  have hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback ξS f) :=
     satisfiesSetTheoreticCondition_pullback_of_hasRepresentableRelativeProducts B S hS ξS f
       (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY)
       (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS
         (isFormalAlgebraicSpace_uliftYoneda B S hS T))
       (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hX)
       (satisfiesSetTheoreticCondition_uliftYoneda B S hS T) hX.1
-  have hP : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξS f).obj := by
+  have hP : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξS f).obj := by
     refine isAlgebraicSpace_of_affineSchemeAtlas B S hS _
       ⟨hset, _, _, _, hcover.1, hcover.2.1, hcover.2.2⟩
       ⟨_, _, _, hcover.1, fun p ↦ ?_, hcover.2.1, hcover.2.2⟩
     let W := (BigAffineFppf.inclusion B S hS).obj (V p.1 p.2)
     refine ⟨(Over.post B.inclusion).obj W, (V p.1 p.2).property, ⟨?_⟩⟩
-    refine ((Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app W).symm ≪≫
+    refine ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app W).symm ≪≫
       (presheafToSheaf J (Type (u + 1))).mapIso
         (Functor.isoWhiskerRight ?_ uliftFunctor.{u + 1, u})
     let hF := Functor.FullyFaithful.ofFullyFaithful (Over.post (X := B.obj hS) B.inclusion)
@@ -278,3 +280,4 @@ theorem isRepresentable_of_affineEtaleCover_of_isRepresentable_comp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

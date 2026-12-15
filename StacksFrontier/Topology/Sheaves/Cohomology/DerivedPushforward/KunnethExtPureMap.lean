@@ -48,8 +48,8 @@ variable (Z : RingedSpace.{u, u})
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The flip of the middle two factors is natural in its first two arguments. -/
-theorem middleFour_natural_left {H H' G G' : DerivedCategory (Mod Z.sheaf)} (x : H ⟶ H')
-    (y : G ⟶ G') (A B : DerivedCategory (Mod Z.sheaf)) :
+theorem middleFour_natural_left {H H' G G' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : H ⟶ H')
+    (y : G ⟶ G') (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     tensorMap Z (tensorMap Z x y) (𝟙 (tensorObj Z A B)) ≫ middleFour Z H' G' A B =
       middleFour Z H G A B ≫ tensorMap Z (tensorMap Z x (𝟙 A)) (tensorMap Z y (𝟙 B)) := by
   let := canonicalDerivedMonoidal Z.sheaf
@@ -60,14 +60,14 @@ theorem middleFour_natural_left {H H' G G' : DerivedCategory (Mod Z.sheaf)} (x :
 /-- Evaluation as a bijection: `x ↦ (x ⊗ 1) ≫ ev` identifies morphisms `C ⟶ R SheafHom(A, B)`
 with morphisms `C ⊗^𝐋 A ⟶ B`. It is the tensor–internal-hom bijection of [Stacks, Tag 08DI]
 followed by the comparison of the two derived tensor products. -/
-def sheafHomEvalEquiv (C A B : DerivedCategory (Mod Z.sheaf)) :
+def sheafHomEvalEquiv (C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (C ⟶ sheafHomObj Z A B) ≃ (tensorObj Z C A ⟶ B) :=
   (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
       (Stacks.SheafOfModules.ringedSite Z.sheaf) C A B).toEquiv.trans
     ((((tensorBridge Z).app C).app A).homCongr (Iso.refl B))
 
 /-- The bijection `sheafHomEvalEquiv` is tensoring with the identity followed by evaluation. -/
-theorem sheafHomEvalEquiv_apply (C A B : DerivedCategory (Mod Z.sheaf))
+theorem sheafHomEvalEquiv_apply (C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (x : C ⟶ sheafHomObj Z A B) :
     sheafHomEvalEquiv Z C A B x = tensorMap Z x (𝟙 A) ≫ sheafHomEval Z A B :=
   (congrArg (((tensorBridge Z).inv.app C).app A ≫ ·) (Category.comp_id _)).trans
@@ -75,7 +75,7 @@ theorem sheafHomEvalEquiv_apply (C A B : DerivedCategory (Mod Z.sheaf))
 
 /-- `sheafHomEvalEquiv` is the bijection of [Stacks, Tag 08DI] preceded by the comparison of the
 two derived tensor products. -/
-theorem sheafHomEvalEquiv_eq (C A B : DerivedCategory (Mod Z.sheaf))
+theorem sheafHomEvalEquiv_eq (C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (x : C ⟶ sheafHomObj Z A B) :
     sheafHomEvalEquiv Z C A B x = ((tensorBridge Z).inv.app C).app A ≫
       AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
@@ -83,8 +83,8 @@ theorem sheafHomEvalEquiv_eq (C A B : DerivedCategory (Mod Z.sheaf))
   (sheafHomEvalEquiv_apply Z C A B x).trans (tensorMap_id_comp_sheafHomEval Z A B C x)
 
 /-- `sheafHomEvalEquiv` is natural in the source. -/
-theorem sheafHomEvalEquiv_comp {C C' : DerivedCategory (Mod Z.sheaf)}
-    (A B : DerivedCategory (Mod Z.sheaf)) (g : C' ⟶ C) (x : C ⟶ sheafHomObj Z A B) :
+theorem sheafHomEvalEquiv_comp {C C' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
+    (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) (g : C' ⟶ C) (x : C ⟶ sheafHomObj Z A B) :
     sheafHomEvalEquiv Z C' A B (g ≫ x) = tensorMap Z g (𝟙 A) ≫ sheafHomEvalEquiv Z C A B x := by
   have h : tensorMap Z (g ≫ x) (𝟙 A) = tensorMap Z g (𝟙 A) ≫ tensorMap Z x (𝟙 A) :=
     (congrArg (tensorMap Z (g ≫ x)) (Category.id_comp (𝟙 A)).symm).trans
@@ -95,7 +95,7 @@ theorem sheafHomEvalEquiv_comp {C C' : DerivedCategory (Mod Z.sheaf)}
 
 /-- The transpose of the morphism of [Stacks, Tag 0FXP] under `sheafHomEvalEquiv` is the flip of
 the middle two factors followed by the tensor product of the two evaluations. -/
-theorem sheafHomEvalEquiv_sheafHomTensorMap (A A' B B' : DerivedCategory (Mod Z.sheaf)) :
+theorem sheafHomEvalEquiv_sheafHomTensorMap (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     sheafHomEvalEquiv Z _ _ _ (sheafHomTensorMap Z A A' B B') =
       middleFour Z (sheafHomObj Z A A') (sheafHomObj Z B B') A B ≫
         tensorMap Z (sheafHomEval Z A A') (sheafHomEval Z B B') := by
@@ -118,7 +118,7 @@ and `y : D ⟶ R SheafHom(B, B')`, the transpose of
 is the flip of the middle two factors followed by the tensor product of the transposes of `x`
 and of `y`. -/
 theorem sheafHomEvalEquiv_tensorMap_comp_sheafHomTensorMap
-    {C D A A' B B' : DerivedCategory (Mod Z.sheaf)}
+    {C D A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (x : C ⟶ sheafHomObj Z A A') (y : D ⟶ sheafHomObj Z B B') :
     sheafHomEvalEquiv Z _ _ _ (tensorMap Z x y ≫ sheafHomTensorMap Z A A' B B') =
       middleFour Z C D A B ≫
@@ -141,14 +141,14 @@ variable {Z W : RingedSpace.{u, u}} (h : W ⟶ Z)
 abbrev internalHomTensorPair (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] :
-    DerivedCategory (Mod Z.sheaf) × DerivedCategory (Mod Z.sheaf) ⥤ DerivedCategory (Mod Z.sheaf) :=
+    DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) × DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) ⥤ DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) :=
   DerivedInternalHomPullback.internalHomTensorUncurried Z
 
 /-- The bijection of [Stacks, Tag 08DI], as a family of bijections. -/
 abbrev curryPair (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (A B C : DerivedCategory (Mod Z.sheaf)) :
+    (A B C : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) ≃
       ((internalHomTensorPair Z).obj (A, B) ⟶ C) :=
   (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
@@ -164,7 +164,7 @@ def pullbackTensorPairIso :
 /-- The canonical map `pullbackSheafHomMap` is the comparison
 `DerivedInternalHomPullback.Transpose.homComparison` built from the bijections `curryPair` and the
 isomorphism `pullbackTensorPairIso`. -/
-theorem pullbackSheafHomMap_eq_homComparison (A B : DerivedCategory (Mod Z.sheaf)) :
+theorem pullbackSheafHomMap_eq_homComparison (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     pullbackSheafHomMap h A B =
       DerivedInternalHomPullback.Transpose.homComparison (derivedPullbackFunctor h)
         (Stacks.SheafOfModules.derivedSheafHom Z.sheaf)
@@ -178,7 +178,7 @@ products. -/
 theorem sheafHomEvalEquiv_eq_curryPair (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (C A B : DerivedCategory (Mod Z.sheaf)) (x : C ⟶ sheafHomObj Z A B) :
+    (C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) (x : C ⟶ sheafHomObj Z A B) :
     sheafHomEvalEquiv Z C A B x = ((tensorBridge Z).inv.app C).app A ≫ curryPair Z C A B x :=
   sheafHomEvalEquiv_eq Z C A B x
 
@@ -187,7 +187,7 @@ products. -/
 theorem curryPair_eq_sheafHomEvalEquiv (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (C A B : DerivedCategory (Mod Z.sheaf)) (x : C ⟶ sheafHomObj Z A B) :
+    (C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) (x : C ⟶ sheafHomObj Z A B) :
     curryPair Z C A B x = ((tensorBridge Z).hom.app C).app A ≫ sheafHomEvalEquiv Z C A B x := by
   rw [sheafHomEvalEquiv_eq_curryPair, Iso.hom_inv_id_app_app_assoc]
 
@@ -207,7 +207,7 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 `x : C ⟶ R SheafHom(A, B)` the transpose of `Lh^*x` followed by the canonical map is the
 monoidality comparison of [Stacks, Tag 079U] followed by the derived pullback of the transpose of
 `x`. -/
-theorem curryPair_map_comp_pullbackSheafHomMap {C A B : DerivedCategory (Mod Z.sheaf)}
+theorem curryPair_map_comp_pullbackSheafHomMap {C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (x : C ⟶ sheafHomObj Z A B) :
     curryPair W _ _ _ ((derivedPullbackFunctor h).map x ≫ pullbackSheafHomMap h A B) =
       (pullbackTensorPairIso h).inv.app (C, A) ≫
@@ -224,7 +224,7 @@ theorem curryPair_map_comp_pullbackSheafHomMap {C A B : DerivedCategory (Mod Z.s
 [Stacks, Tag 08I3] is computed: the monoidality isomorphism of [Stacks, Tag 079U] at the derived
 tensor product the derived internal hom is stated over, conjugated by the comparisons of the two
 derived tensor products. -/
-def pullbackEvalIso (C A : DerivedCategory (Mod Z.sheaf)) :
+def pullbackEvalIso (C A : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     tensorObj W ((derivedPullbackFunctor h).obj C) ((derivedPullbackFunctor h).obj A) ≅
       (derivedPullbackFunctor h).obj (tensorObj Z C A) :=
   (((tensorBridge W).app _).app _).symm ≪≫ ((pullbackTensorPairIso h).app (C, A)).symm ≪≫
@@ -234,7 +234,7 @@ def pullbackEvalIso (C A : DerivedCategory (Mod Z.sheaf)) :
 read through `sheafHomEvalEquiv`: for `x : C ⟶ R SheafHom(A, B)`, the transpose of
 `Lh^*x ≫ (Lh^*R SheafHom(A, B) ⟶ R SheafHom(Lh^*A, Lh^*B))` is `pullbackEvalIso` followed by the
 derived pullback of the transpose of `x`. -/
-theorem sheafHomEvalEquiv_map_comp_pullbackSheafHomMap {C A B : DerivedCategory (Mod Z.sheaf)}
+theorem sheafHomEvalEquiv_map_comp_pullbackSheafHomMap {C A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (x : C ⟶ sheafHomObj Z A B) :
     sheafHomEvalEquiv W _ _ _ ((derivedPullbackFunctor h).map x ≫ pullbackSheafHomMap h A B) =
       (pullbackEvalIso h C A).hom ≫
@@ -266,8 +266,8 @@ and `y : D ⟶ R SheafHom(M, M')` on `Y`, the transpose of
   --boxSheafHomMap--> R SheafHom(K ⊠ M, K' ⊠ M')`
 is the flip of the middle two factors followed by the tensor product of the derived pullbacks of
 the transposes of `x` and of `y`, each preceded by `pullbackEvalIso`. -/
-theorem sheafHomEvalEquiv_tensorMap_comp_boxSheafHomMap {C K K' : DerivedCategory (Mod X.sheaf)}
-    {D M M' : DerivedCategory (Mod Y.sheaf)} (x : C ⟶ sheafHomObj X K K')
+theorem sheafHomEvalEquiv_tensorMap_comp_boxSheafHomMap {C K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)}
+    {D M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} (x : C ⟶ sheafHomObj X K K')
     (y : D ⟶ sheafHomObj Y M M') :
     sheafHomEvalEquiv W _ _ _ (tensorMap W ((derivedPullbackFunctor p).map x)
         ((derivedPullbackFunctor q).map y) ≫ boxSheafHomMap p q K K' M M') =

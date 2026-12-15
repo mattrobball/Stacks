@@ -47,11 +47,13 @@ isomorphism as soon as that map of complexes is a quasi-isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Resolution
 
@@ -105,7 +107,7 @@ variable (Γ : C ⥤ M) [Γ.Additive]
 @[ega "0 11.5.4" "special case", sga "4½ Rapport 4.12" "special case"]
 def rightDerivedFunctorPlusObjSingleIsoOfResolution {X : C} {J : HomotopyCategory.Plus C}
     (ι : (HomotopyCategory.Plus.singleFunctor C 0).obj X ⟶ J)
-    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, Γ.rightAcyclic (J.obj.as.X n)) :
+    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, (rightAcyclic Γ (J.obj.as.X n))) :
     Γ.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj X) ≅
       DerivedCategory.Plus.Qh.obj (Γ.mapHomotopyCategoryPlus.obj J) :=
   haveI := isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic Γ J hJ
@@ -141,11 +143,11 @@ private theorem mapDerivedCategoryPlus_map_Qh_map_comp_factorsh {D₀ D : Type*}
     [Abelian D₀] [HasDerivedCategory D₀] [Category* D] [Abelian D] [HasDerivedCategory D]
     (Q : D₀ ⥤ D) [Q.Additive] [PreservesFiniteLimits Q] [PreservesFiniteColimits Q]
     {J₁ J₂ : HomotopyCategory.Plus D₀} (f : J₁ ⟶ J₂) :
-    Q.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Qh.map f) ≫
-        Q.mapDerivedCategoryPlusFactorsh.hom.app J₂ =
-      Q.mapDerivedCategoryPlusFactorsh.hom.app J₁ ≫
+    (mapDerivedCategoryPlus Q).map (DerivedCategory.Plus.Qh.map f) ≫
+        (mapDerivedCategoryPlusFactorsh Q).hom.app J₂ =
+      (mapDerivedCategoryPlusFactorsh Q).hom.app J₁ ≫
         DerivedCategory.Plus.Qh.map (Q.mapHomotopyCategoryPlus.map f) := by
-  simpa using Q.mapDerivedCategoryPlusFactorsh.hom.naturality f
+  simpa using (mapDerivedCategoryPlusFactorsh Q).hom.naturality f
 
 omit [EnoughInjectives C] in
 /-- The comparison of the two resolutions inside `D⁺(𝒞)`: the map `P(J) ⟶ J'` is, after
@@ -157,17 +159,17 @@ private theorem resolution_key {X : C₀} {J : HomotopyCategory.Plus C₀}
     (hι' : IsIso (DerivedCategory.Plus.Qh.map ι'))
     (τ : P.mapHomotopyCategoryPlus.obj J ⟶ J')
     (hτ : P.mapHomotopyCategoryPlus.map ι ≫ τ =
-      (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫ ι') :
-    P.mapDerivedCategoryPlusFactorsh.inv.app J ≫
-        P.mapDerivedCategoryPlus.map (singleFunctorPlusObjIsoQhOfIsIso ι hι).inv ≫
-        (P.mapDerivedCategoryPlusObjSingleIso X).hom ≫
+      ((mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom ≫ ι') :
+    (mapDerivedCategoryPlusFactorsh P).inv.app J ≫
+        (mapDerivedCategoryPlus P).map (singleFunctorPlusObjIsoQhOfIsIso ι hι).inv ≫
+        ((mapDerivedCategoryPlusObjSingleIso P X)).hom ≫
         (singleFunctorPlusObjIsoQhOfIsIso ι' hι').hom =
       DerivedCategory.Plus.Qh.map τ := by
-  suffices h : (P.mapDerivedCategoryPlusObjSingleIso X).hom ≫
+  suffices h : ((mapDerivedCategoryPlusObjSingleIso P X)).hom ≫
       (singleFunctorPlusObjIsoQhOfIsIso ι' hι').hom =
-        P.mapDerivedCategoryPlus.map (singleFunctorPlusObjIsoQhOfIsIso ι hι).hom ≫
-          P.mapDerivedCategoryPlusFactorsh.hom.app J ≫ DerivedCategory.Plus.Qh.map τ by
-    rw [h, ← Functor.map_comp_assoc, Iso.inv_hom_id, Functor.map_id, Category.id_comp,
+        (mapDerivedCategoryPlus P).map (singleFunctorPlusObjIsoQhOfIsIso ι hι).hom ≫
+          (mapDerivedCategoryPlusFactorsh P).hom.app J ≫ DerivedCategory.Plus.Qh.map τ by
+    rw [h, ← Functor.map_comp_assoc, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp,
       Iso.inv_hom_id_app_assoc]
   simp only [singleFunctorPlusObjIsoQhOfIsIso, Iso.trans_hom, Iso.app_hom, asIso_hom,
     Functor.map_comp, Category.assoc, mapDerivedCategoryPlusObjSingleIso_hom]
@@ -182,19 +184,19 @@ under `RΓ₀(X[0]) ≅ Γ₀(J)` and `RΓ((P X)[0]) ≅ Γ(J')`, `derivedSquare
 map of complexes `Γ₀(J) ⟶ r(Γ(J'))` given by `α` applied degreewise followed by `r(Γ(τ))`. -/
 theorem derivedSquareMap_eq_of_resolutions (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : C₀}
     {J : HomotopyCategory.Plus C₀} (ι : (HomotopyCategory.Plus.singleFunctor C₀ 0).obj X ⟶ J)
-    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, Γ₀.rightAcyclic (J.obj.as.X n))
+    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, (rightAcyclic Γ₀ (J.obj.as.X n)))
     {J' : HomotopyCategory.Plus C}
     (ι' : (HomotopyCategory.Plus.singleFunctor C 0).obj (P.obj X) ⟶ J')
-    (hι' : IsIso (DerivedCategory.Plus.Qh.map ι')) (hJ' : ∀ n : ℤ, Γ.rightAcyclic (J'.obj.as.X n))
+    (hι' : IsIso (DerivedCategory.Plus.Qh.map ι')) (hJ' : ∀ n : ℤ, (rightAcyclic Γ (J'.obj.as.X n)))
     (τ : P.mapHomotopyCategoryPlus.obj J ⟶ J')
     (hτ : P.mapHomotopyCategoryPlus.map ι ≫ τ =
-      (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫ ι') :
+      ((mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom ≫ ι') :
     derivedSquareMap α X =
       (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ₀ ι hι hJ).hom ≫
         DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans α).app J ≫
           r.mapHomotopyCategoryPlus.map (Γ.mapHomotopyCategoryPlus.map τ)) ≫
-        r.mapDerivedCategoryPlusFactorsh.inv.app (Γ.mapHomotopyCategoryPlus.obj J') ≫
-        r.mapDerivedCategoryPlus.map
+        (mapDerivedCategoryPlusFactorsh r).inv.app (Γ.mapHomotopyCategoryPlus.obj J') ≫
+        (mapDerivedCategoryPlus r).map
           (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ ι' hι' hJ').inv := by
   have := isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic Γ₀ J hJ
   have := isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic Γ J' hJ'
@@ -202,40 +204,40 @@ theorem derivedSquareMap_eq_of_resolutions (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : 
   let e' := singleFunctorPlusObjIsoQhOfIsIso ι' hι'
   -- the derived comparison, read after the unit of `RΓ₀` at `J`
   have core : Γ₀.rightDerivedFunctorPlusUnith.app J ≫ Γ₀.rightDerivedFunctorPlus.map e.inv ≫
-      derivedSquareMap α X ≫ r.mapDerivedCategoryPlus.map (Γ.rightDerivedFunctorPlus.map e'.hom) =
+      derivedSquareMap α X ≫ (mapDerivedCategoryPlus r).map (Γ.rightDerivedFunctorPlus.map e'.hom) =
         DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans α).app J ≫
           r.mapHomotopyCategoryPlus.map (Γ.mapHomotopyCategoryPlus.map τ)) ≫
-        r.mapDerivedCategoryPlusFactorsh.inv.app (Γ.mapHomotopyCategoryPlus.obj J') ≫
-        r.mapDerivedCategoryPlus.map (Γ.rightDerivedFunctorPlusUnith.app J') := by
+        (mapDerivedCategoryPlusFactorsh r).inv.app (Γ.mapHomotopyCategoryPlus.obj J') ≫
+        (mapDerivedCategoryPlus r).map (Γ.rightDerivedFunctorPlusUnith.app J') := by
     have hnat := (derivedSquareTrans' α).naturality e.inv
     simp only [Functor.comp_map] at hnat
     rw [derivedSquareMap]
     simp only [Category.assoc]
     rw [reassoc_of% hnat, reassoc_of% (unit_comp_derivedSquareTrans'_app α J)]
-    have hk : P.mapDerivedCategoryPlusFactorsh.inv.app J ≫ P.mapDerivedCategoryPlus.map e.inv ≫
-        (P.mapDerivedCategoryPlusObjSingleIso X).hom ≫ e'.hom = DerivedCategory.Plus.Qh.map τ :=
+    have hk : (mapDerivedCategoryPlusFactorsh P).inv.app J ≫ (mapDerivedCategoryPlus P).map e.inv ≫
+        ((mapDerivedCategoryPlusObjSingleIso P X)).hom ≫ e'.hom = DerivedCategory.Plus.Qh.map τ :=
       resolution_key ι hι ι' hι' τ hτ
-    have hk2 : r.mapDerivedCategoryPlus.map
-          (Γ.rightDerivedFunctorPlus.map (P.mapDerivedCategoryPlusFactorsh.inv.app J)) ≫
-        r.mapDerivedCategoryPlus.map
-          (Γ.rightDerivedFunctorPlus.map (P.mapDerivedCategoryPlus.map e.inv)) ≫
-        r.mapDerivedCategoryPlus.map
-          (Γ.rightDerivedFunctorPlus.map (P.mapDerivedCategoryPlusObjSingleIso X).hom) ≫
-        r.mapDerivedCategoryPlus.map (Γ.rightDerivedFunctorPlus.map e'.hom) =
-          r.mapDerivedCategoryPlus.map
+    have hk2 : (mapDerivedCategoryPlus r).map
+          (Γ.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusFactorsh P).inv.app J)) ≫
+        (mapDerivedCategoryPlus r).map
+          (Γ.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlus P).map e.inv)) ≫
+        (mapDerivedCategoryPlus r).map
+          (Γ.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusObjSingleIso P X)).hom) ≫
+        (mapDerivedCategoryPlus r).map (Γ.rightDerivedFunctorPlus.map e'.hom) =
+          (mapDerivedCategoryPlus r).map
             (Γ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map τ)) := by
       simp only [← Functor.map_comp, hk]
     have hu := Γ.rightDerivedFunctorPlusUnith.naturality τ
     simp only [Functor.comp_map] at hu
-    have hu2 : r.mapDerivedCategoryPlus.map
+    have hu2 : (mapDerivedCategoryPlus r).map
           (Γ.rightDerivedFunctorPlusUnith.app (P.mapHomotopyCategoryPlus.obj J)) ≫
-        r.mapDerivedCategoryPlus.map
+        (mapDerivedCategoryPlus r).map
           (Γ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map τ)) =
-        r.mapDerivedCategoryPlus.map
+        (mapDerivedCategoryPlus r).map
           (DerivedCategory.Plus.Qh.map (Γ.mapHomotopyCategoryPlus.map τ)) ≫
-        r.mapDerivedCategoryPlus.map (Γ.rightDerivedFunctorPlusUnith.app J') := by
+        (mapDerivedCategoryPlus r).map (Γ.rightDerivedFunctorPlusUnith.app J') := by
       simp only [← Functor.map_comp, hu]
-    have hr := r.mapDerivedCategoryPlusFactorsh.inv.naturality (Γ.mapHomotopyCategoryPlus.map τ)
+    have hr := (mapDerivedCategoryPlusFactorsh r).inv.naturality (Γ.mapHomotopyCategoryPlus.map τ)
     simp only [Functor.comp_map] at hr
     simpa only [derivedSquareNu, Functor.comp_map, Category.assoc] using
       bookkeeping (DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans α).app J))
@@ -245,10 +247,10 @@ theorem derivedSquareMap_eq_of_resolutions (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : 
         CategoryTheory.inv (Γ₀.rightDerivedFunctorPlusUnith.app J) := rfl
   have hΦ' : (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ ι' hι' hJ').inv =
       Γ.rightDerivedFunctorPlusUnith.app J' ≫ Γ.rightDerivedFunctorPlus.map e'.inv := rfl
-  rw [hΦ₀, hΦ', Functor.map_comp r.mapDerivedCategoryPlus, ← reassoc_of% core]
+  rw [hΦ₀, hΦ', Functor.map_comp (mapDerivedCategoryPlus r), ← reassoc_of% core]
   simp only [Category.assoc, IsIso.inv_hom_id_assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id,
-    Functor.map_id, Category.id_comp]
-  rw [← Functor.map_comp, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id, Functor.map_id,
+    CategoryTheory.Functor.map_id, Category.id_comp]
+  rw [← Functor.map_comp, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
     Category.comp_id]
 
 /-- **The derived comparison of a square is an isomorphism when it is one on resolutions**: in the
@@ -257,13 +259,13 @@ map of complexes `Γ₀(J) ⟶ r(Γ(J'))` (`α` applied degreewise followed by `
 quasi-isomorphism, then `derivedSquareMap α X` is an isomorphism. -/
 theorem isIso_derivedSquareMap_of_resolutions (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : C₀}
     {J : HomotopyCategory.Plus C₀} (ι : (HomotopyCategory.Plus.singleFunctor C₀ 0).obj X ⟶ J)
-    (hι : HomotopyCategory.Plus.quasiIso C₀ ι) (hJ : ∀ n : ℤ, Γ₀.rightAcyclic (J.obj.as.X n))
+    (hι : HomotopyCategory.Plus.quasiIso C₀ ι) (hJ : ∀ n : ℤ, (rightAcyclic Γ₀ (J.obj.as.X n)))
     {J' : HomotopyCategory.Plus C}
     (ι' : (HomotopyCategory.Plus.singleFunctor C 0).obj (P.obj X) ⟶ J')
-    (hι' : HomotopyCategory.Plus.quasiIso C ι') (hJ' : ∀ n : ℤ, Γ.rightAcyclic (J'.obj.as.X n))
+    (hι' : HomotopyCategory.Plus.quasiIso C ι') (hJ' : ∀ n : ℤ, (rightAcyclic Γ (J'.obj.as.X n)))
     (τ : P.mapHomotopyCategoryPlus.obj J ⟶ J')
     (hτ : P.mapHomotopyCategoryPlus.map ι ≫ τ =
-      (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫ ι')
+      ((mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom ≫ ι')
     (hα : HomotopyCategory.Plus.quasiIso M₀ ((mapHomotopyCategoryPlusNatTrans α).app J ≫
       r.mapHomotopyCategoryPlus.map (Γ.mapHomotopyCategoryPlus.map τ))) :
     IsIso (derivedSquareMap α X) := by
@@ -278,14 +280,14 @@ omit [EnoughInjectives C₀] [EnoughInjectives C] in
 theorem isIso_Qh_map_mapHomotopyCategoryPlusResolution {X : C₀} {J : HomotopyCategory.Plus C₀}
     (ι : (HomotopyCategory.Plus.singleFunctor C₀ 0).obj X ⟶ J)
     (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) :
-    IsIso (DerivedCategory.Plus.Qh.map ((P.mapHomotopyCategoryPlusObjSingleIso 0 X).inv ≫
+    IsIso (DerivedCategory.Plus.Qh.map (((mapHomotopyCategoryPlusObjSingleIso P 0 X)).inv ≫
       P.mapHomotopyCategoryPlus.map ι)) := by
   rw [Functor.map_comp]
-  have : IsIso (P.mapDerivedCategoryPlusFactorsh.hom.app _ ≫
+  have : IsIso ((mapDerivedCategoryPlusFactorsh P).hom.app _ ≫
       DerivedCategory.Plus.Qh.map (P.mapHomotopyCategoryPlus.map ι)) := by
     rw [← mapDerivedCategoryPlus_map_Qh_map_comp_factorsh P]
     infer_instance
-  have := IsIso.of_isIso_comp_left (P.mapDerivedCategoryPlusFactorsh.hom.app _)
+  have := IsIso.of_isIso_comp_left ((mapDerivedCategoryPlusFactorsh P).hom.app _)
     (DerivedCategory.Plus.Qh.map (P.mapHomotopyCategoryPlus.map ι))
   infer_instance
 
@@ -296,20 +298,20 @@ complex of `Γ`-acyclic objects.  Then, under `RΓ₀(X[0]) ≅ Γ₀(J)` and `R
 map of complexes `Γ₀(J) ⟶ r(Γ(P(J)))` given by `α` applied degreewise. -/
 theorem derivedSquareMap_eq_of_resolution (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : C₀}
     {J : HomotopyCategory.Plus C₀} (ι : (HomotopyCategory.Plus.singleFunctor C₀ 0).obj X ⟶ J)
-    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, Γ₀.rightAcyclic (J.obj.as.X n))
-    (hPJ : ∀ n : ℤ, Γ.rightAcyclic (P.obj (J.obj.as.X n))) :
+    (hι : IsIso (DerivedCategory.Plus.Qh.map ι)) (hJ : ∀ n : ℤ, (rightAcyclic Γ₀ (J.obj.as.X n)))
+    (hPJ : ∀ n : ℤ, (rightAcyclic Γ (P.obj (J.obj.as.X n)))) :
     derivedSquareMap α X =
       (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ₀ ι hι hJ).hom ≫
         DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans α).app J) ≫
-        r.mapDerivedCategoryPlusFactorsh.inv.app
+        (mapDerivedCategoryPlusFactorsh r).inv.app
           (Γ.mapHomotopyCategoryPlus.obj (P.mapHomotopyCategoryPlus.obj J)) ≫
-        r.mapDerivedCategoryPlus.map (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ
-          ((P.mapHomotopyCategoryPlusObjSingleIso 0 X).inv ≫ P.mapHomotopyCategoryPlus.map ι)
+        (mapDerivedCategoryPlus r).map (rightDerivedFunctorPlusObjSingleIsoOfResolution Γ
+          (((mapHomotopyCategoryPlusObjSingleIso P 0 X)).inv ≫ P.mapHomotopyCategoryPlus.map ι)
           (isIso_Qh_map_mapHomotopyCategoryPlusResolution ι hι) hPJ).inv := by
   refine (derivedSquareMap_eq_of_resolutions α ι hι hJ _
     (isIso_Qh_map_mapHomotopyCategoryPlusResolution ι hι) hPJ (𝟙 _)
     (by rw [Category.comp_id, Iso.hom_inv_id_assoc])).trans ?_
-  rw [Functor.map_id, Functor.map_id]
+  rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
   exact congrArg (fun f => _ ≫ DerivedCategory.Plus.Qh.map f ≫ _)
     (Category.comp_id ((mapHomotopyCategoryPlusNatTrans α).app J))
 
@@ -319,16 +321,17 @@ applied degreewise, `Γ₀(J) ⟶ r(Γ(P(J)))`, is a quasi-isomorphism, then `de
 an isomorphism. -/
 theorem isIso_derivedSquareMap_of_resolution (α : Γ₀ ⟶ P ⋙ Γ ⋙ r) {X : C₀}
     {J : HomotopyCategory.Plus C₀} (ι : (HomotopyCategory.Plus.singleFunctor C₀ 0).obj X ⟶ J)
-    (hι : HomotopyCategory.Plus.quasiIso C₀ ι) (hJ : ∀ n : ℤ, Γ₀.rightAcyclic (J.obj.as.X n))
-    (hPJ : ∀ n : ℤ, Γ.rightAcyclic (P.obj (J.obj.as.X n)))
+    (hι : HomotopyCategory.Plus.quasiIso C₀ ι) (hJ : ∀ n : ℤ, (rightAcyclic Γ₀ (J.obj.as.X n)))
+    (hPJ : ∀ n : ℤ, (rightAcyclic Γ (P.obj (J.obj.as.X n))))
     (hα : HomotopyCategory.Plus.quasiIso M₀ ((mapHomotopyCategoryPlusNatTrans α).app J)) :
     IsIso (derivedSquareMap α X) := by
   rw [derivedSquareMap_eq_of_resolution α ι (isIso_Qh_map_of_mem_quasiIso ι hι) hJ hPJ]
   exact IsIso.comp_isIso' inferInstance
     (IsIso.comp_isIso' (isIso_Qh_map_of_mem_quasiIso _ hα)
-      (IsIso.comp_isIso' (Iso.isIso_hom ((r.mapDerivedCategoryPlusFactorsh.app _).symm))
+      (IsIso.comp_isIso' (Iso.isIso_hom (((mapDerivedCategoryPlusFactorsh r).app _).symm))
         inferInstance))
 
 end Square
 
 end CategoryTheory.Functor
+end Stacks

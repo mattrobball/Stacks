@@ -386,26 +386,26 @@ public theorem pullbackSheafHomSection_factor {Z : Scheme.{u}} (G F : Z.Modules)
     (x : Γ((Scheme.Modules.pullback b).obj ((sheafHomFunctor Z G).obj F), (⊤ : B.Opens))) :
     pullbackSheafHomSection G F a
         ((pullbackObjFactorIso ((sheafHomFunctor Z G).obj F) g hg).hom.app ⊤
-          (pullbackGlobalSections g
+          (AlgebraicGeometry.pullbackGlobalSections g
             ((Scheme.Modules.pullback b).obj ((sheafHomFunctor Z G).obj F)) x)) =
       pullbackHomMap G F g hg (pullbackSheafHomSection G F b x) := by
   have hnat : ((Scheme.Modules.pullback g).map (pullbackSheafHomMap b G F)).app ⊤
-        (pullbackGlobalSections g
+        (AlgebraicGeometry.pullbackGlobalSections g
           ((Scheme.Modules.pullback b).obj ((sheafHomFunctor Z G).obj F)) x) =
-      pullbackGlobalSections g
+      AlgebraicGeometry.pullbackGlobalSections g
           ((sheafHomFunctor B ((Scheme.Modules.pullback b).obj G)).obj
             ((Scheme.Modules.pullback b).obj F))
         ((pullbackSheafHomMap b G F).app (⊤ : B.Opens) x) :=
-    (pullbackGlobalSections_natural g (pullbackSheafHomMap b G F) x).symm
+    (AlgebraicGeometry.pullbackGlobalSections_natural g (pullbackSheafHomMap b G F) x).symm
   have hstep : (pullbackSheafHomMap a G F).app (⊤ : A.Opens)
         ((pullbackObjFactorIso ((sheafHomFunctor Z G).obj F) g hg).hom.app ⊤
-          (pullbackGlobalSections g
+          (AlgebraicGeometry.pullbackGlobalSections g
             ((Scheme.Modules.pullback b).obj ((sheafHomFunctor Z G).obj F)) x)) =
       (sheafHomConj (pullbackObjFactorIso G g hg).inv
             (pullbackObjFactorIso F g hg).hom).app (⊤ : A.Opens)
         ((pullbackSheafHomMap g ((Scheme.Modules.pullback b).obj G)
               ((Scheme.Modules.pullback b).obj F)).app ⊤
-          (pullbackGlobalSections g
+          (AlgebraicGeometry.pullbackGlobalSections g
               ((sheafHomFunctor B ((Scheme.Modules.pullback b).obj G)).obj
                 ((Scheme.Modules.pullback b).obj F))
             ((pullbackSheafHomMap b G F).app (⊤ : B.Opens) x))) := by
@@ -430,7 +430,7 @@ public theorem pullbackSheafHomSection_factor {Z : Scheme.{u}} (G F : Z.Modules)
       ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback b).obj F))
       ((pullbackSheafHomMap g ((Scheme.Modules.pullback b).obj G)
           ((Scheme.Modules.pullback b).obj F)).app ⊤
-        (pullbackGlobalSections g
+        (AlgebraicGeometry.pullbackGlobalSections g
           ((sheafHomFunctor B ((Scheme.Modules.pullback b).obj G)).obj
             ((Scheme.Modules.pullback b).obj F)) z)))
     ((internalHomSectionsTopEquiv ((Scheme.Modules.pullback b).obj G)
@@ -465,29 +465,29 @@ public theorem isHomsComplete_of_isSectionsComplete_of_homEquiv (E G F : Z.Modul
     (hβnat : ∀ {A B : Scheme.{u}} {a : A ⟶ Z} {b : B ⟶ Z} (g : A ⟶ B) (hg : g ≫ b = a)
       (x : Γ((Scheme.Modules.pullback b).obj E, (⊤ : B.Opens))),
       β a ((pullbackObjFactorIso E g hg).hom.app ⊤
-          (pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) x)) =
+          (AlgebraicGeometry.pullbackGlobalSections g ((Scheme.Modules.pullback b).obj E) x)) =
         pullbackHomMap G F g hg (β b x))
     (hE : T.IsSectionsComplete E) : T.IsHomsComplete G F :=
   T.isHomsComplete_of_isSectionsComplete E G F
-    (fun W _ t => β W.ι (pullbackSectionsAt W.ι E W.ι_preimage_self t))
+    (fun W _ t => β W.ι (AlgebraicGeometry.pullbackSectionsAt W.ι E W.ι_preimage_self t))
     (fun W _ => (hβ W.ι).comp (bijective_pullbackSectionsAt_ι W E W.ι_preimage_self))
     (fun W W' _ _ h t => by
       have haV : W'.ι ⁻¹ᵁ W = ⊤ :=
         le_antisymm le_top (le_trans W'.ι_preimage_self.ge
           (leOfHom ((Opens.map W'.ι.base).map (homOfLE h))))
       refine Eq.trans (congrArg (β W'.ι)
-        ((pullbackSectionsAt_restrict W'.ι E h haV W'.ι_preimage_self t).trans
-          (pullbackSectionsAt_factor E (Z.homOfLE h) (Z.homOfLE_ι h)
+        ((AlgebraicGeometry.pullbackSectionsAt_restrict W'.ι E h haV W'.ι_preimage_self t).trans
+          (AlgebraicGeometry.pullbackSectionsAt_factor E (Z.homOfLE h) (Z.homOfLE_ι h)
             W.ι_preimage_self haV t).symm)) ?_
       exact hβnat (Z.homOfLE h) (Z.homOfLE_ι h) _)
     (fun n => β (T.obj n).hom) (fun n => hβ (T.obj n).hom)
     (fun n m h x =>
       (congrArg (β (T.obj n).hom)
-        (pullbackSectionsMap_apply_factor E (T.trans n m h) x)).trans
+        (AlgebraicGeometry.pullbackSectionsMap_apply_factor E (T.trans n m h) x)).trans
           (hβnat (T.trans n m h).left (Over.w (T.trans n m h)) x))
     (fun W hW n t =>
       (congrArg (β (T.obj n).hom)
-        (pullbackSectionsAt_factor E (T.homToOpen hW n) (T.homToOpen_ι hW n)
+        (AlgebraicGeometry.pullbackSectionsAt_factor E (T.homToOpen hW n) (T.homToOpen_ι hW n)
           W.ι_preimage_self (T.preimage_eq_top hW n) t).symm).trans
           (hβnat (T.homToOpen hW n) (T.homToOpen_ι hW n) _))
     hE

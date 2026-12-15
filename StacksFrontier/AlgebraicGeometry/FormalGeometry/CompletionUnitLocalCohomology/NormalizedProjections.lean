@@ -32,7 +32,7 @@ giving the normalized projections `RΓ_J(M)^∧ ⟶ RΓ_J(M/IⁿM)`.
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -41,11 +41,13 @@ same site, base and algebraic space.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u m
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
 
@@ -87,12 +89,12 @@ theorem smallAlgebraEquiv_one_eval (U : (SmallEtale s.site s.base s.containsBase
 /-- The homogeneous pieces of the re-presented algebra are quasi-coherent: after raising both
 to a common universe they are isomorphic to those of the algebra, and quasi-coherence is unchanged
 by raising the universe of the sections, in either direction. -/
-theorem isQuasicoherent_smallAlgebra (n : ℤ) : (s.smallAlgebra.piece n).IsQuasicoherentOnSite := by
-  have h₁ : (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u}
-      (s.algebra.piece n)).IsQuasicoherentOnSite :=
+theorem isQuasicoherent_smallAlgebra (n : ℤ) : (SheafOfModules.IsQuasicoherentOnSite (s.smallAlgebra.piece n)) := by
+  have h₁ : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u}
+      (s.algebra.piece n))) :=
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation' (s.isQuasicoherent n)
-  have h₂ : (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, m}
-      (s.smallAlgebra.piece n)).IsQuasicoherentOnSite :=
+  have h₂ : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, m}
+      (s.smallAlgebra.piece n))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (SheafOfModules.GradedAlgebra.smallPresentationPieceIso s.algebra n).symm h₁
   exact SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation' h₂
@@ -143,3 +145,4 @@ abbrev shrink : RelativeProjSituation.{u, u} where
 theorem shrink_algebra : s.shrink.algebra = s.smallAlgebra := rfl
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

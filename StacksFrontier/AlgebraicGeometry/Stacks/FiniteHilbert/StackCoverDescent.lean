@@ -39,14 +39,16 @@ on the base ([Stacks, Tag 02VO](https://stacks.math.columbia.edu/tag/02VO)).
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
@@ -54,7 +56,7 @@ universe u w v
 
 section Refinement
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the big fppf category over `S` is refined by a covering family whose
 underlying family of schemes is an fpqc covering family.** -/
@@ -65,7 +67,7 @@ theorem exists_fpqc_refinement {U : BigFppfOver B S hS} {I : Type w}
       B.IsCovering ⟨(BigFppfOver.forget B S hS).obj U, E⟩ ∧
       Presieve.ofArrows (fun i => B.inclusion.obj (E.X i))
         (fun i => B.inclusion.map (E.f i)) ∈
-          Scheme.fpqcPrecoverage
+          AlgebraicGeometry.Scheme.fpqcPrecoverage
             (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) ∧
       E.presieve₀ ≤ Sieve.ofArrows (fun i => (BigFppfOver.forget B S hS).obj (V i))
         (fun i => (BigFppfOver.forget B S hS).map (f i)) := by
@@ -75,8 +77,8 @@ theorem exists_fpqc_refinement {U : BigFppfOver B S hS} {I : Type w}
     change Sieve.ofArrows V f ∈ (B.topology.over (B.obj hS)) U at hf
     rwa [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows] at hf
   obtain ⟨E, hE, hER⟩ := Space.exists_covering_refining_sieve B hbase
-  refine ⟨E, hE, Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_, hER⟩
-  simpa [AlgebraicGeometry.IsFppfCovering, Scheme.fppfPrecoverage,
+  refine ⟨E, hE, AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_, hER⟩
+  simpa [AlgebraicGeometry.IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage,
     PreZeroHypercover.presieve₀_map] using B.isFppfCovering_of_isCovering hE
 
 /-- **A covering sieve of the big fppf category over `S` contains a covering family whose
@@ -90,10 +92,10 @@ theorem exists_fpqc_cover_refining {U : BigFppfOver B S hS} {I : Type w}
       (∀ i, Sieve.ofArrows V f (E.f i)) ∧
       Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (E.X i))
         (fun i => (BigFppfOver.toScheme B S hS).map (E.f i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
   classical
   obtain ⟨E, hE, hfpqc, hle⟩ := exists_fpqc_refinement B S hS V f hf
-  have hfac (j : E.I₀) := Functor.exists_factorization_of_ofArrows (hle _ _ ⟨j⟩)
+  have hfac (j : E.I₀) := CategoryTheory.Functor.exists_factorization_of_ofArrows (hle _ _ ⟨j⟩)
   choose idx a ha using hfac
   let E' : PreZeroHypercover U :=
     { I₀ := E.I₀
@@ -119,15 +121,15 @@ section Rank
 change along every member of an fpqc covering family is finite locally free of degree `r` is
 itself finite locally free of degree `r`. See
 [Stacks, Tag 02VO](https://stacks.math.columbia.edu/tag/02VO). -/
-theorem isFiniteLocallyFreeOfRank_of_fpqcCover {T : Scheme.{u}} {I : Type w}
-    (V : I → Scheme.{u}) (f : ∀ i, V i ⟶ T)
-    (hf : Presieve.ofArrows V f ∈ Scheme.fpqcPrecoverage T)
-    {Z : Scheme.{u}} (q : Z ⟶ T) (r : ℕ)
+theorem isFiniteLocallyFreeOfRank_of_fpqcCover {T : AlgebraicGeometry.Scheme.{u}} {I : Type w}
+    (V : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, V i ⟶ T)
+    (hf : Presieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T) (r : ℕ)
     (h : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.snd q (f i)) r) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r := by
-  let P : MorphismProperty Scheme.{u} :=
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
     fun _ _ g => Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r
-  have : MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage :=
+  have : MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     Stacks.Morphisms.isFiniteLocallyFreeOfRank_isLocalAtTarget_fpqc r
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := P) hf ?_
   rintro _ _ _ ⟨i⟩
@@ -169,17 +171,17 @@ theorem productTransition_cocycle [HasBinaryProducts C]
     (hn₁ : n ≫ prod.fst = t.hom ≫ prod.fst ≫ prod.fst)
     (hn₂ : n ≫ prod.snd = t.hom ≫ prod.snd)
     (hmn : m ≫ b ≫ prod.snd = n ≫ c ≫ prod.snd) :
-    prod.map a (𝟙 X₃) ≫ prodMapLastTwo b = prodMapFirstThird c := by
+    prod.map a (𝟙 X₃) ≫ CategoryTheory.Limits.prodMapLastTwo b = CategoryTheory.Limits.prodMapFirstThird c := by
   refine (cancel_epi t.hom).mp ?_
   refine prod.hom_ext ?_ ?_
   · refine prod.hom_ext ?_ ?_
-    · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc, ha, hc]
-    · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc, hb, ha']
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc, ha, hc]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc, hb, ha']
   · have hm : t.hom ≫ prod.map a (𝟙 X₃) ≫ prod.lift (prod.fst ≫ prod.snd) prod.snd = m := by
       refine prod.hom_ext ?_ ?_ <;> simp [hm₁, hm₂]
     have hn : t.hom ≫ prod.lift (prod.fst ≫ prod.fst) prod.snd = n := by
       refine prod.hom_ext ?_ ?_ <;> simp [hn₁, hn₂]
-    simp only [prodMapLastTwo, prodMapFirstThird, Limits.prod.associator,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Limits.prod.associator,
       Limits.prod.braiding, prod.map_fst_assoc, prod.map_snd_assoc, prod.map_fst, prod.map_snd,
       prod.lift_fst, prod.lift_snd, prod.lift_fst_assoc, prod.lift_snd_assoc, prod.comp_lift,
       Category.comp_id]
@@ -197,12 +199,12 @@ section SchemeDescent
 effective**, in cocone form: there are a degree-`r` finite locally free morphism `q : Z ⟶ T` and
 gluing-invariant morphisms `g i` from the members of the datum to `Z`, each forming a cartesian
 square over `f i`. -/
-theorem exists_scheme_cocone_of_isFiniteLocallyFreeOfRank {T : Scheme.{u}} {I : Type w}
-    {V : I → Scheme.{u}} (f : ∀ i, V i ⟶ T)
-    (hf : Presieve.ofArrows V f ∈ Scheme.fpqcPrecoverage T)
+theorem exists_scheme_cocone_of_isFiniteLocallyFreeOfRank {T : AlgebraicGeometry.Scheme.{u}} {I : Type w}
+    {V : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, V i ⟶ T)
+    (hf : Presieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
     (D : DescentData f) (r : ℕ)
     (hD : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.obj i).hom r) :
-    ∃ (Z : Scheme.{u}) (q : Z ⟶ T),
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ T),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r ∧
       ∃ g : ∀ i, (D.obj i).left ⟶ Z,
         (∀ i, IsPullback (g i) (D.obj i).hom q (f i)) ∧ D.IsGluingInvariant g := by
@@ -226,13 +228,13 @@ end SchemeDescent
 
 section Lift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A cocone of schemes whose vertex carries a degree-`r` finite locally free morphism to an
 object of the site lifts into the site.** -/
 theorem exists_site_cocone_of_scheme_cocone {U : BigFppfOver B S hS} {I : Type w}
     {V W : I → BigFppfOver B S hS} (f : ∀ i, V i ⟶ U) (p : ∀ i, W i ⟶ V i)
-    {Z : Scheme.{u}} (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U) (r : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U) (r : ℕ)
     (hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r)
     (g : ∀ i, (BigFppfOver.toScheme B S hS).obj (W i) ⟶ Z)
     (sq : ∀ i, IsPullback (g i) ((BigFppfOver.toScheme B S hS).map (p i)) q
@@ -279,8 +281,8 @@ end Lift
 
 section Diagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- The cover of an object of the relative finite Hilbert category, viewed as an object of the
@@ -375,7 +377,7 @@ theorem exists_fpqc_cocone_of_diagram {U : BigFppfOver B S hS} {I : Type v}
     (P : I → Object B S hS 𝒳 𝒴 F d) (f : ∀ i, (P i).U ⟶ U)
     (hf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (P i).U)
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
     (R : I → I → Object B S hS 𝒳 𝒴 F d)
     (a : ∀ i j, R i j ⟶ P i) (b : ∀ i j, R i j ⟶ P j)
     (sq : ∀ i j, IsPullback (a i j).f (b i j).f (f i) (f j))
@@ -387,7 +389,7 @@ theorem exists_fpqc_cocone_of_diagram {U : BigFppfOver B S hS} {I : Type v}
     (h₃ : ∀ i j k, c₂₃ i j k ≫ b j k = c₁₃ i j k ≫ b i k)
     (sq₃ : ∀ i j k, IsPullback (c₁₂ i j k).f ((c₂₃ i j k ≫ b j k).f)
       ((a i j).f ≫ f i) (f k)) :
-    ∃ (Z : Scheme.{u}) (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
       (g : ∀ i, (BigFppfOver.toScheme B S hS).obj (P i).Z ⟶ Z),
       (∀ i, IsPullback (g i) ((BigFppfOver.toScheme B S hS).map (P i).q) q
         ((BigFppfOver.toScheme B S hS).map (f i))) ∧
@@ -412,7 +414,7 @@ theorem exists_fpqc_cocone_of_diagram {U : BigFppfOver B S hS} {I : Type v}
     rw [← Category.assoc, hlφ]
     exact (hp₂ i j).symm
   have hcocycle (i j k : I) : prod.map (φ i j).hom (𝟙 (X k)) ≫
-      prodMapLastTwo (φ j k).hom = prodMapFirstThird (φ i k).hom := by
+      CategoryTheory.Limits.prodMapLastTwo (φ j k).hom = CategoryTheory.Limits.prodMapFirstThird (φ i k).hom := by
     let uT := (c₁₂ i j k).f ≫ (a i j).f ≫ f i
     have h23 : (c₂₃ i j k).f ≫ ((a j k).f ≫ f j) = uT := by
       change (c₂₃ i j k).f ≫ ((a j k).f ≫ f j) = (c₁₂ i j k).f ≫ (a i j).f ≫ f i
@@ -503,3 +505,4 @@ end AlgebraicGeometry.Stack.FiniteHilbert
 end
 
 end
+end Stacks

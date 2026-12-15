@@ -69,15 +69,17 @@ supports of sections, are `AlgebraicGeometry.Space.globalSectionsWithSupport` an
 * [Stacks Project, Tag 0A4R](https://stacks.math.columbia.edu/tag/0A4R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_restrictPushGlobalSectionsAb
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -87,7 +89,7 @@ attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modu
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sections killed by restriction -/
 
@@ -149,7 +151,7 @@ If restriction `Γ(X, M) ⟶ Γ(Y, M|_Y)` is onto, then
 theorem shortExact_globalSectionsAbRestrictionKer (j : Y ⟶ X) (hj : IsEtale B S hS j.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
     (hM : Epi ((globalSectionsAbRestriction B S hS j hj).app M)) :
-    (NatTrans.appShortComplex (globalSectionsAbRestrictionKerι B S hS j hj)
+    (CategoryTheory.NatTrans.appShortComplex (globalSectionsAbRestrictionKerι B S hS j hj)
       (globalSectionsAbRestriction B S hS j hj)
       (globalSectionsAbRestrictionKerι_comp B S hS j hj) M).ShortExact where
   exact := by
@@ -200,7 +202,7 @@ theorem epi_globalSectionsAbRestriction_app_of_injective (I : Modules.{u, u} B S
     (SheafOfModules.unit _)
   rw [AddCommGrpCat.epi_iff_surjective]
   intro t
-  obtain ⟨b, hb⟩ := Adjunction.exists_comp_unit_app_eq_of_mono_counit
+  obtain ⟨b, hb⟩ := CategoryTheory.Adjunction.exists_comp_unit_app_eq_of_mono_counit
     (etaleModulePullbackAdjunction B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq))
     (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
@@ -215,7 +217,7 @@ distinguished square and an injective `𝒪_W`-module `I`,
 `0 ⟶ Γ_{W ∖ U}(W, I) ⟶ Γ(W, I) ⟶ Γ(U, I|_U) ⟶ 0` is short exact. -/
 theorem shortExact_globalSectionsAbRestrictionKer_edsOpenHom_of_injective
     (I : Modules.{u, u} B S hS W.obj W.property) [Injective I] :
-    (NatTrans.appShortComplex
+    (CategoryTheory.NatTrans.appShortComplex
       (globalSectionsAbRestrictionKerι B S hS (edsOpenHom B S hS hsq)
         (isEtale_edsOpenHom B S hS hsq))
       (globalSectionsAbRestriction B S hS (edsOpenHom B S hS hsq)
@@ -274,7 +276,7 @@ and an injective `𝒪_X`-module `I`, `0 ⟶ Γ_{X ∖ U}(X, I) ⟶ Γ(X, I) ⟶
 exact. -/
 theorem shortExact_globalSectionsAbRestrictionKer_of_injective
     (I : Modules.{u, u} B S hS X.obj X.property) [Injective I] :
-    (NatTrans.appShortComplex (globalSectionsAbRestrictionKerι B S hS j hje)
+    (CategoryTheory.NatTrans.appShortComplex (globalSectionsAbRestrictionKerι B S hS j hje)
       (globalSectionsAbRestriction B S hS j hje)
       (globalSectionsAbRestrictionKerι_comp B S hS j hje) I).ShortExact :=
   shortExact_globalSectionsAbRestrictionKer B S hS j hje I
@@ -289,7 +291,7 @@ theorem isZero_rightDerived_globalSectionsAbRestrictionKer_succ_of_epi
     (hG : IsZero (((globalSectionsAb B S hS X).rightDerived (n + 1)).obj F))
     (hres : Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) n).app F)) :
     IsZero (((globalSectionsAbRestrictionKer B S hS j hje).rightDerived (n + 1)).obj F) :=
-  isZero_rightDerived_succ_of_epi _ _ (globalSectionsAbRestrictionKerι_comp B S hS j hje)
+  CategoryTheory.isZero_rightDerived_succ_of_epi _ _ (globalSectionsAbRestrictionKerι_comp B S hS j hje)
     (fun I _ => shortExact_globalSectionsAbRestrictionKer_of_injective B S hS j hj hje I)
     F n hG hres
 
@@ -298,3 +300,4 @@ end OpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,15 +22,17 @@ unramified.
 * [Stacks Project, Tag 0CIW](https://stacks.math.columbia.edu/tag/0CIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale 1-morphism of algebraic stacks over `S` is unramified. -/
 @[stacks 0CIW]
@@ -42,3 +44,4 @@ theorem isUnramified_of_isEtale {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

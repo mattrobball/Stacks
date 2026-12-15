@@ -51,15 +51,17 @@ after applying `AlgebraicGeometry.BigFppfOver.toScheme`, which is faithful.
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over `S` is a sheaf for the étale topology on the slice. -/
 public theorem isSheaf_etaleTopology_over_of_isAlgebraicSpace
@@ -75,11 +77,11 @@ public theorem formallyUnramified_of_surjectiveEtaleChart'
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (f : X ⟶ Y) {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hdiag : a ≫ f = yoneda.map ψ ≫ b)
     (hψ : _root_.AlgebraicGeometry.FormallyUnramified
@@ -104,7 +106,7 @@ public theorem formallyUnramified_iff_etaleCharts
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     FormallyUnramified f ↔
       HoldsOnEveryEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) f := by
+        (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   refine ⟨holdsOnEveryEtaleChart_of_formallyUnramified B S hS f, fun hall ↦ ?_⟩
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   obtain ⟨U, a, ψ, hdiag, haSurj, haEtale⟩ :=
@@ -121,13 +123,13 @@ public theorem formallyUnramified_iff_surjectiveEtaleChart
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     FormallyUnramified f ↔
       ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V),
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf b ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf b ∧
         yoneda.map ψ ≫ b = a ≫ f ∧
         _root_.AlgebraicGeometry.FormallyUnramified
@@ -147,3 +149,4 @@ public theorem formallyUnramified_iff_surjectiveEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

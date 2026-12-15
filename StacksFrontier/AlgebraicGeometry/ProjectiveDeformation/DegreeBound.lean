@@ -61,7 +61,7 @@ structure DegreeBoundData (P : PolarizedFamily.{u}) where
   /-- Conclusion (2): the pieces `𝒜'_d = (f')_* (ℒ')^{⊗ d}`, `d ≥ d₀`, are finite locally
   free. -/
   isFiniteLocallyFree (D : P.AdmissibleDeformation) (d : ℕ) (hd : d₀ ≤ d) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := D.S'.ringCatSheaf) (D.sectionPiece d)
   /-- The finite presentation clause of conclusion (3). -/
   finitePresentation (D : P.AdmissibleDeformation) (U : D.S'.Opens) (hU : IsAffineOpen U) :

@@ -25,14 +25,16 @@ Frobenius eigenvectors in the Picard group of `Y_V ⊗ k̄`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An étale morphism does not raise the dimension.** -/
-theorem topologicalKrullDim_le_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] :
+theorem topologicalKrullDim_le_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] :
     topologicalKrullDim X ≤ topologicalKrullDim Y := by
   rw [← IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph,
     TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
@@ -46,7 +48,7 @@ theorem topologicalKrullDim_le_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale 
       IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ Y).isHomeomorph
 
 /-- **A surjective closed morphism does not lower the dimension.** -/
-theorem topologicalKrullDim_le_of_surjective_of_isClosedMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem topologicalKrullDim_le_of_surjective_of_isClosedMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hsurj : Function.Surjective f) (hclosed : IsClosedMap f) :
     topologicalKrullDim Y ≤ topologicalKrullDim X :=
   Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap f f.continuous
@@ -54,45 +56,46 @@ theorem topologicalKrullDim_le_of_surjective_of_isClosedMap {X Y : Scheme.{u}} (
 
 /-- A finite étale morphism with nonempty source onto a connected scheme is surjective: its
 image is open and closed. -/
-theorem surjective_of_finiteEtale {X : Scheme.{u}} [ConnectedSpace X] (Y : FiniteEtaleOver X)
+theorem surjective_of_finiteEtale {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (Y : FiniteEtaleOver X)
     [Nonempty Y.left] : Function.Surjective Y.hom := by
-  have : IsFinite Y.hom := Y.prop.1
-  have : Etale Y.hom := Y.prop.2
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have : PreconnectedSpace ((Functor.fromPUnit X).obj Y.right) :=
     inferInstanceAs (PreconnectedSpace X)
-  have : Nonempty ((𝟭 Scheme).obj Y.left) := inferInstanceAs (Nonempty Y.left)
+  have : Nonempty ((𝟭 AlgebraicGeometry.Scheme).obj Y.left) := inferInstanceAs (Nonempty Y.left)
   rw [← Set.range_eq_univ]
   exact IsClopen.eq_univ ⟨Y.hom.isClosedMap.isClosed_range, Y.hom.isOpenMap.isOpen_range⟩
     (Set.range_nonempty _)
 
 /-- **A connected finite étale cover of a smooth proper curve is a smooth proper geometrically
 irreducible curve over its constant field** `k_Y = Γ(Y, 𝒪_Y)`, a finite extension of `k`. -/
-theorem exists_constantField_of_finiteEtale (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [IsCurve k f] [ConnectedSpace X]
+theorem exists_constantField_of_finiteEtale (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [IsCurve k f] [ConnectedSpace X]
     (Y : FiniteEtaleOver X) [ConnectedSpace Y.left] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
-      (r : Y.left ⟶ Spec (.of K)),
-      r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) = Y.hom ≫ f ∧ IsProper r ∧ Smooth r ∧
-        GeometricallyIrreducible r ∧ IsCurve K r := by
-  have : IsFinite Y.hom := Y.prop.1
-  have : Etale Y.hom := Y.prop.2
+      (r : Y.left ⟶ AlgebraicGeometry.Spec (.of K)),
+      r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) = Y.hom ≫ f ∧ AlgebraicGeometry.IsProper r ∧ AlgebraicGeometry.Smooth r ∧
+        AlgebraicGeometry.GeometricallyIrreducible r ∧ IsCurve K r := by
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have : Nonempty Y.left := ConnectedSpace.toNonempty
   have hdimX : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one f
   have hle : topologicalKrullDim Y.left ≤ 1 := hdimX ▸ topologicalKrullDim_le_of_etale Y.hom
   have hge : 1 ≤ topologicalKrullDim Y.left := hdimX ▸
     topologicalKrullDim_le_of_surjective_of_isClosedMap Y.hom (surjective_of_finiteEtale Y)
       Y.hom.isClosedMap
-  let q : Y.left ⟶ Spec (.of k) := Y.hom ≫ f
-  have : IsProper q := inferInstanceAs (IsProper (Y.hom ≫ f))
-  have : Smooth q := inferInstanceAs (Smooth (Y.hom ≫ f))
+  let q : Y.left ⟶ AlgebraicGeometry.Spec (.of k) := Y.hom ≫ f
+  have : AlgebraicGeometry.IsProper q := inferInstanceAs (AlgebraicGeometry.IsProper (Y.hom ≫ f))
+  have : AlgebraicGeometry.Smooth q := inferInstanceAs (AlgebraicGeometry.Smooth (Y.hom ≫ f))
   obtain ⟨K, _, _, _, _, r, hr, hsm, hproj, hgi, -⟩ :=
     exists_isSeparable_smooth_isProjectiveMorphism_geometricallyIrreducible k q hle
-  have : IsProper r := isProper_of_isProjectiveMorphism r hproj
-  have : GeometricallyReduced r := geometricallyReduced_of_smooth r
-  have : GeometricallyIntegral r :=
-    GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible r
-  have : IsIntegral Y.left := GeometricallyIntegral.isIntegral_of_subsingleton r
+  have : AlgebraicGeometry.IsProper r := isProper_of_isProjectiveMorphism r hproj
+  have : AlgebraicGeometry.GeometricallyReduced r := geometricallyReduced_of_smooth r
+  have : AlgebraicGeometry.GeometricallyIntegral r :=
+    AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible r
+  have : AlgebraicGeometry.IsIntegral Y.left := AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton r
   refine ⟨K, inferInstance, inferInstance, inferInstance, r, hr, inferInstance, hsm, hgi,
     { topologicalKrullDim_eq_one := le_antisymm hle hge }⟩
 
 end AlgebraicGeometry
+end Stacks

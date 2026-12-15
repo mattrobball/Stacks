@@ -40,16 +40,17 @@ approximation functor (**Stacks 07X8**), so it is flat when `xR` is.
 * [Stacks Project, Tag 0CXH](https://stacks.math.columbia.edu/tag/0CXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **The round trip from formal objects over the site to formal objects of the predeformation
 category and back is the identity up to isomorphism.** The levels and transitions of the formal
@@ -203,3 +204,4 @@ theorem realizationsFlatAt_closedFibre
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

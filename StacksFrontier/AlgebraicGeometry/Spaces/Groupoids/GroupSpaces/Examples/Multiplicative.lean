@@ -46,9 +46,10 @@ product of two objects of the site.
 * [Stacks Project, Tag 043J](https://stacks.math.columbia.edu/tag/043J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -150,3 +151,4 @@ theorem multiplicativeGroupSpacePoints_naturality (B : (BigFppfOver ð’ž S hS)áµ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,6 +67,7 @@ open only then; everything about ideals here inherits that hypothesis.
 * [Stacks Project, Tag 0GXE](https://stacks.math.columbia.edu/tag/0GXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Filter
@@ -353,3 +354,4 @@ end Types
 end TopologicalRing
 
 end
+end Stacks

@@ -24,17 +24,19 @@ cohomology `AlgebraicGeometry.Space.squareZeroPreimageIdealCohomologyAddEquiv` c
 No declaration here carries a tag; these are steps of the proof of Stacks 0DPJ.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`X_T` is the inverse image of `T` under the projection `X_{T'} ⟶ T'`**: both are fibre
 products of `X_{T'} ⟶ T' ⟵ T`. -/
@@ -87,8 +89,8 @@ thickening `T ⊂ T'` of affine test schemes over the base, the ideal of the inv
 under `X_{T'} ⟶ T'` has vanishing second cohomology on the small étale site of `X_{T'}`. -/
 def PicardPreimageH2Vanishes (s : PicardSituation B S hS) : Prop :=
   ∀ ⦃T T' : s.SchemesOver⦄ (g : T ⟶ T'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
     ∀ hg : IsSquareZeroClosedImmersion B S hS g.left,
       Subsingleton (Sheaf.H.{u + 1} (thickeningUnitsShortComplex B S hS
         (isFirstOrderThickening_preimage_squareZeroSubspace B S hS g.left hg
@@ -122,3 +124,4 @@ theorem isSmooth_picardStructureMorphism_of_preimageH2Vanishes (D : CoherentSitu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

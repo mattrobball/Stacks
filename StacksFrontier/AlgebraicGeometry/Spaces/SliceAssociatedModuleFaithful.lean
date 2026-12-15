@@ -49,15 +49,17 @@ faithfulness, over an arbitrary base scheme and for the five topologies of Tag 0
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (X : SmallEtale B S hS F)
@@ -69,7 +71,7 @@ identity morphism. -/
 public theorem sliceToOver_obj_mk_id_hom :
     ((sliceToOver B S hS F X).obj (Over.mk (𝟙 X))).hom = 𝟙 (chartScheme X) :=
   CategoryTheory.Functor.map_id
-    (_root_.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS) X
+    (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS) X
 
 /-- **The faithfulness half of Descent, Lemma 0GN7 on the slice at an affine chart.**  Let `X` be
 an étale chart of an algebraic space whose underlying scheme is affine.  Then a morphism of
@@ -91,3 +93,4 @@ public theorem injective_associatedModuleMap_slice [IsAffine (chartScheme X)]
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

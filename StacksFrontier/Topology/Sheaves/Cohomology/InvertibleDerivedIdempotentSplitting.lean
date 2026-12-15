@@ -44,7 +44,7 @@ variable (s : X.presheaf.obj (op ⊤))
 
 /-- Multiplication by the restriction of a global section `s` to `U` commutes with the action of
 `𝒪_X(U)` on sections of an `𝒪_X`-module. -/
-public theorem smul_smul_comm (U : (Opens X.carrier)ᵒᵖ) {F : Mod X.sheaf}
+public theorem smul_smul_comm (U : (Opens X.carrier)ᵒᵖ) {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf}
     (r : (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf).obj.obj U) (m : F.val.obj U) :
     ringSec (U := U) (globalRes s U.unop) • (r • m) =
       r • ringSec (U := U) (globalRes s U.unop) • m :=
@@ -54,7 +54,7 @@ public theorem smul_smul_comm (U : (Opens X.carrier)ᵒᵖ) {F : Mod X.sheaf}
       (mul_smul r (ringSec (U := U) (globalRes s U.unop)) m))
 
 /-- **Multiplication by a global section** `s` of `𝒪_X`, as an endomorphism of an `𝒪_X`-module. -/
-public def smulHom (F : Mod X.sheaf) : F ⟶ F :=
+public def smulHom (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) : F ⟶ F :=
   ⟨{ app := fun U => ModuleCat.ofHom
         { toFun := fun m => ringSec (U := U) (globalRes s U.unop) • m
           map_add' := fun m m' => smul_add _ m m'
@@ -65,18 +65,18 @@ public def smulHom (F : Mod X.sheaf) : F ⟶ F :=
             a • F.val.map f m) (map_globalRes s f))).symm) }⟩
 
 /-- On sections over `U`, `smulHom s F` is multiplication by the restriction of `s` to `U`. -/
-public theorem smulHom_app (F : Mod X.sheaf) (U : (Opens X.carrier)ᵒᵖ) (m : F.val.obj U) :
+public theorem smulHom_app (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) (U : (Opens X.carrier)ᵒᵖ) (m : F.val.obj U) :
     (smulHom s F).val.app U m = ringSec (U := U) (globalRes s U.unop) • m := rfl
 
 /-- Multiplication by a global section commutes with every morphism of `𝒪_X`-modules. -/
 @[reassoc]
-public theorem smulHom_naturality {F G : Mod X.sheaf} (φ : F ⟶ G) :
+public theorem smulHom_naturality {F G : SheafOfModules.DerivedMonoidal.Mod X.sheaf} (φ : F ⟶ G) :
     φ ≫ smulHom s G = smulHom s F ≫ φ := by
   ext U m
   exact ((φ.val.app U).hom.map_smul _ m).symm
 
 /-- Multiplying by `s` and then by `t` is multiplying by `t * s`. -/
-public theorem smulHom_comp (t : X.presheaf.obj (op ⊤)) (F : Mod X.sheaf) :
+public theorem smulHom_comp (t : X.presheaf.obj (op ⊤)) (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) :
     smulHom s F ≫ smulHom t F = smulHom (t * s) F := by
   ext U m
   exact ((mul_smul (ringSec (U := U) (globalRes t U.unop)) (ringSec (U := U) (globalRes s U.unop))
@@ -86,12 +86,12 @@ public theorem smulHom_comp (t : X.presheaf.obj (op ⊤)) (F : Mod X.sheaf) :
 
 /-- Multiplication by a global section, as an endomorphism of the identity functor of the
 category of `𝒪_X`-modules. -/
-public def smulNatTrans : 𝟭 (Mod X.sheaf) ⟶ 𝟭 (Mod X.sheaf) where
+public def smulNatTrans : 𝟭 (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ⟶ 𝟭 (SheafOfModules.DerivedMonoidal.Mod X.sheaf) where
   app F := smulHom s F
   naturality _ _ φ := smulHom_naturality s φ
 
 /-- The component of `smulNatTrans s` at `F` is `smulHom s F`. -/
-public theorem smulNatTrans_app (F : Mod X.sheaf) : (smulNatTrans s).app F = smulHom s F := rfl
+public theorem smulNatTrans_app (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) : (smulNatTrans s).app F = smulHom s F := rfl
 
 /-- Multiplication by `s` followed by multiplication by `t` is multiplication by `t * s`, as
 endomorphisms of the identity functor. -/
@@ -105,7 +105,7 @@ end SMul
 
 section Decomposition
 
-variable (L : LocallyFiniteIdempotents X) {K : CochainComplex (Mod X.sheaf) ℤ}
+variable (L : LocallyFiniteIdempotents X) {K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ}
 
 /-- Multiplication by the idempotent `e_n` is an idempotent endomorphism of the identity
 functor. -/
@@ -129,20 +129,20 @@ identity for `k = n` and as zero otherwise, and such that each `H^n(K)` is an in
 over the factor `e_n 𝒪_X`. Then `K` admits the decomposition of clause (2) of Stacks 0FPG, with
 `𝒪_n = e_n 𝒪_X` and `ℋ^n = H^n(K)`. -/
 public theorem hasInvertibleModuleDecomposition_of_idempotents
-    [HasDerivedCategory.{d} (Mod X.sheaf)]
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
     (hinv : ∀ n, Stacks.SheafOfModules.Tensor.IsInvertibleModule (L.factor n)
       (LocallyFiniteIdempotents.factorModule (actsAsOne_homology hK n))) :
     HasInvertibleModuleDecomposition X (DerivedCategory.Q.obj K) := by
   let _i1 : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   let _i2 : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (DerivedCategory.Q (C := Mod X.sheaf)) :=
+      (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
     Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts _ _
-  let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.sheaf)) :=
-    preservesColimitsOfShape_discrete_shrink.{u} _ _
-  let _i4 : HasExactColimitsOfShape (Discrete (ULift.{u} ℤ)) (Mod X.sheaf) :=
-    (IsGrothendieckAbelian.ab4OfSize (Mod X.sheaf)).ofShape _
-  let _i5 : HasExactColimitsOfShape (Discrete ℤ) (Mod X.sheaf) :=
+  let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
+    CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
+  let _i4 : HasExactColimitsOfShape (Discrete (ULift.{u} ℤ)) (SheafOfModules.DerivedMonoidal.Mod X.sheaf) :=
+    (IsGrothendieckAbelian.ab4OfSize (SheafOfModules.DerivedMonoidal.Mod X.sheaf)).ofShape _
+  let _i5 : HasExactColimitsOfShape (Discrete ℤ) (SheafOfModules.DerivedMonoidal.Mod X.sheaf) :=
     HasExactColimitsOfShape.of_domain_equivalence _ (Discrete.equivalence Equiv.ulift)
   obtain ⟨e⟩ := nonempty_Q_obj_iso_sigma_single (smulNatTrans_idem L) hK
   exact ⟨L.productDecomposition, fun n => LocallyFiniteIdempotents.factorModule

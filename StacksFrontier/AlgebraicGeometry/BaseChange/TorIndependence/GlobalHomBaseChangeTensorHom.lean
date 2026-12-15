@@ -38,16 +38,18 @@ under case (3).
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 namespace AlgebraicGeometry.GlobalHomBaseChange
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,7 +68,7 @@ dimension is `hasFiniteTorDimension_baseChangeStructureSheafComplex`.
 
 section TensorHomDiagonal
 
-variable (Y : Scheme.{u})
+variable (Y : AlgebraicGeometry.Scheme.{u})
 
 /-- **The canonical diagonal of Stacks 0BYS on the ringed space of a scheme is the one of its
 ringed site.**  Both are characterised by the complex-level morphism of Stacks 0BYR between the
@@ -166,7 +168,7 @@ For the cartesian square over `g = Spec(φ)` the tensor factor is `g'_*𝒪_{Y'}
 its finite Tor dimension is `hasFiniteTorDimension_baseChangeStructureSheafComplex`, and the
 statement is then Stacks 0ATN part (3). -/
 public theorem isIso_derivedTensorHomDiagonal_baseChangeStructureSheafComplex
-    (R R' : CommRingCat.{u}) (φ : R ⟶ R') (f : Y ⟶ Spec R)
+    (R R' : CommRingCat.{u}) (φ : R ⟶ R') (f : Y ⟶ AlgebraicGeometry.Spec R)
     (hφ : StacksDraft.TorAmplitude.HasFiniteTorDimensionCanonical R (algebraComplex R R' φ))
     (K M : DerivedCategory
       (Stacks.SheafOfModules.StructureSheafModules Y.toRingedSpace.sheaf))
@@ -182,3 +184,4 @@ end TensorHomDiagonal
 end AlgebraicGeometry.GlobalHomBaseChange
 
 end
+end Stacks

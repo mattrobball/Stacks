@@ -18,7 +18,9 @@ continuity this says that `PrimeSpectrum.comap f` is a spectral map.
 
 @[expose] public section
 
+namespace Stacks
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- The map on prime spectra induced by a ring map is spectral: it is continuous, and a
 quasi-compact open is the complement of the zero locus of a finite set, whose inverse image is
@@ -34,3 +36,4 @@ theorem isSpectralMap_comap {R S : Type*} [CommRing R] [CommRing S] (f : R →+*
   simp
 
 end PrimeSpectrum
+end Stacks

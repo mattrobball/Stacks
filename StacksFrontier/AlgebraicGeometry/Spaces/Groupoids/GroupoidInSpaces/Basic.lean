@@ -29,17 +29,19 @@ pre-relation cut out by its target and source, which is a pre-equivalence relati
 * `AlgebraicGeometry.Space.groupoidPreRelation_isPreEquivalenceRelation`: **Stacks 043X**.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The canonical map from the presheaf of composable pairs of arrows to the presheaf pullback of
 the source and target morphisms. -/
-noncomputable def composableToPullback {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def composableToPullback {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {U R : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (s t : R ⟶ U) :
     Deformation.composableArrows U R s t ⟶ pullback s t :=
   pullback.lift
@@ -54,7 +56,7 @@ noncomputable def composableToPullback {C : BigFppfSite.{u}} {S : Scheme.{u}}
 composition over `B`, whose evaluation at every test scheme is a groupoid. -/
 @[stacks 043W "part (1): groupoid in algebraic spaces"]
 structure GroupoidInAlgebraicSpaces
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS) where
   /-- The algebraic space of objects. -/
   objects : AlgebraicSpaces C S hS
@@ -87,7 +89,7 @@ namespace GroupoidInAlgebraicSpaces
 
 /-- The underlying groupoid in presheaves of a groupoid in algebraic spaces: the same data, with
 the algebraicity of the objects and the morphisms over the base forgotten. -/
-noncomputable def toGroupoidInFunctors {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def toGroupoidInFunctors {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     Deformation.GroupoidInFunctors ((BigFppfOver C S hS)ᵒᵖ) where
@@ -106,7 +108,7 @@ a groupoid, an arrow `x ⟶ y` of that groupoid is the same thing as a `T`-point
 space `R` with `s(a) = x` and `t(a) = y`, and the composite of two such arrows is the `T`-point
 of `R` produced by the composition morphism `c`. -/
 @[stacks 043W "part (1): the T-points of the quintuple are a groupoid category"]
-theorem points_isGroupoid {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem points_isGroupoid {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (T : (BigFppfOver C S hS)ᵒᵖ) :
     G.source ≫ G.objectsToBase = G.arrowsToBase ∧
@@ -125,7 +127,7 @@ theorem points_isGroupoid {C : BigFppfSite.{u}} {S : Scheme.{u}}
 morphism of the underlying groupoids in presheaves whose maps on objects and on arrows are
 morphisms over the base. -/
 @[stacks 043W "part (2): morphism of groupoids in algebraic spaces"]
-structure Hom {C : BigFppfSite.{u}} {S : Scheme.{u}}
+structure Hom {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G H : GroupoidInAlgebraicSpaces C S hS B) where
   /-- The underlying morphism of groupoids in presheaves. -/
@@ -139,7 +141,7 @@ structure Hom {C : BigFppfSite.{u}} {S : Scheme.{u}}
 /-- **The identity morphism of a groupoid in algebraic spaces over `B`.** The identity morphism of
 the underlying groupoid in presheaves, which is a morphism over the base because the identity
 followed by either structure morphism is that structure morphism. -/
-noncomputable def Hom.id {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def Hom.id {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) : Hom G G where
   toGroupoidHom := Deformation.GroupoidInFunctors.Hom.id G.toGroupoidInFunctors
@@ -149,7 +151,7 @@ noncomputable def Hom.id {C : BigFppfSite.{u}} {S : Scheme.{u}}
 /-- **The composition of two morphisms of groupoids in algebraic spaces over `B`.** The
 composition of the underlying morphisms of groupoids in presheaves, which is a morphism over the
 base by the two given compatibilities applied in turn. -/
-noncomputable def Hom.comp {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def Hom.comp {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     {G H K : GroupoidInAlgebraicSpaces C S hS B} (φ : Hom G H) (ψ : Hom H K) : Hom G K where
   toGroupoidHom := Deformation.GroupoidInFunctors.Hom.comp φ.toGroupoidHom ψ.toGroupoidHom
@@ -166,7 +168,7 @@ end GroupoidInAlgebraicSpaces
 
 namespace Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The pre-relation on the object space of a groupoid in algebraic spaces over `B`: the
@@ -232,3 +234,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

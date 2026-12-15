@@ -62,15 +62,17 @@ and by Stacks 02WQ the atlas is exactly the part that can fail when the index ty
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S}
 
 /-- An algebraic space regarded as a sheaf on the big fppf site. -/
@@ -99,10 +101,10 @@ public structure AlgebraicSheafCoproduct {I : Type v}
   on the size of the index type. -/
   exists_atlas : ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ sheaf.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g
 
 namespace AlgebraicSheafCoproduct
@@ -440,7 +442,7 @@ private lemma sheafCofan_universal
     (IsColimit.ofIsoColimit hd e.symm)⟩
 
 private lemma cofan_map_isPullback
-    {C : Type*} [Category* C] [FinitaryExtensive C] [HasPullbacks C] [Balanced C]
+    {C : Type*} [Category* C] [FinitaryExtensive C] [HasPullbacks C] [CategoryTheory.Balanced C]
     {I : Type*} {A B : I → C} {c : Cofan A} {d : Cofan B}
     (hc : IsColimit c) (hd : IsColimit d) (hu : IsUniversalColimit c)
     (f : c.pt ⟶ d.pt) (α : ∀ i, A i ⟶ B i)
@@ -759,8 +761,8 @@ private def totalGluingOver (D : AlgebraicCoproductDescentData f hT hX) :
 
 private lemma totalGluing_cocycle (D : AlgebraicCoproductDescentData f hT hX) :
     prod.map (totalGluing f hT hX Y D).hom (𝟙 _) ≫
-        prodMapLastTwo (totalGluing f hT hX Y D).hom =
-      prodMapFirstThird (totalGluing f hT hX Y D).hom := by
+        CategoryTheory.Limits.prodMapLastTwo (totalGluing f hT hX Y D).hom =
+      CategoryTheory.Limits.prodMapFirstThird (totalGluing f hT hX Y D).hom := by
   apply (sheafProductCofanIsColimit hT.isSheaf
     (sourceCofanIsColimit f hT hX Y D) (baseCofanIsColimit f hT hX Y)).hom_ext
     (overProduct_isSheaf hT.isSheaf
@@ -776,11 +778,11 @@ private lemma totalGluing_cocycle (D : AlgebraicCoproductDescentData f hT hX) :
       prod.map (prod.map (baseι f hT hX Y i) (totalι f hT hX Y D j))
         (baseι f hT hX Y k) by simp]
   rw [Category.assoc,
-    prodMapLastTwo_naturality (baseι f hT hX Y i) (totalι f hT hX Y D j)
+    CategoryTheory.Limits.prodMapLastTwo_naturality (baseι f hT hX Y i) (totalι f hT hX Y D j)
       (baseι f hT hX Y k) (baseι f hT hX Y j) (totalι f hT hX Y D k)
       _ _ (totalGluing_ι f hT hX Y D j k)]
   rw [← Category.assoc, D.obj.cocycle]
-  exact (prodMapFirstThird_naturality (totalι f hT hX Y D i) (baseι f hT hX Y j)
+  exact (CategoryTheory.Limits.prodMapFirstThird_naturality (totalι f hT hX Y D i) (baseι f hT hX Y j)
     (baseι f hT hX Y k) (baseι f hT hX Y i) (totalι f hT hX Y D k)
     _ _ (totalGluing_ι f hT hX Y D i k)).symm
 
@@ -1027,7 +1029,7 @@ private lemma restrictedSource_isPullback
       (prod.map (structureMap (Y.desc (spaceSheaf T hT) f) (E.obj PUnit.unit))
         (𝟙 (Over.mk (Y.desc (spaceSheaf T hT) f))))
       (prod.map (baseι f hT hX Y i) (baseι f hT hX Y j)) :=
-  IsPullback.prod (restrictedObject_isPullback f hT hX Y E i) IsPullback.of_id_snd
+  CategoryTheory.Limits.IsPullback.prod (restrictedObject_isPullback f hT hX Y E i) IsPullback.of_id_snd
 
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 private lemma restrictedTarget_isPullback
@@ -1040,7 +1042,7 @@ private lemma restrictedTarget_isPullback
       (prod.map (𝟙 (Over.mk (Y.desc (spaceSheaf T hT) f)))
         (structureMap (Y.desc (spaceSheaf T hT) f) (E.obj PUnit.unit)))
       (prod.map (baseι f hT hX Y i) (baseι f hT hX Y j)) :=
-  IsPullback.prod IsPullback.of_id_snd (restrictedObject_isPullback f hT hX Y E j)
+  CategoryTheory.Limits.IsPullback.prod IsPullback.of_id_snd (restrictedObject_isPullback f hT hX Y E j)
 
 private def restrictedSourceComparison
     (E : DescentData (fun _ : PUnit.{w + 1} ↦ Y.desc (spaceSheaf T hT) f)
@@ -1109,8 +1111,8 @@ private lemma restrictedCocycle
     (E : DescentData (fun _ : PUnit.{w + 1} ↦ Y.desc (spaceSheaf T hT) f)
       hT (fun _ => Y.isAlgebraicSpace)) (i j k : I) :
     prod.map (restrictedGluing f hT hX Y E i j).hom.left (𝟙 (Over.mk (f k))) ≫
-        prodMapLastTwo (restrictedGluing f hT hX Y E j k).hom.left =
-      prodMapFirstThird (restrictedGluing f hT hX Y E i k).hom.left := by
+        CategoryTheory.Limits.prodMapLastTwo (restrictedGluing f hT hX Y E j k).hom.left =
+      CategoryTheory.Limits.prodMapFirstThird (restrictedGluing f hT hX Y E i k).hom.left := by
   let a := restrictedObjectInclusion f hT hX Y E i
   let b := restrictedObjectInclusion f hT hX Y E j
   let c := restrictedObjectInclusion f hT hX Y E k
@@ -1124,9 +1126,9 @@ private lemma restrictedCocycle
     (𝟙 (Over.mk (f k)))
   let globalFirst := prod.map (E.gluing PUnit.unit PUnit.unit).hom.left
     (𝟙 (Over.mk (Y.desc (spaceSheaf T hT) f)))
-  let localTail := prodMapLastTwo (A := Over.mk (f i))
+  let localTail := CategoryTheory.Limits.prodMapLastTwo (A := Over.mk (f i))
     (restrictedGluing f hT hX Y E j k).hom.left
-  let globalTail := prodMapLastTwo (A := Over.mk (Y.desc (spaceSheaf T hT) f))
+  let globalTail := CategoryTheory.Limits.prodMapLastTwo (A := Over.mk (Y.desc (spaceSheaf T hT) f))
     (E.gluing PUnit.unit PUnit.unit).hom.left
   have hai := baseι_mono f hT hX Y i
   have hbj := baseι_mono f hT hX Y j
@@ -1139,16 +1141,16 @@ private lemma restrictedCocycle
       Category.id_comp, Category.comp_id]
     rw [restrictedGluing_naturality f hT hX Y E i j]
   have htail : middleIncl ≫ globalTail = localTail ≫ targetIncl :=
-    prodMapLastTwo_naturality ai b ck bj c _ _ (restrictedGluing_naturality f hT hX Y E j k)
+    CategoryTheory.Limits.prodMapLastTwo_naturality ai b ck bj c _ _ (restrictedGluing_naturality f hT hX Y E j k)
   apply (cancel_mono targetIncl).mp
   calc
     (localFirst ≫ localTail) ≫ targetIncl =
         sourceIncl ≫ (globalFirst ≫ globalTail) := by
       rw [Category.assoc, ← htail, ← Category.assoc, hhead, Category.assoc]
-    _ = sourceIncl ≫ prodMapFirstThird (E.gluing PUnit.unit PUnit.unit).hom.left := by
+    _ = sourceIncl ≫ CategoryTheory.Limits.prodMapFirstThird (E.gluing PUnit.unit PUnit.unit).hom.left := by
       rw [E.cocycle PUnit.unit PUnit.unit PUnit.unit]
-    _ = prodMapFirstThird (restrictedGluing f hT hX Y E i k).hom.left ≫ targetIncl :=
-      prodMapFirstThird_naturality a bj ck ai c _ _ (restrictedGluing_naturality f hT hX Y E i k)
+    _ = CategoryTheory.Limits.prodMapFirstThird (restrictedGluing f hT hX Y E i k).hom.left ≫ targetIncl :=
+      CategoryTheory.Limits.prodMapFirstThird_naturality a bj ck ai c _ _ (restrictedGluing_naturality f hT hX Y E i k)
 
 private abbrev restrictedDescentData
     (E : DescentData (fun _ : PUnit.{w + 1} ↦ Y.desc (spaceSheaf T hT) f)
@@ -1448,3 +1450,4 @@ public noncomputable def familyCoproductEquivalence
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

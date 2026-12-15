@@ -41,11 +41,13 @@ lands on `(2)` and that of `Spec ℤ` on `(0)`.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem powers_two_le_nonZeroDivisors :
     Submonoid.powers (2 : ℤ) ≤ nonZeroDivisors ℤ := by
@@ -57,12 +59,12 @@ private theorem powers_two_le_nonZeroDivisors :
 instance isDomain_localizationAwayTwo : IsDomain (Localization.Away (2 : ℤ)) :=
   Localization.Away.isDomain (by norm_num)
 
-private instance : Finite (irreducibleComponents (Spec (CommRingCat.of ℤ))) := by
+private instance : Finite (irreducibleComponents (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) := by
   rw [irreducibleComponents_eq_singleton]
   infer_instance
 
 private instance :
-    Finite (irreducibleComponents (Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) := by
+    Finite (irreducibleComponents (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) := by
   rw [irreducibleComponents_eq_singleton]
   infer_instance
 
@@ -70,11 +72,11 @@ private instance :
 birational by Stacks 01RQ and commutes with the structure morphisms by construction, so Stacks
 0BAC applies. -/
 theorem birationalOver_specLocalizationAwayTwo :
-    Scheme.BirationalOver
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
-      (𝟙 (Spec (CommRingCat.of ℤ))) := by
+    AlgebraicGeometry.Scheme.BirationalOver
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
+      (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) := by
   refine birationalOver_of_isBirational _ _
-    (Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
     ?_ (Category.comp_id _) (Or.inl ⟨inferInstance, inferInstance⟩)
   exact localization_isBirational ℤ (Submonoid.powers (2 : ℤ))
     (fun h => by simpa using powers_two_le_nonZeroDivisors h)
@@ -82,17 +84,17 @@ theorem birationalOver_specLocalizationAwayTwo :
 /-- The right-hand side of Stacks 0552 is satisfiable: the generic points of `Spec ℤ[1/2]` and
 of `Spec ℤ` have the same image in `Spec ℤ` and isomorphic residue fields over it. -/
 theorem exists_generic_residueField_iso_specLocalizationAwayTwo :
-    ∃ (h : (Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
-          (genericPoint (Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) =
-        (𝟙 (Spec (CommRingCat.of ℤ))) (genericPoint (Spec (CommRingCat.of ℤ))))
-      (e : (Spec (CommRingCat.of (Localization.Away (2 : ℤ)))).residueField
-            (genericPoint (Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) ≅
-          (Spec (CommRingCat.of ℤ)).residueField (genericPoint (Spec (CommRingCat.of ℤ)))),
-      h ▸ (Scheme.Hom.residueFieldMap
-            (Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
-            (genericPoint (Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) ≫ e.hom) =
-        Scheme.Hom.residueFieldMap (𝟙 (Spec (CommRingCat.of ℤ)))
-          (genericPoint (Spec (CommRingCat.of ℤ))) :=
+    ∃ (h : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
+          (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) =
+        (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ))))
+      (e : (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away (2 : ℤ)))).residueField
+            (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) ≅
+          (AlgebraicGeometry.Spec (CommRingCat.of ℤ)).residueField (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))),
+      h ▸ (AlgebraicGeometry.Scheme.Hom.residueFieldMap
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ)))))
+            (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away (2 : ℤ))))) ≫ e.hom) =
+        AlgebraicGeometry.Scheme.Hom.residueFieldMap (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))
+          (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) :=
   (birationalOver_iff_generic_residueField_iso _ _).mp birationalOver_specLocalizationAwayTwo
 
 /-- The prime `(2)` of `ℤ`, as a point of `Spec ℤ`. -/
@@ -106,7 +108,7 @@ contains no unit, whereas it is in the image of `𝟙`. So
 isomorphic pairs. -/
 theorem notMem_range_specLocalizationAwayTwo :
     primeTwoInt ∉ Set.range
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ))))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ))))) := by
   rintro ⟨p, hp⟩
   have h2 : (2 : ℤ) ∈ primeTwoInt.asIdeal := Ideal.mem_span_singleton_self _
   rw [← hp] at h2
@@ -116,16 +118,16 @@ theorem notMem_range_specLocalizationAwayTwo :
 
 /-- The generic point of `Spec (ZMod 2)` lands on a prime of `ℤ` containing `2`. -/
 private theorem two_mem_image_genericPoint_specZModTwo :
-    (2 : ℤ) ∈ ((Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2))))
-      (genericPoint (Spec (CommRingCat.of (ZMod 2))))).asIdeal := by
-  rw [genericPoint_eq_bot_of_affine]
+    (2 : ℤ) ∈ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2))))
+      (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 2))))).asIdeal := by
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   change (2 : ℤ) ∈ (PrimeSpectrum.comap (algebraMap ℤ (ZMod 2)) ⊥).asIdeal
   rw [PrimeSpectrum.comap_asIdeal]
   change ((2 : ℤ) : ZMod 2) ∈ (⊥ : Ideal (ZMod 2))
   simpa using (by decide : ((2 : ℤ) : ZMod 2) = 0)
 
-private instance : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2)))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+private instance : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2)))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   refine RingHom.FiniteType.of_surjective _ (fun x => ?_)
   obtain ⟨n, hn⟩ := ZMod.intCast_surjective (show ZMod 2 from x)
   exact ⟨n, hn⟩
@@ -137,19 +139,20 @@ The proof runs through `AlgebraicGeometry.birationalOver_iff_generic_residueFiel
 refutes the first conjunct of part (3): the generic point of `Spec ℤ` has image `(0)` and that of
 `Spec (ZMod 2)` has image `(2)`. So the right-hand side of the criterion is refutable too. -/
 theorem not_birationalOver_specZModTwo :
-    ¬ Scheme.BirationalOver (𝟙 (Spec (CommRingCat.of ℤ)))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2)))) := by
+    ¬ AlgebraicGeometry.Scheme.BirationalOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℤ (ZMod 2)))) := by
   intro hbir
   obtain ⟨h, -, -⟩ := (birationalOver_iff_generic_residueField_iso _ _).mp hbir
-  have h2 : (2 : ℤ) ∈ ((𝟙 (Spec (CommRingCat.of ℤ)))
-      (genericPoint (Spec (CommRingCat.of ℤ)))).asIdeal := by
+  have h2 : (2 : ℤ) ∈ ((𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))
+      (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))).asIdeal := by
     rw [h]
     exact two_mem_image_genericPoint_specZModTwo
-  rw [show (𝟙 (Spec (CommRingCat.of ℤ))) (genericPoint (Spec (CommRingCat.of ℤ))) =
-      genericPoint (Spec (CommRingCat.of ℤ)) from rfl,
-    genericPoint_eq_bot_of_affine] at h2
+  rw [show (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ))) =
+      genericPoint (AlgebraicGeometry.Spec (CommRingCat.of ℤ)) from rfl,
+    AlgebraicGeometry.genericPoint_eq_bot_of_affine] at h2
   simp at h2
 
 end AlgebraicGeometry
 
 end
+end Stacks

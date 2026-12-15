@@ -106,9 +106,9 @@ structure FilteredBaseChangeSystem (I : Type v) [Category.{w} I] [IsCofiltered I
   stageLocallyNoetherian : ∀ i : I, IsLocallyNoetherian (diagram.obj i)
   /-- Every stage is universally catenary. -/
   stageUniversallyCatenary : ∀ i : I,
-    @Scheme.IsUniversallyCatenary (diagram.obj i) (stageLocallyNoetherian i)
+    @AlgebraicGeometry.Scheme.IsUniversallyCatenary (diagram.obj i) (stageLocallyNoetherian i)
   /-- The dimension function `δ_i` on the stage `i`. -/
-  stageDimension : ∀ i : I, DimensionFunction (diagram.obj i)
+  stageDimension : ∀ i : I, TopologicalSpace.DimensionFunction (diagram.obj i)
   /-- The dimension function on a stage is the one pulled back from `S`. -/
   stageDimension_eq : ∀ (i : I) (t : diagram.obj i),
     stageDimension i t = limitBaseChange.base.dimensionFunction (stageToBase i t)
@@ -150,7 +150,7 @@ def limitScheme : Over s.limitBaseChange.baseChange.S :=
 
 /-- The underlying scheme of `X_i` is the fibre product `X ×_S S_i`. -/
 @[simp]
-theorem stageScheme_left (i : I) : (s.stageScheme i).left = pullback s.X.hom (s.stageToBase i) :=
+theorem stageScheme_left (i : I) : (s.stageScheme i).left = Limits.pullback s.X.hom (s.stageToBase i) :=
   rfl
 
 /-- The structure morphism of `X_i` is the second projection `X ×_S S_i ⟶ S_i`. -/
@@ -161,7 +161,7 @@ theorem stageScheme_hom (i : I) :
 
 /-- The underlying scheme of `X'` is the fibre product `X ×_S S'`. -/
 @[simp]
-theorem limitScheme_left : s.limitScheme.left = pullback s.X.hom s.limitBaseChange.g := rfl
+theorem limitScheme_left : s.limitScheme.left = Limits.pullback s.X.hom s.limitBaseChange.g := rfl
 
 /-- The structure morphism of `X'` is the second projection `X ×_S S' ⟶ S'`. -/
 @[simp]
@@ -170,7 +170,7 @@ theorem limitScheme_hom : s.limitScheme.hom = pullback.snd s.X.hom s.limitBaseCh
 /-- The base change of `X` to a finite stage is quasi-compact, because `X` is and the projection
 to `X` is a base change of an affine morphism. -/
 instance stageScheme_compact (i : I) :
-    CompactSpace (pullback s.X.hom (s.stageToBase i) : Scheme.{u}) := by
+    CompactSpace (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u}) := by
   have : IsAffineHom (pullback.fst s.X.hom (s.stageToBase i)) :=
     isAffineHom_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback s.X.hom (s.stageToBase i)).flip (s.stageAffine i)
@@ -179,13 +179,13 @@ instance stageScheme_compact (i : I) :
 
 /-- The base change of `X` to a finite stage is locally Noetherian. -/
 instance stageScheme_locallyNoetherian (i : I) :
-    IsLocallyNoetherian (pullback s.X.hom (s.stageToBase i)) := by
+    IsLocallyNoetherian (Limits.pullback s.X.hom (s.stageToBase i)) := by
   let _ : IsLocallyNoetherian (s.diagram.obj i) := s.stageLocallyNoetherian i
   exact LocallyOfFiniteType.isLocallyNoetherian (pullback.snd s.X.hom (s.stageToBase i))
 
 /-- The base change of `X` to the limit base is locally Noetherian. -/
 instance limitScheme_locallyNoetherian :
-    IsLocallyNoetherian (pullback s.X.hom s.limitBaseChange.g) :=
+    IsLocallyNoetherian (Limits.pullback s.X.hom s.limitBaseChange.g) :=
   LocallyOfFiniteType.isLocallyNoetherian (pullback.snd s.X.hom s.limitBaseChange.g)
 
 /-- The base change of `X` to a finite stage is locally of finite type over it. -/
@@ -200,7 +200,7 @@ instance limitScheme_locallyOfFiniteType :
 
 /-- The base change of `X` to a finite stage is quasi-separated. -/
 instance stageScheme_quasiSeparated (i : I) :
-    QuasiSeparatedSpace (pullback s.X.hom (s.stageToBase i) : Scheme.{u}) := by
+    QuasiSeparatedSpace (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u}) := by
   infer_instance
 
 /-! ### The transition morphisms and the projections -/
@@ -256,7 +256,7 @@ instance isAffineHom_limitBaseChange_g : IsAffineHom s.limitBaseChange.g := by
 /-- The base change of `X` to the limit base is quasi-compact, because `X` is and the projection
 to `X` is a base change of an affine morphism. -/
 instance limitScheme_compact :
-    CompactSpace (pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) := by
+    CompactSpace (Limits.pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) := by
   have : IsAffineHom (pullback.fst s.X.hom s.limitBaseChange.g) :=
     isAffineHom_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback s.X.hom s.limitBaseChange.g).flip s.isAffineHom_limitBaseChange_g
@@ -276,7 +276,7 @@ theorem flat_limitProjection (i : I) : Flat (s.limitProjection i) := by
 /-- The projection `X' ⟶ X_i` from the base change of `X` to the limit base to its base change
 to a finite stage. -/
 def stageProjection (i : I) :
-    pullback s.X.hom s.limitBaseChange.g ⟶ pullback s.X.hom (s.stageToBase i) :=
+    Limits.pullback s.X.hom s.limitBaseChange.g ⟶ Limits.pullback s.X.hom (s.stageToBase i) :=
   pullback.lift (pullback.fst s.X.hom s.limitBaseChange.g)
     (pullback.snd s.X.hom s.limitBaseChange.g ≫ s.limitProjection i)
     (by
@@ -303,7 +303,7 @@ theorem stageProjection_comp_snd (i : I) :
 
 /-- The transition morphism `X_i ⟶ X_j` between the base changes of `X` to two finite stages. -/
 def stageTransition {i j : I} (f : i ⟶ j) :
-    pullback s.X.hom (s.stageToBase i) ⟶ pullback s.X.hom (s.stageToBase j) :=
+    Limits.pullback s.X.hom (s.stageToBase i) ⟶ Limits.pullback s.X.hom (s.stageToBase j) :=
   pullback.lift (pullback.fst s.X.hom (s.stageToBase i))
     (pullback.snd s.X.hom (s.stageToBase i) ≫ s.diagram.map f)
     (by
@@ -346,14 +346,14 @@ same image in `S`, hence the same value of the dimension function on `Y`, which 
 for a strict generalization; so it lies in the fibre of `f`, where it is not strict. -/
 private theorem genericPoints_fiber_comp_of_dimension_pullback
     {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    (d : DimensionFunction Y) (δ : DimensionFunction S)
+    (d : TopologicalSpace.DimensionFunction Y) (δ : TopologicalSpace.DimensionFunction S)
     (hd : ∀ y, d y = δ (g y)) (y : Y) (x : genericPoints (f ⁻¹' {y} : Set X)) :
     (⟨x.val.val, by simpa using congrArg g x.val.property⟩ : ((f ≫ g) ⁻¹' {g y} : Set X)) ∈
       genericPoints ((f ≫ g) ⁻¹' {g y} : Set X) := by
   let _ : QuasiSober (f ⁻¹' {y} : Set X) := (f.fiberHomeo y).symm.isOpenEmbedding.quasiSober
   let _ : QuasiSober ((f ≫ g) ⁻¹' {g y} : Set X) :=
     ((f ≫ g).fiberHomeo (g y)).symm.isOpenEmbedding.quasiSober
-  refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz ↦ ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz ↦ ?_
   have hzx : (z : X) ⤳ (x.val : X) := (subtype_specializes_iff _ _).1 hz
   have hfy : f (z : X) ⤳ y := by
     simpa only [show f (x.val : X) = y from x.val.property] using hzx.map f.continuous
@@ -362,7 +362,7 @@ private theorem genericPoints_fiber_comp_of_dimension_pullback
     have hlt := d.strictAnti_specializes hfy hne
     rw [hd, hd, show g (f (z : X)) = g y from z.property] at hlt
     exact lt_irrefl _ hlt
-  have heq := (mem_genericPoints_iff_forall_specializes_eq x.val).1 x.property
+  have heq := (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x.val).1 x.property
     (⟨z.val, hfz⟩ : (f ⁻¹' {y} : Set X)) ((subtype_specializes_iff _ x.val).2 hzx)
   exact Subtype.ext (congrArg (fun t : (f ⁻¹' {y} : Set X) => (t : X)) heq)
 
@@ -395,7 +395,7 @@ stage is a flat base change of Chow situations with vanishing dimension shift. -
           {s.stageToBase i y} : Set _) :=
         ((s.limitProjection i ≫ s.stageToBase i).fiberHomeo
           (s.stageToBase i y)).symm.isOpenEmbedding.quasiSober
-      refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz ↦ ?_
+      refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz ↦ ?_
       have hzMem : (s.limitProjection i ≫ s.stageToBase i)
           (z : s.limitBaseChange.baseChange.S) = s.stageToBase i y := by
         rw [congrArg (fun f : s.limitBaseChange.baseChange.S ⟶ s.limitBaseChange.base.S => f z.val)
@@ -404,7 +404,7 @@ stage is a flat base change of Chow situations with vanishing dimension shift. -
       have hzx : (z : s.limitBaseChange.baseChange.S) ⤳
           (y'.val.val : s.limitBaseChange.baseChange.S) :=
         (subtype_specializes_iff z ⟨y'.val.val, hyMem'⟩).1 hz
-      have heq := (mem_genericPoints_iff_forall_specializes_eq _).1 hy
+      have heq := (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).1 hy
         (⟨z.val, hzMem⟩ : ((s.limitProjection i ≫ s.stageToBase i) ⁻¹'
           {s.stageToBase i y} : Set _))
         ((subtype_specializes_iff _ ⟨y'.val.val, hyMem⟩).2 hzx)

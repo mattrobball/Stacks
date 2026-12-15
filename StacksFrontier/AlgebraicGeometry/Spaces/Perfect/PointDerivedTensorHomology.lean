@@ -35,15 +35,17 @@ point is flat when its sections are), so `K' ⊗^L N[0]` is the total tensor com
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_baseRingPointModulesEquiv_functor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -284,3 +286,4 @@ end TensorComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

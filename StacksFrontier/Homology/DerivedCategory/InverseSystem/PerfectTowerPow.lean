@@ -39,7 +39,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable {ℓ : ℕ}
 
 /-- `πᵐ⁺¹ = π ≫ πᵐ` for the powers of an endomorphism. -/
-theorem _root_.CategoryTheory.End.asHom_of_pow_succ {C : Type*} [Category* C] {Y : C}
+theorem _root_.Stacks.CategoryTheory.End.asHom_of_pow_succ {C : Type*} [Category* C] {Y : C}
     (e : Y ⟶ Y) (m : ℕ) : End.asHom (End.of e ^ (m + 1)) = e ≫ End.asHom (End.of e ^ m) :=
   rfl
 
@@ -52,7 +52,7 @@ theorem PerfectTower.endo_pow_compatible (T : PerfectTower.{v} ℓ) (n m : ℕ) 
     change 𝟙 _ ≫ T.transition n = T.transition n ≫ (levelRestrict.{v} ℓ n).map (𝟙 _)
     simp
   | succ m ih =>
-    rw [End.asHom_of_pow_succ, End.asHom_of_pow_succ, Category.assoc, ih, ← Category.assoc,
+    rw [CategoryTheory.End.asHom_of_pow_succ, CategoryTheory.End.asHom_of_pow_succ, Category.assoc, ih, ← Category.assoc,
       T.endo_compatible n, Functor.map_comp, Category.assoc]
 
 /-- The tower `(Kₙ, πₙ ^ m, φₙ)`. -/
@@ -81,7 +81,7 @@ theorem levelCohomologyEndoₗ_pow_apply (T : PerfectTower.{v} ℓ) (m : ℕ) (i
   induction m generalizing x with
   | zero => rfl
   | succ m ih =>
-    rw [pow_succ (levelCohomologyEndoₗ T i n), mul_apply_eq_comp, ih, End.asHom_of_pow_succ,
+    rw [pow_succ (levelCohomologyEndoₗ T i n), mul_apply_eq_comp, ih, CategoryTheory.End.asHom_of_pow_succ,
       ModuleCat.hom_comp, LinearMap.comp_apply]
     rfl
 

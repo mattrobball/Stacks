@@ -54,13 +54,15 @@ chain of multiplications by a hyperplane section on the cohomology of the twists
 * [Stacks Project, Tag 0EGK](https://stacks.math.columbia.edu/tag/0EGK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCoherent_projectiveTwist
 
@@ -171,7 +173,7 @@ public theorem exists_shortExact_projectiveTwist (k : Type u) [Field k] (n : ℕ
 /-- The alternating sum of the dimensions of the cohomology of a module whose cohomology
 vanishes in every degree at least two collapses to `h⁰ - h¹`. -/
 public theorem finsum_alternating_finrank_cohomologyOverField_eq_sub (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules)
     (hvan : ∀ i : ℕ, 2 ≤ i → IsZero (cohomologyOverField k f F i)) :
     (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k f F i) : ℤ)) =
       (Module.finrank k (cohomologyOverField k f F 0) : ℤ) -
@@ -195,9 +197,9 @@ public theorem finsum_alternating_finrank_cohomologyOverField_eq_sub (k : Type u
 over a field `k`. If the cohomology of `ℰ` vanishes in every positive degree and that of `𝒦` in
 every degree at least two, then `dim_k H¹(X, 𝒦) ≤ χ(X, ℱ)`. -/
 public theorem finrank_cohomologyOverField_one_le_eulerCharacteristic_of_shortExact
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (hker : ∀ i : ℕ, 2 ≤ i → IsZero (cohomologyOverField k f S.X₁ i))
     (hmid : ∀ i : ℕ, 1 ≤ i → IsZero (cohomologyOverField k f S.X₂ i)) :
     (Module.finrank k (cohomologyOverField k f S.X₁ 1) : ℤ) ≤ eulerCharacteristic k f S.X₃ := by
@@ -234,9 +236,9 @@ public structure KernelChainData (k : Type u) [Field k] (n : ℕ)
     (K : (projectiveSpaceOverRing n (.of k)).Modules) (b : ℤ) where
   /-- Multiplication by the hyperplane section, read on `Hⁱ(𝒦(b+j))`. -/
   step : ∀ i j : ℕ,
-    cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+    cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n K (b + (j : ℤ))) i ⟶
-      cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n K (b + ((j + 1 : ℕ) : ℤ))) i
   /-- In degrees at least two the chain maps are injective. -/
   injective_step : ∀ i : ℕ, 2 ≤ i → i ≤ n → ∀ j : ℕ,
@@ -263,51 +265,57 @@ sheaf `ℱ` on `ℙⁿ_k`, every epimorphism `q : 𝒪^{⊕r} ⟶ ℱ` and every
 public theorem exists_isMRegular_kernel_free_of_kernelChainData
     (n r : ℕ) (P : Polynomial ℚ) (b : ℤ) (hb : 0 ≤ b) :
     ∃ m : ℤ, ∀ (k : Type u) [Field k]
-      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [Q.IsCoherent]
+      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
       (q : freeModules k n r ⟶ Q) [Epi q],
       KernelChainData k n (kernel q) b →
       (∀ d : ℤ, (hilbertPolynomial k n Q d : ℚ) = P.eval (d : ℚ)) →
       @IsMRegular k _ n (kernel q) (CoherentAbelian.isCoherent_kernel q) m := by
   refine ⟨kernelRegularityBound n P b, ?_⟩
-  intro k _ Q _ q _ D hP
-  have : (kernel q).IsCoherent := CoherentAbelian.isCoherent_kernel q
+  intro k _ Q hQ q _ D hP
+  have hKernel : Root.SheafOfModules.IsCoherent (kernel q) :=
+    CoherentAbelian.isCoherent_kernel q
+  have hKernelTwist (d : ℤ) : Root.SheafOfModules.IsCoherent (projectiveTwist n (kernel q) d) :=
+    @isCoherent_projectiveTwist k _ n (kernel q) hKernel d
   obtain ⟨tf, tg, tw, hTwisted⟩ :=
     exists_shortExact_projectiveTwist k n b (kernel.ι q) q (kernel.condition q)
       ⟨ShortComplex.kernelSequence_exact q⟩
-  obtain ⟨d₀, hd₀⟩ := exists_isZero_cohomologyOverField_projectiveTwist k n (kernel q)
+  obtain ⟨d₀, hd₀⟩ :=
+    @exists_isZero_cohomologyOverField_projectiveTwist k _ n (kernel q) hKernel
   have hev : ∀ j : ℕ, (d₀ - b).toNat ≤ j → ∀ p : ℕ, 0 < p →
-      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) (b + (j : ℤ))) p) := fun j hj p hp =>
     hd₀ (b + (j : ℤ)) (by omega) p hp
   have hhigh : ∀ i : ℕ, 2 ≤ i → ∀ j : ℕ,
-      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) (b + (j : ℤ))) i) := by
     intro i hi j
     rcases le_or_gt i n with hin | hin
     · exact isZero_of_injective_chain k (d₀ - b).toNat
-        (fun l => cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+        (fun l => cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
           (projectiveTwist n (kernel q) (b + ((j + l : ℕ) : ℤ))) i)
         (fun l => D.step i (j + l)) (fun l => D.injective_step i hi hin (j + l))
         (hev (j + (d₀ - b).toNat) (by omega) i (by omega))
     · refine (isZero_cohomologyOverField_iff_isZero_hgroup k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) (b + (j : ℤ))) i).mpr ?_
       have : (projectiveTwist n (kernel q) (b + (j : ℤ))).IsQuasicoherent :=
-        isQuasicoherent_projectiveTwist_of_isCoherent n (kernel q) (b + (j : ℤ))
+        @isQuasicoherent_projectiveTwist_of_isCoherent k _ n (kernel q) hKernel (b + (j : ℤ))
       exact Stacks.ProjectiveCohomology.isZero_Hgroup_of_lt n (.of k) _ i hin
   have hB : Module.finrank k
-      (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) b) 1) ≤ ⌈P.eval (b : ℚ)⌉₊ := by
     have hineq : (Module.finrank k
-          (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+          (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
             (projectiveTwist n (kernel q) b) 1) : ℤ)
-        ≤ eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+        ≤ eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
             (projectiveTwist n Q b) :=
-      finrank_cohomologyOverField_one_le_eulerCharacteristic_of_shortExact k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) hTwisted
+      @finrank_cohomologyOverField_one_le_eulerCharacteristic_of_shortExact k _ _
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) _ _ hTwisted
+        (hKernelTwist b) (isCoherent_projectiveTwist n (freeModules k n r) b)
+        (@isCoherent_projectiveTwist k _ n Q hQ b)
         (fun i hi => by simpa using hhigh i hi 0) fun i hi =>
           (isZero_cohomologyOverField_iff_isZero_hgroup k
-            (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+            (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
             (projectiveTwist n (freeModules k n r) b) i).mpr
             (isZero_Hgroup_projectiveTwist_freeModules k n r b hb i (by omega))
     rw [← hilbertPolynomial_eq_eulerCharacteristic k n Q b] at hineq
@@ -315,24 +323,24 @@ public theorem exists_isMRegular_kernel_free_of_kernelChainData
       exact_mod_cast (hP b).trans_le (Nat.le_ceil _)
     omega
   have hone : 1 ≤ n → ∀ j : ℕ, ⌈P.eval (b : ℚ)⌉₊ ≤ j →
-      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) (b + (j : ℤ))) 1) := by
     intro hn j hj
     have hB0 : Module.finrank k
-        (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+        (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
           (projectiveTwist n (kernel q) (b + ((0 : ℕ) : ℤ))) 1) ≤ j := by
       rw [Nat.cast_zero, add_zero]
       exact hB.trans hj
     exact isZero_of_surjective_chain k
-      (fun j => cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      (fun j => cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel q) (b + (j : ℤ))) 1)
       (fun j => cohomologyFiniteDimensionalOverFieldOn k _ _
-        (isCoherent_projectiveTwist n (kernel q) (b + (j : ℤ))) 1)
+        (hKernelTwist (b + (j : ℤ))) 1)
       (D.step 1) D.surjective_step D.injective_step_succ (d₀ - b).toNat
       (fun j hj => hev j hj 1 one_pos) _ hB0
   intro i hi hin
   refine (isZero_cohomologyOverField_iff_isZero_hgroup k
-    (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+    (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
     (projectiveTwist n (kernel q) (kernelRegularityBound n P b - (i : ℤ))) i).mp ?_
   have hdeg : kernelRegularityBound n P b - (i : ℤ)
       = b + ((⌈P.eval (b : ℚ)⌉₊ + (n - i) : ℕ) : ℤ) := by
@@ -347,3 +355,4 @@ public theorem exists_isMRegular_kernel_free_of_kernelChainData
 end AlgebraicGeometry
 
 end
+end Stacks

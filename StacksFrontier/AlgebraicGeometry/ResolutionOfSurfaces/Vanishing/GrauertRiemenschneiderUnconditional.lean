@@ -107,7 +107,7 @@ modification, so they are consequences of the situation and not assumptions.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -191,7 +191,7 @@ theorem isTildeModelOnAnyModel_derivedTilde_top (R : CommRingCat.{u})
       extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
         (RingHom.Flat.of_bijective (f := (Scheme.ΓSpecIso R).inv.hom)
           (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv))
-    @IsTildeModelOnAnyModel (Spec R) hsch ((derivedTilde R).obj ωA).obj ⊤
+    @IsTildeModelOnAnyModel (Spec R) hsch ((AlgebraicGeometry.derivedTilde R).obj ωA).obj ⊤
       (isAffineOpen_top (Spec R))
       ((ModuleCat.extendScalars (Scheme.ΓSpecIso R).inv.hom).mapDerivedCategory.obj ωA) := by
   let := HasDerivedCategory.standard (⊤ : (Spec R).Opens).toScheme.Modules
@@ -215,19 +215,19 @@ carrying the maximal ideal onto the maximal ideal, so this is [Stacks, Tag 0AWD]
 
 `Dualizing.isDualizingComplex_of_ringEquiv` is the same transport for the unnormalized
 statement. -/
-theorem isNormalizedDualizingComplex_globalSectionsSpec (A : Type u) [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.Dualizing.isNormalizedDualizingComplex_globalSectionsSpec (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (ωA : DerivedCategory (ModuleCat.{u} A))
-    (hωA : IsNormalizedDualizingComplex.{u, u} ωA) :
+    (hωA : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) :
     letI : IsNoetherianRing Γ(Spec (CommRingCat.of A), ⊤) :=
       IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
     letI : IsLocalRing Γ(Spec (CommRingCat.of A), ⊤) :=
       (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv.isLocalRing
     letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u}
         (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) :=
-      extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
+      Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
         (RingHom.Flat.of_bijective (f := (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
           (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv))
-    IsNormalizedDualizingComplex.{u, u}
+    Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u}
       ((ModuleCat.extendScalars
         (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory.obj ωA) := by
   set R := CommRingCat.of A
@@ -239,7 +239,7 @@ theorem isNormalizedDualizingComplex_globalSectionsSpec (A : Type u) [CommRing A
   have : Module.Flat A Γ(Spec R, ⊤) := RingHom.Flat.of_bijective e.bijective
   have : IsLocalHom (algebraMap A Γ(Spec R, ⊤)) :=
     IsLocalHom.of_surjective (algebraMap A Γ(Spec R, ⊤)) e.surjective
-  exact isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u}
+  exact Stacks.Dualizing.isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u}
     (IsLocalRing.map_ringEquiv_maximalIdeal e) ωA hωA
 
 end Dualizing
@@ -248,7 +248,7 @@ namespace AlgebraicGeometry.VanishingSituation
 
 open Stacks.Duality
 
-attribute [local instance] isNoetherianRing_globalSections_base isLocalRing_globalSections_base
+attribute [local instance] Stacks.AlgebraicGeometry.VanishingSituation.isNoetherianRing_globalSections_base Stacks.AlgebraicGeometry.VanishingSituation.isLocalRing_globalSections_base
 
 /-- **The derived sheafification of `ω_A^•`, read at the locally small model, carries the model
 `ω` on `⊤`.** `Stacks.Duality.isTildeModelOnAnyModel_derivedTilde_top` holds at every model of
@@ -256,27 +256,27 @@ attribute [local instance] isNoetherianRing_globalSections_base isLocalRing_glob
 standard-model sheafification under the comparison equivalence, the two being identified by
 `StacksDraft.DerivedModel.mapDerivedCategoryCompModelEquivIso` — changing the model of the target
 commutes with the degreewise action of an exact functor. -/
-theorem isTildeModelOnAnyModel_derivedTilde_base (V : VanishingSituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isTildeModelOnAnyModel_derivedTilde_base (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
     (ωA : DerivedCategory (ModuleCat.{u} V.A)) :
     letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u}
         (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv.hom) :=
-      extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
+      Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
         (RingHom.Flat.of_bijective (f := (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv.hom)
           (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv))
     IsTildeModelOnAnyModel
       ((StandardModel.quasiCoherentModelEquiv V.base).functor.obj
-        ((@derivedTilde (CommRingCat.of V.A) _ (HasDerivedCategory.standard _)).obj ωA)).obj ⊤
+        ((@Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A) _ (HasDerivedCategory.standard _)).obj ωA)).obj ⊤
       (isAffineOpen_top V.base)
       ((ModuleCat.extendScalars
         (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv.hom).mapDerivedCategory.obj ωA) :=
   isTildeModelOnAnyModel_of_iso
-    ((StacksDraft.DerivedModel.mapDerivedCategoryCompModelEquivIso
+    ((Stacks.StacksDraft.DerivedModel.mapDerivedCategoryCompModelEquivIso
       (F := tilde.functor (CommRingCat.of V.A))
       (HasDerivedCategory.standard (ModuleCat.{u} V.A))
       (HasDerivedCategory.standard V.base.Modules)
-      (Scheme.Modules.hasDerivedCategory V.base)).app ωA).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V.base)).app ωA).symm
     (isTildeModelOnAnyModel_derivedTilde_top
-      (hsch := Scheme.Modules.hasDerivedCategory V.base) (CommRingCat.of V.A) ωA)
+      (hsch := Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V.base) (CommRingCat.of V.A) ωA)
 
 /-- **`f^×(ω̃_A^•) ≅ ω_X[2]` at the standard model**, with `ω_X` a coherent `𝒪_X`-module.
 
@@ -293,34 +293,34 @@ the locally small model, which is the model the right adjoint is constructed at
 adjoints (`Stacks.Duality.StandardModel.twistedInverseImageModelIso`), carries the standard
 `ω_X[0]` to the locally small one and commutes with the shift; being fully faithful, it reflects
 the isomorphism to the standard model. -/
-theorem exists_isDualizingModule_properRightAdjoint_isoShiftTwo (V : VanishingSituation.{u})
-    [IsNormal V.X] [IsProper V.f] [CompactSpace V.X] [QuasiSeparatedSpace V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_isDualizingModule_properRightAdjoint_isoShiftTwo (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
+    [Stacks.AlgebraicGeometry.IsNormal V.X] [IsProper V.f] [CompactSpace V.X] [QuasiSeparatedSpace V.X]
     [IsLocallyNoetherian V.X]
     (ω : DerivedCategory (ModuleCat.{u} Γ(V.base, ⊤)))
-    (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
+    (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (K : @quasiCoherentDerivedCategory V.base (HasDerivedCategory.standard V.base.Modules))
     (hmodel : IsTildeModelOnAnyModel
       ((StandardModel.quasiCoherentModelEquiv V.base).functor.obj K).obj ⊤
       (isAffineOpen_top V.base) ω) :
-    ∃ ωX : V.X.Modules, _root_.SheafOfModules.IsCoherent ωX ∧
+    ∃ ωX : V.X.Modules, Stacks.Root.SheafOfModules.IsCoherent ωX ∧
       Nonempty (((properRightAdjoint V.f).obj K).obj ≅
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) := by
-  let : AlgebraicGeometry.IsNoetherian V.X := isNoetherian_of_locallyOfFiniteType V.f
-  let := StacksDraft.Perfect.derivedEquivalenceCommShift
-    (HasDerivedCategory.standard V.X.Modules) (Scheme.Modules.hasDerivedCategory V.X)
+  let : AlgebraicGeometry.IsNoetherian V.X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.f
+  let := Stacks.StacksDraft.Perfect.derivedEquivalenceCommShift
+    (HasDerivedCategory.standard V.X.Modules) (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V.X)
   set ωS := (StandardModel.quasiCoherentModelEquiv V.base).functor.obj K
   refine ⟨relativeDualizingModule V.f
     (isQuasicoherent_homology_derivedPushforward_of_qcqs V.f) ωS,
     (V.coherent_cohenMacaulay_relativeDualizingModule ωS ω hω hmodel).1, ⟨?_⟩⟩
-  set Ψ := (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard V.X.Modules)
-    (Scheme.Modules.hasDerivedCategory V.X)).functor
+  set Ψ := (Stacks.StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard V.X.Modules)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V.X)).functor
   refine Ψ.asEquivalence.fullyFaithfulFunctor.preimageIso ?_
   refine (ObjectProperty.ι _).mapIso ((StandardModel.twistedInverseImageModelIso V.f).app K) ≪≫
     V.relativeDualizingComplexIsoShiftTwo ωS ω hω hmodel ≪≫ ?_
   exact ((shiftFunctor _ (2 : ℤ)).mapIso
-      ((StacksDraft.DerivedModel.modelSingleFunctorIso
+      ((Stacks.StacksDraft.DerivedModel.modelSingleFunctorIso
         (HasDerivedCategory.standard V.X.Modules)
-        (Scheme.Modules.hasDerivedCategory V.X) 0).app _)).symm ≪≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V.X) 0).app _)).symm ≪≫
     ((Ψ.commShiftIso (2 : ℤ)).app _).symm
 
 end AlgebraicGeometry.VanishingSituation
@@ -331,7 +331,7 @@ end Bridges
 
 section Vanishing
 
-attribute [-instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -339,17 +339,17 @@ namespace AlgebraicGeometry.VanishingSituation
 
 open Stacks.Duality
 
-attribute [local instance] isNoetherianRing_globalSections_base isLocalRing_globalSections_base
+attribute [local instance] Stacks.AlgebraicGeometry.VanishingSituation.isNoetherianRing_globalSections_base Stacks.AlgebraicGeometry.VanishingSituation.isLocalRing_globalSections_base
 
 /-- **`ω̃_A^•` is a dualizing complex on `Spec A`.** The derived sheafification of a dualizing
 complex `ω_A^•` over `A` is a dualizing complex on `Spec A`: the single affine open `⊤` covers,
 and over it `ω_A^•` transported along `AlgebraicGeometry.Scheme.ΓSpecIso` is a dualizing model,
 by `Stacks.Duality.isTildeModelOnAnyModel_derivedTilde_top` and
 `Dualizing.isDualizingComplex_of_ringEquiv`. This is [Stacks, Tag 0A86] applied to that cover. -/
-theorem isDualizingComplex_derivedTilde_base (V : VanishingSituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isDualizingComplex_derivedTilde_base (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
     (ωA : DerivedCategory (ModuleCat.{u} V.A))
-    (hωA : Dualizing.IsDualizingComplex ωA) :
-    IsDualizingComplex ((derivedTilde (CommRingCat.of V.A)).obj ωA).obj := by
+    (hωA : Stacks.Dualizing.IsDualizingComplex ωA) :
+    IsDualizingComplex ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA).obj := by
   have : AlgebraicGeometry.IsNoetherian V.base := isNoetherian_of_isAffine_of_isNoetherianRing
   have := preservesFiniteLimits_extendScalars_ΓSpecIso_inv (CommRingCat.of V.A)
   refine isDualizingComplex_of_isTildeModelOn_top ?_
@@ -358,7 +358,7 @@ theorem isDualizingComplex_derivedTilde_base (V : VanishingSituation.{u})
     (Scheme.ΓSpecIso (CommRingCat.of V.A)).symm.commRingCatIsoToRingEquiv
   have : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (e : V.A →+* Γ(V.base, ⊤))) :=
     preservesFiniteLimits_extendScalars_ΓSpecIso_inv (CommRingCat.of V.A)
-  exact Dualizing.isDualizingComplex_of_ringEquiv e ωA hωA
+  exact Stacks.Dualizing.isDualizingComplex_of_ringEquiv e ωA hωA
 
 /-- **Grauert-Riemenschneider, with the normalizations exhibited** ([Stacks, Tag 0AXD]). Let
 `(A, 𝔪, κ)` be a two-dimensional Noetherian normal local domain, `f : X ⟶ S = Spec(A)` a
@@ -410,35 +410,35 @@ The spurious report disappears with a three-line change in that one base file: i
 publicly instead of `import all` on `DerivedExtensionScalars`, and call the already-public twin
 `CochainComplex.DerivedTensor.KFlatDerived.isLeftDerivedFunctor_of_isIso_on_kFlat`, which has the
 same signature and whose body lives in its own module. It is mathematically a no-op. -/
-theorem isZero_firstCohomology_normalizedDualizingModule (V : VanishingSituation.{u})
-    [IsNormal V.X]
-    (hnag : IsNagataRing V.A)
-    (hdual : ∃ K : DerivedCategory (ModuleCat.{u} V.A), Dualizing.IsDualizingComplex K) :
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isZero_firstCohomology_normalizedDualizingModule (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
+    [Stacks.AlgebraicGeometry.IsNormal V.X]
+    (hnag : Stacks.IsNagataRing V.A)
+    (hdual : ∃ K : DerivedCategory (ModuleCat.{u} V.A), Stacks.Dualizing.IsDualizingComplex K) :
     letI : IsProper V.f := V.modification.isProper
     letI : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
     letI : QuasiSeparatedSpace V.X := quasiSeparatedSpace_of_quasiSeparated V.f
     letI : IsLocallyNoetherian V.X := LocallyOfFiniteType.isLocallyNoetherian V.f
     ∃ (ωA : DerivedCategory (ModuleCat.{u} V.A)) (ωX : V.X.Modules),
-      Dualizing.IsNormalizedDualizingComplex.{u, u} ωA ∧ IsDualizingModule ωX ∧
+      Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ωA ∧ IsDualizingModule ωX ∧
       Nonempty (((properRightAdjoint V.f).obj
-          ((derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
+          ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) ∧
-      IsZero (firstCohomologySheafAsBaseModule V.X V.f ωX) := by
+      IsZero (Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX) := by
   let : IsProper V.f := V.modification.isProper
   let : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
   let : QuasiSeparatedSpace V.X := quasiSeparatedSpace_of_quasiSeparated V.f
   let : IsLocallyNoetherian V.X := LocallyOfFiniteType.isLocallyNoetherian V.f
-  have : AlgebraicGeometry.IsNoetherian V.X := isNoetherian_of_locallyOfFiniteType V.f
+  have : AlgebraicGeometry.IsNoetherian V.X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.f
   have : AlgebraicGeometry.IsNoetherian V.base := isNoetherian_of_isAffine_of_isNoetherianRing
   have := preservesFiniteLimits_extendScalars_ΓSpecIso_inv (CommRingCat.of V.A)
   obtain ⟨K₀, hK₀⟩ := hdual
-  obtain ⟨m, hm⟩ := Dualizing.exists_isNormalizedDualizingComplex_shift.{u, u} K₀ hK₀
+  obtain ⟨m, hm⟩ := Stacks.Dualizing.exists_isNormalizedDualizingComplex_shift.{u, u} K₀ hK₀
   have hK := V.isDualizingComplex_derivedTilde_base (K₀⟦-m⟧) hm.1
   obtain ⟨ωX, hcoh, hshift⟩ := V.exists_isDualizingModule_properRightAdjoint_isoShiftTwo
     ((ModuleCat.extendScalars
       (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv.hom).mapDerivedCategory.obj (K₀⟦-m⟧))
-    (Dualizing.isNormalizedDualizingComplex_globalSectionsSpec V.A (K₀⟦-m⟧) hm)
-    ((derivedTilde (CommRingCat.of V.A)).obj (K₀⟦-m⟧))
+    (Stacks.Dualizing.isNormalizedDualizingComplex_globalSectionsSpec V.A (K₀⟦-m⟧) hm)
+    ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj (K₀⟦-m⟧))
     (V.isTildeModelOnAnyModel_derivedTilde_base (K₀⟦-m⟧))
   obtain ⟨e⟩ := hshift
   have hdm : IsDualizingModule ωX := ⟨hcoh, -2, isDualizingComplex_of_iso
@@ -475,33 +475,33 @@ normalized as the source does (Tag 0A7M). The source's proof is carried out in f
 omega_X^bullet = omega_X[2] (Tags 0B3D, 0AWT, 0AWI), a nonzero R^1 f_* omega_X -> kappa gives \
 a nonzero alpha : Rf_* omega_X^bullet -> kappa[1], and RHom_A(-, omega_A^bullet) carries it to \
 a nonzero beta : kappa[-1] -> Rf_* O_X (Tags 0A7M, 0GEW, 0AA3), contradicting Tag 0AXC"]
-theorem isZero_firstCohomology_of_properRightAdjoint_isoShiftTwo (V : VanishingSituation.{u})
-    [IsNormal V.X]
-    (hnag : IsNagataRing V.A)
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isZero_firstCohomology_of_properRightAdjoint_isoShiftTwo (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
+    [Stacks.AlgebraicGeometry.IsNormal V.X]
+    (hnag : Stacks.IsNagataRing V.A)
     (ωA : DerivedCategory (ModuleCat.{u} V.A))
-    (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) (ωX : V.X.Modules) :
+    (hωA : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) (ωX : V.X.Modules) :
     letI : IsProper V.f := V.modification.isProper
     letI : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
     letI : QuasiSeparatedSpace V.X := quasiSeparatedSpace_of_quasiSeparated V.f
     Nonempty (((properRightAdjoint V.f).obj
-          ((derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
+          ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)).obj ≅
         ((DerivedCategory.singleFunctor V.X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) →
-      IsZero (firstCohomologySheafAsBaseModule V.X V.f ωX) := by
+      IsZero (Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule V.X V.f ωX) := by
   intro he
   obtain ⟨e⟩ := he
   let : IsProper V.f := V.modification.isProper
   let : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
   let : QuasiSeparatedSpace V.X := quasiSeparatedSpace_of_quasiSeparated V.f
   let : IsLocallyNoetherian V.X := LocallyOfFiniteType.isLocallyNoetherian V.f
-  have : AlgebraicGeometry.IsNoetherian V.X := isNoetherian_of_locallyOfFiniteType V.f
+  have : AlgebraicGeometry.IsNoetherian V.X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.f
   have : AlgebraicGeometry.IsNoetherian V.base := isNoetherian_of_isAffine_of_isNoetherianRing
   have := preservesFiniteLimits_extendScalars_ΓSpecIso_inv (CommRingCat.of V.A)
   have hK := V.isDualizingComplex_derivedTilde_base ωA hωA.1
   obtain ⟨ωX', hcoh, ⟨e'⟩⟩ := V.exists_isDualizingModule_properRightAdjoint_isoShiftTwo
     ((ModuleCat.extendScalars
       (Scheme.ΓSpecIso (CommRingCat.of V.A)).inv.hom).mapDerivedCategory.obj ωA)
-    (Dualizing.isNormalizedDualizingComplex_globalSectionsSpec V.A ωA hωA)
-    ((derivedTilde (CommRingCat.of V.A)).obj ωA)
+    (Stacks.Dualizing.isNormalizedDualizingComplex_globalSectionsSpec V.A ωA hωA)
+    ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of V.A)).obj ωA)
     (V.isTildeModelOnAnyModel_derivedTilde_base ωA)
   have hdm : IsDualizingModule ωX' := ⟨hcoh, -2, isDualizingComplex_of_iso
     (e' ≪≫ ((DerivedCategory.singleFunctors V.X.Modules).shiftIso 2 (-2) 0 (by omega)).app ωX')

@@ -81,11 +81,13 @@ that hypothesis and derive it; `hmodel`, the hypothesis of
 * [Stacks Project, Tag 01ZQ](https://stacks.math.columbia.edu/tag/01ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -98,8 +100,8 @@ structure morphism of the base-changed object does.
 This is the general form of the two-line translation that every descent step below needs twice:
 Tag 01ZQ and Tag 081F speak about morphisms of an over category, while the model produced by part
 (1) of Tag 01ZM is an object of one. -/
-lemma overPullback_map_terminal_iff (P : MorphismProperty Scheme.{u})
-    [P.RespectsIso] {S T : Scheme.{u}} (b : T ⟶ S) (Z : Over S) :
+lemma overPullback_map_terminal_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsIso] {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S) (Z : Over S) :
     P ((Over.pullback b).map (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).left ↔
       P ((Over.pullback b).obj Z).hom := by
   have h : ((Over.pullback b).map (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).left ≫
@@ -110,14 +112,14 @@ lemma overPullback_map_terminal_iff (P : MorphismProperty Scheme.{u})
 
 /-- A morphism property respecting isomorphisms transfers along an isomorphism of an over
 category. -/
-lemma prop_of_overIso (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {S : Scheme.{u}} {A B : Over S} (e : A ≅ B) (h : P A.hom) : P B.hom := by
+lemma prop_of_overIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S} (e : A ≅ B) (h : P A.hom) : P B.hom := by
   have : IsIso e.hom.left := (Over.forget S).map_isIso e.hom
   rwa [← MorphismProperty.cancel_left_of_respectsIso (P := P) e.hom.left, e.hom.w]
 
 /-- The base change of a model along a transition morphism, compared with the base change of the
 model itself to the limit. -/
-noncomputable def overPullbackObj_shiftIso {J : Type u} [Category.{u} J] (D : J ⥤ Scheme.{u})
+noncomputable def overPullbackObj_shiftIso {J : Type u} [Category.{u} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) {i j : J} (a : j ⟶ i) (Z : Over (D.obj i)) :
     (Over.pullback (c.π.app i)).obj Z ≅
       (Over.pullback (c.π.app j)).obj ((Over.pullback (D.map a)).obj Z) :=
@@ -130,19 +132,19 @@ noncomputable def overPullbackObj_shiftIso {J : Type u} [Category.{u} J] (D : J 
 
 /-- The source of a morphism of finite presentation over a quasi-compact, quasi-separated scheme
 is quasi-compact and quasi-separated. -/
-private lemma compactSpace_and_quasiSeparatedSpace_of_finitePresentation {S : Scheme.{u}}
+private lemma compactSpace_and_quasiSeparatedSpace_of_finitePresentation {S : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace S] [QuasiSeparatedSpace S] (Z : Over S) (h : FinitePresentation Z.hom) :
     CompactSpace Z.left ∧ QuasiSeparatedSpace Z.left :=
-  let _ : QuasiCompact Z.hom := h.2.1
-  let _ : QuasiSeparated Z.hom := h.2.2
-  ⟨QuasiCompact.compactSpace_of_compactSpace Z.hom, quasiSeparatedSpace_of_quasiSeparated Z.hom⟩
+  let _ : AlgebraicGeometry.QuasiCompact Z.hom := h.2.1
+  let _ : AlgebraicGeometry.QuasiSeparated Z.hom := h.2.2
+  ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Z.hom⟩
 
 /-- The base change of a model of finite presentation is of finite presentation. -/
-private lemma finitePresentation_pullback_hom {S T : Scheme.{u}} (b : T ⟶ S) (Z : Over S)
+private lemma finitePresentation_pullback_hom {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S) (Z : Over S)
     (h : FinitePresentation Z.hom) : FinitePresentation ((Over.pullback b).obj Z).hom := by
-  let _ : LocallyOfFinitePresentation Z.hom := h.1
-  let _ : QuasiCompact Z.hom := h.2.1
-  let _ : QuasiSeparated Z.hom := h.2.2
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := h.1
+  let _ : AlgebraicGeometry.QuasiCompact Z.hom := h.2.1
+  let _ : AlgebraicGeometry.QuasiSeparated Z.hom := h.2.2
   change FinitePresentation (pullback.snd Z.hom b)
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -160,13 +162,13 @@ Part (1) of Tag 01ZM produces the model, Tag 01ZQ makes it separated at a later 
 081F makes it proper at a later stage still. -/
 private lemma exists_isProper_model_of_small_limit
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsNoetherian (D.obj i)]
-    [∀ {i j : J} (a : i ⟶ j), IsAffineHom (D.map a)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [IsProper f]
+    (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)]
+    [∀ {i j : J} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
     ∃ (i : J) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧
-      IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
+      AlgebraicGeometry.IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
   classical
   obtain ⟨i, Z, hZ, ⟨e⟩⟩ := hmod D c hc (Over.mk f) hfp
   let _ : CompactSpace (D.obj i) := inferInstance
@@ -176,35 +178,35 @@ private lemma exists_isProper_model_of_small_limit
     inferInstanceAs (CompactSpace (D.obj i))
   let _ : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
-  have hlim : IsProper ((Over.pullback (c.π.app i)).obj Z).hom := prop_of_overIso (@IsProper) e ‹_›
-  let _ : IsSeparated ((Over.pullback (c.π.app i)).map t).left :=
-    (overPullback_map_terminal_iff (@IsSeparated) _ Z).mpr hlim.toIsSeparated
+  have hlim : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i)).obj Z).hom := prop_of_overIso (@AlgebraicGeometry.IsProper) e ‹_›
+  let _ : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i)).map t).left :=
+    (overPullback_map_terminal_iff (@AlgebraicGeometry.IsSeparated) _ Z).mpr hlim.toIsSeparated
   obtain ⟨j, a, hsepj⟩ :=
     exists_isSeparated_baseChange_of_isLimit D c i Z (Over.mk (𝟙 (D.obj i))) t hc
   let Z' : Over (D.obj j) := (Over.pullback (D.map a)).obj Z
   have hfpZ' : FinitePresentation Z'.hom := finitePresentation_pullback_hom (D.map a) Z hZ
-  let _ : LocallyOfFinitePresentation Z'.hom := hfpZ'.1
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation Z'.hom := hfpZ'.1
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_of_finitePresentation Z' hfpZ'
-  let _ : IsSeparated Z'.hom := (overPullback_map_terminal_iff (@IsSeparated) _ Z).mp hsepj
+  let _ : AlgebraicGeometry.IsSeparated Z'.hom := (overPullback_map_terminal_iff (@AlgebraicGeometry.IsSeparated) _ Z).mp hsepj
   let t' : Z' ⟶ Over.mk (𝟙 (D.obj j)) := Over.homMk Z'.hom
   let _ : CompactSpace (Over.mk (𝟙 (D.obj j))).left :=
     inferInstanceAs (CompactSpace (D.obj j))
   let _ : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj j))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj j))
-  let _ : IsNoetherian (Over.mk (𝟙 (D.obj j))).left :=
-    inferInstanceAs (IsNoetherian (D.obj j))
-  let _ : LocallyOfFiniteType t'.left := inferInstanceAs (LocallyOfFiniteType Z'.hom)
-  let _ : IsSeparated t'.left := inferInstanceAs (IsSeparated Z'.hom)
+  let _ : AlgebraicGeometry.IsNoetherian (Over.mk (𝟙 (D.obj j))).left :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (D.obj j))
+  let _ : AlgebraicGeometry.LocallyOfFiniteType t'.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType Z'.hom)
+  let _ : AlgebraicGeometry.IsSeparated t'.left := inferInstanceAs (AlgebraicGeometry.IsSeparated Z'.hom)
   let eShift := overPullbackObj_shiftIso D c a Z
-  let _ : IsProper ((Over.pullback (c.π.app j)).map t').left :=
-    (overPullback_map_terminal_iff (@IsProper) _ Z').mpr
-      (prop_of_overIso (@IsProper) eShift hlim)
+  let _ : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app j)).map t').left :=
+    (overPullback_map_terminal_iff (@AlgebraicGeometry.IsProper) _ Z').mpr
+      (prop_of_overIso (@AlgebraicGeometry.IsProper) eShift hlim)
   obtain ⟨m, g, hproper⟩ :=
     exists_isProper_baseChange_of_isLimit_of_isNoetherian D c hc j Z'
       (Over.mk (𝟙 (D.obj j))) t'
   let Z'' : Over (D.obj m) := (Over.pullback (D.map g)).obj Z'
   exact ⟨m, Z'', finitePresentation_pullback_hom (D.map g) Z' hfpZ',
-    (overPullback_map_terminal_iff (@IsProper) _ Z').mp hproper,
+    (overPullback_map_terminal_iff (@AlgebraicGeometry.IsProper) _ Z').mp hproper,
     ⟨e ≪≫ eShift ≪≫ overPullbackObj_shiftIso D c g Z'⟩⟩
 
 attribute [local instance] IsCofiltered.isConnected in
@@ -212,15 +214,15 @@ attribute [local instance] IsCofiltered.isConnected in
 index universe unrelated to the scheme universe. -/
 private lemma exists_isProper_model_of_affine_dominant_limit
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsNoetherian (D.obj i).left]
-    [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left]
-    {X : Scheme.{u}} (f : X ⟶ c.pt.left) [IsProper f]
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i).left]
+    [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt.left) [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
     ∃ (i : Iᵒᵖ) (Z : Over (D.obj i).left), FinitePresentation Z.hom ∧
-      IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i).left).obj Z) := by
+      AlgebraicGeometry.IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i).left).obj Z) := by
   obtain ⟨J, hJ, hne, hd, e, ⟨he⟩⟩ :=
     exists_small_isLimit_whisker_of_isSchemeTheoreticallyDominant D c hc
   let _ := hJ
@@ -229,14 +231,14 @@ private lemma exists_isProper_model_of_affine_dominant_limit
   let E := e.monotone.functor.op
   let A := (E ⋙ D) ⋙ Over.forget S
   let c' := (Over.forget S).mapCone (c.whisker E)
-  let _ (j : Jᵒᵖ) : IsNoetherian (A.obj j) := inferInstanceAs
-    (IsNoetherian (D.obj (E.obj j)).left)
-  let _ {j k : Jᵒᵖ} (a : j ⟶ k) : IsAffineHom (A.map a) := by
-    change IsAffineHom (D.map (E.map a)).left
-    have : IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj k)).hom) := by
+  let _ (j : Jᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j) := inferInstanceAs
+    (AlgebraicGeometry.IsNoetherian (D.obj (E.obj j)).left)
+  let _ {j k : Jᵒᵖ} (a : j ⟶ k) : AlgebraicGeometry.IsAffineHom (A.map a) := by
+    change AlgebraicGeometry.IsAffineHom (D.map (E.map a)).left
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj k)).hom) := by
       rw [(D.map (E.map a)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj k)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj k)).hom
   obtain ⟨j, Z, hZ, hprop, hIso⟩ := exists_isProper_model_of_small_limit hmod A c'
     (isLimitOfPreserves (Over.forget S) he) f hfp
   exact ⟨E.obj j, Z, hZ, hprop, hIso⟩
@@ -247,14 +249,14 @@ transition morphisms and scheme-theoretically dominant projections is the base c
 morphism of finite presentation over a stage. -/
 private lemma exists_isProper_model_of_noetherian_limit
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsNoetherian (D.obj i)]
-    [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [IsProper f]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)]
+    [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
     ∃ (i : Iᵒᵖ) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧
-      IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
+      AlgebraicGeometry.IsProper Z.hom ∧ Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
   obtain ⟨i⟩ := ‹Nonempty I›
   let _ : Nonempty (Set.Ici i) := ⟨⟨i, le_rfl⟩⟩
   let _ := directed_tail i
@@ -264,19 +266,19 @@ private lemma exists_isProper_model_of_noetherian_limit
   let c' := ((Over.conePost D (op i)).obj c).whisker E
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv E _).symm
     (Over.isLimitConePost (op i) hc)
-  let _ (j : (Set.Ici i)ᵒᵖ) : IsNoetherian (A.obj j).left :=
-    inferInstanceAs (IsNoetherian (D.obj (E.obj j).left))
-  let _ (j : (Set.Ici i)ᵒᵖ) : IsAffineHom (A.obj j).hom :=
-    inferInstanceAs (IsAffineHom (D.map (E.obj j).hom))
-  let _ : IsAffineHom c'.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i)
-  let _ (j : (Set.Ici i)ᵒᵖ) : QuasiCompact (c'.π.app j).left := by
-    change QuasiCompact (c.π.app (E.obj j).left)
+  let _ (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j).left :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (D.obj (E.obj j).left))
+  let _ (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsAffineHom (A.obj j).hom :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map (E.obj j).hom))
+  let _ : AlgebraicGeometry.IsAffineHom c'.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i)
+  let _ (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.QuasiCompact (c'.π.app j).left := by
+    change AlgebraicGeometry.QuasiCompact (c.π.app (E.obj j).left)
     let _ := EventualLimit.isAffineHom_π_app D c hc (E.obj j).left
     infer_instance
-  let _ (j : (Set.Ici i)ᵒᵖ) : IsSchemeTheoreticallyDominant (c'.π.app j).left :=
-    inferInstanceAs (IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
+  let _ (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (c'.π.app j).left :=
+    inferInstanceAs (AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
   let f' : X ⟶ c'.pt.left := f
-  let _ : IsProper f' := inferInstanceAs (IsProper f)
+  let _ : AlgebraicGeometry.IsProper f' := inferInstanceAs (AlgebraicGeometry.IsProper f)
   obtain ⟨j, Z, hZ, hprop, hIso⟩ :=
     exists_isProper_model_of_affine_dominant_limit hmod A c' hc' f' hfp
   exact ⟨(E.obj j).left, Z, hZ, hprop, hIso⟩
@@ -299,12 +301,12 @@ scheme of finite type over the limit is the base change of a proper morphism of 
 presentation over some stage of the image system of a good diagram for the target. -/
 lemma exists_isProper_model_imageSystem
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pY : Y ⟶ D.limitScheme}
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    (f : X ⟶ Y) [IsProper f] (hfp : FinitePresentation f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pY : Y ⟶ D.limitScheme}
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f)
     (G : GoodDiagram D pY) :
     ∃ (j : Over (op G.index)) (Z : Over ((GoodDiagram.imageSystem G).obj j)),
-      FinitePresentation Z.hom ∧ IsProper Z.hom ∧
+      FinitePresentation Z.hom ∧ AlgebraicGeometry.IsProper Z.hom ∧
       Nonempty (Over.mk f ≅
         (Over.pullback ((GoodDiagram.imageCone G).π.app j)).obj Z) := by
   let _ : Nonempty (Set.Ici G.index) := ⟨⟨G.index, le_rfl⟩⟩
@@ -315,16 +317,16 @@ lemma exists_isProper_model_imageSystem
   let c := (GoodDiagram.imageCone G).whisker T
   have hc : IsLimit c := (Functor.Initial.isLimitWhiskerEquiv T _).symm
     (GoodDiagram.isLimit_imageCone D pY G)
-  let _ (j : (Set.Ici G.index)ᵒᵖ) : IsNoetherian (A.obj j) :=
-    inferInstanceAs (IsNoetherian (GoodDiagram.stageMap G (T.obj j)).image)
-  let _ {j k : (Set.Ici G.index)ᵒᵖ} (a : j ⟶ k) : IsAffineHom (A.map a) :=
-    inferInstanceAs (IsAffineHom (GoodDiagram.imageTransition G (T.map a)))
-  let _ (j : (Set.Ici G.index)ᵒᵖ) : IsSchemeTheoreticallyDominant (c.π.app j) := by
-    let _ : QuasiCompact (GoodDiagram.stageMap G (T.obj j)) :=
+  let _ (j : (Set.Ici G.index)ᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j) :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (GoodDiagram.stageMap G (T.obj j)).image)
+  let _ {j k : (Set.Ici G.index)ᵒᵖ} (a : j ⟶ k) : AlgebraicGeometry.IsAffineHom (A.map a) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (GoodDiagram.imageTransition G (T.map a)))
+  let _ (j : (Set.Ici G.index)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app j) := by
+    let _ : AlgebraicGeometry.QuasiCompact (GoodDiagram.stageMap G (T.obj j)) :=
       GoodDiagram.quasiCompact_stageMap G (T.obj j)
     exact ⟨Scheme.Hom.ker_toImage (GoodDiagram.stageMap G (T.obj j))⟩
   let f' : X ⟶ c.pt := f
-  let _ : IsProper f' := inferInstanceAs (IsProper f)
+  let _ : AlgebraicGeometry.IsProper f' := inferInstanceAs (AlgebraicGeometry.IsProper f)
   obtain ⟨j, Z, hZ, hprop, hIso⟩ :=
     exists_isProper_model_of_noetherian_limit hmod A c hc f' hfp
   exact ⟨T.obj j, Z, hZ, hprop, hIso⟩
@@ -342,17 +344,17 @@ later stage. See the module documentation for which smallness hypothesis on `I` 
 here and which is inherited from Tag 0CNS. -/
 theorem eventually_isProper_morphismAt_of_exists_factorisation [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY)
-    (h09ZR : ∃ (X' : Scheme.{u}) (g : X' ⟶ Y) (ι : X ⟶ X') (_ : IsClosedImmersion ι),
-      ι ≫ g = f ∧ IsProper g ∧ FinitePresentation g) :
+    (h09ZR : ∃ (X' : AlgebraicGeometry.Scheme.{u}) (g : X' ⟶ Y) (ι : X ⟶ X') (_ : AlgebraicGeometry.IsClosedImmersion ι),
+      ι ≫ g = f ∧ AlgebraicGeometry.IsProper g ∧ FinitePresentation g) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) := by
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) := by
   obtain ⟨X', g, ι, hι, hιg, hprop, hfp⟩ := h09ZR
   obtain ⟨j, Z, hZ, hpZ, hIso⟩ :=
     exists_isProper_model_imageSystem LimitDescent.hasFinitePresentationModels.{u} D g hfp GY
@@ -372,11 +374,11 @@ presentation: take `X' = X` and `ι = 𝟙 X`.
 This is the base case of the hypothesis `h09ZR` of
 `eventually_isProper_morphismAt_of_exists_factorisation`, and the reason that theorem is not
 vacuous. -/
-lemma exists_factorisation_of_finitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
+lemma exists_factorisation_of_finitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
-    ∃ (X' : Scheme.{u}) (g : X' ⟶ Y) (ι : X ⟶ X') (_ : IsClosedImmersion ι),
-      ι ≫ g = f ∧ IsProper g ∧ FinitePresentation g :=
-  ⟨X, f, 𝟙 X, inferInstance, Category.id_comp f, ‹IsProper f›, hfp⟩
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (g : X' ⟶ Y) (ι : X ⟶ X') (_ : AlgebraicGeometry.IsClosedImmersion ι),
+      ι ≫ g = f ∧ AlgebraicGeometry.IsProper g ∧ FinitePresentation g :=
+  ⟨X, f, 𝟙 X, inferInstance, Category.id_comp f, ‹AlgebraicGeometry.IsProper f›, hfp⟩
 
 /-- **Tag 0CNV for a locally Noetherian target, unconditionally.** Over a locally Noetherian `Y`
 the factorisation of Tag 09ZR is the degenerate one, because a proper morphism onto a locally
@@ -390,16 +392,16 @@ carry, and it is exactly the hypothesis Tag 09ZR exists to remove. Tag 0CNV appl
 corollary does not discharge it. -/
 theorem eventually_isProper_morphismAt_of_isLocallyNoetherian [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [IsProper f] [IsLocallyNoetherian Y]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) :=
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) :=
   eventually_isProper_morphismAt_of_exists_factorisation D f hf GX GY i₀ hX hY F
     (exists_factorisation_of_finitePresentation f (finitePresentation_of_finiteType f))
 
@@ -408,3 +410,4 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

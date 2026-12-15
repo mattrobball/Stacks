@@ -34,15 +34,15 @@ open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces
 open Stacks.DeRhamDirectImage
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open scoped CategoryTheory.Prod
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Cohomology.BoxKunnethFlat
 
@@ -213,8 +213,8 @@ end Naturality
 section Single
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-    (F : FiniteOrderDifferentialOperatorCategory a)
-  (G : FiniteOrderDifferentialOperatorCategory b) (i j : ℤ)
+    (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+  (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (i j : ℤ)
 
 /-- The square of the projection `p` against `a` read through the inverse-image ringed spaces. -/
 theorem fst_comp_toInverseImageBase_comp :
@@ -235,12 +235,12 @@ theorem snd_comp_toInverseImageBase_comp :
 /-- **The scheme Künneth map of [Stacks, Tag 0FU4] at `𝓕[-i]` and `𝓖[-j]`, along the
 factorizations through the inverse-image ringed spaces**, is an isomorphism. -/
 theorem isIso_kunnethMap_toInverseImageBase [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b]
-    [QuasiSeparated b] (hG : IsFlatOver b.toLRSHom.toShHom G.module) :
+    [QuasiSeparated b] (hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G.module) :
     IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap
         ((toInverseImageBase a) ≫ (inverseImageBaseProjection a))
         ((toInverseImageBase b) ≫ (inverseImageBaseProjection b))
-        ((pullback.fst a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶ X.toRingedSpace)
-        ((pullback.snd a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶ Y.toRingedSpace)
+        ((pullback.fst a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶ X.toRingedSpace)
+        ((pullback.snd a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶ Y.toRingedSpace)
         ((toInverseImageBase (pullback.fst a b ≫ a)) ≫
             (inverseImageBaseProjection (pullback.fst a b ≫ a)))
             (fst_comp_toInverseImageBase_comp a b) (snd_comp_toInverseImageBase_comp a b)
@@ -249,24 +249,24 @@ theorem isIso_kunnethMap_toInverseImageBase [QuasiCompact a] [QuasiSeparated a] 
             (ComplexShape.up ℤ) j).obj G.module)) ≫
       (derivedPushforward ((toInverseImageBase (pullback.fst a b ≫ a)) ≫
           (inverseImageBaseProjection (pullback.fst a b ≫ a)))).map
-        ((Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf)).map
+        ((Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf)).map
           ((derivedPullbackNatTrans ((pullback.fst a b).toLRSHom.toShHom :
-              (pullback a b).toRingedSpace ⟶ X.toRingedSpace)).app
+              (Limits.pullback a b).toRingedSpace ⟶ X.toRingedSpace)).app
               ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module) ×ₘ
               (derivedPullbackNatTrans ((pullback.snd a b).toLRSHom.toShHom :
-              (pullback a b).toRingedSpace ⟶ Y.toRingedSpace)).app
+              (Limits.pullback a b).toRingedSpace ⟶ Y.toRingedSpace)).app
               ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G.module)) ≫
-        (derivedToTensorNatTrans (pullback a b).toRingedSpace).app
-          ((pullbackComplex ((pullback.fst a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶
+        (derivedToTensorNatTrans (Limits.pullback a b).toRingedSpace).app
+          ((pullbackComplex ((pullback.fst a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶
               X.toRingedSpace)).obj ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj
               F.module), (pullbackComplex ((pullback.snd a b).toLRSHom.toShHom :
-              (pullback a b).toRingedSpace ⟶ Y.toRingedSpace)).obj
+              (Limits.pullback a b).toRingedSpace ⟶ Y.toRingedSpace)).obj
               ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G.module)))) := by
   have := F.isQuasicoherent
   have := G.isQuasicoherent
   exact isIso_kunnethMap_comp_congr ((pullback.fst a b).toLRSHom.toShHom :
-      (pullback a b).toRingedSpace ⟶ X.toRingedSpace)
-    ((pullback.snd a b).toLRSHom.toShHom : (pullback a b).toRingedSpace ⟶ Y.toRingedSpace)
+      (Limits.pullback a b).toRingedSpace ⟶ X.toRingedSpace)
+    ((pullback.snd a b).toLRSHom.toShHom : (Limits.pullback a b).toRingedSpace ⟶ Y.toRingedSpace)
     (toInverseImageBase_comp a).symm (toInverseImageBase_comp b).symm
     (toInverseImageBase_comp (pullback.fst a b ≫ a)).symm _ _ _ _ _ _ _
     (AlgebraicGeometry.FlatKunneth.isIso_kunnethMap_comp_toTensor_singleObj a b F.module G.module

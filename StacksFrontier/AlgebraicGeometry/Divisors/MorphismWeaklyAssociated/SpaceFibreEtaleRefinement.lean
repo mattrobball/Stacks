@@ -54,15 +54,17 @@ permits:
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. These are `local` (not `private`) instances, with names unique
@@ -89,20 +91,20 @@ ring. -/
 noncomputable def refinementRingHom {p q : FieldValuedPoint B S hS F}
     (κ : q.siteObject ⟶ p.siteObject) :
     CommRingCat.of p.carrier ⟶ CommRingCat.of q.carrier :=
-  (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).inv ≫
-    (show Spec (CommRingCat.of q.carrier) ⟶ Spec (CommRingCat.of p.carrier) from
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).inv ≫
+    (show AlgebraicGeometry.Spec (CommRingCat.of q.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) from
       (BigFppfOver.toScheme B S hS).map κ).appTop ≫
-    (Scheme.ΓSpecIso (CommRingCat.of q.carrier)).hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of q.carrier)).hom
 
 /-- The morphism of field spectra underlying a morphism of the objects of the site is the
 spectrum of the morphism of fields underlying it. -/
 theorem specMap_refinementRingHom {p q : FieldValuedPoint B S hS F}
     (κ : q.siteObject ⟶ p.siteObject) :
-    Spec.map (refinementRingHom B S hS κ) =
-      (show Spec (CommRingCat.of q.carrier) ⟶ Spec (CommRingCat.of p.carrier) from
+    AlgebraicGeometry.Spec.map (refinementRingHom B S hS κ) =
+      (show AlgebraicGeometry.Spec (CommRingCat.of q.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) from
         (BigFppfOver.toScheme B S hS).map κ) := by
-  rw [refinementRingHom, Spec.map_comp, Spec.map_comp, ← Scheme.isoSpec_Spec_hom,
-    ← Scheme.isoSpec_Spec_inv, Category.assoc, Scheme.isoSpec_hom_naturality_assoc,
+  rw [refinementRingHom, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.isoSpec_Spec_hom,
+    ← AlgebraicGeometry.Scheme.isoSpec_Spec_inv, Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc,
     Iso.hom_inv_id, Category.comp_id]
 
 /-- The algebra structure on the field of a field-valued point over the field of a point it
@@ -117,8 +119,8 @@ spectrum of the structure morphism of the algebra it induces. -/
 theorem specMap_algebraMap_refinementAlgebra {p q : FieldValuedPoint B S hS F}
     (κ : q.siteObject ⟶ p.siteObject) :
     letI := refinementAlgebra B S hS κ
-    Spec.map (CommRingCat.ofHom (algebraMap p.carrier q.carrier)) =
-      (show Spec (CommRingCat.of q.carrier) ⟶ Spec (CommRingCat.of p.carrier) from
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier q.carrier)) =
+      (show AlgebraicGeometry.Spec (CommRingCat.of q.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) from
         (BigFppfOver.toScheme B S hS).map κ) :=
   specMap_refinementRingHom B S hS κ
 
@@ -161,7 +163,7 @@ there. -/
 @[stacks 0CUS "at a refinement of field-valued points of the target, read on the comparison of \
 the two fibres"]
 theorem isWeaklyAssociatedPoint_fibre_of_refines (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {p q : FieldValuedPoint B S hS Y.obj} (κ : q.siteObject ⟶ p.siteObject)
     {π : fibreAtFieldValuedPoint B S hS f q ⟶ fibreAtFieldValuedPoint B S hS f p}
     (hπ : π ≫ fibreAtFieldValuedPointProjection B S hS f p =
@@ -175,8 +177,8 @@ theorem isWeaklyAssociatedPoint_fibre_of_refines (f : X ⟶ Y)
       ((modulePullback B S hS (fibreAtFieldValuedPointProjection B S hS f p)).obj F)
       (pointsMap B S hS (fibreAtFieldValuedPoint B S hS f q).obj π.hom ζ) := by
   let := refinementAlgebra B S hS κ
-  have hFp : ((modulePullback B S hS
-      (fibreAtFieldValuedPointProjection B S hS f p)).obj F).IsQuasicoherentOnSite :=
+  have hFp : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS
+      (fibreAtFieldValuedPointProjection B S hS f p)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (fibreAtFieldValuedPointProjection B S hS f p) F hF
   have sq' : IsPullback π (fibreAtFieldValuedPointStructure B S hS f q)
@@ -285,10 +287,11 @@ theorem exists_fieldValuedPoint_fibre_isEtale_siteHom (g : Y' ⟶ Y)
     (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField
       (pointsToScheme B S hS U ω))
     inferInstance
-    (show (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (CommRingCat.of p.carrier) from
+    (show (BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) from
       (BigFppfOver.toScheme B S hS).map β)
     hβetale
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

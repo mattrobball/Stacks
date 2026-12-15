@@ -65,13 +65,14 @@ either:  each corollary speaks about one side of the square only.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -80,8 +81,9 @@ attribute [local instance] AlgebraicGeometry.RingedSite.globalSectionsCommRing
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over an affine base, `H^i(X, 𝓕)` read over `A = Γ(Y, 𝒪_Y)` is `Γ(Y, R^if_*𝓕)`.**  For a
 quasi-compact and quasi-separated `f : X ⟶ Y` with `Y` an affine algebraic space and `𝓕` a
@@ -91,7 +93,7 @@ comparison `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)` of global section rings, is the mod
 def cohomologyRestrictScalarsIsoGlobalSectionsHigherDirectImage
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hY : IsAffineSpace B S hS Y.obj)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (h072Z : AcyclicPushforwardOfInjective B S hS f) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     (globalSectionsRestrictScalars B S hS f).obj
@@ -146,3 +148,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

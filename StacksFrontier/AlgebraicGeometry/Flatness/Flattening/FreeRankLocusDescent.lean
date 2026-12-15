@@ -59,23 +59,25 @@ family is flat, which it is because the family is smooth.
 * [Stacks Project, Tag 05MP](https://stacks.math.columbia.edu/tag/05MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01BQ** for a morphism of schemes: the pullback of a module of finite
 presentation is of finite presentation. -/
-instance pullbackObj_isFinitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y)
+instance pullbackObj_isFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (F : Y.Modules) [hF : F.IsFinitePresentation] :
-    ((Scheme.Modules.pullback f).obj F).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).IsFinitePresentation :=
   @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ f.toLRSHom.toShHom F hF
 
 /-- Finite presentation of a module on a scheme, read on the underlying ringed space. -/
-private lemma isFinitePresentation_ringSheafOf {X : Scheme.{u}} (F : X.Modules)
+private lemma isFinitePresentation_ringSheafOf {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [hF : F.IsFinitePresentation] :
     SheafOfModules.IsFinitePresentation.{u, u, u} (R := structureSheafRing X.toRingedSpace) F := hF
 
@@ -85,49 +87,49 @@ variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 
 /-- The preimage of an open of one base change in another, compared with the fibre product. -/
 private noncomputable def chartIso {T T' : Over D.S} (g : T' ⟶ T)
-    (V : (pullback D.f T.hom).Opens) :
-    (D.transitionHom g ⁻¹ᵁ V).toScheme ≅ pullback (V.ι ≫ D.baseChangeMap T) g.left :=
+    (V : (Limits.pullback D.f T.hom).Opens) :
+    (D.transitionHom g ⁻¹ᵁ V).toScheme ≅ Limits.pullback (V.ι ≫ D.baseChangeMap T) g.left :=
   IsPullback.isoIsPullback _ _
-    ((isPullback_morphismRestrict (D.transitionHom g) V).paste_vert
+    ((AlgebraicGeometry.isPullback_morphismRestrict (D.transitionHom g) V).paste_vert
       (D.isPullback_transitionHom g))
     (IsPullback.of_hasPullback _ _)
 
 @[simp]
-private lemma chartIso_hom_fst {T T' : Over D.S} (g : T' ⟶ T) (V : (pullback D.f T.hom).Opens) :
+private lemma chartIso_hom_fst {T T' : Over D.S} (g : T' ⟶ T) (V : (Limits.pullback D.f T.hom).Opens) :
     (D.chartIso g V).hom ≫ pullback.fst (V.ι ≫ D.baseChangeMap T) g.left =
       D.transitionHom g ∣_ V :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
 
 @[simp]
-private lemma chartIso_hom_snd {T T' : Over D.S} (g : T' ⟶ T) (V : (pullback D.f T.hom).Opens) :
+private lemma chartIso_hom_snd {T T' : Over D.S} (g : T' ⟶ T) (V : (Limits.pullback D.f T.hom).Opens) :
     (D.chartIso g V).hom ≫ pullback.snd (V.ι ≫ D.baseChangeMap T) g.left =
       (D.transitionHom g ⁻¹ᵁ V).ι ≫ D.baseChangeMap T' :=
   IsPullback.isoIsPullback_hom_snd _ _ _ _
 
 /-- The module on the preimage open, read through the fibre product. -/
 private noncomputable def chartModuleIso {T T' : Over D.S} (g : T' ⟶ T)
-    (V : (pullback D.f T.hom).Opens) :
-    (Scheme.Modules.pullback (D.transitionHom g ∣_ V)).obj
-        ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) ≅
-      (Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).obj (D.baseChangeModule T') :=
-  (Scheme.Modules.pullbackComp (D.transitionHom g ∣_ V) V.ι).app (D.baseChangeModule T) ≪≫
-    eqToIso (congrArg (fun k : (D.transitionHom g ⁻¹ᵁ V).toScheme ⟶ pullback D.f T.hom =>
-      (Scheme.Modules.pullback k).obj (D.baseChangeModule T))
-      (morphismRestrict_ι (D.transitionHom g) V)) ≪≫
-    ((Scheme.Modules.pullbackComp (D.transitionHom g ⁻¹ᵁ V).ι (D.transitionHom g)).app
+    (V : (Limits.pullback D.f T.hom).Opens) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g ∣_ V)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).obj (D.baseChangeModule T') :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (D.transitionHom g ∣_ V) V.ι).app (D.baseChangeModule T) ≪≫
+    eqToIso (congrArg (fun k : (D.transitionHom g ⁻¹ᵁ V).toScheme ⟶ Limits.pullback D.f T.hom =>
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj (D.baseChangeModule T))
+      (AlgebraicGeometry.morphismRestrict_ι (D.transitionHom g) V)) ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (D.transitionHom g ⁻¹ᵁ V).ι (D.transitionHom g)).app
       (D.baseChangeModule T)).symm ≪≫
-    (Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).mapIso (D.transitionModuleIso g)
+    (AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).mapIso (D.transitionModuleIso g)
 
 /-- Flatness over the base of the module on the fibre-product presentation of the preimage of an
 open is flatness over the base of the module on that preimage. -/
 theorem isFlatOver_chart_iff {T T' : Over D.S} (g : T' ⟶ T)
-    (V : (pullback D.f T.hom).Opens) :
+    (V : (Limits.pullback D.f T.hom).Opens) :
     IsFlatOver (pullback.snd (V.ι ≫ D.baseChangeMap T) g.left).toLRSHom.toShHom
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (pullback.fst (V.ι ≫ D.baseChangeMap T) g.left)).obj
-          ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T))) ↔
+          ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T))) ↔
       IsFlatOver ((D.transitionHom g ⁻¹ᵁ V).ι ≫ D.baseChangeMap T').toLRSHom.toShHom
-        ((Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g ⁻¹ᵁ V).ι).obj
           (D.baseChangeModule T')) := by
   rw [isFlatOver_pullback_iff_of_iso _ _ (D.chartIso g V), D.chartIso_hom_fst g V,
     D.chartIso_hom_snd g V]
@@ -135,18 +137,18 @@ theorem isFlatOver_chart_iff {T T' : Over D.S} (g : T' ⟶ T)
 
 /-- A base-changed module which is finite locally free of rank `p` on an open of the base change
 is flat over the base there: the base change of the family is flat. -/
-theorem isFlatOver_of_invertibleRank (T : Over D.S) (V : (pullback D.f T.hom).Opens)
+theorem isFlatOver_of_invertibleRank (T : Over D.S) (V : (Limits.pullback D.f T.hom).Opens)
     (hV : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p) :
     IsFlatOver (V.ι ≫ D.baseChangeMap T).toLRSHom.toShHom
-      ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) := by
   have hrk : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p :=
     { exists_isFiniteLocallyFreeOfRankData := hV.exists_isFiniteLocallyFreeOfRankData }
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
-      ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule T)) p
   exact VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree _ _
 
 /-- **Stacks Project, Tag 05LY** for the base changes of a cofiltered system of affine schemes
@@ -154,30 +156,30 @@ over the base: if the module on the preimage of an affine open of one stage is f
 limit, then it is flat over some later stage. -/
 theorem exists_isFlatOver_preimage {I : Type u} [Category.{u} I] [IsCofiltered I]
     (E : I ⥤ Over D.S) (c : Cone E) (hc : IsLimit ((Over.forget D.S).mapCone c))
-    (hE : ∀ i, IsAffine ((Over.forget D.S).obj (E.obj i))) [D.F.IsFinitePresentation]
-    (i : I) (V : (pullback D.f (E.obj i).hom).Opens) (hV : IsAffine V.toScheme)
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i))) [D.F.IsFinitePresentation]
+    (i : I) (V : (Limits.pullback D.f (E.obj i).hom).Opens) (hV : AlgebraicGeometry.IsAffine V.toScheme)
     (hflat : IsFlatOver
       ((D.transitionHom (c.π.app i) ⁻¹ᵁ V).ι ≫ D.baseChangeMap c.pt).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.transitionHom (c.π.app i) ⁻¹ᵁ V).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom (c.π.app i) ⁻¹ᵁ V).ι).obj
         (D.baseChangeModule c.pt))) :
     ∃ (j : I) (e : j ⟶ i), IsFlatOver
       ((D.transitionHom (E.map e) ⁻¹ᵁ V).ι ≫ D.baseChangeMap (E.obj j)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.transitionHom (E.map e) ⁻¹ᵁ V).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom (E.map e) ⁻¹ᵁ V).ι).obj
         (D.baseChangeModule (E.obj j))) := by
-  have hAff : ∀ k : I, IsAffine ((E ⋙ Over.forget D.S).obj k) := hE
-  have hAffL : ∀ k : I, IsAffine (E.obj k).left := hE
+  have hAff : ∀ k : I, AlgebraicGeometry.IsAffine ((E ⋙ Over.forget D.S).obj k) := hE
+  have hAffL : ∀ k : I, AlgebraicGeometry.IsAffine (E.obj k).left := hE
   have hfpX : AlgebraicGeometry.FinitePresentation (V.ι ≫ D.baseChangeMap (E.obj i)) :=
     finitePresentation_of_compactSpace _ inferInstance
   have hfpY : AlgebraicGeometry.FinitePresentation (𝟙 ((E.obj i).left)) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   have hqc := AlgebraicGeometry.isQuasicoherent_ringSheaf
-    ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
   have hfp := isFinitePresentation_ringSheafOf
-    ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
   obtain ⟨j, e, hj⟩ := eventually_isFlatOver_modulePullback (E ⋙ Over.forget D.S)
     ((Over.forget D.S).mapCone c) hc i (Over.mk (V.ι ≫ D.baseChangeMap (E.obj i)))
     (Over.mk (𝟙 _)) hfpX hfpY (Over.homMk (V.ι ≫ D.baseChangeMap (E.obj i)) (by simp))
-    ((Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (D.baseChangeModule (E.obj i)))
     ((isFlatOver_overPullback_map_iff (Over.mk (V.ι ≫ D.baseChangeMap (E.obj i)))
       (c.π.app i).left _).mpr ((D.isFlatOver_chart_iff (c.π.app i) V).mpr hflat))
   exact ⟨j, e, (D.isFlatOver_chart_iff (E.map e) V).mp
@@ -187,3 +189,4 @@ theorem exists_isFlatOver_preimage {I : Type u} [Category.{u} I] [IsCofiltered I
 end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 end
+end Stacks

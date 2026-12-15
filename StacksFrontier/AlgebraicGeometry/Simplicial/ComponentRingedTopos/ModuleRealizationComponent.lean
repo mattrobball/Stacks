@@ -66,6 +66,7 @@ between the system of Stacks 0D9P and the derived restriction functor.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -77,8 +78,8 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -410,7 +411,7 @@ theorem exists_isCartesianDerivedModule_of_derivedModuleSumFormulaSummand
   let := derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
   obtain ⟨P, K, p, q, hp⟩ := exists_moduleRealization hflat T hT hHom
   have := P.isIso_π_zero
-  let i : moduleRealizationTerm S O hflat T ⦋0⦌ ⟶ K := inv (P.π 0) ≫
+  let i : moduleRealizationTerm S O hflat T ⦋0⦌ ⟶ K := CategoryTheory.inv (P.π 0) ≫
     (shiftFunctorZero (DerivedCategory (S.totalRingedTopos O).Modules) ℤ).inv.app (P.obj 0) ≫
       Limits.Sigma.ι P.sequence.obj 0 ≫ p
   have hi : P.π 0 ≫ i =
@@ -441,3 +442,4 @@ theorem exists_isCartesianDerivedModule_of_derivedModuleSumFormulaSummand
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

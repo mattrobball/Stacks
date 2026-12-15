@@ -91,10 +91,10 @@ Mathlib's `Sheaf.H'`. Restriction is written as sheaf pullback along the coconti
 `u.sheafPushforwardContinuous`. -/
 def cohomologyObjIso (F : Sheaf K Ab.{u}) (p : ℕ) (U : C) :
     Sheaf.H'.{u, u, u} F p (u.obj U) ≅
-      Sheaf.H'.{u, u, u} ((u.sheafPullbackCocontinuous Ab.{u} J K).obj F) p U :=
+      Sheaf.H'.{u, u, u} (((CategoryTheory.Functor.sheafPullbackCocontinuous u Ab.{u}) J K).obj F) p U :=
   ((extFunctorObjIso J K u U p).app F).symm ≪≫
     (Sheaf.cohomologyPresheafFunctor J p ⋙ (evaluation Cᵒᵖ Ab.{u}).obj (op U)).mapIso
-      ((u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous Ab.{u} J K).app F).symm
+      (((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous u Ab.{u}) J K).app F).symm
 
 end Stacks.Cohomology.BiggerSite
 

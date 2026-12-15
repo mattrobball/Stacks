@@ -62,7 +62,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 
 /-- **`𝟙^! = 1`.** The Gysin map (Stacks 0FF3) of the identity of `X` is the unit
 `1 ∈ A^*(X)^∧`: it is the flat pullback along the identity (Stacks 0FF4), which is the unit. -/
-theorem lciGysinMap_id (hlci : IsLocalCompleteIntersectionMorphism (𝟙 X))
+theorem lciGysinMap_id (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (𝟙 X))
     (h : GysinMapExists (𝟙 X)) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     lciGysinMap C sX sX (Category.id_comp sX) hlci h = completedIdentityClass C sX := by
@@ -74,8 +74,8 @@ theorem lciGysinMap_id (hlci : IsLocalCompleteIntersectionMorphism (𝟙 X))
 `Stacks.Chow.completedBivariantGroup.copy`. -/
 theorem lciGysinMap_copy {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     {f f' : X ⟶ Y} [LocallyOfFiniteType f] [LocallyOfFiniteType f'] (e : f = f')
-    (hf : f ≫ sY = sX) (hf' : f' ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f)
-    (hlci' : IsLocalCompleteIntersectionMorphism f') (h : GysinMapExists f)
+    (hf : f ≫ sY = sX) (hf' : f' ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hlci' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f') (h : GysinMapExists f)
     (h' : GysinMapExists f') :
     completedBivariantGroup.copy C e hf hf' (lciGysinMap C sX sY hf hlci h) =
       lciGysinMap C sX sY hf' hlci' h' := by
@@ -90,7 +90,7 @@ class for `𝟙 X`, is the unit `1 ∈ A^*(X)^∧`. This is Stacks 0FF5 for `q �
 theorem lciGysinMap_comp_eq_completedIdentityClass {P : Scheme.{u}} (sP : P ⟶ C.S)
     [LocallyOfFiniteType sP] (i : X ⟶ P) (q : P ⟶ X) [LocallyOfFiniteType i]
     [LocallyOfFiniteType q] (hi : i ≫ sP = sX) (hq : q ≫ sX = sP) (hiq : i ≫ q = 𝟙 X)
-    (hli : IsLocalCompleteIntersectionMorphism i) (hlq : IsLocalCompleteIntersectionMorphism q)
+    (hli : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) (hlq : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism q)
     (hGi : GysinMapExists i) (hGq : GysinMapExists q) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian sP
@@ -106,7 +106,7 @@ theorem lciGysinMap_comp_eq_completedIdentityClass {P : Scheme.{u}} (sP : P ⟶ 
     exact GysinMapExists.of_smooth _
   obtain ⟨_, hcomp⟩ := lciGysinMap_comp C sX sP sX hi hq hli hlq hGiq hGq
   rw [← hcomp, lciGysinMap_copy C sX sX hiq _ (Category.id_comp sX) _
-    (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_smooth (𝟙 X))) hGiq
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (AlgebraicGeometry.syntomic_of_smooth (𝟙 X))) hGiq
     (GysinMapExists.of_smooth _)]
   exact lciGysinMap_id C sX _ _
 
@@ -137,18 +137,18 @@ the unit `1 ∈ A^0(X) ⊆ A^*(X)^∧`. No constancy of the relative dimension o
 Stacks 0FF3, in the completed ring A^*(X)^∧, for any smooth X → Y"]
 theorem diagonalGysinMap_comp_eq_completedIdentityClass :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    haveI : IsLocallyNoetherian (pullback f f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ sX)
     completedBivariantGroup.copy C (pullback.diagonal_fst f)
         (comp_comp_structureMorphism_eq (by simp) rfl) (Category.id_comp sX)
         (completedBivariantCompositeOfInvertible C sX (pullback.fst f f ≫ sX) sX
           (pullback.diagonal f) (pullback.fst f f) (by simp) rfl
           (lciGysinMap C sX (pullback.fst f f ≫ sX) (by simp)
-            (isLocalCompleteIntersectionMorphism_of_isRegularImmersion _
+            (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion _
               (isRegularImmersion_diagonal_of_smooth f))
             (gysinMapExists_diagonal_of_smooth f))
           (lciGysinMap C (pullback.fst f f ≫ sX) sX rfl
-            (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_smooth _))
+            (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (AlgebraicGeometry.syntomic_of_smooth _))
             (GysinMapExists.of_smooth _))) =
         completedIdentityClass C sX ∧
       completedBivariantGroup.copy C (pullback.diagonal_snd f)
@@ -158,12 +158,12 @@ theorem diagonalGysinMap_comp_eq_completedIdentityClass :
           (pullback.diagonal f) (pullback.snd f f) (by simp)
           (pullback_snd_comp_structureMorphism_of_comp_eq C sX sY f hf)
           (lciGysinMap C sX (pullback.fst f f ≫ sX) (by simp)
-            (isLocalCompleteIntersectionMorphism_of_isRegularImmersion _
+            (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion _
               (isRegularImmersion_diagonal_of_smooth f))
             (gysinMapExists_diagonal_of_smooth f))
           (lciGysinMap C (pullback.fst f f ≫ sX) sX
             (pullback_snd_comp_structureMorphism_of_comp_eq C sX sY f hf)
-            (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_smooth _))
+            (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (AlgebraicGeometry.syntomic_of_smooth _))
             (GysinMapExists.of_smooth _))) =
         completedIdentityClass C sX :=
   ⟨lciGysinMap_comp_eq_completedIdentityClass C sX _ _ _ _ _ (pullback.diagonal_fst f) _ _ _ _,

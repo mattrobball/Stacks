@@ -13,17 +13,19 @@ whose two images over a pushout `N' ⊗_N N'` agree comes from a point over `N`
 (`exists_relPoints_map_eq`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : X ⟶ yoneda.obj T')
 
 /-- A sheaf `X` on the big fppf site over `S` satisfies the sheaf condition for the singleton
@@ -31,8 +33,8 @@ presieve on `specOverMap f`, where `f : N ⟶ N'` is a map of small `Γ(T')`-alg
 is surjective and étale. -/
 theorem isSheafFor_singleton_specOverMap (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     {N N' : SmallAlg (ringOf B S hS T') B.cutoff} (f : N ⟶ N')
-    (hsurj : Surjective (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
-    (het : Etale (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))) :
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
+    (het : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))) :
     Presieve.IsSheafFor X (Presieve.singleton (specOverMap f)) := by
   rw [Presieve.isSheafFor_iff_generate]
   exact (isSheaf_iff_isSheaf_of_type _ _).mp hX _
@@ -41,8 +43,8 @@ theorem isSheafFor_singleton_specOverMap (hX : Presheaf.IsSheaf (BigFppfOver.top
 /-- **Separatedness** of the points over `T'` along a surjective étale map of spectra. -/
 theorem relPoints_map_injective (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     {N N' : SmallAlg (ringOf B S hS T') B.cutoff} (f : N ⟶ N')
-    (hsurj : Surjective (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
-    (het : Etale (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))) :
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
+    (het : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))) :
     Function.Injective ((relPoints T' π).map f) := by
   intro x₁ x₂ h
   have hsep := (isSheafFor_singleton_specOverMap hX f hsurj het).isSeparatedFor
@@ -63,21 +65,21 @@ theorem exists_relPoints_map_eq (hX : Presheaf.IsSheaf (BigFppfOver.topology B S
       (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))
       (CommRingCat.ofHom (i₁.hom.hom : N'.obj →+* N₂.obj))
       (CommRingCat.ofHom (i₂.hom.hom : N'.obj →+* N₂.obj)))
-    (hsurj : Surjective (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
-    (het : Etale (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
+    (het : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))))
     (z : (relPoints T' π).obj N') (hz : (relPoints T' π).map i₁ z = (relPoints T' π).map i₂ z) :
     ∃ x : (relPoints T' π).obj N, (relPoints T' π).map f x = z := by
   have hsheaf := isSheafFor_singleton_specOverMap hX f hsurj het
   rw [Presieve.isSheafFor_singleton] at hsheaf
-  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ hpush
+  have hpb := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush
   obtain ⟨x, hx, -⟩ := hsheaf z.val (by
     intro Z p₁ p₂ hp
-    let q₁ : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (CommRingCat.of N'.obj) :=
+    let q₁ : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of N'.obj) :=
       (BigFppfOver.toScheme B S hS).map p₁
-    let q₂ : (BigFppfOver.toScheme B S hS).obj Z ⟶ Spec (CommRingCat.of N'.obj) :=
+    let q₂ : (BigFppfOver.toScheme B S hS).obj Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of N'.obj) :=
       (BigFppfOver.toScheme B S hS).map p₂
-    have hp' : q₁ ≫ Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)) =
-        q₂ ≫ Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)) := by
+    have hp' : q₁ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)) =
+        q₂ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)) := by
       exact map_comp_eq_map_comp_of_comp_eq _ hp
     have hw₁ : q₁ ≫ specToBase N' ≫ B.inclusion.map T'.hom = B.inclusion.map Z.hom := by
       have h := congrArg (fun k ↦ B.inclusion.map k) (Over.w p₁)
@@ -86,9 +88,9 @@ theorem exists_relPoints_map_eq (hX : Presheaf.IsSheaf (BigFppfOver.topology B S
     have hbase : hpb.lift _ _ hp' ≫ specToBase N₂ ≫ B.inclusion.map T'.hom =
         B.inclusion.map Z.hom := by
       calc hpb.lift _ _ hp' ≫ specToBase N₂ ≫ B.inclusion.map T'.hom
-          = hpb.lift _ _ hp' ≫ (Spec.map (CommRingCat.ofHom (i₁.hom.hom : N'.obj →+* N₂.obj)) ≫
+          = hpb.lift _ _ hp' ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (i₁.hom.hom : N'.obj →+* N₂.obj)) ≫
               specToBase N') ≫ B.inclusion.map T'.hom := by rw [specMap_comp_specToBase]
-        _ = (hpb.lift _ _ hp' ≫ Spec.map (CommRingCat.ofHom
+        _ = (hpb.lift _ _ hp' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (i₁.hom.hom : N'.obj →+* N₂.obj))) ≫ specToBase N' ≫ B.inclusion.map T'.hom := by
             simp only [Category.assoc]
         _ = B.inclusion.map Z.hom := by rw [hpb.lift_fst, hw₁]
@@ -105,18 +107,19 @@ theorem exists_relPoints_map_eq (hX : Presheaf.IsSheaf (BigFppfOver.topology B S
     rw [← h₁, ← h₂, op_comp, op_comp, Functor.map_comp_apply, Functor.map_comp_apply]
     exact congrArg (X.map h.op) (congrArg Subtype.val hz))
   refine ⟨⟨x, ?_⟩, Subtype.ext hx⟩
-  have : Flat (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))) := inferInstance
-  have hepi := Flat.epi_of_flat_of_surjective
-    (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj))) := inferInstance
+  have hepi := AlgebraicGeometry.Flat.epi_of_flat_of_surjective
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))
   have h1 := NatTrans.naturality_apply π (specOverMap f).op x
   rw [hx, show π.app _ z.val = specOverToBase N' from z.property] at h1
   have h1' : specOverMap f ≫ π.app _ x = specOverMap f ≫ specOverToBase N := by
     rw [specOverMap_comp_toBase]
     exact h1.symm
   apply BigFppfOver.map_toScheme_injective B S hS
-  exact (cancel_epi (Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))).mp
+  exact (cancel_epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : N.obj →+* N'.obj)))).mp
     (map_comp_eq_map_comp_of_comp_eq (BigFppfOver.toScheme B S hS) h1')
 
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

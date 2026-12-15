@@ -101,6 +101,7 @@ would have to be proved some other way.
 * [Stacks Project, Tag 07JB](https://stacks.math.columbia.edu/tag/07JB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -110,7 +111,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -348,7 +349,7 @@ end Hlift
 
 section Reduction
 
-open CategoryTheory AlgebraicGeometry GlobalCrystallineSituation.SmallSite
+open _root_.CategoryTheory _root_.AlgebraicGeometry GlobalCrystallineSituation.SmallSite
 
 variable {S : GlobalCrystallineSituation.{u}} {A : Type u} [CommRing A]
   {D : DividedPowerRing.{u}} {g : A →+* D} {Omega : Type u} [AddCommGroup Omega] [Module D Omega]
@@ -386,3 +387,4 @@ end Reduction
 end Crystalline
 
 end
+end Stacks

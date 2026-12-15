@@ -25,6 +25,7 @@ relative dualizing complex. This is the last step of the proof of Stacks 0E61 (b
   dualizing complex.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -34,11 +35,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -51,7 +53,7 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   sheafTensor_obj_additive_inverseImageRingedSite_over
   hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y U V : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : V ⟶ Y} {f' : U ⟶ V} {g' : U ⟶ X}
 
 /-- **`Y`-perfectness is detected after an étale surjective base change**: for a cartesian
@@ -73,7 +75,7 @@ theorem isPerfectRelativeToCanonical_of_isPullback (sq : IsPullback g' f' f g)
     (fun _ => isEtale_of_isPullback B S hS _ _ _ _ sq.flip hg)
     (fun x => ⟨(), isSurjective_of_isPullback B S hS sq.flip hgs x⟩) (fun _ => hg)
     (fun _ => sq.w) ω (fun _ => h)
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A pair which is a relative dualizing complex after an étale surjective base change is one**
 (the last step of the proof of Stacks 0E61). Let `(ω, τ)` be a pair on `X/Y`, `g : V ⟶ Y` étale
@@ -224,3 +226,4 @@ theorem RelativeDualizingPair.compIso_inv_app_comp_map_comp_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

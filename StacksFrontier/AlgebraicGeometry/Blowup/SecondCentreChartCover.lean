@@ -53,15 +53,17 @@ sections of the closed immersion is the ideal of `K` there.
 * [Stacks Project, Tag 0804](https://stacks.math.columbia.edu/tag/0804)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The germ of a section pulled back to a chart is the image of its germ downstairs. -/
 theorem germ_blowUpChartMap (U : X.affineOpens) (a : I.ideal U) (x : blowUp I)
@@ -79,7 +81,7 @@ theorem germ_blowUpChartMap (U : X.affineOpens) (a : I.ideal U) (x : blowUp I)
 theorem mem_blowUpChartOpen_iff_mem_range (U : X.affineOpens) (a : I.ideal U) (x : blowUp I) :
     x ∈ (blowUpChartOpen I U a).val ↔ x ∈ Set.range (blowUpAffineChart I U a).base := by
   rw [show (blowUpChartOpen I U a).val = (blowUpAffineChart I U a).opensRange from
-    Scheme.Hom.image_top_eq_opensRange _]
+    AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange _]
   exact Iff.rfl
 
 /-- **A point lies on the chart at `a` exactly when `a` generates the exceptional ideal there.**
@@ -96,14 +98,14 @@ theorem mem_blowUpChartOpen_iff (U : X.affineOpens) (a : I.ideal U) (x : blowUp 
     mem_blowUpChartOpen_iff_mem_range]
   have hid : ∀ z, (affineBlowupStandardOpenIso I U a).hom
       ((affineBlowupStandardOpenIso I U a).inv z) = z := fun z => by
-    rw [← Scheme.Hom.comp_apply, (affineBlowupStandardOpenIso I U a).inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (affineBlowupStandardOpenIso I U a).inv_hom_id]
     rfl
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨(affineBlowupStandardOpenIso I U a).hom y, rfl⟩
   · rintro ⟨z, rfl⟩
     refine ⟨(affineBlowupStandardOpenIso I U a).inv z, ?_⟩
-    change ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+    change ((AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
         (reesDegreeOne I U a).val).ι ≫
         Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U)
       ((affineBlowupStandardOpenIso I U a).hom
@@ -183,15 +185,15 @@ theorem iSup_blowUpChartOpen (U : X.affineOpens) (A : Finset (I.ideal U)) (hA : 
 
 /-- **A section of the base whose pullback to every chart of a covering family lies in `K` is a
 section of the pushforward of `K`.** -/
-theorem mem_ideal_map_of_forall_chart (hI : I.IsFiniteType) (K : (blowUp I).IdealSheafData)
+theorem mem_ideal_map_of_forall_chart (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) (K : (blowUp I).IdealSheafData)
     (U : X.affineOpens) (A : Finset (I.ideal U))
     (hcov : ⨆ a ∈ A, (blowUpChartOpen I U a).val = blowUpToBase I ⁻¹ᵁ U.val)
     (t : Γ(X, U.val))
     (ht : ∀ a ∈ A, (blowUpChartMap I U a).hom t ∈ K.ideal (blowUpChartOpen I U a)) :
     t ∈ (K.map (blowUpToBase I)).ideal U := by
-  have : QuasiCompact (blowUpToBase I) := Stacks.Blowup.quasiCompact_blowUpToBase hI
+  have : AlgebraicGeometry.QuasiCompact (blowUpToBase I) := Stacks.Blowup.quasiCompact_blowUpToBase hI
   rw [show K.map (blowUpToBase I) = (K.subschemeι ≫ blowUpToBase I).ker from rfl,
-    Scheme.Hom.ker_apply, RingHom.mem_ker]
+    AlgebraicGeometry.Scheme.Hom.ker_apply, RingHom.mem_ker]
   have hcover : K.subschemeι ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U.val) ≤
       ⨆ a : {x : I.ideal U // x ∈ A}, K.subschemeι ⁻¹ᵁ (blowUpChartOpen I U a.val).val := by
     rw [← hcov]
@@ -211,12 +213,12 @@ theorem mem_ideal_map_of_forall_chart (hI : I.IsFiniteType) (K : (blowUp I).Idea
           (((K.subschemeι ≫ blowUpToBase I).app U.val).hom t)
         = ((K.subschemeι ≫ blowUpToBase I).appLE U.val
             (K.subschemeι ⁻¹ᵁ (blowUpChartOpen I U a.val).val) _).hom t := rfl
-    rw [hres, ← Scheme.Hom.appLE_comp_appLE K.subschemeι (blowUpToBase I) U.val
+    rw [hres, ← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE K.subschemeι (blowUpToBase I) U.val
       (blowUpChartOpen I U a.val).val (K.subschemeι ⁻¹ᵁ (blowUpChartOpen I U a.val).val) hle le_rfl]
     change (K.subschemeι.appLE (blowUpChartOpen I U a.val).val
         (K.subschemeι ⁻¹ᵁ (blowUpChartOpen I U a.val).val) le_rfl).hom
         ((blowUpChartMap I U a.val).hom t) = 0
-    rw [Scheme.Hom.appLE_eq_app, ← RingHom.mem_ker,
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app, ← RingHom.mem_ker,
         K.ker_subschemeι_app (blowUpChartOpen I U a.val)]
     exact ht a.val a.property
   exact TopCat.Sheaf.eq_of_locally_eq' K.subscheme.sheaf
@@ -229,3 +231,4 @@ theorem mem_ideal_map_of_forall_chart (hI : I.IsFiniteType) (K : (blowUp I).Idea
 end AlgebraicGeometry
 
 end
+end Stacks

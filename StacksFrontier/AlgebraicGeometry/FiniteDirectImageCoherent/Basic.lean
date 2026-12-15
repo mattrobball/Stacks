@@ -164,8 +164,8 @@ its sections form a finite module, which is condition (5) of [Stacks, Tag 01XZ].
   ega "III 3.2.2" "finite case",
   ega "III 4.8.6" "scheme case"]
 theorem isCoherent_pushforward_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent := by
+    [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) := by
   obtain ⟨hqc, hft⟩ := isQuasicoherent_isFiniteType_of_isCoherent F
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteTildeOn _ fun V hV =>
     isFiniteTildeOn_of_moduleFinite_sections _ ⟨V, hV⟩
@@ -177,7 +177,7 @@ used. -/
 @[stacks 01Y6 "the higher direct images vanish"]
 theorem isZero_higherDirectImage_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 0 < p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom f F p hp
 
 /-! ### All the higher direct images along a finite morphism -/
@@ -208,8 +208,8 @@ general proper morphism is recorded in the implementation notes of this file. -/
   ega "III 3.2.1" "finite morphisms",
   ega "III 6.7.9" "special case"]
 theorem isCoherent_higherDirectImage_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent := by
+    [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) := by
   obtain ⟨hqc, -⟩ := isQuasicoherent_isFiniteType_of_isCoherent F
   obtain rfl | hp := eq_or_ne p 0
   · exact (isCoherent_higherDirectImage_zero_iff f F).2
@@ -225,8 +225,8 @@ functors. The two indexings are compared by `Stacks.DerivedIndexing.rightDerived
 `isCoherent_higherDirectImage_of_isFinite`. -/
 @[instance]
 theorem isCoherent_rightDerived_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerived i).obj F).IsCoherent :=
+    [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived i).obj F)) :=
   have := isCoherent_higherDirectImage_of_isFinite f F (i : ℤ)
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) i).app F)

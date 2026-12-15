@@ -139,26 +139,28 @@ declaration then exceeds the budget.
 * [Stacks Project, Lemma 75.10.8 (Tag 08HB)](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
   {Wb : AlgebraicSpaces B S hS} (pb : Wb ⟶ W₀)
   {J : Type w} [Preorder J]
-  (T : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) Wb J)
+  (T : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) Wb J)
   (X Y : derivedModules B S hS (edsInter B S hS (edsPreimage hsq pb)))
 
 /-- **The hom-level map to the limit of Stacks 09RI, on the system of intersections of the base
@@ -233,7 +235,7 @@ theorem exists_interStageIso_projHom_of_isColim [IsDirected J (· ≤ ·)]
         ((edsPreimageInterLimitSystem hsq pb T).toBase j)).obj Y),
       (edsPreimageInterLimitSystem hsq pb T).projHom (canonicalPullbackData B S hS) X Y j c.hom =
         α.hom ≫ β.inv :=
-  PullbackData.LimitSystem.exists_stageIso_of_limitIso hXY hYX hXX hYY E α β
+  CategoryTheory.PullbackData.LimitSystem.exists_stageIso_of_limitIso hXY hYX hXX hYY E α β
 
 /-- **The comparison isomorphism `c` over the intersection, and its compatibility `hfac`, for the
 elementary-distinguished-square step of Stacks 09RJ.**  Let `(U₀ ⊆ W₀, V₀ ⟶ W₀)` be an elementary
@@ -276,9 +278,10 @@ theorem exists_interStageIso_of_isColim [IsDirected J (· ≤ ·)]
             (T.proj_toBase j).symm rfl).app Y).hom =
         α.hom ≫ β.inv := by
   obtain ⟨j, c, hc⟩ :=
-    PullbackData.LimitSystem.exists_stageIso_of_limitIso hXY hYX hXX hYY E α β
+    CategoryTheory.PullbackData.LimitSystem.exists_stageIso_of_limitIso hXY hYX hXX hYY E α β
   exact ⟨j, c, (projHom_edsPreimageInterLimitSystem hsq pb T X Y j c.hom).symm.trans hc⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

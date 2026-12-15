@@ -43,9 +43,10 @@ The derived category is the standard one, as in [Stacks, Tag 0ATI].
 * [Stacks Project, Tag 0ATI](https://stacks.math.columbia.edu/tag/0ATI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe u
@@ -161,3 +162,4 @@ theorem countable_hom_shift_of_isPerfect (hM : ∀ i : ℤ,
 end StacksDraft.Perfect
 
 end
+end Stacks

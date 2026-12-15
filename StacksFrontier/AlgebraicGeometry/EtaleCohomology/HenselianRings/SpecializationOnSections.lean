@@ -34,13 +34,15 @@ the pullback of the germ of the original section.
 * [Stacks Project, Tag 0GJ4](https://stacks.math.columbia.edu/tag/0GJ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.StrictlyHenselian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.StrictlyHenselian
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change along a morphism of the big étale site carries the final object of the small
 étale site to a terminal object. -/
@@ -153,7 +155,7 @@ public def smallEtalePullbackGlobalSectionsNat :
 
 end
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- Specialization of a section along the canonical morphism of strict henselizations
 determined by a geometric point `t` of the strict henselization at `s`: the pullback of global
@@ -308,7 +310,7 @@ public theorem specializationMapOnSections_germ
     change x.hom ≫ B.inclusion.map c = x.hom ≫ c.hom
     rfl
   have : Mono (B.inclusion.map V.obj.obj.hom) :=
-    inferInstanceAs (Mono (𝟙 (Spec (.of ↥(etaleLocalRing B S hS s)))))
+    inferInstanceAs (Mono (𝟙 (AlgebraicGeometry.Spec (.of ↥(etaleLocalRing B S hS s)))))
   have ha : U.val.val ≫ (SmallEtale.toScheme B _ hU).map a ≫
       B.inclusion.map (pullback.fst V.obj.obj.hom c) = V.val.val :=
     (cancel_mono (B.inclusion.map V.obj.obj.hom)).1 ha_after
@@ -329,10 +331,10 @@ public theorem specializationMapOnSections_germ
     let H := ((smallEtaleBaseChange B c).sheafPullback (Type (u + 1))
       (SmallEtale.topology B _ hT) (SmallEtale.topology B _ hU)).obj G
     let isoU := Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B
-      (Spec (.of ↥(etaleLocalRing B S hS
+      (AlgebraicGeometry.Spec (.of ↥(etaleLocalRing B S hS
         (t.map (strictHenselizationToBase B S hS s))))) hU)
       (Type (u + 1)) (SmallEtale.finalIsTerminal B
-        (Spec (.of ↥(etaleLocalRing B S hS
+        (AlgebraicGeometry.Spec (.of ↥(etaleLocalRing B S hS
           (t.map (strictHenselizationToBase B S hS s))))) hU)
     let z := ((((smallEtaleBaseChange B c).sheafPullback (Type (u + 1))
       (SmallEtale.topology B _ hT) (SmallEtale.topology B _ hU)).obj G).obj.map a.op)
@@ -365,3 +367,4 @@ public theorem specializationMapOnSections_germ
 end AlgebraicGeometry
 
 end
+end Stacks

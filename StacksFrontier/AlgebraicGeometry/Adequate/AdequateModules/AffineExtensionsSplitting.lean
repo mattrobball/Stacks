@@ -86,14 +86,14 @@ cutoff, admits a retraction onto its kernel term.
 The four inputs of `AdequateFunctor.LaurentDomain.exists_retraction_of_shortExact` are
 discharged by the three size bounds of [Stacks, Tag 000R] (9) together with
 `AdequateFunctor.BaseAlgebraObject.siteOfSpecMem`. -/
-public theorem linearlyAdequateSplitting_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ) :
-    LinearlyAdequateSplitting.{w, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) :=
-  LaurentDomain.exists_retraction_of_shortExact.{w, u, u}
-    (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
-    (fun V _ _ _ => size_lt_of_spec_symmetricAlgebra hκ hsl A hA V)
-    (fun R _ _ hR => size_lt_of_spec_laurentPolynomial hκ hsl R hR)
-    (fun R _ _ hR q => size_lt_of_spec_adjoinRoot hκ hsl R q hR)
+public theorem _root_.Stacks.AdequateFunctor.linearlyAdequateSplitting_site (A : Type u) [CommRing A]
+    (hA : (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) :
+    Stacks.AdequateFunctor.LinearlyAdequateSplitting.{w, u} (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) :=
+  Stacks.AdequateFunctor.LaurentDomain.exists_retraction_of_shortExact.{w, u, u}
+    (Stacks.AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (Stacks.AlgebraicGeometry.schemeSizeBelow κ) hA)
+    (fun V _ _ _ => Stacks.AdequateFunctor.size_lt_of_spec_symmetricAlgebra hκ hsl A hA V)
+    (fun R _ _ hR => Stacks.AdequateFunctor.size_lt_of_spec_laurentPolynomial hκ hsl R hR)
+    (fun R _ _ hR q => Stacks.AdequateFunctor.size_lt_of_spec_adjoinRoot hκ hsl R q hR)
 
 include hκ hsl in
 /-- **Stacks Lemma 06V8 over the algebras of a site.** The middle term of a short exact sequence
@@ -102,22 +102,22 @@ terms are adequate, is adequate.
 
 This is `AdequateFunctor.isAdequate_of_shortExact_site` with its splitting hypothesis
 discharged by `AdequateFunctor.linearlyAdequateSplitting_site`. -/
-public theorem isAdequate_of_shortExact_site_unconditional (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
-    (T : ShortComplex (ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))))
+public theorem _root_.Stacks.AdequateFunctor.isAdequate_of_shortExact_site_unconditional (A : Type u) [CommRing A]
+    (hA : (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
+    (T : ShortComplex (Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u w, u}
+      (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ))))
     (hT : T.ShortExact)
-    (h₁ : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) T.X₁)
-    (h₃ : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) T.X₃) :
-    IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) T.X₂ :=
-  isAdequate_of_shortExact_site.{w} hκ hsl A hA
-    (linearlyAdequateSplitting_site.{w} hκ hsl A hA) T hT h₁ h₃
+    (h₁ : Stacks.AdequateFunctor.IsAdequate (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) T.X₁)
+    (h₃ : Stacks.AdequateFunctor.IsAdequate (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) T.X₃) :
+    Stacks.AdequateFunctor.IsAdequate (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) T.X₂ :=
+  Stacks.AdequateFunctor.isAdequate_of_shortExact_site.{w} hκ hsl A hA
+    (Stacks.AdequateFunctor.linearlyAdequateSplitting_site.{w} hκ hsl A hA) T hT h₁ h₃
 
 end AdequateFunctor
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- `Stacks.Adequate.AffineAdequateExtensions` holds: adequacy of module-valued functors on the
 algebras of the site over an affine scheme of the site is closed under extensions. This is
@@ -133,7 +133,7 @@ lifting property of [Stacks, Tag 06V0] there, carried by the two unconditional c
 public theorem affineAdequateExtensions : AffineAdequateExtensions.{u, m} B :=
   affineAdequateExtensions_of_linearlyAdequateSplitting B fun A hA =>
     AdequateFunctor.linearlyAdequateSplitting_site.{m}
-      (lt_of_le_of_lt (Scheme.aleph0_le_size (Spec A)) hA)
+      (lt_of_le_of_lt (AlgebraicGeometry.Scheme.aleph0_le_size (Spec A)) hA)
       B.cutoff_isStrongPrelimit A hA
 
 end Stacks.Adequate

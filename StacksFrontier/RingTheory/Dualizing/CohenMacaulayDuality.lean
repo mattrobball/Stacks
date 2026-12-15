@@ -58,7 +58,8 @@ the underlying functor of the equivalence, is `Dualizing.extIntoOmegaAtIso` at d
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -118,7 +119,7 @@ private theorem ext_subsingleton_off_depth
       Module.IsCohenMacaulayAtMaximalIdeal A M ∧
       Module.depth A (IsLocalRing.maximalIdeal A) M = (d : ℕ∞))
     (hnt : Nontrivial M) (i : ℤ) (hi : i ≠ -(d : ℤ)) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
         (ModuleCat.of A M)) omega i) := by
   let : Nontrivial M := hnt
@@ -155,7 +156,7 @@ private theorem dualizingHomology_isZero_off_depth
       ((dualizingDerivedHomFunctor A omega).obj
         (.op ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A M))))) := by
-  let : Subsingleton (DerivedCategory.Ext
+  let : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
         (ModuleCat.of A M)) omega i) :=
     ext_subsingleton_off_depth omega homega d hcm hnt i hi
@@ -353,11 +354,11 @@ private noncomputable def extShiftedSourceLinearEquiv
     {A : Type u} [CommRing A]
     (E : Type (max u v)) [AddCommGroup E] [Module A E]
     (omega : DerivedCategory (ModuleCat.{max u v} A)) (d : ℕ) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           ((CochainComplex.singleFunctor (ModuleCat.{max u v} A) (-(d : ℤ))).obj
             (ModuleCat.of A E))) omega i ≃ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj (ModuleCat.of A E))
         omega (i - (d : ℤ)) := by
   let eSrc := (DerivedCategory.singleFunctors (ModuleCat.{max u v} A)).shiftIso
@@ -369,7 +370,7 @@ private noncomputable def extShiftedSourceLinearEquiv
       (ModuleCat.of A E))
   have hsource : Xd = (DerivedCategory.singleFunctor
       (ModuleCat.{max u v} A) (-(d : ℤ))).obj (ModuleCat.of A E) := rfl
-  let e0Lin : DerivedCategory.Ext Xd omega i ≃ₗ[A]
+  let e0Lin : CategoryTheory.DerivedCategory.Ext Xd omega i ≃ₗ[A]
       (Xd ⟶ (shiftFunctor (DerivedCategory (ModuleCat.{max u v} A)) i).obj omega) :=
     LinearEquiv.refl A _
   let e1Lin : (Xd ⟶ (shiftFunctor (DerivedCategory (ModuleCat.{max u v} A)) i).obj omega) ≃ₗ[A]
@@ -411,7 +412,7 @@ private noncomputable def extShiftedSourceLinearEquiv
         (shiftFunctor (DerivedCategory (ModuleCat.{max u v} A))
           (i - (d : ℤ))).obj omega) :=
     CategoryTheory.Linear.homCongr A (Iso.refl _) eK
-  let e4Lin : DerivedCategory.Ext
+  let e4Lin : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj (ModuleCat.of A E))
       omega (i - (d : ℤ)) ≃ₗ[A] (X0 ⟶
         (shiftFunctor (DerivedCategory (ModuleCat.{max u v} A))
@@ -448,15 +449,15 @@ private noncomputable def shiftedDualHomologyLinearEquiv
   let e0 := extDerivedHomLinearEquiv A omega 0 (DerivedCategory.Q.obj Ld)
   let e1 := extDerivedHomLinearEquiv A omega (-(d : ℤ)) (DerivedCategory.Q.obj L0)
   let es := extShiftedSourceLinearEquiv (A := A) E omega d 0
-  have es' : DerivedCategory.Ext
+  have es' : CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj Ld) omega 0 ≃ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj (ModuleCat.of A E))
         omega (-(d : ℤ)) := by
     have hdeg : (0 : ℤ) - (d : ℤ) = -(d : ℤ) := by omega
     exact Eq.mp (congrArg (fun j : ℤ =>
-      DerivedCategory.Ext (DerivedCategory.Q.obj Ld) omega 0 ≃ₗ[A]
-        DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj Ld) omega 0 ≃ₗ[A]
+        CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
             (ModuleCat.of A E)) omega j) hdeg) (by simpa [Ld] using es)
   exact e0.symm.trans (es'.trans e1)
@@ -495,7 +496,7 @@ private theorem dualizingHomology_isCM_and_depth
       (F.obj (.op S))) ≃ ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) m).obj X) :=
     fun m => ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) m).mapIso
       eHdual).toLinearEquiv.toEquiv
-  have hExtEquiv : ∀ n : ℤ, Nonempty (DerivedCategory.Ext
+  have hExtEquiv : ∀ n : ℤ, Nonempty (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj (ModuleCat.of A H)) omega n ≃
       (DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) (n + (d : ℤ))).obj
         (F.obj (.op S))) := fun n => by
@@ -504,13 +505,13 @@ private theorem dualizingHomology_isCM_and_depth
     exact ⟨e.symm.toEquiv.trans
       (extDerivedHomLinearEquiv A omega (n + (d : ℤ)) (DerivedCategory.Q.obj L)).toEquiv⟩
   have hUnique : ∀ i j : ℤ,
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A H)) omega i) →
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A H)) omega j) → i = j := by
-    have hforced : ∀ n : ℤ, Nontrivial (DerivedCategory.Ext
+    have hforced : ∀ n : ℤ, Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A H)) omega n) → n = -(d : ℤ) := by
       intro n hn
@@ -526,7 +527,7 @@ private theorem dualizingHomology_isCM_and_depth
       exact (not_subsingleton_iff_nontrivial.mpr hn) hsub
     intro i j hi hj
     exact (hforced i hi).trans (hforced j hj).symm
-  have hExtd : Nontrivial (DerivedCategory.Ext
+  have hExtd : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
         (ModuleCat.of A H)) omega (-(d : ℤ))) := by
     refine (Equiv.nontrivial_congr (hExtEquiv _).some).mpr ?_
@@ -1072,3 +1073,4 @@ public theorem cohenMacaulayExtDuality_forget
     γ ≪≫ β.symm ≪≫ α.symm
 
 end Dualizing
+end Stacks

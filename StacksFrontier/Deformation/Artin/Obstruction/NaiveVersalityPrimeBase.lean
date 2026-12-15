@@ -60,7 +60,8 @@ a morphism of schemes and the second because a ring homomorphism between fields 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -75,7 +76,7 @@ ring, and `Deformation.Artin.contains_spec_of_mk_le` applies.
 This is the estimate that puts the two Artinian quotients `A ⧸ 𝔭 ^ n` and `A' ⧸ (𝔭') ^ n` of
 [Stacks, Tag 07YM] in the site: `A` is there by hypothesis and `A'` by
 `Cardinal.mk_le_max_of_surjective_of_mk_ker_le_max`. -/
-public theorem contains_spec_quotient_of_mk_le (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
+public theorem contains_spec_quotient_of_mk_le (B : AlgebraicGeometry.BigFppfSite.{u}) {A : Type u} [CommRing A]
     (hA : B.Contains (Spec (CommRingCat.of A))) {R : Type u} [CommRing R] (I : Ideal R)
     (h : Cardinal.mk R ≤ max Cardinal.aleph0 (Cardinal.mk A)) :
     B.Contains (Spec (CommRingCat.of (R ⧸ I))) :=
@@ -146,3 +147,4 @@ public theorem liftsAtResiduePoint_prime_base_of_isVersalAt
 end PrimeBase
 
 end Deformation.Artin
+end Stacks

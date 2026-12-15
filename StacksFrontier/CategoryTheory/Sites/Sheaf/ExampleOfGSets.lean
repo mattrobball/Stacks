@@ -120,13 +120,15 @@ since `φ g = g · φ 1`, right multiplications give `End({}_G G) ≅ Gᵒᵖ` b
 * [Stacks 00W0](https://stacks.math.columbia.edu/tag/00W0)
 -/
 
+namespace Stacks
 namespace CategoryTheory.Sites.Sheaf
+open scoped _root_.CategoryTheory
 
 section
 
 universe w v u
-open CategoryTheory
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory
+open CategoryTheory _root_.CategoryTheory Opposite
 
 namespace Stacks.Sites.GSetSheaves
 
@@ -619,3 +621,4 @@ end
 end
 
 end CategoryTheory.Sites.Sheaf
+end Stacks

@@ -47,8 +47,9 @@ The base change map is first an `A`-linear statement for the rings `A = 𝒪_�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite Functor.LaxMonoidal
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite Functor.LaxMonoidal
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -63,6 +64,7 @@ private theorem tensorProduct_funext {R M N P F G : Type*} [CommSemiring R] [Add
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R T A A' : Type*} [CommRing R] [CommRing T] [CommRing A] [CommRing A']
   [Algebra R T] [Algebra R A] [Algebra A A'] [Algebra T A'] [Algebra R A']
@@ -89,12 +91,13 @@ theorem bijective_liftBaseChange_of_bijective_algebraMap
         (LinearEquiv.rTensor N e).toLinearMap :=
     tensorProduct_funext _ _ fun t n => (algebraMap_smul A' t (ρ n)).symm
   rw [hfun]
-  exact (h₀.comp (Stacks.FlatSectionsDescent.isBaseChange_of_bijective_liftBaseChange ρ
-    hρ)).bijective_liftBaseChange.comp (LinearEquiv.rTensor N e).bijective
+  exact (Stacks.IsBaseChange.bijective_liftBaseChange (h₀.comp (Stacks.FlatSectionsDescent.isBaseChange_of_bijective_liftBaseChange ρ
+    hρ))).comp (LinearEquiv.rTensor N e).bijective
 
 end LinearMap
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -105,14 +108,14 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) {R T : Type u} [CommRing R] [CommRing T] (g : R →+* T)
   {x y : 𝒳.val.val.obj}
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
-  (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of T))
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+  (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of T))
   (φ : y ⟶ x)
   (hφ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ) ≫ e.hom =
-    ey.hom ≫ Spec.map (CommRingCat.ofHom g))
+    ey.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
 
 include hφ in
 /-- Restriction along a morphism `φ : y ⟶ x` of points lying over `Spec T ⟶ Spec R` carries
@@ -121,23 +124,23 @@ theorem fppfStructurePresheaf_map_pointRingHom_of_comp (r : R) :
     (fppfStructurePresheaf B S hS 𝒳).map φ.op (pointRingHom B S hS 𝒳 x e r) =
       pointRingHom B S hS 𝒳 y ey (g r) := by
   have key : e.hom.op ≫ ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).op =
-      (Spec.map (CommRingCat.ofHom g)).op ≫ ey.hom.op := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)).op ≫ ey.hom.op := by
     rw [← op_comp, ← op_comp, hφ]
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).op)
-      ((Scheme.Γ.map e.hom.op) ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r)) =
-    (Scheme.Γ.map ey.hom.op) ((Scheme.ΓSpecIso (CommRingCat.of T)).inv (g r))
-  refine (ConcreteCategory.comp_apply (Scheme.Γ.map e.hom.op)
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).op) _).symm.trans ?_
-  refine (congrArg (fun ψ : Scheme.Γ.obj (op (Spec (CommRingCat.of R))) ⟶
-      Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y))) =>
-        ψ ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r))
-      ((Scheme.Γ.map_comp _ _).symm.trans ((congrArg Scheme.Γ.map key).trans
-        (Scheme.Γ.map_comp _ _)))).trans ?_
-  refine (ConcreteCategory.comp_apply (Scheme.Γ.map (Spec.map (CommRingCat.ofHom g)).op)
-    (Scheme.Γ.map ey.hom.op) _).trans ?_
-  exact congrArg (Scheme.Γ.map ey.hom.op)
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).op)
+      ((AlgebraicGeometry.Scheme.Γ.map e.hom.op) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r)) =
+    (AlgebraicGeometry.Scheme.Γ.map ey.hom.op) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of T)).inv (g r))
+  refine (ConcreteCategory.comp_apply (AlgebraicGeometry.Scheme.Γ.map e.hom.op)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).op) _).symm.trans ?_
+  refine (congrArg (fun ψ : AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec (CommRingCat.of R))) ⟶
+      AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y))) =>
+        ψ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r))
+      ((AlgebraicGeometry.Scheme.Γ.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Scheme.Γ.map key).trans
+        (AlgebraicGeometry.Scheme.Γ.map_comp _ _)))).trans ?_
+  refine (ConcreteCategory.comp_apply (AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)).op)
+    (AlgebraicGeometry.Scheme.Γ.map ey.hom.op) _).trans ?_
+  exact congrArg (AlgebraicGeometry.Scheme.Γ.map ey.hom.op)
     (congrArg (fun k : CommRingCat.of R ⟶ _ => k r)
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom g))).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom g))).symm
 
 include hφ in
 /-- `R ⟶ T ⟶ 𝒪_𝒳(y)` is `R ⟶ 𝒪_𝒳(x)` followed by restriction along `φ`. -/
@@ -322,3 +325,4 @@ instance isMonoidal_pointPullbackBaseChangeIso :
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
+end Stacks

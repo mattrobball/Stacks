@@ -82,6 +82,7 @@ an element outside `𝔪` has nonzero image in `κ` and hence lies outside `𝔫
 * [Stacks Project, Tag 00HL](https://stacks.math.columbia.edu/tag/00HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.Rodicio
@@ -178,3 +179,4 @@ public theorem linearIndependent_sum_elim_mk_of_separating
 end StacksDraft.Rodicio
 
 end
+end Stacks

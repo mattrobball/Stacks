@@ -17,15 +17,17 @@ completed tensor complex obtained from a splitting or a contraction.
 * [Stacks Project, Tag 07LC](https://stacks.math.columbia.edu/tag/07LC)
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
+namespace Stacks
 @[expose] public section
 
 universe u v w uA uW uM
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 attribute [local implicit_reducible] RestrictScalars
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 namespace CompletedPoincare
@@ -84,18 +86,18 @@ public instance instModuleForms (i : ℕ) : Module A (forms p A W cdp i) :=
 
 /-- The module `Ω^i_D`, the `p`-adic completion of `⋀^i Ω_{D/A,δ}`. -/
 public def completedForms (i : ℕ) : Type (max uA uW) :=
-  AdicCompletion (pAdicIdeal (A := A) p) (forms p A W cdp i)
+  AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) (forms p A W cdp i)
 
 /-- The additive group of `Ω^i_D`. -/
 public instance instAddCommGroupCompletedForms (i : ℕ) :
     AddCommGroup (completedForms p A W cdp i) :=
   inferInstanceAs (AddCommGroup
-    (AdicCompletion (pAdicIdeal (A := A) p) (forms p A W cdp i)))
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) (forms p A W cdp i)))
 
 /-- The `A`-module structure of `Ω^i_D`. -/
 public instance instModuleCompletedForms (i : ℕ) : Module A (completedForms p A W cdp i) :=
   inferInstanceAs (Module A
-    (AdicCompletion (pAdicIdeal (A := A) p) (forms p A W cdp i)))
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) (forms p A W cdp i)))
 
 /-- The divided power de Rham differential `⋀^i Ω_{D/A,δ} → ⋀^{i+1} Ω_{D/A,δ}` of Tag 07HZ,
 which is `A`-linear but not `D`-linear. -/
@@ -107,7 +109,7 @@ public def deRhamDifferential (i : ℕ) :
 de Rham differential of Tag 07HZ. -/
 public def completedDeRhamDifferential (i : ℕ) :
     completedForms p A W cdp i →ₗ[A] completedForms p A W cdp (i + 1) :=
-  (AdicCompletion.map (pAdicIdeal (A := A) p)
+  (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := A) p)
     (deRhamDifferential p A W cdp i)).restrictScalars A
 
 /-! ### The complex with coefficients in a `p`-adically complete module -/
@@ -124,14 +126,14 @@ canonical identification of `Ω^0_D` with `D`. -/
 public def augmentation : M →ₗ[A] completedTensorForms p A W cdp M 0 :=
   (toCompletedTensorOf p A (completedForms p A W cdp 0) M).comp
     ((TensorProduct.mk A M (completedForms p A W cdp 0)).flip
-      (AdicCompletion.of (pAdicIdeal (A := A) p) (forms p A W cdp 0)
+      (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := A) p) (forms p A W cdp 0)
         ((exteriorPower.zeroEquiv (completedRing p A W) (differentials p A W cdp)).symm 1)))
 
 /-- The map `M ⊗̂_A Ω^i_D → M ⊗̂_A Ω^{i+1}_D` of the displayed complex, the completion of
 `1_M ⊗ d`. -/
 public def differential (i : ℕ) :
     completedTensorForms p A W cdp M i →ₗ[A] completedTensorForms p A W cdp M (i + 1) :=
-  (AdicCompletion.map (pAdicIdeal (A := A) p)
+  (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := A) p)
     ((completedDeRhamDifferential p A W cdp i).lTensor M)).restrictScalars A
 
 /-! ### Completed exactness -/
@@ -456,20 +458,20 @@ private theorem toCompletedRing_mem_augmentationIdeal
 private theorem continuousDividedPowers_eval (n e : ℕ)
     (x : completedRing p A W) (hx : x ∈ completedAugmentationIdeal p A W) :
     (quotientAugmentationDividedPowers p A W e).dpow n
-        (AdicCompletion.evalₐ (pAdicIdeal p) e x) =
-      AdicCompletion.evalₐ (pAdicIdeal p) e (cdp.dividedPowers.dpow n x) := by
+        (AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e x) =
+      AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e (cdp.dividedPowers.dpow n x) := by
   let a := completedAugmentationRepresentative p A W ⟨x, hx⟩ e
   have ha := completedAugmentationRepresentative_spec p A W ⟨x, hx⟩ e
   let y : completedAugmentationIdeal p A W :=
     ⟨toCompletedRing p A W a, toCompletedRing_mem_augmentationIdeal p A W a ha.1⟩
   have hclose : x - (y : completedRing p A W) ∈
-      pAdicIdeal (A := completedRing p A W) p ^ e := ha.2
+      Stacks.DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := ha.2
   have hdp := cdp.dpow_congr n e ⟨x, hx⟩ y hclose
   have h₁ := completedRing_eval_kills_pAdicPow p A W e hclose
   have h₂ := completedRing_eval_kills_pAdicPow p A W e hdp
-  change AdicCompletion.evalₐ (pAdicIdeal p) e
+  change AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e
     (x - (y : completedRing p A W)) = 0 at h₁
-  change AdicCompletion.evalₐ (pAdicIdeal p) e
+  change AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e
     (cdp.dividedPowers.dpow n x - cdp.dividedPowers.dpow n (y : completedRing p A W)) = 0 at h₂
   rw [map_sub, sub_eq_zero] at h₁ h₂
   rw [h₁, h₂, cdp.dpow_toCompletedRing n a ha.1 y rfl]
@@ -478,7 +480,7 @@ private theorem continuousDividedPowers_eval (n e : ℕ)
 
 private theorem eval_isDPMorphism (e : ℕ) :
     cdp.dividedPowers.IsDPMorphism (quotientAugmentationDividedPowers p A W e)
-      (AdicCompletion.evalₐ (pAdicIdeal p) e).toRingHom where
+      (AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).toRingHom where
   ideal_comp := Ideal.map_le_iff_le_comap.mpr fun x hx =>
     completedAugmentation_eval_mem p A W e x hx
   dpow_comp := by
@@ -487,8 +489,8 @@ private theorem eval_isDPMorphism (e : ℕ) :
 
 private theorem completedAugmentationIdeal_map_eval (e : ℕ) :
     (completedAugmentationIdeal p A W).map
-        (AdicCompletion.evalₐ (pAdicIdeal p) e).toRingHom =
-      (augmentationIdeal A W).map (Ideal.Quotient.mk (pAdicIdeal p ^ e)) := by
+        (AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).toRingHom =
+      (augmentationIdeal A W).map (Ideal.Quotient.mk (Stacks.DividedPowers.pAdicIdeal p ^ e)) := by
   apply le_antisymm
   · apply Ideal.map_le_iff_le_comap.mpr
     intro x hx
@@ -498,26 +500,26 @@ private theorem completedAugmentationIdeal_map_eval (e : ℕ) :
     exact Ideal.mem_map_of_mem _ (toCompletedRing_mem_augmentationIdeal p A W x hx)
 
 private theorem completedRing_pAdicPow_eq_ker_eval (e : ℕ) :
-    pAdicIdeal (A := completedRing p A W) p ^ e =
-      RingHom.ker (AdicCompletion.evalₐ (pAdicIdeal p) e).toRingHom := by
+    Stacks.DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e =
+      RingHom.ker (AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).toRingHom := by
   apply le_antisymm (completedRing_eval_kills_pAdicPow p A W e)
   intro x hx
   exact completedRing_mem_pAdicPow_of_eval_eq_zero p A W e x hx
 
 private def completedDifferentialsModPowEquiv (e : ℕ) :
     { E : (differentials p A W cdp ⧸
-        pAdicIdeal (A := completedRing p A W) p ^ e •
+        Stacks.DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e •
           (⊤ : Submodule (completedRing p A W) (differentials p A W cdp))) ≃+
         dividedPowerDifferentials (A := A) (quotientAugmentationDividedPowers p A W e) //
       ∀ x, E (Submodule.Quotient.mk x) =
         mapDifferentialsOfDPMorphism (A := A)
           (J := completedAugmentationIdeal p A W) (delta := cdp.dividedPowers)
           (quotientAugmentationDividedPowers p A W e)
-          ((AdicCompletion.evalₐ (pAdicIdeal p) e).restrictScalars A)
+          ((AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).restrictScalars A)
           (eval_isDPMorphism p A W cdp e) x } := by
   apply differentialsSurjectionInfEquiv (completedAugmentationIdeal p A W)
     cdp.dividedPowers (quotientAugmentationDividedPowers p A W e)
-    ((AdicCompletion.evalₐ (pAdicIdeal p) e).restrictScalars A)
+    ((AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).restrictScalars A)
     (eval_isDPMorphism p A W cdp e)
     (AdicCompletion.surjective_evalₐ _ e)
     (completedAugmentationIdeal_map_eval p A W e) _
@@ -527,53 +529,53 @@ private def completedDifferentialsModPowEquiv (e : ℕ) :
 
 private def differentialsModPowComparison (e : ℕ) :
     (differentials p A W cdp ⧸
-      pAdicIdeal (A := completedRing p A W) p ^ e •
+      Stacks.DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e •
         (⊤ : Submodule (completedRing p A W) (differentials p A W cdp))) ≃+
       (dividedPowerDifferentials (A := A) (canonicalDividedPowers A W) ⧸
-        pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
+        Stacks.DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
           (⊤ : Submodule (dividedPowerPolynomialRing A W)
             (dividedPowerDifferentials (A := A) (canonicalDividedPowers A W)))) :=
   (completedDifferentialsModPowEquiv p A W cdp e).val.trans
     (differentialsQuotientInfEquiv (A := A) (augmentationIdeal A W)
       (canonicalDividedPowers A W)
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e)
+      (Stacks.DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e)
       (augmentationIdeal_inf_isSubDPIdeal p A W e)
       (fun _ hx => dividedPowerDifferential_mem_pAdicPow _
         (canonicalDividedPowers A W) p e hx)).val.toAddEquiv.symm
 
 private def completedRingAugmentationAt (e : ℕ) :
-    completedRing p A W →ₐ[A] A ⧸ pAdicIdeal (A := A) p ^ e :=
-  (Ideal.Quotient.liftₐ (pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e)
-    ((Ideal.Quotient.mkₐ A _).comp (dividedPowerPolynomialAugmentation A W)) (by
+    completedRing p A W →ₐ[A] A ⧸ Stacks.DividedPowers.pAdicIdeal (A := A) p ^ e :=
+  (Ideal.Quotient.liftₐ (Stacks.DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e)
+    ((Ideal.Quotient.mkₐ A _).comp (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W)) (by
       intro a ha
       apply Ideal.Quotient.eq_zero_iff_mem.mpr
-      have h := Ideal.mem_map_of_mem (dividedPowerPolynomialAugmentation A W).toRingHom ha
-      simpa [pAdicIdeal, Ideal.map_pow, Ideal.map_span] using h)).comp
-    ((AdicCompletion.evalₐ (pAdicIdeal p) e).restrictScalars A)
+      have h := Ideal.mem_map_of_mem (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).toRingHom ha
+      simpa [Stacks.DividedPowers.pAdicIdeal, Ideal.map_pow, Ideal.map_span] using h)).comp
+    ((AdicCompletion.evalₐ (Stacks.DividedPowers.pAdicIdeal p) e).restrictScalars A)
 
 private theorem completedRingAugmentationAt_of (e : ℕ) (a : dividedPowerPolynomialRing A W) :
     completedRingAugmentationAt p A W e (toCompletedRing p A W a) =
-      Ideal.Quotient.mk _ (dividedPowerPolynomialAugmentation A W a) := by
+      Ideal.Quotient.mk _ (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W a) := by
   rfl
 
 private def completedRingAugmentation :
-    completedRing p A W →ₐ[A] AdicCompletion (pAdicIdeal (A := A) p) A :=
+    completedRing p A W →ₐ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) A :=
   AdicCompletion.liftAlgHom _ (completedRingAugmentationAt p A W) (by
     intro m n hmn
     ext x
     obtain ⟨c, rfl⟩ := AdicCompletion.mk_surjective
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) _ x
-    change Ideal.Quotient.mk _ (dividedPowerPolynomialAugmentation A W (c n)) =
-      Ideal.Quotient.mk _ (dividedPowerPolynomialAugmentation A W (c m))
+      (Stacks.DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p) _ x
+    change Ideal.Quotient.mk _ (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W (c n)) =
+      Ideal.Quotient.mk _ (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W (c m))
     apply Ideal.Quotient.eq.mpr
     have hc := SModEq.sub_mem.mp (c.property hmn)
-    have hc' : c n - c m ∈ pAdicIdeal p ^ m := by
+    have hc' : c n - c m ∈ Stacks.DividedPowers.pAdicIdeal p ^ m := by
       simpa [Ideal.smul_eq_mul, Ideal.mul_top, neg_sub] using
-        (pAdicIdeal p ^ m • (⊤ : Submodule _ _)).neg_mem hc
-    have h := Ideal.mem_map_of_mem (dividedPowerPolynomialAugmentation A W).toRingHom hc'
-    simpa [pAdicIdeal, Ideal.map_pow, Ideal.map_span, map_sub] using h)
+        (Stacks.DividedPowers.pAdicIdeal p ^ m • (⊤ : Submodule _ _)).neg_mem hc
+    have h := Ideal.mem_map_of_mem (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).toRingHom hc'
+    simpa [Stacks.DividedPowers.pAdicIdeal, Ideal.map_pow, Ideal.map_span, map_sub] using h)
 
-private theorem pAdicIdeal_fg : (pAdicIdeal (A := A) p).FG :=
+private theorem pAdicIdeal_fg : (Stacks.DividedPowers.pAdicIdeal (A := A) p).FG :=
   Submodule.fg_span_singleton _
 
 private def adicLiftLinear {R X Y : Type*} [CommRing R]
@@ -593,7 +595,7 @@ private theorem adicLiftLinear_of {R X Y : Type*} [CommRing R]
     LinearEquiv.symm_apply_apply]
 
 private def zeroFormsAugmentation :
-    forms p A W cdp 0 →ₗ[A] AdicCompletion (pAdicIdeal (A := A) p) A where
+    forms p A W cdp 0 →ₗ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) A where
   toFun x := completedRingAugmentation p A W
     (exteriorPower.zeroEquiv (completedRing p A W) (differentials p A W cdp) x)
   map_add' x y := by
@@ -607,13 +609,13 @@ private def zeroFormsAugmentation :
       ((completedRingAugmentation p A W).toLinearMap.map_smul r (e x))
 
 private def completedZeroFormsAugmentation :
-    completedForms p A W cdp 0 →ₗ[A] AdicCompletion (pAdicIdeal (A := A) p) A := by
+    completedForms p A W cdp 0 →ₗ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) A := by
   letI := AdicCompletion.isAdicComplete (M := A) (pAdicIdeal_fg p A)
-  exact adicLiftLinear (pAdicIdeal (A := A) p) (zeroFormsAugmentation p A W cdp)
+  exact adicLiftLinear (Stacks.DividedPowers.pAdicIdeal (A := A) p) (zeroFormsAugmentation p A W cdp)
 
 private theorem completedZeroFormsAugmentation_one :
     completedZeroFormsAugmentation p A W cdp
-      (AdicCompletion.of (pAdicIdeal (A := A) p) (forms p A W cdp 0)
+      (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := A) p) (forms p A W cdp 0)
         ((exteriorPower.zeroEquiv (completedRing p A W)
           (differentials p A W cdp)).symm 1)) = 1 := by
   let := AdicCompletion.isAdicComplete (M := A) (pAdicIdeal_fg p A)
@@ -621,7 +623,7 @@ private theorem completedZeroFormsAugmentation_one :
     (exteriorPower.zeroEquiv (completedRing p A W) (differentials p A W cdp)).symm 1
   calc
     _ = zeroFormsAugmentation p A W cdp z :=
-      adicLiftLinear_of (pAdicIdeal p) (zeroFormsAugmentation p A W cdp) z
+      adicLiftLinear_of (Stacks.DividedPowers.pAdicIdeal p) (zeroFormsAugmentation p A W cdp) z
     _ = 1 := by
       change completedRingAugmentation p A W
         ((exteriorPower.zeroEquiv (completedRing p A W) (differentials p A W cdp))
@@ -630,8 +632,8 @@ private theorem completedZeroFormsAugmentation_one :
 
 private def completedTensorAugmentationRetraction :
     completedTensorForms p A W cdp M 0 →ₗ[A]
-      AdicCompletion (pAdicIdeal (A := A) p) M := by
-  let I := pAdicIdeal (A := A) p
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := A) p) M := by
+  let I := Stacks.DividedPowers.pAdicIdeal (A := A) p
   letI := AdicCompletion.isAdicComplete (M := M) (pAdicIdeal_fg p A)
   let b : M →ₗ[A] AdicCompletion I A →ₗ[A] AdicCompletion I M :=
     LinearMap.mk₂ A (fun m a => a • AdicCompletion.of I M m)
@@ -645,8 +647,8 @@ private def completedTensorAugmentationRetraction :
 
 private theorem completedTensorAugmentationRetraction_augmentation (m : M) :
     completedTensorAugmentationRetraction p A W cdp M (augmentation p A W cdp M m) =
-      AdicCompletion.of (pAdicIdeal (A := A) p) M m := by
-  let I := pAdicIdeal (A := A) p
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := A) p) M m := by
+  let I := Stacks.DividedPowers.pAdicIdeal (A := A) p
   let := AdicCompletion.isAdicComplete (M := M) (pAdicIdeal_fg p A)
   let z : completedForms p A W cdp 0 := AdicCompletion.of I (forms p A W cdp 0)
     ((exteriorPower.zeroEquiv (completedRing p A W) (differentials p A W cdp)).symm 1)
@@ -708,9 +710,9 @@ private theorem completedTensor_exact_of_contractible
 
 private theorem completedPolynomialTensor_exact (n : ℕ) :
     Function.Exact
-      (AdicCompletion.map (pAdicIdeal (A := A) p)
+      (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := A) p)
         (((augmentedDividedPowerDeRhamComplex A W).d n (n + 1)).hom.lTensor M))
-      (AdicCompletion.map (pAdicIdeal (A := A) p)
+      (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := A) p)
         (((augmentedDividedPowerDeRhamComplex A W).d
           (n + 1) (n + 1 + 1)).hom.lTensor M)) := by
   obtain ⟨h⟩ := augmentedDividedPowerDeRhamComplex_contractible A W
@@ -723,3 +725,4 @@ end CompletedPoincare
 end Crystalline
 
 end
+end Stacks

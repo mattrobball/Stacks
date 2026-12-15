@@ -97,7 +97,7 @@ open, and combine it with
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry TensorProduct
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 

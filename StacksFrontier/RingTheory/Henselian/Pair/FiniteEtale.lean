@@ -7,6 +7,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Etale.Lifting
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -32,7 +33,7 @@ The categories of finite étale algebras and the base change functor between the
 * [Stacks: Tag 09ZL](https://stacks.math.columbia.edu/tag/09ZL)
 -/
 
-open CategoryTheory TensorProduct
+open CategoryTheory _root_.TensorProduct
 
 universe u
 
@@ -369,3 +370,4 @@ theorem isEquivalence_baseChange_quotient
 end
 
 end
+end Stacks

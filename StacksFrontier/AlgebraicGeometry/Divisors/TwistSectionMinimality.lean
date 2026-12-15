@@ -41,7 +41,7 @@ the complement `X ∖ {x}` is affine.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (structureSheafHom)
+open _root_.Stacks.RingedSpaceModuleAdjunction (structureSheafHom)
 open Stacks.ProjectiveSpaceSections
 
 universe u
@@ -83,7 +83,7 @@ theorem eq_negativeTwistMap (h : I ≤ J) (φ : negativeTwist I ⟶ negativeTwis
 
 /-- **`ℐ_{D^{p+1}} ≤ ℐ_{D^p}`.** -/
 theorem pow_succ_le_pow (D : X.IdealSheafData) (p : ℕ) : D ^ (p + 1) ≤ D ^ p :=
-  Scheme.IdealSheafData.pow_le_pow_right_of_le D (Nat.le_succ p)
+  AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_right_of_le D (Nat.le_succ p)
 
 end IdealSheafMap
 
@@ -130,8 +130,8 @@ not generate the stalk comes from `𝒪_X(p·x)` (`hlocal`), that every global s
 `𝒪_X(p·x)` is a section of `𝒪_X` (`hmin`), and that
 `dim_k H¹(X, 𝒪_X) < d ≤ dim_k H⁰(X, i_* i^* 𝒪_X((p+1)x))`. Then `X ∖ {x}` is affine. -/
 theorem isAffineOpen_compl_singleton_of_mem_range_of_minimal_of_finrank
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     [IsDiscreteValuationRing (X.presheaf.stalk x)] {p : ℕ}
     (hlocal : ∀ t : (invertibleSheaf
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1))).sections,
@@ -145,11 +145,11 @@ theorem isAffineOpen_compl_singleton_of_mem_range_of_minimal_of_finrank
       t ∈ Set.range (_root_.SheafOfModules.sectionsMap (unitToInvertibleSheaf
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ p))))
     [FiniteDimensional k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
     {d : ℕ}
     (hd : Module.finrank k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
-    (hd' : d ≤ Module.finrank k (cohomologyOverField k f
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
+    (hd' : d ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward
           (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1)).subschemeι).obj
         ((Scheme.Modules.pullback
@@ -172,8 +172,8 @@ ring. Given
 
 then `X ∖ {x}` is affine. -/
 theorem isAffineOpen_compl_singleton_of_mem_range_of_finrank
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     [IsDiscreteValuationRing (X.presheaf.stalk x)]
     (hlocal : ∀ p : ℕ, ∀ t : (invertibleSheaf
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1))).sections,
@@ -183,11 +183,11 @@ theorem isAffineOpen_compl_singleton_of_mem_range_of_finrank
           (negativeTwistMap (pow_succ_le_pow
             (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) p)))))
     [FiniteDimensional k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
     {d N : ℕ}
     (hd : Module.finrank k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
-    (hd' : d ≤ Module.finrank k (cohomologyOverField k f
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
+    (hd' : d ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward
           (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (N + 1)).subschemeι).obj
         ((Scheme.Modules.pullback

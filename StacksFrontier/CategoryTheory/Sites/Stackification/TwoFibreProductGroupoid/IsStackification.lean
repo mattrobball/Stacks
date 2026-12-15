@@ -172,9 +172,10 @@ because for `𝒳`, `𝒴`, `𝒵` not already stacks the two conditions on `H` 
 * [StacksProject 04Y2](https://stacks.math.columbia.edu/tag/04Y2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 universe vb v u₀ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace CategoryTheory.TwoFibreProductOver
@@ -223,9 +224,9 @@ omit [(structureFunctor p𝒳 p𝒵 p𝒴 f g).IsFibered] in
 the image under `H` of an object of `𝒳 ×_𝒴 𝒵`: intersect the coverings on which the two components
 come from `𝒳` and from `𝒵`, and refine each member by the covering on which the comparison
 isomorphism comes from `𝒴`. -/
-private lemma objClause (J : GrothendieckTopology 𝒞) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (hq' : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFiberedInGroupoids)
+private lemma objClause (J : GrothendieckTopology 𝒞) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒴' : (Functor.IsFiberedInGroupoids p𝒴'))
+    (hq' : (Functor.IsFiberedInGroupoids (structureFunctor p𝒳' p𝒵' p𝒴' f' g')))
     (hf'₁ : Functor.IsFibredOneMorphism p𝒳' p𝒴' f') (hg'₁ : Functor.IsFibredOneMorphism p𝒵' p𝒴' g')
     (hj₁ : Functor.IsFibredOneMorphism p𝒴 p𝒴' j) (α : i ⋙ f' ≅ f ⋙ j)
     (hα : ∀ x : 𝒳, p𝒴'.IsHomLift (𝟙 (p𝒳.obj x)) (α.hom.app x)) (β : k ⋙ g' ≅ g ⋙ j)
@@ -348,10 +349,10 @@ which is a stackification of `𝒳 ×_𝒴 𝒵`, in the same two clauses. -/
 @[stacks 04Y2]
 public theorem isStackification_of_isStackification {J : GrothendieckTopology 𝒞} {p𝒳 : 𝒳 ⥤ 𝒞}
     {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒵 : 𝒵 ⥤ 𝒞} {p𝒳' : 𝒳' ⥤ 𝒞} {p𝒴' : 𝒴' ⥤ 𝒞} {p𝒵' : 𝒵' ⥤ 𝒞}
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-    (h𝒳' : p𝒳'.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒵' : p𝒵'.IsFiberedInGroupoids) (hs𝒳' : p𝒳'.IsStack J) (hs𝒴' : p𝒴'.IsStack J)
-    (hs𝒵' : p𝒵'.IsStack J) {f : 𝒳 ⥤ 𝒴} {g : 𝒵 ⥤ 𝒴} (hf : f ⋙ p𝒴 = p𝒳) (hg : g ⋙ p𝒴 = p𝒵)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (h𝒵 : (Functor.IsFiberedInGroupoids p𝒵))
+    (h𝒳' : (Functor.IsFiberedInGroupoids p𝒳')) (h𝒴' : (Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒵' : (Functor.IsFiberedInGroupoids p𝒵')) (hs𝒳' : (Functor.IsStack p𝒳' J)) (hs𝒴' : (Functor.IsStack p𝒴' J))
+    (hs𝒵' : (Functor.IsStack p𝒵' J)) {f : 𝒳 ⥤ 𝒴} {g : 𝒵 ⥤ 𝒴} (hf : f ⋙ p𝒴 = p𝒳) (hg : g ⋙ p𝒴 = p𝒵)
     {f' : 𝒳' ⥤ 𝒴'} {g' : 𝒵' ⥤ 𝒴'} (hf' : f' ⋙ p𝒴' = p𝒳') (hg' : g' ⋙ p𝒴' = p𝒵') {i : 𝒳 ⥤ 𝒳'}
     {j : 𝒴 ⥤ 𝒴'} {k : 𝒵 ⥤ 𝒵'} (hi : i ⋙ p𝒳' = p𝒳) (hj : j ⋙ p𝒴' = p𝒴) (hk : k ⋙ p𝒵' = p𝒵)
     (hmor𝒳 :
@@ -410,7 +411,7 @@ public theorem isStackification_of_isStackification {J : GrothendieckTopology �
       (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 f g h𝒳 h𝒵 h𝒴 hf hg).isFibered
     haveI : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFibered :=
       (isFiberedInGroupoids p𝒳' p𝒵' p𝒴' f' g' h𝒳' h𝒵' h𝒴' hf' hg').isFibered
-    (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsStack J ∧
+    (Functor.IsStack (structureFunctor p𝒳' p𝒵' p𝒴' f' g')) J ∧
       ∃ hH :
         Functor.IsFibredOneMorphism (structureFunctor p𝒳 p𝒵 p𝒴 f g)
           (structureFunctor p𝒳' p𝒵' p𝒴' f' g') H,
@@ -433,7 +434,7 @@ public theorem isStackification_of_isStackification {J : GrothendieckTopology �
     (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 f g h𝒳 h𝒵 h𝒴 hf hg).isFibered
   have hfib' : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFibered :=
     (isFiberedInGroupoids p𝒳' p𝒵' p𝒴' f' g' h𝒳' h𝒵' h𝒴' hf' hg').isFibered
-  have hq' : (structureFunctor p𝒳' p𝒵' p𝒴' f' g').IsFiberedInGroupoids :=
+  have hq' : (Functor.IsFiberedInGroupoids (structureFunctor p𝒳' p𝒵' p𝒴' f' g')) :=
     isFiberedInGroupoids p𝒳' p𝒵' p𝒴' f' g' h𝒳' h𝒵' h𝒴' hf' hg'
   have hcomp : H ⋙ structureFunctor p𝒳' p𝒵' p𝒴' f' g' = structureFunctor p𝒳 p𝒵 p𝒴 f g :=
     comp_eq_of_gamma hi γ hγ
@@ -465,3 +466,4 @@ public theorem isStackification_of_isStackification {J : GrothendieckTopology �
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

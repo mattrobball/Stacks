@@ -36,15 +36,17 @@ discharged here: the containment of the terminal scheme in the site is
 * [Stacks Project, Tag 0CIU](https://stacks.math.columbia.edu/tag/0CIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIU.** The composition of unramified 1-morphisms of algebraic stacks over `S` is
 unramified: for `f : 𝒳 ⟶ 𝒴` and `g : 𝒴 ⟶ 𝒵` unramified, so is `f ≫ g`.
@@ -65,3 +67,4 @@ theorem isUnramified_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

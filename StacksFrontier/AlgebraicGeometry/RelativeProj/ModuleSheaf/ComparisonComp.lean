@@ -137,7 +137,7 @@ This is `Stacks.ProjModuleComparison.homEquiv_moduleMap` written with
 transposes is stated at. -/
 public theorem transpose_moduleMap :
     Stacks.AlgebraicGeometry.PushforwardCocycle.transpose (AlgebraicGeometry.Proj.map φ hφ)
-        (associatedModuleSheaf 𝒜 𝒨) (moduleMap φ hφ f hf)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) (moduleMap φ hφ f hf)
       = pushforwardModuleMap φ hφ f hf :=
   (Stacks.AlgebraicGeometry.Tag07ZGTwist.transpose_eq_homEquiv _ _ _).trans
     (homEquiv_moduleMap φ hφ f hf)
@@ -158,7 +158,7 @@ public theorem pushforwardModuleMap_comp_of_eq (hc : χ = ψ.comp φ)
         ≫ (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map φ hφ)).map
             (pushforwardModuleMap ψ hψ f' hf')
         ≫ (Scheme.Modules.pushforwardCongr (projMapComp φ hφ ψ hψ χ hχ hc)).hom.app
-            (associatedModuleSheaf 𝒞 𝒬)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒞 𝒬)
       = pushforwardModuleMap χ hχ fχ hfχ := by
   subst hc
   ext U a
@@ -181,9 +181,9 @@ proved on the other side of the adjunction: the three comparisons have the expli
 unknown identifies the left-hand side's transpose with that composite of transposes. -/
 public theorem moduleMap_comp_of_eq (hc : χ = ψ.comp φ) (hfc : ∀ m : M, fχ m = f' (f m)) :
     (Scheme.Modules.pullbackCongr (projMapComp φ hφ ψ hψ χ hχ hc)).inv.app
-          (associatedModuleSheaf 𝒜 𝒨)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
         ≫ (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ)
-            (AlgebraicGeometry.Proj.map φ hφ)).inv.app (associatedModuleSheaf 𝒜 𝒨)
+            (AlgebraicGeometry.Proj.map φ hφ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
         ≫ (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map (moduleMap φ hφ f hf)
         ≫ moduleMap ψ hψ f' hf'
       = moduleMap χ hχ fχ hfχ := by

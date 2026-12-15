@@ -52,66 +52,68 @@ quasi-compact open of `V` lies between an invariant open and a quasi-compact ope
 * [Stacks Project, Tag 0AP6](https://stacks.math.columbia.edu/tag/0AP6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The source map of a groupoid scheme is its inverse map followed by its target map, read on
 underlying schemes. -/
-theorem groupoidScheme_source_left_eq {S : Scheme.{u}} (G : GroupoidScheme S) :
+theorem groupoidScheme_source_left_eq {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     G.source.left = G.inverse.left ≫ G.target.left := by
   rw [← Over.comp_left, G.target_inverse]
 
 /-- The inverse map of a groupoid scheme is flat. -/
-instance flat_groupoidScheme_inverse_left {S : Scheme.{u}} (G : GroupoidScheme S) :
-    Flat G.inverse.left :=
+instance flat_groupoidScheme_inverse_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
+    AlgebraicGeometry.Flat G.inverse.left :=
   haveI := groupoidInverse_left_isIso G
   inferInstance
 
 /-- The inverse map of a groupoid scheme is quasi-compact. -/
-instance quasiCompact_groupoidScheme_inverse_left {S : Scheme.{u}} (G : GroupoidScheme S) :
-    QuasiCompact G.inverse.left :=
+instance quasiCompact_groupoidScheme_inverse_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
+    AlgebraicGeometry.QuasiCompact G.inverse.left :=
   haveI := groupoidInverse_left_isIso G
   inferInstance
 
 section Equivariant
 
-variable {S : Scheme.{u}} {G : GroupoidScheme S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {G : GroupoidScheme S}
 
 /-- The target map of the groupoid attached to an equivariant scheme is flat when the target map
 of the ambient groupoid is. -/
 instance flat_equivariantActionGroupoid_target_left (V : EquivariantScheme G)
-    [Flat G.target.left] : Flat (equivariantActionGroupoid V).target.left := by
-  change Flat (pullback.fst (equivariantObjectMap V) G.target).left
+    [AlgebraicGeometry.Flat G.target.left] : AlgebraicGeometry.Flat (equivariantActionGroupoid V).target.left := by
+  change AlgebraicGeometry.Flat (pullback.fst (equivariantObjectMap V) G.target).left
   rw [← overPullbackLeftIso_hom_fst]
   infer_instance
 
 /-- The target map of the groupoid attached to an equivariant scheme is quasi-compact when the
 target map of the ambient groupoid is. -/
 instance quasiCompact_equivariantActionGroupoid_target_left (V : EquivariantScheme G)
-    [QuasiCompact G.target.left] :
-    QuasiCompact (equivariantActionGroupoid V).target.left := by
-  change QuasiCompact (pullback.fst (equivariantObjectMap V) G.target).left
+    [AlgebraicGeometry.QuasiCompact G.target.left] :
+    AlgebraicGeometry.QuasiCompact (equivariantActionGroupoid V).target.left := by
+  change AlgebraicGeometry.QuasiCompact (pullback.fst (equivariantObjectMap V) G.target).left
   rw [← overPullbackLeftIso_hom_fst]
   infer_instance
 
 /-- The source map of the groupoid attached to an equivariant scheme is flat when the target map
 of the ambient groupoid is. -/
 instance flat_equivariantActionGroupoid_source_left (V : EquivariantScheme G)
-    [Flat G.target.left] : Flat (equivariantActionGroupoid V).source.left := by
+    [AlgebraicGeometry.Flat G.target.left] : AlgebraicGeometry.Flat (equivariantActionGroupoid V).source.left := by
   rw [groupoidScheme_source_left_eq]
   infer_instance
 
 /-- The source map of the groupoid attached to an equivariant scheme is quasi-compact when the
 target map of the ambient groupoid is. -/
 instance quasiCompact_equivariantActionGroupoid_source_left (V : EquivariantScheme G)
-    [QuasiCompact G.target.left] :
-    QuasiCompact (equivariantActionGroupoid V).source.left := by
+    [AlgebraicGeometry.QuasiCompact G.target.left] :
+    AlgebraicGeometry.QuasiCompact (equivariantActionGroupoid V).source.left := by
   rw [groupoidScheme_source_left_eq]
   infer_instance
 
@@ -119,47 +121,47 @@ end Equivariant
 
 section PairGroupoid
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The target map of the pair groupoid of `f`, the first projection of `X ×_S X`, is flat when
 `f` is. -/
-instance flat_pairGroupoid_target_left (f : X ⟶ S) [Flat f] :
-    Flat (pairGroupoid f).target.left := by
-  change Flat (pullback.fst f f)
+instance flat_pairGroupoid_target_left (f : X ⟶ S) [AlgebraicGeometry.Flat f] :
+    AlgebraicGeometry.Flat (pairGroupoid f).target.left := by
+  change AlgebraicGeometry.Flat (pullback.fst f f)
   infer_instance
 
 /-- The target map of the pair groupoid of `f`, the first projection of `X ×_S X`, is
 quasi-compact when `f` is. -/
-instance quasiCompact_pairGroupoid_target_left (f : X ⟶ S) [QuasiCompact f] :
-    QuasiCompact (pairGroupoid f).target.left := by
-  change QuasiCompact (pullback.fst f f)
+instance quasiCompact_pairGroupoid_target_left (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.QuasiCompact (pairGroupoid f).target.left := by
+  change AlgebraicGeometry.QuasiCompact (pullback.fst f f)
   infer_instance
 
 /-- The source map of the pair groupoid of `f`, the second projection of `X ×_S X`, is flat when
 `f` is. -/
-instance flat_pairGroupoid_source_left (f : X ⟶ S) [Flat f] :
-    Flat (pairGroupoid f).source.left := by
-  change Flat (pullback.snd f f)
+instance flat_pairGroupoid_source_left (f : X ⟶ S) [AlgebraicGeometry.Flat f] :
+    AlgebraicGeometry.Flat (pairGroupoid f).source.left := by
+  change AlgebraicGeometry.Flat (pullback.snd f f)
   infer_instance
 
 /-- The source map of the pair groupoid of `f`, the second projection of `X ×_S X`, is
 quasi-compact when `f` is. -/
-instance quasiCompact_pairGroupoid_source_left (f : X ⟶ S) [QuasiCompact f] :
-    QuasiCompact (pairGroupoid f).source.left := by
-  change QuasiCompact (pullback.snd f f)
+instance quasiCompact_pairGroupoid_source_left (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.QuasiCompact (pairGroupoid f).source.left := by
+  change AlgebraicGeometry.QuasiCompact (pullback.snd f f)
   infer_instance
 
 end PairGroupoid
 
 section IndQuasiAffine
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- Over an affine base, a scheme whose structure morphism is ind-quasi-affine is itself
 ind-quasi-affine. -/
-theorem isIndQuasiAffine_of_isIndQuasiAffineHom_hom [IsAffine X] (V : Over X)
+theorem isIndQuasiAffine_of_isIndQuasiAffineHom_hom [AlgebraicGeometry.IsAffine X] (V : Over X)
     [IsIndQuasiAffineHom V.hom] : IsIndQuasiAffine V.left :=
-  (@HasAffineProperty.iff_of_isAffine _ _ hasAffineProperty_isIndQuasiAffineHom
+  (@AlgebraicGeometry.HasAffineProperty.iff_of_isAffine _ _ hasAffineProperty_isIndQuasiAffineHom
     _ _ V.hom _).mp inferInstance
 
 /-- The object scheme of the groupoid of a descent datum is quasi-separated as soon as the scheme
@@ -175,7 +177,7 @@ relative to `f` whose underlying scheme `V` is ind-quasi-affine over `X`. Then e
 quasi-compact open of `V` is contained in an open invariant under the groupoid of `D`, which in
 turn is contained in a quasi-compact open. -/
 theorem exists_isInvariantOpen_isCompact_between_descentDatumGroupoid
-    [IsAffine X] [Flat f] [QuasiCompact f] (D : DescentDatum f)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
     [IsIndQuasiAffineHom D.over.hom]
     (W : (equivariantActionGroupoid (descentDatumToEquivariant D)).objects.left.Opens)
     (hW : IsCompact
@@ -196,3 +198,4 @@ end IndQuasiAffine
 end AlgebraicGeometry
 
 end
+end Stacks

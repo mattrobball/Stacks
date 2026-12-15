@@ -128,13 +128,15 @@ for them at all.
 * [Stacks Project, Tag 08PF](https://stacks.math.columbia.edu/tag/08PF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
@@ -221,7 +223,7 @@ sequence of `0 → 𝒦² → 𝒦 → 𝒦/𝒦² → 0`.  At `i = 2` this is t
 def augmentationGradedOneδ (i : ℕ) :
     (siteHomologyFunctor A B κ (i + 1)).obj (smallPolynomialAugmentationGraded A B κ 1) ⟶
       (siteHomologyFunctor A B κ i).obj (smallPolynomialAugmentationIdealPow A B κ 2) :=
-  Functor.leftDerivedδ _ (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i
+  CategoryTheory.Functor.leftDerivedδ _ (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i
 
 /-! ### Exactness of the segment -/
 
@@ -232,9 +234,9 @@ theorem exact_siteHomology_augmentationGradedOne_δ (i : ℕ) :
     (ShortComplex.mk ((siteHomologyFunctor A B κ (i + 1)).map
         (smallPolynomialAugmentationGradedπ A B κ 1))
       (augmentationGradedOneδ A B κ i)
-      (Functor.leftDerived_map_g_comp_δ _
+      (CategoryTheory.Functor.leftDerived_map_g_comp_δ _
         (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i)).Exact :=
-  Functor.leftDerived_exact_δ₁ _
+  CategoryTheory.Functor.leftDerived_exact_δ₁ _
     (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i
 
 /-- **Exactness at `H_i(C_{B/A}, 𝒦²)`**: the image of the connecting morphism is the kernel of
@@ -243,9 +245,9 @@ sequence of [Stacks, Tag 08RG] at `∧²_B(I/I²)`. -/
 theorem exact_siteHomology_δ_augmentationIdealSq (i : ℕ) :
     (ShortComplex.mk (augmentationGradedOneδ A B κ i)
       ((siteHomologyFunctor A B κ i).map (smallPolynomialAugmentationIdealPowIncl A B κ 1))
-      (Functor.leftDerivedδ_comp_map_f _
+      (CategoryTheory.Functor.leftDerivedδ_comp_map_f _
         (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i)).Exact :=
-  Functor.leftDerived_exact_δ₂ _
+  CategoryTheory.Functor.leftDerived_exact_δ₂ _
     (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i
 
 /-- **Exactness at `H_i(C_{B/A}, 𝒦)`**: the image of `H_i(C_{B/A}, 𝒦²)` is the kernel of the map
@@ -254,7 +256,7 @@ to `H_i(C_{B/A}, 𝒦/𝒦²)`.  At `i = 2` this is exactness of the five term s
 theorem exact_siteHomology_augmentationIdealSq_gradedOne (i : ℕ) :
     ((smallPolynomialAugmentationGradedShortComplex A B κ 1).map
       (siteHomologyFunctor A B κ i)).Exact :=
-  Functor.leftDerived_exact _
+  CategoryTheory.Functor.leftDerived_exact _
     (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ 1) i
 
 /-- **The right end of the segment is surjective** as soon as `H_i(C_{B/A}, 𝒦²) = 0`: the
@@ -293,14 +295,14 @@ theorem isIso_siteHomology_map_gradedπ_self (i : ℕ)
   have hS := shortExact_smallPolynomialAugmentationGradedShortComplex A B κ i
   have hmono : Mono ((siteHomologyFunctor A B κ i).map
       (smallPolynomialAugmentationGradedπ A B κ i)) :=
-    (Functor.leftDerived_exact _ hS i).mono_g
+    (CategoryTheory.Functor.leftDerived_exact _ hS i).mono_g
       ((hvan i (i + 1) (Nat.lt_succ_self i)).eq_of_src _ _)
   have hepi : Epi ((siteHomologyFunctor A B κ i).map
       (smallPolynomialAugmentationGradedπ A B κ i)) := by
     cases i with
-    | zero => exact Functor.epi_leftDerivedZero_map_g _ hS
+    | zero => exact CategoryTheory.Functor.epi_leftDerivedZero_map_g _ hS
     | succ j =>
-      exact (Functor.leftDerived_exact_δ₁ _ hS j).epi_f
+      exact (CategoryTheory.Functor.leftDerived_exact_δ₁ _ hS j).epi_f
         ((hvan j (j + 2) (by omega)).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
@@ -477,7 +479,7 @@ lemma siteHomologySymmetricPowerSelfIso_comp_symmetricPowerToTorEdge_two :
 lemma torToCotangentEdge_comp_fiveTermConnecting :
     torToCotangentEdge A B 3 (by norm_num) ≫ fiveTermConnecting A B hvan = 0 :=
   comp_eq_zero_of_iso_comm
-    (Functor.leftDerived_map_g_comp_δ _
+    (CategoryTheory.Functor.leftDerived_map_g_comp_δ _
       (shortExact_smallPolynomialAugmentationGradedShortComplex A B
         (standardResolutionVarCardinal A B) 1) 2)
     (siteHomologyAugmentationIdealTorIso A B 3 (by norm_num))
@@ -490,7 +492,7 @@ lemma torToCotangentEdge_comp_fiveTermConnecting :
 lemma fiveTermConnecting_comp_symmetricPowerToTorEdge :
     fiveTermConnecting A B hvan ≫ symmetricPowerToTorEdge A B 2 (by norm_num) hvan = 0 :=
   comp_eq_zero_of_iso_comm
-    (Functor.leftDerivedδ_comp_map_f _
+    (CategoryTheory.Functor.leftDerivedδ_comp_map_f _
       (shortExact_smallPolynomialAugmentationGradedShortComplex A B
         (standardResolutionVarCardinal A B) 1) 2)
     (siteHomologyGradedOneCotangentIso A B 3)
@@ -573,3 +575,4 @@ end FiveTerm
 end CommAlgCat
 
 end
+end Stacks

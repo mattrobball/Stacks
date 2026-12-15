@@ -47,11 +47,12 @@ category, the two sources, the target and the index category.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [local implicit_reducible] TwoFibreProductOver.structureFunctor
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.structureFunctor
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
 namespace Deformation.Artin
@@ -67,14 +68,14 @@ variable {C : Type uC} [Category.{vC} C]
 
 /- Instance search does not see through the split-fibre restriction functor, so without this the
 `IsHomLift` instances of the comparison morphisms below are not found. -/
-attribute [local implicit_reducible] Functor.SplitFiber.restrict
+attribute [local implicit_reducible] CategoryTheory.Functor.SplitFiber.restrict
 
 /-- A morphism from the image of an object over the cone point into an object
 living over a stage factors, after passing to a later stage, through the image
 of a morphism over that stage. -/
 private lemma factor_through_stage
     (pX : XA ⥤ C) (pY : XM ⥤ C) [pX.IsFibered] [pY.IsFibered]
-    (hY : pY.IsFiberedInGroupoids) (G : XA ⥤ XM) (hG : G ⋙ pY = pX)
+    (hY : (CategoryTheory.Functor.IsFiberedInGroupoids pY)) (G : XA ⥤ XM) (hG : G ⋙ pY = pX)
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg)
     [(colimitComparison pY Dg cc).Full]
     (i : I) (x : pX.Fiber cc.pt) (xi : pX.Fiber (Dg.obj i))
@@ -87,42 +88,42 @@ private lemma factor_through_stage
   let z : pY.Fiber cc.pt := ⟨G.obj x.val, (Functor.congr_obj hG x.val).trans x.property⟩
   let yi : pY.Fiber (Dg.obj i) :=
     ⟨G.obj xi.val, (Functor.congr_obj hG xi.val).trans xi.property⟩
-  let aa : pY.SplitFiber (Dg.obj i) := ⟨Dg.obj i, yi, 𝟙 _⟩
-  let bb : pY.SplitFiber (Dg.obj i) := ⟨Dg.obj i, yj, 𝟙 _⟩
+  let aa : (CategoryTheory.Functor.SplitFiber pY (Dg.obj i)) := ⟨Dg.obj i, yi, 𝟙 _⟩
+  let bb : (CategoryTheory.Functor.SplitFiber pY (Dg.obj i)) := ⟨Dg.obj i, yj, 𝟙 _⟩
   have hδY : pY.IsHomLift (cc.π.app i) (G.map δ) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δ
   let _ : pY.IsHomLift (cc.π.app i ≫ 𝟙 _) (G.map δ) := by simpa using hδY
   let _ : pY.IsHomLift (cc.π.app i ≫ 𝟙 _) γ := by
     simpa using (inferInstance : pY.IsHomLift (cc.π.app i) γ)
-  let η := Functor.toPullbackFiber pY z yi (cc.π.app i ≫ 𝟙 _) (G.map δ)
-  let θ := Functor.toPullbackFiber pY z yj (cc.π.app i ≫ 𝟙 _) γ
+  let η := CategoryTheory.Functor.toPullbackFiber pY z yi (cc.π.app i ≫ 𝟙 _) (G.map δ)
+  let θ := CategoryTheory.Functor.toPullbackFiber pY z yj (cc.π.app i ≫ 𝟙 _) γ
   let _ := hY.fiber_isGroupoid cc.pt
   let f := inv η ≫ θ
   obtain ⟨k, s, g, hg⟩ :=
     splitFiber_full_descent_same_stage pY Dg cc i aa bb f
   let si := Dg.map s ≫ 𝟙 (Dg.obj i)
-  change (Functor.pullbackFiber pY yi si ⟶ Functor.pullbackFiber pY yj si) at g
+  change (CategoryTheory.Functor.pullbackFiber pY yi si ⟶ CategoryTheory.Functor.pullbackFiber pY yj si) at g
   have hi : cc.π.app k ≫ si = cc.π.app i ≫ 𝟙 _ := by simp [si, cc.w s]
   let _ : pY.IsHomLift (cc.π.app k ≫ si) (G.map δ) := hi.symm ▸ inferInstance
   let _ : pY.IsHomLift (cc.π.app k ≫ si) γ := hi.symm ▸ inferInstance
-  let ηk := Functor.toPullbackFiber pY z yi (cc.π.app k ≫ si) (G.map δ)
-  let θk := Functor.toPullbackFiber pY z yj (cc.π.app k ≫ si) γ
+  let ηk := CategoryTheory.Functor.toPullbackFiber pY z yi (cc.π.app k ≫ si) (G.map δ)
+  let θk := CategoryTheory.Functor.toPullbackFiber pY z yj (cc.π.app k ≫ si) γ
   have hη := toPullbackFiber_heq pY z yi _ _ hi (G.map δ)
   have hθ := toPullbackFiber_heq pY z yj _ _ hi γ
-  have hηg : ηk ≫ (Functor.SplitFiber.restrict pY (cc.π.app k)).map
-      (X := (Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
-      (Y := (Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g = θk := by
+  have hηg : ηk ≫ (CategoryTheory.Functor.SplitFiber.restrict pY (cc.π.app k)).map
+      (X := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
+      (Y := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g = θk := by
     apply eq_of_heq
-    exact (Cat.comp_heq_of_eq (rfl : z = z)
-      (congrArg (Functor.pullbackFiber pY yi) hi)
-      (congrArg (Functor.pullbackFiber pY yj) hi) hη hg).trans
+    exact (CategoryTheory.Cat.comp_heq_of_eq (rfl : z = z)
+      (congrArg (CategoryTheory.Functor.pullbackFiber pY yi) hi)
+      (congrArg (CategoryTheory.Functor.pullbackFiber pY yj) hi) hη hg).trans
         ((heq_of_eq (by simp [f] : η ≫ f = θ)).trans hθ.symm)
-  let xk := Functor.pullbackFiber pX xi si
+  let xk := CategoryTheory.Functor.pullbackFiber pX xi si
   let d := Functor.IsPreFibered.pullbackMap xi.property si
   let δk := Functor.IsStronglyCartesian.map pX si d
     (g := cc.π.app k) (by simpa using hi.symm) δ
-  let _ : pY.IsHomLift si (G.map d) := Functor.isHomLift_map_of_comp_eq hG si d
-  let ηs := Functor.toPullbackFiber pY
+  let _ : pY.IsHomLift si (G.map d) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG si d
+  let ηs := CategoryTheory.Functor.toPullbackFiber pY
     (⟨G.obj xk.val, (Functor.congr_obj hG xk.val).trans xk.property⟩ : pY.Fiber (Dg.obj k))
     yi si (G.map d)
   let γk := Functor.Fiber.fiberInclusion.map ηs ≫
@@ -130,15 +131,15 @@ private lemma factor_through_stage
       Functor.IsPreFibered.pullbackMap yj.property si
   have hδk : pX.IsHomLift (cc.π.app k) δk := inferInstance
   let _ : pY.IsHomLift (cc.π.app k) (G.map δk) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δk
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δk
   have he : G.map δk ≫ Functor.Fiber.fiberInclusion.map ηs =
       Functor.Fiber.fiberInclusion.map ηk ≫
-        Functor.pullbackFiberProj yi si (cc.π.app k) := by
+        CategoryTheory.Functor.pullbackFiberProj yi si (cc.π.app k) := by
     apply Functor.IsStronglyCartesian.ext pY si
       (Functor.IsPreFibered.pullbackMap yi.property si) (cc.π.app k)
     dsimp only [ηs, ηk]
-    simp only [Category.assoc, Functor.toPullbackFiber_fac,
-      Functor.pullbackFiberProj_fac]
+    simp only [Category.assoc, CategoryTheory.Functor.toPullbackFiber_fac,
+      CategoryTheory.Functor.pullbackFiberProj_fac]
     change G.map δk ≫ G.map d = G.map δ
     rw [← G.map_comp, Functor.IsStronglyCartesian.fac]
   refine ⟨k, s, xk, δk, γk, hδk, ?_, ?_⟩
@@ -148,19 +149,19 @@ private lemma factor_through_stage
     simpa [si] using hh
   · dsimp only [γk]
     rw [← Category.assoc, he]
-    have hfac := Functor.SplitFiber.restrictHom_fac (p := pY) (cc.π.app k)
-      (o := (Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
-      (o' := (Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g
+    have hfac := CategoryTheory.Functor.SplitFiber.restrictHom_fac (p := pY) (cc.π.app k)
+      (o := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
+      (o' := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g
     change Functor.Fiber.fiberInclusion.map
-      ((Functor.SplitFiber.restrict pY (cc.π.app k)).map
-        (X := (Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
-        (Y := (Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g) ≫
+      ((CategoryTheory.Functor.SplitFiber.restrict pY (cc.π.app k)).map
+        (X := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
+        (Y := (CategoryTheory.Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g) ≫
         Functor.IsPreFibered.pullbackMap yj.property (cc.π.app k ≫ si) =
-      Functor.pullbackFiberProj yi si (cc.π.app k) ≫
+      CategoryTheory.Functor.pullbackFiberProj yi si (cc.π.app k) ≫
         Functor.Fiber.fiberInclusion.map g ≫
           Functor.IsPreFibered.pullbackMap yj.property si at hfac
     rw [Category.assoc, ← hfac, ← Functor.map_comp_assoc, hηg]
-    exact Functor.toPullbackFiber_fac pY z yj _ γ
+    exact CategoryTheory.Functor.toPullbackFiber_fac pY z yj _ γ
 
 /-- A representative of an object of the fibre over the cone point can be moved
 to any earlier stage of the diagram. -/
@@ -171,7 +172,7 @@ private lemma homLift_at_earlier_stage (pX : XA ⥤ C) [pX.IsFibered]
     ∃ (xk : pX.Fiber (Dg.obj k)) (δk : x.val ⟶ xk.val),
       pX.IsHomLift (cc.π.app k) δk := by
   let := hδ
-  exact ⟨Functor.pullbackFiber pX xi (Dg.map s),
+  exact ⟨CategoryTheory.Functor.pullbackFiber pX xi (Dg.map s),
     Functor.IsStronglyCartesian.map pX (Dg.map s)
       (Functor.IsPreFibered.pullbackMap xi.property (Dg.map s))
       (g := cc.π.app k) (cc.w s).symm δ, inferInstance⟩
@@ -194,12 +195,12 @@ two-fibre product. -/
 private lemma descentObj_twoFibreProduct
     (pA : XA ⥤ C) (pM : XM ⥤ C) (pZ : XZ ⥤ C)
     [pA.IsFibered] [pM.IsFibered] [pZ.IsFibered]
-    (hM : pM.IsFiberedInGroupoids)
+    (hM : (CategoryTheory.Functor.IsFiberedInGroupoids pM))
     (F : XA ⥤ XM) (G : XZ ⥤ XM) (hF : F ⋙ pM = pA) (hG : G ⋙ pM = pZ)
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg)
     [(colimitComparison pM Dg cc).Full]
     (hAobj : DescentObj pA Dg cc) (hZobj : DescentObj pZ Dg cc) :
-    DescentObj (TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
+    DescentObj (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
   intro W
   obtain ⟨⟨Wbase, Wx, Wy, Whx, Why, Wiso, Wvert⟩, hW⟩ := W
   change Wbase = cc.pt at hW
@@ -213,7 +214,7 @@ private lemma descentObj_twoFibreProduct
   let := hδZ
   let : pM.IsHomLift (𝟙 cc.pt) Wiso.hom := Wvert
   let : pM.IsHomLift (cc.π.app k) (G.map δZ) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δZ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δZ
   let : pM.IsHomLift (cc.π.app k) (Wiso.hom ≫ G.map δZ) :=
     IsHomLift.comp_lift_id_left' pM cc.pt Wiso.hom (cc.π.app k) (G.map δZ)
   obtain ⟨k', t, xk', δk, γk, hδk, hγk, hcomm⟩ :=
@@ -223,12 +224,12 @@ private lemma descentObj_twoFibreProduct
   let := hδk
   let := hγk
   let ff := Dg.map t
-  let zk := Functor.pullbackFiber pZ z₁ ff
+  let zk := CategoryTheory.Functor.pullbackFiber pZ z₁ ff
   let dZ := Functor.IsPreFibered.pullbackMap z₁.property ff
   let δkZ := Functor.IsStronglyCartesian.map pZ ff dZ
     (g := cc.π.app k') (cc.w t).symm δZ
   let : pM.IsHomLift ff (G.map dZ) :=
-    Functor.isHomLift_map_of_comp_eq hG ff dZ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG ff dZ
   let : pM.IsStronglyCartesian ff (G.map dZ) :=
     hM.isStronglyCartesian_homLift _ _
   let αk := Functor.IsCartesian.map pM ff (G.map dZ) γk
@@ -240,9 +241,9 @@ private lemma descentObj_twoFibreProduct
   let : pA.IsHomLift (cc.π.app k') δk := hδk
   let : pZ.IsHomLift (cc.π.app k') δkZ := inferInstance
   let : pM.IsHomLift (cc.π.app k') (F.map δk) :=
-    Functor.isHomLift_map_of_comp_eq hF _ δk
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hF _ δk
   let : pM.IsHomLift (cc.π.app k') (G.map δkZ) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δkZ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δkZ
   let : pM.IsHomLift (cc.π.app k') (Wiso.hom ≫ G.map δkZ) :=
     IsHomLift.comp_lift_id_left' pM cc.pt Wiso.hom _ _
   have hsquare : F.map δk ≫ αk = Wiso.hom ≫ G.map δkZ := by
@@ -250,7 +251,7 @@ private lemma descentObj_twoFibreProduct
     rw [Category.assoc, show αk ≫ G.map dZ = γk from
       Functor.IsCartesian.fac pM ff (G.map dZ) γk, hcomm, Category.assoc,
       ← G.map_comp, Functor.IsStronglyCartesian.fac]
-  let Wk : TwoFibreProductOver pA pZ pM F G :=
+  let Wk : CategoryTheory.TwoFibreProductOver pA pZ pM F G :=
     { base := Dg.obj k'
       x := xk'.val
       y := zk.val
@@ -267,7 +268,7 @@ private lemma descentObj_twoFibreProduct
       ha := hδk
       hb := inferInstance
       w := hsquare }, ?_⟩
-  refine IsHomLift.of_fac' (TwoFibreProductOver.structureFunctor pA pZ pM F G)
+  refine IsHomLift.of_fac' (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G)
     (cc.π.app k') _ rfl rfl ?_
   change cc.π.app k' = eqToHom rfl ≫ cc.π.app k' ≫ eqToHom rfl
   simp
@@ -285,32 +286,32 @@ private lemma exists_merge [IsCofiltered I] {k₁ k₂ i : I}
 
 /-- The components of a morphism of the two-fibre product over `g` lie over `g`. -/
 private lemma isHomLift_fst_snd {pA : XA ⥤ C} {pM : XM ⥤ C} {pZ : XZ ⥤ C}
-    {F : XA ⥤ XM} {G : XZ ⥤ XM} {P Q : TwoFibreProductOver pA pZ pM F G} {R T : C}
+    {F : XA ⥤ XM} {G : XZ ⥤ XM} {P Q : CategoryTheory.TwoFibreProductOver pA pZ pM F G} {R T : C}
     (g : R ⟶ T) (Δ : P ⟶ Q)
-    [(TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift g Δ] :
+    [(CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift g Δ] :
     pA.IsHomLift g Δ.a ∧ pZ.IsHomLift g Δ.b :=
-  ⟨Functor.isHomLift_map_of_comp_eq TwoFibreProductOver.fst_comp_eq _ Δ,
-    Functor.isHomLift_map_of_comp_eq TwoFibreProductOver.snd_comp_eq _ Δ⟩
+  ⟨CategoryTheory.Functor.isHomLift_map_of_comp_eq CategoryTheory.TwoFibreProductOver.fst_comp_eq _ Δ,
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq CategoryTheory.TwoFibreProductOver.snd_comp_eq _ Δ⟩
 
 /-- A strongly cartesian lift of `f` in the two-fibre product, with strongly cartesian
 components, whose source lies over the source of `f`. -/
 private lemma exists_isStronglyCartesian_base {pA : XA ⥤ C} {pM : XM ⥤ C} {pZ : XZ ⥤ C}
     [pA.IsFibered] [pZ.IsFibered] {F : XA ⥤ XM} {G : XZ ⥤ XM}
-    (hF : Functor.IsFibredOneMorphism pA pM F) (hG : Functor.IsFibredOneMorphism pZ pM G)
-    (Q : TwoFibreProductOver pA pZ pM F G) {V : C} (f : V ⟶ Q.base) :
-    ∃ (P : TwoFibreProductOver pA pZ pM F G) (Φ : P ⟶ Q),
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian f Φ ∧
+    (hF : CategoryTheory.Functor.IsFibredOneMorphism pA pM F) (hG : CategoryTheory.Functor.IsFibredOneMorphism pZ pM G)
+    (Q : CategoryTheory.TwoFibreProductOver pA pZ pM F G) {V : C} (f : V ⟶ Q.base) :
+    ∃ (P : CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Φ : P ⟶ Q),
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian f Φ ∧
         pA.IsStronglyCartesian f Φ.a ∧ pZ.IsStronglyCartesian f Φ.b ∧ P.base = V := by
-  obtain ⟨P, Φ, h, ha, hb⟩ := TwoFibreProductOver.exists_isStronglyCartesian hF hG Q f
+  obtain ⟨P, Φ, h, ha, hb⟩ := CategoryTheory.TwoFibreProductOver.exists_isStronglyCartesian hF hG Q f
   have := h.toIsHomLift
   exact ⟨P, Φ, h, ha, hb, IsHomLift.domain_eq
-    (TwoFibreProductOver.structureFunctor pA pZ pM F G) f Φ⟩
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) f Φ⟩
 
 /-- In a category fibred in groupoids, an equality of composites with one
 morphism over a transition propagates to every morphism lying over a transition
 factoring through it. -/
 private lemma eq_comp_of_isHomLift' (pX : XA ⥤ C) [pX.IsFibered]
-    (hX : pX.IsFiberedInGroupoids) {V W W' : C} (g : W ⟶ V) (r : W' ⟶ W)
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) {V W W' : C} (g : W ⟶ V) (r : W' ⟶ W)
     {t xk xk' bb : XA} (dx : xk ⟶ t) (hdx : pX.IsHomLift g dx) (d : xk' ⟶ t)
     (hd : pX.IsHomLift (r ≫ g) d) {ψ ψ' : t ⟶ bb}
     (hres : dx ≫ ψ = dx ≫ ψ') : d ≫ ψ = d ≫ ψ' := by
@@ -327,14 +328,14 @@ product. -/
 private lemma descentEq_twoFibreProduct
     (pA : XA ⥤ C) (pM : XM ⥤ C) (pZ : XZ ⥤ C)
     [pA.IsFibered] [pM.IsFibered] [pZ.IsFibered]
-    (hA : pA.IsFiberedInGroupoids) (hM : pM.IsFiberedInGroupoids)
-    (hZ : pZ.IsFiberedInGroupoids)
+    (hA : (CategoryTheory.Functor.IsFiberedInGroupoids pA)) (hM : (CategoryTheory.Functor.IsFiberedInGroupoids pM))
+    (hZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (F : XA ⥤ XM) (G : XZ ⥤ XM) (hF : F ⋙ pM = pA) (hG : G ⋙ pM = pZ)
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg)
     (hAeq : DescentEq pA Dg cc) (hZeq : DescentEq pZ Dg cc) :
-    DescentEq (TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
-  have hFmor : Functor.IsFibredOneMorphism pA pM F := hM.isFibredOneMorphism hF
-  have hGmor : Functor.IsFibredOneMorphism pZ pM G := hM.isFibredOneMorphism hG
+    DescentEq (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
+  have hFmor : CategoryTheory.Functor.IsFibredOneMorphism pA pM F := hM.isFibredOneMorphism hF
+  have hGmor : CategoryTheory.Functor.IsFibredOneMorphism pZ pM G := hM.isFibredOneMorphism hG
   intro i Pi Qi X
   obtain ⟨⟨Pbase, Px, Py, Phx, Phy, Piso, Pvert⟩, hP⟩ := Pi
   change Pbase = Dg.obj i at hP
@@ -353,9 +354,9 @@ private lemma descentEq_twoFibreProduct
   obtain ⟨hΨa, hΨb⟩ := isHomLift_fst_snd (𝟙 (Dg.obj i)) Ψ
   obtain ⟨hΨ'a, hΨ'b⟩ := isHomLift_fst_snd (𝟙 (Dg.obj i)) Ψ'
   have hca : Δ.a ≫ Ψ.a = Δ.a ≫ Ψ'.a := by
-    rw [← TwoFibreProductOver.comp_a, ← TwoFibreProductOver.comp_a, hcomm]
+    rw [← CategoryTheory.TwoFibreProductOver.comp_a, ← CategoryTheory.TwoFibreProductOver.comp_a, hcomm]
   have hcb : Δ.b ≫ Ψ.b = Δ.b ≫ Ψ'.b := by
-    rw [← TwoFibreProductOver.comp_b, ← TwoFibreProductOver.comp_b, hcomm]
+    rw [← CategoryTheory.TwoFibreProductOver.comp_b, ← CategoryTheory.TwoFibreProductOver.comp_b, hcomm]
   obtain ⟨kA, sA, xkA, dxA, hdxA, hresA⟩ := hAeq i ⟨Px, Phx⟩ ⟨Qx, Qhx⟩ ⟨Xx, Xhx⟩
     Δ.a hΔa Ψ.a Ψ'.a hΨa hΨ'a hca
   obtain ⟨kZ, sZ, zkZ, dzZ, hdzZ, hresZ⟩ := hZeq i ⟨Py, Phy⟩ ⟨Qy, Qhy⟩ ⟨Xy, Xhy⟩
@@ -364,9 +365,9 @@ private lemma descentEq_twoFibreProduct
   obtain ⟨Pk, dP, hdPsc, hdPa, hdPb, hPkb⟩ :=
     exists_isStronglyCartesian_base hFmor hGmor
       (⟨Dg.obj i, Px, Py, Phx, Phy, Piso, Pvert⟩ :
-        TwoFibreProductOver pA pZ pM F G) (Dg.map (sA' ≫ sA))
+        CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Dg.map (sA' ≫ sA))
   refine ⟨k, sA' ≫ sA, ⟨Pk, hPkb⟩, dP, hdPsc.toIsHomLift, ?_⟩
-  refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
   · refine eq_comp_of_isHomLift' pA hA (Dg.map sA) (Dg.map sA') dxA hdxA dP.a
       ?_ hresA
     rw [← Dg.map_comp]
@@ -383,15 +384,15 @@ morphisms. -/
 private lemma descentHom_twoFibreProduct
     (pA : XA ⥤ C) (pM : XM ⥤ C) (pZ : XZ ⥤ C)
     [pA.IsFibered] [pM.IsFibered] [pZ.IsFibered]
-    (hA : pA.IsFiberedInGroupoids) (hM : pM.IsFiberedInGroupoids)
-    (hZ : pZ.IsFiberedInGroupoids)
+    (hA : (CategoryTheory.Functor.IsFiberedInGroupoids pA)) (hM : (CategoryTheory.Functor.IsFiberedInGroupoids pM))
+    (hZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (F : XA ⥤ XM) (G : XZ ⥤ XM) (hF : F ⋙ pM = pA) (hG : G ⋙ pM = pZ)
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg)
     (hAhom : DescentHom pA Dg cc) (hZhom : DescentHom pZ Dg cc)
     (hMeq : DescentEq pM Dg cc) :
-    DescentHom (TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
-  have hFmor : Functor.IsFibredOneMorphism pA pM F := hM.isFibredOneMorphism hF
-  have hGmor : Functor.IsFibredOneMorphism pZ pM G := hM.isFibredOneMorphism hG
+    DescentHom (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) Dg cc := by
+  have hFmor : CategoryTheory.Functor.IsFibredOneMorphism pA pM F := hM.isFibredOneMorphism hF
+  have hGmor : CategoryTheory.Functor.IsFibredOneMorphism pZ pM G := hM.isFibredOneMorphism hG
   intro i Pi Qi X Y
   obtain ⟨⟨Pbase, Px, Py, Phx, Phy, Piso, Pvert⟩, hP⟩ := Pi
   change Pbase = Dg.obj i at hP
@@ -420,11 +421,11 @@ private lemma descentHom_twoFibreProduct
   obtain ⟨Pk, dP, hdPsc, hdPa, hdPb, hPkb⟩ :=
     exists_isStronglyCartesian_base hFmor hGmor
       (⟨Dg.obj i, Px, Py, Phx, Phy, Piso, Pvert⟩ :
-        TwoFibreProductOver pA pZ pM F G) (Dg.map (tA ≫ sA))
+        CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Dg.map (tA ≫ sA))
   obtain ⟨Qk, dQ, hdQsc, hdQa, hdQb, hQkb⟩ :=
     exists_isStronglyCartesian_base hFmor hGmor
       (⟨Dg.obj i, Qx, Qy, Qhx, Qhy, Qiso, Qvert⟩ :
-        TwoFibreProductOver pA pZ pM F G) (Dg.map (tA ≫ sA))
+        CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Dg.map (tA ≫ sA))
   obtain ⟨PKb, PKx, PKy, PKhx, PKhy, PKiso, PKvert⟩ := Pk
   subst hPkb
   obtain ⟨QKb, QKx, QKy, QKhx, QKhy, QKiso, QKvert⟩ := Qk
@@ -483,30 +484,30 @@ private lemma descentHom_twoFibreProduct
   have hΨbfac : Ψb ≫ dQ.b = χb ≫ ψZ ≫ dyZ :=
     Functor.IsStronglyCartesian.fac pZ (Dg.map (tA ≫ sA)) dQ.b _ _
   -- the factorisations of the given data through the merged stage
-  let : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
       (𝟙 cc.pt ≫ cc.π.app i) (Φ ≫ Ε) := inferInstance
-  let : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
       (cc.π.app i) (Φ ≫ Ε) := by
     simpa using
-      (inferInstance : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+      (inferInstance : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
         (𝟙 cc.pt ≫ cc.π.app i) (Φ ≫ Ε))
   let := hdPsc
   let := hdQsc
   set Δk := Functor.IsStronglyCartesian.map
-    (TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA)) dP
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA)) dP
     (g := cc.π.app k₀) (cc.w (tA ≫ sA)).symm Δ with hΔkdef
   have hΔkfac : Δk ≫ dP = Δ :=
     Functor.IsStronglyCartesian.fac
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA))
       dP _ Δ
   set Θ := Functor.IsStronglyCartesian.map
-    (TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA)) dQ
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA)) dQ
     (g := cc.π.app k₀) (cc.w (tA ≫ sA)).symm (Φ ≫ Ε) with hΘdef
   have hΘfac : Θ ≫ dQ = Φ ≫ Ε :=
     Functor.IsStronglyCartesian.fac
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) (Dg.map (tA ≫ sA))
       dQ _ (Φ ≫ Ε)
-  have hΔklift : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+  have hΔklift : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
       (cc.π.app k₀) Δk := by
     rw [hΔkdef]
     infer_instance
@@ -522,24 +523,24 @@ private lemma descentHom_twoFibreProduct
       exact inferInstance
     refine Functor.IsStronglyCartesian.ext pA (Dg.map sA) dxA (cc.π.app kA) ?_
     rw [Category.assoc, hχafac, eA1]
-    exact congrArg TwoFibreProductOver.Hom.a hΔkfac
+    exact congrArg CategoryTheory.TwoFibreProductOver.Hom.a hΔkfac
   have hΔkχb : Δk.b ≫ χb = δkZ := by
     let : pZ.IsHomLift (cc.π.app kZ) (Δk.b ≫ χb) := by
       rw [← cc.w tZ]
       exact inferInstance
     refine Functor.IsStronglyCartesian.ext pZ (Dg.map sZ) dxZ (cc.π.app kZ) ?_
     rw [Category.assoc, hχbfac, eZ1]
-    exact congrArg TwoFibreProductOver.Hom.b hΔkfac
+    exact congrArg CategoryTheory.TwoFibreProductOver.Hom.b hΔkfac
   have hΔkΨa : Δk.a ≫ Ψa = Θ.a := by
     refine Functor.IsStronglyCartesian.ext pA (Dg.map (tA ≫ sA)) dQ.a
       (cc.π.app k₀) ?_
     rw [Category.assoc, hΨafac, ← Category.assoc, hΔkχa, eA2]
-    exact (congrArg TwoFibreProductOver.Hom.a hΘfac).symm
+    exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.a hΘfac).symm
   have hΔkΨb : Δk.b ≫ Ψb = Θ.b := by
     refine Functor.IsStronglyCartesian.ext pZ (Dg.map (tA ≫ sA)) dQ.b
       (cc.π.app k₀) ?_
     rw [Category.assoc, hΨbfac, ← Category.assoc, hΔkχb, eZ2]
-    exact (congrArg TwoFibreProductOver.Hom.b hΘfac).symm
+    exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.b hΘfac).symm
   -- the comparison square holds after one more stage, by equality descent
   let : pA.IsHomLift (𝟙 (Dg.obj k₀)) Ψa := by rw [hΨadef]; infer_instance
   let : pZ.IsHomLift (𝟙 (Dg.obj k₀)) Ψb := by rw [hΨbdef]; infer_instance
@@ -563,11 +564,11 @@ private lemma descentHom_twoFibreProduct
   obtain ⟨Pk₁, ρ, hρsc, hρa, hρb, hPk₁b⟩ :=
     exists_isStronglyCartesian_base hFmor hGmor
       (⟨Dg.obj k₀, PKx, PKy, PKhx, PKhy, PKiso, PKvert⟩ :
-        TwoFibreProductOver pA pZ pM F G) (Dg.map r)
+        CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Dg.map r)
   obtain ⟨Qk₁, σ, hσsc, hσa, hσb, hQk₁b⟩ :=
     exists_isStronglyCartesian_base hFmor hGmor
       (⟨Dg.obj k₀, QKx, QKy, QKhx, QKhy, QKiso, QKvert⟩ :
-        TwoFibreProductOver pA pZ pM F G) (Dg.map r)
+        CategoryTheory.TwoFibreProductOver pA pZ pM F G) (Dg.map r)
   let := hρsc
   let := hσsc
   let := hρa
@@ -616,33 +617,33 @@ private lemma descentHom_twoFibreProduct
         ← Category.assoc, ← ρ.w, Category.assoc]
     rw [hL, hR]
     exact hdmres
-  set Ψ' := TwoFibreProductOver.Hom.mk' Ψ'a Ψ'b (by
+  set Ψ' := CategoryTheory.TwoFibreProductOver.Hom.mk' Ψ'a Ψ'b (by
     rw [IsHomLift.fac' pA (𝟙 (Dg.obj k₁)) Ψ'a,
       IsHomLift.fac' pZ (𝟙 (Dg.obj k₁)) Ψ'b]
     simp) hsq1 with hΨ'def
-  have hΨ'lift : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+  have hΨ'lift : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
       (𝟙 (Dg.obj k₁)) Ψ' := by
     refine IsHomLift.of_fac'
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G) (𝟙 (Dg.obj k₁)) Ψ'
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G) (𝟙 (Dg.obj k₁)) Ψ'
       hPk₁b hQk₁b ?_
     change Ψ'.hbase = eqToHom hPk₁b ≫ 𝟙 (Dg.obj k₁) ≫ eqToHom hQk₁b.symm
-    rw [hΨ'def, TwoFibreProductOver.Hom.mk'_hbase,
+    rw [hΨ'def, CategoryTheory.TwoFibreProductOver.Hom.mk'_hbase,
       IsHomLift.fac' pA (𝟙 (Dg.obj k₁)) Ψ'a]
     simp
   -- the final factorisation
   have hrs : Dg.map (r ≫ tA ≫ sA) = Dg.map r ≫ Dg.map (tA ≫ sA) :=
     Dg.map_comp r (tA ≫ sA)
-  let : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
       (Dg.map r ≫ Dg.map (tA ≫ sA)) (ρ ≫ dP) := inferInstance
   set Δk' := Functor.IsStronglyCartesian.map
-    (TwoFibreProductOver.structureFunctor pA pZ pM F G)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G)
     (Dg.map r ≫ Dg.map (tA ≫ sA)) (ρ ≫ dP) (g := cc.π.app k₁)
     (by rw [← hrs, cc.w (r ≫ tA ≫ sA)]) Δ with hΔk'def
   have hΔk'fac : Δk' ≫ ρ ≫ dP = Δ :=
     Functor.IsStronglyCartesian.fac
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G)
       (Dg.map r ≫ Dg.map (tA ≫ sA)) (ρ ≫ dP) _ Δ
-  have hΔk'lift : (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
+  have hΔk'lift : (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsHomLift
       (cc.π.app k₁) Δk' := by rw [hΔk'def]; infer_instance
   let := hΔk'lift
   obtain ⟨hΔk'a, hΔk'b⟩ := isHomLift_fst_snd (cc.π.app k₁) Δk'
@@ -657,8 +658,8 @@ private lemma descentHom_twoFibreProduct
       (cc.π.app k₀) ?_
     rw [Category.assoc]
     have h1 : Δk'.a ≫ ρ.a ≫ dP.a = Δ.a :=
-      congrArg TwoFibreProductOver.Hom.a hΔk'fac
-    have h2 : Δk.a ≫ dP.a = Δ.a := congrArg TwoFibreProductOver.Hom.a hΔkfac
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.a hΔk'fac
+    have h2 : Δk.a ≫ dP.a = Δ.a := congrArg CategoryTheory.TwoFibreProductOver.Hom.a hΔkfac
     rw [h1, h2]
   have hΔk'ρb : Δk'.b ≫ ρ.b = Δk.b := by
     let : pZ.IsHomLift (cc.π.app k₀) (Δk'.b ≫ ρ.b) := by
@@ -668,28 +669,28 @@ private lemma descentHom_twoFibreProduct
       (cc.π.app k₀) ?_
     rw [Category.assoc]
     have h1 : Δk'.b ≫ ρ.b ≫ dP.b = Δ.b :=
-      congrArg TwoFibreProductOver.Hom.b hΔk'fac
-    have h2 : Δk.b ≫ dP.b = Δ.b := congrArg TwoFibreProductOver.Hom.b hΔkfac
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.b hΔk'fac
+    have h2 : Δk.b ≫ dP.b = Δ.b := congrArg CategoryTheory.TwoFibreProductOver.Hom.b hΔkfac
     rw [h1, h2]
   refine ⟨k₁, r ≫ tA ≫ sA, ⟨Pk₁, hPk₁b⟩, ⟨Qk₁, hQk₁b⟩, ρ ≫ dP, σ ≫ dQ, Δk',
     Ψ', ?_, ?_, hΔk'lift, hΨ'lift, hΔk'fac, ?_⟩
   · rw [hrs]
     exact (inferInstance :
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
         (Dg.map r ≫ Dg.map (tA ≫ sA)) (ρ ≫ dP)).toIsHomLift
   · rw [hrs]
     exact (inferInstance :
-      (TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pA pZ pM F G).IsStronglyCartesian
         (Dg.map r ≫ Dg.map (tA ≫ sA)) (σ ≫ dQ)).toIsHomLift
-  · refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  · refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · change Δk'.a ≫ Ψ'a ≫ σ.a ≫ dQ.a = Φ.a ≫ Ε.a
       rw [← Category.assoc Ψ'a σ.a, hΨ'afac, ← Category.assoc,
         ← Category.assoc, hΔk'ρa, hΔkΨa]
-      exact congrArg TwoFibreProductOver.Hom.a hΘfac
+      exact congrArg CategoryTheory.TwoFibreProductOver.Hom.a hΘfac
     · change Δk'.b ≫ Ψ'b ≫ σ.b ≫ dQ.b = Φ.b ≫ Ε.b
       rw [← Category.assoc Ψ'b σ.b, hΨ'bfac, ← Category.assoc,
         ← Category.assoc, hΔk'ρb, hΔkΨb]
-      exact congrArg TwoFibreProductOver.Hom.b hΘfac
+      exact congrArg CategoryTheory.TwoFibreProductOver.Hom.b hΘfac
 
 end TwoFibreDescent
 
@@ -704,7 +705,7 @@ section Main
 attribute [local implicit_reducible] Bicategory.InducedBicategory
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (pf : 𝒳 ⟶ 𝒴) (qf : 𝒵 ⟶ 𝒴)
 
 /-- **Stacks 07XM, part (2).** If `𝒳`, `𝒴` and `𝒵` are limit preserving categories fibred in
@@ -728,10 +729,10 @@ theorem isLimitPreserving_twoFibreProduct
   let := hXc
   let := hYc
   let := hZc
-  let Fp := CatFiberedInGroupoids.homFunctor pf
-  let Gq := CatFiberedInGroupoids.homFunctor qf
-  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p pf
-  have hGcomp : Gq ⋙ 𝒴.val.p = 𝒵.val.p := CatFiberedInGroupoids.homFunctor_comp_p qf
+  let Fp := CategoryTheory.CatFiberedInGroupoids.homFunctor pf
+  let Gq := CategoryTheory.CatFiberedInGroupoids.homFunctor qf
+  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pf
+  have hGcomp : Gq ⋙ 𝒴.val.p = 𝒵.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p qf
   have hAobj : Deformation.Artin.DescentObj 𝒳.val.p
       (D ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
@@ -760,31 +761,31 @@ theorem isLimitPreserving_twoFibreProduct
       (D ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
     Deformation.Artin.descentEq_of_faithful 𝒴.val.p 𝒴.isFiberedInGroupoids _ _
-  have hP : Functor.IsFiberedInGroupoids
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq) :=
-    TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq
+  have hP : CategoryTheory.Functor.IsFiberedInGroupoids
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq
       𝒳.isFiberedInGroupoids 𝒵.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hFcomp hGcomp
   have hfibT : Functor.IsFibered
       (BigFppfOver.twoFibreProduct.{u, u, u + 1} B S hS 𝒳 𝒴 𝒵 pf qf).val.p :=
     (BigFppfOver.twoFibreProduct.{u, u, u + 1} B S hS 𝒳 𝒴 𝒵
       pf qf).isFiberedInGroupoids.isFibered
   have hfibP : Functor.IsFibered
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq) := hP.isFibered
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq) := hP.isFibered
   have hPobj : Deformation.Artin.DescentObj
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
       (D ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
     Deformation.Artin.descentObj_twoFibreProduct 𝒳.val.p 𝒴.val.p 𝒵.val.p
       𝒴.isFiberedInGroupoids Fp Gq hFcomp hGcomp _ _ hAobj hZobj
   have hPhom : Deformation.Artin.DescentHom
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
       (D ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
     Deformation.Artin.descentHom_twoFibreProduct 𝒳.val.p 𝒴.val.p 𝒵.val.p
       𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids 𝒵.isFiberedInGroupoids
       Fp Gq hFcomp hGcomp _ _ hAhom hZhom hMeq
   have hPeq : Deformation.Artin.DescentEq
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq)
       (D ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
     Deformation.Artin.descentEq_twoFibreProduct 𝒳.val.p 𝒴.val.p 𝒵.val.p
@@ -799,3 +800,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -33,18 +33,20 @@ to the flat-fppf site is a left adjoint, so a colimit of parasitic modules is pa
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **A monomorphism of quasi-coherent modules is injective over flat objects.** -/
@@ -168,9 +170,9 @@ def isColimit_of_mono_of_forall_mem_range (hsm : AlgebraicStacks.IsSmooth B S hS
   have : HasLimitsOfShape WalkingParallelPair (J ⥤ Stack.fppfModules B S hS 𝒳) :=
     functorCategoryHasLimitsOfShape
   have hK : IsZero (R.obj (kernel (hc'.desc (Cocone.mk _ α')))) := by
-    refine IsZero.of_iso ?_ (R.mapIso (kernelDescIsoColimitKernel hc' α'))
+    refine IsZero.of_iso ?_ (R.mapIso (CategoryTheory.Limits.kernelDescIsoColimitKernel hc' α'))
     refine IsZero.of_iso ?_ (preservesColimitIso R (kernel α'))
-    refine isZero_colimit_of_forall_isZero fun j => ?_
+    refine CategoryTheory.Limits.isZero_colimit_of_forall_isZero fun j => ?_
     have : PreservesLimitsOfShape WalkingParallelPair
         ((evaluation J (Stack.fppfModules B S hS 𝒳)).obj j) :=
       evaluation_preservesLimitsOfShape j
@@ -196,3 +198,4 @@ def isColimit_of_mono_of_forall_mem_range (hsm : AlgebraicStacks.IsSmooth B S hS
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

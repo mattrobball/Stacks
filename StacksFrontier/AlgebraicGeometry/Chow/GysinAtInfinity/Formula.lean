@@ -153,7 +153,7 @@ abbrev testInfinityDivisor :=
 
 /-- The identification of the zero scheme `Z(b^* 1_{D_∞})` on `W ×_X T` with `W_∞ ×_X T`. -/
 def testInfinityIso :
-    (testInfinityDivisor C f b g).subscheme ⟶ pullback (modificationProjectionAtInfinity f b) g :=
+    (testInfinityDivisor C f b g).subscheme ⟶ Limits.pullback (modificationProjectionAtInfinity f b) g :=
   (gysinDivisorBaseChangeIso (infinityModule f b) (infinitySectionOnW f b)
       (pullback.fst (modificationProjection f b) g)).hom ≫
     (pullbackRightPullbackFstIso (modificationProjection f b) g

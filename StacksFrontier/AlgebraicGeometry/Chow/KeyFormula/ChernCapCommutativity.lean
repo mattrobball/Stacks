@@ -62,7 +62,7 @@ namespace Stacks.Chow
 open Stacks.Divisors
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X]
+  [AlgebraicGeometry.IsIntegral X]
 
 /-- The divisor cycle `div_L(s)` of Stacks 02SJ (1), on a scheme of delta-dimension `n`, read in
 degree `(n - 2) + 1`, is the divisor cycle of the generic value of `s` on the same scheme read as

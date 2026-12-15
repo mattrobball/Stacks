@@ -31,35 +31,38 @@ here.
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reflexive hull `F^∨∨` of a coherent module on an integral locally Noetherian scheme is
 reflexive: it is the dual of the coherent module `F^∨`, and duals of coherent modules are
 reflexive. -/
 @[stacks 0EBH "hull"]
-theorem isReflexive_reflexiveHull (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] : IsReflexive (reflexiveHull F) := by
-  have h1 : _root_.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
-  have h2 : _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) :=
+theorem isReflexive_reflexiveHull (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] : IsReflexive (reflexiveHull F) := by
+  have h1 : Root.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
+  have h2 : Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) :=
     isCoherent_dualSheaf (dualSheaf F)
-  have h3 : _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf (dualSheaf F))) :=
+  have h3 : Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf (dualSheaf F))) :=
     isCoherent_dualSheaf (dualSheaf (dualSheaf F))
-  have : (dualSheaf F).IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-  have : (dualSheaf F).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
+  have : (dualSheaf F).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : (dualSheaf F).IsFinitePresentation := isFinitePresentation_of_isCoherent _
   have : (dualSheaf (dualSheaf F)).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
+    isFinitePresentation_of_isCoherent _
   have : (dualSheaf (dualSheaf (dualSheaf F))).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
+    isFinitePresentation_of_isCoherent _
   exact isReflexive_dualSheaf_of_isFinitePresentation X (dualSheaf F)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,6 +45,7 @@ the index type may live in any universe, which a `ℤ`-indexed decomposition of 
 * [Stacks Project, Tag 047D](https://stacks.math.columbia.edu/tag/047D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,12 +53,13 @@ open CategoryTheory
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **One member of a disjoint open cover by immersions has closed range.** The complement of the
 range of `j d₀` is the union of the ranges of the `j d` for `d ≠ d₀`, each of which is open. -/
-theorem isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ {σ : Type v} {Y : Scheme.{u}}
-    {g : σ → Scheme.{u}} (j : ∀ d, g d ⟶ Y) [∀ d, IsOpenImmersion (j d)]
-    (hdisj : Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
+theorem isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ {σ : Type v} {Y : AlgebraicGeometry.Scheme.{u}}
+    {g : σ → AlgebraicGeometry.Scheme.{u}} (j : ∀ d, g d ⟶ Y) [∀ d, AlgebraicGeometry.IsOpenImmersion (j d)]
+    (hdisj : _root_.Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
     (hcover : ⋃ d, Set.range (j d).base = Set.univ) (d₀ : σ) :
     IsClosed (Set.range (j d₀).base) := by
   rw [← isOpen_compl_iff]
@@ -75,15 +77,15 @@ theorem isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ {σ : Type v}
 
 namespace OpenSubgroupScheme
 
-variable {S : Scheme.{u}} {G : Grp (Over S)}
+variable {S : AlgebraicGeometry.Scheme.{u}} {G : Grp (Over S)}
 
 /-- **An open subgroup scheme whose image is closed is a closed immersion.** An open immersion is
 an immersion, and an immersion with closed image is a closed immersion. -/
 theorem isClosedImmersion_of_isClosed_range (H : OpenSubgroupScheme G)
     (h : IsClosed (Set.range H.ι.hom.hom.left.base)) :
-    IsClosedImmersion H.ι.hom.hom.left :=
+    AlgebraicGeometry.IsClosedImmersion H.ι.hom.hom.left :=
   have := H.isOpenImmersion
-  IsClosedImmersion.of_isPreimmersion _ h
+  AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ h
 
 /-- **An open subgroup scheme whose image is closed is a closed subgroup scheme**, on the same
 carrier and with the same inclusion: only the property of the inclusion changes. -/
@@ -100,12 +102,12 @@ the Picard scheme of a smooth projective curve, its degree components). An open 
 of `G` whose image is the degree-zero member of that family has closed image, so the inclusion
 `H ⟶ G` is a closed immersion as well as an open one. -/
 theorem isClosedImmersion_of_degreeDecomposition {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {P : ℤ → Scheme.{u}}
-    (j : ∀ d : ℤ, P d ⟶ G.X.left) [∀ d, IsOpenImmersion (j d)]
-    (hdisj : Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {P : ℤ → AlgebraicGeometry.Scheme.{u}}
+    (j : ∀ d : ℤ, P d ⟶ G.X.left) [∀ d, AlgebraicGeometry.IsOpenImmersion (j d)]
+    (hdisj : _root_.Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
     (hcover : ⋃ d, Set.range (j d).base = Set.univ)
     (hH : Set.range H.ι.hom.hom.left.base = Set.range (j 0).base) :
-    IsClosedImmersion H.ι.hom.hom.left :=
+    AlgebraicGeometry.IsClosedImmersion H.ι.hom.hom.left :=
   H.isClosedImmersion_of_isClosed_range
     (hH ▸ isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ j hdisj hcover 0)
 
@@ -113,9 +115,9 @@ theorem isClosedImmersion_of_degreeDecomposition {k : Type u} [Field k]
 Together with the given `OpenSubgroupScheme` this exhibits the degree-zero component of the Picard
 scheme of a curve as an open *and closed* subgroup scheme, on one carrier and one inclusion. -/
 noncomputable def toClosedSubgroupSchemeOfDegreeDecomposition {k : Type u} [Field k]
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G) {P : ℤ → Scheme.{u}}
-    (j : ∀ d : ℤ, P d ⟶ G.X.left) [∀ d, IsOpenImmersion (j d)]
-    (hdisj : Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G) {P : ℤ → AlgebraicGeometry.Scheme.{u}}
+    (j : ∀ d : ℤ, P d ⟶ G.X.left) [∀ d, AlgebraicGeometry.IsOpenImmersion (j d)]
+    (hdisj : _root_.Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
     (hcover : ⋃ d, Set.range (j d).base = Set.univ)
     (hH : Set.range H.ι.hom.hom.left.base = Set.range (j 0).base) :
     ClosedSubgroupScheme G :=
@@ -127,3 +129,4 @@ end OpenSubgroupScheme
 end AlgebraicGeometry
 
 end
+end Stacks

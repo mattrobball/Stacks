@@ -46,6 +46,7 @@ Stacks 01PV.
 * [Stacks Project, Tag 01PV](https://stacks.math.columbia.edu/tag/01PV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -70,8 +72,8 @@ inclusion of the open subspace cut out by `W` is an affine morphism (Stacks 03WG
 theorem isAffineHom_ι_openSubspaceOfPoints (X : AlgebraicSpaces B S hS)
     (W : Set (points B S hS X.obj)) (hW : IsOpen W)
     (h : ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ X.obj), IsEtale B S hS g →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-        ∃ O : ((BigFppfOver.toScheme B S hS).obj V).Opens, IsAffineOpen O ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+        ∃ O : ((BigFppfOver.toScheme B S hS).obj V).Opens, AlgebraicGeometry.IsAffineOpen O ∧
           ∀ t, t ∈ O ↔
             pointsMap B S hS (yoneda.obj V) g ((pointsEquivScheme B S hS V).symm t) ∈ W) :
     IsAffineHom B S hS (openSubspaceOfPoints B S hS X.obj W).ι := by
@@ -80,18 +82,18 @@ theorem isAffineHom_ι_openSubspaceOfPoints (X : AlgebraicSpaces B S hS)
   refine ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (openSubspaceOfPoints B S hS X.obj W).ι
     hsrc X.property).out 3 2).mp ?_
   intro V g hg
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
   obtain ⟨O, haff, hO⟩ := h _ g hg hVaff
   -- The open subscheme of `V` cut out by `O`, as an object of the site.
   obtain ⟨b, i, hiopen, hirange, hiuniv⟩ := exists_restrict_bigFppfOver
     ((BigAffineFppf.inclusion B S hS).obj V) O
   have _ := hiopen
-  have _ : IsAffine O.toScheme := haff
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj b) :=
-    IsAffine.of_isIso (IsOpenImmersion.isoOfRangeEq
+  have _ : AlgebraicGeometry.IsAffine O.toScheme := haff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj b) :=
+    AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq
       ((BigFppfOver.toScheme B S hS).map i) O.ι
-      (hirange.trans (Scheme.Opens.range_ι _).symm)).hom
+      (hirange.trans (AlgebraicGeometry.Scheme.Opens.range_ι _).symm)).hom
   -- The range of the inclusion is the base change of the open subspace.
   have hrange : Subfunctor.range (yoneda.map i) =
       (openSubspaceOfPoints B S hS X.obj W).preimage g := by
@@ -113,10 +115,10 @@ theorem isAffineHom_ι_openSubspaceOfPoints (X : AlgebraicSpaces B S hS)
     rw [hrange] at h1
     rw [h2]
     exact h1
-  refine ⟨⟨b, ‹IsAffine ((BigFppfOver.toScheme B S hS).obj b)›⟩,
+  refine ⟨⟨b, ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj b)›⟩,
     yonedaEquiv.symm (⟨_, hmem⟩ : (openSubspaceOfPoints B S hS X.obj W).toFunctor.obj (op b)), i,
     ?_⟩
-  have hsq := Subfunctor.isPullback_yoneda_of_forall_exists
+  have hsq := CategoryTheory.Subfunctor.isPullback_yoneda_of_forall_exists
     (openSubspaceOfPoints B S hS X.obj W) i (yonedaEquiv g) (⟨_, hmem⟩) rfl
     (fun T t ht => by
       change t ∈ (Subfunctor.range (yoneda.map i)).obj (op T)
@@ -184,7 +186,7 @@ theorem isAffineHom_ι_generatingSubspace (X : AlgebraicSpaces B S hS)
   refine ⟨⊤ ⊓ Stacks.NonvanishingOpen.nonvanishingOpen T (idChartRestriction B S hS V M')
       (Stacks.NonvanishingSpelling.sectionsEquiv T _ (idChartSection B S hS V M' s')),
     Stacks.NonvanishingAffineIntersection.isAffineOpen_inf_nonvanishingOpen _ _
-      (isAffineOpen_top T), fun t => ?_⟩
+      (AlgebraicGeometry.isAffineOpen_top T), fun t => ?_⟩
   have hK := mem_sectionGeneratingLocus_iff_mem_nonvanishingLocus B S hS V M' hM' s' t
   have hP := congrArg (fun A => (pointsEquivScheme B S hS V).symm t ∈ A)
     (sectionGeneratingLocus_modulePullback B S hS g' hg M s)
@@ -198,3 +200,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

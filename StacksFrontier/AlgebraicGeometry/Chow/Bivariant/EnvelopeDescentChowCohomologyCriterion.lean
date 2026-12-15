@@ -160,7 +160,7 @@ theorem chowCohomologyRestriction_eq_iff_bivariantRestriction_eq
 operates on a test scheme `t : T ⟶ Y ×_X Y` as `d` does on `t ≫ pr₁`. -/
 theorem isoCap_envelopeDescentRes₁_chowCohomologyDescentClass_heq [IsProper g]
     (d : chowCohomologyComponent C G (g ≫ sX) p) {T : Scheme.{u}}
-    (t : T ⟶ pullback g g) [LocallyOfFiniteType t] (k : ℤ)
+    (t : T ⟶ Limits.pullback g g) [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (pullback.fst g g ≫ (g ≫ sX))) k)
     (α' : chowGroup C ((t ≫ pullback.fst g g) ≫ (g ≫ sX)) k) (hα : α ≍ α') :
     (envelopeDescentRes₁ C G sX sX (𝟙 X) (Category.id_comp sX) g p hgys
@@ -178,7 +178,7 @@ theorem isoCap_envelopeDescentRes₁_chowCohomologyDescentClass_heq [IsProper g]
 operates on a test scheme `t : T ⟶ Y ×_X Y` as `d` does on `t ≫ pr₂`. -/
 theorem isoCap_envelopeDescentRes₂_chowCohomologyDescentClass_heq [IsProper g]
     (d : chowCohomologyComponent C G (g ≫ sX) p) {T : Scheme.{u}}
-    (t : T ⟶ pullback g g) [LocallyOfFiniteType t] (k : ℤ)
+    (t : T ⟶ Limits.pullback g g) [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (pullback.fst g g ≫ (g ≫ sX))) k)
     (α' : chowGroup C ((t ≫ pullback.snd g g) ≫ (g ≫ sX)) k) (hα : α ≍ α') :
     (envelopeDescentRes₂ C G sX sX (𝟙 X) (Category.id_comp sX) g p hgys
@@ -205,9 +205,9 @@ whose restriction along `g` is `d`. This is Stacks 0GUC for the identity of `X`,
 `Stacks.Chow.existsUnique_bivariantRestriction_eq_of_naturality`, read on Chow cohomology. -/
 theorem existsUnique_chowCohomologyRestriction_eq_of_naturality
     (hgysP : G.IsNaturalUnderProperPushforward)
-    (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : IsEnvelope g)
+    (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : AlgebraicGeometry.IsEnvelope g)
     (d : chowCohomologyComponent C G (g ≫ sX) p)
-    (hd : ∀ {T : Scheme.{u}} (t : T ⟶ pullback g g) [LocallyOfFiniteType t] (k : ℤ)
+    (hd : ∀ {T : Scheme.{u}} (t : T ⟶ Limits.pullback g g) [LocallyOfFiniteType t] (k : ℤ)
       (α : chowGroup C ((t ≫ pullback.fst g g) ≫ (g ≫ sX)) k)
       (β : chowGroup C ((t ≫ pullback.snd g g) ≫ (g ≫ sX)) k), α ≍ β →
         d.idRule C (g ≫ sX) G (t ≫ pullback.fst g g) k α ≍
@@ -250,10 +250,10 @@ through the transport along the equality of the two presentations `a ≫ (g ≫ 
 `res(c) = d`. -/
 theorem existsUnique_chowCohomologyRestriction_eq_of_restriction_eq
     (hgysP : G.IsNaturalUnderProperPushforward)
-    (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : IsEnvelope g)
+    (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : AlgebraicGeometry.IsEnvelope g)
     (d : chowCohomologyComponent C G (g ≫ sX) p)
     (hd : chowCohomologyRestriction C G (g ≫ sX) (pullback.fst g g) p hgys d =
-      bivariantClassCongrBase C G (𝟙 (pullback g g))
+      bivariantClassCongrBase C G (𝟙 (Limits.pullback g g))
         (selfPullbackSnd_comp_structureMorphism_eq C sX g)
         (selfPullbackSnd_comp_structureMorphism_eq C sX g) (hv := Category.id_comp _)
         (hv' := Category.id_comp _) p

@@ -80,7 +80,7 @@ The object is ascribed to the spelling of the category of modules of `X` that th
 structure `Stacks.SheafOfModules.monoidalCategory` is indexed by; instance search does not find
 the monoidal structure at the `X.Modules` spelling. -/
 def divisorSheafHasInverse :
-    MonoidalCategory.HasInverse
+    CategoryTheory.MonoidalCategory.HasInverse
       (C := SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         X.presheaf (structureSheafRing X.toRingedSpace).property))
       (divisorSheaf D) :=
@@ -104,7 +104,7 @@ theorem hom_normalQuotient_divisorSheaf_eq_zero
     (w : (normalShortComplex D).X₃ ⟶ divisorSheaf D) : w = 0 := by
   have : Epi (normalShortComplex D).g := (normalShortComplex_shortExact D).epi_g
   have hk : (normalShortComplex D).g ≫ w = 0 := by
-    refine MonoidalCategory.eq_zero_of_mono_unit_comp_eq_zero (divisorSheafHasInverse D)
+    refine CategoryTheory.MonoidalCategory.eq_zero_of_mono_unit_comp_eq_zero (divisorSheafHasInverse D)
       (f := (normalShortComplex D).f) (normalShortComplex_shortExact D).mono_f ?_
     exact ((Category.assoc (normalShortComplex D).f (normalShortComplex D).g w).symm.trans
       (congrArg (fun t => t ≫ w) (normalShortComplex D).zero)).trans zero_comp

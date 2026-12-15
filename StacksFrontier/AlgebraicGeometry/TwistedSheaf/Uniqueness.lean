@@ -50,18 +50,20 @@ those satisfying both — the disjunction is carried along, not used.
 * [Stacks Project, Tag 0BEJ](https://stacks.math.columbia.edu/tag/0BEJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ}
   (L : Fin r → X.Modules)
   [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-  (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
+  (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
 
 /-- **The polynomial of [Stacks, Tag 0BEM] is unique.** Two rational polynomials in `r`
 variables whose values at every integer point are the Euler characteristics of the
@@ -103,3 +105,4 @@ theorem existsUnique_eulerPolynomial_twistedSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

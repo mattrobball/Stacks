@@ -49,19 +49,21 @@ Mathlib's `LocallyFinite.point_finite` and needs no restatement.
 * [Stacks Project, Tag 03K2](https://stacks.math.columbia.edu/tag/03K2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -87,7 +89,7 @@ in the specialization order is the codimension (Stacks 02I3) of the closure of i
 theorem coheight_eq_codimension_chartSchemeToPoints (W : SmallEtale B S hS X)
     (q : chartScheme W) :
     Order.coheight q = codimension (closureSingleton (chartSchemeToPoints B S hS X W q)) := by
-  have h1 := ringKrullDim_stalk_eq_coheight q
+  have h1 := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight q
   have h2 := localRingDimension_eq_of_chartPoint B S hS hX
     ((SmallEtale.toOver B S hS X).obj W) W.obj.hom W.property q _
     (chartPoint_chartSchemeToPoints B S hS ⟨X, hX⟩ W q)
@@ -160,3 +162,4 @@ theorem exists_heightOnePrime_of_mem_support (W : SmallEtale B S hS X) (u : char
 end AlgebraicGeometry.Space
 
 end
+end Stacks

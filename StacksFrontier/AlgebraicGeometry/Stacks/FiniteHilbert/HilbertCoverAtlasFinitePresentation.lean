@@ -54,15 +54,17 @@ is not part of that statement.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u}) (d : ℕ) [NeZero d]
+variable (S : AlgebraicGeometry.Scheme.{u}) (d : ℕ) [NeZero d]
 
 /-- **The spectrum of the ring of global sections of the scheme of structure constants is locally
 of finite presentation over the terminal scheme.** It is isomorphic to the scheme of structure
@@ -70,14 +72,14 @@ constants, which is locally of finite presentation over the integers by
 `AlgebraicGeometry.scheme_locallyOfFinitePresentation`, and both morphisms to the terminal scheme
 are the unique one. -/
 theorem locallyOfFinitePresentation_structureConstantsSpec :
-    LocallyOfFinitePresentation (specULiftZIsTerminal.from (structureConstantsSpec.{u} d)) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d)) := by
   have := scheme_locallyOfFinitePresentation.{u} d
-  have : LocallyOfFinitePresentation (FiniteFreeAlgebra.scheme.{u} d).isoSpec.inv :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (FiniteFreeAlgebra.scheme.{u} d).isoSpec.inv :=
     inferInstance
-  have he : specULiftZIsTerminal.from (structureConstantsSpec.{u} d) =
+  have he : AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d) =
       (FiniteFreeAlgebra.scheme.{u} d).isoSpec.inv ≫
-        specULiftZIsTerminal.from (FiniteFreeAlgebra.scheme.{u} d) :=
-    specULiftZIsTerminal.hom_ext _ _
+        AlgebraicGeometry.specULiftZIsTerminal.from (FiniteFreeAlgebra.scheme.{u} d) :=
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
   rw [he]
   infer_instance
 
@@ -85,10 +87,11 @@ theorem locallyOfFinitePresentation_structureConstantsSpec :
 It is the base change to `S` of the scheme of structure constants, which is locally of finite
 presentation over the terminal scheme. -/
 theorem locallyOfFinitePresentation_structureConstantsBaseChangeSnd :
-    LocallyOfFinitePresentation (structureConstantsBaseChangeSnd.{u} S d) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (structureConstantsBaseChangeSnd.{u} S d) := by
   have := locallyOfFinitePresentation_structureConstantsSpec.{u} d
   infer_instance
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

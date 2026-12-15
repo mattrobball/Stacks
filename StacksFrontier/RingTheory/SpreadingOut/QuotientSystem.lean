@@ -955,7 +955,7 @@ open Stacks.SpreadingOut.QuotientSystem in
 with the transition maps `A i → A j` local. Let `I ≠ R` be an ideal of `R` and write
 `I_k = ρ_k^{-1}(I) ⊆ A k`. If `M/IM` is flat over `R/I`, then for every index `i` there is `j ≥ i`
 such that `N j/I_j N j` is flat over `A j/I_j`. -/
-public theorem Module.Flat.exists_ge_flat_quotient_of_isColimit
+public theorem _root_.Stacks.Module.Flat.exists_ge_flat_quotient_of_isColimit
     {R S M : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     {Λ : Type u} [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
@@ -1010,7 +1010,7 @@ public theorem Module.Flat.exists_ge_flat_quotient_of_isColimit
     have := hflat
     exact Module.Flat.of_linearEquiv (quotSMulTopEquiv (A := R) (B := S) (N := M) I)
   let _ := modQ φ ρ I mod hsmul
-  obtain ⟨j, hij, hflatj⟩ := Module.Flat.exists_ge_flat_of_isColimit
+  obtain ⟨j, hij, hflatj⟩ := Stacks.Module.Flat.exists_ge_flat_of_isColimit
     (A := funA ρ I) (B := funB φ ρ I) (φ := funPhi φ ρ I) (N := funN φ ρ I mod hsmul)
     (ρ := legA ρ I) (σ := legB φ ρ σ I hφ) (ν := legN φ ρ σ ν I mod hsmul hφ hν)
     (modQ φ ρ I mod hsmul) (fun {a b} h => hsmulQ φ ρ I mod hsmul h)

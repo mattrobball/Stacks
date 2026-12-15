@@ -206,12 +206,12 @@ theorem isomorphic_tupleOfPresentation {q q' : QuotientPresentation X n (n + 1)}
 /-! ### The bijection on points and its naturality -/
 
 /-- The Grassmannian point of a projective-space point. -/
-def toGrassPoints (X : Scheme.{u}) (n : ℕ) : Points X n → Grassmannian.Points X n (n + 1) :=
+def toGrassPoints (X : Scheme.{u}) (n : ℕ) : Points X n → AlgebraicGeometry.Grassmannian.Points X n (n + 1) :=
   Quotient.map presentationOfTuple fun _ _ h =>
     Relation.EqvGen.rel _ _ (isomorphic_presentationOfTuple h)
 
 /-- The projective-space point of a Grassmannian point. -/
-def ofGrassPoints (X : Scheme.{u}) (n : ℕ) : Grassmannian.Points X n (n + 1) → Points X n :=
+def ofGrassPoints (X : Scheme.{u}) (n : ℕ) : AlgebraicGeometry.Grassmannian.Points X n (n + 1) → Points X n :=
   Quotient.map tupleOfPresentation fun _ _ h =>
     isomorphic_tupleOfPresentation (eqvGen_isomorphic_iff.mp h)
 
@@ -225,17 +225,17 @@ theorem ofGrassPoints_toGrassPoints (X : Scheme.{u}) (n : ℕ) (x : Points X n) 
 
 /-- The two maps on points are mutually inverse: the presentation side. -/
 theorem toGrassPoints_ofGrassPoints (X : Scheme.{u}) (n : ℕ)
-    (y : Grassmannian.Points X n (n + 1)) :
+    (y : AlgebraicGeometry.Grassmannian.Points X n (n + 1)) :
     toGrassPoints X n (ofGrassPoints X n y) = y := by
   induction y using Quotient.ind with | _ q => ?_
-  change (⟦presentationOfTuple (tupleOfPresentation q)⟧ : Grassmannian.Points X n (n + 1)) = ⟦q⟧
+  change (⟦presentationOfTuple (tupleOfPresentation q)⟧ : AlgebraicGeometry.Grassmannian.Points X n (n + 1)) = ⟦q⟧
   exact Quotient.sound (Relation.EqvGen.rel _ _ ⟨Iso.refl q.target,
     (Category.comp_id _).trans (presentationOfTuple_tupleOfPresentation_map q)⟩)
 
 /-- **The bijection between the two moduli descriptions**: an invertible module with `n + 1`
 generating global sections is the same datum as a rank-one quotient of the free module of rank
 `n + 1`. -/
-def pointsBridge (X : Scheme.{u}) (n : ℕ) : Points X n ≃ Grassmannian.Points X n (n + 1) where
+def pointsBridge (X : Scheme.{u}) (n : ℕ) : Points X n ≃ AlgebraicGeometry.Grassmannian.Points X n (n + 1) where
   toFun := toGrassPoints X n
   invFun := ofGrassPoints X n
   left_inv := ofGrassPoints_toGrassPoints X n
@@ -244,7 +244,7 @@ def pointsBridge (X : Scheme.{u}) (n : ℕ) : Points X n ≃ Grassmannian.Points
 /-- The presentation of a pulled-back tuple is the pullback of the presentation. -/
 theorem presentationOfTuple_pullbackTuple_map (h : Y ⟶ X) (t : GeneratingTuple X n) :
     (presentationOfTuple (pullbackTuple h t)).map =
-      (Grassmannian.pullbackPresentation h (presentationOfTuple t)).map := by
+      (pullbackPresentation h (presentationOfTuple t)).map := by
   change ((Scheme.Modules.pullback h).obj t.bundle).freeHomEquiv.symm
       (fun i : ULift.{u} (Fin (n + 1)) =>
         (Stacks.NonvanishingSpelling.sectionsEquiv Y
@@ -265,10 +265,10 @@ theorem presentationOfTuple_pullbackTuple_map (h : Y ⟶ X) (t : GeneratingTuple
 presentations. -/
 theorem toGrassPoints_pullbackPoints (h : Y ⟶ X) (x : Points X n) :
     toGrassPoints Y n (pullbackPoints h x) =
-      Grassmannian.pullbackPointsMap h n (n + 1) (toGrassPoints X n x) := by
+      pullbackPointsMap h n (n + 1) (toGrassPoints X n x) := by
   induction x using Quotient.ind with | _ t => ?_
-  change (⟦presentationOfTuple (pullbackTuple h t)⟧ : Grassmannian.Points Y n (n + 1)) =
-    ⟦Grassmannian.pullbackPresentation h (presentationOfTuple t)⟧
+  change (⟦presentationOfTuple (pullbackTuple h t)⟧ : AlgebraicGeometry.Grassmannian.Points Y n (n + 1)) =
+    ⟦pullbackPresentation h (presentationOfTuple t)⟧
   exact Quotient.sound (Relation.EqvGen.rel _ _
     ⟨Iso.refl ((Scheme.Modules.pullback h).obj t.bundle),
       (Category.comp_id _).trans (presentationOfTuple_pullbackTuple_map h t)⟩)
@@ -278,8 +278,8 @@ theorem toGrassPoints_pullbackPoints (h : Y ⟶ X) (x : Points X n) :
 /-- The moduli interpretation of the values of the Grassmannian functor, spelled with the
 functor itself rather than with its construction data. -/
 def grassPointsEquiv (Z : Scheme.{u}) (k N : ℕ) :
-    (Grassmannian.functor.{u} k N).obj (op Z) ≃ Grassmannian.Points Z k N :=
-  (Grassmannian.functorData.{u} k N).objEquiv Z
+    (functor.{u} k N).obj (op Z) ≃ AlgebraicGeometry.Grassmannian.Points Z k N :=
+  (functorData.{u} k N).objEquiv Z
 
 /-- A presentation obtained from a fixed one by pullback is determined up to isomorphism. -/
 theorem isomorphic_of_isPullback {S T : Scheme.{u}} {k N : ℕ} {f : T ⟶ S}
@@ -288,7 +288,7 @@ theorem isomorphic_of_isPullback {S T : Scheme.{u}} {k N : ℕ} {f : T ⟶ S}
   obtain ⟨e', he'⟩ := h'
   obtain ⟨e'', he''⟩ := h''
   refine ⟨e'.symm.trans e'', ?_⟩
-  refine (cancel_epi (Grassmannian.pullbackFreeIso f N).hom).1 ?_
+  refine (cancel_epi (pullbackFreeIso f N).hom).1 ?_
   rw [Iso.trans_hom, Iso.symm_hom, ← Category.assoc, ← he', Category.assoc,
     Iso.hom_inv_id_assoc]
   exact he''
@@ -296,17 +296,17 @@ theorem isomorphic_of_isPullback {S T : Scheme.{u}} {k N : ℕ} {f : T ⟶ S}
 /-- Under the moduli interpretation of the Grassmannian functor, the map it associates to a
 morphism of schemes is pullback of quotient presentations. -/
 theorem grassPointsEquiv_functor_map {S T : Scheme.{u}} (f : T ⟶ S) (k N : ℕ)
-    (y : Grassmannian.Points S k N) :
-    grassPointsEquiv T k N ((Grassmannian.functor.{u} k N).map f.op
+    (y : AlgebraicGeometry.Grassmannian.Points S k N) :
+    grassPointsEquiv T k N ((functor.{u} k N).map f.op
         ((grassPointsEquiv S k N).symm y)) =
-      Grassmannian.pullbackPointsMap f k N y := by
+      pullbackPointsMap f k N y := by
   induction y using Quotient.ind with | _ q => ?_
-  obtain ⟨q', hq', hpb⟩ := (Grassmannian.functorData.{u} k N).map_isPullback f q
-  have hq'' : grassPointsEquiv T k N ((Grassmannian.functor.{u} k N).map f.op
+  obtain ⟨q', hq', hpb⟩ := (functorData.{u} k N).map_isPullback f q
+  have hq'' : grassPointsEquiv T k N ((functor.{u} k N).map f.op
       ((grassPointsEquiv S k N).symm ⟦q⟧)) = ⟦q'⟧ := hq'
   rw [hq'']
   exact Quotient.sound (Relation.EqvGen.rel _ _
-    (isomorphic_of_isPullback hpb (Grassmannian.pullbackPresentation_isPullback f q)))
+    (isomorphic_of_isPullback hpb (pullbackPresentation_isPullback f q)))
 
 /-! ### Projective space represents the Grassmannian functor -/
 
@@ -315,7 +315,7 @@ bijection between invertible modules with `n + 1` generating global sections and
 quotients of the free module of rank `n + 1`. -/
 @[sga "7 XII 1.1" "special case"]
 def projectiveSpaceRepresentableBy (n : ℕ) :
-    (Grassmannian.functor.{u} n (n + 1)).RepresentableBy (projectiveSpaceAtUniverse.{u} n) where
+    (functor.{u} n (n + 1)).RepresentableBy (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) where
   homEquiv {Z} := (pointsEquiv Z n).trans
     ((pointsBridge Z n).trans (grassPointsEquiv Z n (n + 1)).symm)
   homEquiv_comp {Z Z'} f g := by
@@ -354,30 +354,30 @@ the comparison of their representations of the functor of finite locally free ra
 of the free module of rank `n + 1`. -/
 @[stacks 089V]
 def grassmannianSuccIso (n : ℕ) :
-    Grassmannian.scheme.{u} n (n + 1) ≅ projectiveSpaceAtUniverse.{u} n where
+    scheme.{u} n (n + 1) ≅ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n where
   hom := (projectiveSpaceRepresentableBy.{u} n).homEquiv.symm
-    ((Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv
-      (𝟙 (Grassmannian.scheme.{u} n (n + 1))))
-  inv := (Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv.symm
-    ((projectiveSpaceRepresentableBy.{u} n).homEquiv (𝟙 (projectiveSpaceAtUniverse.{u} n)))
+    ((schemeRepresentableBy.{u} n (n + 1)).homEquiv
+      (𝟙 (scheme.{u} n (n + 1))))
+  inv := (schemeRepresentableBy.{u} n (n + 1)).homEquiv.symm
+    ((projectiveSpaceRepresentableBy.{u} n).homEquiv (𝟙 (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
   hom_inv_id := by
-    refine (Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv.injective ?_
-    rw [(Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv_comp,
+    refine (schemeRepresentableBy.{u} n (n + 1)).homEquiv.injective ?_
+    rw [(schemeRepresentableBy.{u} n (n + 1)).homEquiv_comp,
       Equiv.apply_symm_apply, ← (projectiveSpaceRepresentableBy.{u} n).homEquiv_eq,
       Equiv.apply_symm_apply]
   inv_hom_id := by
     refine (projectiveSpaceRepresentableBy.{u} n).homEquiv.injective ?_
     rw [(projectiveSpaceRepresentableBy.{u} n).homEquiv_comp, Equiv.apply_symm_apply,
-      ← (Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv_eq, Equiv.apply_symm_apply]
+      ← (schemeRepresentableBy.{u} n (n + 1)).homEquiv_eq, Equiv.apply_symm_apply]
 
 /-- The isomorphism `G(n, n + 1) ≅ ℙⁿ_ℤ` matches the two representations: the rank-one quotient
 classified by a morphism `f` to the Grassmannian is classified, after composing with the
 isomorphism, by the same point of the Grassmannian functor read through projective space. -/
 @[stacks 089V "the isomorphism matches the two moduli descriptions"]
 theorem homEquiv_comp_grassmannianSuccIso_hom (n : ℕ) {Z : Scheme.{u}}
-    (f : Z ⟶ Grassmannian.scheme.{u} n (n + 1)) :
+    (f : Z ⟶ scheme.{u} n (n + 1)) :
     (projectiveSpaceRepresentableBy.{u} n).homEquiv (f ≫ (grassmannianSuccIso.{u} n).hom) =
-      (Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv f := by
+      (schemeRepresentableBy.{u} n (n + 1)).homEquiv f := by
   exact homEquiv_comp_isoOfRepresentableBy_hom _ _ f
 
 /-- **The isomorphism of Tag 089V on points.** A morphism `f` to the Grassmannian classifies a
@@ -385,10 +385,10 @@ rank-one quotient of the free module of rank `n + 1`; composing with the isomorp
 morphism to projective space whose invertible module with `n + 1` generating global sections is
 the one the dictionary attaches to that quotient. -/
 theorem toGrassPoints_pointsOfHom_comp_grassmannianSuccIso_hom (n : ℕ) {Z : Scheme.{u}}
-    (f : Z ⟶ Grassmannian.scheme.{u} n (n + 1)) :
+    (f : Z ⟶ scheme.{u} n (n + 1)) :
     toGrassPoints Z n (pointsOfHom (f ≫ (grassmannianSuccIso.{u} n).hom)) =
       grassPointsEquiv Z n (n + 1)
-        ((Grassmannian.schemeRepresentableBy.{u} n (n + 1)).homEquiv f) := by
+        ((schemeRepresentableBy.{u} n (n + 1)).homEquiv f) := by
   rw [← homEquiv_comp_grassmannianSuccIso_hom n f]
   change _ = grassPointsEquiv Z n (n + 1) ((grassPointsEquiv Z n (n + 1)).symm
     (toGrassPoints Z n (pointsOfHom (f ≫ (grassmannianSuccIso.{u} n).hom))))

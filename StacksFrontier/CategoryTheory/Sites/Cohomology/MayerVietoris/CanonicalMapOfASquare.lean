@@ -75,7 +75,7 @@ theorem hasPointwiseRightDerivedFunctor_of_kInjectiveResolutions
     (h : ∀ K : CochainComplex 𝒜 ℤ, ∃ (I : CochainComplex 𝒜 ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f) :
     F.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso 𝒜 (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
     v₂, 0, u₁, u₂, 0} F h).1
 
 /-- A K-injective complex computes any right derived functor on the unbounded homotopy
@@ -91,7 +91,7 @@ theorem isIso_unit_app_of_isKInjective
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso 𝒜 (ComplexShape.up ℤ))]
     (I : CochainComplex 𝒜 ℤ) [I.IsKInjective] :
     IsIso (α.app ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
     v₂, v₃, u₁, u₂, u₃} F h).2 L RF α I ‹_›
 
 /-- Every complex in a Grothendieck abelian category admits a K-injective resolution. -/

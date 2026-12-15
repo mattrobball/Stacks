@@ -68,11 +68,13 @@ over the base.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe uC vC uX vX uY vY uZ vZ
 
@@ -83,7 +85,7 @@ variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
 /-- A 1-morphism over the base *reflects* verticality: an automorphism whose image lies over an
 identity lies over an identity itself, because the structure functors determine each other. -/
 lemma mem_verticalAut_of_map_mem (F : X ⥤ Y) (hF : F ⋙ pY = pX) {a : X} (α : Aut a)
-    (h : pY.map (F.map α.asIso.hom) = 𝟙 (pY.obj (F.obj a))) : α ∈ pX.verticalAut a := by
+    (h : pY.map (F.map α.asIso.hom) = 𝟙 (pY.obj (F.obj a))) : α ∈ (verticalAut pX a) := by
   have hc : pY.map (F.map α.asIso.hom) = eqToHom (Functor.congr_obj hF a) ≫ pX.map α.asIso.hom ≫
       eqToHom (Functor.congr_obj hF a).symm := by simpa using Functor.congr_hom hF α.asIso.hom
   have hm : eqToHom (Functor.congr_obj hF a).symm ≫ pY.map (F.map α.asIso.hom) ≫
@@ -139,14 +141,14 @@ of `P.x` is the first component of a vertical automorphism of `P`, as soon as th
 private theorem exists_aut_fst_eq (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴)
     (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G)
     (h : Function.Surjective (Functor.verticalAutMap G hG P.y))
-    (α : Aut P.x) (hα : α ∈ p𝒳.verticalAut P.x) :
-    ∃ Φ : Aut P, Φ ∈ (structureFunctor p𝒳 p𝒴 p𝒮 F G).verticalAut P ∧
+    (α : Aut P.x) (hα : α ∈ (Functor.verticalAut p𝒳 P.x)) :
+    ∃ Φ : Aut P, Φ ∈ (Functor.verticalAut (structureFunctor p𝒳 p𝒴 p𝒮 F G) P) ∧
       (fst p𝒳 p𝒴 p𝒮 F G).map Φ.asIso.hom = α.asIso.hom := by
   have hαc : p𝒳.map α.asIso.hom = 𝟙 (p𝒳.obj P.x) := (Functor.mem_verticalAut_iff p𝒳 α).mp hα
   have hFα : p𝒮.map (F.map α.asIso.hom) = 𝟙 (p𝒮.obj (F.obj P.x)) :=
     Functor.verticalAut.cond (Functor.verticalAutMap F hF P.x ⟨α, hα⟩)
   have hγ : (Aut.of (P.iso.symm ≪≫ F.mapIso α.asIso ≪≫ P.iso) : Aut (G.obj P.y)) ∈
-      p𝒮.verticalAut (G.obj P.y) :=
+      (Functor.verticalAut p𝒮 (G.obj P.y)) :=
     (Functor.mem_verticalAut_iff p𝒮 _).mpr (by
       change p𝒮.map (P.iso.inv ≫ F.map α.asIso.hom ≫ P.iso.hom) = _
       rw [p𝒮.map_comp, p𝒮.map_comp, hFα, Category.id_comp]
@@ -204,12 +206,13 @@ theorem bijective_verticalAutMap_fst (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Bicategory
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- The 2-cell filling a 2-commutative square of algebraic stacks, read as an isomorphism of the
@@ -325,3 +328,4 @@ theorem inducesIsomorphismAt_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

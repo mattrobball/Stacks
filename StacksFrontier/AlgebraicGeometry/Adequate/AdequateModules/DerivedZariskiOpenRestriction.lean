@@ -55,20 +55,20 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
-  (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮) (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮)
+variable {τ : AlgebraicGeometry.CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
+  (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮) (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮)
   (g : T ⟶ S)
 
 /-- The morphism `T ⟶ S` of the ambient category of schemes. -/
-abbrev ambientHom : (⟨T, hT⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) ⟶ ⟨S, hS⟩ :=
+abbrev ambientHom : (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) ⟶ ⟨S, hS⟩ :=
   ObjectProperty.homMk g
 
 /-- `Over.map` along `T ⟶ S` is continuous from the big site over `T` to the big site over `S`. -/
 instance isContinuous_overMap_ofAmbient :
     (Over.map (ambientHom 𝒮 hS hT g)).IsContinuous (BigSite.ofAmbient 𝒮 T hT).topology
       (BigSite.ofAmbient 𝒮 S hS).topology := by
-  change (Over.map _).IsContinuous (overTopology τ 𝒮 T hT) (overTopology τ 𝒮 S hS)
-  rw [overTopology_eq_over' 𝒮 S hS, overTopology_eq_over' 𝒮 T hT]
+  change (Over.map _).IsContinuous (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.overTopology τ 𝒮 S hS)
+  rw [AlgebraicGeometry.overTopology_eq_over' 𝒮 S hS, AlgebraicGeometry.overTopology_eq_over' 𝒮 T hT]
   infer_instance
 
 /-- Base change `X ↦ X ×_S T` is continuous from the big site over `S` to the big site over
@@ -76,7 +76,7 @@ instance isContinuous_overMap_ofAmbient :
 instance isContinuous_overPullback_ofAmbient :
     (Over.pullback (ambientHom 𝒮 hS hT g)).IsContinuous (BigSite.ofAmbient 𝒮 S hS).topology
       (BigSite.ofAmbient 𝒮 T hT).topology :=
-  isContinuous_bigSiteBaseChange 𝒮 (ambientHom 𝒮 hS hT g)
+  AlgebraicGeometry.isContinuous_bigSiteBaseChange 𝒮 (ambientHom 𝒮 hS hT g)
 
 /-- `isContinuous_overMap_ofAmbient`, read with the underlying categories of the two chosen big
 sites. -/
@@ -154,7 +154,7 @@ attribute [local instance] Stacks.Adequate.additive_openRestrict
 
 /-- The restriction `j^*` preserves finite limits. -/
 theorem preservesFiniteLimits_openRestrict : PreservesFiniteLimits (openRestrict 𝒮 hS hT g) :=
-  @SheafOfModules.preservesFiniteLimits_pushforward _ _ _ _ (Over.map (ambientHom 𝒮 hS hT g))
+  @Root.SheafOfModules.preservesFiniteLimits_pushforward _ _ _ _ (Over.map (ambientHom 𝒮 hS hT g))
     (BigSite.ofAmbient 𝒮 T hT).topology (BigSite.ofAmbient 𝒮 S hS).topology
     (isContinuous_overMap_ofAmbient 𝒮 hS hT g) (BigSite.ofAmbient 𝒮 T hT).structureSheaf
     (BigSite.ofAmbient 𝒮 S hS).structureSheaf (𝟙 _)
@@ -175,21 +175,21 @@ theorem isKInjective_openRestrict
     [hI : I.IsKInjective] :
     CochainComplex.IsKInjective
       (((openRestrict 𝒮 hS hT g).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) := by
-  have hs : EssentiallySmall.{u} (Over (base 𝒮 S hS)) :=
+  have hs : EssentiallySmall.{u} (Over (AlgebraicGeometry.base 𝒮 S hS)) :=
     (BigSite.ofAmbient 𝒮 S hS).essentiallySmall_category
   have hs' : EssentiallySmall.{u} (Over (Over.mk (ambientHom 𝒮 hS hT g))) := by
     change EssentiallySmall.{u} (CostructuredArrow (𝟭 _) _)
     infer_instance
   exact Stacks.Cohomology.Localization.isKInjective_restriction_overMap_of_essentiallySmall
-    (siteTopology τ 𝒮) (ambientHom 𝒮 hS hT g) (BigSite.ofAmbient 𝒮 S hS).topology
-    (BigSite.ofAmbient 𝒮 T hT).topology (overTopology_eq_over' 𝒮 S hS)
-    (overTopology_eq_over' 𝒮 T hT) (isContinuous_overMap_ofAmbient 𝒮 hS hT g)
+    (AlgebraicGeometry.siteTopology τ 𝒮) (ambientHom 𝒮 hS hT g) (BigSite.ofAmbient 𝒮 S hS).topology
+    (BigSite.ofAmbient 𝒮 T hT).topology (AlgebraicGeometry.overTopology_eq_over' 𝒮 S hS)
+    (AlgebraicGeometry.overTopology_eq_over' 𝒮 T hT) (isContinuous_overMap_ofAmbient 𝒮 hS hT g)
     (BigSite.ofAmbient 𝒮 S hS).structureSheaf hs
     (BigSite.hasSheafify_addCommGrpCat.{u, u} _).isRightAdjoint
     (BigSite.wEqualsLocallyBijective_addCommGrpCat.{u, u} _)
     (BigSite.hasSheafify_addCommGrpCat.{u, u} _).isRightAdjoint
     (BigSite.wEqualsLocallyBijective_addCommGrpCat.{u, u} _)
-    (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _).isRightAdjoint
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _).isRightAdjoint
     (GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u} _) I hI
 
 /-- The unit of `j^* ⊣ j_*` on sections over an object `X` of the site over `S` is restriction
@@ -202,7 +202,7 @@ theorem openRestrictAdjunction_unit_app_val_app (M : SheafOfModules.{u}
 /-- The base change `X ↦ X ×_S T`, as a morphism of ringed topoi from the big site over `T` to
 the big site over `S`; its direct image is `openPushforward`. -/
 def openRingedToposSiteHom :
-    RingedToposSiteHom (BigSite.ofAmbient 𝒮 T hT).ringedSite.toRingedTopos
+    AlgebraicGeometry.RingedToposSiteHom (BigSite.ofAmbient 𝒮 T hT).ringedSite.toRingedTopos
       (BigSite.ofAmbient 𝒮 S hS).ringedSite.toRingedTopos where
   u := Over.pullback (ambientHom 𝒮 hS hT g)
   isContinuous := isContinuous_overPullback_ofAmbient 𝒮 hS hT g
@@ -224,7 +224,7 @@ def openRestrictObjIso (F : SheafOfModules.{u} (BigSite.ofAmbient 𝒮 S hS).str
 If `{gᵢ : Tᵢ ⟶ S}` is a jointly surjective family of open immersions and every restriction
 `gᵢ^*𝓕` is adequate on the big site over `Tᵢ`, then `𝓕` is adequate. -/
 theorem isAdequate_of_openRestrict {ι : Type (u + 1)} (T : ι → Scheme.{u})
-    (hT : ∀ i, (T i).size < AlgebraicGeometry.cutoff τ 𝒮) (g : ∀ i, T i ⟶ S)
+    (hT : ∀ i, (AlgebraicGeometry.Scheme.size (T i)) < AlgebraicGeometry.cutoff τ 𝒮) (g : ∀ i, T i ⟶ S)
     [∀ i, IsOpenImmersion (g i)] (hsurj : (⋃ i, Set.range (g i)) = Set.univ)
     (F : SheafOfModules.{u} (BigSite.ofAmbient 𝒮 S hS).structureSheaf)
     (hF : ∀ i, IsAdequate (BigSite.ofAmbient 𝒮 (T i) (hT i))

@@ -23,11 +23,13 @@ form lives here under a primed name.
   `X ×_Y Z ⟶ Z` is a formal modification (given the carried hypotheses of its statement).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -39,7 +41,7 @@ variable {C : Type*} [Category* C] [HasPullbacks C]
 
 end Categorical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Properness and local finite typeness -/
 
@@ -94,3 +96,4 @@ theorem isFormalModification_pullback_snd'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

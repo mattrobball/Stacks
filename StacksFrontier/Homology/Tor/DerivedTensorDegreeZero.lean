@@ -66,7 +66,7 @@ the same module.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor StacksDraft.TorAmplitude
+open _root_.Stacks.CochainComplex.DerivedTensor _root_.Stacks.StacksDraft.TorAmplitude
 
 universe u
 
@@ -127,7 +127,7 @@ def homologyZeroIsoTensorProduct (M N : ModuleCat.{u} A) :
     (canonicalTensorComparison A) (canonicalTensorIsLeftDerived A) P hbounded hflat N 0
   -- The termwise tensor complex is the extension by zero of `F` applied to `Q.complex`.
   let eExtend := (HomologicalComplex.homologyFunctor (ModuleCat.{u} A)
-      (ComplexShape.up ℤ) 0).mapIso (F.mapExtendIso Q.complex ComplexShape.embeddingDownNat)
+      (ComplexShape.up ℤ) 0).mapIso ((CategoryTheory.Functor.mapExtendIso F Q.complex ComplexShape.embeddingDownNat))
   let eDegree := HomologicalComplex.extendHomologyIso
     ((F.mapHomologicalComplex (ComplexShape.down ℕ)).obj Q.complex)
     ComplexShape.embeddingDownNat (j := 0) (j' := 0) (by simp)

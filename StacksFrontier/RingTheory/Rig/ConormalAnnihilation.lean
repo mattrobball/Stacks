@@ -68,9 +68,10 @@ the conormal annihilation; the comparison of the `H⁰`'s is doing real work.
 * [Stacks Project, Tag 0GAW](https://stacks.math.columbia.edu/tag/0GAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -422,3 +423,4 @@ end Main
 end Rig
 
 end
+end Stacks

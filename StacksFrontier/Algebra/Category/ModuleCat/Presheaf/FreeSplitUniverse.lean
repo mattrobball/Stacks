@@ -37,22 +37,24 @@ presheaf of rings `R : Cᵒᵖ ⥤ RingCat.{w}`, the free presheaf of modules fu
 
 @[expose] public section
 
+namespace Stacks
 universe t w v v₁ u₁
 
 open CategoryTheory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The identity map from an `S`-module `M` to its restriction of scalars along `ρ : R →+* S`,
 which has the same underlying type. -/
 def toRestrictScalars {R S : Type*} [Ring R] [Ring S] (ρ : R →+* S) {M : ModuleCat.{v} S}
-    (m : M) : (restrictScalars ρ).obj M := m
+    (m : M) : (_root_.ModuleCat.restrictScalars ρ).obj M := m
 
 /-- Restriction of scalars of a morphism `φ` commutes with `toRestrictScalars`. -/
 @[simp]
 lemma restrictScalars_map_toRestrictScalars {R S : Type*} [Ring R] [Ring S] (ρ : R →+* S)
     {M N : ModuleCat.{v} S} (φ : M ⟶ N) (m : M) :
-    (restrictScalars ρ).map φ (toRestrictScalars ρ m) = toRestrictScalars ρ (φ m) :=
+    (_root_.ModuleCat.restrictScalars ρ).map φ (toRestrictScalars ρ m) = toRestrictScalars ρ (φ m) :=
   rfl
 
 variable (R : Type w) [Ring R]
@@ -61,7 +63,7 @@ variable (R : Type w) [Ring R]
 a type `X` to the module `X →₀ R` of finitely supported functions. -/
 noncomputable def freeSplit : Type t ⥤ ModuleCat.{max t w} R where
   obj X := ModuleCat.of R (X →₀ R)
-  map {_ _} f := ofHom <| Finsupp.lmapDomain R R f
+  map {_ _} f := _root_.ModuleCat.ofHom <| Finsupp.lmapDomain R R f
   map_id X :=
     ModuleCat.hom_ext <| Finsupp.lhom_ext' fun x ↦ LinearMap.ext_ring <| by
       simp [Finsupp.mapDomain_single]
@@ -87,7 +89,7 @@ lemma freeSplit_hom_ext {X : Type t} {M : ModuleCat.{max t w} R}
 map `X → M`. -/
 noncomputable def freeSplitDesc {X : Type t} {M : ModuleCat.{max t w} R} (f : X → M) :
     (freeSplit.{t, w} R).obj X ⟶ M :=
-  ofHom <| Finsupp.lift M R X f
+  _root_.ModuleCat.ofHom <| Finsupp.lift M R X f
 
 /-- `ModuleCat.freeSplitDesc f` sends the generator attached to `x` to `f x`. -/
 @[simp]
@@ -120,6 +122,7 @@ instance module_free_freeSplit_obj (X : Type t) :
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] (R : Cᵒᵖ ⥤ RingCat.{w})
 
@@ -256,3 +259,4 @@ lemma freeSplitObj_hom_ext' {f g : freeSplitObj (R := R) F ⟶ G'}
 end UniversalProperty
 
 end PresheafOfModules
+end Stacks

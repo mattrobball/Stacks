@@ -30,11 +30,13 @@ and its realization as a cover by opens of the ambient scheme are recorded.
 * [Stacks Project, Tag 01IX](https://stacks.math.columbia.edu/tag/01IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u v
 
@@ -42,9 +44,9 @@ universe u v
 open in a member of a given affine open cover of the ambient scheme. -/
 @[stacks 01IX]
 theorem exists_isStandardOpenCover_basicOpen_eq_of_iSup_eq_top
-    (X : Scheme.{u}) {ι : Type v} (U : ι → X.Opens)
-    (hU : ∀ i, IsAffineOpen (U i)) (hUcover : ⨆ i, U i = ⊤)
-    (V : X.Opens) (hV : IsAffineOpen V) :
+    (X : AlgebraicGeometry.Scheme.{u}) {ι : Type v} (U : ι → X.Opens)
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : ⨆ i, U i = ⊤)
+    (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ (n : ℕ) (f : Fin n → Γ(X, V)) (i : Fin n → ι)
       (g : ∀ j, Γ(X, U (i j))),
       PrimeSpectrum.IsStandardOpenCoverOfSpectrum f ∧
@@ -56,7 +58,7 @@ theorem exists_isStandardOpenCover_basicOpen_eq_of_iSup_eq_top
     intro x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hUcover.ge (Set.mem_univ x.val))
     obtain ⟨f, g, hfg, hx⟩ :=
-      exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
+      AlgebraicGeometry.exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
     exact ⟨i, f, g, hfg, hfg ▸ hx⟩
   choose i₀ f₀ g₀ hfg₀ hx₀ using hlocal
   obtain ⟨t, ht⟩ := hV.isCompact.elim_finite_subcover
@@ -82,3 +84,4 @@ theorem exists_isStandardOpenCover_basicOpen_eq_of_iSup_eq_top
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

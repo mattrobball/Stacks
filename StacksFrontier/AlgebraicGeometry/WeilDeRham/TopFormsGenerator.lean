@@ -47,7 +47,7 @@ K-injective resolution transports this to every module placed in degree `0`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.Scheme.Hom
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open scoped Stacks.StandardDerivedModel
@@ -73,23 +73,23 @@ variable {V : Scheme.{u}}
 
 /-- Multiplication by a global function, termwise on a complex of modules. -/
 def complexGlobalSmul (b : Γ(V, ⊤)) (N : CochainComplex V.Modules ℤ) : N ⟶ N where
-  f i := globalSmul b (N.X i)
-  comm' i j _ := (comp_globalSmul b (N.d i j)).symm
+  f i := AlgebraicGeometry.globalSmul b (N.X i)
+  comm' i j _ := (AlgebraicGeometry.comp_globalSmul b (N.d i j)).symm
 
 /-- Multiplication by a global function is natural in the complex. -/
 theorem complexGlobalSmul_naturality (b : Γ(V, ⊤)) {N N' : CochainComplex V.Modules ℤ}
     (g : N ⟶ N') : complexGlobalSmul b N ≫ g = g ≫ complexGlobalSmul b N' := by
   ext i : 1
-  exact (comp_globalSmul b (g.f i)).symm
+  exact (AlgebraicGeometry.comp_globalSmul b (g.f i)).symm
 
 /-- On a module placed in degree `0`, multiplication by a global function is the single complex
 of multiplication on the module. -/
 theorem complexGlobalSmul_single (b : Γ(V, ⊤)) (F : V.Modules) :
     complexGlobalSmul b ((HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).obj F) =
-      (HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).map (globalSmul b F) := by
+      (HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).map (AlgebraicGeometry.globalSmul b F) := by
   apply HomologicalComplex.to_single_hom_ext
   rw [HomologicalComplex.single_map_f_self]
-  have h := comp_globalSmul b (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).hom
+  have h := AlgebraicGeometry.comp_globalSmul b (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).hom
   rw [reassoc_of% h, Iso.hom_inv_id, Category.comp_id]
   rfl
 
@@ -117,7 +117,7 @@ theorem cohomologyModule_map_complexGlobalSmul_of_isKInjective (b : Γ(V, ⊤))
         (ComplexShape.up ℤ)).map (complexGlobalSmul b I)) n).hom z = b • z := by
     apply eq_smul_of_hom_eq_smul ((sectionsComplex V.toRingedSpace I).iCycles n)
     refine (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i _ n) z).trans ?_
-    exact globalSmul_app_top b (I.X n) _
+    exact AlgebraicGeometry.globalSmul_app_top b (I.X n) _
   rw [hz]
   exact map_smul _ b z
 
@@ -135,16 +135,16 @@ theorem cohomologyModule_map_single_globalSmul (b : Γ(V, ⊤)) (F : V.Modules) 
     (y : cohomologyModule ((DerivedCategory.singleFunctor V.Modules 0).obj F) n) :
     ((DerivedCategory.homologyFunctor _ n).map
         ((Stacks.Cohomology.GlobalKunneth.baseSections V.toRingedSpace).map
-          ((DerivedCategory.singleFunctor V.Modules 0).map (globalSmul b F)))).hom y = b • y := by
+          ((DerivedCategory.singleFunctor V.Modules 0).map (AlgebraicGeometry.globalSmul b F)))).hom y = b • y := by
   obtain ⟨I, s, hI, hs⟩ :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective V.toRingedSpace
       ((HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).obj F)
   let Φ := Stacks.Cohomology.GlobalKunneth.baseSections V.toRingedSpace ⋙
     DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing V.toRingedSpace)) n
-  have hsq : (DerivedCategory.singleFunctor V.Modules 0).map (globalSmul b F) ≫
+  have hsq : (DerivedCategory.singleFunctor V.Modules 0).map (AlgebraicGeometry.globalSmul b F) ≫
       DerivedCategory.Q.map s = DerivedCategory.Q.map s ≫
         DerivedCategory.Q.map (complexGlobalSmul b I) := by
-    have hc : (HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).map (globalSmul b F) ≫ s =
+    have hc : (HomologicalComplex.single V.Modules (ComplexShape.up ℤ) 0).map (AlgebraicGeometry.globalSmul b F) ≫ s =
         s ≫ complexGlobalSmul b I := by
       rw [← complexGlobalSmul_single]
       exact complexGlobalSmul_naturality b s
@@ -178,13 +178,13 @@ theorem homology_sectionsOverBase_map_globalSmul {S : Scheme.{u}} (c : V ⟶ S) 
         ((DerivedCategory.singleFunctor V.Modules 0).obj F))) :
     ((DerivedCategory.homologyFunctor _ m).map
         ((Stacks.Cohomology.GlobalKunneth.sectionsOverBase c.toLRSHom.toShHom).map
-          ((DerivedCategory.singleFunctor V.Modules 0).map (globalSmul (c.appTop r) F)))).hom w =
+          ((DerivedCategory.singleFunctor V.Modules 0).map (AlgebraicGeometry.globalSmul (c.appTop r) F)))).hom w =
       r • w := by
   apply eq_smul_of_hom_eq_smul (sectionsOverBaseHomologyIso c.toLRSHom.toShHom
     ((DerivedCategory.singleFunctor V.Modules 0).obj F) m).hom
   refine (ConcreteCategory.congr_hom (sectionsOverBaseHomologyIso_hom_naturality
     c.toLRSHom.toShHom ((DerivedCategory.singleFunctor V.Modules 0).map
-      (globalSmul (c.appTop r) F)) m) w).trans ?_
+      (AlgebraicGeometry.globalSmul (c.appTop r) F)) m) w).trans ?_
   exact cohomologyModule_map_single_globalSmul (c.appTop r) F m _
 
 /-- **The identification `hgroupSectionsOverBaseIso` is linear over the base**: it carries the
@@ -197,7 +197,7 @@ theorem hgroupSectionsOverBaseIso_globalSmul {S : Scheme.{u}} (c : V ⟶ S) (F :
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing V.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F)) from
       (hgroupSectionsOverBaseIso c.toLRSHom.toShHom F 0 q q (by simp)).hom
-        ((Hfunctor (structureSheafRing V.toRingedSpace) ⊤ q).map (globalSmul (c.appTop r) F) x)) =
+        ((Hfunctor (structureSheafRing V.toRingedSpace) ⊤ q).map (AlgebraicGeometry.globalSmul (c.appTop r) F) x)) =
       r • (show (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace))
           (q : ℤ)).obj ((Stacks.Cohomology.GlobalKunneth.sectionsOverBase c.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor (SheafOfModules.{u}
@@ -205,10 +205,10 @@ theorem hgroupSectionsOverBaseIso_globalSmul {S : Scheme.{u}} (c : V ⟶ S) (F :
         (hgroupSectionsOverBaseIso c.toLRSHom.toShHom F 0 q q (by simp)).hom x) := by
   have h₁ := congrArg (fun φ => ((hgroupSectionsOverBaseIso c.toLRSHom.toShHom F 0 q q
     (by simp)).hom).hom (φ.hom x))
-    (cohomologyMapOfSingleHom_singleFunctor_map (globalSmul (c.appTop r) F) q)
+    (cohomologyMapOfSingleHom_singleFunctor_map (AlgebraicGeometry.globalSmul (c.appTop r) F) q)
   have h₂ := hgroupSectionsOverBaseIso_cohomologyMapOfSingleHom c.toLRSHom.toShHom F F 0 q
     (q : ℤ) (by simp) (by simp)
-    ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).map (globalSmul (c.appTop r) F)) x
+    ((DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).map (AlgebraicGeometry.globalSmul (c.appTop r) F)) x
   exact h₁.symm.trans (h₂.trans (homology_sectionsOverBase_map_globalSmul c r F (q : ℤ) _))
 
 end Linearity
@@ -223,10 +223,10 @@ theorem exists_eq_globalSmul_classTransport {Y : Scheme.{u}} (M : ℤ → Y.Modu
     (ξ : Hgroup (structureSheafRing Y.toRingedSpace) ⊤ N (M k))
     (h : ∀ y : Hgroup (structureSheafRing Y.toRingedSpace) ⊤ N (M k),
       ∃ a, y = ((Hfunctor (structureSheafRing Y.toRingedSpace) ⊤ N).map
-        (globalSmul (g a) (M k))).hom ξ)
+        (AlgebraicGeometry.globalSmul (g a) (M k))).hom ξ)
     (x : Hgroup (structureSheafRing Y.toRingedSpace) ⊤ N' (M k')) :
     ∃ a, x = ((Hfunctor (structureSheafRing Y.toRingedSpace) ⊤ N').map
-      (globalSmul (g a) (M k'))).hom ((classTransport (Y := Y.toRingedSpace) M hk hN).hom ξ) := by
+      (AlgebraicGeometry.globalSmul (g a) (M k'))).hom ((classTransport (Y := Y.toRingedSpace) M hk hN).hom ξ) := by
   subst hk hN
   obtain ⟨a, ha⟩ := h x
   refine ⟨a, ha.trans ?_⟩
@@ -244,16 +244,16 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (e 
   (σ : Spec (.of A) ⟶ X) [IsClosedImmersion σ] [LocallyOfFinitePresentation σ]
   [SmoothOfRelativeDimension (e + 1) f] [Smooth (σ ≫ f)] [FormallyUnramified (σ ≫ f)]
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms in
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms in
 /-- **Every class of the top cohomology of forms is a multiple of the Gysin class of a
 section**, by a function from the base acting through multiplication of forms. -/
 theorem exists_eq_globalSmul_sectionGysinClass [IsNoetherianRing A] [IsProper f]
     [IsIso f.appTop] (hσ : σ ≫ f = 𝟙 _)
     (y : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (0 + (e + 1))
-      (relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) :
     ∃ a : A, y = ((Hfunctor (structureSheafRing X.toRingedSpace) ⊤ (0 + (e + 1))).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a)
-        (relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))).hom
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))).hom
       (sectionGysinClass f σ (e + 1)) := by
   classical
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -268,15 +268,15 @@ theorem exists_eq_globalSmul_sectionGysinClass [IsNoetherianRing A] [IsProper f]
   have haff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), IsAffineOpen (⨅ k, U (s k)) :=
     fun _ s => Stacks.Cech.inter_isAffineOpen f U hUaff s
   let φ := Stacks.Cech.hgroupIsoAlternatingCechModuleHomology f U hU haff
-    (f.relativeDifferentialForms (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) (0 + (e + 1))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) (0 + (e + 1))
   have hmem := Stacks.Cech.span_sectionGysinClass_eq_top f e σ hσ U hU hUaff ▸
     Submodule.mem_top (x := (show ↑((Stacks.Cech.alternatingCechModuleComplex f U
-      (f.relativeDifferentialForms (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))).homology (0 + (e + 1)))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))).homology (0 + (e + 1)))
         from φ.hom y))
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hmem
   exact ⟨a, (ConcreteCategory.bijective_of_isIso φ.hom).1 (ha.symm.trans
     (Stacks.Cech.hgroupIsoAlternatingCechModuleHomology_hom_globalSmul f U hU haff
-      (f.relativeDifferentialForms (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) a (0 + (e + 1))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) a (0 + (e + 1))
       (sectionGysinClass f σ (e + 1))).symm)⟩
 
 /-- **The Gysin class of a section generates the top cohomology of differential forms over the
@@ -286,30 +286,30 @@ through `hgroupSectionsOverBaseIso`, is a multiple of `sectionClassNormalized`. 
 theorem sectionClassNormalized_generates [IsNoetherianRing A] [IsProper f] [IsIso f.appTop]
     (hσ : σ ≫ f = 𝟙 _)
     (x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))) :
     ∃ r : baseRing (Spec (.of A)).toRingedSpace,
       (show (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of A)).toRingedSpace))
           ((e + 1 : ℕ) : ℤ)).obj ((Stacks.Cohomology.GlobalKunneth.sectionsOverBase
             f.toLRSHom.toShHom).obj ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ((0 : ℕ) : ℤ)).obj
-                (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))) from
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))) from
         (hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-          (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) 0 (e + 1) (e + 1) (by simp)).hom x) =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) 0 (e + 1) (e + 1) (by simp)).hom x) =
       r • (show (DerivedCategory.homologyFunctor
           (ModuleCat.{u} (baseRing (Spec (.of A)).toRingedSpace)) ((e + 1 : ℕ) : ℤ)).obj
             ((Stacks.Cohomology.GlobalKunneth.sectionsOverBase f.toLRSHom.toShHom).obj
               ((DerivedCategory.singleFunctor
                 (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ((0 : ℕ) : ℤ)).obj
-                  (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))) from
+                  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))) from
         (hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-          (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) 0 (e + 1) (e + 1) (by simp)).hom
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) 0 (e + 1) (e + 1) (by simp)).hom
             (sectionClassNormalized f e σ)) := by
-  obtain ⟨a, rfl⟩ := exists_eq_globalSmul_classTransport (relativeDifferentialForms f)
+  obtain ⟨a, rfl⟩ := exists_eq_globalSmul_classTransport (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f)
     (show ((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ) = ((e + 1 : ℕ) : ℤ) by push_cast; ring)
     (Nat.zero_add (e + 1)) (Stacks.Cech.globalRingHom f).hom (sectionGysinClass f σ (e + 1))
     (exists_eq_globalSmul_sectionGysinClass f e σ hσ) x
   exact ⟨(toSpecΓ (CommRingCat.of A)).hom a, hgroupSectionsOverBaseIso_globalSmul f
-    (relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) (e + 1) ((toSpecΓ (CommRingCat.of A)).hom a)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)) (e + 1) ((toSpecΓ (CommRingCat.of A)).hom a)
       (sectionClassNormalized f e σ)⟩
 
 end TopClass

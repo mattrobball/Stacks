@@ -11,11 +11,12 @@ Filtered objects with a single jump, biproducts of filtered objects, and the con
 sum of filtered objects with a single jump at an injective object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -23,8 +24,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveResolutionDegreeZero
 
 namespace CochainComplex.FilteredInjective.Resolution
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 section Building
 
@@ -100,7 +102,7 @@ private noncomputable def cokernelBiprodMapIso {X Y Z W : 𝒜} (f : X ⟶ Y) (g
 vanishes: the graded piece is then the `p`-th step itself. -/
 private lemma injective_gradedPiece_of_isZero {K : FilteredObject 𝒜 ℤᵒᵖ} {p : ℤ}
     (h : IsZero (K.filtration.obj (op (p + 1)))) [Injective (K.filtration.obj (op p))] :
-    Injective ((gr p).obj K) :=
+    Injective ((CategoryTheory.FilteredObject.gr p).obj K) :=
   injective_cokernel_of_isZero _ h
 
 /-! ### Filtered objects with a single jump -/
@@ -159,17 +161,17 @@ private lemma isZero_oneStepObj_obj {X : 𝒜} {c p : ℤ} (h : ¬ p ≤ c) :
     IsZero ((oneStepObj X c).filtration.obj (op p)) := isZero_kernel_stepArrow h
 
 private lemma injective_gradedPiece_oneStepObj (X : 𝒜) [Injective X] (c p : ℤ) :
-    Injective ((gr p).obj (oneStepObj X c)) := by
+    Injective ((CategoryTheory.FilteredObject.gr p).obj (oneStepObj X c)) := by
   by_cases h : p ≤ c
   · by_cases h' : p + 1 ≤ c
-    · exact (isZero_gr_obj_of_isIso_ι_app _ le_rfl (isIso_oneStepObj_ι_app h')).injective
+    · exact (CategoryTheory.FilteredObject.isZero_gr_obj_of_isIso_ι_app _ le_rfl (isIso_oneStepObj_ι_app h')).injective
     · have e : (oneStepObj X c).filtration.obj (op p) ≅ X :=
         @asIso _ _ _ _ ((oneStepObj X c).filtration.ι.app (op p))
           (isIso_oneStepObj_ι_app h)
       have : Injective ((oneStepObj X c).filtration.obj (op p)) :=
         Injective.of_iso e.symm inferInstance
       exact injective_gradedPiece_of_isZero (isZero_oneStepObj_obj h')
-  · exact (isZero_gr_obj_of_isZero _ le_rfl (isZero_oneStepObj_obj h)).injective
+  · exact (CategoryTheory.FilteredObject.isZero_gr_obj_of_isZero _ le_rfl (isZero_oneStepObj_obj h)).injective
 
 /-- A morphism `φ : A.X ⟶ Y` which kills `F^p A` for every `p > c`, read as a morphism of
 filtered objects `A ⟶ oneStepObj Y c`: the components are the `kernel.lift`s of the composites
@@ -194,7 +196,7 @@ above `c`, and injective graded pieces. -/
 private lemma oneStepObj_spec (X : 𝒜) [Injective X] (c : ℤ) :
     IsIso ((oneStepObj X c).filtration.ι.app (op c)) ∧
       (∀ p : ℤ, c + 1 ≤ p → IsZero ((oneStepObj X c).filtration.obj (op p))) ∧
-      ∀ p : ℤ, Injective ((gr p).obj (oneStepObj X c)) :=
+      ∀ p : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj (oneStepObj X c)) :=
   ⟨isIso_oneStepObj_ι_app le_rfl, fun _ hp => isZero_oneStepObj_obj (by omega),
     fun _ => injective_gradedPiece_oneStepObj _ _ _⟩
 
@@ -205,29 +207,29 @@ from its two components is `FilteredObject.biprodObjLift`. -/
 
 private lemma isIso_biprodObj_ι_app {I J : FilteredObject 𝒜 ℤᵒᵖ} {p : ℤ}
     (hI : IsIso (I.filtration.ι.app (op p))) (hJ : IsIso (J.filtration.ι.app (op p))) :
-    IsIso ((biprodObj I J).filtration.ι.app (op p)) := by
-  rw [biprodObj_ι_app]
+    IsIso ((CategoryTheory.FilteredObject.biprodObj I J).filtration.ι.app (op p)) := by
+  rw [CategoryTheory.FilteredObject.biprodObj_ι_app]
   exact isIso_biprod_map _ _
 
 private lemma isZero_biprodObj_obj {I J : FilteredObject 𝒜 ℤᵒᵖ} {p : ℤ}
     (hI : IsZero (I.filtration.obj (op p))) (hJ : IsZero (J.filtration.obj (op p))) :
-    IsZero ((biprodObj I J).filtration.obj (op p)) := isZero_biprod hI hJ
+    IsZero ((CategoryTheory.FilteredObject.biprodObj I J).filtration.obj (op p)) := isZero_biprod hI hJ
 
 /-- The steps of the filtration of a biproduct are the biproducts of the steps. -/
 private lemma biprodObj_step (I J : FilteredObject 𝒜 ℤᵒᵖ) {i j : ℤᵒᵖ} (f : i ⟶ j) :
-    (biprodObj I J).filtration.step f = biprod.map (I.filtration.step f) (J.filtration.step f) := by
-  rw [← cancel_mono ((biprodObj I J).filtration.ι.app j), Filtration.step_comp_ι_app,
-    biprodObj_ι_app, biprodObj_ι_app]
+    (CategoryTheory.Filtration.step (CategoryTheory.FilteredObject.biprodObj I J).filtration f) = biprod.map ((CategoryTheory.Filtration.step I.filtration f)) ((CategoryTheory.Filtration.step J.filtration f)) := by
+  rw [← cancel_mono ((CategoryTheory.FilteredObject.biprodObj I J).filtration.ι.app j), CategoryTheory.Filtration.step_comp_ι_app,
+    CategoryTheory.FilteredObject.biprodObj_ι_app, CategoryTheory.FilteredObject.biprodObj_ι_app]
   apply biprod.hom_ext' <;> simp
 
 /-- The graded pieces of a biproduct are the biproducts of the graded pieces, so the biproduct of
 two filtered objects with injective graded pieces has injective graded pieces. -/
 private lemma injective_gradedPiece_biprodObj {I J : FilteredObject 𝒜 ℤᵒᵖ} (p : ℤ)
-    (hI : Injective ((gr p).obj I)) (hJ : Injective ((gr p).obj J)) :
-    Injective ((gr p).obj (biprodObj I J)) := by
-  have : Injective (cokernel (I.filtration.step (succHom p))) := hI
-  have : Injective (cokernel (J.filtration.step (succHom p))) := hJ
-  exact Injective.of_iso (cokernelIsoOfEq (biprodObj_step I J (succHom p)) ≪≫
+    (hI : Injective ((CategoryTheory.FilteredObject.gr p).obj I)) (hJ : Injective ((CategoryTheory.FilteredObject.gr p).obj J)) :
+    Injective ((CategoryTheory.FilteredObject.gr p).obj (CategoryTheory.FilteredObject.biprodObj I J)) := by
+  have : Injective (cokernel ((CategoryTheory.Filtration.step I.filtration (CategoryTheory.FilteredObject.succHom p)))) := hI
+  have : Injective (cokernel ((CategoryTheory.Filtration.step J.filtration (CategoryTheory.FilteredObject.succHom p)))) := hJ
+  exact Injective.of_iso (cokernelIsoOfEq (biprodObj_step I J (CategoryTheory.FilteredObject.succHom p)) ≪≫
     cokernelBiprodMapIso _ _).symm inferInstance
 
 /-- The two components of a morphism into a biproduct of filtered objects are compatible with the
@@ -277,7 +279,7 @@ private lemma ι_app_comp_toStepInjective [EnoughInjectives 𝒜] (A : FilteredO
     (h : c + 1 ≤ p) : A.filtration.ι.app (op p) ≫ toStepInjective A c = 0 := by
   have h0 : A.filtration.ι.app (op (c + 1)) ≫ toStepInjective A c = 0 := by
     rw [toStepInjective, ← Category.assoc, cokernel.condition, zero_comp]
-  rw [← A.filtration.diagram_map_comp_ι_app (homOfLE h).op, Category.assoc, h0, comp_zero]
+  rw [← (CategoryTheory.Filtration.diagram_map_comp_ι_app A.filtration (homOfLE h).op), Category.assoc, h0, comp_zero]
 
 /-- The kernel of `u_c : A ⟶ I_c` is `F^{c + 1} A`: a morphism to `A` killed by `u_c` factors
 through the `(c + 1)`-st filtration step. -/
@@ -294,8 +296,8 @@ vanishes: where the first factor contributes nothing, the two squares have the s
 private lemma isPullback_biprodObjLift {A J I : FilteredObject 𝒜 ℤᵒᵖ} (f : A ⟶ J) (g : A ⟶ I)
     {i : ℤᵒᵖ} (hJ : IsZero (J.filtration.obj i))
     (hg : IsPullback (g.natTrans.app i) (A.filtration.ι.app i) (I.filtration.ι.app i) g.hom) :
-    IsPullback ((biprodObjLift f g).natTrans.app i) (A.filtration.ι.app i)
-      ((biprodObj J I).filtration.ι.app i) (biprodObjLift f g).hom := by
+    IsPullback ((CategoryTheory.FilteredObject.biprodObjLift f g).natTrans.app i) (A.filtration.ι.app i)
+      ((CategoryTheory.FilteredObject.biprodObj J I).filtration.ι.app i) (CategoryTheory.FilteredObject.biprodObjLift f g).hom := by
   change IsPullback (biprod.lift (f.natTrans.app i) (g.natTrans.app i)) (A.filtration.ι.app i)
     (biprod.map (J.filtration.ι.app i) (I.filtration.ι.app i)) (biprod.lift f.hom g.hom)
   have key : ∀ s : PullbackCone (biprod.map (J.filtration.ι.app i) (I.filtration.ι.app i))
@@ -332,13 +334,13 @@ private lemma exists_biprodInjective [EnoughInjectives 𝒜] (n : ℕ) :
           (I.filtration.ι.app (op p)) u.hom) ∧
         Mono u.hom ∧ IsIso (I.filtration.ι.app (op a)) ∧
         IsZero (I.filtration.obj (op (b + 1))) ∧
-        ∀ p : ℤ, Injective ((gr p).obj I) := by
+        ∀ p : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj I) := by
   induction n with
   | zero =>
     intro A a b hab hA
     obtain rfl : a = b := by simpa using hab
     have hAz : ∀ p : ℤ, a + 1 ≤ p → IsZero (A.filtration.obj (op p)) :=
-      fun p hp => Filtration.isZero_obj_of_le A.filtration hp hA
+      fun p hp => CategoryTheory.Filtration.isZero_obj_of_le A.filtration hp hA
     obtain ⟨hJiso, hJzero, hJinj⟩ := oneStepObj_spec (Injective.under A.X) a
     let u := oneStepHomMk (c := a) (Injective.ι A.X) fun p hp => (hAz p (by omega)).eq_of_src _ _
     have : Mono u.hom := inferInstanceAs (Mono (Injective.ι A.X))
@@ -353,10 +355,10 @@ private lemma exists_biprodInjective [EnoughInjectives 𝒜] (n : ℕ) :
     let ua : A ⟶ J := oneStepHomMk (c := a) (toStepInjective A a)
       (fun p hp => ι_app_comp_toStepInjective A (by omega))
     have hbnd : a + 1 ≤ b := by push_cast at hab; omega
-    have hsnd : (biprodObjLift ua u').hom ≫ biprod.snd = u'.hom := biprod.lift_snd _ _
-    have : Mono (biprodObjLift ua u').hom := mono_of_mono_fac hsnd
-    refine ⟨biprodObj _ I', biprodObjLift ua u', fun p hp => ?_, inferInstance,
-      isIso_biprodObj_ι_app hJiso (Filtration.isIso_ι_app_of_le _ (by omega) hiso'),
+    have hsnd : (CategoryTheory.FilteredObject.biprodObjLift ua u').hom ≫ biprod.snd = u'.hom := biprod.lift_snd _ _
+    have : Mono (CategoryTheory.FilteredObject.biprodObjLift ua u').hom := mono_of_mono_fac hsnd
+    refine ⟨CategoryTheory.FilteredObject.biprodObj _ I', CategoryTheory.FilteredObject.biprodObjLift ua u', fun p hp => ?_, inferInstance,
+      isIso_biprodObj_ι_app hJiso (CategoryTheory.Filtration.isIso_ι_app_of_le _ (by omega) hiso'),
       isZero_biprodObj_obj (hJzero _ (by omega)) hIzero',
       fun p => injective_gradedPiece_biprodObj p (hJinj p) (hinj' p)⟩
     rcases lt_or_ge p (a + 2) with h | h
@@ -364,12 +366,12 @@ private lemma exists_biprodInjective [EnoughInjectives 𝒜] (n : ℕ) :
       have hzfst : (biprod.fst : J.filtration.obj (op (a + 1)) ⊞
           I'.filtration.obj (op (a + 1)) ⟶ _) = 0 :=
         (hJzero (a + 1) le_rfl).eq_of_tgt _ _
-      have hw : (biprodObj J I').filtration.ι.app (op (a + 1)) ≫ biprod.fst = 0 := by
+      have hw : (CategoryTheory.FilteredObject.biprodObj J I').filtration.ι.app (op (a + 1)) ≫ biprod.fst = 0 := by
         change biprod.map (J.filtration.ι.app (op (a + 1)))
           (I'.filtration.ι.app (op (a + 1))) ≫ biprod.fst = 0
         rw [biprod.map_fst, hzfst, zero_comp]
       refine isPullback_of_factorsThru _ _ _ _ biprod.fst
-        ((biprodObjLift ua u').comm (op (a + 1))) hw
+        ((CategoryTheory.FilteredObject.biprodObjLift ua u').comm (op (a + 1))) hw
         (fun T x hx => exists_comp_ι_app_eq_of_comp_toStepInjective_eq_zero A a x ?_)
       have hx' : x ≫ biprod.lift ua.hom u'.hom ≫ biprod.fst = 0 := hx
       rwa [biprod.lift_fst] at hx'
@@ -382,3 +384,4 @@ end CochainComplex.FilteredInjective.Resolution
 end FilteredInjectiveResolutionDegreeZero
 
 end
+end Stacks

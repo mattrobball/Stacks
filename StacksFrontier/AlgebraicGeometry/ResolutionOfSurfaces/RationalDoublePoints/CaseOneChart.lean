@@ -38,13 +38,15 @@ the Claim:
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Case I and good coordinates as properties of a local ring -/
 
@@ -297,8 +299,8 @@ theorem exists_eval_eq_zero_and_chartPoint {k : Type*} [Field k]
     (a : Fin 3 → Fin 3 → k) (hupper : ∀ p q, q < p → a p q = 0)
     (hunit : ∃ p q, p ≤ q ∧ a p q ≠ 0) (hcase : ¬ IsScalarSqLinear a)
     (I : Ideal (MvPolynomial (Fin 2) k)) (hI : I ≠ ⊤)
-    (hmem : (C (a 0 0) + C (a 0 1) * X 0 + C (a 0 2) * X 1 + C (a 1 1) * X 0 ^ 2 +
-      C (a 1 2) * X 0 * X 1 + C (a 2 2) * X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
+    (hmem : (C (a 0 0) + C (a 0 1) * _root_.MvPolynomial.X 0 + C (a 0 2) * _root_.MvPolynomial.X 1 + C (a 1 1) * _root_.MvPolynomial.X 0 ^ 2 +
+      C (a 1 2) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C (a 2 2) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
     ∃ c : Fin 2 → k, (∀ f ∈ I, eval c f = 0) ∧
       a 0 0 + a 0 1 * c 0 + a 0 2 * c 1 + a 1 1 * (c 0 * c 0) + a 1 2 * (c 0 * c 1)
           + a 2 2 * (c 1 * c 1) = 0 ∧
@@ -310,10 +312,10 @@ theorem exists_eval_eq_zero_and_chartPoint {k : Type*} [Field k]
   · have h := hc _ (Ideal.pow_le_self (by norm_num) hmem)
     simp only [map_add, map_mul, map_pow, eval_C, eval_X] at h
     linear_combination h
-  · have h := hc _ ((MvPolynomial.pderiv (0 : Fin 2)).map_mem_of_mem_ideal_sq I hmem)
+  · have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (0 : Fin 2)) I hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
-  · have h := hc _ ((MvPolynomial.pderiv (1 : Fin 2)).map_mem_of_mem_ideal_sq I hmem)
+  · have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (1 : Fin 2)) I hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
 
@@ -517,7 +519,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {x : Fin 3 → A}
 
 /-- The chart presentation sends the variable `yⱼ₊₁` to the class of the fraction `xⱼ₊₁/x₁`. -/
 theorem chartPresentation_X (hx : ∀ i, x i ∈ maximalIdeal A) (j : Fin 2) :
-    chartPresentation S hx (X j) = Ideal.Quotient.mk _ (chartFraction S hx j.succ) := by
+    chartPresentation S hx (_root_.MvPolynomial.X j) = Ideal.Quotient.mk _ (chartFraction S hx j.succ) := by
   simp [chartPresentation]
 
 /-- **Every element of the chart is a constant modulo `(y₂ - t₂, y₃ - t₃)`**, the chart being
@@ -657,7 +659,7 @@ theorem isScalarSqLinear_restrict_of_chartFraction_mem (hx : ∀ i, x i ∈ maxi
       obtain ⟨p, r, hpr, hne⟩ := hunit
       exact ⟨p, r, hpr, fun h => hne ((residue_eq_zero_iff _).mp h)⟩)
     hcase _ hNmax.ne_top hmem
-  have hXj : (X j : MvPolynomial (Fin 2) (ResidueField A)) ∈
+  have hXj : (_root_.MvPolynomial.X j : MvPolynomial (Fin 2) (ResidueField A)) ∈
       (M.map (Ideal.Quotient.mk (Ideal.span
         {algebraMap A (affineBlowupAlgebra (maximalIdeal A) (x 0) S) (x 0)}))).comap
           (chartPresentation S hx) := by
@@ -744,7 +746,7 @@ theorem map_maximalIdeal_eq_span_of_isGoodCoordinateForm (x : Fin 3 → A)
         {algebraMap A (affineBlowupAlgebra (maximalIdeal A) ((x ∘ σ) 0) S) ((x ∘ σ) 0)}))).comap
           (chartPresentation S hxσ)) ^ 2 := by
     have : (fun p r => residue A (a' p r)) = upperSymm fun p r => residue A (a (σ p) (σ r)) :=
-      funext fun p => funext fun r => hres p r
+      _root_.funext fun p => _root_.funext fun r => hres p r
     rw [this, quadraticFormPoly_upperSymm]
     exact hmem
   have hsq := isScalarSqLinear_restrict_of_chartFraction_mem S hxσ hspanσ a'
@@ -819,7 +821,7 @@ theorem isGoodCoordinate_chart_aux (hx : ∀ i, x i ∈ maximalIdeal A)
 
 /-- The chart presentation sends `yⱼ₊₁ - t̄` to the class of `xⱼ₊₁/x₁ - t`. -/
 theorem chartPresentation_X_sub_C (hx : ∀ i, x i ∈ maximalIdeal A) (j : Fin 2) (t : A) :
-    chartPresentation S hx (X j - C (residue A t)) =
+    chartPresentation S hx (_root_.MvPolynomial.X j - C (residue A t)) =
       Ideal.Quotient.mk _ (chartFraction S hx j.succ - algebraMap A _ t) := by
   simp [chartPresentation]
 
@@ -881,7 +883,7 @@ theorem isGoodCoordinate_localization_of_chart (hx : ∀ i, x i ∈ maximalIdeal
   have hz : ∀ (j : Fin 2) (t : A), residue A t = c j →
       chartFraction S hx j.succ - algebraMap A _ t ∈ M := by
     intro j t ht
-    refine mem_of_chartPresentation_mem S hx M hle (f := X j - C (residue A t)) ?_
+    refine mem_of_chartPresentation_mem S hx M hle (f := _root_.MvPolynomial.X j - C (residue A t)) ?_
       (chartPresentation_X_sub_C S hx j t)
     rw [hNeq, RingHom.mem_ker, map_sub, eval_X, eval_C, ht, sub_self]
   have hMeq := eq_span_chartFraction_sub_of_le S hx hspan M u v <| Ideal.span_le.mpr <| by
@@ -1038,3 +1040,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,8 +47,8 @@ limits. This is the ℓ-adic sheaf of the Leray step of the reduction of the wei
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower CategoryTheory.Abelian
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -60,32 +60,32 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 powers of `ℓ`. -/
 theorem towerObj_comp_annihilated {C D : Type*} [Category* C] [Category* D] [Preadditive C]
     [Preadditive D] (P : ℕᵒᵖ ⥤ C) (Φ : C ⥤ D) [Φ.Additive] {ℓ : ℕ}
-    (hP : ∀ n, ℓ ^ (n + 1) • 𝟙 (towerObj P n) = 0) (n : ℕ) :
-    ℓ ^ (n + 1) • 𝟙 (towerObj (P ⋙ Φ) n) = 0 := by
-  change ℓ ^ (n + 1) • 𝟙 (Φ.obj (towerObj P n)) = 0
+    (hP : ∀ n, ℓ ^ (n + 1) • 𝟙 (CategoryTheory.towerObj P n) = 0) (n : ℕ) :
+    ℓ ^ (n + 1) • 𝟙 (CategoryTheory.towerObj (P ⋙ Φ) n) = 0 := by
+  change ℓ ^ (n + 1) • 𝟙 (Φ.obj (CategoryTheory.towerObj P n)) = 0
   rw [← Φ.map_id, ← Φ.map_nsmul, hP n, Φ.map_zero]
 
 /-- **The stable image tower and `T` have isomorphic limits after any functor**: they are
 pro-isomorphic. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.isIso_limMap_whiskerRight_stableImageι
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.isIso_limMap_whiskerRight_stableImageι
     {C D' : Type*} [Category* C] [Abelian C] [Category* D'] {T S : ℕᵒᵖ ⥤ C} {ℓ : ℕ}
-    (L : LESData T S ℓ) [IsNoetherianObject (towerObj S 0)] (Φ : C ⥤ D')
+    (L : LESData T S ℓ) [IsNoetherianObject (CategoryTheory.towerObj S 0)] (Φ : C ⥤ D')
     [HasLimit (L.stableImageTower ⋙ Φ)] [HasLimit (T ⋙ Φ)] :
     IsIso (limMap (Functor.whiskerRight L.stableImageι Φ)) :=
   isIso_limMap_of_proInverse (Functor.whiskerRight L.stableImageι Φ) (fun n => n + L.shift + 1)
     (fun n => by omega) (fun n n' h => by dsimp; omega)
     (fun n => Φ.map (L.stableImageRetraction n))
     (fun n n' h => by
-      change Φ.map (towerMap T _) ≫ Φ.map (L.stableImageRetraction n) =
-        Φ.map (L.stableImageRetraction n') ≫ Φ.map (towerMap L.stableImageTower h)
+      change Φ.map (CategoryTheory.towerMap T _) ≫ Φ.map (L.stableImageRetraction n) =
+        Φ.map (L.stableImageRetraction n') ≫ Φ.map (CategoryTheory.towerMap L.stableImageTower h)
       rw [← Φ.map_comp, ← Φ.map_comp, L.towerMap_stableImageRetraction h])
     (fun n => by
       change Φ.map (L.stableImageRetraction n) ≫ Φ.map (L.stableImageι.app (op n)) =
-        Φ.map (towerMap T _)
+        Φ.map (CategoryTheory.towerMap T _)
       rw [← Φ.map_comp, L.stableImageRetraction_ι])
     (fun n => by
       change Φ.map (L.stableImageι.app (op (n + L.shift + 1))) ≫
-          Φ.map (L.stableImageRetraction n) = Φ.map (towerMap L.stableImageTower _)
+          Φ.map (L.stableImageRetraction n) = Φ.map (CategoryTheory.towerMap L.stableImageTower _)
       rw [← Φ.map_comp, L.stableImageι_stableImageRetraction])
 
 /-- The absolute-value bound on characteristic roots is invariant under an equivariant
@@ -101,19 +101,19 @@ theorem isCharpolyNormMixedOfWeightLE_iff_of_iso {ℓ : ℕ} [Fact ℓ.Prime]
   exact ⟨fun hM => hM.of_surjective (p := L.toLinearMap) hcomm L.surjective,
     fun hN => hN.of_injective (j := L.toLinearMap) hcomm L.injective⟩
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-- The torsion-free model `ℓᴺ G` of `G`, `N` its torsion bound: isogenous to `G`, with flat
 levels. -/
@@ -122,7 +122,7 @@ abbrev LAdicSheaf.flatModel (G : LAdicSheaf B U ℓ) : LAdicSheaf B U ℓ :=
 
 /-- The level `G'ₙ` of the flat model `G'` of `G` satisfies `PowExact ℓ (n + 1)`. -/
 theorem LAdicSheaf.powExact_etaleLevel_flatModel (G : LAdicSheaf B U ℓ) (n : ℕ) :
-    PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B U ℓ (LAdicSheaf.flatModel B ℓ G) n) :=
+    CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B U ℓ (LAdicSheaf.flatModel B ℓ G) n) :=
   LAdicSheaf.powExact_etaleLevel_torsionFreeModel B U ℓ G le_rfl n
 
 /-- **The tower `n ↦ R^r g_! G'ₙ`** of the flat model `G'` of `G`, with `ℤ_ℓ`-coefficients. -/
@@ -141,13 +141,13 @@ abbrev LAdicSheaf.lowerShriekTowerLES (G : LAdicSheaf B U ℓ) (r : ℤ) :
 omit [AlgebraicGeometry.IsNoetherian W.obj] in
 /-- The level `R^r g_! G'ₙ` of the tower is killed by `ℓ ^ (n + 1)`. -/
 theorem LAdicSheaf.lowerShriekTower_annihilated (G : LAdicSheaf B U ℓ) (r : ℤ) (n : ℕ) :
-    ℓ ^ (n + 1) • 𝟙 (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G r) n) = 0 :=
+    ℓ ^ (n + 1) • 𝟙 (CategoryTheory.towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G r) n) = 0 :=
   towerObj_comp_annihilated _ _ (LAdicSheaf.padicTower_annihilated B U ℓ _) n
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] in
 /-- The stable images of `n ↦ R^r g_! G'ₙ` form a strict ℓ-adic tower. -/
 theorem LAdicSheaf.isStrict_lowerShriekStableImage (G : LAdicSheaf B U ℓ) (r : ℤ)
-    [IsNoetherianObject (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G (r + 1)) 0)] :
+    [IsNoetherianObject (CategoryTheory.towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G (r + 1)) 0)] :
     IsStrict (LAdicSheaf.lowerShriekTowerLES B ℓ g jg G r).stableImageTower ℓ :=
   IsStrict.of_isCokernel
     ((LAdicSheaf.lowerShriekTowerLES B ℓ g jg G r).stableImage_annihilated
@@ -159,8 +159,8 @@ theorem LAdicSheaf.isStrict_lowerShriekStableImage (G : LAdicSheaf B U ℓ) (r :
 Noetherian object, and the stable images of `n ↦ R^r g_! G'ₙ`, read as sheaves of
 `ℤ/ℓⁿ⁺¹ℤ`-modules on Stacks 021B, are constructible. -/
 def LAdicSheaf.HigherDirectImageShriekCondition (G : LAdicSheaf B U ℓ) (r : ℕ) : Prop :=
-  ∃ _ : IsNoetherianObject (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G ((r : ℤ) + 1)) 0),
-    ∀ n, IsConstructibleModuleSheaf B W (ZMod (ℓ ^ (n + 1)))
+  ∃ _ : IsNoetherianObject (CategoryTheory.towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G ((r : ℤ) + 1)) 0),
+    ∀ n, AlgebraicGeometry.IsConstructibleModuleSheaf B W (ZMod (ℓ ^ (n + 1)))
       (strictTowerLevel _ (LAdicSheaf.isStrict_lowerShriekStableImage B ℓ g jg G r) n)
 
 open Classical in
@@ -188,7 +188,7 @@ def LAdicSheaf.padicTowerHigherDirectImageShriekIso (G : LAdicSheaf B U ℓ) (r 
 section Cohomology
 
 variable {k : Type u} [Field k] [Fintype k] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
-  [QuasiCompact fW] [IsSeparated fW] (jW : CompactificationOf (Over.mk fW))
+  [QuasiCompact fW] [IsSeparated fW] (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **`H^p_c(W_k̄, R^r g_! G) ⊗ ℚ_ℓ` is the rational limit of `n ↦ H^p_c(W_k̄, R^r g_! G'ₙ)`.** -/

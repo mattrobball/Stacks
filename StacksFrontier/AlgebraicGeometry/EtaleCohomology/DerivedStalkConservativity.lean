@@ -49,13 +49,13 @@ it is an isomorphism by Tag 03PU for abelian sheaves; and a morphism of the deri
 inducing isomorphisms on all cohomology sheaves is an isomorphism. -/
 theorem isIso_of_forall_isIso_smallEtaleDerivedStalkAb {X : Scheme.{u}}
     {M N : smallEtaleDerivedCategory X} (φ : M ⟶ N)
-    (h : ∀ x : GeometricPoint X, IsIso ((smallEtaleDerivedStalkAb x.hom).map φ)) :
+    (h : ∀ x : AlgebraicGeometry.GeometricPoint X, IsIso ((smallEtaleDerivedStalkAb x.hom).map φ)) :
     IsIso φ := by
   rw [DerivedCategory.isIso_iff]
   intro n
   rw [isIso_iff_forall_isIso_smallEtaleStalkAb]
   intro x
-  exact ((smallEtaleStalkAb x.hom).isIso_homologyFunctor_map_mapDerivedCategory_map_iff φ n).1
+  exact ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff (smallEtaleStalkAb x.hom) φ n)).1
     inferInstance
 
 end Stacks.EtaleCohomology

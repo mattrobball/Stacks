@@ -43,9 +43,10 @@ assertion is unchanged.
 * [Stacks Project, Tag 08E3](https://stacks.math.columbia.edu/tag/08E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,8 +54,8 @@ namespace AdicKoszul
 
 universe u v
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
-  HomologicalComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
+  _root_.HomologicalComplex
 
 /-! ### Transparency-stable rewriting helpers
 
@@ -300,7 +301,7 @@ private theorem koszulPowerUnit_transition {A : Type u} [CommRing A] {r : ℕ}
   congr 1
   have hSpec := Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec
-      (_root_.koszulPowerComplexes_form_inverseSystem f))))
+      (koszulPowerComplexes_form_inverseSystem f))))
   have hunit' : AdicKoszul.koszulPowerUnitChain f m ≫
       AdicKoszul.koszulPowerTransition f m n hmn =
         AdicKoszul.koszulPowerUnitChain f n := hSpec.2.2.2.2.2.2.1 m n hmn
@@ -343,7 +344,7 @@ private theorem koszulPowerUnit_eq_koszulUnitChain {A : Type u} [CommRing A] {r 
   apply HomologicalComplex.from_single_hom_ext
   have hSpec := Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec
-      (_root_.koszulPowerComplexes_form_inverseSystem f))))
+      (koszulPowerComplexes_form_inverseSystem f))))
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro a
@@ -615,3 +616,4 @@ public theorem exists_koszulPower_lift {A : Type u} [CommRing A] {r : ℕ}
 end AdicKoszul
 
 end
+end Stacks

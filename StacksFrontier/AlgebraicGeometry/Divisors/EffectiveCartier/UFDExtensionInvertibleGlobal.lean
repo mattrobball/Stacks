@@ -108,16 +108,16 @@ namespace Stacks.UFDExtensionGlobal
 pointwise form of that predicate. -/
 theorem isInvertible_iff_isFiniteLocallyFreeOfRank_one {X : Scheme.{u}} (M : X.Modules) :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M ↔
-      Scheme.Modules.IsFiniteLocallyFreeOfRank M 1 :=
+      AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M 1 :=
   (Stacks.ModuleDescent.isInvertible_iff_isFiniteLocallyFreeOfRank_one X M).trans
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).symm
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).symm
 
 /-- Invertibility depends only on the isomorphism class of a sheaf of modules. -/
 theorem isInvertible_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M) :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N :=
   (isInvertible_iff_isFiniteLocallyFreeOfRank_one N).2
-    (Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
       ((isInvertible_iff_isFiniteLocallyFreeOfRank_one M).1 h))
 
 /-- The restriction of an invertible module along an open immersion is invertible. -/
@@ -126,7 +126,7 @@ theorem isInvertible_restrict {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion 
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (M.restrict g) :=
   (isInvertible_iff_isFiniteLocallyFreeOfRank_one _).2
-    (Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict g
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict g
       ((isInvertible_iff_isFiniteLocallyFreeOfRank_one M).1 h))
 
 /-- **Restriction along a factored open immersion.** If an open immersion `f'` factors as
@@ -159,7 +159,7 @@ theorem isInvertible_of_isInvertible_restrict {X : Scheme.{u}} (M : X.Modules) {
       (U i).toScheme.ringCatSheaf.property (M.restrict (U i).ι)) :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M :=
   (isInvertible_iff_isFiniteLocallyFreeOfRank_one M).2
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U hU fun i =>
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U hU fun i =>
       (isInvertible_iff_isFiniteLocallyFreeOfRank_one _).1 (h i))
 
 section TwoChart
@@ -184,8 +184,8 @@ noncomputable def twoTrans (i j : ULift.{u} Bool) {V : X.Opens}
   match i, j, hi, hj with
   | ⟨false⟩, ⟨false⟩, _, _ => LinearEquiv.refl _ _
   | ⟨true⟩, ⟨true⟩, _, _ => LinearEquiv.refl _ _
-  | ⟨false⟩, ⟨true⟩, hi, hj => localAppEquiv ψ V (le_inf hi hj)
-  | ⟨true⟩, ⟨false⟩, hi, hj => (localAppEquiv ψ V (le_inf hj hi)).symm
+  | ⟨false⟩, ⟨true⟩, hi, hj => AlgebraicGeometry.localAppEquiv ψ V (le_inf hi hj)
+  | ⟨true⟩, ⟨false⟩, hi, hj => (AlgebraicGeometry.localAppEquiv ψ V (le_inf hj hi)).symm
 
 /-- The comparison isomorphisms of the two-chart datum commute with the restriction maps. -/
 theorem twoTrans_map (i j : ULift.{u} Bool) {V W : X.Opens} (hi : V ≤ twoOpens U₀ U₁ i)
@@ -197,14 +197,14 @@ theorem twoTrans_map (i j : ULift.{u} Bool) {V W : X.Opens} (hi : V ≤ twoOpens
   obtain ⟨i⟩ := i; obtain ⟨j⟩ := j
   cases i <;> cases j
   · rfl
-  · exact (localAppFun_naturality ψ.hom (le_inf hi hj) (le_inf (hWV.trans hi) (hWV.trans hj))
+  · exact (AlgebraicGeometry.localAppFun_naturality ψ.hom (le_inf hi hj) (le_inf (hWV.trans hi) (hWV.trans hj))
       (homOfLE hWV) s).symm
-  · refine (localAppEquiv ψ W (le_inf (hWV.trans hj) (hWV.trans hi))).symm_apply_eq.2 ?_
+  · refine (AlgebraicGeometry.localAppEquiv ψ W (le_inf (hWV.trans hj) (hWV.trans hi))).symm_apply_eq.2 ?_
     refine Eq.symm ?_
-    refine (localAppFun_naturality ψ.hom (le_inf hj hi)
+    refine (AlgebraicGeometry.localAppFun_naturality ψ.hom (le_inf hj hi)
       (le_inf (hWV.trans hj) (hWV.trans hi)) (homOfLE hWV) _).symm.trans ?_
     exact congrArg (N₁.val.map (homOfLE hWV).op)
-      ((localAppEquiv ψ V (le_inf hj hi)).apply_symm_apply s)
+      ((AlgebraicGeometry.localAppEquiv ψ V (le_inf hj hi)).apply_symm_apply s)
   · rfl
 
 /-- The comparison isomorphisms of the two-chart datum satisfy the cocycle condition. -/
@@ -216,10 +216,10 @@ theorem twoTrans_trans (i j k : ULift.{u} Bool) {V : X.Opens} (hi : V ≤ twoOpe
   cases i <;> cases j <;> cases k
   · rfl
   · rfl
-  · exact (localAppEquiv ψ V (le_inf hi hj)).symm_apply_apply s
+  · exact (AlgebraicGeometry.localAppEquiv ψ V (le_inf hi hj)).symm_apply_apply s
   · rfl
   · rfl
-  · exact (localAppEquiv ψ V (le_inf hj hk)).apply_symm_apply s
+  · exact (AlgebraicGeometry.localAppEquiv ψ V (le_inf hj hk)).apply_symm_apply s
   · rfl
   · rfl
 
@@ -299,7 +299,7 @@ variable {X : Scheme.{u}}
 `U ⊆ X` be an open whose complementary points have unique factorization local rings, and let `N`
 be a sheaf of `𝒪_X`-modules whose restriction to `U` is invertible. Then there is an invertible
 sheaf of `𝒪_X`-modules whose restriction to `U` is isomorphic to that of `N`. -/
-theorem exists_isInvertible_restrict_iso [IsNoetherian X] (U : X.Opens) (N : X.Modules)
+theorem exists_isInvertible_restrict_iso [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (N : X.Modules)
     (hUFD : ∀ x : X, x ∉ U → UniqueFactorizationMonoid (X.presheaf.stalk x))
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property (N.restrict U.ι)) :
@@ -328,8 +328,8 @@ theorem exists_isInvertible_restrict_iso [IsNoetherian X] (U : X.Opens) (N : X.M
   have : IsAffine W.toScheme := hWaff
   have : CompactSpace W.toScheme :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (W : Set X))
-  have : IsNoetherian W.toScheme :=
-    (isNoetherian_iff W.toScheme).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsNoetherian W.toScheme :=
+    (AlgebraicGeometry.isNoetherian_iff W.toScheme).2 ⟨inferInstance, inferInstance⟩
   have hrange : Set.range ((W.ι ⁻¹ᵁ U).ι ≫ W.ι).base = Set.range (U ⊓ W : X.Opens).ι.base := by
     rw [Scheme.Opens.range_ι]
     simp [Set.range_comp, Set.image_preimage_eq_inter_range]
@@ -348,7 +348,7 @@ theorem exists_isInvertible_restrict_iso [IsNoetherian X] (U : X.Opens) (N : X.M
     (W.stalkIso y).commRingCatIsoToRingEquiv.toMulEquiv.symm.uniqueFactorizationMonoid
       (hUFD _ hy)
   obtain ⟨M, hM, ⟨eM⟩⟩ :=
-    exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization (W := W.toScheme)
+    AlgebraicGeometry.exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization (W := W.toScheme)
       (W.ι ⁻¹ᵁ U) (N.restrict ((W.ι ⁻¹ᵁ U).ι ≫ W.ι)) hUFDW
   have e₁ : N.restrict ((W.ι ⁻¹ᵁ U).ι ≫ W.ι) ≅
       ((Scheme.Modules.pushforward W.ι).obj M).restrict ((W.ι ⁻¹ᵁ U).ι ≫ W.ι) :=
@@ -389,13 +389,13 @@ invertible `𝒪_X`-module.
 
 The source states this for `X` locally Noetherian, which is
 `AlgebraicGeometry.exists_isInvertible_pullback_iso_of_isLocallyNoetherian`. -/
-theorem exists_isInvertible_pullback_iso_of_uniqueFactorization {X : Scheme.{u}} [IsNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isInvertible_pullback_iso_of_uniqueFactorization {X : Scheme.{u}} [IsNoetherian X]
     (U : X.Opens) (L : U.toScheme.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property L]
     (hUFD : ∀ x : X, x ∉ U → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     ∃ L' : X.Modules,
-      AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
+      Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
         Nonempty (L ≅ (Scheme.Modules.pullback U.ι).obj L') := by
   have c : ((Scheme.Modules.pushforward U.ι).obj L).restrict U.ι ≅ L :=
     (Scheme.Modules.restrictFunctorAdjCounitIso U.ι).app L

@@ -19,7 +19,7 @@ universe u
 
 section TowerFamily
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- **A level of the recursion, mixed: one produced extension serves the terminal members and the
 trivial ones at once.**
@@ -56,13 +56,13 @@ theorem familyTowerSolvable_of_forall_terminal (p : ℕ) [Fact p.Prime]
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (hepp : ∀ i, EppCondition A (B i) p)
     (halt : ∀ i, Module.finrank (L i) (M i) = 1 ∨
@@ -70,7 +70,7 @@ theorem familyTowerSolvable_of_forall_terminal (p : ℕ) [Fact p.Prime]
         IsGalois (L i) (M i) ∧ (Module.finrank (L i) (M i)).Prime)) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   classical
   obtain ⟨K₂, _, _, _, _, _, hsol⟩ :=
@@ -80,8 +80,8 @@ theorem familyTowerSolvable_of_forall_terminal (p : ℕ) [Fact p.Prime]
   refine ⟨K₂, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
   intro i
   by_cases h1 : Module.finrank (L i) (M i) = 1
-  · exact ⟨canonicalBaseChange A (C i) K (M i) K₂,
-      isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K₂ _
+  · exact ⟨IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K₂,
+      IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K₂ _
         (isWeaklyUnramified_of_finrank_eq_one A (B i) (C i) K (L i) (M i) (hweak i) h1)⟩
   · exact hsol ⟨i, h1⟩
 
@@ -92,7 +92,7 @@ private theorem charZero_or_charP_of_isFractionRing (A K L : Type u)
     [Algebra A K] [Algebra A L] [Algebra K L] [IsFractionRing A K] [IsScalarTower A K L]
     (p : ℕ) [Fact p.Prime] [CharP (IsLocalRing.ResidueField A) p] :
     CharZero L ∨ CharP L p :=
-  charZero_or_charP_of_injective (algebraMap A L)
+  IsDiscreteValuationRing.charZero_or_charP_of_injective (algebraMap A L)
     (by rw [IsScalarTower.algebraMap_eq A K L]
         exact (algebraMap K L).injective.comp (IsFractionRing.injective A K))
     (IsLocalRing.residue A) p
@@ -130,7 +130,7 @@ theorem terminal_of_normal_of_finrank_prime
   · have hbot : separableClosure L M = ⊥ := IntermediateField.finrank_eq_one_iff.mp h1
     have hpi : IsPurelyInseparable L M := separableClosure.eq_bot_iff.mp hbot
     refine Or.inl ⟨hpi, ?_⟩
-    have hcq : CharP L q := charP_of_finrank_eq_prime L M hq hdeg
+    have hcq : CharP L q := IsDiscreteValuationRing.charP_of_finrank_eq_prime L M hq hdeg
     have hzero : ((q : ℕ) : L) = 0 := @CharP.cast_eq_zero L _ q hcq
     rcases charZero_or_charP_of_isFractionRing A K L p with hc | hc
     · let := hc
@@ -179,19 +179,19 @@ theorem familyTowerSolvable_of_forall_finrank_prime (p : ℕ) [Fact p.Prime]
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (hepp : ∀ i, EppCondition A (B i) p)
     (hpr : ∀ i, Module.finrank (L i) (M i) = 1 ∨ (Module.finrank (L i) (M i)).Prime) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   refine familyTowerSolvable_of_forall_terminal p hprime ι A K B C L M hweak hepp ?_
   intro i
@@ -297,32 +297,32 @@ theorem familyTowerSolvable_of_forall_terminal_or_isWeaklyUnramified (p : ℕ) [
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (hepp : ∀ i, EppCondition A (B i) p)
-    (halt : ∀ i, IsWeaklyUnramified A (C i) ∨
+    (halt : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
       (IsPurelyInseparable (L i) (M i) ∧ Module.finrank (L i) (M i) = p ∨
         IsGalois (L i) (M i) ∧ (Module.finrank (L i) (M i)).Prime)) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   classical
   obtain ⟨K₂, _, _, _, _, _, hsol⟩ :=
-    hprime {i : ι // ¬ IsWeaklyUnramified A (C i)} A K (fun j => B j.val) (fun j => C j.val)
+    hprime {i : ι // ¬ IsDiscreteValuationRing.IsWeaklyUnramified A (C i)} A K (fun j => B j.val) (fun j => C j.val)
       (fun j => L j.val) (fun j => M j.val) (fun j => hweak j.val) (fun j => hepp j.val)
       (fun j => (halt j.val).resolve_left j.property)
   refine ⟨K₂, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
   intro i
-  by_cases hw : IsWeaklyUnramified A (C i)
-  · exact ⟨canonicalBaseChange A (C i) K (M i) K₂,
-      isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K₂ _ hw⟩
+  by_cases hw : IsDiscreteValuationRing.IsWeaklyUnramified A (C i)
+  · exact ⟨IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K₂,
+      IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A (C i) K (M i) K₂ _ hw⟩
   · exact hsol ⟨i, hw⟩
 
 /-- **The per-member trichotomy of the layer recursion: carried, terminal, or splittable.**
@@ -370,37 +370,37 @@ theorem isWeaklyUnramified_or_terminal_or_exists_properNormal (p : ℕ) [Fact p.
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharP (IsLocalRing.ResidueField A) p]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Module.Finite L M] [Normal L M]
-    (hweak : IsWeaklyUnramified A B) :
-    IsWeaklyUnramified A C ∨
+    (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B) :
+    IsDiscreteValuationRing.IsWeaklyUnramified A C ∨
       (IsPurelyInseparable L M ∧ Module.finrank L M = p ∨
         IsGalois L M ∧ (Module.finrank L M).Prime) ∨
       ∃ E : IntermediateField L M, Normal L E ∧
         1 < Module.finrank L E ∧ 1 < Module.finrank E M := by
   classical
-  let : IsIntegralClosure C B M := isIntegralClosure_of_isAdicComplete B C L M
+  let : IsIntegralClosure C B M := IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
   let : Module.Finite B (integralClosure B M) :=
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
   let : Module.Finite B C := Module.Finite.equiv
     (IsIntegralClosure.equiv B (integralClosure B M) M C).toLinearEquiv
-  let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := isAdicComplete_of_finite B C
+  let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := IsDiscreteValuationRing.isAdicComplete_of_finite B C
   -- the carried alternative, from weak unramifiedness of the upper step
-  have hcarried (hBC : IsWeaklyUnramified B C) :
-      IsWeaklyUnramified A C ∨
+  have hcarried (hBC : IsDiscreteValuationRing.IsWeaklyUnramified B C) :
+      IsDiscreteValuationRing.IsWeaklyUnramified A C ∨
         (IsPurelyInseparable L M ∧ Module.finrank L M = p ∨
           IsGalois L M ∧ (Module.finrank L M).Prime) ∨
         ∃ E : IntermediateField L M, Normal L E ∧
           1 < Module.finrank L E ∧ 1 < Module.finrank E M :=
-    Or.inl (isWeaklyUnramified_trans A B C hweak hBC)
+    Or.inl (IsDiscreteValuationRing.isWeaklyUnramified_trans A B C hweak hBC)
   by_cases h1 : Module.finrank L M = 1
   · refine hcarried ?_
-    have hd := ramificationIdx_dvd_finrank_of_isLocalRing B C
+    have hd := IsDiscreteValuationRing.ramificationIdx_dvd_finrank_of_isLocalRing B C
     rw [← IsFractionRing.finrank_eq B L C M, h1] at hd
-    exact (isWeaklyUnramified_iff_ramificationIdx_eq_one B C).mpr (Nat.dvd_one.mp hd)
+    exact (IsDiscreteValuationRing.isWeaklyUnramified_iff_ramificationIdx_eq_one B C).mpr (Nat.dvd_one.mp hd)
   have hnontriv : 1 < Module.finrank L M := lt_of_le_of_ne Module.finrank_pos (Ne.symm h1)
   by_cases hproper : ∃ E : IntermediateField L M, Normal L E ∧ E ≠ ⊥ ∧ E ≠ ⊤
   · obtain ⟨E, hE, hbot, htop⟩ := hproper
@@ -435,11 +435,11 @@ theorem isWeaklyUnramified_or_terminal_or_exists_properNormal (p : ℕ) [Fact p.
     let : IsGalois L M := ⟨⟩
     let R := integralClosure B M
     let : IsDiscreteValuationRing R :=
-      (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).1
+      (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).1
     let := IsIntegralClosure.MulSemiringAction B L M R
     let P := IsLocalRing.maximalIdeal R
     let I := P.inertia Gal(M/L)
-    let : I.Normal := normal_inertia_maximalIdeal Gal(M/L) R
+    let : I.Normal := IsDiscreteValuationRing.normal_inertia_maximalIdeal Gal(M/L) R
     let E := IntermediateField.fixedField I
     rcases htriv E with hE | hE
     · -- the inertia group is everything, so the Galois group is solvable and the degree is prime
@@ -448,14 +448,14 @@ theorem isWeaklyUnramified_or_terminal_or_exists_properNormal (p : ℕ) [Fact p.
         simpa only [IntermediateField.fixingSubgroup_bot] using h.symm
       let : CharP (IsLocalRing.ResidueField B) p := charP_of_injective_algebraMap
         (algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)).injective p
-      have hsolI : Group.IsSolvable I := isSolvable_inertia B L M p P
+      have hsolI : Group.IsSolvable I := IsDiscreteValuationRing.isSolvable_inertia B L M p P
       rw [hI] at hsolI
       let := hsolI
       let : Group.IsSolvable Gal(M/L) := Group.isSolvable_of_surjective
         (f := (Subgroup.topEquiv : (⊤ : Subgroup Gal(M/L)) ≃* Gal(M/L)).toMonoidHom)
         Subgroup.topEquiv.surjective
       obtain ⟨E', hgal, hp, hcyc, -, -, -⟩ :=
-        exists_intermediateField_prime_finrank_of_isSolvable L M hnontriv
+        IsDiscreteValuationRing.exists_intermediateField_prime_finrank_of_isSolvable L M hnontriv
       let := hgal
       have htopE : E' = ⊤ := (htriv E').resolve_left fun h =>
         hp.ne_one (IntermediateField.finrank_eq_one_iff.mpr h)
@@ -470,10 +470,10 @@ theorem isWeaklyUnramified_or_terminal_or_exists_properNormal (p : ℕ) [Fact p.
       let eR := (eE.restrictScalars B).mapIntegralClosure
       let : IsLocalRing (integralClosure B E) := eR.symm.toRingEquiv.isLocalRing
       let : Algebra.FormallyUnramified B (integralClosure B E) :=
-        formallyUnramified_integralClosure_fixedField_inertia B L M inferInstance
+        IsDiscreteValuationRing.formallyUnramified_integralClosure_fixedField_inertia B L M inferInstance
       let : Algebra.FormallyUnramified B C := Algebra.FormallyUnramified.of_equiv
         (eR.trans (IsIntegralClosure.equiv B R M C))
-      exact hcarried (isWeaklyUnramified_of_formallyUnramified B C)
+      exact hcarried (IsDiscreteValuationRing.isWeaklyUnramified_of_formallyUnramified B C)
 
 end TowerFamily
 

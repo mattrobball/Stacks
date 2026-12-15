@@ -49,17 +49,19 @@ is upstream of Proposition 08QX. The main theorems of this file pass it that tri
   triangle.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Localization
 
@@ -136,3 +138,4 @@ end Localization
 end CommAlgCat
 
 end
+end Stacks

@@ -89,24 +89,26 @@ without supplying the smallness, and that is not a defect of the statement.
 * [The Stacks Project, Tag 09ZM](https://stacks.math.columbia.edu/tag/09ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
 
 universe v uI u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventuallyClosedImmersion
 
-variable {I : Type uI} [Category.{v} I] {S : Scheme.{u}} {D : I ⥤ Scheme.{u}}
+variable {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
 
 /-- The structure morphism of a stage is a closed immersion as soon as it is one at some earlier
 stage, provided the transition morphisms are closed immersions. -/
 lemma isClosedImmersion_app_of_hom (t : D ⟶ (Functor.const I).obj S)
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)] {i j : I}
-    (g : j ⟶ i) (hi : IsClosedImmersion (t.app i : D.obj i ⟶ S)) :
-    IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)] {i j : I}
+    (g : j ⟶ i) (hi : AlgebraicGeometry.IsClosedImmersion (t.app i : D.obj i ⟶ S)) :
+    AlgebraicGeometry.IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
   have h : (t.app j : D.obj j ⟶ S) = D.map g ≫ (t.app i : D.obj i ⟶ S) := by simp
   rw [h]
   infer_instance
@@ -114,51 +116,51 @@ lemma isClosedImmersion_app_of_hom (t : D ⟶ (Functor.const I).obj S)
 end EventuallyClosedImmersion
 
 /-- Surjectivity of a morphism's sections over an open is carried along an equality of opens. -/
-private lemma surjective_app_of_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (U U' : Y.Opens) (h : U = U')
+private lemma surjective_app_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U U' : Y.Opens) (h : U = U')
     (hU : Function.Surjective (f.app U).hom) : Function.Surjective (f.app U') := by
   subst h; exact hU
 
 /-- Surjectivity of a morphism's sections over an open passes to the restriction of the morphism
 to that open. Proved in term mode: the two spellings of the restricted morphism's codomain are
 definitionally but not reducibly equal, so a rewrite here has no type-correct motive. -/
-private lemma surjective_appTop_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+private lemma surjective_appTop_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     (h : Function.Surjective (f.app U).hom) :
     Function.Surjective ((f ∣_ U).appTop) := by
   have h' : Function.Surjective (f.app (U.ι ''ᵁ ⊤)) :=
-    surjective_app_of_eq f U _ (Scheme.Opens.ι_image_top U).symm h
-  rw [morphismRestrict_appTop]
+    surjective_app_of_eq f U _ (AlgebraicGeometry.Scheme.Opens.ι_image_top U).symm h
+  rw [AlgebraicGeometry.morphismRestrict_appTop]
   intro y
   obtain ⟨z, hz⟩ := (ConcreteCategory.bijective_of_isIso
-    (X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U ⊤)).op)).2 y
+    (X.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U ⊤)).op)).2 y
   obtain ⟨w, hw⟩ := h' z
   exact ⟨w, (ConcreteCategory.comp_apply _ _ w).trans (by rw [hw]; exact hz)⟩
 
 /-- Surjectivity on sections over `V` of a stage follows from surjectivity of its composite with
 a transition map. -/
-private lemma app_surjective_of_surjective_comp {I : Type uI} [Category.{v} I] {S : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (V : S.Opens) {i j : I} (h : j ⟶ i)
+private lemma app_surjective_of_surjective_comp {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (V : S.Opens) {i j : I} (h : j ⟶ i)
     (hcs : Function.Surjective (((t.app i : D.obj i ⟶ S).app V ≫
       (D.map h).app ((t.app i : D.obj i ⟶ S) ⁻¹ᵁ V)).hom)) :
     Function.Surjective ((t.app j : D.obj j ⟶ S).app V).hom := by
-  rw [Scheme.Hom.congr_app (show (t.app j : D.obj j ⟶ S)
+  rw [AlgebraicGeometry.Scheme.Hom.congr_app (show (t.app j : D.obj j ⟶ S)
     = D.map h ≫ (t.app i : D.obj i ⟶ S) by simp) V,
     CommRingCat.hom_comp, RingHom.coe_comp]
   exact (ConcreteCategory.bijective_of_isIso _).2.comp hcs
 
 /-- Affineness of the structure morphism passes to a later stage. -/
-private lemma isAffineHom_app_of_hom {I : Type uI} [Category.{v} I] {S : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)] {i j : I} (h : j ⟶ i)
-    [IsAffineHom (t.app i : D.obj i ⟶ S)] : IsAffineHom (t.app j : D.obj j ⟶ S) := by
+private lemma isAffineHom_app_of_hom {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)] {i j : I} (h : j ⟶ i)
+    [AlgebraicGeometry.IsAffineHom (t.app i : D.obj i ⟶ S)] : AlgebraicGeometry.IsAffineHom (t.app j : D.obj j ⟶ S) := by
   rw [show (t.app j : D.obj j ⟶ S) = D.map h ≫ (t.app i : D.obj i ⟶ S) by simp]
   infer_instance
 
 /-- Surjectivity on sections over an affine open of the base passes to a later stage. -/
-private lemma app_surjective_of_hom {I : Type uI} [Category.{v} I] {S : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    (V : S.Opens) (hV : IsAffineOpen V) {i j : I} (h : j ⟶ i)
-    [IsAffineHom (t.app i : D.obj i ⟶ S)]
+private lemma app_surjective_of_hom {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) {i j : I} (h : j ⟶ i)
+    [AlgebraicGeometry.IsAffineHom (t.app i : D.obj i ⟶ S)]
     (hi : Function.Surjective ((t.app i : D.obj i ⟶ S).app V).hom) :
     Function.Surjective ((t.app j : D.obj j ⟶ S).app V).hom := by
   refine app_surjective_of_surjective_comp D t V h ?_
@@ -167,25 +169,25 @@ private lemma app_surjective_of_hom {I : Type uI} [Category.{v} I] {S : Scheme.{
 
 section Small
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] {S : Scheme.{u}}
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The algebra step of Stacks Tag 0A0N, over one affine open of the base.** If the structure
 morphism is affine and locally of finite type at the stage `i₁` and a closed immersion at the
 limit, then at some later stage it is surjective on sections over the affine open `V`. -/
-private lemma exists_app_surjective_of_isAffineOpen (D : I ⥤ Scheme.{u})
+private lemma exists_app_surjective_of_isAffineOpen (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)] [IsClosedImmersion f]
-    (i₁ : I) [IsAffineHom (t.app i₁ : D.obj i₁ ⟶ S)]
-    [LocallyOfFiniteType (t.app i₁ : D.obj i₁ ⟶ S)]
-    (V : S.Opens) (hV : IsAffineOpen V) :
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)] [AlgebraicGeometry.IsClosedImmersion f]
+    (i₁ : I) [AlgebraicGeometry.IsAffineHom (t.app i₁ : D.obj i₁ ⟶ S)]
+    [AlgebraicGeometry.LocallyOfFiniteType (t.app i₁ : D.obj i₁ ⟶ S)]
+    (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ (j : I) (_ : j ⟶ i₁),
       Function.Surjective ((t.app j : D.obj j ⟶ S).app V).hom := by
   classical
-  have haff : ∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g) := fun g ↦ inferInstance
+  have haff : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g ↦ inferInstance
   have hπ : c.π.app i₁ ≫ (t.app i₁ : D.obj i₁ ⟶ S) = f := by
     simpa using NatTrans.congr_app hf i₁
-  have hU : IsAffineOpen ((t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V) :=
+  have hU : AlgebraicGeometry.IsAffineOpen ((t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V) :=
     hV.preimage (t.app i₁ : D.obj i₁ ⟶ S)
   -- `Γ(D.obj i₁, U)` is of finite type over `Γ(S, V)`, with generators `s`.
   let alg : Algebra Γ(S, V) Γ(D.obj i₁, (t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V) :=
@@ -193,9 +195,9 @@ private lemma exists_app_surjective_of_isAffineOpen (D : I ⥤ Scheme.{u})
   have halg : algebraMap Γ(S, V) Γ(D.obj i₁, (t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V)
       = ((t.app i₁ : D.obj i₁ ⟶ S).app V).hom := rfl
   have hft : RingHom.FiniteType ((t.app i₁ : D.obj i₁ ⟶ S).app V).hom := by
-    have h := HasRingHomProperty.appLE (P := @LocallyOfFiniteType)
+    have h := AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (f := (t.app i₁ : D.obj i₁ ⟶ S)) inferInstance ⟨V, hV⟩ ⟨_, hU⟩ le_rfl
-    rwa [← Scheme.Hom.app_eq_appLE] at h
+    rwa [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] at h
   obtain ⟨s, hs⟩ : ∃ s : Finset Γ(D.obj i₁, (t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V),
       Algebra.adjoin Γ(S, V) (s : Set Γ(D.obj i₁, (t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V)) = ⊤ :=
     hft.out
@@ -203,8 +205,8 @@ private lemma exists_app_surjective_of_isAffineOpen (D : I ⥤ Scheme.{u})
   have hcomp : (t.app i₁ : D.obj i₁ ⟶ S).app V ≫
       (c.π.app i₁).app ((t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V)
       = f.app V ≫ c.pt.presheaf.map
-        (eqToHom (by rw [← Scheme.Hom.comp_preimage, hπ])).op :=
-    Scheme.Hom.congr_app hπ V
+        (eqToHom (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hπ])).op :=
+    AlgebraicGeometry.Scheme.Hom.congr_app hπ V
   have hsurjmid : Function.Surjective
       ((t.app i₁ : D.obj i₁ ⟶ S).app V ≫
         (c.π.app i₁).app ((t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V)).hom := by
@@ -219,11 +221,11 @@ private lemma exists_app_surjective_of_isAffineOpen (D : I ⥤ Scheme.{u})
     obtain ⟨r, hr⟩ := hsurjmid
       (((c.π.app i₁).app ((t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V)).hom x)
     rw [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hr
-    obtain ⟨j, g, hg⟩ := exists_app_map_eq_zero_of_isLimit D c hc hU.isCompact
+    obtain ⟨j, g, hg⟩ := AlgebraicGeometry.exists_app_map_eq_zero_of_isLimit D c hc hU.isCompact
       (x - ((t.app i₁ : D.obj i₁ ⟶ S).app V).hom r) (by rw [map_sub, hr, sub_self])
     exact ⟨j, g, r, hg⟩
   choose jx gx rx hzx using key
-  obtain ⟨k, g, hgf⟩ := IsCofiltered.exists_hom_factor
+  obtain ⟨k, g, hgf⟩ := CategoryTheory.IsCofiltered.exists_hom_factor
     (fun x : Γ(D.obj i₁, (t.app i₁ : D.obj i₁ ⟶ S) ⁻¹ᵁ V) ↦ gx x) s
   refine ⟨k, g, ?_⟩
   -- Transport each generator's vanishing discrepancy to the merged stage `k`.
@@ -282,19 +284,19 @@ closed immersion". The index category lives in the universe of the schemes; see
 `AlgebraicGeometry.exists_isClosedImmersion_app_of_isLimit_of_initiallySmall` for the version
 with independent index universes, and the module documentation for why no condition at all on
 the index category will do. -/
-theorem exists_isClosedImmersion_app_of_isLimit (D : I ⥤ Scheme.{u})
+theorem exists_isClosedImmersion_app_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [CompactSpace S] [QuasiSeparatedSpace S]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, IsClosedImmersion (t.app i : D.obj i ⟶ S) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, AlgebraicGeometry.IsClosedImmersion (t.app i : D.obj i ⟶ S) := by
   classical
-  have haff : ∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g) := fun g ↦ inferInstance
+  have haff : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g ↦ inferInstance
   -- Stacks 09ZM: at a late enough stage the structure morphism is affine.
   obtain ⟨i₁, hi₁⟩ := exists_isAffineHom_app_of_isLimit D t c hc f hf
-  have hi₁' : IsAffineHom (t.app i₁ : D.obj i₁ ⟶ S) := hi₁
+  have hi₁' : AlgebraicGeometry.IsAffineHom (t.app i₁ : D.obj i₁ ⟶ S) := hi₁
   -- A finite cover of `S` by affine opens.
   have hmem : ∀ x : S, ∃ V : S.affineOpens, x ∈ (V : Set S) := fun x ↦ by
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
@@ -312,7 +314,7 @@ theorem exists_isClosedImmersion_app_of_isLimit (D : I ⥤ Scheme.{u})
   have hki₁ : k ⟶ i₁ := (hk (Finset.mem_insert_self _ _)).some
   have hkj : ∀ V ∈ σ, k ⟶ jx V := fun V hV ↦
     (hk (Finset.mem_insert_of_mem (Finset.mem_image_of_mem jx hV))).some
-  have hkaff : IsAffineHom (t.app k : D.obj k ⟶ S) := isAffineHom_app_of_hom D t hki₁
+  have hkaff : AlgebraicGeometry.IsAffineHom (t.app k : D.obj k ⟶ S) := isAffineHom_app_of_hom D t hki₁
   have hsurj : ∀ V ∈ σ,
       Function.Surjective ((t.app k : D.obj k ⟶ S).app (V : S.Opens)).hom := by
     intro V hV
@@ -325,14 +327,14 @@ theorem exists_isClosedImmersion_app_of_isLimit (D : I ⥤ Scheme.{u})
     obtain ⟨V, hVσ, hxV⟩ := Set.mem_iUnion₂.mp (hσ (Set.mem_univ x))
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V, hVσ⟩, hxV⟩
   refine ⟨k, ?_⟩
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsClosedImmersion)
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @AlgebraicGeometry.IsClosedImmersion)
     (fun V : σ ↦ ((V : S.affineOpens) : S.Opens)) hcover]
   intro V
-  have h₁ : IsAffine ((V : S.affineOpens) : S.Opens).toScheme := V.val.property
-  have h₂ : IsAffine ((t.app k : D.obj k ⟶ S) ⁻¹ᵁ
+  have h₁ : AlgebraicGeometry.IsAffine ((V : S.affineOpens) : S.Opens).toScheme := V.val.property
+  have h₂ : AlgebraicGeometry.IsAffine ((t.app k : D.obj k ⟶ S) ⁻¹ᵁ
       ((V : S.affineOpens) : S.Opens)).toScheme :=
     V.val.property.preimage (t.app k : D.obj k ⟶ S)
-  refine IsClosedImmersion.of_surjective_of_isAffine _ ?_
+  refine AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine _ ?_
   exact surjective_appTop_morphismRestrict _ _ (hsurj V.val V.property)
 
 /-- **Stacks Tag 0A0N.** Let `lim D` be a cofiltered limit of quasi-compact and quasi-separated
@@ -344,36 +346,36 @@ The index category lives in the universe of the schemes; see
 `AlgebraicGeometry.eventually_isClosedImmersion_app_of_isLimit_of_initiallySmall` for the version
 with independent index universes, and the module documentation for why no condition at all on the
 index category will do. -/
-theorem eventually_isClosedImmersion_app_of_isLimit (D : I ⥤ Scheme.{u})
+theorem eventually_isClosedImmersion_app_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [CompactSpace S] [QuasiSeparatedSpace S]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
   obtain ⟨i, hi⟩ := exists_isClosedImmersion_app_of_isLimit D t c hc f hf
   exact ⟨i, fun g ↦ EventuallyClosedImmersion.isClosedImmersion_app_of_hom t g hi⟩
 
 /-- The affine case of `AlgebraicGeometry.exists_isClosedImmersion_app_of_isLimit`, which is what
 its proof reduces to. -/
-theorem exists_isClosedImmersion_app_of_isAffine_of_isLimit (D : I ⥤ Scheme.{u})
+theorem exists_isClosedImmersion_app_of_isAffine_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
-    [IsAffine S] [∀ i, IsAffine (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, IsClosedImmersion (t.app i : D.obj i ⟶ S) :=
+    [AlgebraicGeometry.IsAffine S] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, AlgebraicGeometry.IsClosedImmersion (t.app i : D.obj i ⟶ S) :=
   exists_isClosedImmersion_app_of_isLimit D t c hc f hf
 
 /-- The affine case of `AlgebraicGeometry.eventually_isClosedImmersion_app_of_isLimit`. -/
-theorem eventually_isClosedImmersion_app_of_isAffine_of_isLimit (D : I ⥤ Scheme.{u})
+theorem eventually_isClosedImmersion_app_of_isAffine_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
-    [IsAffine S] [∀ i, IsAffine (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsClosedImmersion (t.app j : D.obj j ⟶ S) :=
+    [AlgebraicGeometry.IsAffine S] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsClosedImmersion (t.app j : D.obj j ⟶ S) :=
   eventually_isClosedImmersion_app_of_isLimit D t c hc f hf
 
 end Small
@@ -381,31 +383,31 @@ end Small
 section InitiallySmall
 
 variable {I : Type uI} [Category.{v} I] [IsCofiltered I]
-  [LocallySmall.{u} I] [InitiallySmall.{u} I] {S : Scheme.{u}}
+  [LocallySmall.{u} I] [InitiallySmall.{u} I] {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- `AlgebraicGeometry.exists_isClosedImmersion_app_of_isLimit` with the index universes
 independent of the scheme universe, at the cost of `CategoryTheory.LocallySmall.{u}` and
 `CategoryTheory.InitiallySmall.{u}` on the index category. See the module documentation for why
 some such condition is necessary. -/
-theorem exists_isClosedImmersion_app_of_isLimit_of_initiallySmall (D : I ⥤ Scheme.{u})
+theorem exists_isClosedImmersion_app_of_isLimit_of_initiallySmall (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [CompactSpace S] [QuasiSeparatedSpace S]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, IsClosedImmersion (t.app i : D.obj i ⟶ S) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, AlgebraicGeometry.IsClosedImmersion (t.app i : D.obj i ⟶ S) := by
   set A := CofilteredInitialModel.{u} I
   set φ : A ⥤ I := fromCofilteredInitialModel.{u} I with hφ
-  let D' : A ⥤ Scheme.{u} := φ ⋙ D
+  let D' : A ⥤ AlgebraicGeometry.Scheme.{u} := φ ⋙ D
   let t' : D' ⟶ (Functor.const A).obj S :=
     { app a := t.app (φ.obj a)
       naturality a b h := by simp [D'] }
-  have h₁ : ∀ {a b : A} (h : a ⟶ b), IsClosedImmersion (D'.map h) := by
+  have h₁ : ∀ {a b : A} (h : a ⟶ b), AlgebraicGeometry.IsClosedImmersion (D'.map h) := by
     intros; dsimp [D']; infer_instance
   have h₂ : ∀ a : A, CompactSpace (D'.obj a) := by intro a; dsimp [D']; infer_instance
   have h₃ : ∀ a : A, QuasiSeparatedSpace (D'.obj a) := by intro a; dsimp [D']; infer_instance
-  have h₄ : ∀ a : A, LocallyOfFiniteType (t'.app a : D'.obj a ⟶ S) := by
+  have h₄ : ∀ a : A, AlgebraicGeometry.LocallyOfFiniteType (t'.app a : D'.obj a ⟶ S) := by
     intro a; dsimp [D', t']; infer_instance
   have hc' : IsLimit (c.whisker φ) := (Functor.Initial.isLimitWhiskerEquiv φ c).symm hc
   have hf' : (c.whisker φ).π ≫ t' = (Functor.const A).map f := by
@@ -424,14 +426,14 @@ an addition to it. See the module documentation, and compare
 `AlgebraicGeometry.eventually_isAffineHom_of_isLimit_of_initiallySmall` (Tag 09ZM), which carries
 the condition for the same reason and whose counterexample shows it cannot be dropped. -/
 @[stacks 0A0N]
-theorem eventually_isClosedImmersion_app_of_isLimit_of_initiallySmall (D : I ⥤ Scheme.{u})
+theorem eventually_isClosedImmersion_app_of_isLimit_of_initiallySmall (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [CompactSpace S] [QuasiSeparatedSpace S]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsClosedImmersion (t.app j : D.obj j ⟶ S) := by
   obtain ⟨i, hi⟩ := exists_isClosedImmersion_app_of_isLimit_of_initiallySmall D t c hc f hf
   exact ⟨i, fun g ↦ EventuallyClosedImmersion.isClosedImmersion_app_of_hom t g hi⟩
 
@@ -440,28 +442,28 @@ end InitiallySmall
 section InitiallySmallAffine
 
 variable {I : Type uI} [Category.{v} I] [IsCofiltered I]
-  [LocallySmall.{u} I] [InitiallySmall.{u} I] {S : Scheme.{u}}
+  [LocallySmall.{u} I] [InitiallySmall.{u} I] {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The affine case of
 `AlgebraicGeometry.exists_isClosedImmersion_app_of_isLimit_of_initiallySmall`. -/
 theorem exists_isClosedImmersion_app_of_isAffine_of_isLimit_of_initiallySmall
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
     (f : c.pt ⟶ S) (hf : c.π ≫ t = (Functor.const I).map f)
-    [IsAffine S] [∀ i, IsAffine (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, IsClosedImmersion (t.app i : D.obj i ⟶ S) :=
+    [AlgebraicGeometry.IsAffine S] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, AlgebraicGeometry.IsClosedImmersion (t.app i : D.obj i ⟶ S) :=
   exists_isClosedImmersion_app_of_isLimit_of_initiallySmall D t c hc f hf
 
 /-- The affine case of
 `AlgebraicGeometry.eventually_isClosedImmersion_app_of_isLimit_of_initiallySmall`. -/
 theorem eventually_isClosedImmersion_app_of_isAffine_of_isLimit_of_initiallySmall
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
     (f : c.pt ⟶ S) (hf : c.π ≫ t = (Functor.const I).map f)
-    [IsAffine S] [∀ i, IsAffine (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [IsClosedImmersion f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsClosedImmersion (t.app j : D.obj j ⟶ S) :=
+    [AlgebraicGeometry.IsAffine S] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i : D.obj i ⟶ S)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsClosedImmersion (t.app j : D.obj j ⟶ S) :=
   eventually_isClosedImmersion_app_of_isLimit_of_initiallySmall D t c hc f hf
 
 end InitiallySmallAffine
@@ -469,3 +471,4 @@ end InitiallySmallAffine
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,6 +46,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07ML](https://stacks.math.columbia.edu/tag/07ML)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -103,7 +104,7 @@ theorem range_toX_openSubspaceRestrictEndo_subset {V W : S.X.Opens} (h : W ≤ V
 
 end CrystallineThickening
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 /-- **The inclusion `A|_W ⟶ A|_V` for `W ≤ V`**, the unique morphism over `A`. -/
 def openSubspaceRestrictEndoLE {V W : S.X.Opens} (h : W ≤ V) :
@@ -337,7 +338,7 @@ theorem ofTwoArrows_openSubspaceCoverSquare_mem_smallTopology {V₁ V₂ : S.X.O
 
 end CrystallineThickening
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 /-! ### The Mayer--Vietoris sequence of a module -/
 
@@ -478,3 +479,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

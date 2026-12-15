@@ -71,7 +71,7 @@ Declared outside `namespace Stacks` on purpose: the name has to be
 `AlgebraicStructureType.WithFinal` for dot notation `S.WithFinal` to resolve against
 `S : AlgebraicStructureType`, and inside the namespace it would be
 `Stacks.AlgebraicStructureType.WithFinal`. -/
-structure AlgebraicStructureType.WithFinal (S : AlgebraicStructureType) where
+structure _root_.Stacks.AlgebraicStructureType.WithFinal (S : Stacks.AlgebraicStructureType) where
   /-- The chosen terminal/final object of `C`. -/
   zero : S.C
   /-- Witness that `zero` is terminal in `C`. -/
@@ -250,7 +250,7 @@ private noncomputable def isTerminalSectionsOfIsTerminalStalks (X : TopCat.{u})
     IsTerminal (G.obj.obj (Opposite.op W)) := by
   haveI : ReflectsLimit (Functor.empty S.C) S.F := reflectsLimit_of_reflectsIsomorphisms _ _
   refine IsTerminal.isTerminalOfObj S.F _ ?_
-  have hH : Presheaf.IsSheaf (Opens.grothendieckTopology X) (G.obj ⋙ S.F) :=
+  have hH : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) (G.obj ⋙ S.F) :=
     Presheaf.isSheaf_comp_of_isSheaf _ _ _ G.property
   set H := G.obj ⋙ S.F
   have hStalk (x : X) (hxW : x ∈ W) : Unique (Presheaf.stalk H x) :=
@@ -386,13 +386,13 @@ private lemma essImage_of_stalks_vanish (X : TopCat.{u}) (Z : Set X) (hZ : IsClo
   -- Define F as the presheaf s.op ⋙ G.val on Z
   let Fpre : (Opens (TopCat.of Z))ᵒᵖ ⥤ S.C := s.op ⋙ G.obj
   -- `Fpre` is a sheaf
-  have hFsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology (TopCat.of Z)) Fpre := by
+  have hFsheaf : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology (TopCat.of Z)) Fpre := by
     -- Step 1: Reduce to Type-valued sheaves via isSheaf_of_isSheaf_comp
     have : ReflectsLimitsOfSize.{u, u} S.F := reflectsLimits_of_reflectsIsomorphisms
     apply Presheaf.isSheaf_of_isSheaf_comp (s := S.F)
     -- Step 2: Use unique gluing characterization for Type-valued sheaves
     set H : (Opens X)ᵒᵖ ⥤ Type u := G.obj ⋙ S.F
-    have hH_sheaf : Presheaf.IsSheaf (Opens.grothendieckTopology X) H :=
+    have hH_sheaf : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) H :=
       Presheaf.isSheaf_comp_of_isSheaf _ _ _ G.property
     have hH_UG := (Presheaf.isSheaf_iff_isSheafUniqueGluing_types H).mp hH_sheaf
     apply (Presheaf.isSheaf_iff_isSheafUniqueGluing_types (X := TopCat.of Z) (s.op ⋙ H)).mpr

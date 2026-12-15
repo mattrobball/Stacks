@@ -36,16 +36,18 @@ are `K`, so that base change has no nontrivial idempotent global function and is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The support of the zero global function is empty. -/
-private theorem sectionSupport_zero {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem sectionSupport_zero {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     sectionSupport B S hS F 0 = ∅ := by
   ext x
@@ -54,24 +56,24 @@ private theorem sectionSupport_zero {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS :
   change pointsToScheme B S hS U.obj.left p ∈
     ((BigFppfOver.toScheme B S hS).obj U.obj.left).basicOpen
       (0 : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)) at hp
-  rwa [Scheme.basicOpen_zero] at hp
+  rwa [AlgebraicGeometry.Scheme.basicOpen_zero] at hp
 
 /-- **An algebraic space with constant global functions is connected.** Let `X` be an algebraic
 space over a field `k` with `k = H⁰(X, 𝒪)`. Then `|X|` is connected: it is nonempty since its
 ring of global functions is nonzero, and a clopen subset `T` of `|X|` is the support of an
 idempotent global function, which is `0` or `1`. -/
 theorem connectedPoints_of_bijective_algebraMap_globalFunctions (B : BigFppfSite.{u})
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (h : Function.Bijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X))) :
-    ConnectedPoints B (Spec (.of k)) hk X := by
-  let e := RingEquiv.ofBijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X)) h
-  have : Nontrivial (globalFunctions B (Spec (.of k)) hk X) := e.symm.toEquiv.nontrivial
-  have hne := nonempty_points_of_nontrivial_globalFunctions (B := B) (S := Spec (.of k))
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (h : Function.Bijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X))) :
+    ConnectedPoints B (AlgebraicGeometry.Spec (.of k)) hk X := by
+  let e := RingEquiv.ofBijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)) h
+  have : Nontrivial (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X) := e.symm.toEquiv.nontrivial
+  have hne := nonempty_points_of_nontrivial_globalFunctions (B := B) (S := AlgebraicGeometry.Spec (.of k))
     (hS := hk) (F := X)
   -- an idempotent global function is `0` or `1`
-  have hidem : ∀ s : globalFunctions B (Spec (.of k)) hk X, IsIdempotentElem s → s = 0 ∨ s = 1 :=
+  have hidem : ∀ s : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X, IsIdempotentElem s → s = 0 ∨ s = 1 :=
     fun s hs => (IsIdempotentElem.iff_eq_zero_or_one.mp (hs.map e.symm)).imp
       (fun h0 => e.symm.injective (h0.trans (map_zero e.symm).symm))
       (fun h1 => e.symm.injective (h1.trans (map_one e.symm).symm))
@@ -90,7 +92,7 @@ theorem connectedPoints_of_bijective_algebraMap_globalFunctions (B : BigFppfSite
       exact iff_not_self (Set.ext_iff.mp (hsupp.symm.trans
         ((congrArg (sectionSupport B _ hk X) (h1.trans h1'.symm)).trans hsuppc)) x)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- For a point with algebraically closed residue field, the fibre has one geometric connected
@@ -99,7 +101,7 @@ private theorem numberGeometricConnectedComponents_class_eq_one_iff
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (q : FieldValuedPoint B S hS Y) [IsAlgClosed q.carrier] :
     numberGeometricConnectedComponents B S hS f (q.class B S hS Y) = 1 ↔
-      ConnectedSpace (points B (Spec (.of q.carrier)) q.contained (fiberOverField B S hS f q)) := by
+      ConnectedSpace (points B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained (fiberOverField B S hS f q)) := by
   have h := numberGeometricConnectedComponents_eq B S hS hX hY f
     (⟨q, inferInstance⟩ : GeometricPoint B S hS Y)
   change numberGeometricConnectedComponents B S hS f (q.class B S hS Y) = _ at h
@@ -118,7 +120,7 @@ theorem isGeometricallyConnected_fibreOverFieldValuedPoint_of_eq_one (f : X ⟶ 
     (h : numberGeometricConnectedComponents B S hS f (p.class B S hS Y) = 1) :
     IsGeometricallyConnected B p.carrier p.contained (fibreOverFieldValuedPoint B S hS f p) := by
   let K := AlgebraicClosure p.carrier
-  have hK : B.Contains (Spec (.of K)) := B.contains_spec_algebraicClosure p.contained
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := B.contains_spec_algebraicClosure p.contained
   let g : B.obj hK ⟶ B.obj p.contained := fieldExtensionMap B p.carrier K p.contained hK
   let q : FieldValuedPoint B S hS Y :=
     { carrier := K
@@ -129,14 +131,14 @@ theorem isGeometricallyConnected_fibreOverFieldValuedPoint_of_eq_one (f : X ⟶ 
   have hqp : q.class B S hS Y = p.class B S hS Y :=
     FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS Y
       ⟨q, FieldValuedPoint.dominates_refl B S hS Y q, ⟨Over.homMk g rfl, rfl⟩⟩
-  have hXp : IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
+  have hXp : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fiberOverField B S hS f p) := fiberOverField_isAlgebraicSpace B S hS hX hY f p
   change IsGeometricallyConnected B p.carrier p.contained (fiberOverField B S hS f p)
   rw [isGeometricallyConnected_iff_relocalizeRestrict B p.carrier K p.contained hK _ hXp,
     isGeometricallyConnected_iff_connectedSpace_of_isSepClosed B K hK _
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of p.carrier)) hK
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of p.carrier)) hK
         p.contained g _ hXp)]
-  exact connectedSpace_points_of_iso B (Spec (.of K)) hK
+  exact connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of K)) hK
     (fiberOverFieldBaseChangeIso B S hS f p q g rfl rfl).symm
     ((numberGeometricConnectedComponents_class_eq_one_iff B S hS hX hY f q).mp (by rwa [hqp]))
 
@@ -152,13 +154,13 @@ theorem numberGeometricConnectedComponents_eq_one_of_dvr (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsProper B S hS f) (hfl : IsFlat B S hS f) (hfp : IsFinitePresentation B S hS f)
     {V : Type u} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
-    (hV : B.Contains (Spec (.of V))) (g : B.obj hV ⟶ B.obj hS) (v : Y.obj (op (Over.mk g)))
-    (hP : B.Contains (Spec (.of (maximalIdeal V).ResidueField))) (gP : B.obj hP ⟶ B.obj hV)
+    (hV : B.Contains (AlgebraicGeometry.Spec (.of V))) (g : B.obj hV ⟶ B.obj hS) (v : Y.obj (op (Over.mk g)))
+    (hP : B.Contains (AlgebraicGeometry.Spec (.of (maximalIdeal V).ResidueField))) (gP : B.obj hP ⟶ B.obj hV)
     (hgP : B.inclusion.map gP =
-      Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)))
     (K : Type u) [Field K] [IsAlgClosed K] [Algebra V K] [Module.Flat V K]
-    (hK : B.Contains (Spec (.of K))) (gK : B.obj hK ⟶ B.obj hV)
-    (hgK : B.inclusion.map gK = Spec.map (CommRingCat.ofHom (algebraMap V K)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (gK : B.obj hK ⟶ B.obj hV)
+    (hgK : B.inclusion.map gK = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V K)))
     (hred : IsGeometricallyReducedFibreAt B S hS f hX hY
       (FieldValuedPoint.class B S hS Y
         { carrier := (maximalIdeal V).ResidueField, contained := hP, toBase := (gP ≫ g).hom,
@@ -180,19 +182,19 @@ theorem numberGeometricConnectedComponents_eq_one_of_dvr (f : X ⟶ Y)
   have hF := isAlgebraicSpace_restrictedFibre B S hS f hX hY hV g v
   -- the closed fibre has constant global functions (Stacks 0DMY)
   have hs : Function.Bijective (algebraMap ps.carrier (globalFunctions B
-      (Spec (.of ps.carrier)) ps.contained (fibreOverFieldValuedPoint B S hS f ps))) :=
+      (AlgebraicGeometry.Spec (.of ps.carrier)) ps.contained (fibreOverFieldValuedPoint B S hS f ps))) :=
     bijective_algebraMap_globalFunctions_of_isGeometricallyReduced B ps.carrier ps.contained _
       (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY ps) _
       (isProper_toYonedaId_fibreOverFieldValuedPoint B S hS f hX hY hf ps)
       (isGeometricallyReduced_fibreOverFieldValuedPoint B S hS f hX hY ps hred)
       (isGeometricallyConnected_fibreOverFieldValuedPoint_of_eq_one B S hS f hX hY ps h1)
-  have hs' : ∀ (hP' : B.Contains (Spec (.of (maximalIdeal V).ResidueField)))
+  have hs' : ∀ (hP' : B.Contains (AlgebraicGeometry.Spec (.of (maximalIdeal V).ResidueField)))
       (gP' : B.obj hP' ⟶ B.obj hV),
       B.inclusion.map gP' =
-        Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)) →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)) →
       Function.Bijective (algebraMap (maximalIdeal V).ResidueField (globalFunctions B
-        (Spec (.of (maximalIdeal V).ResidueField)) hP'
-          ((OverShriek.relocalizeRestrict gP').obj (restrictedFibre B S hS f hV g v)))) := by
+        (AlgebraicGeometry.Spec (.of (maximalIdeal V).ResidueField)) hP'
+          ((CategoryTheory.OverShriek.relocalizeRestrict gP').obj (restrictedFibre B S hS f hV g v)))) := by
     intro hP' gP' hgP'
     obtain rfl : hP' = hP := rfl
     obtain rfl : gP' = gP := B.inclusion.map_injective (hgP'.trans hgP.symm)
@@ -202,7 +204,7 @@ theorem numberGeometricConnectedComponents_eq_one_of_dvr (f : X ⟶ Y)
       (nonempty_restrictedFibre_iso_relocalizeRestrict B S hS f hV hP' g gP' v).some).mp hs
   -- hence so does the fibre over `K`
   have hKf : Function.Bijective (algebraMap pK.carrier (globalFunctions B
-      (Spec (.of pK.carrier)) pK.contained (fibreOverFieldValuedPoint B S hS f pK))) :=
+      (AlgebraicGeometry.Spec (.of pK.carrier)) pK.contained (fibreOverFieldValuedPoint B S hS f pK))) :=
     (bijective_algebraMap_globalFunctions_congr B
       (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY pK)
       (isAlgebraicSpace_relocalizeRestrict B _ _ hK hV gK _ hF)
@@ -216,3 +218,4 @@ theorem numberGeometricConnectedComponents_eq_one_of_dvr (f : X ⟶ Y)
       (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY pK) hKf)
 
 end AlgebraicGeometry.Space
+end Stacks

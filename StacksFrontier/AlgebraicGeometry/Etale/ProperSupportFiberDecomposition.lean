@@ -42,27 +42,29 @@ over the copies needs.
 * [Stacks Project, Tag 0CYM](https://stacks.math.columbia.edu/tag/0CYM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 open scoped Function
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed subset proper over the base meets each fibre of an étale morphism in a finite
 set. -/
-public theorem finite_fiber_of_isProperOver {X S : Scheme.{u}} (f : X ⟶ S) [Etale f]
+public theorem finite_fiber_of_isProperOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f]
     (Z : Closeds X) (hZ : IsProperOver f Z) (s : S) :
     {x : X | x ∈ Z ∧ f x = s}.Finite := by
   have := (locallyQuasiFinite_of_etale f).2
-  let I := Scheme.IdealSheafData.vanishingIdeal Z
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   let g := I.subschemeι ≫ f
-  have : IsProper g := hZ
-  have : LocallyQuasiFinite g := inferInstance
+  have : AlgebraicGeometry.IsProper g := hZ
+  have : AlgebraicGeometry.LocallyQuasiFinite g := inferInstance
   have hr : Set.range I.subschemeι = Z := by
-    simp [I, Scheme.IdealSheafData.range_subschemeι]
+    simp [I, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   convert (g.finite_preimage_singleton s).image I.subschemeι using 1
   rw [show g ⁻¹' {s} = I.subschemeι ⁻¹' (f ⁻¹' {s}) from rfl,
     Set.image_preimage_eq_inter_range, hr]
@@ -71,8 +73,8 @@ public theorem finite_fiber_of_isProperOver {X S : Scheme.{u}} (f : X ⟶ S) [Et
 
 /-- A point of the base which is not the image of any point of a closed subset proper over the
 base has a Zariski open neighbourhood disjoint from the image of that subset. -/
-public theorem exists_opens_mem_disjoint_image_of_isProperOver {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (Z : Closeds X) (hZ : IsProperOver f Z) (s : S)
+public theorem exists_opens_mem_disjoint_image_of_isProperOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (Z : Closeds X) (hZ : IsProperOver f Z) (s : S)
     (hs : ∀ x ∈ Z, f x ≠ s) :
     ∃ O : S.Opens, s ∈ O ∧ ∀ x ∈ Z, f x ∉ O :=
   ⟨⟨(f.base '' (Z : Set X))ᶜ,
@@ -83,13 +85,13 @@ public theorem exists_opens_mem_disjoint_image_of_isProperOver {X S : Scheme.{u}
 copies of the new base together with a remainder whose distinguished fibre misses a given closed
 subset proper over the base. -/
 public theorem exists_etaleNeighborhood_openCopies_decomposition_of_isProperOver
-    {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] [IsSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f]
     (Z : Closeds X) (hZ : IsProperOver f Z) (s : S) :
     ∃ (U : EtaleNeighborhood S s) (W : (pullback f U.toBase).Opens) (n : ℕ)
       (V : Fin n → (pullback f U.toBase).Opens),
-      (⨆ i, V i) ⊔ W = ⊤ ∧ Pairwise (Disjoint on V) ∧ (∀ i, Disjoint (V i) W) ∧
+      (⨆ i, V i) ⊔ W = ⊤ ∧ _root_.Pairwise (Disjoint on V) ∧ (∀ i, Disjoint (V i) W) ∧
         (∀ i, IsIso ((V i).ι ≫ pullback.snd f U.toBase)) ∧
-        ∀ z : (pullback f U.toBase : Scheme), pullback.snd f U.toBase z = U.point →
+        ∀ z : (pullback f U.toBase : AlgebraicGeometry.Scheme), pullback.snd f U.toBase z = U.point →
           pullback.fst f U.toBase z ∈ Z → ∃ i, z ∈ V i := by
   classical
   let T := {x : X | x ∈ Z ∧ f x = s}
@@ -107,9 +109,9 @@ public theorem exists_etaleNeighborhood_openCopies_decomposition_of_isProperOver
   · intro z hz hzZ
     have hzW : z ∉ W := by
       intro hzW
-      let w : (↑W : Scheme) := ⟨z, hzW⟩
+      let w : (↑W : AlgebraicGeometry.Scheme) := ⟨z, hzW⟩
       obtain ⟨w', hw'⟩ : w ∈ Set.range ((W.ι ≫ pullback.snd f N.toBase).fiberι N.point) := by
-        rw [Scheme.Hom.range_fiberι]
+        rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
         exact hz
       have hf : f (pullback.fst f N.toBase z) = s :=
         calc
@@ -134,3 +136,4 @@ public theorem exists_etaleNeighborhood_openCopies_decomposition_of_isProperOver
 end AlgebraicGeometry
 
 end
+end Stacks

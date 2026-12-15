@@ -45,7 +45,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 variable {ℓ : ℕ} [Fact ℓ.Prime] {W X : Scheme.{u}}
   (Φ : EtaleModules.{u, 0} (ZMod ℓ) W ⥤ EtaleModules.{u, 0} (ZMod ℓ) X) [Φ.Additive]
   [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] (L : EtaleModules.{u, 0} (ZMod ℓ) W)
-  (D : EtaleModules.{u, 0} (ZMod ℓ) X) {N : ℕ} (t : Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
+  (D : EtaleModules.{u, 0} (ZMod ℓ) X) {N : ℕ} (t : Abelian.Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ)
 
 /-- Duality on `X̄` at `Φ(L)`, together with the vanishing of `Ext^q(Φ(L), D)` for `q > N`, from
 the same at `Φ(F_{W₀})` for an open `W₀` and at the third term `Φ(C)` of a short exact sequence
@@ -53,36 +53,36 @@ the same at `Φ(F_{W₀})` for an open `W₀` and at the third term `Φ(C)` of a
 other than `W`, with `V < V'`, provided `Ext^{N+1}(ℤ/ℓ, Φ(M)) = 0` for every sheaf `M` on `W`. -/
 theorem isDualityPerfect_of_dense_open [TopologicalSpace.NoetherianSpace W] (W₀ : W.Opens)
     (hvan : ∀ M : EtaleModules.{u, 0} (ZMod ℓ) W,
-      Subsingleton (Ext (unitSheaf (X := X) ℓ) (Φ.obj M) (N + 1)))
-    (h₀ : Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+      Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ) (Φ.obj M) (N + 1)))
+    (h₀ : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
         (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj L)) ∧
       ∀ q, N < q → Subsingleton
-        (Ext (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj L)) D q))
+        (Abelian.Ext (Φ.obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj L)) D q))
     (hstrat : ∀ V : W.Opens, W₀ ≤ V → V ≠ ⊤ → ∃ (V' : W.Opens) (_ : V < V')
       (S : ShortComplex (EtaleModules.{u, 0} (ZMod ℓ) W)), S.ShortExact ∧
         Nonempty (S.X₁ ≅ (etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj L) ∧
         Nonempty (S.X₂ ≅ (etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V'.ι).obj L) ∧
-        Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj S.X₃) ∧
-        ∀ q, N < q → Subsingleton (Ext (Φ.obj S.X₃) D q)) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj L) ∧
-      ∀ q, N < q → Subsingleton (Ext (Φ.obj L) D q) := by
+        CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj S.X₃) ∧
+        ∀ q, N < q → Subsingleton (Abelian.Ext (Φ.obj S.X₃) D q)) :
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj L) ∧
+      ∀ q, N < q → Subsingleton (Abelian.Ext (Φ.obj L) D q) := by
   let F : W.Opens → EtaleModules.{u, 0} (ZMod ℓ) W := fun V =>
     (etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj L
   let Q : EtaleModules.{u, 0} (ZMod ℓ) W → Prop := fun M =>
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj M) ∧
-      ∀ q, N < q → Subsingleton (Ext (Φ.obj M) D q)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t (Φ.obj M) ∧
+      ∀ q, N < q → Subsingleton (Abelian.Ext (Φ.obj M) D q)
   let P : W.Opens → Prop := fun V => Q (F V)
   have transfer : ∀ {A B : EtaleModules.{u, 0} (ZMod ℓ) W}, (A ≅ B) → Q A → Q B := fun e h =>
-    ⟨Ext.isDualityPerfect_of_iso (Φ.mapIso e) h.1, fun q hq =>
+    ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso (Φ.mapIso e) h.1, fun q hq =>
       Stacks.CohomologyVanishing.subsingleton_ext_of_iso_source (Φ.mapIso e) q (h.2 q hq)⟩
   have step : ∀ (V V' : W.Opens) (S : ShortComplex (EtaleModules.{u, 0} (ZMod ℓ) W)),
       S.ShortExact → (S.X₁ ≅ F V) → (S.X₂ ≅ F V') → P V → Q S.X₃ → P V' := by
     intro V V' S hS e₁ e₂ hV hc
     have hS' := hS.map_of_exact Φ
     have h₁ := transfer e₁.symm hV
-    exact transfer e₂ ⟨Ext.isDualityPerfect_X₂ hS' h₁.1 hc.1 (hvan _)
+    exact transfer e₂ ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_X₂ hS' h₁.1 hc.1 (hvan _)
         (hc.2 (N + 1) (Nat.lt_succ_self N)) (fun M j H φ => exists_extend_zmod H φ),
-      fun q hq => Ext.subsingleton_ext_left_X₂_of_shortExact hS' D (h₁.2 q hq) (hc.2 q hq)⟩
+      fun q hq => CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact hS' D (h₁.2 q hq) (hc.2 q hq)⟩
   obtain ⟨Vm, ⟨hVm₀, hVm⟩, hmax⟩ :=
     (wellFounded_gt (α := W.Opens)).has_min {V | W₀ ≤ V ∧ P V} ⟨W₀, le_rfl, h₀⟩
   by_cases htop : Vm = ⊤

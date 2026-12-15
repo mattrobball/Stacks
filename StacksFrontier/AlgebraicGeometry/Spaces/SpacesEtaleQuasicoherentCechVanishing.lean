@@ -123,16 +123,18 @@ elsewhere in this tree, on the statements the source makes.
 * [Stacks Project, Tag 0H04](https://stacks.math.columbia.edu/tag/0H04)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS)
 
 /-- The slice of the small étale site at a chart has finite limits: the chart is a terminal
@@ -308,8 +310,8 @@ comparison functor is continuous, cocontinuous and a dense subsite inclusion on 
 sites have the same object universe and different morphism universes, which is what that
 statement separates — and quasi-coherence survives the restriction of scalars along an
 isomorphism of sheaves of rings. -/
-theorem isQuasicoherentOnSite_moduleToSmallEtale (hM : M.IsQuasicoherentOnSite) :
-    (moduleToSmallEtale B S hS Y M).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_moduleToSmallEtale (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (moduleToSmallEtale B S hS Y M)) := by
   have _ : ∀ X : SmallEtale B S hS Y.obj,
       (Over.post (X := X) (comparisonFunctor B S hS Y)).IsContinuous
         ((SmallEtale.topology B S hS Y.obj).over X)
@@ -344,8 +346,8 @@ def affineEtaleModule (hY : IsAlgebraicSpace B S hS Y.obj) :
 
 /-- **The reading of a quasi-coherent module on the affine étale site is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_affineEtaleModule (hY : IsAlgebraicSpace B S hS Y.obj)
-    (hM : M.IsQuasicoherentOnSite) :
-    (affineEtaleModule B S hS Y M hY).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (affineEtaleModule B S hS Y M hY)) := by
   have _ := affineEtale_inclusion_isDenseSubsite B S hS Y hY
   have _ : (AffineEtale.inclusion B S hS Y.obj).IsCocontinuous
       (AffineEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Y.obj) :=
@@ -367,7 +369,7 @@ theorem isQuasicoherentOnSite_affineEtaleModule (hY : IsAlgebraicSpace B S hS Y.
 /-- **[Stacks, Tag 0H04] for the reading of `ℳ` on the affine étale site**: its base-change
 comparison along every morphism of affine étale charts is invertible. -/
 theorem isIso_restrictionBaseChange_affineEtaleModule (hY : IsAlgebraicSpace B S hS Y.obj)
-    (hM : M.IsQuasicoherentOnSite) {U V : AffineEtale B S hS Y.obj} (f : U ⟶ V) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : AffineEtale B S hS Y.obj} (f : U ⟶ V) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1}
       (R := (affineEtaleStructureSheaf B S hS Y.obj hY).obj)
       (affineEtaleModule B S hS Y M hY).val f.op) :=
@@ -379,7 +381,7 @@ theorem isIso_restrictionBaseChange_affineEtaleModule (hY : IsAlgebraicSpace B S
 
 section Slice
 
-variable {W : SmallEtale B S hS Y.obj} [IsAffine (chartScheme W)]
+variable {W : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartScheme W)]
 
 /-- The module structure over the coordinate ring of the terminal object of the slice at `W`,
 which is the spelling `AlgebraicGeometry.baseChangeAbelianPresheaf` asks for. -/
@@ -498,11 +500,11 @@ sheaf, this one over the lift `ULift.{u} Γ(W, 𝒪)` that the Amitsur side forc
 `Stacks.RingSquare.tensorMap` transports the one tensor product to the other, bijectively, and
 the two comparisons agree on the generators `a ⊗ x`. -/
 theorem bijective_baseChangeComparisonApp (hY : IsAlgebraicSpace B S hS Y.obj)
-    (hM : M.IsQuasicoherentOnSite) (Zo : (Over W)ᵒᵖ)
-    (hZ : IsAffine (chartScheme Zo.unop.left)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (Zo : (Over W)ᵒᵖ)
+    (hZ : AlgebraicGeometry.IsAffine (chartScheme Zo.unop.left)) :
     Function.Bijective (baseChangeComparisonApp B S hS Y M Zo).hom := by
   let Uaff : AffineEtale B S hS Y.obj := ⟨Zo.unop.left, hZ⟩
-  let Vaff : AffineEtale B S hS Y.obj := ⟨W, ‹IsAffine (chartScheme W)›⟩
+  let Vaff : AffineEtale B S hS Y.obj := ⟨W, ‹AlgebraicGeometry.IsAffine (chartScheme W)›⟩
   let f : Uaff ⟶ Vaff := ObjectProperty.homMk Zo.unop.hom
   let N := affineEtaleModule B S hS Y M hY
   have hbij : Function.Bijective
@@ -554,8 +556,8 @@ theorem bijective_baseChangeComparisonApp (hY : IsAlgebraicSpace B S hS Y.obj)
 /-- **The base-change comparison is an isomorphism at an object of the slice whose chart is
 affine.** -/
 theorem isIso_baseChangeComparisonApp (hY : IsAlgebraicSpace B S hS Y.obj)
-    (hM : M.IsQuasicoherentOnSite) (Zo : (Over W)ᵒᵖ)
-    (hZ : IsAffine (chartScheme Zo.unop.left)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (Zo : (Over W)ᵒᵖ)
+    (hZ : AlgebraicGeometry.IsAffine (chartScheme Zo.unop.left)) :
     IsIso (baseChangeComparisonApp B S hS Y M Zo) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_baseChangeComparisonApp B S hS Y M hY hM Zo hZ)
@@ -576,10 +578,10 @@ its coefficient comparison supplied by
 fibre products by `AlgebraicGeometry.Space.SmallEtale.isIso_baseChangeComparisonApp`, those
 fibre products being affine charts again
 (`AlgebraicGeometry.Space.SmallEtale.isAffine_chartScheme_piObj`). -/
-theorem isZero_cechCohomology_comparisonCoefficients (hM : M.IsQuasicoherentOnSite)
-    {W : SmallEtale B S hS Y.obj} (hW : IsAffine (chartScheme W))
+theorem isZero_cechCohomology_comparisonCoefficients (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    {W : SmallEtale B S hS Y.obj} (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{u + 1} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W)
     (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.CechSite.cechCohomology E (comparisonCoefficients B S hS Y M) p) :=
@@ -600,7 +602,7 @@ hypothesis discharged by
 input of the alternating Čech recursion of [Stacks, Tag 072C] which the recursion cannot
 supply. -/
 theorem subsingleton_sheafH_quasicoherent (hYa : IsAffineSpace B S hS Y.obj)
-    (hM : M.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((SheafOfModules.toSheaf.{u + 1}
         (ringSheaf (spacesEtaleRingedSite B S hS Y).O)).obj M) q) :=
@@ -623,10 +625,10 @@ theorem isZero_cechCohomology_comparisonCoefficients_forall :
     ∀ (Z : AlgebraicSpaces B S hS), IsAffineSpace B S hS Z.obj →
       ∀ N : SheafOfModules.{u + 1}
           (ringSheaf (spacesEtaleRingedSite B S hS Z).O),
-        N.IsQuasicoherentOnSite →
-        ∀ {V : SmallEtale B S hS Z.obj}, IsAffine (chartScheme V) →
+        (SheafOfModules.IsQuasicoherentOnSite N) →
+        ∀ {V : SmallEtale B S hS Z.obj}, AlgebraicGeometry.IsAffine (chartScheme V) →
           ∀ E : PreZeroHypercover.{u + 1} V, Finite E.I₀ →
-            (∀ i, IsAffine (chartScheme (E.X i))) →
+            (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
             E.sieve₀ ∈ SmallEtale.topology B S hS Z.obj V →
             ∀ p : ℕ, 0 < p →
               IsZero (Stacks.CechSite.cechCohomology E
@@ -642,3 +644,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

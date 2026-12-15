@@ -97,20 +97,22 @@ statement needs no `letI`.
 * [Stacks Project, Tag 02NJ](https://stacks.math.columbia.edu/tag/02NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a scheme locally of finite type over a field whose local dimension is the constant `d`
 at every point, the local dimension at a point is the dimension of any irreducible component
 through it; so the space is equidimensional of dimension `d`. -/
 private theorem equidimensional_and_topologicalKrullDim_of_localDim_eq
-    (k : Type u) [Field k] {X : Scheme.{u}} (q : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType q] [Nonempty X] {d : ℕ}
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType q] [Nonempty X] {d : ℕ}
     (hpoint : ∀ x : X, topologicalKrullDimAt X x = (d : WithBot ℕ∞)) :
     TopologicalSpace.Equidimensional X ∧ topologicalKrullDim X = (d : WithBot ℕ∞) := by
   classical
@@ -136,7 +138,7 @@ private theorem equidimensional_and_topologicalKrullDim_of_localDim_eq
 /-- A morphism locally of finite type whose fibre has local dimension `d` at every point of its
 source has relative dimension `d`. -/
 private theorem relativeDimension_of_forall_topologicalKrullDimAt_eq
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (hpoint : ∀ x : X,
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) :
     RelativeDimension f d := by
@@ -144,7 +146,7 @@ private theorem relativeDimension_of_forall_topologicalKrullDimAt_eq
   intro s hs
   let k := S.residueField s
   let q := f.fiberToSpecResidueField s
-  let : LocallyOfFiniteType q := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
+  let : AlgebraicGeometry.LocallyOfFiniteType q := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
   let : Nonempty (f.fiber s) := hs
   apply equidimensional_and_topologicalKrullDim_of_localDim_eq k q (d := d)
   intro z
@@ -165,13 +167,13 @@ private theorem relativeDimension_of_forall_topologicalKrullDimAt_eq
 /-- A morphism of relative dimension `d` has fibre of local dimension `d` at every point of its
 source. -/
 private theorem topologicalKrullDimAt_eq_of_relativeDimension
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (hf : RelativeDimension f d) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) := by
   obtain ⟨heq, hdim⟩ := hf (f x) ⟨f.asFiber x⟩
   let k := S.residueField (f x)
   let q := f.fiberToSpecResidueField (f x)
-  let : LocallyOfFiniteType q := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f (f x)
+  let : AlgebraicGeometry.LocallyOfFiniteType q := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f (f x)
   obtain ⟨Z, hZ, _, hZdim⟩ :=
     exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
       k (f.fiber (f x)) q (f.asFiber x)
@@ -190,7 +192,7 @@ private theorem topologicalKrullDimAt_eq_of_relativeDimension
 
 /-- A morphism of relative dimension `d` has all its fibres of dimension at most `d`. -/
 private theorem topologicalKrullDim_fiber_le_of_relativeDimension
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (hf : RelativeDimension f d) (s : S) :
     topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞) := by
   by_cases hs : Nonempty (f.fiber s)
@@ -201,54 +203,54 @@ private theorem topologicalKrullDim_fiber_le_of_relativeDimension
 /-- A morphism locally of finite type has relative dimension at most `d` exactly when every one
 of its fibres has dimension at most `d`: the relative dimension at a point is the local dimension
 of the fibre through it, and the dimension of a fibre is the supremum of its local dimensions. -/
-lemma relativeDimensionLE_iff_forall_fiberDimension_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (d : ℕ) :
-    RelativeDimensionLE f d ↔ ∀ y : Y, f.fiberDimension y ≤ (d : WithBot ℕ∞) := by
+lemma relativeDimensionLE_iff_forall_fiberDimension_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
+    RelativeDimensionLE f d ↔ ∀ y : Y, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (d : WithBot ℕ∞) := by
   refine ⟨fun h y ↦ (Scheme.Hom.fiberDimension_le_iff f y _).mpr fun x _ ↦ h x, fun h x ↦ ?_⟩
   exact (Scheme.Hom.fiberDimension_le_iff f (f x) _).mp (h (f x)) x rfl
 
 /-- The base change of a morphism locally of finite type is locally of finite type. -/
-instance locallyOfFiniteType_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [LocallyOfFiniteType f.left] :
-    LocallyOfFiniteType (baseChangeMap g X Y f) :=
-  MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+instance locallyOfFiniteType_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left] :
+    AlgebraicGeometry.LocallyOfFiniteType (baseChangeMap g X Y f) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
     (baseChangeMap_isPullback g X Y f).flip inferInstance
 
 /-- The base change of a quasi-compact morphism is quasi-compact. -/
-instance quasiCompact_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [QuasiCompact f.left] :
-    QuasiCompact (baseChangeMap g X Y f) :=
-  MorphismProperty.of_isPullback (P := @QuasiCompact)
+instance quasiCompact_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f.left] :
+    AlgebraicGeometry.QuasiCompact (baseChangeMap g X Y f) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
     (baseChangeMap_isPullback g X Y f).flip inferInstance
 
 /-- A bound on the dimensions of the fibres of the base change of `f₀` to the limit of a
 cofiltered system of schemes with affine transition morphisms is attained at some stage.  This is
 Tag 05M5 instantiated at the slice `CategoryTheory.Over i₀`. -/
 private lemma exists_stage_topologicalKrullDim_fiber_le_of_isLimit
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀) [CompactSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] [QuasiCompact f₀.left] (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] [AlgebraicGeometry.QuasiCompact f₀.left] (d : ℕ)
     (hdim : ∀ s, topologicalKrullDim ((baseChangeMap (c.π.app i₀) X₀ Y₀ f₀).fiber s) ≤
       (d : WithBot ℕ∞)) :
     ∃ j : Over i₀, ∀ s,
       topologicalKrullDim (((baseChangeDiagramMap D i₀ f₀).app j).fiber s) ≤
         (d : WithBot ℕ∞) := by
   let : ∀ {a b : Over i₀} (g : a ⟶ b),
-      IsAffineHom ((baseChangeDiagram D i₀ Y₀).map g) := fun g =>
+      AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i₀ Y₀).map g) := fun g =>
     isAffineHom_baseChangeDiagram_map D i₀ Y₀ g
   let : ∀ a : Over i₀, CompactSpace ((baseChangeDiagram D i₀ Y₀).obj a) := fun a =>
     compactSpace_baseChangeDiagram_obj D i₀ Y₀ a
   let : ∀ a : Over i₀,
-      LocallyOfFiniteType ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+      AlgebraicGeometry.LocallyOfFiniteType ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (baseChangeMap_isPullback (D.map a.hom) X₀ Y₀ f₀).flip inferInstance
-  let : ∀ a : Over i₀, QuasiCompact ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
-    MorphismProperty.of_isPullback (P := @QuasiCompact)
+  let : ∀ a : Over i₀, AlgebraicGeometry.QuasiCompact ((baseChangeDiagramMap D i₀ f₀).app a) := fun a =>
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
       (baseChangeMap_isPullback (D.map a.hom) X₀ Y₀ f₀).flip inferInstance
   let : ∀ {a b : Over i₀} (g : a ⟶ b),
-      IsClosedImmersion (pullback.lift ((baseChangeDiagram D i₀ X₀).map g)
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift ((baseChangeDiagram D i₀ X₀).map g)
         ((baseChangeDiagramMap D i₀ f₀).app a)
         ((baseChangeDiagramMap D i₀ f₀).naturality g)) := by
     intro a b g
@@ -258,7 +260,7 @@ private lemma exists_stage_topologicalKrullDim_fiber_le_of_isLimit
       (baseChangeDiagramMap D i₀ f₀).app a =
       baseChangeMap (c.π.app i₀) X₀ Y₀ f₀ ≫ (baseChangeCone D c i₀ Y₀).π.app a := fun a =>
     (baseChangeCone_π_isPullback D i₀ f₀ c a).w
-  have hlim : ∀ a : Over i₀, IsClosedImmersion
+  have hlim : ∀ a : Over i₀, AlgebraicGeometry.IsClosedImmersion
       (pullback.lift ((baseChangeCone D c i₀ X₀).π.app a)
         (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) (hf a)) := by
     intro a
@@ -280,7 +282,7 @@ private lemma exists_stage_topologicalKrullDim_fiber_le
     (X₀ Y₀ : Over (D.system.obj (op D.base))) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] (d : ℕ)
     (hdim : ∀ s, topologicalKrullDim
         ((baseChangeMap (D.limitCone.π.app (op D.base)) X₀ Y₀ f₀).fiber s) ≤
       (d : WithBot ℕ∞)) :
@@ -288,7 +290,7 @@ private lemma exists_stage_topologicalKrullDim_fiber_le
       topologicalKrullDim
         (((baseChangeDiagramMap D.system (op D.base) f₀).app j).fiber s) ≤ (d : WithBot ℕ∞) := by
   have : Nonempty I := ⟨D.base⟩
-  have : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.system.map g) := fun g =>
+  have : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.system.map g) := fun g =>
     D.transition_affine g
   have : CompactSpace (D.system.obj (op D.base)) := D.quasiCompact D.base
   have : QuasiSeparatedSpace (D.system.obj (op D.base)) := D.quasiSeparated D.base
@@ -307,23 +309,23 @@ private lemma eventually_notMem_range_of_isCompact_isOpen
     ∀ᶠ i in Filter.atTop, ∀ h : D.base ≤ i,
       ∀ x ∈ V, X₀.hom.base x ∉ Set.range (D.system.map (homOfLE h).op).base := by
   let U : X₀.left.Opens := ⟨V, hV⟩
-  have : CompactSpace (U : Scheme.{u}) := by
+  have : CompactSpace (U : AlgebraicGeometry.Scheme.{u}) := by
     change CompactSpace ↥(U : Set X₀.left)
     exact isCompact_iff_compactSpace.mp hVc
   have hrange : Set.range (U.ι ≫ X₀.hom).base = X₀.hom.base '' V := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
     congr 1
     exact U.range_ι
   have hempty : IsEmpty (pullback (U.ι ≫ X₀.hom)
-      (D.limitCone.π.app (op D.base)) : Scheme.{u}) := by
-    rw [Scheme.isEmpty_pullback_iff, Set.disjoint_left]
+      (D.limitCone.π.app (op D.base)) : AlgebraicGeometry.Scheme.{u}) := by
+    rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, Set.disjoint_left]
     intro y hy hy'
     rw [hrange] at hy
     obtain ⟨x, hxV, rfl⟩ := hy
     exact hlim x hxV hy'
-  filter_upwards [eventually_isEmpty_pullback D (U : Scheme.{u}) (U.ι ≫ X₀.hom) hempty]
+  filter_upwards [eventually_isEmpty_pullback D (U : AlgebraicGeometry.Scheme.{u}) (U.ι ≫ X₀.hom) hempty]
     with i hi h x hxV hmem
-  have hdisj := Scheme.isEmpty_pullback_iff.mp (hi h)
+  have hdisj := AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mp (hi h)
   refine Set.disjoint_left.mp hdisj ?_ hmem
   rw [hrange]
   exact ⟨x, hxV, rfl⟩
@@ -332,9 +334,9 @@ private lemma eventually_notMem_range_of_isCompact_isOpen
 /-- The local dimension of the fibre of a base change of `f` at a point is the local dimension
 of the fibre of `f` at the image point.  This is Tag 02FY part (1) for
 `AlgebraicGeometry.baseChangeMap`. -/
-private lemma topologicalKrullDimAt_baseChangeMap_eq {S T : Scheme.{u}} (g : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [LocallyOfFiniteType f.left]
-    (p : (pullback g X.hom : Scheme.{u})) :
+private lemma topologicalKrullDimAt_baseChangeMap_eq {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left]
+    (p : (pullback g X.hom : AlgebraicGeometry.Scheme.{u})) :
     topologicalKrullDimAt ((baseChangeMap g X Y f).fiber ((baseChangeMap g X Y f) p))
         ((baseChangeMap g X Y f).asFiber p) =
       topologicalKrullDimAt (f.left.fiber (f.left ((pullback.snd g X.hom) p)))
@@ -350,7 +352,7 @@ theorem exists_relativeDimension_baseChange_of_relativeDimension_limitBaseChange
     (X₀ Y₀ : Over (D.system.obj (op D.base))) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left] (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left] (d : ℕ)
     (h : RelativeDimension (baseChangeMap (D.limitCone.π.app (op D.base)) X₀ Y₀ f₀) d) :
     ∃ (i : I) (hi : D.base ≤ i),
       RelativeDimension (baseChangeMap (D.system.map (homOfLE hi).op) X₀ Y₀ f₀) d := by
@@ -358,7 +360,7 @@ theorem exists_relativeDimension_baseChange_of_relativeDimension_limitBaseChange
   obtain ⟨jU, hjU⟩ := exists_stage_topologicalKrullDim_fiber_le D X₀ Y₀ f₀ d
     (topologicalKrullDim_fiber_le_of_relativeDimension _ h)
   have hlower : ∀ᶠ i in Filter.atTop, ∀ hh : D.base ≤ i,
-      ∀ x : (pullback (D.system.map (homOfLE hh).op) X₀.hom : Scheme.{u}),
+      ∀ x : (pullback (D.system.map (homOfLE hh).op) X₀.hom : AlgebraicGeometry.Scheme.{u}),
         (d : WithBot ℕ∞) ≤ topologicalKrullDimAt
           (f₀.left.fiber (f₀.left ((pullback.snd (D.system.map (homOfLE hh).op) X₀.hom) x)))
           (f₀.left.asFiber ((pullback.snd (D.system.map (homOfLE hh).op) X₀.hom) x)) := by
@@ -375,7 +377,7 @@ theorem exists_relativeDimension_baseChange_of_relativeDimension_limitBaseChange
       have hVlim : ∀ x ∈ V,
           X₀.hom.base x ∉ Set.range (D.limitCone.π.app (op D.base)).base := by
         rintro x hxV ⟨z, hz⟩
-        obtain ⟨p, -, hp⟩ := Scheme.Pullback.exists_preimage_pullback
+        obtain ⟨p, -, hp⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
           (f := D.limitCone.π.app (op D.base)) (g := X₀.hom) z x hz
         have hbc := topologicalKrullDimAt_baseChangeMap_eq
           (D.limitCone.π.app (op D.base)) X₀ Y₀ f₀ p
@@ -392,8 +394,8 @@ theorem exists_relativeDimension_baseChange_of_relativeDimension_limitBaseChange
       have hmem : X₀.hom.base ((pullback.snd (D.system.map (homOfLE hh).op) X₀.hom) x) ∈
           Set.range (D.system.map (homOfLE hh).op).base := by
         refine ⟨(pullback.fst (D.system.map (homOfLE hh).op) X₀.hom) x, ?_⟩
-        simpa only [Scheme.Hom.comp_apply] using
-          congrArg (fun q : (pullback (D.system.map (homOfLE hh).op) X₀.hom : Scheme.{u}) ⟶ _ =>
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+          congrArg (fun q : (pullback (D.system.map (homOfLE hh).op) X₀.hom : AlgebraicGeometry.Scheme.{u}) ⟶ _ =>
             q.base x) (pullback.condition (f := D.system.map (homOfLE hh).op) (g := X₀.hom))
       have hnot := fun hx => hi hh _ hx hmem
       rw [Nat.cast_add, Nat.cast_one, ENat.WithBot.add_one_le_iff]
@@ -407,9 +409,9 @@ theorem exists_relativeDimension_baseChange_of_relativeDimension_limitBaseChange
   refine ⟨iS, hbaseS, ?_⟩
   let jS : Over (op D.base) := Over.mk (homOfLE hbaseS).op
   let α : jS ⟶ jU := Over.homMk (homOfLE hUS).op (by subsingleton)
-  have hftU : LocallyOfFiniteType ((baseChangeDiagramMap D.system (op D.base) f₀).app jU) :=
-    inferInstanceAs (LocallyOfFiniteType (baseChangeMap (D.system.map jU.hom) X₀ Y₀ f₀))
-  have key : ∀ x : (pullback (D.system.map (homOfLE hbaseS).op) X₀.hom : Scheme.{u}),
+  have hftU : AlgebraicGeometry.LocallyOfFiniteType ((baseChangeDiagramMap D.system (op D.base) f₀).app jU) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (baseChangeMap (D.system.map jU.hom) X₀ Y₀ f₀))
+  have key : ∀ x : (pullback (D.system.map (homOfLE hbaseS).op) X₀.hom : AlgebraicGeometry.Scheme.{u}),
       topologicalKrullDimAt
           ((baseChangeMap (D.system.map (homOfLE hbaseS).op) X₀ Y₀ f₀).fiber
             ((baseChangeMap (D.system.map (homOfLE hbaseS).op) X₀ Y₀ f₀) x))
@@ -433,7 +435,7 @@ theorem exists_relativeDimensionLE_baseChange_of_limitBaseChange
     (X₀ Y₀ : Over (D.system.obj (op D.base))) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] (d : ℕ)
     (h : RelativeDimensionLE (baseChangeMap (D.limitCone.π.app (op D.base)) X₀ Y₀ f₀) d) :
     ∃ (i : I) (hi : D.base ≤ i),
       RelativeDimensionLE (baseChangeMap (D.system.map (homOfLE hi).op) X₀ Y₀ f₀) d := by
@@ -461,11 +463,11 @@ schemes, rather than a directed set; the argument is the same appeal to Tag 05M5
 the slice `CategoryTheory.Over i₀` exactly as in
 `AlgebraicGeometry.exists_quasiFinite_baseChange_of_quasiFinite_limitBaseChange`. -/
 theorem exists_relativeDimensionLE_baseChangeMap_of_isLimit
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀) [CompactSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] [QuasiCompact f₀.left] (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] [AlgebraicGeometry.QuasiCompact f₀.left] (d : ℕ)
     (h : RelativeDimensionLE (baseChangeMap (c.π.app i₀) X₀ Y₀ f₀) d) :
     ∃ (i : I) (g : i ⟶ i₀), RelativeDimensionLE (baseChangeMap (D.map g) X₀ Y₀ f₀) d := by
   obtain ⟨j, hj⟩ := exists_stage_topologicalKrullDim_fiber_le_of_isLimit D c hc i₀ X₀ Y₀ f₀ d
@@ -478,3 +480,4 @@ end Cofiltered
 end AlgebraicGeometry
 
 end
+end Stacks

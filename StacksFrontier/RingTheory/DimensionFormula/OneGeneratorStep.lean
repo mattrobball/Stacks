@@ -43,6 +43,7 @@ itself are in `StacksFrontier.RingTheory.DimensionFormula.GeneratorInduction`.
 * [StackProject 02IJ](https://stacks.math.columbia.edu/tag/02IJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -759,3 +760,4 @@ theorem resfield_trdeg_lt_aleph0_general
   exact trdeg_lt_aleph0_of_finiteType
 
 end
+end Stacks

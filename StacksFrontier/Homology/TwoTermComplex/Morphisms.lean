@@ -37,7 +37,8 @@ maps from a `t`-coconnective to a `t`-connective object.
 * [The Stacks Project, Lemma 15.86.8 (0G9I)](https://stacks.math.columbia.edu/tag/0G9I)
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Triangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Triangulated
 
 namespace TwoTermComplex
 
@@ -147,3 +148,4 @@ public theorem smul_id_eq_zero_of_two_term_homology_map
   simp
 
 end TwoTermComplex
+end Stacks

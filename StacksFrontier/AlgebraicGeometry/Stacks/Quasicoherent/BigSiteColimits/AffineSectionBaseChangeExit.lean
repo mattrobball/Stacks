@@ -93,11 +93,13 @@ consumer holds them as linear maps built out of the restriction maps.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 /-- **Two base changes compose.**  Let `A → Bc → Cc` be a tower of commutative rings, let `ρ₁`
 carry an `A`-module `M` to a `Bc`-module `N` and `ρ₂` carry `N` to a `Cc`-module `P`, and let `ρ`
@@ -198,6 +200,7 @@ theorem bijective_liftBaseChange_pi_apply
 end Module.BaseChange
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe w uC vC r m
 
@@ -223,9 +226,9 @@ theorem exists_restrictₛₗ_eq_iff_pairwise_eq (N : SheafOfModules.{m} R) {T :
     (∀ i j, N.val.restrictₛₗ (pr₁ i j).op (uu i) =
         N.val.restrictₛₗ (pr₂ i j).op (uu j)) ↔
       ∃ n : N.val.obj (op T), ∀ i, N.val.restrictₛₗ (g i).op n = uu i :=
-  ⟨N.exists_restrictₛₗ_eq_of_pairwise_eq g pr₁ pr₂ hpb hcov uu, by
+  ⟨(exists_restrictₛₗ_eq_of_pairwise_eq N g pr₁ pr₂ hpb hcov uu), by
     rintro ⟨n, hn⟩ i j
-    rw [← hn i, ← hn j, N.val.restrictₛₗ_restrictₛₗ_op, N.val.restrictₛₗ_restrictₛₗ_op,
+    rw [← hn i, ← hn j, (PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val),
       (hpb i j).w]⟩
 
 /-- **The sections over each member of a covering family are the base change of the sections over
@@ -319,9 +322,9 @@ theorem bijective_liftBaseChange_of_family_cancelBaseChange (N : SheafOfModules.
     hδ₁ hδ₂ hc₁ hc₂ hc₃ A Bi D D₃ v₁ u₁ w₁₂ w₁₃ wδ hwδ h₁₂ h₁₃ hsmq₁ hsmδ hsm₁₂ hsm₁₃
     e (fun s uu a b => by rw [he, hρ₂]) e₃ he₃ (fun s y a b c => by rw [he₃tmul, hρ₃])
   have hinj : Function.Injective ρ := fun n n' hnn' =>
-    N.injective_restrict g hcov (funext fun j =>
+    (injective_restrict N g hcov (funext fun j =>
       show N.val.restrictₛₗ (g j).op n = N.val.restrictₛₗ (g j).op n' by
-        rw [← hρ n j, ← hρ n' j, hnn'])
+        rw [← hρ n j, ← hρ n' j, hnn']))
   have hone : ∀ (uu : ∀ i, N.val.obj (op (Y i))) (a b : ι),
       e ((1 : ∀ i, Bi i) ⊗ₜ[A] uu) a b = N.val.restrictₛₗ (pr₂ a b).op (uu b) := fun uu a b => by
     rw [he, hρ₂, Pi.one_apply, map_one, one_smul]
@@ -331,7 +334,7 @@ theorem bijective_liftBaseChange_of_family_cancelBaseChange (N : SheafOfModules.
         uu ∈ LinearMap.range ρ := by
     intro uu
     refine Iff.trans ⟨fun hpq a b => ?_, fun hag => funext fun a => funext fun b => ?_⟩
-      ((N.exists_restrictₛₗ_eq_iff_pairwise_eq g pr₁ pr₂ hpb hcov uu).trans ?_)
+      (((Stacks.SheafOfModules.exists_restrictₛₗ_eq_iff_pairwise_eq N g pr₁ pr₂ hpb hcov uu)).trans ?_)
     · rw [← hone uu a b]
       exact congrFun (congrFun hpq a) b
     · rw [hone uu a b]
@@ -350,11 +353,12 @@ theorem bijective_liftBaseChange_of_family_cancelBaseChange (N : SheafOfModules.
 end SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 include hp in
@@ -385,8 +389,8 @@ private theorem hasSectionBaseChangeOn_of_affine_family
       (Over.mk (𝟙 x)))
     (hfppf : Presieve.ofArrows (fun j => (BigFppfOver.toScheme B S hS).obj (p.obj (Y j).left))
         (fun j => (BigFppfOver.toScheme B S hS).map (p.map (g j).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk (𝟙 x)).left)))
-    (V : Fin m → Over x) (hpres : ∀ j, (N.over (V j)).HasGlobalPresentation)
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk (𝟙 x)).left)))
+    (V : Fin m → Over x) (hpres : ∀ j, (Stacks.SheafOfModules.HasGlobalPresentation (N.over (V j))))
     (cc : ∀ j, Y j ⟶ V j) :
     HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} N)
@@ -642,7 +646,7 @@ private theorem hasSectionBaseChangeOn_of_affine_family
   have hcomp : ∀ n, ρW n = ρ₂W (ρmem jj n) := fun n =>
     show N.val.restrictₛₗ (Over.mkIdTerminal.from W).op n =
         N.val.restrictₛₗ bb.op (N.val.restrictₛₗ (g jj).op n) by
-      rw [N.val.restrictₛₗ_restrictₛₗ_op, hfacW]
+      rw [(PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hfacW]
   have htrans : Function.Bijective (ρW.liftBaseChange
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)) :=
     Module.BaseChange.bijective_liftBaseChange_trans
@@ -696,7 +700,7 @@ for the module transported along `ULift.up` by
 theorem exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite
     (hx : IsAffineOver B S hS (p.obj x))
     (N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     ∃ (m : ℕ) (Y : Fin m → Over x) (g : ∀ j, Y j ⟶ Over.mk (𝟙 x)),
       Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
           (Over.mk (𝟙 x)) ∧
@@ -767,3 +771,4 @@ theorem preservesColimitsOfSize_quasicoherentInclusion' :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -31,9 +31,10 @@ transported `φ` carries forces the two base morphisms to agree.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u₀ w₀ v₁ w₁ v₂ w₂ v₃ w₃
 
@@ -117,9 +118,9 @@ lemma nonempty_iso_of_skeletonCode_eq {P Q : TwoFibreProductOver p𝒳 p𝒴 p�
   obtain ⟨a, b, w⟩ := exists_iso_of_skeletonCode_eq h
   have w' : F.map a.inv ≫ P.iso.hom = Q.iso.hom ≫ G.map b.inv := by
     rw [← cancel_epi (F.map a.hom), ← cancel_mono (G.map b.hom)]
-    simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id,
+    simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.comp_id]
-    rw [← Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id, Category.id_comp, w]
+    rw [← Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp, w]
   exact ⟨{ hom := Hom.mk' a.hom b.hom (base_eq_of_comm hF hG _ _ w) w
            inv := Hom.mk' a.inv b.inv (base_eq_of_comm hF hG _ _ w') w'
            hom_inv_id := Hom.ext' (by simp) (by simp)
@@ -160,3 +161,4 @@ def swapEquivalenceOver :
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

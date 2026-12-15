@@ -49,15 +49,17 @@ identity of the representable target is represented, and that base change is `Z`
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is an integral morphism. -/
 theorem isIntegralHom_of_isIso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G)
@@ -76,8 +78,8 @@ underlying morphism of schemes is quasi-compact and quasi-separated, and let `t 
 by `e`, with the two legs of the normalization of `X₀` in `Y₀` (Stacks 035H).  Then
 `yoneda.map t` and `yoneda.map ν₀` have the universal property of Stacks 0823. -/
 theorem isRelativeNormalization_yoneda_map_of_normalization {Y₀ X₀ N₀ : BigFppfOver B S hS}
-    (f₀ : Y₀ ⟶ X₀) [QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)] (t : Y₀ ⟶ N₀) (ν₀ : N₀ ⟶ X₀)
+    (f₀ : Y₀ ⟶ X₀) [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)] (t : Y₀ ⟶ N₀) (ν₀ : N₀ ⟶ X₀)
     (e : (BigFppfOver.toScheme B S hS).obj N₀ ≅
       ((BigFppfOver.toScheme B S hS).map f₀).normalization)
     (ht : (BigFppfOver.toScheme B S hS).map t ≫ e.hom =
@@ -87,7 +89,7 @@ theorem isRelativeNormalization_yoneda_map_of_normalization {Y₀ X₀ N₀ : Bi
     IsRelativeNormalization B S hS (yoneda.map f₀) (yoneda.map ν₀) (yoneda.map t) := by
   let T := BigFppfOver.toScheme B S hS
   have htν : t ≫ ν₀ = f₀ := T.map_injective (by
-    rw [T.map_comp, ← hν, ← Category.assoc, ht, Scheme.Hom.toNormalization_fromNormalization])
+    rw [T.map_comp, ← hν, ← Category.assoc, ht, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization])
   refine ⟨by rw [← yoneda.map_comp, htν], ?_, ?_⟩
   · refine isIntegralHom_yoneda_map B S hS ν₀ ?_
     change _root_.AlgebraicGeometry.IsIntegralHom (T.map ν₀)
@@ -110,9 +112,9 @@ theorem isRelativeNormalization_yoneda_map_of_normalization {Y₀ X₀ N₀ : Bi
   obtain ⟨g₀, hg₀, hg₀π⟩ := hlift g f₀ hg
   let d := (T.map f₀).normalizationDesc (T.map g₀) (T.map π₀) (by rw [← T.map_comp, hg₀π])
   have hdπ : d ≫ T.map π₀ = (T.map f₀).fromNormalization :=
-    Scheme.Hom.normalizationDesc_comp _ _ _ _
+    AlgebraicGeometry.Scheme.Hom.normalizationDesc_comp _ _ _ _
   have hdt : (T.map f₀).toNormalization ≫ d = T.map g₀ :=
-    Scheme.Hom.toNormalization_normalizationDesc _ _ _ _
+    AlgebraicGeometry.Scheme.Hom.toNormalization_normalizationDesc _ _ _ _
   obtain ⟨h₀, hh₀⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (e.hom ≫ d) (by
     rw [← toScheme_map_comp_inclusion_hom B S hS π₀, Category.assoc, ← Category.assoc d, hdπ,
       ← Category.assoc, hν, toScheme_map_comp_inclusion_hom])
@@ -130,7 +132,7 @@ theorem isRelativeNormalization_yoneda_map_of_normalization {Y₀ X₀ N₀ : Bi
     have heq : h'₀ = h₀ := by
       refine T.map_injective ((cancel_epi e.inv).1 ?_)
       rw [hh₀, Iso.inv_hom_id_assoc]
-      refine Scheme.Hom.normalization.hom_ext _ _ _ (T.map π₀) ?_ ?_ hdπ
+      refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext _ _ _ (T.map π₀) ?_ ?_ hdπ
       · rw [← Category.assoc, ← (Iso.eq_comp_inv e).2 ht, ← T.map_comp, hth'₀, hdt]
       · rw [Category.assoc, ← T.map_comp, hh'₀π, Iso.inv_comp_eq, hν]
     rw [hh'₀, heq]
@@ -167,8 +169,8 @@ theorem exists_iso_normalization_of_representable {Y X X' : (BigFppfOver B S hS)
     (hX' : IsAlgebraicSpace B S hS X') {X₀ Y₀ : BigFppfOver B S hS}
     (eX : X ≅ yoneda.obj X₀) (eY : Y ≅ yoneda.obj Y₀) (f₀ : Y₀ ⟶ X₀)
     (hf₀ : yoneda.map f₀ = eY.inv ≫ f ≫ eX.hom)
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)] :
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)] :
     ∃ (N₀ : BigFppfOver B S hS) (t : Y₀ ⟶ N₀) (ν₀ : N₀ ⟶ X₀)
       (e : (BigFppfOver.toScheme B S hS).obj N₀ ≅
         ((BigFppfOver.toScheme B S hS).map f₀).normalization)
@@ -193,3 +195,4 @@ end IsRelativeNormalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

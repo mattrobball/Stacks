@@ -48,8 +48,8 @@ open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 
 universe u m
 
-attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafify
-  AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify
+  Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
@@ -118,7 +118,7 @@ identification of the pullback along the identity.**  If `P : m^*Z ⟶ Z` is inv
 `P` transported along `m ≫ m = m` is `(m ≫ m)^*Z ≅ m^*(m^*Z) ⟶ m^*Z ⟶ Z` (the cocycle law of a
 comparison at `m` and `m`), then `P` is the transport along `m = 𝟙` followed by
 `(𝟙_X)^*Z ≅ Z`.  This is the left unitality of the pseudofunctor of inverse images. -/
-theorem eq_pullbackCongr_comp_pullbackId_of_comp {X : Scheme.{u}} (m : X ⟶ X) (hm : m = 𝟙 X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_pullbackCongr_comp_pullbackId_of_comp {X : Scheme.{u}} (m : X ⟶ X) (hm : m = 𝟙 X)
     (Z : X.Modules) (P : (Scheme.Modules.pullback m).obj Z ⟶ Z) (hP : IsIso P) (hmm : m ≫ m = m)
     (E : (Scheme.Modules.pullbackCongr hmm).hom.app Z ≫ P =
       (Scheme.Modules.pullbackComp m m).inv.app Z ≫ (Scheme.Modules.pullback m).map P ≫ P) :
@@ -150,31 +150,31 @@ theorem eq_pullbackCongr_comp_pullbackId_of_comp {X : Scheme.{u}} (m : X ⟶ X) 
     (N1.symm.trans N2)
   simpa [Scheme.Modules.pullbackCongr] using this
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The comparison of restricted algebras along a morphism of test objects equal to the
 identity** is the transport along `τ = 𝟙` followed by the identification `(𝟙_T)^*N ≅ N`: by the
 cocycle law `AlgebraicGeometry.Space.pointComparison_comp_app` at `𝟙` and `𝟙`, the invertibility
 of the comparison, and `AlgebraicGeometry.Space.eq_pullbackCongr_comp_pullbackId_of_comp`. -/
-theorem pointComparison_app_eq_of_eq_id {X : AlgebraicSpaces B S hS}
-    (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    {T : BigFppfOver B S hS} (τ : T ⟶ T) (hτ : τ = 𝟙 T) (f : yoneda.obj T ⟶ X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointComparison_app_eq_of_eq_id {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hA : ∀ n, (Stacks.SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T ⟶ T) (hτ : τ = 𝟙 T) (f : yoneda.obj T ⟶ X.obj)
     (hf : yoneda.map τ ≫ f = f) (n : ℤ) :
-    (pointComparison A τ f f hf).app n =
-      (Scheme.Modules.pullbackCongr ((congrArg (BigFppfOver.toScheme B S hS).map hτ).trans
-        ((BigFppfOver.toScheme B S hS).map_id T))).hom.app _ ≫
+    (Stacks.AlgebraicGeometry.Space.pointComparison A τ f f hf).app n =
+      (Scheme.Modules.pullbackCongr ((congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map hτ).trans
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id T))).hom.app _ ≫
         (Scheme.Modules.pullbackId _).hom.app _ := by
   subst hτ
-  have hmm : (BigFppfOver.toScheme B S hS).map (𝟙 T) ≫ (BigFppfOver.toScheme B S hS).map (𝟙 T) =
-      (BigFppfOver.toScheme B S hS).map (𝟙 T) :=
-    ((BigFppfOver.toScheme B S hS).map_comp (𝟙 T) (𝟙 T)).symm.trans
-      (congrArg (BigFppfOver.toScheme B S hS).map (Category.id_comp (𝟙 T)))
+  have hmm : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 T) ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 T) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 T) :=
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp (𝟙 T) (𝟙 T)).symm.trans
+      (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Category.id_comp (𝟙 T)))
   have hf'' : yoneda.map (𝟙 T ≫ 𝟙 T) ≫ f = f := by rw [Category.id_comp]; exact hf
-  have hc := pointComparison_comp_app A (𝟙 T) (𝟙 T) f f f hf hf hf'' n
-  have hk := pointComparison_app_congr A n (Category.id_comp (𝟙 T)) f f hf'' hf
-  exact eq_pullbackCongr_comp_pullbackId_of_comp ((BigFppfOver.toScheme B S hS).map (𝟙 T))
-    ((BigFppfOver.toScheme B S hS).map_id T) _ _ (isIso_pointComparison_app A hA (𝟙 T) f f hf n)
+  have hc := Stacks.AlgebraicGeometry.Space.pointComparison_comp_app A (𝟙 T) (𝟙 T) f f f hf hf hf'' n
+  have hk := Stacks.AlgebraicGeometry.Space.pointComparison_app_congr A n (Category.id_comp (𝟙 T)) f f hf'' hf
+  exact Stacks.AlgebraicGeometry.Space.eq_pullbackCongr_comp_pullbackId_of_comp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 T))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id T) _ _ (Stacks.AlgebraicGeometry.Space.isIso_pointComparison_app A hA (𝟙 T) f f hf n)
     hmm (hk.symm.trans hc)
 
 end AlgebraicGeometry.Space
@@ -183,18 +183,18 @@ namespace AlgebraicGeometry.Space
 
 section SectionUnit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying morphisms of the images of two mutually inverse morphisms under a functor to a
 full subcategory are mutually inverse. -/
-theorem map_hom_comp_map_hom_eq_id {C D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_hom_comp_map_hom_eq_id {C D : Type*} [Category C] [Category D]
     {Q : ObjectProperty D} (F : C ⥤ Q.FullSubcategory) {a b : C} (f : a ⟶ b) (g : b ⟶ a)
     (h : f ≫ g = 𝟙 a) : (F.map f).hom ≫ (F.map g).hom = 𝟙 (F.obj a).obj := by
   rw [← ObjectProperty.FullSubcategory.comp_hom, ← F.map_comp, h, F.map_id]
   rfl
 
 /-- A morphism read off as `u ≫ e⁻¹`, followed by `e`, is `u`, written out as `t ≫ i`. -/
-theorem comp_eq_of_eq_comp_of_comp_eq_id {C : Type*} [Category C] {X Y Z₀ Z₁ : C} {a : X ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_eq_of_eq_comp_of_comp_eq_id {C : Type*} [Category C] {X Y Z₀ Z₁ : C} {a : X ⟶ Y}
     {u : X ⟶ Z₁} {einv : Z₁ ⟶ Y} {e : Y ⟶ Z₁} {t : X ⟶ Z₀} {i : Z₀ ⟶ Z₁}
     (h : a = u ≫ einv) (he : einv ≫ e = 𝟙 Z₁) (hu : u = t ≫ i) : a ≫ e = t ≫ i := by
   rw [h, Category.assoc, he, Category.comp_id, hu]
@@ -208,83 +208,83 @@ the composition law
 the naturality of the identification and the unit laws of the two inverse images
 (`Stacks.CategoryTheory.map_comp_eq_of_cancel`,
 `Stacks.CategoryTheory.eq_app_comp_of_map_comp_eq`). -/
-theorem modulePullbackRepresentedQuasicoherentIso_id_hom (W : BigFppfOver B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_id_hom (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (Z : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
-    (modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z).hom =
-      (eqToIso (congrArg (modulePullback B S hS) (representedSpaceMap_id B S hS W)) ≪≫
-          modulePullbackIdIso B S hS
-            (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS)).hom.app
-        ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj ≫
-      ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z).hom =
+      (eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) (Stacks.AlgebraicGeometry.Space.representedSpaceMap_id B S hS W)) ≪≫
+          Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS
+            (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)).hom.app
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj ≫
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map
         (ObjectProperty.homMk ((Scheme.Modules.pullbackId _).inv.app Z.obj) :
-          Z ⟶ quasicoherentPullbackObj B S hS (𝟙 W) Z)).hom := by
-  have hcomp := compHom_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS (𝟙 W) (𝟙 W) Z
-  have hnat := modulePullbackRepresentedQuasicoherentIso_naturality B S hS (𝟙 W)
+          Z ⟶ Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (𝟙 W) Z)).hom := by
+  have hcomp := Stacks.AlgebraicGeometry.Space.compHom_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS (𝟙 W) (𝟙 W) Z
+  have hnat := Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_naturality B S hS (𝟙 W)
     (ObjectProperty.homMk ((Scheme.Modules.pullbackId _).hom.app Z.obj) :
-      quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)
-  have hn : (quasicoherentPullbackMap B S hS (𝟙 W)
+      Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)
+  have hn : (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackMap B S hS (𝟙 W)
       (ObjectProperty.homMk ((Scheme.Modules.pullbackId _).hom.app Z.obj) :
-        quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)) =
-      (quasicoherentPullbackCompIso B S hS (𝟙 W) (𝟙 W) Z).hom :=
-    ObjectProperty.hom_ext _ (Scheme.Modules.pullbackComp_id_id_hom_app _ Z.obj).symm
+        Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)) =
+      (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackCompIso B S hS (𝟙 W) (𝟙 W) Z).hom :=
+    ObjectProperty.hom_ext _ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackComp_id_id_hom_app _ Z.obj).symm
   rw [hn] at hnat
   have hkey := Stacks.CategoryTheory.map_comp_eq_of_cancel
-    (modulePullback B S hS (representedSpaceMap B S hS (𝟙 W)))
-    (modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z)
-    ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 W)))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z)
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map
       (ObjectProperty.homMk ((Scheme.Modules.pullbackId _).hom.app Z.obj) :
-        quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)).hom
-    (modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W)
-      (quasicoherentPullbackObj B S hS (𝟙 W) Z)).hom
-    ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
-      (quasicoherentPullbackCompIso B S hS (𝟙 W) (𝟙 W) Z).hom).hom
-    ((modulePullbackCompIso B S hS (representedSpaceMap B S hS (𝟙 W))
-      (representedSpaceMap B S hS (𝟙 W))).hom.app
-        ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj)
+        Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (𝟙 W) Z ⟶ Z)).hom
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W)
+      (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (𝟙 W) Z)).hom
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+      (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackCompIso B S hS (𝟙 W) (𝟙 W) Z).hom).hom
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 W))
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 W))).hom.app
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj)
     hcomp.symm hnat
   refine Stacks.CategoryTheory.eq_app_comp_of_map_comp_eq
-    (modulePullback B S hS (representedSpaceMap B S hS (𝟙 W)))
-    (eqToIso (congrArg (modulePullback B S hS) (representedSpaceMap_id B S hS W)) ≪≫
-      modulePullbackIdIso B S hS
-        (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS))
-    (modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z) _ _ ?_
-    (hkey.trans (modulePullbackCompIso_hom_app_representedSpaceMap_id B S hS W _))
-  exact map_hom_comp_map_hom_eq_id _ _ _
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 W)))
+    (eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) (Stacks.AlgebraicGeometry.Space.representedSpaceMap_id B S hS W)) ≪≫
+      Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS
+        (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS (𝟙 W) Z) _ _ ?_
+    (hkey.trans (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_hom_app_representedSpaceMap_id B S hS W _))
+  exact Stacks.AlgebraicGeometry.Space.map_hom_comp_map_hom_eq_id _ _ _
     (ObjectProperty.hom_ext _ ((Scheme.Modules.pullbackId _).hom_inv_id_app Z.obj))
 
 /-- `AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_id_hom` at an endomorphism
 `m = 𝟙` of the site: the identification along `m`, followed by the module attached to the
 transport `m^*Z = (𝟙)^*Z` and the unit law `(𝟙)^*Z ≅ Z` on the scheme, is the transport along
 `m = 𝟙` followed by the unit law of Stacks 03LU. -/
-theorem modulePullbackRepresentedQuasicoherentIso_hom_comp_map_of_eq_id {W : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_hom_comp_map_of_eq_id {W : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (m : W ⟶ W) (hm : m = 𝟙 W)
-    (hm' : (BigFppfOver.toScheme B S hS).map m = 𝟙 ((BigFppfOver.toScheme B S hS).obj W))
-    (hms : representedSpaceMap B S hS m =
-      𝟙 (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS))
+    (hm' : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m = 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W))
+    (hms : Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS m =
+      𝟙 (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
     (Z : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
-    (modulePullbackRepresentedQuasicoherentIso B S hS m Z).hom ≫
-      ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS m Z).hom ≫
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map
         (ObjectProperty.homMk ((Scheme.Modules.pullbackCongr hm').hom.app Z.obj ≫
           (Scheme.Modules.pullbackId _).hom.app Z.obj) :
-          quasicoherentPullbackObj B S hS m Z ⟶ Z)).hom =
-      pullbackTransport _ hms ≫
-        (modulePullbackIdIso B S hS
-          (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS)).hom.app
-          ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj := by
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS m Z ⟶ Z)).hom =
+      Stacks.AlgebraicGeometry.Space.pullbackTransport _ hms ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS
+          (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj := by
   subst hm
   have hc : (Scheme.Modules.pullbackCongr hm').hom.app Z.obj = 𝟙 _ := rfl
-  exact comp_eq_of_eq_comp_of_comp_eq_id (modulePullbackRepresentedQuasicoherentIso_id_hom W Z)
-    (map_hom_comp_map_hom_eq_id _ _ _ (ObjectProperty.hom_ext _
+  exact Stacks.AlgebraicGeometry.Space.comp_eq_of_eq_comp_of_comp_eq_id (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_id_hom W Z)
+    (Stacks.AlgebraicGeometry.Space.map_hom_comp_map_hom_eq_id _ _ _ (ObjectProperty.hom_ext _
       ((congrArg (_ ≫ ·) ((congrArg (· ≫ _) hc).trans (Category.id_comp _))).trans
         ((Scheme.Modules.pullbackId _).inv_hom_id_app Z.obj))))
-    (congrArg (· ≫ _) (eqToIso_modulePullback_app_hom B S hS hms _))
+    (congrArg (· ≫ _) (Stacks.AlgebraicGeometry.Space.eqToIso_modulePullback_app_hom B S hS hms _))
 
 /-- The abstract shape of
 `…modulePullback_map_modulePullbackRepresentedQuasicoherentIso_hom_comp_canHom`:
 a composite rewritten by a splitting of its last factor, a composition law and a unit law. -/
-theorem comp_comp_eq_of_split_of_comp_of_unit {C : Type*} [Category C]
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_split_of_comp_of_unit {C : Type*} [Category C]
     {X₀ X₁ X₂ X₃ Y₁ Y₂ Y₃ Y₄ : C} {x₁ : X₀ ⟶ X₁} {x₂ : X₁ ⟶ X₂} {e : X₂ ⟶ X₃} {y₁ : X₂ ⟶ Y₃}
     {y₂ : Y₃ ⟶ X₃} {t₁ : X₀ ⟶ Y₁} {T : Y₁ ⟶ Y₂} {m : Y₂ ⟶ Y₃} {T' : Y₂ ⟶ Y₄} {t₂ : Y₁ ⟶ Y₄}
     {t₃ : Y₄ ⟶ X₃} (hsplit : e = y₁ ≫ y₂) (hcomp : t₁ ≫ T ≫ m = x₁ ≫ x₂ ≫ y₁)
@@ -298,10 +298,10 @@ theorem comp_comp_eq_of_split_of_comp_of_unit {C : Type*} [Category C]
 
 /-- Two transports along equalities of morphisms compose to the transport along the composite
 equality. -/
-theorem pullbackTransport_comp_pullbackTransport_eq {T X : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS X.obj X.property) {f g k : T ⟶ X} (h₁ : f = g) (h₂ : g =
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTransport_comp_pullbackTransport_eq {T X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) {f g k : T ⟶ X} (h₁ : f = g) (h₂ : g =
         k) (h₃ : f = k) :
-    pullbackTransport M h₁ ≫ pullbackTransport M h₂ = pullbackTransport M h₃ := by
+    Stacks.AlgebraicGeometry.Space.pullbackTransport M h₁ ≫ Stacks.AlgebraicGeometry.Space.pullbackTransport M h₂ = Stacks.AlgebraicGeometry.Space.pullbackTransport M h₃ := by
   subst h₁ h₂
   rfl
 
@@ -313,41 +313,41 @@ canonical identification `c^*(q^*Z) ≅ (c ≫ q)^*Z = (𝟙)^*Z ≅ Z` on the s
 `(𝟙)^* ≅ 𝟭`: the composition law
 `AlgebraicGeometry.Space.compHom_comp_modulePullbackRepresentedQuasicoherentIso_hom` and the unit
 law `AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_hom_comp_map_of_eq_id`. -/
-theorem modulePullback_map_modulePullbackRepresentedQuasicoherentIso_hom_comp_canHom
-    {W F : BigFppfOver B S hS} (c : W ⟶ F) (q : F ⟶ W) (hcq : c ≫ q = 𝟙 W)
-    (hcq' : (BigFppfOver.toScheme B S hS).map c ≫ (BigFppfOver.toScheme B S hS).map q =
-      𝟙 ((BigFppfOver.toScheme B S hS).obj W))
-    (hs : CategoryStruct.comp (obj := AlgebraicSpaces B S hS) (representedSpaceMap B S hS c)
-      (representedSpaceMap B S hS q) =
-        𝟙 (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS))
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullback_map_modulePullbackRepresentedQuasicoherentIso_hom_comp_canHom
+    {W F : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (c : W ⟶ F) (q : F ⟶ W) (hcq : c ≫ q = 𝟙 W)
+    (hcq' : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q =
+      𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W))
+    (hs : CategoryStruct.comp (obj := Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS c)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS q) =
+        𝟙 (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
     (Z : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
-    (modulePullback B S hS (representedSpaceMap B S hS c)).map
-        (modulePullbackRepresentedQuasicoherentIso B S hS q Z).hom ≫
-      (modulePullbackRepresentedQuasicoherentIso B S hS c
-        (quasicoherentPullbackObj B S hS q Z)).hom ≫
-      ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS c)).map
+        (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS q Z).hom ≫
+      (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso B S hS c
+        (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS q Z)).hom ≫
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map
         (ObjectProperty.homMk (Stacks.AlgebraicGeometry.ModuleLimits.canHom
-            ((BigFppfOver.toScheme B S hS).map c) ((BigFppfOver.toScheme B S hS).map q)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
             (𝟙 _) hcq' Z.obj ≫ (Scheme.Modules.pullbackId _).hom.app Z.obj) :
-          quasicoherentPullbackObj B S hS c (quasicoherentPullbackObj B S hS q Z) ⟶ Z)).hom =
-      (modulePullbackCompIso B S hS (representedSpaceMap B S hS c)
-          (representedSpaceMap B S hS q)).hom.app
-          ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj ≫
-        pullbackTransport _ hs ≫
-        (modulePullbackIdIso B S hS
-          (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS)).hom.app
-          ((representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj :=
-  comp_comp_eq_of_split_of_comp_of_unit
-    (((representedQuasicoherentSchemeEquivalence B S hS W).functor.map_comp
-      (quasicoherentPullbackCompIso B S hS c q Z).hom
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS c (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS q Z) ⟶ Z)).hom =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS c)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS q)).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj ≫
+        Stacks.AlgebraicGeometry.Space.pullbackTransport _ hs ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS
+          (⟨yoneda.obj W, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.obj Z).obj :=
+  Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_split_of_comp_of_unit
+    (((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS W).functor.map_comp
+      (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackCompIso B S hS c q Z).hom
       (ObjectProperty.homMk ((Scheme.Modules.pullbackCongr hcq').hom.app Z.obj ≫
           (Scheme.Modules.pullbackId _).hom.app Z.obj) :
-          quasicoherentPullbackObj B S hS (c ≫ q) Z ⟶ Z)).symm ▸ rfl)
-    (compHom_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS c q Z)
-    (modulePullbackRepresentedQuasicoherentIso_hom_comp_map_of_eq_id (c ≫ q) hcq hcq'
-      ((representedSpaceMap_comp B S hS c q).symm.trans hs) Z)
-    (pullbackTransport_comp_pullbackTransport_eq _ _ _ _)
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj B S hS (c ≫ q) Z ⟶ Z)).symm ▸ rfl)
+    (Stacks.AlgebraicGeometry.Space.compHom_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS c q Z)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_hom_comp_map_of_eq_id (c ≫ q) hcq hcq'
+      ((Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS c q).symm.trans hs) Z)
+    (Stacks.AlgebraicGeometry.Space.pullbackTransport_comp_pullbackTransport_eq _ _ _ _)
 
 end SectionUnit
 
@@ -355,44 +355,44 @@ end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, m})
-  {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
   (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
   [hL : Stacks.SheafOfModules.IsInvertible
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
-  (ψ : SheafOfModules.GradedAlgebra.UnitalHom
-    ((gradedPull (X := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
-      (Y := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
-      (smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
+  (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom
+    ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
         s.shrink.algebra)
     (Stacks.SheafOfModules.TensorPower.laurentAlgebra
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  (W : BigFppfOver s.shrink.site s.shrink.base s.shrink.containsBase) (x : yoneda.obj W ⟶ X.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
+  (W : Stacks.AlgebraicGeometry.BigFppfOver s.shrink.site s.shrink.base s.shrink.containsBase) (x : yoneda.obj W ⟶ X.obj)
   (d : ℕ)
 
 /-- **`ψ_d` of the restriction `x^*ψ` of `ψ` to a scheme point `x : W ⟶ X`, read back**: the
 component of `…RelativeProjSituation.pointTwisting`, transposed back along the adjunction of
 `𝟙_W` and followed by `powCompare`, is the identification `(𝟙_W)^*((f ∘ x)^*𝒜) = (f ∘ x)^*𝒜`
 followed by `AlgebraicGeometry.Space.pointPsi` in degree `d`. -/
-theorem pointTwisting_psi_homEquiv_symm_comp_powCompare :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointTwisting_psi_homEquiv_symm_comp_powCompare :
     ((Scheme.Modules.pullbackPushforwardAdjunction
-        (𝟙 ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj
+        (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj
           W))).homEquiv _ _).symm
       ((toGradedPowerMap (s.pointTwisting f L ψ W x)).ψ d) ≫
-      (powCompare (pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) d).hom =
+      (powCompare (Stacks.AlgebraicGeometry.Space.pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) d).hom =
     ((Stacks.Conormal.gradedPullbackId
       (situationAlgebra (s.shrink.pointAlgebra W (x ≫ f.hom)))).comp
-        (pointPsi f s.shrink.algebra L ψ W x)).app (d : ℤ) :=
+        (Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x)).app (d : ℤ) :=
   homEquiv_symm_twistingOfUnitalHom_psi_comp_powCompare
     (A := s.shrink.pointAlgebra W (x ≫ f.hom))
     ((Stacks.Conormal.gradedPullbackId
       (situationAlgebra (s.shrink.pointAlgebra W (x ≫ f.hom)))).comp
-        (pointPsi f s.shrink.algebra L ψ W x)) d
+        (Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x)) d
 
 end AlgebraicGeometry.Space.RelativeProjSituation
 
@@ -401,31 +401,31 @@ namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestri
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism Stacks.AlgebraicGeometry.RelativeProj
 
-variable (s : RelativeProjSituation.{u, m})
-  {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
   (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
   [hL : Stacks.SheafOfModules.IsInvertible
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
-  (ψ : SheafOfModules.GradedAlgebra.UnitalHom
-    ((gradedPull (X := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
-      (Y := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
-      (smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
+  (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom
+    ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
         s.shrink.algebra)
     (Stacks.SheafOfModules.TensorPower.laurentAlgebra
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  {W : BigFppfOver s.site s.base s.containsBase} (x : yoneda.obj W ⟶ X.obj)
-  (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤) (d : ℕ)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
+  {W : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (x : yoneda.obj W ⟶ X.obj)
+  (hx : (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).locusOpen W x = ⊤) (d : ℕ)
 
 /-- The restriction of `ψ` to a scheme point in the restriction datum
 `…InvertibleTwistingRestriction.ofUnitalHom` is `…RelativeProjSituation.pointTwisting`, by
 definition; the leaf comparing the spelling over the site of `s` with that over `s.shrink`. -/
-theorem ofUnitalHom_twisting_eq_pointTwisting :
-    (ofUnitalHom s f L ψ).twisting W x = s.pointTwisting f L ψ W x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom_twisting_eq_pointTwisting :
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting W x = s.pointTwisting f L ψ W x :=
   rfl
 
 /-- **`ψ_d` of `w^*ψ` read back, in the spelling of the middle square**: the component `ψ_d` of
@@ -435,34 +435,34 @@ the identification `(𝟙_W)^*((f ∘ w)^*𝒜) = (f ∘ w)^*𝒜` followed by
 `AlgebraicGeometry.Space.pointPsi` in degree `d`, over the site of `s.shrink`: the instance of
 `…homEquiv_symm_psi_comp_powCompare_heq_of_heq` with the two spellings of `W`, of `(f ∘ w)^*𝒜`, of
 `w^*ℒ` and of `w^*ψ` compared as leaves. -/
-theorem homEquiv_symm_ofUnitalHom_twisting_psi_comp_powCompare_heq :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.homEquiv_symm_ofUnitalHom_twisting_psi_comp_powCompare_heq :
     type_of% (homEquiv_symm_psi_comp_powCompare_heq_of_heq
-      (T₁ := (BigFppfOver.toScheme s.site s.base s.containsBase).obj W)
-      (T₂ := (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj W) rfl
+      (T₁ := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj W)
+      (T₂ := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj W) rfl
       (A₁ := s.relativeProjPoints.algebra W (x ≫ f.hom))
       (A₂ := s.shrink.pointAlgebra W (x ≫ f.hom)) HEq.rfl
-      (L₁ := (ofUnitalHom s f L ψ).line W x)
-      (L₂ := pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) HEq.rfl
-      ((ofUnitalHom s f L ψ).twisting W x)
+      (L₁ := (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).line W x)
+      (L₂ := Stacks.AlgebraicGeometry.Space.pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) HEq.rfl
+      ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting W x)
       ((Stacks.Conormal.gradedPullbackId
         (situationAlgebra (s.shrink.pointAlgebra W (x ≫ f.hom)))).comp
-          (pointPsi f s.shrink.algebra L ψ W x))
-      (heq_of_eq (ofUnitalHom_twisting_eq_pointTwisting s f L ψ x)) d) :=
+          (Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x))
+      (heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom_twisting_eq_pointTwisting s f L ψ x)) d) :=
   homEquiv_symm_psi_comp_powCompare_heq_of_heq
-      (T₁ := (BigFppfOver.toScheme s.site s.base s.containsBase).obj W)
-      (T₂ := (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj W) rfl
+      (T₁ := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj W)
+      (T₂ := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj W) rfl
       (A₁ := s.relativeProjPoints.algebra W (x ≫ f.hom))
       (A₂ := s.shrink.pointAlgebra W (x ≫ f.hom)) HEq.rfl
-      (L₁ := (ofUnitalHom s f L ψ).line W x)
-      (L₂ := pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) HEq.rfl
-      ((ofUnitalHom s f L ψ).twisting W x)
+      (L₁ := (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).line W x)
+      (L₂ := Stacks.AlgebraicGeometry.Space.pointLine s.shrink.site s.shrink.base s.shrink.containsBase L W x) HEq.rfl
+      ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting W x)
       ((Stacks.Conormal.gradedPullbackId
         (situationAlgebra (s.shrink.pointAlgebra W (x ≫ f.hom)))).comp
-          (pointPsi f s.shrink.algebra L ψ W x))
-      (heq_of_eq (ofUnitalHom_twisting_eq_pointTwisting s f L ψ x)) d
+          (Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x))
+      (heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom_twisting_eq_pointTwisting s f L ψ x)) d
 
 /-- The unit law `(𝟙_T)^*M ≅ M` at two spellings of the scheme and of the module. -/
-theorem pullbackId_hom_app_heq {T₁ T₂ : Scheme.{u}} (hT : T₁ = T₂) {M₁ : T₁.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pullbackId_hom_app_heq {T₁ T₂ : Scheme.{u}} (hT : T₁ = T₂) {M₁ : T₁.Modules}
     {M₂ : T₂.Modules} (hM : HEq M₁ M₂) :
     HEq ((Scheme.Modules.pullbackId T₁).hom.app M₁)
       ((Scheme.Modules.pullbackId T₂).hom.app M₂) := by
@@ -474,7 +474,7 @@ theorem pullbackId_hom_app_heq {T₁ T₂ : Scheme.{u}} (hT : T₁ = T₂) {M₁
 /-- An equation `a = (k' ≫ i') ≫ P'` from `a ≍ k ≫ g` and `g ≍ i ≫ P`, with `k`, `i`, `P` read in
 a second spelling `k'`, `i'`, `P'`.  The objects and the leaves are compared by separate
 hypotheses, so that an instance compares each spelling once. -/
-theorem eq_comp_comp_of_heq_comp_of_heq_comp {C : Type*} [Category C] {X X' Y Z Z' : C}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.eq_comp_comp_of_heq_comp_of_heq_comp {C : Type*} [Category C] {X X' Y Z Z' : C}
     {a : X' ⟶ Z'} {k : X ⟶ Y} {g : Y ⟶ Z} (h : HEq a (k ≫ g)) {Y₁ Y₂ Z₁ : C} {i : Y₁ ⟶ Y₂}
     {P : Y₂ ⟶ Z₁} (hg : HEq g (i ≫ P)) {Y' Y'' : C} (k' : X' ⟶ Y') (i' : Y' ⟶ Y'')
     (P' : Y'' ⟶ Z') (hX : X = X') (hY : Y = Y') (hY₁ : Y₁ = Y') (hY₂ : Y₂ = Y'') (hZ : Z = Z')
@@ -493,43 +493,43 @@ identification `c_w^*((W ×_Y P ⟶ W)^*((f ∘ w)^*𝒜)_d) ≅ (𝟙_W)^*((f �
 followed by `AlgebraicGeometry.Space.pointPsi` in degree `d`:
 `…quasicoherentPullbackMap_fibrePsiQcohHom_hom_comp_chartSchemeTheta_hom` with `w^*ψ` read back by
 `…RelativeProjSituation.pointTwisting_psi_homEquiv_symm_comp_powCompare`. -/
-theorem quasicoherentPullbackMap_fibrePsiQcohHom_comp_chartSchemeTheta_eq_pointPsi :
-    quasicoherentPullbackMap s.site s.base s.containsBase
-        ((ofUnitalHom s f L ψ).chartSection x hx) (s.fibrePsiQcohHom W (x ≫ f.hom) d) ≫
-      chartSchemeTheta s f L ψ x hx (d : ℤ) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.quasicoherentPullbackMap_fibrePsiQcohHom_comp_chartSchemeTheta_eq_pointPsi :
+    Stacks.AlgebraicGeometry.Space.quasicoherentPullbackMap s.site s.base s.containsBase
+        ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).chartSection x hx) (s.fibrePsiQcohHom W (x ≫ f.hom) d) ≫
+      Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.chartSchemeTheta s f L ψ x hx (d : ℤ) =
     (ObjectProperty.homMk (Stacks.AlgebraicGeometry.ModuleLimits.canHom
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map
-            ((ofUnitalHom s f L ψ).chartSection x hx))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
+            ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).chartSection x hx))
           (s.fibreToBase W (x ≫ f.hom))
-          (𝟙 ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W))
-          (toScheme_map_chartSection_comp_fibreToBase s f L ψ x hx)
+          (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj W))
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.toScheme_map_chartSection_comp_fibreToBase s f L ψ x hx)
           (s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ)).obj ≫
         (Scheme.Modules.pullbackId _).hom.app (s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ)).obj) :
-      quasicoherentPullbackObj s.site s.base s.containsBase
-          ((ofUnitalHom s f L ψ).chartSection x hx)
-          (quasicoherentPullbackObj s.site s.base s.containsBase
+      Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).chartSection x hx)
+          (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
             (s.relativeProjPoints.fibreHom W (x ≫ f.hom))
             (s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ))) ⟶
         s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ)) ≫
-      (ObjectProperty.homMk ((pointPsi f s.shrink.algebra L ψ W x).app (d : ℤ)) :
-        s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ) ⟶ pointLaurentPieceQcoh L W x (d : ℤ)) := by
+      (ObjectProperty.homMk ((Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x).app (d : ℤ)) :
+        s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ) ⟶ Stacks.AlgebraicGeometry.Space.pointLaurentPieceQcoh L W x (d : ℤ)) := by
   refine ObjectProperty.hom_ext _ ?_
-  have H := eq_comp_comp_of_heq_comp_of_heq_comp
-    (quasicoherentPullbackMap_fibrePsiQcohHom_hom_comp_chartSchemeTheta_hom_heq s f L ψ x hx d)
-    (homEquiv_symm_ofUnitalHom_twisting_psi_comp_powCompare_heq s f L ψ x d)
+  have H := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.eq_comp_comp_of_heq_comp_of_heq_comp
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.quasicoherentPullbackMap_fibrePsiQcohHom_hom_comp_chartSchemeTheta_hom_heq s f L ψ x hx d)
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.homEquiv_symm_ofUnitalHom_twisting_psi_comp_powCompare_heq s f L ψ x d)
     (Stacks.AlgebraicGeometry.ModuleLimits.canHom
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map
-            ((ofUnitalHom s f L ψ).chartSection x hx))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
+            ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).chartSection x hx))
           (s.fibreToBase W (x ≫ f.hom))
-          (𝟙 ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W))
-          (toScheme_map_chartSection_comp_fibreToBase s f L ψ x hx)
+          (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj W))
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.toScheme_map_chartSection_comp_fibreToBase s f L ψ x hx)
           (s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ)).obj)
     ((Scheme.Modules.pullbackId _).hom.app (s.pointPieceQcoh W (x ≫ f.hom) (d : ℤ)).obj)
-    ((pointPsi f s.shrink.algebra L ψ W x).app (d : ℤ))
+    ((Stacks.AlgebraicGeometry.Space.pointPsi f s.shrink.algebra L ψ W x).app (d : ℤ))
     rfl rfl rfl rfl
-    ((pointLaurentPieceQcoh_obj_eq_tensorPowerModule s f L ψ x (d : ℤ)).trans
-      (tensorPowerModule_line_eq_tensorPower s f L ψ x (d : ℤ))).symm rfl HEq.rfl
-      (pullbackId_hom_app_heq rfl HEq.rfl) HEq.rfl
+    ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pointLaurentPieceQcoh_obj_eq_tensorPowerModule s f L ψ x (d : ℤ)).trans
+      (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.tensorPowerModule_line_eq_tensorPower s f L ψ x (d : ℤ))).symm rfl HEq.rfl
+      (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pullbackId_hom_app_heq rfl HEq.rfl) HEq.rfl
   exact H
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction

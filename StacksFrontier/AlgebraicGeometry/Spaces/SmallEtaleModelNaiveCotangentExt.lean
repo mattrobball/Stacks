@@ -53,20 +53,22 @@ universe lift are fully faithful exact functors preserving injective objects
 * [Stacks Project, Tag 08TW](https://stacks.math.columbia.edu/tag/08TW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t t' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The comparison `G : model ⥤ X_étale` read from the model, continuous. -/
 instance smallEtaleModelEquiv_symm_functor_isContinuous :
@@ -194,12 +196,12 @@ def smallEtaleModelNaiveCotangentExtAddEquiv
     [HasDerivedCategory.{t'} (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingRestriction O)))]
     (M : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) (n : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (Stacks.SheafOfModules.naiveCotangentComplex.{u, u + 1, u, u}
           (SmallEtale.topology B S hS X.obj) A O b))
         ((DerivedCategory.singleFunctor _ 0).obj ((Stacks.SheafOfModules.moduleULift.{u + 1, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf O)).obj M)) n ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u}
           (smallEtaleModelTopology B S hS X.obj)
           (((smallEtaleModelEquiv B S hS X).inverse.sheafPushforwardContinuous CommRingCat.{u}
@@ -229,13 +231,14 @@ def smallEtaleModelNaiveCotangentExtAddEquiv
     Stacks.SheafOfModules.preservesFiniteColimits_moduleULift.{u + 1, u} _
   haveI : L.PreservesInjectiveObjects :=
     Stacks.SheafOfModules.preservesInjectiveObjects_moduleULift.{u + 1, u, u, u}
-  exact ((smallEtaleModelModuleRestrictionAt.{u + 1}
-      O).shiftedHomSingleAddEquivOfPreservesInjectives _ _ n).trans <|
+  exact ((CategoryTheory.Functor.shiftedHomSingleAddEquivOfPreservesInjectives (smallEtaleModelModuleRestrictionAt.{u + 1}
+      O) _ _ n)).trans <|
     ((Linear.homCongr ℤ (DerivedCategory.Q.mapIso (smallEtaleModelNaiveCotangentComplexIso b))
       ((shiftFunctor _ n).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso
         (smallEtaleModelModuleRestrictionULiftIso M)))).toAddEquiv).trans <|
-    (L.shiftedHomSingleAddEquivOfPreservesInjectives _ _ n).symm
+    ((CategoryTheory.Functor.shiftedHomSingleAddEquivOfPreservesInjectives L _ _ n)).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

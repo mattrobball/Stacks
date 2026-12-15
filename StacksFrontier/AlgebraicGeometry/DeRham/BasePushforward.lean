@@ -32,19 +32,21 @@ closed immersion it is exact.
   the direct image is exact (Stacks Tag 01AX).
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y X S : Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ S)
+variable {Y X S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ S)
 
 /-- The comparison of base rings along `g : Y ⟶ X`, `f^{-1}𝒪_S ⟶ g_*((g ≫ f)^{-1}𝒪_S)`: the unit
 of `g^{-1} ⊣ g_*` followed by the identification `g^{-1}f^{-1}𝒪_S ≅ (g ≫ f)^{-1}𝒪_S`. -/
@@ -117,14 +119,14 @@ base**: `g_*` of `M` read as a `(g ≫ f)^{-1}𝒪_S`-module is `g_*M` read as a
 the identity on underlying abelian sheaves. -/
 def basePushforwardToBaseModulesHom (M : Y.Modules) :
     (basePushforward g f).obj ((toBaseModules (g ≫ f)).obj M) ⟶
-      (toBaseModules f).obj ((Scheme.Modules.pushforward g).obj M) :=
+      (toBaseModules f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj M) :=
   ⟨PresheafOfModules.homMk (𝟙 _) fun U a m =>
     (congrArg (fun r : Γ(Y, g ⁻¹ᵁ U.unop) => r • (show Γ(M, g ⁻¹ᵁ U.unop) from m))
       (baseFn_baseRingCompHom g f U.unop a) :)⟩
 
 /-- The inverse of `AlgebraicGeometry.Scheme.Hom.basePushforwardToBaseModulesHom`. -/
 def toBaseModulesBasePushforwardHom (M : Y.Modules) :
-    (toBaseModules f).obj ((Scheme.Modules.pushforward g).obj M) ⟶
+    (toBaseModules f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj M) ⟶
       (basePushforward g f).obj ((toBaseModules (g ≫ f)).obj M) :=
   ⟨PresheafOfModules.homMk (𝟙 _) fun U a m =>
     ((congrArg (fun r : Γ(Y, g ⁻¹ᵁ U.unop) => r • (show Γ(M, g ⁻¹ᵁ U.unop) from m))
@@ -133,7 +135,7 @@ def toBaseModulesBasePushforwardHom (M : Y.Modules) :
 /-- The identification of the two readings of a direct image over the base. -/
 def basePushforwardToBaseModulesIso (M : Y.Modules) :
     (basePushforward g f).obj ((toBaseModules (g ≫ f)).obj M) ≅
-      (toBaseModules f).obj ((Scheme.Modules.pushforward g).obj M) where
+      (toBaseModules f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj M) where
   hom := basePushforwardToBaseModulesHom g f M
   inv := toBaseModulesBasePushforwardHom g f M
   hom_inv_id := _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun _ =>
@@ -176,7 +178,7 @@ theorem toSheaf_map_basePushforward_map {M N : _root_.SheafOfModules.{u} (baseRi
 instance additive_basePushforward : (basePushforward g f).Additive where
   map_add := rfl
 
-variable [IsClosedImmersion g]
+variable [AlgebraicGeometry.IsClosedImmersion g]
 
 /-- **The direct image over the base along a closed immersion preserves finite colimits.** -/
 instance preservesFiniteColimits_basePushforward :
@@ -212,3 +214,5 @@ instance preservesFiniteLimits_basePushforward :
     (_root_.SheafOfModules.toSheaf (baseRingSheaf f))
 
 end AlgebraicGeometry.Scheme.Hom
+end
+end Stacks

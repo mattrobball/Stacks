@@ -45,8 +45,8 @@ theorem isIso_Q_map_comp_of_isIso_derived (τ : F ⋙ G ⟶ G' ⋙ F')
     (e : G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ≅
       DerivedCategory.Plus.Qh ⋙ G.rightDerivedFunctorPlus)
     [IsIso G'.rightDerivedFunctorPlusUnith]
-    (K : CochainComplex.Plus A) (hK : ∀ n : ℤ, F.rightAcyclic (K.obj.X n))
-    (K' : CochainComplex.Plus C) (hK' : ∀ n : ℤ, F'.rightAcyclic (K'.obj.X n))
+    (K : CochainComplex.Plus A) (hK : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.obj.X n)))
+    (K' : CochainComplex.Plus C) (hK' : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic F' (K'.obj.X n)))
     (q : G'.mapCochainComplexPlus.obj K ⟶ K') (hq : QuasiIso q.hom)
     (hbc : IsIso ((derived F F' G G' τ e).app
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient A).obj K)))) :
@@ -66,7 +66,7 @@ theorem isIso_Q_map_comp_of_isIso_derived (τ : F ⋙ G ⟶ G' ⋙ F')
     simp [onHomotopy, X]
   rw [happ] at hfac
   have hu : IsIso (F.rightDerivedFunctorPlusUnith.app K₀) :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F K₀ hK
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F K₀ hK
   have hL : IsIso (G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K₀) ≫
       (derived F F' G G' τ e).app (DerivedCategory.Plus.Qh.obj K₀)) := inferInstance
   rw [hfac] at hL
@@ -90,7 +90,7 @@ theorem isIso_Q_map_comp_of_isIso_derived (τ : F ⋙ G ⟶ G' ⋙ F')
         ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 hq)
     infer_instance
   have hu' : IsIso (F'.rightDerivedFunctorPlusUnith.app K₀') :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F' K₀' hK'
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F' K₀' hK'
   have hnat := F'.rightDerivedFunctorPlusUnith.naturality φ
   simp only [Functor.comp_map] at hnat
   have hB : IsIso ((DerivedCategory.Plus.Qh.map X ≫

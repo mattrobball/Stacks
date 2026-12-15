@@ -40,7 +40,7 @@ pointwise isomorphisms natural.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 

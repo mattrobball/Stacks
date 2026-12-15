@@ -39,15 +39,17 @@ finite-dimensional `κ(x)`-vector space, and the quotient `C ⧸ 𝔪` is a quot
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The product decomposition of the integral closure of `A` in the product of the residue
 fields of its minimal primes, as an isomorphism of `A`-algebras. -/
@@ -108,7 +110,7 @@ theorem quasiFinite_integralClosure_minimalPrimeResidueFieldProduct (A : Type u)
 
 /-- **The stalk of the pushforward of the structure sheaf of the normalization is quasi-finite
 over the local ring**, on a locally Noetherian scheme of dimension at most one. -/
-theorem quasiFinite_normalizationPushforwardStalk {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem quasiFinite_normalizationPushforwardStalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) (x : X) :
     letI := normalizationPushforwardStalkAlgebra X hfin x
@@ -131,7 +133,7 @@ theorem quasiFinite_normalizationPushforwardStalk {X : Scheme.{u}} [IsLocallyNoe
 
 /-- The stalk of the pushforward of the structure sheaf of the normalization is integral over
 the local ring: it is an integral closure of it. -/
-theorem isIntegral_normalizationPushforwardStalk {X : Scheme.{u}}
+theorem isIntegral_normalizationPushforwardStalk {X : AlgebraicGeometry.Scheme.{u}}
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) (x : X) :
     letI := normalizationPushforwardStalkAlgebra X hfin x
     Algebra.IsIntegral (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) := by
@@ -148,7 +150,7 @@ theorem isIntegral_normalizationPushforwardStalk {X : Scheme.{u}}
 
 /-- Every maximal ideal of the pushforward stalk lies over the maximal ideal of the local
 ring, the extension being integral and the base local. -/
-private theorem liesOver_maximalIdeal_of_isMaximal {X : Scheme.{u}}
+private theorem liesOver_maximalIdeal_of_isMaximal {X : AlgebraicGeometry.Scheme.{u}}
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) (x : X)
     (M : MaximalSpectrum (normalizationPushforwardStalk X hfin x)) :
     letI := normalizationPushforwardStalkAlgebra X hfin x
@@ -163,7 +165,7 @@ private theorem liesOver_maximalIdeal_of_isMaximal {X : Scheme.{u}}
 finite.** The fibre over `x` is the maximal spectrum of the pushforward stalk, whose maximal
 ideals all lie over the maximal ideal of `𝒪_{X,x}` because the stalk is integral over it, and
 quasi-finiteness bounds the primes lying over a given one. -/
-theorem finite_fibre_normalization {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem finite_fibre_normalization {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) (x : X) :
     ((Scheme.normalization X hfin).base ⁻¹' {x}).Finite := by
@@ -194,7 +196,7 @@ finite: that residue field is the quotient of the pushforward stalk `C` by the m
 matching the point, and quasi-finiteness makes the fibre `κ(𝔪) ⊗_A C`, of which the quotient is
 a quotient, a finite `κ(x)`-module. -/
 @[ega "0 23.2.6" "special case"]
-private theorem finite_residueFieldMap_fibre {X : Scheme.{u}} [IsLocallyNoetherian X]
+private theorem finite_residueFieldMap_fibre {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) (x : X)
     (y : {y : Scheme.normalizationScheme X hfin // Scheme.normalization X hfin y = x}) :
@@ -226,7 +228,7 @@ private theorem finite_residueFieldMap_fibre {X : Scheme.{u}} [IsLocallyNoetheri
 /-- **The residue field extensions induced by the normalization of a one-dimensional locally
 Noetherian scheme are finite.** -/
 @[ega "0 23.2.6" "special case"]
-theorem finite_residueFieldMap_normalization {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem finite_residueFieldMap_normalization {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (y : Scheme.normalizationScheme X hfin) :
@@ -238,10 +240,11 @@ theorem finite_residueFieldMap_normalization {X : Scheme.{u}} [IsLocallyNoetheri
     rw [show X.residueFieldCongr
         (rfl : Scheme.normalization X hfin y = Scheme.normalization X hfin y) =
         Iso.refl (X.residueField (Scheme.normalization X hfin y)) from by
-      simp [Scheme.residueFieldCongr]]
+      simp [AlgebraicGeometry.Scheme.residueFieldCongr]]
     rfl
   rwa [hid, RingHom.comp_id] at h
 
 end AlgebraicGeometry
 
 end
+end Stacks

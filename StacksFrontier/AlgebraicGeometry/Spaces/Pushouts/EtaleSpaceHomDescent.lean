@@ -48,15 +48,17 @@ the comparison functor then hands back a morphism `h_V ⟶ h_W`, hence a morphis
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SpacesEtaleHomDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -105,7 +107,7 @@ fibre product `V ×_X Y` of presheaves. -/
 def baseChangeIso (V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) X.obj)
     (hV : IsEtale B S hS V.obj.hom) :
     ((spacesBaseChange B S hS f).functor.obj (siteObj V hV)).obj.left.obj ≅
-      pullback V.obj.hom f.hom :=
+      Limits.pullback V.obj.hom f.hom :=
   (AlgebraicSpaces.isPullback_hom B S hS
     ((spacesBaseChange B S hS f).isPullback (siteObj V hV))).isoPullback
 
@@ -366,7 +368,7 @@ theorem map_baseChangeYoneda {A A' : SpacesEtale B S hS X}
           (pullIso f g A').inv := by
   simp only [Iso.trans_hom, Iso.trans_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Functor.map_comp, Category.assoc]
-  rw [← Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc (spacesEtaleAdjunction B S hS g) ψ,
+  rw [← CategoryTheory.Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc (spacesEtaleAdjunction B S hS g) ψ,
     Iso.hom_inv_id_assoc]
 
 end Composite
@@ -379,7 +381,7 @@ theorem fst_eq_of_fibreDescentData_hom
     {F G : Descent.SheavesWithSpaceFibres (fun _ : PUnit.{1} => f.hom)}
     (ψ : Descent.fibreDescentData (fun _ : PUnit.{1} => f.hom) X.property (fun _ => Y.property) F ⟶
       Descent.fibreDescentData (fun _ : PUnit.{1} => f.hom) X.property (fun _ => Y.property) G)
-    {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : Q ⟶ pullback F.obj.hom f.hom)
+    {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : Q ⟶ Limits.pullback F.obj.hom f.hom)
     (hab : a ≫ pullback.fst F.obj.hom f.hom = b ≫ pullback.fst F.obj.hom f.hom) :
     a ≫ (ψ.hom PUnit.unit).left ≫ pullback.fst G.obj.hom f.hom =
       b ≫ (ψ.hom PUnit.unit).left ≫ pullback.fst G.obj.hom f.hom := by
@@ -420,7 +422,7 @@ composite `q` to `X`, the base changes of `ψ₀` along `f₁` and along `f₂` 
 theorem compIso_conj_eq
     (ψ₀ : Descent.fibreComponent (fun _ : PUnit.{1} => f.hom) V.obj PUnit.unit ⟶
       Descent.fibreComponent (fun _ : PUnit.{1} => f.hom) W.obj PUnit.unit)
-    (hψ₀ : ∀ {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : Q ⟶ pullback V.obj.hom f.hom),
+    (hψ₀ : ∀ {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : Q ⟶ Limits.pullback V.obj.hom f.hom),
       a ≫ pullback.fst V.obj.hom f.hom = b ≫ pullback.fst V.obj.hom f.hom →
         a ≫ ψ₀.left ≫ pullback.fst W.obj.hom f.hom = b ≫ ψ₀.left ≫ pullback.fst W.obj.hom f.hom)
     {T : AlgebraicSpaces B S hS} (q : T ⟶ X) (f₁ f₂ : T ⟶ Y) (h₁ : f₁ ≫ f = q)
@@ -517,7 +519,7 @@ end SpacesEtaleHomDescent
 
 open SpacesEtaleHomDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Descent of morphisms between spaces étale over the target.** Let `f : Y ⟶ X` be a
 morphism of algebraic spaces over `S` along which descent of spaces-étale sheaves is effective.
@@ -545,7 +547,7 @@ theorem bijective_fibreDescentMap_of_isEquivalence {X Y : AlgebraicSpaces B S hS
           (baseChangeYonedaIso B S hS f (siteObj W hW)).inv =
       (spacesEtaleInverseImage B S hS f).map
         ((SpacesEtale.topology B S hS X).yoneda.map (siteMap hV hW φ))
-    rw [transfer_fibreComponentMap, ← Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc
+    rw [transfer_fibreComponentMap, ← CategoryTheory.Adjunction.map_yoneda_map_comp_yonedaIso_hom_assoc
       (spacesEtaleAdjunction B S hS f), Iso.hom_inv_id, Category.comp_id]
   have hinj : Function.Injective (descentHom (f := f) hV hW) := by
     intro ψ₁ ψ₂ h
@@ -596,3 +598,4 @@ theorem etaleSpaceHomDescentAlongProperSurjective_of_descentEffective
   bijective_fibreDescentMap_of_isEquivalence f (hproper f hs hp) V W hV hW
 
 end AlgebraicGeometry.Space
+end Stacks

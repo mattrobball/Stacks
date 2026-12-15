@@ -70,20 +70,22 @@ that clause does not mention it.
 * [Stacks Project, Tag 04X0](https://stacks.math.columbia.edu/tag/04X0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- Condition (1) of Stacks 045G is equivalent to its condition (3). -/
 private theorem hasRepresentableDiagonal_iff_isRepresentableFromSchemes
-    (𝒴 : CatFiberedInGroupoids.{u, _, u + 1, _} (BigFppfOver B S hS)) :
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, _, u + 1, _} (BigFppfOver B S hS)) :
     HasRepresentableDiagonal B S hS 𝒴 ↔ IsRepresentableFromSchemes B S hS 𝒴 :=
   (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).trans
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴)
@@ -103,7 +105,7 @@ theorem hasRepresentableDiagonal_quotientStackCFG
     exact h𝒳.2.2.1
   exact (hasRepresentableDiagonal_iff_isRepresentableFromSchemes _).mpr
     (isRepresentableFromSchemes_of_equivalenceOver B S hS
-      P.equivalence.toBasedEquivalence.symm
+      (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence P.equivalence).symm
       ((hasRepresentableDiagonal_iff_isRepresentableFromSchemes _).mp hd𝒳))
 
 /-- **The conclusion of Stacks 04WZ for the atlas of a presentation.** The canonical projection
@@ -155,3 +157,4 @@ theorem isRelativelySurjective_projection
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

@@ -32,6 +32,7 @@ an affine scheme with perfectness on the scheme (the converse half of Stacks 08H
 * [Stacks Project, Tag 08HG](https://stacks.math.columbia.edu/tag/08HG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -42,16 +43,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of étale charts of `X` from the image of the identity chart of the chart space
 of `V` under postcomposition with the chart morphism, to `V`: both have underlying scheme the
@@ -96,3 +98,5 @@ theorem exists_isStrictlyPerfect_iso_chartRestriction {X : AlgebraicSpaces B S h
     ((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryFactors.app K).symm⟩⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

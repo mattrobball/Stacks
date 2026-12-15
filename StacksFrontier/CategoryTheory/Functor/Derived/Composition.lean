@@ -12,6 +12,7 @@ public import StacksFrontier.CategoryTheory.Localization.Saturated.Closure
 -- multiplicative systems is part of the mathematical setup (Definition 4); some
 -- of these section hypotheses are not literally consumed by the bookkeeping
 -- factorization lemmas, so we silence the unused-section-variable linter.
+namespace Stacks
 set_option linter.unusedSectionVars false
 
 /-
@@ -85,7 +86,7 @@ consider three derived-functor situations:
 * Statement 2 (left derived): dually `t : LG ∘ LF' ⟶ L(G∘F)`.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -101,25 +102,25 @@ functors `F : A ⥤ B`, `G : B ⥤ C`. -/
 
 variable
   {A : Type u₁} [Category.{v₁} A] [Preadditive A] [HasZeroObject A] [HasShift A ℤ]
-    [∀ n : ℤ, (shiftFunctor A n).Additive] [Pretriangulated A] [IsTriangulated A]
+    [∀ n : ℤ, (shiftFunctor A n).Additive] [Pretriangulated A] [CategoryTheory.IsTriangulated A]
   {B : Type u₂} [Category.{v₂} B] [Preadditive B] [HasZeroObject B] [HasShift B ℤ]
-    [∀ n : ℤ, (shiftFunctor B n).Additive] [Pretriangulated B] [IsTriangulated B]
+    [∀ n : ℤ, (shiftFunctor B n).Additive] [Pretriangulated B] [CategoryTheory.IsTriangulated B]
   {C : Type u₃} [Category.{v₃} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
-    [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
+    [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [CategoryTheory.IsTriangulated C]
   -- saturated multiplicative systems compatible with the triangulated structure
   (S : MorphismProperty A)
     [S.HasLeftCalculusOfFractions] [S.HasRightCalculusOfFractions]
-    [S.IsCompatibleWithTriangulation] (hS : S.IsSaturated)
+    [S.IsCompatibleWithTriangulation] (hS : (CategoryTheory.MorphismProperty.IsSaturated S))
   (S' : MorphismProperty B)
     [S'.HasLeftCalculusOfFractions] [S'.HasRightCalculusOfFractions]
-    [S'.IsCompatibleWithTriangulation] (hS' : S'.IsSaturated)
+    [S'.IsCompatibleWithTriangulation] (hS' : (CategoryTheory.MorphismProperty.IsSaturated S'))
   -- the localized categories, equipped with their triangulated structure
   {LocA : Type u₄} [Category.{v₄} LocA] [Preadditive LocA] [HasZeroObject LocA]
     [HasShift LocA ℤ] [∀ n : ℤ, (shiftFunctor LocA n).Additive]
-    [Pretriangulated LocA] [IsTriangulated LocA]
+    [Pretriangulated LocA] [CategoryTheory.IsTriangulated LocA]
   {LocB : Type u₅} [Category.{v₅} LocB] [Preadditive LocB] [HasZeroObject LocB]
     [HasShift LocB ℤ] [∀ n : ℤ, (shiftFunctor LocB n).Additive]
-    [Pretriangulated LocB] [IsTriangulated LocB]
+    [Pretriangulated LocB] [CategoryTheory.IsTriangulated LocB]
   -- the triangulated localization functors `Q_A`, `Q_B`
   (QA : A ⥤ LocA) [QA.IsLocalization S] [QA.CommShift ℤ] [QA.Additive] [QA.IsTriangulated]
   (QB : B ⥤ LocB) [QB.IsLocalization S'] [QB.CommShift ℤ] [QB.Additive] [QB.IsTriangulated]
@@ -255,3 +256,4 @@ theorem exists_leftDerived_comparison
   simp [leftComparison, leftComparisonCounit]
 
 end DerivedFunctorComposition
+end Stacks

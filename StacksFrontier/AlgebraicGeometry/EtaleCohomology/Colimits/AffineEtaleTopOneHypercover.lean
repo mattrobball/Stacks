@@ -145,7 +145,7 @@ universe w w' v u
 
 namespace Stacks.EtaleCohomology.AffineEtaleTopOneHypercover
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.EtaleCohomology.QcqsLimitCohomology Stacks.EtaleCohomology.AffineLimitCohomology
 
 /-- **A finite affine one-hypercover of opens of a quasi-compact quasi-separated scheme, indexed
@@ -207,7 +207,7 @@ def objOfOpenOver (Z : AlgebraicGeometry.SmallAffineEtale B S hS)
     AlgebraicGeometry.SmallAffineEtale B S hS :=
   haveI : IsAffine (A : Scheme.{u}) := hA
   haveI hc : B.Contains (A : Scheme.{u}) :=
-    Scheme.size_lt_of_isOpenImmersion A.ι (contains_toScheme_obj B S hS Z)
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion A.ι (contains_toScheme_obj B S hS Z)
   ⟨⟨Over.mk (B.inclusion.preimage (X := B.obj (A : Scheme.{u}) hc) (Y := B.obj S hS)
       (A.ι ≫ structMap B S hS Z)), by
       change AlgebraicGeometry.Etale (B.inclusion.map (B.inclusion.preimage _))

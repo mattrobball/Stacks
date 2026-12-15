@@ -43,9 +43,10 @@ that is `reducedSupport_torSheaf_comm`.
 * [Stacks Project, Lemma 43.19.4 (Tag 0B0W)](https://stacks.math.columbia.edu/tag/0B0W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -88,7 +89,7 @@ theorem supp_torSheaf_comm (F G : X.Modules) (p : ℕ) :
 support of a coherent sheaf is the vanishing ideal of the closed set its support is, and the two
 supports are the same set. -/
 theorem reducedSupport_torSheaf_comm (F G : X.Modules) (p : ℕ)
-    [(torSheaf X F G p).IsCoherent] [(torSheaf X G F p).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent (torSheaf X F G p))] [(Root.SheafOfModules.IsCoherent (torSheaf X G F p))] :
     Stacks.Chow.reducedSupport (torSheaf X F G p) =
       Stacks.Chow.reducedSupport (torSheaf X G F p) := by
   unfold Stacks.Chow.reducedSupport
@@ -106,7 +107,7 @@ The two `Tor` sheaves have the same support and the same multiplicity at every p
 summand is the same cycle; no isomorphism of `Tor` sheaves is used. -/
 theorem intersectionProductCycle_comm (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -134,3 +135,4 @@ theorem intersectionProductCycle_comm (C : Stacks.Chow.ChowSituation.{u}) (f : X
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

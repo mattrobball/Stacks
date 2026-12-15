@@ -62,13 +62,15 @@ applied to `AlgebraicGeometry.Flat.generalizingMap`; that is Stacks tag 01UA, wh
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A module free of finite rank on an open has that rank as its fibre rank there.** The single
 free restriction is local generators data for the one-member cover of the open by itself, so the
@@ -77,7 +79,7 @@ module is finite locally free of rank `n` on the slice site over the open, and
 fibre rank. -/
 theorem fiberRank_eq_of_iso_free_over {X : Scheme.{u}} (F : X.Modules) (W : X.Opens) (n : ℕ)
     (e : F.over W ≅ SheafOfModules.free (ULift.{u} (Fin n))) {x : X} (hx : x ∈ W) :
-    F.fiberRank x = n := by
+    (fiberRank F x) = n := by
   have hconst : (⨆ _ : PUnit.{u + 1}, W) = W := iSup_const
   have hinst : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (F.over (⨆ _ : PUnit.{u + 1}, W)) n := by
@@ -111,12 +113,12 @@ meets `{b'}`, that is `b' ∈ W`; hence the fibre rank at `b'` is `n`, as it is 
 @[ega "III 7.3.4" "special case"]
 theorem exists_opens_forall_fiberRank_eq_of_isFlatOverAt_fibre_dense {X S : Scheme.{u}}
     (g : X ⟶ S) (hg : AlgebraicGeometry.FinitePresentation g) [Flat g]
-    [GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (b : X)
+    [AlgebraicGeometry.GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (b : X)
     (hb : g.base ⁻¹' {g.base b} ⊆ closure {b})
     (hflat : IsFlatOverAt g.toLRSHom.toShHom F b) :
     ∃ V : S.Opens, g.base b ∈ V ∧
       ∀ b' : X, g.base ⁻¹' {g.base b'} ⊆ closure {b'} → g.base b' ∈ V →
-        F.fiberRank b' = F.fiberRank b := by
+        (AlgebraicGeometry.Scheme.Modules.fiberRank F b') = (AlgebraicGeometry.Scheme.Modules.fiberRank F b) := by
   obtain ⟨W, hbW, n, ⟨e⟩⟩ :=
     Scheme.Modules.exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk g hg F b hflat
       (flat_fibre_stalk_of_fibre_subset_closure g F b hb)
@@ -134,3 +136,4 @@ theorem exists_opens_forall_fiberRank_eq_of_isFlatOverAt_fibre_dense {X S : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

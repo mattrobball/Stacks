@@ -82,7 +82,7 @@ on the nose with the `SheafOfModules.{u} (structureSheafRing X)` of
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPushforwardSections
 
 universe u
@@ -124,20 +124,20 @@ coherence isomorphisms `CategoryTheory.Functor.mapSingleFunctorCompQhIso` and
 noncomputable def singleRightDerivedUnit :
     Φ ⋙ DerivedCategory.Plus.singleFunctor B 0 ⟶
       DerivedCategory.Plus.singleFunctor A 0 ⋙ Φ.rightDerivedFunctorPlus :=
-  (Functor.mapSingleFunctorCompQhIso Φ).inv ≫
+  (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv ≫
     Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor A 0)
       Φ.rightDerivedFunctorPlusUnith ≫
-    Functor.whiskerRight (Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv
+    Functor.whiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv
       Φ.rightDerivedFunctorPlus
 
 /-- The component of `Stacks.Cohomology.singleRightDerivedUnit` at an object. -/
 lemma singleRightDerivedUnit_app (M : A) :
     (singleRightDerivedUnit Φ).app M =
-      ((Functor.mapSingleFunctorCompQhIso Φ).app M).inv ≫
+      ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).app M).inv ≫
         Φ.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ≫
         Φ.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) :=
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) :=
   rfl
 
 /-- **An injective object computes the right derived functor.**  For `I` injective the canonical
@@ -316,12 +316,12 @@ instance isIso_derivedGlobalSectionsMap {G : Modules Y} {F : Modules X} [Injecti
 `f^* 𝒢 ⟶ ℱ`, the two presentations being interchanged by the adjunction `f^* ⊣ f_*` of
 [Stacks, Tag 0096]. -/
 noncomputable def derivedGlobalSectionsMapOfPullback {G : Modules Y} {F : Modules X}
-    (psi : (_root_.pullback f).obj G ⟶ F) :
+    (psi : (pullback f).obj G ⟶ F) :
     (derivedModuleGlobalSections Y).obj
         ((DerivedCategory.Plus.singleFunctor (Modules Y) 0).obj G) ⟶
       (derivedModuleGlobalSectionsAlong f).obj
         ((DerivedCategory.Plus.singleFunctor (Modules X) 0).obj F) :=
-  derivedGlobalSectionsMap f ((_root_.pullbackPushforwardAdjunction f).homEquiv G F psi)
+  derivedGlobalSectionsMap f ((pullbackPushforwardAdjunction f).homEquiv G F psi)
 
 end Main
 

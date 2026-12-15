@@ -43,8 +43,9 @@ the sections from one of the sheaf.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,38 +54,38 @@ namespace AlgebraicGeometry
 
 
 private theorem finitePresentation_sections_of_openImmersion
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
-    {R : CommRingCat.{u}} (j : Spec R ⟶ X) [IsOpenImmersion j] :
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
+    {R : CommRingCat.{u}} (j : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     Module.FinitePresentation R
-      ((modulesSpecToSheaf.obj (F.restrict j)).presheaf.obj (.op ⊤)) := by
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj (F.restrict j)).presheaf.obj (.op ⊤)) := by
   let G := F.restrict j
   have : G.IsFinitePresentation :=
-    (SheafOfModules.isFinitePresentation (Spec R).ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback j).app F).symm
+    (SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app F).symm
       (@Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
         j.toLRSHom.toShHom F ‹_›)
-  have : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j F
+  have : G.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j F
   exact finitePresentation_sections_of_affine G
 
 private noncomputable def affineSectionEquiv
-    {X : Scheme.{u}} (M : X.Modules) {U : X.Opens} (hU : IsAffineOpen U) :
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Γ(M.restrict hU.fromSpec, ⊤) ≃ₗ[Γ(X, U)] Γ(M, U) := by
   let j := hU.fromSpec
-  letI : IsOpenImmersion j := hU.isOpenImmersion_fromSpec
+  letI : AlgebraicGeometry.IsOpenImmersion j := hU.isOpenImmersion_fromSpec
   let N := M.restrict j
-  have hImage : U = j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) := by
-    rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
+  have hImage : U = j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) := by
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
   let eTopAb : Γ(N, ⊤) ≅ Γ(M, U) :=
     M.restrictAppIso j ⊤ ≪≫ M.presheaf.mapIso (eqToIso hImage).op
-  let eRing : Γ(X, j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens)) ≅ Γ(X, U) :=
+  let eRing : Γ(X, j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)) ≅ Γ(X, U) :=
     X.presheaf.mapIso (eqToIso hImage).op
   have hR (a : Γ(X, U)) :
-      eRing.hom ((j.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
-    have hAEq : eRing.hom ≫ (Scheme.ΓSpecIso Γ(X, U)).inv = (j.appIso ⊤).hom := by
-      simp only [eRing, Functor.mapIso_hom, Iso.op_hom, Scheme.Hom.appIso_hom']
+      eRing.hom ((j.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
+    have hAEq : eRing.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv = (j.appIso ⊤).hom := by
+      simp only [eRing, Functor.mapIso_hom, Iso.op_hom, AlgebraicGeometry.Scheme.Hom.appIso_hom']
       have hAppLE : hU.fromSpec.appLE U ⊤ (by simp [hU.fromSpec_preimage_self]) =
-          (Scheme.ΓSpecIso Γ(X, U)).inv := by
-        simp only [Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv := by
+        simp only [AlgebraicGeometry.Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
           ← Functor.map_comp]
         simp
       rw [← hAppLE]
@@ -93,15 +94,15 @@ private noncomputable def affineSectionEquiv
           rw [← hImage]
           exact hU.fromSpec_preimage_self.ge) hImage)
     have hAEq' : eRing.hom =
-        (j.appIso ⊤).hom ≫ (Scheme.ΓSpecIso Γ(X, U)).hom := by
+        (j.appIso ⊤).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).hom := by
       rw [← hAEq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     simp only [hAEq', ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   let eTop0 : Γ(N, ⊤) ≃+ Γ(M, U) := eTopAb.addCommGroupIsoToAddEquiv
   have htop (a : Γ(X, U)) (m : Γ(N, ⊤)) : eTop0 (a • m) = a • eTop0 m := by
     change eTopAb.hom (a • m) = a • eTopAb.hom m
-    rw [Scheme.Modules.smul_Spec_def]
+    rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
     simp only [eTopAb, Iso.trans_hom, ConcreteCategory.comp_apply]
-    rw [Scheme.Modules.smul_restrictAppIso_hom_apply]
+    rw [AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply]
     simp only [Functor.mapIso_hom, Iso.op_hom]
     rw [M.map_smul]
     congr 1
@@ -109,45 +110,45 @@ private noncomputable def affineSectionEquiv
   exact { eTop0 with map_smul' := htop }
 
 private theorem affineSections_of_isFinitePresentation
-    {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] [M.IsFinitePresentation]
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] [M.IsFinitePresentation]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Module.FinitePresentation Γ(X, U) Γ(M, U) :=
   (affineSectionEquiv M hU).finitePresentation_iff.mp
     (finitePresentation_sections_of_openImmersion M hU.fromSpec)
 
-private noncomputable def affineOpenRange {X : Scheme.{u}} (U : X.affineOpens) : X.Opens := by
+private noncomputable def affineOpenRange {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) : X.Opens := by
   let hU := U.property
-  letI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  letI : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   exact hU.fromSpec.opensRange
 
 private theorem finitePresentation_of_affineSections
-    {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U)
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hM : Module.FinitePresentation Γ(X, U) Γ(M, U)) :
     (M.over (hU.fromSpec).opensRange).IsFinitePresentation := by
   classical
   let j := hU.fromSpec
-  let : IsOpenImmersion j := hU.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion j := hU.isOpenImmersion_fromSpec
   let N := M.restrict j
-  let A : ModuleCat Γ(X, U) := (modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)
+  let A : ModuleCat Γ(X, U) := (AlgebraicGeometry.modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)
   have : Module.FinitePresentation Γ(X, U) A :=
     (affineSectionEquiv M hU).finitePresentation_iff.mpr hM
-  have : N.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j M
-  let eN : tilde A ≅ N := asIso N.fromTildeΓ
+  have : N.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j M
+  let eN : AlgebraicGeometry.tilde A ≅ N := asIso N.fromTildeΓ
   obtain ⟨P₀, hP₀⟩ := tilde_has_finite_presentation A
   let P := @SheafOfModules.Presentation.ofIsIso _ _ _ _ _ _ _ _ eN.hom eN.isIso_hom P₀
   have hP : P.IsFinite :=
     ⟨⟨hP₀.isFiniteType_generators.finite⟩, ⟨hP₀.isFiniteType_relations.finite⟩⟩
   let fU := j.isoOpensRange
-  have hfU : fU.inv ≫ j = (j.opensRange).ι := Scheme.Hom.isoOpensRange_inv_comp j
+  have hfU : fU.inv ≫ j = (j.opensRange).ι := AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp j
   let eF : N.restrict fU.inv ≅ M.restrict (j.opensRange).ι :=
-    ((Scheme.Modules.restrictFunctorIsoPullback fU.inv).app N) ≪≫
-      ((Scheme.Modules.pullback fU.inv).mapIso
-        ((Scheme.Modules.restrictFunctorIsoPullback j).app M)) ≪≫
-      ((Scheme.Modules.pullbackComp fU.inv j).app M) ≪≫
-      ((Scheme.Modules.pullbackCongr hfU).app M) ≪≫
-      ((Scheme.Modules.restrictFunctorIsoPullback (j.opensRange).ι).app M).symm
-  let P' := Scheme.Modules.presentationRestrict fU.inv P
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback fU.inv).app N) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback fU.inv).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app M)) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp fU.inv j).app M) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hfU).app M) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (j.opensRange).ι).app M).symm
+  let P' := AlgebraicGeometry.Scheme.Modules.presentationRestrict fU.inv P
   have hP' : P'.IsFinite :=
     ⟨⟨hP.isFiniteType_generators.finite⟩, ⟨hP.isFiniteType_relations.finite⟩⟩
   let P'' := @SheafOfModules.Presentation.ofIsIso _ _ _ _ _ _ _ _
@@ -161,10 +162,10 @@ quasi-coherent sheaf of modules is finitely presented relative to the base if an
 finitely presented. -/
 @[stacks 09T8 "relative_iff_finite_presentation"]
 theorem isFinitelyPresentedRelative_iff_isFinitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (M : X.Modules) [M.IsQuasicoherent] :
     IsFinitelyPresentedRelative f M ↔ M.IsFinitePresentation := by
-  have key (U : X.Opens) (V : S.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+  have key (U : X.Opens) (V : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hUV : U ≤ f ⁻¹ᵁ V) :
       let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       Module.FinitePresentationRel Γ(S, V) Γ(X, U) Γ(M, U) ↔
@@ -182,9 +183,9 @@ theorem isFinitelyPresentedRelative_iff_isFinitePresentation
   have hWopen : IsOpenCover W := by
     refine eq_top_iff.mpr fun x _ => ?_
     obtain ⟨V, hV, hfxV, _⟩ :=
-      exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f x) (by simp)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f x) (by simp)
     obtain ⟨U, hU, hxU, hUV⟩ :=
-      exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
     refine Opens.mem_iSup.mpr ⟨⟨⟨⟨U, hU⟩, ⟨V, hV⟩⟩, hUV⟩, ?_⟩
     change x ∈ affineOpenRange ⟨U, hU⟩
     simp [affineOpenRange, hU.opensRange_fromSpec, hxU]
@@ -195,3 +196,4 @@ theorem isFinitelyPresentedRelative_iff_isFinitePresentation
   exact isFinitePresentation_of_coversTop M W ((Opens.coversTop_iff X W).2 hWopen)
 
 end AlgebraicGeometry
+end Stacks

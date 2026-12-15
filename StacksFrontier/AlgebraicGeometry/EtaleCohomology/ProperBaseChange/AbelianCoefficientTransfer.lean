@@ -362,12 +362,12 @@ colimits of that size. This is the argument of
 @[sga "4 I 5.8.3" "special case"]
 public instance preservesLeftKanExtensions_forget_smallEtaleBaseChange {X Y : Scheme.{u}}
     (i : Y ⟶ X) :
-    (forget AddCommGrpCat.{u + 1}).PreservesLeftKanExtensions (smallEtaleBaseChange i).op := by
+    (CategoryTheory.forget AddCommGrpCat.{u + 1}).PreservesLeftKanExtensions (smallEtaleBaseChange i).op := by
   intro P
   have hfil : ∀ V : Y.Etaleᵒᵖ,
       IsFiltered (CostructuredArrow (smallEtaleBaseChange i).op V) := fun V =>
     IsFiltered.of_equivalence (structuredArrowOpEquivalence (smallEtaleBaseChange i) V.unop)
-  have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{u + 1}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u + 1} _
   infer_instance
 
@@ -375,7 +375,7 @@ public instance preservesLeftKanExtensions_forget_smallEtaleBaseChange {X Y : Sc
 
 section BaseChange
 
-variable (B : BigEtaleSite.{u}) {X X' Y Y' : B.Scheme}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' Y Y' : B.Scheme}
   (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
   (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
 
@@ -384,7 +384,7 @@ a scheme of a big étale site. -/
 private abbrev coefficientForgetSheaf (S : B.Scheme) :
     Sheaf (Scheme.smallEtaleTopology S.obj) AddCommGrpCat.{u + 1} ⥤
       Sheaf (Scheme.smallEtaleTopology S.obj) (Type (u + 1)) :=
-  sheafCompose (Scheme.smallEtaleTopology S.obj) (forget AddCommGrpCat.{u + 1})
+  sheafCompose (Scheme.smallEtaleTopology S.obj) (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- Inverse image of abelian sheaves on Mathlib's small étale site, along a morphism of the
 underlying category of a big étale site. -/
@@ -425,7 +425,7 @@ private abbrev bigSitePullbackForget {S T : B.Scheme} (k : T ⟶ S) :
       (coefficientForgetSheaf B T) :=
   coefficientPullbackTwoSquare (smallEtaleBaseChange (B.inclusion.map k))
     (Scheme.smallEtaleTopology S.obj) (Scheme.smallEtaleTopology T.obj)
-    (forget AddCommGrpCat.{u + 1})
+    (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- **Direct image commutes with the change of coefficients on the nose**: both composites
 restrict sections along base change and then forget the group structure. -/
@@ -540,7 +540,7 @@ end BaseChange
 
 section Main
 
-variable (B : BigEtaleSite.{u}) {X X' Y Y' : B.Scheme}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' Y Y' : B.Scheme}
   (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
 
 /-- **The underived base change comparison `g^{-1} f_* ⟶ f'_* (g')^{-1}` of abelian sheaves on

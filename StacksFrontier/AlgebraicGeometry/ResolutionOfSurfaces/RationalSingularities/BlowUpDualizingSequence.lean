@@ -163,9 +163,10 @@ which is `Stacks.Duality.isUnit_of_isSMulRegular_of_isAssociatedPoint` at the po
 * [Stacks Project, Tag 0A7M](https://stacks.math.columbia.edu/tag/0A7M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
@@ -173,6 +174,7 @@ open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.schemeModulesMonoidal
   AlgebraicGeometry.schemeModulesSymmetric
@@ -211,15 +213,15 @@ theorem bijective_of_rankOne_of_isUnit_of_isSMulRegular {R M N : Type*} [CommRin
 
 /-- The stalk map of a morphism whose precomposition with a surjective-on-stalks morphism is
 injective on stalks is itself injective on stalks. -/
-theorem injective_stalkLinearMap_of_comp_of_surjective {X : Scheme.{u}} {F G H : X.Modules}
+theorem injective_stalkLinearMap_of_comp_of_surjective {X : AlgebraicGeometry.Scheme.{u}} {F G H : X.Modules}
     (u : F ⟶ G) (v : G ⟶ H) (x : X)
-    (hu : Function.Surjective (stalkLinearMap F G u x))
-    (h : Function.Injective (stalkLinearMap F H (u ≫ v) x)) :
-    Function.Injective (stalkLinearMap G H v x) := by
+    (hu : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap F G u x))
+    (h : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap F H (u ≫ v) x)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap G H v x) := by
   intro z w hzw
   obtain ⟨z', rfl⟩ := hu z
   obtain ⟨w', rfl⟩ := hu w
-  exact congrArg (stalkLinearMap F G u x) (h
+  exact congrArg (Root.AlgebraicGeometry.stalkLinearMap F G u x) (h
     ((Scheme.Modules.stalkLinearMap_comp u v x z').trans
       (hzw.trans (Scheme.Modules.stalkLinearMap_comp u v x w').symm)))
 
@@ -258,21 +260,21 @@ of the identification `i^*𝒪_X ≅ 𝒪_E` — both are adjoint transposes of 
 `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv` — and the inclusion is the kernel of
 the quotient arrow, so the composite with the unit vanishes after an isomorphism. -/
 theorem exceptionalIdealMap_comp_unit_eq_zero :
-    exceptionalIdealMap A ≫ (Scheme.Modules.pullbackPushforwardAdjunction
+    exceptionalIdealMap A ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (exceptionalImmersion A)).unit.app (𝟙_ ((blowUpScheme A).Modules)) = 0 := by
-  obtain ⟨m, hmiso, hq⟩ : ∃ m : (Scheme.Modules.pullback (exceptionalImmersion A) ⋙
-        Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+  obtain ⟨m, hmiso, hq⟩ : ∃ m : (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A) ⋙
+        AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
           (𝟙_ ((blowUpScheme A).Modules)) ⟶
-      (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
         (𝟙_ ((exceptionalCurve A).Modules)),
-      IsIso m ∧ (Scheme.Modules.pullbackPushforwardAdjunction
+      IsIso m ∧ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
           (exceptionalImmersion A)).unit.app (𝟙_ ((blowUpScheme A).Modules)) ≫ m =
         Stacks.IdealSheafSequence.divisorQuotientMap (exceptionalIdeal (centre A)) :=
-    ⟨(Scheme.Modules.pushforward (exceptionalImmersion A)).map
+    ⟨(AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).map
         (Scheme.Modules.pullbackUnitIso (exceptionalImmersion A)).hom,
-      ((Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso
         (Scheme.Modules.pullbackUnitIso (exceptionalImmersion A))).isIso_hom,
-      ((Scheme.Modules.pullbackPushforwardAdjunction
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
           (exceptionalImmersion A)).homEquiv_unit _ _ _).symm.trans
         (Scheme.Modules.pullbackUnitIso_homEquiv (exceptionalImmersion A))⟩
   obtain ⟨hz, -⟩ :=
@@ -287,7 +289,7 @@ form that `i^*` kills the inclusion `ℐ_E ⟶ 𝒪_X`. This is
 `AlgebraicGeometry.BlowUpDualizing.exceptionalIdealMap_comp_unit_eq_zero` read through the
 adjunction. -/
 theorem pullback_exceptionalIdealMap_eq_zero :
-    (Scheme.Modules.pullback (exceptionalImmersion A)).map (exceptionalIdealMap A) = 0 :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).map (exceptionalIdealMap A) = 0 :=
   pullback_eq_zero_of_comp_unit_eq_zero (exceptionalImmersion A) (exceptionalIdealMap A)
     (exceptionalIdealMap_comp_unit_eq_zero A)
 
@@ -296,10 +298,10 @@ theorem pullback_exceptionalIdealMap_eq_zero :
 /-- A dualizing module on the blowup is quasi-coherent. -/
 private theorem isQuasicoherent_of_isDualizingModule [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX) :
     ωX.IsQuasicoherent :=
-  letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
   (((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (blowUpScheme A) ωX).out 1 2 rfl
     rfl).mp hωX.1).1
 
@@ -310,11 +312,11 @@ inclusion, so it is multiplication by a nonzerodivisor; at an associated point o
 module a nonzerodivisor is a unit. -/
 theorem bijective_stalkLinearMap_exceptionalIdealMap [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX)
     {x : blowUpScheme A} (hx : Stacks.Divisors.IsAssociatedPoint ωX x) :
-    Function.Bijective (stalkLinearMap _ _ (exceptionalIdealMap A) x) := by
-  let : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ (exceptionalIdealMap A) x) := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
   let := isQuasicoherent_of_isDualizingModule A ωX hωX
   obtain ⟨n, hn⟩ := hωX.2
   obtain ⟨a⟩ := Stacks.Divisors.nonempty_stalk_linearEquiv_of_isInvertible
@@ -336,10 +338,10 @@ stalk of `ℐ_E ⟶ 𝒪_X` is bijective, so the stalk of `ℐ_E ⊗ ω_X ⟶ �
 the symmetry of the tensor product carries that to the whiskering on the other side. -/
 theorem mono_whiskerLeft_exceptionalIdealMap [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX) :
     Mono (ωX ◁ exceptionalIdealMap A) := by
-  let : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
   have hωq := isQuasicoherent_of_isDualizingModule A ωX hωX
   let : ωX.IsQuasicoherent := hωq
   let : (ωX ⊗ exceptionalIdealModule A).IsQuasicoherent :=
@@ -351,7 +353,7 @@ theorem mono_whiskerLeft_exceptionalIdealMap [IsNoetherianRing A]
       Stacks.Divisors.associatedPoints ωX :=
     Stacks.Divisors.associatedPoints_tensorModules_eq_of_isInvertibleModule ωX _
   have hβ : ∀ x : blowUpScheme A,
-      Function.Surjective (stalkLinearMap _ _ (β_ (exceptionalIdealModule A) ωX).hom x) :=
+      Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (β_ (exceptionalIdealModule A) ωX).hom x) :=
     fun x => Scheme.Modules.surjective_stalkLinearMap_of_section _
       (β_ (exceptionalIdealModule A) ωX).inv (Iso.inv_hom_id _) x
   refine Stacks.Divisors.mono_of_stalk_injective_on_associatedPoints _ fun x => ?_
@@ -361,9 +363,9 @@ theorem mono_whiskerLeft_exceptionalIdealMap [IsNoetherianRing A]
     have hbij := bijective_stalkLinearMap_exceptionalIdealMap A ωX hωX
       ((Stacks.Divisors.mem_associatedPoints_iff ωX x).1 (hass ▸ hx))
     have hR : Function.Injective
-        (stalkLinearMap _ _ (exceptionalIdealMap A ▷ ωX) x) :=
+        (Root.AlgebraicGeometry.stalkLinearMap _ _ (exceptionalIdealMap A ▷ ωX) x) :=
       injective_stalkLinearMap_tensorRightMap (exceptionalIdealMap A) ωX x hbij
-    have hcomp : Function.Injective (stalkLinearMap _ _
+    have hcomp : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _
         ((β_ (exceptionalIdealModule A) ωX).hom ≫ ωX ◁ exceptionalIdealMap A) x) := by
       rw [← BraidedCategory.braiding_naturality_left (exceptionalIdealMap A) ωX]
       exact Scheme.Modules.injective_stalkLinearMap_comp _ _ x hR
@@ -378,7 +380,7 @@ theorem mono_whiskerLeft_exceptionalIdealMap [IsNoetherianRing A]
 /-- The cokernel of `ℐ_E ⟶ 𝒪_X` is `i_*𝒪_E`, by [Stacks, Tag 0C6K]. -/
 private theorem nonempty_cokernelIso_exceptionalIdealMap :
     Nonempty (cokernel (exceptionalIdealMap A) ≅
-      (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
         (𝟙_ ((exceptionalCurve A).Modules))) := by
   obtain ⟨hz, hSE⟩ :=
     Stacks.IdealSheafSequence.divisorIdeal_shortExact (exceptionalIdeal (centre A))
@@ -400,24 +402,24 @@ its cokernel, identified with `i_*(ω_X|_E)` by right exactness of `ω_X ⊗ -` 
 formula at the closed immersion `i`. -/
 theorem exists_shortExact_schemeTwist_dualizing [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX) :
     ∃ (f : schemeTwist A ωX 1 ⟶ ωX)
-      (g : ωX ⟶ (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
-        ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
+      (g : ωX ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
       (w : f ≫ g = 0), (ShortComplex.mk f g w).ShortExact := by
   let := preservesFiniteColimits_tensorLeft (blowUpScheme A) ωX
   -- The cokernel of the ideal inclusion is `i_*𝒪_E`, by [Stacks, Tag 0C6K].
   obtain ⟨e0'⟩ := nonempty_cokernelIso_exceptionalIdealMap A
   -- The cokernel of the whiskered inclusion is `i_*(ω_X|_E)`.
   have e : cokernel (ωX ◁ exceptionalIdealMap A) ≅
-      (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
-        ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) :=
     (PreservesCokernel.iso (tensorLeft ωX) (exceptionalIdealMap A)).symm ≪≫
       (tensorLeft ωX).mapIso e0' ≪≫ β_ ωX _ ≪≫
       Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso
         (exceptionalImmersion A) (𝟙_ ((exceptionalCurve A).Modules)) ωX ≪≫
-      (Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso (λ_ _)
+      (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).mapIso (λ_ _)
   obtain ⟨w₁, hS₁⟩ := CategoryTheory.ShortComplex.shortExact_of_cokernelIso
     (ωX ◁ exceptionalIdealMap A) (mono_whiskerLeft_exceptionalIdealMap A ωX hωX) e rfl
   -- Transport the sequence onto `ω_X(1) ⟶ ω_X`.
@@ -463,12 +465,12 @@ of `ω_X ⊗ -` ([Stacks, Tag 05NB]) and so is a direct image along `i` by the p
 a closed immersion, whence the essential-image half of [Stacks, Tag 08KS] applies. -/
 theorem exists_shortExact_schemeTwist_dualizing_unit [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX) :
     ∃ (f : schemeTwist A ωX 1 ⟶ ωX)
-      (w : f ≫ (Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)).unit.app
+      (w : f ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)).unit.app
         ωX = 0),
-      (ShortComplex.mk f ((Scheme.Modules.pullbackPushforwardAdjunction
+      (ShortComplex.mk f ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (exceptionalImmersion A)).unit.app ωX) w).ShortExact := by
   let := preservesZeroMorphisms_tensorLeft (blowUpScheme A) ωX
   let := preservesFiniteColimits_tensorLeft (blowUpScheme A) ωX
@@ -478,11 +480,11 @@ theorem exists_shortExact_schemeTwist_dualizing_unit [IsNoetherianRing A]
     mono_whiskerLeft_exceptionalIdealMap A ωX hωX
   have hmono : Mono (α.inv ≫ (ωX ◁ exceptionalIdealMap A) ≫ (ρ_ ωX).hom) := inferInstance
   -- `i^*` kills the first map, hence so does the unit.
-  have hwl : (Scheme.Modules.pullback (exceptionalImmersion A)).map
+  have hwl : (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).map
       (ωX ◁ exceptionalIdealMap A) = 0 :=
     pullback_whiskerLeft_eq_zero' (exceptionalImmersion A) ωX (exceptionalIdealMap A)
       (pullback_exceptionalIdealMap_eq_zero A)
-  have hF0 : (Scheme.Modules.pullback (exceptionalImmersion A)).map
+  have hF0 : (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).map
       (α.inv ≫ (ωX ◁ exceptionalIdealMap A) ≫ (ρ_ ωX).hom) = 0 := by
     rw [Functor.map_comp, Functor.map_comp, hwl, zero_comp, comp_zero]
   have hw := comp_unit_eq_zero_of_pullback_eq_zero (exceptionalImmersion A)
@@ -490,7 +492,7 @@ theorem exists_shortExact_schemeTwist_dualizing_unit [IsNoetherianRing A]
   -- The cokernel of the first map is `ω_X ⊗ i_*𝒪_E`, by [Stacks, Tag 0C6K] and right exactness.
   obtain ⟨e0'⟩ := nonempty_cokernelIso_exceptionalIdealMap A
   have ecok : cokernel (α.inv ≫ (ωX ◁ exceptionalIdealMap A) ≫ (ρ_ ωX).hom) ≅
-      ωX ⊗ (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+      ωX ⊗ (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
         (𝟙_ ((exceptionalCurve A).Modules)) :=
     cokernelEpiComp ((ωX ◁ exceptionalIdealMap A) ≫ (ρ_ ωX).hom) α.inv ≪≫
       cokernelCompIsIso (ρ_ ωX).hom (ωX ◁ exceptionalIdealMap A) ≪≫
@@ -501,12 +503,12 @@ theorem exists_shortExact_schemeTwist_dualizing_unit [IsNoetherianRing A]
   have := Stacks.ClosedImmersion.faithful_pushforward (exceptionalImmersion A)
   obtain ⟨N, ⟨eN⟩⟩ := essImage_tensor_pushforward' (exceptionalImmersion A)
     (𝟙_ ((exceptionalCurve A).Modules)) ωX
-  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)).unit.app
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)).unit.app
       (cokernel (α.inv ≫ (ωX ◁ exceptionalIdealMap A) ≫ (ρ_ ωX).hom))) :=
     (Adjunction.isIso_unit_app_iff_mem_essImage _).mpr ⟨N, ⟨eN ≪≫ ecok.symm⟩⟩
   obtain ⟨e, he⟩ := exists_cokernelIso_of_isIso_unit_app
-    (Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)) _ hw
-  exact ⟨_, ShortComplex.shortExact_of_cokernelIso _ hmono e he⟩
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion A)) _ hw
+  exact ⟨_, CategoryTheory.ShortComplex.shortExact_of_cokernelIso _ hmono e he⟩
 
 /-- **`H¹(X, ω_X(n)) = 0` for every `n ≥ 0`, from the vanishing on the exceptional curve of the
 twists of the restriction of `ω_X` itself.**
@@ -522,10 +524,10 @@ restriction sequence. No module `ω_E` on `E`, no dualizing hypothesis on one an
 the [Stacks, Tag 0B62] vanishing `H¹(E, ω_E(n+1)) = 0`. -/
 theorem isZero_firstCohomology_dualizingTwist_of_restrictionVanishing [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX)
     (hcurve : ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve A)).functor 1).obj
-      (curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ))))
+      (curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ))))
     (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 1).obj (schemeTwist A ωX n)) := by
   obtain ⟨f, g, w, hS⟩ := exists_shortExact_schemeTwist_dualizing A ωX hωX
@@ -541,12 +543,12 @@ obtained by twisting the clause-(1) isomorphism, so the dualizing hypothesis on 
 used. -/
 theorem isZero_firstCohomology_dualizingTwist_of_curveVanishing [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules) (ωE : (exceptionalCurve A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX)
-    (_hωE : letI : IsLocallyNoetherian (exceptionalCurve A) :=
+    (_hωE : letI : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve A) :=
         isLocallyNoetherian_exceptionalCurve A
       Stacks.Duality.IsDualizingModule ωE)
-    (e : ωE ≅ curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
+    (e : ωE ≅ curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
     (hcurveE : ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve A)).functor 1).obj
       (curveTwist A ωE ((n : ℤ) + 1))))
     (n : ℕ) :
@@ -559,3 +561,4 @@ theorem isZero_firstCohomology_dualizingTwist_of_curveVanishing [IsNoetherianRin
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

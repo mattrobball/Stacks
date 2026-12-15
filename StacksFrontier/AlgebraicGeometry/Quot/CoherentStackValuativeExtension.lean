@@ -40,6 +40,7 @@ collects the facts about the geometry of that situation which the construction u
 * [Stacks Project, Tag 06G5](https://stacks.math.columbia.edu/tag/06G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The base change `X_T ⟶ T` of the standing morphism is the second projection of a cartesian
 square over it. -/
@@ -73,8 +75,8 @@ theorem CoherentSituation.isFinitePresentation_projection (D : CoherentSituation
 /-- **Over an affine test scheme the base change is quasi-compact and quasi-separated**
 (Stacks 06G5): it is of finite presentation over an affine scheme. -/
 theorem CoherentSituation.qcqs_space (D : CoherentSituation B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : SchemesOver D.Y)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     IsQuasiCompactSpace B S hS (D.space T).obj ∧
       IsAbsolutelyQuasiSeparated B S hS hZ (D.space T).obj :=
   qcqs_of_isFinitePresentation B S hS hZ (D.space T).property (isAlgebraicSpace_yoneda B S
@@ -89,25 +91,25 @@ theorem CoherentSituation.qcqs_space (D : CoherentSituation B S hS)
 `Spec A ⟶ Spec R`. -/
 theorem isFlat_baseChangeMap_of_isHomLift {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] [Module.Flat R A]
-    {hR : B.Contains (Spec (.of R))} {hA : B.Contains (Spec (.of A))} {b : Spec (.of R) ⟶ S}
+    {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {b : AlgebraicGeometry.Spec (.of R) ⟶ S}
     {U T : SchemesOver Y} (h : U ⟶ T)
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h) :
     IsFlat B S hS (baseChangeMap f h).hom := by
-  let φ : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+  let φ : siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
       siteObject B S hS hR b :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map h.left) := by
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h.left) := by
     have hfac := IsHomLift.fac' (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h
-    change Flat ((BigFppfOver.toScheme B S hS).map
+    change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).map h))
     rw [hfac, Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map]
-    have : Flat (Spec.map (CommRingCat.ofHom (algebraMap R A))) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Flat)]
+    have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) := by
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]
       exact RingHom.flat_algebraMap_iff.mpr inferInstance
-    exact inferInstanceAs (Flat (_ ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ _))
+    exact inferInstanceAs (AlgebraicGeometry.Flat (_ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ _))
   have := isFlat_isStableUnderBaseChange B S hS
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := fun ⦃F G : AlgebraicSpaces B S hS⦄ (k : F ⟶ G) ↦ IsFlat B S hS k.hom)
@@ -144,11 +146,11 @@ theorem exists_subobject_isIso_modulePullback_comp_counit {X' X : AlgebraicSpace
     (hmono : (modulePullback B S hS j).PreservesMonomorphisms)
     (F' : Modules.{u, u} B S hS X'.obj X'.property) (hF' : F'.IsFiniteType)
     (hcounit : IsIso ((modulePullbackAdjunction B S hS j).counit.app F'))
-    (hH : ((modulePushforward B S hS j).obj F').IsQuasicoherentOnSite)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj F')))
     (hcol : Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X.obj X.property
       ((modulePushforward B S hS j).obj F')))) :
     ∃ G : Subobject ((modulePushforward B S hS j).obj F'),
-      (G : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS X.obj X.property)) ∧
       (G : Modules.{u, u} B S hS X.obj X.property).IsFiniteType ∧
       IsIso ((modulePullback B S hS j).map G.arrow ≫
         (modulePullbackAdjunction B S hS j).counit.app F') := by
@@ -195,3 +197,4 @@ theorem exists_subobject_isIso_modulePullback_comp_counit {X' X : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

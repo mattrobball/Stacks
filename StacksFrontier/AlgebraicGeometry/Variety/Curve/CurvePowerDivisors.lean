@@ -47,8 +47,8 @@ intersection numbers on `C^m` of the restrictions along `s_y`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -58,7 +58,7 @@ universe u
 
 namespace Stacks.CurvePower
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
   [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom]
 
 /-- **The graph of `y : C^m ⟶ C`**, a degree-one Hilbert family of `C` over `C^m`. -/
@@ -82,7 +82,7 @@ instance isClosedImmersion_graphSection (m : ℕ) (y : power C m ⟶ C) :
     IsClosedImmersion (graphSection C m y) :=
   Stacks.Hilbert.isClosedImmersion_pointGraph_of_isSeparated C (power C m) y
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- The graph section is a morphism over `k`. -/
 theorem graphSection_comp_hom (m : ℕ) (y : power C m ⟶ C) :
     graphSection C m y ≫ (power C (m + 1)).hom = (power C m).hom := by
@@ -105,48 +105,48 @@ theorem intersectionNumber_graph (hC : topologicalKrullDim C.left = 1) (m : ℕ)
       (power C (m + 1)).left.ringCatSheaf.property (L q)]
     (hL0 : L 0 ≅ (Stacks.Divisors.invertibleSheaf (Stacks.Hilbert.pointIdeal C (power C m) y) :
       (power C (m + 1)).left.Modules)) :
-    intersectionNumber k (power C (m + 1)).hom (𝟙 _) (m + 1)
+    AlgebraicGeometry.intersectionNumber k (power C (m + 1)).hom (𝟙 _) (m + 1)
         (topologicalKrullDim_power hC (m + 1)).le L =
-      intersectionNumber k (power C m).hom (𝟙 _) m (topologicalKrullDim_power hC m).le
+      AlgebraicGeometry.intersectionNumber k (power C m).hom (𝟙 _) m (topologicalKrullDim_power hC m).le
         (fun q => (Scheme.Modules.pullback (graphSection C m y)).obj (L q.succ)) := by
   set Dv : (power C (m + 1)).left.IdealSheafData := Stacks.Hilbert.pointIdeal C (power C m) y
   have : Stacks.Divisors.IsEffectiveCartierDivisor Dv := isEffectiveCartierDivisor_graph C m y
-  have h1 := intersectionNumber_eq_of_isEffectiveCartierDivisor' k (power C (m + 1)).hom
+  have h1 := AlgebraicGeometry.intersectionNumber_eq_of_isEffectiveCartierDivisor' k (power C (m + 1)).hom
     (𝟙 _) m (topologicalKrullDim_power hC (m + 1)).le L Dv
     (((Scheme.Modules.pullbackId _).app (L 0)) ≪≫ hL0)
-  rw [h1, intersectionNumber_congr_immersion k _ (Category.comp_id Dv.subschemeι) m _
+  rw [h1, AlgebraicGeometry.intersectionNumber_congr_immersion k _ (Category.comp_id Dv.subschemeι) m _
     (fun t : Fin m => L t.succ)]
-  have h2 := intersectionNumber_subschemeι_ker_eq k (power C (m + 1)).hom (graphSection C m y) m
+  have h2 := AlgebraicGeometry.intersectionNumber_subschemeι_ker_eq k (power C (m + 1)).hom (graphSection C m y) m
     (topologicalKrullDim_power hC m)
-    (topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper k
+    (AlgebraicGeometry.topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper k
       (power C (m + 1)).hom (𝟙 _) m (topologicalKrullDim_power hC (m + 1)).le Dv)
     (fun q : Fin m => L q.succ)
   refine Eq.trans ?_ (h2.symm.trans
-    (intersectionNumber_congr_structure k (graphSection_comp_hom C m y) _ m _ _))
+    (AlgebraicGeometry.intersectionNumber_congr_structure k (graphSection_comp_hom C m y) _ m _ _))
   rfl
 
 /-- The intersection form of `C^m` on Picard classes. -/
 abbrev powerForm (hC : topologicalKrullDim C.left = 1) (m : ℕ) :
     (Fin m → Stacks.SheafOfModules.PicardGroup (power C m).left.presheaf
-      (power C m).left.ringCatIsSheaf) →ₘₗ[ℤ] ℤ :=
-  picardIntersection k (power C m).hom (𝟙 _) m (topologicalKrullDim_power hC m).le
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (power C m).left)) →ₘₗ[ℤ] ℤ :=
+  AlgebraicGeometry.picardIntersection k (power C m).hom (𝟙 _) m (topologicalKrullDim_power hC m).le
 
 /-- The pullback along `f` of the representative of a Picard class is isomorphic to the
 representative of the pulled-back class. -/
 theorem nonempty_pullback_picardRep_iso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (x : Stacks.SheafOfModules.PicardGroup Y.presheaf Y.ringCatIsSheaf) :
-    Nonempty ((Scheme.Modules.pullback f).obj (picardRep x) ≅
-      picardRep (Stacks.Picard.schemePullbackClass f x)) := by
+    (x : Stacks.SheafOfModules.PicardGroup Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)) :
+    Nonempty ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.picardRep x) ≅
+      AlgebraicGeometry.picardRep (Stacks.Picard.schemePullbackClass f x)) := by
   have hinv : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      ((Scheme.Modules.pullback f).obj (picardRep x)) :=
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.picardRep x)) :=
     RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ _
-  have h := nonempty_picardRep_picardClass_iso ((Scheme.Modules.pullback f).obj (picardRep x)) hinv
-  have hcl : Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf
-      ((Scheme.Modules.pullback f).obj (picardRep x)) hinv =
+  have h := AlgebraicGeometry.nonempty_picardRep_picardClass_iso ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.picardRep x)) hinv
+  have hcl : Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.picardRep x)) hinv =
       Stacks.Picard.schemePullbackClass f x := by
-    have := Stacks.Picard.pullbackClass_classOf f.toLRSHom.toShHom (picardRep x)
-      (isInvertible_picardRep x)
-    rw [picardClass_picardRep] at this
+    have := Stacks.Picard.pullbackClass_classOf f.toLRSHom.toShHom (AlgebraicGeometry.picardRep x)
+      (AlgebraicGeometry.isInvertible_picardRep x)
+    rw [AlgebraicGeometry.picardClass_picardRep] at this
     exact this.symm
   rw [hcl] at h
   exact ⟨h.some.symm⟩
@@ -155,21 +155,21 @@ theorem nonempty_pullback_picardRep_iso {X Y : Scheme.{u}} (f : X ⟶ Y)
 `([𝒪(Γ_y)] · x_1 ⋯ x_m · C^(m+1)) = (s_y^*x_1 ⋯ s_y^*x_m · C^m)`. -/
 theorem powerForm_cons_graph (hC : topologicalKrullDim C.left = 1) (m : ℕ) (y : power C m ⟶ C)
     (x : Fin m → Stacks.SheafOfModules.PicardGroup (power C (m + 1)).left.presheaf
-      (power C (m + 1)).left.ringCatIsSheaf) :
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (power C (m + 1)).left)) :
     powerForm C hC (m + 1)
         (Fin.cons (@Stacks.Divisors.picardClass _ (Stacks.Hilbert.pointIdeal C (power C m) y)
           (isEffectiveCartierDivisor_graph C m y)) x) =
       powerForm C hC m (fun q => Stacks.Picard.schemePullbackClass (graphSection C m y) (x q)) := by
-  rw [powerForm, powerForm, picardIntersection_apply, picardIntersection_apply]
-  have h0 : Nonempty (picardRep (Fin.cons (α := fun _ => Stacks.SheafOfModules.PicardGroup
-      (power C (m + 1)).left.presheaf (power C (m + 1)).left.ringCatIsSheaf)
+  rw [powerForm, powerForm, AlgebraicGeometry.picardIntersection_apply, AlgebraicGeometry.picardIntersection_apply]
+  have h0 : Nonempty (AlgebraicGeometry.picardRep (Fin.cons (α := fun _ => Stacks.SheafOfModules.PicardGroup
+      (power C (m + 1)).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (power C (m + 1)).left))
       (@Stacks.Divisors.picardClass _ (Stacks.Hilbert.pointIdeal C (power C m) y)
         (isEffectiveCartierDivisor_graph C m y)) x 0) ≅
       (Stacks.Divisors.invertibleSheaf (Stacks.Hilbert.pointIdeal C (power C m) y) :
         (power C (m + 1)).left.Modules)) :=
-    nonempty_picardRep_picardClass_iso _ _
+    AlgebraicGeometry.nonempty_picardRep_picardClass_iso _ _
   rw [intersectionNumber_graph C hC m y _ h0.some]
-  exact intersectionNumber_eq_of_forall_iso k _ _ m _ _ _ fun q =>
+  exact AlgebraicGeometry.intersectionNumber_eq_of_forall_iso k _ _ m _ _ _ fun q =>
     nonempty_pullback_picardRep_iso _ _
 
 /-- Reindexing by a permutation is an isomorphism of `C^m`. -/
@@ -186,22 +186,22 @@ omit [SmoothOfRelativeDimension 1 C.hom] in
 /-- **The intersection form of `C^m` is invariant under permutations of the coordinates.** -/
 theorem powerForm_reindex (hC : topologicalKrullDim C.left = 1) (m : ℕ) (σ : Equiv.Perm (Fin m))
     (x : Fin m → Stacks.SheafOfModules.PicardGroup (power C m).left.presheaf
-      (power C m).left.ringCatIsSheaf) :
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (power C m).left)) :
     powerForm C hC m (fun q => Stacks.Picard.schemePullbackClass (reindex C σ).left (x q)) =
       powerForm C hC m x := by
   set j := (reindex C σ).left
-  rw [powerForm, picardIntersection_apply, picardIntersection_apply,
-    ← intersectionNumber_eq_of_forall_iso k _ _ m _
-      (fun q => (Scheme.Modules.pullback j).obj (picardRep (x q))) _
+  rw [powerForm, AlgebraicGeometry.picardIntersection_apply, AlgebraicGeometry.picardIntersection_apply,
+    ← AlgebraicGeometry.intersectionNumber_eq_of_forall_iso k _ _ m _
+      (fun q => (Scheme.Modules.pullback j).obj (AlgebraicGeometry.picardRep (x q))) _
       (fun q => nonempty_pullback_picardRep_iso j (x q))]
   have hw : j ≫ (power C m).hom = (power C m).hom := Over.w (reindex C σ)
-  have : IsIntegral (power C m).left := (isVariety_power C m).toIsIntegral
+  have : AlgebraicGeometry.IsIntegral (power C m).left := (isVariety_power C m).toIsIntegral
   have hker : topologicalKrullDim j.ker.subscheme ≤ (m : WithBot ℕ∞) := by
     rw [← topologicalKrullDim_power hC m]
     exact j.ker.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le
-  have h2 := intersectionNumber_subschemeι_ker_eq k (power C m).hom j m
-    (topologicalKrullDim_power hC m) hker (fun q => picardRep (x q))
-  rw [← intersectionNumber_congr_structure k hw _ m _ _, h2]
+  have h2 := AlgebraicGeometry.intersectionNumber_subschemeι_ker_eq k (power C m).hom j m
+    (topologicalKrullDim_power hC m) hker (fun q => AlgebraicGeometry.picardRep (x q))
+  rw [← AlgebraicGeometry.intersectionNumber_congr_structure k hw _ m _ _, h2]
   have : IsIso j.ker.subschemeι := by
     have hiso : IsIso j.toImage :=
       IsClosedImmersion.isIso_of_ker_eq j j.imageι j.toImage j.toImage_imageι
@@ -212,6 +212,6 @@ theorem powerForm_reindex (hC : topologicalKrullDim C.left = 1) (m : ℕ) (σ : 
     infer_instance
   have : IsLocallyNoetherian (power C m).left :=
     LocallyOfFiniteType.isLocallyNoetherian (power C m).hom
-  exact intersectionNumber_eq_intersectionNumber_id k _ _ m _ _ _
+  exact AlgebraicGeometry.intersectionNumber_eq_intersectionNumber_id k _ _ m _ _ _
 
 end Stacks.CurvePower

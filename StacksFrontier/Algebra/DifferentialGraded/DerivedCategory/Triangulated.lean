@@ -25,6 +25,6 @@ formalization of Tag 09KJ rather than proving it a second time.
 @[expose] public section
 
 add_to_stacks 09KJ "the homotopy category is triangulated"
-  DifferentialGradedModule.instIsTriangulatedHomotopyCategory
+  Stacks.DifferentialGradedModule.instIsTriangulatedHomotopyCategory
 
 end

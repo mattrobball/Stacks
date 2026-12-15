@@ -49,6 +49,7 @@ In `isPushout_of_flat_of_residue` the comparison map is the canonical map out of
 * [Stacks Project, Tag 0DZM](https://stacks.math.columbia.edu/tag/0DZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -236,3 +237,4 @@ theorem isPushout_of_flat_of_residue
 end Deformation.Examples
 
 end
+end Stacks

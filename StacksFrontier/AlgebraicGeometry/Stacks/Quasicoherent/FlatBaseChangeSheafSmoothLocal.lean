@@ -51,9 +51,10 @@ functor of the source of `g i` is `g i ⋙ p`. Joint surjectivity is expressed w
 * [Stacks Project, Tag 075Y](https://stacks.math.columbia.edu/tag/075Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' t m
 
@@ -74,9 +75,9 @@ arrows `e j`: a flat morphism into the scheme below `g (a j) (z j)` lifts to an 
 `𝒳ᵢ (a j)`, and the comparison map of `F` at `g ψ` is the comparison map of `g^* F` at `ψ`, by
 `AlgebraicGeometry.Stack.isIso_restrictSheafPullbackComparison_modulePullback_iff`. -/
 theorem hasFlatBaseChangePropertySheaf_of_etaleLocal [UnivLE.{u, m}] {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {ι : Type*}
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {ι : Type*}
     {𝒳ᵢ : ι → Type v'} [∀ i, Category.{w'} (𝒳ᵢ i)] (g : ∀ i, 𝒳ᵢ i ⥤ 𝒳)
-    (hg : ∀ i, (g i ⋙ p).IsFiberedInGroupoids)
+    (hg : ∀ i, (CategoryTheory.Functor.IsFiberedInGroupoids (g i ⋙ p)))
     (hcov : ∀ y : 𝒳, ∃ (I : Type t) (a : I → ι) (z : ∀ j, 𝒳ᵢ (a j))
       (e : ∀ j, (g (a j)).obj (z j) ⟶ y),
       (∀ j, Etale (B.inclusion.map (p.map (e j)).left)) ∧
@@ -126,16 +127,16 @@ theorem hasFlatBaseChangePropertySheaf_of_isSmooth_jointlySurjective [UnivLE.{u,
     (F : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)))
     (hF : ∀ j, HasFlatBaseChangePropertySheafUnivLE B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
-      ((modulePullback B S hS (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      ((modulePullback B S hS (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
         𝒳.val.val.p (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
-        𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor (f j).hom) rfl
+        𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom) rfl
         (etaleTopology B) (etaleTopology_le_topology B)).obj F)) :
     HasFlatBaseChangePropertySheafUnivLE B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F := by
   classical
   refine hasFlatBaseChangePropertySheaf_of_etaleLocal B E h S hS 𝒳.val.val.p
-    𝒳.val.isFiberedInGroupoids (fun j => CatFiberedInGroupoids.homFunctor (f j).hom)
+    𝒳.val.isFiberedInGroupoids (fun j => CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom)
     (fun j => isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) (fun y => ?_) F hF
   obtain ⟨I, W, e, a, hetale, hcov, hlift⟩ :=
     exists_etaleCovering_family_fibre_lift B S hS f hsmooth hjs
@@ -149,3 +150,4 @@ theorem hasFlatBaseChangePropertySheaf_of_isSmooth_jointlySurjective [UnivLE.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

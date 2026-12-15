@@ -56,7 +56,7 @@ cohomology and base change statement above; no Chow group appears.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open Stacks.SheafOfModules RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry
+open Stacks.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry
 
 universe u
 
@@ -249,7 +249,7 @@ theorem exists_isPullback_fromSpec {V : P.Opens} {m : ℕ}
   rwa [Category.comp_id, hg0, Category.assoc] at h
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (sP : P ⟶ Spec (.of k)) (m : ℕ) (N : H.Modules)
-  (hN : IsInvertible H.presheaf H.ringCatIsSheaf N)
+  (hN : IsInvertible H.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf H) N)
 
 omit [IsAlgClosed k] in
 /-- **The fibre of a chart over a rational point is trivial.** Let `φ : ℙᵐ_R ⟶ H` lie over
@@ -273,7 +273,7 @@ theorem nonempty_pullback_iso_unit_of_isTrivial_fibres
     projectiveSpaceOverMap m (Spec.map (CommRingCat.ofHom (algebraMap R κ) : R ⟶ .of κ))
     with hgp
   have hL : IsInvertible (projectiveSpaceOver m (Spec R)).presheaf
-      (projectiveSpaceOver m (Spec R)).ringCatIsSheaf ((modulePullback φ.toLRSHom.toShHom).obj N) :=
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (projectiveSpaceOver m (Spec R))) ((modulePullback φ.toLRSHom.toShHom).obj N) :=
     Stacks.RingedSpace.modulePullback_isInvertible _ N
   set γ : k →+* κ := (algebraMap R κ).comp α.hom with hγ
   let eγ : k ≃+* κ := RingEquiv.ofBijective γ hκ
@@ -372,12 +372,12 @@ space bundle formula (Stacks 02TX). -/
 theorem exists_pullbackPicardClass_eq_of_isTrivial_fibres {k : Type u} [Field k] [IsAlgClosed k]
     {P H : Scheme.{u}} (sP : P ⟶ Spec (.of k)) [LocallyOfFiniteType sP] (f : H ⟶ P) (m : ℕ)
     (hbundle : IsLocallyProjectiveSpace f m)
-    (N : H.Modules) (hN : IsInvertible H.presheaf H.ringCatIsSheaf N)
+    (N : H.Modules) (hN : IsInvertible H.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf H) N)
     (hfib : ∀ (j : projectiveSpaceOverRing m (.of k) ⟶ H) (p : Spec (.of k) ⟶ P),
       p ≫ sP = 𝟙 _ → j ≫ f = (projectiveSpaceOverRing m (.of k) ↘ Spec (.of k)) ≫ p →
       pullbackPicardClass j N hN = 0) :
-    ∃ (M : P.Modules) (hM : IsInvertible P.presheaf P.ringCatIsSheaf M),
-      pullbackPicardClass f M hM = H.picardClass N hN := by
+    ∃ (M : P.Modules) (hM : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) M),
+      pullbackPicardClass f M hM = (AlgebraicGeometry.Scheme.picardClass H N hN) := by
   refine Stacks.PicardGroup.exists_pullbackPicardClass_eq_of_generators f N hN fun y => ?_
   obtain ⟨V, hyV, e, he⟩ := hbundle y
   obtain ⟨W, hyW, hWV, hgen⟩ :=

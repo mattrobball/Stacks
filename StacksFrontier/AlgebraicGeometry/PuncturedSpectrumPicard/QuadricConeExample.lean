@@ -1128,7 +1128,7 @@ private theorem negativeTwist_not_trivial_of_bijective (k : Type u) [Field k]
       (sectionsAsModuleFunctor k).obj (Stacks.Divisors.negativeTwist' (cartierDivisor k)))) :
     ¬ Stacks.SheafOfModules.IsTrivial
         (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.presheaf
-        (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.ringCatIsSheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme)
         (Stacks.Divisors.negativeTwist' (cartierDivisor k)) := by
   intro ⟨e⟩
   obtain ⟨eI⟩ := hsect
@@ -1161,7 +1161,7 @@ the divisor `D` cut out by `I = (x,z)`, is not a trivial invertible `𝒪_U`-mod
 public theorem negativeTwist_not_trivial' (k : Type u) [Field k] :
     ¬ Stacks.SheafOfModules.IsTrivial
         (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.presheaf
-        (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.ringCatIsSheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme)
         (Stacks.Divisors.negativeTwist' (cartierDivisor k)) :=
   negativeTwist_not_trivial_of_bijective k (bijective_sectionsAsModuleRingMap k)
     (nonempty_coordinateIdeal_linearEquiv k)
@@ -1174,7 +1174,7 @@ public theorem negativeTwist_not_trivial (k : Type u) [Field k]
       (sectionsAsModuleFunctor k).obj (Stacks.Divisors.negativeTwist' (cartierDivisor k)))) :
     ¬ Stacks.SheafOfModules.IsTrivial
         (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.presheaf
-        (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.ringCatIsSheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme)
         (Stacks.Divisors.negativeTwist' (cartierDivisor k)) :=
   negativeTwist_not_trivial_of_bijective k hρ hsect
 
@@ -1184,15 +1184,15 @@ private theorem not_subsingleton_picardGroup_of_not_trivial (k : Type u) [Field 
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor (cartierDivisor k))
     (h : ¬ Stacks.SheafOfModules.IsTrivial
         (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.presheaf
-        (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.ringCatIsSheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme)
         (Stacks.Divisors.negativeTwist' (cartierDivisor k))) :
     ¬ Subsingleton
-      (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.picardGroup := by
+      (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme) := by
   intro hPic
   let U := (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme
   have := hD
-  exact h ((U.picardClass_eq_zero_iff _
-    (Stacks.Divisors.isTensorInvertible_negativeTwist (cartierDivisor k))).mp (hPic.allEq _ _))
+  exact h (((AlgebraicGeometry.Scheme.picardClass_eq_zero_iff U _
+    (Stacks.Divisors.isTensorInvertible_negativeTwist (cartierDivisor k)))).mp (hPic.allEq _ _))
 
 /-- The Picard group `AlgebraicGeometry.Scheme.picardGroup` of the punctured spectrum
 `U = Spec A ∖ {𝔪}` of `A = k⟦x,y,z,w⟧/(xy - zw)` is nontrivial. -/
@@ -1201,7 +1201,7 @@ Stacks 0F2I is stated at, so this is literally the negation of that proposition'
 for this A"]
 public theorem picardGroup_not_subsingleton' (k : Type u) [Field k] :
     ¬ Subsingleton
-      (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.picardGroup :=
+      (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme) :=
   not_subsingleton_picardGroup_of_not_trivial k (isEffectiveCartierDivisor_cartierDivisor k)
     (negativeTwist_not_trivial' k)
 
@@ -1214,7 +1214,7 @@ public theorem picardGroup_not_subsingleton (k : Type u) [Field k]
     (hsect : Nonempty (coordinateIdeal k ≃ₗ[hypersurface k]
       (sectionsAsModuleFunctor k).obj (Stacks.Divisors.negativeTwist' (cartierDivisor k)))) :
     ¬ Subsingleton
-      (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.picardGroup :=
+      (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme) :=
   not_subsingleton_picardGroup_of_not_trivial k hD (negativeTwist_not_trivial k hρ hsect)
 
 /-- *The dimension bound in [Stacks, Tag 0F2I] is sharp.*  For every
@@ -1227,7 +1227,7 @@ public theorem dimension_bound_isSharp (k : Type u) [Field k] :
       LocalCompleteIntersection.IsCompleteIntersectionRing (hypersurface k) ∧
       ringKrullDim (hypersurface k) = 3 ∧
       ¬ Subsingleton
-        (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme.picardGroup :=
+        (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum (hypersurface k)).toScheme) :=
   ⟨hypersurface_isNoetherianRing k, hypersurface_isLocalRing k,
     hypersurface_isCompleteIntersectionRing k, hypersurface_krullDim k,
     picardGroup_not_subsingleton' k⟩

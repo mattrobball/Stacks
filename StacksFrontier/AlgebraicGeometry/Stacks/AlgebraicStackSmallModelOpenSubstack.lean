@@ -57,15 +57,17 @@ instance the smoothness half of **Stacks 0DQ0** needs.
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
 
@@ -135,3 +137,4 @@ theorem OpenSubstack.isSmooth_inclusion_comp {𝒳 𝒴 : AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

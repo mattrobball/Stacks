@@ -56,21 +56,23 @@ rings.
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restricting a global function to a subset -/
 
 /-- The restriction of a global function of a scheme to a subset, that is to the inverse image of
 the structure sheaf on that subset. -/
-def Scheme.topToSubset (X : Scheme.{u}) (E : Set X) : Γ(X, ⊤) ⟶ X.sectionsRingOnSubset E :=
+def Scheme.topToSubset (X : AlgebraicGeometry.Scheme.{u}) (E : Set X) : Γ(X, ⊤) ⟶ (sectionsRingOnSubset X E) :=
   (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
         (Stacks.subsetInclusion (TopCat.of X) E)).unit.app X.toSheafedSpace.sheaf).hom.app
       (op ⊤)) ≫
@@ -81,9 +83,9 @@ def Scheme.topToSubset (X : Scheme.{u}) (E : Set X) : Γ(X, ⊤) ⟶ X.sectionsR
 
 /-- Restricting a global function to a stage of a family of opens containing a subset and then to
 the subset is the restriction of that global function to the subset. -/
-lemma Scheme.presheaf_map_stageToSubset (X : Scheme.{u}) {I : Type u} (U : I → X.Opens)
+lemma Scheme.presheaf_map_stageToSubset (X : AlgebraicGeometry.Scheme.{u}) {I : Type u} (U : I → X.Opens)
     (E : Set X) (hE : ∀ i, E ⊆ U i) (i : intersectionIndex U) (h : U i.val ≤ (⊤ : X.Opens)) :
-    X.presheaf.map (homOfLE h).op ≫ X.stageToSubset U E hE i = X.topToSubset E := by
+    X.presheaf.map (homOfLE h).op ≫ (stageToSubset X U E hE i) = (topToSubset X E) := by
   let incl := Stacks.subsetInclusion (TopCat.of X) E
   let P := ((TopCat.Sheaf.pullback CommRingCat.{u} incl).obj X.toSheafedSpace.sheaf).obj
   let η := ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} incl).unit.app
@@ -112,33 +114,33 @@ lemma Scheme.presheaf_map_stageToSubset (X : Scheme.{u}) {I : Type u} (U : I →
 /-- Pulling a global function back along a morphism, restricting it to a stage of a family of
 opens containing a subset and then restricting it to the subset is the restriction to the subset
 of the pullback of that global function. -/
-lemma Scheme.appTop_presheaf_map_stageToSubset {X Z : Scheme.{u}} (f : X ⟶ Z) {I : Type u}
+lemma Scheme.appTop_presheaf_map_stageToSubset {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) {I : Type u}
     (U : I → X.Opens) (E : Set X) (hE : ∀ i, E ⊆ U i) (i : intersectionIndex U)
     (h : U i.val ≤ (⊤ : X.Opens)) :
-    (f.appTop ≫ X.presheaf.map (homOfLE h).op) ≫ X.stageToSubset U E hE i =
-      f.appTop ≫ X.topToSubset E :=
+    (f.appTop ≫ X.presheaf.map (homOfLE h).op) ≫ (stageToSubset X U E hE i) =
+      f.appTop ≫ (topToSubset X E) :=
   (Category.assoc _ _ _).trans
-    (congrArg (f.appTop ≫ ·) (X.presheaf_map_stageToSubset U E hE i h))
+    (congrArg (f.appTop ≫ ·) ((presheaf_map_stageToSubset X U E hE i h)))
 
 /-! ### Flat base change over one quasi-compact open -/
 
 /-- Flatness of a morphism survives the restriction of its source and target to their own total
 opens. -/
-lemma flat_resLE_top {X Y : Scheme.{u}} (g : X ⟶ Y) [Flat g]
-    (e : (⊤ : X.Opens) ≤ g ⁻¹ᵁ (⊤ : Y.Opens)) : Flat (g.resLE ⊤ ⊤ e) := by
+lemma flat_resLE_top {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Flat g]
+    (e : (⊤ : X.Opens) ≤ g ⁻¹ᵁ (⊤ : Y.Opens)) : AlgebraicGeometry.Flat (g.resLE ⊤ ⊤ e) := by
   have h : g.resLE (⊤ : Y.Opens) (⊤ : X.Opens) e = X.topIso.hom ≫ g ≫ Y.topIso.inv := by
     rw [← cancel_mono Y.topIso.hom, Category.assoc, Category.assoc, Iso.inv_hom_id,
-      Category.comp_id, Scheme.topIso_hom, Scheme.topIso_hom, Scheme.Hom.resLE_comp_ι]
+      Category.comp_id, AlgebraicGeometry.Scheme.topIso_hom, AlgebraicGeometry.Scheme.topIso_hom, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   rw [h]
   infer_instance
 
 /-- The global sections of a restriction `resLE` are the sections `appLE`, transported along the
 isomorphisms identifying the global sections of an open subscheme with the sections on that
 open. -/
-lemma resLE_appTop_topIso {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens)
+lemma resLE_appTop_topIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens)
     (e : V ≤ f ⁻¹ᵁ U) :
     (f.resLE U V e).appTop ≫ V.topIso.hom = U.topIso.hom ≫ f.appLE U V e :=
-  (arrowResLEAppIso f U V e).hom.w.symm
+  (AlgebraicGeometry.arrowResLEAppIso f U V e).hom.w.symm
 
 /-- In a Cartesian square
 ```
@@ -151,8 +153,8 @@ lemma resLE_appTop_topIso {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.
 with `S` and `T` affine, `g` flat and `Y` quasi-separated, and for a quasi-compact open `U` of
 `Y`, the square of sections over `U` and over its preimage is a pushout of rings, that is
 `Γ(X, p⁻¹U) = Γ(Y, U) ⊗_{Γ(S, ⊤)} Γ(T, ⊤)`. -/
-theorem isPushout_appLE_of_flat {S T Y X : Scheme.{u}} [IsAffine S] [IsAffine T]
-    {πY : Y ⟶ S} {g : T ⟶ S} {p : X ⟶ Y} {k : X ⟶ T} (H : IsPullback p k πY g) [Flat g]
+theorem isPushout_appLE_of_flat {S T Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
+    {πY : Y ⟶ S} {g : T ⟶ S} {p : X ⟶ Y} {k : X ⟶ T} (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g]
     [QuasiSeparatedSpace Y] (U : Y.Opens) (hU : IsCompact (U : Set Y)) :
     IsPushout (πY.appTop ≫ Y.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) g.appTop
       (p.appLE U (p ⁻¹ᵁ U) le_rfl)
@@ -161,12 +163,12 @@ theorem isPushout_appLE_of_flat {S T Y X : Scheme.{u}} [IsAffine S] [IsAffine T]
   have eU : U ≤ πY ⁻¹ᵁ (⊤ : S.Opens) := le_top.trans (le_of_eq (πY.preimage_top).symm)
   have eV : p ⁻¹ᵁ U ≤ k ⁻¹ᵁ (⊤ : T.Opens) := le_top.trans (le_of_eq (k.preimage_top).symm)
   have hUY : p ⁻¹ᵁ U = p ⁻¹ᵁ U ⊓ k ⁻¹ᵁ (⊤ : T.Opens) := by
-    simp only [Scheme.Hom.preimage_top, inf_top_eq]
-  have HR := Scheme.Hom.isPullback_resLE H (US := (⊤ : S.Opens)) (UT := (⊤ : T.Opens))
+    simp only [AlgebraicGeometry.Scheme.Hom.preimage_top, inf_top_eq]
+  have HR := AlgebraicGeometry.Scheme.Hom.isPullback_resLE H (US := (⊤ : S.Opens)) (UT := (⊤ : T.Opens))
     (UX := U) eT eU hUY
-  have : IsAffine (⊤ : S.Opens).toScheme := isAffineOpen_top S
-  have : IsAffine (⊤ : T.Opens).toScheme := isAffineOpen_top T
-  have : Flat (g.resLE (⊤ : S.Opens) (⊤ : T.Opens) eT) := flat_resLE_top g eT
+  have : AlgebraicGeometry.IsAffine (⊤ : S.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top S
+  have : AlgebraicGeometry.IsAffine (⊤ : T.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top T
+  have : AlgebraicGeometry.Flat (g.resLE (⊤ : S.Opens) (⊤ : T.Opens) eT) := flat_resLE_top g eT
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   have : QuasiSeparatedSpace U.toScheme := QuasiSeparatedSpace.of_isOpenEmbedding U.isOpenEmbedding
   refine (isPushout_appTop_of_flat HR).of_iso (⊤ : S.Opens).topIso U.topIso
@@ -179,7 +181,7 @@ theorem isPushout_appLE_of_flat {S T Y X : Scheme.{u}} [IsAffine S] [IsAffine T]
 
 /-- The functor from the reverse-inclusion index category of a family of opens to that of the
 family of its preimages under a morphism, sending each member to its preimage. -/
-def preimageIntersectionIndex {X Y : Scheme.{u}} (p : X ⟶ Y) {I : Type u} (V : I → Y.Opens) :
+def preimageIntersectionIndex {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) {I : Type u} (V : I → Y.Opens) :
     intersectionIndex V ⥤ intersectionIndex (fun i ↦ p ⁻¹ᵁ V i) where
   obj i := ⟨i.val⟩
   map {i j} f := homOfLE (show p ⁻¹ᵁ V j.val ≤ p ⁻¹ᵁ V i.val from p.preimage_mono f.le)
@@ -188,7 +190,7 @@ def preimageIntersectionIndex {X Y : Scheme.{u}} (p : X ⟶ Y) {I : Type u} (V :
 
 /-- For a nonempty family of opens directed under reverse inclusion, the functor from its index
 category to that of the family of its preimages is final. -/
-lemma final_preimageIntersectionIndex {X Y : Scheme.{u}} (p : X ⟶ Y) {I : Type u} [Nonempty I]
+lemma final_preimageIntersectionIndex {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) {I : Type u} [Nonempty I]
     (V : I → Y.Opens) (hdir : ∀ i j, ∃ l, (V l : Set Y) ⊆ V i ∩ V j) :
     (preimageIntersectionIndex p V).Final := by
   have : IsFiltered (intersectionIndex V) := filtered_intersectionIndex V hdir
@@ -210,28 +212,28 @@ with `Y` quasi-separated and `g` flat, if `E` is the intersection of a nonempty 
 quasi-compact opens of `Y` which is directed under reverse inclusion, then the functions on
 `p⁻¹E` are the base change of the functions on `E` along `Γ(Spec A, ⊤) ⟶ Γ(Spec R, ⊤)`. -/
 theorem isPushout_sectionsRingOnSubset_of_flat_of_directed {A R : CommRingCat.{u}}
-    {Y X : Scheme.{u}} {πY : Y ⟶ Spec A} {g : Spec R ⟶ Spec A} {p : X ⟶ Y} {k : X ⟶ Spec R}
-    (H : IsPullback p k πY g) [Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
+    {Y X : AlgebraicGeometry.Scheme.{u}} {πY : Y ⟶ AlgebraicGeometry.Spec A} {g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec A} {p : X ⟶ Y} {k : X ⟶ AlgebraicGeometry.Spec R}
+    (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
     (V : I → Y.Opens) (hV : ∀ i, IsCompact (V i : Set Y))
     (hdir : ∀ i j, ∃ l, (V l : Set Y) ⊆ V i ∩ V j)
     (E : Set Y) (hE : E = ⋂ i, (V i : Set Y)) :
-    ∃ w : Y.sectionsRingOnSubset E ⟶ X.sectionsRingOnSubset (p.base ⁻¹' E),
-      IsPushout (πY.appTop ≫ Y.topToSubset E) g.appTop w
-          (k.appTop ≫ X.topToSubset (p.base ⁻¹' E)) ∧
+    ∃ w : (AlgebraicGeometry.Scheme.sectionsRingOnSubset Y E) ⟶ (AlgebraicGeometry.Scheme.sectionsRingOnSubset X (p.base ⁻¹' E)),
+      IsPushout (πY.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset Y E)) g.appTop w
+          (k.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset X (p.base ⁻¹' E))) ∧
         ∀ i : I,
-          Y.stageToSubset V E (fun j ↦ hE ▸ Set.iInter_subset _ j) ⟨i⟩ ≫ w =
+          (AlgebraicGeometry.Scheme.stageToSubset Y V E (fun j ↦ hE ▸ Set.iInter_subset _ j) ⟨i⟩) ≫ w =
             p.appLE (V i) (p ⁻¹ᵁ V i) le_rfl ≫
-              X.stageToSubset (fun j ↦ p ⁻¹ᵁ V j) (p.base ⁻¹' E)
-                (fun j ↦ hE ▸ Set.preimage_mono (Set.iInter_subset _ j)) ⟨i⟩ := by
+              (AlgebraicGeometry.Scheme.stageToSubset X (fun j ↦ p ⁻¹ᵁ V j) (p.base ⁻¹' E)
+                (fun j ↦ hE ▸ Set.preimage_mono (Set.iInter_subset _ j)) ⟨i⟩) := by
   classical
   have hEY : ∀ j, E ⊆ (V j : Set Y) := fun j ↦ hE ▸ Set.iInter_subset _ j
   have hEX : ∀ j, p.base ⁻¹' E ⊆ ((p ⁻¹ᵁ V j : X.Opens) : Set X) :=
     fun j ↦ hE ▸ Set.preimage_mono (Set.iInter_subset _ j)
-  have : IsAffineHom p :=
+  have : AlgebraicGeometry.IsAffineHom p :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip inferInstance
-  have : QuasiSeparatedSpace X := (quasiSeparated_iff_quasiSeparatedSpace p).mp inferInstance
+  have : QuasiSeparatedSpace X := (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace p).mp inferInstance
   have hVX : ∀ i, IsCompact ((p ⁻¹ᵁ V i : X.Opens) : Set X) := fun i ↦
-    QuasiCompact.isCompact_preimage (f := p) _ (V i).isOpen (hV i)
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := p) _ (V i).isOpen (hV i)
   have hdirX : ∀ i j, ∃ l, ((p ⁻¹ᵁ V l : X.Opens) : Set X) ⊆
       ((p ⁻¹ᵁ V i : X.Opens) : Set X) ∩ ((p ⁻¹ᵁ V j : X.Opens) : Set X) :=
     fun i j ↦ (hdir i j).imp fun _ hl _ hx ↦ hl hx
@@ -250,17 +252,17 @@ theorem isPushout_sectionsRingOnSubset_of_flat_of_directed {A R : CommRingCat.{u
   let cX : Cocone DX := (colimit.cocone DX).extend eX.hom
   have hcX : IsColimit cX := (colimit.isColimit DX).extendIso eX.hom
   have hc₂ : IsColimit (cX.whisker F) := (Functor.Final.isColimitWhiskerEquiv F cX).symm hcX
-  let α : ∀ j : intersectionIndex V, Γ(Spec A, ⊤) ⟶ DY.obj j := fun j ↦
+  let α : ∀ j : intersectionIndex V, Γ(AlgebraicGeometry.Spec A, ⊤) ⟶ DY.obj j := fun j ↦
     πY.appTop ≫ Y.presheaf.map (homOfLE (le_top : V j.val ≤ ⊤)).op
-  let β : ∀ j : intersectionIndex V, Γ(Spec R, ⊤) ⟶ (F ⋙ DX).obj j := fun j ↦
+  let β : ∀ j : intersectionIndex V, Γ(AlgebraicGeometry.Spec R, ⊤) ⟶ (F ⋙ DX).obj j := fun j ↦
     k.appTop ≫ X.presheaf.map (homOfLE (le_top : p ⁻¹ᵁ V j.val ≤ ⊤)).op
   let τ : ∀ j : intersectionIndex V, DY.obj j ⟶ (F ⋙ DX).obj j := fun j ↦
     p.appLE (V j.val) (p ⁻¹ᵁ V j.val) le_rfl
   have hβ : ∀ {i j : intersectionIndex V} (f : i ⟶ j), β i ≫ (F ⋙ DX).map f = β j :=
-    fun _ ↦ Scheme.Hom.appLE_map k _ _
+    fun _ ↦ AlgebraicGeometry.Scheme.Hom.appLE_map k _ _
   have hτ : ∀ {i j : intersectionIndex V} (f : i ⟶ j),
       τ i ≫ (F ⋙ DX).map f = DY.map f ≫ τ j :=
-    fun _ ↦ (Scheme.Hom.appLE_map p _ _).trans (Scheme.Hom.map_appLE p _ _).symm
+    fun _ ↦ (AlgebraicGeometry.Scheme.Hom.appLE_map p _ _).trans (AlgebraicGeometry.Scheme.Hom.map_appLE p _ _).symm
   let c₂ := cX.whisker F
   have hnat₂ : ∀ {i j : intersectionIndex V} (f : i ⟶ j),
       DY.map f ≫ τ j ≫ c₂.ι.app j = τ i ≫ c₂.ι.app i := by
@@ -277,20 +279,20 @@ theorem isPushout_sectionsRingOnSubset_of_flat_of_directed {A R : CommRingCat.{u
           naturality := fun i j f ↦ (hnat₂ f).trans (Category.comp_id _).symm } }
   let w := hcY.desc cocW
   have hw : ∀ j, cY.ι.app j ≫ w = τ j ≫ c₂.ι.app j := fun j ↦ hcY.fac _ j
-  have hcYι : ∀ j, cY.ι.app j = Y.stageToSubset V E hEY j := fun j ↦ heY j
+  have hcYι : ∀ j, cY.ι.app j = (AlgebraicGeometry.Scheme.stageToSubset Y V E hEY j) := fun j ↦ heY j
   have hcXι : ∀ j : intersectionIndex V, c₂.ι.app j =
-      X.stageToSubset (fun i ↦ p ⁻¹ᵁ V i) (p.base ⁻¹' E) hEX ⟨j.val⟩ := fun j ↦ heX ⟨j.val⟩
+      (AlgebraicGeometry.Scheme.stageToSubset X (fun i ↦ p ⁻¹ᵁ V i) (p.base ⁻¹' E) hEX ⟨j.val⟩) := fun j ↦ heX ⟨j.val⟩
   refine ⟨w, ?_, fun i ↦ ((congrArg (· ≫ w) (hcYι ⟨i⟩)).symm.trans (hw ⟨i⟩)).trans
     (congrArg (τ ⟨i⟩ ≫ ·) (hcXι ⟨i⟩))⟩
-  refine IsPushout.of_colimit_of_isPushout g.appTop α β τ ?_ hβ hτ ?_ hcY hc₂ ?_ ?_ hw
-  · exact fun _ ↦ Scheme.Hom.appLE_map πY _ _
+  refine CategoryTheory.IsPushout.of_colimit_of_isPushout g.appTop α β τ ?_ hβ hτ ?_ hcY hc₂ ?_ ?_ hw
+  · exact fun _ ↦ AlgebraicGeometry.Scheme.Hom.appLE_map πY _ _
   · exact fun j ↦ isPushout_appLE_of_flat H (V j.val) (hV j.val)
   · intro j
     exact (congrArg (α j ≫ ·) (hcYι j)).trans
-      (Y.appTop_presheaf_map_stageToSubset πY V E hEY j le_top)
+      ((AlgebraicGeometry.Scheme.appTop_presheaf_map_stageToSubset (X := Y) πY V E hEY j le_top))
   · intro j
     exact (congrArg (β j ≫ ·) (hcXι j)).trans
-      (X.appTop_presheaf_map_stageToSubset k (fun i ↦ p ⁻¹ᵁ V i) (p.base ⁻¹' E) hEX ⟨j.val⟩ le_top)
+      ((AlgebraicGeometry.Scheme.appTop_presheaf_map_stageToSubset (X := X) k (fun i ↦ p ⁻¹ᵁ V i) (p.base ⁻¹' E) hEX ⟨j.val⟩ le_top))
 
 /-- Let
 ```
@@ -312,19 +314,19 @@ The comparison morphism `Γ(E, 𝒪_Y|_E) ⟶ Γ(p⁻¹E, 𝒪_X|_{p⁻¹E})` is
 characterized by the second conjunct: it agrees with the restriction along `p` on each member of
 the given family. -/
 @[stacks 0APJ]
-theorem isPushout_sectionsRingOnSubset_of_flat {A R : CommRingCat.{u}} {Y X : Scheme.{u}}
-    {πY : Y ⟶ Spec A} {g : Spec R ⟶ Spec A} {p : X ⟶ Y} {k : X ⟶ Spec R}
-    (H : IsPullback p k πY g) [Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
+theorem isPushout_sectionsRingOnSubset_of_flat {A R : CommRingCat.{u}} {Y X : AlgebraicGeometry.Scheme.{u}}
+    {πY : Y ⟶ AlgebraicGeometry.Spec A} {g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec A} {p : X ⟶ Y} {k : X ⟶ AlgebraicGeometry.Spec R}
+    (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
     (V : I → Y.Opens) (hV : ∀ i, IsCompact (V i : Set Y))
     (E : Set Y) (hE : E = ⋂ i, (V i : Set Y)) :
-    ∃ w : Y.sectionsRingOnSubset E ⟶ X.sectionsRingOnSubset (p.base ⁻¹' E),
-      IsPushout (πY.appTop ≫ Y.topToSubset E) g.appTop w
-          (k.appTop ≫ X.topToSubset (p.base ⁻¹' E)) ∧
+    ∃ w : (AlgebraicGeometry.Scheme.sectionsRingOnSubset Y E) ⟶ (AlgebraicGeometry.Scheme.sectionsRingOnSubset X (p.base ⁻¹' E)),
+      IsPushout (πY.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset Y E)) g.appTop w
+          (k.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset X (p.base ⁻¹' E))) ∧
         ∀ i : I,
-          Y.stageToSubset V E (fun j ↦ hE ▸ Set.iInter_subset _ j) ⟨i⟩ ≫ w =
+          (AlgebraicGeometry.Scheme.stageToSubset Y V E (fun j ↦ hE ▸ Set.iInter_subset _ j) ⟨i⟩) ≫ w =
             p.appLE (V i) (p ⁻¹ᵁ V i) le_rfl ≫
-              X.stageToSubset (fun j ↦ p ⁻¹ᵁ V j) (p.base ⁻¹' E)
-                (fun j ↦ hE ▸ Set.preimage_mono (Set.iInter_subset _ j)) ⟨i⟩ := by
+              (AlgebraicGeometry.Scheme.stageToSubset X (fun j ↦ p ⁻¹ᵁ V j) (p.base ⁻¹' E)
+                (fun j ↦ hE ▸ Set.preimage_mono (Set.iInter_subset _ j)) ⟨i⟩) := by
   classical
   have hEY : ∀ j, E ⊆ (V j : Set Y) := fun j ↦ hE ▸ Set.iInter_subset _ j
   let J : Type u := { U : Y.Opens // IsCompact (U : Set Y) ∧ E ⊆ (U : Set Y) }
@@ -347,3 +349,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -30,6 +30,7 @@ Let `f : X ⟶ Y` be a proper morphism of Noetherian algebraic spaces, `L` in `D
 * [Stacks Project, Tag 0GG5](https://stacks.math.columbia.edu/tag/0GG5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance]
@@ -48,16 +49,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
 
 /-- **`Rf_*` carries `D^-_Coh(𝒪_X)` into `D^-_Coh(𝒪_Y)`** for a proper morphism `f` to a
 Noetherian algebraic space: the cohomology of `Rf_*E` in degree `i` is that of `Rf_*τ_{≥ m}E`
@@ -141,3 +143,4 @@ theorem isIso_smallEtalePushforwardTrace_of_isProper (hf : IsProper B S hS f.hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

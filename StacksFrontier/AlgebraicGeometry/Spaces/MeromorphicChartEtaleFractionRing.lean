@@ -42,19 +42,21 @@ which is **unchanged by refining the chart**.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] nonempty_top_chartScheme
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Restriction along a morphism of charts commutes with the canonical map `𝒪_X ⟶ 𝒦_X`. -/
@@ -79,7 +81,7 @@ Stacks 05VP (`AlgebraicGeometry.Space.functionFieldToEtaleFractionRing`). -/
 def chartMeromorphicToEtaleFractionRing {x : GeometricPoint B S hS X.obj}
     (V : SmallEtaleNeighborhood x)
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
-    (hV : IsAffine (chartScheme V.chart)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V.chart)) :
     (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op V.chart) →+*
       FractionRing (etaleLocalRing B S hS X.obj x : Type (u + 1)) :=
   (functionFieldToEtaleFractionRing B S hS X.obj X.property V).comp
@@ -90,7 +92,7 @@ the canonical map of Stacks 05VP and then into its fractions. -/
 theorem chartMeromorphicToEtaleFractionRing_algebraMap {x : GeometricPoint B S hS X.obj}
     (V : SmallEtaleNeighborhood x)
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
-    (hV : IsAffine (chartScheme V.chart))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V.chart))
     (a : (structurePresheaf B S hS X.obj).obj (op V.chart)) :
     chartMeromorphicToEtaleFractionRing B S hS X hwa hfin V hV
         (algebraMap ((structurePresheaf B S hS X.obj).obj (op V.chart))
@@ -119,8 +121,8 @@ theorem chartMeromorphicToEtaleFractionRing_restrict {x : GeometricPoint B S hS 
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
     [AlgebraicGeometry.IsIntegral (chartScheme
       (targetNeighborhood B S hS V W ((SmallEtale.toOver B S hS X.obj).map k) hcomm).chart)]
-    (hV : IsAffine (chartScheme V.chart))
-    (hW : IsAffine (chartScheme
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V.chart))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme
       (targetNeighborhood B S hS V W ((SmallEtale.toOver B S hS X.obj).map k) hcomm).chart))
     (m : (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op W)) :
     chartMeromorphicToEtaleFractionRing B S hS X hwa hfin V hV
@@ -143,9 +145,10 @@ theorem chartMeromorphicToEtaleFractionRing_restrict {x : GeometricPoint B S hS 
       (chartLocalRingToEtaleLocalRing_comp_stalkMap B S hS X.obj X.property V W
         ((SmallEtale.toOver B S hS X.obj).map k) hcomm) _)
     exact congrArg (chartLocalRingToEtaleLocalRing B S hS X.obj X.property V)
-      (Scheme.Hom.germ_stalkMap_apply _ ⊤ (chartPoint B S hS X.obj V) trivial a).symm
+      (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply _ ⊤ (chartPoint B S hS X.obj V) trivial a).symm
   exact RingHom.congr_fun key m
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

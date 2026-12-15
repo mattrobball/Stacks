@@ -28,9 +28,11 @@ and `n`, there is `c ∈ A` with `a - c ∈ Iⁿ · Â`, so for an `A`-linear `f
   the `Â`-action when the target is `I`-adically separated.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type*} [CommRing A] {I : Ideal A}
 
@@ -116,3 +118,4 @@ end
 end AdicCompletion
 
 end
+end Stacks

@@ -157,8 +157,8 @@ its symmetric counterpart needs commutators, for which the polarization step of
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
-open Stacks.PullbackTensorCoherence SheafOfModules.GradedAlgebra
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
+open Stacks.PullbackTensorCoherence _root_.Stacks.SheafOfModules.GradedAlgebra
 
 open scoped TensorProduct
 
@@ -540,7 +540,7 @@ spelling — is not found for a morphism whose type is written at the first. The
 what lets `⊗ₘ` be applied to the comparison. -/
 noncomputable def comparisonHom (n : ℤ) :
     (pullbackFunctor f).obj (A.piece n) ⟶ B.piece n :=
-  pullbackComparison f hA hκ n
+  Stacks.SheafOfModules.GradedAlgebra.pullbackComparison f hA hκ n
 
 /-- Equal morphisms of sheaves of modules agree on every local section. -/
 private theorem congr_val_app {P Q : SheafOfModules.{u} (structureRingSheaf X)} {φ ψ : P ⟶ Q}
@@ -768,7 +768,7 @@ theorem isIso_comparisonHom (n : ℤ) : IsIso (comparisonHom f A hA hκ n) :=
 include hB in
 /-- **The comparison morphism of `SheafOfModules.GradedAlgebra.pullbackComparison` is an
 isomorphism in every degree.** -/
-theorem isIso_pullbackComparison (n : ℤ) : IsIso (pullbackComparison f hA hκ n) :=
+theorem isIso_pullbackComparison (n : ℤ) : IsIso (Stacks.SheafOfModules.GradedAlgebra.pullbackComparison f hA hκ n) :=
   isIso_comparisonHom f A hA hκ hB n
 
 include hB in

@@ -93,16 +93,18 @@ Proposition 03DX(2) are available.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w v' w' v'' w'' v₁ w₁ v₂ w₂
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- **The sections over `y` are the base change of the sections over `x`, over any rings
 identified with the rings of global functions.**  For a quasi-coherent module `M` on the fppf
@@ -118,7 +120,7 @@ regular functions on an étale chart, identified with the global functions of th
 object of `𝒳` only up to the canonical isomorphism. -/
 theorem bijective_liftBaseChange_of_eq_restriction_of_ringEquiv
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {x y : 𝒳} (n : y ⟶ x)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x y : 𝒳} (n : y ⟶ x)
     (hx : IsAffineOver B S hS (p.obj x)) (hy : IsAffineOver B S hS (p.obj y))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [iAx : Module A (M.val.obj (op x))] [iAy : Module A (M.val.obj (op y))]
@@ -142,8 +144,9 @@ theorem bijective_liftBaseChange_of_eq_restriction_of_ringEquiv
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of the structure sheaf of `(Sch/S)_{fppf}` along an identification of two objects,
 followed by restriction along the inverse identification, is the identity. -/
@@ -187,9 +190,9 @@ section Chart
 
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v} [Category.{w} 𝒰]
   {𝒳 : Type v''} [Category.{w''} 𝒳] (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (eU : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (eU : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
 
 /-- **The identification of structure sheaves of equation 075K is an isomorphism on each chart.**
 The homomorphism `AlgebraicGeometry.Space.etaleChartStructureHom` is, on sections over an étale
@@ -228,11 +231,11 @@ variable {U₁ U₂ : AlgebraicSpaces B S hS}
   {𝒰₁ : Type v₁} [Category.{w₁} 𝒰₁] {𝒰₂ : Type v₂} [Category.{w₂} 𝒰₂]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p₁ : 𝒰₁ ⥤ BigFppfOver B S hS) (p₂ : 𝒰₂ ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp₁ : p₁.IsFiberedInGroupoids) (hp₂ : p₂.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (e₁ : StacksRepresentableCFG.EquivalenceOver p₁ (presheafOfCategories (U₁.obj ⋙ typeToCat)).p)
-  (e₂ : StacksRepresentableCFG.EquivalenceOver p₂ (presheafOfCategories (U₂.obj ⋙ typeToCat)).p)
-  (f₁ : 𝒰₁ ⥤ 𝒳) (f₂ : 𝒰₂ ⥤ 𝒳) (hf₁ : p₁.IsFibredOneMorphism r f₁)
-  (hf₂ : p₂.IsFibredOneMorphism r f₂)
+  (hp₁ : (CategoryTheory.Functor.IsFiberedInGroupoids p₁)) (hp₂ : (CategoryTheory.Functor.IsFiberedInGroupoids p₂)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (e₁ : StacksRepresentableCFG.EquivalenceOver p₁ (CategoryTheory.presheafOfCategories (U₁.obj ⋙ typeToCat)).p)
+  (e₂ : StacksRepresentableCFG.EquivalenceOver p₂ (CategoryTheory.presheafOfCategories (U₂.obj ⋙ typeToCat)).p)
+  (f₁ : 𝒰₁ ⥤ 𝒳) (f₂ : 𝒰₂ ⥤ 𝒳) (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism p₁ r f₁))
+  (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism p₂ r f₂))
 
 /-- **Restriction along a morphism of `𝒳` lying over a morphism of charts is pullback of regular
 functions, read through the identifications of equation 075K.**  If `n : f₁(u W₁) ⟶ f₂(u W₂)`
@@ -281,9 +284,9 @@ compatibility of those identifications with `n` is
 `AlgebraicGeometry.Space.structureSheaf_map_of_isHomLift`. -/
 theorem bijective_liftBaseChange_etaleRestriction_of_isHomLift
     (ℱ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS r hr .fppf))
-    (hℱ : ℱ.IsQuasicoherentOnSite) {W₁ : SmallEtale B S hS U₁.obj} {W₂ : SmallEtale B S hS U₂.obj}
-    (hW₁ : IsAffine ((SmallEtale.toOver B S hS U₁.obj ⋙ BigFppfOver.toScheme B S hS).obj W₁))
-    (hW₂ : IsAffine ((SmallEtale.toOver B S hS U₂.obj ⋙ BigFppfOver.toScheme B S hS).obj W₂))
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) {W₁ : SmallEtale B S hS U₁.obj} {W₂ : SmallEtale B S hS U₂.obj}
+    (hW₁ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U₁.obj ⋙ BigFppfOver.toScheme B S hS).obj W₁))
+    (hW₂ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U₂.obj ⋙ BigFppfOver.toScheme B S hS).obj W₂))
     (t : (SmallEtale.toOver B S hS U₁.obj).obj W₁ ⟶ (SmallEtale.toOver B S hS U₂.obj).obj W₂)
     (n : (etaleChartToFibred B S hS p₁ e₁ f₁).obj W₁ ⟶
       (etaleChartToFibred B S hS p₂ e₂ f₂).obj W₂) [r.IsHomLift t n]
@@ -354,9 +357,9 @@ section Restriction
 
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v} [Category.{w} 𝒰]
   {𝒳 : Type v''} [Category.{w''} 𝒳] (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (eU : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (eU : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
 
 /-- **The restriction to `U_étale` of the inverse image of a quasi-coherent module is cartesian on
 affine charts.**  For a quasi-coherent module `ℱ` on the fppf site of `𝒳`, read on the inherited
@@ -369,14 +372,14 @@ between those images lies over the morphism of charts; so this is
 `AlgebraicGeometry.Space.bijective_liftBaseChange_etaleRestriction_of_isHomLift`. -/
 theorem isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage_of_fppf
     (ℱ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS r hr .fppf))
-    (hℱ : ℱ.IsQuasicoherentOnSite) :
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) :
     IsCartesianOnAffineCharts (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
       ((Stacks.Sites.CoarserTopology.modulePushforward
         (BigFppfOver.associatedTopology_le_fppf B S hS r .etale) _).obj ℱ)) := by
   intro W₂ W₁ hW₂ hW₁ j
   have : r.IsHomLift ((SmallEtale.toOver B S hS U.obj).map j)
       ((etaleChartToFibred B S hS p eU f).map j) :=
-    Functor.isHomLift_map_of_comp_eq (etaleChartToFibred_comp B S hS p r eU f hf) _ j
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (etaleChartToFibred_comp B S hS p r eU f hf) _ j
   let := chartAlgebra (hF := U.property) j
   let := chartSectionsModule (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
       ((Stacks.Sites.CoarserTopology.modulePushforward
@@ -406,10 +409,10 @@ and a module cartesian on affine charts is quasi-coherent by Descent, Propositio
 (`AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts`). -/
 theorem isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_fppf
     (ℱ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS r hr .fppf))
-    (hℱ : ℱ.IsQuasicoherentOnSite) :
-    (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) :
+    (SheafOfModules.IsQuasicoherentOnSite (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf
       ((Stacks.Sites.CoarserTopology.modulePushforward
-        (BigFppfOver.associatedTopology_le_fppf B S hS r .etale) _).obj ℱ)).IsQuasicoherentOnSite :=
+        (BigFppfOver.associatedTopology_le_fppf B S hS r .etale) _).obj ℱ))) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_etaleRestrictedModuleInverseImage_of_fppf B S hS p r hp hr eU f hf
       ℱ hℱ)
@@ -422,17 +425,17 @@ variable {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hf : p.IsFibredOneMorphism r f) (hg : q.IsFibredOneMorphism r g)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
   (hab : ∀ Z : CostructuredArrow yoneda U.obj,
     q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj Z))))
@@ -490,9 +493,9 @@ two identifications `c_φ` is the identity of the base change, by
 `AlgebraicGeometry.Space.comparisonAlgebraicSpacesModules_app_chartSection`. -/
 theorem bijective_comparisonAlgebraicSpacesModules_app_of_fppf
     (ℱ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS r hr .fppf))
-    (hℱ : ℱ.IsQuasicoherentOnSite) (d : ChartDiagram B S hS U.obj V.obj aSpace.hom)
-    (hdU : IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hdV : IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ)) (d : ChartDiagram B S hS U.obj V.obj aSpace.hom)
+    (hdU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hdV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective
       ((comparisonAlgebraicSpacesModules B S hS p q r hp hq eU eV a f g hf hg φ aSpace ha hr hφ
         hab ((Stacks.Sites.CoarserTopology.modulePushforward
@@ -504,7 +507,7 @@ theorem bijective_comparisonAlgebraicSpacesModules_app_of_fppf
   let F := etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱe
   let c := comparisonAlgebraicSpacesModules B S hS p q r hp hq eU eV a f g hf hg φ aSpace ha hr
     hφ hab ℱe
-  have hG : G.IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite G) :=
     isQuasicoherentOnSite_etaleRestrictedModuleInverseImage_of_fppf B S hS q r hq hr eV g hg ℱ hℱ
   let := chartDiagramAlgebra B S hS aSpace d
   have h1 := bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS aSpace G hG d
@@ -578,3 +581,4 @@ end Triangle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,7 +79,7 @@ object is carried to a zero object across it. (The underlying functors agree on 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 

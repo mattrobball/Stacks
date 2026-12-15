@@ -47,9 +47,10 @@ with `α` is bijective on morphisms into objects in degrees `≥ m + 1`
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -216,24 +217,25 @@ theorem exists_perfect_shiftedHomEquiv_of_isPseudoCoherentFrom_of_ringEquiv
   let Θ : ∀ (N : ModuleCat.{u} A) (n : ℤ),
       ShiftedHom LA ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N) n ≃+
         ShiftedHom L ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (G.obj N)) n :=
-    fun N n => ShiftedHom.conjMapAddEquiv G.mapDerivedCategory hG ε (σ N) n
+    fun N n => CategoryTheory.ShiftedHom.conjMapAddEquiv G.mapDerivedCategory hG ε (σ N) n
   refine ⟨K, hK, fun N => (Ψ₁ N).trans (Θ N 1), fun N => (Ψ₂ N).trans (Θ N 2), ?_, ?_, ?_⟩
   · intro N N' g c
     simp only [AddEquiv.trans_apply]
     rw [h₁ g c]
-    exact ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
+    exact CategoryTheory.ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
       ((G.mapDerivedCategorySingleFunctor 0).hom.naturality g) 1 _
   · intro N N' g c
     simp only [AddEquiv.trans_apply]
     rw [h₂ g c]
-    exact ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
+    exact CategoryTheory.ShiftedHom.conjMapAddEquiv_comp_mk₀ _ _ _ _ _ _ _
       ((G.mapDerivedCategorySingleFunctor 0).hom.naturality g) 2 _
   · intro Sq hSq c
     simp only [AddEquiv.trans_apply]
     rw [hδ hSq c]
-    exact ShiftedHom.conj_map_comp G.mapDerivedCategory ε (σ Sq.X₃) (σ Sq.X₁) _ hSq.singleδ _
+    exact CategoryTheory.ShiftedHom.conj_map_comp G.mapDerivedCategory ε (σ Sq.X₃) (σ Sq.X₁) _ hSq.singleδ _
       (hSq.mapShiftedHom_singleδ G) _
 
 end Deformation.Artin
 
 end
+end Stacks

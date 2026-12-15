@@ -25,21 +25,23 @@ which natural isomorphism of Lemma 03VK is used.
   `#ker T₀(v) = #ker (v_{π₁(X_k̄)} : M_{π₁(X_k̄)} → M'_{π₁(X_k̄)})`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Iso
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+  [AlgebraicGeometry.GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
 
 /-- **`T₀(ρ) ≅ H²_c(X_k̄, ℱ_ρ)`** for the homological δ-functor
@@ -83,8 +85,8 @@ theorem compactSupportRepresentationHomologyZeroIso_hom_naturality
         ((2 : ℕ) : ℤ)).map (galoisCompactSupportCohomologyMap Λ f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
             ((representationSheaf B X x Λ).map v))) =
-      ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          ((2 : ℕ) : ℤ)).map ((compactSupportRepresentationSheaf B X x Λ f j kbar).map v) ≫
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          ((2 : ℕ) : ℤ))).map ((compactSupportRepresentationSheaf B X x Λ f j kbar).map v) ≫
         (galoisCompactSupportSmoothModelIso f j kbar Λ ((representationSheaf B X x Λ).obj M')
           ((2 : ℕ) : ℤ)).inv := by
     refine (Iso.inv_comp_eq _).2 ?_
@@ -97,8 +99,8 @@ end Iso
 
 section Coinvariants
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
@@ -159,3 +161,4 @@ end Coinvariants
 end AlgebraicGeometry
 
 end
+end Stacks

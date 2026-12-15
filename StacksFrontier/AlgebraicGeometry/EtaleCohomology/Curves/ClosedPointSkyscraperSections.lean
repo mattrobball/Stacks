@@ -41,7 +41,7 @@ def integerSkyscraperSectionsIsoLocallyConstantMaps (X : Scheme.{u}) (x : X) (U 
       AddCommGrpCat.of (LocallyConstant
         ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj U).left
         (ULift.{max (u + 1) v} ℤ)) :=
-  smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v}
+  AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v}
     (Spec (X.residueField x)) (ULift.{max (u + 1) v} ℤ)
     ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj U)
 

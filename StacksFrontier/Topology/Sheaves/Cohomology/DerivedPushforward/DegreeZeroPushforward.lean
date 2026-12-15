@@ -26,7 +26,7 @@ degree-zero cohomology, `f_*` being left exact.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -35,7 +35,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- For an adjunction `L ⊣ R` with unit `η`, an isomorphism `s : A ≅ A'` and a factorisation
 `η_{A'} ≫ R(c) = w` with `c` invertible, `η_A ≫ R(ν) = s ≫ w ≫ R(c⁻¹ ≫ L(s⁻¹) ≫ ν)`. -/
-theorem _root_.CategoryTheory.Adjunction.unit_app_comp_map_eq_of_iso {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.unit_app_comp_map_eq_of_iso {C D : Type*} [Category C]
     [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {A A' : C} (s : A ≅ A') {P : D}
     (c : L.obj A' ⟶ P) [IsIso c] {w : A' ⟶ R.obj P} (hw : adj.unit.app A' ≫ R.map c = w)
     {B : D} (ν : L.obj A ⟶ B) :
@@ -77,7 +77,7 @@ theorem isIso_homology_derivedPushforwardUnit_app_single
 /-- **Degree-zero cohomology of a map of complexes concentrated in degree zero.** For complexes
 whose terms vanish outside degree `0`, the map induced on degree-zero cohomology is invertible
 exactly when the degree-zero component is. -/
-theorem _root_.HomologicalComplex.isIso_homologyMap_zero_iff {C : Type*} [Category C]
+theorem _root_.Stacks.HomologicalComplex.isIso_homologyMap_zero_iff {C : Type*} [Category C]
     [Abelian C] {K L : CochainComplex C ℤ} (φ : K ⟶ L)
     (hK : ∀ n : ℤ, n ≠ 0 → Limits.IsZero (K.X n)) (hL : ∀ n : ℤ, n ≠ 0 → Limits.IsZero (L.X n)) :
     IsIso (HomologicalComplex.homologyMap φ 0) ↔ IsIso (φ.f 0) := by
@@ -101,7 +101,7 @@ theorem isIso_homology_Qh_map_unit_app_single_iff (P : SheafOfModules.{u} (struc
       IsIso ((modulePullbackPushforwardAdjunction f).unit.app
         P) := by
   let K := (CochainComplex.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0).obj P
-  let φ := (Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction f)
+  let φ := (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction f)
     (ComplexShape.up ℤ)).unit.app K
   have heq : DerivedCategory.Qh.map ((homotopyPullbackPushforwardAdjunction f).unit.app
       ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0).obj P)) =

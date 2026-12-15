@@ -27,6 +27,7 @@ For an étale presentation `R[x_1, …, x_n]/(P_1, …, P_n)` over a local ring,
 * `eq_of_sub_mem_maximalIdeal_of_etale_map`: the congruence statement after base change.
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- needed: the `rw`s in `span_range_sub_le_maximalIdeal_smul` match only when defeq unfolds
@@ -315,3 +316,4 @@ theorem eq_of_sub_mem_maximalIdeal_of_etale_map
     hcong
 
 end
+end Stacks

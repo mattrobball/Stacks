@@ -110,7 +110,7 @@ universe v u v' u' w
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
-  Stacks.SheafOfModules.Tensor.sheafTensor PresheafOfModules.tensorBifunctor
+  Stacks.SheafOfModules.Tensor.sheafTensor Stacks.PresheafOfModules.tensorBifunctor
 
 namespace Stacks.SheafOfModules.TensorSheafification
 
@@ -154,7 +154,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J
 
 /-- The unit of the sealed sheafification, with the plain forgetful functor as right adjoint, is
 locally injective. -/
-private theorem isLocallyInjective_sheafificationForgetAdjunction_unit_app
+private theorem _root_.Stacks.isLocallyInjective_sheafificationForgetAdjunction_unit_app
     (P : PresheafOfModules.{w} (ringSheaf R).obj) :
     PresheafOfModules.IsLocallyInjective J ((sheafificationForgetAdjunction R).unit.app P) := by
   rw [sheafificationForgetAdjunction_unit_app, PresheafOfModules.IsLocallyInjective,
@@ -163,7 +163,7 @@ private theorem isLocallyInjective_sheafificationForgetAdjunction_unit_app
 
 /-- The unit of the sealed sheafification, with the plain forgetful functor as right adjoint, is
 locally surjective. -/
-private theorem isLocallySurjective_sheafificationForgetAdjunction_unit_app
+private theorem _root_.Stacks.isLocallySurjective_sheafificationForgetAdjunction_unit_app
     (P : PresheafOfModules.{w} (ringSheaf R).obj) :
     PresheafOfModules.IsLocallySurjective J ((sheafificationForgetAdjunction R).unit.app P) := by
   rw [sheafificationForgetAdjunction_unit_app, PresheafOfModules.IsLocallySurjective,

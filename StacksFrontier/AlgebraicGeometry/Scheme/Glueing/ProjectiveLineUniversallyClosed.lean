@@ -46,7 +46,8 @@ All three statements hold for an arbitrary commutative coefficient ring, not onl
 
 public section
 
-open AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
@@ -356,3 +357,4 @@ theorem projectiveLine_universallyClosed (k : Type u) [CommRing k] :
   exact ⟨projectiveLine_valuativeCriterion_existence k, projectiveLine_quasiCompact k⟩
 
 end AlgebraicGeometry
+end Stacks

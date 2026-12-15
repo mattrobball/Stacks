@@ -57,29 +57,31 @@ limit over a category is a limit over any initial subdiagram.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-! ### The legs of the limit cone of the strict henselization -/
 
 /-- A morphism from the strict henselization into an affine scheme, composed with the canonical
 geometric point of the strict henselization, is determined on global functions by the evaluation
 of germs in the residue field of the geometric point. -/
-theorem geometricPointToStrictHenselization_comp_eq_of_appTop {W : Scheme.{u}} [IsAffine W]
+theorem geometricPointToStrictHenselization_comp_eq_of_appTop {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (r : strictHenselization B S hS s ⟶ W) (v : s.source ⟶ W)
     (h : ∀ b : Γ(W, ⊤), structureSheafStalkToGeometricField B S hS s
-        ((Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom (r.appTop.hom b)) =
-      (v.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of s.residueField)).hom).hom b) :
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom (r.appTop.hom b)) =
+      (v.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of s.residueField)).hom).hom b) :
     geometricPointToStrictHenselization B S hS s ≫ r = v := by
-  apply ext_of_isAffine
-  rw [← cancel_mono (Scheme.ΓSpecIso (CommRingCat.of s.residueField)).hom,
-    Scheme.Hom.comp_appTop, Category.assoc, geometricPointToStrictHenselization,
-    Scheme.ΓSpecIso_naturality]
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of s.residueField)).hom,
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, geometricPointToStrictHenselization,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   ext b
   exact h b
 
@@ -166,14 +168,14 @@ sense of the point `AlgebraicGeometry.Scheme.pointSmallEtale` of the small étal
 @[sga "4 VIII 4.5"]
 def affineEtaleNeighborhoodDirectedSystem :
     (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ ⥤
-      (Scheme.pointSmallEtale s.hom).fiber.Elements :=
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements :=
   etaleNeighborhoodDirectedAffineInclusion B S hS s ⋙ etaleNeighborhoodAffineInclusion B S hS s ⋙
     geometricPointNeighborhoodInclusion B S hS s
 
 /-- The underlying inverse system of schemes of the directed system of affine étale
 neighbourhoods. -/
 abbrev etaleNeighborhoodDirectedDiagram :
-    (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ ⥤ Scheme.{u} :=
+    (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   etaleNeighborhoodDirectedAffineInclusion B S hS s ⋙ etaleNeighborhoodAffineDiagram B S hS s
 
 /-- The étale neighbourhood of the directed system at an index. -/
@@ -183,23 +185,23 @@ abbrev etaleNeighborhoodDirectedObj (a : (affineEtaleNeighborhoodDirectedIndex B
 
 /-- The chosen lift of `s` to the étale neighbourhood of the directed system at an index. -/
 abbrev etaleNeighborhoodDirectedPoint (a : (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ) :
-    (Scheme.pointSmallEtale s.hom).fiber.obj (etaleNeighborhoodDirectedObj B S hS s a) :=
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.obj (etaleNeighborhoodDirectedObj B S hS s a) :=
   ((affineEtaleNeighborhoodDirectedSystem B S hS s).obj a).val
 
 /-- Each scheme of the directed system of affine étale neighbourhoods is affine. -/
 instance (a : (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ) :
-    IsAffine ((etaleNeighborhoodDirectedDiagram B S hS s).obj a) :=
+    AlgebraicGeometry.IsAffine ((etaleNeighborhoodDirectedDiagram B S hS s).obj a) :=
   isAffine_etaleNeighborhoodAffineDiagram_obj B S hS s _
 
 /-- The underlying scheme of each étale neighbourhood of the directed system is affine. -/
 instance (a : (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ) :
-    IsAffine (etaleNeighborhoodDirectedObj B S hS s a).left :=
+    AlgebraicGeometry.IsAffine (etaleNeighborhoodDirectedObj B S hS s a).left :=
   isAffine_etaleNeighborhoodAffineDiagram_obj B S hS s _
 
 /-- The transition morphisms of the directed system of affine étale neighbourhoods are affine. -/
 instance isAffineHom_etaleNeighborhoodDirectedDiagram_map
     {a b : (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ} (m : a ⟶ b) :
-    IsAffineHom ((etaleNeighborhoodDirectedDiagram B S hS s).map m) :=
+    AlgebraicGeometry.IsAffineHom ((etaleNeighborhoodDirectedDiagram B S hS s).map m) :=
   inferInstance
 
 /-- The underlying scheme of the neighbourhood of the directed system at an index is the value
@@ -264,7 +266,7 @@ def strictHenselizationDirectedConeIsLimit :
 /-- **Every étale neighbourhood of `s` is refined by a member of the directed system of affine
 étale neighbourhoods.** -/
 theorem exists_etaleNeighborhoodDirectedSystem_hom
-    (U : (Scheme.pointSmallEtale s.hom).fiber.Elements) :
+    (U : (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements) :
     ∃ a, Nonempty ((affineEtaleNeighborhoodDirectedSystem B S hS s).obj a ⟶ U) := by
   obtain ⟨V, -, ⟨m⟩⟩ := exists_isAffine_geometricPointNeighborhoodInclusion B S hS s U
   obtain ⟨c, ⟨n⟩⟩ := etaleNeighborhoodAffineIndex_weaklyInitial B S hS s V
@@ -274,3 +276,4 @@ theorem exists_etaleNeighborhoodDirectedSystem_hom
     ((etaleNeighborhoodAffineInclusion B S hS s).map x.hom ≫ n) ≫ m⟩⟩
 
 end AlgebraicGeometry
+end Stacks

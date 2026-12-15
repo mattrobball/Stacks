@@ -59,11 +59,13 @@ zero-preservation statements are proved for one choice and transported to any ot
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.SemiRepresentable
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w u' v'
 
@@ -225,3 +227,4 @@ end Abelian
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

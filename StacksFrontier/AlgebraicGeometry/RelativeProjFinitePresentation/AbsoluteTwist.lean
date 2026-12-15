@@ -34,14 +34,16 @@ Noetherian hypothesis.
 * [Stacks Project, Tag 0D4D](https://stacks.math.columbia.edu/tag/0D4D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory TopologicalSpace _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u w
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 variable {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -59,14 +61,15 @@ public theorem isFinitePresentation_twistingSheaf [IsNoetherianRing A] (t : ℤ)
     SheafOfModules.IsFinitePresentation.{u, u, u} (twistingSheaf 𝒜 t) := by
   have : Algebra.FiniteType (𝒜 0) A :=
     Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing 𝒜
-  have : AlgebraicGeometry.IsNoetherian (Proj 𝒜) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Proj 𝒜) :=
     Stacks.AlgebraicGeometry.Proj.isNoetherian_proj 𝒜
   have h : SheafOfModules.IsQuasicoherent.{u, u, u} (twistingSheaf 𝒜 t) ∧
       SheafOfModules.IsFiniteType.{u, u, u} (twistingSheaf 𝒜 t) :=
     ⟨inferInstance, isFiniteType_twistingSheaf 𝒜 t⟩
-  exact ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (Proj 𝒜)
+  exact ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (AlgebraicGeometry.Proj 𝒜)
     (twistingSheaf 𝒜 t)).out 2 3).mp h
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -47,13 +47,15 @@ quasi-isomorphisms (`isIso_toDerivedCategory_map_iff`).
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -81,7 +83,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A' A'' : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A' A'' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (N' : DifferentialGradedBimodule.{u, u, u} A' A'')
   {R' : DifferentialGradedModule.{u, u, u} A'.op}
   (r' : R' ⟶ N'.toLeftDifferentialGradedModule.opRight)
@@ -122,7 +124,7 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A' A'' : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
   (N' : DifferentialGradedBimodule.{u, u, u} A' A'')
   {R' : DifferentialGradedModule.{u, u, u}
-    (A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)).op}
+    (A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)).op}
   (r' : R' ⟶ N'.toLeftDifferentialGradedModule.opRight)
 
 /-- **The derived tensor product with `𝒩'` is the ordinary one at `𝒴` exactly when `𝒴`
@@ -172,3 +174,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

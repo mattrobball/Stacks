@@ -282,7 +282,7 @@ private theorem classicalSingle_of_ne {X : Type u} [TopologicalSpace X] {x y : X
 /-- Over a base with vanishing dimension function a point whose residue field is finite over its
 image has relative dimension zero. -/
 theorem relativeDimension_eq_zero_of_residueDegree_ne_zero {X S : Scheme.{u}}
-    (δ : DimensionFunction S) (hδ : ∀ s : S, δ s = 0) (f : X ⟶ S) (x : X)
+    (δ : Stacks.TopologicalSpace.DimensionFunction S) (hδ : ∀ s : S, δ s = 0) (f : X ⟶ S) (x : X)
     (hx : f.residueDegree x ≠ 0) : relativeDimension δ f x = 0 := by
   let _ : Algebra (S.residueField (f.base x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra

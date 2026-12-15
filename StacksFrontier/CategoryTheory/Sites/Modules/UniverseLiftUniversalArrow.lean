@@ -44,13 +44,13 @@ variable {X₁ Y₁ X₂ Y₂ : Type*} [Category X₁] [Category Y₁] [Category
 `G₂ : Y₂ ⥤ X₂` be related by fully faithful functors `ΨX : X₁ ⥤ X₂` and `ΨY : Y₁ ⥤ Y₂`, the
 latter essentially surjective, through an isomorphism `ΨY ⋙ G₂ ≅ G₁ ⋙ ΨX`. If `g₁` is a
 universal arrow for `G₁`, then so is any arrow `g₂` for `G₂` corresponding to it. -/
-theorem IsUniversalArrow.of_equivalence {G₁ : Y₁ ⥤ X₁} {G₂ : Y₂ ⥤ X₂} {ΨX : X₁ ⥤ X₂}
+theorem _root_.Stacks.CategoryTheory.Functor.IsUniversalArrow.of_equivalence {G₁ : Y₁ ⥤ X₁} {G₂ : Y₂ ⥤ X₂} {ΨX : X₁ ⥤ X₂}
     {ΨY : Y₁ ⥤ Y₂} [ΨX.Full] [ΨX.Faithful] [ΨY.Full] [ΨY.Faithful] [ΨY.EssSurj]
     (β : ΨY ⋙ G₂ ≅ G₁ ⋙ ΨX) {x₁ : X₁} {y₁ : Y₁} {g₁ : x₁ ⟶ G₁.obj y₁} {x₂ : X₂} {y₂ : Y₂}
     {g₂ : x₂ ⟶ G₂.obj y₂} (σx : x₂ ≅ ΨX.obj x₁) (σy : y₂ ≅ ΨY.obj y₁)
     (h : g₂ ≫ G₂.map σy.hom ≫ β.hom.app y₁ = σx.hom ≫ ΨX.map g₁)
-    (hg : G₁.IsUniversalArrow g₁) : G₂.IsUniversalArrow g₂ := by
-  refine IsUniversalArrow.of_iso (G := G₂) (g := ΨX.map g₁ ≫ β.inv.app y₁) σx.symm σy.symm ?_ ?_
+    (hg : (Stacks.CategoryTheory.Functor.IsUniversalArrow G₁ g₁)) : (Stacks.CategoryTheory.Functor.IsUniversalArrow G₂ g₂) := by
+  refine Stacks.CategoryTheory.Functor.IsUniversalArrow.of_iso (G := G₂) (g := ΨX.map g₁ ≫ β.inv.app y₁) σx.symm σy.symm ?_ ?_
   · have h' : ΨX.map g₁ = σx.inv ≫ g₂ ≫ G₂.map σy.hom ≫ β.hom.app y₁ := by
       rw [h, Iso.inv_hom_id_assoc]
     rw [Iso.symm_hom, Iso.symm_hom, h']

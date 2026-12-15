@@ -32,15 +32,17 @@ in `ProperKernelPairSpec` and the files built on it.
 * [Stacks Project, Tag 0AGG](https://stacks.math.columbia.edu/tag/0AGG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (g : Y ⟶ X)
 
 /-- The kernel pair `R = Y ×_X Y` of `g`, as an algebraic space over `X` through
@@ -88,3 +90,4 @@ theorem kernelPairSndMap_def :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

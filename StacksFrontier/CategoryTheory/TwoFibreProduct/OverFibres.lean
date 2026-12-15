@@ -27,19 +27,21 @@ fibre `(𝒳 ×_𝒮 𝒴)_U` is *isomorphic*, not merely equivalent, to
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable {𝒴 : Type u₃} [Category.{v₃} 𝒴]
-variable {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+variable {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
+variable {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
 
 namespace TwoFibreProductOver
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 
 /-- **Stacks 02XI.** The canonical functor `(𝒳 ×_𝒮 𝒴)_U ⥤ 𝒳_U ×_{𝒮_U} 𝒴_U`, sending
@@ -83,8 +85,8 @@ def ofFiberPullback (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) (U : �
        b := m.snd.val
        ha := m.fst.property
        hb := m.snd.property
-       w := congrArg Subtype.val m.w }, IsHomLift.of_fac' _ (𝟙 U) _ rfl rfl
-        (((Category.id_comp (𝟙 U ≫ 𝟙 U)).trans (Category.id_comp (𝟙 U))).symm)⟩
+       w := congrArg Subtype.val m.w }, CategoryTheory.IsHomLift.of_fac' _ (𝟙 U) _ rfl rfl
+        (((CategoryTheory.Category.id_comp (𝟙 U ≫ 𝟙 U)).trans (CategoryTheory.Category.id_comp (𝟙 U))).symm)⟩
   map_id T := by apply Subtype.ext; apply Hom.ext' <;> rfl
   map_comp {T T' T''} m m' := by
     apply Subtype.ext; apply Hom.ext' <;> rfl
@@ -155,7 +157,7 @@ theorem fiber_coe_comp {U : 𝒞} {A B D : (structureFunctor p𝒳 p𝒴 p𝒮 F
 
 /-- The underlying morphism of an `eqToHom` in a `structureFunctor`-fibre is an `eqToHom`. -/
 theorem fiber_coe_eqToHom {U : 𝒞} {A B : (structureFunctor p𝒳 p𝒴 p𝒮 F G).Fiber U} (e : A = B) :
-    ((eqToHom e : A ⟶ B).val : A.val ⟶ B.val) = eqToHom (congrArg Subtype.val e) := by
+    ((CategoryTheory.eqToHom e : A ⟶ B).val : A.val ⟶ B.val) = CategoryTheory.eqToHom (congrArg Subtype.val e) := by
   cases e; rfl
 
 /-- **Stacks 02XI.** Composing the comparison functor with its inverse gives the identity on the
@@ -180,7 +182,7 @@ equivalent, to the 2-fibre product of the fibres. -/
 @[stacks 02XI]
 theorem ofFiberPullback_comp_toFiberPullback (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) (U : 𝒞) :
     ofFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U ⋙ toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U = 𝟭 _ := by
-  apply Functor.hext
+  apply CategoryTheory.Functor.hext
   · intro T
     rfl
   · intro T T' m
@@ -195,11 +197,12 @@ def fiberEquiv (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) (U : 𝒞) 
       CategoricalPullback (Functor.fiberMap p𝒳 p𝒮 F hF U) (Functor.fiberMap p𝒴 p𝒮 G hG U) where
   functor := toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U
   inverse := ofFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U
-  unitIso := eqToIso (toFiberPullback_comp_ofFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).symm
-  counitIso := eqToIso (ofFiberPullback_comp_toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U)
+  unitIso := CategoryTheory.eqToIso (toFiberPullback_comp_ofFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).symm
+  counitIso := CategoryTheory.eqToIso (ofFiberPullback_comp_toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U)
   functor_unitIso_comp X := by
-    simp only [eqToIso.hom, eqToHom_app, eqToHom_map, eqToHom_trans, eqToHom_refl]
+    simp only [CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl]
 
 end TwoFibreProductOver
 
 end CategoryTheory
+end Stacks

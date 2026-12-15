@@ -29,9 +29,10 @@ has finite length.
   ring of dimension at most one has finite length.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -76,6 +77,7 @@ theorem isFiniteLength_of_forall_exists_smul_eq_zero {O M : Type*} [CommRing O]
     (ne_top_of_le_ne_top hlen (Module.length_le_of_surjective φ hφ))
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (O : Type u) [Ring O]
 
@@ -85,7 +87,7 @@ def isFiniteLength : ObjectProperty (ModuleCat.{u} O) := fun M => IsFiniteLength
 /-- **The modules of finite length form a Serre class**: length does not grow along a submodule
 or a quotient, and it is additive along a short exact sequence. -/
 instance isSerreClass_isFiniteLength : (isFiniteLength O).IsSerreClass where
-  exists_zero := ⟨ModuleCat.of O PUnit, isZero_of_subsingleton _,
+  exists_zero := ⟨ModuleCat.of O PUnit, ModuleCat.isZero_of_subsingleton _,
     Module.length_ne_top_iff.1 (by rw [Module.length_eq_zero]; exact ENat.zero_ne_top)⟩
   prop_of_mono {M N} f hf hN := by
     rw [ModuleCat.mono_iff_injective] at hf
@@ -109,8 +111,8 @@ theorem length_toNat_add_of_shortExact {S : ShortComplex (isFiniteLength O).Full
     (hS : S.ShortExact) :
     ((Module.length O S.X₂.obj).toNat : ℤ) =
       (Module.length O S.X₁.obj).toNat + (Module.length O S.X₃.obj).toNat := by
-  have := (isFiniteLength O).preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := (isFiniteLength O).preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (isFiniteLength O))
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (isFiniteLength O))
   have hS' := hS.map_of_exact (isFiniteLength O).ι
   have h := Module.length_eq_add_of_exact (S.map (isFiniteLength O).ι).f.hom
     (S.map (isFiniteLength O).ι).g.hom
@@ -137,3 +139,4 @@ theorem finiteLengthHom_mk (M : (isFiniteLength O).FullSubcategory) :
 end ModuleCat
 
 end
+end Stacks

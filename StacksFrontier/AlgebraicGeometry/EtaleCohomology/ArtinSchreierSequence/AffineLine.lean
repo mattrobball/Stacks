@@ -49,8 +49,8 @@ proved through Lemma 0A5B). This is [Stacks, Tag 0A47].
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -143,7 +143,7 @@ theorem existsUnique_affineLineBoundary_eq [IsAlgClosed k]
     ∃! f : k[X], (∀ n, p ∣ n → f.coeff n = 0) ∧ affineLineBoundary.{w} k p f = c := by
   obtain ⟨hexact, hsurj⟩ := exact_affineLineBoundary.{w} k p
   obtain ⟨g, rfl⟩ := hsurj c
-  obtain ⟨f, ⟨hf, hgf⟩, huniq⟩ := existsUnique_sub_mem_range_ringArtinSchreier (p := p) g
+  obtain ⟨f, ⟨hf, hgf⟩, huniq⟩ := Polynomial.existsUnique_sub_mem_range_ringArtinSchreier (p := p) g
   have hδ : ∀ f', affineLineBoundary.{w} k p f' = affineLineBoundary.{w} k p g ↔
       g - f' ∈ (ringArtinSchreier k[X] p).range := fun f' => by
     rw [← sub_eq_zero, ← map_sub, ← neg_sub, map_neg, neg_eq_zero]
@@ -213,7 +213,7 @@ theorem not_sub_mem_range_ringArtinSchreier_map [IsAlgClosed k] {μ : k'}
     b.map (algebraMap k k') - C μ * Polynomial.X ∉ (ringArtinSchreier k'[X] p).range := by
   have : CharP k' p := charP_of_injective_algebraMap' k p
   rintro ⟨u, hu⟩
-  obtain ⟨f₀, ⟨hf₀, ⟨v, hv⟩⟩, -⟩ := existsUnique_sub_mem_range_ringArtinSchreier (p := p) b
+  obtain ⟨f₀, ⟨hf₀, ⟨v, hv⟩⟩, -⟩ := Polynomial.existsUnique_sub_mem_range_ringArtinSchreier (p := p) b
   have hmap : ∀ g : k[X], (ringArtinSchreier k[X] p g).map (algebraMap k k') =
       ringArtinSchreier k'[X] p (g.map (algebraMap k k')) := fun g => by
     simp [Polynomial.map_sub, Polynomial.map_pow]
@@ -222,13 +222,13 @@ theorem not_sub_mem_range_ringArtinSchreier_map [IsAlgClosed k] {μ : k'}
     refine ⟨u - v.map (algebraMap k k'), ?_⟩
     rw [map_sub, hu, ← hmap, hv, Polynomial.map_sub]
     ring
-  have hgood₁ : f₀.map (algebraMap k k') ∈ noCoeffPosDvdSubgroup k' p := fun n _ hn => by
+  have hgood₁ : f₀.map (algebraMap k k') ∈ Polynomial.noCoeffPosDvdSubgroup k' p := fun n _ hn => by
     rw [coeff_map, hf₀ n hn, map_zero]
-  have hgood₂ : C μ * Polynomial.X ∈ noCoeffPosDvdSubgroup k' p := fun n hn hpn => by
+  have hgood₂ : C μ * Polynomial.X ∈ Polynomial.noCoeffPosDvdSubgroup k' p := fun n hn hpn => by
     rw [coeff_C_mul_X, ite_eq_right]
     rintro rfl
     exact hp.out.one_lt.ne' (Nat.dvd_one.mp hpn)
-  have h1 := ((sub_mem_range_ringArtinSchreier_iff hgood₁ hgood₂).mp hdiff).1 1 one_ne_zero
+  have h1 := ((Polynomial.sub_mem_range_ringArtinSchreier_iff hgood₁ hgood₂).mp hdiff).1 1 one_ne_zero
   rw [coeff_map, coeff_C_mul_X, ite_eq_left rfl] at h1
   exact hμ ⟨_, h1⟩
 

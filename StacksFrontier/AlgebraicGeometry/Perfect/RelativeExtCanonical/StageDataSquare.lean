@@ -48,7 +48,7 @@ private theorem isDQCoh_derivedDual_of_isPerfectStd (X : Scheme.{u})
     letI := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing X.toRingedSpace)
       (Stacks.SheafOfModules.derivedDual X.sheaf E) :=
-  fun i ↦ PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _
+  fun i ↦ AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _
     (@Stacks.Cohomology.PerfectComplexes.isPerfect_of_ringedSite X.toRingedSpace
       (HasDerivedCategory.standard _) _
       (Stacks.SheafOfModules.isPerfect_derivedDual X.sheaf _ hE)) i

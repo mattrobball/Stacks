@@ -41,14 +41,16 @@ the colimit being taken over the system `H^i(S, 𝒪) →^F H^i(S, 𝒪) →^F �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.CoarserTopology
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The h sheaf `𝒪^h`**: the h sheafification of the abelian presheaf `X ↦ Γ(X, 𝒪_X)` of
 global functions on the big h category over `S`. -/
@@ -112,10 +114,10 @@ def hCohomologyIsoColimitFrobenius [CompactSpace S] [QuasiSeparatedSpace S]
     (i : ℕ) :
     (((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj
         (op (BigHOver.final B S hS))).rightDerived i).obj (hStructureSheaf B S hS) ≅
-      colimit (S.abelianFrobeniusSystem p hSp ⋙
+      colimit ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp) ⋙
         ((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
           (op ⊤)).rightDerived i) :=
-  have := S.isIso_colimit_post_abelianFrobeniusSystem p hSp i
+  have := (AlgebraicGeometry.Scheme.isIso_colimit_post_abelianFrobeniusSystem S p hSp i)
   (((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj
       (op (BigHOver.final B S hS))).rightDerived i).mapIso (hStructureSheafIsoAwnSheafAb B S hS) ≪≫
     rightDerivedSectionsFinalIsoZariski B S hS (awnSheafAb B S hS)
@@ -124,8 +126,9 @@ def hCohomologyIsoColimitFrobenius [CompactSpace S] [QuasiSeparatedSpace S]
     (((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj (op ⊤)).rightDerived
       i).mapIso (IsColimit.coconePointUniqueUpToIso (isColimitZariskiPerfectionCocone B S hS p hSp)
         (colimit.isColimit _)) ≪≫
-    (asIso (colimit.post (S.abelianFrobeniusSystem p hSp)
+    (asIso (colimit.post ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp))
       (((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
         (op ⊤)).rightDerived i))).symm
 
 end AlgebraicGeometry.BigHOver
+end Stacks

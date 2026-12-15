@@ -51,8 +51,8 @@ degree `p + 1` as a cokernel of the cohomology in degree `p`. The system need no
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -143,7 +143,7 @@ variable (c : Cone D) in
 abbrev IsEtaleCohomologyColimit (p : ℕ) (F : EtaleSheafSystem D Ab.{u + 1})
     (𝓕 : Sheaf (smallEtaleTopology c.pt) Ab.{u + 1})
     (ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (c.π.app i)).obj (F.obj i) ⟶ 𝓕) : Prop :=
-  IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) p))
+  CategoryTheory.Limits.IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) p))
     (fun a => AddCommGrpCat.ofHom (etaleCohomologyPullback (D.map a) (F.map a) p))
     (AddCommGrpCat.of (Sheaf.H.{u + 1} 𝓕 p))
     (fun i => AddCommGrpCat.ofHom (etaleCohomologyPullback (c.π.app i) (ι i) p))
@@ -245,12 +245,12 @@ theorem EtaleSheafSystem.isSystemColimit_etaleCohomologyPullback_zero
     (ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (c.π.app i)).obj (F.obj i) ⟶ 𝓖)
     (hι : LimitHigherDirectImage.IsPullbackCocone c F ι)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation c 𝓖 F ι) :
-    IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) 0))
+    CategoryTheory.Limits.IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) 0))
       (fun a => AddCommGrpCat.ofHom (etaleCohomologyPullback (D.map a) (F.map a) 0))
       (AddCommGrpCat.of (Sheaf.H.{u + 1} 𝓖 0))
       (fun i => AddCommGrpCat.ofHom (etaleCohomologyPullback (c.π.app i) (ι i) 0)) := by
   have hT0 : IsTerminal (Scheme.Etale.mk (𝟙 c.pt)) := MorphismProperty.Over.mkIdTerminal _ _
-  refine IsSystemColimit.of_forall_exists.{u, u + 1} (I := I)
+  refine CategoryTheory.Limits.IsSystemColimit.of_forall_exists.{u, u + 1} (I := I)
     (fun a b => by ext x; exact F.etaleCohomologyPullback_map_comp a b 0 x)
     (fun a => by ext x; exact F.etaleCohomologyPullback_π_comp c hι a 0 x) ?_ ?_
   · intro s
@@ -369,7 +369,7 @@ theorem EtaleSheafSystem.isEtaleCohomologyColimit_succ_of_shortExact (p : ℕ)
     (hA : IsEtaleCohomologyColimit c p G 𝓖 ιG) (hB : IsEtaleCohomologyColimit c p Q 𝓠 ιQ)
     (hvan : Subsingleton (Sheaf.H.{u + 1} 𝓖 (p + 1))) :
     IsEtaleCohomologyColimit c (p + 1) F 𝓕 ι :=
-  IsSystemColimit.of_cokernel
+  CategoryTheory.Limits.IsSystemColimit.of_cokernel
     (fun i => AddCommGrpCat.ofHom ((Ext.mk₀ (β i)).postcomp _ (add_zero p)))
     (fun i => AddCommGrpCat.ofHom ((hE i).extClass.postcomp _ rfl))
     (fun i => AddCommGrpCat.ext fun x => comp_mk₀_g_comp_extClass (hE i) x)
@@ -459,7 +459,7 @@ theorem EtaleSheafSystem.isSystemColimit_etaleCohomologyPullback (p : ℕ)
     (ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (c.π.app i)).obj (F.obj i) ⟶ 𝓕)
     (hι : LimitHigherDirectImage.IsPullbackCocone c F ι)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation c 𝓕 F ι) :
-    IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) p))
+    CategoryTheory.Limits.IsSystemColimit (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} (F.obj i) p))
       (fun a => AddCommGrpCat.ofHom (etaleCohomologyPullback (D.map a) (F.map a) p))
       (AddCommGrpCat.of (Sheaf.H.{u + 1} 𝓕 p))
       (fun i => AddCommGrpCat.ofHom (etaleCohomologyPullback (c.π.app i) (ι i) p)) :=

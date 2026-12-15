@@ -76,6 +76,7 @@ sets on the nose.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- Internal algebraic objects in sheaves of sets are taken for the `⨯` products.
@@ -83,7 +84,7 @@ open scoped Stacks.SheafLimitsProd
 
 universe v u v' u' w w'
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 /-- The free ring on one generator represents elements: a ring homomorphism out of it is the
 same thing as an element of the target. -/
@@ -103,7 +104,7 @@ noncomputable def RingCat.coyonedaObjIsoForget :
 
 namespace CategoryTheory.Sites
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 variable {C : Type u} [Category.{v} C]
@@ -349,7 +350,7 @@ lemma isRingHom_pullRingObj {X Y : C} [RingObj (F.obj X)] [RingObj (F.obj Y)]
   exact ⟨⟩
 
 private lemma map_pullRing_mul (X : C) [RingObj (F.obj X)] :
-    MonObj.mul (X := (F.mapRing.obj (pullRing hF X)).X) = MonObj.mul (X := F.obj X) := by
+    MonObj.mul (X := ((Functor.mapRing F).obj (pullRing hF X)).X) = MonObj.mul (X := F.obj X) := by
   let : RingObj X := pullRingObj hF X
   change Functor.LaxMonoidal.μ F X X ≫ F.map
       (hF.preimage (Functor.OplaxMonoidal.δ F X X ≫ MonObj.mul (X := F.obj X))) =
@@ -358,7 +359,7 @@ private lemma map_pullRing_mul (X : C) [RingObj (F.obj X)] :
   simp
 
 private lemma map_pullRing_add (X : C) [RingObj (F.obj X)] :
-    AddMonObj.add (X := (F.mapRing.obj (pullRing hF X)).X) = AddMonObj.add (X := F.obj X) := by
+    AddMonObj.add (X := ((Functor.mapRing F).obj (pullRing hF X)).X) = AddMonObj.add (X := F.obj X) := by
   let : RingObj X := pullRingObj hF X
   change Functor.LaxMonoidal.μ F X X ≫ F.map
       (hF.preimage (Functor.OplaxMonoidal.δ F X X ≫ AddMonObj.add (X := F.obj X))) =
@@ -395,11 +396,11 @@ noncomputable def internalSheaf : Sheaf J RingCat.{w} ⥤ RingObjCat (Sheaf J (T
 
 /-- Read an internal ring object in sheaves of sets as an ordinary sheaf of rings. -/
 noncomputable def externalSheaf : RingObjCat (Sheaf J (Type w)) ⥤ Sheaf J RingCat.{w} where
-  obj R := ⟨ringPresheaf ((sheafToPresheaf J (Type w)).mapRing.obj R),
+  obj R := ⟨ringPresheaf ((Functor.mapRing (sheafToPresheaf J (Type w))).obj R),
     Presheaf.isSheaf_ringCat_of_isSheaf_forget _ (by
       change Presheaf.IsSheaf J R.X.obj
       exact R.X.property)⟩
-  map f := ⟨ringPresheaves.map ((sheafToPresheaf J (Type w)).mapRing.map f)⟩
+  map f := ⟨ringPresheaves.map ((Functor.mapRing (sheafToPresheaf J (Type w))).map f)⟩
 
 /-- Reading the ring operations of a sheaf of rings sectionwise and then internalizing them
 recovers the sheaf, naturally in it. One half of `equivalence`. -/
@@ -408,9 +409,9 @@ public noncomputable def internalExternalIso (J : GrothendieckTopology C) :
   refine NatIso.ofComponents (fun R => ?_) ?_
   · refine ObjectProperty.isoMk _ (NatIso.ofComponents (fun U => ?_) ?_)
     · letI := evaluationRingObj
-        ((sheafToPresheaf J (Type w)).mapRing.obj ((internalSheaf J).obj R)).X U
+        ((Functor.mapRing (sheafToPresheaf J (Type w))).obj ((internalSheaf J).obj R)).X U
       letI := ringObjRing
-        (((sheafToPresheaf J (Type w)).mapRing.obj ((internalSheaf J).obj R)).X.obj U)
+        (((Functor.mapRing (sheafToPresheaf J (Type w))).obj ((internalSheaf J).obj R)).X.obj U)
       letI : RingObj ((sheafToPresheaf J (Type w)).obj
           ((sheafCompose J (forget RingCat.{w})).obj R)) := presheafRingObj R.obj
       exact RingEquiv.toRingCatIso
@@ -525,7 +526,7 @@ noncomputable local instance inverseImageBraidedRing : f.inverseImage.Braided :=
 their ring operations and read the resulting operations as rings of sections. -/
 noncomputable def ringInverseImage :
     Sheaf K RingCat.{w'} ⥤ Sheaf J RingCat.{w} :=
-  RingSheaf.internalSheaf K ⋙ f.inverseImage.mapRing ⋙ RingSheaf.externalSheaf J
+  RingSheaf.internalSheaf K ⋙ (Functor.mapRing f.inverseImage) ⋙ RingSheaf.externalSheaf J
 
 /-- Forgetting the ring operations recovers the geometric inverse image, naturally in the sheaf.
 In this construction the underlying sheaves and their maps agree definitionally. -/
@@ -536,3 +537,4 @@ noncomputable def ringInverseImage_forgetIso :
 end CategoryTheory.Sites
 
 end
+end Stacks

@@ -37,24 +37,26 @@ second projection. This is the closed subscheme the source's proof shows to be f
 * [Stacks Project, Tag 0FZN](https://stacks.math.columbia.edu/tag/0FZN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
 /-- The `R`-linear structure on the coherent `𝒪_X`-modules of a scheme over `R`: the full
 subcategory of the `R`-linear category of all `𝒪_X`-modules. -/
 @[instance_reducible]
-def coherentModulesLinear (R : Type u) [CommRing R] (X : Over (Spec (.of R))) :
+def coherentModulesLinear (R : Type u) [CommRing R] (X : Over (AlgebraicGeometry.Spec (.of R))) :
     Linear R (CoherentModules X.left.ringCatSheaf) :=
   letI : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear R X
   Linear.fullSubcategory _
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Category (1) of Tag 0FZN.** The property of a functor `Coh(𝒪_X) ⥤ Coh(𝒪_Y)` of being
 `k`-linear and exact. -/
@@ -67,17 +69,17 @@ def exactLinearCoherentFunctor :
 
 /-- A quasi-coherent module of finite type on `X ×_k Y` **has support finite over `Y`** when its
 scheme-theoretic support is finite over `Y`. -/
-def HasFiniteSupportOver (K : (pullback X.hom Y.hom).Modules) [K.IsQuasicoherent]
+def HasFiniteSupportOver (K : (Limits.pullback X.hom Y.hom).Modules) [K.IsQuasicoherent]
     [K.IsFiniteType] : Prop :=
-  IsFinite ((Scheme.Modules.schemeTheoreticSupport K).subschemeι ≫ pullback.snd X.hom Y.hom)
+  AlgebraicGeometry.IsFinite ((Scheme.Modules.schemeTheoreticSupport K).subschemeι ≫ pullback.snd X.hom Y.hom)
 
 /-- **Category (2) of Tag 0FZN.** The property of a quasi-coherent module `𝒦` on `X ×_k Y` of
 being coherent, flat over `X`, and of having support finite over `Y`. -/
 def finiteFlatCoherentKernel :
     ObjectProperty
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :=
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :=
   fun K =>
-    ∃ h : K.obj.IsCoherent,
+    ∃ h : (Root.SheafOfModules.IsCoherent K.obj),
       IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj ∧
         letI : K.obj.IsQuasicoherent := K.property
         letI : K.obj.IsFiniteType := h.isFiniteType
@@ -86,3 +88,4 @@ def finiteFlatCoherentKernel :
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

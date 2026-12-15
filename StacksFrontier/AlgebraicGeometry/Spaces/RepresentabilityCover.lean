@@ -45,13 +45,15 @@ whose images cover the scheme underlying `Y` and which satisfy `f i ≫ e.hom = 
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F : Cᵒᵖ ⥤ Type w}
 
@@ -60,19 +62,20 @@ induces out of a family `f`, in the range of one of the `f i`. -/
 theorem exists_mem_range_app_of_sigmaDesc {I : Type*} {G : I → Cᵒᵖ ⥤ Type w}
     (f : ∀ i, G i ⟶ F) [HasCoproduct G] (c : Cᵒᵖ) (t : (∐ G).obj c) :
     ∃ i, (Sigma.desc f).app c t ∈ Set.range ((f i).app c) := by
-  have hfac : (Sigma.desc fun i => lift (f i) (le_iSup (fun j => range (f j)) i)) ≫
-      (⨆ i, range (f i)).ι = Sigma.desc f :=
-    Sigma.hom_ext _ _ fun i => by rw [Sigma.ι_comp_desc_assoc, lift_ι, Sigma.ι_comp_desc]
-  have hmem : (Sigma.desc f).app c t ∈ (⨆ i, range (f i)).obj c := by
+  have hfac : (Sigma.desc fun i => CategoryTheory.Subfunctor.lift (f i) (le_iSup (fun j => CategoryTheory.Subfunctor.range (f j)) i)) ≫
+      (⨆ i, CategoryTheory.Subfunctor.range (f i)).ι = Sigma.desc f :=
+    Sigma.hom_ext _ _ fun i => by rw [Sigma.ι_comp_desc_assoc, CategoryTheory.Subfunctor.lift_ι, Sigma.ι_comp_desc]
+  have hmem : (Sigma.desc f).app c t ∈ (⨆ i, CategoryTheory.Subfunctor.range (f i)).obj c := by
     rw [← hfac]
-    exact ((Sigma.desc fun i => lift (f i) (le_iSup (fun j => range (f j)) i)).app c t).property
-  simpa [iSup_obj] using hmem
+    exact ((Sigma.desc fun i => CategoryTheory.Subfunctor.lift (f i) (le_iSup (fun j => CategoryTheory.Subfunctor.range (f j)) i)).app c t).property
+  simpa [CategoryTheory.Subfunctor.iSup_obj] using hmem
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading the covering off representability -/
 
@@ -89,7 +92,7 @@ theorem exists_representing_cover_of_isRepresentable
     (hrep : F.IsRepresentable) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (g : ∀ i, X i ⟶ Y),
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   obtain ⟨Y, ⟨e⟩⟩ : ∃ Y : BigFppfOver B S hS, Nonempty (F ≅ yoneda.obj Y) :=
@@ -100,7 +103,7 @@ theorem exists_representing_cover_of_isRepresentable
       rw [yoneda.map_preimage]
       exact MorphismProperty.RespectsIso.postcomp _ e.hom (f i) (hf i)
     have h2 : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (yoneda.preimage (f i ≫ e.hom)) :=
       MorphismProperty.of_relative_map (F := yoneda) h1
     exact h2
@@ -116,14 +119,14 @@ theorem exists_representing_cover_of_isRepresentable
     have hR := Presheaf.imageSieve_mem (BigFppfOver.topology B S hS)
       (Sigma.desc fun i => yoneda.map (yoneda.preimage (f i ≫ e.hom))) (U := op Y) (𝟙 Y)
     obtain ⟨c, h, ⟨t, ht⟩, z, hz⟩ := BigFppfOver.exists_mem_arrows_mem_range B S hS hR y
-    obtain ⟨i, hi⟩ := Subfunctor.exists_mem_range_app_of_sigmaDesc _ (op c) t
+    obtain ⟨i, hi⟩ := CategoryTheory.Subfunctor.exists_mem_range_app_of_sigmaDesc _ (op c) t
     rw [ht] at hi
     obtain ⟨m, hm⟩ := hi
     have hm' : m ≫ yoneda.preimage (f i ≫ e.hom) = h := by
       simpa only [yoneda_obj_obj, yoneda_map_app, yoneda_obj_map, Quiver.Hom.unop_op,
         TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, Category.comp_id] using hm
     refine ⟨i, (BigFppfOver.toScheme B S hS).map m z, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hm']
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hm']
 
 /-- A presheaf `F` with a morphism `π : F ⟶ yoneda.obj T` which is representable and carries
 a Zariski covering by representable open subfunctors `f i` is represented by an object `Y` of
@@ -140,7 +143,7 @@ theorem exists_representing_cover_over_of_isRepresentable
       e.inv ≫ π = yoneda.map p ∧
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
       (∀ i, yoneda.map (g i ≫ p) = f i ≫ π) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   obtain ⟨Y, e, g, hfg, hgopen, hgcov⟩ :=
@@ -191,12 +194,12 @@ theorem exists_representing_cover_of_zariskiCover
     {ι : Type u} (X : ι → BigFppfOver B S hS) (f : ∀ i, yoneda.obj (X i) ⟶ F)
     (hf : ∀ i, Space.IsOpenImmersion B S hS (f i))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f))
-    (hcontains : ∀ (Z : Scheme.{u})
-      (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (X i) ⟶ Z), (∀ i, IsOpenImmersion (k i)) →
+    (hcontains : ∀ (Z : AlgebraicGeometry.Scheme.{u})
+      (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (X i) ⟶ Z), (∀ i, AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (g : ∀ i, X i ⟶ Y),
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   obtain ⟨Z, q, k, hk, -, hcov, hiso⟩ := hasZariskiGluing B S hS F hF X f hf hsurj
@@ -217,7 +220,7 @@ theorem exists_representing_cover_of_zariskiCover_of_lt_cof
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f)) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (g : ∀ i, X i ⟶ Y),
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) :=
   exists_representing_cover_of_zariskiCover B S hS hF X f hf hsurj
@@ -233,12 +236,12 @@ theorem exists_representing_cover_of_zariskiCover_of_size_le
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {ι : Type u} [Nonempty ι] {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hι : Cardinal.mk ι ≤ μ) (X : ι → BigFppfOver B S hS)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (f : ∀ i, yoneda.obj (X i) ⟶ F) (hf : ∀ i, Space.IsOpenImmersion B S hS (f i))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f)) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (g : ∀ i, X i ⟶ Y),
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) :=
   exists_representing_cover_of_zariskiCover B S hS hF X f hf hsurj
@@ -257,14 +260,14 @@ theorem exists_representing_cover_over_of_zariskiCover
     {ι : Type u} (X : ι → BigFppfOver B S hS) (f : ∀ i, yoneda.obj (X i) ⟶ F)
     (hf : ∀ i, Space.IsOpenImmersion B S hS (f i))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f))
-    (hcontains : ∀ (Z : Scheme.{u})
-      (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (X i) ⟶ Z), (∀ i, IsOpenImmersion (k i)) →
+    (hcontains : ∀ (Z : AlgebraicGeometry.Scheme.{u})
+      (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (X i) ⟶ Z), (∀ i, AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (p : Y ⟶ T) (g : ∀ i, X i ⟶ Y),
       e.inv ≫ π = yoneda.map p ∧
       (∀ i, f i ≫ e.hom = yoneda.map (g i)) ∧
       (∀ i, yoneda.map (g i ≫ p) = f i ≫ π) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)) := by
   obtain ⟨Z, q, k, hk, -, hcov, hiso⟩ := hasZariskiGluing B S hS F hF X f hf hsurj
@@ -301,7 +304,7 @@ theorem exists_charts_sheafify_iSup {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       fun i => (X i).toFunctor.reprW.hom ≫ Subfunctor.homOfLe (hle i),
       fun i => by rw [Category.assoc, Subfunctor.homOfLe_ι]⟩
   refine ⟨T, w, f, hfL, fun i => ?_, ?_⟩
-  · refine MorphismProperty.presheaf_of_comp_mono _
+  · refine CategoryTheory.MorphismProperty.presheaf_of_comp_mono _
       (m := ((⨆ j, X j).sheafify (BigFppfOver.topology B S hS)).ι) ?_
     rw [hfL i]
     exact MorphismProperty.RespectsIso.precomp _ (w i).hom (X i).ι (hXopen i)
@@ -336,7 +339,7 @@ theorem exists_representing_cover_sheafify_iSup
     {ι : Type u} (X : ι → Subfunctor F) (hXopen : ∀ i, IsOpenImmersion B S hS (X i).ι)
     (hXrep : ∀ i, (X i).toFunctor.IsRepresentable)
     (hcontains : ∀ (T : ι → BigFppfOver B S hS),
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -366,3 +369,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

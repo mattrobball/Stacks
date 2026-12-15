@@ -31,7 +31,7 @@ the identification of the higher direct images over an affine base with the coho
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -73,7 +73,7 @@ variable {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R) [QuasiCompact
 /-- The cohomology `H^i(X, F)` read as an `R`-module through `f`. -/
 abbrev cohomologyOver (F : X.Modules) (i : ℕ) : ModuleCat.{u} R :=
   (ModuleCat.restrictScalars ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom).obj
-    (((moduleGlobalSections X).rightDerived i).obj F)
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F)
 
 /-- **[Stacks, Tag 01XK] over `Spec R`, with `R`-coefficients**: the global sections of
 `R^i f_* F` are `H^i(X, F)`, as `R`-modules. -/
@@ -87,10 +87,10 @@ def sectionsRightDerivedIsoCohomologyOver (F : X.Modules) [F.IsQuasicoherent] (i
 
 /-- If `H^i(X, F)` vanishes then so does `R^i f_* F`, for `F` quasi-coherent. -/
 theorem isZero_rightDerived_of_isZero (F : X.Modules) [F.IsQuasicoherent] (i : ℕ)
-    (h : IsZero (((moduleGlobalSections X).rightDerived i).obj F)) :
+    (h : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F)) :
     IsZero (((Scheme.Modules.pushforward f).rightDerived i).obj F) := by
   refine isZero_of_isQuasicoherent_of_subsingleton _ ?_
-  have : Subsingleton (((moduleGlobalSections X).rightDerived i).obj F) :=
+  have : Subsingleton (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F) :=
     ModuleCat.subsingleton_of_isZero h
   have : Subsingleton (cohomologyOver f F i) := this
   exact (sectionsRightDerivedIsoCohomologyOver f F i).toLinearEquiv.toEquiv.subsingleton
@@ -117,7 +117,7 @@ def homologyDerivedPushforwardSingleIso (F : X.Modules) (a m : ℤ) (i : ℕ) (h
 /-- The cohomology sheaf of `Rf_*(F[a])` in degree `m` vanishes if `R^i f_* F` does for the
 `i = m - a ≥ 0`. -/
 private theorem isZero_homology_derivedPushforward_single (F : X.Modules) [F.IsQuasicoherent]
-    (a m : ℤ) (h : ∀ i : ℕ, m - a = i → IsZero (((moduleGlobalSections X).rightDerived i).obj F)) :
+    (a m : ℤ) (h : ∀ i : ℕ, m - a = i → IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F)) :
     IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules m).obj
       ((Stacks.Duality.derivedPushforward f).obj
         ((DerivedCategory.singleFunctor X.Modules a).obj F))) := by
@@ -129,7 +129,7 @@ private theorem isZero_homology_derivedPushforward_single (F : X.Modules) [F.IsQ
 
 /-- **`Rf_*(F[a]) = 0` when `F` is quasi-coherent with vanishing cohomology.** -/
 theorem isZero_derivedPushforward_single (F : X.Modules) [F.IsQuasicoherent] (a : ℤ)
-    (h : ∀ i : ℕ, IsZero (((moduleGlobalSections X).rightDerived i).obj F)) :
+    (h : ∀ i : ℕ, IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F)) :
     IsZero ((Stacks.Duality.derivedPushforward f).obj
       ((DerivedCategory.singleFunctor X.Modules a).obj F)) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
@@ -137,7 +137,7 @@ theorem isZero_derivedPushforward_single (F : X.Modules) [F.IsQuasicoherent] (a 
 
 /-- **`Rf_*(F[k]) ≅ 𝒪_{Spec R}` when `F` has cohomology only in degree `k`, free of rank one.** -/
 theorem nonempty_derivedPushforward_single_iso (F : X.Modules) [F.IsQuasicoherent] (k : ℕ)
-    (h : ∀ i : ℕ, i ≠ k → IsZero (((moduleGlobalSections X).rightDerived i).obj F))
+    (h : ∀ i : ℕ, i ≠ k → IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj F))
     (e : cohomologyOver f F k ≅ ModuleCat.of R R) :
     Nonempty ((Stacks.Duality.derivedPushforward f).obj
         ((DerivedCategory.singleFunctor X.Modules (-(k : ℤ))).obj F) ≅
@@ -213,7 +213,7 @@ instance quasiSeparated_structureMorphism : QuasiSeparated (projStructureMorphis
 
 /-- The twist `𝒪(d)` on `P^n_A`, as an `𝒪`-module of the scheme. -/
 abbrev twist (d : ℤ) : (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
-  ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d
 
 /-- The twist `𝒪(d)` on `P^n_A` is quasi-coherent. -/
 instance isQuasicoherent_twist (d : ℤ) : (twist A n d).IsQuasicoherent :=
@@ -229,10 +229,10 @@ def cohomologyOverIsoTwistCohomology (d : ℤ) (q : ℕ) :
 corresponding cohomology module of `𝒪(d)`. -/
 theorem isZero_cohomology_twist_of_isZero (d : ℤ) (q : ℕ)
     (h : IsZero (Stacks.ProjectiveSpace.Cohomology.twistCohomology A n d q)) :
-    IsZero (((moduleGlobalSections _).rightDerived q).obj (twist A n d)) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections _).rightDerived q).obj (twist A n d)) := by
   have : Subsingleton (Stacks.ProjectiveSpace.Cohomology.twistCohomology A n d q) :=
     ModuleCat.subsingleton_of_isZero h
-  have : Subsingleton (((moduleGlobalSections _).rightDerived q).obj (twist A n d)) := this
+  have : Subsingleton (((AlgebraicGeometry.moduleGlobalSections _).rightDerived q).obj (twist A n d)) := this
   exact ModuleCat.isZero_of_subsingleton _
 
 /-- **`Rf_* 𝒪(d) = 0` for `-n ≤ d ≤ -1`**, on `f : P^n_A ⟶ Spec A`, in every degree `a`. -/

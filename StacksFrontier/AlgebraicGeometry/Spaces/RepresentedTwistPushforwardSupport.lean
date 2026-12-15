@@ -32,21 +32,23 @@ because `p` is surjective
   support statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The same, at the spelling `SheafOfModules X.ringCatSheaf`. -/
-local instance hasFiniteBiproducts_sheafOfModules_ringCatSheaf (X : Scheme.{u}) :
+local instance hasFiniteBiproducts_sheafOfModules_ringCatSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     HasFiniteBiproducts (SheafOfModules.{u} X.ringCatSheaf) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -56,11 +58,11 @@ equivalence. -/
 theorem mono_representedModuleOf_map (V : BigFppfOver B S hS)
     {G H : ((BigFppfOver.toScheme B S hS).obj V).Modules} (m : G ⟶ H) [Mono m] :
     Mono ((representedSmallEtaleModuleEquivalence B S hS V).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map m)) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  have := SmallEtale.preservesFiniteLimits_associatedModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V) V.left.property
-  have h1 : Mono ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  have h1 : Mono ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map m) :=
     preserves_mono_of_preservesLimit _ m
   exact (representedSmallEtaleModuleEquivalence B S hS V).functor.map_mono _
@@ -121,3 +123,4 @@ theorem moduleSupportSet_modulePushforward_representedModuleOf_eq_univ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

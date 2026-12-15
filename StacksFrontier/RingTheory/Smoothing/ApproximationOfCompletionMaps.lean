@@ -81,7 +81,7 @@ universe u v w
 
 /-- An element of `R^` congruent to `c` modulo `I ^ N` evaluates to the class of `c` in
 `R / I ^ N`. -/
-private theorem _root_.AdicCompletion.evalₐ_eq_mk_of_sub_mem {R : Type*} [CommRing R] (I : Ideal R)
+private theorem _root_.Stacks.AdicCompletion.evalₐ_eq_mk_of_sub_mem {R : Type*} [CommRing R] (I : Ideal R)
     (N : ℕ) {x : AdicCompletion I R} {c : R}
     (h : x - algebraMap R (AdicCompletion I R) c ∈
       (I ^ N).map (algebraMap R (AdicCompletion I R))) :

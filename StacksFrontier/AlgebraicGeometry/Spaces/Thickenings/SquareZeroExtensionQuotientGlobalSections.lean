@@ -30,9 +30,10 @@ global section of `𝒜`, read in `Γ(W', ⊤) = 𝒜(W)`.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
@@ -57,8 +58,9 @@ local instance (priority := high) hasTerminal_sheafType_sqZeroQuotGlobalSections
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (sheafToPresheaf J (Type u))
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (P : Presentation B S hS X.obj X.property)
   (hU : B.Contains (E.chartRealizedScheme (presentationChart P)))
@@ -69,8 +71,8 @@ of small étale topoi (Stacks 05ZM). -/
 theorem bijective_globalSectionMap_thickeningImmersion
     (G : Sheaf (SmallEtale.topology B S hS (E.thickeningQuotient hS P hU hR).obj) (Type u)) :
     Function.Bijective (fun a : ⊤_ _ ⟶ G =>
-      (smallEtaleRingedToposHom B S hS
-        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage.globalSectionMap a) := by
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS
+        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage a)) := by
   let t := (smallEtaleRingedToposHom B S hS (E.thickeningImmersion P hU hR)).toToposHom
   have := E.isEquivalence_pushforward_thickeningImmersion P hU hR
   have : t.inverseImage.IsEquivalence := t.adj.isEquivalence_left_of_isEquivalence_right
@@ -92,8 +94,8 @@ theorem app_eq_of_globalSectionMap_comp_quotientSheafIso_hom
         (smallEtaleRingedTopos B S hS (E.thickeningQuotient hS P hU hR)).O)
     (τ : ⊤_ Sheaf (SmallEtale.topology B S hS X.obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj E.A)
-    (hστ : (smallEtaleRingedToposHom B S hS
-        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage.globalSectionMap σ ≫
+    (hστ : (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS
+        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage σ) ≫
       (sheafCompose _ (forget CommRingCat.{u})).map (E.quotientSheafIso P hU hR).hom = τ)
     (W : OverPresentation P)
     (p : (⊤_ Sheaf (SmallEtale.topology B S hS X.obj) (Type u)).obj.obj (op W.obj))
@@ -110,7 +112,7 @@ theorem app_eq_of_globalSectionMap_comp_quotientSheafIso_hom
       (h.trans (E.inverseImageHomChartRingHom_quotientSheafIso_hom P hU hR W _)).symm)
 
 /-- The values of the terminal sheaf of sets are singletons. -/
-instance _root_.CategoryTheory.Sheaf.unique_terminal_obj_obj {C : Type*} [Category C]
+instance _root_.Stacks.CategoryTheory.Sheaf.unique_terminal_obj_obj {C : Type*} [Category C]
     {J : GrothendieckTopology C} [HasSheafify J (Type u)] (U : Cᵒᵖ) :
     Unique ((⊤_ Sheaf J (Type u)).obj.obj U) :=
   (Types.isTerminalEquivUnique _) (IsTerminal.isTerminalObj
@@ -118,7 +120,7 @@ instance _root_.CategoryTheory.Sheaf.unique_terminal_obj_obj {C : Type*} [Catego
 
 /-- **The global function given by a global section of the structure sheaf**, on sheaves of
 sets. -/
-def _root_.AlgebraicGeometry.Space.globalFunctionsOfSection {F : AlgebraicSpaces B S hS}
+def _root_.Stacks.AlgebraicGeometry.Space.globalFunctionsOfSection {F : AlgebraicSpaces B S hS}
     (σ : ⊤_ Sheaf (SmallEtale.topology B S hS F.obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS F).O) :
     globalFunctions B S hS F.obj :=
@@ -128,7 +130,7 @@ def _root_.AlgebraicGeometry.Space.globalFunctionsOfSection {F : AlgebraicSpaces
 
 /-- The value of `globalFunctionsOfSection σ` at `j` is the value of `σ` at `j` on any point
 `q` of the terminal sheaf at `j`. -/
-theorem _root_.AlgebraicGeometry.Space.globalFunctionsOfSection_apply {F : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalFunctionsOfSection_apply {F : AlgebraicSpaces B S hS}
     (σ : ⊤_ Sheaf (SmallEtale.topology B S hS F.obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS F).O)
     (j : (SmallEtale B S hS F.obj)ᵒᵖ)
@@ -164,8 +166,8 @@ theorem globalFunctionsOfSection_mul_self_eq_zero
         (smallEtaleRingedTopos B S hS (E.thickeningQuotient hS P hU hR)).O)
     (τ : ⊤_ Sheaf (SmallEtale.topology B S hS X.obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj E.A)
-    (hστ : (smallEtaleRingedToposHom B S hS
-        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage.globalSectionMap σ ≫
+    (hστ : (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS
+        (E.thickeningImmersion P hU hR)).toToposHom.inverseImage σ) ≫
       (sheafCompose _ (forget CommRingCat.{u})).map (E.quotientSheafIso P hU hR).hom = τ)
     (hτ : ∀ (W : OverPresentation P) (p : (⊤_ Sheaf (SmallEtale.topology B S hS X.obj)
         (Type u)).obj.obj (op W.obj)),
@@ -182,3 +184,4 @@ theorem globalFunctionsOfSection_mul_self_eq_zero
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

@@ -75,13 +75,15 @@ does with `IsClosedUnderBinaryProducts.closedUnderIsomorphisms`, the terminal-ob
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.GrothendieckGroup
+open scoped _root_.CategoryTheory
 
-open Limits ZeroObject
+open _root_.CategoryTheory.Limits ZeroObject
 
-variable {A : Type u} [Category.{v} A]
+variable {A : Type u} [CategoryTheory.Category.{v} A]
 
 /-! ### Biproducts of lists of objects -/
 
@@ -111,20 +113,20 @@ private lemma nonempty_listBiprod_append_iso (l₁ l₂ : List A) :
   | cons X l ih =>
     obtain ⟨e⟩ := ih
     rw [List.cons_append, listBiprod_cons, listBiprod_cons]
-    exact ⟨biprod.mapIso (Iso.refl X) e ≪≫ (biprod.associator _ _ _).symm⟩
+    exact ⟨biprod.mapIso (CategoryTheory.Iso.refl X) e ≪≫ (biprod.associator _ _ _).symm⟩
 
 /-- Two lists that are permutations of each other have isomorphic biproducts. -/
 private lemma nonempty_listBiprod_iso_of_perm {l₁ l₂ : List A} (h : l₁.Perm l₂) :
     Nonempty (listBiprod l₁ ≅ listBiprod l₂) := by
   induction h with
-  | nil => exact ⟨Iso.refl _⟩
+  | nil => exact ⟨CategoryTheory.Iso.refl _⟩
   | cons X _ ih =>
     obtain ⟨e⟩ := ih
     rw [listBiprod_cons, listBiprod_cons]
-    exact ⟨biprod.mapIso (Iso.refl X) e⟩
+    exact ⟨biprod.mapIso (CategoryTheory.Iso.refl X) e⟩
   | swap X Y l =>
     rw [listBiprod_cons, listBiprod_cons, listBiprod_cons, listBiprod_cons]
-    exact ⟨(biprod.associator _ _ _).symm ≪≫ biprod.mapIso (biprod.braiding _ _) (Iso.refl _) ≪≫
+    exact ⟨(biprod.associator _ _ _).symm ≪≫ biprod.mapIso (biprod.braiding _ _) (CategoryTheory.Iso.refl _) ≪≫
       biprod.associator _ _ _⟩
   | trans _ _ ih₁ ih₂ =>
     obtain ⟨e₁⟩ := ih₁
@@ -138,20 +140,20 @@ end ListBiprod
 /-- If `X₁ --f--> X₂ --g--> X₃` is exact, `e` is an epimorphism and `m` a monomorphism, then
 `X₁' --e ≫ f--> X₂ --g ≫ m--> X₃'` is exact. -/
 private lemma exact_mk_epi_comp_comp_mono [HasZeroMorphisms A] {X₁' X₁ X₂ X₃ X₃' : A}
-    (e : X₁' ⟶ X₁) [Epi e] (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) (m : X₃ ⟶ X₃') [Mono m]
-    (hfg : f ≫ g = 0) (h : (ShortComplex.mk f g hfg).Exact) :
-    (ShortComplex.mk (e ≫ f) (g ≫ m) (by simp [reassoc_of% hfg])).Exact := by
+    (e : X₁' ⟶ X₁) [CategoryTheory.Epi e] (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) (m : X₃ ⟶ X₃') [CategoryTheory.Mono m]
+    (hfg : f ≫ g = 0) (h : (CategoryTheory.ShortComplex.mk f g hfg).Exact) :
+    (CategoryTheory.ShortComplex.mk (e ≫ f) (g ≫ m) (by simp [reassoc_of% hfg])).Exact := by
   have hfgm : f ≫ g ≫ m = 0 := by simp [reassoc_of% hfg]
-  have h' := (ShortComplex.exact_iff_of_epi_of_isIso_of_mono (S₁ := .mk f g hfg)
+  have h' := (CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono (S₁ := .mk f g hfg)
     (S₂ := .mk f (g ≫ m) hfgm) { τ₁ := 𝟙 _, τ₂ := 𝟙 _, τ₃ := m }).1 h
-  exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono
+  exact (CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono
     (S₁ := .mk (e ≫ f) (g ≫ m) (by simp [hfgm])) (S₂ := .mk f (g ≫ m) hfgm)
     { τ₁ := e, τ₂ := 𝟙 _, τ₃ := 𝟙 _ }).2 h'
 
 /-- The short complex `Y --inr--> X ⊞ Y --fst--> X` is exact: it is split. -/
-private lemma exact_inr_fst [Preadditive A] [HasZeroObject A] (X Y : A) [HasBinaryBiproduct X Y] :
-    (ShortComplex.mk (biprod.inr : Y ⟶ X ⊞ Y) biprod.fst biprod.inr_fst).Exact :=
-  ShortComplex.Splitting.exact
+private lemma exact_inr_fst [CategoryTheory.Preadditive A] [HasZeroObject A] (X Y : A) [HasBinaryBiproduct X Y] :
+    (CategoryTheory.ShortComplex.mk (biprod.inr : Y ⟶ X ⊞ Y) biprod.fst biprod.inr_fst).Exact :=
+  CategoryTheory.ShortComplex.Splitting.exact
     { r := biprod.snd
       s := biprod.inl
       f_r := by simp
@@ -160,29 +162,29 @@ private lemma exact_inr_fst [Preadditive A] [HasZeroObject A] (X Y : A) [HasBina
 
 /-- The homology of the short complex `X --0--> Y --0--> X` is `Y`. -/
 private lemma nonempty_homology_zeros [HasZeroMorphisms A] (X Y : A) :
-    Nonempty ((ShortComplex.mk (0 : X ⟶ Y) (0 : Y ⟶ X) comp_zero).homology ≅ Y) :=
-  ⟨((ShortComplex.mk (0 : X ⟶ Y) (0 : Y ⟶ X) comp_zero).asIsoHomologyπ rfl).symm ≪≫
-    ShortComplex.cyclesIsoX₂ _ rfl⟩
+    Nonempty ((CategoryTheory.ShortComplex.mk (0 : X ⟶ Y) (0 : Y ⟶ X) comp_zero).homology ≅ Y) :=
+  ⟨((CategoryTheory.ShortComplex.mk (0 : X ⟶ Y) (0 : Y ⟶ X) comp_zero).asIsoHomologyπ rfl).symm ≪≫
+    CategoryTheory.ShortComplex.cyclesIsoX₂ _ rfl⟩
 
 /-- The homology of a short complex isomorphic to `(0 : Y ⟶ X) ⊞ d` (with `d` exact) is `X`. -/
-private lemma homology_iso_of_iso_biprod_zeros [Preadditive A] [HasBinaryBiproducts A]
-    [CategoryWithHomology A] {X Y X₀ X₁ : A}
+private lemma homology_iso_of_iso_biprod_zeros [CategoryTheory.Preadditive A] [HasBinaryBiproducts A]
+    [CategoryTheory.CategoryWithHomology A] {X Y X₀ X₁ : A}
     (d : X₀ ⟶ X₁) (d' : X₁ ⟶ X₀)
-    (w : d ≫ d' = 0) (h : (ShortComplex.mk d d' w).Exact)
-    (W : biprod.map (0 : Y ⟶ X) d ≫ biprod.map (0 : X ⟶ Y) d' = 0) {S : ShortComplex A}
+    (w : d ≫ d' = 0) (h : (CategoryTheory.ShortComplex.mk d d' w).Exact)
+    (W : biprod.map (0 : Y ⟶ X) d ≫ biprod.map (0 : X ⟶ Y) d' = 0) {S : CategoryTheory.ShortComplex A}
     (i : S ≅ .mk (biprod.map (0 : Y ⟶ X) d) (biprod.map (0 : X ⟶ Y) d') W) :
     Nonempty (S.homology ≅ X) := by
   obtain ⟨i₂⟩ := nonempty_homology_zeros Y X
-  exact ⟨ShortComplex.homologyMapIso i ≪≫
+  exact ⟨CategoryTheory.ShortComplex.homologyMapIso i ≪≫
     ShortComplex.homologyBiprodIso (.mk (0 : Y ⟶ X) (0 : X ⟶ Y) comp_zero) (.mk d d' w) ≪≫
-    biprod.mapIso i₂ (Iso.refl _) ≪≫
-    (isoBiprodZero ((ShortComplex.exact_iff_isZero_homology _).1 h)).symm⟩
+    biprod.mapIso i₂ (CategoryTheory.Iso.refl _) ≪≫
+    (isoBiprodZero ((CategoryTheory.ShortComplex.exact_iff_isZero_homology _).1 h)).symm⟩
 
 /-! ### The certificate and the realisation -/
 
 section Realisation
 
-variable [Preadditive A] [HasZeroObject A] [HasBinaryBiproducts A] [CategoryWithHomology A]
+variable [CategoryTheory.Preadditive A] [HasZeroObject A] [HasBinaryBiproducts A] [CategoryTheory.CategoryWithHomology A]
 
 /-- The certificate carried by the induction over the subgroup generated by the relations: every
 element `y` of that subgroup is `Σ u - Σ v` for two lists of objects `u` and `v`, and there is a
@@ -191,7 +193,7 @@ element `y` of that subgroup is `Σ u - Σ v` for two lists of objects `u` and `
 private lemma exists_exact_of_mem_closure {y : FreeAddCommGroup A}
     (hy : y ∈ AddSubgroup.closure (relations A)) :
     ∃ (X₀ X₁ : A) (d₀ : X₀ ⟶ X₁) (d₁ : X₁ ⟶ X₀) (w₀ : d₀ ≫ d₁ = 0) (w₁ : d₁ ≫ d₀ = 0),
-      (ShortComplex.mk d₀ d₁ w₀).Exact ∧ (ShortComplex.mk d₁ d₀ w₁).Exact ∧
+      (CategoryTheory.ShortComplex.mk d₀ d₁ w₀).Exact ∧ (CategoryTheory.ShortComplex.mk d₁ d₀ w₁).Exact ∧
       ∃ u v : List A, y = (u.map .of).sum - (v.map .of).sum ∧
         Nonempty (X₀ ≅ listBiprod v) ∧ Nonempty (X₁ ≅ listBiprod u) := by
   induction hy using AddSubgroup.closure_induction with
@@ -207,15 +209,15 @@ private lemma exists_exact_of_mem_closure {y : FreeAddCommGroup A}
     · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
       abel
     · rw [listBiprod_cons, listBiprod_cons, listBiprod_nil]
-      exact ⟨biprod.mapIso (Iso.refl _) (isoBiprodZero (isZero_zero A))⟩
+      exact ⟨biprod.mapIso (CategoryTheory.Iso.refl _) (isoBiprodZero (isZero_zero A))⟩
     · rw [listBiprod_cons, listBiprod_nil]
       exact ⟨isoBiprodZero (isZero_zero A)⟩
   | zero =>
     have e : Nonempty ((0 : A) ≅ listBiprod []) := by
       rw [listBiprod_nil]
-      exact ⟨Iso.refl _⟩
-    exact ⟨0, 0, 0, 0, comp_zero, comp_zero, ShortComplex.exact_of_isZero_X₂ _ (isZero_zero A),
-      ShortComplex.exact_of_isZero_X₂ _ (isZero_zero A), [], [], by simp, e, e⟩
+      exact ⟨CategoryTheory.Iso.refl _⟩
+    exact ⟨0, 0, 0, 0, comp_zero, comp_zero, CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero A),
+      CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero A), [], [], by simp, e, e⟩
   | add y y' _ _ ih ih' =>
     obtain ⟨X₀, X₁, d₀, d₁, w₀, w₁, h₀, h₁, u, v, rfl, ⟨e₀⟩, ⟨e₁⟩⟩ := ih
     obtain ⟨X₀', X₁', d₀', d₁', w₀', w₁', h₀', h₁', u', v', rfl, ⟨e₀'⟩, ⟨e₁'⟩⟩ := ih'
@@ -236,8 +238,8 @@ private lemma exists_exact_of_mem_closure {y : FreeAddCommGroup A}
 `H⁰ = Ker ψ / Im φ ≅ X` and `H¹ = Ker φ / Im ψ ≅ Y`. -/
 private lemma exists_homology_iso_of_of_eq_of {X Y : A} (h : of X = of Y) :
     ∃ (M : A) (φ ψ : M ⟶ M) (hφψ : φ ≫ ψ = 0) (hψφ : ψ ≫ φ = 0),
-      Nonempty ((ShortComplex.mk φ ψ hφψ).homology ≅ X) ∧
-        Nonempty ((ShortComplex.mk ψ φ hψφ).homology ≅ Y) := by
+      Nonempty ((CategoryTheory.ShortComplex.mk φ ψ hφψ).homology ≅ X) ∧
+        Nonempty ((CategoryTheory.ShortComplex.mk ψ φ hψφ).homology ≅ Y) := by
   obtain ⟨X₀, X₁, d₀, d₁, w₀, w₁, h₀, h₁, u, v, huv, ⟨e₀⟩, ⟨e₁⟩⟩ :=
     exists_exact_of_mem_closure (of_eq_of_iff.1 h.symm)
   have hperm : (Y :: v).Perm (X :: u) := by
@@ -248,7 +250,7 @@ private lemma exists_homology_iso_of_of_eq_of {X Y : A} (h : of X = of Y) :
   rw [listBiprod_cons, listBiprod_cons] at he
   obtain ⟨e⟩ := he
   let E : Y ⊞ X₀ ≅ X ⊞ X₁ :=
-    biprod.mapIso (Iso.refl Y) e₀ ≪≫ e ≪≫ biprod.mapIso (Iso.refl X) e₁.symm
+    biprod.mapIso (CategoryTheory.Iso.refl Y) e₀ ≪≫ e ≪≫ biprod.mapIso (CategoryTheory.Iso.refl X) e₁.symm
   let D₀ : Y ⊞ X₀ ⟶ X ⊞ X₁ := biprod.map 0 d₀
   let D₁ : X ⊞ X₁ ⟶ Y ⊞ X₀ := biprod.map 0 d₁
   have W₀ : D₀ ≫ D₁ = 0 :=
@@ -257,15 +259,15 @@ private lemma exists_homology_iso_of_of_eq_of {X Y : A} (h : of X = of Y) :
     (ShortComplex.biprodMk (.mk (0 : X ⟶ Y) (0 : Y ⟶ X) comp_zero) (.mk d₁ d₀ w₁)).zero
   refine ⟨Y ⊞ X₀, D₀ ≫ E.inv, E.hom ≫ D₁, by simp [W₀], by simp [reassoc_of% W₁], ?_, ?_⟩
   · exact homology_iso_of_iso_biprod_zeros d₀ d₁ w₀ h₀ W₀
-      (ShortComplex.isoMk (Iso.refl _) E (Iso.refl _) (by simp [D₀]) (by simp [D₁]))
+      (CategoryTheory.ShortComplex.isoMk (CategoryTheory.Iso.refl _) E (CategoryTheory.Iso.refl _) (by simp [D₀]) (by simp [D₁]))
   · exact homology_iso_of_iso_biprod_zeros d₁ d₀ w₁ h₁ W₁
-      (ShortComplex.isoMk E (Iso.refl _) E (by simp [D₁]) (by simp [D₀]))
+      (CategoryTheory.ShortComplex.isoMk E (CategoryTheory.Iso.refl _) E (by simp [D₁]) (by simp [D₀]))
 
 end Realisation
 
 /-! ### Stacks 02MX (2) -/
 
-variable [Abelian A]
+variable [CategoryTheory.Abelian A]
 
 /-- The realisation theorem, the key step of Stacks 02MX (2): two objects `X` and `Y` of `A`
 have the same class in `K₀(A)` if and only if there is a 2-periodic complex
@@ -274,8 +276,8 @@ have the same class in `K₀(A)` if and only if there is a 2-periodic complex
 @[stacks 02MX "(2), key step: `[X] = [Y]` iff `X ≅ H⁰`, `Y ≅ H¹` for some `(M, φ, ψ)`"]
 theorem of_eq_of_iff_exists_homology_iso {X Y : A} :
     of X = of Y ↔ ∃ (M : A) (φ ψ : M ⟶ M) (hφψ : φ ≫ ψ = 0) (hψφ : ψ ≫ φ = 0),
-      Nonempty ((ShortComplex.mk φ ψ hφψ).homology ≅ X) ∧
-        Nonempty ((ShortComplex.mk ψ φ hψφ).homology ≅ Y) := by
+      Nonempty ((CategoryTheory.ShortComplex.mk φ ψ hφψ).homology ≅ X) ∧
+        Nonempty ((CategoryTheory.ShortComplex.mk ψ φ hψφ).homology ≅ Y) := by
   refine ⟨exists_homology_iso_of_of_eq_of, ?_⟩
   rintro ⟨M, φ, ψ, hφψ, hψφ, ⟨e₀⟩, ⟨e₁⟩⟩
   rw [← of_eq_of_iso e₀, ← of_eq_of_iso e₁]
@@ -290,11 +292,11 @@ Serre subcategory, where it reads `map_ι_eq_zero_iff P P.shortExact_map_ι x`; 
 `ObjectProperty.SerreClassLocalization.exact_map_iff`, the homology objects satisfy `P` if and
 only if the complex becomes exact in the Serre quotient of `A` by `P`. -/
 @[stacks 02MX "(2), for any `P` containing `0` and closed under `⊞`"]
-theorem map_ι_eq_zero_iff (P : ObjectProperty A) [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
-    (hι : ∀ ⦃S : ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
+theorem map_ι_eq_zero_iff (P : CategoryTheory.ObjectProperty A) [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
+    (hι : ∀ ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
     (x : GrothendieckGroup P.FullSubcategory) :
     map P.ι hι x = 0 ↔ ∃ (M : A) (φ ψ : M ⟶ M) (hφψ : φ ≫ ψ = 0) (hψφ : ψ ≫ φ = 0)
-      (h₀ : P (ShortComplex.mk φ ψ hφψ).homology) (h₁ : P (ShortComplex.mk ψ φ hψφ).homology),
+      (h₀ : P (CategoryTheory.ShortComplex.mk φ ψ hφψ).homology) (h₁ : P (CategoryTheory.ShortComplex.mk ψ φ hψφ).homology),
       x = of ⟨_, h₀⟩ - of ⟨_, h₁⟩ := by
   constructor
   · intro hx
@@ -306,7 +308,7 @@ theorem map_ι_eq_zero_iff (P : ObjectProperty A) [P.ContainsZero] [P.IsClosedUn
         hPZ hX⟩
     have := HasBinaryBiproducts.of_hasBinaryProducts (C := P.FullSubcategory)
     obtain ⟨X, Y, rfl⟩ := exists_eq_of_sub_of x
-    rw [map_sub, map_of, map_of, sub_eq_zero, ObjectProperty.ι_obj, ObjectProperty.ι_obj] at hx
+    rw [map_sub, map_of, map_of, sub_eq_zero, CategoryTheory.ObjectProperty.ι_obj, CategoryTheory.ObjectProperty.ι_obj] at hx
     obtain ⟨M, φ, ψ, hφψ, hψφ, ⟨e₀⟩, ⟨e₁⟩⟩ := of_eq_of_iff_exists_homology_iso.1 hx
     have h₀ := P.prop_of_iso e₀.symm X.property
     have h₁ := P.prop_of_iso e₁.symm Y.property
@@ -314,7 +316,8 @@ theorem map_ι_eq_zero_iff (P : ObjectProperty A) [P.ContainsZero] [P.IsClosedUn
     rw [of_eq_of_iso (P.isoMk (X := ⟨_, h₀⟩) (Y := X) e₀),
       of_eq_of_iso (P.isoMk (X := ⟨_, h₁⟩) (Y := Y) e₁)]
   · rintro ⟨M, φ, ψ, hφψ, hψφ, h₀, h₁, rfl⟩
-    rw [map_sub, map_of, map_of, ObjectProperty.ι_obj, ObjectProperty.ι_obj, sub_eq_zero]
+    rw [map_sub, map_of, map_of, CategoryTheory.ObjectProperty.ι_obj, CategoryTheory.ObjectProperty.ι_obj, sub_eq_zero]
     exact of_homology_eq_of_homology φ ψ hφψ hψφ
 
 end CategoryTheory.GrothendieckGroup
+end Stacks

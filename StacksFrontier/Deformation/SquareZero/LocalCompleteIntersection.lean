@@ -655,7 +655,7 @@ section Main
 kernel is a Koszul-regular ideal. -/
 private theorem presentation_of_isLocalCompleteIntersection
     {A : Type u₂} {B : Type u₃} [CommRing A] [CommRing B] [Algebra A B]
-    (h : (algebraMap A B).IsLocalCompleteIntersection) :
+    (h : (RingHom.IsLocalCompleteIntersection (algebraMap A B))) :
     ∃ (n : ℕ) (p : MvPolynomial (Fin n) A →+* B), Function.Surjective p ∧
       (∀ a : A, p (MvPolynomial.C a) = algebraMap A B a) ∧
       Ideal.IsKoszulRegular (RingHom.ker p) := by
@@ -671,7 +671,7 @@ square-zero extension problem over `A' → A` with target `B` and prescribed ker
 @[stacks 08S6]
 public theorem nonempty_compatibleExtension_of_isLocalCompleteIntersection
     (S : SquareZeroExtensionProblem.{u₁, u₂, u₃, u₄})
-    (h : (algebraMap S.A S.B).IsLocalCompleteIntersection) :
+    (h : (RingHom.IsLocalCompleteIntersection (algebraMap S.A S.B))) :
     Nonempty (S.CompatibleExtension.{max u₁ (max u₂ (max u₃ u₄))}) := by
   classical
   obtain ⟨n, p, hps, hpC, hJreg⟩ := presentation_of_isLocalCompleteIntersection h

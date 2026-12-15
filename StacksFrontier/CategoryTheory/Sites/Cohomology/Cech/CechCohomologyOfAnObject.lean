@@ -105,13 +105,13 @@ def cechComplexCoveringFunctor (F : Cᵒᵖ ⥤ A) :
     (Covering.{w} J U)ᵒᵖ ⥤ CochainComplex A ℕ where
   obj X := cechComplex X.unop.toPreZeroHypercover F
   map {X Y} ψ := cechComplexMap Y.unop.toPreZeroHypercover X.unop.toPreZeroHypercover
-    ((PreZeroHypercover.homOverIdEquivHom _ _).symm ψ.unop) F
+    ((CategoryTheory.PreZeroHypercover.homOverIdEquivHom _ _).symm ψ.unop) F
   map_id X := cechComplexMap_id X.unop.toPreZeroHypercover F
   map_comp {X Y Z} ψ₁ ψ₂ :=
     (cechComplexMap_comp Z.unop.toPreZeroHypercover Y.unop.toPreZeroHypercover
       X.unop.toPreZeroHypercover
-      ((PreZeroHypercover.homOverIdEquivHom _ _).symm ψ₂.unop)
-      ((PreZeroHypercover.homOverIdEquivHom _ _).symm ψ₁.unop)
+      ((CategoryTheory.PreZeroHypercover.homOverIdEquivHom _ _).symm ψ₂.unop)
+      ((CategoryTheory.PreZeroHypercover.homOverIdEquivHom _ _).symm ψ₁.unop)
       (Category.comp_id (𝟙 U)) F).symm
 
 /-- The Čech complex functor sends a covering `X` to the Čech complex of `F` with respect to `X`.
@@ -127,7 +127,7 @@ theorem cechComplexCoveringFunctor_obj (F : Cᵒᵖ ⥤ A) (X : (Covering.{w} J 
 theorem cechComplexCoveringFunctor_map (F : Cᵒᵖ ⥤ A) {X Y : (Covering.{w} J U)ᵒᵖ} (ψ : X ⟶ Y) :
     (cechComplexCoveringFunctor.{w} J U F).map ψ =
       cechComplexMap Y.unop.toPreZeroHypercover X.unop.toPreZeroHypercover
-        ((PreZeroHypercover.homOverIdEquivHom _ _).symm ψ.unop) F :=
+        ((CategoryTheory.PreZeroHypercover.homOverIdEquivHom _ _).symm ψ.unop) F :=
   rfl
 
 end Diagram
@@ -228,7 +228,7 @@ def isColimitWhiskerSingletonCovering
     [HasColimit (cechCohomologyCoveringFunctor.{w} J U F n)] :
     IsColimit ((colimit.cocone (cechCohomologyCoveringFunctor.{w} J U F n)).whisker
       (singletonCoveringInclusion.{w} J U).op) :=
-  isColimitWhiskerOfInvertsUnit (coproductCoveringAdjunction.{w} J U) _
+  CategoryTheory.Limits.isColimitWhiskerOfInvertsUnit (coproductCoveringAdjunction.{w} J U) _
     (colimit.isColimit (cechCohomologyCoveringFunctor.{w} J U F n))
     (fun E ↦ isIso_cechCohomologyCoveringFunctor_map_unit J U huniv F n E)
 
@@ -241,7 +241,7 @@ theorem hasColimit_whisker_singletonCoveringInclusion
     [HasColimit (cechCohomologyCoveringFunctor.{w} J U F n)] :
     HasColimit ((singletonCoveringInclusion.{w} J U).op ⋙
       cechCohomologyCoveringFunctor.{w} J U F n) :=
-  hasColimit_whisker_of_invertsUnit (coproductCoveringAdjunction.{w} J U)
+  CategoryTheory.Limits.hasColimit_whisker_of_invertsUnit (coproductCoveringAdjunction.{w} J U)
     (fun E ↦ isIso_cechCohomologyCoveringFunctor_map_unit J U huniv F n E)
 
 /-- **Stacks 03P0.** The isomorphism form of
@@ -257,7 +257,7 @@ def cechCohomologyOfObjectIsoColimitSingleton
     colimit ((singletonCoveringInclusion.{w} J U).op ⋙
         cechCohomologyCoveringFunctor.{w} J U F n) ≅
       cechCohomologyOfObject.{w} J U F n :=
-  colimitIsoOfInvertsUnit (coproductCoveringAdjunction.{w} J U)
+  CategoryTheory.Limits.colimitIsoOfInvertsUnit (coproductCoveringAdjunction.{w} J U)
     (fun E ↦ isIso_cechCohomologyCoveringFunctor_map_unit J U huniv F n E)
 
 /-- **Stacks 03P0.** The comparison of
@@ -280,7 +280,7 @@ theorem ι_cechCohomologyOfObjectIsoColimitSingleton
         (cechCohomologyOfObjectIsoColimitSingleton.{w} J U huniv F n).hom =
       colimit.ι (cechCohomologyCoveringFunctor.{w} J U F n)
         ((singletonCoveringInclusion.{w} J U).op.obj V) :=
-  ι_colimitIsoOfInvertsUnit (coproductCoveringAdjunction.{w} J U) _ V
+  CategoryTheory.Limits.ι_colimitIsoOfInvertsUnit (coproductCoveringAdjunction.{w} J U) _ V
 
 end Reflection
 

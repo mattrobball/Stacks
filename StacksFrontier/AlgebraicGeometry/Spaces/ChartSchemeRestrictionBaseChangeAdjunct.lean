@@ -39,9 +39,10 @@ base-change isomorphism `restrictToChartBaseChangeIso` of the chart restriction 
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,7 +58,7 @@ of `AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartIso`, followed by t
 theorem restrictToChartSchemeBaseChangeIso_inv_eq {U' U : BigFppfOver B S hS} (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (restrictToChartSchemeBaseChangeIso r N hN).inv =
       (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
           (restrictToChartSchemeIdEtaleChartIso B S hS U N).hom ≫
@@ -74,7 +75,7 @@ of the inverse of `AlgebraicGeometry.Space.restrictToChartSchemeBaseChangeIsoHea
 theorem homEquiv_restrictToChartSchemeBaseChangeIso_inv {U' U : BigFppfOver B S hS} (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (Scheme.Modules.pullbackPushforwardAdjunction
           ((BigFppfOver.toScheme B S hS).map r)).homEquiv _ _
         (restrictToChartSchemeBaseChangeIso r N hN).inv =
@@ -93,14 +94,14 @@ theorem homEquiv_restrictToChartSchemeBaseChangeIso_inv_unit {U' U : BigFppfOver
     (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (Scheme.Modules.pullbackPushforwardAdjunction
           ((BigFppfOver.toScheme B S hS).map r)).homEquiv _ _
         (restrictToChartSchemeBaseChangeIso r N hN).inv =
       (restrictToChartSchemeIdEtaleChartIso B S hS U N).hom ≫
         ((Scheme.Modules.pullbackPushforwardAdjunction
                 ((BigFppfOver.toScheme B S hS).map r)).unit.app
-            ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+            ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
               ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)) ≫
           (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map r)).map
@@ -116,7 +117,7 @@ variable {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Z.obj).obj V)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
 
 /-- **The adjunct of `AlgebraicGeometry.Space.restrictToChartBaseChangeIso`, with its represented
 half peeled.**  Along the Zariski pullback–pushforward adjunction of the morphism of chart
@@ -152,3 +153,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

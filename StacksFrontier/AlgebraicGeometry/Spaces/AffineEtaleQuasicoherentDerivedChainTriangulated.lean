@@ -111,6 +111,7 @@ does not match syntactically.
 * [Stacks Project, Tag 0GZS](https://stacks.math.columbia.edu/tag/0GZS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.Space.AffineEtale.hasSheafify_max
   AlgebraicGeometry.Space.AffineEtale.wEqualsLocallyBijective_max
@@ -123,7 +124,7 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 open Stacks.ModulesOnACategory.ChaoticComparison
@@ -131,6 +132,7 @@ open Stacks.ModulesOnACategory.ChaoticComparison
 universe u w v v' u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 section Transport
 
@@ -207,8 +209,9 @@ end Lift
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Category (4) -/
@@ -272,7 +275,7 @@ functor, being a right derived functor. -/
 theorem isTriangulated_isCartesianPushforward_affineEtale : ObjectProperty.IsTriangulated
     (IsCartesianPushforward.{w} (affineEtaleRingRestriction B S hS F hF)
       (affineEtaleBaseChangeData.{u, w} B S hS F hF)) :=
-  ObjectProperty.isTriangulated_inverseImage_of_commShift
+  CategoryTheory.ObjectProperty.isTriangulated_inverseImage_of_commShift
     (derivedEpsilonPushforward.{w} (affineEtaleRingRestriction B S hS F hF))
     (derivedEpsilonPushforwardCommShift.{w} (affineEtaleRingRestriction B S hS F hF))
     (derivedEpsilonPushforward_isTriangulated.{w} (affineEtaleRingRestriction B S hS F hF))
@@ -373,7 +376,7 @@ theorem isTriangulated_quasicoherentDerivedChart :
   have := isTriangulated_affineEtaleRingedSiteQuasicoherentDerived.{u, w} B S hS F hF
   have := isClosedUnderIsomorphisms_affineEtaleRingedSiteQuasicoherentDerived.{u, w} B S hS F hF
   exact derivedCategoryB_inverseImage_affineEtaleRestrictionEquivalence.{u, w} B S hS F hF ▸
-    ObjectProperty.isTriangulated_inverseImage_of_commShift
+    CategoryTheory.ObjectProperty.isTriangulated_inverseImage_of_commShift
       (affineEtaleRestrictionEquivalence.{u, max (u + 1) w}
         B S hS F hF).functor.mapDerivedCategory
       inferInstance
@@ -437,7 +440,7 @@ registered on
 @[instance_reducible]
 noncomputable def commShiftAffineEtaleChartChaoticQuasicoherentQCEquivalence :
     (affineEtaleChartChaoticQuasicoherentQCEquivalence.{u, w} B S hS F hF).functor.CommShift ℤ :=
-  ObjectProperty.commShiftOfCompι (IsQC.{w} (affineEtaleBaseChangeData.{u, w} B S hS F hF))
+  CategoryTheory.ObjectProperty.commShiftOfCompι (IsQC.{w} (affineEtaleBaseChangeData.{u, w} B S hS F hF))
     (affineEtaleChartChaoticQuasicoherentQCEquivalence.{u, w} B S hS F hF).functor
     (ObjectProperty.ι (hasQuasicoherentCohomologyAffineEtaleChart.{u, w} B S hS F hF))
     inferInstance
@@ -453,7 +456,7 @@ the instance found here rather than a structure introduced in this statement.  I
 the inclusion of `D_QCoh(F_{affine}, 𝒪_F)` into `D(F_{affine}, 𝒪_F)`, which is triangulated. -/
 theorem isTriangulated_affineEtaleChartChaoticQuasicoherentQCEquivalence :
     (affineEtaleChartChaoticQuasicoherentQCEquivalence.{u, w} B S hS F hF).functor.IsTriangulated :=
-  ObjectProperty.isTriangulated_of_compι
+  CategoryTheory.ObjectProperty.isTriangulated_of_compι
     (IsQC.{w} (affineEtaleBaseChangeData.{u, w} B S hS F hF))
     (affineEtaleChartChaoticQuasicoherentQCEquivalence.{u, w} B S hS F hF).functor
     (ObjectProperty.ι (hasQuasicoherentCohomologyAffineEtaleChart.{u, w} B S hS F hF))
@@ -475,7 +478,7 @@ noncomputable def commShiftAffineEtaleChartQuasicoherentDerivedChaoticEquivalenc
     (affineEtaleChartQuasicoherentDerivedChaoticEquivalence.{u, w} B S hS F
       hF).functor.CommShift ℤ :=
   letI := derivedEpsilonPushforwardCommShift.{w} (affineEtaleRingRestriction B S hS F hF)
-  ObjectProperty.commShiftOfCompι
+  CategoryTheory.ObjectProperty.commShiftOfCompι
     (hasQuasicoherentCohomologyAffineEtaleChart.{u, w} B S hS F hF)
     (affineEtaleChartQuasicoherentDerivedChaoticEquivalence.{u, w} B S hS F hF).functor
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
@@ -498,7 +501,7 @@ theorem isTriangulated_affineEtaleChartQuasicoherentDerivedChaoticEquivalence :
       hF).functor.IsTriangulated :=
   let := derivedEpsilonPushforwardCommShift.{w} (affineEtaleRingRestriction B S hS F hF)
   have := derivedEpsilonPushforward_isTriangulated.{w} (affineEtaleRingRestriction B S hS F hF)
-  ObjectProperty.isTriangulated_of_compι
+  CategoryTheory.ObjectProperty.isTriangulated_of_compι
     (hasQuasicoherentCohomologyAffineEtaleChart.{u, w} B S hS F hF)
     (affineEtaleChartQuasicoherentDerivedChaoticEquivalence.{u, w} B S hS F hF).functor
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
@@ -537,7 +540,7 @@ noncomputable def commShiftQuasicoherentDerivedAffineEtaleChartEquivalence :
       (affineEtaleRestrictionEquivalence.{u, max (u + 1) w}
         B S hS F hF).functor.mapDerivedCategory).CommShift ℤ :=
     Functor.CommShift.comp _ _
-  ObjectProperty.commShiftOfCompι
+  CategoryTheory.ObjectProperty.commShiftOfCompι
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u,
       max (u + 1) w} (affineEtaleRingRestriction B S hS F hF)))
     (quasicoherentDerivedAffineEtaleChartEquivalence.{u, w} B S hS F hF).functor
@@ -595,7 +598,7 @@ theorem isTriangulated_quasicoherentDerivedAffineEtaleChartEquivalence :
   have addD : ∀ n : ℤ, (shiftFunctor (DerivedCategory
       (SheafOfModules.{max (u + 1) w} (affineEtaleRingRestriction B S hS F hF))) n).Additive :=
     fun _ => inferInstance
-  @ObjectProperty.isTriangulated_of_compι _ _ _ _ _ _ _ addC _ _ _ _ addD _
+  @CategoryTheory.ObjectProperty.isTriangulated_of_compι _ _ _ _ _ _ _ addC _ _ _ _ addD _
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u,
       max (u + 1) w} (affineEtaleRingRestriction B S hS F hF)))
     (isTriangulated_affineEtaleChartQuasicoherentDerived.{u, w} B S hS F hF)
@@ -756,3 +759,4 @@ theorem isTriangulatedEquivalence_quasicoherentDerivedAffineEtaleChain :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

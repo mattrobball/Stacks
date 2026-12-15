@@ -110,13 +110,13 @@ variable {S} in
 sums. -/
 theorem extAcyclic_biprod
     {X Y : Sheaf S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}}
-    (hX : S.abelianLowerShriekAdjunction.extAcyclic X)
-    (hY : S.abelianLowerShriekAdjunction.extAcyclic Y) :
-    S.abelianLowerShriekAdjunction.extAcyclic (X ⊞ Y) := by
+    (hX : (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction X))
+    (hY : (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction Y)) :
+    (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction (X ⊞ Y)) := by
   have : HasCoproduct (pairFunction X Y) := (inferInstance : HasBinaryCoproduct X Y)
-  exact S.abelianLowerShriekAdjunction.extAcyclic_of_iso (biprod.isoCoprod X Y).symm
-    (S.abelianLowerShriekAdjunction.extAcyclic_coproduct (pairFunction X Y)
-      (by rintro (_ | _) <;> assumption))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso S.abelianLowerShriekAdjunction (biprod.isoCoprod X Y).symm
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct S.abelianLowerShriekAdjunction (pairFunction X Y)
+      (by rintro (_ | _) <;> assumption))))
 
 variable {S} in
 /-- A direct sum of the free abelian sheaves `j_{U'!} ℤ_{U'}` is `Ext`-acyclic for
@@ -126,7 +126,7 @@ theorem extAcyclic_of_isSumOfExtensionByZeroUnitsAb
     {X : Sheaf S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}}
     (hX : Stacks.Cohomology.DerivedLowerShriek.IsSumOfExtensionByZeroUnitsAb.{max w u₀ u₁ u₂
       v₀ v₁ v₂} S.sourceTopology X) :
-    S.abelianLowerShriekAdjunction.extAcyclic X := by
+    (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction X) := by
   obtain ⟨ι, U, ⟨e⟩⟩ := hX
   have hcol : HasColimitsOfShape (Discrete ι)
       (Sheaf S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}) :=
@@ -135,8 +135,8 @@ theorem extAcyclic_of_isSumOfExtensionByZeroUnitsAb
     Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{max w u₀ u₁ u₂ v₀ v₁ v₂}
       S.sourceTopology (U i)
   have : HasCoproduct Y := @HasColimitsOfShape.has_colimit _ _ _ _ hcol _
-  refine S.abelianLowerShriekAdjunction.extAcyclic_of_iso e ?_
-  exact S.abelianLowerShriekAdjunction.extAcyclic_coproduct Y fun i I _ n hn =>
+  refine (CategoryTheory.Adjunction.extAcyclic_of_iso S.abelianLowerShriekAdjunction e) ?_
+  exact (CategoryTheory.Adjunction.extAcyclic_coproduct S.abelianLowerShriekAdjunction Y) fun i I _ n hn =>
     S.subsingleton_ext_extensionByZeroUnitAb_abelianInverseImage (U i) I n hn
 
 section Derived
@@ -155,11 +155,11 @@ theorem derives_cellular :
         (IsSumOfExtensionByZeroUnits S.sourceModuleRing)).HasLeftResolutions ∧
       (cellularLocalizerMorphism (IsSumOfExtensionByZeroUnits S.sourceModuleRing)).Derives
         (S.moduleLowerShriekOnHomotopy ⋙ DerivedCategory.Qh) ∧
-      (cellularLocalizerMorphism S.abelianLowerShriekAdjunction.extAcyclic).HasLeftResolutions ∧
-      (cellularLocalizerMorphism S.abelianLowerShriekAdjunction.extAcyclic).Derives
+      (cellularLocalizerMorphism (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction)).HasLeftResolutions ∧
+      (cellularLocalizerMorphism (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction)).Derives
         (S.abelianLowerShriekOnHomotopy ⋙ DerivedCategory.Qh) := by
   let P := IsSumOfExtensionByZeroUnits S.sourceModuleRing
-  let P' := S.abelianLowerShriekAdjunction.extAcyclic
+  let P' := (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction)
   have : Small.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.source := small_max.{max w u₀ u₁ v₀ v₁ v₂, u₂} _
   have : HasExactColimitsOfShape ℕ
       (SheafOfModules.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceModuleRing) :=
@@ -188,7 +188,7 @@ theorem derives_cellular :
       L.Acyclic → ((S.abelianLowerShriek.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         L).Acyclic := fun a L hLE hLP hL => by
     have := hLE
-    exact S.abelianLowerShriekAdjunction.map_acyclic_of_extAcyclic L a hL hLP
+    exact (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic S.abelianLowerShriekAdjunction L a hL hLP)
   exact ⟨hasLeftResolutions_cellularLocalizerMorphism P hsum hP,
     derives_cellularLocalizerMorphism S.moduleLowerShriek P hsum hP S.moduleLowerShriekAcyclic,
     hasLeftResolutions_cellularLocalizerMorphism P' hsum' hP',
@@ -201,7 +201,7 @@ of the homotopy category cellular for the class of `Ext`-acyclic abelian sheaves
 its cellular complexes form a left derivability structure on which `g_!^{Ab}` inverts
 quasi-isomorphisms. -/
 theorem isIso_derivedAbelianLowerShriekComparison_app
-    (X : (cellular S.abelianLowerShriekAdjunction.extAcyclic).FullSubcategory) :
+    (X : (cellular (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction)).FullSubcategory) :
     IsIso (S.derivedAbelianLowerShriekComparison.app X.obj) := by
   obtain ⟨-, -, hres', hder'⟩ := S.derives_cellular
   have := isLeftDerivabilityStructure_cellularLocalizerMorphism _ hres'
@@ -265,7 +265,7 @@ theorem isLeftDerivedFunctor_derivedForgetAbelianLowerShriek :
   · obtain ⟨K, hK, ⟨e⟩⟩ := hX
     rw [NatTrans.isIso_app_iff_of_iso _ e]
     have hK' := IsPCellular.map S.sourceModuleForget
-      (P' := S.abelianLowerShriekAdjunction.extAcyclic)
+      (P' := (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction))
       (fun M hM => S.extAcyclic_toSheaf_of_isSumOfExtensionByZeroUnits M hM) hK
     have h1 := S.isIso_derivedAbelianLowerShriekComparison_app
       ⟨_, ⟨_, hK', ⟨Iso.refl _⟩⟩⟩

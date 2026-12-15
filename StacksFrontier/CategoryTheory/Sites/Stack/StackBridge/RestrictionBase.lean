@@ -24,17 +24,20 @@ here, and it is the seed from which that conclusion is drawn in
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
@@ -43,14 +46,14 @@ omit [p.IsFibered] in
 are named. -/
 lemma exists_isHomLift_base {R S : 𝒞} {a b : 𝒳} (ha : p.obj a = R) (hb : p.obj b = S) (φ : a ⟶ b) :
     ∃ n : R ⟶ S, p.IsHomLift n φ :=
-  ⟨eqToHom ha.symm ≫ p.map φ ≫ eqToHom hb, IsHomLift.of_fac' p _ φ ha hb (by simp)⟩
+  ⟨CategoryTheory.eqToHom ha.symm ≫ p.map φ ≫ CategoryTheory.eqToHom hb, CategoryTheory.IsHomLift.of_fac' p _ φ ha hb (by simp)⟩
 
 omit [p.IsFibered] in
 /-- A morphism lying over an identity is a morphism of the fibre. -/
 lemma fibreHom_of_isHomLift_id {V : 𝒞} {a b : 𝒳} (ha : p.obj a = V) (hb : p.obj b = V)
     {φ : a ⟶ b} (h : p.IsHomLift (𝟙 V) φ) : FibreHom p a b ha hb φ := by
-  refine IsHomLift.of_fac' p _ φ rfl rfl ?_
-  simpa using IsHomLift.fac' p (𝟙 V) φ
+  refine CategoryTheory.IsHomLift.of_fac' p _ φ rfl rfl ?_
+  simpa using CategoryTheory.IsHomLift.fac' p (𝟙 V) φ
 
 /-- **The base morphism of a canonical restriction fixes the morphism it is taken along.** If `β`
 is the canonical restriction of a fibre morphism `α` along `g`, and `β` lies over `e`, then
@@ -75,3 +78,4 @@ lemma comp_eq_of_isRestrictionOf {Ux Uy V W : 𝒞} {g : W ⟶ V} {fx : V ⟶ Ux
 end Functor
 
 end CategoryTheory
+end Stacks

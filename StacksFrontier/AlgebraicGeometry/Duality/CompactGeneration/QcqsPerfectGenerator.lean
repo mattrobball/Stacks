@@ -69,9 +69,9 @@ complexes, perfectness of `Q(E)` being perfectness of the complex `E` at every m
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -93,8 +93,8 @@ model of the derived category: one direction is [Stacks, Tag 08CN], the other th
 theorem isPerfect_Q_obj_iff_isPerfectComplex {X : RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) :
-    RingedSpace.IsPerfect (DerivedCategory.Q.obj E) ↔ RingedSpace.IsPerfectComplex E :=
-  ⟨fun h => RingedSpace.isPerfectComplex_of_isPerfect_representation h ⟨Iso.refl _⟩,
+    AlgebraicGeometry.RingedSpace.IsPerfect (DerivedCategory.Q.obj E) ↔ AlgebraicGeometry.RingedSpace.IsPerfectComplex E :=
+  ⟨fun h => AlgebraicGeometry.RingedSpace.isPerfectComplex_of_isPerfect_representation h ⟨Iso.refl _⟩,
     fun h => h.isPerfect⟩
 
 section Standard
@@ -105,14 +105,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 derived category is. -/
 private theorem isPerfectComplex_restrictFunctor_iff_isPerfect_mapDerivedCategory
     {A B : Scheme.{u}} (g : A ⟶ B) [IsOpenImmersion g] (E : CochainComplex B.Modules ℤ) :
-    RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
       (((Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) ↔
-    RingedSpace.IsPerfect (X := A.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := A.toRingedSpace)
       ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj (DerivedCategory.Q.obj E)) :=
   ⟨fun h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := A.toRingedSpace)
       ((Scheme.Modules.restrictFunctor g).mapDerivedCategoryFactors.app E).symm
-      (RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} h),
-    fun h => RingedSpace.isPerfectComplex_of_isPerfect_representation
+      (AlgebraicGeometry.RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} h),
+    fun h => AlgebraicGeometry.RingedSpace.isPerfectComplex_of_isPerfect_representation
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := A.toRingedSpace)
         ((Scheme.Modules.restrictFunctor g).mapDerivedCategoryFactors.app E) h) ⟨Iso.refl _⟩⟩
 
@@ -121,12 +121,12 @@ private theorem isPerfectComplex_restrictFunctor_iff_isPerfect_mapDerivedCategor
 the level of complexes, where it does not depend on a model of the derived category. -/
 theorem isPerfectComplex_restrictFunctor_of_isIso {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
     (E : CochainComplex B.Modules ℤ)
-    (hE : RingedSpace.IsPerfectComplex (X := B.toRingedSpace) E) :
-    RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := B.toRingedSpace) E) :
+    AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
       (((Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) :=
   (isPerfectComplex_restrictFunctor_iff_isPerfect_mapDerivedCategory g E).2
-    (Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory_of_isIso g _
-      (RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} hE))
+    (AlgebraicGeometry.Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory_of_isIso g _
+      (AlgebraicGeometry.RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} hE))
 
 /-- **Perfectness of a complex is local on a scheme**: a complex whose restriction to a
 neighbourhood of every point is a perfect complex is a perfect complex. This is
@@ -134,26 +134,26 @@ neighbourhood of every point is a perfect complex is a perfect complex. This is
 complexes. -/
 theorem isPerfectComplex_of_forall_restrict {X : Scheme.{u}} (E : CochainComplex X.Modules ℤ)
     (V : X → X.Opens) (hxV : ∀ x, x ∈ V x)
-    (h : ∀ x, RingedSpace.IsPerfectComplex (X := (V x).toScheme.toRingedSpace)
+    (h : ∀ x, AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := (V x).toScheme.toRingedSpace)
       (((Scheme.Modules.restrictFunctor (V x).ι).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E)) :
-    RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E := by
-  have hK : RingedSpace.IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj E) :=
+    AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E := by
+  have hK : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj E) :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_local_isPerfect
       (X := X.toRingedSpace) (DerivedCategory.Q.obj E) fun x => ⟨V x, hxV x,
         Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
           (X := (V x).toScheme.toRingedSpace)
-          ((RingedSpace.derivedRestrictModulesIsoRestrictFunctor X (V x)).app _).symm
+          ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor X (V x)).app _).symm
           ((isPerfectComplex_restrictFunctor_iff_isPerfect_mapDerivedCategory _ E).1 (h x))⟩
-  exact RingedSpace.isPerfectComplex_of_isPerfect_representation hK ⟨Iso.refl _⟩
+  exact AlgebraicGeometry.RingedSpace.isPerfectComplex_of_isPerfect_representation hK ⟨Iso.refl _⟩
 
 end Standard
 
 /-- An object is perfect iff its chosen complex representative is a perfect complex. -/
 private theorem isPerfect_iff_isPerfectComplex_objPreimage {X : Scheme.{u}}
     (K : DerivedCategory X.Modules) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K ↔
-      RingedSpace.IsPerfectComplex (X := X.toRingedSpace) (DerivedCategory.Q.objPreimage K) :=
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K ↔
+      AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := X.toRingedSpace) (DerivedCategory.Q.objPreimage K) :=
   ⟨fun h => (isPerfect_Q_obj_iff_isPerfectComplex _).1
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := X.toRingedSpace)
         (DerivedCategory.Q.objObjPreimageIso K).symm h),
@@ -164,8 +164,8 @@ private theorem isPerfect_iff_isPerfectComplex_objPreimage {X : Scheme.{u}}
 representative is a perfect complex. -/
 private theorem isPerfect_derivedRestrict_iff_isPerfectComplex_objPreimage {A B : Scheme.{u}}
     (g : A ⟶ B) [IsOpenImmersion g] (K : DerivedCategory B.Modules) :
-    RingedSpace.IsPerfect (X := A.toRingedSpace) ((derivedRestrict g).obj K) ↔
-      RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := A.toRingedSpace) ((derivedRestrict g).obj K) ↔
+      AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := A.toRingedSpace)
         (((Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           (DerivedCategory.Q.objPreimage K)) :=
   let e := (((Scheme.Modules.restrictFunctor g).mapDerivedCategoryFactors).app
@@ -179,8 +179,8 @@ private theorem isPerfect_derivedRestrict_iff_isPerfectComplex_objPreimage {A B 
 /-- **Restriction along an isomorphism of schemes preserves perfect objects**, at the locally
 small model of the derived category. -/
 theorem isPerfect_derivedRestrict_of_isIso {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
-    (K : DerivedCategory B.Modules) (hK : RingedSpace.IsPerfect (X := B.toRingedSpace) K) :
-    RingedSpace.IsPerfect (X := A.toRingedSpace) ((derivedRestrict g).obj K) :=
+    (K : DerivedCategory B.Modules) (hK : AlgebraicGeometry.RingedSpace.IsPerfect (X := B.toRingedSpace) K) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := A.toRingedSpace) ((derivedRestrict g).obj K) :=
   (isPerfect_derivedRestrict_iff_isPerfectComplex_objPreimage g K).2
     (isPerfectComplex_restrictFunctor_of_isIso g _
       ((isPerfect_iff_isPerfectComplex_objPreimage K).1 hK))
@@ -191,8 +191,8 @@ perfect is perfect. -/
 theorem isPerfect_of_forall_derivedRestrict {X : Scheme.{u}} (K : DerivedCategory X.Modules)
     {I : Type*} {U : I → Scheme.{u}} (j : ∀ i, U i ⟶ X) [∀ i, IsOpenImmersion (j i)]
     (hcov : ∀ x : X, ∃ i y, j i y = x)
-    (h : ∀ i, RingedSpace.IsPerfect (X := (U i).toRingedSpace) ((derivedRestrict (j i)).obj K)) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
+    (h : ∀ i, AlgebraicGeometry.RingedSpace.IsPerfect (X := (U i).toRingedSpace) ((derivedRestrict (j i)).obj K)) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
   choose i y hy using hcov
   refine (isPerfect_iff_isPerfectComplex_objPreimage K).2
     (isPerfectComplex_of_forall_restrict _ (fun x => (j (i x)).opensRange)
@@ -216,12 +216,12 @@ equivalence `D(R) ≌ D_QCoh(𝒪_{Spec R})` of [Stacks, Tag 06Z0] it is a compa
 hence a bounded complex of finite projective modules ([Stacks, Tag 07LT]), whose associated
 complex of sheaves is strictly perfect. -/
 theorem isPerfect_of_isCompactObject_spec (R : CommRingCat.{u})
-    (L : Stacks.Duality.quasiCoherentDerivedCategory (Spec R)) (hL : IsCompactObject.{u} L) :
-    RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) L.obj := by
-  let M := (derivedTilde R).objPreimage L
-  let eM : (derivedTilde R).obj M ≅ L := (derivedTilde R).objObjPreimageIso L
-  have hM : IsCompactObject.{u} M :=
-    (isCompactObject_iff_isCompactObject_obj (derivedTilde R) M).2 (isCompactObject_of_iso eM hL)
+    (L : Stacks.Duality.quasiCoherentDerivedCategory (Spec R)) (hL : CategoryTheory.IsCompactObject.{u} L) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) L.obj := by
+  let M := (AlgebraicGeometry.derivedTilde R).objPreimage L
+  let eM : (AlgebraicGeometry.derivedTilde R).obj M ≅ L := (AlgebraicGeometry.derivedTilde R).objObjPreimageIso L
+  have hM : CategoryTheory.IsCompactObject.{u} M :=
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj (AlgebraicGeometry.derivedTilde R) M).2 (CategoryTheory.isCompactObject_of_iso eM hL)
   obtain ⟨P, a, b, ha, hb, hfin, hproj, ⟨eP⟩⟩ :=
     (StacksDraft.Perfect.AnyModel.isPerfect_iff_isCompactObject_max.{u, u} M).2 hM
   have hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite := by
@@ -236,8 +236,8 @@ theorem isPerfect_of_isCompactObject_spec (R : CommRingCat.{u})
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (Spec R).toRingedSpace)
     ((((tilde.functor R).mapDerivedCategoryFactors).app P).symm ≪≫
       (tilde.functor R).mapDerivedCategory.mapIso eP.symm ≪≫
-      ((derivedTildeCompι R).app M).symm ≪≫ ι.mapIso eM)
-    (RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect hsp)
+      ((AlgebraicGeometry.derivedTildeCompι R).app M).symm ≪≫ ι.mapIso eM)
+    (AlgebraicGeometry.RingedSpace.isPerfect_Q_obj_of_isStrictlyPerfect hsp)
 
 /-- **A compact object of `D_QCoh(𝒪_X)` is perfect**, for `X` quasi-compact and quasi-separated,
 at the locally small model: the implication "compact ⇒ perfect" of [Stacks, Tag 09M1]. Its
@@ -246,8 +246,8 @@ immersion commuting with direct sums ([Stacks, Tag 08DZ]), hence perfect
 (`Stacks.Duality.SupportedGeneration.isPerfect_of_isCompactObject_spec`), and perfectness is
 local. -/
 theorem isPerfect_of_isCompactObject (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K.obj := by
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K.obj := by
   have hV : ∀ x : X, ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V := fun x => by
     obtain ⟨V, hV, hxV, -⟩ := (Opens.isBasis_iff_nbhd.1 X.isBasis_affineOpens)
       (Opens.mem_top x : x ∈ (⊤ : X.Opens))
@@ -265,7 +265,7 @@ theorem isPerfect_of_isCompactObject (X : Scheme.{u}) [CompactSpace X] [QuasiSep
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j)) :=
       preservesColimitsOfShape_discrete_restrictedDerivedPushforward j
     exact isPerfect_of_isCompactObject_spec _ ((restrictedDerivedRestrict j).obj K)
-      (isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hK)
+      (CategoryTheory.isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hK)
 
 /-- **[Stacks, Tag 0A9A]** (Rouquier, Theorem 6.8). Let `X` be a quasi-compact and
 quasi-separated scheme and let `T ⊆ X` be a closed subset such that `X ∖ T` is quasi-compact.

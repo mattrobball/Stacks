@@ -194,7 +194,7 @@ def PowerSumTensorFormula (E F : X.Modules) (r s : ℕ)
       (R := X.ringCatSheaf) _ _ :=
       isFiniteLocallyFreeOfRank_tensor hE hF
   ∀ p : ℕ, powerSumTotal C sX (((sheafTensor X.sheaf).obj E).obj F) (r * s) p =
-    ∑ q ∈ antidiagonal p,
+    ∑ q ∈ HasAntidiagonal.antidiagonal p,
       (p.choose q.1 : ℤ) • (powerSumTotal C sX E r q.1 * powerSumTotal C sX F s q.2)
 
 variable {C sX} in
@@ -482,7 +482,7 @@ theorem powerSumTotal_sheafTensor (p : ℕ) :
         (R := X.ringCatSheaf) _ _ :=
         isFiniteLocallyFreeOfRank_tensor hE hF
     powerSumTotal C sX (((sheafTensor X.sheaf).obj E).obj F) (r * s) p =
-      ∑ q ∈ antidiagonal p,
+      ∑ q ∈ HasAntidiagonal.antidiagonal p,
         (p.choose q.1 : ℤ) • (powerSumTotal C sX E r q.1 * powerSumTotal C sX F s q.2) :=
   powerSumTensorFormula C r s sX E F p
 

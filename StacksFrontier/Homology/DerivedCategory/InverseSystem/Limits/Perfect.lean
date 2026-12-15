@@ -8,6 +8,7 @@ public import StacksFrontier.Homology.Perfect.BaseChange
 public import StacksFrontier.Homology.Perfect.LargeUniverse
 public import StacksFrontier.Homology.Perfect.Local
 
+namespace Stacks
 open StacksDraft.DerivedInverseLimit
 
 /-!
@@ -44,7 +45,7 @@ The rings lie in universe `u` and the modules in the universe `max u v`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -57,7 +58,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 private theorem isUnit_of_map_of_locallyNilpotent_ker
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : Function.Surjective f) (hker : (RingHom.ker f).IsLocallyNilpotent)
+    (hf : Function.Surjective f) (hker : (Ideal.IsLocallyNilpotent (RingHom.ker f)))
     (x : R) (hx : IsUnit (f x)) : IsUnit x := by
   obtain ⟨z, hz⟩ := hx
   obtain ⟨y, hy⟩ := hf (↑z⁻¹)
@@ -69,7 +70,7 @@ private theorem isUnit_of_map_of_locallyNilpotent_ker
 private theorem isUnit_of_isUnit_limit_projection_zero
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) (c : Cone A) (hc : IsLimit c)
     (hs : ∀ n, Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
-    (hn : ∀ n, (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+    (hn : ∀ n, (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (x : c.pt) (hx : IsUnit ((c.π.app (op 0)).hom x)) : IsUnit x := by
   apply (CommRingCat.Limits.isUnit_iff_forall_isUnit A hc x).2
   rintro ⟨n⟩
@@ -274,7 +275,7 @@ public theorem derivedLimit_isPerfect_and_baseChange_iso
     (hSurjective : ∀ n : ℕ,
       Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
     (hLocallyNilpotent : ∀ n : ℕ,
-      (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+      (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (hPerfect : (∀ n : ℕ, StacksDraft.Perfect.IsPerfect (Kₙ n)) ∨
       ∃ n₀ : ℕ, StacksDraft.Perfect.IsPerfect (Kₙ n₀) ∧
         ∀ n : ℕ, n₀ ≤ n →
@@ -328,7 +329,7 @@ public theorem derivedLimit_isPerfect_and_baseChange_iso
 
 section AdicallyComplete
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 /-- Let `A` be `I`-adically complete and let `Kₙ n` be a derived object over
 `A ⧸ I ^ (n + 1)`. Suppose `Kₙ 0` is perfect and every transition map becomes an isomorphism
@@ -362,7 +363,7 @@ public theorem derivedLimit_isPerfect_isDerivedComplete_and_baseChange_iso
       (p : K ⟶ ∏ᶜ X) (δ : ∏ᶜ X ⟶ K⟦(1 : ℤ)⟧),
       Triangle.mk p (Pi.lift fun n : ℕ ↦ Pi.π X n - Pi.π X (n + 1) ≫ t n) δ ∈
           distTriang (DerivedCategory (ModuleCat.{max u v} A)) →
-        StacksDraft.Perfect.IsPerfect K ∧ _root_.IsDerivedComplete I K ∧
+        StacksDraft.Perfect.IsPerfect K ∧ IsDerivedComplete I K ∧
           ∀ n : ℕ, IsIso (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison
             (a n) (p ≫ Pi.π X n)) := by
   let : HasExactLimitsOfShape (Discrete ℕ) (ModuleCat.{max u v} A) :=
@@ -389,3 +390,4 @@ end AdicallyComplete
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

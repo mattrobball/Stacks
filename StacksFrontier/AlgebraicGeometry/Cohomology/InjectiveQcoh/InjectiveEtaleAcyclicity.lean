@@ -28,13 +28,14 @@ part (1) of Stacks 09TL.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -42,8 +43,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules in
 /-- **Retracts of filtered colimits of Artinian direct images are acyclic.**  Let `X` be a
@@ -51,7 +53,7 @@ quasi-separated algebraic space, `g : U ⟶ X` étale with `U` quasi-compact and
 and let `𝒥` be a quasi-coherent `𝒪_X`-module which is a retract of a filtered colimit, in
 `QCoh(𝒪_X)`, of Artinian direct images.  Then `H^p(U, 𝒥|_U) = 0` for `p > 0`. -/
 theorem isZero_etaleRestrictionCohomology_of_retract_colimit
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U : AlgebraicSpaces B S hS}
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
     (hUqc : IsQuasiCompactSpace B S hS U.obj) (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj)
@@ -77,10 +79,11 @@ theorem isZero_etaleRestrictionCohomology_of_retract_colimit
       (D ⋙ ObjectProperty.ι _ ⋙ etaleModulePullback B S hS g hg) _ hcU p
       (fun i => isZero_etaleRestrictionCohomology_of_isArtinianPushforward B S hS hZ hXqs g hg
         hUqc hUqs p hp (D.obj i) (hart i))
-  exact hzero.of_retract (r.map (etaleRestrictionCohomology B S hS g hg p))
+  exact (CategoryTheory.Limits.IsZero.of_retract hzero (r.map (etaleRestrictionCohomology B S hS g hg p)))
 
 end AlgebraicGeometry.Space
 
 end
 
 end
+end Stacks

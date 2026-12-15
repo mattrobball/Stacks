@@ -45,7 +45,7 @@ connecting morphism in `D(𝒪_Y)`, by `DerivedCategory.map_triangleOfSESδ_comp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -110,7 +110,7 @@ structure IsBoundedFlatOver : Prop where
   /-- The complex is bounded. -/
   bounded : ∃ a b : ℤ, G.IsStrictlyGE a ∧ G.IsStrictlyLE b
   /-- Each term is flat over `Y`. -/
-  isFlatOver : ∀ i : ℤ, IsFlatOver f (G.X i)
+  isFlatOver : ∀ i : ℤ, AlgebraicGeometry.IsFlatOver f (G.X i)
 
 /-- An exact functor between abelian categories carries acyclic complexes to acyclic
 complexes. -/

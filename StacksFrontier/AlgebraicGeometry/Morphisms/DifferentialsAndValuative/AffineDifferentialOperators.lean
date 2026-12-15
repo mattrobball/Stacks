@@ -44,8 +44,9 @@ actions on global sections are transported through the canonical isomorphism
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -314,8 +315,8 @@ lemma order_restrict {S T M N : Type*} [CommRing S] [CommRing T]
     [Algebra S T] [AddCommGroup M] [AddCommGroup N]
     [Module S M] [Module T M] [IsScalarTower S T M]
     [Module S N] [Module T N] [IsScalarTower S T N]
-    {D : M →ₗ[ℤ] N} {k : ℕ} (hD : D.IsDifferentialOperatorOfOrderLE T k) :
-    D.IsDifferentialOperatorOfOrderLE S k := by
+    {D : M →ₗ[ℤ] N} {k : ℕ} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) T k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) := by
   induction k generalizing D with
   | zero =>
     intro s m
@@ -336,9 +337,9 @@ differential operator of order at most `k`. -/
 lemma order_postcomp {S M N P : Type*} [CommRing S]
     [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
     [Module S M] [Module S N] [Module S P]
-    {D : M →ₗ[ℤ] N} {k : ℕ} (hD : D.IsDifferentialOperatorOfOrderLE S k)
+    {D : M →ₗ[ℤ] N} {k : ℕ} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k))
     (g : N →ₗ[S] P) :
-    (g.restrictScalars ℤ ∘ₗ D).IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (g.restrictScalars ℤ ∘ₗ D)) S k) := by
   induction k generalizing D with
   | zero =>
     intro s x
@@ -361,9 +362,9 @@ differential operator of order at most `k`. -/
 lemma order_precomp {S M N P : Type*} [CommRing S]
     [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
     [Module S M] [Module S N] [Module S P]
-    {D : N →ₗ[ℤ] P} {k : ℕ} (hD : D.IsDifferentialOperatorOfOrderLE S k)
+    {D : N →ₗ[ℤ] P} {k : ℕ} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k))
     (f : M →ₗ[S] N) :
-    (D ∘ₗ f.restrictScalars ℤ).IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D ∘ₗ f.restrictScalars ℤ)) S k) := by
   induction k generalizing D with
   | zero =>
     intro s x
@@ -390,8 +391,8 @@ lemma order_ext_localized {S M M' N : Type*} [CommRing S]
     (T : Submonoid S) (f : M →ₗ[S] M') [IsLocalizedModule T f]
     (hinj : ∀ s : T, Function.Injective fun x : N => (s : S) • x)
     {k : ℕ} {D E : M' →ₗ[ℤ] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k)
-    (hE : E.IsDifferentialOperatorOfOrderLE S k)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k))
+    (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S k))
     (he : ∀ m, D (f m) = E (f m)) : D = E := by
   induction k generalizing D E with
   | zero =>
@@ -428,9 +429,9 @@ lemma existsUnique_extension_to
     [Module S N] [Module S N'] [Module S' N'] [IsScalarTower S S' N']
     (T : Submonoid S) [IsLocalization T S']
     (f : M →ₗ[S] M') [IsLocalizedModule T f]
-    {k : ℕ} {D : M →ₗ[ℤ] N} (hD : D.IsDifferentialOperatorOfOrderLE S k)
+    {k : ℕ} {D : M →ₗ[ℤ] N} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k))
     (g : N →ₗ[S] N') :
-    ∃! E : M' →ₗ[ℤ] N', E.IsDifferentialOperatorOfOrderLE S' k ∧
+    ∃! E : M' →ₗ[ℤ] N', (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S' k) ∧
       E ∘ₗ f.restrictScalars ℤ = g.restrictScalars ℤ ∘ₗ D := by
   have : IsLocalizedModule T (LinearMap.id : N' →ₗ[S] N') :=
     isLocalizedModule_id T N' S'
@@ -462,9 +463,9 @@ from `⊤`. -/
 noncomputable def basicExtension
     {A : CommRingCat.{u}} (F G : (Spec A).Modules)
     [F.IsQuasicoherent] (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (f : A) :
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (f : A) :
     {E : Γ(F, specBasicOpen f) →ₗ[ℤ] Γ(G, specBasicOpen f) //
-      E.IsDifferentialOperatorOfOrderLE Γ(Spec A, specBasicOpen f) k ∧
+      LinearMap.IsDifferentialOperatorOfOrderLE Γ(Spec A, specBasicOpen f) k E ∧
       ∀ x, E (F.presheaf.map (homOfLE le_top).op x) =
         G.presheaf.map (homOfLE le_top).op (D x)} := by
   let fm : Γ(F, ⊤) →ₗ[A] Γ(F, specBasicOpen f) := ((modulesSpecToSheaf.obj F).obj.map
@@ -484,7 +485,7 @@ basic open `specBasicOpen g`. -/
 lemma basicExtension_naturality
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (f g : A)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (f g : A)
     (hfg : specBasicOpen g ≤ specBasicOpen f)
     (x : Γ(F, specBasicOpen f)) :
     (basicExtension F G k D hD g).val (F.presheaf.map (homOfLE hfg).op x) =
@@ -514,7 +515,7 @@ whose component over each basic open `specBasicOpen f` is `basicExtension F G k 
 noncomputable def extendAdditive
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) : F.presheaf ⟶ G.presheaf :=
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) : F.presheaf ⟶ G.presheaf :=
   TopCat.Sheaf.restrictHomEquivHom F.presheaf ((SheafOfModules.toSheaf _).obj G)
     isBasis_specBasicOpen
     { app f := AddCommGrpCat.ofHom (basicExtension F G k D hD f.unop).val.toAddMonoidHom
@@ -526,7 +527,7 @@ noncomputable def extendAdditive
 lemma extendAdditive_basic
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (f : A)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (f : A)
     (x : Γ(F, specBasicOpen f)) :
     (extendAdditive F G k D hD).app (.op (specBasicOpen f)) x =
       (basicExtension F G k D hD f).val x := by
@@ -543,7 +544,7 @@ lemma extendAdditive_basic
 lemma extendAdditive_top
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (x : Γ(F, ⊤)) :
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (x : Γ(F, ⊤)) :
     (extendAdditive F G k D hD).app (.op ⊤) x = D x := by
   apply TopCat.Presheaf.IsSheaf.section_ext G.isSheaf
   intro p hp
@@ -651,9 +652,9 @@ lemma rawOrder_of_basic {X : TopCat.{u}} {O : TopCat.Sheaf RingCat.{u} X}
     (hB : TopologicalSpace.Opens.IsBasis (Set.range B))
     {U : TopologicalSpace.Opens X} {k : ℕ} (D : DiffOp.RawOp F G U) (hnat : D.IsNatural)
     (hb : ∀ (f : ι) (hf : B f ≤ U),
-      (D (Over.mk (homOfLE hf))).toIntLinearMap.IsDifferentialOperatorOfOrderLE
-        (O.obj.obj (.op (B f))) k) (Y : Over U) :
-    (D Y).toIntLinearMap.IsDifferentialOperatorOfOrderLE (O.obj.obj (.op Y.left)) k := by
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D (Over.mk (homOfLE hf))).toIntLinearMap)
+        (O.obj.obj (.op (B f))) k)) (Y : Over U) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D Y).toIntLinearMap) (O.obj.obj (.op Y.left)) k) := by
   induction k generalizing U with
   | zero =>
     intro g s
@@ -682,7 +683,7 @@ lemma rawOrder_section {X : TopCat.{u}}
     {O O' : TopCat.Sheaf RingCat.{u} X} (φ : O ⟶ O')
     {F G : SheafOfModules.{u} O'} {U : TopologicalSpace.Opens X} {k : ℕ} (D : DiffOp.RawOp F G U)
     (hD : DiffOp.IsDiffOpOfOrder φ k D) (Y : Over U) :
-    (D Y).toIntLinearMap.IsDifferentialOperatorOfOrderLE (O'.obj.obj (.op Y.left)) k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D Y).toIntLinearMap) (O'.obj.obj (.op Y.left)) k) := by
   induction k generalizing U with
   | zero => exact hD.2 Y
   | succ k ih =>
@@ -701,7 +702,7 @@ lemma rawOrder_of_sections {X : TopCat.{u}}
     {F G : SheafOfModules.{u} O'} {U : TopologicalSpace.Opens X} {k : ℕ}
     (D : DiffOp.RawOp F G U) (hnat : D.IsNatural) (hlin : D.IsO1Linear φ)
     (hsec : ∀ Y : Over U,
-      (D Y).toIntLinearMap.IsDifferentialOperatorOfOrderLE (O'.obj.obj (.op Y.left)) k) :
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D Y).toIntLinearMap) (O'.obj.obj (.op Y.left)) k)) :
     DiffOp.IsDiffOpOfOrder φ k D := by
   induction k generalizing U with
   | zero => exact ⟨hnat, hsec⟩
@@ -738,9 +739,9 @@ lemma natural_raw {X : TopCat.{u}} {O : TopCat.Sheaf RingCat.{u} X}
 lemma extendAdditive_order
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (U : (Spec A).Opens) :
-    ((extendAdditive F G k D hD).app (.op U)).hom.toIntLinearMap.IsDifferentialOperatorOfOrderLE
-      Γ(Spec A, U) k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (U : (Spec A).Opens) :
+    LinearMap.IsDifferentialOperatorOfOrderLE Γ(Spec A, U) k
+      ((extendAdditive F G k D hD).app (.op U)).hom.toIntLinearMap := by
   apply rawOrder_of_basic specBasicOpen isBasis_specBasicOpen
     (DiffOp.GlobalOp.restrict (fun V => ((extendAdditive F G k D hD).app V).hom) U)
     (natural_raw _ U) (fun f hf => ?_) (Over.mk (𝟙 U))
@@ -750,7 +751,7 @@ lemma extendAdditive_order
     ext x
     exact extendAdditive_basic F G k D hD f x
   change ((extendAdditive F G k D hD).app (.op (specBasicOpen f))).hom.toIntLinearMap
-    |>.IsDifferentialOperatorOfOrderLE Γ(Spec A, specBasicOpen f) k
+    |> (LinearMap.IsDifferentialOperatorOfOrderLE Γ(Spec A, specBasicOpen f) k ·)
   rw [he]
   exact (basicExtension F G k D hD f).property.1
 
@@ -759,7 +760,7 @@ global differential operator of order at most `k` relative to `φ`. -/
 lemma extendAdditive_relative_order
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k))
     {O : TopCat.Sheaf RingCat.{u} (Spec A)} (φ : O ⟶ (Spec A).ringCatSheaf)
     (hlin : ∀ U : (Spec A).Opens,
       (DiffOp.GlobalOp.restrict
@@ -803,7 +804,7 @@ lemma globalDiffOp_ext {A : CommRingCat.{u}}
 lemma basicExtension_smul
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (a : A)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (a : A)
     (ha : ∀ x, D (a • x) = a • D x) (f : A)
     (x : Γ(F, specBasicOpen f)) :
     (basicExtension F G k D hD f).val (a • x) = a • (basicExtension F G k D hD f).val x := by
@@ -829,7 +830,7 @@ lemma basicExtension_smul
 lemma extendAdditive_smul
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent]
     (k : ℕ) (D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤))
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) (a : A)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) (a : A)
     (ha : ∀ x, D (a • x) = a • D x) (U : (Spec A).Opens) (s : Γ(F, U)) :
     (extendAdditive F G k D hD).app (.op U) (a • s) =
       a • (extendAdditive F G k D hD).app (.op U) s := by
@@ -867,8 +868,8 @@ lemma order_toInt_iff
     [Module R M] [Module S M] [IsScalarTower R S M]
     [Module R N] [Module S N] [IsScalarTower R S N]
     (D : M →ₗ[R] N) (k : ℕ) :
-    D.toAddMonoidHom.toIntLinearMap.IsDifferentialOperatorOfOrderLE S k ↔
-      D.IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D.toAddMonoidHom.toIntLinearMap) S k) ↔
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) := by
   induction k generalizing D with
   | zero => rfl
   | succ k ih =>
@@ -882,8 +883,8 @@ most `k` over `A`. -/
 noncomputable def sectionwiseDiffOpEquiv
     {A : CommRingCat.{u}} (F G : (Spec A).Modules) [F.IsQuasicoherent] (k : ℕ) :
     {D : F.presheaf ⟶ G.presheaf // ∀ U : (Spec A).Opens,
-      (D.app (.op U)).hom.toIntLinearMap.IsDifferentialOperatorOfOrderLE Γ(Spec A, U) k} ≃
-    {D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤) // D.IsDifferentialOperatorOfOrderLE A k} where
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D.app (.op U)).hom.toIntLinearMap) Γ(Spec A, U) k)} ≃
+    {D : Γ(F, ⊤) →ₗ[ℤ] Γ(G, ⊤) // LinearMap.IsDifferentialOperatorOfOrderLE A k D} where
   toFun D := ⟨(D.val.app (.op ⊤)).hom.toIntLinearMap,
     order_restrict (S := A) (T := Γ(Spec A, ⊤)) (D.property ⊤)⟩
   invFun D := ⟨extendAdditive F G k D.val D.property, extendAdditive_order F G k D.val D.property⟩
@@ -914,7 +915,7 @@ lemma natural_relative_linear {R A : CommRingCat.{u}} (f : R ⟶ A)
       D.app (.op W) (f r • x) = f r • D.app (.op W) x)
     (U : (Spec A).Opens) :
     (DiffOp.GlobalOp.restrict (fun V => (D.app V).hom) U).IsO1Linear
-      ((Spec.map f).relativeStructureSheafMap) := by
+      ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) := by
   intro Y a s
   apply TopCat.Presheaf.IsSheaf.section_ext G.isSheaf
   intro x hx
@@ -922,19 +923,19 @@ lemma natural_relative_linear {R A : CommRingCat.{u}} (f : R ⟶ A)
     (Spec R).ringCatSheaf (Spec A).ringCatSheaf (Spec.map f).toRingCatSheafHom Y.left a x hx
   refine ⟨W, hW, hxW, ?_⟩
   change (Spec A).presheaf.map (homOfLE hW).op
-      (DiffOp.sectionRingHom ((Spec.map f).relativeStructureSheafMap) (.op Y.left) a) =
+      (DiffOp.sectionRingHom ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) (.op Y.left) a) =
     (Spec.map f).appLE V W hV b at hb
   have hn (z : Γ(F, Y.left)) := congrArg (fun m => m.hom z) (D.naturality (homOfLE hW).op)
   change ∀ z, D.app (.op W) (F.presheaf.map (homOfLE hW).op z) =
     G.presheaf.map (homOfLE hW).op (D.app (.op Y.left) z) at hn
   have e1 : F.presheaf.map (homOfLE hW).op
-        (DiffOp.sectionRingHom ((Spec.map f).relativeStructureSheafMap) (.op Y.left) a • s) =
+        (DiffOp.sectionRingHom ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) (.op Y.left) a • s) =
       (Spec.map f).appLE V W hV b • F.presheaf.map (homOfLE hW).op s :=
     (modules_presheaf_map_smul F hW _ s).trans
       (congrArg (fun r => r • F.presheaf.map (homOfLE hW).op s) hb)
   have e2 : G.presheaf.map (homOfLE hW).op
         (@SMul.smul Γ(Spec A, Y.left) Γ(G, Y.left) inferInstance
-          (DiffOp.sectionRingHom ((Spec.map f).relativeStructureSheafMap) (.op Y.left) a)
+          (DiffOp.sectionRingHom ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) (.op Y.left) a)
           (D.app (.op Y.left) s)) =
       (Spec.map f).appLE V W hV b •
         G.presheaf.map (homOfLE hW).op (D.app (.op Y.left) s) :=
@@ -943,7 +944,7 @@ lemma natural_relative_linear {R A : CommRingCat.{u}} (f : R ⟶ A)
   change G.presheaf.map (homOfLE hW).op (D.app (.op Y.left) (_ • s)) =
     G.presheaf.map (homOfLE hW).op
       (@SMul.smul Γ(Spec A, Y.left) Γ(G, Y.left) inferInstance
-        (DiffOp.sectionRingHom ((Spec.map f).relativeStructureSheafMap) (.op Y.left) a)
+        (DiffOp.sectionRingHom ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) (.op Y.left) a)
         (D.app (.op Y.left) s))
   refine (hn _).symm.trans (Eq.trans ?_ e2.symm)
   refine (congrArg (fun z => (D.app (.op W)).hom z) e1).trans ?_
@@ -954,11 +955,11 @@ lemma natural_relative_linear {R A : CommRingCat.{u}} (f : R ⟶ A)
 the structure sheaf of `Spec R` along `Spec.map f`. -/
 lemma algebraMap_mem_range_relative {R A : CommRingCat.{u}} (f : R ⟶ A)
     (U : (Spec A).Opens) (r : R) :
-    ∃ a, DiffOp.sectionRingHom ((Spec.map f).relativeStructureSheafMap) (.op U) a =
+    ∃ a, DiffOp.sectionRingHom ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) (.op U) a =
       algebraMap A Γ(Spec A, U) (f r) := by
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction RingCat (Spec.map f).base
   let P := (TopCat.Sheaf.pullback RingCat (Spec.map f).base).obj (Spec R).ringCatSheaf
-  let φ := (Spec.map f).relativeStructureSheafMap
+  let φ := (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))
   let η := adj.unit.app (Spec R).ringCatSheaf
   have e : U ≤ Spec.map f ⁻¹ᵁ ⊤ := by simp
   let a := η.hom.app (.op ⊤) (algebraMap R Γ(Spec R, ⊤) r)
@@ -979,7 +980,7 @@ lemma algebraMap_mem_range_relative {R A : CommRingCat.{u}} (f : R ⟶ A)
 the action of `R` on every open. -/
 lemma globalDiffOp_smul_base {R A : CommRingCat.{u}} (f : R ⟶ A)
     {F G : (Spec A).Modules} {k : ℕ} {D : DiffOp.GlobalOp F G}
-    (hD : DiffOp.IsGlobalDiffOpOfOrder ((Spec.map f).relativeStructureSheafMap) k D)
+    (hD : DiffOp.IsGlobalDiffOpOfOrder ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))) k D)
     (U : (Spec A).Opens) (r : R) (s : Γ(F, U)) :
     D (.op U) (f r • s) =
       @SMul.smul A Γ(G, U) inferInstance (f r) (D (.op U) s) := by
@@ -1000,7 +1001,7 @@ lemma globalNatural_order_base {A : CommRingCat.{u}}
     {O : TopCat.Sheaf RingCat.{u} (Spec A)} (φ : O ⟶ (Spec A).ringCatSheaf)
     {F G : (Spec A).Modules} {k : ℕ} (D : DiffOp.GlobalOp F G)
     (hD : DiffOp.IsGlobalDiffOpOfOrder φ k D) (U : (Spec A).Opens) :
-    ((globalNatural φ D hD).app (.op U)).hom.toIntLinearMap.IsDifferentialOperatorOfOrderLE A k :=
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := ((globalNatural φ D hD).app (.op U)).hom.toIntLinearMap) A k) :=
   order_restrict (S := A) (T := Γ(Spec A, U))
     (rawOrder_section φ _ (hD U) (Over.mk (𝟙 U)))
 
@@ -1024,7 +1025,7 @@ noncomputable def affineGlobalDiffOpEquiv
           (Scheme.Hom.relativeStructureSheafMap
             (Spec.map (CommRingCat.ofHom (algebraMap R A)))) k D} ≃
         {D : Γ(F, ⊤) →ₗ[R] Γ(G, ⊤) //
-          D.IsDifferentialOperatorOfOrderLE A k} //
+          LinearMap.IsDifferentialOperatorOfOrderLE A k D} //
       ∀ D x, (e D).val x = D.val (.op ⊤) x} := by
   letI _modAF : Module A Γ(F, ⊤) :=
     Module.compHom _ (Scheme.ΓSpecIso (.of A)).inv.hom
@@ -1035,19 +1036,19 @@ noncomputable def affineGlobalDiffOpEquiv
   letI _towerF : IsScalarTower R A Γ(F, ⊤) := IsScalarTower.of_compHom R A _
   letI _towerG : IsScalarTower R A Γ(G, ⊤) := IsScalarTower.of_compHom R A _
   let f := CommRingCat.ofHom (algebraMap R A)
-  let φ := (Spec.map f).relativeStructureSheafMap
+  let φ := (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map f))
   let forwardMap (D : DiffOp.GlobalOp F G) (hD : DiffOp.IsGlobalDiffOpOfOrder φ k D) :
       Γ(F, ⊤) →ₗ[R] Γ(G, ⊤) :=
     { __ := D (.op ⊤)
       map_smul' r x := by exact globalDiffOp_smul_base f hD ⊤ r x }
   have forward_order (D : DiffOp.GlobalOp F G) (hD : DiffOp.IsGlobalDiffOpOfOrder φ k D) :
-      (forwardMap D hD).IsDifferentialOperatorOfOrderLE A k :=
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (forwardMap D hD)) A k) :=
     (order_toInt_iff _ k).mp (globalNatural_order_base φ D hD ⊤)
   let inverseMap (D : Γ(F, ⊤) →ₗ[R] Γ(G, ⊤))
-      (hD : D.IsDifferentialOperatorOfOrderLE A k) :=
+      (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) :=
     extendAdditive F G k D.toAddMonoidHom.toIntLinearMap ((order_toInt_iff (S := A) D k).mpr hD)
   have inverse_order (D : Γ(F, ⊤) →ₗ[R] Γ(G, ⊤))
-      (hD : D.IsDifferentialOperatorOfOrderLE A k) :
+      (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) :
       DiffOp.IsGlobalDiffOpOfOrder φ k (fun V => ((inverseMap D hD).app V).hom) := by
     apply extendAdditive_relative_order
     intro U
@@ -1095,10 +1096,11 @@ noncomputable def globalDiffOpEquiv
           (Scheme.Hom.relativeStructureSheafMap
             (Spec.map (CommRingCat.ofHom (algebraMap R A)))) k D} ≃
         {D : Γ(F, ⊤) →ₗ[R] Γ(G, ⊤) //
-          D.IsDifferentialOperatorOfOrderLE A k} //
+          LinearMap.IsDifferentialOperatorOfOrderLE A k D} //
       ∀ D x, (e D).val x = D.val (.op ⊤) x} :=
   affineGlobalDiffOpEquiv F G k
 
 end
 
 end AlgebraicGeometry.AffineDiffOp
+end Stacks

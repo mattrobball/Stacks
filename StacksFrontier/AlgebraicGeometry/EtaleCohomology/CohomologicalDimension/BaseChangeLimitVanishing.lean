@@ -30,13 +30,15 @@ It is read off from [Stacks, Tag 09YQ] in the form
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
@@ -50,15 +52,15 @@ abelian sheaf `F` on `X_ét` and a degree `n`, if `H^n(Y_i, π_i⁻¹ F) = 0` fo
 `H^n(Y, p⁻¹ F) = 0`: a class on the limit comes from some level (Stacks 09YQ,
 `Stacks.EtaleCohomology.LimitExt.exists_le_restriction_eq_of_qcqs`), where it vanishes. -/
 theorem subsingleton_sheafH_limit_of_levels_of_isAffine {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (T : Scheme.{u}) [IsAffine T] (X : Over T) [IsAffine X.left]
-    (Z : Iᵒᵖ ⥤ Over T) [∀ i, IsAffine (Z.obj i).left]
+    [IsDirected I (· ≤ ·)] (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (X : Over T) [AlgebraicGeometry.IsAffine X.left]
+    (Z : Iᵒᵖ ⥤ Over T) [∀ i, AlgebraicGeometry.IsAffine (Z.obj i).left]
     (F : Sheaf X.left.smallEtaleTopology Ab.{u + 1})
-    (cY : Cone (baseChange T X Z)) (hcY : IsLimit cY)
+    (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (hcY : IsLimit cY)
     (p : cY.pt ⟶ X.left) (hp : ∀ i, p = cY.π.app i ≫ pullback.snd (Z.obj i).hom X.hom) (n : ℕ)
     (h : ∀ i, Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((smallEtalePullbackAb (pullback.snd (Z.obj i).hom X.hom)).obj F) n)) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((smallEtalePullbackAb p).obj F) n) := by
-  let D := baseChange T X Z
+  let D := BaseChangeAlgebraSystem.baseChange T X Z
   let π : ∀ i, D.obj i ⟶ X.left := fun i => pullback.snd (Z.obj i).hom X.hom
   have hπ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), π i = D.map a ≫ π j := fun a =>
     (Over.w ((Z ⋙ Over.pullback X.hom).map a)).symm
@@ -86,3 +88,4 @@ theorem subsingleton_sheafH_limit_of_levels_of_isAffine {I : Type u} [Preorder I
 end AlgebraicGeometry
 
 end
+end Stacks

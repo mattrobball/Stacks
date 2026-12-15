@@ -79,30 +79,32 @@ universal property for open immersions hold for every object of the derived cate
 * [The Stacks Project, Lemma 15.77.7 (0BCD)](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w v t u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Restriction along isomorphisms and along nested opens -/
 
 /-- Restricting a sheaf of modules along an isomorphism of schemes is undone by restricting along
 the inverse isomorphism. -/
 def restrictInvRestrictIso {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k] (F : Z.Modules) :
-    F ≅ (restrictFunctor (inv k)).obj ((restrictFunctor k).obj F) :=
-  ((restrictFunctorId : restrictFunctor (𝟙 Z) ≅ 𝟭 Z.Modules).app F).symm ≪≫
-    ((restrictFunctorCongr (IsIso.inv_hom_id k)).app F).symm ≪≫
-    (restrictFunctorComp (inv k) k).app F
+    F ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv k)).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor k).obj F) :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorId : AlgebraicGeometry.Scheme.Modules.restrictFunctor (𝟙 Z) ≅ 𝟭 Z.Modules).app F).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (IsIso.inv_hom_id k)).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (inv k) k).app F
 
 /-- A sheaf of modules whose restriction along an isomorphism of schemes vanishes vanishes. -/
 theorem isZero_of_isZero_restrict_isIso {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k] {F : Z.Modules}
-    (h : IsZero ((restrictFunctor k).obj F)) : IsZero F :=
-  IsZero.of_iso (Functor.map_isZero (restrictFunctor (inv k)) h) (restrictInvRestrictIso k F)
+    (h : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor k).obj F)) : IsZero F :=
+  IsZero.of_iso (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv k)) h) (restrictInvRestrictIso k F)
 
 /-- Finite local freeness of rank `r`, in the sense of
 `AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank`, depends only on the isomorphism class
@@ -116,38 +118,38 @@ theorem isFiniteLocallyFreeOfRankSheaf_of_iso {X : Scheme.{u}} {M N : X.Modules}
 /-- A sheaf of modules whose restriction along an isomorphism of schemes is finite locally free of
 rank `r` is itself finite locally free of rank `r`. -/
 theorem isFiniteLocallyFreeOfRank_of_restrict_isIso {Y Z : Scheme.{u}} (k : Y ⟶ Z) [IsIso k]
-    {F : Z.Modules} {r : ℕ} (h : IsFiniteLocallyFreeOfRank ((restrictFunctor k).obj F) r) :
+    {F : Z.Modules} {r : ℕ} (h : IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor k).obj F) r) :
     IsFiniteLocallyFreeOfRank F r :=
   (h.restrict (inv k)).of_iso (restrictInvRestrictIso k F).symm
 
 /-- For `W ≤ V` opens of `X`, restricting a sheaf of modules to `V` and then to the preimage of `W`
 in `V` is restricting it to `W`, read through the canonical isomorphism `ι_V⁻¹W ≅ W`. -/
 def restrictPreimageIso {X : Scheme.{u}} {V W : X.Opens} (h : W ≤ V) (F : X.Modules) :
-    (restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((restrictFunctor V.ι).obj F) ≅
-      (restrictFunctor (Scheme.Opens.isoOfLE h).hom).obj ((restrictFunctor W.ι).obj F) :=
-  ((restrictFunctorComp (V.ι ⁻¹ᵁ W).ι V.ι).app F).symm ≪≫
-    ((restrictFunctorCongr (Scheme.Opens.isoOfLE_hom_ι h)).app F).symm ≪≫
-    (restrictFunctorComp (Scheme.Opens.isoOfLE h).hom W.ι).app F
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (Scheme.Opens.isoOfLE h).hom).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F) :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (V.ι ⁻¹ᵁ W).ι V.ι).app F).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (Scheme.Opens.isoOfLE_hom_ι h)).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (Scheme.Opens.isoOfLE h).hom W.ι).app F
 
 /-- For `W ≤ V`, a sheaf of modules vanishes on `W` exactly when its restriction to `V` vanishes
 on the preimage of `W`. -/
 private theorem isZero_restrict_preimage_iff {X : Scheme.{u}} {V W : X.Opens} (h : W ≤ V)
     (F : X.Modules) :
-    IsZero ((restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((restrictFunctor V.ι).obj F)) ↔
-      IsZero ((restrictFunctor W.ι).obj F) :=
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F)) ↔
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F) :=
   ⟨fun hF => isZero_of_isZero_restrict_isIso (Scheme.Opens.isoOfLE h).hom
       (IsZero.of_iso hF (restrictPreimageIso h F).symm),
-    fun hF => IsZero.of_iso (Functor.map_isZero (restrictFunctor (Scheme.Opens.isoOfLE h).hom) hF)
+    fun hF => IsZero.of_iso (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor (Scheme.Opens.isoOfLE h).hom) hF)
       (restrictPreimageIso h F)⟩
 
 /-- For `W ≤ V`, a sheaf of modules is finite locally free of rank `r` on `W` exactly when its
 restriction to `V` is so on the preimage of `W`. -/
 private theorem isFiniteLocallyFreeOfRank_restrict_preimage_iff {X : Scheme.{u}} {V W : X.Opens}
     (h : W ≤ V) (F : X.Modules) (r : ℕ) :
-    IsFiniteLocallyFreeOfRank ((restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((restrictFunctor V.ι).obj F))
+    IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V.ι ⁻¹ᵁ W).ι).obj ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F))
         r ↔
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((restrictFunctor W.ι).obj F) r := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F) r := by
   rw [← isFiniteLocallyFreeOfRank_iff]
   exact ⟨fun hF => isFiniteLocallyFreeOfRank_of_restrict_isIso (Scheme.Opens.isoOfLE h).hom
       (hF.of_iso (restrictPreimageIso h F)),
@@ -173,10 +175,10 @@ variable {X : Scheme.{u}} (E : DerivedCategory X.Modules) (i : ℤ) (r : ℕ)
 cohomology sheaves of `E` vanish on `V` in every degree other than `i` and the degree-`i` one is
 finite locally free of rank `r` on `V`. -/
 def IsSingleDegreeRank (V : X.Opens) : Prop :=
-  (∀ j : ℤ, j ≠ i → IsZero ((restrictFunctor V.ι).obj
+  (∀ j : ℤ, j ≠ i → IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       ((DerivedCategory.homologyFunctor X.Modules j).obj E))) ∧
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((restrictFunctor V.ι).obj ((DerivedCategory.homologyFunctor X.Modules i).obj E)) r
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj ((DerivedCategory.homologyFunctor X.Modules i).obj E)) r
 
 /-- Carrying `E` in degree `i` with rank `r` passes to smaller opens. -/
 theorem IsSingleDegreeRank.mono {V W : X.Opens} (hV : IsSingleDegreeRank E i r V) (h : W ≤ V) :
@@ -191,7 +193,7 @@ private theorem isFiniteLocallyFreeOfRank_homology_restrict {V : X.Opens}
     (hV : IsSingleDegreeRank E i r V) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((DerivedCategory.homologyFunctor V.toScheme.Modules i).obj
-        ((restrictFunctor V.ι).mapDerivedCategory.obj E)) r :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E)) r :=
   isFiniteLocallyFreeOfRankSheaf_of_iso
     ((homologyFunctor_mapDerivedCategory_restrictFunctor_iso V.ι i).app E).symm hV.2
 
@@ -203,12 +205,12 @@ theorem isSingleDegreeRank_iff (V : X.Opens) :
     IsSingleDegreeRank E i r V ↔
       ∃ M : V.toScheme.Modules,
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-          Nonempty ((restrictFunctor V.ι).mapDerivedCategory.obj E ≅
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E ≅
             (DerivedCategory.singleFunctor V.toScheme.Modules i).obj M) := by
   constructor
   · intro hV
     refine ⟨(DerivedCategory.homologyFunctor V.toScheme.Modules i).obj
-        ((restrictFunctor V.ι).mapDerivedCategory.obj E), ?_,
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E), ?_,
       nonempty_iso_singleFunctor_homologyFunctor_restrict V.ι E i hV.1⟩
     exact isFiniteLocallyFreeOfRank_homology_restrict E i r hV
   · rintro ⟨M, hM, ⟨e⟩⟩
@@ -231,20 +233,20 @@ theorem nonempty_iso_singleFunctor_restrict_of_comp {Y Z : Scheme.{u}} (g : Y �
     (hk : h ≫ g = k)
     (hg : ∃ M : Y.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-        Nonempty ((restrictFunctor g).mapDerivedCategory.obj E ≅
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E ≅
           (DerivedCategory.singleFunctor Y.Modules i).obj M)) :
     ∃ M : Z.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-        Nonempty ((restrictFunctor k).mapDerivedCategory.obj E ≅
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor k).mapDerivedCategory.obj E ≅
           (DerivedCategory.singleFunctor Z.Modules i).obj M) := by
   obtain ⟨M, hM, ⟨e⟩⟩ := hg
-  refine ⟨(restrictFunctor h).obj M,
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor h).obj M,
     (isFiniteLocallyFreeOfRank_iff _ r).1 (((isFiniteLocallyFreeOfRank_iff M r).2 hM).restrict h),
     ⟨?_⟩⟩
-  refine ((Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp h g).symm ≪≫
-      Functor.mapDerivedCategoryCongr (restrictFunctorCongr hk)).app E).symm ≪≫ ?_
-  exact (restrictFunctor h).mapDerivedCategory.mapIso e ≪≫
-    ((restrictFunctor h).mapDerivedCategorySingleFunctor i).app M
+  refine ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp h g).symm ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryCongr (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hk)).app E).symm ≪≫ ?_
+  exact (AlgebraicGeometry.Scheme.Modules.restrictFunctor h).mapDerivedCategory.mapIso e ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor h).mapDerivedCategorySingleFunctor i).app M
 
 /-! ### The open subscheme -/
 
@@ -306,7 +308,7 @@ largest open subscheme on which `E` has that shape. -/
 theorem nonempty_iso_singleFunctor_restrict_iff_le (V : X.Opens) :
     (∃ M : V.toScheme.Modules,
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-          Nonempty ((restrictFunctor V.ι).mapDerivedCategory.obj E ≅
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E ≅
             (DerivedCategory.singleFunctor V.toScheme.Modules i).obj M)) ↔
       V ≤ singleDegreeRankOpen E i r :=
   (isSingleDegreeRank_iff E i r V).symm.trans (le_singleDegreeRankOpen_iff E i r V)
@@ -317,7 +319,7 @@ theorem nonempty_iso_singleFunctor_restrict_iff_le (V : X.Opens) :
 theorem isZero_homology_singleDegreeRankOpen (j : ℤ) (hj : j ≠ i) :
     IsZero ((DerivedCategory.homologyFunctor
         (singleDegreeRankOpen E i r).toScheme.Modules j).obj
-      ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) :=
   IsZero.of_iso ((isSingleDegreeRank_singleDegreeRankOpen E i r).1 j hj)
     ((homologyFunctor_mapDerivedCategory_restrictFunctor_iso
       (singleDegreeRankOpen E i r).ι j).app E)
@@ -326,11 +328,11 @@ theorem isZero_homology_singleDegreeRankOpen (j : ℤ) (hj : j ≠ i) :
 cohomology sheaf placed in degree `i`.** This is the first half of description (1) of the tag. -/
 @[stacks 0BDK "the open description"]
 theorem nonempty_iso_singleFunctor_restrict_singleDegreeRankOpen :
-    Nonempty ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E ≅
       (DerivedCategory.singleFunctor (singleDegreeRankOpen E i r).toScheme.Modules i).obj
         ((DerivedCategory.homologyFunctor
             (singleDegreeRankOpen E i r).toScheme.Modules i).obj
-          ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E))) :=
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E))) :=
   nonempty_iso_singleFunctor_homologyFunctor_restrict (singleDegreeRankOpen E i r).ι E i
     (isSingleDegreeRank_singleDegreeRankOpen E i r).1
 
@@ -341,7 +343,7 @@ theorem isFiniteLocallyFreeOfRank_homology_singleDegreeRankOpen :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((DerivedCategory.homologyFunctor
           (singleDegreeRankOpen E i r).toScheme.Modules i).obj
-        ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) r :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) r :=
   isFiniteLocallyFreeOfRank_homology_restrict E i r (isSingleDegreeRank_singleDegreeRankOpen E i r)
 
 /-- **The universal property of the open subscheme of [stacks 0BDK], for open immersions.** An open
@@ -358,7 +360,7 @@ theorem factorsThrough_singleDegreeRankOpen_iff {Y : Scheme.{u}} (f : Y ⟶ X)
         g ≫ (singleDegreeRankOpen E i r).ι = f) ↔
       ∃ M : Y.Modules,
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-          Nonempty ((restrictFunctor f).mapDerivedCategory.obj E ≅
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory.obj E ≅
             (DerivedCategory.singleFunctor Y.Modules i).obj M) := by
   have hrange : (∃ g : Y ⟶ (singleDegreeRankOpen E i r).toScheme,
       g ≫ (singleDegreeRankOpen E i r).ι = f) ↔ f.opensRange ≤ singleDegreeRankOpen E i r := by
@@ -382,3 +384,4 @@ theorem factorsThrough_singleDegreeRankOpen_iff {Y : Scheme.{u}} (f : Y ⟶ X)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

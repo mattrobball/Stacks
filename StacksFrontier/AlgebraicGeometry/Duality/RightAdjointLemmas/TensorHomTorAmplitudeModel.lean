@@ -84,7 +84,7 @@ crosses the two spellings is handled by `isIso_map_comp₃`, stated in bare cate
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 
 attribute [local instance 2000] HasDerivedCategory.standard

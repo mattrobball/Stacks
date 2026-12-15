@@ -42,15 +42,17 @@ square they form with the two horizontal maps is cartesian.
 * [Stacks Project, Tag 0BPJ](https://stacks.math.columbia.edu/tag/0BPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme-level cartesian model of a cartesian morphism of thickenings of algebraic
 spaces over `S`. The upper-row charts `V'` and `U'` cover the ambient algebraic spaces; the
@@ -69,19 +71,19 @@ structure SchemeModels
   v' : yoneda.obj V' ⟶ T.Y'.obj
   /-- The atlas of the ambient target is surjective. -/
   v'_surjective : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v'
   /-- The atlas of the ambient target is étale. -/
-  v'_etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  v'_etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v'
   /-- The atlas `U' → X' ×_{Y'} V'` of the ambient source over the chosen target chart. -/
   u' : yoneda.obj U' ⟶ pullback T.f' v'
   /-- The atlas of the ambient source is surjective. -/
   u'_surjective : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u'
   /-- The atlas of the ambient source is étale. -/
-  u'_etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  u'_etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u'
   /-- The vertical map of target charts. -/
   v_to_V' : V ⟶ V'
@@ -97,17 +99,17 @@ structure SchemeModels
   u : yoneda.obj U ⟶ T.X.toFunctor
   /-- The chart of the smaller target is surjective. -/
   v_surjective : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v
   /-- The chart of the smaller target is étale. -/
-  v_etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  v_etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v
   /-- The chart of the smaller source is surjective. -/
   u_surjective : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u
   /-- The chart of the smaller source is étale. -/
-  u_etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  u_etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u
   /-- The target chart is `Y ×_{Y'} V'`. -/
   target_pullback : IsPullback v (yoneda.map v_to_V') T.Y.ι v'
@@ -144,9 +146,9 @@ theorem exists_schemeModels
   obtain ⟨U', u', hu'_surjective, hu'_etale⟩ := hP.exists_atlas
   let Tscheme := BigFppfOver.toScheme B S hS
   let Psurjective :=
-    MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme
   let Petale :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme
   have : Psurjective.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
   have : Petale.IsStableUnderComposition :=
@@ -154,7 +156,7 @@ theorem exists_schemeModels
   have : Psurjective.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : Petale.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Psurjective.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition Psurjective
   have : Petale.presheaf.IsStableUnderComposition :=
@@ -230,12 +232,12 @@ theorem exists_schemeModels
     · apply ObjectProperty.hom_ext
       exact source_pullback.w
     · exact source_pullback
-  have hVToSurjective : Surjective (Tscheme.map v_to_V') :=
+  have hVToSurjective : AlgebraicGeometry.Surjective (Tscheme.map v_to_V') :=
     MorphismProperty.of_relative_map (F := yoneda) (P := Psurjective)
       ((surjective_iff_surjective_pointsMap B S hS (yoneda.obj V')
         (isAlgebraicSpace_yoneda B S hS V') V (yoneda.map v_to_V')).mpr
         (isSurjective_of_isPullback B S hS hTargetSpace T.targetThickening.2))
-  have hUToSurjective : Surjective (Tscheme.map u_to_U') :=
+  have hUToSurjective : AlgebraicGeometry.Surjective (Tscheme.map u_to_U') :=
     MorphismProperty.of_relative_map (F := yoneda) (P := Psurjective)
       ((surjective_iff_surjective_pointsMap B S hS (yoneda.obj U')
         (isAlgebraicSpace_yoneda B S hS U') U (yoneda.map u_to_U')).mpr
@@ -311,18 +313,18 @@ theorem exists_schemeModels
 invariant under a cartesian morphism of thickenings of algebraic spaces as soon as it is
 invariant under every cartesian, locally finite type morphism of thickenings of schemes. -/
 theorem holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings
-    (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) (P : MorphismProperty Scheme.{u})
+    (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (hSchemes : ∀ E : Stacks.Thickenings.CartesianFiniteTypeMorphism.{u}, P E.f ↔ P E.f') :
     HoldsOnEveryEtaleChart B S hS P T.f ↔ HoldsOnEveryEtaleChart B S hS P T.f' := by
   obtain ⟨M⟩ := exists_schemeModels B S hS T
   let F := BigFppfOver.toScheme B S hS
-  let Psurjective := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) F
-  let Petale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) F
+  let Psurjective := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
+  let Petale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
   have : Psurjective.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : Petale.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Psurjective.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
   have : Petale.IsStableUnderComposition :=
@@ -348,9 +350,9 @@ theorem holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings
     rw [M.ambient_compat]
     simp only [Category.assoc]
     exact congrArg (fun q => M.u' ≫ q) (IsPullback.of_hasPullback T.f' M.v').w.symm
-  have : LocallyOfFiniteType (F.map M.f_scheme) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (F.map M.f_scheme) :=
     T.locallyOfFiniteType_left M.U M.V M.u M.v M.f_scheme M.u_etale M.v_etale M.small_compat.symm
-  have : LocallyOfFiniteType (F.map M.f'_scheme) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (F.map M.f'_scheme) :=
     T.locallyOfFiniteType_right M.U' M.V' (M.u' ≫ pullback.fst T.f' M.v') M.v' M.f'_scheme
       hambientChart M.v'_etale hambientComm
   let E : Stacks.Thickenings.CartesianFiniteTypeMorphism.{u} :=
@@ -386,3 +388,4 @@ theorem holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

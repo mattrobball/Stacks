@@ -38,6 +38,7 @@ under the identification of a left action with a homomorphism into endomorphisms
 * [Stacks Project, Tag 0FQ3](https://stacks.math.columbia.edu/tag/0FQ3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CochainComplex CochainComplex.HomComplex
@@ -68,3 +69,4 @@ structure LeftDGAction (A : DifferentialGradedAlgebra.{u, v} R)
 end DifferentialGradedAlgebra
 
 end
+end Stacks

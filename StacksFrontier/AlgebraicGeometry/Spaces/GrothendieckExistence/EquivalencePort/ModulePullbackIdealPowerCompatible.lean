@@ -12,14 +12,17 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleTargetModuleFMapRestr
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentCartesianOnAffineCharts
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentModulePullback
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace CategoryTheory.Adjunction.C1573
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 end CategoryTheory.Adjunction.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -37,7 +40,7 @@ of Stacks 08BE.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -55,9 +58,10 @@ theorem CategoryTheory.Adjunction.C1573.map_comp_eq_zero_iff {C D : Type*} [Cate
   exact (adj.homEquiv P N).apply_eq_iff_eq.symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
   (J : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -186,7 +190,7 @@ quasi-coherent `𝒪_Y`-module `M`, a morphism `φ : f^*M ⟶ N` kills the image
 when it kills `(f⁻¹𝓙)ⁿ f^*M`. -/
 theorem C1573.modulePullback_idealPowerMultiple_ι_comp_eq_zero_iff
     (hJ : IsCartesianOnAffineCharts (hF := Y.property) J.toSheafOfModules) (n : ℕ)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {N : Modules.{u, u} B S hS X.obj X.property} (φ : (modulePullback B S hS f).obj M ⟶ N) :
     (modulePullback B S hS f).map (idealPowerMultiple B S hS Y.obj Y.property J n M).ι ≫ φ = 0 ↔
       (idealPowerMultiple B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) n
@@ -195,8 +199,8 @@ theorem C1573.modulePullback_idealPowerMultiple_ι_comp_eq_zero_iff
     idealPowerMultiple_ι_comp_eq_zero_iff]
   constructor
   · intro C
-    have haff : ∀ (T : SmallEtale B S hS X.obj), IsAffine (chartScheme T) →
-        ∀ (Q : SmallEtale B S hS Y.obj), IsAffine (chartScheme Q) →
+    have haff : ∀ (T : SmallEtale B S hS X.obj), AlgebraicGeometry.IsAffine (chartScheme T) →
+        ∀ (Q : SmallEtale B S hS Y.obj), AlgebraicGeometry.IsAffine (chartScheme Q) →
         ∀ (v : T ⟶ (smallBaseChange B S hS f hf).obj Q) (y : chartRing B S hS X.obj X.property T),
           y ∈ chartIdeal B S hS X (inverseImageIdeal B S hS f hf J) T ^ n →
           ∀ s : ((modulePullback B S hS f).obj M).val.obj (op T),
@@ -293,8 +297,8 @@ theorem C1573.modulePullback_idealPowerMultiple_ι_comp_eq_zero_iff
 coherent adic system** along the inverse-image ideal `f⁻¹𝓙 · 𝒪_X`, for a quasi-coherent sheaf of
 ideals `𝓙` and a locally Noetherian source. -/
 theorem C1573.isCoherentAdicSystem_modulePullback_of_representable
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hJ : J.toSheafOfModules.IsQuasicoherentOnSite)
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hJ : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS Y.obj Y.property} (hE : IsCoherentAdicSystem B S hS Y.obj
         Y.property J E) :
     IsCoherentAdicSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J)
@@ -336,3 +340,4 @@ theorem C1573.isCoherentAdicSystem_modulePullback_of_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

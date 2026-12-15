@@ -105,13 +105,14 @@ different site, and Section 92.19 does not cite it.
   a morphism of sheaves of rings.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.SimplicialModules (projection projectionTopology projectionRing fibrewiseMod
   uncurryMod uncurryModFibrewiseIso derivedProjectionLowerShriek
@@ -120,6 +121,7 @@ open Stacks.SimplicialModules (projection projectionTopology projectionRing fibr
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -135,7 +137,7 @@ the identity and the two complexes are the same. -/
 theorem mooreCochainComplex_eq_alternatingFaceMapCochainComplex
     (M : Type*) [Category* M] [Abelian M] :
     Stacks.ChaoticSite.GeneralValued.mooreCochainComplex (𝟭 SimplexCategory) M =
-      alternatingFaceMapCochainComplex M :=
+      AlgebraicTopology.alternatingFaceMapCochainComplex M :=
   rfl
 
 /-- **`Ω_{P_•/𝒜} ⊗_{P_•} ℱ` as a sheaf of `π^{-1}ℬ`-modules on `Δ × C`**, which is the shape in
@@ -186,3 +188,4 @@ def derivedLowerShriekSimplicialDifferentialsIso
 end CategoryTheory.Sheaf
 
 end
+end Stacks

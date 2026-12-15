@@ -33,21 +33,23 @@ morphism of algebraic spaces; composition uses **Stacks 0CHS**
 * `AlgebraicGeometry.Stack.AlgebraicStacks.hasAffineDiagonal_comp`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks *has affine diagonal* when its relative diagonal is affine
 in the sense of Properties of Stacks, Section 04XB. -/
 abbrev HasAffineDiagonal {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
   Stack.IsAffineHom B S hS
-    (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)
+    (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)
 
 section
 
@@ -80,10 +82,10 @@ theorem hasAffineDiagonal_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
 /-- **Affine diagonal is stable under base change**, along an arbitrary 2-fibre product
 square. -/
 theorem hasAffineDiagonal_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : HasAffineDiagonal B S hS f) : HasAffineDiagonal B S hS R.snd := by
   have hQ := isTwoFibreProduct_twoFibreProductSquare B S hS f g
-  let d : Bicategory.TwoCommSq.PreHom R (twoFibreProductSquare B S hS f g) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom R (twoFibreProductSquare B S hS f g) :=
     _root_.Quotient.out (hQ.from R)
   exact hasAffineDiagonal_of_equivalence B S hS
     (twoFibreProductSquare B S hS f g).snd R.snd d.hom.hom.hom
@@ -96,13 +98,13 @@ comparison 1-morphism `𝒳 ×_𝒴 𝒳 ⟶ 𝒳 ×_𝒵 𝒳`, a base change o
 (**Stacks 050H**), and affine 1-morphisms compose (**Stacks 0CHS**). -/
 theorem hasAffineDiagonal_comp (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) (hf : HasAffineDiagonal B S hS f)
     (hg : HasAffineDiagonal B S hS g) : HasAffineDiagonal B S hS (f ≫ g) := by
-  have hfac : _root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
+  have hfac : Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
         (f ≫ g).hom =
       (relativeDiagonal B S hS f).hom ≫ (mapBase B S hS f f g).hom := by
     rw [← Bicategory.InducedBicategory.bicategory_comp_hom]
     exact congrArg (fun q => q.hom) (relativeDiagonal_comp B S hS f g)
   change Stack.IsAffineHom B S hS
-    (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val (f ≫ g).hom)
+    (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val (f ≫ g).hom)
   rw [hfac]
   exact Stack.isAffineHom_comp B S hS _ _
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f)
@@ -113,3 +115,4 @@ theorem hasAffineDiagonal_comp (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) (hf : Has
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

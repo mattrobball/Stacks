@@ -99,6 +99,7 @@ makes the behaviour of a stratum under enlarging `E` a monotonicity statement in
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
 
 open PrimeSpectrum
@@ -534,3 +535,4 @@ theorem finite_vanishingPatternStrata (E : Finset A) : (vanishingPatternStrata E
   exact forall₂_congr fun g _ ↦ by tauto
 
 end AlgebraicGeometry.ProEtale
+end Stacks

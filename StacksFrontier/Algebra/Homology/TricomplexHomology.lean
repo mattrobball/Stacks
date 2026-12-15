@@ -46,11 +46,13 @@ H^q(Tot₁₂(G (L^{•, •, •}))) ≅ Tot(G (H^q(L^{•, •}))).
 * [Stacks Project, Tag 08BN](https://stacks.math.columbia.edu/tag/08BN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- The comparison `H^q(F(K)) ≅ F(H^q(K))` is natural in the functor: a natural
 transformation `α : F ⟶ F'` of additive functors preserving homology induces a morphism of
@@ -59,7 +61,7 @@ lemma mapHomologyIso_hom_naturality_natTrans {ι : Type*} {c : ComplexShape ι} 
     [Category* C] [Category* D] [Preadditive C] [Preadditive D] [CategoryWithHomology C]
     [CategoryWithHomology D] {F F' : C ⥤ D} [F.Additive] [F.PreservesHomology] [F'.Additive]
     [F'.PreservesHomology] (α : F ⟶ F') (K : HomologicalComplex C c) (q : ι) :
-    homologyMap ((NatTrans.mapHomologicalComplex α c).app K) q ≫
+    _root_.HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex α c).app K) q ≫
         ((K.sc q).mapHomologyIso F').hom =
       ((K.sc q).mapHomologyIso F).hom ≫ α.app (K.homology q) := by
   have h : ((K.sc q).mapHomologyIso F).hom ≫ α.app (K.sc q).homology =
@@ -132,3 +134,4 @@ end Int12
 end HomologicalComplex₃
 
 end
+end Stacks

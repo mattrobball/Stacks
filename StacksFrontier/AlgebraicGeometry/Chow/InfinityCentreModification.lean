@@ -205,7 +205,7 @@ theorem ker_modificationInclusionAtInfinity_blowupAtInfinity :
     ← lineInfinitySection_comp_relativeProjectiveLineIsoProjectiveLineProduct_hom,
     Scheme.Hom.ker_comp, blowupAtInfinityToProjectiveLineProduct,
     Scheme.IdealSheafData.comap_comp,
-    Scheme.IdealSheafData.comap_map_of_isClosedImmersion _ e.hom]
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion _ e.hom]
   rfl
 
 /-- **The fibre at infinity in the spelling of Stacks 0F9J.** The fibre at

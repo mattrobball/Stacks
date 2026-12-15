@@ -211,8 +211,8 @@ Then it is invertible for all `E ∈ D(X_étale, Λ)` and `F ∈ D(T_étale, Λ)
 ([Stacks, Tag 0F11] (1)). `P` is `p⁻¹` in [Stacks, Tag 0F1N] (`isIso_tensorBaseChangeMap_of_isGE`)
 and the identity in `isIso_tensorBaseChangeMap_of_isGE_of_hasTorAmplitudeGE`. -/
 theorem isIso_tensorBaseChangeMap_obj_of_isGE [QuasiCompact g] [QuasiSeparated g]
-    [QuasiCompact h] [QuasiSeparated h] (hcd_g : g.etaleCohomologicalDimension < ⊤)
-    (hcd_h : h.etaleCohomologicalDimension < ⊤) (hΛ : IsAddTorsion Λ)
+    [QuasiCompact h] [QuasiSeparated h] (hcd_g : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) < ⊤)
+    (hcd_h : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension h) < ⊤) (hΛ : IsAddTorsion Λ)
     (P : DerivedModules Λ X ⥤ DerivedModules Λ X') [P.CommShift ℤ] [P.IsTriangulated]
     [PreservesColimitsOfShape (Discrete ℕ) P]
     (isIso_of_isGE : ∀ (E : DerivedModules Λ X) (F : DerivedModules Λ T) (a b c : ℤ),
@@ -275,8 +275,8 @@ which is the conclusion of [Stacks, Tag 0F1J] (`boundedBelowCase`). Then it is i
 `cd(g), cd(h) < ∞` and the torsion of `Λ` are what make `Rg_*` and `Rh_*` commute with direct sums
 ([Stacks, Tag 0F11] (1)). -/
 theorem isIso_tensorBaseChangeMap_of_isGE [QuasiCompact g] [QuasiSeparated g] [QuasiCompact h]
-    [QuasiSeparated h] (hcd_g : g.etaleCohomologicalDimension < ⊤)
-    (hcd_h : h.etaleCohomologicalDimension < ⊤) (hΛ : IsAddTorsion Λ)
+    [QuasiSeparated h] (hcd_g : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) < ⊤)
+    (hcd_h : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension h) < ⊤) (hΛ : IsAddTorsion Λ)
     (boundedBelowCase : ∀ (E : DerivedModules Λ X) (F : DerivedModules Λ T) (a b c : ℤ),
       E.IsGE b → HasTorAmplitudeGE Λ E a → F.IsGE c →
       IsIso (tensorBaseChangeMap Λ f' g h e w ((pullback Λ p).obj E) F))
@@ -296,7 +296,7 @@ then it is invertible for all `A ∈ D(X'_étale, Λ)` and `F ∈ D(T_étale, Λ
 `isIso_tensorBaseChangeMap_obj_of_isGE` at the identity functor of `D(X'_étale, Λ)`. -/
 theorem isIso_tensorBaseChangeMap_of_isGE_of_hasTorAmplitudeGE [QuasiCompact g]
     [QuasiSeparated g] [QuasiCompact h] [QuasiSeparated h]
-    (hcd_g : g.etaleCohomologicalDimension < ⊤) (hcd_h : h.etaleCohomologicalDimension < ⊤)
+    (hcd_g : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) < ⊤) (hcd_h : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension h) < ⊤)
     (hΛ : IsAddTorsion Λ)
     (isIso_of_isGE : ∀ (A : DerivedModules Λ X') (F : DerivedModules Λ T) (a b c : ℤ),
       A.IsGE b → HasTorAmplitudeGE Λ A a → F.IsGE c →

@@ -67,15 +67,17 @@ rig-étale morphism it corresponds to is a formal modification, both taken as hy
 * [Stacks Project, Tag 0GBA](https://stacks.math.columbia.edu/tag/0GBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -166,9 +168,9 @@ Noetherian algebraic space `Y` over `X` two morphisms `Y ⟶ X'` over `X` whose 
 theorem eq_of_completionSubfunctorMap_eq_of_isIso_pullback_snd
     (hY : IsAlgebraicSpace B S hS Y) (hX' : IsAlgebraicSpace B S hS X')
     (hYnoeth : HasEtaleLocalProperty B S hS Y
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hX'noeth : HasEtaleLocalProperty B S hS X'
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     {f : X' ⟶ X} {T : Set (points B S hS X)} (hT : IsClosed T)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι))
     {g : Y ⟶ X} {a b : Y ⟶ X'} (hag : a ≫ f = g) (hbg : b ≫ f = g)
@@ -191,9 +193,9 @@ completions along `T`. -/
 theorem over_hom_ext_of_completionSubfunctorMap_eq {M N : Over X}
     (hM : IsAlgebraicSpace B S hS M.left) (hN : IsAlgebraicSpace B S hS N.left)
     (hMnoeth : HasEtaleLocalProperty B S hS M.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hNnoeth : HasEtaleLocalProperty B S hS N.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (hNU : IsIso (pullback.snd N.hom (openSubspaceOfPoints B S hS X Tᶜ).ι))
     (φ ψ : M ⟶ N)
@@ -212,8 +214,9 @@ theorem over_hom_ext_of_completionSubfunctorMap_eq {M N : Over X}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -329,3 +332,4 @@ end Dilatations
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

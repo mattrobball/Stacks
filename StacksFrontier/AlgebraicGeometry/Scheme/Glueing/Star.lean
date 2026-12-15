@@ -34,40 +34,42 @@ descended morphism.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.StarGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {J : Type} {W : Scheme.{u}} (Y : J → Scheme.{u}) (j : ∀ i, W ⟶ Y i)
-  [∀ i, IsOpenImmersion (j i)]
+variable {J : Type} {W : AlgebraicGeometry.Scheme.{u}} (Y : J → AlgebraicGeometry.Scheme.{u}) (j : ∀ i, W ⟶ Y i)
+  [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)]
 
 /-- The star-shaped diagram `W ⟶ Y i`, of shape `WidePushoutShape J`. -/
-def diagram : WidePushoutShape J ⥤ Scheme.{u} :=
+def diagram : WidePushoutShape J ⥤ AlgebraicGeometry.Scheme.{u} :=
   WidePushoutShape.wideSpan W Y j
 
 /-- Every morphism of the star-shaped diagram is an open immersion. -/
 instance isOpenImmersion_diagram_map :
-    ∀ {a b : WidePushoutShape J} (f : a ⟶ b), IsOpenImmersion ((diagram Y j).map f) := by
+    ∀ {a b : WidePushoutShape J} (f : a ⟶ b), AlgebraicGeometry.IsOpenImmersion ((diagram Y j).map f) := by
   intro a b f
   cases f with
-  | id => exact inferInstanceAs (IsOpenImmersion (𝟙 _))
-  | init i => exact inferInstanceAs (IsOpenImmersion (j i))
+  | id => exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 _))
+  | init i => exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (j i))
 
 /-- The scheme obtained by glueing the `Y i` along the common open subscheme `W`. -/
-def glued : Scheme.{u} := colimit (diagram Y j)
+def glued : AlgebraicGeometry.Scheme.{u} := colimit (diagram Y j)
 
 /-- The `i`-th chart of the glueing. -/
 def ι (i : J) : Y i ⟶ glued Y j := colimit.ι (diagram Y j) (some i)
 
 /-- Each chart of the glueing is an open immersion. -/
-instance isOpenImmersion_ι (i : J) : IsOpenImmersion (ι Y j i) :=
-  inferInstanceAs (IsOpenImmersion (colimit.ι (diagram Y j) (some i)))
+instance isOpenImmersion_ι (i : J) : AlgebraicGeometry.IsOpenImmersion (ι Y j i) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (colimit.ι (diagram Y j) (some i)))
 
 /-- The cover of the glued scheme by the diagram. -/
 def openCover : (glued Y j).OpenCover :=
-  Scheme.IsLocallyDirected.openCover (diagram Y j)
+  AlgebraicGeometry.Scheme.IsLocallyDirected.openCover (diagram Y j)
 
 /-- The morphisms of `openCover` are the colimit inclusions of the diagram. -/
 theorem openCover_f (a : WidePushoutShape J) :
@@ -88,7 +90,7 @@ theorem glue_condition (i i' : J) : j i ≫ ι Y j i = j i' ≫ ι Y j i' :=
 
 /-- **The charts cover the glued scheme**, as soon as there is at least one. -/
 theorem ι_jointly_surjective [Nonempty J] (x : glued Y j) : ∃ (i : J) (y : Y i), ι Y j i y = x := by
-  obtain ⟨a, y, hy⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (diagram Y j) x
+  obtain ⟨a, y, hy⟩ := AlgebraicGeometry.Scheme.IsLocallyDirected.ι_jointly_surjective (diagram Y j) x
   match a with
   | none =>
     obtain ⟨i⟩ := ‹Nonempty J›
@@ -102,7 +104,7 @@ theorem ι_jointly_surjective [Nonempty J] (x : glued Y j) : ∃ (i : J) (y : Y 
 theorem exists_eq_of_ι_eq_ι {i i' : J} (hii' : i ≠ i') {a : Y i} {b : Y i'}
     (h : ι Y j i a = ι Y j i' b) : ∃ w : W, j i w = a ∧ j i' w = b := by
   obtain ⟨k, fi, fj, w, hw₁, hw₂⟩ :=
-    (Scheme.IsLocallyDirected.ι_eq_ι_iff (diagram Y j)).mp h
+    (AlgebraicGeometry.Scheme.IsLocallyDirected.ι_eq_ι_iff (diagram Y j)).mp h
   cases k with
   | none =>
     cases fi
@@ -114,7 +116,7 @@ theorem exists_eq_of_ι_eq_ι {i i' : J} (hii' : i ≠ i') {a : Y i} {b : Y i'}
     exact absurd rfl hii'
 
 /-- **A morphism out of the glued scheme is determined by its restrictions to the charts.** -/
-theorem hom_ext [Nonempty J] {T : Scheme.{u}} {a b : glued Y j ⟶ T}
+theorem hom_ext [Nonempty J] {T : AlgebraicGeometry.Scheme.{u}} {a b : glued Y j ⟶ T}
     (h : ∀ i, ι Y j i ≫ a = ι Y j i ≫ b) : a = b := by
   refine colimit.hom_ext fun x => ?_
   match x with
@@ -128,7 +130,7 @@ theorem hom_ext [Nonempty J] {T : Scheme.{u}} {a b : glued Y j ⟶ T}
 
 section Desc
 
-variable {T : Scheme.{u}} (g : ∀ i, Y i ⟶ T) (g₀ : W ⟶ T) (hg : ∀ i, j i ≫ g i = g₀)
+variable {T : AlgebraicGeometry.Scheme.{u}} (g : ∀ i, Y i ⟶ T) (g₀ : W ⟶ T) (hg : ∀ i, j i ≫ g i = g₀)
 
 /-- The cocone on the star given by a family of morphisms agreeing on the common open. -/
 def cocone : Cocone (diagram Y j) where
@@ -154,7 +156,7 @@ theorem ι_desc (i : J) : ι Y j i ≫ desc Y j g g₀ hg = g i :=
 
 /-- **A property local on the source holds for the descended morphism** as soon as it holds for
 each of the given morphisms and for their common restriction to `W`. -/
-theorem desc_mem (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+theorem desc_mem (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
     (hP : ∀ i, P (g i)) (hP₀ : P g₀) : P (desc Y j g g₀ hg) := by
   have key : ∀ a : WidePushoutShape J, P (colimit.ι (diagram Y j) a ≫ desc Y j g g₀ hg) := by
     intro a
@@ -164,8 +166,9 @@ theorem desc_mem (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
     match a with
     | none => exact hP₀
     | some i => exact hP i
-  exact IsZariskiLocalAtSource.of_openCover (openCover Y j) fun a => key a
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCover Y j) fun a => key a
 
 end Desc
 
 end AlgebraicGeometry.StarGlue
+end Stacks

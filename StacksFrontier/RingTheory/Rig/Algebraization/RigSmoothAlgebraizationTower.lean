@@ -55,9 +55,10 @@ them; none of the declarations here is registered.
 * O. Gabber, B. Zavyalov, *Rigid-analytic varieties with projective reduction*, Theorem 1.2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -542,3 +543,4 @@ end Induction
 end Rig
 
 end
+end Stacks

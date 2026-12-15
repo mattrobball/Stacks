@@ -81,9 +81,10 @@ clause 03DL (7) at the small site, and once in 01XZ (2) ⟹ (1).
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -101,25 +102,26 @@ public theorem CategoryTheory.GrothendieckTopology.exists_covering_factorThrough
   exact ⟨Z, g, m, hm, hcomp.symm⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Coherence of the structure sheaf of the small étale site -/
 
 /-- Over a locally Noetherian scheme the ring of sections of the structure sheaf of the small
 étale site at an affine object is Noetherian: the object is étale over `S`, hence locally of
 finite type over it, hence locally Noetherian, and being affine it is its own only component. -/
-public theorem isNoetherianRing_ringSheaf_obj [IsLocallyNoetherian S] (A : SmallEtale B S hS)
+public theorem isNoetherianRing_ringSheaf_obj [AlgebraicGeometry.IsLocallyNoetherian S] (A : SmallEtale B S hS)
     (hA : _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj A)) :
     IsNoetherianRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).obj.obj
         (op A)) := by
-  have : IsLocallyNoetherian ((SmallEtale.toScheme B S hS).obj A) :=
-    LocallyOfFiniteType.isLocallyNoetherian (Y := S) (B.inclusion.map A.obj.hom)
-  exact IsLocallyNoetherian.component_noetherian
-    ⟨⊤, isAffineOpen_top ((SmallEtale.toScheme B S hS).obj A)⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian ((SmallEtale.toScheme B S hS).obj A) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Y := S) (B.inclusion.map A.obj.hom)
+  exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((SmallEtale.toScheme B S hS).obj A)⟩
 
 /-- Restriction of sections of the structure sheaf of the small étale site between affine objects
 is a flat ring homomorphism: the morphism of schemes is étale, hence flat, and flatness of a
@@ -128,8 +130,8 @@ public theorem flat_ringSheaf_obj_map {A A' : SmallEtale B S hS} (h : A' ⟶ A)
     (hA : _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj A))
     (hA' : _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj A')) :
     RingHom.Flat ((smallEtaleRingedSite B S hS).O.obj.map h.op).hom := by
-  have : Etale ((SmallEtale.toScheme B S hS).map h) := etale_toScheme_map h
-  exact Scheme.Hom.flat_appTop ((SmallEtale.toScheme B S hS).map h)
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map h) := etale_toScheme_map h
+  exact AlgebraicGeometry.Scheme.Hom.flat_appTop ((SmallEtale.toScheme B S hS).map h)
 
 /-- **The structure sheaf of the small étale site of a locally Noetherian scheme is coherent.**
 
@@ -137,7 +139,7 @@ The finite-type clause is `PresheafOfModules.isFiniteType_unit` and needs no hyp
 relations clause is `AlgebraicGeometry.RingedSite.isFiniteType_relations_unit` at the covering by
 the affine objects of the site, whose rings of sections are Noetherian and whose restriction maps
 are flat. -/
-public theorem isCoherentOnSite_unit [IsLocallyNoetherian S] :
+public theorem isCoherentOnSite_unit [AlgebraicGeometry.IsLocallyNoetherian S] :
     SheafOfModules.IsCoherentOnSite
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS).O)) where
@@ -145,7 +147,7 @@ public theorem isCoherentOnSite_unit [IsLocallyNoetherian S] :
   kernel_isFiniteType U n s :=
     RingedSite.isFiniteType_relations_unit (smallEtaleRingedSite B S hS)
       (fun A ↦ _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj A))
-      (GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
+      (CategoryTheory.GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
         (sieve_generate_isAffine_mem_topology B S hS))
       (fun A hA ↦ isNoetherianRing_ringSheaf_obj B S hS A hA)
       (fun h hA hA' ↦ flat_ringSheaf_obj_map B S hS h hA hA') U n s
@@ -176,9 +178,9 @@ for `τ = étale`.  The small Zariski site is
 `AlgebraicGeometry.SmallZariski.isCoherentOnSite_associatedModule_iff`. -/
 @[stacks 05VG "coherent (03DL (8)), small site at τ = étale over a locally Noetherian base, at \
 the comparison functor of 03DX itself"]
-public theorem isCoherentOnSite_associatedModule_iff [IsLocallyNoetherian S] (𝓕 : S.Modules)
+public theorem isCoherentOnSite_associatedModule_iff [AlgebraicGeometry.IsLocallyNoetherian S] (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] :
-    𝓕.IsCoherent ↔
+    (Root.SheafOfModules.IsCoherent 𝓕) ↔
       SheafOfModules.IsCoherentOnSite ((associatedModule B S hS).obj 𝓕) := by
   constructor
   · intro hc
@@ -201,22 +203,22 @@ end SmallEtale
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Coherence of the structure sheaf of the small Zariski site -/
 
 /-- Over a locally Noetherian scheme the ring of sections of the structure sheaf of the small
 Zariski site at an affine object is Noetherian: the object is an open immersion into `S`, hence
 locally Noetherian, and being affine it is its own only component. -/
-public theorem isNoetherianRing_ringSheaf_obj [IsLocallyNoetherian S] (A : SmallZariski B S hS)
+public theorem isNoetherianRing_ringSheaf_obj [AlgebraicGeometry.IsLocallyNoetherian S] (A : SmallZariski B S hS)
     (hA : _root_.AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj A)) :
     IsNoetherianRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallZariskiRingedSite B S hS).O).obj.obj
         (op A)) := by
-  have : IsLocallyNoetherian ((SmallZariski.toScheme B S hS).obj A) :=
-    LocallyOfFiniteType.isLocallyNoetherian (Y := S) (B.inclusion.map A.obj.hom)
-  exact IsLocallyNoetherian.component_noetherian
-    ⟨⊤, isAffineOpen_top ((SmallZariski.toScheme B S hS).obj A)⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian ((SmallZariski.toScheme B S hS).obj A) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Y := S) (B.inclusion.map A.obj.hom)
+  exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((SmallZariski.toScheme B S hS).obj A)⟩
 
 /-- Restriction of sections of the structure sheaf of the small Zariski site between affine
 objects is a flat ring homomorphism: the morphism of schemes is an open immersion, hence flat,
@@ -226,15 +228,15 @@ public theorem flat_ringSheaf_obj_map {A A' : SmallZariski B S hS} (h : A' ⟶ A
     (hA : _root_.AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj A))
     (hA' : _root_.AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj A')) :
     RingHom.Flat ((smallZariskiRingedSite B S hS).O.obj.map h.op).hom := by
-  have : IsOpenImmersion ((SmallZariski.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.IsOpenImmersion ((SmallZariski.toScheme B S hS).map h) :=
     isOpenImmersion_smallZariski_toScheme_map B S hS h
-  exact Scheme.Hom.flat_appTop ((SmallZariski.toScheme B S hS).map h)
+  exact AlgebraicGeometry.Scheme.Hom.flat_appTop ((SmallZariski.toScheme B S hS).map h)
 
 /-- **The structure sheaf of the small Zariski site of a locally Noetherian scheme is
 coherent.**  The two clauses are `PresheafOfModules.isFiniteType_unit` and
 `AlgebraicGeometry.RingedSite.isFiniteType_relations_unit` at the covering by the affine objects
 of the site. -/
-public theorem isCoherentOnSite_unit [IsLocallyNoetherian S] :
+public theorem isCoherentOnSite_unit [AlgebraicGeometry.IsLocallyNoetherian S] :
     SheafOfModules.IsCoherentOnSite
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallZariskiRingedSite B S hS).O)) where
@@ -242,7 +244,7 @@ public theorem isCoherentOnSite_unit [IsLocallyNoetherian S] :
   kernel_isFiniteType U n s :=
     RingedSite.isFiniteType_relations_unit (smallZariskiRingedSite B S hS)
       (fun A ↦ _root_.AlgebraicGeometry.IsAffine ((SmallZariski.toScheme B S hS).obj A))
-      (GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
+      (CategoryTheory.GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
         (sieve_generate_isAffine_mem_topology B S hS))
       (fun A hA ↦ isNoetherianRing_ringSheaf_obj B S hS A hA)
       (fun h hA hA' ↦ flat_ringSheaf_obj_map B S hS h hA hA') U n s
@@ -264,9 +266,9 @@ for `τ = Zariski`.  The small étale site is
 `AlgebraicGeometry.SmallEtale.isCoherentOnSite_associatedModule_iff`. -/
 @[stacks 05VG "coherent (03DL (8)), small site at τ = Zariski over a locally Noetherian base, at \
 the comparison functor of 03DX itself"]
-public theorem isCoherentOnSite_associatedModule_iff [IsLocallyNoetherian S] (𝓕 : S.Modules)
+public theorem isCoherentOnSite_associatedModule_iff [AlgebraicGeometry.IsLocallyNoetherian S] (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] :
-    𝓕.IsCoherent ↔
+    (Root.SheafOfModules.IsCoherent 𝓕) ↔
       SheafOfModules.IsCoherentOnSite ((associatedModule B S hS).obj 𝓕) := by
   constructor
   · intro hc
@@ -290,3 +292,4 @@ end SmallZariski
 end AlgebraicGeometry
 
 end
+end Stacks

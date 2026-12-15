@@ -41,13 +41,15 @@ equivalences of topoi `Sh(X_{affine,étale}) = Sh(X_étale) = Sh(X_{spaces,étal
 
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)}
 
 /-! ### Sieves on an object of a single degree -/
@@ -381,3 +383,4 @@ instance affineToEtale_sheafEquivalence (A : Type w) [Category.{w'} A]
     ((IsScheme X).ι.sheafPushforwardContinuous A (etaleTopology X) (topology X)) _
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

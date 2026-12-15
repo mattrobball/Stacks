@@ -54,20 +54,22 @@ the former is the form every step of the proof consumes.
 * [Stacks Project, Tag 04P2](https://stacks.math.columbia.edu/tag/04P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Local factorizations through a member of the covering -/
 
 /-- If the representable family `yoneda.map (q i)` is an fppf covering, then every member of a
 covering sieve of `U` factors through some `q i`. -/
 theorem exists_sieve_factorization_of_isFppfCovering_yoneda
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type v}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v}
     (T : I → BigFppfOver B S hS) (U : BigFppfOver B S hS) (q : ∀ i, T i ⟶ U)
     (hT' : IsFppfCovering B S hS (fun i => yoneda.obj (T i)) (fun i => yoneda.map (q i))) :
     ∃ R : Sieve U, R ∈ BigFppfOver.topology B S hS U ∧
@@ -76,7 +78,7 @@ theorem exists_sieve_factorization_of_isFppfCovering_yoneda
   let J := BigFppfOver.topology B S hS
   let E : PreZeroHypercover U := ⟨I, T, q⟩
   let ES := (E.map (BigFppfOver.forget B S hS)).map B.inclusion
-  have hE : ES.presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+  have hE : ES.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
     simpa [ES, E, PreZeroHypercover.map, BigFppfOver.toScheme] using
       yoneda_fppfCovering_mem_fppfPrecoverage B S hS T U q hT'
   obtain ⟨V, hV, hRef⟩ := exists_isCovering_refining_fppfCovering B U.left ES hE
@@ -130,7 +132,7 @@ through a member of the covering after restriction along a covering sieve: there
 sieve of the source of `g` each of whose members `k` admits an `i` and a morphism
 `η : h_W ⟶ X i` with `η ≫ f i = h_k ≫ g`. -/
 theorem exists_sieve_factorization_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, X i ⟶ F)
     (hf : IsFppfCovering B S hS X f)
@@ -180,7 +182,7 @@ theorem exists_sieve_factorization_of_isFppfCovering
 fppf covering: it is characterised by its restrictions along the local factorizations through
 members of the covering. -/
 private theorem existsUnique_localSection_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, X i ⟶ F)
     (hf : IsFppfCovering B S hS X f)
@@ -248,7 +250,7 @@ theorem map_app_eq_yonedaEquiv_comp {C : Type*} [Category.{v} C] {X F Z : Cᵒ�
 /-- The existence half of the fppf case of Stacks 04P2, for a family of morphisms any two of
 which agree on morphisms with a common composite to the target of the covering. -/
 theorem exists_desc_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, X i ⟶ F)
     (hf : IsFppfCovering B S hS X f)
@@ -302,7 +304,7 @@ covering of algebraic spaces over `S` to a presheaf satisfying the fppf sheaf co
 two of which agree on morphisms with a common composite to the target of the covering,
 descends to a unique morphism out of that target. -/
 theorem existsUnique_desc_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, X i ⟶ F)
     (hf : IsFppfCovering B S hS X f)
@@ -335,7 +337,7 @@ theorem existsUnique_desc_of_isFppfCovering
 /-- An fppf covering of algebraic spaces over `S` can be cancelled on the left in morphisms
 into a presheaf satisfying the fppf sheaf condition. -/
 theorem hom_ext_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, X i ⟶ F)
     (hf : IsFppfCovering B S hS X f)
@@ -349,12 +351,13 @@ theorem hom_ext_of_isFppfCovering
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.AlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fppf case of Stacks 04P2**, in the category of algebraic spaces over `S`. A
 compatible family of morphisms from the members of an fppf covering to an algebraic space `Z`
 descends to a unique morphism from the target of the covering. -/
 theorem existsUnique_desc_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
     (hf : AlgebraicGeometry.Space.IsFppfCovering B S hS (fun i => (X i).obj) (fun i => (f i).hom))
@@ -379,7 +382,7 @@ theorem existsUnique_desc_of_isFppfCovering
 /-- An fppf covering of algebraic spaces over `S` can be cancelled on the left in the category
 of algebraic spaces over `S`. -/
 theorem hom_ext_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y Z : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
     (hf : AlgebraicGeometry.Space.IsFppfCovering B S hS (fun i => (X i).obj) (fun i => (f i).hom))
@@ -392,3 +395,4 @@ theorem hom_ext_of_isFppfCovering
 end AlgebraicGeometry.AlgebraicSpaces
 
 end
+end Stacks

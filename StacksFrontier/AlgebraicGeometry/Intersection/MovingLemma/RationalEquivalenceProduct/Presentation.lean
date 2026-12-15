@@ -16,7 +16,7 @@ meeting every member of the family properly has `α · [Z]` rationally equivalen
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -94,7 +94,7 @@ end Topology
 section Fibres
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-  [IsVariety k p]
+  [AlgebraicGeometry.IsVariety k p]
 
 /-- **The subvarieties to move off**: the irreducible components of the fibres over `0` and over
 `∞` of the members `Wᵢ` of a family in `X × ℙ¹`. -/
@@ -111,10 +111,10 @@ theorem finite_fibreComponentSets {ι : Type*} [Finite ι]
     (W : ι → (projectiveLineProduct p).IdealSheafData) : (fibreComponentSets k p W).Finite := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   exact Set.finite_iUnion fun i => (finite_componentSets _).union (finite_componentSets _)
 
-omit [IsAlgClosed k] [IsVariety k p] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k p] in
 /-- Every member of `fibreComponentSets k p W` is closed in `X`. -/
 theorem isClosed_of_mem_fibreComponentSets {ι : Type*}
     {W : ι → (projectiveLineProduct p).IdealSheafData} {A : Set X}
@@ -124,7 +124,7 @@ theorem isClosed_of_mem_fibreComponentSets {ι : Type*}
   · exact isClosed_of_mem_componentSets (zeroFiber p (W i)).support.isClosed hi
   · exact isClosed_of_mem_componentSets (infinityFiber p (W i)).support.isClosed hi
 
-omit [IsAlgClosed k] [IsVariety k p] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k p] in
 /-- Every member of `fibreComponentSets k p W` is irreducible. -/
 theorem isIrreducible_of_mem_fibreComponentSets {ι : Type*}
     {W : ι → (projectiveLineProduct p).IdealSheafData} {A : Set X}
@@ -137,7 +137,7 @@ theorem isIrreducible_of_mem_fibreComponentSets {ι : Type*}
 omit [IsAlgClosed k] in
 /-- **Every member of the family has dimension `r`.** -/
 theorem topologicalKrullDim_of_mem_fibreComponentSets {ι : Type*}
-    {W : ι → (projectiveLineProduct p).IdealSheafData} [∀ i, IsIntegral (W i).subscheme] {r : ℕ}
+    {W : ι → (projectiveLineProduct p).IdealSheafData} [∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme] {r : ℕ}
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
@@ -152,14 +152,14 @@ theorem topologicalKrullDim_of_mem_fibreComponentSets {ι : Type*}
   · simpa using topologicalKrullDim_component_zeroFiber k p (W i) hDim' (h₀ i) hc
   · simpa using topologicalKrullDim_component_infinityFiber k p (W i) hDim' (hInf i) hc
 
-variable [DecidableEq X] (hX : IsRegular X)
+variable [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
 
 /-- **The base case of Tag 0B1V.** Let `α = ∑ cᵢ ([Wᵢ,₀]_r - [Wᵢ,∞]_r)` and let `Z = closure {z}`,
 of dimension `s`, meet every irreducible component of every fibre `Wᵢ,₀`, `Wᵢ,∞` properly. Then
 `α · [Z]` is rationally equivalent to zero. -/
 theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {ι : Type*} [Fintype ι]
-    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, IsIntegral (W i).subscheme]
+    (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme]
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
@@ -168,7 +168,7 @@ theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
     (hT : ∀ A ∈ fibreComponentSets k p W,
       topologicalKrullDim ↥(closure ({z} : Set X) ∩ A) + (n : WithBot ℕ∞) ≤
         ((s + r : ℕ) : WithBot ℕ∞)) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n)
         (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
             (zeroFiber p (W i)).subschemeι r).val -
@@ -176,9 +176,9 @@ theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
             (infinityFiber p (W i)).subschemeι r).val))
         (Function.locallyFinsuppWithin.single z 1) ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  have : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   change cycleIntersectionProductLeftHom (torFormulaSubvarietyProductTotal (fieldChowSituation k)
     p hX ((r : ℤ) + s - n)) (Function.locallyFinsuppWithin.single z 1) _ ∈ _
   rw [map_sum]

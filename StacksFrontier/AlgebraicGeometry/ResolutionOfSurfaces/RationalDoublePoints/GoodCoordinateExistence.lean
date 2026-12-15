@@ -22,13 +22,15 @@ the first row of the quadratic form vanish, so that the first generator is a goo
 * `AlgebraicGeometry.RationalDoublePointSituation.exists_isGoodCoordinate`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quadratic relation modulo `𝔪³` among generators of the maximal ideal is a cubic
 expansion. -/
@@ -61,15 +63,15 @@ theorem exists_isGoodCoordinate (hcase : IsCaseOne S.A) (w : blowUp (maximalIdea
   have hwc := S.isClosed_singleton_of_mem_singularLocus_blowUp w hw
   have hwo := S.blowUpToBase_eq_closedPoint_of_mem_singularLocus w hw
   have hdimw := S.ringKrullDim_stalk_blowUp_eq_two w hwc
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
   -- pass to the global sections `Γ ≅ A`
-  let ε : S.A ≃+* Γ(Spec (.of S.A), ⊤) := (Scheme.ΓSpecIso (.of S.A)).symm.commRingCatIsoToRingEquiv
-  have : IsLocalHom (ε : S.A →+* Γ(Spec (.of S.A), ⊤)) := IsLocalHom.of_surjective _ ε.surjective
-  have : IsNoetherianRing Γ(Spec (.of S.A), ⊤) := isNoetherianRing_of_ringEquiv S.A ε
-  have hmaxε : Ideal.map (ε : S.A →+* Γ(Spec (.of S.A), ⊤)) (IsLocalRing.maximalIdeal S.A) =
-      IsLocalRing.maximalIdeal Γ(Spec (.of S.A), ⊤) := IsLocalRing.map_ringEquiv_maximalIdeal ε
-  have hresε : Function.Bijective (ResidueField.map (ε : S.A →+* Γ(Spec (.of S.A), ⊤))) :=
+  let ε : S.A ≃+* Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).symm.commRingCatIsoToRingEquiv
+  have : IsLocalHom (ε : S.A →+* Γ(AlgebraicGeometry.Spec (.of S.A), ⊤)) := IsLocalHom.of_surjective _ ε.surjective
+  have : IsNoetherianRing Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) := isNoetherianRing_of_ringEquiv S.A ε
+  have hmaxε : Ideal.map (ε : S.A →+* Γ(AlgebraicGeometry.Spec (.of S.A), ⊤)) (IsLocalRing.maximalIdeal S.A) =
+      IsLocalRing.maximalIdeal Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) := IsLocalRing.map_ringEquiv_maximalIdeal ε
+  have hresε : Function.Bijective (ResidueField.map (ε : S.A →+* Γ(AlgebraicGeometry.Spec (.of S.A), ⊤))) :=
     (ResidueField.mapEquiv ε).bijective
   obtain ⟨x, a, hspan, hupper, hunit, hrel, hcaseΓ⟩ :=
     IsCaseOne.map_of_bijective _ hmaxε hresε hcase
@@ -79,12 +81,12 @@ theorem exists_isGoodCoordinate (hcase : IsCaseOne S.A) (w : blowUp (maximalIdea
   obtain ⟨hupper', hunit', hrel', hcase'⟩ :=
     exists_permuted_caseOne_relation hunit hupper hrel hcaseΓ σ
   have hspan' : Ideal.span (Set.range (fun p => x (σ p))) =
-      IsLocalRing.maximalIdeal Γ(Spec (.of S.A), ⊤) := by
+      IsLocalRing.maximalIdeal Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) := by
     rw [show (fun p => x (σ p)) = x ∘ σ from rfl, Set.range_comp, Equiv.range_eq_univ,
       Set.image_univ, hspan]
   have hσ0 : x (σ 0) = x j := by simp [σ]
   -- the local ring at the point is the local ring of the chart
-  let e' := ey.trans (Spec.stalkIso _ y).commRingCatIsoToRingEquiv
+  let e' := ey.trans (AlgebraicGeometry.Spec.stalkIso _ y).commRingCatIsoToRingEquiv
   have : IsNoetherianRing (Localization.AtPrime y.asIdeal) := isNoetherianRing_of_ringEquiv _ e'
   have hdimy : 2 ≤ ringKrullDim (Localization.AtPrime y.asIdeal) := by
     rw [← ringKrullDim_eq_of_ringEquiv e', hdimw]
@@ -99,13 +101,13 @@ theorem exists_isGoodCoordinate (hcase : IsCaseOne S.A) (w : blowUp (maximalIdea
   obtain ⟨x'', a'', b'', hspan'', hupper'', -, -, -, -, -, hrel'', hgood''⟩ :=
     exists_isGoodCoordinateForm_of_dehomogenized_mem_sq (fun p => x (σ p)) hspan'
       (permuteRelation a σ) b hupper' hunit' hb hcase' I hI hmem
-  have hgoodΓ : IsFirstGeneratorOfGoodRelation Γ(Spec (.of S.A), ⊤) (x'' 0) :=
+  have hgoodΓ : IsFirstGeneratorOfGoodRelation Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) (x'' 0) :=
     ⟨x'', a'', rfl, hspan'', hupper'', by rw [hrel'']; exact cubicExpansion_mem_pow_three hspan'' _,
       hgood''⟩
-  have hmaxε' : Ideal.map (ε.symm : Γ(Spec (.of S.A), ⊤) →+* S.A)
-      (IsLocalRing.maximalIdeal Γ(Spec (.of S.A), ⊤)) = IsLocalRing.maximalIdeal S.A :=
+  have hmaxε' : Ideal.map (ε.symm : Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) →+* S.A)
+      (IsLocalRing.maximalIdeal Γ(AlgebraicGeometry.Spec (.of S.A), ⊤)) = IsLocalRing.maximalIdeal S.A :=
     IsLocalRing.map_ringEquiv_maximalIdeal ε.symm
-  have : IsLocalHom (ε.symm : Γ(Spec (.of S.A), ⊤) →+* S.A) :=
+  have : IsLocalHom (ε.symm : Γ(AlgebraicGeometry.Spec (.of S.A), ⊤) →+* S.A) :=
     IsLocalHom.of_surjective _ ε.symm.surjective
   exact ⟨_, hgoodΓ.map _ hmaxε' (ResidueField.mapEquiv ε.symm).bijective⟩
 
@@ -114,3 +116,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

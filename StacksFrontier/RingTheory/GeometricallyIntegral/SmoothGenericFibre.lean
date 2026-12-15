@@ -131,15 +131,17 @@ algebra the *conclusion* of
 * [Stacks Project, Tag 055A](https://stacks.math.columbia.edu/tag/055A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section DenseSmoothLocus
 
@@ -151,10 +153,10 @@ algebraic closure `Ω`, and `Ω ⊗[k] B` is a localization of `Ω ⊗[k] A` by
 `IsLocalization.tensorProduct_tensorProduct_right`; a localization of a reduced ring is
 reduced. -/
 theorem IsGeometricallyReduced.of_isLocalization (k A : Type u) [Field k] [CommRing A]
-    [Algebra k A] [IsGeometricallyReduced k A] (M : Submonoid A) (B : Type u) [CommRing B]
+    [Algebra k A] [_root_.Algebra.IsGeometricallyReduced k A] (M : Submonoid A) (B : Type u) [CommRing B]
     [Algebra A B] [Algebra k B] [IsScalarTower k A B] [IsLocalization M B] :
-    IsGeometricallyReduced k B := by
-  have hA : IsReduced (AlgebraicClosure k ⊗[k] A) := (isGeometricallyReduced_field_iff k A).mp ‹_›
+    _root_.Algebra.IsGeometricallyReduced k B := by
+  have hA : IsReduced (AlgebraicClosure k ⊗[k] A) := (_root_.Algebra.isGeometricallyReduced_field_iff k A).mp ‹_›
   let : Algebra (AlgebraicClosure k ⊗[k] A) (AlgebraicClosure k ⊗[k] B) :=
     (Algebra.TensorProduct.map (AlgHom.id k (AlgebraicClosure k))
       (IsScalarTower.toAlgHom k A B)).toAlgebra
@@ -163,7 +165,7 @@ theorem IsGeometricallyReduced.of_isLocalization (k A : Type u) [Field k] [CommR
     .of_algebraMap_eq fun x => by simp [RingHom.algebraMap_toAlgebra]
   have := IsLocalization.tensorProduct_tensorProduct_right k (AlgebraicClosure k) M B
     (by ext x; simp [RingHom.algebraMap_toAlgebra])
-  exact (isGeometricallyReduced_field_iff k B).mpr
+  exact (_root_.Algebra.isGeometricallyReduced_field_iff k B).mpr
     (isReduced_localizationPreserves
       (M.map (Algebra.TensorProduct.includeRight (R := k) (A := AlgebraicClosure k)))
       (AlgebraicClosure k ⊗[k] B) hA)
@@ -172,7 +174,7 @@ theorem IsGeometricallyReduced.of_isLocalization (k A : Type u) [Field k] [CommR
 with the equivalence of separability and geometric reducedness of Stacks 030W. -/
 @[ega "0 19.6.1" "Sufficiency", ega "0 21.5.1" "special case"]
 theorem FormallySmooth.of_isGeometricallyReduced (k L : Type u) [Field k] [Field L] [Algebra k L]
-    [IsGeometricallyReduced k L] : FormallySmooth k L :=
+    [_root_.Algebra.IsGeometricallyReduced k L] : _root_.Algebra.FormallySmooth k L :=
   (FormallySmooth.iff_isTranscendentalSeparable k L).mpr
     (((isTranscendentalSeparable_tfae k L (ringExpChar k)).out 1 4).mpr ‹_›)
 
@@ -182,7 +184,7 @@ minimal primes lie in the smooth locus by
 `Algebra.mem_smoothLocus_of_mem_minimalPrimes`, and a prime lies in the closure of every prime
 below it. -/
 theorem dense_smoothLocus_of_isGeometricallyReduced (k A : Type u) [Field k] [CommRing A]
-    [Algebra k A] [IsGeometricallyReduced k A] : Dense (smoothLocus k A) := by
+    [Algebra k A] [_root_.Algebra.IsGeometricallyReduced k A] : Dense (_root_.Algebra.smoothLocus k A) := by
   intro p
   obtain ⟨q, hqmin, hqle⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := p.asIdeal)
     bot_le
@@ -195,17 +197,17 @@ theorem dense_smoothLocus_of_isGeometricallyReduced (k A : Type u) [Field k] [Co
 localization.** For an algebra of finite presentation, a prime lies in the smooth locus exactly
 when some element outside it has smooth localization away from it. -/
 theorem smoothLocus_eq_iUnion_basicOpen (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-    [FinitePresentation R A] :
-    smoothLocus R A =
-      ⋃ g : {g : A // Smooth R (Localization.Away g)},
+    [_root_.Algebra.FinitePresentation R A] :
+    _root_.Algebra.smoothLocus R A =
+      ⋃ g : {g : A // _root_.Algebra.Smooth R (Localization.Away g)},
         (basicOpen (g : A) : Set (PrimeSpectrum A)) :=
   Set.Subset.antisymm
     (fun p hp => by
-      have : IsSmoothAt R p.asIdeal := hp
-      obtain ⟨g, hgp, hg⟩ := IsSmoothAt.exists_notMem_smooth R p.asIdeal
+      have : _root_.Algebra.IsSmoothAt R p.asIdeal := hp
+      obtain ⟨g, hgp, hg⟩ := _root_.Algebra.IsSmoothAt.exists_notMem_smooth R p.asIdeal
       exact Set.mem_iUnion.mpr ⟨⟨g, hg⟩, (mem_basicOpen g p).mpr hgp⟩)
     (Set.iUnion_subset fun g =>
-      basicOpen_subset_smoothLocus_iff_smooth.mpr g.property)
+      _root_.Algebra.basicOpen_subset_smoothLocus_iff_smooth.mpr g.property)
 
 end DenseSmoothLocus
 
@@ -249,8 +251,8 @@ by `Algebra.fibreTensorEquiv`. -/
 theorem isGeometricallyReduced_fractionRing_tensorProduct {D T : Type u} [CommRing D]
     [IsDomain D] [CommRing T] [Algebra D T]
     (hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyReducedFibreLocus D T) :
-    IsGeometricallyReduced (FractionRing D) (FractionRing D ⊗[D] T) := by
-  rw [isGeometricallyReduced_field_iff]
+    _root_.Algebra.IsGeometricallyReduced (FractionRing D) (FractionRing D ⊗[D] T) := by
+  rw [_root_.Algebra.isGeometricallyReduced_field_iff]
   have hinj : Function.Injective (algebraMap D (AlgebraicClosure (FractionRing D))) := by
     rw [IsScalarTower.algebraMap_eq D (FractionRing D) (AlgebraicClosure (FractionRing D))]
     exact (algebraMap (FractionRing D) (AlgebraicClosure (FractionRing D))).injective.comp
@@ -276,20 +278,20 @@ of the basic opens of the `1 ⊗ g` with `T_g` smooth over `D`. The generic fibr
 finitely many of them suffice, and a dense union of basic opens of a reduced ring is scheme
 theoretically dense. -/
 theorem exists_smooth_away_dense_genericFibre (D T : Type u) [CommRing D] [IsDomain D]
-    [IsNoetherianRing D] [CommRing T] [Algebra D T] [FiniteType D T]
+    [IsNoetherianRing D] [CommRing T] [Algebra D T] [_root_.Algebra.FiniteType D T]
     (hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyReducedFibreLocus D T) :
-    ∃ (m : ℕ) (g : Fin m → T), (∀ j, Smooth D (Localization.Away (g j))) ∧
+    ∃ (m : ℕ) (g : Fin m → T), (∀ j, _root_.Algebra.Smooth D (Localization.Away (g j))) ∧
       ∀ z : FractionRing D ⊗[D] T,
         (∀ j, ((1 : FractionRing D) ⊗ₜ g j) * z = 0) → z = 0 := by
   classical
-  have : FinitePresentation D T := FinitePresentation.of_finiteType.mp inferInstance
-  have hgr : IsGeometricallyReduced (FractionRing D) (FractionRing D ⊗[D] T) :=
+  have : _root_.Algebra.FinitePresentation D T := _root_.Algebra.FinitePresentation.of_finiteType.mp inferInstance
+  have hgr : _root_.Algebra.IsGeometricallyReduced (FractionRing D) (FractionRing D ⊗[D] T) :=
     isGeometricallyReduced_fractionRing_tensorProduct hgen
   have : IsNoetherianRing (FractionRing D ⊗[D] T) :=
-    FiniteType.isNoetherianRing (FractionRing D) (FractionRing D ⊗[D] T)
-  have : IsReduced (FractionRing D ⊗[D] T) := isReduced_of_isGeometricallyReduced (FractionRing D)
-  have hcover : smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) =
-      ⋃ g : {g : T // Smooth D (Localization.Away g)},
+    _root_.Algebra.FiniteType.isNoetherianRing (FractionRing D) (FractionRing D ⊗[D] T)
+  have : IsReduced (FractionRing D ⊗[D] T) := _root_.Algebra.isReduced_of_isGeometricallyReduced (FractionRing D)
+  have hcover : _root_.Algebra.smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) =
+      ⋃ g : {g : T // _root_.Algebra.Smooth D (Localization.Away g)},
         (basicOpen ((1 : FractionRing D) ⊗ₜ[D] (g : T)) :
           Set (PrimeSpectrum (FractionRing D ⊗[D] T))) := by
     rw [← smoothLocus_comap_of_isPushout D T (FractionRing D) (FractionRing D ⊗[D] T),
@@ -315,7 +317,7 @@ then `(K ⊗[D] T)_{1 ⊗ g}` is reduced for every field `K` over `D`.
 That ring is `K ⊗[D] T_g` by `IsLocalization.Away.tensorProductEquivTMulRight`, which is smooth
 over `K` because smoothness is stable under base change, hence reduced by Stacks 033B. -/
 theorem isReduced_localizationAway_one_tmul_of_smooth {D T : Type u} [CommRing D] [CommRing T]
-    [Algebra D T] (g : T) [Smooth D (Localization.Away g)] (K : Type u) [Field K] [Algebra D K] :
+    [Algebra D T] (g : T) [_root_.Algebra.Smooth D (Localization.Away g)] (K : Type u) [Field K] [Algebra D K] :
     IsReduced (Localization.Away ((1 : K) ⊗ₜ[D] g : K ⊗[D] T)) :=
   (isReduced_congr (IsLocalization.Away.tensorProductEquivTMulRight D K g
     (Localization.Away g)).toRingEquiv).mp
@@ -335,7 +337,7 @@ opens have reduced geometric fibres by
 `Algebra.isReduced_localizationAway_one_tmul_of_smooth`. No freeness of `T` over `D` is
 needed. -/
 theorem exists_basicOpen_subset_geometricallyReducedFibreLocus (D T : Type u) [CommRing D]
-    [IsDomain D] [IsNoetherianRing D] [CommRing T] [Algebra D T] [FiniteType D T]
+    [IsDomain D] [IsNoetherianRing D] [CommRing T] [Algebra D T] [_root_.Algebra.FiniteType D T]
     (hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyReducedFibreLocus D T) :
     ∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆
       geometricallyReducedFibreLocus D T := by
@@ -354,7 +356,7 @@ proved `Algebra.exists_ne_zero_disjoint_geometricallyReducedFibreLocus` (Stacks 
 The primed name is because the unprimed one is taken by the form of this statement conditional on
 the dichotomy, `Algebra.isConstructible_geometricallyReducedFibreLocus`. -/
 theorem isConstructible_geometricallyReducedFibreLocus' (A C : Type u) [CommRing A]
-    [IsNoetherianRing A] [CommRing C] [Algebra A C] [FiniteType A C] :
+    [IsNoetherianRing A] [CommRing C] [Algebra A C] [_root_.Algebra.FiniteType A C] :
     IsConstructible (geometricallyReducedFibreLocus A C) :=
   isConstructible_geometricallyReducedFibreLocus_of_goodGeneric
     (fun D T _ _ _ _ _ _ => exists_basicOpen_subset_geometricallyReducedFibreLocus D T) A C
@@ -451,3 +453,4 @@ end Content
 end Algebra
 
 end
+end Stacks

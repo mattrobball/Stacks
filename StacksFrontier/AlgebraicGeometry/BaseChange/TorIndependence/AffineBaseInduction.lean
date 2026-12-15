@@ -92,12 +92,12 @@ scoped macro "repComp% " g':term:max ppSpace gT:term:max ppSpace K:term:max ppSp
     hq:term:max : term =>
   `((bcNatTrans (Scheme.Hom.toLRSHom $gZ).toShHom (Scheme.Hom.toLRSHom $fZ').toShHom
       (Scheme.Hom.toLRSHom $fZ).toShHom (Scheme.Hom.toLRSHom $gT).toShHom
-      (comp_toShHom_of_comm $hq)).app
+      (_root_.Stacks.AlgebraicGeometry.comp_toShHom_of_comm $hq)).app
       ((derivedPullback (Scheme.Hom.toLRSHom $j).toShHom).obj $K) ≫
     (derivedPushforward (Scheme.Hom.toLRSHom $fZ').toShHom).map
       (pullDatum (Scheme.Hom.toLRSHom $gZ).toShHom (Scheme.Hom.toLRSHom $j').toShHom
         (Scheme.Hom.toLRSHom $j).toShHom (Scheme.Hom.toLRSHom $g').toShHom
-        (comp_toShHom_of_comm $hg) $K $K' $φ))
+        (_root_.Stacks.AlgebraicGeometry.comp_toShHom_of_comm $hg) $K $K' $φ))
 
 /-- **Goodness of an open `U` of `X`**: the composition over every representative square of `U`
 is invertible. -/
@@ -118,19 +118,19 @@ theorem isIso_rectComp_of_repComp {Z Z' : Scheme.{u}} (j : Z ⟶ X) (j' : Z' ⟶
     (hq₀ : gZ.resLE Z₀ Z₀' e ≫ Z₀.ι ≫ fZ = (Z₀'.ι ≫ fZ') ≫ gT)
     (h : IsIso (repComp% g' gT K K' φ (Z₀.ι ≫ j) (Z₀'.ι ≫ j') (Z₀.ι ≫ fZ) (Z₀'.ι ≫ fZ')
       (gZ.resLE Z₀ Z₀' e) hg₀ hq₀)) :
-    IsIso (rectComp fZ gT fZ' gZ (comp_toShHom_of_comm hq) Z₀ Z₀' e
+    IsIso (rectComp fZ gT fZ' gZ (AlgebraicGeometry.comp_toShHom_of_comm hq) Z₀ Z₀' e
       ((derivedPullback j.toLRSHom.toShHom).obj K) ((derivedPullback j'.toLRSHom.toShHom).obj K')
       (pullDatum gZ.toLRSHom.toShHom j'.toLRSHom.toShHom j.toLRSHom.toShHom g'.toLRSHom.toShHom
-        (comp_toShHom_of_comm hg) K K' φ)) := by
+        (AlgebraicGeometry.comp_toShHom_of_comm hg) K K' φ)) := by
   rw [bcNatTrans_app] at h
   exact (isIso_bc_iff_of_iso (resMap gZ Z₀ Z₀' e) (incl Z₀' ≫ fZ'.toLRSHom.toShHom)
     (incl Z₀ ≫ fZ.toLRSHom.toShHom) gT.toLRSHom.toShHom
-    (comp_square _ _ _ _ _ _ _ (resMap_comp gZ Z₀ Z₀' e) (comp_toShHom_of_comm hq)) _ _
+    (comp_square _ _ _ _ _ _ _ (resMap_comp gZ Z₀ Z₀' e) (AlgebraicGeometry.comp_toShHom_of_comm hq)) _ _
     ((derivedPullbackCompIsoCanonical (incl Z₀) j.toLRSHom.toShHom).hom.app K)
     ((derivedPullbackCompIsoCanonical (incl Z₀') j'.toLRSHom.toShHom).hom.app K')
     (pullDatum_comp (resMap gZ Z₀ Z₀' e) (incl Z₀') (incl Z₀) gZ.toLRSHom.toShHom
       j'.toLRSHom.toShHom j.toLRSHom.toShHom g'.toLRSHom.toShHom (resMap_comp gZ Z₀ Z₀' e)
-      (comp_toShHom_of_comm hg) K K' φ)).2 h
+      (AlgebraicGeometry.comp_toShHom_of_comm hg) K K' φ)).2 h
 
 /-- The square of a representative restricted to an open and its preimage is cartesian. -/
 theorem isPullback_resLE_of_isPullback {Z Z' : Scheme.{u}} (fZ : Z ⟶ T) (fZ' : Z' ⟶ T')
@@ -149,11 +149,11 @@ theorem isIso_rectComp_of_repGood {Z Z' : Scheme.{u}} (j : Z ⟶ X) (j' : Z' ⟶
     (hq : IsPullback gZ fZ' fZ gT) (Z₀ : Z.Opens) (Z₀' : Z'.Opens) (h : gZ ⁻¹ᵁ Z₀ = Z₀')
     (W : X.Opens) (hW : Scheme.Hom.opensRange (Z₀.ι ≫ j) = W)
     (hgood : repGood% f f' g' iT iT' gT K K' φ W) :
-    IsIso (rectComp fZ gT fZ' gZ (comp_toShHom_of_comm hq.w) Z₀ Z₀' h.ge
+    IsIso (rectComp fZ gT fZ' gZ (AlgebraicGeometry.comp_toShHom_of_comm hq.w) Z₀ Z₀' h.ge
         ((derivedPullback j.toLRSHom.toShHom).obj K)
         ((derivedPullback j'.toLRSHom.toShHom).obj K')
         (pullDatum gZ.toLRSHom.toShHom j'.toLRSHom.toShHom j.toLRSHom.toShHom
-          g'.toLRSHom.toShHom (comp_toShHom_of_comm hg) K K' φ)) :=
+          g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hg) K K' φ)) :=
   isIso_rectComp_of_repComp g' gT K K' φ j j' fZ fZ' gZ hg hq.w _ _ h.ge
     (by rw [Scheme.Hom.resLE_comp_ι_assoc, hg, Category.assoc])
     (isPullback_resLE_of_isPullback gT fZ fZ' gZ hq _ _ h).w
@@ -177,10 +177,10 @@ theorem repGood_sup (U V : X.Opens) (hU : repGood% f f' g' iT iT' gT K K' φ U)
   have key := fun W (hW : W ≤ U ⊔ V) =>
     isIso_rectComp_of_repGood (K := K) (K' := K') (φ := φ) j j' fZ fZ' gZ hf hf' hg hq
       (j ⁻¹ᵁ W) _ rfl W (hpre W hW)
-  exact isIso_of_cover fZ gT fZ' gZ (comp_toShHom_of_comm hq.w) (j ⁻¹ᵁ U) (j ⁻¹ᵁ V) hAB
+  exact isIso_of_cover fZ gT fZ' gZ (AlgebraicGeometry.comp_toShHom_of_comm hq.w) (j ⁻¹ᵁ U) (j ⁻¹ᵁ V) hAB
     ((derivedPullback j.toLRSHom.toShHom).obj K) ((derivedPullback j'.toLRSHom.toShHom).obj K')
     (pullDatum gZ.toLRSHom.toShHom j'.toLRSHom.toShHom j.toLRSHom.toShHom
-      g'.toLRSHom.toShHom (comp_toShHom_of_comm hg) K K' φ) (key U le_sup_left hU)
+      g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hg) K K' φ) (key U le_sup_left hU)
     (key V le_sup_right hV) (key (U ⊓ V) (inf_le_left.trans le_sup_left) hUV)
 
 /-- The image of a union under an open immersion. -/

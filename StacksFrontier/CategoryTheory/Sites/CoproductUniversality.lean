@@ -98,9 +98,10 @@ coproduct splits its inclusion.
 * [Stacks Project, Tag 03CD](https://stacks.math.columbia.edu/tag/03CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe w t s v u
 
@@ -324,6 +325,7 @@ end SigmaDesc
 /-! ### Adjoining a disjoint point to a sheaf -/
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] [Limits.HasPullbacks C]
 
@@ -561,8 +563,8 @@ theorem Sheaf.mono_cofan_inj {U L : C} (l : L ⟶ U) (a : ⊤_ C ⟶ L) (r : ⊤
     (fun X => Presheaf.injective_toAdjoinPoint_app l (F i₀).obj a X)
   have hleg : ∀ i, Nonempty (F i ⟶ Y) := fun i =>
     (Presheaf.nonempty_hom_adjoinPoint l (F i₀).obj r
-      (fun W => hA.nonempty_obj_of_bot_mem J (hbot W))
-      (fun W => hA.subsingleton_obj_of_bot_mem J (hbot W)) (F i).obj).map ObjectProperty.homMk
+      (fun W => (Presieve.IsSheaf.nonempty_obj_of_bot_mem (hA := hA) J (hbot W)))
+      (fun W => (Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hA) J (hbot W))) (F i).obj).map ObjectProperty.homMk
   have hκ : Function.update (fun i => (hleg i).some) i₀ m i₀ = m :=
     Function.update_self (β := fun i => F i ⟶ Y) i₀ m _
   have : Mono (Function.update (fun i => (hleg i).some) i₀ m i₀) := by rw [hκ]; exact hm
@@ -653,3 +655,4 @@ end CompUliftFunctor
 end CategoryTheory
 
 end
+end Stacks

@@ -54,18 +54,20 @@ The products are those indexed by an arbitrary `T : Type` (so `ℕ` and `ℕ × 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance] additive_fppfModuleSheafPushforwardOfStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Products in the derived category of fppf modules of an algebraic stack**, at module
 universe `u + 1` and for any index type `T : Type`, from K-injective resolutions
@@ -106,7 +108,7 @@ theorem isIso_fppfDerivedPushforwardOfStacksUnit_app
     IsIso ((fppfDerivedPushforwardOfStacksUnit B S hS f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
   have := isRightDerivedFunctor_fppfDerivedPushforwardOfStacks B S hS f
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((fppfModuleSheafPushforwardOfStacks B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
     (existsKInjectiveResolution_fppfModulesUnivLESucc B S hS 𝒳)).2 DerivedCategory.Qh
@@ -162,3 +164,4 @@ def fppfDerivedPushforwardOfStacksPiShiftNatIso
   fppfDerivedPushforwardOfStacksPiShiftIso B S hS f (fun _ ↦ K) fun m : ℕ ↦ (m : ℤ)
 
 end AlgebraicGeometry.Stack
+end Stacks

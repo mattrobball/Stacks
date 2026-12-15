@@ -10,6 +10,7 @@ Base changing the identity of `A` along `f : B ⟶ A` gives the identity of `B`:
 `𝟙 A` along `f` is `f` itself, so the second projection is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -17,18 +18,20 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Base changing the identity of `A` along `f : B ⟶ A` gives the identity of `B`. -/
-def overPullbackIdIso {A B : Scheme.{u}} (f : B ⟶ A) :
+def overPullbackIdIso {A B : AlgebraicGeometry.Scheme.{u}} (f : B ⟶ A) :
     (Over.pullback f).obj (Over.mk (𝟙 A)) ≅ Over.mk (𝟙 B) :=
   Over.isoMk (asIso (pullback.snd (𝟙 A) f))
 
 /-- Composing the comparison of `Over.mk (𝟙 B)` with the base change of `Over.mk (𝟙 A)` with the
 first projection gives back `f`. -/
-theorem overPullbackIdIso_inv_left_comp_fst {A B : Scheme.{u}} (f : B ⟶ A) :
+theorem overPullbackIdIso_inv_left_comp_fst {A B : AlgebraicGeometry.Scheme.{u}} (f : B ⟶ A) :
     (overPullbackIdIso f).inv.left ≫ pullback.fst (𝟙 A) f = f := by
   simp [overPullbackIdIso]
 
 end AlgebraicGeometry
 
 end
+end Stacks

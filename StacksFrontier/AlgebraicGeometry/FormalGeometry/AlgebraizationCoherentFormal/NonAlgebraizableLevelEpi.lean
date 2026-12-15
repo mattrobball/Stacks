@@ -55,7 +55,7 @@ namespace AlgebraicGeometry.Scheme
 
 /-- Restricting `f` to opens `V ≤ U` carries the part of an open `O` lying over `U` to the part
 of `f ⁻¹ᵁ O` lying over `V`. -/
-public theorem Hom.resLE_preimage_preimage_ι {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.resLE_preimage_preimage_ι {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
     {V : X.Opens} (e : V ≤ f ⁻¹ᵁ U) (O : Y.Opens) :
     f.resLE U V e ⁻¹ᵁ (U.ι ⁻¹ᵁ O) = V.ι ⁻¹ᵁ (f ⁻¹ᵁ O) := by
   have htop : V.ι ⁻¹ᵁ (f ⁻¹ᵁ U) = ⊤ :=
@@ -67,7 +67,7 @@ public theorem Hom.resLE_preimage_preimage_ι {X Y : Scheme.{u}} (f : X ⟶ Y) {
 /-- **The restriction of a closed immersion to an open and its whole preimage is a closed
 immersion**: for `f ⁻¹ᵁ U = V`, the restriction `f.resLE U V` is a closed immersion. -/
 @[ega "I 4.2.4" "(b): necessity"]
-public theorem Hom.isClosedImmersion_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isClosedImmersion_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f]
     {U : Y.Opens} {V : X.Opens} (h : f ⁻¹ᵁ U = V) :
     IsClosedImmersion (f.resLE U V h.ge) := by
   subst h
@@ -76,7 +76,7 @@ public theorem Hom.isClosedImmersion_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) [IsC
 
 /-- A morphism of modules is surjective on the sections over the empty open: the ring of
 functions there is the zero ring, so every module over it vanishes. -/
-public theorem Modules.Hom.surjective_app_of_eq_bot {X : Scheme.{u}} {M N : X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.surjective_app_of_eq_bot {X : Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) {V : X.Opens} (hV : V = ⊥) : Function.Surjective (f.app V) := by
   subst hV
   have : Subsingleton Γ(N, (⊥ : X.Opens)) := Module.subsingleton Γ(X, (⊥ : X.Opens)) _
@@ -101,7 +101,7 @@ public instance isClosedImmersion_levelSchemeMap (n : ℕ) :
 immersion. -/
 public instance isClosedImmersion_levelOpenMap (n : ℕ) :
     IsClosedImmersion (levelOpenMap k n) :=
-  Scheme.Hom.isClosedImmersion_resLE (levelSchemeMap k n) (preimage_levelOpen k n)
+  AlgebraicGeometry.Scheme.Hom.isClosedImmersion_resLE (levelSchemeMap k n) (preimage_levelOpen k n)
 
 /-! ### The transition map upstairs is an epimorphism -/
 
@@ -247,7 +247,7 @@ the punctured spectrum of `A/tⁿA`. -/
 @[stacks 0EHE "the preimage of D(h) in the punctured spectrum of A/t^n A is D(h)"]
 public theorem preimage_levelStructureMap_ambientBasicOpen (h : AmbientRing k) (m : ℕ) :
     levelStructureMap k m ⁻¹ᵁ ambientBasicOpen k h = levelChart k h m :=
-  Scheme.Hom.resLE_preimage_preimage_ι (levelToAmbient k m)
+  AlgebraicGeometry.Scheme.Hom.resLE_preimage_preimage_ι (levelToAmbient k m)
     (preimage_U_levelToAmbient k m).ge (PrimeSpectrum.basicOpen h)
 
 /-- A chart `D(h̄)` of the punctured spectrum of `A/tⁿA` whose `D(h)` lies in `U` is affine. -/
@@ -354,7 +354,7 @@ public theorem epi_levelTransitionOnOpen (a : ℕ → PlaneRing k) (φ : ℕ →
       homOfLE (((situation k).U.ι.preimage_mono
         (PrimeSpectrum.basicOpen_mul_le_left h (tVar k))).trans hhW),
       surjective_app_levelTransitionOnOpen k a φ n _
-        (Scheme.Modules.Hom.surjective_app_of_eq_bot _
+        (AlgebraicGeometry.Scheme.Modules.Hom.surjective_app_of_eq_bot _
           ((preimage_levelStructureMap_ambientBasicOpen k (h * tVar k) (n + 1)).trans
             (levelChart_mul_tVar_eq_bot k h (n + 1)))) _,
       mem_ambientBasicOpen_mul k hxh hc⟩

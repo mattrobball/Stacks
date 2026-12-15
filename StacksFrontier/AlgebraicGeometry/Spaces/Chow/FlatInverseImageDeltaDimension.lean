@@ -67,22 +67,24 @@ set of points, and taken as integral closed subspaces of `X` through
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of a fibre at a point where the local ring of the source has Krull dimension
 zero has Krull dimension zero. -/
 private theorem ringKrullDim_fiber_stalk_eq_zero_of_source_eq_zero
-    {Z W : Scheme.{u}} (h : Z ⟶ W) (z : Z)
+    {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W) (z : Z)
     (hzero : ringKrullDim (Z.presheaf.stalk z) = 0) :
     ringKrullDim ((h.fiber (h z)).presheaf.stalk (h.asFiber z)) = 0 := by
   let w := h.asFiber z
-  have hz : (h.fiberι (h z)) w = z := Scheme.Hom.fiberι_asFiber h z
+  have hz : (h.fiberι (h z)) w = z := AlgebraicGeometry.Scheme.Hom.fiberι_asFiber h z
   let c : Z.presheaf.stalk z ⟶ Z.presheaf.stalk ((h.fiberι (h z)) w) :=
     (Z.presheaf.stalkCongr (.of_eq hz.symm)).hom
   let i := ((h.fiberι (h z)).stalkMap w).hom.comp c.hom
@@ -119,7 +121,7 @@ private theorem isClosed_image_val_of_mem_irreducibleComponents {α : Type*}
     (hC : C ∈ irreducibleComponents A) : IsClosed (Subtype.val '' C) :=
   hA.isClosedEmbedding_subtypeVal.isClosedMap _ (isClosed_of_mem_irreducibleComponents _ hC)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- At a generic point of an irreducible component of the space of points of a decent algebraic
@@ -166,6 +168,7 @@ end Space
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -363,7 +366,7 @@ private theorem hasFiberLocalRingDimension_zero_of_isGenericPoint_preimageCompon
         (E := ⟨Z.subspace.preimage f, hPclosed⟩))
   have hfib0 := hasFiberLocalRingDimension_zero_of_mem_genericPoints D.site D.base D.base_mem
     hPclosed.1 Z.isClosedSubspace.1 hPdec (Z.subspace.fromPreimage f) w hwgen
-  have hsq := (Subfunctor.isPullback_preimage f Z.subspace).flip
+  have hsq := (CategoryTheory.Subfunctor.isPullback_preimage f Z.subspace).flip
   have hxy : pointsMap D.site D.base D.base_mem X f x =
       pointsMap D.site D.base D.base_mem Z.subspace.toFunctor Z.subspace.ι
         (pointsMap D.site D.base D.base_mem (Z.subspace.preimage f).toFunctor
@@ -589,3 +592,4 @@ theorem deltaDimensionClosed_preimage_eq_iSup_add (sX : X ⟶ D.space) (hX : D.I
 end AlgebraicGeometry.Space
 
 end
+end Stacks

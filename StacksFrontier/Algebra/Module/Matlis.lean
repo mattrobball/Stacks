@@ -57,9 +57,9 @@ variable {R : Type u} [CommRing R]
 
 /-- An essential monomorphism meets the line spanned by any nonzero element of its target: some
 multiple of that element is a nonzero element of the image. -/
-public lemma exists_smul_mem_range_of_isEssentialMono
+public lemma _root_.Stacks.Module.exists_smul_mem_range_of_isEssentialMono
     {M N : ModuleCat.{v} R} (i : M ⟶ N) [Mono i]
-    (hi : Module.IsEssentialMono i) {x : N} (hx : x ≠ 0) :
+    (hi : Stacks.Module.IsEssentialMono i) {x : N} (hx : x ≠ 0) :
     ∃ a : R, a • x ∈ LinearMap.range i.hom ∧ a • x ≠ 0 := by
   let P : Submodule R N := R ∙ x
   have hP : P ≠ ⊥ := Submodule.span_singleton_eq_bot.not.mpr hx
@@ -93,17 +93,17 @@ public lemma exists_smul_mem_range_of_isEssentialMono
   · exact fun hzero => hy (Subtype.ext (by simpa [ha] using hzero))
 
 /-- A monomorphism containing an essential subobject in its image is itself essential. -/
-private lemma isEssentialMono_of_subobject_mk_le
+private lemma _root_.Stacks.Module.isEssentialMono_of_subobject_mk_le
     {C : Type*} [Category C] [HasZeroObject C] [HasPullbacks C]
     {K P E : C} (i : K ⟶ E) (j : P ⟶ E) [Mono i] [Mono j]
-    (hi : Module.IsEssentialMono i) (hij : Subobject.mk i ≤ Subobject.mk j) :
-    Module.IsEssentialMono j := by
+    (hi : Stacks.Module.IsEssentialMono i) (hij : Subobject.mk i ≤ Subobject.mk j) :
+    Stacks.Module.IsEssentialMono j := by
   intro q hq hj
   exact hi q hq (bot_unique ((inf_le_inf_left q hij).trans_eq hj))
 
 /-- An essential monomorphism of modules admitting a retraction is surjective. -/
-public lemma surjective_of_isEssentialMono_of_comp_eq_id {P E : ModuleCat.{v} R} (j : P ⟶ E)
-    [Mono j] (hj : Module.IsEssentialMono j) (r : E ⟶ P) (hr : j ≫ r = 𝟙 _) :
+public lemma _root_.Stacks.Module.surjective_of_isEssentialMono_of_comp_eq_id {P E : ModuleCat.{v} R} (j : P ⟶ E)
+    [Mono j] (hj : Stacks.Module.IsEssentialMono j) (r : E ⟶ P) (hr : j ≫ r = 𝟙 _) :
     Function.Surjective j.hom := by
   have hr' : r.hom.comp j.hom = LinearMap.id := by
     simpa using congrArg (fun f : P ⟶ P => f.hom) hr
@@ -111,7 +111,7 @@ public lemma surjective_of_isEssentialMono_of_comp_eq_id {P E : ModuleCat.{v} R}
     simpa using congrArg (fun f : P →ₗ[R] P => f y) hr'
   have hker (x : E) (hx : r.hom x = 0) : x = 0 := by
     by_contra hx0
-    obtain ⟨a, ha, hane⟩ := exists_smul_mem_range_of_isEssentialMono j hj hx0
+    obtain ⟨a, ha, hane⟩ := Stacks.Module.exists_smul_mem_range_of_isEssentialMono j hj hx0
     obtain ⟨y, hy⟩ := LinearMap.mem_range.mp ha
     have hy0 : y = 0 := by rw [← hleft y, hy, map_smul, hx, smul_zero]
     exact hane (by rw [← hy, hy0, map_zero])
@@ -122,7 +122,7 @@ public lemma surjective_of_isEssentialMono_of_comp_eq_id {P E : ModuleCat.{v} R}
   exact (sub_eq_zero.mp (hker _ hzero)).symm
 
 /-- Elements of the prime `p` kill every element of a module identified with the residue field. -/
-private lemma smul_eq_zero_of_linearEquiv_residueField (p : Ideal R) [p.IsPrime]
+private lemma _root_.Stacks.Module.smul_eq_zero_of_linearEquiv_residueField (p : Ideal R) [p.IsPrime]
     {K : Type*} [AddCommGroup K] [Module R K] (e : K ≃ₗ[R] p.ResidueField) {r : R} (hr : r ∈ p)
     (y : K) : r • y = 0 := by
   apply e.injective
@@ -135,15 +135,15 @@ private lemma smul_eq_zero_of_linearEquiv_residueField (p : Ideal R) [p.IsPrime]
 The `p`-primary component is an injective submodule containing the embedded residue field, hence
 an essential submodule, hence a direct summand along an injection; the retraction has trivial
 kernel, so the inclusion is onto. -/
-theorem primaryComponent_eq_top_of_isInjectiveHull_residueField [IsNoetherianRing R]
+theorem _root_.Stacks.Module.primaryComponent_eq_top_of_isInjectiveHull_residueField [IsNoetherianRing R]
     (p : Ideal R) [p.IsPrime] (K E : ModuleCat.{v} R)
     (e : K ≃ₗ[R] p.ResidueField) (i : K ⟶ E) [Mono i]
-    (hE : Module.IsInjectiveHull i) :
+    (hE : Stacks.Module.IsInjectiveHull i) :
     Ideal.primaryComponent E p = ⊤ := by
   let P : Submodule R E := Ideal.primaryComponent E p
   have hEInj : Module.Injective R E := (Module.injective_iff_injective_object R E).mpr hE.1
   let : Module.Injective R E := hEInj
-  have hPInj : Module.Injective R P := Module.injective_primaryComponent E p
+  have hPInj : Module.Injective R P := Stacks.Module.injective_primaryComponent E p
   let : CategoryTheory.Injective (ModuleCat.of R P) :=
     (Module.injective_iff_injective_object R (ModuleCat.of R P)).mp hPInj
   have hmem (x : K) : i.hom x ∈ P := by
@@ -152,21 +152,21 @@ theorem primaryComponent_eq_top_of_isInjectiveHull_residueField [IsNoetherianRin
     rw [Submodule.mem_torsionBySet_iff]
     intro a
     have ha : (a : R) ∈ p := by simpa using a.property
-    rw [← i.hom.map_smul, smul_eq_zero_of_linearEquiv_residueField p e ha, map_zero]
+    rw [← i.hom.map_smul, Stacks.Module.smul_eq_zero_of_linearEquiv_residueField p e ha, map_zero]
   let g : K ⟶ ModuleCat.of R P := ModuleCat.ofHom (i.hom.codRestrict P hmem)
   let j : ModuleCat.of R P ⟶ E := ModuleCat.ofHom P.subtype
   have : Mono j := (ModuleCat.mono_iff_injective j).2 P.subtype_injective
   have hfac : i = g ≫ j := by ext x; rfl
   have hle : Subobject.mk i ≤ Subobject.mk j := Subobject.mk_le_mk_of_comm g hfac
-  have hess := isEssentialMono_of_subobject_mk_le i j hE.2 hle
+  have hess := Stacks.Module.isEssentialMono_of_subobject_mk_le i j hE.2 hle
   calc
     Ideal.primaryComponent E p = LinearMap.range P.subtype := P.range_subtype.symm
-    _ = ⊤ := LinearMap.range_eq_top.mpr (surjective_of_isEssentialMono_of_comp_eq_id j hess
+    _ = ⊤ := LinearMap.range_eq_top.mpr (Stacks.Module.surjective_of_isEssentialMono_of_comp_eq_id j hess
       (Injective.factorThru (𝟙 _) j) (Injective.comp_factorThru _ _))
 
 /-- The range of an idempotent endomorphism of an injective module is injective, being a direct
 summand. -/
-private lemma injective_range_of_comp_self_eq {M : Type v} [AddCommGroup M] [Module R M]
+private lemma _root_.Stacks.Module.injective_range_of_comp_self_eq {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Injective R M] (p : M →ₗ[R] M) (hp : p.comp p = p) :
     Module.Injective R p.range := by
   let j : p.range →ₗ[R] M := p.range.subtype

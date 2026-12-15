@@ -33,36 +33,38 @@ dimension formula of [Stacks, Tag 0BAE] vanishes at every point.
 * [Stacks Project, Tag 0BAE](https://stacks.math.columbia.edu/tag/0BAE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of an irreducible scheme is maximal in the specialization order. -/
-theorem isMax_genericPoint (X : Scheme.{u}) [IrreducibleSpace X] :
+theorem isMax_genericPoint (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] :
     IsMax (genericPoint X) := fun y _ => by
-  rw [Scheme.le_iff_specializes]
+  rw [AlgebraicGeometry.Scheme.le_iff_specializes]
   exact genericPoint_specializes y
 
 /-- The local ring of an irreducible scheme at its generic point has dimension zero. -/
-theorem ringKrullDim_stalk_genericPoint_eq_zero (X : Scheme.{u}) [IrreducibleSpace X] :
+theorem ringKrullDim_stalk_genericPoint_eq_zero (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] :
     ringKrullDim (X.presheaf.stalk (genericPoint X)) = 0 := by
-  rw [ringKrullDim_stalk_eq_coheight, Order.coheight_eq_zero.2 (isMax_genericPoint X)]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, Order.coheight_eq_zero.2 (isMax_genericPoint X)]
   rfl
 
 /-- An isomorphism of local rings induces an isomorphism of residue fields. -/
-theorem isIso_residueFieldMap_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isIso_residueFieldMap_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) [IsIso (f.stalkMap x)] : IsIso (f.residueFieldMap x) :=
   (IsLocalRing.ResidueField.mapEquiv
     (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
 
 /-- A birational morphism from an integral scheme induces an isomorphism of residue fields at
 the generic point, so the residue-field transcendence degree vanishes there. -/
-theorem residueFieldTranscendenceDegree_genericPoint_eq_zero {X Y : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ Y) (hf : IsBirational f) :
+theorem residueFieldTranscendenceDegree_genericPoint_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ Y) (hf : IsBirational f) :
     residueFieldTranscendenceDegree f (genericPoint X) = 0 := by
   have hη : genericPoint X ∈ genericPoints X := by simp [genericPoints_eq_singleton]
   have _ : IsIso (f.stalkMap (genericPoint X)) := hf.isIso_stalkMap _ hη
@@ -80,8 +82,8 @@ theorem residueFieldTranscendenceDegree_genericPoint_eq_zero {X Y : Scheme.{u}}
 
 /-- For a birational morphism from an integral scheme the correction term of the dimension
 formula of [Stacks, Tag 0BAE] vanishes at every point: the source has a single generic point. -/
-theorem genericResidueFieldTranscendenceDegreeAt_eq_zero {X Y : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ Y) (hf : IsBirational f) (x : X) :
+theorem genericResidueFieldTranscendenceDegreeAt_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ Y) (hf : IsBirational f) (x : X) :
     genericResidueFieldTranscendenceDegreeAt f x = 0 := by
   refine le_antisymm (iSup_le fun ξ => ?_) zero_le
   have hξ : (ξ.val : X) = genericPoint X := by
@@ -92,7 +94,7 @@ theorem genericResidueFieldTranscendenceDegreeAt_eq_zero {X Y : Scheme.{u}}
 /-- A birational morphism of integral schemes carries the generic point to the generic point.
 This is `AlgebraicGeometry.genericPoint_eq_of_isDominant` with birationality as a hypothesis in
 place of the instance `IsDominant`, which is what the consumers below have to hand. -/
-theorem IsBirational.genericPoint_eq {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+theorem IsBirational.genericPoint_eq {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) (hf : IsBirational f) : f (genericPoint X) = genericPoint Y :=
   have := hf.isDominant
   genericPoint_eq_of_isDominant f
@@ -100,3 +102,4 @@ theorem IsBirational.genericPoint_eq {X Y : Scheme.{u}} [IsIntegral X] [IsIntegr
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,13 +68,15 @@ statement is free of the universe constraint carried by the sheafification insta
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two combinatorial closure properties of chosen étale covering families -/
 
@@ -88,13 +90,13 @@ the étale half holds because an identity is surjective and étale. -/
 theorem etaleCovering_singleton_id (B : BigFppfSite.{u}) (T : B.Schemes) :
     B.etaleCovering ⟨T, PreZeroHypercover.singleton.{u + 1} (𝟙 T)⟩ := by
   refine ⟨B.coverings_isSite.1 (𝟙 T), ?_⟩
-  refine (Scheme.presieve₀_mem_precoverage_iff
+  refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     ((PreZeroHypercover.singleton.{u + 1} (𝟙 T)).map B.inclusion)).mpr
       ⟨fun x => ⟨PUnit.unit, x, ?_⟩, fun _ => ?_⟩
   · change (B.inclusion.map (𝟙 T)).base x = x
     rw [B.inclusion.map_id]
     rfl
-  · change Etale (B.inclusion.map (𝟙 T))
+  · change AlgebraicGeometry.Etale (B.inclusion.map (𝟙 T))
     rw [B.inclusion.map_id]
     infer_instance
 
@@ -111,15 +113,15 @@ theorem etaleCovering_bind (B : BigFppfSite.{u}) {T : B.Schemes}
     (G : ∀ i, PreZeroHypercover.{u + 1} (E.X i))
     (hG : ∀ i, B.etaleCovering ⟨E.X i, G i⟩) :
     B.etaleCovering ⟨T, E.bind G⟩ := by
-  have hEiff := (Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hE.2
-  have hGiff := fun i => (Scheme.presieve₀_mem_precoverage_iff
+  have hEiff := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hE.2
+  have hGiff := fun i => (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     ((G i).map B.inclusion)).mp (hG i).2
   have hEs : ∀ x : B.inclusion.obj T, ∃ i, ∃ y : B.inclusion.obj (E.X i),
       (B.inclusion.map (E.f i)).base y = x := hEiff.1
-  have hEe : ∀ i, Etale (B.inclusion.map (E.f i)) := hEiff.2
+  have hEe : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (E.f i)) := hEiff.2
   have hGs : ∀ i, ∀ y : B.inclusion.obj (E.X i), ∃ j, ∃ z : B.inclusion.obj ((G i).X j),
       (B.inclusion.map ((G i).f j)).base z = y := fun i => (hGiff i).1
-  have hGe : ∀ i j, Etale (B.inclusion.map ((G i).f j)) := fun i => (hGiff i).2
+  have hGe : ∀ i j, AlgebraicGeometry.Etale (B.inclusion.map ((G i).f j)) := fun i => (hGiff i).2
   refine ⟨?_, ?_⟩
   · have h := B.coverings_isSite.2.1 ⟨T, E⟩ hE.1 (fun i => ⟨E.X i, G i⟩)
       (fun i => (hG i).1) (fun _ => rfl)
@@ -127,7 +129,7 @@ theorem etaleCovering_bind (B : BigFppfSite.{u}) {T : B.Schemes}
         E.bind G := by
       simp [PreZeroHypercover.bind, PreZeroHypercover.pushforward]
     rwa [hfam] at h
-  · refine (Scheme.presieve₀_mem_precoverage_iff ((E.bind G).map B.inclusion)).mpr
+  · refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff ((E.bind G).map B.inclusion)).mpr
       ⟨fun x => ?_, fun ij => ?_⟩
     · obtain ⟨i, y, hy⟩ := hEs x
       obtain ⟨j, z, hz⟩ := hGs i y
@@ -138,7 +140,7 @@ theorem etaleCovering_bind (B : BigFppfSite.{u}) {T : B.Schemes}
       rw [hz, hy]
     · have h1 := hEe ij.1
       have h2 := hGe ij.1 ij.2
-      change Etale (B.inclusion.map ((G ij.1).f ij.2 ≫ E.f ij.1))
+      change AlgebraicGeometry.Etale (B.inclusion.map ((G ij.1).f ij.2 ≫ E.f ij.1))
       rw [Functor.map_comp]
       infer_instance
 
@@ -146,7 +148,7 @@ end BigFppfSite
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The same two closure properties for the affine étale site -/
@@ -254,10 +256,10 @@ Affineness of `U` is not a convenience. The objects of the small étale site inc
 disjoint unions of affine charts, over which no covering has a finite refinement; over an affine
 chart the underlying scheme is quasi-compact and an étale covering of it does. -/
 theorem SmallEtale.exists_finite_affine_refinement (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (R : Sieve U) (hR : R ∈ SmallEtale.topology B S hS F U) :
     ∃ (ι : Type) (_ : Finite ι) (V : ι → SmallEtale B S hS F) (f : ∀ i, V i ⟶ U),
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
           ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (V i))) ∧
         Sieve.ofArrows V f ≤ R ∧
         Sieve.ofArrows V f ∈ SmallEtale.topology B S hS F U := by
@@ -296,3 +298,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

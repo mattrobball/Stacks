@@ -68,7 +68,7 @@ theorem adjunctionOfExact_unit_fac (M : HomotopyCategory B (ComplexShape.up ℤ)
           ((homotopyLocalization QTarget).obj M) ≫
         R.map ((derivedFunctorOfExactFac G QSource QTarget).hom.app M) =
       (homotopyLocalization QTarget).map
-          ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
         (homotopyUnit F QTarget QSource R α).app
           ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) := by
   unfold adjunctionOfExact
@@ -380,7 +380,7 @@ theorem adjunctionOfExactMapDerivedCategory_unit_fac (N : CochainComplex B ℤ) 
           (DerivedCategory.Q.obj N) ≫
         R.map (G.mapDerivedCategoryFactors.hom.app N) =
       DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app N) ≫
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app N) ≫
         α.app ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) := by
   have hofn : ((adjunctionOfExact G (DerivedCategory.Q (C := A)) (DerivedCategory.Q (C := B))
             adj R α).ofNatIsoLeft
@@ -470,13 +470,13 @@ theorem adjunctionOfExactMapDerivedCategory_unit_fac (N : CochainComplex B ℤ) 
             (R.map ((homotopyLocalizationQuotientIso (DerivedCategory.Q (C := A))).hom.app
               ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)))).trans hci2))
   have hnq := (homotopyLocalizationQuotientIso (DerivedCategory.Q (C := B))).hom.naturality
-    ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app N)
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app N)
   dsimp only [Functor.comp_map] at hnq
   rw [← cancel_epi ((homotopyLocalizationQuotientIso (DerivedCategory.Q (C := B))).hom.app N),
     hofn]
   simp only [Category.assoc]
   rw [hcomp, reassoc_of% hnu, hmapd, reassoc_of% hu,
-    Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient, hHU]
+    CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient, hHU]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (fun y => y ≫
       α.app ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)) hnq).trans
     (Category.assoc _ _ _))
@@ -494,13 +494,13 @@ theorem adjunctionOfExactMapDerivedCategory_counit_fac (K : CochainComplex A ℤ
       G.mapDerivedCategoryFactors.hom.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) := by
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K) := by
   have hU := adjunctionOfExactMapDerivedCategory_unit_fac G adj R α
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
   have hnat := α.naturality
-    ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K)
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).counit.app K)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnat
-  have htri := (Adjunction.mapHomologicalComplexAdjunction adj
+  have htri := (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj
     (ComplexShape.up ℤ)).right_triangle_components K
   have h₀ : G.mapDerivedCategory.map (α.app K) ≫
         ((adjunctionOfExact G (DerivedCategory.Q (C := A)) (DerivedCategory.Q (C := B))

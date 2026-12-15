@@ -385,9 +385,9 @@ private lemma isIso_unit_iff_computesRightDerived
     (F : C ⥤ D) [F.Additive] (X : C) :
     IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor C 0).obj X)) ↔
-      (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).ComputesRightDerived
+      (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
         (HomotopyCategory.Plus.quasiIso C)
-        ((HomotopyCategory.Plus.singleFunctor C 0).obj X) := by
+        ((HomotopyCategory.Plus.singleFunctor C 0).obj X)) := by
   classical
   have hres (K : HomotopyCategory.Plus C) :
       ∃ (Y : HomotopyCategory.Plus C) (f : K ⟶ Y)
@@ -399,7 +399,7 @@ private lemma isIso_unit_iff_computesRightDerived
   have : (HomotopyCategory.Plus.quasiIso C).HasLeftCalculusOfFractions := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
-  exact (Functor.computesRightDerived_iff_isIso_app
+  exact (CategoryTheory.Functor.computesRightDerived_iff_isIso_app
     (F.mapHomotopyCategoryPlus ⋙ Plus.Qh) Plus.Qh F.rightDerivedFunctorPlus
     (HomotopyCategory.Plus.quasiIso C) F.rightDerivedFunctorPlusUnith
     ((HomotopyCategory.Plus.singleFunctor C 0).obj X) hres).symm
@@ -438,7 +438,7 @@ private lemma supportedSections_truncGE_comparison
       fun m ↦ inferInstanceAs (Injective
         (((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj (Injective.under Y)).X m))
     infer_instance
-  have h07 := Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
+  have h07 := CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
     F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith P
     (isIso_unit_iff_computesRightDerived F) hmono n
     (fun N ↦ supportedSections_rightDerivedPlus_isZero.{u, v} A hdim T N n (by

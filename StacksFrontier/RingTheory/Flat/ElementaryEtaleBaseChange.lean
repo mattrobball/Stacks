@@ -69,11 +69,13 @@ carriers, plus the two residue field bridges of
 would still leave the existence of the point to be produced separately.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Ideal.ResidueField
+open scoped _root_.Ideal _root_.Ideal.ResidueField
 
 /-- **A residue field extension is bijective once the extension ring maps to `κ(q)` with kernel
 the prime.** Let `g : F → G` carry a prime `Q` of `G` back to a prime `q` of `F`, and suppose
@@ -164,3 +166,4 @@ theorem Ideal.exists_isPrime_comap_eq_and_residueField_map_bijective_tensorProdu
   · exact Ideal.ResidueField.map_bijective_of_lift q _ _ _ ψ.toRingHom rfl hψleft
 
 end
+end Stacks

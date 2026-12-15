@@ -33,16 +33,18 @@ statements here take exactly the source's hypotheses.
   triangle.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.TensorProduct
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] diagonalAlgebra
 
@@ -111,3 +113,4 @@ end Vanishing
 end CommAlgCat
 
 end
+end Stacks

@@ -66,7 +66,7 @@ universe uk uB uN
 
 namespace Stacks.Deformation
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Stacks 0DZC.** Let `k` be a field, `B` a finite type `k`-algebra and `J ⊆ B` an ideal
 containing the non-smooth locus of `B` over `k` in its vanishing locus, and let `(Bʰ, Jʰ)` be

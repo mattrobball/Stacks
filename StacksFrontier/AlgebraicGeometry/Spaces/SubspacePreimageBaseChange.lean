@@ -27,13 +27,15 @@ comes with the same projection and the same cartesian square.
 * `CategoryTheory.Subfunctor.mapOfEqPreimage_comm`: the two projections commute with the square.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {X Y X' Y' : C ⥤ Type w}
 
@@ -53,7 +55,7 @@ def mapOfEqPreimage (W : Subfunctor Y) (k : X ⟶ Y) {T : Subfunctor X} (h : T =
 /-- **Stacks 083Q for a subfunctor known to be an inverse image.** The square of the projection
 of `CategoryTheory.Subfunctor.mapOfEqPreimage` against the two inclusions is cartesian. -/
 theorem isPullback_mapOfEqPreimage (W : Subfunctor Y) (k : X ⟶ Y) {T : Subfunctor X}
-    (h : T = W.preimage k) : IsPullback (W.mapOfEqPreimage k h) T.ι W.ι k := by
+    (h : T = W.preimage k) : IsPullback ((CategoryTheory.Subfunctor.mapOfEqPreimage W k h)) T.ι W.ι k := by
   subst h
   exact Subfunctor.isPullback_preimage k W
 
@@ -75,8 +77,8 @@ is projecting to `f⁻¹(W)` and then restricting `f`. -/
 theorem mapOfEqPreimage_comm (W : Subfunctor X) {gY : Y' ⟶ Y} {f' : Y' ⟶ X'} {f : Y ⟶ X}
     {g : X' ⟶ X} (sq : IsPullback gY f' f g) {W' : Subfunctor X'} (hW' : W' = W.preimage g)
     (hT : W'.preimage f' = (W.preimage f).preimage gY) :
-    W'.fromPreimage f' ≫ W.mapOfEqPreimage g hW' =
-      (W.preimage f).mapOfEqPreimage gY hT ≫ W.fromPreimage f := by
+    W'.fromPreimage f' ≫ (CategoryTheory.Subfunctor.mapOfEqPreimage W g hW') =
+      (CategoryTheory.Subfunctor.mapOfEqPreimage (W.preimage f) gY hT) ≫ W.fromPreimage f := by
   apply (cancel_mono W.ι).mp
   simp only [Category.assoc, Subfunctor.mapOfEqPreimage, Subfunctor.lift_ι,
     Subfunctor.lift_ι_assoc, Subfunctor.fromPreimage_ι, Subfunctor.fromPreimage_ι_assoc, sq.w]
@@ -84,3 +86,4 @@ theorem mapOfEqPreimage_comm (W : Subfunctor X) {gY : Y' ⟶ Y} {f' : Y' ⟶ X'}
 end CategoryTheory.Subfunctor
 
 end
+end Stacks

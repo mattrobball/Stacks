@@ -48,11 +48,13 @@ Stacks does not tag the steps of a proof.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe u v t
 
@@ -183,3 +185,4 @@ theorem squareZeroRecord_eq_of_algEquiv {Q' : Type t} [CommRing Q']
 end GradedAlgebra
 
 end
+end Stacks

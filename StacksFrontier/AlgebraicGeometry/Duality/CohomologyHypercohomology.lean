@@ -54,8 +54,8 @@ This file identifies them as objects of `ModuleCat k`, naturally in `ℱ`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -89,12 +89,12 @@ unbounded derived global sections at a module placed in degree zero is the `n`-t
 derived functor of `A`-linear global sections, naturally in the module. -/
 def rightDerivedGlobalSectionsIsoDerivedCohomology (f : X ⟶ Spec (.of A))
     [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} A)] (n : ℕ) :
-    (globalSectionsOver f).rightDerived n ≅
-      DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+    (AlgebraicGeometry.globalSectionsOver f).rightDerived n ≅
+      DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (n : ℤ) :=
-  (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (globalSectionsOver f)
-    (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f)
-    (Scheme.Modules.exists_quasiIso_isKInjective X) n).symm
+  (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (AlgebraicGeometry.globalSectionsOver f)
+    (AlgebraicGeometry.derivedGlobalSectionsOver f) (AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) n).symm
 
 /-! ### The comparison over a field -/
 
@@ -104,8 +104,8 @@ variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
 along `f.appLE ⊤ ⊤`, as an isomorphism with `AlgebraicGeometry.globalSectionsOver f`. -/
 def evaluationCompRestrictScalarsIsoGlobalSectionsOver :
     _root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)) ⋙
-        restrictScalarsOverBase k f ≅
-      globalSectionsOver f :=
+        AlgebraicGeometry.restrictScalarsOverBase k f ≅
+      AlgebraicGeometry.globalSectionsOver f :=
   Functor.isoWhiskerLeft _ (eqToIso (congrArg
     (fun m => ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ m).hom)
     (Scheme.Hom.appLE_eq_app f (U := ⊤))))
@@ -120,13 +120,13 @@ derived functor of global sections read over `k`; the right-hand side is the fun
 at `ℱ` is `Stacks.Duality.derivedCohomologyOverField f (ℱ[0]) n`. -/
 @[ega "III 6.2.1" "special case"]
 def cohomologyOverFieldFunctorIsoDerivedCohomology (n : ℕ) :
-    cohomologyOverFieldFunctor k f n ≅
-      DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+    AlgebraicGeometry.cohomologyOverFieldFunctor k f n ≅
+      DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ) :=
   rightDerivedCompRestrictScalarsIso
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
       (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)))
-      (globalSectionsOver f) (evaluationCompRestrictScalarsIsoGlobalSectionsOver k f) n
+      (AlgebraicGeometry.globalSectionsOver f) (evaluationCompRestrictScalarsIsoGlobalSectionsOver k f) n
       (hE := AlgebraicGeometry.evaluationAdditive X)
       (hH := AlgebraicGeometry.globalSectionsOver_additive f) ≪≫
     rightDerivedGlobalSectionsIsoDerivedCohomology f n
@@ -134,14 +134,14 @@ def cohomologyOverFieldFunctorIsoDerivedCohomology (n : ℕ) :
 /-- `Hⁿ(X, ℱ) ≅ H^n(X, ℱ[0])` in `ModuleCat k`: the `n`-th sheaf cohomology of `ℱ` over the base
 field is the degree-`n` hypercohomology of `ℱ` placed in degree zero. -/
 def cohomologyOverFieldIsoDerivedCohomologyOverField (F : X.Modules) (n : ℕ) :
-    cohomologyOverField k f F n ≅
+    AlgebraicGeometry.cohomologyOverField k f F n ≅
       derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) (n : ℤ) :=
   (cohomologyOverFieldFunctorIsoDerivedCohomology k f n).app F
 
 /-- `Hⁿ(X, ℱ) ≃ₗ[k] H^n(X, ℱ[0])`: the comparison
 `Stacks.Duality.cohomologyOverFieldIsoDerivedCohomologyOverField` as a `k`-linear equivalence. -/
 def cohomologyOverFieldLinearEquivDerivedCohomologyOverField (F : X.Modules) (n : ℕ) :
-    cohomologyOverField k f F n ≃ₗ[k]
+    AlgebraicGeometry.cohomologyOverField k f F n ≃ₗ[k]
       derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) (n : ℤ) :=
   (cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).toLinearEquiv
 
@@ -150,7 +150,7 @@ def cohomologyOverFieldLinearEquivDerivedCohomologyOverField (F : X.Modules) (n 
 `cohomologyOverField k f ℱ n →ₗ[k] k`. -/
 def derivedCohomologyOverFieldDualAddEquiv (F : X.Modules) (n : ℕ) (m : ℤ) (hm : m = n) :
     (derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) m ⟶
-        ModuleCat.of k k) ≃+ (cohomologyOverField k f F n →ₗ[k] k) := by
+        ModuleCat.of k k) ≃+ (AlgebraicGeometry.cohomologyOverField k f F n →ₗ[k] k) := by
   subst hm
   exact (precompAddEquiv
       (cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).symm).trans ModuleCat.homAddEquiv
@@ -159,10 +159,10 @@ def derivedCohomologyOverFieldDualAddEquiv (F : X.Modules) (n : ℕ) (m : ℤ) (
 on hypercohomology. -/
 theorem cohomologyOverFieldIsoDerivedCohomologyOverField_naturality (n : ℕ) {F G : X.Modules}
     (φ : F ⟶ G) :
-    (cohomologyOverFieldFunctor k f n).map φ ≫
+    (AlgebraicGeometry.cohomologyOverFieldFunctor k f n).map φ ≫
         (cohomologyOverFieldIsoDerivedCohomologyOverField k f G n).hom =
       (cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).hom ≫
-        (DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+        (DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ)).map φ :=
   (cohomologyOverFieldFunctorIsoDerivedCohomology k f n).hom.naturality φ
 
@@ -170,10 +170,10 @@ theorem cohomologyOverFieldIsoDerivedCohomologyOverField_naturality (n : ℕ) {F
 on hypercohomology. -/
 theorem cohomologyOverFieldIsoDerivedCohomologyOverField_cohomologyOverFieldMap (n : ℕ)
     {F G : X.Modules} (φ : F ⟶ G) :
-    cohomologyOverFieldMap k f φ n ≫
+    AlgebraicGeometry.cohomologyOverFieldMap k f φ n ≫
         (cohomologyOverFieldIsoDerivedCohomologyOverField k f G n).hom =
       (cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).hom ≫
-        (DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+        (DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ)).map φ := by
   with_unfolding_all
   exact cohomologyOverFieldIsoDerivedCohomologyOverField_naturality k f n φ

@@ -35,15 +35,17 @@ factorisation `X_{i'} ⟶ T_m` is affine because `T_m ⟶ X_i` is separated whil
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism whose composite with a separated morphism is affine is affine.** It factors as
 its graph, a section of a base change of the separated morphism and hence a closed immersion,
@@ -91,7 +93,7 @@ theorem exists_iso_yoneda_stage (hc : IsLimit c) (hD : ∀ i, IsAlgebraicSpace B
     (hTqc : ∀ m, IsQuasiCompactSpace B S hS (yoneda.obj (T.obj m)))
     (hTqs : ∀ m, IsAbsolutelyQuasiSeparated B S hS (BigFppfSite.contains_terminal B)
       (yoneda.obj (T.obj m)))
-    (hTsep : ∀ m, Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (T.obj m)))
+    (hTsep : ∀ m, AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (T.obj m)))
     (hTfp : ∀ m, IsLocallyOfFinitePresentation B S hS (terminal.from (yoneda.obj (T.obj m))))
     (φ : yoneda.obj cT.pt ≅ c.pt) :
     ∃ (i : I) (Y : BigFppfOver B S hS), Nonempty (yoneda.obj Y ≅ D.obj i) := by
@@ -194,3 +196,4 @@ end Interleaved
 end AlgebraicGeometry.Space
 
 end
+end Stacks

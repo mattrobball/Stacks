@@ -62,7 +62,7 @@ def BundleBaseChangeHolds : Prop :=
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (E' : X'.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E']
     (_ : E' ≅ (Scheme.Modules.pullback g).obj E),
-    ∃ e : bundle E' ≅ pullback g (bundleProj E),
+    ∃ e : bundle E' ≅ Limits.pullback g (bundleProj E),
       e.hom ≫ pullback.fst g (bundleProj E) = bundleProj E' ∧
         Nonempty ((Scheme.Modules.pullback (e.hom ≫ pullback.snd g (bundleProj E))).obj
           (bundleTwist E) ≅ bundleTwist E')

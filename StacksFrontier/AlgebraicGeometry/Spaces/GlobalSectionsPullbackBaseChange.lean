@@ -52,9 +52,10 @@ comparison after it and evaluation is the bijective chart comparison, that suffi
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open scoped ChangeOfRings
@@ -62,6 +63,7 @@ open scoped ChangeOfRings
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The compatible families of a presheaf of sets are its values at a terminal object.** -/
 @[sga "3 I 2.3.3.1" "partial"]
@@ -81,6 +83,7 @@ theorem bijective_sections_eval_of_isTerminal {C : Type*} [Category* C] (F : C�
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluation of compatible families of a presheaf of rings at a terminal object, as a ring
 equivalence. -/
@@ -88,7 +91,7 @@ def sectionsSubringEvalEquiv {C : Type*} [Category* C] (R : Cᵒᵖ ⥤ RingCat.
     (hV : IsTerminal V) : RingCat.sectionsSubring R ≃+* R.obj (op V) :=
   RingEquiv.ofBijective ((Pi.evalRingHom (fun j ↦ ToType (R.obj j)) (op V)).comp
       (RingCat.sectionsSubring R).subtype) <| by
-    have h := Functor.bijective_sections_eval_of_isTerminal (R ⋙ forget RingCat.{u}) hV
+    have h := CategoryTheory.Functor.bijective_sections_eval_of_isTerminal (R ⋙ forget RingCat.{u}) hV
     refine ⟨fun a b hab ↦ Subtype.ext ?_, fun x ↦ ?_⟩
     · exact congrArg Subtype.val (h.injective (a₁ := ⟨a.val, a.property⟩)
         (a₂ := ⟨b.val, b.property⟩) hab)
@@ -111,7 +114,7 @@ def sectionsEvalAddEquiv {C : Type*} [Category* C] {J : GrothendieckTopology C}
     ({ toFun := fun s ↦ s.val (op V)
        map_zero' := rfl
        map_add' := fun _ _ ↦ rfl } : M.sections →+ M.val.obj (op V))
-    (Functor.bijective_sections_eval_of_isTerminal (M.val.presheaf ⋙ forget _) hV)
+    (CategoryTheory.Functor.bijective_sections_eval_of_isTerminal (M.val.presheaf ⋙ forget _) hV)
 
 /-- The evaluation equivalence `sectionsEvalAddEquiv M hV` sends a global section `s` to its value
 `s.1 (op V)` at the terminal object `V`. -/
@@ -120,7 +123,7 @@ theorem sectionsEvalAddEquiv_apply {C : Type*} [Category* C] {J : GrothendieckTo
     (s : M.sections) : sectionsEvalAddEquiv M hV s = s.val (op V) :=
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y Y' : AlgebraicSpaces B S hS}
 
 /-- **The inverse image of global sections**, `Γ(Y, 𝓝) ⟶ Γ(Y', g^*𝓝)`: the unit of
@@ -247,9 +250,9 @@ include hU hV in
 /-- **Over a chart diagram of terminal affine charts, the extension of scalars of the inverse
 image of global sections of a quasi-coherent module is bijective**:
 `Γ(Y', 𝒪_{Y'}) ⊗_{Γ(Y, 𝒪_Y)} Γ(Y, 𝓝) ≅ Γ(Y', g^*𝓝)`. -/
-theorem bijective_globalSectionsPullbackBaseChange (hN : N.IsQuasicoherentOnSite)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+theorem bijective_globalSectionsPullbackBaseChange (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective (globalSectionsPullbackBaseChange B S hS g N).hom := by
   let := chartDiagramAlgebra B S hS g d
   exact Stacks.ModuleCat.bijective_extendScalars_homEquiv_symm_of_model
@@ -275,9 +278,9 @@ include hU hV in
 /-- **Over a chart diagram of terminal affine charts, the extension of scalars of the inverse
 image of global sections of a quasi-coherent module is an isomorphism**:
 `Γ(Y', 𝒪_{Y'}) ⊗_{Γ(Y, 𝒪_Y)} Γ(Y, 𝓝) ≅ Γ(Y', g^*𝓝)`. -/
-theorem isIso_globalSectionsPullbackBaseChange (hN : N.IsQuasicoherentOnSite)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+theorem isIso_globalSectionsPullbackBaseChange (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     IsIso (globalSectionsPullbackBaseChange B S hS g N) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_globalSectionsPullbackBaseChange B S hS g N d hU hV hN haU haV)
@@ -287,3 +290,4 @@ end TerminalCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

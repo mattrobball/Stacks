@@ -39,9 +39,10 @@ legs of `c₀`, and it is a limiting cone when `c₀` is.
 * [Stacks Project, Tag 0A37](https://stacks.math.columbia.edu/tag/0A37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.SpectralLimit Stacks.Cohomology.SpectralLimit.SheafedSpaceLimit
 
 universe u
@@ -230,3 +231,4 @@ end AbelianSystem
 end SpectralDiagram
 
 end
+end Stacks

@@ -129,7 +129,7 @@ def pullbackShiftedUnitTensorIso
   asIso (derivedBraiding X ((derivedPullback f).obj (shiftedUnitObject Y n)) L) ≪≫
     ((derivedTensorProductFunctor X.sheaf).obj L).mapIso
         (derivedPullbackShiftedUnitIso f n ≪≫ (shiftedUnitShiftIso X n).symm) ≪≫
-      (Functor.flipObjShiftIsoOfUnitor (derivedTensorProductFunctor X.sheaf)
+      (CategoryTheory.Functor.flipObjShiftIsoOfUnitor (derivedTensorProductFunctor X.sheaf)
         (singleUnit X) (derivedTensorRightUnitorNatIso X) (-n)).app L
 
 end Stacks.RingedSpace

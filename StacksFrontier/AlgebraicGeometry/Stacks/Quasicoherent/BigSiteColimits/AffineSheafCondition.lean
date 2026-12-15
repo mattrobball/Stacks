@@ -81,26 +81,29 @@ is what the sheaf condition for such a presheaf means, and so no separate proof 
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v₂ u₂ v u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {C : Type u} [Category.{v} C] {X : C} {P : Cᵒᵖ ⥤ Type w}
 
 /-- **Separatedness passes to a larger presieve.**  Two amalgamations of a family for the larger
 presieve are amalgamations of its restriction to the smaller one. -/
-theorem IsSeparatedFor.of_le {R R' : Presieve X} (hR : IsSeparatedFor P R) (hle : R ≤ R') :
-    IsSeparatedFor P R' := fun y t₁ t₂ ht₁ ht₂ =>
-  hR (y.restrict hle) t₁ t₂ (isAmalgamation_restrict hle y t₁ ht₁)
-    (isAmalgamation_restrict hle y t₂ ht₂)
+theorem IsSeparatedFor.of_le {R R' : Presieve X} (hR : CategoryTheory.Presieve.IsSeparatedFor P R) (hle : R ≤ R') :
+    CategoryTheory.Presieve.IsSeparatedFor P R' := fun y t₁ t₂ ht₁ ht₂ =>
+  hR (y.restrict hle) t₁ t₂ (CategoryTheory.Presieve.isAmalgamation_restrict hle y t₁ ht₁)
+    (CategoryTheory.Presieve.isAmalgamation_restrict hle y t₂ ht₂)
 
 end CategoryTheory.Presieve
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (P : Cᵒᵖ ⥤ Type w)
 
@@ -112,7 +115,7 @@ theorem isSeparatedFor_of_exists_isSeparatedFor_le {X : C} (T : Sieve X) {I : Ty
     {Y : I → C} (g : ∀ i, Y i ⟶ X) (hgT : ∀ i, T (g i))
     (hg : Presieve.IsSeparatedFor P (Presieve.ofArrows Y g)) :
     Presieve.IsSeparatedFor P (T : Presieve X) :=
-  hg.of_le (by rintro Z f ⟨i⟩; exact hgT i)
+  (CategoryTheory.Presieve.IsSeparatedFor.of_le hg (by rintro Z f ⟨i⟩; exact hgT i))
 
 /-- **A presheaf separated for every covering sieve of every object of a distinguished class is
 separated for every covering sieve of every object**, provided every object carries a family of
@@ -165,8 +168,9 @@ theorem isSheafFor_of_exists_isSheafFor_le
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
   {A : Type u₂} [Category.{v₂} A]
 
@@ -210,7 +214,7 @@ theorem isSheafFor_affine_of_exists_isSheafFor_le (x : 𝒳)
       Presieve.IsSeparatedFor (F ⋙ coyoneda.obj (op M)) (U : Presieve V) := by
     intro V hV U hU
     obtain ⟨_, _, a, -, haU, -, hsh⟩ := haff V hV U hU
-    exact Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ U a haU (hsh M).isSeparatedFor
+    exact CategoryTheory.Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ U a haU (hsh M).isSeparatedFor
   have hcov : ∀ V : Over x, ∃ (I : Type (u + 1)) (Y : I → Over x) (a : ∀ j, Y j ⟶ V),
       (∀ j, IsAffineOver B S hS (p.obj (Y j).left)) ∧
         Presieve.IsSeparatedFor (F ⋙ coyoneda.obj (op M)) (Presieve.ofArrows Y a) := by
@@ -222,8 +226,8 @@ theorem isSheafFor_affine_of_exists_isSheafFor_le (x : 𝒳)
     · obtain ⟨I, Y, a, hYaff, -, hsh⟩ := hnonaff V hV
       exact ⟨I, Y, a, hYaff, (hsh M).isSeparatedFor⟩
   obtain ⟨_, _, a, -, haT, hacov, hsh⟩ := haff W hW T hT
-  exact Presheaf.isSheafFor_of_exists_isSheafFor_le _ _
-    (fun {Z} U hU => Presheaf.isSeparatedFor_of_isSeparatedFor_objects.{u + 1} _ _
+  exact CategoryTheory.Presheaf.isSheafFor_of_exists_isSheafFor_le _ _
+    (fun {Z} U hU => CategoryTheory.Presheaf.isSeparatedFor_of_isSeparatedFor_objects.{u + 1} _ _
       (fun V : Over x => IsAffineOver B S hS (p.obj V.left)) hQ hcov U hU)
     T a haT hacov (hsh M)
 
@@ -236,7 +240,7 @@ its affine hypothesis replaced by the weaker one of
 `AlgebraicGeometry.FibredSite.isSheafFor_affine_of_exists_isSheafFor_le`.  The hypothesis at the
 non-affine objects is unchanged, and by
 `CategoryTheory.Presheaf.not_isSheaf_of_isSheafFor_objects_eqFalse` it cannot be dropped. -/
-theorem isSheaf_over_of_exists_isSheafFor_le (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+theorem isSheaf_over_of_exists_isSheafFor_le (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : (Over x)ᵒᵖ ⥤ A)
     (haff : ∀ W : Over x, IsAffineOver B S hS (p.obj W.left) → ∀ T : Sieve W,
       T ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W →
@@ -256,3 +260,4 @@ theorem isSheaf_over_of_exists_isSheafFor_le (hp : p.IsFiberedInGroupoids) (x : 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

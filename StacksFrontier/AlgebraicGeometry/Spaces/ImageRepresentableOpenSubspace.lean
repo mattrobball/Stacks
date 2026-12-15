@@ -57,13 +57,15 @@ source.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -71,7 +73,7 @@ attribute [local instance] pointTopology
 instance search for `HasPullback` there first tries `Adhesive.hasPullback_of_mono_left` and times
 out searching for `Mono`. -/
 local instance (priority := high) hasPullback_presheaf_openSubspace
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) : HasPullback f g :=
   HasLimitsOfShape.has_limit _
 
@@ -87,12 +89,12 @@ An open subspace of an algebraic space is determined by its point set (part (1) 
 cut out by that image, for which representability is
 `AlgebraicGeometry.Space.isRepresentable_image_of_isQuasiAffineHom`. -/
 theorem isRepresentable_openSubspace_image
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T' T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (t : T' ⟶ T)
-    (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (f : X ⟶ yoneda.obj T)
@@ -125,3 +127,4 @@ theorem isRepresentable_openSubspace_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

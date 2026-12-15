@@ -35,15 +35,17 @@ in `R` with no further argument; this is what replaces the chart-by-chart action
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Elementwise pushouts -/
 
@@ -145,8 +147,10 @@ theorem isPushout_rep (R : Alg D) :
       (ObjectProperty.homMk (yoneda.map (zeroSec R)) : rep (O₀ R) ⟶ rep (Oₑ R))
       (ObjectProperty.homMk (yoneda.map (pInl R)) : rep (O R) ⟶ rep (Oₚ R))
       (ObjectProperty.homMk (yoneda.map (pInr R)) : rep (Oₑ R) ⟶ rep (Oₚ R)) :=
-  have : IsAffineHom ((BigFppfOver.toScheme B S hS).map (zeroSec R)) := by
-    change IsAffineHom (Spec.map (CommRingCat.ofHom (fstE D.C R.R))); infer_instance
+  have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (zeroSec R)) := by
+    change _root_.AlgebraicGeometry.IsAffineHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fstE D.C R.R)))
+    infer_instance
   isPushout_algebraicSpaces_of_isThickening_of_isAffineHom' B S hS _ _ _ _
     (isThickening_incl R) (isPushout_scheme R)
 
@@ -333,3 +337,4 @@ theorem Problem.Tangents.smul_pull (h : R.R →ₐ[D.A] R'.R) (a : Q D.C R.R) (t
   rw [map_map, map_map, smul_mOₑ]
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

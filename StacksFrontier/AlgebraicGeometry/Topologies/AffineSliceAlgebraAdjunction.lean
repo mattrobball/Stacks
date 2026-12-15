@@ -41,6 +41,7 @@ ring isomorphism; and `CategoryTheory.Over.iteratedSliceEquiv`, which identifies
 * [Stacks Project, Tag 01I1](https://stacks.math.columbia.edu/tag/01I1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -48,32 +49,33 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The universe lift of a commutative ring, as an isomorphism of `CommRingCat`. -/
 public def uliftCommRingCatIso (R : CommRingCat.{u}) : CommRingCat.of (ULift.{u} R) ≅ R :=
   (ULift.ringEquiv (R := R)).toCommRingCatIso
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left]
 
 /-- The universe-lifted coordinate ring of the total space of an affine object of `Over S`. -/
 public abbrev overAffineBaseRing : CommRingCat.{u} := CommRingCat.of (ULift.{u} Γ(U.left, ⊤))
 
 /-- The spectrum of the universe-lifted coordinate ring of `U.left` is `U.left`. -/
-public def specOverAffineBaseRingIso : Spec (overAffineBaseRing U) ≅ U.left :=
-  (Scheme.Spec.mapIso (uliftCommRingCatIso Γ(U.left, ⊤)).op).symm ≪≫ U.left.isoSpec.symm
+public def specOverAffineBaseRingIso : AlgebraicGeometry.Spec (overAffineBaseRing U) ≅ U.left :=
+  (AlgebraicGeometry.Scheme.Spec.mapIso (uliftCommRingCatIso Γ(U.left, ⊤)).op).symm ≪≫ U.left.isoSpec.symm
 
 /-- **`Spec` into the slice at an affine object of `Over S`.**  An algebra over the
 universe-lifted coordinate ring of `U.left` is sent to its spectrum, regarded as an object over
 `U` through `AlgebraicGeometry.specOverAffineBaseRingIso`. -/
 public def overAffineAlgSpec : (CommAlgCat.{u} (ULift.{u} Γ(U.left, ⊤)))ᵒᵖ ⥤ Over U :=
-  algSpec (overAffineBaseRing U) ⋙ (Over.mapIso (specOverAffineBaseRingIso U)).functor ⋙
+  AlgebraicGeometry.algSpec (overAffineBaseRing U) ⋙ (Over.mapIso (specOverAffineBaseRingIso U)).functor ⋙
     (Over.iteratedSliceEquiv U).inverse
 
 /-- **Global sections out of the slice at an affine object of `Over S`**, as an algebra over
 the universe-lifted coordinate ring of `U.left`. -/
 public def overAffineAlgΓ : Over U ⥤ (CommAlgCat.{u} (ULift.{u} Γ(U.left, ⊤)))ᵒᵖ :=
   (Over.iteratedSliceEquiv U).functor ⋙ (Over.mapIso (specOverAffineBaseRingIso U)).inverse ⋙
-    algΓ (overAffineBaseRing U)
+    AlgebraicGeometry.algΓ (overAffineBaseRing U)
 
 /-- **The adjunction `Γ ⊣ Spec` between the slice at an affine object of `Over S` and the
 algebras over its coordinate ring.**  The composite of the slice-of-slice equivalence, the
@@ -82,18 +84,18 @@ transport along `AlgebraicGeometry.specOverAffineBaseRingIso`, and
 public def overAffineAlgAdjunction : overAffineAlgΓ U ⊣ overAffineAlgSpec U :=
   ((Over.iteratedSliceEquiv U).toAdjunction.comp
       (Over.mapIso (specOverAffineBaseRingIso U)).symm.toAdjunction).comp
-    (algΓAlgSpecAdjunction (overAffineBaseRing U))
+    (AlgebraicGeometry.algΓAlgSpecAdjunction (overAffineBaseRing U))
 
 /-- `AlgebraicGeometry.overAffineAlgSpec` is full. -/
 public instance full_overAffineAlgSpec : (overAffineAlgSpec U).Full :=
-  haveI : (algSpec (overAffineBaseRing U)).Full := algSpec.instFull
-  inferInstanceAs (Functor.Full (algSpec (overAffineBaseRing U) ⋙
+  haveI : (AlgebraicGeometry.algSpec (overAffineBaseRing U)).Full := AlgebraicGeometry.algSpec.instFull
+  inferInstanceAs (Functor.Full (AlgebraicGeometry.algSpec (overAffineBaseRing U) ⋙
     (Over.mapIso (specOverAffineBaseRingIso U)).functor ⋙ (Over.iteratedSliceEquiv U).inverse))
 
 /-- `AlgebraicGeometry.overAffineAlgSpec` is faithful. -/
 public instance faithful_overAffineAlgSpec : (overAffineAlgSpec U).Faithful :=
-  haveI : (algSpec (overAffineBaseRing U)).Faithful := algSpec.instFaithful
-  inferInstanceAs (Functor.Faithful (algSpec (overAffineBaseRing U) ⋙
+  haveI : (AlgebraicGeometry.algSpec (overAffineBaseRing U)).Faithful := AlgebraicGeometry.algSpec.instFaithful
+  inferInstanceAs (Functor.Faithful (AlgebraicGeometry.algSpec (overAffineBaseRing U) ⋙
     (Over.mapIso (specOverAffineBaseRingIso U)).functor ⋙ (Over.iteratedSliceEquiv U).inverse))
 
 /-- `AlgebraicGeometry.overAffineAlgSpec` preserves limits, being a right adjoint. -/
@@ -104,3 +106,4 @@ public instance preservesLimitsOfSize_overAffineAlgSpec :
 end AlgebraicGeometry
 
 end
+end Stacks

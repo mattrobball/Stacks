@@ -37,6 +37,7 @@ quotients `A â§¸ I ^ n`, the identification of completed base change along `A â†
 quotient functor, and the functor `Rig.adicQuotientFunctor` from `Rig.AdicFiniteTypeAlgebra`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -664,3 +665,4 @@ end
 end Rig
 
 end
+end Stacks

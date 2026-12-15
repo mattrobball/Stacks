@@ -83,9 +83,10 @@ homomorphisms into the base ring.
   [Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex DifferentialGradedModule
+open _root_.CategoryTheory CochainComplex.HomComplex DifferentialGradedModule
 
 namespace DifferentialGraded.Bimodule
 
@@ -307,3 +308,4 @@ theorem homDualBimodule_action_apply (T : Bimodule A B) (n p q : ℤ) (b : B.gra
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

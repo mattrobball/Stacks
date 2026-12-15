@@ -19,7 +19,7 @@ additive and linear in each argument, and assembled into a bilinear map of sheav
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.GradedAlgebraPushforward
 
@@ -235,19 +235,19 @@ private lemma pushedSectionEquiv_add
     pushedSectionEquiv f M U (left + right) =
       prod.lift (pushedSectionEquiv f M U left) (pushedSectionEquiv f M U right) ≫
         transportedModuleAddition
-          (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
+          (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
           M := by
-  let H := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
-  let H' := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+  let H' := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
   let P := f.pushforwardModules
   let alpha := pushedPieceUnderlyingIso f M
   let element := sheafPair (H'.obj (P.obj M)) (H'.obj (P.obj M)) U left right
   have : f.toToposHom.pushforward.IsRightAdjoint := f.toToposHom.adj.isRightAdjoint
   have : PreservesFiniteLimits H := by
-    dsimp [H, Sheaf.moduleSheafFunctor]
+    dsimp [H, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : PreservesFiniteLimits H' := by
-    dsimp [H', Sheaf.moduleSheafFunctor]
+    dsimp [H', CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have addition : (transportedModuleAddition H' (P.obj M)).hom.app U element =
       left + right := by

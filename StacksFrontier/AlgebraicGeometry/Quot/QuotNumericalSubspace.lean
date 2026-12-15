@@ -81,6 +81,7 @@ than `μ` sections for some `μ` below the cutoff, which every `F` of finite typ
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -90,15 +91,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotSituation B S hS) (N : NumericalSituation.{u, v, u} B S hS D.toCoherentSituation)
 
 /-- **`Quot^P_{F/X/B}`**, as the subfunctor of the Quot presheaf it is: the
@@ -143,7 +145,7 @@ pullback and locally constant (Stacks 0A1P, 0D1Z). -/
 @[stacks 0DP6 "the left vertical arrow Quot^P -> Quot is a flat closed immersion"]
 theorem relative_closedImmersion_flat_numericalQuotSubspace_ι :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotSubspace N).ι :=
   D.relative_closedImmersion_flat_numericalQuotCondition_of_isLocallyConstant
@@ -156,7 +158,7 @@ immersion.** -/
 theorem relative_openImmersion_closedImmersion_numericalQuotSubspace_ι_of_finite [Finite N.I] :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotSubspace N).ι :=
   D.relative_openImmersion_closedImmersion_numericalQuotCondition_of_finite
@@ -172,7 +174,7 @@ theorem relative_openImmersion_closedImmersion_numericalQuotSubspace_ι_of_isLoc
     (hB : IsLocallyNoetherian B S hS D.Y.obj) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotSubspace N).ι :=
   D.relative_openImmersion_closedImmersion_numericalQuotCondition_of_noetherianDescent
@@ -213,7 +215,7 @@ E_i = L^{(x) i} for an invertible L; this is Quot^{P,L}, cut out by P(n) = chi(X
 theorem relative_openImmersion_closedImmersion_hilbertPolynomialQuot_ι (P : ℤ → ℤ) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.hilbertPolynomialQuot L P).ι := by
   let : Stacks.SheafOfModules.IsInvertible
@@ -231,3 +233,4 @@ end InvertibleTwists
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

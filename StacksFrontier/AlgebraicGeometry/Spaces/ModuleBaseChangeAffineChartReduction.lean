@@ -124,15 +124,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
@@ -153,16 +155,16 @@ modules bijective on the sections over the objects of a sieve-generating family 
 theorem isIso_moduleBaseChangeMap_app_of_bijective_affineChartDiagram
     (comm : g' ≫ f = f' ≫ g) (F : Modules.{u, u} B S hS X.obj X.property)
     (hchart : ∀ d : ChartDiagram B S hS Y'.obj Y.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       Function.Bijective
         (((moduleBaseChangeMap f g f' g' comm).app F).val.app (op d.U))) :
     IsIso ((moduleBaseChangeMap f g f' g' comm).app F) :=
   Stacks.SheafOfModules.isIso_of_bijective_val_app_on
     ((moduleBaseChangeMap f g f' g' comm).app F)
-    (fun Z ↦ IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
+    (fun Z ↦ AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
       ∃ d : ChartDiagram B S hS Y'.obj Y.obj g.hom, ∃ _ : d.U = Z,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧ True)
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧ True)
     (generate_affineChartDiagram_mem_topology B S hS g (fun _ ↦ True) fun _ _ ↦ trivial)
     (by rintro Z ⟨hZ, d, rfl, hV, -⟩; exact hchart d hZ hV)
 
@@ -174,8 +176,8 @@ base-change isomorphism as its hypothesis `hloc`. -/
 theorem nonempty_iso_modulePushforward_modulePullback_of_bijective_affineChartDiagram
     (comm : g' ≫ f = f' ≫ g) (F : Modules.{u, u} B S hS X.obj X.property)
     (hchart : ∀ d : ChartDiagram B S hS Y'.obj Y.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       Function.Bijective
         (((moduleBaseChangeMap f g f' g' comm).app F).val.app (op d.U))) :
     Nonempty ((modulePushforward B S hS f').obj ((modulePullback B S hS g').obj F) ≅
@@ -187,3 +189,4 @@ theorem nonempty_iso_modulePushforward_modulePullback_of_bijective_affineChartDi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

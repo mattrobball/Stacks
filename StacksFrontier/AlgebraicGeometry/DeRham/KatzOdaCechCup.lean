@@ -23,17 +23,19 @@ finite family of opens of `X` with affine Čech intersections covering `X`. For 
   of the class of `x` with the class of the Čech `0`-cocycle of the pull-backs of `ν`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing coverObject sectionsPresheafFunctor)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
@@ -53,14 +55,14 @@ theorem heq_gradedCast {ι : Type*} (T : ι → Type*) {i j : ι} (h : i = j) (v
 
 /-- For `h : M = N`, the component at `V` of `eqToHom h` sends a section `x` to an element
 heterogeneously equal to `x`. -/
-theorem heq_eqToHom_val_app {X : Scheme.{u}} {M N : X.Modules} (h : M = N) (V : X.Opens)
+theorem heq_eqToHom_val_app {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (h : M = N) (V : X.Opens)
     (x : Γ(M, V)) : HEq ((eqToHom h).val.app (op V) x) x := by
   subst h
   rfl
 
 /-- Restricting a section of `F` from `V₁` to `V₂` and then to `V₃` is restricting it from `V₁`
 to `V₃`. -/
-theorem presheaf_map_map_eq {X : Scheme.{u}} (F : X.Modules) {V₁ V₂ V₃ : X.Opens} (i : V₂ ⟶ V₁)
+theorem presheaf_map_map_eq {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {V₁ V₂ V₃ : X.Opens} (i : V₂ ⟶ V₁)
     (j : V₃ ⟶ V₂) (k : V₃ ⟶ V₁) (w : Γ(F, V₁)) :
     F.presheaf.map j.op (F.presheaf.map i.op w) = F.presheaf.map k.op w := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, Subsingleton.elim (j ≫ i) k]
@@ -124,7 +126,7 @@ theorem restrictScalarsHomologyIso_hom_cocycleClass {R R' : Type u} [CommRing R]
 
 /-- The commutative ring structure on the global sections of `p⁻¹𝒪_S`, the coefficients of the
 library's Čech cup product on de Rham cohomology. -/
-abbrev baseSectionCommRing {X S : Scheme.{u}} (p : X ⟶ S) :
+abbrev baseSectionCommRing {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) :
     CommRing (SectionRing (ringSheaf (baseSheaf p)) ⊤) :=
   Stacks.Cech.Refinement.sectionCommRing (baseSheaf p) ⊤
 
@@ -132,7 +134,7 @@ section Slice
 
 attribute [local instance high] baseSectionCommRing
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- The wedge product of the relative de Rham complex, as the pairing of the library's Čech cup
 product. -/
@@ -238,22 +240,22 @@ section Comparison
 
 attribute [local instance high] baseSectionCommRing
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- The comparison of the elementwise total Čech complex of the opens with the one of the slice,
 in degree `n`: restriction along the equalities of the Čech intersections. -/
-abbrev sliceTot (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n) :
+abbrev sliceTot (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n) :
     TotX (coverObject U hU) (sliceDeRhamComplex p) n :=
-  overTot U (fun _ => le_top) p.sectionsDeRhamComplex n z
+  overTot U (fun _ => le_top) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n z
 
 /-- The comparison of Čech cochains of the opens with those of the slice. -/
-abbrev sliceCochain (b q : ℕ) (y : Cochain U (p.sectionsDeRhamComplex.X b) q) :
+abbrev sliceCochain (b q : ℕ) (y : Cochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X b) q) :
     Cochain (coverObject U hU) ((sliceDeRhamComplex p).X b) q :=
-  overCochain U (fun _ => le_top) p.sectionsDeRhamComplex b q y
+  overCochain U (fun _ => le_top) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) b q y
 
 /-- **The comparison of the elementwise total Čech complex with the library's**, elementwise:
 restriction to the slice followed by the inverse of `totalCechIso`. -/
-theorem cechIso_hom_f_apply (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n) :
+theorem cechIso_hom_f_apply (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n) :
     ((cechIso p U hU).hom.f n).hom z =
       (totalFrom (R := SectionRing (ringSheaf (baseSheaf p)) ⊤) (coverObject U hU)
         (sliceDeRhamComplexInt p) (sliceDeRhamComplex p)
@@ -261,10 +263,10 @@ theorem cechIso_hom_f_apply (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n) :
 
 /-- **Restricting a cochain from the last vertex commutes with the comparison with the slice.** -/
 theorem restrict_cres_last (b r : ℕ) (t : Fin (r + 1) → ι)
-    (y : Cochain U (p.sectionsDeRhamComplex.X b) 0) :
+    (y : Cochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X b) 0) :
     (Scheme.Hom.relativeDifferentialForms p (b : ℤ)).presheaf.map
         (homOfLE (le_of_eq (interOver_left_eq U (fun _ => le_top) t))).op
-        (cres U (p.sectionsDeRhamComplex.X b) (fun _ : Fin 1 => Fin.last r) t
+        (cres U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X b) (fun _ : Fin 1 => Fin.last r) t
           (y (t ∘ fun _ : Fin 1 => Fin.last r))) =
       cres (coverObject U hU) ((sliceDeRhamComplex p).X b) (fun _ : Fin 1 => Fin.last r) t
         (sliceCochain p U hU b 0 y (t ∘ fun _ : Fin 1 => Fin.last r)) := by
@@ -285,17 +287,17 @@ theorem restrict_cres_last (b r : ℕ) (t : Fin (r + 1) → ι)
 /-- `sliceTot` sends the element of the total complex supported on the cochain `y` in bidegree
 `(q, b)` to the element supported on `sliceCochain p U hU b q y`. -/
 theorem sliceTot_totSingle (n : ℤ) (q b : ℕ) (h : (q : ℤ) + b = n)
-    (y : Cochain U (p.sectionsDeRhamComplex.X b) q) :
-    sliceTot p U hU n (totSingle U p.sectionsDeRhamComplex n q b h y) =
+    (y : Cochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X b) q) :
+    sliceTot p U hU n (totSingle U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n q b h y) =
       totSingle (coverObject U hU) (sliceDeRhamComplex p) n q b h (sliceCochain p U hU b q y) := by
   funext ⟨⟨q', a⟩, hi⟩
   by_cases hqa : q' = q ∧ a = b
   · obtain ⟨rfl, rfl⟩ := hqa
     refine Eq.trans ?_ (totSingle_apply_self _ _ n q' a h _).symm
-    exact congrArg (overCochain U (fun _ => le_top) p.sectionsDeRhamComplex a q')
+    exact congrArg (overCochain U (fun _ => le_top) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) a q')
       (totSingle_apply_self U _ n q' a h y)
   · refine Eq.trans ?_ (totSingle_apply_of_ne _ _ n q b h _ q' a hi hqa).symm
-    exact (congrArg (overCochain U (fun _ => le_top) p.sectionsDeRhamComplex a q')
+    exact (congrArg (overCochain U (fun _ => le_top) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) a q')
       (totSingle_apply_of_ne U _ n q b h y q' a hi hqa)).trans (map_zero _)
 
 end Comparison
@@ -306,14 +308,14 @@ section MulTot
 
 attribute [local instance high] baseSectionCommRing
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
 
 /-- **Multiplication by a form from the base, read on the slice, is right multiplication by its
 base cochain** for the wedge product of the slice de Rham complex. -/
 theorem sliceTot_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
-    {m N : ℤ} (hN : m + b = N) (z : TotX U (f ≫ g).sectionsDeRhamComplex m) :
+    {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m) :
     sliceTot (f ≫ g) U hU N (Stacks.KatzOda.Cech.mulTot (chartData f g U haff)
         (formsDataTotal f g U haff) b ν hN z) =
       rightMul (coverObject U hU) (sliceMul (f ≫ g)) b
@@ -325,7 +327,7 @@ theorem sliceTot_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.Kaehle
   · obtain ⟨a, rfl⟩ : ∃ a, c = a + b := ⟨c - b, by omega⟩
     funext t
     refine Eq.trans ?_ (rightMul_apply_of_le _ _ b _ hN _ r (a + b) hj hc t).symm
-    change (interRestrictUp U (fun _ => le_top) ((f ≫ g).sectionsDeRhamComplex.X (a + b)) t).hom
+    change (interRestrictUp U (fun _ => le_top) ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).X (a + b)) t).hom
       (Stacks.KatzOda.Cech.mulTotAt _ _ b ν hN z r (a + b) hj t) = _
     rw [Stacks.KatzOda.Cech.mulTotAt_eq _ _ b ν hN z r a (a + b) rfl hj (by omega)]
     have key : ∀ (a' : ℕ) (e : a' = a) (h1 : a' + b = a + b) (h2 : (r : ℤ) + a' = m) Y,
@@ -343,7 +345,7 @@ theorem sliceTot_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.Kaehle
     congr 1
     exact restrict_cres_last (f ≫ g) U hU b r t _
   · refine Eq.trans ?_ (rightMul_apply_of_lt _ _ b _ hN _ r c hj (by omega)).symm
-    change (fun t => (interRestrictUp U (fun _ => le_top) ((f ≫ g).sectionsDeRhamComplex.X c)
+    change (fun t => (interRestrictUp U (fun _ => le_top) ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).X c)
       t).hom (Stacks.KatzOda.Cech.mulTotAt _ _ b ν hN z r c hj t)) = 0
     rw [Stacks.KatzOda.Cech.mulTotAt_of_lt _ _ b ν hN z r c hj (by omega)]
     funext t
@@ -361,7 +363,7 @@ attribute [local instance high] baseSectionCommRing
 open Stacks.Cech.Hypercohomology (cech cechClass cocycleClass toMor unitModule cechCup cup
   cup_eq cechCupClass_eq unitTensor toMor_comp toMor_apply_one_eq)
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- The library's total Čech complex of the relative de Rham complex. -/
 abbrev cechDeRham := (cech (baseSheaf p) U hU).obj (deRhamPlus p).obj
@@ -373,7 +375,7 @@ abbrev hIso (n : ℤ) :=
 
 /-- **The cup product of the classes of two Čech cocycles is the class of their Čech cup
 product.** -/
-theorem deRhamCup_cechClass [IsAffineHom (pullback.diagonal (terminal.from X))] (m b N : ℤ)
+theorem deRhamCup_cechClass [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (m b N : ℤ)
     (h : m + b = N) (a : unitModule _ ⟶ (cechDeRham p U hU).X m)
     (ha : a ≫ (cechDeRham p U hU).d m (m + 1) = 0) (w : unitModule _ ⟶ (cechDeRham p U hU).X b)
     (hw : w ≫ (cechDeRham p U hU).d b (b + 1) = 0) :
@@ -405,24 +407,24 @@ section Classes
 open Stacks.Cech.Hypercohomology (cech cechClass cocycleClass toMor unitModule cechCup cup
   cup_eq cechCupClass_eq unitTensor toMor_comp toMor_apply_one_eq)
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- The comparison `Θ` of the elementwise total Čech complex with the library's, in degree `n`. -/
-abbrev Θ (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n) : (cechDeRham p U hU).X n :=
+abbrev Θ (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n) : (cechDeRham p U hU).X n :=
   ((cechIso p U hU).hom.f n).hom z
 
 /-- The comparison `Θ` commutes with the differentials. -/
-theorem Θ_d (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n) :
+theorem Θ_d (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n) :
     ((((ModuleCat.restrictScalars (baseRingHom p)).mapHomologicalComplex _).obj
         (cechDeRham p U hU)).d n (n + 1)).hom (Θ p U hU n z) =
-      Θ p U hU (n + 1) (((cechTot U p.sectionsDeRhamComplex).d n (n + 1)).hom z) := by
+      Θ p U hU (n + 1) (((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).d n (n + 1)).hom z) := by
   have h := ConcreteCategory.congr_hom ((cechIso p U hU).hom.comm n (n + 1)) z
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
 /-- `classMap p U hU n` is the homology map of `cechIso p U hU`, followed by
 `restrictScalarsHomologyIso`, the Čech class map and `hIso p n`. -/
-theorem classMap_apply (n : ℤ) (c : (cechTot U p.sectionsDeRhamComplex).homology n) :
+theorem classMap_apply (n : ℤ) (c : (cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).homology n) :
     letI := Stacks.Cech.ModuleCupProduct.sectionCommRing (baseSheaf p) ⊤
     (classMap p U hU n).hom c =
       (hIso p n).hom.hom ((cechClass (baseSheaf p) U hU (deRhamPlus p) n).hom
@@ -431,16 +433,16 @@ theorem classMap_apply (n : ℤ) (c : (cechTot U p.sectionsDeRhamComplex).homolo
   rfl
 
 /-- The comparison `Θ` sends a cocycle of the elementwise total Čech complex to a cocycle. -/
-theorem Θ_cocycle (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n)
-    (hz : ((cechTot U p.sectionsDeRhamComplex).d n (n + 1)).hom z = 0) :
+theorem Θ_cocycle (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n)
+    (hz : ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).d n (n + 1)).hom z = 0) :
     ((((ModuleCat.restrictScalars (baseRingHom p)).mapHomologicalComplex _).obj
         (cechDeRham p U hU)).d n (n + 1)).hom (Θ p U hU n z) = 0 :=
   (Θ_d p U hU n z).trans (by simp only [hz]; exact map_zero _)
 
 /-- The image under `classMap` of the class of a cocycle `z` is the image under `hIso` of the Čech
 class of the cocycle `Θ p U hU n z`. -/
-theorem classMap_cocycleClass (n : ℤ) (z : TotX U p.sectionsDeRhamComplex n)
-    (hz : ((cechTot U p.sectionsDeRhamComplex).d n (n + 1)).hom z = 0) :
+theorem classMap_cocycleClass (n : ℤ) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) n)
+    (hz : ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).d n (n + 1)).hom z = 0) :
     (classMap p U hU n).hom ((cocycleClass n (toMor z) (toMor_comp_d_eq_zero _ hz)).hom 1) =
       (hIso p n).hom.hom ((cechClass (baseSheaf p) U hU (deRhamPlus p) n).hom
         ((cocycleClass n (toMor (Θ p U hU n z)) (toMor_comp_d_eq_zero (K := cechDeRham p U hU) _
@@ -469,7 +471,7 @@ open Stacks.Cech.Hypercohomology (cech cechCup toMor unitModule unitTensor)
 
 /-- The coefficient pairing of the library's cup product is the wedge product of the slice de
 Rham complex. -/
-theorem sliceExtendXIso_deRhamPairing {X S : Scheme.{u}} (p : X ⟶ S) (a b : ℕ)
+theorem sliceExtendXIso_deRhamPairing {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (a b : ℕ)
     (V : (Over (⊤ : X.Opens))ᵒᵖ) (x : ((sliceDeRhamComplexInt p).X a).obj V)
     (y : ((sliceDeRhamComplexInt p).X b).obj V) :
     ((sliceExtendXIso p (a + b)).hom.app V).hom
@@ -483,20 +485,20 @@ theorem sliceExtendXIso_deRhamPairing {X S : Scheme.{u}} (p : X ⟶ S) (a b : �
   simp only [sliceMul_apply, ha, hb]
   rfl
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
 
 /-- The base cochain of a form, as an element of the elementwise total Čech complex. -/
 abbrev baseTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g))) :
-    TotX U (f ≫ g).sectionsDeRhamComplex b :=
+    TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) b :=
   totSingle U _ b 0 b (by simp)
     (Stacks.KatzOda.Cech.baseCochain (chartData f g U haff) (formsDataTotal f g U haff) b ν)
 
 /-- `Θ` of the product of `z` with the form `ν` is the image under `totalFrom` of the right
 multiplication of `sliceTot z` by the base cochain of `ν` on the slice. -/
 theorem Θ_mulTot_eq (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
-    {m N : ℤ} (hN : m + b = N) (z : TotX U (f ≫ g).sectionsDeRhamComplex m) :
+    {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m) :
     Θ (f ≫ g) U hU N (Stacks.KatzOda.Cech.mulTot (chartData f g U haff)
         (formsDataTotal f g U haff) b ν hN z) =
       (totalFrom (R := SectionRing (ringSheaf (baseSheaf (f ≫ g))) ⊤) (coverObject U hU)
@@ -509,7 +511,7 @@ theorem Θ_mulTot_eq (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDi
 
 /-- The Čech cup product of `x` and `y` on the slice is the same whether the total Čech complex
 is formed from `sliceDeRhamComplexInt p` or from the sections complex of `deRhamPlus p`. -/
-theorem cup_spelling_eq {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
+theorem cup_spelling_eq {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
     (hU : ⊤ = ⨆ i, U i) (m b N : ℤ) (hN : m + b = N)
     (x : ((Stacks.Cech.LinearCupProduct.totalCechComplexFunctor (coverObject U hU)
       (SectionRing (ringSheaf (baseSheaf p)) ⊤)).obj (sliceDeRhamComplexInt p)).X m)
@@ -536,7 +538,7 @@ theorem cup_spelling_eq {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι �
 /-- `Θ` of the product of `z` with the form `ν` is the Čech cup product on the slice of the image
 of `z` with the image of the base cochain of `ν`. -/
 theorem Θ_mulTot_eq_cup (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
-    {m N : ℤ} (hN : m + b = N) (z : TotX U (f ≫ g).sectionsDeRhamComplex m) :
+    {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m) :
     Θ (f ≫ g) U hU N (Stacks.KatzOda.Cech.mulTot (chartData f g U haff)
         (formsDataTotal f g U haff) b ν hN z) =
       (ιTot (coverObject U hU) (sliceDeRhamComplexInt (f ≫ g)) (sliceDeRhamComplexInt (f ≫ g))
@@ -558,9 +560,9 @@ theorem Θ_mulTot_eq_cup (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.Kaehl
 
 /-- **The library's Čech cup product of the comparisons of two cochains**, the second of Čech
 degree `0`, is the generic Čech cup product of their images in the slice. -/
-theorem cup_Θ_eq {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
-    (hU : ⊤ = ⨆ i, U i) (b : ℕ) {m N : ℤ} (hN : m + b = N) (z : TotX U p.sectionsDeRhamComplex m)
-    (y : Cochain U (p.sectionsDeRhamComplex.X b) 0) :
+theorem cup_Θ_eq {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
+    (hU : ⊤ = ⨆ i, U i) (b : ℕ) {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) m)
+    (y : Cochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X b) 0) :
     (unitTensor (baseSheaf p) ≫
         Stacks.CupProduct.cupPair (Stacks.Cech.CupProduct.tensorModules _) _ _ m b N hN
           (toMor (Θ p U hU m z)) (toMor (Θ p U hU b (totSingle U _ b 0 b (by simp) y))) ≫
@@ -580,7 +582,7 @@ theorem cup_Θ_eq {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.O
 /-- **Multiplication by a form from the base is the Čech cup product with its base cochain**, on
 the library's total Čech complex. -/
 theorem Θ_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
-    {m N : ℤ} (hN : m + b = N) (z : TotX U (f ≫ g).sectionsDeRhamComplex m) :
+    {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m) :
     Θ (f ≫ g) U hU N (Stacks.KatzOda.Cech.mulTot (chartData f g U haff)
         (formsDataTotal f g U haff) b ν hN z) =
       (unitTensor (baseSheaf (f ≫ g)) ≫
@@ -596,7 +598,7 @@ theorem Θ_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDiffe
 /-- `toMor` of `Θ` of the product of `z` with the form `ν` is the cup product of `toMor (Θ z)`
 with `toMor (Θ (baseTot f g U haff b ν))`. -/
 theorem toMor_Θ_mulTot (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
-    {m N : ℤ} (hN : m + b = N) (z : TotX U (f ≫ g).sectionsDeRhamComplex m) :
+    {m N : ℤ} (hN : m + b = N) (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m) :
     toMor (Θ (f ≫ g) U hU N (Stacks.KatzOda.Cech.mulTot (chartData f g U haff)
         (formsDataTotal f g U haff) b ν hN z)) =
       unitTensor (baseSheaf (f ≫ g)) ≫
@@ -614,16 +616,16 @@ section CupTheorem
 
 open Stacks.Cech.Hypercohomology (cocycleClass toMor)
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
 
 /-- The product of a cocycle `z` with a closed form `ν` from the base is a cocycle. -/
 theorem mulTot_cocycle (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
     (hν : Stacks.KatzOda.dForms (baseMap g) b ν = 0) (m : ℕ)
-    (z : TotX U (f ≫ g).sectionsDeRhamComplex m)
-    (hz : ((cechTot U (f ≫ g).sectionsDeRhamComplex).d m (m + 1)).hom z = 0) :
-    ((cechTot U (f ≫ g).sectionsDeRhamComplex).d ((m : ℤ) + b) ((m : ℤ) + b + 1)).hom
+    (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m)
+    (hz : ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g))).d m (m + 1)).hom z = 0) :
+    ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g))).d ((m : ℤ) + b) ((m : ℤ) + b + 1)).hom
       (Stacks.KatzOda.Cech.mulTot (chartData f g U haff) (formsDataTotal f g U haff) b ν rfl z) =
         0 := by
   rw [cechTot_d_apply' U _ rfl, Stacks.KatzOda.Cech.totDTo_mulTot, ← cechTot_d_apply' U _ rfl, hz,
@@ -633,7 +635,7 @@ theorem mulTot_cocycle (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.Kaehler
 /-- The base cochain `baseTot f g U haff b ν` of a closed form `ν` is a cocycle. -/
 theorem baseTot_cocycle (b : ℕ) (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
     (hν : Stacks.KatzOda.dForms (baseMap g) b ν = 0) :
-    ((cechTot U (f ≫ g).sectionsDeRhamComplex).d b (b + 1)).hom (baseTot f g U haff b ν) = 0 := by
+    ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g))).d b (b + 1)).hom (baseTot f g U haff b ν) = 0 := by
   rw [cechTot_d_apply' U _ rfl]
   exact totDTo_totSingle_baseCochain _ _ b ν hν
 
@@ -642,11 +644,11 @@ Tag 0FUM], facts (3)--(5) of its proof): for a cocycle `x` of degree `m` of
 `K = Tot(Č(U, Ω^•_{X/S}))` and a closed form `ν` of degree `b` of `Γ(Y, 𝒪_Y)` over `Γ(S, 𝒪_S)`,
 the class in `H^{m+b}_{dR}(X/S)` of the product `x ∧ ν` is the cup product of the class of `x`
 with the class of the Čech `0`-cocycle of the pull-backs of `ν`. -/
-theorem classMap_mulTot [IsAffineHom (pullback.diagonal (terminal.from X))] (b : ℕ)
+theorem classMap_mulTot [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (b : ℕ)
     (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g)))
     (hν : Stacks.KatzOda.dForms (baseMap g) b ν = 0) (m : ℕ)
-    (z : TotX U (f ≫ g).sectionsDeRhamComplex m)
-    (hz : ((cechTot U (f ≫ g).sectionsDeRhamComplex).d m (m + 1)).hom z = 0) :
+    (z : TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) m)
+    (hz : ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g))).d m (m + 1)).hom z = 0) :
     (classMap (f ≫ g) U hU ((m : ℤ) + b)).hom ((cocycleClass ((m : ℤ) + b)
         (toMor (Stacks.KatzOda.Cech.mulTot (chartData f g U haff) (formsDataTotal f g U haff) b ν
           rfl z)) (toMor_comp_d_eq_zero _ (mulTot_cocycle f g U haff b ν hν m z hz))).hom 1) =
@@ -667,3 +669,4 @@ end CupTheorem
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

@@ -124,13 +124,15 @@ proved separately and applied as `CategoryTheory.eqToIso`.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Invertible
 open Stacks.Divisors
@@ -139,7 +141,7 @@ open Stacks.Divisors
 
 section Twists
 
-variable {X : Scheme.{u}} {r : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ}
 
 /-- **Equal exponent vectors give isomorphic twists.**  The two twists are in fact equal; the
 isomorphism is produced by `AlgebraicGeometry.twistListCongrIso` rather than by `eqToIso` so that
@@ -194,12 +196,12 @@ tensor product with an invertible sheaf is coherent by
 `AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible`, and that tensor
 product is the invertible sheaf itself. -/
 public theorem SheafOfModules.isCoherent_of_isInvertible (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [IsProper f] (A : X.Modules)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (A : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A] :
-    _root_.SheafOfModules.IsCoherent A :=
-  have h1 : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=
+    Root.SheafOfModules.IsCoherent A :=
+  have h1 : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  have h2 : _root_.SheafOfModules.IsCoherent
+  have h2 : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
         ((X.toRingedSpace)).IsSheaf⟩).obj ((SheafOfModules.unit X.ringCatSheaf))).obj (A)) :
           X.Modules) :=
@@ -224,7 +226,7 @@ the right-hand side by `AlgebraicGeometry.twistedSheafTensorIso`, which carries 
 `Stacks.Divisors.invertibleSheafPairing'`, which is [Stacks, Tag 01WX], identifies
 `𝒪_Z(-D) ⊗ 𝓛_1` with `𝒪_Z`. -/
 @[ega "IV 21.2.8" "21.2.8.3, special case"]
-public def twistedSheafNegativeTwistConsZeroIso {Z : Scheme.{u}} {d : ℕ} (Dv : Z.IdealSheafData)
+public def twistedSheafNegativeTwistConsZeroIso {Z : AlgebraicGeometry.Scheme.{u}} {d : ℕ} (Dv : Z.IdealSheafData)
     [hDv : IsEffectiveCartierDivisor Dv] (L : Fin (d + 1) → Z.Modules)
     [∀ t, SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property (L t)]
     (hL : L 0 ≅ (invertibleSheaf Dv : Z.Modules)) (e : Fin d → ℤ) :
@@ -275,40 +277,40 @@ direction by `AlgebraicGeometry.twistedSheafConsZeroIso`.
 The hypothesis `hfin` is [Stacks, Tag 02O6]; it is the only one that is not part of Tag 0BEU's
 data, so no attribute is attached. -/
 public theorem eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartierDivisor
-    (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ) (L : Fin (d + 1) → X.Modules)
+    (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ) (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
     (Dv : Z.IdealSheafData) [hDv : IsEffectiveCartierDivisor Dv]
-    (hL : (Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules))
-    (hfin : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hL : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules))
+    (hfin : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
     (S : Finset (Fin d)) :
     (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then 1 else 0))
         (isCoherent_twistedSheafUnitPullback k f i L
           (Fin.cons 0 fun t => if t ∈ S then 1 else 0)) : ℤ) -
       (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons (-1) fun t => if t ∈ S then 1 else 0))
         (isCoherent_twistedSheafUnitPullback k f i L
           (Fin.cons (-1) fun t => if t ∈ S then 1 else 0)) : ℤ) =
     (@eulerCharacteristic k _ Dv.subscheme ((Dv.subschemeι ≫ i) ≫ f) inferInstance
       (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-        (fun t : Fin d => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
+        (fun t : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
         (fun t => if t ∈ S then 1 else 0))
       (isCoherent_twistedSheafUnitPullback k f (Dv.subschemeι ≫ i)
         (fun t : Fin d => L t.succ) fun t => if t ∈ S then 1 else 0) : ℤ) := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hinvZ : ∀ t, SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj (L t)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t)) :=
     fun t => SheafOfModules.isInvertible_pullback i (L t)
   have hinvW : ∀ t, SheafOfModules.IsInvertible Dv.subscheme.presheaf
       Dv.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t)) :=
     fun t => SheafOfModules.isInvertible_pullback _ (L t)
   -- the divisor short exact sequence on `Z`, pushed forward to `X`
   let Sq : ShortComplex Z.Modules :=
@@ -316,62 +318,62 @@ public theorem eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartie
       (Stacks.IdealSheafSequence.divisorQuotientMap Dv)
       (Stacks.IdealSheafSequence.divisorIdeal_shortExact Dv).choose
   have hSq : Sq.ShortExact := (Stacks.IdealSheafSequence.divisorIdeal_shortExact Dv).choose_spec
-  let T : ShortComplex X.Modules := Sq.map (Scheme.Modules.pushforward i)
+  let T : ShortComplex X.Modules := Sq.map (AlgebraicGeometry.Scheme.Modules.pushforward i)
   have hT : T.ShortExact := ShortComplex.ShortExact.map_of_exact hSq _
   -- coherence of the three terms upstairs
-  have cOZ : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf : Z.Modules) :=
+  have cOZ : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf : Z.Modules) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
-  have cOW : _root_.SheafOfModules.IsCoherent
+  have cOW : Root.SheafOfModules.IsCoherent
       (SheafOfModules.unit Dv.subscheme.ringCatSheaf : Dv.subscheme.Modules) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k ((Dv.subschemeι ≫ i) ≫ f)
-  have cN : _root_.SheafOfModules.IsCoherent (negativeTwist Dv : Z.Modules) :=
+  have cN : Root.SheafOfModules.IsCoherent (negativeTwist Dv : Z.Modules) :=
     @SheafOfModules.isCoherent_of_isInvertible Z k _ (i ≫ f) _ _ hDv
-  have cT1 : _root_.SheafOfModules.IsCoherent T.X₁ :=
+  have cT1 : Root.SheafOfModules.IsCoherent T.X₁ :=
     @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ cN
-  have cT2 : _root_.SheafOfModules.IsCoherent T.X₂ :=
+  have cT2 : Root.SheafOfModules.IsCoherent T.X₂ :=
     @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ cOZ
-  have cjW : _root_.SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
+  have cjW : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
         (SheafOfModules.unit Dv.subscheme.ringCatSheaf) : X.Modules) :=
     @isCoherent_pushforward_of_isClosedImmersion Dv.subscheme X (Dv.subschemeι ≫ i) _ _ _ cOW
-  have ecomp : T.X₃ ≅ (Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
+  have ecomp : T.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
       (SheafOfModules.unit Dv.subscheme.ringCatSheaf) :=
-    (Scheme.Modules.pushforwardComp Dv.subschemeι i).app _
-  have cT3 : _root_.SheafOfModules.IsCoherent T.X₃ :=
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp Dv.subschemeι i).app _
+  have cT3 : Root.SheafOfModules.IsCoherent T.X₃ :=
     @Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso _ _ X.ringCatSheaf _ _
       ecomp cjW
   have hadd := eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hT cT1 cT2 cT3
     (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)
   -- coherence of the individual twists
-  have cZ0 : _root_.SheafOfModules.IsCoherent
+  have cZ0 : Root.SheafOfModules.IsCoherent
       (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-        (fun t => (Scheme.Modules.pullback i).obj (L t))
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
         (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     isCoherent_twistedSheafUnitPullback k f i L (Fin.cons 0 fun t => if t ∈ S then 1 else 0)
-  have cZm : _root_.SheafOfModules.IsCoherent
+  have cZm : Root.SheafOfModules.IsCoherent
       (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-        (fun t => (Scheme.Modules.pullback i).obj (L t))
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
         (Fin.cons (-1) fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     isCoherent_twistedSheafUnitPullback k f i L (Fin.cons (-1) fun t => if t ∈ S then 1 else 0)
-  have cZN : _root_.SheafOfModules.IsCoherent
+  have cZN : Root.SheafOfModules.IsCoherent
       (twistedSheaf (negativeTwist Dv : Z.Modules)
-        (fun t => (Scheme.Modules.pullback i).obj (L t))
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
         (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     @twistedSheaf_isCoherent Z (d + 1) _ _ hinvZ cN _
-  have cW0 : _root_.SheafOfModules.IsCoherent
+  have cW0 : Root.SheafOfModules.IsCoherent
       (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-        (fun t => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
         (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     isCoherent_twistedSheafUnitPullback k f (Dv.subschemeι ≫ i) L
       (Fin.cons 0 fun t => if t ∈ S then 1 else 0)
-  have cWf : _root_.SheafOfModules.IsCoherent
+  have cWf : Root.SheafOfModules.IsCoherent
       (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-        (fun t : Fin d => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
+        (fun t : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
         (fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     isCoherent_twistedSheafUnitPullback k f (Dv.subschemeι ≫ i) (fun t : Fin d => L t.succ)
       (fun t => if t ∈ S then 1 else 0)
-  have cXjW : _root_.SheafOfModules.IsCoherent
-      (twistedSheaf ((Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
+  have cXjW : Root.SheafOfModules.IsCoherent
+      (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
           (SheafOfModules.unit Dv.subscheme.ringCatSheaf) : X.Modules) L
         (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) :=
     @twistedSheaf_isCoherent X (d + 1) _ L _ cjW _
@@ -381,7 +383,7 @@ public theorem eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartie
         (@twistedSheaf_isCoherent X (d + 1) T.X₂ L _ cT2 _) : ℤ) =
       @eulerCharacteristic k _ Z (i ≫ f) _
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cZ0 :=
     @eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion k _ Z X i f _ _ _
       (d + 1) L _ hinvZ (SheafOfModules.unit Z.ringCatSheaf)
@@ -393,41 +395,41 @@ public theorem eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartie
         (@twistedSheaf_isCoherent X (d + 1) T.X₁ L _ cT1 _) : ℤ) =
       @eulerCharacteristic k _ Z (i ≫ f) _
         (twistedSheaf (negativeTwist Dv : Z.Modules)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cZN :=
     @eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion k _ Z X i f _ _ _
       (d + 1) L _ hinvZ (negativeTwist Dv) (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)
       (@twistedSheaf_isCoherent X (d + 1) T.X₁ L _ cT1 _) cZN
   have hneg : (@eulerCharacteristic k _ Z (i ≫ f) _
         (twistedSheaf (negativeTwist Dv : Z.Modules)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cZN : ℤ) =
       @eulerCharacteristic k _ Z (i ≫ f) _
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
           (Fin.cons (-1) fun t => if t ∈ S then (1 : ℤ) else 0)) cZm :=
     @eulerCharacteristic_eq_of_iso k _ Z (i ≫ f) _ _ _ cZN cZm
       (@twistedSheafNegativeTwistConsZeroIso Z d Dv hDv
-        (fun t => (Scheme.Modules.pullback i).obj (L t)) hinvZ hL
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t)) hinvZ hL
         fun t => if t ∈ S then 1 else 0)
   -- the third term is read on the divisor, and loses its first twisting direction
   have hthird : (@eulerCharacteristic k _ X f _ (twistedSheaf T.X₃ L
         (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0))
         (@twistedSheaf_isCoherent X (d + 1) T.X₃ L _ cT3 _) : ℤ) =
       @eulerCharacteristic k _ X f _
-        (twistedSheaf ((Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
+        (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
             (SheafOfModules.unit Dv.subscheme.ringCatSheaf) : X.Modules) L
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cXjW :=
     @eulerCharacteristic_eq_of_iso k _ X f _ _ _
       (@twistedSheaf_isCoherent X (d + 1) T.X₃ L _ cT3 _) cXjW
       (twistedSheafIsoOfIso L ecomp (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0))
   have hdown3 : (@eulerCharacteristic k _ X f _
-        (twistedSheaf ((Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
+        (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward (Dv.subschemeι ≫ i)).obj
             (SheafOfModules.unit Dv.subscheme.ringCatSheaf) : X.Modules) L
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cXjW : ℤ) =
       @eulerCharacteristic k _ Dv.subscheme ((Dv.subschemeι ≫ i) ≫ f) _
         (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cW0 :=
     @eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion k _ Dv.subscheme X
       (Dv.subschemeι ≫ i) f _ _ _ (d + 1) L _ hinvW
@@ -435,15 +437,15 @@ public theorem eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartie
       (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0) cXjW cW0
   have hdrop : (@eulerCharacteristic k _ Dv.subscheme ((Dv.subschemeι ≫ i) ≫ f) _
         (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t))
           (Fin.cons 0 fun t => if t ∈ S then (1 : ℤ) else 0)) cW0 : ℤ) =
       @eulerCharacteristic k _ Dv.subscheme ((Dv.subschemeι ≫ i) ≫ f) _
         (twistedSheaf (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-          (fun t : Fin d => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
+          (fun t : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t.succ))
           (fun t => if t ∈ S then (1 : ℤ) else 0)) cWf :=
     @eulerCharacteristic_eq_of_iso k _ Dv.subscheme ((Dv.subschemeι ≫ i) ≫ f) _ _ _ cW0 cWf
       (@twistedSheafConsZeroIso Dv.subscheme d (SheafOfModules.unit Dv.subscheme.ringCatSheaf)
-        (fun t => (Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t)) hinvW
+        (fun t => (AlgebraicGeometry.Scheme.Modules.pullback (Dv.subschemeι ≫ i)).obj (L t)) hinvW
         fun t => if t ∈ S then 1 else 0)
   rw [hmid, hfirst, hneg, hthird, hdown3, hdrop] at hadd
   omega
@@ -477,23 +479,23 @@ discharged in
 and the attribute sits on
 `AlgebraicGeometry.intersectionNumber_eq_of_isEffectiveCartierDivisor` there. -/
 public theorem intersectionNumber_eq_intersectionNumber_of_isEffectiveCartierDivisor
-    (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+    (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
     (Dv : Z.IdealSheafData) [hDv : IsEffectiveCartierDivisor Dv]
     (hdD : topologicalKrullDim Dv.subscheme ≤ d)
-    (hL : (Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules))
-    (hfin : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hL : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules))
+    (hfin : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m)) :
     intersectionNumber k f i (d + 1) hd L =
       intersectionNumber k f (Dv.subschemeι ≫ i) d hdD fun t : Fin d => L t.succ := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   refine intersectionNumber_eq_of_sub_eulerCharacteristic_eq_of_finiteDimensional k f i
     (Dv.subschemeι ≫ i) d hd hdD L (fun G hG m => ?_) fun S =>
       eulerCharacteristic_twistedSheaf_unit_sub_eq_of_isEffectiveCartierDivisor k f i d L Dv hL
         hfin S
-  have hpush : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G) :=
+  have hpush : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) :=
     @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ hG
   have := hfin _ hpush m
   exact (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f G m).symm.toLinearEquiv
@@ -502,3 +504,4 @@ public theorem intersectionNumber_eq_intersectionNumber_of_isEffectiveCartierDiv
 end AlgebraicGeometry
 
 end
+end Stacks

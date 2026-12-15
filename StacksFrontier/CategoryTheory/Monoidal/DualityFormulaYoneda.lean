@@ -44,6 +44,7 @@ is natural in `F ∈ P_𝒳` and in `M ∈ 𝓜`, so Yoneda's lemma gives a natu
 * [Stacks Project, Tag 0AU2](https://stacks.math.columbia.edu/tag/0AU2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -488,3 +489,4 @@ end Formula
 end CategoryTheory.DualityFormula
 
 end
+end Stacks

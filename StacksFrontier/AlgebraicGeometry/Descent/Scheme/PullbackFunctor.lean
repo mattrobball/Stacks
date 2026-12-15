@@ -34,7 +34,8 @@ back gluing isomorphism is given by `pulledBackDatum_gluing`.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -756,3 +757,4 @@ public noncomputable def pullbackFunctor (F : MorphismOfSchemeFamilies.{u}) :
 end AlgebraicGeometry.MorphismOfSchemeFamilies
 
 add_to_stacks 02VT AlgebraicGeometry.MorphismOfSchemeFamilies.pullbackFunctor
+end Stacks

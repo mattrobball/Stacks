@@ -75,7 +75,7 @@ universe v v' u u' w w'
 
 namespace Stacks.TopDegreeComparison
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -140,7 +140,7 @@ noncomputable def topDegreeIso
 noncomputable def homologyTruncIso (K : DerivedCategory C) (d : ℤ) {K₀ : DerivedCategory C}
     (e : (TStructure.t.truncGE d).obj K ≅ K₀) :
     (homologyFunctor C d).obj K ≅ (homologyFunctor C d).obj K₀ :=
-  (@asIso _ _ _ _ _ (isIso_homologyMap_truncGEπ_app d d le_rfl K)) ≪≫
+  (@asIso _ _ _ _ _ (Root.DerivedCategory.isIso_homologyMap_truncGEπ_app d d le_rfl K)) ≪≫
     (homologyFunctor C d).mapIso e
 
 end Stacks.TopDegreeComparison

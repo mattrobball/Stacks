@@ -257,16 +257,16 @@ theorem singleFunctorCompHomologyFunctorIso_hom_app (M : C) (d : ℤ) :
         (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) d M).hom := by
   have hα : ((SingleFunctors.evaluation C (DerivedCategory C) d).mapIso
       (singleFunctorsPostcompQIso C)).hom.app M = 𝟙 ((singleFunctor C d).obj M) := rfl
-  have hA : (homologyFunctor C d).map
+  have hA : (DerivedCategory.homologyFunctor C d).map
         (((SingleFunctors.evaluation C (DerivedCategory C) d).mapIso
           (singleFunctorsPostcompQIso C)).hom.app M) =
-      𝟙 ((singleFunctor C d ⋙ homologyFunctor C d).obj M) := by
-    rw [hα]; exact (homologyFunctor C d).map_id _
+      𝟙 ((singleFunctor C d ⋙ DerivedCategory.homologyFunctor C d).obj M) := by
+    rw [hα]; exact (DerivedCategory.homologyFunctor C d).map_id _
   have h1 : (singleFunctorCompHomologyFunctorIso C d).hom.app M =
-      (homologyFunctor C d).map
+      (DerivedCategory.homologyFunctor C d).map
           (((SingleFunctors.evaluation C (DerivedCategory C) d).mapIso
             (singleFunctorsPostcompQIso C)).hom.app M) ≫
-        𝟙 ((((CochainComplex.singleFunctors C).functor d ⋙ Q) ⋙ homologyFunctor C d).obj M) ≫
+        𝟙 ((((CochainComplex.singleFunctors C).functor d ⋙ Q) ⋙ DerivedCategory.homologyFunctor C d).obj M) ≫
           ((homologyFunctorFactors C d).hom.app ((CochainComplex.singleFunctor C d).obj M) ≫
             (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) d M).hom) := rfl
   rw [h1, hA]
@@ -290,12 +290,12 @@ This is the master identity of the file: its two instances, at `toSingleTop` and
 `homologyMap_QToSingle_mapToSingleTop`. -/
 theorem homologyMap_QToSingle {X : CochainComplex C ℤ} {M : C} {d : ℤ}
     (u : X ⟶ (HomologicalComplex.single C (ComplexShape.up ℤ) d).obj M) :
-    (homologyFunctor C d).map (QToSingle u) ≫
+    (DerivedCategory.homologyFunctor C d).map (QToSingle u) ≫
         (singleFunctorCompHomologyFunctorIso C d).hom.app M =
       (homologyFunctorFactors C d).hom.app X ≫
         HomologicalComplex.homologyMap u d ≫
         (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) d M).hom := by
-  have hnat : (homologyFunctor C d).map (QToSingle u) ≫
+  have hnat : (DerivedCategory.homologyFunctor C d).map (QToSingle u) ≫
       (homologyFunctorFactors C d).hom.app
         ((CochainComplex.singleFunctor C d).obj M) =
       (homologyFunctorFactors C d).hom.app X ≫ HomologicalComplex.homologyMap u d :=
@@ -312,7 +312,7 @@ representative-level projection reaches the single complex on the cohomology of 
 represents. -/
 theorem homologyMap_QToSingle_comp {X : CochainComplex C ℤ} {M M' : C} {d : ℤ}
     (u : X ⟶ (HomologicalComplex.single C (ComplexShape.up ℤ) d).obj M) (g : M ⟶ M') :
-    (homologyFunctor C d).map
+    (DerivedCategory.homologyFunctor C d).map
           (QToSingle (u ≫ (HomologicalComplex.single C (ComplexShape.up ℤ) d).map g)) ≫
         (singleFunctorCompHomologyFunctorIso C d).hom.app M' =
       (homologyFunctorFactors C d).hom.app X ≫
@@ -327,7 +327,7 @@ theorem homologyMap_QToSingle_comp {X : CochainComplex C ℤ} {M M' : C} {d : �
 with `Hᵈ` of the class of `K`.** -/
 theorem homologyMap_QToSingle_toSingleTop (K : CochainComplex C ℤ) (d : ℤ)
     [K.IsStrictlyLE d] :
-    (homologyFunctor C d).map (QToSingle (toSingleTop K d)) ≫
+    (DerivedCategory.homologyFunctor C d).map (QToSingle (toSingleTop K d)) ≫
         (singleFunctorCompHomologyFunctorIso C d).hom.app (K.homology d) =
       (homologyFunctorFactors C d).hom.app K := by
   rw [homologyMap_QToSingle]
@@ -350,7 +350,7 @@ complex onto its top cohomology, pushed through a right exact functor and read i
 category, *is* the comparison `G(Hᵈ K) ⟶ Hᵈ(G K)` inverted. -/
 theorem homologyMap_QToSingle_mapToSingleTop (G : C ⥤ D) [G.Additive]
     [PreservesFiniteColimits G] (K : CochainComplex C ℤ) (d : ℤ) [K.IsStrictlyLE d] :
-    (homologyFunctor D d).map (QToSingle (mapToSingleTop G K d)) ≫
+    (DerivedCategory.homologyFunctor D d).map (QToSingle (mapToSingleTop G K d)) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app (G.obj (K.homology d)) ≫
         Stacks.MapHomologyCycles.mapHomology G K d =
       (homologyFunctorFactors D d).hom.app

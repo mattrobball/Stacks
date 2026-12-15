@@ -86,14 +86,14 @@ what the counit of an adjunction presented by a hom-set bijection is — is the 
 identity, namely the counit of `f⁻¹ ⊣ f_*`. -/
 theorem moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit_app
     (F : SheafOfModules.{w} (inverseImageRingSheaf f O)) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
         ((inverseImageAdjDirectImageModules f O).counit.app F) =
-      f.adj.counit.app (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) := by
-  change (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
+      f.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) := by
+  change (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
       ((toposModulesHomEquiv f O ((directImageModules f O).obj F) F).symm (𝟙 _)) = _
   rw [moduleSheafFunctor_map_toposModulesHomEquiv_symm]
-  change (f.adj.homEquiv (Sheaf.moduleSheaf O ((directImageModules f O).obj F))
-    (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)).symm (𝟙 _) = _
+  change (f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj F))
+    (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)).symm (𝟙 _) = _
   exact f.adj.homEquiv_symm_id _
 
 /-- **The counit of the Stacks 03D3 adjunction on sheaves of modules is an isomorphism** as soon
@@ -103,11 +103,11 @@ invertible is invertible. -/
 theorem isIso_inverseImageAdjDirectImageModules_counit [IsIso f.adj.counit] :
     IsIso (inverseImageAdjDirectImageModules f O).counit := by
   have : ∀ F, IsIso ((inverseImageAdjDirectImageModules f O).counit.app F) := fun F => by
-    have : IsIso ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
+    have : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
         ((inverseImageAdjDirectImageModules f O).counit.app F)) := by
       rw [moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit_app]
       exact NatIso.isIso_app_of_isIso _ _
-    exact isIso_of_reflects_iso _ (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
+    exact isIso_of_reflects_iso _ (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
   exact NatIso.isIso_of_isIso_app _
 
 /-- **The Stacks 03D3 direct image of sheaves of modules is fully faithful** when the counit
@@ -124,21 +124,21 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The direct image of sheaves of modules along a morphism of ringed topoi whose
 inverse-image structure map is invertible and which presents a subtopos is fully faithful.** It
 is restriction of scalars along the inverse-image structure map followed by the Stacks 03D3
 direct image; the first is an equivalence because that map is invertible, the second is fully
 faithful because the counit `f⁻¹f_* ⟶ id` on sheaves of sets is an isomorphism. -/
-def fullyFaithfulPushforwardModules
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.fullyFaithfulPushforwardModules
     [IsIso f.fSharpInverseImage] [IsIso f.toToposHom.adj.counit] :
     f.pushforwardModules.FullyFaithful :=
   haveI := f.isIso_fSharpInverseImageRing
@@ -153,7 +153,7 @@ def fullyFaithfulPushforwardModules
 /-- **The counit `f^*f_* ⟶ id` of the Stacks 03D7 adjunction on sheaves of modules is an
 isomorphism** when the inverse-image structure map is invertible and `f` presents a subtopos: the
 right adjoint `f_*` is then fully faithful. -/
-theorem isIso_pullbackAdjPushforwardModules_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_pullbackAdjPushforwardModules_counit
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [IsIso f.fSharpInverseImage] [IsIso f.toToposHom.adj.counit] :
     IsIso f.pullbackAdjPushforwardModules.counit :=
@@ -169,7 +169,7 @@ In the adjoint triple `f_! ⊣ f^* ⊣ f_*` the unit of the left-hand adjunction
 exactly when the counit of the right-hand one is, and the latter is
 `AlgebraicGeometry.RingedToposHom.isIso_pullbackAdjPushforwardModules_counit`. No model of `f_!`
 and no identification of `f^*` with `f⁻¹` enters. -/
-theorem isIso_lowerShriekAdjPullbackModules_unit
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_lowerShriekAdjPullbackModules_unit
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [(f.toModulesHom.pullbackModules).IsRightAdjoint]
     [IsIso f.fSharpInverseImage] [IsIso f.toToposHom.adj.counit] :

@@ -55,6 +55,7 @@ argument that `DifferentialGradedModule.connectingHom` uses internally.
 * [Stacks Project, Tag 09LH](https://stacks.math.columbia.edu/tag/09LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -285,3 +286,4 @@ end
 end DifferentialGradedModule
 
 end
+end Stacks

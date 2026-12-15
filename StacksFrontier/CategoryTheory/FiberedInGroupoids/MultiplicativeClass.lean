@@ -48,6 +48,7 @@ identities and is stable under composition — so that it does cut out a subcate
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MorphismProperty
 
 
@@ -102,3 +103,4 @@ theorem stronglyCartesianOver_isMultiplicative
     ⟨stronglyCartesianOver_comp p⟩
   ⟨⟩
 
+end Stacks

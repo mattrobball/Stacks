@@ -94,9 +94,9 @@ theorem IsStableContraction.baseChange {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec
       rw [Category.assoc, ← Scheme.Hom.comp_appTop, h.comp_eq]
       infer_instance
     exact IsIso.of_isIso_comp_right _ c.appTop
-  have : IsProper fYK := isProper_of_isPullback_specMapAlgebraMap k K pY fYK gY hYsq
+  have : IsProper fYK := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K pY fYK gY hYsq
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fYK.appTop) :=
-    isIso_globalSections_baseChange k K pY fYK gY hYsq
+    AlgebraicGeometry.isIso_globalSections_baseChange k K pY fYK gY hYsq
   obtain ⟨hYKdim, hYKnodal⟩ :=
     Stacks.Curves.topologicalKrullDim_eq_one_and_hasAtWorstNodalSingularities_baseChange K gY
       h.topologicalKrullDim_eq h.hasAtWorstNodalSingularities
@@ -106,7 +106,7 @@ theorem IsStableContraction.baseChange {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec
       topologicalKrullDim_eq := hYKdim
       hasAtWorstNodalSingularities := hYKnodal
       isIso_unitToPushforwardObjUnit :=
-        c.isIso_unitToPushforwardObjUnit_of_isPullback hcsq h.isIso_unitToPushforwardObjUnit
+        (AlgebraicGeometry.Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isPullback c hcsq h.isIso_unitToPushforwardObjUnit)
       isZero_rightDerived_one :=
         AlgebraicGeometry.FlatBaseChangeDerived.isZero_rightDerived_pushforward_unit_of_isPullback
           hcsq 1 h.isZero_rightDerived_one
@@ -128,15 +128,15 @@ of [Stacks, Tag 0E7Q], under which such a morphism is unique up to unique isomor
 theorem existsUnique_iso_baseChange_of_isStableContraction {f : X ⟶ Spec (.of k)}
     {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X = 1)
-    (hgenus : 2 ≤ genus f)
+    (hgenus : 2 ≤ AlgebraicGeometry.genus f)
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X)
     (h : IsStableContraction f gY c) (K : Type u) [Field K] [Algebra k K] {Z : Scheme.{u}}
     {gZ : Z ⟶ Spec (.of K)}
-    {d : pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z}
+    {d : Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z}
     (hd : IsStableContraction (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
       gZ d) :
-    ∃! e : pullback gY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≅ Z,
+    ∃! e : Limits.pullback gY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≅ Z,
       pullback.map f (Spec.map (CommRingCat.ofHom (algebraMap k K))) gY
           (Spec.map (CommRingCat.ofHom (algebraMap k K))) c (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, h.comp_eq]) (by simp) ≫ e.hom = d := by
@@ -144,14 +144,14 @@ theorem existsUnique_iso_baseChange_of_isStableContraction {f : X ⟶ Spec (.of 
   have hXsq : IsPullback (pullback.fst f gK) (pullback.snd f gK) f gK :=
     IsPullback.of_hasPullback f gK
   have : IsProper (pullback.snd f gK) :=
-    isProper_of_isPullback_specMapAlgebraMap k K _ _ f hXsq
+    AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K _ _ f hXsq
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd f gK).appTop) :=
-    isIso_globalSections_baseChange k K _ _ f hXsq
+    AlgebraicGeometry.isIso_globalSections_baseChange k K _ _ f hXsq
   obtain ⟨hXKdim, hXKnodal⟩ :=
     Stacks.Curves.topologicalKrullDim_eq_one_and_hasAtWorstNodalSingularities_baseChange K f hdim
       hnodal
   exact existsUnique_iso_of_isStableContraction (pullback.snd f gK) hXKdim
-    ((genus_baseChange k K _ _ f hXsq).symm ▸ hgenus) hXKnodal (h.baseChange K) hd
+    ((AlgebraicGeometry.genus_baseChange k K _ _ f hXsq).symm ▸ hgenus) hXKnodal (h.baseChange K) hd
 
 end Stacks.Curves.StableModel
 

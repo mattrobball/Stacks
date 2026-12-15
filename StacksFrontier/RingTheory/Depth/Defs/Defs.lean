@@ -37,6 +37,7 @@ sequence is `M`-regular exactly when `M ≠ 0`. For a local ring `(R, 𝔪)` the
 depth, regular sequence, ideal
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Classical in
@@ -149,3 +150,4 @@ theorem Module.le_depthSup {R : Type*} [CommRing R] {I : Ideal R} {M : Type*}
   le_sSup ⟨rs, rfl, hmem, hreg⟩
 
 end
+end Stacks

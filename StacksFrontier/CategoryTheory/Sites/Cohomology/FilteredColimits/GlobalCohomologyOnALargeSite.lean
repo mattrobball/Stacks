@@ -302,7 +302,7 @@ lemma exists_coveringSet_of_sheafEquivalence
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
     (h_equalizer : ∀ {K K' : Sheaf J (Type max u₁ v)} (a b : K ⟶ K'), K ∈ S → K' ∈ S →
       ∃ K'' ∈ S, ∃ f : K'' ⟶ equalizer a b, Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K) :
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K) :
     ∃ S₀ : Set (Sheaf J₀ (Type max u₁ v)),
       (∃ K ∈ S₀, Sheaf.IsLocallySurjective (terminal.from K)) ∧
       (∀ {G K : Sheaf J₀ (Type max u₁ v)} (f : G ⟶ K), K ∈ S₀ →
@@ -312,7 +312,7 @@ lemma exists_coveringSet_of_sheafEquivalence
         ∃ K'' ∈ S₀, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f) ∧
       (∀ {K K' : Sheaf J₀ (Type max u₁ v)} (a b : K ⟶ K'), K ∈ S₀ → K' ∈ S₀ →
         ∃ K'' ∈ S₀, ∃ f : K'' ⟶ equalizer a b, Sheaf.IsLocallySurjective f) ∧
-      (∀ K ∈ S₀, Sheaf.IsQuasiCompact K) := by
+      (∀ K ∈ S₀, CategoryTheory.Sheaf.IsQuasiCompact K) := by
   classical
   have hepi : ∀ {X Y : Sheaf J (Type max u₁ v)} (f : X ⟶ Y),
       Sheaf.IsLocallySurjective f ↔ Epi f := fun f => Sheaf.isLocallySurjective_iff_epi f
@@ -408,7 +408,7 @@ attribute [local instance] essentiallySmall_join
 /-- Presheaves of abelian groups with sections at the join of the two universes of the site admit
 a left exact sheafification, the site being essentially small at that universe. -/
 theorem hasSheafify_ab_join : HasSheafify J Ab.{max u₁ v} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u₁ v, v, u₁} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u₁ v, v, u₁} J
 
 attribute [local instance] hasSheafify_ab_join
 
@@ -453,7 +453,7 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_coveringSet
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
     (h_equalizer : ∀ {K K' : Sheaf J (Type max u₁ v)} (a b : K ⟶ K'), K ∈ S → K' ∈ S →
       ∃ K'' ∈ S, ∃ f : K'' ⟶ equalizer a b, Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     (p : ℕ) {I : Type max u₁ v} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf J (Ab.{max u₁ v})) :
     IsIso (colimit.post F ((Sheaf.Γ J (Ab.{max u₁ v})).rightDerived p)) := by

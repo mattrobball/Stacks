@@ -60,13 +60,15 @@ then Tag `055J` on the resulting connected family. None of that is done here.
 * [Stacks Project, Tag 057K](https://stacks.math.columbia.edu/tag/057K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Stability of the locus `X⁰` of **Stacks Project, Situation 055L** under generalization, for
 a flat morphism of finite presentation with geometrically reduced fibres: if a point lies in the
@@ -75,7 +77,7 @@ specializing to it. This is the one input of Tag `055R` that the conclusion of T
 not supply; in the Stacks Project it is proved along the way to Tag `055Q`. -/
 abbrev LocusStableUnderGeneralization : Prop :=
   ∀ (D : ConnectedAlongSection.{u}), FinitePresentation D.f →
-    ∀ [Flat D.f] [GeometricallyReduced D.f] (x : D.X), x ∈ D.locus →
+    ∀ [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.GeometricallyReduced D.f] (x : D.X), x ∈ D.locus →
       ∀ x' : D.X, x' ⤳ x → x' ∈ D.locus
 
 /-- **Stacks Project, Tag 055P**, granted Tag 0559, in the shape `AlgebraicGeometry.Statement055P`
@@ -92,9 +94,9 @@ theorem statement055R_of_geometricallyIrreducibleAfterShrinking
     (H : GeometricallyIrreducibleAfterShrinking.{u})
     (hgen : LocusStableUnderGeneralization.{u}) : Statement055R.{u} := by
   intro D hfp _ _
-  let : LocallyOfFinitePresentation D.f := hfp.locallyOfFinitePresentation
-  let : QuasiCompact D.f := hfp.quasiCompact
-  let : QuasiSeparated D.f := hfp.quasiSeparated
+  let : AlgebraicGeometry.LocallyOfFinitePresentation D.f := hfp.locallyOfFinitePresentation
+  let : AlgebraicGeometry.QuasiCompact D.f := hfp.quasiCompact
+  let : AlgebraicGeometry.QuasiSeparated D.f := hfp.quasiSeparated
   exact ConnectedAlongSection.isOpen_locus_of_geometricallyIrreducible H D (hgen D hfp)
 
 /-- **Stacks Project, Tag 057I**, granted Tag 0559 and stability of the locus under
@@ -133,3 +135,4 @@ theorem statement057K_of_geometricallyIrreducibleAfterShrinking
 end AlgebraicGeometry
 
 end
+end Stacks

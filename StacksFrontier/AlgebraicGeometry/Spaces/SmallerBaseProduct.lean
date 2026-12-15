@@ -40,27 +40,29 @@ side, and the fibre-product argument uses nothing else.
 * [Stacks Project, Tag 04SH](https://stacks.math.columbia.edu/tag/04SH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04SH.** The restriction of a presheaf `F'` on the big fppf site of `S'` to the big
 fppf site of `S` along `f : S ⟶ S'` is an algebraic space over `S` exactly when the product of
 `F'` with the representable presheaf of the object `S →f S'` is an algebraic space over `S'`. -/
 @[stacks 04SH]
 theorem isAlgebraicSpace_restrict_iff_product
-    (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (f : B.obj hS ⟶ B.obj hS') (F' : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) :
-    IsAlgebraicSpace B S hS ((OverShriek.relocalizeRestrict f).obj F') ↔
+    IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F') ↔
       IsAlgebraicSpace B S' hS' (yoneda.obj (Over.mk f) ⨯ F') := by
   constructor
   · intro h
     exact isAlgebraicSpace_of_iso B S' hS'
-      (OverShriek.relocalizeRestrictIsoProduct f F').symm
+      (CategoryTheory.OverShriek.relocalizeRestrictIsoProduct f F').symm
       (isAlgebraicSpace_viewOver B S S' hS hS' f _ h)
   · intro hP
     classical
@@ -144,3 +146,4 @@ theorem isAlgebraicSpace_restrict_iff_product
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,10 +46,11 @@ on `T`.
 * [Stacks Project, Tag 0859](https://stacks.math.columbia.edu/tag/0859)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
-open CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
+open _root_.CategoryTheory.Limits
 
 universe u
 
@@ -165,7 +166,7 @@ private def pushforwardSpacesSectionsIso
     letI := comparisonFunctor_isContinuous B S hS Y
     letI := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
     ((smallEtaleRingedToposHom B S hS f).pushforwardModules) ⋙
-      Sheaf.moduleSheafFunctor
+      CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS Y.obj Y.property).O)) ≅
     spacesModuleSections B S hS X ⋙
@@ -193,7 +194,7 @@ private def pushforwardSpacesSectionsIso
   let b := (spacesBaseChange B S hS f).functor.sheafPushforwardContinuous (Type u)
     (SpacesEtale.topology B S hS Y)
     (SpacesEtale.topology B S hS X)
-  let i : H ⋙ RX ≅ Sheaf.moduleSheafFunctor
+  let i : H ⋙ RX ≅ CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)) :=
     Functor.isoWhiskerRight (spacesModuleSectionsIso B S hS X) FX
   exact (smallEtaleRingedToposHom B S hS f).pushforwardModulesUnderlyingIso ≪≫
@@ -1060,3 +1061,4 @@ theorem pushforward_supportedSectionsSubmodule_range_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

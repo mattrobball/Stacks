@@ -41,21 +41,23 @@ quasi-coherent, `M` is of finite type if and only if `f_*M` is.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 section Pushforward
@@ -124,8 +126,8 @@ theorem isScalarTower_baseChangeChartAlgebraComp_left {A Z : SmallEtale B S hS Y
 in the `AlgebraicGeometry.Space.chartRing` spelling of the sections of the structure sheaf. -/
 theorem algebra_isPushout_chartRing_smallBaseChange (haff : IsAffineHom B S hS f.hom)
     {A Z : SmallEtale B S hS Y.obj}
-    (hA : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
     (k : Z ⟶ A) :
     letI := baseChangeChartAlgebra B S hS f hf A
     letI := chartAlgebra (hF := Y.property) k
@@ -174,8 +176,8 @@ comparison of the sections of the direct image of `M` over a morphism `k : Z ⟶
 theorem bijective_sectionsBaseChange_smallBaseChangeModulePushforward
     (haff : IsAffineHom B S hS f.hom) (hM : IsCartesianOnAffineCharts M)
     {A Z : SmallEtale B S hS Y.obj}
-    (hA : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
     (k : Z ⟶ A) :
     letI := chartAlgebra (hF := Y.property) k
     Function.Bijective
@@ -244,19 +246,19 @@ theorem coversTop_smallBaseChange_obj :
     (smallEtaleRingedSite B S hS X.obj X.property).J.CoversTop
       (fun A : SmallEtale B S hS Y.obj => (smallBaseChange B S hS f hf).obj A) := by
   obtain ⟨V, hV⟩ := exists_isSurjective_chart B S hS Y
-  exact (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property
+  exact (CategoryTheory.GrothendieckTopology.CoversTop.of_exists_hom (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property
     ((smallBaseChange B S hS f hf).obj V)
-    (isSurjective_smallBaseChange_obj_hom B S hS f hf V hV)).of_exists_hom
+    (isSurjective_smallBaseChange_obj_hom B S hS f hf V hV)))
     fun _ => ⟨V, ⟨𝟙 _⟩⟩
 
 /-- The base changes of the affine étale charts of `Y` cover `X`. -/
 theorem coversTop_smallBaseChange_affineCharts :
     (smallEtaleRingedSite B S hS X.obj X.property).J.CoversTop
-      (fun A : {A : SmallEtale B S hS Y.obj // IsAffine (chartScheme A)} =>
+      (fun A : {A : SmallEtale B S hS Y.obj // AlgebraicGeometry.IsAffine (chartScheme A)} =>
         (smallBaseChange B S hS f hf).obj A.val) :=
-  GrothendieckTopology.coversTop_obj_subtype (smallBaseChange B S hS f hf)
+  CategoryTheory.GrothendieckTopology.coversTop_obj_subtype (smallBaseChange B S hS f hf)
     (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)
-    (coversTop_smallBaseChange_obj B S hS f hf) (fun A => IsAffine (chartScheme A)) fun U => by
+    (coversTop_smallBaseChange_obj B S hS f hf) (fun A => AlgebraicGeometry.IsAffine (chartScheme A)) fun U => by
       obtain ⟨I, V, ι, hVaff, hcov, -⟩ := SmallEtale.exists_affine_etale_ofArrows B S hS Y.obj U
       refine ⟨Presieve.ofArrows V ι, hcov, ?_⟩
       rintro W g ⟨j⟩
@@ -267,7 +269,7 @@ theorem coversTop_smallBaseChange_affineCharts :
 /-- **The sections of the direct image along a finite morphism over an affine chart of `Y` form
 a finite module** when the sections of the module over the base-changed chart do. -/
 theorem moduleFinite_sections_smallBaseChangeModulePushforward (hfin : IsFinite B S hS f.hom)
-    (A : SmallEtale B S hS Y.obj) (hA : IsAffine (chartScheme A))
+    (A : SmallEtale B S hS Y.obj) (hA : AlgebraicGeometry.IsAffine (chartScheme A))
     (hMA : Module.Finite (chartRing B S hS X.obj X.property ((smallBaseChange B S hS f hf).obj A))
       (M.val.obj (op ((smallBaseChange B S hS f hf).obj A)))) :
     Module.Finite (chartRing B S hS Y.obj Y.property A)
@@ -306,7 +308,7 @@ of finite type if and only if its direct image `f_*F` is. -/
 @[stacks 060Z]
 theorem isFiniteType_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) :
     F.IsFiniteType ↔
       ((smallBaseChangeModulePushforward B S hS f
         (relativelyRepresentable_hom_of_isFinite B S hS f hf)).obj F).IsFiniteType := by
@@ -329,7 +331,7 @@ theorem isFiniteType_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite
   · intro h
     refine SheafOfModules.isFiniteType_of_presheaf_isFiniteType F
       (isFiniteType_of_coversTop_affine_moduleFinite B S hS X.obj X.property F hFcart
-        (fun A : {A : SmallEtale B S hS Y.obj // IsAffine (chartScheme A)} =>
+        (fun A : {A : SmallEtale B S hS Y.obj // AlgebraicGeometry.IsAffine (chartScheme A)} =>
           (smallBaseChange B S hS f hrep).obj A.val)
         (fun A => isAffine_smallBaseChange_obj B S hS f hrep hf.isAffineHom A.val A.property)
         (coversTop_smallBaseChange_affineCharts B S hS f hrep) fun A => ?_)
@@ -341,3 +343,4 @@ theorem isFiniteType_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

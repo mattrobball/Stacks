@@ -108,13 +108,15 @@ coefficient families of this file; the principal divisor of Stacks 0ENP is in
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,7 +124,7 @@ attribute [local instance] pointTopology
 
 section Bridge
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 
@@ -149,7 +151,7 @@ theorem PrimeDivisor.codimension_integralClosedSubspaceSupport
       (Z.toIntegralClosedSubspace B S hS)) = 1 := by
   obtain ⟨ξ, hgen, hcod⟩ := Z.codimension_one
   have he : integralClosedSubspaceSupport B S hS hX (Z.toIntegralClosedSubspace B S hS) =
-      IrreducibleCloseds.closureSingleton ξ := IrreducibleCloseds.ext hgen.symm
+      TopologicalSpace.IrreducibleCloseds.closureSingleton ξ := IrreducibleCloseds.ext hgen.symm
   rw [he]
   exact hcod
 
@@ -163,7 +165,7 @@ def IntegralClosedSubspace.toPrimeDivisor (hX : IsAlgebraicSpace B S hS X)
     ⟨pointsMap B S hS Z.subspace.toFunctor Z.subspace.ι (Z.genericPoint B S hS),
       isGenericPoint_pointsMap_genericPoint B S hS hX Z, by
         have he : integralClosedSubspaceSupport B S hS hX Z =
-            IrreducibleCloseds.closureSingleton
+            TopologicalSpace.IrreducibleCloseds.closureSingleton
               (pointsMap B S hS Z.subspace.toFunctor Z.subspace.ι (Z.genericPoint B S hS)) :=
           IrreducibleCloseds.ext (isGenericPoint_pointsMap_genericPoint B S hS hX Z).symm
         rw [← he]
@@ -316,7 +318,7 @@ theorem divisorCycleCoefficients_mem_cyclesOfDimension
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     divisorCycleCoefficients D sX hX hdec L s ratio ∈ cyclesOfDimension D sX (n - 1) := by
@@ -340,7 +342,7 @@ def divisorCycleOfSection (s : MeromorphicSection.{u, z} D.site D.base D.base_me
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     CycleGroup D sX (n - 1) :=
@@ -357,7 +359,7 @@ theorem divisorCycleOfSection_coe
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     (divisorCycleOfSection D sX hX hdec L s ratio hfin hint d hd hn).val =
@@ -370,7 +372,7 @@ from a nonempty open subset of `|X|` containing the generic point of no prime di
 which `s` has nonzero order — the open subspace over which `s` generates `ℒ`. -/
 def divisorCycleOfSectionOfGenerating
     (hN : HasEtaleLocalProperty D.site D.base D.base_mem X
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (s : MeromorphicSection.{u, z} D.site D.base D.base_mem X hX.1 L)
     (ratio : LocalRatioFamily.{u, z} D.site D.base D.base_mem hX.1 hdec L)
     (U : Set (points D.site D.base D.base_mem X)) (hUopen : IsOpen U) (hUne : U.Nonempty)
@@ -378,7 +380,7 @@ def divisorCycleOfSectionOfGenerating
       divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W ≠ 0 →
         W.genericPoint D.site D.base D.base_mem X ∈ Uᶜ)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     CycleGroup D sX (n - 1) :=
@@ -457,7 +459,7 @@ def firstChernClassCapFundamental
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x)
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) : CH :=
   chow.cls (divisorCycleOfSection D sX hX hdec L s ratio hfin hint d hd hn)
@@ -482,7 +484,7 @@ theorem firstChernClassCapFundamental_eq
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s' ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x)
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (emb : ∀ W : PrimeDivisor D.site D.base D.base_mem X,
@@ -524,3 +526,4 @@ end DivisorCycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

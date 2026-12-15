@@ -42,6 +42,7 @@ rather than instances, for use at a chosen instantiation of `O`. They fix
 `PreservesLimitsOfSize.{0, 0}` where the instances fix `.{u, u}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits
@@ -49,6 +50,7 @@ open CategoryTheory TopologicalSpace Opposite Limits
 universe u w
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}} (U : Opens X)
 variable {C : Type w} [Category.{u} C] [HasColimits C]
@@ -57,8 +59,8 @@ variable {C : Type w} [Category.{u} C] [HasColimits C]
 stalk at a point `u` of `U` is a monomorphism on the stalk at `j u`. -/
 lemma mono_stalkFunctor_map_of_mono_whiskerLeft (P Q : TopCat.Presheaf C X) (φ : P ⟶ Q)
     (u : (Opens.toTopCat X).obj U)
-    (h : Mono ((stalkFunctor C u).map (Functor.whiskerLeft (imF U).op φ))) :
-    Mono ((stalkFunctor C (U.inclusion' u)).map φ) :=
+    (h : Mono ((_root_.TopCat.Presheaf.stalkFunctor C u).map (Functor.whiskerLeft (imF U).op φ))) :
+    Mono ((_root_.TopCat.Presheaf.stalkFunctor C (U.inclusion' u)).map φ) :=
   ((MorphismProperty.monomorphisms C).arrow_mk_iso_iff
     (Arrow.isoMk (stalkRestrictIso U P u) (stalkRestrictIso U Q u)
       (stalkRestrictIso_naturality U P Q φ u).symm)).mp h
@@ -66,6 +68,7 @@ lemma mono_stalkFunctor_map_of_mono_whiskerLeft (P Q : TopCat.Presheaf C X) (φ 
 end TopCat.Presheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- A monomorphism of sheaves of modules over a sheaf of rings on a topological space is a
 monomorphism on every stalk of the underlying sheaves of abelian groups. -/
@@ -210,3 +213,4 @@ lemma shortExact_map_jShriek (S : ShortComplex (SheafOfModules.{u} (resRing U O)
 end ExtensionByZeroModules
 
 end
+end Stacks

@@ -36,11 +36,13 @@ change the underlying simplicial set: `X_n` and `Additive X_n` are identified by
 
 @[expose] public section
 
-open CategoryTheory HomotopicalAlgebra Limits SSet SSet.modelCategoryQuillen
+namespace Stacks
+open _root_.CategoryTheory HomotopicalAlgebra Limits _root_.SSet _root_.SSet.modelCategoryQuillen
 
 universe u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- The underlying simplicial set of a simplicial group, written additively, is a Kan complex:
 the morphism to the constant simplicial group `0` is termwise surjective, hence a Kan fibration
@@ -69,3 +71,4 @@ theorem kanComplex_forget (X : SimplicialObject GrpCat.{u}) :
   exact isFibrant_of_fibration e.hom
 
 end CategoryTheory.SimplicialObject
+end Stacks

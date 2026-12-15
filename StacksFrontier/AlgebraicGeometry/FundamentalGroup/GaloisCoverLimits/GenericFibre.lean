@@ -29,13 +29,15 @@ cover of the fibre of `p` together with a rational point over a section. This is
 * [Stacks Project, Tag 0EZJ](https://stacks.math.columbia.edu/tag/0EZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GaloisCoverLimits
 
@@ -43,40 +45,40 @@ namespace GaloisCoverLimits
 
 section Fibres
 
-variable {J : Type u} [Category.{u} J] {A B : J ⥤ Scheme.{u}} (φ : A ⟶ B) (cB : Cone B)
+variable {J : Type u} [Category.{u} J] {A B : J ⥤ AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B) (cB : Cone B)
   (s : cB.pt)
 
 /-- If the transition morphisms of `A` and `B` are affine, so are the transition morphisms of
 the diagram of fibres at the images of `s`. -/
-instance [∀ {i j : J} (g : i ⟶ j), IsAffineHom (A.map g)]
-    [∀ {i j : J} (g : i ⟶ j), IsAffineHom (B.map g)] {i j : J} (g : i ⟶ j) :
-    IsAffineHom ((ptFiberDiagram φ cB s).map g) := by
-  have : IsAffineHom (Spec.map (ptResidueTransition B cB s g)) := inferInstance
+instance [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (A.map g)]
+    [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (B.map g)] {i j : J} (g : i ⟶ j) :
+    AlgebraicGeometry.IsAffineHom ((ptFiberDiagram φ cB s).map g) := by
+  have : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g)) := inferInstance
   exact Stacks.AlgebraicGeometry.Fibres.isAffineHom_pullback_map (φ.app i) _ (φ.app j) _ (A.map g)
-    (Spec.map (ptResidueTransition B cB s g)) (B.map g) (φ.naturality g).symm
+    (AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g)) (B.map g) (φ.naturality g).symm
     ((ptResidueSpecι B cB s).naturality g).symm
 
 /-- If `φ j` is quasi-compact, the fibre of `φ j` at the image of `s` is quasi-compact. -/
-instance [∀ j, QuasiCompact (φ.app j)] (j : J) : CompactSpace ((ptFiberDiagram φ cB s).obj j) :=
-  inferInstanceAs (CompactSpace (pullback (φ.app j)
-    ((B.obj j).fromSpecResidueField (cB.π.app j s)) : Scheme.{u}))
+instance [∀ j, AlgebraicGeometry.QuasiCompact (φ.app j)] (j : J) : CompactSpace ((ptFiberDiagram φ cB s).obj j) :=
+  inferInstanceAs (CompactSpace (Limits.pullback (φ.app j)
+    ((B.obj j).fromSpecResidueField (cB.π.app j s)) : AlgebraicGeometry.Scheme.{u}))
 
 /-- If `φ j` is quasi-separated, the fibre of `φ j` at the image of `s` is quasi-separated. -/
-instance [∀ j, QuasiSeparated (φ.app j)] (j : J) :
+instance [∀ j, AlgebraicGeometry.QuasiSeparated (φ.app j)] (j : J) :
     QuasiSeparatedSpace ((ptFiberDiagram φ cB s).obj j) :=
-  have : QuasiSeparatedSpace (pullback (φ.app j)
-      ((B.obj j).fromSpecResidueField (cB.π.app j s)) : Scheme.{u}) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd (φ.app j)
+  have : QuasiSeparatedSpace (Limits.pullback (φ.app j)
+      ((B.obj j).fromSpecResidueField (cB.π.app j s)) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd (φ.app j)
       ((B.obj j).fromSpecResidueField (cB.π.app j s)))
-  inferInstanceAs (QuasiSeparatedSpace (pullback (φ.app j)
-    ((B.obj j).fromSpecResidueField (cB.π.app j s)) : Scheme.{u}))
+  inferInstanceAs (QuasiSeparatedSpace (Limits.pullback (φ.app j)
+    ((B.obj j).fromSpecResidueField (cB.π.app j s)) : AlgebraicGeometry.Scheme.{u}))
 
 variable (cA : Cone A) (p : cA.pt ⟶ cB.pt) (hp : ∀ j, cA.π.app j ≫ φ.app j = p ≫ cB.π.app j)
 
 /-- If a map into a pullback has cartesian outer rectangle with its first projection, it is a
 pullback square with the second projection. -/
-private theorem isPullback_snd_of_comp_fst {P Q R S T : Scheme.{u}} {f : R ⟶ T} {g : S ⟶ T}
-    (m : P ⟶ pullback f g) (u : P ⟶ Q) (v : Q ⟶ S)
+private theorem isPullback_snd_of_comp_fst {P Q R S T : AlgebraicGeometry.Scheme.{u}} {f : R ⟶ T} {g : S ⟶ T}
+    (m : P ⟶ Limits.pullback f g) (u : P ⟶ Q) (v : Q ⟶ S)
     (h : IsPullback (m ≫ pullback.fst f g) u f (v ≫ g)) (hm : m ≫ pullback.snd f g = u ≫ v) :
     IsPullback m u (pullback.snd f g) v :=
   h.of_right hm (IsPullback.of_hasPullback f g)
@@ -95,14 +97,14 @@ theorem ptFiberConeMap_isPullback (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.a
 /-- If the squares of the limit cones are cartesian, the projection from the fibre of `p` at `s`
 to the fibre of a stage is flat. -/
 theorem flat_fiberConeMap (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.app j) (cB.π.app j))
-    (j : J) : Flat (ptFiberConeMap φ cB s cA p hp j) :=
+    (j : J) : AlgebraicGeometry.Flat (ptFiberConeMap φ cB s cA p hp j) :=
   MorphismProperty.of_isPullback (ptFiberConeMap_isPullback φ cB s cA p hp hsq j).flip
     inferInstance
 
 /-- If the squares of the limit cones are cartesian, the projection from the fibre of `p` at `s`
 to the fibre of a stage is surjective. -/
 theorem surjective_fiberConeMap (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.app j) (cB.π.app j))
-    (j : J) : Surjective (ptFiberConeMap φ cB s cA p hp j) :=
+    (j : J) : AlgebraicGeometry.Surjective (ptFiberConeMap φ cB s cA p hp j) :=
   MorphismProperty.of_isPullback (ptFiberConeMap_isPullback φ cB s cA p hp hsq j).flip
     inferInstance
 
@@ -110,7 +112,7 @@ theorem surjective_fiberConeMap (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.app
 to the fibre of a stage is quasi-compact. -/
 theorem quasiCompact_fiberConeMap
     (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.app j) (cB.π.app j)) (j : J) :
-    QuasiCompact (ptFiberConeMap φ cB s cA p hp j) :=
+    AlgebraicGeometry.QuasiCompact (ptFiberConeMap φ cB s cA p hp j) :=
   MorphismProperty.of_isPullback (ptFiberConeMap_isPullback φ cB s cA p hp hsq j).flip
     inferInstance
 
@@ -155,8 +157,8 @@ theorem fiberSec_naturality (hnat : ∀ {i j : J} (g : i ⟶ j), B.map g ≫ σA
 
 /-- The rational point of the fibre of the limit given by a section. -/
 def limSec (σ : cB.pt ⟶ cA.pt) (hσ : σ ≫ p = 𝟙 _) :
-    Spec (cB.pt.residueField s) ⟶ pullback p (cB.pt.fromSpecResidueField s) :=
-  pullback.lift (cB.pt.fromSpecResidueField s ≫ σ) (𝟙 (Spec (cB.pt.residueField s))) (by
+    AlgebraicGeometry.Spec (cB.pt.residueField s) ⟶ Limits.pullback p (cB.pt.fromSpecResidueField s) :=
+  pullback.lift (cB.pt.fromSpecResidueField s ≫ σ) (𝟙 (AlgebraicGeometry.Spec (cB.pt.residueField s))) (by
     simp [hσ])
 
 /-- The rational point of the fibre of the limit maps to the rational points of the fibres of
@@ -179,10 +181,10 @@ end Fibres
 /-- A morphism from the limit to a scheme locally of finite presentation over a stage, lying
 over a given morphism from the stage, comes from a later stage. -/
 theorem exists_point_at_stage {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    (i : I) {V X : Scheme.{u}} (f : V ⟶ X) [LocallyOfFinitePresentation f]
+    (i : I) {V X : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ X) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (σ : D.obj i ⟶ X) (z : c.pt ⟶ V) (hz : z ≫ f = c.π.app i ≫ σ) :
     ∃ (j : I) (e : j ⟶ i) (w : D.obj j ⟶ V), w ≫ f = D.map e ≫ σ := by
   let z' := pullback.lift z (c.π.app i) hz
@@ -193,7 +195,7 @@ theorem exists_point_at_stage {I : Type u} [Category.{u} I] [IsCofiltered I]
 
 /-- A morphism of Galois covers into `V`, equivariant for the actions, lifts equivariantly into
 the base change of `V`. -/
-private theorem action_comp_lift_baseChange {W S T : Scheme.{u}} {G : Type v} [Group G]
+private theorem action_comp_lift_baseChange {W S T : AlgebraicGeometry.Scheme.{u}} {G : Type v} [Group G]
     [Finite G] (q : T ⟶ S) (V : FiniteEtaleGaloisCover S G)
     (hconn : ConnectedSpace ((finiteEtaleBaseChange q).obj V.obj).left)
     (Z : FiniteEtaleGaloisCover W G) (P : Z.obj.left ⟶ V.obj.left) (r : W ⟶ T)
@@ -217,7 +219,7 @@ private theorem action_comp_lift_baseChange {W S T : Scheme.{u}} {G : Type v} [G
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hZ)))).trans
         ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) hV).trans hL₂)).symm
 
-variable {J : Type u} [Category.{u} J] [IsCofiltered J] {A B : J ⥤ Scheme.{u}} (φ : A ⟶ B)
+variable {J : Type u} [Category.{u} J] [IsCofiltered J] {A B : J ⥤ AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B)
   (cB : Cone B) (s : cB.pt) (cA : Cone A) (p : cA.pt ⟶ cB.pt)
   (hp : ∀ j, cA.π.app j ≫ φ.app j = p ≫ cB.π.app j)
 
@@ -228,17 +230,17 @@ finite étale Galois cover of the fibre of `p` at `s` with a rational point over
 by `σ` is, equivariantly, the base change of a finite étale Galois cover of the fibre of a stage
 with a rational point over the point given by `σA`. -/
 theorem exists_pointed_galoisCover_model (hA : IsLimit cA) (hB : IsLimit cB)
-    [∀ {i j : J} (g : i ⟶ j), IsAffineHom (A.map g)]
-    [∀ {i j : J} (g : i ⟶ j), IsAffineHom (B.map g)]
-    [∀ j, QuasiCompact (φ.app j)] [∀ j, QuasiSeparated (φ.app j)]
+    [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (A.map g)]
+    [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (B.map g)]
+    [∀ j, AlgebraicGeometry.QuasiCompact (φ.app j)] [∀ j, AlgebraicGeometry.QuasiSeparated (φ.app j)]
     (hsq : ∀ j, IsPullback (cA.π.app j) p (φ.app j) (cB.π.app j))
     (σA : ∀ j, B.obj j ⟶ A.obj j) (hσA : ∀ j, σA j ≫ φ.app j = 𝟙 _)
     (hnat : ∀ {i j : J} (g : i ⟶ j), B.map g ≫ σA j = σA i ≫ A.map g)
     (σ : cB.pt ⟶ cA.pt) (hσ : σ ≫ p = 𝟙 _)
     (hlim : ∀ j, σ ≫ cA.π.app j = cB.π.app j ≫ σA j)
     {G : Type v} [Group G] [Finite G]
-    (Z : FiniteEtaleGaloisCover (pullback p (cB.pt.fromSpecResidueField s)) G)
-    (z : Spec (cB.pt.residueField s) ⟶ Z.obj.left)
+    (Z : FiniteEtaleGaloisCover (Limits.pullback p (cB.pt.fromSpecResidueField s)) G)
+    (z : AlgebraicGeometry.Spec (cB.pt.residueField s) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = limSec cB s cA p σ hσ) :
     ∃ (j : J) (V : FiniteEtaleGaloisCover ((ptFiberDiagram φ cB s).obj j) G)
       (P : Z.obj.left ⟶ V.obj.left) (w : (ptResidueSpecDiagram B cB s).obj j ⟶ V.obj.left),
@@ -247,14 +249,14 @@ theorem exists_pointed_galoisCover_model (hA : IsLimit cA) (hB : IsLimit cB)
       w ≫ V.obj.hom = fiberSec φ cB s σA hσA j := by
   let F := ptFiberDiagram φ cB s
   let a := ptFiberCone φ cB s cA p hp
-  have h₁ : ∀ j, Flat (a.π.app j) := flat_fiberConeMap φ cB s cA p hp hsq
-  have h₂ : ∀ j, Surjective (a.π.app j) := surjective_fiberConeMap φ cB s cA p hp hsq
-  have h₃ : ∀ j, QuasiCompact (a.π.app j) := quasiCompact_fiberConeMap φ cB s cA p hp hsq
+  have h₁ : ∀ j, AlgebraicGeometry.Flat (a.π.app j) := flat_fiberConeMap φ cB s cA p hp hsq
+  have h₂ : ∀ j, AlgebraicGeometry.Surjective (a.π.app j) := surjective_fiberConeMap φ cB s cA p hp hsq
+  have h₃ : ∀ j, AlgebraicGeometry.QuasiCompact (a.π.app j) := quasiCompact_fiberConeMap φ cB s cA p hp hsq
   obtain ⟨i, V, P, hP, hPact⟩ :=
     exists_galoisCover_model F a (isLimitPtFiberCone φ cB s cA p hp hA hB) Z
-  have hV₁ : IsFinite V.obj.hom := V.obj.prop.1
-  have hV₂ : Etale V.obj.hom := V.obj.prop.2
-  let Zh : Z.obj.left ⟶ pullback p (cB.pt.fromSpecResidueField s) := Z.obj.hom
+  have hV₁ : AlgebraicGeometry.IsFinite V.obj.hom := V.obj.prop.1
+  have hV₂ : AlgebraicGeometry.Etale V.obj.hom := V.obj.prop.2
+  let Zh : Z.obj.left ⟶ Limits.pullback p (cB.pt.fromSpecResidueField s) := Z.obj.hom
   have hP2 : IsPullback P Zh V.obj.hom (ptFiberConeMap φ cB s cA p hp i) := hP
   have hzP : (z ≫ P) ≫ V.obj.hom =
       ptResidueSpecProj B cB s i ≫ fiberSec φ cB s σA hσA i := by
@@ -267,7 +269,7 @@ theorem exists_pointed_galoisCover_model (hA : IsLimit cA) (hB : IsLimit cB)
     (fiberSec φ cB s σA hσA i) (z ≫ P) hzP
   have hnatj : ptFiberConeMap φ cB s cA p hp j ≫ (ptFiberDiagram φ cB s).map e =
       ptFiberConeMap φ cB s cA p hp i := ptFiberConeMap_naturality φ cB s cA p hp e
-  let P' : Z.obj.left ⟶ pullback V.obj.hom ((ptFiberDiagram φ cB s).map e) :=
+  let P' : Z.obj.left ⟶ Limits.pullback V.obj.hom ((ptFiberDiagram φ cB s).map e) :=
     pullback.lift P (Zh ≫ ptFiberConeMap φ cB s cA p hp j) (by
       rw [Category.assoc, hnatj, hP2.w])
   have hP'₁ : P' ≫ pullback.fst V.obj.hom ((ptFiberDiagram φ cB s).map e) = P :=
@@ -277,7 +279,7 @@ theorem exists_pointed_galoisCover_model (hA : IsLimit cA) (hB : IsLimit cB)
   have hP' : IsPullback P' Zh (pullback.snd V.obj.hom ((ptFiberDiagram φ cB s).map e))
       (ptFiberConeMap φ cB s cA p hp j) :=
     isPullback_snd_of_comp_fst _ _ _ (by rwa [hP'₁, hnatj]) hP'₂
-  have hP's : Surjective P' := MorphismProperty.of_isPullback hP'.flip (h₂ j)
+  have hP's : AlgebraicGeometry.Surjective P' := MorphismProperty.of_isPullback hP'.flip (h₂ j)
   have hconn : ConnectedSpace ((finiteEtaleBaseChange ((ptFiberDiagram φ cB s).map e)).obj
       V.obj).left :=
     Function.Surjective.connectedSpace hP's.surj P'.continuous
@@ -293,3 +295,4 @@ end GaloisCoverLimits
 end AlgebraicGeometry
 
 end
+end Stacks

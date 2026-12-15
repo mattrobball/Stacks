@@ -102,14 +102,16 @@ to commute and is not assumed. The proof is the extensionality principle
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u v
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section UliftBaseChange
 
@@ -333,3 +335,4 @@ end RingHomShape
 end KaehlerDifferential
 
 end
+end Stacks

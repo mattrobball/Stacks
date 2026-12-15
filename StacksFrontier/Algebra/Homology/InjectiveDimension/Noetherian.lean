@@ -47,7 +47,8 @@ negative degrees; see `finite_zExt_of_noetherian` below.
 * [Stacks Project, Tag 0AVJ](https://stacks.math.columbia.edu/tag/0AVJ)
 -/
 
-open CategoryTheory Limits Pretriangulated DerivedCategory
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 namespace StacksDraft.InjectiveDimension
 
@@ -152,12 +153,12 @@ finite. In nonnegative degrees this is Mathlib's `ModuleCat.finite_ext` transpor
 `Abelian.Ext.homLinearEquiv`; in negative degrees the group vanishes. -/
 private lemma finite_zExt_of_noetherian (M Y : ModuleCat.{v} R)
     [Module.Finite R M] [Module.Finite R Y] (i : ℤ) :
-    Module.Finite R (DerivedCategory.Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M)
+    Module.Finite R (Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M)
       ((singleFunctor (ModuleCat.{v} R) 0).obj Y) i) := by
   rcases lt_or_ge i 0 with hi | hi
   · have : (((singleFunctor (ModuleCat.{v} R) 0).obj Y)⟦i⟧).IsGE (-i) :=
       TStructure.t.isGE_shift _ 0 i (-i) (by omega)
-    have : Subsingleton (DerivedCategory.Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M)
+    have : Subsingleton (Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M)
         ((singleFunctor (ModuleCat.{v} R) 0).obj Y) i) :=
       subsingleton_hom_of_isLE_of_isGE (-i) (by omega)
     infer_instance
@@ -212,7 +213,7 @@ private lemma finite_hom_shift_of_bounded (M : ModuleCat.{v} R) [Module.Finite R
 private lemma finite_ext_of_isGE (M : ModuleCat.{v} R) [Module.Finite R M]
     (L : DerivedCategory (ModuleCat.{v} R)) (a : ℤ) [L.IsGE a]
     (hL : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{v} R) k).obj L)) (i : ℤ) :
-    Module.Finite R (DerivedCategory.Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M) L i) := by
+    Module.Finite R (Ext ((singleFunctor (ModuleCat.{v} R) 0).obj M) L i) := by
   let m := max a i
   obtain ⟨n, hn⟩ : ∃ n : ℕ, m = a + n := ⟨(m - a).toNat, by omega⟩
   refine finite_hom_shift_of_truncLE_truncGE M L m i ?_ ?_
@@ -429,13 +430,13 @@ private lemma quotient_ext_vanishing_of_le_jacobson
     (b : ℤ)
     (h : ∀ (J : Ideal R), I ≤ J → ∀ i : ℤ, b < i →
       Subsingleton
-        (DerivedCategory.Ext
+        (Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
             (ModuleCat.of R (Shrink.{v} (R ⧸ J))))
           (DerivedCategory.Plus.ι.obj K) i)) :
     ∃ c : ℤ, ∀ (J : Ideal R) (i : ℤ), c < i →
       Subsingleton
-        (DerivedCategory.Ext
+        (Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
             (ModuleCat.of R (Shrink.{v} (R ⧸ J))))
           (DerivedCategory.Plus.ι.obj K) i) := by
@@ -459,7 +460,7 @@ public lemma hasFiniteInjectiveDimension_iff_quotient_ext_vanishing
     HasFiniteInjectiveDimension (DerivedCategory.Plus.ι.obj K) ↔
       ∃ b : ℤ, ∀ (J : Ideal R), I ≤ J → ∀ i : ℤ, b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
               (ModuleCat.of R (Shrink.{v} (R ⧸ J))))
             (DerivedCategory.Plus.ι.obj K) i) := by
@@ -505,7 +506,7 @@ public lemma hasFiniteInjectiveDimension_iff_residueField_ext_vanishing
     HasFiniteInjectiveDimension (DerivedCategory.Plus.ι.obj K) ↔
       ∃ b : ℤ, ∀ i : ℤ, b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
               (ModuleCat.of R (Shrink.{v} (R ⧸ IsLocalRing.maximalIdeal R))))
             (DerivedCategory.Plus.ι.obj K) i) := by
@@ -529,3 +530,4 @@ public lemma hasFiniteInjectiveDimension_iff_residueField_ext_vanishing
       exact hb i hi
 
 end StacksDraft.InjectiveDimension
+end Stacks

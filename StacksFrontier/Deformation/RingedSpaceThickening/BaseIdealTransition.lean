@@ -30,7 +30,8 @@ sequence `ℐₖ ⊗ ℱ` of **Stacks 08LF**.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -365,3 +366,4 @@ end FirstOrderThickeningSequence
 end Sequence
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

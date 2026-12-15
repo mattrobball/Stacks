@@ -39,17 +39,19 @@ the étale charts is
 * [Stacks Project, Tag 0B3V](https://stacks.math.columbia.edu/tag/0B3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
 
 /-- The identification of the points of `𝐏(ℰ)` with invertible quotients is natural in the scheme
 point. -/
@@ -81,8 +83,8 @@ include hE in
 /-- The pullback of a quasi-coherent module along a morphism of algebraic spaces is
 quasi-coherent (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_modulePullback_projectiveBundle :
-    ((modulePullback B S hS g).obj E :
-      SheafOfModules.{u} (structureRingSheaf B S hS X')).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj E :
+      SheafOfModules.{u} (structureRingSheaf B S hS X'))) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g E hE
 
 /-- **The base-change morphism `𝐏(g^*ℰ) ⟶ 𝐏(ℰ)`** over `g : X' ⟶ X`. -/
@@ -155,3 +157,4 @@ theorem projectiveBundle_sections_invertibleQuotients :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

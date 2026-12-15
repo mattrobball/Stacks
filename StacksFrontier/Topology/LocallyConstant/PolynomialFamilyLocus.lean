@@ -36,6 +36,7 @@ locally bounded on the base.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial Topology
 
 /-- A function `f : ℤ → ℤ` is *polynomial of degree at most `d`* when it is the restriction to
@@ -106,3 +107,4 @@ theorem isClopen_setOf_forall_eq_of_isPolynomialOfDegreeLE_of_locallyBounded {χ
     IsClopen {x | ∀ n, χ x n = P n} :=
   isClopen_setOf_forall_eq_of_locally_isPolynomialOfDegreeLE hχ
     (fun x => let ⟨U, hU, d, hd⟩ := hδ x; ⟨U, hU, d, fun y hy => (hpoly y).mono (hd y hy)⟩) P
+end Stacks

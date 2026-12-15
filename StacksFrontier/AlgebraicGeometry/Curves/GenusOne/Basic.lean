@@ -41,18 +41,20 @@ under the section. Closedness comes from the section being a closed immersion, w
 any section of a separated morphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The structure morphism on global sections, `k ⟶ Γ(X, 𝒪_X)`. -/
-abbrev globalSectionsHom : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+abbrev globalSectionsHom : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
 /-- **The global functions are the constants**: if `dim_k H⁰(X, 𝒪_X) = 1` then
 `k ⟶ Γ(X, 𝒪_X)` is bijective. -/
@@ -72,7 +74,7 @@ theorem nontrivial_globalSections
 
 /-- **`X` is connected**: its ring of global functions is the field `k`, which has no idempotents
 besides `0` and `1`. -/
-theorem connectedSpace [IsProper f]
+theorem connectedSpace [AlgebraicGeometry.IsProper f]
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) : ConnectedSpace X := by
   have := nontrivial_globalSections f h0
   refine Stacks.AlgebraicGeometry.ProperGeomConnected.connectedSpace_of_isProper_of_isIdempotentElem
@@ -85,15 +87,15 @@ theorem connectedSpace [IsProper f]
   · exact Or.inr (map_one _)
 
 /-- **`X` is integral**: it is connected and smooth over a field. -/
-theorem isIntegral [IsProper f] [SmoothOfRelativeDimension 1 f]
-    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) : IsIntegral X := by
+theorem isIntegral [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) : AlgebraicGeometry.IsIntegral X := by
   have := connectedSpace f h0
-  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
   exact Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
 
 /-- **`X` is a curve over `k`**: an integral separated scheme of finite type over `k`, of
 dimension one. -/
-theorem isCurve [IsProper f] [SmoothOfRelativeDimension 1 f]
+theorem isCurve [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) : IsCurve k f := by
   have := isIntegral f h0
   refine { topologicalKrullDim_eq_one := ?_ }
@@ -103,11 +105,11 @@ theorem isCurve [IsProper f] [SmoothOfRelativeDimension 1 f]
   exact ciSup_const
 
 /-- The point of `X` that a section `p` of `f` picks out. -/
-abbrev point (p : Spec (.of k) ⟶ X) : X := p (IsLocalRing.closedPoint k)
+abbrev point (p : AlgebraicGeometry.Spec (.of k) ⟶ X) : X := p (IsLocalRing.closedPoint k)
 
 /-- **The image of a section is a closed point**: a section of a separated morphism is a closed
 immersion, and `Spec k` has one point. -/
-theorem isClosed_point [IsSeparated f] (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) :
+theorem isClosed_point [AlgebraicGeometry.IsSeparated f] (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) :
     IsClosed ({point p} : Set X) := by
   have := Stacks.AlgebraicGeometry.RelativeProjSeparated.isClosedImmersion_of_section f p hp
   have h : Set.range p = ({point p} : Set X) :=
@@ -119,36 +121,37 @@ theorem isClosed_point [IsSeparated f] (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 
 over a field are regular, and a regular local ring of a curve at a closed point is a discrete
 valuation ring ([Stacks, Tag 0B8Y]). -/
 @[sga "7 IX 3.2.1" "special case"]
-theorem isDiscreteValuationRing_stalk [IsProper f] [SmoothOfRelativeDimension 1 f] [IsIntegral X]
-    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : Spec (.of k) ⟶ X)
+theorem isDiscreteValuationRing_stalk [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.IsIntegral X]
+    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hp : p ≫ f = 𝟙 _) : IsDiscreteValuationRing (X.presheaf.stalk (point p)) := by
   have := isCurve f h0
-  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hreg := (isRegular_of_smooth_over_field f).isRegularLocalRing_stalk (point p)
   exact ((isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f
     (isClosed_point f p hp)).out 1 3).mp hreg
 
 /-- **The point is an effective Cartier divisor.** -/
-theorem isEffectiveCartierDivisor [IsProper f] [SmoothOfRelativeDimension 1 f]
-    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : Spec (.of k) ⟶ X)
+theorem isEffectiveCartierDivisor [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hp : p ≫ f = 𝟙 _) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X)) :=
   have := isIntegral f h0
   have := isCurve f h0
   have := isDiscreteValuationRing_stalk f h0 p hp
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing _
 
 /-- **Every multiple of the point is an effective Cartier divisor.** -/
-theorem isEffectiveCartierDivisor_pow [IsProper f] [SmoothOfRelativeDimension 1 f]
-    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : Spec (.of k) ⟶ X)
+theorem isEffectiveCartierDivisor_pow [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
+    (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hp : p ≫ f = 𝟙 _) (n : ℕ) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^ n) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{point p}, isClosed_point f p hp⟩ : Closeds X) ^ n) :=
   Stacks.Divisors.isEffectiveCartierDivisor_pow (isEffectiveCartierDivisor f h0 p hp) n
 
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

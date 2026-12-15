@@ -37,9 +37,9 @@ so these tags are added to the existing declarations rather than to restricted c
 
 @[expose] public section
 
-add_to_stacks 0G3R "the ringed-space case of 09CS" DiffOp.isGlobalDiffOpOfOrder_comp
+add_to_stacks 0G3R "the ringed-space case of 09CS" Stacks.DiffOp.isGlobalDiffOpOfOrder_comp
 
 add_to_stacks 0G3S "the ringed-space case of 09CT"
-  AlgebraicGeometry.SheafOfModules.differentialOperatorsFunctor_isCorepresentable
+  Stacks.AlgebraicGeometry.SheafOfModules.differentialOperatorsFunctor_isCorepresentable
 
 end

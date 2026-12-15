@@ -94,6 +94,7 @@ other.
 * [Stacks Project, Tag 04FF](https://stacks.math.columbia.edu/tag/04FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -101,6 +102,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes `f : X ⟶ S` is **formally étale** when it has the unique infinitesimal
 lifting property: for every first-order thickening `i : T ⟶ T'` of affine schemes, every
@@ -115,8 +117,8 @@ T' --p--→ S
 has exactly one diagonal filler `h : T' ⟶ X`, that is exactly one morphism with `i ≫ h = g` and
 `h ≫ f = p`. -/
 @[stacks 02HG, ega "IV 17.1.1", sga "3 XI 1.1"]
-abbrev FormallyEtale {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∀ ⦃T T' : Scheme.{u}⦄ [IsAffine T] [IsAffine T'] (i : T ⟶ T')
+abbrev FormallyEtale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
+  ∀ ⦃T T' : AlgebraicGeometry.Scheme.{u}⦄ [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T'] (i : T ⟶ T')
     (_hi : Stacks.Thickenings.IsFirstOrderThickening i) (p : T' ⟶ S) (g : T ⟶ X),
       g ≫ f = i ≫ p → ∃! h : T' ⟶ X, i ≫ h = g ∧ h ≫ f = p
 
@@ -133,37 +135,37 @@ global sections of `f.resLE V W hWV` by `AlgebraicGeometry.arrowResLEAppIso`, so
 into `V` is automatic: a thickening is surjective on points, so `h` and `a ≫ f` have the same
 image. -/
 @[sga "3 IX 3.3" "special case"]
-theorem exists_lift_of_range_subset_of_formallySmooth {X S T T' : Scheme.{u}} (f : X ⟶ S)
-    {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i) [IsAffine T'] (a : T ⟶ X)
+theorem exists_lift_of_range_subset_of_formallySmooth {X S T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i) [AlgebraicGeometry.IsAffine T'] (a : T ⟶ X)
     (h : T' ⟶ S) (hcomm : a ≫ f = i ≫ h) {V : S.Opens} {W : X.Opens}
-    (hV : IsAffineOpen V) (hW : IsAffineOpen W) (hWV : W ≤ f ⁻¹ᵁ V)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (hWV : W ≤ f ⁻¹ᵁ V)
     (hfs : (f.appLE V W hWV).hom.FormallySmooth) (hran : Set.range a.base ⊆ (W : Set X)) :
     ∃ b : T' ⟶ X, b ≫ f = h ∧ i ≫ b = a := by
-  have hci : IsClosedImmersion i := hi.1
-  have hVa : IsAffine (V : Scheme.{u}) := hV
-  have hWa : IsAffine (W : Scheme.{u}) := hW
-  have hTa : IsAffine T := (IsClosedImmersion.isAffine_surjective_of_isAffine i).1
+  have hci : AlgebraicGeometry.IsClosedImmersion i := hi.1
+  have hVa : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  have hWa : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme.{u}) := hW
+  have hTa : AlgebraicGeometry.IsAffine T := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).1
   have hranW : Set.range a.base ⊆ Set.range W.ι.base := by
-    rwa [Scheme.Opens.range_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have hranV : Set.range h.base ⊆ Set.range V.ι.base := by
     rintro y ⟨x, rfl⟩
     obtain ⟨x₀, rfl⟩ := hi.isThickening.2 x
-    rw [Scheme.Opens.range_ι, ← Scheme.Hom.comp_apply, ← hcomm, Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hWV (hran ⟨x₀, rfl⟩)
   have hfs' : Stacks.Smooth.FormallySmooth (f.resLE V W hWV) := by
     rw [Stacks.Smooth.formallySmooth_iff_of_isAffine]
     exact (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff
-      (arrowResLEAppIso f V W hWV)).mpr hfs
+      (AlgebraicGeometry.arrowResLEAppIso f V W hWV)).mpr hfs
   obtain ⟨b₀, hb₁, hb₂⟩ :=
     Stacks.Smooth.formallySmoothScheme_of_formallySmooth hfs' (T := T) (T' := T')
-      inferInstance inferInstance i hi (IsOpenImmersion.lift W.ι a hranW)
-      (IsOpenImmersion.lift V.ι h hranV) (by
-        rw [← cancel_mono V.ι, Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc,
-          IsOpenImmersion.lift_fac, ← Category.assoc, IsOpenImmersion.lift_fac, hcomm])
+      inferInstance inferInstance i hi (AlgebraicGeometry.IsOpenImmersion.lift W.ι a hranW)
+      (AlgebraicGeometry.IsOpenImmersion.lift V.ι h hranV) (by
+        rw [← cancel_mono V.ι, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc,
+          AlgebraicGeometry.IsOpenImmersion.lift_fac, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hcomm])
   refine ⟨b₀ ≫ W.ι, ?_, ?_⟩
-  · rw [Category.assoc, ← Scheme.Hom.resLE_comp_ι f hWV, ← Category.assoc, hb₁,
-      IsOpenImmersion.lift_fac]
-  · rw [← Category.assoc, hb₂, IsOpenImmersion.lift_fac]
+  · rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hWV, ← Category.assoc, hb₁,
+      AlgebraicGeometry.IsOpenImmersion.lift_fac]
+  · rw [← Category.assoc, hb₂, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- **A lifting problem for a flat unramified morphism is solvable locally on the thickening.**
 Let `f : X ⟶ S` be unramified and flat, let `i : T ⟶ T'` be a first-order thickening and let
@@ -174,19 +176,19 @@ The chart around the image of the point is the one supplied by
 `AlgebraicGeometry.exists_formallySmooth_appLE`, and `V'` is shrunk so that `i ⁻¹ᵁ V'` maps into
 it, which is possible because a thickening is a homeomorphism on points and so pushes an open of
 `T` forward to an open of `T'`. -/
-theorem exists_isAffineOpen_lift_of_unramified_flat {X S T T' : Scheme.{u}} (f : X ⟶ S)
-    [Unramified f] [Flat f] {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
+theorem exists_isAffineOpen_lift_of_unramified_flat {X S T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [Unramified f] [AlgebraicGeometry.Flat f] {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (a : T ⟶ X) (h : T' ⟶ S) (hcomm : a ≫ f = i ≫ h) (t : T') :
-    ∃ V' : T'.Opens, IsAffineOpen V' ∧ t ∈ V' ∧ ∃ b : (V' : Scheme.{u}) ⟶ X,
+    ∃ V' : T'.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ t ∈ V' ∧ ∃ b : (V' : AlgebraicGeometry.Scheme.{u}) ⟶ X,
       b ≫ f = V'.ι ≫ h ∧ (i ∣_ V') ≫ b = (i ⁻¹ᵁ V').ι ≫ a := by
-  have hci : IsClosedImmersion i := hi.1
+  have hci : AlgebraicGeometry.IsClosedImmersion i := hi.1
   obtain ⟨t₀, rfl⟩ := hi.isThickening.2 t
   obtain ⟨W, V, hW, hV, hWV, hxW, hfs⟩ := exists_formallySmooth_appLE f (a.base t₀)
   have homeo : IsHomeomorph i.base :=
     isHomeomorph_iff_isEmbedding_surjective.mpr
       ⟨i.isClosedEmbedding.isEmbedding, hi.isThickening.2⟩
   set Ω : T'.Opens := ⟨i.base '' (a ⁻¹ᵁ W : Set T), homeo.isOpenMap _ (a ⁻¹ᵁ W).isOpen⟩
-  obtain ⟨V', hV', htV', hV'le⟩ : ∃ V' : T'.Opens, IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ V' ≤ Ω := by
+  obtain ⟨V', hV', htV', hV'le⟩ : ∃ V' : T'.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ V' ≤ Ω := by
     obtain ⟨_, ⟨V', hV', rfl⟩, htV', hV'le⟩ :=
       T'.isBasis_affineOpens.exists_subset_of_mem_open (show i.base t₀ ∈ Ω from ⟨t₀, hxW, rfl⟩)
         Ω.isOpen
@@ -195,13 +197,13 @@ theorem exists_isAffineOpen_lift_of_unramified_flat {X S T T' : Scheme.{u}} (f :
     intro x hx
     obtain ⟨y, hy, hxy⟩ := hV'le hx
     exact homeo.injective hxy ▸ hy
-  have hV'a : IsAffine (V' : Scheme.{u}) := hV'
+  have hV'a : AlgebraicGeometry.IsAffine (V' : AlgebraicGeometry.Scheme.{u}) := hV'
   obtain ⟨b, hb₁, hb₂⟩ := exists_lift_of_range_subset_of_formallySmooth f
     (Stacks.Smooth.isFirstOrderThickening_morphismRestrict hi V') ((i ⁻¹ᵁ V').ι ≫ a) (V'.ι ≫ h)
-    (by rw [Category.assoc, hcomm, ← Category.assoc, ← morphismRestrict_ι, Category.assoc])
+    (by rw [Category.assoc, hcomm, ← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc])
     hV hW hWV hfs (by
       rintro _ ⟨x, rfl⟩
-      rw [Scheme.Hom.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hpre x.property)
   exact ⟨V', hV', htV', b, hb₁, hb₂⟩
 
@@ -211,11 +213,11 @@ local fillers agree on overlaps by `Stacks.Smooth.lift_unique` applied to the re
 thickening, so they glue by `Stacks.Smooth.exists_lift_of_isOpenCover`; and that same uniqueness
 is the `∃!`. -/
 @[stacks 04FF]
-theorem formallyEtale_of_unramified_flat {X S : Scheme.{u}} (f : X ⟶ S) [Unramified f] [Flat f] :
+theorem formallyEtale_of_unramified_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Unramified f] [AlgebraicGeometry.Flat f] :
     FormallyEtale f := by
-  have hfu : FormallyUnramified f := formallyUnramified_of_unramified f
+  have hfu : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
   intro T T' _ _ i hi p g hcomm
-  have hci : IsClosedImmersion i := hi.1
+  have hci : AlgebraicGeometry.IsClosedImmersion i := hi.1
   choose V' hV'affine htV' b hbf hba using
     exists_isAffineOpen_lift_of_unramified_flat f hi g p hcomm
   have hcover : TopologicalSpace.IsOpenCover V' :=
@@ -227,14 +229,14 @@ theorem formallyEtale_of_unramified_flat {X S : Scheme.{u}} (f : X ⟶ S) [Unram
         (i ∣_ (V' j ⊓ V' k)) ≫ T'.homOfLE e ≫ b l = (i ⁻¹ᵁ (V' j ⊓ V' k)).ι ≫ g := by
       intro l e
       rw [← Category.assoc, Stacks.Smooth.morphismRestrict_comp_homOfLE, Category.assoc, hba l,
-        ← Category.assoc, Scheme.homOfLE_ι]
+        ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     have hresf : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (T'.homOfLE e ≫ b l) ≫ f = (V' j ⊓ V' k).ι ≫ p := by
       intro l e
-      rw [Category.assoc, hbf l, ← Category.assoc, Scheme.homOfLE_ι]
+      rw [Category.assoc, hbf l, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     have hthick := Stacks.Smooth.isFirstOrderThickening_morphismRestrict hi (V' j ⊓ V' k)
-    have hci' : IsClosedImmersion (i ∣_ (V' j ⊓ V' k)) := hthick.1
-    exact FormallyUnramified.hom_ext (i ∣_ (V' j ⊓ V' k)) ⟨2, hthick.2⟩ f
+    have hci' : AlgebraicGeometry.IsClosedImmersion (i ∣_ (V' j ⊓ V' k)) := hthick.1
+    exact AlgebraicGeometry.FormallyUnramified.hom_ext (i ∣_ (V' j ⊓ V' k)) ⟨2, hthick.2⟩ f
       (by rw [hres j inf_le_left, hres k inf_le_right])
       (by rw [hresf j inf_le_left, hresf k inf_le_right])
   obtain ⟨c, hc₁, hc₂⟩ :=
@@ -244,3 +246,4 @@ theorem formallyEtale_of_unramified_flat {X S : Scheme.{u}} (f : X ⟶ S) [Unram
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -71,10 +71,11 @@ identification plus the exactness it supplies, descended.
 * [Stacks Project, Tag 0GJR](https://stacks.math.columbia.edu/tag/0GJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
@@ -171,14 +172,14 @@ the strict henselization. -/
 theorem vanishingCyclesMap_eq_strictHenselizationDerivedSectionsRestriction
     (hq : q ≫ (𝟙 (strictHenselization B X hX x) ≫ strictHenselizationToBase B X hX x) =
       q ≫ strictHenselizationToBase B X hX x) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (etaleStalkSectionsAbIso B X hX x).symm).inv ≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (etaleStalkSectionsAbIso B X hX x).symm).inv ≫
         Functor.whiskerLeft
             (smallEtaleDerivedPullbackAb
               (𝟙 (strictHenselization B X hX x) ≫ strictHenselizationToBase B X hX x))
             (strictHenselizationDerivedSectionsRestriction B X hX x q) ≫
           (Functor.associator _ _ _).inv ≫
             Functor.whiskerRight
-                (Functor.mapDerivedCategoryCompIsoOfCompIso
+                (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
                   (smallEtalePullbackAbCompIso q
                       (𝟙 (strictHenselization B X hX x) ≫
                         strictHenselizationToBase B X hX x) ≪≫
@@ -269,7 +270,7 @@ theorem isIso_vanishingCyclesMap_app_iff_of_derivedPullbackIso
       (vanishingCyclesMap_eq_strictHenselizationDerivedSectionsRestriction B X hX x q hq) M]
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
       Functor.associator_inv_app, Category.id_comp]
-    have : IsIso ((Functor.mapDerivedCategoryCompIsoOfCompIso
+    have : IsIso ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (smallEtalePullbackAbCompIso q
             (𝟙 (strictHenselization B X hX x) ≫ strictHenselizationToBase B X hX x) ≪≫
           eqToIso (congrArg (fun m : T ⟶ X => smallEtalePullbackAb m) hq))).hom.app M) :=
@@ -316,3 +317,4 @@ end VanishingCycles
 end AlgebraicGeometry
 
 end
+end Stacks

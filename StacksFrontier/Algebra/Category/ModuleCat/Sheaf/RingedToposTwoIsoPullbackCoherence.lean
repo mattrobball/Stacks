@@ -28,9 +28,10 @@ composition, and with whiskering on either side against the composition isomorph
   natural with respect to a 2-isomorphism in either factor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
@@ -228,3 +229,4 @@ end Modules
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 end
+end Stacks

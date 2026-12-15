@@ -27,15 +27,17 @@ scheme cover satisfying the existence part of the valuative criterion, whose com
 * [Stacks Project, Tag 0CQM](https://stacks.math.columbia.edu/tag/0CQM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -47,16 +49,16 @@ private theorem universallyClosed_fst_of_denseTestExistence_of_cover
     (hdense : letI := Stack.pointTopology B S hS 𝒳.val
       Dense (Set.range (AlgebraicStacks.pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DenseTestExistence B S hS h f)
-    {A : CommRingCat.{u}} (hA : B.Contains (Spec A)) (a : Spec A ⟶ S) [IsNoetherianRing A]
+    {A : CommRingCat.{u}} (hA : B.Contains (AlgebraicGeometry.Spec A)) (a : AlgebraicGeometry.Spec A ⟶ S) [IsNoetherianRing A]
     (g : schemeStack.{u, w} B S hS (siteObject B S hS hA a) ⟶ 𝒴) (hg : IsSmooth B S hS g)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hcover : ∃ (X' : BigFppfOver B S hS) (p : schemeStack.{u, w} B S hS X' ⟶ P.pt)
         (φ : X' ⟶ siteObject B S hS hA a),
         UniversallyClosed B S hS p ∧ ValuativeCriterion.Existence B S hS p ∧
         Stack.IsSurjective B S hS p ∧
         _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map φ) ∧
-        LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
+        AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
         Nonempty (p ≫ P.fst ≅ schemeStackMap.{u, w} B S hS φ)) :
     UniversallyClosed B S hS P.fst := by
   obtain ⟨X', p, φ, hpuc, hpex, hps, hφsep, hφlft, hφqc, ⟨eφ⟩⟩ := hcover
@@ -64,7 +66,7 @@ private theorem universallyClosed_fst_of_denseTestExistence_of_cover
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.snd h
   have hsep' : IsSeparated B S hS P.fst :=
     isSeparated_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsep
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsep
   have hlift' : ValuativeCriterion.DenseTestExistence B S hS Q.fst P.fst :=
     ValuativeCriterion.denseTestExistence_baseChange B S hS f g P hP h Q.fst Q.snd Q.iso hlift
   have hdense' : letI := Stack.pointTopology B S hS P.pt.val
@@ -72,13 +74,13 @@ private theorem universallyClosed_fst_of_denseTestExistence_of_cover
     let := Stack.pointTopology B S hS P.pt.val
     let := Stack.pointTopology B S hS 𝒳.val
     refine (hdense.preimage (isOpenMap_pointsMap_of_isSmooth B S hS P.snd
-      (isSmooth_baseChange B S hS g f P.swap (Bicategory.isTwoFibreProduct_swap hP) hg))).mono ?_
+      (isSmooth_baseChange B S hS g f P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hg))).mono ?_
     rintro x ⟨u₀, hu₀⟩
     obtain ⟨pt, hpt, -⟩ :=
       exists_point_of_isTwoFibreProduct_algebraicStacks B S hS Q hQ x u₀ hu₀.symm
     exact ⟨pt, hpt⟩
   exact (isProper_of_denseTestExistence_of_schemeCover B S hS
-    (inferInstanceAs (IsAffine (Spec A))) (inferInstanceAs (IsLocallyNoetherian (Spec A)))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec A))) (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec A)))
     P.fst Q.fst (isFiniteType_baseChange B S hS f g P hP hf)
     (isFiniteType_baseChange B S hS h P.snd Q hQ hh) hsep' hdense' hlift' p hpuc hpex hps φ hφsep
     hφlft hφqc eφ).2.2
@@ -93,52 +95,52 @@ quasi-compact morphism of schemes locally of finite type. Then `f` is proper. -/
 theorem isProper_of_denseTestExistence_of_forall_affine
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : letI := Stack.pointTopology B S hS 𝒳.val
       Dense (Set.range (AlgebraicStacks.pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DenseTestExistence B S hS h f)
-    (hcover : ∀ (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a : Spec A ⟶ S),
+    (hcover : ∀ (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (a : AlgebraicGeometry.Spec A ⟶ S),
       IsNoetherianRing A →
       ∀ (g : schemeStack.{u, w} B S hS (siteObject B S hS hA a) ⟶ 𝒴), IsSmooth B S hS g →
-      ∀ (P : Bicategory.TwoCommSq g f), Bicategory.IsTwoFibreProduct P →
+      ∀ (P : CategoryTheory.Bicategory.TwoCommSq g f), CategoryTheory.Bicategory.IsTwoFibreProduct P →
       ∃ (X' : BigFppfOver B S hS) (p : schemeStack.{u, w} B S hS X' ⟶ P.pt)
         (φ : X' ⟶ siteObject B S hS hA a),
         UniversallyClosed B S hS p ∧ ValuativeCriterion.Existence B S hS p ∧
         Stack.IsSurjective B S hS p ∧
         _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map φ) ∧
-        LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
+        AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
         Nonempty (p ≫ P.fst ≅ schemeStackMap.{u, w} B S hS φ)) :
     IsProper B S hS f := by
   let T := BigFppfOver.toScheme B S hS
   obtain ⟨U, bStack, hbsurj, hbsm, hU⟩ := h𝒴
   let A : (T.obj U).affineOpens → CommRingCat.{u} := fun O => Γ(T.obj U, O.val)
-  have hA : ∀ O, B.Contains (Spec (A O)) := fun O => by
-    change (Spec (A O)).size < B.cutoff
+  have hA : ∀ O, B.Contains (AlgebraicGeometry.Spec (A O)) := fun O => by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (A O))) < B.cutoff
     rw [← Scheme.size_congr O.property.isoSpec]
     exact (Scheme.size_coe_opens_le (T.obj U) O.val).trans_lt U.left.property
-  let ιO : ∀ O, Spec (A O) ⟶ T.obj U := fun O => O.property.isoSpec.inv ≫ O.val.ι
-  let aO : ∀ O, Spec (A O) ⟶ S := fun O => ιO O ≫ B.inclusion.map U.hom
+  let ιO : ∀ O, AlgebraicGeometry.Spec (A O) ⟶ T.obj U := fun O => O.property.isoSpec.inv ≫ O.val.ι
+  let aO : ∀ O, AlgebraicGeometry.Spec (A O) ⟶ S := fun O => ιO O ≫ B.inclusion.map U.hom
   let V : (T.obj U).affineOpens → BigFppfOver B S hS := fun O => siteObject B S hS (hA O) (aO O)
   let jO : ∀ O, V O ⟶ U := fun O => Over.homMk (⟨ιO O⟩ : (V O).left ⟶ U.left) rfl
   let gO : ∀ O, schemeStack.{u, w} B S hS (V O) ⟶ 𝒴 := fun O =>
     schemeStackMap.{u, w} B S hS (jO O) ≫ bStack
   have hgO : ∀ O, IsSmooth B S hS (gO O) := fun O =>
     isSmooth_comp B S hS _ _ (isSmooth_schemeStackMap.{u, w} B S hS (jO O)
-      (inferInstanceAs (Smooth (O.property.isoSpec.inv ≫ O.val.ι)))) hbsm
+      (inferInstanceAs (AlgebraicGeometry.Smooth (O.property.isoSpec.inv ≫ O.val.ι)))) hbsm
   have hAN : ∀ O, IsNoetherianRing (A O) := fun O =>
-    IsLocallyNoetherian.component_noetherian (X := T.obj U) O
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (X := T.obj U) O
   refine ⟨hsep, hf, ?_⟩
   refine universallyClosed_of_universallyClosed_smooth_cover B S hS f
     (fun O => schemeStack.{u, w} B S hS (V O)) gO hgO ?_ ?_
   · intro y
     obtain ⟨v, hv⟩ := hbsurj y
     let z : T.obj U := schemePoint B S hS U v
-    obtain ⟨O, hO, hzO, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := z) (by simp)
+    obtain ⟨O, hO, hzO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := z) (by simp)
     let O' : (T.obj U).affineOpens := ⟨O, hO⟩
-    obtain ⟨z', hz'⟩ : ∃ z' : Spec (A O'), ιO O' z' = z :=
-      ⟨O'.property.isoSpec.hom ⟨z, hzO⟩, congrArg O.ι (Scheme.hom_inv_apply _ _)⟩
+    obtain ⟨z', hz'⟩ : ∃ z' : AlgebraicGeometry.Spec (A O'), ιO O' z' = z :=
+      ⟨O'.property.isoSpec.hom ⟨z, hzO⟩, congrArg O.ι (AlgebraicGeometry.Scheme.hom_inv_apply _ _)⟩
     obtain ⟨t, ht⟩ := schemePoint_surjective B S hS (V O') z'
     refine ⟨O', t, ?_⟩
     rw [pointsMap_comp, Function.comp_apply, ← hv]
@@ -158,3 +160,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

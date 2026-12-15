@@ -31,10 +31,11 @@ and `A^∧` is equidimensional, so `dim(A^∧ / 𝔭) = dim(A)` for every associ
 * [Stacks Project, Tag 0BK3](https://stacks.math.columbia.edu/tag/0BK3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -187,9 +188,10 @@ theorem le_ringKrullDim_quotient_adicCompletion_iff
     obtain ⟨hp', x, hx⟩ := isAssociatedPrime_iff.mp (AssociatedPrimes.mem_iff.mp
       (mem_associatedPrimes_self_of_mem_minimalPrimes hp))
     have hq := h p ⟨hp', x, by simpa using hx.symm⟩
-    rwa [hdimMin p hp, ← _root_.ringKrullDim_adicCompletion_maximalIdeal (A := A)] at hq
+    rwa [hdimMin p hp, ← ringKrullDim_adicCompletion_maximalIdeal (A := A)] at hq
   · intro h p hp
     rwa [hdimMin p (mem_minimalPrimes_of_isAssociatedPrimeStacks_self hSerre p hp),
-      ← _root_.ringKrullDim_adicCompletion_maximalIdeal (A := A)]
+      ← ringKrullDim_adicCompletion_maximalIdeal (A := A)]
 
 end
+end Stacks

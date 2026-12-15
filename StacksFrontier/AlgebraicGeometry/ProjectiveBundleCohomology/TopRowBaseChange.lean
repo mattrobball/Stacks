@@ -16,7 +16,7 @@ multiplication pairings `𝒪(d) ⊗ π^* Sym^k(E) ⟶ 𝒪(d + k)` and their cu
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

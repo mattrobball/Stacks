@@ -113,7 +113,7 @@ abbrev affineLineCoordinate {Y : Scheme.{u}} (h : Y ⟶ Spec (CommRingCat.of (Po
 /-- **The multiplication `μ : 𝔸¹ ×_k 𝔸¹ ⟶ 𝔸¹`, `(x, t) ↦ xt`**: the morphism with ring map
 `X ↦ pr₁^* X · pr₂^* X`. -/
 def affineLineMul :
-    pullback (affineLineStructureMap k) (affineLineStructureMap k) ⟶
+    Limits.pullback (affineLineStructureMap k) (affineLineStructureMap k) ⟶
       Spec (CommRingCat.of (Polynomial k)) :=
   Scheme.toSpecΓ _ ≫ Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom
     (structureRingHom k (pullback.fst _ _ ≫ affineLineStructureMap k))
@@ -173,7 +173,7 @@ theorem specHomRingHom_affineLineMul :
 
 /-- `q ≫ μ = e ≫ Spec φ` once the ring maps agree on `k` and on `X`. -/
 private theorem comp_affineLineMul_eq_coords_comp
-    (q : tripleProduct 𝔸f 𝔸f 𝔸f ⟶ pullback 𝔸f 𝔸f)
+    (q : tripleProduct 𝔸f 𝔸f 𝔸f ⟶ Limits.pullback 𝔸f 𝔸f)
     (φ : Polynomial k →ₐ[k] MvPolynomial (Fin 3) k)
     (hq : (q ≫ pullback.fst _ _) ≫ 𝔸f = (tripleProduct₁₂ 𝔸f 𝔸f 𝔸f ≫ pullback.fst _ _) ≫ 𝔸f)
     (hφ : specHomRingHom (fourierTripleCoords k) (φ Polynomial.X) =
@@ -213,14 +213,14 @@ end Coordinates
 section Origin
 
 /-- **The origin of `𝔸¹_k`**, as a geometric point with values in an algebraic closure of `k`. -/
-def affineLineOrigin : GeometricPoint (Spec (CommRingCat.of (Polynomial k))) where
+def affineLineOrigin : AlgebraicGeometry.GeometricPoint (Spec (CommRingCat.of (Polynomial k))) where
   residueField := AlgebraicClosure k
   hom := Spec.map
     (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k (AlgebraicClosure k)) 0))
 
 /-- **The origin of `𝔸ⁿ_k = Spec k[X_i, i ∈ σ]`**, as a geometric point with values in an algebraic
 closure of `k`. -/
-def affineSpaceOrigin (σ : Type) : GeometricPoint (Spec (CommRingCat.of (MvPolynomial σ k))) where
+def affineSpaceOrigin (σ : Type) : AlgebraicGeometry.GeometricPoint (Spec (CommRingCat.of (MvPolynomial σ k))) where
   residueField := AlgebraicClosure k
   hom := Spec.map (CommRingCat.ofHom (MvPolynomial.eval₂Hom (algebraMap k (AlgebraicClosure k)) 0))
 
@@ -229,8 +229,8 @@ theorem affineSpaceOrigin_map {σ : Type} (φ : Polynomial k →ₐ[k] MvPolynom
     (hφ : MvPolynomial.constantCoeff (φ Polynomial.X) = 0) :
     (affineSpaceOrigin k σ).map (Spec.map (CommRingCat.ofHom φ.toRingHom)) =
       affineLineOrigin k := by
-  change GeometricPoint.mk (AlgebraicClosure k) (Spec.map _ ≫ Spec.map _) =
-    GeometricPoint.mk (AlgebraicClosure k) (Spec.map _)
+  change AlgebraicGeometry.GeometricPoint.mk (AlgebraicClosure k) (Spec.map _ ≫ Spec.map _) =
+    AlgebraicGeometry.GeometricPoint.mk (AlgebraicClosure k) (Spec.map _)
   rw [← Spec.map_comp]
   congr 2
   ext1
@@ -252,8 +252,8 @@ theorem affineSpaceOrigin_map_mvPolynomial {σ τ : Type}
     (hφ : ∀ i, MvPolynomial.constantCoeff (φ (.X i)) = 0) :
     (affineSpaceOrigin k τ).map (Spec.map (CommRingCat.ofHom φ.toRingHom)) =
       affineSpaceOrigin k σ := by
-  change GeometricPoint.mk (AlgebraicClosure k) (Spec.map _ ≫ Spec.map _) =
-    GeometricPoint.mk (AlgebraicClosure k) (Spec.map _)
+  change AlgebraicGeometry.GeometricPoint.mk (AlgebraicClosure k) (Spec.map _ ≫ Spec.map _) =
+    AlgebraicGeometry.GeometricPoint.mk (AlgebraicClosure k) (Spec.map _)
   rw [← Spec.map_comp]
   congr 2
   ext1
@@ -272,15 +272,15 @@ section Size
 
 /-- **`𝔸ⁿ` over a finite field is an object of every big étale site**: `k[X_i, i ∈ σ]` is
 countable for `k` and `σ` finite, and the cutoff is uncountable. -/
-theorem schemeSizeBelow_spec_mvPolynomial (B : BigEtaleSite.{u}) [Finite k] (σ : Type)
-    [Finite σ] : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (MvPolynomial σ k))) :=
-  (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2
+theorem schemeSizeBelow_spec_mvPolynomial (B : AlgebraicGeometry.BigEtaleSite.{u}) [Finite k] (σ : Type)
+    [Finite σ] : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (MvPolynomial σ k))) :=
+  (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2
     (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
 
 /-- **`𝔸¹` over a finite field is an object of every big étale site.** -/
-theorem schemeSizeBelow_spec_polynomial (B : BigEtaleSite.{u}) [Finite k] :
-    schemeSizeBelow B.cutoff (Spec (CommRingCat.of (Polynomial k))) :=
-  (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
+theorem schemeSizeBelow_spec_polynomial (B : AlgebraicGeometry.BigEtaleSite.{u}) [Finite k] :
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (Polynomial k))) :=
+  (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
     (max_lt ((Cardinal.mk_le_aleph0).trans_lt B.aleph0_lt_cutoff) B.aleph0_lt_cutoff))
 
 end Size
@@ -338,7 +338,7 @@ local notation "𝔸f" => affineLineStructureMap k
 /-- **The antidiagonal `Q_Δ = {x + u = 0}`** of `𝔸¹_x ×_k 𝔸¹_t ×_k 𝔸¹_u`, as the inverse image of
 `Spec k[x, t] ↪ Spec k[x, t, u]`, `u = -x`. -/
 abbrev fourierAntidiagonal : Scheme.{u} :=
-  pullback (fourierTripleCoords k)
+  Limits.pullback (fourierTripleCoords k)
     (Spec.map (CommRingCat.ofHom (fourierAntidiagonalRingHom k).toRingHom))
 
 /-- The closed immersion `Q_Δ ⟶ Q`. -/
@@ -355,7 +355,7 @@ instance isClosedImmersion_fourierAntidiagonalι : IsClosedImmersion (fourierAnt
 /-- **The complement `Q_U = {x + u ≠ 0}` of the antidiagonal**, as the inverse image of the
 basic open `D(x + u) ⊆ Spec k[x, t, u]`. -/
 abbrev fourierOffAntidiagonal : Scheme.{u} :=
-  pullback (fourierTripleCoords k) (Spec.map (CommRingCat.ofHom (algebraMap
+  Limits.pullback (fourierTripleCoords k) (Spec.map (CommRingCat.ofHom (algebraMap
     (MvPolynomial (Fin 3) k)
     (Localization.Away (MvPolynomial.X 0 + MvPolynomial.X 2 : MvPolynomial (Fin 3) k)))))
 
@@ -405,8 +405,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 local notation "𝔸f" => affineLineStructureMap k
 
-variable [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- Sheafification of étale sheaves of `Λ`-modules, at the universes of `EtaleModules.{u, 0}`
 (pinned, so that the monoidal structure does not leave a universe metavariable). -/

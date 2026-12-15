@@ -36,9 +36,10 @@ This is the affine step of the source's proofs of Stacks 0GDH and Stacks 0AR2: "
 * [Stacks Project, Tag 0AR2](https://stacks.math.columbia.edu/tag/0AR2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -129,3 +130,4 @@ theorem hasPropertyOnAffineChartMap_completionSheafMap_spec
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

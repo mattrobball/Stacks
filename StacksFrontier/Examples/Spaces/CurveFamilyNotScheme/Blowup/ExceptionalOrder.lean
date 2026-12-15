@@ -178,14 +178,14 @@ theorem not_comap_le_exceptionalIdeal_sq [IsRegularLocalRing (Y.presheaf.stalk y
     (htY₀ : Scheme.IdealSheafData.ofIdealTop (Ideal.span {t}) ≤ Y₀)
     (hty : Y.presheaf.Γgerm y t ∈ maximalIdeal (Y.presheaf.stalk y))
     (ht : Y.presheaf.Γgerm y t ∉ maximalIdeal (Y.presheaf.stalk y) ^ 2) :
-    ¬ Y₀.comap (pointBlowupToBase y hy) ≤ exceptionalIdeal (pointIdeal y hy) ^ 2 := by
+    ¬ Y₀.comap (pointBlowupToBase y hy) ≤ AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) ^ 2 := by
   intro hle
   obtain ⟨V, hyV⟩ := Stacks.Divisors.exists_affineOpens_mem y
   let : Algebra Γ(Y, V.val) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyV⟩
   have hloc : IsLocalization.AtPrime (Y.presheaf.stalk y)
       (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal := V.property.isLocalization_stalk ⟨y, hyV⟩
   set P := (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal with hP
-  have hIV : (pointIdeal y hy).ideal V = P := vanishingIdeal_singleton_ideal y hy V hyV
+  have hIV : (pointIdeal y hy).ideal V = P := AlgebraicGeometry.vanishingIdeal_singleton_ideal y hy V hyV
   set tV : Γ(Y, V.val) := (Y.presheaf.map (homOfLE le_top).op).hom t with htV
   have hgerm : algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) tV = Y.presheaf.Γgerm y t := by
     change (Y.presheaf.germ V.val y hyV).hom ((Y.presheaf.map (homOfLE le_top).op).hom t) = _

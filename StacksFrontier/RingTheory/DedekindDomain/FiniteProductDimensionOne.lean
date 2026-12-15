@@ -135,7 +135,7 @@ end Stacks
 
 /-- **A finite product of quasi-finite algebras is quasi-finite.** The fibre of the product is
 the product of the fibres. -/
-instance Algebra.QuasiFinite.pi {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
+instance _root_.Stacks.Algebra.QuasiFinite.pi {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
     (S : ι → Type*) [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)]
     [∀ i, Algebra.QuasiFinite R (S i)] : Algebra.QuasiFinite R (∀ i, S i) := by
   classical

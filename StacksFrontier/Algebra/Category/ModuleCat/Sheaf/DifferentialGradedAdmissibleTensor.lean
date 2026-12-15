@@ -70,13 +70,15 @@ Tag 0FSC itself, with condition (3) of Tag 0FSA over morphisms of ringed topoi, 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
@@ -200,3 +202,4 @@ end IsAdmissibleShortExact
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

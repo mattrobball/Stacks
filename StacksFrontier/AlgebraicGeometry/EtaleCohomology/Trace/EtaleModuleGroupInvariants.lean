@@ -87,7 +87,7 @@ def etaleModuleInverseImageInvariants {X Y : Scheme.{u}} (f : X ⟶ Y) :
 abbrev extensionByZeroCoefficientMate {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
     (Gf : ModuleCat.{u + 1} (MonoidAlgebra Λ G) ⥤ ModuleCat.{u + 1} Λ)
     [U.smallEtaleTopology.HasSheafCompose Gf] [X.smallEtaleTopology.HasSheafCompose Gf] :=
-  sheafComposeCoefficientMate (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  sheafComposeCoefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology
     (etaleModuleExtensionByZeroAdj.{u, 0} (MonoidAlgebra Λ G) j)
     (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) Gf
@@ -109,7 +109,7 @@ instance isIso_extensionByZeroCoefficientMate_invariants {U X : Scheme.{u}} (j :
       (ModuleCat.restrictScalars.{u + 1} (groupRingScalars Λ G)))
   exact isIso_coefficientMate_of_isLimit _ _ _ _ _ (groupRingActionDiagram Λ G) _
     (groupRingInvariantsCone.{u + 1} Λ G) (isLimitGroupRingInvariantsCone Λ G) fun _ =>
-      isIso_coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+      isIso_coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
         X.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} (groupRingScalars Λ G))
 
 /-- **`j_!(𝒩^G) ≅ (j_! 𝒩)^G`** for an étale morphism `j`. -/

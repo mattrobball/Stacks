@@ -25,15 +25,17 @@ isomorphism `ℳ ≅ 𝒩`: this is the full faithfulness of the glueing equival
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS X.obj X.property}
 
 /-- **A morphism of `𝒪_X`-modules is determined by its restrictions to the étale charts.** -/
@@ -112,3 +114,4 @@ theorem chartModuleRestriction_map_chartGlueIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

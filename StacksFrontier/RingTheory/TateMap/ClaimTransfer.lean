@@ -378,7 +378,7 @@ theorem tateOf_classificationOf_invariant
         (algebraMap _ _ c)) = _
       rw [classificationAlgebra_algebraMap_base, ← IsScalarTower.algebraMap_apply]
     · change algebraMap B' Loc (@algebraMap _ _ _ _ (classificationAlgebra k₀ φ₀ h f hf₀ B' hk₀)
-        (lciMk k₀ _ (X i))) = _
+        (lciMk k₀ _ (_root_.MvPolynomial.X i))) = _
       rw [classificationAlgebra_lciMk_X, ← IsScalarTower.algebraMap_apply]
   calc tateOf k φ.toAlgebra (awayChartAlgebra (classificationAlgebra k φ h f hf B' hk) b) D₁' G'
       = tateOf k φ.toAlgebra (classificationAlgebra k φ h f hf Loc hkL)
@@ -463,7 +463,7 @@ theorem awayChartAlgebra_classificationAlgebra (b : B) {e : ℕ}
       (@algebraMap _ _ _ _ (classificationAlgebra k₀ φ₀ h f hf₀ B hk₀) (algebraMap _ _ c)) = _
     rw [classificationAlgebra_algebraMap_base, ← IsScalarTower.algebraMap_apply]
   · change algebraMap B (Localization.Away b)
-      (@algebraMap _ _ _ _ (classificationAlgebra k₀ φ₀ h f hf₀ B hk₀) (lciMk k₀ _ (X i))) = _
+      (@algebraMap _ _ _ _ (classificationAlgebra k₀ φ₀ h f hf₀ B hk₀) (lciMk k₀ _ (_root_.MvPolynomial.X i))) = _
     rw [classificationAlgebra_lciMk_X, ← IsScalarTower.algebraMap_apply]
 
 end AwayChart
@@ -522,8 +522,8 @@ theorem tateOf_transfer {S : Type u} [CommRing S] [IsNoetherianRing S]
     (hka : IsUnit (algebraMap (localizedCompleteIntersection A Na ha fa) B
       (algebraMap (MvPolynomial (Fin Na) A) _ (MvPolynomial.map ε h₀))))
     (hθ : ∀ j, @algebraMap _ _ _ _ (classificationAlgebra h₀ ε ha fa hfa B hka)
-      (θ.symm (lciMk h₁ f₁ (X j))) =
-        algebraMap (localizedCompleteIntersection A Nb hb fb) B (lciMk hb fb (X j)))
+      (θ.symm (lciMk h₁ f₁ (_root_.MvPolynomial.X j))) =
+        algebraMap (localizedCompleteIntersection A Nb hb fb) B (lciMk hb fb (_root_.MvPolynomial.X j)))
     {d : ℕ} [NeZero d] (k : MvPolynomial (Fin Na) (univBase.{u} Na d))
     [Algebra.QuasiFinite (univBase.{u} Na d) (univChart Na d k)]
     (φ : univBase.{u} Na d →+* A) (hf : ∀ i, MvPolynomial.map φ (univPoly Na d i) = fa i)
@@ -690,7 +690,7 @@ theorem tateOf_transfer {S : Type u} [CommRing S] [IsNoetherianRing S]
       rfl
     · rw [RingHom.comp_apply, classificationAlgebra_lciMk_X]
       change algebraMap Z' Loc (lciAwayHom h₀ pt f₀ (θ.symm _)) = _
-      have := K2 (X j)
+      have := K2 (_root_.MvPolynomial.X j)
       rw [MvPolynomial.map_X] at this
       rw [this, ← K1]
       rfl
@@ -821,8 +821,8 @@ theorem presRel_of_transfer [Algebra.Syntomic A B] [Algebra.QuasiFinite A B]
     (hka : IsUnit (algebraMap (localizedCompleteIntersection A Na ha fa) B
       (algebraMap (MvPolynomial (Fin Na) A) _ (MvPolynomial.map ε h₀))))
     (hθ : ∀ j, @algebraMap _ _ _ _ (classificationAlgebra h₀ ε ha fa hfa B hka)
-      (θ.symm (lciMk h₁ f₁ (X j))) =
-        algebraMap (localizedCompleteIntersection A Nb hb fb) B (lciMk hb fb (X j))) :
+      (θ.symm (lciMk h₁ f₁ (_root_.MvPolynomial.X j))) =
+        algebraMap (localizedCompleteIntersection A Nb hb fb) B (lciMk hb fb (_root_.MvPolynomial.X j))) :
     PresRel (B := B) ha fa hb fb := by
   intro b₀ B' _ _ _ _ _ _ _ _ _ _ _ ga _ _ _ _ gb _ d _ k _ φ hf hk d' _ k' _ φ' hf' hk' G
   have hka' : IsUnit (algebraMap (localizedCompleteIntersection A Na ha fa) B'
@@ -929,8 +929,8 @@ theorem presRel_of_eqRelations [Algebra.Syntomic A B] [Algebra.QuasiFinite A B]
     [Algebra.QuasiFinite A (localizedCompleteIntersection A N ha f)]
     [Algebra.QuasiFinite A (localizedCompleteIntersection A N hb fb)]
     (hff : ∀ i, f i = fb i)
-    (hX : ∀ i, algebraMap (localizedCompleteIntersection A N ha f) B (lciMk ha f (X i)) =
-      algebraMap (localizedCompleteIntersection A N hb fb) B (lciMk hb fb (X i))) :
+    (hX : ∀ i, algebraMap (localizedCompleteIntersection A N ha f) B (lciMk ha f (_root_.MvPolynomial.X i)) =
+      algebraMap (localizedCompleteIntersection A N hb fb) B (lciMk hb fb (_root_.MvPolynomial.X i))) :
     PresRel (B := B) ha f hb fb := by
   intro b₀ B' _ _ _ _ _ _ _ _ _ _ _ ga _ _ _ _ gb _ d _ k _ φ hf hk d' _ k' _ φ' hf' hk' G
   have hP : ∀ p : MvPolynomial (Fin N) A,

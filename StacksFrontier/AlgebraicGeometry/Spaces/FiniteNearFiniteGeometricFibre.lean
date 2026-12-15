@@ -43,17 +43,19 @@ the second projection of the pullback of `f` along the inclusion of `V`, as in S
 * [Stacks Project, Tag 03M5](https://stacks.math.columbia.edu/tag/03M5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -78,7 +80,7 @@ is quasi-finite at every point of `|X|` over the image of `ȳ`, and Stacks 0A4Y 
 theorem exists_isOpenSubspace_isFinite_pullback_snd_of_finite_geometricFibre
     (spaceX : IsAlgebraicSpace B S hS X) (spaceY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (proper : IsProper B S hS f) (y : GeometricPoint B S hS Y)
-    (finiteFibre : Finite (points B S hS (pullback f (yonedaEquiv.symm y.val.value)))) :
+    (finiteFibre : Finite (points B S hS (Limits.pullback f (yonedaEquiv.symm y.val.value)))) :
     ∃ V : Subfunctor Y, IsOpenSubspace B S hS V ∧
       y.image ∈ Set.range (pointsMap B S hS V.toFunctor V.ι) ∧
       IsFinite B S hS (pullback.snd f V.ι) := by
@@ -99,3 +101,4 @@ theorem exists_isOpenSubspace_isFinite_pullback_snd_of_finite_geometricFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

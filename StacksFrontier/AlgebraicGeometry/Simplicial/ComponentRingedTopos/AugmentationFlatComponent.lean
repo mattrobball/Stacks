@@ -58,14 +58,16 @@ epimorphisms that the local equational criterion of Stacks 08FC part (2) consume
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -89,10 +91,10 @@ end AlgebraicGeometry.SheafOfModules
 namespace CategoryTheory.SimplicialSiteSituation
 
 variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {D : RingedSite.{u, u, u}}
+  {D : AlgebraicGeometry.RingedSite.{u, u, u}}
   [D.J.HasSheafCompose (forget RingCat.{u})]
   [D.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (a : RingedToposHom (totalRingedTopos S O) D)
+  (a : AlgebraicGeometry.RingedToposHom (totalRingedTopos S O) D)
 
 /-- **Flatness of the augmentation of a simplicial component is flatness of the inverse image of
 the structure map of the augmentation.** The structure map of `a_n` is the inverse image along
@@ -100,21 +102,22 @@ the structure map of the augmentation.** The structure map of `a_n` is the inver
 commutative rings is insensitive to such a conjugation in both directions. -/
 theorem componentRingedAugmentation_isFlat_iff (n : SimplexCategory) :
     (componentRingedAugmentation S O a n).IsFlat ↔
-      SheafOfModules.IsFlatMap
+      AlgebraicGeometry.SheafOfModules.IsFlatMap
         ((inverseImageCommRingFunctor (componentMorphism S n)).map a.fSharpInverseImage) := by
   have hsheafify : HasWeakSheafify (S.componentTopology n) AddCommGrpCat.{u} :=
     (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u}
         (S.componentTopology n)).isRightAdjoint
   have hbijective : (S.componentTopology n).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (S.componentTopology n)
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (S.componentTopology n)
   rw [show (componentRingedAugmentation S O a n).IsFlat ↔
-      SheafOfModules.IsFlatMap (componentRingedAugmentation S O a n).fSharpInverseImage from
-    SheafOfModules.isFlatMapULift_iff_isFlatMap _,
+      AlgebraicGeometry.SheafOfModules.IsFlatMap (componentRingedAugmentation S O a n).fSharpInverseImage from
+    AlgebraicGeometry.SheafOfModules.isFlatMapULift_iff_isFlatMap _,
     componentRingedAugmentation_fSharpInverseImage]
-  exact SheafOfModules.isFlatMap_comp_iso_iff
+  exact AlgebraicGeometry.SheafOfModules.isFlatMap_comp_iso_iff
     (((inverseImageCommRingComp a.toToposHom (componentMorphism S n)).app D.O).symm)
     ((componentRingedTopos_restrictionIso S n).app O)
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

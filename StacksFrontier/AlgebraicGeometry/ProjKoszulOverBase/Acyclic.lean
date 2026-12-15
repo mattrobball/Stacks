@@ -77,8 +77,8 @@ ringed-space statement applies with no comparison.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -103,7 +103,7 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 theorem isFlat_twistingSheaf (d : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := ProjectiveSpectrum.Proj.structureSheaf (polyGrading A n))
-      (twistingSheaf (polyGrading A n) d) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d) := by
   refine Stacks.SheafOfModules.isFlat_of_isInvertible
     (X := Stacks.SchemeCohomology.ringedSpace (AlgebraicGeometry.Proj (polyGrading A n))) _ ?_
   refine isInvertible_twistingSheaf_of_adjoin_degree_one (polyGrading A n) ?_ d
@@ -121,11 +121,11 @@ theorem isFlat_koszulTerm (a j : ℤ) :
   Stacks.SheafOfModules.FlatRetract.isFlat_of_iso
     (ProjectiveSpectrum.Proj.structureSheaf (polyGrading A n))
     (Sigma.whiskerEquiv (Equiv.ulift (α := koszulIndex (n + 1) j))
-        (fun _ => Iso.refl (twistingSheaf (polyGrading A n) (a + j))) ≪≫
+        (fun _ => Iso.refl (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j))) ≪≫
       (biproduct.isoCoproduct (koszulFamily A n a j)).symm)
     (Stacks.SheafOfModules.FlatColimits.isFlat_coproduct_finite
       (ProjectiveSpectrum.Proj.structureSheaf (polyGrading A n))
-      (fun _ : ULift.{u} (koszulIndex (n + 1) j) => twistingSheaf (polyGrading A n) (a + j))
+      (fun _ : ULift.{u} (koszulIndex (n + 1) j) => ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j))
       fun _ => isFlat_twistingSheaf A n (a + j))
 
 /-- **The Koszul complex of the coordinates on `ℙⁿ_A` is K-flat** ([Stacks, Tag 06YQ]): it is

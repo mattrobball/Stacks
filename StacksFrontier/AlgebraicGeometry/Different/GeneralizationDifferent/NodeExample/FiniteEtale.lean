@@ -307,7 +307,7 @@ theorem finite_away_node
 
 section
 
-open Polynomial
+open _root_.Polynomial
 
 private def powerEtalePair {R : Type*} [CommRing R] (n : ℕ) (hn : 0 < n)
     (hunit : IsUnit (n : R)) (a : R) : StandardEtalePair R where

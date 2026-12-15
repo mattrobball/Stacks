@@ -29,6 +29,7 @@ enough for the morphism to be locally of finite type.
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -36,18 +37,19 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of affine schemes which is locally of finite presentation is of finite
 presentation. -/
-public theorem finitePresentation_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] [LocallyOfFinitePresentation f] : FinitePresentation f :=
+public theorem finitePresentation_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFinitePresentation f] : FinitePresentation f :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- A morphism of affine schemes which is locally of finite type, with locally Noetherian target,
 is of finite presentation. -/
 @[sga "3 VIA 2.5.4" "special case"]
-public theorem finitePresentation_of_isAffine_of_locallyOfFiniteType {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsAffine X] [IsAffine S] [IsLocallyNoetherian S] [LocallyOfFiniteType f] :
+public theorem finitePresentation_of_isAffine_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] :
     FinitePresentation f :=
   finitePresentation_of_isAffine f
 
@@ -57,15 +59,16 @@ presentation over that base. -/
   sga "1 IX 4.7" "special case",
   sga "3 V 6.1" "special case",
   sga "3 X 3.7" "partial"]
-public theorem finitePresentation_opens_ι_comp {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U) :
+public theorem finitePresentation_opens_ι_comp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     FinitePresentation (U.ι ≫ f) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsAffine U.toScheme := hU
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  have : TopologicalSpace.NoetherianSpace U.toScheme := noetherianSpace_of_isAffineOpen U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : TopologicalSpace.NoetherianSpace U.toScheme := AlgebraicGeometry.noetherianSpace_of_isAffineOpen U hU
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

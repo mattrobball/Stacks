@@ -34,6 +34,7 @@ isomorphism by testing it against the generator `L(g')^*M`, for `M` a perfect ge
 (`CategoryTheory.InternalHomTrace.pushforwardTrace_baseChange`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -51,7 +52,7 @@ attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
@@ -61,13 +62,14 @@ biproducts of these categories of modules stall on a universe constraint. -/
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 
 /-- **`Rf_*` reflects isomorphisms of `D_QCoh` for an affine morphism `f`** (Stacks 0E4R): its
@@ -192,13 +194,13 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' :
 theorem smallEtaleDerivedPullbackSheafHomMap_eq {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
     (M K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
     smallEtaleDerivedPullbackSheafHomMap g M K =
-      PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
+      CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
         (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso g)
         (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS X')
         (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
         (smallEtaleDerivedTensorSheafHomAdjunction B S hS X') M K := by
   rw [smallEtaleDerivedPullbackSheafHomMap_eq_homEquiv_counit]
-  unfold PullbackInternalHom.pullbackHomMap
+  unfold CategoryTheory.PullbackInternalHom.pullbackHomMap
   congr 1
 
 /-- **The trace map of Stacks 0E57 under base change.** `Rf'_*` of the map of Stacks 08JF
@@ -215,7 +217,7 @@ theorem smallEtalePushforwardTrace_baseChange
         (((smallEtaleDerivedSheafHom B S hS X).obj (op M.obj)).obj
           ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj) ≫
       (derivedModulePushforward B S hS f').map
-        (PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
+        (CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
             (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso g')
             (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS X')
             (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
@@ -227,7 +229,7 @@ theorem smallEtalePushforwardTrace_baseChange
             (((quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
               hTor).app K).hom : (smallEtaleDerivedModulePullback B S hS g').obj
                 ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj ⟶ _)) ≫
-      InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f')
+      CategoryTheory.InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f')
         (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedTensor B S hS Y')
         (smallEtaleDerivedPullbackTensorIso f').hom (smallEtaleDerivedSheafHom B S hS X')
         (smallEtaleDerivedSheafHom B S hS Y') (smallEtaleDerivedTensorSheafHomAdjunction B S hS X')
@@ -236,19 +238,19 @@ theorem smallEtalePushforwardTrace_baseChange
         (((squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs).counit.app
           ((quasicoherentDerivedModulePullback g).obj K)).hom :
             _ ⟶ (smallEtaleDerivedModulePullback B S hS g).obj K.obj) ≫
-      (InternalHomTrace.internalHomPrecompIso (smallEtaleDerivedTensor B S hS Y')
+      (CategoryTheory.InternalHomTrace.internalHomPrecompIso (smallEtaleDerivedTensor B S hS Y')
         (smallEtaleDerivedSheafHom B S hS Y') (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y')
         (asIso (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' sq.w M.obj))).hom.app
           ((smallEtaleDerivedModulePullback B S hS g).obj K.obj) =
       (smallEtaleDerivedModulePullback B S hS g).map
-          (InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
+          (CategoryTheory.InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
             (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS Y)
             (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedSheafHom B S hS X)
             (smallEtaleDerivedSheafHom B S hS Y)
             (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
             (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y) M.obj
             ((squareAdjF hZ hXqc hXqs hYqs).counit.app K).hom) ≫
-        PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS Y)
+        CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS Y)
           (smallEtaleDerivedTensor B S hS Y') (smallEtaleDerivedPullbackTensorIso g)
           (smallEtaleDerivedSheafHom B S hS Y) (smallEtaleDerivedSheafHom B S hS Y')
           (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y)
@@ -257,7 +259,7 @@ theorem smallEtalePushforwardTrace_baseChange
   have hL := congrArg InducedCategory.Hom.hom
     (quasicoherentDerivedRightAdjointBaseChangeMap_trace hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor K)
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom] at hL
-  have h := InternalHomTrace.pushforwardTrace_baseChange
+  have h := CategoryTheory.InternalHomTrace.pushforwardTrace_baseChange
     (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
     (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
     (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
@@ -288,3 +290,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

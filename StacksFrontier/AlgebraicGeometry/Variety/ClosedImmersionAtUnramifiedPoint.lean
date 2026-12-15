@@ -46,13 +46,15 @@ morphism with the restriction over the image of the smaller open set.
 * [Stacks Project, Tag 0475](https://stacks.math.columbia.edu/tag/0475)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite morphism unramified at a point with singleton fibre is a closed immersion near the
 image of that point.** This is Tag 04DG with unramifiedness assumed only at the point: the
@@ -60,10 +62,10 @@ unramified locus is open and the morphism is closed, so over the complement of t
 ramified locus — an open set containing the image of the point, since the fibre there is the
 point itself — the morphism is unramified everywhere. -/
 public theorem exists_isOpen_restrict_isClosedImmersion_of_unramifiedAt {k : Type u} [Field k]
-    [IsAlgClosed k] {X Y : Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [IsFinite g]
-    [LocallyOfFiniteType (g ≫ q)] (x : X) (hxc : IsClosed ({x} : Set X))
+    [IsAlgClosed k] {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g]
+    [AlgebraicGeometry.LocallyOfFiniteType (g ≫ q)] (x : X) (hxc : IsClosed ({x} : Set X))
     (hun : UnramifiedAt g x) (hfib : g.base ⁻¹' {g.base x} = {x}) :
-    ∃ R : Y.Opens, g.base x ∈ R ∧ IsClosedImmersion (g ∣_ R) := by
+    ∃ R : Y.Opens, g.base x ∈ R ∧ AlgebraicGeometry.IsClosedImmersion (g ∣_ R) := by
   classical
   -- The ramified locus is closed, and its image is closed because `g` is finite.
   set R₀ : Y.Opens := ⟨(g.base '' {y : X | UnramifiedAt g y}ᶜ)ᶜ,
@@ -78,26 +80,26 @@ public theorem exists_isOpen_restrict_isClosedImmersion_of_unramifiedAt {k : Typ
     fun y hy => Classical.byContradiction fun hcon => hy ⟨y, hcon, rfl⟩
   -- Hence the restriction over `R₀` is finite and unramified.
   have hcomp : Unramified ((g ∣_ R₀) ≫ R₀.ι) := by
-    rw [morphismRestrict_ι]
+    rw [AlgebraicGeometry.morphismRestrict_ι]
     exact unramified_ι_comp_of_forall_unramifiedAt g _ hW
   have hunr : Unramified (g ∣_ R₀) := by
     rw [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
     refine ⟨inferInstance, ?_⟩
-    have : FormallyUnramified ((g ∣_ R₀) ≫ R₀.ι) :=
+    have : AlgebraicGeometry.FormallyUnramified ((g ∣_ R₀) ≫ R₀.ι) :=
       (unramified_iff_locallyOfFiniteType_and_formallyUnramified _).mp hcomp |>.2
-    exact FormallyUnramified.of_comp (g ∣_ R₀) R₀.ι
+    exact AlgebraicGeometry.FormallyUnramified.of_comp (g ∣_ R₀) R₀.ι
   -- The fibre of the restriction over the image of `x` is the single point `x`.
   have hxW : x ∈ g ⁻¹ᵁ R₀ := hx0
   have hfib' : (g ∣_ R₀).base ⁻¹' {(⟨g.base x, hx0⟩ : R₀)} = {(⟨x, hxW⟩ : g ⁻¹ᵁ R₀)} := by
     ext y
     simp only [Set.mem_preimage]
     refine ⟨fun hy => Subtype.ext (hfib.subset (?_ : g.base y.val = g.base x)), fun hy => ?_⟩
-    · simpa only [morphismRestrict_base_coe] using congrArg (fun z : R₀ => (z : Y)) hy
+    · simpa only [AlgebraicGeometry.morphismRestrict_base_coe] using congrArg (fun z : R₀ => (z : Y)) hy
     · subst hy
-      exact Subtype.ext (morphismRestrict_base_coe g R₀ _)
+      exact Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe g R₀ _)
   -- The structure morphism of the open subscheme is still locally of finite type.
-  have hlft : LocallyOfFiniteType ((g ∣_ R₀) ≫ (R₀.ι ≫ q)) := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((g ∣_ R₀) ≫ (R₀.ι ≫ q)) := by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
   have hxc' : IsClosed ({(⟨x, hxW⟩ : g ⁻¹ᵁ R₀)} : Set (g ⁻¹ᵁ R₀)) := by
     have he : ({(⟨x, hxW⟩ : g ⁻¹ᵁ R₀)} : Set (g ⁻¹ᵁ R₀)) = Subtype.val ⁻¹' ({x} : Set X) := by
@@ -110,11 +112,12 @@ public theorem exists_isOpen_restrict_isClosedImmersion_of_unramifiedAt {k : Typ
     exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber_eq_singleton
       (g ∣_ R₀) (⟨g.base x, hx0⟩ : R₀) (⟨x, hxW⟩ : g ⁻¹ᵁ R₀) hfib'
       (isPurelyInseparable_residueField_of_isClosed (g ∣_ R₀) (R₀.ι ≫ q) _ _
-        (Subtype.ext (morphismRestrict_base_coe g R₀ _)) hxc')
+        (Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe g R₀ _)) hxc')
   -- Transport the neighbourhood back to an open subset of `Y`.
   exact ⟨R₀.ι ''ᵁ U, ⟨⟨g.base x, hx0⟩, hsU, rfl⟩,
-    (MorphismProperty.arrow_mk_iso_iff @IsClosedImmersion (morphismRestrictRestrict g R₀ U)).mp hci⟩
+    (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.morphismRestrictRestrict g R₀ U)).mp hci⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

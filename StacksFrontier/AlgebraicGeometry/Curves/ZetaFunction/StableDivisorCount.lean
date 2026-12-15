@@ -34,7 +34,7 @@ universe u
 namespace Stacks.Zeta
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C]
 
 omit [IsAlgClosed Ω] in
 /-- The divisor of a product of nonzero rational functions is the sum of their divisors. -/
@@ -75,7 +75,7 @@ divisor. -/
 abbrev natDivisor : (ClosedPoint C →₀ ℕ) →+ (ClosedPoint C →₀ ℤ) :=
   Finsupp.mapRange.addMonoidHom (Nat.castAddMonoidHom ℤ)
 
-omit [IsAlgClosed Ω] [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C] in
+omit [IsAlgClosed Ω] [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C] in
 /-- The coefficient of `natDivisor E` at a closed point `x` is `E x`, cast to `ℤ`. -/
 theorem natDivisor_apply (E : ClosedPoint C →₀ ℕ) (x : ClosedPoint C) :
     natDivisor E x = (E x : ℤ) := rfl

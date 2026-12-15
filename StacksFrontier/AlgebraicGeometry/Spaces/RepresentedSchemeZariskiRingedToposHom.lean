@@ -110,16 +110,18 @@ of a scheme, in `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/`.
   canonical map is built from.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-! ### The comparison of the two small étale topoi -/
 
@@ -132,25 +134,25 @@ as an adjunction and the left exactness of the inverse image is unconditional. -
 public def representedEtaleToposMorphism :
     MorphismOfTopoi
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).Topos
-      (_root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+      (SmallEtale.ringedTopos (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).Topos where
   pushforward := (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
     (Type u)
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (SmallEtale.topology B S hS (yoneda.obj U))
   inverseImage := (representedSmallEtaleEquivalence B S hS U).functor.sheafPushforwardContinuous
     (Type u)
     (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
   adj := (Equivalence.sheafCongr (SmallEtale.topology B S hS (yoneda.obj U))
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
       (representedSmallEtaleEquivalence B S hS U) (Type u)).symm.toAdjunction
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
     (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedSmallEtaleEquivalence B S hS U).functor (Type u)
 
@@ -160,7 +162,7 @@ pushforward along the inverse of the comparison equivalence of sites. -/
 public theorem representedEtaleToposMorphism_pushforward :
     (representedEtaleToposMorphism B S hS U).pushforward =
       (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous (Type u)
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
         (SmallEtale.topology B S hS (yoneda.obj U)) :=
   rfl
@@ -172,7 +174,7 @@ public theorem representedEtaleToposMorphism_inverseImage :
     (representedEtaleToposMorphism B S hS U).inverseImage =
       (representedSmallEtaleEquivalence B S hS U).functor.sheafPushforwardContinuous (Type u)
         (SmallEtale.topology B S hS (yoneda.obj U))
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
   rfl
 
@@ -183,17 +185,17 @@ public def representedEtalePushCommRingIso :
         (representedEtaleToposMorphism B S hS U) ≅
       (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
         CommRingCat.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
         (SmallEtale.topology B S hS (yoneda.obj U)) :=
   NatIso.ofComponents
     (fun O ↦ restrictionCommRingIso
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
       (SmallEtale.topology B S hS (yoneda.obj U))
       (representedSmallEtaleEquivalence B S hS U).inverse O)
     (fun a ↦ restrictionCommRingIso_naturality
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
       (SmallEtale.topology B S hS (yoneda.obj U))
       (representedSmallEtaleEquivalence B S hS U).inverse a)
@@ -206,7 +208,7 @@ public abbrev representedEtalePushforwardStructureIso :
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O ≅
       ((representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
         CommRingCat.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
         (SmallEtale.topology B S hS (yoneda.obj U))).obj
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O :=
@@ -221,11 +223,11 @@ This is `AlgebraicGeometry.Space.representedStructureMapInverse` for the sheaves
 rings that a ringed topos carries, rather than for the sheaves of rings in which sheaves of
 modules are indexed. -/
 public def representedEtaleStructureMap :
-    (_root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+    (SmallEtale.ringedTopos (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).O ⟶
       ((representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
         CommRingCat.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
         (SmallEtale.topology B S hS (yoneda.obj U))).obj
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O where
@@ -239,7 +241,7 @@ structure map is `AlgebraicGeometry.Space.representedEtaleStructureMap` read thr
 public def representedEtaleRingedToposHom :
     AlgebraicGeometry.RingedToposHom
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      (_root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+      (SmallEtale.ringedTopos (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) where
   toToposHom := representedEtaleToposMorphism B S hS U
   fSharp := representedEtaleStructureMap B S hS U ≫
@@ -283,13 +285,13 @@ canonical map of Stacks 0D0X is built from. -/
 public def representedToSchemeZariskiRingedToposHom :
     AlgebraicGeometry.RingedToposHom
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)) :=
   AlgebraicGeometry.RingedToposHom.comp
     (X := smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-    (Y := _root_.AlgebraicGeometry.SmallEtale.ringedTopos (associatedBigEtaleSite B)
+    (Y := SmallEtale.ringedTopos (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (Z := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos)
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom
+    (Z := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)))
+    (SmallEtale.toZariskiAbstractRingedToposHom
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedEtaleRingedToposHom B S hS U)
 
@@ -304,7 +306,7 @@ that site with the small étale site of the representing scheme"]
 @[simp]
 public theorem representedToSchemeZariskiRingedToposHom_toToposHom :
     (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom =
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiMorphismOfTopoi
+      (SmallEtale.toZariskiMorphismOfTopoi
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
           U.left.property).comp (representedEtaleToposMorphism B S hS U) :=
   rfl
@@ -329,10 +331,11 @@ rings whose naive cotangent complex Stacks 0D0X compares with `\NL_{X/Y}`. -/
 public abbrev representedZariskiStructureSharpInverseImage :
     (inverseImageCommRingFunctor
         (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).obj
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O ⟶
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O ⟶
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O :=
   (representedToSchemeZariskiRingedToposHom B S hS U).fSharpInverseImage
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

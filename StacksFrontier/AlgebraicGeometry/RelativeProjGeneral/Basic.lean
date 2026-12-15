@@ -134,7 +134,7 @@ end Base
 
 section Relative
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S)
 
 /-- Quasi-coherence read at an affine open presented as a basic open: if `W` *is* the basic open
 of `f` in `U`, then the sections over `W` are the localization of the sections over `U` away from

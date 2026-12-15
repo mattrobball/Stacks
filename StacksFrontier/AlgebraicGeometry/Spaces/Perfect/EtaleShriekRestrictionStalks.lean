@@ -33,7 +33,8 @@ The last two are what the glueing of objects along an elementary distinguished s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -43,28 +44,29 @@ namespace CategoryTheory.Limits
 retract of the coproduct map. -/
 theorem isIso_of_isIso_sigmaMap {C : Type*} [Category C] [HasZeroMorphisms C] {I : Type*}
     {K L : I → C} [HasCoproduct K] [HasCoproduct L] (φ : ∀ i, K i ⟶ L i)
-    (hφ : IsIso (Sigma.map φ)) (i : I) : IsIso (φ i) := by
+    (hφ : IsIso (Limits.Sigma.map φ)) (i : I) : IsIso (φ i) := by
   classical
-  let πK : ∐ K ⟶ K i := Sigma.desc fun j => if h : j = i then eqToHom (by rw [h]) else 0
-  let πL : ∐ L ⟶ L i := Sigma.desc fun j => if h : j = i then eqToHom (by rw [h]) else 0
+  let πK : ∐ K ⟶ K i := Limits.Sigma.desc fun j => if h : j = i then eqToHom (by rw [h]) else 0
+  let πL : ∐ L ⟶ L i := Limits.Sigma.desc fun j => if h : j = i then eqToHom (by rw [h]) else 0
   have hK : Sigma.ι K i ≫ πK = 𝟙 _ := by simp [πK]
   have hL : Sigma.ι L i ≫ πL = 𝟙 _ := by simp [πL]
-  have hnat : Sigma.map φ ≫ πL = πK ≫ φ i := by
+  have hnat : Limits.Sigma.map φ ≫ πL = πK ≫ φ i := by
     refine Sigma.hom_ext _ _ fun j => ?_
     rw [Sigma.ι_map_assoc]
     by_cases h : j = i
     · subst h
       simp [πK, πL]
     · simp [πK, πL, h]
-  refine ⟨Sigma.ι L i ≫ inv (Sigma.map φ) ≫ πK, ?_, ?_⟩
+  refine ⟨Sigma.ι L i ≫ inv (Limits.Sigma.map φ) ≫ πK, ?_, ?_⟩
   · rw [← Category.assoc, ← Sigma.ι_map, Category.assoc, IsIso.hom_inv_id_assoc, hK]
   · rw [Category.assoc, Category.assoc, ← hnat, IsIso.inv_hom_id_assoc, hL]
 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A map of modules on an algebraic space which is invertible on every geometric stalk is
 invertible.** -/
@@ -130,7 +132,7 @@ theorem isIso_of_isIso_etaleModuleLowerShriek_map {M N : Modules.{u, u} B S hS Y
       rw [← hn]
       exact IsIso.comp_isIso' this (Iso.isIso_hom _)
     exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ (Iso.isIso_hom _) h'
-  exact isIso_of_isIso_sigmaMap (fun t : GeometricPointLift B S hS f.hom x =>
+  exact CategoryTheory.Limits.isIso_of_isIso_sigmaMap (fun t : GeometricPointLift B S hS f.hom x =>
       (liftSitePoint B S hS f t).sheafFiber.map a) h₂ (selfLift B S hS f y)
 
 /-- **For an étale monomorphism the unit of extension by zero is invertible**: a module `𝒢` on
@@ -199,3 +201,4 @@ theorem isIso_sheafFiber_edsEtale_shriek_map_edsSnd_counit_of_mem
 end Square
 
 end AlgebraicGeometry.Space
+end Stacks

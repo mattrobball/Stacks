@@ -30,17 +30,19 @@ so it descends to `M`, and the descent is a section of `E ⟶ M`; on `E` the two
   spaces.
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism `φ : U ⟶ M` of the big fppf site of `S` is a *categorical quotient of `s, t` among
 the objects of the site* when it coequalizes `s` and `t` and every morphism from `U` to an object
@@ -59,7 +61,7 @@ morphisms of schemes in the category of all schemes is a categorical quotient am
 of the site: the factorization through an object of the site is compatible with the structure
 morphisms to `S` by the uniqueness of the factorization of the structure morphism of `U`. -/
 theorem of_scheme (hinv : s ≫ φ = t ≫ φ)
-    (h : ∀ (E : Scheme.{u}) (ℓ : (BigFppfOver.toScheme B S hS).obj U ⟶ E),
+    (h : ∀ (E : AlgebraicGeometry.Scheme.{u}) (ℓ : (BigFppfOver.toScheme B S hS).obj U ⟶ E),
       (BigFppfOver.toScheme B S hS).map s ≫ ℓ = (BigFppfOver.toScheme B S hS).map t ≫ ℓ →
         ∃! κ : (BigFppfOver.toScheme B S hS).obj M ⟶ E,
           (BigFppfOver.toScheme B S hS).map φ ≫ κ = ℓ) :
@@ -132,3 +134,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

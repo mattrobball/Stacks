@@ -57,9 +57,10 @@ projective line, because the vanishing range of [Stacks, Tag 01XU] is sharp at b
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 open Stacks.ProjectiveCohomology Stacks.ProjectiveSpace.Cohomology
 
 universe u
@@ -128,7 +129,7 @@ public theorem eq_neg_one_of_isZero_Hgroup_twistingSheaf (k : Type u) [Field k] 
 public theorem nonempty_iso_twistingSheaf_neg_one_of_isZero_Hgroup (k : Type u) [Field k]
     (L : (projectiveLineProj k).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible (projectiveLineProj k).presheaf
-      (projectiveLineProj k).ringCatIsSheaf L)
+      (Scheme.ringCatIsSheaf (projectiveLineProj k)) L)
     (h0 : IsZero (Hgroup (projectiveLineProj k).ringCatSheaf ⊤ 0 L))
     (h1 : IsZero (Hgroup (projectiveLineProj k).ringCatSheaf ⊤ 1 L)) :
     Nonempty (L ≅ ProjectiveSpectrum.Proj.twistingSheaf
@@ -164,7 +165,7 @@ is one for the second. -/
 public theorem Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_of_iso {X : Scheme.{u}}
     {D : X.IdealSheafData} {k k' : Type u} [Field k] [Field k']
     (e : projectiveLineProj k ≅ D.subscheme) (e' : projectiveLineProj k' ≅ D.subscheme)
-    (hE' : D.IsExceptionalCurveOfFirstKind k' e') : D.IsExceptionalCurveOfFirstKind k e := by
+    (hE' : (IsExceptionalCurveOfFirstKind D k' e')) : (IsExceptionalCurveOfFirstKind D k e) := by
   obtain ⟨φ⟩ := hE'.2
   obtain ⟨ψ⟩ := nonempty_pullback_twistingSheaf_neg_one_iso (e ≪≫ e'.symm)
   refine ⟨hE'.1, ⟨?_⟩⟩
@@ -179,3 +180,4 @@ public theorem Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_of_iso {X : S
 end AlgebraicGeometry
 
 end
+end Stacks

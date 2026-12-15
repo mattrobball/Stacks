@@ -149,7 +149,7 @@ compact generation statements these feed into have content.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -367,7 +367,7 @@ theorem subsingleton_hom_shift_of_isIso_truncGE_map_unit {K E : DerivedCategory 
     (n : ℤ) (hn : a + (r : ℤ) ≤ n) : Subsingleton (K⟦-n⟧ ⟶ E) := by
   have hsubR : Subsingleton (K⟦-n⟧ ⟶ R.obj (L.obj E)) :=
     subsingleton_hom_rightAdjoint_obj_of_isZero adj
-      (isZero_map_shift_of_isZero_map hK (-n)) (L.obj E)
+      (CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map hK (-n)) (L.obj E)
   have hR : Subsingleton
       (K⟦-n⟧ ⟶ (DerivedCategory.TStructure.t.truncGE a).obj (R.obj (L.obj E))) := by
     refine subsingleton_hom_truncGE_of_subsingleton_hom a n ?_ hsubR
@@ -409,12 +409,12 @@ theorem isIso_truncGE_map_unit_of_subsingleton_hom_shift {K E : DerivedCategory 
   obtain ⟨N, g, i, hT⟩ := distinguished_cocone_triangle (adj.unit.app E)
   have hLN : IsZero (L.obj N) :=
     Triangle.isZero₃_of_isIso₁ _ (L.map_distinguished _ hT)
-      (isIso_map_unit_of_isIso_counit adj E hcounit)
+      (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adj E hcounit)
   have hortho : ∀ n : ℤ, a - 1 ≤ n → Subsingleton (K⟦-n⟧ ⟶ N) := by
     intro n hn
     have hsub : Subsingleton (K⟦-n⟧ ⟶ R.obj (L.obj E)) :=
       subsingleton_hom_rightAdjoint_obj_of_isZero adj
-        (isZero_map_shift_of_isZero_map hK (-n)) (L.obj E)
+        (CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map hK (-n)) (L.obj E)
     have hshift : Subsingleton (K⟦-n⟧ ⟶ E⟦(1 : ℤ)⟧) :=
       subsingleton_hom_shift_one_of_subsingleton_hom (-n) (-(n + 1)) (by omega)
         (h (n + 1) (by omega))

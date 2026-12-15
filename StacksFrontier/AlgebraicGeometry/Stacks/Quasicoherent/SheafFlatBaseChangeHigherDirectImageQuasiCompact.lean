@@ -44,14 +44,16 @@ asks for two inputs, both supplied here:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology
   wEqualsLocallyBijective_fppfAssociatedTopology
@@ -76,7 +78,7 @@ theorem affineHigherDirectImagesMapInto_sheafFlatBaseChangeModuleRule :
 /-- **Stacks 0771 part (2) for the faithful `LQCoh^fbc` at module universe `u + 1`**, read as the
 rule of Stacks 0770: `LQCoh^fbc(𝒪_𝒳)` is a weak Serre subcategory for every algebraic stack. -/
 theorem isWeakSerreClass_sheafFlatBaseChangeModuleRule (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    (sheafFlatBaseChangeModuleRule B S hS E h 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModuleRule B S hS E h 𝒳)) :=
   isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc B E h S hS 𝒳
 
 /-- **Stacks 0771 part (4)(b), fppf reading, for the faithful `LQCoh^fbc` at module universe
@@ -85,8 +87,8 @@ higher direct image `Rⁱf_*` carries `LQCoh^fbc(𝒪_𝒳)` into `LQCoh^fbc(�
 theorem sheafFlatBaseChange_higherDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (hqc : IsQuasiCompactMorphism B S hS f) (hqs : IsQuasiSeparated B S hS f) :
     HigherDirectImagesMapInto B S hS (sheafFlatBaseChangeModuleRule B S hS E h) f := by
-  have h₁ : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (sheafFlatBaseChangeModuleRule B S hS E h (schemeStack.{u, w} B S hS V)).IsWeakSerreClass :=
+  have h₁ : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModuleRule B S hS E h (schemeStack.{u, w} B S hS V))) :=
     fun V _ => isWeakSerreClass_sheafFlatBaseChangeModuleRule B E h S hS
       (schemeStack.{u, w} B S hS V)
   have h₂ : AffineHigherDirectImagesMapInto.{u, w} B S hS
@@ -98,3 +100,4 @@ theorem sheafFlatBaseChange_higherDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, w
   exact hred h₂ f hqc hqs
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

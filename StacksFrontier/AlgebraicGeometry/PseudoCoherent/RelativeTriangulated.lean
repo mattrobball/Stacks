@@ -70,17 +70,19 @@ same declaration.
 * [The Stacks Project, Definition 13.6.1 (05RB)](https://stacks.math.columbia.edu/tag/05RB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-! ### The zero object -/
 
@@ -95,8 +97,8 @@ public theorem isPseudoCoherentFrom_of_isZero {E : DerivedCategory X.Modules} (h
   refine ⟨n, i, hi, hio, (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff i _ _).2 ?_⟩
   refine (RingedSpace.isPseudoCoherent_iff_forall.{u, u + 1} _).1 ?_ m
   exact RingedSpace.isPseudoCoherent_of_isZero.{u, u + 1}
-    ((Scheme.Modules.pushforward i).mapDerivedCategory.map_isZero
-      ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.map_isZero hE))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.map_isZero
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.map_isZero hE))
 
 /-- A zero object of `D(𝒪_X)` is pseudo-coherent relative to `S`. -/
 public theorem IsPseudoCoherent.of_isZero {E : DerivedCategory X.Modules} (hE : IsZero E) :
@@ -121,10 +123,10 @@ public theorem IsPseudoCoherentFrom.shift {E : DerivedCategory X.Modules} {m : �
   refine ⟨hle, N, g, hg, hcomm, ?_⟩
   rw [Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff] at hpc ⊢
   refine RingedSpace.IsPseudoCoherentFrom.ofIso.{u, u + 1} (hpc.shift n) ?_
-  exact ((((Scheme.Modules.pushforward g).mapDerivedCategory.commShiftIso n).app
-      ((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj E)).symm ≪≫
-    (Scheme.Modules.pushforward g).mapDerivedCategory.mapIso
-      ((((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.commShiftIso
+  exact ((((AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategory.commShiftIso n).app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj E)).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategory.mapIso
+      ((((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.commShiftIso
         n).app E).symm))
 
 /-- A shift of an object pseudo-coherent relative to `S` is pseudo-coherent relative to `S`: the
@@ -192,7 +194,7 @@ public theorem isTriangulated_isPseudoCoherentRelativeTo :
 subcategory: a direct summand of a relatively pseudo-coherent object is relatively
 pseudo-coherent. -/
 public theorem isSaturated_isPseudoCoherentRelativeTo :
-    (isPseudoCoherentRelativeTo f).IsSaturated := by
+    (CategoryTheory.ObjectProperty.IsSaturated (isPseudoCoherentRelativeTo f)) := by
   let _ := isClosedUnderIsomorphisms_isPseudoCoherentRelativeTo f
   refine ⟨fun h => ?_, fun h => ?_⟩ <;> rw [ObjectProperty.isoClosure_eq_self] at h ⊢
   · exact IsPseudoCoherent.of_biprod_left f _ _ h
@@ -201,3 +203,4 @@ public theorem isSaturated_isPseudoCoherentRelativeTo :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

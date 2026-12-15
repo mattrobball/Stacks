@@ -73,13 +73,15 @@ property needs are unreachable to instance search.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.AssociatedSheaf
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -96,7 +98,7 @@ private theorem homogeneousProd_one {C' : Type u} [Category.{u} C'] {O : C'ᵒ�
 
 section Presheaf
 
-variable (R : CommRingCat.{u}) (X : RingedSpace.{u, u}) (α : ↥R →+* X.presheaf.obj (op ⊤))
+variable (R : CommRingCat.{u}) (X : AlgebraicGeometry.RingedSpace.{u, u}) (α : ↥R →+* X.presheaf.obj (op ⊤))
   (M : ModuleCat.{u} R) (n : ℕ)
 
 /-- The base-change comparison `𝒪(U) ⊗_R Symⁿ_R M ≅ Symⁿ_{𝒪(U)}(𝒪(U) ⊗_R M)` over one open.
@@ -150,26 +152,26 @@ variable (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (n : ℕ)
 /-- The presheaf `U ↦ 𝒪(U) ⊗_R M` on `Spec R`, whose sheafification is `M~`. -/
 noncomputable abbrev specTildePresheaf :
     PresheafOfModules.{u}
-      (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf (Spec R).toRingedSpace.presheaf) :=
-  associatedPresheaf (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M
+      (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf (AlgebraicGeometry.Spec R).toRingedSpace.presheaf) :=
+  associatedPresheaf (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M
 
 /-- `M~` presented as the sheafification of `specTildePresheaf`: the comparison of Tag 01I7. -/
-noncomputable abbrev specTildeModel : tilde M ≅ SheafOfModules.sheafifyModulePresheaf
-    (Opens.grothendieckTopology ↥(Spec R)) (specTildePresheaf R M) :=
+noncomputable abbrev specTildeModel : AlgebraicGeometry.tilde M ≅ SheafOfModules.sheafifyModulePresheaf
+    (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (specTildePresheaf R M) :=
   (tildeAssociatedSheafNatIso R).val.app M
 
 /-- The associated sheaf of the `n`-th symmetric power is canonically the `n`-th symmetric power
 of the associated sheaf, the symmetric-power part of [Stacks, Tag 01I8]. -/
 noncomputable def tildeSymmetricPowerIso :
-    tilde (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ≅
+    AlgebraicGeometry.tilde (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ≅
       (specTildeAlgebras R M).symmetricPower n :=
   (tildeAssociatedSheafNatIso R).val.app
       (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ≪≫
     (PresheafOfModules.sheafification
-        (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)).mapIso
-      (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-        (Scheme.ΓSpecIso R).inv.hom M n) ≪≫
-    SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(Spec R))
+        (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)).mapIso
+      (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n) ≪≫
+    SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M) (n : ℤ)
 
 /-- The presheaf-model comparison on the unit-image of a global section of the sectionwise
@@ -178,27 +180,27 @@ private noncomputable def specTildeModelCmp (d : ℤ)
     (z : (PresheafOfModules.symPowInt d (specTildePresheaf R M)).obj
       (specGlobalOpen R)) :
     ((specTildeAlgebras R M).symmetric.piece d).val.obj (specGlobalOpen R) :=
-  (SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(Spec R))
+  (SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
       d).hom.val.app (specGlobalOpen R)
     (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-      (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+      (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
       (PresheafOfModules.symPowInt d (specTildePresheaf R M)))
       (specGlobalOpen R) z)
 
 /-- The global section `1 ⊗ y` of the presheaf model `U ↦ 𝒪(U) ⊗_R N` of `N~`. -/
 noncomputable def specTildePresheafUnit (N : ModuleCat.{u} R) (y : N) :
     (specTildePresheaf R N).obj (specGlobalOpen R) := by
-  letI : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-    ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+  letI : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+    ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
       (specGlobalOpen R)).hom.toAlgebra
-  exact (1 : ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] y
+  exact (1 : ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] y
 
 /-- The canonical global section of `N~` attached to `y : N` is the unit-image of `1 ⊗ y`. -/
 theorem tildeModel_toOpen (N : ModuleCat.{u} R) (y : N) :
-    (specTildeModel R N).hom.val.app (specGlobalOpen R) ((tilde.toOpen N ⊤).hom y) =
+    (specTildeModel R N).hom.val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen N ⊤).hom y) =
       PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
           (specTildePresheaf R N)) (specGlobalOpen R) (specTildePresheafUnit R N y) :=
   (tildeAssociatedSheafNatIso R).property N y
 
@@ -207,102 +209,102 @@ canonical global section of `N~`. -/
 theorem tildeModel_inv_unit (N : ModuleCat.{u} R) (y : N) :
     (specTildeModel R N).inv.val.app (specGlobalOpen R)
         (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
           (specTildePresheaf R N)) (specGlobalOpen R) (specTildePresheafUnit R N y)) =
-      (tilde.toOpen N ⊤).hom y :=
+      (AlgebraicGeometry.tilde.toOpen N ⊤).hom y :=
   Eq.trans
     (congrArg ((specTildeModel R N).inv.val.app (specGlobalOpen R))
       (tildeModel_toOpen R N y).symm)
-    (congrArg (fun k : tilde N ⟶ tilde N => k.val.app (specGlobalOpen R)
-      ((tilde.toOpen N ⊤).hom y)) (specTildeModel R N).hom_inv_id)
+    (congrArg (fun k : AlgebraicGeometry.tilde N ⟶ AlgebraicGeometry.tilde N => k.val.app (specGlobalOpen R)
+      ((AlgebraicGeometry.tilde.toOpen N ⊤).hom y)) (specTildeModel R N).hom_inv_id)
 
 /-- The presheaf-level comparison on the global section `1 ⊗ x`: it is the base-change
 comparison of symmetric powers at the ring of global sections. -/
 private theorem specTildeSymmetricPowerPresheafIso_unit
     (x : SymPow.symmetricPower n ↥R ↥M) :
-    letI : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-      ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+    letI : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+      ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
         (specGlobalOpen R)).hom.toAlgebra
-    PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+    PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
         (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x) =
       SymmetricAlgebra.symmetricPowerBaseChange ↥R
-        ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n
-        ((1 : ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] x) := rfl
+        ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n
+        ((1 : ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] x) := rfl
 
 /-- The same equation read in the symmetric algebra of the sections, which is the shape the
 multiplicative equations are proved in. -/
 private theorem specTildeSymmetricPowerPresheafIso_unit_val
     (x : SymPow.symmetricPower n ↥R ↥M) :
-    letI : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-      ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+    letI : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+      ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
         (specGlobalOpen R)).hom.toAlgebra
     PresheafOfModules.symPowIntVal (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R
-            (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+            (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
           (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x)) =
       (SymmetricAlgebra.symmetricPowerBaseChange ↥R
-        ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n
-        ((1 : ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] x) :
-          SymmetricAlgebra ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
-            (↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M)) := rfl
+        ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n
+        ((1 : ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] x) :
+          SymmetricAlgebra ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+            (↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M)) := rfl
 
 /-- The comparison on a global section of the algebraic symmetric power: the presheaf-level
 comparison at `1 ⊗ x`, followed by the sheafification unit and the presheaf-model
 comparison. -/
 private theorem tildeSymmetricPowerIso_hom_toOpen (x : SymPow.symmetricPower n ↥R ↥M) :
     (tildeSymmetricPowerIso R M n).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom x) =
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom x) =
       specTildeModelCmp R M (n : ℤ)
         (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R
-            (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+            (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
           (specTildePresheafUnit R
             (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x)) :=
   congrArg
-    ((SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(Spec R))
+    ((SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
       (n : ℤ)).hom.val.app (specGlobalOpen R))
     (Eq.trans
       (congrArg (PresheafOfModules.Hom.app
         ((PresheafOfModules.sheafification
-          (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)).map
-            (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-              (Scheme.ΓSpecIso R).inv.hom M n).hom).val (specGlobalOpen R))
+          (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)).map
+            (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+              (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom).val (specGlobalOpen R))
         (tildeModel_toOpen R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x))
       (PresheafOfModules.unit_naturality_apply
-        (α := 𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
-        (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+        (α := 𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
+        (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
         (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x)))
 
 /-- A morphism out of `M~` is determined by its value on the canonical global sections. -/
-private theorem tildeHomEquiv_apply (F : (Spec R).Modules) (h : tilde M ⟶ F) (m : M) :
-    (((tilde.adjunction (R := R)).homEquiv M F) h).hom m =
-      h.val.app (specGlobalOpen R) ((tilde.toOpen M ⊤).hom m) := rfl
+private theorem tildeHomEquiv_apply (F : (AlgebraicGeometry.Spec R).Modules) (h : AlgebraicGeometry.tilde M ⟶ F) (m : M) :
+    (((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv M F) h).hom m =
+      h.val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m) := rfl
 
 /-- The presheaf-level comparison on the global section `1 ⊗ (ι m₁ ⋯ ι mₙ)`: it is the product
 of the sectionwise degree-one generators at the sections `1 ⊗ mᵢ`. -/
 private theorem specTildeSymmetricPowerPresheafIso_unit_prod_ι (s : Fin n → ↥M) :
-    PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+    PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
         (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M))
           ⟨∏ i : Fin n, SymmetricAlgebra.ι ↥R ↥M (s i), SymmetricAlgebra.prod_ι_mem ↥R s⟩) =
       (⟨∏ i : Fin n, SymmetricAlgebra.ι
-            ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+            ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
             ((specTildePresheaf R M).obj (specGlobalOpen R))
             (specTildePresheafUnit R M (s i)),
           SymmetricAlgebra.prod_ι_mem _ _⟩ :
             SymPow.symmetricPower n
-              ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+              ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
               ((specTildePresheaf R M).obj (specGlobalOpen R))) := by
-  let : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-    ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+  let : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+    ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
       (specGlobalOpen R)).hom.toAlgebra
   refine Subtype.ext ?_
   refine Eq.trans (SymmetricAlgebra.symmetricPowerBaseChange_tmul_prod_ι ↥R
-    ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n 1 s) ?_
-  exact one_smul ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+    ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n 1 s) ?_
+  exact one_smul ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
     (∏ i : Fin n, SymmetricAlgebra.ι
-      ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+      ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
       ((specTildePresheaf R M).obj (specGlobalOpen R))
       (specTildePresheafUnit R M (s i)))
 
@@ -312,17 +314,17 @@ generators at the global sections attached to the `mᵢ`. Those products span th
 so this determines the comparison. -/
 theorem tildeSymmetricPowerIso_hom_prod_ι (s : Fin n → ↥M) :
     (tildeSymmetricPowerIso R M n).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
           ⟨∏ i : Fin n, SymmetricAlgebra.ι ↥R ↥M (s i), SymmetricAlgebra.prod_ι_mem ↥R s⟩) =
       (specTildeAlgebras R M).symmetric.toPresheafGradedAlgebra.homogeneousProd
         (specGlobalOpen R) n
         (fun i => (specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R)
-          ((tilde.toOpen M ⊤).hom (s i))) := by
+          ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (s i))) := by
   refine Eq.trans (tildeSymmetricPowerIso_hom_toOpen R M n _) ?_
   refine Eq.trans (congrArg (specTildeModelCmp R M (n : ℤ))
     (specTildeSymmetricPowerPresheafIso_unit_prod_ι R M n s)) ?_
   refine Eq.trans (SheafOfModules.presheafModelSymmetricPowerIso_prod_ι
-    (Opens.grothendieckTopology ↥(Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
+    (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
     (specTildeModel R M) n (specGlobalOpen R)
     (fun i => specTildePresheafUnit R M (s i))) ?_
   exact congrArg ((specTildeAlgebras R M).symmetric.toPresheafGradedAlgebra.homogeneousProd
@@ -334,7 +336,7 @@ theorem tildeSymmetricPowerIso_hom_prod_ι (s : Fin n → ↥M) :
 /-- The adjoint of the comparison on a product of degree-one generators: `tildeHomEquiv_apply`
 followed by `tildeSymmetricPowerIso_hom_prod_ι`. -/
 private theorem homEquiv_tildeSymmetricPowerIso_prod_ι (s : Fin n → ↥M) :
-    (((tilde.adjunction (R := R)).homEquiv
+    (((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv
       (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M))
       ((specTildeAlgebras R M).symmetricPower n))
       (tildeSymmetricPowerIso R M n).hom).hom
@@ -342,7 +344,7 @@ private theorem homEquiv_tildeSymmetricPowerIso_prod_ι (s : Fin n → ↥M) :
       (specTildeAlgebras R M).symmetric.toPresheafGradedAlgebra.homogeneousProd
         (specGlobalOpen R) n
         (fun i => (specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R)
-          ((tilde.toOpen M ⊤).hom (s i))) :=
+          ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (s i))) :=
   (tildeHomEquiv_apply R _ _ _ _).trans (tildeSymmetricPowerIso_hom_prod_ι R M n s)
 
 /-- In degree zero the comparison takes the algebraic unit to the unit of the symmetric algebra
@@ -352,7 +354,7 @@ theorem tildeSymmetricPowerIso_unit :
       change (1 : SymmetricAlgebra ↥R ↥M) ∈
         (LinearMap.range (SymmetricAlgebra.ι ↥R ↥M)) ^ 0
       simp⟩
-    (((tilde.adjunction (R := R)).homEquiv
+    (((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv
       (ModuleCat.of ↥R (SymPow.symmetricPower 0 ↥R ↥M))
       ((specTildeAlgebras R M).symmetricPower 0))
       (tildeSymmetricPowerIso R M 0).hom).hom x =
@@ -372,12 +374,12 @@ theorem tildeSymmetricPowerIso_generator (m : M) :
         change SymmetricAlgebra.ι ↥R ↥M m ∈
           (LinearMap.range (SymmetricAlgebra.ι ↥R ↥M)) ^ 1
         simp⟩
-    (((tilde.adjunction (R := R)).homEquiv
+    (((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv
       (ModuleCat.of ↥R (SymPow.symmetricPower 1 ↥R ↥M))
       ((specTildeAlgebras R M).symmetricPower 1))
       (tildeSymmetricPowerIso R M 1).hom).hom x =
         ((specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R))
-          ((tilde.toOpen M ⊤).hom m) := by
+          ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m) := by
   intro x
   have hx : x = ⟨∏ _i : Fin 1, SymmetricAlgebra.ι ↥R ↥M m,
       SymmetricAlgebra.prod_ι_mem ↥R _⟩ := Subtype.ext (by simp [x])
@@ -391,7 +393,7 @@ the presheaf model: it is the comparison applied to the unit-image of the sectio
 at `1 ⊗ m`. -/
 private theorem symmetricGenerator_toOpen (m : M) :
     (specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom m) =
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m) =
       specTildeModelCmp R M 1
         (PresheafOfModules.Hom.app
           (PresheafOfModules.symPowIntGen (specTildePresheaf R M))
@@ -400,7 +402,7 @@ private theorem symmetricGenerator_toOpen (m : M) :
     (congrArg ((specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R))
       (tildeModel_inv_unit R M m).symm)
     (SheafOfModules.presheafModelSymmetricPowerIso_gen_unit
-      (Opens.grothendieckTopology ↥(Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
+      (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
       (specTildeModel R M) (specGlobalOpen R) (specTildePresheafUnit R M m)).symm
 
 /-- The multiplication of `Sym(M~)` read through the presheaf model, stated with the two factors
@@ -420,22 +422,22 @@ private theorem specTildeModel_mul (i j : ℤ)
   subst hu
   subst hv
   refine Eq.trans (SheafOfModules.presheafModelSymmetricPowerIso_mul
-    (Opens.grothendieckTopology ↥(Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
+    (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (specTildePresheaf R M) (specTildeAlgebras R M)
     (specTildeModel R M) i j (specGlobalOpen R)
     (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-      (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+      (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
       (PresheafOfModules.symPowInt i (specTildePresheaf R M)))
       (specGlobalOpen R) a)
     (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-      (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+      (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
       (PresheafOfModules.symPowInt j (specTildePresheaf R M)))
       (specGlobalOpen R) b)).symm ?_
   exact congrArg
-    ((SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(Spec R))
+    ((SheafOfModules.presheafModelSymmetricPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M)
       (i + j)).hom.val.app (specGlobalOpen R))
     ((PresheafOfModules.symPowIntGradedAlgebra (specTildePresheaf R M)).sheafify_mul_unit
-      (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)
+      (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)
       i j (specGlobalOpen R) a b)
 
 /-- The multiplication equation read entirely inside the presheaf model: the presheaf-level
@@ -449,7 +451,7 @@ private theorem specTildeModelCmp_heq_mul_gen (m : M)
     HEq
       (specTildeModelCmp R M ((n + 1 : ℕ) : ℤ)
         (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R
-            (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M (n + 1)).hom
+            (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M (n + 1)).hom
             (specGlobalOpen R)
           (specTildePresheafUnit R
             (ModuleCat.of ↥R (SymPow.symmetricPower (n + 1) ↥R ↥M))
@@ -461,11 +463,11 @@ private theorem specTildeModelCmp_heq_mul_gen (m : M)
             (PresheafOfModules.symPowIntGen (specTildePresheaf R M))
             (specGlobalOpen R) (specTildePresheafUnit R M m))
           (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R
-              (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+              (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
             (specTildePresheafUnit R
               (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x)))) := by
-  let : Algebra ↥R ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
-    ((globalSectionsMap (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom).app
+  let : Algebra ↥R ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) :=
+    ((globalSectionsMap (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).app
       (specGlobalOpen R)).hom.toAlgebra
   have hdeg : ((n + 1 : ℕ) : ℤ) = 1 + (n : ℤ) := by push_cast; ring
   refine Stacks.heq_apply
@@ -478,14 +480,14 @@ private theorem specTildeModelCmp_heq_mul_gen (m : M)
   refine Eq.trans (specTildeSymmetricPowerPresheafIso_unit_val R M (n + 1)
     (SymPow.symMulMap n (LinearMap.id : ↥M →ₗ[↥R] ↥M) (m ⊗ₜ[↥R] x))) ?_
   refine Eq.trans (SymmetricAlgebra.symmetricPowerBaseChange_tmul_mul_ι
-    (R := ↥R) (A := ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)))
+    (R := ↥R) (A := ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)))
     (M := ↥M) n m x) ?_
   refine Eq.trans (congrArg (fun z : SymmetricAlgebra
-      ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
-      (↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M) =>
-    SymmetricAlgebra.ι ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
-        (↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M)
-        ((1 : ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] m) * z)
+      ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+      (↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M) =>
+    SymmetricAlgebra.ι ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))
+        (↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ⊗[↥R] ↥M)
+        ((1 : ↥((AlgebraicGeometry.Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) ⊗ₜ[↥R] m) * z)
     (specTildeSymmetricPowerPresheafIso_unit_val R M n x).symm) ?_
   refine Eq.trans ?_ (congrArg (fun k : Stacks.BilinearMap
       (PresheafOfModules.symPowInt 1 (specTildePresheaf R M))
@@ -499,15 +501,15 @@ private theorem specTildeModelCmp_heq_mul_gen (m : M)
     (PresheafOfModules.Hom.app
       (PresheafOfModules.symPowIntGen (specTildePresheaf R M))
       (specGlobalOpen R) (specTildePresheafUnit R M m))
-    (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-        (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+    (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
       (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x))).symm
   exact congrArg (fun z : SymmetricAlgebra
-      ↥(((Spec R).toRingedSpace.presheaf ⋙ forget₂ CommRingCat RingCat).obj (specGlobalOpen R))
+      ↥(((AlgebraicGeometry.Spec R).toRingedSpace.presheaf ⋙ forget₂ CommRingCat RingCat).obj (specGlobalOpen R))
       ((specTildePresheaf R M).obj (specGlobalOpen R)) =>
     z * PresheafOfModules.symPowIntVal (PresheafOfModules.Hom.app
-          (specTildeSymmetricPowerPresheafIso R (Spec R).toRingedSpace
-          (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+          (specTildeSymmetricPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
         (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x)))
     (PresheafOfModules.symPowIntVal_gen (specTildePresheaf R M)
       (specGlobalOpen R) (specTildePresheafUnit R M m)).symm
@@ -518,16 +520,16 @@ to multiplication by the corresponding sheaf generator, part of the symmetric-po
 comparison in every degree. -/
 theorem tildeSymmetricPowerIso_mul_generator (m : M) (x : SymPow.symmetricPower n ↥R ↥M) :
     HEq
-      ((((tilde.adjunction (R := R)).homEquiv
+      ((((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv
         (ModuleCat.of ↥R (SymPow.symmetricPower (n + 1) ↥R ↥M))
         ((specTildeAlgebras R M).symmetricPower (n + 1)))
         (tildeSymmetricPowerIso R M (n + 1)).hom).hom
           (SymPow.symMulMap n (LinearMap.id : ↥M →ₗ[↥R] ↥M) (m ⊗ₜ[↥R] x)))
       (((specTildeAlgebras R M).symmetric.mul 1 (n : ℤ)).app (specGlobalOpen R)
           (((specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R))
-            ((tilde.toOpen M ⊤).hom m))
+            ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m))
           ((tildeSymmetricPowerIso R M n).hom.val.app (specGlobalOpen R)
-            ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom x))) := by
+            ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom x))) := by
   -- Both sides are values of `specTildeModelCmp`: the left one by the comparison on a global
   -- section, the right one because the multiplication of `Sym(M~)` is the one of the model.
   have hleft := Eq.trans
@@ -542,7 +544,7 @@ theorem tildeSymmetricPowerIso_mul_generator (m : M) (x : SymPow.symmetricPower 
       (PresheafOfModules.symPowIntGen (specTildePresheaf R M))
       (specGlobalOpen R) (specTildePresheafUnit R M m))
     (PresheafOfModules.Hom.app (specTildeSymmetricPowerPresheafIso R
-        (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
+        (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n).hom (specGlobalOpen R)
       (specTildePresheafUnit R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) x))
     _ _ (symmetricGenerator_toOpen R M m) (tildeSymmetricPowerIso_hom_toOpen R M n x)
   exact HEq.trans (heq_of_eq hleft)
@@ -558,9 +560,9 @@ variable (R : CommRingCat.{u}) {M N : ModuleCat.{u} R} (f : M ⟶ N) (n : ℕ)
 
 /-- `tilde.map` on the canonical global sections. -/
 private theorem tilde_map_toOpen_apply {X Y : ModuleCat.{u} R} (h : X ⟶ Y) (x : X) :
-    (tilde.map h).val.app (specGlobalOpen R) ((tilde.toOpen X ⊤).hom x) =
-      (tilde.toOpen Y ⊤).hom (h.hom x) :=
-  congrArg (fun k => k.hom x) (tilde.toOpen_map_app h ⊤)
+    (AlgebraicGeometry.tilde.map h).val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen X ⊤).hom x) =
+      (AlgebraicGeometry.tilde.toOpen Y ⊤).hom (h.hom x) :=
+  congrArg (fun k => k.hom x) (AlgebraicGeometry.tilde.toOpen_map_app h ⊤)
 
 /-- `Symⁿ(f)` on a product of degree-one generators. -/
 private theorem symMap_prod_ι (s : Fin n → ↥M) :
@@ -602,46 +604,46 @@ theorem tildeSymmetricPowerIso_natural
     (g : SheafOfModules.GradedAlgebra.UnitalHom (specTildeAlgebras R M).symmetric
       (specTildeAlgebras R N).symmetric)
     (hg : (specTildeAlgebras R M).symmetricGenerator ≫ g.app 1 =
-        tilde.map f ≫ (specTildeAlgebras R N).symmetricGenerator) :
-    tilde.map (ModuleCat.ofHom (SymPow.symMap n f.hom)) ≫
+        AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).symmetricGenerator) :
+    AlgebraicGeometry.tilde.map (ModuleCat.ofHom (SymPow.symMap n f.hom)) ≫
         (tildeSymmetricPowerIso R N n).hom =
       (tildeSymmetricPowerIso R M n).hom ≫ g.app (n : ℤ) := by
   have hgpt : ∀ m : ↥M, (g.app 1).val.app (specGlobalOpen R)
       ((specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom m)) =
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)) =
       (specTildeAlgebras R N).symmetricGenerator.val.app (specGlobalOpen R)
-        ((tilde.toOpen N ⊤).hom (f.hom m)) := fun m =>
+        ((AlgebraicGeometry.tilde.toOpen N ⊤).hom (f.hom m)) := fun m =>
     Eq.trans
-      (congrArg (fun k : tilde M ⟶ (specTildeAlgebras R N).symmetric.piece 1 =>
-        k.val.app (specGlobalOpen R) ((tilde.toOpen M ⊤).hom m)) hg)
+      (congrArg (fun k : AlgebraicGeometry.tilde M ⟶ (specTildeAlgebras R N).symmetric.piece 1 =>
+        k.val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)) hg)
       (congrArg ((specTildeAlgebras R N).symmetricGenerator.val.app (specGlobalOpen R))
         (tilde_map_toOpen_apply R f m))
-  apply ((tilde.adjunction (R := R)).homEquiv _ _).injective
+  apply ((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv _ _).injective
   apply ModuleCat.hom_ext
   refine SymPow.ext_of_prod_ι fun s => ?_
   refine Eq.trans (tildeHomEquiv_apply R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) _ _ _) ?_
   refine Eq.trans ?_
     (tildeHomEquiv_apply R (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) _ _ _).symm
   change (tildeSymmetricPowerIso R N n).hom.val.app (specGlobalOpen R)
-      ((tilde.map (ModuleCat.ofHom (SymPow.symMap n f.hom))).val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
+      ((AlgebraicGeometry.tilde.map (ModuleCat.ofHom (SymPow.symMap n f.hom))).val.app (specGlobalOpen R)
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
           ⟨∏ i : Fin n, SymmetricAlgebra.ι ↥R ↥M (s i),
             SymmetricAlgebra.prod_ι_mem ↥R s⟩)) =
     (g.app (n : ℤ)).val.app (specGlobalOpen R)
       ((tildeSymmetricPowerIso R M n).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥M)) ⊤).hom
           ⟨∏ i : Fin n, SymmetricAlgebra.ι ↥R ↥M (s i),
             SymmetricAlgebra.prod_ι_mem ↥R s⟩))
   refine Eq.trans (congrArg ((tildeSymmetricPowerIso R N n).hom.val.app (specGlobalOpen R))
     (Eq.trans (tilde_map_toOpen_apply R (ModuleCat.ofHom (SymPow.symMap n f.hom)) _)
-      (congrArg ((tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥N)) ⊤).hom)
+      (congrArg ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of ↥R (SymPow.symmetricPower n ↥R ↥N)) ⊤).hom)
         (symMap_prod_ι R f n s)))) ?_
   refine Eq.trans (tildeSymmetricPowerIso_hom_prod_ι R N n (fun i => f.hom (s i))) ?_
   refine Eq.trans ?_ (congrArg ((g.app (n : ℤ)).val.app (specGlobalOpen R))
     (tildeSymmetricPowerIso_hom_prod_ι R M n s)).symm
   refine Eq.trans ?_ (unitalHom_homogeneousProd R n g
     (fun i => (specTildeAlgebras R M).symmetricGenerator.val.app (specGlobalOpen R)
-      ((tilde.toOpen M ⊤).hom (s i)))).symm
+      ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (s i)))).symm
   exact congrArg
     ((specTildeAlgebras R N).symmetric.toPresheafGradedAlgebra.homogeneousProd
       (specGlobalOpen R) n)
@@ -652,3 +654,4 @@ end Naturality
 end AlgebraicGeometry
 
 end
+end Stacks

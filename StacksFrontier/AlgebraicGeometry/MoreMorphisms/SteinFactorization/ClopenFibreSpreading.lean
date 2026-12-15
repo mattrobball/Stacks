@@ -48,27 +48,27 @@ variable {X S : Scheme.{u}}
 
 /-- Every point of the target of an isomorphism `∐ R ⟶ W` comes from one of the summands. -/
 lemma exists_apply_eq_of_isIso_sigmaDesc {ι : Type} {R : ι → Scheme.{u}} {W : Scheme.{u}}
-    (j : ∀ a, R a ⟶ W) [IsIso (Sigma.desc j)] (w : W) : ∃ a y, j a y = w := by
-  obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (Sigma.desc j).base).2 w
+    (j : ∀ a, R a ⟶ W) [IsIso (Limits.Sigma.desc j)] (w : W) : ∃ a y, j a y = w := by
+  obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (Limits.Sigma.desc j).base).2 w
   obtain ⟨⟨a⟩, y, rfl⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (Discrete.functor R) y
   refine ⟨a, y, ?_⟩
-  change (Sigma.desc j) ((Sigma.ι R a) y) = _ at hy
+  change (Limits.Sigma.desc j) ((Sigma.ι R a) y) = _ at hy
   rw [← hy, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
 
 /-- If `∐ R ⟶ W` is an isomorphism, points of distinct summands have distinct images. -/
 lemma eq_of_apply_eq_of_isIso_sigmaDesc {ι : Type} {R : ι → Scheme.{u}} {W : Scheme.{u}}
-    (j : ∀ a, R a ⟶ W) [IsIso (Sigma.desc j)] {b c : ι} (p : R b) (q : R c)
+    (j : ∀ a, R a ⟶ W) [IsIso (Limits.Sigma.desc j)] {b c : ι} (p : R b) (q : R c)
     (hpq : j b p = j c q) : b = c := by
-  have : (Sigma.ι R b ≫ Sigma.desc j) p = (Sigma.ι R c ≫ Sigma.desc j) q := by
+  have : (Sigma.ι R b ≫ Limits.Sigma.desc j) p = (Sigma.ι R c ≫ Limits.Sigma.desc j) q := by
     simpa only [Sigma.ι_comp_desc] using hpq
   rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at this
   exact congrArg Sigma.fst ((sigmaι_eq_iff R b c p q).mp
-    ((ConcreteCategory.bijective_of_isIso (Sigma.desc j).base).1 this))
+    ((ConcreteCategory.bijective_of_isIso (Limits.Sigma.desc j).base).1 this))
 
 /-- If `∐ R ⟶ W` is an isomorphism, the image of a point of the summand `a` lies in the union of
 the images of the summands indexed by `I` exactly when `a ∈ I`. -/
 lemma apply_mem_biUnion_range_iff_of_isIso_sigmaDesc {ι : Type} {R : ι → Scheme.{u}}
-    {W : Scheme.{u}} (j : ∀ a, R a ⟶ W) [IsIso (Sigma.desc j)] (I : Set ι) {a : ι} (y : R a) :
+    {W : Scheme.{u}} (j : ∀ a, R a ⟶ W) [IsIso (Limits.Sigma.desc j)] (I : Set ι) {a : ι} (y : R a) :
     j a y ∈ ⋃ b ∈ I, Set.range (j b).base ↔ a ∈ I := by
   simp only [Set.mem_iUnion, Set.mem_range]
   refine ⟨fun ⟨b, hb, q, hq⟩ => ?_, fun ha => ⟨a, ha, y, rfl⟩⟩
@@ -102,8 +102,8 @@ theorem exists_etaleNeighborhood_isClopen_of_isProper (f : X ⟶ S) [IsProper f]
     [IsLocallyNoetherian S] (s : S) (P Q : Set X) (hP : IsClosed P) (hQ : IsClosed Q)
     (hcover : f ⁻¹' {s} ⊆ P ∪ Q) (hdisj : f ⁻¹' {s} ∩ (P ∩ Q) = ∅) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
-      (A : Set (pullback f U.toBase : Scheme.{u})), IsClopen A ∧
-        ∀ z : (pullback f U.toBase : Scheme.{u}), pullback.snd f U.toBase z = U.point →
+      (A : Set (Limits.pullback f U.toBase : Scheme.{u})), IsClopen A ∧
+        ∀ z : (Limits.pullback f U.toBase : Scheme.{u}), pullback.snd f U.toBase z = U.point →
           (z ∈ A ↔ pullback.fst f U.toBase z ∈ P) := by
   classical
   let g := f.toNormalization
@@ -116,10 +116,10 @@ theorem exists_etaleNeighborhood_isClopen_of_isProper (f : X ⟶ S) [IsProper f]
     Stacks.Flatness.exists_etaleNeighborhood_decomposition π s _ x hx hxinj fun i =>
       Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (π.quasiFiniteAt (x i))
   let I₁ : Set (Option (Fin n)) := some '' {i | g ⁻¹' {x i} ⊆ P}
-  let Z : Set (pullback π U.toBase : Scheme.{u}) := ⋃ a ∈ I₁, Set.range (j a).base
+  let Z : Set (Limits.pullback π U.toBase : Scheme.{u}) := ⋃ a ∈ I₁, Set.range (j a).base
   have hZ : IsClopen Z := Set.Finite.isClopen_biUnion (Set.toFinite _) fun a _ =>
     ⟨(j a).isClosedEmbedding.isClosed_range, (j a).isOpenEmbedding.isOpen_range⟩
-  let ψ : pullback f U.toBase ⟶ pullback π U.toBase :=
+  let ψ : Limits.pullback f U.toBase ⟶ Limits.pullback π U.toBase :=
     pullback.map f U.toBase π U.toBase g (𝟙 _) (𝟙 _) (by simp [hgπ]) (by simp)
   have hψfst : ∀ z, pullback.fst π U.toBase (ψ z) = g (pullback.fst f U.toBase z) := fun z => by
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.lift_fst]

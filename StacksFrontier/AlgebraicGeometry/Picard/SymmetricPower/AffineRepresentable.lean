@@ -41,8 +41,8 @@ attribute [local instance] baseAlgebra
 
 /-- **The charts are open subfunctors of the Hilbert functor.** -/
 theorem isOpenSubfunctor_chartMap (w : Fin d → Γ(X.left, ⊤)) :
-    IsOpenSubfunctorHom (chartMap w) :=
-  isOpenSubfunctor_of_affine (isSheaf_hilbPresheaf X d) _
+    AlgebraicGeometry.IsOpenSubfunctorHom (chartMap w) :=
+  AlgebraicGeometry.isOpenSubfunctor_of_affine (isSheaf_hilbPresheaf X d) _
     (fun T _ => chartMap_injective_of_isAffine w T)
     (fun _ _ p _ _ g hg t' => exists_open_inImage_chartMap w p g hg t')
 
@@ -92,7 +92,7 @@ theorem exists_isChart_of_field (K : Type u) [Field K] (s : Spec (.of K) ⟶ S)
 /-- **The charts cover the Hilbert functor.** -/
 theorem exists_mem_chartLocus {T : Scheme.{u}} (p : (hilbPresheaf X d).obj (op T)) (t : T) :
     ∃ (w : Fin d → Γ(X.left, ⊤)) (O : T.Opens), t ∈ O ∧
-      InImage (chartMap w) ((hilbPresheaf X d).map O.ι.op p) := by
+      AlgebraicGeometry.InImage (chartMap w) ((hilbPresheaf X d).map O.ι.op p) := by
   obtain ⟨s, Z⟩ := p
   let g := T.fromSpecResidueField t
   obtain ⟨w, hw⟩ := exists_isChart_of_field (X := X) (T.residueField t) (g ≫ s)
@@ -113,7 +113,7 @@ variable {S : Scheme.{u}} [IsAffine S] (X : Over S) [IsAffine X.left] (d : ℕ)
 /-- **Stacks Tag 0B99, for the Hilbert presheaf.** The degree-`d` Hilbert functor of points of
 an affine scheme over an affine base, read on all schemes, is representable. -/
 theorem isRepresentable_hilbPresheaf_of_isAffine : (hilbPresheaf X d).IsRepresentable :=
-  isRepresentable_of_isOpenSubfunctor (isSheaf_hilbPresheaf X d)
+  AlgebraicGeometry.isRepresentable_of_isOpenSubfunctor (isSheaf_hilbPresheaf X d)
     (C := fun w : Fin d → Γ(X.left, ⊤) => Chart.chartScheme w) Chart.chartMap
     Chart.isOpenSubfunctor_chartMap
     (fun _ p t => Chart.exists_mem_chartLocus p t)

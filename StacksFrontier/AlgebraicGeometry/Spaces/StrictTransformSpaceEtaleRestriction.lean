@@ -163,20 +163,22 @@ nor that file; a dedup pass should keep one of the two.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The ideal of supported sections under étale restriction -/
 
@@ -364,7 +366,7 @@ theorem strictTransform_exists_of_isQuasiCompact_openComplement (f : X ⟶ A) (b
   exact isQuasicoherentOnSite_supportedSectionsSubmodule B S hS
     (strictTransformPullback B S hS f b).property
     (SheafOfModules.unit (structureRingSheaf B S hS (strictTransformPullback B S hS f b)))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hTclosed
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hTclosed
     (isOpenSubspace_openComplement B S hS (strictTransformPullback B S hS f b).property _ hcl)
     (range_pointsMap_ι_openComplement B S hS _) hqc
 
@@ -531,3 +533,4 @@ end Geometric
 end AlgebraicGeometry.Space
 
 end
+end Stacks

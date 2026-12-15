@@ -41,20 +41,22 @@ Stacks 0DGU, in the model `HasDerivedCategory.standard`.
 * [Stacks Project, Tag 08J6](https://stacks.math.columbia.edu/tag/08J6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite) (X : P.Spaces)
 
 /-- Global sections on the small étale site of `X`: sections over its final object. -/
@@ -107,16 +109,16 @@ def phDerivedGlobalSectionsIso :
   haveI : (phToSmallEtaleAbelianPushforward P E h X).PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
       (phToSmallEtaleAbelianAdjunction P E h X)
-  Functor.rightDerivedFunctorPlusNatIso (phGlobalSectionsIso P E h X) ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ fun _ _ ↦
-      Functor.rightAcyclic_of_injective _ _
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (phGlobalSectionsIso P E h X) ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ fun _ _ ↦
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **The canonical map `RΓ(X_étale, K) ⟶ RΓ_ph(X, a_X⁻¹K)`**: the unit `K ⟶ Ra_{X,*}a_X⁻¹K`
 followed by `RΓ_étale ∘ Ra_{X,*} = RΓ_ph` (Stacks 08J6). -/
 def etaleToPhDerivedGlobalSections :
     (etaleGlobalSections P E h X).rightDerivedFunctorPlus ⟶
-      (CategoryTheory.Sites.abelianInverseImage
-        (phToSmallEtaleMorphism P E h X)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+        (phToSmallEtaleMorphism P E h X))) ⋙
         (phGlobalSections P X).rightDerivedFunctorPlus :=
   (Functor.leftUnitor _).inv ≫
     Functor.whiskerRight (Stacks.ComparingTopologies.derivedPlusAdjunction
@@ -152,8 +154,8 @@ def etaleCohomologyDerivedIsoOfTorsion
         ((etaleGlobalSections P E h X).rightDerivedFunctorPlus.obj K) ≅
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).obj
         ((phGlobalSections P X).rightDerivedFunctorPlus.obj
-          ((CategoryTheory.Sites.abelianInverseImage
-            (phToSmallEtaleMorphism P E h X)).mapDerivedCategoryPlus.obj K)) :=
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+            (phToSmallEtaleMorphism P E h X))).obj K)) :=
   haveI := isIso_etaleToPhDerivedGlobalSections_app P E h X K hK
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
     (asIso ((etaleToPhDerivedGlobalSections P E h X).app K))
@@ -173,7 +175,7 @@ def etaleCohomologyIsoOfTorsion
       (Stacks.Torsion.torsionCohomologyProperty_singleFunctor _ F hF) q ≪≫
     (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
       ((phGlobalSections P X).rightDerivedFunctorPlus.mapIso
-        (Functor.mapDerivedCategoryPlusObjSingleIso _ F)) ≪≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso _ F)) ≪≫
     CategoryTheory.rightDerivedPlusObjIso _ _ q
 
 /-- **The example of Stacks 0DGV.** For a torsion abelian group `A`,
@@ -194,3 +196,4 @@ def etaleCohomologyConstantIsoOfTorsion (A : AddCommGrpCat.{u + 1}) (hA : IsAddT
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

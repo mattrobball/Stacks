@@ -98,14 +98,14 @@ abbrev homComplexComparison
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B).obj ⟶
       ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op (DerivedCategory.Q.obj A))).obj
         (DerivedCategory.Q.obj B) :=
-  RingedSite.strictlyPerfectHomComparison (Stacks.SheafOfModules.ringedSite Z.sheaf)
-    (RingedSite.derivedInternalHomOfBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf)) A B
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (Stacks.SheafOfModules.ringedSite Z.sheaf)
+    (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf)) A B
 
 /-- The transpose of the comparison of Tag 08DM at a K-flat source, on a ringed space. -/
 theorem derivedCurryHomEquiv_homComplexComparison
     (A B : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) ℤ)
     (hA : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Z A) :
-    RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
         (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B).obj)
         (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B) (homComplexComparison Z A B) =
@@ -113,7 +113,7 @@ theorem derivedCurryHomEquiv_homComplexComparison
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B).obj A ≫
         DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.cochainEvaluation
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B) := by
-  convert RingedSite.derivedCurryHomEquiv_strictlyPerfectHomComparison
+  convert AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_strictlyPerfectHomComparison
     (Stacks.SheafOfModules.ringedSite Z.sheaf) A B hA using 1
   rfl
 
@@ -121,7 +121,7 @@ theorem derivedCurryHomEquiv_homComplexComparison
 theorem derivedCurryHomEquiv_toEquiv_homComplexComparison
     (A B : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) ℤ)
     (hA : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Z A) :
-    (RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
+    (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
         (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B).obj)
         (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)).toEquiv

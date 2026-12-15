@@ -33,7 +33,8 @@ A ring morphism `ψ : S →+* E` whose values are central, closed and of degree 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -121,7 +122,7 @@ lemma centerRingHom_app (s : S) (M : DifferentialGradedModule.{u, v, w} E) :
 
 /-- The same ring morphism, read in the center of the homotopy category `K(E, d)`. -/
 def homotopyCenterRingHom : S →+* CatCenter (HomotopyCategory.{u, v, w} E) :=
-  (CatCenter.quotientRingHom (homotopyRel E)).comp (centerRingHom.{u, v, w} ψ hψ)
+  (CategoryTheory.CatCenter.quotientRingHom (homotopyRel E)).comp (centerRingHom.{u, v, w} ψ hψ)
 
 /-- The component of `homotopyCenterRingHom ψ hψ s` at the image of `M` in `K(E, d)` is the image
 of right multiplication by `ψ s`. -/
@@ -150,3 +151,4 @@ def derivedLinearOfCentral : Linear S (derivedCategory.{u, v, w} E) :=
   Linear.ofRingMorphism (derivedCenterRingHom.{u, v, w} ψ hψ)
 
 end DifferentialGradedModule
+end Stacks

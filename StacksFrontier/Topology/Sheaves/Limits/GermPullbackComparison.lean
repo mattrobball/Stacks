@@ -100,7 +100,7 @@ lemma germPullback_eval_ofSection {Y Z : TopCat.{u}} (g : Z → Y)
     (F : Y.Presheaf (Type u)) {W : Opens Z} {V : Opens Y}
     (hV : ∀ z : W, g z.val ∈ V) (s : F.obj (op V)) (z : W) :
     germPullback_eval g F (GermPullback.ofSection hV s) z =
-      F.germOfSize V (g z.val) (hV z) s := by
+      (Stacks.TopCat.Presheaf.germOfSize F V (g z.val) (hV z) s) := by
   simp only [germPullback_eval, GermPullback.ofSection_val]
   rfl
 

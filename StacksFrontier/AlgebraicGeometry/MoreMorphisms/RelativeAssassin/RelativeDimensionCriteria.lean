@@ -132,7 +132,7 @@ private noncomputable def closureFiberIncl (f : X ⟶ S) (Y : X.IdealSheafData) 
     (Y.subschemeι ≫ f).fiber s → f.fiber s := fun a =>
   (f.fiberHomeo s).symm ⟨Y.subschemeι ((Y.subschemeι ≫ f).fiberι s a), by
     simpa only [Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.comp_apply] using
-      (Y.subschemeι ≫ f).apply_fiberι s a⟩
+      (AlgebraicGeometry.Scheme.Hom.apply_fiberι (Y.subschemeι ≫ f) s a)⟩
 
 /-- The inclusion of fibres is compatible with the two fibre embeddings. -/
 private theorem fiberι_closureFiberIncl (f : X ⟶ S) (Y : X.IdealSheafData) (s : S)
@@ -158,7 +158,7 @@ private theorem range_closureFiberIncl (f : X ⟶ S) (Y : X.IdealSheafData) (s :
     exact ⟨_, (fiberι_closureFiberIncl f Y s a).symm⟩
   · rintro ⟨y, hy⟩
     have hgy : (Y.subschemeι ≫ f) y = s := by
-      rw [Scheme.Hom.comp_apply, hy, f.apply_fiberι]
+      rw [Scheme.Hom.comp_apply, hy, (AlgebraicGeometry.Scheme.Hom.apply_fiberι f)]
     refine ⟨((Y.subschemeι ≫ f).fiberHomeo s).symm ⟨y, hgy⟩, ?_⟩
     apply (f.fiberι s).isEmbedding.injective
     rwa [fiberι_closureFiberIncl, (Y.subschemeι ≫ f).fiberι_fiberHomeo_symm s ⟨y, hgy⟩]
@@ -196,7 +196,7 @@ private theorem mem_relativeAssassin_of_mem_genericPoints_fiber (f : X ⟶ S)
   have hrel := (Stacks.Divisors.mem_associatedPoints_fiber_iff_mem_relativeAssassin f F (f ξ)
     (f.asFiber ξ)).mp (AlgebraicGeometry.mem_associatedPoints_of_mem_supp_of_specialization
       (f.fiber (f ξ)) Fξ (f.asFiber ξ) hmem fun y _ hy =>
-        (mem_genericPoints_iff_forall_specializes_eq (f.asFiber ξ)).1 hξ y hy)
+        (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq (f.asFiber ξ)).1 hξ y hy)
   rwa [f.fiberι_asFiber ξ] at hrel
 
 /-- A morphism all of whose fibre components have dimension `d` has relative dimension `d`. -/
@@ -209,7 +209,7 @@ theorem relativeDimension_of_forall_component (f : X ⟶ S) [LocallyOfFiniteType
   have hlocal : ∀ z : f.fiber s, topologicalKrullDimAt (f.fiber s) z = (d : WithBot ℕ∞) := by
     intro z
     obtain ⟨Z, hZ, -, hZd⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
         (S.residueField s) (f.fiber s) (f.fiberToSpecResidueField s) z
     exact hZd.symm.trans (hdim s Z hZ)
   obtain ⟨z⟩ := hne
@@ -277,11 +277,11 @@ fibre. -/
 private theorem mem_genericPoints_asFiber (f : X ⟶ S) (ξ : X)
     (hξ : ∀ w : X, f w = f ξ → w ⤳ ξ → w = ξ) :
     f.asFiber ξ ∈ genericPoints (f.fiber (f ξ)) := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro y hy
   apply (f.fiberι (f ξ)).isEmbedding.injective
   rw [f.fiberι_asFiber ξ]
-  refine hξ _ (f.apply_fiberι (f ξ) y) ?_
+  refine hξ _ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f (f ξ) y)) ?_
   simpa only [f.fiberι_asFiber ξ] using hy.map (f.fiberι (f ξ)).continuous
 
 /-- **The fibre dimension along a generalization.** Let `f : X ⟶ S` be locally of finite type and
@@ -322,7 +322,7 @@ one the source's last sentence allows; flatness of `F` over `S` everywhere, whic
 list asks for, gives it as `fun s z _ => hF _`. -/
 @[stacks 0GSK "first set of hypotheses"]
 theorem relativeDimension_of_isGenericPoint_of_trdeg (f : X ⟶ S) [LocallyOfFiniteType f]
-    [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+    [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hsupp : SheafOfModules.supp F = Set.univ)
     (hflat : ∀ (s : S) (z : f.fiber s), z ∈ genericPoints (f.fiber s) →
       AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s z))
@@ -342,8 +342,8 @@ theorem relativeDimension_of_isGenericPoint_of_trdeg (f : X ⟶ S) [LocallyOfFin
     rw [topologicalKrullDim_eq_at_generic_component
         (S.residueField (f ξ)) (f.fiber (f ξ)) (f.fiberToSpecResidueField (f ξ))
         (f.asFiber ξ) Set.univ hfibC hfib,
-      topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk_add_trdeg f ξ,
-      ringKrullDim_stalk_eq_zero_of_mem_genericPoints (f.fiber (f ξ)) (f.asFiber ξ)
+      AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk_add_trdeg f ξ,
+      AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints (f.fiber (f ξ)) (f.asFiber ξ)
         (mem_genericPoints_of_isGenericPoint hfibC hfib),
       zero_add, hd']
     rfl
@@ -451,12 +451,12 @@ theorem relativeDimension_of_dense_fiber_of_component_dim (f : X ⟶ S) [Locally
   let c : f.fiber s := genericPoints.ofComponent ⟨C, hC⟩
   obtain ⟨p, hpgen, hspec⟩ := exists_mem_genericPoints_specializes f η hdense (f.fiberι s c)
   set ξ : X := f.fiberι η p with hξdef
-  have hfξ : f ξ = η := f.apply_fiberι η p
+  have hfξ : f ξ = η := (AlgebraicGeometry.Scheme.Hom.apply_fiberι f η p)
   have hmin : ∀ w : X, f w = f ξ → w ⤳ ξ → w = ξ := by
     intro w hw hwξ
     rw [hfξ] at hw
     obtain ⟨w', rfl⟩ : w ∈ Set.range (f.fiberι η) := by rwa [f.range_fiberι η]
-    rw [(mem_genericPoints_iff_forall_specializes_eq p).1 hpgen w'
+    rw [(Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq p).1 hpgen w'
       ((f.fiberι η).isEmbedding.isInducing.specializes_iff.mp hwξ), hξdef]
   have hDcomp : closure ({p} : Set (f.fiber η)) ∈ irreducibleComponents (f.fiber η) := hpgen
   exact (topologicalKrullDim_component_fiber_eq_of_specializes f F hsupp hflat ξ hmin s c

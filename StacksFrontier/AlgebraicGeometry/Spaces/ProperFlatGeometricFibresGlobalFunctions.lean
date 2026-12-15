@@ -32,19 +32,21 @@ Stacks 0E6B carried out in the source's proof, through Spaces over Fields, Lemma
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The field-valued point `Spec K ⟶ Spec k ⟶ Y` attached to a field-valued point `p` of `Y` with
 field `k` and a field extension `K/k` whose spectrum lies in the site. -/
 noncomputable def FieldValuedPoint.extend (p : FieldValuedPoint B S hS Y) (K : Type u) [Field K]
-    [Algebra p.carrier K] (hK : B.Contains (Spec (.of K))) : FieldValuedPoint B S hS Y where
+    [Algebra p.carrier K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) : FieldValuedPoint B S hS Y where
   carrier := K
   contained := hK
   toBase := (specMapOfExtension B p.carrier p.contained K hK ≫
@@ -54,16 +56,16 @@ noncomputable def FieldValuedPoint.extend (p : FieldValuedPoint B S hS Y) (K : T
 /-- The field of the extended point `p.extend B S hS K hK` is `K`. -/
 @[simp]
 theorem FieldValuedPoint.extend_carrier (p : FieldValuedPoint B S hS Y) (K : Type u) [Field K]
-    [Algebra p.carrier K] (hK : B.Contains (Spec (.of K))) : (p.extend B S hS K hK).carrier = K :=
+    [Algebra p.carrier K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) : (p.extend B S hS K hK).carrier = K :=
   rfl
 
 /-- **The fibre over an extended point is the base change of the fibre.** For a field-valued
 point `p` of `Y` with field `k` and an extension `K/k`, the fibre of `f` over `Spec K ⟶ Y` is the
 base change along `K/k` of the fibre of `f` over `p`. -/
 noncomputable def fibreOverFieldValuedPointExtendIso (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y)
-    (K : Type u) [Field K] [Algebra p.carrier K] (hK : B.Contains (Spec (.of K))) :
+    (K : Type u) [Field K] [Algebra p.carrier K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     (fibreOverFieldValuedPoint B S hS f (p.extend B S hS K hK) :
-        (BigFppfOver B (Spec (.of K)) hK)ᵒᵖ ⥤ Type u) ≅
+        (BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u) ≅
       fieldBaseChange B p.carrier p.contained (fibreOverFieldValuedPoint B S hS f p) K hK :=
   (nonempty_restrictedFibre_iso_relocalizeRestrict B S hS f p.contained hK ⟨p.toBase⟩
     (specMapOfExtension B p.carrier p.contained K hK) p.value).some
@@ -75,24 +77,25 @@ and let `p : Spec k ⟶ Y` be a field-valued point whose fibre `X_k` is proper o
 theorem bijective_algebraMap_globalFunctions_fibre_of_geometricFibres (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hred : ∀ y : GeometricPoint B S hS Y,
-      HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS f y.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (hconn : ∀ y : GeometricPoint B S hS Y,
-      ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS f y.val))
     (p : FieldValuedPoint B S hS Y)
     (z : fibreOverFieldValuedPoint B S hS f p ⟶ yoneda.obj (Over.mk (𝟙 (B.obj p.contained))))
-    (hz : IsProper B (Spec (.of p.carrier)) p.contained z) :
+    (hz : IsProper B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained z) :
     Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f p))) := by
   refine bijective_algebraMap_globalFunctions_of_isProper B p.carrier p.contained _
     (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY p) z hz
     (fun K _ _ _ hK => ?_) (fun K _ _ _ hK => ?_)
-  · exact (hasEtaleLocalProperty_iff_of_iso B (Spec (.of K)) hK _
+  · exact (hasEtaleLocalProperty_iff_of_iso B (AlgebraicGeometry.Spec (.of K)) hK _
       (fibreOverFieldValuedPointExtendIso B S hS f p K hK)).mp (hred ⟨p.extend B S hS K hK, ‹_›⟩)
-  · exact connectedSpace_of_presheafIso B (Spec (.of K)) hK
+  · exact connectedSpace_of_presheafIso B (AlgebraicGeometry.Spec (.of K)) hK
       (fibreOverFieldValuedPointExtendIso B S hS f p K hK) (hconn ⟨p.extend B S hS K hK, ‹_›⟩)
 
 end AlgebraicGeometry.Space
+end Stacks

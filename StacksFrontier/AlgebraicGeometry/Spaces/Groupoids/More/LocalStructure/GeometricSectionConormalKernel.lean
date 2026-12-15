@@ -74,24 +74,26 @@ defining ideal at a geometric point and is not a clause of any tag, exactly as i
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] FinallySmall.preservesColimitsOfShape_of_isFiltered
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W X : AlgebraicSpaces B S hS}
 
 private theorem Γ_toScheme_comp {T₁ T₂ T₃ : BigFppfOver B S hS} (g : T₁ ⟶ T₂)
-    (h : T₂ ⟶ T₃) (c : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₃))) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g ≫ h)).op).hom c =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom c) := by
+    (h : T₂ ⟶ T₃) (c : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₃))) :
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g ≫ h)).op).hom c =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom c) := by
   rw [Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp]
   rfl
 
@@ -103,7 +105,7 @@ theorem exists_germ_of_mem_ker_etaleLocalRingMap (i : W ⟶ X)
     (ha : a ∈ RingHom.ker (etaleLocalRingMap W.property i.hom z)) :
     ∃ (N : SmallEtaleNeighborhood (geometricPointMap i.hom z))
       (y : (structurePresheaf B S hS X.obj).obj (op N.chart)),
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd N.chart.obj.hom)).op).hom y = 0
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd N.chart.obj.hom)).op).hom y = 0
         ∧ etaleLocalRingGerm B S hS X.obj (geometricPointMap i.hom z) (op N) y = a := by
   classical
   obtain ⟨N, f, hNf⟩ :=
@@ -111,7 +113,7 @@ theorem exists_germ_of_mem_ker_etaleLocalRingMap (i : W ⟶ X)
   have hNf' : etaleLocalRingGerm B S hS X.obj (geometricPointMap i.hom z) N f = a := hNf
   have hzero : etaleLocalRingGerm B S hS W.obj z
       (op ((SmallEtaleNeighborhood.baseChange B S hS i hi.rep z).obj N.unop))
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hi.rep.snd N.unop.chart.obj.hom)).op).hom f) =
       etaleLocalRingGerm B S hS W.obj z
         (op ((SmallEtaleNeighborhood.baseChange B S hS i hi.rep z).obj N.unop)) 0 :=
@@ -129,12 +131,12 @@ theorem exists_germ_of_mem_ker_etaleLocalRingMap (i : W ⟶ X)
   obtain ⟨V₀, ⟨k⟩⟩ := SmallEtaleNeighborhood.exists_baseChange_hom B S hS i hi z M.unop
   obtain ⟨V, α, β, hαβ⟩ := SmallEtaleNeighborhood.exists_baseChange_factorization
     B S hS i hi z V₀ N.unop (k ≫ ψ.unop)
-  refine ⟨V, (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  refine ⟨V, (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map β.hom)).op).hom f, ?_,
     (DFunLike.congr_fun (etaleLocalRingGerm_comp_map B S hS β) f).trans hNf'⟩
-  have hψ0 : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have hψ0 : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ψ.unop.hom.hom.left).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hi.rep.snd N.unop.chart.obj.hom)).op).hom f) = 0 := by
     change ((spaceSections (x := z)).map ψ).hom _ =
       ((spaceSections (x := z)).map ψ).hom 0 at hψ
@@ -147,19 +149,19 @@ theorem exists_germ_of_mem_ker_etaleLocalRingMap (i : W ⟶ X)
       m.hom.hom.left) hαβ.symm
   refine Eq.trans
     ((Γ_toScheme_comp B S hS (hi.rep.snd V.chart.obj.hom) β.hom.hom.left f).symm.trans
-      (congrArg (fun m => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom f)
+      (congrArg (fun m => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom f)
         (smallBaseChange_map_snd B S hS i hi.rep β.hom).symm)) ?_
   refine (Γ_toScheme_comp B S hS ((smallBaseChange B S hS i hi.rep).map β.hom).hom.left
     (hi.rep.snd N.unop.chart.obj.hom) f).trans ?_
-  refine (congrArg (fun m => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  refine (congrArg (fun m => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (hi.rep.snd N.unop.chart.obj.hom)).op).hom f)) hbc).trans ?_
   refine (Γ_toScheme_comp B S hS ((smallBaseChange B S hS i hi.rep).map α.hom).hom.left
     (k.hom.hom.left ≫ ψ.unop.hom.hom.left) _).trans ?_
-  refine Eq.trans (congrArg (fun c => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  refine Eq.trans (congrArg (fun c => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     ((smallBaseChange B S hS i hi.rep).map α.hom).hom.left).op).hom c)
     ((Γ_toScheme_comp B S hS k.hom.hom.left ψ.unop.hom.hom.left _).trans
-      ((congrArg (fun c => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      ((congrArg (fun c => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         k.hom.hom.left).op).hom c) hψ0).trans (map_zero _)))) (map_zero _)
 
 /-- **The kernel of the map of étale local rings along a closed immersion.**  An element of
@@ -172,7 +174,7 @@ theorem mem_ker_etaleLocalRingMap_iff (i : W ⟶ X) (hi : IsClosedImmersion B S 
     a ∈ RingHom.ker (etaleLocalRingMap W.property i.hom z) ↔
       ∃ (N : SmallEtaleNeighborhood (geometricPointMap i.hom z))
         (y : (structurePresheaf B S hS X.obj).obj (op N.chart)),
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd N.chart.obj.hom)).op).hom y = 0
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hi.rep.snd N.chart.obj.hom)).op).hom y = 0
           ∧ etaleLocalRingGerm B S hS X.obj (geometricPointMap i.hom z) (op N) y = a := by
   refine ⟨exists_germ_of_mem_ker_etaleLocalRingMap B S hS i hi z a, ?_⟩
   rintro ⟨N, y, hy, rfl⟩
@@ -249,3 +251,4 @@ def quotientConormalGeometricStalkIdealEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,9 +49,10 @@ above object `K₀` of `D(O₀)` is `K ⊗^L_O O₀` for some `K ∈ D⁻(O)`, t
 * [Stacks Project, Tag 0DIU](https://stacks.math.columbia.edu/tag/0DIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
   IsExtensionOfScalars)
 
@@ -256,3 +257,4 @@ end Forward
 end Deformation.ComplexLift
 
 end
+end Stacks

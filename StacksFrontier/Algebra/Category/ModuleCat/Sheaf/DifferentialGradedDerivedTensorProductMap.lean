@@ -62,13 +62,15 @@ form in which the proof uses it.
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
@@ -78,7 +80,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {P : DifferentialGradedModule.{u, u, u} A}
 
 /-- **Tensoring a K-flat module with a quasi-isomorphism of right `A.op`-modules, in the second
@@ -207,8 +209,8 @@ theorem isIso_derivedTensorProductMap_app {ν : N ⟶ N'}
     {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
-          (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) ∧
-      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) :
+          (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) ∧
+      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) :
     IsIso ((derivedTensorProductMap ν).app
       ((toDerivedCategory A).obj ((HomotopyCategory.quotient A).obj P))) := by
   have : HasSheafify X.J AddCommGrpCat.{u} := inferInstance
@@ -261,3 +263,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

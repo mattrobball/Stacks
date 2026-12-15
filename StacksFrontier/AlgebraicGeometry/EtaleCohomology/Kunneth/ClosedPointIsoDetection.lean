@@ -85,7 +85,7 @@ theorem isIso_iff_forall_isIso_hypercohomology_of_closedPointSupport
     (K : Type u) [Field K] [IsSepClosed K] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of K))
     [LocallyOfFiniteType f] [QuasiCompact f]
     {A B : DerivedCategory (Sheaf Z.smallEtaleTopology Ab.{u + 1})} (φ : A ⟶ B)
-    (hφ : ∀ (p : GeometricPoint Z) (i : ℤ), ¬ IsClosed ({p.hom default} : Set Z) →
+    (hφ : ∀ (p : AlgebraicGeometry.GeometricPoint Z) (i : ℤ), ¬ IsClosed ({p.hom default} : Set Z) →
       IsIso ((Scheme.pointSmallEtale p.hom).sheafFiber.map
         ((DerivedCategory.homologyFunctor (Sheaf Z.smallEtaleTopology Ab.{u + 1}) i).map φ))) :
     IsIso φ ↔ ∀ i : ℤ, IsIso ((DerivedCategory.homologyFunctor Ab.{u + 1} i).map
@@ -96,7 +96,7 @@ theorem isIso_iff_forall_isIso_hypercohomology_of_closedPointSupport
   have hRT : RΓ.mapTriangle.obj T ∈ distTriang _ := RΓ.map_distinguished _ hT
   rw [show IsIso φ ↔ IsIso T.mor₁ from Iff.rfl, ← Triangle.isZero₃_iff_isIso₁ T hT]
   change IsZero Q ↔ _
-  rw [SmallEtale.isZero_iff_forall_isZero_hypercohomology_of_closedPointSupport Z K f Q
+  rw [AlgebraicGeometry.SmallEtale.isZero_iff_forall_isZero_hypercohomology_of_closedPointSupport Z K f Q
     (fun p i hp => isZero_map_homology_obj₃ _ hT i (@IsIso.epi_of_iso _ _ _ _ _ (hφ p i hp))
       (@IsIso.mono_of_iso _ _ _ _ _ (hφ p (i + 1) hp)))]
   constructor

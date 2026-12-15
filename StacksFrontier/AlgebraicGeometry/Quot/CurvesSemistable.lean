@@ -39,11 +39,13 @@ change at a field-valued point is the fibre of the original family at the compos
 * [Stacks Project, Tag 0E70](https://stacks.math.columbia.edu/tag/0E70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,7 +53,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- Pullback of global regular functions along an isomorphism of algebraic spaces is bijective:
 pullback along the inverse is a two-sided inverse. -/
-theorem Space.globalFunctionsMap_bijective_of_iso {S : Scheme.{u}} {hS : B.Contains S}
+theorem Space.globalFunctionsMap_bijective_of_iso {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V : AlgebraicSpaces B S hS} (e : V ≅ U) :
     Function.Bijective (Space.globalFunctionsMap B S hS e.hom) := by
   refine Function.bijective_iff_has_inverse.mpr
@@ -93,3 +95,4 @@ abbrev CurvesSemistable :=
 end AlgebraicGeometry
 
 end
+end Stacks

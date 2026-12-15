@@ -77,7 +77,7 @@ datum is `p' + 1`, and `Stacks.AmplePullbackDatum.splitIso` is the regrouping
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory Stacks.ModuleStalk
 open Stacks.AmpleEventualGeneration (tensorPowAdd)
 open Stacks.AmpleLocallyClosed (pullbackModule)

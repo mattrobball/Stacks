@@ -84,15 +84,17 @@ construction of **Stacks 06N3** is no tag of its own, its registration sitting o
 * [Stacks Project, Theorem 101.21.6 (Tag 06N3)](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The field-valued point in the spelling of Stacks 06PU -/
 
@@ -104,7 +106,7 @@ by its underlying functor. -/
 theorem schemeStackMap_id (V : BigFppfOver B S hS) :
     schemeStackMap.{u, w} B S hS (𝟙 V) = 𝟙 (schemeStack.{u, w} B S hS V) :=
   Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' (Over.mapId_eq V)))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' (Over.mapId_eq V)))
 
 /-- **An isomorphism of the site induces a bijection on the points of the represented algebraic
 stacks.** Functoriality of `AlgebraicGeometry.Stack.schemeStackMap` and of
@@ -132,12 +134,12 @@ The underlying scheme of `fieldPointObject B S hS k hk toBase` is `Spec k` on th
 isomorphism of objects of the site is `ι` itself: the functor to schemes is fully faithful, and
 the triangle over `S` commutes by the definition of the transported structure morphism. -/
 theorem exists_contains_hom_iso_fieldPointObject (V : BigFppfOver B S hS) (k : Type u) [Field k]
-    (ι : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) :
-    ∃ (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (ι : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) :
+    ∃ (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (e : V ≅ fieldPointObject B S hS k hk toBase),
       (BigFppfOver.toScheme B S hS).map e.hom = ι.hom := by
-  have hk : B.Contains (Spec (.of k)) := by
-    change (Spec (.of k)).size < B.cutoff
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k))) < B.cutoff
     rw [← Scheme.size_congr ι]
     exact V.left.property
   refine ⟨hk, ι.inv ≫ (BigFppfSite.inclusion B).map V.hom, Over.isoMk
@@ -150,7 +152,7 @@ theorem exists_contains_hom_iso_fieldPointObject (V : BigFppfOver B S hS) (k : T
     (BigFppfSite.inclusion B).map V.hom
   rw [Iso.hom_inv_id_assoc]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The unramified field-valued point of Stacks 06N3 in the spelling of Stacks 06PU.** At a
 finite type point `x` of a DM algebraic stack there are a field `k` of the working universe with
@@ -181,8 +183,8 @@ theorem exists_fieldPointObject_schemeStack_range_eq_singleton
     (h𝒳 : AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳)
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
     (hx : IsFiniteTypePoint.{u, w} B S hS 𝒳 x) :
-    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (Spec (.of k)))
-      (toBase : Spec (.of k) ⟶ S)
+    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳),
       RelativeProperty B S hS (Space.unramifiedMorphismProperty B S hS) g.hom ∧
         Set.range (AlgebraicStacks.pointsMap B S hS g) = {x} := by
@@ -221,8 +223,8 @@ theorem exists_fieldPointObject_schemeStack_range_eq_singleton
       (schemeStackMap.{u, w} B S hS e.inv).hom hrepe
       (yoneda.obj (fieldPointObject B S hS F.carrier hk toBase)) (yoneda.obj F.base)
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)).2 ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)).2 ?_
     rw [representingMap_schemeStackMap.{u, w} B S hS e.inv]
     exact Space.isUnramified_of_isEtale B S hS (Space.isEtale_of_isIso B S hS (yoneda.map e.inv))
   refine ⟨F.carrier, F.field, hk, toBase, schemeStackMap.{u, w} B S hS e.inv ≫ u,
@@ -236,13 +238,13 @@ theorem exists_fieldPointObject_schemeStack_range_eq_singleton
 /-! ### The étale chart of the fibre, transported along a representing isomorphism -/
 
 variable (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 include hFsp in
 /-- **The unramifiedness clause of the fibre hypothesis of Stacks 06N2, from an étale chart of a
@@ -273,11 +275,11 @@ theorem exists_fibreIsUnramifiedNear_of_iso_etaleChart_unramifiedAt
       fibreSpaceStructureMorphism B S hS 𝒳 U hU k hk toBase f g Fsp eF)
     {A : BigFppfOver B S hS} (a : yoneda.obj A ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (q : A ⟶ fieldPointObject B S hS k hk toBase) (hq : a ≫ ζ = yoneda.map q)
     (v : (BigFppfOver.toScheme B S hS).obj A)
-    (hv : _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map q) v) :
+    (hv : UnramifiedAt ((BigFppfOver.toScheme B S hS).map q) v) :
     ∃ xF : Space.points B S hS Fsp,
       FibreIsUnramifiedNear.{u, w} B S hS 𝒳 U hU k hk toBase f g
         (spacePointMap B S hS Fsp (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val
@@ -285,10 +287,10 @@ theorem exists_fibreIsUnramifiedNear_of_iso_etaleChart_unramifiedAt
             (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val eF).functor xF) := by
   let E0 : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   let : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let : E0.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let : E0.presheaf.RespectsIso := MorphismProperty.relative_respectsIso E0
@@ -306,3 +308,4 @@ theorem exists_fibreIsUnramifiedNear_of_iso_etaleChart_unramifiedAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

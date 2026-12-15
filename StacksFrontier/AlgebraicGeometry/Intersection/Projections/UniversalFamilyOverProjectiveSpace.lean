@@ -209,7 +209,7 @@ section attached to its image in `Sym⁰_k(W)`. -/
 theorem smul_twistGlobalSections (n : ℕ) (c : k)
     (s : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (grading k W) n) :
     (c • (show (globalSectionsFunctor (projectiveSpaceOfModuleToSpec k W)).obj
-        (twistingSheaf (grading k W) (n : ℤ)) from s) :
+        (ProjectiveSpectrum.Proj.twistingSheaf (grading k W) (n : ℤ)) from s) :
       AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (grading k W) n) =
       degreeZeroRingToGlobalSections (grading k W) (algebraMap k (grading k W 0) c) • s := by
   rw [← structureMorphism_appTop_eq]
@@ -231,17 +231,17 @@ theorem degreeSection_smul_of_coe_eq_mul (n : ℕ) (z : 𝒮 0) (a b : 𝒮 n)
       degreeZeroRingToGlobalSections 𝒮 z •
         AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a := by
   let : Module (𝒮 0)
-      ((associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))).val.obj (op ⊤)) :=
+      ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))).val.obj (op ⊤)) :=
     Module.compHom _ (degreeZeroRingToGlobalSections 𝒮)
   have h : (⟨(b : S), mem_twistGrading_zero 𝒮 b⟩ :
-        twistGrading (S := S) 𝒮 (n : ℤ) 0) =
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0) =
       z • (⟨(a : S), mem_twistGrading_zero 𝒮 a⟩ :
-        twistGrading (S := S) 𝒮 (n : ℤ) 0) :=
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0) :=
     Subtype.ext (show (b : S) = (z : S) • (a : S) by rw [hb, smul_eq_mul])
-  change degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))
+  change degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))
       ⟨(b : S), mem_twistGrading_zero 𝒮 b⟩ = _
   rw [h]
-  exact map_smul (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))) z _
+  exact map_smul (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))) z _
 
 end Grading
 
@@ -265,10 +265,10 @@ of `ModuleCat k` for the structure the global sections carry through the structu
 def degreeSectionLinear (n : ℕ) :
     ModuleCat.of (CommRingCat.of k) (grading k W n) ⟶
       (globalSectionsFunctor (projectiveSpaceOfModuleToSpec k W)).obj
-        (twistingSheaf (grading k W) (n : ℤ)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (grading k W) (n : ℤ)) :=
   ofLinearMap
     { toFun := AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (grading k W) n
-      map_add' a b := map_add (degreeSectionHom (grading k W) n) a b
+      map_add' a b := map_add (ProjectiveSpectrum.Proj.degreeSectionHom (grading k W) n) a b
       map_smul' c a := by
         change AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (grading k W) n (c • a) = _
         rw [degreeSection_smul, ← smul_twistGlobalSections]
@@ -306,11 +306,11 @@ def scalarSection (c : k) : globalFunctions k W :=
 /-- `F(n)`, the `n`-th twist of a module on `𝐏(W)`. -/
 abbrev twistObj (F : (projectiveSpaceOfModule k W).Modules) (n : ℤ) :
     (projectiveSpaceOfModule k W).Modules :=
-  twistSheafOfModules (grading k W) F n
+  ProjectiveSpectrum.Proj.twistSheafOfModules (grading k W) F n
 
 /-- `𝒪(n)` on `𝐏(W)`. -/
 abbrev twistStructureSheaf (n : ℤ) : (projectiveSpaceOfModule k W).Modules :=
-  twistingSheaf (grading k W) n
+  ProjectiveSpectrum.Proj.twistingSheaf (grading k W) n
 
 /-- **The scalar action on the global sections of a module on `𝐏(W)` is the action of the
 corresponding global function.** -/
@@ -330,19 +330,19 @@ def tensorGlobalSections (F : (projectiveSpaceOfModule k W).Modules) (n : ℤ) :
     (ModuleCat.Hom.hom (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
       (ProjectiveSpectrum.Proj.structureSheaf (grading k W))).unit.app
         (PresheafOfModules.tensorObj (O := structurePresheaf k W) F.val
-          (twistingSheaf (grading k W) n).val)).app (op ⊤)))
+          (ProjectiveSpectrum.Proj.twistingSheaf (grading k W) n).val)).app (op ⊤)))
 
 /-- **A twist of a quasi-coherent module on `𝐏(W)` is quasi-coherent**, by Tag 0GQM: the twisting
 sheaf is quasi-coherent by Tag 01MB and the twist is a tensor product with it. -/
 instance isQuasicoherent_twist (F : (projectiveSpaceOfModule k W).Modules)
     [hF : F.IsQuasicoherent] (n : ℤ) : (twistObj k W F n).IsQuasicoherent :=
   letI _h₁ : SheafOfModules.IsQuasicoherent.{u, u, u}
-      (show SheafOfModules.{u} (structureSheaf (structurePresheaf k W)
+      (show SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf (structurePresheaf k W)
         (isSheaf_structurePresheaf k W)) from F) := hF
   letI _h₂ : SheafOfModules.IsQuasicoherent.{u, u, u}
-      (show SheafOfModules.{u} (structureSheaf (structurePresheaf k W)
-        (isSheaf_structurePresheaf k W)) from twistingSheaf (grading k W) n) :=
-    associatedModuleSheaf_isQuasicoherent (grading k W) (twistGrading (grading k W) n)
+      (show SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf (structurePresheaf k W)
+        (isSheaf_structurePresheaf k W)) from ProjectiveSpectrum.Proj.twistingSheaf (grading k W) n) :=
+    ProjectiveSpectrum.Proj.associatedModuleSheaf_isQuasicoherent (grading k W) (ProjectiveSpectrum.Proj.twistGrading (grading k W) n)
   Stacks.SheafOfModules.TensorProduct.isQuasicoherent_tensorSheaf'
     (structurePresheaf k W) (isSheaf_structurePresheaf k W) _ _
 
@@ -387,7 +387,7 @@ def twistSection (w : W) : globalSections k W (twistStructureSheaf k W ((1 : ℕ
 theorem twistSection_add (w w' : W) :
     twistSection k W (w + w') = twistSection k W w + twistSection k W w' := by
   rw [twistSection, twistSection, twistSection, map_add]
-  exact map_add (degreeSectionHom (grading k W) 1) _ _
+  exact map_add (ProjectiveSpectrum.Proj.degreeSectionHom (grading k W) 1) _ _
 
 /-- The section of `𝒪(1)` attached to `c • w` is the global function `c` times the section
 attached to `w`. -/
@@ -442,38 +442,38 @@ variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V] [Module.Finite k
 
 /-- `Eᵛ`, the dual of the space of endomorphisms of `V`; its projective space `𝐏(Eᵛ)` is the
 parameter space of the universal family. -/
-abbrev dualEndSpace : Type u := Module.Dual k (V →ₗ[k] V)
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace : Type u := Module.Dual k (V →ₗ[k] V)
 
 /-- **The `k`-linear map `V → Γ(𝐏, V ⊗ 𝒪_𝐏(1))`** of the source: the canonical map
 `V → Eᵛ ⊗ V`, `v ↦ (g ↦ g v)`, followed by the pairing of the canonical section of `𝒪_𝐏(1)` with
 the constant section. -/
-def universalEndSectionMap : ModuleCat.of (CommRingCat.of k) V ⟶
-    (globalSectionsFunctor (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))).obj
-      (twistObj k (dualEndSpace k V)
-        (constantModule k (dualEndSpace k V) V) ((1 : ℕ) : ℤ)) :=
-  ofLinearMap (TensorProduct.lift (sectionPairing k (dualEndSpace k V) V) ∘ₗ
-    universalEndCoeff k V)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSectionMap : ModuleCat.of (CommRingCat.of k) V ⟶
+    (globalSectionsFunctor (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))).obj
+      (twistObj k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V)
+        (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ((1 : ℕ) : ℤ)) :=
+  ofLinearMap (TensorProduct.lift (sectionPairing k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ∘ₗ
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndCoeff k V)
 
 /-- **The map of sheaves `ψ : V ⊗ 𝒪_𝐏 ⟶ V ⊗ 𝒪_𝐏(1)` over the projective parameter space
 `𝐏 = 𝐏(Eᵛ)`**, attached by the universal property of `V ⊗ 𝒪_𝐏` to the canonical `k`-linear map
 `V → Γ(𝐏, V ⊗ 𝒪_𝐏(1))`. -/
 @[stacks 0B2W "ψ : V ⊗ 𝒪_𝐏 → V ⊗ 𝒪_𝐏(1) over the projective parameter space 𝐏 = 𝐏(Eᵛ)"]
-def universalEndSheafMap :
-    constantModule k (dualEndSpace k V) V ⟶
-      twistObj k (dualEndSpace k V) (constantModule k (dualEndSpace k V) V) ((1 : ℕ) : ℤ) :=
-  ofSections (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
-    (universalEndSectionMap k V)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafMap :
+    constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V ⟶
+      twistObj k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ((1 : ℕ) : ℤ) :=
+  ofSections (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSectionMap k V)
 
 /-- **The open `U(ψ) ⊆ 𝐏(V ⊗ 𝒪_𝐏(1))`** of the universal family over the projective parameter
 space: Tag 07ZG's open for `Sym ψ`. -/
 @[stacks 0B2W "U(ψ) ⊆ 𝐏(V ⊗ 𝒪_𝐏(1)) over the projective parameter space 𝐏 = 𝐏(Eᵛ); its \
 identification with an open subscheme of the displayed 𝐏 × 𝐏(V) is \
 exists_iso_universalEndFamily_selfMap"]
-abbrev universalEndSheafDomain :
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafDomain :
     (schemeProjectiveBundle
-      (twistObj k (dualEndSpace k V) (constantModule k (dualEndSpace k V) V) ((1 : ℕ) : ℤ))
+      (twistObj k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ((1 : ℕ) : ℤ))
       (isQuasicoherentPieces_of_isQuasicoherent _)).scheme.Opens :=
-  bundleMapDomain (universalEndSheafMap k V)
+  bundleMapDomain (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafMap k V)
 
 /-- **The universal family of projective transformations over the projective parameter space**,
 `𝐏(V ⊗ 𝒪_𝐏(1)) ⊇ U(ψ) --r_ψ--> 𝐏(V ⊗ 𝒪_𝐏)`: the partially defined morphism of relative
@@ -481,25 +481,25 @@ projective spaces that Tag 07ZG attaches to `Sym ψ`. -/
 @[stacks 0B2W "r_ψ : U(ψ) → 𝐏(V ⊗ 𝒪_𝐏) over the projective parameter space 𝐏 = 𝐏(Eᵛ); read \
 through the identifications of both total spaces with 𝐏 × 𝐏(V) over 𝐏, it is the displayed \
 self-map, exists_iso_universalEndFamily_selfMap"]
-def universalEndSheafProjection :
-    (universalEndSheafDomain k V).toScheme ⟶
-      (schemeProjectiveBundle (constantModule k (dualEndSpace k V) V)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafProjection :
+    (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafDomain k V).toScheme ⟶
+      (schemeProjectiveBundle (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
         (isQuasicoherentPieces_of_isQuasicoherent _)).scheme :=
-  bundleRationalMap (universalEndSheafMap k V)
+  bundleRationalMap (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafMap k V)
 
 /-- **The universal family is a family over the parameter space `𝐏`**: `r_ψ` is a morphism over
 `𝐏`, so it is a family of maps of the fibres and not merely a morphism of schemes. -/
 @[stacks 0B2W "the universal family over 𝐏 = 𝐏(Eᵛ) is a morphism over 𝐏"]
-theorem universalEndSheafProjection_comp_toBase :
-    universalEndSheafProjection k V ≫
-        schemeProjectiveBundleToBase (constantModule k (dualEndSpace k V) V)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafProjection_comp_toBase :
+    Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafProjection k V ≫
+        schemeProjectiveBundleToBase (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (isQuasicoherentPieces_of_isQuasicoherent _) =
-      (universalEndSheafDomain k V).ι ≫
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafDomain k V).ι ≫
         schemeProjectiveBundleToBase
-          (twistObj k (dualEndSpace k V)
-            (constantModule k (dualEndSpace k V) V) ((1 : ℕ) : ℤ))
+          (twistObj k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V)
+            (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ((1 : ℕ) : ℤ))
           (isQuasicoherentPieces_of_isQuasicoherent _) :=
-  bundleRationalMap_comp_toBase (universalEndSheafMap k V)
+  bundleRationalMap_comp_toBase (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafMap k V)
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 

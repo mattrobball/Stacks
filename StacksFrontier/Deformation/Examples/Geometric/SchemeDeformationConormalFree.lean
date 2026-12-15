@@ -106,9 +106,10 @@ not match against `Pi.module`.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -128,7 +129,7 @@ codomain is now a value of `X.presheaf`, so that `RingHom.toAlgebra` applies and
 structure on tuples of sections is found by instance search. -/
 abbrev topComorphism {X Y : RingedSpace.{u, u}} (t : X ⟶ Y) :
     (Y.presheaf.obj (op ⊤) : Type u) →+*
-      (X.presheaf.obj (op ((opensMap t).obj ⊤)) : Type u) :=
+      (X.presheaf.obj (op ((RingedSpaceModuleAdjunction.opensMap t).obj ⊤)) : Type u) :=
   (t.hom.c.app (op ⊤)).hom
 
 /-- **The kernel of the comorphism on global sections, when it is the module of `n`-tuples of
@@ -142,15 +143,15 @@ The sections of the pushforward over `⊤` are the sections of the source over t
 def kerIsoFreeTop {X Y : RingedSpace.{u, u}} (t : X ⟶ Y) (n : ℕ)
     (e : letI := (topComorphism t).toAlgebra
       RingHom.ker (topComorphism t) ≃ₗ[Y.presheaf.obj (op ⊤)]
-        (Fin n → X.presheaf.obj (op ((opensMap t).obj ⊤)))) :
+        (Fin n → X.presheaf.obj (op ((RingedSpaceModuleAdjunction.opensMap t).obj ⊤)))) :
     ModuleCat.of (Y.presheaf.obj (op ⊤)) (RingHom.ker (topComorphism t)) ≅
-      (SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)).obj
+      (_root_.SheafOfModules.evaluation (structureSheafRing Y) (op ⊤)).obj
         ((modulePushforward t).obj (SheafOfModules.free (ULift.{u} (Fin n)))) :=
   letI := (topComorphism t).toAlgebra
   e.toModuleIso ≪≫
     (ModuleCat.restrictScalars (topComorphism t)).mapIso
       (Stacks.SheafOfModules.freeSectionsCoeff (R := structureSheafRing X) n
-        (op ((opensMap t).obj ⊤))).toModuleIso
+        (op ((RingedSpaceModuleAdjunction.opensMap t).obj ⊤))).toModuleIso
 
 /-- **The ideal sheaf of a closed point of a one-point space whose kernel on global sections is
 the module of `n`-tuples is the pushforward of the free sheaf of modules of rank `n`.** This is
@@ -161,7 +162,7 @@ the trivialisation of the kernel coming from a dual-number coordinate. -/
 def idealSheafIsoPushforwardFree {X Y : RingedSpace.{u, u}} [Subsingleton Y] (t : X ⟶ Y) (n : ℕ)
     (e : letI := (topComorphism t).toAlgebra
       RingHom.ker (topComorphism t) ≃ₗ[Y.presheaf.obj (op ⊤)]
-        (Fin n → X.presheaf.obj (op ((opensMap t).obj ⊤)))) :
+        (Fin n → X.presheaf.obj (op ((RingedSpaceModuleAdjunction.opensMap t).obj ⊤)))) :
     Stacks.ClosedImmersion.idealSheaf t ≅
       (modulePushforward t).obj (SheafOfModules.free (ULift.{u} (Fin n))) :=
   idealSheafIsoOfKerIsoTop t _ (kerIsoFreeTop t n e)
@@ -308,7 +309,7 @@ def residueTopKerEquivPi (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
     RingHom.ker (topComorphism (residueSpecMap A).toLRSHom.toShHom)
         ≃ₗ[(baseSpec A).presheaf.obj (op ⊤)]
       (Fin (residueKerRank A hsq) → (Spec (CommRingCat.of k)).presheaf.obj
-        (op ((opensMap (residueSpecMap A).toLRSHom.toShHom).obj ⊤))) :=
+        (op ((RingedSpaceModuleAdjunction.opensMap (residueSpecMap A).toLRSHom.toShHom).obj ⊤))) :=
   Stacks.Smooth.kerEquivPiOfRingEquiv _ (Deformation.Artin.residueMap A)
     (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
     (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
@@ -362,3 +363,4 @@ def deformationConormalIsoFree (P : SchemeDeformationCategory (Λ := Λ) (k := k
 end Deformation.Examples
 
 end
+end Stacks

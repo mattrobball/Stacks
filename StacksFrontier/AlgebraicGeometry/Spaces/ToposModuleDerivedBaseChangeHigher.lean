@@ -125,6 +125,7 @@ file is that one transported to the seating of algebraic spaces.
 * [Stacks Project, Tag 0GN5](https://stacks.math.columbia.edu/tag/0GN5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
@@ -134,11 +135,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
@@ -152,12 +154,12 @@ attribute [local instance] degreewiseBaseChangeHasDerivedCategory
 `CategoryTheory.Functor.rightDerived` asks for.  This is
 `AlgebraicGeometry.Space.hasInjectiveResolutions_modules`, restated so that instance search finds
 it with the universes fixed. -/
-local instance higherBaseChangeHasInjectiveResolutions (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance higherBaseChangeHasInjectiveResolutions (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasInjectiveResolutions (Modules.{u, u} B S hS F hF) :=
   hasInjectiveResolutions_modules B S hS F hF
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y Y' : AlgebraicSpaces B S hS}
 
 /-! ### The direct image at the two seatings -/
@@ -174,7 +176,7 @@ def toposModulePushforwardIsoModulePushforward (f : X ⟶ Y) :
 `toposModulePushforwardIsoModulePushforward`. -/
 def higherDirectImageIso (f : X ⟶ Y) (i : ℕ) :
     (toposModulePushforward f).rightDerived i ≅ (modulePushforward B S hS f).rightDerived i :=
-  Functor.rightDerivedIsoOfNatIso (toposModulePushforwardIsoModulePushforward f) i
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso (toposModulePushforwardIsoModulePushforward f) i
 
 /-! ### The two identifications of the degreewise sides -/
 
@@ -315,14 +317,14 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_single_iff (comm : g' ≫ f = 
   intro n
   rcases lt_or_ge n 0 with hn | hn
   · -- the coefficient sits in degree zero, so both sides are bounded below by `0`
-    have := Functor.isGE_rightDerivedFunctorPlus_obj (toposModulePushforward f)
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (toposModulePushforward f)
       ((DerivedCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj 𝓕) 0
-    have := Functor.isGE_rightDerivedFunctorPlus_obj (modulePullback B S hS g')
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (modulePullback B S hS g')
       ((DerivedCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj 𝓕) 0
-    have := Functor.isGE_rightDerivedFunctorPlus_obj (modulePullback B S hS g)
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (modulePullback B S hS g)
       ((toposModulePushforward f).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj 𝓕)) 0
-    have := Functor.isGE_rightDerivedFunctorPlus_obj (toposModulePushforward f')
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (toposModulePushforward f')
       ((modulePullback B S hS g').rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj 𝓕)) 0
     dsimp only [Functor.comp_obj]
@@ -336,3 +338,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

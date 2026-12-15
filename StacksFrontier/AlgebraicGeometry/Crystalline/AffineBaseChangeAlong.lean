@@ -78,10 +78,11 @@ plain tensor product over the ambient sections **is** the carrier of Mathlib's
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -358,7 +359,7 @@ variable [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.sc
 /-- The affine base-change comparison of [Stacks, Tag 01I9] at the whole of the two ambient
 schemes, which are affine. -/
 abbrev affineBaseChangeTopIsoAlong :=
-  affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)
 
 /-- `Crystalline.GlobalCrystallineSituation.affineCrossAlong`, with its target named at the
@@ -479,14 +480,14 @@ sits in its own declaration, the heartbeat budget being counted per declaration.
 `ModuleCat` object whose carrier it is. -/
 theorem affineBaseChangeTopAlong_one_tmul
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)).hom
         ((1 : Γ(A'.thickening.target.scheme,
           (⊤ : A'.thickening.target.scheme.Opens))) ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         (g.targetHom.hom.appLE ⊤ ⊤ (top_le_preimage_ambient g)).hom] a) =
       ambientPullbackSectionTopModuleAlong M g a :=
-  affinePullbackSectionsBaseChangeIso_one_tmul g.targetHom.hom (ambientSchemeModules M A)
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul g.targetHom.hom (ambientSchemeModules M A)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) a
 
 /-- The base-change comparison at `⊤, ⊤` carries `t ⊗ a` to `t` times the pullback of `a`.  This
@@ -496,12 +497,12 @@ its own so that the two elaborations are paid for out of two budgets. -/
 theorem affineBaseChangeTopAlong_tmul
     (r : Γ(A'.thickening.target.scheme, (⊤ : A'.thickening.target.scheme.Opens)))
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)).hom (r ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         (g.targetHom.hom.appLE ⊤ ⊤ (top_le_preimage_ambient g)).hom] a) =
       r • ambientPullbackSectionTopModuleAlong M g a :=
-  (affinePullbackSectionsBaseChangeIso_tmul g.targetHom.hom (ambientSchemeModules M A)
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul g.targetHom.hom (ambientSchemeModules M A)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) r a).trans
       (congrArg (fun z ↦ r • z) (affineBaseChangeTopAlong_one_tmul M g a))
 
@@ -513,7 +514,7 @@ never asked to identify the abbreviation and the `ModuleCat.ExtendScalars` carri
 tensor in the same step. -/
 theorem affineBaseChangeTopIsoAlong_eq :
     affineBaseChangeTopIsoAlong M g =
-      affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeModules M A)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) := rfl
 
 /-- `Crystalline.GlobalCrystallineSituation.affineBaseChangeTopAlong_tmul`, read through the
@@ -653,3 +654,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

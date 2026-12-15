@@ -40,15 +40,17 @@ and a point of `X ×_Y T` with the same image in `X` come from a point of `X' ×
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ModuleMapSituation
 
@@ -70,9 +72,9 @@ The support of the base change is the inverse image of the support of `M` by Sta
 a point of `X ×_Y T` whose image in `X` comes from `X'` comes from `X' ×_Y T` by Stacks 03H4
 applied to the cartesian square `X' ×_Y T = X' ×_X (X ×_Y T)`. -/
 theorem supportOfSheaf_baseChange_subset_range {X' : AlgebraicSpaces B S hS} (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
-    (M : Modules.{u, u} B S hS D.X.obj D.X.property) (hqc : M.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
+    (M : Modules.{u, u} B S hS D.X.obj D.X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M))
     (hft : SheafOfModules.IsFiniteTypeOnSite M)
     (hsupp : supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj M) ⊆
       Set.range (pointsMap B S hS X'.obj g.hom))
@@ -94,3 +96,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

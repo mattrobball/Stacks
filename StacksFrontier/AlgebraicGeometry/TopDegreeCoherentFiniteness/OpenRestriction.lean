@@ -63,17 +63,19 @@ surjective.
 * [Stacks Project, Tag 0A3G](https://stacks.math.columbia.edu/tag/0A3G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Comparison
 
-variable {X : Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+variable {X : AlgebraicGeometry.Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
 /-- **`AlgebraicGeometry.hgroupIsoSheafCohomology` as a natural isomorphism.** In positive
 degree the cohomology functor `H^{n+1}(U, -)` on modules over a scheme is, naturally in the
@@ -92,11 +94,11 @@ modules with `Ext`-theoretic cohomology of the underlying abelian sheaf, on `X` 
 subscheme `U`, and the restriction of the `Ext`-theoretic cohomology presheaf from `X` to `U`.
 -/
 def cohomologyRestrictOpensNatTrans (U : X.Opens) (n : ℕ) :
-    (SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
+    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
         forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u} ⟶
-      Scheme.Modules.pullback U.ι ⋙
-        (SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
-          forget₂ (ModuleCat.{u} ((U : Scheme).ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u} :=
+      AlgebraicGeometry.Scheme.Modules.pullback U.ι ⋙
+        (_root_.SheafOfModules.evaluation (U : AlgebraicGeometry.Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
+          forget₂ (ModuleCat.{u} ((U : AlgebraicGeometry.Scheme).ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u} :=
   (Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
       (n + 1)).hom ≫
     (hfunctorNatIsoCohomologyPresheaf ⊤ n).hom ≫
@@ -106,11 +108,11 @@ def cohomologyRestrictOpensNatTrans (U : X.Opens) (n : ℕ) :
       ((evaluation _ _).map (homOfLE (le_top : U ≤ ⊤)).op) ≫
     (hfunctorNatIsoCohomologyPresheaf U n).inv ≫
     (Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso X U (n + 1)).hom ≫
-    (Functor.isoWhiskerRight (Scheme.Modules.restrictFunctorIsoPullback U.ι)
-      (Hfunctor (U : Scheme).ringCatSheaf ⊤ (n + 1))).hom ≫
-    Functor.whiskerLeft (Scheme.Modules.pullback U.ι)
+    (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι)
+      (Hfunctor (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ (n + 1))).hom ≫
+    Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback U.ι)
       (Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
-        (U : Scheme).ringCatSheaf ⊤ (n + 1)).inv
+        (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ (n + 1)).inv
 
 /-- A composite of surjective morphisms of abelian groups is surjective. -/
 private theorem surjective_comp {A B C : AddCommGrpCat.{u}} (f : A ⟶ B) (g : B ⟶ C)
@@ -135,7 +137,7 @@ theorem surjective_cohomologyRestrictOpensNatTrans_app [SpectralSpace X] (U : X.
     Function.Surjective ((cohomologyRestrictOpensNatTrans U n).app F) := by
   have h0A3G :=
     Stacks.CohomologyVanishing.surjective_cohomologyPresheaf_map_top_of_topologicalKrullDim_le
-      F.toAbelianSheaf (n + 1) hdim U hU
+      (AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) (n + 1) hdim U hU
   refine surjective_comp _ _ (surjective_iso_hom
     ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
       (n + 1)).app F)) ?_
@@ -146,35 +148,35 @@ theorem surjective_cohomologyRestrictOpensNatTrans_app [SpectralSpace X] (U : X.
   refine surjective_comp _ _ (surjective_iso_hom
     ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso X U (n + 1)).app F)) ?_
   refine surjective_comp _ _ (surjective_iso_hom
-    ((Functor.isoWhiskerRight (Scheme.Modules.restrictFunctorIsoPullback U.ι)
-      (Hfunctor (U : Scheme).ringCatSheaf ⊤ (n + 1))).app F)) ?_
+    ((Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι)
+      (Hfunctor (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ (n + 1))).app F)) ?_
   exact surjective_iso_hom
-    ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso (U : Scheme).ringCatSheaf
-      ⊤ (n + 1)).symm.app ((Scheme.Modules.pullback U.ι).obj F))
+    ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso (U : AlgebraicGeometry.Scheme).ringCatSheaf
+      ⊤ (n + 1)).symm.app ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F))
 
 /-- The naturality of `cohomologyRestrictOpensNatTrans` on elements, in the spelling of the
 composite functors. -/
 private theorem cohomologyRestrictOpensNatTrans_naturality_apply_aux (U : X.Opens) (n : ℕ)
     {F F' : X.Modules} (g : F ⟶ F')
-    (x : ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
+    (x : ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
         forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).obj F) :
     ((cohomologyRestrictOpensNatTrans U n).app F').hom
-        ((((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
+        ((((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
         forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).map g).hom x) =
-      ((Scheme.Modules.pullback U.ι ⋙
-        (SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
-          forget₂ (ModuleCat.{u} ((U : Scheme).ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι ⋙
+        (_root_.SheafOfModules.evaluation (U : AlgebraicGeometry.Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1) ⋙
+          forget₂ (ModuleCat.{u} ((U : AlgebraicGeometry.Scheme).ringCatSheaf.obj.obj (op ⊤))) AddCommGrpCat.{u}).map
           g).hom (((cohomologyRestrictOpensNatTrans U n).app F).hom x) :=
   ConcreteCategory.congr_hom ((cohomologyRestrictOpensNatTrans U n).naturality g) x
 
 /-- The naturality of `cohomologyRestrictOpensNatTrans`, read on elements. -/
 theorem cohomologyRestrictOpensNatTrans_naturality_apply (U : X.Opens) (n : ℕ) {F F' : X.Modules}
     (g : F ⟶ F')
-    (x : ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).obj F) :
+    (x : ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).obj F) :
     ((cohomologyRestrictOpensNatTrans U n).app F').hom
-        ((((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).map g).hom x) =
-      (((SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
-        ((Scheme.Modules.pullback U.ι).map g)).hom
+        ((((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).map g).hom x) =
+      (((_root_.SheafOfModules.evaluation (U : AlgebraicGeometry.Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).map g)).hom
           (((cohomologyRestrictOpensNatTrans U n).app F).hom x) :=
   cohomologyRestrictOpensNatTrans_naturality_apply_aux U n g x
 
@@ -182,28 +184,28 @@ end Comparison
 
 section OverField
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
 /-- **`cohomologyRestrictOpensNatTrans` intertwines the two scalar actions of `k`**, written as
 the cohomology of the endomorphisms `a • 𝟙` of `ℱ` and of `ℱ|_U`: inverse image along the open
 immersion is `k`-linear for the structures of `X.Modules` and `U.Modules` over `k`. -/
 theorem cohomologyRestrictOpensNatTrans_app_smul (U : X.Opens) (F : X.Modules) (n : ℕ) (a : k)
-    (x : ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).obj F) :
+    (x : ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).obj F) :
     letI : Linear k X.Modules := modulesLinear k (Over.mk f)
-    letI : Linear k (U : Scheme).Modules := modulesLinear k (Over.mk (U.ι ≫ f))
+    letI : Linear k (U : AlgebraicGeometry.Scheme).Modules := modulesLinear k (Over.mk (U.ι ≫ f))
     ((cohomologyRestrictOpensNatTrans U n).app F).hom
-        ((((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
+        ((((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
           (a • 𝟙 F)).hom x) =
-      (((SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
-        (a • 𝟙 ((Scheme.Modules.pullback U.ι).obj F))).hom
+      (((_root_.SheafOfModules.evaluation (U : AlgebraicGeometry.Scheme).ringCatSheaf (op ⊤)).rightDerived (n + 1)).map
+        (a • 𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F))).hom
           (((cohomologyRestrictOpensNatTrans U n).app F).hom x) := by
   let : Linear k X.Modules := modulesLinear k (Over.mk f)
-  let : Linear k (U : Scheme).Modules := modulesLinear k (Over.mk (U.ι ≫ f))
-  let : (Scheme.Modules.pullback U.ι).Linear k :=
+  let : Linear k (U : AlgebraicGeometry.Scheme).Modules := modulesLinear k (Over.mk (U.ι ≫ f))
+  let : (AlgebraicGeometry.Scheme.Modules.pullback U.ι).Linear k :=
     over_pullback_linear k (Over.homMk U.ι : Over.mk (U.ι ≫ f) ⟶ Over.mk f)
-  have hmap : (Scheme.Modules.pullback U.ι).map (a • 𝟙 F) =
-      a • 𝟙 ((Scheme.Modules.pullback U.ι).obj F) := by
+  have hmap : (AlgebraicGeometry.Scheme.Modules.pullback U.ι).map (a • 𝟙 F) =
+      a • 𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) := by
     rw [Functor.map_smul, CategoryTheory.Functor.map_id]
   rw [cohomologyRestrictOpensNatTrans_naturality_apply U n (a • 𝟙 F) x, hmap]
 
@@ -213,14 +215,14 @@ on either side is the cohomology of multiplication by the scalar, inverse image 
 immersion is `k`-linear, and the map is natural in the module. -/
 def cohomologyOverFieldRestrictOpens (U : X.Opens) (F : X.Modules) (n : ℕ) :
     cohomologyOverField k f F (n + 1) →ₗ[k]
-      cohomologyOverField k (U.ι ≫ f) ((Scheme.Modules.pullback U.ι).obj F) (n + 1) where
+      cohomologyOverField k (U.ι ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) (n + 1) where
   toFun x := (cohomologyRestrictOpensNatTrans U n).app F x
   map_add' x y := map_add ((cohomologyRestrictOpensNatTrans U n).app F).hom x y
   map_smul' a x :=
     (congrArg (fun y => (cohomologyRestrictOpensNatTrans U n).app F y)
       (cohomologyOverField_smul_eq k f F (n + 1) a x)).trans
       ((cohomologyRestrictOpensNatTrans_app_smul k f U F n a x).trans
-        (cohomologyOverField_smul_eq k (U.ι ≫ f) ((Scheme.Modules.pullback U.ι).obj F)
+        (cohomologyOverField_smul_eq k (U.ι ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)
           (n + 1) a ((cohomologyRestrictOpensNatTrans U n).app F x)).symm)
 
 /-- **[Stacks, Tag 0A3G] (2) for `cohomologyOverField`.** On a scheme whose underlying space is
@@ -240,40 +242,41 @@ space has Krull dimension at most `n + 1`, let `j : Y ⟶ X` be a quasi-compact 
 `ℱ` a module on `X`. If `H^{n+1}(X, ℱ)` is finite-dimensional, so is `H^{n+1}(Y, j^* ℱ)`: it is a
 quotient of `H^{n+1}(X, ℱ)` by [Stacks, Tag 0A3G] (2). -/
 theorem finiteDimensional_cohomologyOverField_pullback_of_isOpenImmersion (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
-    {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j] [QuasiCompact j] (F : X.Modules) (n : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
+    {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] (F : X.Modules) (n : ℕ)
     (hdim : topologicalKrullDim X ≤ ((n + 1 : ℕ) : WithBot ℕ∞))
     (hfin : FiniteDimensional k (cohomologyOverField k f F (n + 1))) :
-    FiniteDimensional k (cohomologyOverField k (j ≫ f) ((Scheme.Modules.pullback j).obj F)
+    FiniteDimensional k (cohomologyOverField k (j ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback j).obj F)
       (n + 1)) := by
   let : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     hasExt_of_enoughInjectives _
   have : SpectralSpace X := {}
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace j
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j
   have hU : IsCompact (j.opensRange : Set X) := by
     simpa using isCompact_range j.base.hom.continuous
   -- the open subscheme `U = j(Y)`, and the module `ℱ|_U` on it
   have hfinU : FiniteDimensional k (cohomologyOverField k (j.opensRange.ι ≫ f)
-      ((Scheme.Modules.pullback j.opensRange.ι).obj F) (n + 1)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback j.opensRange.ι).obj F) (n + 1)) :=
     Module.Finite.of_surjective _
       (surjective_cohomologyOverFieldRestrictOpens k f j.opensRange hU F n hdim)
   -- transport from `U` to `Y` along `e : Y ≅ U`
   set e := j.isoOpensRange
   have hg : e.inv ≫ j ≫ f = j.opensRange.ι ≫ f := by
-    rw [← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
   rw [← hg] at hfinU
   have hY : FiniteDimensional k (cohomologyOverField k (j ≫ f)
-      ((Scheme.Modules.pushforward e.inv).obj
-        ((Scheme.Modules.pullback j.opensRange.ι).obj F)) (n + 1)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward e.inv).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback j.opensRange.ι).obj F)) (n + 1)) :=
     Module.Finite.equiv (cohomologyOverFieldPushforwardIso k e.inv (j ≫ f) _ (n + 1)).toLinearEquiv
-  have hM : (Scheme.Modules.pushforward e.inv).obj
-        ((Scheme.Modules.pullback j.opensRange.ι).obj F) ≅
-      (Scheme.Modules.pullback j).obj F :=
+  have hM : (AlgebraicGeometry.Scheme.Modules.pushforward e.inv).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback j.opensRange.ι).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback j).obj F :=
     (Scheme.Modules.pullbackIsoPushforward e.symm).symm.app _ ≪≫
-      (Scheme.Modules.pullbackComp e.hom j.opensRange.ι).app F ≪≫
-      eqToIso (by rw [Scheme.Hom.isoOpensRange_hom_ι])
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom j.opensRange.ι).app F ≪≫
+      eqToIso (by rw [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι])
   exact Module.Finite.equiv (cohomologyOverFieldIso k (j ≫ f) hM (n + 1)).toLinearEquiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

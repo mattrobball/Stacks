@@ -50,7 +50,8 @@ field. The two equations are stated through named propositions (`ChartModelIdeal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit)
 open Stacks.Cohomology.SiteModules
@@ -58,10 +59,11 @@ open Stacks.Cohomology.SiteModules
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The cast `g^*𝒞 = g'^*𝒞` along `g = g'`, restricted to the model, carries the restriction of the
 pulled-back section `g^*t` to that of `g'^*t`. -/
@@ -87,7 +89,7 @@ namespace ProperFlatLift
 
 open Deformation.Artin
 
-variable {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {A' : Type u} [CommRing A'] (D : SquareZeroThickening A B S hS toS hA A')
@@ -189,3 +191,4 @@ theorem chartIdealGeneratorHom_comp_c_eq_comp_chartModelProblemGIso
 end ProperFlatLift
 
 end AlgebraicGeometry.Space
+end Stacks

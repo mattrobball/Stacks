@@ -31,6 +31,7 @@ Statement: if a content ideal `I₀` of `x` exists, then `I₀` is a finitely ge
 ideal of `A`.
 -/
 
+namespace Stacks
 variable {A : Type*} [CommSemiring A] {M : Type*} [AddCommMonoid M] [Module A M]
 
 /-- If `x` lies in `I • N`, then `x` already lies in `J • N` for some finitely generated
@@ -516,3 +517,4 @@ theorem exists_isContentIdeal_of_projective {A : Type*} [CommRing A] {M : Type*}
   exact ⟨_, hcontent.fg, hcontent⟩
 
 end Projective
+end Stacks

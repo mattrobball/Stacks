@@ -48,6 +48,7 @@ Under these two hypotheses the locus is a triangulated subcategory.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
 
 universe v₀ v₁ v₂ u₀ u₁ u₂
@@ -55,6 +56,7 @@ universe v₀ v₁ v₂ u₀ u₁ u₂
 /-! ### The five lemma for additive maps -/
 
 namespace AddMonoidHom
+open scoped _root_.AddMonoidHom
 
 /-- **The five lemma for additive maps.** In a commutative ladder of additive maps whose two rows
 are exact at the second, third and fourth places, the middle vertical map is bijective as soon as
@@ -94,6 +96,7 @@ namespace CategoryTheory
 /-! ### Weakly triangulated functors -/
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₀} [Category.{v₀} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -112,14 +115,14 @@ def IsWeaklyTriangulated (S : C ⥤ D) : Prop :=
 variable {S : C ⥤ D}
 
 /-- The images of the first two morphisms of a distinguished triangle compose to zero. -/
-theorem IsWeaklyTriangulated.map_comp_eq_zero (hS : S.IsWeaklyTriangulated) (T : Triangle C)
+theorem IsWeaklyTriangulated.map_comp_eq_zero (hS : (Functor.IsWeaklyTriangulated S)) (T : Triangle C)
     (hT : T ∈ distTriang C) : S.map T.mor₁ ≫ S.map T.mor₂ = 0 := by
   obtain ⟨δ, hδ⟩ := hS T hT
   exact comp_distTriang_mor_zero₁₂ _ hδ
 
 /-- Morphisms out of the image of the second object of a distinguished triangle that vanish on
 the image of the first object factor through the image of the third object. -/
-theorem IsWeaklyTriangulated.exists_eq_comp (hS : S.IsWeaklyTriangulated) (T : Triangle C)
+theorem IsWeaklyTriangulated.exists_eq_comp (hS : (Functor.IsWeaklyTriangulated S)) (T : Triangle C)
     (hT : T ∈ distTriang C) {Y : D} (k : S.obj T.obj₂ ⟶ Y) (hk : S.map T.mor₁ ≫ k = 0) :
     ∃ k' : S.obj T.obj₃ ⟶ Y, S.map T.mor₂ ≫ k' = k := by
   obtain ⟨δ, hδ⟩ := hS T hT
@@ -129,7 +132,7 @@ theorem IsWeaklyTriangulated.exists_eq_comp (hS : S.IsWeaklyTriangulated) (T : T
 /-- A weakly triangulated functor carries zero objects to zero objects: it carries the identity
 of a zero object, which is the first morphism of a contractible triangle followed by a zero
 morphism, to a morphism that composes to zero with the identity. -/
-theorem IsWeaklyTriangulated.map_isZero (hS : S.IsWeaklyTriangulated) {Z : C} (hZ : IsZero Z) :
+theorem IsWeaklyTriangulated.map_isZero (hS : (Functor.IsWeaklyTriangulated S)) {Z : C} (hZ : IsZero Z) :
     IsZero (S.obj Z) := by
   have h : S.map (𝟙 Z) ≫ S.map (0 : Z ⟶ 0) = 0 :=
     hS.map_comp_eq_zero _ (contractible_distinguished Z)
@@ -369,7 +372,7 @@ third, then so does the second. This is the five lemma for the long exact sequen
 groups `S₁ (-) ⟶ Y` and `S₂ (-) ⟶ G Y`, whose exactness is what weak triangulatedness gives at
 the triangle, its rotation and its inverse rotation, and whose squares commute by the
 naturality of `ψ`. -/
-theorem transposeLocus_ext₂ (hS₁ : S₁.IsWeaklyTriangulated) (hS₂ : S₂.IsWeaklyTriangulated)
+theorem transposeLocus_ext₂ (hS₁ : (Functor.IsWeaklyTriangulated S₁)) (hS₂ : (Functor.IsWeaklyTriangulated S₂))
     (T : Triangle C) (hT : T ∈ distTriang C) (h₁ : transposeLocus ψ T.obj₁)
     (h₃ : transposeLocus ψ T.obj₃) (h₁' : transposeLocus ψ (T.obj₁⟦(1 : ℤ)⟧))
     (h₃' : transposeLocus ψ (T.obj₃⟦(-1 : ℤ)⟧)) :
@@ -401,15 +404,15 @@ theorem transposeLocus_ext₂ (hS₁ : S₁.IsWeaklyTriangulated) (hS₂ : S₂.
       hS₂.map_comp_eq_zero _ hI, zero_comp]
 
 /-- The locus contains the zero objects, as soon as `S₁` and `S₂` are weakly triangulated. -/
-theorem transposeLocus_of_isZero (hS₁ : S₁.IsWeaklyTriangulated)
-    (hS₂ : S₂.IsWeaklyTriangulated) {Z : C} (hZ : IsZero Z) : transposeLocus ψ Z := fun _ ↦
+theorem transposeLocus_of_isZero (hS₁ : (Functor.IsWeaklyTriangulated S₁))
+    (hS₂ : (Functor.IsWeaklyTriangulated S₂)) {Z : C} (hZ : IsZero Z) : transposeLocus ψ Z := fun _ ↦
   ⟨fun _ _ _ ↦ (hS₁.map_isZero hZ).eq_of_src _ _, fun _ ↦ ⟨0, (hS₂.map_isZero hZ).eq_of_src _ _⟩⟩
 
 /-- **The locus of `ψ` is a triangulated subcategory** as soon as `S₁` and `S₂` are weakly
 triangulated and the transpose maps at `X⟦1⟧` and at `X` are intertwined for an object `X`
 isomorphic to each object. -/
-theorem transposeLocus_isTriangulated (hS₁ : S₁.IsWeaklyTriangulated)
-    (hS₂ : S₂.IsWeaklyTriangulated)
+theorem transposeLocus_isTriangulated (hS₁ : (Functor.IsWeaklyTriangulated S₁))
+    (hS₂ : (Functor.IsWeaklyTriangulated S₂))
     (e : shiftFunctor D₁ (1 : ℤ) ⋙ G ≅ G ⋙ shiftFunctor D₂ (1 : ℤ))
     (hsq : ∀ X : C, ∃ X' : C, Nonempty (X ≅ X') ∧ ShiftSquare ψ e X') :
     (transposeLocus ψ).IsTriangulated := by
@@ -424,3 +427,4 @@ end Triangulated
 end Pretriangulated
 
 end CategoryTheory
+end Stacks

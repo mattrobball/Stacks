@@ -75,7 +75,7 @@ complexes.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (derivedSheafHom ringedSite StructureSheafModules)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -95,9 +95,9 @@ Its class in `D(𝒪_X)` is the derived unit
 `Stacks.Divisors.pushforwardStructureSheafDerivedUnit`, by
 `Stacks.Divisors.pushforwardStructureSheafDerivedUnit_comp_mapDerivedCategoryFactors`. -/
 def pushforwardStructureSheafUnitCochain :
-    RingedSite.structureSheafComplex (ringedSite X.sheaf) ⟶
+    AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf) ⟶
       ((modulePushforward (closedQuotient D).i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) :=
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) :=
   (CochainComplex.singleFunctor (StructureSheafModules X.sheaf) 0).map
       (divisorIdealShortComplex D).g ≫
     ((modulePushforward (closedQuotient D).i).mapCochainComplexSingleFunctor 0).inv.app
@@ -118,7 +118,7 @@ already the class of a morphism of complexes, and for the second this is
 theorem pushforwardStructureSheafDerivedUnit_comp_mapDerivedCategoryFactors :
     pushforwardStructureSheafDerivedUnit D ≫
         (modulePushforward (closedQuotient D).i).mapDerivedCategoryFactors.hom.app
-          (RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) =
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) =
       DerivedCategory.Q.map (pushforwardStructureSheafUnitCochain D) :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun t => (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂ ≫ t)
@@ -150,18 +150,18 @@ def DualTriangleFirstMapCochainCore : Prop :=
   ∀ (I : CochainComplex
       (SheafOfModules.{u} (structureSheafRing (closedQuotient D).X)) ℤ),
     ((closedQuotient D).pushforwardSheafHomComplex.iso
-          (RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).inv ≫
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).inv ≫
         ((modulePushforward (closedQuotient D).i).mapHomologicalComplex
               (ComplexShape.up ℤ)).map
-            (RingedSite.structureSheafHomEvaluation (ringedSite (closedQuotient D).Z.sheaf)
+            (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite (closedQuotient D).Z.sheaf)
               (((closedQuotient D).sheafHomExactSupport.mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj I)) ≫
-          (Adjunction.mapHomologicalComplexAdjunction
+          (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (closedQuotient D).modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app I =
       sheafHomComplexHomMap (closedQuotient D).X
           (pushforwardStructureSheafUnitCochain D) (𝟙 I) ≫
-        RingedSite.structureSheafHomEvaluation (ringedSite X.sheaf) I
+        AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite X.sheaf) I
 
 omit [IsEffectiveCartierDivisor D] in
 /-- **The cochain-level core gives the derived core** of
@@ -180,7 +180,7 @@ theorem dualTriangleFirstMapDerivedCore_of_cochainCore
 `Stacks.Divisors.isIso_normalSheafShiftToDerivedSheafHomExactSupport_of_dualTriangleFirstMap`. -/
 theorem dualTriangleFirstMap_of_cochainCore (hc : DualTriangleFirstMapCochainCore D) :
     ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
         (dualTriangleSecondVertexIso D).hom =
       (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫

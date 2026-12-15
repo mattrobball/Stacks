@@ -25,13 +25,15 @@ restriction of `M` to the open subspace `(U, O_X|_U)` is a flat sheaf of `O_X|_U
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness transported along a ring isomorphism of the scalars.** If `M` is a flat
 `S`-module, `e : R ≃+* S` and the `R`-action on `M` is the `S`-action read through `e`, then `M`
@@ -165,3 +167,4 @@ theorem isFlat_restrictMod {X : TopCat.{u}} (U : Opens X)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

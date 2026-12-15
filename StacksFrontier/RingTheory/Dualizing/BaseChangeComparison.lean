@@ -53,9 +53,10 @@ unbounded derived extension of scalars.
 * [Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -232,3 +233,4 @@ theorem derivedHomAdjunctionOverRing_hom_eq (R : Type uR) [CommRing R]
 end Dualizing
 
 end
+end Stacks

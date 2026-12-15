@@ -37,18 +37,20 @@ being composed take their arguments at the same types with no transport.
 * [Stacks Project, Tag 0G03](https://stacks.math.columbia.edu/tag/0G03)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {Z₀ W : Scheme.{u}} (i : Z₀ ⟶ W) [IsClosedImmersion i] [IsNoetherian W]
+variable {Z₀ W : AlgebraicGeometry.Scheme.{u}} (i : Z₀ ⟶ W) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian W]
 
 /-- **Case I of [Stacks, Tag 0G0R], read on the subscheme `Z`.** Let `i : Z₀ ⟶ W` be a closed
 immersion into a Noetherian scheme, let `K` be a perfect object of `D(𝒪_W)`, let `z` be a closed
@@ -64,7 +66,7 @@ theorem notMem_support_cohomologySupportIdeal_caseI
     (hT : CohomologySupportedOn Z₀.ringCatSheaf T
       ((derivedPullback i.toLRSHom.toShHom).obj K)) :
     i.base z ∉ (cohomologySupportIdeal K hK).support := by
-  have : IsLocallyNoetherian W := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian W := inferInstance
   obtain ⟨U, hiz, hU⟩ :=
     exists_mem_forall_isZero_stalkHomology_caseI_of_cohomologySupportedOn i z hz T hzT K hK hT
   exact notMem_support_cohomologySupportIdeal_of_isZero_stalk K hK (i.base z)
@@ -73,3 +75,4 @@ theorem notMem_support_cohomologySupportIdeal_caseI
 end AlgebraicGeometry
 
 end
+end Stacks

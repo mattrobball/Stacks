@@ -166,7 +166,7 @@ theorem etale_of_isUnit_discr (e : Module.Basis ι R B) (h : IsUnit (Algebra.dis
     rw [LocallyOfFinitePresentation.SpecMap_iff]
     exact RingHom.finitePresentation_algebraMap.mpr inferInstance
   have hg : Etale g := by
-    apply etale_of_flat_of_fibers_finite_separable
+    apply AlgebraicGeometry.etale_of_flat_of_fibers_finite_separable
     intro (p : PrimeSpectrum R)
     let K := p.asIdeal.ResidueField
     have hEtaleScheme : Etale (Spec.map (CommRingCat.ofHom (algebraMap K (K ⊗[R] B)))) :=
@@ -181,7 +181,7 @@ theorem etale_of_isUnit_discr (e : Module.Basis ι R B) (h : IsUnit (Algebra.dis
         (Spec.fiberToSpecResidueFieldIso R B p)).mpr hEtaleScheme
     have : IsLocalRing ((Spec (.of R)).presheaf.stalk p) :=
       (Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv.symm.isLocalRing
-    exact (etale_iff_iso_coproduct_spectra_finite_separable
+    exact (AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable
       (IsLocalRing.ResidueField ((Spec (.of R)).presheaf.stalk p))
       (g.fiberToSpecResidueField p)).mp hEtaleFiber
   exact RingHom.etale_algebraMap.mp (HasRingHomProperty.Spec_iff.mp hg)

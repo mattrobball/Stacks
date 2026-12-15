@@ -50,6 +50,7 @@ affine scheme is available; `Module.faithfullyFlat_pi_of_ringHom_pi` converts it
 map of `Pi.algebra` being `RingHom.pi` of the structure maps.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -93,6 +94,7 @@ theorem piSingleLinearMap_apply (R : Type u) [CommRing R] {ι : Type v} [Decidab
 end ArtinReesBaseChange
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {R : Type u} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -171,3 +173,4 @@ theorem mem_of_forall_one_tmul_mem_baseChange {ι : Type v} [Finite ι] {A : ι 
 end Submodule
 
 end
+end Stacks

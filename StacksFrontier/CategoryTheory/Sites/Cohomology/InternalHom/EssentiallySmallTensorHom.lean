@@ -44,11 +44,13 @@ The correspondence is assembled from four bijections, none of which is new:
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe m u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w}) [EssentiallySmall.{m} X.C]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify X.J AddCommGrpCat.{m}]
@@ -117,3 +119,4 @@ theorem tensorHomEquivInternalHomSheafSmall_apply
   exact congrArg SheafOfModules.Hom.val (key ⟨_⟩)
 
 end AlgebraicGeometry.RingedSite
+end Stacks

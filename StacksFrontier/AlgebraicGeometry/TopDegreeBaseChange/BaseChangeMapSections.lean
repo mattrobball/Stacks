@@ -68,7 +68,7 @@ tag asserts that `γ` is an isomorphism. This file identifies the cohomology she
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -89,7 +89,7 @@ models of the derived direct image on bounded below objects. -/
 def homologyFunctorDerivedPushforwardIso (f : X ⟶ Y) (F : X.Modules) (i : ℤ) :
     (homologyFunctor Y.Modules i).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor X.Modules 0).obj F)) ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F :=
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F :=
   ((homologyFunctor Y.Modules i).mapIso
     ((boundedDerivedPushforwardIso f.toLRSHom.toShHom).app
       ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj F))).symm
@@ -152,7 +152,7 @@ theorem isQuasicoherent_source_topDirectImageBaseChangeMapPlus
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
     (F' : S.X'.Modules) [F'.IsQuasicoherent] (h : Y'' ⟶ S.Y') :
     ((Scheme.Modules.pullback h).obj
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         F')).IsQuasicoherent := by
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
@@ -165,7 +165,7 @@ theorem isQuasicoherent_target_topDirectImageBaseChangeMapPlus
     (F' : S.X'.Modules) [F'.IsQuasicoherent]
     (h' : X'' ⟶ S.X') (f'' : X'' ⟶ Y'')
     (hqc : QuasiCompact f'') (hqs : QuasiSeparated f'') :
-    (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
       ((Scheme.Modules.pullback h').obj F')).IsQuasicoherent := by
   have := hqc
   have := hqs
@@ -264,8 +264,8 @@ def topDirectImageBaseChangeMapPlus
     (sq : h'.toLRSHom.toShHom ≫ S.f'.toLRSHom.toShHom
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom) :
     (Scheme.Modules.pullback h).obj
-        (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') ⟶
-      ((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F') :=
   ((Scheme.Modules.pullback h).mapIso
         (homologyFunctorDerivedPushforwardIso S.f' F' (S.d : ℤ))).inv ≫

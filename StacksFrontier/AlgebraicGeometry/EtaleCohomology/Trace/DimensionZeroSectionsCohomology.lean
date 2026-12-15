@@ -137,7 +137,7 @@ def geometricFibreCohomologyZeroIso (M : EtaleModules.{u, 0} Λ Y.left) :
             (fieldBaseChangeRestriction.{u, 0} Λ Y kbar ((sheafSingleComplex Λ).obj M)))) ≅
       (restrictionSections Λ Y kbar (baseChangeTop Y kbar)).obj M :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0).mapIso
-      (Functor.exactTwistIso
+      (CategoryTheory.Functor.exactTwistIso
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
@@ -166,16 +166,16 @@ lemma geometricFibreCohomologyZeroIso_hom_naturality {M M' : EtaleModules.{u, 0}
   set ψ := (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
     ((sheafSingleComplex Λ).map φ)
   set g := F₂.mapCochainComplexPlus.map (F₁.mapCochainComplexPlus.map ψ)
-  have := Functor.isIso_twistComparison_of_exact F₁ F₂
+  have := CategoryTheory.Functor.isIso_twistComparison_of_exact F₁ F₂
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
       ((sheafSingleComplex Λ).obj M))
-  have := Functor.isIso_twistComparison_of_exact F₁ F₂
+  have := CategoryTheory.Functor.isIso_twistComparison_of_exact F₁ F₂
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
       ((sheafSingleComplex Λ).obj M'))
-  have hT := Functor.twistComparison_naturality F₁ F₂ ψ
-  have hT' : CategoryTheory.inv (Functor.twistComparison F₁ F₂ _) ≫ DerivedCategory.Plus.Q.map g =
+  have hT := CategoryTheory.Functor.twistComparison_naturality F₁ F₂ ψ
+  have hT' : CategoryTheory.inv (CategoryTheory.Functor.twistComparison F₁ F₂ _) ≫ DerivedCategory.Plus.Q.map g =
       F₂.rightDerivedFunctorPlus.map (F₁.rightDerivedFunctorPlus.map
-        (DerivedCategory.Plus.Q.map ψ)) ≫ CategoryTheory.inv (Functor.twistComparison F₁ F₂ _) := by
+        (DerivedCategory.Plus.Q.map ψ)) ≫ CategoryTheory.inv (CategoryTheory.Functor.twistComparison F₁ F₂ _) := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv]
     exact hT
   have h₁ := functor_map_comp_eq_of_comp_eq (DerivedCategory.Plus.ι ⋙
@@ -226,7 +226,7 @@ lemma geometricFibreCohomologyZeroIso_hom_frobenius (M : EtaleModules.{u, 0} Λ 
   set E := frobeniusRestrictionSectionsEndo Λ Y kbar p q hcard ((sheafSingleComplex Λ).obj M)
   have h₁ := functor_map_comp_eq_of_comp_eq
     (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0)
-    (Functor.exactTwistIso_hom_comp
+    (CategoryTheory.Functor.exactTwistIso_hom_comp
       (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))

@@ -32,26 +32,28 @@ that `Spec B ⟶ Spec R_g ≅ U` is a finite étale cover of `U`. At a point `q 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.AffineFieldFactors
+open scoped _root_.AlgebraicGeometry
 
 variable {R : CommRingCat.{u}} (g : R) (B : Type u) [CommRing B]
   [Algebra (Localization.Away g) B]
 
 /-- The cover `Spec B ⟶ D(g)` attached to an `R_g`-algebra `B`. -/
-def coverMap : Spec (.of B) ⟶ Scheme.Opens.toScheme (X := Spec R) (PrimeSpectrum.basicOpen g) :=
-  Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away g) B)) ≫ (basicOpenIsoSpecAway g).inv
+def coverMap : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen g) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away g) B)) ≫ (AlgebraicGeometry.basicOpenIsoSpecAway g).inv
 
 /-- The composite of `coverMap g B` with the inclusion `D(g) ⟶ Spec R` is `Spec` of the
 structure map `R → R_g → B`. -/
-lemma coverMap_ι : coverMap g B ≫ Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen g) =
-    Spec.map (CommRingCat.ofHom ((algebraMap (Localization.Away g) B).comp
+lemma coverMap_ι : coverMap g B ≫ AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen g) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap (Localization.Away g) B).comp
       (algebraMap R (Localization.Away g)))) := by
-  rw [coverMap, Category.assoc, ← basicOpenIsoSpecAway_hom_SpecMap, Iso.inv_hom_id_assoc,
-    ← Spec.map_comp]
+  rw [coverMap, Category.assoc, ← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap, Iso.inv_hom_id_assoc,
+    ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 variable {g B}
@@ -98,7 +100,7 @@ lemma algebraMap_mem_closure {q : Ideal R} [q.IsPrime] {A : Type u} [CommRing A]
   rw [map_div₀, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
   exact div_mem (hA a) (hA b)
 
-variable (q : Spec R) [Algebra R ((Spec R).presheaf.stalk q)]
+variable (q : AlgebraicGeometry.Spec R) [Algebra R ((AlgebraicGeometry.Spec R).presheaf.stalk q)]
 
 /-- The ideal of a point of `Spec R` is prime. -/
 instance : q.asIdeal.IsPrime := q.isPrime
@@ -108,43 +110,43 @@ whose local ring is a localization of `R` at `q`, `K` a fraction field of `𝒪_
 `g` is invertible, `L` a field over `K` and `ψ : B → L` a ring map compatible with
 `R → 𝒪_{Spec R, q} → L` whose image generates `L` over `K`. Then `L` is a field factor of
 `Spec B ⟶ D(g)` at `q`. -/
-theorem isFieldFactorAt_of_ringHom [IsLocalization.AtPrime ((Spec R).presheaf.stalk q) q.asIdeal]
-    (hρ : Spec.map (CommRingCat.ofHom (algebraMap R ((Spec R).presheaf.stalk q))) =
-      (Spec R).fromSpecStalk q)
+theorem isFieldFactorAt_of_ringHom [IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk q) q.asIdeal]
+    (hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk q))) =
+      (AlgebraicGeometry.Spec R).fromSpecStalk q)
     {K L : Type u} [Field K] [Field L]
-    [Algebra ((Spec R).presheaf.stalk q) K] [IsFractionRing ((Spec R).presheaf.stalk q) K]
-    [Algebra K L] [Algebra ((Spec R).presheaf.stalk q) L]
-    [IsScalarTower ((Spec R).presheaf.stalk q) K L]
-    (hg : IsUnit (algebraMap ((Spec R).presheaf.stalk q) K (algebraMap R _ g)))
+    [Algebra ((AlgebraicGeometry.Spec R).presheaf.stalk q) K] [IsFractionRing ((AlgebraicGeometry.Spec R).presheaf.stalk q) K]
+    [Algebra K L] [Algebra ((AlgebraicGeometry.Spec R).presheaf.stalk q) L]
+    [IsScalarTower ((AlgebraicGeometry.Spec R).presheaf.stalk q) K L]
+    (hg : IsUnit (algebraMap ((AlgebraicGeometry.Spec R).presheaf.stalk q) K (algebraMap R _ g)))
     (ψ : B →+* L)
     (hψ : ∀ r : R, ψ (algebraMap (Localization.Away g) B (algebraMap R _ r)) =
-      algebraMap ((Spec R).presheaf.stalk q) L (algebraMap R _ r))
+      algebraMap ((AlgebraicGeometry.Spec R).presheaf.stalk q) L (algebraMap R _ r))
     (hgen : Algebra.adjoin K (Set.range ψ) = ⊤) :
     Stacks.FundamentalGroup.IsFieldFactorAt
-      (Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen g)) (coverMap g B) q K L := by
-  let φ : R →+* K := (algebraMap ((Spec R).presheaf.stalk q) K).comp
-    (algebraMap R ((Spec R).presheaf.stalk q))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen g)) (coverMap g B) q K L := by
+  let φ : R →+* K := (algebraMap ((AlgebraicGeometry.Spec R).presheaf.stalk q) K).comp
+    (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk q))
   let gK : Localization.Away g →+* K := IsLocalization.Away.lift g (g := φ) hg
   have hgK : ∀ r : R, gK (algebraMap R _ r) = φ r := IsLocalization.Away.lift_eq g hg
   have hcomp : ψ.comp (algebraMap (Localization.Away g) B) = (algebraMap K L).comp gK := by
     refine IsLocalization.ringHom_ext (Submonoid.powers g) (RingHom.ext fun r ↦ ?_)
     simp only [RingHom.comp_apply]
     rw [hψ, hgK, RingHom.comp_apply]
-    exact IsScalarTower.algebraMap_apply ((Spec R).presheaf.stalk q) K L _
-  refine ⟨Spec.map (CommRingCat.ofHom gK) ≫ (basicOpenIsoSpecAway g).inv,
-    Spec.map (CommRingCat.ofHom ψ), ?_, ?_, ?_⟩
-  · rw [Category.assoc, ← basicOpenIsoSpecAway_hom_SpecMap, Iso.inv_hom_id_assoc, ← hρ,
-      ← Spec.map_comp, ← Spec.map_comp]
+    exact IsScalarTower.algebraMap_apply ((AlgebraicGeometry.Spec R).presheaf.stalk q) K L _
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom gK) ≫ (AlgebraicGeometry.basicOpenIsoSpecAway g).inv,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ), ?_, ?_, ?_⟩
+  · rw [Category.assoc, ← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap, Iso.inv_hom_id_assoc, ← hρ,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext r
     exact hgK r
-  · rw [coverMap, ← Category.assoc, ← Spec.map_comp, ← Category.assoc, ← Spec.map_comp]
-    exact congrArg (fun φ ↦ Spec.map (CommRingCat.ofHom φ) ≫ (basicOpenIsoSpecAway g).inv) hcomp
-  · have : SurjectiveOnStalks (Spec.map (CommRingCat.ofHom ψ)) := by
-      rw [SurjectiveOnStalks.Spec_iff]
+  · rw [coverMap, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg (fun φ ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ (AlgebraicGeometry.basicOpenIsoSpecAway g).inv) hcomp
+  · have : AlgebraicGeometry.SurjectiveOnStalks (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) := by
+      rw [AlgebraicGeometry.SurjectiveOnStalks.Spec_iff]
       refine RingHom.surjectiveOnStalks_of_exists_div fun l ↦ ?_
       exact exists_mul_eq_of_adjoin_eq_top ψ hgen
-        (algebraMap_mem_closure (q := q.asIdeal) (A := (Spec R).presheaf.stalk q) _ (fun r ↦ by
+        (algebraMap_mem_closure (q := q.asIdeal) (A := (AlgebraicGeometry.Spec R).presheaf.stalk q) _ (fun r ↦ by
           rw [← hψ]
           exact Subfield.subset_closure ⟨_, rfl⟩)) l
     exact exists_ringEquiv_residueField_of_surjectiveOnStalks _
@@ -153,28 +155,28 @@ theorem isFieldFactorAt_of_ringHom [IsLocalization.AtPrime ((Spec R).presheaf.st
 `Spec B ⟶ D(g)` at `q` comes from a ring map `ψ : B → L` compatible with
 `R → 𝒪_{Spec R, q} → L` whose image generates `L` over `K`. -/
 theorem exists_ringHom_of_isFieldFactorAt
-    (hρ : Spec.map (CommRingCat.ofHom (algebraMap R ((Spec R).presheaf.stalk q))) =
-      (Spec R).fromSpecStalk q)
+    (hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk q))) =
+      (AlgebraicGeometry.Spec R).fromSpecStalk q)
     {K L : Type u} [Field K] [Field L]
-    [Algebra ((Spec R).presheaf.stalk q) K] [Algebra K L] [FiniteDimensional K L]
-    [Algebra ((Spec R).presheaf.stalk q) L] [IsScalarTower ((Spec R).presheaf.stalk q) K L]
+    [Algebra ((AlgebraicGeometry.Spec R).presheaf.stalk q) K] [Algebra K L] [FiniteDimensional K L]
+    [Algebra ((AlgebraicGeometry.Spec R).presheaf.stalk q) L] [IsScalarTower ((AlgebraicGeometry.Spec R).presheaf.stalk q) K L]
     (hFF : Stacks.FundamentalGroup.IsFieldFactorAt
-      (Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen g)) (coverMap g B) q K L) :
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen g)) (coverMap g B) q K L) :
     ∃ ψ : B →+* L,
       (∀ r : R, ψ (algebraMap (Localization.Away g) B (algebraMap R _ r)) =
-        algebraMap ((Spec R).presheaf.stalk q) L (algebraMap R _ r)) ∧
+        algebraMap ((AlgebraicGeometry.Spec R).presheaf.stalk q) L (algebraMap R _ r)) ∧
       Algebra.adjoin K (Set.range ψ) = ⊤ := by
   obtain ⟨w, v, hw, hv, e, he⟩ := hFF
-  let ψ : B →+* L := (Spec.preimage v).hom
-  have hvψ : Spec.map (CommRingCat.ofHom ψ) = v := Spec.map_preimage v
+  let ψ : B →+* L := (AlgebraicGeometry.Spec.preimage v).hom
+  have hvψ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) = v := AlgebraicGeometry.Spec.map_preimage v
   refine ⟨ψ, fun r ↦ ?_, ?_⟩
-  · have h1 : v ≫ coverMap g B ≫ Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen g) =
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap ((Spec R).presheaf.stalk q) K)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R ((Spec R).presheaf.stalk q))) := by
+  · have h1 : v ≫ coverMap g B ≫ AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen g) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ((AlgebraicGeometry.Spec R).presheaf.stalk q) K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk q))) := by
       rw [← Category.assoc, hv, Category.assoc, hw, hρ]
-    rw [coverMap_ι, ← hvψ, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp] at h1
-    have h2 := congrArg (fun φ ↦ φ.hom r) (Spec.map_injective h1)
+    rw [coverMap_ι, ← hvψ, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at h1
+    have h2 := congrArg (fun φ ↦ φ.hom r) (AlgebraicGeometry.Spec.map_injective h1)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h2
     rw [h2, ← IsScalarTower.algebraMap_apply]
   · let S := Algebra.adjoin K (Set.range ψ)
@@ -183,13 +185,13 @@ theorem exists_ringHom_of_isFieldFactorAt
         (Algebra.IsAlgebraic.isAlgebraic (R := K) x)
     have : IsIso (CommRingCat.ofHom e.toRingHom) :=
       ⟨⟨CommRingCat.ofHom e.symm.toRingHom, by ext; simp, by ext; simp⟩⟩
-    have : IsPreimmersion v := by
+    have : AlgebraicGeometry.IsPreimmersion v := by
       rw [← he]
       infer_instance
-    have hs : SurjectiveOnStalks (Spec.map (CommRingCat.ofHom ψ)) := by
+    have hs : AlgebraicGeometry.SurjectiveOnStalks (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) := by
       rw [hvψ]
       infer_instance
-    rw [SurjectiveOnStalks.Spec_iff] at hs
+    rw [AlgebraicGeometry.SurjectiveOnStalks.Spec_iff] at hs
     have hsurj := (RingHom.surjective_localRingHom_iff (f := ψ) (⊥ : Ideal L)).mp
       (hs ⊥ Ideal.isPrime_bot)
     rw [eq_top_iff]
@@ -204,3 +206,4 @@ theorem exists_ringHom_of_isFieldFactorAt
     exact S.mul_mem (Algebra.subset_adjoin ⟨x, rfl⟩) (hinv _ (Algebra.subset_adjoin ⟨r, rfl⟩))
 
 end AlgebraicGeometry.AffineFieldFactors
+end Stacks

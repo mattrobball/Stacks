@@ -12,6 +12,7 @@ away from the complementary idempotent `1 - e`.
 -- Mathlib states this in the complementary orientation, `Away e (R ⧸ (1 - e))`. Since it is
 -- quantified over every idempotent and `e ↦ 1 - e` is an involution on idempotents, that is the
 -- same theorem with the letters exchanged.
+namespace Stacks
 add_to_stacks 00EH "(2)" IsLocalization.Away.quotient_of_isIdempotentElem
 
 @[expose] public section
@@ -38,3 +39,5 @@ noncomputable def IsLocalization.Away.quotientAlgEquiv {e : R} (he : IsIdempoten
     (R ⧸ Ideal.span {e}) ≃ₐ[R] Localization.Away (1 - e) :=
   letI := IsLocalization.Away.quotient_span_singleton_of_isIdempotentElem he
   IsLocalization.algEquiv (Submonoid.powers (1 - e)) _ _
+end
+end Stacks

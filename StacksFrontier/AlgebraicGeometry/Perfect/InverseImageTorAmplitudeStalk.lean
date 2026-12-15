@@ -59,12 +59,13 @@ the germ isomorphism of `U ⟶ X` (Mathlib's
 * [The Stacks Project, Lemma 20.48.5 (09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -99,7 +100,7 @@ public theorem hasTorAmplitudeCanonical_restrictScalars_comp_ringEquiv_iff
   have ei : (ModuleCat.restrictScalars ρ).mapDerivedCategory.obj N ≅
       (ModuleCat.restrictScalars e.toRingHom).mapDerivedCategory.obj
         ((ModuleCat.restrictScalars σ).mapDerivedCategory.obj N) :=
-    ((Functor.mapDerivedCategoryCompIsoOfCompIso
+    ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (ModuleCat.restrictScalarsComp'.{u} e.toRingHom σ ρ h).symm).app N).symm
   refine (hasTorAmplitudeCanonical_iff_of_iso ei a b).trans ?_
   exact Stacks.Thickenings.hasTorAmplitudeCanonical_restrictScalars_ringEquiv_iff' e _ a b
@@ -127,8 +128,9 @@ public theorem hasTorAmplitudeCanonicalLift_restrictScalars_extendScalars_iff
 end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### The ringed-space reading at a point -/
 
@@ -303,8 +305,8 @@ public theorem chartHasFiniteTorDimension_canonical_iff
 /-- **Tor amplitude over the base is unchanged by composing the base morphism with an open
 immersion.** The representing complex is the same on both sides; the rings over which its stalk
 complexes are read change by the germ isomorphisms of the open immersion. -/
-public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {Y Z : Scheme.{u}}
-    (g : X ⟶ Y) (d : Y ⟶ Z) [IsOpenImmersion d] (E : DerivedCategory X.Modules) (a b : ℤ) :
+public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {Y Z : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Y) (d : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion d] (E : DerivedCategory X.Modules) (a b : ℤ) :
     HasTorAmplitudeOver (g ≫ d) E a b ↔ HasTorAmplitudeOver g E a b := by
   have key : ∀ (K : CochainComplex X.Modules ℤ) (x : X),
       HasTorAmplitudeCanonicalLift.{u, u, u}
@@ -322,29 +324,29 @@ public theorem hasTorAmplitudeOver_comp_iff_of_isOpenImmersion {Y Z : Scheme.{u}
 `j : V ⟶ X` and a point `y` of `V`, the stalk at `y` of the restriction of `E` along `j`, read
 over the base along the stalk map of `j ≫ f`, has Tor amplitude in `[a, b]` exactly when the
 stalk of `E` at `j y`, read along the stalk map of `f`, does. -/
-public theorem relativeStalkHasTorAmplitude_restrictFunctor_iff {V : Scheme.{u}} (j : V ⟶ X)
-    [IsOpenImmersion j] (E : DerivedCategory X.Modules) (a b : ℤ) (y : V) :
+public theorem relativeStalkHasTorAmplitude_restrictFunctor_iff {V : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (E : DerivedCategory X.Modules) (a b : ℤ) (y : V) :
     HasTorAmplitudeCanonicalLift.{u, u, u}
         ((ModuleCat.restrictScalars.{u} ((j ≫ f).stalkMap y).hom).mapDerivedCategory.obj
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor V y).mapDerivedCategory.obj
-            ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E))) a b ↔
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E))) a b ↔
       HasTorAmplitudeCanonicalLift.{u, u, u}
         ((ModuleCat.restrictScalars.{u} (f.stalkMap (j.base y)).hom).mapDerivedCategory.obj
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor X (j.base y)).mapDerivedCategory.obj
             E)) a b := by
   let K := DerivedCategory.Q.objPreimage E
   let eK : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E
-  let L := ((Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K
+  let L := ((AlgebraicGeometry.Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K
   have eL : (ModuleCat.restrictScalars.{u} ((j ≫ f).stalkMap y).hom).mapDerivedCategory.obj
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor V y).mapDerivedCategory.obj
-          ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E)) ≅
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E)) ≅
       DerivedCategory.Q.obj (relativeStalkComplex (j ≫ f) L y) :=
     (ModuleCat.restrictScalars.{u} ((j ≫ f).stalkMap y).hom).mapDerivedCategory.mapIso
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor V y).mapDerivedCategory.mapIso
-        ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eK.symm ≪≫
-          (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app K ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eK.symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app K ≪≫
           DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
-            (Scheme.Modules.restrictFunctorIsoPullback j) (ComplexShape.up ℤ)).app K))) ≪≫
+            (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j) (ComplexShape.up ℤ)).app K))) ≪≫
       (relativeStalkComplexDerivedIso (j ≫ f) L y).symm
   have eM : relativeStalkComplex (j ≫ f) L y ≅
       ((ModuleCat.restrictScalars.{u} ((j ≫ f).stalkMap y).hom).mapHomologicalComplex
@@ -375,13 +377,13 @@ the stalk of `E`, read over `𝒪_{S, f y}`, has Tor amplitude in `[a, b]`. -/
 public theorem exists_hasTorAmplitudeOver_resLE_iff (E : DerivedCategory X.Modules)
     {V : S.Opens} {U : X.Opens} (e : U ≤ f ⁻¹ᵁ V) :
     (∃ a b : ℤ, HasTorAmplitudeOver (f.resLE V U e)
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b) ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b) ↔
       ∃ a b : ℤ, ∀ y : X, y ∈ U → HasTorAmplitudeCanonicalLift.{u, u, u}
         ((ModuleCat.restrictScalars.{u} (f.stalkMap y).hom).mapDerivedCategory.obj
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor X y).mapDerivedCategory.obj E)) a b := by
   refine exists_congr fun a => exists_congr fun b => ?_
   rw [← hasTorAmplitudeOver_comp_iff_of_isOpenImmersion (f.resLE V U e) V.ι,
-    Scheme.Hom.resLE_comp_ι, hasTorAmplitudeOver_iff_forall_stalk]
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, hasTorAmplitudeOver_iff_forall_stalk]
   exact ⟨fun h y hy => (relativeStalkHasTorAmplitude_restrictFunctor_iff f U.ι E a b
       ⟨y, hy⟩).1 (h ⟨y, hy⟩),
     fun h y => (relativeStalkHasTorAmplitude_restrictFunctor_iff f U.ι E a b y).2
@@ -401,3 +403,4 @@ public theorem chartTorSpellingsAgree (E : DerivedCategory X.Modules) (V : S.Ope
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

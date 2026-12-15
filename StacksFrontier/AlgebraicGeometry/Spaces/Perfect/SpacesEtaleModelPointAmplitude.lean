@@ -32,6 +32,7 @@ at the point is exact and detects zero objects.
 * [Stacks Project, Tag 08F7](https://stacks.math.columbia.edu/tag/08F7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pointAddCommGrp
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -39,19 +40,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] hasCoproducts_derivedCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- The abelian group at the point detects zero objects. -/
@@ -99,7 +101,7 @@ quasi-separated and `Rf_*` any right derived functor of the direct image to `(pt
 an integer `N` such that, for every `E` on the spaces-étale model whose image in `D(𝒪_X)` has
 quasi-coherent cohomology and lives in degrees `≤ c`, `Rf_*E` lives in degrees `≤ c + N`. -/
 theorem exists_isLE_rightDerived_spacesEtaleModelToBaseRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ∃ N : ℤ, ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules,
       qcohDerivedProp B S hS X
@@ -139,7 +141,7 @@ theorem isGE_rightDerived_spacesEtaleModelToBaseRing
   have hcomp : ∀ I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ, I.IsKInjective →
       IsIso ((pointTransportUnit B S hS X φ Rf αf).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) := fun I hI ↦
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((baseRingGlobalSectionsAddCommGrp B S hS X φ).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh) hres).2 DerivedCategory.Qh _ _ I hI
   have : ((pointAddCommGrp (R := R)).mapDerivedCategory.obj
@@ -155,7 +157,7 @@ end Transport
 /-- **`Rf_*` to the point is uniformly bounded above on `D_QCoh`**, for the chosen derived direct
 image `derivedPushforward`. -/
 theorem exists_isLE_derivedPushforward_spacesEtaleModelToBaseRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ∃ N : ℤ, ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules,
       qcohDerivedProp B S hS X
@@ -177,3 +179,4 @@ theorem isGE_derivedPushforward_spacesEtaleModelToBaseRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

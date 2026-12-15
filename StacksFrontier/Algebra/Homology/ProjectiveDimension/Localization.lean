@@ -33,6 +33,7 @@ in the source, every `S⁻¹R`-module being its own localization (`isLocalizedMo
 * [Stacks Project, Tag 00O8](https://stacks.math.columbia.edu/tag/00O8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -86,3 +87,4 @@ theorem ringGlobalDimension_localization_le {R : Type u} [CommRing R] (S : Submo
       (IsLocalizedModule.iso S (LinearMap.id : M' →ₗ[R] M')))] at h
 
 end
+end Stacks

@@ -37,15 +37,17 @@ This is the rank-indexed form of Stacks 03DO, the rankless case of which is
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The rank of the sections over an affine chart diagram -/
@@ -57,8 +59,8 @@ theorem isFiniteLocallyFreeOfRank_sections_modulePullback_chartDiagram (f : X �
     (G : Modules.{u, u} B S hS Y.obj Y.property)
     (hcd : IsCartesianOnAffineChartDiagrams B S hS f G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (r : ℕ)
     (hr : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS Y.obj Y.property d.V)
       (G.val.obj (op d.V)) r) :
@@ -81,7 +83,7 @@ theorem freeRankPresieve_modulePullback_mem_topology (f : X ⟶ Y)
     (hG : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Y.obj Y.property) G r)
     (U₀ : SmallEtale B S hS X.obj) :
     Sieve.generate (fun (V : SmallEtale B S hS X.obj) (_ : V ⟶ U₀) =>
-      IsAffine (chartScheme V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧
         Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property V)
           (((modulePullback B S hS f).obj G).val.obj (op V)) r) ∈
       SmallEtale.topology B S hS X.obj U₀ := by
@@ -115,7 +117,7 @@ theorem freeRankPresieve_modulePullback_mem_topology (f : X ⟶ Y)
 is finite locally free of rank `r` in the sense of the rank clause of Stacks 0409, the pullback
 `f^*G` of Stacks 03LU is finite locally free of rank `r` on the small étale site of `X`. -/
 theorem isFiniteLocallyFreeOfRank_modulePullback_of_isQuasicoherentOnSite (f : X ⟶ Y)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : G.IsQuasicoherentOnSite) (r : ℕ)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (r : ℕ)
     (hG : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Y.obj Y.property) G r) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
       ((modulePullback B S hS f).obj G) r :=
@@ -131,3 +133,4 @@ theorem isFiniteLocallyFreeOfRank_modulePullback_of_isQuasicoherentOnSite (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

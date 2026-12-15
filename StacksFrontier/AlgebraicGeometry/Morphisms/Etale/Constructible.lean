@@ -24,21 +24,23 @@ the target with affine opens and base changing.
 * `AlgebraicGeometry.isLocallyConstructible_of_etale_surjective`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open CategoryTheory _root_.Topology
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Local constructibility descends along a surjective étale morphism with affine target:
 the restriction of the morphism to an affine open of the source is an affine morphism of
 finite presentation, whose image of the inverse image of `s` is the intersection of `s` with
 an open subset of the target, and those open subsets cover the target. -/
-theorem isLocallyConstructible_of_etale_surjective_of_isAffine {T V : Scheme.{u}}
-    (hV : IsAffine V) (g : T ⟶ V) (hg : Etale g) (hgs : Function.Surjective g) {s : Set V}
+theorem isLocallyConstructible_of_etale_surjective_of_isAffine {T V : AlgebraicGeometry.Scheme.{u}}
+    (hV : AlgebraicGeometry.IsAffine V) (g : T ⟶ V) (hg : AlgebraicGeometry.Etale g) (hgs : Function.Surjective g) {s : Set V}
     (hs : IsLocallyConstructible (g ⁻¹' s)) : IsLocallyConstructible s := by
   set C := T.affineCover
   set O : C.I₀ → V.Opens := fun i ↦ ⟨Set.range (C.f i ≫ g), (C.f i ≫ g).isOpenMap.isOpen_range⟩
@@ -67,12 +69,12 @@ theorem isLocallyConstructible_of_etale_surjective_of_isAffine {T V : Scheme.{u}
 /-- **Local constructibility descends along a surjective étale morphism of schemes.** The
 target is covered by affine opens, over each of which the base change of the morphism is
 again surjective and étale, so the affine case applies. -/
-theorem isLocallyConstructible_of_etale_surjective {T V : Scheme.{u}} (g : T ⟶ V)
-    (hg : Etale g) (hgs : Function.Surjective g) {s : Set V}
+theorem isLocallyConstructible_of_etale_surjective {T V : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ V)
+    (hg : AlgebraicGeometry.Etale g) (hgs : Function.Surjective g) {s : Set V}
     (hs : IsLocallyConstructible (g ⁻¹' s)) : IsLocallyConstructible s := by
   refine IsLocallyConstructible.of_isOpenCover V.affineCover.isOpenCover_opensRange fun i ↦ ?_
   set v := V.affineCover.f i
-  have hgsurj : Surjective g := ⟨hgs⟩
+  have hgsurj : AlgebraicGeometry.Surjective g := ⟨hgs⟩
   have hpre : IsLocallyConstructible (Limits.pullback.snd g v ⁻¹' (v ⁻¹' s)) := by
     have hset : Limits.pullback.snd g v ⁻¹' (v ⁻¹' s) =
         Limits.pullback.fst g v ⁻¹' (g ⁻¹' s) := by
@@ -83,7 +85,7 @@ theorem isLocallyConstructible_of_etale_surjective {T V : Scheme.{u}} (g : T ⟶
     rw [hset]
     exact isLocallyConstructible_preimage _ hs
   have hlocV := isLocallyConstructible_of_etale_surjective_of_isAffine
-    (Scheme.isAffine_affineCover V i) (Limits.pullback.snd g v) inferInstance
+    (AlgebraicGeometry.Scheme.isAffine_affineCover V i) (Limits.pullback.snd g v) inferInstance
     (Limits.pullback.snd g v).surjective hpre
   -- Transport along the homeomorphism of the affine chart with its open range.
   set e : V.affineCover.X i ≃ₜ (v.opensRange : Set V) :=
@@ -92,8 +94,9 @@ theorem isLocallyConstructible_of_etale_surjective {T V : Scheme.{u}} (g : T ⟶
       (Homeomorph.setCongr (show ((v : V.affineCover.X i → V) '' Set.univ) =
         (v.opensRange : Set V) by ext y; simp))
   change IsLocallyConstructible ((v.opensRange : Set V) ↓∩ s)
-  exact (e.isLocallyConstructible_preimage_iff _).mp hlocV
+  exact ((Homeomorph.isLocallyConstructible_preimage_iff e _)).mp hlocV
 
 end AlgebraicGeometry
 
 end
+end Stacks

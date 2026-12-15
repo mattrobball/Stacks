@@ -23,9 +23,11 @@ property.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Gorensteinness is preserved and reflected by an étale local homomorphism of Noetherian
 local rings. -/
@@ -57,3 +59,4 @@ theorem isGorensteinLocalRing_iff_of_isEtaleLocalHom
     fun hB => (hcrit.mp hB).1⟩
 
 end RingHom
+end Stacks

@@ -46,7 +46,8 @@ vanish is zero.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m t
 
@@ -71,6 +72,7 @@ theorem ModuleCat.isZero_of_isZero_extendScalars_of_faithfullyFlat_pi {A : Type 
     ((Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right A (∀ i, B i)).mp this)
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- **Covering the final object through a cover-dense functor.** If the objects `G(c)` cover the
 final object of `(D, K)` and `G` is continuous, then for a cover-dense `i : C' ⥤ C` the objects
@@ -91,18 +93,19 @@ theorem coversTop_comp_of_isCoverDense {C' C D : Type*} [Category* C'] [Category
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- **The affine étale charts of `F` cover `𝒳_{affine, étale}`**: the objects `j(y)`, for `y` an
 affine étale chart of `F`, cover the final object of the associated affine étale site of `𝒳`. -/
 theorem coversTop_affineEtaleInclusion (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS)).CoversTop
       (affineEtaleInclusion B S hS F p e).obj := by
   have hd := isDenseSubsite_affineInclusion_etale B S hS p hp
@@ -112,7 +115,7 @@ theorem coversTop_affineEtaleInclusion (hF : IsAlgebraicSpace B S hS F)
     restrictionFunctor_isContinuous B S hS F p hp e
   have hK : (associatedTopology B S hS p B.etaleTopology).CoversTop
       (affineEtaleInclusion B S hS F p e ⋙ AffineCategory.inclusion B S hS p).obj :=
-    GrothendieckTopology.coversTop_comp_of_isCoverDense (AffineEtale.inclusion B S hS F)
+    CategoryTheory.GrothendieckTopology.coversTop_comp_of_isCoverDense (AffineEtale.inclusion B S hS F)
       (restrictionFunctor B S hS F p e) (Space.SmallEtale.topology B S hS F) _
       (restrictionFunctor_coversTop B S hS F p hF hp e)
   intro x
@@ -127,12 +130,12 @@ namespace AffineCategory
 
 /-- **A covering sieve of the associated affine étale site contains a finite covering family
 lying over an étale covering of affine schemes.** -/
-theorem exists_finite_etale_covering (hp : p.IsFiberedInGroupoids)
+theorem exists_finite_etale_covering (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x : AffineCategory B S hS p} (T : Sieve x)
     (hT : T ∈ associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS) x) :
     ∃ E : PreZeroHypercover.{u + 1} x, Finite E.I₀ ∧
       (E.map (toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Etale ((toScheme B S hS p).obj x) ∧
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale ((toScheme B S hS p).obj x) ∧
       E.sieve₀ ∈
         associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS) x ∧
       E.sieve₀ ≤ T := by
@@ -140,9 +143,9 @@ theorem exists_finite_etale_covering (hp : p.IsFiberedInGroupoids)
   let q := toAffine B S hS p
   let L := BigAffineFppf.toScheme B S hS
   have hq := isFiberedInGroupoids_toAffine B S hS p hp
-  have hT' := (Functor.mem_inheritedTopology_iff_functorPushforward q
+  have hT' := (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q
     (BigAffineEtale.topology B.toBigEtaleSite S hS) hq T).1 hT
-  obtain ⟨D₀, hD, hle⟩ := exists_covering_refining_sieve
+  obtain ⟨D₀, hD, hle⟩ := CategoryTheory.exists_covering_refining_sieve
     (BigAffineEtale.IsCovering B.toBigEtaleSite S hS)
     (BigAffineEtale.precoverage B.toBigEtaleSite S hS)
     (fun {_ _} hR => by obtain ⟨E, rfl, hE⟩ := hR; exact ⟨E, hE, rfl⟩)
@@ -150,9 +153,9 @@ theorem exists_finite_etale_covering (hp : p.IsFiberedInGroupoids)
   let D : PreZeroHypercover.{u + 1} (q.obj x) := D₀
   have hcov : D.sieve₀ ∈ BigAffineEtale.topology B.toBigEtaleSite S hS (q.obj x) :=
     Precoverage.generate_mem_toGrothendieck ⟨D₀, rfl, hD⟩
-  have hetale : (D.map L).presieve₀ ∈ Scheme.precoverage @Etale (L.obj (q.obj x)) :=
+  have hetale : (D.map L).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale (L.obj (q.obj x)) :=
     hD.1.etale
-  obtain ⟨hsurj, het⟩ := (Scheme.presieve₀_mem_precoverage_iff (D.map L)).mp hetale
+  obtain ⟨hsurj, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (D.map L)).mp hetale
   have hfin : Finite D.I₀ := hD.2.2.1
   have hmem : ∀ k : D.I₀, ∃ (y : AffineCategory B S hS p) (g : y ⟶ x) (h : D.X k ⟶ q.obj y),
       T g ∧ D.f k = h ≫ q.map g := fun k => hle _ _ (Presieve.ofArrows.mk k)
@@ -168,23 +171,23 @@ theorem exists_finite_etale_covering (hp : p.IsFiberedInGroupoids)
     simp
   let E : PreZeroHypercover.{u + 1} x := ⟨D.I₀, z, fun k => φ k ≫ g k⟩
   refine ⟨E, hfin, ?_, ?_, ?_⟩
-  · refine (Scheme.presieve₀_mem_precoverage_iff (E.map (toScheme B S hS p))).mpr ⟨?_, ?_⟩
+  · refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (E.map (toScheme B S hS p))).mpr ⟨?_, ?_⟩
     · intro a
       obtain ⟨k, b, rfl⟩ := hsurj a
       have := hφ k
       let c := L.map (eqToHom (IsHomLift.domain_eq q (h k) (φ k)))
-      obtain ⟨d, rfl⟩ := (inferInstance : Surjective c).surj b
+      obtain ⟨d, rfl⟩ := (inferInstance : AlgebraicGeometry.Surjective c).surj b
       refine ⟨k, d, ?_⟩
       change (L.map (q.map (φ k ≫ g k))) d = _
-      rw [hmap k, L.map_comp, Scheme.Hom.comp_apply]
+      rw [hmap k, L.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       rfl
     · intro k
-      change Etale (L.map (q.map (φ k ≫ g k)))
+      change AlgebraicGeometry.Etale (L.map (q.map (φ k ≫ g k)))
       rw [hmap k, L.map_comp]
       have := het k
-      change Etale (L.map (D.f k)) at this
+      change AlgebraicGeometry.Etale (L.map (D.f k)) at this
       infer_instance
-  · apply (Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
+  · apply (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
     refine GrothendieckTopology.superset_covering _ ?_ hcov
     rintro _ _ ⟨_, a, _, ⟨k⟩, rfl⟩
     have := hφ k
@@ -202,7 +205,7 @@ extension of scalars on the rings of functions detects the zero module**: a modu
 theorem isZero_of_isZero_extendScalars {x : AffineCategory B S hS p}
     (E : PreZeroHypercover.{m} x) (hfin : Finite E.I₀)
     (hE : (E.map (toScheme B S hS p)).presieve₀ ∈
-      Scheme.precoverage @Flat ((toScheme B S hS p).obj x))
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((toScheme B S hS p).obj x))
     (M : ModuleCat.{t} ((affineStructureCommPresheaf B S hS p).obj (Opposite.op x)))
     (hM : ∀ i, IsZero ((ModuleCat.extendScalars
       ((affineStructureCommPresheaf B S hS p).map (E.f i).op).hom).obj M)) :
@@ -218,10 +221,10 @@ family `x_i ⟶ x` of the associated affine étale site lying over an étale cov
 schemes, each `x_i` mapping to `j(y_i)` for an affine étale chart `y_i` of `F`, and such that a
 module over `𝒪(x)` whose base changes to all the `𝒪(x_i)` vanish is zero. -/
 theorem exists_finite_etale_covering_affineEtaleInclusion (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids) (x : AffineCategory B S hS p) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : AffineCategory B S hS p) :
     ∃ E : PreZeroHypercover.{u + 1} x, Finite E.I₀ ∧
       (E.map (AffineCategory.toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Etale ((AffineCategory.toScheme B S hS p).obj x) ∧
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale ((AffineCategory.toScheme B S hS p).obj x) ∧
       E.sieve₀ ∈
         associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS) x ∧
       (∀ i, ∃ y : AffineEtale B S hS F,
@@ -232,10 +235,11 @@ theorem exists_finite_etale_covering_affineEtaleInclusion (hF : IsAlgebraicSpace
   obtain ⟨E, hfin, het, hcov, hle⟩ := AffineCategory.exists_finite_etale_covering B S hS p hp _
     (coversTop_affineEtaleInclusion B S hS F p e hF hp x)
   refine ⟨E, hfin, het, hcov, fun i => hle _ (Sieve.ofArrows_mk _ _ i), fun M hM => ?_⟩
-  obtain ⟨hsurj, het'⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp het
+  obtain ⟨hsurj, het'⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp het
   refine AffineCategory.isZero_of_isZero_extendScalars B S hS p E hfin
-    ((Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨hsurj, fun i => ?_⟩) M hM
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨hsurj, fun i => ?_⟩) M hM
   have := het' i
   infer_instance
 
 end AlgebraicGeometry.Stack
+end Stacks

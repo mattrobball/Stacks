@@ -20,10 +20,10 @@ beyond those of that module.
 
 @[expose] public noncomputable section
 
-open StacksDraft.DerivedModel (modelEquiv)
+open _root_.Stacks.StacksDraft.DerivedModel (modelEquiv)
 universe w z u
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -199,7 +199,7 @@ structure sheaf of the closed subscheme: `a(K) = R𝓗om_{𝒪_W}(𝒪_Z, K)` fo
 the source using them only to produce the right adjoint a, which here is an explicit parameter \
 together with its adjunction"]
 theorem isDerivedSheafHomRightAdjointAtModel_of_pseudoCoherent
-    (hpc : PseudoCoherent i)
+    (hpc : AlgebraicGeometry.PseudoCoherent i)
     (hpush : ∀ (K : quasiCoherentDerivedCategory Z) (n : ℤ),
       ((DerivedCategory.homologyFunctor W.Modules n).obj
         ((derivedPushforward i).obj K.obj)).IsQuasicoherent)
@@ -249,7 +249,7 @@ they are part of the statement of the tag and are therefore kept. -/
 theorem isDerivedSheafHomRightAdjointAtModel_of_compactSpace :
     ∀ {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
       [HasDerivedCategory.{w} Z.Modules] [HasDerivedCategory.{w} W.Modules],
-      CompactSpace W → QuasiSeparatedSpace W → PseudoCoherent i →
+      CompactSpace W → QuasiSeparatedSpace W → AlgebraicGeometry.PseudoCoherent i →
       ∀ (hpush : ∀ (K : quasiCoherentDerivedCategory Z) (n : ℤ),
           ((DerivedCategory.homologyFunctor W.Modules n).obj
             ((derivedPushforward i).obj K.obj)).IsQuasicoherent)

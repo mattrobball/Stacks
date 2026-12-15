@@ -44,6 +44,7 @@ The forms of these equivalences with the Stacks 022B notion of fpqc covering
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open TopologicalSpace
 
@@ -499,3 +500,4 @@ public lemma ofArrows_mem_fpqcPrecoverage_of_fpqc_locally
 end Locality
 
 end AlgebraicGeometry
+end Stacks

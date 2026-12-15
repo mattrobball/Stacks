@@ -41,13 +41,15 @@ of sets.
 * [Stacks Project, Tag 03FP](https://stacks.math.columbia.edu/tag/03FP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 section Mates
 
@@ -119,7 +121,7 @@ end Mates
 
 open Space
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S} (hS' : B'.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- Restriction of sheaves of sets along the transport of étale charts is fully faithful. -/
@@ -181,3 +183,4 @@ theorem inverseImageComparison_fSharpInverseImageForget :
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

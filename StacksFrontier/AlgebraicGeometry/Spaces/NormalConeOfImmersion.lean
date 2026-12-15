@@ -82,13 +82,15 @@ metavariable, so they are named and supplied positionally.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A sheaf of rings with commuting sections, as a sheaf of commutative rings
 
@@ -203,7 +205,7 @@ theorem isSymmetricAlgebra_of_isoSource (e : M ≅ N) {ι : M ⟶ A.piece 1}
 
 end IsoSource
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A sheaf of graded algebras as an algebra sheaf on an algebraic space -/
 
@@ -348,3 +350,4 @@ abbrev conormalSymmetricAlgebraSheaf (i : Z ⟶ X) : AlgebraSheaf.{u, u} B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

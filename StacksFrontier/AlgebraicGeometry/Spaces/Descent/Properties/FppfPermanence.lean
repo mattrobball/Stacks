@@ -55,29 +55,31 @@ The commuting triangle is given as a separate morphism `p` together with the equ
 * [Stacks Project, Tag 0AHE](https://stacks.math.columbia.edu/tag/0AHE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Over an étale chart `a` of the target of a surjective morphism `f : X ⟶ Y` of algebraic
 spaces over `S` there is an étale chart `e` of the source and a morphism `δ` of the site
 making a commuting square with `a` and `f`, whose morphism of schemes is surjective. -/
 theorem exists_surjective_chart_over_etale_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hfs : IsSurjective B S hS f)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Y)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     ∃ (W : BigFppfOver B S hS) (e : yoneda.obj W ⟶ X) (δ : W ⟶ U),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf e ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map δ) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map δ) ∧
           yoneda.map δ ≫ a = e ≫ f := by
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   let Xo : AlgebraicSpaces B S hS := ⟨X, hX⟩
@@ -107,7 +109,7 @@ theorem exists_surjective_chart_over_etale_chart
   refine ⟨W, c ≫ fstP.hom, yoneda.preimage (c ≫ sndP.hom), ?_, ?_, ?_⟩
   · exact (isEtale_iff_presheaf_of_yoneda B S hS (c ≫ fstP.hom)).mp
       (isEtale_comp B S hS ((isEtale_iff_presheaf_of_yoneda B S hS c).mpr hcEtale) hprojEtale)
-  · refine (presheaf_yoneda_map_iff B S hS (P := @Surjective.{u}) inferInstance
+  · refine (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Surjective.{u}) inferInstance
       (yoneda.preimage (c ≫ sndP.hom))).mp ?_
     refine (surjective_iff_surjective_pointsMap B S hS (yoneda.obj U) hU W
       (yoneda.map (yoneda.preimage (c ≫ sndP.hom)))).mpr ?_
@@ -121,10 +123,10 @@ surjective, flat and locally of finite presentation to `r` passes, in the chart 
 Stacks 03MJ, from a composite `f ≫ q` of morphisms of algebraic spaces with `f` surjective,
 flat and locally of finite presentation to `q`. -/
 theorem holdsOnEveryEtaleChart_of_comp_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
-    (scheme_case : ∀ {A C D : Scheme.{u}} (g : A ⟶ C) (r : C ⟶ D), Surjective g → Flat g →
-      LocallyOfFinitePresentation g → P (g ≫ r) → P r)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (scheme_case : ∀ {A C D : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C) (r : C ⟶ D), AlgebraicGeometry.Surjective g → AlgebraicGeometry.Flat g →
+      AlgebraicGeometry.LocallyOfFinitePresentation g → P (g ≫ r) → P r)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (hcomm : p = f ≫ q)
@@ -150,7 +152,7 @@ algebraic spaces over `S` with `f` surjective, flat and locally of finite presen
 smoothness of `p` implies smoothness of `q`. -/
 @[stacks 0AHE "smooth case"]
 theorem isSmooth_of_comp_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (_hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
@@ -158,7 +160,7 @@ theorem isSmooth_of_comp_of_fppf
     (hfp : IsLocallyOfFinitePresentation B S hS f) (hp : IsSmooth B S hS p) :
     IsSmooth B S hS q :=
   holdsOnEveryEtaleChart_of_comp_of_fppf B S hS
-    (@Smooth.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g r _ _ _ _ => Stacks.Smooth.smooth_of_comp_of_fppf g r) hX hY f p q hcomm hfs hff hfp hp
 
 /-- **Stacks 0AHE**, étale case. In a commuting triangle `p = f ≫ q` of morphisms of
@@ -166,7 +168,7 @@ algebraic spaces over `S` with `f` surjective, flat and locally of finite presen
 étaleness of `p` implies étaleness of `q`. -/
 @[stacks 0AHE "étale case"]
 theorem isEtale_of_comp_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
@@ -175,10 +177,11 @@ theorem isEtale_of_comp_of_fppf
     IsEtale B S hS q := by
   refine (isEtale_iff_holdsOnEveryEtaleChart B S hS hY hZ q).2 ?_
   exact holdsOnEveryEtaleChart_of_comp_of_fppf B S hS
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g r _ _ _ _ => Stacks.Etale.etale_of_comp_of_fppf g r) hX hY f p q hcomm hfs hff hfp
     ((isEtale_iff_holdsOnEveryEtaleChart B S hS hX hZ p).1 hp)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

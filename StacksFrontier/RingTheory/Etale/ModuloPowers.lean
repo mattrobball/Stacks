@@ -456,7 +456,7 @@ bijective is the canonical `R/tⁿR → S/tⁿS`. Stated for all `n : ℕ` (the 
 ring), with `κ(m_R) → κ(m_S)` assumed surjective (equivalent, as it is injective automatically);
 the presentation of `S` as the localization of an étale `R`-algebra `T` at a prime `q` is
 universally quantified, which is equivalent to the source's existential."]
-public theorem IsLocalRing.exists_mem_maximalIdeal_bijective_algebraMap_quotient_span_pow
+public theorem _root_.Stacks.IsLocalRing.exists_mem_maximalIdeal_bijective_algebraMap_quotient_span_pow
     (R : Type u) [CommRing R] [IsLocalRing R] (S : Type v) [CommRing S] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] (T : Type w) [CommRing T] [Algebra R T]
     [Algebra.Etale R T] [Algebra T S] [IsScalarTower R T S] (q : Ideal T) [q.IsPrime]

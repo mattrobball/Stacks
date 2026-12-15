@@ -53,11 +53,12 @@ which is the universe at which `Dualizing.IsGorensteinLocalRing` is itself state
 * [Stacks Project, Tag 0DWD](https://stacks.math.columbia.edu/tag/0DWD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.IsLocalRing
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -339,3 +340,4 @@ theorem isGorensteinRing_formalFibre_of_isDualizingComplex
 end Dualizing
 
 end
+end Stacks

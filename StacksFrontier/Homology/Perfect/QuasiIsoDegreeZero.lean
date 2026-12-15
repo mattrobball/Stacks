@@ -21,9 +21,10 @@ uses to transport sections of an invertible module, computed by a Čech complex,
 model of that complex.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex _root_.HomologicalComplex
 open scoped ChangeOfRings TensorProduct
 
 universe u
@@ -133,3 +134,4 @@ theorem exists_eq_d_of_quasiIso {P L : CochainComplex (ModuleCat.{u} R) ℤ} (u 
 end StacksDraft.QuasiIsoDegreeZero
 
 end
+end Stacks

@@ -144,25 +144,25 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- The quotient map `TensorAlgebra.extQuot` from the sections of `tensorPow k F` over `X` onto the
 sections of `extPow k F` over `X`. -/
-def extQuotApp (k : ℕ) (X : Cᵒᵖ) :
-    (tensorPow k F).obj X →ₗ[(O ⋙ forget₂ _ RingCat).obj X] (extPow k F).obj X :=
-  TensorAlgebra.extQuot k
+def _root_.Stacks.PresheafOfModules.extQuotApp (k : ℕ) (X : Cᵒᵖ) :
+    (Stacks.PresheafOfModules.tensorPow k F).obj X →ₗ[(O ⋙ forget₂ _ RingCat).obj X] (Stacks.PresheafOfModules.extPow k F).obj X :=
+  Stacks.TensorAlgebra.extQuot k
 
 /-- **The sectionwise quotient `Tᵏ ⟶ ⋀ᵏ`**, as a morphism of presheaves of modules. -/
-def extQuotHom (k : ℕ) : tensorPow k F ⟶ extPow k F where
-  app X := ModuleCat.ofHom (extQuotApp F k X)
+def _root_.Stacks.PresheafOfModules.extQuotHom (k : ℕ) : Stacks.PresheafOfModules.tensorPow k F ⟶ Stacks.PresheafOfModules.extPow k F where
+  app X := ModuleCat.ofHom (Stacks.PresheafOfModules.extQuotApp F k X)
   naturality {_ _} f := ModuleCat.hom_ext (LinearMap.ext fun t =>
-    (ExteriorAlgebra.powMapₛₗ_extQuot k ((O ⋙ forget₂ _ RingCat).map f).hom
+    (Stacks.ExteriorAlgebra.powMapₛₗ_extQuot k ((O ⋙ forget₂ _ RingCat).map f).hom
       (F.restrictₛₗ f) t).symm)
 
 /-- On sections over `X`, `extQuotHom F k` is the quotient map `TensorAlgebra.extQuot k`. -/
 @[simp]
-theorem extQuotHom_app_apply (k : ℕ) (X : Cᵒᵖ) (t : (tensorPow k F).obj X) :
-    Hom.app (extQuotHom F k) X t = TensorAlgebra.extQuot k t := rfl
+theorem _root_.Stacks.PresheafOfModules.extQuotHom_app_apply (k : ℕ) (X : Cᵒᵖ) (t : (Stacks.PresheafOfModules.tensorPow k F).obj X) :
+    Hom.app (Stacks.PresheafOfModules.extQuotHom F k) X t = Stacks.TensorAlgebra.extQuot k t := rfl
 
 /-- The sectionwise quotient map `extQuotHom F k` is an epimorphism. -/
-instance epi_extQuotHom (k : ℕ) : Epi (extQuotHom F k) :=
-  epi_of_surjective fun _ => TensorAlgebra.surjective_extQuot k
+instance _root_.Stacks.PresheafOfModules.epi_extQuotHom (k : ℕ) : Epi (Stacks.PresheafOfModules.extQuotHom F k) :=
+  epi_of_surjective fun _ => Stacks.TensorAlgebra.surjective_extQuot k
 
 end Sectionwise
 
@@ -180,27 +180,27 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {G : SheafOfModules.{w} (toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The quotient map from the degree-`n` piece of the tensor algebra of a sheaf of modules onto
 its degree-`n` exterior power**: the sheafification of the sectionwise quotient map, read through
 `SheafOfModules.tensorPieceSheafifyIso` and `SheafOfModules.exteriorPowerSheafifyIso`. -/
-def exteriorPowerQuotHom (A : TensorExteriorSymmetricAlgebras J G) (n : ℕ) :
+def _root_.Stacks.SheafOfModules.exteriorPowerQuotHom (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G) (n : ℕ) :
     A.tensor.piece (n : ℤ) ⟶ A.exteriorPower n :=
-  (tensorPieceSheafifyIso J A n).hom ≫
-    (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).map
-      (extQuotHom (valPresheaf J G) n) ≫
-    (exteriorPowerSheafifyIso J A n).inv
+  (Stacks.SheafOfModules.tensorPieceSheafifyIso J A n).hom ≫
+    (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).map
+      (Stacks.PresheafOfModules.extQuotHom (Stacks.SheafOfModules.valPresheaf J G) n) ≫
+    (Stacks.SheafOfModules.exteriorPowerSheafifyIso J A n).inv
 
 /-- **The quotient map onto the exterior power is an epimorphism**: the sectionwise quotient map
 is surjective on sections, hence an epimorphism of presheaves of modules, and sheafification is a
 left adjoint. -/
-instance epi_exteriorPowerQuotHom (A : TensorExteriorSymmetricAlgebras J G) (n : ℕ) :
-    Epi (exteriorPowerQuotHom J A n) := by
-  have hadj : (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).PreservesEpimorphisms :=
+instance _root_.Stacks.SheafOfModules.epi_exteriorPowerQuotHom (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G) (n : ℕ) :
+    Epi (Stacks.SheafOfModules.exteriorPowerQuotHom J A n) := by
+  have hadj : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction
-      (PresheafOfModules.sheafificationAdjunction (toRingCatMap J (𝟙 Osharp.obj)))
-  rw [exteriorPowerQuotHom]
+      (PresheafOfModules.sheafificationAdjunction (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)))
+  rw [Stacks.SheafOfModules.exteriorPowerQuotHom]
   infer_instance
 
 end Sheafify
@@ -211,7 +211,7 @@ end SheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory _root_.Stacks.AlgebraicGeometry TopologicalSpace _root_.Stacks.PresheafOfModules
+open CategoryTheory _root_.Stacks.AlgebraicGeometry _root_.TopologicalSpace _root_.Stacks.PresheafOfModules
 
 section Quotient
 
@@ -263,12 +263,12 @@ syntactically `structureSheafRing X`, so the map and the instance are supplied
 here by name rather than by synthesis — and the morphism is exhibited existentially, so that
 nothing downstream can unfold it and with it the construction of the three algebras. -/
 theorem exists_epi_exteriorPowerQuotHom
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) :
     ∃ q : A.tensor.piece (n : ℤ) ⟶ A.exteriorPower n, Epi q :=
-  ⟨_root_.SheafOfModules.exteriorPowerQuotHom (Osharp := X.sheaf)
+  ⟨SheafOfModules.exteriorPowerQuotHom (Osharp := X.sheaf)
       (Opens.grothendieckTopology X.carrier) A n,
-    _root_.SheafOfModules.epi_exteriorPowerQuotHom (Osharp := X.sheaf)
+    SheafOfModules.epi_exteriorPowerQuotHom (Osharp := X.sheaf)
       (Opens.grothendieckTopology X.carrier) A n⟩
 
 /-- **The kernel of the quotient map `Tⁿ(F) ⟶ ⋀ⁿ(F)` is of finite type over an open which
@@ -276,7 +276,7 @@ presents `F` finitely.** The presentation of `F|_U` gives finitely many generati
 `Tⁿ(F)|_U` and a finite presentation of `⋀ⁿ(F)|_U`, which are the two hypotheses of Stacks
 01BP. -/
 theorem isFiniteType_kernel_over_of_presentation_exteriorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) (U : Opens X.carrier)
     (p : (F.over U).Presentation) [hp : p.IsFinite]
     {q : A.tensor.piece (n : ℤ) ⟶ A.exteriorPower n} (hq : Epi q) :
@@ -294,10 +294,10 @@ the quotient map `Tⁿ(F) ⟶ ⋀ⁿ(F)` is of finite type over each member of a
 finitely, by Tag 01BP; hence coherent by Tag 01BY (1), since it is a subsheaf of the coherent
 sheaf `Tⁿ(F)`; hence `⋀ⁿ(F)` is coherent by Tag 01BY (3). -/
 @[stacks 01CK "exterior powers of a coherent module, in positive degree"]
-theorem isCoherent_exteriorPower [_root_.SheafOfModules.IsCoherent F]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+theorem isCoherent_exteriorPower [Root.SheafOfModules.IsCoherent F]
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) (hn : 0 < n) :
-    _root_.SheafOfModules.IsCoherent (A.exteriorPower n) := by
+    Root.SheafOfModules.IsCoherent (A.exteriorPower n) := by
   have hT : IsCoherent (A.tensor.piece (n : ℤ)) :=
     (TensorOver.isCoherent_iff _).1 (isCoherent_tensorPower F A n hn)
   have hFP : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F

@@ -73,6 +73,7 @@ is needed before Part 2.
 * [Stacks Project, Tag 09K3](https://stacks.math.columbia.edu/tag/09K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -384,3 +385,4 @@ theorem dualEval_injective (M : DifferentialGradedModule A) :
 end DifferentialGradedModule
 
 end
+end Stacks

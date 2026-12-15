@@ -79,7 +79,7 @@ theorem locallyOfFiniteType_of_isFiniteLocallyFreeOfRank_comp {X Y S : Scheme.{u
   have : Flat f := h.2.1
   have : LocallyOfFinitePresentation f := h.2.2
   have : Surjective f := surjective_of_isFiniteLocallyFreeOfRank f hd
-  exact locallyOfFiniteType_of_comp_of_fppf f q
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp_of_fppf f q
 
 /-- **Delta-dimension does not grow along a finite locally free morphism of positive degree.**
 If `π : T ⟶ H` is finite locally free of degree `d > 0` over the base and `dim_δ T ≤ n`, then
@@ -112,12 +112,12 @@ theorem schemeDeltaDimension_le_of_isFiniteLocallyFreeOfRank (C : ChowSituation.
 section Curve
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
 
 omit [IsProper f] in
 include f in
 /-- A smooth proper geometrically irreducible scheme over a field is integral. -/
-theorem isIntegral_of_smooth_of_geometricallyIrreducible : IsIntegral X := by
+theorem isIntegral_of_smooth_of_geometricallyIrreducible : AlgebraicGeometry.IsIntegral X := by
   have : Subsingleton (Spec (.of k)) := by
     change Subsingleton (PrimeSpectrum k)
     exact PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mpr (Field.toIsField k)
@@ -132,18 +132,18 @@ dimension one. -/
 theorem topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one :
     topologicalKrullDim X = 1 := by
   have := isIntegral_of_smooth_of_geometricallyIrreducible f
-  exact topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f
+  exact AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f
 
 /-- A smooth proper geometrically irreducible scheme of relative dimension one over a field is a
 curve. -/
-theorem isCurve_of_smoothOfRelativeDimension_one : IsCurve k f :=
+theorem isCurve_of_smoothOfRelativeDimension_one : AlgebraicGeometry.IsCurve k f :=
   have := isIntegral_of_smooth_of_geometricallyIrreducible f
   { topologicalKrullDim_eq_one := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one f }
 
-omit [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f] in
+omit [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f] in
 include f in
 /-- A scheme proper over a field is Noetherian. -/
-theorem isNoetherian_of_isProper : IsNoetherian X :=
+theorem isNoetherian_of_isProper : AlgebraicGeometry.IsNoetherian X :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   {}
@@ -165,7 +165,7 @@ end Curve
 
 section SymmetricPower
 
-open Stacks.Hilbert Nat
+open Stacks.Hilbert _root_.Nat
 open scoped Stacks.AlgebraicGeometry.AmpleLimit
 
 attribute [local instance] SmashPowerData.finiteType
@@ -206,7 +206,7 @@ theorem isInvertible_symmetricPowerNorm (n : ℕ) (i₀ : Fin n) (L : X.left.Mod
     (Stacks.Divisors.hasTrivializingTargetCover_of_isFinite_of_isInvertible
       (symmetricPowerMap hH n).left _ hpb)
 
-variable [GeometricallyIrreducible X.hom]
+variable [AlgebraicGeometry.GeometricallyIrreducible X.hom]
 
 /-- **The cycle computation of Stacks 0FH9 in the curve case, along the symmetric power.** Let
 `k` be algebraically closed, `X` a smooth proper geometrically irreducible curve over `k`, `H d`
@@ -239,7 +239,7 @@ theorem isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_symmetricPowerNo
   have hint := isIntegral_of_smooth_of_geometricallyIrreducible X.hom
   have hdim := topologicalKrullDim_eq_one_of_smoothOfRelativeDimension_one X.hom
   have := isNoetherian_of_isProper X.hom
-  have hvar : IsVariety k X.hom := {}
+  have hvar : AlgebraicGeometry.IsVariety k X.hom := {}
   obtain ⟨A, hAinv, hA⟩ := exists_isAmple_of_smoothOfRelativeDimension_one X.hom
   -- the map `π' = e ≫ π : Xⁿ ⟶ Hₙ` from the smash power's fibre power
   set e := smashFibrePowerIso k X x x' hx hx' n
@@ -269,7 +269,7 @@ theorem isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_symmetricPowerNo
         (∏ᶜ fun _ : Fin n => X).left.sheaf.obj (∏ᶜ fun _ : Fin n => X).left.ringCatSheaf.property
         ((Scheme.Modules.pullback (Pi.π (fun _ : Fin n => X) i).left).obj L)))
       (fun _ => rfl)
-    have hNs : Stacks.SheafOfModules.IsInvertible (H n).left.presheaf (H n).left.ringCatIsSheaf
+    have hNs : Stacks.SheafOfModules.IsInvertible (H n).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (H n).left)
         (symmetricPowerNorm hH n i₀ L) := isInvertible_symmetricPowerNorm hH n i₀ L
     have hpb := Stacks.RingedSpace.modulePullback_isInvertible
       (symmetricPowerMap hH n).left.toLRSHom.toShHom (symmetricPowerNorm hH n i₀ L)

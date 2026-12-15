@@ -45,9 +45,11 @@ presentation of `B`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -145,7 +147,7 @@ private theorem jacobianMinor_smul_eq_zero (S : FullRankJacobianSystem R n m)
     change cmap z ∈ (LinearMap.ker map).restrictScalars B
     rw [← hrange]
     exact ⟨z, rfl⟩
-  have hmem : algebraMap P B (jacobianMinor S rows) ∈ jac.minorIdeal := by
+  have hmem : algebraMap P B (jacobianMinor S rows) ∈ (Stacks.Matrix.minorIdeal jac) := by
     rw [← det_submatrix_eq_map_jacobianMinor S rows (algebraMap P B) jac fun _ _ => rfl]
     exact Matrix.det_submatrix_mem_minorIdeal jac rows
   obtain ⟨L, hL⟩ := Matrix.exists_mul_eq_smul_one_of_mem_minorIdeal hmem
@@ -204,3 +206,4 @@ end FullRankJacobianSystem
 end
 
 end AlgebraicGeometry
+end Stacks

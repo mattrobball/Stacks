@@ -78,38 +78,40 @@ Nothing in this module carries a Stacks tag.
 * [Stacks Project, Tag 046O](https://stacks.math.columbia.edu/tag/046O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Lifting a section along a single fppf covering morphism -/
 
 /-- A morphism of schemes which agrees, up to an isomorphism of its source, with the map out of
 the coproduct of an fppf covering is flat, locally of finite presentation and surjective. -/
-theorem _root_.FppfCovering.flat_lfp_surjective_of_iso_sigmaDesc {Y Z : Scheme.{u}}
-    (W : FppfCovering.{u} Y) (e : ∐ W.X ≅ Z) {φ : Z ⟶ Y} (hφ : e.hom ≫ φ = Sigma.desc W.f) :
-    Flat φ ∧ LocallyOfFinitePresentation φ ∧ Surjective φ := by
-  have : ∀ i, Flat (W.f i) := W.flat
-  have : ∀ i, LocallyOfFinitePresentation (W.f i) := W.lfp
-  have : MorphismProperty.RespectsIso (@Flat.{u}) := Flat.isStableUnderBaseChange.respectsIso
-  have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-  have : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
-    locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
+theorem _root_.Stacks.FppfCovering.flat_lfp_surjective_of_iso_sigmaDesc {Y Z : AlgebraicGeometry.Scheme.{u}}
+    (W : FppfCovering.{u} Y) (e : ∐ W.X ≅ Z) {φ : Z ⟶ Y} (hφ : e.hom ≫ φ = Limits.Sigma.desc W.f) :
+    AlgebraicGeometry.Flat φ ∧ AlgebraicGeometry.LocallyOfFinitePresentation φ ∧ AlgebraicGeometry.Surjective φ := by
+  have : ∀ i, AlgebraicGeometry.Flat (W.f i) := W.flat
+  have : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (W.f i) := W.lfp
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
   refine ⟨?_, ?_, ?_⟩
-  · apply (MorphismProperty.cancel_left_of_respectsIso (@Flat.{u}) e.hom _).mp
+  · apply (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat.{u}) e.hom _).mp
     rw [hφ]
     infer_instance
   · apply (MorphismProperty.cancel_left_of_respectsIso
-      (@LocallyOfFinitePresentation.{u}) e.hom _).mp
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) e.hom _).mp
     rw [hφ]
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation.{u}) W.lfp
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) W.lfp
   · constructor
     intro t
     obtain ⟨i, a, ha⟩ := W.jointly_surjective t
@@ -134,9 +136,9 @@ theorem exists_single_fppf_lift_of_isLocallySurjective
     (hπ : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) π)
     (T : BigFppfOver B S hS) (ξ : Q.obj (op T)) :
     ∃ (V : BigFppfOver B S hS) (f : V ⟶ T),
-      Flat ((BigFppfOver.toScheme B S hS).map f) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
       ∃ a : X.obj (op V), π.app (op V) a = Q.map f.op ξ := by
   classical
   have hR := Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) π ξ
@@ -149,13 +151,13 @@ theorem exists_single_fppf_lift_of_isLocallySurjective
     have hi := hmem i (hW i)
     rwa [Sieve.overEquiv_iff] at hi
   have hsum : B.Contains (∐ (fun i => (BigFppfOver.toScheme B S hS).obj (Wi i))) :=
-    (schemeSize_coproduct_le W.X T.left.obj.size T.left.obj.aleph0_le_size hcard
+    (schemeSize_coproduct_le W.X (AlgebraicGeometry.Scheme.size T.left.obj) (AlgebraicGeometry.Scheme.aleph0_le_size T.left.obj) hcard
       hsize).trans_lt T.left.property
   obtain ⟨V, j, ⟨hV⟩, e, he⟩ := Stack.exists_coproduct_of_contains B S hS Wi hsum
   obtain ⟨hm, hj, hd⟩ := Stack.coproduct_cover B S hS Wi V j e he
   let f : V ⟶ T := Cofan.IsColimit.desc hV fi
   have hfac i : j i ≫ f = fi i := Cofan.IsColimit.fac hV fi i
-  have hmap : e.hom ≫ B.inclusion.map f.left = Sigma.desc W.f := by
+  have hmap : e.hom ≫ B.inclusion.map f.left = Limits.Sigma.desc W.f := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [← Category.assoc, he i]
     change B.inclusion.map (j i).left ≫ B.inclusion.map f.left = _
@@ -184,10 +186,10 @@ theorem exists_single_fppf_lift_of_isLocallySurjective
 change. -/
 theorem isStableUnderBaseChange_surjective_inf_flat_inf_lfp :
     MorphismProperty.IsStableUnderBaseChange
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   have : MorphismProperty.IsStableUnderBaseChange
-      (@Surjective.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   exact MorphismProperty.IsStableUnderBaseChange.inf
 
@@ -219,22 +221,22 @@ theorem isAlgebraicSpace_pullback_of_isPullback_fppf
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     {T V : BigFppfOver B S hS} (ξ : yoneda.obj T ⟶ Y) {f : V ⟶ T} {g : P ⟶ yoneda.obj V}
-    {k : P ⟶ pullback ξ π} (hP : IsAlgebraicSpace B S hS P)
-    (hfF : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hfL : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f))
-    (hfS : Surjective ((BigFppfOver.toScheme B S hS).map f))
+    {k : P ⟶ Limits.pullback ξ π} (hP : IsAlgebraicSpace B S hS P)
+    (hfF : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfL : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f))
+    (hfS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
     (hsq : IsPullback k g (pullback.fst ξ π) (yoneda.map f)) :
-    IsAlgebraicSpace B S hS (pullback ξ π) := by
+    IsAlgebraicSpace B S hS (Limits.pullback ξ π) := by
   have := inverseImage_isStableUnderBaseChange B S hS
     isStableUnderBaseChange_surjective_inf_flat_inf_lfp
   have hf : (MorphismProperty.inverseImage
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map f) :=
     MorphismProperty.relative_map (F := yoneda) ⟨⟨hfS, hfF⟩, hfL⟩
   have hk := presheaf_of_isPullback B S hS hsq.flip hf
   exact isAlgebraicSpace_of_relativelyRepresentable_of_isBootstrap B S hS hboot _
-    (Presheaf.isSheaf_pullback _ ξ π (isAlgebraicSpace_yoneda B S hS T).isSheaf hX hY)
+    (CategoryTheory.Presheaf.isSheaf_pullback _ ξ π (isAlgebraicSpace_yoneda B S hS T).isSheaf hX hY)
     _ hP k hk.rep hk
 
 /-- A property of morphisms of algebraic spaces which is local on the base for the fppf topology
@@ -243,9 +245,9 @@ finitely presented morphism `f : V ⟶ T` of the site. -/
 theorem of_isPullback_yoneda_map_of_fppf (Q : MorphismProperty (AlgebraicSpaces B S hS))
     [Q.IsLocalAtTarget (Topology.fppf.precoverage.{u, 0} B S hS)]
     {T V : BigFppfOver B S hS} {f : V ⟶ T}
-    (hfF : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hfL : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f))
-    (hfS : Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hfF : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfL : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f))
+    (hfS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
     {PV : AlgebraicSpaces B S hS} {q : P ⟶ yoneda.obj T} {k : PV.obj ⟶ P}
     {g : PV.obj ⟶ yoneda.obj V} (hsq : IsPullback k g q (yoneda.map f))
@@ -296,11 +298,11 @@ theorem isAlgebraicSpace_of_isBootstrap_of_fppfLocalChart
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) (hX : IsAlgebraicSpace B S hS X)
     (key : ∀ (T : BigFppfOver B S hS) (ξ : yoneda.obj T ⟶ Y),
       ∃ (V : BigFppfOver B S hS) (f : V ⟶ T) (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-        (g : P ⟶ yoneda.obj V) (k : P ⟶ pullback ξ π),
+        (g : P ⟶ yoneda.obj V) (k : P ⟶ Limits.pullback ξ π),
         IsAlgebraicSpace B S hS P ∧
-        Flat ((BigFppfOver.toScheme B S hS).map f) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
         IsPullback k g (pullback.fst ξ π) (yoneda.map f) ∧
         IsSurjective B S hS g ∧ IsFlat B S hS g ∧ IsLocallyOfFinitePresentation B S hS g) :
     IsAlgebraicSpace B S hS Y := by
@@ -342,10 +344,10 @@ theorem exists_fppf_isPullback_pullback_toQuotientSheaf (j : PreRelation R U)
     (hj : IsEquivalenceRelation j.target j.source) (T : BigFppfOver B S hS)
     (ξ : yoneda.obj T ⟶ (quotientSheaf j).obj) :
     ∃ (V : BigFppfOver B S hS) (f : V ⟶ T) (aV : yoneda.obj V ⟶ U.left)
-      (k : pullback aV j.source.left ⟶ pullback ξ (toQuotientSheaf j)),
-      Flat ((BigFppfOver.toScheme B S hS).map f) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
+      (k : Limits.pullback aV j.source.left ⟶ Limits.pullback ξ (toQuotientSheaf j)),
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) ∧
       IsPullback k (pullback.fst aV j.source.left) (pullback.fst ξ (toQuotientSheaf j))
         (yoneda.map f) := by
   have hpull : IsPullback j.source.left j.target.left (toQuotientSheaf j) (toQuotientSheaf j) :=
@@ -418,3 +420,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

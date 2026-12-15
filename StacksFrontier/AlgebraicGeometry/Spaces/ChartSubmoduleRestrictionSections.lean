@@ -38,15 +38,17 @@ of `O`; the corresponding charts cover the chart of `O` in the small étale site
 submodule.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (X : AlgebraicSpaces B S hS)
 
 /-- **The reading of chart sections is natural in the module**: the chart restriction of a
@@ -78,7 +80,7 @@ theorem restrictToChartSchemePushforwardComparison_naturality
     (restrictToChartSchemeFunctor B S hS X.obj X.property U).map φ ≫
         restrictToChartSchemePushforwardComparison B S hS X.obj X.property M' g =
       restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g ≫
-        (Scheme.Modules.pushforward (chartSchemeMap g)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).map
           ((restrictToChartSchemeFunctor B S hS X.obj X.property V).map φ) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O => ?_)
   obtain ⟨O⟩ := O
@@ -104,17 +106,17 @@ comparisons of `M` and `M'` along a morphism of charts `g : V ⟶ U` and the cha
 theorem restrictToChartSchemePullbackComparison_naturality
     {M M' : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ M') {U V : SmallEtale B S hS X.obj}
     (g : V ⟶ U) :
-    (Scheme.Modules.pullback (chartSchemeMap g)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).map
           ((restrictToChartSchemeFunctor B S hS X.obj X.property U).map φ) ≫
         restrictToChartSchemePullbackComparison B S hS X.obj X.property M' g =
       restrictToChartSchemePullbackComparison B S hS X.obj X.property M g ≫
         (restrictToChartSchemeFunctor B S hS X.obj X.property V).map φ := by
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv _ _).injective
-  refine ((Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv_naturality_left
-    _ _).trans (Eq.trans ?_ ((Scheme.Modules.pullbackPushforwardAdjunction
+  apply ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv _ _).injective
+  refine ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv_naturality_left
+    _ _).trans (Eq.trans ?_ ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (chartSchemeMap g)).homEquiv_naturality_right _ _).symm)
   have h : ∀ N : Modules.{u, u} B S hS X.obj X.property,
-      (Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv
         ((restrictToChartSchemeFunctor B S hS X.obj X.property U).obj N) _
         (restrictToChartSchemePullbackComparison B S hS X.obj X.property N g) =
       restrictToChartSchemePushforwardComparison B S hS X.obj X.property N g :=
@@ -213,3 +215,4 @@ theorem restrictSubmoduleToChart_le_iff (M : Modules.{u, u} B S hS X.obj X.prope
 end AlgebraicGeometry.Space
 
 end
+end Stacks

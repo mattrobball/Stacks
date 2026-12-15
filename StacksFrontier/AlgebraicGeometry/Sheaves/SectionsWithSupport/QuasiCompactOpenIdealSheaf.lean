@@ -25,13 +25,15 @@ finite type is a quasi-compact open.
 * [Stacks Project, Tag 01PH](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01PH "retrocompact iff quasi-compact"
   QuasiSeparatedSpace.isRetrocompact_iff_isCompact
@@ -43,14 +45,14 @@ add_to_ega "IV 1.8.1" AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affi
 
 /-- Inside an affine open `U`, the complement of the zero locus of a finitely generated ideal
 of `Γ(X, U)` is quasi-compact. -/
-theorem isCompact_compl_zeroLocus_inter_of_fg {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (K : Ideal Γ(X, U)) (hK : K.FG) :
+theorem isCompact_compl_zeroLocus_inter_of_fg {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (K : Ideal Γ(X, U)) (hK : K.FG) :
     IsCompact ((X.zeroLocus (U := U) (K : Set Γ(X, U)))ᶜ ∩ U) := by
   obtain ⟨s, -, rfl⟩ := hK
   rw [X.zeroLocus_span, X.zeroLocus_def]
   simp only [Set.compl_iInter, compl_compl]
   convert s.finite_toSet.isCompact_biUnion
-    (fun f _ ↦ isCompact_basicOpen X hU.isCompact f) using 1
+    (fun f _ ↦ AlgebraicGeometry.isCompact_basicOpen X hU.isCompact f) using 1
   ext x
   simp only [Set.mem_inter_iff, Set.mem_iUnion, exists_prop]
   refine ⟨fun h ↦ h.1, fun h ↦ ⟨h, ?_⟩⟩
@@ -59,11 +61,11 @@ theorem isCompact_compl_zeroLocus_inter_of_fg {X : Scheme.{u}} {U : X.Opens}
 
 /-- On a quasi-compact scheme an open subset is quasi-compact as soon as its intersection with
 every affine open is. -/
-theorem isCompact_of_forall_isCompact_inter_affineOpens {X : Scheme.{u}} [CompactSpace X]
+theorem isCompact_of_forall_isCompact_inter_affineOpens {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (U : X.Opens) (hU : ∀ V : X.affineOpens, IsCompact ((U : Set X) ∩ (V : Set X))) :
     IsCompact (U : Set X) := by
   obtain ⟨s, hs, hcover⟩ :=
-    (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp isCompact_univ
+    (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp isCompact_univ
   have hUcover : (U : Set X) = ⋃ V ∈ s, (U : Set X) ∩ (V : Set X) := by
     refine Set.ext fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
     · have hxV : x ∈ ⋃ V ∈ s, (V : Set X) := by
@@ -79,7 +81,7 @@ theorem isCompact_of_forall_isCompact_inter_affineOpens {X : Scheme.{u}} [Compac
 
 /-- On a quasi-compact scheme, the complement of the support of a quasi-coherent ideal sheaf of
 finite type is a quasi-compact open. -/
-theorem isCompact_of_isFiniteType_of_support_eq_compl {X : Scheme.{u}} [CompactSpace X]
+theorem isCompact_of_isFiniteType_of_support_eq_compl {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (U : X.Opens) (I : X.IdealSheafData) (hI : Scheme.IdealSheafData.IsFiniteType I)
     (hIU : (I.support : Set X) = (U : Set X)ᶜ) : IsCompact (U : Set X) := by
   refine isCompact_of_forall_isCompact_inter_affineOpens U fun V ↦ ?_
@@ -102,3 +104,4 @@ theorem isCompact_of_isFiniteType_of_support_eq_compl {X : Scheme.{u}} [CompactS
 end AlgebraicGeometry
 
 end
+end Stacks

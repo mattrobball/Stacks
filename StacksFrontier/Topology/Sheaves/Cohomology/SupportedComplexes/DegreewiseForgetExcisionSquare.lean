@@ -57,7 +57,7 @@ through `DerivedCategory.Q`, where each is the three canonical factorizations wi
 comparison at two different signatures; this is what lets the composition and isomorphism laws
 proved for the second be used for the first. -/
 theorem mapDerivedCategoryCompIso_hom_eq (e : F ⋙ G ≅ H) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom =
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom =
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso F G).inv ≫
         (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso (F ⋙ G) H e).hom :=
   rfl
@@ -65,7 +65,7 @@ theorem mapDerivedCategoryCompIso_hom_eq (e : F ⋙ G ≅ H) :
 /-- **The composition comparison at an object placed in degree `n`.** -/
 theorem mapDerivedCategorySingleFunctor_compIso (e : F ⋙ G ≅ H) (n : ℤ) :
     Functor.whiskerLeft (DerivedCategory.singleFunctor C₁ n)
-          (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom ≫
+          (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom ≫
         (H.mapDerivedCategorySingleFunctor n).hom =
       Functor.whiskerRight (F.mapDerivedCategorySingleFunctor n).hom G.mapDerivedCategory ≫
         Functor.whiskerLeft F (G.mapDerivedCategorySingleFunctor n).hom ≫
@@ -74,24 +74,24 @@ theorem mapDerivedCategorySingleFunctor_compIso (e : F ⋙ G ≅ H) (n : ℤ) :
     (congrArg (Functor.whiskerLeft (DerivedCategory.singleFunctor C₁ n))
         (mapDerivedCategoryCompIso_hom_eq e) |>.trans
       (Functor.whiskerLeft_comp _ _ _))
-    (Functor.mapDerivedCategorySingleFunctor_isoOfNatIso (F ⋙ G) H e n)
-    (Functor.mapDerivedCategorySingleFunctor_comp F G n)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_isoOfNatIso (F ⋙ G) H e n)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_comp F G n)
 
 /-- **The composition comparison on degree-`n` cohomology.** -/
 theorem mapDerivedCategoryHomologyIso_compIso (e : F ⋙ G ≅ H) (n : ℤ) :
-    Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom
+    Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom
           (DerivedCategory.homologyFunctor C₃ n) ≫
-        (H.mapDerivedCategoryHomologyIso n).hom =
-      Functor.whiskerLeft F.mapDerivedCategory (G.mapDerivedCategoryHomologyIso n).hom ≫
-        Functor.whiskerRight (F.mapDerivedCategoryHomologyIso n).hom G ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso H n)).hom =
+      Functor.whiskerLeft F.mapDerivedCategory ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom G ≫
           Functor.whiskerLeft (DerivedCategory.homologyFunctor C₁ n) e.hom := by
-  simp only [Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
+  simp only [CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
   exact split_cross _ _ _ _ _ _ _ _
     (congrArg (fun τ => Functor.whiskerRight τ (DerivedCategory.homologyFunctor C₃ n))
         (mapDerivedCategoryCompIso_hom_eq e) |>.trans
       (Functor.whiskerRight_comp _ _ _))
-    (Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso (F ⋙ G) H e n)
-    (Functor.mapDerivedCategoryHomologyFunctorIso_comp F G n)
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso (F ⋙ G) H e n)
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp F G n)
 
 end CompIso
 
@@ -134,8 +134,8 @@ the two composition comparisons agrees, on an object placed in degree `0`, with 
 crossing `e₁ ≪≫ e₂.symm`. -/
 theorem crossingPair_single :
     Functor.whiskerLeft (DerivedCategory.singleFunctor C₁ 0)
-          (Functor.mapDerivedCategoryCompIsoOfCompIso e₁ ≪≫
-            (Functor.mapDerivedCategoryCompIsoOfCompIso e₂).symm).hom ≫
+          (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₁ ≪≫
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₂).symm).hom ≫
         Functor.whiskerRight (F₂.mapDerivedCategorySingleFunctor 0).hom G₂.mapDerivedCategory ≫
           Functor.whiskerLeft F₂ (G₂.mapDerivedCategorySingleFunctor 0).hom =
       Functor.whiskerRight (F.mapDerivedCategorySingleFunctor 0).hom G.mapDerivedCategory ≫
@@ -156,13 +156,13 @@ theorem crossingPair_single :
 companion of `crossingPair_single`, for the other end of the chain. -/
 theorem crossingPair_homology (n : ℤ) :
     Functor.whiskerRight
-          (Functor.mapDerivedCategoryCompIsoOfCompIso e₁ ≪≫
-            (Functor.mapDerivedCategoryCompIsoOfCompIso e₂).symm).hom
+          (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₁ ≪≫
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₂).symm).hom
           (DerivedCategory.homologyFunctor C₃ n) ≫
-        Functor.whiskerLeft F₂.mapDerivedCategory (G₂.mapDerivedCategoryHomologyIso n).hom ≫
-          Functor.whiskerRight (F₂.mapDerivedCategoryHomologyIso n).hom G₂ =
-      Functor.whiskerLeft F.mapDerivedCategory (G.mapDerivedCategoryHomologyIso n).hom ≫
-        Functor.whiskerRight (F.mapDerivedCategoryHomologyIso n).hom G ≫
+        Functor.whiskerLeft F₂.mapDerivedCategory ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G₂ n)).hom ≫
+          Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F₂ n)).hom G₂ =
+      Functor.whiskerLeft F.mapDerivedCategory ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom G ≫
           Functor.whiskerLeft (DerivedCategory.homologyFunctor C₁ n) (e₁ ≪≫ e₂.symm).hom := by
   refine pair_chase _ _ _ _ _ _ _
     (Functor.whiskerLeft (DerivedCategory.homologyFunctor C₁ n) e₂.inv) _ _ _ _ ?_
@@ -191,7 +191,7 @@ def singleHomologyPullOuter (W : DerivedCategory A ⥤ DerivedCategory B) (F : B
         DerivedCategory.homologyFunctor C n ≅
       (DerivedCategory.singleFunctor A 0 ⋙ W ⋙ DerivedCategory.homologyFunctor B n) ⋙ F :=
   Functor.isoWhiskerLeft (DerivedCategory.singleFunctor A 0 ⋙ W)
-    (F.mapDerivedCategoryHomologyIso n)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n))
 
 /-- **An exact functor applied before a functor of derived categories comes out of the object
 placed in degree `0`.** -/
@@ -219,7 +219,7 @@ theorem singleHomologyPullOuter_naturality {W W' : DerivedCategory A ⥤ Derived
       (singleHomologyPullOuter W F n).hom ≫
         Functor.whiskerRight (singleHomologyMap τ n) F := by
   ext X
-  exact (F.mapDerivedCategoryHomologyIso n).hom.naturality (τ.app _)
+  exact ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.naturality (τ.app _)
 
 /-- `singleHomologyPullInner` is natural in the functor of derived categories. -/
 theorem singleHomologyPullInner_naturality (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
@@ -261,7 +261,7 @@ theorem singleHomologyPull_comm (F : A ⥤ B) [F.Additive] [PreservesFiniteLimit
       (singleHomologyPullInner F (W ⋙ K.mapDerivedCategory) n).hom ≫
         Functor.whiskerLeft F (singleHomologyPullOuter W K n).hom := by
   ext X
-  exact ((K.mapDerivedCategoryHomologyIso n).hom.naturality
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso K n)).hom.naturality
     (W.map ((F.mapDerivedCategorySingleFunctor 0).hom.app X))).symm
 
 end Pull
@@ -625,11 +625,11 @@ theorem degreewiseCrossLeg
     (c : L ⋙ Φ' ≅ Φ ⋙ M)
     (hγH : Functor.whiskerRight γ.hom (DerivedCategory.homologyFunctor B' (n : ℤ)) ≫
         Functor.whiskerLeft Φ.mapDerivedCategory
-            (M.mapDerivedCategoryHomologyIso (n : ℤ)).hom ≫
-          Functor.whiskerRight (Φ.mapDerivedCategoryHomologyIso (n : ℤ)).hom M =
+            ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso M (n : ℤ))).hom ≫
+          Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ (n : ℤ))).hom M =
       Functor.whiskerLeft L.mapDerivedCategory
-          (Φ'.mapDerivedCategoryHomologyIso (n : ℤ)).hom ≫
-        Functor.whiskerRight (L.mapDerivedCategoryHomologyIso (n : ℤ)).hom Φ' ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ' (n : ℤ))).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L (n : ℤ))).hom Φ' ≫
           Functor.whiskerLeft (DerivedCategory.homologyFunctor A (n : ℤ)) c.hom) :
     singleHomologyMap (Functor.whiskerLeft RS γ.hom) (n : ℤ) ≫
         ((singleHomologyPullOuter (RS ⋙ Φ.mapDerivedCategory) M (n : ℤ)).hom ≫
@@ -722,11 +722,11 @@ theorem forgetExcisionDegreewiseSquare
           Functor.whiskerRight c.hom (DerivedCategory.singleFunctor B' 0))
     (hγH : Functor.whiskerRight γ.hom (DerivedCategory.homologyFunctor B' (n : ℤ)) ≫
         Functor.whiskerLeft Φ.mapDerivedCategory
-            (M.mapDerivedCategoryHomologyIso (n : ℤ)).hom ≫
-          Functor.whiskerRight (Φ.mapDerivedCategoryHomologyIso (n : ℤ)).hom M =
+            ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso M (n : ℤ))).hom ≫
+          Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ (n : ℤ))).hom M =
       Functor.whiskerLeft L.mapDerivedCategory
-          (Φ'.mapDerivedCategoryHomologyIso (n : ℤ)).hom ≫
-        Functor.whiskerRight (L.mapDerivedCategoryHomologyIso (n : ℤ)).hom Φ' ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ' (n : ℤ))).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L (n : ℤ))).hom Φ' ≫
           Functor.whiskerLeft (DerivedCategory.homologyFunctor A (n : ℤ)) c.hom)
     (hderived : Functor.whiskerRight me.hom Φ'.mapDerivedCategory ≫
         Functor.whiskerLeft L.mapDerivedCategory φ' ≫ Functor.whiskerRight γ.hom RT' =

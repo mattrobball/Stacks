@@ -48,9 +48,10 @@ are that statement transported to the algebras of a site.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w u
 
@@ -63,11 +64,11 @@ include hκ hsl in
 spectrum has size below an uncountable strong prelimit cutoff again has size below that cutoff:
 the symmetric algebra is of finite type, so this is [Stacks, Tag 000R] (9)(b). -/
 public theorem size_lt_of_spec_symmetricAlgebra (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     (V : Type u) [AddCommGroup V] [Module A V] [Module.Finite A V] :
-    (Spec (CommRingCat.of (SymmetricAlgebra A V))).size < κ :=
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (SymmetricAlgebra A V)))) < κ :=
   have : Algebra.FiniteType A (SymmetricAlgebra A V) := SymmetricAlgebra.finiteType A V
-  Scheme.size_Spec_lt_of_finiteType hκ hsl A (SymmetricAlgebra A V) hA
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType hκ hsl A (SymmetricAlgebra A V) hA
 
 include hκ hsl in
 /-- The spectrum of the Laurent polynomial algebra of a ring whose spectrum has size below an
@@ -75,11 +76,11 @@ uncountable strong prelimit cutoff again has size below that cutoff: `R[T, T⁻�
 localization of `R[X]` at the powers of `X`, so this is [Stacks, Tag 000R] (9)(b) followed by
 (9)(c). -/
 public theorem size_lt_of_spec_laurentPolynomial (R : Type u) [CommRing R]
-    (hR : (Spec (CommRingCat.of R)).size < κ) :
-    (Spec (CommRingCat.of (LaurentPolynomial R))).size < κ :=
-  have hpoly : (Spec (CommRingCat.of (Polynomial R))).size < κ :=
-    Scheme.size_Spec_lt_of_finiteType hκ hsl R (Polynomial R) hR
-  Scheme.size_Spec_lt_of_isLocalization hκ hsl
+    (hR : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of R))) < κ) :
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (LaurentPolynomial R)))) < κ :=
+  have hpoly : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (Polynomial R)))) < κ :=
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType hκ hsl R (Polynomial R) hR
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_isLocalization hκ hsl
     (Submonoid.powers (Polynomial.X : Polynomial R)) (LaurentPolynomial R) hpoly
 
 include hκ hsl in
@@ -88,27 +89,27 @@ between finite free module-valued functors on the algebras whose spectra have si
 cutoff, to the module-valued functor of a module, extends to the middle finite free functor. -/
 public theorem exists_lift_from_finite_free_kernel_site (A : Type u) [CommRing A]
     (M : Type (max u w)) [AddCommGroup M] [Module A M]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     (n m : ℕ)
     (L : ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)))
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)))
     (i : L ⟶ moduleExtensionOfCarrierOn.{max u w}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (finiteFreeModule.{w} A n))
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (finiteFreeModule.{w} A n))
     (d : moduleExtensionOfCarrierOn.{max u w}
-        (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (finiteFreeModule.{w} A n) ⟶
+        (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (finiteFreeModule.{w} A n) ⟶
       moduleExtensionOfCarrierOn.{max u w}
-        (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (finiteFreeModule.{w} A m))
+        (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (finiteFreeModule.{w} A m))
     (φ : L ⟶ moduleExtensionOfCarrierOn.{max u w}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) M)
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) M)
     [Mono i] (hd : i ≫ d = 0) (h : (CategoryTheory.ShortComplex.mk i d hd).Exact) :
     ∃ ψ : moduleExtensionOfCarrierOn.{max u w}
-        (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (finiteFreeModule.{w} A n) ⟶
+        (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (finiteFreeModule.{w} A n) ⟶
       moduleExtensionOfCarrierOn.{max u w}
-        (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) M, i ≫ ψ = φ :=
-  exists_lift_from_finite_free_kernel_on.{w} A M (algebraInSite A (schemeSizeBelow κ))
+        (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) M, i ≫ ψ = φ :=
+  exists_lift_from_finite_free_kernel_on.{w} A M (algebraInSite A (AlgebraicGeometry.schemeSizeBelow κ))
     (fun V => size_lt_of_spec_symmetricAlgebra hκ hsl A hA V)
     (fun R _ _ hR => size_lt_of_spec_laurentPolynomial hκ hsl R hR)
-    (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA) n m L i d φ hd h
+    (BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA) n m L i d φ hd h
 
 include hκ hsl in
 /-- **Stacks Lemma 06V3 over the algebras of a site, for a linearly adequate source.** The
@@ -119,15 +120,15 @@ The hypothesis on the source is linear adequacy rather than adequacy because 06V
 along a map of finite free module extensions; for a general adequate source the presenting
 modules are arbitrary and no such lifting is available. -/
 public theorem isAdequate_kernel_of_isLinearlyAdequate_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     {F G : ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))}
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))}
     (ψ : F ⟶ G)
-    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) F)
-    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) G) :
-    IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (kernel ψ) := by
-  let ι := siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)
-  let b : BaseAlgebraObject.{u} ι := BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA
+    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) F)
+    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) G) :
+    IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (kernel ψ) := by
+  let ι := siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)
+  let b : BaseAlgebraObject.{u} ι := BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA
   let E := moduleExtensionFunctorOn.{max u w, u} ι
   obtain ⟨n, m, fa, ⟨eF₀⟩⟩ := hF
   obtain ⟨M₂, N₂, bb, ⟨eG₀⟩⟩ := hG
@@ -156,3 +157,4 @@ public theorem isAdequate_kernel_of_isLinearlyAdequate_site (A : Type u) [CommRi
 end AdequateFunctor
 
 end
+end Stacks

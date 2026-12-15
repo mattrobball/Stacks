@@ -109,11 +109,11 @@ theorem irreducibleSpace_chart [IrreducibleSpace D.X] (c : D.Chart) :
 theorem isPrime_nilradical_chart [IrreducibleSpace D.X] (c : D.Chart) :
     (nilradical Γ(c.U.toScheme, ⊤)).IsPrime :=
   have := D.irreducibleSpace_chart c
-  Scheme.isPrime_nilradical_of_isAffine c.U.toScheme
+  AlgebraicGeometry.Scheme.isPrime_nilradical_of_isAffine c.U.toScheme
 
 /-- The ring of a chart of an integral `X` is a domain. -/
-instance isDomain_chart [IsIntegral D.X] (c : D.Chart) : IsDomain Γ(c.U.toScheme, ⊤) :=
-  haveI : IsIntegral c.U.toScheme := isIntegral_of_isOpenImmersion c.U.ι
+instance isDomain_chart [AlgebraicGeometry.IsIntegral D.X] (c : D.Chart) : IsDomain Γ(c.U.toScheme, ⊤) :=
+  haveI : AlgebraicGeometry.IsIntegral c.U.toScheme := isIntegral_of_isOpenImmersion c.U.ι
   inferInstance
 
 /-- The ring of a chart of a locally Noetherian `X` is Noetherian. -/
@@ -172,7 +172,7 @@ theorem isLocallyNoetherian : IsLocallyNoetherian D.X :=
   LocallyOfFiniteType.isLocallyNoetherian D.toBase
 
 /-- `X` is integral once it is reduced. -/
-theorem isIntegral [IsReduced D.X] : IsIntegral D.X :=
+theorem isIntegral [AlgebraicGeometry.IsReduced D.X] : AlgebraicGeometry.IsIntegral D.X :=
   have := h.irreducibleSpace
   isIntegral_of_irreducibleSpace_of_isReduced D.X
 
@@ -184,7 +184,7 @@ theorem two_le_height_chartEquation (c : D.Chart)
     {q : Ideal Γ(c.U.toScheme, ⊤)}
     (hq : q ∈ (Ideal.span (Set.range (D.chartEquation c.triv))).minimalPrimes) :
     2 ≤ q.height :=
-  Scheme.le_height_of_mem_minimalPrimes_of_isAffineOpen c.U D.isClosed_commonZeroSet
+  AlgebraicGeometry.Scheme.le_height_of_mem_minimalPrimes_of_isAffineOpen c.U D.isClosed_commonZeroSet
     h.commonZeroSet_codimension (image_zeroLocus_subset_commonZeroSet c.triv) hq
 
 /-- **Hypothesis (3), read on a chart.** On every trivializing affine chart some basis vector is

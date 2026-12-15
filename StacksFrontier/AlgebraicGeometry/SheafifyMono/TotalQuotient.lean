@@ -58,7 +58,7 @@ instance mono_toTotalQuotientSheaf {X : TopCat.{u}} (O : TopCat.Sheaf CommRingCa
 
 /-- The structure sheaf of a scheme embeds in its sheaf of total quotient rings. -/
 instance mono_scheme_toTotalQuotientSheaf (Y : AlgebraicGeometry.Scheme.{u}) :
-    Mono Y.toTotalQuotientSheaf :=
+    Mono (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y) :=
   mono_toTotalQuotientSheaf Y.sheaf
 
 end Stacks.SheafifyMono

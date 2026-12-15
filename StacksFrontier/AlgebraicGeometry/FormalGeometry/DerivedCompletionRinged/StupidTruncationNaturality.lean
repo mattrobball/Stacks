@@ -24,7 +24,8 @@ along the stupid filtration of a tower of complexes consumes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -57,3 +58,4 @@ theorem stupidTruncMap_comp_stupidTruncGEπ {K L : CochainComplex C ℤ} (φ : K
     Category.assoc, Category.assoc, Iso.inv_hom_id_assoc]
 
 end StacksDraft.StupidTruncation
+end Stacks

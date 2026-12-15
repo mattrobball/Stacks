@@ -109,13 +109,13 @@ theorem isCoherent_of_exact₄ {A₀ A₁ A₂ A₃ A₄ : SheafOfModules.{u} R}
     (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
     (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₀ : _root_.SheafOfModules.IsCoherent A₀) (h₁ : _root_.SheafOfModules.IsCoherent A₁)
-    (h₃ : _root_.SheafOfModules.IsCoherent A₃) (h₄ : _root_.SheafOfModules.IsCoherent A₄) :
-    _root_.SheafOfModules.IsCoherent A₂ :=
+    (h₀ : Root.SheafOfModules.IsCoherent A₀) (h₁ : Root.SheafOfModules.IsCoherent A₁)
+    (h₃ : Root.SheafOfModules.IsCoherent A₃) (h₄ : Root.SheafOfModules.IsCoherent A₄) :
+    Root.SheafOfModules.IsCoherent A₂ :=
   ProperMapping.isCoherent_of_stacks
-    (ObjectProperty.prop_mid_of_exact₄
+    (CategoryTheory.ObjectProperty.prop_mid_of_exact₄
       (P := fun M : SheafOfModules.{u} R => Stacks.SheafOfModules.IsCoherent M)
-      (fun T hT a b c d => ObjectProperty.prop_obj₂_of_exact _ T hT a b c d)
+      (fun T hT a b c d => CategoryTheory.ObjectProperty.prop_obj₂_of_exact _ T hT a b c d)
       w₀ w₁ w₂ e₀ e₁ e₂
       (ProperMapping.stacksIsCoherent h₀) (ProperMapping.stacksIsCoherent h₁)
       (ProperMapping.stacksIsCoherent h₃) (ProperMapping.stacksIsCoherent h₄))
@@ -126,9 +126,9 @@ theorem isCoherent_of_mono_of_exact₃ {A₁ A₂ A₃ A₄ : SheafOfModules.{u}
     {f₁ : A₁ ⟶ A₂} {f₂ : A₂ ⟶ A₃} {f₃ : A₃ ⟶ A₄} (hf₁ : Mono f₁)
     (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact) (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₁ : _root_.SheafOfModules.IsCoherent A₁) (h₃ : _root_.SheafOfModules.IsCoherent A₃)
-    (h₄ : _root_.SheafOfModules.IsCoherent A₄) :
-    _root_.SheafOfModules.IsCoherent A₂ :=
+    (h₁ : Root.SheafOfModules.IsCoherent A₁) (h₃ : Root.SheafOfModules.IsCoherent A₃)
+    (h₄ : Root.SheafOfModules.IsCoherent A₄) :
+    Root.SheafOfModules.IsCoherent A₂ :=
   isCoherent_of_exact₄ (f₀ := (0 : (0 : SheafOfModules.{u} R) ⟶ A₁)) zero_comp w₁ w₂
     ((ShortComplex.exact_iff_mono _ rfl).2 hf₁) e₁ e₂
     (CoherentDevissage.isCoherent_of_isZero (isZero_zero _)) h₁ h₃ h₄
@@ -138,8 +138,8 @@ theorem isCoherent_of_mono_of_exact₃ {A₁ A₂ A₃ A₄ : SheafOfModules.{u}
 theorem isCoherent_of_mono_of_exact₂ {A₂ A₃ A₄ : SheafOfModules.{u} R}
     {f₂ : A₂ ⟶ A₃} {f₃ : A₃ ⟶ A₄} (hf₂ : Mono f₂) (w₂ : f₂ ≫ f₃ = 0)
     (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₃ : _root_.SheafOfModules.IsCoherent A₃) (h₄ : _root_.SheafOfModules.IsCoherent A₄) :
-    _root_.SheafOfModules.IsCoherent A₂ :=
+    (h₃ : Root.SheafOfModules.IsCoherent A₃) (h₄ : Root.SheafOfModules.IsCoherent A₄) :
+    Root.SheafOfModules.IsCoherent A₂ :=
   isCoherent_of_mono_of_exact₃ (f₁ := (0 : (0 : SheafOfModules.{u} R) ⟶ A₂))
     ((isZero_zero _).mono _) zero_comp w₂
     ((ShortComplex.exact_iff_mono _ rfl).2 hf₂) e₂
@@ -165,7 +165,7 @@ the connecting morphisms.
 It is `Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor` ([Stacks, Tag 05TE]) of
 `Scheme.Modules.pushforward f`, with the connecting morphism
 `Stacks.DerivedIndexing.canonicalδ`. -/
-def higherDirectImageDeltaFunctor : DeltaFunctor X.Modules S.Modules :=
+def higherDirectImageDeltaFunctor : CategoryTheory.DeltaFunctor X.Modules S.Modules :=
   Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (Scheme.Modules.pushforward f)
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure (Scheme.Modules.pushforward f))
     (Stacks.DerivedIndexing.canonicalδ (Scheme.Modules.pushforward f)) (fun _ _ => rfl)
@@ -173,14 +173,14 @@ def higherDirectImageDeltaFunctor : DeltaFunctor X.Modules S.Modules :=
 /-- The degree-`p` component of `higherDirectImageDeltaFunctor` is `R ᵖ f_*`, on the nose. -/
 theorem higherDirectImageDeltaFunctor_functor (p : ℕ) :
     (higherDirectImageDeltaFunctor f).functor p =
-      (Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ) :=
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ)) :=
   rfl
 
 /-- **The connecting morphism `R ᵖ f_* F₃ ⟶ R ᵖ⁺¹ f_* F₁`** of a short exact sequence of modules
 on `X`. -/
 def higherDirectImageδ {T : ShortComplex X.Modules} (hT : T.ShortExact) (p : ℕ) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₃ ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus ((p + 1 : ℕ) : ℤ)).obj T.X₁ :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₃ ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((p + 1 : ℕ) : ℤ))).obj T.X₁ :=
   (higherDirectImageDeltaFunctor f).δ hT p
 
 end LongExactSequence
@@ -195,8 +195,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 because `R ᵖ f_* F` vanishes there for every `f` and every `F`, by
 `Stacks.AlgebraicGeometry.ProperMapping.isCoherent_higherDirectImage_of_neg`. -/
 def CoherentHigherDirectImages (F : X.Modules) : Prop :=
-  ∀ p : ℕ, _root_.SheafOfModules.IsCoherent
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F)
+  ∀ p : ℕ, Root.SheafOfModules.IsCoherent
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)
 
 /-- A zero module has property `CoherentHigherDirectImages`. -/
 theorem coherentHigherDirectImages_of_isZero {F : X.Modules} (hF : IsZero F) :
@@ -297,13 +297,13 @@ Suppose
 
 Then every higher direct image `R ᵖ f_* F`, `p ≥ 0`, is coherent, for every coherent `F`. -/
 theorem coherentHigherDirectImages_of_forall_hasIdealFiltration
-    (hfil : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hfil : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       CoherentDevissage.HasIdealFiltration G)
     (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
       [AlgebraicGeometry.IsIntegral Z] (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       CoherentHigherDirectImages f ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     CoherentHigherDirectImages f F :=
   CoherentDevissage.property_of_forall_hasIdealFiltration (CoherentHigherDirectImages f) hfil
     (coherentHigherDirectImages_terminal f)
@@ -315,15 +315,15 @@ case.** The same statement as `coherentHigherDirectImages_of_forall_hasIdealFilt
 degree ranging over `ℤ` as in the source's `R ⁱ f_* F`: in negative degrees the higher direct
 image vanishes, so nothing is assumed there. -/
 theorem isCoherent_higherDirectImage_of_forall_hasIdealFiltration
-    (hfil : ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hfil : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       CoherentDevissage.HasIdealFiltration G)
     (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
       [AlgebraicGeometry.IsIntegral Z] (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       CoherentHigherDirectImages f ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) (p : ℤ) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) (p : ℤ) :
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   rcases lt_or_ge p 0 with hp | hp
   · exact ProperMapping.isCoherent_higherDirectImage_of_neg f F p hp
   · obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hp

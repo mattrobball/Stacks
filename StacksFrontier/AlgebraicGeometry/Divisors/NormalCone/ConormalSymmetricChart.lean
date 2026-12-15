@@ -110,15 +110,15 @@ theorem exists_smul_symmetricAlgebraProd_const
     (hg : ∀ m : F.obj Y, ∃ r : (O ⋙ forget₂ CommRingCat RingCat).obj Y, r • g = m) (n : ℕ)
     (a : (PresheafOfModules.symPowInt (n : ℤ) F).obj Y) :
     ∃ r : (O ⋙ forget₂ CommRingCat RingCat).obj Y,
-      r • F.symmetricAlgebraProd n Y (fun _ => g) = a := by
+      r • (Stacks.PresheafOfModules.symmetricAlgebraProd F) n Y (fun _ => g) = a := by
   refine Submodule.mem_span_singleton.1
-    (Submodule.span_le.2 ?_ (F.mem_span_range_symmetricAlgebraProd n Y a))
+    (Submodule.span_le.2 ?_ ((Stacks.PresheafOfModules.mem_span_range_symmetricAlgebraProd F n Y a)))
   rintro - ⟨t, rfl⟩
   choose r hr using fun k : Fin n => hg (t k)
   refine Submodule.mem_span_singleton.2 ⟨∏ k : Fin n, r k, ?_⟩
   refine PresheafOfModules.symPowIntVal_injective (n : ℤ) F ?_
   have hval : PresheafOfModules.symPowIntVal
-      ((∏ k : Fin n, r k) • F.symmetricAlgebraProd n Y (fun _ => g)) =
+      ((∏ k : Fin n, r k) • (Stacks.PresheafOfModules.symmetricAlgebraProd F) n Y (fun _ => g)) =
       (∏ k : Fin n, r k) • ∏ _k : Fin n,
         SymmetricAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (F.obj Y) g := rfl
   rw [hval, PresheafOfModules.symPowIntVal_prod]
@@ -135,7 +135,7 @@ def chartSymmetricProd (i : Z ⟶ X) [IsImmersion i] (U : X.affineOpens)
     (hf : chartIdeal i U = Ideal.span {f}) (n : ℕ) :
     (PresheafOfModules.symPowInt (n : ℤ)
       (conormalSheafDegreeOne i).val).obj (op (i ⁻¹ᵁ U.val)) :=
-  (conormalSheafDegreeOne i).val.symmetricAlgebraProd n (op (i ⁻¹ᵁ U.val))
+  (Stacks.PresheafOfModules.symmetricAlgebraProd (conormalSheafDegreeOne i).val n (op (i ⁻¹ᵁ U.val)))
     fun _ => (conormalAlgebra i).localMap U hU 1 (chartIdealPowGen i U hf 1)
 
 /-- **Over a principal chart every section of the sectionwise degree-`n` symmetric power of the
@@ -180,7 +180,7 @@ theorem conormalSymmetricHom_app_sheafifyUnit_prod (i : Z ⟶ X) [IsImmersion i]
       (conormalSymmetricAlgebra i).toPresheafGradedAlgebra.homogeneousProd
         (op (i ⁻¹ᵁ U.val)) n (fun _ =>
           PresheafOfModules.Hom.app
-            (Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val
+            (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val
             (op (i ⁻¹ᵁ U.val))
             ((conormalAlgebra i).localMap U hU 1 (chartIdealPowGen i U hf 1))) :=
     SheafOfModules.sheafifyUnit_prod_ι (Opens.grothendieckTopology (Z : TopCat))

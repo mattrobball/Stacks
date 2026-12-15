@@ -35,17 +35,17 @@ checked after reading it back on the bounded site.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.InverseSystem
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.InverseSystem
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (A : Type u') [Category.{v'} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (A : Type u') [Category.{v'} A]
   [HasLimitsOfSize.{u, u} A]
 
 /-- An adjoint transpose through an equivalence, on variables: `η ≫ F(e a ≫ e b ≫ ε) = a ≫ b`. -/
-theorem unit_comp_map_comp_comp_counit {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.unit_comp_map_comp_comp_counit {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
     {a b₁ : D} {p p₁ p₂ r : C} (η : a ⟶ F.obj p) (θ : p ⟶ r) (ea : p ⟶ p₁) (eb : p₁ ⟶ p₂)
     (ε : p₂ ⟶ r) (x : a ⟶ b₁) (y : b₁ ⟶ F.obj r) (η₁ : b₁ ⟶ F.obj p₁) (η₂ : F.obj r ⟶ F.obj p₂)
     (hθ : θ = ea ≫ eb ≫ ε) (h₁ : η ≫ F.map ea = x ≫ η₁)
@@ -56,7 +56,7 @@ theorem unit_comp_map_comp_comp_counit {C D : Type*} [Category* C] [Category* D]
 /-- **The comparison of direct images, read back on the bounded site**: after the unit of the
 equivalence of the two presentations of the small étale site, it is the direct image of the unit
 followed by the comparison `f_* ⋙ ρ_S ≅ ρ_T ⋙ f_*` of the restrictions. -/
-theorem sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom
     (Q : Sheaf (topology B T.obj T.property) A) :
     (sheafEquiv B S.obj S.property A).unit.app ((B.smallPushforward f A).obj Q) ≫
         (sheafEquiv B S.obj S.property A).inverse.map
@@ -93,24 +93,24 @@ theorem unit_comp_eq_of_hom_eq {C : Type*} [Category* C] {a b c : C} (η : a ⟶
   rw [← Category.id_comp η, ← hr, Category.assoc, Category.assoc, ← reassoc_of% h, hi,
     Category.comp_id]
 
-variable (B : BigEtaleSite.{u}) {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
 
 /-- The comparison of reading sheaves on Mathlib's small étale site with `res_ρ`, after the unit
 of the equivalence of the two presentations: the restriction of scalars of the unit. -/
 theorem sheafEquiv_unit_comp_inverse_map_sheafEquivRestrictScalarsIso_inv (S : Scheme.{u})
-    (hS : B.Contains S) (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ')) :
-    (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).unitIso.hom.app
-        ((sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).obj G) ≫
-      (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.map
+    (hS : B.Contains S) (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ')) :
+    (sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).unitIso.hom.app
+        ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).obj G) ≫
+      (sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.map
         ((sheafEquivRestrictScalarsIso B S hS ρ).inv.app G) =
-    (sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).map
-      ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).unitIso.hom.app G) :=
+    (sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).map
+      ((sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).unitIso.hom.app G) :=
   unit_comp_eq_of_hom_eq _ _ _ _ _
     (sheafEquiv_inverse_map_sheafEquivRestrictScalarsIso_hom_app B S hS ρ G)
-    ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.mapIso
+    ((sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse.mapIso
       ((sheafEquivRestrictScalarsIso B S hS ρ).app G)).hom_inv_id
-    ((sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).mapIso
-      ((SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).unitIso.app G)).hom_inv_id
+    ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ)).mapIso
+      ((sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).unitIso.app G)).hom_inv_id
 
 variable {S T : B.Scheme} (f : T ⟶ S)
 
@@ -129,7 +129,7 @@ theorem restrictScalars_pushforward_chain {C D : Type*} [Category* C] [Category*
 scalars: it is made of restriction maps of sections. -/
 theorem restrictScalars_map_toEtaleSitePushforwardBaseChangeIso_inv
     (M : Sheaf T.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ')) :
-    (sheafCompose (SmallEtale.topology B S.obj S.property)
+    (sheafCompose (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
         (ModuleCat.restrictScalars.{u + 1} ρ)).map
         ((toEtaleSitePushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ')).inv.app M) =
       (toEtaleSitePushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ)).inv.app
@@ -140,31 +140,31 @@ theorem restrictScalars_map_toEtaleSitePushforwardBaseChangeIso_inv
 /-- **The comparison of direct images of the two presentations of the small étale site commutes
 with restriction of scalars.** -/
 theorem sheafEquivRestrictScalarsIso_inv_comp_pushforwardBaseChangeIso
-    (Q : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} Λ')) :
+    (Q : Sheaf (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} Λ')) :
     (sheafEquivRestrictScalarsIso B S.obj S.property ρ).inv.app
         ((B.smallPushforward f (ModuleCat.{u + 1} Λ')).obj Q) ≫
       (etaleModuleRestrictScalars ρ S.obj).map
         ((sheafEquivFunctorPushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ')).hom.app Q) =
     (sheafEquivFunctorPushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ)).hom.app
-        ((sheafCompose (SmallEtale.topology B T.obj T.property)
+        ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
           (ModuleCat.restrictScalars.{u + 1} ρ)).obj Q) ≫
       (etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map f)).map
         ((sheafEquivRestrictScalarsIso B T.obj T.property ρ).inv.app Q) := by
-  let eS := SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} Λ)
-  let eS' := SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} Λ')
-  let eT := SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{u + 1} Λ)
-  let eT' := SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{u + 1} Λ')
+  let eS := sheafEquiv B S.obj S.property (ModuleCat.{u + 1} Λ)
+  let eS' := sheafEquiv B S.obj S.property (ModuleCat.{u + 1} Λ')
+  let eT := sheafEquiv B T.obj T.property (ModuleCat.{u + 1} Λ)
+  let eT' := sheafEquiv B T.obj T.property (ModuleCat.{u + 1} Λ')
   let resS :=
-    sheafCompose (SmallEtale.topology B S.obj S.property) (ModuleCat.restrictScalars.{u + 1} ρ)
+    sheafCompose (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.restrictScalars.{u + 1} ρ)
   let resT :=
-    sheafCompose (SmallEtale.topology B T.obj T.property) (ModuleCat.restrictScalars.{u + 1} ρ)
+    sheafCompose (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.restrictScalars.{u + 1} ρ)
   have hs := sheafEquiv_unit_comp_inverse_map_sheafEquivRestrictScalarsIso_inv B ρ S.obj S.property
     ((B.smallPushforward f (ModuleCat.{u + 1} Λ')).obj Q)
-  have hθ' := SmallEtale.sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom B f
+  have hθ' := sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom B f
     (ModuleCat.{u + 1} Λ') Q
   have ht := ((resS.map_comp _ _).symm.trans (congrArg resS.map hθ')).trans (resS.map_comp _ _)
   have hp := restrictScalars_map_toEtaleSitePushforwardBaseChangeIso_inv B ρ f (eT'.functor.obj Q)
-  have hθ := SmallEtale.sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom B f
+  have hθ := sheafEquiv_unit_comp_inverse_map_pushforwardBaseChangeIso_hom B f
     (ModuleCat.{u + 1} Λ) (resT.obj Q)
   have hn := ((toEtaleSitePushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ)).inv.naturality
     ((sheafEquivRestrictScalarsIso B T.obj T.property ρ).inv.app Q)).symm
@@ -199,17 +199,17 @@ theorem level_transition_chain {C D : Type*} [Category* C] [Category* D] {L : C 
 
 section Transition
 
-variable (B : BigEtaleSite.{u}) {X X' : B.Scheme} [IsNoetherian X.obj] [IsNoetherian X'.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj]
   (g : X' ⟶ X) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The identification `g⁻¹ Fₙ ≅ (g⁻¹F)ₙ` is compatible with the transitions**: the inverse
@@ -230,7 +230,7 @@ theorem LAdicSheaf.etaleLevelInverseImageIso_transition (F : LAdicSheaf.{u, u + 
   let Q := (LAdicSheaf.levelPullback g n).obj (F.level n)
   have hb := etaleModuleInverseImageRestrictScalars_unit (levelCast ℓ n) (B.inclusion.map g)
     (LAdicSheaf.etaleLevel B X ℓ F n)
-  have h₁ := SmallEtale.sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B g
+  have h₁ := sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B g
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
     (etaleModuleInverseImageAdj.{u, 0} (ZMod (ℓ ^ (n + 1))) (B.inclusion.map g))
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafAdjunctionContinuous
@@ -239,17 +239,17 @@ theorem LAdicSheaf.etaleLevelInverseImageIso_transition (F : LAdicSheaf.{u, u + 
   have hd := ((sheafEquivRestrictScalarsIso B X.obj X.property (levelCast ℓ n)).inv.naturality
     ((LAdicSheaf.levelAdjunction g n).unit.app (F.level n))).symm
   have he := sheafEquivRestrictScalarsIso_inv_comp_pushforwardBaseChangeIso B (levelCast ℓ n) g Q
-  have hf := (SmallEtale.sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B g
+  have hf := (sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B g
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
     (etaleModuleInverseImageAdj.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) (B.inclusion.map g))
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafAdjunctionContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1)))) _ _) (F.level (n + 1))).symm
   have hg := (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) (B.inclusion.map g)).map_comp
-    ((SmallEtale.sheafEquiv B X'.obj X'.property
+    ((sheafEquiv B X'.obj X'.property
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor.map
       (LAdicSheaf.inverseImageTransition g F n))
     ((sheafEquivRestrictScalarsIso B X'.obj X'.property (levelCast ℓ n)).inv.app Q)
-  have hh := ((SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B g
+  have hh := ((sheafEquivFunctorPushforwardBaseChangeIso B g
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).hom.naturality
       (LAdicSheaf.inverseImageTransition g F n)).symm
   have k : (LAdicSheaf.levelAdjunction g (n + 1)).unit.app (F.level (n + 1)) ≫
@@ -259,7 +259,7 @@ theorem LAdicSheaf.etaleLevelInverseImageIso_transition (F : LAdicSheaf.{u, u + 
     (((LAdicSheaf.levelAdjunction g (n + 1)).homEquiv_unit _ _ _).symm.trans
       (Equiv.apply_symm_apply _ _)).trans (congrArg (_ ≫ ·) (Category.comp_id _))
   let e₂ :=
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor
   have hi := (e₂.map_comp _ _).symm.trans ((congrArg e₂.map k).trans (e₂.map_comp _ _))
   apply ((etaleModuleInverseImageAdj.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) (B.inclusion.map g)).homEquiv
     _ _).injective

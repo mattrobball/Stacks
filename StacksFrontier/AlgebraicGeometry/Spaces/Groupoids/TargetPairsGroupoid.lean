@@ -21,15 +21,17 @@ Stacks 0GPP attaches to `(U, R, s, t, c)`.
   `(R, R ×_{t, U, t} R, pr₁, pr₀, pr₀₂)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The first projection `pr₀ : R ×_{t, U, t} R ⟶ R`. -/
@@ -449,3 +451,4 @@ theorem isPullback_targetPairsHom :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

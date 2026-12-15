@@ -34,9 +34,11 @@ comparisons of direct images it is built from.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒵 𝒴₁ 𝒴₂ 𝒳 : Type*} [Category 𝒵] [Category 𝒴₁] [Category 𝒴₂] [Category 𝒳]
   {gs : 𝒵 ⥤ 𝒴₁} {gp : 𝒴₁ ⥤ 𝒵} {φs : 𝒴₂ ⥤ 𝒳} {φp : 𝒳 ⥤ 𝒴₂}
@@ -67,7 +69,7 @@ theorem unit_comp_map_equivalenceMateApp
   have hu := unit_conjugateEquiv (E.toAdjunction.comp aφ) (ag.comp E'.toAdjunction) θ
     (E.inverse.obj N)
   rw [hκ] at hu
-  simp only [comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at hu
+  simp only [Adjunction.comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at hu
   have hn := κ.naturality (φs.map (E.counit.app N))
   simp only [Functor.comp_obj, Functor.comp_map] at hn
   have hη := aφ.unit.naturality (E.counit.app N)
@@ -176,12 +178,13 @@ end CategoryTheory.Adjunction
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.RingedToposModules
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (h : T' ⟶ T)
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
@@ -190,7 +193,7 @@ open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 direct images round the square of `h`, as a term whose type fixes the spelling of the categories
 of modules. -/
 theorem conjugateEquivRepresentedSquareAux :
-    type_of% (Adjunction.conjugateEquiv_factorizationIso_hom_equivalence
+    type_of% (CategoryTheory.Adjunction.conjugateEquiv_factorizationIso_hom_equivalence
       (pullbackAdjPushforwardModules (representedSquareHom B S hS h))
       (pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS h))
       (pullbackAdjPushforwardModules (representedReindexHom B S hS T'))
@@ -221,7 +224,7 @@ theorem conjugateEquivRepresentedSquareAux :
       (conjugateEquiv_pullbackModulesBaseChangeIso_hom B S hS h)
       (conjugateEquiv_representedReindexPullbackIso_hom B S hS T')
       (conjugateEquiv_representedReindexPullbackIso_hom B S hS T)) := by
-  have key := Adjunction.conjugateEquiv_factorizationIso_hom_equivalence
+  have key := CategoryTheory.Adjunction.conjugateEquiv_factorizationIso_hom_equivalence
     (pullbackAdjPushforwardModules (representedSquareHom B S hS h))
     (pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS h))
     (pullbackAdjPushforwardModules (representedReindexHom B S hS T'))
@@ -261,3 +264,4 @@ theorem conjugateEquiv_representedSquareFactorizationIso_hom_eq_comp :
   conjugateEquivRepresentedSquareAux h
 
 end AlgebraicGeometry.Space
+end Stacks

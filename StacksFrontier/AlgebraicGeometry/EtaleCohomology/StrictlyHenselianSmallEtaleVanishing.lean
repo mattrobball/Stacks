@@ -43,22 +43,22 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem hasSheafify_smallEtaleTopology_succ (S : Scheme.{u}) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology_succ (S : Scheme.{u}) :
     HasSheafify S.smallEtaleTopology AddCommGrpCat.{u + 1} := by
-  let B := BigEtaleSite.containing S
-  let hS := BigEtaleSite.contains_containing S
+  let B := Stacks.AlgebraicGeometry.BigEtaleSite.containing S
+  let hS := Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing S
   let : ∀ X : (S.Etale)ᵒᵖ,
-      HasLimitsOfShape (StructuredArrow X (SmallEtale.toEtaleSite B S hS).op)
+      HasLimitsOfShape (StructuredArrow X (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).op)
         AddCommGrpCat.{u + 1} :=
     fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
   exact Functor.IsDenseSubsite.hasSheafify_of_isEquivalence
-    (SmallEtale.topology B S hS) S.smallEtaleTopology (SmallEtale.toEtaleSite B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS)
 
 end AlgebraicGeometry.Scheme
 
 namespace Stacks.StrictlyHenselian
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- On the small étale site of the spectrum of a strictly henselian local ring, the constant
 abelian sheaf on the integers is projective. -/
@@ -67,25 +67,25 @@ public theorem projective_constantSheaf_smallEtaleTopology
     Projective ((constantSheaf (Spec (.of R)).smallEtaleTopology
       AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift ℤ))) := by
   let S : Scheme.{u} := Spec (.of R)
-  let B := BigEtaleSite.containing S
-  let hS : B.Contains S := BigEtaleSite.contains_containing S
-  let G := SmallEtale.toEtaleSite B S hS
-  let J := SmallEtale.topology B S hS
+  let B := AlgebraicGeometry.BigEtaleSite.containing S
+  let hS : B.Contains S := AlgebraicGeometry.BigEtaleSite.contains_containing S
+  let G := AlgebraicGeometry.SmallEtale.toEtaleSite B S hS
+  let J := AlgebraicGeometry.SmallEtale.topology B S hS
   let K := S.smallEtaleTopology
   let A := AddCommGrpCat.{u + 1}
   let : ∀ X : (S.Etale)ᵒᵖ, HasLimitsOfShape (StructuredArrow X G.op) A :=
     fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
-  let hterm := SmallEtale.finalIsTerminal B S hS
+  let hterm := AlgebraicGeometry.SmallEtale.finalIsTerminal B S hS
   let : PreservesFiniteColimits (Sheaf.Γ J A) :=
     globalSections_preservesFiniteColimits B R hS
   let : Functor.PreservesEpimorphisms
-      ((sheafSections J A).obj (op (SmallEtale.final B S hS))) :=
+      ((sheafSections J A).obj (op (AlgebraicGeometry.SmallEtale.final B S hS))) :=
     Functor.PreservesEpimorphisms.of_iso (Sheaf.ΓNatIsoSheafSections J A hterm)
   have hPJ : Projective ((constantSheaf J A).obj (AddCommGrpCat.of (ULift ℤ))) :=
     (constantSheafAdj J A hterm).map_projective _ (projective_ulift_int.{u + 1})
   have hci : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
-  have hT' : IsTerminal (G.obj (SmallEtale.final B S hS)) :=
+  have hT' : IsTerminal (G.obj (AlgebraicGeometry.SmallEtale.final B S hS)) :=
     MorphismProperty.Over.mkIdTerminal _ _
   exact Projective.of_iso
     ((equivCommuteConstant J A K G hterm hT').app (AddCommGrpCat.of (ULift ℤ)))

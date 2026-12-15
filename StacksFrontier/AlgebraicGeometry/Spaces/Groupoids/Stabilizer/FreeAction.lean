@@ -55,16 +55,18 @@ generalized point of either being determined by the underlying arrow.
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The action of **Stacks 0449** of the stabilizer on the arrow space over the object space,
@@ -183,3 +185,4 @@ theorem isFreeAction_stabilizer (G : GroupoidInAlgebraicSpaces C S hS B) :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

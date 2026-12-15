@@ -98,21 +98,21 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 /-- If the associated sheaf is a zero object then the degree-zero localization `M₍f₎` at a
 homogeneous `f` of positive degree is trivial: it is the module of sections over `D₊(f)`. -/
 theorem subsingleton_degreeZeroLocalization_of_isZero_associatedModuleSheaf
-    (h : Limits.IsZero (associatedModuleSheaf 𝒮 𝒨)) {d : ℕ} (hd : 0 < d) {f : S}
+    (h : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)) {d : ℕ} (hd : 0 < d) {f : S}
     (hf : f ∈ 𝒮 d) : Subsingleton (GradedModuleDegreeZeroLocalization 𝒮 𝒨 f) := by
-  have hid : 𝟙 (associatedModuleSheaf 𝒮 𝒨) = 0 := (Limits.IsZero.iff_id_eq_zero _).mp h
-  have : Subsingleton ((associatedModuleSheaf 𝒮 𝒨).val.obj
+  have hid : 𝟙 (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) = 0 := (Limits.IsZero.iff_id_eq_zero _).mp h
+  have : Subsingleton ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f))) := by
-    have hsec : ∀ a : (associatedModuleSheaf 𝒮 𝒨).val.obj
+    have hsec : ∀ a : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒮 f)), a = 0 := fun a => by
       have ha := congrArg
-        (fun φ : associatedModuleSheaf 𝒮 𝒨 ⟶ associatedModuleSheaf 𝒮 𝒨 =>
+        (fun φ : ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ⟶ ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 =>
           (φ.val.app (op (ProjectiveSpectrum.basicOpen 𝒮 f))).hom a) hid
-      have hz0 : ((0 : associatedModuleSheaf 𝒮 𝒨 ⟶ associatedModuleSheaf 𝒮 𝒨).val.app
+      have hz0 : ((0 : ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ⟶ ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.app
           (op (ProjectiveSpectrum.basicOpen 𝒮 f))).hom a = 0 := rfl
       simpa [hz0] using ha
     exact ⟨fun a b => by rw [hsec a, hsec b]⟩
-  exact (associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd).toEquiv.symm.subsingleton
+  exact (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd).toEquiv.symm.subsingleton
 
 /-- **The kernel of `M ↦ M̃` consists of irrelevant modules.** Over a graded ring generated in
 degree one with finitely generated irrelevant ideal, if the associated sheaf of `M` is a zero
@@ -127,7 +127,7 @@ generation turns that into a bound on degrees. -/
 theorem exists_forall_smul_eq_zero_of_isZero_associatedModuleSheaf
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     (hfg : (HomogeneousIdeal.irrelevant 𝒮).toIdeal.FG)
-    (h : Limits.IsZero (associatedModuleSheaf 𝒮 𝒨)) {i : ℤ} {x : M} (hx : x ∈ 𝒨 i) :
+    (h : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)) {i : ℤ} {x : M} (hx : x ∈ 𝒨 i) :
     ∃ N : ℕ, ∀ k : ℕ, N ≤ k → ∀ a ∈ 𝒮 k, a • x = 0 := by
   have key : ∀ {d : ℕ}, 0 < d → ∀ {f : S}, f ∈ 𝒮 d → ∀ {m : ℤ},
       x ∈ 𝒨 (m * d) → ∃ k : ℕ, f ^ k • x = 0 := by
@@ -165,7 +165,7 @@ theorem exists_forall_smul_eq_zero_of_isZero_associatedModuleSheaf
     exact ⟨j + e, by rw [pow_add, mul_smul]; exact hu⟩
   have hrad : (HomogeneousIdeal.irrelevant 𝒮).toIdeal ≤
       (Submodule.span S {x}).annihilator.radical := by
-    rw [← span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
+    rw [← ProjectiveSpectrum.Proj.span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
     intro g hg
     obtain ⟨k, hk⟩ := key Nat.one_pos (SetLike.mem_coe.mp hg) (m := i) (by simpa using hx)
     exact ⟨k, (Submodule.mem_annihilator_span_singleton _ _).2 hk⟩

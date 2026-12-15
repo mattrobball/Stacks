@@ -120,12 +120,12 @@ end Stacks.OpensBasis
 namespace AlgebraicGeometry.Scheme
 
 /-- Regard an affine open as an object of the affine-open basis category. -/
-abbrev affineBasisOpen (X : Scheme.{u}) (U : X.affineOpens) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.affineBasisOpen (X : Scheme.{u}) (U : X.affineOpens) :
     BasisCat X.affineOpens := ⟨U.val, U.property⟩
 
 section Helpers
 
-private lemma basicOpen_le_iSup_of_mem_span {X : Scheme.{u}} {U : X.Opens}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.basicOpen_le_iSup_of_mem_span {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) {f : Γ(X, U)} {s : Set Γ(X, U)}
     (hf : f ∈ Ideal.span s) :
     X.basicOpen f ≤ ⨆ g : s, X.basicOpen (g : Γ(X, U)) := by
@@ -159,7 +159,7 @@ private lemma basicOpen_le_iSup_of_mem_span {X : Scheme.{u}} {U : X.Opens}
 
 /-- Restricting a presheaf on the affine-open basis along two nested inclusions of affine
 opens is restricting along the composite inclusion. -/
-lemma basisRestrictMap_comp {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
     {A B C : BasisCat X.affineOpens} (hAB : B.obj ≤ A.obj) (hBC : C.obj ≤ B.obj)
     (s : F.obj (op A)) :
     basisRestrictMap X.affineOpens F hBC (basisRestrictMap X.affineOpens F hAB s) =
@@ -170,108 +170,108 @@ lemma basisRestrictMap_comp {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ
   rw [← F.map_comp]
   congr 1
 
-private lemma restrictMap_comp {X : Scheme.{u}} (F : PresheafOnBasis X.affineOpens)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.restrictMap_comp {X : Scheme.{u}} (F : PresheafOnBasis X.affineOpens)
     {A B C : BasisCat X.affineOpens} (hAB : B.obj ≤ A.obj) (hBC : C.obj ≤ B.obj)
     (s : F.obj (op A)) :
     F.restrictMap X.affineOpens hBC (F.restrictMap X.affineOpens hAB s) =
       F.restrictMap X.affineOpens (hBC.trans hAB) s :=
-  basisRestrictMap_comp F hAB hBC s
+  Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp F hAB hBC s
 
-private lemma mul_le_left {X : Scheme.{u}} {U : X.affineOpens} (f g : Γ(X, U.val)) :
-    (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-      (affineBasisOpen X (X.affineBasicOpen f)).obj := by
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.mul_le_left {X : Scheme.{u}} {U : X.affineOpens} (f g : Γ(X, U.val)) :
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj := by
   change X.basicOpen (f * g) ≤ X.basicOpen f
   rw [X.basicOpen_mul]
   exact inf_le_left
 
-private lemma mul_le_right {X : Scheme.{u}} {U : X.affineOpens} (f g : Γ(X, U.val)) :
-    (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-      (affineBasisOpen X (X.affineBasicOpen g)).obj := by
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.mul_le_right {X : Scheme.{u}} {U : X.affineOpens} (f g : Γ(X, U.val)) :
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj := by
   change X.basicOpen (f * g) ≤ X.basicOpen g
   rw [X.basicOpen_mul]
   exact inf_le_right
 
-private lemma iSup_basicOpen_res {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) {ι : Type*}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.iSup_basicOpen_res {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) {ι : Type*}
     (f : ι → Γ(X, U)) (hV : V ≤ ⨆ i, X.basicOpen (f i)) :
     (⨆ i, X.basicOpen (X.presheaf.map (homOfLE hVU).op (f i))) = V := by
   simp only [X.basicOpen_res]
   rw [← inf_iSup_eq]
   exact inf_eq_left.2 hV
 
-private lemma res_basicOpen_le {X : Scheme.{u}} {U V : X.affineOpens} (hVU : V.val ≤ U.val)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le {X : Scheme.{u}} {U V : X.affineOpens} (hVU : V.val ≤ U.val)
     (f : Γ(X, U.val)) :
-    (affineBasisOpen X (X.affineBasicOpen (X.presheaf.map (homOfLE hVU).op f))).obj ≤
-      (affineBasisOpen X (X.affineBasicOpen f)).obj := by
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (X.presheaf.map (homOfLE hVU).op f))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj := by
   change X.basicOpen (X.presheaf.map _ f) ≤ X.basicOpen f
   rw [X.basicOpen_res]
   exact inf_le_right
 
 /-- Restricting a compatible family of sections along the basic opens `D(f i)` to a smaller affine
 open `V` gives a compatible family. -/
-private lemma compat_res {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.compat_res {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
     {U V : X.affineOpens} (hVU : V.val ≤ U.val) {ι : Type*} (f : ι → Γ(X, U.val))
-    (s : ∀ i, F.obj (op (affineBasisOpen X (X.affineBasicOpen (f i)))))
+    (s : ∀ i, F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i)))))
     (hcompat : ∀ i j,
-      basisRestrictMap X.affineOpens F (mul_le_left (f i) (f j)) (s i) =
-        basisRestrictMap X.affineOpens F (mul_le_right (f i) (f j)) (s j))
+      basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f i) (f j)) (s i) =
+        basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_right (f i) (f j)) (s j))
     (f' : ι → Γ(X, V.val))
-    (hle : ∀ i, (affineBasisOpen X (X.affineBasicOpen (f' i))).obj ≤
-      (affineBasisOpen X (X.affineBasicOpen (f i))).obj)
+    (hle : ∀ i, (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f' i))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i))).obj)
     (hf' : f' = fun i => X.presheaf.map (homOfLE hVU).op (f i)) (i j : ι) :
-    basisRestrictMap X.affineOpens F (mul_le_left (f' i) (f' j))
+    basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f' i) (f' j))
         (basisRestrictMap X.affineOpens F (hle i) (s i)) =
-      basisRestrictMap X.affineOpens F (mul_le_right (f' i) (f' j))
+      basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_right (f' i) (f' j))
         (basisRestrictMap X.affineOpens F (hle j) (s j)) := by
   subst hf'
-  have hProd : (affineBasisOpen X (X.affineBasicOpen
+  have hProd : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen
       (X.presheaf.map (homOfLE hVU).op (f i) * X.presheaf.map (homOfLE hVU).op (f j)))).obj ≤
-      (affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj := by
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj := by
     change X.basicOpen (X.presheaf.map (homOfLE hVU).op (f i) *
       X.presheaf.map (homOfLE hVU).op (f j)) ≤ X.basicOpen (f i * f j)
     simp only [X.basicOpen_mul, X.basicOpen_res]
     exact inf_le_inf inf_le_right inf_le_right
   have := congrArg (basisRestrictMap X.affineOpens F hProd) (hcompat i j)
-  simpa only [basisRestrictMap_comp] using this
+  simpa only [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
 
 /-- The restrictions of a single section to the basic opens `D(f i)` are compatible. -/
-private lemma compat_single {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.compat_single {X : Scheme.{u}} (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
     {U : X.affineOpens} {A : BasisCat X.affineOpens} {ι : Type*} (f : ι → Γ(X, U.val))
-    (h : ∀ i, (affineBasisOpen X (X.affineBasicOpen (f i))).obj ≤ A.obj) (a : F.obj (op A))
+    (h : ∀ i, (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i))).obj ≤ A.obj) (a : F.obj (op A))
     (i j : ι) :
-    basisRestrictMap X.affineOpens F (mul_le_left (f i) (f j))
+    basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f i) (f j))
         (basisRestrictMap X.affineOpens F (h i) a) =
-      basisRestrictMap X.affineOpens F (mul_le_right (f i) (f j))
+      basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_right (f i) (f j))
         (basisRestrictMap X.affineOpens F (h j) a) := by
-  simp only [basisRestrictMap_comp]
+  simp only [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp]
 
-private def StandardPairProperty (X : Scheme.{u}) (F : PresheafOnBasis X.affineOpens) : Prop :=
+private def _root_.Stacks.AlgebraicGeometry.Scheme.StandardPairProperty (X : Scheme.{u}) (F : PresheafOnBasis X.affineOpens) : Prop :=
       ∀ (U : X.affineOpens) (f g : Γ(X, U.val))
         (_hcov : U.val = X.basicOpen f ⊔ X.basicOpen g)
-        (s : F.obj (op (affineBasisOpen X (X.affineBasicOpen f))))
-        (t : F.obj (op (affineBasisOpen X (X.affineBasicOpen g)))),
+        (s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f))))
+        (t : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)))),
         (F.restrictMap X.affineOpens
-            (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen f)).obj by
+            (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj by
               change X.basicOpen (f * g) ≤ X.basicOpen f
               rw [X.basicOpen_mul]
               exact inf_le_left) s =
           F.restrictMap X.affineOpens
-            (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen g)).obj by
+            (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj by
               change X.basicOpen (f * g) ≤ X.basicOpen g
               rw [X.basicOpen_mul]
               exact inf_le_right) t) →
-        ∃! r : F.obj (op (affineBasisOpen X U)),
+        ∃! r : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U)),
           (F.restrictMap X.affineOpens (by exact (X.affineBasicOpen_le f)) r = s) ∧
           (F.restrictMap X.affineOpens (by exact (X.affineBasicOpen_le g)) r = t)
 
-private lemma isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
     (F : PresheafOnBasis X.affineOpens)
     (hF : IsSheafOnBasis X.affineOpens F) :
-    (∃! _s : F.obj (op (affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True) ∧
-      StandardPairProperty X F := by
+    (∃! _s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True) ∧
+      Stacks.AlgebraicGeometry.Scheme.StandardPairProperty X F := by
   constructor
-  · let E := affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩
+  · let E := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩
     let C : ULift.{u} Empty → BasisCat X.affineOpens := fun i => Empty.elim i.down
     have hcov : (⨆ i : ULift.{u} Empty, (C i).obj) = E.obj := by
       simp [E]
@@ -289,13 +289,13 @@ private lemma isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
     intro i
     exact Empty.elim i.down
   · intro U f g hcov s t hagree
-    let A := affineBasisOpen X (X.affineBasicOpen f)
-    let B := affineBasisOpen X (X.affineBasicOpen g)
-    let W := affineBasisOpen X (X.affineBasicOpen (f * g))
+    let A := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)
+    let B := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)
+    let W := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))
     let C : ULift.{u} Bool → BasisCat X.affineOpens := fun b => Bool.rec A B b.down
     let sec : (b : ULift.{u} Bool) → F.obj (op (C b)) :=
       fun b => Bool.rec (motive := fun b => F.obj (op (C (ULift.up b)))) s t b.down
-    have hcover : (⨆ b, (C b).obj) = (affineBasisOpen X U).obj := by
+    have hcover : (⨆ b, (C b).obj) = (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U).obj := by
       apply le_antisymm
       · intro x hx
         obtain ⟨b, hb⟩ := Opens.mem_iSup.mp hx
@@ -326,7 +326,7 @@ private lemma isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
         rw [X.basicOpen_mul]
         exact le_inf hVi hVj
       have := congrArg (F.restrictMap X.affineOpens hVW) hagree
-      simpa only [restrictMap_comp] using this
+      simpa only [Stacks.AlgebraicGeometry.Scheme.restrictMap_comp] using this
     have hcompat : ∀ i j (V : BasisCat X.affineOpens)
         (hVi : V.obj ≤ (C i).obj) (hVj : V.obj ≤ (C j).obj),
         F.restrictMap X.affineOpens hVi (sec i) =
@@ -337,13 +337,13 @@ private lemma isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
       · exact (key V hVj hVi).symm
       · rfl
     obtain ⟨r, hr⟩ := hF.glue (ι := ULift.{u} Bool)
-      (affineBasisOpen X U) C hcover sec hcompat
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U) C hcover sec hcompat
     refine ⟨r, ?_, ?_⟩
     · constructor
       · simpa [C, sec] using hr (ULift.up false)
       · simpa [C, sec] using hr (ULift.up true)
     · intro r' hr'
-      apply hF.separated (affineBasisOpen X U) C hcover r' r
+      apply hF.separated (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U) C hcover r' r
       intro b
       cases b with
       | up b =>
@@ -357,45 +357,45 @@ private lemma isSheafOnBasis_imp_emptyAndPairs (X : Scheme.{u})
 compatible pair of sections of a presheaf on the affine-open basis glues uniquely over `U`;
 together with a single section over the empty open this forces unique gluing for every finite
 family of standard opens covering `U`. -/
-lemma finite_basicOpen_glue (X : Scheme.{u})
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue (X : Scheme.{u})
     (F : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
-    (hempty : ∃! _s : F.obj (op (affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
+    (hempty : ∃! _s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
     (hpair : ∀ (U : X.affineOpens) (f g : Γ(X, U.val))
       (_hcov : U.val = X.basicOpen f ⊔ X.basicOpen g)
-      (s : F.obj (op (affineBasisOpen X (X.affineBasicOpen f))))
-      (t : F.obj (op (affineBasisOpen X (X.affineBasicOpen g)))),
+      (s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f))))
+      (t : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)))),
       basisRestrictMap X.affineOpens F
-          (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-              (affineBasisOpen X (X.affineBasicOpen f)).obj by
+          (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj by
             change X.basicOpen (f * g) ≤ X.basicOpen f
             rw [X.basicOpen_mul]
             exact inf_le_left) s =
         basisRestrictMap X.affineOpens F
-          (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-              (affineBasisOpen X (X.affineBasicOpen g)).obj by
+          (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj by
             change X.basicOpen (f * g) ≤ X.basicOpen g
             rw [X.basicOpen_mul]
             exact inf_le_right) t →
-      ∃! r : F.obj (op (affineBasisOpen X U)),
+      ∃! r : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U)),
         (basisRestrictMap X.affineOpens F (by exact (X.affineBasicOpen_le f)) r = s) ∧
         (basisRestrictMap X.affineOpens F (by exact (X.affineBasicOpen_le g)) r = t)) :
     ∀ (U : X.affineOpens) (n : ℕ) (f : Fin n → Γ(X, U.val))
       (_hcov : (⨆ i, X.basicOpen (f i)) = U.val)
-      (s : ∀ i : Fin n, F.obj (op (affineBasisOpen X (X.affineBasicOpen (f i)))))
+      (s : ∀ i : Fin n, F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i)))))
       (_hcompat : ∀ i j,
         basisRestrictMap X.affineOpens F
-          (show (affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj ≤
-              (affineBasisOpen X (X.affineBasicOpen (f i))).obj by
+          (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i))).obj by
             change X.basicOpen (f i * f j) ≤ X.basicOpen (f i)
             rw [X.basicOpen_mul]
             exact inf_le_left) (s i) =
         basisRestrictMap X.affineOpens F
-          (show (affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj ≤
-              (affineBasisOpen X (X.affineBasicOpen (f j))).obj by
+          (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i * f j))).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j))).obj by
             change X.basicOpen (f i * f j) ≤ X.basicOpen (f j)
             rw [X.basicOpen_mul]
             exact inf_le_right) (s j)),
-      (∃! r : F.obj (op (affineBasisOpen X U)),
+      (∃! r : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U)),
         ∀ i, basisRestrictMap X.affineOpens F
           (X.affineBasicOpen_le (V := U) (f i)) r = s i) := by
   classical
@@ -434,7 +434,7 @@ lemma finite_basicOpen_glue (X : Scheme.{u})
         intro i hi
         exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
       have hDg : X.basicOpen g ≤ ⨆ i : Fin n, X.basicOpen (f i.succ) := by
-        simpa only [iSup_range'] using basicOpen_le_iSup_of_mem_span U.property hgspan
+        simpa only [iSup_range'] using Stacks.AlgebraicGeometry.Scheme.basicOpen_le_iSup_of_mem_span U.property hgspan
       have hpairspan : Ideal.span ({f 0, g} : Set Γ(X, U.val)) = ⊤ := by
         apply (Ideal.eq_top_iff_one _).2
         rw [Ideal.mem_span_pair]
@@ -449,45 +449,45 @@ lemma finite_basicOpen_glue (X : Scheme.{u})
       have hVU : V.val ≤ U.val := X.affineBasicOpen_le g
       let f' : Fin n → Γ(X, V.val) := fun i =>
         X.presheaf.map (CategoryTheory.homOfLE hVU).op (f i.succ)
-      let s' : ∀ i, F.obj (op (affineBasisOpen X (X.affineBasicOpen (f' i)))) := fun i =>
-        basisRestrictMap X.affineOpens F (res_basicOpen_le hVU (f i.succ)) (s i.succ)
-      have hcov' := iSup_basicOpen_res (V := X.basicOpen g) hVU (fun i : Fin n => f i.succ) hDg
-      obtain ⟨t, ht, htu⟩ := ih V f' hcov' s' (compat_res F hVU (fun i : Fin n => f i.succ)
+      let s' : ∀ i, F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f' i)))) := fun i =>
+        basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hVU (f i.succ)) (s i.succ)
+      have hcov' := Stacks.AlgebraicGeometry.Scheme.iSup_basicOpen_res (V := X.basicOpen g) hVU (fun i : Fin n => f i.succ) hDg
+      obtain ⟨t, ht, htu⟩ := ih V f' hcov' s' (Stacks.AlgebraicGeometry.Scheme.compat_res F hVU (fun i : Fin n => f i.succ)
         (fun i => s i.succ) (fun i j => hcompat i.succ j.succ) f'
-        (fun i => res_basicOpen_le hVU (f i.succ)) rfl)
+        (fun i => Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hVU (f i.succ)) rfl)
       let W := X.affineBasicOpen (f 0 * g)
       have hWU : W.val ≤ U.val := X.affineBasicOpen_le (f 0 * g)
-      have hWV : W.val ≤ V.val := mul_le_right (f 0) g
+      have hWV : W.val ≤ V.val := Stacks.AlgebraicGeometry.Scheme.mul_le_right (f 0) g
       let q : Fin n → Γ(X, W.val) := fun i =>
         X.presheaf.map (CategoryTheory.homOfLE hWU).op (f i.succ)
-      let sq : ∀ i, F.obj (op (affineBasisOpen X (X.affineBasicOpen (q i)))) := fun i =>
-        basisRestrictMap X.affineOpens F (res_basicOpen_le hWU (f i.succ)) (s i.succ)
-      have hqcov := iSup_basicOpen_res (V := W.val) hWU (fun i : Fin n => f i.succ) (hWV.trans hDg)
-      obtain ⟨z, hz, hzu⟩ := ih W q hqcov sq (compat_res F hWU (fun i : Fin n => f i.succ)
+      let sq : ∀ i, F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (q i)))) := fun i =>
+        basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hWU (f i.succ)) (s i.succ)
+      have hqcov := Stacks.AlgebraicGeometry.Scheme.iSup_basicOpen_res (V := W.val) hWU (fun i : Fin n => f i.succ) (hWV.trans hDg)
+      obtain ⟨z, hz, hzu⟩ := ih W q hqcov sq (Stacks.AlgebraicGeometry.Scheme.compat_res F hWU (fun i : Fin n => f i.succ)
         (fun i => s i.succ) (fun i j => hcompat i.succ j.succ) q
-        (fun i => res_basicOpen_le hWU (f i.succ)) rfl)
-      let lhs := basisRestrictMap X.affineOpens F (mul_le_left (f 0) g) (s 0)
-      let rhs := basisRestrictMap X.affineOpens F (mul_le_right (f 0) g) t
+        (fun i => Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hWU (f i.succ)) rfl)
+      let lhs := basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f 0) g) (s 0)
+      let rhs := basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.mul_le_right (f 0) g) t
       have hl : ∀ i, basisRestrictMap X.affineOpens F
           (X.affineBasicOpen_le (V := W) (q i)) lhs = sq i := by
         intro i
-        have hqP : (affineBasisOpen X (X.affineBasicOpen (q i))).obj ≤
-            (affineBasisOpen X (X.affineBasicOpen (f 0 * f i.succ))).obj := by
+        have hqP : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (q i))).obj ≤
+            (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f 0 * f i.succ))).obj := by
           change X.basicOpen (q i) ≤ X.basicOpen (f 0 * f i.succ)
           rw [X.basicOpen_mul, X.basicOpen_res]
-          exact le_inf (inf_le_left.trans (mul_le_left (f 0) g)) inf_le_right
+          exact le_inf (inf_le_left.trans (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f 0) g)) inf_le_right
         have := congrArg (basisRestrictMap X.affineOpens F hqP) (hcompat 0 i.succ)
-        simpa only [lhs, sq, basisRestrictMap_comp] using this
+        simpa only [lhs, sq, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
       have hr : ∀ i, basisRestrictMap X.affineOpens F
           (X.affineBasicOpen_le (V := W) (q i)) rhs = sq i := by
         intro i
-        have hqF : (affineBasisOpen X (X.affineBasicOpen (q i))).obj ≤
-            (affineBasisOpen X (X.affineBasicOpen (f' i))).obj := by
+        have hqF : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (q i))).obj ≤
+            (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f' i))).obj := by
           change X.basicOpen (q i) ≤ X.basicOpen (f' i)
           rw [X.basicOpen_res, X.basicOpen_res]
           exact le_inf (inf_le_left.trans hWV) inf_le_right
         have := congrArg (basisRestrictMap X.affineOpens F hqF) (ht i)
-        simpa only [rhs, s', sq, basisRestrictMap_comp] using this
+        simpa only [rhs, s', sq, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
       obtain ⟨r, hr, hru⟩ := hpair U (f 0) g hpaircov (s 0) t
         (by simpa [lhs, rhs] using (hzu lhs hl).trans (hzu rhs hr).symm)
       refine ⟨r, ?_, ?_⟩
@@ -508,54 +508,54 @@ lemma finite_basicOpen_glue (X : Scheme.{u})
           have hcovI : Ui.val = X.basicOpen a ⊔ X.basicOpen b := by
             rw [hDa, hDb, ← inf_sup_left, ← hpaircov]
             exact (inf_eq_left.mpr hUiU).symm
-          have hA0 : (affineBasisOpen X (X.affineBasicOpen a)).obj ≤
-              (affineBasisOpen X (X.affineBasicOpen (f 0))).obj := res_basicOpen_le hUiU (f 0)
-          have hVB : (affineBasisOpen X (X.affineBasicOpen b)).obj ≤
-              (affineBasisOpen X V).obj := res_basicOpen_le hUiU g
+          have hA0 : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen a)).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f 0))).obj := Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hUiU (f 0)
+          have hVB : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen b)).obj ≤
+              (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X V).obj := Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hUiU g
           let sa := basisRestrictMap X.affineOpens F hA0 (s 0)
           let tb := basisRestrictMap X.affineOpens F hVB t
-          let ri : F.obj (op (affineBasisOpen X Ui)) := basisRestrictMap X.affineOpens F hUiU r
+          let ri : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X Ui)) := basisRestrictMap X.affineOpens F hUiU r
           have hRiA : basisRestrictMap X.affineOpens F (X.affineBasicOpen_le (V := Ui) a) ri =
               sa := by
             have := congrArg (basisRestrictMap X.affineOpens F hA0) hr.1
-            simpa only [ri, sa, basisRestrictMap_comp] using this
+            simpa only [ri, sa, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
           have hRiB : basisRestrictMap X.affineOpens F (X.affineBasicOpen_le (V := Ui) b) ri =
               tb := by
             have := congrArg (basisRestrictMap X.affineOpens F hVB) hr.2
-            simpa only [ri, tb, basisRestrictMap_comp] using this
+            simpa only [ri, tb, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
           obtain ⟨u, hu, huuniq⟩ := hpair Ui a b hcovI sa tb (by
             rw [← hRiA, ← hRiB]
-            simp [ri, basisRestrictMap_comp])
+            simp [ri, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp])
           have hSiA : basisRestrictMap X.affineOpens F (X.affineBasicOpen_le (V := Ui) a)
               (s i.succ) = sa := by
-            have hP : (affineBasisOpen X (X.affineBasicOpen a)).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen (f i.succ * f 0))).obj := by
+            have hP : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen a)).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i.succ * f 0))).obj := by
               change X.basicOpen a ≤ X.basicOpen (f i.succ * f 0)
               rw [hDa, X.basicOpen_mul]
               exact le_rfl
             have := congrArg (basisRestrictMap X.affineOpens F hP) (hcompat i.succ 0)
-            simpa only [sa, basisRestrictMap_comp] using this
+            simpa only [sa, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
           have hSiB : basisRestrictMap X.affineOpens F (X.affineBasicOpen_le (V := Ui) b)
               (s i.succ) = tb := by
-            have hWB : (affineBasisOpen X (X.affineBasicOpen b)).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen (f' i))).obj := by
+            have hWB : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen b)).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f' i))).obj := by
               change X.basicOpen b ≤ X.basicOpen (f' i)
               rw [hDb, X.basicOpen_res]
               exact (inf_comm _ _).le
             have := congrArg (basisRestrictMap X.affineOpens F hWB) (ht i)
-            simpa only [tb, s', basisRestrictMap_comp] using this.symm
+            simpa only [tb, s', Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this.symm
           exact (huuniq ri ⟨hRiA, hRiB⟩).trans (huuniq (s i.succ) ⟨hSiA, hSiB⟩).symm
       · intro r' hr'
-        let rV : F.obj (op (affineBasisOpen X V)) := basisRestrictMap X.affineOpens F hVU r'
+        let rV : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X V)) := basisRestrictMap X.affineOpens F hVU r'
         have hr'V : ∀ i, basisRestrictMap X.affineOpens F
             (X.affineBasicOpen_le (V := V) (f' i)) rV = s' i := by
           intro i
-          have := congrArg (basisRestrictMap X.affineOpens F (res_basicOpen_le hVU (f i.succ)))
+          have := congrArg (basisRestrictMap X.affineOpens F (Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le hVU (f i.succ)))
             (hr' i.succ)
-          simpa only [rV, s', basisRestrictMap_comp] using this
+          simpa only [rV, s', Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using this
         exact hru r' ⟨hr' 0, htu _ hr'V⟩
 
-private lemma affine_fromSpec_reflect_le {X : Scheme.{u}} {U : X.Opens}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.affine_fromSpec_reflect_le {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) {A B : X.Opens} (hA : A ≤ U)
     (hpre : hU.fromSpec ⁻¹ᵁ A ≤ hU.fromSpec ⁻¹ᵁ B) : A ≤ B := by
   intro x hx
@@ -572,7 +572,7 @@ private lemma affine_fromSpec_reflect_le {X : Scheme.{u}} {U : X.Opens}
 
 /-- Every cover of an affine open `U` by opens `V i` is refined by finitely many standard opens
 `D(f j)` of `U`, with `f j ∈ Γ(X, U)`, that cover `U`. -/
-public lemma exists_finite_basicOpen_refinement_affine {X : Scheme.{u}}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.exists_finite_basicOpen_refinement_affine {X : Scheme.{u}}
     {U : X.Opens} (hU : IsAffineOpen U) {ι : Type*} (V : ι → X.Opens)
     (hcover : U ≤ ⨆ i, V i) :
     ∃ (n : ℕ) (f : Fin n → Γ(X, U)) (a : Fin n → ι),
@@ -589,7 +589,7 @@ public lemma exists_finite_basicOpen_refinement_affine {X : Scheme.{u}}
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcover hx)
     exact Opens.mem_iSup.mpr ⟨i, hi⟩
   obtain ⟨n, f, a, hf, hfa⟩ :=
-    PrimeSpectrum.exists_finite_basicOpen_refinement
+    Stacks.PrimeSpectrum.exists_finite_basicOpen_refinement
       (f := (1 : Γ(X, U))) W hcoverSpec
   refine ⟨n, f, a, ?_, ?_⟩
   · apply le_antisymm
@@ -606,7 +606,7 @@ public lemma exists_finite_basicOpen_refinement_affine {X : Scheme.{u}}
       change hU.fromSpec p ∈ X.basicOpen (f j) at hpre
       exact Opens.mem_iSup.mpr ⟨j, by simpa [hfrom] using hpre⟩
   · intro j
-    apply affine_fromSpec_reflect_le hU (X.basicOpen_le (f j))
+    apply Stacks.AlgebraicGeometry.Scheme.affine_fromSpec_reflect_le hU (X.basicOpen_le (f j))
     rw [hU.fromSpec_preimage_basicOpen]
     exact hfa j
 
@@ -615,7 +615,7 @@ end Helpers
 /-- A presheaf on the affine opens is (up to isomorphism) the restriction of a sheaf
 if and only if it is a sheaf on the affine-open basis. -/
 @[stacks 0F1A "equivalence of (1) and (2)", ega "0 3.2.2" "affine basis of a scheme"]
-theorem isRestriction_iff_isSheafOnAffineBasis (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isRestriction_iff_isSheafOnAffineBasis (X : Scheme.{u})
     (F : PresheafOnBasis X.affineOpens) :
     (∃ G : TopCat.Sheaf (Type u) (TopCat.of X),
       Nonempty (F ≅ restrictOfSheaf X.affineOpens G)) ↔
@@ -639,40 +639,40 @@ theorem isRestriction_iff_isSheafOnAffineBasis (X : Scheme.{u})
 empty open is a singleton and compatible sections glue uniquely across every standard
 two-open cover of an affine open. -/
 @[stacks 0F1A "equivalence of (2) and (3)"]
-theorem isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
     (F : PresheafOnBasis X.affineOpens) :
     IsSheafOnBasis X.affineOpens F ↔
-      ((∃! _s : F.obj (op (affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True) ∧
+      ((∃! _s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True) ∧
       ∀ (U : X.affineOpens) (f g : Γ(X, U.val))
         (_hcov : U.val = X.basicOpen f ⊔ X.basicOpen g)
-        (s : F.obj (op (affineBasisOpen X (X.affineBasicOpen f))))
-        (t : F.obj (op (affineBasisOpen X (X.affineBasicOpen g)))),
+        (s : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f))))
+        (t : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)))),
         (F.restrictMap X.affineOpens
-            (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen f)).obj by
+            (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj by
               change X.basicOpen (f * g) ≤ X.basicOpen f
               rw [X.basicOpen_mul]
               exact inf_le_left) s =
           F.restrictMap X.affineOpens
-            (show (affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-                (affineBasisOpen X (X.affineBasicOpen g)).obj by
+            (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+                (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj by
               change X.basicOpen (f * g) ≤ X.basicOpen g
               rw [X.basicOpen_mul]
               exact inf_le_right) t) ↔
-        ∃! r : F.obj (op (affineBasisOpen X U)),
+        ∃! r : F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U)),
           (F.restrictMap X.affineOpens (by exact (X.affineBasicOpen_le f)) r = s) ∧
           (F.restrictMap X.affineOpens (by exact (X.affineBasicOpen_le g)) r = t)) := by
   constructor
   · intro hF
-    obtain ⟨hempty, hpairs⟩ := isSheafOnBasis_imp_emptyAndPairs X F hF
+    obtain ⟨hempty, hpairs⟩ := Stacks.AlgebraicGeometry.Scheme.isSheafOnBasis_imp_emptyAndPairs X F hF
     refine ⟨hempty, ?_⟩
     intro U f g hcov s t
     constructor
     · exact hpairs U f g hcov s t
     · rintro ⟨r, ⟨hrs, hrt⟩, _⟩
-      rw [← hrs, ← hrt, restrictMap_comp, restrictMap_comp]
+      rw [← hrs, ← hrt, Stacks.AlgebraicGeometry.Scheme.restrictMap_comp, Stacks.AlgebraicGeometry.Scheme.restrictMap_comp]
   · rintro ⟨hempty, hpairs⟩
-    have hpair : StandardPairProperty X F := by
+    have hpair : Stacks.AlgebraicGeometry.Scheme.StandardPairProperty X F := by
       intro U f g hcov s t hagree
       exact (hpairs U f g hcov s t).mp hagree
     refine ⟨?_, ?_⟩
@@ -682,22 +682,22 @@ theorem isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
         change U.obj ≤ _
         rw [← hcov]
       obtain ⟨n, f, a, hfcov, hfsub⟩ :=
-        exists_finite_basicOpen_refinement_affine U'.property (fun i => (𝒰 i).obj) hcover
+        Stacks.AlgebraicGeometry.Scheme.exists_finite_basicOpen_refinement_affine U'.property (fun i => (𝒰 i).obj) hcover
       let hsub : ∀ j : Fin n,
-          (affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤ (𝒰 (a j)).obj := fun j =>
+          (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤ (𝒰 (a j)).obj := fun j =>
         hfsub j
-      let hCiU : ∀ j : ι, (𝒰 j).obj ≤ (affineBasisOpen X U').obj := fun j => by
+      let hCiU : ∀ j : ι, (𝒰 j).obj ≤ (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U').obj := fun j => by
         change (𝒰 j).obj ≤ U.obj
         rw [← hcov]
         exact le_iSup (fun k => (𝒰 k).obj) j
       let hfU : ∀ j : Fin n,
-          (affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤
-            (affineBasisOpen X U').obj := fun j => (hsub j).trans (hCiU (a j))
+          (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤
+            (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U').obj := fun j => (hsub j).trans (hCiU (a j))
       let t : ∀ j : Fin n,
-          F.obj (op (affineBasisOpen X (X.affineBasicOpen (f j)))) := fun j =>
+          F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j)))) := fun j =>
         F.restrictMap X.affineOpens (hfU j) x
-      have htcompat := compat_single F f hfU x
-      obtain ⟨r, hr, hrunique⟩ := finite_basicOpen_glue X F hempty hpair
+      have htcompat := Stacks.AlgebraicGeometry.Scheme.compat_single F f hfU x
+      obtain ⟨r, hr, hrunique⟩ := Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue X F hempty hpair
         U' n f hfcov t htcompat
       have hx : ∀ j, F.restrictMap X.affineOpens
           (X.affineBasicOpen_le (V := U') (f j)) x = t j := fun _ => rfl
@@ -706,7 +706,7 @@ theorem isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
         intro j
         have hlocal := congrArg
           (F.restrictMap X.affineOpens (hsub j)) (hagree (a j))
-        simp only [restrictMap_comp] at hlocal
+        simp only [Stacks.AlgebraicGeometry.Scheme.restrictMap_comp] at hlocal
         exact hlocal.symm
       exact (hrunique x hx).trans (hrunique y hy).symm
     · intro U ι 𝒰 hcov s hcompat
@@ -716,22 +716,22 @@ theorem isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
         change U.obj ≤ _
         rw [← hcov]
       obtain ⟨n, f, a, hfcov, hfsub⟩ :=
-        exists_finite_basicOpen_refinement_affine U'.property (fun i => (𝒰 i).obj) hcover
+        Stacks.AlgebraicGeometry.Scheme.exists_finite_basicOpen_refinement_affine U'.property (fun i => (𝒰 i).obj) hcover
       let t : ∀ j : Fin n,
-          F.obj (op (affineBasisOpen X (X.affineBasicOpen (f j)))) := fun j =>
+          F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j)))) := fun j =>
         F.restrictMap X.affineOpens
-          (show (affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤ (𝒰 (a j)).obj by
+          (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f j))).obj ≤ (𝒰 (a j)).obj by
             exact hfsub j) (s (a j))
       have htcompat : ∀ i j : Fin n,
-          F.restrictMap X.affineOpens (mul_le_left (f i) (f j)) (t i) =
-            F.restrictMap X.affineOpens (mul_le_right (f i) (f j)) (t j) := by
+          F.restrictMap X.affineOpens (Stacks.AlgebraicGeometry.Scheme.mul_le_left (f i) (f j)) (t i) =
+            F.restrictMap X.affineOpens (Stacks.AlgebraicGeometry.Scheme.mul_le_right (f i) (f j)) (t j) := by
         intro i j
-        have h := hcompat (a i) (a j) (affineBasisOpen X (X.affineBasicOpen (f i * f j)))
-          ((mul_le_left (f i) (f j)).trans (hfsub i)) ((mul_le_right (f i) (f j)).trans (hfsub j))
+        have h := hcompat (a i) (a j) (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f i * f j)))
+          ((Stacks.AlgebraicGeometry.Scheme.mul_le_left (f i) (f j)).trans (hfsub i)) ((Stacks.AlgebraicGeometry.Scheme.mul_le_right (f i) (f j)).trans (hfsub j))
         dsimp [t]
-        rw [restrictMap_comp, restrictMap_comp]
+        rw [Stacks.AlgebraicGeometry.Scheme.restrictMap_comp, Stacks.AlgebraicGeometry.Scheme.restrictMap_comp]
         exact h
-      obtain ⟨r, hr⟩ := finite_basicOpen_glue X F hempty hpair
+      obtain ⟨r, hr⟩ := Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue X F hempty hpair
         U' n f hfcov t htcompat
       refine ⟨r, ?_⟩
       intro i
@@ -740,27 +740,27 @@ theorem isSheafOnAffineBasis_iff_standardPairs (X : Scheme.{u})
         rw [← hcov]
         exact le_iSup (fun j => (𝒰 j).obj) i
       let sUi := F.restrictMap X.affineOpens
-        (show (affineBasisOpen X Ui).obj ≤ (affineBasisOpen X U').obj by exact hUiU) r
+        (show (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X Ui).obj ≤ (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U').obj by exact hUiU) r
       let g : Fin n → Γ(X, Ui.val) := fun j =>
         X.presheaf.map (CategoryTheory.homOfLE hUiU).op (f j)
-      have hgcov := iSup_basicOpen_res (V := Ui.val) hUiU f (hUiU.trans hfcov.ge)
+      have hgcov := Stacks.AlgebraicGeometry.Scheme.iSup_basicOpen_res (V := Ui.val) hUiU f (hUiU.trans hfcov.ge)
       let q : ∀ j : Fin n,
-          F.obj (op (affineBasisOpen X (X.affineBasicOpen (g j)))) := fun j =>
+          F.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (g j)))) := fun j =>
         F.restrictMap X.affineOpens
           (X.affineBasicOpen_le (V := Ui) (g j)) (s i)
-      have hqcompat := compat_single F g (fun j => X.affineBasicOpen_le (V := Ui) (g j)) (s i)
-      obtain ⟨_, _, hqunique⟩ := finite_basicOpen_glue X F hempty hpair
+      have hqcompat := Stacks.AlgebraicGeometry.Scheme.compat_single F g (fun j => X.affineBasicOpen_le (V := Ui) (g j)) (s i)
+      obtain ⟨_, _, hqunique⟩ := Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue X F hempty hpair
         Ui n g hgcov q hqcompat
       have hsUi : ∀ j,
           F.restrictMap X.affineOpens
             (X.affineBasicOpen_le (V := Ui) (g j)) sUi = q j := by
         intro j
-        have hVf := res_basicOpen_le (V := Ui) hUiU (f j)
+        have hVf := Stacks.AlgebraicGeometry.Scheme.res_basicOpen_le (V := Ui) hUiU (f j)
         have h1 := congrArg (F.restrictMap X.affineOpens hVf) (hr.1 j)
         have e : ∀ {A B : BasisCat X.affineOpens} (h : B.obj ≤ A.obj) (x : F.obj (op A)),
             F.restrictMap X.affineOpens h x = basisRestrictMap X.affineOpens F h x := fun _ _ => rfl
-        simp only [sUi, t, q, e, basisRestrictMap_comp] at h1 ⊢
-        exact h1.trans (hcompat i (a j) (affineBasisOpen X (X.affineBasicOpen (g j)))
+        simp only [sUi, t, q, e, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] at h1 ⊢
+        exact h1.trans (hcompat i (a j) (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (g j)))
           (X.affineBasicOpen_le (V := Ui) (g j)) (hVf.trans (hfsub j))).symm
       change sUi = s i
       exact (hqunique sUi hsUi).trans (hqunique (s i) (fun _ => rfl)).symm

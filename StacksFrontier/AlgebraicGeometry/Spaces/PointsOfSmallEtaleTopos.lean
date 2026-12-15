@@ -82,9 +82,10 @@ scheme over an algebraically closed field is a disjoint union of copies of its b
 * [Stacks Project, Tag 04K6](https://stacks.math.columbia.edu/tag/04K6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v u' v' w a b
 
@@ -208,13 +209,14 @@ noncomputable def someSitePointElement {C : Type u} [Category.{v} C]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Enlarging a geometric point of a scheme -/
 
 /-- A geometric point of a scheme contained in a big fppf site is dominated by one whose
 spectrum is again an object of that site: the algebraic closure of the residue field at the
 image point is no larger than the bound the site's cutoff is closed under. -/
-theorem exists_bounded_geometricPoint_extension (B : BigFppfSite.{u}) {X : Scheme.{u}}
+theorem exists_bounded_geometricPoint_extension (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (s : GeometricPoint X) :
     ∃ t : GeometricPoint X, B.Contains t.source ∧ ∃ f : s.source ⟶ t.source,
       f ≫ t.hom = s.hom := by
@@ -224,18 +226,18 @@ theorem exists_bounded_geometricPoint_extension (B : BigFppfSite.{u}) {X : Schem
   let φ : K →ₐ[X.residueField x] s.residueField := IsAlgClosed.lift
   let t : GeometricPoint X :=
     { residueField := K
-      hom := Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
+      hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
         X.fromSpecResidueField x }
-  have hK : Cardinal.mk K ≤ X.size ^ ℵ₀ :=
+  have hK : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size X) ^ ℵ₀ :=
     (Algebra.IsAlgebraic.cardinalMk_le_max (X.residueField x) K).trans <|
       (max_le (Space.residueField_size_le X x) (Scheme.aleph0_le_size X)).trans
         (Cardinal.self_le_power _ Cardinal.one_le_aleph0)
   refine ⟨t, Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
-    (.of K) hX hK, Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
-  change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-    (Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
+    (.of K) hX hK, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
       X.fromSpecResidueField x) = s.hom
-  rw [← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   have hφ : CommRingCat.ofHom (algebraMap (X.residueField x) K) ≫
       CommRingCat.ofHom φ.toRingHom = a := by
     ext z
@@ -247,18 +249,18 @@ over a geometric point to the sections over its restriction: an étale scheme ov
 algebraically closed field is a disjoint union of copies of that field's spectrum, so a
 field-valued point of it factors through a section. -/
 theorem geometric_lift_bijective_of_extension {k L : Type u} [Field k] [IsAlgClosed k]
-    [Field L] {X V : Scheme.{u}} (v : V ⟶ X) [Etale v] (s : Spec (.of k) ⟶ X)
-    (f : Spec (.of L) ⟶ Spec (.of k)) :
-    Function.Bijective (fun p : {p : Spec (.of k) ⟶ V // p ≫ v = s} =>
+    [Field L] {X V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ X) [AlgebraicGeometry.Etale v] (s : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k)) :
+    Function.Bijective (fun p : {p : AlgebraicGeometry.Spec (.of k) ⟶ V // p ≫ v = s} =>
       (⟨f ≫ p.val, by rw [Category.assoc, p.property]⟩ :
-        {q : Spec (.of L) ⟶ V // q ≫ v = f ≫ s})) := by
-  have : Surjective f := ⟨fun x => ⟨default, Subsingleton.elim _ _⟩⟩
-  have : Epi f := Flat.epi_of_flat_of_surjective f
+        {q : AlgebraicGeometry.Spec (.of L) ⟶ V // q ≫ v = f ≫ s})) := by
+  have : AlgebraicGeometry.Surjective f := ⟨fun x => ⟨default, Subsingleton.elim _ _⟩⟩
+  have : Epi f := AlgebraicGeometry.Flat.epi_of_flat_of_surjective f
   constructor
   · exact fun p q h => Subtype.ext ((cancel_epi f).mp (congrArg Subtype.val h))
   · intro q
-    let g : pullback v s ⟶ Spec (.of k) := pullback.snd v s
-    let q' : Spec (.of L) ⟶ pullback v s := pullback.lift q.val f q.property
+    let g : pullback v s ⟶ AlgebraicGeometry.Spec (.of k) := pullback.snd v s
+    let q' : AlgebraicGeometry.Spec (.of L) ⟶ pullback v s := pullback.lift q.val f q.property
     obtain ⟨l, hl, hq⟩ := etale_field_map_factors k g inferInstance L q'
     refine ⟨⟨l ≫ pullback.fst v s, ?_⟩, ?_⟩
     · rw [Category.assoc, pullback.condition, ← Category.assoc, hl, Category.id_comp]
@@ -274,7 +276,7 @@ theorem geometric_lift_bijective_of_extension {k L : Type u} [Field k] [IsAlgClo
 /-- A morphism of geometric points of a scheme over the same morphism to the scheme induces an
 isomorphism of their fibre functors on the small étale site: restriction along the field
 extension is bijective on lifts through each étale object. -/
-noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : Scheme.{u})
+noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
     (hX : B.Contains X) (s t : GeometricPoint X) (f : s.source ⟶ t.source)
     (hf : f ≫ t.hom = s.hom) :
     geometricPointFiber B X hX t ≅ geometricPointFiber B X hX s := by
@@ -290,7 +292,7 @@ noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : 
   have hiso : ∀ U, IsIso (α.app U) := by
     intro U
     apply (isIso_iff_bijective _).2
-    have : Etale (B.inclusion.map U.obj.hom) := U.property
+    have : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
     change Function.Bijective (fun p :
       {q : t.source ⟶ B.inclusion.obj U.obj.left // q ≫ B.inclusion.map U.obj.hom = t.hom} =>
       (⟨f ≫ p.val, _⟩ :
@@ -311,15 +313,15 @@ noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The geometric point of `F` determined by a scheme chart `a : yoneda.obj U ⟶ F` and a
 geometric point of the scheme underlying `U` whose spectrum lies in the site. -/
 noncomputable def geometricPointOfSchemeAtlas (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ F)
-    (s : {t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj U) //
-      B.Contains (Spec (.of t.residueField))}) : GeometricPoint B S hS F :=
+    (s : {t : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj U) //
+      B.Contains (AlgebraicGeometry.Spec (.of t.residueField))}) : GeometricPoint B S hS F :=
   let f : B.obj s.property ⟶ U.left := B.inclusion.preimage s.val.hom
   ⟨{ carrier := s.val.residueField
      field := inferInstance
@@ -338,10 +340,10 @@ noncomputable def chartEquivalenceOverIso (X : SmallEtale B S hS F)
         CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left)) :
     e.functor ⋙ Over.post (SmallEtale.toOver B S hS F) ≅
       SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
-        (yonedaCostructuredArrowOverEquiv X.obj.left).functor := by
+        (CategoryTheory.yonedaCostructuredArrowOverEquiv X.obj.left).functor := by
   let Q := Over.post (X := X.obj.left) yoneda
   let I := SmallEtale.inclusion B S hS (yoneda.obj X.obj.left)
-  let d := yonedaCostructuredArrowOverEquiv X.obj.left
+  let d := CategoryTheory.yonedaCostructuredArrowOverEquiv X.obj.left
   let ε : (I ⋙ d.functor) ⋙ Q ≅
       I ⋙ CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left) :=
     NatIso.ofComponents (fun V => Over.isoMk (Iso.refl _) (by
@@ -398,7 +400,7 @@ theorem exists_chart_geometric_stalk (hF : IsAlgebraicSpace B S hS F)
       (e.functor ⋙ Over.post (SmallEtale.toOver B S hS F ⋙ yoneda) =
         SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
           CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left)) ∧
-      ∃ s : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left),
+      ∃ s : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left),
       Nonempty (p.inverseImage ≅
         sheafToPresheaf (SmallEtale.topology B S hS F) (Type (u + 1)) ⋙
         (Functor.whiskeringLeft _ _ _).obj
@@ -409,37 +411,37 @@ theorem exists_chart_geometric_stalk (hF : IsAlgebraicSpace B S hS F)
             ((BigFppfOver.toScheme B S hS).obj X.obj.left)
             X.obj.left.left.property s)).op ⋙ colim) := by
   obtain ⟨Φ, ⟨ι⟩⟩ := PointOfTopos.exists_sitePoint p
-  obtain ⟨X, z⟩ := someSitePointElement Φ
+  obtain ⟨X, z⟩ := CategoryTheory.someSitePointElement Φ
   obtain ⟨e, he, _, hcanonical⟩ := smallEtaleEquivalenceOverChart B S hS F hF X
   let J := SmallEtale.topology B S hS F
   let K := SmallEtale.topology B S hS (yoneda.obj X.obj.left)
-  let L := _root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  let L := AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property
   let d := representedSmallEtaleEquivalence B S hS X.obj.left
   have hd : d.symm.functor.inducedTopology K = L :=
-    inducedTopology_symm_of_equivalence d L K
+    CategoryTheory.inducedTopology_symm_of_equivalence d L K
       (representedSmallEtaleEquivalence_topology B S hS X.obj.left)
-  let q₀ := (Φ.over z).pointOfTopos
-  let q₁ := pointOfToposAlongEquivalence e (J.over X) K he q₀
-  let q₂ := pointOfToposAlongEquivalence d.symm K L hd q₁
-  let R₀ := restrictAlongEquivalence e (J.over X) K he (Type (u + 1))
-  let R₁ := restrictAlongEquivalence d.symm K L hd (Type (u + 1))
+  let q₀ := (CategoryTheory.GrothendieckTopology.Point.pointOfTopos (Φ.over z))
+  let q₁ := CategoryTheory.pointOfToposAlongEquivalence e (J.over X) K he q₀
+  let q₂ := CategoryTheory.pointOfToposAlongEquivalence d.symm K L hd q₁
+  let R₀ := CategoryTheory.restrictAlongEquivalence e (J.over X) K he (Type (u + 1))
+  let R₁ := CategoryTheory.restrictAlongEquivalence d.symm K L hd (Type (u + 1))
   obtain ⟨s, ⟨hs⟩⟩ := exists_geometricPoint_inverseImage_iso (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property q₂
   refine ⟨X, e, hcanonical, s, ⟨?_⟩⟩
   let α : p.inverseImage ≅ J.overPullback (Type (u + 1)) X ⋙ q₀.inverseImage :=
-    ι ≪≫ (Φ.sheafFiberOverIso z (Type (u + 1))).symm
+    ι ≪≫ ((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ z (Type (u + 1)))).symm
   let β : R₀ ⋙ q₁.inverseImage ≅ q₀.inverseImage :=
-    restrictAlongEquivalence_pointIso e (J.over X) K he q₀
+    CategoryTheory.restrictAlongEquivalence_pointIso e (J.over X) K he q₀
   let γ : R₁ ⋙ q₂.inverseImage ≅ q₁.inverseImage :=
-    restrictAlongEquivalence_pointIso d.symm K L hd q₁
+    CategoryTheory.restrictAlongEquivalence_pointIso d.symm K L hd q₁
   exact α ≪≫ Functor.isoWhiskerLeft (J.overPullback (Type (u + 1)) X)
     (β.symm ≪≫ Functor.isoWhiskerLeft R₀ (γ.symm ≪≫ Functor.isoWhiskerLeft R₁ hs))
 
 /-- The lift into the chart `X` of a geometric point of the scheme underlying `X`, as a
 morphism out of the site object of the geometric point of `F` it induces. -/
 noncomputable def geometricPointChartLift (X : SmallEtale B S hS F)
-    (t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
+    (t : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
     (ht : B.Contains t.source) :
     (geometricPointOfSchemeAtlas B S hS F X.obj.left X.obj.hom ⟨t, ht⟩).val.siteObject ⟶
       X.obj.left :=
@@ -450,19 +452,19 @@ noncomputable def geometricPointChartLift (X : SmallEtale B S hS F)
 /-- At an étale object `V` of the scheme underlying the chart `X`, morphisms over `X` out of
 the chart lift of a geometric point `t` into `V` are the lifts of `t` through `V`. -/
 noncomputable def chartCoyonedaEquivGeometricPointFiber (X : SmallEtale B S hS F)
-    (t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
+    (t : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
     (ht : B.Contains t.source)
-    (V : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (V : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property) :
     ((representedSmallEtaleEquivalence B S hS X.obj.left).inverse ⋙
       SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
-      (yonedaCostructuredArrowOverEquiv X.obj.left).functor ⋙
+      (CategoryTheory.yonedaCostructuredArrowOverEquiv X.obj.left).functor ⋙
       coyoneda.obj (Opposite.op (Over.mk (geometricPointChartLift B S hS F X t ht)))).obj V ≃
     (geometricPointFiber (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property t).obj V := by
   let d := representedSmallEtaleEquivalence B S hS X.obj.left
   let I := SmallEtale.inclusion B S hS (yoneda.obj X.obj.left)
-  let Y := yonedaCostructuredArrowOverEquiv X.obj.left
+  let Y := CategoryTheory.yonedaCostructuredArrowOverEquiv X.obj.left
   have hV : (Y.functor.obj (I.obj (d.inverse.obj V))).hom =
       Over.homMk (U := Over.mk (V.obj.hom ≫ X.obj.left.hom)) (V := X.obj.left)
         V.obj.hom (by rfl) :=
@@ -512,11 +514,11 @@ noncomputable def chartCoyonedaEquivGeometricPointFiber (X : SmallEtale B S hS F
 /-- On the small étale site of the scheme underlying the chart `X`, the functor corepresented
 over `X` by the chart lift of a geometric point `t` is the fibre functor of `t`. -/
 noncomputable def chartCoyonedaIsoGeometricPointFiber (X : SmallEtale B S hS F)
-    (t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
+    (t : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
     (ht : B.Contains t.source) :
     (representedSmallEtaleEquivalence B S hS X.obj.left).inverse ⋙
       SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
-      (yonedaCostructuredArrowOverEquiv X.obj.left).functor ⋙
+      (CategoryTheory.yonedaCostructuredArrowOverEquiv X.obj.left).functor ⋙
       coyoneda.obj (Opposite.op (Over.mk (geometricPointChartLift B S hS F X t ht))) ≅
     geometricPointFiber (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property t :=
@@ -537,7 +539,7 @@ theorem exists_geometricPoint_chart_fiber_iso (hF : IsAlgebraicSpace B S hS F)
     (he : e.functor ⋙ Over.post (SmallEtale.toOver B S hS F ⋙ yoneda) =
       SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
         CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left))
-    (t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
+    (t : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj X.obj.left))
     (ht : B.Contains t.source) :
     ∃ (x : GeometricPoint B S hS F) (z : (etaleSitePoint B S hS F x hF).fiber.obj X),
       Nonempty (((representedSmallEtaleEquivalence B S hS X.obj.left).inverse ⋙ e.functor) ⋙
@@ -577,13 +579,14 @@ theorem exists_geometricPoint_stalkFunctor_iso (hF : IsAlgebraicSpace B S hS F)
     ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property s t f hf
   refine ⟨x, ⟨?_⟩⟩
   exact hs ≪≫ Functor.isoWhiskerLeft (P ⋙ L)
-      (elementColimitIso τ.symm A ≪≫ elementColimitIso σ.symm A) ≪≫
-    Functor.isoWhiskerLeft (P ⋙ R) (elementColimitEquivalence D (Ψ.over z).fiber A) ≪≫
+      (CategoryTheory.elementColimitIso τ.symm A ≪≫ CategoryTheory.elementColimitIso σ.symm A) ≪≫
+    Functor.isoWhiskerLeft (P ⋙ R) (CategoryTheory.elementColimitEquivalence D (Ψ.over z).fiber A) ≪≫
     Functor.isoWhiskerLeft P
-      (Ψ.presheafFiberOverIso z A ≪≫ etaleSitePointStalkIso B S hS F x hF)
+      ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Ψ z A) ≪≫ etaleSitePointStalkIso B S hS F x hF)
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -217,9 +217,9 @@ proved from the other by `exact`; this is the device of `Stacks.DerivedQCoh.modu
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -249,8 +249,8 @@ family, read through `Stacks.Duality.AffineGeneration.ofObj_const_eq_singleton`.
 theorem isWeakTriangulatedGenerator_singleton_map_of_equivalence {D : Type u₁} {D' : Type u₂}
     [Category.{v} D] [Category.{v} D'] [Preadditive D] [Preadditive D'] [HasShift D ℤ]
     [HasShift D' ℤ] (e : D ≌ D') [e.functor.Additive] [e.functor.CommShift ℤ] {Q : D}
-    (hQ : (ObjectProperty.singleton Q).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton (e.functor.obj Q)).IsWeakTriangulatedGenerator := by
+    (hQ : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton Q))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (e.functor.obj Q))) := by
   intro Y hY
   refine isZero_of_rightOrthogonal_shiftClosure_map_of_equivalence e (fun _ : PUnit.{1} => Q)
     (fun Z hZ => hQ Z (by rwa [← ofObj_const_eq_singleton (ι := PUnit.{1}) Q])) Y ?_
@@ -260,10 +260,10 @@ theorem isWeakTriangulatedGenerator_singleton_map_of_equivalence {D : Type u₁}
 
 /-- The regular module in degree zero is a compact object of `D(A)`. -/
 private theorem isCompactObject_single_regularModule (A : Type u) [Ring A] :
-    IsCompactObject.{u} ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
+    CategoryTheory.IsCompactObject.{u} ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
       (ModuleCat.of A A)) := by
   have hcop := Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory (ModuleCat.{u} A)
-  have : IsCompactObject.{u} (ModuleCat.of A A) :=
+  have : CategoryTheory.IsCompactObject.{u} (ModuleCat.of A A) :=
     StacksDraft.Perfect.isCompactObject_regularModule
   exact StacksDraft.Perfect.isCompactObject_derived_single _ 0
 
@@ -277,11 +277,11 @@ This is the algebraic side of the base case of [Stacks, Tag 09IS]; the direct su
 the universe of `A`, which at the locally small derived category is also the morphism universe of
 `D(A)`. -/
 theorem isCompactlyGenerated_derivedCategory_moduleCat (A : Type u) [Ring A] :
-    IsCompactlyGenerated.{u} (DerivedCategory (ModuleCat.{u} A)) := by
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (DerivedCategory (ModuleCat.{u} A)) := by
   have hcop := Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory (ModuleCat.{u} A)
   have := isCompactObject_single_regularModule.{u} A
   exact
-    ((isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+    ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       _).mp StacksDraft.Perfect.isWeakTriangulatedGenerator_regularModule).2
 
 /-! ### The comparison chain on an affine scheme -/
@@ -371,14 +371,14 @@ theorem exists_isCompactObject_isWeakTriangulatedGenerator_of_isAffine (X : Sche
     [IsAffine X] :
     ∃ P : (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory,
-      IsCompactObject.{u} P ∧ (ObjectProperty.singleton P).IsWeakTriangulatedGenerator := by
+      CategoryTheory.IsCompactObject.{u} P ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)) := by
   have hc := isCompactObject_single_regularModule.{u} Γ(X, ⊤)
   have : (affineComparison X).asEquivalence.functor.Additive :=
     inferInstanceAs (affineComparison X).Additive
   have : (affineComparison X).asEquivalence.functor.CommShift ℤ :=
     inferInstanceAs ((affineComparison X).CommShift ℤ)
   exact ⟨(affineComparison X).obj _,
-    (isCompactObject_iff_isCompactObject_obj (affineComparison X) _).mp hc,
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj (affineComparison X) _).mp hc,
     isWeakTriangulatedGenerator_singleton_map_of_equivalence (affineComparison X).asEquivalence
       StacksDraft.Perfect.isWeakTriangulatedGenerator_regularModule⟩
 
@@ -395,7 +395,7 @@ spelling the hypothesis of [Stacks, Tag 0CR0] uses. -/
   Stacks.Duality.AffineGeneration.exists_isCompactObject_isWeakTriangulatedGenerator_of_isAffine \
   for the full caveat"]
 theorem isCompactlyGenerated_derivedQuasiCoherent_of_isAffine (X : Scheme.{u}) [IsAffine X] :
-    IsCompactlyGenerated.{u}
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u}
       (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory := by
   obtain ⟨P, hc, hg⟩ := exists_isCompactObject_isWeakTriangulatedGenerator_of_isAffine X
@@ -412,7 +412,7 @@ implementation notes. -/
   for the full caveat"]
 theorem isCompactlyGenerated_quasiCoherentDerivedCategory_of_isAffine (X : Scheme.{u})
     [IsAffine X] :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) :=
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) :=
   isCompactlyGenerated_derivedQuasiCoherent_of_isAffine X
 
 /-! ### The consequences: Tags 0A9E and 0CR0 without hypotheses -/

@@ -113,12 +113,12 @@ public theorem solution {R : Type u} [CommRing R]
   rw [Module.Flat.iff_surjective_compRight_of_finitePresentation]
   constructor
   · intro hM M₁ M₂ _ _ _ _ f₁ f₂ h₁ h h₂
-    have e := (h.universallyExact_tfae h₁ h₂).out 5 1
+    have e := ((Function.Exact.universallyExact_tfae h h₁ h₂)).out 5 1
     exact e.mp fun P _ _ _ ↦ hM P f₂ h₂
   · intro hM P _ _ _ N _ _ φ hφ
     have h : Function.Exact (LinearMap.ker φ).subtype φ := LinearMap.exact_subtype_ker_map φ
     have h₁ : Function.Injective (LinearMap.ker φ).subtype := Subtype.val_injective
-    have e := (h.universallyExact_tfae h₁ hφ).out 1 5
+    have e := ((Function.Exact.universallyExact_tfae h h₁ hφ)).out 1 5
     exact e.mp (hM (LinearMap.ker φ).subtype φ h₁ h hφ) P
 
 end Stacks.UniversalInjectivity.FlatCriterion
@@ -129,7 +129,7 @@ end Stacks.UniversalInjectivity.FlatCriterion
 `0 → M₁ →[f₁] M₂ →[f₂] M → 0` of `R`-modules is universally exact, that is, if and only if
 `f₁ ⊗ id_Q : M₁ ⊗ Q → M₂ ⊗ Q` is injective for every such sequence and every `R`-module `Q`. -/
 @[stacks 058M "Exactness is hypothesised; universal injectivity of `f₁` is spelled out."]
-public theorem Module.Flat.iff_forall_rTensor_injective_of_exact {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.Flat.iff_forall_rTensor_injective_of_exact {R : Type u} [CommRing R]
     [Small.{v} R] {M : Type v} [AddCommGroup M] [Module R M] :
     Module.Flat R M ↔
       ∀ ⦃M₁ M₂ : Type v⦄ [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
@@ -147,7 +147,7 @@ end
 
 namespace Stacks.UniversalInjectivity.FGIdealTest
 
-open Function LinearMap TensorProduct
+open _root_.Function LinearMap TensorProduct
 
 variable {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M']
@@ -300,7 +300,7 @@ public theorem solution {R : Type u} [CommRing R]
           (hR Submodule.fg_bot)
     have hex : Function.Exact f (LinearMap.range f).mkQ :=
       LinearMap.exact_iff.mpr (Submodule.ker_mkQ _)
-    refine ((hex.universallyExact_tfae hinj (Submodule.mkQ_surjective _)).out 2 1).mp ?_
+    refine (((Function.Exact.universallyExact_tfae hex hinj (Submodule.mkQ_surjective _))).out 2 1).mp ?_
     intro Q _ _ _
     exact ⟨rTensor_injective_of_finite f hkey Q, rTensor_exact Q hex (Submodule.mkQ_surjective _),
       LinearMap.rTensor_surjective Q (Submodule.mkQ_surjective _)⟩
@@ -316,7 +316,7 @@ injective, that is `f ⊗ id_Q` is injective for every `R`-module `Q`, if and on
 map `M/IM → M'/IM'` is injective for every finitely generated ideal `I ⊆ R`. -/
 @[stacks 0AS5 "`M/IM` is `M ⧸ I • ⊤` and the induced map is `Submodule.mapQ` along `f`; the
 left-hand side spells out universal injectivity, which `Mathlib` has no name for."]
-public theorem Module.Flat.rTensor_injective_iff_injective_mapQ_smul_top {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.Flat.rTensor_injective_iff_injective_mapQ_smul_top {R : Type u} [CommRing R]
     [Small.{v} R] {M M' : Type v} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
     [Module.Flat R M'] (f : M →ₗ[R] M') :
     (∀ (Q : Type v) [AddCommGroup Q] [Module R Q], Function.Injective (f.rTensor Q)) ↔
@@ -342,7 +342,7 @@ injective. This is the first of the two notions of Stacks 058I; the second, univ
 short exact sequences, is `UniversallyExact`. -/
 @[stacks 058I "universally injective", ega "IV 11.9.14" "special case",
   ega "IV 11.9.18" "special case", sga "1 II 4.5"]
-def UniversallyInjective {M N : Type v} [AddCommGroup M] [AddCommGroup N]
+def _root_.Stacks.UniversallyInjective {M N : Type v} [AddCommGroup M] [AddCommGroup N]
     [Module R M] [Module R N] (f : M →ₗ[R] N) : Prop :=
   ∀ (Q : Type v) [AddCommGroup Q] [Module R Q], Function.Injective (f.rTensor Q)
 
@@ -360,12 +360,12 @@ universe u v
 `u ⊗ id_N : M ⊗_R N → M' ⊗_R N` (i.e. `LinearMap.rTensor N u`) is again universally
 injective. The ring lives in any universe `u` and the modules in any universe `v`. -/
 @[stacks 05CH]
-theorem UniversallyInjective.rTensor {R : Type u} [CommRing R]
+theorem _root_.Stacks.UniversallyInjective.rTensor {R : Type u} [CommRing R]
     {M : Type v} [AddCommGroup M] [Module R M]
     {M' : Type v} [AddCommGroup M'] [Module R M']
-    {u : M →ₗ[R] M'} (hu : UniversallyInjective u)
+    {u : M →ₗ[R] M'} (hu : Stacks.UniversallyInjective u)
     (N : Type v) [AddCommGroup N] [Module R N] :
-    UniversallyInjective (LinearMap.rTensor N u) := by
+    Stacks.UniversallyInjective (LinearMap.rTensor N u) := by
   intro Q _ _
   have hnat : (TensorProduct.assoc R M' N Q).toLinearMap ∘ₗ (u.rTensor N).rTensor Q =
       u.rTensor (N ⊗[R] Q) ∘ₗ (TensorProduct.assoc R M N Q).toLinearMap := by
@@ -378,12 +378,12 @@ theorem UniversallyInjective.rTensor {R : Type u} [CommRing R]
 
 /-- The special case of `UniversallyInjective.rTensor` with the ring and all modules in
 `Type`. -/
-theorem universallyInjective_rTensor {R : Type} [CommRing R]
+theorem _root_.Stacks.universallyInjective_rTensor {R : Type} [CommRing R]
     {M : Type} [AddCommGroup M] [Module R M]
     {M' : Type} [AddCommGroup M'] [Module R M']
-    (u : M →ₗ[R] M') (hu : UniversallyInjective u)
+    (u : M →ₗ[R] M') (hu : Stacks.UniversallyInjective u)
     (N : Type) [AddCommGroup N] [Module R N] :
-    UniversallyInjective (LinearMap.rTensor N u) :=
+    Stacks.UniversallyInjective (LinearMap.rTensor N u) :=
   hu.rTensor N
 
 end
@@ -399,18 +399,18 @@ universe u v
 `R`-module `Q`, the induced map `f ⊗_R id_Q : M ⊗_R Q → N ⊗_R Q` (namely
 `LinearMap.rTensor Q f`) is injective. -/
 @[ega "IV 11.9.14" "special case", ega "IV 11.9.18" "special case", sga "1 II 4.5"]
-def IsPureMono {R : Type u} [CommRing R] {M N : Type*}
+def _root_.Stacks.IsPureMono {R : Type u} [CommRing R] {M N : Type*}
     [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (f : M →ₗ[R] N) : Prop :=
   ∀ (Q : Type v) [AddCommGroup Q] [Module R Q], Function.Injective (LinearMap.rTensor Q f)
 
 /-- A composition of universally injective `R`-module maps is universally injective. -/
 @[stacks 05CI]
-theorem comp_universallyInjective {R : Type u} [CommRing R] {M N P : Type*}
+theorem _root_.Stacks.comp_universallyInjective {R : Type u} [CommRing R] {M N P : Type*}
     [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
     [Module R M] [Module R N] [Module R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P)
-    (hf : IsPureMono.{u, v} f) (hg : IsPureMono.{u, v} g) :
-    IsPureMono.{u, v} (g ∘ₗ f) := by
+    (hf : Stacks.IsPureMono.{u, v} f) (hg : Stacks.IsPureMono.{u, v} g) :
+    Stacks.IsPureMono.{u, v} (g ∘ₗ f) := by
   intro Q _ _
   rw [LinearMap.rTensor_comp]
   exact (hg Q).comp (hf Q)
@@ -437,13 +437,13 @@ Note: Definitions 1 (flatness) and 2 (faithful flatness) are already present in
 Mathlib as `Module.Flat`, `Module.FaithfullyFlat` and `RingHom.FaithfullyFlat`, and
 are reused below. -/
 @[ega "IV 11.9.14" "special case", ega "IV 11.9.18" "special case", sga "1 II 4.5"]
-def UniversallyInjectivePoly {R : Type u} {M N : Type*} [CommRing R] [AddCommGroup M]
+def _root_.Stacks.UniversallyInjectivePoly {R : Type u} {M N : Type*} [CommRing R] [AddCommGroup M]
     [AddCommGroup N] [Module R M] [Module R N] (f : M →ₗ[R] N) : Prop :=
   ∀ (Q : Type w) [AddCommGroup Q] [Module R Q], Function.Injective (f.rTensor Q)
 
 /-- For any `R`-algebra `S` and `R`-module `Q`, the map `R ⊗_R Q → S ⊗_R Q` becomes injective
 after applying `S ⊗ -`. -/
-theorem lTensor_rTensor_algebraMap_injective
+theorem _root_.Stacks.lTensor_rTensor_algebraMap_injective
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {Q : Type*} [AddCommGroup Q] [Module R Q] :
     Function.Injective (LinearMap.lTensor S ((Algebra.linearMap R S).rTensor Q)) := by
@@ -476,7 +476,7 @@ theorem lTensor_rTensor_algebraMap_injective
 
 /-- For a faithfully flat ring map `φ : R → S`, the map `R ⊗_R Q → S ⊗_R Q` induced by
 `Algebra.linearMap R S` is injective for any `R`-module `Q`. -/
-theorem faithfullyFlat_rTensor_injective
+theorem _root_.Stacks.faithfullyFlat_rTensor_injective
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.FaithfullyFlat)
     {Q : Type*} [AddCommGroup Q] [Module R Q] :
     haveI := φ.toAlgebra
@@ -486,7 +486,7 @@ theorem faithfullyFlat_rTensor_injective
   rw [← LinearMap.exact_zero_iff_injective PUnit.{1}]
   refine Module.FaithfullyFlat.lTensor_reflects_exact R S 0 _ ?_
   rw [LinearMap.lTensor_zero, LinearMap.exact_zero_iff_injective]
-  exact lTensor_rTensor_algebraMap_injective
+  exact Stacks.lTensor_rTensor_algebraMap_injective
 
 /--
 For a faithfully flat ring map `φ : R → S`, the structure map `R → S` viewed as an
@@ -498,12 +498,12 @@ via `φ`) is universally injective: for every `R`-module `Q`, the induced map
   ega "IV 2.2.8" "affine case",
   ega "0 6.6.1" "(a)",
   sga "3 VIB 11.14" "necessity"]
-theorem faithfullyFlat_universallyInjective
+theorem _root_.Stacks.faithfullyFlat_universallyInjective
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.FaithfullyFlat) :
     haveI := φ.toAlgebra
-    UniversallyInjectivePoly (Algebra.linearMap R S) := by
+    Stacks.UniversallyInjectivePoly (Algebra.linearMap R S) := by
   let := φ.toAlgebra
-  exact fun Q _ _ ↦ faithfullyFlat_rTensor_injective φ hφ
+  exact fun Q _ _ ↦ Stacks.faithfullyFlat_rTensor_injective φ hφ
 
 /--
 For a faithfully flat ring map `φ : R → S` and every `R`-module `Q`, the natural map
@@ -514,7 +514,7 @@ For a faithfully flat ring map `φ : R → S` and every `R`-module `Q`, the natu
   ega "IV 2.2.8" "Affine source and target",
   sga "1 IV 2.6" "(i) ⇒ (iii), (i) ⇒ (iv)",
   sga "3 VIB 11.14" "necessity"]
-theorem faithfullyFlat_tensor_mk_injective
+theorem _root_.Stacks.faithfullyFlat_tensor_mk_injective
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.FaithfullyFlat)
     (Q : Type*) [AddCommGroup Q] [Module R Q] :
     haveI := φ.toAlgebra
@@ -525,7 +525,7 @@ theorem faithfullyFlat_tensor_mk_injective
     funext q
     simp [LinearMap.rTensor_tmul]
   rw [hfac]
-  exact (faithfullyFlat_rTensor_injective φ hφ).comp (TensorProduct.lid R Q).symm.injective
+  exact (Stacks.faithfullyFlat_rTensor_injective φ hφ).comp (TensorProduct.lid R Q).symm.injective
 
 /--
 For a faithfully flat ring map `φ : R → S` and every ideal `I ⊆ R`, the contraction
@@ -538,7 +538,7 @@ This is Mathlib's `Ideal.comap_map_eq_self_of_faithfullyFlat`, restated for a ba
   ega "0 22.4.8" "more general",
   ega "0 6.5.2" "φ⁻¹(aB) = a",
   ega "0 6.6.1" "(a) ⇒ φ⁻¹(aB) = a in (d)", sga "1 IV 2.6" "(i)", sga "3 V 9.1" "partial"]
-theorem faithfullyFlat_comap_map_eq
+theorem _root_.Stacks.faithfullyFlat_comap_map_eq
     {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.FaithfullyFlat)
     (I : Ideal R) :
     Ideal.comap φ (Ideal.map φ I) = I := by
@@ -960,7 +960,7 @@ injections, surjections and isomorphisms.
 universe u
 
 /-- The canonical `R`-linear map `M → M ⊗[R] S`, `m ↦ m ⊗ₜ 1`. -/
-def baseChangeUnit (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
+def _root_.Stacks.baseChangeUnit (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
     (M : Type u) [AddCommGroup M] [Module R M] : M →ₗ[R] TensorProduct R M S :=
   (TensorProduct.comm R S M).toLinearMap.comp
     ((LinearMap.rTensor M (Algebra.linearMap R S)).comp
@@ -968,42 +968,42 @@ def baseChangeUnit (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra 
 
 /-- `baseChangeUnit R S M` sends `m` to `m ⊗ₜ 1`. -/
 @[simp]
-theorem baseChangeUnit_apply (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
+theorem _root_.Stacks.baseChangeUnit_apply (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
     (M : Type u) [AddCommGroup M] [Module R M] (m : M) :
-    baseChangeUnit R S M m = m ⊗ₜ[R] (1 : S) := by
-  simp [baseChangeUnit, LinearMap.rTensor_tmul, Algebra.linearMap_apply]
+    Stacks.baseChangeUnit R S M m = m ⊗ₜ[R] (1 : S) := by
+  simp [Stacks.baseChangeUnit, LinearMap.rTensor_tmul, Algebra.linearMap_apply]
 
 /-- If `R → S` is universally injective as a map of `R`-modules, then `m ↦ m ⊗ₜ 1` is
 injective for every `R`-module `M`. -/
-theorem baseChangeUnit_injective
+theorem _root_.Stacks.baseChangeUnit_injective
     {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S]
-    (hRS : UniversallyInjective (Algebra.linearMap R S))
+    (hRS : Stacks.UniversallyInjective (Algebra.linearMap R S))
     (M : Type u) [AddCommGroup M] [Module R M] :
-    Function.Injective (baseChangeUnit R S M) :=
+    Function.Injective (Stacks.baseChangeUnit R S M) :=
   (TensorProduct.comm R S M).injective.comp ((hRS M).comp (TensorProduct.lid R M).symm.injective)
 
 /-- **Base change along a universally injective ring map reflects injections.**
 If `R → S` is universally injective as a map of `R`-modules and
 `f ⊗_R id_S : M ⊗[R] S → N ⊗[R] S` is injective, then `f` is injective. -/
 @[stacks 0H9I "(1)"]
-theorem reflects_injections
+theorem _root_.Stacks.reflects_injections
     {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S]
-    (hRS : UniversallyInjective (Algebra.linearMap R S))
+    (hRS : Stacks.UniversallyInjective (Algebra.linearMap R S))
     {M : Type u} [AddCommGroup M] [Module R M]
     {N : Type u} [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N)
     (hf : Function.Injective (LinearMap.rTensor S f)) :
     Function.Injective f := fun a b hab ↦
-  baseChangeUnit_injective hRS M <| hf <| by
-    simp only [baseChangeUnit_apply, LinearMap.rTensor_tmul, hab]
+  Stacks.baseChangeUnit_injective hRS M <| hf <| by
+    simp only [Stacks.baseChangeUnit_apply, LinearMap.rTensor_tmul, hab]
 
 /-- **Base change along a universally injective ring map reflects surjections.**
 If `R → S` is universally injective as a map of `R`-modules and
 `f ⊗_R id_S : M ⊗[R] S → N ⊗[R] S` is surjective, then `f` is surjective. -/
 @[stacks 0H9I "(2)", ega "IV 2.2.7" "partial", ega "IV 2.5.4.1" "more general"]
-theorem reflects_surjections
+theorem _root_.Stacks.reflects_surjections
     {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S]
-    (hRS : UniversallyInjective (Algebra.linearMap R S))
+    (hRS : Stacks.UniversallyInjective (Algebra.linearMap R S))
     {M : Type u} [AddCommGroup M] [Module R M]
     {N : Type u} [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N)
@@ -1026,21 +1026,21 @@ theorem reflects_surjections
     obtain ⟨b', rfl⟩ := LinearMap.rTensor_surjective S (Submodule.mkQ_surjective _) b
     rw [hmkZero a', hmkZero b']
   rw [← LinearMap.range_eq_top, ← Submodule.Quotient.subsingleton_iff]
-  exact ⟨fun a b ↦ baseChangeUnit_injective hRS _ (Subsingleton.elim _ _)⟩
+  exact ⟨fun a b ↦ Stacks.baseChangeUnit_injective hRS _ (Subsingleton.elim _ _)⟩
 
 /-- **Base change along a universally injective ring map reflects isomorphisms.**
 If `R → S` is universally injective as a map of `R`-modules and
 `f ⊗_R id_S : M ⊗[R] S → N ⊗[R] S` is bijective, then `f` is bijective. -/
 @[stacks 0H9I "(3)"]
-theorem reflects_isomorphisms
+theorem _root_.Stacks.reflects_isomorphisms
     {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S]
-    (hRS : UniversallyInjective (Algebra.linearMap R S))
+    (hRS : Stacks.UniversallyInjective (Algebra.linearMap R S))
     {M : Type u} [AddCommGroup M] [Module R M]
     {N : Type u} [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N)
     (hf : Function.Bijective (LinearMap.rTensor S f)) :
     Function.Bijective f :=
-  ⟨reflects_injections hRS f hf.left, reflects_surjections hRS f hf.right⟩
+  ⟨Stacks.reflects_injections hRS f hf.left, Stacks.reflects_surjections hRS f hf.right⟩
 
 end
 

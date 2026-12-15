@@ -42,21 +42,23 @@ over `X` is formally unramified over `X`.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A square-zero closed immersion of the site as a thickening of algebraic spaces -/
 
 /-- Being an `n`th-order thickening, read as a property of morphisms of schemes. -/
-public def thickOrder (n : ℕ) : MorphismProperty Scheme.{u} :=
+public def thickOrder (n : ℕ) : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   fun _ _ f ↦ Stacks.Thickenings.IsNthOrderThickening n f
 
 /-- Being an `n`th-order thickening of schemes is stable under base change. -/
@@ -73,7 +75,7 @@ private theorem mono_yoneda_map_of_isClosedImmersion {T T' : BigFppfOver B S hS}
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@AlgebraicGeometry.IsClosedImmersion.{u}) i).2 hi
   have hPmono : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := fun _ _ g hg =>
     have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map g) := hg
@@ -119,12 +121,12 @@ theorem isNthOrderThickening_range_yoneda_map (n : ℕ) {T T' : BigFppfOver B S 
       ((BigFppfOver.toScheme B S hS).map (hG.2.rep.snd
         (W.obj.hom : yoneda.obj W.obj.left ⟶ yoneda.obj T'))) :=
     hQ.property_snd _
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hG.2.rep.snd
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hG.2.rep.snd
       (W.obj.hom : yoneda.obj W.obj.left ⟶ yoneda.obj T'))) := by
     have hci := hn.1
     infer_instance
   rw [definingIdealAt_eq_ker B S hS ((schemeSpaceFunctor B S hS).obj T')
-    ⟨Subfunctor.range (yoneda.map i), hG⟩ W, Scheme.Γ_map_op]
+    ⟨Subfunctor.range (yoneda.map i), hG⟩ W, AlgebraicGeometry.Scheme.Γ_map_op]
   exact Scheme.ker_appTop_pow_eq_bot _ hqc hn.2
 
 /-- If `i : T ⟶ T'` is a square-zero closed immersion of the site, then the range of
@@ -204,3 +206,4 @@ theorem UniversalFirstOrderThickening.formallyUnramified_toBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

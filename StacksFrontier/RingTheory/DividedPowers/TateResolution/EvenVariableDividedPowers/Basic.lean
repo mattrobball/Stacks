@@ -83,7 +83,9 @@ load-bearing for every downstream use of the construction. The coefficient agree
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -618,3 +620,4 @@ private def baseDividedPowers
 end Structure
 
 end DividedPowers.TateResolution
+end Stacks

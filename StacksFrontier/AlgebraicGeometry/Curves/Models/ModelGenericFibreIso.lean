@@ -46,8 +46,8 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The morphism of generic fibres induced by a morphism `g : Y ⟶ X` over `Spec R`. -/
 abbrev genericFiberMap {X Y : Scheme.{u}} (g : Y ⟶ X) (pX : X ⟶ Spec (.of R)) :
-    pullback (g ≫ pX) (Spec.map (CommRingCat.ofHom (algebraMap R K))) ⟶
-      pullback pX (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+    Limits.pullback (g ≫ pX) (Spec.map (CommRingCat.ofHom (algebraMap R K))) ⟶
+      Limits.pullback pX (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   pullback.map (g ≫ pX) (Spec.map (CommRingCat.ofHom (algebraMap R K))) pX
     (Spec.map (CommRingCat.ofHom (algebraMap R K))) g (𝟙 _) (𝟙 _) (by simp) (by simp)
 
@@ -88,10 +88,10 @@ theorem isIso_genericFiberMap_of_isIso_restrict_compl {X Y : Scheme.{u}} (g : Y 
     rw [hpz] at ht
     exact genericFiberSpec_ne_closedPoint t ht
   have : IsIso (g ∣_ V) := Stacks.RestrictIso.isIso_morphismRestrict_of_le g hVW hoff
-  let eg : pullback pX ι ≅ V.toScheme :=
+  let eg : Limits.pullback pX ι ≅ V.toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst pX ι) V.ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι])
-  let ep : pullback (g ≫ pX) ι ≅ (g ⁻¹ᵁ V).toScheme :=
+  let ep : Limits.pullback (g ≫ pX) ι ≅ (g ⁻¹ᵁ V).toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst (g ≫ pX) ι) (g ⁻¹ᵁ V).ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι]
       rfl)
@@ -104,16 +104,16 @@ theorem isIso_genericFiberMap_of_isIso_restrict_compl {X Y : Scheme.{u}} (g : Y 
 
 /-- **The blowup of a regular proper model at a closed point is a regular proper model**, with an
 identification of its generic fibre with `C` compatible with the blowup morphism. -/
-theorem exists_isModel_pointBlowUp {C V : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c]
+theorem exists_isModel_pointBlowUp {C V : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c]
     [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (pV : V ⟶ Spec (.of R))
-    (e : C ≅ pullback pV (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c pV e) [IsProper pV] (hreg : IsRegular V) {v : V}
+    (e : C ≅ Limits.pullback pV (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c pV e) [IsProper pV] (hreg : AlgebraicGeometry.IsRegular V) {v : V}
     (hv : IsClosed ({v} : Set V)) :
-    ∃ e' : C ≅ pullback (pointBlowUpToBase hv ≫ pV)
+    ∃ e' : C ≅ Limits.pullback (pointBlowUpToBase hv ≫ pV)
         (Spec.map (CommRingCat.ofHom (algebraMap R K))),
       IsModel c (pointBlowUpToBase hv ≫ pV) e' ∧ IsProper (pointBlowUpToBase hv ≫ pV) ∧
-        IsRegular (pointBlowUp hv) ∧
+        AlgebraicGeometry.IsRegular (pointBlowUp hv) ∧
         e'.hom ≫ pullback.fst (pointBlowUpToBase hv ≫ pV)
             (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ pointBlowUpToBase hv =
           e.hom ≫ pullback.fst pV (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
@@ -126,14 +126,14 @@ theorem exists_isModel_pointBlowUp {C V : Scheme.{u}} (c : C ⟶ Spec (.of K)) [
   have hpv : pV v = IsLocalRing.closedPoint R :=
     eq_closedPoint_of_isClosed_singleton _ (by simpa using pV.isClosedMap _ hv)
   have hoff : IsIso (π ∣_ (⟨({v} : Set V)ᶜ, hv.isOpen_compl⟩ : V.Opens)) :=
-    isIso_blowUp_restrict_compl_support
+    AlgebraicGeometry.isIso_blowUp_restrict_compl_support
       (Scheme.IdealSheafData.vanishingIdeal (⟨{v}, hv⟩ : Closeds V))
   have hm := isIso_genericFiberMap_of_isIso_restrict_compl (K := K) π pV hv hpv hoff
   have : IsDominant pV := by
     rw [isDominant_iff]
     exact (regularProperModelSituation c hproj pV e hmod hreg).surjective_X_to_R.denseRange
   obtain ⟨-, hlft, hqc, hc⟩ := hmod
-  have : IsDominant π := (isBirational_blowUpToBase _
+  have : IsDominant π := (AlgebraicGeometry.isBirational_blowUpToBase _
     (vanishingIdeal_singleton_ne_bot hV.topologicalKrullDim_eq v hv)).isDominant
   refine ⟨e ≪≫ (asIso (genericFiberMap (K := K) π pV)).symm,
     ⟨Stacks.Chow.flat_of_isIntegral_of_isDominant _, inferInstance, inferInstance, ?_⟩,

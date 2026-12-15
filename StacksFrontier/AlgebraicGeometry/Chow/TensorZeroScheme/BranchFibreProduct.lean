@@ -262,7 +262,7 @@ theorem fibreProductToTotalSpace₂_comp_totalProj :
 include h₁ h₂ in
 /-- The first fibre coordinate vanishes on `D ×_Y Tot(L₂^{⊗ -1})`. -/
 theorem pullbackGlobalSections_coord₁_fibreProductToTotalSpace₁ :
-    pullbackGlobalSections (fibreProductToTotalSpace₁ Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (fibreProductToTotalSpace₁ Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_coord₁_eq_zero_iff Y L₁ L₂
       (fibreProductToTotalSpace₁ Y L₁ L₂ s)).mpr
@@ -272,7 +272,7 @@ theorem pullbackGlobalSections_coord₁_fibreProductToTotalSpace₁ :
 include h₁ h₂ in
 /-- The second fibre coordinate vanishes on `D ×_Y Tot(L₁^{⊗ -1})`. -/
 theorem pullbackGlobalSections_coord₂_fibreProductToTotalSpace₂ :
-    pullbackGlobalSections (fibreProductToTotalSpace₂ Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (fibreProductToTotalSpace₂ Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_coord₂_eq_zero_iff Y L₁ L₂
       (fibreProductToTotalSpace₂ Y L₁ L₂ s)).mpr

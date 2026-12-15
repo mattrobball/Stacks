@@ -103,13 +103,15 @@ image functor along the projection has one spelling there and the crossing of
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **Exactness in the middle survives precomposing the first arrow with an epimorphism.**  Let
 `f' = e ≫ f` with `e` an epimorphism, and let the short complex formed by `f` and `g` be exact.
@@ -135,8 +137,9 @@ theorem exact_mk_of_eq_epi_comp {C : Type*} [Category C] [HasZeroMorphisms C]
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X'' : AlgebraicSpaces B S hS} (g : X ⟶ X'')
     (Z'' : ClosedSubspaces B S hS X''.obj) (Z : ClosedSubspaces B S hS X.obj)
 
@@ -331,3 +334,4 @@ theorem exact_conormalShortComplex_preimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

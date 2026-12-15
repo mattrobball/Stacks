@@ -128,15 +128,17 @@ a ring isomorphism.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V)
 
@@ -173,22 +175,22 @@ theorem hom_comp_chartSchemeAlgebraPushforwardComparison :
         chartSchemeAlgebraPushforwardComparison B S hS X A h =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
             (chartSchemeMap h).base).homEquiv _ _)
-          (_root_.AlgebraicGeometry.inverseImageStructureMap (chartSchemeMap h)) ≫
+          (inverseImageStructureMap (chartSchemeMap h)) ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} (chartSchemeMap h).base).map
           (chartSchemeAlgebra B S hS X A V').hom := by
-  rw [_root_.AlgebraicGeometry.Scheme.Hom.homEquiv_inverseImageStructureMap]
+  rw [AlgebraicGeometry.Scheme.Hom.homEquiv_inverseImageStructureMap]
   refine Sheaf.hom_ext (NatTrans.ext (funext fun Oop => ?_))
   obtain ⟨O⟩ := Oop
-  change (Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
+  change (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
         A.hom.hom.app (op ((openChartFunctor B S hS X.obj V).obj O)) ≫
         A.right.obj.map ((openChartRestrictNatTrans B S hS X.obj h).app O).op =
       (chartSchemeMap h).c.app (op O) ≫
-        (Scheme.restrictFunctorΓ (X := chartScheme V')).inv.app
+        (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V')).inv.app
           (op ((Opens.map (chartSchemeMap h).base).obj O)) ≫
         A.hom.hom.app (op ((openChartFunctor B S hS X.obj V').obj
           ((Opens.map (chartSchemeMap h).base).obj O)))
   refine Eq.trans (congrArg (fun z =>
-      (Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫ z)
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫ z)
     (A.hom.hom.naturality ((openChartRestrictNatTrans B S hS X.obj h).app O).op).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z => z ≫
@@ -221,7 +223,7 @@ theorem pullback_map_hom_comp_chartSchemeAlgebraPullbackComparison :
     (TopCat.Sheaf.pullback CommRingCat.{u} (chartSchemeMap h).base).map
         (chartSchemeAlgebra B S hS X A V).hom ≫
         chartSchemeAlgebraPullbackComparison B S hS X A h =
-      _root_.AlgebraicGeometry.inverseImageStructureMap (chartSchemeMap h) ≫
+      inverseImageStructureMap (chartSchemeMap h) ≫
         (chartSchemeAlgebra B S hS X A V').hom := by
   apply ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
     (chartSchemeMap h).base).homEquiv _ _).injective
@@ -286,7 +288,7 @@ By `AlgebraicGeometry.Space.underlyingModule_chartSchemeAlgebra` the two modules
 restrictions of the module underlying `A`, so this is a canonical morphism
 `(chartSchemeMap h)^* (M|_V) ⟶ M|_{V'}`. -/
 def chartSchemeModuleBaseChangeHom :
-    (Scheme.Modules.pullback (chartSchemeMap h)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap h)).obj
         (chartSchemeAlgebra B S hS X A V).underlyingModule ⟶
       (chartSchemeAlgebra B S hS X A V').underlyingModule :=
   Stacks.ModuleStalkTensor.comparison (chartSchemeMap h) (chartSchemeAlgebra B S hS X A V) ≫
@@ -329,7 +331,7 @@ theorem chartSchemeModuleBaseChangeHom_app_unit (O : (chartScheme V).Opens)
     (a : (chartSchemeAlgebra B S hS X A V).right.obj.obj (op O)) :
     PresheafOfModules.Hom.app (chartSchemeModuleBaseChangeHom B S hS X A h).val
         (op ((Opens.map (chartSchemeMap h).base).obj O))
-      (PresheafOfModules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction
+      (PresheafOfModules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
           (chartSchemeMap h)).unit.app
         (chartSchemeAlgebra B S hS X A V).underlyingModule).val (op O) a) =
       A.right.obj.map ((openChartRestrictNatTrans B S hS X.obj h).app O).op a := by
@@ -347,7 +349,7 @@ theorem chartSchemeModuleBaseChangeHom_app_unit (O : (chartScheme V).Opens)
       (PresheafOfModules.Hom.app (Stacks.ModuleStalkTensor.comparison (chartSchemeMap h)
           (chartSchemeAlgebra B S hS X A V)).val
         (op ((Opens.map (chartSchemeMap h).base).obj O))
-        (PresheafOfModules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction
+        (PresheafOfModules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             (chartSchemeMap h)).unit.app
           (chartSchemeAlgebra B S hS X A V).underlyingModule).val (op O) a)) = _
   rw [e1]
@@ -376,3 +378,4 @@ theorem isIso_chartSchemeAlgebraBaseChangeHom_of_isIso_module
 end AlgebraicGeometry.Space
 
 end
+end Stacks

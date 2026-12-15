@@ -24,9 +24,10 @@ large-site hypothesis of `AlgebraicGeometry.FormalSpace.exists_completionOver_qu
 * [Stacks Project, Tag 0ANM](https://stacks.math.columbia.edu/tag/0ANM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -166,3 +167,4 @@ end QuotientSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

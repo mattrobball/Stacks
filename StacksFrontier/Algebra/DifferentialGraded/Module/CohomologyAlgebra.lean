@@ -117,11 +117,12 @@ the proof of [Stacks, Tag 09SA] feeds it to
   the derived endomorphisms of the regular module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedAlgebra
 
@@ -646,3 +647,4 @@ def cohomologyZeroBimoduleEndAlgHom :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

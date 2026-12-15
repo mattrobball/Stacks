@@ -23,6 +23,7 @@ heartbeat limit. Lowering the priority does not help, since priority reorders a 
 pruning it. Apply it by name.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A separably closed field is infinite: a finite field is perfect, so a finite separably
@@ -33,3 +34,4 @@ public theorem IsSepClosed.infinite (K : Type*) [Field K] [IsSepClosed K] : Infi
   not_finite_iff_infinite.mp fun _ ↦ not_finite K
 
 end
+end Stacks

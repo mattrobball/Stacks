@@ -58,9 +58,10 @@ The right-exactness of the ordinary limit is the one non-formal input; it is
 `Stacks.Algebraization.shortExact_map_lim_of_isMittagLeffler` (Tag 03CA), applied degreewise.
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -112,6 +113,7 @@ public theorem isDerivedLimitWithProjections_of_isLimit_fan
 end NoetherianAdicCompletion
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- **The functorial `Rlim` of a strictified tower, with pinned projections.** For a tower of
 cochain complexes of `A`-modules whose transition maps are epimorphisms, the image under `Q` of
@@ -132,8 +134,8 @@ public theorem isDerivedLimitWithProjections_Q_limit_of_epi
   have : PreservesLimitsOfShape (Discrete ℕ)
       (DerivedCategory.Q (C := ModuleCat.{v} A)) := Stacks.DerivedProducts.preservesLimitsOfShape_Q
   -- The complex-level Milnor sequence `0 ⟶ limit F ⟶ ∏ Fₙ ⟶ ∏ Fₙ ⟶ 0`.
-  let k := inverseSystemLimitKernelFork F
-  have hk := inverseSystemLimitKernelForkIsLimit F
+  let k := CategoryTheory.Limits.inverseSystemLimitKernelFork F
+  have hk := CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit F
   have : Epi (Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) n -
       Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op) := by
     -- Degreewise: evaluation in a degree preserves the product, and there the difference map
@@ -463,8 +465,8 @@ public theorem isIso_limitLift_homology_Q_limit_of_epi
   subst hqeq
   have hP : IsZero (∏ᶜ fun n : ℕ ↦ ((F ⋙ DerivedCategory.Q) ⋙
       DerivedCategory.homologyFunctor (ModuleCat.{v} A) (r - 1)).obj (Opposite.op n)) :=
-    isZero_limit_of_forall_isZero _ fun j ↦ h j.as
-  have hi : i = 0 := (isZero_cokernel_of_isZero hP _).eq_of_src _ _
+    CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun j ↦ h j.as
+  have hi : i = 0 := (CategoryTheory.Limits.isZero_cokernel_of_isZero hP _).eq_of_src _ _
   have : Mono (ShortComplex.mk i _ w).g := hse.exact.mono_g hi
   have : Epi (ShortComplex.mk i _ w).g := hse.epi_g
   exact isIso_of_mono_of_epi (ShortComplex.mk i _ w).g
@@ -473,3 +475,4 @@ end DerivedCategory
 
 
 end
+end Stacks

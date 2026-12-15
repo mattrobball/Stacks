@@ -39,13 +39,15 @@ Stacks 0D3C); postcomposition with `Θ` is an equivalence
 * [Stacks Project, Tag 0E94](https://stacks.math.columbia.edu/tag/0E94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (T : AlgebraicSpaces B integerBase (hZ B))
 
@@ -56,7 +58,7 @@ base change `U ×_T X ⟶ U` with the pullback of `L` (Stacks 0D31); an isomorph
 the induced morphism of functors. -/
 abbrev polarizedBaseChange : PolarizedSpacesOver B T ⥤
     (Points T ⥤ᵇ BasedCategory.ofFunctor (polarizedProjection B ⋙ schemeOverIntegers B)) :=
-  baseChangeRepresentedFunctor B T ⋙ BasedFunctor.postcompFunctor (Points T) (toPolarizedBased B)
+  baseChangeRepresentedFunctor B T ⋙ CategoryTheory.BasedFunctor.postcompFunctor (Points T) (toPolarizedBased B)
 
 /-- Let `T` be an algebraic space over `Spec(ℤ)` and `𝒮_T` its algebraic stack. Base change is an
 equivalence from the category of pairs `(X ⟶ T, L)`, where `X ⟶ T` is a proper, flat and finitely
@@ -72,3 +74,4 @@ theorem polarizedBaseChange_isEquivalence : (polarizedBaseChange B T).IsEquivale
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

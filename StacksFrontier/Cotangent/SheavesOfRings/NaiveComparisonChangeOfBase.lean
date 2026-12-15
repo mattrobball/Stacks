@@ -45,9 +45,11 @@ expensive unfoldings.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -100,7 +102,7 @@ theorem towerFunctorialitySquare_resolution_zero_comp_resolutionZeroIsoFreeAlgeb
         simp only [Functor.iterate, Functor.comp_obj, Functor.id_obj, Functor.iterateCompHomObj,
           Functor.comp_map, Functor.id_map, Functor.iterateCompHom, Nat.reduceAdd,
           NatTrans.comp_app, Functor.whiskerLeft_app]
-        erw [Functor.whiskerRight_app, NatTrans.id_app, Functor.map_id, Category.id_comp]
+        erw [Functor.whiskerRight_app, NatTrans.id_app, CategoryTheory.Functor.map_id, Category.id_comp]
       have hU : (resolutionZeroIsoFreeAlgebraUnder.{u, v, w} J (g ≫ h)).inv ≫
           squareResolutionTermMap.{u, v, w} J g (𝟙 D) (by simp) 0 ≫
             (squareAlgebras J g).map (resolutionZeroIsoFreeAlgebraUnder.{u, v, w} J h).hom =
@@ -451,3 +453,4 @@ theorem towerCotangentChangeOfBase_comp_canonicalNaiveComparison :
       J B D h j hj₁ hj₀).eq_of_tgt _ _
 
 end CategoryTheory.Sheaf
+end Stacks

@@ -67,29 +67,31 @@ those two hypotheses of the source enter only its existence proof.
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The points of `Z` which are *not* reached from outside `Z` for `F`: those at which an
 improvement of `F` along `Z` is required to have depth at least two. -/
-public def NotReachedFromOutside {X : Scheme.{u}} (Z : Set X) (F : X.Modules) : Set X :=
+public def NotReachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (F : X.Modules) : Set X :=
   {x | x ∈ Z ∧ ¬ ReachedFromOutside Z F x}
 
 /-- A point lies in `NotReachedFromOutside Z F` if and only if it lies in `Z` and is not reached
 from outside `Z` for `F`. -/
 @[simp]
-public theorem mem_notReachedFromOutside {X : Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) :
+public theorem mem_notReachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) :
     x ∈ NotReachedFromOutside Z F ↔ x ∈ Z ∧ ¬ ReachedFromOutside Z F x :=
   Iff.rfl
 
 /-- A point of `Z` reached from outside `Z` for `F` is a point of `Z` outside
 `NotReachedFromOutside Z F`, and conversely. -/
-public theorem reachedFromOutside_of_notMem_notReachedFromOutside {X : Scheme.{u}} {Z : Set X}
+public theorem reachedFromOutside_of_notMem_notReachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F : X.Modules} {x : X} (hx : x ∈ Z) (hx' : x ∉ NotReachedFromOutside Z F) :
     ReachedFromOutside Z F x :=
   not_not.mp fun h => hx' ⟨hx, h⟩
@@ -101,8 +103,8 @@ The point `x'` witnessing that `x` is reached is an associated point of the sour
 `Z`, so the stalk map at `x'` is bijective and `x'` is an associated point of the target as well;
 and the target has depth at most one at an immediate specialization of one of its associated
 points. -/
-public theorem depth_stalk_le_one_of_reachedFromOutside {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {Z : Set X} {F G : X.Modules} [G.IsCoherent] (φ : F ⟶ G)
+public theorem depth_stalk_le_one_of_reachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    {Z : Set X} {F G : X.Modules} [(Root.SheafOfModules.IsCoherent G)] (φ : F ⟶ G)
     (hiso : ∀ x : X, x ∉ Z →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map φ.mapPresheaf))
     (x : X) (hr : ReachedFromOutside Z F x) :
@@ -140,7 +142,7 @@ public theorem depth_stalk_le_one_of_reachedFromOutside {X : Scheme.{u}} [IsLoca
 /-- An improvement of `F` along `Z` is an improvement along the nested pair
 `NotReachedFromOutside Z F ⊆ Z`: the depth equality at the reached points is in particular a lower
 bound. -/
-public theorem isNestedImprovement_of_isImprovement {X : Scheme.{u}} {Z : Set X}
+public theorem isNestedImprovement_of_isImprovement {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F G : X.Modules} {φ : F ⟶ G} (h : IsImprovement Z φ) :
     IsNestedImprovement Z (NotReachedFromOutside Z F) φ := by
   refine ⟨h.1, h.2.1, fun x hx hx' => ?_, fun x hx => h.2.2.2 x hx.1 hx.2⟩
@@ -150,10 +152,10 @@ public theorem isNestedImprovement_of_isImprovement {X : Scheme.{u}} {Z : Set X}
 /-- An improvement along the nested pair `NotReachedFromOutside Z F ⊆ Z` is an improvement of `F`
 along `Z`: the depth at a reached point is at least one by the nested condition and at most one by
 `AlgebraicGeometry.depth_stalk_le_one_of_reachedFromOutside`, hence exactly one. -/
-public theorem isImprovement_of_isNestedImprovement {X : Scheme.{u}} [IsLocallyNoetherian X]
+public theorem isImprovement_of_isNestedImprovement {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {Z : Set X} {F G : X.Modules} {φ : F ⟶ G}
     (h : IsNestedImprovement Z (NotReachedFromOutside Z F) φ) : IsImprovement Z φ := by
-  have : G.IsCoherent := h.1
+  have : (Root.SheafOfModules.IsCoherent G) := h.1
   refine ⟨h.1, h.2.1, fun x hx hr => ?_, fun x hx hr => h.2.2.2 x ⟨hx, hr⟩⟩
   have hx' : x ∉ NotReachedFromOutside Z F := fun hc => hc.2 hr
   obtain ⟨h₁, h₂⟩ := h.2.2.1 x hx hx'
@@ -168,8 +170,8 @@ catenarity of `X` nor the `(S₁)` condition on the formal fibres of its local r
 hypotheses of the source enter only its existence proof. -/
 @[stacks 0DX5 "uniqueness of the map F → F'': two maps satisfying conditions (1), (2) and (3) \
 are isomorphic by a unique isomorphism under F"]
-public theorem improvement_unique (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
-    (F G H : X.Modules) [F.IsCoherent] (φ : F ⟶ G) (ψ : F ⟶ H)
+public theorem improvement_unique (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
+    (F G H : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G) (ψ : F ⟶ H)
     (hφ : IsImprovement Z φ) (hψ : IsImprovement Z ψ) :
     ∃! e : G ≅ H, φ ≫ e.hom = ψ :=
   nestedImprovement_unique X Z (NotReachedFromOutside Z F) hZ.stableUnderSpecialization F G H φ ψ
@@ -178,3 +180,4 @@ public theorem improvement_unique (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) 
 end AlgebraicGeometry
 
 end
+end Stacks

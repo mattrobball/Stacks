@@ -58,7 +58,7 @@ This is exactly the hypothesis of `hasPropertyB_of_etaleNeighborhood_decompositi
 is that property (B) follows from it. -/
 def HasLocalDecompositionAt {X Y : Scheme.{u}} (f : X ⟶ Y) {V : Scheme.{u}} (g : V ⟶ Y)
     (U : (pullback f g).Cover.{u} Scheme.etalePrecoverage) (v : V) : Prop :=
-  ∃ (N : EtaleNeighborhood V v) (q : pullback f (N.toBase ≫ g) ⟶ pullback f g),
+  ∃ (N : AlgebraicGeometry.EtaleNeighborhood V v) (q : pullback f (N.toBase ≫ g) ⟶ pullback f g),
     q ≫ pullback.fst f g = pullback.fst f (N.toBase ≫ g) ∧
     q ≫ pullback.snd f g = pullback.snd f (N.toBase ≫ g) ≫ N.toBase ∧
     ∃ (W : U.I₀ → Scheme.{u}) (e : (∐ W) ≅ pullback f (N.toBase ≫ g)) (a : ∀ i, W i ⟶ U.X i),
@@ -104,7 +104,7 @@ theorem HasLocalDecompositionAt.of_etale {X Y V V' : Scheme.{u}} (f : X ⟶ Y) (
     (h : HasLocalDecompositionAt f (n ≫ g) (U.pullback₁ m) v') :
     HasLocalDecompositionAt f g U v := by
   obtain ⟨N, q, hq₁, hq₂, W, e, a, ha⟩ := h
-  let N₂ : EtaleNeighborhood V v :=
+  let N₂ : AlgebraicGeometry.EtaleNeighborhood V v :=
     { scheme := N.scheme
       point := N.point
       toBase := N.toBase ≫ n
@@ -136,7 +136,7 @@ decomposition: the pieces come from a finite affine refinement of the given cove
 therefore indexed by the refinement, not by the covering. -/
 theorem HasLocalDecompositionAt.of_refinement {X Y V : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y)
     (U : (pullback f g).Cover.{u} Scheme.etalePrecoverage) (v : V)
-    (N : EtaleNeighborhood V v) (q : pullback f (N.toBase ≫ g) ⟶ pullback f g)
+    (N : AlgebraicGeometry.EtaleNeighborhood V v) (q : pullback f (N.toBase ≫ g) ⟶ pullback f g)
     (hq₁ : q ≫ pullback.fst f g = pullback.fst f (N.toBase ≫ g))
     (hq₂ : q ≫ pullback.snd f g = pullback.snd f (N.toBase ≫ g) ≫ N.toBase)
     {L : Type u} (T : L → Scheme.{u}) (idx : L → U.I₀)

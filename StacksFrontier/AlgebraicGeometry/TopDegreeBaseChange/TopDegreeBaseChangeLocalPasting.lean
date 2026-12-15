@@ -61,7 +61,7 @@ No `@[stacks 0EX3]` attribute is placed: these are steps of the reduction of (c)
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 
 universe u
@@ -107,10 +107,10 @@ the comparison `H(M[0]) ≅ (H M)[0]`, is `G` of the comparison for `F`, the com
 theorem mapHomotopyCategoryCompIso_hom_app_single_comp (e : F ⋙ G ≅ H) (M : C₁) :
     (Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).hom.app
         ((HomotopyCategory.singleFunctor C₁ 0).obj M) ≫
-      (H.mapHomotopyCategorySingleFunctor 0).hom.app M =
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor H 0)).hom.app M =
     (G.mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((F.mapHomotopyCategorySingleFunctor 0).hom.app M) ≫
-      (G.mapHomotopyCategorySingleFunctor 0).hom.app (F.obj M) ≫
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor F 0)).hom.app M) ≫
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor G 0)).hom.app (F.obj M) ≫
       (HomotopyCategory.singleFunctor C₃ 0).map (e.hom.app M) := by
   rw [reassoc_of%
       (Stacks.Cohomology.ModulePushforwardComparison.mapHomotopyCategorySingleFunctor_hom_app_comp
@@ -118,7 +118,7 @@ theorem mapHomotopyCategoryCompIso_hom_app_single_comp (e : F ⋙ G ≅ H) (M : 
     Stacks.Cohomology.ModulePushforwardComparison.mapHomotopyCategorySingleFunctor_hom_app
       (F ⋙ G) M,
     Stacks.Cohomology.ModulePushforwardComparison.mapHomotopyCategorySingleFunctor_hom_app H M]
-  have hq := Functor.mapHomotopyCategoryCompIso_hom_app_quotient e
+  have hq := CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_quotient e
     ((CochainComplex.singleFunctor C₁ 0).obj M)
   have hs : (HomotopyCategory.singleFunctor C₃ 0).map (e.hom.app M) =
       (HomotopyCategory.quotient C₃ (ComplexShape.up ℤ)).map
@@ -191,13 +191,13 @@ theorem derivedPullbackCompIsoCanonical_hom_app_comp_derivedToOrdinaryPullbackSi
   have hnatI := (derivedPullbackCompIsoCanonical a b).hom.naturality
     ((singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Z)) 0).hom.app M)
   have hnatC := (derivedPullbackComparison a).naturality
-    ((Functor.mapHomotopyCategorySingleFunctor (modulePullback b) 0).hom.app M)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback b) 0).hom.app M)
   have hkey : Qh.map ((pullbackOnHomotopyCompIso a b).hom.app
         ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Z)) 0).obj M)) ≫
-      Qh.map (((modulePullback (a ≫ b)).mapHomotopyCategorySingleFunctor 0).hom.app M) =
+      Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback (a ≫ b)) 0)).hom.app M) =
     Qh.map (((modulePullback a).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((modulePullback b).mapHomotopyCategorySingleFunctor 0).hom.app M)) ≫
-      Qh.map (((modulePullback a).mapHomotopyCategorySingleFunctor 0).hom.app
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback b) 0)).hom.app M)) ≫
+      Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback a) 0)).hom.app
         ((modulePullback b).obj M)) ≫
       Qh.map ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).map
         ((Stacks.DerivedPullback.Composition.modulePullbackComp a b).hom.app M)) := by

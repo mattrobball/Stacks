@@ -27,6 +27,7 @@ de Rham differentials, and the `p`-adic completions of all of these.
   differential.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -36,7 +37,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u₁ u₂ v
 
@@ -237,3 +238,4 @@ theorem completedFormsBaseRingEquiv_differential (b : completedDividedPowerRing 
 end Crystalline
 
 end
+end Stacks

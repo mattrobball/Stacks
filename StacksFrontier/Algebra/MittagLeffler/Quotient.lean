@@ -290,7 +290,7 @@ of the maps `· ⊗ id_N`. -/
 @[stacks 05CR "Mittag-Leffler is spelled out inline as condition (1) of 059E; `S = R/I` with `I`
 finitely generated is spelled abstractly as a surjective `algebraMap R S` with `S` finitely
 presented as an `R`-module."]
-public theorem Module.mittagLeffler_restrictScalars_iff_of_surjective {R : Type u} {S : Type w}
+public theorem _root_.Stacks.Module.mittagLeffler_restrictScalars_iff_of_surjective {R : Type u} {S : Type w}
     {M : Type v} [CommRing R] [CommRing S] [Algebra R S] [Small.{v} R]
     [Module.FinitePresentation R S] [AddCommGroup M] [Module R M] [Module S M]
     [IsScalarTower R S M] (hRS : Function.Surjective (algebraMap R S)) :

@@ -126,9 +126,10 @@ isomorphism in `Stacks.EppTheorem.exists_isExtension_powerSeries_of_equalCharact
 * [Epp, *Elimination of wild ramification*][epp1973]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **A quotient by a submodule that covers all but a finite span is finite.**
 
@@ -155,6 +156,7 @@ theorem Module.Finite.of_top_le_span_sup_quotient {R M : Type*} [CommRing R] [Ad
   exact Submodule.mem_map_of_mem hy
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable {Λ B : Type*} [CommRing Λ] [CommRing B] [Algebra Λ B]
 
@@ -201,7 +203,7 @@ theorem pow_maximalIdeal_restrictScalars_le_span_sup
     {π : B} (hπ : Irreducible π) (i : ℕ) :
     ((maximalIdeal B ^ i : Ideal B)).restrictScalars Λ ≤
       Submodule.span Λ {π ^ i} ⊔ ((maximalIdeal B ^ (i + 1) : Ideal B)).restrictScalars Λ := by
-  have hspan : maximalIdeal B = Ideal.span {π} := (irreducible_iff_uniformizer π).mp hπ
+  have hspan : maximalIdeal B = Ideal.span {π} := (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
   intro b hb
   rw [Submodule.restrictScalars_mem, hspan, Ideal.span_singleton_pow,
     Ideal.mem_span_singleton'] at hb
@@ -262,7 +264,7 @@ theorem module_finite_of_residueField_map_surjective [IsExtension Λ B]
     [IsAdicComplete (maximalIdeal Λ) Λ]
     (hres : Function.Surjective (ResidueField.map (algebraMap Λ B))) :
     Module.Finite Λ B := by
-  obtain ⟨π, hπ⟩ := exists_irreducible B
+  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible B
   set e := Stacks.DiscreteValuationRing.Ramification.ramificationIdx Λ B
   have hmap : (maximalIdeal Λ).map (algebraMap Λ B) = maximalIdeal B ^ e :=
     Stacks.DiscreteValuationRing.Ramification.map_maximalIdeal_eq_maximalIdeal_pow_ramificationIdx Λ
@@ -387,3 +389,4 @@ end Reduction
 end IsDiscreteValuationRing
 
 end
+end Stacks

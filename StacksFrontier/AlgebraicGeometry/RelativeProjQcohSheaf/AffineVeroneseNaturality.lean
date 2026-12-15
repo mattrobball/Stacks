@@ -120,7 +120,7 @@ open Stacks.AmplePullbackPart1 (tensorIsoTensorModules)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.TensorSheafSpellingIso (pullbackCotensorator_comp_tensorIso
   tensorIsoTensorModules_naturality tensorSheafMap_id_right_eq_whiskerRight)
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 
 universe u v
 
@@ -381,18 +381,18 @@ theorem sectionHom_pullback (ψ : Twisting f A d L) (g : T' ⟶ T) (k : ℤ)
     (U : (Opens S.toRingedSpace.carrier)ᵒᵖ) (a : (A.piece (k * d)).val.obj U) :
     (ψ.pullback g).sectionHom k U a
       = (laurentPullback g L k).val.app
-            ((opensMap (ringedSpaceHom g)).op.obj ((opensMap (ringedSpaceHom f)).op.obj U))
+            ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U))
           (pullbackUnit (ringedSpaceHom g)
-            ((laurent L).piece k) ((opensMap (ringedSpaceHom f)).op.obj U)
+            ((laurent L).piece k) ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
             (ψ.sectionHom k U a)) :=
   congrArg (fun z => (laurentPullback g L k).val.app
-      ((opensMap (ringedSpaceHom (g ≫ f))).op.obj U) z)
+      ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (g ≫ f))).op.obj U) z)
     ((congrArg (fun z => ((pullbackFunctor (ringedSpaceHom g)).map (ψ.app k)).val.app
-          ((opensMap (ringedSpaceHom (g ≫ f))).op.obj U) z)
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (g ≫ f))).op.obj U) z)
         (Stacks.PullbackCompMonoidal.comparison_pullbackUnit
           (ringedSpaceHom f) (ringedSpaceHom g) (A.piece (k * d)) U a)).trans
       (pullbackUnit_naturality (f := ringedSpaceHom g) (ψ.app k)
-        ((opensMap (ringedSpaceHom f)).op.obj U)
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
         (pullbackUnit (ringedSpaceHom f) (A.piece (k * d)) U a)))
 
 /-- **`Twisting.sectionHom_pullback` over `U = S`**, i.e. on the global sections the degreewise

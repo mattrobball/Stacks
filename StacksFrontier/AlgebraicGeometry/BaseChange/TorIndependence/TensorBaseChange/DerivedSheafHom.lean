@@ -41,12 +41,14 @@ the comparison is the one of Stacks 0DJA (1) for the derived tensor product with
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackTensor Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedInternalHomPullback
@@ -58,7 +60,7 @@ attribute [local instance] abelianModulesSheafTensor
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Stacks 0DJA (2).** For a cartesian square of schemes, if the map of Stacks 0DJ7 at
 `(K, K', φ)` is an isomorphism at every point of `X'` and in every degree, then so is the one at
@@ -104,3 +106,4 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_isPerfect
     n).1 h2
 
 end AlgebraicGeometry
+end Stacks

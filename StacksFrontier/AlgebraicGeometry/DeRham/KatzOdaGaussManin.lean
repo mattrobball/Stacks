@@ -40,7 +40,7 @@ gives the rule, through the identification of the restricted first page.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -138,11 +138,11 @@ theorem moduleRestriction_map_higherDirectImageGrConnecting
     (h : n + 1 = n') :
     (moduleRestriction Y U).map
         (Stacks.Cohomology.FilteredComplex.higherDirectImageGrConnecting φ M k n n' h) =
-      (restrictedHomologyComplexIso φ U ((FilteredObject.gr k).obj M) n).hom ≫
+      (restrictedHomologyComplexIso φ U ((CategoryTheory.FilteredObject.gr k).obj M) n).hom ≫
         (DerivedCategory.homologyFunctor _ 0).shiftMap
           (CochainComplex.Filtered.derivedConnecting (moduleRestriction X (preimageOpen φ U)) M
             (totalDerivedPushforward (restrictedMorphism φ U)) k) n n' (by omega) ≫
-        (restrictedHomologyComplexIso φ U ((FilteredObject.gr (k + 1)).obj M) n').inv := by
+        (restrictedHomologyComplexIso φ U ((CategoryTheory.FilteredObject.gr (k + 1)).obj M) n').inv := by
   have hg := restrictedDerivedAction_global φ U
     (DerivedCategory.triangleOfSESδ (M.grShortComplex_shortExact k)) n n' (by omega)
   have hF := CochainComplex.Filtered.mapDerivedCategory_map_triangleOfSESδ
@@ -165,7 +165,7 @@ theorem conj_leibniz_paste {C : Type*} [Category C] [Preadditive C] {A₀ A₁ A
   simp only [Preadditive.add_comp, Preadditive.comp_add, Linear.units_smul_comp,
     Linear.comp_units_smul, Category.assoc]
 
-open CochainComplex.HomComplex in
+open _root_.CochainComplex.HomComplex in
 /-- **The Leibniz rule of the connecting morphisms, restricted to `U`.** For a cochain `w` of
 degree `p` on the restriction `K|_V` of a filtered complex `K`, respecting the filtration together
 with its coboundary, the action of `μ_w^k` on the restricted higher direct images followed by the
@@ -201,7 +201,7 @@ theorem restrictedHigherDirectImageAction_actionGr_comp_higherDirectImageGrConne
     (moduleRestriction_map_higherDirectImageGrConnecting φ U M k n n₃ h₃)
     (restrictedHigherDirectImageAction_eq φ U _ n₃ n₂ h₄) hL
 
-open CochainComplex.HomComplex in
+open _root_.CochainComplex.HomComplex in
 /-- `restrictedHigherDirectImageAction_actionGr_comp_higherDirectImageGrConnecting`, with the
 action of the coboundary replaced by an equal morphism. -/
 theorem restrictedHigherDirectImageAction_actionGr_comp_higherDirectImageGrConnecting_of_eq
@@ -215,9 +215,9 @@ theorem restrictedHigherDirectImageAction_actionGr_comp_higherDirectImageGrConne
       (δ p (p + 1) w)) (k k' : ℤ) (hk : k + p = k') (n n₁ n₂ n₃ : ℤ) (h₁ : p + n = n₁)
     (h₂ : n₁ + 1 = n₂) (h₃ : n + 1 = n₃) (h₄ : p + n₃ = n₂)
     (μδ : ((moduleRestriction X (preimageOpen φ U)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj ((FilteredObject.gr k).obj M) ⟶
+        (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr k).obj M) ⟶
       (((moduleRestriction X (preimageOpen φ U)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj ((FilteredObject.gr (k' + 1)).obj M))⟦p + 1⟧)
+        (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr (k' + 1)).obj M))⟦p + 1⟧)
     (hμδ : CochainComplex.Filtered.actionGr hw' CochainComplex.Filtered.respectsFiltration_δ_δ k
       (k' + 1) (by omega) = μδ) :
     restrictedHigherDirectImageAction φ U (CochainComplex.Filtered.actionGr hw hw' k k' hk)
@@ -237,7 +237,7 @@ end Stacks.Cohomology.HigherDirectImage
 
 namespace Stacks.DeRhamSmooth
 
-open Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage CochainComplex.HomComplex
+open Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage _root_.CochainComplex.HomComplex
 
 /-- Two morphisms of cochains respecting a filtration which are equal act equally on the graded
 pieces. -/
@@ -329,14 +329,14 @@ theorem restrictedFormsWedge_app_one_heq (U : Opens Y.toRingedSpace) {p : ℤ}
 omit [QuasiCompact f] [QuasiSeparated f] [Smooth f] in
 /-- The coboundary of left multiplication by `ρ(f⁻¹ω)` is left multiplication by `ρ(f⁻¹dω)`. -/
 theorem δ_restrictedLeftMulCochain_pulledBackForm (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) :
     δ (p : ℤ) ((p : ℤ) + 1) (SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain
         (X := inverseImageBase (f ≫ g)) (pulledBackOpen f g U) (deRhamDGA f g)
         (pulledBackForm f g U p ω)) =
       SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain
         (X := inverseImageBase (f ≫ g)) (pulledBackOpen f g U) (deRhamDGA f g)
         (pulledBackForm f g U (p + 1)
-          (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω)) :=
+          (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω)) :=
   (SheafOfModules.DifferentialGradedAlgebra.δ_restrictedLeftMulCochain
     (X := inverseImageBase (f ≫ g)) (pulledBackOpen f g U) (deRhamDGA f g)
     (pulledBackForm f g U p ω)).trans
@@ -349,10 +349,10 @@ include hflat in
 `(ω ∧ -) ∘ d_1 = (dω ∧ -) + (-1)^p d_1 ∘ (ω ∧ -)` on `(Ω^0 ⊗ ℋ^q)|_U`, granted the step-square
 compatibilities of the actions of `ω` (at the cuts `0` and `1`) and of `dω` (at the cut `0`). -/
 theorem localTensorMap_comp_deRhamFirstPageFlatDifferential_of_wedgeStepSquare (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ)
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ)
     (h₀ : WedgeStepSquare f g U p ω 0) (h₁ : WedgeStepSquare f g U p ω 1)
     (hd : WedgeStepSquare f g U (p + 1)
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0) :
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0) :
     (localTensorMap f g U q (restrictedFormsWedge g U ω 0 (p : ℤ) (by simp)) ≫
         (moduleRestriction (inverseImageBase g) U).map
           (deRhamFirstPageFlatDifferential f g hflat (p : ℤ) q) :
@@ -367,7 +367,7 @@ theorem localTensorMap_comp_deRhamFirstPageFlatDifferential_of_wedgeStepSquare (
           (moduleRestriction (inverseImageBase g) U).obj (deRhamFirstPageFlat f g ((p : ℤ) + 1) q))
         instHAdd
         (localTensorMap f g U q (restrictedFormsWedge g U
-          (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0 ((p : ℤ) + 1)
+          (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0 ((p : ℤ) + 1)
           (by push_cast; ring)))
         ((p : ℤ).negOnePow • ((moduleRestriction (inverseImageBase g) U).map
             (deRhamFirstPageFlatDifferential f g hflat 0 q) ≫
@@ -378,15 +378,15 @@ theorem localTensorMap_comp_deRhamFirstPageFlatDifferential_of_wedgeStepSquare (
   have G₁ := restrictedHigherDirectImageAction_wedgeActionGr f g U hflat p ω q 1 h₁ (0 + 1)
     ((p : ℤ) + 1) (by simp) (by push_cast; ring) (by ring)
   have Gδ := restrictedHigherDirectImageAction_wedgeActionGr f g U hflat (p + 1)
-    (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) q 0 hd 0 ((p : ℤ) + 1)
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) q 0 hd 0 ((p : ℤ) + 1)
     (by simp) (by push_cast; ring) (by push_cast; ring)
   have hμ := actionGr_congr (δ_restrictedLeftMulCochain_pulledBackForm f g U p ω)
     (respectsFiltration_δ_restrictedLeftMulCochain f g U p ω)
     CochainComplex.Filtered.respectsFiltration_δ_δ
     (respectsFiltration_restrictedLeftMulCochain f g U (p + 1)
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω))
     (respectsFiltration_δ_restrictedLeftMulCochain f g U (p + 1)
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω)) 0 ((p : ℤ) + 1)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω)) 0 ((p : ℤ) + 1)
       (by ring)
   have L := restrictedHigherDirectImageAction_actionGr_comp_higherDirectImageGrConnecting_of_eq
     (relativeBase f g) U (deRhamSmoothFiltration f g : CochainComplex.Filtered
@@ -404,90 +404,90 @@ include hflat in
 /-- **The Katz–Oda identity on local pure tensors over an open of `U`**, granted the step-square
 compatibilities of the actions of `ω` and of `dω`. -/
 theorem deRhamFirstPageFlatDifferential_app_formsTensorTmul_of_wedgeStepSquare (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ)
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ)
     (h₀ : WedgeStepSquare f g U p ω 0) (h₁ : WedgeStepSquare f g U p ω 1)
     (hd : WedgeStepSquare f g U (p + 1)
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0)
     (W : Opens ((Opens.toTopCat (Y.toRingedSpace : TopCat)).obj U))
     (s : (deRhamCohomologySheaf f q).val.obj (op (openOfRestrict U W))) :
-    (Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
+    (AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
         (op (openOfRestrict U W))
       ((deRhamFirstPageFlatDifferential f g hflat (p : ℤ) q).val.app (op (openOfRestrict U W))
-        (Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) (p : ℤ) (op (openOfRestrict U W))
-          ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
+        (AlgebraicGeometry.Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) (p : ℤ) (op (openOfRestrict U W))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
             (homOfLE (openOfRestrict_le U W)).op ω) s)) =
-      Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) ((p + 1 : ℕ) : ℤ)
+      AlgebraicGeometry.Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) ((p + 1 : ℕ) : ℤ)
           (op (openOfRestrict U W))
-          (Scheme.Hom.relativeDeRhamDifferentialSection g p (op (openOfRestrict U W))
-            ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
+          (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection g p (op (openOfRestrict U W))
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
               (homOfLE (openOfRestrict_le U W)).op ω)) s +
-        (-1 : ℤ) ^ p • (Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
+        (-1 : ℤ) ^ p • (AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
           (op (openOfRestrict U W))
-          (Scheme.Hom.formsTensorWedgeSection g (deRhamCohomologySheaf f q) p 1
+          (AlgebraicGeometry.Scheme.Hom.formsTensorWedgeSection g (deRhamCohomologySheaf f q) p 1
           (op (openOfRestrict U W))
-          ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
             (homOfLE (openOfRestrict_le U W)).op ω)
           ((deRhamFirstPageFlatDifferential f g hflat 0 q).val.app (op (openOfRestrict U W))
-            (Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W))
+            (AlgebraicGeometry.Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W))
               s))) := by
   have D := congrArg (fun φ => φ.val.app (op W)
-    (Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W)) s))
+    (AlgebraicGeometry.Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W)) s))
     (localTensorMap_comp_deRhamFirstPageFlatDifferential_of_wedgeStepSquare f g hflat U p ω q h₀ h₁
       hd)
   have l₀ := (localTensorMap_app_tmul f g U q (restrictedFormsWedge g U ω 0 (p : ℤ) (by simp))
-      (op W) _ s).trans (congrArg (fun t => Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q)
+      (op W) _ s).trans (congrArg (fun t => AlgebraicGeometry.Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q)
         (p : ℤ) (op (openOfRestrict U W)) t s)
       (eq_of_heq (restrictedFormsWedge_app_one_heq g U ω (p : ℤ) (by simp) W)))
   have ld := localTensorMap_app_tmul f g U q (restrictedFormsWedge g U
-    (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0 ((p : ℤ) + 1)
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) 0 ((p : ℤ) + 1)
     (by push_cast; ring)) (op W)
-    ((Scheme.Hom.relativeDifferentialFormsAlgebra g).one.eval (op (openOfRestrict U W))) s
-  have hd₁ := PresheafOfModules.naturality_apply ((Scheme.Hom.deRhamComplex g).d p (p + 1)).val
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra g).one.eval (op (openOfRestrict U W))) s
+  have hd₁ := PresheafOfModules.naturality_apply ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val
       (homOfLE (openOfRestrict_le U W)).op ω
-  have hA := Scheme.Hom.formsTensorTmul_heq g (deRhamCohomologySheaf f q)
+  have hA := AlgebraicGeometry.Scheme.Hom.formsTensorTmul_heq g (deRhamCohomologySheaf f q)
     (show (p : ℤ) + 1 = ((p + 1 : ℕ) : ℤ) by push_cast; ring) (op (openOfRestrict U W)) _ _
     ((restrictedFormsWedge_app_one_heq g U
-      (((Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) ((p : ℤ) + 1)
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) ((p : ℤ) + 1)
       (by push_cast; ring) W).trans (heq_of_eq hd₁.symm)) s
   have lw := congrArg (fun φ => φ.val.app (op W)
     ((deRhamFirstPageFlatDifferential f g hflat 0 q).val.app (op (openOfRestrict U W))
-      (Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W)) s)))
+      (AlgebraicGeometry.Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op (openOfRestrict U W)) s)))
     (localTensorMap_restrictedFormsWedge f g U q ω (0 + 1)) |>.trans
     (restrictedFormsTensorWedge_app f g U q ω (0 + 1) W _)
   refine (congrArg (fun t => (deRhamFirstPageFlatDifferential f g hflat (p : ℤ) q).val.app
     (op (openOfRestrict U W)) t) l₀).symm.trans ?_
   refine D.trans ((add_units_smul_val_app _ _ _ _ _).trans ?_)
-  rw [Int.coe_negOnePow_natCast, Scheme.Hom.formsTensorSuccIso_hom_val_app]
+  rw [Int.coe_negOnePow_natCast, AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso_hom_val_app]
   exact congrArg₂ (· + ·) (ld.trans (eq_of_heq hA)) (congrArg (fun t => (-1 : ℤ) ^ p • t) lw)
 
 include hflat in
 /-- **The Katz–Oda compatibility of the first differential, granted the step-square
 compatibilities of the actions of all local forms.** -/
 theorem isKatzOdaLeibniz_of_wedgeStepSquare (q : ℤ)
-    (hμ : ∀ (U : Y.Opens) (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k : ℕ),
+    (hμ : ∀ (U : Y.Opens) (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k : ℕ),
       WedgeStepSquare f g U p ω k) :
-    Scheme.Hom.IsKatzOdaLeibniz g (deRhamCohomologySheaf f q)
+    AlgebraicGeometry.Scheme.Hom.IsKatzOdaLeibniz g (deRhamCohomologySheaf f q)
       (fun p => deRhamFirstPageFlatDifferential f g hflat p q) := by
   intro p U ω s
   have key : ∀ (V : Y.Opens) (hV : V ≤ U.unop) (s : (deRhamCohomologySheaf f q).val.obj (op V)),
-      (Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app (op V)
+      (AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app (op V)
         ((deRhamFirstPageFlatDifferential f g hflat (p : ℤ) q).val.app (op V)
-          (Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) (p : ℤ) (op V)
-            ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω) s)) =
-      Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) ((p + 1 : ℕ) : ℤ) (op V)
-          (Scheme.Hom.relativeDeRhamDifferentialSection g p (op V)
-            ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω)) s +
-        (-1 : ℤ) ^ p • (Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
+          (AlgebraicGeometry.Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) (p : ℤ) (op V)
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω) s)) =
+      AlgebraicGeometry.Scheme.Hom.formsTensorTmul g (deRhamCohomologySheaf f q) ((p + 1 : ℕ) : ℤ) (op V)
+          (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection g p (op V)
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω)) s +
+        (-1 : ℤ) ^ p • (AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom.val.app
           (op V)
-          (Scheme.Hom.formsTensorWedgeSection g (deRhamCohomologySheaf f q) p 1 (op V)
-          ((Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω)
+          (AlgebraicGeometry.Scheme.Hom.formsTensorWedgeSection g (deRhamCohomologySheaf f q) p 1 (op V)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map (homOfLE hV).op ω)
           ((deRhamFirstPageFlatDifferential f g hflat 0 q).val.app (op V)
-            (Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op V) s))) := by
+            (AlgebraicGeometry.Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) (op V) s))) := by
     intro V hV s
     obtain ⟨W, rfl⟩ := exists_openOfRestrict_eq (Xr := Y.toRingedSpace) U.unop hV
     exact deRhamFirstPageFlatDifferential_app_formsTensorTmul_of_wedgeStepSquare f g hflat U.unop
       p ω q (hμ _ p ω 0) (hμ _ p ω 1) (hμ _ (p + 1) _ 0) W s
-  have hω : (Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
+  have hω : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)).val.map
       (homOfLE (le_refl U.unop)).op ω = ω := by
     rw [show (homOfLE (le_refl U.unop)).op = 𝟙 (op U.unop) from rfl]
     simp only [PresheafOfModules.map_id]

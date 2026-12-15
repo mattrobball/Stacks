@@ -35,10 +35,11 @@ up to isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
-open GradedSplitShortExact (connectingHom connectingHom_comp comp_connectingHom)
+open _root_.Stacks.DGCategory.GradedSplitShortExact (connectingHom connectingHom_comp comp_connectingHom)
 
 universe u v w
 
@@ -228,3 +229,4 @@ theorem shifted_connecting_comp_zero_in_K {x y z : A.Obj}
 end ShiftAxiomBIso
 
 end DGCategory
+end Stacks

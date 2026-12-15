@@ -68,8 +68,8 @@ public theorem birationalOver_iff_exists_factorsAsPointBlowups_of_isRegular
         f ≫ (X ↘ S) = g ≫ (Y ↘ S) ∧
           FactorsAsPointBlowups X Set.univ Z f ∧ FactorsAsPointBlowups Y Set.univ Z g :=
   birationalOver_iff_exists_factorsAsPointBlowups_of_isIntegralRegularSurface
-    ⟨hXintegral, isNoetherian_of_locallyOfFiniteType (X ↘ S), hXregular, hXdim⟩
-    ⟨hYintegral, isNoetherian_of_locallyOfFiniteType (Y ↘ S), hYregular, hYdim⟩
+    ⟨hXintegral, AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (X ↘ S), hXregular, hXdim⟩
+    ⟨hYintegral, AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (Y ↘ S), hYregular, hYdim⟩
 
 end Stacks.ResolutionOfSurfaces
 

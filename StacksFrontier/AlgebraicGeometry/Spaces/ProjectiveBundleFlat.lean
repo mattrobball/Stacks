@@ -44,16 +44,18 @@ pointed chart (Stacks 04NM).
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite] (n : ℕ)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)] (n : ℕ)
   (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
       E (n + 1))
 
@@ -72,8 +74,8 @@ The two presentations of the projective bundle of a quasi-coherent module agree 
 (`AlgebraicGeometry.projectiveBundlePresentationsAgree`), and over the second the two properties
 are Stacks 02TX. -/
 theorem flat_and_relativeDimension_chartBundleToChart (V : SmallEtale B S hS X.obj) :
-    Flat (chartBundleToChart E V) ∧
-      ∃ _ : LocallyOfFiniteType (chartBundleToChart E V),
+    AlgebraicGeometry.Flat (chartBundleToChart E V) ∧
+      ∃ _ : AlgebraicGeometry.LocallyOfFiniteType (chartBundleToChart E V),
         RelativeDimension (chartBundleToChart E V) n := by
   have := isFiniteLocallyFreeOfRank_chartBundleModule E n hr V
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (chartBundleModule E V) :=
@@ -84,9 +86,9 @@ theorem flat_and_relativeDimension_chartBundleToChart (V : SmallEtale B S hS X.o
       (chartBundleModule E V) hqc).toBase := by
     rw [Iso.eq_inv_comp]
     exact hb
-  have hflat : Flat (Stacks.SymGraded.schemeProjectiveBundle (chartBundleModule E V) hqc).toBase :=
+  have hflat : AlgebraicGeometry.Flat (Stacks.SymGraded.schemeProjectiveBundle (chartBundleModule E V) hqc).toBase :=
     Stacks.ProjectiveBundle.flat_toBase (chartBundleModule E V) hqc n
-  have hlft : LocallyOfFiniteType
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType
       (Stacks.SymGraded.schemeProjectiveBundle (chartBundleModule E V) hqc).toBase :=
     Stacks.ProjectiveBundle.locallyOfFiniteType_toBase (chartBundleModule E V) hqc n
   have hrel := Stacks.ProjectiveBundle.relativeDimension_toBase (chartBundleModule E V) hqc n
@@ -102,8 +104,8 @@ theorem topologicalKrullDimAt_fiber_chartBundleToChart (V : SmallEtale B S hS X.
   obtain ⟨-, hlft, hrel⟩ := flat_and_relativeDimension_chartBundleToChart E n hr V
   set s := chartBundleToChart E V u
   obtain ⟨he, hd⟩ := hrel s ⟨(chartBundleToChart E V).asFiber u⟩
-  have : LocallyOfFiniteType ((chartBundleToChart E V).fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType ((chartBundleToChart E V).fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType
       (Limits.pullback.snd (chartBundleToChart E V) ((chartScheme V).fromSpecResidueField s))
     infer_instance
   exact @topologicalKrullDimAt_eq_of_equidimensional _ _ _
@@ -161,3 +163,4 @@ theorem hasRelativeDimension_projectiveBundleProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

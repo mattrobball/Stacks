@@ -97,15 +97,17 @@ of the base, or of the morphism.
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
 
 /-! ### Chart-local properties across the site -/
 
@@ -116,7 +118,7 @@ by a morphism of schemes over `S` is that property of the morphism of schemes.**
 This is `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff` phrased for the
 represented morphism of algebraic spaces, which is the shape in which the properties of a
 groupoid in algebraic spaces are given. -/
-theorem holdsOnEveryEtaleChart_schemeSpaceMap_iff {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_schemeSpaceMap_iff {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {X Y : Over S} (hX : C.Contains X.left)
     (hY : C.Contains Y.left) (f : X ⟶ Y) :
     HoldsOnEveryEtaleChart C S hS P (siteSchemeSpaceMap C hS hX hY f).hom ↔ P f.left := by
@@ -132,7 +134,7 @@ is étale local on the source and the target by **Stacks 04R3**; the forward dir
 `AlgebraicGeometry.Space.isUnramified_yoneda_map`. -/
 theorem isUnramified_yoneda_map_iff {U V : BigFppfOver C S hS} (k : U ⟶ V) :
     IsUnramified C S hS (yoneda.map k) ↔
-      _root_.AlgebraicGeometry.Unramified ((BigFppfOver.toScheme C S hS).map k) :=
+      Unramified ((BigFppfOver.toScheme C S hS).map k) :=
   holdsOnEveryEtaleChart_yoneda_map_iff C S hS unramified_isEtaleLocalOnSourceAndTarget k
 
 /-- A morphism of schemes over `S` between two schemes which the site contains is unramified
@@ -140,7 +142,7 @@ exactly when the morphism of algebraic spaces it represents is. -/
 theorem isUnramified_schemeSpaceMap_iff {X Y : Over S} (hX : C.Contains X.left)
     (hY : C.Contains Y.left) (f : X ⟶ Y) :
     IsUnramified C S hS (siteSchemeSpaceMap C hS hX hY f).hom ↔
-      _root_.AlgebraicGeometry.Unramified f.left :=
+      Unramified f.left :=
   holdsOnEveryEtaleChart_schemeSpaceMap_iff C hS unramified_isEtaleLocalOnSourceAndTarget hX hY f
 
 /-- A morphism of schemes over `S` between two schemes which the site contains is locally of
@@ -289,10 +291,11 @@ def representingSchemeIsoOfIso (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) [F.Is
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable]
 
@@ -329,7 +332,7 @@ private theorem property_of_comp_eq_iso_comp
 
 /-- **A property étale local on the source and the target transfers from the source of the
 groupoid to the source map of the de-realization.** -/
-theorem holdsOnEveryEtaleChart_derealization_source {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_derealization_source {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (h : Space.HoldsOnEveryEtaleChart C S hS P G.source.hom) :
     P (derealization G).source.left := by
@@ -346,7 +349,7 @@ theorem holdsOnEveryEtaleChart_derealization_source {P : MorphismProperty Scheme
 
 /-- **A property étale local on the source and the target transfers from the target of the
 groupoid to the target map of the de-realization.** -/
-theorem holdsOnEveryEtaleChart_derealization_target {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_derealization_target {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (h : Space.HoldsOnEveryEtaleChart C S hS P G.target.hom) :
     P (derealization G).target.left := by
@@ -365,7 +368,7 @@ theorem holdsOnEveryEtaleChart_derealization_target {P : MorphismProperty Scheme
 the groupoid is.** -/
 theorem locallyOfFiniteType_derealization_source
     (h : Space.IsLocallyOfFiniteType C S hS G.source.hom) :
-    LocallyOfFiniteType (derealization G).source.left :=
+    AlgebraicGeometry.LocallyOfFiniteType (derealization G).source.left :=
   holdsOnEveryEtaleChart_derealization_source G
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget h
 
@@ -373,7 +376,7 @@ theorem locallyOfFiniteType_derealization_source
 the groupoid is.** -/
 theorem locallyOfFiniteType_derealization_target
     (h : Space.IsLocallyOfFiniteType C S hS G.target.hom) :
-    LocallyOfFiniteType (derealization G).target.left :=
+    AlgebraicGeometry.LocallyOfFiniteType (derealization G).target.left :=
   holdsOnEveryEtaleChart_derealization_target G
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget h
 
@@ -417,7 +420,7 @@ theorem siteSchemeSpaceMap_prodLift_derealization :
 
 /-- **A property étale local on the source and the target transfers from the pre-relation of the
 groupoid to the pre-relation of the de-realization.** -/
-theorem holdsOnEveryEtaleChart_prodLift_derealization {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_prodLift_derealization {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (h : Space.HoldsOnEveryEtaleChart C S hS P (prod.lift G.target.hom G.source.hom)) :
     P (prod.lift (derealization G).target (derealization G).source).left := by
@@ -448,7 +451,7 @@ theorem unramified_prodLift_derealization
 pre-relation of the groupoid is.** -/
 theorem locallyOfFiniteType_prodLift_derealization
     (h : Space.IsLocallyOfFiniteType C S hS (prod.lift G.target.hom G.source.hom)) :
-    LocallyOfFiniteType (prod.lift (derealization G).target (derealization G).source).left :=
+    AlgebraicGeometry.LocallyOfFiniteType (prod.lift (derealization G).target (derealization G).source).left :=
   holdsOnEveryEtaleChart_prodLift_derealization G
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget h
 
@@ -456,7 +459,7 @@ theorem locallyOfFiniteType_prodLift_derealization
 of the groupoid is.** -/
 theorem locallyQuasiFinite_prodLift_derealization
     (h : Space.IsLocallyQuasiFinite C S hS (prod.lift G.target.hom G.source.hom)) :
-    LocallyQuasiFinite (prod.lift (derealization G).target (derealization G).source).left :=
+    AlgebraicGeometry.LocallyQuasiFinite (prod.lift (derealization G).target (derealization G).source).left :=
   (holdsOnEveryEtaleChart_prodLift_derealization G
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget h).2
 
@@ -469,7 +472,7 @@ does not go through
 comparison absorbed is the same one. -/
 theorem isSeparated_prodLift_derealization
     (h : Space.IsSeparated C S hS (prod.lift G.target.hom G.source.hom)) :
-    IsSeparated (prod.lift (derealization G).target (derealization G).source).left := by
+    AlgebraicGeometry.IsSeparated (prod.lift (derealization G).target (derealization G).source).left := by
   let : MorphismProperty.RespectsIso (@Space.IsSeparated C S hS) :=
     Space.isSeparated_respectsIso C S hS
   refine (Space.isSeparated_schemeSpaceMap_iff C hS
@@ -503,15 +506,15 @@ Local quasi-finiteness of the source over a field-valued object space is the rea
 **Stacks 06FF** delivers; from it the arrow scheme is locally quasi-finite over the spectrum of
 a field, hence zero-dimensional. -/
 theorem isLocallyArtinian_derealization_arrows (k : Type u) [Field k]
-    (iso : (derealization G).objects.left ≅ Spec (.of k))
+    (iso : (derealization G).objects.left ≅ AlgebraicGeometry.Spec (.of k))
     (h : Space.IsLocallyQuasiFinite C S hS G.source.hom) :
-    IsLocallyArtinian (derealization G).arrows.left := by
-  have : LocallyQuasiFinite (derealization G).source.left :=
+    AlgebraicGeometry.IsLocallyArtinian (derealization G).arrows.left := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (derealization G).source.left :=
     (holdsOnEveryEtaleChart_derealization_source G
       locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget h).2
-  have : IsLocallyArtinian (derealization G).objects.left :=
-    IsLocallyArtinian.of_isImmersion iso.hom
-  exact IsLocallyArtinian.of_locallyQuasiFinite (derealization G).source.left
+  have : AlgebraicGeometry.IsLocallyArtinian (derealization G).objects.left :=
+    AlgebraicGeometry.IsLocallyArtinian.of_isImmersion iso.hom
+  exact AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite (derealization G).source.left
 
 /-- **The arrow scheme of the de-realization is zero-dimensional** as soon as the arrow space of
 the groupoid has dimension at most zero, the source of the groupoid is locally of finite type,
@@ -532,18 +535,18 @@ theorem isLocallyArtinian_derealization_arrows_of_dimension_le_zero
     (hsrc : Space.IsLocallyOfFiniteType C S hS G.source.hom)
     (hdim : Space.dimension C S hS G.arrows.obj G.arrows.property ≤ 0)
     (k : Type u) [Field k]
-    (iso : (derealization G).objects.left ≅ Spec (.of k)) :
-    IsLocallyArtinian (derealization G).arrows.left := by
+    (iso : (derealization G).objects.left ≅ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.IsLocallyArtinian (derealization G).arrows.left := by
   let : MorphismProperty.RespectsIso
       (fun ⦃F F' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ F') =>
         Space.HoldsOnEveryEtaleChart C S hS
-          (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) f) :=
+          (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f) :=
     Space.holdsOnEveryEtaleChart_respectsIso_presheaf C S hS _
   let : MorphismProperty.RespectsIso
       (fun ⦃F F' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ F') =>
         Space.HoldsOnEveryEtaleChart C S hS
-          ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-            (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) f) :=
+          ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+            (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f) :=
     Space.holdsOnEveryEtaleChart_respectsIso_presheaf C S hS _
   have hlft : Space.IsLocallyOfFiniteType C S hS (G.source.hom ≫ e.hom) :=
     MorphismProperty.RespectsIso.postcomp _ e.hom _ hsrc
@@ -554,8 +557,8 @@ theorem isLocallyArtinian_derealization_arrows_of_dimension_le_zero
     ((MorphismProperty.cancel_right_of_respectsIso
       (fun ⦃F F' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ F') =>
         Space.HoldsOnEveryEtaleChart C S hS
-          ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-            (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) f)
+          ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+            (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f)
       G.source.hom e.hom).1 hqf)
 
 /-- **Every morphism out of the arrow space of a groupoid in algebraic spaces whose de-realized
@@ -569,13 +572,14 @@ on the object space, on the base, or on `j`: a zero-dimensional arrow scheme is 
 of spectra of Artinian local rings, over which `j` is separated componentwise. -/
 theorem isSeparated_of_isLocallyArtinian_derealization_arrows
     {H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : G.arrows.obj ⟶ H)
-    (h : IsLocallyArtinian (derealization G).arrows.left) :
+    (h : AlgebraicGeometry.IsLocallyArtinian (derealization G).arrows.left) :
     Space.IsSeparated C S hS f :=
   Space.isSeparated_of_discreteTopology_yoneda_iso C S hS
     (Space.schemeSiteObject C hS (Space.contains_representingScheme C hS G.arrows.obj))
     (Space.representingSchemeIso C hS G.arrows.obj)
-    (@IsLocallyArtinian.discreteTopology _ h) f
+    (@AlgebraicGeometry.IsLocallyArtinian.discreteTopology _ h) f
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

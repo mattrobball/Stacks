@@ -37,15 +37,17 @@ property cannot be produced by refining `R ×_X R` after the fact.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {R : AlgebraicSpaces B S hS} (W : I → AlgebraicSpaces B S hS)
   (w : ∀ i, W i ⟶ R)
 
@@ -120,3 +122,4 @@ theorem exists_isFpqcCovering_legTriple (hw : IsFpqcCovering B S hS fun i => (w 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

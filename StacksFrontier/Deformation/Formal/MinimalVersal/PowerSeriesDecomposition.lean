@@ -69,9 +69,10 @@ is injective.
 * [Stacks Project, Tag 06SG](https://stacks.math.columbia.edu/tag/06SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing PowerSeries
+open _root_.CategoryTheory _root_.IsLocalRing _root_.PowerSeries
 
 namespace Deformation
 
@@ -572,3 +573,4 @@ end
 end Deformation
 
 end
+end Stacks

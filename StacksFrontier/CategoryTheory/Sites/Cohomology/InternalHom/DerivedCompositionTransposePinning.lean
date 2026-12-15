@@ -41,9 +41,10 @@ The site-level map of derived tensor products is `AlgebraicGeometry.RingedSite.d
 * [Stacks Project, Tag 0FPC](https://stacks.math.columbia.edu/tag/0FPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -105,3 +106,4 @@ theorem strictlyPerfectHomComparison_composition_doubleContraction
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

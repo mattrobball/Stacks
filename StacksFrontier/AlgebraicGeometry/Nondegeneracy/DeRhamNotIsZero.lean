@@ -32,15 +32,17 @@ This file supplies the bottom of that chain at `p = 0`, where `Ω^0_{X/S} ≅ �
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteOrderDifferentialOperatorCategory
 
-variable {X S : Scheme.{u}} {a : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
 
 /-- Any two local sections of a zero object of the category of finite-order differential
 operators are equal. -/
@@ -70,8 +72,9 @@ theorem not_isZero_of_not_isZero_module {F : FiniteOrderDifferentialOperatorCate
 end FiniteOrderDifferentialOperatorCategory
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (a : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
 
 /-- **`Ω^0_{X/S}` is not a zero `𝒪_X`-module when `X` is nonempty.**  The degree-zero piece of
 the exterior algebra is `𝒪_X`, by `relativeDifferentialFormsZeroIso`, and the structure sheaf of
@@ -100,3 +103,4 @@ theorem not_isZero_deRhamDiffOpComplex_X_zero [Nonempty X] :
 end Scheme.Hom
 
 end AlgebraicGeometry
+end Stacks

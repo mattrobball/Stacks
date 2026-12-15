@@ -15,9 +15,11 @@ group (Stacks 0BU2).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 namespace FiniteGaloisIntermediateField
+open scoped _root_.FiniteGaloisIntermediateField
 
 universe u v
 
@@ -68,7 +70,7 @@ theorem isDirected_isColimit_galoisGroup_isLimit [IsGalois k K] :
     have : ReflectsColimitsOfShape (FiniteGaloisIntermediateField k K) (forget (AlgCat.{v} k)) :=
       reflectsColimitsOfShape_of_reflectsIsomorphisms
     refine isColimitOfReflects (forget (AlgCat.{v} k)) (Types.FilteredColimit.isColimitOf _ _
-      (fun (x : K) ↦ ⟨adjoin k {x}, ⟨x, subset_adjoin k {x} rfl⟩, rfl⟩) ?_)
+      (fun (x : K) ↦ ⟨_root_.FiniteGaloisIntermediateField.adjoin k {x}, ⟨x, _root_.FiniteGaloisIntermediateField.subset_adjoin k {x} rfl⟩, rfl⟩) ?_)
     rintro L₁ L₂ ⟨x, hx⟩ ⟨y, hy⟩ (h : x = y)
     exact ⟨L₁ ⊔ L₂, homOfLE le_sup_left, homOfLE le_sup_right, Subtype.ext h⟩
   · let : Algebra L₂.unop L₁.unop := RingHom.toAlgebra (Subsemiring.inclusion <| leOfHom f.unop)
@@ -76,3 +78,4 @@ theorem isDirected_isColimit_galoisGroup_isLimit [IsGalois k K] :
     exact AlgEquiv.restrictNormalHom_surjective (F := k) (K₁ := L₂.unop) L₁.unop
 
 end FiniteGaloisIntermediateField
+end Stacks

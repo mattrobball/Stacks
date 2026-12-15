@@ -102,8 +102,8 @@ noncomputable def overMkIdIsoOpensTop (X : Scheme.{u}) :
 /-- **The monad `a_*a^*` of the identity morphism is the identity functor**, by `pullbackId` and
 `pushforwardId`. -/
 noncomputable def idMonadIso (X : Scheme.{u}) :
-    pullback (𝟙 X) ⋙ pushforward (𝟙 X) ≅ 𝟭 X.Modules :=
-  Functor.isoWhiskerRight (pullbackId X) (pushforward (𝟙 X)) ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X) ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X) ≅ 𝟭 X.Modules :=
+  Functor.isoWhiskerRight (pullbackId X) (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)) ≪≫
     Functor.leftUnitor _ ≪≫ pushforwardId X
 
 /-- **The monad `ι_{⊤,*}ι_⊤^*` of the inclusion of the top open is the identity functor.**  The
@@ -112,7 +112,7 @@ so it carries `overMkIdIsoOpensTop` to an isomorphism between the monad of `ι_�
 the identity, and the latter is the identity functor. -/
 noncomputable def topMonadIso (X : Scheme.{u}) :
     𝟭 X.Modules ≅
-      pullback (Scheme.Opens.ι (⊤ : X.Opens)) ⋙ pushforward (Scheme.Opens.ι (⊤ : X.Opens)) :=
+      AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Opens.ι (⊤ : X.Opens)) ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Opens.ι (⊤ : X.Opens)) :=
   ((relativeMonad X).mapIso (overMkIdIsoOpensTop X).op ≪≫ idMonadIso X).symm
 
 /-- **The identification `f_*M ≅ (ι_⊤ ≫ f)_* ι_⊤^* M`**, natural in the `𝒪_X`-module `M`:  the
@@ -122,24 +122,24 @@ terminal object of `Over (⊤ : Opens X)`.
 This is the comparison the Čech situation does not need:  there the terminal object of the
 indexing category is `Over.mk (𝟙 X)` and the corresponding map is the identity. -/
 noncomputable def topCoefficientIso (f : X ⟶ S) :
-    pushforward f ≅ pushforwardPresheafAll f ⋙
+    AlgebraicGeometry.Scheme.Modules.pushforward f ≅ pushforwardPresheafAll f ⋙
       (evaluation (Over (⊤ : Opens X))ᵒᵖ S.Modules).obj (op (Over.mk (𝟙 (⊤ : Opens X)))) :=
-  (Functor.leftUnitor (pushforward f)).symm ≪≫
-    Functor.isoWhiskerRight (topMonadIso X) (pushforward f)
+  (Functor.leftUnitor (AlgebraicGeometry.Scheme.Modules.pushforward f)).symm ≪≫
+    Functor.isoWhiskerRight (topMonadIso X) (AlgebraicGeometry.Scheme.Modules.pushforward f)
 
 /-- The value of the coefficient presheaf at the terminal object of `Over (⊤ : Opens X)`, as a
 functor of the module, is `ι_⊤^*` followed by the direct image along `ι_⊤ ≫ f`. -/
 theorem pushforwardPresheafAll_comp_evaluation_top (f : X ⟶ S) :
     pushforwardPresheafAll f ⋙
         (evaluation (Over (⊤ : Opens X))ᵒᵖ S.Modules).obj (op (Over.mk (𝟙 (⊤ : Opens X)))) =
-      pullback (Scheme.Opens.ι (⊤ : X.Opens)) ⋙
-        pushforward (Scheme.Opens.ι (⊤ : X.Opens) ≫ f) :=
+      AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Opens.ι (⊤ : X.Opens)) ⋙
+        AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Opens.ι (⊤ : X.Opens) ≫ f) :=
   rfl
 
 /-- The components of `topCoefficientIso`:  the direct image along `f` of the unit of the monad of
 `ι_⊤`. -/
 theorem topCoefficientIso_hom_app (f : X ⟶ S) (M : X.Modules) :
-    (topCoefficientIso f).hom.app M = (pushforward f).map ((topMonadIso X).hom.app M) :=
+    (topCoefficientIso f).hom.app M = (AlgebraicGeometry.Scheme.Modules.pushforward f).map ((topMonadIso X).hom.app M) :=
   Category.id_comp _
 
 /-! ### The augmentation -/
@@ -176,7 +176,7 @@ augmentation `terminalAugNatTrans` of a Čech-style complex of formal coproducts
 object, and the identification of the extension by zero of a complex concentrated in degree zero
 with the complex concentrated in degree zero over the integers. -/
 noncomputable def hypercoveringAugAll :
-    pushforward f ⋙ HomologicalComplex.single S.Modules (ComplexShape.up ℤ) 0 ⟶
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ HomologicalComplex.single S.Modules (ComplexShape.up ℤ) 0 ⟶
       hypercoveringPushforwardComplexAll f K :=
   Functor.whiskerRight (topCoefficientIso f).hom
       (HomologicalComplex.single S.Modules (ComplexShape.up ℤ) 0) ≫
@@ -190,7 +190,7 @@ noncomputable def hypercoveringAugAll :
 /-- **The naturality of the augmentation**, in the form the hypothesis `hε` of
 `StacksDraft.DerivedSectionsComparison` is stated in. -/
 theorem hypercoveringAugAll_naturality {M N : X.Modules} (φ : M ⟶ N) :
-    (HomologicalComplex.single S.Modules (ComplexShape.up ℤ) 0).map ((pushforward f).map φ) ≫
+    (HomologicalComplex.single S.Modules (ComplexShape.up ℤ) 0).map ((AlgebraicGeometry.Scheme.Modules.pushforward f).map φ) ≫
         (hypercoveringAugAll f K).app N =
       (hypercoveringAugAll f K).app M ≫ (hypercoveringPushforwardComplexAll f K).map φ :=
   (hypercoveringAugAll f K).naturality φ

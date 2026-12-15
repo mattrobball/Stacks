@@ -40,13 +40,15 @@ size-bounded small étale sites of `B` along `AlgebraicGeometry.SmallEtale.sheaf
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -61,7 +63,7 @@ carried along `AlgebraicGeometry.SmallEtale.sheafEquiv`, which identifies the st
 (`AlgebraicGeometry.SmallEtale.rightDerivedSheafEquivPushforwardBaseChangeIso`). -/
 @[sga "4½ Arcata 4.6.1" "special case"]
 public theorem isZero_rightDerived_etalePushforward_of_support_range (f : X ⟶ Y) (h : Y ⟶ Z)
-    [IsProper (B.inclusion.map h)] [LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
     (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B Y.obj Y.property) G)
     (hsupp : ∀ p : GeometricPoint Y.obj, p.hom default ∉ Set.range (B.inclusion.map f) →
@@ -70,14 +72,14 @@ public theorem isZero_rightDerived_etalePushforward_of_support_range (f : X ⟶ 
     IsZero (((etalePushforward.{u, u + 1} B h).rightDerived q).obj G) := by
   let EY := SmallEtale.sheafEquiv B Y.obj Y.property AddCommGrpCat.{u + 1}
   let EZ := SmallEtale.sheafEquiv B Z.obj Z.property AddCommGrpCat.{u + 1}
-  have : LocallyQuasiFinite (B.inclusion.map f ≫ B.inclusion.map h) := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f ≫ B.inclusion.map h) := by
     rw [← Functor.map_comp]; infer_instance
   have hmain := Stacks.EtaleCohomology.isZero_rightDerived_etaleAbelianDirectImage_of_support_range
     (B.inclusion.map f) (B.inclusion.map h) (EY.functor.obj G)
     (torsionSheafProperty_sheafEquiv_functor_obj B Y G hG)
     (fun p hp ↦ IsZero.of_iso (hsupp p hp)
-      (((GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
-        (Scheme.pointSmallEtale p.hom)).app (EY.functor.obj G).obj) ≪≫
+      (((CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
+        (AlgebraicGeometry.Scheme.pointSmallEtale p.hom)).app (EY.functor.obj G).obj) ≪≫
         smallEtaleStalkAb_sheafEquiv_obj_iso B Y p G)) q hq
   have h₁ : IsZero (EZ.functor.obj (((etalePushforward.{u, u + 1} B h).rightDerived q).obj
       (EY.inverse.obj (EY.functor.obj G)))) :=
@@ -92,12 +94,12 @@ public theorem isZero_rightDerived_etalePushforward_of_support_range (f : X ⟶ 
 a geometric point `ȳ` is the direct sum of the stalks of `F` over the geometric fibre of `f` at
 `ȳ`, which is empty when `ȳ` does not lie over `f(X)`. -/
 public theorem isZero_etaleStalk_fShriekFunctor_of_not_mem_range (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (s : GeometricPoint Y.obj) (hs : s.hom default ∉ Set.range (B.inclusion.map f)) :
     IsZero (etaleStalk B Y.obj Y.property s ((fShriekFunctor.{u, u} B f).obj F).obj) := by
   have : IsEmpty (GeometricFiberPoint B f s) :=
-    ⟨fun x ↦ hs ⟨x.val default, by rw [← Scheme.Hom.comp_apply, x.property]⟩⟩
+    ⟨fun x ↦ hs ⟨x.val default, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, x.property]⟩⟩
   have : Subsingleton (fiberStalks.{u, u + 1} B f s F) :=
     ⟨fun a b ↦ DFinsupp.ext fun x ↦ isEmptyElim x⟩
   exact (AddCommGrpCat.isZero_of_subsingleton _).of_iso (fShriekStalkIso.{u, u} B f s F)
@@ -111,8 +113,8 @@ vanish away from `f(X)`, so this is
 vanishing used in the proofs of [Stacks, Tag 0F7G] and [Stacks, Tag 0F7B]. -/
 @[sga "4½ Arcata 4.6.1" "special case"]
 public theorem isZero_rightDerived_etalePushforward_fShriekFunctor (f : X ⟶ Y) (h : Y ⟶ Z)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsProper (B.inclusion.map h)] [LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X.obj X.property) F)
     (q : ℕ) (hq : 0 < q) :
@@ -125,3 +127,4 @@ public theorem isZero_rightDerived_etalePushforward_fShriekFunctor (f : X ⟶ Y)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

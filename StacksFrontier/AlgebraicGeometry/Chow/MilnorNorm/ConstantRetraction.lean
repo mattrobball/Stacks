@@ -78,38 +78,38 @@ section Symbols
 variable {k₁ k₂ : Type u} [Field k₁] [Field k₂]
 
 /-- The symbol of a unit is natural in the field. -/
-theorem milnorKRingMap_milnorKSymbol (φ : k₁ →+* k₂) (u : k₁ˣ) :
-    milnorKRingMap φ (milnorKSymbol k₁ u) = milnorKSymbol k₂ (Units.map (φ : k₁ →* k₂) u) := by
-  rw [milnorKSymbol_eq_mk', milnorKRingMap_mk', milnorKTensorMap_ι, milnorKUnitsMap_ofMul,
-    milnorKSymbol_eq_mk']
+theorem _root_.Stacks.milnorKRingMap_milnorKSymbol (φ : k₁ →+* k₂) (u : k₁ˣ) :
+    Stacks.milnorKRingMap φ (Stacks.milnorKSymbol k₁ u) = Stacks.milnorKSymbol k₂ (Units.map (φ : k₁ →* k₂) u) := by
+  rw [Stacks.milnorKSymbol_eq_mk', Stacks.milnorKRingMap_mk', Stacks.milnorKTensorMap_ι, Stacks.milnorKUnitsMap_ofMul,
+    Stacks.milnorKSymbol_eq_mk']
 
 /-- A symbol product is natural in the field. -/
-theorem milnorKRingMap_milnorKSymbolProd (φ : k₁ →+* k₂) (l : List k₁ˣ) :
-    milnorKRingMap φ (milnorKSymbolProd k₁ l) =
-      milnorKSymbolProd k₂ (l.map (Units.map (φ : k₁ →* k₂))) := by
+theorem _root_.Stacks.milnorKRingMap_milnorKSymbolProd (φ : k₁ →+* k₂) (l : List k₁ˣ) :
+    Stacks.milnorKRingMap φ (Stacks.milnorKSymbolProd k₁ l) =
+      Stacks.milnorKSymbolProd k₂ (l.map (Units.map (φ : k₁ →* k₂))) := by
   induction l with
-  | nil => simpa only [milnorKSymbolProd_nil, List.map_nil] using map_one (milnorKRingMap φ)
+  | nil => simpa only [Stacks.milnorKSymbolProd_nil, List.map_nil] using map_one (Stacks.milnorKRingMap φ)
   | cons u l ih =>
-      rw [milnorKSymbolProd_cons, map_mul, milnorKRingMap_milnorKSymbol, ih, List.map_cons,
-        milnorKSymbolProd_cons]
+      rw [Stacks.milnorKSymbolProd_cons, map_mul, Stacks.milnorKRingMap_milnorKSymbol, ih, List.map_cons,
+        Stacks.milnorKSymbolProd_cons]
 
 end Symbols
 
 /-! ### Multiplication by a degree-one symbol -/
 
 /-- Multiplication by the symbol `{u}`, as a map `K^M_n(k) ⟶ K^M_{n+1}(k)`. -/
-def milnorKMulSymbol (k : Type u) [Field k] (n : ℕ) (u : kˣ) :
-    MilnorKTheory k n →+ MilnorKTheory k (n + 1) where
-  toFun β := ⟨(β : MilnorKRing k) * milnorKSymbol k u,
-    SetLike.mul_mem_graded β.property (milnorKSymbol_mem_milnorKGrading u)⟩
+def _root_.Stacks.milnorKMulSymbol (k : Type u) [Field k] (n : ℕ) (u : kˣ) :
+    Stacks.MilnorKTheory k n →+ Stacks.MilnorKTheory k (n + 1) where
+  toFun β := ⟨(β : Stacks.MilnorKRing k) * Stacks.milnorKSymbol k u,
+    SetLike.mul_mem_graded β.property (Stacks.milnorKSymbol_mem_milnorKGrading u)⟩
   map_zero' := Subtype.ext (zero_mul _)
   map_add' _ _ := Subtype.ext (add_mul _ _ _)
 
 /-- `milnorKMulSymbol k n u β` is the product `β * {u}` in the Milnor K-ring. -/
 @[simp]
-theorem coe_milnorKMulSymbol {k : Type u} [Field k] (n : ℕ) (u : kˣ)
-    (β : MilnorKTheory k n) :
-    (milnorKMulSymbol k n u β : MilnorKRing k) = (β : MilnorKRing k) * milnorKSymbol k u :=
+theorem _root_.Stacks.coe_milnorKMulSymbol {k : Type u} [Field k] (n : ℕ) (u : kˣ)
+    (β : Stacks.MilnorKTheory k n) :
+    (Stacks.milnorKMulSymbol k n u β : Stacks.MilnorKRing k) = (β : Stacks.MilnorKRing k) * Stacks.milnorKSymbol k u :=
   rfl
 
 namespace Stacks.Chow

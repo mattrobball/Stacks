@@ -57,7 +57,9 @@ morphisms whose source and target are already known to be affine.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -85,11 +87,11 @@ public abbrev IsStandardSmooth {X S : AlgebraicGeometry.Scheme.{u}}
 /-- Standard smoothness of affine morphisms is invariant under isomorphism in the arrow
 category. -/
 public lemma isStandardSmooth_iff_of_arrow_iso
-    {X S X' S' : Scheme.{u}} [IsAffine X] [IsAffine S] [IsAffine X'] [IsAffine S']
+    {X S X' S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S']
     (f : X ⟶ S) (g : X' ⟶ S') (e : Arrow.mk f ≅ Arrow.mk g) :
     IsStandardSmooth f ↔ IsStandardSmooth g := by
   rw [IsStandardSmooth, IsStandardSmooth, Arrow.iso_w' e,
-    Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   let _ : IsIso e.hom.right := inferInstance
   let _ : IsIso e.inv.left := inferInstance
   let _ : IsIso e.hom.right.appTop := by change IsIso (e.hom.right.app ⊤); infer_instance
@@ -101,21 +103,22 @@ public lemma isStandardSmooth_iff_of_arrow_iso
 /-- The spectrum of a ring map is standard smooth exactly when the ring map is standard smooth. -/
 @[simp]
 public lemma isStandardSmooth_specMap_iff {R A : CommRingCat.{u}} (g : R ⟶ A) :
-    IsStandardSmooth (Spec.map g) ↔ g.hom.IsStandardSmooth := by
+    IsStandardSmooth (AlgebraicGeometry.Spec.map g) ↔ g.hom.IsStandardSmooth := by
   simpa [IsStandardSmooth] using
     (RingHom.isStandardSmooth_respectsIso.arrow_mk_iso_iff
-      (arrowIsoΓSpecOfIsAffine g)).symm
+      (AlgebraicGeometry.arrowIsoΓSpecOfIsAffine g)).symm
 
 /-- A morphism of affine schemes is standard smooth exactly when it is isomorphic, as an arrow,
 to the spectrum of a standard smooth ring map. -/
-public lemma isStandardSmooth_iff_exists_iso_specMap {X S : Scheme.{u}}
-    [IsAffine X] [IsAffine S] (f : X ⟶ S) :
+public lemma isStandardSmooth_iff_exists_iso_specMap {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) :
     IsStandardSmooth f ↔
       ∃ (R A : CommRingCat.{u}) (g : R ⟶ A),
-        g.hom.IsStandardSmooth ∧ Nonempty (Arrow.mk f ≅ Arrow.mk (Spec.map g)) := by
-  refine ⟨fun hf => ⟨_, _, _, hf, ⟨arrowIsoSpecΓOfIsAffine f⟩⟩, ?_⟩
+        g.hom.IsStandardSmooth ∧ Nonempty (Arrow.mk f ≅ Arrow.mk (AlgebraicGeometry.Spec.map g)) := by
+  refine ⟨fun hf => ⟨_, _, _, hf, ⟨AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f⟩⟩, ?_⟩
   rintro ⟨R, A, g, hg, ⟨e⟩⟩
-  exact (isStandardSmooth_iff_of_arrow_iso f (Spec.map g) e).2
+  exact (isStandardSmooth_iff_of_arrow_iso f (AlgebraicGeometry.Spec.map g) e).2
     ((isStandardSmooth_specMap_iff g).2 hg)
 
 end AlgebraicGeometry
+end Stacks

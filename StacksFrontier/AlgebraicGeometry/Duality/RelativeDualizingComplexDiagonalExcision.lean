@@ -32,13 +32,15 @@ of `F` exactly when its restriction to `V` does.
 * `AlgebraicGeometry.Scheme.Modules.bijective_restrict_of_stalk_isZero`: excision.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
@@ -63,6 +65,7 @@ theorem rightAdjoint_map_bijective_of_isIso_counit {X : D} [IsIso (adj.counit.ap
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D]
@@ -75,7 +78,7 @@ theorem mapDerivedCategory_counit_app_Q (Y : CochainComplex D ℤ) :
     (CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app (DerivedCategory.Q.obj Y) =
       F.mapDerivedCategory.map (G.mapDerivedCategoryFactors.hom.app Y) ≫
         F.mapDerivedCategoryFactors.hom.app ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj Y) ≫
-          DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app Y) := by
+          DerivedCategory.Q.map (((mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app Y) := by
   simp only [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
   rfl
 
@@ -85,7 +88,7 @@ theorem isIso_mapDerivedCategory_counit_app_single (M : D) [IsIso (adj.counit.ap
     IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app
       ((DerivedCategory.singleFunctor D 0).obj M)) := by
   let K := (HomologicalComplex.single D (ComplexShape.up ℤ) 0).obj M
-  have hK : IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app K) := by
+  have hK : IsIso (((mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app K) := by
     refine @HomologicalComplex.Hom.isIso_of_components _ _ _ _ _ _ _ _ fun n => ?_
     change IsIso (adj.counit.app (K.X n))
     by_cases hn : n = 0
@@ -141,14 +144,14 @@ end Dualizing.IsPostcompGenerator
 
 section Excision
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 /-- A functor bijective on `Hom(X', Y)` is bijective on `Hom(X, Y)` for `X ≅ X'`. -/
-theorem _root_.CategoryTheory.Functor.bijective_map_of_iso_left {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.bijective_map_of_iso_left {C D : Type*} [Category* C]
     [Category* D] (G : D ⥤ C) {X X' Y : D} (e : X ≅ X')
     (h : Function.Bijective (fun ζ : X' ⟶ Y => G.map ζ)) :
     Function.Bijective (fun ζ : X ⟶ Y => G.map ζ) := by
@@ -163,7 +166,7 @@ theorem _root_.CategoryTheory.Functor.bijective_map_of_iso_left {C D : Type*} [C
     ((isIso_iff_coyoneda_map_bijective e.inv).1 inferInstance Y)
 
 /-- Bijectivity on a morphism group transfers along a natural isomorphism of functors. -/
-theorem _root_.CategoryTheory.Functor.bijective_map_of_natIso {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.bijective_map_of_natIso {C D : Type*} [Category* C]
     [Category* D] {G H : D ⥤ C} (α : G ≅ H) {X Y : D}
     (h : Function.Bijective (fun ζ : X ⟶ Y => G.map ζ)) :
     Function.Bijective (fun ζ : X ⟶ Y => H.map ζ) := by
@@ -176,7 +179,7 @@ theorem _root_.CategoryTheory.Functor.bijective_map_of_natIso {C D : Type*} [Cat
 
 /-- **Excision on a scheme.** Let `V ⊆ Z` be open and `M` a module on `Z` whose stalks vanish
 off `V`. Restriction to `V` is bijective on morphisms of `D(𝒪_Z)` out of `M` in degree zero. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.bijective_restrict_of_stalk_isZero
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.bijective_restrict_of_stalk_isZero
     {Z : Scheme.{u}} (V : Z.Opens) (M : Z.Modules)
     (hM : ∀ x : Z, x ∉ V → IsZero (TopCat.Presheaf.stalk (X := Z.toRingedSpace.carrier)
       M.val.presheaf x))
@@ -184,21 +187,21 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.bijective_restrict_of_stalk_isZe
     Function.Bijective (fun ζ : (DerivedCategory.singleFunctor Z.Modules 0).obj M ⟶ L =>
       (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map ζ) := by
   have := Stacks.Duality.ClosedImmersionRestriction.isIso_jShriekAdjunction_counit_app V M hM
-  have h := (Stacks.Duality.ClosedImmersionRestriction.jShriekAdjunction
-    V).isIso_mapDerivedCategory_counit_app_single M
-  exact @Adjunction.rightAdjoint_map_bijective_of_isIso_counit _ _ _ _ _ _
+  have h := (CategoryTheory.Adjunction.isIso_mapDerivedCategory_counit_app_single (Stacks.Duality.ClosedImmersionRestriction.jShriekAdjunction
+    V) M)
+  exact @CategoryTheory.Adjunction.rightAdjoint_map_bijective_of_isIso_counit _ _ _ _ _ _
     (Stacks.Duality.ClosedImmersionRestriction.derivedJShriekAdjunction V) _ h L
 
 /-- A composite of a functor bijective on `Hom(X, Y)` and a fully faithful one is bijective on
 `Hom(X, Y)`. -/
-theorem _root_.CategoryTheory.Functor.bijective_map_comp {C D E : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.bijective_map_comp {C D E : Type*} [Category* C]
     [Category* D] [Category* E] (G₁ : D ⥤ C) (G₂ : C ⥤ E) (hG₂ : G₂.FullyFaithful) {X Y : D}
     (h : Function.Bijective (fun ζ : X ⟶ Y => G₁.map ζ)) :
     Function.Bijective (fun ζ : X ⟶ Y => (G₁ ⋙ G₂).map ζ) :=
   hG₂.map_bijective _ _ |>.comp h
 
 /-- The isomorphism of ringed spaces underlying an isomorphism of schemes. -/
-def _root_.AlgebraicGeometry.Scheme.toRingedSpaceIso {X Y : Scheme.{u}} (e : X ≅ Y) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.toRingedSpaceIso {X Y : Scheme.{u}} (e : X ≅ Y) :
     X.toRingedSpace ≅ Y.toRingedSpace where
   hom := e.hom.toLRSHom.toShHom
   inv := e.inv.toLRSHom.toShHom
@@ -211,32 +214,32 @@ def _root_.AlgebraicGeometry.Scheme.toRingedSpaceIso {X Y : Scheme.{u}} (e : X �
 
 /-- Derived pullback along an open immersion `j` is restriction to its image followed by derived
 pullback along the isomorphism onto the image. -/
-noncomputable def _root_.AlgebraicGeometry.Scheme.Hom.derivedPullbackOpensRangeIso
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedPullbackOpensRangeIso
     {Y Z : Scheme.{u}} (j : Y ⟶ Z) [IsOpenImmersion j] :
     (Scheme.Modules.restrictFunctor j.opensRange.ι).mapDerivedCategory ⋙
-        derivedPullback (Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
+        derivedPullback (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
       derivedPullback j.toLRSHom.toShHom := by
-  have h : (Scheme.toRingedSpaceIso j.isoOpensRange).hom ≫ j.opensRange.ι.toLRSHom.toShHom =
+  have h : (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom ≫ j.opensRange.ι.toLRSHom.toShHom =
       j.toLRSHom.toShHom := by
     change j.isoOpensRange.hom.toLRSHom.toShHom ≫ j.opensRange.ι.toLRSHom.toShHom = _
     rw [← LocallyRingedSpace.comp_toShHom, ← Scheme.Hom.comp_toLRSHom,
       Scheme.Hom.isoOpensRange_hom_ι]
   let e₁ : (Scheme.Modules.restrictFunctor j.opensRange.ι).mapDerivedCategory ⋙
-        derivedPullback (Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
+        derivedPullback (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
       derivedPullback j.opensRange.ι.toLRSHom.toShHom ⋙
-        derivedPullback (Scheme.toRingedSpaceIso j.isoOpensRange).hom :=
-    Functor.isoWhiskerRight (Scheme.Modules.derivedRestrictIsoDerivedPullback j.opensRange.ι) _
+        derivedPullback (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom :=
+    Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j.opensRange.ι) _
   let e₂ : derivedPullback j.opensRange.ι.toLRSHom.toShHom ⋙
-        derivedPullback (Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
-      derivedPullback ((Scheme.toRingedSpaceIso j.isoOpensRange).hom ≫
+        derivedPullback (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
+      derivedPullback ((AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom ≫
         j.opensRange.ι.toLRSHom.toShHom) :=
     Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
-      (Scheme.toRingedSpaceIso j.isoOpensRange).hom j.opensRange.ι.toLRSHom.toShHom
+      (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange).hom j.opensRange.ι.toLRSHom.toShHom
   exact e₁ ≪≫ e₂ ≪≫ eqToIso (by rw [h])
 
 /-- `Δ_*𝒪_X` is a module in degree zero. -/
-noncomputable def _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjectSingleIso
-    {X S : Scheme.{u}} {f : X ⟶ S} (D : Scheme.Hom.DiagonalOpen f) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjectSingleIso
+    {X S : Scheme.{u}} {f : X ⟶ S} (D : AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) :
     D.diagonalObject ≅ (DerivedCategory.singleFunctor D.W.Modules 0).obj
       ((RingedSpaceModuleAdjunction.modulePushforward D.diagQuotient.i).obj
         (SheafOfModules.unit X.ringCatSheaf)) :=
@@ -246,8 +249,8 @@ noncomputable def _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjec
 
 /-- The stalks of `Δ_*𝒪_X` vanish off the image of an open immersion through which the diagonal
 factors. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isZero_stalk_diagonalModule
-    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isZero_stalk_diagonalModule
+    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
     [IsOpenImmersion j] (hj : D₁.diag ≫ j = D₂.diag) (x : D₂.W) (hx : x ∉ j.opensRange) :
     IsZero (TopCat.Presheaf.stalk (X := D₂.W.toRingedSpace.carrier)
       ((RingedSpaceModuleAdjunction.modulePushforward D₂.diagQuotient.i).obj
@@ -259,31 +262,31 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isZero_stalk_diagonalMo
     rw [← hj]
     exact ⟨D₁.diag.base z, rfl⟩
   exact @AddCommGrpCat.isZero_of_subsingleton _
-    (subsingleton_stalk_pushforward_of_notMemRange' D₂.diag
+    (AlgebraicGeometry.subsingleton_stalk_pushforward_of_notMemRange' D₂.diag
       (SheafOfModules.unit X.ringCatSheaf) x hr)
 
 /-- **Excision for the diagonal.** Let `D₁`, `D₂` be diagonal opens of `f` and `j : W₁ ⟶ W₂` an
 open immersion with `Δ₂ = Δ₁ ≫ j`. Derived pullback along `j` is bijective on morphisms of
 `D(𝒪_{W₂})` out of `Δ₂_*𝒪_X`: such a morphism is determined by, and can be prescribed on, the
 open `W₁` containing the support of `Δ₂_*𝒪_X`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.bijective_derivedPullback_diagonalObject
-    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.bijective_derivedPullback_diagonalObject
+    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
     [IsOpenImmersion j] (hj : D₁.diag ≫ j = D₂.diag) (L : DerivedCategory D₂.W.Modules) :
     Function.Bijective (fun ζ : D₂.diagonalObject ⟶ L =>
       (derivedPullback j.toLRSHom.toShHom).map ζ) := by
-  have h₁ := Scheme.Modules.bijective_restrict_of_stalk_isZero j.opensRange _
+  have h₁ := AlgebraicGeometry.Scheme.Modules.bijective_restrict_of_stalk_isZero j.opensRange _
     (D₁.isZero_stalk_diagonalModule D₂ j hj) L
-  have h₂ := Functor.bijective_map_of_iso_left _ D₂.diagonalObjectSingleIso h₁
-  have h₃ := Functor.bijective_map_comp _ _
+  have h₂ := CategoryTheory.Functor.bijective_map_of_iso_left _ D₂.diagonalObjectSingleIso h₁
+  have h₃ := CategoryTheory.Functor.bijective_map_comp _ _
     (Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackEquivalence
-      (Scheme.toRingedSpaceIso j.isoOpensRange)).fullyFaithfulFunctor h₂
-  exact Functor.bijective_map_of_natIso j.derivedPullbackOpensRangeIso h₃
+      (AlgebraicGeometry.Scheme.toRingedSpaceIso j.isoOpensRange)).fullyFaithfulFunctor h₂
+  exact CategoryTheory.Functor.bijective_map_of_natIso (AlgebraicGeometry.Scheme.Hom.derivedPullbackOpensRangeIso j) h₃
 
 /-- **Generators and excision for the diagonal.** With `j : W₁ ⟶ W₂` as in
 `bijective_derivedPullback_diagonalObject`, a morphism out of `Δ₂_*𝒪_X` is a generator exactly
 when its derived pullback along `j` is. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isPostcompGenerator_derivedPullback_iff
-    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isPostcompGenerator_derivedPullback_iff
+    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
     [IsOpenImmersion j] (hj : D₁.diag ≫ j = D₂.diag) {L : DerivedCategory D₂.W.Modules}
     (ζ : D₂.diagonalObject ⟶ L) :
     Dualizing.IsPostcompGenerator ((derivedPullback j.toLRSHom.toShHom).map ζ) ↔
@@ -294,8 +297,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isPostcompGenerator_der
 
 /-- Every morphism out of `Δ₁_*𝒪_X` on `W₁` is, up to the identifications `θ₁`, `θ₂`, the derived
 pullback of a morphism out of `Δ₂_*𝒪_X` on `W₂`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_derivedPullback_eq
-    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_derivedPullback_eq
+    {X S : Scheme.{u}} {f : X ⟶ S} (D₁ D₂ : AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) (j : D₁.W ⟶ D₂.W)
     [IsOpenImmersion j] (hj : D₁.diag ≫ j = D₂.diag) {L : DerivedCategory D₂.W.Modules}
     {L₁ : DerivedCategory D₁.W.Modules}
     (θ₁ : (derivedPullback j.toLRSHom.toShHom).obj D₂.diagonalObject ≅ D₁.diagonalObject)
@@ -307,3 +310,4 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_derivedPullback_
 end Excision
 
 end
+end Stacks

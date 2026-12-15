@@ -42,15 +42,17 @@ statement is the one in the `∀ U` form.
 * [Stacks Project, Tag 08B6](https://stacks.math.columbia.edu/tag/08B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (P Q : ℕ → Modules.{u, m} B S hS F hF) (trP : ∀ n, P (n + 1) ⟶ P n)
     (trQ : ∀ n, Q (n + 1) ⟶ Q n) (β : ∀ n : ℕ, P n ⟶ Q n)
@@ -101,7 +103,7 @@ private theorem eq_of_map_ofArrows_eq {I : Type (u + 1)} {Z : I → SmallEtale B
 /-- **Injectivity on the inverse limits of the sections over the affine charts gives injectivity
 over every chart.** -/
 theorem injective_adicSectionsMapAt_of_isAffine
-    (hinj : ∀ W : SmallEtale B S hS F, IsAffine (chartScheme W) →
+    (hinj : ∀ W : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme W) →
       Function.Injective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ (op W)))
     (U : SmallEtale B S hS F) :
     Function.Injective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ (op U)) := by
@@ -120,7 +122,7 @@ theorem injective_adicSectionsMapAt_of_isAffine
 /-- **Bijectivity on the inverse limits of the sections over the affine charts gives surjectivity
 over every chart.** -/
 theorem surjective_adicSectionsMapAt_of_isAffine
-    (hbij : ∀ W : SmallEtale B S hS F, IsAffine (chartScheme W) →
+    (hbij : ∀ W : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme W) →
       Function.Bijective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ (op W)))
     (U : SmallEtale B S hS F) :
     Function.Surjective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ (op U)) := by
@@ -172,7 +174,7 @@ theorem surjective_adicSectionsMapAt_of_isAffine
 /-- **Bijectivity on the inverse limits of the sections over the affine charts gives bijectivity
 over every chart.** -/
 theorem bijective_adicSectionsMapAt_of_isAffine
-    (hbij : ∀ W : SmallEtale B S hS F, IsAffine (chartScheme W) →
+    (hbij : ∀ W : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme W) →
       Function.Bijective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ (op W)))
     (U : ((smallEtaleRingedSite B S hS F hF).C)ᵒᵖ) :
     Function.Bijective (adicSectionsMapAt B S hS F hF P Q trP trQ β hβ U) := by
@@ -184,3 +186,4 @@ theorem bijective_adicSectionsMapAt_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

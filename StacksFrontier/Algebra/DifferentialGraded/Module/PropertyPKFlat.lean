@@ -58,9 +58,10 @@ needed is `DifferentialGradedModule.propertyPFiltration_induction`, which stays 
 * [Stacks Project, Tag 06XZ](https://stacks.math.columbia.edu/tag/06XZ), K-flatness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -126,3 +127,4 @@ theorem kFlat_toCochainComplex_of_propertyPFiltration
 end DifferentialGradedModule
 
 end
+end Stacks

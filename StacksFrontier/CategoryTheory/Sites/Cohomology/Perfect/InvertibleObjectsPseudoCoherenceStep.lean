@@ -49,6 +49,7 @@ Stacks 08FW. The conclusion is local, Stacks 08FU (3).
 * [Stacks Project, Tag 08FW](https://stacks.math.columbia.edu/tag/08FW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
@@ -58,12 +59,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open CategoryTheory.Pretriangulated Opposite Stacks.SheafOfModules.DerivedMonoidal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Pretriangulated Opposite Stacks.SheafOfModules.DerivedMonoidal
 
 universe u w
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -74,20 +76,20 @@ and onto in degree `m`, the long exact sequence of cohomology kills `Hⁱ(T.obj�
 because `H^{i+1}(T.mor₁)` is injective. -/
 theorem isZero_homology_obj₃_of_triangle (T : Triangle (DerivedCategory A))
     (hT : T ∈ distTriang (DerivedCategory A)) (m : ℤ)
-    (hiso : ∀ i, m < i → IsIso ((homologyFunctor A i).map T.mor₁))
-    (hepi : Epi ((homologyFunctor A m).map T.mor₁)) (i : ℤ) (hi : m ≤ i) :
-    IsZero ((homologyFunctor A i).obj T.obj₃) := by
-  have hepi' : Epi ((homologyFunctor A i).map T.mor₁) := by
+    (hiso : ∀ i, m < i → IsIso ((_root_.DerivedCategory.homologyFunctor A i).map T.mor₁))
+    (hepi : Epi ((_root_.DerivedCategory.homologyFunctor A m).map T.mor₁)) (i : ℤ) (hi : m ≤ i) :
+    IsZero ((_root_.DerivedCategory.homologyFunctor A i).obj T.obj₃) := by
+  have hepi' : Epi ((_root_.DerivedCategory.homologyFunctor A i).map T.mor₁) := by
     rcases eq_or_lt_of_le hi with rfl | h
     · exact hepi
     · have := hiso i h
       infer_instance
-  have hmono : Mono ((homologyFunctor A (i + 1)).map T.mor₁) := by
+  have hmono : Mono ((_root_.DerivedCategory.homologyFunctor A (i + 1)).map T.mor₁) := by
     have := hiso (i + 1) (by omega)
     infer_instance
-  exact (HomologySequence.exact₃ T hT i (i + 1)).isZero_X₂
-    ((HomologySequence.epi_homologyMap_mor₁_iff T hT i).1 hepi')
-    ((HomologySequence.mono_homologyMap_mor₁_iff T hT i (i + 1)).1 hmono)
+  exact (_root_.DerivedCategory.HomologySequence.exact₃ T hT i (i + 1)).isZero_X₂
+    ((_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff T hT i).1 hepi')
+    ((_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff T hT i (i + 1)).1 hmono)
 
 end DerivedCategory
 
@@ -120,7 +122,7 @@ theorem exists_kFlat_splice (M : Stacks.SheafOfModules.DerivedMonoidal.DerivedMo
     (hepi : Epi ((DerivedCategory.homologyFunctor _ m).map α)) :
     ∃ (Mc : Complexes X.O) (ι : E ⟶ Mc), (∀ i, m ≤ i → IsIso (ι.f i)) ∧ KFlat X.O Mc ∧
       (∃ b : ℤ, ∀ i, b < i → IsZero (Mc.X i)) ∧ Nonempty (DerivedCategory.Q.obj Mc ≅ M) := by
-  obtain ⟨L, β, g, hT⟩ := distinguished_cocone_triangle α
+  obtain ⟨L, β, g, hT⟩ := Pretriangulated.distinguished_cocone_triangle α
   have hL : L.IsLE (m - 1) := by
     rw [DerivedCategory.isLE_iff]
     exact fun i hi => DerivedCategory.isZero_homology_obj₃_of_triangle _ hT m hiso hepi i
@@ -249,7 +251,7 @@ theorem isPseudoCoherentFrom_slice_step (W : X.C) (m : ℤ) (Mc Nc : Complexes X
     (op (Over.mk (𝟙 W)))) (hab.symm.trans (sliceCocycleOf_sliceCocycleHom W _ t ht).symm))
   obtain ⟨r⟩ := nonempty_retract_restrictMod_of_tensorIsoUnit W Mc Nc hMk hNk γ t ht hβ _
     (sliceGenSubcomplexι (L := restrictMod Mc W) tdeg a e') _ hs
-  obtain ⟨Z, eZ, -⟩ := Pretriangulated.exists_iso_biprod_of_retraction r.i r.r r.retract
+  obtain ⟨Z, eZ, -⟩ := CategoryTheory.Pretriangulated.exists_iso_biprod_of_retraction r.i r.r r.retract
   exact isPseudoCoherentFrom_left_of_biprod_general (X.over W) _ Z (m - 1)
     (isPseudoCoherentFrom_of_iso (X.over W) (m - 1) hK' eZ.symm)
 
@@ -271,7 +273,7 @@ theorem isPseudoCoherentFrom_sub_one_of_approximation
     Stacks.SheafOfModules.KFlatResolution.exists_kFlatResolution X.O
       (DerivedCategory.Q.objPreimage N)
   have : IsIso (DerivedCategory.Q.map pN) :=
-    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := Mod X.O) pN).2 hpN
+    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := SheafOfModules.DerivedMonoidal.Mod X.O) pN).2 hpN
   let eN : DerivedCategory.Q.obj Nc ≅ N :=
     asIso (DerivedCategory.Q.map pN) ≪≫ DerivedCategory.Q.objObjPreimageIso N
   let cmp := (symmetricMonoidalDerived X.O).comparison Mc Nc hMk hNk
@@ -311,3 +313,4 @@ theorem isPseudoCoherentFrom_sub_one_of_approximation
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

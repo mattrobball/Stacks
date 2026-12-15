@@ -29,9 +29,10 @@ All in the namespace `AlgebraicGeometry.Space.CoherentSituation`:
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -39,10 +40,11 @@ attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
 
 /-- The comparison `topos pullback ⟶ modulePullback` along `X_h` is the identity. -/
@@ -141,3 +143,4 @@ theorem ThickeningLift.reduction_pullback (g : T'₂ ⟶ T') (hg : h₂ ≫ g = 
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

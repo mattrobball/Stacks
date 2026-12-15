@@ -157,21 +157,23 @@ The `HasExt` hypothesis is carried rather than discharged because the universe i
 * [Stacks Project, Tag 0BA0](https://stacks.math.columbia.edu/tag/0BA0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 /-- The Kummer sequence `μ_n ⟶ 𝐆_m ⟶ 𝐆_m` on the small étale site of a scheme `X` of a big
 étale site. -/
-abbrev kummerSmallEtale (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (n : ℕ) :
+abbrev kummerSmallEtale (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (n : ℕ) :
     ShortComplex (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u}) :=
   kummerSequence (SmallEtale.topology B X hX) (SmallEtale.toScheme B X hX)
     (unitsPresheaf_isSheaf_smallEtale B X hX) n
@@ -188,7 +190,7 @@ are therefore stated here, before any properness hypothesis, so that the affine 
 [Stacks, Tag 03RR] can use them; see
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Curves.RootsOfUnityAffineCurve`. -/
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 /-- A natural number invertible in a field is nonzero. -/
@@ -200,7 +202,7 @@ include f in
 /-- A natural number invertible in the base field is an invertible global function. -/
 theorem isUnit_natCast_globalSections (hn : IsUnit (n : k)) :
     IsUnit ((n : ℕ) : Γ(X, ⊤)) := by
-  simpa only [map_natCast] using hn.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  simpa only [map_natCast] using hn.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
 include f in
 /-- The Kummer sequence is short exact on the small étale site of a `k`-scheme when `n` is
@@ -261,7 +263,7 @@ end KScheme
 
 section ProperVariety
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsProperVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 include f in
@@ -272,7 +274,7 @@ theorem exists_units_pow_eq_of_isAlgClosed (hn0 : n ≠ 0) (s : Γ(X, ⊤)ˣ) :
   obtain ⟨c, hc⟩ := forall_units_mem_range_of_isAlgClosed k f s
   obtain ⟨d, hd⟩ := IsAlgClosed.exists_pow_nat_eq (c : k) (Nat.pos_of_ne_zero hn0)
   have hd0 : d ≠ 0 := ne_zero_pow hn0 (hd ▸ c.ne_zero)
-  refine ⟨Units.map (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom
+  refine ⟨Units.map (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom
     (Units.mk0 d hd0), ?_⟩
   rw [← hc, ← map_pow]
   exact congrArg _ (Units.ext (by simpa using hd.symm))
@@ -307,7 +309,7 @@ end ProperVariety
 
 section Curve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsCurve k f] [IsProjectiveVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 include f in
@@ -392,7 +394,7 @@ def sheafHAddEquivOfIso {C : Type*} [Category C] (J : GrothendieckTopology C)
 /-- `μ_n` on the small étale site, in the spelling the degree-zero comparison of Tag 03RR is
 stated in; the first term of `AlgebraicGeometry.kummerSmallEtale` by definition. -/
 @[sga "4 IX 3.0", sga "4½ Arcata 2.2.4"]
-abbrev smallEtaleRootsOfUnitySheaf (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+abbrev smallEtaleRootsOfUnitySheaf (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (n : ℕ) : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u} :=
   rootsOfUnitySheaf (SmallEtale.topology B X hX) (SmallEtale.toScheme B X hX)
     (unitsPresheaf_isSheaf_smallEtale B X hX) n
@@ -402,7 +404,7 @@ abbrev smallEtaleRootsOfUnitySheaf (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX :
 characterisation by the inclusion `μ_n ⟶ 𝐆_m`. -/
 def etaleH0RootsOfUnityAddEquiv :
     Sheaf.H (smallEtaleRootsOfUnitySheaf B X hX n) 0 ≃+
-      Additive ↥(_root_.rootsOfUnity n (Scheme.Γ.obj (Opposite.op X))) where
+      Additive ↥(_root_.rootsOfUnity n (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X))) where
   toEquiv := etaleH0EquivRootsOfUnitySections B X hX n
   map_add' x y := by
     apply Subtype.ext
@@ -416,7 +418,7 @@ def etaleH0RootsOfUnityAddEquiv :
 include f in
 omit [IsAlgClosed k] [IsCurve k f] in
 /-- The global functions of a curve over a field form a domain, the curve being integral. -/
-theorem isDomain_globalSections : IsDomain (Scheme.Γ.obj (Opposite.op X)) :=
+theorem isDomain_globalSections : IsDomain (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) :=
   inferInstanceAs (IsDomain Γ(X, ⊤))
 
 include f in
@@ -427,16 +429,16 @@ scheme over an algebraically closed field are the constants, and `k` has `n` of 
 theorem etaleH0RootsOfUnity_card (hn : IsUnit (n : k)) :
     Nat.card (Sheaf.H (smallEtaleRootsOfUnitySheaf B X hX n) 0) = n := by
   calc
-    _ = Nat.card (Additive ↥(_root_.rootsOfUnity n (Scheme.Γ.obj (Opposite.op X)))) :=
+    _ = Nat.card (Additive ↥(_root_.rootsOfUnity n (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)))) :=
       Nat.card_congr (etaleH0RootsOfUnityAddEquiv X B hX n).toEquiv
-    _ = Nat.card ↥(_root_.rootsOfUnity n (Scheme.Γ.obj (Opposite.op X))) :=
+    _ = Nat.card ↥(_root_.rootsOfUnity n (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X))) :=
       Nat.card_congr Additive.toMul
-    _ = Nat.card ↥(_root_.rootsOfUnity n (Scheme.Γ.obj (Opposite.op (Spec (.of k))))) :=
+    _ = Nat.card ↥(_root_.rootsOfUnity n (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (AlgebraicGeometry.Spec (.of k))))) :=
       (Nat.card_eq_of_bijective ((rootsOfUnitySections n).map f.op)
         (rootsOfUnitySections_bijective_of_isIntegral k f n
           (Nat.pos_of_ne_zero (ne_zero_of_isUnit_natCast k n hn)))).symm
     _ = Nat.card ↥(_root_.rootsOfUnity n k) :=
-      Nat.card_congr ((Scheme.ΓSpecIso
+      Nat.card_congr ((AlgebraicGeometry.Scheme.ΓSpecIso
         (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.restrictRootsOfUnity n).toEquiv
     _ = n := by
       have : NeZero n := ⟨ne_zero_of_isUnit_natCast k n hn⟩
@@ -448,12 +450,12 @@ omit [IsCurve k f] in
 /-- **`H⁰_ét(X, 𝐙/n𝐙) ≅ 𝐙/n𝐙`**, the `q = 0` clause of the noncanonical list of Stacks Tag
 03RQ: the constant sheaf is `μ_n`, whose degree-zero cohomology is the cyclic group `μ_n(k)` of
 order `n`. -/
-theorem nonempty_etaleH0ConstantZModAddEquiv [Smooth f] (hn : IsUnit (n : k)) :
+theorem nonempty_etaleH0ConstantZModAddEquiv [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k)) :
     Nonempty (Sheaf.H
       ((constantSheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u}).obj
         (AddCommGrpCat.of (ULift.{u} (ZMod n)))) 0 ≃+ ZMod n) := by
   have : NeZero n := ⟨ne_zero_of_isUnit_natCast k n hn⟩
-  have : IsDomain (Scheme.Γ.obj (Opposite.op X)) := isDomain_globalSections k X f
+  have : IsDomain (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) := isDomain_globalSections k X f
   have : IsAddCyclic (Sheaf.H (smallEtaleRootsOfUnitySheaf B X hX n) 0) :=
     (etaleH0RootsOfUnityAddEquiv X B hX n).symm.isAddCyclic.mp inferInstance
   have hc : Nat.card (Sheaf.H (smallEtaleRootsOfUnitySheaf B X hX n) 0) =
@@ -467,7 +469,7 @@ theorem nonempty_etaleH0ConstantZModAddEquiv [Smooth f] (hn : IsUnit (n : k)) :
 include f in
 /-- **`H¹_ét(X, 𝐙/n𝐙) ≅ Pic⁰(X)[n]`**, the `q = 1` clause of the noncanonical list of Stacks
 Tag 03RQ: the constant sheaf is `μ_n`, whose first cohomology is `Pic⁰(X)[n]`. -/
-theorem nonempty_etaleH1ConstantZModAddEquiv [Smooth f] (hn : IsUnit (n : k)) :
+theorem nonempty_etaleH1ConstantZModAddEquiv [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k)) :
     Nonempty (Sheaf.H
       ((constantSheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u}).obj
         (AddCommGrpCat.of (ULift.{u} (ZMod n)))) 1 ≃+
@@ -496,7 +498,7 @@ isomorphism of sheaves itself depends on a choice of isomorphism `𝐙/n𝐙 ≅
 
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve [Smooth f] (hn : IsUnit (n : k)) :
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k)) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
         (etaleH1RootsOfUnityToCurvePicardDegreeZeroTorsion k X f B hX n hn) ∧
@@ -517,3 +519,4 @@ end Curve
 end AlgebraicGeometry
 
 end
+end Stacks

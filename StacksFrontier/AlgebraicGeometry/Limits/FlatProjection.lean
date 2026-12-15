@@ -53,6 +53,7 @@ transporting along the equivalence with a small model, which is again cofiltered
 * [Stacks Project, Tag 05UU](https://stacks.math.columbia.edu/tag/05UU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -60,6 +61,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe w v u a
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Filtered colimits of flat algebras -/
 
@@ -168,15 +170,15 @@ theorem flat_of_isColimit {A : Type u} [CommRing A]
 
 /-! ### Algebras of functions on the inverse images of an open subscheme -/
 
-attribute [local simp] Scheme.Hom.resLE_comp_resLE
+attribute [local simp] AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE
 
 section Opens
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- The structure morphism from the inverse image of `U ⊆ D i` at a later stage to `U`. -/
 def opensToBase (i : I) (U : (D.obj i).Opens) (j : Over i) :
-    (opensDiagram D i U).obj j ⟶ U.toScheme :=
+    (AlgebraicGeometry.opensDiagram D i U).obj j ⟶ U.toScheme :=
   (D.map j.hom).resLE U (D.map j.hom ⁻¹ᵁ U) le_rfl
 
 /-- The filtered system of `Γ(U)`-algebras of functions on the inverse images of an open
@@ -184,51 +186,51 @@ subscheme `U ⊆ D i` at the later stages. -/
 def opensAlgebraDiagram (i : I) (U : (D.obj i).Opens) :
     (Over i)ᵒᵖ ⥤ CommAlgCat.{u} (Γ(U.toScheme, ⊤)) where
   obj j :=
-    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj j.unop, ⊤)) :=
+    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj j.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U j.unop).appTop.hom
-    CommAlgCat.of (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj j.unop, ⊤))
+    CommAlgCat.of (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj j.unop, ⊤))
   map := fun {j k} f ↦ by
-    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj j.unop, ⊤)) :=
+    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj j.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U j.unop).appTop.hom
-    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj k.unop, ⊤)) :=
+    letI : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj k.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U k.unop).appTop.hom
     refine CommAlgCat.ofHom
-      { __ := ((opensDiagram D i U).map f.unop).appTop.hom
+      { __ := ((AlgebraicGeometry.opensDiagram D i U).map f.unop).appTop.hom
         commutes' := ?_ }
     intro r
-    have hρ : (opensDiagram D i U).map f.unop ≫ opensToBase D i U j.unop =
+    have hρ : (AlgebraicGeometry.opensDiagram D i U).map f.unop ≫ opensToBase D i U j.unop =
         opensToBase D i U k.unop := by
-      simp [opensDiagram, opensToBase, Scheme.Hom.resLE_comp_resLE, ← D.map_comp]
+      simp [AlgebraicGeometry.opensDiagram, opensToBase, AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE, ← D.map_comp]
     have hh := congrArg (fun φ => φ r)
-      (congrArg (fun g : Scheme.Hom _ _ => g.appTop.hom) hρ)
-    change ((opensDiagram D i U).map f.unop).appTop.hom
+      (congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.appTop.hom) hρ)
+    change ((AlgebraicGeometry.opensDiagram D i U).map f.unop).appTop.hom
         ((opensToBase D i U j.unop).appTop.hom r) =
       (opensToBase D i U k.unop).appTop.hom r at hh
     simpa [RingHom.algebraMap_toAlgebra'] using hh
   map_id j := by
-    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj j.unop, ⊤)) :=
+    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj j.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U j.unop).appTop.hom
     ext x
-    change ((opensDiagram D i U).map (𝟙 j.unop)).appTop.hom x = x
-    rw [(opensDiagram D i U).map_id]
+    change ((AlgebraicGeometry.opensDiagram D i U).map (𝟙 j.unop)).appTop.hom x = x
+    rw [(AlgebraicGeometry.opensDiagram D i U).map_id]
     simp
   map_comp {j k l} f g := by
-    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj j.unop, ⊤)) :=
+    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj j.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U j.unop).appTop.hom
-    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((opensDiagram D i U).obj l.unop, ⊤)) :=
+    let : Algebra (↑Γ(U.toScheme, ⊤)) (↑Γ((AlgebraicGeometry.opensDiagram D i U).obj l.unop, ⊤)) :=
       RingHom.toAlgebra (opensToBase D i U l.unop).appTop.hom
     ext x
-    change ((opensDiagram D i U).map (g.unop ≫ f.unop)).appTop.hom x =
-      ((opensDiagram D i U).map g.unop).appTop.hom
-        (((opensDiagram D i U).map f.unop).appTop.hom x)
-    rw [(opensDiagram D i U).map_comp, Scheme.Hom.comp_appTop]
+    change ((AlgebraicGeometry.opensDiagram D i U).map (g.unop ≫ f.unop)).appTop.hom x =
+      ((AlgebraicGeometry.opensDiagram D i U).map g.unop).appTop.hom
+        (((AlgebraicGeometry.opensDiagram D i U).map f.unop).appTop.hom x)
+    rw [(AlgebraicGeometry.opensDiagram D i U).map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 /-- Forgetting the algebra structure of `AlgebraicGeometry.opensAlgebraDiagram` returns the
 diagram of rings of functions on the inverse images of `U`. -/
 def opensAlgebraDiagramForgetIso (i : I) (U : (D.obj i).Opens) :
     opensAlgebraDiagram D i U ⋙ forget₂ (CommAlgCat.{u} (Γ(U.toScheme, ⊤))) CommRingCat.{u} ≅
-      (opensDiagram D i U).op ⋙ Scheme.Γ :=
+      (AlgebraicGeometry.opensDiagram D i U).op ⋙ AlgebraicGeometry.Scheme.Γ :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (by intro j k f; ext x; rfl)
 
 end Opens
@@ -305,79 +307,79 @@ def isColimit_forgetToCommRing {A : Type u} [CommRing A]
 /-! ### Flatness of the projection -/
 
 /-- A morphism of affine schemes whose map on global sections is flat is flat. -/
-private theorem flat_of_appTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) (hf : f.appTop.hom.Flat) : Flat f := by
-  let : MorphismProperty.RespectsIso @Flat := by
-    rw [HasRingHomProperty.eq_affineLocally (P := @Flat)]
-    exact affineLocally_respectsIso RingHom.Flat RingHom.Flat.propertyIsLocal.respectsIso
-  exact (MorphismProperty.arrow_mk_iso_iff @Flat (arrowIsoSpecΓOfIsAffine f)).mpr
-    ((HasRingHomProperty.Spec_iff (P := @Flat)).mpr hf)
+private theorem flat_of_appTop_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) (hf : f.appTop.hom.Flat) : AlgebraicGeometry.Flat f := by
+  let : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat := by
+    rw [AlgebraicGeometry.HasRingHomProperty.eq_affineLocally (P := @AlgebraicGeometry.Flat)]
+    exact AlgebraicGeometry.affineLocally_respectsIso RingHom.Flat RingHom.Flat.propertyIsLocal.respectsIso
+  exact (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.Flat (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f)).mpr
+    ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr hf)
 
 section Flat
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- The ring of functions on the inverse image of an affine open `U ⊆ D i` in the limit is the
 filtered colimit of the rings of functions on the inverse images of `U` at the later stages, as
 `Γ(U)`-algebras. -/
 private def isColimit_opensAlgebraDiagram (hc : IsLimit c) (i : I) (U : (D.obj i).Opens)
-    (hAffine : ∀ j : Over i, IsAffine ((opensDiagram D i U).obj j)) :
+    (hAffine : ∀ j : Over i, AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i U).obj j)) :
     IsColimit (Stacks.CommAlgCat.commAlgCoconeOfRingCocone
       (c := (Cocone.precompose (opensAlgebraDiagramForgetIso D i U).hom).obj
-        (Scheme.Γ.mapCocone (opensCone D c i U).op))
+        (AlgebraicGeometry.Scheme.Γ.mapCocone (AlgebraicGeometry.opensCone D c i U).op))
       (Opposite.op (Over.mk (𝟙 i)))) := by
-  let : ∀ j : (Over i)ᵒᵖ, IsAffine (Opposite.unop ((opensDiagram D i U).op.obj j)) :=
+  let : ∀ j : (Over i)ᵒᵖ, AlgebraicGeometry.IsAffine (Opposite.unop ((AlgebraicGeometry.opensDiagram D i U).op.obj j)) :=
     fun j => hAffine j.unop
-  let : PreservesColimit (opensDiagram D i U).op Scheme.Γ :=
-    AlgebraicGeometry.preservesColimit_Γ (D := (opensDiagram D i U).op)
+  let : PreservesColimit (AlgebraicGeometry.opensDiagram D i U).op AlgebraicGeometry.Scheme.Γ :=
+    AlgebraicGeometry.preservesColimit_Γ (D := (AlgebraicGeometry.opensDiagram D i U).op)
   exact isColimit_commAlgCoconeOfRingCocone (A := Γ(U.toScheme, ⊤))
     ((IsColimit.precomposeHomEquiv (opensAlgebraDiagramForgetIso D i U) _).invFun
-      (isColimitOfPreserves Scheme.Γ (isLimitOpensCone D c hc i U).op))
+      (isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (AlgebraicGeometry.isLimitOpensCone D c hc i U).op))
     (Opposite.op (Over.mk (𝟙 i)))
 
 /-- **Flatness of the projection from a cofiltered limit.** If the transition morphisms of a
 cofiltered diagram of schemes are affine and flat, then every projection from a limit of the
 diagram to a stage of it is flat. -/
 theorem flat_π_app (hc : IsLimit c)
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f))
-    (hFlat : ∀ {i j : I} (f : i ⟶ j), Flat (D.map f)) (i : I) :
-    Flat (c.π.app i) := by
-  let : ∀ {j k : I} (f : j ⟶ k), IsAffineHom (D.map f) := hAffine
-  let : ∀ {j k : I} (f : j ⟶ k), Flat (D.map f) := hFlat
-  let : IsZariskiLocalAtTarget @Flat := HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Flat)
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f))
+    (hFlat : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.Flat (D.map f)) (i : I) :
+    AlgebraicGeometry.Flat (c.π.app i) := by
+  let : ∀ {j k : I} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map f) := hAffine
+  let : ∀ {j k : I} (f : j ⟶ k), AlgebraicGeometry.Flat (D.map f) := hFlat
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.Flat := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Flat)
   let affineCover := (D.obj i).affineCover
-  rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @Flat)
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := @AlgebraicGeometry.Flat)
     ((D.obj i).openCoverOfIsOpenCover (fun k => (affineCover.f k).opensRange)
       affineCover.isOpenCover_opensRange)]
   intro k
-  let : IsOpenImmersion (affineCover.f k) := affineCover.map_prop k
-  let : IsAffine (affineCover.X k) := Scheme.isAffine_affineCover (D.obj i) k
+  let : AlgebraicGeometry.IsOpenImmersion (affineCover.f k) := affineCover.map_prop k
+  let : AlgebraicGeometry.IsAffine (affineCover.X k) := AlgebraicGeometry.Scheme.isAffine_affineCover (D.obj i) k
   let U : (D.obj i).Opens := (affineCover.f k).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange (affineCover.f k)
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange (affineCover.f k)
   let W : c.pt.Opens := c.π.app i ⁻¹ᵁ U
-  have hW : IsAffineOpen W := by
-    let : IsAffineHom (c.π.app i) := isAffineHom_π_app D c hc i
+  have hW : AlgebraicGeometry.IsAffineOpen W := by
+    let : AlgebraicGeometry.IsAffineHom (c.π.app i) := AlgebraicGeometry.isAffineHom_π_app D c hc i
     exact hU.preimage (c.π.app i)
-  let : IsAffine W.toScheme := hW
-  let : IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine W.toScheme := hW
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
   let f : W.toScheme ⟶ U.toScheme := (c.π.app i).resLE U W le_rfl
   let F := opensAlgebraDiagram D i U
   let idx : (Over i)ᵒᵖ := Opposite.op (Over.mk (𝟙 i))
-  have hAff : ∀ j : Over i, IsAffine ((opensDiagram D i U).obj j) :=
+  have hAff : ∀ j : Over i, AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i U).obj j) :=
     fun j ↦ (hAffine j.hom).isAffine_preimage U hU
   have hColim := isColimit_opensAlgebraDiagram D c hc i U hAff
   let cRing := (Cocone.precompose (opensAlgebraDiagramForgetIso D i U).hom).obj
-    (Scheme.Γ.mapCocone (opensCone D c i U).op)
+    (AlgebraicGeometry.Scheme.Γ.mapCocone (AlgebraicGeometry.opensCone D c i U).op)
   let cAlg := Stacks.CommAlgCat.commAlgCoconeOfRingCocone (c := cRing) idx
   let : Algebra (Γ(U.toScheme, ⊤)) cAlg.pt := Stacks.CommAlgCat.algebraOfRingCocone cRing idx
   have hF : ∀ j : (Over i)ᵒᵖ, Module.Flat (Γ(U.toScheme, ⊤)) (F.obj j) := by
     intro j
     let g := opensToBase D i U j.unop
-    let : Flat (D.map j.unop.hom) := hFlat j.unop.hom
-    let : Flat g := by
-      change Flat ((D.map j.unop.hom).resLE U _ _)
+    let : AlgebraicGeometry.Flat (D.map j.unop.hom) := hFlat j.unop.hom
+    let : AlgebraicGeometry.Flat g := by
+      change AlgebraicGeometry.Flat ((D.map j.unop.hom).resLE U _ _)
       infer_instance
-    exact RingHom.flat_algebraMap_iff.mp (Scheme.Hom.flat_appTop g)
+    exact RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Scheme.Hom.flat_appTop g)
   let : PreservesFilteredColimitsOfSize.{u, u} (forget CommRingCat.{u}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u, u, u, u} (forget CommRingCat.{u})
   have hAlgFlat : Module.Flat (Γ(U.toScheme, ⊤)) cAlg.pt :=
@@ -386,23 +388,23 @@ theorem flat_π_app (hc : IsLimit c)
   have hRingFlat : (algebraMap (Γ(U.toScheme, ⊤)) cAlg.pt).Flat :=
     RingHom.flat_algebraMap_iff.mpr hAlgFlat
   have hTop : f.appTop.hom.Flat := by
-    have hcomp : (opensCone D c i U).π.app idx.unop ≫ opensToBase D i U idx.unop = f := by
+    have hcomp : (AlgebraicGeometry.opensCone D c i U).π.app idx.unop ≫ opensToBase D i U idx.unop = f := by
       change (c.π.app i).resLE _ W _ ≫ (D.map (𝟙 i)).resLE U _ _ = (c.π.app i).resLE U W _
-      rw [Scheme.Hom.resLE_comp_resLE]
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
       simp only [c.w]
     have hfe : f.appTop.hom =
-        ((opensCone D c i U).π.app idx.unop ≫ opensToBase D i U idx.unop).appTop.hom :=
-      (congrArg (fun g : Scheme.Hom _ _ => g.appTop.hom) hcomp).symm
+        ((AlgebraicGeometry.opensCone D c i U).π.app idx.unop ≫ opensToBase D i U idx.unop).appTop.hom :=
+      (congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.appTop.hom) hcomp).symm
     rw [hfe]
     exact hRingFlat
-  have hFlatRestrict : Flat ((c.π.app i) ∣_ U) := by
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict (f := c.π.app i) (U := U)]
+  have hFlatRestrict : AlgebraicGeometry.Flat ((c.π.app i) ∣_ U) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict (f := c.π.app i) (U := U)]
     exact flat_of_appTop_of_isAffine f hTop
-  let : Flat ((c.π.app i) ∣_ U) := hFlatRestrict
-  have hSnd : Flat (pullback.snd (c.π.app i) U.ι) := by
-    rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  let : AlgebraicGeometry.Flat ((c.π.app i) ∣_ U) := hFlatRestrict
+  have hSnd : AlgebraicGeometry.Flat (pullback.snd (c.π.app i) U.ι) := by
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     infer_instance
-  change Flat (pullback.snd (c.π.app i) U.ι)
+  change AlgebraicGeometry.Flat (pullback.snd (c.π.app i) U.ι)
   exact hSnd
 
 end Flat
@@ -412,13 +414,13 @@ category whose object and morphism universes are unrelated to the universe of th
 statement is transported from a small model of the index category. -/
 theorem flat_π_app_of_essentiallySmall
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f))
-    (hFlat : ∀ {i j : I} (f : i ⟶ j), Flat (D.map f)) (i : I) :
-    Flat (c.π.app i) := by
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f))
+    (hFlat : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.Flat (D.map f)) (i : I) :
+    AlgebraicGeometry.Flat (c.π.app i) := by
   let e := equivSmallModel.{u} I
   have : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
-  have : Flat (c.π.app (e.inverse.obj (e.functor.obj i))) :=
+  have : AlgebraicGeometry.Flat (c.π.app (e.inverse.obj (e.functor.obj i))) :=
     flat_π_app (e.inverse ⋙ D) (c.whisker e.inverse) (hc.whiskerEquivalence e.symm)
       (fun f ↦ hAffine (e.inverse.map f)) (fun f ↦ hFlat (e.inverse.map f)) (e.functor.obj i)
   have he : c.π.app (e.inverse.obj (e.functor.obj i)) ≫ D.map (e.unitIso.inv.app i) =
@@ -429,3 +431,4 @@ theorem flat_π_app_of_essentiallySmall
 end AlgebraicGeometry
 
 end
+end Stacks

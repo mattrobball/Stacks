@@ -33,29 +33,31 @@ Noetherian hypothesis on `Z` is needed.
 * [Stacks Project, Tag 0CC1](https://stacks.math.columbia.edu/tag/0CC1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral scheme the comparison map from the local ring at a point to the local ring at
 a generalization of it is injective. -/
 @[ega "I 8.2.1" "more general"]
-theorem stalkSpecializes_injective_of_isIntegral {X : Scheme.{u}} [IsIntegral X] {x y : X}
+theorem stalkSpecializes_injective_of_isIntegral {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {x y : X}
     (h : x ⤳ y) : Function.Injective (X.presheaf.stalkSpecializes h) := by
   rw [show ⇑(X.presheaf.stalkSpecializes h) = ⇑(X.presheaf.stalkSpecializes h).hom from rfl,
     injective_iff_map_eq_zero]
   intro s hs
   obtain ⟨U, hU, a, rfl⟩ := X.presheaf.exists_germ_eq s
   rw [← ConcreteCategory.comp_apply, X.presheaf.germ_stalkSpecializes hU h] at hs
-  simp [germ_injective_of_isIntegral X x _ (hs.trans (map_zero _).symm)]
+  simp [AlgebraicGeometry.germ_injective_of_isIntegral X x _ (hs.trans (map_zero _).symm)]
 
 /-- On a reduced scheme a nonzero element of the local ring at a point stays nonzero in the local
 ring at the generic point of a suitable irreducible component through that point. -/
-theorem exists_genericPoint_stalkSpecializes_ne_zero {Z : Scheme.{u}} [IsReduced Z] (z : Z)
+theorem exists_genericPoint_stalkSpecializes_ne_zero {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Z] (z : Z)
     {b : Z.presheaf.stalk z} (hb : b ≠ 0) :
     ∃ (η : Z) (_ : closure {η} ∈ irreducibleComponents Z) (h : η ⤳ z),
       (Z.presheaf.stalkSpecializes h) b ≠ 0 := by
@@ -108,23 +110,23 @@ theorem exists_genericPoint_stalkSpecializes_ne_zero {Z : Scheme.{u}} [IsReduced
     rfl
   rw [← hcomm, ← hst, map_mul, h0, zero_mul]
 
-variable {A : Type u} [CommRing A] [IsDedekindDomain A] {Z : Scheme.{u}}
+variable {A : Type u} [CommRing A] [IsDedekindDomain A] {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism to the spectrum of a Dedekind domain is flat as soon as, at every point, the
 product of the image of an element of the local ring of the base with an element of the local
 ring upstairs vanishes only when one of the two factors does. -/
-private theorem flat_of_forall_stalkMap_mul_eq_zero (q : Z ⟶ Spec (.of A))
-    (h : ∀ (z : Z) (a : (Spec (.of A)).presheaf.stalk (q z)) (b : Z.presheaf.stalk z),
-      (q.stalkMap z) a * b = 0 → a = 0 ∨ b = 0) : Flat q := by
-  rw [Flat.iff_flat_stalkMap]
+private theorem flat_of_forall_stalkMap_mul_eq_zero (q : Z ⟶ AlgebraicGeometry.Spec (.of A))
+    (h : ∀ (z : Z) (a : (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (q z)) (b : Z.presheaf.stalk z),
+      (q.stalkMap z) a * b = 0 → a = 0 ∨ b = 0) : AlgebraicGeometry.Flat q := by
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro z
   have hp : (q z).asIdeal.IsPrime := (q z).isPrime
   let L := Localization.AtPrime (q z).asIdeal
-  let e : (Spec (.of A)).presheaf.stalk (q z) ≃+* L :=
-    (Spec.stalkIso (.of A) (q z)).commRingCatIsoToRingEquiv
+  let e : (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (q z) ≃+* L :=
+    (AlgebraicGeometry.Spec.stalkIso (.of A) (q z)).commRingCatIsoToRingEquiv
   have : IsDedekindDomain L :=
     IsLocalization.isDedekindDomain A (q z).asIdeal.primeCompl_le_nonZeroDivisors L
-  let φ : (Spec (.of A)).presheaf.stalk (q z) →+* Z.presheaf.stalk z := (q.stalkMap z).hom
+  let φ : (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (q z) →+* Z.presheaf.stalk z := (q.stalkMap z).hom
   let ψ : L →+* Z.presheaf.stalk z := φ.comp e.symm.toRingHom
   let _ : Algebra L (Z.presheaf.stalk z) := ψ.toAlgebra
   have : Module.IsTorsionFree L (Z.presheaf.stalk z) := by
@@ -139,8 +141,8 @@ private theorem flat_of_forall_stalkMap_mul_eq_zero (q : Z ⟶ Spec (.of A))
 
 /-- A morphism from an integral scheme to the spectrum of a Dedekind domain which carries the
 generic point to the generic point is flat. -/
-theorem flat_of_genericPoint_map_eq (q : Z ⟶ Spec (.of A)) [IsIntegral Z]
-    (hη : q (genericPoint Z) = genericPoint (Spec (.of A))) : Flat q := by
+theorem flat_of_genericPoint_map_eq (q : Z ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsIntegral Z]
+    (hη : q (genericPoint Z) = genericPoint (AlgebraicGeometry.Spec (.of A))) : AlgebraicGeometry.Flat q := by
   have hinj : ∀ z : Z, Function.Injective (q.stalkMap z) :=
     ((tfae_isDominant_of_isIntegral q).out 1 6).mp
       (((tfae_isDominant_of_isIntegral q).out 2 1).mp hη)
@@ -149,22 +151,22 @@ theorem flat_of_genericPoint_map_eq (q : Z ⟶ Spec (.of A)) [IsIntegral Z]
 
 /-- A morphism from a reduced scheme to the spectrum of a Dedekind domain which carries the
 generic point of every irreducible component to the generic point is flat. -/
-theorem flat_of_forall_genericPoint_map_eq (q : Z ⟶ Spec (.of A)) [IsReduced Z]
+theorem flat_of_forall_genericPoint_map_eq (q : Z ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsReduced Z]
     (hgen : ∀ η : Z, closure {η} ∈ irreducibleComponents Z →
-      q η = genericPoint (Spec (.of A))) : Flat q := by
+      q η = genericPoint (AlgebraicGeometry.Spec (.of A))) : AlgebraicGeometry.Flat q := by
   refine flat_of_forall_stalkMap_mul_eq_zero q fun z a b hab =>
     or_iff_not_imp_right.mpr fun hb => ?_
   obtain ⟨η, hη, hspec, hσb⟩ := exists_genericPoint_stalkSpecializes_ne_zero z hb
   by_contra ha
-  have h0 : (q.stalkMap η) ((Spec (.of A)).presheaf.stalkSpecializes
+  have h0 : (q.stalkMap η) ((AlgebraicGeometry.Spec (.of A)).presheaf.stalkSpecializes
       (q.base.hom.map_specializes hspec) a) * (Z.presheaf.stalkSpecializes hspec) b = 0 := by
-    rw [Scheme.Hom.stalkSpecializes_stalkMap_apply q η z hspec a, ← map_mul, hab, map_zero]
-  have hfield : IsField ((Spec (.of A)).presheaf.stalk (q η)) :=
-    isField_stalk_of_closure_mem_irreducibleComponents (Spec (.of A)) (q η) (by
+    rw [AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply q η z hspec a, ← map_mul, hab, map_zero]
+  have hfield : IsField ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (q η)) :=
+    AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents (AlgebraicGeometry.Spec (.of A)) (q η) (by
       rw [hgen η hη, irreducibleComponents_eq_singleton, Set.mem_singleton_iff]
-      exact (genericPoint_spec (Spec (.of A))).def)
+      exact (genericPoint_spec (AlgebraicGeometry.Spec (.of A))).def)
   obtain ⟨c, hc⟩ := hfield.mul_inv_cancel
-    (show (Spec (.of A)).presheaf.stalkSpecializes (q.base.hom.map_specializes hspec) a ≠ 0 from
+    (show (AlgebraicGeometry.Spec (.of A)).presheaf.stalkSpecializes (q.base.hom.map_specializes hspec) a ≠ 0 from
       fun h => ha ((map_eq_zero_iff _ (stalkSpecializes_injective_of_isIntegral _)).mp h))
   exact hσb (((isUnit_iff_exists_inv.mpr ⟨c, hc⟩).map
     (q.stalkMap η).hom).mul_right_eq_zero.mp h0)
@@ -172,3 +174,4 @@ theorem flat_of_forall_genericPoint_map_eq (q : Z ⟶ Spec (.of A)) [IsReduced Z
 end AlgebraicGeometry
 
 end
+end Stacks

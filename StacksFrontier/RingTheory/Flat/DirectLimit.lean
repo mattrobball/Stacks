@@ -46,6 +46,7 @@ colimit of faithfully flat algebras is faithfully flat.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksColimitRingsFlat
 
 /-! ### A directed colimit of flat modules over a fixed ring -/
@@ -808,3 +809,6 @@ theorem colimit_flat_of_flat
   intro a b hab
   refine e.injective (hcomp ?_)
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, e.symm_apply_apply] using hab
+end
+end
+end Stacks

@@ -57,6 +57,7 @@ which is also the ring underlying `RingFibreProduct.Situation` in
 --   from the left factor), and `can_N n := (1 : A) ⊗ₜ n`.
 -- * `M'/IM'` is `M' ⧸ (I • ⊤)` and `can_{M'} := Submodule.Quotient.mk`.
 
+namespace Stacks
 namespace MilnorPatching
 
 noncomputable section
@@ -273,3 +274,4 @@ theorem fibreProdMap_surjective
 end
 
 end MilnorPatching
+end Stacks

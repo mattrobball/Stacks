@@ -58,17 +58,19 @@ Conditions (1) and (4), finiteness of `F` and of `|X_k|`, are the conclusion and
 * [Stacks Project, Tag 04N6](https://stacks.math.columbia.edu/tag/04N6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Conditions (2), (3), (5) and (6): the two fibres as topological spaces -/
@@ -195,3 +197,4 @@ theorem isQuasiFiniteAboveFieldValuedPoint_of_isLocallyQuasiFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

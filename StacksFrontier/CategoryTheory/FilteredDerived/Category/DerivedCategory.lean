@@ -52,6 +52,7 @@ cochain complex, homotopy category and localization APIs without unfolding a new
 * [Stacks Project, Tag 013H](https://stacks.math.columbia.edu/tag/013H)
 -/
 
+namespace Stacks
 add_to_stacks 03TA "filtered_complexes" CochainComplex
 add_to_stacks 03TA "filtered_complexes" CochainComplex.Plus
 add_to_sga "2 VIII 1.4" CochainComplex.Plus
@@ -75,7 +76,7 @@ add_to_stacks 03TA "filtered_derived" CochainComplex.FilteredDerivedCategory.Qh
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
@@ -90,3 +91,4 @@ abbrev filteredDerivedPlus (A : Type u) [Category.{v} A] [Abelian A] :=
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

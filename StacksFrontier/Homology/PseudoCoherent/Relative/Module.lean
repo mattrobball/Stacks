@@ -27,7 +27,8 @@ One polynomial presentation at a time, reducing to tag 064T over the polynomial 
 * [The Stacks Project, Lemma 15.82.7 (0675)](https://stacks.math.columbia.edu/tag/0675)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -216,3 +217,4 @@ public theorem moduleRelativelyPseudoCoherent_iff_finiteness_and_resolutions
     moduleRelativelyPseudoCoherent_iff_resolutions M⟩
 
 end PseudoCoherence
+end Stacks

@@ -92,7 +92,7 @@ open tag as formalized.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -214,11 +214,11 @@ and `hasCoproducts_quasiCoherentDerivedCategory`; that the restricted functor is
 theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_compactGenerator
     [∀ I : Type u, PreservesColimitsOfShape (Discrete I)
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush)]
-    (E : Stacks.Duality.quasiCoherentDerivedCategory X) [IsCompactObject.{u} E]
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (E : Stacks.Duality.quasiCoherentDerivedCategory X) [CategoryTheory.IsCompactObject.{u} E]
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint := by
   have hsum := hasCoproducts_quasiCoherentDerivedCategory X
-  exact Pretriangulated.isLeftAdjoint_lift_of_compact_generator.{u + 1, u + 1, u, u, u} _ _
+  exact CategoryTheory.Pretriangulated.isLeftAdjoint_lift_of_compact_generator.{u + 1, u + 1, u, u, u} _ _
     (Stacks.Duality.derivedPushforward f) inferInstance inferInstance hpush E hE
 
 /-- [Stacks, Tag 0A9E] with [Stacks, Tag 09IS] in the generating-family shape, in which

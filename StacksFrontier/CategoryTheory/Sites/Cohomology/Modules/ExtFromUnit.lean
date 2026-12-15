@@ -72,7 +72,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
 /-- Evaluating a cohomological `δ`-functor in degree `n` at a fixed object. This is
 `Stacks.Cohomology.SiteModules.deltaFunctorEvalOne` with the degree a parameter. -/
 def deltaFunctorEval (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{u} R) (n : ℕ) :
-    DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1} where
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1} where
   obj F := (F.functor n).obj M
   map η := (η.app n).app M
   map_id _ := rfl
@@ -109,7 +109,7 @@ group of morphisms `O[0] ⟶ M[0]⟦n⟧` in the derived category of `O`-modules
 This is `Stacks.Cohomology.SiteModules.extEquivCohomology` composed with the identification of
 `Ext^n` with a morphism group of the derived category. -/
 def derivedHomEquivCohomology (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{u} R) (n : ℕ) :
-    Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+ (cohomologyFunctor R n).obj M :=
+    CategoryTheory.Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+ (cohomologyFunctor R n).obj M :=
   Ext.homAddEquiv.symm.trans (extEquivCohomology R M n)
 
 end Stacks.Cohomology.SiteModules

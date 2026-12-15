@@ -60,9 +60,9 @@ section SpecPlane
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
 
 /-- `specPlaneMap` sends the identity ring homomorphism to the identity morphism. -/
-theorem specPlaneMap_id : specPlaneMap (RingHom.id A) = 𝟙 (affinePlane A) := by
+theorem specPlaneMap_id : specPlaneMap (RingHom.id A) = 𝟙 (AlgebraicGeometry.affinePlane A) := by
   rw [specPlaneMap, show (CommRingCat.ofHom (MvPolynomial.map (σ := Fin 2) (RingHom.id A)))
-    = 𝟙 (CommRingCat.of (affinePlaneRing A)) from
+    = 𝟙 (CommRingCat.of (AlgebraicGeometry.affinePlaneRing A)) from
     CommRingCat.hom_ext (RingHom.ext fun p => MvPolynomial.map_id p), Spec.map_id]
 
 /-- `specPlaneMap` is contravariantly functorial: it sends a composite of ring homomorphisms to
@@ -79,7 +79,7 @@ theorem specPlaneMap_comp (phi : B →+* A) (psi : C →+* B) :
 /-- `Spec` of the inclusion of the base ring into the coordinate ring of the plane: the structure
 morphism of the affine plane over its base. -/
 def specPlaneBase (A : Type u) [CommRing A] :
-    affinePlane A ⟶ Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.affinePlane A ⟶ Spec (CommRingCat.of A) :=
   Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin 2) (R := A)))
 
 /-- The structure morphism `specPlaneBase` of the affine plane is natural in the base ring. -/
@@ -123,7 +123,7 @@ theorem stageMap_trans {T₁ T₂ T₃ : Finset F} (h₁ : T₁ ≤ T₂) (h₂ 
 /-- The cofiltered system of **affine planes** over the stage rings `stage F T`, with transition
 morphisms `specPlaneMap` of the transition maps `stageMap F`. -/
 def planeDiagram : (Finset F)ᵒᵖ ⥤ Scheme.{u} where
-  obj T := affinePlane (stage F T.unop)
+  obj T := AlgebraicGeometry.affinePlane (stage F T.unop)
   map {_ _} f := specPlaneMap (stageMap F (leOfHom f.unop))
   map_id T := by rw [show stageMap F (leOfHom (𝟙 T).unop) = RingHom.id _ from stageMap_self F _,
     specPlaneMap_id]
@@ -134,7 +134,7 @@ def planeDiagram : (Finset F)ᵒᵖ ⥤ Scheme.{u} where
 
 /-- The stage of `planeDiagram F` at `T` is the affine plane over `stage F T`. -/
 @[simp] theorem planeDiagram_obj (T : Finset F) :
-    (planeDiagram F).obj (op T) = affinePlane (stage F T) := rfl
+    (planeDiagram F).obj (op T) = AlgebraicGeometry.affinePlane (stage F T) := rfl
 
 /-- The transition morphism of `planeDiagram F` along `f` is `specPlaneMap` of the transition
 map of the stage rings. -/

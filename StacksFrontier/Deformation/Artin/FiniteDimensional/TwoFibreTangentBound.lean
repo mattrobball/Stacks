@@ -35,7 +35,8 @@ dimensional by Stacks 07X1, and the class of a lift `(z, E)` is `E` read against
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u u₁ v₁ u₂ v₂ u₃ v₃ v₄
 
@@ -45,26 +46,26 @@ namespace Deformation.Artin
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
   (hk : B.Contains (Spec (.of k)))
   {𝒳 : Type u₁} [Category.{v₁} 𝒳] {𝒴 : Type u₂} [Category.{v₂} 𝒴]
   {𝒵 : Type u₃} [Category.{v₃} 𝒵]
-  (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ BigFppfOver B S hS)
+  (p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : 𝒳 ⥤ 𝒴) (G : 𝒵 ⥤ 𝒴)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-  (h𝒵 : p𝒵.IsFiberedInGroupoids)
-  (w₀ : TwoFibreProductOver p𝒳 p𝒵 p𝒴 F G)
-  (hw : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G).obj w₀ =
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+  (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
+  (w₀ : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 F G)
+  (hw : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G).obj w₀ =
     algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk)
 
 include hw in
 /-- The second component of `w₀` lies over `Spec k`. -/
 theorem snd_obj_eq_algebraOver :
-    p𝒵.obj ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) =
+    p𝒵.obj ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) =
       algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk :=
   (Functor.congr_obj
-    (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G))
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G))
     w₀).trans hw
 
 /-- **The map from the lifts of `w₀` to the lifts of its second component.**  The class of a
@@ -72,12 +73,12 @@ lift of `w₀` over `k[M]` is sent to the class of its image under the second pr
 `𝒲 ⥤ 𝒵` (Stacks 07YA). -/
 abbrev sndLiftClass (M : SiteModule k B) :
     squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw M →
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw M →
       squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-        p𝒵 ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀)
+        p𝒵 ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀)
         (snd_obj_eq_algebraOver B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw) M :=
-  liftClassOfOneMorphismTransport k B S hS _ hk _ p𝒵 (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G)
-    (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G)) w₀ hw _
+  liftClassOfOneMorphismTransport k B S hS _ hk _ p𝒵 (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G)
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G)) w₀ hw _
     (snd_obj_eq_algebraOver B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw) (Iso.refl _)
     (CategoryTheory.IsHomLift.id (snd_obj_eq_algebraOver B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw)) M
 
@@ -98,60 +99,60 @@ theorem finiteDimensional_tangentModuleAt_twoFibreProduct_of_fibre
     (hF : F ⋙ p𝒴 = p𝒳) (hG : G ⋙ p𝒴 = p𝒵)
     (rs𝒳 : SatisfiesRSStar B S hS p𝒳 h𝒳) (rs𝒴 : SatisfiesRSStar B S hS p𝒴 h𝒴)
     (rs𝒵 : SatisfiesRSStar B S hS p𝒵 h𝒵)
-    (hw₀ : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion).obj w₀ =
+    (hw₀ : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT𝒵 : ∀ (hz₀ : (p𝒵 ⋙ Over.post B.inclusion).obj
-        ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) =
+        ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
       (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
-        (p𝒵 ⋙ Over.post B.inclusion) ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀)
+        (p𝒵 ⋙ Over.post B.inclusion) ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀)
         hz₀).projection),
       FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
         (predeformationCategory iΛ (p𝒵 ⋙ Over.post B.inclusion)
-          ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) hz₀).projection) hD
+          ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀) hz₀).projection) hD
         (FGModuleCat.of k k)))
     (G₂ : FGModuleCat.{u} k ⥤ ModuleCat.{v₄} k) [G₂.Additive] [G₂.Linear k]
     [FiniteDimensional k (G₂.obj (FGModuleCat.of k k))]
     (θ : ∀ V : FGModuleCat.{u} k,
       squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).obj V) → G₂.obj V)
     (hθ : ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W)
       (a : squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
-        hk (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        hk (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).obj V))
       (b : squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
-        hk (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        hk (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).obj W)),
       IsPullbackOfSquareZeroLift k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
-        hk (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        hk (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).map f) a b →
         θ W b = G₂.map f (θ V a))
     (hsep : ∀ a b : squareZeroLiftClasses k B S hS
         (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).obj (FGModuleCat.of k k)),
       sndLiftClass B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw _ a =
           sndLiftClass B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw _ b →
         θ (FGModuleCat.of k k) a = θ (FGModuleCat.of k k) b → a = b)
     (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion) w₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion) w₀
       hw₀).projection) :
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
       (predeformationCategory iΛ
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion) w₀
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G ⋙ Over.post B.inclusion) w₀
         hw₀).projection) hD (FGModuleCat.of k k)) := by
   let toS := Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ
-  let z₀ := (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀
+  let z₀ := (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G).obj w₀
   have hz : p𝒵.obj z₀ = algebraOver k B S hS toS hk :=
     snd_obj_eq_algebraOver B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw
   have hz₀ : (p𝒵 ⋙ Over.post B.inclusion).obj z₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
     (Functor.congr_obj
       (congrArg (· ⋙ Over.post B.inclusion)
-        (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G)))
+        (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G)))
       w₀).trans hw₀
   -- The tangent functor of `𝒵` at `z₀`, finite dimensional at `k` by the hypothesis on `𝒵`.
   let TZ := tangentFunctor k B S hS toS hk p𝒵 z₀ hz h𝒵 rs𝒵
@@ -177,24 +178,24 @@ theorem finiteDimensional_tangentModuleAt_twoFibreProduct_of_fibre
   have : FiniteDimensional k (G₁.obj (FGModuleCat.of k k)) := hTZ
   let θ₁ : ∀ V : FGModuleCat.{u} k,
       squareZeroLiftClasses k B S hS toS hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).obj V) → G₁.obj V := fun V a =>
     (TZ.liftEquiv _).symm (sndLiftClass B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw _ a)
   have hθ₁ : ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W)
       (a : squareZeroLiftClasses k B S hS toS hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw ((fgSiteModule B hk).obj V))
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw ((fgSiteModule B hk).obj V))
       (b : squareZeroLiftClasses k B S hS toS hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw ((fgSiteModule B hk).obj W)),
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw ((fgSiteModule B hk).obj W)),
       IsPullbackOfSquareZeroLift k B S hS toS hk
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀ hw
         ((fgSiteModule B hk).map f) a b →
         θ₁ W b = G₁.map f (θ₁ V a) := by
     intro V W f a b hab
     apply (TZ.liftEquiv _).injective
     simp only [θ₁, Equiv.apply_symm_apply]
     have h2 := isPullbackOfSquareZeroLift_mapTransport k B S hS toS hk _ p𝒵
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G)
-      (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G))
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 F G)
+      (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒵) (p𝒮 := p𝒴) (F := F) (G := G))
       w₀ hw z₀ hz (Iso.refl _) (CategoryTheory.IsHomLift.id hz) h𝒵 _ a b hab
     have h3 := TZ.liftEquiv_natural ((fgSiteModule B hk).map f)
       ((TZ.liftEquiv _).symm (sndLiftClass B S hS iΛ hk p𝒳 p𝒴 p𝒵 F G w₀ hw _ a))
@@ -206,11 +207,12 @@ theorem finiteDimensional_tangentModuleAt_twoFibreProduct_of_fibre
     simp only [Prod.mk.injEq] at hab
     exact hsep a b ((TZ.liftEquiv _).symm.injective hab.1) hab.2
   exact finiteDimensional_tangentModuleAt_of_natural_injective_prod B S hS hk
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀
-    (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 F G h𝒳 h𝒵 h𝒴 hF hG) iΛ
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 F G) w₀
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 F G h𝒳 h𝒵 h𝒴 hF hG) iΛ
     (twoFibreProductOver_satisfiesRSStar B S hS p𝒳 p𝒴 p𝒵 F G h𝒳 h𝒴 h𝒵 hF hG rs𝒳 rs𝒴 rs𝒵)
     hw₀ hw G₁ G₂ θ₁ θ hθ₁ hθ hinj hD
 
 end Deformation.Artin
 
 end
+end Stacks

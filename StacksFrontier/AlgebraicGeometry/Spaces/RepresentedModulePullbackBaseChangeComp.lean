@@ -49,7 +49,8 @@ the modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -58,8 +59,9 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -230,7 +232,7 @@ theorem representedBaseChange_comp_mor (V : SmallEtale B S hS (yoneda.obj Z))
             (relativelyRepresentable_yoneda_map B S hS p)).hom.app
           ((smallBaseChange B S hS (representedSpaceMap B S hS q)
             (relativelyRepresentable_yoneda_map B S hS q)).obj V) ≫
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) p.left).map
+        (smallEtaleBaseChange (associatedBigEtaleSite B) p.left).map
           ((representedSmallEtaleBaseChangeIso B S hS q
             (relativelyRepresentable_yoneda_map B S hS q)).hom.app V) ≫
         (smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B) _ _ _ p.left q.left
@@ -400,7 +402,7 @@ theorem representedModulePushforwardSquare_chartComp
           (relativelyRepresentable_yoneda_map B S hS p)).hom.app
         ((smallBaseChange B S hS (representedSpaceMap B S hS q)
           (relativelyRepresentable_yoneda_map B S hS q)).obj V))
-      ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) p.left).map
+      ((smallEtaleBaseChange (associatedBigEtaleSite B) p.left).map
         ((representedSmallEtaleBaseChangeIso B S hS q
           (relativelyRepresentable_yoneda_map B S hS q)).hom.app V))
       ((smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B) _ _ _ p.left q.left
@@ -547,3 +549,4 @@ theorem representedModulePullbackIso_hom_comp_of_eq
 end SquareComp
 
 end AlgebraicGeometry.Space
+end Stacks

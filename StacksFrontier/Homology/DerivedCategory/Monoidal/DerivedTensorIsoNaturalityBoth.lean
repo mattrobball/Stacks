@@ -16,13 +16,15 @@ the naturality in both variables at once.
   both K-flat complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
@@ -35,7 +37,7 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
   [SymmetricCategory (CochainComplex A ℤ)] [HasDerivedCategory.{w} A]
   (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
 
 /-- **The identification of the derived tensor product of two K-flat complexes with their total
 tensor product is natural in both complexes.**  It is the tensorator of the restriction of
@@ -43,10 +45,10 @@ tensor product is natural in both complexes.**  It is the tensorator of the rest
 which is natural in both variables. -/
 theorem derivedTensorIso_hom_natural {K₁ K₂ L₁ L₂ : CochainComplex A ℤ}
     (f : K₁ ⟶ K₂) (g : L₁ ⟶ L₂)
-    (hK₁ : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K₁)
-    (hK₂ : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K₂)
-    (hL₁ : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L₁)
-    (hL₂ : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L₂) :
+    (hK₁ : KFlatBifunctor.KFlat (curriedTensor A) K₁)
+    (hK₂ : KFlatBifunctor.KFlat (curriedTensor A) K₂)
+    (hL₁ : KFlatBifunctor.KFlat (curriedTensor A) L₁)
+    (hL₂ : KFlatBifunctor.KFlat (curriedTensor A) L₂) :
     letI := derivedMonoidal A hres
     (DerivedCategory.Q.map f ⊗ₘ DerivedCategory.Q.map g) ≫
         (derivedTensorIso A hres hK₂ hL₂).hom =
@@ -56,13 +58,14 @@ theorem derivedTensorIso_hom_natural {K₁ K₂ L₁ L₂ : CochainComplex A ℤ
   rw [← mu_kFlatQRestriction A hres hK₂ hL₂, ← mu_kFlatQRestriction A hres hK₁ hL₁]
   exact Functor.LaxMonoidal.μ_natural (kFlatQRestriction A)
     (ObjectProperty.homMk f :
-      (⟨K₁, hK₁⟩ : (_root_.CochainComplex.KFlatBifunctor.kFlatComplexes
+      (⟨K₁, hK₁⟩ : (KFlatBifunctor.kFlatComplexes
         (curriedTensor A)).FullSubcategory) ⟶ ⟨K₂, hK₂⟩)
     (ObjectProperty.homMk g :
-      (⟨L₁, hL₁⟩ : (_root_.CochainComplex.KFlatBifunctor.kFlatComplexes
+      (⟨L₁, hL₁⟩ : (KFlatBifunctor.kFlatComplexes
         (curriedTensor A)).FullSubcategory) ⟶ ⟨L₂, hL₂⟩)
 
 
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

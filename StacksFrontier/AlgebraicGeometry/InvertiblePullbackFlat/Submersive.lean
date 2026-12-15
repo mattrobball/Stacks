@@ -38,17 +38,19 @@ statement that a subset of the base whose preimage is closed is closed.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- A morphism of schemes all of whose scheme-theoretic fibres are nonempty is surjective. -/
 theorem Surjective.of_nonempty_fiber (hfiber : ∀ y : Y, Nonempty (f.fiber y)) :
-    Surjective f where
+    AlgebraicGeometry.Surjective f where
   surj y := by
     obtain ⟨x⟩ := hfiber y
     have hx : (f.fiberι y) x ∈ Set.range (f.fiberι y) := Set.mem_range_self x
@@ -61,31 +63,32 @@ locally Noetherian base, is a quotient map on underlying topological spaces.
 For the quasi-compact case this is Stacks Tag 02JY; in the finite type case the morphism is
 locally of finite presentation, hence open by Stacks Tag 01UA. -/
 @[ega "II 8.11.1" "special case", ega "IV 15.7.8" "partial"]
-theorem isQuotientMap_of_flat_of_nonempty_fiber [IsLocallyNoetherian Y] [Flat f]
+theorem isQuotientMap_of_flat_of_nonempty_fiber [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (hfiber : ∀ y : Y, Nonempty (f.fiber y))
-    (hfinite : QuasiCompact f ∨ LocallyOfFiniteType f) :
+    (hfinite : AlgebraicGeometry.QuasiCompact f ∨ AlgebraicGeometry.LocallyOfFiniteType f) :
     Topology.IsQuotientMap f := by
-  have hsurj : Surjective f := .of_nonempty_fiber f hfiber
+  have hsurj : AlgebraicGeometry.Surjective f := Surjective.of_nonempty_fiber f hfiber
   obtain hqc | hft := hfinite
-  · exact Flat.isQuotientMap_of_surjective f
-  · have : LocallyOfFinitePresentation f :=
-      LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr hft
+  · exact AlgebraicGeometry.Flat.isQuotientMap_of_surjective f
+  · have : AlgebraicGeometry.LocallyOfFinitePresentation f :=
+      AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr hft
     exact IsOpenMap.isQuotientMap f.isOpenMap f.continuous f.surjective
 
 /-- The last step of the proof of Stacks Tag 0BD7: for a flat morphism with nonempty fibres
 which is quasi-compact or locally of finite type over a locally Noetherian base, a subset of
 the base is closed as soon as its preimage is closed. -/
-theorem isClosed_of_isClosed_preimage_of_flat [IsLocallyNoetherian Y] [Flat f]
+theorem isClosed_of_isClosed_preimage_of_flat [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (hfiber : ∀ y : Y, Nonempty (f.fiber y))
-    (hfinite : QuasiCompact f ∨ LocallyOfFiniteType f)
+    (hfinite : AlgebraicGeometry.QuasiCompact f ∨ AlgebraicGeometry.LocallyOfFiniteType f)
     {T : Set Y} (hT : IsClosed (f ⁻¹' T)) : IsClosed T :=
   (isQuotientMap_of_flat_of_nonempty_fiber f hfiber hfinite).isCoinducing.isClosed_preimage.mp hT
 
 /-- The open variant of `isClosed_of_isClosed_preimage_of_flat`. -/
-theorem isOpen_of_isOpen_preimage_of_flat [IsLocallyNoetherian Y] [Flat f]
+theorem isOpen_of_isOpen_preimage_of_flat [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (hfiber : ∀ y : Y, Nonempty (f.fiber y))
-    (hfinite : QuasiCompact f ∨ LocallyOfFiniteType f)
+    (hfinite : AlgebraicGeometry.QuasiCompact f ∨ AlgebraicGeometry.LocallyOfFiniteType f)
     {T : Set Y} (hT : IsOpen (f ⁻¹' T)) : IsOpen T :=
   (isQuotientMap_of_flat_of_nonempty_fiber f hfiber hfinite).isCoinducing.isOpen_preimage.mp hT
 
 end AlgebraicGeometry
+end Stacks

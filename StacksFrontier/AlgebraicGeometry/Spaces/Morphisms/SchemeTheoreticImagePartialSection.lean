@@ -67,15 +67,17 @@ isomorphism.
 * [Stacks Project, Tag 0CP3](https://stacks.math.columbia.edu/tag/0CP3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PartialSection
 
@@ -141,10 +143,10 @@ theorem isIso_pullback_snd_schemeTheoreticImageSubfunctor_comp_of_section
     IsIso (pullback.snd ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι) := by
   classical
   -- `P = X ×_Y V` is the restriction of `X` over `V`.
-  have hP : IsAlgebraicSpace B S hS (pullback f V.ι) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f V.ι) :=
     isAlgebraicSpace_pullback B S hS f V.ι hX hV.1 hY
   -- The section `s` lifts to a section `t` of the projection `P ⟶ V`.
-  let t : V.toFunctor ⟶ pullback f V.ι :=
+  let t : V.toFunctor ⟶ Limits.pullback f V.ι :=
     pullback.lift s (𝟙 V.toFunctor) (by simpa using hs)
   have htfst : t ≫ pullback.fst f V.ι = s := pullback.lift_fst _ _ _
   have htsnd : t ≫ pullback.snd f V.ι = 𝟙 V.toFunctor := pullback.lift_snd _ _ _
@@ -161,7 +163,7 @@ theorem isIso_pullback_snd_schemeTheoreticImageSubfunctor_comp_of_section
   have hfstOI : IsOpenImmersion B S hS (pullback.fst f V.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (IsPullback.of_hasPullback f V.ι).flip hV.2
   have : Mono (pullback.fst f V.ι) := mono_of_presheaf_isOpenImmersion hfstOI
@@ -194,7 +196,7 @@ theorem isIso_pullback_snd_schemeTheoreticImageSubfunctor_comp_of_section
       ((schemeTheoreticImageSubfunctor_congr' B S hS _ t hrange).trans
         (schemeTheoreticImageSubfunctor_eq_range_of_isClosedImmersion' B S hS hV.1 t htci))
   -- The comparison `m : Y' ×_Y V ⟶ P`.
-  let m : pullback ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι ⟶ pullback f V.ι :=
+  let m : Limits.pullback ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι ⟶ Limits.pullback f V.ι :=
     pullback.lift
       (pullback.fst ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι ≫
         (schemeTheoreticImageSubfunctor B S hS s).ι)
@@ -233,7 +235,7 @@ theorem isIso_pullback_snd_schemeTheoreticImageSubfunctor_comp_of_section
     have hm2 : Mono ((Subfunctor.range t).ι ≫ pullback.snd f V.ι) := IsIso.mono_of_iso _
     rw [hproj]; exact @mono_comp _ _ _ _ _ _ hm1 _ hm2
   -- It is also split by the factorization of `s` through `Y'`.
-  let σ : V.toFunctor ⟶ pullback ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι :=
+  let σ : V.toFunctor ⟶ Limits.pullback ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι :=
     pullback.lift (toSchemeTheoreticImage B S hS s) (𝟙 V.toFunctor)
       (by rw [← Category.assoc, toSchemeTheoreticImage_ι, hs, Category.id_comp])
   have hσ : σ ≫ pullback.snd ((schemeTheoreticImageSubfunctor B S hS s).ι ≫ f) V.ι =
@@ -247,3 +249,4 @@ end PartialSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

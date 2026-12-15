@@ -114,37 +114,37 @@ namespace AlgebraicGeometry.RingedSite
 
 section Restriction
 
-variable (X : RingedSite.{u, v, 0})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, 0})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
 variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
 variable [∀ (U : X.C) (W : Over U), HasSheafify ((X.J.over U).over W) AddCommGrpCat.{0}]
 variable [∀ (U : X.C) (W : Over U),
   ((X.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
-attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
 /-- Sheafification of abelian-group presheaves exists for the topology on a slice of the slice
 site `X.over U`. -/
-local instance restrOvHasSheafifyIter (U : X.C) (W : (X.over U).C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.restrOvHasSheafifyIter (U : X.C) (W : (X.over U).C) :
     HasSheafify ((X.over U).J.over W) AddCommGrpCat.{0} :=
   (inferInstance : ∀ (U : X.C) (W : Over U),
     HasSheafify ((X.J.over U).over W) AddCommGrpCat.{0}) U W
 
 /-- On a slice of the slice site `X.over U`, the morphisms inverted by sheafification of
 abelian-group presheaves are exactly the locally bijective ones. -/
-local instance restrOvWEqIter (U : X.C) (W : (X.over U).C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.restrOvWEqIter (U : X.C) (W : (X.over U).C) :
     ((X.over U).J.over W).WEqualsLocallyBijective AddCommGrpCat.{0} :=
   (inferInstance : ∀ (U : X.C) (W : Over U),
     ((X.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{0}) U W
 
 /-- Restriction of sheaves of modules along a morphism `g : W ⟶ U` preserves finite limits. -/
-local instance restrOverMapLimits {U W : X.C} (g : W ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.restrOverMapLimits {U W : X.C} (g : W ⟶ U) :
     PreservesFiniteLimits
       (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteLimits g
 
 /-- Restriction of sheaves of modules along a morphism `g : W ⟶ U` preserves finite colimits. -/
-local instance restrOverMapColimits {U W : X.C} (g : W ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.restrOverMapColimits {U W : X.C} (g : W ⟶ U) :
     PreservesFiniteColimits
       (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits g
@@ -152,7 +152,7 @@ local instance restrOverMapColimits {U W : X.C} (g : W ⟶ U) :
 /-- **The restriction of an `m`-pseudo-coherent complex to a slice is `m`-pseudo-coherent
 there.** This is the complex-level half of Stacks 08FU, part (3), read in the direction which
 takes pseudo-coherence apart. -/
-theorem isPseudoCoherentComplexFrom_restrictComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex
     (K : CochainComplex (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) (m : ℤ)
     (hK : X.IsPseudoCoherentComplexFrom K m) (V : X.C) :
     (X.over V).IsPseudoCoherentComplexFrom (X.restrictComplex K V) m := by
@@ -182,9 +182,9 @@ theorem isPseudoCoherentComplexFrom_restrictComplex
     have : PreservesFiniteColimits Fe := inferInstance
     refine ⟨Fec.obj P, Stacks.SheafOfModules.isStrictlyPerfect_sliceEquiv
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V W hP, Fec.map α ≫ e.hom, fun j hj => ?_, ?_⟩
-    · exact isIso_homologyMap_comp_iso _ e j
-        (RingedSpace.isIso_homologyMap_map Fe α j (hiso j hj))
-    · exact epi_homologyMap_comp_iso _ e m (RingedSpace.epi_homologyMap_map Fe α m hepi)
+    · exact Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_comp_iso _ e j
+        (Stacks.AlgebraicGeometry.RingedSpace.isIso_homologyMap_map Fe α j (hiso j hj))
+    · exact Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_comp_iso _ e m (Stacks.AlgebraicGeometry.RingedSpace.epi_homologyMap_map Fe α m hepi)
 
 variable [HasSheafify X.J AddCommGrpCat.{0}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
@@ -192,22 +192,22 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{0} (Stacks.SheafOfModules.Tens
 variable [hRestrDer : ∀ U : X.C,
   HasDerivedCategory.{d} (SheafOfModules.{0} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))]
 
-attribute [local instance] locallyOverRingSheafHasDerivedCategory ovHasDerived
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.locallyOverRingSheafHasDerivedCategory Stacks.AlgebraicGeometry.RingedSite.ovHasDerived
 
-attribute [local instance] preservesFiniteLimitsOverFunctor preservesFiniteColimitsOverFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimitsOverFunctor Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsOverFunctor
 
 /-- **Stacks 08FU, part (3), in the direction which restricts pseudo-coherence to a slice.** If
 an object `E` of `D(O)` is `m`-pseudo-coherent, then its restriction to the localized ringed
 site over any object `V` of `C` is `m`-pseudo-coherent there. -/
 @[stacks 08FU "part (3), restriction to a slice"]
-theorem isPseudoCoherentFrom_derivedRestriction
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_derivedRestriction
     (E : DerivedCategory (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (m : ℤ)
     (hE : X.IsPseudoCoherentFrom E m) (V : X.C) :
     (X.over V).IsPseudoCoherentFrom
       ((SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         V).mapDerivedCategory.obj E) m := by
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
-  refine ⟨X.restrictComplex K V, isPseudoCoherentComplexFrom_restrictComplex X K m hK V, ⟨?_⟩⟩
+  refine ⟨X.restrictComplex K V, Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex X K m hK V, ⟨?_⟩⟩
   exact ((SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       V).mapDerivedCategoryFactors.app K).symm ≪≫
     (SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)

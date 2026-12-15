@@ -36,15 +36,17 @@ the associated-module functor: over an open `V` of `S` they are the sections ove
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The final object of the small étale site of `S` is the open `⊤`.** The unique isomorphism
 between the terminal objects `AlgebraicGeometry.SmallEtale.final`, the object `S / S` with identity
@@ -98,3 +100,4 @@ end BaseChange
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

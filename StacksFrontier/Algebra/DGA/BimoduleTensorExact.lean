@@ -63,6 +63,7 @@ modules; the narrowing comes down the chain from `TensorDGFunctorData` and is no
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Pretriangulated
 
 namespace DifferentialGraded.Bimodule
@@ -766,3 +767,4 @@ theorem tensorQuotientLift_isTriangulated (N : Bimodule A B) :
       ((tensorQuotientLift N).mapTriangle.mapIso e ≪≫ chain)
 
 end DifferentialGraded.Bimodule
+end Stacks

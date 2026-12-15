@@ -35,9 +35,10 @@ declared under `[IsProper f]`.
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.Thickenings Stacks.Thickenings.DifferentialsExtension
 open Stacks.Thickenings.LineBundleLift (conormalModule kodairaSpencerClassOf)
 
@@ -56,7 +57,7 @@ theorem kodairaSpencerClassOf_eq (f : X ⟶ Spec (.of k)) [IsProper f]
     {X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i] (q : X' ⟶ Spec (.of k)) (hq : i ≫ q = f)
     (hsm : AlgebraicGeometry.Smooth (i ≫ q)) :
     kodairaSpencerClassOf f i q hq =
-      (Ext.mk₀ (eqToHom (congrArg Scheme.Hom.relativeDifferentials hq.symm))).comp
+      (Ext.mk₀ (eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials hq.symm))).comp
         (Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i q hsm).extClass
         (zero_add 1) := by
   subst hq
@@ -68,7 +69,7 @@ deformation**, with the closed immersion `X ⟶ X'` followed by `X' ⟶ Spec k[�
 structure morphism. -/
 theorem exists_schemeDeformation_kodairaSpencerClass_eq_of_toBase (f : X ⟶ Spec (.of k))
     [IsProper f] [AlgebraicGeometry.Smooth f]
-    (α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (SheafOfModules.unit X.ringCatSheaf) 1) :
+    (α : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (SheafOfModules.unit X.ringCatSheaf) 1) :
     ∃ (P : SchemeDeformationCategory (Λ := k) (k := k) (Over.mk f))
       (_ : P.base = Deformation.artinianDualNumbers.{u, u, u} k k)
       (q : P.scheme ⟶ Spec (.of k)) (hq : P.specialMap ≫ q = f)
@@ -76,7 +77,7 @@ theorem exists_schemeDeformation_kodairaSpencerClass_eq_of_toBase (f : X ⟶ Spe
       q = P.toBase ≫ Spec.map (CommRingCat.ofHom (algebraMap k P.base)) ∧
       (kodairaSpencerClassOf f P.specialMap q hq).comp (Ext.mk₀ ψ.hom) (add_zero 1) = α := by
   obtain ⟨E, j, p, w, hT, rfl⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 α
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 α
   have hiso : IsIso (thickeningConormalHom w hT) := isIso_thickeningConormalHom w hT
   have := isClosedImmersion_differentialsThickeningι w hT
   refine ⟨differentialsExtensionDeformation w hT, rfl, differentialsThickeningToBase w hT,
@@ -91,7 +92,7 @@ theorem exists_schemeDeformation_kodairaSpencerClass_eq_of_toBase (f : X ⟶ Spe
       (Ext.mk₀ (thickeningConormalHom w hT)) (add_zero 1) = hT.extClass
   rw [kodairaSpencerClassOf_eq f _ _ _ hsm]
   refine (Ext.comp_assoc_of_third_deg_zero _ _ _ _).trans ?_
-  refine (congrArg (fun z => Ext.comp (Ext.mk₀ (eqToHom (congrArg Scheme.Hom.relativeDifferentials
+  refine (congrArg (fun z => Ext.comp (Ext.mk₀ (eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials
     (differentialsThickeningι_comp_toBase w hT).symm))) z (zero_add 1))
       (extClass_comp_thickeningConormalHom w hT hsm)).trans ?_
   refine (Ext.mk₀_comp_mk₀_assoc _ _ _).trans ?_
@@ -107,7 +108,7 @@ that of `X`, and an isomorphism `ψ : 𝒞_{X/X'} ≅ 𝒪_X` carrying the class
 `0 ⟶ 𝒞_{X/X'} ⟶ i^*Ω_{X'/k} ⟶ Ω_{X/k} ⟶ 0` to `α`. -/
 theorem exists_schemeDeformation_kodairaSpencerClass_eq (f : X ⟶ Spec (.of k))
     [IsProper f] [AlgebraicGeometry.Smooth f]
-    (α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (SheafOfModules.unit X.ringCatSheaf) 1) :
+    (α : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (SheafOfModules.unit X.ringCatSheaf) 1) :
     ∃ (P : SchemeDeformationCategory (Λ := k) (k := k) (Over.mk f))
       (_ : P.base = Deformation.artinianDualNumbers.{u, u, u} k k)
       (q : P.scheme ⟶ Spec (.of k)) (hq : P.specialMap ≫ q = f)
@@ -119,3 +120,4 @@ theorem exists_schemeDeformation_kodairaSpencerClass_eq (f : X ⟶ Spec (.of k))
 end Deformation.Examples
 
 end
+end Stacks

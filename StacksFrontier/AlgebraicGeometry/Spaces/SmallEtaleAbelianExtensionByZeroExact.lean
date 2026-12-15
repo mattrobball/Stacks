@@ -30,13 +30,15 @@ exact; it is also left exact, hence exact.
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace EtaleShriekStalk
 
@@ -46,7 +48,7 @@ theorem mono_sigmaFunctor_map {α : Type u} {K K' : α → AddCommGrpCat.{u}}
     (hp : ∀ a, Mono (p a)) : Mono ((Sigma.functor α).map p) :=
   inferInstanceAs (Mono (CategoryTheory.Limits.Sigma.map p))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   (x : GeometricPoint B S hS Y.obj)
 
@@ -66,7 +68,7 @@ theorem mono_sheafFiber_extensionByZero_map
 
 end EtaleShriekStalk
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
 
 /-- Restriction of abelian étale sheaves along an étale morphism of algebraic spaces is
@@ -115,3 +117,4 @@ theorem abelianEtaleExtensionByZero_exact :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

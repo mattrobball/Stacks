@@ -104,7 +104,7 @@ noncomputable def restrictIsoUnitOfOverIsoUnit (M : X.Modules)
 subscheme `U`, in the `restrictFunctor` spelling. -/
 theorem isInvertible_restrictFunctor_of_iso_unit (M : X.Modules)
     (e : M.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) :
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
       ((Scheme.Modules.restrictFunctor U.ι).obj M) :=
   Stacks.InvertibleLocallyFree.isInvertible_of_iso_unit _ _ (restrictIsoUnitOfOverIsoUnit U M e)
 
@@ -137,7 +137,7 @@ theorem pullbackIsoUnitOfOverIsoUnit_hom (M : X.Modules)
 immersion `U.ι`. This is the form in which Tag 01MU states invertibility. -/
 theorem isInvertible_pullback_of_iso_unit (M : X.Modules)
     (e : M.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) :
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback U.ι).obj M) :=
   Stacks.InvertibleLocallyFree.isInvertible_of_iso_unit _ _
     (pullbackIsoUnitOfOverIsoUnit U M e)

@@ -53,17 +53,19 @@ these equal only propositionally.
 * [Stacks Project, Tag 05VW](https://stacks.math.columbia.edu/tag/05VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Relative flatness of a pullback module at a geometric point is a tensor condition.**  For a
 cartesian square of algebraic spaces as above and a geometric point `x̄'` of `X'`, the pullback
@@ -106,3 +108,4 @@ theorem isFlatOverAtGeometricPoint_modulePullback_iff_flat_tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

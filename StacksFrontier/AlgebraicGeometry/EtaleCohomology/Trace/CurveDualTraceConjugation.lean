@@ -31,7 +31,7 @@ Weil II*, proof of Theorem 6.4).
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -66,27 +66,27 @@ theorem trace_pow_eq_zero_of_subsingleton {E M : Type*} [Field E] [AddCommGroup 
 
 section Curve
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj] [IsAffine U.obj]
+  [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj] [AlgebraicGeometry.IsAffine U.obj]
   (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosure k kbar]
   [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
   (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (hℓp : ℓ ≠ p)
-  (x : GeometricPoint U.obj)
+  (x : AlgebraicGeometry.GeometricPoint U.obj)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
   (hσ : Continuous (restrictScalarsRep b σ)) (ι' : E →+* ℂ) (β : ℤ)
 
 include hℓp in
@@ -136,7 +136,7 @@ public theorem isRoot_zpow_mul_conj_of_curve
   intros w hw0 hw
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : Nonempty U.obj := ConnectedSpace.toNonempty
-  have : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  have : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) := fun n T =>
     AlgebraicGeometry.hasWeakSheafify_smallEtale_of_scheme B _ T
   have hσ' := continuous_restrictScalarsRep_contragredient b hσ
@@ -147,7 +147,7 @@ public theorem isRoot_zpow_mul_conj_of_curve
   have hcconj : starRingEnd ℂ c = c := by
     rw [hc_def, map_inv₀, map_zpow₀, map_natCast]
   -- the point sums of `σ` and `σ^∨`
-  set S : (EtaleFundamentalGroup U.obj x →* GL (Fin m) E) → ℕ → E := fun τ N =>
+  set S : (AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E) → ℕ → E := fun τ N =>
     ∑ᶠ (y : closedPoints U.obj) (_ : residueDegree f y.val ∣ N), (residueDegree f y.val : E) *
       (((τ (geometricFrobeniusFamily f x y)).val) ^ (N / residueDegree f y.val)).trace with hS_def
   have hSconj : ∀ N : ℕ, ι' (S (contragredient σ) N) = c ^ N * starRingEnd ℂ (ι' (S σ N)) := by
@@ -185,7 +185,7 @@ public theorem isRoot_zpow_mul_conj_of_curve
       map_trace_inv_transpose_pow_of_norm_sq ι' g.isUnit hQ, hQc, hc_def, inv_pow]
     ring
   -- the trace formula with `H⁰_c = H²_c = 0`
-  have hkey : ∀ (τ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+  have hkey : ∀ (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
       (hτ : Continuous (restrictScalarsRep b τ)),
       Subsingleton (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j kbar
         (restrictScalarsRepCoefficientSheaf B U x b τ hτ).toLAdicSheaf 2) →

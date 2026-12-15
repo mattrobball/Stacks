@@ -101,7 +101,7 @@ theorem schemePullbackClass_bcSection_bcMap_abelUniversalClass {T : Over S} (v :
       group f σ hσ T).property
 
 variable (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over S} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
 
 omit [Flat f] [LocallyOfFinitePresentation f] in
@@ -129,7 +129,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation 
   (hdim : ∀ s : S, topologicalKrullDim ↥(f.fiber s) ≤ 1) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
   (A : Grp (Over S)) (e : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X) {d : ℕ}
-  (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over S} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
 
 /-- **The universal class translated by `θ`**: the class on `X_A` whose pullbacks are the classes

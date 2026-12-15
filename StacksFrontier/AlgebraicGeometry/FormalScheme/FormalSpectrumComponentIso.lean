@@ -44,6 +44,7 @@ argument of Stacks 0AI1 needs — to the statement that `spfComponentPDOn` is an
 * [Stacks Project, Tag 0AI1](https://stacks.math.columbia.edu/tag/0AI1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
@@ -52,6 +53,7 @@ open scoped Topology
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -99,7 +101,7 @@ quasi-compact opens of `Spf A`, and each of them pulls back to a quasi-compact o
 `Spec (A/I)`. -/
 theorem continuous_pseudoDiscreteTopology_spfComponentOn (I : SpfIndex A P)
     (V : Opens (spfSpace A)) :
-    Continuous[pseudoDiscreteTopology (Spec (spfQuotientOn A I)).presheaf
+    Continuous[pseudoDiscreteTopology (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf
         ((Opens.map (spfOfQuotientOn A I)).obj V),
       pseudoDiscreteTopology (spfComponentOn A I) V] (fun s => s) := by
   refine continuous_iInf_rng.2 fun W => continuous_induced_rng.2 ?_
@@ -107,7 +109,7 @@ theorem continuous_pseudoDiscreteTopology_spfComponentOn (I : SpfIndex A P)
     isCompact_preimage_spfOfQuotientOn A I W.val W.property.1
   have hle : (Opens.map (spfOfQuotientOn A I)).obj W.val
       ≤ (Opens.map (spfOfQuotientOn A I)).obj V := fun _ hx => W.property.2 hx
-  exact continuous_pseudoDiscreteTopology_restrict (Spec (spfQuotientOn A I)).presheaf
+  exact continuous_pseudoDiscreteTopology_restrict (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf
     hcompact hle
 
 /-- Pushing forward along `Spec (A/I) → Spf A` and then pseudo-discretising gives a *finer*
@@ -118,7 +120,7 @@ quasi-compact opens of `Spf A`, and each of them pulls back to a quasi-compact o
 The ideals-of-definition case of `continuous_pseudoDiscreteTopology_spfComponentOn`. -/
 theorem continuous_pseudoDiscreteTopology_spfComponent (I : IdealsOfDefinition A)
     (V : Opens (spfSpace A)) :
-    Continuous[pseudoDiscreteTopology (Spec (spfQuotient A I)).presheaf
+    Continuous[pseudoDiscreteTopology (AlgebraicGeometry.Spec (spfQuotient A I)).presheaf
         ((Opens.map (spfOfQuotient A I)).obj V),
       pseudoDiscreteTopology (spfComponent A I) V] (fun s => s) :=
   continuous_pseudoDiscreteTopology_spfComponentOn (A := A) (P := IsIdealOfDefinition) (I := I)
@@ -129,7 +131,7 @@ topologies on the common ring of sections are taken over the quasi-compact opens
 of `Spec (A/I)` respectively, and the identification of the two spaces is a homeomorphism, so
 they agree. -/
 noncomputable def spfComponentPDIsoOn (I : SpfIndex A P) :
-    spfOfQuotientOn A I _* pseudoDiscrete (Spec (spfQuotientOn A I)).presheaf
+    spfOfQuotientOn A I _* pseudoDiscrete (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf
       ≅ pseudoDiscrete (spfComponentOn A I) :=
   NatIso.ofComponents
     (fun V =>
@@ -148,7 +150,7 @@ they agree.
 
 The ideals-of-definition case of `spfComponentPDIsoOn`. -/
 @[reducible] noncomputable def spfComponentPDIso (I : IdealsOfDefinition A) :
-    spfOfQuotient A I _* pseudoDiscrete (Spec (spfQuotient A I)).presheaf
+    spfOfQuotient A I _* pseudoDiscrete (AlgebraicGeometry.Spec (spfQuotient A I)).presheaf
       ≅ pseudoDiscrete (spfComponent A I) :=
   spfComponentPDIsoOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
@@ -156,9 +158,9 @@ The ideals-of-definition case of `spfComponentPDIsoOn`. -/
 rings: the underlying map is a homeomorphism and the two pseudo-discrete topologies on the
 common ring of sections agree, by `AlgebraicGeometry.spfComponentPDIsoOn`. -/
 noncomputable def spfComponentPDSpaceIsoOn (I : SpfIndex A P) :
-    pseudoDiscreteSpace (Spec (spfQuotientOn A I)).toPresheafedSpace
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotientOn A I)).toPresheafedSpace
       ≅ pseudoDiscreteSpace (spfComponentSpaceOn A I) :=
-  PresheafedSpace.isoOfComponents
+  AlgebraicGeometry.PresheafedSpace.isoOfComponents
     (@asIso TopCat.{u} _ _ _ (spfOfQuotientOn A I) (isIso_spfOfQuotientOn A I))
     (spfComponentPDIsoOn A I)
 
@@ -168,7 +170,7 @@ common ring of sections agree, by `AlgebraicGeometry.spfComponentPDIso`.
 
 The ideals-of-definition case of `spfComponentPDSpaceIsoOn`. -/
 @[reducible] noncomputable def spfComponentPDSpaceIso (I : IdealsOfDefinition A) :
-    pseudoDiscreteSpace (Spec (spfQuotient A I)).toPresheafedSpace
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotient A I)).toPresheafedSpace
       ≅ pseudoDiscreteSpace (spfComponentSpace A I) :=
   spfComponentPDSpaceIsoOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
@@ -176,7 +178,7 @@ The ideals-of-definition case of `spfComponentPDSpaceIsoOn`. -/
 `AlgebraicGeometry.spfComponentPDOn`. -/
 theorem spfComponentPDSpaceIsoOn_hom (I : SpfIndex A P) :
     (spfComponentPDSpaceIsoOn A I).hom = spfComponentPDOn A I :=
-  PresheafedSpace.hext _ _ rfl
+  AlgebraicGeometry.PresheafedSpace.hext _ _ rfl
     (heq_of_eq (NatTrans.ext (funext fun _ => Subtype.ext rfl)))
 
 /-- The isomorphism of `AlgebraicGeometry.spfComponentPDSpaceIso` is the comparison morphism
@@ -206,3 +208,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,7 +39,7 @@ module over `Γ(X, 𝒪_X)`, with no derived functor left on it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.SubsingletonSections

@@ -37,17 +37,19 @@ of flatness it needs.
 algebraic space, etale chart, composition, fibre
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness of a morphism of algebraic spaces implies flatness at each point of its source. -/
 public theorem isFlatAt_of_isFlat
@@ -55,7 +57,7 @@ public theorem isFlatAt_of_isFlat
     (x : points B S hS X) : IsFlatAt B S hS f x := by
   intro c
   have := hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
-  exact (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _).mpr (Flat.stalkMap _ _)
+  exact (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _).mpr (AlgebraicGeometry.Flat.stalkMap _ _)
 
 attribute [local instance] etale_isStableUnderComposition surjective_isStableUnderComposition
 
@@ -84,15 +86,15 @@ public structure CompositeChartData
   /-- A field-valued representative of the chosen point of the source chart. -/
   p : FieldValuedPoint B S hS (yoneda.obj U)
   /-- A point of the spectrum of the representing field. -/
-  point : Spec (.of p.carrier)
+  point : AlgebraicGeometry.Spec (.of p.carrier)
   /-- The chart of the source is étale. -/
-  aEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  aEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a
   /-- The chart of the middle space is étale. -/
-  bEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  bEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf b
   /-- The chart of the target is étale. -/
-  cEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  cEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf c
   /-- The square over `f` commutes. -/
   commF : yoneda.map α ≫ b = a ≫ f
@@ -102,13 +104,13 @@ public structure CompositeChartData
   mapsTo : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x
   /-- Local Noetherianity of the fibres of `f` passes to the chart morphism over `f`. -/
   noethF : HasLocallyNoetherianFibersAtPoints B S hS f →
-    ∀ y, IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map α).fiber y)
+    ∀ y, AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map α).fiber y)
   /-- Local Noetherianity of the fibres of `g` passes to the chart morphism over `g`. -/
   noethG : HasLocallyNoetherianFibersAtPoints B S hS g →
-    ∀ z, IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map β).fiber z)
+    ∀ z, AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map β).fiber z)
   /-- Local Noetherianity of the fibres of `f ≫ g` passes to the composite chart morphism. -/
   noethComp : HasLocallyNoetherianFibersAtPoints B S hS (f ≫ g) →
-    ∀ z, IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map (α ≫ β)).fiber z)
+    ∀ z, AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map (α ≫ β)).fiber z)
 
 variable {B S hS}
 
@@ -183,23 +185,23 @@ private theorem exists_etale_atlas_pullback_fst
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (b : yoneda.obj V ⟶ Y)
-    (hbS : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hbS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (hbE : (MorphismProperty.inverseImage (@Etale.{u})
+    (hbE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ (U : BigFppfOver B S hS) (a₀ : yoneda.obj U ⟶ Limits.pullback f b),
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a₀ ∧
-      (MorphismProperty.inverseImage (@Surjective.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (a₀ ≫ pullback.fst f b) ∧
-      (MorphismProperty.inverseImage (@Etale.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (a₀ ≫ pullback.fst f b) := by
   obtain ⟨U, a₀, ha₀S, ha₀E⟩ :=
     (isAlgebraicSpace_pullback B S hS f b hX (isAlgebraicSpace_yoneda B S hS V) hY).exists_atlas
   exact ⟨U, a₀, ha₀E,
-    presheafProperty_comp B S hS (@Surjective.{u}) a₀ _ ha₀S
+    presheafProperty_comp B S hS (@AlgebraicGeometry.Surjective.{u}) a₀ _ ha₀S
       (presheafProperty_pullback_fst B S hS _ f b hbS),
-    presheafProperty_comp B S hS (@Etale.{u}) a₀ _ ha₀E
+    presheafProperty_comp B S hS (@AlgebraicGeometry.Etale.{u}) a₀ _ ha₀E
       (presheafProperty_pullback_fst B S hS _ f b hbE)⟩
 
 /-- A pair of composable morphisms of algebraic spaces admits a compatible triple of étale
@@ -228,12 +230,12 @@ public theorem exists_compositeChartData
     · simp only [m, pullback.lift_snd]
   let e := pullbackRightPullbackFstIso g c f
   let ac := a₀ ≫ m ≫ e.hom
-  have hacE : (MorphismProperty.inverseImage (@Etale.{u})
+  have hacE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ac := by
     dsimp only [ac]
     rw [← Category.assoc]
     exact (MorphismProperty.cancel_right_of_respectsIso
-      (P := (MorphismProperty.inverseImage (@Etale.{u})
+      (P := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) (a₀ ≫ m) e.hom).mpr
       (presheafProperty_comp B S hS _ a₀ m ha₀E (presheafProperty_of_isPullback B S hS _ hm hb₀E))
   have hac : ac ≫ pullback.snd (f ≫ g) c = yoneda.map (α ≫ β) := by
@@ -264,3 +266,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

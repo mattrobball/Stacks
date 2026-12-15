@@ -40,7 +40,7 @@ realization of Stacks 0FHK acts on correspondences by the formula of Stacks 0FHL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.GradedCategory
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 

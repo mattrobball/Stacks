@@ -53,13 +53,15 @@ them, so that the statement is an instance of the source statement rather than a
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0FZ1] when `X ×_R Y` is Noetherian.** Let `R` be a ring and let `X`, `Y` be
 quasi-compact, quasi-separated, locally Noetherian `R`-schemes with the resolution property,
@@ -73,19 +75,20 @@ implementation notes of this file. -/
 @[stacks 0FZ1 "the case where the product is Noetherian and the two factors are locally \
 Noetherian; the limit argument removing those hypotheses is not covered"]
 theorem exists_externalTensorProduct_epi_of_isFiniteType (R : Type u) [CommRing R]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of R)) (g : Y ⟶ Spec (.of R))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (g : Y ⟶ AlgebraicGeometry.Spec (.of R))
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [HasResolutionProperty X] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (F : (pullback f g).Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [HasResolutionProperty X] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (F : (Limits.pullback f g).Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     ∃ (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
       (q : externalTensorProduct f g E G ⟶ F), Epi q :=
-  have : F.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType F
   exists_isFiniteLocallyFree_epi_externalTensorProduct f g F
 
 end AlgebraicGeometry
 
 end
+end Stacks

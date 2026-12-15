@@ -111,9 +111,10 @@ Two costs of the kernel govern the layout.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open scoped CategoryTheory.Prod
 
 universe u
@@ -139,7 +140,7 @@ theorem isThickening_specMap_of_surjective {R T : Type u} [CommRing R] [CommRing
 
 section Thickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {a : SiteAlgebra B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {a : SiteAlgebra B S hS}
 
 /-- The morphism `Spec A → Spec A'` of schemes over `S` of a deformation situation `A' → A`. -/
 def thickeningOver (t : DeformationSituation B S hS a) :
@@ -410,7 +411,7 @@ theorem tildePushforwardIso_inv_naturality {M N : ModuleCat.{u} A} (f : M ⟶ N)
         (tildePushforwardIso φ N).inv =
       (tildePushforwardIso φ M).inv ≫
         (Scheme.Modules.pushforward (Spec.map φ)).map ((tilde.functor A).map f) :=
-  (pushforwardTildeIso A' A φ).inv.naturality f
+  (AlgebraicGeometry.pushforwardTildeIso A' A φ).inv.naturality f
 
 /-- `affineBaseChangeIsoGen` is natural in the module. -/
 theorem affineBaseChangeIsoGen_hom_naturality {N₁ N₂ : (Spec A).Modules}
@@ -571,7 +572,7 @@ section Boundary
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {a : SiteAlgebra B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {a : SiteAlgebra B S hS}
 
 /-- The section `x` of `𝓕_A` on `W_A` read on `W_{A'}` as a section of `𝓕_{A'} ⊗_{A'} A`, as an
 element of the degree-zero term of the cohomology of `W_{A'}`: `sectionTransportOver` at the
@@ -592,7 +593,7 @@ section Flat
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {Λ : Type u} [CommRing Λ] {hS : B.Contains (Spec (.of Λ))}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {Λ : Type u} [CommRing Λ] {hS : B.Contains (Spec (.of Λ))}
   {a : SiteAlgebra B (Spec (.of Λ)) hS} {W : Scheme.{u}} (g : W ⟶ Spec (.of Λ)) (F : W.Modules)
   [F.IsQuasicoherent]
 
@@ -1009,7 +1010,7 @@ section Lift
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {Λ : Type u} [CommRing Λ] {hS : B.Contains (Spec (.of Λ))}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {Λ : Type u} [CommRing Λ] {hS : B.Contains (Spec (.of Λ))}
   {a : SiteAlgebra B (Spec (.of Λ)) hS} {W : Scheme.{u}} (g : W ⟶ Spec (.of Λ)) (F : W.Modules)
   [F.IsQuasicoherent]
 
@@ -1037,3 +1038,4 @@ end Lift
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

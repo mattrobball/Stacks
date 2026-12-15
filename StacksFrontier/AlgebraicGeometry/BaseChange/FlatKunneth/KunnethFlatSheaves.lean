@@ -61,9 +61,10 @@ needs to be flat; the registered statement keeps the source's two flatness hypot
 * [Stacks Project, Tag 0GMU](https://stacks.math.columbia.edu/tag/0GMU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -91,7 +92,7 @@ formula at `a` (`h1`), the base-change leg followed by the comparison `Lq^*𝒢[
 `Lp^*ℱ[0] ⊗^𝐋 (q^*𝒢)[0] ⟶ Tot((p^*ℱ)[0] ⊗ (q^*𝒢)[0])` (`h4`) are.  Neither the base-change leg
 nor the comparison is assumed invertible on its own. -/
 theorem isIso_kunnethMap_comp_externalTensorComparison
-    (F : Modules X.sheaf) (G : Modules Y.sheaf)
+    (F : DerivedTensor.RingedSite.Modules X.sheaf) (G : DerivedTensor.RingedSite.Modules Y.sheaf)
     (h1 : IsIso (CategoryTheory.adjunctionTensorMap (derivedAdjunction a)
           (Functor.uncurry.obj (derivedTensorProductFunctor S.sheaf))
           (Functor.uncurry.obj (derivedTensorProductFunctor X.sheaf))
@@ -121,7 +122,7 @@ cup product is invertible at `(Ra_*ℱ[0], Rb_*𝒢[0])` and the four inputs of
 `isIso_kunnethMap_comp_externalTensorComparison` hold.  At the fibre product of two schemes all
 five are proved: see `isIso_kunnethMapOfSheavesSchemeCanonical_of_isFlatOver`. -/
 theorem isIso_kunnethMapOfSheavesCanonical_of
-    (F : Modules X.sheaf) (G : Modules Y.sheaf)
+    (F : DerivedTensor.RingedSite.Modules X.sheaf) (G : DerivedTensor.RingedSite.Modules Y.sheaf)
     (hκ : IsIso ((globalCupProductCanonical S).app
       ((derivedPushforward a).obj (singleD F), (derivedPushforward b).obj (singleD G))))
     (h1 : IsIso (CategoryTheory.adjunctionTensorMap (derivedAdjunction a)
@@ -269,3 +270,4 @@ end Schemes
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

@@ -45,7 +45,8 @@ and declaring them globally would fix a monoidal structure on every sheaf topos.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace PointOfTopos
 
@@ -76,3 +77,4 @@ noncomputable def kernelComplementOfCounit (p : PointOfTopos.{w, v, u} J)
         commGrpTypeEquivalenceCommGrp.functor.map (adj.counit.app A)
 
 end PointOfTopos
+end Stacks

@@ -44,10 +44,10 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
@@ -56,12 +56,12 @@ include he in
 /-- **A de-realized étale neighbourhood of the object scheme is separated when the morphism of
 algebraic spaces it came from is.** -/
 theorem isSeparated_of_isSeparated_realizationIso
-    (hsep : Space.IsSeparated C S hS g.hom) : AlgebraicGeometry.IsSeparated p.left := by
+    (hsep : AlgebraicGeometry.Space.IsSeparated C S hS g.hom) : AlgebraicGeometry.IsSeparated p.left := by
   rw [← isSeparated_schemeSpaceMap_iff C hS hX hU p]
   have hhom : (siteSchemeSpaceMap C hS hX hU p).hom = e.hom ≫ g.hom := he.symm
   rw [hhom]
-  exact Space.isSeparated_comp C S hS e.hom g.hom
-    (Space.isSeparated_of_isIso C S hS e.hom) hsep
+  exact isSeparated_comp C S hS e.hom g.hom
+    (isSeparated_of_isIso C S hS e.hom) hsep
 
 end Stacks.Groupoids.GroupoidScheme
 

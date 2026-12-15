@@ -112,11 +112,12 @@ equal priority instance search no longer resolves `HasDerivedCategory.{u + 1} X.
 * [Stacks Project, Tag 08FE](https://stacks.math.columbia.edu/tag/08FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
 open Stacks.SchemeCohomology (hom)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso)
 
@@ -125,8 +126,9 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatRankOpen
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The open subscheme of [Stacks, Tag 0B9S].** The largest open subscheme of `S` on which
 `Rf_*ℱ` is a finite locally free module of rank `r` placed in degree `i`, namely the open
@@ -153,12 +155,12 @@ Restriction along an open immersion is exact, so no derived functor appears on t
 the shape `AlgebraicGeometry.Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff` consumes.
 It is proved in `openImmersionBaseChangeDerivedPushforward` below. -/
 public def OpenImmersionBaseChangeDerivedPushforward : Prop :=
-  ∀ {X S X' T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) [IsOpenImmersion g] (f' : X' ⟶ T)
-      (g' : X' ⟶ X), IsPullback g' f' f g → FinitePresentation f → IsProper f →
+  ∀ {X S X' T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion g] (f' : X' ⟶ T)
+      (g' : X' ⟶ X), IsPullback g' f' f g → FinitePresentation f → AlgebraicGeometry.IsProper f →
     ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
-      Nonempty ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
           (derivedPushforwardModule f F) ≅
-        derivedPushforwardModule f' ((Scheme.Modules.pullback g').obj F))
+        derivedPushforwardModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))
 
 /-- **The base-change half of [Stacks, Tag 0B91], clause (2), holds for an open immersion of the
 base.** Over an open immersion the identification of the restriction of `Rf_*ℱ` with
@@ -173,13 +175,13 @@ and the resulting pullback of `ℱ` placed in degree zero is moved past the plac
 public theorem openImmersionBaseChangeDerivedPushforward :
     OpenImmersionBaseChangeDerivedPushforward.{u} := by
   intro X S X' T f g _ f' g' hsq _ _ F _ _
-  have hg' : IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-  have hli : PreservesFiniteLimits (Scheme.Modules.pullback g') :=
+  have hg' : AlgebraicGeometry.IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
+  have hli : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback g') :=
     pullback_preservesFiniteLimits_of_isOpenImmersion g'
-  have hlj : PreservesFiniteLimits (Scheme.Modules.pullback g) :=
+  have hlj : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback g) :=
     pullback_preservesFiniteLimits_of_isOpenImmersion g
-  set Fi := Scheme.Modules.pullback g'
-  set Fj := Scheme.Modules.pullback g
+  set Fi := AlgebraicGeometry.Scheme.Modules.pullback g'
+  set Fj := AlgebraicGeometry.Scheme.Modules.pullback g
   -- The four right-derived-functor witnesses are supplied explicitly: their statements are
   -- phrased in the scheme spelling of the module categories, which instance search does not
   -- unify with the ringed-space spelling of [Stacks, Tag 08FE].
@@ -203,8 +205,8 @@ public theorem openImmersionBaseChangeDerivedPushforward :
       (schemeDerivedPushforwardUnit f) (schemeDerivedPushforwardUnit f')
       Fi.mapDerivedCategoryFactorsh.inv Fj.mapDerivedCategoryFactorsh.inv
       hfR hf'R hiR hjR
-  exact ⟨(mapDerivedCategoryIsoOfNatIso (Scheme.Modules.restrictFunctor g) Fj
-        (Scheme.Modules.restrictFunctorIsoPullback g)).app _ ≪≫
+  exact ⟨(mapDerivedCategoryIsoOfNatIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor g) Fj
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g)).app _ ≪≫
       e.app _ ≪≫
       (schemeDerivedPushforward f').mapIso ((Fi.mapDerivedCategorySingleFunctor 0).app F)⟩
 
@@ -238,15 +240,15 @@ source asserts is empty and the statement vacuous. -/
 the base-change input is proved here as openImmersionBaseChangeDerivedPushforward from Tag 08FE. \
 See the declaration docstring"]
 public theorem factorsThrough_rankOpen_iff
-    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (i : ℤ) (r : ℕ)
-    {T XT : Scheme.{u}} (g : T ⟶ S) [IsOpenImmersion g] (fT : XT ⟶ T) (g' : XT ⟶ X)
+    {T XT : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion g] (fT : XT ⟶ T) (g' : XT ⟶ X)
     (hsq : IsPullback g' fT f g) :
     (∃ h : T ⟶ (rankOpen f F i r).toScheme, h ≫ (rankOpen f F i r).ι = g) ↔
       ∃ M : T.Modules,
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-          Nonempty (derivedPushforwardModule fT ((Scheme.Modules.pullback g').obj F) ≅
+          Nonempty (derivedPushforwardModule fT ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ≅
             (DerivedCategory.singleFunctor T.Modules i).obj M) := by
   obtain ⟨e⟩ := openImmersionBaseChangeDerivedPushforward.{u} f g fT g' hsq hf hproper F hfp hflat
   rw [Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff
@@ -261,14 +263,14 @@ Taking `T = U` in the characterising property: for a cartesian square over the i
 
 The base change this uses is proved, as `openImmersionBaseChangeDerivedPushforward`. -/
 public theorem exists_isFiniteLocallyFreeOfRank_rankOpen
-    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (i : ℤ) (r : ℕ)
-    {XU : Scheme.{u}} (fU : XU ⟶ (rankOpen f F i r).toScheme) (g' : XU ⟶ X)
+    {XU : AlgebraicGeometry.Scheme.{u}} (fU : XU ⟶ (rankOpen f F i r).toScheme) (g' : XU ⟶ X)
     (hsq : IsPullback g' fU f (rankOpen f F i r).ι) :
     ∃ M : (rankOpen f F i r).toScheme.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-        Nonempty (derivedPushforwardModule fU ((Scheme.Modules.pullback g').obj F) ≅
+        Nonempty (derivedPushforwardModule fU ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ≅
           (DerivedCategory.singleFunctor (rankOpen f F i r).toScheme.Modules i).obj M) :=
   (factorsThrough_rankOpen_iff f hf hproper F hfp hflat i r
     (rankOpen f F i r).ι fU g' hsq).1 ⟨𝟙 _, Category.id_comp _⟩
@@ -276,3 +278,4 @@ public theorem exists_isFiniteLocallyFreeOfRank_rankOpen
 end AlgebraicGeometry.ProperFlatRankOpen
 
 end
+end Stacks

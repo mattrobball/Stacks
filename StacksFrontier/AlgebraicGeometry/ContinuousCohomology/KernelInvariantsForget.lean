@@ -136,16 +136,16 @@ residual action of `Q` on the derived invariants under the kernel of `π` gives 
 invariants of `G` acting through `φ`. -/
 def derivedKernelInvariantsForgetIso (hφ : Topology.IsInducing φ) :
     derivedKernelInvariants.{u, v + 1, v, 0} R π hπ ⋙
-        (Stacks.Injectives.continuousModuleUnderlying.{u, v, max u (v + 1)} R
-          Q).mapDerivedCategoryPlus ≅
-      (continuousModuleRes.{u, v + 1, max u (v + 1)} R φ).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{u, v, max u (v + 1)} R
+          Q)) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (continuousModuleRes.{u, v + 1, max u (v + 1)} R φ)) ⋙
         (continuousModuleRingInvariants.{u, v + 1, max u (v + 1)} R G).rightDerivedFunctorPlus :=
-  Functor.isoWhiskerLeft _ (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+  Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
       (Stacks.Injectives.continuousModuleUnderlying.{u, v, max u (v + 1)} R Q)).symm ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
       (kernelInvariantsFunctor.{u, v + 1, v, max u (v + 1)} R π hπ)
       (Stacks.Injectives.continuousModuleUnderlying.{u, v, max u (v + 1)} R Q) fun _ _ ↦
-      Functor.rightAcyclic_of_exact
+      CategoryTheory.Functor.rightAcyclic_of_exact
         (Stacks.Injectives.continuousModuleUnderlying.{u, v, max u (v + 1)} R Q) _).symm ≪≫
     Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso
       (kernelInvariantsFunctor.{u, v + 1, v, max u (v + 1)} R π hπ)
@@ -154,7 +154,7 @@ def derivedKernelInvariantsForgetIso (hφ : Topology.IsInducing φ) :
         continuousModuleRingInvariants.{u, v + 1, max u (v + 1)} R G)
       (kernelInvariantsForgetIso.{u, v} R φ π hπ hφπ) ≪≫
     rightDerivedFunctorPlusResCompIso.{u, v + 1, 0} R φ hφ ≪≫
-    Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+    Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
       (continuousModuleRes.{u, v + 1, max u (v + 1)} R φ)) _
 
 end Stacks.ContinuousCohomology

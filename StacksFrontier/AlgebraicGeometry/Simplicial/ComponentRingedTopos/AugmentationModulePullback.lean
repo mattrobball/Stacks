@@ -50,9 +50,10 @@ instances are therefore supplied locally, exactly as in that file.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 
 universe u
 
@@ -99,3 +100,4 @@ end RingedAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

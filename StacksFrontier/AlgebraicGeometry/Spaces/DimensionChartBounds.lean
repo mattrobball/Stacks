@@ -40,19 +40,21 @@ chart at a point above it (Stacks 04N5), and the dimension of `F` is the supremu
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The dimension at a point is at most the dimension of an étale chart through it.** -/
 theorem dimensionAtPoint_le_topologicalKrullDim_of_chart (x : points B S hS F)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x) :
@@ -64,7 +66,7 @@ theorem dimensionAtPoint_le_topologicalKrullDim_of_chart (x : points B S hS F)
 surjective on points.** -/
 theorem dimension_le_topologicalKrullDim_of_surjective (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ F)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hs : Function.Surjective (pointsMap B S hS (yoneda.obj U) a)) :
     dimension B S hS F hF ≤ topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) := by
@@ -80,12 +82,12 @@ space.**  The base change of a surjective étale chart `yoneda U ⟶ F` along a 
 theorem dimension_le_topologicalKrullDim_of_isClosedImmersion
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z) (i : Z ⟶ F)
     (hi : IsClosedImmersion B S hS i) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hs : Function.Surjective (pointsMap B S hS (yoneda.obj U) a)) :
     dimension B S hS Z hZ ≤ topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) := by
   have sq := (hi.rep.isPullback a).flip
-  have hfst : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hfst : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hi.rep.fst a) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq ha
   have hsurj : Function.Surjective
@@ -102,7 +104,7 @@ theorem dimension_le_topologicalKrullDim_of_isClosedImmersion
 `S` with a morphism `φ` to a scheme `W` over `S`, the algebraic space `Y'` over `W` of Stacks 04SG
 has dimension at most the dimension of `Y` over `S`: an étale chart of `Y'` is an étale chart of
 `Y` with the same scheme (`AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalence`). -/
-theorem dimension_spaceOverSmallerBase_le (W : Scheme.{u}) (hW : B.Contains W)
+theorem dimension_spaceOverSmallerBase_le (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
     (h : B.obj hW ⟶ B.obj hS) (Y : AlgebraicSpaces B S hS) (φ : Y.obj ⟶ yoneda.obj (Over.mk h)) :
     dimension B W hW (spaceOverSmallerBase B W S hW hS h Y φ).obj
         (spaceOverSmallerBase B W S hW hS h Y φ).property ≤ dimension B S hS Y.obj Y.property := by
@@ -115,3 +117,4 @@ theorem dimension_spaceOverSmallerBase_le (W : Scheme.{u}) (hW : B.Contains W)
   exact topologicalKrullDim_le_dimension_of_etale B S hS Y.property V.obj.left V.obj.hom V.property
 
 end AlgebraicGeometry.Space
+end Stacks

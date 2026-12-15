@@ -54,6 +54,7 @@ in a member of the other.
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- **Stacks 09XZ**.
@@ -99,3 +100,4 @@ theorem refines_iff_parts_are_unions
     have hsty : s ⊆ ty := eq_of_mem_of_mem_partition hPpart hs'P hs hys' hys ▸ hs'ty
     exact eq_of_mem_of_mem_partition hQpart htyQ htQ (hsty hxs) hxt ▸ hsty hys
 
+end Stacks

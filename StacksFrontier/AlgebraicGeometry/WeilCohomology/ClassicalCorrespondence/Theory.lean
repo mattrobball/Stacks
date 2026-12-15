@@ -31,7 +31,7 @@ realization `R` to correspond, `H^*(X) = G(h(X))` with all its structure
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow
 open Stacks.WeilCohomology.ChowMotiveCat (h tate)
 

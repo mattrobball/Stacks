@@ -80,9 +80,10 @@ dimension `d` of the subvariety being moved, it never holds; and it is not neede
 * [Stacks Project, Tag 0B08](https://stacks.math.columbia.edu/tag/0B08)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -236,3 +237,4 @@ public theorem topologicalKrullDim_inter_closure_le_of_mem_support [DecidableEq 
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

@@ -79,7 +79,7 @@ namespace Stacks.HigherDirectImage
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (s : GeometricPoint Y.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (s : AlgebraicGeometry.GeometricPoint Y.obj)
 
 variable [HasColimitsOfSize.{u, u} AddCommGrpCat.{w}] [HasProducts.{u} AddCommGrpCat.{w}]
   [HasSheafify (JX B (X := X)) AddCommGrpCat.{w}]
@@ -102,13 +102,13 @@ of the base change of `X` to `Spec(O^{sh}_{Y,s})`, which is Stacks 03Q6 and is n
 a consumable shape", sga "4 VIII 5.1" "partial", sga "4½ Arcata 2.3.3"]
 public def higherDirectImageStalkCohomologyPresheafIso
     (F : Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (p : ℕ) :
-    etaleStalk B Y.obj Y.property s (((pushforward.{u, w} B f).rightDerived p).obj F).obj ≅
-      etaleStalk B Y.obj Y.property s (preimageCohomologyPresheaf.{u, w} B f F p) :=
+    AlgebraicGeometry.etaleStalk B Y.obj Y.property s (((pushforward.{u, w} B f).rightDerived p).obj F).obj ≅
+      AlgebraicGeometry.etaleStalk B Y.obj Y.property s (preimageCohomologyPresheaf.{u, w} B f F p) :=
   HasColimit.isoOfNatIso (Functor.isoWhiskerLeft
-    (Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op
+    (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op
     ((sheafToPresheaf (JY B (Y := Y)) AddCommGrpCat.{w}).mapIso
       (higherDirectImageSheafificationIso B f F p))) ≪≫
-    etaleStalkSheafificationIso B Y.obj Y.property s (preimageCohomologyPresheaf.{u, w} B f F p)
+    AlgebraicGeometry.etaleStalkSheafificationIso B Y.obj Y.property s (preimageCohomologyPresheaf.{u, w} B f F p)
 
 /-- The term at an étale neighbourhood `V` of `s` of the colimit computing the stalk is the
 cohomology group `H^p_ét(X ×_Y V, F)`. Together with
@@ -116,8 +116,8 @@ cohomology group `H^p_ét(X ×_Y V, F)`. Together with
 `(R^p f_* F)_s = colim_{(V, v)} H^p_ét(X ×_Y V, F)`. -/
 public def cohomologyPresheafStalkDiagramObjIso
     (F : Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (p : ℕ)
-    (V : (geometricPointFiber B Y.obj Y.property s).Elementsᵒᵖ) :
-    ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op ⋙
+    (V : (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s).Elementsᵒᵖ) :
+    ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op ⋙
         preimageCohomologyPresheaf.{u, w} B f F p).obj V ≅
       ((sectionsOnPreimage.{u, w} B f V.unop.obj).rightDerived p).obj F :=
   preimageCohomologyPresheafEvaluationIso B f F V.unop.obj p

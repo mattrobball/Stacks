@@ -128,15 +128,17 @@ search.
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The presentation ingredient -/
 
@@ -156,8 +158,8 @@ abbrev HasFullyFaithfulFinitePresentationPresentations : Prop :=
     AlgebraicStacks.IsLocallyOfFiniteType B S hS f → IsSurjective B S hS f →
       AlgebraicStacks.IsFlat B S hS f →
         ∃ (𝒴 : AlgebraicStacks.{u, w} B S hS) (i : 𝒴 ⟶ 𝒳),
-          (CatFiberedInGroupoids.homFunctor i.hom).Full ∧
-            (CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full ∧
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
             HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒴
 
 /-! ### Condition (2) of Stacks 06MP travels along an equivalence over the site -/
@@ -167,7 +169,7 @@ surjective.** Such a 1-morphism is the forward 1-morphism of an equivalence over
 by **Stacks 003Z**, and an equivalence over the site induces a bijection on the spaces of points of
 **Stacks 04XG**. -/
 theorem isSurjective_of_isEquivalenceFunctor {𝒴 𝒲 : AlgebraicStacks.{u, w} B S hS} (e : 𝒴 ⟶ 𝒲)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom)) :
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)) :
     IsSurjective B S hS e := by
   classical
   obtain ⟨e', he'⟩ := exists_basedEquivalence_functor_eq B S hS 𝒴.val 𝒲.val e.hom.hom he
@@ -189,7 +191,7 @@ smooth-diagram tests of **Stacks 06PW** and **Stacks 06Q2** into the relative pr
 bottom by **Stacks 0459**. -/
 theorem hasLocallyOfFinitePresentationFlatFieldSpectrumCover_of_isEquivalenceFunctor
     {𝒴 𝒲 : AlgebraicStacks.{u, w} B S hS} (e : 𝒴 ⟶ 𝒲)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (h : HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒴) :
     HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒲 := by
   classical
@@ -262,17 +264,17 @@ hypothesis replaced by the full faithfulness it was used to produce: the factori
 faithful because the 1-morphism is, and essentially surjective by construction. -/
 theorem isEquivalence_toEssImageBased_of_full_of_faithful
     {𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (i : 𝒴 ⟶ 𝒵)
-    (hfull : (CatFiberedInGroupoids.homFunctor i.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i.hom).Faithful) :
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful) :
     Functor.IsEquivalence (AlgebraicStacks.toEssImageBased i).toFunctor := by
-  change Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor i.hom).toEssImage
-  have _hfull : (CatFiberedInGroupoids.homFunctor i.hom).Full := hfull
-  have _hfaithful : (CatFiberedInGroupoids.homFunctor i.hom).Faithful := hfaithful
-  have : (CatFiberedInGroupoids.homFunctor i.hom).toEssImage.Full :=
+  change Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage
+  have _hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full := hfull
+  have _hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful := hfaithful
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage.Full :=
     Functor.Full.toEssImage _
-  have : (CatFiberedInGroupoids.homFunctor i.hom).toEssImage.Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage.Faithful :=
     Functor.Faithful.toEssImage _
-  have : (CatFiberedInGroupoids.homFunctor i.hom).toEssImage.EssSurj :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).toEssImage.EssSurj :=
     Functor.EssSurj.toEssImage
   exact Functor.IsEquivalence.mk
 
@@ -308,9 +310,9 @@ theorem exists_isReducedLocallyNoetherianUniquePointSubstack
   obtain ⟨e, he⟩ := exists_basedEquivalence_functor_eq B S hS 𝒴.val
     (AlgebraicStacks.essImageFibered i) (AlgebraicStacks.toEssImageBased i) hequiv
   have hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒵 (CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
+      (fullSubcategoryBased 𝒵 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
     (isAlgebraicStack_iff_of_equivalence B S hS e).mp 𝒴.property
-  refine ⟨(CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance, hP, ?_⟩
+  refine ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance, hP, ?_⟩
   exact hasLocallyOfFinitePresentationFlatFieldSpectrumCover_of_isEquivalenceFunctor B S hS
     (Bicategory.InducedBicategory.mkHom
       (Bicategory.InducedBicategory.mkHom (AlgebraicStacks.toEssImageBased i))) hequiv hcov
@@ -335,3 +337,4 @@ theorem existsUnique_isReducedLocallyNoetherianUniquePointSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

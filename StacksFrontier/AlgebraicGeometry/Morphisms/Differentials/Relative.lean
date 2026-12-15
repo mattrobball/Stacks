@@ -34,21 +34,23 @@ content is in the representability of the derivations functor.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The sheaf of relative differentials of a morphism of schemes, formed over the inverse
 image of the structure sheaf of the base. -/
-noncomputable def relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S) : X.Modules :=
+noncomputable def relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : X.Modules :=
   SheafOfModules.moduleOfDifferentials (inverseImageStructureMap f)
 
 /-- The universal relative derivation of the structure sheaf of the source of a morphism of
 schemes into its sheaf of relative differentials. -/
 @[ega "IV 16.5.3"]
-noncomputable def universalRelativeDerivation {X S : Scheme.{u}} (f : X ⟶ S) :
+noncomputable def universalRelativeDerivation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     SheafOfModules.SheafDerivation (inverseImageStructureMap f) (relativeDifferentials f) :=
   SheafOfModules.universalDerivation (inverseImageStructureMap f)
 
@@ -58,7 +60,7 @@ over an open `W` of `S`, `f^♯` is the unit of `f⁻¹ ⊣ f_*` at `𝒪_S` fol
 
 This is the definition of `AlgebraicGeometry.inverseImageStructureMap` as the adjunct of `f.c`,
 read on sections. -/
-theorem app_eq_inverseImageStructureMap {X S : Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
+theorem app_eq_inverseImageStructureMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
     (r : Γ(S, W)) :
     (f.app W).hom r =
       (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f.base).unit.app S.sheaf ≫
@@ -77,7 +79,7 @@ theorem app_eq_inverseImageStructureMap {X S : Scheme.{u}} (f : X ⟶ S) (W : S.
 The vanishing of a relative derivation on the image of the structural map `f⁻¹𝒪_S ⟶ 𝒪_X` is one
 of the defining conditions of `AlgebraicGeometry.SheafOfModules.SheafDerivation`; this is that
 condition read through `AlgebraicGeometry.Scheme.Hom.app_eq_inverseImageStructureMap`. -/
-theorem universalRelativeDerivation_d_app_eq_zero {X S : Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
+theorem universalRelativeDerivation_d_app_eq_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
     (r : Γ(S, W)) : (universalRelativeDerivation f).d ((f.app W).hom r) = 0 :=
   (congrArg (fun y : Γ(X, f ⁻¹ᵁ W) ↦ (universalRelativeDerivation f).d y)
     (app_eq_inverseImageStructureMap f W r)).trans
@@ -86,3 +88,4 @@ theorem universalRelativeDerivation_d_app_eq_zero {X S : Scheme.{u}} (f : X ⟶ 
           S.sheaf).hom.app (Opposite.op W)).hom r))
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

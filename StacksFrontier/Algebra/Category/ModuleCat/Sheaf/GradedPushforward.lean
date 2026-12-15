@@ -97,11 +97,13 @@ map relates them, and the module sections of a sheaf and of its direct image sha
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m v u a' v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -360,7 +362,7 @@ noncomputable def semilinearHomEquiv (φ : GradedAlgebra.SemilinearHom u σ B A)
     { app := fun i => semilinearComponent θ i
       map_smul := fun n i V x b => θ.map_smul_right n i V x b }
   invFun h :=
-    { app := fun i V => homSections (h.app i) V
+    { app := fun i V => Root.SheafOfModules.homSections (h.app i) V
       map_smul := fun i V s x => (h.app i).val.app V |>.hom.map_smul s x
       naturality := fun i {V W} k x => PresheafOfModules.naturality_apply (h.app i).val k x
       map_smul_right := fun n i V x b => h.map_smul n i V x b }
@@ -419,3 +421,4 @@ end DifferentialGraded
 end GradedModule
 
 end SheafOfModules
+end Stacks

@@ -51,9 +51,10 @@ because `X` is orthogonal on the left to the acyclic modules.
   flip in the other direction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -376,3 +377,4 @@ theorem isIso_derivedTensorFunctorCounit_flip_of_leftOrthogonal
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

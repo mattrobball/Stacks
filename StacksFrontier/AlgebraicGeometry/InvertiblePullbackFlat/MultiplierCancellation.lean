@@ -39,14 +39,14 @@ universe u
 namespace Stacks.Meromorphic
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (L : X.Modules)
-  (s : MeromorphicSection X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
 
 /-- **The multiplier map of [Stacks, Tag 0BD7] is multiplication by `s`.** The section `φ^*(g) s`
 over `φ^{-1}(V)` is the image of the pullback `φ^*(g)` under multiplication by `s`. -/
 theorem pullbackMeromorphicMul_val_app_eq (V : Y.Opens)
-    (a : (totalQuotientSheafAsModule Y).val.obj (op V)) :
+    (a : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op V)) :
     (pullbackMeromorphicMul f L s).val.app (op V) a
-      = (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app
+      = (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app
           (op (f ⁻¹ᵁ V : X.Opens))).hom
           (((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom a) := rfl
 
@@ -55,49 +55,49 @@ multipliers on an open of the base whose products with `s` agree have the same p
 `𝒦_X` — the step that lets a relation between the multipliers be read off a relation between the
 sections of `ℒ` they produce. -/
 theorem pullback_eq_of_pullbackMeromorphicMul_eq
-    (hs : IsRegularMeromorphicSection X.sheaf L s) (V : Y.Opens)
-    {a b : (totalQuotientSheafAsModule Y).val.obj (op V)}
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) (V : Y.Opens)
+    {a b : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op V)}
     (hab : (pullbackMeromorphicMul f L s).val.app (op V) a
       = (pullbackMeromorphicMul f L s).val.app (op V) b) :
     ((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom a
       = ((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom b :=
-  SheafOfModules.app_injective_of_mono hs (op (f ⁻¹ᵁ V : X.Opens))
+  CategoryTheory.SheafOfModules.app_injective_of_mono hs (op (f ⁻¹ᵁ V : X.Opens))
     ((pullbackMeromorphicMul_val_app_eq f L s V a).symm.trans
       (hab.trans (pullbackMeromorphicMul_val_app_eq f L s V b)))
 
 /-- Multiplication by `s` commutes with restriction to an open `W` of the preimage: the
 restriction of `φ^*(g) s` is the restriction of `φ^*(g)` multiplied by `s`. -/
 theorem restrict_pullbackMeromorphicMul_val_app (V : Y.Opens) {W : X.Opens}
-    (hW : W ≤ (f ⁻¹ᵁ V : X.Opens)) (a : (totalQuotientSheafAsModule Y).val.obj (op V)) :
-    (meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
+    (hW : W ≤ (f ⁻¹ᵁ V : X.Opens)) (a : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op V)) :
+    (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
         ((pullbackMeromorphicMul f L s).val.app (op V) a)
-      = (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
+      = (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
           (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf).obj.map (homOfLE hW).op).hom
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hW).op).hom
               (((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom a)) := by
   rw [pullbackMeromorphicMul_val_app_eq]
   exact (PresheafOfModules.naturality_apply
-    ((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val (homOfLE hW).op
+    ((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val (homOfLE hW).op
       (((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom a)).symm
 
 /-- **The common factor `s` cancels on an arbitrary open of the preimage.** If the products
 `φ^*(g) s` of two meromorphic multipliers with a regular `s` agree merely on an open `W` of
 `φ^{-1}(V)`, then the pullbacks of the two multipliers to `𝒦_X` already agree on `W`. -/
 theorem restrict_pullback_eq_of_restrict_pullbackMeromorphicMul_eq
-    (hs : IsRegularMeromorphicSection X.sheaf L s) (V : Y.Opens) {W : X.Opens}
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) (V : Y.Opens) {W : X.Opens}
     (hW : W ≤ (f ⁻¹ᵁ V : X.Opens))
-    {a b : (totalQuotientSheafAsModule Y).val.obj (op V)}
-    (hab : (meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
+    {a b : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op V)}
+    (hab : (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
         ((pullbackMeromorphicMul f L s).val.app (op V) a)
-      = (meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
+      = (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.restrictₛₗ (homOfLE hW).op
         ((pullbackMeromorphicMul f L s).val.app (op V) b)) :
     ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).obj.map (homOfLE hW).op).hom
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hW).op).hom
           (((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom a)
       = ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-          X.totalQuotientSheaf).obj.map (homOfLE hW).op).hom
+          (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hW).op).hom
             (((Scheme.ringSheafPullbackOfFlat f).hom.app (op V)).hom b) :=
-  SheafOfModules.app_injective_of_mono hs (op W)
+  CategoryTheory.SheafOfModules.app_injective_of_mono hs (op W)
     ((restrict_pullbackMeromorphicMul_val_app f L s V hW a).symm.trans
       (hab.trans (restrict_pullbackMeromorphicMul_val_app f L s V hW b)))
 

@@ -95,10 +95,11 @@ with that of the field only after the stalk at the generic point is unfolded.
 * [Stacks Project, Tag 0AEN](https://stacks.math.columbia.edu/tag/0AEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open AlgebraicGeometry AlgebraicGeometry.Space
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry AlgebraicGeometry.Space
 open scoped CategoryTheory.MonObj
 
 universe w u
@@ -107,13 +108,13 @@ namespace Deformation.Artin
 
 section Size
 
-variable {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- An abelian variety over `k` lies in every big fppf site containing `Spec k`: it is of finite
 type over `k` and quasi-compact. -/
 theorem contains_left_of_isAbelianVariety (hk : 𝒞.Contains (Spec (.of k)))
-    (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A] : 𝒞.Contains A.left :=
-  (Scheme.size_le_of_locallyOfFiniteType A.hom).trans_lt hk
+    (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] : 𝒞.Contains A.left :=
+  (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType A.hom).trans_lt hk
 
 variable (K : Type u) [Field K]
 
@@ -121,7 +122,7 @@ variable (K : Type u) [Field K]
 `Spec K`: they are of finite type over `K`. -/
 theorem contains_spec_triangleLevel (hK : 𝒞.Contains (Spec (.of K))) (n : ℕ) :
     𝒞.Contains (Spec (.of (triangleLevel K n))) :=
-  Scheme.size_Spec_lt_of_finiteType 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit K _ hK
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit K _ hK
 
 /-- The cardinality of the completion `K[x, y]^∧` is at most `max ℵ₀ #K ^ ℵ₀`: an element is a
 sequence of residues of polynomials. -/
@@ -141,8 +142,8 @@ theorem mk_triangleCompletion_le :
 /-- The completion `K[x, y]^∧` lies in every big fppf site containing `Spec K`. -/
 theorem contains_spec_triangleCompletion (hK : 𝒞.Contains (Spec (.of K))) :
     𝒞.Contains (Spec (.of (triangleCompletion K))) :=
-  Scheme.size_Spec_lt_of_mk_le 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit _ hK
-    ((mk_triangleCompletion_le K).trans_eq (by rw [Scheme.size_Spec]))
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit _ hK
+    ((mk_triangleCompletion_le K).trans_eq (by rw [AlgebraicGeometry.Scheme.size_Spec]))
 
 end Size
 
@@ -150,14 +151,14 @@ end Size
 
 section ClassComparison
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
   (G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS))
   [G.IsCommutative]
-  [∀ U : BigFppfOver 𝒞 S hS, HasSheafify ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    ((BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 S hS, HasSheafify ((AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasExt.{w} (Sheaf ((AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    ((AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
 
@@ -166,15 +167,15 @@ cohomology class (`AlgebraicGeometry.Space.quotientStackTrivialActionClass`) of 
 objects has infinite order while every object over the vertex of the cocone has a class of finite
 order: the class is compatible with pullback (`quotientStackTrivialActionClass_map`). -/
 theorem not_isEffectiveSystem_quotientStack_of_not_isOfFinAddOrder {J : Type*} [Category* J]
-    (ξ : J ⥤ (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+    (ξ : J ⥤ (AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
       (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj)
-    (c : Cocone (ξ ⋙ (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩
+    (c : Cocone (ξ ⋙ (AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩
       G.obj.X (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p)) (j : J)
-    (htors : ∀ x, (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩
+    (htors : ∀ x, (AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩
       G.obj.X (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p.obj x =
         c.pt → IsOfFinAddOrder (quotientStackTrivialActionClass.{w} G x))
     (hfree : ¬ IsOfFinAddOrder (quotientStackTrivialActionClass.{w} G (ξ.obj j))) :
-    ¬ IsEffectiveSystem (Stack.quotientStackOfAction
+    ¬ IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStackOfAction
       ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X (𝟙_ (Over (baseS 𝒞 S hS)))
         G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p ξ c :=
   not_isEffectiveSystem_of_not_isOfFinAddOrder_of_addMonoidHom _ _
@@ -188,15 +189,15 @@ end ClassComparison
 
 section Free
 
-variable {k : Type u} [Field k] {𝒞 : BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
-  {A : Over (Spec (.of k))} [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
+variable {k : Type u} [Field k] {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
+  {A : Over (Spec (.of k))} [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
   (hRA : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel A.left.functionField n))))
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasSheafify ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasSheafify ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasExt.{w} (Sheaf ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- `Deformation.Artin.not_isOfFinAddOrder_quotientStackTrivialActionClass_triangleObject`, for
 the group algebraic space `GroupAlgebraicSpace.ofGroupScheme A hA` of `A`, which is
@@ -216,17 +217,17 @@ theorem not_isEffectiveSystem_triangleSystem
     [Infinite k] (hdim : 1 ≤ Stacks.Groupoids.abelianVarietyDimension A) :
     letI := functionFieldAlgebra A
     ∀ (c : Cocone (triangleSystem A.left.functionField 𝒞 hk hRA hA (genericPointOverField A) ⋙
-        (Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
+        (AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).obj.X (𝟙_ (Over (baseS 𝒞 _ hk)))
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).property
           (isAlgebraicSpace_baseS 𝒞 _ hk)).p)),
-      (∀ x, (Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
+      (∀ x, (AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).obj.X (𝟙_ (Over (baseS 𝒞 _ hk)))
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).property
           (isAlgebraicSpace_baseS 𝒞 _ hk)).p.obj x = c.pt →
         IsOfFinAddOrder (quotientStackTrivialActionClass.{w}
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA) x)) →
-      ¬ IsEffectiveSystem (Stack.quotientStackOfAction
+      ¬ IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStackOfAction
           ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).obj.X (𝟙_ (Over (baseS 𝒞 _ hk)))
           (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA).property
@@ -241,7 +242,7 @@ end Free
 
 section Limit
 
-variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K] {𝒞 : BigFppfSite.{u}}
+variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K] {𝒞 : AlgebraicGeometry.BigFppfSite.{u}}
   {hk : 𝒞.Contains (Spec (.of k))} (hR : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel K n))))
   (hL : 𝒞.Contains (Spec (.of (triangleCompletion K))))
 
@@ -277,14 +278,14 @@ variable (k) in
 /-- Every transition map of `Deformation.Artin.triangleLevelSystem` has locally nilpotent
 kernel. -/
 theorem locallyNilpotent_ker_triangleLevelSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n) :
-    (RingHom.ker ((triangleLevelSystem k K).map f).hom.toRingHom).LocallyNilpotent :=
+    (Ideal.LocallyNilpotent (RingHom.ker ((triangleLevelSystem k K).map f).hom.toRingHom)) :=
   locallyNilpotent_ker_powQuotientDiagram_map k _ f
 
 /-- The scheme of the `n`-th level of `Deformation.Artin.triangleSiteSystem` is `Spec R_n`, for
 `R_n` the `n`-th level of the inverse system of thickenings of the triangle over `K`, regarded as
 `k`-algebras; this is the identity, natural in `n`. -/
 def triangleSiteSystemSpecHom :
-    triangleSiteSystem K 𝒞 hk hR ⋙ BigFppfOver.toScheme 𝒞 _ hk ⟶
+    triangleSiteSystem K 𝒞 hk hR ⋙ AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk ⟶
       specSystem (powQuotientDiagram k (triangleIdeal K)) :=
   NatTrans.ofSequence (fun n => 𝟙 (Spec (.of (triangleLevel K n)))) (fun n =>
     (Category.comp_id _).trans (Eq.trans (by
@@ -294,7 +295,7 @@ def triangleSiteSystemSpecHom :
 /-- The scheme map underlying a transition map of `Deformation.Artin.triangleSiteSystem` is the
 map of spectra of the corresponding transition map of the thickenings, as `k`-algebras. -/
 theorem toScheme_map_triangleSiteSystem_map {i j : ℕ} (g : i ⟶ j) :
-    (BigFppfOver.toScheme 𝒞 _ hk).map ((triangleSiteSystem K 𝒞 hk hR).map g) =
+    (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk).map ((triangleSiteSystem K 𝒞 hk hR).map g) =
       Scheme.Spec.map (CommRingCat.ofHom
         ((powQuotientDiagram k (triangleIdeal K)).map g.op).hom.toRingHom).op :=
   (Category.comp_id _).symm.trans
@@ -302,8 +303,8 @@ theorem toScheme_map_triangleSiteSystem_map {i j : ℕ} (g : i ⟶ j) :
 
 variable (k) in
 /-- The spectrum of the completion `K[x, y]^∧` as an object of the big fppf site of `Spec k`. -/
-def triangleLimitSite : BigFppfOver 𝒞 (Spec (.of k)) hk :=
-  BigFppfOver.mk 𝒞 _ hk hL (specOverField k K (triangleCompletion K)).hom
+def triangleLimitSite : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk :=
+  AlgebraicGeometry.BigFppfOver.mk 𝒞 _ hk hL (AlgebraicGeometry.specOverField k K (triangleCompletion K)).hom
 
 /-- The structure morphism of `Spec K[x, y]^∧`, as an object of the big fppf site of `Spec k`, is
 the spectrum of the structure map of the `k`-algebra `K[x, y]^∧`, the vertex of
@@ -317,7 +318,7 @@ theorem inclusion_map_triangleLimitSite_hom :
 /-- The closed immersion `X_n ⟶ Spec K[x, y]^∧` in the big fppf site, induced by the leg of the
 limit cone at `n`. -/
 def triangleLimitSiteι (n : ℕ) : triangleSite K 𝒞 hk hR n ⟶ triangleLimitSite k K hL :=
-  BigFppfOver.homMk 𝒞 _ hk hL _
+  AlgebraicGeometry.BigFppfOver.homMk 𝒞 _ hk hL _
     (Spec.map (CommRingCat.ofHom (AdicCompletion.evalₐ (triangleIdeal K) (n + 1)).toRingHom)) (by
     change _ ≫ Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
     rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
@@ -330,8 +331,8 @@ def triangleLimitCocone : Cocone (triangleSiteSystem K 𝒞 hk hR) where
   pt := triangleLimitSite k K hL
   «ι» := NatTrans.ofSequence (fun n => triangleLimitSiteι K hR hL n) (fun n => by
     refine Eq.trans ?_ (Category.comp_id _).symm
-    apply (BigFppfOver.toScheme 𝒞 _ hk).map_injective
-    refine ((BigFppfOver.toScheme 𝒞 _ hk).map_comp _ _).trans ?_
+    apply (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk).map_injective
+    refine ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk).map_comp _ _).trans ?_
     refine (congrArg (· ≫ _)
       (toScheme_map_triangleSiteSystem_map K hR (homOfLE (Nat.le_succ n)))).trans ?_
     refine (Spec.map_comp _ _).symm.trans (congrArg Spec.map ?_)
@@ -341,7 +342,7 @@ def triangleLimitCocone : Cocone (triangleSiteSystem K 𝒞 hk hR) where
 /-- The scheme map underlying the leg at `n` of `Deformation.Artin.triangleLimitCocone` is the map
 of spectra of the leg at `n` of `Deformation.Artin.triangleCompletionCone`. -/
 theorem toScheme_map_triangleLimitCocone_ι_app (n : ℕ) :
-    (BigFppfOver.toScheme 𝒞 _ hk).map ((triangleLimitCocone (hk := hk) K hR hL).ι.app n) =
+    (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk).map ((triangleLimitCocone (hk := hk) K hR hL).ι.app n) =
       Spec.map (CommRingCat.ofHom ((triangleCompletionCone k K).π.app (.op n)).hom.toRingHom) :=
   rfl
 
@@ -351,17 +352,17 @@ end Limit
 
 section Stack
 
-open GroupAlgebraicSpace
+open _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace
   (isOfFinAddOrder_quotientStackTrivialActionClass_of_iso_spec_triangleCompletion)
 
-variable {k : Type u} [Field k] (𝒞 : BigFppfSite.{u}) (hk : 𝒞.Contains (Spec (.of k)))
-  (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
+variable {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u}) (hk : 𝒞.Contains (Spec (.of k)))
+  (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A]
 
 /-- **The classifying stack `[Spec(k)/A]`** of an abelian variety `A` over `k`, over the big fppf
 site of `Spec k`: the quotient stack (Stacks 044Q) of the trivial action on `Spec k` of the group
 algebraic space of `A` (Stacks 043I). -/
 abbrev abelianVarietyClassifyingStack :=
-  Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
+  AlgebraicGeometry.Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
     (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A
       (contains_left_of_isAbelianVariety 𝒞 hk A)).obj.X
     (𝟙_ (Over (baseS 𝒞 _ hk)))
@@ -369,21 +370,21 @@ abbrev abelianVarietyClassifyingStack :=
       (contains_left_of_isAbelianVariety 𝒞 hk A)).property
     (isAlgebraicSpace_baseS 𝒞 _ hk)
 
-variable [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasSheafify ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u})]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    ((BigFppfOver.topology 𝒞 _ hk).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasSheafify (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
-      (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasExt.{w} (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
-      (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    EnoughInjectives (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
-      (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
+variable [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasSheafify ((AlgebraicGeometry.BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u}]
+  [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasExt.{w} (Sheaf ((AlgebraicGeometry.BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u})]
+  [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    ((AlgebraicGeometry.BigFppfOver.topology 𝒞 _ hk).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasSheafify (AlgebraicGeometry.BigFppfOver.topology 𝒞 (AlgebraicGeometry.BigFppfOver.objScheme 𝒞 _ hk V)
+      (AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u}]
+  [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology 𝒞 (AlgebraicGeometry.BigFppfOver.objScheme 𝒞 _ hk V)
+      (AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
+  [∀ V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.topology 𝒞 (AlgebraicGeometry.BigFppfOver.objScheme 𝒞 _ hk V)
+      (AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
 
 /-- **Stacks Project, Tag 0CXX.** Let `k` be an algebraically closed field which is not the
 algebraic closure of a finite field, let `A` be an abelian variety over `k` with `1 ≤ dim A`, and
@@ -414,7 +415,7 @@ theorem exists_nonEffectiveSystem_quotientStack_abelianVariety [IsAlgClosed k]
       Nonempty (IsLimit cS) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j), Function.Surjective (R.map g).hom) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j),
-        (RingHom.ker (R.map g).hom.toRingHom).LocallyNilpotent) ∧
+        (Ideal.LocallyNilpotent (RingHom.ker (R.map g).hom.toRingHom))) ∧
       (∀ {i j : ℕ} (g : i ⟶ j), (schemeOverField k 𝒞 hk).map
           ((ξ ⋙ (abelianVarietyClassifyingStack 𝒞 hk A).p).map g) ≫ (f j).hom =
         (f i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom).op) ∧
@@ -427,7 +428,7 @@ theorem exists_nonEffectiveSystem_quotientStack_abelianVariety [IsAlgClosed k]
   by
     have hA := contains_left_of_isAbelianVariety 𝒞 hk A
     have hK : 𝒞.Contains (Spec (.of A.left.functionField)) :=
-      BigFppfSite.contains_spec_functionField 𝒞 hA
+      AlgebraicGeometry.BigFppfSite.contains_spec_functionField 𝒞 hA
     have hR := contains_spec_triangleLevel 𝒞 A.left.functionField hK
     have hL := contains_spec_triangleCompletion 𝒞 A.left.functionField hK
     let ξ := triangleSystem A.left.functionField 𝒞 hk hR hA (genericPointOverField A)
@@ -449,7 +450,7 @@ theorem exists_nonEffectiveSystem_quotientStack_abelianVariety [IsAlgClosed k]
     · exact (Category.id_comp _).trans (inclusion_map_triangleLimitSite_hom _ hL)
     · exact not_isEffectiveSystem_triangleSystem hA hR hdim _ fun x hx =>
         isOfFinAddOrder_quotientStackTrivialActionClass_of_iso_spec_triangleCompletion
-          A hA A.left.functionField x (eqToIso (congrArg (BigFppfOver.objScheme 𝒞 _ hk) hx))
+          A hA A.left.functionField x (eqToIso (congrArg (AlgebraicGeometry.BigFppfOver.objScheme 𝒞 _ hk) hx))
 
 /-- **`[Spec(k)/A]` does not satisfy strong formal effectiveness** (Tag 0CXT), for `k` an
 algebraically closed field which is not the algebraic closure of a finite field and `A` an
@@ -461,7 +462,7 @@ theorem not_isStronglyFormallyEffective_quotientStack_abelianVariety [IsAlgClose
     (hdim : 1 ≤ Stacks.Groupoids.abelianVarietyDimension A) :
     ¬ IsStronglyFormallyEffective 𝒞 (Spec (CommRingCat.of k)) hk
       (abelianVarietyClassifyingStack 𝒞 hk A).p
-      (Stack.isFiberedInGroupoids_quotientStack _) := by
+      (AlgebraicGeometry.Stack.isFiberedInGroupoids_quotientStack _) := by
   obtain ⟨R, cS, ξ, c, f, fL, ⟨hlim⟩, hsurj, hnil, h1, h2, h3, hne⟩ :=
     exists_nonEffectiveSystem_quotientStack_abelianVariety.{w} 𝒞 hk A hkinf hdim
   intro hSFE
@@ -473,3 +474,4 @@ end Stack
 end Deformation.Artin
 
 end
+end Stacks

@@ -93,7 +93,7 @@ are stated in the standard model, so that is the model here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit
   isIso_derivedPushforwardUnit_app_of_isKInjective)
 
@@ -287,7 +287,7 @@ degrees `≥ c` then so does `Rf_* E`, for an arbitrary morphism of schemes.
 
 `Rf_*` is computed by K-injective resolutions, which is the hypothesis of
 `Stacks.SmallDerivedCategory.isGE_obj_of_isGE`. -/
-theorem isGE_derivedPushforward_obj_modules (E : DerivedCategory.{u + 1} X.Modules) (c : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.isGE_derivedPushforward_obj_modules (E : DerivedCategory.{u + 1} X.Modules) (c : ℤ)
     (hE : E.IsGE c) : ((derivedPushforward f.toLRSHom.toShHom).obj E).IsGE c :=
   Stacks.SmallDerivedCategory.isGE_obj_of_isGE
     (modulePushforward f.toLRSHom.toShHom) (derivedPushforward f.toLRSHom.toShHom)
@@ -301,9 +301,9 @@ quasi-coherent cohomology.** For `f` quasi-compact and quasi-separated, every co
 In degrees `m ≥ n` this sheaf is the classical higher direct image `R^{m-n}f_* M`, quasi-coherent
 by [Stacks, Tag 01XJ]; in degrees `m < n` it vanishes, `M[n]` lying in degrees `≥ n` and `Rf_*`
 preserving that bound. -/
-theorem derivedCategoryB_derivedPushforward_singleFunctor_obj [QuasiCompact f] [QuasiSeparated f]
+theorem _root_.Stacks.AlgebraicGeometry.derivedCategoryB_derivedPushforward_singleFunctor_obj [QuasiCompact f] [QuasiSeparated f]
     (M : X.Modules) (hM : M.IsQuasicoherent) (n : ℤ) :
-    DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
+    Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules n).obj M)) := by
   have : M.IsQuasicoherent := hM
@@ -320,8 +320,8 @@ theorem derivedCategoryB_derivedPushforward_singleFunctor_obj [QuasiCompact f] [
       (Stacks.AlgebraicGeometry.HigherDirectImageQcoh.isQuasicoherent_rightDerived f M k)
   · have hge : ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules n).obj M)).IsGE n :=
-      isGE_derivedPushforward_obj_modules f _ n inferInstance
-    exact DerivedCategoryB.zero_mem_of_isWeakSerre _
+      Stacks.AlgebraicGeometry.isGE_derivedPushforward_obj_modules f _ n inferInstance
+    exact Stacks.DerivedCategoryB.zero_mem_of_isWeakSerre _
       (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre S) _
       (DerivedCategory.isZero_of_isGE _ n m hnm (hX := hge))
 
@@ -337,15 +337,15 @@ is `derivedCategoryB_derivedPushforward_singleFunctor_obj`, the preservation of 
 part (2) in the form `isZero_homology_derivedPushforward_of_isBasis`, whose basis and degree come
 from [Stacks, Tag 01XJ]. Quasi-coherent modules form a weak Serre subcategory by
 [Stacks, Tag 01LA]. -/
-theorem derivedCategoryB_derivedPushforward_of_compactSpace [QuasiCompact f] [QuasiSeparated f]
+theorem _root_.Stacks.AlgebraicGeometry.derivedCategoryB_derivedPushforward_of_compactSpace [QuasiCompact f] [QuasiSeparated f]
     [CompactSpace S] (E : DerivedCategory.{u + 1} X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
-    DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
+    Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((derivedPushforward f.toLRSHom.toShHom).obj E) := by
-  obtain ⟨N, B, hB, hvan⟩ := exists_isBasis_isZero_rightDerivedPlus_sectionsOnPreimage f
+  obtain ⟨N, B, hB, hvan⟩ := Stacks.AlgebraicGeometry.exists_isBasis_isZero_rightDerivedPlus_sectionsOnPreimage f
   let _ := Functor.IsRightDerivedFunctor.commShift (derivedPushforward f.toLRSHom.toShHom)
     (derivedPushforwardUnit f.toLRSHom.toShHom)
-    (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace))
+    (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing X.toSheafedSpace))
       (ComplexShape.up ℤ)) ℤ
   have := Stacks.Perfect.CechAugmentation.isTriangulated_of_isRightDerivedFunctor
     (modulePushforward f.toLRSHom.toShHom) (derivedPushforward f.toLRSHom.toShHom)
@@ -353,13 +353,13 @@ theorem derivedCategoryB_derivedPushforward_of_compactSpace [QuasiCompact f] [Qu
   exact Stacks.SmallDerivedCategory.derivedCategoryB_obj_of_isLE_bound
     (derivedPushforward f.toLRSHom.toShHom)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-    (isQuasicoherentModules_isClosedUnderIsomorphisms X) (isQuasicoherentModules_containsZero X)
+    (Stacks.AlgebraicGeometry.isQuasicoherentModules_isClosedUnderIsomorphisms X) (Stacks.AlgebraicGeometry.isQuasicoherentModules_containsZero X)
     (SheafOfModules.isQuasicoherent S.ringCatSheaf)
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre S)
-    (fun M hM n ↦ derivedCategoryB_derivedPushforward_singleFunctor_obj f M hM n)
-    (fun K c hK ↦ isGE_derivedPushforward_obj_modules f K c hK) ((N : ℤ) - 1)
+    (fun M hM n ↦ Stacks.AlgebraicGeometry.derivedCategoryB_derivedPushforward_singleFunctor_obj f M hM n)
+    (fun K c hK ↦ Stacks.AlgebraicGeometry.isGE_derivedPushforward_obj_modules f K c hK) ((N : ℤ) - 1)
     (fun K hK c hc ↦ (DerivedCategory.isLE_iff _ _).2 fun m hm ↦
-      isZero_homology_derivedPushforward_of_isBasis f hB hvan K hK c hc m (by omega))
+      Stacks.AlgebraicGeometry.isZero_homology_derivedPushforward_of_isBasis f hB hvan K hK c hc m (by omega))
     E hE
 
 /-- **Stacks 08D5, part (1).** Let `f : X ⟶ S` be a quasi-compact and quasi-separated morphism of
@@ -371,11 +371,11 @@ Quasi-coherence is local on the target and `Rf_*` commutes with restriction to a
 `AlgebraicGeometry.isQuasicoherent_derivedPushforward_of_compactTarget`; the affine case is
 `preservesQuasicoherentOnCompactTarget`. -/
 @[stacks 08D5 "quasi_coherent_direct_image"]
-theorem isQuasicoherent_derivedPushforward [QuasiCompact f] [QuasiSeparated f]
-    (E : QuasicoherentDerivedCategory X) :
-    DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
-      ((RingedSpace.derivedPushforward f.toLRSHom.toShHom).obj E.obj) :=
-  isQuasicoherent_derivedPushforward_of_compactTarget preservesQuasicoherentOnCompactTarget f E
+theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_derivedPushforward [QuasiCompact f] [QuasiSeparated f]
+    (E : Stacks.AlgebraicGeometry.QuasicoherentDerivedCategory X) :
+    Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedPushforward f.toLRSHom.toShHom).obj E.obj) :=
+  Stacks.AlgebraicGeometry.isQuasicoherent_derivedPushforward_of_compactTarget Stacks.AlgebraicGeometry.preservesQuasicoherentOnCompactTarget f E
 
 end AlgebraicGeometry
 

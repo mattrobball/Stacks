@@ -37,8 +37,9 @@ induced by the restricted map on sections.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -151,8 +152,8 @@ private lemma finitePresentationRel_iff_of_localizedBase
     Module.finitePresentationRel_comp⟩
 
 private lemma finitePresentationRel_basicOpen_of_isLocalized
-    {X S : Scheme.{u}} (f : X ⟶ S) (M : X.Modules)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M : X.Modules)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
     (hUV : U ≤ f ⁻¹ᵁ V) (r : Γ(X, U))
     (hLoc : letI : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
         (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
@@ -173,7 +174,7 @@ private lemma finitePresentationRel_basicOpen_of_isLocalized
   let : IsScalarTower Γ(S, V) Γ(X, U) Γ(X, X.basicOpen r) :=
     .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.appLE_map])
+        AlgebraicGeometry.Scheme.Hom.appLE_map])
   let : Module Γ(X, U) Γ(M, X.basicOpen r) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen r))
   let : IsScalarTower Γ(X, U) Γ(X, X.basicOpen r) Γ(M, X.basicOpen r) :=
@@ -183,8 +184,8 @@ private lemma finitePresentationRel_basicOpen_of_isLocalized
   exact finitePresentationRel_of_localizedModule r (basicOpenSectionMap M r) h
 
 private lemma finitePresentationRel_iff_base_basicOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (M : X.Modules)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (M : X.Modules)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (b : Γ(S, V))
     (hUb : U ≤ f ⁻¹ᵁ (S.basicOpen b)) :
     (letI : Algebra Γ(S, V) Γ(X, U) :=
@@ -202,7 +203,7 @@ private lemma finitePresentationRel_iff_base_basicOpen
   let : IsScalarTower Γ(S, V) Γ(S, S.basicOpen b) Γ(X, U) :=
     .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.map_appLE])
+        AlgebraicGeometry.Scheme.Hom.map_appLE])
   have : IsLocalization.Away b Γ(S, S.basicOpen b) :=
     hV.isLocalization_basicOpen b
   have : Algebra.FiniteType Γ(S, S.basicOpen b) Γ(X, U) :=
@@ -210,14 +211,14 @@ private lemma finitePresentationRel_iff_base_basicOpen
   exact finitePresentationRel_iff_of_localizedBase b
 
 private lemma basicOpen_appLE_le_preimage
-    {X S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens} {V : S.Opens} (hUV : U ≤ f ⁻¹ᵁ V) (b : Γ(S, V)) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : X.Opens} {V : S.Opens} (hUV : U ≤ f ⁻¹ᵁ V) (b : Γ(S, V)) :
     X.basicOpen (f.appLE V U hUV b) ≤ f ⁻¹ᵁ S.basicOpen b := by
-  rw [Scheme.basicOpen_appLE]
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE]
   exact inf_le_right
 
 private lemma exists_standard_refinement_of_le_iSup
-    (X : Scheme.{u}) {ι : Type u} (U : ι → X.Opens)
-    (hU : ∀ i, IsAffineOpen (U i)) (V : X.Opens) (hV : IsAffineOpen V)
+    (X : AlgebraicGeometry.Scheme.{u}) {ι : Type u} (U : ι → X.Opens)
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hcover : V ≤ ⨆ i, U i) :
     ∃ (n : ℕ) (f : Fin n → Γ(X, V)) (i : Fin n → ι)
       (g : ∀ j, Γ(X, U (i j))),
@@ -230,7 +231,7 @@ private lemma exists_standard_refinement_of_le_iSup
     intro x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcover x.property)
     obtain ⟨f, g, hfg, hx⟩ :=
-      exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
+      AlgebraicGeometry.exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
     exact ⟨i, f, g, hfg, hfg ▸ hx⟩
   choose i₀ f₀ g₀ hfg₀ hx₀ using hlocal
   obtain ⟨t, ht⟩ := hV.isCompact.elim_finite_subcover
@@ -255,9 +256,9 @@ private lemma exists_standard_refinement_of_le_iSup
   simpa only [iSup_range'] using hcover'
 
 private lemma finitePresentationRel_of_basicOpenCover
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : X.Modules) [M.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) {n : ℕ} (r : Fin n → Γ(X, U))
     (hcover : (⨆ i, X.basicOpen (r i)) = U)
     (h : ∀ i, letI : Algebra Γ(S, V) Γ(X, X.basicOpen (r i)) :=
@@ -282,7 +283,7 @@ private lemma finitePresentationRel_of_basicOpenCover
   let : IsScalarTower Γ(S, V) Γ(X, U) Γ(X, X.basicOpen (r i)) :=
     .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.appLE_map])
+        AlgebraicGeometry.Scheme.Hom.appLE_map])
   let : Module Γ(X, U) Γ(M, X.basicOpen (r i)) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen (r i)))
   let : IsScalarTower Γ(X, U) Γ(X, X.basicOpen (r i))
@@ -296,11 +297,11 @@ private lemma finitePresentationRel_of_basicOpenCover
     (basicOpenSectionMap M (r i)) (h i)
 
 private lemma finitePresentationRel_of_affineOpenCover
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : X.Modules) [M.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) {ι : Type u} (W : ι → X.Opens)
-    (hW : ∀ i, IsAffineOpen (W i)) (hWV : ∀ i, W i ≤ f ⁻¹ᵁ V)
+    (hW : ∀ i, AlgebraicGeometry.IsAffineOpen (W i)) (hWV : ∀ i, W i ≤ f ⁻¹ᵁ V)
     (hcover : U ≤ ⨆ i, W i)
     (h : ∀ i, letI : Algebra Γ(S, V) Γ(X, W i) :=
         (f.appLE V (W i) (hWV i)).hom.toAlgebra;
@@ -323,16 +324,16 @@ private lemma finitePresentationRel_of_affineOpenCover
   exact (congrArg P (heq j).symm).mp (fun _ => hj) ((X.basicOpen_le (r j)).trans hUV)
 
 private lemma finitePresentationRel_over_base_basicOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : X.Modules) [M.IsQuasicoherent]
-    {V : S.Opens} (hV : IsAffineOpen V) (b : Γ(S, V))
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (b : Γ(S, V))
     {ι : Type u} (W : ι → X.Opens)
-    (hW : ∀ i, IsAffineOpen (W i))
+    (hW : ∀ i, AlgebraicGeometry.IsAffineOpen (W i))
     (hWcover : (⨆ i, W i) = f ⁻¹ᵁ V)
     (h : ∀ i, letI : Algebra Γ(S, V) Γ(X, W i) :=
         (f.appLE V (W i) ((le_iSup W i).trans hWcover.le)).hom.toAlgebra;
       Module.FinitePresentationRel Γ(S, V) Γ(X, W i) Γ(M, W i))
-    {T : X.Opens} (hT : IsAffineOpen T)
+    {T : X.Opens} (hT : AlgebraicGeometry.IsAffineOpen T)
     (hTB : T ≤ f ⁻¹ᵁ (S.basicOpen b)) :
     letI : Algebra Γ(S, S.basicOpen b) Γ(X, T) :=
       (f.appLE (S.basicOpen b) T hTB).hom.toAlgebra;
@@ -341,13 +342,13 @@ private lemma finitePresentationRel_over_base_basicOpen
   let d : ∀ i, Γ(X, W i) := fun i => f.appLE V (W i)
     ((le_iSup W i).trans hWcover.le) b
   let W' : ι → X.Opens := fun i => X.basicOpen (d i)
-  have hW' : ∀ i, IsAffineOpen (W' i) := fun i => (hW i).basicOpen (d i)
+  have hW' : ∀ i, AlgebraicGeometry.IsAffineOpen (W' i) := fun i => (hW i).basicOpen (d i)
   have hW'B : ∀ i, W' i ≤ f ⁻¹ᵁ S.basicOpen b := fun i => basicOpen_appLE_le_preimage f _ b
   have hcover : T ≤ ⨆ i, W' i := by
     intro x hx
     have hxB : x ∈ f ⁻¹ᵁ S.basicOpen b := hTB hx
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hWcover.ge (f.preimage_mono (S.basicOpen_le b) hxB))
-    exact Opens.mem_iSup.mpr ⟨i, (Scheme.basicOpen_appLE ..).ge ⟨hi, hxB⟩⟩
+    exact Opens.mem_iSup.mpr ⟨i, (AlgebraicGeometry.Scheme.basicOpen_appLE ..).ge ⟨hi, hxB⟩⟩
   apply finitePresentationRel_of_affineOpenCover f M hT (hV.basicOpen b)
     hTB W' hW' hW'B hcover
   intro i
@@ -358,16 +359,16 @@ private lemma finitePresentationRel_over_base_basicOpen
   exact (finitePresentationRel_iff_base_basicOpen f M (hW' i) hV b (hW'B i)).mp hi
 
 private lemma of_affineSections
-    {X S : Scheme.{u}} (f : X ⟶ S) (M : X.Modules)
-    (h : ∀ (U : X.Opens), IsAffineOpen U →
-      ∀ (V : S.Opens), IsAffineOpen V →
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (M : X.Modules)
+    (h : ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+      ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
         ∀ (hUV : U ≤ f ⁻¹ᵁ V),
           letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
           Module.FinitePresentationRel Γ(S, V) Γ(X, U) Γ(M, U)) :
     IsFinitelyPresentedRelative f M := by
   classical
   refine ⟨S.affineOpens, fun V => (V : S.Opens), ?_, fun V => V.property, fun V => ?_⟩
-  · simpa [TopologicalSpace.IsOpenCover] using iSup_affineOpens_eq_top S
+  · simpa [TopologicalSpace.IsOpenCover] using AlgebraicGeometry.iSup_affineOpens_eq_top S
   · let I := {U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens)}
     let U : I → X.Opens := fun i => (i.val : X.Opens)
     have hU : (⨆ i, U i) = f ⁻¹ᵁ (V : S.Opens) := by
@@ -375,7 +376,7 @@ private lemma of_affineSections
       rw [← SetLike.coe_subset_coe]
       intro x hx
       obtain ⟨W, hW, hxW, hWle⟩ :=
-        exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ (V : S.Opens)) hx
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ (V : S.Opens)) hx
       change (W : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens) at hWle
       exact Opens.mem_iSup.mpr ⟨⟨⟨W, hW⟩, hWle⟩, hxW⟩
     exact ⟨I, U, hU, fun i => i.val.property,
@@ -387,11 +388,11 @@ affine open are finitely presented relative to the sections over every compatibl
 of the base. -/
 @[stacks 09T7 "affine-open characterization"]
 theorem isFinitelyPresentedRelative_iff_affine
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : X.Modules) [M.IsQuasicoherent] :
     IsFinitelyPresentedRelative f M ↔
-      ∀ (U : X.Opens), IsAffineOpen U →
-        ∀ (V : S.Opens), IsAffineOpen V →
+      ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+        ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
           ∀ (hUV : U ≤ f ⁻¹ᵁ V),
             letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
             Module.FinitePresentationRel Γ(S, V) Γ(X, U) Γ(M, U) := by
@@ -411,7 +412,7 @@ theorem isFinitelyPresentedRelative_iff_affine
         exact hUV hx
       rw [f.preimage_iSup] at hfxCover
       obtain ⟨k, hxk⟩ := Opens.mem_iSup.mp hfxCover
-      exact Opens.mem_iSup.mpr ⟨k, (Scheme.basicOpen_appLE ..).ge ⟨hx, hxk⟩⟩
+      exact Opens.mem_iSup.mpr ⟨k, (AlgebraicGeometry.Scheme.basicOpen_appLE ..).ge ⟨hx, hxk⟩⟩
     apply finitePresentationRel_of_basicOpenCover f M hU hV hUV r hrcover
     intro k
     have hrB : X.basicOpen (r k) ≤ f ⁻¹ᵁ S.basicOpen (b k) :=
@@ -436,7 +437,7 @@ to a base, its restriction to any open subscheme is finitely presented relative 
 compatible open subscheme of the base. -/
 @[stacks 09T7 "restriction to open subschemes"]
 theorem isFinitelyPresentedRelative_resLE
-    {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f]
     (M : X.Modules) [M.IsQuasicoherent]
     (hM : IsFinitelyPresentedRelative f M)
     (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V) :
@@ -457,13 +458,14 @@ theorem isFinitelyPresentedRelative_resLE
         change (M.restrictAppIso U.ι W).hom (r • m) =
           r • (M.restrictAppIso U.ι W).hom m
         have hr : (U.ι.appIso W).inv r = r := by
-          rw [Scheme.Opens.ι_appIso]
+          rw [AlgebraicGeometry.Scheme.Opens.ι_appIso]
           exact CategoryTheory.id_apply r
-        have h0 := Scheme.Modules.smul_restrictAppIso_hom_apply U.ι M W r m
+        have h0 := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply U.ι M W r m
         rwa [hr] at h0 }
-  rw [Scheme.Hom.resLE_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_appLE]
   let : Algebra Γ(V, T) Γ(U, W) :=
     (f.appLE (V.ι ''ᵁ T) (U.ι ''ᵁ W) hWT').hom.toAlgebra
   exact finitePresentationRel_of_linearEquiv e.symm h
 
 end AlgebraicGeometry
+end Stacks

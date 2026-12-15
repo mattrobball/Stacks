@@ -58,17 +58,19 @@ surjectivity that `AlgebraicGeometry.Space.IsQuasiCompactSpace` asks for.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point space of a represented presheaf on the big fppf site of `S` is quasi-compact
 when the representing scheme is, the two being homeomorphic by clause (1) of Tag 03BX. -/
@@ -97,7 +99,7 @@ theorem exists_finset_affineOpenCover_points_cover
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : CompactSpace (points B S hS F))
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hsurj : Function.Surjective (pointsMap B S hS (yoneda.obj U) f))
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ σ : Finset ((BigFppfOver.toScheme B S hS).obj U).affineOpenCover.I₀,
       ∀ y, ∃ i ∈ σ, ∃ w, pointsToScheme B S hS U w ∈
@@ -124,16 +126,16 @@ theorem exists_finset_affineOpenCover_points_cover
 a morphism of the site that is étale on schemes gives an étale map. -/
 theorem isEtale_yoneda_map_comp_of_presheafEtale {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {V U : BigFppfOver B S hS} (g : V ⟶ U)
-    (hg : Etale ((BigFppfOver.toScheme B S hS).map g)) {f : yoneda.obj U ⟶ F}
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) {f : yoneda.obj U ⟶ F}
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsEtale B S hS (yoneda.map g ≫ f) := by
-  let Pe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Pe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have _ := etale_isStableUnderComposition.{u}
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have _ : Pe.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have _ : Pe.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have _ : (MorphismProperty.presheaf Pe).IsStableUnderComposition :=
@@ -154,15 +156,15 @@ theorem isQuasiCompactSpace_of_compactSpace_points
     IsQuasiCompactSpace B S hS F := by
   obtain ⟨U, f, hsurj, hetale⟩ := hF.exists_atlas
   let G := BigFppfOver.toScheme B S hS
-  let T : Scheme.{u} := G.obj U
+  let T : AlgebraicGeometry.Scheme.{u} := G.obj U
   let 𝒜 : T.AffineOpenCover := T.affineOpenCover
   obtain ⟨σ, hσ⟩ := exists_finset_affineOpenCover_points_cover B S hS h f
     ((presheafSurjective_iff_isSurjective_yoneda B S hS F hF U f).1 hsurj) hetale
   -- The disjoint union of the chosen finitely many affine summands.
-  let Y : {i // i ∈ σ} → Scheme.{u} := fun i => Spec (𝒜.X i.val)
-  let A : Scheme.{u} := ∐ Y
+  let Y : {i // i ∈ σ} → AlgebraicGeometry.Scheme.{u} := fun i => AlgebraicGeometry.Spec (𝒜.X i.val)
+  let A : AlgebraicGeometry.Scheme.{u} := ∐ Y
   let a : A ⟶ T := Sigma.desc fun i => 𝒜.f i.val
-  have hAsmall : A.size < B.cutoff :=
+  have hAsmall : (AlgebraicGeometry.Scheme.size A) < B.cutoff :=
     Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 Y
       fun i => Scheme.size_lt_of_isOpenImmersion (𝒜.f i.val) U.left.property
   let a' : B.obj hAsmall ⟶ U.left := B.inclusion.preimage
@@ -171,11 +173,11 @@ theorem isQuasiCompactSpace_of_compactSpace_points
   let g : V ⟶ U := Over.homMk a'
   have hGg : G.map g = a := B.inclusion.map_preimage _
   -- `a` is étale, being the disjoint union of open immersions.
-  have hge : Etale (G.map g) := by
+  have hge : AlgebraicGeometry.Etale (G.map g) := by
     rw [hGg]
-    have : IsZariskiLocalAtSource @Etale :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @Etale) fun _ => inferInstance
+    have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale) fun _ => inferInstance
   -- The composite atlas is surjective on points, by the choice of the finite subfamily.
   have hpt : Function.Surjective (pointsMap B S hS (yoneda.obj V) (yoneda.map g ≫ f)) := by
     intro y
@@ -185,10 +187,10 @@ theorem isQuasiCompactSpace_of_compactSpace_points
     refine ⟨v, ?_⟩
     have hgv : pointsMap B S hS (yoneda.obj V) (yoneda.map g) v = w := by
       refine injective_pointsToScheme B S hS U ?_
-      rwa [pointsToScheme_pointsMap_yoneda, hv, hGg, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+      rwa [pointsToScheme_pointsMap_yoneda, hv, hGg, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     rwa [pointsMap_comp_apply, hgv]
-  have _ : ∀ i, IsAffine (Y i) := fun i => isAffine_Spec _
-  have _ : IsAffine A := inferInstance
+  have _ : ∀ i, AlgebraicGeometry.IsAffine (Y i) := fun i => AlgebraicGeometry.isAffine_Spec _
+  have _ : AlgebraicGeometry.IsAffine A := inferInstance
   exact ⟨V, yoneda.map g ≫ f, inferInstanceAs (CompactSpace A),
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF V (yoneda.map g ≫ f)).2 hpt,
     isEtale_yoneda_map_comp_of_presheafEtale B S hS g hge hetale⟩
@@ -205,3 +207,4 @@ theorem isQuasiCompactSpace_iff_compactSpace_points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

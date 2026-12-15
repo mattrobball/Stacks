@@ -42,7 +42,7 @@ universe u
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
   (F : Stacks.Coherent.CoherentAdicSystems I) (T : Set X) (hT : StableUnderSpecialization T)
 
 /-- **Stacks Project, Tag 0EJE.** Let `X` be a Noetherian scheme, `ℐ` a quasi-coherent sheaf of
@@ -71,7 +71,7 @@ theorem exists_proIso_coherentAdicSystem_toImprovedSystem (hTY : T ⊆ I.support
       p.asIdeal ≠ completedMaximalIdeal I y →
       adicClosedFibreThrough I y p = {completedMaximalIdeal I y} →
       0 < completedStalkDepth I F y p) :
-    (∀ n : ℕᵒᵖ, IsDepthOneQuotient T ((toImprovedSystem T hT F.obj).app n)) ∧
+    (∀ n : ℕᵒᵖ, AlgebraicGeometry.IsDepthOneQuotient T ((toImprovedSystem T hT F.obj).app n)) ∧
     (∀ (n : ℕ) (y : X), y ∈ T →
       letI : Module (X.presheaf.stalk y) (TopCat.Presheaf.stalk (C := Ab.{u})
           ((improvedSystem T hT F.obj).obj (op n)).val.presheaf y) :=

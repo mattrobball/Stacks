@@ -38,11 +38,12 @@ homomorphisms.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -97,8 +98,9 @@ def ModuleCat.isoMkOfLinearEquiv {R : Type*} [Ring R] {M N : ModuleCat.{u} R} (e
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local irreducible] modulePullback
 
@@ -176,7 +178,7 @@ theorem chartHomEquiv_sliceRestrict {T' T : SmallEtale B S hS Y.obj} (f : T' ⟶
   rw [QuasiCoherentDescent.restrictForm_eq, QuasiCoherentDescent.factorForm_eq,
     pullbackComparison_chartMap, pullbackComparison_chartMap, chartHomEquiv_apply,
     chartHomEquiv_apply]
-  exact conj_comp_eq_of_squares ((chartModuleRestrictionComp B S hS Y f).app A)
+  exact CategoryTheory.conj_comp_eq_of_squares ((chartModuleRestrictionComp B S hS Y f).app A)
     ((chartModuleRestrictionComp B S hS Y f).app C)
     ((chartModuleRestrictionSliceIso B S hS Y T').app A)
     ((chartModuleRestrictionSliceIso B S hS Y T').app C)
@@ -345,7 +347,7 @@ theorem chartInternalHom_map_apply {T₁ T₂ : (SmallEtale B S hS Y.obj)ᵒᵖ}
     (γ : (chartInternalHom B S hS A C).val.obj T₁) :
     (chartInternalHom B S hS A C).val.map f γ =
       homRestr (smallEtaleStructurePresheaf B S hS Y.obj Y.property) A.val C.val f.unop γ :=
-  internalHom_map_apply_eq_homRestr _ A.val C.val f γ
+  CategoryTheory.internalHom_map_apply_eq_homRestr _ A.val C.val f γ
 
 include hnat in
 /-- `AlgebraicGeometry.Space.chartReadingLinearEquiv` commutes with the restriction maps of `F`
@@ -366,7 +368,7 @@ naturally for the restricted readings of Stacks 03LU and linearly, is the intern
 def chartReadingIso : F ≅ chartInternalHom B S hS A C :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk
-      (fun T => ModuleCat.isoMkOfLinearEquiv (chartReadingLinearEquiv B S hS A C F e hlin T.unop))
+      (fun T => CategoryTheory.ModuleCat.isoMkOfLinearEquiv (chartReadingLinearEquiv B S hS A C F e hlin T.unop))
       (fun _ _ f => ModuleCat.hom_ext (LinearMap.ext fun s =>
         chartReadingLinearEquiv_naturality B S hS A C F e hnat hlin f s)))
 
@@ -377,8 +379,8 @@ end Reading
 linearly, with the morphisms of the pullbacks to the chart of an `𝒪_Y`-module `A` of finite
 presentation and of a quasi-coherent `𝒪_Y`-module `C`, is quasi-coherent. -/
 theorem isQuasicoherentOnSite_of_chartReading {Y : AlgebraicSpaces B S hS}
-    (A C : Modules.{u, u} B S hS Y.obj Y.property) (hA : A.IsQuasicoherentOnSite)
-    (hfp : A.IsFinitePresentationOnSite) (hC : C.IsQuasicoherentOnSite)
+    (A C : Modules.{u, u} B S hS Y.obj Y.property) (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite A)) (hC : (SheafOfModules.IsQuasicoherentOnSite C))
     (F : SheafOfModules.{u + 1} (structureRingSheaf B S hS Y))
     (e : ∀ T : SmallEtale B S hS Y.obj, F.val.obj (op T) ≃+
       ((modulePullback B S hS (chartToSpace B S hS Y T)).obj A ⟶
@@ -391,7 +393,7 @@ theorem isQuasicoherentOnSite_of_chartReading {Y : AlgebraicSpaces B S hS}
       (s : F.val.obj (op T)),
       e T (r • s) = e T s ≫ globalFunctionsSmul B S hS (chartRingMap B S hS T r)
         ((modulePullback B S hS (chartToSpace B S hS Y T)).obj C)) :
-    F.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite F) := by
   let := smallEtaleRingedSite_essentiallySmall B S hS Y.obj Y.property
   have h₁ := isQuasicoherentOnSite_internalHomSheafSmall B S hS Y.obj Y.property A C hA hC hfp
   have h₂ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{u + 1, u, u, u, u + 1} h₁
@@ -496,8 +498,8 @@ chart `T` of `Y` are read as morphisms of the pullbacks along `φ_T ≫ j` of mo
 `X`, for an étale `j : Y ⟶ X`. -/
 theorem isQuasicoherentOnSite_of_chartReading_comp (j : Y ⟶
     X) (A C : Modules.{u, u} B S hS X.obj X.property)
-    (hA : A.IsQuasicoherentOnSite) (hfp : A.IsFinitePresentationOnSite)
-    (hC : C.IsQuasicoherentOnSite)
+    (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hfp : (SheafOfModules.IsFinitePresentationOnSite A))
+    (hC : (SheafOfModules.IsQuasicoherentOnSite C))
     (F : SheafOfModules.{u + 1} (structureRingSheaf B S hS Y))
     (e : ∀ T : SmallEtale B S hS Y.obj, F.val.obj (op T) ≃+
       ((modulePullback B S hS (chartToSpace B S hS Y T ≫ j)).obj A ⟶
@@ -511,7 +513,7 @@ theorem isQuasicoherentOnSite_of_chartReading_comp (j : Y ⟶
       (s : F.val.obj (op T)),
       e T (r • s) = e T s ≫ globalFunctionsSmul B S hS (chartRingMap B S hS T r)
         ((modulePullback B S hS (chartToSpace B S hS Y T ≫ j)).obj C)) :
-    F.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite F) := by
   refine isQuasicoherentOnSite_of_chartReading B S hS ((modulePullback B S hS j).obj A)
     ((modulePullback B S hS j).obj C)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS j A hA)
@@ -541,3 +543,5 @@ theorem isQuasicoherentOnSite_of_chartReading_comp (j : Y ⟶
 end Composite
 
 end AlgebraicGeometry.Space
+end
+end Stacks

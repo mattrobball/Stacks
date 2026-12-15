@@ -50,11 +50,13 @@ hence lies in the Jacobson radical, and `(A ⧸ J) ⧸ I(A ⧸ J)` is `A ⧸ I`.
 * [Stacks Project, Tag 09AC](https://stacks.math.columbia.edu/tag/09AC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -207,3 +209,4 @@ theorem isWContractible_quotient_of_isCompact_compl_zeroLocus (A : Type u) [Comm
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

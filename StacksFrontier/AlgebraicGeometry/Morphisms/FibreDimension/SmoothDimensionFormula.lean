@@ -31,27 +31,30 @@ without it.
 * [Stacks Project, Tag 0AFG](https://stacks.math.columbia.edu/tag/0AFG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0AFF.** For a smooth morphism of locally Noetherian schemes the
 dimension of the source at a point is the dimension of the target at its image plus the
 dimension of the fibre at that point. -/
 @[stacks 0AFF]
 public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth
-    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Smooth f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (x : X) :
     topologicalKrullDimAt X x =
       topologicalKrullDimAt Y (f x) +
         topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
-  have hfib : ∀ y : Y, IsLocallyNoetherian (f.fiber y) := fun y ↦ isLocallyNoetherian_fiber f y
-  have _ : LocallyOfFiniteType f := inferInstance
+  have hfib : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fun y ↦ Root.AlgebraicGeometry.isLocallyNoetherian_fiber f y
+  have _ : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   exact topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber f hfib
     (isCohenMacaulay_of_syntomic (syntomic_of_smooth f) hfib) x
 
 end AlgebraicGeometry
 
 end
+end Stacks

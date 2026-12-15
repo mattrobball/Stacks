@@ -29,42 +29,44 @@ restriction of the sheaf represented by `E` is the sheaf represented by the base
   represented by `E` is the sheaf represented by the base change of `E`, naturally in `E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Scheme.Etale
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Etale
 
 open Stacks.EtaleCohomology
 
-variable {T S : Scheme.{u}} (f : T ⟶ S) [Etale f]
+variable {T S : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) [AlgebraicGeometry.Etale f]
 
 /-- **Inverse image along an étale morphism is restriction.** For an étale `f : T ⟶ S` the
 inverse image of sheaves along base change is isomorphic to restriction along composition with
 `f`: both are left adjoint to the direct image along base change. -/
 @[sga "4 VII 1.6" "more general"]
 def sheafPullbackIsoRestrict (A : Type w) [Category.{w'} A]
-    [((smallEtaleBaseChange f).sheafPushforwardContinuous A (smallEtaleTopology S)
-      (smallEtaleTopology T)).IsRightAdjoint] :
-    (smallEtaleBaseChange f).sheafPullback A (smallEtaleTopology S) (smallEtaleTopology T) ≅
-      (smallEtaleCompose f).sheafPushforwardContinuous A (smallEtaleTopology T)
-        (smallEtaleTopology S) :=
-  ((smallEtaleBaseChange f).sheafAdjunctionContinuous A (smallEtaleTopology S)
-      (smallEtaleTopology T)).leftAdjointUniq
-    ((smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous (smallEtaleTopology T)
-      (smallEtaleTopology S))
+    [((smallEtaleBaseChange f).sheafPushforwardContinuous A (AlgebraicGeometry.Scheme.smallEtaleTopology S)
+      (AlgebraicGeometry.Scheme.smallEtaleTopology T)).IsRightAdjoint] :
+    (smallEtaleBaseChange f).sheafPullback A (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology T) ≅
+      (smallEtaleCompose f).sheafPushforwardContinuous A (AlgebraicGeometry.Scheme.smallEtaleTopology T)
+        (AlgebraicGeometry.Scheme.smallEtaleTopology S) :=
+  ((smallEtaleBaseChange f).sheafAdjunctionContinuous A (AlgebraicGeometry.Scheme.smallEtaleTopology S)
+      (AlgebraicGeometry.Scheme.smallEtaleTopology T)).leftAdjointUniq
+    ((smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous (AlgebraicGeometry.Scheme.smallEtaleTopology T)
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S))
 
 /-- **The restriction of a representable sheaf is represented by the base change.** Restricting
 the sheaf of sets represented by `E` along composition with an étale `f : T ⟶ S` gives the sheaf
 represented by the base change of `E` along `f`, naturally in `E`: on sections over `V` both are
 hom-sets matched by the adjunction between composition with `f` and base change. -/
 def restrictUliftYonedaIso :
-    (smallEtaleTopology S).uliftYoneda.{u + 1} ⋙
-        (smallEtaleCompose f).sheafPushforwardContinuous (Type (u + 1)) (smallEtaleTopology T)
-          (smallEtaleTopology S) ≅
-      smallEtaleBaseChange f ⋙ (smallEtaleTopology T).uliftYoneda.{u + 1} :=
+    (AlgebraicGeometry.Scheme.smallEtaleTopology S).uliftYoneda.{u + 1} ⋙
+        (smallEtaleCompose f).sheafPushforwardContinuous (Type (u + 1)) (AlgebraicGeometry.Scheme.smallEtaleTopology T)
+          (AlgebraicGeometry.Scheme.smallEtaleTopology S) ≅
+      smallEtaleBaseChange f ⋙ (AlgebraicGeometry.Scheme.smallEtaleTopology T).uliftYoneda.{u + 1} :=
   NatIso.ofComponents
     (fun E ↦ (fullyFaithfulSheafToPresheaf _ _).preimageIso
       (NatIso.ofComponents
@@ -93,3 +95,4 @@ theorem restrictUliftYonedaIso_hom_app_hom_app (E : S.Etale) (V : T.Etaleᵒᵖ)
 end AlgebraicGeometry.Scheme.Etale
 
 end
+end Stacks

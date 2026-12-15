@@ -37,15 +37,17 @@ to fppf sheaves on the big fppf site of `S` preserves.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 attribute [local instance] bigFppfOver_subcanonical
@@ -265,14 +267,15 @@ def smallerBaseSheafFunctorYonedaIso :
 /-- On sheafified representable sheaves the attached sheaf is the sheafified representable sheaf
 of the object viewed over `S`. -/
 def smallerBaseSheafifiedYonedaIso :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV) ⋙
         smallerBaseSheafFunctor B V S hV hS g ≅
-      Over.map g ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
+      Over.map g ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
   Functor.isoWhiskerRight
-      (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)).symm _ ≪≫
+      (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)).symm _ ≪≫
     smallerBaseSheafFunctorYonedaIso B V S hV hS g ≪≫
-    Functor.isoWhiskerLeft _ (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS))
+    Functor.isoWhiskerLeft _ (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS))
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

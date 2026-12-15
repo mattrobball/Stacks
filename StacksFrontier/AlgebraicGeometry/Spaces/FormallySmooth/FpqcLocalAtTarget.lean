@@ -26,19 +26,21 @@ for the fpqc topology (Stacks 06CS).
 * [Stacks Project, Tag 0D0F](https://stacks.math.columbia.edu/tag/0D0F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The implication (3) ⟹ (1) of [Stacks Project, Tag 061K], with condition (3) read on affine
 opens.** A morphism of algebraic spaces over `S` with one commuting square of étale scheme charts,
 the chart of the source surjective, whose scheme morphism is affine-locally formally smooth is
 formally smooth. -/
-instance formallySmoothEtaleChartDescent (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance formallySmoothEtaleChartDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : FormallySmoothEtaleChartDescent B S hS where
   formallySmooth_of_holdsOnSurjectiveEtaleChart := by
     intro X Y f hX hY hsurj
@@ -54,7 +56,7 @@ algebraic spaces, a morphism `f : X ⟶ Y` is formally smooth if and only if eve
 `X ×_Y Yᵢ ⟶ Yᵢ` is. The descent input along étale charts is proved above, as the instance
 `formallySmoothEtaleChartDescent`. -/
 @[stacks 06CS "formal smoothness of morphisms of algebraic spaces is fpqc local on the base"]
-theorem formallySmooth_isLocalAtTarget_fpqc' (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallySmooth_isLocalAtTarget_fpqc' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (formallySmoothProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
@@ -64,3 +66,4 @@ theorem formallySmooth_isLocalAtTarget_fpqc' (B : BigFppfSite.{u}) (S : Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

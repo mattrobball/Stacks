@@ -106,15 +106,17 @@ is built; Tag 04M0 and Tag 03DX (2) are registered at the transports composed he
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Reading a section of the internal Hom as a morphism on the slice changes nothing: the
@@ -171,8 +173,8 @@ constructed in a chart is indexed.  It is the three identifications composed —
 quasi-coherence of the two modules and affineness of the chart. -/
 noncomputable def smallEtaleInternalHomChartLinearEquiv
     (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) [IsAffine (chartScheme A)] :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G'))
+    (A : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme A)] :
     (smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A) ≃
       (↑Γ(chartSchemeModule B S hS X G hG A, (⊤ : (chartScheme A).Opens)) →ₗ[
           Γ(chartScheme A, (⊤ : (chartScheme A).Opens))]
@@ -188,8 +190,8 @@ the chart transport of the corresponding morphism on the slice: the identificati
 twist of its own beyond the three it is composed of. -/
 theorem smallEtaleInternalHomChartLinearEquiv_apply
     (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) [IsAffine (chartScheme A)]
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G'))
+    (A : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme A)]
     (α : (smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
     smallEtaleInternalHomChartLinearEquiv B S hS X G G' hG hG' A α =
       Stacks.AlgebraicGeometry.ModuleLimits.appTopₗ
@@ -213,7 +215,7 @@ global sections.  The passage from the isomorphisms to the bijection of morphism
 [Stacks Project, Tag 01PC]; it carries only quasi-coherence of `M₀` and `N₀`. -/
 noncomputable def smallEtaleInternalHomChartAssociatedLinearEquiv
     (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj)
-    [IsAffine (chartScheme A)]
+    [AlgebraicGeometry.IsAffine (chartScheme A)]
     (M₀ N₀ : (chartScheme A).Modules) [M₀.IsQuasicoherent] [N₀.IsQuasicoherent]
     (eG : (modulePullback B S hS (chartToSpace B S hS X A)).obj G ≅
       (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS X.obj).obj A)
@@ -232,3 +234,4 @@ noncomputable def smallEtaleInternalHomChartAssociatedLinearEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

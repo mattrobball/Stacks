@@ -113,7 +113,7 @@ theorem exists_smallEtaleBaseChange_mem_qcqsOverStageObjects (U : cS.pt.Etale) (
       (smallEtaleBaseChange (limitMorphism γ cX cS hcS)).obj U' ∈ qcqsOverStageObjects cX := by
   have : Etale U.hom := U.prop
   obtain ⟨U'', -, hxU'', j, Y, p, θ, hp, hYc, hYs, hθ⟩ :=
-    exists_isAffineOpen_isPullback_etale_of_isLimit DS cS hcS U.hom x
+    AlgebraicGeometry.exists_isAffineOpen_isPullback_etale_of_isLimit DS cS hcS U.hom x
   have : Etale p := hp
   let U' : cS.pt.Etale := Scheme.Etale.mk (U''.ι ≫ U.hom)
   let f : U' ⟶ U := MorphismProperty.Over.homMk U''.ι rfl trivial

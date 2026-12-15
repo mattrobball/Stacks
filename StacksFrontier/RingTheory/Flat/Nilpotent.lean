@@ -57,7 +57,7 @@ open TensorProduct
 
 /-- Flatness of `M ⧸ KM` over `R ⧸ K` is inherited by the image of `K` in a further quotient
 `R ⧸ L`. -/
-theorem flat_quotient_map_quotient {R : Type*} [CommRing R] {M : Type*}
+theorem _root_.Stacks.flat_quotient_map_quotient {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (K L : Ideal R)
     (h1 : Module.Flat (R ⧸ K) (M ⧸ K • (⊤ : Submodule R M))) :
     Module.Flat ((R ⧸ L) ⧸ Ideal.map (Ideal.Quotient.mk L) K)
@@ -70,13 +70,13 @@ theorem flat_quotient_map_quotient {R : Type*} [CommRing R] {M : Type*}
   let _tower : IsScalarTower R (R ⧸ K) ((R ⧸ L) ⧸ Ideal.map (Ideal.Quotient.mk L) K) :=
     Ideal.Quotient.tower_quotient_map_quotient
   have hfN : IsBaseChange (R ⧸ L) ((L • (⊤ : Submodule R M)).mkQ) :=
-    isBaseChange_mkQ_smul_top L
+    Stacks.isBaseChange_mkQ_smul_top L
   have hgN : IsBaseChange ((R ⧸ L) ⧸ Ideal.map (Ideal.Quotient.mk L) K)
       ((Ideal.map (Ideal.Quotient.mk L) K •
         (⊤ : Submodule (R ⧸ L) (M ⧸ L • (⊤ : Submodule R M)))).mkQ) :=
-    isBaseChange_mkQ_smul_top (Ideal.map (Ideal.Quotient.mk L) K)
+    Stacks.isBaseChange_mkQ_smul_top (Ideal.map (Ideal.Quotient.mk L) K)
   have hf0 : IsBaseChange (R ⧸ K) ((K • (⊤ : Submodule R M)).mkQ) :=
-    isBaseChange_mkQ_smul_top K
+    Stacks.isBaseChange_mkQ_smul_top K
   let e3 := (hfN.comp hgN).equiv
   let e2 := TensorProduct.AlgebraTensorModule.cancelBaseChange R (R ⧸ K)
     ((R ⧸ L) ⧸ Ideal.map (Ideal.Quotient.mk L) K)
@@ -94,7 +94,7 @@ theorem flat_quotient_map_quotient {R : Type*} [CommRing R] {M : Type*}
 
 /-- Injectivity of the multiplication map `J ⊗_{R ⧸ L} (M ⧸ LM) → M ⧸ LM`, for an ideal `J` of
 `R ⧸ L`, follows from injectivity of the `R`-linear map `J ⊗_R M → (R ⧸ L) ⊗_R M`. -/
-theorem injective_lift_lsmul_of_rTensor_injective {R : Type*} [CommRing R] {M : Type*}
+theorem _root_.Stacks.injective_lift_lsmul_of_rTensor_injective {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (L : Ideal R) (J : Ideal (R ⧸ L))
     (hcore : Function.Injective (LinearMap.rTensor M (J.subtype.restrictScalars R))) :
     Function.Injective (TensorProduct.lift
@@ -188,36 +188,36 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] {ι 
 
 /-- The reduction modulo an ideal `I` of an `R`-basis of `M` is an `R ⧸ I`-basis of `M ⧸ IM`. -/
 @[sga "3 VIII 6.2" "(c), special case"]
-private noncomputable def basisQuotSMulTop (I : Ideal R) (b : Module.Basis ι R M) :
+private noncomputable def _root_.Stacks.Module.Flat.basisQuotSMulTop (I : Ideal R) (b : Module.Basis ι R M) :
     Module.Basis ι (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) :=
   (Algebra.TensorProduct.basis (R ⧸ I) b).map
     ((TensorProduct.quotTensorEquivQuotSMul M I).extendScalarsOfSurjective
       Ideal.Quotient.mk_surjective)
 
 /-- The basis `basisQuotSMulTop I b` is the family of reductions of the members of `b`. -/
-private lemma coe_basisQuotSMulTop (I : Ideal R) (b : Module.Basis ι R M) :
-    ⇑(basisQuotSMulTop I b) = (I • (⊤ : Submodule R M)).mkQ ∘ b := by
+private lemma _root_.Stacks.Module.Flat.coe_basisQuotSMulTop (I : Ideal R) (b : Module.Basis ι R M) :
+    ⇑(Stacks.Module.Flat.basisQuotSMulTop I b) = (I • (⊤ : Submodule R M)).mkQ ∘ b := by
   funext i
-  simp [basisQuotSMulTop, Algebra.TensorProduct.basis_apply]
+  simp [Stacks.Module.Flat.basisQuotSMulTop, Algebra.TensorProduct.basis_apply]
 
 /-- If a family in `M` is an `R`-basis, its reduction modulo an ideal `I` is linearly independent
 over `R ⧸ I` and spans `M ⧸ IM`. -/
-private lemma linearIndependent_mkQ_comp_and_span_eq_top (I : Ideal R) {x : ι → M}
+private lemma _root_.Stacks.Module.Flat.linearIndependent_mkQ_comp_and_span_eq_top (I : Ideal R) {x : ι → M}
     (hli : LinearIndependent R x) (hsp : Submodule.span R (Set.range x) = ⊤) :
     LinearIndependent (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ ∘ x) ∧
       Submodule.span (R ⧸ I) (Set.range ((I • (⊤ : Submodule R M)).mkQ ∘ x)) = ⊤ := by
-  have h := coe_basisQuotSMulTop I (Module.Basis.mk hli hsp.ge)
+  have h := Stacks.Module.Flat.coe_basisQuotSMulTop I (Module.Basis.mk hli hsp.ge)
   rw [show ⇑(Module.Basis.mk hli hsp.ge) = x from funext fun i => Module.Basis.mk_apply ..] at h
-  exact ⟨h ▸ (basisQuotSMulTop I _).linearIndependent, h ▸ (basisQuotSMulTop I _).span_eq⟩
+  exact ⟨h ▸ (Stacks.Module.Flat.basisQuotSMulTop I _).linearIndependent, h ▸ (Stacks.Module.Flat.basisQuotSMulTop I _).span_eq⟩
 
 /-- Nakayama's lemma for a nilpotent ideal `I`: a family whose reduction spans `M ⧸ IM` as an
 `R ⧸ I`-module spans `M`. -/
 @[sga "3 III 4.6.4" "more general", sga "3 VIB 6.2.2" "partial"]
-private lemma span_eq_top_of_span_mkQ_comp_eq_top_of_isNilpotent {I : Ideal R}
+private lemma _root_.Stacks.Module.Flat.span_eq_top_of_span_mkQ_comp_eq_top_of_isNilpotent {I : Ideal R}
     (hI : IsNilpotent I) {x : ι → M}
     (hsp : Submodule.span (R ⧸ I) (Set.range ((I • (⊤ : Submodule R M)).mkQ ∘ x)) = ⊤) :
     Submodule.span R (Set.range x) = ⊤ := by
-  refine Submodule.span_eq_top_of_span_image_mkQ_eq_top_of_isNilpotent I hI _ ?_
+  refine Stacks.Submodule.span_eq_top_of_span_image_mkQ_eq_top_of_isNilpotent I hI _ ?_
   have hset : (Submodule.Quotient.mk '' Set.range x : Set (M ⧸ I • (⊤ : Submodule R M)))
       = Set.range ((I • (⊤ : Submodule R M)).mkQ ∘ x) := (Set.range_comp _ _).symm
   rw [hset, ← Submodule.restrictScalars_span R (R ⧸ I) Ideal.Quotient.mk_surjective, hsp,
@@ -225,7 +225,7 @@ private lemma span_eq_top_of_span_mkQ_comp_eq_top_of_isNilpotent {I : Ideal R}
 
 /-- A finitely supported function all of whose values lie in an ideal `I` lies in
 `I • (ι →₀ R)`. -/
-private lemma mem_ideal_smul_top_of_forall_mem (I : Ideal R) {l : ι →₀ R} (h : ∀ i, l i ∈ I) :
+private lemma _root_.Stacks.Module.Flat.mem_ideal_smul_top_of_forall_mem (I : Ideal R) {l : ι →₀ R} (h : ∀ i, l i ∈ I) :
     l ∈ I • (⊤ : Submodule R (ι →₀ R)) := by
   classical
   rw [← Finsupp.sum_single l]
@@ -236,11 +236,11 @@ private lemma mem_ideal_smul_top_of_forall_mem (I : Ideal R) {l : ι →₀ R} (
 
 /-- Linear independence of the reduction of `x` modulo `I` confines the relations among the `x` to
 those with every coefficient in `I`. -/
-private lemma ker_linearCombination_le_smul_top (I : Ideal R) {x : ι → M}
+private lemma _root_.Stacks.Module.Flat.ker_linearCombination_le_smul_top (I : Ideal R) {x : ι → M}
     (hli : LinearIndependent (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ ∘ x)) :
     LinearMap.ker (Finsupp.linearCombination R x) ≤ I • (⊤ : Submodule R (ι →₀ R)) := by
   intro l hl
-  refine mem_ideal_smul_top_of_forall_mem I fun i => ?_
+  refine Stacks.Module.Flat.mem_ideal_smul_top_of_forall_mem I fun i => ?_
   have hcomb : (l.sum fun j a => (I • (⊤ : Submodule R M)).mkQ (a • x j)) = 0 := by
     rw [← map_finsuppSum, ← Finsupp.linearCombination_apply, LinearMap.mem_ker.mp hl, map_zero]
   have h0 : Finsupp.linearCombination (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ ∘ x)
@@ -256,16 +256,16 @@ private lemma ker_linearCombination_le_smul_top (I : Ideal R) {x : ι → M}
 /-- Over an arbitrary commutative ring, a spanning family in a flat module whose reduction modulo a
 nilpotent ideal `I` is linearly independent over `R ⧸ I` is itself linearly independent. -/
 @[sga "3 VIB 6.2.2" "partial"]
-private lemma linearIndependent_of_linearIndependent_mkQ_comp_of_flat [Module.Flat R M]
+private lemma _root_.Stacks.Module.Flat.linearIndependent_of_linearIndependent_mkQ_comp_of_flat [Module.Flat R M]
     {I : Ideal R} (hI : IsNilpotent I) {x : ι → M}
     (hli : LinearIndependent (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ ∘ x))
     (hsp : Submodule.span R (Set.range x) = ⊤) : LinearIndependent R x := by
   have hsurj : Function.Surjective (Finsupp.linearCombination R x) := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
     exact hsp
-  refine linearIndependent_iff_ker.2 (Submodule.eq_bot_of_le_smul_of_isNilpotent I _ hI ?_)
+  refine linearIndependent_iff_ker.2 (Stacks.Submodule.eq_bot_of_le_smul_of_isNilpotent I _ hI ?_)
   rw [← LinearMap.ker_inf_smul_top_eq_smul_of_flat I _ hsurj]
-  exact le_inf le_rfl (ker_linearCombination_le_smul_top I hli)
+  exact le_inf le_rfl (Stacks.Module.Flat.ker_linearCombination_le_smul_top I hli)
 
 end Aux
 
@@ -279,16 +279,16 @@ source's local ring being the case `I = IsLocalRing.maximalIdeal R`; `M/IM` is `
 `LinearIndependent … ∧ Submodule.span … = ⊤`. See the module docstring.",
   sga "3 VIIA 7.4.3" "special case",
   sga "3 VIII 6.2" "flat clause"]
-theorem linearIndependent_and_span_eq_top_mkQ_comp_iff_of_isNilpotent {R : Type*}
+theorem _root_.Stacks.Module.Flat.linearIndependent_and_span_eq_top_mkQ_comp_iff_of_isNilpotent {R : Type*}
     [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Flat R M] (I : Ideal R)
     (hI : IsNilpotent I) {ι : Type*} (x : ι → M) :
     (LinearIndependent (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ ∘ x) ∧
         Submodule.span (R ⧸ I) (Set.range ((I • (⊤ : Submodule R M)).mkQ ∘ x)) = ⊤) ↔
       (LinearIndependent R x ∧ Submodule.span R (Set.range x) = ⊤) := by
   refine ⟨fun ⟨hli, hsp⟩ => ?_, fun ⟨hli, hsp⟩ =>
-    linearIndependent_mkQ_comp_and_span_eq_top _ hli hsp⟩
-  have hspan := span_eq_top_of_span_mkQ_comp_eq_top_of_isNilpotent hI hsp
-  exact ⟨linearIndependent_of_linearIndependent_mkQ_comp_of_flat hI hli hspan, hspan⟩
+    Stacks.Module.Flat.linearIndependent_mkQ_comp_and_span_eq_top _ hli hsp⟩
+  have hspan := Stacks.Module.Flat.span_eq_top_of_span_mkQ_comp_eq_top_of_isNilpotent hI hsp
+  exact ⟨Stacks.Module.Flat.linearIndependent_of_linearIndependent_mkQ_comp_of_flat hI hli hspan, hspan⟩
 
 universe u
 
@@ -312,7 +312,7 @@ in 00MJ and 00M5. See the module docstring.",
   ega "0 10.1.3" "(i): c ⇔ d, c ⇔ d",
   ega "0 10.2.1" "a ⇒ b, a ⇔ b",
   ega "IV 11.2.5" "special case", sga "1 IV 5.5" "(i)⇔(ii), special case"]
-theorem iff_flat_quotient_and_isZero_Tor'_one {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.Module.Flat.iff_flat_quotient_and_isZero_Tor'_one {R : Type u} [CommRing R] [IsLocalRing R]
     (M : Type u) [AddCommGroup M] [Module R M] (I : Ideal R)
     (hR : IsNilpotent (IsLocalRing.maximalIdeal R)) (hI : I ≠ ⊤) :
     Module.Flat R M ↔
@@ -320,17 +320,17 @@ theorem iff_flat_quotient_and_isZero_Tor'_one {R : Type u} [CommRing R] [IsLocal
         IsZero (((Tor' (ModuleCat.{u} R) 1).obj (ModuleCat.of R (R ⧸ I))).obj
           (ModuleCat.of R M)) := by
   have hbal := Iso.isZero_iff
-    (((Tor_iso_Tor' R 1).app (ModuleCat.of R (R ⧸ I))).app (ModuleCat.of R M))
+    (((Stacks.Tor_iso_Tor' R 1).app (ModuleCat.of R (R ⧸ I))).app (ModuleCat.of R M))
   constructor
   · intro hM
     exact ⟨Module.Flat.of_linearEquiv (LinearEquiv.extendScalarsOfSurjective
         Ideal.Quotient.mk_surjective (TensorProduct.quotTensorEquivQuotSMul M I)).symm,
-      (Iso.isZero_iff (((torFlip_iso_Tor' R 1).app (ModuleCat.of R (R ⧸ I))).app
+      (Iso.isZero_iff (((Stacks.torFlip_iso_Tor' R 1).app (ModuleCat.of R (R ⧸ I))).app
         (ModuleCat.of R M))).1
-        (Tor_iso_Tor'.tor_flat_isZero R (ModuleCat.of R M) (ModuleCat.of R (R ⧸ I)) 0)⟩
+        (Stacks.Tor_iso_Tor'.tor_flat_isZero R (ModuleCat.of R M) (ModuleCat.of R (R ⧸ I)) 0)⟩
   · rintro ⟨h1, h2⟩
     obtain ⟨n, hn⟩ := hR
-    refine flat_of_nilpotent I h1 (hbal.2 h2) ⟨max n 1, le_max_right _ _, le_antisymm ?_ bot_le⟩
+    refine Stacks.flat_of_nilpotent I h1 (hbal.2 h2) ⟨max n 1, le_max_right _ _, le_antisymm ?_ bot_le⟩
     calc I ^ max n 1 ≤ IsLocalRing.maximalIdeal R ^ max n 1 :=
           Ideal.pow_right_mono (IsLocalRing.le_maximalIdeal hI) _
       _ ≤ IsLocalRing.maximalIdeal R ^ n := Ideal.pow_le_pow_right (le_max_left _ _)
@@ -341,7 +341,7 @@ end Module.Flat
 /-! ### Flatness and bijectivity modulo an ideal and its powers -/
 
 /-- Flatness descends to the quotients by an ideal of the base and its extension. -/
-public theorem flat_quotient_map {R : Type*} {S : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Root.flat_quotient_map {R : Type*} {S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Module.Flat R S] (I : Ideal R) :
     let : Algebra (R ⧸ I) (S ⧸ I.map (algebraMap R S)) :=
       Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
@@ -352,7 +352,7 @@ public theorem flat_quotient_map {R : Type*} {S : Type*} [CommRing R] [CommRing 
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S I).toLinearEquiv
 
 /-- A map intertwined with a bijection by equivalences on both sides is bijective. -/
-private theorem bijective_of_equiv_comp_eq {α β γ δ : Type*} {f : α → β} {g : γ → δ}
+private theorem _root_.Stacks.bijective_of_equiv_comp_eq {α β γ δ : Type*} {f : α → β} {g : γ → δ}
     (eα : α ≃ γ) (eβ : β ≃ δ) (hg : Function.Bijective g) (h : ∀ x, eβ (f x) = g (eα x)) :
     Function.Bijective f := by
   have : f = eβ.symm ∘ g ∘ eα := funext fun x => eβ.eq_symm_apply.2 (h x)
@@ -361,7 +361,7 @@ private theorem bijective_of_equiv_comp_eq {α β γ δ : Type*} {f : α → β}
 
 /-- For a flat algebra and a nilpotent ideal of the base, bijectivity of the induced map on
 quotients lifts to bijectivity of the structure map itself. -/
-public theorem bijective_algebraMap_of_flat_of_nilpotent {A : Type*} {B : Type*}
+public theorem _root_.Stacks.bijective_algebraMap_of_flat_of_nilpotent {A : Type*} {B : Type*}
     [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B]
     (I : Ideal A) (hI : IsNilpotent I)
     (h : Function.Bijective (Ideal.quotientMap (I.map (algebraMap A B))
@@ -390,14 +390,14 @@ public theorem bijective_algebraMap_of_flat_of_nilpotent {A : Type*} {B : Type*}
             (algebraMap A B) Ideal.le_comap_map) (Ideal.Quotient.mk I a) := by
               simp [Algebra.smul_def]
   have hl : Function.Bijective l :=
-    bijective_of_equiv_comp_eq (Equiv.refl _) E.toEquiv h hc
+    Stacks.bijective_of_equiv_comp_eq (Equiv.refl _) E.toEquiv h hc
   let b : Module.Basis Unit (A ⧸ I) (B ⧸ I • (⊤ : Submodule A B)) :=
     (Module.Basis.singleton Unit (A ⧸ I)).map (LinearEquiv.ofBijective l hl)
   have hb (i : Unit) : b i = (I • (⊤ : Submodule A B)).mkQ 1 := by
     simp [b, l, Module.Basis.singleton_apply]
   have hfun : ((I • (⊤ : Submodule A B)).mkQ ∘ fun _ : Unit => (1 : B)) = b :=
     funext fun i => (hb i).symm
-  have hh := (Module.Flat.linearIndependent_and_span_eq_top_mkQ_comp_iff_of_isNilpotent I hI
+  have hh := (Stacks.Module.Flat.linearIndependent_and_span_eq_top_mkQ_comp_iff_of_isNilpotent I hI
     (fun _ : Unit => (1 : B))).mp (hfun ▸ ⟨b.linearIndependent, b.span_eq⟩)
   let bb : Module.Basis Unit A B := Module.Basis.mk hh.1 hh.2.ge
   have hbb (i : Unit) : bb i = 1 := Module.Basis.mk_apply hh.1 hh.2.ge i
@@ -409,7 +409,7 @@ public theorem bijective_algebraMap_of_flat_of_nilpotent {A : Type*} {B : Type*}
 
 /-- Bijectivity of the map of quotients by a larger ideal passes to the quotients of the
 quotients by a smaller one. -/
-public theorem bijective_quotientMap_of_le_of_bijective {A : Type*} {B : Type*}
+public theorem _root_.Stacks.bijective_quotientMap_of_le_of_bijective {A : Type*} {B : Type*}
     [CommRing A] [CommRing B] [Algebra A B]
     (I J : Ideal A) (hIJ : I ≤ J)
     (hJ : Function.Bijective (Ideal.quotientMap (J.map (algebraMap A B))
@@ -452,12 +452,12 @@ public theorem bijective_quotientMap_of_le_of_bijective {A : Type*} {B : Type*}
           Ideal.Quotient.mk JB (f a)
         exact DoubleQuot.quotQuotEquivQuotOfLE_quotQuotMk _ _
   change Function.Bijective (Ideal.quotientMap IB fI Ideal.le_comap_map)
-  exact bijective_of_equiv_comp_eq eA.toEquiv eB'.toEquiv hJ hcomm
+  exact Stacks.bijective_of_equiv_comp_eq eA.toEquiv eB'.toEquiv hJ hcomm
 
 /-- For a flat algebra, an isomorphism modulo an ideal induces isomorphisms modulo
 all its powers. -/
 @[sga "3 III 3.3" "special case"]
-public theorem quotientMap_pow_bijective_of_flat {A : Type*} {B : Type*}
+public theorem _root_.Stacks.quotientMap_pow_bijective_of_flat {A : Type*} {B : Type*}
     [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B]
     (J : Ideal A)
     (hJ : Function.Bijective (Ideal.quotientMap (J.map (algebraMap A B))
@@ -474,12 +474,12 @@ public theorem quotientMap_pow_bijective_of_flat {A : Type*} {B : Type*}
   have hIJ : I ≤ J := Ideal.pow_le_self (Nat.succ_ne_zero n)
   let : Algebra (A ⧸ I) (B ⧸ I.map (algebraMap A B)) :=
     Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-  have : Module.Flat (A ⧸ I) (B ⧸ I.map (algebraMap A B)) := flat_quotient_map I
+  have : Module.Flat (A ⧸ I) (B ⧸ I.map (algebraMap A B)) := Stacks.Root.flat_quotient_map I
   have hnil : IsNilpotent (J.map (Ideal.Quotient.mk I)) := by
     refine ⟨n + 1, ?_⟩
     rw [← Ideal.map_pow]
     exact Ideal.map_quotient_self I
-  exact bijective_algebraMap_of_flat_of_nilpotent _ hnil
-    (bijective_quotientMap_of_le_of_bijective I J hIJ hJ)
+  exact Stacks.bijective_algebraMap_of_flat_of_nilpotent _ hnil
+    (Stacks.bijective_quotientMap_of_le_of_bijective I J hIJ hJ)
 
 end

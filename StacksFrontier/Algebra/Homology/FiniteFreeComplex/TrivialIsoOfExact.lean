@@ -20,9 +20,10 @@ exact `BoundedFreeComplex` is isomorphic to a direct sum of trivial complexes (S
 by repeatedly splitting off identity blocks.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Matrix
+open _root_.Matrix
 
 variable {R : Type*} [CommRing R]
 
@@ -809,3 +810,4 @@ theorem exists_trivial_iso_of_exact
   BoundedFreeComplex.trivializable_of_exact hdepth C hC
 
 end
+end Stacks

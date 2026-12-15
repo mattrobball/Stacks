@@ -56,12 +56,14 @@ the vanishing of `H^1_{fppf}(x, ℱ₁)` on objects lying over affine schemes.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **A locally surjective morphism of sheaves of abelian groups is an epimorphism**, for an
 arbitrary site: the underlying presheaves of sets of sheaves of abelian groups are sheaves, which
@@ -92,7 +94,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The subcategory `LQCoh^fbc(𝒪_𝒳) ⊆ Mod(𝒪_𝒳)`** of the sheaves of modules on the fppf site of
 a category fibred in groupoids which are locally quasi-coherent (Stacks 06WJ) and have the flat
@@ -108,7 +110,7 @@ abbrev fppfToEtaleComparison :=
     (BigFppfOver.associatedTopology_le_fppf B S hS p .etale) (fppfSiteRingSheaf B S hS p hp)
 
 /-- The étale associated topology has sheafification and `W = locally bijective`. -/
-private theorem hasSheafify_and_wEqualsLocallyBijective_etale (hp : p.IsFiberedInGroupoids) :
+private theorem hasSheafify_and_wEqualsLocallyBijective_etale (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) AddCommGrpCat.{u} ∧
       (BigFppfOver.associatedTopology B S hS p .etale).WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
@@ -126,13 +128,13 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppf_of_epi
     (hepi : ∀ {T : ShortComplex (fppfSiteModules B S hS p hp)}, T.ShortExact →
       locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp T.X₁ →
         Epi ((fppfToEtaleComparison B S hS p hp).map T.g)) :
-    (locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp)) := by
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective_etale B S hS p hp
   let ε := fppfToEtaleComparison B S hS p hp
   let Pe : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.ringOfLe
       (BigFppfOver.associatedTopology_le_fppf B S hS p .etale) (fppfSiteRingSheaf B S hS p hp))) :=
     fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, u} B E h S hS p hp F.val
-  have hPe : Pe.IsWeakSerreClass :=
+  have hPe : (CategoryTheory.ObjectProperty.IsWeakSerreClass Pe) :=
     isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange B E h S hS p hp
   have : ε.Additive := Stacks.SheafOfModules.additive_comparisonPushforward _ _
   have : ε.IsRightAdjoint :=
@@ -200,7 +202,7 @@ theorem epi_fppfToEtaleComparison_map_of_rightDerived_vanishing
     (hvan : ∀ F : fppfSiteModules B S hS p hp,
       locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp F →
         ∀ x : 𝒳, IsAffineOver B S hS (p.obj x) →
-          IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+          IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
             (Opposite.op x)).rightDerived 1).obj F))
     {T : ShortComplex (fppfSiteModules B S hS p hp)} (hT : T.ShortExact)
     (h₁ : locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp T.X₁) :
@@ -208,10 +210,10 @@ theorem epi_fppfToEtaleComparison_map_of_rightDerived_vanishing
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective_etale B S hS p hp
   -- surjectivity on sections over objects lying over affine schemes
   have hsurj : ∀ x : 𝒳, IsAffineOver B S hS (p.obj x) →
-      Function.Surjective ((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+      Function.Surjective ((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
         (Opposite.op x)).map T.g) := by
     intro x hx
-    let ev := SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (Opposite.op x)
+    let ev := _root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (Opposite.op x)
     have : PreservesFiniteLimits ev :=
       _root_.SheafOfModules.Finite.evaluationPreservesFiniteLimits (fppfSiteRingSheaf B S hS p hp) _
     have h0 : Epi ((ev.rightDerived 0).map T.g) :=
@@ -235,7 +237,7 @@ theorem epi_fppfToEtaleComparison_map_of_rightDerived_vanishing
     refine Sieve.downward_closed _ ?_ b
     obtain ⟨t, ht⟩ := hsurj (y j) (hy j) (T.X₃.val.presheaf.map (φ j).op s)
     exact ⟨t, ht⟩
-  have hg : Epi g := Sheaf.epi_of_isLocallySurjective_addCommGrpCat g
+  have hg : Epi g := CategoryTheory.Sheaf.epi_of_isLocallySurjective_addCommGrpCat g
   have hfaith : (_root_.SheafOfModules.toSheaf (Stacks.SheafOfModules.ringOfLe
       (BigFppfOver.associatedTopology_le_fppf B S hS p .etale)
       (fppfSiteRingSheaf B S hS p hp))).Faithful :=
@@ -249,12 +251,13 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppf_of_rightDer
     (hvan : ∀ F : fppfSiteModules B S hS p hp,
       locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp F →
         ∀ x : 𝒳, IsAffineOver B S hS (p.obj x) →
-          IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+          IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
             (Opposite.op x)).rightDerived 1).obj F)) :
-    (locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp)) :=
   isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppf_of_epi B E h S hS p hp
     fun hT h₁ => epi_fppfToEtaleComparison_map_of_rightDerived_vanishing B E h S hS p hp hvan hT h₁
 
 end Extension
 
 end AlgebraicGeometry.Stack
+end Stacks

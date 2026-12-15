@@ -36,6 +36,7 @@ tangent arrows and `Module.finrank`.
 * [Stacks Project, Tag 0C2H](https://stacks.math.columbia.edu/tag/0C2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory IsLocalRing
@@ -43,19 +44,21 @@ open CategoryTheory IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of the cotangent space of the local ring of `X` at `x`, over its
 residue field. -/
-@[stacks 0C1Q] abbrev Scheme.embeddingDimension (X : Scheme.{u}) (x : X) [FiniteDimensional
+@[stacks 0C1Q] abbrev Scheme.embeddingDimension (X : AlgebraicGeometry.Scheme.{u}) (x : X) [FiniteDimensional
     (ResidueField (X.presheaf.stalk x)) (CotangentSpace (X.presheaf.stalk x))] : ℕ :=
   Module.finrank (ResidueField (X.presheaf.stalk x)) (CotangentSpace (X.presheaf.stalk x))
 
 /-- The dimension over `κ(x)` of the tangent space of `X` over `k` at `x`. -/
 @[stacks 0C2H]
-abbrev Scheme.Hom.embeddingDimension (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) : ℕ :=
+abbrev Scheme.Hom.embeddingDimension (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) : ℕ :=
   Module.finrank (X.residueField x) (DottedTangentArrow f x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

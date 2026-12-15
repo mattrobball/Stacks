@@ -55,9 +55,9 @@ modules have their sections in the universe of `O`, which is the universe of the
 * [Stacks Project, Tag 04H2](https://stacks.math.columbia.edu/tag/04H2)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.overStalkFunctor_additive
-attribute [local instance] AlgebraicGeometry.RingedSite.overStalkFunctor_preservesFiniteColimits
-attribute [local instance] AlgebraicGeometry.RingedSite.overStalkFunctor_preservesFiniteLimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overStalkFunctor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overStalkFunctor_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overStalkFunctor_preservesFiniteLimits
 
 @[expose] public noncomputable section
 
@@ -204,20 +204,20 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{u, v, w}} [LocallySmall.{w} Z.C]
+variable {Z : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} [LocallySmall.{w} Z.C]
   [HasSheafify Z.J AddCommGrpCat.{w}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{w}]
   [∀ U : Z.C, (Z.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
   Stacks.SheafOfModules.DerivedTensorProduct.sliceLocallySmall
 
 /-- Restriction of scalars along a ring isomorphism carries the ring, as a module over itself,
 to the other ring. -/
-def restrictScalarsInvSelfIso {R R' : CommRingCat.{w}} (ρ : R' ≅ R) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.restrictScalarsInvSelfIso {R R' : CommRingCat.{w}} (ρ : R' ≅ R) :
     (ModuleCat.restrictScalars ρ.inv.hom).obj (ModuleCat.of R' R') ≅ ModuleCat.of R R :=
   LinearEquiv.toModuleIso <|
     @AddEquiv.toLinearEquiv _ _ _ _ _ _
@@ -233,7 +233,7 @@ def restrictScalarsInvSelfIso {R R' : CommRingCat.{w}} (ρ : R' ≅ R) :
         congr 1
         exact congrArg (fun φ => φ.hom r) ρ.inv_hom_id)
 
-variable (Φ : Z.J.Point.{w}) [hd : HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} Z)]
+variable (Φ : Z.J.Point.{w}) [hd : HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, v, w} Z)]
   [hR : HasDerivedCategory.{e}
     (ModuleCat.{w} ((Φ.presheafFiber (A := CommRingCat.{w})).obj Z.O.obj))]
 
@@ -245,11 +245,11 @@ A strictly perfect model of a representative of `E` exists on the members of a f
 the final object; `Φ` lifts to one of them, `V`, through some `x`; the stalk at `Φ.over x` of
 the model is a bounded complex of finite projective modules, and it is quasi-isomorphic to the
 stalk at `Φ.over x` of the restriction to `V`, which is the stalk at `Φ` by Stacks 04H2. -/
-theorem isPerfect_derivedModuleFiber_of_isPerfect (E : RingedSite.DerivedModules.{u, v, w, d} Z)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedModuleFiber_of_isPerfect (E : Stacks.AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Z)
     (hE : Z.IsPerfect E) :
     letI : HasDerivedCategory.{d}
         (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Z.O)) := hd
-    StacksDraft.Perfect.IsPerfect ((Stacks.derivedModuleFiber Φ Z.O).obj E) := by
+    Stacks.StacksDraft.Perfect.IsPerfect ((Stacks.derivedModuleFiber Φ Z.O).obj E) := by
   let : HasDerivedCategory.{d}
       (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Z.O)) := hd
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
@@ -258,19 +258,19 @@ theorem isPerfect_derivedModuleFiber_of_isPerfect (E : RingedSite.DerivedModules
   obtain ⟨Y, f, ⟨i, ⟨g⟩⟩, y, -⟩ := Φ.jointly_surjective _ (hV e₀.obj) e₀.val
   let x : Φ.fiber.obj (V i) := Φ.fiber.map g y
   obtain ⟨P, hP, q, hq⟩ := hmod i
-  let ρ := overRingFiberIso Φ x
-  let G := overStalkFunctor Φ x ⋙ ModuleCat.restrictScalars ρ.inv.hom
+  let ρ := Stacks.AlgebraicGeometry.RingedSite.overRingFiberIso Φ x
+  let G := Stacks.AlgebraicGeometry.RingedSite.overStalkFunctor Φ x ⋙ ModuleCat.restrictScalars ρ.inv.hom
   let eG : G.obj (SheafOfModules.unit _) ≅ ModuleCat.of _ _ :=
     (ModuleCat.restrictScalars ρ.inv.hom).mapIso
       (Stacks.moduleStalkUnitLinearEquiv (Φ.over x) (Z.over (V i)).O).toModuleIso.symm ≪≫
-      restrictScalarsInvSelfIso ρ
+      Stacks.AlgebraicGeometry.RingedSite.restrictScalarsInvSelfIso ρ
   have hqG :
       IsIso (DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map q)) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   let α : SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) (V i) ⋙ G ≅
-      stalkFunctor Φ :=
-    (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (overModuleStalkNatIso' Φ x) _ ≪≫
+      Stacks.AlgebraicGeometry.RingedSite.stalkFunctor Φ :=
+    (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSite.overModuleStalkNatIso' Φ x) _ ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ ((ModuleCat.restrictScalarsComp' ρ.inv.hom ρ.hom.hom _ rfl).symm ≪≫
         ModuleCat.restrictScalarsId' _ (by
@@ -278,14 +278,14 @@ theorem isPerfect_derivedModuleFiber_of_isPerfect (E : RingedSite.DerivedModules
           exact congrArg (fun φ => φ.hom r) ρ.inv_hom_id)) ≪≫
       Functor.rightUnitor _
   let eK' : (Stacks.derivedModuleFiber Φ Z.O).obj E ≅
-      DerivedCategory.Q.obj (((stalkFunctor Φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
+      DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.RingedSite.stalkFunctor Φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
     (Stacks.derivedModuleFiber Φ Z.O).mapIso eK.symm ≪≫
       (Stacks.sheafModuleFiberOfCommRing Φ Z.O).mapDerivedCategoryFactors.app K
   let eC : (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj (Z.restrictComplex K (V i)) ≅
-      ((stalkFunctor Φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
+      ((Stacks.AlgebraicGeometry.RingedSite.stalkFunctor Φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
     (Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).app K ≪≫
       (NatIso.mapHomologicalComplex α (ComplexShape.up ℤ)).app K
-  exact StacksDraft.Perfect.isPerfect_of_iso
+  exact Stacks.StacksDraft.Perfect.isPerfect_of_iso
     (eK' ≪≫ DerivedCategory.Q.mapIso eC.symm ≪≫
       (asIso (DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map q))).symm)
     (Stacks.isPerfect_Q_mapHomologicalComplex_of_isStrictlyPerfect G eG P hP)
@@ -294,15 +294,15 @@ theorem isPerfect_derivedModuleFiber_of_isPerfect (E : RingedSite.DerivedModules
 `M` placed in degree zero is a perfect object of `D(O)`, then its stalk at `Φ`, placed in degree
 zero, is a perfect object of the derived category of the stalk ring: the derived stalk of a
 module in degree zero is its stalk in degree zero. -/
-theorem isPerfect_singleFunctor_moduleStalk_of_isPerfect (M : RingedSite.Modules.{u, v, w} Z)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_singleFunctor_moduleStalk_of_isPerfect (M : Stacks.AlgebraicGeometry.RingedSite.Modules.{u, v, w} Z)
     (hM : Z.IsPerfect ((DerivedCategory.singleFunctor _ 0).obj M)) :
-    StacksDraft.Perfect.IsPerfect
+    Stacks.StacksDraft.Perfect.IsPerfect
       ((DerivedCategory.singleFunctor _ 0).obj (Stacks.moduleStalk Φ Z.O M)) := by
   let : HasDerivedCategory.{d}
       (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Z.O)) := hd
-  exact StacksDraft.Perfect.isPerfect_of_iso
+  exact Stacks.StacksDraft.Perfect.isPerfect_of_iso
     ((Stacks.sheafModuleFiberOfCommRing Φ Z.O).mapDerivedCategorySingleFunctor 0 |>.app M).symm
-    (isPerfect_derivedModuleFiber_of_isPerfect Φ _ hM)
+    (Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedModuleFiber_of_isPerfect Φ _ hM)
 
 end AlgebraicGeometry.RingedSite
 

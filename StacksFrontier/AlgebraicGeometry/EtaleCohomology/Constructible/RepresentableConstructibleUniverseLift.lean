@@ -56,13 +56,15 @@ therefore named and made a local instance.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe s u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The direct image of sheaves of sets in `Type (max (u + 1) s)` along a small étale base change
 has a left adjoint.
@@ -91,7 +93,7 @@ public theorem isConstructibleFiniteSheaf_sheafifiedUliftYoneda_of_qcqs
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (U : SmallEtale B X.obj X.property)
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
     IsConstructibleFiniteSheaf B X
-      ((Sheaf.sheafifiedUliftYoneda.{s} (SmallEtale.topology B X.obj X.property)).obj U) := by
+      ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} (SmallEtale.topology B X.obj X.property)).obj U) := by
   classical
   obtain ⟨P, hP, hc, hstrata⟩ :=
     hasFiniteEtaleStratification B X U ‹_› ‹_› ⟨‹_›, ‹_›⟩
@@ -105,11 +107,11 @@ public theorem isConstructibleFiniteSheaf_sheafifiedUliftYoneda_of_qcqs
   · intro p
     have hlc : Stacks.ConstantSheaf.IsFiniteLocallyConstant
         (SmallEtale.topology B (T p).obj (T p).property)
-        ((Sheaf.sheafifiedUliftYoneda.{s}
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s}
           (SmallEtale.topology B (T p).obj (T p).property)).obj
             ((smallEtaleBaseChange B (i p)).obj U)) := by
       refine Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
-        (Sheaf.sheafifiedUliftYonedaIsoSheafCompose.{s}
+        (CategoryTheory.Sheaf.sheafifiedUliftYonedaIsoSheafCompose.{s}
           (SmallEtale.topology B (T p).obj (T p).property)
           ((smallEtaleBaseChange B (i p)).obj U)).symm
         (hF := ?_)
@@ -128,3 +130,4 @@ public theorem isConstructibleFiniteSheaf_sheafifiedUliftYoneda_of_qcqs
 end AlgebraicGeometry
 
 end
+end Stacks

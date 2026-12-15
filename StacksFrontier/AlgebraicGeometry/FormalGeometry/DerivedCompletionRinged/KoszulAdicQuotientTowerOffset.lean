@@ -95,7 +95,7 @@ open AlgebraicGeometry.RingedSite
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
   Stacks.SheafOfModules.preservesFiniteColimits_sheafTensorObj
 
-variable {X : RingedSite.{u, u, u}} [HasSheafify X.J AddCommGrpCat.{u}]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (ℱ : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)
   (I : IdealSubsheaf.{u, u, u} X.O)
@@ -202,10 +202,10 @@ namespace AlgebraicGeometry.RingedSite
 open Stacks.Sites
 
 attribute [local instance]
-  hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {r : ℕ}
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-! ### The cone of the Koszul pigeonhole at an arbitrary coefficient -/
@@ -223,18 +223,18 @@ the same statement at `ℱ = 𝒪`, landing in `AlgebraicGeometry.RingedSite.adi
 instead; the two towers at `ℱ = 𝒪` are identified by
 `AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom`, so neither statement is an instance of
 the other. -/
-theorem koszulToTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn (n : ℕ) :
-    koszulToTopHomologyOn X f M n ≫ koszulTopHomologyToAdicQuotientAppOn X f M n =
-      Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n := by
-  rw [koszulToTopHomologyOn_eq, Category.assoc,
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
-    koszulTopTermInj_comp_koszulTopTermProj_assoc]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn (n : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn X f M n ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M n =
+      Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_eq, Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulTopTermProj_assoc]
 
 /-- Twisting both factors of a composite by the same sign `(-1)^k` leaves it unchanged. -/
-private theorem zsmul_neg_one_pow_comp_zsmul_neg_one_pow {C : Type*} [Category C] [Preadditive C]
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.zsmul_neg_one_pow_comp_zsmul_neg_one_pow {C : Type*} [Category C] [Preadditive C]
     {A B D : C} (k : ℕ) (f : A ⟶ B) (g : B ⟶ D) :
     ((-1 : ℤ) ^ k • f) ≫ ((-1 : ℤ) ^ k • g) = f ≫ g := by
-  rw [Preadditive.zsmul_comp, Preadditive.comp_zsmul, smul_smul, neg_one_pow_mul_neg_one_pow,
+  rw [Preadditive.zsmul_comp, Preadditive.comp_zsmul, smul_smul, Stacks.AlgebraicGeometry.RingedSite.neg_one_pow_mul_neg_one_pow,
     one_smul]
 
 section Transported
@@ -249,32 +249,32 @@ equality.
 
 `AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAt` is the same transport at
 `ℱ = 𝒪`. -/
-def koszulTopHomologyToAdicQuotientAtOn (p : ℤ) (hp : koszulTopDeg r = p) :
-    koszulDualSystemOn X f M ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAtOn (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
         HomologicalComplex.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (ComplexShape.up ℤ) p ⟶
-      Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M :=
-  hp ▸ koszulTopHomologyToAdicQuotientOn X f M
+      Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M :=
+  hp ▸ Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn X f M
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The cone of the transported pigeonhole comparison. -/
-theorem koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientAtOn
-    (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ) :
-    koszulToTopHomologyAt X f M p hp n ≫
-        (koszulTopHomologyToAdicQuotientAtOn X f M p hp).app (op n) =
-      Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientAtOn
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) (n : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f M p hp n ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAtOn X f M p hp).app (op n) =
+      Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n := by
   subst hp
-  exact koszulToTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn X f M n
+  exact Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn X f M n
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The transported pigeonhole comparison has eventual inverses. -/
-theorem hasEventualInverses_koszulTopHomologyToAdicQuotientAtOn
-    (p : ℤ) (hp : koszulTopDeg r = p) :
-    NoetherianAdicCompletion.HasEventualInverses
-      (koszulTopHomologyToAdicQuotientAtOn X f M p hp) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientAtOn
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAtOn X f M p hp) := by
   subst hp
-  exact hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f M
+  exact Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f M
 
 /-- **The Koszul pigeonhole at an arbitrary coefficient, twisted by the sign of the Koszul
 self-duality.** The degree-zero component of the self-duality multiplies the unique top-degree
@@ -285,47 +285,47 @@ quotient projection on the nose.
 
 `AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSigned` is the same twist at
 `ℱ = 𝒪`. -/
-def koszulTopHomologyToAdicQuotientSignedOn (p : ℤ) (hp : koszulTopDeg r = p) :
-    koszulDualSystemOn X f M ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
         HomologicalComplex.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (ComplexShape.up ℤ) p ⟶
-      Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M :=
-  (-1 : ℤ) ^ r • koszulTopHomologyToAdicQuotientAtOn X f M p hp
+      Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M :=
+  (-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAtOn X f M p hp
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The components of the twisted pigeonhole comparison. -/
-theorem koszulTopHomologyToAdicQuotientSignedOn_app (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ) :
-    (koszulTopHomologyToAdicQuotientSignedOn X f M p hp).app (op n) =
-      (-1 : ℤ) ^ r • (koszulTopHomologyToAdicQuotientAtOn X f M p hp).app (op n) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn_app (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn X f M p hp).app (op n) =
+      (-1 : ℤ) ^ r • (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAtOn X f M p hp).app (op n) :=
   NatTrans.app_zsmul _ _ _
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The canonical map onto the top Koszul cohomology sheaf, twisted by the sign, followed by
 the twisted pigeonhole comparison, is the quotient projection `ℱ ⟶ ℱ/ℐⁿ⁺¹ℱ`.** The two signs
 multiply to one. -/
-theorem zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSignedOn
-    (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ) :
-    ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f M p hp n) ≫
-        (koszulTopHomologyToAdicQuotientSignedOn X f M p hp).app (op n) =
-      Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n := by
-  rw [koszulTopHomologyToAdicQuotientSignedOn_app,
-    zsmul_neg_one_pow_comp_zsmul_neg_one_pow,
-    koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientAtOn]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSignedOn
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) (n : ℕ) :
+    ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f M p hp n) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn X f M p hp).app (op n) =
+      Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn_app,
+    Stacks.AlgebraicGeometry.RingedSite.zsmul_neg_one_pow_comp_zsmul_neg_one_pow,
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientAtOn]
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The twisted pigeonhole comparison has eventual inverses: those of the untwisted one, twisted
 by the same sign. -/
-theorem hasEventualInverses_koszulTopHomologyToAdicQuotientSignedOn
-    (p : ℤ) (hp : koszulTopDeg r = p) :
-    NoetherianAdicCompletion.HasEventualInverses
-      (koszulTopHomologyToAdicQuotientSignedOn X f M p hp) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientSignedOn
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn X f M p hp) := by
   intro n
   obtain ⟨m, hm, s, h1, h2⟩ :=
-    hasEventualInverses_koszulTopHomologyToAdicQuotientAtOn X f M p hp n
+    Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientAtOn X f M p hp n
   refine ⟨m, hm, (-1 : ℤ) ^ r • s, ?_, ?_⟩
-  · rw [koszulTopHomologyToAdicQuotientSignedOn_app, zsmul_neg_one_pow_comp_zsmul_neg_one_pow, h1]
-  · rw [koszulTopHomologyToAdicQuotientSignedOn_app, zsmul_neg_one_pow_comp_zsmul_neg_one_pow, h2]
+  · rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn_app, Stacks.AlgebraicGeometry.RingedSite.zsmul_neg_one_pow_comp_zsmul_neg_one_pow, h1]
+  · rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn_app, Stacks.AlgebraicGeometry.RingedSite.zsmul_neg_one_pow_comp_zsmul_neg_one_pow, h2]
 
 /-! ### The comparison of the Koszul top-cohomology tower with the tower `n ↦ ℱ/ℐⁿℱ` -/
 
@@ -339,50 +339,50 @@ tower part (3) of [Stacks, Tag 0A0K] is about. The two factors are composed here
 the consumer so that one application of
 `NoetherianAdicCompletion.IsDerivedLimitWithProjections.comp_of_hasEventualInverses` suffices and
 the transported projections need no reassociation. -/
-def koszulTopHomologyToIdealSmulQuotientTower (p : ℤ) (hp : koszulTopDeg r = p) :
-    koszulDualSystemOn X f M ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToIdealSmulQuotientTower (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
         HomologicalComplex.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (ComplexShape.up ℤ) p ⟶
-      Stacks.Sites.idealSmulQuotientTower (X := X) M (generatedIdealSheaf f) :=
-  koszulTopHomologyToAdicQuotientSignedOn X f M p hp ≫
-    Stacks.Sites.adicQuotientTowerOnOffset (X := X) M (generatedIdealSheaf f)
+      Stacks.Sites.idealSmulQuotientTower (X := X) M (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) :=
+  Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn X f M p hp ≫
+    Stacks.Sites.adicQuotientTowerOnOffset (X := X) M (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The comparison has eventual inverses**: both factors do — the pigeonhole by the Artin–Rees
 containments `ℐ^{r(n+1)+1}ℱ ⊆ (f_1^{n+1}, …, f_r^{n+1})ℱ ⊆ ℐⁿ⁺¹ℱ`, the interleaving at the level
 immediately above — and `NoetherianAdicCompletion.HasEventualInverses.comp` composes them. -/
-theorem hasEventualInverses_koszulTopHomologyToIdealSmulQuotientTower
-    (p : ℤ) (hp : koszulTopDeg r = p) :
-    NoetherianAdicCompletion.HasEventualInverses
-      (koszulTopHomologyToIdealSmulQuotientTower X f M p hp) :=
-  (hasEventualInverses_koszulTopHomologyToAdicQuotientSignedOn X f M p hp).comp
-    (Stacks.Sites.hasEventualInverses_adicQuotientTowerOnOffset M (generatedIdealSheaf f))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToIdealSmulQuotientTower
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToIdealSmulQuotientTower X f M p hp) :=
+  (Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientSignedOn X f M p hp).comp
+    (Stacks.Sites.hasEventualInverses_adicQuotientTowerOnOffset M (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The cone of the comparison**: the canonical map `ℱ ⟶ H^r(K^n ⊗ ℱ)` twisted by the sign,
 followed by the comparison, is the quotient projection `ℱ ⟶ ℱ/ℐⁿℱ`. The two signs multiply to
 one, and the interleaving carries the projection onto `ℱ/ℐⁿ⁺¹ℱ` to the projection onto
 `ℱ/ℐⁿℱ`. -/
-theorem zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToIdealSmulQuotientTower
-    (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ) :
-    ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f M p hp n) ≫
-        (koszulTopHomologyToIdealSmulQuotientTower X f M p hp).app (op n) =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToIdealSmulQuotientTower
+    (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) (n : ℕ) :
+    ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f M p hp n) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToIdealSmulQuotientTower X f M p hp).app (op n) =
       Stacks.Sites.idealSmulQuotientπ (X := X) M
-        (Stacks.Sites.idealPow (O := X.O) (generatedIdealSheaf f) n) := by
+        (Stacks.Sites.idealPow (O := X.O) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) n) := by
   refine Eq.trans (congrArg
-    (fun g => ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f M p hp n) ≫ g)
-    (NatTrans.comp_app (koszulTopHomologyToAdicQuotientSignedOn X f M p hp)
-      (Stacks.Sites.adicQuotientTowerOnOffset (X := X) M (generatedIdealSheaf f)) (op n))) ?_
+    (fun g => ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f M p hp n) ≫ g)
+    (NatTrans.comp_app (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSignedOn X f M p hp)
+      (Stacks.Sites.adicQuotientTowerOnOffset (X := X) M (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)) (op n))) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
-    (zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSignedOn X f M p hp n) _) ?_
+    (Stacks.AlgebraicGeometry.RingedSite.zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSignedOn X f M p hp n) _) ?_
   exact Stacks.Sites.adicQuotientTowerOnπ_comp_adicQuotientTowerOnOffset_app M
-    (generatedIdealSheaf f) n
+    (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) n
 
 section Pinned
 
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -398,7 +398,7 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- **The cone of the Koszul presentation of `ℱ^∧` over the tower `n ↦ ℱ/ℐⁿℱ`, computed.** The
 Čech completion map `ℱ[0] ⟶ ℱ^∧` followed by the `n`-th projection of
@@ -420,28 +420,28 @@ from the Koszul presentation at
 Because a map out of `ℱ^∧` into a derived-complete object is determined by its restriction along
 the completion map, this identity *pins* those projections: it is what identifies them with the
 canonical maps `ℱ^∧ ⟶ (ℱ/ℐⁿℱ)[0]` of part (3) of [Stacks, Tag 0A0K]. -/
-theorem completionUnit_app_comp_koszulTopSingleProjection_comp_map_eq (n : ℕ) :
-    (completionUnit X f).app (DerivedCategory.Q.obj (singleSheafComplex X M)) ≫
-        koszulTopSingleProjection X f M n ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_comp_koszulTopSingleProjection_comp_map_eq (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.completionUnit X f).app (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X M)) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleProjection X f M n ≫
           (DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map
-            ((koszulTopHomologyToIdealSmulQuotientTower X f M (r : ℤ) koszulTopDeg_eq).app
+            ((Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToIdealSmulQuotientTower X f M (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq).app
               (op n)) =
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map
         (Stacks.Sites.idealSmulQuotientπ (X := X) M
-          (Stacks.Sites.idealPow (O := X.O) (generatedIdealSheaf f) n)) := by
+          (Stacks.Sites.idealPow (O := X.O) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) n)) := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
-    (completionUnit_app_comp_koszulTopSingleProjection_eq X f M n) _) ?_
+    (Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_comp_koszulTopSingleProjection_eq X f M n) _) ?_
   refine Eq.trans
     (((DerivedCategory.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map_comp _ _).symm) ?_
   exact congrArg
     (DerivedCategory.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map
-    (zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToIdealSmulQuotientTower X f M
-      (r : ℤ) koszulTopDeg_eq n)
+    (Stacks.AlgebraicGeometry.RingedSite.zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToIdealSmulQuotientTower X f M
+      (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n)
 
 end Pinned
 

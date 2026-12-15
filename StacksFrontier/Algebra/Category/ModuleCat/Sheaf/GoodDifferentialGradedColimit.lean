@@ -91,11 +91,13 @@ category has to be small relative to the second module universe too.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Coproducts of sheaves of modules, indexed in the module universe. Instance search times out
 looking for them through the `Discrete` shape, so they are taken from `HasColimitsOfSize`. -/
@@ -111,7 +113,7 @@ namespace RelativeTensor
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 section
 
@@ -132,8 +134,8 @@ noncomputable def isColimit_dgTensorFunctor_mapCocone
     (gN N) n).preservesColimitsOfShape (J := D)
   exact isColimitOfPreserves (forgetToGradedModule A ⋙ gradedTensorDegree (gN N) n) hc
 
-variable [HasColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
-  [HasExactColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
+variable [HasColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
+  [HasExactColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
 
 /-- **A colimit of K-flat right differential graded modules is K-flat**, along any shape whose
 colimits of sheaves of modules are exact. -/
@@ -151,7 +153,7 @@ end
 the K-flatness half of the direct sum clause"]
 theorem isKFlat_of_isColimitCofan {ι : Type m} {P : ι → DifferentialGradedModule.{t, m, m} A}
     {c : Cofan P} (hc : IsColimit c) (hP : ∀ i, IsKFlat (P i)) : IsKFlat c.pt := by
-  have := ab4OfSize.{t, m} (toRingCat J Osharp)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)
   exact isKFlat_of_isColimit hc fun d ↦ hP d.as
 
 /-- **A filtered colimit of K-flat right differential graded modules is K-flat.** -/
@@ -169,7 +171,7 @@ namespace DifferentialGradedModule
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Flatness of the underlying graded module and K-flatness pass together to a colimit of right
 differential graded modules, along any shape whose colimits of sheaves of modules are exact.
@@ -179,8 +181,8 @@ This is the conjunction that appears both as conditions (1) and (2) of
 right differential graded modules, for an index category whose colimits of sheaves of modules \
 are exact"]
 theorem isGradedFlat_and_isKFlat_of_isColimit {D : Type m} [Category.{m} D]
-    [HasColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
-    [HasExactColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
+    [HasColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
+    [HasExactColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
     {K : D ⥤ DifferentialGradedModule.{t, m, m} A} {c : Cocone K} (hc : IsColimit c)
     (hK : ∀ d : D, RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (K.obj d)) ∧
       RelativeTensor.IsKFlat (K.obj d)) :
@@ -207,12 +209,12 @@ theorem isGoodCocontinuousBaseChange_of_isColimitCofan {ι : Type m}
     {P : ι → DifferentialGradedModule.{t, m, m} A} {c : Cofan P} (hc : IsColimit c)
     (hP : ∀ i, IsGoodCocontinuousBaseChange.{t, m, v, u, m, v₁, u₁} (P i)) :
     IsGoodCocontinuousBaseChange.{t, m, v, u, m, v₁, u₁} c.pt := by
-  have := ab4OfSize.{t, m} (toRingCat J Osharp)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)
   have h₁ := isGradedFlat_and_isKFlat_of_isColimit hc
     fun i ↦ ⟨(hP i.as).isGradedFlat, (hP i.as).isKFlat⟩
   refine ⟨h₁.1, h₁.2, ?_⟩
   intro C₁ _ J₁ _ _ _ Osharp₁ u σ A₁ φ PD hPD
-  have := ab4OfSize.{t, m} (toRingCat J₁ Osharp₁)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)
   have := hPD.preservesColimitsOfShape (J := Discrete ι)
   exact isGradedFlat_and_isKFlat_of_isColimit (c := PD.functor.mapCocone c)
     (isColimitOfPreserves PD.functor hc) fun i ↦ (hP i.as).baseChange u σ A₁ φ PD hPD
@@ -239,3 +241,4 @@ theorem isGoodCocontinuousBaseChange_of_isColimit_isFiltered {D : Type m} [Small
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

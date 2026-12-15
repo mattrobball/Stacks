@@ -61,13 +61,15 @@ triple.
 * [Stacks Project, Tag 0ECL](https://stacks.math.columbia.edu/tag/0ECL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The common core of flatness and étaleness of the induced morphism of pushouts.  Let `P` be a
 property of ring maps which holds for bijections, is stable under composition, and is stable
@@ -101,12 +103,12 @@ private theorem appLE_pushoutMap_of_ringHomProperty
         P (RingHom.codRestrict ((BtoD.comp base.pullbackCone.fst.hom).prod
           (A'toC'.comp base.pullbackCone.snd.hom)) (RingHom.pullback DtoC C'toC) hcompat))
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (d : CartesianDiagram s)
-    (hPf : ∀ (U : s.X.Opens), IsAffineOpen U → ∀ (V : d.X'.Opens), IsAffineOpen V →
+    (hPf : ∀ (U : s.X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : d.X'.Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ e : V ≤ d.f ⁻¹ᵁ U, P (d.f.appLE U V e).hom)
-    (hPg : ∀ (U : s.Y.Opens), IsAffineOpen U → ∀ (V : d.Y'.Opens), IsAffineOpen V →
+    (hPg : ∀ (U : s.Y.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : d.Y'.Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ e : V ≤ d.g ⁻¹ᵁ U, P (d.g.appLE U V e).hom)
-    {U : (pushoutScheme s).Opens} (hU : IsAffineOpen U)
-    {V : (pushoutScheme (inducedSituation s d)).Opens} (hV : IsAffineOpen V)
+    {U : (pushoutScheme s).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : (pushoutScheme (inducedSituation s d)).Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ pushoutMap s d ⁻¹ᵁ U) :
     P ((pushoutMap s d).appLE U V hVU).hom := by
   let s' := inducedSituation s d
@@ -116,14 +118,14 @@ private theorem appLE_pushoutMap_of_ringHomProperty
   let VX : d.X'.Opens := pushoutInl s' ⁻¹ᵁ V
   let VY : d.Y'.Opens := pushoutInr s' ⁻¹ᵁ V
   let VZ : d.Z'.Opens := d.j' ⁻¹ᵁ VY
-  have hUX : IsAffineOpen UX := hU.preimage (pushoutInl s)
-  have hUY : IsAffineOpen UY := hU.preimage (pushoutInr s)
-  have hUZ : IsAffineOpen UZ := hUY.preimage s.j
-  have hVX : IsAffineOpen VX := hV.preimage (pushoutInl s')
-  have hVY : IsAffineOpen VY := hV.preimage (pushoutInr s')
-  have hj' : IsIntegralHom d.j' :=
+  have hUX : AlgebraicGeometry.IsAffineOpen UX := hU.preimage (pushoutInl s)
+  have hUY : AlgebraicGeometry.IsAffineOpen UY := hU.preimage (pushoutInr s)
+  have hUZ : AlgebraicGeometry.IsAffineOpen UZ := hUY.preimage s.j
+  have hVX : AlgebraicGeometry.IsAffineOpen VX := hV.preimage (pushoutInl s')
+  have hVY : AlgebraicGeometry.IsAffineOpen VY := hV.preimage (pushoutInr s')
+  have hj' : AlgebraicGeometry.IsIntegralHom d.j' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback d.right_isPullback.flip inferInstance
-  have hVZ : IsAffineOpen VZ := hVY.preimage d.j'
+  have hVZ : AlgebraicGeometry.IsAffineOpen VZ := hVY.preimage d.j'
   have eU : s.i ⁻¹ᵁ UX = s.j ⁻¹ᵁ UY :=
     congrArg (fun k : s.Z ⟶ pushoutScheme s ↦ k ⁻¹ᵁ U)
       (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
@@ -131,12 +133,12 @@ private theorem appLE_pushoutMap_of_ringHomProperty
   let surjection : Γ(s.X, UX) →+* Γ(s.Z, UZ) := (s.i.appLE UX UZ eU.symm.le).hom
   have hsurj : Function.Surjective surjection := by
     have hcan : Function.Surjective (s.i.appLE UX (s.i ⁻¹ᵁ UX) le_rfl).hom := by
-      simpa only [Scheme.Hom.appLE_eq_app] using s.i.app_surjective UX hUX
+      simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using s.i.app_surjective UX hUX
     exact (s.i.appLE_congr eU.symm.le rfl eU.symm
       (fun f => Function.Surjective f.hom)).mpr hcan
   let base : RingFibreProduct.Situation toBase surjection (RingHom.ker surjection) :=
     ⟨hsurj, rfl⟩
-  have hle : ∀ {A B : Scheme.{u}} (a : A ⟶ pushoutScheme s') (a₀ : B ⟶ pushoutScheme s)
+  have hle : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ pushoutScheme s') (a₀ : B ⟶ pushoutScheme s)
       (φ : A ⟶ B), a ≫ pushoutMap s d = φ ≫ a₀ → a ⁻¹ᵁ V ≤ φ ⁻¹ᵁ (a₀ ⁻¹ᵁ U) := by
     intro A B a a₀ φ hw x hx
     have hq : pushoutMap s d (a x) ∈ U := hVU hx
@@ -147,7 +149,7 @@ private theorem appLE_pushoutMap_of_ringHomProperty
     intro z hz
     have hy : d.g (d.j' z) ∈ UY := hVYg hz
     have hw : d.g (d.j' z) = s.j (d.h z) := by
-      simpa only [Scheme.Hom.comp_apply] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun k : d.Z' ⟶ s.Y ↦ k z) d.right_isPullback.w
     change s.j (d.h z) ∈ UY
     rw [← hw]
@@ -177,7 +179,7 @@ private theorem appLE_pushoutMap_of_ringHomProperty
   have hUΓ : IsPullback (pushoutInr s |>.app U) (pushoutInl s |>.app U)
       (CommRingCat.ofHom toBase) (CommRingCat.ofHom surjection) := by
     convert pushoutStructureSheaf_isPullback s U using 1
-    · exact Scheme.Hom.appLE_eq_app s.j
+    · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app s.j
     · change s.i.appLE UX UZ eU.symm.le =
         s.i.app UX ≫ eqToHom (congrArg (fun W ↦ Γ(s.Z, W)) eU)
       change s.i.app UX ≫ s.Z.presheaf.map (homOfLE eU.symm.le).op =
@@ -187,7 +189,7 @@ private theorem appLE_pushoutMap_of_ringHomProperty
   have hVΓ : IsPullback (pushoutInr s' |>.app V) (pushoutInl s' |>.app V)
       (CommRingCat.ofHom DtoC) (CommRingCat.ofHom C'toC) := by
     convert pushoutStructureSheaf_isPullback s' V using 1
-    · exact Scheme.Hom.appLE_eq_app d.j'
+    · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app d.j'
     · change d.i'.appLE VX VZ hVZi =
         d.i'.app VX ≫ eqToHom (congrArg (fun W ↦ Γ(d.Z', W)) eV)
       change d.i'.app VX ≫ d.Z'.presheaf.map (homOfLE hVZi).op =
@@ -244,18 +246,18 @@ private theorem appLE_pushoutMap_of_ringHomProperty
     ext x
     rfl
   let chartMap := (pushoutMap s d).appLE U V hVU
-  have hApp : ∀ {A B : Scheme.{u}} (a : A ⟶ pushoutScheme s') (a₀ : B ⟶ pushoutScheme s)
+  have hApp : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ pushoutScheme s') (a₀ : B ⟶ pushoutScheme s)
       (φ : A ⟶ B) (hw : a ≫ pushoutMap s d = φ ≫ a₀),
       chartMap ≫ a.app V = a₀.app U ≫ φ.appLE (a₀ ⁻¹ᵁ U) (a ⁻¹ᵁ V) (hle a a₀ φ hw) := by
     intro A B a a₀ φ hw
     have hcomp : a ⁻¹ᵁ V ≤ (φ ≫ a₀) ⁻¹ᵁ U := by
-      simpa only [Scheme.Hom.comp_preimage] using hle a a₀ φ hw
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using hle a a₀ φ hw
     calc
       chartMap ≫ a.app V = (a ≫ pushoutMap s d).appLE U (a ⁻¹ᵁ V) _ := by
-            simpa only [chartMap, Scheme.Hom.app_eq_appLE] using
-              (Scheme.Hom.appLE_comp_appLE a (pushoutMap s d) U V (a ⁻¹ᵁ V) hVU le_rfl)
+            simpa only [chartMap, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+              (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE a (pushoutMap s d) U V (a ⁻¹ᵁ V) hVU le_rfl)
       _ = (φ ≫ a₀).appLE U (a ⁻¹ᵁ V) hcomp := Scheme.Hom.appLE_congr_hom hw U _ _ hcomp
-      _ = _ := Scheme.Hom.comp_appLE φ a₀ U _ hcomp
+      _ = _ := AlgebraicGeometry.Scheme.Hom.comp_appLE φ a₀ U _ hcomp
   have hInr := hApp _ _ _ (pushoutMap_right_isPullback s d).w
   have hInl := hApp _ _ _ (pushoutMap_left_isPullback s d).w
   have hmap : eBase.hom ≫ toD'cat = chartMap ≫ eTarget.hom := by
@@ -300,9 +302,9 @@ private theorem appLE_pushoutMap_of_ringHomProperty
 three vertical morphisms are flat is flat. -/
 @[stacks 0ECL "flatness of the pushout map"]
 theorem flat_pushoutMap (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    (d : CartesianDiagram s) [Flat d.f] [Flat d.g] [Flat d.h] :
-    Flat (pushoutMap s d) := by
-  rw [flat_iff]
+    (d : CartesianDiagram s) [AlgebraicGeometry.Flat d.f] [AlgebraicGeometry.Flat d.g] [AlgebraicGeometry.Flat d.h] :
+    AlgebraicGeometry.Flat (pushoutMap s d) := by
+  rw [AlgebraicGeometry.flat_iff]
   intro U hU V hV hVU
   exact appLE_pushoutMap_of_ringHomProperty (P := fun f ↦ f.Flat)
     (fun _ hf ↦ RingHom.Flat.of_bijective hf)
@@ -310,16 +312,16 @@ theorem flat_pushoutMap (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}
     (fun toBase surjection I base BtoD A'toC' AtoC DtoC C'toC hD hC' _ hB hA' ↦
       MilnorPatching.flat_pullbackMap_of_ringPushout toBase surjection I base
         BtoD A'toC' AtoC DtoC C'toC hD hC' hB hA')
-    s d (fun _ hU _ hV e ↦ Flat.flat_appLE d.f hU hV e)
-    (fun _ hU _ hV e ↦ Flat.flat_appLE d.g hU hV e) hU hV hVU
+    s d (fun _ hU _ hV e ↦ AlgebraicGeometry.Flat.flat_appLE d.f hU hV e)
+    (fun _ hU _ hV e ↦ AlgebraicGeometry.Flat.flat_appLE d.g hU hV e) hU hV hVU
 
 /-- **Stacks Project, Tag 0ECL.** The morphism of pushouts induced by a cartesian triple whose
 three vertical morphisms are étale is étale. -/
 @[stacks 0ECL "étaleness of the pushout map"]
 theorem etale_pushoutMap (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    (d : CartesianDiagram s) [Etale d.f] [Etale d.g] [Etale d.h] :
-    Etale (pushoutMap s d) := by
-  rw [etale_iff]
+    (d : CartesianDiagram s) [AlgebraicGeometry.Etale d.f] [AlgebraicGeometry.Etale d.g] [AlgebraicGeometry.Etale d.h] :
+    AlgebraicGeometry.Etale (pushoutMap s d) := by
+  rw [AlgebraicGeometry.etale_iff]
   intro U hU V hV hVU
   exact appLE_pushoutMap_of_ringHomProperty (P := fun f ↦ f.Etale)
     (fun _ hf ↦ RingHom.Etale.of_bijective hf)
@@ -327,8 +329,8 @@ theorem etale_pushoutMap (s : PushoutAlongClosedImmersionAndIntegralSituation.{u
     (fun toBase surjection I base BtoD A'toC' AtoC DtoC C'toC hD hC' _ hB hA' ↦
       MilnorPatching.etale_pullbackMap_of_ringPushout toBase surjection I base
         BtoD A'toC' AtoC DtoC C'toC hD hC' hB hA')
-    s d (fun _ hU _ hV e ↦ Etale.etale_appLE d.f hU hV e)
-    (fun _ hU _ hV e ↦ Etale.etale_appLE d.g hU hV e) hU hV hVU
+    s d (fun _ hU _ hV e ↦ AlgebraicGeometry.Etale.etale_appLE d.f hU hV e)
+    (fun _ hU _ hV e ↦ AlgebraicGeometry.Etale.etale_appLE d.g hU hV e) hU hV hVU
 
 /-- The pushout construction as a functor from the cartesian triples with flat vertical
 morphisms to the flat, separated, locally quasi-finite schemes over the pushout. -/
@@ -336,11 +338,11 @@ noncomputable def flatTripleToSchemesOver
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     FlatCartesianTriple s ⥤ flatSchemesOver s :=
   (flatSchemesOverProperty s).lift (flatTripleToOver s) (fun d ↦ by
-    have : Flat d.val.f := d.property.1
-    have : Flat d.val.g := d.property.2.1
-    have : Flat d.val.h := d.property.2.2
-    change Flat (pushoutMap s d.val) ∧ IsSeparated (pushoutMap s d.val) ∧
-      LocallyOfFiniteType (pushoutMap s d.val) ∧ LocallyQuasiFinite (pushoutMap s d.val)
+    have : AlgebraicGeometry.Flat d.val.f := d.property.1
+    have : AlgebraicGeometry.Flat d.val.g := d.property.2.1
+    have : AlgebraicGeometry.Flat d.val.h := d.property.2.2
+    change AlgebraicGeometry.Flat (pushoutMap s d.val) ∧ AlgebraicGeometry.IsSeparated (pushoutMap s d.val) ∧
+      AlgebraicGeometry.LocallyOfFiniteType (pushoutMap s d.val) ∧ AlgebraicGeometry.LocallyQuasiFinite (pushoutMap s d.val)
     exact ⟨flat_pushoutMap s d.val, inferInstance, inferInstance, inferInstance⟩)
 
 /-- The pushout construction as a functor from the cartesian triples with étale vertical
@@ -349,11 +351,11 @@ noncomputable def etaleTripleToSchemesOver
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     EtaleCartesianTriple s ⥤ etaleSchemesOver s :=
   (etaleSchemesOverProperty s).lift (etaleTripleToOver s) (fun d ↦ by
-    have : Etale d.val.f := d.property.1
-    have : Etale d.val.g := d.property.2.1
-    have : Etale d.val.h := d.property.2.2
-    change Etale (pushoutMap s d.val) ∧ IsSeparated (pushoutMap s d.val) ∧
-      LocallyOfFiniteType (pushoutMap s d.val) ∧ LocallyQuasiFinite (pushoutMap s d.val)
+    have : AlgebraicGeometry.Etale d.val.f := d.property.1
+    have : AlgebraicGeometry.Etale d.val.g := d.property.2.1
+    have : AlgebraicGeometry.Etale d.val.h := d.property.2.2
+    change AlgebraicGeometry.Etale (pushoutMap s d.val) ∧ AlgebraicGeometry.IsSeparated (pushoutMap s d.val) ∧
+      AlgebraicGeometry.LocallyOfFiniteType (pushoutMap s d.val) ∧ AlgebraicGeometry.LocallyQuasiFinite (pushoutMap s d.val)
     exact ⟨etale_pushoutMap s d.val, inferInstance, inferInstance, inferInstance⟩)
 
 /-- The pushout functor on flat cartesian triples is faithful. -/
@@ -404,12 +406,12 @@ instance etaleTripleToSchemesOver_full
 scheme over the pushout along the two canonical morphisms `X ⟶ Y ⨿_Z X` and `Y ⟶ Y ⨿_Z X`. -/
 noncomputable def pushoutBaseChangeDiagram
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) : CartesianDiagram s := by
-  letI : Flat w.hom := hw.1
-  letI : IsSeparated w.hom := hw.2.1
-  letI : LocallyOfFiniteType w.hom := hw.2.2.1
-  letI : LocallyQuasiFinite w.hom := hw.2.2.2
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) : CartesianDiagram s := by
+  letI : AlgebraicGeometry.Flat w.hom := hw.1
+  letI : AlgebraicGeometry.IsSeparated w.hom := hw.2.1
+  letI : AlgebraicGeometry.LocallyOfFiniteType w.hom := hw.2.2.1
+  letI : AlgebraicGeometry.LocallyQuasiFinite w.hom := hw.2.2.2
   have hcom : s.i ≫ pushoutInl s = s.j ≫ pushoutInr s :=
     (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
   let e1 := pullbackLeftPullbackSndIso w.hom (pushoutInl s) s.i
@@ -478,8 +480,8 @@ noncomputable def pushoutBaseChangeDiagram
 pushout, from the universal property of the pushout. -/
 noncomputable def pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     pushoutScheme (inducedSituation s (pushoutBaseChangeDiagram s w hw)) ⟶ w.left := by
   refine (pushoutAlongClosedImmersionAndIntegral
     (inducedSituation s (pushoutBaseChangeDiagram s w hw))).isPushout.desc
@@ -526,8 +528,8 @@ noncomputable def pushoutBaseChangeMap
 `X ⟶ Y ⨿_Z X`. -/
 theorem pushoutInl_comp_pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     pushoutInl (inducedSituation s (pushoutBaseChangeDiagram s w hw)) ≫
         pushoutBaseChangeMap s w hw =
       pullback.fst w.hom (pushoutInl s) := by
@@ -539,8 +541,8 @@ theorem pushoutInl_comp_pushoutBaseChangeMap
 `Y ⟶ Y ⨿_Z X`. -/
 theorem pushoutInr_comp_pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     pushoutInr (inducedSituation s (pushoutBaseChangeDiagram s w hw)) ≫
         pushoutBaseChangeMap s w hw =
       pullback.fst w.hom (pushoutInr s) := by
@@ -551,8 +553,8 @@ theorem pushoutInr_comp_pushoutBaseChangeMap
 /-- The comparison morphism is a morphism over the pushout. -/
 theorem pushoutBaseChangeMap_comp_hom
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     pushoutBaseChangeMap s w hw ≫ w.hom = pushoutMap s (pushoutBaseChangeDiagram s w hw) := by
   apply (pushoutAlongClosedImmersionAndIntegral
     (inducedSituation s (pushoutBaseChangeDiagram s w hw))).isPushout.hom_ext
@@ -568,7 +570,7 @@ theorem pushoutBaseChangeMap_comp_hom
 /-- Base change along `u` of a morphism `c` over `X`, with `g` the source of `c`, is an isomorphism
 when the base change of `g` along `u` is a pullback square whose top map composes with `c` to the
 base change of `w`. -/
-private theorem isIso_pullback_map_of_isPullback {X B S : Scheme.{u}} (w : Over X) (g : B ⟶ X)
+private theorem isIso_pullback_map_of_isPullback {X B S : AlgebraicGeometry.Scheme.{u}} (w : Over X) (g : B ⟶ X)
     (u : S ⟶ X) (c : B ⟶ w.left) (hc : c ≫ w.hom = g) {a : pullback w.hom u ⟶ B}
     (hPB : IsPullback a (pullback.snd w.hom u) g u) (ha : a ≫ c = pullback.fst w.hom u) :
     IsIso ((Over.pullback u).map (Over.homMk (U := Over.mk g) (V := w) c hc)).left := by
@@ -589,8 +591,8 @@ private theorem isIso_pullback_map_of_isPullback {X B S : Scheme.{u}} (w : Over 
 are pullbacks of `w` along that morphism. -/
 theorem isIso_pullback_left_pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     IsIso (((Over.pullback (pushoutInl s)).map
       (Over.homMk (U := Over.mk (pushoutMap s (pushoutBaseChangeDiagram s w hw)))
         (V := w) (pushoutBaseChangeMap s w hw) (pushoutBaseChangeMap_comp_hom s w hw))).left) :=
@@ -602,8 +604,8 @@ theorem isIso_pullback_left_pushoutBaseChangeMap
 are pullbacks of `w` along that morphism. -/
 theorem isIso_pullback_right_pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     IsIso (((Over.pullback (pushoutInr s)).map
       (Over.homMk (U := Over.mk (pushoutMap s (pushoutBaseChangeDiagram s w hw)))
         (V := w) (pushoutBaseChangeMap s w hw) (pushoutBaseChangeMap_comp_hom s w hw))).left) :=
@@ -629,18 +631,18 @@ theorem pushoutInl_inr_jointly_surjective
     have hsurj : Function.Surjective (pushoutInl s ∣_ U) :=
       (TopCat.homeoOfIso (asIso ((pushoutInl s ∣_ U).base))).surjective
     obtain ⟨x, hx⟩ := hsurj ⟨p, hp⟩
-    exact Or.inl ⟨x.val, by simpa only [morphismRestrict_base_coe] using congrArg Subtype.val hx⟩
+    exact Or.inl ⟨x.val, by simpa only [AlgebraicGeometry.morphismRestrict_base_coe] using congrArg Subtype.val hx⟩
 
 /-- The comparison morphism is surjective. -/
 theorem pushoutBaseChangeMap_surjective
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     Function.Surjective (pushoutBaseChangeMap s w hw) := by
   intro z
   have hcover : z ∈ Set.range (pullback.fst w.hom (pushoutInl s)) ∨
       z ∈ Set.range (pullback.fst w.hom (pushoutInr s)) := by
-    simpa only [Scheme.Pullback.range_fst, Set.mem_preimage] using
+    simpa only [AlgebraicGeometry.Scheme.Pullback.range_fst, Set.mem_preimage] using
       pushoutInl_inr_jointly_surjective s (w.hom z)
   rcases hcover with ⟨x, hx⟩ | ⟨y, hy⟩
   · refine ⟨pushoutInl (inducedSituation s (pushoutBaseChangeDiagram s w hw)) x, ?_⟩
@@ -657,19 +659,19 @@ theorem pushoutBaseChangeMap_surjective
 /-- The comparison morphism is universally closed. -/
 theorem pushoutBaseChangeMap_universallyClosed
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
-    UniversallyClosed (pushoutBaseChangeMap s w hw) := by
-  have hUCInl : UniversallyClosed (pushoutInl s) :=
-    (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp (pushoutInl_isIntegralHom s)).1
-  have hleft : UniversallyClosed (pushoutInl
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
+    AlgebraicGeometry.UniversallyClosed (pushoutBaseChangeMap s w hw) := by
+  have hUCInl : AlgebraicGeometry.UniversallyClosed (pushoutInl s) :=
+    (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp (pushoutInl_isIntegralHom s)).1
+  have hleft : AlgebraicGeometry.UniversallyClosed (pushoutInl
       (inducedSituation s (pushoutBaseChangeDiagram s w hw)) ≫ pushoutBaseChangeMap s w hw) := by
     rw [pushoutInl_comp_pushoutBaseChangeMap]
-    exact universallyClosed_fst w.hom (pushoutInl s)
-  have hright : UniversallyClosed (pushoutInr
+    exact AlgebraicGeometry.universallyClosed_fst w.hom (pushoutInl s)
+  have hright : AlgebraicGeometry.UniversallyClosed (pushoutInr
       (inducedSituation s (pushoutBaseChangeDiagram s w hw)) ≫ pushoutBaseChangeMap s w hw) := by
     rw [pushoutInr_comp_pushoutBaseChangeMap]
-    exact universallyClosed_fst w.hom (pushoutInr s)
+    exact AlgebraicGeometry.universallyClosed_fst w.hom (pushoutInr s)
   exact universallyClosed_of_jointly_surjective _ _ (pushoutBaseChangeMap s w hw)
     (pushoutInl_inr_jointly_surjective (inducedSituation s (pushoutBaseChangeDiagram s w hw)))
 
@@ -677,39 +679,39 @@ theorem pushoutBaseChangeMap_universallyClosed
 quasi-finite, because the composite with `w` is. -/
 theorem pushoutBaseChangeMap_isFinite
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
-    IsFinite (pushoutBaseChangeMap s w hw) := by
-  have hsep : IsSeparated w.hom := hw.2.1
-  have hlft : LocallyOfFiniteType w.hom := hw.2.2.1
-  have hqf : LocallyQuasiFinite w.hom := hw.2.2.2
-  have hcompSep : IsSeparated (pushoutBaseChangeMap s w hw ≫ w.hom) := by
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
+    AlgebraicGeometry.IsFinite (pushoutBaseChangeMap s w hw) := by
+  have hsep : AlgebraicGeometry.IsSeparated w.hom := hw.2.1
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType w.hom := hw.2.2.1
+  have hqf : AlgebraicGeometry.LocallyQuasiFinite w.hom := hw.2.2.2
+  have hcompSep : AlgebraicGeometry.IsSeparated (pushoutBaseChangeMap s w hw ≫ w.hom) := by
     rw [pushoutBaseChangeMap_comp_hom]
     infer_instance
-  have h1 : IsSeparated (pushoutBaseChangeMap s w hw) :=
-    (IsSeparated.comp_iff (f := pushoutBaseChangeMap s w hw) (g := w.hom)).mp hcompSep
-  have hcompLft : LocallyOfFiniteType (pushoutBaseChangeMap s w hw ≫ w.hom) := by
+  have h1 : AlgebraicGeometry.IsSeparated (pushoutBaseChangeMap s w hw) :=
+    (AlgebraicGeometry.IsSeparated.comp_iff (f := pushoutBaseChangeMap s w hw) (g := w.hom)).mp hcompSep
+  have hcompLft : AlgebraicGeometry.LocallyOfFiniteType (pushoutBaseChangeMap s w hw ≫ w.hom) := by
     rw [pushoutBaseChangeMap_comp_hom]
     infer_instance
-  have h2 : LocallyOfFiniteType (pushoutBaseChangeMap s w hw) :=
-    locallyOfFiniteType_of_comp (pushoutBaseChangeMap s w hw) w.hom
-  have hcompQf : LocallyQuasiFinite (pushoutBaseChangeMap s w hw ≫ w.hom) := by
+  have h2 : AlgebraicGeometry.LocallyOfFiniteType (pushoutBaseChangeMap s w hw) :=
+    AlgebraicGeometry.locallyOfFiniteType_of_comp (pushoutBaseChangeMap s w hw) w.hom
+  have hcompQf : AlgebraicGeometry.LocallyQuasiFinite (pushoutBaseChangeMap s w hw ≫ w.hom) := by
     rw [pushoutBaseChangeMap_comp_hom]
     infer_instance
-  have h3 : LocallyQuasiFinite (pushoutBaseChangeMap s w hw) :=
-    (LocallyQuasiFinite.comp_iff (pushoutBaseChangeMap s w hw) w.hom).mp hcompQf
-  have h4 : UniversallyClosed (pushoutBaseChangeMap s w hw) :=
+  have h3 : AlgebraicGeometry.LocallyQuasiFinite (pushoutBaseChangeMap s w hw) :=
+    (AlgebraicGeometry.LocallyQuasiFinite.comp_iff (pushoutBaseChangeMap s w hw) w.hom).mp hcompQf
+  have h4 : AlgebraicGeometry.UniversallyClosed (pushoutBaseChangeMap s w hw) :=
     pushoutBaseChangeMap_universallyClosed s w hw
-  have h5 : IsProper (pushoutBaseChangeMap s w hw) := ⟨⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite (pushoutBaseChangeMap s w hw)
+  have h5 : AlgebraicGeometry.IsProper (pushoutBaseChangeMap s w hw) := ⟨⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite (pushoutBaseChangeMap s w hw)
 
 /-- A property stable under base change which holds for `w` holds for the three vertical
 morphisms of the base change triple of `w`. -/
-private theorem pushoutBaseChangeDiagram_property (P : MorphismProperty Scheme.{u})
+private theorem pushoutBaseChangeDiagram_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
     (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) (h : P w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) (h : P w.hom) :
     P (pushoutBaseChangeDiagram s w hw).f ∧ P (pushoutBaseChangeDiagram s w hw).g ∧
       P (pushoutBaseChangeDiagram s w hw).h := by
   have hf : P (pushoutBaseChangeDiagram s w hw).f :=
@@ -721,16 +723,16 @@ private theorem pushoutBaseChangeDiagram_property (P : MorphismProperty Scheme.{
 pushout is the pushout of its two base changes: the comparison morphism is an isomorphism. -/
 theorem isIso_pushoutBaseChangeMap
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (w : Over (pushoutScheme s))
-    (hw : Flat w.hom ∧ IsSeparated w.hom ∧
-      LocallyOfFiniteType w.hom ∧ LocallyQuasiFinite w.hom) :
+    (hw : AlgebraicGeometry.Flat w.hom ∧ AlgebraicGeometry.IsSeparated w.hom ∧
+      AlgebraicGeometry.LocallyOfFiniteType w.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.hom) :
     IsIso (pushoutBaseChangeMap s w hw) := by
   let d := pushoutBaseChangeDiagram s w hw
   let c := pushoutBaseChangeMap s w hw
   let g := pushoutMap s d
-  obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Flat s w hw hw.1
-  have hg : Flat g := flat_pushoutMap s d
-  have hwflat : Flat w.hom := hw.1
-  have hfin : IsFinite c := pushoutBaseChangeMap_isFinite s w hw
+  obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @AlgebraicGeometry.Flat s w hw hw.1
+  have hg : AlgebraicGeometry.Flat g := flat_pushoutMap s d
+  have hwflat : AlgebraicGeometry.Flat w.hom := hw.1
+  have hfin : AlgebraicGeometry.IsFinite c := pushoutBaseChangeMap_isFinite s w hw
   have hcomp : c ≫ w.hom = g := pushoutBaseChangeMap_comp_hom s w hw
   have hLocal : ∀ x : w.left, ∃ U : w.left.Opens, x ∈ U ∧ IsIso (c ∣_ U) := by
     intro x
@@ -744,25 +746,25 @@ theorem isIso_pushoutBaseChangeMap
       let UX := pushoutInl s ⁻¹ᵁ V
       let UY := pushoutInr s ⁻¹ᵁ V
       let UZ := s.j ⁻¹ᵁ UY
-      have hS : IsAffineOpen (c ⁻¹ᵁ U) := hU.preimage c
-      have hUX : IsAffineOpen UX := hV.preimage (pushoutInl s)
-      have hUY : IsAffineOpen UY := hV.preimage (pushoutInr s)
-      have hUZ : IsAffineOpen UZ := hUY.preimage s.j
+      have hS : AlgebraicGeometry.IsAffineOpen (c ⁻¹ᵁ U) := hU.preimage c
+      have hUX : AlgebraicGeometry.IsAffineOpen UX := hV.preimage (pushoutInl s)
+      have hUY : AlgebraicGeometry.IsAffineOpen UY := hV.preimage (pushoutInr s)
+      have hUZ : AlgebraicGeometry.IsAffineOpen UZ := hUY.preimage s.j
       have eU : s.i ⁻¹ᵁ UX = s.j ⁻¹ᵁ UY :=
         congrArg (fun k : s.Z ⟶ pushoutScheme s ↦ k ⁻¹ᵁ V)
           (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
       have hsurj : Function.Surjective (s.i.appLE UX UZ eU.symm.le).hom := by
         have hcan : Function.Surjective (s.i.appLE UX (s.i ⁻¹ᵁ UX) le_rfl).hom := by
-          simpa only [Scheme.Hom.appLE_eq_app] using s.i.app_surjective UX hUX
+          simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using s.i.app_surjective UX hUX
         exact (s.i.appLE_congr eU.symm.le rfl eU.symm
           (fun f ↦ Function.Surjective f.hom)).mpr hcan
       have hUΓ : IsPullback (pushoutInr s |>.appLE V UY le_rfl)
           (pushoutInl s |>.appLE V UX le_rfl)
           (s.j.appLE UY UZ le_rfl) (s.i.appLE UX UZ eU.symm.le) := by
         convert pushoutStructureSheaf_isPullback s V using 1
-        · exact Scheme.Hom.appLE_eq_app (pushoutInr s)
-        · exact Scheme.Hom.appLE_eq_app (pushoutInl s)
-        · exact Scheme.Hom.appLE_eq_app s.j
+        · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app (pushoutInr s)
+        · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app (pushoutInl s)
+        · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app s.j
         · change s.i.appLE UX UZ eU.symm.le =
             s.i.app UX ≫ eqToHom (congrArg (fun W ↦ Γ(s.Z, W)) eU)
           change s.i.app UX ≫ s.Z.presheaf.map (homOfLE eU.symm.le).op =
@@ -770,7 +772,7 @@ theorem isIso_pushoutBaseChangeMap
           rw [← eqToHom_map s.Z.presheaf (congrArg (fun W : s.Z.Opens ↦ Opposite.op W) eU)]
           congr 1
       have hSV' : c ⁻¹ᵁ U ≤ (c ≫ w.hom) ⁻¹ᵁ V :=
-        (c.preimage_mono hUV).trans_eq (Scheme.Hom.comp_preimage c w.hom V).symm
+        (c.preimage_mono hUV).trans_eq (AlgebraicGeometry.Scheme.Hom.comp_preimage c w.hom V).symm
       have hSV : c ⁻¹ᵁ U ≤ g ⁻¹ᵁ V := hcomp ▸ hSV'
       let Cobj : CommRingCat.flat.Under ⊤ (CommRingCat.of Γ(pushoutScheme s, V)) :=
         MorphismProperty.Under.mk ⊤ (w.hom.appLE V U hUV) (by
@@ -783,7 +785,7 @@ theorem isIso_pushoutBaseChangeMap
       let fObj : Cobj ⟶ Dobj :=
         MorphismProperty.Under.homMk (c.appLE U (c ⁻¹ᵁ U) le_rfl) (by
           change w.hom.appLE V U hUV ≫ c.appLE U (c ⁻¹ᵁ U) le_rfl = g.appLE V (c ⁻¹ᵁ U) _
-          rw [Scheme.Hom.appLE_comp_appLE c w.hom V U (c ⁻¹ᵁ U) hUV le_rfl]
+          rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE c w.hom V U (c ⁻¹ᵁ U) hUV le_rfl]
           exact Scheme.Hom.appLE_congr_hom hcomp V (c ⁻¹ᵁ U) hSV' hSV)
       have hPushB : IsIso ((MorphismProperty.Under.pushout CommRingCat.flat ⊤
           (pushoutInr s |>.appLE V UY le_rfl)).map fObj) :=
@@ -803,9 +805,9 @@ theorem isIso_pushoutBaseChangeMap
         ((MorphismProperty.Under.forget CommRingCat.flat ⊤
           (CommRingCat.of Γ(pushoutScheme s, V))).map fObj)
       change IsIso (c.appLE U (c ⁻¹ᵁ U) le_rfl) at hForget
-      simpa only [Scheme.Hom.app_eq_appLE] using hForget
-    exact ⟨U, hxU, (isIso_morphismRestrict_iff_isIso_app c hU).2 hApp⟩
-  exact IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict hLocal
+      simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using hForget
+    exact ⟨U, hxU, (AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app c hU).2 hApp⟩
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict hLocal
 
 /-- **Stacks Project, Tag 0ECL.** The pushout construction is an equivalence from the cartesian
 triples with flat vertical morphisms to the flat, separated, locally quasi-finite schemes over
@@ -829,9 +831,9 @@ theorem flatTriple_pushout_equivalence
     pushoutInl_comp_triplePushoutMap m, pushoutInr_comp_triplePushoutMap m⟩⟩
   have hess : (flatTripleToSchemesOver s).EssSurj := by
     refine ⟨fun w ↦ ?_⟩
-    have hw : Flat w.obj.hom ∧ IsSeparated w.obj.hom ∧
-        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom := w.property
-    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Flat s w.obj hw hw.1
+    have hw : AlgebraicGeometry.Flat w.obj.hom ∧ AlgebraicGeometry.IsSeparated w.obj.hom ∧
+        AlgebraicGeometry.LocallyOfFiniteType w.obj.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.obj.hom := w.property
+    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @AlgebraicGeometry.Flat s w.obj hw hw.1
     obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.obj hw).out
     exact ⟨⟨pushoutBaseChangeDiagram s w.obj hw, ⟨hdf, hdg, hdh⟩⟩,
       ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.obj hw, cinv, hc₁, hc₂⟩
@@ -860,12 +862,12 @@ theorem etaleTriple_pushout_equivalence
     pushoutInl_comp_triplePushoutMap m, pushoutInr_comp_triplePushoutMap m⟩⟩
   have hess : (etaleTripleToSchemesOver s).EssSurj := by
     refine ⟨fun w ↦ ?_⟩
-    obtain ⟨hEt, hsep, hlft, hqf⟩ : Etale w.obj.hom ∧ IsSeparated w.obj.hom ∧
-        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom := w.property
-    have hw : Flat w.obj.hom ∧ IsSeparated w.obj.hom ∧
-        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom :=
+    obtain ⟨hEt, hsep, hlft, hqf⟩ : AlgebraicGeometry.Etale w.obj.hom ∧ AlgebraicGeometry.IsSeparated w.obj.hom ∧
+        AlgebraicGeometry.LocallyOfFiniteType w.obj.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.obj.hom := w.property
+    have hw : AlgebraicGeometry.Flat w.obj.hom ∧ AlgebraicGeometry.IsSeparated w.obj.hom ∧
+        AlgebraicGeometry.LocallyOfFiniteType w.obj.hom ∧ AlgebraicGeometry.LocallyQuasiFinite w.obj.hom :=
       ⟨inferInstance, hsep, hlft, hqf⟩
-    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Etale s w.obj hw hEt
+    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @AlgebraicGeometry.Etale s w.obj hw hEt
     obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.obj hw).out
     exact ⟨⟨pushoutBaseChangeDiagram s w.obj hw, ⟨hdf, hdg, hdh⟩⟩,
       ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.obj hw, cinv, hc₁, hc₂⟩
@@ -875,3 +877,4 @@ theorem etaleTriple_pushout_equivalence
 end AlgebraicGeometry
 
 end
+end Stacks

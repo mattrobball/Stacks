@@ -46,13 +46,15 @@ category of graded sheaves of modules. The abelian category used is the functor 
 `CategoryTheory.functorCategoryAbelian` and nothing making a pi category abelian.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w t a m z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -88,7 +90,7 @@ omit [HasSheafify J AddCommGrpCat.{z}] [J.WEqualsLocallyBijective AddCommGrpCat.
 /-- A monomorphism of sheaves of modules is injective on sections: taking sections over an object
 of the site is left exact. -/
 theorem injective_of_mono_sections {M N : SheafOfModules.{z} R} (f : M ⟶ N) (hf : Mono f)
-    (U : Cᵒᵖ) : Function.Injective (homSections f U) := by
+    (U : Cᵒᵖ) : Function.Injective (Root.SheafOfModules.homSections f U) := by
   have : Mono ((SheafOfModules.forget.{z} R).map f) := inferInstance
   exact PresheafOfModules.injective_of_mono ((SheafOfModules.forget.{z} R).map f) U
 
@@ -97,8 +99,8 @@ the middle term killed by the second map comes from the first. Taking sections i
 which is what this uses, and no more is true — the second map need not be surjective on
 sections. -/
 theorem exists_of_shortExact_sections {T : ShortComplex (SheafOfModules.{z} R)}
-    (hT : T.ShortExact) (U : Cᵒᵖ) (y : T.X₂.val.obj U) (hy : homSections T.g U y = 0) :
-    ∃ x : T.X₁.val.obj U, homSections T.f U x = y := by
+    (hT : T.ShortExact) (U : Cᵒᵖ) (y : T.X₂.val.obj U) (hy : Root.SheafOfModules.homSections T.g U y = 0) :
+    ∃ x : T.X₁.val.obj U, Root.SheafOfModules.homSections T.f U x = y := by
   have hF := (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
     (F := SheafOfModules.forget.{z} R ⋙ PresheafOfModules.evaluation R.obj U)).mp
       inferInstance T hT
@@ -153,25 +155,25 @@ variable [HasWeakSheafify J (Type w)] (S : SheafOfGradedSets.{w} J)
 /-- The map of presentations induced by a morphism of the coefficients acts componentwise. -/
 theorem coeffPresAddHom_apply (g : ∀ k : ℤ, X k ⟶ Y k) (n : ℤ) (U : Cᵒᵖ)
     (m : coeffSections S X n U) (q : S.Index U) :
-    coeffPresAddHom S g n U m q = homSections (g (n - q.1)) U (m q) := by
+    coeffPresAddHom S g n U m q = Root.SheafOfModules.homSections (g (n - q.1)) U (m q) := by
   induction m using _root_.DirectSum.induction_on with
-  | zero => rw [map_zero]; exact (map_zero (homSections (g (n - q.1)) U)).symm
+  | zero => rw [map_zero]; exact (map_zero (Root.SheafOfModules.homSections (g (n - q.1)) U)).symm
   | of p x =>
     rw [show _root_.DirectSum.of _ p x = coeffOf S X n U p.1 p.2.val p.2.property x from rfl,
       coeffPresAddHom_coeffOf]
     by_cases hpq : q = p
     · subst hpq
-      rw [show coeffOf S Y n U q.1 q.2.val q.2.property (homSections (g (n - q.1)) U x) =
-          _root_.DirectSum.of _ q (homSections (g (n - q.1)) U x) from rfl,
+      rw [show coeffOf S Y n U q.1 q.2.val q.2.property (Root.SheafOfModules.homSections (g (n - q.1)) U x) =
+          _root_.DirectSum.of _ q (Root.SheafOfModules.homSections (g (n - q.1)) U x) from rfl,
         _root_.DirectSum.of_eq_same,
         show coeffOf S X n U q.1 q.2.val q.2.property x = _root_.DirectSum.of _ q x from rfl,
         _root_.DirectSum.of_eq_same]
-    · rw [show coeffOf S Y n U p.1 p.2.val p.2.property (homSections (g (n - p.1)) U x) =
-          _root_.DirectSum.of _ p (homSections (g (n - p.1)) U x) from rfl,
+    · rw [show coeffOf S Y n U p.1 p.2.val p.2.property (Root.SheafOfModules.homSections (g (n - p.1)) U x) =
+          _root_.DirectSum.of _ p (Root.SheafOfModules.homSections (g (n - p.1)) U x) from rfl,
         _root_.DirectSum.of_eq_of_ne _ _ _ hpq,
         show coeffOf S X n U p.1 p.2.val p.2.property x = _root_.DirectSum.of _ p x from rfl,
         _root_.DirectSum.of_eq_of_ne _ _ _ hpq,
-        map_zero (homSections (g (n - q.1)) U)]
+        map_zero (Root.SheafOfModules.homSections (g (n - q.1)) U)]
   | add m m' hm hm' =>
     rw [map_add, show (coeffPresAddHom S g n U m + coeffPresAddHom S g n U m') q =
         coeffPresAddHom S g n U m q + coeffPresAddHom S g n U m' q from rfl, hm, hm',
@@ -180,7 +182,7 @@ theorem coeffPresAddHom_apply (g : ∀ k : ℤ, X k ⟶ Y k) (n : ℤ) (U : Cᵒ
 /-- The map of presentations induced by an objectwise injective morphism of the coefficients is
 objectwise injective: a direct sum of injective maps is injective. -/
 theorem coeffPresAddHom_injective (g : ∀ k : ℤ, X k ⟶ Y k)
-    (hg : ∀ (k : ℤ) (U : Cᵒᵖ), Function.Injective (homSections (g k) U)) (n : ℤ) (U : Cᵒᵖ) :
+    (hg : ∀ (k : ℤ) (U : Cᵒᵖ), Function.Injective (Root.SheafOfModules.homSections (g k) U)) (n : ℤ) (U : Cᵒᵖ) :
     Function.Injective (coeffPresAddHom S g n U) := by
   intro m m' hmm
   refine _root_.DirectSum.ext fun q => hg (n - q.1) U ?_
@@ -190,12 +192,12 @@ theorem coeffPresAddHom_injective (g : ∀ k : ℤ, X k ⟶ Y k)
 killed by the second map comes from the presentation of `X[S]`. This is the exactness of a direct
 sum of sequences of modules, assembled from the finitely many nonzero components. -/
 theorem coeffPresAddHom_exists (g : ∀ k : ℤ, X k ⟶ Y k) (h : ∀ k : ℤ, Y k ⟶ Z k)
-    (hex : ∀ (k : ℤ) (U : Cᵒᵖ) (y : (Y k).val.obj U), homSections (h k) U y = 0 →
-      ∃ x : (X k).val.obj U, homSections (g k) U x = y)
+    (hex : ∀ (k : ℤ) (U : Cᵒᵖ) (y : (Y k).val.obj U), Root.SheafOfModules.homSections (h k) U y = 0 →
+      ∃ x : (X k).val.obj U, Root.SheafOfModules.homSections (g k) U x = y)
     (n : ℤ) (U : Cᵒᵖ) (m : coeffSections S Y n U) (hm : coeffPresAddHom S h n U m = 0) :
     ∃ m' : coeffSections S X n U, coeffPresAddHom S g n U m' = m := by
   classical
-  have hcomp : ∀ q : S.Index U, homSections (h (n - q.1)) U (m q) = 0 := fun q => by
+  have hcomp : ∀ q : S.Index U, Root.SheafOfModules.homSections (h (n - q.1)) U (m q) = 0 := fun q => by
     rw [← coeffPresAddHom_apply S h n U m q, hm]; rfl
   choose lift hlift using fun q : S.Index U => hex (n - q.1) U (m q) (hcomp q)
   refine ⟨∑ q ∈ DFinsupp.support m, coeffOf S X n U q.1 q.2.val q.2.property (lift q), ?_⟩
@@ -212,7 +214,7 @@ theorem coeffPresMap_eq_zero (g : ∀ k : ℤ, X k ⟶ Y k) (hg : ∀ k : ℤ, g
   | zero => exact map_zero _
   | of p x =>
     rw [show _root_.DirectSum.of _ p x = coeffOf S X n U p.1 p.2.val p.2.property x from rfl,
-      coeffPresAddHom_coeffOf, show homSections (g (n - p.1)) U x = 0 from by
+      coeffPresAddHom_coeffOf, show Root.SheafOfModules.homSections (g (n - p.1)) U x = 0 from by
         rw [hg (n - p.1)]; rfl, coeffOf_zero]
   | add m m' hm hm' => rw [map_add, hm, hm', add_zero]
 
@@ -227,8 +229,8 @@ theorem coeffPresMap_add {X Y : ℤ → SheafOfModules.{a} R} (g h : ∀ k : ℤ
   | of p x =>
     rw [show _root_.DirectSum.of _ p x = coeffOf S X n U p.1 p.2.val p.2.property x from rfl,
       coeffPresAddHom_coeffOf, coeffPresAddHom_coeffOf, coeffPresAddHom_coeffOf,
-      show homSections (g (n - p.1) + h (n - p.1)) U x =
-        homSections (g (n - p.1)) U x + homSections (h (n - p.1)) U x from rfl, coeffOf_add]
+      show Root.SheafOfModules.homSections (g (n - p.1) + h (n - p.1)) U x =
+        Root.SheafOfModules.homSections (g (n - p.1)) U x + Root.SheafOfModules.homSections (h (n - p.1)) U x from rfl, coeffOf_add]
   | add m m' hm hm' =>
     rw [map_add, map_add, map_add, hm, hm']
     abel
@@ -506,3 +508,4 @@ end FunctorForm
 end SheafOfModules
 
 end
+end Stacks

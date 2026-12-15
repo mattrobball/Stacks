@@ -45,15 +45,17 @@ algebraic stacks holds, then `W ⟶ S` is proper.
 * [Stacks Project, Tag 0E9C](https://stacks.math.columbia.edu/tag/0E9C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace OpenSubstack
 
@@ -86,7 +88,7 @@ theorem isQuasiCompactStack_of_le (V W : OpenSubstack 𝒳) (hle : V.property �
     (hqc : IsQuasiCompactStack.{u, w} B S hS W.toAlgebraicStack.val
       W.toAlgebraicStack.property)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) W.toAlgebraicStack) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) W.toAlgebraicStack) :
     IsQuasiCompactStack.{u, w} B S hS V.toAlgebraicStack.val V.toAlgebraicStack.property := by
   let := pointTopology B S hS V.toAlgebraicStack.val
   let := pointTopology B S hS W.toAlgebraicStack.val
@@ -112,7 +114,7 @@ valuation ring with fraction field `K` admits a dotted arrow to `W` after an ext
 passage to a dominating valuation ring. If moreover Chow's lemma for algebraic stacks holds (the
 hypothesis `hchow`), then `W ⟶ S` is proper. -/
 theorem isProper_inclusion_comp_structureMorphism_of_denseTestExistence
-    [IsLocallyNoetherian S] [QuasiSeparatedSpace S]
+    [AlgebraicGeometry.IsLocallyNoetherian S] [QuasiSeparatedSpace S]
     {𝒞 : AlgebraicStacks.{u, w} B S hS} (V W : OpenSubstack 𝒞)
     (hle : V.property ≤ W.property)
     (hlft : IsLocallyOfFiniteType B S hS (structureMorphism B S hS 𝒞))
@@ -122,7 +124,7 @@ theorem isProper_inclusion_comp_structureMorphism_of_denseTestExistence
     (hdense : W.pointSet B S hS ⊆ @closure _ (pointTopology B S hS 𝒞.val) (V.pointSet B S hS))
     (hlift : ValuativeCriterion.DenseTestExistence B S hS (OpenSubstack.homOfLE B S hS V W hle)
       (W.inclusion ≫ structureMorphism B S hS 𝒞))
-    (hchow : ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {𝒳' : AlgebraicStacks.{u, w} B S hS}
+    (hchow : ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {𝒳' : AlgebraicStacks.{u, w} B S hS}
       {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y),
       Space.IsQuasiCompactSpace B S hS Y → Space.IsAbsolutelyQuasiSeparated B S hS hZ Y →
       ∀ (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS Y hY),
@@ -135,13 +137,13 @@ theorem isProper_inclusion_comp_structureMorphism_of_denseTestExistence
           Nonempty (a ≫ f' ≅ algebraicSpaceStackMap.{u, w} B S hS hX hY (i ≫ g))) :
     IsProper B S hS (W.inclusion ≫ structureMorphism B S hS 𝒞) := by
   let k := OpenSubstack.homOfLE B S hS V W hle
-  let _ : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let _ : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
-  have h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T)
+  have h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))) :=
     (exists_scheme_atlas_iff_scheme B S hS _ _).2
-      (inferInstanceAs (IsLocallyNoetherian S))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian S))
   have hWlft : IsLocallyOfFiniteType B S hS (W.inclusion ≫ structureMorphism B S hS 𝒞) :=
     isLocallyOfFiniteType_comp B S hS W.inclusion _
       (isLocallyOfFiniteType_of_isOpenImmersion B S hS W.inclusion W.isOpenImmersion) hlft
@@ -166,3 +168,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

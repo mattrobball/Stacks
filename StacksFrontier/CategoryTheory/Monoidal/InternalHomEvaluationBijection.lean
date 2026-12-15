@@ -87,9 +87,10 @@ composite functor, which is what the `rw`s in the proof need.
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -322,3 +323,4 @@ end Braided
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

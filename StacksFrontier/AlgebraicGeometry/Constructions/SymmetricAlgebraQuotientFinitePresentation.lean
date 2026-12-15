@@ -98,19 +98,19 @@ the quasi-coherent ideal `ℐ`.
 A quotient of a sheaf of rings by a sheaf of ideals is not a sheaf, so the quotient cannot be
 formed sectionwise; the closed subscheme is Mathlib's glueing construction and its direct image
 is a sheaf by construction. -/
-def symQuotientAlgebra (I : (Scheme.Modules.vectorBundle X E).IdealSheafData) :
-    X.QuasicoherentAlgebra :=
-  pushforwardAlgebra (I.subschemeι ≫ Scheme.Modules.vectorBundleToBase X E)
+def symQuotientAlgebra (I : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData) :
+    (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
+  pushforwardAlgebra (I.subschemeι ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E)
 
 /-- **`Sym(ℱ)/ℐ` is quasi-coherent.** The closed immersion of the subscheme and the projection
 `𝐕(ℱ) ⟶ X` are both affine morphisms, so the direct image of the structure sheaf is a
 quasi-coherent algebra. -/
 theorem isQuasicoherent_symQuotientAlgebra
-    (I : (Scheme.Modules.vectorBundle X E).IdealSheafData) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (symQuotientAlgebra E I) :=
-  have := Scheme.Modules.isAffineHom_vectorBundleToBase X E
+    (I : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData) :
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (symQuotientAlgebra E I) :=
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X E
   Stacks.FPAlgebraSheaf.isQuasicoherent_pushforwardAlgebra_subschemeι_comp
-    (Scheme.Modules.vectorBundleToBase X E) I
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) I
 
 /-- **`Sym(ℱ)/ℐ` is of finite presentation**, for `ℱ` quasi-coherent of finite presentation and
 `ℐ` finitely generated over every affine open of `𝐕(ℱ)`. Over an affine open `U` of `X` the
@@ -119,21 +119,21 @@ presentation of the projection is
 `Stacks.SymAlgSections.locallyOfFinitePresentation_vectorBundleToBase` — followed by a surjection
 with finitely generated kernel. -/
 theorem isOfFinitePresentation_symQuotientAlgebra [E.IsFinitePresentation]
-    (I : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (hI : ∀ V : (Scheme.Modules.vectorBundle X E).affineOpens, (I.ideal V).FG) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (symQuotientAlgebra E I) :=
-  have := Scheme.Modules.isAffineHom_vectorBundleToBase X E
+    (I : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (hI : ∀ V : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).affineOpens, (I.ideal V).FG) :
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (symQuotientAlgebra E I) :=
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X E
   have := Stacks.SymAlgSections.locallyOfFinitePresentation_vectorBundleToBase E
   Stacks.FPAlgebraSheaf.isOfFinitePresentation_pushforwardAlgebra_subschemeι_comp
-    (Scheme.Modules.vectorBundleToBase X E) I hI
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) I hI
 
 /-- **`Sym(ℱ)/ℐ` satisfies both conditions imposed on the members of the directed system of
 [Stacks, Tag 05JS].** -/
 theorem isQuasicoherent_and_isOfFinitePresentation_symQuotientAlgebra [E.IsFinitePresentation]
-    (I : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (hI : ∀ V : (Scheme.Modules.vectorBundle X E).affineOpens, (I.ideal V).FG) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (symQuotientAlgebra E I) ∧
-      Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (symQuotientAlgebra E I) :=
+    (I : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (hI : ∀ V : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).affineOpens, (I.ideal V).FG) :
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (symQuotientAlgebra E I) ∧
+      AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (symQuotientAlgebra E I) :=
   ⟨isQuasicoherent_symQuotientAlgebra E I, isOfFinitePresentation_symQuotientAlgebra E I hI⟩
 
 end Stacks.SymQuotientAlgebra

@@ -22,7 +22,8 @@ second factor only.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeTensorComparison)
@@ -32,6 +33,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
@@ -39,7 +41,7 @@ attribute [local implicit_reducible] structureSheafRing
 /-- **The base-change map of Stacks 0A1D is natural in the first factor.** For `p : E₁ ⟶ E₂`
 the square formed by the base-change maps at `E₁` and `E₂`, `Lg^*Rf_*(p ⊗ 𝒢^•)` and
 `Rf'_*(L(g')^*p ⊗ (g')^*𝒢^•)` commutes. -/
-theorem tensorFlatBaseChangeMap_naturality {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+theorem tensorFlatBaseChangeMap_naturality {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom) :
@@ -110,3 +112,4 @@ theorem tensorFlatBaseChangeMap_naturality {X X' S S' : Scheme.{u}} (f : X ⟶ S
           ((derivedPushforward f'.toLRSHom.toShHom).map_comp _ _))
 
 end AlgebraicGeometry
+end Stacks

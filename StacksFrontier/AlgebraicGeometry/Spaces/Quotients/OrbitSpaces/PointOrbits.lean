@@ -63,15 +63,17 @@ slice of presheaves used here.
 * [Stacks Project, Tag 048P](https://stacks.math.columbia.edu/tag/048P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 
 /-- **Stacks 048N.** The *orbit* of a point of `|U|` under a pre-relation `j : R ⟶ U ×_Z U`:
@@ -105,7 +107,7 @@ theorem PreRelation.pointOrbit_eq_targets_of_source (j : PreRelation R U)
     · obtain ⟨r, hx, hy⟩ := h
       obtain ⟨r', hy', hx'⟩ := hst.symm ⟨r, hx, hy⟩
       exact ⟨r', hx', hy'⟩
-  have hts : Equivalence (Function.SourceTargetRel
+  have hts : _root_.Equivalence (Function.SourceTargetRel
       (pointsMap B S hS R.left j.target.left)
       (pointsMap B S hS R.left j.source.left)) := by
     rw [heq]
@@ -135,3 +137,4 @@ theorem pointsMap_eq_of_mem_pointOrbit (j : PreRelation R U)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

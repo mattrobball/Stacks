@@ -30,6 +30,7 @@ which only use this structure.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite Limits Pretriangulated Pretriangulated.Opposite
 
 universe w v u
@@ -71,9 +72,9 @@ theorem Equivalence.exists_distinguished_transportDual (e : C ≌ C')
     (hD : ∀ T ∈ distTriang C, ∃ δ : D.obj (Opposite.op T.obj₁) ⟶
         (D.obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
       Triangle.mk (D.map T.mor₂.op) (D.map T.mor₁.op) δ ∈ distTriang C) :
-    ∀ T ∈ distTriang C', ∃ δ : (e.transportDual D).obj (Opposite.op T.obj₁) ⟶
-        ((e.transportDual D).obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
-      Triangle.mk ((e.transportDual D).map T.mor₂.op) ((e.transportDual D).map T.mor₁.op) δ ∈
+    ∀ T ∈ distTriang C', ∃ δ : ((transportDual e D)).obj (Opposite.op T.obj₁) ⟶
+        (((transportDual e D)).obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
+      Triangle.mk (((transportDual e D)).map T.mor₂.op) (((transportDual e D)).map T.mor₁.op) δ ∈
         distTriang C' := by
   intro T hT
   obtain ⟨δ, hδ⟩ := hD _ (e.inverse.map_distinguished T hT)
@@ -81,7 +82,7 @@ theorem Equivalence.exists_distinguished_transportDual (e : C ≌ C')
 
 /-- A natural transformation `𝟭 ⟶ D ∘ D` carried along an equivalence `e : C ≌ C'`. -/
 def Equivalence.transportBidual (e : C ≌ C') (D : Cᵒᵖ ⥤ C) (η : 𝟭 C ⟶ D.rightOp ⋙ D) :
-    𝟭 C' ⟶ (e.transportDual D).rightOp ⋙ e.transportDual D :=
+    𝟭 C' ⟶ ((transportDual e D)).rightOp ⋙ (transportDual e D) :=
   e.counitInv ≫ Functor.whiskerRight (Functor.whiskerLeft e.inverse η) e.functor ≫
     Functor.whiskerRight (Functor.whiskerLeft (e.inverse ⋙ D.rightOp)
       (Functor.whiskerRight (NatTrans.op e.unitInv) D)) e.functor
@@ -93,7 +94,7 @@ omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFu
 the original one are. -/
 theorem Equivalence.isIso_transportBidual_app (e : C ≌ C') (D : Cᵒᵖ ⥤ C)
     (η : 𝟭 C ⟶ D.rightOp ⋙ D) (Y : C') (h : IsIso (η.app (e.inverse.obj Y))) :
-    IsIso ((e.transportBidual D η).app Y) := by
+    IsIso (((transportBidual e D η)).app Y) := by
   dsimp [Equivalence.transportBidual]
   infer_instance
 
@@ -121,16 +122,16 @@ theorem ObjectProperty.exists_distinguished_restrictDual
     (hD : ∀ T ∈ distTriang C, ∃ δ : D.obj (Opposite.op T.obj₁) ⟶
         (D.obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
       Triangle.mk (D.map T.mor₂.op) (D.map T.mor₁.op) δ ∈ distTriang C) :
-    ∀ T ∈ distTriang P.FullSubcategory, ∃ δ : (P.restrictDual D hP).obj (Opposite.op T.obj₁) ⟶
-        ((P.restrictDual D hP).obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
-      Triangle.mk ((P.restrictDual D hP).map T.mor₂.op) ((P.restrictDual D hP).map T.mor₁.op) δ ∈
+    ∀ T ∈ distTriang P.FullSubcategory, ∃ δ : ((restrictDual P D hP)).obj (Opposite.op T.obj₁) ⟶
+        (((restrictDual P D hP)).obj (Opposite.op T.obj₃))⟦(1 : ℤ)⟧,
+      Triangle.mk (((restrictDual P D hP)).map T.mor₂.op) (((restrictDual P D hP)).map T.mor₁.op) δ ∈
         distTriang P.FullSubcategory := by
   intro T hT
   obtain ⟨δ, hδ⟩ : ∃ δ : D.obj (Opposite.op T.obj₁.obj) ⟶ (D.obj (Opposite.op T.obj₃.obj))⟦(1 : ℤ)⟧,
       Triangle.mk (D.map T.mor₂.hom.op) (D.map T.mor₁.hom.op) δ ∈ distTriang C := hD _ hT
   refine ⟨P.fullyFaithfulι.preimage (δ ≫ (P.ι.commShiftIso (1 : ℤ)).inv.app
-    ((P.restrictDual D hP).obj (Opposite.op T.obj₃))), ?_⟩
-  refine isomorphic_distinguished _ hδ _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
+    (((restrictDual P D hP)).obj (Opposite.op T.obj₃))), ?_⟩
+  refine Pretriangulated.isomorphic_distinguished _ hδ _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (Category.comp_id _ |>.trans (Category.id_comp _).symm)
     (Category.comp_id _ |>.trans (Category.id_comp _).symm) ?_)
   exact comm₃_aux (shiftFunctor C (1 : ℤ)) δ _ _ (Iso.inv_hom_id_app _ _)
@@ -139,7 +140,7 @@ theorem ObjectProperty.exists_distinguished_restrictDual
 isomorphism on the full subcategory of `P`. -/
 noncomputable def ObjectProperty.restrictBidualIso (η : 𝟭 C ⟶ D.rightOp ⋙ D)
     (hη : ∀ X, P X → IsIso (η.app X)) :
-    𝟭 P.FullSubcategory ≅ (P.restrictDual D hP).rightOp ⋙ P.restrictDual D hP :=
+    𝟭 P.FullSubcategory ≅ ((restrictDual P D hP)).rightOp ⋙ (restrictDual P D hP) :=
   NatIso.ofComponents (fun X => P.isoMk (@asIso _ _ _ _ (η.app X.obj) (hη _ X.property)))
     (fun f => by
       ext
@@ -166,7 +167,7 @@ theorem exists_iso_linearCoyoneda_of_comp_iso_linearYoneda (D : Cᵒᵖ ⥤ C) [
     intro Y Y' f
     apply Quiver.Hom.unop_inj
     simpa using (η.hom.naturality f.unop).symm)
-  let E : C ≌ Cᵒᵖ := Equivalence.mk D.rightOp D η ε
+  let E : C ≌ Cᵒᵖ := CategoryTheory.Equivalence.mk D.rightOp D η ε
   let adj : D ⊣ D.rightOp := E.symm.toAdjunction
   have hφ : ∀ (X : C) (f : D.obj (op K) ⟶ X),
       (adj.homEquiv (op K) X f).unop = D.map f.op ≫ (adj.unit.app (op K)).unop := by
@@ -201,3 +202,4 @@ theorem exists_iso_linearCoyoneda_of_comp_iso_linearYoneda (D : Cᵒᵖ ⥤ C) [
 end Representability
 
 end CategoryTheory
+end Stacks

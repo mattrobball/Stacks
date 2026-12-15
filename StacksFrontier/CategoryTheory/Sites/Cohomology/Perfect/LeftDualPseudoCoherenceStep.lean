@@ -61,18 +61,20 @@ direct summand.
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.HomologicalComplex _root_.ComplexShape
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -208,9 +210,9 @@ theorem isPseudoCoherentFrom_Q_of_stupidTruncGE
   refine ⟨P, hP, α ≫ Fc.map ι, isIso_and_epi_homologyMap_comp _ _ k ⟨hα, hαk⟩ ⟨fun i hi => ?_, ?_⟩⟩
   · have : QuasiIsoAt ι i :=
       (quasiIsoAt_iff_isIso_homologyMap _ _).2
-        (K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE k i hi)
+        ((HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE K k i hi))
     exact (quasiIsoAt_iff_isIso_homologyMap _ _).1 inferInstance
-  · have hι := K.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE k
+  · have hι := (HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE K k)
     change Epi ((F.mapShortComplex ⋙ ShortComplex.homologyFunctor _).map
       ((HomologicalComplex.shortComplexFunctor _ _ k).map ι))
     rw [epi_map_iff_of_natIso (ShortComplex.homologyFunctorIso F)]
@@ -339,17 +341,17 @@ theorem isPseudoCoherentFrom_restriction_of_sliceRetract (W : X.C)
     (hEk : ∀ i, i ≤ k → IsZero (E.X i)) (ε : E ⟶ Mc) (hε : ∀ n, k < n → IsIso (ε.f n))
     (κ : Type) [Finite κ] (deg : κ → ℤ) (a : ∀ i, (Mc.X (deg i)).val.obj (op W))
     (hR : ∀ (K : Stacks.SheafOfModules.DerivedMonoidal.Complexes (X.O.over W))
-      (j : K ⟶ ((restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj Mc),
-      Mono ((j ▷ ((restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj Nc).f 1) →
+      (j : K ⟶ ((DerivedTensor.ExtensionByZero.restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj Mc),
+      Mono ((j ▷ ((DerivedTensor.ExtensionByZero.restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj Nc).f 1) →
       (∀ i, ∃ y : (K.X (deg i)).val.obj (op (Over.mk (𝟙 W))),
         (j.f (deg i)).val.app (op (Over.mk (𝟙 W))) y = a i) →
-      ∃ sec : (restriction X W).mapDerivedCategory.obj M ⟶ DerivedCategory.Q.obj K,
+      ∃ sec : (DerivedTensor.ExtensionByZero.restriction X W).mapDerivedCategory.obj M ⟶ DerivedCategory.Q.obj K,
         sec ≫ DerivedCategory.Q.map j ≫
-          (restriction X W).mapDerivedCategoryFactors.inv.app Mc ≫
-            (restriction X W).mapDerivedCategory.map eM.hom = 𝟙 _) :
-    (X.over W).IsPseudoCoherentFrom ((restriction X W).mapDerivedCategory.obj M) k := by
+          (DerivedTensor.ExtensionByZero.restriction X W).mapDerivedCategoryFactors.inv.app Mc ≫
+            (DerivedTensor.ExtensionByZero.restriction X W).mapDerivedCategory.map eM.hom = 𝟙 _) :
+    (X.over W).IsPseudoCoherentFrom ((DerivedTensor.ExtensionByZero.restriction X W).mapDerivedCategory.obj M) k := by
   classical
-  let Fc := (restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)
+  let Fc := (DerivedTensor.ExtensionByZero.restriction X W).mapHomologicalComplex (ComplexShape.up ℤ)
   let hT : IsTerminal (Over.mk (𝟙 W)) := Over.mkIdTerminal
   let e := fun (F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)) =>
     Stacks.Sites.ExtensionByZero.unitHomEquivOfTerminal (X.J.over W)
@@ -382,7 +384,7 @@ theorem isPseudoCoherentFrom_restriction_of_sliceRetract (W : X.C)
     have h1 : IsIso (ρ.f n ≫ θ.f n) := by
       rw [← HomologicalComplex.comp_f, hρθ]
       have := hε n hn
-      exact Functor.map_isIso (restriction X W) (ε.f n)
+      exact Functor.map_isIso (DerivedTensor.ExtensionByZero.restriction X W) (ε.f n)
     have : Epi (θ.f n) := epi_of_epi (ρ.f n) (θ.f n)
     have : IsIso (θ.f n) := isIso_of_mono_of_epi _
     exact IsIso.of_isIso_comp_right _ (θ.f n)
@@ -390,7 +392,7 @@ theorem isPseudoCoherentFrom_restriction_of_sliceRetract (W : X.C)
   have hK : (X.over W).IsPseudoCoherentFrom (DerivedCategory.Q.obj K) k :=
     isPseudoCoherentFrom_Q_of_tail (X.over W) K k (Fc.obj E)
       (isStrictlyPerfect_over_general X W hE)
-      (fun i hi => (restriction X W).map_isZero (hEk i hi)) ρ hρ _ ?_ q
+      (fun i hi => (DerivedTensor.ExtensionByZero.restriction X W).map_isZero (hEk i hi)) ρ hρ _ ?_ q
   · obtain ⟨Z, iso, -⟩ :=
       CategoryTheory.Pretriangulated.exists_iso_biprod_of_retraction sec _ hsec
     exact isPseudoCoherentFrom_left_of_biprod_general (X.over W) _ Z k
@@ -487,9 +489,9 @@ theorem isPseudoCoherentFrom_sub_one_of_isPseudoCoherentFrom
   refine ⟨S, hS, fun {V} f hf => ?_⟩
   obtain ⟨P, hP, α, hα, hαm⟩ := hdata f hf
   let iso : DerivedCategory.Q.obj (X.restrictComplex K V) ≅
-      (restriction X V).mapDerivedCategory.obj M :=
-    ((restriction X V).mapDerivedCategoryFactors.app K).symm ≪≫
-      (restriction X V).mapDerivedCategory.mapIso eK
+      (DerivedTensor.ExtensionByZero.restriction X V).mapDerivedCategory.obj M :=
+    ((DerivedTensor.ExtensionByZero.restriction X V).mapDerivedCategoryFactors.app K).symm ≪≫
+      (DerivedTensor.ExtensionByZero.restriction X V).mapDerivedCategory.mapIso eK
   let E : Stacks.SheafOfModules.DerivedMonoidal.Complexes (X.over V).O :=
     P.stupidTrunc (embeddingUpIntGE m)
   have : E.IsStrictlyGE m := by
@@ -498,10 +500,10 @@ theorem isPseudoCoherentFrom_sub_one_of_isPseudoCoherentFrom
       (by rw [ComplexShape.notMem_range_embeddingUpIntGE_iff]; lia)
   let β := ιStupidTrunc P (embeddingUpIntGE m) ≫ α
   have hβ := isIso_and_epi_homologyMap_comp (ιStupidTrunc P (embeddingUpIntGE m)) α m
-    ⟨P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m,
-      P.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m⟩ ⟨hα, hαm⟩
+    ⟨(HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P m),
+      (HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE P m)⟩ ⟨hα, hαm⟩
   refine isPseudoCoherentFrom_sub_one_of_approximation (X.over V)
-    ((restriction X V).mapDerivedCategory.obj M) ((restriction X V).mapDerivedCategory.obj N)
+    ((DerivedTensor.ExtensionByZero.restriction X V).mapDerivedCategory.obj M) ((DerivedTensor.ExtensionByZero.restriction X V).mapDerivedCategory.obj N)
     (exactPairingRestrict X V M N pair) m E
     (Stacks.SheafOfModules.isStrictlyPerfect_stupidTrunc_general _ (embeddingUpIntGE m) hP)
     (DerivedCategory.Q.map β ≫ iso.hom) (fun i hi => ?_) ?_
@@ -543,3 +545,4 @@ end PseudoCoherence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

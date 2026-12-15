@@ -33,15 +33,17 @@ immersion `U' ⟶ X'` and the étale morphism `U' ⟶ U`, where `U' = X' ×_X U`
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -97,14 +99,14 @@ private theorem existsUnique_app_eq_of_hasImageIn
   let ys : Wsh ⟶ Q := ObjectProperty.homMk (yonedaEquiv.symm y)
   have hPi : IsPullback (pullback.fst ys i).hom (pullback.snd ys i).hom ys.hom i.hom :=
     (IsPullback.of_hasPullback ys i).map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
-  have hPialg : IsAlgebraicSpace B S hS (pullback ys i).obj :=
+  have hPialg : IsAlgebraicSpace B S hS (Limits.pullback ys i).obj :=
     isAlgebraicSpace_of_iso B S hS hPi.isoPullback
       (isAlgebraicSpace_pullback B S hS ys.hom i.hom (isAlgebraicSpace_yoneda B S hS W) hV hQ)
-  have hempty : IsEmpty (Space.points B S hS (pullback ys i).obj) := by
+  have hempty : IsEmpty (Space.points B S hS (Limits.pullback ys i).obj) := by
     refine ⟨fun τ ↦ hd (Space.pointsMap B S hS _ (pullback.snd ys i).hom τ) ?_⟩
     rw [← Space.pointsMap_comp_apply, ← hPi.w, Space.pointsMap_comp_apply]
     exact (Space.hasImageIn_iff_range_subset B S hS T W y).mp hy ⟨_, rfl⟩
-  have hinit : IsInitial (pullback ys i) :=
+  have hinit : IsInitial (Limits.pullback ys i) :=
     Space.isInitial_sheaf_of_isEmpty_points B S hS ⟨_, hPialg⟩ hempty
   have : IsIso (pullback.fst ys g) := Space.isIso_pullback_of_initial_other_leg a b g i h ys
     (pullback.fst ys g) (pullback.snd ys g) (pullback.fst ys i) (pullback.snd ys i)
@@ -120,7 +122,7 @@ private theorem existsUnique_app_eq_of_hasImageIn
     have hxh : xh ≫ g = ys := ObjectProperty.hom_ext _ (by
       change yonedaEquiv.symm x ≫ g.hom = yonedaEquiv.symm y
       rw [yonedaEquiv_symm_naturality_right, hx])
-    let l : Wsh ⟶ pullback ys g := pullback.lift (𝟙 Wsh) xh (by rw [Category.id_comp, hxh])
+    let l : Wsh ⟶ Limits.pullback ys g := pullback.lift (𝟙 Wsh) xh (by rw [Category.id_comp, hxh])
     have hl : l = inv (pullback.fst ys g) :=
       IsIso.eq_inv_of_inv_hom_id (pullback.lift_fst _ _ _)
     have hxl : xh = xs := by
@@ -194,12 +196,12 @@ theorem exists_factorization_isIso_completionSheafMap
     rw [← Space.openSubspacesOrderIso_apply B S hS X hX Uo, hUo]
     simp
   have hUalg : IsAlgebraicSpace B S hS Uo.val.toFunctor := Uo.property.1
-  have hAalg : IsAlgebraicSpace B S hS (pullback f Uo.val.ι) :=
+  have hAalg : IsAlgebraicSpace B S hS (Limits.pullback f Uo.val.ι) :=
     isAlgebraicSpace_pullback B S hS f Uo.val.ι hX' hUalg hX
   let F : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X', hX'.isSheaf⟩
   let H : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X, hX.isSheaf⟩
   let V : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Uo.val.toFunctor, hUalg.isSheaf⟩
-  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨pullback f Uo.val.ι, hAalg.isSheaf⟩
+  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Limits.pullback f Uo.val.ι, hAalg.isSheaf⟩
   let fs : F ⟶ H := ObjectProperty.homMk f
   let iH : V ⟶ H := ObjectProperty.homMk Uo.val.ι
   let a : A ⟶ F := ObjectProperty.homMk (pullback.fst f Uo.val.ι)
@@ -244,7 +246,7 @@ theorem exists_factorization_isIso_completionSheafMap
       rw [coprod.inr_desc_assoc, hip]
       exact Space.isLocallyOfFiniteType_of_isEtale' B S hS _
         (Space.isEtale_of_isOpenImmersion B S hS Uo.property.2)
-  · have hsq := (Adhesive.isPullback_inr_of_isPushout hpo hAP p hgp hip).map
+  · have hsq := (CategoryTheory.Adhesive.isPullback_inr_of_isPushout hpo hAP p hgp hip).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
     have he : (pullback.snd p.hom Uo.val.ι) = hsq.isoPullback.inv ≫ 𝟙 _ :=
       (Iso.eq_inv_comp _).mpr hsq.isoPullback_hom_snd
@@ -265,3 +267,4 @@ theorem exists_factorization_isIso_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

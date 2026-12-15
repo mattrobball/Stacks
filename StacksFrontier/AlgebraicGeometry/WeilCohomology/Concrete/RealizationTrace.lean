@@ -131,8 +131,8 @@ dimensions `d` and `e`, `∫_{X × Y} pr₁^*x ∪ pr₂^*y = ∫_X x · ∫_Y y
 theorem traceProj_pull_fst_mul_pull_snd (hK : W.KunnethTrace)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hXY : IsNonemptyEquidimensional (prod X Y) (d + e)) (x : W.H X) (y : W.H Y) :
-    W.traceProj (prod X Y) (d + e) hXY (W.pull (fst X Y) x * W.pull (snd X Y) y) =
+    (hXY : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)) (x : W.H X) (y : W.H Y) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) hXY (W.pull (fst X Y) x * W.pull (snd X Y) y) =
       W.traceProj X d hX x * W.traceProj Y e hY y := by
   induction x using DirectSum.Decomposition.inductionOn (W.grade X) with
   | zero => simp
@@ -146,7 +146,7 @@ theorem traceProj_pull_fst_mul_pull_snd (hK : W.KunnethTrace)
     | @homogeneous m' y =>
       obtain ⟨y, hym⟩ := y
       change W.traceProj _ _ hXY (_ * W.pull (snd X Y) y) = _ * W.traceProj Y e hY y
-      have hprod : W.pull (fst X Y) x * W.pull (snd X Y) y ∈ W.grade (prod X Y) (m + m') :=
+      have hprod : W.pull (fst X Y) x * W.pull (snd X Y) y ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (m + m') :=
         SetLike.GradedMul.mul_mem (W.pull_grade _ m x hxm) (W.pull_grade _ m' y hym)
       by_cases hm : m = 2 * d
       · subst hm

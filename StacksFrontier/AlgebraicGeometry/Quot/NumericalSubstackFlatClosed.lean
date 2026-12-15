@@ -82,6 +82,7 @@ perfectness of `K_i = Rf_{T,*}(E_{i,T} ⊗^𝐋 𝓕)` and the base change prope
 * [Stacks Project, Tag 08W5](https://stacks.math.columbia.edu/tag/08W5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -89,39 +90,41 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Factorization through a flat monomorphism.**  A morphism of schemes `g : Y ⟶ X` whose image
 lies in the image of a flat, quasi-compact monomorphism `s : V ⟶ X` factors through `s`: the base
 change of `s` along `g` is a flat, quasi-compact, surjective monomorphism, hence an isomorphism. -/
-theorem exists_comp_eq_of_range_subset_of_flat {X Y V : Scheme.{u}} (s : V ⟶ X) [Flat s]
-    [QuasiCompact s] [Mono s] (g : Y ⟶ X) (hg : Set.range g ⊆ Set.range s) :
+theorem exists_comp_eq_of_range_subset_of_flat {X Y V : AlgebraicGeometry.Scheme.{u}} (s : V ⟶ X) [AlgebraicGeometry.Flat s]
+    [AlgebraicGeometry.QuasiCompact s] [Mono s] (g : Y ⟶ X) (hg : Set.range g ⊆ Set.range s) :
     ∃ l : Y ⟶ V, l ≫ s = g := by
-  have : Surjective (pullback.fst g s) := by
-    rwa [surjective_iff, ← Set.range_eq_univ, Scheme.Pullback.range_fst,
+  have : AlgebraicGeometry.Surjective (pullback.fst g s) := by
+    rwa [AlgebraicGeometry.surjective_iff, ← Set.range_eq_univ, AlgebraicGeometry.Scheme.Pullback.range_fst,
       Set.preimage_eq_univ_iff]
-  have : IsIso (pullback.fst g s) := Flat.isIso_of_surjective_of_mono (pullback.fst g s)
+  have : IsIso (pullback.fst g s) := AlgebraicGeometry.Flat.isIso_of_surjective_of_mono (pullback.fst g s)
   exact ⟨inv (pullback.fst g s) ≫ pullback.snd g s, by simp [← pullback.condition]⟩
 
 /-- A morphism of schemes factors through a flat closed immersion exactly when its image lies in
 the image of that immersion. -/
-theorem exists_comp_eq_iff_range_subset_of_flat {X Y V : Scheme.{u}} (s : V ⟶ X)
-    [IsClosedImmersion s] [Flat s] (g : Y ⟶ X) :
+theorem exists_comp_eq_iff_range_subset_of_flat {X Y V : AlgebraicGeometry.Scheme.{u}} (s : V ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion s] [AlgebraicGeometry.Flat s] (g : Y ⟶ X) :
     (∃ l : Y ⟶ V, l ≫ s = g) ↔ Set.range g ⊆ Set.range s := by
   refine ⟨?_, exists_comp_eq_of_range_subset_of_flat s g⟩
   rintro ⟨l, rfl⟩
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
   exact Set.range_comp_subset_range _ _
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace CoherentSituation
 
@@ -133,8 +136,8 @@ of `Coh_{X/Y}` has `Q A'` exactly when its morphism of test schemes factors thro
 This says that the inclusion of the strictly full subcategory cut out by `Q` is representable by
 flat closed immersions: the 2-fibre product `T ×_{Coh_{X/Y}} Coh^Q` is represented by `V`. -/
 def IsFlatClosedCondition (Q : CoherentObject D → Prop) : Prop :=
-  ∀ A : CoherentObject D, ∃ (V : Scheme.{u}) (s : V ⟶ A.testScheme),
-    _root_.AlgebraicGeometry.IsClosedImmersion s ∧ Flat s ∧
+  ∀ A : CoherentObject D, ∃ (V : AlgebraicGeometry.Scheme.{u}) (s : V ⟶ A.testScheme),
+    _root_.AlgebraicGeometry.IsClosedImmersion s ∧ AlgebraicGeometry.Flat s ∧
       ∀ (A' : CoherentObject D) (φ : CoherentHom A' A),
         Q A' ↔ ∃ l : A'.testScheme ⟶ V, l ≫ s = φ.baseScheme
 
@@ -148,7 +151,7 @@ theorem isFlatClosedCondition_iff_isCutOutOnTestSchemes {Q : CoherentObject D �
   · intro hQ A
     obtain ⟨V, s, hcl, hfl, hQs⟩ := hQ A
     refine ⟨Set.range s, ⟨(hcl.isClosedEmbedding).isClosed_range,
-      (Flat.generalizingMap s).stableUnderGeneralization_range⟩,
+      (AlgebraicGeometry.Flat.generalizingMap s).stableUnderGeneralization_range⟩,
       fun A' φ => (hQs A' φ).trans (Scheme.Hom.exists_comp_eq_iff_range_subset_of_flat s _)⟩
   · intro hQ A
     obtain ⟨Z, ⟨hZ, hgen⟩, hQZ⟩ := hQ A
@@ -157,7 +160,7 @@ theorem isFlatClosedCondition_iff_isCutOutOnTestSchemes {Q : CoherentObject D �
         (show (⟨Z, hZ⟩ : TopologicalSpace.Closeds A.testScheme) ∈
           {C : TopologicalSpace.Closeds A.testScheme |
             StableUnderGeneralization (C : Set A.testScheme)} from hgen)
-    have : Flat I.subschemeι := hIflat
+    have : AlgebraicGeometry.Flat I.subschemeι := hIflat
     have hrange : Set.range I.subschemeι = Z := by
       rw [I.range_subschemeι]
       exact congrArg (fun C : TopologicalSpace.Closeds A.testScheme => (C : Set A.testScheme))
@@ -234,7 +237,7 @@ theorem isOpenAndClosedCondition_of_noetherianDescent
     (hlc : ∀ A i, IsLocallyConstant (χ A i))
     (hloc : ∀ (A : CoherentObject D) (t : A.testScheme), ∃ (A' A₀ : CoherentObject D)
       (p : CoherentHom A' A) (_ : CoherentHom A' A₀) (t' : A'.testScheme),
-        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ IsLocallyNoetherian A₀.testScheme) :
+        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ AlgebraicGeometry.IsLocallyNoetherian A₀.testScheme) :
     IsOpenAndClosedCondition D fun A => ∀ i t, χ A i t = P i := by
   refine isOpenAndClosedCondition_of_locally_factors χ P hχ fun A t => ?_
   obtain ⟨A', A₀, p, q, t', hpt, hp, hA₀⟩ := hloc A t
@@ -315,7 +318,7 @@ theorem isOpenAndClosedCondition_hasNumericalInvariants_of_noetherianDescent
     (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i))
     (hloc : ∀ (A : CoherentObject D) (t : A.testScheme), ∃ (A' A₀ : CoherentObject D)
       (p : CoherentHom A' A) (_ : CoherentHom A' A₀) (t' : A'.testScheme),
-        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ IsLocallyNoetherian A₀.testScheme) :
+        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ AlgebraicGeometry.IsLocallyNoetherian A₀.testScheme) :
     CoherentSituation.IsOpenAndClosedCondition D N.HasNumericalInvariants := by
   convert CoherentSituation.isOpenAndClosedCondition_of_noetherianDescent
     (CoherentSituation.schemePointsFunction N.numericalEuler) N.P
@@ -329,3 +332,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

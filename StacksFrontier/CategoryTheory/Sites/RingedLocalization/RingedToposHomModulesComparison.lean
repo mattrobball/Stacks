@@ -45,7 +45,7 @@ universe v u w v' u' w'
 /-- The adjunction bijection of an adjunction restricted along fully faithful functors, read
 after the inclusion: it is the adjunction bijection of the ambient adjunction, conjugated by the
 two comparison isomorphisms. -/
-theorem _root_.CategoryTheory.Adjunction.map_restrictFullyFaithful_homEquiv
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_restrictFullyFaithful_homEquiv
     {C D C' D' : Type*} [Category* C] [Category* D] [Category* C'] [Category* D']
     {iC : C ⥤ C'} {iD : D ⥤ D'} {L' : C' ⥤ D'} {R' : D' ⥤ C'} (adj : L' ⊣ R')
     (hiC : iC.FullyFaithful) (hiD : iD.FullyFaithful) {L : C ⥤ D} {R : D ⥤ C}
@@ -58,17 +58,17 @@ theorem _root_.CategoryTheory.Adjunction.map_restrictFullyFaithful_homEquiv
 
 section Comparison
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The two inverse-image forms `f⁻¹O_D ⟶ O_C` of the structure map of a morphism of ringed
 topoi agree: the adjunct of `f♯` for sheaves of rings is the adjunct of `f♯` for sheaves of
 commutative rings, with commutativity forgotten. -/
-theorem fSharpInverseImageRing_eq_ringFsharpInverseImage :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing_eq_ringFsharpInverseImage :
     f.fSharpInverseImageRing = f.ringFsharpInverseImage := by
   have key : ∀ g : (inverseImageCommRingFunctor f.toToposHom).obj Y.O ⟶ X.O,
       (Stacks.forgetCommRingSheaf Y.J).map
@@ -76,7 +76,7 @@ theorem fSharpInverseImageRing_eq_ringFsharpInverseImage :
         (ringImageAdjunction f.toToposHom).homEquiv _ _
           ((Stacks.forgetCommRingSheaf X.J).map g) := by
     intro g
-    rw [commRingImageAdjunction, Adjunction.map_restrictFullyFaithful_homEquiv]
+    rw [commRingImageAdjunction, Stacks.CategoryTheory.Adjunction.map_restrictFullyFaithful_homEquiv]
     have h₁ : (forgetCommRingSheafCompPullbackIso X.J f.toToposHom.inverseImage).hom.app Y.O ≫
         (Stacks.forgetCommRingSheaf X.J).map g = (Stacks.forgetCommRingSheaf X.J).map g :=
       Category.id_comp _
@@ -86,22 +86,22 @@ theorem fSharpInverseImageRing_eq_ringFsharpInverseImage :
   rw [show (commRingImageAdjunction f.toToposHom).homEquiv Y.O X.O f.fSharpInverseImage =
     f.fSharp from ((commRingImageAdjunction f.toToposHom).homEquiv Y.O X.O).apply_symm_apply
       f.fSharp] at h
-  unfold fSharpInverseImageRing
+  unfold Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing
   rw [show f.fSharpRing = (Stacks.forgetCommRingSheaf Y.J).map f.fSharp from rfl, h]
   exact Equiv.symm_apply_apply _ _
 
 /-- The direct-image forms of the structure map agree as well. -/
-theorem fSharpRing_eq_ringFsharp : f.fSharpRing = f.ringFsharp := by
-  unfold ringFsharp
-  rw [← fSharpInverseImageRing_eq_ringFsharpInverseImage, fSharpInverseImageRing]
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpRing_eq_ringFsharp : f.fSharpRing = f.ringFsharp := by
+  unfold Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp
+  rw [← Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing_eq_ringFsharpInverseImage, Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing]
   exact (Equiv.apply_symm_apply _ _).symm
 
 /-- The four-field datum `toModulesHom`, built over the adjunction for sheaves of rings, is the
 four-field datum `toRingedToposModulesHom`, built over the adjunction for sheaves of
 commutative rings. -/
-theorem toModulesHom_eq_toRingedToposModulesHom :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_eq_toRingedToposModulesHom :
     f.toModulesHom = f.toRingedToposModulesHom := by
-  unfold toModulesHom toRingedToposModulesHom
+  unfold Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom Stacks.AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom
   congr 1
   · exact f.fSharpRing_eq_ringFsharp
   · exact f.fSharpInverseImageRing_eq_ringFsharpInverseImage
@@ -110,7 +110,7 @@ end Comparison
 
 section Flat
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -121,11 +121,11 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 /-- **Stacks 04JC** for `Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules` taken
 at `f.toModulesHom`. Pullback of sheaves of modules along a flat morphism of ringed topoi is
 exact. -/
-theorem pullbackModules_exact_of_isFlat (f : RingedToposHom X Y) (hf : f.IsFlat) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_exact_of_isFlat (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (hf : f.IsFlat) :
     exactFunctor (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
       (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
       f.toModulesHom.pullbackModules := by
-  rw [toModulesHom_eq_toRingedToposModulesHom]
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_eq_toRingedToposModulesHom]
   exact Stacks.Sheaves.RingedToposModules.pullbackModules_exact_of_isFlatMap f hf
 
 end Flat

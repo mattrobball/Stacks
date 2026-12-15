@@ -101,7 +101,7 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 
 /-- The generators `x y a`, `a ∈ I`, of the ideal `x y I` of `R[x, y]`. -/
 def pinchGenerators : Set (MvPolynomial (Fin 2) R) :=
-  {p | ∃ a ∈ I, p = X 0 * X 1 * C a}
+  {p | ∃ a ∈ I, p = _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 * C a}
 
 theorem isHomogeneousElem_of_mem_pinchGenerators {p : MvPolynomial (Fin 2) R}
     (hp : p ∈ pinchGenerators I) :
@@ -109,8 +109,8 @@ theorem isHomogeneousElem_of_mem_pinchGenerators {p : MvPolynomial (Fin 2) R}
   obtain ⟨a, -, rfl⟩ := hp
   refine ⟨2, ?_⟩
   rw [mem_homogeneousSubmodule]
-  have h0 : (X 0 : MvPolynomial (Fin 2) R).IsHomogeneous 1 := isHomogeneous_X R 0
-  have h1 : (X 1 : MvPolynomial (Fin 2) R).IsHomogeneous 1 := isHomogeneous_X R 1
+  have h0 : (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R).IsHomogeneous 1 := isHomogeneous_X R 0
+  have h1 : (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) R).IsHomogeneous 1 := isHomogeneous_X R 1
   simpa using (h0.mul h1).mul (isHomogeneous_C (Fin 2) a)
 
 /-- The homogeneous ideal `x y I` of `R[x, y]`. -/
@@ -127,10 +127,10 @@ abbrev pinchGrading : ℕ → Submodule R (PinchRing I) :=
   RingTheory.HomogeneousQuotient.quotientGrading (homogeneousSubmodule (Fin 2) R) (pinchIdeal I)
 
 /-- The class of `x` in `S`. -/
-abbrev coordX : PinchRing I := Ideal.Quotient.mk _ (X 0)
+abbrev coordX : PinchRing I := Ideal.Quotient.mk _ (_root_.MvPolynomial.X 0)
 
 /-- The class of `y` in `S`. -/
-abbrev coordY : PinchRing I := Ideal.Quotient.mk _ (X 1)
+abbrev coordY : PinchRing I := Ideal.Quotient.mk _ (_root_.MvPolynomial.X 1)
 
 theorem coordX_mem : coordX I ∈ pinchGrading I 1 :=
   RingTheory.HomogeneousQuotient.quotientGrading_mk_mem _ _ (by
@@ -700,7 +700,7 @@ theorem mapDomain_pinchQuotient :
 
 /-- **The closed immersion `X ⟶ 𝐏¹_R`** induced by the surjection `R[x, y] → S`. -/
 def pinchToProjectiveLine :
-    pinchScheme I ⟶ _root_.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of R)) :=
+    pinchScheme I ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of R)) :=
   Stacks.AlgebraicGeometry.RelativeProj.mapHomOfTop _ _ (pinchQuotient I)
       (mapDomain_pinchQuotient I) ≫
     (Stacks.ProjectiveCohomology.projModelIso R 1).hom
@@ -714,7 +714,7 @@ instance isClosedImmersion_pinchToProjectiveLine :
 
 theorem pinchToProjectiveLine_comp :
     pinchToProjectiveLine I ≫
-        (_root_.AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of R)) ↘ Spec (.of R)) =
+        (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of R)) ↘ Spec (.of R)) =
       pinchToSpec I := by
   change pinchToProjectiveLine I ≫ Limits.pullback.fst _ _ = _
   rw [pinchToProjectiveLine, Category.assoc,
@@ -730,19 +730,19 @@ theorem pinchToProjectiveLine_comp :
   rfl
 
 /-- `X ⟶ Spec R` is H-projective: a closed subscheme of `𝐏¹_R` over `R`. -/
-theorem isProjectiveMorphism_pinchToSpec : IsProjectiveMorphism (pinchToSpec I) :=
+theorem isProjectiveMorphism_pinchToSpec : AlgebraicGeometry.IsProjectiveMorphism (pinchToSpec I) :=
   ⟨1, pinchToProjectiveLine I, inferInstance, pinchToProjectiveLine_comp I⟩
 
 /-- `X ⟶ Spec R` is projective in the sense of Stacks Tag 01W8. -/
-theorem isProjective_pinchToSpec : IsProjective (pinchToSpec I) :=
-  (isProjective_iff_isProjectiveMorphism_of_isAffine _).mpr (isProjectiveMorphism_pinchToSpec I)
+theorem isProjective_pinchToSpec : AlgebraicGeometry.IsProjective (pinchToSpec I) :=
+  (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).mpr (isProjectiveMorphism_pinchToSpec I)
 
 /-! ### The pushforward `i_* 𝒪_X`, a finite type quasi-coherent module on `𝐏¹_R` -/
 
 /-- The structure homomorphism `R → Γ(𝐏¹_R, 𝒪)`. -/
 def projectiveLineStructureHom :
-    CommRingCat.of R ⟶ Γ(projectiveSpaceOverRing 1 (.of R), ⊤) :=
-  (Scheme.ΓSpecIso (.of R)).inv ≫ (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)).appTop
+    CommRingCat.of R ⟶ Γ(AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R), ⊤) :=
+  (Scheme.ΓSpecIso (.of R)).inv ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)).appTop
 
 theorem structureHom_eq :
     structureHom I = projectiveLineStructureHom ≫ (pinchToProjectiveLine I).appTop := by
@@ -750,7 +750,7 @@ theorem structureHom_eq :
     Scheme.Hom.comp_appTop, Category.assoc]
 
 /-- The module `i_* 𝒪_X` on `𝐏¹_R`, for the closed immersion `i : X ⟶ 𝐏¹_R`. -/
-def pinchSheaf : (projectiveSpaceOverRing 1 (.of R)).Modules :=
+def pinchSheaf : (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)).Modules :=
   (Scheme.Modules.pushforward (pinchToProjectiveLine I)).obj
     (SheafOfModules.unit (pinchScheme I).ringCatSheaf)
 
@@ -838,12 +838,12 @@ live in an arbitrary universe. -/
 @[stacks 0HAT]
 theorem exists_projective_not_finite_globalSections :
     (∃ (R : Type u) (_ : CommRing R) (X : Scheme.{u}) (f : X ⟶ Spec (.of R)),
-      IsProjective f ∧ IsProjectiveMorphism f ∧
+      AlgebraicGeometry.IsProjective f ∧ AlgebraicGeometry.IsProjectiveMorphism f ∧
         ¬ ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom.Finite) ∧
-    (∃ (R : Type u) (_ : CommRing R) (F : (projectiveSpaceOverRing 1 (.of R)).Modules),
+    (∃ (R : Type u) (_ : CommRing R) (F : (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)).Modules),
       F.IsQuasicoherent ∧ F.IsFiniteType ∧
         ¬ Module.Finite R ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of R)).inv ≫
-          (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)).appTop).hom).obj
+          (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)).appTop).hom).obj
             (F.val.obj (Opposite.op ⊤)))) := by
   have hI := infiniteSquareZeroVariableIdeal_not_fg (ULift.{u} ℚ)
   exact ⟨⟨_, inferInstance, pinchScheme _, pinchToSpec _, isProjective_pinchToSpec _,

@@ -22,18 +22,20 @@ them the Zariski opens of
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sheaves.LocalGeneration (restr restr_restr)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X T : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X T : AlgebraicSpaces B S hS}
 
 /-- On a chart carrying an affine square over `f`, the vanishing sieve of a relation with
 coefficients in the ideal of `f⁻¹(Z_T)`, pulled back to that chart, is a covering sieve. -/
@@ -52,8 +54,8 @@ theorem pullback_kernelTensorVanishingSieve_mem (f : X ⟶ T) (ZT : ClosedSubspa
   refine hW₁.2.elim fun V h' => h'.elim fun q hq => ?_
   let d : ChartDiagram B S hS X.obj T.obj f.hom :=
     { U := W₁, V := V, g := q, comm := hq.1.symm }
-  have : IsAffine (chartScheme d.U) := hW₁.1
-  have : IsAffine (chartScheme d.V) := hq.2
+  have : AlgebraicGeometry.IsAffine (chartScheme d.U) := hW₁.1
+  have : AlgebraicGeometry.IsAffine (chartScheme d.V) := hq.2
   have hs₁ := (Deformation.ToposThickening.sum_kernel_smul_eq_zero_iff.{u, u + 1, u, u + 1, u}
     (smallEtaleRingedToposHom B S hS
       (subspaceInclusion B S hS X (preimageSubspace B S hS f ZT))) F' _ _).1
@@ -65,7 +67,7 @@ theorem pullback_kernelTensorVanishingSieve_mem (f : X ⟶ T) (ZT : ClosedSubspa
     (fun j => Deformation.ToposThickening.kernelRestr.{u, u + 1, u, u + 1, u}
       (smallEtaleRingedToposHom B S hS
         (subspaceInclusion B S hS X (preimageSubspace B S hS f ZT))) a₀.op (ε j))
-    (fun j => restr F' a₀.op (s j)) hs₁ z).elim fun V' hV' => ?_
+    (fun j => Sheaves.LocalGeneration.restr F' a₀.op (s j)) hs₁ z).elim fun V' hV' => ?_
   exact ⟨(chartOpens B S hS W₁).obj V', chartOpensHom B S hS X W₁ V',
     Deformation.ToposThickening.comp_mem_kernelTensorVanishingSieve.{u, u + 1, u, u + 1, u}
       _ F' ε s a₀ _ hV'.2,
@@ -99,3 +101,4 @@ theorem idealTensorLocallyVanishes_of_isFlatOver (f : X ⟶ T) (ZT : ClosedSubsp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

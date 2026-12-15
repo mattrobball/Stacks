@@ -60,13 +60,15 @@ isomorphism.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K]
   [IsGalois k K]
@@ -75,7 +77,7 @@ variable (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K
 quasi-compact over the base, so its size is below the site's cutoff. -/
 theorem contains_cover (B : BigFppfSite.{u}) (hS : B.Contains (base k)) :
     B.Contains (cover K) :=
-  have _hfp : LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
+  have _hfp : AlgebraicGeometry.LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (coverMap k K) hS
 
 /-- The chart of the twisted doubled origin, as an object of the big fppf site of the base. -/
@@ -86,8 +88,8 @@ noncomputable def coverSiteObject (B : BigFppfSite.{u}) (hS : B.Contains (base k
 /-- The underlying scheme of `AlgebraicGeometry.TwistedDoubledOrigin.coverSiteObject` is the
 chart, hence affine. -/
 instance isAffine_coverSiteObject (B : BigFppfSite.{u}) (hS : B.Contains (base k)) :
-    IsAffine ((BigFppfOver.toScheme B (base k) hS).obj (coverSiteObject k K B hS)) :=
-  inferInstanceAs (IsAffine (cover K))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (base k) hS).obj (coverSiteObject k K B hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (cover K))
 
 /-- **Stacks 03FN.** The Galois twist of the affine line with zero doubled **is an algebraic
 space**: `R` is an étale equivalence relation on `U` over `S`, and so the quotient `X = U/R` is
@@ -115,7 +117,7 @@ theorem surjective_toQuotientSheaf_twistedRelation
     (B : BigFppfSite.{u}) (hS : B.Contains (base k))
     [HasSheafify (BigFppfOver.topology B (base k) hS) (Type u)] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B (base k) hS)))
       (yonedaEquiv.symm
         ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (base k) hS)
@@ -134,7 +136,7 @@ theorem etale_toQuotientSheaf_twistedRelation
     (B : BigFppfSite.{u}) (hS : B.Contains (base k))
     [HasSheafify (BigFppfOver.topology B (base k) hS) (Type u)] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B (base k) hS)))
       (yonedaEquiv.symm
         ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (base k) hS)
@@ -162,7 +164,7 @@ theorem isQuasiCompactSpace_quadraticGaloisTwistedDoubledOrigin
     Space.IsQuasiCompactSpace B (base k) hS
       (quadraticGaloisTwistedDoubledOrigin k K hdegree σ hσ B hS).obj := by
   have _hmul := Space.isMultiplicative_presheaf_etale B (base k) hS
-  refine ⟨coverSiteObject k K B hS, _, Scheme.compactSpace_of_isAffine _,
+  refine ⟨coverSiteObject k K B hS, _, AlgebraicGeometry.Scheme.compactSpace_of_isAffine _,
     surjective_toQuotientSheaf_twistedRelation k K hdegree σ hσ B hS, fun V φ hφ ↦ ?_⟩
   exact MorphismProperty.comp_mem _ φ _ hφ
     (etale_toQuotientSheaf_twistedRelation k K hdegree σ hσ B hS)
@@ -170,3 +172,4 @@ theorem isQuasiCompactSpace_quadraticGaloisTwistedDoubledOrigin
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

@@ -65,21 +65,21 @@ variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 stalk is nonzero, the stalks being those of the small étale site of Tag 021B of the big étale site
 `AlgebraicGeometry.BigEtaleSite.containing X`. -/
 def etaleModuleSupport {X : Scheme.{u}} (K : EtaleModules.{u, u + 1} Λ X) : Set X :=
-  {x | ∃ t : GeometricPoint X, t.LiesOver x ∧
-    ¬ IsZero (etaleStalk (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X) t
-      ((etaleModuleToBoundedSite Λ (BigEtaleSite.containing X)
-        (BigEtaleSite.contains_containing X)).obj K).obj)}
+  {x | ∃ t : AlgebraicGeometry.GeometricPoint X, t.LiesOver x ∧
+    ¬ IsZero (AlgebraicGeometry.etaleStalk (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X) t
+      ((etaleModuleToBoundedSite Λ (AlgebraicGeometry.BigEtaleSite.containing X)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing X)).obj K).obj)}
 
 /-- **The support of a constructible sheaf is constructible** (Stacks 09YS (3)). -/
 theorem isConstructible_etaleModuleSupport {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (K : EtaleModules.{u, u + 1} Λ X)
     (hK : IsConstructibleEtaleModule Λ K) :
     Topology.IsConstructible (etaleModuleSupport Λ K) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have : CompactSpace (B.obj X hX).obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace (B.obj X hX).obj := ‹QuasiSeparatedSpace X›
-  exact isConstructible_support_moduleSheaf.{u + 1, u, u + 1} B (B.obj X hX) Λ _ hK
+  exact AlgebraicGeometry.isConstructible_support_moduleSheaf.{u + 1, u, u + 1} B (B.obj X hX) Λ _ hK
 
 omit [IsNoetherianRing Λ] in
 /-- A module whose underlying abelian group is zero is zero. -/
@@ -98,17 +98,17 @@ theorem notMem_etaleModuleSupport {X : Scheme.{u}} (K : EtaleModules.{u, u + 1} 
     x ∉ etaleModuleSupport Λ K := by
   rintro ⟨t, ht, hne⟩
   apply hne
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   let Ω' := AlgebraicClosure Ω
   let ι : Spec (.of Ω') ⟶ Spec (.of Ω) := Spec.map (CommRingCat.ofHom (algebraMap Ω Ω'))
-  let c : GeometricPoint (Spec (.of Ω')) := { residueField := Ω', hom := 𝟙 _ }
-  let q : GeometricPoint X := c.map (ι ≫ s)
+  let c : AlgebraicGeometry.GeometricPoint (Spec (.of Ω')) := { residueField := Ω', hom := 𝟙 _ }
+  let q : AlgebraicGeometry.GeometricPoint X := c.map (ι ≫ s)
   have hq : t.hom default = q.hom default := by
     change t.hom default = (𝟙 _ ≫ ι ≫ s) default
     rw [ht]
     exact (hs _).symm
-  refine IsZero.of_iso ?_ ((etaleStalkPresheafFunctorIsoOfEqBase B X hX hq
+  refine IsZero.of_iso ?_ ((AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B X hX hq
     (ModuleCat.{u + 1} Λ)).app ((etaleModuleToBoundedSite Λ B hX).obj K).obj)
   refine isZero_of_isZero_forget₂ Λ
     (IsZero.of_iso ?_ (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hX q K))
@@ -121,13 +121,13 @@ omit [IsNoetherianRing Λ] in
 /-- **Outside the support the geometric stalks of the underlying abelian sheaf vanish.** -/
 theorem isZero_smallEtaleStalkAb_of_notMem_etaleModuleSupport {X : Scheme.{u}}
     (K : EtaleModules.{u, u + 1} Λ X) {x : X} (h : x ∉ etaleModuleSupport Λ K) :
-    IsZero ((smallEtaleStalkAb (GeometricPoint.ofPoint X x).hom).obj
+    IsZero ((smallEtaleStalkAb (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).obj
       ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} Λ X).obj K)) := by
   by_contra hne
-  refine h ⟨GeometricPoint.ofPoint X x, GeometricPoint.ofPoint_liesOver X x, fun hz => hne ?_⟩
+  refine h ⟨AlgebraicGeometry.GeometricPoint.ofPoint X x, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X x, fun hz => hne ?_⟩
   exact IsZero.of_iso (Functor.map_isZero (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) hz)
-    (etaleStalkForgetIsoSmallEtaleStalkAb Λ (BigEtaleSite.containing X)
-      (BigEtaleSite.contains_containing X) (GeometricPoint.ofPoint X x) K).symm
+    (etaleStalkForgetIsoSmallEtaleStalkAb Λ (AlgebraicGeometry.BigEtaleSite.containing X)
+      (AlgebraicGeometry.BigEtaleSite.contains_containing X) (AlgebraicGeometry.GeometricPoint.ofPoint X x) K).symm
 
 attribute [local instance 3000] Abelian.hasFiniteBiproducts
 
@@ -140,12 +140,12 @@ theorem mono_biproduct_lift_of_forall_exists_notMem_etaleModuleSupport {X : Sche
   let Fo := _root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} Λ X
   refine Fo.mono_of_mono_map ?_
   refine mono_of_geometricStalkAb_family (ι := X)
-    (Ω := fun x => (GeometricPoint.ofPoint X x).residueField)
-    (fun x => (GeometricPoint.ofPoint X x).hom) ?_ _ fun x => ?_
+    (Ω := fun x => (AlgebraicGeometry.GeometricPoint.ofPoint X x).residueField)
+    (fun x => (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom) ?_ _ fun x => ?_
   · exact Set.eq_univ_of_forall fun y =>
-      Set.mem_iUnion.2 ⟨y, ⟨default, GeometricPoint.ofPoint_liesOver X y⟩⟩
+      Set.mem_iUnion.2 ⟨y, ⟨default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X y⟩⟩
   · obtain ⟨k, hk⟩ := h x
-    let S := smallEtaleStalkAb (GeometricPoint.ofPoint X x).hom
+    let S := smallEtaleStalkAb (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom
     have : Mono (S.map (Fo.map (biproduct.lift φ)) ≫ S.map (Fo.map (biproduct.π G k))) := by
       rw [← S.map_comp, ← Fo.map_comp, biproduct.lift_π, Preadditive.mono_iff_isZero_kernel]
       exact IsZero.of_iso (isZero_smallEtaleStalkAb_of_notMem_etaleModuleSupport Λ _ hk)
@@ -155,20 +155,20 @@ theorem mono_biproduct_lift_of_forall_exists_notMem_etaleModuleSupport {X : Sche
 /-- The direct image of the sheaf of locally constant maps into a finite module along a finite
 morphism of finite presentation is constructible (Stacks 095R). -/
 theorem isConstructibleEtaleModule_etaleModuleDirectImage_locallyConstant {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [IsFinite f] (hfp : FinitePresentation f) (M : ModuleCat.{u + 1} Λ)
+    (f : Y ⟶ X) [IsFinite f] (hfp : AlgebraicGeometry.FinitePresentation f) (M : ModuleCat.{u + 1} Λ)
     [Module.Finite Λ M] :
     IsConstructibleEtaleModule Λ ((etaleModuleDirectImage.{u, u + 1} Λ f).obj
-      (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :=
+      (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)) :=
   (IsConstructibleEtaleModule Λ).prop_of_iso
     ((etaleModuleDirectImage.{u, u + 1} Λ f).mapIso
-      (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ Y M))
+      (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ Y M))
     (isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite Λ f hfp _
       (isConstructibleEtaleModule_constantSheaf Λ Y M))
 
 /-- A family of constructible subsets `T x` of a Noetherian scheme with `x ∉ T x` has a finite
 subfamily with no common point. -/
 private theorem exists_finset_forall_exists_notMem_of_isConstructible {X : Scheme.{u}}
-    [IsNoetherian X] (T : X → Set X) (hT : ∀ x, Topology.IsConstructible (T x))
+    [AlgebraicGeometry.IsNoetherian X] (T : X → Set X) (hT : ∀ x, Topology.IsConstructible (T x))
     (hxT : ∀ x, x ∉ T x) :
     ∃ S : Finset X, ∀ y, ∃ x ∈ S, y ∉ T x := by
   have hcl : ∀ x, IsClosed (WithConstructibleTopology.ofConstructible ⁻¹' T x :
@@ -190,15 +190,15 @@ Noetherian scheme, `Λ` a Noetherian ring and `ℱ` a constructible sheaf of `Λ
 `fᵢ` finite of finite presentation and the `Mᵢ` finite `Λ`-modules; if `ℱ` is killed by an
 integer `N`, so are the `Mᵢ`. Each `Yᵢ` is integral and maps onto an integral closed subscheme
 `Zᵢ` of `X`, finite étale over a nonempty open of `Zᵢ`. -/
-theorem exists_mono_biproduct_lift_locallyConstant {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_mono_biproduct_lift_locallyConstant {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (Y : Fin n → Scheme.{u}) (f : ∀ k, Y k ⟶ X) (_ : ∀ k, IsFinite (f k))
-      (_ : ∀ k, FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
+      (_ : ∀ k, AlgebraicGeometry.FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
       (_ : ∀ k, Module.Finite Λ (M k))
       (φ : ∀ k, F ⟶ (etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Y k) (M k))),
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Y k) (M k))),
       Mono (biproduct.lift φ) ∧ (∀ N : ℕ, N • 𝟙 F = 0 → ∀ k (m : M k), N • m = 0) ∧
-        ∀ k, IsGenericallyFiniteEtaleOntoImage (f k) := by
+        ∀ k, AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage (f k) := by
   classical
   choose Y f hf hfp M hM φ Ω hΩ hsep s hs hz htor hgen using
     fun x => exists_point_embedding Λ F hF x

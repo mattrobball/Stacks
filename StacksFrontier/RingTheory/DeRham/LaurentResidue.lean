@@ -96,7 +96,8 @@ the splitting of the pullback by `pullbackRetract`, the surjectivity of the resi
   and its sign
 -/
 
-open CategoryTheory Function KaehlerDifferential LaurentPolynomial
+namespace Stacks
+open _root_.CategoryTheory Function _root_.KaehlerDifferential _root_.LaurentPolynomial
 
 open scoped TensorProduct ZeroObject
 
@@ -123,7 +124,7 @@ theorem mapExteriorPower_eq_map_mapBaseChange (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A
       ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B p).toLinearMap.restrictScalars A)
         ∘ₗ TensorProduct.mk A B (↥(⋀[A]^p (Ω[A⁄R]))) 1)
     (AlternatingMap.ext fun v ↦ ?_)) ω
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply,
     mapExteriorPower_ιMulti, exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     exteriorPower.map_apply_ιMulti]
@@ -134,6 +135,7 @@ theorem mapExteriorPower_eq_map_mapBaseChange (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A
 end KaehlerDifferential
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -192,7 +194,7 @@ theorem exists_single_of_mem_weightGrading {n : ℤ} {q : A[T;T⁻¹]}
 /-- The weight-`g` component of the relative `p`-forms of `A[T;T⁻¹]` over `R`, the grading of
 differential forms of Stacks 0FU9 taken for the weight grading of `A[T;T⁻¹]`. -/
 def weightComponent (g : ℤ) (p : ℕ) : Submodule R (⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R])) :=
-  gradedDifferentialFormComponent (weightGrading R A) p g
+  KaehlerDifferential.gradedDifferentialFormComponent (weightGrading R A) p g
 
 /-! ### The explicit description of the weight components -/
 
@@ -200,23 +202,23 @@ def weightComponent (g : ℤ) (p : ℕ) : Submodule R (⋀[A[T;T⁻¹]]^p (Ω[A[
 def weightPullback (g : ℤ) (p : ℕ) :
     ↥(⋀[A]^p (Ω[A⁄R])) →ₗ[R] ↥(⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R])) :=
   DistribSMul.toLinearMap R (↥(⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R]))) (T g : A[T;T⁻¹]) ∘ₗ
-    (mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R
+    (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R
 
 /-- `Tᵍ` times the pullback of `ω`. -/
 theorem weightPullback_apply (g : ℤ) (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    weightPullback R A g p ω = (T g : A[T;T⁻¹]) • mapExteriorPower R A A[T;T⁻¹] p ω := rfl
+    weightPullback R A g p ω = (T g : A[T;T⁻¹]) • KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω := rfl
 
 /-- A form of weight `g` divisible by `dlog T`: the map `ω ↦ Tᵍ dlog T ∧ ω`. -/
 def weightDlog (g : ℤ) (p : ℕ) :
     ↥(⋀[A]^p (Ω[A⁄R])) →ₗ[R] ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R])) :=
   DistribSMul.toLinearMap R (↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R]))) (T g : A[T;T⁻¹]) ∘ₗ
     (exteriorPower.wedgeLeft (dlogT R A) p).restrictScalars R ∘ₗ
-      (mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R
+      (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R
 
 /-- `Tᵍ` times `dlog T` wedged with the pullback of `ω`. -/
 theorem weightDlog_apply (g : ℤ) (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     weightDlog R A g p ω = (T g : A[T;T⁻¹]) •
-      exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω) := rfl
+      exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) := rfl
 
 /-- The forms `Tᵍ ω' + Tᵍ dlog T ∧ ω` with `ω'` and `ω` pulled back from `A`.  In degree zero
 there is no `dlog T` summand.  This is the explicit description of the weight-`g` component
@@ -314,7 +316,7 @@ theorem wedgeLeft_D_single_weightPullback (g n : ℤ) (a : A) (p : ℕ)
       (weightPullback R A g p ω) =
       weightPullback R A (n + g) (p + 1) (exteriorPower.wedgeLeft (D R A a) p ω) := by
     rw [exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, weightPullback_apply, map_smul,
-      T_smul_T_smul_pow, weightPullback_apply, mapExteriorPower_wedgeLeft]
+      T_smul_T_smul_pow, weightPullback_apply, KaehlerDifferential.mapExteriorPower_wedgeLeft]
   have h2 : exteriorPower.wedgeLeft
       ((AddMonoidAlgebra.single n (n • a) : A[T;T⁻¹]) • dlogT R A) p
       (weightPullback R A g p ω) = weightDlog R A (n + g) p ((n • a) • ω) := by
@@ -334,7 +336,7 @@ theorem wedgeLeft_D_single_weightDlog (g n : ℤ) (a : A) (p : ℕ) (ω : ↥(�
       weightDlog R A (n + g) (p + 1) (-exteriorPower.wedgeLeft (D R A a) p ω) := by
     rw [exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, weightDlog_apply, map_smul,
       T_smul_T_smul_pow, exteriorPower.wedgeLeft_wedgeLeft_comm, weightDlog_apply, map_neg,
-      map_neg, mapExteriorPower_wedgeLeft, smul_neg]
+      map_neg, KaehlerDifferential.mapExteriorPower_wedgeLeft, smul_neg]
   have h2 : exteriorPower.wedgeLeft
       ((AddMonoidAlgebra.single n (n • a) : A[T;T⁻¹]) • dlogT R A) (p + 1)
       (weightDlog R A g p ω) = 0 := by
@@ -382,7 +384,7 @@ theorem smul_ιMulti_D_mem_weightComponent (p : ℕ) (w : Fin (p + 1) → ℤ)
     (q : Fin (p + 1) → A[T;T⁻¹]) (hq : ∀ i, q i ∈ weightGrading R A (w i)) :
     q 0 • exteriorPower.ιMulti A[T;T⁻¹] p (fun i ↦ D R A[T;T⁻¹] (q i.succ)) ∈
       weightComponent R A (∑ i, w i) p :=
-  homogeneousDifferentialForm_mem_gradedDifferentialFormComponent
+  KaehlerDifferential.homogeneousDifferentialForm_mem_gradedDifferentialFormComponent
     (weightGrading R A) p w (fun i ↦ ⟨q i, hq i⟩) _ rfl
 
 /-- A differential monomial with coefficient `a Tᵏ` and remaining factors the monomials `qᵢ` of
@@ -421,7 +423,7 @@ theorem weightPullback_mem_weightComponent (g : ℤ) (p : ℕ) (ω : ↥(⋀[A]^
     have hmem := single_smul_ιMulti_D_mem_weightComponent R A p g (b 0) (fun _ ↦ 0)
       (fun i ↦ C (b i.succ)) fun i ↦ C_mem_weightGrading R A (b i.succ)
     rw [show g + ∑ _i : Fin p, (0 : ℤ) = g from by simp] at hmem
-    rw [weightPullback_apply, map_smul, mapExteriorPower_ιMulti, ← single_smul_pow]
+    rw [weightPullback_apply, map_smul, KaehlerDifferential.mapExteriorPower_ιMulti, ← single_smul_pow]
     simp only [map_incl_D]
     exact hmem
   exact mem_of_forall_smul_ιMulti_D_mem R A (weightPullback R A g p) _ hgen ω
@@ -442,7 +444,7 @@ theorem weightDlog_mem_weightComponent (g : ℤ) (p : ℕ) (ω : ↥(⋀[A]^p (�
     simp only [Function.comp_def] at hfun
     rw [hfun] at hmem
     rw [weightDlog_apply, map_smul, LinearMap.map_smul_of_tower, dlogT,
-      exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, mapExteriorPower_ιMulti,
+      exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, KaehlerDifferential.mapExteriorPower_ιMulti,
       exteriorPower.wedgeLeft_ιMulti, smul_comm (b 0) (T (-1) : A[T;T⁻¹]),
       T_smul_T_smul_pow, ← sub_eq_add_neg, ← single_smul_pow]
     simp only [map_incl_D]
@@ -474,7 +476,7 @@ theorem ιMulti_D_single_mem_weightForms (p : ℕ) :
       have hkey : exteriorPower.ιMulti A[T;T⁻¹] 0
           (fun i ↦ D R A[T;T⁻¹] (AddMonoidAlgebra.single (n i) (c i))) =
           weightPullback R A 0 0 (exteriorPower.ιMulti A 0 fun i ↦ D R A (c i)) := by
-        rw [weightPullback_apply, mapExteriorPower_ιMulti, T_zero, one_smul]
+        rw [weightPullback_apply, KaehlerDifferential.mapExteriorPower_ιMulti, T_zero, one_smul]
         congr 1
         funext i
         exact i.elim0
@@ -491,7 +493,7 @@ theorem ιMulti_D_single_mem_weightForms (p : ℕ) :
 /-- Every form of weight `g` is of the explicitly described shape. -/
 theorem weightComponent_le_weightForms (g : ℤ) (p : ℕ) :
     weightComponent R A g p ≤ weightForms R A g p := by
-  rw [weightComponent, gradedDifferentialFormComponent_le_iff]
+  rw [weightComponent, KaehlerDifferential.gradedDifferentialFormComponent_le_iff]
   intro degree a hg
   choose c hc using fun i ↦ exists_single_of_mem_weightGrading R A (a i).property
   have hsum : g = degree 0 + ∑ i : Fin p, degree i.succ := by rw [hg, Fin.sum_univ_succ]
@@ -511,24 +513,24 @@ theorem weightComponent_eq_weightForms (g : ℤ) (p : ℕ) :
 
 /-- A pullback has weight zero. -/
 theorem weightPullback_zero_apply (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    weightPullback R A 0 p ω = mapExteriorPower R A A[T;T⁻¹] p ω := by
+    weightPullback R A 0 p ω = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω := by
   rw [weightPullback_apply, T_zero, one_smul]
 
 /-- `dlog T` wedged with a pullback has weight zero. -/
 theorem weightDlog_zero_apply (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     weightDlog R A 0 p ω =
-      exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω) := by
+      exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) := by
   rw [weightDlog_apply, T_zero, one_smul]
 
 /-- A form pulled back from `Ω^p_{A/R}` has weight zero. -/
 theorem mapExteriorPower_mem_weightComponent (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    mapExteriorPower R A A[T;T⁻¹] p ω ∈ weightComponent R A 0 p := by
+    KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω ∈ weightComponent R A 0 p := by
   rw [← weightPullback_zero_apply]
   exact weightPullback_mem_weightComponent R A 0 p ω
 
 /-- `dlog T` wedged with a form pulled back from `Ω^p_{A/R}` has weight zero. -/
 theorem wedgeLeft_dlogT_mem_weightComponent (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω) ∈
+    exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) ∈
       weightComponent R A 0 (p + 1) := by
   rw [← weightDlog_zero_apply]
   exact weightDlog_mem_weightComponent R A 0 p ω
@@ -536,7 +538,7 @@ theorem wedgeLeft_dlogT_mem_weightComponent (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A�
 /-- Every weight-zero form of degree zero is pulled back from `Ω^0_{A/R}`. -/
 theorem exists_of_mem_weightComponent_zero {x : ↥(⋀[A[T;T⁻¹]]^0 (Ω[A[T;T⁻¹]⁄R]))}
     (hx : x ∈ weightComponent R A 0 0) :
-    ∃ ω' : ↥(⋀[A]^0 (Ω[A⁄R])), x = mapExteriorPower R A A[T;T⁻¹] 0 ω' := by
+    ∃ ω' : ↥(⋀[A]^0 (Ω[A⁄R])), x = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] 0 ω' := by
   rw [weightComponent_eq_weightForms] at hx
   obtain ⟨ω', rfl⟩ := exists_of_mem_weightForms_zero R A hx
   exact ⟨ω', weightPullback_zero_apply R A 0 ω'⟩
@@ -546,8 +548,8 @@ back from `A`: the local computation of Stacks 0FUF. -/
 theorem exists_of_mem_weightComponent_succ {p : ℕ}
     {x : ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R]))} (hx : x ∈ weightComponent R A 0 (p + 1)) :
     ∃ (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (ω : ↥(⋀[A]^p (Ω[A⁄R]))),
-      x = mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
-        exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω) := by
+      x = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+        exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) := by
   rw [weightComponent_eq_weightForms] at hx
   obtain ⟨ω', ω, rfl⟩ := exists_of_mem_weightForms_succ R A hx
   exact ⟨ω', ω, by rw [weightPullback_zero_apply, weightDlog_zero_apply]⟩
@@ -587,17 +589,17 @@ def pullbackRetract (p : ℕ) :
 
 /-- The coefficient component of a pullback is `1 ⊗ ω`. -/
 theorem coeffProjPow_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    coeffProjPow R A p (mapExteriorPower R A A[T;T⁻¹] p ω) =
+    coeffProjPow R A p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) =
       exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p ((1 : A[T;T⁻¹]) ⊗ₜ[A] ω) := by
   have h : exteriorPower.map p (mapBaseChange R A A[T;T⁻¹]) = mapBaseChangePow R A p := rfl
-  rw [mapExteriorPower_eq_map_mapBaseChange, h, coeffProjPow_mapBaseChangePow]
+  rw [KaehlerDifferential.mapExteriorPower_eq_map_mapBaseChange, h, coeffProjPow_mapBaseChangePow]
 
 /-- The retraction undoes the pullback. -/
 @[simp]
 theorem pullbackRetract_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    pullbackRetract R A p (mapExteriorPower R A A[T;T⁻¹] p ω) = ω := by
+    pullbackRetract R A p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω) = ω := by
   rw [pullbackRetract]
-  simp only [LinearMap.coe_comp, comp_apply, LinearMap.coe_restrictScalars,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
     LinearEquiv.coe_toLinearMap,
     coeffProjPow_mapExteriorPower, LinearEquiv.symm_apply_apply, constCoeffTensor_one_tmul]
 
@@ -605,18 +607,18 @@ theorem pullbackRetract_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]
 @[simp]
 theorem contraction_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) :
     exteriorPower.contraction (dlogProj R A) p
-      (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω) = 0 := by
+      (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω) = 0 := by
   have h : exteriorPower.map (p + 1) (mapBaseChange R A A[T;T⁻¹]) = mapBaseChangePow R A (p + 1) :=
     rfl
-  rw [mapExteriorPower_eq_map_mapBaseChange, h, contraction_mapBaseChangePow]
+  rw [KaehlerDifferential.mapExteriorPower_eq_map_mapBaseChange, h, contraction_mapBaseChangePow]
 
 /-- Contracting against the `dlog T`-component undoes wedging by `dlog T` on a pullback. -/
 @[simp]
 theorem contraction_wedgeLeft_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     exteriorPower.contraction (dlogProj R A) p (exteriorPower.wedgeLeft (dlogT R A) p
-        (mapExteriorPower R A A[T;T⁻¹] p ω)) = mapExteriorPower R A A[T;T⁻¹] p ω := by
+        (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω := by
   have h : exteriorPower.map p (mapBaseChange R A A[T;T⁻¹]) = mapBaseChangePow R A p := rfl
-  rw [mapExteriorPower_eq_map_mapBaseChange, h, contraction_wedgeLeft_mapBaseChangePow_apply]
+  rw [KaehlerDifferential.mapExteriorPower_eq_map_mapBaseChange, h, contraction_wedgeLeft_mapBaseChangePow_apply]
 
 /-- **The residue of a relative form**: the `dlog T`-component of `ω' + dlog T ∧ ω` is `ω`.  It is
 defined on all of `Ω^{p+1}_{A[T;T⁻¹]/R}` by contracting against `dlog T` and retracting the
@@ -634,22 +636,22 @@ theorem residue_apply (p : ℕ) (x : ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹
 @[stacks 0FUF "the local computation: the defining formula for the residue"]
 theorem residue_mapExteriorPower_add_wedgeLeft (p : ℕ) (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R])))
     (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    residue R A p (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
-        exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
+    residue R A p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+        exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
   rw [residue_apply, map_add, contraction_mapExteriorPower, contraction_wedgeLeft_mapExteriorPower,
     zero_add, pullbackRetract_mapExteriorPower]
 
 /-- The residue kills the pullbacks. -/
 @[simp]
 theorem residue_mapExteriorPower (p : ℕ) (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) :
-    residue R A p (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω') = 0 := by
+    residue R A p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω') = 0 := by
   rw [residue_apply, contraction_mapExteriorPower, map_zero]
 
 /-- The residue of `dlog T ∧ ω` is `ω`. -/
 @[simp]
 theorem residue_wedgeLeft_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     residue R A p (exteriorPower.wedgeLeft (dlogT R A) p
-      (mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
+      (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) = ω := by
   rw [residue_apply, contraction_wedgeLeft_mapExteriorPower, pullbackRetract_mapExteriorPower]
 
 /-! ### The differential of a weight-zero form -/
@@ -659,8 +661,8 @@ in the residue sequence carries.  Unlike `dlog T`, the one-form `d T` is exact, 
 is deduced from the anticommutation for exact one-forms and `d(T⁻¹) = -T⁻¹ dlog T`. -/
 theorem deRhamDifferential_wedgeLeft_dlogT (p : ℕ)
     (ξ : ↥(⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R]))) :
-    deRhamDifferential (A := R) (p + 1) (exteriorPower.wedgeLeft (dlogT R A) p ξ) =
-      -exteriorPower.wedgeLeft (dlogT R A) (p + 1) (deRhamDifferential (A := R) p ξ) := by
+    KaehlerDifferential.deRhamDifferential (A := R) (p + 1) (exteriorPower.wedgeLeft (dlogT R A) p ξ) =
+      -exteriorPower.wedgeLeft (dlogT R A) (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) p ξ) := by
   have hy : ∀ (q : ℕ) (η : ↥(⋀[A[T;T⁻¹]]^q (Ω[A[T;T⁻¹]⁄R]))),
       exteriorPower.wedgeLeft (dlogT R A) q η =
         (T (-1) : A[T;T⁻¹]) • exteriorPower.wedgeLeft (D R A[T;T⁻¹] (T 1)) q η := fun q η ↦ by
@@ -672,30 +674,30 @@ theorem deRhamDifferential_wedgeLeft_dlogT (p : ℕ)
       exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, ← T_smul_dlogT,
       exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, map_smul,
       exteriorPower.wedgeLeft_wedgeLeft, smul_zero, smul_zero, neg_zero]
-  rw [hy p ξ, deRhamDifferential_smul, h1, zero_add, deRhamDifferential_wedgeLeft_D, smul_neg,
+  rw [hy p ξ, KaehlerDifferential.deRhamDifferential_smul, h1, zero_add, KaehlerDifferential.deRhamDifferential_wedgeLeft_D, smul_neg,
     ← hy]
 
 /-- The differential of a weight-zero form `ω' + dlog T ∧ ω`, in the same shape:
 `d(ω' + dlog T ∧ ω) = dω' − dlog T ∧ dω`. -/
 theorem deRhamDifferential_mapExteriorPower_add_wedgeLeft (p : ℕ)
     (ω' : ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
-    deRhamDifferential (A := R) (p + 1) (mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
-        exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω)) =
-      mapExteriorPower R A A[T;T⁻¹] (p + 2)
-          (deRhamDifferential (A := R) (p + 1) ω') +
-        exteriorPower.wedgeLeft (dlogT R A) (p + 1) (mapExteriorPower R A A[T;T⁻¹] (p + 1)
-          (-deRhamDifferential (A := R) p ω)) := by
-  rw [map_add, ← mapExteriorPower_deRhamDifferential, deRhamDifferential_wedgeLeft_dlogT,
-    ← mapExteriorPower_deRhamDifferential, map_neg, map_neg]
+    KaehlerDifferential.deRhamDifferential (A := R) (p + 1) (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1) ω' +
+        exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω)) =
+      KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 2)
+          (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) ω') +
+        exteriorPower.wedgeLeft (dlogT R A) (p + 1) (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] (p + 1)
+          (-KaehlerDifferential.deRhamDifferential (A := R) p ω)) := by
+  rw [map_add, ← KaehlerDifferential.mapExteriorPower_deRhamDifferential, deRhamDifferential_wedgeLeft_dlogT,
+    ← KaehlerDifferential.mapExteriorPower_deRhamDifferential, map_neg, map_neg]
 
 /-- The de Rham differential preserves weight zero. -/
 theorem deRhamDifferential_mem_weightComponent (p : ℕ)
     {x : ↥(⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R]))} (hx : x ∈ weightComponent R A 0 p) :
-    deRhamDifferential (A := R) p x ∈ weightComponent R A 0 (p + 1) := by
+    KaehlerDifferential.deRhamDifferential (A := R) p x ∈ weightComponent R A 0 (p + 1) := by
   cases p with
   | zero =>
       obtain ⟨ω', rfl⟩ := exists_of_mem_weightComponent_zero R A hx
-      rw [← mapExteriorPower_deRhamDifferential]
+      rw [← KaehlerDifferential.mapExteriorPower_deRhamDifferential]
       exact mapExteriorPower_mem_weightComponent R A 1 _
   | succ q =>
       obtain ⟨ω', ω, rfl⟩ := exists_of_mem_weightComponent_succ R A hx
@@ -707,16 +709,16 @@ theorem deRhamDifferential_mem_weightComponent (p : ℕ)
 `0`-form is pulled back from `A`, and so is its differential. -/
 theorem residue_deRhamDifferential_zero {x : ↥(⋀[A[T;T⁻¹]]^0 (Ω[A[T;T⁻¹]⁄R]))}
     (hx : x ∈ weightComponent R A 0 0) :
-    residue R A 0 (deRhamDifferential (A := R) 0 x) = 0 := by
+    residue R A 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 x) = 0 := by
   obtain ⟨ω', rfl⟩ := exists_of_mem_weightComponent_zero R A hx
-  rw [← mapExteriorPower_deRhamDifferential, residue_mapExteriorPower]
+  rw [← KaehlerDifferential.mapExteriorPower_deRhamDifferential, residue_mapExteriorPower]
 
 /-- **The residue intertwines the de Rham differential with `−d`**, the differential of the
 shifted complex: `Res (d ξ) = −d (Res ξ)` on weight-zero forms. -/
 theorem residue_deRhamDifferential (p : ℕ)
     {x : ↥(⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R]))} (hx : x ∈ weightComponent R A 0 (p + 1)) :
-    residue R A (p + 1) (deRhamDifferential (A := R) (p + 1) x) =
-      -deRhamDifferential (A := R) p (residue R A p x) := by
+    residue R A (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) x) =
+      -KaehlerDifferential.deRhamDifferential (A := R) p (residue R A p x) := by
   obtain ⟨ω', ω, rfl⟩ := exists_of_mem_weightComponent_succ R A hx
   rw [deRhamDifferential_mapExteriorPower_add_wedgeLeft,
     residue_mapExteriorPower_add_wedgeLeft, residue_mapExteriorPower_add_wedgeLeft]
@@ -726,21 +728,21 @@ theorem residue_deRhamDifferential (p : ℕ)
 /-- The de Rham differential on weight-zero forms. -/
 def deRhamDifferentialWeightZero (p : ℕ) :
     ↥(weightComponent R A 0 p) →ₗ[R] ↥(weightComponent R A 0 (p + 1)) :=
-  (deRhamDifferential (A := R) p).restrict fun _ hx ↦
+  (KaehlerDifferential.deRhamDifferential (A := R) p).restrict fun _ hx ↦
     deRhamDifferential_mem_weightComponent R A p hx
 
 /-- The differential on weight-zero forms is the de Rham differential. -/
 @[simp]
 theorem coe_deRhamDifferentialWeightZero (p : ℕ) (x : ↥(weightComponent R A 0 p)) :
     (deRhamDifferentialWeightZero R A p x : ⋀[A[T;T⁻¹]]^(p + 1) (Ω[A[T;T⁻¹]⁄R])) =
-      deRhamDifferential (A := R) p x := rfl
+      KaehlerDifferential.deRhamDifferential (A := R) p x := rfl
 
 /-- The de Rham differential of weight-zero forms squares to zero. -/
 theorem deRhamDifferentialWeightZero_comp_self (p : ℕ) :
     (deRhamDifferentialWeightZero R A (p + 1)).comp (deRhamDifferentialWeightZero R A p) = 0 :=
   LinearMap.ext fun x ↦ by
     refine Subtype.ext ?_
-    exact deRhamDifferential_comp_self (A := R) p x.val
+    exact KaehlerDifferential.deRhamDifferential_comp_self (A := R) p x.val
 
 /-- **The weight-zero de Rham complex** `Ω^•_{A[T;T⁻¹]/R,0}`: the subcomplex of
 `Ω^•_{A[T;T⁻¹]/R}` of the forms of weight zero for the grading of `A[T;T⁻¹]` by `T`-exponent. -/
@@ -773,7 +775,7 @@ def deRhamShiftX : ℕ → ModuleCat.{u} R
 sign that the shift of Stacks 011G carries. -/
 def deRhamShiftD : (p : ℕ) → (deRhamShiftX R A p ⟶ deRhamShiftX R A (p + 1))
   | 0 => 0
-  | p + 1 => ModuleCat.ofHom (-deRhamDifferential (A := R) (B := A) p)
+  | p + 1 => ModuleCat.ofHom (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) p)
 
 /-- **The shift `Ω^•_{A/R}[-1]`** of the de Rham complex: `Ω^{p-1}_{A/R}` in degree `p`, zero in
 degree zero, and differential `−d`. -/
@@ -783,12 +785,12 @@ def deRhamComplexShift : CochainComplex (ModuleCat.{u} R) ℕ :=
     | zero => rw [show deRhamShiftD R A 0 = 0 from rfl, Limits.zero_comp]
     | succ q =>
         rw [show deRhamShiftD R A (q + 1) =
-            ModuleCat.ofHom (-deRhamDifferential (A := R) (B := A) q) from rfl,
+            ModuleCat.ofHom (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) q) from rfl,
           show deRhamShiftD R A (q + 1 + 1) =
-            ModuleCat.ofHom (-deRhamDifferential (A := R) (B := A) (q + 1)) from rfl]
-        refine ModuleCat.hom_ext (show (-deRhamDifferential (A := R) (B := A) (q + 1)).comp
-            (-deRhamDifferential (A := R) (B := A) q) = 0 from LinearMap.ext fun x ↦ ?_)
-        simpa using deRhamDifferential_comp_self (A := R) q x
+            ModuleCat.ofHom (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) (q + 1)) from rfl]
+        refine ModuleCat.hom_ext (show (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) (q + 1)).comp
+            (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) q) = 0 from LinearMap.ext fun x ↦ ?_)
+        simpa using KaehlerDifferential.deRhamDifferential_comp_self (A := R) q x
 
 /-- The shifted complex vanishes in degree zero. -/
 theorem deRhamComplexShift_X_zero : (deRhamComplexShift R A).X 0 = 0 := rfl
@@ -801,7 +803,7 @@ theorem deRhamComplexShift_X_succ (p : ℕ) :
 @[simp]
 theorem deRhamComplexShift_d_succ (p : ℕ) :
     (deRhamComplexShift R A).d (p + 1) (p + 1 + 1) =
-      ModuleCat.ofHom (-deRhamDifferential (A := R) (B := A) p) := by
+      ModuleCat.ofHom (-KaehlerDifferential.deRhamDifferential (A := R) (B := A) p) := by
   apply CochainComplex.of_d
 
 /-- The shifted complex has no arrow out of degree zero. -/
@@ -811,21 +813,21 @@ theorem deRhamComplexShift_d_zero : (deRhamComplexShift R A).d 0 1 = 0 :=
 
 /-- **The inclusion `Ω^•_{A/R} → Ω^•_{A[T;T⁻¹]/R,0}`**: a form pulled back from `A` has weight
 zero, and the pullback commutes with the de Rham differentials. -/
-def incl : deRhamComplex R A ⟶ deRhamComplexWeightZero R A :=
+def incl : KaehlerDifferential.deRhamComplex R A ⟶ deRhamComplexWeightZero R A :=
   CochainComplex.ofHom
-    (fun p ↦ ModuleCat.ofHom (((mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R).codRestrict
+    (fun p ↦ ModuleCat.ofHom (((KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p).restrictScalars R).codRestrict
       (weightComponent R A 0 p) (mapExteriorPower_mem_weightComponent R A p)))
     fun p ↦ by
       ext ω
-      simp only [deRhamComplex_d, deRhamComplexWeightZero_d]
+      simp only [KaehlerDifferential.deRhamComplex_d, deRhamComplexWeightZero_d]
       refine Subtype.ext ?_
-      exact mapExteriorPower_deRhamDifferential R A A[T;T⁻¹] p ω
+      exact KaehlerDifferential.mapExteriorPower_deRhamDifferential R A A[T;T⁻¹] p ω
 
 /-- The inclusion is the pullback of forms in every degree. -/
 @[simp]
 theorem incl_f_apply (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     ((incl R A).f p).hom ω =
-      (⟨mapExteriorPower R A A[T;T⁻¹] p ω, mapExteriorPower_mem_weightComponent R A p ω⟩ :
+      (⟨KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω, mapExteriorPower_mem_weightComponent R A p ω⟩ :
         ↥(weightComponent R A 0 p)) := rfl
 
 /-- The degreewise residue: zero in degree zero, and the residue of a weight-zero form in
@@ -872,7 +874,7 @@ def residueShortComplex : ShortComplex (CochainComplex (ModuleCat.{u} R) ℕ) :=
 /-- The inclusion is injective in every degree, being split by the retraction
 `LaurentDeRham.pullbackRetract` of the pullback. -/
 theorem injective_incl_f (p : ℕ) : Function.Injective ((incl R A).f p).hom := fun ω₁ ω₂ h ↦ by
-  have h' : mapExteriorPower R A A[T;T⁻¹] p ω₁ = mapExteriorPower R A A[T;T⁻¹] p ω₂ :=
+  have h' : KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω₁ = KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω₂ :=
     congrArg (fun y : ↥(weightComponent R A 0 p) ↦
       (y : ⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R]))) h
   exact ((pullbackRetract_mapExteriorPower R A p ω₁).symm.trans
@@ -881,7 +883,7 @@ theorem injective_incl_f (p : ℕ) : Function.Injective ((incl R A).f p).hom := 
 /-- The residue is surjective in every positive degree: it sends `dlog T ∧ ω` to `ω`. -/
 theorem surjective_residueHom_f_succ (p : ℕ) :
     Function.Surjective ((residueHom R A).f (p + 1)).hom := fun ω ↦
-  ⟨⟨exteriorPower.wedgeLeft (dlogT R A) p (mapExteriorPower R A A[T;T⁻¹] p ω),
+  ⟨⟨exteriorPower.wedgeLeft (dlogT R A) p (KaehlerDifferential.mapExteriorPower R A A[T;T⁻¹] p ω),
       wedgeLeft_dlogT_mem_weightComponent R A p ω⟩,
     residue_wedgeLeft_mapExteriorPower R A p ω⟩
 
@@ -927,3 +929,4 @@ end LaurentDeRham
 end
 
 end
+end Stacks

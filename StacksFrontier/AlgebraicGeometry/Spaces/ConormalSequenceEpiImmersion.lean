@@ -47,15 +47,17 @@ of this clause uses.
   of which local surjectivity of `i♯` is the inverse-image form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZA, exactness at the right term, for an immersion.**  For an immersion
@@ -77,3 +79,4 @@ theorem epi_pullbackDifferentialsMap_of_isImmersion (i : X ⟶ Y) (b : Y ⟶ Bb)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -88,12 +88,12 @@ section MonoidalCompare
 /-- Inserting an arrow known to be an identity into a composite. Isolated as a lemma because the
 goal below mentions two monoidal structures at once and is not type-correct at the transparency
 `rw` checks its motive at. -/
-private theorem comp_eq_comp_id_comp {C : Type*} [Category C] {A B D : C} (a : A ⟶ B)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_eq_comp_id_comp {C : Type*} [Category C] {A B D : C} (a : A ⟶ B)
     (i : B ⟶ B) (hi : i = 𝟙 B) (r : B ⟶ D) : a ≫ r = a ≫ i ≫ r := by
   rw [hi, Category.id_comp]
 
 /-- Rebracketing a four-fold composite after rewriting its first two factors. -/
-private theorem comp_reassoc_of_eq {C : Type*} [Category C] {A B B' D E G : C}
+private theorem _root_.Stacks.AlgebraicGeometry.comp_reassoc_of_eq {C : Type*} [Category C] {A B B' D E G : C}
     (a : A ⟶ B) (b : B ⟶ D) (p : A ⟶ B') (q : B' ⟶ D) (c : D ⟶ E) (d : E ⟶ G)
     (h : a ≫ b = p ≫ q) : a ≫ b ≫ c ≫ d = (p ≫ q ≫ c) ≫ d := by
   rw [← Category.assoc a b, h]
@@ -129,12 +129,12 @@ taking `SheafOfModules.unit` and the second the sheafification of the presheaf u
 unitor of a localized monoidal structure is whiskering by the inverse of that choice followed by
 a factor that does not depend on it, so the two unitors differ by
 `AlgebraicGeometry.SheafOfModules.unitIso` whiskered into the first variable. -/
-theorem leftUnitor_sheafOfModulesMonoidal_hom
+theorem _root_.Stacks.AlgebraicGeometry.leftUnitor_sheafOfModulesMonoidal_hom
     (M : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
     (@MonoidalCategoryStruct.leftUnitor _ _
       (Stacks.SheafOfModules.monoidalCategory 𝒪 h𝒪).toMonoidalCategoryStruct M).hom
-      = (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv ▷ M ≫ (λ_ M).hom := by
-  exact comp_eq_comp_id_comp _ _ (MonoidalCategory.id_whiskerRight _ M) _
+      = (Stacks.AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).inv ▷ M ≫ (λ_ M).hom := by
+  exact Stacks.AlgebraicGeometry.comp_eq_comp_id_comp _ _ (MonoidalCategory.id_whiskerRight _ M) _
 
 end Unitors
 
@@ -148,13 +148,13 @@ taking `SheafOfModules.unit` and the second the sheafification of the presheaf u
 unitor of a localized monoidal structure is whiskering by the inverse of that choice followed by
 a factor that does not depend on it, so the two unitors differ by
 `AlgebraicGeometry.SheafOfModules.unitIso` whiskered into the second variable. -/
-theorem rightUnitor_sheafOfModulesMonoidal_hom :
+theorem _root_.Stacks.AlgebraicGeometry.rightUnitor_sheafOfModulesMonoidal_hom :
     (@MonoidalCategoryStruct.rightUnitor _ _
       (Stacks.SheafOfModules.monoidalCategory X.presheaf
         (hStruct X)).toMonoidalCategoryStruct M).hom
-      = M ◁ (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫
+      = M ◁ (Stacks.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫
         (ρ_ M).hom := by
-  exact comp_eq_comp_id_comp _ _ (MonoidalCategory.whiskerLeft_id M _) _
+  exact Stacks.AlgebraicGeometry.comp_eq_comp_id_comp _ _ (MonoidalCategory.whiskerLeft_id M _) _
 
 /-- **The right unit constraint of the tensor product sheaf, read in the monoidal structure
 `Stacks.TensorSectionNonvanishing.mulRight` is stated for.** Composing the comparison
@@ -162,24 +162,24 @@ theorem rightUnitor_sheafOfModulesMonoidal_hom :
 `Stacks.SheafOfModules.monoidalCategory`, by
 `Stacks.SheafOfModules.tensorObjIso_rightUnitor`, and that is the right unitor of
 `Stacks.SheafInternalHom.monoidalCategory` preceded by the unit comparison. -/
-theorem tensorProductRightUnitor_inv_comp_tensorObjIso_inv :
+theorem _root_.Stacks.AlgebraicGeometry.tensorProductRightUnitor_inv_comp_tensorObjIso_inv :
     (tensorProductRightUnitor X.presheaf (hStruct X) M).inv ≫
       (tensorObjIso X.presheaf (hStruct X) M (SheafOfModules.unit _)).inv
-      = (ρ_ M).inv ≫ M ◁ (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom :=
+      = (ρ_ M).inv ≫ M ◁ (Stacks.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom :=
   congrArg Iso.inv (Iso.ext
     ((Stacks.SheafOfModules.tensorObjIso_rightUnitor X.presheaf (hStruct X) M).trans
-      (rightUnitor_sheafOfModulesMonoidal_hom X M)) :
+      (Stacks.AlgebraicGeometry.rightUnitor_sheafOfModulesMonoidal_hom X M)) :
       (tensorObjIso X.presheaf (hStruct X) M (SheafOfModules.unit _) ≪≫
         tensorProductRightUnitor X.presheaf (hStruct X) M) =
         (MonoidalCategory.whiskerLeftIso M
-          (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).symm ≪≫ ρ_ M))
+          (Stacks.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).symm ≪≫ ρ_ M))
 
 /-- **Multiplication by a global section is the same arrow in the two monoidal structures.** The
 right unit constraint of the tensor product sheaf followed by whiskering a morphism
 `g : 𝒪_X ⟶ L` out of Mathlib's unit into the second variable is
 `Stacks.TensorSectionNonvanishing.mulRight` of the re-seated section, followed by the comparison
 of the monoidal tensor product with the tensor product sheaf. -/
-theorem tensorProductRightUnitor_inv_comp_sheafifyWhiskerLeft {L : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.tensorProductRightUnitor_inv_comp_sheafifyWhiskerLeft {L : X.Modules}
     (g : SheafOfModules.unit X.ringCatSheaf ⟶ L) :
     (tensorProductRightUnitor X.presheaf (hStruct X) M).inv ≫
         sheafifyWhiskerLeft X.presheaf (hStruct X) M g
@@ -188,11 +188,11 @@ theorem tensorProductRightUnitor_inv_comp_sheafifyWhiskerLeft {L : X.Modules}
   have h1 := congrArg
     (fun k => (tensorProductRightUnitor X.presheaf (hStruct X) M).inv ≫ k)
     (Stacks.SheafOfModules.sheafifyWhiskerLeft_eq_comparison X.presheaf (hStruct X) M g)
-  have h2 := comp_reassoc_of_eq (tensorProductRightUnitor X.presheaf (hStruct X) M).inv
+  have h2 := Stacks.AlgebraicGeometry.comp_reassoc_of_eq (tensorProductRightUnitor X.presheaf (hStruct X) M).inv
     (tensorObjIso X.presheaf (hStruct X) M (SheafOfModules.unit _)).inv
-    (ρ_ M).inv (M ◁ (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom)
+    (ρ_ M).inv (M ◁ (Stacks.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom)
     (M ◁ g) (tensorObjIso X.presheaf (hStruct X) M L).hom
-    (tensorProductRightUnitor_inv_comp_tensorObjIso_inv X M)
+    (Stacks.AlgebraicGeometry.tensorProductRightUnitor_inv_comp_tensorObjIso_inv X M)
   have h3 := congrArg
     (fun k => k ≫ (tensorObjIso X.presheaf (hStruct X) M L).hom)
     (Stacks.SectionProduct.mulRight_ofUnitHom M g).symm

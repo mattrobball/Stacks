@@ -38,25 +38,27 @@ text leaves implicit.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 /-- The morphism `X₀ ⟶ Y₀ ≅ (Y₀ ⊂ Y) ⟶ Y`. -/
 abbrev towerIdealPullbackMap : towerSpace ξ 0 ⟶ schemeSpace c.pt :=
@@ -111,7 +113,7 @@ theorem nonempty_towerSolutionRealization
     (P' : (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).CompatibleFirstOrderThickening) :
     Nonempty (Space.EtaleSquareZeroExtension.Realization
       (towerSolutionSquareZeroExtension ξ hsurj hsq e cR hcR c eLimit hc P')) := by
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := IsAffine.of_isIso eLimit.hom
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := AlgebraicGeometry.IsAffine.of_isIso eLimit.hom
   exact Space.SquareZeroExtension.nonempty_realization_of_iso_modulePullback
     (towerSolutionSquareZeroExtension ξ hsurj hsq e cR hcR c eLimit hc P') hT
     (towerIdealPullbackMap ξ hsurj hsq e cR hcR c eLimit hc)
@@ -123,3 +125,4 @@ theorem nonempty_towerSolutionRealization
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

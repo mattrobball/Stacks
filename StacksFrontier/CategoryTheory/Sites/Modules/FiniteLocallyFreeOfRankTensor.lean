@@ -85,12 +85,12 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.TensorLocalProperties
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 
 /-- Rank `r` is local freeness with local bases of cardinality `r`. -/
-theorem isFiniteLocallyFreeOfRank_iff_isLocallyFreeOnSiteWith
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_isLocallyFreeOnSiteWith
     (F : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (r : ℕ) :
-    IsFiniteLocallyFreeOfRank X F r ↔
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r ↔
       IsLocallyFreeOnSiteWith (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (fun B => Finite B ∧ Nat.card B = r) F := by
   refine forall_congr' fun U => ?_
@@ -108,15 +108,15 @@ theorem isFiniteLocallyFreeOfRank_iff_isLocallyFreeOnSiteWith
 
 /-- **The tensor product of finite locally free modules of ranks `r` and `s` on a ringed site has
 rank `r s`.** -/
-theorem isFiniteLocallyFreeOfRank_sheafTensor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_sheafTensor
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     {F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} {r s : ℕ}
-    (hF : IsFiniteLocallyFreeOfRank X F r) (hG : IsFiniteLocallyFreeOfRank X G s) :
-    IsFiniteLocallyFreeOfRank X
+    (hF : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r) (hG : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X G s) :
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X
       (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G) (r * s) := by
-  rw [isFiniteLocallyFreeOfRank_iff_isLocallyFreeOnSiteWith] at hF hG ⊢
+  rw [Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_isLocallyFreeOnSiteWith] at hF hG ⊢
   refine isLocallyFreeOnSiteWith_tensor_of X ?_ hF hG
   rintro A B ⟨hA, rfl⟩ ⟨hB, rfl⟩
   exact ⟨inferInstance, Nat.card_prod A B⟩

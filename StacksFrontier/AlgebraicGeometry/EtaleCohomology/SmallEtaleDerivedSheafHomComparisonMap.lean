@@ -95,16 +95,18 @@ tree is meant does not arise here; it arises only for the isomorphism.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Stacks.Cohomology.DerivedInternalHomPullback
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -120,7 +122,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 -- `StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.InternalHomPullbackMap`, where
 -- these functors are built, carries for the same reason.
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [PreservesFiniteLimits (associatedModuleOfSheaf B S hS)]
 
 /-! ### `ε^*` at the standard model of its source -/
@@ -191,7 +193,7 @@ def derivedSheafHomPullbackComparisonAtStandardModel
   MixedTranspose.homComparison (derivedAssociatedModuleFunctorStandardModel B S hS)
     (derivedModuleULift B S hS) (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
     (derivedSheafHomBifunctor B S hS) (internalHomTensorUncurried S.toRingedSpace) T₂
-    (tensorHomEquiv S.toRingedSpace) e₂ m E F
+    (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m E F
 
 /-- **The transpose of the comparison is the transpose datum.** The mixed tensor–internal-Hom
 bijection being a bijection, this pins the comparison down; it is the recipe Stacks 08I3 gives for
@@ -208,7 +210,7 @@ theorem derivedSheafHomPullbackComparisonAtStandardModel_adjoint
         (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
         (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
         (internalHomTensorUncurried S.toRingedSpace) T₂
-        (tensorHomEquiv S.toRingedSpace) m E F :=
+        (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) m E F :=
   MixedTranspose.homComparison_adjoint _ _ _ _ _ _ _ _ _ E F
 
 /-- The right-hand side of Stacks 08JP written with `ε^*` at the standard model is the
@@ -266,3 +268,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

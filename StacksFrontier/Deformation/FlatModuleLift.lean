@@ -94,6 +94,7 @@ This file's direction needs none of it and carries the source's nilpotence.
 * [Stacks Project, Tag 0DZ1](https://stacks.math.columbia.edu/tag/0DZ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -326,3 +327,4 @@ public theorem HasFlatModuleLift.baseChange
 end Deformation
 
 end
+end Stacks

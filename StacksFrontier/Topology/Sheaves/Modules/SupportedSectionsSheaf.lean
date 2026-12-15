@@ -80,7 +80,7 @@ namespace AlgebraicGeometry.RingedSpace.ModuleSheaf
 
 /-- A germ of a section vanishes exactly when the section vanishes on some neighbourhood of
 the point. -/
-theorem sectionGerm_eq_zero_iff {X : RingedSpace} (F : ModuleSheaf X)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.sectionGerm_eq_zero_iff {X : RingedSpace} (F : Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf X)
     (U : Opens X.carrier) (x : X.carrier) (hx : x ∈ U) (s : F.toPresheaf.obj (op U)) :
     F.sectionGerm U x hx s = 0 ↔
       ∃ (W : Opens X.carrier) (_ : x ∈ W) (j : W ⟶ U), F.toPresheaf.map j.op s = 0 := by
@@ -101,7 +101,7 @@ theorem sectionGerm_eq_zero_iff {X : RingedSpace} (F : ModuleSheaf X)
 /-- Converse of `AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_map_subset` for a
 morphism which is injective on sections: the support of a section is then contained in the
 support of its image. -/
-theorem suppSection_subset_map_of_injective {X : RingedSpace} {F G : ModuleSheaf X}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_subset_map_of_injective {X : RingedSpace} {F G : Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf X}
     (φ : PresheafOfModules.Hom F.toPresheaf G.toPresheaf)
     (hinj : ∀ U : Opens X.carrier, Function.Injective (φ.app (op U)))
     (U : Opens X.carrier) (s : F.toPresheaf.obj (op U)) :
@@ -117,13 +117,13 @@ end AlgebraicGeometry.RingedSpace.ModuleSheaf
 
 namespace Stacks.SheafOfModules.SupportedSections
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /-- Restricting a section does not change where its germ vanishes: the germ of a restricted
 section vanishes at a point of the smaller open set exactly when the germ of the original
 section does. -/
 theorem sectionGerm_map_eq_zero_iff {X : RingedSpace}
-    (F : RingedSpace.ModuleSheaf X)
+    (F : AlgebraicGeometry.RingedSpace.ModuleSheaf X)
     {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V)
     (x : X.carrier) (hx : x ∈ unop V) (s : F.toPresheaf.obj U) :
     F.sectionGerm (unop V) x hx (F.toPresheaf.map i s) = 0 ↔
@@ -150,7 +150,7 @@ theorem sectionGerm_map_eq_zero_iff {X : RingedSpace}
 
 /-- The presheaf submodule of sections supported on `Z`. -/
 noncomputable def supportedSubmodule {X : RingedSpace} (Z : Set X.carrier)
-    (F : RingedSpace.ModuleSheaf X) :
+    (F : AlgebraicGeometry.RingedSpace.ModuleSheaf X) :
     F.toPresheaf.Submodule where
   obj U :=
     { carrier := {s | F.suppSection (unop U) s ⊆ Z ∩ (unop U : Opens X.carrier)}
@@ -173,8 +173,8 @@ noncomputable def supportedSubmodule {X : RingedSpace} (Z : Set X.carrier)
 
 /-- The sheaf of modules whose local sections are those supported on `Z`. -/
 noncomputable def supportedModuleSheaf {X : RingedSpace.{u, u}} (Z : Set X.carrier)
-    (F : RingedSpace.ModuleSheaf X) :
-    RingedSpace.ModuleSheaf X where
+    (F : AlgebraicGeometry.RingedSpace.ModuleSheaf X) :
+    AlgebraicGeometry.RingedSpace.ModuleSheaf X where
   toPresheaf := (supportedSubmodule Z F).toPresheafOfModules
   isSheaf := by
     apply Presheaf.isSheaf_of_isSheaf_comp (Opens.grothendieckTopology X.carrier)
@@ -265,8 +265,8 @@ theorem supportedSectionsSheaf_supp_subset {X : RingedSpace.{u, u}}
     (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
       (supportedSectionsSheaf Z F).1).supp ⊆ Z := by
   intro x hx
-  obtain ⟨U, s, hs⟩ := (RingedSpace.ModuleSheaf.mem_supp_iff _ x).mp hx
-  have h := RingedSpace.ModuleSheaf.suppSection_subset_map_of_injective
+  obtain ⟨U, s, hs⟩ := (AlgebraicGeometry.RingedSpace.ModuleSheaf.mem_supp_iff _ x).mp hx
+  have h := AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_subset_map_of_injective
     (F := AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
       (supportedSectionsSheaf Z F).1)
     (G := AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)
@@ -288,8 +288,8 @@ theorem hom_to_supportedSectionsSheaf_of_supp_subset {X : RingedSpace.{u, u}}
       i.val.app U s ∈ (supportedSubmodule Z
         (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)).obj U := by
     intro x hx
-    refine ⟨hG ((RingedSpace.ModuleSheaf.mem_supp_iff _ x).2 ⟨unop U, s, ?_⟩), hx.1⟩
-    exact RingedSpace.ModuleSheaf.suppSection_map_subset
+    refine ⟨hG ((AlgebraicGeometry.RingedSpace.ModuleSheaf.mem_supp_iff _ x).2 ⟨unop U, s, ?_⟩), hx.1⟩
+    exact AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection_map_subset
       (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G)
       (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F) i.val (unop U) s hx
   let φ : G.val.presheaf ⟶ (supportedSubmodule Z

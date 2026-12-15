@@ -43,28 +43,30 @@ requires.
 * [Stacks Project, Tag 0BQK](https://stacks.math.columbia.edu/tag/0BQK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism from the relative normalization of a normal integral scheme in a dominant
 morphism of integral schemes is unramified exactly when it is étale: the normalization is
 irreducible and dominates the normal, hence geometrically unibranch, target. -/
 @[stacks 0BQK "unramified iff étale", sga "1 I 9.11" "special case"]
 theorem unramified_normalization_iff_etale
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsIntegral X] [IsNormal X]
-    [QuasiCompact f] [QuasiSeparated f] [IsDominant f] :
-    Unramified f.fromNormalization ↔ Etale f.fromNormalization := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsDominant f] :
+    Unramified f.fromNormalization ↔ AlgebraicGeometry.Etale f.fromNormalization := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have : Unramified f.fromNormalization := h
-    have : IsDominant (f.toNormalization ≫ f.fromNormalization) := by
-      rw [Scheme.Hom.toNormalization_fromNormalization]
+    have : AlgebraicGeometry.IsDominant (f.toNormalization ≫ f.fromNormalization) := by
+      rw [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
       infer_instance
-    have : IsDominant f.fromNormalization := IsDominant.of_comp f.toNormalization _
+    have : AlgebraicGeometry.IsDominant f.fromNormalization := AlgebraicGeometry.IsDominant.of_comp f.toNormalization _
     have hdom : ∃ Z : irreducibleComponents f.normalization,
         closure (f.fromNormalization '' (Z : Set f.normalization)) = Set.univ :=
       ⟨⟨Set.univ, by rw [irreducibleComponents_eq_singleton]; simp⟩,
@@ -79,13 +81,14 @@ theorem unramified_normalization_iff_etale
 always integral, and an étale morphism is locally of finite type. -/
 @[stacks 0BQK "étale iff finite étale"]
 theorem etale_normalization_iff_finite_etale
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f] :
-    Etale f.fromNormalization ↔ (IsFinite f.fromNormalization ∧ Etale f.fromNormalization) := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
+    AlgebraicGeometry.Etale f.fromNormalization ↔ (AlgebraicGeometry.IsFinite f.fromNormalization ∧ AlgebraicGeometry.Etale f.fromNormalization) := by
   refine ⟨fun h => ?_, And.right⟩
-  have : Etale f.fromNormalization := h
-  exact ⟨(IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f.fromNormalization).mpr
+  have : AlgebraicGeometry.Etale f.fromNormalization := h
+  exact ⟨(AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f.fromNormalization).mpr
     ⟨inferInstance, inferInstance⟩, h⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

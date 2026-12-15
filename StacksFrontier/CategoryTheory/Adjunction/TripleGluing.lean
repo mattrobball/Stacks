@@ -26,6 +26,7 @@ adjoints pushforwards.
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -377,3 +378,4 @@ lemma adjunction_counit_app_ambient (T : Triple pT pC) :
 end CategoryTheory.TripleGluing
 
 end
+end Stacks

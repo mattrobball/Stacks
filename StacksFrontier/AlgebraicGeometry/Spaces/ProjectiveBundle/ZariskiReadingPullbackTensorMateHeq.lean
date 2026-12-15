@@ -19,7 +19,8 @@ soon as their pieces agree, each piece being compared on its own.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -62,12 +63,13 @@ theorem Iso.hom_heq_of_heq.{v, u'} {C₁ C : Type u'} {i₁ : Category.{v} C₁}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The hypothesis number 1 of a sevenfold implication, as a proposition. -/
 abbrev HypothesisOf₇_1 {α1 α2 α3 α4 α5 α6 α7 β : Prop}
@@ -145,3 +147,4 @@ abbrev HypothesisOf₁₀_9 {α1 α2 α3 α4 α5 α6 α7 α8 α9 α10 β : Prop}
 abbrev HypothesisOf₁₀_10 {α1 α2 α3 α4 α5 α6 α7 α8 α9 α10 β : Prop}
     (_ : α1 → α2 → α3 → α4 → α5 → α6 → α7 → α8 → α9 → α10 → β) : Prop := α10
 end AlgebraicGeometry.Space
+end Stacks

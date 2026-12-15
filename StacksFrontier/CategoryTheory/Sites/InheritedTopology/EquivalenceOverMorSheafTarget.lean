@@ -43,14 +43,16 @@ itself does not.
 * [Stacks Project, Tag 046N](https://stacks.math.columbia.edu/tag/046N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 
 /-- **A fully faithful 1-morphism of fibred categories which is locally essentially surjective on
 fibres is an equivalence over the site**, provided descent is effective in the source and the
@@ -64,7 +66,7 @@ morphism sheaves of `q` identify its image with the given object
 (`CategoryTheory.Functor.exists_iso_of_locally_essImage`); essential surjectivity on every fibre
 then upgrades to an equivalence over `𝒞`. -/
 theorem isEquivalenceOver_of_locallyEssSurjOnFibers
-    {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {J : GrothendieckTopology 𝒞}
+    {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {J : CategoryTheory.GrothendieckTopology 𝒞}
     [p.IsFibered] [hq : q.IsFibered]
     (hdesc : HasEffectiveDescent p J)
     (hmor : ∀ (U : 𝒞) (a b : q.Fiber U), IsMorSheaf q J U a b)
@@ -82,3 +84,4 @@ theorem isEquivalenceOver_of_locallyEssSurjOnFibers
 end CategoryTheory.Functor
 
 end
+end Stacks

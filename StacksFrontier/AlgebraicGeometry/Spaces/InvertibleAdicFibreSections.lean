@@ -35,6 +35,7 @@ flatness is a finite sum of copies of `L / I L`
 * [Stacks Project, Tag 08BF](https://stacks.math.columbia.edu/tag/08BF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000]
   AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
@@ -43,19 +44,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology hasCokernels_modules
 
 section Main
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (I : Ideal A) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (I : Ideal A) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (f : X ⟶ schemeSpace (baseObject A B hA))
 
 /-- **A nonzero section of a coherent module stays nonzero on some adic fibre**: for `X` proper
@@ -64,37 +66,37 @@ over a Noetherian `I`-adically complete ring `A` and a coherent `𝒪_X`-module 
 The restriction functor to the adic fibres is faithful (Stacks 08BF), and `ιₙ^* s` is adjoint
 to that composite. -/
 theorem exists_unit_hom_comp_idealPowerQuotient_π_ne_zero [IsNoetherianRing A]
-    [IsAdicComplete I A] (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property)
-    (hM : IsCoherent B (Spec (.of A)) hA X.obj X.property M)
+    [IsAdicComplete I A] (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (hM : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M)
     (s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶ M)
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)) ⟶ M)
     (hs : s ≠ 0) :
-    ∃ n : ℕ, s ≫ (modulePullbackAdjunction B (Spec (.of A)) hA
+    ∃ n : ℕ, s ≫ (modulePullbackAdjunction B (AlgebraicGeometry.Spec (.of A)) hA
       (adicFibreInclusion A I B hA X f n)).unit.app M ≠ 0 := by
   let := SheafOfModules.instAbelian.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
   let O := SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O))
   let ι := adicFibreInclusion A I B hA X f
   have := C1573.fact_isLocallyNoetherian_of_baseObject X f hf.2.1.1
   have hO : IsInvertibleModule X O := Stacks.SheafOfModules.isInvertible_unit _ _
-  have hOc : IsCoherent B (Spec (.of A)) hA X.obj X.property O := isCoherent_of_isInvertible O hO
+  have hOc : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property O := isCoherent_of_isInvertible O hO
   by_contra hcon
   push Not at hcon
-  have hpull : ∀ n, (modulePullback B (Spec (.of A)) hA (ι n)).map s =
-      (modulePullback B (Spec (.of A)) hA (ι n)).map (0 : O ⟶ M) := fun n => by
-    have h1 : s ≫ (modulePullbackAdjunction B (Spec (.of A)) hA (ι n)).unit.app M = 0 :=
+  have hpull : ∀ n, (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (ι n)).map s =
+      (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (ι n)).map (0 : O ⟶ M) := fun n => by
+    have h1 : s ≫ (modulePullbackAdjunction B (AlgebraicGeometry.Spec (.of A)) hA (ι n)).unit.app M = 0 :=
       hcon n
-    refine ((modulePullbackAdjunction B (Spec (.of A)) hA (ι n)).homEquiv _ _).injective ?_
+    refine ((modulePullbackAdjunction B (AlgebraicGeometry.Spec (.of A)) hA (ι n)).homEquiv _ _).injective ?_
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Adjunction.unit_naturality,
       Adjunction.unit_naturality, h1, zero_comp]
   have := isEquivalence_adicFibreRestriction_of_isProper I X f hf
   have hmap : (ObjectProperty.homMk s :
-      (⟨O, hOc⟩ : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property) ⟶ ⟨M, hM⟩) =
+      (⟨O, hOc⟩ : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) ⟶ ⟨M, hM⟩) =
         ObjectProperty.homMk 0 :=
-    (adicFibreRestrictionOf I X f hf.2.1.1).map_injective (TowerSystem.hom_ext fun n => hpull n)
+    (adicFibreRestrictionOf I X f hf.2.1.1).map_injective (CategoryTheory.TowerSystem.hom_ext fun n => hpull n)
   exact hs (congrArg (fun χ => χ.hom) hmap)
 
 /-- **On a proper flat space, a nonzero section of an invertible module gives a nonzero section
@@ -103,55 +105,55 @@ of `L / I L`.**  Take the least `n` with `s mod Iⁿ⁺¹ L ≠ 0`
 image of `s` lies in the kernel of `L / Iⁿ⁺¹ L ⟶ L / Iⁿ L`, a finite sum of copies of `L / I L`
 by flatness, and a nonzero component is the section sought. -/
 theorem exists_unit_hom_idealPowerQuotient_one_ne_zero [IsNoetherianRing A] [IsAdicComplete I A]
-    [I.IsMaximal] (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (hflat : IsFlat B (Spec (.of A)) hA f.hom)
-    (L : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
+    [I.IsMaximal] (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (L : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
     (s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶ L)
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)) ⟶ L)
     (hs : s ≠ 0) :
     ∃ c : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶
-        idealPowerQuotient B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)) ⟶
+        idealPowerQuotient B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X
             I) 1 L, c ≠ 0 := by
   let := SheafOfModules.instAbelian.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
   have := C1573.fact_isLocallyNoetherian_of_baseObject X f hf.2.1.1
-  have hLc : IsCoherent B (Spec (.of A)) hA X.obj X.property L := isCoherent_of_isInvertible L hL
+  have hLc : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property L := isCoherent_of_isInvertible L hL
   let 𝓘 := baseIdealSheaf A X I
   let ι := adicFibreInclusion A I B hA X f
-  have hι : ∀ n, IsClosedImmersion B (Spec (.of A)) hA (ι n).hom :=
+  have hι : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA (ι n).hom :=
     isClosedImmersion_adicFibreFstHom A I B hA X.property f.hom
-  have hker : ∀ n (N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property),
-      kerIdealSmul B (Spec (.of A)) hA (ι n) N =
-        idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 (n + 1) N :=
+  have hker : ∀ n (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property),
+      kerIdealSmul B (AlgebraicGeometry.Spec (.of A)) hA (ι n) N =
+        idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 (n + 1) N :=
     fun n N => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.property f.hom n N
-  have hq := isUnitQuotient_idealPowerQuotient B (Spec (.of A)) hA ι hι hker L
-  have hex : ∃ n : ℕ, s ≫ cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘
+  have hq := isUnitQuotient_idealPowerQuotient B (AlgebraicGeometry.Spec (.of A)) hA ι hι hker L
+  have hex : ∃ n : ℕ, s ≫ cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘
       (n + 1) L).ι ≠ 0 := by
     obtain ⟨n, hn⟩ := exists_unit_hom_comp_idealPowerQuotient_π_ne_zero I X f hf L hLc s hs
     exact ⟨n, fun h => hn (by rw [← hq.comp_hom n, ← Category.assoc, h, zero_comp])⟩
   obtain ⟨n, hn, hmin⟩ := WellFounded.has_min wellFounded_lt
-    {n : ℕ | s ≫ cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 (n + 1)
+    {n : ℕ | s ≫ cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 (n + 1)
         L).ι ≠ 0}
     hex
   cases n with
   | zero => exact ⟨_, hn⟩
   | succ m =>
-    have hm : s ≫ cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘
+    have hm : s ≫ cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘
         (m + 1) L).ι = 0 := by
       by_contra h
       exact hmin m h (Nat.lt_succ_self m)
     obtain ⟨r, a, ha, hspan, hind⟩ := Ideal.exists_pow_basis_lift I (m + 1)
     have hLq : IsCartesianOnAffineCharts L :=
-      isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (Spec (.of A)) hA X.obj X.property L
+      isCartesianOnAffineCharts_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property L
         (isQuasicoherentOnSite_of_isInvertibleModule X L hL)
     have hiso := isIso_adicGradedKernelLift I X L (m + 1) r a ha hLq
       (fun V hV => (adicGraded_chart_conditions I X f hflat L hL hspan hind V hV).1)
       (fun V hV => (adicGraded_chart_conditions I X f hflat L hL hspan hind V hV).2)
     let c := s ≫ cokernel.π
-      (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 (m + 1 + 1) L).ι
-    have hc : c ≫ idealPowerQuotientMapOfLE B (Spec (.of A)) hA X.obj X.property 𝓘
+      (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 (m + 1 + 1) L).ι
+    have hc : c ≫ idealPowerQuotientMapOfLE B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘
         (Nat.le_succ (m + 1)) L = 0 := by
       rw [Category.assoc, π_comp_idealPowerQuotientMapOfLE]
       exact hm
@@ -176,37 +178,37 @@ flat algebraic space over `Spec A` and `X₀ = X ×_{Spec A} Spec(A/I)`.  For an
 nonzero `𝒪_X ⟶ L / I L ≅ (ι₀)_* ι₀^* L`
 (`AlgebraicGeometry.Space.exists_unit_hom_idealPowerQuotient_one_ne_zero`) is adjoint to one. -/
 theorem exists_unit_hom_adicFibre_zero_ne_zero [IsNoetherianRing A] [IsAdicComplete I A]
-    [I.IsMaximal] (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (hflat : IsFlat B (Spec (.of A)) hA f.hom)
-    (L : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
+    [I.IsMaximal] (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (L : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
     (s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶ L)
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)) ⟶ L)
     (hs : s ≠ 0) :
     ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).obj
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).obj
           (adicFibreSpaceOf A I B hA X f 0).property).O)) ⟶
-        (modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f 0)).obj L,
+        (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f 0)).obj L,
       t ≠ 0 := by
   let ι := adicFibreInclusion A I B hA X f
-  let adj := modulePullbackAdjunction B (Spec (.of A)) hA (ι 0)
-  have hι : ∀ n, IsClosedImmersion B (Spec (.of A)) hA (ι n).hom :=
+  let adj := modulePullbackAdjunction B (AlgebraicGeometry.Spec (.of A)) hA (ι 0)
+  have hι : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA (ι n).hom :=
     isClosedImmersion_adicFibreFstHom A I B hA X.property f.hom
-  have hker : ∀ n (N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property),
-      kerIdealSmul B (Spec (.of A)) hA (ι n) N =
-        idealPowerMultiple B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1) N :=
+  have hker : ∀ n (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property),
+      kerIdealSmul B (AlgebraicGeometry.Spec (.of A)) hA (ι n) N =
+        idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1) N :=
     fun n N => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.property f.hom n N
   obtain ⟨c, hc⟩ := exists_unit_hom_idealPowerQuotient_one_ne_zero I X f hf hflat L hL s hs
-  obtain ⟨e, -⟩ := exists_idealPowerQuotient_iso_comp_eq_unit_comp B (Spec (.of A)) hA ι hι
+  obtain ⟨e, -⟩ := exists_idealPowerQuotient_iso_comp_eq_unit_comp B (AlgebraicGeometry.Spec (.of A)) hA ι hι
     hker 0 L _ (Iso.refl _)
   have := adj.isRightAdjoint
   have hpz := Functor.preservesZeroMorphisms_of_isRightAdjoint
-    (modulePushforward B (Spec (.of A)) hA (ι 0))
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA (ι 0))
   let O := SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))
-  let L₀ := (modulePullback B (Spec (.of A)) hA (ι 0)).obj L
-  let φ : (modulePullback B (Spec (.of A)) hA (ι 0)).obj O ⟶ L₀ :=
+    (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O))
+  let L₀ := (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (ι 0)).obj L
+  let φ : (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (ι 0)).obj O ⟶ L₀ :=
     (adj.homEquiv O L₀).symm (c ≫ e.hom)
-  refine ⟨(modulePullbackUnitIso B (Spec (.of A)) hA (ι 0)).inv ≫ φ, fun h0 => hc ?_⟩
+  refine ⟨(modulePullbackUnitIso B (AlgebraicGeometry.Spec (.of A)) hA (ι 0)).inv ≫ φ, fun h0 => hc ?_⟩
   have h1 : φ = 0 := ((Iso.inv_comp_eq _).mp h0).trans comp_zero
   have h2 : c ≫ e.hom = 0 := by
     have h3 : adj.homEquiv O L₀ φ = c ≫ e.hom := (adj.homEquiv O L₀).apply_symm_apply _
@@ -218,3 +220,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

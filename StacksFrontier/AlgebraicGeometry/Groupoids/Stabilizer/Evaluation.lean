@@ -32,7 +32,7 @@ points sending a generalized object `x` to `x` composed with the map on objects,
 generalized arrow to its composite with the map on arrows. -/
 @[implicit_reducible]
 noncomputable def evaluation {S : Scheme.{u}} {G H : GroupoidScheme S} (F : Hom G H)
-    (T : Over S) : Functor (G.Evaluation T) (H.Evaluation T) where
+    (T : Over S) : CategoryTheory.Functor (G.Evaluation T) (H.Evaluation T) where
   obj x := x ≫ F.mapObjects
   map f :=
     { arrow := f.arrow ≫ F.mapArrows

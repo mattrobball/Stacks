@@ -47,7 +47,9 @@ localizations at them are different types.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Standard open immersions cancel on the left in an algebra tower. -/
 private lemma standardOpenImmersion_of_left_of_comp
@@ -236,3 +238,4 @@ end AlgebraicGeometry.ProEtale
 
 add_to_stacks 096G "(1)" Algebra.IsLocalIso.trans
 add_to_ega "I 4.5.5" "(i), special case" Algebra.IsLocalIso.trans
+end Stacks

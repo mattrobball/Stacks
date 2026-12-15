@@ -84,10 +84,10 @@ back to.** `AlgebraicGeometry.baseScalar` multiplies the sections over an open `
 image of the scalar under `Γ(Spec A, ⊤) ⟶ Γ(X, ⊤)`; and that restriction is what
 `Stacks.RegularSequence.globalSmulCenter` multiplies by. So the two central endomorphisms have
 the same value on the sections of every module over every open. -/
-theorem globalSmulCenter_appTop_eq_baseScalar (a : A) :
+theorem _root_.Stacks.AlgebraicGeometry.globalSmulCenter_appTop_eq_baseScalar (a : A) :
     globalSmulCenter X.left
         (X.hom.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a)) =
-      baseScalar A X a := by
+      Stacks.AlgebraicGeometry.baseScalar A X a := by
   refine CatCenter.ext _ _ fun M => ?_
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
@@ -101,13 +101,13 @@ fixed sheaf of modules and in the form the `A`-linear structure
 `AlgebraicGeometry.modulesLinear` states its scalars in. This is
 `globalSmulCenter_appTop_eq_baseScalar` read through `AlgebraicGeometry.baseRingToCenter`, whose
 scalar action on morphisms is precomposition with the value of `baseScalar`. -/
-theorem globalSmulCenter_appTop_app_eq_smul_id (a : A) (M : X.left.Modules) :
-    letI := modulesLinear A X
+theorem _root_.Stacks.AlgebraicGeometry.globalSmulCenter_appTop_app_eq_smul_id (a : A) (M : X.left.Modules) :
+    letI := Stacks.AlgebraicGeometry.modulesLinear A X
     (globalSmulCenter X.left
         (X.hom.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a))).app M =
       a • 𝟙 M := by
-  let := modulesLinear A X
-  rw [globalSmulCenter_appTop_eq_baseScalar]
+  let := Stacks.AlgebraicGeometry.modulesLinear A X
+  rw [Stacks.AlgebraicGeometry.globalSmulCenter_appTop_eq_baseScalar]
   rfl
 
 end AlgebraicGeometry
@@ -141,7 +141,7 @@ definition. -/
 theorem globalSmulCenter_pullbackCoeff_app_eq_smul_id (b : A) (M : (blowupScheme I).Modules) :
     letI := Stacks.Blowup.blowUpModulesLinear I
     (globalSmulCenter (blowupScheme I) (pullbackCoeff I b)).app M = b • 𝟙 M :=
-  globalSmulCenter_appTop_app_eq_smul_id (Stacks.Blowup.blowUpOver I) b M
+  AlgebraicGeometry.globalSmulCenter_appTop_app_eq_smul_id (Stacks.Blowup.blowUpOver I) b M
 
 /-- **The degree-zero homogeneous scalar of the `c`-step law is the scalar of [Stacks, Tag 0GA8],
 inside the geometric factor and at every integer twist.** Multiplication by `reesConst I b` as a

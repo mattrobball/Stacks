@@ -70,18 +70,20 @@ unit of sheafification.
 * [Stacks Project, Tag 09BZ](https://stacks.math.columbia.edu/tag/09BZ)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.ProEtale.completedConstantCoefficientSheafFunctor_additive
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite DerivedCompleteRecurrence
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite DerivedCompleteRecurrence
 open scoped IsMulCommutative
 
 universe u v w u' v'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, max u v w}) [HasSheafify X.J AddCommGrpCat.{max u v w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -135,6 +137,7 @@ theorem idealPowerProductOfSize_cokernel_eq_top_of_epi
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -195,27 +198,27 @@ variable (G : ModuleCat.{v} Λ ⥤ ModuleCat.{v} Λ) [G.Additive] [G.Linear Λ]
 
 /-- For an exact `Λ`-linear endofunctor `G` of `Λ`-modules, `G(Λ/IⁿΛ) ≅ G(Λ)/IⁿG(Λ)`. -/
 def mapAdicQuotientIso (n : ℕ) (hn : (I ^ n).FG) :
-    G.obj ((adicQuotientModuleSystem Λ I (Functor.unitModule Λ)).obj (op n)) ≅
-      ModuleCat.of Λ (G.obj (Functor.unitModule Λ) ⧸
-        (I ^ n • ⊤ : Submodule Λ (G.obj (Functor.unitModule Λ)))) :=
-  (((LinearMap.quotKerEquivOfSurjective _ (G.surjective_map_mkQ _)).symm).trans
-    (Submodule.quotEquivOfEq _ _ (G.ker_map_mkQ (I ^ n) hn))).toModuleIso
+    G.obj ((adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ)).obj (op n)) ≅
+      ModuleCat.of Λ (G.obj (CategoryTheory.Functor.unitModule Λ) ⧸
+        (I ^ n • ⊤ : Submodule Λ (G.obj (CategoryTheory.Functor.unitModule Λ)))) :=
+  (((LinearMap.quotKerEquivOfSurjective _ ((CategoryTheory.Functor.surjective_map_mkQ G _))).symm).trans
+    (Submodule.quotEquivOfEq _ _ ((CategoryTheory.Functor.ker_map_mkQ G (I ^ n) hn)))).toModuleIso
 
 /-- Under `mapAdicQuotientIso`, the image by `G` of the quotient map `Λ → Λ/Iⁿ` is the quotient
 map `G(Λ) → G(Λ)/IⁿG(Λ)`. -/
 theorem map_mkQ_comp_mapAdicQuotientIso_hom (n : ℕ) (hn : (I ^ n).FG) :
-    G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ) ≫
+    G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ) ≫
         (mapAdicQuotientIso I G n hn).hom =
-      ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (G.obj (Functor.unitModule Λ))).mkQ := by
+      ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (G.obj (CategoryTheory.Functor.unitModule Λ))).mkQ := by
   ext y
   simp [mapAdicQuotientIso, LinearMap.quotKerEquivOfSurjective_symm_apply]
 
 /-- `mapAdicQuotientIso` sends the image of `y ∈ G(Λ)` in `G(Λ/Iⁿ)` to the class of `y` in
 `G(Λ)/IⁿG(Λ)`. -/
 theorem mapAdicQuotientIso_hom_apply (n : ℕ) (hn : (I ^ n).FG)
-    (y : G.obj (Functor.unitModule Λ)) :
+    (y : G.obj (CategoryTheory.Functor.unitModule Λ)) :
     (mapAdicQuotientIso I G n hn).hom
-        ((G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ)).hom y) =
+        ((G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ)).hom y) =
       Submodule.Quotient.mk y :=
   congrArg (fun g => g.hom y) (map_mkQ_comp_mapAdicQuotientIso_hom I G n hn)
 
@@ -259,39 +262,39 @@ variable [IsNoetherianRing Λ]
 
 /-- The tower `n ↦ G(Λ/Iⁿ⁺¹)` is the tower of adic quotients of `G(Λ)`. -/
 def mapAdicQuotientSystemIso :
-    succFunctor.op ⋙ adicQuotientModuleSystem Λ I (Functor.unitModule Λ) ⋙ G ≅
-      AdicCompletionTor.adicQuotientSystem I (G.obj (Functor.unitModule Λ)) :=
+    succFunctor.op ⋙ adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ) ⋙ G ≅
+      AdicCompletionTor.adicQuotientSystem I (G.obj (CategoryTheory.Functor.unitModule Λ)) :=
   NatIso.ofComponents
     (fun n => mapAdicQuotientIso I G (n.unop + 1) (IsNoetherian.noetherian _))
     (fun {n m} f => by
       obtain ⟨n⟩ := n
       obtain ⟨m⟩ := m
       have hnm : m + 1 ≤ n + 1 := Nat.add_le_add_right (leOfHom f.unop) 1
-      have h : ModuleCat.ofHom (I ^ (n + 1) • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ ≫
-          (adicQuotientModuleSystem Λ I (Functor.unitModule Λ)).map (homOfLE hnm).op =
-          ModuleCat.ofHom (I ^ (m + 1) • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ :=
-        (adicQuotientModuleCone I (Functor.unitModule Λ)).w (homOfLE hnm).op
+      have h : ModuleCat.ofHom (I ^ (n + 1) • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ ≫
+          (adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ)).map (homOfLE hnm).op =
+          ModuleCat.ofHom (I ^ (m + 1) • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ :=
+        (adicQuotientModuleCone I (CategoryTheory.Functor.unitModule Λ)).w (homOfLE hnm).op
       have h' : G.map (ModuleCat.ofHom (I ^ (n + 1) • ⊤ :
-            Submodule Λ (Functor.unitModule Λ)).mkQ) ≫
-          G.map ((adicQuotientModuleSystem Λ I (Functor.unitModule Λ)).map (homOfLE hnm).op) =
-          G.map (ModuleCat.ofHom (I ^ (m + 1) • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ) :=
+            Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ) ≫
+          G.map ((adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ)).map (homOfLE hnm).op) =
+          G.map (ModuleCat.ofHom (I ^ (m + 1) • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ) :=
         (G.map_comp _ _).symm.trans (congrArg G.map h)
       ext z
-      obtain ⟨y, rfl⟩ := G.surjective_map_mkQ (I ^ (n + 1) • ⊤ :
-        Submodule Λ (Functor.unitModule Λ)) z
+      obtain ⟨y, rfl⟩ := (CategoryTheory.Functor.surjective_map_mkQ G (I ^ (n + 1) • ⊤ :
+        Submodule Λ (CategoryTheory.Functor.unitModule Λ)) z)
       change (mapAdicQuotientIso I G (m + 1) (IsNoetherian.noetherian _)).hom
-          ((G.map ((adicQuotientModuleSystem Λ I (Functor.unitModule Λ)).map (homOfLE hnm).op)).hom
+          ((G.map ((adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ)).map (homOfLE hnm).op)).hom
             ((G.map (ModuleCat.ofHom
-              (I ^ (n + 1) • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ)).hom y)) =
-        (AdicCompletionTor.adicQuotientSystem I (G.obj (Functor.unitModule Λ))).map f
+              (I ^ (n + 1) • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ)).hom y)) =
+        (AdicCompletionTor.adicQuotientSystem I (G.obj (CategoryTheory.Functor.unitModule Λ))).map f
           ((mapAdicQuotientIso I G (n + 1) (IsNoetherian.noetherian _)).hom ((G.map (ModuleCat.ofHom
-          (I ^ (n + 1) • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ)).hom y))
+          (I ^ (n + 1) • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ)).hom y))
       have e1 := congrArg (fun φ => φ.hom y) h'
       have e2 := mapAdicQuotientIso_hom_apply I G (m + 1) (IsNoetherian.noetherian _) y
       have e3 := mapAdicQuotientIso_hom_apply I G (n + 1) (IsNoetherian.noetherian _) y
       calc _ = (mapAdicQuotientIso I G (m + 1) (IsNoetherian.noetherian _)).hom
             ((G.map (ModuleCat.ofHom (I ^ (m + 1) • ⊤ :
-              Submodule Λ (Functor.unitModule Λ)).mkQ)).hom y) := congrArg _ e1
+              Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ)).hom y) := congrArg _ e1
         _ = Submodule.Quotient.mk y := e2
         _ = _ := by
           rw [e3]
@@ -301,12 +304,12 @@ def mapAdicQuotientSystemIso :
 then its composite with the `n`-th leg of the shifted cone is the quotient map
 `G(Λ) → G(Λ)/Iⁿ⁺¹G(Λ)`. -/
 theorem comp_shiftCone_π_app
-    (c : Cone (adicQuotientModuleSystem Λ I (Functor.unitModule Λ) ⋙ G))
-    (φ : G.obj (Functor.unitModule Λ) ⟶ c.pt)
+    (c : Cone (adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ) ⋙ G))
+    (φ : G.obj (CategoryTheory.Functor.unitModule Λ) ⟶ c.pt)
     (hφ : ∀ n : ℕ, φ ≫ c.π.app (op n) =
-      G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ)) (n : ℕ) :
+      G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ)) (n : ℕ) :
     φ ≫ (shiftCone (mapAdicQuotientSystemIso I G) c).π.app (op n) =
-      ModuleCat.ofHom (I ^ (n + 1) • ⊤ : Submodule Λ (G.obj (Functor.unitModule Λ))).mkQ := by
+      ModuleCat.ofHom (I ^ (n + 1) • ⊤ : Submodule Λ (G.obj (CategoryTheory.Functor.unitModule Λ))).mkQ := by
   rw [shiftCone_π_app, ← Category.assoc, hφ]
   exact map_mkQ_comp_mapAdicQuotientIso_hom I G (n + 1) (IsNoetherian.noetherian _)
 
@@ -315,13 +318,13 @@ theorem comp_shiftCone_π_app
 the tower `n ↦ G(Λ/Iⁿ)` and the map `φ : G(Λ) ⟶ c.pt` induced by the quotient maps, every map
 `G(Λ) ⟶ M` into a derived complete module extends uniquely along `φ` to a map `c.pt ⟶ M`. -/
 theorem bijective_comp_of_isLimit_adicQuotientModuleSystem
-    (c : Cone (adicQuotientModuleSystem Λ I (Functor.unitModule Λ) ⋙ G)) (hc : IsLimit c)
-    (φ : G.obj (Functor.unitModule Λ) ⟶ c.pt)
+    (c : Cone (adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ) ⋙ G)) (hc : IsLimit c)
+    (φ : G.obj (CategoryTheory.Functor.unitModule Λ) ⟶ c.pt)
     (hφ : ∀ n : ℕ, φ ≫ c.π.app (op n) =
-      G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ))
+      G.map (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ))
     (M : ModuleCat.{v} Λ) (hM : IsDerivedCompleteModule I M) :
     Function.Bijective (fun g : c.pt ⟶ M => φ ≫ g) :=
-  have := G.flat_obj_unitModule
+  have := (CategoryTheory.Functor.flat_obj_unitModule G)
   NoetherianAdicCompletion.bijective_comp_of_flat_of_isLimit I _ _
     (isLimitShiftCone (mapAdicQuotientSystemIso I G) hc) φ (comp_shiftCone_π_app I G c φ hφ) M hM
 
@@ -332,18 +335,18 @@ section CompletedConstantSheaf
 
 /-- **The affines with w-contractible ring of global sections are cover-dense in `X_proét`**
 (Stacks 098I). -/
-instance _root_.AlgebraicGeometry.Scheme.ProEt.isCoverDense_isAffineWContractible
-    (X : Scheme.{u}) :
-    (Scheme.ProEt.IsAffineWContractible (S := X)).ι.IsCoverDense (Scheme.ProEt.topology X) := by
+instance _root_.Stacks.AlgebraicGeometry.Scheme.ProEt.isCoverDense_isAffineWContractible
+    (X : AlgebraicGeometry.Scheme.{u}) :
+    (Scheme.ProEt.IsAffineWContractible (S := X)).ι.IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology X) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨K, Ui, f, hf, hP⟩ := Scheme.ProEt.hasEnoughObjects_isAffineWContractible U
-  refine (Scheme.ProEt.topology X).superset_covering ?_ hf
+  refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ hf
   rintro V g ⟨W, h, _, ⟨i⟩, rfl⟩
   exact ⟨⟨⟨Ui i, hP i⟩, h, f i, rfl⟩⟩
 
 open Stacks.ConstantSheaf
 
-variable (X : Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) {Λ : Type (max (u + 1) w)} [CommRing Λ] (I : Ideal Λ)
 
 open ProetaleWContractible
 
@@ -351,7 +354,7 @@ open ProetaleWContractible
 `Λ`-modules on `X_proét`. -/
 abbrev proetaleConstantSections (W : X.ProEt) :
     ModuleCat.{max (u + 1) w} Λ ⥤ ModuleCat.{max (u + 1) w} Λ :=
-  constantSections.{u + 1, u, max (u + 1) w, max (u + 1) w} (Scheme.ProEt.topology X) W
+  constantSections.{u + 1, u, max (u + 1) w, max (u + 1) w} (AlgebraicGeometry.Scheme.ProEt.topology X) W
 
 /-- **Sections of constant sheaves on `X_proét` are right exact.** The functor
 `M ↦ Γ(W, \underline{M})` preserves finite colimits: it preserves epimorphisms (Stacks 093J)
@@ -369,36 +372,36 @@ instance constantSections_preservesFiniteColimits (W : X.ProEt) :
 /-- The map `\underline{Λ} → \underline{Λ}^∧` from the constant sheaf to the completed constant
 sheaf, induced by the quotient maps `Λ → Λ/Iⁿ`. -/
 def completedConstantSheafMap :
-    (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-        (Functor.unitModule Λ) ⟶ completedConstantSheaf X Λ I (Functor.unitModule Λ) :=
-  limit.lift _ ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).mapCone
-    (adicQuotientModuleCone I (Functor.unitModule Λ)))
+    (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+        (CategoryTheory.Functor.unitModule Λ) ⟶ completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ) :=
+  limit.lift _ ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).mapCone
+    (adicQuotientModuleCone I (CategoryTheory.Functor.unitModule Λ)))
 
 /-- The composite of `\underline{Λ} → \underline{Λ}^∧` with the projection to `\underline{Λ/Iⁿ}`
 is the map induced by the quotient map `Λ → Λ/Iⁿ`. -/
 @[reassoc (attr := simp)]
 theorem completedConstantSheafMap_π (n : ℕ) :
     completedConstantSheafMap X I ≫ limit.π _ (op n) =
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
-        (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ)).mkQ) :=
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
+        (ModuleCat.ofHom (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ)).mkQ) :=
   limit.lift_π _ _
 
 /-- Taking sections over `W` of sheaves of `Λ`-modules on `X_proét` preserves `ℕᵒᵖ`-indexed
 limits. -/
 instance sheafSections_preservesLimitsOfShape_nat (W : X.ProEt) :
-    PreservesLimitsOfShape ℕᵒᵖ ((sheafSections (Scheme.ProEt.topology X)
+    PreservesLimitsOfShape ℕᵒᵖ ((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ)).obj (op W)) :=
   preservesLimitsOfShape_of_natIso (sheafSectionsNatIsoEvaluation _ _).symm
 
 /-- The sections over `W` of the completed constant sheaf, as a limit cone of the tower
 `n ↦ Γ(W, \underline{Λ/Iⁿ})`. -/
 def completedConstantSectionsCone (W : X.ProEt) :
-    Cone (adicQuotientModuleSystem Λ I (Functor.unitModule Λ) ⋙
+    Cone (adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ) ⋙
       proetaleConstantSections X W (Λ := Λ)) :=
   (Cone.postcompose (Functor.associator _ _ _).hom).obj
-    (((sheafSections (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj (op W)).mapCone
-      (limit.cone (adicQuotientModuleSystem Λ I (Functor.unitModule Λ) ⋙
-        constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))))
+    (((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj (op W)).mapCone
+      (limit.cone (adicQuotientModuleSystem Λ I (CategoryTheory.Functor.unitModule Λ) ⋙
+        constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))))
 
 /-- `Γ(W, \underline{Λ}^∧)` is the limit of the `Γ(W, \underline{Λ/Iⁿ})`. -/
 def isLimitCompletedConstantSectionsCone (W : X.ProEt) :
@@ -412,7 +415,7 @@ of `X_proét` and every derived complete `Λ`-module `M`, restriction along
 `Γ(W, \underline{Λ}) → Γ(W, \underline{Λ}^∧)` is a bijection of `Λ`-linear maps into `M`. -/
 theorem bijective_comp_completedConstantSheafMap_app (W : X.ProEt) (M : ModuleCat.{max (u + 1) w} Λ)
     (hM : IsDerivedCompleteModule I M) :
-    Function.Bijective (fun g : (completedConstantSheaf X Λ I (Functor.unitModule Λ)).obj.obj
+    Function.Bijective (fun g : (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)).obj.obj
         (op W) ⟶ M => (completedConstantSheafMap X I).hom.app (op W) ≫ g) :=
   bijective_comp_of_isLimit_adicQuotientModuleSystem I (proetaleConstantSections X W (Λ := Λ))
     (completedConstantSectionsCone X I W) (isLimitCompletedConstantSectionsCone X I W)
@@ -425,20 +428,20 @@ theorem bijective_comp_completedConstantSheafMap_app (W : X.ProEt) (M : ModuleCa
 ring of global sections is derived complete. Every map `\underline{Λ} ⟶ F` factors uniquely
 through `\underline{Λ} ⟶ \underline{Λ}^∧`. -/
 theorem existsUnique_completedConstantSheafMap_comp
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hF : ∀ W : X.ProEt, Scheme.ProEt.IsAffineWContractible W →
       IsDerivedCompleteModule I (F.obj.obj (op W)))
-    (s : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-      (Functor.unitModule Λ) ⟶ F) :
-    ∃! t : completedConstantSheaf X Λ I (Functor.unitModule Λ) ⟶ F,
+    (s : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+      (CategoryTheory.Functor.unitModule Λ) ⟶ F) :
+    ∃! t : completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ) ⟶ F,
       completedConstantSheafMap X I ≫ t = s := by
   let P : ObjectProperty X.ProEt := Scheme.ProEt.IsAffineWContractible
   have hbij : ∀ (W : P.FullSubcategory) (W' : P.FullSubcategory), Function.Bijective
-      (fun g : (completedConstantSheaf X Λ I (Functor.unitModule Λ)).obj.obj (op W.obj) ⟶
+      (fun g : (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)).obj.obj (op W.obj) ⟶
         F.obj.obj (op W'.obj) => (completedConstantSheafMap X I).hom.app (op W.obj) ≫ g) :=
     fun W W' => bijective_comp_completedConstantSheafMap_app X I W.obj _ (hF W'.obj W'.property)
   choose τ hτ using fun W : P.FullSubcategory => (hbij W W).2 (s.hom.app (op W.obj))
-  let α : P.ι.op ⋙ (completedConstantSheaf X Λ I (Functor.unitModule Λ)).obj ⟶
+  let α : P.ι.op ⋙ (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)).obj ⟶
       P.ι.op ⋙ F.obj :=
     { app W := τ W.unop
       naturality W W' g := by
@@ -476,13 +479,13 @@ section DerivedCompleteSections
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- The coefficient ring of a sheaf of `Λ`-modules lifted to `ULift Λ`. -/
-abbrev uliftCoefficients (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (ULift.{max (u + 1) w} Λ)) :=
-  (Sheaf.coefficientEquivalence (Scheme.ProEt.topology X)
+abbrev uliftCoefficients (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (ULift.{max (u + 1) w} Λ)) :=
+  (CategoryTheory.Sheaf.coefficientEquivalence (AlgebraicGeometry.Scheme.ProEt.topology X)
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) w}
       (ULift.ringEquiv.{max (u + 1) w, max (u + 1) w} (R := Λ)))).functor.obj P
 
@@ -490,7 +493,7 @@ abbrev uliftCoefficients (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u
 are compared, as presheaves of modules over the constant presheaf of rings, by the unit of
 sheafification. -/
 def moduleSheafOverConstantCoefficientsUnit
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
   (PresheafOfModules.sheafificationAdjunction
     (constantCoefficientRingMap.{u, max (u + 1) w, w} X Λ)).unit.app
       ((Stacks.PresheafOfModules.ofFunctor (ULift.{max (u + 1) w} Λ)).obj
@@ -499,7 +502,7 @@ def moduleSheafOverConstantCoefficientsUnit
 omit [IsNoetherianRing Λ] in
 /-- The comparison `moduleSheafOverConstantCoefficientsUnit X P` is an isomorphism. -/
 theorem isIso_moduleSheafOverConstantCoefficientsUnit
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :
     IsIso (moduleSheafOverConstantCoefficientsUnit X P) :=
   Stacks.ConstantRingModules.isIso_sheafificationAdjunction_unit_app_ofFunctor
     _ _ (constantCoefficientRingMap.{u, max (u + 1) w, w} X Λ) (uliftCoefficients X P)
@@ -509,7 +512,7 @@ attribute [local instance] AlgebraicGeometry.ProEtale.isIso_moduleSheafOverConst
 /-- The sections over `W` of a sheaf of `Λ`-modules are those of the sheaf of modules over
 `\underline{Λ}` it defines. -/
 def moduleSheafOverConstantCoefficientsSectionsEquiv
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt) :
     P.obj.obj (op W) ≃+
       ((constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj P).val.obj
         (op W) :=
@@ -521,7 +524,7 @@ def moduleSheafOverConstantCoefficientsSectionsEquiv
 omit [IsNoetherianRing Λ] in
 /-- The identification of sections is the component over `W` of the unit of sheafification. -/
 theorem moduleSheafOverConstantCoefficientsSectionsEquiv_apply
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt)
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt)
     (y : P.obj.obj (op W)) :
     moduleSheafOverConstantCoefficientsSectionsEquiv X P W y =
       ((moduleSheafOverConstantCoefficientsUnit X P).app (op W)).hom y :=
@@ -530,7 +533,7 @@ theorem moduleSheafOverConstantCoefficientsSectionsEquiv_apply
 omit [IsNoetherianRing Λ] in
 /-- The identification of sections carries the action of `Λ` to that of `Γ(W, \underline{Λ})`. -/
 theorem moduleSheafOverConstantCoefficientsSectionsEquiv_smul
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt) (f : Λ)
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (W : X.ProEt) (f : Λ)
     (y : P.obj.obj (op W)) :
     moduleSheafOverConstantCoefficientsSectionsEquiv X P W (f • y) =
       coefficientSectionsMap.{u, max (u + 1) w, w} X Λ W f •
@@ -540,7 +543,7 @@ theorem moduleSheafOverConstantCoefficientsSectionsEquiv_smul
 omit [IsNoetherianRing Λ] in
 /-- The identification of sections is natural in the sheaf. -/
 theorem moduleSheafOverConstantCoefficientsSectionsEquiv_naturality
-    {P P' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} (g : P ⟶ P')
+    {P P' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} (g : P ⟶ P')
     (W : X.ProEt) (y : P.obj.obj (op W)) :
     moduleSheafOverConstantCoefficientsSectionsEquiv X P' W ((g.hom.app (op W)).hom y) =
       ((constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.map g).val.app
@@ -549,7 +552,7 @@ theorem moduleSheafOverConstantCoefficientsSectionsEquiv_naturality
     ((PresheafOfModules.sheafificationAdjunction
       (constantCoefficientRingMap.{u, max (u + 1) w, w} X Λ)).unit.naturality
       ((Stacks.PresheafOfModules.ofFunctor (ULift.{max (u + 1) w} Λ)).map
-        ((sheafToPresheaf _ _).map ((Sheaf.coefficientEquivalence (Scheme.ProEt.topology X)
+        ((sheafToPresheaf _ _).map ((CategoryTheory.Sheaf.coefficientEquivalence (AlgebraicGeometry.Scheme.ProEt.topology X)
           (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) w}
             (ULift.ringEquiv.{max (u + 1) w, max (u + 1) w} (R := Λ)))).functor.map g))))
 
@@ -560,7 +563,7 @@ derived complete.** Let `F` be a sheaf of `Λ`-modules on `X_proét` whose sheaf
 every affine object with w-contractible ring of global sections is a derived complete
 `Λ`-module. -/
 theorem isDerivedCompleteModule_obj_of_isDerivedComplete
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (G : RingedSite.Modules.{u + 1, u, max (u + 1) w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ))
     (hG : RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
@@ -595,12 +598,12 @@ theorem isDerivedComplete_constantSheaf_of_pow_smul_eq_zero (hI : I.FG)
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj
         ((constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj
-          ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj M))) := by
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj M))) := by
   refine (RingedSite.isDerivedComplete_sheaf_single_iff_sections_of_sliceTestingFamily.{u + 1, u, w}
     _ (Scheme.ProEt.testingFamily.{max (u + 1) w} X) _ _).mpr fun W hW => ?_
   rw [isDerivedCompleteModule_iff_forall_bijective_recurrence]
   intro g hg
-  let P := (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj M
+  let P := (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj M
   have hg' : g ∈ I.map (coefficientSectionsMap.{u, max (u + 1) w, w} X Λ W) := by
     rwa [← constantCoefficientIdealSheaf_obj_eq_map X Λ I W hW hI]
   have hann : I ^ n ≤ (Module.annihilator _ (((constantCoefficientModuleEquiv.{u, max (u + 1) w, w}
@@ -615,7 +618,7 @@ theorem isDerivedComplete_constantSheaf_of_pow_smul_eq_zero (hI : I.FG)
       have h0 : a • 𝟙 M = 0 := by
         ext m
         exact hM a ha m
-      have := ((proetaleConstantSections X W (Λ := Λ)).map_smul_id_apply a y)
+      have := ((CategoryTheory.Functor.map_smul_id_apply (proetaleConstantSections X W (Λ := Λ)) a y))
       rw [h0, Functor.map_zero] at this
       exact this.symm
     rw [hy, map_zero]
@@ -639,7 +642,7 @@ theorem isDerivedComplete_completedConstantCoefficientSheaf (hI : I.FG)
         ((completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj M)) := by
   let E := constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ
   let D := adicQuotientModuleSystem Λ I M ⋙
-    constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
+    constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
   have hD : ∀ n : ℕ, RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I)
@@ -671,33 +674,33 @@ theorem exists_comp_eq_of_isDerivedComplete
       ((DerivedCategory.singleFunctor _ 0).obj F))
     (s : SheafOfModules.unit _ ⟶ F) :
     ∃ (c : SheafOfModules.unit _ ⟶ (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w}
-        X Λ I).obj (Functor.unitModule Λ))
+        X Λ I).obj (CategoryTheory.Functor.unitModule Λ))
       (t : (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-        (Functor.unitModule Λ) ⟶ F), c ≫ t = s := by
+        (CategoryTheory.Functor.unitModule Λ) ⟶ F), c ≫ t = s := by
   let E := constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ
   obtain ⟨P, ⟨ε⟩⟩ : ∃ P, Nonempty (E.functor.obj P ≅ F) := ⟨_, ⟨E.counitIso.app F⟩⟩
-  let T : X.ProEt := Scheme.ProEt.mk (𝟙 X)
-  let adj := constantSheafAdj (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
+  let T : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
+  let adj := constantSheafAdj (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
     (IsTerminal.ofUniqueHom (fun V => Scheme.ProEt.toMkId V)
       (fun _ _ => Scheme.ProEt.hom_ext_mkId _ _) : IsTerminal T)
   let σ := F.unitHomEquiv s
   let uP := moduleSheafOverConstantCoefficientsSectionsEquiv X P T
   let y : P.obj.obj (op T) := uP.symm ((ε.inv.val.app (op T)).hom (σ.val (op T)))
-  let s' : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-      (Functor.unitModule Λ) ⟶ P :=
+  let s' : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+      (CategoryTheory.Functor.unitModule Λ) ⟶ P :=
     (adj.homEquiv _ _).symm (ModuleCat.ofHom (LinearMap.toSpanSingleton Λ (P.obj.obj (op T)) y))
   obtain ⟨t, ht, -⟩ := existsUnique_completedConstantSheafMap_comp X I P
     (isDerivedCompleteModule_obj_of_isDerivedComplete X I P F hF ε) s'
   let ι := (constantCoefficientModuleEquivFunctorIso.{u, max (u + 1) w, w} X Λ).app
-    (completedConstantSheaf X Λ I (Functor.unitModule Λ))
+    (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ))
   let w₀ := (completedConstantSheafMap X I).hom.app (op T)
-    ((adj.unit.app (Functor.unitModule Λ)).hom (1 : Λ))
+    ((adj.unit.app (CategoryTheory.Functor.unitModule Λ)).hom (1 : Λ))
   let z := (ι.hom.val.app (op T)).hom
     (moduleSheafOverConstantCoefficientsSectionsEquiv X _ T w₀)
   let t' : (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-      (Functor.unitModule Λ) ⟶ F := ι.inv ≫ E.functor.map t ≫ ε.hom
-  have hs' : (s'.hom.app (op T)).hom ((adj.unit.app (Functor.unitModule Λ)).hom (1 : Λ)) = y := by
-    have h := adj.homEquiv_unit (Functor.unitModule Λ) P s'
+      (CategoryTheory.Functor.unitModule Λ) ⟶ F := ι.inv ≫ E.functor.map t ≫ ε.hom
+  have hs' : (s'.hom.app (op T)).hom ((adj.unit.app (CategoryTheory.Functor.unitModule Λ)).hom (1 : Λ)) = y := by
+    have h := adj.homEquiv_unit (CategoryTheory.Functor.unitModule Λ) P s'
     rw [Equiv.apply_symm_apply] at h
     exact (congrArg (fun g => g.hom (1 : Λ)) h).symm.trans (one_smul Λ y)
   have key : (t'.val.app (op T)).hom z = σ.val (op T) := by
@@ -733,7 +736,7 @@ locally constant of finite type. Then there are an integer `t` and a surjection
 `(\underline{Λ}^∧)^{⊕ t} → F`. -/
 @[stacks 09BZ "`F/IF` is only assumed of finite type, which a locally constant sheaf of finite \
   type is"]
-theorem exists_epi_biproduct_completedConstantCoefficientSheaf [IsAffine X]
+theorem exists_epi_biproduct_completedConstantCoefficientSheaf [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X)
     (F : RingedSite.Modules.{u + 1, u, max (u + 1) w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ))
@@ -745,14 +748,14 @@ theorem exists_epi_biproduct_completedConstantCoefficientSheaf [IsAffine X]
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I) F 1).ι).IsFiniteType) :
     ∃ (t : ℕ) (α : (⨁ fun _ : Fin t =>
         (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-          (Functor.unitModule Λ)) ⟶ F), Epi α := by
+          (CategoryTheory.Functor.unitModule Λ)) ⟶ F), Epi α := by
   classical
   have hI : I.FG := IsNoetherian.noetherian I
   let π := cokernel.π (RingedSite.idealPowerProductOfSize.{u + 1, u, w} _
     (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I) F 1).ι
   obtain ⟨n, α, hα⟩ := Scheme.ProEt.exists_epi_comp_of_isFiniteType hX π
   let L := (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-    (Functor.unitModule Λ)
+    (CategoryTheory.Functor.unitModule Λ)
   choose c t hct using fun i : ULift.{max (u + 1) w} (Fin n) =>
     exists_comp_eq_of_isDerivedComplete X I F hF
       ((SheafOfModules.unitHomEquiv _).symm (F.freeHomEquiv α i))
@@ -788,7 +791,7 @@ theorem exists_epi_biproduct_completedConstantCoefficientSheaf [IsAffine X]
       ((DerivedCategory.singleFunctor _ 0).obj (⨁ fun _ : Fin n => L)) :=
     (RingedSite.isDerivedComplete_iff_of_iso _ _ ((DerivedCategory.singleFunctor _ 0).mapIso
       ((completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).mapBiproduct
-        (fun _ : Fin n => Functor.unitModule Λ)))).mp
+        (fun _ : Fin n => CategoryTheory.Functor.unitModule Λ)))).mp
       (isDerivedComplete_completedConstantCoefficientSheaf X I hI _)
   have hQ : IsZero (cokernel ŝ) :=
     isZero_of_isDerivedComplete_of_constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I hI _
@@ -803,3 +806,4 @@ end CompletedConstantSheaf
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

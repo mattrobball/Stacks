@@ -68,20 +68,22 @@ Taking the base to be `X` itself leaves flatness over the identity, which is fla
 * [Stacks Project, Tag 056I](https://stacks.math.columbia.edu/tag/056I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FlatOverIdentity
 
 /-- **Flatness over the identity is flatness.** Stacks Tag 08KT applied to `𝟙 X` says that every
 stalk of `F`, read as a module over the local ring of `X` through the stalk map of the identity,
 is flat; that stalk map is the identity, so the condition is flatness of `F` itself. -/
-theorem isFlatOver_id_iff_isFlat {X : Scheme.{u}} (F : X.Modules) :
+theorem isFlatOver_id_iff_isFlat {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     IsFlatOver (𝟙 X : X ⟶ X).toLRSHom.toShHom F ↔
       AlgebraicGeometry.SheafOfModules.IsFlat
         (C := TopologicalSpace.Opens X.toTopCat)
@@ -109,8 +111,8 @@ theorem isFlatOver_id_iff_isFlat {X : Scheme.{u}} (F : X.Modules) :
 structure sheaf of the source of a flat morphism is flat over the target (Stacks Tag 08KT), and
 along an affine morphism flatness over a base passes to the direct image (Stacks Tag 0FLM); over
 the base `X` itself, flatness over the identity is flatness. -/
-theorem isFlat_pushforwardStructureSheaf {Z X : Scheme.{u}} (i : Z ⟶ X) [IsAffineHom i]
-    [Flat i] :
+theorem isFlat_pushforwardStructureSheaf {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsAffineHom i]
+    [AlgebraicGeometry.Flat i] :
     AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf)
@@ -122,13 +124,14 @@ theorem isFlat_pushforwardStructureSheaf {Z X : Scheme.{u}} (i : Z ⟶ X) [IsAff
 end FlatOverIdentity
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 section Support
 
 /-- **The annihilator of the sections of a direct image of a structure sheaf.** A function of the
 base acts on a section of `f_* 𝒪_Y` by multiplication by its image, so it annihilates all of them
 exactly when that image vanishes. -/
-theorem annihilator_sections_pushforwardStructureSheaf {Y X : Scheme.{u}} (f : Y ⟶ X)
+theorem annihilator_sections_pushforwardStructureSheaf {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (U : X.Opens) :
     Module.annihilator Γ(X, U) Γ(Stacks.Morphisms.pushforwardStructureSheaf f, U) =
       RingHom.ker (f.app U).hom := by
@@ -146,12 +149,12 @@ of that subscheme.** Over an affine open the sections of `i_* 𝒪_Z` are a quot
 functions on that open by the ideal of the subscheme, so the support of the module of sections is
 the vanishing locus of that ideal. -/
 @[ega "IV 19.1.7" "closed support of O_X/J"]
-theorem supp_pushforwardStructureSheaf_subschemeι {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem supp_pushforwardStructureSheaf_subschemeι {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     SheafOfModules.supp (Stacks.Morphisms.pushforwardStructureSheaf I.subschemeι)
       = (I.support : Set X) := by
   ext x
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by trivial)
   let U : X.affineOpens := ⟨W, hW⟩
   let F := Stacks.Morphisms.pushforwardStructureSheaf I.subschemeι
   have hxU : x ∈ U.val := hxW
@@ -173,8 +176,8 @@ theorem supp_pushforwardStructureSheaf_subschemeι {X : Scheme.{u}} (I : X.Ideal
 
 /-- **The direct image of the structure sheaf of a closed subscheme is of finite type.** The
 canonical map `𝒪_X ⟶ i_* 𝒪_Z` is an epimorphism and `𝒪_X` is of finite type over itself. -/
-theorem isFiniteType_pushforwardStructureSheaf_of_isClosedImmersion {Z X : Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] :
+theorem isFiniteType_pushforwardStructureSheaf_of_isClosedImmersion {Z X : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     _root_.SheafOfModules.IsFiniteType.{u, u, u}
       (Stacks.Morphisms.pushforwardStructureSheaf i) := by
   have := epi_unitToPushforwardObjUnit i
@@ -190,7 +193,7 @@ section Equivalence
 quasi-coherent `𝒪_X`-module of finite type which is flat is finite locally free; every closed
 subset of `X` stable under generalization is open. -/
 @[stacks 053N]
-theorem forall_isFiniteLocallyFree_iff_forall_isOpen (X : Scheme.{u}) :
+theorem forall_isFiniteLocallyFree_iff_forall_isOpen (X : AlgebraicGeometry.Scheme.{u}) :
     (∀ F : X.Modules, _root_.SheafOfModules.IsFiniteType.{u, u, u} F → F.IsQuasicoherent →
         AlgebraicGeometry.SheafOfModules.IsFlat
             (C := TopologicalSpace.Opens X.toTopCat)
@@ -203,7 +206,7 @@ theorem forall_isFiniteLocallyFree_iff_forall_isOpen (X : Scheme.{u}) :
       (support_bijOn_flat_closedImmersions X).surjOn
         (show (⟨Z, hZc⟩ : Closeds X) ∈ {C : Closeds X | StableUnderGeneralization (C : Set X)}
           from hZg)
-    have hflat : Flat I.subschemeι := hIflat
+    have hflat : AlgebraicGeometry.Flat I.subschemeι := hIflat
     have hopen := isOpen_supp_of_isFiniteLocallyFree _
       (hyp (Stacks.Morphisms.pushforwardStructureSheaf I.subschemeι)
         (isFiniteType_pushforwardStructureSheaf_of_isClosedImmersion I.subschemeι)
@@ -227,3 +230,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

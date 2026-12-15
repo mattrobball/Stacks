@@ -139,7 +139,7 @@ public theorem neighbourhoodQuotientSections_π (n : ℕ) {V : X.Opens}
     (hV : (nthInfinitesimalNeighbourhoodι i n) ⁻¹ᵁ V = ⊤) (t : Γ(F, V)) :
     neighbourhoodQuotientSections i J hi F n hV
         ((cokernel.π (C := X.Modules) (idealPowerMultiple J (n + 1) F).ι).app V t) =
-      pullbackSectionsAt (nthInfinitesimalNeighbourhoodι i n) F hV t := by
+      AlgebraicGeometry.pullbackSectionsAt (nthInfinitesimalNeighbourhoodι i n) F hV t := by
   refine (neighbourhoodQuotientSections_apply i J hi F n hV _).trans ?_
   refine Eq.trans ?_ (ConcreteCategory.comp_apply _ _ _).symm
   exact congrArg
@@ -184,7 +184,7 @@ public theorem neighbourhoodQuotientSectionsTop_transition {n m : ℕ} (h : n �
     (hτ : cokernel.π (C := X.Modules) (idealPowerMultiple J (m + 1) F).ι ≫ τ =
       cokernel.π (C := X.Modules) (idealPowerMultiple J (n + 1) F).ι)
     (y : Γ(idealPowerQuotient J (m + 1) F, (⊤ : X.Opens))) :
-    pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h)
+    AlgebraicGeometry.pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h)
         (neighbourhoodQuotientSectionsTop i J hi F m y) =
       neighbourhoodQuotientSectionsTop i J hi F n
         (Scheme.Modules.Hom.app τ (⊤ : X.Opens) y) := by

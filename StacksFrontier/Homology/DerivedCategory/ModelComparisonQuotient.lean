@@ -22,9 +22,10 @@ carries `Q_std` to `Q_ls` on the nose.
   the same, composed with the identification at one of the two models.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u v w
 
@@ -139,3 +140,4 @@ theorem shrinkComparisonQhIso_hom_app_quotient_comp (K : CochainComplex C ℤ) :
 end StacksDraft.DerivedModel
 
 end
+end Stacks

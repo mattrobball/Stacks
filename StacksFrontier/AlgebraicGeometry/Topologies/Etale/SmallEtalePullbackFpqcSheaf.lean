@@ -69,14 +69,16 @@ site of the base and a section of `F` over `V`, through which `T` factors.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme which is the whole space is retracted by its own inclusion. -/
-private theorem exists_section_ι_of_eq_top {Z : Scheme.{u}} (V : Z.Opens) (hV : V = ⊤) :
+private theorem exists_section_ι_of_eq_top {Z : AlgebraicGeometry.Scheme.{u}} (V : Z.Opens) (hV : V = ⊤) :
     ∃ q : Z ⟶ V.toScheme, q ≫ V.ι = 𝟙 Z := by
   subst hV
   exact ⟨Z.topIso.inv, Z.toIso_inv_ι⟩
@@ -145,7 +147,7 @@ private noncomputable def sectionAsHom (B : BigEtaleSite.{u}) (S : B.Scheme)
       ((smallEtaleBaseChange B X.hom).sheafPullback (Type (u + 1))
         (SmallEtale.topology B S.obj S.property)
         (SmallEtale.topology B X.left.obj X.left.property)).obj F :=
-  Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property) _
+  CategoryTheory.Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property) _
     ((etaleInverseImageSectionsIso B S X).hom.app F t)
 
 /-- Reading a section through the sections formula loses no information. -/
@@ -157,7 +159,7 @@ private theorem sectionAsHom_injective (B : BigEtaleSite.{u}) (S : B.Scheme)
     ((etaleInverseImageSectionsIso B S X).app F).isIso_hom
   intro a b hab
   exact (mono_iff_injective ((etaleInverseImageSectionsIso B S X).hom.app F)).mp inferInstance
-    ((Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property)
+    ((CategoryTheory.Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property)
       (((smallEtaleBaseChange B X.hom).sheafPullback (Type (u + 1))
         (SmallEtale.topology B S.obj S.property)
         (SmallEtale.topology B X.left.obj X.left.property)).obj F)).injective hab)
@@ -173,7 +175,7 @@ of the covering factors, and an fpqc covering is jointly surjective. -/
 public theorem bigEtaleToSmallEtale_inverseImage_isSeparatedFor_fpqc (B : BigEtaleSite.{u})
     (S : B.Scheme) (F : Sheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1)))
     {X : BigEtaleOver B S.obj S.property} (R : Presieve X)
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X) :
     Presieve.IsSeparatedFor
       ((bigEtaleToSmallEtaleMorphism B S.obj S.property).inverseImage.obj F).obj R := by
   obtain ⟨ι, Z, p, rfl⟩ := R.exists_eq_ofArrows
@@ -208,7 +210,7 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSeparatedFor_fpqc (B : BigEta
           (SmallEtale.topology B X.left.obj X.left.property)
           (SmallEtale.topology B (Z i).left.obj (Z i).left.property)).map
         (sectionAsHom B S F X t₂) := fun i =>
-    sheafPullback_map_eq_of_sheafPullbackSectionsRestriction_eq
+    CategoryTheory.sheafPullback_map_eq_of_sheafPullbackSectionsRestriction_eq
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B X.left.obj X.left.property)
       (SmallEtale.topology B (Z i).left.obj (Z i).left.property)
@@ -231,17 +233,17 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSeparatedFor_fpqc (B : BigEta
         (SmallEtale.topology B X.left.obj X.left.property)
         (SmallEtale.topology B (Z i).left.obj (Z i).left.property)) (habs i)))
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf on the big étale category over `S` is a sheaf for the fpqc topology as soon as
 it satisfies the sheaf condition for every fpqc covering presieve. -/
 public theorem bigEtaleOver_isSheaf_fpqc_of_isSheafFor
     {P : (BigEtaleOver B S hS)ᵒᵖ ⥤ Type w}
     (h : ∀ ⦃X : BigEtaleOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
       Presieve.IsSheafFor P R) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck) P := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck) P := by
   have : PreservesLimitsOfShape WalkingCospan (BigEtaleOver.toScheme B S hS) := by
     infer_instance
   rw [isSheaf_iff_isSheaf_of_type,
@@ -261,12 +263,12 @@ and a section of `F` over it representing a given local section. -/
 public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_exists_isAmalgamation
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1)))
     (h : ∀ ⦃X : BigEtaleOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
       ∀ x : Presieve.FamilyOfElements
         ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj R,
         x.Compatible → ∃ t, x.IsAmalgamation t) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
       ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj := by
   refine bigEtaleOver_isSheaf_fpqc_of_isSheafFor B S hS ?_
   intro X R hR
@@ -274,3 +276,4 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_exists_isAmalga
     (h R hR)
 
 end AlgebraicGeometry
+end Stacks

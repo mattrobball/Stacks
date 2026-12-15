@@ -47,17 +47,19 @@ transparency level and a rewrite across that boundary does not fire.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Tensoring a morphism `f : A ⟶ B` of `𝒪_X`-modules on the right by `G`, as a morphism
 `A ⊗_{𝒪_X} G ⟶ B ⊗_{𝒪_X} G`. -/
@@ -71,7 +73,7 @@ image of the pure tensor of the image of the first factor. -/
 theorem stalkLinearMap_tensorRightMap_tensorSheafGerm {A B : X.Modules} (f : A ⟶ B)
     (G : X.Modules) (x : X) (U : X.Opens) (hx : x ∈ U)
     (m : A.val.obj (op U)) (n : G.val.obj (op U)) :
-    stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x
+    Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x
         (PresheafOfModules.tensorSheafGerm X.sheaf A G x U hx m n) =
       PresheafOfModules.tensorSheafGerm X.sheaf B G x U hx (f.val.app (op U) m) n :=
   (stalkLinearMap_germ (Scheme.Modules.tensorObj A G) (Scheme.Modules.tensorObj B G)
@@ -89,8 +91,8 @@ theorem stalkLinearMap_tensorRightMap_tensorSheafGerm {A B : X.Modules} (f : A �
 product of the stalk map of `f` with `G_x`. -/
 theorem tensorStalkEquiv_tensorRightMap {A B : X.Modules} (f : A ⟶ B) (G : X.Modules) (x : X)
     (z : (Scheme.Modules.tensorObj A G).presheaf.stalk x) :
-    tensorStalkEquiv B G x (stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x z) =
-      LinearMap.rTensor (G.presheaf.stalk x) (stalkLinearMap A B f x)
+    tensorStalkEquiv B G x (Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x z) =
+      LinearMap.rTensor (G.presheaf.stalk x) (Root.AlgebraicGeometry.stalkLinearMap A B f x)
         (tensorStalkEquiv A G x z) := by
   obtain ⟨w, rfl⟩ : ∃ w, (tensorStalkEquiv A G x).symm w = z :=
     ⟨tensorStalkEquiv A G x z, (tensorStalkEquiv A G x).symm_apply_apply z⟩
@@ -122,9 +124,9 @@ theorem tensorStalkEquiv_tensorRightMap {A B : X.Modules} (f : A ⟶ B) (G : X.M
 comparison of the stalk of a tensor product with the tensor product of the stalks. -/
 private theorem stalkLinearMap_tensorRightMap_eq_comp {A B : X.Modules} (f : A ⟶ B)
     (G : X.Modules) (x : X) :
-    ⇑(stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) =
+    ⇑(Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) =
       (tensorStalkEquiv B G x).symm ∘
-        LinearMap.rTensor (G.presheaf.stalk x) (stalkLinearMap A B f x) ∘
+        LinearMap.rTensor (G.presheaf.stalk x) (Root.AlgebraicGeometry.stalkLinearMap A B f x) ∘
           tensorStalkEquiv A G x :=
   funext fun z => (tensorStalkEquiv B G x).injective
     (by rw [tensorStalkEquiv_tensorRightMap, Function.comp_apply, Function.comp_apply,
@@ -132,30 +134,31 @@ private theorem stalkLinearMap_tensorRightMap_eq_comp {A B : X.Modules} (f : A �
 
 /-- A surjective stalk map stays surjective after tensoring on the right. -/
 theorem surjective_stalkLinearMap_tensorRightMap {A B : X.Modules} (f : A ⟶ B) (G : X.Modules)
-    (x : X) (hf : Function.Surjective (stalkLinearMap A B f x)) :
-    Function.Surjective (stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) := by
+    (x : X) (hf : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A B f x)) :
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) := by
   rw [stalkLinearMap_tensorRightMap_eq_comp]
   exact (tensorStalkEquiv B G x).symm.surjective.comp
     ((LinearMap.rTensor_surjective _ hf).comp (tensorStalkEquiv A G x).surjective)
 
 /-- A stalk map that vanishes stays zero after tensoring on the right. -/
 theorem stalkLinearMap_tensorRightMap_eq_zero {A B : X.Modules} (f : A ⟶ B) (G : X.Modules)
-    (x : X) (hf : stalkLinearMap A B f x = 0) :
-    stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x = 0 := by
+    (x : X) (hf : Root.AlgebraicGeometry.stalkLinearMap A B f x = 0) :
+    Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x = 0 := by
   refine LinearMap.ext fun z => ?_
   rw [stalkLinearMap_tensorRightMap_eq_comp, hf]
   simp
 
 /-- A bijective stalk map stays injective after tensoring on the right. -/
 theorem injective_stalkLinearMap_tensorRightMap {A B : X.Modules} (f : A ⟶ B) (G : X.Modules)
-    (x : X) (hf : Function.Bijective (stalkLinearMap A B f x)) :
-    Function.Injective (stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) := by
+    (x : X) (hf : Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap A B f x)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (Scheme.Modules.tensorRightMap f G) x) := by
   rw [stalkLinearMap_tensorRightMap_eq_comp]
   exact (tensorStalkEquiv B G x).symm.injective.comp
     ((LinearEquiv.rTensor (G.presheaf.stalk x)
-      (LinearEquiv.ofBijective (stalkLinearMap A B f x) hf)).injective.comp
+      (LinearEquiv.ofBijective (Root.AlgebraicGeometry.stalkLinearMap A B f x) hf)).injective.comp
         (tensorStalkEquiv A G x).injective)
 
 end AlgebraicGeometry
 
 end
+end Stacks

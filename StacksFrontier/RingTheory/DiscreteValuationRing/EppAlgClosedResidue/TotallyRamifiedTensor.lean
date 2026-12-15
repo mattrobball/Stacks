@@ -28,6 +28,7 @@ public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidu
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.PurelyInseparableCase
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.IteratedPackages
 
+namespace Stacks
 open Stacks.DegreePExtensionLevel
 open Stacks.DiscreteValuationRing.EppLevelInduction
 
@@ -45,8 +46,9 @@ see there for the overview and references.
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uK₁
 
@@ -739,3 +741,5 @@ theorem exists_finite_extension_isWeakSolution_of_totallyRamified_tensorProduct_
     A B C K L M K₁ p hweak htot hL₁ hM₁ hfinite (fun hw _ => hnext hw)
 
 end IsDiscreteValuationRing
+end
+end Stacks

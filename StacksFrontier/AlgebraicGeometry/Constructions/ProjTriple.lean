@@ -90,7 +90,7 @@ section ring, which the library does not yet carry.
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.Veronese
 open scoped DirectSum

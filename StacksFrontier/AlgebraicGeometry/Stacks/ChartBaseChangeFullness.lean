@@ -21,15 +21,17 @@ target is `w₁` because both have the same images in `U` and in `M'`.
 * `AlgebraicGeometry.Stack.ChartBaseChange.exists_preimage_of_relation`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -65,8 +67,8 @@ variable {M M' : BigFppfOver B S hS} (gM : M' ⟶ M)
 /-- **`h` is full on vertical morphisms between objects of the chart with one image in `M'`.** -/
 theorem exists_preimage_of_relation (fU : W ⟶ U)
     (hfU : yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK))
     (q : U ⟶ M) (q' : W ⟶ M')
     (hq' : BasedFunctor.comp (chart' h x eK).hom f'.hom =
       BasedFunctor.comp (sliceElementsComparison B S hS W)
@@ -74,46 +76,46 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
     (hH2 : IsPullback (yoneda.map fU) (yoneda.map q') (yoneda.map q) (yoneda.map gM))
     {V V' : BigFppfOver B S hS}
     (eR : StacksRepresentableCFG.EquivalenceOver (rel x).val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-      (presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
     (s t : V ⟶ U) (s' t' : V' ⟶ W) (fV : V' ⟶ V)
     (hs : yoneda.map s = SelfIntersection.relationSourceMap
       (U := schemeSpace U)
       (R := schemeSpace V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (ht : yoneda.map t = SelfIntersection.relationTargetMap
       (U := schemeSpace U)
       (R := schemeSpace V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (hs' : yoneda.map s' = SelfIntersection.relationSourceMap
       (U := schemeSpace W)
       (R := schemeSpace V')
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) eR')
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR')
     (ht' : yoneda.map t' = SelfIntersection.relationTargetMap
       (U := schemeSpace W)
       (R := schemeSpace V')
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) eR')
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR')
     (hfV : yoneda.map fV = representingMap B S hS _ _ (yoneda.obj V') (yoneda.obj V) eR' eR
       (relationMap h x eK))
     (hsq : IsPullback (yoneda.map fV) (yoneda.map s') (yoneda.map s) (yoneda.map fU))
     (htq : IsPullback (yoneda.map fV) (yoneda.map t') (yoneda.map t) (yoneda.map fU))
     (T : BigFppfOver B S hS) (w₁ w₂ : T ⟶ W) (hw : w₁ ≫ q' = w₂ ≫ q')
-    (α : (CatFiberedInGroupoids.homFunctor h.hom).obj
-        ((CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₁)) ⟶
-      (CatFiberedInGroupoids.homFunctor h.hom).obj
-        ((CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₂)))
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₁)) ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).obj
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₂)))
     (hα : 𝒳.val.val.p.IsHomLift (𝟙 T) α) :
-    ∃ ψ : (CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₁) ⟶
-        (CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₂),
-      𝒳'.val.val.p.IsHomLift (𝟙 T) ψ ∧ (CatFiberedInGroupoids.homFunctor h.hom).map ψ = α := by
-  have hset : (schemeStack.{u, w} B S hS U).val.val.p.IsFiberedInSetoids :=
+    ∃ ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₁) ⟶
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (chart' h x eK)).obj (Over.mk w₂),
+      𝒳'.val.val.p.IsHomLift (𝟙 T) ψ ∧ (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).map ψ = α := by
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS U).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
   let K := eK.hom.functor
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   obtain ⟨αi, hαi⟩ := exists_iso_of_isHomLift_id _ 𝒳.val.isFiberedInGroupoids α hα
   have hb : ∀ w : T ⟶ W, (K.obj (Over.mk w)).base = T := fun w => comparison_base h x eK (Over.mk w)
   have hy := fun w : T ⟶ W => (K.obj (Over.mk w)).hy.trans (hb w)
@@ -132,20 +134,20 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
         have h₃ : 𝒳.val.val.p.IsHomLift (𝟙 T) (K.obj (Over.mk w₂)).iso.hom :=
           isHomLift_id_transport _ (hb w₂) _ (K.obj (Over.mk w₂)).vertical
         exact isHomLift_comp₃ _ _ _ _ h₁ (hαi ▸ hα) h₃ }
-  let ρ : T ⟶ V := PresheafOfCategories.sectionOfObj eR r rfl
+  let ρ : T ⟶ V := CategoryTheory.PresheafOfCategories.sectionOfObj eR r rfl
   have hsecW : ∀ a : T ⟶ W,
-      PresheafOfCategories.sectionOfObj eW (Over.mk a) rfl = a := by
+      CategoryTheory.PresheafOfCategories.sectionOfObj eW (Over.mk a) rfl = a := by
     intro a
     rw [sectionOfObj_sliceElementsEquivalenceOver']
     simp
   -- the images of a point of `W` and of `ρ` in `U`
-  have hfUw : ∀ w : T ⟶ W, PresheafOfCategories.sectionOfObj eU (K.obj (Over.mk w)).y
+  have hfUw : ∀ w : T ⟶ W, CategoryTheory.PresheafOfCategories.sectionOfObj eU (K.obj (Over.mk w)).y
       (hy w) =
         (yoneda.map fU).app (op T) w := by
     intro w
     refine (representingMap_app_sectionOfObj eW eU (chartMap h x eK) (Over.mk w) rfl).symm.trans ?_
     rw [← hfU]
-    change (yoneda.map fU).app (op T) (PresheafOfCategories.sectionOfObj eW (Over.mk w) rfl) = _
+    change (yoneda.map fU).app (op T) (CategoryTheory.PresheafOfCategories.sectionOfObj eW (Over.mk w) rfl) = _
     rw [hsecW]
   have hsρ : (yoneda.map s).app (op T) ρ = (yoneda.map fU).app (op T) w₂ :=
     (congrArg (fun m => m.app (op T) ρ) hs).trans ((SelfIntersection.relationSourceMap_sectionOfObj
@@ -159,9 +161,9 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
   obtain ⟨ρ', hρ'₁, hρ'₂⟩ := Types.exists_of_isPullback
     (hsq.map ((evaluation (BigFppfOver B S hS)ᵒᵖ (Type u)).obj (op T))) ρ w₂ hsρ
   -- `ρ'` as an arrow of `R'`
-  obtain ⟨r', hr', hr'ρ⟩ := PresheafOfCategories.exists_sectionOfObj eR' (W := T) ρ'
+  obtain ⟨r', hr', hr'ρ⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR' (W := T) ρ'
   -- the source and the target of `ρ'`, read on `r'`
-  have hs'ρ₀ : (yoneda.map s').app (op T) ρ' = PresheafOfCategories.sectionOfObj eW r'.y
+  have hs'ρ₀ : (yoneda.map s').app (op T) ρ' = CategoryTheory.PresheafOfCategories.sectionOfObj eW r'.y
       (SelfIntersection.relation_obj_y hr') := by
     have e₁ := congrArg (fun m => m.app (op T) ρ') hs'
     have e₂ := congrArg (fun z => (SelfIntersection.relationSourceMap
@@ -171,7 +173,7 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
       (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
       (R := ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩) eW eR' r' hr'
     exact e₁.trans (e₂.trans e₃)
-  have ht'ρ₀ : (yoneda.map t').app (op T) ρ' = PresheafOfCategories.sectionOfObj eW r'.x
+  have ht'ρ₀ : (yoneda.map t').app (op T) ρ' = CategoryTheory.PresheafOfCategories.sectionOfObj eW r'.x
       (SelfIntersection.relation_obj_x hr') := by
     have e₁ := congrArg (fun m => m.app (op T) ρ') ht'
     have e₂ := congrArg (fun z => (SelfIntersection.relationTargetMap
@@ -186,7 +188,7 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
     ((congrArg (fun z => (representingMap B S hS _ _ (yoneda.obj V') (yoneda.obj V) eR' eR
       (relationMap h x eK)).app (op T) z) hr'ρ).trans
       ((congrArg (fun m => m.app (op T) ρ') hfV).symm.trans hρ'₁))
-  let θ := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eR _ (rfl : (rel x).val.p.obj r = T)
+  let θ := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eR _ (rfl : (rel x).val.p.obj r = T)
     hfVr
   have hθ : (rel x).val.p.IsHomLift (𝟙 T) θ.hom.val := θ.hom.property
   have hθa := isHomLift_a θ.hom.val (𝟙 T) (hφ := hθ)
@@ -227,14 +229,14 @@ theorem exists_preimage_of_relation (fU : W ⟶ U)
     (hH2.map ((evaluation (BigFppfOver B S hS)ᵒᵖ (Type u)).obj (op T))) hU₁ hM₁
   subst hw₁ hw₂
   -- the two components of `θ` are identities, so `h ψ₀` is `α`
-  have hθa' := Functor.hom_unique_of_isFiberedInSetoids
+  have hθa' := CategoryTheory.Functor.hom_unique_of_isFiberedInSetoids
     (q := (schemeStack.{u, w} B S hS U).val.val.p) (𝟙 T) _ _ hθa
     (isHomLift_id_of_obj_eq _ (hy a₁h))
-  have hθb' := Functor.hom_unique_of_isFiberedInSetoids
+  have hθb' := CategoryTheory.Functor.hom_unique_of_isFiberedInSetoids
     (q := (schemeStack.{u, w} B S hS U).val.val.p) (𝟙 T) _ _ hθb
     (isHomLift_id_of_obj_eq _ (hy a₂h))
   exact ⟨ψ₀.hom, hψ₀, (algebra₁₀ _ θ.hom.val.a θ.hom.val.b hθa' hθb' (K.obj (Over.mk a₁h)).iso
-    (K.obj (Over.mk a₂h)).iso αi.hom ((CatFiberedInGroupoids.homFunctor h.hom).map ψ₀.hom)
+    (K.obj (Over.mk a₂h)).iso αi.hom ((CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom).map ψ₀.hom)
     hθw).symm.trans hαi⟩
 
 end ChartBaseChange
@@ -242,3 +244,4 @@ end ChartBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

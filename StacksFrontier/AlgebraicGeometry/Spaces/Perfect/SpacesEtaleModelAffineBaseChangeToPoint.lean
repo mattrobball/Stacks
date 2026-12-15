@@ -39,15 +39,17 @@ the models with the direct images on the small étale sites under the equivalenc
   the identification of the direct images along `g` and the invertibility of the base change map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X₀ : AlgebraicSpaces B S hS} {T T₀ : BigFppfOver B S hS}
 
 /-- **`g_*(𝒪_X ⊗_R M) ≅ 𝒪_{X₀} ⊗_{R₀} M` on the spaces-étale models**, naturally in the
@@ -57,14 +59,14 @@ the one on the small étale sites, and the invertibility `hbc` of the base chang
 `f₀^*j_*F ⟶ g_*f^*F` at quasi-coherent `F`. -/
 def pushforwardPullbackToBaseRingIsoOfComparison
     (f : X ⟶ schemeSpace T) (f₀ : X₀ ⟶ schemeSpace T₀) (g : X ⟶ X₀) (j : T ⟶ T₀)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (w : f ≫ schemeSpaceMap j = g ≫ f₀)
     (eP : (spacesEtaleModelHom B S hS g).pushforwardTopos ⋙
         (spacesEtaleModelModulesEquiv B S hS X₀).functor ≅
       (spacesEtaleModelModulesEquiv B S hS X).functor ⋙ modulePushforward B S hS g)
     (hbc : ∀ F : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property,
-      F.IsQuasicoherentOnSite → IsIso ((moduleBaseChangeMap (schemeSpaceMap j) f₀ g f w).app F)) :
+      (SheafOfModules.IsQuasicoherentOnSite F) → IsIso ((moduleBaseChangeMap (schemeSpaceMap j) f₀ g f w).app F)) :
     ((baseRingPointModulesEquiv (R := baseRing B S hS T)).inverse ⋙
         (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f)).pullbackTopos) ⋙
         (spacesEtaleModelHom B S hS g).pushforwardTopos ≅
@@ -103,3 +105,4 @@ def pushforwardPullbackToBaseRingIsoOfComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

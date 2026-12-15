@@ -36,11 +36,13 @@ which is flat and unramified at `q` is étale at `q`, hence on some `D(s)`.
 * [Stacks Project, Tag 08WD](https://stacks.math.columbia.edu/tag/08WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {D C : Type u} [CommRing D] [CommRing C] [Algebra D C]
 
@@ -175,3 +177,4 @@ theorem exists_notMem_flat_localization_away_of_forall_flat_quotient_pow [IsNoet
 end Algebra
 
 end
+end Stacks

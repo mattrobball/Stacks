@@ -38,13 +38,15 @@ perfectness compares a module with `SheafOfModules.free I` for `I` in the univer
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section CoveringFamilies
 
@@ -304,3 +306,4 @@ end ChosenRepresentative
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -79,7 +79,7 @@ filtered colimit of a directed family of subrings whose union is the whole ring.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open EventualFibreDimension
+open _root_.Stacks.EventualFibreDimension
 
 universe u
 
@@ -167,9 +167,9 @@ lands on is `Stacks.AlmostBlowUp.isNoetherianRing_noetherianStage` and its conta
 `f₂` is `Stacks.AlmostBlowUp.mem_noetherianStage_left` and `…_right`. -/
 public theorem exists_noetherianStage_isFiniteLocallyFree_pullback_iso
     (E : (Spec (CommRingCat.of A)).Modules)
-    (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     ∃ (i : (Finset A)ᵒᵖ) (Eᵢ : ((noetherianStageSpecDiagram A f₁ f₂).obj i).Modules),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eᵢ ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eᵢ ∧
         Nonempty (E ≅
           (Scheme.Modules.pullback ((noetherianStageSpecCone A f₁ f₂).π.app i)).obj Eᵢ) :=
   Stacks.AlgebraicGeometry.ModuleLimits.exists_isFiniteLocallyFree_pullback_iso

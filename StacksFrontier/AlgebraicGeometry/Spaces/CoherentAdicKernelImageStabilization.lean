@@ -41,18 +41,20 @@ The system is indexed by `ℕᵒᵖ` and is zero-indexed: the term at `n` is the
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.mono_kernelImageAtIncl
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Sections of a kernel and of an image -/
@@ -79,7 +81,7 @@ affine charts are the range of the morphism on sections there. -/
 theorem range_val_app_image_ι {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (V : SmallEtale B S hS F)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     LinearMap.range ((Abelian.image.ι f).val.app (op V)).hom =
       LinearMap.range (f.val.app (op V)).hom := by
   refine le_antisymm ?_ ?_
@@ -112,8 +114,9 @@ theorem bijective_val_app_of_range_eq {P Q T : Modules.{u, u} B S hS F hF}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -140,7 +143,7 @@ theorem isCartesianOnAffineCharts_kernelImageAt (α : E ⟶ E') (m l : ℕ) (h :
 on sections, of the kernel of `α` on the sections at the higher level. -/
 theorem range_val_app_kernelImageAtIncl (α : E ⟶ E') (m l : ℕ) (h : m ≤ l)
     (V : SmallEtale B S hS F)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     LinearMap.range ((kernelImageAtIncl B S hS F hF 𝓘 α m l h).val.app (op V)).hom =
       Submodule.map ((E.obj.map (homOfLE h).op).val.app (op V)).hom
         (LinearMap.ker ((α.hom.app (op l)).val.app (op V)).hom) := by
@@ -164,7 +167,7 @@ theorem range_val_app_kernelImageAtIncl (α : E ⟶ E') (m l : ℕ) (h : m ≤ l
 `m` there is a constant `c` such that for every `l ≥ m + c` the kernel image in `E_m` computed
 from level `l` agrees with the one computed from level `m + c`, by an isomorphism commuting with
 their inclusions into `E_m`. -/
-theorem kernelImages_eventuallyConstant (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem kernelImages_eventuallyConstant (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (α : E ⟶ E') (m : ℕ) :
@@ -178,7 +181,7 @@ theorem kernelImages_eventuallyConstant (hZ : B.Contains (⊤_ Scheme.{u}))
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).1 hN.1
   let U : SmallEtale B S hS F :=
     ⟨CostructuredArrow.mk f₀, presheaf_etale_of_isEtale B S hS hU₀et⟩
-  have hUaff : IsAffine
+  have hUaff : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) := hU₀aff
   have hUsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U₀ f₀).1 hU₀surj
@@ -186,7 +189,7 @@ theorem kernelImages_eventuallyConstant (hZ : B.Contains (⊤_ Scheme.{u}))
   obtain ⟨ι, hιfin, V, fV, -, hVle, hVcov⟩ :=
     SmallEtale.exists_finite_affine_refinement B S hS F U hUaff Sv hSv
   choose A lift mc hA hfactor using fun i => hfac (fV i) (hVle _ (Sieve.ofArrows_mk V fV i))
-  have hAaff : ∀ i, IsAffine
+  have hAaff : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (A i)) :=
     fun i => (hA i).1
   have hAcov : Sieve.ofArrows A mc ∈ SmallEtale.topology B S hS F U := by
@@ -229,3 +232,4 @@ theorem kernelImages_eventuallyConstant (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

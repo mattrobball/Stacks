@@ -76,7 +76,7 @@ hypothesis `[GradedRing (veroneseGrading 𝒜 d)]`, following the convention of
 
 namespace Stacks.Veronese
 
-open DirectSum
+open _root_.DirectSum
 
 universe u v
 
@@ -166,8 +166,8 @@ variable {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClas
   (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℕ) [GradedRing (veroneseGrading 𝒜 d)] {a : A}
 
 /-- The homogeneous projection lands in its own degree. -/
-public theorem decompositionProj_mem (i : ℕ) (x : A) : decompositionProj 𝒜 i x ∈ 𝒜 i := by
-  rw [decompositionProj_apply]
+public theorem decompositionProj_mem (i : ℕ) (x : A) : DirectSum.decompositionProj 𝒜 i x ∈ 𝒜 i := by
+  rw [DirectSum.decompositionProj_apply]
   exact SetLike.coe_mem _
 
 omit [GradedRing 𝒜] [GradedRing (veroneseGrading 𝒜 d)] in
@@ -207,14 +207,14 @@ public theorem veroneseOfDegree_mem (ha : a ∈ 𝒜 d) :
 
 /-- The homogeneous projection onto degree `n * d`, as a map into the Veronese subring. -/
 public def veroneseProj (n : ℕ) : A →+ veroneseSubring 𝒜 d where
-  toFun x := ⟨decompositionProj 𝒜 (n * d) x, mem_veroneseSubring_of_mem 𝒜
+  toFun x := ⟨DirectSum.decompositionProj 𝒜 (n * d) x, mem_veroneseSubring_of_mem 𝒜
     (decompositionProj_mem 𝒜 (n * d) x)⟩
-  map_zero' := Subtype.ext (map_zero (decompositionProj 𝒜 (n * d)))
-  map_add' x y := Subtype.ext (map_add (decompositionProj 𝒜 (n * d)) x y)
+  map_zero' := Subtype.ext (map_zero (DirectSum.decompositionProj 𝒜 (n * d)))
+  map_add' x y := Subtype.ext (map_add (DirectSum.decompositionProj 𝒜 (n * d)) x y)
 
 omit [GradedRing (veroneseGrading 𝒜 d)] in
 private theorem coe_veroneseProj (n : ℕ) (x : A) :
-    ((veroneseProj 𝒜 d n x : veroneseSubring 𝒜 d) : A) = decompositionProj 𝒜 (n * d) x :=
+    ((veroneseProj 𝒜 d n x : veroneseSubring 𝒜 d) : A) = DirectSum.decompositionProj 𝒜 (n * d) x :=
   rfl
 
 omit [GradedRing (veroneseGrading 𝒜 d)] in
@@ -226,7 +226,7 @@ public theorem coe_veroneseProj_mem (n : ℕ) (x : A) :
 omit [GradedRing (veroneseGrading 𝒜 d)] in
 private theorem veroneseProj_of_mem {n : ℕ} {x : A} (hx : x ∈ 𝒜 (n * d)) :
     veroneseProj 𝒜 d n x = ⟨x, mem_veroneseSubring_of_mem 𝒜 hx⟩ :=
-  Subtype.ext (decompositionProj_of_mem_same 𝒜 hx)
+  Subtype.ext (DirectSum.decompositionProj_of_mem_same 𝒜 hx)
 
 /-- **The numerator family**: a numerator of degree `n * d` is read as the fraction over `aⁿ` on
 the Veronese side, where it is homogeneous of Veronese degree `n`. It is defined on all of `S`

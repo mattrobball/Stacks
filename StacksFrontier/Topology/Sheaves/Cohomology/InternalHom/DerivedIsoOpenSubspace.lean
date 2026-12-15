@@ -87,7 +87,7 @@ cokernels, the module-level counterpart of `Stacks.Sites.quotientRingSheafIso`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

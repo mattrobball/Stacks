@@ -90,7 +90,7 @@ def IsStalkwiseDualExt (F : X.Modules) (K : DerivedCategory X.Modules) (δ : X �
 /-- For coherent `F`, the stalk of `F` is finite and the stalk of `E (i + δ x)` is
 `Ext^{-i}(F_x, ω)` for a normalized dualizing complex `ω`. -/
 private theorem finite_and_exists_equiv_moduleExtInto (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules} {δ : X → ℤ}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules} {δ : X → ℤ}
     {E : ℤ → X.Modules} (hE : IsStalkwiseDualExt F K δ E) (x : X) :
     Module.Finite ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x) ∧
       ∃ ω : DerivedCategory (ModuleCat.{u} ↑(X.presheaf.stalk x)),
@@ -109,7 +109,7 @@ scheme and a dualizing complex `K` with dimension function `δ`, a nonzero stalk
 `𝓔ⁱ` at `x` forces `δ(x) ≤ i ≤ δ(x) + dim Supp(F_x)`; in particular that dimension is finite. -/
 @[stacks 0ECM
   "clause (1): E^i_x ≠ 0 → δ(x) ≤ i ≤ δ(x) + dim Supp(F_x), given IsStalkwiseDualExt"]
-theorem extSheaf_stalk_degree_range (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+theorem extSheaf_stalk_degree_range (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (K : DerivedCategory X.Modules) (δ : X → ℤ) (E : ℤ → X.Modules)
     (hE : IsStalkwiseDualExt F K δ E) (x : X) (i : ℤ)
     (hi : Nontrivial ↑((E i).presheaf.stalk x)) :
@@ -127,7 +127,7 @@ theorem extSheaf_stalk_degree_range (F : X.Modules) [_root_.SheafOfModules.IsCoh
 dimension at most `i`; for `i < 0` the bound is `⊥`, which says that the stalk vanishes. -/
 @[stacks 0ECM
   "clause (2): dim Supp(E^{i + δ(x)}_x) ≤ i, given IsStalkwiseDualExt"]
-theorem supportDim_extSheaf_stalk_le (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+theorem supportDim_extSheaf_stalk_le (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (K : DerivedCategory X.Modules) (δ : X → ℤ) (E : ℤ → X.Modules)
     (hE : IsStalkwiseDualExt F K δ E) (x : X) (i : ℤ) :
     Module.supportDim ↑(X.presheaf.stalk x) ↑((E (i + δ x)).presheaf.stalk x) ≤
@@ -143,7 +143,7 @@ the stalk of `𝓔^{i + δ(x)}` at `x` is nonzero.  If all of these stalks vanis
 @[stacks 0ECM
   "clause (3): depth(F_x) = least i ≥ 0 with E^{i + δ(x)}_x ≠ 0, given IsStalkwiseDualExt"]
 theorem depth_stalk_eq_iInf_nontrivial_extSheaf_stalk (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (K : DerivedCategory X.Modules) (δ : X → ℤ)
+    [Root.SheafOfModules.IsCoherent F] (K : DerivedCategory X.Modules) (δ : X → ℤ)
     (E : ℤ → X.Modules) (hE : IsStalkwiseDualExt F K δ E) (x : X) :
     Module.depth ↑(X.presheaf.stalk x) (IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x))
         ↑(F.presheaf.stalk x) =
@@ -164,7 +164,7 @@ depth of `F_x` is finite and `depth(F_x) + δ(x) ≤ i`. -/
 @[stacks 0ECM
   "clause (4): x ∈ Supp(⊕_{j ≤ i} E^j) ↔ depth(F_x) + δ(x) ≤ i, given IsStalkwiseDualExt"]
 theorem exists_nontrivial_extSheaf_stalk_iff_depth_add_le (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (K : DerivedCategory X.Modules) (δ : X → ℤ)
+    [Root.SheafOfModules.IsCoherent F] (K : DerivedCategory X.Modules) (δ : X → ℤ)
     (E : ℤ → X.Modules) (hE : IsStalkwiseDualExt F K δ E) (x : X) (i : ℤ) :
     (∃ j : ℤ, j ≤ i ∧ Nontrivial ↑((E j).presheaf.stalk x)) ↔
       ∃ n : ℕ, Module.depth ↑(X.presheaf.stalk x)

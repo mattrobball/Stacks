@@ -52,9 +52,10 @@ derives from the construction of the first map.
   "Finite order differential operators" (Tag 09CH).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v w w' w''
 
@@ -126,7 +127,7 @@ lemma hom_ext {N : Type*} [AddCommGroup N] [Module S N] {α β : PrincipalPartsO
 
 /-- The operator `m ↦ [m]` has order at most `1`: this is the third family of relations. -/
 lemma isDifferentialOperatorOfOrderLE_universalOperator :
-    (universalOperator R S M).IsDifferentialOperatorOfOrderLE S 1 := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (universalOperator R S M)) S 1) := by
   refine LinearMap.isDifferentialOperatorOfOrderLE_succ_iff.mpr fun g₁ =>
     LinearMap.isDifferentialOperatorOfOrderLE_zero_iff.mpr fun g₀ m => ?_
   have h := (Submodule.Quotient.mk_eq_zero _).mpr (single_smul_smul_mem (R := R) g₀ g₁ m)
@@ -139,7 +140,7 @@ lemma isDifferentialOperatorOfOrderLE_universalOperator :
 /-- The `S`-linear map `P¹_{S/R}(M) → N` attached to an operator `E : M → N` of order at most
 `1`, sending `[m]` to `E m`. -/
 noncomputable def lift {N : Type*} [AddCommGroup N] [Module R N] [Module S N]
-    [IsScalarTower R S N] (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) :
+    [IsScalarTower R S N] (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) :
     PrincipalPartsOne R S M →ₗ[S] N :=
   (relations R S M).liftQ (Finsupp.linearCombination S E) <| by
     refine Submodule.span_le.mpr ?_
@@ -156,7 +157,7 @@ noncomputable def lift {N : Type*} [AddCommGroup N] [Module R N] [Module S N]
       abel
 
 lemma lift_universalOperator {N : Type*} [AddCommGroup N] [Module R N] [Module S N]
-    [IsScalarTower R S N] (E : M →ₗ[R] N) (hE : E.IsDifferentialOperatorOfOrderLE S 1) (m : M) :
+    [IsScalarTower R S N] (E : M →ₗ[R] N) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) (m : M) :
     lift E hE (universalOperator R S M m) = E m := by
   simp [lift, universalOperator_apply]
 
@@ -165,7 +166,7 @@ lemma lift_universalOperator {N : Type*} [AddCommGroup N] [Module R N] [Module S
 `g₀g₁[m] - g₀[g₁m] - g₁[g₀m] + [g₁g₀m]`, with the operator `m ↦ [m]`, is a module of principal
 parts of order `1` of `M`. -/
 theorem isUniversalDifferentialOperatorOfOrderLE_universalOperator :
-    (universalOperator R S M).IsUniversalDifferentialOperatorOfOrderLE S 1 := by
+    (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := (universalOperator R S M)) S 1) := by
   refine ⟨isDifferentialOperatorOfOrderLE_universalOperator, fun N _ _ _ _ E hE => ?_⟩
   refine ⟨lift E hE, lift_universalOperator E hE, fun α hα => hom_ext fun m => ?_⟩
   rw [hα, lift_universalOperator]
@@ -297,3 +298,4 @@ theorem shortExact_symbol_proj :
 end PrincipalPartsOne
 
 end
+end Stacks

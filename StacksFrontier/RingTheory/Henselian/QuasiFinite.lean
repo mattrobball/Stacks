@@ -780,7 +780,7 @@ docstring.",
   ega "IV 18.5.9" "(ii) necessity",
   ega "IV 18.5.10" "R henselian local",
   sga "4 VIII 4.1" "partial"]
-public theorem HenselianLocalRing.henselianLocalRing_and_finite_of_finite_of_quasiFiniteAt
+public theorem _root_.Stacks.HenselianLocalRing.henselianLocalRing_and_finite_of_finite_of_quasiFiniteAt
     (R : Type u) [CommRing R] [HenselianLocalRing R] :
     (∀ (S : Type v) [CommRing S] [Algebra R S], Module.Finite R S →
         ∃ (ι : Type (max u v)) (_ : Finite ι) (A : ι → Type (max u v))

@@ -71,7 +71,7 @@ same hypothesis as a union of ranges by
 @[stacks 09NL]
 theorem isAffine_of_surjective_sigmaDesc_unconditional {ι : Type v} [Finite ι]
     {Z : ι → Scheme.{u}} (f : ∀ i, Z i ⟶ X) [∀ i, IsAffine (Z i)]
-    [∀ i, IsClosedImmersion (f i)] [hsurj : Surjective (Sigma.desc f)] : IsAffine X :=
+    [∀ i, IsClosedImmersion (f i)] [hsurj : Surjective (Limits.Sigma.desc f)] : IsAffine X :=
   have : Small.{u} ι := inferInstance
   isAffine_of_isClosedImmersion_iUnion_unconditional f ((surjective_sigmaDesc_iff f).mp hsurj)
 

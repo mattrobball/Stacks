@@ -21,15 +21,17 @@ with `Φ` and with `Φ'` agree
   `AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy.character_eq_of_eq`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] {y : GeometricPoint Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] {y : GeometricPoint Y}
   {x x' : GeometricPoint X}
 
 /-- **Homomorphisms to two base points induced by the same functor differ by a change of base
@@ -79,3 +81,4 @@ public theorem character_eq_of_eq {K : Type*} [AddCommGroup K] (T : TorsorCover 
 end AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy
 
 end
+end Stacks

@@ -59,7 +59,7 @@ Everything up to `subsingleton_zExt_one_dualizingSheafOverField` is at the local
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -185,8 +185,8 @@ theorem eq_zero_of_isZero_derivedCohomology (F : X.Modules) (hFq : F.IsQuasicohe
 `AlgebraicGeometry.cohomologyOverField` in degree zero. -/
 theorem subsingleton_zExt_one_dualizingSheafOverField
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (F : X.Modules) (hFq : F.IsQuasicoherent)
-    (hH : IsZero (cohomologyOverField k f F 0)) :
-    Subsingleton (Abelian.zExt F (dualizingSheafOverField f) 1) := by
+    (hH : IsZero (AlgebraicGeometry.cohomologyOverField k f F 0)) :
+    Subsingleton (CategoryTheory.Abelian.zExt F (dualizingSheafOverField f) 1) := by
   refine subsingleton_of_forall_eq 0 fun g => (cancel_mono (singleShiftOneIsoTruncLE f hdim).hom).mp
     ((eq_zero_of_comp_truncLEι_app_eq_zero DerivedCategory.TStructure.t (-1) 0 (by ring) _
       (eq_zero_of_isZero_derivedCohomology f F hFq
@@ -196,17 +196,17 @@ theorem subsingleton_zExt_one_dualizingSheafOverField
 /-- **`H⁰(X, ℱ) = 0` when `ℱ` has no global sections.** -/
 theorem isZero_cohomologyOverField_zero_of_subsingleton {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of k)) (F : X.Modules) (h : Subsingleton Γ(F, ⊤)) :
-    IsZero (cohomologyOverField k f F 0) :=
-  let : Subsingleton ((restrictScalarsOverBase k f).obj
+    IsZero (AlgebraicGeometry.cohomologyOverField k f F 0) :=
+  let : Subsingleton ((AlgebraicGeometry.restrictScalarsOverBase k f).obj
       ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)) := h
-  IsZero.of_iso (ModuleCat.isZero_of_subsingleton _) (cohomologyOverFieldZeroLinearIso k f F)
+  IsZero.of_iso (ModuleCat.isZero_of_subsingleton _) (AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f F)
 
 /-- **`Ext^1_{𝒪_X}(ℱ, ω_X) = 0` for a quasi-coherent `ℱ` with no global sections**, with the
 hypothesis read directly on the module `Γ(ℱ, X)` of global sections. -/
 theorem subsingleton_zExt_one_dualizingSheafOverField_of_subsingleton
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (F : X.Modules) (hFq : F.IsQuasicoherent)
     (h : Subsingleton Γ(F, ⊤)) :
-    Subsingleton (Abelian.zExt F (dualizingSheafOverField f) 1) :=
+    Subsingleton (CategoryTheory.Abelian.zExt F (dualizingSheafOverField f) 1) :=
   subsingleton_zExt_one_dualizingSheafOverField f hdim F hFq
     (isZero_cohomologyOverField_zero_of_subsingleton f F h)
 
@@ -221,19 +221,19 @@ search picks, the comparison with sheaf cohomology at `CategoryTheory.HasDerived
 -/
 theorem subsingleton_cohomologyOverField_of_subsingleton_zExt (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (F : X.Modules) (n : ℕ)
-    (h : Subsingleton (Abelian.zExt (C := X.Modules)
+    (h : Subsingleton (CategoryTheory.Abelian.zExt (C := X.Modules)
       (_root_.SheafOfModules.unit X.ringCatSheaf) F (n : ℤ))) :
-    Subsingleton (cohomologyOverField k f F n) := by
+    Subsingleton (AlgebraicGeometry.cohomologyOverField k f F n) := by
   let : HasExt X.Modules := CategoryTheory.HasExt.standard _
   have hE : Subsingleton (Abelian.Ext (C := X.Modules)
       (_root_.SheafOfModules.unit X.ringCatSheaf) F n) :=
     (Equiv.subsingleton_congr Abelian.Ext.homEquiv).mpr h
   let := HasDerivedCategory.standard X.Modules
-  have h' : Subsingleton (Abelian.zExt (C := X.Modules)
+  have h' : Subsingleton (CategoryTheory.Abelian.zExt (C := X.Modules)
       (_root_.SheafOfModules.unit X.ringCatSheaf) F (n : ℤ)) :=
     (Equiv.subsingleton_congr Abelian.Ext.homEquiv).mp hE
   exact (Equiv.subsingleton_congr
-    (derivedHomStructureSheafEquivCohomologyOverField k f F n).toEquiv).mp h'
+    (AlgebraicGeometry.derivedHomStructureSheafEquivCohomologyOverField k f F n).toEquiv).mp h'
 
 end Stacks.Duality
 

@@ -35,19 +35,21 @@ pieces; the exchange of a double coproduct; and coherence of the coproducts of a
 array of coherent modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.SupportedCoherentDevissage
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules TopologicalSpace Opposite
+open _root_.AlgebraicGeometry.Scheme.Modules _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.IdealPower (idealPowerMultiple idealPowerMultiple_le_iff)
 open Stacks.AlgebraicGeometry.CoherenceCriteria (coherent_tfae)
 open Stacks.AlgebraicGeometry.Tag087TCoherentImage (CoherentAnnihilatedModules AnnihilatedByKer)
-open scoped AlgebraicGeometry
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 section
 
@@ -56,11 +58,11 @@ section
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.Modules.Hom
 
-local instance {X : Scheme.{u}} (M : X.Modules) [M.IsCoherent] : M.IsQuasicoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] : M.IsQuasicoherent :=
   isQuasicoherent_of_isCoherent M
 
-local instance {X : Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    M.obj.IsCoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
+    (Root.SheafOfModules.IsCoherent M.obj) :=
   CoherentAbelian.isCoherent_of_stacksIsCoherent M.property
 
 private lemma shortExact_of_pullback {C : Type*} [Category.{v} C] [Abelian C]
@@ -85,7 +87,7 @@ private lemma shortExact_of_pullback {C : Type*} [Category.{v} C] [Abelian C]
     rw [Category.assoc, ← comm, ← Category.assoc, hk, zero_comp])
   exact ⟨sq.lift l k hl, sq.lift_snd _ _ _⟩
 
-noncomputable def submoduleIsoOfEq {X : Scheme.{u}} {M : X.Modules}
+noncomputable def submoduleIsoOfEq {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
     {P Q : M.Submodule} (h : P = Q) : P.toSheafOfModules ≅ Q.toSheafOfModules where
   hom := submoduleInclusion h.le
   inv := submoduleInclusion h.ge
@@ -140,7 +142,7 @@ noncomputable def gradedCokernelIso {C : Type*} [Category.{v} C] [Abelian C]
         _ = cokernel.π S.f ≫ (shortExactCokernelIso hS).hom ≫ v.τ₃ := by
           rw [← Category.assoc, shortExactCokernelIso_π])
 
-noncomputable def filteredRow {X : Scheme.{u}} (I : X.IdealSheafData)
+noncomputable def filteredRow {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (S : ShortComplex X.Modules) (_hS : S.ShortExact) (n : ℕ) : ShortComplex X.Modules :=
   ShortComplex.mk
     (comapProjection S.f (idealPowerMultiple I n S.X₂))
@@ -156,7 +158,7 @@ noncomputable def filteredRow {X : Scheme.{u}} (I : X.IdealSheafData)
         (congrArg (· ≫ S.g) (sheafSubmoduleMap_comp_ι S.f _ _ le_rfl)).trans <|
         (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) S.zero).trans comp_zero)
 
-lemma filteredRow_shortExact {X : Scheme.{u}} (I : X.IdealSheafData)
+lemma filteredRow_shortExact {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (S : ShortComplex X.Modules) [S.X₃.IsQuasicoherent] (hS : S.ShortExact) (n : ℕ) :
     (filteredRow I S hS n).ShortExact := by
   have : Epi S.g := hS.epi_g
@@ -166,7 +168,7 @@ lemma filteredRow_shortExact {X : Scheme.{u}} (I : X.IdealSheafData)
     (by exact mono_submodule_ι _) (by exact idealPowerMultipleFunctor_epi I n S.g)
     (idealPowerMultipleFunctor_map_comp_ι I n S.g)).choose_spec
 
-lemma submoduleMap_inclusion {X : Scheme.{u}} {M N : X.Modules}
+lemma submoduleMap_inclusion {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) {P P' : M.Submodule} {Q Q' : N.Submodule}
     (hP : P ≤ P') (hQ : Q ≤ Q')
     (h : P ≤ sheafSubmoduleComap f Q) (h' : P' ≤ sheafSubmoduleComap f Q') :
@@ -175,14 +177,14 @@ lemma submoduleMap_inclusion {X : Scheme.{u}} {M N : X.Modules}
   ext U s
   rfl
 
-lemma comapProjection_inclusion {X : Scheme.{u}} {M N : X.Modules}
+lemma comapProjection_inclusion {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) {P Q : N.Submodule} (h : P ≤ Q) :
     submoduleInclusion (show sheafSubmoduleComap f P ≤ sheafSubmoduleComap f Q from
       fun U _ hs => h U hs) ≫ comapProjection f Q =
         comapProjection f P ≫ submoduleInclusion h :=
   submoduleMap_inclusion f _ h le_rfl le_rfl
 
-noncomputable def filteredRowStep {X : Scheme.{u}} (I : X.IdealSheafData)
+noncomputable def filteredRowStep {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (n : ℕ) :
     filteredRow I S hS (n + 1) ⟶ filteredRow I S hS n where
   τ₁ := submoduleInclusion (M := S.X₁)
@@ -208,9 +210,9 @@ noncomputable def sigmaCokernelIso {C : Type*} [Category.{v} C] [Abelian C]
 noncomputable def sigmaExchange {C : Type*} [Category.{v} C]
     [HasColimitsOfShape (Discrete ℕ) C] (A : ℕ → ℕ → C) :
     (∐ fun n => ∐ fun m => A n m) ≅ ∐ fun m => ∐ fun n => A n m where
-  hom := Sigma.desc fun n => Sigma.desc fun m =>
+  hom := Limits.Sigma.desc fun n => Limits.Sigma.desc fun m =>
     Sigma.ι (fun n => A n m) n ≫ Sigma.ι (fun m => ∐ fun n => A n m) m
-  inv := Sigma.desc fun m => Sigma.desc fun n =>
+  inv := Limits.Sigma.desc fun m => Limits.Sigma.desc fun n =>
     Sigma.ι (fun m => A n m) m ≫ Sigma.ι (fun n => ∐ fun m => A n m) n
   hom_inv_id := by
     apply Sigma.hom_ext
@@ -225,19 +227,19 @@ noncomputable def sigmaExchange {C : Type*} [Category.{v} C]
     intro n
     simp
 
-abbrev LocallyFiniteArray {X : Scheme.{u}} (A : ℕ → ℕ → X.Modules) : Prop :=
+abbrev LocallyFiniteArray {X : AlgebraicGeometry.Scheme.{u}} (A : ℕ → ℕ → X.Modules) : Prop :=
   ∀ U : X.affineOpens, ∃ N : ℕ, ∀ n m, N ≤ n ∨ N ≤ m →
     IsZero ((restrictFunctor U.val.ι).obj (A n m))
 
-lemma coherent_array_row {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (A : ℕ → ℕ → X.Modules) (hc : ∀ n m, (A n m).IsCoherent)
-    (hz : LocallyFiniteArray A) (n : ℕ) : (∐ A n).IsCoherent := by
+lemma coherent_array_row {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (A : ℕ → ℕ → X.Modules) (hc : ∀ n m, (Root.SheafOfModules.IsCoherent (A n m)))
+    (hz : LocallyFiniteArray A) (n : ℕ) : (Root.SheafOfModules.IsCoherent (∐ A n)) := by
   apply coherent_natCoproduct_of_eventually_isZero_restrict _ (hc n)
   intro U
   obtain ⟨N, hN⟩ := hz U
   exact ⟨N, fun m hm => hN n m (Or.inr hm)⟩
 
-lemma array_row_locallyZero {X : Scheme.{u}} (A : ℕ → ℕ → X.Modules)
+lemma array_row_locallyZero {X : AlgebraicGeometry.Scheme.{u}} (A : ℕ → ℕ → X.Modules)
     (hz : LocallyFiniteArray A) :
     ∀ U : X.affineOpens, ∃ N : ℕ, ∀ n, N ≤ n →
       IsZero ((restrictFunctor U.val.ι).obj (∐ A n)) := by
@@ -247,9 +249,9 @@ lemma array_row_locallyZero {X : Scheme.{u}} (A : ℕ → ℕ → X.Modules)
   exact (isZero_coproduct _ (fun m => hN n m (Or.inl hn))).of_iso
     (PreservesCoproduct.iso (restrictFunctor U.val.ι) (A n))
 
-lemma coherent_array_coproduct {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (A : ℕ → ℕ → X.Modules) (hc : ∀ n m, (A n m).IsCoherent)
-    (hz : LocallyFiniteArray A) : (∐ fun n => ∐ A n).IsCoherent :=
+lemma coherent_array_coproduct {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (A : ℕ → ℕ → X.Modules) (hc : ∀ n m, (Root.SheafOfModules.IsCoherent (A n m)))
+    (hz : LocallyFiniteArray A) : (Root.SheafOfModules.IsCoherent (∐ fun n => ∐ A n)) :=
   coherent_natCoproduct_of_eventually_isZero_restrict _
     (coherent_array_row A hc hz) (array_row_locallyZero A hz)
 
@@ -258,3 +260,4 @@ end
 end AlgebraicGeometry.SupportedCoherentDevissage
 
 end
+end Stacks

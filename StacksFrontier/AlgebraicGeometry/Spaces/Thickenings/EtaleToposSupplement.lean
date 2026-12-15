@@ -24,15 +24,17 @@ Further declarations about the module above, kept in their own module so that th
 unchanged.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
@@ -58,7 +60,7 @@ of charts with the same base change do agree on it, by
 `AlgebraicGeometry.Space.smallBaseChange_map_snd`. -/
 theorem smallBaseChange_faithful_of_surjective
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom) :
     (smallBaseChange B S hS i hci.rep).Faithful where
   map_injective {V W} k₁ k₂ e := by
@@ -116,7 +118,7 @@ exhibits the base change of a morphism of charts as a fibre product.
 This is the condition `CategoryTheory.Functor.IsDenseSubsite.functorPushforward_mem_iff`. -/
 theorem functorPushforward_mem_smallEtaleTopology_iff_of_surjective
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom)
     (U : SmallEtale B S hS Z'.obj) (R : Sieve U) :
     R.functorPushforward (smallBaseChange B S hS i hci.rep) ∈
@@ -130,7 +132,7 @@ theorem functorPushforward_mem_smallEtaleTopology_iff_of_surjective
       (BigFppfOver.toScheme B S hS).map (p ≫ q) y =
         (BigFppfOver.toScheme B S hS).map q ((BigFppfOver.toScheme B S hS).map p y) := by
     intro A₁ A₂ A₃ p q y
-    rw [(BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_apply]
+    rw [(BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   constructor
   · intro h u
     obtain ⟨z, hz⟩ := (hsurj.property_snd U.obj.hom).surj u
@@ -158,7 +160,7 @@ theorem functorPushforward_mem_smallEtaleTopology_iff_of_surjective
   · intro h z
     obtain ⟨V, g, hgR, v, hvz⟩ := h ((BigFppfOver.toScheme B S hS).map
       (hci.rep.snd U.obj.hom) z)
-    obtain ⟨w, hw, -⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       (representablePullbackMap_isPullback_scheme B S hS i
         hci.rep g) z v hvz.symm
     exact ⟨(smallBaseChange B S hS i hci.rep).obj V,
@@ -179,7 +181,7 @@ and the covering condition is
 of the latter two use the surjectivity of `i`. -/
 theorem smallBaseChange_isDenseSubsite_of_surjective
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom) :
     (smallBaseChange B S hS i hci.rep).IsDenseSubsite
       (SmallEtale.topology B S hS Z'.obj) (SmallEtale.topology B S hS Z.obj) :=
@@ -195,3 +197,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

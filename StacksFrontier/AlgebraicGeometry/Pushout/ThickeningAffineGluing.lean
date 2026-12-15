@@ -89,13 +89,15 @@ properties on the two factors.  The preimage of an affine open of `Y'` in `X` is
 * [Stacks Project, Tag 0E25](https://stacks.math.columbia.edu/tag/0E25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The ring-theoretic input -/
 
@@ -168,13 +170,13 @@ The last two requirements are conclusions of [Stacks Project, Tag 07RT] for a th
 which is not available in this development; see the implementation notes. -/
 structure ThickeningAffinePushoutSituation where
   /-- The closed subscheme which is thickened. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The thickening of `X`. -/
-  X' : Scheme.{u}
+  X' : AlgebraicGeometry.Scheme.{u}
   /-- The target of the affine morphism out of `X`. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The pushout `Y ⨿_X X'`. -/
-  Y' : Scheme.{u}
+  Y' : AlgebraicGeometry.Scheme.{u}
   /-- The closed immersion `X ⟶ X'`, a thickening in [Stacks Project, Tag 07RT]. -/
   i : X ⟶ X'
   /-- The affine morphism `X ⟶ Y`. -/
@@ -184,13 +186,13 @@ structure ThickeningAffinePushoutSituation where
   /-- The canonical morphism `Y ⟶ Y'`. -/
   inY : Y ⟶ Y'
   /-- The morphism `i` is a closed immersion. -/
-  [isClosedImmersion_i : IsClosedImmersion i]
+  [isClosedImmersion_i : AlgebraicGeometry.IsClosedImmersion i]
   /-- The morphism `f` is affine. -/
-  [isAffineHom_f : IsAffineHom f]
+  [isAffineHom_f : AlgebraicGeometry.IsAffineHom f]
   /-- The morphism `X' ⟶ Y'` is affine, as in [Stacks Project, Tag 07RT]. -/
-  [isAffineHom_inX' : IsAffineHom inX']
+  [isAffineHom_inX' : AlgebraicGeometry.IsAffineHom inX']
   /-- The morphism `Y ⟶ Y'` is affine, as in [Stacks Project, Tag 07RT]. -/
-  [isAffineHom_inY : IsAffineHom inY]
+  [isAffineHom_inY : AlgebraicGeometry.IsAffineHom inY]
   /-- The square is cocartesian. -/
   isPushout : IsPushout i f inX' inY
   /-- The sections of `Y'` over an open form the fibre product of the sections of `Y` and of
@@ -209,8 +211,8 @@ namespace ThickeningAffinePushoutSituation
 
 /-- A pushout square along a closed immersion and an *integral* morphism, with the two other legs
 affine, is a situation: the sections hypothesis is then [Stacks Project, Tag 0E25]. -/
-def ofIsIntegralHom {X X' Y Y' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) (inX' : X' ⟶ Y')
-    (inY : Y ⟶ Y') [IsClosedImmersion i] [IsIntegralHom f] [IsAffineHom inX'] [IsAffineHom inY]
+def ofIsIntegralHom {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) (inX' : X' ⟶ Y')
+    (inY : Y ⟶ Y') [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.IsAffineHom inX'] [AlgebraicGeometry.IsAffineHom inY]
     (h : IsPushout i f inX' inY) : ThickeningAffinePushoutSituation.{u} where
   X := X
   X' := X'
@@ -238,7 +240,7 @@ private theorem sections_isPullback_appLE (U : S.Y'.Opens) :
       (S.f.appLE (S.inY ⁻¹ᵁ U) (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) le_rfl)
       (S.i.appLE (S.inX' ⁻¹ᵁ U) (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) (S.i_preimage_eq U).ge) := by
   rw [← app_comp_eqToHom_eq_appLE S.i (S.i_preimage_eq U) (S.i_preimage_eq U).ge]
-  simpa only [Scheme.Hom.app_eq_appLE] using S.sections_isPullback U
+  simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using S.sections_isPullback U
 
 /-- A triple `(V, U', φ)` over a situation, as in [Stacks Project, Tag 07RV]: a scheme `V` over
 `Y`, a scheme `U'` over `X'`, and an identification of `V ×_Y X` with `U' ×_{X'} X`.  The
@@ -294,12 +296,12 @@ private theorem leX' {U : S.Y'.Opens} {V : P.T.Y'.Opens} (e : V ≤ P.induced �
 
 /-- If `u ≫ w = x ≫ z`, the sections of `z` on `U` followed by those of `x` agree with the sections
 of `w` followed by those of `u`. -/
-private theorem app_comp_appLE_eq_appLE_comp_app {A B C D : Scheme.{u}} {u : A ⟶ B} {w : B ⟶ D}
+private theorem app_comp_appLE_eq_appLE_comp_app {A B C D : AlgebraicGeometry.Scheme.{u}} {u : A ⟶ B} {w : B ⟶ D}
     {x : A ⟶ C} {z : C ⟶ D} (h : u ≫ w = x ≫ z) (U : D.Opens) (V : B.Opens) (e : V ≤ w ⁻¹ᵁ U) :
     z.app U ≫ x.appLE (z ⁻¹ᵁ U) (u ⁻¹ᵁ V) (preimage_le_preimage_of_comm h e) =
       w.appLE U V e ≫ u.app V := by
-  rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE,
-    Scheme.Hom.appLE_comp_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE,
+    AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   exact appLE_eq_appLE_of_eq h.symm U (u ⁻¹ᵁ V) _ _
 
 /-- The local form of [Stacks Project, Tag 07RX]: over an affine open `U` of `Y'` and an affine
@@ -307,7 +309,7 @@ open `V` of `V'` above it, the map `V' ⟶ Y'` induces on sections the canonical
 patching attached to the maps induced by `V ⟶ Y` and `U' ⟶ X'`, so [Stacks Project, Tag 08KQ]
 detects all five properties on the latter two. -/
 private theorem appLE_induced_iff {U : S.Y'.Opens} {V : P.T.Y'.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ P.induced ⁻¹ᵁ U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ P.induced ⁻¹ᵁ U) :
     ((P.induced.appLE U V e).hom.FiniteType ↔
         (P.toY.appLE (S.inY ⁻¹ᵁ U) (P.T.inY ⁻¹ᵁ V) (P.leY e)).hom.FiniteType ∧
           (P.toX'.appLE (S.inX' ⁻¹ᵁ U) (P.T.inX' ⁻¹ᵁ V) (P.leX' e)).hom.FiniteType) ∧
@@ -328,22 +330,22 @@ private theorem appLE_induced_iff {U : S.Y'.Opens} {V : P.T.Y'.Opens}
       ((P.induced.appLE U V e).hom.Etale ↔
         (P.toY.appLE (S.inY ⁻¹ᵁ U) (P.T.inY ⁻¹ᵁ V) (P.leY e)).hom.Etale ∧
           (P.toX'.appLE (S.inX' ⁻¹ᵁ U) (P.T.inX' ⁻¹ᵁ V) (P.leX' e)).hom.Etale) := by
-  have hUY : IsAffineOpen (S.inY ⁻¹ᵁ U) := hU.preimage S.inY
-  have hUX' : IsAffineOpen (S.inX' ⁻¹ᵁ U) := hU.preimage S.inX'
-  have hUX : IsAffineOpen (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) := hUY.preimage S.f
+  have hUY : AlgebraicGeometry.IsAffineOpen (S.inY ⁻¹ᵁ U) := hU.preimage S.inY
+  have hUX' : AlgebraicGeometry.IsAffineOpen (S.inX' ⁻¹ᵁ U) := hU.preimage S.inX'
+  have hUX : AlgebraicGeometry.IsAffineOpen (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) := hUY.preimage S.f
   have hinfY : P.T.f ⁻¹ᵁ (P.T.inY ⁻¹ᵁ V) =
       P.T.f ⁻¹ᵁ (P.T.inY ⁻¹ᵁ V) ⊓ P.toX ⁻¹ᵁ (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) :=
     (inf_eq_left.mpr (preimage_le_preimage_of_comm P.isPullback_f.w (P.leY e))).symm
   have hinfX : P.T.f ⁻¹ᵁ (P.T.inY ⁻¹ᵁ V) =
       P.T.i ⁻¹ᵁ (P.T.inX' ⁻¹ᵁ V) ⊓ P.toX ⁻¹ᵁ (S.f ⁻¹ᵁ (S.inY ⁻¹ᵁ U)) := by
     rwa [P.T.i_preimage_eq V]
-  have Hf := (isIso_pushoutSection_iff P.isPullback_f (hUST := le_rfl)
+  have Hf := (AlgebraicGeometry.isIso_pushoutSection_iff P.isPullback_f (hUST := le_rfl)
       (hUSX := P.leY e) (hUY := hinfY)).mp
-    (isIso_pushoutSection_of_isAffineOpen P.isPullback_f (hUST := le_rfl)
+    (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen P.isPullback_f (hUST := le_rfl)
       (hUSX := P.leY e) (hUY := hinfY) hUY hUX (hV.preimage P.T.inY))
-  have Hg := (isIso_pushoutSection_iff P.isPullback_i (hUST := (S.i_preimage_eq U).ge)
+  have Hg := (AlgebraicGeometry.isIso_pushoutSection_iff P.isPullback_i (hUST := (S.i_preimage_eq U).ge)
       (hUSX := P.leX' e) (hUY := hinfX)).mp
-    (isIso_pushoutSection_of_isAffineOpen P.isPullback_i (hUST := (S.i_preimage_eq U).ge)
+    (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen P.isPullback_i (hUST := (S.i_preimage_eq U).ge)
       (hUSX := P.leX' e) (hUY := hinfX) hUX' hUX (hV.preimage P.T.inX'))
   exact ringHom_properties_iff_of_isPullback (P.induced.appLE U V e)
     (P.toY.appLE (S.inY ⁻¹ᵁ U) (P.T.inY ⁻¹ᵁ V) (P.leY e))
@@ -356,38 +358,38 @@ private theorem appLE_induced_iff {U : S.Y'.Opens} {V : P.T.Y'.Opens}
 /-- A property of morphisms of schemes coming from a property of ring maps that is detected on
 the two factors of a Milnor patching square holds for `V' ⟶ Y'` exactly when it holds for both
 `V ⟶ Y` and `U' ⟶ X'`. -/
-private theorem iff_of_hasRingHomProperty (Pr : MorphismProperty Scheme.{u})
+private theorem iff_of_hasRingHomProperty (Pr : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty Pr Q]
+    [AlgebraicGeometry.HasRingHomProperty Pr Q]
     (hQ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
-    (key : ∀ (U : S.Y'.Opens) (V : P.T.Y'.Opens), IsAffineOpen U → IsAffineOpen V →
+    (key : ∀ (U : S.Y'.Opens) (V : P.T.Y'.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V →
       ∀ e : V ≤ P.induced ⁻¹ᵁ U, (Q (P.induced.appLE U V e).hom ↔
         Q (P.toY.appLE (S.inY ⁻¹ᵁ U) (P.T.inY ⁻¹ᵁ V) (P.leY e)).hom ∧
           Q (P.toX'.appLE (S.inX' ⁻¹ᵁ U) (P.T.inX' ⁻¹ᵁ V) (P.leX' e)).hom)) :
     Pr P.induced ↔ Pr P.toY ∧ Pr P.toX' := by
   constructor
   · intro h
-    have h' := (HasRingHomProperty.iff_appLE (P := Pr)).mp h
+    have h' := (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr)).mp h
     exact ⟨of_forall_appLE_preimage hQ P.toY P.induced S.inY P.T.inY P.inY_comp_induced
         fun U V hU hV e => ((key U V hU hV e).mp (h' ⟨U, hU⟩ ⟨V, hV⟩ e)).1,
       of_forall_appLE_preimage hQ P.toX' P.induced S.inX' P.T.inX' P.inX'_comp_induced
         fun U V hU hV e => ((key U V hU hV e).mp (h' ⟨U, hU⟩ ⟨V, hV⟩ e)).2⟩
   · rintro ⟨hY, hX'⟩
-    rw [HasRingHomProperty.iff_appLE (P := Pr)]
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr)]
     rintro ⟨U, hU⟩ ⟨V, hV⟩ e
     exact (key U V hU hV e).mpr
-      ⟨(HasRingHomProperty.iff_appLE (P := Pr)).mp hY ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _,
-        (HasRingHomProperty.iff_appLE (P := Pr)).mp hX' ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _⟩
+      ⟨(AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr)).mp hY ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _,
+        (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr)).mp hX' ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _⟩
 
 /-- The same transfer for a conjunction of two properties of morphisms of schemes, needed because
 [Stacks Project, Tag 08KQ] detects flatness together with finite presentation, and not finite
 presentation on its own. -/
-private theorem and_iff_of_hasRingHomProperty (Pr₁ Pr₂ : MorphismProperty Scheme.{u})
+private theorem and_iff_of_hasRingHomProperty (Pr₁ Pr₂ : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q₁ Q₂ : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty Pr₁ Q₁] [HasRingHomProperty Pr₂ Q₂]
+    [AlgebraicGeometry.HasRingHomProperty Pr₁ Q₁] [AlgebraicGeometry.HasRingHomProperty Pr₂ Q₂]
     (hQ₁ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q₁)
     (hQ₂ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q₂)
-    (key : ∀ (U : S.Y'.Opens) (V : P.T.Y'.Opens), IsAffineOpen U → IsAffineOpen V →
+    (key : ∀ (U : S.Y'.Opens) (V : P.T.Y'.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V →
       ∀ e : V ≤ P.induced ⁻¹ᵁ U,
         ((Q₁ (P.induced.appLE U V e).hom ∧ Q₂ (P.induced.appLE U V e).hom) ↔
           ((Q₁ (P.toY.appLE (S.inY ⁻¹ᵁ U) (P.T.inY ⁻¹ᵁ V) (P.leY e)).hom ∧
@@ -398,10 +400,10 @@ private theorem and_iff_of_hasRingHomProperty (Pr₁ Pr₂ : MorphismProperty Sc
       ((Pr₁ P.toY ∧ Pr₂ P.toY) ∧ (Pr₁ P.toX' ∧ Pr₂ P.toX')) := by
   constructor
   · rintro ⟨h₁, h₂⟩
-    have key' (U : S.Y'.Opens) (V : P.T.Y'.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    have key' (U : S.Y'.Opens) (V : P.T.Y'.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
         (e : V ≤ P.induced ⁻¹ᵁ U) := (key U V hU hV e).mp
-      ⟨(HasRingHomProperty.iff_appLE (P := Pr₁)).mp h₁ ⟨U, hU⟩ ⟨V, hV⟩ e,
-        (HasRingHomProperty.iff_appLE (P := Pr₂)).mp h₂ ⟨U, hU⟩ ⟨V, hV⟩ e⟩
+      ⟨(AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₁)).mp h₁ ⟨U, hU⟩ ⟨V, hV⟩ e,
+        (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₂)).mp h₂ ⟨U, hU⟩ ⟨V, hV⟩ e⟩
     exact ⟨⟨of_forall_appLE_preimage hQ₁ P.toY P.induced S.inY P.T.inY P.inY_comp_induced
           fun U V hU hV e => (key' U V hU hV e).1.1,
         of_forall_appLE_preimage hQ₂ P.toY P.induced S.inY P.T.inY P.inY_comp_induced
@@ -411,13 +413,13 @@ private theorem and_iff_of_hasRingHomProperty (Pr₁ Pr₂ : MorphismProperty Sc
         of_forall_appLE_preimage hQ₂ P.toX' P.induced S.inX' P.T.inX' P.inX'_comp_induced
           fun U V hU hV e => (key' U V hU hV e).2.2⟩
   · rintro ⟨⟨hY₁, hY₂⟩, hX'₁, hX'₂⟩
-    rw [HasRingHomProperty.iff_appLE (P := Pr₁)] at hY₁ hX'₁
-    rw [HasRingHomProperty.iff_appLE (P := Pr₂)] at hY₂ hX'₂
-    have key' (U : S.Y'.Opens) (V : P.T.Y'.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₁)] at hY₁ hX'₁
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₂)] at hY₂ hX'₂
+    have key' (U : S.Y'.Opens) (V : P.T.Y'.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
         (e : V ≤ P.induced ⁻¹ᵁ U) := (key U V hU hV e).mpr
       ⟨⟨hY₁ ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _, hY₂ ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _⟩,
         hX'₁ ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _, hX'₂ ⟨_, hU.preimage _⟩ ⟨_, hV.preimage _⟩ _⟩
-    rw [HasRingHomProperty.iff_appLE (P := Pr₁), HasRingHomProperty.iff_appLE (P := Pr₂)]
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₁), AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pr₂)]
     exact ⟨fun ⟨U, hU⟩ ⟨V, hV⟩ e => (key' U V hU hV e).1,
       fun ⟨U, hU⟩ ⟨V, hV⟩ e => (key' U V hU hV e).2⟩
 
@@ -427,9 +429,9 @@ private theorem and_iff_of_hasRingHomProperty (Pr₁ Pr₂ : MorphismProperty Sc
 morphism `V' ⟶ Y'` out of `V' = G(V, U', φ)` is locally of finite type if and only if both
 `V ⟶ Y` and `U' ⟶ X'` are locally of finite type. -/
 theorem locallyOfFiniteType_induced_iff :
-    LocallyOfFiniteType P.induced ↔
-      LocallyOfFiniteType P.toY ∧ LocallyOfFiniteType P.toX' :=
-  P.iff_of_hasRingHomProperty @LocallyOfFiniteType
+    AlgebraicGeometry.LocallyOfFiniteType P.induced ↔
+      AlgebraicGeometry.LocallyOfFiniteType P.toY ∧ AlgebraicGeometry.LocallyOfFiniteType P.toX' :=
+  P.iff_of_hasRingHomProperty @AlgebraicGeometry.LocallyOfFiniteType
     (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finiteType_holdsForLocalizationAway).left
     fun _ _ hU hV e => (P.appLE_induced_iff hU hV e).1
@@ -437,8 +439,8 @@ theorem locallyOfFiniteType_induced_iff :
 /-- **[Stacks, Tag 07RX], clause (2).**  In the situation of [Stacks Project, Tag 07RV], the
 morphism `V' ⟶ Y'` out of `V' = G(V, U', φ)` is flat if and only if both `V ⟶ Y` and
 `U' ⟶ X'` are flat. -/
-theorem flat_induced_iff : Flat P.induced ↔ Flat P.toY ∧ Flat P.toX' :=
-  P.iff_of_hasRingHomProperty @Flat
+theorem flat_induced_iff : AlgebraicGeometry.Flat P.induced ↔ AlgebraicGeometry.Flat P.toY ∧ AlgebraicGeometry.Flat P.toX' :=
+  P.iff_of_hasRingHomProperty @AlgebraicGeometry.Flat
     (RingHom.Flat.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.Flat.holdsForLocalizationAway).left
     fun _ _ hU hV e => (P.appLE_induced_iff hU hV e).2.1
@@ -447,10 +449,10 @@ theorem flat_induced_iff : Flat P.induced ↔ Flat P.toY ∧ Flat P.toX' :=
 morphism `V' ⟶ Y'` out of `V' = G(V, U', φ)` is flat and locally of finite presentation if and
 only if both `V ⟶ Y` and `U' ⟶ X'` are flat and locally of finite presentation. -/
 theorem flat_and_locallyOfFinitePresentation_induced_iff :
-    (Flat P.induced ∧ LocallyOfFinitePresentation P.induced) ↔
-      ((Flat P.toY ∧ LocallyOfFinitePresentation P.toY) ∧
-        (Flat P.toX' ∧ LocallyOfFinitePresentation P.toX')) :=
-  P.and_iff_of_hasRingHomProperty @Flat @LocallyOfFinitePresentation
+    (AlgebraicGeometry.Flat P.induced ∧ AlgebraicGeometry.LocallyOfFinitePresentation P.induced) ↔
+      ((AlgebraicGeometry.Flat P.toY ∧ AlgebraicGeometry.LocallyOfFinitePresentation P.toY) ∧
+        (AlgebraicGeometry.Flat P.toX' ∧ AlgebraicGeometry.LocallyOfFinitePresentation P.toX')) :=
+  P.and_iff_of_hasRingHomProperty @AlgebraicGeometry.Flat @AlgebraicGeometry.LocallyOfFinitePresentation
     (RingHom.Flat.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.Flat.holdsForLocalizationAway).left
     (RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
@@ -460,8 +462,8 @@ theorem flat_and_locallyOfFinitePresentation_induced_iff :
 /-- **[Stacks, Tag 07RX], clause (4).**  In the situation of [Stacks Project, Tag 07RV], the
 morphism `V' ⟶ Y'` out of `V' = G(V, U', φ)` is smooth if and only if both `V ⟶ Y` and
 `U' ⟶ X'` are smooth. -/
-theorem smooth_induced_iff : Smooth P.induced ↔ Smooth P.toY ∧ Smooth P.toX' :=
-  P.iff_of_hasRingHomProperty @Smooth
+theorem smooth_induced_iff : AlgebraicGeometry.Smooth P.induced ↔ AlgebraicGeometry.Smooth P.toY ∧ AlgebraicGeometry.Smooth P.toX' :=
+  P.iff_of_hasRingHomProperty @AlgebraicGeometry.Smooth
     (RingHom.Smooth.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.Smooth.holdsForLocalizationAway).left
     fun _ _ hU hV e => (P.appLE_induced_iff hU hV e).2.2.2.1
@@ -469,8 +471,8 @@ theorem smooth_induced_iff : Smooth P.induced ↔ Smooth P.toY ∧ Smooth P.toX'
 /-- **[Stacks, Tag 07RX], clause (5).**  In the situation of [Stacks Project, Tag 07RV], the
 morphism `V' ⟶ Y'` out of `V' = G(V, U', φ)` is étale if and only if both `V ⟶ Y` and
 `U' ⟶ X'` are étale. -/
-theorem etale_induced_iff : Etale P.induced ↔ Etale P.toY ∧ Etale P.toX' :=
-  P.iff_of_hasRingHomProperty @Etale
+theorem etale_induced_iff : AlgebraicGeometry.Etale P.induced ↔ AlgebraicGeometry.Etale P.toY ∧ AlgebraicGeometry.Etale P.toX' :=
+  P.iff_of_hasRingHomProperty @AlgebraicGeometry.Etale
     (RingHom.Etale.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       (RingHom.Etale.propertyIsLocal.HoldsForLocalizationAway
         RingHom.Etale.containsIdentities)).left
@@ -483,3 +485,4 @@ end ThickeningAffinePushoutSituation
 end AlgebraicGeometry
 
 end
+end Stacks

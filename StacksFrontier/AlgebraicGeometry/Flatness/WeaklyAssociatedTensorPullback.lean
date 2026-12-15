@@ -379,7 +379,7 @@ theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_localFormula
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (x : X) (hF : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (x : X) (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     IsWeaklyAssociatedPoint
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
@@ -434,7 +434,7 @@ theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_localFormula
     (X.presheaf.stalkCongr (.of_eq (f.fiberι_asFiber x).symm)).hom.hom
   let : Algebra B D := ψ.toAlgebra
   let eQ : (B ⧸ Ideal.map φ (IsLocalRing.maximalIdeal R)) ≃ₐ[B] D :=
-    AlgEquiv.ofCommutes (quotientStalkEquivFiberStalk f x) (quotientStalkEquivFiberStalk_mk f x)
+    AlgEquiv.ofCommutes (AlgebraicGeometry.quotientStalkEquivFiberStalk f x) (AlgebraicGeometry.quotientStalkEquivFiberStalk_mk f x)
   obtain ⟨eK⟩ := nonempty_quotientMapAlgEquivTensorResidueField (B := B)
     (IsLocalRing.maximalIdeal R)
   let eD : (B ⊗[R] (IsLocalRing.maximalIdeal R).ResidueField) ≃ₐ[B] D := eK.symm.trans eQ
@@ -456,7 +456,7 @@ theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_formula
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (x : X) (hF : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (x : X) (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     IsWeaklyAssociatedPoint
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,

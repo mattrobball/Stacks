@@ -20,17 +20,19 @@ quasi-coherent module is the support of its module of global sections (Stacks 05
   support of `F|_U` lies in `V(J)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A quasi-coherent module whose sections over an affine chart are killed by an ideal `J` has
 chart restriction supported in `V(J)`.** Let `A` be an étale chart of `X` with affine scheme `U`,
@@ -38,7 +40,7 @@ chart restriction supported in `V(J)`.** Let `A` be an étale chart of `X` with 
 and `s ∈ F(A)`. Every point of the support of `F|_U` lies in `V(J)`. -/
 theorem isoSpec_mem_zeroLocus_of_mem_supp_restrictToChart (M : Modules.{u, u} B S hS X.obj
     X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) [IsAffine (chartScheme A)]
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme A)]
     (J : Ideal Γ(chartScheme A, ⊤)) (hJ : ∀ r ∈ J, ∀ s : M.val.obj (op A), r • s = 0)
     (x : chartScheme A) (hx : x ∈ SheafOfModules.supp (restrictToChart B S hS X.property M A)) :
     (chartScheme A).isoSpec.hom x ∈ PrimeSpectrum.zeroLocus (J : Set Γ(chartScheme A, ⊤)) := by
@@ -63,3 +65,4 @@ theorem isoSpec_mem_zeroLocus_of_mem_supp_restrictToChart (M : Modules.{u, u} B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

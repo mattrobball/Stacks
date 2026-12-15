@@ -39,7 +39,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-variable [IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+variable [AlgebraicGeometry.IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
 
 /-- **The Tor-dimension half of [Stacks, Tag 08EV], for every `S`-perfect object**, over a
 Noetherian base; see `pushforwardTorDimensionResidue_of_isGenuineTensorFamily`. -/

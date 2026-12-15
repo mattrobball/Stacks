@@ -29,78 +29,80 @@ the spectrum of a local ring contains the closed point.
 * [Stacks Project, Tag 08W9](https://stacks.math.columbia.edu/tag/08W9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Flatness over a local base from flatness over its thickenings.** -/
 theorem isFlatOver_of_isFlatOver_adicFibres [IsNoetherianRing A] [IsLocalRing A] (I : Ideal A)
-    (hI : I ≤ maximalIdeal A) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+    (hI : I ≤ maximalIdeal A) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
     (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsLocallyOfFinitePresentation B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (Spec (.of A)) hA
+    (hf : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA
         X.obj X.property F]
-    (hflat : ∀ n : ℕ, IsFlatOver B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).property
+    (hflat : ∀ n : ℕ, IsFlatOver B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).property
       (adicFibreProjection A I B hA X f n).hom
-      ((modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj F))
-    (hp : HasProperSupport B (Spec (.of A)) hA X.property
+      ((modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj F))
+    (hp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (Spec (.of A)) hA hf)
+      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA hf)
       ((SheafOfModules.toSheaf _).obj F)) :
-    IsFlatOver B (Spec (.of A)) hA X.property f.hom F := by
-  have hqc : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
-  have hlft := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (Spec (.of A)) hA hf
+    IsFlatOver B (AlgebraicGeometry.Spec (.of A)) hA X.property f.hom F := by
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite F) := hF.toIsQuasicoherentOnSite
+  have hlft := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA hf
   obtain ⟨hopen, hsub⟩ := isOpen_flatLocus_and_preimage_subset_flatLocus A I B hA X f hf F hflat
-  suffices hall : ∀ x, x ∈ flatLocus B (Spec (.of A)) hA X.property f.hom F by
-    exact (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B (Spec (.of A)) hA f F).mpr fun xbar =>
-      (mem_flatLocus_iff_isFlatOverAtGeometricPoint B (Spec (.of A)) hA f F xbar).1 (hall _)
+  suffices hall : ∀ x, x ∈ flatLocus B (AlgebraicGeometry.Spec (.of A)) hA X.property f.hom F by
+    exact (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B (AlgebraicGeometry.Spec (.of A)) hA f F).mpr fun xbar =>
+      (mem_flatLocus_iff_isFlatOverAtGeometricPoint B (AlgebraicGeometry.Spec (.of A)) hA f F xbar).1 (hall _)
   by_contra! hne
   obtain ⟨x₀, hx₀⟩ := hne
-  let C := (flatLocus B (Spec (.of A)) hA X.property f.hom F)ᶜ
+  let C := (flatLocus B (AlgebraicGeometry.Spec (.of A)) hA X.property f.hom F)ᶜ
   have hCcl : IsClosed C := hopen.isClosed_compl
   obtain ⟨hScl, hSp⟩ := hp
-  have hCsupp : C ⊆ supportOfSheaf B (Spec
+  have hCsupp : C ⊆ supportOfSheaf B (AlgebraicGeometry.Spec
       (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F) := by
     intro y hy
     by_contra hys
     apply hy
-    obtain ⟨ybar, rfl⟩ := exists_geometricRepresentative B (Spec (.of A)) hA X.obj y
-    exact (mem_flatLocus_iff_isFlatOverAtGeometricPoint B (Spec (.of A)) hA f F ybar).2
-      (isFlatOverAtGeometricPoint_of_subsingleton_geometricModuleStalk B (Spec (.of A)) hA f F ybar
+    obtain ⟨ybar, rfl⟩ := exists_geometricRepresentative B (AlgebraicGeometry.Spec (.of A)) hA X.obj y
+    exact (mem_flatLocus_iff_isFlatOverAtGeometricPoint B (AlgebraicGeometry.Spec (.of A)) hA f F ybar).2
+      (isFlatOverAtGeometricPoint_of_subsingleton_geometricModuleStalk B (AlgebraicGeometry.Spec (.of A)) hA f F ybar
         (not_nontrivial_iff_subsingleton.mp fun hn => hys
           ((mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver
-            B (Spec (.of A)) hA X F ybar _ rfl).2 hn)))
-  have hCp := isProperOver_of_subset B (Spec (.of A)) hA X.property (schemeSpace
+            B (AlgebraicGeometry.Spec (.of A)) hA X F ybar _ rfl).2 hn)))
+  have hCp := isProperOver_of_subset B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace
       (baseObject A B hA)).property
     f.hom hlft C _ hCcl hScl hCsupp hSp
-  have hid : IsLocallyOfFiniteType B (Spec (.of A)) hA (𝟙 (schemeSpace (baseObject A B hA)).obj) :=
-    isLocallyOfFiniteType_of_isClosedImmersion B (Spec (.of A)) hA _
-      (isClosedImmersion_of_isIso B (Spec (.of A)) hA _)
-  have himg := isClosed_image_of_isProperOver B (Spec (.of A)) hA X.property
+  have hid : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA (𝟙 (schemeSpace (baseObject A B hA)).obj) :=
+    isLocallyOfFiniteType_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA _
+      (isClosedImmersion_of_isIso B (AlgebraicGeometry.Spec (.of A)) hA _)
+  have himg := isClosed_image_of_isProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
     (schemeSpace (baseObject A B hA)).property (schemeSpace
         (baseObject A B hA)).property f.hom f.hom (𝟙 _)
-    (Category.comp_id _) hlft hid (isSeparated_of_isIso B (Spec (.of A)) hA _) C hCcl hCp
-  have hZ := (schemePointsHomeomorph B (Spec (.of A)) hA (baseObject A B hA)).isClosedMap _ himg
+    (Category.comp_id _) hlft hid (isSeparated_of_isIso B (AlgebraicGeometry.Spec (.of A)) hA _) C hCcl hCp
+  have hZ := (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)).isClosedMap _ himg
   obtain ⟨_, ⟨c, hc, rfl⟩, hcc⟩ :=
     (specializes_closedPoint _).mem_closed hZ ⟨_, ⟨x₀, hx₀, rfl⟩, rfl⟩
   obtain ⟨q, hq⟩ : closedPoint A ∈ Set.range (PrimeSpectrum.comap
       (Ideal.Quotient.mk (I ^ (0 + 1)))) := by
     rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
     exact fun a ha => hI (by simpa using ha)
-  obtain ⟨w, hw⟩ := (bijective_pointsToScheme B (Spec (.of A)) hA
+  obtain ⟨w, hw⟩ := (bijective_pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA
     (adicThickeningObject A I B hA (contains_adicThickening A I B hA) 0)).2 q
-  have hmem : pointsMap B (Spec (.of A)) hA X.obj f.hom c ∈ Set.range (pointsMap B (Spec (.of A)) hA
+  have hmem : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X.obj f.hom c ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA
       (yoneda.obj (adicThickeningObject A I B hA (contains_adicThickening A I B hA) 0))
       (yoneda.map (adicThickeningMap A I B hA (contains_adicThickening A I B hA) 0))) := by
-    refine ⟨w, (bijective_pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)).1 ?_⟩
+    refine ⟨w, (bijective_pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)).1 ?_⟩
     rw [pointsToScheme_pointsMap_yoneda, hw]
     refine Eq.trans ?_ hcc.symm
     rw [← hq]
@@ -110,3 +112,4 @@ theorem isFlatOver_of_isFlatOver_adicFibres [IsNoetherianRing A] [IsLocalRing A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,14 +18,16 @@ additive and semilinear, makes `T` the underlying sheaf of sets of a sheaf of `R
 * [Stacks Project, Tag 03CW](https://stacks.math.columbia.edu/tag/03CW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Functor
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -71,3 +73,4 @@ lemma moduleSheaf_sheafOfModulesOfSections [J.HasSheafCompose (forget RingCat.{w
 end CategoryTheory.Sheaf
 
 end
+end Stacks

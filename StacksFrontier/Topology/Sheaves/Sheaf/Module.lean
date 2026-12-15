@@ -33,6 +33,7 @@ Mathlib states this for a general site `(C, J)`; a sheaf of rings on the space `
 
 -- The former @[stacks 0077] declarations restated these Mathlib ones as equivalences with the
 -- explicit subtype of presheaves of modules and with the presheaf-level hom types.
+namespace Stacks
 add_to_stacks 0077 "a sheaf of `𝒪`-modules" SheafOfModules
 add_to_sga "2 I 1.7" "partial" SheafOfModules
 add_to_sga "3 I 4.7.1.1" SheafOfModules
@@ -98,3 +99,4 @@ setting, and in that spelling the `Category` instance is found by unification. -
 abbrev ModuleCategory := SheafOfModules 𝒪
 
 example : Category (ModuleCategory X 𝒪) := inferInstance
+end Stacks

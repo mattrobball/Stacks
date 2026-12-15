@@ -38,7 +38,7 @@ through the two comparison natural transformations rather than through the `let`
 structure field. -/
 private noncomputable def preparedExtensionMk
     (A : Type u) [CommRing A] [IsLocalRing A] {f : A} (T : CoherentTriple A f)
-    (G : (baseScheme A).Modules) (hG : _root_.SheafOfModules.IsCoherent G)
+    (G : (baseScheme A).Modules) (hG : Root.SheafOfModules.IsCoherent G)
     (hreg : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -65,7 +65,7 @@ with a prepared extension over the punctured spectrum is itself a prepared exten
 private noncomputable def preparedExtensionOfIsoOnPunctured
     (A : Type u) [CommRing A] [IsLocalRing A] {f : A} {T : CoherentTriple A f}
     (P : PreparedExtension A f T) (G : (baseScheme A).Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G)
+    (hG : Root.SheafOfModules.IsCoherent G)
     (hreg : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -84,7 +84,7 @@ closed-fibre map. -/
 private theorem preparedExtensionOfIsoOnPunctured_alpha₀'
     (A : Type u) [CommRing A] [IsLocalRing A] {f : A} {T : CoherentTriple A f}
     (P : PreparedExtension A f T) (G : (baseScheme A).Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G)
+    (hG : Root.SheafOfModules.IsCoherent G)
     (hreg : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -97,7 +97,7 @@ private theorem preparedExtensionOfIsoOnPunctured_alpha₀'
 private theorem preparedExtensionOfIsoOnPunctured_alpha'
     (A : Type u) [CommRing A] [IsLocalRing A] {f : A} {T : CoherentTriple A f}
     (P : PreparedExtension A f T) (G : (baseScheme A).Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G)
+    (hG : Root.SheafOfModules.IsCoherent G)
     (hreg : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -149,7 +149,7 @@ it has finite length; but `f` acts regularly on it, which forces it to vanish. -
 private lemma mono_of_mono_restrict
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] (f : A)
     (hf : f ∈ IsLocalRing.maximalIdeal A)
-    {G H : (baseScheme A).Modules} [G.IsCoherent] [H.IsQuasicoherent]
+    {G H : (baseScheme A).Modules} [(Root.SheafOfModules.IsCoherent G)] [H.IsQuasicoherent]
     (g : G ⟶ H)
     (hregG : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
@@ -157,10 +157,10 @@ private lemma mono_of_mono_restrict
     (hg : Mono ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).map g)) : Mono g := by
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  have : (kernel g).IsQuasicoherent := inferInstance
-  have hcoh : (kernel g).IsCoherent :=
-    StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule.isCoherent_of_mono
-      (kernel.ι g)
+  have hKq : (kernel g).IsQuasicoherent := inferInstance
+  have hcoh : Root.SheafOfModules.IsCoherent (kernel g) :=
+    @StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule.isCoherent_of_mono
+      (baseScheme A) inferInstance G (kernel g) inferInstance hKq (kernel.ι g) inferInstance
   have hzero : IsZero ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).obj (kernel g)) :=
     isZero_restrict_kernel_of_mono_restrict _ g hg
@@ -284,7 +284,7 @@ private noncomputable def preparedExtensionOfSub
     (φ : T.Hom S)
     (hmono : Mono ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map φ.onClosedFibre))
     (W : PreparedExtension A f S) (K : (baseScheme A).Modules)
-    (hK : _root_.SheafOfModules.IsCoherent K)
+    (hK : Root.SheafOfModules.IsCoherent K)
     (hregK : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(K, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -313,7 +313,7 @@ extension of the third term. -/
 private noncomputable def preparedExtensionOfQuot
     (A : Type u) [CommRing A] [IsLocalRing A] {f : A} {S R : CoherentTriple A f}
     (ψ : S.Hom R) (W : PreparedExtension A f S) (I : (baseScheme A).Modules)
-    (hI : _root_.SheafOfModules.IsCoherent I)
+    (hI : Root.SheafOfModules.IsCoherent I)
     (hregI : ∀ V : (baseScheme A).Opens,
       IsSMulRegular Γ(I, V) ((baseScheme A).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))
@@ -376,7 +376,7 @@ private theorem exists_fibreProduct
     {S R : CoherentTriple A f} (ψ : S.Hom R)
     (Q : PreparedExtension A f S) (N : PreparedExtension A f R) :
     ∃ (V : (baseScheme A).Modules) (pV : V ⟶ Q.F') (qV : V ⟶ N.F'),
-      _root_.SheafOfModules.IsCoherent V ∧
+      Root.SheafOfModules.IsCoherent V ∧
       (∀ U : (baseScheme A).Opens,
         IsSMulRegular Γ(V, U) ((baseScheme A).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f))) ∧
@@ -385,12 +385,14 @@ private theorem exists_fibreProduct
           Q.alpha'.hom ≫ ψ.onPunctured =
         (Scheme.Modules.pullback (Stacks.Divisors.puncturedSpectrum A).ι).map qV ≫
           N.alpha'.hom := by
-  have : Q.F'.IsCoherent := Q.coherent
-  have : N.F'.IsCoherent := N.coherent
-  have : R.F.IsCoherent := R.coherent_F
+  have : (Root.SheafOfModules.IsCoherent Q.F') := Q.coherent
+  have : (Root.SheafOfModules.IsCoherent N.F') := N.coherent
+  have : (Root.SheafOfModules.IsCoherent R.F) := R.coherent_F
   have : R.F.IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have : (Q.F' ⊞ N.F').IsCoherent := isCoherent_biprod _ _ Q.coherent N.coherent
-  have : (Q.F' ⊞ N.F').IsQuasicoherent := isQuasicoherent_of_isCoherent _
+  have hcohBiprod : Root.SheafOfModules.IsCoherent (Q.F' ⊞ N.F' : (baseScheme A).Modules) :=
+    isCoherent_biprod _ _ Q.coherent N.coherent
+  have : (Q.F' ⊞ N.F').IsQuasicoherent :=
+    @isQuasicoherent_of_isCoherent _ _ _ (Q.F' ⊞ N.F' : (baseScheme A).Modules) hcohBiprod
   have : ((Scheme.Modules.pushforward
     (Stacks.Divisors.puncturedSpectrum A).ι).obj R.F).IsQuasicoherent := inferInstance
   have : IsLocallyNoetherian (baseScheme A) := inferInstance
@@ -398,9 +400,10 @@ private theorem exists_fibreProduct
   set e := puncturedComparison A N (𝟙 R.F) with he
   set D := biprod.desc d (-e) with hD
   have hVq : (kernel D).IsQuasicoherent := inferInstance
-  have hVcoh : (kernel D).IsCoherent :=
-    StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule.isCoherent_of_mono
-      (kernel.ι D)
+  have hVcoh : Root.SheafOfModules.IsCoherent (kernel D) :=
+    @StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule.isCoherent_of_mono
+      (baseScheme A) inferInstance (Q.F' ⊞ N.F') (kernel D) hcohBiprod hVq
+      (kernel.ι D) inferInstance
   have hregV := regular_of_mono_biprod' A f Q.regular N.regular (kernel.ι D)
   have heIso : IsIso ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).map e) :=
@@ -434,13 +437,13 @@ private theorem exists_middle_preparedExtension
       W.alpha₀' ≫ ψ.onClosedFibre =
         (Scheme.Modules.pullback (closedImmersion A f)).map bW ≫ N.alpha₀' := by
   obtain ⟨V, pV, qV, hVcoh, hregV, hpIso, hopen⟩ := exists_fibreProduct A f ψ Q N
-  have : V.IsCoherent := hVcoh
-  have : R.F₀.IsCoherent := R.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent V) := hVcoh
+  have : (Root.SheafOfModules.IsCoherent R.F₀) := R.coherent_F₀
   have : R.F₀.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : IsClosedImmersion (closedImmersion A f) := IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f}))) Ideal.Quotient.mk_surjective
   have : IsFinite (closedImmersion A f) := inferInstance
-  have : ((Scheme.Modules.pushforward (closedImmersion A f)).obj R.F₀).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (closedImmersion A f)).obj R.F₀)) :=
     inferInstance
   set ε := (Scheme.Modules.pullback (closedImmersion A f)).map pV ≫
       Q.alpha₀' ≫ ψ.onClosedFibre -
@@ -460,7 +463,8 @@ private theorem exists_middle_preparedExtension
   have hEzero : (Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).map EE = 0 :=
     restrict_closedFibreAdjunctionMap_eq_zero A f ε hεzero
-  have hWcoh : (kernel EE).IsCoherent := SheafOfModules.kernel_isCoherent EE
+  have hWcoh : Root.SheafOfModules.IsCoherent (kernel EE : (baseScheme A).Modules) :=
+    SheafOfModules.kernel_isCoherent EE
   have hregW := regular_of_mono A f (kernel.ι EE) hregV
   have hcIso' : IsIso ((Scheme.Modules.pullback
       (Stacks.Divisors.puncturedSpectrum A).ι).map (kernel.ι EE)) :=
@@ -478,9 +482,11 @@ private theorem exists_middle_preparedExtension
     simp only [← Category.assoc] at h
     rw [← (Scheme.Modules.pullback (Stacks.Divisors.puncturedSpectrum A).ι).map_comp,
       ← (Scheme.Modules.pullback (Stacks.Divisors.puncturedSpectrum A).ι).map_comp] at h
-    rw [preparedExtensionOfIsoOnPunctured_alpha']
+    rw [preparedExtensionOfIsoOnPunctured_alpha' A Q (kernel EE) hWcoh hregW
+      (kernel.ι EE ≫ pV) haWIso]
     exact h
-  · rw [preparedExtensionOfIsoOnPunctured_alpha₀']
+  · rw [preparedExtensionOfIsoOnPunctured_alpha₀' A Q (kernel EE) hWcoh hregW
+      (kernel.ι EE ≫ pV) haWIso]
     have hdiff : ((Scheme.Modules.pullback (closedImmersion A f)).map (kernel.ι EE ≫ pV) ≫
           Q.alpha₀') ≫ ψ.onClosedFibre -
         (Scheme.Modules.pullback (closedImmersion A f)).map (kernel.ι EE ≫ qV) ≫ N.alpha₀' =
@@ -657,12 +663,12 @@ public theorem PreparedExtension.eulerCharacteristic_add_of_shortExact
     (hright : (Scheme.Modules.pullback (closedImmersion A f)).map b ≫ N.alpha₀' =
       Q.alpha₀' ≫ ψ.onClosedFibre) :
     Q.eulerCharacteristic = P.eulerCharacteristic + N.eulerCharacteristic := by
-  have : P.F'.IsCoherent := P.coherent
-  have : Q.F'.IsCoherent := Q.coherent
-  have : N.F'.IsCoherent := N.coherent
-  have : T.F₀.IsCoherent := T.coherent_F₀
-  have : S.F₀.IsCoherent := S.coherent_F₀
-  have : R.F₀.IsCoherent := R.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent P.F') := P.coherent
+  have : (Root.SheafOfModules.IsCoherent Q.F') := Q.coherent
+  have : (Root.SheafOfModules.IsCoherent N.F') := N.coherent
+  have : (Root.SheafOfModules.IsCoherent T.F₀) := T.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent S.F₀) := S.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent R.F₀) := R.coherent_F₀
   have : P.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : Q.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : N.F'.IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -737,11 +743,12 @@ public theorem eulerCharacteristic_add_of_shortExact
     exists_sub_comparison A hT W N bW hopenW hclosedW
   obtain ⟨alphaI, alpha₀I, hopenI, hclosedI⟩ :=
     exists_quot_comparison A hT W N bW alphaK alpha₀K hopenK hclosedK
-  have : W.F'.IsCoherent := W.coherent
-  have : N.F'.IsCoherent := N.coherent
-  have hKcoh : (kernel bW).IsCoherent := SheafOfModules.kernel_isCoherent bW
-  have hIcoh : (cokernel (kernel.ι bW)).IsCoherent :=
-    SheafOfModules.cokernel_isCoherent (kernel.ι bW)
+  have : (Root.SheafOfModules.IsCoherent W.F') := W.coherent
+  have : (Root.SheafOfModules.IsCoherent N.F') := N.coherent
+  have hKcoh : Root.SheafOfModules.IsCoherent (kernel bW : (baseScheme A).Modules) :=
+    SheafOfModules.kernel_isCoherent bW
+  have hIcoh : Root.SheafOfModules.IsCoherent (cokernel (kernel.ι bW) : (baseScheme A).Modules) :=
+    @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hKcoh W.coherent (kernel.ι bW)
   have hregK := regular_of_mono A f (kernel.ι bW) W.regular
   have hregI := regular_of_mono A f (Abelian.factorThruCoimage bW) N.regular
   have hmono₀ : Mono ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map

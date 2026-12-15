@@ -52,11 +52,12 @@ write the base change as `B ⊗[A] E`, canonically isomorphic to `E ⊗[A] B`, s
 
 @[expose] public section
 
+namespace Stacks
 namespace Dualizing
 
 section FlatLocalBaseChange
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -907,3 +908,4 @@ theorem exists_isInjectiveHull_tensorProduct
 end FlatLocalBaseChange
 
 end Dualizing
+end Stacks

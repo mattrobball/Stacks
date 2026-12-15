@@ -30,17 +30,19 @@ lemmas `AlgebraicGeometry.Space.chartSectionsReadingLinearEquiv_apply` and
 equivalences with `θ`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : Modules.{u, u} B S hS X.obj X.property) (V : SmallEtale B S hS X.obj)
 
 /-- The identification `θ : ℰ(V) ≃ Γ(V, ℰ|_V)`, as a linear equivalence over the functions on the
@@ -136,7 +138,7 @@ theorem chartBundleModuleSectionsBasis_apply (j : ι) :
 /-- **The trivialization of `ℰ|_V` on the scheme of an affine chart `V`** given by a
 trivialization `e` of `ℰ` over `V`: its `j`-th basis vector is the reading of the `j`-th basis
 section of `ℰ(V)`. -/
-def chartBundleModuleFreeIso [IsAffine (chartScheme V)] (hE : E.IsQuasicoherentOnSite) :
+def chartBundleModuleFreeIso [AlgebraicGeometry.IsAffine (chartScheme V)] (hE : (SheafOfModules.IsQuasicoherentOnSite E)) :
     Stacks.RelativeProj.freeModule (T := chartScheme V) ι ≅ chartBundleModule E V :=
   haveI := Fintype.ofFinite ι
   haveI := @isQuasicoherent_chartBundleModule B S hS X E hE V
@@ -144,9 +146,9 @@ def chartBundleModuleFreeIso [IsAffine (chartScheme V)] (hE : E.IsQuasicoherentO
 
 /-- The `j`-th basis vector of `chartBundleModuleFreeIso` sends `1` to the reading of the `j`-th
 basis section of `ℰ(V)`. -/
-theorem basisMap_chartBundleModuleFreeIso_app_one [IsAffine (chartScheme V)]
-    (hE : E.IsQuasicoherentOnSite) (j : ι) :
-    Scheme.Modules.Hom.app (Stacks.RelativeProj.UnitSplitting.basisMap
+theorem basisMap_chartBundleModuleFreeIso_app_one [AlgebraicGeometry.IsAffine (chartScheme V)]
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (j : ι) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app (Stacks.RelativeProj.UnitSplitting.basisMap
         (chartBundleModuleFreeIso E V e hE) j) ⊤ (1 : Γ(chartScheme V, ⊤)) =
       chartSectionsReadingEquiv E V
         (SymAlgSections.sectionsBasis B S hS X (chartSheafOfModules E) V e j) :=
@@ -159,3 +161,4 @@ theorem basisMap_chartBundleModuleFreeIso_app_one [IsAffine (chartScheme V)]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

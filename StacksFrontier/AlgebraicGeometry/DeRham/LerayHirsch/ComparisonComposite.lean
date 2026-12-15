@@ -26,7 +26,7 @@ squares compose to the map of the outer square.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
@@ -178,15 +178,15 @@ variable {X X' X'' S S' S'' : Scheme.{u}} (b : X' ⟶ X) (s : X ⟶ S) (s' : X' 
 
 /-- The morphisms of inverse-image ringed spaces of two horizontally composable squares compose to
 the morphism of the outer square. -/
-theorem inverseImageBaseMap_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
     inverseImageBaseMap a s'' s' g₂ h₂ ≫ inverseImageBaseMap b s' s g₁ h₁ =
       inverseImageBaseMap c s'' s t h₃ := by
   subst hc ht
-  refine RingedSpace.inverseImage_hom_ext S.toRingedSpace s.base _ _ ?_ ?_
+  refine Stacks.AlgebraicGeometry.RingedSpace.inverseImage_hom_ext S.toRingedSpace s.base _ _ ?_ ?_
   · change (inverseImageBaseMap a s'' s' g₂ h₂).hom.base ≫
         (inverseImageBaseMap b s' s g₁ h₁).hom.base =
       (inverseImageBaseMap (a ≫ b) s'' s (g₂ ≫ g₁) h₃).hom.base
-    rw [inverseImageBaseMap_base, inverseImageBaseMap_base, inverseImageBaseMap_base,
+    rw [Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_base, Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_base, Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_base,
       Scheme.Hom.comp_base]
     exact rfl
   · rw [Category.assoc, inverseImageBaseMap_comp_inverseImageBaseProjection, ← Category.assoc,
@@ -196,7 +196,7 @@ theorem inverseImageBaseMap_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
 
 /-- **The canonical maps of two horizontally composable squares compose** to the canonical map
 of the outer square, through the composition isomorphism of derived direct images. -/
-theorem deRhamComparisonQ_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamComparisonQ_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
     deRhamComparisonQ b s' s g₁ h₁ ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           (inverseImageBaseMap b s' s g₁ h₁)).map (deRhamComparisonQ a s'' s' g₂ h₂) ≫
@@ -206,34 +206,34 @@ theorem deRhamComparisonQ_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
         eqToHom (congrArg (fun k : inverseImageBase s'' ⟶ inverseImageBase s =>
           (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward k).obj
             (DerivedCategory.Q.obj (deRhamComplexModules s'')))
-          (inverseImageBaseMap_comp b s s' g₁ h₁ a s'' g₂ h₂ c t h₃ hc ht)) =
+          (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_comp b s s' g₁ h₁ a s'' g₂ h₂ c t h₃ hc ht)) =
       deRhamComparisonQ c s'' s t h₃ := by
   unfold deRhamComparisonQ
   refine (Stacks.Cohomology.LerayComposite.comparisonQ_comp_of_heq
       (inverseImageBaseMap a s'' s' g₂ h₂)
       (inverseImageBaseMap b s' s g₁ h₁) (inverseImageBaseMap c s'' s t h₃)
-      (inverseImageBaseMap_comp b s s' g₁ h₁ a s'' g₂ h₂ c t h₃ hc ht)
+      (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.inverseImageBaseMap_comp b s s' g₁ h₁ a s'' g₂ h₂ c t h₃ hc ht)
       (deRhamPushforwardModules b s' s g₁ h₁) (deRhamPushforwardModules a s'' s' g₂ h₂)
       (deRhamPushforwardModules c s'' s t h₃) fun n V x => ?_)
   subst hc ht
   by_cases hn : 0 ≤ n
   · obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-    let x' : Γ(Scheme.Hom.relativeDifferentialForms s (q : ℤ), V.unop) :=
+    let x' : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms s (q : ℤ), V.unop) :=
       cast (congrArg (fun M : _root_.SheafOfModules.{u}
-        (SheafOfModules.underlyingRingSheaf.{u, u} (DeRhamKatzOdaCech.baseSheaf s)) =>
+        (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf.{u, u} (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseSheaf s)) =>
           (M.val.obj V : Type u))
-        (SheafOfModules.deRhamComplexInt_X_of_nonneg (Scheme.Hom.deRhamAlgebras s)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras s)) (q : ℤ)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt_X_of_nonneg (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras s)
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras s)) (q : ℤ)
           (Int.natCast_nonneg q))) x
     have hx : HEq x x' := (cast_heq _ x).symm
-    have hL := dgaPushforward_f_app_heq (a ≫ b) s'' s (g₂ ≫ g₁) h₃ q q rfl V x x' hx
-    have hM := dgaPushforward_f_app_heq b s' s g₁ h₁ q q rfl V x x' hx
-    have hR := dgaPushforward_f_app_heq a s'' s' g₂ h₂ q q rfl
+    have hL := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward_f_app_heq (a ≫ b) s'' s (g₂ ≫ g₁) h₃ q q rfl V x x' hx
+    have hM := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward_f_app_heq b s' s g₁ h₁ q q rfl V x x' hx
+    have hR := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward_f_app_heq a s'' s' g₂ h₂ q q rfl
       ((Opens.map (inverseImageBaseMap b s' s g₁ h₁).hom.base).op.obj V) _ _ hM
     have hC := Stacks.Gysin.relativeDifferentialFormsPullback_comp b a s s' s'' g₁ g₂ (g₂ ≫ g₁)
       h₁ h₂ h₃ (q : ℤ) V.unop x'
     exact hL.trans ((heq_of_eq hC).trans hR.symm)
-  · exact heq_of_eq ((dga_section_eq_zero s'' n (by omega) _ _).trans
-      (dga_section_eq_zero s'' n (by omega) _ _).symm)
+  · exact heq_of_eq ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga_section_eq_zero s'' n (by omega) _ _).trans
+      (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga_section_eq_zero s'' n (by omega) _ _).symm)
 
 end AlgebraicGeometry.DeRhamLerayHirsch

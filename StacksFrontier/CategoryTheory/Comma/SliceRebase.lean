@@ -23,11 +23,13 @@ Relocalizing `A` gives an object `A/S` of `𝒞/S`, and the two slices `(𝒞/S)
 * `CategoryTheory.Over.sliceRebase_map`: the comparison is natural in `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v u
 
@@ -95,3 +97,4 @@ theorem sliceRebase_map {A G : Over U.left} (i : G ⟶ A) :
 end CategoryTheory.Over
 
 end
+end Stacks

@@ -95,7 +95,7 @@ sides.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Perfect.AbelianFraction (abelianSheaf)
 open Stacks.Perfect.GysinAbelianSquare
   (abelianLocalCohomologyPushforward supportCohomologySheafAbelianMap
@@ -266,7 +266,7 @@ theorem restrictAbHom_supportCohomologySheafAbelianMap (n : ℕ) {F G : Y.Module
         (abelianRestrict W).map
             ((abelianLocalCohomologyPushforward Y.toRingedSpace T hT n).map ψ) ≫
           (abelianRestrict W).map ((supportCohomologySheafForgetIso hT n).inv.app G) :=
-  (abelianRestrict W).map_comp₃ _ _ _
+  (CategoryTheory.Functor.map_comp₃ (abelianRestrict W) _ _ _)
 
 end Naturality
 

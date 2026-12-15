@@ -300,7 +300,7 @@ public def twistCoinvariantsLinearEquiv (N : ModuleCat.{u} (CompletedGroupAlgebr
         (Submodule.Quotient.mk ((const a : CompletedGroupAlgebra Λ G) • y)) =
       Submodule.Quotient.mk ((const a : CompletedGroupAlgebra Λ G) • twistToSelf N y)
     rw [Submodule.mapQ_apply, LinearMap.map_smulₛₗ]
-    have h : (mapRingEquiv (Λ := Λ) c).toRingHom (const a) = const a := map_const _ _ a
+    have h : (mapRingEquiv (Λ := Λ) c).toRingHom (const a) = const a := GroupHomology.CompletedGroupAlgebra.map_const _ _ a
     simp only [h]
   left_inv x := by
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x

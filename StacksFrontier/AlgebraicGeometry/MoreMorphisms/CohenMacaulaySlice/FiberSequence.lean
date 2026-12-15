@@ -39,7 +39,7 @@ universe u
 
 /-- Regularity of a sequence transports along a ring isomorphism. -/
 theorem RingEquiv.isRegular_map {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B)
-    (l : List A) (hl : IsRegular A l) : IsRegular B (l.map e) :=
+    (l : List A) (hl : RingTheory.Sequence.IsRegular A l) : RingTheory.Sequence.IsRegular B (l.map e) :=
   (e.toAddEquiv.isRegular_congr (List.forall₂_map_right_iff.mpr
     (List.forall₂_same.mpr fun a _ b => e.map_mul a b))).mp hl
 
@@ -73,10 +73,10 @@ regular sequence has an image in `𝒪_{Y, y}` whose image in the local ring of 
 through `y` is again a regular sequence. -/
 theorem isRegular_fiber_comp_of_isOpenImmersion {Y : Scheme.{u}} (i : Y ⟶ X)
     [IsOpenImmersion i] (f : X ⟶ S) (y : Y) {r : ℕ} (h : Fin r → X.presheaf.stalk (i y))
-    (hr : IsRegular ((f.fiber (f (i y))).presheaf.stalk (f.asFiber (i y)))
+    (hr : RingTheory.Sequence.IsRegular ((f.fiber (f (i y))).presheaf.stalk (f.asFiber (i y)))
       (List.ofFn fun j => ((f.fiberι (f (i y))).stalkMap (f.asFiber (i y))).hom
         ((f.fiberι_asFiber (i y)).symm ▸ h j))) :
-    IsRegular (((i ≫ f).fiber ((i ≫ f) y)).presheaf.stalk ((i ≫ f).asFiber y))
+    RingTheory.Sequence.IsRegular (((i ≫ f).fiber ((i ≫ f) y)).presheaf.stalk ((i ≫ f).asFiber y))
       (List.ofFn fun j => (((i ≫ f).fiberι ((i ≫ f) y)).stalkMap ((i ≫ f).asFiber y)).hom
         (((i ≫ f).fiberι_asFiber y).symm ▸ (i.stalkMap y).hom (h j))) := by
   set I : Ideal (X.presheaf.stalk (i y)) := Ideal.map (f.stalkMap (i y)).hom

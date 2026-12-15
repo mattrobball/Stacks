@@ -43,15 +43,17 @@ together with quasi-coherence of the components, so
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 07TJ.** Let `f : V ⟶ U` be a cartesian morphism of simplicial schemes, assume that
 the face maps `d^n_j` of `U` are flat and that the components `f_n : V_n ⟶ U_n` are quasi-compact
@@ -60,11 +62,11 @@ direct image `f_*G` is a quasi-coherent module on the total Zariski site of `U`.
 @[stacks 07TJ]
 public theorem isQuasicoherentOnSite_modulePushforward (f : V ⟶ U)
     (hcart : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k))
-    (G : Modules V) (hG : G.IsQuasicoherentOnSite) :
-    ((modulePushforward f).obj G).IsQuasicoherentOnSite :=
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k))
+    (G : Modules V) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward f).obj G)) :=
   (isQuasicoherentOnSite_iff_isCartesianModule_and_components U
       ((modulePushforward f).obj G)).2
     (isCartesianWithQuasicoherentComponents_modulePushforward f hcart hflat hqc hqs G
@@ -73,3 +75,4 @@ public theorem isQuasicoherentOnSite_modulePushforward (f : V ⟶ U)
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

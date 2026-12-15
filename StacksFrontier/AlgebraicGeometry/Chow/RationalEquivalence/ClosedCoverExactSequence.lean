@@ -61,7 +61,7 @@ namespace Stacks.Chow
 /-- An integral closed subscheme of `X` is contained in one of two closed subschemes covering `X`
 set-theoretically. -/
 theorem support_subset_left_or_right_of_isIntegral {X : Scheme.{u}} (I J W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) (hcover : I.support ⊔ J.support = ⊤) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) (hcover : I.support ⊔ J.support = ⊤) :
     (W.support : Set X) ⊆ (I.support : Set X) ∨ (W.support : Set X) ⊆ (J.support : Set X) := by
   have hx : genericPointOf W hW ∈ (I.support : Set X) ∪ (J.support : Set X) := by
     rw [← Closeds.coe_sup, hcover]
@@ -102,7 +102,7 @@ an isomorphism `T ≅ W`. -/
 theorem map_principalDivisorPushforward_of_iso {Z X : Scheme.{u}} (sZ : Z ⟶ C.S)
     [LocallyOfFiniteType sZ] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (q : Z ⟶ X) [IsProper q]
     (hq : q ≫ sX = sZ) (T : Z.IdealSheafData) (W : X.IdealSheafData)
-    [hT : IsIntegral T.subscheme] [hW : IsIntegral W.subscheme] (φ : T.subscheme ≅ W.subscheme)
+    [hT : AlgebraicGeometry.IsIntegral T.subscheme] [hW : AlgebraicGeometry.IsIntegral W.subscheme] (φ : T.subscheme ≅ W.subscheme)
     (hφ : φ.hom ≫ W.subschemeι = T.subschemeι ≫ q) (g : (rationalFunctions T.subscheme)ˣ) :
     AlgebraicCycle.map q (relativeDimension C.dimensionFunction sZ)
         (relativeDimension C.dimensionFunction sX)
@@ -157,10 +157,10 @@ preimage of the support of `W`, which has the same delta-dimension over the base
 prescribed nonzero rational function on `W` has a counterpart whose principal divisor pushes
 forward to the pushforward of the principal divisor on `W`. -/
 theorem exists_idealSheafData_of_support_subset {X : Scheme.{u}} (sX : X ⟶ C.S)
-    [LocallyOfFiniteType sX] (I W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    [LocallyOfFiniteType sX] (I W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hsub : (W.support : Set X) ⊆ (I.support : Set X))
     (g : (rationalFunctions W.subscheme)ˣ) :
-    ∃ (T : I.subscheme.IdealSheafData) (hT : IsIntegral T.subscheme)
+    ∃ (T : I.subscheme.IdealSheafData) (hT : AlgebraicGeometry.IsIntegral T.subscheme)
       (gT : (rationalFunctions T.subscheme)ˣ),
       ((T.support : Set I.subscheme) = I.subschemeι.base ⁻¹' (W.support : Set X)) ∧
         schemeDeltaDimension C (T.subschemeι ≫ I.subschemeι ≫ sX) =
@@ -174,7 +174,7 @@ theorem exists_idealSheafData_of_support_subset {X : Scheme.{u}} (sX : X ⟶ C.S
   have hIW : I ≤ W := by
     have h : I ≤ Scheme.IdealSheafData.vanishingIdeal W.support :=
       Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp hsub
-    rwa [← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at h
+    rwa [← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at h
   have hker : I.subschemeι.ker ≤ W.subschemeι.ker := by
     rwa [I.ker_subschemeι, W.ker_subschemeι]
   set f : W.subscheme ⟶ I.subscheme := IsClosedImmersion.lift I.subschemeι W.subschemeι hker
@@ -190,7 +190,7 @@ theorem exists_idealSheafData_of_support_subset {X : Scheme.{u}} (sX : X ⟶ C.S
     exact (IsIso.inv_comp_eq f.toImage).mpr (by rw [← Category.assoc, htoim, hf])
   have hφs : φ.hom ≫ (W.subschemeι ≫ sX) = f.ker.subschemeι ≫ I.subschemeι ≫ sX := by
     rw [← Category.assoc, hφ, Category.assoc]
-  have hT : IsIntegral f.ker.subscheme := IsIntegral.of_isIso φ.inv
+  have hT : AlgebraicGeometry.IsIntegral f.ker.subscheme := IsIntegral.of_isIso φ.inv
   refine ⟨f.ker, hT, (rationalFunctionsUnitsMulEquivOfIso φ).symm g, ?_, ?_, ?_⟩
   · have hrange : (f.ker.support : Set I.subscheme) = Set.range f.base := by
       rw [Scheme.Hom.support_ker]
@@ -219,7 +219,7 @@ delta-dimension `k + 1` lies inside the closed subscheme `V(I)` cut out by an id
 the `k`-cycle the family defines through the principal divisors of a family of rational functions
 pulls back to a `k`-cycle rationally equivalent to zero on `V(I)`. -/
 theorem isRationallyEquivalentToZero_cyclePullbackAlongClosedImmersion (I : X.IdealSheafData)
-    (k : ℤ) {K : Type u} (W : K → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (k : ℤ) {K : Type u} (W : K → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ)

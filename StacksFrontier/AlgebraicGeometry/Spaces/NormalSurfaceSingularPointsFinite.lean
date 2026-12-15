@@ -59,13 +59,15 @@ at the vertex, and the vertex may lie in `V`. Instead:
 * [Stacks Project, Tag 07NG](https://stacks.math.columbia.edu/tag/07NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness over a local ring of dimension at most one.** Let `f : W ⟶ U` be a morphism from a
 reduced scheme to a locally Noetherian normal scheme carrying every generic point of `W` to a
@@ -73,8 +75,8 @@ generic point of `U`. At a point `w` whose image has a local ring of dimension a
 map of local rings is flat: the local ring of `U` is a Dedekind domain, and the local ring of `W`
 is torsion free over it, because a nonzero element of it survives at some generic point through
 `w`, where the base acts through its fraction field. -/
-theorem flat_stalkMap_of_ringKrullDim_le_one_of_genericPoints {W U : Scheme.{u}} (f : W ⟶ U)
-    [IsReduced W] [IsLocallyNoetherian U] [IsNormal U] (w : W)
+theorem flat_stalkMap_of_ringKrullDim_le_one_of_genericPoints {W U : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ U)
+    [AlgebraicGeometry.IsReduced W] [AlgebraicGeometry.IsLocallyNoetherian U] [IsNormal U] (w : W)
     (hdim : ringKrullDim (U.presheaf.stalk (f w)) ≤ 1)
     (hgen : ∀ η ∈ genericPoints W, f η ∈ genericPoints U) :
     (f.stalkMap w).hom.Flat := by
@@ -98,9 +100,9 @@ theorem flat_stalkMap_of_ringKrullDim_le_one_of_genericPoints {W U : Scheme.{u}}
       simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using hrm
     have h0 : (f.stalkMap η) (U.presheaf.stalkSpecializes (f.base.hom.map_specializes hspec) r) *
         (W.presheaf.stalkSpecializes hspec) m = 0 := by
-      rw [Scheme.Hom.stalkSpecializes_stalkMap_apply f η w hspec r, ← map_mul, hrm', map_zero]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply f η w hspec r, ← map_mul, hrm', map_zero]
     have hfield : IsField (U.presheaf.stalk (f η)) :=
-      isField_stalk_of_closure_mem_irreducibleComponents U (f η) (hgen η hη)
+      AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents U (f η) (hgen η hη)
     have hinj : Function.Injective
         (U.presheaf.stalkSpecializes (f.base.hom.map_specializes hspec)) := by
       let : Algebra (U.presheaf.stalk (f w)) (U.presheaf.stalk (f η)) :=
@@ -119,7 +121,7 @@ theorem flat_stalkMap_of_ringKrullDim_le_one_of_genericPoints {W U : Scheme.{u}}
 
 /-- On a scheme of dimension at most two, a point whose local ring has dimension at least two is
 closed: nothing specializes to it properly. -/
-theorem isClosed_singleton_of_two_le_ringKrullDim_stalk (Y : Scheme.{u})
+theorem isClosed_singleton_of_two_le_ringKrullDim_stalk (Y : AlgebraicGeometry.Scheme.{u})
     (hdim : topologicalKrullDim Y ≤ 2) (y : Y)
     (hy : 2 ≤ ringKrullDim (Y.presheaf.stalk y)) : IsClosed ({y} : Set Y) := by
   have hbound (z : Y) : Order.coheight z ≤ 2 := by
@@ -127,7 +129,7 @@ theorem isClosed_singleton_of_two_le_ringKrullDim_stalk (Y : Scheme.{u})
     rw [← Order.krullDim_eq_of_orderIso (irreducibleSetEquivPoints (α := Y))] at h
     exact WithBot.coe_le_coe.mp (h.trans hdim)
   have hy2 : Order.coheight y = 2 := by
-    rw [ringKrullDim_stalk_eq_coheight] at hy
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hy
     exact le_antisymm (hbound y) (WithBot.coe_le_coe.mp hy)
   refine isClosed_of_closure_subset fun z hz => ?_
   have hzy : z ≤ y := specializes_iff_mem_closure.mpr hz
@@ -143,7 +145,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Regularity descends along a morphism flat at a point.** If `f : X ⟶ Y` is flat at a point
 `x` at which `X` is regular, and `Y` is locally Noetherian, then `Y` is regular at the image of
@@ -151,7 +153,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 theorem isRegularAt_of_isFlatAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hfx : IsFlatAt B S hS f x) (hx : IsRegularAt B S hS X x) :
     IsRegularAt B S hS Y (pointsMap B S hS X f x) := by
   obtain ⟨xbar, hxbar, hreg⟩ := ((isRegularAt_tfae B S hS X hX x).out 1 3).mp hx
@@ -191,9 +193,9 @@ applies to `U ⟶ V`. -/
 theorem isFlatAt_of_localRingDimension_le_one {X N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hN : IsAlgebraicSpace B S hS N)
     (hXint : IsIntegralSpace B S hS X) (hNint : IsIntegralSpace B S hS N)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (hNnorm : IsNormal B S hS N)
-    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (g : X ⟶ N) (hdom : IsDominant B S hS g) (x : points B S hS X)
     (hx : localRingDimension B S hS (pointsMap B S hS X g x) ≤ 1) :
     IsFlatAt B S hS g x := by
@@ -208,11 +210,11 @@ theorem isFlatAt_of_localRingDimension_le_one {X N : (BigFppfOver B S hS)ᵒᵖ 
     isFlatAt_yoneda_iff B S hS U V α p]
   have hUreg : IsRegular (Tsch.obj U) :=
     (exists_atlas_iff_forall_etale B S hS X _ hX).mp hXreg U a hae
-  have : IsLocallyNoetherian (Tsch.obj V) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (Tsch.obj V) :=
     (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnoeth V b hbe
-  have : _root_.AlgebraicGeometry.IsNormal (Tsch.obj V) :=
+  have : AlgebraicGeometry.IsNormal (Tsch.obj V) :=
     (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnorm V b hbe
-  have : _root_.AlgebraicGeometry.IsNormal (Tsch.obj U) :=
+  have : AlgebraicGeometry.IsNormal (Tsch.obj U) :=
     (exists_atlas_iff_forall_etale B S hS X _ hX).mp (isNormal_of_isRegular B S hS X hXreg) U a hae
   have : _root_.AlgebraicGeometry.IsReduced (Tsch.obj U) := inferInstance
   have hchart : ∀ q : FieldValuedPoint B S hS (yoneda.obj U),
@@ -253,15 +255,15 @@ preimage of the set is closed and consists of points with local rings of dimensi
 which are closed points; a closed set of closed points of a Noetherian scheme is finite. -/
 theorem finite_of_isClosed_of_one_lt_localRingDimension {N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hN : IsAlgebraicSpace B S hS N) (hNqc : IsQuasiCompactSpace B S hS N)
-    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdim : dimension B S hS N hN ≤ 2) (Z : Set (points B S hS N)) (hZ : IsClosed Z)
     (h2 : ∀ z ∈ Z, 1 < localRingDimension B S hS z) : Z.Finite := by
   let Tsch := BigFppfOver.toScheme B S hS
   obtain ⟨U, a, hUaff, haSurjP, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS N hN).mp hNqc
   have haeP := (isEtale_iff_presheaf_of_yoneda B S hS a).mp haet
-  have : IsAffine (Tsch.obj U) := hUaff
-  have : IsLocallyNoetherian (Tsch.obj U) :=
+  have : AlgebraicGeometry.IsAffine (Tsch.obj U) := hUaff
+  have : AlgebraicGeometry.IsLocallyNoetherian (Tsch.obj U) :=
     (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnoeth U a haeP
   have : _root_.AlgebraicGeometry.IsNoetherian (Tsch.obj U) := {}
   let e := schemePointsHomeomorph B S hS U
@@ -307,17 +309,17 @@ most one, at which `g` is flat. So `Z` is finite. -/
 theorem finite_setOf_not_isRegularAt_of_isProper {X N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hN : IsAlgebraicSpace B S hS N)
     (hXint : IsIntegralSpace B S hS X) (hNint : IsIntegralSpace B S hS N)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (hNnorm : IsNormal B S hS N)
-    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hNqc : IsQuasiCompactSpace B S hS N) (hdim : dimension B S hS N hN ≤ 2)
     (g : X ⟶ N) (hgp : IsProper B S hS g) (hdom : IsDominant B S hS g) :
     {y : points B S hS N | ¬ IsRegularAt B S hS N y}.Finite := by
   have hlfp : IsLocallyOfFinitePresentation B S hS g := by
     intro U V a b h ha hb comm
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
       (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnoeth V b hb
-    exact LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr
+    exact AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr
       (hgp.2.1.1 U V a b h ha hb comm)
   let Z := pointsMap B S hS X g '' {x | ¬ IsFlatAt B S hS g x}
   have hZ : IsClosed Z :=
@@ -330,7 +332,7 @@ theorem finite_setOf_not_isRegularAt_of_isProper {X N : (BigFppfOver B S hS)ᵒ�
     refine ⟨x, fun hflat => hy (isRegularAt_of_isFlatAt B S hS hX hN g hNnoeth x hflat ?_), rfl⟩
     intro U a ha p _
     have hiff : IsRegular ((BigFppfOver.toScheme B S hS).obj U) ↔
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) ∧
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) ∧
           ∀ z : (BigFppfOver.toScheme B S hS).obj U,
             IsRegularLocalRing (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk z) :=
       (isRegular_tfae ((BigFppfOver.toScheme B S hS).obj U)).out 1 2 (by simp) (by simp)
@@ -346,3 +348,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

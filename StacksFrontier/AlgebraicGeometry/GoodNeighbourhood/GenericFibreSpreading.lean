@@ -39,25 +39,27 @@ Then there is an affine open `S₀ ∋ η` of `T` over which `U` is an elementar
 * [Stacks Project, Tag 02V4](https://stacks.math.columbia.edu/tag/02V4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre dimension of a morphism is locally constant on its smooth locus: every point of the
 smooth locus has an open neighbourhood on which the fibre dimension is constant. -/
-theorem exists_open_forall_fiberDimensionAt_eq_of_mem_smoothLocus {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] {x : X} (hx : x ∈ f.smoothLocus) :
+theorem exists_open_forall_fiberDimensionAt_eq_of_mem_smoothLocus {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] {x : X} (hx : x ∈ f.smoothLocus) :
     ∃ (W : Set X) (n : ℕ), IsOpen W ∧ x ∈ W ∧ ∀ y ∈ W,
       topologicalKrullDimAt (f.fiber (f y)) (f.asFiber y) = (n : WithBot ℕ∞) := by
-  have hsm : Smooth (f.smoothLocus.ι ≫ f) := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq]
+  have hsm : AlgebraicGeometry.Smooth (f.smoothLocus.ι ≫ f) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq]
     refine eq_top_iff.2 fun y _ => ?_
     change f.smoothLocus.ι y ∈ f.smoothLocus
-    exact (Scheme.Opens.range_ι f.smoothLocus).le ⟨y, rfl⟩
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι f.smoothLocus).le ⟨y, rfl⟩
   obtain ⟨V, hxV, n, hn⟩ := Smooth.exists_smoothOfRelativeDimension_nbhd (f.smoothLocus.ι ≫ f)
     ⟨x, hx⟩
   refine ⟨(V.ι ≫ f.smoothLocus.ι) '' Set.univ, n, ?_, ⟨⟨⟨x, hx⟩, hxV⟩, trivial, rfl⟩, ?_⟩
@@ -68,8 +70,8 @@ theorem exists_open_forall_fiberDimensionAt_eq_of_mem_smoothLocus {X S : Scheme.
     exact h
 
 /-- The set of points at which `f` is smooth with fibre of dimension `n` is open. -/
-theorem isOpen_setOf_mem_smoothLocus_fiberDimensionAt_eq {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (n : ℕ) :
+theorem isOpen_setOf_mem_smoothLocus_fiberDimensionAt_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (n : ℕ) :
     IsOpen {x : X | x ∈ f.smoothLocus ∧
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (n : WithBot ℕ∞)} := by
   rw [isOpen_iff_forall_mem_open]
@@ -80,10 +82,10 @@ theorem isOpen_setOf_mem_smoothLocus_fiberDimensionAt_eq {X S : Scheme.{u}} (f :
     hW.inter f.smoothLocus.isOpen, hxW, hx⟩
 
 /-- If `a ≫ g = b ≫ S.ι` for an open `S` of the target, then `g` maps the image of `a` into `S`. -/
-private theorem apply_mem_of_comp_eq_comp_ι {X Y T : Scheme.{u}} (S : T.Opens) (a : X ⟶ Y)
+private theorem apply_mem_of_comp_eq_comp_ι {X Y T : AlgebraicGeometry.Scheme.{u}} (S : T.Opens) (a : X ⟶ Y)
     (g : Y ⟶ T) (b : X ⟶ S.toScheme) (w : a ≫ g = b ≫ S.ι) (x : X) : g (a x) ∈ (S : Set T) := by
-  rw [← Scheme.Hom.comp_apply, w, Scheme.Hom.comp_apply]
-  exact (Scheme.Opens.range_ι S).le ⟨_, rfl⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, w, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι S).le ⟨_, rfl⟩
 
 /-- **Spreading out an elementary fibration from the generic fibre.** Let `T` be a normal
 integral scheme, smooth over a field `k`, with generic point `η`, and let `π : X̄ ⟶ T` be
@@ -93,22 +95,22 @@ relative dimension `1` and geometrically irreducible, `Z ⟶ T` is étale at the
 over `η`, and some point of `Z` lies over `η`, then there are an affine open `S₀ ∋ η` of `T`, the
 open `U₀ = (j ≫ π)⁻¹(S₀)` of `U` and an elementary fibration `U₀ ⟶ S₀` lying over `j ≫ π`. -/
 theorem exists_isElementaryFibration_of_genericFibre (k : Type u) [Field k]
-    {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) [IsIntegral T] [IsNormal T] [Smooth τ]
-    {Xt : Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π)
-    (hsm : SmoothOfRelativeDimension 1 (π.fiberToSpecResidueField (genericPoint T)))
-    (hgi : GeometricallyIrreducible (π.fiberToSpecResidueField (genericPoint T)))
-    {U : Scheme.{u}} (j : U ⟶ Xt) [IsOpenImmersion j]
-    {Z : Scheme.{u}} (i : Z ⟶ Xt) [IsClosedImmersion i] [IsReduced Z]
+    {T : AlgebraicGeometry.Scheme.{u}} (τ : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral T] [IsNormal T] [AlgebraicGeometry.Smooth τ]
+    {Xt : AlgebraicGeometry.Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π)
+    (hsm : AlgebraicGeometry.SmoothOfRelativeDimension 1 (π.fiberToSpecResidueField (genericPoint T)))
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (π.fiberToSpecResidueField (genericPoint T)))
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ Xt) [AlgebraicGeometry.IsOpenImmersion j]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Xt) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z]
     (hZ : Set.range i.base = (Set.range j.base)ᶜ)
     (het : ∀ z : Z, π (i z) = genericPoint T → EtaleAt (i ≫ π) z)
     (hne : ∃ z : Z, π (i z) = genericPoint T) :
-    ∃ (S₀ : T.Opens) (U₀ : Scheme.{u}) (e : U₀ ⟶ U) (f₀ : U₀ ⟶ S₀.toScheme),
-      IsAffineOpen S₀ ∧ genericPoint T ∈ S₀ ∧ IsOpenImmersion e ∧ IsElementaryFibration f₀ ∧
+    ∃ (S₀ : T.Opens) (U₀ : AlgebraicGeometry.Scheme.{u}) (e : U₀ ⟶ U) (f₀ : U₀ ⟶ S₀.toScheme),
+      AlgebraicGeometry.IsAffineOpen S₀ ∧ genericPoint T ∈ S₀ ∧ AlgebraicGeometry.IsOpenImmersion e ∧ IsElementaryFibration f₀ ∧
         f₀ ≫ S₀.ι = e ≫ j ≫ π ∧ Set.range e.base = (j ≫ π).base ⁻¹' (S₀ : Set T) := by
-  have : IsProper π := isProper_of_isProjectiveMorphism π hπ
-  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian τ
+  have : AlgebraicGeometry.IsProper π := isProper_of_isProjectiveMorphism π hπ
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian τ
   have : IsIso (T.residue (genericPoint T)) := isIso_residue_genericPoint T
-  have hflat : Flat (T.fromSpecResidueField (genericPoint T)) :=
+  have hflat : AlgebraicGeometry.Flat (T.fromSpecResidueField (genericPoint T)) :=
     Stacks.AlgebraicGeometry.flat_fromSpecResidueField_of_isIso_residue _
   generalize hη : genericPoint T = η at hsm hgi het hne hflat
   have hG : ∀ x : Xt, π x = η → x ∈ π.smoothLocus ∧
@@ -116,10 +118,10 @@ theorem exists_isElementaryFibration_of_genericFibre (k : Type u) [Field k]
     intro x hx
     cases hx
     have hsq := IsPullback.of_hasPullback π (T.fromSpecResidueField (π x))
-    have : Smooth (pullback.snd π (T.fromSpecResidueField (π x))) :=
-      @SmoothOfRelativeDimension.smooth 1 _ _ _ hsm
+    have : AlgebraicGeometry.Smooth (pullback.snd π (T.fromSpecResidueField (π x))) :=
+      @AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 _ _ _ hsm
     have h := Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hsq (Or.inr hflat)
-    rw [Scheme.Hom.smoothLocus_eq_top] at h
+    rw [AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top] at h
     refine ⟨?_, ?_⟩
     · have hy : π.asFiber x ∈ pullback.fst π (T.fromSpecResidueField (π x)) ⁻¹ᵁ π.smoothLocus :=
         h ▸ trivial
@@ -143,7 +145,7 @@ theorem exists_isElementaryFibration_of_genericFibre (k : Type u) [Field k]
   have hη₂ : η ∉ (i ≫ π).base '' Eᶜ := by
     rintro ⟨z, hz, hzη⟩
     exact hz (het z hzη)
-  obtain ⟨S₀, hS₀, hηS₀, hS₀O⟩ : ∃ S₀ : T.Opens, IsAffineOpen S₀ ∧ η ∈ S₀ ∧
+  obtain ⟨S₀, hS₀, hηS₀, hS₀O⟩ : ∃ S₀ : T.Opens, AlgebraicGeometry.IsAffineOpen S₀ ∧ η ∈ S₀ ∧
       (S₀ : Set T) ⊆ (π.base '' Gᶜ)ᶜ ∩ ((i ≫ π).base '' Eᶜ)ᶜ := by
     obtain ⟨_, ⟨S₀, hS₀, rfl⟩, hηS₀, hS₀O⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_inter hη₁ hη₂) (h₁.isOpen_compl.inter h₂.isOpen_compl)
@@ -157,23 +159,23 @@ theorem exists_isElementaryFibration_of_genericFibre (k : Type u) [Field k]
   have hεG : ∀ x₀, ε x₀ ∈ G := fun x₀ => by
     by_contra h
     exact (hgood _ (hεmem x₀)).1 ⟨ε x₀, h, rfl⟩
-  have : Smooth π₀ := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff,
+  have : AlgebraicGeometry.Smooth π₀ := by
+    rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff,
       Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hP (Or.inr inferInstance)]
     exact eq_top_iff.2 fun x₀ _ => (hεG x₀).1
-  have : SmoothOfRelativeDimension 1 π₀ := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 π₀ := by
     refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq π₀ 1 fun x₀ => ?_
     rw [fiberDimensionAt_eq_of_open_square ε π π₀ S₀.ι hP.w x₀]
     exact (hεG x₀).2
   have hπ₀ : IsProjectiveMorphism π₀ := hπ.baseChange S₀.ι
   have : Nonempty S₀ := ⟨⟨η, hηS₀⟩⟩
-  have : IsAffine S₀.toScheme := hS₀
-  have : IsIntegral S₀.toScheme := isIntegral_of_isOpenImmersion S₀.ι
+  have : AlgebraicGeometry.IsAffine S₀.toScheme := hS₀
+  have : AlgebraicGeometry.IsIntegral S₀.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion S₀.ι
   have : IsNormal S₀.toScheme := isNormal_of_isOpenImmersion S₀.ι
   have hy : S₀.ι (genericPoint S₀.toScheme) = η := hη ▸ Scheme.Opens.ι_genericPoint S₀
-  have hgi₀ : GeometricallyIrreducible (π₀.fiberToSpecResidueField (genericPoint S₀.toScheme)) := by
-    have hsq := isPullback_fiberToSpecResidueField_of_isPullback hP (genericPoint S₀.toScheme)
-    have hgi' : GeometricallyIrreducible
+  have hgi₀ : AlgebraicGeometry.GeometricallyIrreducible (π₀.fiberToSpecResidueField (genericPoint S₀.toScheme)) := by
+    have hsq := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hP (genericPoint S₀.toScheme)
+    have hgi' : AlgebraicGeometry.GeometricallyIrreducible
         (π.fiberToSpecResidueField (S₀.ι (genericPoint S₀.toScheme))) := by
       rw [hy]; exact hgi
     exact MorphismProperty.of_isPullback hsq hgi'
@@ -181,33 +183,34 @@ theorem exists_isElementaryFibration_of_genericFibre (k : Type u) [Field k]
   let i₀ := pullback.snd i ε
   have hQ : IsPullback ζ i₀ i ε := IsPullback.of_hasPullback _ _
   have hQP : IsPullback ζ (i₀ ≫ π₀) (i ≫ π) S₀.ι := hQ.paste_vert hP
-  have : Etale (i₀ ≫ π₀) := by
+  have : AlgebraicGeometry.Etale (i₀ ≫ π₀) := by
     rw [etale_iff_forall_etaleAt]
     intro z₀
     rw [← etaleAt_iff_of_isPullback hQP (Or.inr inferInstance)]
     by_contra h
     exact (hgood _ (apply_mem_of_comp_eq_comp_ι S₀ ζ (i ≫ π) _ hQP.w z₀)).2 ⟨ζ z₀, h, rfl⟩
-  have : Nonempty ↥(pullback i ε) := by
+  have : Nonempty ↥(Limits.pullback i ε) := by
     obtain ⟨z, hz⟩ := hne
     have hz' : π.base (i.base z) ∈ Set.range S₀.ι.base := by
-      rw [Scheme.Opens.range_ι, hz]; exact hηS₀
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, hz]; exact hηS₀
     obtain ⟨x₀, hx₀⟩ : i.base z ∈ Set.range ε.base := by
-      rw [Scheme.Pullback.range_fst]; exact hz'
-    obtain ⟨w, -, -⟩ := Scheme.Pullback.exists_preimage_pullback z x₀ hx₀.symm
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst]; exact hz'
+    obtain ⟨w, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback z x₀ hx₀.symm
     exact ⟨w⟩
-  have : IsReduced (pullback i ε) := isReduced_of_isOpenImmersion ζ
+  have : AlgebraicGeometry.IsReduced (Limits.pullback i ε) := AlgebraicGeometry.isReduced_of_isOpenImmersion ζ
   let e := pullback.fst j ε
   let j₀ := pullback.snd j ε
   have hR : IsPullback e j₀ j ε := IsPullback.of_hasPullback _ _
   have hrange : Set.range i₀.base = (Set.range j₀.base)ᶜ := by
-    rw [Scheme.Pullback.range_snd, Scheme.Pullback.range_snd, hZ, Set.preimage_compl]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.Pullback.range_snd, hZ, Set.preimage_compl]
   have hfib := isElementaryFibration_of_smoothOfRelativeDimension_of_etale k (S₀.ι ≫ τ) π₀ hπ₀
     hgi₀ j₀ i₀ hrange
-  refine ⟨S₀, pullback j ε, e, j₀ ≫ π₀, hS₀, hηS₀, inferInstance, hfib, ?_, ?_⟩
+  refine ⟨S₀, Limits.pullback j ε, e, j₀ ≫ π₀, hS₀, hηS₀, inferInstance, hfib, ?_, ?_⟩
   · rw [Category.assoc, ← hP.w, ← Category.assoc, ← hR.w, Category.assoc]
-  · rw [Scheme.Pullback.range_fst, Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+  · rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

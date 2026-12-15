@@ -88,14 +88,15 @@ isomorphism, which is all their proofs use.
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -197,39 +198,40 @@ public theorem Submodule.span_subset_span_of_smul_eq {R S W : Type*} [CommRing R
   | smul c x _ hx => exact (hsmul c x) ▸ Submodule.smul_mem _ (φ c) hx
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections of a module on a scheme -/
 
 /-- The top open of a scheme is a terminal object of its category of opens. -/
-public def isTerminalTopOpens (X : Scheme.{u}) : Limits.IsTerminal (⊤ : X.Opens) :=
+public def isTerminalTopOpens (X : AlgebraicGeometry.Scheme.{u}) : Limits.IsTerminal (⊤ : X.Opens) :=
   Limits.IsTerminal.ofUniqueHom (fun _ => homOfLE le_top) fun _ _ => Subsingleton.elim _ _
 
 /-- **A compatible family of sections of a module on a scheme is its value over `⊤`.** -/
-public def sectionsEquivTop {X : Scheme.{u}} (M : X.Modules) : M.sections ≃ Γ(M, ⊤) :=
+public def sectionsEquivTop {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) : M.sections ≃ Γ(M, ⊤) :=
   Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M (isTerminalTopOpens X)
 
 /-- `sectionsEquivTop` sends a compatible family of sections to its value over `⊤`. -/
-public theorem sectionsEquivTop_apply {X : Scheme.{u}} (M : X.Modules) (s : M.sections) :
+public theorem sectionsEquivTop_apply {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (s : M.sections) :
     sectionsEquivTop M s = s.val (op ⊤) := rfl
 
 /-- Every global section over `⊤` extends to a compatible family. -/
-public theorem exists_sections_val_top {X : Scheme.{u}} (M : X.Modules) (y : Γ(M, ⊤)) :
+public theorem exists_sections_val_top {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (y : Γ(M, ⊤)) :
     ∃ s : M.sections, s.val (op ⊤) = y :=
   ⟨(sectionsEquivTop M).symm y, (sectionsEquivTop M).apply_symm_apply y⟩
 
 /-- A composite of morphisms of modules, read on global sections. -/
-public theorem comp_val_app_top {X : Scheme.{u}} {A B C : X.Modules} (f : A ⟶ B) (g : B ⟶ C)
+public theorem comp_val_app_top {X : AlgebraicGeometry.Scheme.{u}} {A B C : X.Modules} (f : A ⟶ B) (g : B ⟶ C)
     (a : Γ(A, ⊤)) :
     PresheafOfModules.Hom.app (f ≫ g).val (op ⊤) a =
       PresheafOfModules.Hom.app g.val (op ⊤) (PresheafOfModules.Hom.app f.val (op ⊤) a) := rfl
 
 /-- The two spellings of a morphism of modules read on global sections. -/
-public theorem app_top_eq_val_app {X : Scheme.{u}} {A B : X.Modules} (f : A ⟶ B) (a : Γ(A, ⊤)) :
+public theorem app_top_eq_val_app {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (f : A ⟶ B) (a : Γ(A, ⊤)) :
     f.app ⊤ a = PresheafOfModules.Hom.app f.val (op ⊤) a := rfl
 
 /-- A global section of a module, read as a morphism out of the structure sheaf, sends the unit
 section to that global section. -/
-public theorem sectionHom_val_app_one {X : Scheme.{u}} (A : X.Modules) (s : A.sections)
+public theorem sectionHom_val_app_one {X : AlgebraicGeometry.Scheme.{u}} (A : X.Modules) (s : A.sections)
     (U : X.Opensᵒᵖ) :
     PresheafOfModules.Hom.app (sectionHom A s).val U (1 : X.ringCatSheaf.obj.obj U) = s.val U :=
   (SheafOfModules.unitHomEquiv_apply_coe A ((A.unitHomEquiv).symm s) U).symm.trans
@@ -238,34 +240,34 @@ public theorem sectionHom_val_app_one {X : Scheme.{u}} (A : X.Modules) (s : A.se
 /-! ### Reading morphisms of modules on global sections -/
 
 /-- A morphism of modules, read on global sections, is additive. -/
-public theorem app_top_add {X : Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B) (x y : Γ(A, ⊤)) :
+public theorem app_top_add {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (φ : A ⟶ B) (x y : Γ(A, ⊤)) :
     φ.app ⊤ (x + y) = φ.app ⊤ x + φ.app ⊤ y :=
   map_add (ConcreteCategory.hom (φ.app ⊤)) x y
 
 /-- A morphism of modules, read on global sections, is linear over the sections of a base
 scheme. -/
-public theorem app_top_smul_base {X T : Scheme.{u}} (h : X ⟶ T) {A B : X.Modules} (φ : A ⟶ B)
+public theorem app_top_smul_base {X T : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ T) {A B : X.Modules} (φ : A ⟶ B)
     (r : Γ(T, ⊤)) (x : Γ(A, ⊤)) :
     letI := Stacks.AlgebraicGeometry.SectionsBaseChange.baseModule h A ⊤
     letI := Stacks.AlgebraicGeometry.SectionsBaseChange.baseModule h B ⊤
     φ.app ⊤ (r • x) = r • φ.app ⊤ x :=
-  Scheme.Modules.Hom.app_smul φ
+  AlgebraicGeometry.Scheme.Modules.Hom.app_smul φ
     ((h.appLE ⊤ ⊤ (Stacks.AlgebraicGeometry.SectionsBaseChange.le_preimage_top h ⊤)).hom r) x
 
 /-- The pullback of a global section, in the two spellings the library uses. -/
-public theorem pullbackSectionsHom_top_eq_pullbackGlobalSections {X Y : Scheme.{u}} (p : Y ⟶ X)
+public theorem pullbackSectionsHom_top_eq_pullbackGlobalSections {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X)
     (F : X.Modules) (x : Γ(F, ⊤)) :
     Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackSectionsHom p F ⊤ ⊤
         (Stacks.AlgebraicGeometry.SectionsBaseChange.le_preimage_top p ⊤) x =
       pullbackGlobalSections p F x :=
   (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackSectionsHom_top p F x).trans
-    (congrArg (fun φ : Γ(F, ⊤) ⟶ Γ((Scheme.Modules.pullback p).obj F, ⊤) =>
+    (congrArg (fun φ : Γ(F, ⊤) ⟶ Γ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F, ⊤) =>
       ConcreteCategory.hom φ x) (pullbackGlobalSections_eq_unit p F)).symm
 
 /-! ### The comparison of Tag 01CD on products of global sections -/
 
 /-- The tensor product of two isomorphisms of modules, read on a product of global sections. -/
-public theorem tensorModulesMapIso_hom_val_app_top {W : Scheme.{u}} {A A' B B' : W.Modules}
+public theorem tensorModulesMapIso_hom_val_app_top {W : AlgebraicGeometry.Scheme.{u}} {A A' B B' : W.Modules}
     (e : A ≅ A') (f : B ≅ B') (a : Γ(A, ⊤)) (b : Γ(B, ⊤)) :
     PresheafOfModules.Hom.app (tensorModulesMapIso W e f).hom.val (op ⊤)
         (Stacks.SheafOfModules.tensorSectionsAt W.presheaf
@@ -279,13 +281,13 @@ public theorem tensorModulesMapIso_hom_val_app_top {W : Scheme.{u}} {A A' B B' :
 
 /-- **The comparison of [Stacks, Tag 01CD] on products of global sections, read backwards**: the
 product of the pullbacks of two global sections is the pullback of their product. -/
-public theorem pullbackTensorIso_inv_val_app_top_tensorSectionsAt {X Y : Scheme.{u}} (p : Y ⟶ X)
+public theorem pullbackTensorIso_inv_val_app_top_tensorSectionsAt {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X)
     (A B : X.Modules) (a : Γ(A, ⊤)) (b : Γ(B, ⊤)) :
     PresheafOfModules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso p A B).inv.val (op ⊤)
         (Stacks.SheafOfModules.tensorSectionsAt Y.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf Y) (op ⊤)
-          ((Scheme.Modules.pullback p).obj A) ((Scheme.Modules.pullback p).obj B)
+          ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) ((AlgebraicGeometry.Scheme.Modules.pullback p).obj B)
           (pullbackGlobalSections p A a) (pullbackGlobalSections p B b)) =
       pullbackGlobalSections p
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -302,13 +304,13 @@ public theorem pullbackTensorIso_inv_val_app_top_tensorSectionsAt {X Y : Scheme.
   refine Eq.trans (comp_val_app_top
       (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso p A B).hom
       (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso p A B).inv _).symm ?_
-  exact congrArg (fun φ : (Scheme.Modules.pullback p).obj
+  exact congrArg (fun φ : (AlgebraicGeometry.Scheme.Modules.pullback p).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
                 (forget₂ CommRingCat RingCat)
                 ((Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X))⟩).obj
             (A)).obj (B))) ⟶
-      (Scheme.Modules.pullback p).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback p).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
                 (forget₂ CommRingCat RingCat)
@@ -330,7 +332,7 @@ public theorem pullbackTensorIso_inv_val_app_top_tensorSectionsAt {X Y : Scheme.
 
 /-- **Multiplication by a global section `s` of `𝒪(1)`, read on global sections, is the product
 of sections of [Stacks, Tag 01CD].** -/
-public theorem mulSectionOne_val_app_top (n : ℕ) (S : Scheme.{u})
+public theorem mulSectionOne_val_app_top (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
     (M : (projectiveSpaceOver n S).Modules) (s : (twistOver n S 1).sections) (x : Γ(M, ⊤)) :
     PresheafOfModules.Hom.app (mulSectionOne n S M s).val (op ⊤) x =
       Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOver n S).presheaf
@@ -361,13 +363,13 @@ restriction of scalars along the structure morphism puts on it, the same one
 public abbrev projectiveGamma (M : (projectiveSpaceOverRing n (.of k)).Modules) :
     ModuleCat.{u} k :=
   (restrictScalarsOverBase k (projectiveSpaceToBase k n)).obj
-    ((SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf (op ⊤)).obj M)
+    ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf (op ⊤)).obj M)
 
 /-- A morphism of modules on `ℙⁿ_k`, read on global sections as a `k`-linear map. -/
 public abbrev projectiveGammaMap {M M' : (projectiveSpaceOverRing n (.of k)).Modules}
     (φ : M ⟶ M') : projectiveGamma k n M ⟶ projectiveGamma k n M' :=
   (restrictScalarsOverBase k (projectiveSpaceToBase k n)).map
-    ((SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf (op ⊤)).map φ)
+    ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf (op ⊤)).map φ)
 
 /-- On a global section, `projectiveGammaMap φ` is the component of `φ` over `⊤`. -/
 public theorem projectiveGammaMap_apply {M M' : (projectiveSpaceOverRing n (.of k)).Modules}
@@ -380,44 +382,44 @@ public def gammaProductSpan (F : (projectiveSpaceOverRing n (.of k)).Modules) (d
     Submodule k ↑(projectiveGamma k n
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k))
         (projectiveTwist n F d)
-        (twistOver n (Spec (.of k)) 1))) :=
+        (twistOver n (AlgebraicGeometry.Spec (.of k)) 1))) :=
   Submodule.span k {t | ∃ (x : ↑(projectiveGamma k n (projectiveTwist n F d)))
-      (y : ↑(projectiveGamma k n (twistOver n (Spec (.of k)) 1))),
+      (y : ↑(projectiveGamma k n (twistOver n (AlgebraicGeometry.Spec (.of k)) 1))),
     t = Stacks.SheafOfModules.tensorSectionsAt
       (projectiveSpaceOverRing n (.of k)).presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of k)))
             (op ⊤)
-      (projectiveTwist n F d) (twistOver n (Spec (.of k)) 1) x y}
+      (projectiveTwist n F d) (twistOver n (AlgebraicGeometry.Spec (.of k)) 1) x y}
 
 /-- **Multiplication by a global section of `𝒪(1)` on `H⁰`, read on global sections.** Through
 `AlgebraicGeometry.cohomologyOverFieldZeroLinearIso` the multiplication map of [Stacks, Tag 08A7]
 is the product of sections of [Stacks, Tag 01CD] followed by the regrouping of the twists. -/
 public theorem cohomologyOverFieldZeroLinearIso_mulSection
     (F : (projectiveSpaceOverRing n (.of k)).Modules) (d : ℤ)
-    (s : (twistOver n (Spec (.of k)) 1).sections)
+    (s : (twistOver n (AlgebraicGeometry.Spec (.of k)) 1).sections)
     (a : ↑(projectiveH k n (projectiveTwist n F d) 0)) :
     (cohomologyOverFieldZeroLinearIso k (projectiveSpaceToBase k n)
           (projectiveTwist n F (d + 1))).hom
         (ConcreteCategory.hom (mulSection k n F s d) a) =
-      projectiveGammaMap k n (twistAssocIso n (Spec (.of k)) F d).hom
+      projectiveGammaMap k n (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d).hom
         (Stacks.SheafOfModules.tensorSectionsAt
           (projectiveSpaceOverRing n (.of k)).presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of k)))
             (op ⊤)
-          (projectiveTwist n F d) (twistOver n (Spec (.of k)) 1)
+          (projectiveTwist n F d) (twistOver n (AlgebraicGeometry.Spec (.of k)) 1)
           ((cohomologyOverFieldZeroLinearIso k (projectiveSpaceToBase k n)
             (projectiveTwist n F d)).hom a) (s.val (op ⊤))) := by
   refine (cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k (projectiveSpaceToBase k n)
-      (twistSectionMul n (Spec (.of k)) F s d) a).trans ?_
-  refine (app_top_eq_val_app (twistSectionMul n (Spec (.of k)) F s d) _).trans ?_
+      (twistSectionMul n (AlgebraicGeometry.Spec (.of k)) F s d) a).trans ?_
+  refine (app_top_eq_val_app (twistSectionMul n (AlgebraicGeometry.Spec (.of k)) F s d) _).trans ?_
   refine (congrArg (fun φ : projectiveTwist n F d ⟶ projectiveTwist n F (d + 1) =>
       PresheafOfModules.Hom.app φ.val (op ⊤)
         ((cohomologyOverFieldZeroLinearIso k (projectiveSpaceToBase k n)
           (projectiveTwist n F d)).hom a))
-    (twistSectionMul_eq_mulSectionOne_comp n (Spec (.of k)) F s d)).trans ?_
+    (twistSectionMul_eq_mulSectionOne_comp n (AlgebraicGeometry.Spec (.of k)) F s d)).trans ?_
   refine (comp_val_app_top _ _ _).trans ?_
-  exact congrArg (PresheafOfModules.Hom.app (twistAssocIso n (Spec (.of k)) F d).hom.val (op ⊤))
-    (mulSectionOne_val_app_top n (Spec (.of k)) (projectiveTwist n F d) s _)
+  exact congrArg (PresheafOfModules.Hom.app (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d).hom.val (op ⊤))
+    (mulSectionOne_val_app_top n (AlgebraicGeometry.Spec (.of k)) (projectiveTwist n F d) s _)
 
 /-- **[Stacks, Tag 08A7] in the form the base change argument needs.** The multiplication map on
 `H⁰` is surjective exactly when the products of global sections span `Γ(ℱ(d) ⊗ 𝒪(1), ⊤)`.
@@ -430,12 +432,12 @@ regrouping off is what keeps the statement free of any comparison between the is
 public theorem mulSectionsSpan_eq_top_iff_gammaProductSpan
     (F : (projectiveSpaceOverRing n (.of k)).Modules) (d : ℤ) :
     mulSectionsSpan k n F d = ⊤ ↔ gammaProductSpan k n F d = ⊤ := by
-  have hiso : IsIso (projectiveGammaMap k n (twistAssocIso n (Spec (.of k)) F d).hom) :=
+  have hiso : IsIso (projectiveGammaMap k n (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d).hom) :=
     ((restrictScalarsOverBase k (projectiveSpaceToBase k n)).mapIso
-      ((SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf
-        (op ⊤)).mapIso (twistAssocIso n (Spec (.of k)) F d))).isIso_hom
+      ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n (.of k)).ringCatSheaf
+        (op ⊤)).mapIso (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d))).isIso_hom
   have hΦ := ConcreteCategory.bijective_of_isIso
-    (projectiveGammaMap k n (twistAssocIso n (Spec (.of k)) F d).hom)
+    (projectiveGammaMap k n (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d).hom)
   have h₁ := ConcreteCategory.bijective_of_isIso
     (cohomologyOverFieldZeroLinearIso k (projectiveSpaceToBase k n) (projectiveTwist n F d)).hom
   have h₂ := ConcreteCategory.bijective_of_isIso
@@ -443,24 +445,24 @@ public theorem mulSectionsSpan_eq_top_iff_gammaProductSpan
       (projectiveTwist n F (d + 1))).hom
   have himg : ConcreteCategory.hom (cohomologyOverFieldZeroLinearIso k
         (projectiveSpaceToBase k n) (projectiveTwist n F (d + 1))).hom ''
-      {t | ∃ (s : (twistOver n (Spec (.of k)) 1).sections)
+      {t | ∃ (s : (twistOver n (AlgebraicGeometry.Spec (.of k)) 1).sections)
           (a : ↑(projectiveH k n (projectiveTwist n F d) 0)),
         t = ConcreteCategory.hom (mulSection k n F s d) a} =
       ConcreteCategory.hom (projectiveGammaMap k n
-        (twistAssocIso n (Spec (.of k)) F d).hom) ''
+        (twistAssocIso n (AlgebraicGeometry.Spec (.of k)) F d).hom) ''
       {t | ∃ (x : ↑(projectiveGamma k n (projectiveTwist n F d)))
-          (y : ↑(projectiveGamma k n (twistOver n (Spec (.of k)) 1))),
+          (y : ↑(projectiveGamma k n (twistOver n (AlgebraicGeometry.Spec (.of k)) 1))),
         t = Stacks.SheafOfModules.tensorSectionsAt
           (projectiveSpaceOverRing n (.of k)).presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of k)))
             (op ⊤)
-          (projectiveTwist n F d) (twistOver n (Spec (.of k)) 1) x y} := by
+          (projectiveTwist n F d) (twistOver n (AlgebraicGeometry.Spec (.of k)) 1) x y} := by
     apply Set.eq_of_subset_of_subset
     · rintro t ⟨w, ⟨s, a, rfl⟩, rfl⟩
       exact ⟨_, ⟨_, s.val (op ⊤), rfl⟩, (cohomologyOverFieldZeroLinearIso_mulSection
         k n F d s a).symm⟩
     · rintro t ⟨w, ⟨x, y, rfl⟩, rfl⟩
-      obtain ⟨s, hs⟩ := exists_sections_val_top (twistOver n (Spec (.of k)) 1) y
+      obtain ⟨s, hs⟩ := exists_sections_val_top (twistOver n (AlgebraicGeometry.Spec (.of k)) 1) y
       obtain ⟨a, ha⟩ := h₁.2 x
       refine ⟨_, ⟨s, a, rfl⟩, ?_⟩
       rw [cohomologyOverFieldZeroLinearIso_mulSection k n F d s a, ha, hs]
@@ -504,17 +506,17 @@ products downstairs.** The products of sections are bilinear and the comparison 
 double induction on the span, `Submodule.mem_of_bilinear_of_span_eq_top`. -/
 private theorem mem_span_pullback_tensorSections (k K : Type u) [Field k] [Field K] [Algebra k K]
     (n : ℕ) (M L : (projectiveSpaceOverRing n (.of k)).Modules)
-    (c : ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    (c : ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
         (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) M L)) ≅
         Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K))
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
     (hprod : ∀ (x : ↑Γ(M, ⊤)) (y : ↑Γ(L, ⊤)),
       c.inv.app ⊤ (Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOverRing n (.of
           K)).presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf
           (projectiveSpaceOverRing n (.of K))) (op ⊤)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-            ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L)
             (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n) M x)
             (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n) L y)) =
         (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n)
@@ -523,29 +525,29 @@ private theorem mem_span_pullback_tensorSections (k K : Type u) [Field k] [Field
             (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of
             k))) (op ⊤)
         M L x y))) :
-    letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+    letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj M) ⊤
-    letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+    letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj L) ⊤
-    letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+    letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
         (projectiveSpaceOverRing n (.of k)) M L)) ⊤
-    ∀ (_ : Submodule.span ↑Γ(Spec (CommRingCat.of K), ⊤)
-        {z : ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤) | ∃ x
+    ∀ (_ : Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤)
+        {z : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤) | ∃ x
             : ↑Γ(M, ⊤), z = (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n) M x)} =
             ⊤)
-      (_ : Submodule.span ↑Γ(Spec (CommRingCat.of K), ⊤)
-        {z : ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤) | ∃ x
+      (_ : Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤)
+        {z : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤) | ∃ x
             : ↑Γ(L, ⊤), z = (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n) L x)} =
             ⊤)
-      (z : ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤)) (w :
-          ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤)),
+      (z : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤)) (w :
+          ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤)),
       c.inv.app ⊤ (Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOverRing n (.of
           K)).presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf
           (projectiveSpaceOverRing n (.of K))) (op ⊤)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-            ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) z w) ∈
-        Submodule.span ↑Γ(Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) z w) ∈
+        Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback
             (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
             (projectiveSpaceOverRing n (.of k)) M L)), ⊤) |
       ∃ (x : ↑Γ(M, ⊤)) (y : ↑Γ(L, ⊤)),
@@ -555,11 +557,11 @@ private theorem mem_span_pullback_tensorSections (k K : Type u) [Field k] [Field
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of
           k))) (op ⊤)
         M L x y))} := by
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj M) ⊤
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj L) ⊤
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
       (projectiveSpaceOverRing n (.of k)) M L)) ⊤
   intro hspanM hspanL
@@ -588,28 +590,28 @@ product of sections of the pullbacks, hence lies in the span of the pullbacks of
 private theorem span_pullback_tensorSections_eq_top (k K : Type u) [Field k] [Field K]
     [Algebra k K] (n : ℕ) (M L : (projectiveSpaceOverRing n (.of k)).Modules) (M' L' :
         (projectiveSpaceOverRing n (.of K)).Modules)
-    (Ξ : M' ≅ ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)) (u : L' ≅
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
-    (c : ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    (Ξ : M' ≅ ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)) (u : L' ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
+    (c : ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
         (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) M L)) ≅
         Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K))
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
-    (hmem : letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L))
+    (hmem : letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj M) ⊤
-      letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+      letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
           (projectiveSpaceFieldExtensionMap k K n)).obj L) ⊤
-      letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+      letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
           (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
           (projectiveSpaceOverRing n (.of k)) M L)) ⊤
-      ∀ (z : ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤)) (w :
-          ↑Γ(((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤)),
+      ∀ (z : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M), ⊤)) (w :
+          ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L), ⊤)),
         c.inv.app ⊤ (Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOverRing n (.of
             K)).presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf
             (projectiveSpaceOverRing n (.of K))) (op ⊤)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-            ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) z w) ∈
-          Submodule.span ↑Γ(Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) z w) ∈
+          Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback
               (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
               (projectiveSpaceOverRing n (.of k)) M L)), ⊤) |
       ∃ (x : ↑Γ(M, ⊤)) (y : ↑Γ(L, ⊤)),
@@ -626,10 +628,10 @@ private theorem span_pullback_tensorSections_eq_top (k K : Type u) [Field k] [Fi
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of
           K))) (op ⊤)
         M' L' x y)} = ⊤) :
-    letI := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+    letI := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
         (projectiveSpaceOverRing n (.of k)) M L)) ⊤
-    Submodule.span ↑Γ(Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((Scheme.Modules.pullback
+    Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) {t : ↑Γ(((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
         (projectiveSpaceOverRing n (.of k)) M L)), ⊤) |
       ∃ (x : ↑Γ(M, ⊤)) (y : ↑Γ(L, ⊤)),
@@ -639,23 +641,23 @@ private theorem span_pullback_tensorSections_eq_top (k K : Type u) [Field k] [Fi
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of
           k))) (op ⊤)
         M L x y))} = ⊤ := by
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj M) ⊤
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj L) ⊤
-  let := baseModule (projectiveSpaceToBase K n) ((Scheme.Modules.pullback
+  let := baseModule (projectiveSpaceToBase K n) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj (Stacks.RelativeVeryAmple.tensorModules
       (projectiveSpaceOverRing n (.of k)) M L)) ⊤
   let := baseModule (projectiveSpaceToBase K n) (Stacks.RelativeVeryAmple.tensorModules
       (projectiveSpaceOverRing n (.of K)) M' L') ⊤
-  let : Module ↑Γ(Spec (CommRingCat.of K), ⊤) ↑(projectiveGamma K n
+  let : Module ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) ↑(projectiveGamma K n
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K)) M' L')) :=
     baseModule (projectiveSpaceToBase K n) (Stacks.RelativeVeryAmple.tensorModules
         (projectiveSpaceOverRing n (.of K)) M' L') ⊤
   let Φ : (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K)) M' L') ≅
       Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K))
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) :=
       tensorModulesMapIso (projectiveSpaceOverRing n (.of K)) Ξ u
   refine Submodule.eq_top_of_span_eq_top_of_map_mem
     (fun v => c.inv.app ⊤ (Φ.hom.app ⊤ v)) ?_ ?_ ?_ {t : ↑(projectiveGamma K n
@@ -671,18 +673,18 @@ private theorem span_pullback_tensorSections_eq_top (k K : Type u) [Field k] [Fi
       (app_top_smul_base (projectiveSpaceToBase K n) Φ.hom b a)).trans
         (app_top_smul_base (projectiveSpaceToBase K n) c.inv b _)
   · intro t
-    have hev : IsIso ((SheafOfModules.evaluation (projectiveSpaceOverRing n (.of K)).ringCatSheaf
-        (op ⊤)).map (Φ ≪≫ c.symm).hom) := ((SheafOfModules.evaluation (projectiveSpaceOverRing n
+    have hev : IsIso ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n (.of K)).ringCatSheaf
+        (op ⊤)).map (Φ ≪≫ c.symm).hom) := ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n
         (.of K)).ringCatSheaf (op ⊤)).mapIso (Φ ≪≫ c.symm)).isIso_hom
     obtain ⟨v, hv⟩ := (ConcreteCategory.bijective_of_isIso
-      ((SheafOfModules.evaluation (projectiveSpaceOverRing n (.of K)).ringCatSheaf (op ⊤)).map (Φ ≪≫
+      ((_root_.SheafOfModules.evaluation (projectiveSpaceOverRing n (.of K)).ringCatSheaf (op ⊤)).map (Φ ≪≫
           c.symm).hom)).2 t
     exact ⟨v, hv⟩
   · refine eq_top_iff.2 fun t _ => ?_
-    refine Submodule.span_subset_span_of_smul_eq (R := ↑Γ(Spec (CommRingCat.of K), ⊤)) (S := K)
+    refine Submodule.span_subset_span_of_smul_eq (R := ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤)) (S := K)
       (W := ↑(projectiveGamma K n (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n
           (.of K)) M' L')))
-      (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom (fun _ _ => rfl) _ ?_
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom (fun _ _ => rfl) _ ?_
     exact hKspan.ge Submodule.mem_top
   · rintro t ⟨x', y', rfl⟩
     have e₂ : Φ.hom.app ⊤ (Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOverRing n (.of
@@ -692,8 +694,8 @@ private theorem span_pullback_tensorSections_eq_top (k K : Type u) [Field k] [Fi
         (Stacks.SheafOfModules.tensorSectionsAt (projectiveSpaceOverRing n (.of K)).presheaf
             (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of
             K))) (op ⊤)
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
-            ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) (Ξ.hom.app ⊤
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj M)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj L) (Ξ.hom.app ⊤
             x') (u.hom.app ⊤ y')) :=
       tensorModulesMapIso_hom_val_app_top Ξ u x' y'
     have hz := hmem (Ξ.hom.app ⊤ x') (u.hom.app ⊤ y')
@@ -712,13 +714,13 @@ are `K`-combinations of pullbacks of products downstairs; and
 `Submodule.eq_top_of_span_image_baseChange` descends the conclusion. Nothing here compares the
 isomorphisms `𝒪(a) ⊗ 𝒪(b) ≅ 𝒪(a + b)` over `k` and over `K`. -/
 public theorem gammaProductSpan_eq_top_of_fieldExtension (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent]
+    [Algebra k K] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (m : ℤ)
     (hKspan : gammaProductSpan K n
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m = ⊤) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m = ⊤) :
     gammaProductSpan k n F m = ⊤ := by
   have H : IsPullback (projectiveSpaceFieldExtensionMap k K n) (projectiveSpaceToBase K n)
-      (projectiveSpaceToBase k n) (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+      (projectiveSpaceToBase k n) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
     isPullback_projectiveSpaceFieldExtensionMap k K n
   let : CompactSpace (projectiveSpaceOverRing n (.of k)) :=
     Stacks.ProjectiveCohomology.compactSpace_projectiveSpaceOverRing n (.of k)
@@ -728,102 +730,102 @@ public theorem gammaProductSpan_eq_top_of_fieldExtension (k K : Type u) [Field k
     isQuasicoherent_projectiveTwist_of_isCoherent n F m
   let hNqc : (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k))
       (projectiveTwist n F m)
-      (twistOver n (Spec (CommRingCat.of k)) 1)).IsQuasicoherent :=
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent
       (projectiveSpaceOverRing n (.of k)).toRingedSpace _ _ hMqc
       (Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.isQuasicoherent_twistOver n
-        (Spec (CommRingCat.of k)) 1)
-  let := baseAlgebra (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  let : Module.FaithfullyFlat ↑Γ(Spec (CommRingCat.of k), ⊤)
-      ↑Γ(Spec (CommRingCat.of K), ⊤) := by
-    have hk : IsField ↑Γ(Spec (CommRingCat.of k), ⊤) :=
-      (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+        (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
+  let := baseAlgebra (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let : Module.FaithfullyFlat ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)
+      ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) := by
+    have hk : IsField ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
         (Field.toIsField k)
-    have hK : IsField ↑Γ(Spec (CommRingCat.of K), ⊤) :=
-      (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+    have hK : IsField ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField
         (Field.toIsField K)
     let := hk.toField
     let := hK.toField
     infer_instance
   let := baseModule (projectiveSpaceToBase k n) (projectiveTwist n F m) ⊤
-  let := baseModule (projectiveSpaceToBase k n) (twistOver n (Spec (CommRingCat.of k)) 1) ⊤
+  let := baseModule (projectiveSpaceToBase k n) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) ⊤
   let := baseModule (projectiveSpaceToBase k n)
     (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n F
         m)
-      (twistOver n (Spec (CommRingCat.of k)) 1)) ⊤
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)) ⊤
   let := baseModule (projectiveSpaceFieldExtensionMap k K n ≫ projectiveSpaceToBase k n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (projectiveTwist n F m)) ⊤
   let := baseModule (projectiveSpaceFieldExtensionMap k K n ≫ projectiveSpaceToBase k n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
-      (twistOver n (Spec (CommRingCat.of k)) 1)) ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)) ⊤
   let := baseModule (projectiveSpaceFieldExtensionMap k K n ≫ projectiveSpaceToBase k n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n
           F m)
-        (twistOver n (Spec (CommRingCat.of k)) 1))) ⊤
+        (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))) ⊤
   let := baseModule (projectiveSpaceToBase K n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (projectiveTwist n F m)) ⊤
   let := baseModule (projectiveSpaceToBase K n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
-      (twistOver n (Spec (CommRingCat.of k)) 1)) ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)) ⊤
   let := baseModule (projectiveSpaceToBase K n)
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n
           F m)
-        (twistOver n (Spec (CommRingCat.of k)) 1))) ⊤
+        (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))) ⊤
   let := baseModule (projectiveSpaceToBase K n)
     (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K))
-      (projectiveTwist n ((Scheme.Modules.pullback
+      (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj F) m)
-      (twistOver n (Spec (CommRingCat.of K)) 1)) ⊤
-  let := baseTower H ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of K)) 1)) ⊤
+  let := baseTower H ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
     (projectiveTwist n F m)) ⊤
-  let := baseTower H ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
-    (twistOver n (Spec (CommRingCat.of k)) 1)) ⊤
-  let := baseTower H ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+  let := baseTower H ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+    (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)) ⊤
+  let := baseTower H ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
     (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n F
         m)
-      (twistOver n (Spec (CommRingCat.of k)) 1))) ⊤
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))) ⊤
   obtain ⟨eM, heM⟩ := exists_linearEquiv_sections_baseChange H (projectiveTwist n F m)
   obtain ⟨eL, heL⟩ := exists_linearEquiv_sections_baseChange H
-    (twistOver n (Spec (CommRingCat.of k)) 1)
+    (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
   obtain ⟨eN, heN⟩ := exists_linearEquiv_sections_baseChange H
     (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n F
         m)
-      (twistOver n (Spec (CommRingCat.of k)) 1))
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))
   -- the comparison isomorphisms
-  let : Module ↑Γ(Spec (CommRingCat.of K), ⊤) ↑(projectiveGamma K n
+  let : Module ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤) ↑(projectiveGamma K n
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of K)) (projectiveTwist n
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m) (twistOver n
-      (Spec (CommRingCat.of K)) 1))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m) (twistOver n
+      (AlgebraicGeometry.Spec (CommRingCat.of K)) 1))) :=
     baseModule (projectiveSpaceToBase K n) (Stacks.RelativeVeryAmple.tensorModules
-        (projectiveSpaceOverRing n (.of K)) (projectiveTwist n ((Scheme.Modules.pullback
-        (projectiveSpaceFieldExtensionMap k K n)).obj F) m) (twistOver n (Spec (CommRingCat.of K))
+        (projectiveSpaceOverRing n (.of K)) (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback
+        (projectiveSpaceFieldExtensionMap k K n)).obj F) m) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of K))
         1)) ⊤
-  let : Module ↑Γ(Spec (CommRingCat.of k), ⊤) ↑(projectiveGamma k n
+  let : Module ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) ↑(projectiveGamma k n
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n
-      F m) (twistOver n (Spec (CommRingCat.of k)) 1))) :=
+      F m) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))) :=
     baseModule (projectiveSpaceToBase k n) (Stacks.RelativeVeryAmple.tensorModules
-        (projectiveSpaceOverRing n (.of k)) (projectiveTwist n F m) (twistOver n (Spec
+        (projectiveSpaceOverRing n (.of k)) (projectiveTwist n F m) (twistOver n (AlgebraicGeometry.Spec
         (CommRingCat.of k)) 1)) ⊤
-  have Ξ : (projectiveTwist n ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K
-      n)).obj F) m) ≅ ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+  have Ξ : (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K
+      n)).obj F) m) ≅ ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (projectiveTwist n F m)) :=
     projectiveTwistPullbackIso (CommRingCat.ofHom (algebraMap k K)) n m F
-  have u : (twistOver n (Spec (CommRingCat.of K)) 1) ≅ ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k K n)).obj (twistOver n (Spec (CommRingCat.of k)) 1)) :=
+  have u : (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of K)) 1) ≅ ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k K n)).obj (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)) :=
     (twistingSheafPullbackIso (CommRingCat.ofHom (algebraMap k K)) n 1).symm
-  let c : ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+  let c : ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
       (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOverRing n (.of k)) (projectiveTwist n
-      F m) (twistOver n (Spec (CommRingCat.of k)) 1))) ≅ Stacks.RelativeVeryAmple.tensorModules
-      (projectiveSpaceOverRing n (.of K)) ((Scheme.Modules.pullback
+      F m) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))) ≅ Stacks.RelativeVeryAmple.tensorModules
+      (projectiveSpaceOverRing n (.of K)) ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj (projectiveTwist n F m))
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj (twistOver n (Spec
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj (twistOver n (AlgebraicGeometry.Spec
       (CommRingCat.of k)) 1)) :=
     Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso (projectiveSpaceFieldExtensionMap k K n)
-        (projectiveTwist n F m) (twistOver n (Spec (CommRingCat.of k)) 1)
+        (projectiveTwist n F m) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
   -- `Γ(g^*𝒢, ⊤)` is spanned over `Γ(Spec K, ⊤)` by the pullbacks of global sections of `𝒢`
   have hspanM := Submodule.span_range_eq_top_of_baseChange eM
     (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n) (projectiveTwist n F m))
@@ -831,37 +833,37 @@ public theorem gammaProductSpan_eq_top_of_fieldExtension (k K : Type u) [Field k
       (pullbackSectionsHom_top_eq_pullbackGlobalSections _ _ x))).symm
   have hspanL := Submodule.span_range_eq_top_of_baseChange eL
     (pullbackGlobalSections (projectiveSpaceFieldExtensionMap k K n)
-      (twistOver n (Spec (CommRingCat.of k)) 1))
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))
     fun x => ((heL 1 x).trans ((one_smul _ _).trans
       (pullbackSectionsHom_top_eq_pullbackGlobalSections _ _ x))).symm
   -- every product of sections upstairs lies in the span of the pullbacks of products
   have hmem := mem_span_pullback_tensorSections k K n (projectiveTwist n F m)
-    (twistOver n (Spec (CommRingCat.of k)) 1) c
+    (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) c
     (fun x y => pullbackTensorIso_inv_val_app_top_tensorSectionsAt
       (projectiveSpaceFieldExtensionMap k K n) (projectiveTwist n F m)
-      (twistOver n (Spec (CommRingCat.of k)) 1) x y) hspanM hspanL
+      (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) x y) hspanM hspanL
   -- the pullbacks of the products span upstairs
   have hPtop := span_pullback_tensorSections_eq_top k K n (projectiveTwist n F m)
-    (twistOver n (Spec (CommRingCat.of k)) 1)
-    (projectiveTwist n ((Scheme.Modules.pullback
+    (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
+    (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k K n)).obj F) m)
-    (twistOver n (Spec (CommRingCat.of K)) 1) Ξ u c hmem hKspan
+    (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of K)) 1) Ξ u c hmem hKspan
   -- descend the span along the faithfully flat extension
   refine eq_top_iff.2 fun t _ => ?_
-  refine Submodule.span_subset_span_of_surjective (R := ↑Γ(Spec (CommRingCat.of k), ⊤)) (S := k)
-    (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).2
+  refine Submodule.span_subset_span_of_surjective (R := ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)) (S := k)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).2
     (fun _ _ => rfl) _ ?_
   refine (Submodule.eq_top_of_span_image_baseChange _ eN _ hPtop ?_).ge Submodule.mem_top
   rintro t ⟨x, y, rfl⟩
   have h₁ := (heN 1 (Stacks.SheafOfModules.tensorSectionsAt
     (projectiveSpaceOverRing n (.of k)).presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOverRing n (.of k)))
-    (op ⊤) (projectiveTwist n F m) (twistOver n (Spec (CommRingCat.of k)) 1) x y)).trans
+    (op ⊤) (projectiveTwist n F m) (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) x y)).trans
     ((one_smul _ _).trans (pullbackSectionsHom_top_eq_pullbackGlobalSections _ _ _))
   have h₂ := (congrArg eN.symm h₁).symm.trans (eN.symm_apply_apply _)
-  exact Eq.mpr (congrArg (fun z => z ∈ Submodule.baseChange ↑Γ(Spec (CommRingCat.of K), ⊤)
-      (Submodule.span ↑Γ(Spec (CommRingCat.of k), ⊤) _)) h₂)
+  exact Eq.mpr (congrArg (fun z => z ∈ Submodule.baseChange ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of K), ⊤)
+      (Submodule.span ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) _)) h₂)
     (Submodule.tmul_mem_baseChange_of_mem 1 (Submodule.subset_span ⟨x, y, rfl⟩))
 
 /-! ### The reduction -/
@@ -877,22 +879,22 @@ and not a conditional registration on purpose: as soon as the infinite-field cas
 the hypothesis is discharged and [Stacks, Tag 08A7] closes over an arbitrary field. -/
 public theorem span_mulSections_eq_top_of_isMRegular_of_infinite
     (H : ∀ (K : Type u) [Field K] [Infinite K] (N : ℕ)
-      (G : (projectiveSpaceOverRing N (.of K)).Modules) (hGc : G.IsCoherent) (d : ℤ),
+      (G : (projectiveSpaceOverRing N (.of K)).Modules) (hGc : (Root.SheafOfModules.IsCoherent G)) (d : ℤ),
       @IsMRegular K _ N G hGc d → mulSectionsSpan K N G d = ⊤)
     (k : Type u) [Field k] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules)
-    [F.IsCoherent] (m : ℤ) (hF : IsMRegular k n F m) :
+    [(Root.SheafOfModules.IsCoherent F)] (m : ℤ) (hF : IsMRegular k n F m) :
     mulSectionsSpan k n F m = ⊤ := by
   have : Infinite (RatFunc k) := infinite_ratFunc k
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of (RatFunc k)))
-  have hFK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of (RatFunc k)))
+  have hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) F
   have h₁ : IsMRegular (RatFunc k) n
-      ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) m :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) m :=
     (isMRegular_iff_fieldExtension k (RatFunc k) n F m).mp hF
   have h₂ := H (RatFunc k) n
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) hFK m h₁
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F) hFK m h₁
   exact (mulSectionsSpan_eq_top_iff_gammaProductSpan k n F m).2
     (gammaProductSpan_eq_top_of_fieldExtension k (RatFunc k) n F m
       ((mulSectionsSpan_eq_top_iff_gammaProductSpan (RatFunc k) n _ m).1 h₂))
@@ -900,3 +902,4 @@ public theorem span_mulSections_eq_top_of_isMRegular_of_infinite
 end AlgebraicGeometry
 
 end
+end Stacks

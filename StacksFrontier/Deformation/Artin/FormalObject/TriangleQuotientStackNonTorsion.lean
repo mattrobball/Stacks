@@ -41,10 +41,11 @@ trivial on a covering (`Stacks.Cohomology.Torsors.cechClass_injective`). For eve
   Čech-compatible class map has infinite order.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Space
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry AlgebraicGeometry.Space
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -52,7 +53,7 @@ universe u
 namespace Deformation.Artin
 
 variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K]
-  {𝒞 : BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
+  {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
   (hR : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel K n))))
 
 /-! ### The overlap `U ∩ W` as an object of the site -/
@@ -62,9 +63,9 @@ section Overlap
 variable (hk) in
 /-- The overlap `U ∩ W = Spec R_n[1/((1 - x)(1 - y))]` of `X_n` as an object of the big fppf
 site of `Spec k`. -/
-def triangleOverlapSite (n : ℕ) : BigFppfOver 𝒞 (Spec (.of k)) hk :=
-  BigFppfOver.mk 𝒞 _ hk (Scheme.size_lt_of_isOpenImmersion (triangleOverlapι K n) (hR n))
-    (specOverField k K (triangleOverlap K n)).hom
+def triangleOverlapSite (n : ℕ) : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk :=
+  AlgebraicGeometry.BigFppfOver.mk 𝒞 _ hk (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (triangleOverlapι K n) (hR n))
+    (AlgebraicGeometry.specOverField k K (triangleOverlap K n)).hom
 
 /-- `U ∩ W` lies in `U` and in `W`. -/
 lemma range_triangleOverlapι_subset (n : ℕ) (i : Bool) :
@@ -93,10 +94,10 @@ variable (hk) in
 /-- The inclusions `U ∩ W ⟶ U` and `U ∩ W ⟶ W` in the big fppf site. -/
 def triangleOverlapSiteToOpen (n : ℕ) (i : Bool) :
     triangleOverlapSite K hk hR n ⟶ triangleOpenSite K 𝒞 hk hR n i :=
-  BigFppfOver.homMk 𝒞 _ hk (BigFppfOver.contains_opens 𝒞 (hR n) (triangleOpen K n i))
+  AlgebraicGeometry.BigFppfOver.homMk 𝒞 _ hk (AlgebraicGeometry.BigFppfOver.contains_opens 𝒞 (hR n) (triangleOpen K n i))
     ((triangleOpen K n i).ι ≫ triangleStructure k K n) (triangleOverlapToOpen K n i) (by
       have e : triangleOverlapToOpen K n i ≫ (triangleOpen K n i).ι ≫ triangleStructure k K n =
-          (specOverField k K (triangleOverlap K n)).hom := by
+          (AlgebraicGeometry.specOverField k K (triangleOverlap K n)).hom := by
         rw [triangleOverlapToOpen_ι_assoc, triangleOverlapι_comp_triangleStructure]
       exact e)
 
@@ -108,7 +109,7 @@ lemma triangleOpenMap_triangleOverlapSiteToOpen (n : ℕ) (i : Bool) :
 lemma triangleOverlapSiteToOpen_comp_ι (n : ℕ) :
     triangleOverlapSiteToOpen K hk hR n false ≫ triangleOpenSiteι K 𝒞 hk hR n false =
       triangleOverlapSiteToOpen K hk hR n true ≫ triangleOpenSiteι K 𝒞 hk hR n true :=
-  (BigFppfOver.toScheme 𝒞 _ hk).map_injective (by
+  (AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hk).map_injective (by
     rw [Functor.map_comp, Functor.map_comp]
     exact (triangleOpenMap_triangleOverlapSiteToOpen K hR n false).trans
       (triangleOpenMap_triangleOverlapSiteToOpen K hR n true).symm)
@@ -171,7 +172,7 @@ lemma triangleOverlapToOpen_true (n : ℕ) :
 lemma Spec_algebraMap_comp_triangleStructure (n : ℕ) (S : Type u) [CommRing S]
     [Algebra (triangleLevel K n) S] [Algebra K S] [IsScalarTower K (triangleLevel K n) S] :
     Spec.map (CommRingCat.ofHom (algebraMap (triangleLevel K n) S)) ≫ triangleStructure k K n =
-      (specOverField k K S).hom := by
+      (AlgebraicGeometry.specOverField k K S).hom := by
   change _ ≫ (Spec.map (CommRingCat.ofHom (algebraMap K (triangleLevel K n))) ≫
       Spec.map (CommRingCat.ofHom (algebraMap k K))) =
     Spec.map (CommRingCat.ofHom (algebraMap K S)) ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))
@@ -181,7 +182,7 @@ lemma Spec_algebraMap_comp_triangleStructure (n : ℕ) (S : Type u) [CommRing S]
 variable (hk) in
 /-- The open `D(1 - x)` identified with `Spec R_n[1/(1 - x)]`, over `Spec k`. -/
 def triangleLeftOver (n : ℕ) :
-    specOverField k K (triangleLeft K n) ⟶
+    AlgebraicGeometry.specOverField k K (triangleLeft K n) ⟶
       (toSchemeOver 𝒞 _ hk).obj (triangleOpenSite K 𝒞 hk hR n false) :=
   Over.homMk (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleX K n)).inv (by
     have hι : (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleX K n)).inv ≫
@@ -190,7 +191,7 @@ def triangleLeftOver (n : ℕ) :
       (Iso.inv_comp_eq _).mpr (basicOpenIsoSpecAway_hom_SpecMap _).symm
     have e : (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleX K n)).inv ≫
         (triangleOpen K n false).ι ≫ triangleStructure k K n =
-        (specOverField k K (triangleLeft K n)).hom := by
+        (AlgebraicGeometry.specOverField k K (triangleLeft K n)).hom := by
       exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ triangleStructure k K n) hι).trans
         (Spec_algebraMap_comp_triangleStructure K n _))
     exact e)
@@ -198,7 +199,7 @@ def triangleLeftOver (n : ℕ) :
 variable (hk) in
 /-- The open `D(1 - y)` identified with `Spec R_n[1/(1 - y)]`, over `Spec k`. -/
 def triangleRightOver (n : ℕ) :
-    specOverField k K (triangleRight K n) ⟶
+    AlgebraicGeometry.specOverField k K (triangleRight K n) ⟶
       (toSchemeOver 𝒞 _ hk).obj (triangleOpenSite K 𝒞 hk hR n true) :=
   Over.homMk (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleY K n)).inv (by
     have hι : (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleY K n)).inv ≫
@@ -207,7 +208,7 @@ def triangleRightOver (n : ℕ) :
       (Iso.inv_comp_eq _).mpr (basicOpenIsoSpecAway_hom_SpecMap _).symm
     have e : (basicOpenIsoSpecAway (R := .of (triangleLevel K n)) (1 - triangleY K n)).inv ≫
         (triangleOpen K n true).ι ≫ triangleStructure k K n =
-        (specOverField k K (triangleRight K n)).hom := by
+        (AlgebraicGeometry.specOverField k K (triangleRight K n)).hom := by
       exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ triangleStructure k K n) hι).trans
         (Spec_algebraMap_comp_triangleStructure K n _))
     exact e)
@@ -215,13 +216,13 @@ def triangleRightOver (n : ℕ) :
 /-- On `U`, the inclusion of `U ∩ W`, over `Spec k`. -/
 lemma toSchemeOver_map_triangleOverlapSiteToOpen_false (n : ℕ) :
     (toSchemeOver 𝒞 _ hk).map (triangleOverlapSiteToOpen K hk hR n false) =
-      specOverFieldMap (triangleLeftToOverlap K n) ≫ triangleLeftOver K hk hR n :=
+      AlgebraicGeometry.specOverFieldMap (triangleLeftToOverlap K n) ≫ triangleLeftOver K hk hR n :=
   Over.OverMorphism.ext (triangleOverlapToOpen_false K n)
 
 /-- On `W`, the inclusion of `U ∩ W`, over `Spec k`. -/
 lemma toSchemeOver_map_triangleOverlapSiteToOpen_true (n : ℕ) :
     (toSchemeOver 𝒞 _ hk).map (triangleOverlapSiteToOpen K hk hR n true) =
-      specOverFieldMap (triangleRightToOverlap K n) ≫ triangleRightOver K hk hR n :=
+      AlgebraicGeometry.specOverFieldMap (triangleRightToOverlap K n) ≫ triangleRightOver K hk hR n :=
   Over.OverMorphism.ext (triangleOverlapToOpen_true K n)
 
 end Overlap
@@ -230,7 +231,7 @@ end Overlap
 
 section NonTorsion
 
-variable {A : Over (Spec (.of k))} [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
+variable {A : Over (Spec (.of k))} [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
   (hRA : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel A.left.functionField n))))
 
 /-- **The Čech class of `ξ_0` has infinite order.** Let `A` be a nonzero abelian variety over an
@@ -268,10 +269,10 @@ theorem not_isTorsionClass_triangleSiteCocycle_genericPointOverField [Infinite k
     rw [hlift]
     exact Category.id_comp _
   have h'' : triangleCocycle A.left.functionField 0 A (genericPointOverField A) ^ m =
-      (specOverFieldMap (triangleLeftToOverlap A.left.functionField 0) ≫
+      (AlgebraicGeometry.specOverFieldMap (triangleLeftToOverlap A.left.functionField 0) ≫
         (triangleLeftOver A.left.functionField hk hRA 0 ≫
           (pointOfScheme A hA).symm (s false)))⁻¹ *
-      (specOverFieldMap (triangleRightToOverlap A.left.functionField 0) ≫
+      (AlgebraicGeometry.specOverFieldMap (triangleRightToOverlap A.left.functionField 0) ≫
         (triangleRightOver A.left.functionField hk hRA 0 ≫
           (pointOfScheme A hA).symm (s true))) := by
     rw [← Category.assoc, ← Category.assoc]
@@ -286,26 +287,26 @@ class of `c` is torsion. This is what holds when the class of such an `x` is the
 trivial on a covering (`Stacks.Cohomology.Torsors.cechClass_injective`). -/
 def IsCechCompatible
     (G : GroupAlgebraicSpace 𝒞 (Spec (.of k)) hk (baseS 𝒞 _ hk) (isAlgebraicSpace_baseS 𝒞 _ hk))
-    {M : BigFppfOver 𝒞 (Spec (.of k)) hk → Type*} [∀ T, AddMonoid (M T)]
-    (cls : ∀ x : (Stack.quotientStack (baseTrivialActionGroupoid G)).obj,
-      M ((Stack.quotientStack (baseTrivialActionGroupoid G)).p.obj x)) : Prop :=
-  ∀ ⦃T : BigFppfOver 𝒞 (Spec (.of k)) hk⦄ (𝒰 : PreZeroHypercover.{0} T)
-    (_ : 𝒰.sieve₀ ∈ BigFppfOver.topology 𝒞 _ hk T)
-    (x : (Stack.quotientStack (baseTrivialActionGroupoid G)).p.Fiber T)
-    (D : Functor.FamilyDescentDatum (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p 𝒰)
-    (c : Functor.FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f),
+    {M : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk → Type*} [∀ T, AddMonoid (M T)]
+    (cls : ∀ x : (AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid G)).obj,
+      M ((AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid G)).p.obj x)) : Prop :=
+  ∀ ⦃T : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk⦄ (𝒰 : PreZeroHypercover.{0} T)
+    (_ : 𝒰.sieve₀ ∈ AlgebraicGeometry.BigFppfOver.topology 𝒞 _ hk T)
+    (x : (AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid G)).p.Fiber T)
+    (D : CategoryTheory.Functor.FamilyDescentDatum (AlgebraicGeometry.Stack.quotientPrestack (baseTrivialActionGroupoid G)).p 𝒰)
+    (c : CategoryTheory.Functor.FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f),
     (trivialActionRigidification G).IsRepresentedBy D c →
-    Nonempty ((Functor.toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p
-      𝒰).obj x ≅ (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj D) →
+    Nonempty ((CategoryTheory.Functor.toFamilyDescentDatum (AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid G)).p
+      𝒰).obj x ≅ (AlgebraicGeometry.Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj D) →
     IsOfFinAddOrder (cls x.val) → c.IsTorsionClass
 
 /-- **The class of `ξ_0` has infinite order** under every Čech-compatible class map on
 `[Spec(k)/A]`, for a nonzero abelian variety `A` over an infinite field `k`. -/
 theorem not_isOfFinAddOrder_triangleObject [Infinite k]
     (hdim : 1 ≤ Stacks.Groupoids.abelianVarietyDimension A)
-    {M : BigFppfOver 𝒞 (Spec (.of k)) hk → Type*} [∀ T, AddMonoid (M T)]
-    (cls : ∀ x : (Stack.quotientStack (baseTrivialActionGroupoid (siteGroupSpace A hA))).obj,
-      M ((Stack.quotientStack (baseTrivialActionGroupoid (siteGroupSpace A hA))).p.obj x))
+    {M : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk → Type*} [∀ T, AddMonoid (M T)]
+    (cls : ∀ x : (AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid (siteGroupSpace A hA))).obj,
+      M ((AlgebraicGeometry.Stack.quotientStack (baseTrivialActionGroupoid (siteGroupSpace A hA))).p.obj x))
     (hcls : IsCechCompatible (siteGroupSpace A hA) cls) :
     letI := functionFieldAlgebra A
     ¬ IsOfFinAddOrder (cls (triangleObject A.left.functionField 𝒞 hk hRA hA
@@ -323,3 +324,4 @@ end NonTorsion
 end Deformation.Artin
 
 end
+end Stacks

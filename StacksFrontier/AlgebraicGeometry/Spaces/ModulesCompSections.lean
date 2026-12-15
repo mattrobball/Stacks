@@ -33,15 +33,17 @@ recovered, and lives on `StacksFrontier/AlgebraicGeometry/Spaces/RingedSite.lean
 space-level consumer can import it for no closure cost at all.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **Evaluating a composite of morphisms of `𝒪_F`-modules on a local section is evaluating the
@@ -54,3 +56,4 @@ public theorem Modules.comp_val_app {M N P : Modules.{u, m} B S hS F hF} (a : M 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,10 +70,11 @@ identification by its composite with the inclusion into `M`.
 * [Stacks Project, Tag 00IQ](https://stacks.math.columbia.edu/tag/00IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.ProEtale (adicQuotientModuleSystem)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.ProEtale (adicQuotientModuleSystem)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -561,7 +562,7 @@ the modules `H⁰_Z(M/IⁿM)` is invertible: the `R¹lim` term of the Milnor seq
 local cohomology of the tower in degree `-1`, which vanishes. -/
 theorem isIso_completedLocalCohomologyToLimit_zero (I J : Ideal A) (hJ : J.FG)
     (M : ModuleCat.{u} A) (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) :
     IsIso (completedLocalCohomologyToLimit A I J hJ M K hK 0) := by
   obtain ⟨i, w, hs⟩ := completedLocalCohomologyToLimit_shortExact A I J hJ M K hK 0
   have hzP : IsZero (∏ᶜ fun n : ℕ ↦ (adicQuotientLocalCohomologySystem A I J hJ M ⋙
@@ -588,7 +589,7 @@ and the projection to `M/IⁿM` gives the `n`-th limit projection followed by th
 theorem exists_iso_homology_zero_of_isDerivedLimit [IsNoetherianRing A]
     (I J : Ideal A) (hJ : J.FG) [IsAdicComplete I A] (M : ModuleCat.{u} A)
     [Module.Finite A M] (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K)
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K)
     (P : Submodule A M)
     (hP : P = ⨆ (J' : Ideal A) (_ : J' ≤ J)
       (_ : PrimeSpectrum.zeroLocus (J' : Set A) ∩ PrimeSpectrum.zeroLocus (I : Set A) =
@@ -669,3 +670,4 @@ end Limit
 end Dualizing
 
 end
+end Stacks

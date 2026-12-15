@@ -62,11 +62,12 @@ algebra, so the derived category in which `B_{N,t}` is viewed is `D(K_Nᵒᵖᵖ
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 open DividedPowers.TateResolution
 
@@ -226,7 +227,7 @@ end Triangle
 
 section RestrictedModule
 
-open CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule DifferentialGraded.Bimodule
 
 /-- The homomorphism `K_N → B_{N,t}`, read on the graded opposite algebras. -/
 noncomputable def oppKoszulToComparison (f : R) {N t : ℕ} (h : t ≤ N) :
@@ -268,3 +269,4 @@ noncomputable def comparisonRestrictedObject (f : R) {N t : ℕ} (h : t ≤ N) :
 end RestrictedModule
 
 end Koszul
+end Stacks

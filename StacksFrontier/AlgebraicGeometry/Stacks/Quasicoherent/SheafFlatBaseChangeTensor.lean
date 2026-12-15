@@ -44,14 +44,16 @@ half from Stacks 06WM (4); the route above replaces both by the cartesian charac
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -74,9 +76,9 @@ theorem lqcohSheafFbcFppfModules_sheafTensor (F G : fppfModules B S hS 𝒳)
         (FlatFppf.fppfRingedTopos B S hS 𝒳).O).obj
         F).obj G) := by
   have hT : ∀ {z x : 𝒳.val.val.obj} (φ : z ⟶ x),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj)
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -98,9 +100,10 @@ theorem lqcohSheafFbcFppfModules_sheafTensor (F G : fppfModules B S hS 𝒳)
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (FlatFppf.fppfRingedTopos B S hS 𝒳).O).obj F).obj G))).2
       fun _ _ φ hy hy' hφ => hT φ hy hy' (by
-        have : Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
+        have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
         infer_instance)
   exact ⟨hL, hasSheafFlatBaseChangeProperty_of_isIso_restrictionBaseChange B E h S hS _ _ _
     fun φ hz hx hφ => hT φ hz hx hφ⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

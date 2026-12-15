@@ -48,9 +48,10 @@ between values of the currying rule, which is two applications of
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -167,3 +168,4 @@ lemma sheafHomTensorCurryIso_natural (k : K' ⟶ K) (l : L' ⟶ L) (m : M ⟶ M'
 
 end AlgebraicGeometry.RingedSite
 end
+end Stacks

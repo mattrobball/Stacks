@@ -65,15 +65,17 @@ representable with a given underlying natural transformation.
 * [Stacks Project, Tag 048E](https://stacks.math.columbia.edu/tag/048E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- The underlying natural transformation of a morphism of algebraic spaces over `B` is a
@@ -183,3 +185,4 @@ theorem rel_presheafPreRelation_iff (j : PreRelation R U) {T : BigFppfOver site 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

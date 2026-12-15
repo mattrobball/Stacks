@@ -100,27 +100,27 @@ This is **not** [Stacks, Tag 0CA2]; see the module docstring for the three reaso
 theorem eulerCharacteristic_sub_eq_of_eq_mul (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (D D' C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsum : D' = D * C)
-    [((Scheme.Modules.pushforward C.subschemeι).obj
-      ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))).IsCoherent]
-    [D'.closedSubschemeStructureSheaf.IsCoherent]
-    [D.closedSubschemeStructureSheaf.IsCoherent] (N : ℕ)
-    (hfinC : ∀ n < N, FiniteDimensional k (cohomologyOverField k f
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward C.subschemeι).obj
+      ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D'))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D))] (N : ℕ)
+    (hfinC : ∀ n < N, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))) n))
     (hfinD : ∀ n < N,
-      FiniteDimensional k (cohomologyOverField k f D.closedSubschemeStructureSheaf n))
-    (hvanC : ∀ n, N ≤ n → IsZero (cohomologyOverField k f
+      FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D) n))
+    (hvanC : ∀ n, N ≤ n → IsZero (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))) n))
     (hvanD : ∀ n, N ≤ n →
-      IsZero (cohomologyOverField k f D.closedSubschemeStructureSheaf n)) :
-    eulerCharacteristic k f D'.closedSubschemeStructureSheaf -
-        eulerCharacteristic k f D.closedSubschemeStructureSheaf =
-      eulerCharacteristic k f ((Scheme.Modules.pushforward C.subschemeι).obj
+      IsZero (AlgebraicGeometry.cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D) n)) :
+    AlgebraicGeometry.eulerCharacteristic k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D') -
+        AlgebraicGeometry.eulerCharacteristic k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D) =
+      AlgebraicGeometry.eulerCharacteristic k f ((Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))) := by
   obtain ⟨g, hz, hex⟩ := addEffectiveCartierDivisor_shortExact D D' C hD
     (hsum ▸ idealSheafData_mul_le_left D C) hsum
-  have hadd := eulerCharacteristic_add_of_shortExact_of_outer k f hex N hfinC hfinD hvanC hvanD
+  have hadd := AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_outer k f hex N hfinC hfinD hvanC hvanD
   linarith [hadd]
 
 end Stacks.Divisors

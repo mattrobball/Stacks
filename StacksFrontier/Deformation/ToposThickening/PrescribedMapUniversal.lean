@@ -31,10 +31,11 @@ the lower rows (`RingedToposExtensionProblem.rebase`) and transporting it to an 
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ v' u'
@@ -213,7 +214,7 @@ theorem prescribedMapUniversal_siteTransport (hS : S.PrescribedMapUniversal) :
   have : (SheafOfModules.pushforward.{u} (F := e.inverse)
       (siteTransportIdealRingIso K e S).hom).Faithful :=
     SheafOfModules.faithful_pushforward_of_iso _ (siteTransportIdealRingIso K e S)
-  have h := bijective_comp_map_of_transport_of_fullyFaithful
+  have h := CategoryTheory.bijective_comp_map_of_transport_of_fullyFaithful
     (Φ := Deformation.AlgebraExtension.moduleRes K e.inverse X.O) (siteTransportResSquare K e S)
     (Functor.FullyFaithful.ofFullyFaithful _) S.c hS (Iso.refl _) M
   refine (congrArg Function.Bijective (funext fun k => ?_)).mp h
@@ -225,3 +226,4 @@ end SiteTransport
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

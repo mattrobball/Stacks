@@ -30,15 +30,17 @@ raised by one. This is the inductive step of the dévissage.
   `AlgebraicTopology.mono_homologyMap_alexanderWhitney_of_splitting`: the inductive steps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite SimplexCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.SimplexCategory
 
 open scoped Simplicial
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C]
 
@@ -85,8 +87,8 @@ variable (M : SimplicialObject C)
 of the degreewise tensor product with `M` to the tensor product of the alternating face map
 complex of `M` with the alternating face map complex. -/
 public def alexanderWhitneyNatTrans :
-    tensorLeft M ⋙ alternatingFaceMapComplex C ⟶
-      alternatingFaceMapComplex C ⋙ tensorLeftComplex ((alternatingFaceMapComplex C).obj M) where
+    tensorLeft M ⋙ AlgebraicTopology.alternatingFaceMapComplex C ⟶
+      AlgebraicTopology.alternatingFaceMapComplex C ⋙ tensorLeftComplex ((AlgebraicTopology.alternatingFaceMapComplex C).obj M) where
   app N := alexanderWhitney M N
   naturality N _N' g := (alexanderWhitney_naturality_right M N g).symm
 
@@ -160,7 +162,7 @@ product with `M`. -/
 public def mooreSplitting (hr : ∀ q, S.f.app (op ⦋q⦌) ≫ r q = 𝟙 _)
     (hσ : ∀ q, σ q ≫ S.g.app (op ⦋q⦌) = 𝟙 _)
     (hid : ∀ q, r q ≫ S.f.app (op ⦋q⦌) + S.g.app (op ⦋q⦌) ≫ σ q = 𝟙 _) (n : ℕ) :
-    ((S.map (tensorLeft M ⋙ alternatingFaceMapComplex C)).map
+    ((S.map (tensorLeft M ⋙ AlgebraicTopology.alternatingFaceMapComplex C)).map
       (HomologicalComplex.eval C (ComplexShape.down ℕ) n)).Splitting where
   r := M _⦋n⦌ ◁ r n
   s := M _⦋n⦌ ◁ σ n
@@ -185,7 +187,7 @@ public lemma shortExact_map_tensorLeft_alternatingFaceMapComplex
     (hr : ∀ q, S.f.app (op ⦋q⦌) ≫ r q = 𝟙 _)
     (hσ : ∀ q, σ q ≫ S.g.app (op ⦋q⦌) = 𝟙 _)
     (hid : ∀ q, r q ≫ S.f.app (op ⦋q⦌) + S.g.app (op ⦋q⦌) ≫ σ q = 𝟙 _) :
-    (S.map (tensorLeft M ⋙ alternatingFaceMapComplex C)).ShortExact :=
+    (S.map (tensorLeft M ⋙ AlgebraicTopology.alternatingFaceMapComplex C)).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _
     fun n => (mooreSplitting M S r σ hr hσ hid n).shortExact
 
@@ -193,29 +195,29 @@ public lemma shortExact_map_tensorLeft_alternatingFaceMapComplex
 public def tensorSplitting (hr : ∀ q, S.f.app (op ⦋q⦌) ≫ r q = 𝟙 _)
     (hσ : ∀ q, σ q ≫ S.g.app (op ⦋q⦌) = 𝟙 _)
     (hid : ∀ q, r q ≫ S.f.app (op ⦋q⦌) + S.g.app (op ⦋q⦌) ≫ σ q = 𝟙 _) (n : ℕ) :
-    ((S.map (alternatingFaceMapComplex C ⋙
-      tensorLeftComplex ((alternatingFaceMapComplex C).obj M))).map
+    ((S.map (AlgebraicTopology.alternatingFaceMapComplex C ⋙
+      tensorLeftComplex ((AlgebraicTopology.alternatingFaceMapComplex C).obj M))).map
       (HomologicalComplex.eval C (ComplexShape.down ℕ) n)).Splitting where
-  r := tensorGradedHom ((alternatingFaceMapComplex C).obj M)
-    (fun q => (show ((alternatingFaceMapComplex C).obj S.X₂).X q ⟶
-      ((alternatingFaceMapComplex C).obj S.X₁).X q from r q)) n
-  s := tensorGradedHom ((alternatingFaceMapComplex C).obj M)
-    (fun q => (show ((alternatingFaceMapComplex C).obj S.X₃).X q ⟶
-      ((alternatingFaceMapComplex C).obj S.X₂).X q from σ q)) n
-  f_r := tensorHom_comp_tensorGradedHom _ ((alternatingFaceMapComplex C).map S.f) _
+  r := tensorGradedHom ((AlgebraicTopology.alternatingFaceMapComplex C).obj M)
+    (fun q => (show ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X₂).X q ⟶
+      ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X₁).X q from r q)) n
+  s := tensorGradedHom ((AlgebraicTopology.alternatingFaceMapComplex C).obj M)
+    (fun q => (show ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X₃).X q ⟶
+      ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X₂).X q from σ q)) n
+  f_r := tensorHom_comp_tensorGradedHom _ ((AlgebraicTopology.alternatingFaceMapComplex C).map S.f) _
     (fun q => hr q) n
-  s_g := tensorGradedHom_comp_tensorHom _ ((alternatingFaceMapComplex C).map S.g) _
+  s_g := tensorGradedHom_comp_tensorHom _ ((AlgebraicTopology.alternatingFaceMapComplex C).map S.g) _
     (fun q => hσ q) n
-  id := tensorGradedHom_add_comp _ ((alternatingFaceMapComplex C).map S.f)
-    ((alternatingFaceMapComplex C).map S.g) _ _ (fun q => hid q) n
+  id := tensorGradedHom_add_comp _ ((AlgebraicTopology.alternatingFaceMapComplex C).map S.f)
+    ((AlgebraicTopology.alternatingFaceMapComplex C).map S.g) _ _ (fun q => hid q) n
 
 /-- The tensor complexes form a short exact sequence. -/
 public lemma shortExact_map_tensorComplex
     (hr : ∀ q, S.f.app (op ⦋q⦌) ≫ r q = 𝟙 _)
     (hσ : ∀ q, σ q ≫ S.g.app (op ⦋q⦌) = 𝟙 _)
     (hid : ∀ q, r q ≫ S.f.app (op ⦋q⦌) + S.g.app (op ⦋q⦌) ≫ σ q = 𝟙 _) :
-    (S.map (alternatingFaceMapComplex C ⋙
-      tensorLeftComplex ((alternatingFaceMapComplex C).obj M))).ShortExact :=
+    (S.map (AlgebraicTopology.alternatingFaceMapComplex C ⋙
+      tensorLeftComplex ((AlgebraicTopology.alternatingFaceMapComplex C).obj M))).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _
     fun n => (tensorSplitting M S r σ hr hσ hid n).shortExact
 
@@ -274,3 +276,4 @@ end AlgebraicTopology
 
 
 end
+end Stacks

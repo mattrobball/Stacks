@@ -46,13 +46,15 @@ reverse of the order on ideal sheaves. Supports are then antitone in the ideal s
 * [Stacks Project, Tag 0356](https://stacks.math.columbia.edu/tag/0356)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point with values in a field lies on a closed subscheme as soon as its image does.** A
 morphism `g : Spec K ⟶ X` from the spectrum of a field factors through the closed subscheme cut
@@ -63,8 +65,8 @@ The spectrum of a field is reduced, so this is the factorization criterion of
 inclusion of the whole range of `g` in the support; the spectrum of a field has a single point,
 so that inclusion is the one membership. -/
 theorem Scheme.IdealSheafData.exists_lift_subschemeι_iff_mem_support {K : Type u} [Field K]
-    {X : Scheme.{u}} (I : X.IdealSheafData) (g : Spec (.of K) ⟶ X) :
-    (∃ h : Spec (.of K) ⟶ I.subscheme, h ≫ I.subschemeι = g) ↔
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (g : AlgebraicGeometry.Spec (.of K) ⟶ X) :
+    (∃ h : AlgebraicGeometry.Spec (.of K) ⟶ I.subscheme, h ≫ I.subschemeι = g) ↔
       g (IsLocalRing.closedPoint K) ∈ I.support := by
   rw [Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support]
   refine ⟨fun h => h ⟨_, rfl⟩, fun h => ?_⟩
@@ -83,17 +85,18 @@ The two steps are: `V(I)` lies inside the divisor of `s`, which is the maximalit
 with values in a field whose image lies in that support factors through the divisor, which is
 `Scheme.IdealSheafData.exists_lift_subschemeι_iff_mem_support`. -/
 theorem exists_lift_zeroScheme_of_mem_support_of_pullbackGlobalSections_eq_zero
-    {K : Type u} [Field K] (X : Scheme.{u}) (L : X.Modules)
+    {K : Type u} [Field K] (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤))
     (I : X.IdealSheafData) (hs : pullbackGlobalSections I.subschemeι L s = 0)
-    (g : Spec (.of K) ⟶ X) (hg : g (IsLocalRing.closedPoint K) ∈ I.support) :
-    ∃ h : Spec (.of K) ⟶ (zeroScheme X L s).subscheme,
+    (g : AlgebraicGeometry.Spec (.of K) ⟶ X) (hg : g (IsLocalRing.closedPoint K) ∈ I.support) :
+    ∃ h : AlgebraicGeometry.Spec (.of K) ⟶ (zeroScheme X L s).subscheme,
       h ≫ (zeroScheme X L s).subschemeι = g :=
   (Scheme.IdealSheafData.exists_lift_subschemeι_iff_mem_support _ g).mpr
-    (Scheme.IdealSheafData.support_antitone
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone
       (OrderDual.toDual_le_toDual.mp
         ((zeroScheme_isGreatest_vanishingClosedSubscheme X L s).2 hs)) hg)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -131,8 +131,8 @@ public def dualSheafOverIso (X : Scheme.{u}) (U : X.Opens) (F : X.Modules) :
 
 section
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
 
 /-- Modules on the slice site have finite biproducts: they are preadditive and have finite
 products.  Mathlib does not make this an instance, and the finite direct sums of Tag 01CQ need

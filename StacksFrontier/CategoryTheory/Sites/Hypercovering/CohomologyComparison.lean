@@ -77,7 +77,7 @@ universe w v u
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite
 open CategoryTheory.SimplicialObject.Augmented
-open StacksDraft.DerivedSectionsComparison
+open _root_.Stacks.StacksDraft.DerivedSectionsComparison
 
 attribute [local instance] HasDerivedCategory.standard
 

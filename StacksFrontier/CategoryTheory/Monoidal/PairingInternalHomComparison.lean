@@ -142,14 +142,14 @@ variable {C D : Type*} [Category C] [Category D] [mC : MonoidalCategory C] [mD :
 /-- The contraction against the evaluation of the image pairing is the image of the contraction,
 read through the structure maps of the monoidal functor. -/
 theorem μ_comp_map_contraction (E E' M : C) [pE : ExactPairing E E'] :
-    letI := ExactPairing.map F E E'
+    letI := CategoryTheory.ExactPairing.map F E E'
     μ F (M ⊗ E') E ≫ F.map ((tensorRightHomEquiv (M ⊗ E') E E' M).symm (𝟙 _)) =
       δ F M E' ▷ F.obj E ≫
         (tensorRightHomEquiv (F.obj M ⊗ F.obj E') (F.obj E) (F.obj E') (F.obj M)).symm
           (𝟙 _) := by
-  let := ExactPairing.map F E E'
+  let := CategoryTheory.ExactPairing.map F E E'
   simp only [tensorRightHomEquiv, Equiv.coe_fn_symm_mk, id_whiskerRight, Category.id_comp,
-    ExactPairing.map_evaluation, Functor.map_comp, Functor.Monoidal.map_associator,
+    CategoryTheory.ExactPairing.map_evaluation, Functor.map_comp, Functor.Monoidal.map_associator,
     Functor.Monoidal.map_whiskerLeft, Functor.Monoidal.map_rightUnitor,
     MonoidalCategory.whiskerLeft_comp, Category.assoc, Functor.Monoidal.μ_δ_assoc]
 
@@ -167,11 +167,11 @@ theorem map_pairingToInternalHom_comp_homComparison
     (hm : ∀ A B : C, F.map (b₁ A B).hom ≫ m.hom.app (A, B) =
       δ F A B ≫ (b₂ (F.obj A) (F.obj B)).hom)
     (E E' : C) [pE : ExactPairing E E'] (M : C) :
-    letI := ExactPairing.map F E E'
+    letI := CategoryTheory.ExactPairing.map F E E'
     F.map (pairingToInternalHom H₁ T₁ e₁ b₁ E E' M) ≫
         homComparison F H₁ H₂ T₁ T₂ e₁ e₂ m E M =
       δ F M E' ≫ pairingToInternalHom H₂ T₂ e₂ b₂ (F.obj E) (F.obj E') (F.obj M) := by
-  let := ExactPairing.map F E E'
+  let := CategoryTheory.ExactPairing.map F E E'
   have hm' : m.inv.app (M ⊗ E', E) ≫ F.map (b₁ (M ⊗ E') E).inv =
       (b₂ (F.obj (M ⊗ E')) (F.obj E)).inv ≫ μ F (M ⊗ E') E := by
     calc m.inv.app (M ⊗ E', E) ≫ F.map (b₁ (M ⊗ E') E).inv

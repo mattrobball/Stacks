@@ -81,6 +81,7 @@ kernel of the residue map equal to the maximal ideal.
 * [Stacks Project, Tag 06S8](https://stacks.math.columbia.edu/tag/06S8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v v' w
@@ -254,3 +255,4 @@ end ResidueField
 end Deformation
 
 end
+end Stacks

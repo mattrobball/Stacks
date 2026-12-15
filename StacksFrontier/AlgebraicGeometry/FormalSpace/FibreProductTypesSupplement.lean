@@ -46,15 +46,17 @@ but kept in a module of their own, so that that module stays as it is on the bas
   are and `X_red ⟶ Y_red` is locally of finite type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine case of a clause of Stacks 0GBB for a property `P` of fppf sheaves, relative to
 a property `Q` of the first morphism: the fibre product of two affine formal algebraic spaces
@@ -74,7 +76,7 @@ abbrev AffineChartFibreProductStableRel (P : FppfSheaf B S hS → Prop)
     (Q : ∀ {U V : FppfSheaf B S hS}, (U ⟶ V) → Prop) : Prop :=
   ∀ {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s : W ⟶ V),
     IsAffineFormalAlgebraicSpace B S hS U → IsAffineFormalAlgebraicSpace B S hS V →
-    IsAffineFormalAlgebraicSpace B S hS W → Q t → P U → P W → P (pullback t s)
+    IsAffineFormalAlgebraicSpace B S hS W → Q t → P U → P W → P (Limits.pullback t s)
 
 /-- The map-blind affine case of a clause of Stacks 0GBB implies the form relative to any
 property of the chart map: the relative form has one hypothesis more and the same conclusion.
@@ -103,7 +105,7 @@ reductions is representable étale, hence locally of finite type by Stacks 0AJG.
 composes the two. -/
 theorem hasLocallyOfFiniteTypeReduction_chart {X Y V U : FppfSheaf B S hS} {f : X ⟶ Y}
     (hX : IsFormalAlgebraicSpace B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
-    (v : V ⟶ Y) (a : U ⟶ pullback v f) (hV : IsAffineFormalAlgebraicSpace B S hS V)
+    (v : V ⟶ Y) (a : U ⟶ Limits.pullback v f) (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (hv : IsRepresentableEtale B S hS v) (ha : IsRepresentableEtale B S hS a)
     (hfin : HasLocallyOfFiniteTypeReduction B S hS f) :
     HasLocallyOfFiniteTypeReduction B S hS (a ≫ pullback.fst v f) := by
@@ -115,7 +117,7 @@ theorem hasLocallyOfFiniteTypeReduction_chart {X Y V U : FppfSheaf B S hS} {f : 
   have hU : IsFormalAlgebraicSpace B S hS U :=
     isFormalAlgebraicSpace_of_isRepresentableEtale B S hS a hW ha
   have hiU : IsReduction B S hS U
-      (pullback a (pullback.fst (pullback.snd v f) iX))
+      (Limits.pullback a (pullback.fst (pullback.snd v f) iX))
       (pullback.fst a (pullback.fst (pullback.snd v f) iX)) :=
     isReduction_pullback_reduction_of_smooth B S hS hU hW ha.1
       (hasPropertyULift_smooth_of_isRepresentableEtale B S hS ha) hiW
@@ -161,19 +163,19 @@ theorem hasAffineEtaleAtlasWithProperty_pullback_of_chartPullbacks (P : FppfShea
     (hZchart : HasAffineEtaleChartProperty B S hS Z P)
     (h0AJ3f : HasFormalAlgebraicSpaceChartPullbacks B S hS f)
     (h0AJ3g : HasFormalAlgebraicSpaceChartPullbacks B S hS g)
-    (hQ : ∀ (V U : FppfSheaf B S hS) (v : V ⟶ Y) (a : U ⟶ pullback v f),
+    (hQ : ∀ (V U : FppfSheaf B S hS) (v : V ⟶ Y) (a : U ⟶ Limits.pullback v f),
       IsAffineFormalAlgebraicSpace B S hS V → IsRepresentableEtale B S hS v →
       IsAffineFormalAlgebraicSpace B S hS U → IsRepresentableEtale B S hS a →
       Q (a ≫ pullback.fst v f))
     (hPaff : AffineChartFibreProductStableRel B S hS P Q) :
-    HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P := by
+    HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, J, V, v, hVaff, hVet, hVsurj⟩ := hY
   choose I U a hUaff hUet hUsurj using fun j ↦ (h0AJ3f (V j) (v j) (hVaff j) (hVet j)).2
   choose K W b hWaff hWet hWsurj using fun j ↦ (h0AJ3g (V j) (v j) (hVaff j) (hVet j)).2
   refine ⟨Σ j, I j × K j,
-    fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+    fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     fun p ↦ ?_, fun p ↦ ?_, ?_, fun p ↦ ?_⟩
@@ -244,7 +246,7 @@ theorem satisfiesSetTheoreticCondition_pullback_of_isFormalAlgebraicSpace'
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y)
     (hX : IsFormalAlgebraicSpace B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsFormalAlgebraicSpace B S hS Z) :
-    SatisfiesSetTheoreticCondition B S hS (pullback f g) :=
+    SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g) :=
   satisfiesSetTheoreticCondition_pullback_of_hasRepresentableRelativeProducts B S hS f g
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY)
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hX)
@@ -259,13 +261,13 @@ private theorem isFormal_and_atlas_pullback (P : FppfSheaf B S hS → Prop)
     (hZ : IsFormalAlgebraicSpace B S hS Z)
     (hXchart : HasAffineEtaleChartProperty B S hS X P)
     (hZchart : HasAffineEtaleChartProperty B S hS Z P)
-    (hQ : ∀ (V U : FppfSheaf B S hS) (v : V ⟶ Y) (a : U ⟶ pullback v f),
+    (hQ : ∀ (V U : FppfSheaf B S hS) (v : V ⟶ Y) (a : U ⟶ Limits.pullback v f),
       IsAffineFormalAlgebraicSpace B S hS V → IsRepresentableEtale B S hS v →
       IsAffineFormalAlgebraicSpace B S hS U → IsRepresentableEtale B S hS a →
       Q (a ≫ pullback.fst v f))
     (hPaff : AffineChartFibreProductStableRel B S hS P Q) :
-    IsFormalAlgebraicSpace B S hS (pullback f g) ∧
-      HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback f g) ∧
+      HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_chartPullbacks B S hS P Q f g hY
     hXchart hZchart
     (fun _V v _hV hv ↦ isFormalAlgebraicSpace_pullback_of_isRepresentableEtale B S hS v f hX hv)
@@ -289,7 +291,7 @@ theorem isLocallyCountablyIndexed_pullback_unconditional {X Y Z : FppfSheaf B S 
     (g : Z ⟶ Y)
     (hX : IsLocallyCountablyIndexed B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsLocallyCountablyIndexed B S hS Z) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) :=
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) :=
   isFormal_and_atlas_pullback B S hS (IsCountablyIndexed B S hS) (fun _ ↦ True) f g hX.1 hY
     hZ.1
     ((hasAffineEtaleChartProperty_iff_hasAffineEtaleAtlasWithProperty_isCountablyIndexed B S hS X
@@ -314,7 +316,7 @@ theorem isLocallyCountablyIndexedAndClassical_pullback_unconditional {X Y Z : Fp
     (f : X ⟶ Y) (g : Z ⟶ Y) (hX : IsLocallyCountablyIndexedAndClassical B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsLocallyCountablyIndexedAndClassical B S hS Z) :
-    IsLocallyCountablyIndexedAndClassical B S hS (pullback f g) :=
+    IsLocallyCountablyIndexedAndClassical B S hS (Limits.pullback f g) :=
   isFormal_and_atlas_pullback B S hS
     (fun T ↦ IsCountablyIndexed B S hS T ∧ IsClassical B S hS T) (fun _ ↦ True) f g hX.1 hY hZ.1
     ((hasAffineEtaleChartProperty_iff_atlas_isCountablyIndexedAndClassical_unconditional B S hS X
@@ -338,7 +340,7 @@ theorem isLocallyWeaklyAdic_pullback_unconditional {X Y Z : FppfSheaf B S hS} (f
     (g : Z ⟶ Y)
     (hX : IsLocallyWeaklyAdic B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsLocallyWeaklyAdic B S hS Z) :
-    IsLocallyWeaklyAdic B S hS (pullback f g) :=
+    IsLocallyWeaklyAdic B S hS (Limits.pullback f g) :=
   isFormal_and_atlas_pullback B S hS (IsWeaklyAdic B S hS) (fun _ ↦ True) f g hX.1 hY hZ.1
     ((hasAffineEtaleChartProperty_iff_atlas_isWeaklyAdic_unconditional B S hS X
       hX.1).2 hX.2)
@@ -360,7 +362,7 @@ the 0AIM covering condition for the chart cover is \
 theorem isLocallyAdicStar_pullback_unconditional {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y)
     (hX : IsLocallyAdicStar B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsLocallyAdicStar B S hS Z) :
-    IsLocallyAdicStar B S hS (pullback f g) :=
+    IsLocallyAdicStar B S hS (Limits.pullback f g) :=
   isFormal_and_atlas_pullback B S hS (IsAdicStar B S hS) (fun _ ↦ True) f g hX.1 hY hZ.1
     ((hasAffineEtaleChartProperty_iff_atlas_isAdicStar_unconditional B S hS X
       hX.1).2 hX.2)
@@ -415,7 +417,7 @@ theorem isLocallyNoetherian_pullback_unconditional {X Y Z : FppfSheaf B S hS} (f
     (hX : IsLocallyNoetherian B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsLocallyNoetherian B S hS Z)
     (hfin : HasLocallyOfFiniteTypeReduction B S hS f) :
-    IsLocallyNoetherian B S hS (pullback f g) :=
+    IsLocallyNoetherian B S hS (Limits.pullback f g) :=
   isFormal_and_atlas_pullback B S hS (IsNoetherian B S hS)
     (HasLocallyOfFiniteTypeReduction B S hS) f g hX.1 hY hZ.1
     ((hasAffineEtaleChartProperty_iff_atlas_isNoetherian_unconditional B S hS X hX.1).2 hX.2)
@@ -427,3 +429,4 @@ theorem isLocallyNoetherian_pullback_unconditional {X Y Z : FppfSheaf B S hS} (f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

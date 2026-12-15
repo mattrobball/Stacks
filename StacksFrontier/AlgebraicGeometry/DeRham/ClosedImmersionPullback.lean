@@ -75,16 +75,16 @@ variable {X X' S S' : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') 
 /-- **For a closed immersion `f`, the comparison `f_*Ω^•_{X'/S'} ⟶ Rf_*Ω^•_{X'/S'}` is an
 isomorphism**: `f_*` is exact on abelian sheaves, so the unit of its right derived functor is
 invertible. -/
-instance isIso_deRhamPushforwardToDerived : IsIso (deRhamPushforwardToDerived f p') := by
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_deRhamPushforwardToDerived : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived f p') := by
   have := Stacks.ClosedImmersion.preservesHomology_abelianPushforward f.base
     f.isClosedEmbedding
-  have := (abelianPushforward.{u, u} f.base).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  have := (Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (abelianPushforward.{u, u} f.base))
   have hu : IsIso ((abelianPushforward.{u, u} f.base).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (AbelianSheaf X'.toRingedSpace.carrier)).obj
-        (SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras p')
-          (SheafOfModules.deRhamDifferential (deRhamAlgebras p'))))) :=
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p'))))) :=
     NatIso.isIso_app_of_isIso _ _
-  unfold deRhamPushforwardToDerived
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived
   refine @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance ?_
   refine @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance ?_
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hu inferInstance
@@ -94,28 +94,28 @@ map of complexes `Ω^•_{X/S} ⟶ f_*Ω^•_{X'/S'}` kills it on hypercohomolog
 pullback is that map followed by the comparison
 `H^i(X, f_*Ω^•_{X'/S'}) ⟶ H^i(X', Ω^•_{X'/S'})`, which is an isomorphism for a closed
 immersion. -/
-theorem deRhamCohomologyPullback_apply_eq_zero_iff (hcomm : f ≫ p = p' ≫ g) (i : ℤ)
-    (b : deRhamCohomology p i) :
-    (deRhamCohomologyPullback f p p' g hcomm i).hom b = 0 ↔
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_apply_eq_zero_iff (hcomm : f ≫ p = p' ≫ g) (i : ℤ)
+    (b : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomology p i) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f p p' g hcomm i).hom b = 0 ↔
       ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (deRhamAbelianPushforwardMapPlus f p p' g hcomm)))).hom b =
+          (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus f p p' g hcomm)))).hom b =
         0 := by
   let e := (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
     ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-        (deRhamPushforwardToDerived f p') ≫
-      (derivedSectionsPushforwardIso f).inv.app
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived f p') ≫
+      (Stacks.AlgebraicGeometry.Scheme.Hom.derivedSectionsPushforwardIso f).inv.app
         (DerivedCategory.Plus.Q.obj
-          (SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras p')
-            (SheafOfModules.deRhamDifferential (deRhamAlgebras p')))))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+            (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')))))
   have : IsIso e := by
     simp only [e]
     infer_instance
-  have hfac : deRhamCohomologyPullback f p p' g hcomm i =
+  have hfac : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f p p' g hcomm i =
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (deRhamAbelianPushforwardMapPlus f p p' g hcomm))) ≫ e := by
-    simp only [e, deRhamCohomologyPullback, deRhamDerivedSectionsPullback, Functor.map_comp]
+          (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus f p p' g hcomm))) ≫ e := by
+    simp only [e, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback, Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDerivedSectionsPullback, Functor.map_comp]
   simp only [hfac, ConcreteCategory.comp_apply]
   refine ⟨fun h => ?_, fun h => by simp only [h, map_zero]⟩
   have h' := congrArg (inv e).hom h

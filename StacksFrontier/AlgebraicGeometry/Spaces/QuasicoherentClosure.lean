@@ -85,13 +85,15 @@ topology is not closed under infinite intersections.
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -155,6 +157,7 @@ noncomputable def isColimitCokernelCoforkBiprodMap {Q₁ P₁ N₁ Q₂ P₂ N�
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -175,8 +178,8 @@ presentation: the two presenting families of copies of the structure sheaf becom
 indexed by the sum of the two index types, and the biproduct of the two presenting cokernel
 coforks is again one. -/
 theorem HasGlobalPresentation.biprod {M N : SheafOfModules.{m} R} [HasBinaryBiproduct M N]
-    (hM : M.HasGlobalPresentation) (hN : N.HasGlobalPresentation) :
-    (M ⊞ N).HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) (hN : (Stacks.SheafOfModules.HasGlobalPresentation N)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M ⊞ N)) := by
   obtain ⟨I₁, K₁, P₁, Q₁, ι₁, κ₁, ⟨hP₁⟩, ⟨hQ₁⟩, a₁, b₁, hab₁, ⟨hb₁⟩⟩ := hM
   obtain ⟨I₂, K₂, P₂, Q₂, ι₂, κ₂, ⟨hP₂⟩, ⟨hQ₂⟩, a₂, b₂, hab₂, ⟨hb₂⟩⟩ := hN
   let e : uliftForPresentation.{u, v, r, m, max u v r} (M ⊞ N) ≅
@@ -190,27 +193,27 @@ theorem HasGlobalPresentation.biprod {M N : SheafOfModules.{m} R} [HasBinaryBipr
     ⟨?_⟩, ⟨?_⟩, biprod.map a₁ a₂, biprod.map b₁ b₂ ≫ e.inv, ?_, ⟨?_⟩⟩
   · exact isColimitCofanSumOfBinaryCofan hP₁ hP₂ (BinaryBiproduct.isColimit P₁ P₂)
   · exact isColimitCofanSumOfBinaryCofan hQ₁ hQ₂ (BinaryBiproduct.isColimit Q₁ Q₂)
-  · rw [← Category.assoc, biprod_map_comp_biprod_map_eq_zero hab₁ hab₂, zero_comp]
-  · exact (isColimitCokernelCoforkBiprodMap hab₁ hb₁ hab₂ hb₂).ofIsoColimit
+  · rw [← Category.assoc, CategoryTheory.Limits.biprod_map_comp_biprod_map_eq_zero hab₁ hab₂, zero_comp]
+  · exact (CategoryTheory.Limits.isColimitCokernelCoforkBiprodMap hab₁ hb₁ hab₂ hb₂).ofIsoColimit
       (Cofork.ext e.symm rfl)
 
 /-- Restriction to a slice of the site preserves finite limits, hence binary biproducts: it is
 the direct image along `CategoryTheory.Over.forget`. -/
 theorem preservesFiniteLimits_overFunctor (R : Sheaf J RingCat.{r}) (X : C) :
-    PreservesFiniteLimits (overFunctor.{m} R X) :=
-  preservesFiniteLimits_pushforward _
+    PreservesFiniteLimits (_root_.SheafOfModules.overFunctor.{m} R X) :=
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 /-- If the restrictions of `M` and of `N` to a slice of the site have global presentations, so
 does the restriction of their biproduct: restriction preserves finite limits, hence biproducts,
 and a biproduct of globally presented modules is globally presented. -/
 theorem HasGlobalPresentation.over_biprod {M N : SheafOfModules.{m} R}
     [HasBinaryBiproduct M N] (X : C)
-    (hM : (M.over X).HasGlobalPresentation) (hN : (N.over X).HasGlobalPresentation) :
-    ((M ⊞ N).over X).HasGlobalPresentation := by
-  have : PreservesFiniteLimits (overFunctor.{m} R X) := preservesFiniteLimits_overFunctor R X
-  have : (overFunctor.{m} R X).PreservesZeroMorphisms := ⟨fun _ _ ↦ rfl⟩
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over X))) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over X))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((M ⊞ N).over X)) := by
+  have : PreservesFiniteLimits (_root_.SheafOfModules.overFunctor.{m} R X) := preservesFiniteLimits_overFunctor R X
+  have : (_root_.SheafOfModules.overFunctor.{m} R X).PreservesZeroMorphisms := ⟨fun _ _ ↦ rfl⟩
   exact HasGlobalPresentation.of_iso
-    (mapBiprodOfPreservesFiniteLimits (overFunctor.{m} R X) M N).symm
+    (mapBiprodOfPreservesFiniteLimits (_root_.SheafOfModules.overFunctor.{m} R X) M N).symm
     (HasGlobalPresentation.biprod.{max u v, v, r, m} hM hN)
 
 /-- Quasi-coherence is stable under binary biproducts, as soon as having a global presentation
@@ -222,10 +225,10 @@ its members are arrows factoring through members of the two given families, so t
 presentations have to be moved along those factorizations. -/
 theorem IsQuasicoherentOnSite.biprod
     (hres : ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation)
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X)))
     {M N : SheafOfModules.{m} R} [HasBinaryBiproduct M N]
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (M ⊞ N).IsQuasicoherentOnSite where
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N)) :
+    (IsQuasicoherentOnSite (M ⊞ N)) where
   locally_hasGlobalPresentation U := by
     classical
     obtain ⟨I, V, f, hV, hPV⟩ := hM.locally_hasGlobalPresentation U
@@ -254,7 +257,7 @@ variable (R) in
 having a global presentation is stable under restriction along a morphism of the site. -/
 theorem isClosedUnderBinaryProducts_isQuasicoherentOnSite
     (hres : ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation) :
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X))) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderBinaryProducts :=
   ObjectProperty.IsClosedUnderLimitsOfShape.mk' (by
     rintro _ ⟨G, hG⟩
@@ -275,7 +278,7 @@ Stacks 03M1. -/
 @[ega "0 5.1.3" "special case"]
 theorem isClosedUnderBinaryCoproducts_isQuasicoherentOnSite
     (hres : ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation) :
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X))) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderBinaryCoproducts :=
   ObjectProperty.IsClosedUnderColimitsOfShape.mk' (by
     rintro _ ⟨G, hG⟩
@@ -293,10 +296,10 @@ of the direct-sum clause of Stacks 03M1. -/
 @[ega "0 5.1.3" "special case"]
 theorem IsQuasicoherentOnSite.coprod
     (hres : ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation)
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X)))
     (M N : SheafOfModules.{m} R) [HasBinaryCoproduct M N]
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (M ⨿ N).IsQuasicoherentOnSite :=
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N)) :
+    (IsQuasicoherentOnSite (M ⨿ N)) :=
   have := isClosedUnderBinaryCoproducts_isQuasicoherentOnSite R hres
   ObjectProperty.prop_coprod _ M N hM hN
 
@@ -309,7 +312,7 @@ This is the third of the four closure properties that
 empty product is `SheafOfModules.isQuasicoherentOnSite_containsZero` and is unconditional. -/
 theorem isClosedUnderFiniteProducts_isQuasicoherentOnSite
     (hres : ∀ (M : SheafOfModules.{m} R) {X Y : C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation) :
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X))) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderFiniteProducts := by
   have : HasZeroObject (SheafOfModules.{m} R) := hasZeroObject_of_hasTerminal_object
   have := isClosedUnderBinaryProducts_isQuasicoherentOnSite R hres
@@ -320,8 +323,9 @@ end Closure
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 03M1, finite products, on an algebraic space, reduced to restriction-stability of
@@ -337,7 +341,7 @@ over `Scheme.{u}` has objects in `Type (u + 1)`, morphisms in `Type u` and a
 theorem isClosedUnderFiniteProducts_quasicoherentSheaves
     (hres : ∀ (M : Modules.{u, m} B S hS F hF)
       {X Y : (smallEtaleRingedSite B S hS F hF).C}, (X ⟶ Y) →
-      (M.over Y).HasGlobalPresentation → (M.over X).HasGlobalPresentation) :
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over X))) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderFiniteProducts :=
@@ -346,3 +350,4 @@ theorem isClosedUnderFiniteProducts_quasicoherentSheaves
 end AlgebraicGeometry.Space
 
 end
+end Stacks

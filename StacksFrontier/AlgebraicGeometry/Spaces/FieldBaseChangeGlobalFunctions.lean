@@ -23,28 +23,30 @@ sequence is preserved by the flat extension of scalars along `k → K`
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))}
-  {X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
 
 /-- **`k = H⁰(X, 𝒪)` is preserved by field extensions.** For a separated algebraic space `X`
 over a field `k`, flat and of finite presentation over `k`, with `k = H⁰(X, 𝒪_X)`, every field
 extension `K/k` whose spectrum lies in the site has `K = H⁰(X_K, 𝒪_{X_K})`. -/
 theorem bijective_algebraMap_globalFunctions_fieldBaseChange
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hsep : IsSeparated B (Spec (.of k)) hk f)
-    (hflat : IsFlat B (Spec (.of k)) hk f) (hfp : IsFinitePresentation B (Spec (.of k)) hk f)
-    (h : Function.Bijective (algebraMap k (globalFunctions B (Spec (.of k)) hk X)))
-    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K))) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of k)) hk f) (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (h : Function.Bijective (algebraMap k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)))
+    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     Function.Bijective (algebraMap K
-      (globalFunctions B (Spec (.of K)) hK (fieldBaseChange B k hk X K hK))) := by
+      (globalFunctions B (AlgebraicGeometry.Spec (.of K)) hK (fieldBaseChange B k hk X K hK))) := by
   obtain ⟨W, R, p, r₁, r₂, hps, hpe, hR, hW, hRa, -, -, -, -⟩ :=
     exists_affine_atlas_flat_finitePresentation B hX f hsep hflat hfp
   let := siteObjectAlgebra B k W
@@ -56,3 +58,4 @@ theorem bijective_algebraMap_globalFunctions_fieldBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -161,38 +161,38 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 /-- A **constructible flat sheaf of `Λ`-modules** on the small étale site: on a finite
 constructible stratification of every affine open it is locally constant with finite projective
 values. The stratifications are those of Tag 03RW. -/
-public abbrev IsConstructibleFlatModuleSheaf
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) : Prop :=
-  ∀ U : X.obj.affineOpens, ∃ s : ConstructibleStratification B X U.val,
+public abbrev _root_.Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) : Prop :=
+  ∀ U : X.obj.affineOpens, ∃ s : Stacks.AlgebraicGeometry.ConstructibleStratification B X U.val,
     ∀ i, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
-      (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{w} Λ)
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{w} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)
 
 /-- A sheaf isomorphic to a flat constructible sheaf of `Λ`-modules is flat constructible: the
 same stratification works, since restriction to a stratum carries the isomorphism along. -/
-public theorem isConstructibleFlatModuleSheaf_congr
-    {F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) : IsConstructibleFlatModuleSheaf B X Λ G := by
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr
+    {F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ G := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   refine ⟨s, fun i => ?_⟩
   exact Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _
-    (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{w} Λ)
-      (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).mapIso e) (hs i)
+    (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).mapIso e) (hs i)
 
 /-- A constructible flat sheaf of `Λ`-modules is stratumwise locally constant with finitely
 generated values: a finite projective module is finitely generated.  No commutativity or
@@ -200,10 +200,10 @@ Noetherian hypothesis enters, which is what makes this the form of constructibil
 machinery uses over a general coefficient ring; over a Noetherian commutative ring it is
 constructibility in the sense of Tag 03RW part (3), by
 `AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf`. -/
-public theorem isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf
-    {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    IsStratifiedLocallyConstantWith B X Λ (ModuleCat.isFG Λ) F := by
+public theorem _root_.Stacks.AlgebraicGeometry.isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf
+    {F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    Stacks.AlgebraicGeometry.IsStratifiedLocallyConstantWith B X Λ (ModuleCat.isFG Λ) F := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i =>
@@ -212,18 +212,18 @@ public theorem isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModule
 
 /-- A constructible flat sheaf of `Λ`-modules is constructible: on each stratum its finite
 projective constant values are finitely generated. -/
-public theorem isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf
-    {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) : IsConstructibleModuleSheaf B X Λ F :=
-  isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B X Λ hF
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf
+    {F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F :=
+  Stacks.AlgebraicGeometry.isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B X Λ hF
 
-variable [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+variable [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
 
 /-- Constructibility of a sheaf of `Λ`-modules on the small étale site of `X`, as a property of
 objects of the abelian category of all such sheaves. This is the subject of Tag 03RW part (3). -/
-public def isConstructibleModuleSheafProperty :
-    ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) :=
-  fun F => IsConstructibleModuleSheaf B X Λ F
+public def _root_.Stacks.AlgebraicGeometry.isConstructibleModuleSheafProperty :
+    ObjectProperty (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) :=
+  fun F => Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F
 
 end AlgebraicGeometry
 
@@ -231,14 +231,14 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
 
 /-- **Condition (2) of Tag 03TT.** An object of the unbounded derived category of small-étale
 sheaves of `Λ`-modules is represented by a bounded complex of constructible flat sheaves of
@@ -252,11 +252,11 @@ and possibly noncommutative coefficient rings of the trace formula. -/
 @[sga "4½ Rapport 4.6"]
 public def IsRepresentedByConstructibleFlatComplex
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
   ∃ (C : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) (a b : ℤ),
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) (a b : ℤ),
     C.IsStrictlyGE a ∧ C.IsStrictlyLE b ∧
-      (∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (C.X i)) ∧
+      (∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (C.X i)) ∧
       Nonempty (DerivedCategory.Q.obj C ≅ K)
 
 /-- **Tag 03TT, the direction (2) ⟹ (1) for the constructible-cohomology condition.** An
@@ -273,16 +273,16 @@ and then to the cokernel. -/
 @[stacks 03TT "the direction (2) => (1), the constructible-cohomology half, from the weak \
 Serre property `hSerre` of the constructible sheaves of modules"]
 public theorem isConstructible_of_isRepresentedByConstructibleFlatComplex
-    (hSerre : (isConstructibleModuleSheafProperty.{u, w, r} B X Λ).IsWeakSerreClass)
+    (hSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ)))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, w, r} B X Λ K) :
     IsConstructible B X Λ K := by
   have := hSerre
-  set P := isConstructibleModuleSheafProperty.{u, w, r} B X Λ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ
   obtain ⟨C, -, -, -, -, hC, ⟨e⟩⟩ := hK
   have hterm : ∀ j : ℤ, P (C.X j) := fun j =>
-    isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hC j)
+    AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hC j)
   intro i
   have hcycles : P (C.cycles i) :=
     P.prop_of_isLimit_kernelFork (C.cyclesIsKernel i (i + 1) (by simp))
@@ -292,9 +292,9 @@ public theorem isConstructible_of_isRepresentedByConstructibleFlatComplex
       (hterm (i - 1)) hcycles
   exact P.prop_of_iso
     (((DerivedCategory.homologyFunctorFactors
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).app C).symm ≪≫
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).app C).symm ≪≫
       (DerivedCategory.homologyFunctor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).mapIso e)
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).mapIso e)
     hhomology
 
 end Stacks.EtaleCohomology

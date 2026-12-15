@@ -195,9 +195,10 @@ is therefore not needed.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Cohomology.ModuleComparison Stacks.Cohomology.DerivedCompTransport
 
 universe u
@@ -560,3 +561,4 @@ end Identity
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

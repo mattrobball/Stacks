@@ -78,6 +78,7 @@ The attribute is `local`, so no global instance is declared.
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -85,14 +86,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Recognition from a five-term exact sequence -/
@@ -105,14 +107,14 @@ theorem isQuasicoherentOnSite_of_exact₄ {M₀ M₁ M₂ M₃ M₄ : Modules.{u
     (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
     (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₀ : M₀.IsQuasicoherentOnSite) (h₁ : M₁.IsQuasicoherentOnSite)
-    (h₃ : M₃.IsQuasicoherentOnSite) (h₄ : M₄.IsQuasicoherentOnSite) :
-    M₂.IsQuasicoherentOnSite :=
+    (h₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) (h₁ : (SheafOfModules.IsQuasicoherentOnSite M₁))
+    (h₃ : (SheafOfModules.IsQuasicoherentOnSite M₃)) (h₄ : (SheafOfModules.IsQuasicoherentOnSite M₄)) :
+    (SheafOfModules.IsQuasicoherentOnSite M₂) :=
   let := quasicoherentSheaves_isWeakSerreClass_schemeUniverse B S hS F hF
-  ObjectProperty.prop_mid_of_exact₄
+  CategoryTheory.ObjectProperty.prop_mid_of_exact₄
     (fun T hT a b c d ↦
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).prop_obj₂_of_exact T hT a b c d)
+      (CategoryTheory.ObjectProperty.prop_obj₂_of_exact (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)) T hT a b c d))
     w₀ w₁ w₂ e₀ e₁ e₂ h₀ h₁ h₃ h₄
 
 /-- **A term of a long exact sequence of `𝒪_F`-modules is quasi-coherent as soon as its two
@@ -121,9 +123,9 @@ exact and `M₀`, `M₁`, `M₃` are quasi-coherent, then so is `M₂`. -/
 theorem isQuasicoherentOnSite_of_exact_epi {M₀ M₁ M₂ M₃ : Modules.{u, u} B S hS F hF}
     {f₀ : M₀ ⟶ M₁} {f₁ : M₁ ⟶ M₂} {f₂ : M₂ ⟶ M₃} (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact) (he : Epi f₂)
-    (h₀ : M₀.IsQuasicoherentOnSite) (h₁ : M₁.IsQuasicoherentOnSite)
-    (h₃ : M₃.IsQuasicoherentOnSite) :
-    M₂.IsQuasicoherentOnSite :=
+    (h₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) (h₁ : (SheafOfModules.IsQuasicoherentOnSite M₁))
+    (h₃ : (SheafOfModules.IsQuasicoherentOnSite M₃)) :
+    (SheafOfModules.IsQuasicoherentOnSite M₂) :=
   isQuasicoherentOnSite_of_exact₄ B S hS F hF w₀ w₁ (f₃ := (0 : M₃ ⟶ M₃)) (by simp) e₀ e₁
     ((ShortComplex.exact_iff_epi _ rfl).2 he) h₀ h₁ h₃ h₃
 
@@ -134,11 +136,11 @@ quasi-coherent**.  Let `δ : W ⟶ M` with `W` quasi-coherent, and let
 even though `M` itself is not known to be. -/
 theorem isQuasicoherentOnSite_kernel_of_twoStepApproximation
     {W M N : Modules.{u, u} B S hS F hF} (δ : W ⟶ M) (b : M ⟶ N)
-    (hW : W.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (hA : (kernel b).IsQuasicoherentOnSite) : (kernel δ).IsQuasicoherentOnSite :=
+    (hW : (SheafOfModules.IsQuasicoherentOnSite W)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (hA : (SheafOfModules.IsQuasicoherentOnSite (kernel b))) : (SheafOfModules.IsQuasicoherentOnSite (kernel δ)) :=
   let := quasicoherentSheaves_isWeakSerreClass_schemeUniverse B S hS F hF
-  (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-    (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).prop_kernel_of_prop_kernel_comp
+  (CategoryTheory.ObjectProperty.prop_kernel_of_prop_kernel_comp (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
       δ b hW hN hA
 
 /-! ### Recognition at the abutment of a spectral sequence -/
@@ -148,9 +150,9 @@ every bidegree abuts to quasi-coherent modules**: part (4) of Stacks 0132 at the
 the weak Serre class of quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_of_abutsTo {r₀ : ℤ}
     {E : CohomologicalSpectralSequence (Modules.{u, u} B S hS F hF) r₀}
-    {H : ℤ → Modules.{u, u} B S hS F hF} (hE : SpectralSequence.AbutsTo E H) {r : ℤ}
-    (hr : r₀ ≤ r) (hpage : ∀ pq : ℤ × ℤ, ((E.page r hr).X pq).IsQuasicoherentOnSite) (n : ℤ) :
-    (H n).IsQuasicoherentOnSite :=
+    {H : ℤ → Modules.{u, u} B S hS F hF} (hE : CategoryTheory.SpectralSequence.AbutsTo E H) {r : ℤ}
+    (hr : r₀ ≤ r) (hpage : ∀ pq : ℤ × ℤ, (SheafOfModules.IsQuasicoherentOnSite ((E.page r hr).X pq))) (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite (H n)) :=
   let := quasicoherentSheaves_isWeakSerreClass_schemeUniverse B S hS F hF
   hE.prop_of_prop_page
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -160,10 +162,10 @@ theorem isQuasicoherentOnSite_of_abutsTo {r₀ : ℤ}
 quasi-coherent at the nonnegative bidegrees abuts to quasi-coherent modules**. -/
 theorem isQuasicoherentOnSite_of_abutsTo_firstQuadrant {r₀ : ℤ}
     {E : CohomologicalSpectralSequence (Modules.{u, u} B S hS F hF) r₀}
-    {H : ℤ → Modules.{u, u} B S hS F hF} (hE : SpectralSequence.AbutsTo E H) {r : ℤ}
+    {H : ℤ → Modules.{u, u} B S hS F hF} (hE : CategoryTheory.SpectralSequence.AbutsTo E H) {r : ℤ}
     (hr : r₀ ≤ r) (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q)))
-    (hpage : ∀ p q : ℕ, ((E.page r hr).X ((p : ℤ), (q : ℤ))).IsQuasicoherentOnSite) (n : ℤ) :
-    (H n).IsQuasicoherentOnSite :=
+    (hpage : ∀ p q : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((E.page r hr).X ((p : ℤ), (q : ℤ))))) (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite (H n)) :=
   let := quasicoherentSheaves_isWeakSerreClass_schemeUniverse B S hS F hF
   hE.prop_of_prop_page_firstQuadrant
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -172,3 +174,4 @@ theorem isQuasicoherentOnSite_of_abutsTo_firstQuadrant {r₀ : ℤ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

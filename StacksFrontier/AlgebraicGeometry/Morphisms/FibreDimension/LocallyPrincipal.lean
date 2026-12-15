@@ -82,7 +82,7 @@ universe u
 /-- In a quasi-sober space, the closure of a point `y` such that no other point specializes to `y`
 is an irreducible component: any irreducible closed set containing `y` has a generic point, which
 specializes to `y` and is therefore `y` itself. -/
-public theorem closure_singleton_mem_irreducibleComponents_of_forall_specializes
+public theorem _root_.Stacks.closure_singleton_mem_irreducibleComponents_of_forall_specializes
     {T : Type*} [TopologicalSpace T] [QuasiSober T] {y : T}
     (hy : ∀ z : T, z ⤳ y → z = y) :
     closure {y} ∈ irreducibleComponents T := by
@@ -98,7 +98,7 @@ public theorem closure_singleton_mem_irreducibleComponents_of_forall_specializes
 soon as every one of its points lies in such a component. This is the form in which Stacks 053R
 states that a fibre of a closed subscheme is set-theoretically a union of irreducible components
 of the fibre. -/
-public theorem Set.eq_sUnion_irreducibleComponents_of_forall {T : Type*} [TopologicalSpace T]
+public theorem _root_.Stacks.Set.eq_sUnion_irreducibleComponents_of_forall {T : Type*} [TopologicalSpace T]
     (W : Set T) (h : ∀ y ∈ W, ∃ C ∈ irreducibleComponents T, y ∈ C ∧ C ⊆ W) :
     W = ⋃₀ {C : Set T | C ∈ irreducibleComponents T ∧ C ⊆ W} := by
   refine Set.Subset.antisymm (fun y hy => ?_) ?_
@@ -110,7 +110,7 @@ public theorem Set.eq_sUnion_irreducibleComponents_of_forall {T : Type*} [Topolo
 /-- A chain of irreducible closed subsets of a closed set `V` properly contained in an irreducible
 set `C` extends by one step, namely by `C` itself: every member of the chain is contained in `V`,
 which is a proper closed subset of `C`. -/
-public theorem succ_le_topologicalKrullDim_of_ssubset {T : Type*} [TopologicalSpace T]
+public theorem _root_.Stacks.succ_le_topologicalKrullDim_of_ssubset {T : Type*} [TopologicalSpace T]
     {V C : Set T} (hV : IsClosed V) (hCirr : IsIrreducible C) (hVC : V ⊂ C)
     (p : LTSeries (IrreducibleCloseds (↥V))) :
     ((p.length + 1 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim (↥C) := by
@@ -142,13 +142,13 @@ public theorem succ_le_topologicalKrullDim_of_ssubset {T : Type*} [TopologicalSp
 dimension at most `n - 1`. This is how the second paragraph of the proof of Stacks 053R, which
 pins the local dimension of every fibre, bounds the dimension of a component of the fibre of a
 locally principal closed subscheme that is not a component of the fibre itself. -/
-public theorem topologicalKrullDim_le_pred_of_ssubset {T : Type*} [TopologicalSpace T]
+public theorem _root_.Stacks.topologicalKrullDim_le_pred_of_ssubset {T : Type*} [TopologicalSpace T]
     {V C : Set T} (hV : IsClosed V) (hCirr : IsIrreducible C) (hVC : V ⊂ C) {n : ℕ}
     (hn : topologicalKrullDim (↥C) ≤ (n : WithBot ℕ∞)) :
     topologicalKrullDim (↥V) ≤ ((n - 1 : ℕ) : WithBot ℕ∞) := by
   rw [topologicalKrullDim, Order.krullDim]
   refine iSup_le fun p => ?_
-  have h := (succ_le_topologicalKrullDim_of_ssubset hV hCirr hVC p).trans hn
+  have h := (Stacks.succ_le_topologicalKrullDim_of_ssubset hV hCirr hVC p).trans hn
   have h2 : ((p.length + 1 : ℕ) : ℕ∞) ≤ ((n : ℕ) : ℕ∞) := WithBot.coe_le_coe.mp h
   have h' : p.length + 1 ≤ n := by exact_mod_cast h2
   have h'' : ((p.length : ℕ) : ℕ∞) ≤ ((n - 1 : ℕ) : ℕ∞) := by
@@ -196,7 +196,7 @@ public theorem ringKrullDim_stalk_le_one_of_isLocallyPrincipal {X : Scheme.{u}}
   have hminp : (V.property.primeIdealOf ⟨ξ, hξV⟩).asIdeal ∈ (I.ideal V).minimalPrimes := by
     refine ⟨⟨(V.property.primeIdealOf ⟨ξ, hξV⟩).isPrime, hle⟩, ?_⟩
     exact fun q hq hqle => (congrArg PrimeSpectrum.asIdeal (key ⟨q, hq.1⟩ hq.2 hqle)).ge
-  rw [V.property.ringKrullDim_stalk_eq_height ξ hξV]
+  rw [(AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_eq_height V.property ξ hξV)]
   exact_mod_cast Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes (I.ideal V) _ hminp
 
 /-- **Stacks 053R, Noetherian case, the specialization step.** Let `f : X ⟶ S` be a dominant
@@ -219,7 +219,7 @@ public theorem eq_of_specializes_of_isLocallyPrincipal {X S : Scheme.{u}} (f : X
   by_contra hne
   have h1 : ξ' < ξ₁ := ⟨hsp, fun h' => hne (h'.antisymm hsp).eq.symm⟩
   have hξne : genericPoint X ≠ ξ₁ := fun h =>
-    hgen ξ' hξ' (by rw [← hfib, ← h, apply_genericPoint_eq_genericPoint f])
+    hgen ξ' hξ' (by rw [← hfib, ← h, AlgebraicGeometry.apply_genericPoint_eq_genericPoint f])
   have hgX : genericPoint X ⤳ ξ₁ := genericPoint_specializes ξ₁
   have h2 : ξ₁ < genericPoint X := ⟨hgX, fun h' => hξne (hgX.antisymm h').eq⟩
   have a1 := Order.coheight_add_one_le h1

@@ -41,9 +41,10 @@ this is the form in which it meets the étale side.
   `LH₀(G, M(-1)) ≅ (RH⁰(G, Hom(M, μ_n)))^∨`, naturally in `M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 open Stacks.GroupHomology
 open Stacks.Frobenius
 
@@ -52,9 +53,10 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (Λ : Type) [Ring Λ] [Finite Λ]
 
@@ -83,7 +85,7 @@ instance isAddCyclic_cyclotomicIntContinuousModule (n : ℕ) [NeZero n] :
     (AddEquiv.ulift.{u, u + 1} (α := Additive (_root_.rootsOfUnity n kbar))).symm.toAddMonoidHom
     (AddEquiv.ulift.{u, u + 1} (α := Additive (_root_.rootsOfUnity n kbar))).symm.surjective
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- `#μ_n(k̄) = n` for `n` invertible in `k̄`. -/
 theorem natCard_cyclotomicIntContinuousModule (n : ℕ) [NeZero n] (hn : IsUnit (n : kbar)) :
     Nat.card (cyclotomicIntContinuousModule B X f kbar y n).obj.obj.V = n := by
@@ -191,3 +193,4 @@ def geometricDerivedHomologyTwistIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : k)) :
 end AlgebraicGeometry
 
 end
+end Stacks

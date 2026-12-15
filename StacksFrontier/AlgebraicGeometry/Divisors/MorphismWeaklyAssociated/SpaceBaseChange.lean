@@ -48,15 +48,17 @@ point of `WeakAss_{X'/Y'}(F')` above both that point and a given point of `WeakA
 * [Stacks Project, Tag 05DC](https://stacks.math.columbia.edu/tag/05DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -251,7 +253,7 @@ the witness is carried to a representative coming from y' by the ascent of weak 
 along the flat surjective base change identifying the two fibres"]
 theorem exists_isRelativeWeaklyAssociatedPoint_baseChange_of_pointsMap_eq
     (sq : IsPullback g'.hom f'.hom f.hom g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) {x : points B S hS X.obj} {y' : points B S hS Y'.obj}
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {x : points B S hS X.obj} {y' : points B S hS Y'.obj}
     (hx : IsRelativeWeaklyAssociatedPoint B S hS f F x)
     (hy' : pointsMap B S hS Y'.obj g.hom y' = pointsMap B S hS X.obj f.hom x) :
     ∃ x' : points B S hS X'.obj,
@@ -303,3 +305,4 @@ theorem relativeWeaklyAssociatedPoints_baseChange_subset_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -66,6 +66,7 @@ to `Xₙ` and `Mₙ = RΓ(Xₙ, Eₙ ⊗^L Kₙ) ∈ D(Aₙ)`, the derived secti
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -75,13 +76,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Prod
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -137,7 +139,7 @@ def StageSectionsPseudoCoherent : Prop :=
 
 /-- `Spec A` is affine, as an instance on the inverse-limit base object. -/
 instance isAffine_toScheme_limitBaseObject :
-    IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase)) :=
   D.isAffine_limitBaseObject
 
@@ -315,7 +317,7 @@ theorem isIso_limitTensorSections_map_coheratorCounit
     (hE : spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E)
     (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left) :
     IsIso ((D.limitTensorSections E).map (D.coheratorAdjunction.counit.app L)) :=
-  Adjunction.isIso_map_counit_app_of_forall D.coheratorAdjunction
+  CategoryTheory.Adjunction.isIso_map_counit_app_of_forall D.coheratorAdjunction
     (D.limitTensorSectionsAdjunction E hE) (D.qcohDerived_limitTensorSections_leftAdjoint_obj E hE)
     L
 
@@ -356,3 +358,4 @@ end DerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,22 +46,24 @@ annihilator argument there actually consumes.
 * [Stacks Project, Tag 00AE](https://stacks.math.columbia.edu/tag/00AE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Direct image of sheaves of modules along a morphism of schemes is the ringed-space direct
 image.** Mathlib's `AlgebraicGeometry.Scheme.Modules.pushforward f` and the tree's
 `RingedSpaceModuleAdjunction.modulePushforward f.toLRSHom.toShHom` are the same functor: both
 are `SheafOfModules.pushforward` of `Functor.whiskerRight f.c (forget₂ CommRingCat RingCat)`,
 between the same two categories. -/
-theorem Scheme.Modules.pushforward_eq_modulePushforward {Z X : Scheme.{u}} (i : Z ⟶ X) :
-    Scheme.Modules.pushforward i
+theorem Scheme.Modules.pushforward_eq_modulePushforward {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) :
+    AlgebraicGeometry.Scheme.Modules.pushforward i
       = modulePushforward (X := Z.toLocallyRingedSpace.toRingedSpace)
           (Y := X.toLocallyRingedSpace.toRingedSpace) i.toLRSHom.toShHom :=
   rfl
@@ -71,11 +73,11 @@ of a closed immersion `i : Z ⟶ X`, the stalk of `i_* M` is a zero module over 
 
 This is `Stacks.ClosedImmersion.isZero_stalk_modulePushforward_of_notMemRange` carried across
 `Scheme.Modules.pushforward_eq_modulePushforward`. -/
-theorem isZero_stalkFunctor_pushforward_of_notMemRange {Z X : Scheme.{u}} (i : Z ⟶ X)
+theorem isZero_stalkFunctor_pushforward_of_notMemRange {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     (hi : Topology.IsClosedEmbedding (ConcreteCategory.hom i.base)) (M : Z.Modules) (x : X)
     (hx : x ∉ Set.range (ConcreteCategory.hom i.base)) :
     IsZero ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj
-      ((Scheme.Modules.pushforward i).obj M)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M)) :=
   Stacks.ClosedImmersion.isZero_stalk_modulePushforward_of_notMemRange
     (Z := Z.toLocallyRingedSpace.toRingedSpace) (X := X.toLocallyRingedSpace.toRingedSpace)
     i.toLRSHom.toShHom hi M x hx
@@ -86,23 +88,24 @@ at most one element.
 
 This is the shape consumed by the associated-point API, which reads stalks as
 `TopCat.Presheaf.stalk (C := Ab) F.val.presheaf x`. -/
-theorem subsingleton_stalk_pushforward_of_notMemRange {Z X : Scheme.{u}} (i : Z ⟶ X)
+theorem subsingleton_stalk_pushforward_of_notMemRange {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     (hi : Topology.IsClosedEmbedding (ConcreteCategory.hom i.base)) (M : Z.Modules) (x : X)
     (hx : x ∉ Set.range (ConcreteCategory.hom i.base)) :
     Subsingleton (TopCat.Presheaf.stalk (C := Ab.{u})
-      ((Scheme.Modules.pushforward i).obj M).val.presheaf x) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf x) :=
   ModuleCat.subsingleton_of_isZero (isZero_stalkFunctor_pushforward_of_notMemRange i hi M x hx)
 
 /-- **[Stacks, Tag 00AE] for a closed immersion, with the embedding found by instances.** The
 form of `subsingleton_stalk_pushforward_of_notMemRange` that takes `IsClosedImmersion i` rather
 than a bare closed embedding of the underlying spaces. -/
-theorem subsingleton_stalk_pushforward_of_notMemRange' {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (M : Z.Modules) (x : X)
+theorem subsingleton_stalk_pushforward_of_notMemRange' {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (M : Z.Modules) (x : X)
     (hx : x ∉ Set.range (ConcreteCategory.hom i.base)) :
     Subsingleton (TopCat.Presheaf.stalk (C := Ab.{u})
-      ((Scheme.Modules.pushforward i).obj M).val.presheaf x) :=
-  subsingleton_stalk_pushforward_of_notMemRange i (IsClosedImmersion.isClosedEmbedding i) M x hx
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf x) :=
+  subsingleton_stalk_pushforward_of_notMemRange i (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i) M x hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

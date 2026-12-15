@@ -34,6 +34,7 @@ In `AlgebraicGeometry.Space.ComplexesSituation`:
 Nothing here is registered: the remaining hypotheses carry Stacks results not yet proved here.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,15 +44,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-  (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
+  (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
 
 /-- `AlgebraicGeometry.Space.smallerBaseDerivedEquivalence` in the ringed-topos spelling of the
 derived categories: the equivalence induced on derived categories by
@@ -93,14 +95,15 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 open Deformation.Artin
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory complexesCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : ComplexesSituation B S hS)
 
 /-- **Stacks 0DLM, condition (3) of Stacks 07Y4, with Stacks 0DIQ**:
@@ -148,7 +151,7 @@ theorem isStronglyFormallyEffective_complexes_of_derivedExistence_and_negativeEx
         ∀ n : ℕ, (ψ n).hom = (DS.stageDerivedPullbackCompIso n).inv.app K ≫
           (transitionDerivedPullback DS.system DS.B DS.containsLimitBase DS.containsBaseAt DS.X
             n).map (ψ (n + 1)).hom ≫ DS.φ n)
-    (h0DLC : ExistsNegativeExtLocus B S hS) [IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
+    (h0DLC : ExistsNegativeExtLocus B S hS) [AlgebraicGeometry.IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
     IsStronglyFormallyEffective B S hS (complexesFunctor D)
       (complexesFunctor_isFiberedInGroupoids D) :=
   D.isStronglyFormallyEffective_complexes_of_derivedExistence h0DIQ
@@ -157,3 +160,4 @@ theorem isStronglyFormallyEffective_complexes_of_derivedExistence_and_negativeEx
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

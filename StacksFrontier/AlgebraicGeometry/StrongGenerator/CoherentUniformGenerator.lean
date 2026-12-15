@@ -87,17 +87,19 @@ consumes is `StacksFrontier/CategoryTheory/Triangulated/BoundedWindows.lean`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.PerfectComplexes Stacks.TriangulatedGenerators
 open StacksDraft.Perfect.GeomReducedFibre
@@ -129,11 +131,11 @@ operations with the window and the level fixed and \
 module in cohomological degree zero. The name records the route by which the statement was first \
 proved here"]
 theorem exists_uniform_generator_isCoherent_of_diagonalEnvelope
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [IsProper f] [Smooth f] :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     ∃ (m n : ℕ) (𝒢 : X.Modules), 1 ≤ m ∧ 1 ≤ n ∧
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) 𝒢 ∧
-      ∀ F : X.Modules, F.IsCoherent →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), (ObjectProperty.singleton
             ((DerivedCategory.singleFunctor X.Modules 0).obj 𝒢)).isoClosure.shift i
           ).binaryProductsClosure.extensionProductIter n).retractClosure
@@ -159,3 +161,4 @@ theorem exists_uniform_generator_isCoherent_of_diagonalEnvelope
 end AlgebraicGeometry
 
 end
+end Stacks

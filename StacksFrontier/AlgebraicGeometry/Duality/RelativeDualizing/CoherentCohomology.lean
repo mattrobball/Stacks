@@ -109,7 +109,7 @@ associated sheaf of a finite module, so it is quasi-coherent and of finite type;
 Noetherian scheme that is coherence, by [Stacks, Tag 01XZ] (2) ⇒ (1). -/
 theorem isCoherent_homology_of_isDualizingComplex {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) (i : ℤ) :
-    _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
+    Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
   set F := (DerivedCategory.homologyFunctor X.Modules i).obj K with hF
   have hcov : TopologicalSpace.IsOpenCover (fun V : X.affineOpens => V.val) :=
     iSup_affineOpens_eq_top X

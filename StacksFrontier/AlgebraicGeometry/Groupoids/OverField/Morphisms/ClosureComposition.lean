@@ -51,16 +51,18 @@ being a base change of the morphism from the spectrum of a field to `S`.
 * [Stacks Project, Tag 04QD](https://stacks.math.columbia.edu/tag/04QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {k : Type u} [Field k] (G : GroupoidScheme S)
-  (hfield : G.objects.left = Spec (.of k))
+variable {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k] (G : GroupoidScheme S)
+  (hfield : G.objects.left = AlgebraicGeometry.Spec (.of k))
 
 include hfield
 
@@ -93,21 +95,21 @@ noncomputable def reducedClosureGroupoidPreRelation [PerfectField k] :
 /-- The relation `j = (t, s)` of a groupoid scheme whose scheme of objects is the spectrum of a
 field and whose scheme of arrows is quasi-compact is a quasi-compact morphism. -/
 theorem quasiCompact_left_groupoidPreRelation [CompactSpace G.arrows.left] :
-    QuasiCompact (groupoidPreRelation G).left := by
+    AlgebraicGeometry.QuasiCompact (groupoidPreRelation G).left := by
   have hqs : QuasiSeparatedSpace G.objects.left := by rw [hfield]; infer_instance
   have hpb : IsPullback (prod.fst (X := G.objects) (Y := G.objects)).left
       (prod.snd (X := G.objects) (Y := G.objects)).left G.objects.hom G.objects.hom :=
     Over.isPullback_of_binaryFan_isLimit (BinaryFan.mk prod.fst prod.snd)
       (prodIsProd G.objects G.objects)
-  have hqsnd : QuasiSeparated (prod.snd (X := G.objects) (Y := G.objects)).left :=
-    MorphismProperty.of_isPullback hpb (QuasiSeparated.of_quasiSeparatedSpace _)
+  have hqsnd : AlgebraicGeometry.QuasiSeparated (prod.snd (X := G.objects) (Y := G.objects)).left :=
+    MorphismProperty.of_isPullback hpb (AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace _)
   have heq : (groupoidPreRelation G).left ≫
       (prod.snd (X := G.objects) (Y := G.objects)).left = G.source.left := by
     rw [← Over.comp_left]; simp [groupoidPreRelation]
-  have : QuasiCompact ((groupoidPreRelation G).left ≫
+  have : AlgebraicGeometry.QuasiCompact ((groupoidPreRelation G).left ≫
       (prod.snd (X := G.objects) (Y := G.objects)).left) := by
-    rw [heq]; exact quasiCompact_of_compactSpace _
-  exact QuasiCompact.of_comp _ (prod.snd (X := G.objects) (Y := G.objects)).left
+    rw [heq]; exact AlgebraicGeometry.quasiCompact_of_compactSpace _
+  exact AlgebraicGeometry.QuasiCompact.of_comp _ (prod.snd (X := G.objects) (Y := G.objects)).left
 
 /-- **Stacks Project, Tag 04QD.** For a groupoid scheme `(U, R, s, t, c)` over `S` with `U` the
 spectrum of a field and `R` quasi-compact, the scheme-theoretic image of `j = (t, s)` in
@@ -122,10 +124,11 @@ theorem exists_groupoidScheme_image_groupoidPreRelation [CompactSpace G.arrows.l
         (ι.mapObjects = eqToHom hHobjects) ∧
         (ι.mapArrows.left =
           eqToHom (congrArg Over.left hHarrows) ≫ (groupoidPreRelation G).left.imageι) :=
-  have : QuasiCompact (groupoidPreRelationHom G).mapArrows.left :=
+  have : AlgebraicGeometry.QuasiCompact (groupoidPreRelationHom G).mapArrows.left :=
     quasiCompact_left_groupoidPreRelation (k := k) G hfield
   exists_groupoidScheme_image (k := k) (groupoidPreRelationHom G) rfl hfield rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

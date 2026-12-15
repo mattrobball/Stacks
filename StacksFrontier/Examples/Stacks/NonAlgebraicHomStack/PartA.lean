@@ -78,24 +78,24 @@ namespace Stacks.Examples.NonAlgebraicHomStack
 
 section Opens
 
-variable {k : Type u} [Field k] {B : BigFppfSite.{u}} {hS : B.Contains (base k)} {X : Scheme.{u}}
+variable {k : Type u} [Field k] {B : AlgebraicGeometry.BigFppfSite.{u}} {hS : B.Contains (base k)} {X : Scheme.{u}}
   {fX : X ⟶ base k} {hXn : ∀ n, B.Contains (thickening fX n)}
 
 /-- An open of the special fibre lies in every big fppf site containing the special fibre. -/
-theorem contains_open (B : BigFppfSite.{u}) {X : Scheme.{u}} (fX : X ⟶ base k)
+theorem contains_open (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (fX : X ⟶ base k)
     (hXn : ∀ n, B.Contains (thickening fX n)) (V : (thickening fX 0).Opens) :
     B.Contains V.toScheme :=
-  Scheme.size_lt_of_isOpenImmersion V.ι (hXn 0)
+  AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion V.ι (hXn 0)
 
 /-- An open `V` of the special fibre `X₀`, as an object of the big fppf site over `S`. -/
-def openObj (B : BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k)
+def openObj (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k)
     (hXn : ∀ n, B.Contains (thickening fX n)) (V : (thickening fX 0).Opens) :
-    BigFppfOver B (base k) hS :=
+    AlgebraicGeometry.BigFppfOver B (base k) hS :=
   Over.mk (Y := B.obj (contains_open B fX hXn V))
     (ObjectProperty.homMk (V.ι ≫ thickeningToTotal fX 0 ≫ fX))
 
 /-- The inclusion `V ⟶ X₀` in the big fppf site over `S`. -/
-def openHom (B : BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k)
+def openHom (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k)
     (hXn : ∀ n, B.Contains (thickening fX n)) (V : (thickening fX 0).Opens) :
     openObj B hS fX hXn V ⟶ thickeningObj B hS fX hXn 0 :=
   Over.homMk (ObjectProperty.homMk (X := B.obj (contains_open B fX hXn V)) (Y := B.obj (hXn 0))
@@ -104,7 +104,7 @@ def openHom (B : BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}} (f
       rfl)
 
 /-- An open `V` of the special fibre `X₀`, as an object of the localization at `X₀`. -/
-abbrev openOverObj (B : BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}}
+abbrev openOverObj (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}}
     (fX : X ⟶ base k) (hXn : ∀ n, B.Contains (thickening fX n)) (V : (thickening fX 0).Opens) :
     Over (thickeningObj B hS fX hXn 0) :=
   Over.mk (openHom B hS fX hXn V)
@@ -171,7 +171,7 @@ end Opens
 
 section Cover
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}}
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k)) {X : Scheme.{u}}
   (fX : X ⟶ base k) (hXn : ∀ n, B.Contains (thickening fX n))
 
 /-- The family `{V₀ ⟶ X₀, V₁ ⟶ X₀}` of two opens of the special fibre, in the big fppf site over
@@ -187,7 +187,7 @@ covering family of the site refines the open cover (Stacks 03WX,
 `AlgebraicGeometry.bigFppfOver_openCoverData`). -/
 theorem twoOpenCover_mem (V₀ V₁ : (thickening fX 0).Opens) (h : V₀ ⊔ V₁ = ⊤) :
     (twoOpenCover B hS fX hXn V₀ V₁).sieve₀ ∈
-      BigFppfOver.topology B (base k) hS (thickeningObj B hS fX hXn 0) := by
+      AlgebraicGeometry.BigFppfOver.topology B (base k) hS (thickeningObj B hS fX hXn 0) := by
   classical
   let O : (thickening fX 0) → (thickening fX 0).Opens := fun y => if y ∈ V₀ then V₀ else V₁
   have hO : TopologicalSpace.IsOpenCover O := by
@@ -198,12 +198,12 @@ theorem twoOpenCover_mem (V₀ V₁ : (thickening fX 0).Opens) (h : V₀ ⊔ V�
       have : y ∈ V₀ ⊔ V₁ := h ▸ trivial
       exact (TopologicalSpace.Opens.mem_sup.mp this).resolve_left hy
   obtain ⟨I, W, a, r, hcov, hsub⟩ :=
-    bigFppfOver_openCoverData B (base k) hS (T := thickeningObj B hS fX hXn 0) O hO
+    AlgebraicGeometry.bigFppfOver_openCoverData B (base k) hS (T := thickeningObj B hS fX hXn 0) O hO
   refine GrothendieckTopology.superset_covering _ ?_ hcov
   intro T g hg
   obtain ⟨i, h', rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
   refine Sieve.downward_closed _ ?_ h'
-  have hmem : ∀ e : Fin 2, (∀ y, (BigFppfOver.toScheme B (base k) hS).map (a i) y ∈
+  have hmem : ∀ e : Fin 2, (∀ y, (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (a i) y ∈
       ![V₀, V₁] e) → (twoOpenCover B hS fX hXn V₀ V₁).sieve₀ (a i) := by
     intro e he
     let φ := liftOpen (![V₀, V₁] e) (Over.mk (a i)) he
@@ -221,7 +221,7 @@ theorem twoOpenCover_mem (V₀ V₁ : (thickening fX 0).Opens) (h : V₀ ⊔ V�
 /-- The localization of the big fppf site at an object has finite products: binary products are
 fibre products over the object. -/
 theorem hasFiniteProducts_over_bigFppfOver {S : Scheme.{u}} {hS' : B.Contains S}
-    (U : BigFppfOver B S hS') :
+    (U : AlgebraicGeometry.BigFppfOver B S hS') :
     HasFiniteProducts (Over U) :=
   have : HasBinaryProducts (Over U) := Over.ConstructProducts.over_binaryProduct_of_pullback
   hasFiniteProducts_of_has_binary_and_terminal
@@ -232,7 +232,7 @@ end Cover
 
 section Cocycle
 
-variable {k : Type u} [Field k] {B : BigFppfSite.{u}} {hS : B.Contains (base k)} {X : Scheme.{u}}
+variable {k : Type u} [Field k] {B : AlgebraicGeometry.BigFppfSite.{u}} {hS : B.Contains (base k)} {X : Scheme.{u}}
   {fX : X ⟶ base k} {hXn : ∀ n, B.Contains (thickening fX n)}
   {V₀ V₁ : (thickening fX 0).Opens}
 
@@ -264,7 +264,7 @@ def toInter {n : ℕ} (l : Fin (n + 1) → Fin 2) (i i' : Fin (n + 1)) (hi : l i
     rw [hi'] at h₁
     exact ⟨h₀, h₁⟩
 
-variable (F : (BigFppfOver B (base k) hS)ᵒᵖ ⥤ AddCommGrpCat.{a})
+variable (F : (AlgebraicGeometry.BigFppfOver B (base k) hS)ᵒᵖ ⥤ AddCommGrpCat.{a})
   (σ : F.obj (op (openObj B hS fX hXn (V₀ ⊓ V₁))))
 
 /-- **The glueing cocycle.** Its value over `Vᵢ ×_{X₀} Vⱼ` is `0` for `i = j`, the pullback of
@@ -454,26 +454,26 @@ lemma eq_of_uliftSheafFunctor_eq {C : Type*} [Category.{u} C] {J : GrothendieckT
 
 section PointsSheaf
 
-variable {B : BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W} (G : Over W) [GrpObj G]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W} (G : Over W) [GrpObj G]
   [IsCommMonObj G] (hG : B.Contains G.left)
 
-lemma pointsSheaf_toMul_sub {T : BigFppfOver B W hW}
-    (x y : (pointsSheaf B W hW G hG).obj.obj (op T)) :
+lemma pointsSheaf_toMul_sub {T : AlgebraicGeometry.BigFppfOver B W hW}
+    (x y : (AlgebraicGeometry.pointsSheaf B W hW G hG).obj.obj (op T)) :
     Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G) (x - y) =
       Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G) x /
         Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G) y :=
   rfl
 
-lemma pointsSheaf_toMul_nsmul {T : BigFppfOver B W hW}
-    (x : (pointsSheaf B W hW G hG).obj.obj (op T)) (N : ℕ) :
+lemma pointsSheaf_toMul_nsmul {T : AlgebraicGeometry.BigFppfOver B W hW}
+    (x : (AlgebraicGeometry.pointsSheaf B W hW G hG).obj.obj (op T)) (N : ℕ) :
     Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G) (N • x) =
       Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G) x ^ N :=
   rfl
 
-lemma pointsSheaf_toMul_map {T T' : BigFppfOver B W hW} (f : T ⟶ T')
-    (x : (pointsSheaf B W hW G hG).obj.obj (op T')) :
+lemma pointsSheaf_toMul_map {T T' : AlgebraicGeometry.BigFppfOver B W hW} (f : T ⟶ T')
+    (x : (AlgebraicGeometry.pointsSheaf B W hW G hG).obj.obj (op T')) :
     Additive.toMul (α := (Over.post B.inclusion).obj T ⟶ G)
-        ((pointsSheaf B W hW G hG).obj.map f.op x) =
+        ((AlgebraicGeometry.pointsSheaf B W hW G hG).obj.map f.op x) =
       (Over.post B.inclusion).map f ≫ Additive.toMul (α := (Over.post B.inclusion).obj T' ⟶ G) x :=
   rfl
 
@@ -489,17 +489,17 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ base k)
 `S ⟶ Spec k`. -/
 theorem thickeningToTotal_comp_baseToField :
     thickeningToTotal fX 0 ≫ fX ≫ Situation.baseToField = (specialFibre fX ↘ Spec (.of k)) := by
-  change pullback.fst fX (adicThickeningι _ _ 0) ≫ fX ≫ _ =
-    pullback.snd fX (adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫ _
+  change pullback.fst fX (AlgebraicGeometry.adicThickeningι _ _ 0) ≫ fX ≫ _ =
+    pullback.snd fX (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫ _
   rw [pullback.condition_assoc]
   congr 1
-  simp only [adicThickeningι, Situation.baseToField, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [AlgebraicGeometry.adicThickeningι, Situation.baseToField, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 /-- The special fibre of a morphism locally of finite type over `k⟦t⟧` is locally of finite type
 over `k`: `k ⟶ k⟦t⟧ / (t)` is surjective. -/
 theorem locallyOfFiniteType_specialFibre [LocallyOfFiniteType fX] :
     LocallyOfFiniteType (specialFibre fX ↘ Spec (.of k)) := by
-  change LocallyOfFiniteType (pullback.snd fX (adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫
+  change LocallyOfFiniteType (pullback.snd fX (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫
     Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k ⧸ uniformizer k ^ (0 + 1)))))
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
       (algebraMap k (PowerSeries k ⧸ uniformizer k ^ (0 + 1))))) := by
@@ -519,11 +519,11 @@ end SpecialFibre
 
 section Translation
 
-variable {k : Type u} [Field k] (sit : Situation k) {B : BigFppfSite.{u}}
+variable {k : Type u} [Field k] (sit : Situation k) {B : AlgebraicGeometry.BigFppfSite.{u}}
   {hS : B.Contains (base k)} {hXn : ∀ n, B.Contains (thickening sit.f n)}
 
 /-- An open of the special fibre, as a scheme over `S`. -/
-abbrev openOverBase (B : BigFppfSite.{u}) (hS : B.Contains (base k))
+abbrev openOverBase (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k))
     (hXn : ∀ n, B.Contains (thickening sit.f n)) (V : (thickening sit.f 0).Opens) : Over (base k) :=
   (Over.post B.inclusion).obj (openObj B hS sit.f hXn V)
 
@@ -542,7 +542,7 @@ fibre to `A = A₀ ×_k S` is a morphism over `k` from `V` to `A₀`; the biject
 def sectionMulEquiv (V : (thickening sit.f 0).Opens) :
     (openOverBase sit B hS hXn V ⟶ sit.abelianScheme) ≃*
       (openOver (specialFibre sit.f ↘ Spec (.of k)) V ⟶ sit.A₀) :=
-  (overPullbackHomMulEquiv Situation.baseToField sit.A₀ _).symm.trans
+  (AlgebraicGeometry.overPullbackHomMulEquiv Situation.baseToField sit.A₀ _).symm.trans
     { toFun := fun g => (openOverBaseIso sit V).hom ≫ g
       invFun := fun g => (openOverBaseIso sit V).inv ≫ g
       left_inv := fun g => by simp
@@ -572,7 +572,7 @@ variable {k : Type u} [Field k]
 /-- An abelian variety over `k` which is not zero has positive dimension: a zero-dimensional one
 is a point, and its unit section is then a surjective closed immersion onto a reduced scheme. -/
 theorem pos_topologicalKrullDim_of_not_isIso (A₀ : Over (Spec (.of k))) [GrpObj A₀]
-    [IsAbelianVariety k A₀] (h : ¬ IsIso A₀.hom) : 0 < topologicalKrullDim A₀.left := by
+    [AlgebraicGeometry.IsAbelianVariety k A₀] (h : ¬ IsIso A₀.hom) : 0 < topologicalKrullDim A₀.left := by
   by_contra hle
   have hle : topologicalKrullDim A₀.left ≤ 0 := not_lt.mp hle
   have hsub : Subsingleton A₀.left := by
@@ -601,17 +601,17 @@ object `U` of the big fppf site over `S` and an abelian sheaf `A`, there is an i
 map from the first Čech cohomology `Ȟ¹(𝒰, A ⊗ ULift)` of the universe lift of `A` to `H¹(U, A)`:
 the comparison of Stacks 0A6G, followed by the identifications of the cohomology of the universe
 lift, of the cohomology of the localized site, and of the universe of the `Ext`-groups. -/
-theorem exists_injective_cechH1_to_H' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS) (E : PreZeroHypercover.{0} U)
-    (hE : E.sieve₀ ∈ BigFppfOver.topology B S hS U)
-    (A : Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})
-    [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})] :
+theorem exists_injective_cechH1_to_H' (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : AlgebraicGeometry.BigFppfOver B S hS) (E : PreZeroHypercover.{0} U)
+    (hE : E.sieve₀ ∈ AlgebraicGeometry.BigFppfOver.topology B S hS U)
+    (A : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})] :
     ∃ χ : Stacks.CechSite.cechH1 E
         ((Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u}
-          (BigFppfOver.topology B S hS)).obj A).obj →+ Sheaf.H'.{w} A 1 U,
+          (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj A).obj →+ Sheaf.H'.{w} A 1 U,
       Function.Injective χ := by
-  let J := BigFppfOver.topology B S hS
+  let J := AlgebraicGeometry.BigFppfOver.topology B S hS
   let : HasSheafify J AddCommGrpCat.{u + 1} :=
     Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, 0} (J := J)
   let : J.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
@@ -627,21 +627,21 @@ theorem exists_injective_cechH1_to_H' (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
   let : (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, 0}
       (J := J.over U)
-  let : ∀ V : BigFppfOver B S hS, HasSheafify (J.over V) AddCommGrpCat.{u} :=
-    fun V => BigFppfOver.hasSheafify_over_abelian B S hS V
-  let : ∀ V : BigFppfOver B S hS, HasExt.{u} (Sheaf (J.over V) AddCommGrpCat.{u}) :=
-    fun V => BigFppfOver.hasExt_over_abelian B S hS V
-  let : HasExt.{u} (Sheaf J AddCommGrpCat.{u}) := BigFppfOver.hasExt_abelian B S hS
+  let : ∀ V : AlgebraicGeometry.BigFppfOver B S hS, HasSheafify (J.over V) AddCommGrpCat.{u} :=
+    fun V => AlgebraicGeometry.BigFppfOver.hasSheafify_over_abelian B S hS V
+  let : ∀ V : AlgebraicGeometry.BigFppfOver B S hS, HasExt.{u} (Sheaf (J.over V) AddCommGrpCat.{u}) :=
+    fun V => AlgebraicGeometry.BigFppfOver.hasExt_over_abelian B S hS V
+  let : HasExt.{u} (Sheaf J AddCommGrpCat.{u}) := AlgebraicGeometry.BigFppfOver.hasExt_abelian B S hS
   let : EnoughInjectives (Sheaf J AddCommGrpCat.{u}) :=
-    BigFppfOver.enoughInjectives_abelian B S hS
+    AlgebraicGeometry.BigFppfOver.enoughInjectives_abelian B S hS
   let : J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    BigFppfOver.wEqualsLocallyBijective_abelian B S hS
+    AlgebraicGeometry.BigFppfOver.wEqualsLocallyBijective_abelian B S hS
   have : EssentiallySmall.{u} (Over U) := Stacks.essentiallySmall_over U
   let : (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   let G := (Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u} J).obj A
   let c := Stacks.CechSite.cechH1ToSliceH.{0} J E hE G
-  let e₁ : Sheaf.H'.{u} A 1 U ≃+ Sheaf.H'.{w} A 1 U := Abelian.Ext.chgUnivAddEquiv
+  let e₁ : Sheaf.H'.{u} A 1 U ≃+ Sheaf.H'.{w} A 1 U := CategoryTheory.Abelian.Ext.chgUnivAddEquiv
   let e₂ : Sheaf.H'.{u} A 1 U ≃+ Sheaf.H.{u} (A.over U) 1 :=
     Stacks.Cohomology.Torsors.overClassEquiv J A U
   let e₃ : Sheaf.H.{u} (A.over U) 1 ≃+ Sheaf.H.{u + 1}
@@ -661,12 +661,12 @@ abbrev specialFibreToField (sit : Situation k) : specialFibre sit.f ⟶ Spec (.o
 `V₀ ∩ V₁`. If `H¹(X₀, A)` is torsion then some positive multiple of the glueing class of `σ`
 vanishes, so there are sections `s₀` over `V₀` and `s₁` over `V₁` whose restrictions to `V₀ ∩ V₁`
 differ by `N σ`. -/
-theorem exists_sections_of_isAddTorsion {k : Type u} [Field k] (B : BigFppfSite.{u})
+theorem exists_sections_of_isAddTorsion {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (base k)) {X : Scheme.{u}} (fX : X ⟶ base k)
     (hXn : ∀ n, B.Contains (thickening fX n))
-    (A : Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})
-    [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
+    (A : Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
     (V₀ V₁ : (thickening fX 0).Opens) (hcov : V₀ ⊔ V₁ = ⊤)
     (σ : A.obj.obj (op (openObj B hS fX hXn (V₀ ⊓ V₁))))
     (htors : IsAddTorsion (Sheaf.H' A 1 (thickeningObj B hS fX hXn 0))) :
@@ -679,7 +679,7 @@ theorem exists_sections_of_isAddTorsion {k : Type u} [Field k] (B : BigFppfSite.
   obtain ⟨χ, hχ⟩ := exists_injective_cechH1_to_H' B (base k) hS _ E
     (twoOpenCover_mem B hS fX hXn V₀ V₁ hcov) A
   let F := ((Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u}
-    (BigFppfOver.topology B (base k) hS)).obj A).obj
+    (AlgebraicGeometry.BigFppfOver.topology B (base k) hS)).obj A).obj
   let σ' : F.obj (op (openObj B hS fX hXn (V₀ ⊓ V₁))) := ULift.up σ
   let z := twistCocycleOf (B := B) (hS := hS) (fX := fX) (hXn := hXn) (V₀ := V₀) (V₁ := V₁) F σ'
   obtain ⟨N, hNpos, hN⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp
@@ -694,13 +694,13 @@ theorem exists_sections_of_isAddTorsion {k : Type u} [Field k] (B : BigFppfSite.
 and a morphism `σ : V₀ ∩ V₁ ⟶ A₀` over `k`, if `H¹(X₀, A)` is torsion then some positive multiple
 of the glueing class of `σ` vanishes, so there are morphisms `t₀ : V₀ ⟶ A₀` and `t₁ : V₁ ⟶ A₀`
 over `k` with `t₁ = t₀ · σᴺ` on `V₀ ∩ V₁`. -/
-theorem exists_relation_of_isAddTorsion (sit : Situation k) (B : BigFppfSite.{u})
+theorem exists_relation_of_isAddTorsion (sit : Situation k) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (base k))
-    [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
     (V₀ V₁ : (thickening sit.f 0).Opens) (hcov : V₀ ⊔ V₁ = ⊤)
     (σk : openOver (specialFibreToField sit) (V₀ ⊓ V₁) ⟶ sit.A₀)
-    (htors : IsAddTorsion (Sheaf.H' (pointsSheaf B (base k) hS sit.abelianScheme
+    (htors : IsAddTorsion (Sheaf.H' (AlgebraicGeometry.pointsSheaf B (base k) hS sit.abelianScheme
       (sit.contains_abelianScheme hS)) 1
         (thickeningObj B hS sit.f (sit.contains_thickening hS) 0))) :
     ∃ N, 0 < N ∧ ∃ (t₀ : openOver (specialFibreToField sit) V₀ ⟶ sit.A₀)
@@ -712,7 +712,7 @@ theorem exists_relation_of_isAddTorsion (sit : Situation k) (B : BigFppfSite.{u}
   let σ : Additive (openOverBase sit B hS hXn (V₀ ⊓ V₁) ⟶ sit.abelianScheme) :=
     Additive.ofMul ((sectionMulEquiv sit (hS := hS) (hXn := hXn) (V₀ ⊓ V₁)).symm σk)
   obtain ⟨N, hNpos, s₀, s₁, hA⟩ := exists_sections_of_isAddTorsion B hS sit.f hXn
-    (pointsSheaf B (base k) hS sit.abelianScheme (sit.contains_abelianScheme hS)) V₀ V₁ hcov σ htors
+    (AlgebraicGeometry.pointsSheaf B (base k) hS sit.abelianScheme (sit.contains_abelianScheme hS)) V₀ V₁ hcov σ htors
   let S₀ : openOverBase sit B hS hXn V₀ ⟶ sit.abelianScheme := Additive.toMul s₀
   let S₁ : openOverBase sit B hS hXn V₁ ⟶ sit.abelianScheme := Additive.toMul s₁
   have hmul : (Over.post B.inclusion).map (openIncl (B := B) (hS := hS) (hXn := hXn)
@@ -743,11 +743,11 @@ point `a₀ ∈ A₀(k)` of infinite order (`Stacks.Groupoids.exists_not_isOfFin
 and `0` on the rest `W'`: the trivial torsors on the components glued with the twist `a₀` at `x₀`.
 A multiple `N` of the class vanishing gives sections over `V₀` and `V₁` which agree on `W'` and
 differ by `N a₀` on `W''`, and going around the loop with Stacks 0AEN gives `N a₀ = 0`. -/
-theorem not_isAddTorsion_H1_specialFibre (sit : Situation k) (B : BigFppfSite.{u})
+theorem not_isAddTorsion_H1_specialFibre (sit : Situation k) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (base k))
-    [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
-    ¬ IsAddTorsion (Sheaf.H' (pointsSheaf B (base k) hS sit.abelianScheme
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
+    ¬ IsAddTorsion (Sheaf.H' (AlgebraicGeometry.pointsSheaf B (base k) hS sit.abelianScheme
       (sit.contains_abelianScheme hS)) 1
         (thickeningObj B hS sit.f (sit.contains_thickening hS) 0)) := by
   classical
@@ -757,7 +757,7 @@ theorem not_isAddTorsion_H1_specialFibre (sit : Situation k) (B : BigFppfSite.{u
   have := sit.isProper
   have := sit.isNoetherian
   have : LocallyOfFiniteType (specialFibreToField sit) := locallyOfFiniteType_specialFibre sit.f
-  have : IsNoetherian (thickening sit.f 0) := isNoetherian_thickening sit.f 0
+  have : AlgebraicGeometry.IsNoetherian (thickening sit.f 0) := isNoetherian_thickening sit.f 0
   -- a point of infinite order
   obtain ⟨a, ha⟩ := Stacks.Groupoids.exists_not_isOfFinAddOrder sit.not_isAlgebraic_finite sit.A₀
     (pos_topologicalKrullDim_of_not_isIso sit.A₀ sit.nonzero)

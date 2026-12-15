@@ -46,13 +46,15 @@ Consequently effective descent at a single property `P` supplies representabilit
 * [Stacks Project, Tag 0265](https://stacks.math.columbia.edu/tag/0265)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
@@ -61,33 +63,33 @@ namespace Space
 /-- A property of morphisms of schemes which is Zariski local on the target and descends along
 the surjective flat quasi-compact morphisms descends along the surjective flat morphisms of
 finite presentation. -/
-theorem descendsAlong_fppf (Q : MorphismProperty Scheme.{u})
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)] [IsZariskiLocalAtTarget Q] :
-    Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+theorem descendsAlong_fppf (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)] [AlgebraicGeometry.IsZariskiLocalAtTarget Q] :
+    Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   inferInstance
 
 /-- Étale morphisms satisfy fppf descent: if the base change of `g` along a surjective flat
 morphism of finite presentation is étale, then so is `g`. -/
 theorem etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation :
-    MorphismProperty.DescendsAlong (@Etale.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-  have : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+    MorphismProperty.DescendsAlong (@AlgebraicGeometry.Etale.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
   descendsAlong_fppf _
 
 /-- Surjective morphisms satisfy fppf descent: if the base change of `g` along a surjective
 flat morphism of finite presentation is surjective, then so is `g`. -/
 theorem surjective_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation :
-    MorphismProperty.DescendsAlong (@Surjective.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+    MorphismProperty.DescendsAlong (@AlgebraicGeometry.Surjective.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   descendsAlong_fppf _
 
 /-- A surjective étale morphism of schemes is surjective, flat and locally of finite
 presentation. -/
-theorem surjective_inf_flat_inf_locallyOfFinitePresentation_of_etale {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hs : Surjective f) (he : Etale f) :
-    (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) f :=
-  have : Etale f := he
+theorem surjective_inf_flat_inf_locallyOfFinitePresentation_of_etale {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hs : AlgebraicGeometry.Surjective f) (he : AlgebraicGeometry.Etale f) :
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
+  have : AlgebraicGeometry.Etale f := he
   ⟨⟨hs, inferInstance⟩, inferInstance⟩
 
 /-! ### Separated locally quasi-finite morphisms -/
@@ -95,9 +97,9 @@ theorem surjective_inf_flat_inf_locallyOfFinitePresentation_of_etale {X Y : Sche
 /-- An immersion of schemes is separated and locally quasi-finite. -/
 @[ega "IV 1.2.2" "(i), immersions"]
 theorem isImmersion_le_isSeparated_inf_locallyQuasiFinite :
-    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u}) := fun _ _ f hf ↦
+    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ f hf ↦
   have : _root_.AlgebraicGeometry.IsImmersion f := hf
   ⟨inferInstance, inferInstance⟩
 
@@ -105,16 +107,16 @@ theorem isImmersion_le_isSeparated_inf_locallyQuasiFinite :
 quasi-finite. -/
 @[ega "I 5.5.1" "more general"]
 theorem monomorphisms_inf_locallyOfFiniteType_le_isSeparated_inf_locallyQuasiFinite :
-    (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) ≤
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u}) := fun _ _ f hf ↦
+    (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) ≤
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ f hf ↦
   have : Mono f := hf.1
-  have : LocallyOfFiniteType f := hf.2
+  have : AlgebraicGeometry.LocallyOfFiniteType f := hf.2
   ⟨inferInstance, inferInstance⟩
 
 /-! ### Descending a property along a surjective étale chart -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ Y` be a *representable* morphism of presheaves on the big fppf site of `S`, let
 `g : yoneda.obj U ⟶ Y` be a surjective étale chart of its target, and let `r` be a base change of
@@ -122,16 +124,16 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 along the surjective flat morphisms of finite presentation, then `f` itself is representable with
 `Q`. -/
 theorem presheaf_of_surjectiveEtaleChart_of_descendsAlong
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f)
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A ⟶ X} {r : A ⟶ yoneda.obj U}
     (sq : IsPullback m r f g)
@@ -141,9 +143,9 @@ theorem presheaf_of_surjectiveEtaleChart_of_descendsAlong
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hf fun a k ↦ ?_
   have hwsq : IsPullback (hs.rep.fst k) (yoneda.map (hs.rep.snd k)) g k := hs.rep.isPullback k
-  have hwsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hs.rep.snd k)) :=
+  have hwsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hs.rep.snd k)) :=
     hs.property_snd k
-  have hwet : Etale ((BigFppfOver.toScheme B S hS).map (hs.rep.snd k)) :=
+  have hwet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hs.rep.snd k)) :=
     he.property k (hs.rep.fst k) (hs.rep.snd k) hwsq
   have pbC : IsPullback (pullback.fst (hf.snd k) (hs.rep.snd k))
       (pullback.snd (hf.snd k) (hs.rep.snd k)) (hf.snd k) (hs.rep.snd k) :=
@@ -154,7 +156,7 @@ theorem presheaf_of_surjectiveEtaleChart_of_descendsAlong
     rw [hwsq.w]
     exact (pbC.map yoneda).paste_horiz (hf.isPullback k)
   exact MorphismProperty.of_isPullback_of_descendsAlong
-    (Q := (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}))
+    (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (pbC.map (BigFppfOver.toScheme B S hS)).flip
     (surjective_inf_flat_inf_locallyOfFinitePresentation_of_etale _ hwsurj hwet)
     (hr.property (hs.rep.fst k) _ _ (hbig.of_right' sq))
@@ -165,18 +167,18 @@ finite presentation. Let `f : X ⟶ Y` be a morphism of presheaves with `X` and 
 `g` be a surjective étale chart of `Y` along which the base change of `f` is representable with
 both `P` and `Q`. Then `f` is representable with `Q`. -/
 theorem presheaf_of_surjectiveEtaleChart_of_descent
-    {P Q : MorphismProperty Scheme.{u}} [P.RespectsIso] [Q.RespectsIso]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso] [Q.RespectsIso]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hYs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hVP : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g))
     (hVQ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
@@ -189,8 +191,8 @@ theorem presheaf_of_surjectiveEtaleChart_of_descent
 property `P` implies it at every property `Q ≤ P` which descends along the surjective flat
 morphisms of finite presentation. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_le
-    {P Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS P) (hQP : Q ≤ P) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS Q := by
   intro X Y f hX hY a c h q hqs hqe A m r sq hr
@@ -199,11 +201,11 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_le
       (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS) hQP) _ hr
   have hP := hdesc f hX hY h q hqs hqe m r sq hrP
   have hqs' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqs
   have hqe' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqe
   exact presheaf_of_surjectiveEtaleChart_of_descendsAlong hP.rep hqs' hqe'
@@ -218,41 +220,41 @@ separated, locally quasi-finite, surjective and étale morphism of schemes. Then
 representable, surjective and étale. -/
 theorem presheaf_surjective_and_etale_of_surjectiveEtaleChart
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      ((@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u})))
+      ((@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hYs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g))
     (hVs : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g))
     (hVe : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   have _hsurj := surjective_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   have _hetale := etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u}) := .inf
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := .inf
   have _hri : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite :
-        MorphismProperty Scheme.{u}) := inferInstance
-  have _hrie : MorphismProperty.RespectsIso (@Etale.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
+  have _hrie : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   ⟨presheaf_of_surjectiveEtaleChart_of_descent hdesc hX hYs hs he hV hVs,
     presheaf_of_surjectiveEtaleChart_of_descent hdesc hX hYs hs he hV hVe⟩
@@ -262,3 +264,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

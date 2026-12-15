@@ -56,7 +56,7 @@ inclusion is initial.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex (plusDerivedObj)
+open _root_.Stacks.CochainComplex (plusDerivedObj)
 
 universe u
 
@@ -121,7 +121,7 @@ instance isIso_smallEtaleComplexPullbackComparison_id (a : ℤ) {X Y : Scheme.{u
       (((smallEtalePullbackAb f).mapHomologicalComplex (ComplexShape.up ℤ)).obj G) a] :
     IsIso (smallEtaleComplexPullbackComparison a f G _ (𝟙 _)) := by
   let : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
   have : IsIso (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map
       (𝟙 (((smallEtalePullbackAb f).mapHomologicalComplex (ComplexShape.up ℤ)).obj G))) :
         (smallEtalePullbackAb f).mapHomotopyCategoryPlus.obj (CochainComplex.plusHomotopyObj a G) ⟶
@@ -456,7 +456,7 @@ theorem derivedPullbackHigherDirectImageColimit_aux (K₀ : PlusAb (DX.obj (op i
         derivedProjectionMap (aboveMorphism γ i₀) (cX.whisker (aboveInclusion i₀))
             (cS.whisker (aboveInclusion i₀)) hcS' p j' (aboveLevelPullback i₀ K₀ j') _
             (derivedLimitPullbackComparison i₀ K₀ j')) ∧
-      IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
+      CategoryTheory.Limits.IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
         (fun {j j'} c => derivedPullbackTransition γ cS i₀ p K₀ (j := j) (j' := j') c)
         ((homologyAb cS.pt p).obj ((derivedPushforwardAb (limitMorphism (aboveMorphism γ i₀)
           (cX.whisker (aboveInclusion i₀)) (cS.whisker (aboveInclusion i₀)) hcS')).obj
@@ -499,7 +499,7 @@ theorem derivedPullbackHigherDirectImageColimit_aux (K₀ : PlusAb (DX.obj (op i
       ((complexHigherDirectImageSystem (aboveMorphism γ i₀) p a
         (aboveComplexSystem i₀ G)).pullbackDiagramMap_comp (cS.whisker E) c c'),
     fun c => cocone_of_isoSystem θ eB hT hψ hcoc c,
-    (IsSystemColimit.iff_of_isoSystem θ eB hT hψ).1 hcol⟩
+    (CategoryTheory.Limits.IsSystemColimit.iff_of_isoSystem θ eB hT hψ).1 hcol⟩
 
 include hcX hcS in
 /-- Let `I` be a directed set, `g_i : X_i ⟶ S_i` an inverse system of
@@ -523,7 +523,7 @@ theorem derivedPullbackHigherDirectImageColimit (K₀ : PlusAb (DX.obj (op i₀)
             (fun j => limitMorphism_comp_π γ cX cS hcS ((aboveInclusion i₀).obj j)) j =
           derivedPullbackLeg γ cX cS i₀ p K₀ (limitMorphism γ cX cS hcS)
             (fun j => limitMorphism_comp_π γ cX cS hcS ((aboveInclusion i₀).obj j)) j') ∧
-      IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
+      CategoryTheory.Limits.IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
         (fun {j j'} c => derivedPullbackTransition γ cS i₀ p K₀ (j := j) (j' := j') c)
         ((homologyAb cS.pt p).obj ((derivedPushforwardAb (limitMorphism γ cX cS hcS)).obj
           ((derivedPullbackAb (cX.π.app (op i₀))).obj K₀)))
@@ -542,7 +542,7 @@ theorem derivedPullbackHigherDirectImageColimit (K₀ : PlusAb (DX.obj (op i₀)
       (∀ {j j' : (Set.Ici i₀)ᵒᵖ} (c : j ⟶ j'),
         derivedPullbackTransition γ cS i₀ p K₀ c ≫ derivedPullbackLeg γ cX cS i₀ p K₀ h w j =
           derivedPullbackLeg γ cX cS i₀ p K₀ h w j') ∧
-      IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
+      CategoryTheory.Limits.IsSystemColimit (derivedPullbackTerm γ cS i₀ p K₀)
         (fun {j j'} c => derivedPullbackTransition γ cS i₀ p K₀ (j := j) (j' := j') c)
         ((homologyAb cS.pt p).obj ((derivedPushforwardAb h).obj
           ((derivedPullbackAb (cX.π.app (op i₀))).obj K₀)))

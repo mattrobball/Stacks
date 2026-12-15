@@ -29,7 +29,7 @@ chain, with that one input replaced, and reuse its hypothesis-free lemmas.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -49,15 +49,15 @@ theorem nonempty_zpowId_pullback_iso_of_symmetric_of_hasCubeRelation
     [AlgebraicGeometry.IsAbelianVariety k A]
     (hcr : HasCubeRelation A)
     (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (e : pullbackOver (ι : A ⟶ A) N ≅ N) (n : ℤ) :
     Nonempty (pullbackOver ((𝟙 A : A ⟶ A) ^ n) N ≅ schemeTensorPower A.left N hN (n * n)) := by
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver ((𝟙 A : A ⟶ A) ^ n) N hN)
     (Stacks.SheafOfModules.isInvertible_schemeTensorPower A.left N hN (n * n))).mp ?_
   have hι : pullbackPicardClass (ι : A ⟶ A).left N hN =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf N hN :=
-    (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _ _ hN).mpr
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N hN :=
+    (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _ _ hN).mpr
       ⟨e⟩
   have key := zpowIdPicardClass_eq_of_hasCubeRelation A N hN hcr n
   rw [hι, ← add_smul, triangularNumber_add_triangularNumber_neg] at key
@@ -84,7 +84,7 @@ theorem isFinite_zpow_id_left_of_hasCubeRelation
   have hample : Stacks.Ample.IsAmple A.left (pullbackOver ((𝟙 A : A ⟶ A) ^ d) N) :=
     (Stacks.RelativeVeryAmple.isAmple_congr _ _
       (f ≪≫ Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso A.left N (d * d))).mpr hpow
-  exact isFinite_of_isProper_of_isAmple_modulePullback _ (isAffineHom_fromSpecResidueField A) N
+  exact AlgebraicGeometry.isFinite_of_isProper_of_isAmple_modulePullback _ (isAffineHom_fromSpecResidueField A) N
     hample
 
 /-- A finite multiplication-by-`d` morphism on an abelian variety is surjective. -/
@@ -93,9 +93,9 @@ private theorem surjective_zpow_id_left_of_isFinite
     [IsFinite ((𝟙 A : A ⟶ A) ^ d).left] : Surjective ((𝟙 A : A ⟶ A) ^ d).left :=
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   have := isLocallyNoetherian_left A
-  have : IsNoetherian A.left := {}
-  surjective_of_isFinite_of_topologicalKrullDim_le _
-    (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
+  have : AlgebraicGeometry.IsNoetherian A.left := {}
+  AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le _
+    (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
 
 /-- **Multiplication by a nonzero integer on an abelian variety is flat**, given the cube
 relation for `A`. It is finite (`isFinite_zpow_id_left_of_hasCubeRelation`), hence surjective,
@@ -110,16 +110,16 @@ theorem flat_zpow_id_left_of_hasCubeRelation
   have := smooth_hom A
   have := isLocallyNoetherian_left A
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
-  have : IsNoetherian A.left := {}
+  have : AlgebraicGeometry.IsNoetherian A.left := {}
   have hsurj := surjective_zpow_id_left_of_isFinite A d
   have hdom : IsDominant ((𝟙 A : A ⟶ A) ^ d).left := inferInstance
-  have hS := Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k A.hom
+  have hS := AlgebraicGeometry.Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k A.hom
   rw [Flat.iff_flat_stalkMap]
   intro x
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom x
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
-  exact flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
-    (ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom x
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom (((𝟙 A : A ⟶ A) ^ d).left x)
+  exact AlgebraicGeometry.flat_stalkMap_of_quasiFiniteAt _ x (Scheme.Hom.quasiFiniteAt _ x)
+    (AlgebraicGeometry.ringKrullDim_stalk_eq_of_locallyQuasiFinite _ hS x)
 
 /-- **Multiplication by a nonzero integer on an abelian variety is finite locally free**, given
 the cube relation for `A`: it is finite and flat, over a locally Noetherian base. -/
@@ -143,10 +143,10 @@ theorem degreeOver_zpow_id_left_of_hasCubeRelation
     haveI : Surjective ((𝟙 A : A ⟶ A) ^ d).left :=
       have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
       have := isLocallyNoetherian_left A
-      have : IsNoetherian A.left := {}
-      surjective_of_isFinite_of_topologicalKrullDim_le _
-        (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
-    degreeOver ((𝟙 A : A ⟶ A) ^ d).left = d.natAbs ^ (2 * abelianVarietyDimension A) := by
+      have : AlgebraicGeometry.IsNoetherian A.left := {}
+      AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le _
+        (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
+    AlgebraicGeometry.degreeOver ((𝟙 A : A ⟶ A) ^ d).left = d.natAbs ^ (2 * abelianVarietyDimension A) := by
   have := isFinite_zpow_id_left_of_hasCubeRelation A hcr d hd
   have := surjective_zpow_id_left_of_isFinite A d
   set f := ((𝟙 A : A ⟶ A) ^ d).left with hfdef
@@ -156,14 +156,14 @@ theorem degreeOver_zpow_id_left_of_hasCubeRelation
   obtain ⟨e₁⟩ := nonempty_zpowId_pullback_iso_of_symmetric_of_hasCubeRelation A hcr N hN e d
   have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N := hN
   have hfp : f ≫ A.hom = A.hom := zpow_id_left_comp_hom A d
-  have : IsVariety k (f ≫ A.hom) := by rw [hfp]; infer_instance
+  have : AlgebraicGeometry.IsVariety k (f ≫ A.hom) := by rw [hfp]; infer_instance
   have : IsProper (f ≫ A.hom) := by rw [hfp]; infer_instance
-  have h0BEX := selfIntersectionNumber_pullback_of_isFinite k A.hom f g hdim N
+  have h0BEX := AlgebraicGeometry.selfIntersectionNumber_pullback_of_isFinite k A.hom f g hdim N
   have hcongr : ∀ {p p' : A.left ⟶ Spec (.of k)} (h : p = p') [IsProper p] [IsProper p']
       (M : A.left.Modules) [SheafOfModules.IsInvertible A.left.presheaf
           A.left.ringCatSheaf.property M],
-      selfIntersectionNumber k p (𝟙 A.left) g hdim.le M =
-        selfIntersectionNumber k p' (𝟙 A.left) g hdim.le M := by
+      AlgebraicGeometry.selfIntersectionNumber k p (𝟙 A.left) g hdim.le M =
+        AlgebraicGeometry.selfIntersectionNumber k p' (𝟙 A.left) g hdim.le M := by
     intro p p' h _ _ M _
     subst h
     rfl
@@ -176,13 +176,13 @@ theorem degreeOver_zpow_id_left_of_hasCubeRelation
       Stacks.SheafOfModules.Invertible.tensorPower A.left.presheaf A.left.ringCatSheaf.property N
         ((m : ℕ) : ℤ) :=
     e₁ ≪≫ eqToIso (by rw [hcast]; rfl)
-  rw [selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) g _ _ _ e₂,
-    selfIntersectionNumber_tensorPower] at h0BEX
-  have hpos := selfIntersectionNumber_pos k A.hom (𝟙 A.left) g hdim N
+  rw [AlgebraicGeometry.selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) g _ _ _ e₂,
+    AlgebraicGeometry.selfIntersectionNumber_tensorPower] at h0BEX
+  have hpos := AlgebraicGeometry.selfIntersectionNumber_pos k A.hom (𝟙 A.left) g hdim N
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple A.left N hNa)
-  have key : (degreeOver f : ℤ) = (m : ℤ) ^ g :=
+  have key : (AlgebraicGeometry.degreeOver f : ℤ) = (m : ℤ) ^ g :=
     (mul_right_cancel₀ hpos.ne' h0BEX).symm
-  have : degreeOver f = m ^ g := by exact_mod_cast key
+  have : AlgebraicGeometry.degreeOver f = m ^ g := by exact_mod_cast key
   rw [this, hm, ← pow_two, ← pow_mul]
 
 /-- **Multiplication by a nonzero integer `d` on an abelian variety is finite locally free of
@@ -200,9 +200,9 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_hasCubeRelation
   have := isFinite_zpow_id_left_of_hasCubeRelation A hcr d hd
   have := isFiniteLocallyFree_zpow_id_left_of_hasCubeRelation A hcr d hd
   have := surjective_zpow_id_left_of_isFinite A d
-  have hgen := genericPoint_eq_of_surjective ((𝟙 A : A ⟶ A) ^ d).left
-  have h := isFiniteLocallyFreeOfRank_degreeOver ((𝟙 A : A ⟶ A) ^ d).left hgen
-    (preimage_genericPoint_of_locallyQuasiFinite _ hgen)
+  have hgen := AlgebraicGeometry.genericPoint_eq_of_surjective ((𝟙 A : A ⟶ A) ^ d).left
+  have h := AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver ((𝟙 A : A ⟶ A) ^ d).left hgen
+    (AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite _ hgen)
   rwa [degreeOver_zpow_id_left_of_hasCubeRelation A hcr d hd] at h
 
 end Stacks.Groupoids

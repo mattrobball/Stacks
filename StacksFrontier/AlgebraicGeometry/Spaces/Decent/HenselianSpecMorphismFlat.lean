@@ -53,17 +53,19 @@ neighborhood at its distinguished point, together with its containment in the ch
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ElementaryEtaleNeighborhood
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   {x : points B S hS F} (U : ElementaryEtaleNeighborhood B S hS F hF x)
 
@@ -73,21 +75,21 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
   [Algebra (U.scheme.left.obj.presheaf.stalk U.point) R]
   [IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
     (IsLocalRing.ResidueField (U.scheme.left.obj.presheaf.stalk U.point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **The morphism of schemes `Spec(𝒪^h_{X, x}) ⟶ W` is flat.**  It is the spectrum of the
 structure map of the henselization followed by `Spec(𝒪_{W, w}) ⟶ W`; a henselization is flat
 over its base ring and the morphism from the spectrum of a local ring of a scheme is flat. -/
-theorem flat_specToScheme : Flat (U.specToScheme R) := by
+theorem flat_specToScheme : AlgebraicGeometry.Flat (U.specToScheme R) := by
   have hmod : Module.Flat (U.scheme.left.obj.presheaf.stalk U.point) R :=
     IsLocalRing.IsHenselization.flat
       (L := IsLocalRing.ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
-  have h1 : Flat (Spec.map (CommRingCat.ofHom
+  have h1 : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R))) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr hmod)
-  have h2 : Flat (U.scheme.left.obj.fromSpecStalk U.point) :=
-    _root_.AlgebraicGeometry.flat_fromSpecStalk _ _
-  exact MorphismProperty.comp_mem @Flat _ _ h1 h2
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr hmod)
+  have h2 : AlgebraicGeometry.Flat (U.scheme.left.obj.fromSpecStalk U.point) :=
+    flat_fromSpecStalk _ _
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ h1 h2
 
 /-- **The canonical morphism `c_x : Spec(𝒪^h_{X, x}) ⟶ X` is flat.**  It factors as the
 morphism of the site `Spec(𝒪^h_{X, x}) ⟶ W`, whose underlying morphism of schemes is flat by
@@ -116,7 +118,7 @@ end ElementaryEtaleNeighborhood
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -131,7 +133,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **The canonical morphism `c_ξ : Spec(𝒪^h_{X, ξ}) ⟶ X` at the generic point of a prime
 divisor is flat.** -/
@@ -159,3 +161,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

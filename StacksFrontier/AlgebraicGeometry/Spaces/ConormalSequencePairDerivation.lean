@@ -58,15 +58,17 @@ a `Y`-derivation of `𝒪_X` composed with `g^♯` is a `Y`-derivation of `𝒪_
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of sheaves of rings on the small étale site, as a shortcut instance for
 `HasLimit (cospan f g)`. -/
@@ -82,7 +84,7 @@ variable {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj) (g :
 /-- The sheaf of rings of pairs `(b, a)` of a section `b` of `𝒪_X` and a section `a` of
 `g^{-1}𝒪_{X'}` with the same image in `i_*𝒪_Z`. -/
 noncomputable abbrev subspaceFibreRing : Sheaf (SmallEtale.topology B S hS X.obj) RingCat.{u} :=
-  pullback (structureSharp B S hS (subspaceInclusion B S hS X Z))
+  Limits.pullback (structureSharp B S hS (subspaceInclusion B S hS X Z))
     (structureSharpRingInverseImage B S hS g ≫ structureSharp B S hS (subspaceInclusion B S hS X Z))
 
 /-- The first projection of `AlgebraicGeometry.Space.subspaceFibreRing`. -/
@@ -529,11 +531,11 @@ theorem derivation_d_eq_zero_of_isZero_sheafOfDifferentials {T : AlgebraicSpaces
 /-- The underlying morphism of sheaves of sets of the adjoint form of the first arrow of
 Stacks 05ZA is the inclusion of the ideal followed by the unit derivation. -/
 theorem moduleSheafFunctor_map_conormalSequenceIdealDifferential (b : X ⟶ Y) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (conormalSequenceIdealDifferential B S hS Z b) =
       Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z) ≫
         derivationHom B S hS b _ (conormalSequenceUnitDerivation B S hS Z b) :=
-  Sheaf.hom_ext_sections fun U e ↦
+  CategoryTheory.Sheaf.hom_ext_sections fun U e ↦
     conormalSequenceIdealDifferential_val_app_apply B S hS Z b U e
 
 /-- **The composite of the conormal map of Stacks 04CP and the first arrow of Stacks 05ZA
@@ -553,16 +555,16 @@ theorem idealSheafMap_comp_conormalSequenceIdealDifferential_eq_zero (q : X' ⟶
   have hE := derivation_d_eq_zero_of_isZero_sheafOfDifferentials B S hS q hΩ _ E V s.val
   refine Eq.trans ?_ (hE.trans rfl)
   change ((smallToposMorphismTypeU B S hS g).pushforward.map
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (conormalSequenceIdealDifferential B S hS Z (g ≫ q)))).hom.app V
-      (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+      (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS g).homEquiv _ _
           (idealSheafMap B S hS Z W g f hsq))).hom.app V s) = _
   rw [moduleSheafFunctor_map_conormalSequenceIdealDifferential B S hS Z (g ≫ q),
     Functor.map_comp]
   change ((smallToposMorphismTypeU B S hS g).pushforward.map
       (derivationHom B S hS (g ≫ q) _ (conormalSequenceUnitDerivation B S hS Z (g ≫ q)))).hom.app V
-      (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+      (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS g).homEquiv _ _ (idealSheafMap B S hS Z W g f hsq)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
           (Stacks.Sheaves.ToposPullback.submoduleInclSheafSets
@@ -575,3 +577,4 @@ end Composite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

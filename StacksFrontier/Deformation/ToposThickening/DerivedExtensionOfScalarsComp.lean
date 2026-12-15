@@ -45,9 +45,10 @@ Stacks 0DIY, which are adjunction transposes.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d' d₀ v' u u'
 
@@ -256,7 +257,7 @@ derived restriction along `f'` and then along `g` with derived restriction along
 compatible with the commutations of the three functors with the shift. -/
 instance commShift_restrictionOnDerivedCompIso_hom :
     NatTrans.CommShift (restrictionOnDerivedCompIso.{d, d', d₀} g hg).hom ℤ := by
-  refine NatTrans.commShift_of_whiskerLeft DerivedCategory.Q _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft DerivedCategory.Q _ ?_
   have h : Functor.whiskerLeft DerivedCategory.Q
         (restrictionOnDerivedCompIso.{d, d', d₀} g hg).hom =
       (restrictionOnDerivedCompFactors.{d, d', d₀} g).hom ≫
@@ -275,3 +276,4 @@ instance commShift_restrictionOnDerivedCompIso_hom :
 end Deformation.ComplexLift
 
 end
+end Stacks

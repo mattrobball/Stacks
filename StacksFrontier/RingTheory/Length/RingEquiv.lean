@@ -15,9 +15,11 @@ itself and of its quotients.
 * `Module.quotient_length_eq_of_ringEquiv`: the same for the quotients by an ideal and its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- The length of a commutative ring over itself is invariant under a ring equivalence. -/
 public theorem length_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) :
@@ -51,3 +53,4 @@ public theorem quotient_length_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommR
 end Module
 
 end
+end Stacks

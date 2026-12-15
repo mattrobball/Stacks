@@ -53,19 +53,21 @@ computed in the fppf modules is an étale sheaf with the same underlying preshea
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Kernel
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Reading an fppf sheaf of modules as an étale sheaf of modules, as a functor: neither the
 underlying presheaves of modules nor the maps change. -/
@@ -109,7 +111,7 @@ theorem hasFlatBaseChangePropertySheaf_kernel_of_isCartesianBetweenAffines
 
 end Kernel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] FlatFppf.hasSheafify_addCommGrpCat
@@ -133,7 +135,7 @@ big étale site `E` with the same cutoff as the big fppf site `B`. -/
   read with the inverse image of sheaves of modules as in the source -- and Q(Ker φ) is coherent \
   and is the kernel of φ in Coh(O_X)"]
 theorem kernel_mem_lqcohFbc_and_isCoherent_coherator_kernel
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳)}
     (hF : IsCoherent B S hS 𝒳 F) (hG : IsCoherent B S hS 𝒳 G) (φ : F ⟶ G) :
     (IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (kernel φ).val ∧
@@ -161,3 +163,4 @@ theorem kernel_mem_lqcohFbc_and_isCoherent_coherator_kernel
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

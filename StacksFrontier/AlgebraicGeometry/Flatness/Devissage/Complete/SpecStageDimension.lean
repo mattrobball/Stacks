@@ -68,9 +68,11 @@ closed by `le_antisymm`.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Along a finite map of algebras, a prime in the fibre support downstairs is the contraction
 of a prime in the fibre support upstairs.** A prime `lp` of `B` in the support of the finite
@@ -161,3 +163,4 @@ public theorem topologicalKrullDim_fiberSupport_eq_of_fiber_eq {R S A B N M : Ty
 end Module
 
 end
+end Stacks

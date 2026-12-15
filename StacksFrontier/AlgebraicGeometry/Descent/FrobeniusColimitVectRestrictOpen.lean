@@ -49,16 +49,18 @@ open composes on the nose with no generators to match.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (p : ℕ) [Fact p.Prime] {X X' Z E : Scheme.{u}}
+variable (p : ℕ) [Fact p.Prime] {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -67,21 +69,21 @@ variable (p : ℕ) [Fact p.Prime] {X X' Z E : Scheme.{u}}
 through the centre to its preimage in the modification. -/
 def squareRestrictQ (U : X.Opens) : (e ⁻¹ᵁ z ⁻¹ᵁ U).toScheme ⟶ (b ⁻¹ᵁ U).toScheme :=
   q.resLE (b ⁻¹ᵁ U) (e ⁻¹ᵁ z ⁻¹ᵁ U)
-    (by rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, hw])
+    (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hw])
 
 /-- The restriction of `q` followed by the inclusion of `b⁻¹ U` is the inclusion of `e⁻¹ z⁻¹ U`
 followed by `q`. -/
 @[reassoc (attr := simp)]
 theorem squareRestrictQ_ι (U : X.Opens) :
     squareRestrictQ b z q e hw U ≫ (b ⁻¹ᵁ U).ι = (e ⁻¹ᵁ z ⁻¹ᵁ U).ι ≫ q :=
-  Scheme.Hom.resLE_comp_ι _ _
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 /-- **The restricted square commutes.** -/
 theorem squareRestrict_w (U : X.Opens) :
     squareRestrictQ b z q e hw U ≫ b ∣_ U = e ∣_ (z ⁻¹ᵁ U) ≫ z ∣_ U := by
   rw [← cancel_mono U.ι]
-  simp only [Category.assoc, morphismRestrict_ι, squareRestrictQ_ι_assoc, hw,
-    morphismRestrict_ι_assoc]
+  simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, squareRestrictQ_ι_assoc, hw,
+    AlgebraicGeometry.morphismRestrict_ι_assoc]
 
 /-- **The comparison functor of [Stacks, Tag 0EXD] for the square restricted over `U`.** -/
 noncomputable def frobeniusColimitComparisonRestrict (U : X.Opens) :
@@ -109,7 +111,7 @@ noncomputable def frobeniusColimitLocRestrict (U : X.Opens) :
     (e ∣_ (z ⁻¹ᵁ U)) (b ⁻¹ᵁ U).ι (z ⁻¹ᵁ U).ι (e ⁻¹ᵁ z ⁻¹ᵁ U).ι hX' hZ hE
     (isInCharacteristic_toScheme hX' _) (isInCharacteristic_toScheme hZ _)
     (isInCharacteristic_toScheme hE _) (squareRestrictQ_ι b z q e hw U)
-    (morphismRestrict_ι e (z ⁻¹ᵁ U))
+    (AlgebraicGeometry.morphismRestrict_ι e (z ⁻¹ᵁ U))
 
 /-- **The comparison functor commutes with restriction to an open `U` of the base.** -/
 noncomputable def frobeniusColimitLocRestrictIso (U : X.Opens)
@@ -124,8 +126,8 @@ noncomputable def frobeniusColimitLocRestrictIso (U : X.Opens)
     (e ⁻¹ᵁ z ⁻¹ᵁ U).ι hX hX' hZ hE (isInCharacteristic_toScheme hX U)
     (isInCharacteristic_toScheme hX' _) (isInCharacteristic_toScheme hZ _)
     (isInCharacteristic_toScheme hE _) (squareRestrictQ_ι b z q e hw U)
-    (morphismRestrict_ι e (z ⁻¹ᵁ U)) hw (squareRestrict_w b z q e hw U)
-    (morphismRestrict_ι b U) (morphismRestrict_ι z U) M
+    (AlgebraicGeometry.morphismRestrict_ι e (z ⁻¹ᵁ U)) hw (squareRestrict_w b z q e hw U)
+    (AlgebraicGeometry.morphismRestrict_ι b U) (AlgebraicGeometry.morphismRestrict_ι z U) M
 
 /-! ### A nested pair of opens -/
 
@@ -161,7 +163,7 @@ noncomputable def frobeniusColimitLocNested :
     (isInCharacteristic_toScheme hX' _) (isInCharacteristic_toScheme hZ _)
     (isInCharacteristic_toScheme hE _) (isInCharacteristic_toScheme hX' _)
     (isInCharacteristic_toScheme hZ _) (isInCharacteristic_toScheme hE _)
-    (squareRestrictQ_homOfLE b z q e hw h) (morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
+    (squareRestrictQ_homOfLE b z q e hw h) (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
 
 /-- **The comparison functor commutes with restriction from `U` to `U' ≤ U`.** -/
 noncomputable def frobeniusColimitLocNestedIso
@@ -180,9 +182,9 @@ noncomputable def frobeniusColimitLocNestedIso
     (isInCharacteristic_toScheme hZ _) (isInCharacteristic_toScheme hE _)
     (isInCharacteristic_toScheme hX U') (isInCharacteristic_toScheme hX' _)
     (isInCharacteristic_toScheme hZ _) (isInCharacteristic_toScheme hE _)
-    (squareRestrictQ_homOfLE b z q e hw h) (morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
+    (squareRestrictQ_homOfLE b z q e hw h) (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
     (squareRestrict_w b z q e hw U) (squareRestrict_w b z q e hw U')
-    (morphismRestrict_homOfLE b _ _ h) (morphismRestrict_homOfLE z _ _ h) M
+    (AlgebraicGeometry.morphismRestrict_homOfLE b _ _ h) (AlgebraicGeometry.morphismRestrict_homOfLE z _ _ h) M
 
 /-- **Restricting from `X` to `U` and then to `U' ≤ U` is restricting from `X` to `U'`.** -/
 noncomputable def frobeniusColimitLocRestrictComp :
@@ -198,10 +200,10 @@ noncomputable def frobeniusColimitLocRestrictComp :
     (isInCharacteristic_toScheme hX' _) (isInCharacteristic_toScheme hZ _)
     (isInCharacteristic_toScheme hE _) (isInCharacteristic_toScheme hX' _)
     (isInCharacteristic_toScheme hZ _) (isInCharacteristic_toScheme hE _)
-    (squareRestrictQ_ι b z q e hw U) (morphismRestrict_ι e (z ⁻¹ᵁ U))
-    (squareRestrictQ_homOfLE b z q e hw h) (morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
-    (squareRestrictQ_ι b z q e hw U') (morphismRestrict_ι e (z ⁻¹ᵁ U'))
-    (Scheme.homOfLE_ι _ _) (Scheme.homOfLE_ι _ _) (Scheme.homOfLE_ι _ _)
+    (squareRestrictQ_ι b z q e hw U) (AlgebraicGeometry.morphismRestrict_ι e (z ⁻¹ᵁ U))
+    (squareRestrictQ_homOfLE b z q e hw h) (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
+    (squareRestrictQ_ι b z q e hw U') (AlgebraicGeometry.morphismRestrict_ι e (z ⁻¹ᵁ U'))
+    (AlgebraicGeometry.Scheme.homOfLE_ι _ _) (AlgebraicGeometry.Scheme.homOfLE_ι _ _) (AlgebraicGeometry.Scheme.homOfLE_ι _ _)
 
 variable {U'' : X.Opens} (h' : U'' ≤ U')
 
@@ -224,11 +226,11 @@ noncomputable def frobeniusColimitLocNestedComp :
     (isInCharacteristic_toScheme hZ _) (isInCharacteristic_toScheme hE _)
     (isInCharacteristic_toScheme hX' _) (isInCharacteristic_toScheme hZ _)
     (isInCharacteristic_toScheme hE _)
-    (squareRestrictQ_homOfLE b z q e hw h) (morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
-    (squareRestrictQ_homOfLE b z q e hw h') (morphismRestrict_homOfLE e _ _ (z.preimage_mono h'))
+    (squareRestrictQ_homOfLE b z q e hw h) (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono h))
+    (squareRestrictQ_homOfLE b z q e hw h') (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono h'))
     (squareRestrictQ_homOfLE b z q e hw (h'.trans h))
-    (morphismRestrict_homOfLE e _ _ (z.preimage_mono (h'.trans h)))
-    (Scheme.homOfLE_homOfLE _ _ _) (Scheme.homOfLE_homOfLE _ _ _) (Scheme.homOfLE_homOfLE _ _ _)
+    (AlgebraicGeometry.morphismRestrict_homOfLE e _ _ (z.preimage_mono (h'.trans h)))
+    (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _) (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _) (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _)
 
 /-- **The restriction comparisons satisfy the pentagon**: restricting from `X` to `U`, then to
 `U'`, then to `U''`, the two ways of identifying the result with the restriction to `U''`
@@ -257,7 +259,7 @@ theorem frobeniusColimitLocRestrictComp_locIso (M : frobeniusColimitVectorBundle
       (frobeniusColimitComparisonRestrict p b z q e hX hX' hZ hE hw U').map
         ((frobeniusColimitVectorBundlesPullbackTriangleIso p (X.homOfLE h) U.ι U'.ι
           (isInCharacteristic_toScheme hX U') (isInCharacteristic_toScheme hX U) hX
-          (Scheme.homOfLE_ι X h)).hom.app M) := by
+          (AlgebraicGeometry.Scheme.homOfLE_ι X h)).hom.app M) := by
   apply frobeniusColimitVectorBundlesCatPullbackLocComp_locIso
 
 /-- **The nested comparison of the comparison functor is natural.** -/
@@ -289,7 +291,7 @@ theorem frobeniusColimitLocNestedComp_locIso
         ((frobeniusColimitVectorBundlesPullbackTriangleIso p (X.homOfLE h') (X.homOfLE h)
           (X.homOfLE (h'.trans h)) (isInCharacteristic_toScheme hX U'')
           (isInCharacteristic_toScheme hX U') (isInCharacteristic_toScheme hX U)
-          (Scheme.homOfLE_homOfLE X h' h)).hom.app M) := by
+          (AlgebraicGeometry.Scheme.homOfLE_homOfLE X h' h)).hom.app M) := by
   apply frobeniusColimitVectorBundlesCatPullbackLocComp_locIso
 
 /-- **The nested restriction comparisons are natural.** -/
@@ -323,3 +325,4 @@ theorem frobeniusColimitLocRestrictIso_naturality (U : X.Opens)
 end AlgebraicGeometry
 
 end
+end Stacks

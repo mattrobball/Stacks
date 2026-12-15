@@ -42,9 +42,11 @@ computed, after sheafification on `D`, from any presheaf whose sheafification is
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] (p : C ⥤ D) [p.IsFibered]
 
@@ -70,7 +72,7 @@ omit [p.IsFibered] in
 theorem exists_fac_of_isStronglyCartesian {V : D} {X Y Z : C} {g : V ⟶ p.obj X}
     (h : Y ⟶ X) [p.IsStronglyCartesian g h] (k : Z ⟶ X) [p.IsHomLift g k] :
     ∃ l : Z ⟶ Y, l ≫ h = k := by
-  obtain ⟨l, ⟨-, hl⟩, -⟩ := IsStronglyCartesian.universal_property p g h (𝟙 V) g (by simp) k
+  obtain ⟨l, ⟨-, hl⟩, -⟩ := Functor.IsStronglyCartesian.universal_property p g h (𝟙 V) g (by simp) k
   exact ⟨l, hl⟩
 
 variable (p)
@@ -79,8 +81,8 @@ variable (p)
 `X` for the topology inherited from `J`, the arrows into `p(X)` with a strongly cartesian lift in
 `S` form a `J`-covering sieve. -/
 theorem cartesianLiftSieve_mem (J : GrothendieckTopology D) {X : C} {S : Sieve X}
-    (hS : S ∈ p.inheritedTopology J X) : p.cartesianLiftSieve S ∈ J (p.obj X) := by
-  change (p.inheritedPrecoverage J.toPrecoverage).Saturate X S at hS
+    (hS : S ∈ (inheritedTopology p J X)) : (Functor.cartesianLiftSieve p S) ∈ J (p.obj X) := by
+  change ((inheritedPrecoverage p J.toPrecoverage)).Saturate X S at hS
   induction hS with
   | of X R hR =>
     obtain ⟨hcart, hmap⟩ := hR
@@ -121,10 +123,10 @@ from `J` to the topology inherited from `J`: for a covering sieve `S` of `σ(V)`
 lift. -/
 theorem isCocontinuous_of_isHomLift (J : GrothendieckTopology D) (σ : D ⥤ C)
     (hobj : ∀ V, p.obj (σ.obj V) = V) (hmap : ∀ {V W : D} (g : V ⟶ W), p.IsHomLift g (σ.map g)) :
-    σ.IsCocontinuous J (p.inheritedTopology J) where
+    σ.IsCocontinuous J ((inheritedTopology p J)) where
   cover_lift {V S} hS := by
     refine J.superset_covering ?_
-      (J.pullback_stable (eqToHom (hobj V).symm) (p.cartesianLiftSieve_mem J hS))
+      (J.pullback_stable (eqToHom (hobj V).symm) ((Functor.cartesianLiftSieve_mem p J hS)))
     rintro V' g ⟨Y, h, hh, hSh⟩
     have := hmap g
     have : p.IsHomLift (g ≫ eqToHom (hobj V).symm) (σ.map g) :=
@@ -137,6 +139,7 @@ theorem isCocontinuous_of_isHomLift (J : GrothendieckTopology D) (σ : D ⥤ C)
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C D : Type*} [Category* C] [Category* D] {J : GrothendieckTopology D}
   {K : GrothendieckTopology C} (σ : D ⥤ C) [σ.IsCocontinuous J K]
@@ -145,16 +148,16 @@ variable {C D : Type*} [Category* C] [Category* D] {J : GrothendieckTopology D}
 
 /-- Restriction of presheaves along a cocontinuous functor preserves local surjectivity. -/
 theorem isLocallySurjective_whiskerLeft_of_isCocontinuous {F G : Cᵒᵖ ⥤ A} (φ : F ⟶ G)
-    [IsLocallySurjective K φ] : IsLocallySurjective J (Functor.whiskerLeft σ.op φ) where
+    [CategoryTheory.Presheaf.IsLocallySurjective K φ] : CategoryTheory.Presheaf.IsLocallySurjective J (Functor.whiskerLeft σ.op φ) where
   imageSieve_mem {V} s :=
-    J.superset_covering (fun _ _ h => h) (σ.cover_lift J K (imageSieve_mem K φ (U := op (σ.obj V))
+    J.superset_covering (fun _ _ h => h) (σ.cover_lift J K (CategoryTheory.Presheaf.imageSieve_mem K φ (U := op (σ.obj V))
       s))
 
 /-- Restriction of presheaves along a cocontinuous functor preserves local injectivity. -/
 theorem isLocallyInjective_whiskerLeft_of_isCocontinuous {F G : Cᵒᵖ ⥤ A} (φ : F ⟶ G)
-    [IsLocallyInjective K φ] : IsLocallyInjective J (Functor.whiskerLeft σ.op φ) where
+    [CategoryTheory.Presheaf.IsLocallyInjective K φ] : CategoryTheory.Presheaf.IsLocallyInjective J (Functor.whiskerLeft σ.op φ) where
   equalizerSieve_mem {V} x y h :=
-    J.superset_covering (fun _ _ h => h) (σ.cover_lift J K (equalizerSieve_mem K φ
+    J.superset_covering (fun _ _ h => h) (σ.cover_lift J K (CategoryTheory.Presheaf.equalizerSieve_mem K φ
       (X := op (σ.obj V.unop)) x y h))
 
 /-- Restriction of presheaves along a cocontinuous functor preserves the maps inverted by
@@ -169,3 +172,4 @@ theorem W_whiskerLeft_of_isCocontinuous [J.WEqualsLocallyBijective A]
   exact J.W_of_isLocallyBijective _
 
 end CategoryTheory.Presheaf
+end Stacks

@@ -15,15 +15,18 @@ inherited by the divisors of `n` (and by every scheme over `S`,
   invertible on `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A divisor of an integer invertible on `S` is invertible on `S`. -/
-theorem isUnit_natCast_of_dvd {S : Scheme} {ℓ n : ℕ} (hℓ : ℓ ∣ n)
+theorem isUnit_natCast_of_dvd {S : AlgebraicGeometry.Scheme} {ℓ n : ℕ} (hℓ : ℓ ∣ n)
     (h : IsUnit ((n : ℕ) : Γ(S, ⊤))) : IsUnit ((ℓ : ℕ) : Γ(S, ⊤)) :=
   isUnit_of_dvd_unit (Nat.cast_dvd_cast hℓ) h
 
 end AlgebraicGeometry
 
 end
+end Stacks

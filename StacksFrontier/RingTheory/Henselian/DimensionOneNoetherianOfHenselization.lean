@@ -36,9 +36,10 @@ cross-universe uniqueness of henselizations transports them to an arbitrary `H`.
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -61,7 +62,7 @@ theorem ringKrullDim_eq_one_and_isNoetherianRing_of_isHenselization
     (hdim : ringKrullDim R = 1) :
     ringKrullDim H = 1 ∧ IsNoetherianRing H := by
   let κ := SeparableClosure (ResidueField R)
-  let T := henselizationTower R κ
+  let T := IsLocalRing.henselizationTower R κ
   obtain ⟨e, -⟩ := exists_ringEquiv_of_isHenselization (R := R) (H := H) (H' := T.henselization)
   have hnoethT : IsNoetherianRing T.henselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization κ).1.mp
@@ -74,3 +75,4 @@ theorem ringKrullDim_eq_one_and_isNoetherianRing_of_isHenselization
 end StacksDraft
 
 end
+end Stacks

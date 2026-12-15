@@ -47,7 +47,7 @@ namespace Stacks.Divisors
 theorem isNormalCrossingsDivisor_of_isNormalizationCrossingsDivisor {X : Scheme.{u}}
     [IsLocallyNoetherian X] (D : X.IdealSheafData) (h : IsNormalizationCrossingsDivisor D) :
     IsNormalCrossingsDivisor D := by
-  have : Unramified (divisorNormalization D) := h.2.choose
+  have : AlgebraicGeometry.Unramified (divisorNormalization D) := h.2.choose
   refine isNormalCrossingsDivisor_of_forall_etaleChart D fun y => ?_
   obtain ⟨U, f, hU, hf, u, hu, m, A, ε, hopen, hclosed, hcover, hdisj, hiso⟩ :=
     exists_etaleChart_closedCover_divisorNormalization D (D.subschemeι y)
@@ -78,13 +78,13 @@ closed subscheme. The following are equivalent:
 theorem isNormalCrossingsDivisor_iff_reduced_unramified_normalization {X : Scheme.{u}}
     [IsLocallyNoetherian X] (D : X.IdealSheafData) :
     IsNormalCrossingsDivisor D ↔
-      (IsReduced D.subscheme ∧
-        ∃ hν : Unramified (divisorNormalization D), ∀ n : ℕ, 1 ≤ n →
+      (AlgebraicGeometry.IsReduced D.subscheme ∧
+        ∃ hν : AlgebraicGeometry.Unramified (divisorNormalization D), ∀ n : ℕ, 1 ≤ n →
           AlgebraicGeometry.IsRegular (normalizationDistinct D n) ∧
-            IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D n) ∧
-              (letI : Unramified (divisorNormalization D) := hν
+            AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D n) ∧
+              (letI : AlgebraicGeometry.Unramified (divisorNormalization D) := hν
                haveI := formallyUnramified_normalizationDistinctToAmbient D n
-               SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+               AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
                  (Stacks.Thickenings.universalConormalSheaf
                    (normalizationDistinctToAmbient D n)) n)) :=
   isNormalCrossingsDivisor_iff_isNormalizationCrossingsDivisor D

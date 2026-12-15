@@ -45,9 +45,10 @@ then the co-Yoneda lemma, and its two naturality squares are recorded.
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -122,3 +123,4 @@ public lemma extensionByZeroHomEquiv_comp_const {L L' : 𝒟} (ψ : L ⟶ L') (K
 end CategoryTheory
 
 end
+end Stacks

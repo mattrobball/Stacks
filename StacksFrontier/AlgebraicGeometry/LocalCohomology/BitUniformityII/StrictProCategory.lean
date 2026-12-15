@@ -20,7 +20,9 @@ pro-morphisms by `Stacks.LocalCohomology.strictProRelations`.
 * [Stacks Project, Tag 0GA5](https://stacks.math.columbia.edu/tag/0GA5)
 -/
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u
 
@@ -29,9 +31,10 @@ universe v u
 /-- The strict pro-category of `C`. Its objects are inverse sequences in `C`; its morphisms are
 uniformly shifted compatible maps modulo eventual agreement after passing to a common shift. -/
 @[stacks 0GA5 "strict_pro_category"]
-abbrev StrictProCategory (C : Type u) [Category.{v} C] :=
+abbrev StrictProCategory (C : Type u) [CategoryTheory.Category.{v} C] :=
   CategoryTheory.Quotient (Stacks.LocalCohomology.strictProRelations (C := C))
 
 end
 
 end CategoryTheory
+end Stacks

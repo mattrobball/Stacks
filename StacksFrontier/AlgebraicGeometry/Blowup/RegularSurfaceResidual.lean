@@ -78,13 +78,15 @@ the covering set is not yet complete; see the module documentation of
 * [Stacks Project, Tag 0B63](https://stacks.math.columbia.edu/tag/0B63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finiteness inside a one-dimensional irreducible closed subscheme -/
 
@@ -95,13 +97,13 @@ sheaves `E` and `Z`.
 The statement is proved inside `E.subscheme`, where
 `Stacks.Topology.Dimension.finite_of_isClosed_of_ne_univ` applies, and transported along the
 closed immersion `E.subschemeι`, whose range is `supp E`. -/
-public theorem finite_supportSet_of_subset_support_of_ne {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem finite_supportSet_of_subset_support_of_ne {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (E Z : Y.IdealSheafData) (hirr : IrreducibleSpace E.subscheme)
     (hdim : topologicalKrullDim E.subscheme ≤ 1)
     (hsub : Z.supportSet ⊆ E.supportSet) (hne : Z.supportSet ≠ E.supportSet) :
     Z.supportSet.Finite ∧ ∀ z ∈ Z.supportSet, IsClosed ({z} : Set Y) := by
   have := hirr
-  have : IsNoetherian E.subscheme := StacksTag09NX.isNoetherian_subscheme E
+  have : AlgebraicGeometry.IsNoetherian E.subscheme := StacksTag09NX.isNoetherian_subscheme E
   have hrange : Set.range E.subschemeι.base = E.supportSet := E.range_subschemeι
   have hTc : IsClosed (E.subschemeι.base ⁻¹' Z.supportSet) :=
     Z.isClosed_supportSet.preimage E.subschemeι.base.hom.continuous
@@ -131,7 +133,7 @@ exponents `e` with `W ≤ E ^ e`. Then `Z` is supported at finitely many closed 
 
 Maximality is used exactly once: it rules out `Z ≤ E`, which by radicality of `E` is the same as
 `supp Z = supp E`, so the support of `Z` is a *proper* closed subset of the support of `E`. -/
-public theorem finite_supportSet_of_eq_exceptionalIdeal_pow_mul {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem finite_supportSet_of_eq_exceptionalIdeal_pow_mul {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (E Z W : Y.IdealSheafData) (d : ℕ) (hirr : IrreducibleSpace E.subscheme)
     (hdim : topologicalKrullDim E.subscheme ≤ 1) (hErad : E.radical = E)
     (hfac : W = E ^ d * Z) (hmax : ∀ e : ℕ, W ≤ E ^ e → e ≤ d)
@@ -144,16 +146,16 @@ public theorem finite_supportSet_of_eq_exceptionalIdeal_pow_mul {Y : Scheme.{u}}
     change (E.ideal U) ^ d * Z.ideal U ≤ Z.ideal U
     exact Ideal.mul_le_right
   have hsub : Z.supportSet ⊆ E.supportSet :=
-    fun z hz => hWsub (Scheme.IdealSheafData.support_antitone hWZ hz)
+    fun z hz => hWsub (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hWZ hz)
   refine finite_supportSet_of_subset_support_of_ne E Z hirr hdim hsub fun heq => ?_
   -- equal supports would make `Z` smaller than `E`, so `d` was not maximal
   have hZE : Z ≤ E :=
-    calc Z ≤ Z.radical := Scheme.IdealSheafData.le_radical _
-      _ = Scheme.IdealSheafData.vanishingIdeal Z.support :=
-          Scheme.IdealSheafData.vanishingIdeal_support.symm
-      _ = Scheme.IdealSheafData.vanishingIdeal E.support := by
+    calc Z ≤ Z.radical := AlgebraicGeometry.Scheme.IdealSheafData.le_radical _
+      _ = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z.support :=
+          AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support.symm
+      _ = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal E.support := by
           rw [show Z.support = E.support from TopologicalSpace.Closeds.ext heq]
-      _ = E.radical := Scheme.IdealSheafData.vanishingIdeal_support
+      _ = E.radical := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support
       _ = E := hErad
   have hle : W ≤ E ^ (d + 1) := by
     intro U
@@ -174,19 +176,19 @@ Then `Z` is supported at finitely many closed points of the blowup. -/
 exceptional divisor is supported at finitely many closed points of the blowup"]
 public theorem finite_supportSet_residual_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
-    (M : (Spec (CommRingCat.of A)).IdealSheafData)
-    (hM : M = Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))
-    (J : (Spec (CommRingCat.of A)).IdealSheafData) (n : ℕ) (hmn : M ^ n ≤ J)
+    (M : (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData)
+    (hM : M = AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))
+    (J : (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData) (n : ℕ) (hmn : M ^ n ≤ J)
     (d : ℕ) (Z : (blowUp M).IdealSheafData)
     (hfac : J.comap (blowUpToBase M) = exceptionalIdeal M ^ d * Z)
     (hmax : ∀ e : ℕ, J.comap (blowUpToBase M) ≤ exceptionalIdeal M ^ e → e ≤ d) :
     Z.supportSet.Finite ∧ ∀ z ∈ Z.supportSet, IsClosed ({z} : Set (blowUp M)) := by
   subst hM
-  set M := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))
+  set M := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))
   have : IsDomain A := IsRegularLocalRing.isDomain A
-  have : IsNoetherian (blowUp M) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
+  have : AlgebraicGeometry.IsNoetherian (blowUp M) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
   -- the exceptional divisor is irreducible of dimension one
   have hirr := irreducibleSpace_exceptionalDivisor_maximalIdeal A hdim
   have hdim1 : topologicalKrullDim (exceptionalDivisor M) ≤ 1 := by
@@ -197,12 +199,12 @@ public theorem finite_supportSet_residual_maximalIdeal (A : Type u) [CommRing A]
   have hJM : J.support ≤ M.support := by
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · rw [pow_zero] at hmn
-      rw [top_le_iff.mp hmn, Scheme.IdealSheafData.support_top]
+      rw [top_le_iff.mp hmn, AlgebraicGeometry.Scheme.IdealSheafData.support_top]
       exact bot_le
-    · have h := Scheme.IdealSheafData.support_antitone hmn
-      rwa [Scheme.IdealSheafData.support_pow _ n hn.ne'] at h
+    · have h := AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hmn
+      rwa [AlgebraicGeometry.Scheme.IdealSheafData.support_pow _ n hn.ne'] at h
   have hWsub : (J.comap (blowUpToBase M)).support ≤ (exceptionalIdeal M).support := by
-    rw [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact fun z hz => hJM hz
   exact finite_supportSet_of_eq_exceptionalIdeal_pow_mul _ _ _ d hirr hdim1
     (radical_exceptionalIdeal_maximalIdeal A hdim) hfac hmax fun z hz => hWsub hz
@@ -210,3 +212,4 @@ public theorem finite_supportSet_residual_maximalIdeal (A : Type u) [CommRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

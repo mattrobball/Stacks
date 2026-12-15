@@ -41,21 +41,23 @@ are nonzero on some étale charts, both are nonvanishing at one point of a commo
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.SheafOfModules (IsInvertible IsTrivial)
 open Stacks.SheafOfModules.TensorPower (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Domain
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -97,17 +99,17 @@ theorem isDomain_globalFunctions_of_isIntegralSpace (hint : IsIntegralSpace B S 
     rw [hnat q b] at hwb
     have hmem : pointsToScheme B S hS W.obj.left w ∈
         (chartScheme W).basicOpen (r W (a * b)) := by
-      rw [map_mul, Scheme.basicOpen_mul]
+      rw [map_mul, AlgebraicGeometry.Scheme.basicOpen_mul]
       exact ⟨hwa, hwb⟩
-    rw [hab, map_zero, Scheme.basicOpen_zero] at hmem
+    rw [hab, map_zero, AlgebraicGeometry.Scheme.basicOpen_zero] at hmem
     exact hmem
   exact NoZeroDivisors.to_isDomain _
 
 end Domain
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 include hX
@@ -121,11 +123,11 @@ the global functions form a domain
 (`AlgebraicGeometry.Space.isDomain_globalFunctions_of_isIntegralSpace`), and a domain integral
 over a field is a field. -/
 theorem isField_globalFunctions_of_isProper_of_isIntegralSpace
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hint : IsIntegralSpace B (Spec (.of k)) hS X) :
-    IsField (globalFunctions B (Spec (.of k)) hS X) := by
-  have _ := isDomain_globalFunctions_of_isIntegralSpace B (Spec (.of k)) hS X hX hint
-  have _ : Algebra.IsIntegral k (globalFunctions B (Spec (.of k)) hS X) :=
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hint : IsIntegralSpace B (AlgebraicGeometry.Spec (.of k)) hS X) :
+    IsField (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) := by
+  have _ := isDomain_globalFunctions_of_isIntegralSpace B (AlgebraicGeometry.Spec (.of k)) hS X hX hint
+  have _ : Algebra.IsIntegral k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
     ⟨fun a => isIntegralElem_globalFunctions_of_isProper k B hS X hX f hf hint.1 a⟩
   exact isField_of_isIntegral_of_isField' (R := k) (Field.toIsField k)
 
@@ -138,20 +140,21 @@ This is `AlgebraicGeometry.Space.isTrivial_of_nontrivial_sections` with its hypo
 `AlgebraicGeometry.Space.isField_globalFunctions_of_isProper_of_isIntegralSpace`. -/
 @[stacks 0DMZ]
 theorem isTrivial_of_nontrivial_sections_of_isProper
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hint : IsIntegralSpace B (Spec (.of k)) hS X)
-    (L : SheafOfModules.{u} (modulesRingSheaf B (Spec (.of k)) hS X hX))
-    [IsInvertible (structureSheaf B (Spec (.of k)) hS X hX).obj
-      (structureRingPresheaf_isSheaf B (Spec (.of k)) hS X hX) L]
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hint : IsIntegralSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
+    (L : SheafOfModules.{u} (modulesRingSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX))
+    [IsInvertible (structureSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX).obj
+      (structureRingPresheaf_isSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX) L]
     (hL : Nontrivial L.sections)
-    (hLinv : Nontrivial (tensorPower (structureSheaf B (Spec (.of k)) hS X hX).obj
-      (structureRingPresheaf_isSheaf B (Spec (.of k)) hS X hX) L (-1)).sections) :
-    IsTrivial (structureSheaf B (Spec (.of k)) hS X hX).obj
-      (structureRingPresheaf_isSheaf B (Spec (.of k)) hS X hX) L :=
-  isTrivial_of_nontrivial_sections B (Spec (.of k)) hS X hX hint
+    (hLinv : Nontrivial (tensorPower (structureSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX).obj
+      (structureRingPresheaf_isSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX) L (-1)).sections) :
+    IsTrivial (structureSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX).obj
+      (structureRingPresheaf_isSheaf B (AlgebraicGeometry.Spec (.of k)) hS X hX) L :=
+  isTrivial_of_nontrivial_sections B (AlgebraicGeometry.Spec (.of k)) hS X hX hint
     (isField_globalFunctions_of_isProper_of_isIntegralSpace k B hS X hX f hf hint)
     L hL hLinv
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

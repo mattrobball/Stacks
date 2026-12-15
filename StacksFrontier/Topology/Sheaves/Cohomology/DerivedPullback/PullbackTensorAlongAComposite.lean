@@ -73,7 +73,7 @@ under a composite and under successive inverse images. The last tensor compariso
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 
 open scoped TensorProduct

@@ -65,9 +65,10 @@ The splitting is the `ℤ`-multiple homomorphism
 * [Stacks Project, Tag 0BXJ](https://stacks.math.columbia.edu/tag/0BXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.RingedSpace (structureIsSheaf pullbackFunctor modulePullback_isInvertible_of)
 open Stacks.SheafOfModules (IsInvertible)
 
@@ -76,10 +77,12 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme)
 
 /-! ### The restriction of `𝒪_X(E)` to the exceptional curve -/
@@ -102,7 +105,7 @@ public theorem isInvertible_twistingSheaf_projectiveLine (m : ℤ) :
 /-- For an exceptional curve of the first kind, the pullback of `𝒪_X(D)` to `𝐏¹_k` along `e.hom`
 and the closed immersion is the twist `𝒪(-1)`: on `D` it is the normal sheaf, and `e` carries the
 normal sheaf to `𝒪(-1)`. -/
-public def pullbackInvertibleSheafIsoTwist (hE : D.IsExceptionalCurveOfFirstKind k e) :
+public def pullbackInvertibleSheafIsoTwist (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     (pullbackFunctor e.hom.toLRSHom.toShHom).obj
         ((pullbackFunctor D.subschemeι.toLRSHom.toShHom).obj
           (Stacks.Divisors.invertibleSheaf' D)) ≅
@@ -113,7 +116,7 @@ public def pullbackInvertibleSheafIsoTwist (hE : D.IsExceptionalCurveOfFirstKind
 
 /-- For an exceptional curve of the first kind, the class of `𝒪_X(E)` restricted to the
 exceptional curve and read on `𝐏¹_k` through `e` is the class of `𝒪(-1)`. -/
-public theorem exceptionalRestriction_picardClass (hE : D.IsExceptionalCurveOfFirstKind k e) :
+public theorem exceptionalRestriction_picardClass (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     Stacks.Picard.schemePullbackClass e.hom
         (Stacks.Picard.schemePullbackClass D.subschemeι (Stacks.Divisors.picardClass D)) =
       Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
@@ -156,7 +159,7 @@ multiple of the class of `𝒪(-1)` in `Pic(𝐏¹_k)`. -/
 @[stacks 0C5L "the splitting map n ↦ O_X(-nE), stated through Pic(P¹_k) rather than Z: the \
 restriction of O_X(-nE) to the exceptional curve is O(n)"]
 public theorem exceptionalRestrictionHom_negativeExceptionalMultiple
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (n : ℤ) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (n : ℤ) :
     exceptionalRestrictionHom D k e (negativeExceptionalMultipleHom D n) =
       (-n) • Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
         (structureIsSheaf (projectiveLineProj k).toRingedSpace)
@@ -183,7 +186,7 @@ on the exceptional curve is `n`. -/
 identification Z ≃+ Pic(P¹_k) of Tag 0BXJ is an explicit hypothesis, the library having only \
 the injectivity half of that tag"]
 public theorem exceptionalDegreeHom_negativeExceptionalMultiple
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hφ : φ (-1) = Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
       (structureIsSheaf (projectiveLineProj k).toRingedSpace)
       (ProjectiveSpectrum.Proj.twistingSheaf
@@ -205,7 +208,7 @@ the exceptional curve is `-1`. -/
 curve. The identification Z ≃+ Pic(P¹_k) of Tag 0BXJ is an explicit hypothesis, the library \
 having only the injectivity half of that tag"]
 public theorem exceptionalDegreeHom_picardClass
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hφ : φ (-1) = Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
       (structureIsSheaf (projectiveLineProj k).toRingedSpace)
       (ProjectiveSpectrum.Proj.twistingSheaf
@@ -223,7 +226,7 @@ exceptional curve is surjective onto `ℤ`. -/
 surjective, witnessed by the splitting n ↦ O_X(-nE). The identification Z ≃+ Pic(P¹_k) of Tag \
 0BXJ is an explicit hypothesis, the library having only the injectivity half of that tag"]
 public theorem exceptionalDegreeHom_surjective
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hφ : φ (-1) = Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
       (structureIsSheaf (projectiveLineProj k).toRingedSpace)
       (ProjectiveSpectrum.Proj.twistingSheaf
@@ -239,7 +242,7 @@ injective, so `ℤ` is a direct summand of `Pic(X)`. -/
 identification Z ≃+ Pic(P¹_k) of Tag 0BXJ is an explicit hypothesis, the library having only \
 the injectivity half of that tag"]
 public theorem negativeExceptionalMultipleHom_injective
-    (hE : D.IsExceptionalCurveOfFirstKind k e)
+    (hE : (IsExceptionalCurveOfFirstKind D k e))
     (hφ : φ (-1) = Stacks.SheafOfModules.picardClass (projectiveLineProj k).presheaf
       (structureIsSheaf (projectiveLineProj k).toRingedSpace)
       (ProjectiveSpectrum.Proj.twistingSheaf
@@ -254,3 +257,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

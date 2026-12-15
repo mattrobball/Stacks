@@ -49,18 +49,20 @@ local rings, and `Tor_1^R(A, B)` carries its canonical `A ⊗_R B`-module struct
 * [Stacks Project, Tag 09DB](https://stacks.math.columbia.edu/tag/09DB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Transport
 
@@ -140,8 +142,9 @@ end Transport
 end CommAlgCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -160,7 +163,7 @@ local instance (priority := high) hasPullback_presheaf_fibreProductCornerCohomol
 
 /-- **Stacks 09DM at a geometric point.** -/
 theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
-    (E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
+    (E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w))
     (w : GeometricPoint B S hS W.obj) :
     (∀ i : ℤ, -1 ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
@@ -190,7 +193,7 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
           (CommAlgCat.torOneTensorProductModule _ _ _)) := by
   have hT := E.right_distinguished
   rw [fibreProductColumnUnit_comp_transitivityCounit_eq hpb.w] at hT
-  obtain ⟨b', e', hC⟩ := Sheaf.exists_distTriang_derivedModuleFiber_fundamental
+  obtain ⟨b', e', hC⟩ := CategoryTheory.Sheaf.exists_distTriang_derivedModuleFiber_fundamental
     (SmallEtale.topology B S hS W.obj) (geometricSitePoint B S hS W w)
     (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -236,7 +239,7 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
         (smallToposMorphism B S hS q)).obj (smallEtaleStructureSheafULift B S hS Y)).obj)
             (((geometricSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                 (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -264,7 +267,7 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
                   (liftedBaseRing (B := B) (S := S) (hS := hS) p).obj) (((geometricSitePoint B S hS
                       W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                           (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -305,7 +308,7 @@ stalk of the structure sheaf, which is identified with `C` by
   product with its two projections (`fiberProduct_upperRightCorner_homology`), and every object \
   E fitting into the upper right corner of the diagram of 09DK"]
 theorem upperRightCorner_homology (hpb : IsPullback p q f g)
-    (E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
+    (E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w)) :
     IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) 0).obj E.obj) ∧
     IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) (-1)).obj E.obj) ∧
@@ -351,7 +354,7 @@ induced by the canonical maps of étale local rings. -/
   into the upper right corner of the diagram of 09DK: H^0(E) = H^{-1}(E) = 0, and \
   H^{-2}(E)_w ≅ Tor_1^R(A, B) ⊗_{A ⊗_R B} C as C-modules for the etale local rings R, A, B, C"]
 theorem fiberProduct_upperRightCorner_homology (f : X ⟶ Z) (g : Y ⟶ Z) :
-    ∀ E : Triangulated.UpperRightCorner (transitivityUnit (ObjectProperty.homMk (pullback.fst f.hom
+    ∀ E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit (ObjectProperty.homMk (pullback.fst f.hom
         g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X) f) (transitivityCounit
             (ObjectProperty.homMk (pullback.fst f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS
                 f g) ⟶ X) f)
@@ -413,3 +416,4 @@ theorem fiberProduct_upperRightCorner_homology (f : X ⟶ Z) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

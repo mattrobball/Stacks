@@ -27,13 +27,15 @@ morphisms is one.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Category Limits Triangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Triangulated
 
-variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] (t : TStructure C)
-  {T T' : Triangle C} (hT : T ∈ distTriang C) (hT' : T' ∈ distTriang C)
+variable {C : Type*} [Category* C] [CategoryTheory.Preadditive C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] (t : TStructure C)
+  {T T' : CategoryTheory.Pretriangulated.Triangle C} (hT : T ∈ distTriang C) (hT' : T' ∈ distTriang C)
   (φ₁ : T.obj₁ ⟶ T'.obj₁) (φ₂ : T.obj₂ ⟶ T'.obj₂) (φ₃ : T.obj₃ ⟶ T'.obj₃)
   (h₁ : T.mor₁ ≫ φ₂ = φ₁ ≫ T'.mor₁) (h₂ : T.mor₂ ≫ φ₃ = φ₂ ≫ T'.mor₂)
 
@@ -43,10 +45,10 @@ is `t`-bounded above by `0` and the third object of the target is `t`-bounded be
 The components are then determined by the first two squares. -/
 theorem comm₃_of_isLE_of_isGE [t.IsLE T.obj₁ 0] [t.IsGE T'.obj₃ 0] :
     T.mor₃ ≫ φ₁⟦(1 : ℤ)⟧' = φ₃ ≫ T'.mor₃ := by
-  obtain ⟨c, hc₂, hc₃⟩ := complete_distinguished_triangle_morphism T T' hT hT' φ₁ φ₂ h₁
+  obtain ⟨c, hc₂, hc₃⟩ := CategoryTheory.Pretriangulated.complete_distinguished_triangle_morphism T T' hT hT' φ₁ φ₂ h₁
   have hz : T.mor₂ ≫ (φ₃ - c) = 0 := by
-    rw [Preadditive.comp_sub, h₂, hc₂, sub_self]
-  obtain ⟨x, hx⟩ := Triangle.yoneda_exact₃ T hT (φ₃ - c) hz
+    rw [CategoryTheory.Preadditive.comp_sub, h₂, hc₂, sub_self]
+  obtain ⟨x, hx⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ T hT (φ₃ - c) hz
   have : t.IsLE (T.obj₁⟦(1 : ℤ)⟧) (-1) := t.isLE_shift T.obj₁ 0 1 (-1)
   have hx0 : x = 0 := t.zero x (-1) 0
   have hc : φ₃ = c := by
@@ -67,3 +69,4 @@ def triangleHomOfIsLEOfIsGE [t.IsLE T.obj₁ 0] [t.IsGE T'.obj₃ 0] : T ⟶ T' 
   comm₃ := comm₃_of_isLE_of_isGE t hT hT' φ₁ φ₂ φ₃ h₁ h₂
 
 end CategoryTheory.Pretriangulated
+end Stacks

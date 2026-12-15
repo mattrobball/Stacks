@@ -65,13 +65,15 @@ followed by `homotopyEquivalences_le_quasiIso`.
 * [Stacks, Tag 019T](https://stacks.math.columbia.edu/tag/019T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe w v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Whisker
 
@@ -83,7 +85,7 @@ diagram of types `S : J ⥤ Type w`, the copower of the restrictions along `G` i
 along `G` of the copower: both send `k` to `∐_{s ∈ S(G k)} V(G k)`, with the same structure
 maps. -/
 lemma comp_copower (G : K ⥤ J) (V : J ⥤ A) (S : J ⥤ Type w) :
-    G ⋙ V.copower S = (G ⋙ V).copower (G ⋙ S) :=
+    G ⋙ (copower V S) = (copower (G ⋙ V) (G ⋙ S)) :=
   rfl
 
 /-- **Precomposition commutes with the morphisms of copowers.** -/
@@ -95,7 +97,7 @@ lemma whiskerLeft_copowerMap (G : K ⥤ J) {V V' : J ⥤ A} {S S' : J ⥤ Type w
 
 /-- **Precomposition commutes with the projection out of a copower.** -/
 lemma whiskerLeft_copowerProj (G : K ⥤ J) (V : J ⥤ A) (S : J ⥤ Type w) :
-    Functor.whiskerLeft G (V.copowerProj S) = (G ⋙ V).copowerProj (G ⋙ S) :=
+    Functor.whiskerLeft G ((copowerProj V S)) = (copowerProj (G ⋙ V) (G ⋙ S)) :=
   rfl
 
 end Whisker
@@ -103,6 +105,7 @@ end Whisker
 end CategoryTheory.Functor
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A]
 
@@ -114,12 +117,12 @@ theorem isIso_map_copowerProj {D : Type*} [Category* D] (F : SimplicialObject A 
     (hF : (homotopyEquivalences A).IsInvertedBy F) (P : SimplicialObject A)
     (S : SimplicialObject (Type w))
     (hS : ∃ f : S ⟶ (Functor.const _).obj PUnit.{w + 1}, homotopyEquivalences (Type w) f) :
-    IsIso (F.map (P.copowerProj S)) := by
+    IsIso (F.map ((Functor.copowerProj P S))) := by
   obtain ⟨f, hf⟩ := hS
   have := hF _ (homotopyEquivalences_copowerMap_id P hf)
-  have : IsIso (P.copowerProj ((Functor.const _).obj PUnit.{w + 1})) := inferInstance
-  have he : Functor.copowerMap (𝟙 P) f ≫ P.copowerProj ((Functor.const _).obj PUnit.{w + 1}) =
-      P.copowerProj S := by
+  have : IsIso ((Functor.copowerProj P ((Functor.const _).obj PUnit.{w + 1}))) := inferInstance
+  have he : Functor.copowerMap (𝟙 P) f ≫ (Functor.copowerProj P ((Functor.const _).obj PUnit.{w + 1})) =
+      (Functor.copowerProj P S) := by
     simpa only [Category.comp_id] using Functor.copowerMap_comp_copowerProj (𝟙 P) f
   rw [← he, F.map_comp]
   infer_instance
@@ -135,7 +138,7 @@ theorem isIso_map_copowerMap {D : Type*} [Category* D] (F : SimplicialObject A �
   have := ha
   have := isIso_map_copowerProj F hF P S hS
   have := isIso_map_copowerProj F hF P' S hS
-  rw [← isIso_comp_right_iff _ (F.map (P'.copowerProj S)), ← F.map_comp,
+  rw [← isIso_comp_right_iff _ (F.map ((Functor.copowerProj P' S))), ← F.map_comp,
     Functor.copowerMap_comp_copowerProj, F.map_comp]
   infer_instance
 
@@ -149,7 +152,7 @@ theorem isInvertedBy_homologyFunctor_alternatingFaceMapComplex [Abelian A] (n : 
   intro V W b hb
   have hq : QuasiIso ((alternatingFaceMapComplex A).map b) :=
     homotopyEquivalences_le_quasiIso _ _ _
-      (homotopyEquivalences_alternatingFaceMapComplex_map hb)
+      (AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map hb)
   exact (quasiIsoAt_iff_isIso_homologyMap _ n).mp (hq.quasiIsoAt n)
 
 /-- **The Moore complex of the projection `S × P ⟶ P` is a homology isomorphism** for every
@@ -160,7 +163,7 @@ theorem isIso_homologyMap_copowerProj [Abelian A] (P : SimplicialObject A) (n : 
     (S : SimplicialObject (Type w))
     (hS : ∃ f : S ⟶ (Functor.const _).obj PUnit.{w + 1}, homotopyEquivalences (Type w) f) :
     IsIso (HomologicalComplex.homologyMap
-      ((alternatingFaceMapComplex A).map (P.copowerProj S)) n) :=
+      ((alternatingFaceMapComplex A).map ((Functor.copowerProj P S))) n) :=
   isIso_map_copowerProj _ (isInvertedBy_homologyFunctor_alternatingFaceMapComplex n) P S hS
 
 /-- **The Moore complex of `S × a` is a homology isomorphism in degree `n` as soon as that of `a`
@@ -178,3 +181,4 @@ theorem isIso_homologyMap_copowerMap [Abelian A] {P P' : SimplicialObject A} (a 
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

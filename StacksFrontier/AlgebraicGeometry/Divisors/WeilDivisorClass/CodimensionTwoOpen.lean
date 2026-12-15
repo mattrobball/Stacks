@@ -97,20 +97,22 @@ built.
 * [Stacks Project, Tag 0AY6](https://stacks.math.columbia.edu/tag/0AY6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Order TopologicalSpace
+open Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A nonempty open subscheme of an integral scheme is dominant: its image is a nonempty open
 subset of an irreducible space, hence dense. -/
-theorem isDominant_opensι [IsIntegral X] (U : X.Opens) [Nonempty U.toScheme] :
-    IsDominant U.ι :=
+theorem isDominant_opensι [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U.toScheme] :
+    AlgebraicGeometry.IsDominant U.ι :=
   ⟨(U.ι.isOpenEmbedding.isOpen_range).dense (Set.range_nonempty _)⟩
 
 /-- The generic point of a prime divisor with nonzero coefficient lies in its support slot of the
@@ -138,15 +140,15 @@ theorem exists_isOpen_finite_genericPoint_of_mem_weilDivisor {D : PrimeDivisor X
 coheight one, because an open immersion preserves the coheight of a point. -/
 theorem coheight_base_genericPoint_eq_one (U : X.Opens) (W : PrimeDivisor U.toScheme) :
     coheight (U.ι.base W.genericPoint) = 1 :=
-  (coheight_eq_of_isOpenImmersion U.ι).trans W.coheight_genericPoint
+  (AlgebraicGeometry.coheight_eq_of_isOpenImmersion U.ι).trans W.coheight_genericPoint
 
 /-- The intersection of two open subschemes whose complements have codimension at least two again
 has a complement of codimension at least two. -/
 theorem two_le_codimension_compl_inf (U V : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (x : X) (hx : x ∉ U ⊓ V) :
-    (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   rw [TopologicalSpace.Opens.mem_inf] at hx
   exact (not_and_or.mp hx).elim (hU x) (hV x)
 
@@ -154,12 +156,12 @@ theorem two_le_codimension_compl_inf (U V : X.Opens)
 scheme has coheight one, because an open immersion preserves the coheight of a point. -/
 theorem coheight_eq_one_of_base_eq_genericPoint (U : X.Opens) (Z : PrimeDivisor X)
     (y : U.toScheme) (hy : U.ι.base y = Z.genericPoint) : coheight y = 1 :=
-  (coheight_eq_of_isOpenImmersion U.ι).symm.trans (by rw [hy]; exact Z.coheight_genericPoint)
+  (AlgebraicGeometry.coheight_eq_of_isOpenImmersion U.ι).symm.trans (by rw [hy]; exact Z.coheight_genericPoint)
 
 section CodimensionTwoComplement
 
 variable (U : X.Opens)
-  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
 
 include hU
 
@@ -176,7 +178,7 @@ theorem mem_of_coheight_lt_two (x : X) (hx : coheight x < 2) : x ∈ U := by
 /-- **The generic point lies in an open subscheme whose complement has codimension at least
 two.**  The generic point is the top element of the specialization order, so its coheight is
 zero. -/
-theorem genericPoint_mem_of_two_le_codimension_compl [IsIntegral X] : genericPoint X ∈ U := by
+theorem genericPoint_mem_of_two_le_codimension_compl [AlgebraicGeometry.IsIntegral X] : genericPoint X ∈ U := by
   refine mem_of_coheight_lt_two U hU _ ?_
   rw [show genericPoint X = (⊤ : X) from rfl, coheight_top]
   norm_num
@@ -191,14 +193,14 @@ theorem primeDivisor_genericPoint_mem_of_two_le_codimension_compl (Z : PrimeDivi
 
 /-- An open subscheme of an integral scheme whose complement has codimension at least two is
 nonempty: it contains the generic point. -/
-theorem nonempty_of_two_le_codimension_compl [IsIntegral X] : Nonempty U.toScheme :=
+theorem nonempty_of_two_le_codimension_compl [AlgebraicGeometry.IsIntegral X] : Nonempty U.toScheme :=
   ⟨⟨genericPoint X, genericPoint_mem_of_two_le_codimension_compl U hU⟩⟩
 
 /-- An open subscheme of an integral scheme whose complement has codimension at least two is
 integral: it is a nonempty open subscheme of an integral scheme. -/
-theorem isIntegral_of_two_le_codimension_compl [IsIntegral X] : IsIntegral U.toScheme :=
+theorem isIntegral_of_two_le_codimension_compl [AlgebraicGeometry.IsIntegral X] : AlgebraicGeometry.IsIntegral U.toScheme :=
   have := nonempty_of_two_le_codimension_compl U hU
-  isIntegral_of_isOpenImmersion U.ι
+  AlgebraicGeometry.isIntegral_of_isOpenImmersion U.ι
 
 /-! ### The prime divisors of the open subscheme -/
 
@@ -258,13 +260,13 @@ theorem mem_weilDivisor_comp_primeDivisorRestrictEquiv_symm {D : PrimeDivisor X 
 a Weil divisor.**  Local finiteness at a point of `X` is read on an affine open neighbourhood `V`:
 the preimage of `V` in `U` is compact because `U ↪ X` is quasi-compact, and a prime divisor whose
 support meets `V` has its generic point in `V`. -/
-theorem mem_weilDivisor_comp_primeDivisorRestrictEquiv [IsLocallyNoetherian X]
+theorem mem_weilDivisor_comp_primeDivisorRestrictEquiv [AlgebraicGeometry.IsLocallyNoetherian X]
     {D : PrimeDivisor U.toScheme → ℤ} (hD : D ∈ WeilDivisor U.toScheme) :
     (fun Z : PrimeDivisor X => D (primeDivisorRestrictEquiv U hU Z)) ∈ WeilDivisor X := by
   refine mem_weilDivisor_of_forall_exists_open fun x => ?_
   set V : X.Opens := (X.affineCover.f (X.affineCover.idx x)).opensRange with hVdef
   have hK : IsCompact ((U.ι ⁻¹ᵁ V : U.toScheme.Opens) : Set U.toScheme) :=
-    quasiCompact_iff_forall_isAffineOpen.mp inferInstance V (isAffineOpen_opensRange _)
+    AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mp inferInstance V (AlgebraicGeometry.isAffineOpen_opensRange _)
   have hlf : LocallyFinite
       (fun W : PrimeDivisor U.toScheme => if D W = 0 then ∅ else W.support) := hD
   refine ⟨V, V.is_open', X.affineCover.covers x, ?_⟩
@@ -280,7 +282,7 @@ theorem mem_weilDivisor_comp_primeDivisorRestrictEquiv [IsLocallyNoetherian X]
 /-- **Restriction is an isomorphism `Div(X) ≅ Div(U)`** for an open subscheme whose complement has
 codimension at least two: the prime divisors of the two schemes are the same, and a coefficient
 family on them is locally finite on one exactly when it is locally finite on the other. -/
-def weilDivisorRestrictEquiv [IsLocallyNoetherian X] :
+def weilDivisorRestrictEquiv [AlgebraicGeometry.IsLocallyNoetherian X] :
     WeilDivisor X ≃+ WeilDivisor U.toScheme where
   toFun D := ⟨fun W => D.val ((primeDivisorRestrictEquiv U hU).symm W),
     mem_weilDivisor_comp_primeDivisorRestrictEquiv_symm U hU D.property⟩
@@ -295,7 +297,7 @@ def weilDivisorRestrictEquiv [IsLocallyNoetherian X] :
 /-- The coefficient of the restriction of a Weil divisor at a prime divisor of `U` is its
 coefficient at the corresponding prime divisor of `X`. -/
 @[simp]
-theorem weilDivisorRestrictEquiv_apply_val [IsLocallyNoetherian X] (D : WeilDivisor X)
+theorem weilDivisorRestrictEquiv_apply_val [AlgebraicGeometry.IsLocallyNoetherian X] (D : WeilDivisor X)
     (W : PrimeDivisor U.toScheme) :
     (weilDivisorRestrictEquiv U hU D).val W =
       D.val ((primeDivisorRestrictEquiv U hU).symm W) :=
@@ -306,8 +308,8 @@ theorem weilDivisorRestrictEquiv_apply_val [IsLocallyNoetherian X] (D : WeilDivi
 /-- **Restriction carries `div(f)` to `div(f|_U)`.**  The coefficient of a principal divisor at a
 prime divisor is the order of vanishing of the rational function at its generic point, and that
 order is unchanged by restriction to an open subscheme because the local ring there is the same. -/
-theorem weilDivisorRestrictEquiv_principalDivisor [IsIntegral X] [IsLocallyNoetherian X]
-    [IsIntegral U.toScheme] [IsDominant U.ι] (f : (Stacks.Chow.rationalFunctions X)ˣ) :
+theorem weilDivisorRestrictEquiv_principalDivisor [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral U.toScheme] [AlgebraicGeometry.IsDominant U.ι] (f : (Stacks.Chow.rationalFunctions X)ˣ) :
     weilDivisorRestrictEquiv U hU (principalDivisor X f) =
       principalDivisor U.toScheme
         (Stacks.Chow.rationalFunctionsUnitsMulEquivOfOpenImmersion U.ι f) := by
@@ -328,8 +330,8 @@ theorem weilDivisorRestrictEquiv_principalDivisor [IsIntegral X] [IsLocallyNoeth
 /-- **Restriction carries the principal Weil divisors onto the principal Weil divisors.**  It
 carries `div(f)` to `div(f|_U)`, and restriction of rational functions along a dominant open
 immersion is a bijection. -/
-theorem map_principalWeilDivisors_weilDivisorRestrictEquiv [IsIntegral X] [IsLocallyNoetherian X]
-    [IsIntegral U.toScheme] [IsDominant U.ι] :
+theorem map_principalWeilDivisors_weilDivisorRestrictEquiv [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral U.toScheme] [AlgebraicGeometry.IsDominant U.ι] :
     AddSubgroup.map (weilDivisorRestrictEquiv U hU : WeilDivisor X →+ WeilDivisor U.toScheme)
         (principalWeilDivisors X) =
       principalWeilDivisors U.toScheme := by
@@ -363,8 +365,8 @@ rank one coherent reflexive `𝒪_X`-modules.  That isomorphism is
 injectivity direction of the tag is carried separately, in
 `StacksFrontier/AlgebraicGeometry/Divisors/Reflexive/DivisorClassFaithful.lean`. -/
 @[sga "2 XI 3.8" "special case"]
-def weilDivisorClassRestrictEquiv [IsIntegral X] [IsLocallyNoetherian X]
-    [IsIntegral U.toScheme] [IsDominant U.ι] :
+def weilDivisorClassRestrictEquiv [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral U.toScheme] [AlgebraicGeometry.IsDominant U.ι] :
     weilDivisorClassGroup X ≃+ weilDivisorClassGroup U.toScheme :=
   QuotientAddGroup.congr _ _ (weilDivisorRestrictEquiv U hU)
     (map_principalWeilDivisors_weilDivisorRestrictEquiv U hU)
@@ -372,8 +374,8 @@ def weilDivisorClassRestrictEquiv [IsIntegral X] [IsLocallyNoetherian X]
 /-- The restriction isomorphism of Weil divisor class groups sends the class of a Weil divisor to
 the class of its restriction. -/
 @[simp]
-theorem weilDivisorClassRestrictEquiv_mk [IsIntegral X] [IsLocallyNoetherian X]
-    [IsIntegral U.toScheme] [IsDominant U.ι] (D : WeilDivisor X) :
+theorem weilDivisorClassRestrictEquiv_mk [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral U.toScheme] [AlgebraicGeometry.IsDominant U.ι] (D : WeilDivisor X) :
     weilDivisorClassRestrictEquiv U hU (D : weilDivisorClassGroup X) =
       (weilDivisorRestrictEquiv U hU D : weilDivisorClassGroup U.toScheme) :=
   rfl
@@ -383,3 +385,4 @@ end CodimensionTwoComplement
 end AlgebraicGeometry
 
 end
+end Stacks

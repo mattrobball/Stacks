@@ -41,15 +41,17 @@ for `x, y ∈ D(S)`, where both derived tensor products are the canonical ones o
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.KFlatBifunctor
 open scoped MonoidalCategory CategoryTheory.Prod
 
 universe u
 
 namespace CochainComplex.DerivedTensor.RestrictScalars
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,7 +86,7 @@ abbrev tensorOfRestricts : DObj S × DObj S ⥤ DObj R :=
 /-- **The first leg**, `ρ(QK ⊗^𝐋_S QL) ≅ Q(ρ(K ⊗_S L))` at a pair of K-flat complexes: the
 K-flat comparison of Tag 064M over `S`, carried over by `ρ`, followed by the identification of
 `ρ ∘ Q` with `Q ∘ ρ`. -/
-def leftIso (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+def leftIso (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (restrictOfTensor e).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((restrictComplexes e).obj (K ⊗ L)) :=
   (restrictDerived e).mapIso ((canonicalDerivedTensorProduct S).comparison K L hK hL) ≪≫
@@ -95,7 +97,7 @@ identification of `ρ ∘ Q` with `Q ∘ ρ` in both variables, the K-flat compa
 `R` at the restricted complexes — K-flat by
 `CochainComplex.DerivedTensor.isKFlat_restrictScalars_of_ringEquiv` — and the complex-level
 comparison `CochainComplex.DerivedTensor.restrictScalarsTensorComplexIso`. -/
-def rightIso (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+def rightIso (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (tensorOfRestricts e).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj ((restrictComplexes e).obj (K ⊗ L)) :=
   (Functor.uncurry.obj (canonicalDerivedTensorProductFunctor R)).mapIso
@@ -124,7 +126,7 @@ private lemma three_squares {C : Type*} [Category C] {X Y Z W X' Y' Z' W' : C}
 
 /-- **The first leg is natural** in cochain maps between K-flat complexes. -/
 theorem leftIso_naturality {K K' L L' : CochainComplex (ModuleCat.{u} S) ℤ}
-    (a : K ⟶ K') (b : L ⟶ L') (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (a : K ⟶ K') (b : L ⟶ L') (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     (restrictOfTensor e).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (leftIso e K' L' hK' hL').hom =
       (leftIso e K L hK hL).hom ≫
@@ -152,7 +154,7 @@ theorem prodFactors_naturality {K K' L L' : CochainComplex (ModuleCat.{u} S) ℤ
 
 /-- **The second leg is natural** in cochain maps between K-flat complexes. -/
 theorem rightIso_naturality {K K' L L' : CochainComplex (ModuleCat.{u} S) ℤ}
-    (a : K ⟶ K') (b : L ⟶ L') (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (a : K ⟶ K') (b : L ⟶ L') (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     (tensorOfRestricts e).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (rightIso e K' L' hK' hL').hom =
       (rightIso e K L hK hL).hom ≫
@@ -193,14 +195,14 @@ theorem rightIso_naturality {K K' L L' : CochainComplex (ModuleCat.{u} S) ℤ}
 
 /-- **The comparison at a pair of K-flat complexes**: both legs land in `Q(ρ(K ⊗_S L))`, so they
 compose to `ρ(QK ⊗^𝐋_S QL) ≅ ρ(QK) ⊗^𝐋_R ρ(QL)`. -/
-def modelComparison (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+def modelComparison (K L : CochainComplex (ModuleCat.{u} S) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (restrictOfTensor e).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       (tensorOfRestricts e).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) :=
   leftIso e K L hK hL ≪≫ (rightIso e K L hK hL).symm
 
 /-- The comparison at a pair of K-flat complexes is natural in cochain maps between them. -/
 theorem modelComparison_naturality {K K' L L' : CochainComplex (ModuleCat.{u} S) ℤ}
-    (a : K ⟶ K') (b : L ⟶ L') (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (a : K ⟶ K') (b : L ⟶ L') (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     (restrictOfTensor e).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (modelComparison e K' L' hK' hL').hom =
       (modelComparison e K L hK hL).hom ≫
@@ -305,3 +307,4 @@ instance isIso_restrictScalarsDerivedTensorComparison :
 end CochainComplex.DerivedTensor.RestrictScalars
 
 end
+end Stacks

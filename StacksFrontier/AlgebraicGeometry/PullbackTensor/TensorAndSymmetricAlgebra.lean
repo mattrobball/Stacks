@@ -94,19 +94,19 @@ noncomputable def pullbackPieceIso (n : ℤ) :
 /-- The comparison is multiplicative on pullback-unit images. -/
 theorem pullbackPieceIso_mul (i j : ℤ) (V : (Opens Y.carrier)ᵒᵖ)
     (a : (A.piece i).val.obj V) (b : (A.piece j).val.obj V) :
-    Hom.app (pullbackPieceIso f hpb hB (i + j)).hom.val ((opensMap f).op.obj V)
+    PresheafOfModules.Hom.app (pullbackPieceIso f hpb hB (i + j)).hom.val ((opensMap f).op.obj V)
         (pullbackUnit f (A.piece (i + j)) V ((A.mul i j).app V a b)) =
       (B.mul i j).app ((opensMap f).op.obj V)
-        (Hom.app (pullbackPieceIso f hpb hB i).hom.val ((opensMap f).op.obj V)
+        (PresheafOfModules.Hom.app (pullbackPieceIso f hpb hB i).hom.val ((opensMap f).op.obj V)
           (pullbackUnit f (A.piece i) V a))
-        (Hom.app (pullbackPieceIso f hpb hB j).hom.val ((opensMap f).op.obj V)
+        (PresheafOfModules.Hom.app (pullbackPieceIso f hpb hB j).hom.val ((opensMap f).op.obj V)
           (pullbackUnit f (A.piece j) V b)) := by
   rw [← pullbackBilinear_pullbackUnit f (A.mul i j) V a b]
   exact hpb.pieceIso_mul hB i j ((opensMap f).op.obj V) _ _
 
 /-- The comparison carries the pullback-unit image of the unit to the unit. -/
 theorem pullbackPieceIso_one (V : (Opens Y.carrier)ᵒᵖ) :
-    Hom.app (pullbackPieceIso f hpb hB 0).hom.val ((opensMap f).op.obj V)
+    PresheafOfModules.Hom.app (pullbackPieceIso f hpb hB 0).hom.val ((opensMap f).op.obj V)
         (pullbackUnit f (A.piece 0) V (A.one.eval V)) =
       B.one.eval ((opensMap f).op.obj V) := by
   obtain ⟨V⟩ := V
@@ -115,12 +115,12 @@ theorem pullbackPieceIso_one (V : (Opens Y.carrier)ᵒᵖ) :
 
 /-- The comparison matches the two degree-one generators. -/
 theorem pullbackPieceIso_generator (V : (Opens Y.carrier)ᵒᵖ) (s : F.val.obj V) :
-    Hom.app (pullbackPieceIso f hpb hB 1).hom.val ((opensMap f).op.obj V)
-        (pullbackUnit f (A.piece 1) V (Hom.app ι.val V s)) =
-      Hom.app κ.val ((opensMap f).op.obj V) (pullbackUnit f F V s) := by
+    PresheafOfModules.Hom.app (pullbackPieceIso f hpb hB 1).hom.val ((opensMap f).op.obj V)
+        (pullbackUnit f (A.piece 1) V (PresheafOfModules.Hom.app ι.val V s)) =
+      PresheafOfModules.Hom.app κ.val ((opensMap f).op.obj V) (pullbackUnit f F V s) := by
   rw [← pullbackUnit_naturality f ι V s]
   exact congrArg (fun h : (pullbackFunctor f).obj F ⟶ B.piece 1 =>
-      Hom.app h.val ((opensMap f).op.obj V) (pullbackUnit f F V s))
+      PresheafOfModules.Hom.app h.val ((opensMap f).op.obj V) (pullbackUnit f F V s))
     (hpb.pieceIso_generator hB)
 
 /-- **The comparison of the underlying direct sums of the nonnegative homogeneous pieces.** -/
@@ -148,18 +148,18 @@ end Stacks.RingedSpace
 
 namespace AlgebraicGeometry
 
-open Stacks.RingedSpace RingedSpaceModuleAdjunction SheafOfModules
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction SheafOfModules
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   (F : SheafOfModules.{u} (Stacks.RingedSpace.structureRingSheaf Y))
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) F)
-  (B : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) F)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier)
     ((pullbackFunctor f).obj F))
 
 /-- **A graded comparison of the pullback of a tensor algebra with the tensor algebra of the
 pullback.** It includes the isomorphism of the underlying algebra sheaves and specifies its
 behaviour on homogeneous summands, multiplication, the unit and degree-one generators. -/
-structure TensorAlgebraPullbackComparison where
+structure _root_.Stacks.AlgebraicGeometry.TensorAlgebraPullbackComparison where
   /-- The comparison on each homogeneous piece. -/
   pieceIso (n : ℤ) : (pullbackFunctor f).obj (A.tensor.piece n) ≅ B.tensor.piece n
   /-- The comparison of the underlying direct-sum sheaves. -/
@@ -195,7 +195,7 @@ structure TensorAlgebraPullbackComparison where
 /-- **A graded comparison of the pullback of a symmetric algebra with the symmetric algebra of
 the pullback.** It includes the isomorphism of the underlying sheaves and its compatibility with
 homogeneous inclusions, multiplication, the unit and degree-one generators. -/
-structure SymmetricAlgebraPullbackComparison where
+structure _root_.Stacks.AlgebraicGeometry.SymmetricAlgebraPullbackComparison where
   /-- The comparison on each homogeneous piece. -/
   pieceIso (n : ℤ) : (pullbackFunctor f).obj (A.symmetric.piece n) ≅ B.symmetric.piece n
   /-- The comparison of the underlying direct-sum sheaves. -/
@@ -231,18 +231,18 @@ structure SymmetricAlgebraPullbackComparison where
 /-- **Stacks 01CI for the tensor algebra.** The pullback of the tensor algebra of a sheaf of
 modules is canonically isomorphic to the tensor algebra of the pulled-back sheaf, as a graded
 algebra and as an underlying sheaf. -/
-noncomputable def tensorAlgebraPullbackIso :
-    TensorAlgebraPullbackComparison f F
-      (ringedSpaceAlgebras Y F)
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.tensorAlgebraPullbackIso :
+    Stacks.AlgebraicGeometry.TensorAlgebraPullbackComparison f F
+      (Stacks.SheafOfModules.ringedSpaceAlgebras Y F)
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)) :=
   { pieceIso := pullbackPieceIso f
       (isTensorAlgebra_pullbackGradedAlgebra f
-        (ringedSpaceAlgebras Y F).tensor_isTensorAlgebra).isUniversal
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).tensor_isTensorAlgebra.isUniversal
+        (Stacks.SheafOfModules.ringedSpaceAlgebras Y F).tensor_isTensorAlgebra).isUniversal
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).tensor_isTensorAlgebra.isUniversal
     sheafIso := pullbackSigmaIso f
       (isTensorAlgebra_pullbackGradedAlgebra f
-        (ringedSpaceAlgebras Y F).tensor_isTensorAlgebra).isUniversal
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).tensor_isTensorAlgebra.isUniversal
+        (Stacks.SheafOfModules.ringedSpaceAlgebras Y F).tensor_isTensorAlgebra).isUniversal
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).tensor_isTensorAlgebra.isUniversal
     sheafIso_ι := pullbackSigmaIso_ι f _ _
     map_mul := pullbackPieceIso_mul f _ _
     map_one := pullbackPieceIso_one f _ _
@@ -252,18 +252,18 @@ noncomputable def tensorAlgebraPullbackIso :
 of modules is canonically isomorphic to the symmetric algebra of the pulled-back sheaf,
 compatibly with its graded structure. -/
 @[ega "II 1.7.5"]
-noncomputable def symmetricAlgebraPullbackIso :
-    SymmetricAlgebraPullbackComparison f F
-      (ringedSpaceAlgebras Y F)
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.symmetricAlgebraPullbackIso :
+    Stacks.AlgebraicGeometry.SymmetricAlgebraPullbackComparison f F
+      (Stacks.SheafOfModules.ringedSpaceAlgebras Y F)
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)) :=
   { pieceIso := pullbackPieceIso f
       (isSymmetricAlgebra_pullbackGradedAlgebra f
-        (ringedSpaceAlgebras Y F).symmetric_isSymmetricAlgebra).isUniversal
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).symmetric_isSymmetricAlgebra.isUniversal
+        (Stacks.SheafOfModules.ringedSpaceAlgebras Y F).symmetric_isSymmetricAlgebra).isUniversal
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).symmetric_isSymmetricAlgebra.isUniversal
     sheafIso := pullbackSigmaIso f
       (isSymmetricAlgebra_pullbackGradedAlgebra f
-        (ringedSpaceAlgebras Y F).symmetric_isSymmetricAlgebra).isUniversal
-      (ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).symmetric_isSymmetricAlgebra.isUniversal
+        (Stacks.SheafOfModules.ringedSpaceAlgebras Y F).symmetric_isSymmetricAlgebra).isUniversal
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X ((pullbackFunctor f).obj F)).symmetric_isSymmetricAlgebra.isUniversal
     sheafIso_ι := pullbackSigmaIso_ι f _ _
     map_mul := pullbackPieceIso_mul f _ _
     map_one := pullbackPieceIso_one f _ _

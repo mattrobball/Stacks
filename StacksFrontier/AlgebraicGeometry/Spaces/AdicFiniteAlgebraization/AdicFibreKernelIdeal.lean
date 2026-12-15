@@ -48,132 +48,132 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (I : Ideal A) (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
   (hA : B.Contains (Spec (.of A)))
 
 /-- The adic thickenings of the base are objects of the site. -/
-local notation "𝒜" => contains_adicThickening A I B hA
+local notation "𝒜" => Stacks.AlgebraicGeometry.Space.contains_adicThickening A I B hA
 
 /-- The represented closed immersion `Spec (A / I ^ (n + 1)) ⟶ Spec A` is a closed immersion of
 algebraic spaces. -/
-theorem isClosedImmersion_yoneda_map_adicThickeningMap (n : ℕ) :
-    IsClosedImmersion B (Spec (.of A)) hA
-      (yoneda.map (adicThickeningMap A I B hA 𝒜 n)) :=
-  (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B (Spec (.of A)) hA
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_yoneda_map_adicThickeningMap (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B (Spec (.of A)) hA
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n)) :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B (Spec (.of A)) hA
     (@AlgebraicGeometry.IsClosedImmersion.{u}) _).2
-    (isClosedImmersion_toScheme_map_adicThickeningMap A I B hA 𝒜 n)
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersion_toScheme_map_adicThickeningMap A I B hA 𝒜 n)
 
 /-- **On `Spec A` itself the defining ideal of `Spec (A / I ^ (n + 1))` is `I ^ (n + 1)`**, read
 in the ring `Γ(Spec A)` of the base object through `Γ(Spec A) ≅ A`. -/
-theorem definingIdealAt_adicThickeningSubspace_selfChart (n : ℕ) :
-    definingIdealAt B (Spec (.of A)) hA
-        (yonedaSpace B (Spec (.of A)) hA (baseObject A B hA))
-        (adicThickeningSubspace A I B hA 𝒜 n)
-        (op (selfChart B (Spec (.of A)) hA (baseObject A B hA))) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealAt_adicThickeningSubspace_selfChart (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdealAt B (Spec (.of A)) hA
+        (Stacks.AlgebraicGeometry.yonedaSpace B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA))
+        (Stacks.AlgebraicGeometry.Space.adicThickeningSubspace A I B hA 𝒜 n)
+        (op (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA))) =
       Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom I ^ (n + 1) := by
-  have h := definingIdealAt_range_eq_ker B (Spec (.of A)) hA
-    (yonedaSpace B (Spec (.of A)) hA (baseObject A B hA))
-    (yoneda.map (adicThickeningMap A I B hA 𝒜 n))
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA _)
-    (isClosedImmersion_yoneda_map_adicThickeningMap A I B hA n)
-    (selfChart B (Spec (.of A)) hA (baseObject A B hA))
-    (adicThickeningMap A I B hA 𝒜 n) (𝟙 _)
+  have h := Stacks.AlgebraicGeometry.Space.definingIdealAt_range_eq_ker B (Spec (.of A)) hA
+    (Stacks.AlgebraicGeometry.yonedaSpace B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA))
+    (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n))
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of A)) hA _)
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersion_yoneda_map_adicThickeningMap A I B hA n)
+    (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA))
+    (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n) (𝟙 _)
     (by
-      have : IsIso (selfChart B (Spec (.of A)) hA (baseObject A B hA)).obj.hom :=
-        inferInstanceAs (IsIso (𝟙 (yoneda.obj (baseObject A B hA))))
-      exact IsPullback.of_horiz_isIso ⟨by simp [selfChart]⟩)
+      have : IsIso (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA)).obj.hom :=
+        inferInstanceAs (IsIso (𝟙 (yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA))))
+      exact IsPullback.of_horiz_isIso ⟨by simp [Stacks.AlgebraicGeometry.Space.selfChart]⟩)
   refine h.trans ?_
-  change RingHom.ker (adicThickeningι A I n).appTop.hom = _
-  rw [adicThickeningι, Stacks.Smooth.ker_specMap_appTop]
+  change RingHom.ker (Stacks.AlgebraicGeometry.adicThickeningι A I n).appTop.hom = _
+  rw [Stacks.AlgebraicGeometry.adicThickeningι, Stacks.Smooth.ker_specMap_appTop]
   simp only [CommRingCat.hom_ofHom, Ideal.mk_ker]
   let e := (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
   change Ideal.comap e (I ^ (n + 1)) = Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom I ^ (n + 1)
   rw [← Ideal.map_pow, ← Ideal.map_symm e]
   rfl
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-  (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
+variable {X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+  (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hA))
 
 /-- The inclusion `ι_n : X_n ⟶ X` of the `n`-th adic fibre, as a morphism of algebraic spaces. -/
-abbrev adicFibreFstHom (n : ℕ) :
-    adicFibreSpace A I B hA hX f n ⟶ (⟨X, hX⟩ : AlgebraicSpaces B (Spec (.of A)) hA) :=
-  adicFibreFst A I B hA hX f n
+abbrev _root_.Stacks.AlgebraicGeometry.Space.adicFibreFstHom (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.adicFibreSpace A I B hA hX f n ⟶ (⟨X, hX⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA) :=
+  Stacks.AlgebraicGeometry.Space.adicFibreFst A I B hA hX f n
 
 /-- `ι_n` is a monomorphism, being a base change of the closed immersion of the adic
 thickening. -/
-theorem mono_adicFibreFst (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_adicFibreFst (n : ℕ) :
     Mono (pullback.fst f
-      (yoneda.map (adicThickeningMap A I B hA 𝒜 n))) := by
-  have := mono_of_isClosedImmersion B (Spec (.of A)) hA _
-    (isClosedImmersion_yoneda_map_adicThickeningMap A I B hA n)
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n))) := by
+  have := Stacks.AlgebraicGeometry.Space.mono_of_isClosedImmersion B (Spec (.of A)) hA _
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersion_yoneda_map_adicThickeningMap A I B hA n)
   exact (IsPullback.of_hasPullback f _).mono_fst_of_mono
 
 /-- **The kernel ideal sheaf of `ι_n` is the defining ideal sheaf of the inverse image of the
 adic thickening.** -/
-theorem kernelIdealSheaf_adicFibreFstHom (n : ℕ) :
-    kernelIdealSheaf B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) =
-      definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩
-        (adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n) := by
-  have := mono_adicFibreFst A I B hA f n
+theorem _root_.Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_adicFibreFstHom (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.adicFibreFstHom A I B hA hX f n) =
+      Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩
+        (Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n) := by
+  have := Stacks.AlgebraicGeometry.Space.mono_adicFibreFst A I B hA f n
   let R := Subfunctor.range (pullback.fst f
-    (yoneda.map (adicThickeningMap A I B hA 𝒜 n)))
-  have hR : R = (adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).val :=
-    range_adicFibre_fst A I B hA 𝒜 f n
-  have hRsp : IsAlgebraicSpace B (Spec (.of A)) hA R.toFunctor := by
-    rw [hR]; exact (adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).property.1
-  let e : adicFibreSpace A I B hA hX f n ⟶ (⟨R.toFunctor, hRsp⟩ : AlgebraicSpaces B _ hA) :=
+    (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n)))
+  have hR : R = (Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).val :=
+    Stacks.AlgebraicGeometry.Space.range_adicFibre_fst A I B hA 𝒜 f n
+  have hRsp : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA R.toFunctor := by
+    rw [hR]; exact (Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).property.1
+  let e : Stacks.AlgebraicGeometry.Space.adicFibreSpace A I B hA hX f n ⟶ (⟨R.toFunctor, hRsp⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B _ hA) :=
     ObjectProperty.homMk (Subfunctor.toRange _)
   have : IsIso e := by
     have : IsIso (Subfunctor.toRange (pullback.fst f
-      (yoneda.map (adicThickeningMap A I B hA 𝒜 n)))) :=
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A I B hA 𝒜 n)))) :=
       inferInstance
     have : IsIso ((ObjectProperty.ι
-        (fun F : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u =>
-          IsAlgebraicSpace B (Spec (.of A)) hA F)).map e) :=
+        (fun F : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u =>
+          Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA F)).map e) :=
       inferInstanceAs (IsIso (Subfunctor.toRange _))
     exact (ObjectProperty.fullyFaithfulι _).isIso_of_isIso_map e
-  have hfac : adicFibreFstHom A I B hA hX f n =
-      e ≫ (ObjectProperty.homMk R.ι : (⟨R.toFunctor, hRsp⟩ : AlgebraicSpaces B _ hA) ⟶ ⟨X, hX⟩) :=
+  have hfac : Stacks.AlgebraicGeometry.Space.adicFibreFstHom A I B hA hX f n =
+      e ≫ (ObjectProperty.homMk R.ι : (⟨R.toFunctor, hRsp⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B _ hA) ⟶ ⟨X, hX⟩) :=
     ObjectProperty.hom_ext _ (Subfunctor.toRange_ι _).symm
-  rw [hfac, kernelIdealSheaf_comp_of_isIso]
-  have key : ∀ (Z : ClosedSubspaces B (Spec (.of A)) hA X)
-      (hZ : Z = adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n),
-      kernelIdealSheaf B (Spec (.of A)) hA
+  rw [hfac, Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_comp_of_isIso]
+  have key : ∀ (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA X)
+      (hZ : Z = Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n),
+      Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B (Spec (.of A)) hA
           (ObjectProperty.homMk Z.val.ι :
-            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B _ hA) ⟶ ⟨X, hX⟩) =
-        definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩
-          (adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n) := by
+            (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B _ hA) ⟶ ⟨X, hX⟩) =
+        Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩
+          (Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n) := by
     rintro Z rfl
-    exact kernelIdealSheaf_eq_definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩ _
-  exact key ⟨R, hR ▸ (adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).property⟩
+    exact Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_eq_definingIdealSheaf B (Spec (.of A)) hA ⟨X, hX⟩ _
+  exact key ⟨R, hR ▸ (Stacks.AlgebraicGeometry.Space.adicFibreSubspace A I B hA 𝒜 ⟨X, hX⟩ f n).property⟩
     (Subtype.ext hR)
 
 /-- The morphism of the site from the scheme of an étale chart of `X` to `Spec A`. -/
-abbrev chartToBaseObject (V : SmallEtale B (Spec (.of A)) hA X) :
-    V.obj.left ⟶ (selfChart B (Spec (.of A)) hA (baseObject A B hA)).obj.left :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartToBaseObject (V : Stacks.AlgebraicGeometry.Space.SmallEtale B (Spec (.of A)) hA X) :
+    V.obj.left ⟶ (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA)).obj.left :=
   Over.homMk V.obj.left.hom
 
 /-- **The kernel ideal of `ι_n` on an affine étale chart.** On an affine étale chart `V` of `X`,
 the sections of the kernel ideal sheaf of `ι_n : X_n ⟶ X` are the ideal generated by the image
 of `I ^ (n + 1)` under pullback of functions along `V ⟶ Spec A`. -/
-theorem kernelIdealSheaf_adicFibreFstHom_obj_of_isAffine (n : ℕ)
-    (V : SmallEtale B (Spec (.of A)) hA X)
-    [IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V.obj.left)] :
-    (kernelIdealSheaf B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n)).obj (op V) =
-      Ideal.map ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
-          (chartToBaseObject A B hA V)).appTop.hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_adicFibreFstHom_obj_of_isAffine (n : ℕ)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B (Spec (.of A)) hA X)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of A)) hA).obj V.obj.left)] :
+    (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.adicFibreFstHom A I B hA hX f n)).obj (op V) =
+      Ideal.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of A)) hA).map
+          (Stacks.AlgebraicGeometry.Space.chartToBaseObject A B hA V)).appTop.hom
         (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom I ^ (n + 1)) := by
-  rw [kernelIdealSheaf_adicFibreFstHom, definingIdealSheaf_obj]
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
-      (selfChart B (Spec (.of A)) hA (baseObject A B hA)).obj.left) :=
+  rw [Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_adicFibreFstHom, Stacks.AlgebraicGeometry.Space.definingIdealSheaf_obj]
+  have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of A)) hA).obj
+      (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA)).obj.left) :=
     inferInstanceAs (IsAffine (Spec (.of A)))
-  have h := definingIdealAt_preimage_eq_map B (Spec (.of A)) hA
-    (Y := ⟨X, hX⟩) (X := yonedaSpace B (Spec (.of A)) hA (baseObject A B hA))
-    (ObjectProperty.homMk f) (adicThickeningSubspace A I B hA 𝒜 n)
-    (selfChart B (Spec (.of A)) hA (baseObject A B hA)) V (chartToBaseObject A B hA V)
+  have h := Stacks.AlgebraicGeometry.Space.definingIdealAt_preimage_eq_map B (Spec (.of A)) hA
+    (Y := ⟨X, hX⟩) (X := Stacks.AlgebraicGeometry.yonedaSpace B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA))
+    (ObjectProperty.homMk f) (Stacks.AlgebraicGeometry.Space.adicThickeningSubspace A I B hA 𝒜 n)
+    (Stacks.AlgebraicGeometry.Space.selfChart B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseObject A B hA)) V (Stacks.AlgebraicGeometry.Space.chartToBaseObject A B hA V)
     (by ext W s; exact Limits.IsTerminal.hom_ext Over.mkIdTerminal _ _)
   refine h.trans ?_
-  rw [definingIdealAt_adicThickeningSubspace_selfChart]
+  rw [Stacks.AlgebraicGeometry.Space.definingIdealAt_adicThickeningSubspace_selfChart]
   rfl
 
 end AlgebraicGeometry.Space

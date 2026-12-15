@@ -50,13 +50,15 @@ cover attached to a structure, which that tag does not assert.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R S : Type u} [CommRing R] [CommRing S] {d : ℕ} [NeZero d]
 
@@ -145,18 +147,19 @@ end Tensor
 
 /-- `Spec` of an isomorphism of rings. -/
 noncomputable def specIsoOfRingEquiv {A C : Type u} [CommRing A] [CommRing C] (e : A ≃+* C) :
-    Spec (.of C) ≅ Spec (.of A) where
-  hom := Spec.map (ofHom (e : A →+* C))
-  inv := Spec.map (ofHom (e.symm : C →+* A))
+    AlgebraicGeometry.Spec (.of C) ≅ AlgebraicGeometry.Spec (.of A) where
+  hom := AlgebraicGeometry.Spec.map (ofHom (e : A →+* C))
+  inv := AlgebraicGeometry.Spec.map (ofHom (e.symm : C →+* A))
   hom_inv_id := by
-    rw [← Spec.map_comp, show ofHom (e.symm : C →+* A) ≫ ofHom (e : A →+* C) =
+    rw [← AlgebraicGeometry.Spec.map_comp, show ofHom (e.symm : C →+* A) ≫ ofHom (e : A →+* C) =
       CategoryStruct.id (CommRingCat.of C) from
-      CommRingCat.hom_ext (RingHom.ext fun x => e.apply_symm_apply x), Spec.map_id]
+      CommRingCat.hom_ext (RingHom.ext fun x => e.apply_symm_apply x), AlgebraicGeometry.Spec.map_id]
   inv_hom_id := by
-    rw [← Spec.map_comp, show ofHom (e : A →+* C) ≫ ofHom (e.symm : C →+* A) =
+    rw [← AlgebraicGeometry.Spec.map_comp, show ofHom (e : A →+* C) ≫ ofHom (e.symm : C →+* A) =
       CategoryStruct.id (CommRingCat.of A) from
-      CommRingCat.hom_ext (RingHom.ext fun x => e.symm_apply_apply x), Spec.map_id]
+      CommRingCat.hom_ext (RingHom.ext fun x => e.symm_apply_apply x), AlgebraicGeometry.Spec.map_id]
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

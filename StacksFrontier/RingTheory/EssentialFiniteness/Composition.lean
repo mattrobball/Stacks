@@ -67,6 +67,7 @@ Up to `R`-algebra isomorphism that is precisely the tag 00QM (2) condition.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w uC
 
 /-- A ring map `f : R -> S` is *essentially of finite presentation* if `S` is,
@@ -279,8 +280,8 @@ localization-of-localization, and a universe re-presentation:
 @[stacks 07DS "(2)"]
 theorem essFinitePresentation_comp {R : Type u} {S : Type v} {T : Type w}
     [CommRing R] [CommRing S] [CommRing T] {f : R →+* S} {g : S →+* T}
-    (hf : f.EssentiallyOfFinitePresentation) (hg : g.EssentiallyOfFinitePresentation) :
-    (g.comp f).EssentiallyOfFinitePresentation := by
+    (hf : (RingHom.EssentiallyOfFinitePresentation f)) (hg : (RingHom.EssentiallyOfFinitePresentation g)) :
+    (RingHom.EssentiallyOfFinitePresentation (g.comp f)) := by
   -- Set up the algebra structures coming from the ring maps.
   let := f.toAlgebra
   let := g.toAlgebra
@@ -336,9 +337,9 @@ This is what reduces a statement about rings and modules in several universes to
 in one universe, which is the shape the spreading-out results 00QV and 00QX have. -/
 public lemma RingHom.EssentiallyOfFinitePresentation.ulift {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] [Algebra R S]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     letI : Algebra (ULift.{x} R) (ULift.{y} S) := ULift.algebra' R (ULift.{y} S)
-    (algebraMap (ULift.{x} R) (ULift.{y} S)).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap (ULift.{x} R) (ULift.{y} S))) := by
   let algR'S' : Algebra (ULift.{x} R) (ULift.{y} S) := ULift.algebra' R (ULift.{y} S)
   let eS : ULift.{y} S ≃+* S := ULift.ringEquiv
   let algRS : Algebra R S := (algebraMap R S).toAlgebra
@@ -371,3 +372,4 @@ public lemma RingHom.EssentiallyOfFinitePresentation.ulift {R : Type u} {S : Typ
   refine IsScalarTower.of_algebraMap_eq fun z => ?_
   ext
   exact IsScalarTower.algebraMap_apply R A S z.down
+end Stacks

@@ -83,9 +83,10 @@ which is `𝒦₂ ⟶ 𝒦₁` on kernels and the identity on `ℱ`
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -106,22 +107,22 @@ theorem extensionTensorComparison_app_tmul (i : X ⟶ X')
     ((extensionTensorComparison i F).val.app (op V)).hom
         (toTensorSheafSection X' (AlgebraicGeometry.SheafOfModules.idealSheaf i)
           ((modulePushforward i).obj F) (op V) (a ⊗ₜ[X'.presheaf.obj (op V)] t)) =
-      toTensorSheafSection X (idealSheafPullback i) F ((opensMap i).op.obj (op V))
+      toTensorSheafSection X (idealSheafPullback i) F ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))
         ((((modulePullbackPushforwardAdjunction i).unit.app
             (AlgebraicGeometry.SheafOfModules.idealSheaf i)).val.app (op V)).hom a ⊗ₜ[
-            X.presheaf.obj ((opensMap i).op.obj (op V))]
-          (show F.val.obj ((opensMap i).op.obj (op V)) from t)) := by
+            X.presheaf.obj ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))]
+          (show F.val.obj ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V)) from t)) := by
   have h01 := Stacks.RingedSpace.comparisonNatTrans_homEquiv_unit_tmul i
     (AlgebraicGeometry.SheafOfModules.idealSheaf i) ((modulePushforward i).obj F) (op V) a t
   have hε : (((modulePullbackPushforwardAdjunction i).counit.app F).val.app
-      ((opensMap i).op.obj (op V))).hom
+      ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))).hom
         ((((modulePullbackPushforwardAdjunction i).unit.app ((modulePushforward i).obj F)).val.app
           (op V)).hom t) = t :=
     congrArg (fun φ => (φ.val.app (op V)).hom t)
       ((modulePullbackPushforwardAdjunction i).right_triangle_components F)
   have hT := tensorSheafMap_app_toTensorSheafSection X (idealSheafPullback i)
     ((modulePullback i).obj ((modulePushforward i).obj F)) (idealSheafPullback i) F
-    (𝟙 _) ((modulePullbackPushforwardAdjunction i).counit.app F) ((opensMap i).obj V)
+    (𝟙 _) ((modulePullbackPushforwardAdjunction i).counit.app F) ((RingedSpaceModuleAdjunction.opensMap i).obj V)
     ((((modulePullbackPushforwardAdjunction i).unit.app
             (AlgebraicGeometry.SheafOfModules.idealSheaf i)).val.app (op V)).hom a)
     ((((modulePullbackPushforwardAdjunction i).unit.app ((modulePushforward i).obj F)).val.app
@@ -130,10 +131,10 @@ theorem extensionTensorComparison_app_tmul (i : X ⟶ X')
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, X.IsSheaf⟩)).map
       (((𝟙 (idealSheafPullback i)), ((modulePullbackPushforwardAdjunction i).counit.app F)) :
         (idealSheafPullback i, (modulePullback i).obj ((modulePushforward i).obj F)) ⟶
-          (idealSheafPullback i, F))).val.app ((opensMap i).op.obj (op V))).hom z) h01).trans ?_
+          (idealSheafPullback i, F))).val.app ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))).hom z) h01).trans ?_
   refine hT.trans ?_
   exact congrArg (fun z => toTensorSheafSection X (idealSheafPullback i) F
-    ((opensMap i).op.obj (op V))
+    ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))
       ((((modulePullbackPushforwardAdjunction i).unit.app
             (AlgebraicGeometry.SheafOfModules.idealSheaf i)).val.app (op V)).hom a ⊗ₜ z)) hε
 
@@ -160,15 +161,15 @@ image of a local section `a` of `ℐ₃` to the pullback-unit image of the secti
 ideal-sheaf map of the square produces from `a`. -/
 theorem thickeningIdealMap_unit (i₂ : X ⟶ X₂) (h : X₂ ⟶ X₃) (V : Opens X₃.carrier)
     (m : (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h)).val.obj (op V)) :
-    ((thickeningIdealMap i₂ (i₂ ≫ h) h rfl).val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom
+    ((thickeningIdealMap i₂ (i₂ ≫ h) h rfl).val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom
         ((((modulePullbackPushforwardAdjunction (i₂ ≫ h)).unit.app
           (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))).val.app (op V)).hom m) =
       ((((modulePullbackPushforwardAdjunction i₂).unit.app
           (AlgebraicGeometry.SheafOfModules.idealSheaf i₂)).val.app
-            ((opensMap h).op.obj (op V))).hom
+            ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom
         (((Stacks.ClosedImmersion.idealSheafMap
             (comp_eq_id_comp (rfl : i₂ ≫ h = i₂ ≫ h))).val.app
-              ((opensMap h).op.obj (op V))).hom
+              ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom
           ((((modulePullbackPushforwardAdjunction h).unit.app
             (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))).val.app (op V)).hom m))) := by
   have hC := Stacks.ClosedImmersion.unit_comp_pushforward_homEquiv_conormalSheafMap
@@ -190,29 +191,29 @@ produces from `a`, with `t`. -/
 private theorem thickeningIdealMap_toTensorSheafSection_unit (i₂ : X ⟶ X₂) (h : X₂ ⟶ X₃)
     (F : SheafOfModules.{u} (structureSheafRing X)) (V : Opens X₃.carrier)
     (a : (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h)).val.obj (op V))
-    (t : F.val.obj ((opensMap (i₂ ≫ h)).op.obj (op V))) :
+    (t : F.val.obj ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))) :
     (((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, X.IsSheaf⟩)).map
       (((thickeningIdealMap i₂ (i₂ ≫ h) h rfl), (𝟙 F)) : (_, _) ⟶ (_, _))).val.app
-        ((opensMap (i₂ ≫ h)).op.obj (op V))).hom
-      (toTensorSheafSection X (idealSheafPullback (i₂ ≫ h)) F ((opensMap (i₂ ≫ h)).op.obj (op V))
+        ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom
+      (toTensorSheafSection X (idealSheafPullback (i₂ ≫ h)) F ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))
         ((((modulePullbackPushforwardAdjunction (i₂ ≫ h)).unit.app
           (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))).val.app (op V)).hom a ⊗ₜ t)) =
-      toTensorSheafSection X (idealSheafPullback i₂) F ((opensMap (i₂ ≫ h)).op.obj (op V))
+      toTensorSheafSection X (idealSheafPullback i₂) F ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))
         (((((modulePullbackPushforwardAdjunction i₂).unit.app
           (AlgebraicGeometry.SheafOfModules.idealSheaf i₂)).val.app
-            ((opensMap h).op.obj (op V))).hom
+            ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom
           (((Stacks.ClosedImmersion.idealSheafMap
             (comp_eq_id_comp (rfl : i₂ ≫ h = i₂ ≫ h))).val.app
-              ((opensMap h).op.obj (op V))).hom
+              ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom
             ((((modulePullbackPushforwardAdjunction h).unit.app
               (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))).val.app
                 (op V)).hom a))) ⊗ₜ t) :=
   (tensorSheafMap_app_toTensorSheafSection X (idealSheafPullback (i₂ ≫ h)) F
     (idealSheafPullback i₂) F (thickeningIdealMap i₂ (i₂ ≫ h) h rfl) (𝟙 F)
-    ((opensMap (i₂ ≫ h)).obj V) _ t).trans
+    ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).obj V) _ t).trans
     (congrArg (fun z => toTensorSheafSection X (idealSheafPullback i₂) F
-      ((opensMap (i₂ ≫ h)).op.obj (op V)) (z ⊗ₜ t)) (thickeningIdealMap_unit i₂ h V a))
+      ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V)) (z ⊗ₜ t)) (thickeningIdealMap_unit i₂ h V a))
 
 /-- **The canonical map of an extension read across a morphism of thickenings.** Let
 `h : X'₂ ⟶ X'₃` be a morphism of first order thickenings of `X` and let `ℱ'` be an extension as in
@@ -234,13 +235,13 @@ theorem firstOrderExtensionAction_restrictedExtension (i₂ : X ⟶ X₂) (i₃ 
   refine (eq_firstOrderExtensionAction_of_comp (i₂ ≫ h) F K hi₃ _ _ ?_).symm
   refine tensorSheaf_hom_ext fun V a s' => ?_
   -- the section `b` of `ℐ₂` over `h⁻¹ V` produced from `a`
-  let b : (AlgebraicGeometry.SheafOfModules.idealSheaf i₂).val.obj ((opensMap h).op.obj (op V)) :=
+  let b : (AlgebraicGeometry.SheafOfModules.idealSheaf i₂).val.obj ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V)) :=
     ((Stacks.ClosedImmersion.idealSheafMap
-        (comp_eq_id_comp (rfl : i₂ ≫ h = i₂ ≫ h))).val.app ((opensMap h).op.obj (op V))).hom
+        (comp_eq_id_comp (rfl : i₂ ≫ h = i₂ ≫ h))).val.app ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom
       ((((modulePullbackPushforwardAdjunction h).unit.app
         (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))).val.app (op V)).hom a)
-  let t : F.val.obj ((opensMap (i₂ ≫ h)).op.obj (op V)) :=
-    (E.g.val.app ((opensMap h).op.obj (op V))).hom s'
+  let t : F.val.obj ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V)) :=
+    (E.g.val.app ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V))).hom s'
   have hT1 := tensorSheafMap_app_toTensorSheafSection X₃
     (AlgebraicGeometry.SheafOfModules.idealSheaf (i₂ ≫ h))
     (restrictedExtension i₂ (i₂ ≫ h) h rfl F K E hb).Z.left
@@ -248,8 +249,8 @@ theorem firstOrderExtensionAction_restrictedExtension (i₂ : X ⟶ X₂) (i₃ 
     (𝟙 _) (restrictedExtension i₂ (i₂ ≫ h) h rfl F K E hb).g V a s'
   have hL3 := extensionTensorComparison_app_tmul (i₂ ≫ h) F V a t
   have hU := thickeningIdealMap_toTensorSheafSection_unit i₂ h F V a t
-  have hL2 := extensionTensorComparison_app_tmul i₂ F ((opensMap h).obj V) b t
-  have hP := (firstOrderExtensionAction i₂ F K hi₂ E).property ((opensMap h).obj V) b t s' rfl
+  have hL2 := extensionTensorComparison_app_tmul i₂ F ((RingedSpaceModuleAdjunction.opensMap h).obj V) b t
+  have hP := (firstOrderExtensionAction i₂ F K hi₂ E).property ((RingedSpaceModuleAdjunction.opensMap h).obj V) b t s' rfl
   have hA := idealAction_app_tmul (i₂ ≫ h) (restrictedExtension i₂ (i₂ ≫ h) h rfl F K E hb).Z.left
     V a s'
   have hS := congrArg (fun φ => (φ.val.app (op V)).hom a)
@@ -260,19 +261,19 @@ theorem firstOrderExtensionAction_restrictedExtension (i₂ : X ⟶ X₂) (i₃ 
     (((thickeningIdealMap i₂ (i₂ ≫ h) h rfl), (𝟙 F)) : (_, _) ⟶ (_, _))
   let c := (firstOrderExtensionAction i₂ F K hi₂ E).val
   let Ef := fun z => ((restrictedExtension i₂ (i₂ ≫ h) h rfl F K E hb).f.val.app (op V)).hom z
-  refine (congrArg (fun z => Ef (((c.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom
-      ((Tm.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom
+  refine (congrArg (fun z => Ef (((c.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom
+      ((Tm.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom
         (((extensionTensorComparison (i₂ ≫ h) F).val.app (op V)).hom z))))) hT1).trans ?_
-  refine (congrArg (fun z => Ef (((c.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom
-      ((Tm.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom z)))) hL3).trans ?_
-  refine (congrArg (fun z => Ef ((c.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom z))
+  refine (congrArg (fun z => Ef (((c.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom
+      ((Tm.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom z)))) hL3).trans ?_
+  refine (congrArg (fun z => Ef ((c.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom z))
     hU).trans ?_
-  refine (congrArg (fun z => Ef ((c.val.app ((opensMap (i₂ ≫ h)).op.obj (op V))).hom z))
+  refine (congrArg (fun z => Ef ((c.val.app ((RingedSpaceModuleAdjunction.opensMap (i₂ ≫ h)).op.obj (op V))).hom z))
     hL2.symm).trans ?_
   refine hP.trans ?_
   refine Eq.trans ?_ hA.symm
-  exact congrArg (fun r : (structureSheafRing X₂).obj.obj ((opensMap h).op.obj (op V)) =>
-    r • (show E.Z.left.val.obj ((opensMap h).op.obj (op V)) from s')) hS
+  exact congrArg (fun r : (structureSheafRing X₂).obj.obj ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V)) =>
+    r • (show E.Z.left.val.obj ((RingedSpaceModuleAdjunction.opensMap h).op.obj (op V)) from s')) hS
 
 variable {X₁ : RingedSpace.{u, u}} in
 /-- **A map of extensions as in Tag 08LC is a pushout.** If `ℱ'₂ ⟶ h_* ℱ'₁` is a map of extensions,
@@ -445,7 +446,7 @@ theorem SecondThickening.comm_of_thickeningIdealMap (V : Opens X₁.carrier)
   -- the section of `ℐ₁` that the square produces from `b` is `m`
   have hb : ((Stacks.ClosedImmersion.idealSheafMap
         (comp_eq_id_comp (rfl : i ≫ ST.toSpace = i ≫ ST.toSpace))).val.app
-          ((opensMap ST.toSpace).op.obj (op V))).hom
+          ((RingedSpaceModuleAdjunction.opensMap ST.toSpace).op.obj (op V))).hom
         ((((modulePullbackPushforwardAdjunction ST.toSpace).unit.app
           (AlgebraicGeometry.SheafOfModules.idealSheaf (i ≫ ST.toSpace))).val.app (op V)).hom b) =
       m := by
@@ -458,15 +459,15 @@ theorem SecondThickening.comm_of_thickeningIdealMap (V : Opens X₁.carrier)
   have hR := extensionTensorComparison_app_tmul i F V m (ST.ofSecond F V y)
   have hU := thickeningIdealMap_toTensorSheafSection_unit i ST.toSpace F V b y
   rw [hb] at hU
-  have hcV := congrArg (fun φ => (φ.val.app ((opensMap ST.hom).op.obj (op V))).hom
-    (toTensorSheafSection X (idealSheafPullback ST.hom) F ((opensMap ST.hom).op.obj (op V))
+  have hcV := congrArg (fun φ => (φ.val.app ((RingedSpaceModuleAdjunction.opensMap ST.hom).op.obj (op V))).hom
+    (toTensorSheafSection X (idealSheafPullback ST.hom) F ((RingedSpaceModuleAdjunction.opensMap ST.hom).op.obj (op V))
       ((((modulePullbackPushforwardAdjunction ST.hom).unit.app
             (AlgebraicGeometry.SheafOfModules.idealSheaf ST.hom)).val.app (op V)).hom b ⊗ₜ y))) hc
-  refine (congrArg (fun z => ((c₂ ≫ k).val.app ((opensMap ST.hom).op.obj (op V))).hom z)
+  refine (congrArg (fun z => ((c₂ ≫ k).val.app ((RingedSpaceModuleAdjunction.opensMap ST.hom).op.obj (op V))).hom z)
     hL).trans ?_
   refine hcV.trans ?_
-  refine (congrArg (fun z => (c₁.val.app ((opensMap ST.hom).op.obj (op V))).hom z) hU).trans ?_
-  exact (congrArg (fun z => (c₁.val.app ((opensMap i).op.obj (op V))).hom z) hR).symm
+  refine (congrArg (fun z => (c₁.val.app ((RingedSpaceModuleAdjunction.opensMap ST.hom).op.obj (op V))).hom z) hU).trans ?_
+  exact (congrArg (fun z => (c₁.val.app ((RingedSpaceModuleAdjunction.opensMap i).op.obj (op V))).hom z) hR).symm
 
 /-- The data of Tag 08LC from the commutative square of the remark, stated with the induced map
 `ℐ₂ ⟶ ℐ₁` of `thickeningIdealMap`. -/
@@ -651,3 +652,4 @@ theorem boundary_underlyingExtensionClass_extensionOne_eq_obstructionClass
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

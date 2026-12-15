@@ -21,7 +21,9 @@ open subset.
 
 @[expose] public section
 
+namespace Stacks
 namespace Finset
+open scoped _root_.Finset
 
 variable {α ι : Type*} [DistribLattice α]
 
@@ -34,25 +36,26 @@ theorem prop_sup'_of_prop_inf' (P : α → Prop)
   induction hs using Finset.Nonempty.cons_induction with
   | singleton a =>
     intro U hU
-    simpa using hU {a} subset_rfl (singleton_nonempty a)
+    simpa using hU {a} subset_rfl (_root_.Finset.singleton_nonempty a)
   | cons a s ha hs ih =>
     intro U hU
-    rw [sup'_cons hs]
-    have hA : P (s.sup' hs U) := ih U fun K hK hKn => hU K (hK.trans (subset_cons ha)) hKn
-    have hB : P (U a) := by simpa using hU {a} (by simp) (singleton_nonempty a)
+    rw [_root_.Finset.sup'_cons hs]
+    have hA : P (s.sup' hs U) := ih U fun K hK hKn => hU K (hK.trans (_root_.Finset.subset_cons ha)) hKn
+    have hB : P (U a) := by simpa using hU {a} (by simp) (_root_.Finset.singleton_nonempty a)
     have hAB : P (s.sup' hs U ⊓ U a) := by
-      rw [sup'_inf_distrib_right]
+      rw [_root_.Finset.sup'_inf_distrib_right]
       refine ih (fun i => U i ⊓ U a) fun K hK hKn => ?_
-      have := hU (cons a K fun h => ha (hK h)) (cons_subset_cons.2 hK) (cons_nonempty _)
-      rw [inf'_cons hKn] at this
+      have := hU (_root_.Finset.cons a K fun h => ha (hK h)) (_root_.Finset.cons_subset_cons.2 hK) (_root_.Finset.cons_nonempty _)
+      rw [_root_.Finset.inf'_cons hKn] at this
       have e : K.inf' hKn (fun i => U i ⊓ U a) = U a ⊓ K.inf' hKn U := by
         obtain ⟨i₀, hi₀⟩ := hKn
         exact le_antisymm
-          (le_inf ((inf'_le _ hi₀).trans inf_le_right)
-            (le_inf' _ _ fun i hi => (inf'_le _ hi).trans inf_le_left))
-          (le_inf' _ _ fun i hi => le_inf (inf_le_right.trans (inf'_le _ hi)) inf_le_left)
+          (le_inf ((_root_.Finset.inf'_le _ hi₀).trans inf_le_right)
+            (_root_.Finset.le_inf' _ _ fun i hi => (_root_.Finset.inf'_le _ hi).trans inf_le_left))
+          (_root_.Finset.le_inf' _ _ fun i hi => le_inf (inf_le_right.trans (_root_.Finset.inf'_le _ hi)) inf_le_left)
       rwa [e]
     rw [sup_comm]
     exact hMV _ _ hA hB hAB
 
 end Finset
+end Stacks

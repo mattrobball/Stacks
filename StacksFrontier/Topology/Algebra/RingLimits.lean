@@ -25,11 +25,13 @@ cone: its image under `forget₂ … TopCat` is literally `TopCat.limitCone`, an
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 variable {J : Type u} [SmallCategory J]
 
@@ -136,3 +138,4 @@ instance preservesLimits_forget₂CommRingCat :
     exact congr_arg (fun g => g.hom x) (hm j)
 
 end TopCommRingCat
+end Stacks

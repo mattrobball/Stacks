@@ -168,7 +168,7 @@ open CategoryTheory
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {A : GradedAlgebra.{w, w} R}
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R}
 
 /-- **The underlying `R`-module of the ungraded realisation of a graded module over a sheaf of
 graded algebras is the coproduct `∐ₙ Mₙ` of its homogeneous pieces.**
@@ -176,7 +176,7 @@ graded algebras is the coproduct `∐ₙ Mₙ` of its homogeneous pieces.**
 This is `SheafOfModules.GradedModule.ungradedSheafModule` with its scalars restricted along
 `SheafOfModules.GradedAlgebra.ungradedStructureMap`, which is the shape in which quasi-coherence
 of the realisation over the base is asked for. -/
-noncomputable def GradedModule.coprodIsoUngradedSheafModule (F : GradedModule.{w, w, w} A)
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.coprodIsoUngradedSheafModule (F : Stacks.SheafOfModules.GradedModule.{w, w, w} A)
     (hc : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) [HasCoproduct F.piece] :
     (∐ F.piece) ≅

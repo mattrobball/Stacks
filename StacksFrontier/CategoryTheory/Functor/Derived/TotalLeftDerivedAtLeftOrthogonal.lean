@@ -24,9 +24,11 @@ left derived functor `LF : D ⥤ H`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C D H : Type*} [Category* C] [Category* D] [Category* H] [HasZeroObject C]
   [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -43,6 +45,7 @@ theorem isIso_totalLeftDerivedCounit_app_of_leftOrthogonal (L : C ⥤ D)
   simpa using (Functor.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor
     (F.totalLeftDerived L 𝒩.trW) (F.totalLeftDerivedCounit L 𝒩.trW) (W := 𝒩.trW)
       (L.obj P)).isIso_π_app_of_isInitial _
-    (structuredArrowMkIdIsInitial L P (leftOrthogonal.map_bijective_of_isTriangulated hP L))
+    (structuredArrowMkIdIsInitial L P (ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated hP L))
 
 end CategoryTheory.ObjectProperty
+end Stacks

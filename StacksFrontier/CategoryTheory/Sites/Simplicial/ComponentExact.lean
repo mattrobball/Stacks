@@ -108,10 +108,11 @@ synthesis reports the instance absent while it is present in the context.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 namespace CategoryTheory.Limits
 
@@ -290,7 +291,7 @@ lemma preservesFiniteLimits_componentLowerShriekAb
   refine preservesLimitsOfShape_of_componentRestriction S Kshape _ fun m => ?_
   have hφ : ∀ φ : n ⟶ m, PreservesLimitsOfShape Kshape (transitionInverseImageAb S φ) :=
     fun φ => (h m φ).preservesFiniteLimits Kshape
-  exact preservesLimitsOfShape_of_isLimitFan _ (isLimitFanComponentLowerShriekRestriction S n m)
+  exact Limits.preservesLimitsOfShape_of_isLimitFan _ (isLimitFanComponentLowerShriekRestriction S n m)
 
 end CategoryTheory.SimplicialSiteSituation
 
@@ -417,3 +418,4 @@ lemma componentLowerShriek_exactFunctor (C : CocontinuousSimplicialSite.{u})
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

@@ -60,7 +60,7 @@ surjection onto a field, and let `M₁`, `M₂` be modules over rings `B₁`, `B
 `k`-algebras through `κ₁`, `κ₂`. If `M₁` and `M₂` are isomorphic as modules over a ring `A`
 through ring maps whose composites with some `r : R ⟶ A` are `κ₁ ∘ π` and `κ₂ ∘ π`, then
 `M₁` and `M₂` have the same dimension over `k`. -/
-theorem Module.finrank_restrictScalars_eq_of_iso {R A A' B₁ B₂ k : Type u} [CommRing R]
+theorem _root_.Stacks.Module.finrank_restrictScalars_eq_of_iso {R A A' B₁ B₂ k : Type u} [CommRing R]
     [CommRing A] [CommRing A'] [CommRing B₁] [CommRing B₂] [Field k] {π : R →+* k}
     (hπ : Function.Surjective π) (r : R →+* A) (a₀ : A →+* A') (a₁ : A' →+* B₁) (b : A →+* B₂)
     (κ₁ : k →+* B₁) (κ₂ : k →+* B₂) (h₁ : ∀ x, a₁ (a₀ (r x)) = κ₁ (π x))
@@ -84,7 +84,7 @@ theorem Module.finrank_restrictScalars_eq_of_iso {R A A' B₁ B₂ k : Type u} [
 
 /-- On global sections, a morphism over `Spec R` that factors through `Spec k ⟶ Spec R` induces
 the composite of the structure maps. -/
-theorem AlgebraicGeometry.Scheme.ΓSpecIso_inv_comp_appTop_of_eq {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ΓSpecIso_inv_comp_appTop_of_eq {Y : Scheme.{u}}
     {R k : CommRingCat.{u}} (p : Y ⟶ Spec R) (q : Y ⟶ Spec k) (φ : R ⟶ k)
     (h : p = q ≫ Spec.map φ) (x : R) :
     ((Scheme.ΓSpecIso R).inv ≫ p.appTop) x = ((Scheme.ΓSpecIso k).inv ≫ q.appTop) (φ x) := by
@@ -103,7 +103,7 @@ variable (S : RegularProperModelSituation.{u}) {N : irreducibleComponents S.spec
 
 /-- The inverse image `f⁻¹C'_i` of a contracted component lies in the special fibre `X_k`. -/
 theorem specialFiberIdeal_le_comap_contractedComponent
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.specialFiberIdeal ≤ ((S.contractedSituation hf).specialFiberComponentIdeal
       (S.contractedComponentEquiv hf Z)).comap f := by
@@ -114,7 +114,7 @@ theorem specialFiberIdeal_le_comap_contractedComponent
 
 /-- **The morphism `f⁻¹C'_i ⟶ C'_i`** induced by the contraction. -/
 def comapContractedComponentMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).comap f).subscheme ⟶
@@ -132,7 +132,7 @@ def comapContractedComponentMap
 immersion `f⁻¹C'_i ⟶ X` followed by `f`. -/
 @[reassoc]
 theorem comapContractedComponentMap_subschemeι
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.comapContractedComponentMap hf Z ≫ ((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).subschemeι =
@@ -143,7 +143,7 @@ theorem comapContractedComponentMap_subschemeι
 /-- The morphism `f⁻¹C'_i ⟶ C'_i` hits the generic point of `C'_i`: the generic point of
 `C_i ⊆ f⁻¹C'_i` maps to it. -/
 theorem exists_comapContractedComponentMap_eq_genericPoint
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     ∃ y, S.comapContractedComponentMap hf Z y =
       genericPoint ((S.contractedSituation hf).specialFiberComponentIdeal
@@ -152,7 +152,7 @@ theorem exists_comapContractedComponentMap_eq_genericPoint
   have hle : ((S.contractedSituation hf).specialFiberComponentIdeal
       (S.contractedComponentEquiv hf Z)).comap f ≤ S.specialFiberComponentIdeal Z.val := by
     rw [he]
-    exact Scheme.IdealSheafData.mul_le_left _ _
+    exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
   refine ⟨Scheme.IdealSheafData.inclusion hle
     (genericPoint (S.specialFiberComponentIdeal Z.val).subscheme), ?_⟩
   apply ((S.contractedSituation hf).specialFiberComponentIdeal
@@ -170,7 +170,7 @@ theorem exists_comapContractedComponentMap_eq_genericPoint
 
 /-- The inverse image `f⁻¹C'_i` lies over `Spec k`, compatibly with `X' ⟶ Spec R`. -/
 theorem comap_contractedComponent_subschemeι_comp
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).comap f).subschemeι ≫ f ≫ S.contractionToBase hf =
@@ -181,7 +181,7 @@ theorem comap_contractedComponent_subschemeι_comp
 
 /-- The component `C'_i` lies over `Spec k`, compatibly with `X' ⟶ Spec R`. -/
 theorem contractedComponent_subschemeι_comp
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     ((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).subschemeι ≫ S.contractionToBase hf =
@@ -195,13 +195,13 @@ theorem contractedComponent_subschemeι_comp
 /-- **`Hⁿ(f⁻¹C'_i, 𝒪)` and `Hⁿ(C'_i, 𝒪)` have the same dimension over `k`**, in every degree
 (`AlgebraicGeometry.IsContractionOfExceptionalCurve.nonempty_cohomology_subscheme_iso`). -/
 theorem finrank_cohomologyOverField_comap_contractedComponent_eq
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) (n : ℕ) :
-    Module.finrank S.k (cohomologyOverField S.k
+    Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
         (S.fibreSubschemeToSpec _ (S.specialFiberIdeal_le_comap_contractedComponent hf Z))
         (SheafOfModules.unit (((S.contractedSituation hf).specialFiberComponentIdeal
           (S.contractedComponentEquiv hf Z)).comap f).subscheme.ringCatSheaf) n) =
-      Module.finrank S.k (cohomologyOverField S.k
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
         ((S.contractedSituation hf).specialFiberComponentToSpec (S.contractedComponentEquiv hf Z))
         (SheafOfModules.unit ((S.contractedSituation hf).specialFiberComponentIdeal
           (S.contractedComponentEquiv hf Z)).subscheme.ringCatSheaf) n) := by
@@ -218,26 +218,26 @@ theorem finrank_cohomologyOverField_comap_contractedComponent_eq
   refine Module.finrank_restrictScalars_eq_of_iso S.surjective_algebraMap_residueField
     ((Scheme.ΓSpecIso (.of S.R)).inv ≫ (S.contractionToBase hf).appTop).hom _ _ _ _ _
     (fun x => ?_) (fun x => ?_) _ _ e
-  · have h := Scheme.ΓSpecIso_inv_comp_appTop_of_eq _ _ _ hD' x
+  · have h := AlgebraicGeometry.Scheme.ΓSpecIso_inv_comp_appTop_of_eq _ _ _ hD' x
     simp only [Scheme.Hom.comp_appTop] at h
     rw [happ]
     exact h
-  · have h := Scheme.ΓSpecIso_inv_comp_appTop_of_eq _ _ _ hC' x
+  · have h := AlgebraicGeometry.Scheme.ΓSpecIso_inv_comp_appTop_of_eq _ _ _ hC' x
     rw [happ]
     exact h
 
 /-- **`χ(𝒪_{f⁻¹C'_i}) = χ(𝒪_{C'_i})`**: the structure sheaves of the inverse image of a
 contracted component and of the component itself have the same Euler characteristic over `k`. -/
 theorem eulerCharacteristic_comap_contractedComponent_eq
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
-    @eulerCharacteristic S.k _ _
+    @AlgebraicGeometry.eulerCharacteristic S.k _ _
         (S.fibreSubschemeToSpec _ (S.specialFiberIdeal_le_comap_contractedComponent hf Z)) _
         (SheafOfModules.unit (((S.contractedSituation hf).specialFiberComponentIdeal
           (S.contractedComponentEquiv hf Z)).comap f).subscheme.ringCatSheaf)
         (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
           (S.fibreSubschemeToSpec _ (S.specialFiberIdeal_le_comap_contractedComponent hf Z))) =
-      @eulerCharacteristic S.k _ _
+      @AlgebraicGeometry.eulerCharacteristic S.k _ _
         ((S.contractedSituation hf).specialFiberComponentToSpec (S.contractedComponentEquiv hf Z))
         ((S.contractedSituation hf).isProper_specialFiberComponentToSpec _)
         (SheafOfModules.unit ((S.contractedSituation hf).specialFiberComponentIdeal
@@ -249,7 +249,7 @@ theorem eulerCharacteristic_comap_contractedComponent_eq
     (S.contractedComponentEquiv hf Z)
   have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
     (S.fibreSubschemeToSpec _ (S.specialFiberIdeal_le_comap_contractedComponent hf Z))
-  exact eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq S.k S.k _ _ _ _
+  exact AlgebraicGeometry.eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq S.k S.k _ _ _ _
     fun n => S.finrank_cohomologyOverField_comap_contractedComponent_eq hf Z n
 
 /-! ### The Euler characteristics of `C_i + j C_n` -/
@@ -298,10 +298,10 @@ omit [DecidableEq (irreducibleComponents S.specialFiber)] in
 depends only on the subscheme. -/
 theorem eulerCharacteristic_pushforward_fibreSubschemeι_congr {I I' : S.X.IdealSheafData}
     (hI : I = I') (h : S.specialFiberIdeal ≤ I) (h' : S.specialFiberIdeal ≤ I') :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι I h)).obj
           (SheafOfModules.unit I.subscheme.ringCatSheaf)) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι I' h')).obj
           (SheafOfModules.unit I'.subscheme.ringCatSheaf)) := by
   subst hI
@@ -314,25 +314,25 @@ theorem two_mul_eulerCharacteristic_mul_pow {Z N : irreducibleComponents S.speci
     (hZN : Z ≠ N) (j : ℕ)
     (h : S.specialFiberIdeal ≤
       S.specialFiberComponentIdeal Z * S.specialFiberComponentIdeal N ^ j) :
-    2 * eulerCharacteristic S.k S.specialFiberToSpec
+    2 * AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι _ h)).obj
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z *
             S.specialFiberComponentIdeal N ^ j).subscheme.ringCatSheaf)) =
-      2 * eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+      2 * AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) +
-        2 * j * eulerCharacteristic S.k (S.specialFiberComponentToSpec N)
+        2 * j * AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec N)
           (SheafOfModules.unit (S.specialFiberComponentIdeal N).subscheme.ringCatSheaf) -
         2 * j * S.specialFiberIntersectionMatrix Z N -
         j * ((j : ℤ) - 1) * S.specialFiberIntersectionMatrix N N := by
   induction j with
   | zero =>
     have hZ := S.specialFiberIdeal_le_specialFiberComponentIdeal Z
-    have e1 : eulerCharacteristic S.k S.specialFiberToSpec
+    have e1 : AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι _ hZ)).obj
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf)) =
-        eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+        AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) :=
-      (eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ hZ)
+      (AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ hZ)
         S.specialFiberToSpec _ inferInstance inferInstance).trans
         (eulerCharacteristic_congr_morphism _ _ _ _
           (S.fibreSubschemeToSpec_specialFiberComponentIdeal Z))
@@ -347,7 +347,7 @@ theorem two_mul_eulerCharacteristic_mul_pow {Z N : irreducibleComponents S.speci
       rw [pow_succ, mul_assoc]
     have hj : S.specialFiberIdeal ≤
         S.specialFiberComponentIdeal Z * S.specialFiberComponentIdeal N ^ j :=
-      h.trans (hsum ▸ Scheme.IdealSheafData.mul_le_left _ _)
+      h.trans (hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _)
     have := S.isEffectiveCartierDivisor_mul_pow Z N j
     obtain ⟨h1, h2⟩ := S.eulerCharacteristic_addComponent N _ _ hsum h
     have hcoeff : ∀ Y, S.specialFiberDivisorCoeff
@@ -384,7 +384,7 @@ end Chain
 the contracted curve `C_n`. -/
 theorem specialFiberIntersectionMatrix_add_mul_eq_zero
     [DecidableEq (irreducibleComponents S.specialFiber)]
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) (e : ℕ)
     (he : ((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf Z)).comap f =
@@ -446,9 +446,9 @@ by `irreducibleComponents X_k`, the exceptional curve being presented as `𝐏¹
 @[stacks 0CA8 "g'_i = (w_i/w'_i)(g_i - 1) + 1 + ((C_i · C_n)^2 - w_n(C_i · C_n))/(2 w'_i w_n)"]
 theorem cast_specialFiberComponentGenus_contractedComponentEquiv
     [DecidableEq (irreducibleComponents S.specialFiber)]
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
-    (κ : Type u) [Field κ] {ε : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
-    (hE : (S.specialFiberComponentIdeal N).IsExceptionalCurveOfFirstKind κ ε)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (κ : Type u) [Field κ] {ε : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal N) κ ε))
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     ((S.contractedSituation hf).specialFiberComponentGenus (S.contractedComponentEquiv hf Z) : ℚ) =
       (S.specialFiberComponentWeight Z.val : ℚ) /
@@ -479,16 +479,16 @@ theorem cast_specialFiberComponentGenus_contractedComponentEquiv
   have hke : S.specialFiberIdeal ≤
       S.specialFiberComponentIdeal Z.val * S.specialFiberComponentIdeal N ^ e := he ▸ hk
   have hchain := S.two_mul_eulerCharacteristic_mul_pow Z.property e hke
-  have e1 : eulerCharacteristic S.k S.specialFiberToSpec
+  have e1 : AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
       ((Scheme.Modules.pushforward (S.fibreSubschemeι _ hk)).obj
         (SheafOfModules.unit (((S.contractedSituation hf).specialFiberComponentIdeal
           (S.contractedComponentEquiv hf Z)).comap f).subscheme.ringCatSheaf)) =
-      @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec _ hk) _
+      @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec _ hk) _
         (SheafOfModules.unit (((S.contractedSituation hf).specialFiberComponentIdeal
           (S.contractedComponentEquiv hf Z)).comap f).subscheme.ringCatSheaf)
         (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
           (S.fibreSubschemeToSpec _ hk)) :=
-    eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ hk)
+    AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι _ hk)
       S.specialFiberToSpec _ (Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k
         (S.fibreSubschemeToSpec _ hk)) inferInstance
   rw [← S.eulerCharacteristic_pushforward_fibreSubschemeι_congr he hk hke, e1,

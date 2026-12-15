@@ -47,7 +47,7 @@ pairwise non-associated, and a finite algebraically independent family of `κ(V)
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 open scoped TensorProduct
 
 universe u v

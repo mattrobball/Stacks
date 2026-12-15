@@ -105,13 +105,15 @@ descends to a surjective étale scheme chart and uses the scheme case there.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -119,7 +121,7 @@ attribute [local instance] pointTopology
 
 section ZeroSection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Part of Stacks 0846: the zero scheme of the zero section is the whole space.**  The
 evaluation ideal of Stacks 0845 of the zero section is the zero ideal on every chart, and the
@@ -258,7 +260,7 @@ theorem isEffectiveCartierDivisor_interOnClosedSubspace_preimage
             W.isClosedSubspace⟩) := by
   have hsq : IsPullback (W.subspace.fromPreimage f.hom) (W.subspace.preimage f.hom).ι
       W.subspace.ι f.hom :=
-    Subfunctor.isPullback_preimage f.hom W.subspace
+    CategoryTheory.Subfunctor.isPullback_preimage f.hom W.subspace
   -- the projection `f^{-1}(W) ⟶ W` of the square of Stacks 083Q, as a morphism of spaces
   have hpull := isPullbackDefined_of_isFlat D.site D.base D.base_mem
     (X := closedSubspaceToSpace D.site D.base D.base_mem ⟨X', hp'.1⟩
@@ -482,3 +484,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

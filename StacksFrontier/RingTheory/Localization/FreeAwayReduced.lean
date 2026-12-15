@@ -30,6 +30,7 @@ transfers between
   reduced Noetherian ring is free over a principal localization at a nonzero element.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Module TensorProduct
@@ -78,3 +79,4 @@ theorem Module.exists_ne_zero_free_localizedModule_away_of_isReduced (A : Type*)
   exact ⟨f, fun h0 => hf (h0 ▸ p.zero_mem), hfree⟩
 
 end
+end Stacks

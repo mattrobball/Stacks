@@ -13,6 +13,7 @@ For `T` integral over a local ring `R`, every maximal ideal of `T` contracts to 
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 public lemma map_maximalIdeal_le_jacobson (R : Type*) [CommRing R] [IsLocalRing R] (T : Type*)
@@ -26,3 +27,4 @@ public lemma map_maximalIdeal_le_jacobson (R : Type*) [CommRing R] [IsLocalRing 
     le_of_eq
       (IsLocalRing.eq_maximalIdeal
         (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) J)).symm
+end Stacks

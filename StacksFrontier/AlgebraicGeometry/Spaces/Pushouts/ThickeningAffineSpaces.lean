@@ -92,17 +92,19 @@ restricting to first-order thickenings either, since Stacks 05ZR is needed at fi
 * [Stacks Project, Tag 03M4](https://stacks.math.columbia.edu/tag/03M4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
@@ -182,27 +184,27 @@ structure ThickeningAffineAtlas {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X')
   isAffineHom_gR : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map gR)
   /-- The chart of `X` is surjective. -/
   surjective_p : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) p
   /-- The chart of `X` is étale. -/
   etale_p : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) p
   /-- The chart of `X'` is surjective. -/
   surjective_p' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) p'
   /-- The chart of `X'` is étale. -/
   etale_p' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) p'
   /-- The chart of `Y` is surjective. -/
   surjective_q : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) q
   /-- The chart of `Y` is étale. -/
   etale_q : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) q
   /-- `R'` is the kernel pair of the chart of `X'`. -/
   kernelPair_X' : IsPullback (yoneda.map s') (yoneda.map t') p' p'
@@ -257,10 +259,10 @@ theorem isPushout_quotient_of_thickeningAffineAtlas
       ∃ qm : yoneda.obj A.P ⟶ E.obj,
         IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) qm ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) qm ∧
         A.p' ≫ a.hom = yoneda.map A.a ≫ qm ∧ A.q ≫ b.hom = yoneda.map A.b ≫ qm := by
   have := A.etaleRelation
@@ -385,7 +387,7 @@ theorem hasPushout_of_isThickening_of_isAffineHom
 
 /-- The right leg of a pushout of a thickening along an affine morphism of schemes is again a
 thickening. -/
-private theorem isThickening_inr_of_isPushout {Z Z' W P : Scheme.{u}}
+private theorem isThickening_inr_of_isPushout {Z Z' W P : AlgebraicGeometry.Scheme.{u}}
     (k : Z ⟶ Z') (g : Z ⟶ W) (hk : Stacks.Thickenings.IsThickening k)
     [_root_.AlgebraicGeometry.IsAffineHom g] {a : Z' ⟶ P} {b : W ⟶ P}
     (h : IsPushout k g a b) : Stacks.Thickenings.IsThickening b := by
@@ -393,34 +395,34 @@ private theorem isThickening_inr_of_isPushout {Z Z' W P : Scheme.{u}}
   have hb := Stacks.Pushout.pushout_inr_isThickening
     Stacks.Thickenings.forall_isAffine_of_isThickening k g hk
   have : _root_.AlgebraicGeometry.IsClosedImmersion (pushout.inr k g) := hb.1
-  have : Surjective (pushout.inr k g) := ⟨hb.2⟩
+  have : AlgebraicGeometry.Surjective (pushout.inr k g) := ⟨hb.2⟩
   rw [← h.inr_isoPushout_inv]
   exact ⟨inferInstance,
-    (inferInstance : Surjective (pushout.inr k g ≫ h.isoPushout.inv)).surj⟩
+    (inferInstance : AlgebraicGeometry.Surjective (pushout.inr k g ≫ h.isoPushout.inv)).surj⟩
 
 /-- A commuting square of two thickenings over two étale morphisms is cartesian. -/
-private theorem isPullback_of_isThickening_of_etale {Z W R P : Scheme.{u}}
+private theorem isPullback_of_isThickening_of_etale {Z W R P : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ R) (b : W ⟶ P) (s : R ⟶ P) (s₀ : Z ⟶ W)
     (hj : Stacks.Thickenings.IsThickening j) (hb : Stacks.Thickenings.IsThickening b)
-    [Etale s] [Etale s₀] (hw : j ≫ s = s₀ ≫ b) : IsPullback j s₀ s b := by
+    [AlgebraicGeometry.Etale s] [AlgebraicGeometry.Etale s₀] (hw : j ≫ s = s₀ ≫ b) : IsPullback j s₀ s b := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion j := hj.1
   have : _root_.AlgebraicGeometry.IsClosedImmersion b := hb.1
   let l := pullback.lift j s₀ hw
   have hl : l ≫ pullback.fst s b = j := pullback.lift_fst _ _ _
   have hl' : l ≫ pullback.snd s b = s₀ := pullback.lift_snd _ _ _
   have : Mono l := mono_of_mono_fac hl
-  have : Etale (l ≫ pullback.snd s b) := by rw [hl']; infer_instance
-  have : Etale l := Etale.of_comp l (pullback.snd s b)
-  have : _root_.AlgebraicGeometry.IsOpenImmersion l := IsOpenImmersion.of_flat_of_mono l
-  have : Surjective l := by
+  have : AlgebraicGeometry.Etale (l ≫ pullback.snd s b) := by rw [hl']; infer_instance
+  have : AlgebraicGeometry.Etale l := AlgebraicGeometry.Etale.of_comp l (pullback.snd s b)
+  have : _root_.AlgebraicGeometry.IsOpenImmersion l := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono l
+  have : AlgebraicGeometry.Surjective l := by
     constructor
     intro x
     obtain ⟨z, hz⟩ := hj.2 ((pullback.fst s b) x)
     refine ⟨z, ?_⟩
     apply (inferInstance :
       _root_.AlgebraicGeometry.IsClosedImmersion (pullback.fst s b)).isClosedEmbedding.injective
-    simpa only [← Scheme.Hom.comp_apply, hl] using hz
-  have : IsIso l := (isIso_iff_isOpenImmersion_and_surjective l).mpr
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hl] using hz
+  have : IsIso l := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective l).mpr
     ⟨inferInstance, inferInstance⟩
   exact (IsPullback.of_hasPullback s b).of_iso (asIso l).symm
     (Iso.refl _) (Iso.refl _) (Iso.refl _)
@@ -475,10 +477,10 @@ private theorem exists_quotientSheafIso_of_etale_atlas
     (p : yoneda.obj U ⟶ F) {s t : R ⟶ U}
     (hkp : IsPullback (yoneda.map s) (yoneda.map t) p p)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p) :
     ∃ e : (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t)).obj ≅ F,
@@ -561,16 +563,16 @@ theorem isPullback_chart_of_isPullback_source
     (p : yoneda.obj U ⟶ F) (p' : yoneda.obj U' ⟶ G) {s t : R ⟶ U} {s' t' : R' ⟶ U'}
     {c : U ⟶ U'} {ρ : R ⟶ R'} (φ : F ⟶ G)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hsurj' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p')
     (hetale' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p')
     (hkp : IsPullback (yoneda.map s) (yoneda.map t) p p)
     (hkp' : IsPullback (yoneda.map s') (yoneda.map t') p' p')
@@ -677,7 +679,7 @@ private theorem isThickeningHom_comp_iso {X Y Z : AlgebraicSpaces B S hS} {g : X
   refine (isThickeningHom_iff_isClosedImmersion_and_isSurjective B S hS (g ≫ e.hom)).mpr
     ⟨?_, ?_⟩
   · let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     have : Q.RespectsIso := inferInstance
     exact MorphismProperty.RespectsIso.postcomp Q e.hom.hom g.hom hg.isClosedImmersion
@@ -712,13 +714,13 @@ theorem pushout_inr_isThickening
   have hbRT : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map A.bR) :=
     isThickening_inr_of_isPushout _ _ A.isThickening_kR A.isPushout_relation
   -- the two first projections are étale
-  have hEs : Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
+  have hEs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.s) := by
     have h : (relation B S hS A.s A.t).source = (Over.post B.inclusion).map A.s :=
       prod.lift_snd _ _
     have hrel := A.etaleRelation.etale_source
     rw [h] at hrel
     exact hrel
-  have hEsY : Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
+  have hEsY : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map A.sY) :=
     A.etale_q.property A.q (yoneda.map A.tY) A.sY A.kernelPair_Y.flip
   -- the relation square over the first projections is cartesian
   have hcartScheme : IsPullback ((BigFppfOver.toScheme B S hS).map A.bR)
@@ -735,26 +737,26 @@ theorem pushout_inr_isThickening
       A.bR_s A.bR_t hcart hb₀
   -- `b` is a closed immersion, by the étale-local criterion on the chart `qm`
   have hstabCI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hstabS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hbCI : IsClosedImmersion B S hS (yoneda.map A.b) :=
     MorphismProperty.relative_map hbT.1
   have hbS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map A.b) :=
     MorphismProperty.relative_map (show (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) A.b from ⟨hbT.2⟩)
   have hsnd : IsClosedImmersion B S hS (pullback.snd b.hom qm) := by
     have heq : hbase.flip.isoPullback.inv ≫ yoneda.map A.b = pullback.snd b.hom qm := by simp
     have h := MorphismProperty.RespectsIso.precomp
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) hbase.flip.isoPullback.inv _ hbCI
     rwa [heq] at h
   have hclosed : IsClosedImmersion B S hS b.hom := by
@@ -786,3 +788,4 @@ theorem pushout_inr_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

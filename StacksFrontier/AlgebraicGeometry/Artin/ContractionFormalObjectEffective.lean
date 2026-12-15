@@ -21,15 +21,17 @@ functor form `AlgebraicGeometry.LocallyNoetherianOver.HasEffectiveFormalObjects`
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.isAffine_toScheme_baseObject
@@ -47,3 +49,4 @@ theorem hasEffectiveFormalObjects (hX' : Space.IsSeparated B S hS (terminal.from
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

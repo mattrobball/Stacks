@@ -139,7 +139,7 @@ theorem isClosedImmersion_iff (S : CartesianFiniteTypeMorphism.{u}) :
       (MorphismProperty.arrow_mk_iso_iff @IsClosedImmersion (f := S.f)
         (g := pullback.snd S.f' S.j) (Arrow.isoMk S.cartesian.flip.isoPullback (Iso.refl _)
           S.cartesian.flip.isoPullback_hom_snd)).mp hf
-    exact isClosedImmersion_of_infinitesimal_baseChange S.f' S.j
+    exact AlgebraicGeometry.isClosedImmersion_of_infinitesimal_baseChange S.f' S.j
       ⟨S.j.isClosedEmbedding.toIsEmbedding.injective, S.targetThickening.2⟩
       (Or.inl ⟨inferInstance, hqc_f'⟩)
   · exact IsClosedImmersion.isStableUnderBaseChange.of_isPullback S.cartesian.flip hf'

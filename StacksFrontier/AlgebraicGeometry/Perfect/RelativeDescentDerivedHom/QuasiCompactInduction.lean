@@ -16,7 +16,7 @@ Mayer--Vietoris union step.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 open Stacks.Cohomology.DerivedPushforwardAssociativity (derivedPullbackCompIsoCanonical_assoc
@@ -79,18 +79,18 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{v, u} I)
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
-variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 variable (hT : IsCompact ((⊤ : D.X₀.left.Opens) : Set D.X₀.left))
 
 /-! ### Restriction to the whole of the fixed stage -/
 
 /-- The inverse of the inclusion `Uᵢ ⟶ Xᵢ` for `U₀ = X₀`: the base change along `f_{i0}` of the
 inverse of the isomorphism `⊤ ≅ X₀`. -/
-def restrictTopToAmbientInv (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientInv (i : D.LaterIndex) :
     D.schemeAt i ⟶ (D.restrict ⊤ hT).schemeAt i :=
   pullback.lift (D.toFixedStage i ≫ D.X₀.left.topIso.inv)
     (pullback.snd D.X₀.hom (D.baseMap i))
@@ -102,20 +102,20 @@ def restrictTopToAmbientInv (i : D.LaterIndex) :
       exact pullback.condition)
 
 /-- The inverse of `Uᵢ ⟶ Xᵢ` for `U₀ = X₀` lies over the inverse of `⊤ ≅ X₀`. -/
-theorem restrictTopToAmbientInv_comp_toFixedStage (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientInv_comp_toFixedStage (i : D.LaterIndex) :
     D.restrictTopToAmbientInv hT i ≫ (D.restrict ⊤ hT).toFixedStage i =
       D.toFixedStage i ≫ D.X₀.left.topIso.inv :=
   pullback.lift_fst _ _ _
 
 /-- The inverse of `Uᵢ ⟶ Xᵢ` for `U₀ = X₀` is a morphism over `Sᵢ`. -/
-theorem restrictTopToAmbientInv_comp_snd (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientInv_comp_snd (i : D.LaterIndex) :
     D.restrictTopToAmbientInv hT i ≫
         pullback.snd ((⊤ : D.X₀.left.Opens).ι ≫ D.X₀.hom) (D.baseMap i) =
       pullback.snd D.X₀.hom (D.baseMap i) :=
   pullback.lift_snd _ _ _
 
 /-- For `U₀ = X₀`, the inclusion `Uᵢ ⟶ Xᵢ` composed with `restrictTopToAmbientInv` is `𝟙`. -/
-theorem restrictToAmbient_comp_restrictTopToAmbientInv (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbient_comp_restrictTopToAmbientInv (i : D.LaterIndex) :
     D.restrictToAmbient ⊤ hT i ≫ D.restrictTopToAmbientInv hT i =
       𝟙 ((D.restrict ⊤ hT).schemeAt i) := by
   apply pullback.hom_ext
@@ -129,7 +129,7 @@ theorem restrictToAmbient_comp_restrictTopToAmbientInv (i : D.LaterIndex) :
       D.restrictToAmbient_comp_snd ⊤ hT i, Category.id_comp]
 
 /-- For `U₀ = X₀`, `restrictTopToAmbientInv` composed with the inclusion `Uᵢ ⟶ Xᵢ` is `𝟙`. -/
-theorem restrictTopToAmbientInv_comp_restrictToAmbient (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientInv_comp_restrictToAmbient (i : D.LaterIndex) :
     D.restrictTopToAmbientInv hT i ≫ D.restrictToAmbient ⊤ hT i = 𝟙 (D.schemeAt i) := by
   apply pullback.hom_ext
   · rw [Category.assoc, D.restrictToAmbient_comp_toFixedStage ⊤ hT i, ← Category.assoc,
@@ -140,7 +140,7 @@ theorem restrictTopToAmbientInv_comp_restrictToAmbient (i : D.LaterIndex) :
 
 /-- The inverse of the inclusion `U ⟶ X` for `U₀ = X₀`: the base change along `f₀` of the
 inverse of the isomorphism `⊤ ≅ X₀`. -/
-def restrictTopToAmbientLimitInv : D.limitScheme ⟶ (D.restrict ⊤ hT).limitScheme :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientLimitInv : D.limitScheme ⟶ (D.restrict ⊤ hT).limitScheme :=
   pullback.lift (D.limitToFixedStage ≫ D.X₀.left.topIso.inv)
     (pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)))
     (by
@@ -152,13 +152,13 @@ def restrictTopToAmbientLimitInv : D.limitScheme ⟶ (D.restrict ⊤ hT).limitSc
       exact pullback.condition)
 
 /-- The inverse of `U ⟶ X` for `U₀ = X₀` lies over the inverse of `⊤ ≅ X₀`. -/
-theorem restrictTopToAmbientLimitInv_comp_limitToFixedStage :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientLimitInv_comp_limitToFixedStage :
     D.restrictTopToAmbientLimitInv hT ≫ (D.restrict ⊤ hT).limitToFixedStage =
       D.limitToFixedStage ≫ D.X₀.left.topIso.inv :=
   pullback.lift_fst _ _ _
 
 /-- The inverse of `U ⟶ X` for `U₀ = X₀` is a morphism over `S`. -/
-theorem restrictTopToAmbientLimitInv_comp_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientLimitInv_comp_snd :
     D.restrictTopToAmbientLimitInv hT ≫
         pullback.snd ((⊤ : D.X₀.left.Opens).ι ≫ D.X₀.hom)
           (D.descent.limitCone.π.app (op D.descent.base)) =
@@ -166,7 +166,7 @@ theorem restrictTopToAmbientLimitInv_comp_snd :
   pullback.lift_snd _ _ _
 
 /-- For `U₀ = X₀`, the inclusion `U ⟶ X` composed with `restrictTopToAmbientLimitInv` is `𝟙`. -/
-theorem restrictToAmbientLimit_comp_restrictTopToAmbientLimitInv :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToAmbientLimit_comp_restrictTopToAmbientLimitInv :
     D.restrictToAmbientLimit ⊤ hT ≫ D.restrictTopToAmbientLimitInv hT =
       𝟙 ((D.restrict ⊤ hT).limitScheme) := by
   apply pullback.hom_ext
@@ -182,7 +182,7 @@ theorem restrictToAmbientLimit_comp_restrictTopToAmbientLimitInv :
       D.restrictToAmbientLimit_comp_snd ⊤ hT, Category.id_comp]
 
 /-- For `U₀ = X₀`, `restrictTopToAmbientLimitInv` composed with the inclusion `U ⟶ X` is `𝟙`. -/
-theorem restrictTopToAmbientLimitInv_comp_restrictToAmbientLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictTopToAmbientLimitInv_comp_restrictToAmbientLimit :
     D.restrictTopToAmbientLimitInv hT ≫ D.restrictToAmbientLimit ⊤ hT =
       𝟙 D.limitScheme := by
   apply pullback.hom_ext
@@ -193,7 +193,7 @@ theorem restrictTopToAmbientLimitInv_comp_restrictToAmbientLimit :
       D.restrictTopToAmbientLimitInv_comp_snd hT, Category.id_comp]
 
 /-- Restriction to `U₀ = X₀` is bijective on derived morphism sets at a stage. -/
-theorem bijective_homRestrictToOpen_top (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_homRestrictToOpen_top (i : D.LaterIndex) :
     Function.Bijective (D.homRestrictToOpen K₀ L₀ ⊤ hT i) :=
   Stacks.DerivedPullback.bijective_schemeFactorSquareHom (D.restrictToAmbient ⊤ hT i)
     (D.toFixedStage i) ((D.restrict ⊤ hT).toFixedStage i) (⊤ : D.X₀.left.Opens).ι
@@ -202,7 +202,7 @@ theorem bijective_homRestrictToOpen_top (i : D.LaterIndex) :
     (D.restrictTopToAmbientInv_comp_restrictToAmbient hT i) K₀ L₀
 
 /-- Restriction to `U₀ = X₀` is bijective on derived morphism sets at the limit. -/
-theorem bijective_homRestrictToOpenLimit_top :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_homRestrictToOpenLimit_top :
     Function.Bijective (D.homRestrictToOpenLimit K₀ L₀ ⊤ hT) :=
   Stacks.DerivedPullback.bijective_schemeFactorSquareHom (D.restrictToAmbientLimit ⊤ hT)
     D.limitToFixedStage (D.restrict ⊤ hT).limitToFixedStage (⊤ : D.X₀.left.Opens).ι
@@ -211,7 +211,7 @@ theorem bijective_homRestrictToOpenLimit_top :
     (D.restrictTopToAmbientLimitInv_comp_restrictToAmbientLimit hT) K₀ L₀
 
 /-- `HomDescent` follows from `RestrictHomDescent` for `U₀ = X₀`. -/
-theorem homDescent_of_restrictHomDescent_top (h : D.RestrictHomDescent K₀ L₀ ⊤ hT) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_restrictHomDescent_top (h : D.RestrictHomDescent K₀ L₀ ⊤ hT) :
     D.HomDescent K₀ L₀ := by
   obtain ⟨hs, hi⟩ := h
   constructor
@@ -236,7 +236,7 @@ theorem homDescent_of_restrictHomDescent_top (h : D.RestrictHomDescent K₀ L₀
 /-- If `RestrictHomDescent` holds for every affine open of `X₀`, and holds for `U₀ ⊔ V₀` whenever
 it holds for a quasi-compact `U₀`, an affine `V₀` and `U₀ ⊓ V₀`, then it holds for every
 quasi-compact open of `X₀`. -/
-theorem restrictHomDescent_of_isAffineOpen_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_of_isAffineOpen_of_sup
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.RestrictHomDescent K₀ L₀ V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
@@ -263,7 +263,7 @@ theorem restrictHomDescent_of_isAffineOpen_of_sup
 
 /-- If `RestrictHomDescent` holds for every affine open of `X₀` and is stable under the
 Mayer--Vietoris union step `U₀, V₀, U₀ ⊓ V₀ ⊢ U₀ ⊔ V₀`, then `HomDescent` holds. -/
-theorem homDescent_of_isAffineOpen_of_sup
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_isAffineOpen_of_sup
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.RestrictHomDescent K₀ L₀ V₀ hV₀.isCompact)
     (hsup : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))

@@ -52,19 +52,21 @@ images with composition.
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] smallEtaleBaseChange
 
 section Support
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 end Support
@@ -85,7 +87,7 @@ private def IsProperSupportCloseds (f : X ⟶ Y) (V : SmallEtale B Y.obj Y.prope
     (Z : Closeds ((SmallEtale.toScheme B X.obj X.property).obj
       ((smallEtaleBaseChange B f).obj V))) : Prop :=
   let _ := hasPullbacks_bigEtaleSite B
-  IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
+  AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
     B.inclusion.map (pullback.fst V.obj.hom f))
 
 private theorem properSupportSections_eq_closeds (f : X ⟶ Y)
@@ -122,7 +124,7 @@ public theorem properSupportSections_sheafIso (f : X ⟶ Y)
 morphism by an equal one, after transporting the section along the induced identification of
 the fibre products. -/
 public theorem properSupportSections_congr {g h : X ⟶ Y} (hgh : g = h)
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property)
     (s : F.obj.obj (op ((smallEtaleBaseChange B g).obj V))) :
@@ -146,7 +148,7 @@ private theorem pullbackComp_inv_projection {C : Type*} [Category C] {P Q R : C}
   have identity := congrArg (fun morphism => morphism.left)
     ((Over.pullbackComp g h).inv_hom_id_app W)
   simp only [Over.comp_left, Over.id_left] at identity
-  rw [← Over.pullbackComp_left_fst_fst g h W, ← Category.assoc, identity, Category.id_comp]
+  rw [← CategoryTheory.Over.pullbackComp_left_fst_fst g h W, ← Category.assoc, identity, Category.id_comp]
 
 private theorem smallEtaleComp_hom_projection {P Q R : B.Scheme}
     (g : P ⟶ Q) (h : Q ⟶ R) (W : SmallEtale B R.obj R.property) :
@@ -171,7 +173,7 @@ private theorem smallEtaleComp_inv_projection {P Q R : B.Scheme}
   rw [show ((SmallEtale.inclusion B P.obj P.property).map
       ((smallEtaleBaseChange_compIso B P Q R g h).val.inv.app W)).left =
       ((Over.pullbackComp g h).hom.app W.obj).left from inverse]
-  exact Over.pullbackComp_left_fst_fst g h W.obj
+  exact CategoryTheory.Over.pullbackComp_left_fst_fst g h W.obj
 
 private theorem smallEtaleBaseChange_map_projection {P Q : B.Scheme} (g : P ⟶ Q)
     {W V : SmallEtale B Q.obj Q.property} (morphism : W ⟶ V) :
@@ -200,7 +202,7 @@ sections modulo the unit of the restriction adjunction: the two descriptions of 
 identified by the uniqueness of left adjoints, so two sections with the same image under the
 unit have the same restriction. -/
 private theorem map_counit_eq_of_unit_eq (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (W : SmallEtale B X.obj X.property) (s t : F.obj.obj (op W))
     (h : (((smallEtaleBaseChange B j).sheafAdjunctionContinuous AddCommGrpCat.{v}
@@ -237,22 +239,22 @@ See [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53). -/
 public noncomputable def openInclusionShriekCompComparison
     (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme}
     (i : X'' ⟶ X') (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map i)]
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-      change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+    letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+      change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -282,17 +284,17 @@ public noncomputable def openInclusionShriekCompComparison
     { comparison : G''.obj.left ≅ Gd.obj.left //
       comparison.hom ≫ Gd.arrow =
         G''.arrow ≫ (Pi.mapIso restrictionIso ≪≫ pushforwardIso.app Fd).hom } := by
-  letI : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-    change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+  letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+    change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
     infer_instance
-  letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
-  letI : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
     infer_instance
-  letI : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
     infer_instance
   let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
     (SmallEtale.topology B X.obj X.property)
@@ -383,22 +385,22 @@ one gives canonically isomorphic proper-support direct images. -/
 public noncomputable def openInclusionShriekCompIso
     (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme}
     (i : X'' ⟶ X') (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map i)]
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-      change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+    letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+      change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -419,22 +421,22 @@ restrictions, read inside the ordinary direct images. -/
 public theorem openInclusionShriekCompIso_ambient
     (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme}
     (i : X'' ⟶ X') (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map i)]
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-      change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+    letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+      change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -478,25 +480,25 @@ maps, once the two proper-support direct images on `X''` are identified. -/
 public theorem openInclusionShriekMap_comp
     (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme}
     (i : X'' ⟶ X') (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map i)]
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-      change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+    letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+      change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
       infer_instance
-    letI : IsSeparated (B.inclusion.map (j ≫ f)) := by
-      change IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
       infer_instance
-    letI : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -505,20 +507,20 @@ public theorem openInclusionShriekMap_comp
         (openInclusionShriekMap B (i ≫ j) f F).val =
       (openInclusionShriekMap B i (j ≫ f) F').val ≫
         (openInclusionShriekMap B j f F).val := by
-  let : IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
-    change IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
+  let : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (i ≫ j)) := by
+    change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i ≫ B.inclusion.map j)
     infer_instance
-  let : IsSeparated (B.inclusion.map (j ≫ f)) := by
-    change IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.IsSeparated (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
-  let : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
-  let : LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i ≫ B.inclusion.map (j ≫ f))
     infer_instance
-  let : LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ((i ≫ j) ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (i ≫ j) ≫ B.inclusion.map f)
     infer_instance
   let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
     (SmallEtale.topology B X.obj X.property)
@@ -554,7 +556,7 @@ public theorem openInclusionShriekMap_comp
   rcases hj with ⟨hj₁, hj₂⟩
   let W := (smallEtaleBaseChange B f).obj VY
   let ij : X'' ⟶ X := i ≫ j
-  have hfst : IsOpenImmersion
+  have hfst : AlgebraicGeometry.IsOpenImmersion
       (B.inclusion.map (pullback.fst (Over.hom W.obj) ij)) := by
     apply MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback (Over.hom W.obj) ij).flip.map B.inclusion)
@@ -679,14 +681,14 @@ public theorem openInclusionShriekMap_comp
               ((SmallEtale.inclusion B X'.obj X'.property).map ejf.inv).left).base ≫
               (B.inclusion.map fstJ).base := by
         dsimp only [q]
-        simp only [Functor.map_comp, Scheme.Hom.comp_base]
+        simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base]
       have hfstJ_point : (B.inclusion.map fstJ).base y =
           (B.inclusion.map (pullback.fst (Over.hom W.obj) j)).base y := rfl
       rw [hqcomp, TopCat.comp_app, TopCat.comp_app, hzw, ← hmap]
       exact (congrArg (fun y => (B.inclusion.map fstJ).base y) hyz).trans
         (hfstJ_point.trans hxy)
     exact (congrArg (fun m => m.base w) hfactor).trans hq
-  let : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map k) := by
+  let : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map k) := by
     rw [hkScheme]
     exact hfst
   apply eq_of_map_eq_of_supportSection_subset B X.obj X.property F k sD sN hsd hsn
@@ -716,7 +718,7 @@ public theorem openInclusionShriekMap_comp
   have hcoh := CategoryTheory.unit_conjugateEquiv
     (adjJ.comp adjI) adjIJ
     (smallEtaleSheafPullbackCompIso B X'' X' X i j AddCommGrpCat.{v}).inv F
-  simp only [adjI, adjJ, adjIJ, smallEtaleSheafPullbackCompIso, Functor.sheafPullbackComp',
+  simp only [adjI, adjJ, adjIJ, smallEtaleSheafPullbackCompIso, CategoryTheory.Functor.sheafPullbackComp',
     CategoryTheory.Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
     CategoryTheory.Adjunction.comp_unit_app] at hcoh
   have hcohApp := congrArg (fun m => m.hom.app (op W)) hcoh
@@ -831,3 +833,4 @@ end Transitivity
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

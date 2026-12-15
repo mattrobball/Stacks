@@ -54,19 +54,21 @@ A free resolution of `𝒪_f` is used implicitly in [Stacks, Tag 0997] but not s
 * [Stacks Project, Tag 0997](https://stacks.math.columbia.edu/tag/0997)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open scoped IsMulCommutative
 
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (a : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
@@ -77,7 +79,7 @@ abbrev awayTelescopeSum : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringS
 
 /-- **The telescope map `1 - f·shift`** of `⊕_{n ∈ ℕ} 𝒪`, that is `e_n ↦ e_n - f e_{n+1}`. -/
 def awayTelescopeSumMap : awayTelescopeSum X a ⟶ awayTelescopeSum X a :=
-  Sigma.desc fun n => Sigma.ι (fun n : ℕ => (awaySequence X a).obj n) n -
+  Limits.Sigma.desc fun n => Sigma.ι (fun n : ℕ => (awaySequence X a).obj n) n -
     (awaySequence X a).map (homOfLE n.le_succ) ≫
       Sigma.ι (fun n : ℕ => (awaySequence X a).obj n) (n + 1)
 
@@ -94,7 +96,7 @@ theorem awayTelescopeι_comp_awayTelescopeSumMap (n : ℕ) :
 /-- **The augmentation `⊕_{n ∈ ℕ} 𝒪 ⟶ 𝒪_f`**, sending `e_n` to the canonical map `𝒪 ⟶ 𝒪_f`
 divided by `f^n`. -/
 def awayTelescopeAugmentation : awayTelescopeSum X a ⟶ awayModule X h :=
-  Sigma.desc fun n => awayModuleCoconeι X h n
+  Limits.Sigma.desc fun n => awayModuleCoconeι X h n
 
 /-- The augmentation sends the `n`-th summand inclusion to the canonical map `𝒪 ⟶ 𝒪_f` divided
 by `f^n`. -/
@@ -205,3 +207,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

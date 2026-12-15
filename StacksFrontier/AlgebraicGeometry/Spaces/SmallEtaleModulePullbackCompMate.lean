@@ -97,15 +97,17 @@ images of unit sections.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The unit of the composite adjunction -/
@@ -279,7 +281,7 @@ statement proved about `Stacks.Sheaves.RingedToposModules`' underlying sheaves o
 theorem moduleSheafFunctor_map_hom_app_apply {W : AlgebraicSpaces B S hS}
     {M₁ M₂ : Modules.{u, u} B S hS W.obj W.property} (m : M₁ ⟶ M₂)
     (V : (SmallEtale B S hS W.obj)ᵒᵖ) (t : M₁.val.obj V) :
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map m).hom.app V t =
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map m).hom.app V t =
       m.val.app V t :=
   rfl
 
@@ -332,7 +334,7 @@ theorem comp_modulePushforwardCompIso_hom_app_val_app (f : X ⟶ Y) (g : Y ⟶ Z
     (V : (SmallEtale B S hS Z.obj)ᵒᵖ) (t : A.val.obj V) :
     (a ≫ (modulePushforwardCompIso B S hS f g).hom.app M).val.app V t =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)).hom.app V
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)).hom.app V
           (a.val.app V t) :=
   (Stacks.Sheaves.RingedToposModules.comp_val_app_apply a
       ((modulePushforwardCompIso B S hS f g).hom.app M) V t).trans
@@ -341,3 +343,4 @@ theorem comp_modulePushforwardCompIso_hom_app_val_app (f : X ⟶ Y) (g : Y ⟶ Z
 end AlgebraicGeometry.Space
 
 end
+end Stacks

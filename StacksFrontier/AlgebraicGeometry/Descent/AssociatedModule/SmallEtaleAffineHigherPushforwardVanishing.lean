@@ -100,13 +100,15 @@ instance of it in this development.
 * [Stacks Project, Tag 073H](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -127,7 +129,7 @@ public theorem acyclic_pushforward_of_isZero_rightDerived_evaluation_baseChange
     (𝓝 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
     (h : ∀ W : SmallEtale B Y.obj Y.property,
       AlgebraicGeometry.IsAffine ((toScheme B Y.obj Y.property).obj W) → ∀ q, 0 < q →
-        IsZero (((SheafOfModules.evaluation (structureSheaf B X.obj X.property)
+        IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B X.obj X.property)
           (op ((smallEtaleBaseChange B a).obj W))).rightDerived q).obj 𝓝)) :
     Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) 𝓝 := by
@@ -147,9 +149,9 @@ The base change `X ×_Y W` of an affine object along an affine morphism is affin
 acyclic over an affine object, so
 `AlgebraicGeometry.SmallEtale.acyclic_pushforward_of_isZero_rightDerived_evaluation_baseChange`
 applies. -/
-public theorem isZero_rightDerived_pushforward_of_isAffineHom [IsAffineHom (schemeHom B a)]
+public theorem isZero_rightDerived_pushforward_of_isAffineHom [AlgebraicGeometry.IsAffineHom (schemeHom B a)]
     (𝓜 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓜 : 𝓜.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (h𝓜 : (SheafOfModules.IsQuasicoherentOnSite 𝓜)) (q : ℕ) (hq : 0 < q) :
     IsZero (((SheafOfModules.pushforward.{u}
       (smallEtaleStructureMapRing B a)).rightDerived q).obj 𝓜) :=
   acyclic_pushforward_of_isZero_rightDerived_evaluation_baseChange B a 𝓜
@@ -160,9 +162,9 @@ public theorem isZero_rightDerived_pushforward_of_isAffineHom [IsAffineHom (sche
 `ε_a`.**  This is `AlgebraicGeometry.SmallEtale.isZero_rightDerived_pushforward_of_isAffineHom`
 in the shape `AlgebraicGeometry.SmallEtale.rightDerivedPushforwardIsoHomologyOfAcyclic` takes its
 terms, so a resolution by such modules computes the higher direct images along any `ε_a`. -/
-public theorem acyclic_pushforward_of_isAffineHom [IsAffineHom (schemeHom B a)]
+public theorem acyclic_pushforward_of_isAffineHom [AlgebraicGeometry.IsAffineHom (schemeHom B a)]
     (𝓜 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓜 : 𝓜.IsQuasicoherentOnSite) :
+    (h𝓜 : (SheafOfModules.IsQuasicoherentOnSite 𝓜)) :
     Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) 𝓜 :=
   fun q hq => isZero_rightDerived_pushforward_of_isAffineHom B a 𝓜 h𝓜 q hq
@@ -186,10 +188,10 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_of_resolution
       (structureSheaf B X.obj X.property))).obj 𝓜 ⟶ K) [QuasiIso ε]
     (hvan : ∀ (j : ℕ) (W : SmallEtale B Y.obj Y.property),
       AlgebraicGeometry.IsAffine ((toScheme B Y.obj Y.property).obj W) → ∀ q, 0 < q →
-        IsZero (((SheafOfModules.evaluation (structureSheaf B X.obj X.property)
+        IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B X.obj X.property)
           (op ((smallEtaleBaseChange B a).obj W))).rightDerived q).obj (K.X j)))
-    (hqc : ∀ j, ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      (K.X j)).IsQuasicoherentOnSite)
+    (hqc : ∀ j, (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
+      (K.X j))))
     (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
@@ -250,8 +252,8 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_sheafLevelCech
     (hK : ∀ q, Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q))
-    (hqc : ∀ q, ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q)).IsQuasicoherentOnSite)
+    (hqc : ∀ q, (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
+      (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q))))
     (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
@@ -263,3 +265,4 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_sheafLevelCech
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

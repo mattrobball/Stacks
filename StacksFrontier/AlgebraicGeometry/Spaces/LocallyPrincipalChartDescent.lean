@@ -71,15 +71,17 @@ by definition, as in
 * [Stacks Project, Tag 05AY](https://stacks.math.columbia.edu/tag/05AY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Membership in a principal ideal of the regular functions on an affine étale chart is local
 in the small étale topology.**  If the image of `t` under pullback of regular functions along
@@ -91,7 +93,7 @@ an fppf covering family in schemes, and the product of the rings of global funct
 members is faithfully flat over the ring of global functions on `W`. -/
 theorem mem_span_singleton_of_forall_chartAppTop
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : SmallEtale B S hS F)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
     (a t : Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W), ⊤))
     (R : Sieve W) (hR : R ∈ SmallEtale.topology B S hS F W)
     (hmem : ∀ (W' : SmallEtale B S hS F) (g : W' ⟶ W), R g →
@@ -103,9 +105,9 @@ theorem mem_span_singleton_of_forall_chartAppTop
   classical
   obtain ⟨n, z, φ, haff, hmemR, -, hetale⟩ :=
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hW hR
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W)) := hW
-  have _ : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (z i))) := haff
   let alg : ∀ i, Algebra Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W), ⊤)
@@ -148,7 +150,7 @@ generation says that every section of `𝓘_Z` becomes a multiple of `s default`
 covering by `AlgebraicGeometry.Space.mem_span_singleton_of_forall_chartAppTop`. -/
 theorem definingIdealAt_eq_span_of_generatesLocally
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     {I : Type u} [Fintype I] [Unique I]
     (s : I → ToType (((definingIdealSheaf B S hS X Z).toSheafOfModules).val.obj (op W)))
     (hGL : Stacks.SheafOfModules.GeneratesLocally (SmallEtale.topology B S hS X.obj)
@@ -168,7 +170,7 @@ theorem definingIdealAt_eq_span_of_generatesLocally
 chart exhibits the defining ideal there as a principal ideal.** -/
 theorem exists_eq_span_definingIdealAt_of_generatingSections
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (σ : (((definingIdealSheaf B S hS X Z).toSheafOfModules).over W).GeneratingSections)
     (e : σ.I ≃ Fin 1) :
     ∃ a ∈ definingIdealAt B S hS X Z (op W),
@@ -182,3 +184,4 @@ theorem exists_eq_span_definingIdealAt_of_generatingSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

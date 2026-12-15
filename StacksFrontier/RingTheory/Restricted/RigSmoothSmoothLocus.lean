@@ -72,9 +72,10 @@ the source.
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -814,3 +815,4 @@ end Main
 end Rig
 
 end
+end Stacks

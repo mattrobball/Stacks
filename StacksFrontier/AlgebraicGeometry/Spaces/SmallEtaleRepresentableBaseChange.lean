@@ -86,17 +86,19 @@ the witness is an explicit argument everywhere below.
 * [Stacks Project, Tag 025Z](https://stacks.math.columbia.edu/tag/025Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of algebraic spaces over `S` represented by a morphism of the big fppf
 category over `S`: an abbreviation of `AlgebraicGeometry.schemeSpaceMap`, typed between the
@@ -154,7 +156,7 @@ noncomputable def representedSmallEtaleBaseChangeComponent
     (smallBaseChange B S hS (representedSpaceMap B S hS g) hg ⋙
         (representedSmallEtaleEquivalence B S hS T').functor).obj V ≅
       ((representedSmallEtaleEquivalence B S hS T).functor ⋙
-        _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left).obj V :=
+        smallEtaleBaseChange (associatedBigEtaleSite B) g.left).obj V :=
   ObjectProperty.isoMk _ (Over.isoMk
     ((isPullback_representedChart_schemes B S hS g hg V).isoIsPullback _ _
       (IsPullback.of_hasPullback (yonedaEquiv V.obj.hom).left g.left))
@@ -212,7 +214,7 @@ category of schemes by `AlgebraicGeometry.Space.representedPullbackMap`. -/
 theorem representedSmallEtaleBaseChange_rhs_map
     {V W : SmallEtale B S hS (yoneda.obj T)} (k : V ⟶ W) :
     (((representedSmallEtaleEquivalence B S hS T).functor ⋙
-          _root_.AlgebraicGeometry.smallEtaleBaseChange
+          smallEtaleBaseChange
             (associatedBigEtaleSite B) g.left).map k).hom.left =
       representedPullbackMap B S hS g k := rfl
 
@@ -268,7 +270,7 @@ noncomputable def representedSmallEtaleBaseChangeIso :
     smallBaseChange B S hS (representedSpaceMap B S hS g) hg ⋙
         (representedSmallEtaleEquivalence B S hS T').functor ≅
       (representedSmallEtaleEquivalence B S hS T).functor ⋙
-        _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left :=
+        smallEtaleBaseChange (associatedBigEtaleSite B) g.left :=
   NatIso.ofComponents (representedSmallEtaleBaseChangeComponent B S hS g hg) fun k =>
     ObjectProperty.hom_ext _
       (Over.OverMorphism.ext (representedSmallEtaleBaseChange_naturality B S hS g hg k))
@@ -278,3 +280,4 @@ end RepresentedBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

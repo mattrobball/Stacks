@@ -125,7 +125,7 @@ theorem bijective_sum_baseChange {ι : Type*} [Fintype ι] {M : ι → Type*}
 section Block
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
   (Z : (SmoothProjectiveScheme k).FullSubcategory)
 
 local notation "𝒞" => fieldChowSituation k
@@ -162,7 +162,7 @@ theorem bijective_bundleMap_projectiveBundleBlock (f d : ℕ) (k' : ℤ) :
       (relativeDimension_prodMapRight _ _ _ _ _
         (relativeDimension_projectiveBundlePartProj X E n d))
       (invCap 𝒞 _ (partTwist X E n (Z := Z) f d)) k') := by
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
   exact bijective_bundleMap_of_isPullback 𝒞 E n _ _ _ _ _ _ _
     (isPullback_projectiveBundleBlock X E n Z f d) (partTwist X E n (Z := Z) f d)
     ((Scheme.Modules.pullbackComp _ _).app _) k'
@@ -242,7 +242,7 @@ end Block
 section CorrComposition
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
   (Z : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- **Composition of a block with `c_i`**: for `x ∈ Corrʳ(Z_f, X_d)`,
@@ -526,7 +526,7 @@ end CorrComposition
 
 section Yoneda
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category C] [Preadditive C] {ι : Type} [Fintype ι] {A : ι → C}
   [HasBiproduct A] {N : C}
@@ -562,15 +562,15 @@ end Yoneda
 
 section Motive
 
-open CategoryTheory.GradedCategory CategoryTheory.Limits
+open CategoryTheory.GradedCategory _root_.CategoryTheory.Limits
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
 
 /-- The underlying morphism of a finite sum of morphisms of the twisted Karoubi envelope is the sum
 of the underlying morphisms. -/
 theorem TwistedKaroubi.sum_val {R : Type*} [Ring R] {D : Type*} [Category D] [Preadditive D]
-    [GradedCategory R D] {M N : TwistedKaroubi R D} {ι : Type*} (s : Finset ι)
+    [CategoryTheory.GradedCategory R D] {M N : TwistedKaroubi R D} {ι : Type*} (s : Finset ι)
     (f : ι → (M ⟶ N)) : (∑ i ∈ s, f i).val = ∑ i ∈ s, (f i).val :=
   map_sum (⟨⟨fun g : M ⟶ N ↦ g.val, TwistedKaroubi.zero_val M N⟩,
     fun g g' ↦ TwistedKaroubi.add_val g g'⟩ : (M ⟶ N) →+ (M.X ⟶ N.X)) f s
@@ -690,7 +690,7 @@ end Motive
 
 section Formula
 
-open CategoryTheory.GradedCategory CategoryTheory.Limits
+open CategoryTheory.GradedCategory _root_.CategoryTheory.Limits
 
 variable {k : Type u} [Field k]
 
@@ -713,7 +713,7 @@ theorem isZero_twistedMotive_of_isEmpty (Y : (SmoothProjectiveScheme k).FullSubc
   exact (IsZero.iff_id_eq_zero _).2 (TwistedKaroubi.hom_ext (Subsingleton.elim _ _))
 
 variable (X : (SmoothProjectiveScheme k).FullSubcategory) (E : X.obj.left.Modules) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
 
 /-- **Stacks Project, Tag 0FGQ (the projective space bundle formula).** Let `k` be a field, `X` a
 smooth projective scheme over `k`, `ℰ` a finite locally free `𝒪_X`-module of rank `r` and
@@ -732,7 +732,7 @@ theorem isIso_projectiveBundleFormula :
       (⨁ fun i : Fin r ↦ twistedMotive X (-((i : ℕ) : ℤ))) ⟶
         twistedMotive (projectiveBundleOfRank X E r) 0) := by
   rcases r with _ | n
-  · let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E 0
+  · let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E 0
     have : IsEmpty (projectiveBundleOfRank X E 0).obj.left := isEmpty_bundle_of_rank_zero E
     refine IsZero.isIso ?_ (isZero_twistedMotive_of_isEmpty _ 0) _
     exact (IsZero.iff_id_eq_zero _).2 (biproduct.hom_ext _ _ fun j ↦ j.elim0)

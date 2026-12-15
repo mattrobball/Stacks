@@ -43,10 +43,11 @@ on the algebraization whose algebra sheaf pulls back to `B n` along `vₙ : Xₙ
 * [Stacks Project, Tag 09ZT](https://stacks.math.columbia.edu/tag/09ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Algebraization (HasProperSupport)
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.RelativeSpec.AlgebraSheaf (multiplication unitModuleMap mulSection oneSection
@@ -65,6 +66,7 @@ open Stacks.SheafOfModules (comp_val_app_apply)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] moduleOnSectionsAtSchemePresheaf
 
@@ -72,7 +74,7 @@ attribute [local instance] moduleOnSectionsAtSchemePresheaf
 
 /-- If `d.mul` is `AlgebraicGeometry.mulPresheafOfHom E μ`, then `d.mul` sends a local tensor `t`
 to `μ` applied to the section of the sheafified tensor square defined by `t`. -/
-public theorem mul_app_of_mulPresheafOfHom {Y : Scheme.{u}} (E : Y.Modules)
+public theorem mul_app_of_mulPresheafOfHom {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (d : ModuleAlgebraData E)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E)
@@ -86,7 +88,7 @@ public theorem mul_app_of_mulPresheafOfHom {Y : Scheme.{u}} (E : Y.Modules)
 /-- If `d.mul` comes from a morphism `μ` out of the sheafified tensor square of `E`, then
 `Stacks.FundamentalGroup.algebraSheafOfModuleIso` carries the multiplication of
 `Stacks.FundamentalGroup.algebraSheafOfModule E d` to `μ`. -/
-public theorem multiplication_algebraSheafOfModule_comp_iso_hom {Y : Scheme.{u}} (E : Y.Modules)
+public theorem multiplication_algebraSheafOfModule_comp_iso_hom {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (d : ModuleAlgebraData E)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E)
@@ -108,7 +110,7 @@ public theorem multiplication_algebraSheafOfModule_comp_iso_hom {Y : Scheme.{u}}
 
 /-- `Stacks.FundamentalGroup.algebraSheafOfModuleIso` carries the structure morphism of
 `Stacks.FundamentalGroup.algebraSheafOfModule E d` to `d.unit`. -/
-public theorem unitModuleMap_algebraSheafOfModule_comp_iso_hom {Y : Scheme.{u}} (E : Y.Modules)
+public theorem unitModuleMap_algebraSheafOfModule_comp_iso_hom {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (d : ModuleAlgebraData E) :
     unitModuleMap (algebraSheafOfModule E d) ≫ (algebraSheafOfModuleIso E d).hom = d.unit := by
   apply SheafOfModules.hom_ext
@@ -175,7 +177,7 @@ private theorem unitCompChain {D : Type*} [Category D] {Z KU A₀ S T M : D}
   rw [reassoc_of% ha, reassoc_of% hb, reassoc_of% hc, he, Category.comp_id]
 
 /-- Equal morphisms of modules act equally on sections. -/
-private theorem hom_app_apply_congr {Y : Scheme.{u}} {P Q : Y.Modules} {t t' : P ⟶ Q} (h : t = t')
+private theorem hom_app_apply_congr {Y : AlgebraicGeometry.Scheme.{u}} {P Q : Y.Modules} {t t' : P ⟶ Q} (h : t = t')
     (U : (Y.Opens)ᵒᵖ) (z : P.val.obj U) : (t.val.app U).hom z = (t'.val.app U).hom z := by
   rw [h]
 
@@ -183,9 +185,9 @@ private theorem hom_app_apply_congr {Y : Scheme.{u}} {P Q : Y.Modules} {t t' : P
 
 section Compare
 
-variable {W W'' : Scheme.{u}} (g : W ⟶ W'') (C : AlgebraSheaf W'') (E : W''.Modules)
+variable {W W'' : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ W'') (C : AlgebraSheaf W'') (E : W''.Modules)
   (ι : AlgebraSheaf.underlyingModule C ≅ E) (θ : AlgebraPullbackModuleIso g C)
-  {M : W.Modules} (ε : (Scheme.Modules.pullback g).obj E ⟶ M)
+  {M : W.Modules} (ε : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ⟶ M)
 
 /-- Consider the composite
 
@@ -203,28 +205,28 @@ public theorem multiplication_comp_algebraPullbackCompare
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W''.toRingedSpace.presheaf, W''.toRingedSpace.IsSheaf⟩)).map
         ((ι.hom, ι.hom) : (_, _) ⟶ (_, _))) ≫ μ)
-    (δ : M ⟶ (Scheme.Modules.pullback g).obj E) (hδε : δ ≫ ε = 𝟙 M)
+    (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback g).obj E) (hδε : δ ≫ ε = 𝟙 M)
     (mul : (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩).obj (M)).obj (M)) ⟶ M)
-    (hμ : (Scheme.Modules.pullback g).map μ = tensorDescentApp g E M ε δ mul) :
+    (hμ : (AlgebraicGeometry.Scheme.Modules.pullback g).map μ = tensorDescentApp g E M ε δ mul) :
     multiplication ((algebraPullback g).obj C) ≫
-        (θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε) =
+        (θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
-        ((((θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε)),
-            ((θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε))) :
+        ((((θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε)),
+            ((θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε))) :
           (_, _) ⟶ (_, _))) ≫ mul := by
-  have hb := mapCompChain (Scheme.Modules.pullback g) hι
+  have hb := mapCompChain (AlgebraicGeometry.Scheme.Modules.pullback g) hι
   have hc := comparisonInvChain (schemePullbackTensorIso_tensorSheafMap_hom g ι.hom ι.hom)
     (schemePullbackTensorIso g (AlgebraSheaf.underlyingModule C)
       (AlgebraSheaf.underlyingModule C)).inv_hom_id
     (schemePullbackTensorIso g E E).hom_inv_id
   have hcomp := compPairChain
-    (tensorSheafMap_comp W.toRingedSpace ((Scheme.Modules.pullback g).map ι.hom) ε
-      ((Scheme.Modules.pullback g).map ι.hom) ε)
+    (tensorSheafMap_comp W.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom) ε
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom) ε)
     (tensorSheafMap_comp W.toRingedSpace θ.iso.hom
-      ((Scheme.Modules.pullback g).map ι.hom ≫ ε) θ.iso.hom
-      ((Scheme.Modules.pullback g).map ι.hom ≫ ε))
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε) θ.iso.hom
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε))
   exact mulCompChain θ.multiplication_comp_iso_hom hb hc
     (hμ.trans (tensorDescentApp_eq g E M ε δ mul)) (schemePullbackTensorIso g E E).inv_hom_id
     hδε hcomp
@@ -235,15 +237,15 @@ morphism of `(algebraPullback g).obj C` to `u`. -/
 public theorem unitModuleMap_comp_algebraPullbackCompare
     (η : SheafOfModules.unit W''.ringCatSheaf ⟶ E)
     (hι : unitModuleMap C ≫ ι.hom = η)
-    (δ : M ⟶ (Scheme.Modules.pullback g).obj E) (hδε : δ ≫ ε = 𝟙 M)
+    (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback g).obj E) (hδε : δ ≫ ε = 𝟙 M)
     (u : SheafOfModules.unit W.ringCatSheaf ⟶ M)
     (hη : (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g).inv ≫
-      (Scheme.Modules.pullback g).map η = u ≫ δ) :
+      (AlgebraicGeometry.Scheme.Modules.pullback g).map η = u ≫ δ) :
     unitModuleMap ((algebraPullback g).obj C) ≫
-        (θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε) = u :=
+        (θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε) = u :=
   unitCompChain θ.unitModuleMap_comp_iso_hom
-    (((Scheme.Modules.pullback g).map_comp (unitModuleMap C) ι.hom).symm.trans
-      (congrArg (Scheme.Modules.pullback g).map hι))
+    (((AlgebraicGeometry.Scheme.Modules.pullback g).map_comp (unitModuleMap C) ι.hom).symm.trans
+      (congrArg (AlgebraicGeometry.Scheme.Modules.pullback g).map hι))
     hη hδε
 
 end Compare
@@ -257,20 +259,20 @@ module underlying `F`. If the inverse image of `μ` along `g` is the component
 `AlgebraicGeometry.tensorDescentApp` built from the multiplication of `F`, and the inverse image
 of `d.unit` is the structure morphism of `F` read through `δ`, then
 `(algebraPullback g).obj (algebraSheafOfModule E d)` and `F` are isomorphic as algebra sheaves. -/
-public theorem nonempty_algebraPullback_algebraSheafOfModule_iso {W W'' : Scheme.{u}}
+public theorem nonempty_algebraPullback_algebraSheafOfModule_iso {W W'' : AlgebraicGeometry.Scheme.{u}}
     (g : W ⟶ W'') (E : W''.Modules) (d : ModuleAlgebraData E)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨W''.toRingedSpace.presheaf, W''.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E)
     (hdmul : d.mul = mulPresheafOfHom E μ)
     (F : AlgebraSheaf W)
-    (ε : (Scheme.Modules.pullback g).obj E ⟶ AlgebraSheaf.underlyingModule F)
-    (δ : AlgebraSheaf.underlyingModule F ⟶ (Scheme.Modules.pullback g).obj E)
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback g).obj E ⟶ AlgebraSheaf.underlyingModule F)
+    (δ : AlgebraSheaf.underlyingModule F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback g).obj E)
     (hδε : δ ≫ ε = 𝟙 (AlgebraSheaf.underlyingModule F))
-    (hεδ : ε ≫ δ = 𝟙 ((Scheme.Modules.pullback g).obj E))
-    (hμ : (Scheme.Modules.pullback g).map μ =
+    (hεδ : ε ≫ δ = 𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E))
+    (hμ : (AlgebraicGeometry.Scheme.Modules.pullback g).map μ =
       tensorDescentApp g E (AlgebraSheaf.underlyingModule F) ε δ (multiplication F))
     (hη : (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g).inv ≫
-      (Scheme.Modules.pullback g).map d.unit = unitModuleMap F ≫ δ) :
+      (AlgebraicGeometry.Scheme.Modules.pullback g).map d.unit = unitModuleMap F ≫ δ) :
     Nonempty ((algebraPullback g).obj (algebraSheafOfModule E d) ≅ F) := by
   have hcmp := isIso_algebraPullbackModuleComparison g (algebraSheafOfModule E d)
   let θ : AlgebraPullbackModuleIso g (algebraSheafOfModule E d) :=
@@ -279,7 +281,7 @@ public theorem nonempty_algebraPullback_algebraSheafOfModule_iso {W W'' : Scheme
     algebraSheafOfModuleIso E d
   let φ : AlgebraSheaf.underlyingModule ((algebraPullback g).obj (algebraSheafOfModule E d)) ⟶
       AlgebraSheaf.underlyingModule F :=
-    θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε
+    θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε
   have hmulφ : multiplication ((algebraPullback g).obj (algebraSheafOfModule E d)) ≫ φ =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
@@ -307,7 +309,7 @@ public theorem nonempty_algebraPullback_algebraSheafOfModule_iso {W W'' : Scheme
           (multiplication_tmul F U ((φ.val.app U).hom x) ((φ.val.app U).hom y))))
   have hε : IsIso ε := ⟨δ, hεδ, hδε⟩
   have hφ : IsIso φ :=
-    inferInstanceAs (IsIso (θ.iso.hom ≫ (Scheme.Modules.pullback g).map ι.hom ≫ ε))
+    inferInstanceAs (IsIso (θ.iso.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ι.hom ≫ ε))
   refine ⟨@asIso _ _ _ _ (homOfMultiplicative φ hone hmul)
     (isIso_of_isIso_underlyingModuleMap _ ?_)⟩
   rw [underlyingModuleMap_homOfMultiplicative]
@@ -317,15 +319,15 @@ public theorem nonempty_algebraPullback_algebraSheafOfModule_iso {W W'' : Scheme
 
 section Descent
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-  (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+  (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
     AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
   (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
   (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
   (hBtrans : ∀ n, Nonempty
     ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-  (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+  (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
   (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
     (AlgebraSheaf.underlyingModule (B 0)))
   (P : Stacks.Algebraization.CoherentModulesProperOver f)
@@ -344,7 +346,7 @@ public theorem exists_moduleAlgebraData_algebraPullback_of_adicAlgebraModuleSyst
     ∃ d : ModuleAlgebraData (properModule P), ∀ n, Nonempty
       ((algebraPullback (pullback.fst f (adicThickeningι A I n))).obj
         (algebraSheafOfModule (properModule P) d) ≅ B n) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨μ, hμ, -⟩ := existsUnique_multiplication_of_adicAlgebraModuleSystem A I f hpullback B
     hqc hBtrans hMcoh hM0 P e h088F
   obtain ⟨η, hη⟩ := exists_unit_of_adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
@@ -363,3 +365,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

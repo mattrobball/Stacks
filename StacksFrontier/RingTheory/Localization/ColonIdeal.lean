@@ -35,11 +35,13 @@ the product of the finitely many witnesses. Since `m` becomes a unit in `S`, mul
 does not change membership in the image ideal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **Colon ideals commute with localization.** Let `S` be a localization of `R` at a submonoid
 `M` and let `I`, `J` be ideals of `R` with `J` finitely generated. Then the image in `S` of the
@@ -107,3 +109,4 @@ theorem map_colon_of_fg {R : Type u} [CommRing R] (M : Submonoid R)
 end Ideal
 
 end
+end Stacks

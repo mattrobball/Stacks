@@ -32,9 +32,10 @@ objects.
 * [Stacks Project, Tag 0FZX](https://stacks.math.columbia.edu/tag/0FZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -80,3 +81,4 @@ public theorem shiftedRestrictionIso_naturality
 end AlgebraicGeometry
 
 end
+end Stacks

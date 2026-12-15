@@ -58,11 +58,13 @@ definitionally, so `isFiniteFreeSummand_pi_unit` applies at the index type
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -90,7 +92,7 @@ theorem isFiniteFreeSummand_pi_unit {ι : Type} [Finite ι] :
         Stacks.SheafOfModules.piUnitIsoFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (Fintype.card ι)))
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **Every term of the Koszul complex is a direct summand of a finite free module.** The term
 in degree `p` is the product of copies of `O` indexed by the subsets of `Fin r` of cardinality
@@ -120,3 +122,4 @@ def derivedDualIsoSheafHomComplexUnit_koszulPowerComplex (n : ℕ) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

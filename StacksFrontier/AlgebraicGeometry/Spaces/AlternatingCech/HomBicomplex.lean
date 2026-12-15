@@ -65,15 +65,17 @@ Stacks 0133.  The two hypotheses of Stacks 0133 that do not depend on it are pro
 * [Stacks, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The Koszul complex in nonpositive cochain degrees -/
@@ -248,3 +250,4 @@ theorem alternatingCechToTotal_f (ε : F ⟶ I.X 0) (hε : ε ≫ I.d 0 1 = 0)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

@@ -72,6 +72,7 @@ invertible at `M`, the counit at `M` is an epimorphism
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -79,11 +80,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D E : Type*} [Category C] [Category D] [Category E]
 
@@ -110,8 +112,9 @@ theorem epi_counit_app_of_faithful_of_isIso_counit_app {L : C ⥤ D} {I : D ⥤ 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Step 3 of the proof of Stacks 07UW.**  Let `f : X ⟶ Y` be an affine morphism of algebraic
 spaces and `F` a quasi-coherent `𝒪_X`-module.  Then the counit `f^*f_*F ⟶ F` of the adjunction
@@ -122,14 +125,14 @@ scalars along `𝒪_Y ⟶ f_*𝒪_X`, and the counit of the adjunction of Stacks
 image over `f_*𝒪_X` is invertible at quasi-coherent modules (Stacks 08AI). -/
 theorem epi_modulePullbackAdjunction_counit_app_of_isAffineHom {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((modulePullbackAdjunction B S hS f).counit.app F) := by
   have := isIso_directImageAlgebraPullbackAdjunction_counit_app_of_isAffineHom B S hS f hf F hF
-  exact Adjunction.epi_counit_app_of_faithful_of_isIso_counit_app
+  exact CategoryTheory.Adjunction.epi_counit_app_of_faithful_of_isIso_counit_app
     (G := SheafOfModules.restrictScalars (structureSharp B S hS f))
     (modulePullbackAdjunction B S hS f) (directImageAlgebraPullbackAdjunction B S hS f) F
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- An algebraic space affine over a quasi-compact and quasi-separated algebraic space is
 quasi-compact and quasi-separated: an affine morphism is quasi-compact and separated, hence
@@ -156,7 +159,7 @@ coherent submodules, which is essentially small because the modules on the small
 a well-powered Grothendieck abelian category. -/
 theorem exists_isFiltered_isColimit_isFinitePresentation_of_isNoetherian
     (Z : AlgebraicSpaces B S hS) (hZN : IsNoetherian B S hS hZ Z.obj)
-    (N : Modules.{u, u} B S hS Z.obj Z.property) (hN : N.IsQuasicoherentOnSite) :
+    (N : Modules.{u, u} B S hS Z.obj Z.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.obj Z.property)
@@ -164,7 +167,7 @@ theorem exists_isFiltered_isColimit_isFinitePresentation_of_isNoetherian
         (∀ i, (D.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk N φ)) := by
   have := hN
   have : Fact (HasEtaleLocalProperty B S hS Z.obj
-      (fun V : Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hZN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hZN.2.2⟩
   obtain ⟨hfil, ⟨hcol⟩⟩ := isFiltered_and_nonempty_isColimit_coherentSubobjectCocone hZ hZN N
   have hes : EssentiallySmall.{u} (smallEtaleRingedSite B S hS Z.obj Z.property).C := by
     change EssentiallySmall.{u} (SmallEtale B S hS Z.obj)
@@ -210,7 +213,7 @@ every quasi-coherent 𝒪_X-module is a filtered colimit of finitely presented �
 theorem exists_isFiltered_isColimit_isFinitePresentation_of_isAffineHom_of_isNoetherian
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type (u + 1)) (inst : Category.{u} K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X.obj X.property)
@@ -229,3 +232,4 @@ theorem exists_isFiltered_isColimit_isFinitePresentation_of_isAffineHom_of_isNoe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

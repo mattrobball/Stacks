@@ -166,11 +166,11 @@ theorem finitePresentation_cohomology_of_isFinitePresentation_rightDerived (F : 
     [F.IsQuasicoherent] (n : ℕ)
     (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFinitePresentation) :
     Module.FinitePresentation Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have hsec : Module.FinitePresentation Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     finitePresentation_sections_of_restrict _ (isAffineOpen_top S)
-      (isFinitePresentation_restrict (⊤ : S.Opens).ι _ h)
+      (FinitePresentationLocal.isFinitePresentation_restrict (⊤ : S.Opens).ι _ h)
   exact Module.FinitePresentation.of_equiv
     (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv.symm
 
@@ -183,10 +183,10 @@ over `⊤`, which covers `S` by itself, and
 theorem isFinitePresentation_rightDerived_of_finitePresentation_cohomology (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ)
     (h : Module.FinitePresentation Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))) :
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) :
     (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFinitePresentation := by
   have hsec : Module.FinitePresentation Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     Module.FinitePresentation.of_equiv (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv
   exact isFinitePresentation_of_affineCover _ (fun _ : PUnit.{u + 1} => (⊤ : S.Opens))
     (IsOpenCover.mk iSup_const) (fun _ => isAffineOpen_top S) fun _ => hsec
@@ -197,7 +197,7 @@ of the conclusion over an affine base. -/
 theorem finitePresentation_cohomology_iff_isFinitePresentation_rightDerived (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) :
     Module.FinitePresentation Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) ↔
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) ↔
       (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFinitePresentation :=
   ⟨isFinitePresentation_rightDerived_of_finitePresentation_cohomology f F n,
     finitePresentation_cohomology_of_isFinitePresentation_rightDerived f F n⟩
@@ -227,7 +227,7 @@ theorem isFinitePresentation_rightDerived_of_moduleFinite_cohomology {X Y : Sche
   have := hft
   have hFTtarget := isFiniteType_rightDerived_of_isProper_of_isLocallyNoetherian f F d
   have := hFTtarget
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (((Scheme.Modules.pushforward f).rightDerived d).obj F) :=
     isCoherent_of_isQuasicoherent_of_isFiniteType _
   exact isFinitePresentation_of_isCoherent' _
@@ -269,7 +269,7 @@ theorem isFinitePresentation_rightDerived_of_forall_topologicalKrullDim_fiber_le
   exact haff _ _ (f ∣_ (V : Y.Opens)) inferInstance
     (AlgebraicGeometry.FinitePresentation.mk inferInstance inferInstance inferInstance) hVaff
     (topologicalKrullDim_fiber_morphismRestrict_le f (V : Y.Opens) d (fun y _ => hdim y))
-    _ (isFinitePresentation_restrict (f ⁻¹ᵁ (V : Y.Opens)).ι F inferInstance)
+    _ (FinitePresentationLocal.isFinitePresentation_restrict (f ⁻¹ᵁ (V : Y.Opens)).ι F inferInstance)
 
 /-- **[Stacks, Tag 0EX5] is equivalent to its own affine-base case.** Each side is quantified
 over all of its own data; the right-hand side adds `IsAffine Y` and nothing else.

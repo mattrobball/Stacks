@@ -261,22 +261,22 @@ namespace AlgebraicGeometry
 
 namespace AbstractCone
 
-variable {S : Scheme.{u}} (X : AbstractCone S)
+variable {S : Scheme.{u}} (X : Stacks.AlgebraicGeometry.AbstractCone S)
 
 /-- The sheaf of rings `π_* 𝒪_C` of a cone, as the target of the inclusions of the homogeneous
 pieces. -/
-abbrev ringSheaf : Sheaf (Opens.grothendieckTopology (S : TopCat)) RingCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheaf : Sheaf (Opens.grothendieckTopology (S : TopCat)) RingCat.{u} :=
   AlgebraSheaf.ringSheaf (pushforwardAlgebra X.π)
 
 /-- The inclusion of the homogeneous piece of degree `n` of a cone, as an additive map into the
 sections of `π_* 𝒪_C` viewed as a ring. -/
-def ιAddHom (n : ℤ) (U : (S.Opens)ᵒᵖ) :
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.ιAddHom (n : ℤ) (U : (S.Opens)ᵒᵖ) :
     (X.grading.piece n).val.obj U →+ X.ringSheaf.obj.obj U :=
   AddMonoidHom.mk' (fun x => (X.ι n).val.app U x) fun x y => map_add _ x y
 
 /-- **The ungraded realization of the grading of a cone maps into `π_* 𝒪_C`**, as a morphism of
 presheaves of rings: a homogeneous local section goes to the function it is. -/
-def totalPresheafHom :
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.totalPresheafHom :
     X.grading.toPresheafGradedAlgebra.totalPresheaf ⟶ X.ringSheaf.obj :=
   X.grading.toPresheafGradedAlgebra.totalPresheafDesc X.ιAddHom
     (fun i j U x y => X.ι_mul i j U.unop x y)
@@ -284,9 +284,9 @@ def totalPresheafHom :
     (fun _U _V f n x => PresheafOfModules.naturality_apply (X.ι n).val f x)
 
 /-- The sum of a one-term family of homogeneous local sections is that section. -/
-theorem pushforwardHomogeneousSum_incl (U : S.Opens) (n : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.pushforwardHomogeneousSum_incl (U : S.Opens) (n : ℤ)
     (x : (X.grading.piece n).val.obj (op U)) :
-    pushforwardHomogeneousSum X.π X.grading X.ι U
+    Stacks.AlgebraicGeometry.pushforwardHomogeneousSum X.π X.grading X.ι U
         (X.grading.toPresheafGradedAlgebra.incl n x) =
       (X.ι n).val.app (op U) x :=
   (DFunLike.congr_fun (X.pushforwardHomogeneousSum_eq U)
@@ -297,25 +297,25 @@ theorem pushforwardHomogeneousSum_incl (U : S.Opens) (n : ℤ)
 
 /-- The sum of a finitely supported family of homogeneous local sections, read through the
 morphism of presheaves of rings `AlgebraicGeometry.AbstractCone.totalPresheafHom`. -/
-theorem totalPresheafHom_app_apply (U : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.totalPresheafHom_app_apply (U : S.Opens)
     (a : X.grading.toPresheafGradedAlgebra.Total (op U)) :
     (X.totalPresheafHom.app (op U)).hom a =
-      pushforwardHomogeneousSum X.π X.grading X.ι U a := by
+      Stacks.AlgebraicGeometry.pushforwardHomogeneousSum X.π X.grading X.ι U a := by
   induction a using X.grading.toPresheafGradedAlgebra.incl_induction with
   | zero =>
     exact (map_zero (X.totalPresheafHom.app (op U)).hom).trans
-      (map_zero (pushforwardHomogeneousSum X.π X.grading X.ι U)).symm
+      (map_zero (Stacks.AlgebraicGeometry.pushforwardHomogeneousSum X.π X.grading X.ι U)).symm
   | incl n x =>
     exact (X.grading.toPresheafGradedAlgebra.totalPresheafDesc_app_incl _ _ _ _ (op U) n x).trans
       (X.pushforwardHomogeneousSum_incl U n x).symm
   | add a a' ha ha' =>
     exact (map_add (X.totalPresheafHom.app (op U)).hom a a').trans
       ((congrArg₂ (fun u v => u + v) ha ha').trans
-        (map_add (pushforwardHomogeneousSum X.π X.grading X.ι U) a a').symm)
+        (map_add (Stacks.AlgebraicGeometry.pushforwardHomogeneousSum X.π X.grading X.ι U) a a').symm)
 
 /-- The ungraded realization of the grading of a cone is injective on sections into `π_* 𝒪_C`:
 that is the uniqueness of a finite homogeneous decomposition. -/
-theorem injective_totalPresheafHom_app (U : S.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.injective_totalPresheafHom_app (U : S.Opens) :
     Function.Injective (X.totalPresheafHom.app (op U)) := fun a b h =>
   X.decomposition_unique U
     ((X.totalPresheafHom_app_apply U a).symm.trans
@@ -323,7 +323,7 @@ theorem injective_totalPresheafHom_app (U : S.Opens) :
 
 /-- The ungraded realization of the grading of a cone is locally injective into `π_* 𝒪_C`,
 being injective. -/
-theorem isLocallyInjective_totalPresheafHom :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.isLocallyInjective_totalPresheafHom :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology (S : TopCat))
       X.totalPresheafHom :=
   Presheaf.isLocallyInjective_of_injective _ _ fun W => by
@@ -332,7 +332,7 @@ theorem isLocallyInjective_totalPresheafHom :
 
 /-- The ungraded realization of the grading of a cone is locally surjective onto `π_* 𝒪_C`:
 that is the local existence of a finite homogeneous decomposition. -/
-theorem isLocallySurjective_totalPresheafHom :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.isLocallySurjective_totalPresheafHom :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology (S : TopCat))
       X.totalPresheafHom where
   imageSieve_mem {U} a := fun x hx => by
@@ -341,7 +341,7 @@ theorem isLocallySurjective_totalPresheafHom :
 
 /-- The lift of a morphism of presheaves of rings out of the ungraded realization of a grading
 sends a homogeneous local section to the image of that section. -/
-private theorem totalSheafLift_ungradedIncl (𝒜 : SheafOfModules.GradedAlgebra.{u, u} S.ringCatSheaf)
+private theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.totalSheafLift_ungradedIncl (𝒜 : Stacks.SheafOfModules.GradedAlgebra.{u, u} S.ringCatSheaf)
     (T : Sheaf (Opens.grothendieckTopology (S : TopCat)) RingCat.{u})
     (k : 𝒜.toPresheafGradedAlgebra.totalPresheaf ⟶ T.obj) (n : ℤ) (U : S.Opens)
     (x : (𝒜.piece n).val.obj (op U)) :
@@ -353,8 +353,8 @@ private theorem totalSheafLift_ungradedIncl (𝒜 : SheafOfModules.GradedAlgebra
 
 /-- The lift of a morphism of presheaves of rings out of the ungraded realization of a grading is
 a morphism over the structure sheaf as soon as the morphism is. -/
-private theorem ungradedStructureMap_comp_totalSheafLift
-    (𝒜 : SheafOfModules.GradedAlgebra.{u, u} S.ringCatSheaf)
+private theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_totalSheafLift
+    (𝒜 : Stacks.SheafOfModules.GradedAlgebra.{u, u} S.ringCatSheaf)
     (T : Sheaf (Opens.grothendieckTopology (S : TopCat)) RingCat.{u})
     (k : 𝒜.toPresheafGradedAlgebra.totalPresheaf ⟶ T.obj) (t : S.ringCatSheaf ⟶ T)
     (h : 𝒜.toPresheafGradedAlgebra.structureHom ≫ k = t.hom) :
@@ -366,12 +366,12 @@ private theorem ungradedStructureMap_comp_totalSheafLift
 
 /-- **The ungraded realization of the grading of a cone, as a morphism of sheaves of rings into
 `π_* 𝒪_C`.** -/
-def ringSheafHom : X.grading.ungradedSheaf ⟶ X.ringSheaf :=
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafHom : X.grading.ungradedSheaf ⟶ X.ringSheaf :=
   X.grading.toPresheafGradedAlgebra.totalSheafLift _ X.ringSheaf X.totalPresheafHom
 
 /-- The morphism `AlgebraicGeometry.AbstractCone.ringSheafHom` restricts, along the map from the
 presheaf of rings to its sheafification, to `AlgebraicGeometry.AbstractCone.totalPresheafHom`. -/
-theorem toTotalSheaf_comp_ringSheafHom :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.toTotalSheaf_comp_ringSheafHom :
     X.grading.toPresheafGradedAlgebra.toTotalSheaf (Opens.grothendieckTopology (S : TopCat)) ≫
         X.ringSheafHom.hom =
       X.totalPresheafHom :=
@@ -379,7 +379,7 @@ theorem toTotalSheaf_comp_ringSheafHom :
 
 /-- The ungraded realization of the grading of a cone, as the sheafification of its presheaf of
 rings followed by the counit of the sheafification adjunction. -/
-theorem ringSheafHom_eq :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafHom_eq :
     X.ringSheafHom =
       (presheafToSheaf (Opens.grothendieckTopology (S : TopCat)) RingCat.{u}).map
           X.totalPresheafHom ≫
@@ -394,7 +394,7 @@ theorem ringSheafHom_eq :
 /-- **The direct image `π_* 𝒪_C` of a cone is the ungraded realization of its grading.** The two
 decomposition axioms say that the realization maps locally bijectively into `π_* 𝒪_C`, and a
 presheaf mapping locally bijectively into a sheaf exhibits that sheaf as its sheafification. -/
-instance isIso_ringSheafHom : IsIso X.ringSheafHom := by
+instance _root_.Stacks.AlgebraicGeometry.AbstractCone.isIso_ringSheafHom : IsIso X.ringSheafHom := by
   have h1 := X.isLocallyInjective_totalPresheafHom
   have h2 := X.isLocallySurjective_totalPresheafHom
   have hmap : IsIso ((presheafToSheaf (Opens.grothendieckTopology (S : TopCat))
@@ -405,20 +405,20 @@ instance isIso_ringSheafHom : IsIso X.ringSheafHom := by
   exact IsIso.comp_isIso' hmap (isIso_sheafificationAdjunction_counit _)
 
 /-- **The direct image `π_* 𝒪_C` of a cone, as the ungraded realization of its grading.** -/
-def ringSheafIso : X.grading.ungradedSheaf ≅ X.ringSheaf :=
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafIso : X.grading.ungradedSheaf ≅ X.ringSheaf :=
   asIso X.ringSheafHom
 
 /-- The ungraded realization carries a homogeneous local section to the function it is. -/
-theorem ringSheafHom_ungradedIncl (n : ℤ) (U : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafHom_ungradedIncl (n : ℤ) (U : S.Opens)
     (x : (X.grading.piece n).val.obj (op U)) :
     (X.ringSheafHom.hom.app (op U)).hom (X.grading.ungradedIncl n x) =
       (X.ι n).val.app (op U) x :=
-  (totalSheafLift_ungradedIncl X.grading _ _ n U x).trans
+  (Stacks.AlgebraicGeometry.AbstractCone.totalSheafLift_ungradedIncl X.grading _ _ n U x).trans
     (X.grading.toPresheafGradedAlgebra.totalPresheafDesc_app_incl _ _ _ _ (op U) n x)
 
 /-- The inverse identification carries a function of the form `ι_n x` back to the homogeneous
 local section it comes from. -/
-theorem ringSheafIso_inv_app_ι (n : ℤ) (U : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafIso_inv_app_ι (n : ℤ) (U : S.Opens)
     (x : (X.grading.piece n).val.obj (op U)) :
     (X.ringSheafIso.inv.hom.app (op U)).hom ((X.ι n).val.app (op U) x) =
       X.grading.ungradedIncl n x :=
@@ -430,7 +430,7 @@ theorem ringSheafIso_inv_app_ι (n : ℤ) (U : S.Opens)
       X.ringSheafIso.hom_inv_id)
 
 /-- The degree-zero identification carries a multiple of the algebra unit to that scalar. -/
-theorem degreeZero_smul_one (U : S.Opens) (r : S.ringCatSheaf.obj.obj (op U)) :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.degreeZero_smul_one (U : S.Opens) (r : S.ringCatSheaf.obj.obj (op U)) :
     (X.degreeZero.hom.val.app (op U) (r • X.grading.one.eval (op U)) :
         S.presheaf.obj (op U)) = r := by
   refine Eq.trans ((X.degreeZero.hom.val.app (op U)).hom.map_smul r _) ?_
@@ -440,7 +440,7 @@ theorem degreeZero_smul_one (U : S.Opens) (r : S.ringCatSheaf.obj.obj (op U)) :
 /-- **The ungraded realization of the grading of a cone is a morphism over the structure
 sheaf**: its structure map `r ↦ r • 1` is carried to the pullback of functions along `π`, which
 is the structure map of `π_* 𝒪_C`. -/
-theorem totalPresheafHom_structureMap (U : S.Opens) (r : S.ringCatSheaf.obj.obj (op U)) :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.totalPresheafHom_structureMap (U : S.Opens) (r : S.ringCatSheaf.obj.obj (op U)) :
     (X.totalPresheafHom.app (op U)).hom
         (X.grading.toPresheafGradedAlgebra.structureMap (op U) r) =
       X.π.c.app (op U) r :=
@@ -453,7 +453,7 @@ theorem totalPresheafHom_structureMap (U : S.Opens) (r : S.ringCatSheaf.obj.obj 
 
 /-- **The ungraded realization of the grading of a cone is a morphism over the structure
 sheaf**, as an identity of morphisms of presheaves of rings. -/
-theorem structureHom_comp_totalPresheafHom :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.structureHom_comp_totalPresheafHom :
     X.grading.toPresheafGradedAlgebra.structureHom ≫ X.totalPresheafHom =
       (AlgebraSheaf.structureMap (pushforwardAlgebra X.π)).hom :=
   NatTrans.ext (funext fun U => RingCat.hom_ext (RingHom.ext fun r => by
@@ -462,10 +462,10 @@ theorem structureHom_comp_totalPresheafHom :
 
 /-- **The identification of `π_* 𝒪_C` with the ungraded realization of the grading is a morphism
 over the structure sheaf.** -/
-theorem ungradedStructureMap_comp_ringSheafHom :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_ringSheafHom :
     X.grading.ungradedStructureMap ≫ X.ringSheafHom =
       AlgebraSheaf.structureMap (pushforwardAlgebra X.π) :=
-  ungradedStructureMap_comp_totalSheafLift X.grading _ _ _ X.structureHom_comp_totalPresheafHom
+  Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_totalSheafLift X.grading _ _ _ X.structureHom_comp_totalPresheafHom
 
 end AbstractCone
 
@@ -473,46 +473,46 @@ end AbstractCone
 
 namespace AbstractCone
 
-variable {S : Scheme.{u}} (V W : AbstractCone S)
-  (ψ : SheafOfModules.GradedAlgebra.UnitalHom V.grading W.grading)
+variable {S : Scheme.{u}} (V W : Stacks.AlgebraicGeometry.AbstractCone S)
+  (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom V.grading W.grading)
 
 /-- **A unital homomorphism of the gradings of two cones induces a morphism of the sheaves of
 rings they are the direct images of**, in the same direction. The direct image of a cone is the
 ungraded realization of its grading, and the ungraded realization is functorial. -/
-def gradedPullbackRingHom : V.ringSheaf ⟶ W.ringSheaf :=
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom : V.ringSheaf ⟶ W.ringSheaf :=
   V.ringSheafIso.inv ≫ V.grading.toPresheafGradedAlgebra.totalSheafLift _ W.ringSheaf
     (Stacks.GradedAlgebra.totalRingMap ψ.toPresheafUnitalHom ≫ W.totalPresheafHom)
 
 /-- **The induced morphism of direct images realizes the given homomorphism on every homogeneous
 piece.** -/
-theorem gradedPullbackRingHom_ι (n : ℤ) (U : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom_ι (n : ℤ) (U : S.Opens)
     (x : (V.grading.piece n).val.obj (op U)) :
-    ((gradedPullbackRingHom V W ψ).hom.app (op U)).hom ((V.ι n).val.app (op U) x) =
+    ((Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ).hom.app (op U)).hom ((V.ι n).val.app (op U) x) =
       (W.ι n).val.app (op U) ((ψ.app n).val.app (op U) x) := by
   refine Eq.trans (congrArg
     (fun a => ((V.grading.toPresheafGradedAlgebra.totalSheafLift _ W.ringSheaf
         (Stacks.GradedAlgebra.totalRingMap ψ.toPresheafUnitalHom ≫
           W.totalPresheafHom)).hom.app (op U)).hom a)
     (V.ringSheafIso_inv_app_ι n U x)) ?_
-  refine Eq.trans (totalSheafLift_ungradedIncl V.grading _ _ n U x) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.AbstractCone.totalSheafLift_ungradedIncl V.grading _ _ n U x) ?_
   refine Eq.trans (congrArg (fun a => (W.totalPresheafHom.app (op U)).hom a)
     (Stacks.GradedAlgebra.totalRingMap_app_incl ψ.toPresheafUnitalHom (op U) n x)) ?_
   exact W.grading.toPresheafGradedAlgebra.totalPresheafDesc_app_incl _ _ _ _ (op U) n _
 
 /-- The induced morphism of direct images, by definition. -/
-theorem gradedPullbackRingHom_eq :
-    gradedPullbackRingHom V W ψ =
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom_eq :
+    Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ =
       V.ringSheafIso.inv ≫ V.grading.toPresheafGradedAlgebra.totalSheafLift _ W.ringSheaf
         (Stacks.GradedAlgebra.totalRingMap ψ.toPresheafUnitalHom ≫ W.totalPresheafHom) :=
   rfl
 
 /-- The lift of the induced morphism is a morphism over the structure sheaf. -/
-theorem ungradedStructureMap_comp_lift :
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_lift :
     V.grading.ungradedStructureMap ≫ V.grading.toPresheafGradedAlgebra.totalSheafLift _
         W.ringSheaf (Stacks.GradedAlgebra.totalRingMap ψ.toPresheafUnitalHom ≫
           W.totalPresheafHom) =
       AlgebraSheaf.structureMap (pushforwardAlgebra W.π) := by
-  refine ungradedStructureMap_comp_totalSheafLift V.grading _ _ _ ?_
+  refine Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_totalSheafLift V.grading _ _ _ ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun k => k ≫ W.totalPresheafHom)
     (Stacks.GradedAlgebra.structureHom_comp_totalRingMap ψ.toPresheafUnitalHom)) ?_
@@ -520,8 +520,8 @@ theorem ungradedStructureMap_comp_lift :
 
 /-- Cancelling the identification of `π_* 𝒪_C` with the ungraded realization on the left of the
 induced morphism leaves the lift it was built from. -/
-theorem ringSheafHom_comp_gradedPullbackRingHom :
-    V.ringSheafHom ≫ gradedPullbackRingHom V W ψ =
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.ringSheafHom_comp_gradedPullbackRingHom :
+    V.ringSheafHom ≫ Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ =
       V.grading.toPresheafGradedAlgebra.totalSheafLift _ W.ringSheaf
         (Stacks.GradedAlgebra.totalRingMap ψ.toPresheafUnitalHom ≫ W.totalPresheafHom) :=
   (Category.assoc _ _ _).symm.trans
@@ -533,38 +533,38 @@ theorem ringSheafHom_comp_gradedPullbackRingHom :
 
 /-- **The induced morphism of direct images is a morphism over the structure sheaf**, so it is a
 morphism of sheaves of `𝒪_S`-algebras. -/
-theorem structureMap_comp_gradedPullbackRingHom :
-    AlgebraSheaf.structureMap (pushforwardAlgebra V.π) ≫ gradedPullbackRingHom V W ψ =
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.structureMap_comp_gradedPullbackRingHom :
+    AlgebraSheaf.structureMap (pushforwardAlgebra V.π) ≫ Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ =
       AlgebraSheaf.structureMap (pushforwardAlgebra W.π) :=
-  (congrArg (fun k : S.ringCatSheaf ⟶ V.ringSheaf => k ≫ gradedPullbackRingHom V W ψ)
+  (congrArg (fun k : S.ringCatSheaf ⟶ V.ringSheaf => k ≫ Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ)
       V.ungradedStructureMap_comp_ringSheafHom.symm).trans
     ((Category.assoc _ _ _).trans
       ((congrArg
           (fun k : V.grading.ungradedSheaf ⟶ W.ringSheaf =>
             V.grading.ungradedStructureMap ≫ k)
-          (ringSheafHom_comp_gradedPullbackRingHom V W ψ)).trans
-        (ungradedStructureMap_comp_lift V W ψ)))
+          (Stacks.AlgebraicGeometry.AbstractCone.ringSheafHom_comp_gradedPullbackRingHom V W ψ)).trans
+        (Stacks.AlgebraicGeometry.AbstractCone.ungradedStructureMap_comp_lift V W ψ)))
 
 /-- Alias of `AlgebraicGeometry.AbstractCone.Hom.c_app_eq_appLE`. -/
-alias cApp_eq_appLE := AlgebraicGeometry.AbstractCone.Hom.c_app_eq_appLE
+alias _root_.Stacks.AlgebraicGeometry.AbstractCone.cApp_eq_appLE := Stacks.AlgebraicGeometry.AbstractCone.Hom.c_app_eq_appLE
 
 /-- **The morphism of sheaves of `𝒪_S`-algebras `π_* 𝒪_{C_V} ⟶ π_* 𝒪_{C_W}` induced by a unital
 homomorphism of the gradings of two cones.** -/
-def gradedPullbackAlgebraMap : pushforwardAlgebra V.π ⟶ pushforwardAlgebra W.π :=
-  AlgebraSheaf.homOfRingSheafHom _ _ (gradedPullbackRingHom V W ψ)
-    (structureMap_comp_gradedPullbackRingHom V W ψ)
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackAlgebraMap : pushforwardAlgebra V.π ⟶ pushforwardAlgebra W.π :=
+  AlgebraSheaf.homOfRingSheafHom _ _ (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom V W ψ)
+    (Stacks.AlgebraicGeometry.AbstractCone.structureMap_comp_gradedPullbackRingHom V W ψ)
 
 /-- **The morphism of total spaces over `S` induced by a unital homomorphism of the gradings of
 two cones**, by the universal property of the relative spectrum: the projection of a cone is
 affine. -/
 @[ega "II 8.5.1" "special case"]
-def gradedPullbackOverHom : Over.mk W.π ⟶ Over.mk V.π :=
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom : Over.mk W.π ⟶ Over.mk V.π :=
   haveI : IsAffineHom (Over.mk V.π).hom := V.isAffine
-  (overHomEquivAlgebraHom (Over.mk W.π) (Over.mk V.π)).symm (gradedPullbackAlgebraMap V W ψ)
+  (overHomEquivAlgebraHom (Over.mk W.π) (Over.mk V.π)).symm (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackAlgebraMap V W ψ)
 
 /-- The induced morphism of total spaces induces back the morphism of algebras it came from. -/
-theorem pushforwardAlgebraMap_gradedPullbackOverHom :
-    pushforwardAlgebraMap (gradedPullbackOverHom V W ψ) = gradedPullbackAlgebraMap V W ψ :=
+theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.pushforwardAlgebraMap_gradedPullbackOverHom :
+    pushforwardAlgebraMap (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom V W ψ) = Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackAlgebraMap V W ψ :=
   have : IsAffineHom (Over.mk V.π).hom := V.isAffine
   (overHomEquivAlgebraHom_apply _).symm.trans
     ((overHomEquivAlgebraHom (Over.mk W.π) (Over.mk V.π)).apply_symm_apply _)
@@ -574,31 +574,31 @@ cones.** The homomorphism induces a morphism of the direct images as sheaves of 
 the universal property of the relative spectrum turns that into a morphism of the total spaces
 over `S`, and on every homogeneous piece the resulting pullback of functions is the given
 homomorphism. -/
-def homOfGradedUnitalHom : Hom W V where
-  f := (gradedPullbackOverHom V W ψ).left
-  comm := Over.w (gradedPullbackOverHom V W ψ)
-  pullback := AlgebraSheaf.underlyingModuleMap (gradedPullbackAlgebraMap V W ψ)
+def _root_.Stacks.AlgebraicGeometry.AbstractCone.homOfGradedUnitalHom : Stacks.AlgebraicGeometry.AbstractCone.Hom W V where
+  f := (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom V W ψ).left
+  comm := Over.w (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom V W ψ)
+  pullback := AlgebraSheaf.underlyingModuleMap (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackAlgebraMap V W ψ)
   pullback_app U a := by
     refine Eq.trans (congrArg (fun Φ : pushforwardAlgebra V.π ⟶ pushforwardAlgebra W.π =>
         ((AlgebraSheaf.ringSheafMap Φ).hom.app (op U)).hom a)
-      (pushforwardAlgebraMap_gradedPullbackOverHom V W ψ).symm) ?_
+      (Stacks.AlgebraicGeometry.AbstractCone.pushforwardAlgebraMap_gradedPullbackOverHom V W ψ).symm) ?_
     refine Eq.trans (congrArg
       (fun φ : (pushforwardAlgebra V.π).right.obj.obj (op U) ⟶
           (pushforwardAlgebra W.π).right.obj.obj (op U) => φ.hom a)
-      (pushforwardAlgebraMap_app (gradedPullbackOverHom V W ψ) U
+      (pushforwardAlgebraMap_app (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom V W ψ) U
         (preimage_le_preimage_preimage _ _))) ?_
-    exact (cApp_eq_appLE (Over.w (gradedPullbackOverHom V W ψ)) U _ a).symm
+    exact (Stacks.AlgebraicGeometry.AbstractCone.cApp_eq_appLE (Over.w (Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackOverHom V W ψ)) U _ a).symm
   graded := ψ.toHom
   ι_naturality n := by
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun T => ?_)
     induction T with
     | op U =>
-      exact ModuleCat.hom_ext (LinearMap.ext fun x => gradedPullbackRingHom_ι V W ψ n U x)
+      exact ModuleCat.hom_ext (LinearMap.ext fun x => Stacks.AlgebraicGeometry.AbstractCone.gradedPullbackRingHom_ι V W ψ n U x)
 
 /-- The graded part of the morphism of cones
 `AlgebraicGeometry.AbstractCone.homOfGradedUnitalHom V W ψ` is `ψ`. -/
-@[simp] theorem graded_homOfGradedUnitalHom :
-    (homOfGradedUnitalHom V W ψ).graded = ψ.toHom := rfl
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.AbstractCone.graded_homOfGradedUnitalHom :
+    (Stacks.AlgebraicGeometry.AbstractCone.homOfGradedUnitalHom V W ψ).graded = ψ.toHom := rfl
 
 end AbstractCone
 
@@ -613,21 +613,21 @@ anti-equivalence of Tag 062N. A morphism `ℰ_1 ⟶ ℱ_1` of the degree-one pie
 universal property of the symmetric algebra, to a unital homomorphism of the direct-image
 algebras, which is the graded part of a morphism of the total spaces in the opposite
 direction. -/
-instance full_degreeOneModules (S : Scheme.{u}) : (degreeOneModules S).Full where
+instance _root_.Stacks.AlgebraicGeometry.VectorBundle.full_degreeOneModules (S : Scheme.{u}) : (Stacks.AlgebraicGeometry.VectorBundle.degreeOneModules S).Full where
   map_surjective {V W} g :=
-    have hκ : SheafOfModules.GradedAlgebra.PairwiseCommutes
+    have hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes
         (A := W.unop.grading) g :=
       fun U s t => W.unop.pairwiseCommutes U (g.val.app U s) (g.val.app U t)
-    ⟨Quiver.Hom.op (AbstractCone.homOfGradedUnitalHom V.unop.toAbstractCone
+    ⟨Quiver.Hom.op (Stacks.AlgebraicGeometry.AbstractCone.homOfGradedUnitalHom V.unop.toAbstractCone
         W.unop.toAbstractCone
         (V.unop.isSymmetricAlgebra.isUniversal.desc W.unop.grading g hκ)),
       (Category.id_comp _).symm.trans
         (V.unop.isSymmetricAlgebra.isUniversal.desc_extends W.unop.grading g hκ)⟩
 
 /-- **The functor `V ↦ ℰ_1` into the quasi-coherent modules is full.** -/
-instance full_degreeOneFunctor (S : Scheme.{u}) : (degreeOneFunctor S).Full where
+instance _root_.Stacks.AlgebraicGeometry.VectorBundle.full_degreeOneFunctor (S : Scheme.{u}) : (Stacks.AlgebraicGeometry.VectorBundle.degreeOneFunctor S).Full where
   map_surjective {V W} g :=
-    have h := (full_degreeOneModules S).map_surjective
+    have h := (Stacks.AlgebraicGeometry.VectorBundle.full_degreeOneModules S).map_surjective
       (X := V) (Y := W) ((SheafOfModules.isQuasicoherent S.ringCatSheaf).ι.map g)
     ⟨h.choose, ObjectProperty.hom_ext _ h.choose_spec⟩
 

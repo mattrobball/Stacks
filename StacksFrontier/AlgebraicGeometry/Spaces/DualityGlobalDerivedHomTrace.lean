@@ -36,6 +36,7 @@ particular out of the shifts of `𝒪_Y`, and these compute the cohomology of `R
 * [Stacks Project, Tag 0E59](https://stacks.math.columbia.edu/tag/0E59)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -50,17 +51,18 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Cohomology.SiteModules CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Cohomology.SiteModules _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Global sections of a morphism of complexes of `𝒪_Y`-modules is a quasi-isomorphism as soon as
 postcomposition with each of its shifts is bijective on morphisms out of `𝒪_Y[0]` in the homotopy
@@ -95,7 +97,7 @@ theorem quasiIso_moduleGlobalSectionsSmallEtale_map (Y : AlgebraicSpaces B S hS)
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (ComplexShape.up ℤ))
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{u + 1} (ComplexShape.up ℤ) n)) s).1
-    (isIso_homologyMap_coyonedaComplexMap _ s n)
+    (Stacks.CochainComplex.HomComplex.isIso_homologyMap_coyonedaComplexMap _ s n)
 
 /-- Every object of `D(𝒪_Y)` is the image in the derived category of a K-injective complex. -/
 private theorem exists_isKInjective_qh_iso (Y : AlgebraicSpaces B S hS)
@@ -126,7 +128,7 @@ theorem isIso_derivedModuleGlobalSectionsSmallEtale_map (Y : AlgebraicSpaces B S
   let F := q ⋙ DerivedCategory.Qh
   have hF : ∀ M : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property), QcohDerived B S hS Y M →
       Function.Bijective fun g : M ⟶ F.obj I => g ≫ F.map s :=
-    InternalHomTrace.bijective_comp_of_arrow_iso h eI.symm eJ.symm
+    CategoryTheory.InternalHomTrace.bijective_comp_of_arrow_iso h eI.symm eJ.symm
       (by simp [F, ht])
   -- the structure sheaf in degree zero, in the homotopy category
   let P := q.obj ((CochainComplex.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
@@ -137,9 +139,9 @@ theorem isIso_derivedModuleGlobalSectionsSmallEtale_map (Y : AlgebraicSpaces B S
         (((DerivedCategory.quotientCompQhIso _).app _).symm : _ ≅ DerivedCategory.Qh.obj P))
       (derivedCategoryB_singleFunctor_obj B S hS Y.obj Y.property _ inferInstance)
   have hqi := quasiIso_moduleGlobalSectionsSmallEtale_map Y s fun n => by
-    have h₁ := InternalHomTrace.bijective_comp_shift (F.map s)
+    have h₁ := CategoryTheory.InternalHomTrace.bijective_comp_shift (F.map s)
       (fun n M hM => (QcohDerived B S hS Y).le_shift n M hM) hF n _ hP
-    have h₂ := InternalHomTrace.bijective_comp_of_arrow_iso
+    have h₂ := CategoryTheory.InternalHomTrace.bijective_comp_of_arrow_iso
       (P := fun M => M = DerivedCategory.Qh.obj P)
       (fun M hM => hM ▸ h₁) ((F.commShiftIso n).app I).symm ((F.commShiftIso n).app J).symm
       ((F.commShiftIso n).inv.naturality s) _ rfl
@@ -181,7 +183,7 @@ theorem isIso_derivedModuleGlobalSectionsSmallEtale_map (Y : AlgebraicSpaces B S
   rw [hφ, Functor.map_comp, Functor.map_comp]
   infer_instance
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -218,7 +220,7 @@ theorem isIso_globalDerivedHomTrace (L : QuasicoherentDerivedCategory.{u, u} B S
             ((smallEtaleDerivedModulePullback B S hS f).obj M)).obj L.obj,
           qcohDerived_smallEtaleDerivedTensor X _ _
             (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ f M hM) L.property⟩
-      refine InternalHomTrace.bijective_comp_pushforwardTrace _ _ _ _ _ _ _ _ L.obj _ M
+      refine CategoryTheory.InternalHomTrace.bijective_comp_pushforwardTrace _ _ _ _ _ _ _ _ L.obj _ M
         (isIso_smallEtaleProjectionFormulaMapSnd B S hS f hfqc hfqs M hM L.obj L.property) ?_
       have key : (fun v : E.obj ⟶
           ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj =>
@@ -239,3 +241,4 @@ theorem isIso_globalDerivedHomTrace (L : QuasicoherentDerivedCategory.{u, u} B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

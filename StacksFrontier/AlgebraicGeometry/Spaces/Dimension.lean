@@ -58,25 +58,27 @@ the empty infimum. Carrying it in the definition is what lets a client write
 * [Stacks Project, Tag 04N6](https://stacks.math.columbia.edu/tag/04N6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04N5.** The dimension of an algebraic space at one of its points: the infimum of
 the local dimensions of the étale scheme charts at a point above it. By
 `AlgebraicGeometry.Space.dimensionAtPoint_eq_of_etale_chart` every one of those local
 dimensions equals this infimum. -/
 @[stacks 04N5 "dimension at a point"]
-noncomputable def dimensionAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def dimensionAtPoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hF : IsAlgebraicSpace B S hS F)
     (x : points B S hS F) : WithBot ℕ∞ :=
   sInf {d : WithBot ℕ∞ | ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a ∧
     ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
       pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -85,12 +87,12 @@ noncomputable def dimensionAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 
 /-- **Stacks 04N5.** Every point of an algebraic space has an étale scheme chart above it. -/
 @[stacks 04N5 "existence of a chart at the point"]
-theorem exists_etale_chart_at_point (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_etale_chart_at_point (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x := by
@@ -103,12 +105,12 @@ theorem exists_etale_chart_at_point (B : BigFppfSite.{u}) (S : Scheme.{u})
 dimension of every étale scheme chart at a point above it; this is the property the source
 uses to define the dimension at a point. -/
 @[stacks 04N5 "independence of the étale chart"]
-theorem dimensionAtPoint_eq_of_etale_chart (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimensionAtPoint_eq_of_etale_chart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ F)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x) :
@@ -120,11 +122,11 @@ theorem dimensionAtPoint_eq_of_etale_chart (B : BigFppfSite.{u}) (S : Scheme.{u}
   let P : GermOfScheme.{u} → Prop := fun Z ↦ topologicalKrullDimAt Z.scheme Z.point = d
   have hP : GermOfScheme.IsEtaleLocal P := by
     rintro X Y f ⟨r, -, her⟩
-    have : Etale r.hom := her
+    have : AlgebraicGeometry.Etale r.hom := her
     let xU : r.source.toScheme := ⟨X.point, r.mem_source⟩
-    have hUX := topologicalKrullDimAt_eq_of_etale (Scheme.Opens.ι r.source) xU
+    have hUX := topologicalKrullDimAt_eq_of_etale (AlgebraicGeometry.Scheme.Opens.ι r.source) xU
     have hUS := topologicalKrullDimAt_eq_of_etale r.hom xU
-    rw [show (Scheme.Opens.ι r.source) xU = X.point by simp [xU, Scheme.Opens.ι_apply]] at hUX
+    rw [show (AlgebraicGeometry.Scheme.Opens.ι r.source) xU = X.point by simp [xU, AlgebraicGeometry.Scheme.Opens.ι_apply]] at hUX
     rw [r.map_point] at hUS
     change (topologicalKrullDimAt Y.scheme Y.point = d) ↔
       (topologicalKrullDimAt X.scheme X.point = d)
@@ -139,10 +141,11 @@ theorem dimensionAtPoint_eq_of_etale_chart (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- **Stacks 04N6.** The dimension of an algebraic space: the supremum of its dimensions at
 its points. -/
 @[stacks 04N6]
-noncomputable abbrev dimension (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable abbrev dimension (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) : WithBot ℕ∞ :=
   ⨆ x : points B S hS F, dimensionAtPoint B S hS F hF x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

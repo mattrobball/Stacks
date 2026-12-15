@@ -46,7 +46,7 @@ universe u v w t
 attribute [local instance] ProjectiveSpectrum.isPrime
 
 /-- The grading action used for a naturally graded ring acting on an integer-graded module. -/
-local instance : VAdd ℕ ℤ where
+local instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.instVAddNatInt_stacksFrontier_2 : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
@@ -58,17 +58,17 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 omit [DirectSum.Decomposition 𝒨] in
 /-- The action of the degree-zero localization `A₍f₎` on the sections of `M̃` over the standard
 open `D₊(f)` is the action of the section of the structure sheaf that `A₍f₎` names. -/
-theorem standardOpenModule_smul (f : S) (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : moduleSections 𝒜 𝒨 (ProjectiveSpectrum.basicOpen 𝒜 f)) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.standardOpenModule_smul (f : S) (r : HomogeneousLocalization.Away 𝒜 f)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 𝒨 (ProjectiveSpectrum.basicOpen 𝒜 f)) :
     r • s = (ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s :=
   rfl
 
 /-- The action of `A₍f₎` on the degree-zero localization `M₍f₎` is multiplication of the
 underlying element of `M_f` by the underlying fraction. -/
-theorem coe_smul_gradedModuleDegreeZeroLocalization (f : S)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.coe_smul_gradedModuleDegreeZeroLocalization (f : S)
     (r : HomogeneousLocalization.Away 𝒜 f)
-    (z : GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) :
-    ((r • z : GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) : LocalizedModule.Away f M) =
+    (z : Stacks.GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) :
+    ((r • z : Stacks.GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) : LocalizedModule.Away f M) =
       HomogeneousLocalization.val r • (z : LocalizedModule.Away f M) :=
   rfl
 
@@ -77,42 +77,42 @@ theorem coe_smul_gradedModuleDegreeZeroLocalization (f : S)
 multiplication by the fraction inside `M_f`. -/
 @[stacks 01M6 "part (3), the scalar action in the standard-open identification, written out on \
 the underlying elements of the localization"]
-theorem coe_associatedModuleSheafStandardOpenEquiv_smul {f : S} {d : ℕ} (hf : f ∈ 𝒜 d)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.coe_associatedModuleSheafStandardOpenEquiv_smul {f : S} {d : ℕ} (hf : f ∈ 𝒜 d)
     (hd : 0 < d) (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : (associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    ((associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
           ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s) :
         LocalizedModule.Away f M)) =
       HomogeneousLocalization.val r •
-        ((associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s : LocalizedModule.Away f M)) :=
-  congrArg Subtype.val (map_smul (associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd) r s)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s : LocalizedModule.Away f M)) :=
+  congrArg Subtype.val (map_smul (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd) r s)
 
 /-- The standard-open identification is a two-sided inverse of the comparison
 `M₍f₎ → Γ(D₊(f), M̃)`: applying the comparison to it returns the section. -/
-theorem degreeZeroToSection_associatedModuleSheafStandardOpenEquiv {f : S} {d : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv {f : S} {d : ℕ}
     (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    degreeZeroToSection 𝒜 𝒨 f (associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s) = s :=
-  (LinearEquiv.ofBijective (degreeZeroToSection 𝒜 𝒨 f)
-    ⟨degreeZeroToSection_injective 𝒜 𝒨 hf hd,
-      degreeZeroToSection_surjective 𝒜 𝒨 hf hd⟩).apply_symm_apply s
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 𝒨 f (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s) = s :=
+  (LinearEquiv.ofBijective (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 𝒨 f)
+    ⟨Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒜 𝒨 hf hd,
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_surjective 𝒜 𝒨 hf hd⟩).apply_symm_apply s
 
 /-- The standard-open identification depends only on the standard open, not on the degree in
 which the element defining it is homogeneous. -/
-theorem associatedModuleSheafStandardOpenEquiv_degree_indep {f : S} {d d' : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_degree_indep {f : S} {d d' : ℕ}
     (hf : f ∈ 𝒜 d) (hd : 0 < d) (hf' : f ∈ 𝒜 d') (hd' : 0 < d')
-    (s : (associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s =
-      associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf' hd' s :=
-  degreeZeroToSection_injective 𝒜 𝒨 hf hd
-    ((degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s).trans
-      (degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf' hd' s).symm)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf' hd' s :=
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒜 𝒨 hf hd
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s).trans
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf' hd' s).symm)
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 namespace Stacks.ProjectiveCohomology
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u w
 
@@ -129,14 +129,14 @@ element of the section. -/
 a twist, written out on the underlying elements of the localization"]
 theorem coe_sectionsTwistEquivAwayGrading_smul (hf : f ∈ 𝒜 k) (hk : 0 < k) (m : ℤ)
     (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     ((sectionsTwistEquivAwayGrading 𝒜 hf hk m
         ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s) :
       LocalizedModule.Away f A)) =
       HomogeneousLocalization.val r •
         ((sectionsTwistEquivAwayGrading 𝒜 hf hk m s : LocalizedModule.Away f A)) := by
   rw [coe_sectionsTwistEquivAwayGrading, coe_sectionsTwistEquivAwayGrading]
-  exact coe_associatedModuleSheafStandardOpenEquiv_smul 𝒜 _ hf hk r s
+  exact AlgebraicGeometry.ProjectiveSpectrum.Proj.coe_associatedModuleSheafStandardOpenEquiv_smul 𝒜 _ hf hk r s
 
 end Stacks.ProjectiveCohomology
 

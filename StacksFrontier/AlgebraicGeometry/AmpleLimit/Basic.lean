@@ -116,9 +116,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **The nonvanishing locus of a global section of an invertible module on a quasi-compact
 scheme is quasi-compact.** Finitely many affine opens cover the scheme, and the nonvanishing
 locus meets each of them in an affine open by [Stacks Project, Tag 01PV]. -/
-theorem isCompact_nonvanishingOpen {X : Scheme.{u}} [CompactSpace X] (L : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isCompact_nonvanishingOpen {X : Scheme.{u}} [CompactSpace X] (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property L] (s : L.sections) :
+      (Stacks.structureSheafRing X.toRingedSpace).property L] (s : L.sections) :
     IsCompact ((nonvanishingOpen (X := X.toRingedSpace) L s : X.Opens) : Set X) := by
   classical
   have hx : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U := fun x => by
@@ -134,42 +134,42 @@ theorem isCompact_nonvanishingOpen {X : Scheme.{u}} [CompactSpace X] (L : X.Modu
     rw [ht, Set.top_eq_univ, Set.univ_inter]
   rw [hcov]
   exact t.finite_toSet.isCompact_biUnion fun x _ =>
-    (isAffineOpen_inf_nonvanishingOpen L s _ (hU x)).isCompact
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen L s _ (hU x)).isCompact
 
 section Pullback
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
-  [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property L]
-  [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback f).obj L)]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+    (Stacks.structureSheafRing Y.toRingedSpace).property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    (Stacks.structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback f).obj L)]
 
 /-- The pullback of a global section of the `n`th tensor power of an invertible module, read as a
 global section of the `n`th tensor power of the pullback through
 `AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso`. -/
-def pullbackPowerSection (n : ℕ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackPowerSection (n : ℕ)
     (s : (tensorPower Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
-    (tensorPower X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property
+      (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
+    (tensorPower X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property
       ((Scheme.Modules.pullback f).obj L) (n : ℤ)).sections :=
-  SheafOfModules.sectionsMap (pullbackTensorPowerIso f L n).hom
+  SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso f L n).hom
     (Stacks.SheafOfModules.modulePullbackSection f.toLRSHom _ s)
 
 /-- The nonvanishing locus of the pulled-back section is the preimage of the nonvanishing locus:
 [Stacks Project, Tag 0H78] followed by the invariance of a nonvanishing locus under an
 isomorphism of modules. -/
-theorem nonvanishingOpen_pullbackPowerSection (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackPowerSection (n : ℕ)
     (s : (tensorPower Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
+      (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
     nonvanishingOpen (X := X.toRingedSpace)
-        (tensorPower X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property
+        (tensorPower X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property
           ((Scheme.Modules.pullback f).obj L) (n : ℤ))
-        (pullbackPowerSection f L n s) =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackPowerSection f L n s) =
       f ⁻¹ᵁ nonvanishingOpen (X := Y.toRingedSpace)
         (tensorPower Y.toRingedSpace.presheaf
-          (structureSheafRing Y.toRingedSpace).property L (n : ℤ)) s :=
+          (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)) s :=
   (TopologicalSpace.Opens.ext (Stacks.SheafOfModules.nonvanishingLocus_sectionsMap
-      X.toRingedSpace (pullbackTensorPowerIso f L n) _)).trans
+      X.toRingedSpace (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso f L n) _)).trans
     (Stacks.SheafOfModules.preimage_nonvanishingOpen f _ s).symm
 
 end Pullback
@@ -177,7 +177,7 @@ end Pullback
 /-- The pullback of a module along a composite, compared with the iterated pullback: the
 object-level form of `AlgebraicGeometry.Scheme.Modules.pullbackComp`, with the composite supplied
 as an equation so that a diagram's `CategoryTheory.Functor.map_comp` can be fed to it directly. -/
-def pullbackCompObjIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackCompObjIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z)
     (hh : h = f ≫ g) (M : Z.Modules) :
     (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M) ≅
       (Scheme.Modules.pullback h).obj M :=
@@ -208,9 +208,9 @@ statements of this file cannot be written without it — the invertible module w
 asserted is a pullback along a *bound* morphism — so a consumer writes
 `open scoped Stacks.AlgebraicGeometry.AmpleLimit`. -/
 theorem algebraicGeometryIsInvertible_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
-    [h : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+    [h : SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property M] :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property
       ((Scheme.Modules.pullback f).obj M) :=
   @Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback X.toRingedSpace
@@ -224,7 +224,7 @@ section Transport
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (hh : h = f ≫ g)
   (M : Z.Modules)
-  [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
+  [SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
     (structureSheafRing Z.toRingedSpace).property M]
 
 /-- A global section of the `n`th tensor power of `g^*M` on `Y`, moved along `f : X ⟶ Y` to a
@@ -258,7 +258,7 @@ variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
 section Hypotheses
 
 variable (j : I) (M : (D.obj j).Modules)
-  [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
+  [SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
     (structureSheafRing (D.obj j).toRingedSpace).property M]
 
 /-- **[Stacks Project, Tag 01Z0] for the tensor powers of an invertible module**, in its
@@ -330,7 +330,7 @@ The `@[stacks 09MT]` attribute is **withheld**: the tag asserts its conclusion u
 and the hypothesis `hdesc` stands in for Tag 01Z0, which this development does not have for a
 module other than the structure sheaf. -/
 theorem exists_isAmple_pullback_map_of_isLimit (hc : IsLimit c) (j : I) (M : (D.obj j).Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
+    [SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
       (structureSheafRing (D.obj j).toRingedSpace).property M]
     (hdesc : NonvanishingLocusDescent D c j M)
     (hample : Scheme.Modules.IsAmple c.pt ((Scheme.Modules.pullback (c.π.app j)).obj M)) :
@@ -366,7 +366,7 @@ theorem exists_isAmple_pullback_map_of_isLimit (hc : IsLimit c) (j : I) (M : (D.
   -- Each descended nonvanishing locus is quasi-compact with affine preimage, so Tag 01Z6 makes
   -- it affine at a later stage; a second gathering brings those stages together.
   choose j₂ p₂ haff₂ using fun x : (σ : Finset c.pt) =>
-    _root_.AlgebraicGeometry.EventualFiniteness.exists_isAffineOpen_map_preimage_of_isLimit
+    EventualFiniteness.exists_isAffineOpen_map_preimage_of_isLimit
       D c hc (nonvanishingOpen (X := (D.obj k).toRingedSpace) _ (t₁ x))
       (Scheme.Modules.isCompact_nonvanishingOpen _ _) (by rw [hpre₁ x]; exact haff x.val)
   obtain ⟨m, fm, fm₀, hcomp₂⟩ := exists_hom_comp_eq j₂ k p₂
@@ -430,7 +430,7 @@ The `@[stacks 09MT]` attribute is **withheld** for the same reason as for
 `AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone`). -/
 theorem exists_isAmple_pullback_map_of_sectionsDescent (hc : IsLimit c) (j : I)
     (M : (D.obj j).Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
+    [SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
       (structureSheafRing (D.obj j).toRingedSpace).property M]
     (hdesc : SectionsDescent D c j M)
     (hample : Scheme.Modules.IsAmple c.pt ((Scheme.Modules.pullback (c.π.app j)).obj M)) :

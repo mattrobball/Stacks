@@ -71,19 +71,21 @@ that site with the affine ind-étale site is not available, as set out in
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- If every object of a site has a covering by objects with `P`, then the inclusion of the full
 subcategory of objects with `P` is cover dense: the sieve of arrows factoring through such an
 object contains the generating family of that covering. -/
 theorem isCoverDense_ι_of_hasEnoughObjects {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) (P : ObjectProperty C) (hP : J.HasEnoughObjects P) :
+    (J : GrothendieckTopology C) (P : ObjectProperty C) (hP : (HasEnoughObjects J P)) :
     P.ι.IsCoverDense J where
   is_cover U := by
     obtain ⟨I, Ui, f, hf, hPU⟩ := hP U
@@ -95,6 +97,7 @@ theorem isCoverDense_ι_of_hasEnoughObjects {C : Type u} [Category.{v} C]
 end CategoryTheory.GrothendieckTopology
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A commuting square `L ⋙ G ≅ F ⋙ M` with `G` an equivalence rewrites as a formula for `L`:
 `L ≅ F ⋙ M ⋙ G^{-1}`. -/
@@ -147,6 +150,7 @@ noncomputable def fullyFaithful_rightAdjoint_of_isoCompEquivalence {A B C D : Ty
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Weakly contractible objects of the affine ind-étale site are cover dense -/
 
@@ -154,27 +158,27 @@ variable (B : BigProetaleSite.{u})
 
 /-- **Stacks 0990**, in the form used below: the affine ind-étale pro-étale site of an affine
 object has enough weakly contractible objects. -/
-theorem affineIndEtaleProetale_hasEnough_weaklyContractible (S : B.Scheme) [IsAffine S.obj] :
-    (AffineIndEtaleProetale.topology B S).HasEnoughObjects
-      (AffineIndEtaleProetale.topology B S).IsWeaklyContractible := fun U => by
+theorem affineIndEtaleProetale_hasEnough_weaklyContractible (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (AffineIndEtaleProetale.topology B S)
+      (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B S))) := fun U => by
   obtain ⟨I, Ui, f, hf, hPU⟩ :=
     affineIndEtaleProetale_hasEnough_quasiCompact_weaklyContractible B S U
   exact ⟨I, Ui, f, hf, fun j => (hPU j).2⟩
 
 /-- The inclusion of the weakly contractible objects of the affine ind-étale pro-étale site of
 an affine object is cover dense. -/
-instance isCoverDense_isWeaklyContractible_affineIndEtale (S : B.Scheme) [IsAffine S.obj] :
+instance isCoverDense_isWeaklyContractible_affineIndEtale (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     (ObjectProperty.ι
-        ((AffineIndEtaleProetale.topology B S).IsWeaklyContractible :
+        ((CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B S)) :
           ObjectProperty (AffineIndEtaleProetale B S))).IsCoverDense
       (AffineIndEtaleProetale.topology B S) :=
-  GrothendieckTopology.isCoverDense_ι_of_hasEnoughObjects _ _
+  CategoryTheory.GrothendieckTopology.isCoverDense_ι_of_hasEnoughObjects _ _
     (affineIndEtaleProetale_hasEnough_weaklyContractible B S)
 
 /-! ### A left adjoint of the inverse image -/
 
 variable {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- **Stacks 09BL (2) as a corepresentability statement.** At a weakly contractible object `V` of
 the affine ind-étale site of `Z`, the functor `F ↦ (i^{-1}F)(V)` on sheaves of sets on the affine
@@ -183,7 +187,7 @@ it is the functor `F ↦ F(v(V))` by Stacks 09BL (2), and that functor is corepr
 Yoneda for sheaves. -/
 theorem isCorepresentable_affineIndEtaleSheafPullback_sections
     (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     (Functor.sheafPullbackConstruction.sheafPullback (affineIndEtaleBaseChange B i)
         (Type (u + 1)) (AffineIndEtaleProetale.topology B X)
         (AffineIndEtaleProetale.topology B Z) ⋙
@@ -198,7 +202,7 @@ theorem isCorepresentable_affineIndEtaleSheafPullback_sections
       (sheafSections (AffineIndEtaleProetale.topology B X) (Type (u + 1))).obj
         (op ((affineIndEtaleLift B i).obj V)) :=
     Functor.isoWhiskerRight e₁ _ ≪≫ e₂
-  have := Sheaf.isCorepresentable_sheafSections (AffineIndEtaleProetale.topology B X)
+  have := CategoryTheory.Sheaf.isCorepresentable_sheafSections (AffineIndEtaleProetale.topology B X)
     ((affineIndEtaleLift B i).obj V)
   exact corepresentable_of_natIso _ e.symm
 
@@ -208,8 +212,8 @@ instance isRightAdjoint_affineIndEtaleSheafPullback :
     (Functor.sheafPullbackConstruction.sheafPullback (affineIndEtaleBaseChange B i)
       (Type (u + 1)) (AffineIndEtaleProetale.topology B X)
       (AffineIndEtaleProetale.topology B Z)).IsRightAdjoint :=
-  Sheaf.isRightAdjoint_of_isCorepresentable_sections _
-    ((AffineIndEtaleProetale.topology B Z).IsWeaklyContractible :
+  CategoryTheory.Sheaf.isRightAdjoint_of_isCorepresentable_sections _
+    ((CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z)) :
       ObjectProperty (AffineIndEtaleProetale B Z))
     (isCorepresentable_affineIndEtaleSheafPullback_sections B i)
 
@@ -231,7 +235,7 @@ instance isRightAdjoint_smallProetaleMorphism_inverseImage :
       (smallProetaleBaseChange B Z X i) (Type (u + 1))
       (SmallProetale.topology B X.obj X.property)
       (SmallProetale.topology B Z.obj Z.property)).IsRightAdjoint :=
-    Functor.isRightAdjoint_of_isoCompEquivalence _ _ _ _
+    CategoryTheory.Functor.isRightAdjoint_of_isoCompEquivalence _ _ _ _
       (affineIndEtaleSheafPullbackRestrictionIsoOfCategory B i (Type (u + 1)))
   exact ((Adjunction.ofIsRightAdjoint _).ofNatIsoRight
     (Adjunction.leftAdjointUniq (smallProetaleMorphism B Z X i).adj
@@ -284,3 +288,4 @@ def smallProetaleLowerShriek_fullyFaithful :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -57,24 +57,26 @@ over `𝒞`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace TwoFibreProductOver
 
 universe v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞] {𝒳 : Type u₂} [Category.{v} 𝒳]
-  {𝒴 : Type u₃} [Category.{v} 𝒴] {𝒮 : Type u₄} [Category.{v} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v} 𝒮]
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} {G : 𝒴 ⥤ 𝒮}
 
 /-- Two morphisms lying over `𝟙 U` between objects over `U` are equal if the fibre over `U` is
 thin. -/
-private theorem eq_of_isThin_fiber {𝒵 : Type*} [Category.{v} 𝒵] {p : 𝒵 ⥤ 𝒞}
+private theorem eq_of_isThin_fiber {𝒵 : Type*} [CategoryTheory.Category.{v} 𝒵] {p : 𝒵 ⥤ 𝒞}
     (h : ∀ V : 𝒞, Quiver.IsThin (p.Fiber V)) {U : 𝒞} {x y : 𝒵} (hx : p.obj x = U)
     (hy : p.obj y = U) {f g : x ⟶ y} (hf : p.IsHomLift (𝟙 U) f) (hg : p.IsHomLift (𝟙 U) g) :
     f = g :=
-  congrArg Subtype.val ((h U (Functor.Fiber.mk hx) (Functor.Fiber.mk hy)).elim
-    (⟨f, hf⟩ : Functor.Fiber.mk hx ⟶ Functor.Fiber.mk hy) ⟨g, hg⟩)
+  congrArg Subtype.val ((h U (CategoryTheory.Functor.Fiber.mk hx) (CategoryTheory.Functor.Fiber.mk hy)).elim
+    (⟨f, hf⟩ : CategoryTheory.Functor.Fiber.mk hx ⟶ CategoryTheory.Functor.Fiber.mk hy) ⟨g, hg⟩)
 
 /-- The fibres of the 2-fibre product are thin as soon as the fibres of `𝒳` and of `𝒴` are: a
 morphism of the 2-fibre product is determined by its two components, and the components of a
@@ -87,7 +89,7 @@ lemma fiber_isThin (h𝒳 : ∀ V : 𝒞, Quiver.IsThin (p𝒳.Fiber V))
     (h𝒴 : ∀ V : 𝒞, Quiver.IsThin (p𝒴.Fiber V)) (U : 𝒞) :
     Quiver.IsThin ((structureFunctor p𝒳 p𝒴 p𝒮 F G).Fiber U) := by
   intro P Q
-  refine ⟨fun m m' ↦ Functor.Fiber.hom_ext (Hom.ext' ?_ ?_)⟩
+  refine ⟨fun m m' ↦ CategoryTheory.Functor.Fiber.hom_ext (Hom.ext' ?_ ?_)⟩
   · exact eq_of_isThin_fiber h𝒳 (P.val.hx.trans P.property) (Q.val.hx.trans Q.property)
       (isHomLift_a m.val (𝟙 U) m.property) (isHomLift_a m'.val (𝟙 U) m'.property)
   · exact eq_of_isThin_fiber h𝒴 (P.val.hy.trans P.property) (Q.val.hy.trans Q.property)
@@ -102,11 +104,11 @@ of Stacks 026F for it is Stacks 02XQ and condition (2) is
 `CategoryTheory.TwoFibreProductOver.isMorSheaf_structureFunctor`, but condition (3), effectivity of
 descent, is the part of Stacks 026G that the library does not have. So this lemma is not tagged
 0434; supplying that hypothesis is all that 0434 still needs. -/
-lemma isStackInSetoids_of_isStack {J : GrothendieckTopology 𝒞}
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+lemma isStackInSetoids_of_isStack {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (t𝒳 : ∀ V : 𝒞, Quiver.IsThin (p𝒳.Fiber V)) (t𝒴 : ∀ V : 𝒞, Quiver.IsThin (p𝒴.Fiber V))
-    (hstack : (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsStack J) :
-    (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsStackInSetoids J where
+    (hstack : (Functor.IsStack (structureFunctor p𝒳 p𝒴 p𝒮 F G) J)) :
+    (Functor.IsStackInSetoids (structureFunctor p𝒳 p𝒴 p𝒮 F G) J) where
   isStack := hstack
   fiber_isGroupoid := fiber_isGroupoid h𝒳 h𝒴
   fiber_isThin := fiber_isThin t𝒳 t𝒴
@@ -123,12 +125,12 @@ is Stacks 0041; the hypotheses on `F` and `G` are only that they are strictly ov
 functor over `𝒞` into a category fibred in groupoids automatically preserves strongly cartesian
 morphisms. -/
 @[stacks 02ZL]
-theorem isStack_isFiberedInGroupoids_structureFunctor {J : GrothendieckTopology 𝒞}
+theorem isStack_isFiberedInGroupoids_structureFunctor {J : CategoryTheory.GrothendieckTopology 𝒞}
     (h𝒳 : Functor.IsStack p𝒳 J) (h𝒴 : Functor.IsStack p𝒴 J) (h𝒮 : Functor.IsStack p𝒮 J)
-    (g𝒳 : p𝒳.IsFiberedInGroupoids) (g𝒴 : p𝒴.IsFiberedInGroupoids)
-    (g𝒮 : p𝒮.IsFiberedInGroupoids) (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) :
+    (g𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (g𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (g𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) :
     Functor.IsStack (structureFunctor p𝒳 p𝒴 p𝒮 F G) J ∧
-      (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsFiberedInGroupoids :=
+      (Functor.IsFiberedInGroupoids (structureFunctor p𝒳 p𝒴 p𝒮 F G)) :=
   ⟨isStack_structureFunctor p𝒳 p𝒴 p𝒮 F G J h𝒳 h𝒴 h𝒮 (g𝒮.isFibredOneMorphism hF)
       (g𝒮.isFibredOneMorphism hG),
     isFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G g𝒳 g𝒴 g𝒮 hF hG⟩
@@ -141,10 +143,10 @@ Its three conditions are Stacks 026G (`isStack_structureFunctor`), Stacks 0041
 beyond being strictly over `𝒞`, since a functor over `𝒞` into a category fibred in groupoids
 automatically preserves strongly cartesian morphisms. -/
 @[stacks 0434]
-theorem isStackInSetoids {J : GrothendieckTopology 𝒞} (h𝒳 : p𝒳.IsStackInSetoids J)
-    (h𝒴 : p𝒴.IsStackInSetoids J) (h𝒮 : p𝒮.IsStackInSetoids J)
+theorem isStackInSetoids {J : CategoryTheory.GrothendieckTopology 𝒞} (h𝒳 : (Functor.IsStackInSetoids p𝒳 J))
+    (h𝒴 : (Functor.IsStackInSetoids p𝒴 J)) (h𝒮 : (Functor.IsStackInSetoids p𝒮 J))
     (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) :
-    (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsStackInSetoids J :=
+    (Functor.IsStackInSetoids (structureFunctor p𝒳 p𝒴 p𝒮 F G) J) :=
   isStackInSetoids_of_isStack h𝒳.isFiberedInGroupoids h𝒴.isFiberedInGroupoids h𝒳.fiber_isThin
     h𝒴.fiber_isThin
     (isStack_structureFunctor p𝒳 p𝒴 p𝒮 F G J h𝒳.isStack h𝒴.isStack h𝒮.isStack
@@ -154,3 +156,4 @@ theorem isStackInSetoids {J : GrothendieckTopology 𝒞} (h𝒳 : p𝒳.IsStackI
 end TwoFibreProductOver
 
 end CategoryTheory
+end Stacks

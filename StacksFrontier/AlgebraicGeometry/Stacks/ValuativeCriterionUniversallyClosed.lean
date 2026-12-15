@@ -62,20 +62,22 @@ contained in the closed set `T`.
 * [Stacks Project, Tag 0CLW](https://stacks.math.columbia.edu/tag/0CLW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- The closed point of the spectrum of a local ring lies in the closure of every point: every
 prime ideal is contained in the maximal one. -/
 private theorem closedPoint_mem_closure_singleton (R : Type u) [CommRing R] [IsLocalRing R]
-    (z : (Spec (.of R) : Scheme.{u})) :
-    (IsLocalRing.closedPoint R : (Spec (.of R) : Scheme.{u})) ∈
-      closure ({z} : Set (Spec (.of R))) := by
+    (z : (AlgebraicGeometry.Spec (.of R) : AlgebraicGeometry.Scheme.{u})) :
+    (IsLocalRing.closedPoint R : (AlgebraicGeometry.Spec (.of R) : AlgebraicGeometry.Scheme.{u})) ∈
+      closure ({z} : Set (AlgebraicGeometry.Spec (.of R))) := by
   have h : ∀ z' : PrimeSpectrum R,
       IsLocalRing.closedPoint R ∈ closure ({z'} : Set (PrimeSpectrum R)) := by
     intro z'
@@ -85,7 +87,7 @@ private theorem closedPoint_mem_closure_singleton (R : Type u) [CommRing R] [IsL
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of the site underlying a 1-morphism of represented categories fibred in
 groupoids whose based functor is postcomposition with a morphism `g` of the site is `g`. -/
@@ -106,7 +108,7 @@ quasi-compactness in the sense of **Stacks 050U** is
 `AlgebraicGeometry.Stack.isQuasiCompactMorphism_schemeAlgebraicStackMap`. -/
 theorem isQuasiCompactMorphism_of_represented {W U : BigFppfOver B S hS}
     (g : schemeStack.{u, w} B S hS W ⟶ schemeStack.{u, w} B S hS U)
-    (hg : QuasiCompact ((BigFppfOver.toScheme B S hS).map
+    (hg : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       (schemeMapOfFunctor B S hS g.hom.hom))) :
     IsQuasiCompactMorphism.{u, w} B S hS g := by
   set c := schemeMapOfFunctor B S hS g.hom.hom
@@ -116,7 +118,7 @@ theorem isQuasiCompactMorphism_of_represented {W U : BigFppfOver B S hS}
   exact isQuasiCompactMorphism_of_comp_of_isSurjective B S hS (𝟙 _)
     (schemeAlgebraicStackMap.{u, w} B S hS c) g
     ((λ_ g) ≪≫ Bicategory.InducedBicategory.isoMk
-      (@asIso _ _ _ _ η ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso η)))
+      (@asIso _ _ _ _ η ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso η)))
     (isSurjective_id.{u, w} B S hS _)
     (isQuasiCompactMorphism_schemeAlgebraicStackMap.{u, w} B S hS c
       (Space.isQuasiCompact_yoneda_map_of_quasiCompact B S hS c hg))
@@ -136,7 +138,7 @@ fraction field of its valuation ring, with its structure morphism to `S`. -/
 noncomputable abbrev genericObject {f : 𝒳 ⟶ 𝒴} (q : ValuativeSquare B S hS f) :
     BigFppfOver B S hS :=
   siteObject B S hS q.field_mem
-    (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)
 
 end ValuativeSquare
 
@@ -163,7 +165,7 @@ theorem exists_point_of_valuativeSquare (f : 𝒳 ⟶ 𝒴)
   obtain ⟨e, ⟨d⟩⟩ := hex q
   have hloc := e.isLocalHom
   obtain ⟨pc, hpc⟩ := schemePoint_surjective B S hS
-    (siteObject B S hS e.ring_mem (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))
+    (siteObject B S hS e.ring_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))
     (IsLocalRing.closedPoint e.R')
   refine ⟨pointsMap B S hS _ _ _ e.a.hom pc,
     pointsMap B S hS _ _ 𝒳.val.property d.a.hom pc, ?_, ?_, ?_⟩
@@ -176,20 +178,20 @@ theorem exists_point_of_valuativeSquare (f : 𝒳 ⟶ 𝒴)
     exact congrFun (pointsMap_eq_of_basedNatTrans B S hS _ _ 𝒴.val.property d.β.hom).symm pc
   · obtain ⟨pg, -⟩ := schemePoint_surjective B S hS
       (siteObject B S hS e.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap e.R' e.K')) ≫
-          Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap e.R' e.K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))
       (IsLocalRing.closedPoint e.K')
     let _ : TopologicalSpace (points B S hS
         (schemeFibredCategory B S hS (siteObject B S hS e.ring_mem
-          (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))).val
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))).val
         (schemeFibredCategory B S hS (siteObject B S hS e.ring_mem
-          (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))).property) :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))).property) :=
       pointTopology B S hS (schemeFibredCategory B S hS (siteObject B S hS e.ring_mem
-          (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base)))
     let _ : TopologicalSpace (points B S hS 𝒳.val.val 𝒳.val.property) :=
       pointTopology B S hS 𝒳.val
     set hh := pointsHomeomorphScheme B S hS (siteObject B S hS e.ring_mem
-      (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base)) with hhdef
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base)) with hhdef
     set w := pointsMap B S hS _ _ _ e.j.hom pg with hwdef
     have key : hh pc ∈ closure ({hh w} : Set _) := by
       rw [hhdef, pointsHomeomorphScheme_eq_schemePoint B S hS _ pc,
@@ -200,7 +202,7 @@ theorem exists_point_of_valuativeSquare (f : 𝒳 ⟶ 𝒴)
     have himg := image_closure_subset_closure_image
       (continuous_pointsMap B S hS
         (schemeFibredCategory B S hS (siteObject B S hS e.ring_mem
-          (Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))) 𝒳.val d.a.hom)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫ q.base))) 𝒳.val d.a.hom)
       (Set.mem_image_of_mem _ hmem)
     rw [Set.image_singleton] at himg
     refine closure_mono ?_ himg
@@ -213,7 +215,7 @@ end Stack
 
 namespace Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Affine
 
@@ -226,8 +228,8 @@ private theorem exists_isClosedImmersion_toScheme_map_range_eq {V : BigFppfOver 
     ∃ (Z : BigFppfOver B S hS) (zi : Z ⟶ V),
       AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map zi) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map zi).base = TV := by
-  set I : Scheme.IdealSheafData ((BigFppfOver.toScheme B S hS).obj V) :=
-    Scheme.IdealSheafData.vanishingIdeal ⟨TV, hTV⟩
+  set I : AlgebraicGeometry.Scheme.IdealSheafData ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨TV, hTV⟩
   have hZ : B.Contains I.subscheme :=
     Scheme.size_lt_of_isClosedImmersion I.subschemeι V.left.property
   exact ⟨Over.mk (⟨I.subschemeι ≫ V.hom.hom⟩ : B.obj hZ ⟶ B.obj hS),
@@ -239,9 +241,9 @@ private theorem exists_isClosedImmersion_toScheme_map_range_eq {V : BigFppfOver 
 /-- The composite of the 1-morphism induced by a closed immersion `zi` into an affine scheme `V`
 with any `aa ≫ f` to an affine scheme is quasi-compact. -/
 private theorem isQuasiCompactMorphism_schemeStackMap_comp
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : 𝒳 ⟶ Stack.schemeStack.{u, w} B S hS U) {Z V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (zi : Z ⟶ V)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (zi : Z ⟶ V)
     [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map zi)]
     (aa : Stack.schemeStack.{u, w} B S hS V ⟶ 𝒳) :
     Stack.IsQuasiCompactMorphism.{u, w} B S hS
@@ -250,8 +252,8 @@ private theorem isQuasiCompactMorphism_schemeStackMap_comp
       ((Stack.schemeStackMap.{u, w} B S hS zi ≫ aa) ≫ f).hom.hom
       = zi ≫ Stack.schemeMapOfFunctor B S hS ((aa ≫ f).hom.hom) :=
     Stack.schemeMapOfFunctor_comp_overMapBased B S hS zi ((aa ≫ f).hom.hom)
-  have h1 : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
-  have h2 : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have h1 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have h2 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   exact Stack.isQuasiCompactMorphism_of_represented B S hS _
     (by rw [hmap, Functor.map_comp]; infer_instance)
 
@@ -271,9 +273,9 @@ affine scheme, every closed subset `T` of the points of `𝒳` is the image on p
 1-morphism `h0` from an object of the site with `h0 ≫ f` quasi-compact: the reduced induced
 closed subscheme of the chart over `T`. -/
 private theorem exists_isQuasiCompactMorphism_comp_range_eq
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : 𝒳 ⟶ Stack.schemeStack.{u, w} B S hS U) {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (aa : Stack.schemeStack.{u, w} B S hS V ⟶ 𝒳)
     (hasurj : Function.Surjective (Stack.pointsMap B S hS
       (Stack.schemeFibredCategory B S hS V).val
@@ -320,7 +322,7 @@ private theorem exists_isQuasiCompactMorphism_comp_range_eq
 /-- **A quasi-compact 1-morphism to an affine scheme of the site satisfying the existence part of
 the valuative criterion is closed on points.** This is the affine-target case of
 **Stacks 0CLW**. -/
-theorem isClosed_of_isAffine (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+theorem isClosed_of_isAffine (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : 𝒳 ⟶ Stack.schemeStack.{u, w} B S hS U)
     (hqc : Stack.IsQuasiCompactMorphism B S hS f)
     (hex : Stack.ValuativeCriterion.Existence B S hS f) :
@@ -395,3 +397,4 @@ end Stack.AlgebraicStacks
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,6 +48,7 @@ following Mathlib's convention.
 * [Stacks Project, Tag 09CD](https://stacks.math.columbia.edu/tag/09CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory KaehlerDifferential TensorProduct
@@ -57,6 +58,7 @@ universe u v w
 noncomputable section
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 variable {X T : Type w}
@@ -459,3 +461,4 @@ end Algebra.Presentation
 end
 
 end
+end Stacks

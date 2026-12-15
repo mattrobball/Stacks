@@ -52,11 +52,13 @@ declaration and the definitions it relates are the case `P = ⊤` and are left a
 * [Stacks Project, Tag 06D3](https://stacks.math.columbia.edu/tag/06D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -64,24 +66,24 @@ namespace BigFppfOver
 
 /-- An object of the big fppf site of `S` whose underlying scheme is the spectrum of an Artinian
 local ring. These are the test objects of the predeformation categories of Stacks 07WJ. -/
-def IsSpecArtinianLocal (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsSpecArtinianLocal (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) : Prop :=
   ∃ R : CommRingCat.{u}, IsLocalRing R ∧ IsArtinianRing R ∧
-    Nonempty ((BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
+    Nonempty ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
 
 end BigFppfOver
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Formal smoothness along a class of test objects.** Every commutative affine square against
 a square-zero closed immersion `T ⟶ T'` whose target `T'` satisfies `P` admits a lift. With
 `P = ⊤` this is `AlgebraicGeometry.Space.FormallySmooth`. -/
 abbrev FormallySmoothAlong (P : BigFppfOver B S hS → Prop)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) : Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → P T' → ∀ (i : T ⟶ T'),
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → P T' → ∀ (i : T ⟶ T'),
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : F.obj (op T)) (y : G.obj (op T')),
         a.app (op T) x = G.map i.op y → ∃ z : F.obj (op T'), IsLift a i x y z
 
@@ -96,36 +98,36 @@ condition of Stacks 06D0, `AlgebraicGeometry.Stack.IsFormallySmoothOnObjects`, a
 affine first-order thickenings `U ⟶ U'` whose target `U'` satisfies `P`, with the comparison
 square required to commute. -/
 def IsFormallySmoothOnObjectsAlong
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴) : Prop :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let F := CatFiberedInGroupoids.homFunctor p
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p p
-  let pU := fun U => Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p
+  let pU := fun U => CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
   let compare := fun (U U' : BigFppfOver B S hS)
       (i : U ⟶ U') (x' : 𝒳.val.p.Fiber U') =>
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
       (Functor.IsPreFibered.pullbackMap ((pU U').obj x').property i)
       (F.map (Functor.IsPreFibered.pullbackMap x'.property i))
       (by infer_instance)
       (@Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ _ _ _ _ _ _ _
-        (CatFiberedInGroupoids.isStronglyCartesian_map p i
+        (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p i
           (Functor.IsPreFibered.pullbackMap x'.property i)))
   ∀ (U U' : BigFppfOver B S hS) (i : U ⟶ U'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U') → P U' →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') → P U' →
     Stacks.Thickenings.IsFirstOrderThickening
       ((BigFppfOver.toScheme B S hS).map i) →
     ∀ (x : 𝒳.val.p.Fiber U) (y' : 𝒴.val.p.Fiber U')
-      (γ : (pU U).obj x ≅ Functor.pullbackFiber 𝒴.val.p y' i),
+      (γ : (pU U).obj x ≅ CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' i),
       ∃ (x' : 𝒳.val.p.Fiber U')
-        (β : Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
+        (β : CategoryTheory.Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
         (γ' : (pU U').obj x' ≅ y'),
         ((compare U U' i x').hom ≫
           (pU U).map β.hom) ≫ γ.hom =
-          Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
+          CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
 
 end Stack
 
@@ -148,17 +150,17 @@ representing its base change along a scheme-valued point of the target has struc
 formally smooth along `P`, read as a morphism of algebraic spaces over `S`. With `P = ⊤` this is
 `AlgebraicGeometry.BigFppfOver.IsRelativelyFormallySmooth`. -/
 abbrev IsRelativelyFormallySmoothAlong
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) : Prop :=
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor p))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.FormallySmoothAlong P
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -172,8 +174,8 @@ The proof is that of
 formal smoothness of the representing algebraic space is used once, at the thickening of the
 lifting problem itself, whose target is the one `P` is asked of. -/
 theorem isFormallySmoothOnObjectsAlong_of_isRelativelyFormallySmoothAlong
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (P : BigFppfOver B S hS → Prop)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
     (hp : Stack.IsRepresentableByAlgebraicSpaces B S hS p.hom)
     (hform : IsRelativelyFormallySmoothAlong B S hS P p) :
     Stack.IsFormallySmoothOnObjectsAlong B S hS P 𝒳 𝒴 p :=
@@ -184,3 +186,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

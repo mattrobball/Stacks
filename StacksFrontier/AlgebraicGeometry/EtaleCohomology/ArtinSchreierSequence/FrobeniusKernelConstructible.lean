@@ -59,16 +59,18 @@ not change its sections up to the canonical bijection.
 * [Stacks Project, Tag 095Q](https://stacks.math.columbia.edu/tag/095Q)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -94,7 +96,7 @@ constructible, then every point in the image of `g` has an open neighbourhood `W
 inverse image of `G` to `W` is constructible. -/
 private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : B.Scheme)
     (G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) {T : B.Scheme}
-    (g : T ⟶ X) [Etale (B.inclusion.map g)] {x : X.obj}
+    (g : T ⟶ X) [AlgebraicGeometry.Etale (B.inclusion.map g)] {x : X.obj}
     (hx : x ∈ Set.range (B.inclusion.map g).base)
     (hT : IsConstructibleAbelianSheaf B T ((smallEtaleAbelianPullbackFunctor B g).obj G)) :
     ∃ (W : X.obj.Opens) (hW : B.Contains W), x ∈ W ∧
@@ -107,8 +109,8 @@ private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : 
     SmallEtale.hasWeakSheafify_over_moduleCat.{0, 0, u} B ℤ T V
   obtain ⟨t, ht⟩ := hx
   let g₀ := B.inclusion.map g
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
-  obtain ⟨V, hV, htV, hVU⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
+  obtain ⟨V, hV, htV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := g₀ ⁻¹ᵁ U) (x := t) (show g₀.base t ∈ U from ht ▸ hxU)
   let W : X.obj.Opens := ⟨g₀.base '' V, g₀.isOpenMap _ V.is_open'⟩
   have hWU : (W : Set X.obj) ⊆ U := by
@@ -121,22 +123,22 @@ private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : 
   let jW : Wb ⟶ X := ObjectProperty.homMk W.ι
   let iV : Vb ⟶ T := ObjectProperty.homMk V.ι
   have hrange : Set.range (V.ι ≫ g₀).base ⊆ Set.range W.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
     exact ⟨v.val, v.property, rfl⟩
-  let h₀ : (V : Scheme) ⟶ W := IsOpenImmersion.lift W.ι (V.ι ≫ g₀) hrange
+  let h₀ : (V : AlgebraicGeometry.Scheme) ⟶ W := AlgebraicGeometry.IsOpenImmersion.lift W.ι (V.ι ≫ g₀) hrange
   let hb : Vb ⟶ Wb := ObjectProperty.homMk h₀
   have hfac : hb ≫ jW = iV ≫ g := by
     ext1
-    exact IsOpenImmersion.lift_fac W.ι (V.ι ≫ g₀) hrange
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι (V.ι ≫ g₀) hrange
   have hsurj : Function.Surjective (B.inclusion.map hb).base := by
     rintro ⟨_, v, hv, rfl⟩
     refine ⟨⟨v, hv⟩, ?_⟩
     apply W.ι.isOpenEmbedding.injective
     change (h₀ ≫ W.ι).base ⟨v, hv⟩ = _
-    rw [IsOpenImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
     rfl
-  have : IsAffine (V : Scheme) := hV
+  have : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme) := hV
   have hWcpt : CompactSpace Wb.obj := by
     change CompactSpace (W : Set X.obj)
     rw [← isCompact_iff_compactSpace]
@@ -154,7 +156,7 @@ constructible if every point of `X` is in the image of an étale morphism `T ⟶
 inverse image of the sheaf is constructible. -/
 theorem isConstructibleAbelianSheaf_of_etale_local (X : B.Scheme)
     (G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (h : ∀ x : X.obj, ∃ (T : B.Scheme) (g : T ⟶ X), Etale (B.inclusion.map g) ∧
+    (h : ∀ x : X.obj, ∃ (T : B.Scheme) (g : T ⟶ X), AlgebraicGeometry.Etale (B.inclusion.map g) ∧
       x ∈ Set.range (B.inclusion.map g).base ∧
       IsConstructibleAbelianSheaf B T ((smallEtaleAbelianPullbackFunctor B g).obj G)) :
     IsConstructibleAbelianSheaf B X G := by
@@ -168,12 +170,12 @@ theorem isConstructibleAbelianSheaf_of_etale_local (X : B.Scheme)
   choose W hW hxW hWG using key
   refine isConstructibleFiniteSheaf_of_openCover B X G (fun x => B.obj (W x) (hW x))
     (fun x => (ObjectProperty.homMk (W x).ι : B.obj (W x) (hW x) ⟶ X))
-    (fun x => (inferInstance : IsOpenImmersion (W x).ι)) ?_ hWG
+    (fun x => (inferInstance : AlgebraicGeometry.IsOpenImmersion (W x).ι)) ?_ hWG
   ext x
   simp only [Set.mem_univ, Set.mem_iUnion, true_iff]
   exact ⟨x, by
     change x ∈ Set.range (W x).ι.base
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hxW x⟩
 
 /-- A sheaf of modules with a finite family of generating sections whose presenting morphism is
@@ -264,18 +266,18 @@ theorem generatingSections_sum_bijective
 
 section FrobeniusFixedScheme
 
-variable (p n : ℕ) (Y : Scheme.{u}) (a : Fin n → Fin n → Γ(Y, ⊤))
+variable (p n : ℕ) (Y : AlgebraicGeometry.Scheme.{u}) (a : Fin n → Fin n → Γ(Y, ⊤))
 
 /-- The morphism of spectra induced by the algebra of the Frobenius fixed-point equations
 `xᵢ = ∑ⱼ aⱼᵢ xⱼᵖ` over the global sections of `Y`. -/
 noncomputable abbrev frobeniusFixedScheme.specMap :
-    Spec (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0)) ⟶ Spec Γ(Y, ⊤) :=
-  Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, ⊤) (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0)))
+    AlgebraicGeometry.Spec (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0)) ⟶ AlgebraicGeometry.Spec Γ(Y, ⊤) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, ⊤) (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0)))
 
 /-- The Spec of the algebra of the Frobenius fixed-point equations `xᵢ = ∑ⱼ aⱼᵢ xⱼᵖ` over the
 global sections of `Y`, base changed to `Y`. Its points with values in a `Y`-scheme `T` are the
 solutions of these equations in `Γ(T, ⊤)`. -/
-noncomputable abbrev frobeniusFixedScheme : Scheme.{u} :=
+noncomputable abbrev frobeniusFixedScheme : AlgebraicGeometry.Scheme.{u} :=
   pullback (frobeniusFixedScheme.specMap p n Y a) Y.toSpecΓ
 
 /-- The structure morphism of `AlgebraicGeometry.frobeniusFixedScheme`. -/
@@ -286,7 +288,7 @@ noncomputable def frobeniusFixedScheme.π : frobeniusFixedScheme p n Y a ⟶ Y :
 `AlgebraicGeometry.frobeniusFixedScheme`. -/
 noncomputable def frobeniusFixedScheme.toΓ :
     frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0 →+* Γ(frobeniusFixedScheme p n Y a, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv ≫
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv ≫
     (pullback.fst (frobeniusFixedScheme.specMap p n Y a) Y.toSpecΓ).appTop).hom
 
 /-- The universal solution of the Frobenius equations on
@@ -301,16 +303,16 @@ theorem frobeniusFixedScheme.toΓ_C (c : Γ(Y, ⊤)) :
       (frobeniusFixedScheme.π p n Y a).appTop c := by
   let A := Γ(Y, ⊤)
   let Q := frobeniusEquationAlgebra p n A a 0
-  let g : Spec (.of Q) ⟶ Spec A := Spec.map (CommRingCat.ofHom (algebraMap A Q))
+  let g : AlgebraicGeometry.Spec (.of Q) ⟶ AlgebraicGeometry.Spec A := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))
   have hc : (CommRingCat.ofHom (algebraMap A Q)) ≫
       CommRingCat.ofHom (frobeniusFixedScheme.toΓ p n Y a) =
         (frobeniusFixedScheme.π p n Y a).appTop := by
-    change CommRingCat.ofHom (algebraMap A Q) ≫ (Scheme.ΓSpecIso (.of Q)).inv ≫
+    change CommRingCat.ofHom (algebraMap A Q) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of Q)).inv ≫
       (pullback.fst g Y.toSpecΓ).appTop = (pullback.snd g Y.toSpecΓ).appTop
-    rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-      ← Scheme.Hom.comp_appTop, pullback.condition, Scheme.Hom.comp_appTop,
-      Scheme.toSpecΓ_appTop]
-    change (Scheme.ΓSpecIso A).inv ≫ (Scheme.ΓSpecIso A).hom ≫ _ = _
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+    change (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom ≫ _ = _
     rw [Iso.inv_hom_id_assoc]
   rw [show Ideal.Quotient.mk _ (MvPolynomial.C c) = algebraMap A Q c from rfl]
   exact ConcreteCategory.congr_hom hc c
@@ -336,25 +338,25 @@ theorem frobeniusFixedScheme.coord_eq (i : Fin n) :
 prime vanishing on `Y`. -/
 theorem frobeniusFixedScheme.etale_π [Fact p.Prime]
     (hY : Stacks.Frobenius.IsInCharacteristic Y p) :
-    Etale (frobeniusFixedScheme.π p n Y a) := by
+    AlgebraicGeometry.Etale (frobeniusFixedScheme.π p n Y a) := by
   let A := Γ(Y, ⊤)
   let Q := frobeniusEquationAlgebra p n A a 0
   have : Algebra.Etale A Q := Algebra.frobeniusEquationAlgebra_isEtale p n A hY a 0
-  have : Etale (Spec.map (CommRingCat.ofHom (algebraMap A Q))) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).2
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2
       (RingHom.etale_algebraMap.mpr inferInstance)
-  change Etale (pullback.snd _ _)
+  change AlgebraicGeometry.Etale (pullback.snd _ _)
   infer_instance
 
 /-- A solution of the Frobenius equations on a `Y`-scheme `T` comes from a morphism of `Y`-schemes
 to `AlgebraicGeometry.frobeniusFixedScheme`. -/
-theorem frobeniusFixedScheme.exists_lift {T : Scheme.{u}} (t : T ⟶ Y) (c : Fin n → Γ(T, ⊤))
+theorem frobeniusFixedScheme.exists_lift {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ Y) (c : Fin n → Γ(T, ⊤))
     (hc : ∀ i, ∑ j, t.appTop (a j i) * c j ^ p = c i) :
     ∃ f : T ⟶ frobeniusFixedScheme p n Y a, f ≫ frobeniusFixedScheme.π p n Y a = t ∧
       ∀ j, f.appTop (frobeniusFixedScheme.coord p n Y a j) = c j := by
   let A := Γ(Y, ⊤)
   let Q := frobeniusEquationAlgebra p n A a 0
-  let g : Spec (.of Q) ⟶ Spec A := Spec.map (CommRingCat.ofHom (algebraMap A Q))
+  let g : AlgebraicGeometry.Spec (.of Q) ⟶ AlgebraicGeometry.Spec A := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))
   let ev : MvPolynomial (Fin n) A →+* Γ(T, ⊤) := MvPolynomial.eval₂Hom t.appTop.hom c
   have hker : Ideal.span (Set.range fun i : Fin n =>
       MvPolynomial.C ((0 : Fin n → A) i) + MvPolynomial.X i -
@@ -369,42 +371,42 @@ theorem frobeniusFixedScheme.exists_lift {T : Scheme.{u}} (t : T ⟶ Y) (c : Fin
   have hψC (z : A) : ψ (algebraMap A Q z) = t.appTop z := by
     change ev (MvPolynomial.C z) = _
     simp only [ev, MvPolynomial.eval₂Hom_C]
-  let φ : T ⟶ Spec (.of Q) := T.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ)
+  let φ : T ⟶ AlgebraicGeometry.Spec (.of Q) := T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
   have hφ : φ ≫ g = t ≫ Y.toSpecΓ := by
-    rw [Scheme.toSpecΓ_naturality]
-    simp only [φ, g, Category.assoc, ← Spec.map_comp]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+    simp only [φ, g, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     ext z
     exact hψC z
   refine ⟨pullback.lift φ t hφ, pullback.lift_snd _ _ _, fun j => ?_⟩
-  change ((Scheme.ΓSpecIso (.of Q)).inv ≫ (pullback.fst g Y.toSpecΓ).appTop ≫
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Q)).inv ≫ (pullback.fst g Y.toSpecΓ).appTop ≫
     (pullback.lift φ t hφ).appTop) (Ideal.Quotient.mk _ (MvPolynomial.X j)) = c j
-  rw [← Scheme.Hom.comp_appTop, pullback.lift_fst]
-  simp only [φ, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop]
-  rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, pullback.lift_fst]
+  simp only [φ, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+  rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
   change ev (MvPolynomial.X j) = c j
   simp only [ev, MvPolynomial.eval₂Hom_X']
 
 /-- A morphism of `Y`-schemes to `AlgebraicGeometry.frobeniusFixedScheme` is determined by the
 solution of the Frobenius equations it pulls back. -/
-theorem frobeniusFixedScheme.hom_ext {T : Scheme.{u}} (f f' : T ⟶ frobeniusFixedScheme p n Y a)
+theorem frobeniusFixedScheme.hom_ext {T : AlgebraicGeometry.Scheme.{u}} (f f' : T ⟶ frobeniusFixedScheme p n Y a)
     (h : f ≫ frobeniusFixedScheme.π p n Y a = f' ≫ frobeniusFixedScheme.π p n Y a)
     (hc : ∀ j, f.appTop (frobeniusFixedScheme.coord p n Y a j) =
       f'.appTop (frobeniusFixedScheme.coord p n Y a j)) : f = f' := by
   let g := frobeniusFixedScheme.specMap p n Y a
   apply pullback.hom_ext _ h
-  apply ext_of_isAffine
+  apply AlgebraicGeometry.ext_of_isAffine
   rw [← cancel_epi
-    (Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv]
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv]
   ext1
   apply Ideal.Quotient.ringHom_ext
   apply MvPolynomial.ringHom_ext
   · intro z
     have hz := congrArg (fun k => k.appTop z) h
-    simp only [Scheme.Hom.comp_appTop] at hz
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at hz
     have h2 : ∀ k : T ⟶ frobeniusFixedScheme p n Y a,
-        ((Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (frobeniusEquationAlgebra p n Γ(Y, ⊤) a 0))).inv ≫
           (k ≫ pullback.fst g Y.toSpecΓ).appTop).hom
           ((Ideal.Quotient.mk _).comp MvPolynomial.C z) =
         k.appTop ((frobeniusFixedScheme.π p n Y a).appTop z) := by
@@ -416,19 +418,19 @@ theorem frobeniusFixedScheme.hom_ext {T : Scheme.{u}} (f f' : T ⟶ frobeniusFix
   · exact hc
 
 /-- Over an affine scheme, `AlgebraicGeometry.frobeniusFixedScheme` is affine. -/
-theorem frobeniusFixedScheme.isAffine [IsAffine Y] :
-    IsAffine (frobeniusFixedScheme p n Y a) := by
-  have : IsAffineHom (frobeniusFixedScheme.π p n Y a) := by
-    change IsAffineHom (pullback.snd _ _)
+theorem frobeniusFixedScheme.isAffine [AlgebraicGeometry.IsAffine Y] :
+    AlgebraicGeometry.IsAffine (frobeniusFixedScheme p n Y a) := by
+  have : AlgebraicGeometry.IsAffineHom (frobeniusFixedScheme.π p n Y a) := by
+    change AlgebraicGeometry.IsAffineHom (pullback.snd _ _)
     infer_instance
-  exact isAffine_of_isAffineHom (frobeniusFixedScheme.π p n Y a)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (frobeniusFixedScheme.π p n Y a)
 
 end FrobeniusFixedScheme
 
 /-- `AlgebraicGeometry.frobeniusFixedScheme` as an object of the small étale site of `Y`, when `p`
 is a prime vanishing on `Y`. -/
 private noncomputable def frobeniusFixedEtale (p n : ℕ) [Fact p.Prime]
-    (Y : B.Scheme) [IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
+    (Y : B.Scheme) [AlgebraicGeometry.IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
     (hY : Stacks.Frobenius.IsInCharacteristic Y.obj p) :
     SmallEtale B Y.obj Y.property :=
   have := frobeniusFixedScheme.etale_π p n Y.obj a hY
@@ -442,7 +444,7 @@ private noncomputable def frobeniusFixedEtale (p n : ℕ) [Fact p.Prime]
 /-- A morphism to `AlgebraicGeometry.frobeniusFixedEtale` is determined by the solution of the
 Frobenius equations it pulls back. -/
 private theorem frobeniusFixedEtale.hom_ext (p n : ℕ) [Fact p.Prime]
-    (Y : B.Scheme) [IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
+    (Y : B.Scheme) [AlgebraicGeometry.IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
     (hY : Stacks.Frobenius.IsInCharacteristic Y.obj p)
     {T : SmallEtale B Y.obj Y.property}
     (f₁ f₂ : T ⟶ frobeniusFixedEtale B p n Y a hY)
@@ -459,7 +461,7 @@ private theorem frobeniusFixedEtale.hom_ext (p n : ℕ) [Fact p.Prime]
 /-- A solution of the Frobenius equations over an object `T` of the small étale site of `Y` comes
 from a morphism `T ⟶ AlgebraicGeometry.frobeniusFixedEtale`. -/
 private theorem frobeniusFixedEtale.exists_lift (p n : ℕ) [Fact p.Prime]
-    (Y : B.Scheme) [IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
+    (Y : B.Scheme) [AlgebraicGeometry.IsAffine Y.obj] (a : Fin n → Fin n → Γ(Y.obj, ⊤))
     (hY : Stacks.Frobenius.IsInCharacteristic Y.obj p)
     (T : SmallEtale B Y.obj Y.property)
     (c : Fin n → Γ(B.inclusion.obj T.obj.left, ⊤))
@@ -473,7 +475,7 @@ private theorem frobeniusFixedEtale.exists_lift (p n : ℕ) [Fact p.Prime]
     exact hf₀)), hf₀c⟩
 
 /-- Restriction of a sheaf of modules commutes with finite linear combinations. -/
-private theorem _root_.SheafOfModules.val_map_sum_smul {C : Type*} [Category C]
+private theorem _root_.Stacks.SheafOfModules.val_map_sum_smul {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} (E : SheafOfModules.{u} R)
     {T₁ T₂ : C} (g : T₁ ⟶ T₂) {ι : Type*} [Fintype ι] (c : ι → R.obj.obj (op T₂))
     (t : ι → E.val.obj (op T₂)) :
@@ -536,7 +538,7 @@ section Local
 
 open Stacks.Frobenius
 
-variable (p : ℕ) [Fact p.Prime] (S : Scheme.{u}) (hS : B.Contains S)
+variable (p : ℕ) [Fact p.Prime] (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (E : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS))
   (F : ((SheafOfModules.toSheaf (SmallEtale.structureSheaf B S hS)).obj E) ⟶
     ((SheafOfModules.toSheaf (SmallEtale.structureSheaf B S hS)).obj E))
@@ -656,7 +658,7 @@ equations gives a section of the kernel of `F - 1` over
 `AlgebraicGeometry.frobeniusFixedEtale`, whose restriction along `f : T ⟶ frobeniusFixedEtale` is
 the combination of the restrictions of `s` with the coordinates of `f`. -/
 private theorem exists_kernel_section_frobeniusFixedEtale (V : SmallEtale B S hS)
-    [IsAffine V.obj.left.obj] (hc : IsInCharacteristic V.obj.left.obj p) (n : ℕ)
+    [AlgebraicGeometry.IsAffine V.obj.left.obj] (hc : IsInCharacteristic V.obj.left.obj p) (n : ℕ)
     (s : Fin n → E.val.obj (op V)) (a : Fin n → Fin n → Γ(V.obj.left.obj, ⊤))
     (ha : ∀ (T : SmallEtale B S hS) (f : T ⟶ V) (j : Fin n),
       SheafOfModules.sectionsAddHom F (op T) (E.val.map f.op (s j)) =
@@ -712,7 +714,7 @@ object of the small étale site of `S` with affine underlying scheme in characte
 which `E` is free on the sections `s`. Then the inverse image to `V` of the kernel of `F - 1` is
 a constructible abelian sheaf. -/
 theorem isConstructibleAbelianSheaf_pullback_kernel_frobenius_sub_one
-    (V : SmallEtale B S hS) [IsAffine V.obj.left.obj]
+    (V : SmallEtale B S hS) [AlgebraicGeometry.IsAffine V.obj.left.obj]
     (hc : IsInCharacteristic V.obj.left.obj p) (n : ℕ) (s : Fin n → E.val.obj (op V))
     (hbasis : ∀ (T : SmallEtale B S hS) (f : T ⟶ V),
       Function.Bijective (fun c : Fin n → (SmallEtale.structureSheaf B S hS).obj.obj (op T) =>
@@ -771,7 +773,7 @@ be a finite locally free module on the small étale site of `S` and let `F` be a
 Frobenius-semilinear additive endomorphism of `E`. Then the kernel of `F - 1` is a constructible
 abelian sheaf. -/
 theorem isConstructibleAbelianSheaf_kernel_frobeniusSemilinear_sub_id
-    (p : ℕ) [Fact p.Prime] (S : Scheme.{u}) (hS : B.Contains S)
+    (p : ℕ) [Fact p.Prime] (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS))
     [SheafOfModules.IsFiniteLocallyFree E]
     (hchar : IsInCharacteristic S p)
@@ -791,15 +793,15 @@ theorem isConstructibleAbelianSheaf_kernel_frobeniusSemilinear_sub_id
   refine isConstructibleAbelianSheaf_of_etale_local B (B.obj S hS) _ fun x => ?_
   obtain ⟨W, g, ⟨i, ⟨g'⟩⟩, ⟨w, hw⟩⟩ := SmallEtale.exists_mem_arrows_mem_range B S hS
     (q.coversTop (SmallEtale.final B S hS)) (show S from x)
-  obtain ⟨V₀, hV₀, hwV₀, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V₀, hV₀, hwV₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := (⊤ : W.obj.left.obj.Opens)) (x := w) trivial
   have hV₀c : B.Contains V₀ := Scheme.size_lt_of_isOpenImmersion V₀.ι W.obj.left.property
   let V : SmallEtale B S hS := ⟨Over.mk (ObjectProperty.homMk V₀.ι ≫ W.obj.hom :
     B.obj V₀ hV₀c ⟶ B.obj S hS), by
-      change Etale (V₀.ι ≫ B.inclusion.map W.obj.hom)
+      change AlgebraicGeometry.Etale (V₀.ι ≫ B.inclusion.map W.obj.hom)
       infer_instance⟩
   let jV : V ⟶ W := ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk V₀.ι) rfl)
-  have : IsAffine V.obj.left.obj := hV₀
+  have : AlgebraicGeometry.IsAffine V.obj.left.obj := hV₀
   let σ := q.generators i
   let := hfin.isFiniteType i
   let : Fintype σ.I := Fintype.ofFinite σ.I
@@ -827,7 +829,7 @@ The kernel is read in the coefficient universe of the constructibility predicate
 of `E`, through the universe lift of abelian groups. -/
 @[stacks 0GKU]
 theorem isZero_cokernel_and_isConstructible_kernel_frobeniusSemilinear_sub_id
-    (p : ℕ) [Fact p.Prime] (S : Scheme.{u}) (hS : B.Contains S)
+    (p : ℕ) [Fact p.Prime] (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS))
     [SheafOfModules.IsFiniteLocallyFree E]
     (hchar : IsInCharacteristic S p)
@@ -849,3 +851,4 @@ theorem isZero_cokernel_and_isConstructible_kernel_frobeniusSemilinear_sub_id
 end AlgebraicGeometry
 
 end
+end Stacks

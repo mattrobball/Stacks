@@ -73,9 +73,10 @@ coproduct with the product of the `Ext`s and so needs no derived-category coprod
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 universe w v₁ u₁ v₂ u₂
 
@@ -99,6 +100,7 @@ theorem mono_of_forall_factors_injective {A : Type u₁} [Category.{v₁} A] [Ab
   exact (IsZero.of_mono_zero (kernel f) (Injective.under (kernel f))).eq_of_src _ _
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasExt.{w} A]
   {B : Type u₂} [Category.{v₂} B] [Abelian B] [EnoughInjectives B]
@@ -113,7 +115,7 @@ def extAcyclic (_adj : F ⊣ G) : ObjectProperty A := fun X =>
 omit [Abelian B] [EnoughInjectives B] in
 /-- A zero object is `Ext`-acyclic: every `Ext` class out of it is the identity composed with
 itself, and the identity of a zero object is zero. -/
-lemma extAcyclic_of_isZero (adj : F ⊣ G) {X : A} (hX : IsZero X) : adj.extAcyclic X := by
+lemma extAcyclic_of_isZero (adj : F ⊣ G) {X : A} (hX : IsZero X) : (Adjunction.extAcyclic adj X) := by
   intro I _ n _
   refine subsingleton_of_forall_eq 0 fun x => ?_
   rw [← Ext.mk₀_id_comp x, hX.eq_of_src (𝟙 X) 0]
@@ -123,8 +125,8 @@ omit [Abelian B] [EnoughInjectives B] in
 /-- **`Ext`-acyclicity transports along an isomorphism.** An `Ext` class out of the target
 becomes, after precomposition with the isomorphism, a class out of the source, which vanishes;
 precomposing back with the inverse recovers it. -/
-lemma extAcyclic_of_iso (adj : F ⊣ G) {X Y : A} (e : X ≅ Y) (hX : adj.extAcyclic X) :
-    adj.extAcyclic Y := by
+lemma extAcyclic_of_iso (adj : F ⊣ G) {X Y : A} (e : X ≅ Y) (hX : (Adjunction.extAcyclic adj X)) :
+    (Adjunction.extAcyclic adj Y) := by
   intro I hI n hn
   refine subsingleton_of_forall_eq 0 fun y => ?_
   have h0 : (Ext.mk₀ e.hom).comp y (zero_add n) = 0 :=
@@ -139,10 +141,10 @@ omit [Abelian B] [EnoughInjectives B] in
 coproduct is the product of the `Ext`s (`Abelian.Ext.coproductAddEquiv`). So the generators of
 the class are all that has to be checked. -/
 lemma extAcyclic_coproduct (adj : F ⊣ G) [EnoughInjectives A] {ι : Type*} (X : ι → A)
-    [HasCoproduct X] (hX : ∀ i, adj.extAcyclic (X i)) : adj.extAcyclic (∐ X) := by
+    [HasCoproduct X] (hX : ∀ i, (Adjunction.extAcyclic adj (X i))) : (Adjunction.extAcyclic adj (∐ X)) := by
   intro I hI n hn
   refine subsingleton_of_forall_eq 0 fun x => ?_
-  refine (Ext.coproductAddEquiv X (G.obj I) n).injective ?_
+  refine (Abelian.Ext.coproductAddEquiv X (G.obj I) n).injective ?_
   funext i
   exact @Subsingleton.elim _ (hX i I hI n hn) _ _
 
@@ -162,8 +164,8 @@ same long exact sequence in degree zero: `Ext^1(S.X₃, G I) = 0` makes every ma
 `S.X₁ ⟶ G I` factor through `S.f`, which by adjunction makes every map `F S.X₁ ⟶ I` factor
 through `F S.f`, and `mono_of_forall_factors_injective` concludes. -/
 theorem extAcyclic_shortExact (S : ShortComplex A) (hS : S.ShortExact)
-    (h₂ : adj.extAcyclic S.X₂) (h₃ : adj.extAcyclic S.X₃) :
-    adj.extAcyclic S.X₁ ∧ (S.map F).ShortExact := by
+    (h₂ : (Adjunction.extAcyclic adj S.X₂)) (h₃ : (Adjunction.extAcyclic adj S.X₃)) :
+    (Adjunction.extAcyclic adj S.X₁) ∧ (S.map F).ShortExact := by
   have key : ∀ I : B, Injective I → ∀ (n : ℕ) (x : Ext S.X₁ (G.obj I) n),
       ∃ x₂ : Ext S.X₂ (G.obj I) n, (Ext.mk₀ S.f).comp x₂ (zero_add n) = x := by
     intro I hI n x
@@ -193,16 +195,16 @@ theorem extAcyclic_shortExact (S : ShortComplex A) (hS : S.ShortExact)
 `Ext`-acyclic.** Above the bound they are zero; each step down is the cycles sequence
 `Z^{i}(K) ⟶ K^{i} ⟶ Z^{i+1}(K)`, whose last two terms are `Ext`-acyclic by induction. -/
 lemma extAcyclic_cycles (K : CochainComplex A ℤ) (a : ℤ) [K.IsStrictlyLE a] (hK : K.Acyclic)
-    (hPK : ∀ n, adj.extAcyclic (K.X n)) (n : ℤ) : adj.extAcyclic (K.cycles n) := by
-  have hzero : ∀ m : ℤ, a < m → adj.extAcyclic (K.cycles m) := fun m hm =>
-    adj.extAcyclic_of_isZero ((K.isZero_of_isStrictlyLE a m hm).of_mono (K.iCycles m))
+    (hPK : ∀ n, (Adjunction.extAcyclic adj (K.X n))) (n : ℤ) : (Adjunction.extAcyclic adj (K.cycles n)) := by
+  have hzero : ∀ m : ℤ, a < m → (Adjunction.extAcyclic adj (K.cycles m)) := fun m hm =>
+    (Adjunction.extAcyclic_of_isZero adj ((K.isZero_of_isStrictlyLE a m hm).of_mono (K.iCycles m)))
   by_cases hn : a < n
   · exact hzero n hn
   · refine Int.leInductionDown (m := a + 1) (hzero (a + 1) (by omega)) ?_ n (by omega)
     intro m _ ih
-    exact (adj.extAcyclic_shortExact _
-      (K.cyclesShortComplex_shortExact (i := m - 1) (j := m) (by simp) (hK m))
-      (hPK (m - 1)) ih).1
+    exact ((Adjunction.extAcyclic_shortExact adj _
+      ((HomologicalComplex.cyclesShortComplex_shortExact K (i := m - 1) (j := m) (by simp) (hK m)))
+      (hPK (m - 1)) ih)).1
 
 /-- **`F` carries a bounded above acyclic complex with `Ext`-acyclic terms to an acyclic
 complex.** This is the hypothesis that the criterion of Stacks 0794 leaves open for the left
@@ -213,11 +215,11 @@ is that `F` keep each cycles sequence of the complex short exact, and that is th
 conclusion of `extAcyclic_shortExact` applied to the cycles sequence, whose middle term is a
 term of the complex and whose last term is a group of cycles. -/
 theorem map_acyclic_of_extAcyclic (K : CochainComplex A ℤ) (a : ℤ) [K.IsStrictlyLE a]
-    (hK : K.Acyclic) (hPK : ∀ n, adj.extAcyclic (K.X n)) :
+    (hK : K.Acyclic) (hPK : ∀ n, (Adjunction.extAcyclic adj (K.X n))) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).Acyclic :=
   CochainComplex.acyclic_mapHomologicalComplex_of_cyclesShortExact F K fun i j hij =>
-    (adj.extAcyclic_shortExact _ (K.cyclesShortComplex_shortExact hij (hK j)) (hPK i)
-      (adj.extAcyclic_cycles K a hK hPK j)).2
+    ((Adjunction.extAcyclic_shortExact adj _ ((HomologicalComplex.cyclesShortComplex_shortExact K hij (hK j))) (hPK i)
+      ((Adjunction.extAcyclic_cycles adj K a hK hPK j)))).2
 
 end Adjunction
 
@@ -226,11 +228,12 @@ end CategoryTheory
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Abelian
 namespace CategoryTheory
 section Abstract
 universe v u₁ u₂ u₃ u₄
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 variable {MC : Type u₁} [Category.{v} MC] [Abelian MC] [HasExt.{v} MC] [EnoughInjectives MC]
   {MD : Type u₂} [Category.{v} MD] [Abelian MD] [EnoughInjectives MD]
   {AC : Type u₃} [Category.{v} AC] [Abelian AC] [HasExt.{v} AC]
@@ -238,10 +241,11 @@ variable {MC : Type u₁} [Category.{v} MC] [Abelian MC] [HasExt.{v} MC] [Enough
   {F : MC ⥤ MD} {G : MD ⥤ MC}
 
 /-- The `Ext`-acyclic class of an adjunction contains a zero object. -/
-instance containsZero_extAcyclic (adj : F ⊣ G) : (adj.extAcyclic).ContainsZero :=
-  ⟨_, isZero_zero MC, adj.extAcyclic_of_isZero (isZero_zero MC)⟩
+instance containsZero_extAcyclic (adj : F ⊣ G) : ((Adjunction.extAcyclic adj)).ContainsZero :=
+  ⟨_, isZero_zero MC, (Adjunction.extAcyclic_of_isZero adj (isZero_zero MC))⟩
 
 end Adjunction
 end Abstract
 end CategoryTheory
 end
+end Stacks

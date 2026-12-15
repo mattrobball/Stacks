@@ -46,6 +46,7 @@ each `t ↦ χ(X_t, 𝓕_t ⊗ L_t^{⊗ n})` is locally constant, the condition
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -53,7 +54,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
@@ -74,10 +75,11 @@ theorem MvPolynomial.natDegree_aeval_X_le {R σ : Type*} [CommRing R] (P : MvPol
   exact (MvPolynomial.le_totalDegree hd).trans_eq' rfl
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **The twisted Euler characteristic at a point lives on a proper space of bounded
 dimension.**  For an object `(T, 𝓕)` of `Coh_{X/B}` and `t ∈ T`, there are a proper algebraic
@@ -90,7 +92,7 @@ theorem exists_twistedEuler_eq_eulerCharacteristic_and_dimension_le
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t : A.testScheme) :
-    ∃ (Z : AlgebraicSpaces B (Spec (.of (A.testScheme.residueField t)))
+    ∃ (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of (A.testScheme.residueField t)))
         (B.residueField_spec_contains A.T.left.left.property t))
       (hf : IsProper B _ _ (toYonedaId B _ _ Z.obj))
       (G ℒ : Modules.{u, u} B _ _ Z.obj Z.property)
@@ -108,7 +110,7 @@ theorem exists_twistedEuler_eq_eulerCharacteristic_and_dimension_le
               (fun _ => n))
           (hcoh _)) ∧
       ∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ (A.fibreSpace t).obj),
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a →
         Function.Surjective (pointsMap B S hS (yoneda.obj U) a) →
         dimension B _ _ Z.obj Z.property ≤ topologicalKrullDim ((BigFppfOver.toScheme B S
@@ -128,7 +130,7 @@ theorem exists_twistedEuler_eq_eulerCharacteristic_and_dimension_le
   have hL' := isInvertible_smallerBaseModules B _ S _ hS (A.pointSchemeHom' t) Zsp φZ
     (closedSubspaceTwist L A t Zc)
   have hnoeth : Fact (HasEtaleLocalProperty B _ _ (A.closedSubspaceOverPoint t Zc).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper (A.testScheme.residueField t) B _
       (A.closedSubspaceOverPoint t Zc).obj (A.closedSubspaceOverPoint t Zc).property _ hf⟩
   have hGcoh := @isCoherent_smallerBaseModules B _ S _ hS (A.pointSchemeHom' t) Zsp φZ hnoeth G hG
@@ -171,7 +173,7 @@ theorem isPolynomialOfDegreeLE_twistedEuler_of_chart (L : Modules.{u, u} B S hS 
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t : A.testScheme) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (A.fibreSpace t).obj)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hs : Function.Surjective (pointsMap B S hS (yoneda.obj U) a)) {d : ℕ}
     (hd : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) ≤ d) :
@@ -186,7 +188,7 @@ theorem isPolynomialOfDegreeLE_twistedEuler_of_chart (L : Modules.{u, u} B S hS 
       rw [(BigFppfOver.toScheme B _ _).map_id c]
       infer_instance
     have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B _ (B.residueField_spec_contains A.T.left.left.property t))) :=
       MorphismProperty.RespectsIso.inverseImage _ _
     exact MorphismProperty.relative.of_exists fun c g =>
@@ -217,12 +219,12 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler_of_isAffine
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
-    (A : CoherentObject D) (hT : IsAffine A.testScheme) (t₀ : A.testScheme) :
+    (A : CoherentObject D) (hT : AlgebraicGeometry.IsAffine A.testScheme) (t₀ : A.testScheme) :
     ∃ V ∈ 𝓝 t₀, ∃ d : ℕ, ∀ t ∈ V, IsPolynomialOfDegreeLE (twistedEuler L A t) d := by
   obtain ⟨U, hUaff, hUs⟩ :=
     exists_isAffine_isSurjective_chart_baseChangeSpace B S hS D.f D.finitePresentation.2.1 A.T hT
   let a : yoneda.obj U.obj.left ⟶ (D.space A.T).obj := U.obj.hom
-  have ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := U.property
   let α : U.obj.left ⟶ A.T.left := Yoneda.fullyFaithful.preimage (a ≫ (D.projection A.T).hom)
   have hα : yoneda.map α = a ≫ (D.projection A.T).hom := Functor.FullyFaithful.map_preimage _ _
@@ -232,9 +234,9 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler_of_isAffine
       (isLocallyOfFinitePresentation_projection D A.T) (φ := ObjectProperty.homMk a)
       ((isEtale_iff_presheaf_of_yoneda B S hS a).2 ha)
       (ObjectProperty.hom_ext _ hα.symm)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map α) :=
-    quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map α) :=
+    AlgebraicGeometry.quasiCompact_of_compactSpace _
   obtain ⟨V, hV, d, hd⟩ :=
     exists_mem_nhds_topologicalKrullDim_fiber_le ((BigFppfOver.toScheme B S hS).map α) t₀
   refine ⟨V, hV, d, fun t ht => ?_⟩
@@ -261,10 +263,10 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler_of_isAffine
   have sq : IsPullback (yoneda.map (pullback.fst α pS)) c a
       (D.relativeMap (A.pointTestHom t)).hom :=
     IsPullback.of_bot Hout hc₁.symm Hfib
-  have hcet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq ha
-  have hcs : Function.Surjective (pointsMap B S hS (yoneda.obj (pullback α pS)) c) :=
+  have hcs : Function.Surjective (pointsMap B S hS (yoneda.obj (Limits.pullback α pS)) c) :=
     isSurjective_baseChange_of_isPullback (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS _) (A.fibreSpace t).property (D.space A.T).property sq
       (show Function.Surjective (pointsMap B S hS _ a) from hUs)
@@ -276,7 +278,7 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler_of_isAffine
     (IsPullback.of_hasPullback α pS).map (BigFppfOver.toScheme B S hS)
   let e := hsq.isoIsPullback _ _ (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map α)
     (A.testScheme.fromSpecResidueField t))
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
+  rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph]
   exact hd t ht
 
 /-- **The degrees of the Hilbert polynomials are locally bounded.**  For an object `(T, 𝓕)` of
@@ -291,7 +293,7 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t₀ : A.testScheme) :
     ∃ V ∈ 𝓝 t₀, ∃ d : ℕ, ∀ t ∈ V, IsPolynomialOfDegreeLE (twistedEuler L A t) d := by
-  obtain ⟨W, hW, ht₀W, -⟩ := exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top t₀)
+  obtain ⟨W, hW, ht₀W, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top t₀)
   let W' : ((BigFppfOver.toScheme B S hS).obj A.T.left).affineOpens := ⟨W, hW⟩
   let j := affineOpenSpecSiteHom B S hS A.T.left W'
   let T' : SchemesOver D.Y := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map j ≫ A.T.hom)
@@ -302,8 +304,8 @@ theorem exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler
   have hm : ∀ s : A'.testScheme, m.baseScheme s = hW.fromSpec s := fun s => by
     change (BigFppfOver.toScheme B S hS).map j s = hW.fromSpec s
     rw [map_affineOpenSpecSiteHom]
-  have hA' : IsAffine A'.testScheme :=
-    inferInstanceAs (IsAffine (Spec Γ((BigFppfOver.toScheme B S hS).obj A.T.left, W)))
+  have hA' : AlgebraicGeometry.IsAffine A'.testScheme :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj A.T.left, W)))
   obtain ⟨s₀, hs₀⟩ : t₀ ∈ Set.range hW.fromSpec := by rwa [hW.range_fromSpec]
   obtain ⟨V, hV, d, hd⟩ := A'.exists_mem_nhds_isPolynomialOfDegreeLE_twistedEuler_of_isAffine L
     hA' s₀
@@ -322,8 +324,9 @@ end LocalBound
 end AlgebraicGeometry.Space.CoherentObject
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **`Coh^{P, L}_{X/B}` is cut out by an open and closed condition once the twisted Euler
 characteristics are locally constant.**  If for every object `(T, 𝓕)` of `Coh_{X/B}` and every
@@ -344,3 +347,4 @@ theorem isOpenAndClosedCondition_hasHilbertPolynomial_of_forall_isLocallyConstan
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

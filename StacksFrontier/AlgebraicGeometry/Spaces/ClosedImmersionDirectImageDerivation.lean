@@ -62,17 +62,19 @@ The closed-immersion hypothesis is used only through the counit, i.e. only to kn
   for whose exactness at the middle term this is an input.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X Bb : AlgebraicSpaces B S hS}
 
 /-- The base map of `i_*𝒪_Z` over `B`: the structure map of `b` followed by the direct-image form
@@ -151,3 +153,4 @@ lemma directImageDerivationEquiv_postcomp (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

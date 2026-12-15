@@ -21,15 +21,17 @@ morphisms are thickenings. This file isolates the second condition.
   condition and has a presentation by thickenings.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The geometric half of the definition of an affine formal algebraic space: an fppf sheaf is
 the colimit of a directed diagram of affine schemes over `S` all of whose transition morphisms
@@ -44,7 +46,7 @@ abbrev HasThickeningPresentation (X : FppfSheaf B S hS) : Prop :=
             ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
           Nonempty (X ≅ colimit
             (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 /-- An affine formal algebraic space is exactly an fppf sheaf satisfying the set-theoretic
 condition and admitting a presentation by affine thickenings
@@ -58,3 +60,4 @@ theorem isAffineFormalAlgebraicSpace_iff_hasThickeningPresentation (X : FppfShea
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

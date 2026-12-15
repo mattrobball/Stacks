@@ -54,7 +54,7 @@ tautological surjection `taut`. Unfolding `taut` and `proj`, this is
 `Stacks.Chow.SectionZeroScheme.bundleSectionOf (module 𝒞) (bundlePieces (module 𝒞)) (sectionT 𝒞)`.
 -/
 def coordT : Γ(twist 𝒞, ⊤) :=
-  Scheme.Modules.Hom.app (taut 𝒞) ⊤ (pullbackGlobalSections (proj 𝒞) (module 𝒞) (sectionT 𝒞))
+  Scheme.Modules.Hom.app (taut 𝒞) ⊤ (AlgebraicGeometry.pullbackGlobalSections (proj 𝒞) (module 𝒞) (sectionT 𝒞))
 
 /-- **The open `C = {T ≠ 0}` of the projective completion**: the complement of the zero scheme of
 `T`. -/
@@ -75,7 +75,7 @@ instance isOpenImmersion_chart : IsOpenImmersion (chart 𝒞 V hV) :=
 /-- The degree-one element `T` of `Γ(V, Sym^*(𝒞)[T])`. -/
 def chartT : (symAlg 𝒞).grading V 1 :=
   ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1
-      ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
         ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞))),
     (symAlg 𝒞).of_mem_grading V _⟩
 
@@ -85,7 +85,7 @@ theorem chart_preimage_openT :
       AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V)
         ((chartT 𝒞 V : (symAlg 𝒞).grading V 1) : (symAlg 𝒞).sectionRing V) := by
   have hadj := adjoin_grading_one_eq_top (module 𝒞) V (bundlePieces (module 𝒞)) hV
-  have := algebraicGeometry_isInvertible_twistingSheaf ((symAlg 𝒞).grading V) hadj ((1 : ℕ) : ℤ)
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf ((symAlg 𝒞).grading V) hadj ((1 : ℕ) : ℤ)
   have hsupp := AlgebraicGeometry.ProjectiveSpectrum.Proj.support_zeroScheme_degreeSection_one
     ((symAlg 𝒞).grading V) hadj (chartT 𝒞 V)
   have hcomap : (Stacks.Divisors.zeroScheme (space 𝒞) (twist 𝒞) (coordT 𝒞)).comap

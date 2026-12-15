@@ -155,13 +155,13 @@ then the derived functor of the comparison `Stacks.CategoryHomology.colimitRestr
 two colimits. -/
 lemma homologyMapAux_id_eq (f : C' ⥤ C) (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) (n : ℕ) :
     homologyMapAux.{u, u', v} f (𝟙 (f.op ⋙ F)) n =
-      Functor.leftDerivedCompApp (presheafRestriction.{u, u', v} f)
+      CategoryTheory.Functor.leftDerivedCompApp (presheafRestriction.{u, u', v} f)
           (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _) n F ≫
         (NatTrans.leftDerived (colimitRestrictionPre.{u, u', v} f) n).app F := by
   rw [ProjectiveResolution.leftDerived_app_eq (colimitRestrictionPre.{u, u', v} f)
     (ProjectiveResolution.of F) n]
-  dsimp only [homologyMapAux, Functor.leftDerivedCompApp, Functor.leftDerivedCompAppOf,
-    ProjectiveResolution.transferHomology]
+  dsimp only [homologyMapAux, CategoryTheory.Functor.leftDerivedCompApp, CategoryTheory.Functor.leftDerivedCompAppOf,
+    CategoryTheory.ProjectiveResolution.transferHomology]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Functor.comp_map]
   rw [← Functor.map_comp_assoc]
   rfl
@@ -169,11 +169,11 @@ lemma homologyMapAux_id_eq (f : C' ⥤ C) (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u 
 /-- **The canonical maps on homology with identity coefficients, as a morphism of homological
 δ-functors.** -/
 def homologyMapAuxDeltaHom (f : C' ⥤ C) :
-    ((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedHomologicalDeltaFunctor).precomp
+    ((CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _))).precomp
         (presheafRestriction.{u, u', v} f) ⟶
-      (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedHomologicalDeltaFunctor :=
-  Functor.leftDerivedCompDeltaHom (presheafRestriction.{u, u', v} f) colim ≫
-    NatTrans.leftDerivedDeltaFunctorHom (colimitRestrictionPre.{u, u', v} f)
+      (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _)) :=
+  CategoryTheory.Functor.leftDerivedCompDeltaHom (presheafRestriction.{u, u', v} f) colim ≫
+    CategoryTheory.NatTrans.leftDerivedDeltaFunctorHom (colimitRestrictionPre.{u, u', v} f)
 
 /-- The components of `Stacks.CategoryHomology.homologyMapAuxDeltaHom` are the canonical maps on
 homology with identity coefficients. -/

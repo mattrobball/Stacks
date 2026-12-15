@@ -61,16 +61,18 @@ supplied by `AlgebraicGeometry.Space.AffineChartSystem.limitBridgeOfBaseChangeSi
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
 
 /-! ### The cover of the relation, for arbitrary limit bridges -/
@@ -115,7 +117,7 @@ theorem exists_relationCover_stages_limitBridges {U₀ : BigAffineFppf B S hS}
   obtain ⟨T, τ, υ, hT, hτe, -⟩ := exists_etale_kernelPair B S hS f₀ hf₀
   have hU₀c : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) := by
-    have : IsAffine
+    have : AlgebraicGeometry.IsAffine
         ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) :=
       U₀.property
     infer_instance
@@ -278,7 +280,7 @@ theorem isSectionsColimit_of_isQuasicoherent_of_limitBridge (hX : IsAlgebraicSpa
     (LB : ∀ (V : BigAffineFppf B S hS)
       (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V) ⟶ A.system.obj (op A.base)),
       AffineChartSystem.LimitBridge (A.chartSystem V g))
-    (hF₀ : F₀.IsQuasicoherentOnSite) :
+    (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) :
     A.IsSectionsColimit F₀ hX := by
   obtain ⟨U₀, f₀, hf₀, hsurj⟩ :=
     LimitSituation.exists_affine_isSurjective_etaleChart_stage B S hS A A.base
@@ -350,7 +352,7 @@ statement is false, by `AlgebraicGeometry.Space.Refute07SI.not_forall_isSections
   as an index set below the cutoff with uniformly bounded base changes of the stages; with no \
   size condition the statement is false, Refute07SI.not_forall_isSectionsColimit"]
 theorem isSectionsColimit_of_baseChangeSizeBounded (hI : #A.I < B.cutoff)
-    (hB : BaseChangeSizeBounded B S hS A.system) (hF₀ : F₀.IsQuasicoherentOnSite) :
+    (hB : BaseChangeSizeBounded B S hS A.system) (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) :
     A.IsSectionsColimit F₀ (A.isAlgebraicSpace_of_baseChangeSizeBounded hI hB) :=
   A.isSectionsColimit_of_isQuasicoherent_of_limitBridge F₀ _
     (A.chartLimitBridgeOfBaseChangeSizeBounded hI hB) hF₀
@@ -358,3 +360,4 @@ theorem isSectionsColimit_of_baseChangeSizeBounded (hI : #A.I < B.cutoff)
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

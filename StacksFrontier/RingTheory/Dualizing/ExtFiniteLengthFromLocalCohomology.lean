@@ -76,14 +76,14 @@ namespace Dualizing
 /-- **Linearly equivalent modules have linearly equivalent dual Ext modules.** The comparison is
 precomposition with the corresponding isomorphism of `ModuleCat` objects, whose inverse is
 precomposition with the inverse isomorphism. -/
-def linearEquiv_moduleExtInto_of_linearEquiv {A : Type u} [CommRing A] {M N : Type v}
+def _root_.Stacks.Dualizing.linearEquiv_moduleExtInto_of_linearEquiv {A : Type u} [CommRing A] {M N : Type v}
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] (e : M ≃ₗ[A] N)
     (K : DerivedCategory (ModuleCat.{v} A)) (i : ℤ) :
-    moduleExtInto N K i ≃ₗ[A] moduleExtInto M K i :=
-  LinearEquiv.ofLinearMap (objExtPrecomp e.toModuleIso.hom K i)
-    (objExtPrecomp e.toModuleIso.inv K i)
-    (by rw [← objExtPrecomp_comp, Iso.hom_inv_id, objExtPrecomp_id])
-    (by rw [← objExtPrecomp_comp, Iso.inv_hom_id, objExtPrecomp_id])
+    Stacks.Dualizing.moduleExtInto N K i ≃ₗ[A] Stacks.Dualizing.moduleExtInto M K i :=
+  LinearEquiv.ofLinearMap (Stacks.Dualizing.objExtPrecomp e.toModuleIso.hom K i)
+    (Stacks.Dualizing.objExtPrecomp e.toModuleIso.inv K i)
+    (by rw [← Stacks.Dualizing.objExtPrecomp_comp, Iso.hom_inv_id, Stacks.Dualizing.objExtPrecomp_id])
+    (by rw [← Stacks.Dualizing.objExtPrecomp_comp, Iso.inv_hom_id, Stacks.Dualizing.objExtPrecomp_id])
 
 /-- **The dual Ext module has finite length once the local cohomology is finite.** Let `(A, 𝔪)`
 be a Noetherian local ring with a normalized dualizing complex `ω` and let `M` be a finite
@@ -93,26 +93,26 @@ Both modules are finite — the dual Ext by part (1) of [Stacks, Tag 0DWZ] — a
 annihilator by part (5) of that tag, so they have the same support. The support of a local
 cohomology module with support in `V(𝔪)` is contained in `V(𝔪)`, which is the closed point, and a
 finite module supported at the closed point has finite length. -/
-theorem isFiniteLength_moduleExtInto_of_finite_localCohomology
+theorem _root_.Stacks.Dualizing.isFiniteLength_moduleExtInto_of_finite_localCohomology
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsNormalizedDualizingComplex.{u, u} ω)
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M] (i : ℤ)
     (hfin : Module.Finite A (Stacks.LocalCohomology.localCohomologyWithSupportIn.{u, 0} A
       (PrimeSpectrum.zeroLocus ((IsLocalRing.maximalIdeal A : Ideal A) : Set A))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) i)) :
-    IsFiniteLength A (moduleExtInto M ω (-i)) := by
-  have hEfin : Module.Finite A (moduleExtInto M ω (-i)) := moduleExtInto_finite ω hω i
-  rcases subsingleton_or_nontrivial (moduleExtInto M ω (-i)) with _ | hnt
+    IsFiniteLength A (Stacks.Dualizing.moduleExtInto M ω (-i)) := by
+  have hEfin : Module.Finite A (Stacks.Dualizing.moduleExtInto M ω (-i)) := Stacks.Dualizing.moduleExtInto_finite ω hω i
+  rcases subsingleton_or_nontrivial (Stacks.Dualizing.moduleExtInto M ω (-i)) with _ | hnt
   · exact IsFiniteLength.of_subsingleton
-  · refine isFiniteLength_of_support ?_
-    have hann : Module.annihilator A (moduleExtInto M ω (-i)) =
+  · refine Stacks.isFiniteLength_of_support ?_
+    have hann : Module.annihilator A (Stacks.Dualizing.moduleExtInto M ω (-i)) =
         Module.annihilator A (Stacks.LocalCohomology.localCohomologyWithSupportIn.{u, 0} A
           (PrimeSpectrum.zeroLocus ((IsLocalRing.maximalIdeal A : Ideal A) : Set A))
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) i) :=
-      annihilator_moduleExtInto_eq_annihilator_localCohomology M ω hω i
-    have hsupp : Module.support A (moduleExtInto M ω (-i)) ⊆ {closedPoint A} := by
+      Stacks.Dualizing.annihilator_moduleExtInto_eq_annihilator_localCohomology M ω hω i
+    have hsupp : Module.support A (Stacks.Dualizing.moduleExtInto M ω (-i)) ⊆ {closedPoint A} := by
       rw [Module.support_eq_zeroLocus, hann, ← Module.support_eq_zeroLocus,
-        ← AlgebraicGeometry.zeroLocus_maximalIdeal_eq_singleton A]
+        ← Stacks.AlgebraicGeometry.zeroLocus_maximalIdeal_eq_singleton A]
       exact Stacks.LocalCohomology.support_localCohomologyWithSupportIn_subset.{u, 0} _ _ i
     rcases Set.subset_singleton_iff_eq.mp hsupp with hempty | heq
     · exact absurd (Module.support_eq_empty_iff.mp hempty) (not_subsingleton _)
@@ -146,13 +146,13 @@ theorem finite_localCohomology_globalSections_pushforward_of_isInvertible
   set G := (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj F
   obtain ⟨hcG, -⟩ :=
     isCoherent_isReflexive_pushforward_puncturedSpectrum A F (le_trans (by decide) hdepth)
-  have : _root_.SheafOfModules.IsCoherent G := hcG
+  have : Root.SheafOfModules.IsCoherent G := hcG
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have hMfin : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj G) :=
     finite_globalSections_of_isCoherent G hcG
-  have hFL : Scheme.Modules.IsFiniteLocallyFree
+  have hFL : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       (G.restrict (Stacks.Divisors.puncturedSpectrum A).ι) :=
-    Scheme.Modules.IsFiniteLocallyFree.of_iso
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       ((Scheme.Modules.restrictFunctorAdjCounitIso
         (Stacks.Divisors.puncturedSpectrum A).ι).app F).symm
       (isFiniteLocallyFree_of_isInvertible_scheme _ F)

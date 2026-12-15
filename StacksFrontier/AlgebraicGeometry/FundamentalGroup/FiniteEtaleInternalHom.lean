@@ -813,9 +813,9 @@ private theorem exists_affineOpen_containing_finite_of_isAffine
   let : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp (by
     simpa [U] using isCompact_iUnion fun x => (hV x).isCompact)
   have : QuasiCompact (U.ι ≫ f) := (quasiCompact_iff_compactSpace _).mpr inferInstance
-  have : IsQuasiAffineHom (U.ι ≫ f) := isQuasiAffineHom_of_locallyQuasiFinite (U.ι ≫ f)
+  have : AlgebraicGeometry.IsQuasiAffineHom (U.ι ≫ f) := AlgebraicGeometry.isQuasiAffineHom_of_locallyQuasiFinite (U.ι ≫ f)
   have : Scheme.IsQuasiAffine ((⊤ : U.toScheme.Opens) : Scheme) := by
-    simpa using (isQuasiAffineHom_iff (U.ι ≫ f)).mp inferInstance (⊤ : Y.Opens)
+    simpa using (AlgebraicGeometry.isQuasiAffineHom_iff (U.ι ≫ f)).mp inferInstance (⊤ : Y.Opens)
       (isAffineOpen_top Y)
   let : U.toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion U.toScheme.topIso.inv
   obtain ⟨W, hW, hEW⟩ :=
@@ -854,7 +854,7 @@ private theorem relativeHom_isRepresentable {S Z X : Scheme.{u}} (f : Z ⟶ S) (
 copies of the base after base change to an étale neighbourhood of the point. -/
 private theorem exists_etaleBaseChange_sigmaIso {X : Scheme.{u}} (U : Over X)
     [IsFinite U.hom] [Etale U.hom] (x : X) :
-    ∃ (N : EtaleNeighborhood X x) (n : ℕ),
+    ∃ (N : AlgebraicGeometry.EtaleNeighborhood X x) (n : ℕ),
       Nonempty
         (Over.mk (Sigma.desc (fun _ : Fin n => 𝟙 N.scheme)) ≅
           (Over.pullback N.toBase).obj U) := by
@@ -881,7 +881,7 @@ private theorem exists_etaleBaseChange_sigmaIso {X : Scheme.{u}} (U : Over X)
 over every member of an fppf covering of `X` by étale neighbourhoods of its points. -/
 private theorem exists_fppfCover_etaleNeighborhoods {X : Scheme.{u}} (U : Over X)
     [IsFinite U.hom] [Etale U.hom] :
-    ∃ (N : ∀ x : X, EtaleNeighborhood X x) (n : X → ℕ),
+    ∃ (N : ∀ x : X, AlgebraicGeometry.EtaleNeighborhood X x) (n : X → ℕ),
       (∀ x, Nonempty
         (Over.mk (Sigma.desc (fun _ : Fin (n x) => 𝟙 (N x).scheme)) ≅
           (Over.pullback (N x).toBase).obj U)) ∧

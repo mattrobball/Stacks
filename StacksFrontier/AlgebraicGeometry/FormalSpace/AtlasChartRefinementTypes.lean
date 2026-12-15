@@ -50,15 +50,17 @@ other side of the equivalence, the transfer of countable indexing along that mor
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The refinement of a countably indexed atlas against an affine étale chart.** Let `X` be a
 formal algebraic space over `S` with an atlas as in Definition **Stacks 0AIM** all of whose
@@ -79,7 +81,7 @@ theorem exists_countablyIndexed_affineEtaleFamily_over_chart
     ∃ (K : Type (u + 1)) (U : K → FppfSheaf B S hS) (w : ∀ k, U k ⟶ Y),
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (U k)) ∧
       (∀ k, IsRepresentableEtale B S hS (w k)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) ∧
       ∀ k, IsCountablyIndexed B S hS (U k) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨I, Xi, fi, hXiaff, hXiet, hXicov, hXicount⟩ := hatlas
@@ -92,3 +94,4 @@ theorem exists_countablyIndexed_affineEtaleFamily_over_chart
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

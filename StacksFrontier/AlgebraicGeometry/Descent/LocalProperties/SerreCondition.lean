@@ -38,11 +38,13 @@ descent is the faithfully flat descent of `(Sₖ)`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Serre's condition `(Sₖ)` at every prime of a commutative ring. -/
 @[ega "IV 7.5.3"]
@@ -64,7 +66,7 @@ lemma minDepth_iff_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
 
 /-- Serre's condition `(Sₖ)` at a point is read through any morphism inducing an isomorphism
 on the stalk there. -/
-theorem minDepth_iff_of_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem minDepth_iff_of_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     [IsIso (f.stalkMap x)] (k : ℕ) :
     (min (k : WithBot ℕ∞) (ringKrullDim (X.presheaf.stalk x)) ≤
         (Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -77,10 +79,10 @@ theorem minDepth_iff_of_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 
 /-- On an affine scheme, condition `(Sₖ)` is the inequality at every prime of the ring of
 global sections. -/
-private lemma hasPropertySk_iff_minDepthAtPrimes (X : Scheme.{u}) [IsAffine X]
-    [IsLocallyNoetherian X] (k : ℕ) :
+private lemma hasPropertySk_iff_minDepthAtPrimes (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (k : ℕ) :
     HasPropertySk X k ↔ MinDepthAtPrimes Γ(X, ⊤) k := by
-  have hU : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens) := AlgebraicGeometry.isAffineOpen_top X
   rw [hasPropertySk_iff]
   constructor
   · intro h q hq
@@ -105,42 +107,42 @@ private lemma hasPropertySk_iff_minDepthAtPrimes (X : Scheme.{u}) [IsAffine X]
 
 /-- Condition `(Sₖ)` passes from the target to the source of a morphism that is an isomorphism
 on all stalks. -/
-private lemma hasPropertySk_of_isIso_stalkMap {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [∀ x, IsIso (f.stalkMap x)] (k : ℕ)
+private lemma hasPropertySk_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [∀ x, IsIso (f.stalkMap x)] (k : ℕ)
     (h : HasPropertySk Y k) : HasPropertySk X k :=
   hasPropertySk_iff X k |>.2 fun x =>
     (minDepth_iff_of_stalkMap f x k).mpr (hasPropertySk_iff Y k |>.1 h (f x))
 
 private instance hasPropertySk_isClosedUnderIsomorphisms (k : ℕ) :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k) where
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k) where
   of_iso {X Y} e hX := by
-    have : IsLocallyNoetherian X := hX.1
-    have hY : IsLocallyNoetherian Y := isLocallyNoetherian_of_isOpenImmersion e.inv
+    have : AlgebraicGeometry.IsLocallyNoetherian X := hX.1
+    have hY : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv
     exact ⟨hY, hasPropertySk_of_isIso_stalkMap e.inv k hX.2⟩
 
 private instance hasPropertySk_isLocal_zariski (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k)
-      Scheme.zariskiPrecoverage := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage := by
   refine isLocal_zariskiPrecoverage_of_openCover _ ?_ ?_
   · intro X U hX
-    have : IsLocallyNoetherian X := hX.1
-    have hU : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+    have : AlgebraicGeometry.IsLocallyNoetherian X := hX.1
+    have hU : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
     exact ⟨hU, hasPropertySk_of_isIso_stalkMap U.ι k hX.2⟩
   · intro X U hU h
-    have hN : IsLocallyNoetherian X :=
-      (isLocallyNoetherian_iff_openCover (X.openCoverOfIsOpenCover U hU)).2 fun x => (h x).1
+    have hN : AlgebraicGeometry.IsLocallyNoetherian X :=
+      (AlgebraicGeometry.isLocallyNoetherian_iff_openCover (X.openCoverOfIsOpenCover U hU)).2 fun x => (h x).1
     refine ⟨hN, hasPropertySk_iff X k |>.2 fun x => ?_⟩
     obtain ⟨i, hxi⟩ := hU.exists_mem x
     let y : (U i).toScheme := ⟨x, hxi⟩
-    have : IsLocallyNoetherian (U i).toScheme := (h i).1
+    have : AlgebraicGeometry.IsLocallyNoetherian (U i).toScheme := (h i).1
     exact (minDepth_iff_of_stalkMap (U i).ι y k).mp (hasPropertySk_iff _ k |>.1 (h i).2 y)
 
 /-- Every localization of a local complete intersection over a field is maximal
 Cohen–Macaulay, hence satisfies the `(Sₖ)` inequality. -/
 private lemma minDepth_of_isLocalCompleteIntersection {K A : Type*} [Field K] [CommRing A]
-    [Algebra K A] (hA : _root_.IsLocalCompleteIntersection K A) (Q : Ideal A) [Q.IsPrime]
+    [Algebra K A] (hA : IsLocalCompleteIntersection K A) (Q : Ideal A) [Q.IsPrime]
     (k : ℕ) :
     min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime Q)) ≤
       (Module.depth (Localization.AtPrime Q)
@@ -154,41 +156,41 @@ for syntomic coverings. -/
 @[stacks 036A]
 instance isLocallyNoetherian_and_hasPropertySk_isLocal_syntomic (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k)
-      (Scheme.precoverage @Syntomic) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k)
+      (AlgebraicGeometry.Scheme.precoverage @Syntomic) := by
   refine isLocal_syntomicPrecoverage_of_affine
-    (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k) ?_ ?_
+    (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k) ?_ ?_
   · intro X S hX hS f hf hSprop
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : IsLocallyNoetherian S := hSprop.1
-    let : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
-    let : LocallyOfFiniteType f :=
-      LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp inferInstance
-    have hNoethX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    have : IsNoetherianRing Γ(X, ⊤) := hNoethX.component_noetherian ⟨⊤, isAffineOpen_top X⟩
-    have : IsNoetherianRing Γ(S, ⊤) := hSprop.1.component_noetherian ⟨⊤, isAffineOpen_top S⟩
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.IsLocallyNoetherian S := hSprop.1
+    let : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
+    let : AlgebraicGeometry.LocallyOfFiniteType f :=
+      AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp inferInstance
+    have hNoethX : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    have : IsNoetherianRing Γ(X, ⊤) := hNoethX.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
+    have : IsNoetherianRing Γ(S, ⊤) := hSprop.1.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
     have hUV : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens) := by simp
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ hUV).hom.toAlgebra
     have hAlg : Algebra.Syntomic Γ(S, ⊤) Γ(X, ⊤) := by
-      have hiff : Syntomic f ↔ ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens)
-          (_ : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
+      have hiff : Syntomic f ↔ ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens)
+          (_ : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
             letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
             Algebra.Syntomic Γ(S, V) Γ(X, U) := (syntomic_tfae f).out 1 2
-      exact hiff.mp hf ⊤ (isAffineOpen_top X) ⊤ (isAffineOpen_top S) hUV
+      exact hiff.mp hf ⊤ (AlgebraicGeometry.isAffineOpen_top X) ⊤ (AlgebraicGeometry.isAffineOpen_top S) hUV
     refine ⟨hNoethX, hasPropertySk_iff_minDepthAtPrimes X k |>.2 ?_⟩
     refine min_le_depth_atPrime_of_flat (fun p hp Q hQ => ?_)
       (hasPropertySk_iff_minDepthAtPrimes S k |>.1 hSprop.2)
     exact minDepth_of_isLocalCompleteIntersection
       (Algebra.Syntomic.isLocalCompleteIntersection_fiber (R := Γ(S, ⊤)) (S := Γ(X, ⊤)) p) Q k
   · intro X S hX hS f hf hsurj hXprop
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : IsLocallyNoetherian X := hXprop.1
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.IsLocallyNoetherian X := hXprop.1
     have hff : (f.appTop).hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨flat hf, hsurj⟩
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨flat hf, hsurj⟩
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
-    have : IsNoetherianRing Γ(X, ⊤) := hXprop.1.component_noetherian ⟨⊤, isAffineOpen_top X⟩
+    have : IsNoetherianRing Γ(X, ⊤) := hXprop.1.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
     have : Module.FaithfullyFlat Γ(S, ⊤) Γ(X, ⊤) := by
       rw [← RingHom.faithfullyFlat_algebraMap_iff]
       simpa [RingHom.algebraMap_toAlgebra] using hff
@@ -196,10 +198,11 @@ instance isLocallyNoetherian_and_hasPropertySk_isLocal_syntomic (k : ℕ) :
       isNoetherianRing_and_min_le_depth_atPrime_of_faithfullyFlat
         (R := Γ(S, ⊤)) (S := Γ(X, ⊤)) (k := k)
         (hasPropertySk_iff_minDepthAtPrimes X k |>.1 hXprop.2)
-    have hNoethS : IsLocallyNoetherian S :=
-      (isLocallyNoetherian_iff_of_iSup_eq_top
-        (S := fun _ : Unit => ⟨⊤, isAffineOpen_top S⟩) (by simp)).2 fun _ => by
+    have hNoethS : AlgebraicGeometry.IsLocallyNoetherian S :=
+      (AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top
+        (S := fun _ : Unit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (by simp)).2 fun _ => by
           simpa using hNoethR
     exact ⟨hNoethS, hasPropertySk_iff_minDepthAtPrimes S k |>.2 hRsk⟩
 
 end AlgebraicGeometry
+end Stacks

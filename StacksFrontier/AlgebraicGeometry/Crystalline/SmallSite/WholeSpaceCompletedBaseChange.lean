@@ -57,6 +57,7 @@ the completed tensor product being the `p`-adic completion
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,8 +67,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -120,8 +121,8 @@ variable (p k : ℕ) {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
 /-- A pure tensor `b ⊗ (a • m)` with `a ∈ (p)^k` lies in `(p)^k (B ⊗_A M)`. -/
 theorem tmul_mem_pow_smul_top_of_mem (b : B) {m : M}
-    (hm : m ∈ (pAdicIdeal (A := A) p) ^ k • (⊤ : Submodule A M)) :
-    b ⊗ₜ[A] m ∈ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) := by
+    (hm : m ∈ (DividedPowers.pAdicIdeal (A := A) p) ^ k • (⊤ : Submodule A M)) :
+    b ⊗ₜ[A] m ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) := by
   refine Submodule.smul_induction_on hm (fun a ha x _ ↦ ?_) (fun x y hx hy ↦ ?_)
   · have hb : b ⊗ₜ[A] (a • x) = algebraMap A B a • (b ⊗ₜ[A] x) := by
       rw [← TensorProduct.smul_tmul, TensorProduct.smul_tmul', algebraMap_smul]
@@ -133,9 +134,9 @@ theorem tmul_mem_pow_smul_top_of_mem (b : B) {m : M}
     exact Submodule.add_mem _ hx hy
 
 /-- A pure tensor `c ⊗ m` with `c ∈ (p)^k` lies in `(p)^k (B ⊗_A M)`. -/
-theorem tmul_mem_pow_smul_top_of_mem_left {c : B} (hc : c ∈ (pAdicIdeal (A := B) p) ^ k)
+theorem tmul_mem_pow_smul_top_of_mem_left {c : B} (hc : c ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k)
     (m : M) :
-    c ⊗ₜ[A] m ∈ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) := by
+    c ⊗ₜ[A] m ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) := by
   have h : c ⊗ₜ[A] m = c • ((1 : B) ⊗ₜ[A] m) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [h]
@@ -189,14 +190,14 @@ theorem surjective_levelTensorReduce (hπBs : Function.Surjective πB)
 
 variable (hπAs : Function.Surjective πA) (hπBs : Function.Surjective πB)
   (hρs : Function.Surjective ρ)
-  (hπBk : ∀ b, πB b = 0 → b ∈ (pAdicIdeal (A := B) p) ^ k)
-  (hρk : ∀ m, ρ m = 0 → m ∈ (pAdicIdeal (A := A) p) ^ k • (⊤ : Submodule A M))
+  (hπBk : ∀ b, πB b = 0 → b ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k)
+  (hρk : ∀ m, ρ m = 0 → m ∈ (DividedPowers.pAdicIdeal (A := A) p) ^ k • (⊤ : Submodule A M))
 
 include hπBk hρk in
 /-- The class of `b ⊗ m` modulo `(p)^k` depends only on `πB b` and `ρ m`. -/
 theorem mk_tmul_eq_of_eq {b b' : B} {m m' : M} (hb : πB b = πB b') (hm : ρ m = ρ m') :
     (Submodule.Quotient.mk (b ⊗ₜ[A] m) :
-        (B ⊗[A] M) ⧸ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M))) =
+        (B ⊗[A] M) ⧸ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M))) =
       Submodule.Quotient.mk (b' ⊗ₜ[A] m') := by
   rw [Submodule.Quotient.eq]
   have h : b ⊗ₜ[A] m - b' ⊗ₜ[A] m' = (b - b') ⊗ₜ[A] m + b' ⊗ₜ[A] (m - m') := by
@@ -211,7 +212,7 @@ theorem mk_tmul_eq_of_eq {b b' : B} {m m' : M} (hb : πB b = πB b') (hm : ρ m 
 /-- The function `(πB b, ρ m) ↦ [b ⊗ m]` underlying `Crystalline.levelTensorLift`, through
 chosen preimages. -/
 def levelTensorLiftFun (x : P) (y : L) :
-    (B ⊗[A] M) ⧸ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) :=
+    (B ⊗[A] M) ⧸ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) :=
   Submodule.Quotient.mk (Function.surjInv hπBs x ⊗ₜ[A] Function.surjInv hρs y)
 
 include hπBk hρk in
@@ -223,7 +224,7 @@ theorem levelTensorLiftFun_apply (b : B) (m : M) :
 include hπBk hρk in
 /-- The biadditive map `(πB b, ρ m) ↦ [b ⊗ m]` underlying `Crystalline.levelTensorLift`. -/
 def levelTensorLiftAux : P →+ L →+
-    (B ⊗[A] M) ⧸ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) where
+    (B ⊗[A] M) ⧸ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) where
   toFun x := AddMonoidHom.mk' (levelTensorLiftFun p k hπBs hρs x) fun y y' ↦ by
     obtain ⟨b, rfl⟩ := hπBs x
     obtain ⟨m, rfl⟩ := hρs y
@@ -250,7 +251,7 @@ include hπB hρ hπAs in
 /-- **The inverse of the reduction modulo `(p)^k`: `P ⊗_{R₀} L → (B ⊗_A M)/(p)^k`,
 `πB b ⊗ ρ m ↦ [b ⊗ m]`.** -/
 def levelTensorLift : P ⊗[R₀] L →+
-    (B ⊗[A] M) ⧸ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) :=
+    (B ⊗[A] M) ⧸ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B (B ⊗[A] M)) :=
   TensorProduct.liftAddHom (levelTensorLiftAux p k hπBs hρs hπBk hρk) fun r x y ↦ by
     obtain ⟨a, rfl⟩ := hπAs r
     obtain ⟨b, rfl⟩ := hπBs x
@@ -273,7 +274,7 @@ theorem levelTensorLift_levelTensorReduce (t : B ⊗[A] M) :
 /-- The ideal `(p)` of `B` maps into itself under the identity, the hypothesis of
 `Crystalline.adicCompletionMapₛₗ` for a linear map. -/
 theorem pAdicIdeal_map_id_le :
-    (pAdicIdeal (A := B) p).map (RingHom.id B) ≤ pAdicIdeal (A := B) p := by
+    (DividedPowers.pAdicIdeal (A := B) p).map (RingHom.id B) ≤ DividedPowers.pAdicIdeal (A := B) p := by
   rw [Ideal.map_id]
 
 include hπB hρ hπAs hπBs hρs hπBk hρk in
@@ -287,7 +288,7 @@ modulo `(p)^k`. -/
 theorem bijective_adicQuotientMap_tensorLiftₛₗ (β : P ⊗[R₀] L →+ L')
     (hβ : Function.Bijective β)
     (hβt : ∀ (b : B) (m : M), β (πB b ⊗ₜ[R₀] ρ m) = ρ' (b • f m))
-    (hρ' : ∀ y, ρ' y = 0 ↔ y ∈ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B M')) :
+    (hρ' : ∀ y, ρ' y = 0 ↔ y ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B M')) :
     Function.Bijective (adicQuotientMap (tensorLiftₛₗ f) (pAdicIdeal_map_id_le p) k) := by
   have hFχ : ∀ t, ρ' (tensorLiftₛₗ f t) = β (levelTensorReduce πA πB ρ hπB hρ t) := by
     intro t
@@ -298,7 +299,7 @@ theorem bijective_adicQuotientMap_tensorLiftₛₗ (β : P ⊗[R₀] L →+ L')
   · rw [injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨t, rfl⟩ := Submodule.mkQ_surjective _ x
-    have hmem : tensorLiftₛₗ f t ∈ (pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B M') :=
+    have hmem : tensorLiftₛₗ f t ∈ (DividedPowers.pAdicIdeal (A := B) p) ^ k • (⊤ : Submodule B M') :=
       (Submodule.Quotient.mk_eq_zero _).1 hx
     have h1 : β (levelTensorReduce πA πB ρ hπB hρ t) = 0 := (hFχ t).symm.trans ((hρ' _).2 hmem)
     have h2 : levelTensorReduce πA πB ρ hπB hρ t = 0 := hβ.1 (h1.trans (map_zero β).symm)
@@ -320,14 +321,14 @@ section Completion
 
 variable (p : ℕ) {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   {M : Type*} [AddCommGroup M] [Module A M] {M' : Type*} [AddCommGroup M'] [Module B M']
-  (f : M →ₛₗ[algebraMap A B] M') [IsAdicComplete (pAdicIdeal (A := B) p) M']
+  (f : M →ₛₗ[algebraMap A B] M') [IsAdicComplete (DividedPowers.pAdicIdeal (A := B) p) M']
 
 /-- **The completed base change `(B ⊗_A M)^∧ → M'`** of a semilinear map into a `p`-adically
 complete module: the completion of `Crystalline.tensorLiftₛₗ` followed by the inverse of the
 structure map `M' → M'^∧`, which is bijective because `M'` is complete. -/
 def completedTensorLiftₛₗ :
-    AdicCompletion (pAdicIdeal (A := B) p) (B ⊗[A] M) →ₗ[B] M' :=
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := B) p) M').symm.toLinearMap ∘ₗ
+    AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) (B ⊗[A] M) →ₗ[B] M' :=
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := B) p) M').symm.toLinearMap ∘ₗ
     adicCompletionMapₛₗ (tensorLiftₛₗ f) (pAdicIdeal_map_id_le p)
 
 /-- The completed base change on the image of an uncompleted tensor. -/
@@ -342,7 +343,7 @@ theorem bijective_completedTensorLiftₛₗ (N : ℕ)
     (hlev : ∀ e : ℕ,
       Function.Bijective (adicQuotientMap (tensorLiftₛₗ f) (pAdicIdeal_map_id_le p) (N + e))) :
     Function.Bijective (completedTensorLiftₛₗ p f) :=
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := B) p) M').symm.bijective.comp
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := B) p) M').symm.bijective.comp
     (adicCompletionMapₛₗ_bijective_of_le _ _ N fun n hn ↦ by
       obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hn
       exact hlev e)
@@ -438,8 +439,8 @@ theorem surjective_levelSectionsScalars (n : SimplexCategory) (e : ℕ) :
 theorem levelSectionsScalars_eq_zero_iff (n : SimplexCategory) (e : ℕ)
     (b : ((wholeSpaceEnvelopeRing hp).obj n : Type u)) :
     levelSectionsScalars hp n e b = 0 ↔
-      b ∈ pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u)) S.p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) := by
+      b ∈ DividedPowers.pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u)) S.p ^
+        (uniformLevel (affineSituation S hp) + e) := by
   rw [levelSectionsScalars_apply, RingEquiv.map_eq_zero_iff]
   exact Ideal.Quotient.eq_zero_iff_mem
 
@@ -567,8 +568,8 @@ variable {Fc} in
 theorem levelSectionsTopReduce_eq_zero_iff (hM : IsSurjectiveComparison Fc.obj.val) (k : ℕ)
     (y : wholeSpaceSections hp Fc ⦋k⦌) :
     levelSectionsTopReduce hp Fc k e y = 0 ↔
-      y ∈ pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj ⦋k⦌ : Type u)) S.p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+      y ∈ DividedPowers.pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj ⦋k⦌ : Type u)) S.p ^
+          (uniformLevel (affineSituation S hp) + e) •
         (⊤ : Submodule ((wholeSpaceEnvelopeRing hp).obj ⦋k⦌ : Type u)
           (wholeSpaceSections hp Fc ⦋k⦌)) := by
   rw [levelSectionsTopReduce_apply, crysSectionTop_eq_zero_iff,
@@ -620,7 +621,7 @@ theorem bijective_adicQuotientMap_wholeSpaceTrans (e : ℕ) :
       ((wholeSpaceDPAlgebra hp).completedRingMap S.p φ).toAlgebra
     Function.Bijective (adicQuotientMap (tensorLiftₛₗ (wholeSpaceTransAlgebraMap hp Fc φ))
       (pAdicIdeal_map_id_le S.p)
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) := by
+      (uniformLevel (affineSituation S hp) + e)) := by
   let := completedRingAlgebra hp φ
   have hM : IsSurjectiveComparison Fc.obj.val :=
     isSurjectiveComparison_of_isSheafCrystal Fc.property.2
@@ -662,7 +663,7 @@ theorem bijective_wholeSpaceBaseChangeHom :
     Function.Bijective (wholeSpaceBaseChangeHom hp Fc φ) := by
   let := completedRingAlgebra hp φ
   exact bijective_completedTensorLiftₛₗ S.p (wholeSpaceTransAlgebraMap hp Fc φ)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (bijective_adicQuotientMap_wholeSpaceTrans hp Fc φ)
 
 /-- **The crystal base-change isomorphism on the limit modules of the cosimplicial system of
@@ -720,3 +721,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

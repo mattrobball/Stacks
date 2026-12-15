@@ -64,9 +64,11 @@ that `x` already dies at stage `n + k` of the system, hence was `0` in the limit
 * [Stacks Project, Tag 01M8](https://stacks.math.columbia.edu/tag/01M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace HomogeneousLocalization.Away
+open scoped _root_.HomogeneousLocalization _root_.HomogeneousLocalization.Away
 
 universe u v w
 
@@ -89,9 +91,9 @@ public theorem pow_mul_mem (ha : a ∈ 𝒜 d) {n : ℕ} {x : A} (hx : x ∈ �
 `a ^ (k + m) * x = a ^ (k + n) * y` for some `k`. -/
 public theorem mk_eq_mk_iff (ha : a ∈ 𝒜 d) (n m : ℕ) (x y : A)
     (hx : x ∈ 𝒜 (n • d)) (hy : y ∈ 𝒜 (m • d)) :
-    Away.mk 𝒜 ha n x hx = Away.mk 𝒜 ha m y hy ↔
+    HomogeneousLocalization.Away.mk 𝒜 ha n x hx = HomogeneousLocalization.Away.mk 𝒜 ha m y hy ↔
       ∃ k : ℕ, a ^ (k + m) * x = a ^ (k + n) * y := by
-  rw [HomogeneousLocalization.ext_iff_val, Away.val_mk, Away.val_mk,
+  rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk,
     Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   constructor
   · rintro ⟨⟨c, k, (rfl : a ^ k = c)⟩, hc⟩
@@ -101,8 +103,8 @@ public theorem mk_eq_mk_iff (ha : a ∈ 𝒜 d) (n m : ℕ) (x y : A)
 
 /-- **A fraction vanishes** exactly when some power of `a` annihilates its numerator. -/
 public theorem mk_eq_zero_iff (ha : a ∈ 𝒜 d) (n : ℕ) (x : A) (hx : x ∈ 𝒜 (n • d)) :
-    Away.mk 𝒜 ha n x hx = 0 ↔ ∃ k : ℕ, a ^ k * x = 0 := by
-  rw [HomogeneousLocalization.ext_iff_val, Away.val_mk, HomogeneousLocalization.val_zero,
+    HomogeneousLocalization.Away.mk 𝒜 ha n x hx = 0 ↔ ∃ k : ℕ, a ^ k * x = 0 := by
+  rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_zero,
     Localization.mk_eq_mk'_apply, IsLocalization.mk'_eq_zero_iff]
   constructor
   · rintro ⟨s, hs⟩
@@ -115,24 +117,24 @@ public theorem mk_eq_zero_iff (ha : a ∈ 𝒜 d) (n : ℕ) (x : A) (hx : x ∈ 
 compatibility of `x ↦ x / aⁿ` with the transition maps of the system. -/
 public theorem mk_pow_mul (ha : a ∈ 𝒜 d) (n k : ℕ) (x : A) (hx : x ∈ 𝒜 (n • d))
     (h : a ^ k * x ∈ 𝒜 ((n + k) • d)) :
-    Away.mk 𝒜 ha (n + k) (a ^ k * x) h = Away.mk 𝒜 ha n x hx :=
+    HomogeneousLocalization.Away.mk 𝒜 ha (n + k) (a ^ k * x) h = HomogeneousLocalization.Away.mk 𝒜 ha n x hx :=
   (mk_eq_mk_iff 𝒜 ha (n + k) n _ x h hx).mpr
     ⟨0, by rw [zero_add, zero_add, ← mul_assoc, ← pow_add]⟩
 
 /-- **Rewriting a fraction over a larger power of `a`.** -/
 public theorem mk_eq_mk_of_le (ha : a ∈ 𝒜 d) {n m : ℕ} (hnm : n ≤ m) (x : A)
     (hx : x ∈ 𝒜 (n • d)) (h : a ^ (m - n) * x ∈ 𝒜 (m • d)) :
-    Away.mk 𝒜 ha m (a ^ (m - n) * x) h = Away.mk 𝒜 ha n x hx :=
+    HomogeneousLocalization.Away.mk 𝒜 ha m (a ^ (m - n) * x) h = HomogeneousLocalization.Away.mk 𝒜 ha n x hx :=
   (mk_eq_mk_iff 𝒜 ha m n _ x h hx).mpr
     ⟨0, by rw [zero_add, zero_add, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hnm]⟩
 
 /-- **A finite family of elements of `Away 𝒜 a` can be put over a common denominator.** -/
-public theorem exists_forall_eq_mk (ha : a ∈ 𝒜 d) {κ : Type*} [Finite κ] (z : κ → Away 𝒜 a) :
+public theorem exists_forall_eq_mk (ha : a ∈ 𝒜 d) {κ : Type*} [Finite κ] (z : κ → HomogeneousLocalization.Away 𝒜 a) :
     ∃ (n : ℕ) (y : κ → A) (hy : ∀ i, y i ∈ 𝒜 (n • d)),
-      ∀ i, z i = Away.mk 𝒜 ha n (y i) (hy i) := by
+      ∀ i, z i = HomogeneousLocalization.Away.mk 𝒜 ha n (y i) (hy i) := by
   classical
   have := Fintype.ofFinite κ
-  choose n y hy hz using fun i ↦ Away.mk_surjective 𝒜 ha (z i)
+  choose n y hy hz using fun i ↦ HomogeneousLocalization.Away.mk_surjective 𝒜 ha (z i)
   set N := Finset.univ.sup n with hN
   have hle : ∀ i, n i ≤ N := fun i ↦ Finset.le_sup (f := n) (Finset.mem_univ i)
   have hmem : ∀ i, a ^ (N - n i) * y i ∈ 𝒜 (N • d) := fun i ↦ by
@@ -179,23 +181,23 @@ public instance directedSystem :
     omega
 
 /-- The `n`-th map into the degree-zero localization, `x ↦ x / aⁿ`. -/
-public def mkLinearMap (n : ℕ) : 𝒜 (n • d) →ₗ[R] Away 𝒜 a where
-  toFun x := Away.mk 𝒜 ha n x x.property
+public def mkLinearMap (n : ℕ) : 𝒜 (n • d) →ₗ[R] HomogeneousLocalization.Away 𝒜 a where
+  toFun x := HomogeneousLocalization.Away.mk 𝒜 ha n x x.property
   map_add' x y := by
     apply HomogeneousLocalization.val_injective
-    rw [HomogeneousLocalization.val_add, Away.val_mk, Away.val_mk, Away.val_mk,
+    rw [HomogeneousLocalization.val_add, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk,
       Localization.add_mk_self]
     rfl
   map_smul' r x := by
     apply HomogeneousLocalization.val_injective
     rw [RingHom.id_apply, Algebra.smul_def, HomogeneousLocalization.val_mul,
-      HomogeneousLocalization.val_algebraMap, Away.val_mk, Away.val_mk,
+      HomogeneousLocalization.val_algebraMap, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk,
       ← Algebra.smul_def, Localization.smul_mk]
     rfl
 
 @[simp]
 public theorem mkLinearMap_apply (n : ℕ) (x : 𝒜 (n • d)) :
-    mkLinearMap 𝒜 ha n x = Away.mk 𝒜 ha n x x.property := rfl
+    mkLinearMap 𝒜 ha n x = HomogeneousLocalization.Away.mk 𝒜 ha n x x.property := rfl
 
 /-- The maps `x ↦ x / aⁿ` are compatible with the transition maps of the system. -/
 public theorem mkLinearMap_mulPow (n m : ℕ) (h : n ≤ m) (x : 𝒜 (n • d)) :
@@ -204,18 +206,18 @@ public theorem mkLinearMap_mulPow (n m : ℕ) (h : n ≤ m) (x : 𝒜 (n • d))
 
 /-- The map out of the direct limit induced by the fractions `x ↦ x / aⁿ`. -/
 public def directLimitLift :
-    Module.DirectLimit (fun n : ℕ ↦ (𝒜 (n • d) : Type _)) (mulPow 𝒜 ha) →ₗ[R] Away 𝒜 a :=
+    Module.DirectLimit (fun n : ℕ ↦ (𝒜 (n • d) : Type _)) (mulPow 𝒜 ha) →ₗ[R] HomogeneousLocalization.Away 𝒜 a :=
   Module.DirectLimit.lift R ℕ _ _ (mkLinearMap 𝒜 ha) fun _ _ h x ↦ mkLinearMap_mulPow 𝒜 ha _ _ h x
 
 @[simp]
 public theorem directLimitLift_of (n : ℕ) (x : 𝒜 (n • d)) :
     directLimitLift 𝒜 ha (Module.DirectLimit.of R ℕ _ (mulPow 𝒜 ha) n x) =
-      Away.mk 𝒜 ha n x x.property :=
+      HomogeneousLocalization.Away.mk 𝒜 ha n x x.property :=
   Module.DirectLimit.lift_of ..
 
 public theorem directLimitLift_surjective : Function.Surjective (directLimitLift 𝒜 ha) := by
   intro z
-  obtain ⟨n, x, hx, rfl⟩ := Away.mk_surjective 𝒜 ha z
+  obtain ⟨n, x, hx, rfl⟩ := HomogeneousLocalization.Away.mk_surjective 𝒜 ha z
   exact ⟨Module.DirectLimit.of R ℕ _ (mulPow 𝒜 ha) n ⟨x, hx⟩, directLimitLift_of 𝒜 ha n ⟨x, hx⟩⟩
 
 public theorem directLimitLift_injective : Function.Injective (directLimitLift 𝒜 ha) := by
@@ -233,14 +235,14 @@ public theorem directLimitLift_injective : Function.Injective (directLimitLift �
 /-- **`Away 𝒜 a` is the direct limit of the graded pieces `𝒜 (n • d)` along multiplication by
 `a`.** The fraction `x / aⁿ` is the image of `x` in the `n`-th term of the system. -/
 public def directLimitEquiv :
-    Module.DirectLimit (fun n : ℕ ↦ (𝒜 (n • d) : Type _)) (mulPow 𝒜 ha) ≃ₗ[R] Away 𝒜 a :=
+    Module.DirectLimit (fun n : ℕ ↦ (𝒜 (n • d) : Type _)) (mulPow 𝒜 ha) ≃ₗ[R] HomogeneousLocalization.Away 𝒜 a :=
   LinearEquiv.ofBijective (directLimitLift 𝒜 ha)
     ⟨directLimitLift_injective 𝒜 ha, directLimitLift_surjective 𝒜 ha⟩
 
 @[simp]
 public theorem directLimitEquiv_of (n : ℕ) (x : 𝒜 (n • d)) :
     directLimitEquiv 𝒜 ha (Module.DirectLimit.of R ℕ _ (mulPow 𝒜 ha) n x) =
-      Away.mk 𝒜 ha n x x.property :=
+      HomogeneousLocalization.Away.mk 𝒜 ha n x x.property :=
   directLimitLift_of 𝒜 ha n x
 
 end DirectLimit
@@ -248,3 +250,4 @@ end DirectLimit
 end HomogeneousLocalization.Away
 
 end
+end Stacks

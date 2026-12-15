@@ -39,13 +39,15 @@ then follows from stability of closed immersions of algebraic spaces under base 
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- The second leg of any cone over `Z.ι` and `f` lands in the preimage of `Z` along `f`. -/
 private lemma range_snd_le_preimage {C : Type*} [Category C] {X Y : C ⥤ Type u}
@@ -110,6 +112,7 @@ theorem eq_of_range_eq_of_comp_eq_id {C : Type*} [Category C] {X Y : C ⥤ Type 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The inclusion of the range of a monomorphism of type-valued functors is that monomorphism
 read through the isomorphism onto its range. -/
@@ -122,8 +125,8 @@ theorem inv_toRange_comp {C : Type*} [Category C] {F F' : C ⥤ Type u} (f : F' 
 representable by morphisms of the site whose underlying morphisms of schemes have `Q`. At the open
 immersions, the closed immersions and the immersions this is `IsOpenSubspace`, `IsClosedSubspace`
 and `IsLocallyClosedSubspace`, parts (2), (4) and (6) of Stacks 02YU. -/
-abbrev IsSubspaceWith (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (Q : MorphismProperty Scheme.{u}) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+abbrev IsSubspaceWith (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Z : Subfunctor F) : Prop :=
   IsAlgebraicSpace B S hS Z.toFunctor ∧
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf Z.ι
@@ -132,11 +135,11 @@ abbrev IsSubspaceWith (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 morphism of algebraic spaces is a `Q`-subspace: it is the base change of the inclusion
 (`CategoryTheory.Subfunctor.isPullback_preimage`), algebraic by Stacks 02X2, and representability
 by morphisms with `Q` is stable under base change. -/
-theorem isSubspaceWith_preimage {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {Q : MorphismProperty Scheme.{u}} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ X)
+theorem isSubspaceWith_preimage {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ X)
     (Z : Subfunctor X) (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsSubspaceWith B S hS Q Z) : IsSubspaceWith B S hS Q (Z.preimage f) := by
-  have hsq := Subfunctor.isPullback_preimage f Z
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage f Z
   exact ⟨isAlgebraicSpace_of_iso B S hS hsq.isoPullback
       (isAlgebraicSpace_pullback B S hS Z.ι f hZ.1 hY hX),
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq hZ.2⟩
@@ -145,7 +148,7 @@ theorem isSubspaceWith_preimage {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.C
 morphism of algebraic spaces over `S` is a closed subspace of the source. -/
 @[stacks 083Q "closedness of inverse image"]
 theorem isClosedSubspace_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (Z : Subfunctor X)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
@@ -156,3 +159,4 @@ theorem isClosedSubspace_preimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

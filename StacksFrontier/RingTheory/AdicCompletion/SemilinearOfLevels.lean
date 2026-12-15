@@ -25,9 +25,11 @@ the denominators act injectively on the target.
   equivalence of completions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- If `s * r = a` in an `A`-algebra `R` acting on `M`, then `s • r • x = a • x`. -/
 private theorem smul_smul_eq_of_mul_eq {A R M : Type*} [CommRing A] [CommRing R] [Algebra A R]
@@ -63,17 +65,17 @@ of elements of `A` whose denominators are units of `S`. -/
 public theorem addEquivOfQuotientEquiv_smul_of_levels
     (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃ₗ[A] (N ⧸ (J ^ n • ⊤ : Submodule S N)))
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-      transitionMap J N h ((e n).toAddEquiv x) = (e m).toAddEquiv (transitionMap I M h x))
+      _root_.AdicCompletion.transitionMap J N h ((e n).toAddEquiv x) = (e m).toAddEquiv (_root_.AdicCompletion.transitionMap I M h x))
     (σ : AdicCompletion I R → AdicCompletion J S) (ψ : ∀ n : ℕ, (R ⧸ I ^ n) →ₐ[A] (S ⧸ J ^ n))
-    (hσ : ∀ (n : ℕ) (r : AdicCompletion I R), evalₐ J n (σ r) = ψ n (evalₐ I n r))
+    (hσ : ∀ (n : ℕ) (r : AdicCompletion I R), _root_.AdicCompletion.evalₐ J n (σ r) = ψ n (_root_.AdicCompletion.evalₐ I n r))
     (hfrac : ∀ r : R, ∃ a s : A, algebraMap A R s * r = algebraMap A R a ∧
       IsUnit (algebraMap A S s))
     (r : AdicCompletion I R) (x : AdicCompletion I M) :
     addEquivOfQuotientEquiv I J (fun n => (e n).toAddEquiv) he (r • x) =
       σ r • addEquivOfQuotientEquiv I J (fun n => (e n).toAddEquiv) he x := by
   refine addEquivOfQuotientEquiv_smul I J _ he σ (fun n r y => ?_) r x
-  rw [val_smul_eq_evalₐ_smul, val_smul_eq_evalₐ_smul, hσ]
-  obtain ⟨r₀, hr₀⟩ := Ideal.Quotient.mk_surjective (evalₐ I n r)
+  rw [_root_.AdicCompletion.val_smul_eq_evalₐ_smul, _root_.AdicCompletion.val_smul_eq_evalₐ_smul, hσ]
+  obtain ⟨r₀, hr₀⟩ := Ideal.Quotient.mk_surjective (_root_.AdicCompletion.evalₐ I n r)
   obtain ⟨a, s, hrs, hs⟩ := hfrac r₀
   rw [← hr₀]
   have hrs' : algebraMap A (R ⧸ I ^ n) s * Ideal.Quotient.mk (I ^ n) r₀ =
@@ -91,3 +93,4 @@ public theorem addEquivOfQuotientEquiv_smul_of_levels
 end AdicCompletion
 
 end
+end Stacks

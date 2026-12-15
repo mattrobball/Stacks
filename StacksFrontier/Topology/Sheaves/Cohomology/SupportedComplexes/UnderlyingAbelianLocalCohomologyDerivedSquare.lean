@@ -112,13 +112,13 @@ of [Stacks, Tag 0G87], and a tag attribute is not placed on a component.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictForgetComparison
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.AbelianSupportedCounit (abelianSupportedSectionsForgetIso
@@ -932,8 +932,8 @@ theorem crossing_Qh_under
           RHab'.map (((restrictAbelian U).mapDerivedCategory).map
             ((_root_.SheafOfModules.toSheaf.{u}
               (structureSheafRing X.toRingedSpace)).mapDerivedCategoryFactorsh.inv.app K)) :=
-  ((RHab'.map_comp₃ _ _ _).symm.trans
-    (congrArg RHab'.map (crossing_Qh U K))).trans (RHab'.map_comp₃ _ _ _)
+  (((CategoryTheory.Functor.map_comp₃ RHab' _ _ _)).symm.trans
+    (congrArg RHab'.map (crossing_Qh U K))).trans ((CategoryTheory.Functor.map_comp₃ RHab' _ _ _))
 
 /-- **The assembly of the localized degree-zero square**, at variable categories with every
 object implicit: the naturality of the canonical factorization moves it across the degree-zero

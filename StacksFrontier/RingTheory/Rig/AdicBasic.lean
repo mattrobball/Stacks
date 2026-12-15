@@ -22,6 +22,7 @@ and that a quotient of a localization away from an element is again such a local
 
 @[expose] public section
 
+namespace Stacks
 namespace Rig
 
 /-- An ideal defining the topology of a topological ring is an ideal of definition. -/
@@ -137,7 +138,7 @@ lemma isLocalization_away_quotient {R : Type*} [CommRing R] (I : Ideal R) (f : R
 lemma continuous_adic_of_map_le {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     (J : Ideal S) (f : R →+* S) (h : I.map f ≤ J) :
     @Continuous R S I.adicTopology J.adicTopology f :=
-  (_root_.RingHom.continuous_adic_iff f I J).mpr
+  (RingHom.continuous_adic_iff f I J).mpr
     ⟨1, le_rfl, fun x hx => h (Ideal.mem_map_of_mem f (by simpa using hx))⟩
 
 /-- A quotient of an `I`-adically complete Noetherian ring is adically complete for the extended
@@ -154,7 +155,7 @@ namespace RingHom
 /-- An adic ring homomorphism is continuous. -/
 theorem continuous_of_isAdic {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
     [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B)
-    (hf : _root_.RingHom.IsAdic f) : Continuous f := by
+    (hf : RingHom.IsAdic f) : Continuous f := by
   obtain ⟨I, hI, hIf⟩ := hf
   rw [hI, hIf]
   exact continuous_adic_of_map_le I (I.map f) f le_rfl
@@ -162,3 +163,4 @@ theorem continuous_of_isAdic {A B : Type*} [CommRing A] [CommRing B] [Topologica
 end RingHom
 
 end Rig
+end Stacks

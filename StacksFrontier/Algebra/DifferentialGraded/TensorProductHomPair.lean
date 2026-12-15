@@ -43,6 +43,7 @@ tensor comes from `DifferentialGradedAlgebra.tensorHomLeft_tmul` and
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -137,3 +138,4 @@ theorem tensorHomPair_eq_id {u : A.Hom A} {v : B.Hom B}
     (fun b => by rw [tensorHomPair_tmul, hu, hv]; rfl)
 
 end DifferentialGradedAlgebra
+end Stacks

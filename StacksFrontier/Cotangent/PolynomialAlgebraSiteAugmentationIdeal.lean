@@ -34,11 +34,13 @@ ideal that Stacks 08R7 calls `J`.
 * [Stacks Project, Tag 08PR](https://stacks.math.columbia.edu/tag/08PR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe u
 
@@ -84,3 +86,4 @@ abbrev polynomialAugmentationIdeal :
 end CommAlgCat
 
 end
+end Stacks

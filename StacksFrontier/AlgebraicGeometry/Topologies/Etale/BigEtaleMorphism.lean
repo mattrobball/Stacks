@@ -64,11 +64,13 @@ direct-image functors.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 021H "the postcomposition functor" CategoryTheory.Over.map
 add_to_stacks 021H "the base-change functor" CategoryTheory.Over.pullback
@@ -125,12 +127,12 @@ public noncomputable def bigEtaleMorphism (f : T ⟶ S) :
     { pushforward := F.sheafPushforwardCocontinuous (Type (u + 1))
         (BigEtaleOver.topology B T.obj T.property)
         (BigEtaleOver.topology B S.obj S.property)
-      inverseImage := F.sheafPullbackCocontinuous (Type (u + 1))
+      inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous F (Type (u + 1))
         (BigEtaleOver.topology B T.obj T.property)
-        (BigEtaleOver.topology B S.obj S.property)
-      adj := F.sheafAdjunctionPullbackCocontinuous (Type (u + 1))
+        (BigEtaleOver.topology B S.obj S.property))
+      adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous F (Type (u + 1))
         (BigEtaleOver.topology B T.obj T.property)
-        (BigEtaleOver.topology B S.obj S.property)
+        (BigEtaleOver.topology B S.obj S.property))
       preservesFiniteLimits := inferInstance }
 
 /-- **Stacks 021H.** Inverse image is restriction along composition with `f`.  On an object
@@ -141,9 +143,9 @@ public noncomputable def bigEtaleMorphismInverseImageIso :
       (Over.map f).sheafPushforwardContinuous (Type (u + 1))
         (BigEtaleOver.topology B T.obj T.property)
         (BigEtaleOver.topology B S.obj S.property) :=
-  (Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
     (Type (u + 1)) (BigEtaleOver.topology B T.obj T.property)
-    (BigEtaleOver.topology B S.obj S.property)
+    (BigEtaleOver.topology B S.obj S.property))
 
 /-- **Stacks 021H.** Direct image is restriction along base change.  On an object `U / S`,
 this is the formula `f_big,*(F)(U / S) ≅ F(U ×_S T / T)`. -/
@@ -154,7 +156,7 @@ public noncomputable def bigEtaleMorphismPushforwardIso :
         (BigEtaleOver.topology B S.obj S.property)
         (BigEtaleOver.topology B T.obj T.property) := by
   let adj := Over.mapPullbackAdj f
-  exact adj.sheafPushforwardCocontinuousIso (Type (u + 1))
+  exact (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) (Type (u + 1)))
 
 /-- **Stacks 021H.** The inverse-image functor has the sheaf pullback along postcomposition
 as a left adjoint; this is `f_big!`. -/
@@ -164,9 +166,9 @@ public noncomputable def bigEtaleLowerShriekAdjunction :
       (BigEtaleOver.topology B T.obj T.property)
       (BigEtaleOver.topology B S.obj S.property) ⊣
         (bigEtaleMorphism B T S f).inverseImage := by
-  exact (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1))
+  exact (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1))
       (BigEtaleOver.topology B T.obj T.property)
-      (BigEtaleOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigEtaleOver.topology B S.obj S.property))).ofNatIsoLeft
         (Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f) (Type (u + 1))
           (BigEtaleOver.topology B T.obj T.property)
           (BigEtaleOver.topology B S.obj S.property)).symm).ofNatIsoRight
@@ -181,7 +183,7 @@ public instance bigEtaleLowerShriek_preservesPullbacks :
         (BigEtaleOver.topology B S.obj S.property)) := by
   have : HasEqualizers (Over T) := bigEtaleOver_hasEqualizers B T
   have : HasEqualizers (Over S) := bigEtaleOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigEtaleOver.topology B T.obj T.property)
     (BigEtaleOver.topology B S.obj S.property)
     (I := WalkingCospan)
@@ -195,9 +197,10 @@ public instance bigEtaleLowerShriek_preservesEqualizers :
         (BigEtaleOver.topology B S.obj S.property)) := by
   have : HasEqualizers (Over T) := bigEtaleOver_hasEqualizers B T
   have : HasEqualizers (Over S) := bigEtaleOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (Over.map f) (BigEtaleOver.topology B T.obj T.property)
     (BigEtaleOver.topology B S.obj S.property)
     (I := WalkingParallelPair)
 
 end AlgebraicGeometry
+end Stacks

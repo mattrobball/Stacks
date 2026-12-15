@@ -36,17 +36,19 @@ the scheme form of the statement, Stacks 081R.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The flattening over a base which flattens over its blowups**, in the shape of
 Stacks 087E: the identity of `A` is the blowup of `A` in its empty closed subspace, so the
@@ -130,3 +132,4 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransform_of_isFi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

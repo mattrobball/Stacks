@@ -43,9 +43,10 @@ sequence (**Stacks 00NQ**).
 * [Stacks Project, Tag 00NQ](https://stacks.math.columbia.edu/tag/00NQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -136,6 +137,7 @@ theorem exists_list_map_eq_maximalIdeal {R T : Type*} [CommRing R] [CommRing T] 
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The point-selection step of Stacks 06N3.** Let `V` be a scheme smooth over a field `k` and
 let `φ : V ⟶ U` be a morphism of schemes locally of finite type which is unramified at some
@@ -144,10 +146,10 @@ extension of `k`, and a list `f₁, …, f_d` of elements of the maximal ideal o
 of length `d = dim 𝒪_{V, v}`, whose images in `𝒪_{V, v}` generate the maximal ideal and form a
 regular sequence. -/
 theorem exists_closedPoint_regular_slice_of_smooth_of_unramifiedAt
-    {k : Type u} [Field k] {V U : Scheme.{u}} (g : V ⟶ Spec (.of k)) [Smooth g]
-    (φ : V ⟶ U) [LocallyOfFiniteType φ] (v₀ : V) (hv₀ : UnramifiedAt φ v₀) :
+    {k : Type u} [Field k] {V U : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth g]
+    (φ : V ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType φ] (v₀ : V) (hv₀ : UnramifiedAt φ v₀) :
     ∃ v : V, v ∈ closedPoints V ∧
-      (letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation v).hom.toAlgebra;
+      (letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ V.Γevaluation v).hom.toAlgebra;
         Module.Finite k (V.residueField v) ∧ Algebra.IsSeparable k (V.residueField v)) ∧
       ∃ xs : List (U.presheaf.stalk (φ v)),
         (∀ x ∈ xs, x ∈ maximalIdeal (U.presheaf.stalk (φ v))) ∧
@@ -176,3 +178,4 @@ theorem exists_closedPoint_regular_slice_of_smooth_of_unramifiedAt
 end AlgebraicGeometry
 
 end
+end Stacks

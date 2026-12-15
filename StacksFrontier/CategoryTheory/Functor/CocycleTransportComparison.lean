@@ -20,13 +20,15 @@ the `Q_{ij}`. No faithfulness is needed in this direction (compare
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₀ v₁ v₂ w₀ w₁ w₂ u₀ u₁ u₂ t₀ t₁ t₂
 
-variable {D₀ : Type u₀} {D₁ : Type u₁} {D₂ : Type u₂} [Category.{v₀} D₀] [Category.{v₁} D₁]
-  [Category.{v₂} D₂] {E₀ : Type t₀} {E₁ : Type t₁} {E₂ : Type t₂} [Category.{w₀} E₀]
-  [Category.{w₁} E₁] [Category.{w₂} E₂]
+variable {D₀ : Type u₀} {D₁ : Type u₁} {D₂ : Type u₂} [CategoryTheory.Category.{v₀} D₀] [CategoryTheory.Category.{v₁} D₁]
+  [CategoryTheory.Category.{v₂} D₂] {E₀ : Type t₀} {E₁ : Type t₁} {E₂ : Type t₂} [CategoryTheory.Category.{w₀} E₀]
+  [CategoryTheory.Category.{w₁} E₁] [CategoryTheory.Category.{w₂} E₂]
 
 /-- A compatibility at `K` through `t` solves for `Q.hom` at `c₀ K`. -/
 private theorem hom_app_eq_of_comparison {c₀ : D₀ ⥤ E₀} {c₁ : D₁ ⥤ E₁} {c₂ : D₂ ⥤ E₂}
@@ -37,8 +39,8 @@ private theorem hom_app_eq_of_comparison {c₀ : D₀ ⥤ E₀} {c₁ : D₁ ⥤
       S.hom.app (F.obj K) ≫ G'.map (T.hom.app K) ≫ Q.hom.app (c₀.obj K)) :
     Q.hom.app (c₀.obj K) =
       G'.map (T.inv.app K) ≫ S.inv.app (F.obj K) ≫ c₂.map (P.hom.app K) ≫ t.hom.app K := by
-  rw [h, Iso.inv_hom_id_app_assoc, ← G'.map_comp_assoc, Iso.inv_hom_id_app, G'.map_id,
-    Category.id_comp]
+  rw [h, CategoryTheory.Iso.inv_hom_id_app_assoc, ← G'.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app, G'.map_id,
+    CategoryTheory.Category.id_comp]
 
 /-- **Two compatible identifications through the same comparison, composed.** Let
 `P : F ⋙ F' ≅ L`, `P₂ : F₂ ⋙ F'₂ ≅ L` on the `D_k` and `Q : G ⋙ G' ≅ H`, `Q₂ : G₂ ⋙ G'₂ ≅ H` on
@@ -58,10 +60,10 @@ theorem comp_inv_app_eq_of_comparison {c₀ : D₀ ⥤ E₀} {c₁ : D₁ ⥤ E�
         c₂.map (P₂.inv.app K) ≫ S₂.hom.app (F₂.obj K) ≫ G'₂.map (T₂.hom.app K) := by
   have hQ := hom_app_eq_of_comparison h
   have hQ₂ := hom_app_eq_of_comparison h₂
-  rw [← cancel_mono (Q₂.hom.app (c₀.obj K))]
-  simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
-  rw [hQ, hQ₂, ← Iso.app_hom T₂ K, ← Iso.app_inv T₂ K, Iso.hom_inv_id_map_assoc,
-    Iso.hom_inv_id_app_assoc, ← Iso.app_hom P₂ K, ← Iso.app_inv P₂ K, Iso.inv_hom_id_map_assoc]
+  rw [← CategoryTheory.cancel_mono (Q₂.hom.app (c₀.obj K))]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Category.comp_id]
+  rw [hQ, hQ₂, ← CategoryTheory.Iso.app_hom T₂ K, ← CategoryTheory.Iso.app_inv T₂ K, CategoryTheory.Iso.hom_inv_id_map_assoc,
+    CategoryTheory.Iso.hom_inv_id_app_assoc, ← CategoryTheory.Iso.app_hom P₂ K, ← CategoryTheory.Iso.app_inv P₂ K, CategoryTheory.Iso.inv_hom_id_map_assoc]
 
 /-- **Transport of the cocycle condition forward along comparison functors.** Let
 `c_k : D_k ⥤ E_k` intertwine `F_i : D₀ ⥤ D₁`, `F'_j : D₁ ⥤ D₂` with `G_i`, `G'_j` through `T_i`,
@@ -100,11 +102,12 @@ theorem cocycle_of_comparison {c₀ : D₀ ⥤ E₀} {c₁ : D₁ ⥤ E₁} {c�
   have ghi : ∀ {G' : E₁ ⥤ E₂} {G : E₀ ⥤ E₁} {F : D₀ ⥤ D₁} (T : F ⋙ c₁ ≅ c₀ ⋙ G)
       {Y : E₂} (y : G'.obj (F ⋙ c₁ |>.obj K) ⟶ Y),
       G'.map (T.hom.app K) ≫ G'.map (T.inv.app K) ≫ y = y := fun {G' G F} T {Y} y ↦ by
-    rw [← G'.map_comp_assoc, Iso.hom_inv_id_app, G'.map_id, Category.id_comp]
+    rw [← G'.map_comp_assoc, CategoryTheory.Iso.hom_inv_id_app, G'.map_id, CategoryTheory.Category.id_comp]
   have hF : ∀ {F' : D₁ ⥤ D₂} {G' : E₁ ⥤ E₂} (S : F' ⋙ c₂ ≅ c₁ ⋙ G') {A B : D₁} (x : A ⟶ B),
       G'.map (c₁.map x) = S.inv.app A ≫ c₂.map (F'.map x) ≫ S.hom.app B :=
-    fun {F' G'} S {A B} x ↦ (NatIso.naturality_1 S x).symm
-  simp only [Functor.map_comp, Category.assoc, hF S₀, hF S₁, hF S₂, hα, reassoc_of% hA,
-    reassoc_of% hB, hC, Iso.hom_inv_id_app_assoc, ghi]
+    fun {F' G'} S {A B} x ↦ (CategoryTheory.NatIso.naturality_1 S x).symm
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, hF S₀, hF S₁, hF S₂, hα, reassoc_of% hA,
+    reassoc_of% hB, hC, CategoryTheory.Iso.hom_inv_id_app_assoc, ghi]
 
 end CategoryTheory
+end Stacks

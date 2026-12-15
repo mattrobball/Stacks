@@ -23,26 +23,28 @@ global functions `A`, and let `x̄` be a geometric point of `yoneda.obj U`. The 
   étale local ring, it is the germ at the identity neighbourhood.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineAssociatedAdjunction_unit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The chart of the small étale site of `yoneda.obj U` over which the sections functor of an
 affine `U` is evaluated: the whole of the scheme underlying `U`, as an open subscheme. -/
 noncomputable abbrev representedAffineTopChart : SmallEtale B S hS (yoneda.obj U) :=
   (representedSmallEtaleEquivalence B S hS U).inverse.obj
-    (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+    (SmallEtale.opensObj (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤)
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- Multiplication by `a` on `N`, after the associated module and the sections functor, is
 multiplication by `a`. -/
@@ -77,24 +79,24 @@ def sheafSectionSmul {C : Type (u + 1)} [Category.{u} C] {J : GrothendieckTopolo
 /-- `Γ(U) ⟶ Γ(Spec Γ(U)) ⟶ Γ(U)` is the identity. -/
 theorem toSpecΓ_app_top_ΓSpecIso_inv (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     (((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom.app ⊤).hom
-      ((Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).inv.hom a) = a := by
-  rw [Scheme.isoSpec_hom]
-  change ((Scheme.ΓSpecIso _).inv ≫ Scheme.Hom.appTop _).hom a = a
-  rw [Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).inv.hom a) = a := by
+  rw [AlgebraicGeometry.Scheme.isoSpec_hom]
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop _).hom a = a
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
   rfl
 
 /-- The image of a global function in the étale structure sheaf over the top chart, through the
 action of `Γ(U)` on the sections functor, is its restriction along the morphism to the self
 chart. -/
 theorem structureMap_app_top_eq (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    ((_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+    ((SmallEtale.structureMap (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op ⊤)).hom
     ((((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom.app ⊤).hom
-      ((Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).inv.hom a)) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).inv.hom a)) =
       representedAffineTopChartSection B S hS U a := by
   rw [toSpecΓ_app_top_ΓSpecIso_inv, SmallEtale.structureMap_hom_app]
   change _ = ((⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι.appTop).hom a
-  simp only [Scheme.Opens.topIso_inv, Scheme.Opens.ι_appTop]
+  simp only [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.ι_appTop]
   rfl
 
 /-- An endomorphism of an `𝒪`-module acting on the sections functor as multiplication by `a`
@@ -117,7 +119,7 @@ private theorem app_topChart_of_sections_map_eq_smul
 `⊤`. -/
 theorem representedAffineTopChartSection_eq (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     representedAffineTopChartSection B S hS U a =
-      (Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).inv.hom a := by
+      (AlgebraicGeometry.Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).inv.hom a := by
   rw [← structureMap_app_top_eq, toSpecΓ_app_top_ΓSpecIso_inv, SmallEtale.structureMap_hom_app]
   rfl
 
@@ -126,8 +128,8 @@ theorem representedAffineTopChartSection_injective :
     Function.Injective (representedAffineTopChartSection B S hS U) := by
   intro a b h
   rw [representedAffineTopChartSection_eq, representedAffineTopChartSection_eq] at h
-  have h1 : ∀ c, (Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).hom.hom
-      ((Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).inv.hom c) = c :=
+  have h1 : ∀ c, (AlgebraicGeometry.Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).hom.hom
+      ((AlgebraicGeometry.Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).inv.hom c) = c :=
     fun c => by rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
   rw [← h1 a, ← h1 b, h]
 
@@ -243,3 +245,4 @@ theorem pointStalkRingEquiv_representedAffineGlobalStalkRingHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,14 +67,16 @@ adds what a homological consumer needs on top of it.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe w
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 open Stacks.EtaleCohomology.TensorConstant
 
@@ -123,3 +125,4 @@ public abbrev tensorIntBifunctorNat :
 end AddCommGrpCat
 
 end
+end Stacks

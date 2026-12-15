@@ -29,8 +29,8 @@ their images in `F`, which is the form in which the proof of Theorem 03SC uses i
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -43,15 +43,15 @@ namespace Stacks.EtaleCohomology
 /-- **Torsion passes to the site of Tag 021B.** A torsion abelian sheaf on Mathlib's small étale
 site restricts to a torsion sheaf on the size-bounded small étale site: the trivializing sieves
 pull back along the cocontinuous embedding. -/
-theorem torsionSheafProperty_sheafEquiv_inverse (B : BigEtaleSite.{u}) (X : Scheme.{u})
+theorem torsionSheafProperty_sheafEquiv_inverse (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u})
     (hX : B.Contains X) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) :
-    Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X hX)
-      ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.obj F) := by
+    Stacks.Torsion.torsionSheafProperty (AlgebraicGeometry.SmallEtale.topology B X hX)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.obj F) := by
   intro V x
-  obtain ⟨R, hR, h⟩ := hF ((SmallEtale.toEtaleSite B X hX).obj V) x
-  exact ⟨R.functorPullback (SmallEtale.toEtaleSite B X hX),
-    (SmallEtale.toEtaleSite B X hX).cover_lift (SmallEtale.topology B X hX)
+  obtain ⟨R, hR, h⟩ := hF ((AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).obj V) x
+  exact ⟨R.functorPullback (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX),
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).cover_lift (AlgebraicGeometry.SmallEtale.topology B X hX)
       X.smallEtaleTopology hR, fun W f hf ↦ h _ _ hf⟩
 
 section Image
@@ -91,7 +91,7 @@ end Image
 
 
 /-- **Constructibility on every big étale site passes to quotients.** -/
-theorem IsConstructibleOnEveryBigSite.of_epi {S : Scheme.{u}} [IsNoetherian S]
+theorem IsConstructibleOnEveryBigSite.of_epi {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {F Q : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}} (p : F ⟶ Q) [Epi p]
     (hF : IsConstructibleOnEveryBigSite F) : IsConstructibleOnEveryBigSite Q :=
   fun B hS _ _ ↦ isConstructibleEtaleAbelianSheaf_of_epi B hS p (hF B hS)
@@ -101,20 +101,20 @@ Mathlib's small étale site, terms replaced by their images). On a Noetherian sc
 abelian sheaf `F` is the point of a colimit cocone over a small filtered category whose terms are
 constructible on every big étale site and whose legs are monomorphisms. -/
 @[sga "4½ Arcata 4.3.3"]
-theorem exists_isColimit_isConstructibleOnEveryBigSite_mono {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_isColimit_isConstructibleOnEveryBigSite_mono {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) :
     ∃ (I : Type (u + 1)) (_ : SmallCategory I) (_ : IsFiltered I)
       (D : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
       (ι : D ⟶ (Functor.const I).obj F), Nonempty (IsColimit (Cocone.mk F ι)) ∧
         ∀ j, IsConstructibleOnEveryBigSite (D.obj j) ∧ Mono (ι.app j) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  let e := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have : CompactSpace (B.obj X hX).obj := inferInstanceAs (CompactSpace X)
   have : QuasiSeparatedSpace (B.obj X hX).obj := inferInstanceAs (QuasiSeparatedSpace X)
   obtain ⟨I, hI, hfilt, D', ι', ⟨hc'⟩, hD'⟩ :=
-    exists_isFilteredColimit_isConstructibleAbelianSheaf_of_qcqs B (B.obj X hX) (e.inverse.obj F)
+    AlgebraicGeometry.exists_isFilteredColimit_isConstructibleAbelianSheaf_of_qcqs B (B.obj X hX) (e.inverse.obj F)
       (torsionSheafProperty_sheafEquiv_inverse B X hX F hF)
   let c₁ := e.functor.mapCocone (Cocone.mk _ ι')
   let c₂ : Cocone (D' ⋙ e.functor) :=
@@ -127,7 +127,7 @@ theorem exists_isColimit_isConstructibleOnEveryBigSite_mono {X : Scheme.{u}} [Is
   obtain ⟨p, _⟩ := (hD j).2
   have hj : IsConstructibleOnEveryBigSite (e.functor.obj (D'.obj j)) :=
     IsConstructibleOnEveryBigSite.of_contains hX
-      (isConstructibleAbelianSheaf_congr B (B.obj X hX) (e.unitIso.app (D'.obj j)) (hD' j))
+      (AlgebraicGeometry.isConstructibleAbelianSheaf_congr B (B.obj X hX) (e.unitIso.app (D'.obj j)) (hD' j))
   exact hj.of_epi p
 
 section Torsion

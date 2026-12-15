@@ -135,9 +135,10 @@ implementation notes of
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
@@ -371,7 +372,7 @@ theorem idealSheafGlobalSections_mul [CompactSpace X] (I J : X.IdealSheafData)
       (Stacks.Cohomology.AmpleH1.tensorLeftIsoRight X _)
   have hmulIso : IsIso (idealTensorMul I J) := isIso_idealTensorMul I J hJ
   have hcop : PreservesColimitsOfShape (Discrete g.I)
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))) :=
     Stacks.SheafOfModules.preservesCoproducts_evaluation_of_isCompact
       (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤ isCompact_univ
@@ -472,7 +473,7 @@ theorem idealSheafGlobalSections_mul [CompactSpace X] (I J : X.IdealSheafData)
       ((mem_idealSheafGlobalSections_iff J _).2 ⟨m, rfl⟩)
   -- the free presentation as a colimit
   have hcolim := isColimitOfPreserves
-    (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+    (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
       (Opposite.op (⊤ : X.Opens)))
     (isColimitOfPreserves ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         X.sheaf).flip.obj (idealSheafOfModules J))
@@ -487,21 +488,21 @@ theorem idealSheafGlobalSections_mul [CompactSpace X] (I J : X.IdealSheafData)
     congrArg (fun q : idealSheafOfModules (I * J) ⟶ idealSheafOfModules (I * J) =>
       (q.val.app (Opposite.op (⊤ : X.Opens))).hom z) (IsIso.inv_hom_id (idealTensorMul I J))
   have hmem := mem_span_range_of_isColimit hcolim
-    ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+    ((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).flip.obj
             (idealSheafOfModules J)).map g.π) ≫
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map (idealTensorMul I J) ≫
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map (idealInclusion (I * J))) w
-  have hb' : ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+  have hb' : ((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).flip.obj
             (idealSheafOfModules J)).map g.π) ≫
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map (idealTensorMul I J) ≫
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)
         (Opposite.op (⊤ : X.Opens))).map (idealInclusion (I * J))).hom w ∈
       idealSheafGlobalSections I * idealSheafGlobalSections J := by
     refine Submodule.span_induction ?_ (zero_mem _) (fun _ _ _ _ ha hb => add_mem ha hb)
@@ -614,7 +615,7 @@ def exceptionalIdealPowGeneratingSections
 /-! ### The global functions on `X` are `A` -/
 
 /-- The generic point of an irreducible scheme lies in every dense open subset. -/
-private theorem genericPoint_mem_of_dense (Y : Scheme.{u}) [IsIntegral Y] (V : Y.Opens)
+private theorem genericPoint_mem_of_dense (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (V : Y.Opens)
     (hV : Dense (V : Set Y)) : genericPoint Y ∈ V := by
   obtain ⟨x, -, hxV⟩ := hV.inter_open_nonempty Set.univ isOpen_univ
     ⟨genericPoint Y, Set.mem_univ _⟩
@@ -643,7 +644,7 @@ function field: a proper birational morphism is an isomorphism over a dense open
 ([Stacks, Tag 0BAJ]), and the generic point lies in that open. -/
 private theorem isIso_fiberToSpecResidueField_genericPoint :
     IsIso (S.f.fiberToSpecResidueField (genericPoint S.base)) := by
-  have : IsIntegral S.X := S.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral S.X := S.source_isIntegral
   have : IsProper S.f := S.isProper
   have : Finite (irreducibleComponents S.X) := by
     rw [irreducibleComponents_eq_singleton]; infer_instance
@@ -672,7 +673,7 @@ private theorem isIso_fiberToSpecResidueField_genericPoint :
 modification is birational. -/
 private theorem map_genericPoints (x : S.X) (hx : x ∈ genericPoints S.X) :
     S.f x = genericPoint S.base := by
-  have : IsIntegral S.X := S.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral S.X := S.source_isIntegral
   have hx' : S.f x ∈ genericPoints S.base := S.modification.isBirational.bijOn.mapsTo hx
   simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using hx'
 
@@ -685,7 +686,7 @@ to the generic point of `Spec(A)` because `f` is dominant, and the generic fibre
 functions beyond the function field because it is the spectrum of that field. -/
 theorem isIso_globalFunctions :
     IsIso ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop) := by
-  have : IsIntegral S.X := S.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral S.X := S.source_isIntegral
   have : IsProper S.f := S.isProper
   have : AlgebraicGeometry.IsNormal S.base :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed S.A)
@@ -707,7 +708,7 @@ theorem isIso_globalFunctions :
 /-- A modification is surjective: it is dominant, because the generic point of `X` maps to the
 generic point of `Spec(A)`, and it is closed, because it is proper. -/
 private theorem surjective_f : Surjective S.f := by
-  have : IsIntegral S.X := S.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral S.X := S.source_isIntegral
   have : IsProper S.f := S.isProper
   have hη : genericPoint S.X ∈ genericPoints S.X := by
     simp only [genericPoints_eq_singleton, Set.mem_singleton_iff]
@@ -812,3 +813,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

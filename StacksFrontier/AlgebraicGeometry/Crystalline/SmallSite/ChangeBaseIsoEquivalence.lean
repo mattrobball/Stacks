@@ -30,9 +30,10 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,3 +76,4 @@ theorem smallChangeBaseEquivalenceOfIsIso_functor (S S' : GlobalCrystallineSitua
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

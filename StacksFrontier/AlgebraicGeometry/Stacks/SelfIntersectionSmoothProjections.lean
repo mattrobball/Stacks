@@ -24,24 +24,26 @@ the source and target morphisms `R ⟶ U` of that groupoid are smooth.
   target morphism is smooth.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {F : 𝒰 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 F.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The source morphism `R ⟶ U` of the groupoid in algebraic spaces
 `AlgebraicGeometry.Stack.SelfIntersection.selfIntersectionPresentation` is smooth when the
@@ -56,9 +58,9 @@ theorem isSmooth_selfIntersectionPresentation_source
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hF).mp hsmooth
     𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
     R.obj U.obj R.property U.property eR eU
 
 /-- The target morphism `R ⟶ U` of the groupoid in algebraic spaces
@@ -74,10 +76,11 @@ theorem isSmooth_selfIntersectionPresentation_target
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hF).mp hsmooth
     𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
     R.obj U.obj R.property U.property eR eU
 
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

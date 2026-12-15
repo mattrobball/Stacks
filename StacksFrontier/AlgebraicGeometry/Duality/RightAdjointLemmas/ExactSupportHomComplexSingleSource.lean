@@ -61,9 +61,10 @@ is a zero object.
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -159,7 +160,7 @@ def exactSupportHomComplexIso :
       fun _ _ _ _ => rfl
     intro n j hnj
     obtain rfl : n + 1 = j := hnj
-    refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
+    refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
     obtain ⟨U⟩ := U
     refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
     refine AlgebraicGeometry.RingedSite.homSection_ext (ringedSiteX S)
@@ -222,10 +223,10 @@ theorem exactSupportHomComplexIso_comp_evaluation
     (exactSupportHomComplexIso S I).hom ≫
         AlgebraicGeometry.RingedSite.homMap (ringedSiteX S) w (𝟙 I) ≫
           AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSiteX S) I =
-      (Adjunction.mapHomologicalComplexAdjunction
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app I := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
+  refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
   obtain ⟨U⟩ := U
   refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
   refine Eq.trans
@@ -248,3 +249,4 @@ theorem exactSupportHomComplexIso_comp_evaluation
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

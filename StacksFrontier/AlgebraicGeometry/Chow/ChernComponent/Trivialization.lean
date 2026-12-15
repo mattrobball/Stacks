@@ -92,7 +92,7 @@ integral scheme is an element of `L_η` and regularity is nonvanishing. It is *n
 whose statement is about a global section of the sheaf `K_X(L)`: the identification of `K_X(L)`
 with the constant sheaf on `L_η` is Stacks 01X5 (2), which this library does not have, so no
 Stacks attribute is attached. -/
-theorem exists_ne_zero_genericStalk [IsIntegral X] (hL : IsTrivializedNear L (genericPoint X)) :
+theorem exists_ne_zero_genericStalk [AlgebraicGeometry.IsIntegral X] (hL : IsTrivializedNear L (genericPoint X)) :
     ∃ s : L.presheaf.stalk (genericPoint X), s ≠ 0 := by
   obtain ⟨W, hηW, t, hb⟩ := hL
   refine ⟨L.presheaf.germ W (genericPoint X) hηW t, fun h0 => zero_ne_one (α := X.functionField)
@@ -101,7 +101,7 @@ theorem exists_ne_zero_genericStalk [IsIntegral X] (hL : IsTrivializedNear L (ge
   rw [h0, smul_zero, smul_zero]
 
 /-- An invertible module on an integral scheme has a nonzero generic stalk. -/
-theorem exists_ne_zero_genericStalk_of_isInvertible [IsIntegral X] (L : X.Modules)
+theorem exists_ne_zero_genericStalk_of_isInvertible [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     ∃ s : L.presheaf.stalk (genericPoint X), s ≠ 0 :=
   exists_ne_zero_genericStalk (isTrivializedNear_of_isInvertible L _)

@@ -36,6 +36,7 @@ cover `|Z|`, and `|Z|` is irreducible.
 * [Stacks Project, Tag 07UT](https://stacks.math.columbia.edu/tag/07UT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,13 +47,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -60,7 +62,7 @@ section Step
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
-variable (hZtop : B.Contains (⊤_ Scheme.{u}))
+variable (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The base change of a finite morphism along a closed subspace is finite. -/
 private theorem isFinite_pullback_snd_closedSubfunctorι {X Y : AlgebraicSpaces B S hS}
@@ -87,9 +89,9 @@ theorem property_idealPushforward_of_lt_of_isSurjective_pullback
       P (⨁ fun _ : Fin r => N) → P N)
     (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z)
     (hfs : IsSurjective B S hS (pullback.snd f (closedSubfunctorι B S hS hZ)).hom)
-    (hbase : ∀ M : Modules.{u, u} B S hS (pullback f (closedSubfunctorι B S hS hZ)).obj
-        (pullback f (closedSubfunctorι B S hS hZ)).property,
-      M.IsQuasicoherentOnSite → IsCoherent B S hS _ _ M →
+    (hbase : ∀ M : Modules.{u, u} B S hS (Limits.pullback f (closedSubfunctorι B S hS hZ)).obj
+        (Limits.pullback f (closedSubfunctorι B S hS hZ)).property,
+      (SheafOfModules.IsQuasicoherentOnSite M) → IsCoherent B S hS _ _ M →
         P ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj
           ((modulePushforward B S hS (pullback.snd f (closedSubfunctorι B S hS hZ))).obj M)))
     (hint : IsReducedIrreducible B S hS Z)
@@ -107,14 +109,14 @@ theorem property_idealPushforward_of_lt_of_isSurjective_pullback
   have hIimg := moduleSupportSet_idealPushforward_eq_image B S hS X hX.2.2 hZ hint I hI
   set f' := pullback.snd f iZ
   have hf' : IsFinite B S hS f'.hom := isFinite_pullback_snd_closedSubfunctorι B S hS f hf hZ
-  have : Fact (HasEtaleLocalProperty B S hS (pullback f iZ).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :=
-    ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (pullback f iZ).property Zs.property f'.hom
-      (isLocallyOfFiniteType_of_isFinite B S hS (pullback f iZ).property Zs.property hf') hNZ.2.2⟩
+  have : Fact (HasEtaleLocalProperty B S hS (Limits.pullback f iZ).obj
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :=
+    ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (Limits.pullback f iZ).property Zs.property f'.hom
+      (isLocallyOfFiniteType_of_isFinite B S hS (Limits.pullback f iZ).property Zs.property hf') hNZ.2.2⟩
   have hG : IsCoherent B S hS Zs.obj Zs.property ((modulePushforward B S hS f').obj
-      (SheafOfModules.unit (structureRingSheaf B S hS (pullback f iZ)))) :=
+      (SheafOfModules.unit (structureRingSheaf B S hS (Limits.pullback f iZ)))) :=
     isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hNZ.2.2 _
-      (isCoherent_structureSheaf B S hS (pullback f iZ).obj (pullback f iZ).property)
+      (isCoherent_structureSheaf B S hS (Limits.pullback f iZ).obj (Limits.pullback f iZ).property)
   obtain ⟨J, hJI, hJq, hJne, r, hr, M, hMq, hMc, m, hm, hcok, hcoksupp⟩ :=
     exists_mono_pi_modulePushforward B S hS hZtop f' hf' hNZ hint.1 hint.2 I.val I.property hI hG
       (supportOfSheaf_modulePushforward_structureSheaf_eq_univ B S hS f' hfs)
@@ -146,7 +148,7 @@ theorem property_idealPushforward_of_lt_of_isSurjective_pullback
       (isCoherent_of_iso B S hS X.property
         (modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPX)
       (modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPprod)
-  let incl : J.toSheafOfModules ⟶ I.val.toSheafOfModules := I.val.factorThru J.ι
+  let incl : J.toSheafOfModules ⟶ I.val.toSheafOfModules := (SheafOfModules.Submodule.factorThru I.val J.ι)
     fun W x => hJI W x.property
   have hincl : Mono incl := by
     have h : incl ≫ I.val.ι = J.ι := SheafOfModules.Submodule.factorThru_ι _ _ _
@@ -179,18 +181,18 @@ theorem exists_isSurjective_pullback_snd_of_isReducedIrreducible {ι : Type*} [F
   have := hint.2
   have := Fintype.ofFinite ι
   have hcl : ∀ i, IsClosed (Set.range (pointsMap B S hS
-      (pullback (f i) (closedSubfunctorι B S hS hZ)).obj
+      (Limits.pullback (f i) (closedSubfunctorι B S hS hZ)).obj
       (pullback.snd (f i) (closedSubfunctorι B S hS hZ)).hom)) := by
     intro i
     have hf' := isFinite_pullback_snd_closedSubfunctorι B S hS (f i) (hf i) hZ
     have hproper : IsProper B S hS (pullback.snd (f i) (closedSubfunctorι B S hS hZ)).hom :=
-      ((isFinite_iff_isAffineHom_and_isProper B S hS (pullback (f i)
+      ((isFinite_iff_isAffineHom_and_isProper B S hS (Limits.pullback (f i)
         (closedSubfunctorι B S hS hZ)).property (closedSubfunctorSpace B S hS hZ).property
             _).mp hf').2
     rw [← Set.image_univ]
     exact isClosed_of_universallyClosed B S hS (closedSubfunctorSpace B S hS hZ).property _
       hproper.universallyClosed _ isClosed_univ
-  set R := fun i => Set.range (pointsMap B S hS (pullback (f i)
+  set R := fun i => Set.range (pointsMap B S hS (Limits.pullback (f i)
       (closedSubfunctorι B S hS hZ)).obj (pullback.snd (f i) (closedSubfunctorι B S hS hZ)).hom)
   have hcover : (Set.univ : Set (points B S hS (closedSubfunctorSpace B S hS hZ).obj)) ⊆
       ⋃₀ ↑(Finset.univ.image R) := by
@@ -287,3 +289,5 @@ end Step
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

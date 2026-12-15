@@ -81,7 +81,7 @@ def extTensorSheafIso (P : Cᵒᵖ ⥤ AddCommGrpCat.{max u v w})
 
 /-- The free abelian presheaf on a presheaf of sets is sectionwise torsion-free. -/
 theorem isTorsionFree_freeAbelian {D : Type*} [Category* D] (F : Dᵒᵖ ⥤ Type w) (U : Dᵒᵖ) :
-    Module.IsTorsionFree ℤ ((Presheaf.freeAbelian.obj F).obj U) := by
+    Module.IsTorsionFree ℤ ((CategoryTheory.Presheaf.freeAbelian.obj F).obj U) := by
   change Module.IsTorsionFree ℤ (FreeAddCommGroup (F.obj U))
   exact Module.Flat.isTorsionFree
 
@@ -98,7 +98,7 @@ theorem isZero_rightDerived_of_iso_preadditiveCoyoneda
     (n : ℕ) (h : ∀ x : Ext ((presheafToSheaf J AddCommGrpCat.{max u v w}).obj P)
       ((SheafOfModules.toSheaf R).obj M) n, x = 0) :
     IsZero ((Φ.rightDerived n).obj M) :=
-  ((Functor.rightDerivedIsoOfNatIso e n ≪≫
+  ((CategoryTheory.Functor.rightDerivedIsoOfNatIso e n ≪≫
       (Stacks.Cohomology.ExtComparison.extFunctorObjIsoRightDerivedCoyoneda _ n).symm ≪≫
       extTensorSheafIso J R P hP n).app M).isZero_iff.2
     (@AddCommGrpCat.isZero_of_subsingleton _ ⟨fun a b => (h a).trans (h b).symm⟩)

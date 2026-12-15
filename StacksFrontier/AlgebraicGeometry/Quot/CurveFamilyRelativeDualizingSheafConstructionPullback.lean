@@ -39,13 +39,15 @@ the hypothesis `hEt`, as in
   family with the relative dualizing sheaf of the fibre family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -82,7 +84,7 @@ theorem toScheme_chartSquare_comm (q : Space.ChartSchemeModuleSystem.ChartSquare
 /-- The gap map `W ⟶ V ×_S S'` of schemes of a chart square of the morphism of total spaces is
 étale: it is the gap map of the site followed by the comparison of fibre products. -/
 theorem etale_toScheme_chartGap (q : Space.ChartSchemeModuleSystem.ChartSquare φ.totalMap) :
-    Etale (pullback.lift ((BigFppfOver.toScheme B integerBase hZ).map q.g) (F'.chartMorphism q.W)
+    AlgebraicGeometry.Etale (pullback.lift ((BigFppfOver.toScheme B integerBase hZ).map q.g) (F'.chartMorphism q.W)
       (φ.toScheme_chartSquare_comm q)) := by
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B integerBase hZ) := by
     dsimp [BigFppfOver.toScheme]
@@ -112,11 +114,11 @@ abbrev toSchemeChartSquare (q : Space.ChartSchemeModuleSystem.ChartSquare φ.tot
 spaces: the module transition `g^*ω_{V/S} ≅ ω_{W/S'}` of its chart square of schemes. -/
 def dualizingComparison
     (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
     (q : Space.ChartSchemeModuleSystem.ChartSquare φ.totalMap) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B integerBase hZ).map q.g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B integerBase hZ).map q.g)).obj
         (F.chartDualizingSheaf q.V) ≅ F'.chartDualizingSheaf q.W :=
   Scheme.Hom.relDualizingModuleTransition (φ.toSchemeChartSquare q).g' (φ.toSchemeChartSquare q).g
     (φ.toSchemeChartSquare q).comm
@@ -127,9 +129,9 @@ def dualizingComparison
 theorem comparisonCompatTarget_dualizingComparison
     (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom)
     (hF' : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F'.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Space.ChartSchemeModuleSystem.ComparisonCompatTarget (F.dualizingSystem hF hEt)
       (F'.dualizingSystem hF' hEt) (φ.dualizingComparison hF hEt) := by
   intro q V₀ k
@@ -141,9 +143,9 @@ theorem comparisonCompatTarget_dualizingComparison
 theorem comparisonCompatSource_dualizingComparison
     (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom)
     (hF' : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F'.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Space.ChartSchemeModuleSystem.ComparisonCompatSource (F.dualizingSystem hF hEt)
       (F'.dualizingSystem hF' hEt) (φ.dualizingComparison hF hEt) := by
   intro q W₁ l
@@ -170,13 +172,13 @@ theorem nonempty_baseChangeModule_iso_of_fibrePullbackIso
     (hsq : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm p.value))
     (hFib : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ
       (X.fibreFamily hsq).toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
     (ω : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property)
     (e : (Space.modulePullback B integerBase hZ (X.fibreFamilyHom hsq).totalMap).obj ω ≅
       (X.fibreFamily hsq).gluedRelativeDualizingSheaf hFib hEt)
-    [hv : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)] :
+    [hv : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)] :
     Nonempty (Space.baseChangeModule B integerBase hZ ω V q ≅
       Stacks.Duality.dualizingSheafOverField ((BigFppfOver.toScheme B integerBase hZ).map v)) := by
   obtain ⟨i⟩ := X.nonempty_chartDualizingSheaf_fibre_iso hsq
@@ -191,3 +193,4 @@ end Fibre
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

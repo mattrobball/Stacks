@@ -43,15 +43,17 @@ family of bijections is taken as a hypothesis in the forward direction only, whi
 * [Stacks Project, Tag 02ZN](https://stacks.math.columbia.edu/tag/02ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presheaf
 
 open Opposite
 
 universe w w' v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
   {F G : Cᵒᵖ ⥤ Type w} {F' G' : Cᵒᵖ ⥤ Type w'} (φ : F ⟶ G) (φ' : F' ⟶ G')
   (α : ∀ X : Cᵒᵖ, F.obj X ≃ F'.obj X) (β : ∀ X : Cᵒᵖ, G.obj X ≃ G'.obj X)
 
@@ -61,19 +63,19 @@ equalizer sieve of their preimages in `F`. -/
 theorem isLocallyInjective_of_natEquiv
     (hα : ∀ {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : F.obj X), α Y (F.map f x) = F'.map f (α X x))
     (hsq : ∀ (X : Cᵒᵖ) (x : F.obj X), φ'.app X (α X x) = β X (φ.app X x))
-    [IsLocallyInjective J φ] : IsLocallyInjective J φ' where
+    [CategoryTheory.Presheaf.IsLocallyInjective J φ] : CategoryTheory.Presheaf.IsLocallyInjective J φ' where
   equalizerSieve_mem {X} x' y' h := by
     have hxy : φ.app X ((α X).symm x') = φ.app X ((α X).symm y') := by
       refine (β X).injective ?_
       rwa [← hsq X ((α X).symm x'), ← hsq X ((α X).symm y'),
         Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-    have hsieve : equalizerSieve x' y' =
-        equalizerSieve (F := F) ((α X).symm x') ((α X).symm y') := by
-      refine Sieve.ext fun Y f => ⟨fun hf => (α (op Y)).injective ?_, fun hf => ?_⟩
+    have hsieve : CategoryTheory.Presheaf.equalizerSieve x' y' =
+        CategoryTheory.Presheaf.equalizerSieve (F := F) ((α X).symm x') ((α X).symm y') := by
+      refine CategoryTheory.Sieve.ext fun Y f => ⟨fun hf => (α (op Y)).injective ?_, fun hf => ?_⟩
       · rwa [hα f.op, hα f.op, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
       · have hf' := congrArg (α (op Y)) hf
         rwa [hα f.op, hα f.op, Equiv.apply_symm_apply, Equiv.apply_symm_apply] at hf'
-    exact hsieve ▸ equalizerSieve_mem J φ _ _ hxy
+    exact hsieve ▸ CategoryTheory.Presheaf.equalizerSieve_mem J φ _ _ hxy
 
 /-- **Local surjectivity transports along natural bijections on sections**, with no hypothesis
 relating the two `Type` universes: the image sieve of a section of `G'` is literally the image
@@ -81,10 +83,10 @@ sieve of its preimage in `G`. -/
 theorem isLocallySurjective_of_natEquiv
     (hβ : ∀ {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : G.obj X), β Y (G.map f s) = G'.map f (β X s))
     (hsq : ∀ (X : Cᵒᵖ) (x : F.obj X), φ'.app X (α X x) = β X (φ.app X x))
-    [IsLocallySurjective J φ] : IsLocallySurjective J φ' where
+    [CategoryTheory.Presheaf.IsLocallySurjective J φ] : CategoryTheory.Presheaf.IsLocallySurjective J φ' where
   imageSieve_mem {U} s' := by
-    have hsieve : imageSieve φ' s' = imageSieve φ ((β (op U)).symm s') := by
-      refine Sieve.ext fun V i => ?_
+    have hsieve : CategoryTheory.Presheaf.imageSieve φ' s' = CategoryTheory.Presheaf.imageSieve φ ((β (op U)).symm s') := by
+      refine CategoryTheory.Sieve.ext fun V i => ?_
       constructor
       · rintro ⟨t', ht'⟩
         refine ⟨(α (op V)).symm t', (β (op V)).injective ?_⟩
@@ -93,8 +95,9 @@ theorem isLocallySurjective_of_natEquiv
       · rintro ⟨t, ht⟩
         refine ⟨α (op V) t, ?_⟩
         rw [hsq (op V) t, ht, hβ i.op ((β (op U)).symm s'), Equiv.apply_symm_apply]
-    exact hsieve ▸ imageSieve_mem J φ _
+    exact hsieve ▸ CategoryTheory.Presheaf.imageSieve_mem J φ _
 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

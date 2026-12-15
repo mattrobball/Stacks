@@ -93,17 +93,19 @@ takes: part (10) of Stacks 06VE, whose essential-image form on the big sites is
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GNC (2) on the big `τ`-site of `S`, at every `τ` and with no hypothesis**:
 quasi-coherence of `𝒪`-modules on `(Sch/S)_τ` is closed under colimits of shape `K`, for `K` at
@@ -128,7 +130,7 @@ public theorem isClosedUnderColimitsOfShape_baseIsQuasicoherentOnSite (τ : Site
   have := faithful_baseAssociatedModuleQcoh B S hS τ
   have := hasColimitsOfShape_isQuasicoherent S K
   have := preservesColimitsOfShape_baseAssociatedModuleQcoh B S hS τ K
-  exact SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite
+  exact Root.SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite
     (baseAssociatedModuleQcoh B S hS τ) K
     (fun M => isQuasicoherentOnSite_baseAssociatedModule_of_isQuasicoherent B S hS τ
       M.obj M.property)
@@ -164,3 +166,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

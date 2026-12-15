@@ -54,7 +54,7 @@ variable {I : Type u} [Preorder I] {D : Iᵒᵖ ⥤ Scheme.{u}} {S : Scheme.{u}}
 /-- The cohomology of the inverse image of `G` on the vertex of a cone is the colimit of the
 cohomology of its inverse images to the stages, along the pullback maps. -/
 abbrev IsOfCoconeCohomologyColimit : Prop :=
-  IsSystemColimit
+  CategoryTheory.Limits.IsSystemColimit
     (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} ((EtaleSheafSystem.ofCocone ι hι G).obj i) q))
     (fun a => AddCommGrpCat.ofHom
       (etaleCohomologyPullback (D.map a) ((EtaleSheafSystem.ofCocone ι hι G).map a) q))
@@ -95,7 +95,7 @@ theorem IsOfCoconeCohomologyColimit.exists_eq_zero [IsDirected I (· ≤ ·)] [N
     (hx : etaleCohomologyPullback g (𝟙 ((smallEtalePullbackAb g).obj G)) q x = 0) :
     ∃ i, etaleCohomologyPullback (ι i) (𝟙 ((smallEtalePullbackAb (ι i)).obj G)) q x = 0 := by
   obtain ⟨i₀⟩ := (inferInstance : Nonempty I)
-  obtain ⟨j, a, ha⟩ := IsSystemColimit.exists_eq_zero
+  obtain ⟨j, a, ha⟩ := CategoryTheory.Limits.IsSystemColimit.exists_eq_zero
     (fun a b => IsOfCoconeCohomologyColimit.transition_comp a b)
     (fun a => IsOfCoconeCohomologyColimit.transition_comp_leg a) hcoh
     (i := op i₀) (etaleCohomologyPullback (ι (op i₀)) (𝟙 _) q x)
@@ -111,7 +111,7 @@ theorem IsOfCoconeCohomologyColimit.exists_eq [IsDirected I (· ≤ ·)] [Nonemp
     (y : Sheaf.H.{u + 1} ((smallEtalePullbackAb g).obj G) q) :
     ∃ (i : Iᵒᵖ) (z : Sheaf.H.{u + 1} ((smallEtalePullbackAb (ι i)).obj G) q),
       etaleCohomologyPullback (c.π.app i) (EtaleSheafSystem.ofCoconeLeg ι hι c g hg G i) q z = y :=
-  IsSystemColimit.exists_eq
+  CategoryTheory.Limits.IsSystemColimit.exists_eq
     (fun a b => IsOfCoconeCohomologyColimit.transition_comp a b)
     (fun a => IsOfCoconeCohomologyColimit.transition_comp_leg a) hcoh y
 
@@ -128,14 +128,14 @@ variable {Y Z : Scheme.{u}} {C : Type u} [CommRing C] {V : Idem C → Y.Opens} (
 /-- The cohomology at a point is the colimit of the cohomology of its neighbourhoods `V e`,
 `e ∉ P`, along restriction. -/
 abbrev IsGermCohomologyColimit : Prop :=
-  IsOfCoconeCohomologyColimit (germOpensι hmono P) (germOpensDiagram_map_germOpensι hmono P)
-    (germOpensCone hmono P s hs) s (germOpensCone_π_app_germOpensι hmono P s hs) G q
+  IsOfCoconeCohomologyColimit (AlgebraicGeometry.germOpensι hmono P) (AlgebraicGeometry.germOpensDiagram_map_germOpensι hmono P)
+    (AlgebraicGeometry.germOpensCone hmono P s hs) s (AlgebraicGeometry.germOpensCone_π_app_germOpensι hmono P s hs) G q
 
 /-- **The cohomology at a point is the colimit of the cohomology of its neighbourhoods**
 ([Stacks, Tag 09YQ]), when the point is the limit of its neighbourhoods and these are affine. -/
 theorem isGermCohomologyColimit [∀ e : GermIdx P, IsAffine (V (ofDual e.val))]
-    (hc : IsLimit (germOpensCone hmono P s hs)) : IsGermCohomologyColimit hmono P s hs G q := by
-  have : ∀ e : (GermIdx P)ᵒᵖ, IsAffine ((germOpensDiagram hmono P).obj e) := fun e =>
+    (hc : IsLimit (AlgebraicGeometry.germOpensCone hmono P s hs)) : IsGermCohomologyColimit hmono P s hs G q := by
+  have : ∀ e : (GermIdx P)ᵒᵖ, IsAffine ((AlgebraicGeometry.germOpensDiagram hmono P).obj e) := fun e =>
     inferInstanceAs (IsAffine (V (ofDual e.unop.val)))
   exact EtaleSheafSystem.isSystemColimit_etaleCohomologyPullback hc q _ _ _
     (EtaleSheafSystem.isPullbackCocone_ofCocone _ _ _ _ _ G)
@@ -161,10 +161,10 @@ theorem IsGermCohomologyColimit.surjective (h : IsGermCohomologyColimit hmono P 
   intro y
   obtain ⟨i, z, rfl⟩ := IsOfCoconeCohomologyColimit.exists_eq h y
   obtain ⟨w, hw⟩ := hres (ofDual i.unop.val) z
-  have hw' : etaleCohomologyPullback (germOpensι hmono P i) (𝟙 _) q w = z := hw
+  have hw' : etaleCohomologyPullback (AlgebraicGeometry.germOpensι hmono P i) (𝟙 _) q w = z := hw
   rw [← hw']
-  exact ⟨w, (etaleCohomologyPullback_π_app_etaleCohomologyPullback (germOpensι hmono P)
-    (germOpensCone hmono P s hs) s (germOpensCone_π_app_germOpensι hmono P s hs) i G q w).symm⟩
+  exact ⟨w, (etaleCohomologyPullback_π_app_etaleCohomologyPullback (AlgebraicGeometry.germOpensι hmono P)
+    (AlgebraicGeometry.germOpensCone hmono P s hs) s (AlgebraicGeometry.germOpensCone_π_app_germOpensι hmono P s hs) i G q w).symm⟩
 
 end Germs
 

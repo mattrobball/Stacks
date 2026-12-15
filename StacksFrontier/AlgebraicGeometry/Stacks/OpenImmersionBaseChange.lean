@@ -22,24 +22,26 @@ of algebraic spaces.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of open immersions.** In a 2-fibre product square over a cospan `g : 𝒵 ⟶ 𝒴`,
 `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S`, the projection to `𝒵`
 is an open immersion in the sense of Stacks 04XB as soon as `f` is. -/
 theorem isOpenImmersion_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : Stack.IsOpenImmersion B S hS f) :
     Stack.IsOpenImmersion B S hS R.fst := by
   intro U z hz F hF he
@@ -51,3 +53,4 @@ theorem isOpenImmersion_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -34,12 +34,14 @@ proper because `I` is.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- Let `(A i → B i, N i)` be a directed system as in 00QX, with
 colimits `R → S` and `M`: each `A i` is essentially of finite type over `ℤ`, each `A i → B i` is a
@@ -268,3 +270,4 @@ public theorem exists_ge_flat_of_isColimit_of_rTensor_subtype_injective
     Jj hJ (hcomap_ne_top j) f (hNbc hh) hQi hQj htor⟩
 
 end Module.Flat
+end Stacks

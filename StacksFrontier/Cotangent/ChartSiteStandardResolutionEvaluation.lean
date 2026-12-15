@@ -31,17 +31,19 @@ sheaf of `X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- `cotangentToChart` carries the alternating sum of the faces of the cotangent simplicial module
 to the differential of the complex `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(A_{•,U})`. -/
@@ -197,3 +199,4 @@ def chartBaseChangePresheafMooreCochainIso :
   (asIso (liftedSectionwiseToMooreCochain Λ X structureMap)).symm
 
 end AlgebraicGeometry.PolynomialChart
+end Stacks

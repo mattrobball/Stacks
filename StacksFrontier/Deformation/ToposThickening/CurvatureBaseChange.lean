@@ -54,12 +54,13 @@ any such square.
 * [Stacks Project, Tag 0DYR](https://stacks.math.columbia.edu/tag/0DYR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory TensorProduct
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.TensorProduct
   CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
   CategoryTheory.Functor.Monoidal
-open CochainComplex.ExtendScalars HomologicalComplex
+open CochainComplex.ExtendScalars _root_.HomologicalComplex
 open scoped ChangeOfRings
 
 universe u
@@ -389,3 +390,4 @@ end BaseChange
 end Deformation.Obstruction
 
 end
+end Stacks

@@ -188,9 +188,9 @@ public def IsMultiplicativeCmpGen : Prop :=
       (hpre : (relativeProj A).toBase ⁻¹ᵁ W ≤ (relativeProj A).toBase ⁻¹ᵁ U)
       (V : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
       (a : (pushforwardVal ((relativeProj A).chart U hU)
-        (twistingSheaf (A.grading U) i)).obj (op V))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i)).obj (op V))
       (b : (pushforwardVal ((relativeProj A).chart U hU)
-        (twistingSheaf (A.grading U) j)).obj (op V)),
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j)).obj (op V)),
     (cmpGen A W U hW hU (i + j) hpre hcij).app V hV
         (absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V) a b)
       = absoluteTwistProduct (A.grading W) i j ((relativeProj A).chart W hW ⁻¹ᵁ V)
@@ -210,7 +210,7 @@ along that affine open's chart of the chart's own absolute twist. -/
 public abbrev chartModule (n : ℤ) (m : S.affineOpens) :
     PresheafOfModules.{u} (relativeProj A).scheme.ringCatSheaf.obj :=
   pushforwardVal ((relativeProj A).chart (m.val : S.Opens) m.property)
-    (twistingSheaf (A.grading (m.val : S.Opens)) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n)
 
 /-- **The sections of the glued twist over an open inside a chart image are the sections of that
 chart's own twist**, `𝒪`-linearly. This is Stacks 00AL's comparison map `φ m` for the glueing
@@ -227,8 +227,8 @@ public def chartSections (n : ℤ) (hcoc : IsNestedCocycle A n) (m : S.affineOpe
 public theorem chartSections_resLE (n : ℤ) (hcoc : IsNestedCocycle A n) (m : S.affineOpens)
     {V W : (relativeProj A).scheme.Opens} (hV : V ≤ cover A m) (hWV : W ≤ V)
     (x : (gluedTwist A n hcoc).val.obj (op V)) :
-    chartSections A n hcoc m (hWV.trans hV) ((gluedTwist A n hcoc).val.resLE hWV x)
-      = (chartModule A n m).resLE hWV (chartSections A n hcoc m hV x) :=
+    chartSections A n hcoc m (hWV.trans hV) ((Stacks.PresheafOfModules.resLE (gluedTwist A n hcoc).val hWV x))
+      = (Stacks.PresheafOfModules.resLE (chartModule A n m) hWV (chartSections A n hcoc m hV x)) :=
   TopCat.Sheaf.GlueData.sectionsEquiv_map
     (modelData A n hcoc).toChartGlueData.toOModuleGlueData.toAddGlueData.toGlueData m hV hWV x
 
@@ -255,12 +255,12 @@ restriction of the ambient open is a restriction of its preimage. -/
 public theorem resLE_absoluteTwistProduct (i j : ℤ) (m : S.affineOpens)
     {V W : (relativeProj A).scheme.Opens} (hWV : W ≤ V)
     (a : (chartModule A i m).obj (op V)) (b : (chartModule A j m).obj (op V)) :
-    (chartModule A (i + j) m).resLE hWV
+    (Stacks.PresheafOfModules.resLE (chartModule A (i + j) m) hWV
         (absoluteTwistProduct (A.grading (m.val : S.Opens)) i j
-          ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V) a b)
+          ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V) a b))
       = absoluteTwistProduct (A.grading (m.val : S.Opens)) i j
           ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ W)
-          ((chartModule A i m).resLE hWV a) ((chartModule A j m).resLE hWV b) :=
+          ((Stacks.PresheafOfModules.resLE (chartModule A i m) hWV a)) ((Stacks.PresheafOfModules.resLE (chartModule A j m) hWV b)) :=
   TwistDataConstruction.twistProd_naturality (A.grading (m.val : S.Opens)) i j _ a b
 
 /-- **Every restriction map of the degree-zero twist carries the unit section to the unit
@@ -268,7 +268,7 @@ section.** Both sides have the value `1` at every point. -/
 public theorem map_absoluteTwistUnit {R : Type u} {σ : Type u} [CommRing R] [SetLike σ R]
     [AddSubgroupClass σ R] (𝒜 : ℕ → σ) [GradedRing 𝒜]
     {X Y : ((AlgebraicGeometry.Proj 𝒜).Opens)ᵒᵖ} (f : X ⟶ Y) :
-    (twistingSheaf 𝒜 0).val.map f (absoluteTwistUnit 𝒜 X.unop) = absoluteTwistUnit 𝒜 Y.unop :=
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.map f (absoluteTwistUnit 𝒜 X.unop) = absoluteTwistUnit 𝒜 Y.unop :=
   TwistDataConstruction.twist_ext 𝒜 fun x =>
     (TwistDataConstruction.twistUnit_val 𝒜 (X := X) (f.unop x)).trans
       (TwistDataConstruction.twistUnit_val 𝒜 (X := Y) x).symm
@@ -277,9 +277,9 @@ public theorem map_absoluteTwistUnit {R : Type u} {σ : Type u} [CommRing R] [Se
 chart modules.** -/
 public theorem resLE_absoluteTwistUnit (m : S.affineOpens)
     {V W : (relativeProj A).scheme.Opens} (hWV : W ≤ V) :
-    (chartModule A 0 m).resLE hWV
+    (Stacks.PresheafOfModules.resLE (chartModule A 0 m) hWV
         (absoluteTwistUnit (A.grading (m.val : S.Opens))
-          ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V))
+          ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V)))
       = absoluteTwistUnit (A.grading (m.val : S.Opens))
           ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ W) :=
   TwistDataConstruction.twist_ext (A.grading (m.val : S.Opens)) fun x =>
@@ -300,9 +300,9 @@ public theorem symm_cmpGen_mul (hmul : IsMultiplicativeCmpGen A)
     (i j : ℤ) (hpre : (relativeProj A).toBase ⁻¹ᵁ W ≤ (relativeProj A).toBase ⁻¹ᵁ U)
     (V : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
     (a : (pushforwardVal ((relativeProj A).chart W hW)
-      (twistingSheaf (A.grading W) i)).obj (op V))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) i)).obj (op V))
     (b : (pushforwardVal ((relativeProj A).chart W hW)
-      (twistingSheaf (A.grading W) j)).obj (op V)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) j)).obj (op V)) :
     ((cmpGen A W U hW hU (i + j) hpre (hcoc (i + j))).app V hV).symm
         (absoluteTwistProduct (A.grading W) i j ((relativeProj A).chart W hW ⁻¹ᵁ V) a b)
       = absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V)
@@ -343,9 +343,9 @@ public theorem symm_comp_cmpGen_mul (hmul : IsMultiplicativeCmpGen A)
     (hRL : (relativeProj A).toBase ⁻¹ᵁ R ≤ (relativeProj A).toBase ⁻¹ᵁ L)
     (V : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ R)
     (a : (pushforwardVal ((relativeProj A).chart M hM)
-      (twistingSheaf (A.grading M) i)).obj (op V))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading M) i)).obj (op V))
     (b : (pushforwardVal ((relativeProj A).chart M hM)
-      (twistingSheaf (A.grading M) j)).obj (op V)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading M) j)).obj (op V)) :
     ((cmpGen A R L hR hL (i + j) hRL (hcoc (i + j))).app V hV).symm
         ((cmpGen A R M hR hM (i + j) hRM (hcoc (i + j))).app V hV
           (absoluteTwistProduct (A.grading M) i j ((relativeProj A).chart M hM ⁻¹ᵁ V) a b))
@@ -445,8 +445,8 @@ private theorem eq_of_resLE_eq_of_le (n : ℤ) (m l : S.affineOpens)
     {V : (relativeProj A).scheme.Opens} (hm : V ≤ cover A m) (hl : V ≤ cover A l)
     (x y : (chartModule A n l).obj (op V))
     (h : ∀ r : S.affineOpens, (r.val : S.Opens) ≤ (m.val : S.Opens) → (r.val : S.Opens) ≤ l.val →
-      (chartModule A n l).resLE (inf_le_left : V ⊓ cover A r ≤ V) x
-        = (chartModule A n l).resLE (inf_le_left : V ⊓ cover A r ≤ V) y) : x = y :=
+      (Stacks.PresheafOfModules.resLE (chartModule A n l) (inf_le_left : V ⊓ cover A r ≤ V) x)
+        = (Stacks.PresheafOfModules.resLE (chartModule A n l) (inf_le_left : V ⊓ cover A r ≤ V) y)) : x = y :=
   TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf
     (isSheaf_pushChart A (l.val : S.Opens) l.property n)
     (fun r : {r : S.affineOpens // (r.val : S.Opens) ≤ (m.val : S.Opens) ⊓ (l.val : S.Opens)} =>
@@ -696,14 +696,14 @@ public theorem chartProd_smul_right (i j : ℤ) (m : S.affineOpens)
 public theorem chartProd_resLE (i j : ℤ) (m : S.affineOpens)
     {V W : (relativeProj A).scheme.Opens} (hWV : W ≤ V)
     (a : (chartModule A i m).obj (op V)) (b : (chartModule A j m).obj (op V)) :
-    (chartModule A (i + j) m).resLE hWV (chartProd A i j m a b)
-      = chartProd A i j m ((chartModule A i m).resLE hWV a) ((chartModule A j m).resLE hWV b) :=
+    (Stacks.PresheafOfModules.resLE (chartModule A (i + j) m) hWV (chartProd A i j m a b))
+      = chartProd A i j m ((Stacks.PresheafOfModules.resLE (chartModule A i m) hWV a)) ((Stacks.PresheafOfModules.resLE (chartModule A j m) hWV b)) :=
   TwistDataConstruction.twistProd_naturality (A.grading (m.val : S.Opens)) i j _ a b
 
 /-- The local unit is compatible with the restriction maps. -/
 public theorem chartUnit_resLE (m : S.affineOpens) {V W : (relativeProj A).scheme.Opens}
     (hWV : W ≤ V) :
-    (chartModule A 0 m).resLE hWV (chartUnit A m (V := V)) = chartUnit A m (V := W) :=
+    (Stacks.PresheafOfModules.resLE (chartModule A 0 m) hWV (chartUnit A m (V := V))) = chartUnit A m (V := W) :=
   map_absoluteTwistUnit (A.grading (m.val : S.Opens)) _
 
 /-- The local product is associative. -/

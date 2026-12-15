@@ -89,15 +89,17 @@ local types of `X_{/T}`.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The atlas of the completion -/
 
@@ -127,14 +129,14 @@ theorem completionSheafMap_atlas_isRepresentable_etale_surjective
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i))) :
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i))) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.completionSheafMap B S hS (a i) T).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom)
         (Space.completionSheafMap B S hS (a i) T).hom hfi) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨?_, ?_⟩
   · intro i
@@ -146,33 +148,33 @@ theorem completionSheafMap_atlas_isRepresentable_etale_surjective
         (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))) hrep _ het
   · set φ := Space.completionSheafInclusion B S hS X T with hφ
     set ψ := fun i ↦ Space.sheafifiedULiftMap B S hS (a i) with hψ
-    have hbase : Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
-      Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov
+    have hbase : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
+      CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov
     let e : ∀ i, Space.completionSheaf B S hS
         (yoneda.obj (affineOver B S hS (hA i) (str i)))
-        (Space.pointsMap B S hS _ (a i) ⁻¹' T) ≅ pullback (ψ i) φ := fun i ↦
+        (Space.pointsMap B S hS _ (a i) ⁻¹' T) ≅ Limits.pullback (ψ i) φ := fun i ↦
       (Space.isPullback_completionSheafMap B S hS (a i) T).isoPullback
     let t : (∐ fun i ↦ Space.completionSheaf B S hS
           (yoneda.obj (affineOver B S hS (hA i) (str i)))
-          (Space.pointsMap B S hS _ (a i) ⁻¹' T)) ⟶ (∐ fun i ↦ pullback (ψ i) φ) :=
-      Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ pullback (ψ j) φ) i
+          (Space.pointsMap B S hS _ (a i) ⁻¹' T)) ⟶ (∐ fun i ↦ Limits.pullback (ψ i) φ) :=
+      Limits.Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ Limits.pullback (ψ j) φ) i
     have hts : IsSplitEpi t :=
-      ⟨⟨Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
+      ⟨⟨Limits.Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
           (fun j ↦ Space.completionSheaf B S hS
             (yoneda.obj (affineOver B S hS (hA j) (str j)))
             (Space.pointsMap B S hS _ (a j) ⁻¹' T)) i, by
         apply Sigma.hom_ext
         intro i
         simp [t]⟩⟩
-    have hfac : (Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) =
-        t ≫ Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
+    have hfac : (Limits.Sigma.desc fun i ↦ Space.completionSheafMap B S hS (a i) T) =
+        t ≫ Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
       apply Sigma.hom_ext
       intro i
       simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
       exact ((Space.isPullback_completionSheafMap B S hS (a i) T).isoPullback_hom_snd).symm
     rw [hfac, Sheaf.isLocallySurjective_iff_epi]
     let _ : Epi t := hts.epi
-    let _ : Epi (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
+    let _ : Epi (Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp hbase
     infer_instance
 
@@ -202,7 +204,7 @@ theorem hasAffineEtaleAtlasWithProperty_completionSheaf
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     (haff : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       (Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS (hA i) (str i)))
         (Space.pointsMap B S hS _ (a i) ⁻¹' T)))
@@ -248,7 +250,7 @@ theorem isFormalAlgebraicSpace_completionSheaf
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     (Ti : ∀ i, Set ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS (hA i) (str i))))
     (hTi : ∀ i, IsClosed (Ti i))
     (hTpts : ∀ i, Space.pointsMap B S hS _ (a i) ⁻¹' T =
@@ -289,7 +291,7 @@ private theorem isFormalAlgebraicSpace_and_atlas_of_chartProperty
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     (haff : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       (Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS (hA i) (str i)))
         (Space.pointsMap B S hS _ (a i) ⁻¹' T)))
@@ -334,7 +336,7 @@ theorem isLocallyAdicStar_completionSheaf
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     (hqc : ∀ i, @IsCompact _
       (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS (hA i) (str i))))
       (Space.pointsMap B S hS _ (a i) ⁻¹' T)ᶜ)
@@ -385,7 +387,7 @@ theorem isLocallyNoetherian_completionSheaf
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     (hset : SatisfiesSetTheoreticCondition B S hS (Space.completionSheaf B S hS X T)) :
     IsLocallyNoetherian B S hS (Space.completionSheaf B S hS X T) := by
   have hP : ∀ i, IsNoetherian B S hS
@@ -407,3 +409,4 @@ end LocalTypes
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

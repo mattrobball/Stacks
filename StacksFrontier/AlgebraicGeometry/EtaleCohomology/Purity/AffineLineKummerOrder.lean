@@ -134,18 +134,18 @@ variable {k : Type u} [Field k]
 /-- The coordinate on `𝐆_m`, restricted to the base change `W ×_{𝐀¹} 𝐆_m` of an étale `W`, is the
 pullback of the coordinate along `W ×_{𝐀¹} 𝐆_m ⟶ 𝐀¹`. -/
 theorem appTop_baseChange_puncturedFunction_top {W : (affineLine k).Etale}
-    (g : W ⟶ (opensToEtale (affineLine k)).obj ⊤) :
+    (g : W ⟶ (AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤) :
     ((smallEtaleBaseChange (punctured k).ι).map g).left.appTop
         (puncturedFunction (punctured k).ι ⊤ (coordinate k)) =
       (pullback.fst W.hom (punctured k).ι ≫ W.hom).appTop (coordinate k) := by
   have h1 : ((smallEtaleBaseChange (punctured k).ι).map g).left ≫
-      pullback.fst ((opensToEtale (affineLine k)).obj ⊤).hom (punctured k).ι =
+      pullback.fst ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤).hom (punctured k).ι =
         pullback.fst W.hom (punctured k).ι ≫ g.left := pullback.lift_fst _ _ _
-  have hw : g.left ≫ ((opensToEtale (affineLine k)).obj ⊤).hom = W.hom :=
+  have hw : g.left ≫ ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤).hom = W.hom :=
     Over.w ((Scheme.Etale.forget (affineLine k)).map g)
   have hc : ((smallEtaleBaseChange (punctured k).ι).map g).left ≫
       puncturedOpenHom (punctured k).ι ⊤ = pullback.fst W.hom (punctured k).ι ≫ W.hom :=
-    (Category.assoc _ _ _).symm.trans ((h1 =≫ ((opensToEtale (affineLine k)).obj ⊤).hom).trans
+    (Category.assoc _ _ _).symm.trans ((h1 =≫ ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤).hom).trans
       ((Category.assoc _ _ _).trans (congrArg (pullback.fst W.hom (punctured k).ι ≫ ·) hw)))
   have key : (puncturedOpenHom (punctured k).ι ⊤).appLE ⊤ ⊤
       (top_le_preimage_puncturedOpenHom (punctured k).ι ⊤) ≫
@@ -160,14 +160,14 @@ theorem appTop_baseChange_puncturedFunction_top {W : (affineLine k).Etale}
 /-- A geometric point has at most one lift to the whole scheme, read as an étale object. -/
 instance subsingleton_fiber_opensToEtale_top {X : Scheme.{u}} {Ω : Type u} [Field Ω]
     [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ X) :
-    Subsingleton ((Scheme.pointSmallEtale x).fiber.obj ((opensToEtale X).obj ⊤)) := by
-  have : Mono ((opensToEtale X).obj ⊤).hom := inferInstanceAs (Mono (⊤ : X.Opens).ι)
+    Subsingleton ((Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale X).obj ⊤)) := by
+  have : Mono ((AlgebraicGeometry.opensToEtale X).obj ⊤).hom := inferInstanceAs (Mono (⊤ : X.Opens).ι)
   refine ⟨fun p q => ?_⟩
-  have hp : (show Over.mk x ⟶ (Scheme.Etale.forget X).obj ((opensToEtale X).obj ⊤) from p).left ≫
-      ((opensToEtale X).obj ⊤).hom = x := Over.w p
-  have hq : (show Over.mk x ⟶ (Scheme.Etale.forget X).obj ((opensToEtale X).obj ⊤) from q).left ≫
-      ((opensToEtale X).obj ⊤).hom = x := Over.w q
-  exact Over.OverMorphism.ext ((cancel_mono ((opensToEtale X).obj ⊤).hom).1 (hp.trans hq.symm))
+  have hp : (show Over.mk x ⟶ (Scheme.Etale.forget X).obj ((AlgebraicGeometry.opensToEtale X).obj ⊤) from p).left ≫
+      ((AlgebraicGeometry.opensToEtale X).obj ⊤).hom = x := Over.w p
+  have hq : (show Over.mk x ⟶ (Scheme.Etale.forget X).obj ((AlgebraicGeometry.opensToEtale X).obj ⊤) from q).left ≫
+      ((AlgebraicGeometry.opensToEtale X).obj ⊤).hom = x := Over.w q
+  exact Over.OverMorphism.ext ((cancel_mono ((AlgebraicGeometry.opensToEtale X).obj ⊤).hom).1 (hp.trans hq.symm))
 
 variable [HasDerivedCategory.{w} (Sheaf (smallEtaleTopology (punctured k).toScheme) Ab.{u + 1})]
   [HasDerivedCategory.{w} (Sheaf (smallEtaleTopology (affineLine k)) Ab.{u + 1})]
@@ -179,15 +179,15 @@ theorem dvd_of_nsmul_germ_localKummerClass_eq_zero {N : ℕ} (hN0 : N ≠ 0)
     (ht : IsUnit (puncturedFunction (punctured k).ι ⊤ (coordinate k)))
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ affineLine k)
     (hx : Set.range x.base ⊆ ((punctured k : Set (affineLine k)))ᶜ)
-    (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale (affineLine k)).obj ⊤)) (n : ℕ)
-    (h : n • (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale (affineLine k)).obj ⊤) y
+    (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤)) (n : ℕ)
+    (h : n • (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤) y
         (kummerTarget (punctured k).ι N).obj
         (localKummerClass (punctured k).ι hN0 hN ⊤ (coordinate k) ht) = 0) : N ∣ n := by
-  have : PreservesFilteredColimitsOfSize.{u, u} (forget Ab.{u + 1}) :=
-    preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (forget Ab.{u + 1})
+  have : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget Ab.{u + 1}) :=
+    preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (CategoryTheory.forget Ab.{u + 1})
   let j := (punctured k).ι
   let Φ := Scheme.pointSmallEtale x
-  let T := (opensToEtale (affineLine k)).obj ⊤
+  let T := (AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤
   let P := smallEtalePushforwardAb j
   let G := multiplicativeSheaf.{u, 0} (punctured k).toScheme
   have ht' : IsUnit (M := Γ(((smallEtaleBaseChange j).obj T).left, ⊤))
@@ -217,7 +217,7 @@ theorem dvd_of_nsmul_germ_localKummerClass_eq_zero {N : ℕ} (hN0 : N ≠ 0)
   obtain ⟨V, v, σ, rfl⟩ := Φ.toPresheafFiber_jointly_surjective (P := (P.obj G).obj) z
   obtain ⟨a, rfl⟩ := ofUnit_surjective.{u, 0} (X := (punctured k).toScheme)
     (U := (smallEtaleBaseChange j).obj V) σ
-  let g : V ⟶ T := (isTerminal_opensToEtale_top (affineLine k)).from V
+  let g : V ⟶ T := (AlgebraicGeometry.isTerminal_opensToEtale_top (affineLine k)).from V
   have hy : Φ.fiber.map g v = y := Subsingleton.elim _ _
   have hz2 : Φ.toPresheafFiber V v (P.obj G).obj (ofUnit.{u, 0} (a ^ N)) =
       Φ.toPresheafFiber V v (P.obj G).obj ((P.obj G).obj.map g.op

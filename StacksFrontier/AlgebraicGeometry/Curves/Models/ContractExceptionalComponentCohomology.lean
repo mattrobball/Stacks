@@ -46,13 +46,15 @@ cohomology of its structure sheaf: `H¹ = 0` because the maximal ideal has two g
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -62,11 +64,11 @@ in degrees at least two the maximal ideal has two generators, and the `Proj` of 
 of a two-generated ideal has no quasi-coherent cohomology above degree one. -/
 theorem isZero_Hgroup_unit_blowUp_maximalIdeal (B : Type u) [CommRing B] [IsRegularLocalRing B]
     (hdim : ringKrullDim B = 2) (q : ℕ) (hq : 1 ≤ q) :
-    IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom
+    IsZero (Hgroup (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom
           (IsLocalRing.maximalIdeal B)))).ringCatSheaf ⊤ q
-      (SheafOfModules.unit (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom
+      (SheafOfModules.unit (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom
           (IsLocalRing.maximalIdeal B)))).ringCatSheaf)) := by
   obtain rfl | hq2 : q = 1 ∨ 2 ≤ q := by omega
   · exact isZero_Hgroup_one_blowUp_maximalIdeal B hdim
@@ -75,8 +77,8 @@ theorem isZero_Hgroup_unit_blowUp_maximalIdeal (B : Type u) [CommRing B] [IsRegu
     (K := IsLocalRing.maximalIdeal B)
   have hei : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
   let e' : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading (IsLocalRing.maximalIdeal B)) ≅
-      blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (IsLocalRing.maximalIdeal B))) :=
+      blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (IsLocalRing.maximalIdeal B))) :=
     @asIso _ _ _ _ e.hom.left hei
   have hqc : (SheafOfModules.unit (Stacks.Blowup.blowUpSpec
       (IsLocalRing.maximalIdeal B)).ringCatSheaf).IsQuasicoherent :=
@@ -94,25 +96,25 @@ theorem isZero_Hgroup_unit_blowUp_maximalIdeal (B : Type u) [CommRing B] [IsRegu
 Let `f : X ⟶ X'` contract an exceptional curve, `ℒ` an invertible `𝒪_{X'}`-module and
 `ℱ ≅ f^*ℒ`. Then `Rᵠf_*ℱ = 0` for every `q ≥ 1`. -/
 theorem IsContractionOfExceptionalCurve.isZero_rightDerivedPlus_pushforward_of_iso
-    {X X' : Scheme.{u}} {E : X.IdealSheafData} {f : X ⟶ X'}
+    {X X' : AlgebraicGeometry.Scheme.{u}} {E : X.IdealSheafData} {f : X ⟶ X'}
     (hf : IsContractionOfExceptionalCurve E f) (L : X'.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X'.presheaf
       (structureSheafRing X'.toRingedSpace).property L)
-    (F : X.Modules) [F.IsQuasicoherent] (eF : F ≅ (Scheme.Modules.pullback f).obj L)
+    (F : X.Modules) [F.IsQuasicoherent] (eF : F ≅ (AlgebraicGeometry.Scheme.Modules.pullback f).obj L)
     (q : ℕ) (hq : 1 ≤ q) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F) := by
-  have : IsProper f := hf.isProper
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q : ℤ))).obj F) := by
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   obtain ⟨hX', z, hz, hreg, hdim, -, e, he⟩ := hf
   have := hX'
   have := hreg
-  generalize hM : Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X') = M at e he
-  have hqc : (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F).IsQuasicoherent :=
+  generalize hM : AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X') = M at e he
+  have hqc : (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q : ℤ))).obj F).IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus f F inferInstance q
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ (fun y => ?_)
   by_cases hy : y = z
   · subst hy
     let b := X'.fromSpecStalk y
-    have : Flat b := flat_fromSpecStalk X' y
+    have : AlgebraicGeometry.Flat b := flat_fromSpecStalk X' y
     obtain ⟨h, hpb⟩ := exists_isPullback_blowUpToBase_comap b M
     set p := blowUpToBase (M.comap b)
     have hpb' : IsPullback p (h ≫ e.inv) b f :=
@@ -128,42 +130,42 @@ theorem IsContractionOfExceptionalCurve.isZero_rightDerivedPlus_pushforward_of_i
       ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mpr
         ((Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one X' L).mp hL))
       y
-    obtain ⟨eh⟩ : Nonempty ((Scheme.Modules.pullback (h ≫ e.inv)).obj F ≅
+    obtain ⟨eh⟩ : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (h ≫ e.inv)).obj F ≅
         SheafOfModules.unit (blowUp (M.comap b)).ringCatSheaf) :=
-      ⟨(Scheme.Modules.pullback (h ≫ e.inv)).mapIso eF ≪≫
-        (Scheme.Modules.pullbackComp (h ≫ e.inv) f).app L ≪≫
-        (Scheme.Modules.pullbackCongr hpb'.w.symm).app L ≪≫
-        ((Scheme.Modules.pullbackComp p b).app L).symm ≪≫
-        (Scheme.Modules.pullback p).mapIso eb ≪≫ Scheme.Modules.pullbackUnitIso p⟩
-    have hqc₁ : ((Scheme.Modules.pullback (h ≫ e.inv)).obj F).IsQuasicoherent :=
+      ⟨(AlgebraicGeometry.Scheme.Modules.pullback (h ≫ e.inv)).mapIso eF ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (h ≫ e.inv) f).app L ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hpb'.w.symm).app L ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp p b).app L).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback p).mapIso eb ≪≫ Scheme.Modules.pullbackUnitIso p⟩
+    have hqc₁ : ((AlgebraicGeometry.Scheme.Modules.pullback (h ≫ e.inv)).obj F).IsQuasicoherent :=
       (SheafOfModules.isQuasicoherent (blowUp (M.comap b)).ringCatSheaf).prop_of_iso eh.symm
         (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _)
     open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
-    have hp : IsZero (((Scheme.Modules.pushforward p).rightDerivedPlus (q : ℤ)).obj
-        ((Scheme.Modules.pullback (h ≫ e.inv)).obj F)) :=
+    have hp : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) (q : ℤ))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (h ≫ e.inv)).obj F)) :=
       isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
         p q _
       ((Stacks.Cohomology.AffineBase.isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup
         _ _ q).2 (hloc.of_iso ((Hfunctor.{u, u, u} _ ⊤ q).mapIso eh)))
-    have hpull : IsZero ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F)) :=
+    have hpull : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q : ℤ))).obj F)) :=
       hp.of_iso (Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso hpb'.flip F q)
     obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
       X'.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
     obtain ⟨e₁, -⟩ := exists_fromSpecStalkSectionsStalkLinearEquiv
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F) y hU hyU
-    have hsub : Subsingleton (Γ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F), ⊤)) :=
-      ModuleCat.isZero_iff_subsingleton.mp ((SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull)
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q : ℤ))).obj F) y hU hyU
+    have hsub : Subsingleton (Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (q : ℤ))).obj F), ⊤)) :=
+      ModuleCat.isZero_iff_subsingleton.mp ((_root_.SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull)
     rw [AddCommGrpCat.isZero_iff_subsingleton]
     exact e₁.symm.toEquiv.subsingleton
   · -- away from the centre the contraction is an isomorphism
     let V : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
     have hiso : IsIso (f ∣_ V) := isIso_morphismRestrict_compl_of_blowUp_iso M z hz
-      (by rw [← hM]; exact Scheme.IdealSheafData.coe_support_vanishingIdeal _) e he
-    have : IsAffineHom (f ∣_ V) := inferInstance
-    have : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor _ _
+      (by rw [← hM]; exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) e he
+    have : AlgebraicGeometry.IsAffineHom (f ∣_ V) := inferInstance
+    have : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent :=
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor _ _
     open Stacks.AlgebraicGeometry.SchemeHigherDirectImage in
     exact isZero_stalk_of_isZero_rightDerivedPlus_restrict
       f V y hy _ (by omega)
@@ -179,7 +181,7 @@ theorem epi_iso_hom_comp_comp_iso_hom {C : Type*} [Category C] {A B B' A' : C} (
 
 section InverseImage
 
-variable {X X' : Scheme.{u}} {E : X.IdealSheafData} {f : X ⟶ X'}
+variable {X X' : AlgebraicGeometry.Scheme.{u}} {E : X.IdealSheafData} {f : X ⟶ X'}
   (hf : IsContractionOfExceptionalCurve E f) (D' : X'.IdealSheafData)
   [Stacks.Divisors.IsEffectiveCartierDivisor D']
   (hD : Stacks.Divisors.IsEffectiveCartierDivisor (D'.comap f))
@@ -189,7 +191,7 @@ include hf
 /-- `Rᵠf_*𝒪_X = 0` for `q ≥ 1` along a contraction. -/
 theorem IsContractionOfExceptionalCurve.isZero_rightDerived_pushforward_unit (q : ℕ)
     (hq : 1 ≤ q) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerived q).obj
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived q).obj
       (SheafOfModules.unit X.ringCatSheaf)) := by
   have hqc : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
@@ -204,7 +206,7 @@ include hD in
 of the invertible module `𝒪_{X'}(-D')`. -/
 theorem IsContractionOfExceptionalCurve.isZero_rightDerived_pushforward_negativeTwist (q : ℕ)
     (hq : 1 ≤ q) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerived q).obj
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived q).obj
       (Stacks.Divisors.negativeTwist (D'.comap f))) := by
   have hqc : (Stacks.Divisors.negativeTwist (D'.comap f)).IsQuasicoherent :=
     have := @Stacks.Divisors.stacksIsInvertible_negativeTwist _ _ hD
@@ -219,12 +221,12 @@ include hD in
 `0 ⟶ 𝒪_X(-f⁻¹D') ⟶ 𝒪_X ⟶ i_*𝒪_{f⁻¹D'} ⟶ 0`. -/
 theorem IsContractionOfExceptionalCurve.isZero_rightDerived_pushforward_subscheme (q : ℕ)
     (hq : 1 ≤ q) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerived q).obj
-      ((Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived q).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
         (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf))) := by
   have hS := Stacks.Cohomology.AmpleH1.shortExact_idealSheaf (D'.comap f).subschemeι
   have hex := (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-    (Scheme.Modules.pushforward f)).exact_δ₁ hS q
+    (AlgebraicGeometry.Scheme.Modules.pushforward f)).exact_δ₁ hS q
   exact hex.isZero_X₂ ((hf.isZero_rightDerived_pushforward_unit q hq).eq_of_src _ _)
     ((hf.isZero_rightDerived_pushforward_negativeTwist D' hD (q + 1) (by omega)).eq_of_tgt _ _)
 
@@ -236,15 +238,15 @@ theorem IsContractionOfExceptionalCurve.epi_unitToPushforwardObjUnit_subschemeι
       ((D'.comap f).subschemeι ≫ f).toRingCatSheafHom) := by
   have hS := Stacks.Cohomology.AmpleH1.shortExact_idealSheaf (D'.comap f).subschemeι
   have h0 := Stacks.TopDirectImageRightExact.epi_rightDerived_map_g
-    (Scheme.Modules.pushforward f) hS 0
+    (AlgebraicGeometry.Scheme.Modules.pushforward f) hS 0
     (hf.isZero_rightDerived_pushforward_negativeTwist D' hD 1 le_rfl)
   let g : SheafOfModules.unit X.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
         (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf) :=
     SheafOfModules.unitToPushforwardObjUnit (D'.comap f).subschemeι.toRingCatSheafHom
-  have h0' : Epi (((Scheme.Modules.pushforward f).rightDerived 0).map g) := h0
-  have e := (Scheme.Modules.pushforward f).rightDerivedZeroIsoSelf
-  have h1 : Epi ((Scheme.Modules.pushforward f).map g) := by
+  have h0' : Epi (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 0).map g) := h0
+  have e := (AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerivedZeroIsoSelf
+  have h1 : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward f).map g) := by
     rw [← NatIso.naturality_1 e g]
     exact epi_iso_hom_comp_comp_iso_hom (e.app _).symm _ (e.app _)
   have h2 : IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :=
@@ -253,14 +255,14 @@ theorem IsContractionOfExceptionalCurve.epi_unitToPushforwardObjUnit_subschemeι
   rw [Stacks.AmpleCohomologicalCriterion.unitToPushforwardObjUnit_comp]
   exact @epi_iso_hom_comp_comp_iso_hom _ _ _ _ _ _
     (asIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom)) _
-    ((Scheme.Modules.pushforwardComp (D'.comap f).subschemeι f).app _) h1
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp (D'.comap f).subschemeι f).app _) h1
 
 omit hf in
 /-- **A morphism hitting the generic point of an integral target is injective on sections.** A
 section killed by `g` has zero germ at `g y`, the generic point, because the stalk map there is a
 ring map out of a field; and on an integral scheme a section with zero germ is zero. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.injective_app_of_apply_eq_genericPoint
-    {Y Z : Scheme.{u}} [IsIntegral Z] (g : Y ⟶ Z) {y : Y} (hy : g y = genericPoint Z)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.injective_app_of_apply_eq_genericPoint
+    {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (g : Y ⟶ Z) {y : Y} (hy : g y = genericPoint Z)
     (U : Z.Opens) : Function.Injective (g.app U) := by
   rcases eq_or_ne U ⊥ with rfl | hU
   · exact Function.injective_of_subsingleton _
@@ -273,9 +275,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.injective_app_of_apply_eq_genericPoi
     rw [hy]
     exact inferInstanceAs (IsSimpleRing Z.functionField)
   intro a b hab
-  apply germ_injective_of_isIntegral Z (g y) hgU
+  apply AlgebraicGeometry.germ_injective_of_isIntegral Z (g y) hgU
   apply RingHom.injective (g.stalkMap y).hom
-  simp only [← CommRingCat.comp_apply, Scheme.Hom.germ_stalkMap]
+  simp only [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.germ_stalkMap]
   simp only [CommRingCat.comp_apply, hab]
 
 include hD in
@@ -287,32 +289,32 @@ and factors through the quotient `i'_*𝒪_{D'}` of `𝒪_{X'}` by a map which i
 injective on sections; so that map is an isomorphism. -/
 theorem IsContractionOfExceptionalCurve.nonempty_pushforward_subscheme_iso
     (g : (D'.comap f).subscheme ⟶ D'.subscheme)
-    (hg : g ≫ D'.subschemeι = (D'.comap f).subschemeι ≫ f) [IsIntegral D'.subscheme]
+    (hg : g ≫ D'.subschemeι = (D'.comap f).subschemeι ≫ f) [AlgebraicGeometry.IsIntegral D'.subscheme]
     {y : (D'.comap f).subscheme} (hy : g y = genericPoint D'.subscheme) :
-    Nonempty ((Scheme.Modules.pushforward D'.subschemeι).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward D'.subschemeι).obj
         (SheafOfModules.unit D'.subscheme.ringCatSheaf) ≅
-      (Scheme.Modules.pushforward f).obj ((Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
         (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf))) := by
   have hepi := hf.epi_unitToPushforwardObjUnit_subschemeι_comp D' hD
   rw [← hg, Stacks.AmpleCohomologicalCriterion.unitToPushforwardObjUnit_comp] at hepi
-  let u := (Scheme.Modules.pushforward D'.subschemeι).map
+  let u := (AlgebraicGeometry.Scheme.Modules.pushforward D'.subschemeι).map
       (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom) ≫
-    (Scheme.Modules.pushforwardComp g D'.subschemeι).hom.app
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp g D'.subschemeι).hom.app
       (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf)
   have hmono₀ : Mono (C := D'.subscheme.Modules)
       (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom) :=
-    g.mono_unitToPushforwardObjUnit_of_app_injective
-      (g.injective_app_of_apply_eq_genericPoint hy)
-  have hmono₁ : Mono (C := X'.Modules) ((Scheme.Modules.pushforward D'.subschemeι).map
+    (AlgebraicGeometry.Scheme.Hom.mono_unitToPushforwardObjUnit_of_app_injective g
+      ((AlgebraicGeometry.Scheme.Hom.injective_app_of_apply_eq_genericPoint g hy)))
+  have hmono₁ : Mono (C := X'.Modules) ((AlgebraicGeometry.Scheme.Modules.pushforward D'.subschemeι).map
       (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom)) :=
-    @Functor.map_mono _ _ _ _ (Scheme.Modules.pushforward D'.subschemeι) inferInstance _ _ _
+    @Functor.map_mono _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pushforward D'.subschemeι) inferInstance _ _ _
       hmono₀
   have hmono : Mono (C := X'.Modules) u :=
     @mono_comp _ _ _ _ _ _ hmono₁ _ (@IsIso.mono_of_iso _ _ _ _ _ (NatIso.hom_app_isIso _ _))
   have hepi' : Epi (C := X'.Modules) u := @epi_of_epi _ _ _ _ _ _ _ hepi
   have : IsIso (C := X'.Modules) u := isIso_of_mono_of_epi u
-  exact ⟨asIso u ≪≫ (Scheme.Modules.pushforwardCongr hg).app _ ≪≫
-    ((Scheme.Modules.pushforwardComp (D'.comap f).subschemeι f).app _).symm⟩
+  exact ⟨asIso u ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hg).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp (D'.comap f).subschemeι f).app _).symm⟩
 
 include hD in
 /-- **`Hⁿ(f⁻¹D', 𝒪) ≅ Hⁿ(D', 𝒪)` as `Γ(X', 𝒪_{X'})`-modules**, in every degree, in the
@@ -323,7 +325,7 @@ closed immersion `f⁻¹D' ⟶ X` followed by `f`, along which `i_*𝒪_{f⁻¹D
 images; and the two direct images to `X'` agree. -/
 theorem IsContractionOfExceptionalCurve.nonempty_cohomology_subscheme_iso
     (g : (D'.comap f).subscheme ⟶ D'.subscheme)
-    (hg : g ≫ D'.subschemeι = (D'.comap f).subschemeι ≫ f) [IsIntegral D'.subscheme]
+    (hg : g ≫ D'.subschemeι = (D'.comap f).subschemeι ≫ f) [AlgebraicGeometry.IsIntegral D'.subscheme]
     {y : (D'.comap f).subscheme} (hy : g y = genericPoint D'.subscheme) (n : ℕ) :
     Nonempty ((ModuleCat.restrictScalars f.appTop.hom).obj
         ((ModuleCat.restrictScalars (D'.comap f).subschemeι.appTop.hom).obj
@@ -333,16 +335,16 @@ theorem IsContractionOfExceptionalCurve.nonempty_cohomology_subscheme_iso
         (((moduleGlobalSections D'.subscheme).rightDerived n).obj
           (SheafOfModules.unit D'.subscheme.ringCatSheaf))) := by
   obtain ⟨eiso⟩ := hf.nonempty_pushforward_subscheme_iso D' hD g hg hy
-  have hac : (Scheme.Modules.pushforward f).rightAcyclic
-      ((Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
-        (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf)) :=
+  have hac : (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (D'.comap f).subschemeι).obj
+        (SheafOfModules.unit (D'.comap f).subscheme.ringCatSheaf))) :=
     (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat _ _).2 fun m hm =>
       hf.isZero_rightDerived_pushforward_subscheme D' hD m hm
   exact ⟨(ModuleCat.restrictScalars f.appTop.hom).mapIso
       ((Stacks.Cohomology.ClosedImmersion.closedImmersionCohomologyIso
         (D'.comap f).subschemeι n).app _) ≪≫
     Stacks.Cohomology.AffineComparison.restrictScalarsRightDerivedIso f _ n ≪≫
-    Stacks.Cohomology.AffineComparison.rightDerivedCollapseIso (Scheme.Modules.pushforward f)
+    Stacks.Cohomology.AffineComparison.rightDerivedCollapseIso (AlgebraicGeometry.Scheme.Modules.pushforward f)
       (moduleGlobalSections X')
       (Stacks.Cohomology.AffineComparison.rightAcyclic_moduleGlobalSections_pushforward_obj f)
       _ hac n ≪≫
@@ -355,3 +357,4 @@ end InverseImage
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,7 +30,7 @@ at that input.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,18 +47,18 @@ by a proper morphism. -/
   sga "4½ Arcata 4.5.1" "more general",
   sga "7 XIII 2.1.6"]
 theorem hasCompactification_of_isShriekable {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hf : IsShriekable f) : HasCompactification f :=
+    (hf : IsShriekable f) : AlgebraicGeometry.HasCompactification f :=
   have := hf.target_noetherian
   have := hf.isSeparated
   have := hf.locallyOfFiniteType
   have := hf.quasiCompact
-  hasCompactification_of_compactSpace_quasiSeparatedSpace f
+  AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f
 
 /-- A chosen compactification of a shriekable morphism, from Nagata's theorem
 ([Stacks, Tag 0F41]). -/
 @[sga "4½ Arcata 4.5.1"]
 def nagataCompactification {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsShriekable f) :
-    CompactificationOf (Over.mk f) :=
+    AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   (hasCompactification_of_isShriekable hf).choose
 
 namespace UpperShriek

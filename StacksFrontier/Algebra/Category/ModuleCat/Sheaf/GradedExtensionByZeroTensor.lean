@@ -84,14 +84,16 @@ right-hand side is not defined.
 * [Stacks Project, Tag 0E8I](https://stacks.math.columbia.edu/tag/0E8I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open scoped TensorProduct
 
 universe m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Generic
 
@@ -435,3 +437,4 @@ end Iso
 end SheafOfModules
 
 end
+end Stacks

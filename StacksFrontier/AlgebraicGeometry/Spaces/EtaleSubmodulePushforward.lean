@@ -58,19 +58,21 @@ quasi-coherent and of finite type when they are.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Two composable restrictions of a presheaf of modules with the same composite agree. -/
@@ -210,7 +212,7 @@ theorem exists_covering_eq_or_factor_of_isElementaryDistinguishedSquare
   classical
   have hV := hsq.isAlgebraicSpace
   let a := T'.obj.hom
-  let pair : yoneda.obj T'.obj.left ⟶ pullback fV fV := pullback.lift a b hb
+  let pair : yoneda.obj T'.obj.left ⟶ Limits.pullback fV fV := pullback.lift a b hb
   have hΔ : IsOpenImmersion B S hS (pullback.diagonal fV) :=
     isOpenImmersion_diagonal_of_isUnramified B S hS hV W.property fV
       (isUnramified_of_isEtale B S hS hsq.isEtale)
@@ -270,7 +272,7 @@ theorem exists_covering_eq_or_factor_of_isElementaryDistinguishedSquare
     | false =>
       refine Or.inl (congrArg (yoneda.map q.hom.left ≫ ·) ?_)
       have h1 := hΔ.rep.w pair
-      have key : ∀ {π : pullback fV fV ⟶ Ve} {c : yoneda.obj T'.obj.left ⟶ Ve}, c = pair ≫ π →
+      have key : ∀ {π : Limits.pullback fV fV ⟶ Ve} {c : yoneda.obj T'.obj.left ⟶ Ve}, c = pair ≫ π →
           pullback.diagonal fV ≫ π = 𝟙 _ → yoneda.map (u false) ≫ c = hΔ.rep.fst pair := by
         intro π c hc hd
         rw [hc, ← Category.assoc]
@@ -479,20 +481,20 @@ theorem isQuasicoherentOnSite_and_isFiniteTypeOnSite_etaleSubmoduleGlue
     (h₂ : N ≤ etaleSubmoduleRestrict B S hS (edsEtaleHom B S hS hsq)
       (isEtale_edsEtaleHom B S hS hsq) (etaleSubmodulePushforward B S hS (edsOpenHom B S hS hsq)
         (isEtale_edsOpenHom B S hS hsq) N₀))
-    (hN₀q : N₀.toSheafOfModules.IsQuasicoherentOnSite)
-    (hN₀f : N₀.toSheafOfModules.IsFiniteTypeOnSite)
-    (hNq : N.toSheafOfModules.IsQuasicoherentOnSite)
-    (hNf : N.toSheafOfModules.IsFiniteTypeOnSite) :
-    (etaleSubmoduleGlue B S hS (edsMember B S hS hsq Uo hsq.isOpenSubspace)
+    (hN₀q : (SheafOfModules.IsQuasicoherentOnSite N₀.toSheafOfModules))
+    (hN₀f : (SheafOfModules.IsFiniteTypeOnSite N₀.toSheafOfModules))
+    (hNq : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
+    (hNf : (SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules)) :
+    (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleGlue B S hS (edsMember B S hS hsq Uo hsq.isOpenSubspace)
       (edsMemberHom B S hS hsq Uo hsq.isOpenSubspace)
       (isEtale_edsMemberHom B S hS hsq Uo hsq.isOpenSubspace)
       (edsMemberSubmodule B S hS hsq Uo hsq.isOpenSubspace N₀
-        N)).toSheafOfModules.IsQuasicoherentOnSite ∧
-      (etaleSubmoduleGlue B S hS (edsMember B S hS hsq Uo hsq.isOpenSubspace)
+        N)).toSheafOfModules) ∧
+      (SheafOfModules.IsFiniteTypeOnSite (etaleSubmoduleGlue B S hS (edsMember B S hS hsq Uo hsq.isOpenSubspace)
         (edsMemberHom B S hS hsq Uo hsq.isOpenSubspace)
         (isEtale_edsMemberHom B S hS hsq Uo hsq.isOpenSubspace)
         (edsMemberSubmodule B S hS hsq Uo hsq.isOpenSubspace N₀
-          N)).toSheafOfModules.IsFiniteTypeOnSite := by
+          N)).toSheafOfModules) := by
   have hcomp := edsMemberSubmodule_compatible_of_le hsq N₀ N h₁ h₂
   obtain ⟨hq, hf⟩ := isQuasicoherentOnSite_isFiniteType_of_etaleSubmoduleRestrict B S hS
     (edsMember B S hS hsq Uo hsq.isOpenSubspace) (edsMemberHom B S hS hsq Uo hsq.isOpenSubspace)
@@ -509,3 +511,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

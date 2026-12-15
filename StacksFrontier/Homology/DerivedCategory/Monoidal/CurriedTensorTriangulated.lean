@@ -52,14 +52,16 @@ at the `.flip.obj` spelling while `CategoryTheory.flipFunctor` produces another.
 * [The Stacks Project, Tag 05R7](https://stacks.math.columbia.edu/tag/05R7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -117,3 +119,4 @@ theorem derivedMonoidal_tensorRight_isTriangulated (L : DerivedCategory A) :
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

@@ -46,24 +46,26 @@ representable.
 * [Stacks Project, Tag 0BTY](https://stacks.math.columbia.edu/tag/0BTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 039R for objects of the site.** Let `i₀ : U₀ ⟶ U` be a morphism of the big fppf
 site of `S` whose underlying morphism of schemes is a thickening, and let `q : Q₀ ⟶ U₀` be
 étale. Then `q` is the base change along `i₀` of an étale morphism `p : P ⟶ U` of the site. -/
 theorem exists_etale_isPullback_of_isThickening {U₀ U Q₀ : BigFppfOver B S hS} (i₀ : U₀ ⟶ U)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i₀))
-    (q : Q₀ ⟶ U₀) (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (q : Q₀ ⟶ U₀) (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (P : BigFppfOver B S hS) (p : P ⟶ U) (k : Q₀ ⟶ P),
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧ IsPullback k q p i₀ := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧ IsPullback k q p i₀ := by
   let F := BigFppfOver.toScheme B S hS
   have : _root_.AlgebraicGeometry.IsClosedImmersion (F.map i₀) := hi.1
   obtain ⟨P', q', hq', e, he, hP'⟩ :=
@@ -202,7 +204,7 @@ def thickeningPushforwardι (hinj : ∀ T, Function.Injective (ι.app T)) :
 /-- **The base change of the pushforward along `ι` is `E`.** -/
 theorem isPullback_thickeningPushforwardι (hinj : ∀ T, Function.Injective (ι.app T)) :
     IsPullback (thickeningPushforwardι hinj) c (thickeningPushforwardπ ι c) ι := by
-  refine isPullback_of_existsUnique_app (by ext; rfl) fun T w z hwz ↦ ?_
+  refine CategoryTheory.isPullback_of_existsUnique_app (by ext; rfl) fun T w z hwz ↦ ?_
   have hz : ι.app _ z = X.map (𝟙 T.unop).op w.val.1 := by
     rw [← hwz]
     simp only [op_id, Functor.map_id_apply]
@@ -310,14 +312,14 @@ given by `m₀`. -/
 theorem pushforwardGraph_restrict_eq (hsq₀ : IsPullback fst₀ (uliftYoneda.{u + 1}.map i₀) ι ξ)
     (hsq₁ : IsPullback fst₁ (uliftYoneda.{u + 1}.map q) c fst₀) (hsq : IsPullback k q p i₀)
     {T : BigFppfOver B S hS} {a : T ⟶ U} {ψ : T ⟶ P} (hψp : ψ ≫ p = a)
-    {m₀ : pullback a i₀ ⟶ Q₀} (hψk : pullback.fst a i₀ ≫ ψ = m₀ ≫ k)
+    {m₀ : Limits.pullback a i₀ ⟶ Q₀} (hψk : pullback.fst a i₀ ≫ ψ = m₀ ≫ k)
     (hm₀q : m₀ ≫ q = pullback.snd a i₀) {x : X.obj (Opposite.op T)}
     {R : ∀ T' : BigFppfOver B S hS, (T' ⟶ T) → X₀.obj (Opposite.op T') →
       Set (E.obj (Opposite.op T'))}
     (hR : IsPushforwardSection ι c x R) (hx : X.map ψ.op (ξ.app _ ⟨p⟩) = x)
-    (he₀ : fst₁.app (Opposite.op (pullback a i₀)) ⟨m₀⟩ ∈
-      R (pullback a i₀) (pullback.fst a i₀)
-        (fst₀.app (Opposite.op (pullback a i₀)) ⟨pullback.snd a i₀⟩)) :
+    (he₀ : fst₁.app (Opposite.op (Limits.pullback a i₀)) ⟨m₀⟩ ∈
+      R (Limits.pullback a i₀) (pullback.fst a i₀)
+        (fst₀.app (Opposite.op (Limits.pullback a i₀)) ⟨pullback.snd a i₀⟩)) :
     (fun T' g z ↦ pushforwardGraph fst₀ fst₁ q k T' (g ≫ ψ) z) = R := by
   have hR' := (isPushforwardSection_pushforwardGraph hsq₀ hsq₁ hsq).restrict ψ
   rw [hx] at hR'
@@ -326,13 +328,13 @@ theorem pushforwardGraph_restrict_eq (hsq₀ : IsPullback fst₀ (uliftYoneda.{u
   change m ≫ k = g ≫ ψ at hmk
   have hn : g ≫ a = (m ≫ q) ≫ i₀ := by
     rw [← hψp, ← Category.assoc, ← hmk, Category.assoc, hsq.w, Category.assoc]
-  let n : T' ⟶ pullback a i₀ := pullback.lift g (m ≫ q) hn
+  let n : T' ⟶ Limits.pullback a i₀ := pullback.lift g (m ≫ q) hn
   have hnt : n ≫ pullback.fst a i₀ = g := pullback.lift_fst _ _ _
   have hnt₀ : n ≫ pullback.snd a i₀ = m ≫ q := pullback.lift_snd _ _ _
   have hnm : n ≫ m₀ = m := hsq.hom_ext
     (by rw [Category.assoc, ← hψk, ← Category.assoc, hnt, hmk])
     (by rw [Category.assoc, hm₀q, hnt₀])
-  have hz : X₀.map n.op (fst₀.app (Opposite.op (pullback a i₀)) ⟨pullback.snd a i₀⟩) = z := by
+  have hz : X₀.map n.op (fst₀.app (Opposite.op (Limits.pullback a i₀)) ⟨pullback.snd a i₀⟩) = z := by
     rw [← hmz, ← app_up_comp]
     exact congrArg (fun m' ↦ fst₀.app (Opposite.op T') ⟨m'⟩) hnt₀
   have := hR.map _ T' n _ _ _ he₀
@@ -344,7 +346,7 @@ theorem existsUnique_map_pushforwardGraph
     (hsq₀ : IsPullback fst₀ (uliftYoneda.{u + 1}.map i₀) ι ξ)
     (hsq₁ : IsPullback fst₁ (uliftYoneda.{u + 1}.map q) c fst₀) (hsq : IsPullback k q p i₀)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i₀))
-    (hp : Etale ((BigFppfOver.toScheme B S hS).map p)) {T : BigFppfOver B S hS}
+    (hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)) {T : BigFppfOver B S hS}
     (w : (thickeningPushforward ι c).obj (Opposite.op T)) (a : T ⟶ U)
     (hwa : w.val.1 = ξ.app _ ⟨a⟩) :
     ∃! b : T ⟶ P, (thickeningPushforward ι c).map b.op
@@ -354,7 +356,7 @@ theorem existsUnique_map_pushforwardGraph
     hi.1
   let t' := pullback.fst a i₀
   let t₀ := pullback.snd a i₀
-  let z₀ := fst₀.app (Opposite.op (pullback a i₀)) ⟨t₀⟩
+  let z₀ := fst₀.app (Opposite.op (Limits.pullback a i₀)) ⟨t₀⟩
   have hz₀ : ι.app _ z₀ = X.map t'.op w.val.1 := by
     refine (app_eq_of_isPullback hsq₀ t₀).trans ?_
     rw [← pullback.condition, app_up_comp, hwa]
@@ -389,12 +391,12 @@ a point `ξ : T ⟶ X`, the base change of the pushforward along `ξ` is represe
 lift, along the thickening `T ×_X X₀ ⟶ T`, of the étale object `(T ×_X X₀) ×_{X₀} E`. -/
 theorem exists_isPullback_thickeningPushforwardπ
     (hι : Space.IsRepresentableThickeningULift.{u + 1} B S hS ι)
-    (hc : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c)
     {U : BigFppfOver B S hS} (ξ : uliftYoneda.{u + 1}.obj U ⟶ X) :
     ∃ (P : BigFppfOver B S hS) (p : P ⟶ U)
       (r : uliftYoneda.{u + 1}.obj P ⟶ thickeningPushforward ι c),
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
         IsPullback r (uliftYoneda.{u + 1}.map p) (thickeningPushforwardπ ι c) ξ := by
   obtain ⟨U₀, i₀, fst₀, hsq₀⟩ := hι.rep ξ
   have hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i₀) :=
@@ -406,7 +408,7 @@ theorem exists_isPullback_thickeningPushforwardπ
     ⟨(ξ.app _ ⟨p⟩, pushforwardGraph fst₀ fst₁ q k),
       isPushforwardSection_pushforwardGraph hsq₀ hsq₁ hsq⟩
   refine ⟨P, p, uliftYonedaEquiv.symm r₀, hp,
-    isPullback_of_existsUnique_app ?_ fun T w a hwa ↦ ?_⟩
+    CategoryTheory.isPullback_of_existsUnique_app ?_ fun T w a hwa ↦ ?_⟩
   · ext T ⟨b⟩
     change X.map b.op (ξ.app _ ⟨p⟩) = ξ.app T ⟨b ≫ p⟩
     rw [app_up_comp]
@@ -520,10 +522,10 @@ change along `ι` is `c`. -/
 theorem exists_etale_isPullback_of_isRepresentableThickeningULift
     {X X₀ E : FppfSheaf B S hS} (ι : X₀ ⟶ X) (c : E ⟶ X₀)
     (hι : Space.IsRepresentableThickeningULift.{u + 1} B S hS ι.hom)
-    (hc : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c.hom) :
     ∃ (W : FppfSheaf B S hS) (π : W ⟶ X) (j : E ⟶ W),
-      (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} π.hom ∧
       IsPullback j c π ι := by
   have hmono : Mono ι.hom := mono_of_isRepresentableThickeningULift B S hS hι
@@ -550,3 +552,4 @@ theorem exists_etale_isPullback_of_isRepresentableThickeningULift
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

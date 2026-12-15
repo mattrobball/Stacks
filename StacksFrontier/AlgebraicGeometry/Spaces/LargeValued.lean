@@ -70,15 +70,17 @@ the atlas, which reduces surjectivity and étaleness to the case of an isomorphi
 * [Stacks Project, Tag 03XZ](https://stacks.math.columbia.edu/tag/03XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf on the big fppf site of `S` with values in a universe `max w u` independent of
 the universe `u` of the schemes is an *algebraic space* over `S` when it is a sheaf, has
@@ -93,9 +95,9 @@ structure IsAlgebraicSpaceULift (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w 
     (uliftYoneda.{w} (C := BigFppfOver B S hS)).relativelyRepresentable (diag F)
   /-- A scheme atlas, surjective and étale after every representable base change. -/
   exists_atlas : ∃ (U : BigFppfOver B S hS) (f : (uliftYoneda.{w}).obj U ⟶ F),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f
 
 /-- The full subcategory of the presheaves on the big fppf site of `S` with values in
@@ -125,7 +127,7 @@ theorem isAlgebraicSpaceULift_of_iso
 
 /-- A morphism property holding for isomorphisms holds after every representable base change
 of the identity of a universe-lifted Yoneda presheaf. -/
-private theorem relative_id_of_iso (P : MorphismProperty Scheme.{u})
+private theorem relative_id_of_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : ∀ ⦃X Y⦄ (f : X ⟶ Y), IsIso f → P f) (T : BigFppfOver B S hS) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
       (𝟙 ((uliftYoneda.{w}).obj T)) := by
@@ -189,12 +191,13 @@ morphisms out of `CategoryTheory.uliftYoneda.{w}.obj U`. -/
 abbrev IsEtaleULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G) : Prop :=
   ∀ (U : BigFppfOver B S hS) (φ : (uliftYoneda.{w}).obj U ⟶ F),
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) φ →
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) (φ ≫ f)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

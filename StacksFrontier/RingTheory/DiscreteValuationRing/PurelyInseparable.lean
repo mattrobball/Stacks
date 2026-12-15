@@ -177,7 +177,7 @@ open Polynomial
 
 /-- **A purely inseparable extension of prime degree forces that prime to be the characteristic.**
 -/
-theorem charP_of_finrank_eq_prime
+theorem _root_.Stacks.IsDiscreteValuationRing.charP_of_finrank_eq_prime
     (K L : Type*) [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsPurelyInseparable K L]
     {p : ℕ} (hp : p.Prime) (hdegree : Module.finrank K L = p) : CharP K p := by
@@ -190,7 +190,7 @@ theorem charP_of_finrank_eq_prime
   | zero => exact (hp.ne_one rfl).elim
   | prime _ => infer_instance
 
-private theorem pow_mem_range_of_finrank_eq_prime
+private theorem _root_.Stacks.IsDiscreteValuationRing.pow_mem_range_of_finrank_eq_prime
     (K L : Type*) [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsPurelyInseparable K L]
     {p : ℕ} (hp : p.Prime) [CharP K p]
@@ -209,7 +209,7 @@ private theorem pow_mem_range_of_finrank_eq_prime
   · simpa only [he, pow_one] using (show x ^ p ^ IsPurelyInseparable.elemExponent K x ∈
       (algebraMap K L).range from ⟨y, hy⟩)
 
-private theorem isInteger_of_map_isInteger
+private theorem _root_.Stacks.IsDiscreteValuationRing.isInteger_of_map_isInteger
     (R S K L : Type*) [CommRing R] [IsDomain R] [ValuationRing R]
     [CommRing S] [Field K] [Field L]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -236,7 +236,7 @@ private theorem isInteger_of_map_isInteger
   refine ⟨↑u⁻¹, ?_⟩
   rw [map_units_inv, ha, inv_inv]
 
-private theorem exists_pow_eq_adicCompletion_of_forall_pow_dvd_sub
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_pow_eq_adicCompletion_of_forall_pow_dvd_sub
     (R : Type*) [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     {p : ℕ} [Fact p.Prime] [CharP R p] (t a : R)
     (h : ∀ n : ℕ, ∃ b : R, t ^ (n * p) ∣ a - b ^ p) :
@@ -267,7 +267,7 @@ private theorem exists_pow_eq_adicCompletion_of_forall_pow_dvd_sub
     exact (pow_dvd_pow t (Nat.le_mul_of_pos_right n (Fact.out : p.Prime).pos)).trans (hb n)
   simpa only [neg_sub] using (I ^ n).neg_mem hmem
 
-private theorem exists_expansion_of_no_nonpower_residue
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_expansion_of_no_nonpower_residue
     (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (p : ℕ) (π u : R) (hπ : Irreducible π)
     (h : ¬ ∃ (m : ℕ) (c : ℕ → R) (b : R),
@@ -299,7 +299,7 @@ private theorem exists_expansion_of_no_nonpower_residue
     rw [hs, hb]
     linear_combination hd * π ^ m
 
-private theorem exists_pow_eq_adicCompletion_of_no_nonpower_residue
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_pow_eq_adicCompletion_of_no_nonpower_residue
     (R S : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsIntegrallyClosed S]
     {p : ℕ} [Fact p.Prime] [CharP S p]
@@ -309,9 +309,9 @@ private theorem exists_pow_eq_adicCompletion_of_no_nonpower_residue
         ¬ ∃ z : IsLocalRing.ResidueField R, IsLocalRing.residue R b = z ^ p) :
     ∃ α : AdicCompletion (Ideal.span {s}) S,
       α ^ p = algebraMap S (AdicCompletion (Ideal.span {s}) S) (f u) := by
-  apply exists_pow_eq_adicCompletion_of_forall_pow_dvd_sub S s (f u)
+  apply Stacks.IsDiscreteValuationRing.exists_pow_eq_adicCompletion_of_forall_pow_dvd_sub S s (f u)
   intro m
-  obtain ⟨c, b, hb⟩ := exists_expansion_of_no_nonpower_residue R p π u hπ h m
+  obtain ⟨c, b, hb⟩ := Stacks.IsDiscreteValuationRing.exists_expansion_of_no_nonpower_residue R p π u hπ h m
   refine ⟨∑ i ∈ Finset.range m, f (c i) * t ^ i, ?_⟩
   apply (pow_dvd_pow_of_dvd hst (m * p)).trans
   refine ⟨f b, ?_⟩
@@ -325,7 +325,7 @@ private theorem exists_pow_eq_adicCompletion_of_no_nonpower_residue
   rw [hs, ← ht, ← pow_mul, Nat.mul_comm p m]
   ring
 
-private theorem irreducible_map_or_pow_eq_unit_mul
+private theorem _root_.Stacks.IsDiscreteValuationRing.irreducible_map_or_pow_eq_unit_mul
     (R S : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     (f : R →+* S) (hf : Function.Injective f)
@@ -364,7 +364,7 @@ private theorem irreducible_map_or_pow_eq_unit_mul
   rw [hn, hn1, pow_one] at hb
   exact hb.symm
 
-private theorem pow_eq_algebraMap_of_finrank_eq_prime
+private theorem _root_.Stacks.IsDiscreteValuationRing.pow_eq_algebraMap_of_finrank_eq_prime
     (R S K L : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     [Field K] [Field L] [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -373,17 +373,17 @@ private theorem pow_eq_algebraMap_of_finrank_eq_prime
     [FiniteDimensional K L] [IsPurelyInseparable K L]
     {p : ℕ} (hp : p.Prime) (hdegree : Module.finrank K L = p) (x : S) :
     ∃ b : R, algebraMap R S b = x ^ p := by
-  let := charP_of_finrank_eq_prime K L hp hdegree
-  obtain ⟨a, ha⟩ := pow_mem_range_of_finrank_eq_prime K L hp hdegree
+  let := Stacks.IsDiscreteValuationRing.charP_of_finrank_eq_prime K L hp hdegree
+  obtain ⟨a, ha⟩ := Stacks.IsDiscreteValuationRing.pow_mem_range_of_finrank_eq_prime K L hp hdegree
     (algebraMap S L x)
   have hai : IsLocalization.IsInteger S (algebraMap K L a) :=
     ⟨x ^ p, by rw [map_pow, ha]⟩
-  obtain ⟨b, hb⟩ := isInteger_of_map_isInteger R S K L a hai
+  obtain ⟨b, hb⟩ := Stacks.IsDiscreteValuationRing.isInteger_of_map_isInteger R S K L a hai
   refine ⟨b, IsFractionRing.injective S L ?_⟩
   rw [← IsScalarTower.algebraMap_apply R S L, IsScalarTower.algebraMap_apply R K L,
     hb, map_pow, ha]
 
-private theorem isIntegral_of_finrank_eq_prime
+private theorem _root_.Stacks.IsDiscreteValuationRing.isIntegral_of_finrank_eq_prime
     (R S K L : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     [Field K] [Field L] [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -394,10 +394,10 @@ private theorem isIntegral_of_finrank_eq_prime
     Algebra.IsIntegral R S := by
   constructor
   intro x
-  obtain ⟨b, hb⟩ := pow_eq_algebraMap_of_finrank_eq_prime R S K L hp hdegree x
+  obtain ⟨b, hb⟩ := Stacks.IsDiscreteValuationRing.pow_eq_algebraMap_of_finrank_eq_prime R S K L hp hdegree x
   exact IsIntegral.of_pow hp.pos (hb ▸ isIntegral_algebraMap)
 
-private theorem irreducible_X_pow_sub_C_of_irreducible
+private theorem _root_.Stacks.IsDiscreteValuationRing.irreducible_X_pow_sub_C_of_irreducible
     (R K : Type*) [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     [Field K] [Algebra R K] [IsFractionRing R K]
     {p : ℕ} (hp : p.Prime) (π : R) (hπ : Irreducible π) :
@@ -410,7 +410,7 @@ private theorem irreducible_X_pow_sub_C_of_irreducible
   exact not_irreducible_pow hp.ne_one (hbπ.symm ▸ hπ)
 
 /-- The map `K[X]/(f) → E` sending the root to a generator `x` of `E` is bijective. -/
-private theorem bijective_liftAlgHom_of_adjoin_eq_top
+private theorem _root_.Stacks.IsDiscreteValuationRing.bijective_liftAlgHom_of_adjoin_eq_top
     (K E : Type*) [Field K] [CommRing E] [Nontrivial E] [Algebra K E]
     (f : K[X]) [Fact (Irreducible f)] (x : E) (hx : Polynomial.aeval x f = 0)
     (hgen : Algebra.adjoin K {x} = ⊤) :
@@ -422,7 +422,7 @@ private theorem bijective_liftAlgHom_of_adjoin_eq_top
   exact ⟨AdjoinRoot.root f, AdjoinRoot.liftAlgHom_root _ _ _ _⟩
 
 /-- A root of a monic irreducible polynomial whose degree is `[E : K]` generates `E`. -/
-private theorem adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq
+private theorem _root_.Stacks.IsDiscreteValuationRing.adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq
     (K E : Type*) [Field K] [Field E] [Algebra K E] [FiniteDimensional K E]
     (f : K[X]) (hf : Irreducible f) (hm : f.Monic)
     (hdegree : Module.finrank K E = f.natDegree)
@@ -432,18 +432,18 @@ private theorem adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq
   apply (Field.primitive_element_iff_minpoly_natDegree_eq K x).mpr
   rw [← minpoly.eq_of_irreducible_of_monic hf hx hm, hdegree]
 
-private theorem exists_algEquiv_adjoinRoot_of_finrank_eq
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_algEquiv_adjoinRoot_of_finrank_eq
     (K E : Type*) [Field K] [Field E] [Algebra K E] [FiniteDimensional K E]
     (f : K[X]) (hf : Irreducible f) (hm : f.Monic)
     (hdegree : Module.finrank K E = f.natDegree)
     (x : E) (hx : Polynomial.aeval x f = 0) :
     ∃ e : AdjoinRoot f ≃ₐ[K] E, e (AdjoinRoot.root f) = x := by
   let : Fact (Irreducible f) := ⟨hf⟩
-  exact ⟨AlgEquiv.ofBijective _ (bijective_liftAlgHom_of_adjoin_eq_top K E f x hx
-    (adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq K E f hf hm hdegree x hx)),
+  exact ⟨AlgEquiv.ofBijective _ (Stacks.IsDiscreteValuationRing.bijective_liftAlgHom_of_adjoin_eq_top K E f x hx
+    (Stacks.IsDiscreteValuationRing.adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq K E f hf hm hdegree x hx)),
     AdjoinRoot.liftAlgHom_root f (Algebra.ofId K E) x hx⟩
 
-private theorem integralClosure_eq_adjoin_of_pow_eq_uniformizer
+private theorem _root_.Stacks.IsDiscreteValuationRing.integralClosure_eq_adjoin_of_pow_eq_uniformizer
     (R K E : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Field E] [Algebra R K] [IsFractionRing R K]
     [Algebra K E] [Algebra R E] [IsScalarTower R K E]
@@ -452,8 +452,8 @@ private theorem integralClosure_eq_adjoin_of_pow_eq_uniformizer
     (π : R) (hπ : Irreducible π) (x : E) (hx : x ^ p = algebraMap R E π) :
     integralClosure R E = Algebra.adjoin R {x} := by
   let f : K[X] := Polynomial.X ^ p - Polynomial.C (algebraMap R K π)
-  have hf : Irreducible f := irreducible_X_pow_sub_C_of_irreducible R K hp π hπ
-  obtain ⟨e, he⟩ := exists_algEquiv_adjoinRoot_of_finrank_eq K E f hf
+  have hf : Irreducible f := Stacks.IsDiscreteValuationRing.irreducible_X_pow_sub_C_of_irreducible R K hp π hπ
+  obtain ⟨e, he⟩ := Stacks.IsDiscreteValuationRing.exists_algEquiv_adjoinRoot_of_finrank_eq K E f hf
     (Polynomial.monic_X_pow_sub_C _ hp.ne_zero)
     (by simpa only [f, Polynomial.natDegree_X_pow_sub_C] using hdegree)
     x (by simp [f, hx, IsScalarTower.algebraMap_apply R K E])
@@ -464,7 +464,7 @@ private theorem integralClosure_eq_adjoin_of_pow_eq_uniformizer
   change Algebra.adjoin R {e (AdjoinRoot.root f)} = Algebra.adjoin R {x}
   rw [he]
 
-private theorem adjoin_eq_top_of_pow_eq_uniformizer
+private theorem _root_.Stacks.IsDiscreteValuationRing.adjoin_eq_top_of_pow_eq_uniformizer
     (R S K L : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     [Field K] [Field L] [Algebra R S] [Algebra R K] [IsFractionRing R K]
@@ -483,11 +483,11 @@ private theorem adjoin_eq_top_of_pow_eq_uniformizer
   apply (Subalgebra.map_injective hi)
   rw [Algebra.map_top, AlgHom.map_adjoin_singleton, hc]
   symm
-  apply integralClosure_eq_adjoin_of_pow_eq_uniformizer R K L hp hdegree π hπ
+  apply Stacks.IsDiscreteValuationRing.integralClosure_eq_adjoin_of_pow_eq_uniformizer R K L hp hdegree π hπ
   change (algebraMap S L x) ^ p = algebraMap R L π
   rw [← map_pow, hx, ← IsScalarTower.algebraMap_apply R S L]
 
-private theorem exists_root_uniformizer_of_no_nonpower_residue
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_root_uniformizer_of_no_nonpower_residue
     (R S K L : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     [Field K] [Field L] [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -495,17 +495,17 @@ private theorem exists_root_uniformizer_of_no_nonpower_residue
     [Algebra R L] [Algebra K L] [IsScalarTower R S L] [IsScalarTower R K L]
     [FiniteDimensional K L] [IsPurelyInseparable K L]
     {p : ℕ} [Fact p.Prime] (hdegree : Module.finrank K L = p)
-    (π : R) (hπ : Irreducible π) (hNagata : IsNagataRing R)
+    (π : R) (hπ : Irreducible π) (hNagata : Stacks.IsNagataRing R)
     (x : S) (u : Rˣ) (hx : x ^ p = algebraMap R S (↑u * π))
     (h : ¬ ∃ (m : ℕ) (c : ℕ → R) (b : R),
       (u : R) = (∑ i ∈ Finset.range m, c i ^ p * π ^ i) + b * π ^ m ∧
         ¬ ∃ z : IsLocalRing.ResidueField R, IsLocalRing.residue R b = z ^ p) :
     ∃ y : S, y ^ p = algebraMap R S π ∧ Algebra.adjoin R {y} = ⊤ := by
   let hp : p.Prime := Fact.out
-  let := charP_of_finrank_eq_prime K L hp hdegree
+  let := Stacks.IsDiscreteValuationRing.charP_of_finrank_eq_prime K L hp hdegree
   let : CharP R p := (algebraMap R K).charP (IsFractionRing.injective R K) p
   let f : K[X] := X ^ p - C (algebraMap R K π)
-  have hf : Irreducible f := irreducible_X_pow_sub_C_of_irreducible R K hp π hπ
+  have hf : Irreducible f := Stacks.IsDiscreteValuationRing.irreducible_X_pow_sub_C_of_irreducible R K hp π hπ
   let : Fact (Irreducible f) := ⟨hf⟩
   let : Fact (Irreducible (Stacks.KummerExtension.kummerPoly K π p)) := ⟨hf⟩
   let E := AdjoinRoot f
@@ -527,8 +527,8 @@ private theorem exists_root_uniformizer_of_no_nonpower_residue
       Stacks.KummerExtension.integralClosure_eq_adjoin K π p hp.two_le hπ
     rw [hc]
     exact Algebra.finite_adjoin_simple_of_isIntegral hti
-  have hfiniteType := ((isNagataRing_tfae (R := R)).out 1 2).mp hNagata
-  have hDNagata : IsNagataRing D := hfiniteType D
+  have hfiniteType := ((Stacks.isNagataRing_tfae (R := R)).out 1 2).mp hNagata
+  have hDNagata : Stacks.IsNagataRing D := hfiniteType D
   let : FaithfulSMul R D := (faithfulSMul_iff_algebraMap_injective R D).mpr (by
     intro a b hab
     apply IsFractionRing.injective R K
@@ -541,7 +541,7 @@ private theorem exists_root_uniformizer_of_no_nonpower_residue
   have hδt : δ ∣ t := by
     rw [← Ideal.mem_span_singleton, ← hδ.maximalIdeal_eq]
     exact htunit
-  have hα := exists_pow_eq_adicCompletion_of_no_nonpower_residue
+  have hα := Stacks.IsDiscreteValuationRing.exists_pow_eq_adicCompletion_of_no_nonpower_residue
     R D (algebraMap R D) π (u : R) hπ t ht δ hδt h
   rw [← hδ.maximalIdeal_eq] at hα
   obtain ⟨v, hv⟩ := (hDNagata.exists_pow_eq_iff_exists_pow_eq_adicCompletion hp.ne_zero
@@ -551,16 +551,16 @@ private theorem exists_root_uniformizer_of_no_nonpower_residue
   have huπ : Irreducible ((u : R) * π) :=
     (associated_unit_mul_left π (u : R) u.isUnit).symm.irreducible hπ
   let q : K[X] := X ^ p - C (algebraMap R K (↑u * π))
-  have hq : Irreducible q := irreducible_X_pow_sub_C_of_irreducible R K hp _ huπ
+  have hq : Irreducible q := Stacks.IsDiscreteValuationRing.irreducible_X_pow_sub_C_of_irreducible R K hp _ huπ
   have hm : q.Monic := monic_X_pow_sub_C _ hp.ne_zero
   have hxL : (algebraMap S L x) ^ p = algebraMap R L (↑u * π) := by
     rw [← map_pow, hx, ← IsScalarTower.algebraMap_apply R S L]
   have hzE : (algebraMap D E (v * t)) ^ p = algebraMap R E (↑u * π) := by
     rw [← map_pow, mul_pow, hv, ht, ← map_mul, ← IsScalarTower.algebraMap_apply R D E]
-  obtain ⟨eL, _⟩ := exists_algEquiv_adjoinRoot_of_finrank_eq K L q hq hm
+  obtain ⟨eL, _⟩ := Stacks.IsDiscreteValuationRing.exists_algEquiv_adjoinRoot_of_finrank_eq K L q hq hm
     (by simpa only [q, natDegree_X_pow_sub_C] using hdegree)
     (algebraMap S L x) (by simp [q, hxL, IsScalarTower.algebraMap_apply R K L])
-  obtain ⟨eE, _⟩ := exists_algEquiv_adjoinRoot_of_finrank_eq K E q hq hm
+  obtain ⟨eE, _⟩ := Stacks.IsDiscreteValuationRing.exists_algEquiv_adjoinRoot_of_finrank_eq K E q hq hm
     (by simpa only [q, natDegree_X_pow_sub_C] using hdegE)
     (algebraMap D E (v * t)) (by
       simp only [q, map_sub, map_pow, aeval_X, aeval_C]
@@ -575,10 +575,10 @@ private theorem exists_root_uniformizer_of_no_nonpower_residue
   obtain ⟨y, hyval⟩ := IsIntegrallyClosed.isIntegral_iff.mp hyi
   have hyp : y ^ p = algebraMap R S π := IsFractionRing.injective S L (by
     rw [map_pow, hyval, hy, ← IsScalarTower.algebraMap_apply R S L])
-  let := isIntegral_of_finrank_eq_prime R S K L hp hdegree
-  exact ⟨y, hyp, adjoin_eq_top_of_pow_eq_uniformizer R S K L hp hdegree π hπ y hyp⟩
+  let := Stacks.IsDiscreteValuationRing.isIntegral_of_finrank_eq_prime R S K L hp hdegree
+  exact ⟨y, hyp, Stacks.IsDiscreteValuationRing.adjoin_eq_top_of_pow_eq_uniformizer R S K L hp hdegree π hπ y hyp⟩
 
-private theorem isField_of_adjoin_eq_top_of_pow_eq
+private theorem _root_.Stacks.IsDiscreteValuationRing.isField_of_adjoin_eq_top_of_pow_eq
     (R K E : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Algebra R K] [IsFractionRing R K]
     [CommRing E] [Nontrivial E] [Algebra K E] [Algebra R E] [IsScalarTower R K E]
@@ -590,11 +590,11 @@ private theorem isField_of_adjoin_eq_top_of_pow_eq
   have hf : Irreducible f := Stacks.DiscreteValuationRing.AdjoinPthRoot.statement1_irreducible p a
     ha
   let : Fact (Irreducible f) := ⟨hf⟩
-  exact (AlgEquiv.ofBijective _ (bijective_liftAlgHom_of_adjoin_eq_top K E f x
+  exact (AlgEquiv.ofBijective _ (Stacks.IsDiscreteValuationRing.bijective_liftAlgHom_of_adjoin_eq_top K E f x
     (by simp [f, hx, IsScalarTower.algebraMap_apply R K E]) hgen)).symm.toRingEquiv.isField
     (Field.toIsField _)
 
-private theorem pow_dvd_sub_expansion
+private theorem _root_.Stacks.IsDiscreteValuationRing.pow_dvd_sub_expansion
     (R S : Type*) [CommRing R] [CommRing S]
     {p : ℕ} [Fact p.Prime] [CharP S p]
     (f : R →+* S) (π u : R) (m n : ℕ) (c : ℕ → R) (b : R)
@@ -632,7 +632,7 @@ private theorem pow_dvd_sub_expansion
 
 /-- A ring map of discrete valuation rings carrying the maximal ideal onto the maximal ideal
 preserves uniformizers. -/
-private theorem irreducible_map_of_map_maximalIdeal_eq
+private theorem _root_.Stacks.IsDiscreteValuationRing.irreducible_map_of_map_maximalIdeal_eq
     {R S : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S] (f : R →+* S)
     (hf : Ideal.map f (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal S)
@@ -640,7 +640,7 @@ private theorem irreducible_map_of_map_maximalIdeal_eq
   apply (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mpr
   rw [← hf, hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton]
 
-private theorem weaklyUnramified_or_adjoin_root_or_nonpower_expansion
+private theorem _root_.Stacks.IsDiscreteValuationRing.weaklyUnramified_or_adjoin_root_or_nonpower_expansion
     (A B C L M : Type u)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
@@ -653,7 +653,7 @@ private theorem weaklyUnramified_or_adjoin_root_or_nonpower_expansion
     [IsFractionRing B L] [IsFractionRing C M]
     {p : ℕ} [Fact p.Prime] [FiniteDimensional L M] [IsPurelyInseparable L M]
     (hdegree : Module.finrank L M = p) (π : A) (hπ : Irreducible π)
-    (hNagata : IsNagataRing B)
+    (hNagata : Stacks.IsNagataRing B)
     (hweak : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) =
       IsLocalRing.maximalIdeal B) :
     Ideal.map (algebraMap A C) (IsLocalRing.maximalIdeal A) =
@@ -666,10 +666,10 @@ private theorem weaklyUnramified_or_adjoin_root_or_nonpower_expansion
         ¬ ∃ z : IsLocalRing.ResidueField B, IsLocalRing.residue B b = z ^ p := by
   classical
   have hπB : Irreducible (algebraMap A B π) :=
-    irreducible_map_of_map_maximalIdeal_eq _ hweak hπ
-  rcases irreducible_map_or_pow_eq_unit_mul B C (algebraMap B C)
+    Stacks.IsDiscreteValuationRing.irreducible_map_of_map_maximalIdeal_eq _ hweak hπ
+  rcases Stacks.IsDiscreteValuationRing.irreducible_map_or_pow_eq_unit_mul B C (algebraMap B C)
       (FaithfulSMul.algebraMap_injective B C) p Fact.out (algebraMap A B π) hπB
-      (pow_eq_algebraMap_of_finrank_eq_prime B C L M Fact.out hdegree) with hirr | ⟨x, u, hx, hu⟩
+      (Stacks.IsDiscreteValuationRing.pow_eq_algebraMap_of_finrank_eq_prime B C L M Fact.out hdegree) with hirr | ⟨x, u, hx, hu⟩
   · left
     rw [IsScalarTower.algebraMap_eq A B C, ← Ideal.map_map, hweak,
       hπB.maximalIdeal_eq, Ideal.map_span, Set.image_singleton, ← hirr.maximalIdeal_eq]
@@ -680,7 +680,7 @@ private theorem weaklyUnramified_or_adjoin_root_or_nonpower_expansion
         ¬ ∃ z : IsLocalRing.ResidueField B, IsLocalRing.residue B b = z ^ p
     · obtain ⟨m, c, b, hb, hres⟩ := h
       exact Or.inr ⟨x, u, m, c, b, hx, hu, hb, hres⟩
-    · obtain ⟨y, hyp, hgen⟩ := exists_root_uniformizer_of_no_nonpower_residue
+    · obtain ⟨y, hyp, hgen⟩ := Stacks.IsDiscreteValuationRing.exists_root_uniformizer_of_no_nonpower_residue
         B C L M hdegree (algebraMap A B π) hπB hNagata x u hu h
       exact Or.inl ⟨y, by simpa only [← IsScalarTower.algebraMap_apply A B C] using hyp, hgen⟩
 
@@ -690,7 +690,7 @@ trivial.**
 If `A → B` is residually surjective on maximal ideals (`hweak`), `D` has residue field
 `A`-isomorphic to that of `A` (`er`), and `T` is a local ring presenting `B ⊗[A] D` with its
 maximal ideal generated by that of `D` (`e`, `hm`), then `κ_T ≅ₐ[B] κ_B`. -/
-theorem exists_residueField_algEquiv_of_tensorProduct
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_residueField_algEquiv_of_tensorProduct
     (A B D T : Type*) [CommRing A] [CommRing B] [CommRing D] [CommRing T]
     [IsLocalRing A] [IsLocalRing B] [IsLocalRing D] [IsLocalRing T]
     [Algebra A B] [Algebra A D] [Algebra B T]
@@ -710,7 +710,7 @@ theorem exists_residueField_algEquiv_of_tensorProduct
     (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B (IsLocalRing.maximalIdeal A)).symm |>.trans
     (Ideal.quotientEquivAlgOfEq B hweak)⟩
 
-private theorem exists_pow_eq_of_affine_pow_eq
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_pow_eq_of_affine_pow_eq
     (K E : Type*) [Field K] [CommRing E] [Algebra K E]
     {p : ℕ} [Fact p.Prime] [CharP E p]
     (a s c : K) (hc : c ≠ 0) (x : E)
@@ -743,7 +743,7 @@ private theorem exists_pow_eq_of_affine_pow_eq
       ((Algebra.adjoin K {y}).algebraMap_mem c))
     ((Algebra.adjoin K {y}).algebraMap_mem s)
 
-private theorem adjoin_tensorProduct_eq_top_of_adjoin_eq_top
+private theorem _root_.Stacks.IsDiscreteValuationRing.adjoin_tensorProduct_eq_top_of_adjoin_eq_top
     (K L M K₁ : Type*) [Field K] [Field L] [Field M] [Field K₁]
     [Algebra K L] [Algebra K M] [Algebra K K₁] [Algebra L M] [IsScalarTower K L M]
     (x : M) (hx : Algebra.adjoin L {x} = ⊤) :
@@ -793,7 +793,7 @@ private theorem adjoin_tensorProduct_eq_top_of_adjoin_eq_top
     change (m ⊗ₜ[K] (1 : K₁)) * ((1 : M) ⊗ₜ[K] k) ∈ S at h
     simpa only [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul] using h
 
-private theorem residue_not_pow_of_residueField_algEquiv
+private theorem _root_.Stacks.IsDiscreteValuationRing.residue_not_pow_of_residueField_algEquiv
     (R S : Type*) [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S]
     (e : IsLocalRing.ResidueField S ≃ₐ[R] IsLocalRing.ResidueField R)
@@ -811,13 +811,13 @@ private theorem residue_not_pow_of_residueField_algEquiv
   exact hb ⟨e z, he⟩
 
 /-- **A totally ramified extension has the residue field of its base.** -/
-theorem exists_residueField_algEquiv_of_totallyRamified
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_residueField_algEquiv_of_totallyRamified
     (A K E : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Field E] [Algebra A K] [IsFractionRing A K]
     [Algebra K E] [Algebra A E] [IsScalarTower A K E]
     [FiniteDimensional K E] [Algebra.IsSeparable K E]
     [IsDiscreteValuationRing (integralClosure A E)]
-    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K E) :
+    (htot : Stacks.IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K E) :
     Nonempty ((integralClosure A E ⧸ IsLocalRing.maximalIdeal (integralClosure A E)) ≃ₐ[A]
       (A ⧸ IsLocalRing.maximalIdeal A)) := by
   let D := integralClosure A E
@@ -844,7 +844,7 @@ theorem exists_residueField_algEquiv_of_totallyRamified
 /-- If a ring map `f : R →+* S` of local rings carries the maximal ideal of `R` onto the maximal
 ideal of `S`, then its composite with a ring isomorphism `e : S ≃+* T` carries the maximal ideal of
 `R` onto the maximal ideal of `T`. -/
-theorem map_maximalIdeal_comp_ringEquiv
+theorem _root_.Stacks.IsDiscreteValuationRing.map_maximalIdeal_comp_ringEquiv
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing T]
     (f : R →+* S) (e : S ≃+* T)
@@ -854,7 +854,7 @@ theorem map_maximalIdeal_comp_ringEquiv
   rw [← Ideal.map_map, hf]
   exact IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
 
-private theorem exists_isDiscreteValuationRing_integralClosure_of_isIntegral
+private theorem _root_.Stacks.IsDiscreteValuationRing.exists_isDiscreteValuationRing_integralClosure_of_isIntegral
     (R S T E : Type*) [CommRing R] [CommRing S] [CommRing T] [Field E]
     [Algebra R S] [Algebra R T] [Algebra R E] [Algebra S E] [Algebra T E]
     [IsScalarTower R S E] [IsScalarTower R T E]
@@ -884,7 +884,7 @@ private theorem exists_isDiscreteValuationRing_integralClosure_of_isIntegral
   · exact e.injective.comp (fun _ _ h => hinj (congrArg Subtype.val h))
   · intro s
     rfl
-  · exact map_maximalIdeal_comp_ringEquiv (algebraMap S D) e.toRingEquiv hm
+  · exact Stacks.IsDiscreteValuationRing.map_maximalIdeal_comp_ringEquiv (algebraMap S D) e.toRingEquiv hm
 
 -- The canonical tensor maps and integral closures involve several dependent scalar towers.
 set_option backward.isDefEq.respectTransparency false in
@@ -894,7 +894,7 @@ either the composite extension is weakly unramified, the upper DVR is generated 
 `p`-th root of a uniformizer of `A`, or a separable totally ramified degree-`p` base change
 makes both maps between the resulting integral closures weakly unramified. -/
 @[stacks 09EY]
-theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
+theorem _root_.Stacks.IsDiscreteValuationRing.weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
     (A B C K L M : Type u)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
@@ -915,7 +915,7 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
     (p : ℕ) [Fact p.Prime] [FiniteDimensional L M] [IsPurelyInseparable L M]
     (hdegree : Module.finrank L M = p)
     (π : A) (hπ : Irreducible π)
-    (hNagata : IsNagataRing B)
+    (hNagata : Stacks.IsNagataRing B)
     (hweak : Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) =
       IsLocalRing.maximalIdeal B) :
     Ideal.map (algebraMap A C) (IsLocalRing.maximalIdeal A) =
@@ -925,7 +925,7 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
         (_ : IsScalarTower A K K₁) (_ : FiniteDimensional K K₁)
         (_ : Algebra.IsSeparable K K₁),
         Module.finrank K K₁ = p ∧
-          IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K K₁ ∧
+          Stacks.IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K K₁ ∧
           let L₁ := L ⊗[K] K₁
           let M₁ := M ⊗[K] K₁
           let A₁ := integralClosure A K₁
@@ -959,13 +959,13 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
                           Ideal.map f' (IsLocalRing.maximalIdeal B₁) =
                             IsLocalRing.maximalIdeal C₁ := by
   classical
-  rcases weaklyUnramified_or_adjoin_root_or_nonpower_expansion
+  rcases Stacks.IsDiscreteValuationRing.weaklyUnramified_or_adjoin_root_or_nonpower_expansion
       A B C L M hdegree π hπ hNagata hweak with hw | hr | ⟨x, u, m, c, b, hx, hxp, hu, hb⟩
   · exact Or.inl hw
   · exact Or.inr (Or.inl hr)
   right; right
   have hp : p.Prime := Fact.out
-  let : CharP L p := charP_of_finrank_eq_prime L M hp hdegree
+  let : CharP L p := Stacks.IsDiscreteValuationRing.charP_of_finrank_eq_prime L M hp hdegree
   let : CharP A p := (algebraMap A L).charP
     (by
       intro r s hrs
@@ -985,7 +985,7 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
   let B₁ := integralClosure B L₁
   let C₁ := integralClosure C M₁
   obtain ⟨hL₁, hA₁', hBTdom, hBT, hiT, hmT, hB₁dom, hB₁, hfrac, e, he, hf, hm⟩ :=
-    IsDiscreteValuationRing.isField_tensorProduct_and_isDVR_baseChange_of_totallyRamified
+    Stacks.IsDiscreteValuationRing.isField_tensorProduct_and_isDVR_baseChange_of_totallyRamified
       A B K L K₁ hweak htot
   let : Field L₁ := hL₁.toField
   let : CharP L₁ p := CharP.of_ringHom_of_ne_zero (algebraMap L L₁) p hp.ne_zero
@@ -996,9 +996,9 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
   let := hfrac
   let f : A₁ →+* B₁ := e.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom
   have hfm : Ideal.map f (IsLocalRing.maximalIdeal A₁) = IsLocalRing.maximalIdeal B₁ := hm
-  have hft : Irreducible (f t) := irreducible_map_of_map_maximalIdeal_eq f hfm ht
-  obtain ⟨erA⟩ := exists_residueField_algEquiv_of_totallyRamified A K K₁ htot
-  obtain ⟨erB⟩ := exists_residueField_algEquiv_of_tensorProduct A B A₁ B₁ hweak erA e
+  have hft : Irreducible (f t) := Stacks.IsDiscreteValuationRing.irreducible_map_of_map_maximalIdeal_eq f hfm ht
+  obtain ⟨erA⟩ := Stacks.IsDiscreteValuationRing.exists_residueField_algEquiv_of_totallyRamified A K K₁ htot
+  obtain ⟨erB⟩ := Stacks.IsDiscreteValuationRing.exists_residueField_algEquiv_of_tensorProduct A B A₁ B₁ hweak erA e
     (by simpa only [Ideal.map_map] using hfm)
   have hfA (z : A) : f (algebraMap A A₁ z) = algebraMap B B₁ (algebraMap A B z) := by
     apply IsFractionRing.injective B₁ L₁
@@ -1041,25 +1041,25 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
   let : CharP B₁ p := (algebraMap B₁ L₁).charP (IsFractionRing.injective B₁ L₁) p
   let : CharP M₁ p := CharP.of_ringHom_of_ne_zero (algebraMap M M₁) p hp.ne_zero
   have hπB : Irreducible (algebraMap A B π) :=
-    irreducible_map_of_map_maximalIdeal_eq _ hweak hπ
+    Stacks.IsDiscreteValuationRing.irreducible_map_of_map_maximalIdeal_eq _ hweak hπ
   have huπ : Irreducible ((u : B) * algebraMap A B π) :=
     (associated_unit_mul_left _ (u : B) u.isUnit).symm.irreducible hπB
   have hxM : (algebraMap C M x) ^ p = algebraMap B M (↑u * algebraMap A B π) := by
     rw [← map_pow, hxp, ← IsScalarTower.algebraMap_apply B C M]
   have hxgen : Algebra.adjoin L {algebraMap C M x} = ⊤ :=
-    adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq L M _
-      (irreducible_X_pow_sub_C_of_irreducible B L hp _ huπ) (monic_X_pow_sub_C _ hp.ne_zero)
+    Stacks.IsDiscreteValuationRing.adjoin_eq_top_of_aeval_eq_zero_of_finrank_eq L M _
+      (Stacks.IsDiscreteValuationRing.irreducible_X_pow_sub_C_of_irreducible B L hp _ huπ) (monic_X_pow_sub_C _ hp.ne_zero)
       (by simpa only [natDegree_X_pow_sub_C] using hdegree) _
       (by simp [hxM, ← IsScalarTower.algebraMap_apply B L M])
   let j : M →ₐ[K] M₁ := Algebra.TensorProduct.includeLeft
   have hxgen₁ : Algebra.adjoin L₁ {j (algebraMap C M x)} = ⊤ :=
-    adjoin_tensorProduct_eq_top_of_adjoin_eq_top K L M K₁ _ hxgen
-  obtain ⟨d, hd⟩ := pow_dvd_sub_expansion B B₁ (algebraMap B B₁)
+    Stacks.IsDiscreteValuationRing.adjoin_tensorProduct_eq_top_of_adjoin_eq_top K L M K₁ _ hxgen
+  obtain ⟨d, hd⟩ := Stacks.IsDiscreteValuationRing.pow_dvd_sub_expansion B B₁ (algebraMap B B₁)
     (algebraMap A B π) ↑u m (m + 2) c b hu (f t) (f (-a')) htB
   let s : B₁ := ∑ i ∈ Finset.range m, algebraMap B B₁ (c i) * (f t) ^ (i + 1)
   let v : B₁ := algebraMap B B₁ b + (f t) ^ p * d
   have hv : ¬ ∃ z : IsLocalRing.ResidueField B₁, IsLocalRing.residue B₁ v = z ^ p := by
-    apply residue_not_pow_of_residueField_algEquiv B B₁ erB p b hb
+    apply Stacks.IsDiscreteValuationRing.residue_not_pow_of_residueField_algEquiv B B₁ erB p b hb
     rw [hft.maximalIdeal_eq, Ideal.mem_span_singleton]
     exact dvd_mul_of_dvd_left (dvd_pow_self _ hp.ne_zero) _
   have hd' : algebraMap B B₁ (↑u * algebraMap A B π) =
@@ -1076,14 +1076,14 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
     change algebraMap B M₁ (↑u * algebraMap A B π) = _
     rw [IsScalarTower.algebraMap_apply B B₁ M₁, hd']
     simp only [map_add, map_mul, map_pow, IsScalarTower.algebraMap_apply B₁ L₁ M₁]
-  obtain ⟨y, hyp, hygen⟩ := exists_pow_eq_of_affine_pow_eq L₁ M₁
+  obtain ⟨y, hyp, hygen⟩ := Stacks.IsDiscreteValuationRing.exists_pow_eq_of_affine_pow_eq L₁ M₁
     (algebraMap B₁ L₁ v) (algebraMap B₁ L₁ s)
     (algebraMap B₁ L₁ ((f t) ^ (m + 1)))
     ((map_ne_zero_iff _ (IsFractionRing.injective B₁ L₁)).mpr (pow_ne_zero _ hft.ne_zero))
     (j (algebraMap C M x)) hx₁ hxgen₁
   have hyp' : y ^ p = algebraMap B₁ M₁ v := by
     rw [hyp, ← IsScalarTower.algebraMap_apply B₁ L₁ M₁]
-  have hM₁ : IsField M₁ := isField_of_adjoin_eq_top_of_pow_eq B₁ L₁ M₁ v hv y hyp' hygen
+  have hM₁ : IsField M₁ := Stacks.IsDiscreteValuationRing.isField_of_adjoin_eq_top_of_pow_eq B₁ L₁ M₁ v hv y hyp' hygen
   let : Field M₁ := hM₁.toField
   let D := integralClosure B₁ M₁
   have hD :=
@@ -1096,9 +1096,9 @@ theorem weaklyUnramified_or_adjoin_root_or_after_totallyRamified_baseChange
       IsLocalRing.maximalIdeal D :=
     Stacks.DiscreteValuationRing.AdjoinPthRoot.maximalIdeal_map_eq_of_pow_eq (K := L₁) p v hv y hyp'
       hygen
-  let : Algebra.IsIntegral B C := isIntegral_of_finrank_eq_prime B C L M hp hdegree
+  let : Algebra.IsIntegral B C := Stacks.IsDiscreteValuationRing.isIntegral_of_finrank_eq_prime B C L M hp hdegree
   obtain ⟨hCval, f', hf', hcomm, hfm'⟩ :=
-    exists_isDiscreteValuationRing_integralClosure_of_isIntegral B B₁ C M₁
+    Stacks.IsDiscreteValuationRing.exists_isDiscreteValuationRing_integralClosure_of_isIntegral B B₁ C M₁
       (fun z w hh => (IsFractionRing.injective B₁ L₁)
         ((algebraMap L₁ M₁).injective hh)) hDm
   let := hCval

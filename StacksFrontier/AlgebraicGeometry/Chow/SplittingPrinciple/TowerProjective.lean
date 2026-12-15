@@ -41,13 +41,13 @@ universe u
 namespace AlgebraicGeometry
 
 /-- **The identity is H-projective**: the inverse of `ℙ⁰_X ≅ X` is a closed immersion over `X`. -/
-theorem isProjectiveMorphism_id (X : Scheme.{u}) : IsProjectiveMorphism (𝟙 X) :=
-  ⟨0, (projectiveSpaceOver.zeroIsoBase X).inv, inferInstance,
-    projectiveSpaceOver.zeroIsoBase_inv_comp_over X⟩
+theorem _root_.Stacks.AlgebraicGeometry.isProjectiveMorphism_id (X : Scheme.{u}) : Stacks.AlgebraicGeometry.IsProjectiveMorphism (𝟙 X) :=
+  ⟨0, (Stacks.AlgebraicGeometry.projectiveSpaceOver.zeroIsoBase X).inv, inferInstance,
+    Stacks.AlgebraicGeometry.projectiveSpaceOver.zeroIsoBase_inv_comp_over X⟩
 
 /-- **The identity is projective** (Stacks 01W8): it is H-projective (Stacks 01W9). -/
-theorem isProjective_id (X : Scheme.{u}) : IsProjective (𝟙 X) :=
-  (isProjectiveMorphism_id X).isProjective
+theorem _root_.Stacks.AlgebraicGeometry.isProjective_id (X : Scheme.{u}) : Stacks.AlgebraicGeometry.IsProjective (𝟙 X) :=
+  (Stacks.AlgebraicGeometry.isProjectiveMorphism_id X).isProjective
 
 end AlgebraicGeometry
 
@@ -57,12 +57,12 @@ namespace Stacks.Chow
 (Stacks 01W8): a finite locally free module is quasi-coherent and of finite type. -/
 theorem isProjective_bundleProj {X : Scheme.{u}} (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    IsProjective (bundleProj E) := by
+    AlgebraicGeometry.IsProjective (bundleProj E) := by
   have : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
   have : E.IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree E
-  exact isProjective_schemeProjectiveBundleToBase E
+  exact AlgebraicGeometry.isProjective_schemeProjectiveBundleToBase E
 
 /-- **A tower of projective bundles over a quasi-compact and quasi-separated base is projective**
 (Stacks 01W8). Induction on the tower: the identity is projective, each layer is projective, the
@@ -72,9 +72,9 @@ composition of projective morphisms over a quasi-compact and quasi-separated bas
 theorem IsProjectiveBundleTower.isProjective_of_compactSpace {C : ChowSituation.{u}}
     {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX] {d : ℕ}
     {T : SplittingMorphism C sX d} (hT : IsProjectiveBundleTower C sX d T) :
-    CompactSpace X → QuasiSeparatedSpace X → IsProjective T.π := by
+    CompactSpace X → QuasiSeparatedSpace X → AlgebraicGeometry.IsProjective T.π := by
   induction hT with
-  | id sX => exact fun _ _ ↦ isProjective_id _
+  | id sX => exact fun _ _ ↦ AlgebraicGeometry.isProjective_id _
   | compStep sX E m hE n T _ ih =>
     intro _ _
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
@@ -82,11 +82,11 @@ theorem IsProjectiveBundleTower.isProjective_of_compactSpace {C : ChowSituation.
         (m + 1 + 1)
     have : IsProper (projectiveBundleStep C sX E m hE).π := inferInstance
     have : CompactSpace (projectiveBundleStep C sX E m hE).P :=
-      compactSpace_of_isProper (projectiveBundleStep C sX E m hE).π
+      AlgebraicGeometry.compactSpace_of_isProper (projectiveBundleStep C sX E m hE).π
     have : QuasiSeparatedSpace (projectiveBundleStep C sX E m hE).P :=
-      quasiSeparatedSpace_of_isProper (projectiveBundleStep C sX E m hE).π
-    have hlayer : IsProjective (projectiveBundleStep C sX E m hE).π := isProjective_bundleProj E
-    exact IsProjective.comp (ih inferInstance inferInstance) hlayer
+      AlgebraicGeometry.quasiSeparatedSpace_of_isProper (projectiveBundleStep C sX E m hE).π
+    have hlayer : AlgebraicGeometry.IsProjective (projectiveBundleStep C sX E m hE).π := isProjective_bundleProj E
+    exact AlgebraicGeometry.IsProjective.comp (ih inferInstance inferInstance) hlayer
 
 end Stacks.Chow
 

@@ -84,7 +84,8 @@ splitting are again finite free.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ZeroObject
 
@@ -1074,3 +1075,4 @@ theorem exists_boundedAbove_isStablyFree_lift_representing
 end StablyFreeLift
 
 end StacksDraft.Perfect
+end Stacks

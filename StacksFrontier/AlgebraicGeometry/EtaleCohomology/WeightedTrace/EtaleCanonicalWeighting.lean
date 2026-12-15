@@ -67,22 +67,24 @@ equality.
 * [Stacks Project, Tag 0F3D](https://stacks.math.columbia.edu/tag/0F3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.Etale j]
 
 /-- Every fibre of an étale morphism is étale over the residue field of its image: the fibre
 map is the second projection of a pullback of `j`, and étale morphisms are stable under base
 change. -/
 private theorem etale_fiberToSpecResidueField (s : X) :
-    Etale (j.fiberToSpecResidueField s) := by
-  dsimp only [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+    AlgebraicGeometry.Etale (j.fiberToSpecResidueField s) := by
+  dsimp only [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
   infer_instance
 
 /-- **Stacks 0GL4.** The canonical weighting of Stacks 0F3D, for an étale morphism of schemes,
@@ -148,7 +150,7 @@ fibre integral of a section supported on a part finite over the base, for an arb
 quasi-finite morphism and an arbitrary weighting, in
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.WeightedTrace.FibreIntegral`."]
 theorem separableDegreeWeightedFiberSum_flatQuasiFiniteWeight_of_etale
-    {V : Scheme.{u}} (π : U ⟶ V) :
+    {V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) :
     separableDegreeWeightedFiberSum π (flatQuasiFiniteWeight j) =
       separableDegreeWeightedFiberSum π 1 := by
   rw [flatQuasiFiniteWeight_etale_eq_one]
@@ -156,3 +158,4 @@ theorem separableDegreeWeightedFiberSum_flatQuasiFiniteWeight_of_etale
 end AlgebraicGeometry
 
 end
+end Stacks

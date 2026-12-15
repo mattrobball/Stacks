@@ -54,15 +54,17 @@ Coverings are indexed by types in the universe `u` of the schemes.
 * [Stacks Project, Tag 0GDW](https://stacks.math.columbia.edu/tag/0GDW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Limit preserving sheaves -/
 
@@ -110,7 +112,7 @@ theorem exists_isLimitPreservingSheaf_restriction (τ : CoveringTopology)
 scheme `S`, every limit preserving sheaf on the site `(Noetherian/S)_τ` is the restriction of a
 limit preserving sheaf on `(Sch/S)_τ`. -/
 theorem exists_isLimitPreservingSheaf_restriction_noetherian (τ : CoveringTopology)
-    {S : Scheme.{u}} [IsLocallyNoetherian S]
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
     (F : (IsLocallyNoetherianOver (S := S)).FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1)))
     (hF : IsLimitPreservingSheafOnSubcategory τ (IsLocallyNoetherianOver (S := S)) F) :
     ∃ G : (Over S)ᵒᵖ ⥤ Type (max w (u + 1)), IsLimitPreservingSheaf τ G ∧
@@ -187,16 +189,16 @@ theorem essSurj_limitPreservingRestriction (τ : CoveringTopology) {P : ObjectPr
 
 /-- **Faithfulness of the restriction functor of Stacks 0GE3** for the locally Noetherian
 subcategory of a locally Noetherian base. -/
-theorem faithful_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : Scheme.{u}}
-    [IsLocallyNoetherian S] :
+theorem faithful_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian S] :
     (limitPreservingRestriction (P := IsLocallyNoetherianOver (S := S)) τ
       (hasCoveringPullbacks_isLocallyNoetherianOver τ)).Faithful :=
   faithful_limitPreservingRestriction τ hasFinitePresentationAffines_isLocallyNoetherianOver _
 
 /-- **Essential surjectivity of the restriction functor of Stacks 0GE3** for the locally Noetherian
 subcategory of a locally Noetherian base. -/
-theorem essSurj_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : Scheme.{u}}
-    [IsLocallyNoetherian S] :
+theorem essSurj_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian S] :
     (limitPreservingRestriction (P := IsLocallyNoetherianOver (S := S)) τ
       (hasCoveringPullbacks_isLocallyNoetherianOver τ)).EssSurj :=
   essSurj_limitPreservingRestriction τ hasAffineOpens_isLocallyNoetherianOver
@@ -205,3 +207,4 @@ theorem essSurj_limitPreservingRestriction_noetherian (τ : CoveringTopology) {S
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

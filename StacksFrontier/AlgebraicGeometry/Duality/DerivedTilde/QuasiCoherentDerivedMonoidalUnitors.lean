@@ -34,7 +34,7 @@ Declarations built on
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -48,26 +48,26 @@ variable (X : Scheme.{u})
 
 /-- The tensor product of `canonicalDerivedMonoidal` at the locally small model is `⊗ᴸ_{𝒪_X}`. -/
 theorem curriedTensor_canonicalDerivedMonoidal_eq :
-    @curriedTensor (DerivedCategory X.Modules) _ (Scheme.Modules.canonicalDerivedMonoidal X) =
+    @curriedTensor (DerivedCategory X.Modules) _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) =
       derivedTensor X := by
-  rw [Scheme.Modules.curriedTensor_canonicalDerivedMonoidal]
+  rw [AlgebraicGeometry.Scheme.Modules.curriedTensor_canonicalDerivedMonoidal]
   rfl
 
 /-- The unit of `canonicalDerivedMonoidal` is `𝒪_X` in degree zero. -/
 theorem tensorUnit_canonicalDerivedMonoidal_eq :
     @tensorUnit (DerivedCategory X.Modules) _
-        (Scheme.Modules.canonicalDerivedMonoidal X).toMonoidalCategoryStruct =
+        (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X).toMonoidalCategoryStruct =
       (DerivedPushforward.derivedStructureSheaf X).obj :=
-  Scheme.Modules.tensorUnit_canonicalDerivedMonoidal X
+  AlgebraicGeometry.Scheme.Modules.tensorUnit_canonicalDerivedMonoidal X
 
 /-- `D_QCoh(𝒪_X)` contains the unit and is closed under `⊗ᴸ_{𝒪_X}`, the latter by
 [Stacks, Tag 08DX] part (1). -/
 instance isMonoidal_derivedQuasicoherent :
     @ObjectProperty.IsMonoidal (DerivedCategory X.Modules) _
-      (Scheme.Modules.canonicalDerivedMonoidal X)
+      (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   { prop_unit := by
       rw [tensorUnit_canonicalDerivedMonoidal_eq]
       exact (DerivedPushforward.derivedStructureSheaf X).property
@@ -83,7 +83,7 @@ subcategory of `D(𝒪_X)` with the structure
 `AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal`. -/
 instance monoidalCategory_quasiCoherentDerivedCategory :
     MonoidalCategory (quasiCoherentDerivedCategory X) :=
-  @ObjectProperty.fullMonoidalSubcategory _ _ (Scheme.Modules.canonicalDerivedMonoidal X) _ _
+  @ObjectProperty.fullMonoidalSubcategory _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) _ _
 
 /-- The unit of the monoidal structure on `D_QCoh(𝒪_X)` is `𝒪_X` in degree zero. -/
 theorem tensorUnit_quasiCoherentDerivedCategory :
@@ -93,7 +93,7 @@ theorem tensorUnit_quasiCoherentDerivedCategory :
 /-- The ambient derived tensor product, as the tensor product of `canonicalDerivedMonoidal`. -/
 def derivedTensorIsoCurriedTensor :
     derivedTensor X ≅
-      @curriedTensor (DerivedCategory X.Modules) _ (Scheme.Modules.canonicalDerivedMonoidal X) :=
+      @curriedTensor (DerivedCategory X.Modules) _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) :=
   eqToIso (curriedTensor_canonicalDerivedMonoidal_eq X).symm
 
 /-- Whiskering on the left in `D_QCoh(𝒪_X)` is whiskering in `D(𝒪_X)`. -/
@@ -101,7 +101,7 @@ theorem whiskerLeft_hom_quasiCoherentDerivedCategory (K : quasiCoherentDerivedCa
     {L L' : quasiCoherentDerivedCategory X} (g : L ⟶ L') :
     (((curriedTensor (quasiCoherentDerivedCategory X)).obj K).map g).hom =
       ((@curriedTensor (DerivedCategory X.Modules) _
-        (Scheme.Modules.canonicalDerivedMonoidal X)).obj K.obj).map g.hom :=
+        (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).obj K.obj).map g.hom :=
   rfl
 
 /-- Whiskering on the right in `D_QCoh(𝒪_X)` is whiskering in `D(𝒪_X)`. -/
@@ -109,7 +109,7 @@ theorem whiskerRight_hom_quasiCoherentDerivedCategory {K K' : quasiCoherentDeriv
     (g : K ⟶ K') (L : quasiCoherentDerivedCategory X) :
     (((curriedTensor (quasiCoherentDerivedCategory X)).map g).app L).hom =
       ((@curriedTensor (DerivedCategory X.Modules) _
-        (Scheme.Modules.canonicalDerivedMonoidal X)).map g.hom).app L.obj :=
+        (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map g.hom).app L.obj :=
   rfl
 
 /-- **The derived tensor product `Stacks.Duality.quasiCoherentDerivedTensor` is the tensor

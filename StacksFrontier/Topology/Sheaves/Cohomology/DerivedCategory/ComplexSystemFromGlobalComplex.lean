@@ -80,7 +80,7 @@ proper opens whose union is everything: `Stacks.DerivedGlueing.natLine` with the
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 
@@ -95,7 +95,7 @@ variable {Z : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology Z) RingCat.{u})
 /-- **The counit of `j_! ⊣ j^*` on the larger open is invertible at an extension by zero from a
 smaller one.** -/
 theorem isIso_counit_app_extension (W U : Opens Z) (hWU : W ≤ U) (G : SheafOfModules.{u} O) :
-    IsIso ((jShriekAdjunction U O).counit.app ((jStar W O ⋙ jShriek W O).obj G)) :=
+    IsIso ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app ((jStar W O ⋙ jShriek W O).obj G)) :=
   counit_isIso_of_stalk_isZero U O _ fun x hx =>
     isZero_stalk_jShriek W O ((jStar W O).obj G) x fun hxW => hx (hWU hxW)
 
@@ -103,28 +103,28 @@ theorem isIso_counit_app_extension (W U : Opens Z) (hWU : W ≤ U) (G : SheafOfM
 composite with the counit at `U`.** -/
 theorem hom_ext_of_comp_counit (W U : Opens Z) (hWU : W ≤ U) (G : SheafOfModules.{u} O)
     (f g : (jStar W O ⋙ jShriek W O).obj G ⟶ (jStar U O ⋙ jShriek U O).obj G)
-    (h : f ≫ (jShriekAdjunction U O).counit.app G =
-      g ≫ (jShriekAdjunction U O).counit.app G) :
+    (h : f ≫ (ExtensionByZeroModules.jShriekAdjunction U O).counit.app G =
+      g ≫ (ExtensionByZeroModules.jShriekAdjunction U O).counit.app G) :
     f = g := by
   have h1 := isIso_counit_app_extension O W U hWU G
   have h2 := isIso_counit_app_extension O U U le_rfl G
-  have h3 : IsIso ((jStar U O ⋙ jShriek U O).map ((jShriekAdjunction U O).counit.app G)) := by
+  have h3 : IsIso ((jStar U O ⋙ jShriek U O).map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app G)) := by
     have := Stacks.Cohomology.ExtensionByZeroBaseChange.isIso_jStar_map_counit O U G
     exact Functor.map_isIso (jShriek U O) ((jStar U O).map _)
   have hmap : (jStar U O ⋙ jShriek U O).map f = (jStar U O ⋙ jShriek U O).map g := by
     rw [← cancel_mono ((jStar U O ⋙ jShriek U O).map
-      ((jShriekAdjunction U O).counit.app G)), ← Functor.map_comp, ← Functor.map_comp, h]
-  have hnf := (jShriekAdjunction U O).counit.naturality f
-  have hng := (jShriekAdjunction U O).counit.naturality g
+      ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app G)), ← Functor.map_comp, ← Functor.map_comp, h]
+  have hnf := (ExtensionByZeroModules.jShriekAdjunction U O).counit.naturality f
+  have hng := (ExtensionByZeroModules.jShriekAdjunction U O).counit.naturality g
   simp only [Functor.id_map] at hnf hng
-  rw [← cancel_epi ((jShriekAdjunction U O).counit.app
+  rw [← cancel_epi ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app
     ((jStar W O ⋙ jShriek W O).obj G)), ← hnf, ← hng, hmap]
 
 /-- **The filtration map is the unique map over the identity.** -/
 theorem extensionRestrictionInclusion_eq (W U : Opens Z) (hWU : W ≤ U)
     (G : SheafOfModules.{u} O)
     (f : (jStar W O ⋙ jShriek W O).obj G ⟶ (jStar U O ⋙ jShriek U O).obj G)
-    (h : f ≫ (jShriekAdjunction U O).counit.app G = (jShriekAdjunction W O).counit.app G) :
+    (h : f ≫ (ExtensionByZeroModules.jShriekAdjunction U O).counit.app G = (ExtensionByZeroModules.jShriekAdjunction W O).counit.app G) :
     f = (Stacks.ExtensionByZero.extensionRestrictionInclusion O W U hWU).app G :=
   hom_ext_of_comp_counit O W U hWU G _ _
     (h.trans (Stacks.ExtensionByZero.extensionRestrictionInclusion_fac O W U hWU G).symm)
@@ -154,8 +154,8 @@ theorem isIso_jStar_map_extensionRestrictionInclusion (W U : Opens Z) (hWU : W �
   have h2 := Stacks.Cohomology.ExtensionByZeroBaseChange.isIso_jStar_map_counit O W G
   have key : (jStar W O).map
       ((Stacks.ExtensionByZero.extensionRestrictionInclusion O W U hWU).app G) =
-      (jStar W O).map ((jShriekAdjunction W O).counit.app G) ≫
-        inv ((jStar W O).map ((jShriekAdjunction U O).counit.app G)) := by
+      (jStar W O).map ((ExtensionByZeroModules.jShriekAdjunction W O).counit.app G) ≫
+        inv ((jStar W O).map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app G)) := by
     rw [IsIso.eq_comp_inv, ← Functor.map_comp,
       Stacks.ExtensionByZero.extensionRestrictionInclusion_fac]
   rw [key]

@@ -203,17 +203,17 @@ end Stacks.UniversalHomeomorphism.FrobeniusPowerSubring
 
 /-- The elements of `K` admitting an `n > 0` with `x ^ p ^ n ∈ k` and `p ^ n • x ∈ k`: the
 "arithmetic" generating set of the source, for the extension `K / k` and the prime `p`. -/
-private abbrev Subfield.powNsmulSet {K : Type*} [Field K] (k : Subfield K) (p : ℕ) : Set K :=
+private abbrev _root_.Stacks.Subfield.powNsmulSet {K : Type*} [Field K] (k : Subfield K) (p : ℕ) : Set K :=
   {x : K | ∃ n > 0, x ^ p ^ n ∈ k ∧ (p ^ n : ℕ) • x ∈ k}
 
 /-- The image of a subfield under its inclusion into the ambient field is the subfield itself. -/
-private theorem Subfield.mem_range_algebraMap_iff {K : Type*} [Field K] {k : Subfield K} {x : K} :
+private theorem _root_.Stacks.Subfield.mem_range_algebraMap_iff {K : Type*} [Field K] {k : Subfield K} {x : K} :
     x ∈ (algebraMap k K).range ↔ x ∈ k :=
   ⟨fun ⟨y, hy⟩ ↦ hy ▸ y.property, fun hx ↦ ⟨⟨x, hx⟩, rfl⟩⟩
 
 /-- A subfield has the characteristic of the ambient field, hence also its exponential
 characteristic. -/
-private theorem Subfield.expChar_of_ringChar_eq {K : Type*} [Field K] (k : Subfield K) {p : ℕ}
+private theorem _root_.Stacks.Subfield.expChar_of_ringChar_eq {K : Type*} [Field K] (k : Subfield K) {p : ℕ}
     [Fact p.Prime] (h : ringChar K = p) : ExpChar k p :=
   have : CharP k p := ((Algebra.ringChar_eq k K).trans h) ▸ ringChar.charP k
   expChar_prime k p
@@ -227,20 +227,20 @@ The two directions are the two halves of the perfect closure: in characteristic 
 lie in the perfect closure of `k`, which is therefore all of `K`; away from `p` the multiple
 `p ^ n • x` of a generator is `x` times a unit of `k`, so the generators lie in `k` already. -/
 @[stacks 0BR9]
-public theorem satisfiesGeneratingCondition_iff_structuralCondition
+public theorem _root_.Stacks.satisfiesGeneratingCondition_iff_structuralCondition
     {K : Type*} [Field K] (k : Subfield K) (p : ℕ) (hp : p.Prime) :
     Subfield.closure ((k : Set K) ∪ {x : K | ∃ n > 0, x ^ p ^ n ∈ k ∧ (p ^ n : ℕ) • x ∈ k}) = ⊤ ↔
       k = ⊤ ∨ (ringChar K = p ∧ IsPurelyInseparable k K) := by
   have hpf : Fact p.Prime := ⟨hp⟩
-  change Subfield.closure ((k : Set K) ∪ k.powNsmulSet p) = ⊤ ↔ _
+  change Subfield.closure ((k : Set K) ∪ (Stacks.Subfield.powNsmulSet k p)) = ⊤ ↔ _
   constructor
   · intro hgen
     by_cases hchar : ringChar K = p
-    · have hexp : ExpChar k p := k.expChar_of_ringChar_eq hchar
+    · have hexp : ExpChar k p := (Stacks.Subfield.expChar_of_ringChar_eq k hchar)
       have hmem : ∀ x : K, x ∈ (perfectClosure k K).toSubfield ↔ ∃ n, x ^ p ^ n ∈ k := fun x => by
         rw [IntermediateField.mem_toSubfield, mem_perfectClosure_iff, ringExpChar.eq k p]
-        exact exists_congr fun _ => Subfield.mem_range_algebraMap_iff
-      have hle : Subfield.closure ((k : Set K) ∪ k.powNsmulSet p) ≤
+        exact exists_congr fun _ => Stacks.Subfield.mem_range_algebraMap_iff
+      have hle : Subfield.closure ((k : Set K) ∪ (Stacks.Subfield.powNsmulSet k p)) ≤
           (perfectClosure k K).toSubfield := by
         rw [Subfield.closure_le]
         rintro x (hx | ⟨n, -, hpow, -⟩)
@@ -249,9 +249,9 @@ public theorem satisfiesGeneratingCondition_iff_structuralCondition
       have htop : (perfectClosure k K).toSubfield = ⊤ := top_le_iff.mp (hgen.ge.trans hle)
       refine Or.inr ⟨hchar, (isPurelyInseparable_iff_pow_mem k p).mpr fun x => ?_⟩
       obtain ⟨n, hn⟩ := (hmem x).mp (htop.ge (Subfield.mem_top x))
-      exact ⟨n, Subfield.mem_range_algebraMap_iff.mpr hn⟩
+      exact ⟨n, Stacks.Subfield.mem_range_algebraMap_iff.mpr hn⟩
     · refine Or.inl ?_
-      have hsub : k.powNsmulSet p ⊆ (k : Set K) := by
+      have hsub : (Stacks.Subfield.powNsmulSet k p) ⊆ (k : Set K) := by
         rintro x ⟨n, -, -, hsmul⟩
         have hne : ((p ^ n : ℕ) : K) ≠ 0 := by
           rw [Nat.cast_pow]
@@ -263,13 +263,13 @@ public theorem satisfiesGeneratingCondition_iff_structuralCondition
   · rintro (hktop | ⟨hchar, hinsep⟩)
     · rw [eq_top_iff, ← hktop]
       exact fun x hx => Subfield.subset_closure (Or.inl hx)
-    · have hexp : ExpChar k p := k.expChar_of_ringChar_eq hchar
+    · have hexp : ExpChar k p := (Stacks.Subfield.expChar_of_ringChar_eq k hchar)
       have hck : CharP K p := hchar ▸ ringChar.charP K
       refine eq_top_iff.mpr fun x _ => Subfield.subset_closure (Or.inr ?_)
       obtain ⟨m, hm⟩ := (isPurelyInseparable_iff_pow_mem k p).mp hinsep x
       refine ⟨m + 1, m.succ_pos, ?_, ?_⟩
       · rw [pow_succ, pow_mul]
-        exact k.pow_mem (Subfield.mem_range_algebraMap_iff.mp hm) p
+        exact k.pow_mem (Stacks.Subfield.mem_range_algebraMap_iff.mp hm) p
       · rw [nsmul_eq_mul, (CharP.cast_eq_zero_iff K p _).mpr (dvd_pow_self p m.succ_ne_zero),
           zero_mul]
         exact k.zero_mem
@@ -281,14 +281,14 @@ open Polynomial
 /-! ### Roots of unity -/
 
 /-- A root of unity is integral over any base ring: it is a root of the monic `X ^ n - 1`. -/
-private lemma IsOfFinOrder.isIntegral {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {w : A}
+private lemma _root_.Stacks.IsOfFinOrder.isIntegral {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {w : A}
     (hw : IsOfFinOrder w) : IsIntegral R w := by
   obtain ⟨n, hn, hwn⟩ := isOfFinOrder_iff_pow_eq_one.mp hw
   exact ⟨X ^ n - 1, by simpa using monic_X_pow_sub_C (1 : R) hn.ne', by simp [hwn]⟩
 
 /-- A nonzero element algebraic over a finite field is a root of unity: it lies in a finite
 subextension, whose nonzero elements form a finite group. -/
-private lemma isOfFinOrder_of_isAlgebraic {F K : Type*} [Field F] [Finite F] [Field K] [Algebra F K]
+private lemma _root_.Stacks.isOfFinOrder_of_isAlgebraic {F K : Type*} [Field F] [Finite F] [Field K] [Algebra F K]
     {x : K} (hx : IsAlgebraic F x) (hx0 : x ≠ 0) : IsOfFinOrder x := by
   have : FiniteDimensional F (IntermediateField.adjoin F ({x} : Set K)) :=
     IntermediateField.finiteDimensional_adjoin fun y hy => by
@@ -304,25 +304,25 @@ private lemma isOfFinOrder_of_isAlgebraic {F K : Type*} [Field F] [Finite F] [Fi
   exact (isUnit_iff_ne_zero.mpr ha0).isOfFinOrder
 
 /-- A number field contains only finitely many roots of unity. -/
-private lemma finite_setOf_isOfFinOrder (L : Type*) [Field L] [NumberField L] :
+private lemma _root_.Stacks.finite_setOf_isOfFinOrder (L : Type*) [Field L] [NumberField L] :
     {w : L | IsOfFinOrder w}.Finite := by
   refine (NumberField.Embeddings.finite_of_norm_le L ℂ 1).subset fun w hw => ?_
   obtain ⟨n, hn, hwn⟩ := isOfFinOrder_iff_pow_eq_one.mp hw
-  refine ⟨IsOfFinOrder.isIntegral hw, fun φ => le_of_eq ?_⟩
+  refine ⟨Stacks.IsOfFinOrder.isIntegral hw, fun φ => le_of_eq ?_⟩
   refine (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').mp ?_
   rw [← norm_pow, ← map_pow, hwn, map_one, norm_one]
 
 /-- Only finitely many roots of unity of a field lie in a given number field inside it. -/
-private lemma finite_setOf_isOfFinOrder_mem {A : Type*} [Field A] [Algebra ℚ A]
+private lemma _root_.Stacks.finite_setOf_isOfFinOrder_mem {A : Type*} [Field A] [Algebra ℚ A]
     (L : IntermediateField ℚ A) [NumberField L] : {w : A | w ∈ L ∧ IsOfFinOrder w}.Finite := by
-  refine ((finite_setOf_isOfFinOrder L).image (fun z : L => (z : A))).subset ?_
+  refine ((Stacks.finite_setOf_isOfFinOrder L).image (fun z : L => (z : A))).subset ?_
   rintro w ⟨hwL, hw⟩
   refine ⟨⟨w, hwL⟩, ?_, rfl⟩
   exact (Function.Injective.isOfFinOrder_iff (f := (L.val : L →* A)) L.val.injective).mp hw
 
 /-- The Möbius transformation `y ↦ (c * u + y) / (u + y)` is injective away from its pole, provided
 `u ≠ 0` and `c ≠ 1`: it differs from `1` by `(c - 1) * u / (u + y)`. -/
-private lemma eq_of_div_add_eq_div_add {A : Type*} [Field A] {c u a b : A} (hu : u ≠ 0) (hc : c ≠ 1)
+private lemma _root_.Stacks.eq_of_div_add_eq_div_add {A : Type*} [Field A] {c u a b : A} (hu : u ≠ 0) (hc : c ≠ 1)
     (ha : u + a ≠ 0) (hb : u + b ≠ 0)
     (hab : (c * u + a) / (u + a) = (c * u + b) / (u + b)) : a = b := by
   rw [div_eq_div_iff ha hb] at hab
@@ -341,31 +341,31 @@ variable {k k' Ω : Type*} [Field k] [Field k'] [Field Ω] [Algebra k k'] [Algeb
   [Algebra k' Ω] [IsScalarTower k k' Ω]
 
 /-- The power condition makes the extension algebraic. -/
-private lemma isAlgebraic_of_forall_exists_pow_mem
+private lemma _root_.Stacks.isAlgebraic_of_forall_exists_pow_mem
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range) : Algebra.IsAlgebraic k k' := by
   refine ⟨fun z => ?_⟩
   obtain ⟨n, hn, a, ha⟩ := h z
   exact ⟨X ^ n - C a, (monic_X_pow_sub_C a hn.ne').ne_zero, by simp [← ha]⟩
 
 /-- An element outside the base field is not the negative of a base-field element. -/
-private lemma add_algebraMap_ne_zero {x : k'} (hx : x ∉ (algebraMap k k').range) (y : k) :
+private lemma _root_.Stacks.add_algebraMap_ne_zero {x : k'} (hx : x ∉ (algebraMap k k').range) (y : k) :
     x + algebraMap k k' y ≠ 0 :=
   fun hc => hx ⟨-y, by rw [map_neg]; linear_combination -hc⟩
 
 /-- The same, seen in an extension of `k'`. -/
-private lemma algebraMap_add_algebraMap_ne_zero {x : k'} (hx : x ∉ (algebraMap k k').range)
+private lemma _root_.Stacks.algebraMap_add_algebraMap_ne_zero {x : k'} (hx : x ∉ (algebraMap k k').range)
     (y : k) : algebraMap k' Ω x + algebraMap k Ω y ≠ 0 := by
   rw [IsScalarTower.algebraMap_apply k k' Ω, ← map_add, ne_eq, map_eq_zero]
-  exact add_algebraMap_ne_zero hx y
+  exact Stacks.add_algebraMap_ne_zero hx y
 
 /-- An element outside the base field has nonzero image in any extension of `k'`. -/
-private lemma algebraMap_ne_zero_of_notMem {x : k'} (hx : x ∉ (algebraMap k k').range) :
+private lemma _root_.Stacks.algebraMap_ne_zero_of_notMem {x : k'} (hx : x ∉ (algebraMap k k').range) :
     algebraMap k' Ω x ≠ 0 := by
-  simpa using algebraMap_add_algebraMap_ne_zero (Ω := Ω) hx 0
+  simpa using Stacks.algebraMap_add_algebraMap_ne_zero (Ω := Ω) hx 0
 
 /-- If `z ^ n` lies in the base field, every root of the minimal polynomial of `z` is an `n`-th
 root of unity times `z`. -/
-private lemma isOfFinOrder_div {z : k'} (hz : z ≠ 0) {n : ℕ} (hn : 0 < n) {a : k}
+private lemma _root_.Stacks.isOfFinOrder_div {z : k'} (hz : z ≠ 0) {n : ℕ} (hn : 0 < n) {a : k}
     (hza : z ^ n = algebraMap k k' a) {s : Ω} (hs : aeval s (minpoly k z) = 0) :
     IsOfFinOrder (s / algebraMap k' Ω z) := by
   have hz' : algebraMap k' Ω z ≠ 0 := by simpa using hz
@@ -381,7 +381,7 @@ private lemma isOfFinOrder_div {z : k'} (hz : z ≠ 0) {n : ℕ} (hn : 0 < n) {a
 
 omit [Algebra k' Ω] [IsScalarTower k k' Ω] in
 /-- Translating a root of the minimal polynomial of `x` by an element of the base field. -/
-private lemma aeval_add_algebraMap_minpoly_add {x : k'} {r : Ω}
+private lemma _root_.Stacks.aeval_add_algebraMap_minpoly_add {x : k'} {r : Ω}
     (hr : aeval r (minpoly k x) = 0) (y : k) :
     aeval (r + algebraMap k Ω y) (minpoly k (x + algebraMap k k' y)) = 0 := by
   rw [minpoly.add_algebraMap, aeval_comp]
@@ -389,31 +389,31 @@ private lemma aeval_add_algebraMap_minpoly_add {x : k'} {r : Ω}
 
 /-- For every `y` in the base field, the ratio of the conjugate `r + y` of `x + y` by `x + y`
 itself is a root of unity. -/
-private lemma isOfFinOrder_div_add (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
+private lemma _root_.Stacks.isOfFinOrder_div_add (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
     {x : k'} (hx : x ∉ (algebraMap k k').range) {r : Ω} (hr : aeval r (minpoly k x) = 0) (y : k) :
     IsOfFinOrder ((r + algebraMap k Ω y) / (algebraMap k' Ω x + algebraMap k Ω y)) := by
   obtain ⟨n, hn, a, ha⟩ := h (x + algebraMap k k' y)
-  have h2 := isOfFinOrder_div (Ω := Ω) (add_algebraMap_ne_zero hx y) hn ha.symm
-    (aeval_add_algebraMap_minpoly_add hr y)
+  have h2 := Stacks.isOfFinOrder_div (Ω := Ω) (Stacks.add_algebraMap_ne_zero hx y) hn ha.symm
+    (Stacks.aeval_add_algebraMap_minpoly_add hr y)
   rwa [map_add, ← IsScalarTower.algebraMap_apply] at h2
 
 /-- The source's computation: an element `x` outside the base field with a conjugate `r ≠ x` is a
 ratio of two roots of unity. Comparing the conjugates of `x` and of `x + 1` gives roots of unity
 `ζ ≠ 1` and `ζ'` with `r = ζ · x` and `x · (ζ - ζ') = ζ' - 1`; the latter forces `ζ ≠ ζ'` and so
 expresses `x` as `(ζ' - 1) / (ζ - ζ')`. -/
-private lemma exists_isOfFinOrder_algebraMap_eq_div
+private lemma _root_.Stacks.exists_isOfFinOrder_algebraMap_eq_div
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
     {x : k'} (hx : x ∉ (algebraMap k k').range) {r : Ω} (hr : aeval r (minpoly k x) = 0)
     (hne : r ≠ algebraMap k' Ω x) :
     ∃ ζ ζ' : Ω, IsOfFinOrder ζ ∧ IsOfFinOrder ζ' ∧ ζ ≠ 1 ∧ ζ ≠ ζ' ∧
       r = ζ * algebraMap k' Ω x ∧ algebraMap k' Ω x = (ζ' - 1) / (ζ - ζ') := by
   have hζ : IsOfFinOrder (r / algebraMap k' Ω x) := by
-    simpa using isOfFinOrder_div_add h hx hr 0
+    simpa using Stacks.isOfFinOrder_div_add h hx hr 0
   have hζ' : IsOfFinOrder ((r + 1) / (algebraMap k' Ω x + 1)) := by
-    simpa using isOfFinOrder_div_add h hx hr 1
-  have hu : algebraMap k' Ω x ≠ 0 := algebraMap_ne_zero_of_notMem hx
+    simpa using Stacks.isOfFinOrder_div_add h hx hr 1
+  have hu : algebraMap k' Ω x ≠ 0 := Stacks.algebraMap_ne_zero_of_notMem hx
   have hv : algebraMap k' Ω x + 1 ≠ 0 := by
-    simpa using algebraMap_add_algebraMap_ne_zero (Ω := Ω) hx 1
+    simpa using Stacks.algebraMap_add_algebraMap_ne_zero (Ω := Ω) hx 1
   set u := algebraMap k' Ω x
   have hkey : u * (r / u - (r + 1) / (u + 1)) = (r + 1) / (u + 1) - 1 := by
     field_simp
@@ -428,7 +428,7 @@ private lemma exists_isOfFinOrder_algebraMap_eq_div
 variable [IsAlgClosed Ω]
 
 /-- A separable element outside the base field has a conjugate other than itself. -/
-private lemma exists_ne_aeval_minpoly_eq_zero {x : k'} (hsep : IsSeparable k x)
+private lemma _root_.Stacks.exists_ne_aeval_minpoly_eq_zero {x : k'} (hsep : IsSeparable k x)
     (hx : x ∉ (algebraMap k k').range) :
     ∃ r : Ω, aeval r (minpoly k x) = 0 ∧ r ≠ algebraMap k' Ω x := by
   classical
@@ -465,35 +465,35 @@ variable {k k' : Type*} [Field k] [Field k'] [Algebra k k']
 /-- In positive characteristic, a separable element `w` outside the base field is algebraic over
 the prime field: `w` is a ratio of two roots of unity, hence algebraic over the prime field of `Ω`,
 which is finite, and therefore `w` is itself a root of unity. -/
-private lemma isAlgebraic_bot_of_isSeparable_notMem (Ω : Type*) [Field Ω] [Algebra k Ω]
+private lemma _root_.Stacks.isAlgebraic_bot_of_isSeparable_notMem (Ω : Type*) [Field Ω] [Algebra k Ω]
     [Algebra k' Ω] [IsScalarTower k k' Ω] [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [CharP k' p]
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
     {w : k'} (hsep : IsSeparable k w) (hw : w ∉ (algebraMap k k').range) :
     IsAlgebraic ↥(⊥ : Subfield k') w := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k' Ω).injective p
   have : Finite ↥(⊥ : Subfield Ω) := let := Subfield.fintypeBot Ω p; inferInstance
-  obtain ⟨r, hr, hrne⟩ := exists_ne_aeval_minpoly_eq_zero (Ω := Ω) hsep hw
-  obtain ⟨ζ, ζ', hζ, hζ', -, -, -, hweq⟩ := exists_isOfFinOrder_algebraMap_eq_div h hw hr hrne
-  have hw0 : algebraMap k' Ω w ≠ 0 := algebraMap_ne_zero_of_notMem hw
+  obtain ⟨r, hr, hrne⟩ := Stacks.exists_ne_aeval_minpoly_eq_zero (Ω := Ω) hsep hw
+  obtain ⟨ζ, ζ', hζ, hζ', -, -, -, hweq⟩ := Stacks.exists_isOfFinOrder_algebraMap_eq_div h hw hr hrne
+  have hw0 : algebraMap k' Ω w ≠ 0 := Stacks.algebraMap_ne_zero_of_notMem hw
   have halg : IsAlgebraic ↥(⊥ : Subfield Ω) (algebraMap k' Ω w) := by
     rw [hweq, div_eq_mul_inv]
-    exact ((IsOfFinOrder.isIntegral hζ').isAlgebraic.sub isAlgebraic_one).mul
-      (((IsOfFinOrder.isIntegral hζ).isAlgebraic.sub
-        (IsOfFinOrder.isIntegral hζ').isAlgebraic).inv)
+    exact ((Stacks.IsOfFinOrder.isIntegral hζ').isAlgebraic.sub isAlgebraic_one).mul
+      (((Stacks.IsOfFinOrder.isIntegral hζ).isAlgebraic.sub
+        (Stacks.IsOfFinOrder.isIntegral hζ').isAlgebraic).inv)
   have hfin : IsOfFinOrder w :=
     (Function.Injective.isOfFinOrder_iff (f := (algebraMap k' Ω).toMonoidHom)
-      (algebraMap k' Ω).injective).mp (isOfFinOrder_of_isAlgebraic halg hw0)
-  exact (IsOfFinOrder.isIntegral hfin).isAlgebraic
+      (algebraMap k' Ω).injective).mp (Stacks.isOfFinOrder_of_isAlgebraic halg hw0)
+  exact (Stacks.IsOfFinOrder.isIntegral hfin).isAlgebraic
 
 /-- Given one separable element `x` outside the base field, every separable element of `k'` is
 algebraic over the prime field: an element that does lie in `k` is moved out of `k` by adding `x`,
 and the two conclusions are subtracted. -/
-private lemma isAlgebraic_bot_of_isSeparable (p : ℕ) [Fact p.Prime] [CharP k' p]
+private lemma _root_.Stacks.isAlgebraic_bot_of_isSeparable (p : ℕ) [Fact p.Prime] [CharP k' p]
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
     {x : k'} (hxsep : IsSeparable k x) (hxnot : x ∉ (algebraMap k k').range)
     {u : k'} (husep : IsSeparable k u) : IsAlgebraic ↥(⊥ : Subfield k') u := by
   have hxalg : IsAlgebraic ↥(⊥ : Subfield k') x :=
-    isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h hxsep hxnot
+    Stacks.isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h hxsep hxnot
   by_cases hu : u ∈ (algebraMap k k').range
   · obtain ⟨a, ha⟩ := hu
     have h1 : IsSeparable k (u + x) := by
@@ -504,17 +504,17 @@ private lemma isAlgebraic_bot_of_isSeparable (p : ℕ) [Fact p.Prime] [CharP k' 
       rintro ⟨b, hb⟩
       exact hxnot ⟨b - a, by rw [map_sub]; linear_combination hb - ha⟩
     simpa using
-      (isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h h1 h2).sub hxalg
-  · exact isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h husep hu
+      (Stacks.isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h h1 h2).sub hxalg
+  · exact Stacks.isAlgebraic_bot_of_isSeparable_notMem (AlgebraicClosure k') p h husep hu
 
 /-- In positive characteristic, one separable element outside the base field makes all of `k'`
 algebraic over the prime field: every element of `k'` has a power in the separable closure of `k`,
 and every element of that closure is separable over `k`. -/
-private lemma isAlgebraic_bot (p : ℕ) [Fact p.Prime] [CharP k' p]
+private lemma _root_.Stacks.isAlgebraic_bot (p : ℕ) [Fact p.Prime] [CharP k' p]
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range)
     {x : k'} (hxsep : IsSeparable k x) (hxnot : x ∉ (algebraMap k k').range) :
     Algebra.IsAlgebraic ↥(⊥ : Subfield k') k' := by
-  have : Algebra.IsAlgebraic k k' := isAlgebraic_of_forall_exists_pow_mem h
+  have : Algebra.IsAlgebraic k k' := Stacks.isAlgebraic_of_forall_exists_pow_mem h
   have : IsPurelyInseparable ↥(separableClosure k k') k' :=
     separableClosure.isPurelyInseparable k k'
   refine ⟨fun z => ?_⟩
@@ -523,37 +523,37 @@ private lemma isAlgebraic_bot (p : ℕ) [Fact p.Prime] [CharP k' p]
   have hq : 0 < ringExpChar ↥(separableClosure k k') ^ e :=
     pow_pos (expChar_pos ↥(separableClosure k k') _) e
   exact IsAlgebraic.of_pow hq
-    (hu ▸ isAlgebraic_bot_of_isSeparable p h hxsep hxnot (mem_separableClosure_iff.mp u.property))
+    (hu ▸ Stacks.isAlgebraic_bot_of_isSeparable p h hxsep hxnot (mem_separableClosure_iff.mp u.property))
 
 /-! ### Characteristic zero -/
 
 /-- In characteristic zero the power condition forces the extension to be trivial: a separable
 element `x` outside the base field would give infinitely many roots of unity `(r + y) / (x + y)`,
 `y ∈ ℤ`, all lying in the number field generated by `ζ` and `ζ'`. -/
-private lemma surjective_of_charZero [CharZero k'] (Ω : Type*) [Field Ω] [Algebra k Ω]
+private lemma _root_.Stacks.surjective_of_charZero [CharZero k'] (Ω : Type*) [Field Ω] [Algebra k Ω]
     [Algebra k' Ω] [IsScalarTower k k' Ω] [IsAlgClosed Ω]
     (h : ∀ z : k', ∃ n > 0, z ^ n ∈ (algebraMap k k').range) :
     Function.Surjective (algebraMap k k') := by
   have : CharZero k := (algebraMap k k').charZero
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap k' Ω).injective
-  have : Algebra.IsAlgebraic k k' := isAlgebraic_of_forall_exists_pow_mem h
+  have : Algebra.IsAlgebraic k k' := Stacks.isAlgebraic_of_forall_exists_pow_mem h
   intro x
   by_contra hcon
   have hx : x ∉ (algebraMap k k').range := fun ⟨a, ha⟩ => hcon ⟨a, ha⟩
   have hsep : IsSeparable k x :=
     PerfectField.separable_of_irreducible
       (minpoly.irreducible (Algebra.IsAlgebraic.isAlgebraic (R := k) x).isIntegral)
-  obtain ⟨r, hr, hrne⟩ := exists_ne_aeval_minpoly_eq_zero (Ω := Ω) hsep hx
+  obtain ⟨r, hr, hrne⟩ := Stacks.exists_ne_aeval_minpoly_eq_zero (Ω := Ω) hsep hx
   obtain ⟨ζ, ζ', hζ, hζ', hζ1, -, hreq, hxeq⟩ :=
-    exists_isOfFinOrder_algebraMap_eq_div h hx hr hrne
-  have hu : algebraMap k' Ω x ≠ 0 := algebraMap_ne_zero_of_notMem hx
+    Stacks.exists_isOfFinOrder_algebraMap_eq_div h hx hr hrne
+  have hu : algebraMap k' Ω x ≠ 0 := Stacks.algebraMap_ne_zero_of_notMem hx
   set L := IntermediateField.adjoin ℚ ({ζ, ζ'} : Set Ω)
   have : FiniteDimensional ℚ L :=
     IntermediateField.finiteDimensional_adjoin fun w hw => by
       rcases hw with hw | hw
-      · exact hw ▸ IsOfFinOrder.isIntegral hζ
+      · exact hw ▸ Stacks.IsOfFinOrder.isIntegral hζ
       · simp only [Set.mem_singleton_iff] at hw
-        exact hw ▸ IsOfFinOrder.isIntegral hζ'
+        exact hw ▸ Stacks.IsOfFinOrder.isIntegral hζ'
   have : NumberField L := ⟨⟩
   have hζL : ζ ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
   have hζ'L : ζ' ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
@@ -566,22 +566,22 @@ private lemma surjective_of_charZero [CharZero k'] (Ω : Type*) [Field Ω] [Alge
   have hcast : ∀ y : ℤ, algebraMap k Ω ((y : ℤ) : k) = ((y : ℤ) : Ω) :=
     fun y => map_intCast (algebraMap k Ω) y
   have hden : ∀ y : ℤ, algebraMap k' Ω x + ((y : ℤ) : Ω) ≠ 0 := fun y => by
-    rw [← hcast y]; exact algebraMap_add_algebraMap_ne_zero hx _
+    rw [← hcast y]; exact Stacks.algebraMap_add_algebraMap_ne_zero hx _
   set f : ℤ → Ω := fun y => (r + (y : Ω)) / (algebraMap k' Ω x + (y : Ω)) with hf
   have hfinj : Function.Injective f := by
     intro y y' hyy'
     simp only [hf, hreq] at hyy'
-    exact Int.cast_injective (eq_of_div_add_eq_div_add hu hζ1 (hden y) (hden y') hyy')
-  refine Set.infinite_range_of_injective hfinj ((finite_setOf_isOfFinOrder_mem L).subset ?_)
+    exact Int.cast_injective (Stacks.eq_of_div_add_eq_div_add hu hζ1 (hden y) (hden y') hyy')
+  refine Set.infinite_range_of_injective hfinj ((Stacks.finite_setOf_isOfFinOrder_mem L).subset ?_)
   rintro w ⟨y, rfl⟩
   refine ⟨div_mem (add_mem hrL (hintL y)) (add_mem hxL (hintL y)), ?_⟩
-  have h2 := isOfFinOrder_div_add h hx hr ((y : ℤ) : k)
+  have h2 := Stacks.isOfFinOrder_div_add h hx hr ((y : ℤ) : k)
   rwa [hcast y] at h2
 
 /-! ### The equivalence -/
 
 /-- A surjective base-field inclusion is purely inseparable. -/
-private lemma isPurelyInseparable_of_surjective_algebraMap
+private lemma _root_.Stacks.isPurelyInseparable_of_surjective_algebraMap
     (hs : Function.Surjective (algebraMap k k')) : IsPurelyInseparable k k' := by
   rw [isPurelyInseparable_iff]
   intro x
@@ -590,7 +590,7 @@ private lemma isPurelyInseparable_of_surjective_algebraMap
 
 /-- An algebraic extension which is not purely inseparable has a separable element outside the base
 field. -/
-private lemma exists_isSeparable_notMem_range [Algebra.IsAlgebraic k k']
+private lemma _root_.Stacks.exists_isSeparable_notMem_range [Algebra.IsAlgebraic k k']
     (hPI : ¬ IsPurelyInseparable k k') :
     ∃ x : k', IsSeparable k x ∧ x ∉ (algebraMap k k').range := by
   by_contra hc
@@ -601,7 +601,7 @@ private lemma exists_isSeparable_notMem_range [Algebra.IsAlgebraic k k']
 end Conclusion
 
 /-- A field of nonzero characteristic has a prime characteristic. -/
-private lemma fact_prime_ringChar {K : Type*} [Field K] (h : ringChar K ≠ 0) :
+private lemma _root_.Stacks.fact_prime_ringChar {K : Type*} [Field K] (h : ringChar K ≠ 0) :
     Fact (ringChar K).Prime :=
   have : NeZero (ringChar K) := ⟨h⟩
   CharP.char_is_prime_of_pos K (ringChar K)
@@ -610,7 +610,7 @@ private lemma fact_prime_ringChar {K : Type*} [Field K] (h : ringChar K ≠ 0) :
 if and only if either `k'/k` is purely inseparable — which in characteristic zero means `k' = k` —
 or `k'` has positive characteristic and is algebraic over its prime field `𝐅_p`. -/
 @[stacks 0BR7]
-public theorem forall_exists_pow_mem_iff_isPurelyInseparable_or_isAlgebraic_bot
+public theorem _root_.Stacks.forall_exists_pow_mem_iff_isPurelyInseparable_or_isAlgebraic_bot
     {k k' : Type*} [Field k] [Field k'] [Algebra k k'] :
     (∀ x : k', ∃ n > 0, x ^ n ∈ (algebraMap k k').range) ↔
       IsPurelyInseparable k k' ∨
@@ -620,24 +620,24 @@ public theorem forall_exists_pow_mem_iff_isPurelyInseparable_or_isAlgebraic_bot
     · exact Or.inl hPI
     have hchar : ringChar k' ≠ 0 := fun h0 => by
       have : CharZero k' := (CharP.charP_zero_iff_charZero k').mp (h0 ▸ ringChar.charP k')
-      exact hPI (isPurelyInseparable_of_surjective_algebraMap
-        (surjective_of_charZero (AlgebraicClosure k') h))
+      exact hPI (Stacks.isPurelyInseparable_of_surjective_algebraMap
+        (Stacks.surjective_of_charZero (AlgebraicClosure k') h))
     have : CharP k' (ringChar k') := ringChar.charP k'
-    have := fact_prime_ringChar hchar
-    have : Algebra.IsAlgebraic k k' := isAlgebraic_of_forall_exists_pow_mem h
-    obtain ⟨x, hxsep, hxnot⟩ := exists_isSeparable_notMem_range hPI
-    exact Or.inr ⟨hchar, isAlgebraic_bot (ringChar k') h hxsep hxnot⟩
+    have := Stacks.fact_prime_ringChar hchar
+    have : Algebra.IsAlgebraic k k' := Stacks.isAlgebraic_of_forall_exists_pow_mem h
+    obtain ⟨x, hxsep, hxnot⟩ := Stacks.exists_isSeparable_notMem_range hPI
+    exact Or.inr ⟨hchar, Stacks.isAlgebraic_bot (ringChar k') h hxsep hxnot⟩
   · rintro (hPI | ⟨hchar, halg⟩) x
     · obtain ⟨n, hn⟩ := IsPurelyInseparable.pow_mem k (ringExpChar k) x
       exact ⟨_, pow_pos (expChar_pos k (ringExpChar k)) n, hn⟩
     · rcases eq_or_ne x 0 with rfl | hx0
       · exact ⟨1, one_pos, 0, by simp⟩
       have : CharP k' (ringChar k') := ringChar.charP k'
-      have := fact_prime_ringChar hchar
+      have := Stacks.fact_prime_ringChar hchar
       have : Finite ↥(⊥ : Subfield k') :=
         let := Subfield.fintypeBot k' (ringChar k'); inferInstance
       obtain ⟨N, hN, hNe⟩ :=
-        isOfFinOrder_iff_pow_eq_one.mp (isOfFinOrder_of_isAlgebraic (halg.isAlgebraic x) hx0)
+        isOfFinOrder_iff_pow_eq_one.mp (Stacks.isOfFinOrder_of_isAlgebraic (halg.isAlgebraic x) hx0)
       exact ⟨N, hN, 1, by rw [map_one, hNe]⟩
 
 end

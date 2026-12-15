@@ -46,75 +46,77 @@ isomorphism `u₁ ≅ u₂` in `U`.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
 /-- The first components of the two directions of an isomorphism of a categorical pullback are
 mutually inverse. -/
-@[simp] theorem Iso.inv_fst_comp_hom_fst {A B C : Type*} [Category A] [Category B] [Category C]
+@[simp] theorem Iso.inv_fst_comp_hom_fst {A B C : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] [CategoryTheory.Category C]
     {F : A ⥤ B} {G : C ⥤ B} {x y : F ⊡ G} (i : x ≅ y) : i.inv.fst ≫ i.hom.fst = 𝟙 y.fst := by
-  rw [← CategoricalPullback.comp_fst, i.inv_hom_id, CategoricalPullback.id_fst]
+  rw [← CategoryTheory.Limits.CategoricalPullback.comp_fst, i.inv_hom_id, CategoryTheory.Limits.CategoricalPullback.id_fst]
 
 /-- The mirror of `Iso.inv_fst_comp_hom_fst`. -/
-@[simp] theorem Iso.hom_fst_comp_inv_fst {A B C : Type*} [Category A] [Category B] [Category C]
+@[simp] theorem Iso.hom_fst_comp_inv_fst {A B C : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] [CategoryTheory.Category C]
     {F : A ⥤ B} {G : C ⥤ B} {x y : F ⊡ G} (i : x ≅ y) : i.hom.fst ≫ i.inv.fst = 𝟙 x.fst := by
-  rw [← CategoricalPullback.comp_fst, i.hom_inv_id, CategoricalPullback.id_fst]
+  rw [← CategoryTheory.Limits.CategoricalPullback.comp_fst, i.hom_inv_id, CategoryTheory.Limits.CategoricalPullback.id_fst]
 
-variable {X V Y : Type*} [Category X] [Category V] [Category Y]
+variable {X V Y : Type*} [CategoryTheory.Category X] [CategoryTheory.Category V] [CategoryTheory.Category Y]
 variable (h : X ⥤ Y) (s : V ⥤ Y)
 
 /-- The functor `W ⥤ F ⊡ G` attached by the universal property `functorEquiv` to a
 2-commutative square over `W` with cospan `F, G`. By construction it satisfies
 `comparison F G sq ⋙ π₁ F G = sq.fst` and `comparison F G sq ⋙ π₂ F G = sq.snd`
 definitionally, and the square is 2-cartesian precisely when this functor is an equivalence. -/
-def comparison {A B C : Type*} [Category A] [Category B] [Category C]
-    (F : A ⥤ B) (G : C ⥤ B) {W : Type*} [Category W] (sq : CatCommSqOver F G W) :
+def comparison {A B C : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] [CategoryTheory.Category C]
+    (F : A ⥤ B) (G : C ⥤ B) {W : Type*} [CategoryTheory.Category W] (sq : CategoryTheory.Limits.CategoricalPullback.CatCommSqOver F G W) :
     W ⥤ F ⊡ G :=
-  (functorEquiv F G W).inverse.obj sq
+  (CategoryTheory.Limits.CategoricalPullback.functorEquiv F G W).inverse.obj sq
 
 /-- The relative diagonal `Δ_{A/B} : A ⥤ A ×_B A` of a functor `k : A ⥤ B`, sending
 `a` to `(a, a, 𝟙)`. It is the comparison functor of the square with both legs the identity
 functor and identity structural 2-cell. -/
-def relativeDiagonal {A B : Type*} [Category A] [Category B] (k : A ⥤ B) :
+def relativeDiagonal {A B : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] (k : A ⥤ B) :
     A ⥤ k ⊡ k :=
-  comparison k k (CatCommSqOver.mk (𝟭 A) (𝟭 A) (Iso.refl _))
+  comparison k k (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.mk (𝟭 A) (𝟭 A) (CategoryTheory.Iso.refl _))
 
 /-- The functor `r × r : (g ⊡ g) ⥤ (h ⊡ h)` induced by `r = π₁ h s` on both factors of
 `U ×_V U`, where `U = h ⊡ s` and `g = π₂ h s` (this is the induced functor of Stacks 02XA for
 the diagram whose vertical arrows are all `r`). On objects it sends `(u₁, u₂, ψ)` to
 `(r u₁, r u₂, χ)`, the structural isomorphism `χ` being assembled from the canonical 2-cell
 `r ⋙ h ≅ g ⋙ s` of `U` and the 2-cell of `U ×_V U`. -/
-def mapDiag : ((π₂ h s) ⊡ (π₂ h s)) ⥤ h ⊡ h :=
-  comparison h h (CatCommSqOver.mk
-    (π₁ (π₂ h s) (π₂ h s) ⋙ π₁ h s)
-    (π₂ (π₂ h s) (π₂ h s) ⋙ π₁ h s)
-    ((Functor.associator _ _ _) ≪≫
-      Functor.isoWhiskerLeft _ (catCommSq h s).iso ≪≫
-      (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (catCommSq (π₂ h s) (π₂ h s)).iso s ≪≫
-      (Functor.associator _ _ _) ≪≫
-      Functor.isoWhiskerLeft _ (catCommSq h s).iso.symm ≪≫
-      (Functor.associator _ _ _).symm))
+def mapDiag : ((CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) ⥤ h ⊡ h :=
+  comparison h h (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.mk
+    (CategoryTheory.Limits.CategoricalPullback.π₁ (CategoryTheory.Limits.CategoricalPullback.π₂ h s) (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⋙ CategoryTheory.Limits.CategoricalPullback.π₁ h s)
+    (CategoryTheory.Limits.CategoricalPullback.π₂ (CategoryTheory.Limits.CategoricalPullback.π₂ h s) (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⋙ CategoryTheory.Limits.CategoricalPullback.π₁ h s)
+    ((CategoryTheory.Functor.associator _ _ _) ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft _ (CategoryTheory.Limits.CategoricalPullback.catCommSq h s).iso ≪≫
+      (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (CategoryTheory.Limits.CategoricalPullback.catCommSq (CategoryTheory.Limits.CategoricalPullback.π₂ h s) (CategoryTheory.Limits.CategoricalPullback.π₂ h s)).iso s ≪≫
+      (CategoryTheory.Functor.associator _ _ _) ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft _ (CategoryTheory.Limits.CategoricalPullback.catCommSq h s).iso.symm ≪≫
+      (CategoryTheory.Functor.associator _ _ _).symm))
 
 /-- **Stacks 04YR.** The structural 2-cell `r ⋙ Δ_{X/Y} ≅ Δ_{U/V} ⋙ (r × r)` of the base-change
 square for the diagonal. Both composites have both projections equal to `r = π₁ h s`, so the
 2-cell is the canonical one with identity projections. -/
 @[stacks 04YR]
 def baseChangeDiagonalSquareIso :
-    (π₁ h s ⋙ relativeDiagonal h) ≅ (relativeDiagonal (π₂ h s) ⋙ mapDiag h s) :=
-  mkNatIso (Iso.refl _) (Iso.refl _) (by
+    (CategoryTheory.Limits.CategoricalPullback.π₁ h s ⋙ relativeDiagonal h) ≅ (relativeDiagonal (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⋙ mapDiag h s) :=
+  CategoryTheory.Limits.CategoricalPullback.mkNatIso (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (by
     ext W
     -- Same story as in `mapDiag_iso_compat`: the identity and the structural isomorphism of `W`
     -- are spelled through `π₁`/`π₂` of a `relativeDiagonal`/`mapDiag` value on one side, so the
     -- closing cancellation is stated separately and transferred by `exact`.
     have key : 𝟙 (h.obj W.fst) ≫ W.iso.hom ≫ s.map (𝟙 W.snd) ≫ W.iso.inv
         = 𝟙 (h.obj W.fst) := by simp
-    simp only [relativeDiagonal, comparison, Functor.comp_obj, mapDiag, Iso.refl_hom,
-      Functor.whiskerRight_id', Category.id_comp, NatTrans.comp_app, Functor.associator_hom_app,
-      Functor.whiskerLeft_app, catCommSq_iso_hom_app, functorEquiv_inverse_obj_obj_iso_hom,
-      Iso.trans_hom, Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom,
-      Functor.associator_inv_app, Functor.whiskerRight_app, NatTrans.id_app, Functor.id_obj,
-      catCommSq_iso_inv_app, Category.comp_id]
+    simp only [relativeDiagonal, comparison, CategoryTheory.Functor.comp_obj, mapDiag, CategoryTheory.Iso.refl_hom,
+      CategoryTheory.Functor.whiskerRight_id', CategoryTheory.Category.id_comp, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.associator_hom_app,
+      CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Limits.CategoricalPullback.catCommSq_iso_hom_app, CategoryTheory.Limits.CategoricalPullback.functorEquiv_inverse_obj_obj_iso_hom,
+      CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.isoWhiskerLeft_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.isoWhiskerRight_hom,
+      CategoryTheory.Functor.associator_inv_app, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.NatTrans.id_app, CategoryTheory.Functor.id_obj,
+      CategoryTheory.Limits.CategoricalPullback.catCommSq_iso_inv_app, CategoryTheory.Category.comp_id]
     exact key)
 
 /-- **Stacks 04YR.** The base-change square for the diagonal, over `U = h ⊡ s`: its legs are
@@ -123,14 +125,14 @@ def baseChangeDiagonalSquareIso :
 2-cell is `baseChangeDiagonalSquareIso`. -/
 @[stacks 04YR]
 def baseChangeDiagonalSquare :
-    CatCommSqOver (relativeDiagonal h) (mapDiag h s) (h ⊡ s) :=
-  CatCommSqOver.mk (π₁ h s) (relativeDiagonal (π₂ h s)) (baseChangeDiagonalSquareIso h s)
+    CategoryTheory.Limits.CategoricalPullback.CatCommSqOver (relativeDiagonal h) (mapDiag h s) (h ⊡ s) :=
+  CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.mk (CategoryTheory.Limits.CategoricalPullback.π₁ h s) (relativeDiagonal (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) (baseChangeDiagonalSquareIso h s)
 
 /-- The quasi-inverse to the comparison functor of the base-change square: it sends an object
 `(x, (u₁, u₂, ψ), f)` of `Δ_{X/Y} ⊡ (r × r)` to `u₁`, and is the composite `π₂ ⋙ π₁`. -/
 abbrev baseChangeDiagonalInverse :
     (relativeDiagonal h) ⊡ (mapDiag h s) ⥤ h ⊡ s :=
-  π₂ (relativeDiagonal h) (mapDiag h s) ⋙ π₁ (π₂ h s) (π₂ h s)
+  CategoryTheory.Limits.CategoricalPullback.π₂ (relativeDiagonal h) (mapDiag h s) ⋙ CategoryTheory.Limits.CategoricalPullback.π₁ (CategoryTheory.Limits.CategoricalPullback.π₂ h s) (CategoryTheory.Limits.CategoricalPullback.π₂ h s)
 
 /-- The comparison functor of the base-change square for the diagonal, `U ⥤ Δ_{X/Y} ⊡ (r × r)`;
 the content of Stacks 04YR is that it is an equivalence. -/
@@ -147,11 +149,11 @@ theorem baseChangeDiagonalComparison_comp_inverse :
 
 /-- The relative diagonal sends `x` to `(x, x, 𝟙)`. -/
 theorem relativeDiagonal_obj (x : X) :
-    (relativeDiagonal h).obj x = CategoricalPullback.mk x x (Iso.refl _) := rfl
+    (relativeDiagonal h).obj x = CategoryTheory.Limits.CategoricalPullback.mk x x (CategoryTheory.Iso.refl _) := rfl
 
 section RelativeDiagonalComponents
 
-variable {A B : Type*} [Category A] [Category B] (k : A ⥤ B)
+variable {A B : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] (k : A ⥤ B)
 
 /-- The first component of `relativeDiagonal k` at `a` is `a`. -/
 @[simp] theorem relativeDiagonal_obj_fst (a : A) : ((relativeDiagonal k).obj a).fst = a := rfl
@@ -161,7 +163,7 @@ variable {A B : Type*} [Category A] [Category B] (k : A ⥤ B)
 
 /-- The structural isomorphism of `relativeDiagonal k` at `a` is the identity. -/
 @[simp] theorem relativeDiagonal_obj_iso (a : A) :
-    ((relativeDiagonal k).obj a).iso = Iso.refl (k.obj a) := rfl
+    ((relativeDiagonal k).obj a).iso = CategoryTheory.Iso.refl (k.obj a) := rfl
 
 /-- The first component of `(relativeDiagonal k).map f` is `f`. -/
 @[simp] theorem relativeDiagonal_map_fst {a b : A} (f : a ⟶ b) :
@@ -174,29 +176,29 @@ variable {A B : Type*} [Category A] [Category B] (k : A ⥤ B)
 end RelativeDiagonalComponents
 
 /-- The first component of `mapDiag h s` is `r` applied to the first factor. -/
-theorem mapDiag_obj_fst (w : (π₂ h s) ⊡ (π₂ h s)) :
-    ((mapDiag h s).obj w).fst = (π₁ h s).obj w.fst := rfl
+theorem mapDiag_obj_fst (w : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) :
+    ((mapDiag h s).obj w).fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).obj w.fst := rfl
 
 /-- The second component of `mapDiag h s` is `r` applied to the second factor. -/
-theorem mapDiag_obj_snd (w : (π₂ h s) ⊡ (π₂ h s)) :
-    ((mapDiag h s).obj w).snd = (π₁ h s).obj w.snd := rfl
+theorem mapDiag_obj_snd (w : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) :
+    ((mapDiag h s).obj w).snd = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).obj w.snd := rfl
 
 /-- The first component of `mapDiag h s` at `w` is the `X`-component of the first factor. -/
-theorem mapDiag_obj_fst_fst (w : (π₂ h s) ⊡ (π₂ h s)) :
+theorem mapDiag_obj_fst_fst (w : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) :
     ((mapDiag h s).obj w).fst = w.fst.fst := rfl
 
 /-- The first component of `(mapDiag h s).map f` is `r` applied to the first component of `f`. -/
-theorem mapDiag_map_fst {w w' : (π₂ h s) ⊡ (π₂ h s)} (f : w ⟶ w') :
-    ((mapDiag h s).map f).fst = (π₁ h s).map f.fst := rfl
+theorem mapDiag_map_fst {w w' : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)} (f : w ⟶ w') :
+    ((mapDiag h s).map f).fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.fst := rfl
 
 /-- The second component of `(mapDiag h s).map f` is `r` applied to the second component
 of `f`. -/
-theorem mapDiag_map_snd {w w' : (π₂ h s) ⊡ (π₂ h s)} (f : w ⟶ w') :
-    ((mapDiag h s).map f).snd = (π₁ h s).map f.snd := rfl
+theorem mapDiag_map_snd {w w' : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)} (f : w ⟶ w') :
+    ((mapDiag h s).map f).snd = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd := rfl
 
 /-- The structural isomorphism `χ` of `mapDiag h s` at `w = (u₁, u₂, ψ)` satisfies
 `χ ≫ u₂.iso = u₁.iso ≫ s(ψ)`; equivalently `χ = u₁.iso ∘ s(ψ) ∘ u₂.iso⁻¹`. -/
-theorem mapDiag_iso_compat (w : (π₂ h s) ⊡ (π₂ h s)) :
+theorem mapDiag_iso_compat (w : (CategoryTheory.Limits.CategoricalPullback.π₂ h s) ⊡ (CategoryTheory.Limits.CategoricalPullback.π₂ h s)) :
     ((mapDiag h s).obj w).iso.hom ≫ w.snd.iso.hom = w.fst.iso.hom ≫ s.map w.iso.hom := by
   -- The two structural isomorphisms are reached through `π₁`/`π₂` of `w` on one side and
   -- directly on the other; the spellings agree only past a plain `def`, so the final
@@ -204,21 +206,21 @@ theorem mapDiag_iso_compat (w : (π₂ h s) ⊡ (π₂ h s)) :
   have key : w.fst.iso.hom ≫ s.map w.iso.hom ≫ w.snd.iso.inv ≫ w.snd.iso.hom
       = w.fst.iso.hom ≫ s.map w.iso.hom := by simp
   simp only [mapDiag, comparison]
-  simp only [functorEquiv, Functor.id_obj, Functor.comp_obj,
-    CatCommSqOver.toFunctorToCategoricalPullback_obj_obj_iso_hom, Iso.trans_hom,
-    Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom, NatTrans.comp_app,
-    Functor.associator_hom_app, Functor.whiskerLeft_app, catCommSq_iso_hom_app,
-    Functor.associator_inv_app, Functor.whiskerRight_app, catCommSq_iso_inv_app,
-    Category.comp_id, Category.id_comp, Category.assoc]
+  simp only [CategoryTheory.Limits.CategoricalPullback.functorEquiv, CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj,
+    CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback_obj_obj_iso_hom, CategoryTheory.Iso.trans_hom,
+    CategoryTheory.Functor.isoWhiskerLeft_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.isoWhiskerRight_hom, CategoryTheory.NatTrans.comp_app,
+    CategoryTheory.Functor.associator_hom_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Limits.CategoricalPullback.catCommSq_iso_hom_app,
+    CategoryTheory.Functor.associator_inv_app, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Limits.CategoricalPullback.catCommSq_iso_inv_app,
+    CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc]
   exact key
 
 variable {h s}
 
 /-- The action of the relative diagonal on a morphism: `f ↦ (f, f)`. -/
 @[simp] theorem relativeDiagonal_map {x y : X} (f : x ⟶ y) :
-    (relativeDiagonal h).map f = CategoricalPullback.Hom.mk f f
+    (relativeDiagonal h).map f = CategoryTheory.Limits.CategoricalPullback.Hom.mk f f
       (by simp) := by
-  apply CategoricalPullback.hom_ext <;> rfl
+  apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> rfl
 
 /-- For `e = (x, (u₁, u₂, ψ), f)` in `Δ_{X/Y} ⊡ (r × r)`, the isomorphism `u₁ ≅ u₂` in
 `U = h ⊡ s` whose `V`-component is `ψ` and whose `X`-component is `f.snd ∘ f.fst⁻¹`, the two
@@ -226,24 +228,24 @@ projections of `f` being isomorphisms `x ≅ r u₁` and `x ≅ r u₂`. The com
 is the naturality of `f` combined with `mapDiag_iso_compat`, after cancelling `h(f.fst)`. -/
 def baseChangeDiagonalTheta (e : (relativeDiagonal h) ⊡ (mapDiag h s)) :
     e.snd.fst ≅ e.snd.snd :=
-  CategoricalPullback.mkIso
-    (((π₁ h h).mapIso e.iso).symm ≪≫ (π₂ h h).mapIso e.iso)
+  CategoryTheory.Limits.CategoricalPullback.mkIso
+    (((CategoryTheory.Limits.CategoricalPullback.π₁ h h).mapIso e.iso).symm ≪≫ (CategoryTheory.Limits.CategoricalPullback.π₂ h h).mapIso e.iso)
     e.snd.iso
     (by
       have hw := e.iso.hom.w
       have hcompat := mapDiag_iso_compat h s e.snd
-      simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv,
-        Functor.mapIso_hom, π₁_map, π₂_map] at *
+      simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.mapIso_inv,
+        CategoryTheory.Functor.mapIso_hom, CategoryTheory.Limits.CategoricalPullback.π₁_map, CategoryTheory.Limits.CategoricalPullback.π₂_map] at *
       have hid : ((relativeDiagonal h).obj e.fst).iso.hom = 𝟙 _ := rfl
-      rw [hid, Category.id_comp] at hw
+      rw [hid, CategoryTheory.Category.id_comp] at hw
       have hinv : e.iso.inv.fst ≫ e.iso.hom.fst = 𝟙 _ := by
-        have := CategoricalPullback.comp_fst e.iso.inv e.iso.hom
+        have := CategoryTheory.Limits.CategoricalPullback.comp_fst e.iso.inv e.iso.hom
         rw [e.iso.inv_hom_id] at this
-        simp only [CategoricalPullback.id_fst] at this
+        simp only [CategoryTheory.Limits.CategoricalPullback.id_fst] at this
         exact this.symm
-      rw [← hcompat, Functor.map_comp, ← hw, ← Functor.map_comp_assoc, hinv]
+      rw [← hcompat, CategoryTheory.Functor.map_comp, ← hw, ← CategoryTheory.Functor.map_comp_assoc, hinv]
       have hmid : h.map (𝟙 ((mapDiag h s).obj e.snd).fst) = 𝟙 _ := h.map_id _
-      rw [hmid, Category.id_comp ((mapDiag h s).obj e.snd).iso.hom])
+      rw [hmid, CategoryTheory.Category.id_comp ((mapDiag h s).obj e.snd).iso.hom])
 
 /-- The `X`-component of `baseChangeDiagonalTheta e` is `f.snd ∘ f.fst⁻¹`, for `f = e.iso`. -/
 @[simp] theorem baseChangeDiagonalTheta_hom_fst (e : (relativeDiagonal h) ⊡ (mapDiag h s)) :
@@ -260,28 +262,28 @@ def baseChangeDiagonalTheta (e : (relativeDiagonal h) ⊡ (mapDiag h s)) :
 transported by the structural isomorphisms of `e` and `e'`, is the `X`-component of `f`. This is
 the `.fst`-projection of the coherence square of `f`, solved for `r (f.snd.fst)`. -/
 theorem π₁_map_snd_fst {e e' : (relativeDiagonal h) ⊡ (mapDiag h s)} (f : e ⟶ e') :
-    (π₁ h s).map f.snd.fst = e.iso.inv.fst ≫ f.fst ≫ e'.iso.hom.fst := by
-  have hw : f.fst ≫ e'.iso.hom.fst = e.iso.hom.fst ≫ (π₁ h s).map f.snd.fst :=
-    congrArg CategoricalPullback.Hom.fst f.w
-  rw [hw, ← Category.assoc, Iso.inv_fst_comp_hom_fst, Category.id_comp]
+    (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd.fst = e.iso.inv.fst ≫ f.fst ≫ e'.iso.hom.fst := by
+  have hw : f.fst ≫ e'.iso.hom.fst = e.iso.hom.fst ≫ (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd.fst :=
+    congrArg CategoryTheory.Limits.CategoricalPullback.Hom.fst f.w
+  rw [hw, ← CategoryTheory.Category.assoc, Iso.inv_fst_comp_hom_fst, CategoryTheory.Category.id_comp]
 
 variable (h s)
 
 /-- The `X`-component of the comparison functor on objects is `r`. -/
 @[simp] theorem baseChangeDiagonalComparison_obj_fst (u : h ⊡ s) :
-    ((baseChangeDiagonalComparison h s).obj u).fst = (π₁ h s).obj u := rfl
+    ((baseChangeDiagonalComparison h s).obj u).fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).obj u := rfl
 
 /-- The `U ×_V U`-component of the comparison functor on objects is `Δ_{U/V}`. -/
 @[simp] theorem baseChangeDiagonalComparison_obj_snd (u : h ⊡ s) :
-    ((baseChangeDiagonalComparison h s).obj u).snd = (relativeDiagonal (π₂ h s)).obj u := rfl
+    ((baseChangeDiagonalComparison h s).obj u).snd = (relativeDiagonal (CategoryTheory.Limits.CategoricalPullback.π₂ h s)).obj u := rfl
 
 /-- The `X`-component of the comparison functor on morphisms is `r`. -/
 @[simp] theorem baseChangeDiagonalComparison_map_fst {u u' : h ⊡ s} (g : u ⟶ u') :
-    ((baseChangeDiagonalComparison h s).map g).fst = (π₁ h s).map g := rfl
+    ((baseChangeDiagonalComparison h s).map g).fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map g := rfl
 
 /-- The `U ×_V U`-component of the comparison functor on morphisms is `Δ_{U/V}`. -/
 @[simp] theorem baseChangeDiagonalComparison_map_snd {u u' : h ⊡ s} (g : u ⟶ u') :
-    ((baseChangeDiagonalComparison h s).map g).snd = (relativeDiagonal (π₂ h s)).map g := rfl
+    ((baseChangeDiagonalComparison h s).map g).snd = (relativeDiagonal (CategoryTheory.Limits.CategoricalPullback.π₂ h s)).map g := rfl
 
 /-- The `.fst`-projection of the structural isomorphism of the comparison functor is the
 identity. -/
@@ -298,13 +300,13 @@ which is the identity on the first factor and `baseChangeDiagonalTheta e` on the
 def baseChangeDiagonalCounitIsoSnd
     (e : (relativeDiagonal h) ⊡ (mapDiag h s)) :
     ((baseChangeDiagonalInverse h s ⋙ baseChangeDiagonalComparison h s).obj e).snd ≅ e.snd :=
-  CategoricalPullback.mkIso (Iso.refl e.snd.fst) (baseChangeDiagonalTheta e) (by
+  CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl e.snd.fst) (baseChangeDiagonalTheta e) (by
     have hid : ((baseChangeDiagonalInverse h s ⋙
       baseChangeDiagonalComparison h s).obj e).snd.iso.hom = 𝟙 _ := rfl
     rw [hid]
-    simp only [π₂_map, Iso.refl_hom, CategoricalPullback.id_snd, Category.id_comp,
-      baseChangeDiagonalTheta, mkIso_hom_snd]
-    exact Category.id_comp _)
+    simp only [CategoryTheory.Limits.CategoricalPullback.π₂_map, CategoryTheory.Iso.refl_hom, CategoryTheory.Limits.CategoricalPullback.id_snd, CategoryTheory.Category.id_comp,
+      baseChangeDiagonalTheta, CategoryTheory.Limits.CategoricalPullback.mkIso_hom_snd]
+    exact CategoryTheory.Category.id_comp _)
 
 /-- The `X`-factor of `baseChangeDiagonalCounitIsoSnd` is the identity. -/
 @[simp] theorem baseChangeDiagonalCounitIsoSnd_hom_fst
@@ -323,11 +325,11 @@ def baseChangeDiagonalCounitIsoSnd
 def baseChangeDiagonalCounitIsoObj
     (e : (relativeDiagonal h) ⊡ (mapDiag h s)) :
     (baseChangeDiagonalInverse h s ⋙ baseChangeDiagonalComparison h s).obj e ≅ e :=
-  CategoricalPullback.mkIso
-    (((π₁ h h).mapIso e.iso).symm)
+  CategoryTheory.Limits.CategoricalPullback.mkIso
+    (((CategoryTheory.Limits.CategoricalPullback.π₁ h h).mapIso e.iso).symm)
     (baseChangeDiagonalCounitIsoSnd h s e)
     (by
-      apply CategoricalPullback.hom_ext
+      apply CategoryTheory.Limits.CategoricalPullback.hom_ext
       · simp [baseChangeDiagonalComparison_iso_hom_fst, mapDiag_map_fst, mapDiag_obj_fst_fst]
       · simp [baseChangeDiagonalComparison_iso_hom_snd, mapDiag_map_snd])
 
@@ -353,18 +355,18 @@ theorem baseChangeDiagonalTheta_naturality {e e' : (relativeDiagonal h) ⊡ (map
     (f : e ⟶ e') :
     f.snd.fst ≫ (baseChangeDiagonalTheta e').hom
       = (baseChangeDiagonalTheta e).hom ≫ f.snd.snd := by
-  have hwfsnd : f.fst ≫ e'.iso.hom.snd = e.iso.hom.snd ≫ (π₁ h s).map f.snd.snd :=
-    congrArg CategoricalPullback.Hom.snd f.w
-  apply CategoricalPullback.hom_ext
-  · rw [CategoricalPullback.comp_fst, CategoricalPullback.comp_fst,
+  have hwfsnd : f.fst ≫ e'.iso.hom.snd = e.iso.hom.snd ≫ (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd.snd :=
+    congrArg CategoryTheory.Limits.CategoricalPullback.Hom.snd f.w
+  apply CategoryTheory.Limits.CategoricalPullback.hom_ext
+  · rw [CategoryTheory.Limits.CategoricalPullback.comp_fst, CategoryTheory.Limits.CategoricalPullback.comp_fst,
       baseChangeDiagonalTheta_hom_fst, baseChangeDiagonalTheta_hom_fst,
-      show f.snd.fst.fst = (π₁ h s).map f.snd.fst from rfl,
-      show f.snd.snd.fst = (π₁ h s).map f.snd.snd from rfl,
-      π₁_map_snd_fst f, Category.assoc, Category.assoc, Category.assoc,
+      show f.snd.fst.fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd.fst from rfl,
+      show f.snd.snd.fst = (CategoryTheory.Limits.CategoricalPullback.π₁ h s).map f.snd.snd from rfl,
+      π₁_map_snd_fst f, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
       show e'.iso.hom.fst ≫ e'.iso.inv.fst ≫ e'.iso.hom.snd = e'.iso.hom.snd from by
-        rw [← Category.assoc, Iso.hom_fst_comp_inv_fst, Category.id_comp],
-      hwfsnd, ← Category.assoc]
-  · rw [CategoricalPullback.comp_snd, CategoricalPullback.comp_snd,
+        rw [← CategoryTheory.Category.assoc, Iso.hom_fst_comp_inv_fst, CategoryTheory.Category.id_comp],
+      hwfsnd, ← CategoryTheory.Category.assoc]
+  · rw [CategoryTheory.Limits.CategoricalPullback.comp_snd, CategoryTheory.Limits.CategoricalPullback.comp_snd,
       baseChangeDiagonalTheta_hom_snd, baseChangeDiagonalTheta_hom_snd]
     simpa using f.snd.w
 
@@ -375,19 +377,19 @@ structural isomorphisms and on the `V`-factor to `baseChangeDiagonalTheta_natura
 def baseChangeDiagonalCounitIso :
     baseChangeDiagonalInverse h s ⋙ baseChangeDiagonalComparison h s ≅
       𝟭 ((relativeDiagonal h) ⊡ (mapDiag h s)) := by
-  refine NatIso.ofComponents (fun e => baseChangeDiagonalCounitIsoObj h s e) ?_
+  refine CategoryTheory.NatIso.ofComponents (fun e => baseChangeDiagonalCounitIsoObj h s e) ?_
   intro e e' f
-  apply CategoricalPullback.hom_ext
+  apply CategoryTheory.Limits.CategoricalPullback.hom_ext
   · have := π₁_map_snd_fst f
-    simp only [π₁_map] at this
+    simp only [CategoryTheory.Limits.CategoricalPullback.π₁_map] at this
     simp [this]
-  · apply CategoricalPullback.hom_ext
-    · simp only [Functor.comp_map, π₂_map, π₁_map, comp_snd, comp_fst,
+  · apply CategoryTheory.Limits.CategoricalPullback.hom_ext
+    · simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Limits.CategoricalPullback.π₂_map, CategoryTheory.Limits.CategoricalPullback.π₁_map, CategoryTheory.Limits.CategoricalPullback.comp_snd, CategoryTheory.Limits.CategoricalPullback.comp_fst,
         baseChangeDiagonalCounitIsoObj_hom_snd, baseChangeDiagonalCounitIsoSnd_hom_fst,
-        baseChangeDiagonalComparison_map_snd, relativeDiagonal_map_fst, Functor.id_map]
+        baseChangeDiagonalComparison_map_snd, relativeDiagonal_map_fst, CategoryTheory.Functor.id_map]
       -- `f.snd.fst` is elaborated against `π₂`-spelled endpoints; restate it on `e.snd.fst`.
       change f.snd.fst ≫ 𝟙 e'.snd.fst = 𝟙 e.snd.fst ≫ f.snd.fst
-      rw [Category.comp_id, Category.id_comp]
+      rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp]
     · simpa using baseChangeDiagonalTheta_naturality h s f
 
 /-- **Stacks 04YR.** The diagonal is stable under base change: for `h : X ⥤ Y` and `s : V ⥤ Y`,
@@ -399,10 +401,11 @@ categories. The quasi-inverse is `baseChangeDiagonalInverse`, the unit is an ide
 `baseChangeDiagonalCounitIso`. -/
 @[stacks 04YR]
 theorem isEquivalence_baseChangeDiagonalComparison :
-    Functor.IsEquivalence (comparison (relativeDiagonal h) (mapDiag h s)
+    CategoryTheory.Functor.IsEquivalence (comparison (relativeDiagonal h) (mapDiag h s)
       (baseChangeDiagonalSquare h s)) :=
-  Functor.IsEquivalence.mk' (baseChangeDiagonalInverse h s)
-    (eqToIso (baseChangeDiagonalComparison_comp_inverse h s).symm)
+  CategoryTheory.Functor.IsEquivalence.mk' (baseChangeDiagonalInverse h s)
+    (CategoryTheory.eqToIso (baseChangeDiagonalComparison_comp_inverse h s).symm)
     (baseChangeDiagonalCounitIso h s)
 
 end CategoryTheory.Limits.CategoricalPullback
+end Stacks

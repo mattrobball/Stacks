@@ -34,18 +34,20 @@ schemes `q`.  This file proves the comparison
 * [Stacks Project, Tag 0CV1](https://stacks.math.columbia.edu/tag/0CV1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Let `d` be a commuting square of étale scheme charts over `f : X ⟶ Y`, with vertical morphism
@@ -54,22 +56,22 @@ of chart schemes `q`, and let `𝓕` and `𝓖` be quasi-coherent. Then
 `(𝓕 ⊗_{𝒪_X} f^*𝓖)|_U ≅ 𝓕|_U ⊗_{𝒪_U} q^*(𝓖|_V)`. -/
 theorem nonempty_restrictToChart_tensor_modulePullback_chartDiagram (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite)
-    (hFG : (F ⊗ (modulePullback B S hS f).obj G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hFG : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ (modulePullback B S hS f).obj G)))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
     Nonempty (restrictToChart B S hS X.property (F ⊗ (modulePullback B S hS f).obj G) d.U ≅
       chartDiagramTensorPullback B S hS f F G d) := by
   have hcomm : (chartToSpace B S hS X d.U ≫ f : chartSpace B S hS X d.U ⟶ Y) =
       representedSpaceMap B S hS d.g ≫ chartToSpace B S hS Y d.V :=
     ObjectProperty.hom_ext _ d.comm
-  have hPF : ((modulePullback B S hS (chartToSpace B S hS X d.U)).obj F).IsQuasicoherentOnSite :=
+  have hPF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS X d.U)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (chartToSpace B S hS X d.U) F hF
-  have hPG : ((modulePullback B S hS (chartToSpace B S hS Y d.V)).obj G).IsQuasicoherentOnSite :=
+  have hPG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS Y d.V)).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (chartToSpace B S hS Y d.V) G hG
-  have hQG : ((modulePullback B S hS (representedSpaceMap B S hS d.g)).obj
-      ((modulePullback B S hS (chartToSpace B S hS Y d.V)).obj G)).IsQuasicoherentOnSite :=
+  have hQG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS d.g)).obj
+      ((modulePullback B S hS (chartToSpace B S hS Y d.V)).obj G))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (representedSpaceMap B S hS d.g) _ hPG
   have e2 : (modulePullback B S hS (chartToSpace B S hS X d.U)).obj
@@ -89,7 +91,7 @@ theorem nonempty_restrictToChart_tensor_modulePullback_chartDiagram (f : X ⟶ Y
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨((chartScheme d.U)).presheaf, ((chartScheme d.U)).IsSheaf⟩)).mapIso
       (Iso.prod (restrictToChartIsoChartSpaceIdEtaleChart B S hS X d.U F hF).symm
-        (e4 ≪≫ (Scheme.Modules.pullback (chartDiagramSchemeMap B S hS f d)).mapIso
+        (e4 ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback (chartDiagramSchemeMap B S hS f d)).mapIso
           (restrictToChartIsoChartSpaceIdEtaleChart B S hS Y d.V G hG).symm))
   refine ⟨restrictToChartIsoChartSpaceIdEtaleChart B S hS X d.U
       (F ⊗ (modulePullback B S hS f).obj G) hFG ≪≫
@@ -103,3 +105,4 @@ theorem nonempty_restrictToChart_tensor_modulePullback_chartDiagram (f : X ⟶ Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

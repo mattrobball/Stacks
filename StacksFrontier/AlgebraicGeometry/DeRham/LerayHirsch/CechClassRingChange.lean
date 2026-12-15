@@ -266,7 +266,7 @@ end Stacks.Cech.RingChange
 namespace Stacks.Cech.RingChange
 
 open _root_.Stacks.AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace)
 
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 attribute [local instance] totIndexFintype

@@ -88,15 +88,17 @@ structure obtained here would not be the one that tower is stated for.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe z v w u r t
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **An object of a slice of the associated fppf site whose underlying scheme is affine has the
@@ -108,24 +110,24 @@ passes from an object to the objects of the slice lying over it
 
 The morphism `W.hom` plays no part: an object of a slice has the property as soon as its own left
 component does. -/
-theorem hasFiniteSubcovering_over_of_isAffineOver (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem hasFiniteSubcovering_over_of_isAffineOver (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (W : Over x) (hW : IsAffineOver B S hS (p.obj W.left)) :
-    ((BigFppfOver.associatedTopology B S hS p .fppf).over x).HasFiniteSubcovering W :=
-  (BigFppfOver.associatedTopology B S hS p .fppf).hasFiniteSubcovering_over W
-    (BigFppfOver.hasFiniteSubcovering_associatedTopology B S hS p hp W.left hW)
+    (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W) :=
+  (CategoryTheory.GrothendieckTopology.hasFiniteSubcovering_over (BigFppfOver.associatedTopology B S hS p .fppf) W
+    (BigFppfOver.hasFiniteSubcovering_associatedTopology B S hS p hp W.left hW))
 
 /-- **The terminal object of the slice at an affine object has the finite subcovering property.**
 The terminal object of `Over x` is `Over.mk (𝟙 x)`, whose left component is `x` itself, so this is
 `AlgebraicGeometry.FibredSite.hasFiniteSubcovering_over_of_isAffineOver` there. -/
-theorem hasFiniteSubcovering_mkId_of_isAffineOver (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem hasFiniteSubcovering_mkId_of_isAffineOver (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (hx : IsAffineOver B S hS (p.obj x)) :
-    ((BigFppfOver.associatedTopology B S hS p .fppf).over x).HasFiniteSubcovering
-      (Over.mk (𝟙 x)) :=
+    (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
+      (Over.mk (𝟙 x))) :=
   hasFiniteSubcovering_over_of_isAffineOver B S hS p hp (Over.mk (𝟙 x)) hx
 
 section Decomposition
 
-variable (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
   {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
   {I : Type z} {N : SheafOfModules.{max t r} R}
   (ι : ∀ _ : I, SheafOfModules.uliftForPresentation.{max v w, w, r, r, t}
@@ -185,7 +187,7 @@ Like that lemma this is a definitional equation between objects of `RingCat` rat
 lemma: it is named so that a statement about the sections of a sheaf of modules on a slice can be
 matched with a statement about modules over a commutative ring, which is what
 `AlgebraicGeometry.FibredSite.sectionRingEquivGamma` then does. -/
-theorem ringStructureSheafCore_over_obj_obj (hp : p.IsFiberedInGroupoids) (τ : SiteKind) {x : 𝒳}
+theorem ringStructureSheafCore_over_obj_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) {x : 𝒳}
     (W : Over x) :
     ((ringStructureSheafCore B S hS p hp τ).over x).obj.obj (op W) =
       RingCat.of Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤) := rfl
@@ -199,13 +201,13 @@ the identification is the identity; its point is that the right-hand side is the
 
 This is what a consumer asking for a basis over a commutative ring supplies to
 `AlgebraicGeometry.FibredSite.tautBasisOfIsAffineOverCoeffs`. -/
-noncomputable def sectionRingEquivGamma (hp : p.IsFiberedInGroupoids) (τ : SiteKind) {x : 𝒳}
+noncomputable def sectionRingEquivGamma (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) {x : 𝒳}
     (W : Over x) :
     (((ringStructureSheafCore B S hS p hp τ).over x).obj.obj (op W) : Type u) ≃+*
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤) :=
   RingEquiv.refl _
 
-variable (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
   {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
   {I : Type z} {N : SheafOfModules.{max t r} R}
   (ι : ∀ _ : I, SheafOfModules.uliftForPresentation.{max v w, w, r, r, t}
@@ -246,3 +248,4 @@ end Coefficients
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

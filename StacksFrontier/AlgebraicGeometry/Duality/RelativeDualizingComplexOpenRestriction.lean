@@ -37,22 +37,24 @@ is cartesian, so `Δ_U` is a base change of `Δ`.
 * [Stacks Project, Lemma 48.28.6 (Tag 0E2X)](https://stacks.math.columbia.edu/tag/0E2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) {Y : Scheme.{u}} (j : Y ⟶ X)
-  [IsOpenImmersion j]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X)
+  [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- The open immersion `U ×_S U ⟶ X ×_S X` induced by `j`. -/
 abbrev pullbackOpensMap : pullback (j ≫ f) (j ≫ f) ⟶ pullback f f :=
   pullback.map (j ≫ f) (j ≫ f) f f j j (𝟙 S) (by simp) (by simp)
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- The map `U ×_S U ⟶ X ×_S X` followed by the first projection is the first projection
 followed by `j`. -/
 @[reassoc (attr := simp)]
@@ -60,7 +62,7 @@ theorem pullbackOpensMap_fst :
     pullbackOpensMap j ≫ pullback.fst f f = pullback.fst (j ≫ f) (j ≫ f) ≫ j :=
   pullback.lift_fst _ _ _
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- The map `U ×_S U ⟶ X ×_S X` followed by the second projection is the second projection
 followed by `j`. -/
 @[reassoc (attr := simp)]
@@ -68,7 +70,7 @@ theorem pullbackOpensMap_snd :
     pullbackOpensMap j ≫ pullback.snd f f = pullback.snd (j ≫ f) (j ≫ f) ≫ j :=
   pullback.lift_snd _ _ _
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- The relative diagonal of `f_U` followed by `U ×_S U ⟶ X ×_S X` is the inclusion of `U`
 followed by the relative diagonal of `f`. -/
 theorem diagonal_comp_pullbackOpensMap :
@@ -94,7 +96,7 @@ theorem isPullback_diagonal_pullbackOpensMap :
     simp
 
 /-- The open `W_U` of `U ×_S U`: the preimage of `W` under `U ×_S U ⟶ X ×_S X`. -/
-abbrev restrictW : Scheme.{u} :=
+abbrev restrictW : AlgebraicGeometry.Scheme.{u} :=
   pullback D.ι (pullbackOpensMap j)
 
 /-- The open immersion `W_U ⟶ W`. -/
@@ -106,14 +108,14 @@ def restrictDiag : Y ⟶ D.restrictW j :=
   pullback.lift (j ≫ D.diag) (pullback.diagonal (j ≫ f))
     (by rw [Category.assoc, D.fac, diagonal_comp_pullbackOpensMap])
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- `Δ_U` followed by the inclusion `W_U ⟶ W` is `j` followed by `Δ`. -/
 @[reassoc (attr := simp)]
 theorem restrictDiag_restrictInclusion :
     D.restrictDiag j ≫ D.restrictInclusion j = j ≫ D.diag :=
   pullback.lift_fst _ _ _
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- `Δ_U` followed by the inclusion `W_U ⟶ U ×_S U` is the relative diagonal of `f_U`. -/
 @[reassoc (attr := simp)]
 theorem restrictDiag_snd :
@@ -132,15 +134,15 @@ theorem isPullback_restrictDiag :
     (IsPullback.of_hasPullback D.ι (pullbackOpensMap j)).flip
 
 /-- The inclusion `W_U ⟶ W` is an open immersion. -/
-instance isOpenImmersion_restrictInclusion : IsOpenImmersion (D.restrictInclusion j) := by
+instance isOpenImmersion_restrictInclusion : AlgebraicGeometry.IsOpenImmersion (D.restrictInclusion j) := by
   have := D.isOpenImmersion
   dsimp only [restrictInclusion]
   infer_instance
 
 /-- The factorization `Δ_U : U ⟶ W_U` is a closed immersion. -/
-instance isClosedImmersion_restrictDiag : IsClosedImmersion (D.restrictDiag j) := by
+instance isClosedImmersion_restrictDiag : AlgebraicGeometry.IsClosedImmersion (D.restrictDiag j) := by
   have := D.isClosedImmersion
-  exact MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (D.isPullback_restrictDiag j).flip ‹_›
 
 /-- **The diagonal open of `f_U = j ≫ f`**: the preimage `W_U` of `W`
@@ -173,3 +175,4 @@ theorem restrictInclusion_proj :
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

@@ -81,9 +81,10 @@ the sections of the structure sheaf and so do not apply.
 * [Stacks Project, Tag 01CQ](https://stacks.math.columbia.edu/tag/01CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe m t u v w
 
@@ -324,3 +325,4 @@ end
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

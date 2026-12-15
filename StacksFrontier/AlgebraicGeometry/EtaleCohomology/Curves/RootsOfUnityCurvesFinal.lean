@@ -40,19 +40,21 @@ irreducibility needed to speak of the Picard scheme come from
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PicardFunctor Stacks.AbelMap
 
 section RootsOfUnity
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (E : BigEtaleSite.{u}) (hX : E.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (E : BigEtaleSite.{u}) (hX : E.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology E X hX) AddCommGrpCat.{u})]
 
 include f in
@@ -64,8 +66,8 @@ the genus of `X̄` and `r` the number of points of `X̄ ∖ X`. Then
 3. `H^q_ét(X, μ_n) = 0` for `q ≥ 2`. -/
 @[stacks 03RR]
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification (hn : IsUnit (n : k))
-    [IsAffine X] {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j] (hj : j ≫ fbar = f)
+    [AlgebraicGeometry.IsAffine X] {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ fbar = f)
     (r : ℕ) (hr : Nat.card ↥(Set.range j.base)ᶜ = r) :
     Function.Bijective (baseRootsToEtaleH0 E k X hX f n) ∧
       Nonempty (Sheaf.H (kummerSmallEtale E X hX n).X₁ 1 ≃+
@@ -78,8 +80,8 @@ end RootsOfUnity
 
 section ProjectiveCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [IsProjectiveVariety k f] [Smooth f] (E : BigEtaleSite.{u}) (hX : E.Contains X)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [IsProjectiveVariety k f] [AlgebraicGeometry.Smooth f] (E : BigEtaleSite.{u}) (hX : E.Contains X)
   (n : ℕ) [HasExt.{t} (Sheaf (SmallEtale.topology E X hX) AddCommGrpCat.{u})]
 
 /-- **Stacks Project, Tag 03RQ.** Let `X` be a smooth projective curve of genus `g` over an
@@ -105,3 +107,4 @@ theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus (hn : IsUnit
 end ProjectiveCurve
 
 end AlgebraicGeometry
+end Stacks

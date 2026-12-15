@@ -128,9 +128,10 @@ transport along `1 + q = q + 1` in `ℤ` is part of the exterior product.  It is
 * [Stacks Project, Tag 01US](https://stacks.math.columbia.edu/tag/01US)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
@@ -138,8 +139,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y S : Scheme.{u}} (f : Y ⟶ S) (F : Y.Modules)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S) (F : Y.Modules)
 
 /-! ### The sheaves the connection and the twisted complex live on -/
 
@@ -418,3 +420,4 @@ end AlgebraicGeometry.Scheme.Hom
 end
 
 end
+end Stacks

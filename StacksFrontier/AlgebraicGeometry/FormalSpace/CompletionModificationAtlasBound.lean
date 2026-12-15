@@ -51,15 +51,17 @@ So `h_Q` surjects onto `W_R ≅ Z_{/T}`. The size of `Q` is bounded in terms of 
 * [Stacks Project, Tag 0APV](https://stacks.math.columbia.edu/tag/0APV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The identification of the completion of a sheaf with the subfunctor of sections with
 image in the set of points is natural in the sheaf. -/
@@ -166,9 +168,9 @@ theorem size_le_of_isPullback_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R U₀ Q : BigFppfOver B S hS} {e : yoneda.obj R ⟶ X} {x₀ : yoneda.obj U₀ ⟶ X}
     {fst : yoneda.obj Q ⟶ yoneda.obj R} {snd : Q ⟶ U₀}
     (h : IsPullback fst (yoneda.map snd) e x₀) :
-    ((BigFppfOver.toScheme B S hS).obj Q).size ≤
-      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max ((BigFppfOver.toScheme B S hS).obj R).size
-        ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Q)) ≤
+      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R))
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   let A := BigFppfOver.toScheme B S hS
   let top : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
   let tR : R ⟶ top := Over.homMk R.hom
@@ -178,7 +180,7 @@ theorem size_le_of_isPullback_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       have ha : a.left ≫ 𝟙 (B.obj hS) = Y.hom := Over.w a
       have hb : b.left ≫ 𝟙 (B.obj hS) = Y.hom := Over.w b
       exact (Category.comp_id _).symm.trans (ha.trans (hb.symm.trans (Category.comp_id _))))
-  let m : Q ⟶ pullback tR tU := pullback.lift (yoneda.preimage fst) snd (htop _ _)
+  let m : Q ⟶ Limits.pullback tR tU := pullback.lift (yoneda.preimage fst) snd (htop _ _)
   have hm : Mono m := ⟨fun a b hab => by
     apply yoneda.map_injective
     have h₁ : a ≫ yoneda.preimage fst = b ≫ yoneda.preimage fst := by
@@ -188,14 +190,14 @@ theorem size_le_of_isPullback_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     refine h.hom_ext ?_ ?_
     · rw [← yoneda.map_preimage fst, ← Functor.map_comp, ← Functor.map_comp, h₁]
     · rw [← Functor.map_comp, ← Functor.map_comp, h₂]⟩
-  have h₁ : (A.obj Q).size ≤ max (2 ^ #(A.obj (pullback tR tU))) (A.obj (pullback tR tU)).size :=
+  have h₁ : (AlgebraicGeometry.Scheme.size (A.obj Q)) ≤ max (2 ^ #(A.obj (Limits.pullback tR tU))) (AlgebraicGeometry.Scheme.size (A.obj (Limits.pullback tR tU))) :=
     have := mono_toScheme_map B S hS m
     Scheme.size_le_of_mono (A.map m)
-  have h₂ : (A.obj (pullback tR tU)).size ≤ max (A.obj R).size (A.obj U₀).size :=
+  have h₂ : (AlgebraicGeometry.Scheme.size (A.obj (Limits.pullback tR tU))) ≤ max (AlgebraicGeometry.Scheme.size (A.obj R)) (AlgebraicGeometry.Scheme.size (A.obj U₀)) :=
     size_pullback_le B S hS tR tU
   refine h₁.trans (max_le ?_ ?_)
   · exact power_le_power_left two_ne_zero
-      ((Scheme.mk_le_two_pow_size (A.obj (pullback tR tU))).trans
+      ((Scheme.mk_le_two_pow_size (A.obj (Limits.pullback tR tU))).trans
         (power_le_power_left two_ne_zero h₂))
   · exact h₂.trans (le_two_pow_two_pow _)
 
@@ -221,10 +223,10 @@ theorem exists_epi_uliftYoneda_pullback_completionSheafMap {X : (BigFppfOver B S
     (g : W ⟶ completionSheaf B S hS X T) {R : BigFppfOver B S hS} (e : yoneda.obj R ⟶ X) :
     ∃ (Q : BigFppfOver B S hS)
       (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj Q ⟶
-        pullback g (completionSheafMap B S hS e T)),
-      Epi q ∧ ((BigFppfOver.toScheme B S hS).obj Q).size ≤
-        (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max ((BigFppfOver.toScheme B S hS).obj R).size
-          ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+        Limits.pullback g (completionSheafMap B S hS e T)),
+      Epi q ∧ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Q)) ≤
+        (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R))
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   let J := BigFppfOver.topology B S hS
   obtain ⟨x₀, hZ, hx₀⟩ := exists_eq_completionSheafMap hX.isSheaf T (f₀ ≫ g)
   have hrep : yoneda.relativelyRepresentable e :=
@@ -247,7 +249,7 @@ theorem exists_epi_uliftYoneda_pullback_completionSheafMap {X : (BigFppfOver B S
       (by simp) (by rw [← hx₀]; simp) (by simp)
   let lift : completionSheaf B S hS (yoneda.obj Q)
       (pointsMap B S hS _ fstQ ⁻¹' (pointsMap B S hS _ e ⁻¹' T)) ⟶
-      pullback g (completionSheafMap B S hS e T) :=
+      Limits.pullback g (completionSheafMap B S hS e T) :=
     pullback.lift (a' ≫ f₀) (completionSheafMap B S hS fstQ _) ((Category.assoc _ _ _).trans big.w)
   have small : IsPullback a' lift f₀ (pullback.fst g (completionSheafMap B S hS e T)) :=
     IsPullback.of_bot (by rwa [pullback.lift_snd]) (pullback.lift_fst _ _ _).symm
@@ -255,7 +257,7 @@ theorem exists_epi_uliftYoneda_pullback_completionSheafMap {X : (BigFppfOver B S
   have : Presheaf.IsLocallySurjective J ((sheafToPresheaf J _).map f₀) :=
     (Sheaf.isLocallySurjective_iff_epi f₀).2 inferInstance
   have hlift : Presheaf.IsLocallySurjective J lift.hom :=
-    Presheaf.isLocallySurjective_of_isPullback J (small.flip.map (sheafToPresheaf J _))
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J (small.flip.map (sheafToPresheaf J _))
   have : Epi lift := (Sheaf.isLocallySurjective_iff_epi lift).1 hlift
   exact ⟨Q, isoQ.hom ≫ lift, inferInstance, size_le_of_isPullback_yoneda hpb⟩
 
@@ -287,26 +289,26 @@ theorem exists_uniform_atlas_size_bound {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     (g : W ⟶ completionSheaf B S hS X T) {κ : Cardinal.{u}} (hκ : κ < B.cutoff) :
     ∃ μ : Cardinal.{u}, ℵ₀ ≤ μ ∧ μ < B.cutoff ∧
       ∀ (R : BigFppfOver B S hS) (e : yoneda.obj R ⟶ X),
-        ((BigFppfOver.toScheme B S hS).obj R).size ≤ κ →
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ κ →
         ∀ {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : Z ⟶ yoneda.obj R),
           IsAlgebraicSpace B S hS Z → IsLocallyOfFiniteType B S hS p →
           IsIso (pullback.snd p
             (openSubspaceOfPoints B S hS (yoneda.obj R) (pointsMap B S hS _ e ⁻¹' T)ᶜ).ι) →
           (completionSheaf B S hS Z (pointsMap B S hS Z p ⁻¹' (pointsMap B S hS _ e ⁻¹' T)) ≅
-            pullback g (completionSheafMap B S hS e T)) →
+            Limits.pullback g (completionSheafMap B S hS e T)) →
           ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+              (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-            ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+              (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   let J := BigFppfOver.topology B S hS
   obtain ⟨U₀, -, hU, -, ⟨eU⟩, -, f, hf, -⟩ := hW
   let f₀ : J.uliftYoneda.{u + 1}.obj U₀ ⟶ W :=
     ((fullyFaithfulSheafToPresheaf J _).preimageIso
       (J.uliftYonedaCompSheafToPresheaf.app U₀ ≪≫ eU.symm)).hom ≫ f
   have : Epi f₀ := inferInstance
-  set κ' := max κ ((BigFppfOver.toScheme B S hS).obj U₀).size
+  set κ' := max κ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))
   have hκ' : κ' < B.cutoff := max_lt hκ U₀.left.property
   have hpow : ∀ {a b : Cardinal.{u}}, a ≤ b → (2 : Cardinal.{u}) ^ a ≤ 2 ^ b :=
     fun h => power_le_power_left two_ne_zero h
@@ -321,7 +323,7 @@ theorem exists_uniform_atlas_size_bound {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
   obtain ⟨Q, q, hq, hQ⟩ := exists_epi_uliftYoneda_pullback_completionSheafMap hX T f₀ g e
   have := hq
   have : Epi (q ≫ β.inv) := inferInstance
-  have hRκ' : ((BigFppfOver.toScheme B S hS).obj R).size ≤ κ' := hRκ.trans (le_max_left _ _)
+  have hRκ' : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ κ' := hRκ.trans (le_max_left _ _)
   refine exists_atlas_size_le_of_epi_completionSheaf hZ p hp _ hiso (q ≫ β.inv) hμℵ hμ
     (hRκ'.trans hκμ) ?_ ?_
   · exact (Scheme.mk_le_two_pow_size _).trans
@@ -359,11 +361,11 @@ theorem nonempty_completionSheaf_pullback_iso {X Y Xᵢ V : (BigFppfOver B S hS)
     (T : Set (points B S hS X)) {W : FormalSpace.FppfSheaf B S hS}
     (g : W ⟶ completionSheaf B S hS X T) (q : Y ⟶ Xᵢ) (eᵢ : Xᵢ ⟶ X)
     (β : completionSheaf B S hS Y (pointsMap B S hS _ q ⁻¹' (pointsMap B S hS _ eᵢ ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS eᵢ T))
+      Limits.pullback g (completionSheafMap B S hS eᵢ T))
     (hβ : β.hom ≫ pullback.snd _ _ = completionSheafMap B S hS q _) (b : V ⟶ Xᵢ) :
-    Nonempty (completionSheaf B S hS (pullback q b)
+    Nonempty (completionSheaf B S hS (Limits.pullback q b)
         (pointsMap B S hS _ (pullback.snd q b) ⁻¹' (pointsMap B S hS _ (b ≫ eᵢ) ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS (b ≫ eᵢ) T)) := by
+      Limits.pullback g (completionSheafMap B S hS (b ≫ eᵢ) T)) := by
   have H₁ := isPullback_completionSheafMap_of_isPullback B S hS
     (IsPullback.of_hasPullback q b) (pointsMap B S hS _ eᵢ ⁻¹' T)
   have H₂ : IsPullback (β.hom ≫ pullback.fst g (completionSheafMap B S hS eᵢ T))
@@ -378,7 +380,7 @@ theorem nonempty_completionSheaf_pullback_iso {X Y Xᵢ V : (BigFppfOver B S hS)
   have H' := (H₁.paste_horiz H₂).of_iso (Iso.refl _) (Iso.refl _)
     (eqToIso (congrArg (completionSheaf B S hS V) hV)) (Iso.refl _)
     (fst' := completionSheafMap B S hS (pullback.fst q b) _ ≫ β.hom ≫ pullback.fst _ _)
-    (snd' := (eqToHom (congrArg (completionSheaf B S hS (pullback q b))
+    (snd' := (eqToHom (congrArg (completionSheaf B S hS (Limits.pullback q b))
         (preimage_pointsMap_eq_of_comm B S hS pullback.condition
           (pointsMap B S hS _ eᵢ ⁻¹' T))) ≫
         completionSheafMap B S hS (pullback.snd q b) _) ≫
@@ -386,7 +388,7 @@ theorem nonempty_completionSheaf_pullback_iso {X Y Xᵢ V : (BigFppfOver B S hS)
     (f' := g) (g' := completionSheafMap B S hS (b ≫ eᵢ) T)
     (by simp) (by simp) (by simp)
     (by rw [completionSheafMap_comp_completionSheafMap]; simp)
-  exact ⟨eqToIso (congrArg (completionSheaf B S hS (pullback q b)) hset) ≪≫ H'.isoPullback⟩
+  exact ⟨eqToIso (congrArg (completionSheaf B S hS (Limits.pullback q b)) hset) ≪≫ H'.isoPullback⟩
 
 namespace Descent.DescentData
 
@@ -394,10 +396,10 @@ namespace Descent.DescentData
 private def HasAtlasOfSizeLE (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (μ : Cardinal.{u}) : Prop :=
   ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ Z),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-    ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ
 
 private theorem HasAtlasOfSizeLE.mono {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {μ ν : Cardinal.{u}} (h : HasAtlasOfSizeLE Z μ) (hμν : μ ≤ ν) : HasAtlasOfSizeLE Z ν :=
@@ -406,7 +408,7 @@ private theorem HasAtlasOfSizeLE.mono {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 
 /-- A representable presheaf has an atlas by itself. -/
 private theorem hasAtlasOfSizeLE_yoneda (R : BigFppfOver B S hS) {μ : Cardinal.{u}}
-    (hR : ((BigFppfOver.toScheme B S hS).obj R).size ≤ μ) :
+    (hR : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj R)) ≤ μ) :
     HasAtlasOfSizeLE (yoneda.obj R) μ :=
   ⟨R, 𝟙 _, presheaf_surjective_id B S hS R, presheaf_etale_id B S hS R, hR⟩
 
@@ -433,13 +435,13 @@ theorem isEffective_of_completion_iso {ι : Type v} [Small.{u} ι] {R : ι → B
     (hW : FormalSpace.SatisfiesSetTheoreticCondition B S hS W)
     (g : W ⟶ completionSheaf B S hS X T) {κ : Cardinal.{u}} (hκ : κ < B.cutoff)
     (_ : ℵ₀ ≤ κ) (hι : #(Shrink.{u} ι) ≤ κ)
-    (hRκ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (R i)).size ≤ κ)
+    (hRκ : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (R i))) ≤ κ)
     (hft : ∀ i, IsLocallyOfFiniteType B S hS (D.obj i).hom)
     (hiso : ∀ i, IsIso (pullback.snd (D.obj i).hom
       (openSubspaceOfPoints B S hS (yoneda.obj (R i)) (pointsMap B S hS _ (e i) ⁻¹' T)ᶜ).ι))
     (hcompl : ∀ i, Nonempty (completionSheaf B S hS (D.obj i).left
         (pointsMap B S hS _ (D.obj i).hom ⁻¹' (pointsMap B S hS _ (e i) ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS (e i) T))) :
+      Limits.pullback g (completionSheafMap B S hS (e i) T))) :
     D.IsEffective := by
   obtain ⟨μ, hμℵ, hμ, hbound⟩ := exists_uniform_atlas_size_bound hX T hW g hκ
   refine D.isEffective_of_size_le hcov (μ := max μ κ) (le_max_of_le_left hμℵ) (max_lt hμ hκ)
@@ -481,7 +483,7 @@ theorem isEffective_of_completionSheaf_iso {ι : Type v} {X : ι → (BigFppfOve
       (openSubspaceOfPoints B S hS (X i) (pointsMap B S hS _ (e i) ⁻¹' T)ᶜ).ι))
     (β : ∀ i, completionSheaf B S hS (D.obj i).left
         (pointsMap B S hS _ (D.obj i).hom ⁻¹' (pointsMap B S hS _ (e i) ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS (e i) T))
+      Limits.pullback g (completionSheafMap B S hS (e i) T))
     (hβ : ∀ i, (β i).hom ≫ pullback.snd _ _ = completionSheafMap B S hS (D.obj i).hom _) :
     D.IsEffective := by
   obtain ⟨K, R, r, a, b, μ₀, hcovR, hbr, -, hℵ, hμ₀, hK, hsize⟩ :=
@@ -492,7 +494,7 @@ theorem isEffective_of_completionSheaf_iso {ι : Type v} {X : ι → (BigFppfOve
   have hμ : μ < B.cutoff := max_lt hμ₁ hμ₀
   have hKs : #(Shrink.{u} K) ≤ μ :=
     (Cardinal.mk_congr (equivShrink.{u} K)).symm.le.trans (hK.trans (le_max_right _ _))
-  let Z : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun k ↦ pullback (D.obj (a k)).hom (b k)
+  let Z : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun k ↦ Limits.pullback (D.obj (a k)).hom (b k)
   have hZ : ∀ k, IsAlgebraicSpace B S hS (Z k) := fun k ↦
     isAlgebraicSpace_pullback B S hS _ _ (D.obj_isAlgebraicSpace (a k))
       (isAlgebraicSpace_yoneda B S hS (R k)) (hX (a k))
@@ -529,3 +531,4 @@ end Descent.DescentData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

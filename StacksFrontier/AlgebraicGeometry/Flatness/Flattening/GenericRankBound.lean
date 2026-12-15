@@ -66,13 +66,15 @@ hypothesis of the source.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Epimorphisms across the two spellings of the category of modules on a scheme
 
@@ -94,23 +96,23 @@ private theorem epi_comp' {C : Type*} [Category C] {A B D : C} (a : A ⟶ B) (b 
 
 /-- Pulling back a module along a morphism of schemes preserves epimorphisms: it is a left
 adjoint. -/
-private theorem epi_pullback_map {X Y : Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules} (f : M ⟶ N)
-    (hf : Epi f) : Epi ((Scheme.Modules.pullback g).map f) :=
+private theorem epi_pullback_map {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules} (f : M ⟶ N)
+    (hf : Epi f) : Epi ((AlgebraicGeometry.Scheme.Modules.pullback g).map f) :=
   have := hf
   inferInstance
 
 /-- An equivalence of categories of modules preserves epimorphisms. -/
-private theorem epi_overEquiv_map {X : Scheme.{u}} (U : X.Opens)
+private theorem epi_overEquiv_map {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     {M N : SheafOfModules.{u} (Sheaf.over X.ringCatSheaf U)} (f : M ⟶ N) (hf : Epi f) :
-    Epi ((Scheme.Modules.overEquiv U).functor.map f) :=
+    Epi ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.map f) :=
   have := hf
   inferInstance
 
 /-- Pulling back an epimorphism along `g` and precomposing with the inverse of an isomorphism
 is an epimorphism. -/
-private theorem epi_iso_inv_comp_pullback_map {X Y : Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules}
-    {A : Y.Modules} (e : (Scheme.Modules.pullback g).obj M ≅ A) (f : M ⟶ N) (hf : Epi f) :
-    Epi (e.inv ≫ (Scheme.Modules.pullback g).map f) :=
+private theorem epi_iso_inv_comp_pullback_map {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) {M N : X.Modules}
+    {A : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ≅ A) (f : M ⟶ N) (hf : Epi f) :
+    Epi (e.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map f) :=
   epi_comp' _ _ e.isIso_inv.epi_of_iso (epi_pullback_map g f hf)
 
 /-! ### An epimorphism of free modules does not raise the index cardinality -/
@@ -123,7 +125,7 @@ takes the free module on `K` to a module of rank `#K` and the epimorphism to a s
 surjection does not raise the rank. The ring stalk is commutative and nonzero because it is
 isomorphic, as a ring, to the local ring at the point, so it satisfies the strong rank
 condition. -/
-theorem free_rank_le_of_epi {X : Scheme.{u}} (x : X) {I J : Type u}
+theorem free_rank_le_of_epi {X : AlgebraicGeometry.Scheme.{u}} (x : X) {I J : Type u}
     (f : SheafOfModules.free.{u} (R := X.ringCatSheaf) I ⟶ SheafOfModules.free.{u} J)
     (hf : Epi f) : Cardinal.mk J ≤ Cardinal.mk I := by
   classical
@@ -165,20 +167,20 @@ theorem free_rank_le_of_epi {X : Scheme.{u}} (x : X) {I J : Type u}
 
 /-- A module finite locally free of rank `p` is free on the index set `Fin p` on a
 neighbourhood of every point. -/
-private theorem exists_pullback_iso_free {X : Scheme.{u}} (M : X.Modules) (p : ℕ)
+private theorem exists_pullback_iso_free {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (p : ℕ)
     (hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M p) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧
-      Nonempty ((Scheme.Modules.pullback U.ι).obj M ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M ≅
         SheafOfModules.free.{u} (ULift.{u} (Fin p))) := by
   classical
   obtain ⟨q, hq, hrank⟩ := hM.exists_isFiniteLocallyFreeOfRankData
   obtain ⟨i, hi⟩ := ((Opens.coversTop_iff X q.X).mp q.coversTop).exists_mem x
   obtain ⟨e⟩ := Scheme.Modules.nonempty_restrict_iso_free_of_isLocallyFreeData M q hq i
   refine ⟨q.X i, hi, ⟨?_⟩⟩
-  refine ((Scheme.Modules.restrictFunctorIsoPullback
-    (Scheme.Opens.ι (q.X i))).app M).symm ≪≫ e ≪≫ ?_
+  refine ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback
+    (AlgebraicGeometry.Scheme.Opens.ι (q.X i))).app M).symm ≪≫ e ≪≫ ?_
   exact (SheafOfModules.freeFunctor
-      (R := (Scheme.Opens.toScheme (q.X i)).ringCatSheaf)).mapIso
+      (R := (AlgebraicGeometry.Scheme.Opens.toScheme (q.X i)).ringCatSheaf)).mapIso
     (((hrank i).some.trans Equiv.ulift.{u, 0}.symm).toIso)
 
 /-- **The rank bound at a point.** If a module on a scheme is free of rank `r` near a point and
@@ -186,26 +188,26 @@ is the target of an epimorphism from the free module on `I`, then `r ≤ #I`.
 
 Restricting to a neighbourhood on which the module is free turns the epimorphism into an
 epimorphism of free modules, where the comparison is the one read on the stalk. -/
-theorem rank_le_of_epi_from_free {X : Scheme.{u}} (M : X.Modules) (x : X) (r : ℕ)
+theorem rank_le_of_epi_from_free {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (x : X) (r : ℕ)
     (h : FreeAtPointOfRank M x r) {I : Type u}
     (f : SheafOfModules.free.{u} (R := X.ringCatSheaf) I ⟶ M) (hf : Epi f) :
     (r : Cardinal.{u}) ≤ Cardinal.mk I := by
   classical
   obtain ⟨U, hxU, hU⟩ := h
   have hU' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj M) r :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M) r :=
     { exists_isFiniteLocallyFreeOfRankData := hU.exists_isFiniteLocallyFreeOfRankData }
   obtain ⟨V, hxV, ⟨eV⟩⟩ := exists_pullback_iso_free
-    ((Scheme.Modules.pullback U.ι).obj M) r hU' ⟨x, hxU⟩
-  have h1 : Epi ((Scheme.Modules.pullback U.ι).map f) := epi_pullback_map U.ι f hf
-  have heI : (Scheme.Modules.pullback V.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj (SheafOfModules.free.{u} I)) ≅
+    ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M) r hU' ⟨x, hxU⟩
+  have h1 : Epi ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).map f) := epi_pullback_map U.ι f hf
+  have heI : (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (SheafOfModules.free.{u} I)) ≅
         SheafOfModules.free.{u} I :=
-    (Scheme.Modules.pullback V.ι).mapIso (Scheme.Modules.pullbackFreeIso U.ι I) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback V.ι).mapIso (Scheme.Modules.pullbackFreeIso U.ι I) ≪≫
       Scheme.Modules.pullbackFreeIso V.ι I
   have hle := free_rank_le_of_epi (X := V.toScheme) ⟨⟨x, hxU⟩, hxV⟩
-    ((heI.inv ≫ (Scheme.Modules.pullback V.ι).map
-      ((Scheme.Modules.pullback U.ι).map f)) ≫ eV.hom)
+    ((heI.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback V.ι).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).map f)) ≫ eV.hom)
     (epi_comp' _ _ (epi_iso_inv_comp_pullback_map V.ι heI _ h1) eV.isIso_hom.epi_of_iso)
   simpa using hle
 
@@ -214,73 +216,73 @@ theorem rank_le_of_epi_from_free {X : Scheme.{u}} (M : X.Modules) (x : X) (r : �
 /-- The free sheaf of modules on an open subscheme `U` is the image of the free sheaf of modules
 on the slice site at `U` under the equivalence between the two: the equivalence is a left
 adjoint, so it preserves coproducts, and it carries the structure sheaf to the structure sheaf. -/
-private noncomputable def freeOverIsoOpen {X : Scheme.{u}} (U : X.Opens) (I : Type u) :
-    SheafOfModules.free (R := (U : Scheme.{u}).ringCatSheaf) I ≅
-      (Scheme.Modules.overEquiv U).functor.obj
+private noncomputable def freeOverIsoOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (I : Type u) :
+    SheafOfModules.free (R := (U : AlgebraicGeometry.Scheme.{u}).ringCatSheaf) I ≅
+      (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.obj
         (SheafOfModules.free (R := X.ringCatSheaf.over U) I) :=
   have hpres : PreservesColimitsOfShape.{u, u} (Discrete I)
-      (Scheme.Modules.overEquiv U).functor :=
+      (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor :=
     Functor.instPreservesColimitsOfShapeOfIsLeftAdjoint.{u, u, u, u + 1, u, u + 1} _
   @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _
-    (Scheme.Modules.overEquiv U).functor I hpres (Iso.refl _)
+    (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor I hpres (Iso.refl _)
 
 /-- On an open carrying a family of generating sections, the module is a quotient of the free
 module on those generators. -/
-private noncomputable def generatorsEpi {X : Scheme.{u}} (M : X.Modules) (U : X.Opens)
+private noncomputable def generatorsEpi {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (U : X.Opens)
     (σ : (M.over U).GeneratingSections.{u}) :
     SheafOfModules.free.{u} (R := U.toScheme.ringCatSheaf) σ.I ⟶
-      (Scheme.Modules.pullback U.ι).obj M :=
+      (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M :=
   (freeOverIsoOpen U σ.I).hom ≫
-    (Scheme.Modules.overEquiv U).functor.map σ.π ≫
-    ((Scheme.Modules.overFunctorEquiv U).app M).hom ≫
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).hom
+    (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.map σ.π ≫
+    ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app M).hom ≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).hom
 
-private theorem epi_generatorsEpi {X : Scheme.{u}} (M : X.Modules) (U : X.Opens)
+private theorem epi_generatorsEpi {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (U : X.Opens)
     (σ : (M.over U).GeneratingSections.{u}) : Epi (generatorsEpi M U σ) :=
   epi_comp' _ _ (freeOverIsoOpen U σ.I).isIso_hom.epi_of_iso
     (epi_comp' _ _ (epi_overEquiv_map U σ.π σ.epi)
-      (epi_comp' _ _ ((Scheme.Modules.overFunctorEquiv U).app M).isIso_hom.epi_of_iso
-        ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).isIso_hom.epi_of_iso))
+      (epi_comp' _ _ ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app M).isIso_hom.epi_of_iso
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).isIso_hom.epi_of_iso))
 
 /-- At a point of a pullback lying over an open carrying generating sections, the rank of local
 freeness is at most the number of those generators. -/
-private theorem rank_le_card_generators {X : Scheme.{u}} (M : X.Modules) (U : X.Opens)
-    (σ : (M.over U).GeneratingSections.{u}) {Y : Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
+private theorem rank_le_card_generators {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (U : X.Opens)
+    (σ : (M.over U).GeneratingSections.{u}) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
     (hiy : g y ∈ U)
-    (hr : FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r) :
+    (hr : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r) :
     (r : Cardinal.{u}) ≤ Cardinal.mk σ.I := by
   classical
-  have hcomp : Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl ≫ U.ι = (g ⁻¹ᵁ U).ι ≫ g :=
-    Scheme.Hom.resLE_comp_ι g le_rfl
-  have hiso : (Scheme.Modules.pullback (g ⁻¹ᵁ U).ι).obj
-        ((Scheme.Modules.pullback g).obj M) ≅
-      (Scheme.Modules.pullback (Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).obj
-        ((Scheme.Modules.pullback U.ι).obj M) :=
-    (Scheme.Modules.pullbackComp (g ⁻¹ᵁ U).ι g).app M ≪≫
-      (Scheme.Modules.pullbackCongr hcomp.symm).app M ≪≫
-        ((Scheme.Modules.pullbackComp
-          (Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl) U.ι).app M).symm
+  have hcomp : AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl ≫ U.ι = (g ⁻¹ᵁ U).ι ≫ g :=
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g le_rfl
+  have hiso : (AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ U).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (g ⁻¹ᵁ U).ι g).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hcomp.symm).app M ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl) U.ι).app M).symm
   have hfree : FreeAtPointOfRank
-      ((Scheme.Modules.pullback (Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).obj
-        ((Scheme.Modules.pullback U.ι).obj M))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M))
       (⟨y, hiy⟩ : (g ⁻¹ᵁ U).toScheme) r :=
     freeAtPointOfRank_of_moduleIso hiso
       (freeAtPointOfRank_pullback (g ⁻¹ᵁ U).ι _ ⟨y, hiy⟩ r hr)
   refine rank_le_of_epi_from_free _ (⟨y, hiy⟩ : (g ⁻¹ᵁ U).toScheme) r hfree
     ((Scheme.Modules.pullbackFreeIso
-        (Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl) σ.I).inv ≫
-      (Scheme.Modules.pullback
-        (Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).map (generatorsEpi M U σ)) ?_
+        (AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl) σ.I).inv ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.Scheme.Hom.resLE g U (g ⁻¹ᵁ U) le_rfl)).map (generatorsEpi M U σ)) ?_
   exact epi_iso_inv_comp_pullback_map _ _ _ (epi_generatorsEpi M U σ)
 
 /-! ### The bound over a quasi-compact scheme, for every pullback -/
 
 /-- The bound at a point of a pullback lying over a member of a family of local generators,
 read off that family. -/
-private theorem rank_le_card_generators_of_mem {X : Scheme.{u}} (M : X.Modules)
-    (q : M.LocalGeneratorsData.{u}) (i : q.I) {Y : Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
+private theorem rank_le_card_generators_of_mem {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    (q : M.LocalGeneratorsData.{u}) (i : q.I) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
     (hiy : g y ∈ q.X i)
-    (hr : FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r) :
+    (hr : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r) :
     (r : Cardinal.{u}) ≤ Cardinal.mk (q.generators i).I :=
   rank_le_card_generators M (q.X i) (q.generators i) g y r hiy hr
 
@@ -296,7 +298,7 @@ private theorem le_natCard_of_le_mk {I : Type u} [Finite I] {r : ℕ}
 
 /-- Finitely many members of a family of local generators of a module on a quasi-compact scheme
 already cover it. -/
-private theorem exists_finset_cover_localGenerators {X : Scheme.{u}} [CompactSpace X]
+private theorem exists_finset_cover_localGenerators {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (M : X.Modules) (q : M.LocalGeneratorsData.{u}) :
     ∃ s : Finset q.I, ∀ x : X, ∃ i ∈ s, x ∈ (q.X i : Set X) := by
   classical
@@ -309,27 +311,27 @@ private theorem exists_finset_cover_localGenerators {X : Scheme.{u}} [CompactSpa
   exact ⟨i, hi, hx⟩
 
 /-- The bound at one point, against a member of the family containing its image. -/
-private theorem rank_le_of_mem_cover {X : Scheme.{u}} (M : X.Modules)
+private theorem rank_le_of_mem_cover {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (q : M.LocalGeneratorsData.{u}) (hq : q.IsFiniteType) (i : q.I) (c : ℕ)
-    (hc : Nat.card (q.generators i).I ≤ c) {Y : Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
+    (hc : Nat.card (q.generators i).I ≤ c) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (y : Y) (r : ℕ)
     (hiy : g y ∈ q.X i)
-    (hr : FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r) : r ≤ c :=
+    (hr : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r) : r ≤ c :=
   have : Finite (q.generators i).I := (hq.isFiniteType i).finite
   (le_natCard_of_le_mk (rank_le_card_generators_of_mem M q i g y r hiy hr)).trans hc
 
 /-- The bound against a finite subfamily of local generators that already covers. -/
-private theorem rank_le_of_cover {X : Scheme.{u}} (M : X.Modules)
+private theorem rank_le_of_cover {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (q : M.LocalGeneratorsData.{u}) (hq : q.IsFiniteType) (s : Finset q.I)
     (hs : ∀ x : X, ∃ i ∈ s, x ∈ (q.X i : Set X)) (c : ℕ)
-    (hc : ∀ i ∈ s, Nat.card (q.generators i).I ≤ c) (Y : Scheme.{u}) (g : Y ⟶ X) (y : Y)
-    (r : ℕ) (hr : FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r) : r ≤ c := by
+    (hc : ∀ i ∈ s, Nat.card (q.generators i).I ≤ c) (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ X) (y : Y)
+    (r : ℕ) (hr : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r) : r ≤ c := by
   obtain ⟨i, hi, hiy⟩ := hs (g y)
   exact rank_le_of_mem_cover M q hq i c (hc i hi) g y r hiy hr
 
-private theorem exists_rank_bound_of_localGenerators {X : Scheme.{u}} [CompactSpace X]
+private theorem exists_rank_bound_of_localGenerators {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (M : X.Modules) (q : M.LocalGeneratorsData.{u}) (hq : q.IsFiniteType) :
-    ∃ c : ℕ, ∀ (Y : Scheme.{u}) (g : Y ⟶ X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r → r ≤ c :=
+    ∃ c : ℕ, ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r → r ≤ c :=
   let ⟨s, hs⟩ := exists_finset_cover_localGenerators M q
   ⟨s.sup (fun i ↦ Nat.card (q.generators i).I),
     rank_le_of_cover M q hq s hs _ fun _ hi ↦
@@ -341,10 +343,10 @@ near any point.
 
 On a quasi-compact scheme finitely many of the opens carrying local generators already cover,
 and `c` is the largest of their numbers of generators. -/
-theorem exists_rank_bound_of_compactSpace {X : Scheme.{u}} [CompactSpace X] (M : X.Modules)
+theorem exists_rank_bound_of_compactSpace {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (M : X.Modules)
     [M.IsFiniteType] :
-    ∃ c : ℕ, ∀ (Y : Scheme.{u}) (g : Y ⟶ X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj M) y r → r ≤ c := by
+    ∃ c : ℕ, ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) y r → r ≤ c := by
   obtain ⟨q, hq⟩ := SheafOfModules.IsFiniteType.exists_localGeneratorsData M
   exact exists_rank_bound_of_localGenerators M q hq
 
@@ -352,3 +354,4 @@ theorem exists_rank_bound_of_compactSpace {X : Scheme.{u}} [CompactSpace X] (M :
 end AlgebraicGeometry
 
 end
+end Stacks

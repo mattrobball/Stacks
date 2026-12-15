@@ -53,9 +53,9 @@ variable (R : Type u) [CommRing R] (m n : ℕ)
 theorem isZero_homology_derivedPushforward_coordinateFormsKer (hn : 0 < n) (a : ℕ) (q : ℤ)
     (hq : 1 ≤ q) :
     IsZero ((DerivedCategory.homologyFunctor _ q).obj
-      ((schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
+      ((AlgebraicGeometry.schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (kernel (Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
+          (kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
             (coordinateBlowupToBase R m n) (a : ℤ)))))) := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, q = k := ⟨q.toNat, by omega⟩
   exact isZero_homology_schemeDerivedPushforward_of_isZero_rightDerived _

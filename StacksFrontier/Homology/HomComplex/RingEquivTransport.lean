@@ -42,9 +42,10 @@ extensions of two further complexes has the same property along `ε ∘ φ`.
   along `φ` does.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 open Stacks.HomComplex.TensorHomMap
 
 universe u
@@ -226,3 +227,4 @@ end
 end StacksDraft.ScalarTransport
 
 end
+end Stacks

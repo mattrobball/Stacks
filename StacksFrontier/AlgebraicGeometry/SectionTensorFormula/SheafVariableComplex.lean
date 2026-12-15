@@ -135,8 +135,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 section Left
 
-variable {F F' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
-  (G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable {F F' : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
+  (G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- `toTensorSection_comp_whiskerRight_val` read on an element of the sectionwise tensor
 product. -/
@@ -154,7 +154,7 @@ end Left
 
 section Both
 
-variable {F F' G G' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
+variable {F F' G G' : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
 
 /-- **Naturality of the section comparison in both sheaf variables at once**, obtained from the
 first-variable square of `toTensorSection_comp_whiskerRight_val` and the second-variable square
@@ -178,7 +178,7 @@ theorem toTensorSection_comp_tensorHom_val (f : F ⟶ F') (g : G ⟶ G') :
 
 /-- `toTensorSection_comp_whiskerLeft_val` read on an element of the sectionwise tensor
 product. -/
-theorem toTensorSection_whiskerLeft_apply (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+theorem toTensorSection_whiskerLeft_apply (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
     (g : G ⟶ G') (U : Cᵒᵖ) (t : (F.val ⊗ G.val).obj U) :
     ConcreteCategory.hom ((F ◁ g).val.app U) ((toTensorSection 𝒪 h𝒪 F G).app U t) =
       (toTensorSection 𝒪 h𝒪 F G').app U (ConcreteCategory.hom ((F.val ◁ g.val).app U) t) :=
@@ -199,7 +199,7 @@ is zero.** Sectionwise this is `ModuleCat`'s own `MonoidalPreadditive.zero_whisk
 sections is `𝒪.obj X`, a *commutative* ring, and not the `RingCat` the presheaf of modules is
 indexed over. -/
 theorem presheaf_zero_whiskerRight
-    {P Q R : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj} :
+    {P Q R : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj} :
     (0 : P ⟶ Q) ▷ R = 0 := by
   refine PresheafOfModules.Hom.ext (funext fun X ↦ ?_)
   change MonoidalCategory.whiskerRight (C := ModuleCat (𝒪.obj X)) 0 (R.obj X) = 0
@@ -209,14 +209,14 @@ theorem presheaf_zero_whiskerRight
 under the hom-equivalence of the sheafification adjunction: on the left by naturality of the
 unit, on the right because the right adjoint of a zero morphism is zero. Sheafification is not
 known to this repository to be an additive functor, so this is proved and not inferred. -/
-theorem sheafify_map_zero {P Q : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj} :
-    (sheafify 𝒪 h𝒪).map (0 : P ⟶ Q) = 0 := by
-  refine ((sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((sheafify 𝒪 h𝒪).obj Q)).injective ?_
-  have hL : (sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((sheafify 𝒪 h𝒪).obj Q)
-      ((sheafify 𝒪 h𝒪).map (0 : P ⟶ Q)) = 0 :=
+theorem sheafify_map_zero {P Q : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj} :
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (0 : P ⟶ Q) = 0 := by
+  refine ((sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj Q)).injective ?_
+  have hL : (sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj Q)
+      ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (0 : P ⟶ Q)) = 0 :=
     (Adjunction.homEquiv_unit _ _ _ _).trans
       (((sheafifyAdjunction 𝒪 h𝒪).unit.naturality (0 : P ⟶ Q)).symm.trans zero_comp)
-  have hR : (sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((sheafify 𝒪 h𝒪).obj Q) 0 = 0 :=
+  have hR : (sheafifyAdjunction 𝒪 h𝒪).homEquiv P ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj Q) 0 = 0 :=
     (Adjunction.homEquiv_unit _ _ _ _).trans comp_zero
   exact hL.trans hR.symm
 
@@ -226,10 +226,10 @@ is `0 ▷ G = 0` for the localized monoidal structure of
 first-variable naturality of `sheafifyIsoTensorObj` transports the question to the sheafified
 sectionwise tensor product, where `presheaf_zero_whiskerRight` and `sheafify_map_zero` answer it.
 No affineness and no quasi-coherence. -/
-theorem zero_whiskerRight {F F' G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} :
+theorem zero_whiskerRight {F F' G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} :
     (0 : F ⟶ F') ▷ G = 0 :=
-  have h0 : (sheafify 𝒪 h𝒪).map ((0 : F ⟶ F').val ▷ G.val) = 0 :=
-    (congrArg (sheafify 𝒪 h𝒪).map (presheaf_zero_whiskerRight 𝒪 h𝒪)).trans
+  have h0 : (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map ((0 : F ⟶ F').val ▷ G.val) = 0 :=
+    (congrArg (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (presheaf_zero_whiskerRight 𝒪 h𝒪)).trans
       (sheafify_map_zero 𝒪 h𝒪)
   have key : (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom ≫ (0 : F ⟶ F') ▷ G =
       (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom ≫ (0 : F ⊗ G ⟶ F' ⊗ G) :=
@@ -261,7 +261,7 @@ theorem zero_whiskerRight_modules {F F' G : X.Modules} : (0 : F ⟶ F') ▷ G = 
 
 /-- A morphism of `𝒪_X`-modules that vanishes induces the zero map on sections. -/
 theorem sectionsLinearMap_eq_zero {F F' : X.Modules} {f : F ⟶ F'} (hf : f = 0) (U : X.Opens) :
-    Scheme.Modules.sectionsLinearMap f U = 0 :=
+    AlgebraicGeometry.Scheme.Modules.sectionsLinearMap f U = 0 :=
   hf ▸ LinearMap.ext fun _ ↦ rfl
 
 end Scheme
@@ -272,7 +272,7 @@ section AffineOpen
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
-open Scheme.Modules (sectionsLinearMap)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
 
 variable {X : Scheme.{u}}
 
@@ -314,7 +314,7 @@ section Complex
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
-open Scheme.Modules (sectionsLinearMap)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
 
 variable {X : Scheme.{u}} {κ : Type*} {c : ComplexShape κ}
 

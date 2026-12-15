@@ -64,13 +64,15 @@ universe-correct model of `A'`, as `ULift A'` is in
 * [Stacks Project, Tag 08SB](https://stacks.math.columbia.edu/tag/08SB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- Whiskering with a functor carries homotopic maps of simplicial objects to homotopic maps. -/
 private theorem eqvGen_homotopy_whiskerRight {C D : Type*}
@@ -164,21 +166,21 @@ private theorem exists_homotopyInverse_whiskerLeft_free_standardEndofunctor (A' 
   let C := CommAlgCat.{max u v} A'
   let V := forget C
   let U := free.{u, v} A'
-  let Z : ℕ → (C ⥤ C) := fun n => (adjA.toComonad : C ⥤ C).iterate n
+  let Z : ℕ → (C ⥤ C) := fun n => (CategoryTheory.Functor.iterate (adjA.toComonad : C ⥤ C) n)
   let a := Functor.whiskerRight X.hom ((Functor.whiskeringRight C C (Type (max u v))).obj V)
   let b := Functor.whiskerRight X.hom ((Functor.whiskeringLeft (Type (max u v)) C C).obj U)
   have hND := CategoryTheory.Adjunction.exists_homotopyInverse_whiskered_standardResolution
     adjA Z
     (fun _ => rfl)
-    (fun n j => Godement.face adjA.toComonad.ε n j)
-    (fun n j => Godement.degeneracy adjA.toComonad.δ n j)
+    (fun n j => CategoryTheory.Godement.face adjA.toComonad.ε n j)
+    (fun n j => CategoryTheory.Godement.degeneracy adjA.toComonad.δ n j)
     rfl
-    (fun n => (Godement.Prep.face_zero adjA.toComonad.ε n).trans (Category.id_comp _).symm)
-    (fun n j => (Godement.Prep.face_succ adjA.toComonad.ε n j).trans (by simp))
-    (fun n => (Godement.Prep.degeneracy_zero adjA.toComonad.δ n).trans
-      (eq_id_comp_comp_whiskerRight_id' (K := (adjA.toComonad : C ⥤ C).iterate (n + 1))
+    (fun n => (CategoryTheory.Godement.Prep.face_zero adjA.toComonad.ε n).trans (Category.id_comp _).symm)
+    (fun n j => (CategoryTheory.Godement.Prep.face_succ adjA.toComonad.ε n j).trans (by simp))
+    (fun n => (CategoryTheory.Godement.Prep.degeneracy_zero adjA.toComonad.δ n).trans
+      (eq_id_comp_comp_whiskerRight_id' (K := (CategoryTheory.Functor.iterate (adjA.toComonad : C ⥤ C) (n + 1)))
         (adjA.toComonad : C ⥤ C) (Functor.whiskerLeft (Z n) adjA.toComonad.δ)))
-    (fun n j => (Godement.Prep.degeneracy_succ adjA.toComonad.δ n j).trans (by simp))
+    (fun n j => (CategoryTheory.Godement.Prep.degeneracy_succ adjA.toComonad.δ n j).trans (by simp))
     X
     (standardEndofunctor_obj A')
     (standardEndofunctor_right A')
@@ -419,3 +421,4 @@ end Square
 end CommAlgCat
 
 end
+end Stacks

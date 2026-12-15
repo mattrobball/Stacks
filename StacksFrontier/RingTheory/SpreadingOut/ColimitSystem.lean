@@ -111,7 +111,7 @@ generated. -/
 @[ega "IV 1.3.10" "special case"]
 private theorem exists_finitePresentation_isLocalization_atPrime
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing S]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     ∃ (P : Type u) (_ : CommRing P) (_ : Algebra R P) (_ : Algebra.FinitePresentation R P)
       (_ : Algebra P S) (q : Ideal P) (_ : q.IsPrime) (_ : IsLocalization q.primeCompl S),
       ∀ x : R, algebraMap P S (algebraMap R P x) = algebraMap R S x := by
@@ -1126,7 +1126,7 @@ here as a pair of functors to `CommRingCat` with colimit cocones. -/
 public theorem exists_ringSystem_of_essentiallyOfFinitePresentation
     {R S : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
       (A B : Λ ⥤ CommRingCat.{u}) (φ : A ⟶ B)
       (ρ : A ⟶ (Functor.const Λ).obj (CommRingCat.of R))
@@ -1185,7 +1185,7 @@ public theorem solution
     {R S M : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [AddCommGroup M] [Module S M] [Module.FinitePresentation S M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
       (A B : Λ ⥤ CommRingCat.{u}) (φ : A ⟶ B) (N : Λ ⥤ AddCommGrpCat.{u})
       (_ : ∀ i, Module (B.obj i) (N.obj i))
@@ -1363,11 +1363,11 @@ conclusion also asserts that each structure map `ρ_λ : A.obj i → R` is local
 the source's \"system of local homomorphisms of local rings\" read as a system in the
 category of local rings; it is realized by the construction of 00QU and is not implied
 by (1)–(6). See the module docstring."]
-public theorem RingHom.EssentiallyOfFinitePresentation.exists_isColimit_essFiniteType_module
+public theorem _root_.Stacks.RingHom.EssentiallyOfFinitePresentation.exists_isColimit_essFiniteType_module
     {R S M : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [AddCommGroup M] [Module S M] [Module.FinitePresentation S M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) :
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
       (A B : Λ ⥤ CommRingCat.{u}) (φ : A ⟶ B) (N : Λ ⥤ AddCommGrpCat.{u})
       (_ : ∀ i, Module (B.obj i) (N.obj i))

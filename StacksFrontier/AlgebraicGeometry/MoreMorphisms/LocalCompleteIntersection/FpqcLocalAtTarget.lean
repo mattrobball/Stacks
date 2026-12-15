@@ -70,21 +70,23 @@ covering.
 * [The Stacks Project, Lemma 29.39.2 (04II)](https://stacks.math.columbia.edu/tag/04II)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of a morphism locally of finite type, over an open of the target and to an
 open of the source contained in its preimage, is locally of finite type. -/
-private theorem locallyOfFiniteType_resLE {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+private theorem locallyOfFiniteType_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (U : S.Opens) (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) :
-    LocallyOfFiniteType (f.resLE U V hVU) := by
-  delta Scheme.Hom.resLE
+    AlgebraicGeometry.LocallyOfFiniteType (f.resLE U V hVU) := by
+  delta AlgebraicGeometry.Scheme.Hom.resLE
   infer_instance
 
 /-- Being a local complete intersection morphism is invariant under isomorphisms of the source
@@ -92,7 +94,7 @@ and of the target: an isomorphism is an open immersion, hence Koszul, and Koszul
 compose by Stacks 069J. -/
 instance isLocalCompleteIntersectionMorphism_respectsIso :
     MorphismProperty.RespectsIso
-      (@IsLocalCompleteIntersectionMorphism : MorphismProperty Scheme.{u}) := by
+      (@IsLocalCompleteIntersectionMorphism : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   apply MorphismProperty.RespectsIso.mk
   · intro X Y Z e f hf
     exact isLocalCompleteIntersectionMorphism_comp e.hom f
@@ -117,59 +119,59 @@ covering of its target is Koszul. -/
 @[stacks 069N, sga "2 XII 4.10" "partial"]
 theorem isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      (@IsLocalCompleteIntersectionMorphism : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := by
+      (@IsLocalCompleteIntersectionMorphism : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := by
   refine MorphismProperty.IsLocalAtTarget.mk_of_iff_of_zeroHypercover fun {X S} f 𝒰 ↦
     ⟨fun hf i ↦ ?_, fun hf ↦ ?_⟩
-  · have hflat : Flat (𝒰.f i) := 𝒰.mem₀.2.2 ⟨i⟩
-    have _ : Flat (𝒰.f i) := hflat
+  · have hflat : AlgebraicGeometry.Flat (𝒰.f i) := 𝒰.mem₀.2.2 ⟨i⟩
+    have _ : AlgebraicGeometry.Flat (𝒰.f i) := hflat
     exact isLocalCompleteIntersectionMorphism_pullback_snd f (𝒰.f i) hf
-  · have hft : LocallyOfFiniteType f := by
-      refine MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @LocallyOfFiniteType) 𝒰 ?_
+  · have hft : AlgebraicGeometry.LocallyOfFiniteType f := by
+      refine MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := @AlgebraicGeometry.LocallyOfFiniteType) 𝒰 ?_
       intro i
       have _ := locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism (hf i)
       infer_instance
-    have _ : LocallyOfFiniteType f := hft
+    have _ : AlgebraicGeometry.LocallyOfFiniteType f := hft
     intro x
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
       S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hxW (f ⁻¹ᵁ W).is_open'
-    have _ : IsAffine (Scheme.Opens.toScheme V) := hV
-    have _ : IsAffine (Scheme.Opens.toScheme W) := hW
-    let g : Scheme.Opens.toScheme V ⟶ Scheme.Opens.toScheme W := f.resLE W V hVW
-    have _ : LocallyOfFiniteType g := locallyOfFiniteType_resLE f W V hVW
+    have _ : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme V) := hV
+    have _ : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme W) := hW
+    let g : AlgebraicGeometry.Scheme.Opens.toScheme V ⟶ AlgebraicGeometry.Scheme.Opens.toScheme W := f.resLE W V hVW
+    have _ : AlgebraicGeometry.LocallyOfFiniteType g := locallyOfFiniteType_resLE f W V hVW
     obtain ⟨n, i, hi, hig⟩ := exists_immersion_affineSpace g
-    let P := AffineSpace (ULift.{u} (Fin n)) (Scheme.Opens.toScheme W)
-    let π : P ⟶ S := (P ↘ Scheme.Opens.toScheme W) ≫ Scheme.Opens.ι W
-    have _ : Smooth (P ↘ Scheme.Opens.toScheme W) := smooth_affineSpace_over _ _
-    have _ : IsImmersion i := hi
-    have hcomm : i ≫ π = Scheme.Opens.ι V ≫ f :=
-      calc i ≫ π = (i ≫ (P ↘ Scheme.Opens.toScheme W)) ≫ Scheme.Opens.ι W := by
+    let P := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (AlgebraicGeometry.Scheme.Opens.toScheme W)
+    let π : P ⟶ S := (P ↘ AlgebraicGeometry.Scheme.Opens.toScheme W) ≫ AlgebraicGeometry.Scheme.Opens.ι W
+    have _ : AlgebraicGeometry.Smooth (P ↘ AlgebraicGeometry.Scheme.Opens.toScheme W) := smooth_affineSpace_over _ _
+    have _ : AlgebraicGeometry.IsImmersion i := hi
+    have hcomm : i ≫ π = AlgebraicGeometry.Scheme.Opens.ι V ≫ f :=
+      calc i ≫ π = (i ≫ (P ↘ AlgebraicGeometry.Scheme.Opens.toScheme W)) ≫ AlgebraicGeometry.Scheme.Opens.ι W := by
             rw [Category.assoc]
-        _ = g ≫ Scheme.Opens.ι W := by rw [hig]
-        _ = Scheme.Opens.ι V ≫ f := Scheme.Hom.resLE_comp_ι f hVW
+        _ = g ≫ AlgebraicGeometry.Scheme.Opens.ι W := by rw [hig]
+        _ = AlgebraicGeometry.Scheme.Opens.ι V ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVW
     have hreg : IsKoszulRegularImmersion i := by
-      let Q : MorphismProperty Scheme.{u} :=
-        (fun _ _ j ↦ ∃ hj : IsImmersion j, @IsKoszulRegularImmersion _ _ j hj) ⊓ @QuasiCompact
-      have hQloc : Q.IsLocalAtTarget Scheme.fpqcPrecoverage :=
+      let Q : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+        (fun _ _ j ↦ ∃ hj : AlgebraicGeometry.IsImmersion j, @IsKoszulRegularImmersion _ _ j hj) ⊓ @AlgebraicGeometry.QuasiCompact
+      have hQloc : Q.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage :=
         isLocalAtTarget_koszulRegularImmersion_inf_quasiCompact_fpqc
       have _ : Q.RespectsIso := hQloc.toRespects
       have hdesc : Q i := by
         refine MorphismProperty.IsLocalAtTarget.of_zeroHypercover (P := Q) (𝒰.pullback₁ π) ?_
         intro k
         let c := 𝒰.f k
-        let fV : Scheme.Opens.toScheme V ⟶ S := Scheme.Opens.ι V ≫ f
-        let Vk := pullback fV c
-        let e : pullback i (pullback.fst π c) ≅ Vk :=
+        let fV : AlgebraicGeometry.Scheme.Opens.toScheme V ⟶ S := AlgebraicGeometry.Scheme.Opens.ι V ≫ f
+        let Vk := Limits.pullback fV c
+        let e : Limits.pullback i (pullback.fst π c) ≅ Vk :=
           pullbackRightPullbackFstIso π c i ≪≫ pullback.congrHom hcomm rfl
-        let jbar : Vk ⟶ pullback π c := e.inv ≫ pullback.snd i (pullback.fst π c)
+        let jbar : Vk ⟶ Limits.pullback π c := e.inv ≫ pullback.snd i (pullback.fst π c)
         have heq : e.hom ≫ jbar = pullback.snd i (pullback.fst π c) := by simp [jbar]
         let fVk : Vk ⟶ 𝒰.X k := pullback.snd fV c
-        let vMap : Vk ⟶ pullback f c :=
-          (pullbackRightPullbackFstIso f c (Scheme.Opens.ι V)).inv ≫
-            pullback.snd (Scheme.Opens.ι V) (pullback.fst f c)
-        have _ : IsOpenImmersion vMap := by infer_instance
+        let vMap : Vk ⟶ Limits.pullback f c :=
+          (pullbackRightPullbackFstIso f c (AlgebraicGeometry.Scheme.Opens.ι V)).inv ≫
+            pullback.snd (AlgebraicGeometry.Scheme.Opens.ι V) (pullback.fst f c)
+        have _ : AlgebraicGeometry.IsOpenImmersion vMap := by infer_instance
         have hvMap : vMap ≫ pullback.snd f c = fVk := by
           simp [vMap, fVk, fV, pullbackRightPullbackFstIso_inv_snd_snd, Category.assoc]
         have hfVk : IsLocalCompleteIntersectionMorphism fVk := by
@@ -177,9 +179,9 @@ theorem isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc :
           exact isLocalCompleteIntersectionMorphism_comp vMap (pullback.snd f c)
             (isLocalCompleteIntersectionMorphism_of_isOpenImmersion vMap) (hf k)
         let top : Vk.Opens := ⊤
-        let j0 : top.toScheme ⟶ pullback π c := top.ι ≫ jbar
-        have _ : Smooth (pullback.snd π c) := by infer_instance
-        have _ : IsImmersion j0 := by infer_instance
+        let j0 : top.toScheme ⟶ Limits.pullback π c := top.ι ≫ jbar
+        have _ : AlgebraicGeometry.Smooth (pullback.snd π c) := by infer_instance
+        have _ : AlgebraicGeometry.IsImmersion j0 := by infer_instance
         have hjbar : jbar ≫ pullback.snd π c = fVk := by
           simp [jbar, e, fVk, fV, pullback.congrHom, pullback.map, Category.assoc,
             pullbackRightPullbackFstIso_inv_snd_snd]
@@ -189,7 +191,7 @@ theorem isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc :
           isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
             koszulRegularCompSmooth_of_smoothTarget fVk
             (pullback.snd π c) top j0 hfVk hj0
-        have _ : IsIso top.ι := (Scheme.topIso Vk).isIso_hom
+        have _ : IsIso top.ι := (AlgebraicGeometry.Scheme.topIso Vk).isIso_hom
         change Q (pullback.snd i (pullback.fst π c))
         rw [← heq]
         exact (MorphismProperty.cancel_left_of_respectsIso Q e.hom jbar).mpr
@@ -205,14 +207,15 @@ change along every member of a given fpqc covering of its target is one.
 This spells out both directions of
 `AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc`. -/
 @[sga "2 XII 4.10" "partial"]
-theorem isLocalCompleteIntersectionMorphism_iff_of_fpqcCover {X S : Scheme.{u}} (f : X ⟶ S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage S) :
+theorem isLocalCompleteIntersectionMorphism_iff_of_fpqcCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     IsLocalCompleteIntersectionMorphism f ↔
       ∀ i, IsLocalCompleteIntersectionMorphism (pullback.snd f (𝒰.f i)) :=
   have := isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc
   MorphismProperty.IsLocalAtTarget.iff_of_zeroHypercover
-    (P := (@IsLocalCompleteIntersectionMorphism : MorphismProperty Scheme.{u})) 𝒰
+    (P := (@IsLocalCompleteIntersectionMorphism : MorphismProperty AlgebraicGeometry.Scheme.{u})) 𝒰
 
 end AlgebraicGeometry
 
 end
+end Stacks

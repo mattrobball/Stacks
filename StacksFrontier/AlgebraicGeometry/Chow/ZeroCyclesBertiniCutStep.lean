@@ -57,7 +57,7 @@ theorem baseRingHom_apply_eq (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ 
 the same vector space. -/
 def globalSectionsLinearEquiv (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     (F : X.Modules) :
-    Stacks.Bertini.globalSections k f F ≃ₗ[k] globalSectionsOverField k f F where
+    Stacks.Bertini.globalSections k f F ≃ₗ[k] AlgebraicGeometry.globalSectionsOverField k f F where
   toFun x := x
   invFun x := x
   map_add' _ _ := rfl
@@ -75,7 +75,7 @@ theorem finiteDimensional_vanishingSections (k : Type u) [Field k] {X : Scheme.{
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (tensorPowModule X L m) := isInvertibleModule_tensorPowModule X L m
-  have : (tensorPowModule X L m).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (tensorPowModule X L m)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X _
   have : FiniteDimensional k (Stacks.Bertini.globalSections k f (tensorPowModule X L m)) :=
     LinearEquiv.finiteDimensional (globalSectionsLinearEquiv k f _).symm
@@ -155,7 +155,7 @@ theorem exists_cut_step {k : Type u} [Field k] [Infinite k] {X : Scheme.{u}}
   have : CompactSpace T.subscheme := QuasiCompact.compactSpace_of_compactSpace T.subschemeι
   have : IsLocallyNoetherian T.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (T.subschemeι ≫ f)
-  have : IsNoetherian T.subscheme := {}
+  have : AlgebraicGeometry.IsNoetherian T.subscheme := {}
   let G : Set T.subscheme := {η | η ∈ genericPoints T.subscheme ∧ T.subschemeι η ∉ I.support}
   have : Finite G := ((genericPoints.finite
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).subset

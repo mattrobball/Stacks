@@ -63,7 +63,7 @@ namespace AlgebraicGeometry
 /-! ### Identifications of schemes -/
 
 /-- The underlying map of an identification of two schemes is a homeomorphism. -/
-theorem isHomeomorph_base_eqToHom {X Y : Scheme.{u}} (e : X = Y) :
+theorem _root_.Stacks.AlgebraicGeometry.isHomeomorph_base_eqToHom {X Y : Scheme.{u}} (e : X = Y) :
     IsHomeomorph (eqToHom e).base := by
   cases e
   exact IsHomeomorph.id
@@ -72,8 +72,8 @@ theorem isHomeomorph_base_eqToHom {X Y : Scheme.{u}} (e : X = Y) :
 
 /-- The morphism of spectra induced by a purely inseparable extension of fields is universally
 injective. -/
-alias universallyInjective_specMap_algebraMap :=
-  universallyInjective_specMap_of_isPurelyInseparable
+alias _root_.Stacks.AlgebraicGeometry.universallyInjective_specMap_algebraMap :=
+  Stacks.AlgebraicGeometry.universallyInjective_specMap_of_isPurelyInseparable
 
 namespace GroupoidScheme
 
@@ -83,9 +83,9 @@ variable {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
 
 /-- The morphism between the iterated fibre products carrying the arrows of two restrictions
 induced by a morphism of groupoid schemes compatible with the restricting maps. -/
-noncomputable def restrictionArrowsMap (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
     (g₁ : U' ⟶ G₁.objects) (g₂ : U' ⟶ G₂.objects) (hg : g₁ ≫ F.mapObjects = g₂) :
-    restrictionArrows G₁ g₁ ⟶ restrictionArrows G₂ g₂ :=
+    Stacks.AlgebraicGeometry.restrictionArrows G₁ g₁ ⟶ Stacks.AlgebraicGeometry.restrictionArrows G₂ g₂ :=
   pullback.map (pullback.snd g₁ G₁.target) (pullback.fst G₁.source g₁)
     (pullback.snd g₂ G₂.target) (pullback.fst G₂.source g₂)
     (pullback.map g₁ G₁.target g₂ G₂.target (𝟙 U') F.mapArrows F.mapObjects
@@ -97,46 +97,46 @@ noncomputable def restrictionArrowsMap (F : GroupoidScheme.Hom G₁ G₂) {U' : 
 
 /-- `AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap` is compatible with the source maps
 of the two restrictions. -/
-theorem restrictionArrowsMap_comp_restrictionSource (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionSource (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
     (g₁ : U' ⟶ G₁.objects) (g₂ : U' ⟶ G₂.objects) (hg : g₁ ≫ F.mapObjects = g₂) :
-    restrictionArrowsMap F g₁ g₂ hg ≫ restrictionSource G₂ g₂ = restrictionSource G₁ g₁ := by
-  dsimp [restrictionArrowsMap, restrictionSource, restrictionArrows, pullback.map]
+    Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫ Stacks.AlgebraicGeometry.restrictionSource G₂ g₂ = Stacks.AlgebraicGeometry.restrictionSource G₁ g₁ := by
+  dsimp [Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap, Stacks.AlgebraicGeometry.restrictionSource, Stacks.AlgebraicGeometry.restrictionArrows, pullback.map]
   simp only [Category.assoc, pullback.lift_snd_assoc, pullback.lift_snd, Category.comp_id]
 
 /-- `AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap` is compatible with the target maps
 of the two restrictions. -/
-theorem restrictionArrowsMap_comp_restrictionTarget (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionTarget (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
     (g₁ : U' ⟶ G₁.objects) (g₂ : U' ⟶ G₂.objects) (hg : g₁ ≫ F.mapObjects = g₂) :
-    restrictionArrowsMap F g₁ g₂ hg ≫ restrictionTarget G₂ g₂ = restrictionTarget G₁ g₁ := by
-  dsimp [restrictionArrowsMap, restrictionTarget, restrictionArrows, pullback.map]
+    Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫ Stacks.AlgebraicGeometry.restrictionTarget G₂ g₂ = Stacks.AlgebraicGeometry.restrictionTarget G₁ g₁ := by
+  dsimp [Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap, Stacks.AlgebraicGeometry.restrictionTarget, Stacks.AlgebraicGeometry.restrictionArrows, pullback.map]
   simp only [Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst, Category.comp_id]
 
 /-- `AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap` is compatible with the canonical
 maps to the two unrestricted arrow schemes. -/
-theorem restrictionArrowsMap_comp_restrictionArrowsToArrows (F : GroupoidScheme.Hom G₁ G₂)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionArrowsToArrows (F : GroupoidScheme.Hom G₁ G₂)
     {U' : Over S} (g₁ : U' ⟶ G₁.objects) (g₂ : U' ⟶ G₂.objects)
     (hg : g₁ ≫ F.mapObjects = g₂) :
-    restrictionArrowsMap F g₁ g₂ hg ≫ restrictionArrowsToArrows G₂ g₂ =
-      restrictionArrowsToArrows G₁ g₁ ≫ F.mapArrows := by
-  dsimp [restrictionArrowsMap, restrictionArrowsToArrows, restrictionArrows, pullback.map]
+    Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫ Stacks.AlgebraicGeometry.restrictionArrowsToArrows G₂ g₂ =
+      Stacks.AlgebraicGeometry.restrictionArrowsToArrows G₁ g₁ ≫ F.mapArrows := by
+  dsimp [Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap, Stacks.AlgebraicGeometry.restrictionArrowsToArrows, Stacks.AlgebraicGeometry.restrictionArrows, pullback.map]
   simp only [Category.assoc, pullback.lift_fst_assoc, pullback.lift_snd]
 
 /-- The source of the composite of two composable generalized arrows `f` and `g` is the source of
 `g`. -/
-theorem compose_comp_source (G : GroupoidScheme S) {T : Over S} {f g : T ⟶ G.arrows}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_source (G : GroupoidScheme S) {T : Over S} {f g : T ⟶ G.arrows}
     (w : f ≫ G.source = g ≫ G.target) : G.compose f g w ≫ G.source = g ≫ G.source := by
   change (pullback.lift f g w ≫ G.comp) ≫ G.source = _
   rw [Category.assoc, G.source_comp, ← Category.assoc, pullback.lift_snd]
 
 /-- The target of the composite of two composable generalized arrows `f` and `g` is the target of
 `f`. -/
-theorem compose_comp_target (G : GroupoidScheme S) {T : Over S} {f g : T ⟶ G.arrows}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_target (G : GroupoidScheme S) {T : Over S} {f g : T ⟶ G.arrows}
     (w : f ≫ G.source = g ≫ G.target) : G.compose f g w ≫ G.target = f ≫ G.target := by
   change (pullback.lift f g w ≫ G.comp) ≫ G.target = _
   rw [Category.assoc, G.target_comp, ← Category.assoc, pullback.lift_fst]
 
 /-- A morphism of groupoid schemes sends composable generalized arrows to composable ones. -/
-theorem mapArrows_composable {G H : GroupoidScheme S} (F : GroupoidScheme.Hom G H) {T : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_composable {G H : GroupoidScheme S} (F : GroupoidScheme.Hom G H) {T : Over S}
     {f g : T ⟶ G.arrows} (w : f ≫ G.source = g ≫ G.target) :
     (f ≫ F.mapArrows) ≫ H.source = (g ≫ F.mapArrows) ≫ H.target := by
   rw [Category.assoc, Category.assoc, F.map_source, F.map_target, ← Category.assoc,
@@ -144,7 +144,7 @@ theorem mapArrows_composable {G H : GroupoidScheme S} (F : GroupoidScheme.Hom G 
 
 /-- A pair of maps compatible with source and target which lies over a morphism of groupoid
 schemes, along a morphism whose evaluations are fully faithful, preserves identities. -/
-theorem comp_identity_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : GroupoidScheme.Hom H₁ G₁)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.comp_identity_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : GroupoidScheme.Hom H₁ G₁)
     (b : GroupoidScheme.Hom H₂ G₂) (F : GroupoidScheme.Hom G₁ G₂)
     {mapObj : H₁.objects ⟶ H₂.objects} {mapArr : H₁.arrows ⟶ H₂.arrows}
     (hsource : mapArr ≫ H₂.source = H₁.source ≫ mapObj)
@@ -192,7 +192,7 @@ theorem comp_identity_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : Gr
 
 /-- A pair of maps compatible with source and target which lies over a morphism of groupoid
 schemes, along a morphism whose evaluations are fully faithful, preserves composition. -/
-theorem compose_comp_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : GroupoidScheme.Hom H₁ G₁)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : GroupoidScheme.Hom H₁ G₁)
     (b : GroupoidScheme.Hom H₂ G₂) (F : GroupoidScheme.Hom G₁ G₂)
     {mapObj : H₁.objects ⟶ H₂.objects} {mapArr : H₁.arrows ⟶ H₂.arrows}
     (hsource : mapArr ≫ H₂.source = H₁.source ≫ mapObj)
@@ -204,13 +204,13 @@ theorem compose_comp_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : Gro
     H₁.compose f g w ≫ mapArr = H₂.compose (f ≫ mapArr) (g ≫ mapArr) w' := by
   let leftHom : H₂.EvaluationHom ((g ≫ H₁.source) ≫ mapObj) ((f ≫ H₁.target) ≫ mapObj) :=
     { arrow := H₁.compose f g w ≫ mapArr
-      source_eq := by rw [Category.assoc, hsource, ← Category.assoc, compose_comp_source H₁ w]
-      target_eq := by rw [Category.assoc, htarget, ← Category.assoc, compose_comp_target H₁ w] }
+      source_eq := by rw [Category.assoc, hsource, ← Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_source H₁ w]
+      target_eq := by rw [Category.assoc, htarget, ← Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_target H₁ w] }
   let rightHom : H₂.EvaluationHom ((g ≫ H₁.source) ≫ mapObj) ((f ≫ H₁.target) ≫ mapObj) :=
     { arrow := H₂.compose (f ≫ mapArr) (g ≫ mapArr) w'
-      source_eq := by rw [compose_comp_source H₂ w', Category.assoc, hsource, ← Category.assoc]
-      target_eq := by rw [compose_comp_target H₂ w', Category.assoc, htarget, ← Category.assoc] }
-  have wA := mapArrows_composable a w
+      source_eq := by rw [Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_source H₂ w', Category.assoc, hsource, ← Category.assoc]
+      target_eq := by rw [Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_target H₂ w', Category.assoc, htarget, ← Category.assoc] }
+  have wA := Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_composable a w
   have heq : ∀ h : T ⟶ H₁.arrows,
       (h ≫ a.mapArrows) ≫ F.mapArrows = (h ≫ mapArr) ≫ b.mapArrows := fun h => by
     simp [harrows]
@@ -225,10 +225,10 @@ theorem compose_comp_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : Gro
       _ = G₁.compose (f ≫ a.mapArrows) (g ≫ a.mapArrows) wA ≫ F.mapArrows := by
         simpa [Category.assoc] using congrArg (fun q => q ≫ F.mapArrows) (a.map_comp T f g w wA)
       _ = G₂.compose ((f ≫ a.mapArrows) ≫ F.mapArrows) ((g ≫ a.mapArrows) ≫ F.mapArrows)
-            (mapArrows_composable F wA) :=
+            (Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_composable F wA) :=
         F.map_comp T _ _ wA _
       _ = G₂.compose ((f ≫ mapArr) ≫ b.mapArrows) ((g ≫ mapArr) ≫ b.mapArrows)
-            (mapArrows_composable b w') := by simp only [heq f, heq g]
+            (Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_composable b w') := by simp only [heq f, heq g]
       _ = H₂.compose (f ≫ mapArr) (g ≫ mapArr) w' ≫ b.mapArrows :=
         (b.map_comp T _ _ w' _).symm
   exact congrArg (fun q => q.arrow) ((Classical.choice (hff T)).map_injective himage)
@@ -236,37 +236,37 @@ theorem compose_comp_eq_of_fullyFaithful {H₁ H₂ : GroupoidScheme S} (a : Gro
 /-- The restriction of a morphism of groupoid schemes along two compatible maps to the object
 schemes, together with the identification of its map on objects and the commuting square with
 the canonical morphisms from the two restrictions. -/
-noncomputable def restrictHom (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.restrictHom (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
     (g₁ : U' ⟶ G₁.objects) (g₂ : U' ⟶ G₂.objects) (hg : g₁ ≫ F.mapObjects = g₂) :
-    { F' : GroupoidScheme.Hom (GroupoidScheme.restrict G₁ g₁).groupoid
-        (GroupoidScheme.restrict G₂ g₂).groupoid //
-      F'.mapObjects = eqToHom ((GroupoidScheme.restrict G₁ g₁).objects_eq.trans
-        (GroupoidScheme.restrict G₂ g₂).objects_eq.symm) ∧
-      F'.mapArrows.left ≫ (GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left =
-        (GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left ≫ F.mapArrows.left } := by
+    { F' : GroupoidScheme.Hom (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).groupoid
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).groupoid //
+      F'.mapObjects = eqToHom ((Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).objects_eq.trans
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).objects_eq.symm) ∧
+      F'.mapArrows.left ≫ (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left =
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left ≫ F.mapArrows.left } := by
   classical
-  let A := GroupoidScheme.restrict G₁ g₁
-  let B := GroupoidScheme.restrict G₂ g₂
+  let A := Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁
+  let B := Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂
   let mapObj := eqToHom A.objects_eq ≫ eqToHom B.objects_eq.symm
-  let mapArr := eqToHom A.arrows_eq ≫ restrictionArrowsMap F g₁ g₂ hg ≫ eqToHom B.arrows_eq.symm
+  let mapArr := eqToHom A.arrows_eq ≫ Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫ eqToHom B.arrows_eq.symm
   have hsource : mapArr ≫ B.groupoid.source = A.groupoid.source ≫ mapObj := by
-    change (eqToHom A.arrows_eq ≫ restrictionArrowsMap F g₁ g₂ hg ≫
+    change (eqToHom A.arrows_eq ≫ Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫
       eqToHom B.arrows_eq.symm) ≫ B.groupoid.source =
       A.groupoid.source ≫ eqToHom A.objects_eq ≫ eqToHom B.objects_eq.symm
     rw [A.source_eq, B.source_eq]
     simpa only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
       Category.id_comp] using
       congrArg (fun q => eqToHom A.arrows_eq ≫ q ≫ eqToHom B.objects_eq.symm)
-        (restrictionArrowsMap_comp_restrictionSource F g₁ g₂ hg)
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionSource F g₁ g₂ hg)
   have htarget : mapArr ≫ B.groupoid.target = A.groupoid.target ≫ mapObj := by
-    change (eqToHom A.arrows_eq ≫ restrictionArrowsMap F g₁ g₂ hg ≫
+    change (eqToHom A.arrows_eq ≫ Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap F g₁ g₂ hg ≫
       eqToHom B.arrows_eq.symm) ≫ B.groupoid.target =
       A.groupoid.target ≫ eqToHom A.objects_eq ≫ eqToHom B.objects_eq.symm
     rw [A.target_eq, B.target_eq]
     simpa only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
       Category.id_comp] using
       congrArg (fun q => eqToHom A.arrows_eq ≫ q ≫ eqToHom B.objects_eq.symm)
-        (restrictionArrowsMap_comp_restrictionTarget F g₁ g₂ hg)
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionTarget F g₁ g₂ hg)
   have hobjects : mapObj ≫ B.hom.mapObjects = A.hom.mapObjects ≫ F.mapObjects := by
     rw [A.mapObjects_eq, B.mapObjects_eq]
     dsimp [mapObj]
@@ -280,11 +280,11 @@ noncomputable def restrictHom (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
     rw [A.mapArrows_eq, B.mapArrows_eq]
     dsimp [mapArr]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
-    rw [restrictionArrowsMap_comp_restrictionArrowsToArrows]
+    rw [Stacks.AlgebraicGeometry.GroupoidScheme.restrictionArrowsMap_comp_restrictionArrowsToArrows]
   refine ⟨⟨mapObj, mapArr, hsource, htarget,
-    comp_identity_eq_of_fullyFaithful A.hom B.hom F hsource htarget hobjects harrows
+    Stacks.AlgebraicGeometry.GroupoidScheme.comp_identity_eq_of_fullyFaithful A.hom B.hom F hsource htarget hobjects harrows
       B.evaluation_fullyFaithful,
-    compose_comp_eq_of_fullyFaithful A.hom B.hom F hsource htarget harrows
+    Stacks.AlgebraicGeometry.GroupoidScheme.compose_comp_eq_of_fullyFaithful A.hom B.hom F hsource htarget harrows
       B.evaluation_fullyFaithful⟩, ?_, ?_⟩
   · dsimp [mapObj]
     simp only [eqToHom_trans]
@@ -296,39 +296,39 @@ noncomputable def restrictHom (F : GroupoidScheme.Hom G₁ G₂) {U' : Over S}
 morphism from the spectrum of another field which is universally injective does not change the
 underlying topological space of the arrow scheme: the canonical morphism on arrow schemes is
 surjective, universally open and universally injective. -/
-theorem isHomeomorph_mapArrows_restrict (G : GroupoidScheme S) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isHomeomorph_mapArrows_restrict (G : GroupoidScheme S) {U' : Over S}
     (g : U' ⟶ G.objects) (k k' : Type u) [Field k] [Field k']
     (_ : G.objects.left ≅ Spec (.of k)) (_ : U'.left ≅ Spec (.of k'))
     [UniversallyInjective g.left] :
-    IsHomeomorph (GroupoidScheme.restrict G g).hom.mapArrows.left.base := by
+    IsHomeomorph (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).hom.mapArrows.left.base := by
   have hobjects := ‹G.objects.left ≅ Spec (.of k)›
   have hU' := ‹U'.left ≅ Spec (.of k')›
-  have : UniversallyOpen (restrictionArrowsToArrows G g).left := by
-    convert universallyOpen_restrictionDiagramMorphisms G g k k' hobjects hU' (11 : Fin 12)
-      using 1 <;> simp [restrictionDiagramMorphisms]
-  have : Surjective (restrictionArrowsToArrows G g).left := by
-    convert surjective_restrictionDiagramMorphisms G g k k' hobjects hU' (11 : Fin 12)
-      using 1 <;> simp [restrictionDiagramMorphisms]
-  have : UniversallyInjective (restrictionArrowsToArrows G g).left := by
+  have : UniversallyOpen (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left := by
+    convert Stacks.AlgebraicGeometry.universallyOpen_restrictionDiagramMorphisms G g k k' hobjects hU' (11 : Fin 12)
+      using 1 <;> simp [Stacks.AlgebraicGeometry.restrictionDiagramMorphisms]
+  have : Surjective (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left := by
+    convert Stacks.AlgebraicGeometry.surjective_restrictionDiagramMorphisms G g k k' hobjects hU' (11 : Fin 12)
+      using 1 <;> simp [Stacks.AlgebraicGeometry.restrictionDiagramMorphisms]
+  have : UniversallyInjective (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left := by
     have h₁ : UniversallyInjective (pullback.snd g G.target).left :=
-      overFibreProduct_snd _ _ inferInstance
+      Stacks.AlgebraicGeometry.overFibreProduct_snd _ _ inferInstance
     have h₂ : UniversallyInjective (pullback.fst G.source g).left :=
-      overFibreProduct_fst _ _ inferInstance
-    simpa only [restrictionArrowsToArrows, restrictionArrows] using
-      overFibreProduct_comp _ _ (overFibreProduct_fst _ _ h₂) h₁
-  have hproj : IsHomeomorph (restrictionArrowsToArrows G g).left.base :=
-    ⟨(restrictionArrowsToArrows G g).left.continuous,
-      (restrictionArrowsToArrows G g).left.isOpenMap,
-      ⟨(restrictionArrowsToArrows G g).left.injective,
-        (restrictionArrowsToArrows G g).left.surjective⟩⟩
-  have hcast : IsHomeomorph (eqToHom (GroupoidScheme.restrict G g).arrows_eq).left.base := by
+      Stacks.AlgebraicGeometry.overFibreProduct_fst _ _ inferInstance
+    simpa only [Stacks.AlgebraicGeometry.restrictionArrowsToArrows, Stacks.AlgebraicGeometry.restrictionArrows] using
+      Stacks.AlgebraicGeometry.overFibreProduct_comp _ _ (Stacks.AlgebraicGeometry.overFibreProduct_fst _ _ h₂) h₁
+  have hproj : IsHomeomorph (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left.base :=
+    ⟨(Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left.continuous,
+      (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left.isOpenMap,
+      ⟨(Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left.injective,
+        (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left.surjective⟩⟩
+  have hcast : IsHomeomorph (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).arrows_eq).left.base := by
     simpa only [Over.eqToHom_left] using
-      isHomeomorph_base_eqToHom (congrArg Over.left (GroupoidScheme.restrict G g).arrows_eq)
-  have hmap : (GroupoidScheme.restrict G g).hom.mapArrows.left =
-      (eqToHom (GroupoidScheme.restrict G g).arrows_eq).left ≫
-        (restrictionArrowsToArrows G g).left := by
+      Stacks.AlgebraicGeometry.isHomeomorph_base_eqToHom (congrArg Over.left (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).arrows_eq)
+  have hmap : (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).hom.mapArrows.left =
+      (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).arrows_eq).left ≫
+        (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g).left := by
     simpa only [Over.comp_left] using
-      congrArg Over.Hom.left (GroupoidScheme.restrict G g).mapArrows_eq
+      congrArg Over.Hom.left (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).mapArrows_eq
   rw [hmap]
   exact hproj.comp hcast
 

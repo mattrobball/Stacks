@@ -68,8 +68,8 @@ its right adjoint over `Λ₁` and over `Λ₂` ([Stacks, Tag 0G2C]),
 theorem upperShriek_restrictScalars (n : ℕ) (hn : 0 < n) (hΛ₁ : (n : Λ₁) = 0)
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y] :
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ j : CompactificationOf (Over.mk f),
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ j : AlgebraicGeometry.CompactificationOf (Over.mk f),
         letI := DerivedUpperShriek.isLeftAdjoint_derivedLowerShriekUnbounded Λ₁ n hn hΛ₁ f j
         letI := DerivedUpperShriek.isLeftAdjoint_derivedLowerShriekUnbounded Λ₂ n hn
           (natCast_eq_zero_of_ringHom φ hΛ₁) f j
@@ -78,7 +78,7 @@ theorem upperShriek_restrictScalars (n : ℕ) (hn : 0 < n) (hΛ₁ : (n : Λ₁)
           derivedRestrictScalars.{u, 0} φ Y ⋙
             (derivedLowerShriekUnbounded.{u, 0} f j Λ₁).rightAdjoint) := by
   refine ⟨?_, fun j => ?_⟩
-  · obtain ⟨j, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f
+  · obtain ⟨j, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f
     exact ⟨j⟩
   · have htors : ∀ x : Λ₁, ∃ m : ℕ, 0 < m ∧ (m : Λ₁) * x = 0 :=
       fun x => ⟨n, hn, by rw [hΛ₁, zero_mul]⟩

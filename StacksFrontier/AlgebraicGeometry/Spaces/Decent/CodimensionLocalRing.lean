@@ -36,19 +36,21 @@ in `|X|` is the dimension of the local ring of `X` at `ξ`.
 * [Stacks Project, Tag 0ED1](https://stacks.math.columbia.edu/tag/0ED1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] specializationOrder
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Coheight along an étale chart -/
@@ -59,7 +61,7 @@ theorem coheight_pointsMap_eq (hX : IsAlgebraicSpace B S hS X)
     (hfib : HasFiniteChartFibersAtEveryPoint B S hS X) (U : BigFppfOver B S hS)
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     [T0Space (points B S hS X)] [T0Space (points B S hS (yoneda.obj U))]
     (u : points B S hS (yoneda.obj U)) :
@@ -107,10 +109,11 @@ theorem codimension_eq_localRingDimension (hX : IsAlgebraicSpace B S hS X)
       (coheight (pointsToScheme B S hS U u) : WithBot ℕ∞) := by
     rw [localRingDimension_eq_of_chartPoint B S hS hX U φ hφ _ ξ
       (by rw [← huξ]; exact chartPoint_pointsToScheme B S hS U φ u)]
-    exact ringKrullDim_stalk_eq_coheight _
+    exact AlgebraicGeometry.ringKrullDim_stalk_eq_coheight _
   rw [h1, h2, ← h3]
   exact_mod_cast h4.symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

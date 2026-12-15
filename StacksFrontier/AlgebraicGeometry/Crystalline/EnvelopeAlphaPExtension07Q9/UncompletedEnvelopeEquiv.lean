@@ -33,6 +33,7 @@ zero of the cosimplicial envelopes.
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,7 +45,7 @@ attribute [local instance high]
 
 noncomputable section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v w
 
@@ -54,7 +55,7 @@ namespace Crystalline
 
 section Uncompleted
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 variable {s : AffineCrystallineSituation.{u, v}} {c : s.C} {κ κ' : Type w}
   {g : MvPolynomial κ s.A →ₐ[s.A] s.C}
@@ -79,7 +80,7 @@ public def alphaPVariableValue₀ (ct : MvPolynomial κ s.A) (o : Option κ) :
   o.elim (zElt _ s.p _) fun k =>
     algebraMap (polynomialDividedPowerEnvelope s g).object
       (primeRing (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct))
-      ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (X k))
+      ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (_root_.MvPolynomial.X k))
 
 variable (g e) in
 /-- The ring map `P' → E[z]⟨ξ⟩/(ξ - (z^p - c̃))` sending `z` to `z`. -/
@@ -95,7 +96,7 @@ public theorem alphaPPolynomialMap₀_C (ct : MvPolynomial κ s.A) (a : s.A) :
 
 /-- The map `P' → E[z]⟨ξ⟩/⋯` on the variables. -/
 public theorem alphaPPolynomialMap₀_X (ct : MvPolynomial κ s.A) (o : Option κ) :
-    alphaPPolynomialMap₀ g e ct (X (e o)) = alphaPVariableValue₀ g ct o := by
+    alphaPPolynomialMap₀ g e ct (_root_.MvPolynomial.X (e o)) = alphaPVariableValue₀ g ct o := by
   rw [alphaPPolynomialMap₀, eval₂Hom_X', Equiv.symm_apply_apply]
 
 /-- On constants, the algebra map of the envelope is its structure map. -/
@@ -126,8 +127,8 @@ public theorem alphaPPolynomialMap₀_rename (ct x : MvPolynomial κ s.A) :
       rfl
   exact RingHom.congr_fun h x
 
-variable (hg : Function.Surjective g) (hnone : g' (X (e none)) = alphaPRoot s c)
-  (hsome : ∀ k, g' (X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (X k)))
+variable (hg : Function.Surjective g) (hnone : g' (_root_.MvPolynomial.X (e none)) = alphaPRoot s c)
+  (hsome : ∀ k, g' (_root_.MvPolynomial.X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (_root_.MvPolynomial.X k)))
   {ct : MvPolynomial κ s.A} (hct : g ct = c)
 
 /-- The reduction `P → E → E[z]⟨ξ⟩/⋯ → (E[z]⟨ξ⟩/⋯)/J'`. -/
@@ -294,11 +295,11 @@ include hnone hsome hct in
 /-- `z^p - c̃` lies in the divided power ideal of `E'`. -/
 public theorem alphaPRoot_pow_sub_mem₀ :
     (polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-        (X (e none) ^ s.p - rename (e ∘ some) ct) ∈
+        (_root_.MvPolynomial.X (e none) ^ s.p - rename (e ∘ some) ct) ∈
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object.ideal := by
   refine (polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.ideal_comp
     (Ideal.mem_map_of_mem _ ?_)
-  change g' (X (e none) ^ s.p - rename (e ∘ some) ct) = 0
+  change g' (_root_.MvPolynomial.X (e none) ^ s.p - rename (e ∘ some) ct) = 0
   rw [map_sub, map_pow, hnone, alphaP_rename_mem_ker hsome, hct, alphaPRoot]
   change Ideal.Quotient.mk _ (Polynomial.X ^ s.p) - Ideal.Quotient.mk _ (Polynomial.C c) = 0
   rw [← map_sub, Ideal.Quotient.eq_zero_iff_mem]
@@ -308,7 +309,7 @@ public theorem alphaPRoot_pow_sub_mem₀ :
 public def xiToEnvelope₀ :
     DPMorphism (xiDPRing (polynomialDividedPowerEnvelope s g).object).dividedPowers
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object.dividedPowers :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     (polynomialDividedPowerEnvelope s g).object Unit
     (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object
     (alphaPEnvelopeMap hsome) (fun _ => ⟨_, alphaPRoot_pow_sub_mem₀ hnone hsome hct⟩)).exists.choose
@@ -316,12 +317,12 @@ public def xiToEnvelope₀ :
 /-- The map `E⟨ξ⟩ → E'` extends `E → E'` and sends `ξ` to `z^p - c̃`. -/
 public theorem xiToEnvelope₀_spec :
     (xiToEnvelope₀ hnone hsome hct).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
       alphaPEnvelopeMap hsome ∧
     xiToEnvelope₀ hnone hsome hct (xi (polynomialDividedPowerEnvelope s g).object) =
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-        (X (e none) ^ s.p - rename (e ∘ some) ct) :=
-  let h := (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+        (_root_.MvPolynomial.X (e none) ^ s.p - rename (e ∘ some) ct) :=
+  let h := (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     (polynomialDividedPowerEnvelope s g).object Unit
     (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object
     (alphaPEnvelopeMap hsome)
@@ -340,7 +341,7 @@ public theorem xiToEnvelope₀_eval₂_primePoly :
     (primePoly (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct)).eval₂
       (xiToEnvelope₀ hnone hsome hct).toRingHom
       ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-        (X (e none))) = 0 := by
+        (_root_.MvPolynomial.X (e none))) = 0 := by
   rw [primePoly, Polynomial.eval₂_sub, Polynomial.eval₂_sub, Polynomial.eval₂_X_pow,
     Polynomial.eval₂_C, Polynomial.eval₂_C]
   change _ - xiToEnvelope₀ hnone hsome hct (xi _) -
@@ -354,14 +355,14 @@ public def alphaPPrimeToEnvelope₀ :
     primeRing (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) →+*
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object :=
   AdjoinRoot.lift (xiToEnvelope₀ hnone hsome hct).toRingHom
-    ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom (X (e none)))
+    ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom (_root_.MvPolynomial.X (e none)))
     (xiToEnvelope₀_eval₂_primePoly hnone hsome hct)
 
 /-- The map back sends `z` to the class of `z`. -/
 public theorem alphaPPrimeToEnvelope₀_zElt :
     alphaPPrimeToEnvelope₀ hnone hsome hct (zElt _ s.p (alphaPLift g ct)) =
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-        (X (e none)) :=
+        (_root_.MvPolynomial.X (e none)) :=
   AdjoinRoot.lift_root _
 
 /-- The structure map `E → E[z]⟨ξ⟩/⋯` factors through `E⟨ξ⟩`. -/
@@ -393,7 +394,7 @@ public theorem alphaPPrimeToEnvelope₀_isDPMorphism :
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object.dividedPowers
       (Polynomial.eval₂RingHom (xiToEnvelope₀ hnone hsome hct).toRingHom
         ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-          (X (e none)))) :=
+          (_root_.MvPolynomial.X (e none)))) :=
     IsDPMorphism.of_comp
       (hI := (xiDPRing (polynomialDividedPowerEnvelope s g).object).dividedPowers)
       (hJ := (zPolyDPRing (polynomialDividedPowerEnvelope s g).object).dividedPowers)
@@ -438,7 +439,7 @@ public theorem alphaPPrimeToEnvelope₀_comp
       | some k =>
         change alphaPPrimeToEnvelope₀ hnone hsome hct
           (algebraMap (polynomialDividedPowerEnvelope s g).object _
-            ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (X k))) = _
+            ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom (_root_.MvPolynomial.X k))) = _
         rw [alphaPPrimeToEnvelope₀_algebraMap, alphaPEnvelopeMap_algebraMap, rename_X]
         rfl
   have h := (polynomialDividedPowerEnvelope (alphaPSituation s c) g').dpMorphism_ext
@@ -459,17 +460,17 @@ public theorem alphaPEnvelopeToPrime₀_comp
   have hxi : ∀ y : XiAlg (polynomialDividedPowerEnvelope s g).object,
       alphaPEnvelopeToPrime₀ hg hnone hsome hct (xiToEnvelope₀ hnone hsome hct y) =
         AdjoinRoot.of _ y := by
-    have hU := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+    have hU := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
       (polynomialDividedPowerEnvelope s g).object Unit
       (primeDPRing (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) s.p_ne_zero)
       ((alphaPEnvelopeToPrime₀ hg hnone hsome hct).comp (alphaPEnvelopeMap hsome))
       (fun _ => ⟨_, xiElt_one_zero_mem _ s.p (alphaPLift g ct) s.p_ne_zero⟩)
     have h1 : ((alphaPEnvelopeToPrime₀ hg hnone hsome hct).comp
         (xiToEnvelope₀ hnone hsome hct)).comp
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+          (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
         (alphaPEnvelopeToPrime₀ hg hnone hsome hct).comp (alphaPEnvelopeMap hsome) ∧
         ∀ i : Unit, ((alphaPEnvelopeToPrime₀ hg hnone hsome hct).comp
-          (xiToEnvelope₀ hnone hsome hct)) (dividedPowerPolynomialVariable _ i) =
+          (xiToEnvelope₀ hnone hsome hct)) (DividedPowers.dividedPowerPolynomialVariable _ i) =
           xiElt (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) 1 0 := by
       refine ⟨?_, fun _ => ?_⟩
       · apply DPMorphism.ext
@@ -482,7 +483,7 @@ public theorem alphaPEnvelopeToPrime₀_comp
           (xiToEnvelope₀ hnone hsome hct (xi _)) = _
         have hm := map_sub (alphaPEnvelopeToPrime₀ hg hnone hsome hct).toRingHom
           ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-            (X (e none) ^ s.p))
+            (_root_.MvPolynomial.X (e none) ^ s.p))
           ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
             (rename (e ∘ some) ct))
         simp only [DPMorphism.toRingHom_apply] at hm
@@ -494,12 +495,12 @@ public theorem alphaPEnvelopeToPrime₀_comp
     have h2 : ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p _ s.p_ne_zero)).comp
         (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
           (xiDPRing (polynomialDividedPowerEnvelope s g).object)))).comp
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+          (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
         (alphaPEnvelopeToPrime₀ hg hnone hsome hct).comp (alphaPEnvelopeMap hsome) ∧
         ∀ i : Unit, ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p _ s.p_ne_zero)).comp
           (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
             (xiDPRing (polynomialDividedPowerEnvelope s g).object))))
-            (dividedPowerPolynomialVariable _ i) =
+            (DividedPowers.dividedPowerPolynomialVariable _ i) =
           xiElt (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) 1 0 := by
       refine ⟨?_, fun _ => ?_⟩
       · apply DPMorphism.ext
@@ -660,7 +661,7 @@ public theorem alphaPEnvelopeEquiv₀_envelopeMap (x : (polynomialDividedPowerEn
 public theorem alphaPEnvelopeEquiv₀_root :
     alphaPEnvelopeEquiv₀ hg hnone hsome hct
         ((polynomialDividedPowerEnvelope (alphaPSituation s c) g').algebraMap.toRingHom
-          (X (e none))) =
+          (_root_.MvPolynomial.X (e none))) =
       zElt (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) := by
   rw [alphaPEnvelopeEquiv₀_apply, alphaPEnvelopeToPrime₀_algebraMap, alphaPPolynomialMap₀_X]
   rfl
@@ -723,7 +724,7 @@ end Uncompleted
 
 section DegreeZero
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 variable (s : AffineCrystallineSituation.{u, v}) (c : s.C) {ι : Type w}
   (f : MvPolynomial ι s.A →ₐ[s.A] s.C)
@@ -743,18 +744,18 @@ public def alphaPDegreeZeroVariables : Option (Fin 1 × ι) ≃ Fin 1 × Option 
 /-- The degree zero presentation `P'(0) → C'` sends the new variable to the class of `z`. -/
 public theorem alphaPDegreeZero_none :
     tensorPowerPresentation (alphaPSituation s c) (alphaPPresentation s c f) 0
-      (X (alphaPDegreeZeroVariables none)) = alphaPRoot s c := by
-  change alphaPPresentation s c f (rename Prod.snd (X ((0 : Fin 1), none))) = _
+      (_root_.MvPolynomial.X (alphaPDegreeZeroVariables none)) = alphaPRoot s c := by
+  change alphaPPresentation s c f (rename Prod.snd (_root_.MvPolynomial.X ((0 : Fin 1), none))) = _
   rw [rename_X, alphaPPresentation_X_none]
 
 /-- The degree zero presentation `P'(0) → C'` restricts to `P(0) → C → C'` on the old
 variables. -/
 public theorem alphaPDegreeZero_some (k : Fin 1 × ι) :
     tensorPowerPresentation (alphaPSituation s c) (alphaPPresentation s c f) 0
-      (X (alphaPDegreeZeroVariables (some k))) =
-      algebraMap s.C (alphaPSituation s c).C (tensorPowerPresentation s f 0 (X k)) := by
-  change alphaPPresentation s c f (rename Prod.snd (X (k.1, some k.2))) =
-    algebraMap s.C (alphaPSituation s c).C (f (rename Prod.snd (X k)))
+      (_root_.MvPolynomial.X (alphaPDegreeZeroVariables (some k))) =
+      algebraMap s.C (alphaPSituation s c).C (tensorPowerPresentation s f 0 (_root_.MvPolynomial.X k)) := by
+  change alphaPPresentation s c f (rename Prod.snd (_root_.MvPolynomial.X (k.1, some k.2))) =
+    algebraMap s.C (alphaPSituation s c).C (f (rename Prod.snd (_root_.MvPolynomial.X k)))
   rw [rename_X, rename_X, alphaPPresentation_X_some]
 
 /-- The completed envelope of degree zero is the ring `D̂(0)` of the cosimplicial envelope. -/
@@ -767,7 +768,7 @@ public theorem envelopeCompletedDPRing_degreeZero :
 power ideal of degree zero of the cosimplicial envelope. -/
 public theorem envelopeCompletedDPRing_degreeZero_ideal :
     HEq (envelopeCompletedDPRing s (tensorPowerPresentation s f 0)).ideal
-      (completionIdeal ((envelopeDPAlgebra s f).ideal 0) s.p
+      (DividedPowers.completionIdeal ((envelopeDPAlgebra s f).ideal 0) s.p
         (polynomialDividedPowerEnvelope_prime_nilpotent s (tensorPowerPresentation s f 0))) :=
   HEq.rfl
 
@@ -851,3 +852,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -34,9 +34,10 @@ whose iterated cone vanishes is zero.
 * [Stacks Project, Tag 091N](https://stacks.math.columbia.edu/tag/091N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedComplete
 
@@ -157,3 +158,4 @@ theorem isZero_of_isDerivedCompleteAt_of_coneChain {r : ℕ} (f : Fin r → A) (
 end DerivedComplete
 
 end
+end Stacks

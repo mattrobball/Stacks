@@ -62,9 +62,10 @@ being `Lift.reduction_comm` and `Lift.base_comm`.
 * [Stacks Project, Tag 08UI](https://stacks.math.columbia.edu/tag/08UI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe v u w v₂ u₂ v₃ u₃
 
@@ -266,3 +267,4 @@ end FirstOrderLiftDiagram
 end Deformation.ToposThickening
 
 end
+end Stacks

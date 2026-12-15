@@ -34,17 +34,19 @@ cover `X_0`.
   the comparison `H^q(ε_* I) ⟶ ε_* H^q(I)` is an isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.HypercohomologyEdge
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] enoughInjectives_modules_ringUniverse
@@ -52,7 +54,7 @@ attribute [local instance] enoughInjectives_modules_ringUniverse
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
 
 /-- **Stacks 0BKZ on the small étale site of an algebraic space, read on sections.**  For a
@@ -61,7 +63,7 @@ K-injective complex `I` of `𝒪_X`-modules with quasi-coherent cohomology sheav
 comparison of the forgetful functor to presheaves of modules on sections over `W`. -/
 theorem isIso_evaluation_homologyComparison_forget_of_isAffineChart_representedZariskiDirectImage
     (I : CochainComplex (Modules.{u, u} B S hS X hX) ℤ) (hI : I.IsKInjective)
-    (hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q)))
     (W : SmallEtale B S hS X) (hW : IsAffineChart B S hS X W) (q : ℤ) :
     IsIso ((PresheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).obj
@@ -86,13 +88,13 @@ theorem isIso_evaluation_homologyComparison_forget_of_isAffineChart_representedZ
 
 end Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The étale chart `V ⟶ X` attached to an affine open `V` of the scheme `X_0` underlying `U` is
 an affine chart. -/
 theorem isAffineChart_representedOpensToSmallEtale_obj_representedZariskiDirectImage
     {V : (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Opens}
-    (hV : IsAffineOpen V) :
+    (hV : AlgebraicGeometry.IsAffineOpen V) :
     IsAffineChart B S hS (yoneda.obj U)
       ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS U).obj V) :=
   hV
@@ -122,7 +124,7 @@ comparison `H^q(ε_* I) ⟶ ε_* H^q(I)` of the left exact functor `ε_*` is an 
 theorem isIso_homologyComparison_representedZariskiModulePushforward_representedZariskiDirectImage
     (I : CochainComplex (Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) ℤ) (hI : I.IsKInjective)
-    (hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite) (q : ℤ) :
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q))) (q : ℤ) :
     IsIso (HomologyComparison.homologyComparison
       (representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS U) I q) :=
   isIso_homologyComparison_of_isIso_evaluation_kInjectiveSectionsComparison
@@ -138,3 +140,5 @@ theorem isIso_homologyComparison_representedZariskiModulePushforward_represented
           B S hS U hV) q)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

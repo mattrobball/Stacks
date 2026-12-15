@@ -10,11 +10,12 @@ The canonical graded Tor algebra `GradedTor.canonicalAlgebra`, the graded algebr
 `GradedTor.canonical` with its uniqueness.
 -/
 
+namespace Stacks
 universe u uR uA v
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped MonoidalCategory
 
 namespace GradedTor
@@ -47,7 +48,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CochainComplex.DerivedTensor
+open _root_.CategoryTheory CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
 namespace GradedTor
@@ -252,7 +253,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped MonoidalCategory
 
 namespace GradedTor
@@ -372,3 +373,4 @@ public theorem existsUnique_functorialAlgebra :
 end GradedTor
 
 end
+end Stacks

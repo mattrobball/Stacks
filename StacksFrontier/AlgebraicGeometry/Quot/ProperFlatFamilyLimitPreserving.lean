@@ -87,11 +87,13 @@ index category for exactly this reason. It is not a weakening of the mathematica
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,7 +122,7 @@ end OverComparison
 
 section StageModels
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Yoneda image of an affine object of the big fppf site is an algebraic space. -/
 private theorem isAlgebraicSpace_yoneda_affine (T : BigAffineFppf B S hS) :
@@ -166,7 +168,7 @@ private theorem modelData_of_isPullback {c : Cone D} {i k : I} (s : k ⟶ i)
       Space.IsQuasiCompactSpace B S hS Zk ∧ ∃ g' : Z ⟶ Zk, IsPullback g' f fk
         (yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app k))) := by
   have halgp : IsAlgebraicSpace B S hS
-      (pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) fi) :=
+      (Limits.pullback (yoneda.map ((BigAffineFppf.inclusion B S hS).map (D.map s))) fi) :=
     isAlgebraicSpace_pullback B S hS _ fi (isAlgebraicSpace_yoneda_affine (D.obj k)) hZi
       (isAlgebraicSpace_yoneda_affine (D.obj i))
   have halgk : IsAlgebraicSpace B S hS Zk := halgp.of_iso hpb.isoPullback.symm
@@ -184,7 +186,7 @@ private theorem modelData_of_isPullback {c : Cone D} {i k : I} (s : k ⟶ i)
 
 end StageModels
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of finitely presented, flat and proper families of algebraic spaces along an affine
 cofiltered limit, at a small index category.** This is the third and last geometric input of
@@ -237,3 +239,4 @@ theorem properFlatFamilyDescendsAlongAffineLimit :
 end AlgebraicGeometry
 
 end
+end Stacks

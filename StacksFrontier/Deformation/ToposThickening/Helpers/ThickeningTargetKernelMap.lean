@@ -27,10 +27,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap reductionTensorMap multiplicationMap)
 
@@ -59,41 +60,41 @@ omit [Y₁.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Y₁.J 
 `j^♯(a)·x`. -/
 theorem pushforwardModules_map_f_tensorSectionPairing {F : SheafOfModules.{w}
       (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₂))}
-    (E : Abelian.YonedaExtension ((structureRestrict i₂).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₂).obj F)
       ((structureRestrict i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F).obj hi₂.I)) 0)
     (hE : (extensionActionMap hi₂ E).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F).obj hi₂.I))
     (U : Y₁.Cᵒᵖ) (a : hi₁.I.val.obj U) (x : (D.j.pushforwardModules.obj E.Z.left).val.obj U) :
-    (D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U).map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O)).map E.f)
-        ((D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U).map
+    (D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O)).map E.f)
+        ((D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U).map
           (Stacks.SheafOfModules.tensorSectionPairing hi₂.I F)
-          (Functor.prodObjMk (P := D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U)
-            (A := Sheaf.moduleSheaf _ hi₂.I) (B := Sheaf.moduleSheaf _ F)
+          (CategoryTheory.Functor.prodObjMk (P := D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U)
+            (A := CategoryTheory.Sheaf.moduleSheaf _ hi₂.I) (B := CategoryTheory.Sheaf.moduleSheaf _ F)
             (D.idealSection hi₁ hi₂ U a)
-            ((D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U).map
-              ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O)).map E.g)
+            ((D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U).map
+              ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O)).map E.g)
               x))) =
       (show (Stacks.SheafOfModules.Tensor.ringSheaf Y₁.O).obj.obj U from hi₁.incl.val.app U a) •
         x := by
-  let P := D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U
+  let P := D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U
   have hS := congrArg (fun m => P.map m
-    (Functor.prodObjMk (P := P) (A := Sheaf.moduleSheaf _ ((structureRestrict i₂).obj hi₂.I))
-      (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O) E.Z.left)
+    (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.moduleSheaf _ ((structureRestrict i₂).obj hi₂.I))
+      (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O) E.Z.left)
       (D.idealSection hi₁ hi₂ U a) x)) (actionMap_sheafSets hi₂ E)
   simp only [hE] at hS
   refine Eq.trans ?_ (hS.trans ?_)
-  · refine Eq.trans ?_ (Functor.map_prodMap_comp_prodObjMk P _ _ _ _ _).symm
+  · refine Eq.trans ?_ (CategoryTheory.Functor.map_prodMap_comp_prodObjMk P _ _ _ _ _).symm
     refine Eq.trans ?_ (P.map_comp_apply _ _ _).symm
-    exact congrArg (fun t => P.map ((Sheaf.moduleSheafFunctor _).map E.f)
-      (P.map (Stacks.SheafOfModules.tensorSectionPairing hi₂.I F) (Functor.prodObjMk (P := P)
-        (A := Sheaf.moduleSheaf _ hi₂.I) (B := Sheaf.moduleSheaf _ F) t _)))
+    exact congrArg (fun t => P.map ((CategoryTheory.Sheaf.moduleSheafFunctor _).map E.f)
+      (P.map (Stacks.SheafOfModules.tensorSectionPairing hi₂.I F) (CategoryTheory.Functor.prodObjMk (P := P)
+        (A := CategoryTheory.Sheaf.moduleSheaf _ hi₂.I) (B := CategoryTheory.Sheaf.moduleSheaf _ F) t _)))
       (P.map_id_apply _ _).symm
-  · refine (Functor.map_prodMap_comp_prodObjMk P _ _ _ _ _).trans ?_
-    refine (congrArg₂ (fun t t' => P.map (Sheaf.moduleSMulHom _ E.Z.left)
-      (Functor.prodObjMk (P := P) (A := Sheaf.ringSheaf _)
-        (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O) E.Z.left) t t'))
+  · refine (CategoryTheory.Functor.map_prodMap_comp_prodObjMk P _ _ _ _ _).trans ?_
+    refine (congrArg₂ (fun t t' => P.map (CategoryTheory.Sheaf.moduleSMulHom _ E.Z.left)
+      (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.ringSheaf _)
+        (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y₂.O) E.Z.left) t t'))
       (D.idealSection_spec hi₁ hi₂ U a) (P.map_id_apply _ _)).trans ?_
     exact (Stacks.SheafOfModules.smul_eq_map_moduleSMulHom (J := Y₁.J)
       (Φ := D.j.toToposHom.pushforward) U _ _).symm
@@ -106,12 +107,12 @@ theorem f_comp_eq_idealTensorMap_comp {F₁ : SheafOfModules.{w}
       (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))}
     {F₂ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₂))}
     (θ : F₁ ⟶ D.basePushforward.obj F₂)
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i₁).obj F₁)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₁).obj F₁)
       ((structureRestrict i₁).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I)) 0)
     (hE₁ : (extensionActionMap hi₁ E₁).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I))
-    (E₂ : Abelian.YonedaExtension ((structureRestrict i₂).obj F₂)
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i₂).obj F₂)
       ((structureRestrict i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F₂).obj hi₂.I)) 0)
     (hE₂ : (extensionActionMap hi₂ E₂).val =
@@ -130,7 +131,7 @@ theorem f_comp_eq_idealTensorMap_comp {F₁ : SheafOfModules.{w}
   refine (cancel_epi (reductionTensorMap i₁.fSharp hi₁.I E₁.Z.left F₁ E₁.g)).1 ?_
   rw [← Category.assoc, ← multiplicationMap_eq_comp_f hi₁ F₁ E₁ hE₁]
   refine tensorSheaf_hom_ext Y₁.O fun U a x => ?_
-  let P := D.j.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor.{w} Y₁.J U
+  let P := D.j.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} Y₁.J U
   have R7 : θ.val.app U (E₁.g.val.app U x) =
       (D.j.pushforwardModules.map E₂.g).val.app U (u.val.app U x) :=
     (congrArg (fun φ => φ.val.app U x) hu).symm
@@ -160,9 +161,10 @@ theorem f_comp_eq_idealTensorMap_comp {F₁ : SheafOfModules.{w}
     (D.restrictIso_inv_val_app _ U _)).trans ?_
   exact congrArg (fun w => (D.j.pushforwardModules.map E₂.f).val.app U
     (P.map (Stacks.SheafOfModules.tensorSectionPairing hi₂.I F₂)
-      (Functor.prodObjMk (P := P) (A := Sheaf.moduleSheaf _ hi₂.I) (B := Sheaf.moduleSheaf _ F₂)
+      (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.moduleSheaf _ hi₂.I) (B := CategoryTheory.Sheaf.moduleSheaf _ F₂)
         (D.idealSection hi₁ hi₂ U a) w))) R7
 
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

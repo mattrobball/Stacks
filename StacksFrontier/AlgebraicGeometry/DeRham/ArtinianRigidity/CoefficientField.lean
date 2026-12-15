@@ -18,9 +18,11 @@ local ring is complete for its nilpotent maximal ideal and its residue character
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace IsArtinianRing
+open scoped _root_.IsArtinianRing
 
 /-- **An Artinian local `ℚ`-algebra has a coefficient field**: the residue map `A → κ(A)` has a
 ring-homomorphism section. -/
@@ -36,3 +38,4 @@ theorem exists_residue_comp_eq_id_of_algebraRat (A : Type*) [CommRing A] [IsArti
   rw [ringChar.eq_zero, Nat.cast_zero]
 
 end IsArtinianRing
+end Stacks

@@ -54,18 +54,20 @@ neighbourhood of a point once the structure maps are flat over a dense open.
 * [Stacks Project, Tag 01ZY](https://stacks.math.columbia.edu/tag/01ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- A point maximal for the specialization order is a generic point of an irreducible
 component. -/
-private lemma generic_of_isMax {X : Scheme.{u}} {x : X} (hmax : IsMax x) :
+private lemma generic_of_isMax {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hmax : IsMax x) :
     ∃ Z ∈ irreducibleComponents X, IsGenericPoint x Z := by
   let _ : PartialOrder X := specializationOrder X
   let Z : Set X := irreducibleComponent x
@@ -82,7 +84,7 @@ private lemma generic_of_isMax {X : Scheme.{u}} {x : X} (hmax : IsMax x) :
 /-- A point specializing nontrivially to a point with stalk of Krull dimension at most one is a
 generic point of an irreducible component: the dimension bound forces its coheight to vanish. -/
 private lemma generic_of_strict_generalization_of_local_dimension_le_one
-    {X : Scheme.{u}} [IsLocallyNoetherian X] {x y : X}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {x y : X}
     (hyx : y ⤳ x) (hne : y ≠ x)
     (hdim : Ring.KrullDimLE 1 (X.presheaf.stalk x)) :
     ∃ Z ∈ irreducibleComponents X, IsGenericPoint y Z := by
@@ -96,7 +98,7 @@ private lemma generic_of_strict_generalization_of_local_dimension_le_one
         conv_rhs => rw [Order.coheight_eq_iSup_gt_coheight]
         exact le_iSup_of_le y (le_iSup_of_le hxy le_rfl)
       _ ≤ 1 := by
-        simpa [ringKrullDim_stalk_eq_coheight x] using Ring.krullDimLE_iff.mp hdim
+        simpa [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x] using Ring.krullDimLE_iff.mp hdim
   have hcy0 : Order.coheight y = 0 := by
     cases hc : Order.coheight y with
     | top => simp [hc] at hcy
@@ -110,7 +112,7 @@ private lemma generic_of_strict_generalization_of_local_dimension_le_one
   exact generic_of_isMax hmax
 
 /-- A point with no nontrivial generalization is maximal for the specialization order. -/
-private lemma isMax_of_no_strict_generalization {X : Scheme.{u}} {x : X}
+private lemma isMax_of_no_strict_generalization {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (h : ∀ y : X, y ⤳ x → y = x) : IsMax x := by
   let _ : PartialOrder X := specializationOrder X
   intro y hy
@@ -157,7 +159,7 @@ private lemma genericPoint_mem_dense_open
 /-- The image of an irreducible component under a closed generalizing map is an irreducible
 component. -/
 private lemma image_irreducibleComponent_of_closed_generalizing
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hclosed : IsClosedMap f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hclosed : IsClosedMap f)
     (hgen : GeneralizingMap f) (Z : Set X)
     (hZ : Z ∈ irreducibleComponents X) :
     f.base '' Z ∈ irreducibleComponents Y := by
@@ -192,8 +194,8 @@ private lemma image_irreducibleComponent_of_closed_generalizing
 
 /-- Two points of the source of an integral morphism, one specializing to the other and with the
 same image, are equal, since points of a fibre of an integral morphism are closed in it. -/
-private lemma eq_of_specializes_same_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] {x y : X} (hxy : x ⤳ y) (hfy : f.base x = f.base y) : x = y := by
+private lemma eq_of_specializes_same_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegralHom f] {x y : X} (hxy : x ⤳ y) (hfy : f.base x = f.base y) : x = y := by
   let yF : f.fiber (f.base x) := (f.fiberHomeo (f.base x)).symm ⟨y, hfy.symm⟩
   have hF : f.asFiber x ⤳ yF := by
     change (f.fiberHomeo (f.base x)).symm ⟨x, rfl⟩ ⤳ yF
@@ -206,8 +208,8 @@ private lemma eq_of_specializes_same_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A bound on the Krull dimension of a stalk of the target passes to the corresponding stalk of
 the source along a morphism surjective on stalks. -/
-private lemma krullDimLE_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [SurjectiveOnStalks f] {x : X} {n : ℕ}
+private lemma krullDimLE_of_surjectiveOnStalks {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.SurjectiveOnStalks f] {x : X} {n : ℕ}
     (h : Ring.KrullDimLE n (Y.presheaf.stalk (f.base x))) :
     Ring.KrullDimLE n (X.presheaf.stalk x) := by
   rw [Ring.krullDimLE_iff] at h ⊢
@@ -217,8 +219,8 @@ private lemma krullDimLE_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
 groupoid to a groupoid mapping to it by a morphism surjective on stalks, because the image of an
 arrow out of the chosen point is an arrow out of its image. -/
 lemma orbit_stalk_dimension_le_one_of_groupoidHom
-    {S : Scheme.{u}} (H G : Stacks.Groupoids.GroupoidScheme S)
-    (F : Stacks.Groupoids.GroupoidScheme.Hom H G) [SurjectiveOnStalks F.mapObjects.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (H G : Stacks.Groupoids.GroupoidScheme S)
+    (F : Stacks.Groupoids.GroupoidScheme.Hom H G) [AlgebraicGeometry.SurjectiveOnStalks F.mapObjects.left]
     (x : H.objects.left)
     (hdim : ∀ y : G.objects.left,
       (∃ r : G.arrows.left, G.source.left.base r = F.mapObjects.left.base x ∧
@@ -242,7 +244,7 @@ lemma orbit_stalk_dimension_le_one_of_groupoidHom
 /-- A point of the source of a finite flat morphism over a generic point of an irreducible
 component is itself a generic point of an irreducible component. -/
 private lemma generic_preimage_of_finite_flat
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Flat f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
     {x : X} {y : Y} (hxy : f.base x = y)
     (hy : ∃ Z ∈ irreducibleComponents Y, IsGenericPoint y Z) :
     ∃ Z ∈ irreducibleComponents X, IsGenericPoint x Z := by
@@ -255,7 +257,7 @@ private lemma generic_preimage_of_finite_flat
     hC.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents C hC)
   have hImageC : f.base '' C ∈ irreducibleComponents Y :=
     image_irreducibleComponent_of_closed_generalizing f f.isClosedMap
-      (Flat.generalizingMap f) C hC
+      (AlgebraicGeometry.Flat.generalizingMap f) C hC
   have hImageClosed : IsClosed (f.base '' C) :=
     f.isClosedMap C (isClosed_of_mem_irreducibleComponents C hC)
   have hηImage : IsGenericPoint (f.base η) (f.base '' C) := by
@@ -273,7 +275,7 @@ private lemma generic_preimage_of_finite_flat
 /-- The image of a generic point of an irreducible component under a finite flat morphism is a
 generic point of an irreducible component. -/
 private lemma generic_image_of_finite_flat
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Flat f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
     {x : X}
     (hx : ∃ Z ∈ irreducibleComponents X, IsGenericPoint x Z) :
     ∃ Z ∈ irreducibleComponents Y, IsGenericPoint (f.base x) Z := by
@@ -281,16 +283,16 @@ private lemma generic_image_of_finite_flat
   have hDc : IsClosed (f.base '' D) :=
     f.isClosedMap D (isClosed_of_mem_irreducibleComponents D hD)
   refine ⟨f.base '' D, image_irreducibleComponent_of_closed_generalizing f f.isClosedMap
-    (Flat.generalizingMap f) D hD, ?_⟩
+    (AlgebraicGeometry.Flat.generalizingMap f) D hD, ?_⟩
   simpa only [hDc.closure_eq] using hxD.image f.continuous
 
 /-- The orbit of a generic point of an irreducible component of the object scheme of a groupoid
 scheme with finite flat source and target consists of generic points of irreducible
 components. -/
 private lemma generic_orbit_of_generic_point
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [Flat G.source.left] [Flat G.target.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
     {x : G.objects.left}
     (hx : ∃ Z ∈ irreducibleComponents G.objects.left, IsGenericPoint x Z)
     {y : G.objects.left}
@@ -303,19 +305,19 @@ private lemma generic_orbit_of_generic_point
   simpa [hrt] using generic_image_of_finite_flat G.target.left hr
 
 /-- The source of the inverse of an arrow is the target of the arrow. -/
-private lemma source_base_inverse {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+private lemma source_base_inverse {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     (r : G.arrows.left) : G.source.left.base (G.inverse.left.base r) = G.target.left.base r :=
   congrArg (fun f => f.base r) (congrArg Over.Hom.left G.source_inverse)
 
 /-- The target of the inverse of an arrow is the source of the arrow. -/
-private lemma target_base_inverse {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+private lemma target_base_inverse {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     (r : G.arrows.left) : G.target.left.base (G.inverse.left.base r) = G.source.left.base r :=
   congrArg (fun f => f.base r) (congrArg Over.Hom.left G.target_inverse)
 
 /-- If the saturation of the closure of an open is the whole object scheme, then every point has
 a point of its orbit in that closure. -/
 lemma exists_orbit_point_mem_closure_of_saturation
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     (W : G.objects.left.Opens)
     (hsat : G.target.left.base ''
       (G.source.left.base ⁻¹' closure (W : Set G.objects.left)) = Set.univ)
@@ -334,7 +336,7 @@ lemma exists_orbit_point_mem_closure_of_saturation
 /-- If a point of the orbit of `x` lies in an invariant open, then so does `x`, by invariance
 applied to the inverse of the connecting arrow. -/
 lemma mem_of_mem_orbit_invariant_open
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     (W : G.objects.left.Opens) (hW : Stacks.Groupoids.IsInvariantOpen G W)
     {x y : G.objects.left}
     (horbit : ∃ r : G.arrows.left,
@@ -347,17 +349,17 @@ lemma mem_of_mem_orbit_invariant_open
 
 /-- The zero locus of the vanishing ideal of the complement of the range of an open immersion into
 an affine scheme is that complement. -/
-private lemma zeroLocus_vanishingIdeal_compl_range {R : CommRingCat.{u}} {Z : Scheme.{u}}
-    (j : Z ⟶ Spec R) [IsOpenImmersion j] :
+private lemma zeroLocus_vanishingIdeal_compl_range {R : CommRingCat.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
+    (j : Z ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsOpenImmersion j] :
     PrimeSpectrum.zeroLocus (PrimeSpectrum.vanishingIdeal (Set.range j)ᶜ : Set R) =
       (Set.range j)ᶜ :=
   (PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure _).trans
-    (IsOpenImmersion.isOpen_range j).isClosed_compl.closure_eq
+    (AlgebraicGeometry.IsOpenImmersion.isOpen_range j).isClosed_compl.closure_eq
 
 /-- The nonvanishing locus of a function in the vanishing ideal of the complement of the range of
 an open immersion into an affine scheme lies in the range. -/
-private lemma basicOpen_le_opensRange_of_mem_vanishingIdeal {R : CommRingCat.{u}} {Z : Scheme.{u}}
-    (j : Z ⟶ Spec R) [IsOpenImmersion j] {h : R}
+private lemma basicOpen_le_opensRange_of_mem_vanishingIdeal {R : CommRingCat.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
+    (j : Z ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsOpenImmersion j] {h : R}
     (hh : h ∈ PrimeSpectrum.vanishingIdeal (Set.range j)ᶜ) :
     PrimeSpectrum.basicOpen h ≤ j.opensRange := fun z hz => by
   by_contra hn
@@ -370,17 +372,17 @@ locus whose preimage is an invariant open containing that point. The ideal fed t
 [Stacks, Tag 0ABF] is the one cutting out the complement of the image of the quasi-affine scheme
 in its affine hull. -/
 private lemma exists_affine_basicOpen_of_generic_orbits_in_closed_subscheme
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [IsLocallyNoetherian G.objects.left]
-    {X : Scheme.{u}} [X.IsQuasiAffine]
-    (i : G.objects.left ⟶ X) [IsClosedImmersion i]
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [AlgebraicGeometry.IsLocallyNoetherian G.objects.left]
+    {X : AlgebraicGeometry.Scheme.{u}} [X.IsQuasiAffine]
+    (i : G.objects.left ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (x : G.objects.left)
     (hx : ∀ y, (∃ r : G.arrows.left,
       G.source.left r = x ∧ G.target.left r = y) →
       ∃ Z ∈ irreducibleComponents G.objects.left, IsGenericPoint y Z) :
-    ∃ h : Γ(X, ⊤), IsAffineOpen (X.basicOpen h) ∧
+    ∃ h : Γ(X, ⊤), AlgebraicGeometry.IsAffineOpen (X.basicOpen h) ∧
       Stacks.Groupoids.IsInvariantOpen G (i ⁻¹ᵁ X.basicOpen h) ∧ i x ∈ X.basicOpen h := by
   classical
   let j := X.toSpecΓ
@@ -391,7 +393,7 @@ private lemma exists_affine_basicOpen_of_generic_orbits_in_closed_subscheme
         j '' (Set.range i)ᶜ := by
       ext z
       simp only [Set.mem_compl_iff, Set.mem_union, not_or, not_not,
-        Set.mem_range, Set.mem_image, Scheme.Hom.comp_apply]
+        Set.mem_range, Set.mem_image, AlgebraicGeometry.Scheme.Hom.comp_apply]
       constructor
       · rintro ⟨⟨y, rfl⟩, hy⟩
         exact ⟨y, fun ⟨a, ha⟩ => hy ⟨a, congrArg j ha⟩, rfl⟩
@@ -411,7 +413,7 @@ private lemma exists_affine_basicOpen_of_generic_orbits_in_closed_subscheme
   have hle := basicOpen_le_opensRange_of_mem_vanishingIdeal j hhI
   refine ⟨h, ?_, ?_, ?_⟩
   · rw [← X.toSpecΓ_preimage_basicOpen h]
-    exact (IsAffineOpen.Spec_basicOpen h).preimage_of_isOpenImmersion j hle
+    exact (AlgebraicGeometry.IsAffineOpen.Spec_basicOpen h).preimage_of_isOpenImmersion j hle
   · intro r hr
     exact (X.toSpecΓ_preimage_basicOpen h).le
       (hinv r ((X.toSpecΓ_preimage_basicOpen h).ge hr))
@@ -424,11 +426,11 @@ an invariant affine open neighbourhood: the reduced complement of the locus of `
 restricted groupoid whose orbit of `x` consists of generic points, which yields a function `h`
 as in step 7, and the invariant core of the nonvanishing locus of `h` is the required open. -/
 private lemma exists_invariant_affineOpen_of_principal_finiteLocallyFree_locus
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
-    (f : Γ(G.objects.left, ⊤)) (hf : IsAffineOpen (G.objects.left.basicOpen f))
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [AlgebraicGeometry.IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
+    (f : Γ(G.objects.left, ⊤)) (hf : AlgebraicGeometry.IsAffineOpen (G.objects.left.basicOpen f))
     (hfinv : Stacks.Groupoids.IsInvariantOpen G (G.objects.left.basicOpen f))
     (N : Stacks.Norm.MorphismNormMap (G.source.left ∣_ G.objects.left.basicOpen f))
     (x : G.objects.left) (hxf : x ∉ G.objects.left.basicOpen f)
@@ -436,27 +438,27 @@ private lemma exists_invariant_affineOpen_of_principal_finiteLocallyFree_locus
       G.source.left r = x ∧ G.target.left r = y) →
       ∀ z, z ≠ y → z ⤳ y → z ∈ G.objects.left.basicOpen f) :
     ∃ V : G.objects.left.Opens, Stacks.Groupoids.IsInvariantOpen G V ∧
-      IsAffineOpen V ∧ x ∈ V := by
+      AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V := by
   classical
-  let Z := Scheme.IdealSheafData.vanishingIdeal (X := G.objects.left)
+  let Z := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (X := G.objects.left)
     ⟨(G.objects.left.basicOpen f : Set G.objects.left)ᶜ,
       (G.objects.left.basicOpen f).isOpen.isClosed_compl⟩
   let g : Over.mk (Z.subschemeι ≫ G.objects.hom) ⟶ G.objects :=
     Over.homMk Z.subschemeι
   let R := AlgebraicGeometry.GroupoidScheme.restrict G g
   let i := R.hom.mapObjects.left
-  have : IsClosedImmersion g.left := show IsClosedImmersion Z.subschemeι from inferInstance
-  have hi : IsClosedImmersion i :=
-    (restriction_mapObjects_property_iff G g R @IsClosedImmersion).2 inferInstance
-  have : IsFinite g.left := show IsFinite Z.subschemeι from inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion g.left := show AlgebraicGeometry.IsClosedImmersion Z.subschemeι from inferInstance
+  have hi : AlgebraicGeometry.IsClosedImmersion i :=
+    (restriction_mapObjects_property_iff G g R @AlgebraicGeometry.IsClosedImmersion).2 inferInstance
+  have : AlgebraicGeometry.IsFinite g.left := show AlgebraicGeometry.IsFinite Z.subschemeι from inferInstance
   have hfinite := finite_restriction_maps G g R
-  have : IsFinite R.groupoid.source.left := hfinite.1
-  have : IsFinite R.groupoid.target.left := hfinite.2
-  have : IsLocallyNoetherian R.groupoid.objects.left :=
-    LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsFinite R.groupoid.source.left := hfinite.1
+  have : AlgebraicGeometry.IsFinite R.groupoid.target.left := hfinite.2
+  have : AlgebraicGeometry.IsLocallyNoetherian R.groupoid.objects.left :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   have hrange : Set.range i = (G.objects.left.basicOpen f : Set G.objects.left)ᶜ := by
     rw [range_restriction_mapObjects G g R]
-    exact Z.range_subschemeι.trans (Scheme.IdealSheafData.coe_support_vanishingIdeal _)
+    exact Z.range_subschemeι.trans (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _)
   obtain ⟨xZ, hxZ⟩ := (show x ∈ Set.range i by rwa [hrange])
   have hgeneric : ∀ y, (∃ r : R.groupoid.arrows.left,
       R.groupoid.source.left r = xZ ∧ R.groupoid.target.left r = y) →
@@ -500,7 +502,7 @@ private lemma exists_invariant_affineOpen_of_principal_finiteLocallyFree_locus
 /-- An arrow of the ambient groupoid between the images of two generalized points lifts uniquely
 along a morphism of groupoid schemes which is fully faithful on generalized points. -/
 private lemma exists_arrow_lift_of_fullyFaithful
-    {S : Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
     (F : Stacks.Groupoids.GroupoidScheme.Hom H G)
     (hF : ∀ T, Nonempty (F.evaluation T).FullyFaithful)
     {T : Over S} (a b : T ⟶ H.objects) (r : T ⟶ G.arrows)
@@ -517,7 +519,7 @@ private lemma exists_arrow_lift_of_fullyFaithful
 /-- A morphism of groupoid schemes fully faithful on generalized points with monomorphic map on
 objects has monomorphic map on arrows. -/
 private lemma mono_mapArrows_of_fullyFaithful
-    {S : Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
     (F : Stacks.Groupoids.GroupoidScheme.Hom H G)
     (hF : ∀ T, Nonempty (F.evaluation T).FullyFaithful) [Mono F.mapObjects] :
     Mono F.mapArrows := by
@@ -541,13 +543,13 @@ private lemma mono_mapArrows_of_fullyFaithful
 image on objects, then the arrows of the smaller one are the base change of the arrows of the
 larger one along the source map, compatibly with the target maps. -/
 lemma source_isPullback_of_open_fullyFaithful_factor
-    {S : Scheme.{u}} {K H G : Stacks.Groupoids.GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {K H G : Stacks.Groupoids.GroupoidScheme S}
     (E : Stacks.Groupoids.GroupoidScheme.Hom K G)
     (F : Stacks.Groupoids.GroupoidScheme.Hom H G)
     (hE : ∀ T, Nonempty (E.evaluation T).FullyFaithful)
     (hF : ∀ T, Nonempty (F.evaluation T).FullyFaithful)
     [Mono E.mapObjects] [Mono F.mapObjects]
-    (k : K.objects ⟶ H.objects) [IsOpenImmersion k.left]
+    (k : K.objects ⟶ H.objects) [AlgebraicGeometry.IsOpenImmersion k.left]
     (hk : k ≫ F.mapObjects = E.mapObjects)
     (hinv : Stacks.Groupoids.IsInvariantSet H (Set.range k.left)) :
     ∃ a : K.arrows ⟶ H.arrows, IsPullback a K.source H.source k ∧
@@ -576,8 +578,8 @@ lemma source_isPullback_of_open_fullyFaithful_factor
   have hrange : Set.range (c.fst ≫ H.target).left ⊆ Set.range k.left := by
     rintro z ⟨t, rfl⟩
     exact hinv (c.fst.left t) ⟨c.snd.left t, (congrArg (fun m => m.left t) c.condition).symm⟩
-  let l := IsOpenImmersion.lift k.left (c.fst ≫ H.target).left hrange
-  have hl : l ≫ k.left = (c.fst ≫ H.target).left := IsOpenImmersion.lift_fac ..
+  let l := AlgebraicGeometry.IsOpenImmersion.lift k.left (c.fst ≫ H.target).left hrange
+  have hl : l ≫ k.left = (c.fst ≫ H.target).left := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
   let b : c.pt ⟶ K.objects := Over.homMk l (by
     rw [← k.w, ← Category.assoc, hl]
     exact (c.fst ≫ H.target).w)
@@ -596,26 +598,26 @@ lemma source_isPullback_of_open_fullyFaithful_factor
 /-- The restriction of a morphism over an open contained in the image of an open immersion is
 flat, as soon as the base change of the morphism along that open immersion is. -/
 private lemma flat_restrict_of_pullback_of_subset_range
-    {A B X Y : Scheme.{u}} (a : A ⟶ X) (s : A ⟶ B)
-    (f : X ⟶ Y) (k : B ⟶ Y) [IsOpenImmersion k] [Flat s]
+    {A B X Y : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ X) (s : A ⟶ B)
+    (f : X ⟶ Y) (k : B ⟶ Y) [AlgebraicGeometry.IsOpenImmersion k] [AlgebraicGeometry.Flat s]
     (sq : IsPullback a s f k) (V : Y.Opens) (hV : (V : Set Y) ⊆ Set.range k) :
-    Flat (f ∣_ V) := by
-  let l := IsOpenImmersion.lift k V.ι (by simpa using hV)
-  have hl : l ≫ k = V.ι := IsOpenImmersion.lift_fac ..
+    AlgebraicGeometry.Flat (f ∣_ V) := by
+  let l := AlgebraicGeometry.IsOpenImmersion.lift k V.ι (by simpa using hV)
+  have hl : l ≫ k = V.ι := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
   have sq' := (IsPullback.of_hasPullback s l).paste_horiz sq
   rw [hl] at sq'
-  have : Flat (pullback.snd s l) := inferInstance
-  let e := sq'.isoIsPullback _ _ (isPullback_morphismRestrict f V).flip
+  have : AlgebraicGeometry.Flat (pullback.snd s l) := inferInstance
+  let e := sq'.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
   have he : e.hom ≫ (f ∣_ V) = pullback.snd s l := by simp [e]
-  have : MorphismProperty.RespectsIso @Flat :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact (MorphismProperty.cancel_left_of_respectsIso (@Flat) e.hom _).mp
+  exact (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat) e.hom _).mp
     (he.symm ▸ inferInstance)
 
 /-- Two points with the same image in the base of a Cartesian square of schemes over a base have
 a common preimage in its vertex. -/
 private lemma exists_point_of_over_isPullback
-    {S : Scheme.{u}} {P X Y Z : Over S}
+    {S : AlgebraicGeometry.Scheme.{u}} {P X Y Z : Over S}
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (sq : IsPullback a b f g) (x : X.left) (y : Y.left)
     (h : f.left x = g.left y) :
@@ -628,7 +630,7 @@ private lemma exists_point_of_over_isPullback
 /-- The image of an invariant subset is invariant, for a morphism of groupoid schemes whose
 arrows are the base change of the ambient arrows along the source map. -/
 private lemma invariant_image_of_source_isPullback
-    {S : Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {H G : Stacks.Groupoids.GroupoidScheme S}
     (a : H.arrows ⟶ G.arrows) (k : H.objects ⟶ G.objects)
     (sq : IsPullback a H.source G.source k)
     (ht : a ≫ G.target = H.target ≫ k)
@@ -655,7 +657,7 @@ private lemma eq_of_specializes_genericPoint
 /-- A point of the source of an open immersion whose image is a generic point of an irreducible
 component is itself a generic point of an irreducible component. -/
 private lemma generic_of_generic_image_of_isOpenImmersion
-    {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenImmersion i] {x : X}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion i] {x : X}
     (hx : ∃ C ∈ irreducibleComponents Y, IsGenericPoint (i x) C) :
     ∃ C ∈ irreducibleComponents X, IsGenericPoint x C :=
   generic_of_isMax (isMax_of_no_strict_generalization fun _ hy =>
@@ -671,13 +673,13 @@ directly, using that finitely many points of a quasi-affine scheme lie in an aff
 components of the dense open produces the function `f` of step 5, and the previous lemma
 finishes. -/
 lemma exists_invariant_affineOpen_of_dense_flat_open
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G H : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    [IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
-    [IsFinite H.source.left] [IsFinite H.target.left]
-    [Flat H.source.left] [Flat H.target.left]
-    (k : H.objects ⟶ G.objects) [IsOpenImmersion k.left]
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Y'), IsThickening j → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G H : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [AlgebraicGeometry.IsNoetherian G.objects.left] [G.objects.left.IsQuasiAffine]
+    [AlgebraicGeometry.IsFinite H.source.left] [AlgebraicGeometry.IsFinite H.target.left]
+    [AlgebraicGeometry.Flat H.source.left] [AlgebraicGeometry.Flat H.target.left]
+    (k : H.objects ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion k.left]
     (a : H.arrows ⟶ G.arrows) (sq : IsPullback a H.source G.source k)
     (ht : a ≫ G.target = H.target ≫ k)
     (hdense : DenseRange k.left)
@@ -685,11 +687,11 @@ lemma exists_invariant_affineOpen_of_dense_flat_open
     (hdim : ∀ y, (∃ r : G.arrows.left, G.source.left r = x ∧ G.target.left r = y) →
       Ring.KrullDimLE 1 (G.objects.left.presheaf.stalk y)) :
     ∃ V : G.objects.left.Opens, Stacks.Groupoids.IsInvariantOpen G V ∧
-      IsAffineOpen V ∧ x ∈ V := by
+      AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V := by
   classical
-  have : IsLocallyNoetherian H.objects.left := LocallyOfFiniteType.isLocallyNoetherian k.left
+  have : AlgebraicGeometry.IsLocallyNoetherian H.objects.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian k.left
   have : NoetherianSpace H.objects.left := k.left.isEmbedding.isInducing.noetherianSpace
-  have : H.objects.left.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion k.left
+  have : H.objects.left.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion k.left
   have : Stacks.Morphisms.IsFiniteLocallyFree H.source.left :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian _).2
       ⟨inferInstance, inferInstance⟩
@@ -722,7 +724,7 @@ lemma exists_invariant_affineOpen_of_dense_flat_open
       (by
         convert isClosed_univ using 1
         refine Set.eq_univ_of_forall fun z => ?_
-        by_cases hz : z ∈ Set.range (j : H.objects.left → Spec Γ(G.objects.left, ⊤))
+        by_cases hz : z ∈ Set.range (j : H.objects.left → AlgebraicGeometry.Spec Γ(G.objects.left, ⊤))
         · exact Or.inr hz
         · exact Or.inl (hI.ge hz))
   have hle := basicOpen_le_opensRange_of_mem_vanishingIdeal j hfI
@@ -738,7 +740,7 @@ lemma exists_invariant_affineOpen_of_dense_flat_open
   have hfinv : Stacks.Groupoids.IsInvariantOpen G (G.objects.left.basicOpen f) := by
     rw [← himage]
     exact invariant_image_of_source_isPullback a k sq ht _ hfInv
-  have hf : IsAffineOpen (G.objects.left.basicOpen f) := by
+  have hf : AlgebraicGeometry.IsAffineOpen (G.objects.left.basicOpen f) := by
     rw [← himage]
     exact hfAff.image_of_isOpenImmersion k.left
   have hstrict : ∀ y, (∃ r : G.arrows.left,
@@ -757,7 +759,7 @@ lemma exists_invariant_affineOpen_of_dense_flat_open
     have hwη : w = η ⟨D, hD⟩ := hw.eq (hη ⟨D, hD⟩)
     rw [hwη]
     exact (G.objects.left.toSpecΓ_preimage_basicOpen f).le (hfmem ⟨D, hD⟩)
-  have : Flat (G.source.left ∣_ G.objects.left.basicOpen f) :=
+  have : AlgebraicGeometry.Flat (G.source.left ∣_ G.objects.left.basicOpen f) :=
     flat_restrict_of_pullback_of_subset_range a.left H.source.left G.source.left k.left
       (sq.map (Over.forget S)) _ hfW
   have : Stacks.Morphisms.IsFiniteLocallyFree (G.source.left ∣_ G.objects.left.basicOpen f) :=
@@ -769,3 +771,4 @@ lemma exists_invariant_affineOpen_of_dense_flat_open
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

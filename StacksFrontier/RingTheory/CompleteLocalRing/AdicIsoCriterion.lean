@@ -69,6 +69,7 @@ the one available in Stacks 0AQH, where the target is the local ring of a locall
 scheme at a point and is not complete.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -185,3 +186,4 @@ theorem RingHom.exists_rightInverse_of_compatible_quotientHom {R : Type u} {A : 
     RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
 
 end
+end Stacks

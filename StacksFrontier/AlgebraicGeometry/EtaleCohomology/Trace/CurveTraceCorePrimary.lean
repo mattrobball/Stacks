@@ -28,20 +28,20 @@ the hypothesis `hStep7`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 open MonoidAlgebra
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
 section General
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **From primary coefficients to all finite coefficients** (the last bullet of Step 3 of the
@@ -128,8 +128,8 @@ theorem compactSupportTraceVanishes_of_forall_primary
 end General
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} (fU : U ⟶ Spec (.of k))
-  [IsCurve k fU] [Smooth fU] [ConnectedSpace U] [IsEmpty (rationalPoints fU)]
-  (J : CompactificationOf (Over.mk fU))
+  [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [ConnectedSpace U] [IsEmpty (rationalPoints fU)]
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk fU))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -143,7 +143,7 @@ sheaf `F` of `Λ`-modules with finite projective values on a smooth connected cu
 theorem compactSupportTraceVanishes_of_primary
     (ℓ m : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0) (Λ : Type) [Ring Λ] [Finite Λ]
     (hΛ : ((ℓ ^ m : ℕ) : Λ) = 0)
-    (hStep7 : ∀ (H : Type) [Group H] [Fintype H] (G : EtaleGaloisCovering U H)
+    (hStep7 : ∀ (H : Type) [Group H] [Fintype H] (G : AlgebraicGeometry.EtaleGaloisCovering U H)
       [IsFinite (G.cover.hom : G.cover.left ⟶ U)] [ConnectedSpace G.cover.left] (n : ℕ),
       1 ≤ n → ∀ [Algebra (ZMod (ℓ ^ n)) Λ] {N : Type (u + 1)} [AddCommGroup N] [Module Λ N]
         [Module (ZMod (ℓ ^ n)) N] [IsScalarTower (ZMod (ℓ ^ n)) Λ N] [Finite N]
@@ -155,18 +155,18 @@ theorem compactSupportTraceVanishes_of_primary
         (h2a : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
           (compactSupportFrobeniusCohomology.{u, 0} Λ fU J kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((etaleModuleHom (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-                (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
+              ((etaleModuleHom (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+                (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
                   (G.regularDescentSheaf (A := ZMod (ℓ ^ n)))))))),
         perfectDerivedTrace Λ ⟨_, h2a⟩ (DerivedCategory.Plus.ι.map
           (canonicalCompactSupportFrobenius.{u, 0} Λ fU J kbar p q hcard
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((etaleModuleHom (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-                (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
+              ((etaleModuleHom (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+                (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
                   (G.regularDescentSheaf (A := ZMod (ℓ ^ n))))))) =
-          functorTraceMap (homFunctor (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-              (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ)) (𝟙 _)
-            (preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ)
+          functorTraceMap (homFunctor (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+              (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ)) (𝟙 _)
+            (MonoidAlgebra.preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ)
             (perfectDerivedTrace (MonoidAlgebra (ZMod (ℓ ^ n)) H) ⟨_, hperf⟩
               (DerivedCategory.Plus.ι.map (canonicalCompactSupportFrobenius.{u, 0}
                 (MonoidAlgebra (ZMod (ℓ ^ n)) H) fU J kbar p q hcard
@@ -176,14 +176,14 @@ theorem compactSupportTraceVanishes_of_primary
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ U.smallEtaleTopology F) :
     CompactSupportTraceVanishes Λ kbar p q hcard fU J
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) := by
-  have : IsIntegral U := IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
-  have : IsNormal (Spec (CommRingCat.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  have : IsNormal U := isNormal_of_smooth fU
-  have hX : IsGeometricallyUnibranch U := isGeometricallyUnibranch_of_isNormal
-  let x : GeometricPoint U := GeometricPoint.ofPoint U (Classical.arbitrary U)
+  have : AlgebraicGeometry.IsIntegral U := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := fU)
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : AlgebraicGeometry.IsNormal U := AlgebraicGeometry.isNormal_of_smooth fU
+  have hX : AlgebraicGeometry.IsGeometricallyUnibranch U := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
+  let x : AlgebraicGeometry.GeometricPoint U := AlgebraicGeometry.GeometricPoint.ofPoint U (Classical.arbitrary U)
   obtain ⟨H, _, _, G, N, _, _, ρ, -, hGfin, hGconn, ⟨eF⟩⟩ :=
-    exists_etaleGaloisCovering_iso_descentSheaf hX x F
+    AlgebraicGeometry.exists_etaleGaloisCovering_iso_descentSheaf hX x F
       (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_isFiniteProjectiveLocallyConstant _ _ hF)
   have := hGfin
   have := hGconn

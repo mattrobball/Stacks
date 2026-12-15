@@ -26,13 +26,15 @@ hypothesis; here that hypothesis is discharged by Stacks 0F0V,
 * [Stacks Project, Tag 0F0V](https://stacks.math.columbia.edu/tag/0F0V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -50,11 +52,11 @@ dimension `AlgebraicGeometry.Scheme.etaleCohomologicalDimension` of `Spec K` (St
 vanishing of `H^b` is `Subsingleton`. -/
 @[stacks 0F0W, sga "2 XIV 3.1" "special case", sga "4½ Arcata 4.6.4" "more general"]
 theorem subsingleton_H_of_smallEtaleSupport_subset_trdegLESet (K : Type u) [Field K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsAffine X] [LocallyOfFiniteType f] (a : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.LocallyOfFiniteType f] (a : ℕ)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : Stacks.EtaleCohomology.smallEtaleSupport F ⊆ Scheme.trdegLESet K f a)
-    (b : ℕ) (hb : (a : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of K)) < b) :
+    (b : ℕ) (hb : (a : ℕ∞) + Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F b) :=
   subsingleton_H_of_smallEtaleSupport_subset_of_cdBound K f a
     (fun Z g _ _ hZ =>
@@ -64,3 +66,4 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_trdegLESet (K : Type u) [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -131,7 +131,7 @@ theorem nonempty_reduction_aux
     [IsNoetherianRing (S₁ ⧸ Ideal.map (algebraMap R₁ S₁) (maximalIdeal R₁))]
     (hmax : Ideal.map (algebraMap R R₁) p = maximalIdeal R₁)
     (hfib : Ideal.map (algebraMap R₁ S₁) (maximalIdeal R₁) ≤ q'.map (algebraMap S' S₁))
-    (hessFP : (algebraMap R₁ S₁).EssentiallyOfFinitePresentation)
+    (hessFP : (RingHom.EssentiallyOfFinitePresentation (algebraMap R₁ S₁)))
     (hPsi : ∀ (X : Type u) [AddCommGroup X] [Module R X],
       (IsWeaklyAssociatedPrime R₁ (R₁ ⊗[R] X) (maximalIdeal R₁) ↔
         IsWeaklyAssociatedPrime R X p)) :

@@ -72,7 +72,7 @@ namespace Stacks.Descent
 instance isStack_qcohPseudofunctor_fpqcTopology :
     qcohPseudofunctor.{u}.IsStack Scheme.fpqcTopology.{u} :=
   isStack_qcohPseudofunctor_of_forall_isEffective fun f hf D ↦
-    QuasicoherentDescentData.isEffective_fpqcPrecoverage ⟨_, _, f⟩ hf D
+    AlgebraicGeometry.QuasicoherentDescentData.isEffective_fpqcPrecoverage ⟨_, _, f⟩ hf D
 
 /-! ### Gluing module morphisms along a coproduct presentation -/
 
@@ -213,12 +213,12 @@ theorem galoisCoverComparison_ι_snd {G : Type v} [Group G] [Finite G] {X Y : Sc
 /-- The map `∐_{σ : G} X ⟶ X` which is `f_σ` on the summand indexed by `σ`. -/
 def galoisTripleFirstMap {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} (f : X ⟶ Y)
     (a : Gᵐᵒᵖ →* Aut (Over.mk f)) : (∐ fun _ : G ↦ X) ⟶ X :=
-  Sigma.desc fun σ ↦ GaloisDescentData.twist G f a σ
+  Limits.Sigma.desc fun σ ↦ GaloisDescentData.twist G f a σ
 
 /-- The map `∐_{σ : G} X ⟶ X` which is the identity on every summand. -/
 def galoisTripleSecondMap {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} (f : X ⟶ Y)
     (_a : Gᵐᵒᵖ →* Aut (Over.mk f)) : (∐ fun _ : G ↦ X) ⟶ X :=
-  Sigma.desc fun _ ↦ 𝟙 X
+  Limits.Sigma.desc fun _ ↦ 𝟙 X
 
 /-- The second leg of the Galois cover comparison is `Stacks.Descent.galoisTripleFirstMap`. -/
 theorem galoisCoverComparison_snd_eq_firstMap {G : Type v} [Group G] [Finite G]
@@ -250,7 +250,7 @@ def galoisTripleComparison {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} 
     Limits.Sigma.map fun p ↦ galoisTripleFiberMap f a p.1 p.2
   let s : (∐ fun p : G × G ↦ pullback (GaloisDescentData.twist G f a p.1) (𝟙 X)) ⟶
       pullback c12 c23 :=
-    Sigma.desc fun p ↦ pullback.map (GaloisDescentData.twist G f a p.1) (𝟙 X) c12 c23
+    Limits.Sigma.desc fun p ↦ pullback.map (GaloisDescentData.twist G f a p.1) (𝟙 X) c12 c23
       (Sigma.ι (fun _ : G ↦ X) p.1) (Sigma.ι (fun _ : G ↦ X) p.2) (𝟙 X)
       (by simp [c12, galoisTripleFirstMap]) (by simp [c23, galoisTripleSecondMap])
   let v : pullback c12 c23 ⟶ (galoisChosenPullback₃ f).pullback :=

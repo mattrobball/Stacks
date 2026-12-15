@@ -73,7 +73,7 @@ variable {X : Scheme.{u}}
 /-- **The prime of `𝒪_{X,x}` under the maximal ideal of the function field is `⊥`.** The
 function field of an integral scheme is a field, so its maximal ideal is `⊥`, and the structure
 map `𝒪_{X,x} → K` is injective because it exhibits `K` as a fraction field. -/
-theorem under_maximalIdeal_genericPoint_eq_bot [IsIntegral X] (x : X) :
+theorem under_maximalIdeal_genericPoint_eq_bot [AlgebraicGeometry.IsIntegral X] (x : X) :
     (IsLocalRing.maximalIdeal (X.presheaf.stalk (genericPoint X))).under
       (X.presheaf.stalk x) = ⊥ := by
   rw [IsLocalRing.maximalIdeal_eq_bot]
@@ -84,7 +84,7 @@ theorem under_maximalIdeal_genericPoint_eq_bot [IsIntegral X] (x : X) :
 localization of the stalk at any other point at all the nonzerodivisors.** The prime of
 `Stacks.ModuleStalkSpecialization.isLocalizedModule_atPrime_stalkSpecializes` is `⊥` here, and
 the complement of `⊥` in a domain is the set of nonzerodivisors. -/
-theorem isLocalizedModule_nonZeroDivisors_stalkSpecializes_genericPoint [IsIntegral X]
+theorem isLocalizedModule_nonZeroDivisors_stalkSpecializes_genericPoint [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent] (x : X) :
     letI := stalkSpecializesModule F (genericPoint_specializes x)
     IsLocalizedModule (nonZeroDivisors (X.presheaf.stalk x))
@@ -99,7 +99,7 @@ theorem isLocalizedModule_nonZeroDivisors_stalkSpecializes_genericPoint [IsInteg
 /-- **The generic rank of a quasi-coherent module is read at every point.** The rank over
 `𝒪_{X,x}` of the torsion-free quotient of `F_x` is the dimension over the function field of the
 stalk at the generic point, so it does not depend on `x`. -/
-theorem finrank_quotient_torsion_stalk_eq [IsIntegral X] (F : X.Modules)
+theorem finrank_quotient_torsion_stalk_eq [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] (x : X) :
     Module.finrank (X.presheaf.stalk x)
         (F.presheaf.stalk x ⧸

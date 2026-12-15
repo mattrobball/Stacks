@@ -25,12 +25,14 @@ degreewise extension of scalars.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -89,3 +91,4 @@ theorem squareDerivedComparison_app_comp_counit (M : CochainComplex (ModuleCat.{
       (algebraMap A A')).isLeftDerived M
 
 end RingTheory.TorIndependence
+end Stacks

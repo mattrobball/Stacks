@@ -70,24 +70,26 @@ group law is addition of sections.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj
   CartesianMonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 022V.** The underlying scheme of the additive group over the integers
 is the spectrum of the polynomial ring `ℤ[X]`. -/
 @[stacks 022V "additive_group_underlying_scheme", sga "3 I 4.3.1" "the scheme G_a"]
-noncomputable abbrev additiveGroup : Scheme.{u} := Spec (.of (Polynomial (ULift.{u} ℤ)))
+noncomputable abbrev additiveGroup : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Polynomial (ULift.{u} ℤ)))
 
 /-- The canonical structure morphism from the additive group scheme to the spectrum of the
 universe-polymorphic copy of `ℤ`, induced by the inclusion of constant polynomials. -/
 @[stacks 022V "additive_group_underlying_scheme"]
 noncomputable instance additiveGroupCanonicallyOver :
-    additiveGroup.CanonicallyOver (Spec (.of (ULift.{u} ℤ))) where
-  hom := Spec.map (CommRingCat.ofHom Polynomial.C)
+    additiveGroup.CanonicallyOver (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom Polynomial.C)
 
 /-- The map on coordinate rings defining addition on the additive group: it sends `X` to
 `X ⊗ 1 + 1 ⊗ X`. -/
@@ -105,25 +107,25 @@ noncomputable def additionRingHom :
 
 /-- The addition morphism on the additive group scheme over the integers. -/
 noncomputable def additionMorphism :
-    pullback (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) ⟶ additiveGroup :=
-  (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
-    (Polynomial (ULift.{u} ℤ))).hom ≫ Spec.map (CommRingCat.ofHom additionRingHom)
+    pullback (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ⟶ additiveGroup :=
+  (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+    (Polynomial (ULift.{u} ℤ))).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom additionRingHom)
 
 /-- **Stacks Project, Tag 022V.** Under the canonical identification of the fibre product
 with `Spec (R[X] ⊗[R] R[X])`, addition is induced by the ring map sending
 `X` to `X ⊗ 1 + 1 ⊗ X`. -/
 @[stacks 022V "addition_morphism", sga "3 I 4.3.1" "Δ(T)=T⊗1+1⊗T"]
 lemma additionMorphism_pullbackSpecIso :
-    (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+    (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
       (Polynomial (ULift.{u} ℤ))).inv ≫ additionMorphism =
-      Spec.map (CommRingCat.ofHom additionRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom additionRingHom) :=
   Iso.inv_hom_id_assoc _ _
 
 /-- The group-object structure on the affine line over the integers. -/
 @[stacks 022V "additive_group_scheme"]
 noncomputable instance additiveGroupGrpObj :
-    GrpObj (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))) := by
+    GrpObj (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) := by
   let comul : Polynomial (ULift.{u} ℤ) →ₐ[ULift.{u} ℤ]
       TensorProduct (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ)) (Polynomial (ULift.{u} ℤ)) :=
     Polynomial.aeval ((Algebra.TensorProduct.includeLeft :
@@ -154,82 +156,82 @@ noncomputable instance additiveGroupGrpObj :
 addition morphism. -/
 @[stacks 022V "additive_group_scheme"]
 theorem additiveGroupGrpObj_mul :
-    μ[Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))].left = additionMorphism := rfl
+    μ[Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))].left = additionMorphism := rfl
 
 /-- The additive group scheme over `S`, obtained by base change from the affine line over the
 integers. -/
-noncomputable abbrev additiveGroupBaseChange (S : Scheme.{u}) : Scheme.{u} :=
-  pullback (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)
+noncomputable abbrev additiveGroupBaseChange (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
+  pullback (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)
 
 /-- **Stacks Project, Tag 022V.** The base change of the additive group scheme to every scheme
 `S` is a group scheme over `S`, with the canonical pullbacks of the integral group operations. -/
 @[stacks 022V "base_change_group_scheme", sga "3 I 4.3.1" "G_{a,S} group over S"]
-noncomputable instance additiveGroupBaseChangeGrpObj (S : Scheme.{u}) :
-    GrpObj (Scheme.asOver (additiveGroupBaseChange S) S) := by
-  letI : GrpObj (Scheme.asOver additiveGroup (Spec (.of (ULift.{u} ℤ)))) := additiveGroupGrpObj
-  exact Scheme.GrpObjAsOverPullback
+noncomputable instance additiveGroupBaseChangeGrpObj (S : AlgebraicGeometry.Scheme.{u}) :
+    GrpObj (AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) := by
+  letI : GrpObj (AlgebraicGeometry.Scheme.asOver additiveGroup (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) := additiveGroupGrpObj
+  exact AlgebraicGeometry.Scheme.GrpObjAsOverPullback
 
 /-- Projecting the product structure map of two points of the base change to the integral
 additive group gives the pair of projected points. -/
-private theorem additiveGroupBaseChange_lift_μ_left_fst (S : Scheme.{u}) {T : Over S}
-    (f g : T ⟶ Scheme.asOver (additiveGroupBaseChange S) S) :
+private theorem additiveGroupBaseChange_lift_μ_left_fst (S : AlgebraicGeometry.Scheme.{u}) {T : Over S}
+    (f g : T ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :
     (pullback.lift
-        (f := pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S))
-        (g := pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S))
+        (f := pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S))
+        (g := pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S))
         f.left g.left (f.w.trans g.w.symm) ≫
-      (Functor.LaxMonoidal.μ (Over.pullback (specULiftZIsTerminal.from S))
-        (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-        (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))).left) ≫
+      (Functor.LaxMonoidal.μ (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S))
+        (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+        (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))).left) ≫
       pullback.fst
-        (pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) ≫
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-        (specULiftZIsTerminal.from S) =
+        (pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) =
     pullback.lift
       (f.left ≫ pullback.fst
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S))
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
       (g.left ≫ pullback.fst
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S))
-      (specULiftZIsTerminal.hom_ext _ _) := by
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
+      (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _) := by
   have hff :
-      (Functor.LaxMonoidal.μ (Over.pullback (specULiftZIsTerminal.from S))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))).left ≫
+      (Functor.LaxMonoidal.μ (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))).left ≫
         pullback.fst
-            (pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-              (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) ≫
-              (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-            (specULiftZIsTerminal.from S) ≫
-          pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) =
+            (pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+              (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
+              (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
+          pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
       pullback.fst
-          (pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S))
-          (pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S)) ≫
-        pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S) :=
+          (pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S)) ≫
+        pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S) :=
     Over.μ_pullback_left_fst_fst' _ _
   have hfs :
-      (Functor.LaxMonoidal.μ (Over.pullback (specULiftZIsTerminal.from S))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))).left ≫
+      (Functor.LaxMonoidal.μ (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))).left ≫
         pullback.fst
-            (pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-              (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) ≫
-              (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-            (specULiftZIsTerminal.from S) ≫
-          pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) =
+            (pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+              (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
+              (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
+          pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
       pullback.snd
-          (pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S))
-          (pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S)) ≫
-        pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S) :=
+          (pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S)) ≫
+        pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S) :=
     Over.μ_pullback_left_fst_snd' _ _
   apply pullback.hom_ext
   · rw [Category.assoc, Category.assoc, hff]
@@ -239,42 +241,42 @@ private theorem additiveGroupBaseChange_lift_μ_left_fst (S : Scheme.{u}) {T : O
 
 /-- Projecting a product of points of the base change to the integral additive group gives
 its addition morphism applied to the two projected points. -/
-theorem additiveGroupBaseChange_mul_fst (S : Scheme.{u}) {T : Over S}
-    (f g : T ⟶ Scheme.asOver (additiveGroupBaseChange S) S) :
+theorem additiveGroupBaseChange_mul_fst (S : AlgebraicGeometry.Scheme.{u}) {T : Over S}
+    (f g : T ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :
     (f * g).left ≫ pullback.fst
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S) =
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S) =
       pullback.lift
         (f.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S))
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
         (g.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S))
-        (specULiftZIsTerminal.hom_ext _ _) ≫ additionMorphism := by
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
+        (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _) ≫ additionMorphism := by
   have hexp : (f * g).left ≫ pullback.fst
-      (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S) =
+      (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S) =
       pullback.lift
-          (f := pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S))
-          (g := pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S))
+          (f := pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (g := pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S))
           f.left g.left (f.w.trans g.w.symm) ≫
-        (Functor.LaxMonoidal.μ (Over.pullback (specULiftZIsTerminal.from S))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-          (Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))).left ≫
-        ((Over.pullback (specULiftZIsTerminal.from S)).map
-          μ[Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))]).left ≫
-        pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S) := rfl
+        (Functor.LaxMonoidal.μ (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+          (Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))).left ≫
+        ((Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).map
+          μ[Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))]).left ≫
+        pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S) := rfl
   have hmap :
-      ((Over.pullback (specULiftZIsTerminal.from S)).map
-        μ[Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))]).left ≫
-          pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S) =
+      ((Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).map
+        μ[Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))]).left ≫
+          pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S) =
       pullback.fst
-          (pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-            (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) ≫
-            (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))))
-          (specULiftZIsTerminal.from S) ≫
-        μ[Over.mk (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))].left :=
+          (pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
+            (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
+        μ[Over.mk (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))].left :=
     pullback.lift_fst _ _ _
   rw [hexp, hmap, additiveGroupGrpObj_mul]
   simp only [← Category.assoc]
@@ -283,21 +285,21 @@ theorem additiveGroupBaseChange_mul_fst (S : Scheme.{u}) {T : Over S}
 /-- The group-valued functor on `S`-schemes which assigns to `T` the additive group of
 `Γ(T, 𝒪_T)`, written multiplicatively. -/
 @[sga "3 I 4.3.1"]
-noncomputable abbrev globalSectionsAdditive (S : Scheme.{u}) : Functor (Over S)ᵒᵖ GrpCat.{u} :=
-  (Over.forget S).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat ⋙
+noncomputable abbrev globalSectionsAdditive (S : AlgebraicGeometry.Scheme.{u}) : CategoryTheory.Functor (Over S)ᵒᵖ GrpCat.{u} :=
+  (Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat ⋙
     forget₂ RingCat AddCommGrpCat ⋙ forget₂ AddCommGrpCat AddGrpCat ⋙ AddGrpCat.toGrp
 
 /-- The polynomial variable, regarded as the universal global section on the integral additive
 group. -/
 noncomputable def additiveCoordinate :
-    Scheme.Γ.obj (Opposite.op (additiveGroup : Scheme.{u})) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ULift.{u} ℤ)))).inv.hom Polynomial.X
+    AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (additiveGroup : AlgebraicGeometry.Scheme.{u})) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ULift.{u} ℤ)))).inv.hom Polynomial.X
 
 /-- The global section obtained by pulling the universal additive coordinate back along a point
 of the integral additive group. -/
-noncomputable def additiveGroupPointSection {T : Scheme.{u}} (g : T ⟶ additiveGroup) :
-    Scheme.Γ.obj (Opposite.op T) :=
-  (Scheme.Γ.map g.op).hom additiveCoordinate
+noncomputable def additiveGroupPointSection {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ additiveGroup) :
+    AlgebraicGeometry.Scheme.Γ.obj (Opposite.op T) :=
+  (AlgebraicGeometry.Scheme.Γ.map g.op).hom additiveCoordinate
 
 /-- Ring maps out of `ℤ[X]` (with universe-lifted integer coefficients) are determined by the
 image of `X`. -/
@@ -324,14 +326,14 @@ private noncomputable def polynomialULiftIntRingHomEquiv (A : Type*) [CommRing A
 
 /-- The universal polynomial coordinate represents the global-sections functor. -/
 theorem globalSectionsIsRepresentedBy :
-    (Scheme.Γ.{u} ⋙ forget CommRingCat).IsRepresentedBy
+    (AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat).IsRepresentedBy
       (X := additiveGroup) additiveCoordinate := by
   let R := Polynomial (ULift.{u} ℤ)
   rw [Functor.isRepresentedBy_iff]
   intro T
-  let A := Scheme.Γ.obj (Opposite.op T)
-  let eAdj : (T ⟶ Spec (.of R)) ≃ (R →+* A) :=
-    (ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R))).symm.trans
+  let A := AlgebraicGeometry.Scheme.Γ.obj (Opposite.op T)
+  let eAdj : (T ⟶ AlgebraicGeometry.Spec (.of R)) ≃ (R →+* A) :=
+    (AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R))).symm.trans
       { toFun := fun φ => φ.unop.hom
         invFun := fun φ => (CommRingCat.ofHom φ).op
         left_inv := by
@@ -339,102 +341,102 @@ theorem globalSectionsIsRepresentedBy :
           cases φ
           rfl
         right_inv _ := rfl }
-  have he : (fun f : T ⟶ Spec (.of R) => additiveGroupPointSection f) =
+  have he : (fun f : T ⟶ AlgebraicGeometry.Spec (.of R) => additiveGroupPointSection f) =
       eAdj.trans (polynomialULiftIntRingHomEquiv A) := by
     funext f
-    have hφ := ΓSpecIso_inv_ΓSpec_adjunction_homEquiv
+    have hφ := AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv
       (φ := CommRingCat.ofHom (eAdj f))
     have hAdj :
-        (ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R)))
+        (AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R)))
           (CommRingCat.ofHom (eAdj f)).op = f :=
       eAdj.symm_apply_apply f
     have hAdj' :
-        (ΓSpec.adjunction.homEquiv (Opposite.unop (Opposite.op T))
+        (AlgebraicGeometry.ΓSpec.adjunction.homEquiv (Opposite.unop (Opposite.op T))
           (Opposite.op (CommRingCat.of R)))
           (CommRingCat.ofHom (eAdj f)).op = f := by
       simpa using hAdj
-    have hApp := congrArg Scheme.Hom.appTop hAdj'
+    have hApp := congrArg AlgebraicGeometry.Scheme.Hom.appTop hAdj'
     have hApp' :
-        ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-          Scheme.Hom.appTop
-            ((ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R)))
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+          AlgebraicGeometry.Scheme.Hom.appTop
+            ((AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (Opposite.op (CommRingCat.of R)))
               (CommRingCat.ofHom (eAdj f)).op)).hom Polynomial.X =
-        ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom Polynomial.X :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom Polynomial.X :=
       congrArg (fun ψ : CommRingCat.Hom _ _ =>
-        (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ ψ).hom Polynomial.X)) hApp
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ ψ).hom Polynomial.X)) hApp
     have hcoord := congrArg (fun ψ : CommRingCat.Hom _ _ => ψ.hom Polynomial.X) hφ
     exact hApp'.symm.trans hcoord
-  change Function.Bijective (fun f : T ⟶ Spec (.of R) => additiveGroupPointSection f)
+  change Function.Bijective (fun f : T ⟶ AlgebraicGeometry.Spec (.of R) => additiveGroupPointSection f)
   rw [he]
   exact (eAdj.trans (polynomialULiftIntRingHomEquiv A)).bijective
 
 /-- The integral additive group, as a representing object for the global-sections functor. -/
 @[sga "3 I 4.3.1" "partial"]
 noncomputable def globalSectionsRepresentableBy :
-    (Scheme.Γ.{u} ⋙ forget CommRingCat).RepresentableBy (additiveGroup : Scheme.{u}) :=
+    (AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat).RepresentableBy (additiveGroup : AlgebraicGeometry.Scheme.{u}) :=
   globalSectionsIsRepresentedBy.representableBy
 
 /-- **Stacks Project, Tag 022V.** The set-valued global-sections functor on schemes is
 represented by the additive group scheme `Spec (ℤ[X])`. -/
 @[stacks 022V "representability", sga "3 I 4.3.1" "partial"]
 theorem globalSections_representableBy_additiveGroup :
-    Nonempty ((Scheme.Γ ⋙ forget CommRingCat).RepresentableBy (additiveGroup : Scheme.{u})) :=
+    Nonempty ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).RepresentableBy (additiveGroup : AlgebraicGeometry.Scheme.{u})) :=
   ⟨globalSectionsRepresentableBy⟩
 
 /-- Pulling back a point pulls back its associated global section. -/
-theorem additiveGroupPointSection_comp {T U : Scheme.{u}}
+theorem additiveGroupPointSection_comp {T U : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ U) (g : U ⟶ additiveGroup) :
     additiveGroupPointSection (f ≫ g) = f.appTop.hom (additiveGroupPointSection g) := by
   change (f ≫ g).appTop.hom _ = _
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 private lemma additiveGroupPointSection_specMap {R : CommRingCat.{u}}
     (φ : CommRingCat.of (Polynomial (ULift.{u} ℤ)) ⟶ R) :
-    additiveGroupPointSection (Spec.map φ) =
-      (Scheme.ΓSpecIso R).inv.hom (φ.hom Polynomial.X) := by
-  change ((Scheme.ΓSpecIso _).inv ≫ (Spec.map φ).appTop).hom Polynomial.X = _
-  rw [← Scheme.ΓSpecIso_inv_naturality]
+    additiveGroupPointSection (AlgebraicGeometry.Spec.map φ) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom (φ.hom Polynomial.X) := by
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (AlgebraicGeometry.Spec.map φ).appTop).hom Polynomial.X = _
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 /-- The integral addition morphism sends the universal coordinate to the sum of the
 coordinates of the two factors. -/
-theorem additiveGroupPointSection_addition {T : Scheme.{u}}
-    (h : T ⟶ pullback (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-      (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))) :
+theorem additiveGroupPointSection_addition {T : AlgebraicGeometry.Scheme.{u}}
+    (h : T ⟶ pullback (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+      (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) :
     additiveGroupPointSection (h ≫ additionMorphism) =
       additiveGroupPointSection (h ≫ pullback.fst _ _) +
         additiveGroupPointSection (h ≫ pullback.snd _ _) := by
   have hfst :
-      (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+      (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
         (Polynomial (ULift.{u} ℤ))).hom ≫
-          Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) =
-        pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) :=
-    pullbackSpecIso_hom_fst _ _ _
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) =
+        pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
+    AlgebraicGeometry.pullbackSpecIso_hom_fst _ _ _
   have hsnd :
-      (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+      (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
         (Polynomial (ULift.{u} ℤ))).hom ≫
-          Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) =
-        pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) :=
-    pullbackSpecIso_hom_snd _ _ _
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) =
+        pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
+    AlgebraicGeometry.pullbackSpecIso_hom_snd _ _ _
   have e0 : h ≫ additionMorphism =
-      (h ≫ (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+      (h ≫ (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
         (Polynomial (ULift.{u} ℤ))).hom) ≫
-        Spec.map (CommRingCat.ofHom additionRingHom) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom additionRingHom) :=
     (Category.assoc _ _ _).symm
-  have e1 : h ≫ pullback.fst (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) =
-      (h ≫ (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+  have e1 : h ≫ pullback.fst (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
+      (h ≫ (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
         (Polynomial (ULift.{u} ℤ))).hom) ≫
-        Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) :=
     (congrArg (fun z => h ≫ z) hfst.symm).trans (Category.assoc _ _ _).symm
-  have e2 : h ≫ pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) =
-      (h ≫ (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
+  have e2 : h ≫ pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
+      (h ≫ (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ))
         (Polynomial (ULift.{u} ℤ))).hom) ≫
-        Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) :=
     (congrArg (fun z => h ≫ z) hsnd.symm).trans (Category.assoc _ _ _).symm
   rw [e0, e1, e2, additiveGroupPointSection_comp, additiveGroupPointSection_comp,
     additiveGroupPointSection_comp, additiveGroupPointSection_specMap,
@@ -445,34 +447,34 @@ theorem additiveGroupPointSection_addition {T : Scheme.{u}}
 
 /-- The section associated to a product of points of the base-changed additive group is the
 sum of their associated sections. -/
-theorem additiveGroupBaseChangePointSection_mul (S : Scheme.{u}) {T : Over S}
-    (f g : T ⟶ Scheme.asOver (additiveGroupBaseChange S) S) :
+theorem additiveGroupBaseChangePointSection_mul (S : AlgebraicGeometry.Scheme.{u}) {T : Over S}
+    (f g : T ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :
     additiveGroupPointSection
         ((f * g).left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) =
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) =
       additiveGroupPointSection
         (f.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) +
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) +
       additiveGroupPointSection
         (g.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) := by
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) := by
   rw [additiveGroupBaseChange_mul_fst, additiveGroupPointSection_addition]
   simp only [pullback.lift_fst, pullback.lift_snd]
 
 /-- The base-changed additive group, as a representing object for the functor of global
 sections on `S`-schemes. -/
 @[sga "3 I 4.3.1" "more general"]
-noncomputable def additiveGroupBaseChangeRepresentableBy (S : Scheme.{u}) :
+noncomputable def additiveGroupBaseChangeRepresentableBy (S : AlgebraicGeometry.Scheme.{u}) :
     (globalSectionsAdditive S ⋙ forget GrpCat).RepresentableBy
-      (Scheme.asOver (additiveGroupBaseChange S) S) := by
+      (AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) := by
   let h := globalSectionsRepresentableBy
   refine ⟨?_, ?_⟩
   · intro X
     refine
       { toFun := fun f => h.homEquiv (f.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S))
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
         invFun := fun x => Over.homMk
-          (pullback.lift (h.homEquiv.symm x) X.hom (specULiftZIsTerminal.hom_ext _ _))
+          (pullback.lift (h.homEquiv.symm x) X.hom (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
           (by
             change pullback.lift (h.homEquiv.symm x) X.hom _ ≫ pullback.snd _ _ = X.hom
             exact pullback.lift_snd _ _ _)
@@ -495,27 +497,27 @@ noncomputable def additiveGroupBaseChangeRepresentableBy (S : Scheme.{u}) :
           exact Equiv.apply_symm_apply _ _ }
   · intro X Y f g
     change h.homEquiv (f.left ≫ g.left ≫ pullback.fst _ _) =
-      ((Scheme.Γ ⋙ forget CommRingCat).map f.left.op)
+      ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).map f.left.op)
         (h.homEquiv (g.left ≫ pullback.fst _ _))
     rw [h.homEquiv_comp]
 
 /-- The representing bijection sends an `S`-point of the base-changed additive group to the global
 section associated with its projection to the integral additive group. -/
-lemma additiveGroupBaseChangeRepresentableBy_apply (S : Scheme.{u}) {T : Over S}
-    (f : T ⟶ Scheme.asOver (additiveGroupBaseChange S) S) :
+lemma additiveGroupBaseChangeRepresentableBy_apply (S : AlgebraicGeometry.Scheme.{u}) {T : Over S}
+    (f : T ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :
     (additiveGroupBaseChangeRepresentableBy S).homEquiv f =
       additiveGroupPointSection
         (f.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) := by
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) := by
   change globalSectionsRepresentableBy.homEquiv
       (f.left ≫ pullback.fst
-        (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) = _
+        (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) = _
   rw [globalSectionsRepresentableBy, Functor.IsRepresentedBy.representableBy_homEquiv_apply]
   rfl
 
 /-- Points of the base-changed additive group form the additive group of global sections. -/
-noncomputable def additiveGroupBaseChangePointMulEquiv (S : Scheme.{u}) (T : (Over S)ᵒᵖ) :
-    (T.unop ⟶ Scheme.asOver (additiveGroupBaseChange S) S) ≃*
+noncomputable def additiveGroupBaseChangePointMulEquiv (S : AlgebraicGeometry.Scheme.{u}) (T : (Over S)ᵒᵖ) :
+    (T.unop ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) ≃*
       (globalSectionsAdditive S).obj T where
   toFun := (additiveGroupBaseChangeRepresentableBy S).homEquiv
   invFun := (additiveGroupBaseChangeRepresentableBy S).homEquiv.symm
@@ -532,8 +534,8 @@ noncomputable def additiveGroupBaseChangePointMulEquiv (S : Scheme.{u}) (T : (Ov
 the additive group scheme over `S` is naturally isomorphic to the additive group of global
 sections of the varying `S`-scheme. -/
 @[stacks 022V "relative_functor_of_points", sga "3 I 4.3.1" "more general"]
-noncomputable def additiveGroupBaseChangePointsIsoGlobalSections (S : Scheme.{u}) :
-    yonedaGrpObj (Scheme.asOver (additiveGroupBaseChange S) S) ≅ globalSectionsAdditive S :=
+noncomputable def additiveGroupBaseChangePointsIsoGlobalSections (S : AlgebraicGeometry.Scheme.{u}) :
+    yonedaGrpObj (AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) ≅ globalSectionsAdditive S :=
   NatIso.ofComponents
     (fun T => (additiveGroupBaseChangePointMulEquiv S T).toGrpIso)
     (by
@@ -549,15 +551,16 @@ sent to the pullback of the universal polynomial coordinate along its projection
 additive group. This characterizes the natural isomorphism. -/
 @[stacks 022V "relative_functor_of_points"]
 theorem additiveGroupBaseChangePointsIsoGlobalSections_hom_app
-    (S : Scheme.{u}) (T : (Over S)ᵒᵖ)
-    (f : T.unop ⟶ Scheme.asOver (additiveGroupBaseChange S) S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : (Over S)ᵒᵖ)
+    (f : T.unop ⟶ AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :
     (additiveGroupBaseChangePointsIsoGlobalSections S).hom.app T f =
       additiveGroupPointSection
         (f.left ≫ pullback.fst
-          (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S)) := by
+          (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)) := by
   unfold additiveGroupBaseChangePointsIsoGlobalSections
   change (additiveGroupBaseChangeRepresentableBy S).homEquiv f = _
   exact additiveGroupBaseChangeRepresentableBy_apply S f
 
 end AlgebraicGeometry
+end Stacks

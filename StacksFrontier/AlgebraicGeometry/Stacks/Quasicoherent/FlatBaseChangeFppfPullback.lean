@@ -62,16 +62,18 @@ consumer instantiates `p` at `𝒳`'s own functor and `e` at `homFunctor_comp_p`
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The inverse image on the fppf sites preserves the presheaf-level `LQCoh^fbc`.**  Let
 `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks and let `F` be a module on the fppf site of `𝒴`
@@ -90,12 +92,12 @@ here, together with the identification `e`, so that substituting `e` puts the go
 composite presentation where that statement applies.  See the implementation notes. -/
 theorem isLocallyQuasicoherentWithFlatBaseChange_fppfModulesPullback
     {p : 𝒳.val.val.obj ⥤ BigFppfOver B S hS}
-    (e : CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = p)
-    (hp : p.IsFiberedInGroupoids) (F : fppfModules B S hS 𝒴)
+    (e : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (F : fppfModules B S hS 𝒴)
     (hF : locallyQuasicoherentFlatBaseChangeFppfModules B E hE S hS 𝒴 F) :
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS p hp
       ((modulePullback.{u, u + 1, u, u, u + 1, u} B S hS p 𝒴.val.val.p hp
-        𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor f.hom) e
+        𝒴.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) e
         B.topology le_rfl).obj F).val := by
   subst e
   exact isLocallyQuasicoherentWithFlatBaseChange_stackInverseImage
@@ -104,3 +106,4 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_fppfModulesPullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

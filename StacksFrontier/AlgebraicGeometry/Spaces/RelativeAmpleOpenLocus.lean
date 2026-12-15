@@ -61,27 +61,29 @@ set is the locus by Stacks 03BZ; factoring through it is a condition on points b
 * [Stacks Project, Tag 03IE](https://stacks.math.columbia.edu/tag/03IE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property)
 
 /-- `L` is *ample over* a subfunctor `W` of `Y` when, for every morphism of algebraic spaces
@@ -114,7 +116,7 @@ theorem isOpen_relativelyAmpleLocus : IsOpen (relativelyAmpleLocus f L) := by
 /-- The fpqc case of Stacks 0D3C, (2) implies (1), in the shape consumed here: relative
 ampleness of an invertible module may be checked on the base changes along the members of an
 fpqc covering of the target. It holds: `AlgebraicGeometry.Space.relativeAmpleFpqcDescends`. -/
-def RelativeAmpleFpqcDescends (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def RelativeAmpleFpqcDescends (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ ⦃X' Y' : AlgebraicSpaces B S hS⦄ (f' : X' ⟶ Y') (L' : Modules.{u, u} B S hS X'.obj X'.property),
     Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X'.obj)
@@ -192,14 +194,14 @@ theorem isRelativelyAmple_of_forall_pointsMap_mem_relativelyAmpleLocus
   have hsqᵢ : ∀ W : I, IsPullback (pᵢ W) (fᵢ W) f' (gᵢ W) := fun W =>
     AlgebraicSpaces.isPullback_fiberProduct B S hS f' (gᵢ W)
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hzar : IsZariskiCovering B S hS I (fun W => (Yᵢ W).obj) (fun W => (gᵢ W).hom) := by
     refine ⟨fun W => ?_, fun y => ?_⟩
     · exact MorphismProperty.pullback_fst (P := MorphismProperty.presheaf
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g.hom W.val.ι W.property.1.2
     · obtain ⟨W, hW, hamp, w, hw⟩ := hpts y
       obtain ⟨z, hz, -⟩ := exists_points_of_isPullback B S hS
@@ -288,7 +290,7 @@ every affine scheme `U` of the site with a morphism `a : h_U ⟶ Y` and every fi
 `r` of `U` over which the pullback of `L` is ample, `r` lies in an open subspace of `U` over
 which `L` is ample along `a`. -/
 def AmpleNearFieldPointsOfAffines : Prop :=
-  ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ (a : yoneda.obj U ⟶ Y.obj), IsEtale B S hS a →
     ∀ (r : FieldValuedPoint B S hS (yoneda.obj U)) {X'' : AlgebraicSpaces B S hS} (p'' : X'' ⟶ X)
       (f'' : X'' ⟶ representedAlgebraicSpace B S hS r.siteObject),
@@ -431,3 +433,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_ampleNearFieldPoi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

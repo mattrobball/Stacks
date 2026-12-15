@@ -71,9 +71,10 @@ under `G` of the comparison isomorphism `γ : b ≅ b'`, which is vertical in `�
 in `𝒮`. Nothing is required of `F` or `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -417,3 +418,4 @@ end OuterProjection
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

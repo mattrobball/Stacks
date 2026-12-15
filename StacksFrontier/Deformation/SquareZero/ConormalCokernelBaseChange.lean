@@ -60,6 +60,7 @@ statement is proved at `Algebra.Presentation.ofFinitePresentation` and transport
 * [Stacks Project, Tag 0DZC](https://stacks.math.columbia.edu/tag/0DZC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -216,3 +217,4 @@ end ExtOne
 end Deformation.Examples
 
 end
+end Stacks

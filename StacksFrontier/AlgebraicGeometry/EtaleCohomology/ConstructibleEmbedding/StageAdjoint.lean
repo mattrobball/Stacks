@@ -41,7 +41,7 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 /-- **The adjoint along a composite.** For adjunctions `L_f ⊣ R_f`, `L_c ⊣ R_c`, `L_π ⊣ R_π` and
 an isomorphism `κ : R_c ⋙ R_f ≅ R_π`, the `π`-adjoint of `φ ≫ R_f θ ≫ κ` is the comparison
 `L_π ≅ L_f ⋙ L_c` followed by `L_c` of the `f`-adjoint of `φ` and the `c`-adjoint of `θ`. -/
-theorem homEquiv_symm_comp_map_comp_hom_app {F : C} {G₁ : D} {G₂ : E} (φ : F ⟶ Rf.obj G₁)
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_symm_comp_map_comp_hom_app {F : C} {G₁ : D} {G₂ : E} (φ : F ⟶ Rf.obj G₁)
     (θ : G₁ ⟶ Rc.obj G₂) :
     (Aπ.homEquiv _ _).symm (φ ≫ Rf.map θ ≫ κ.hom.app G₂) =
       (Aπ.leftAdjointUniq ((Af.comp Ac).ofNatIsoRight κ)).hom.app F ≫
@@ -95,7 +95,7 @@ theorem locallyConstantPushforwardMap_eq {X Y Y' : Scheme.{u}} (f : Y ⟶ X) (π
     locallyConstantPushforwardMap Λ M f π c hc =
       (etaleModuleDirectImage.{u, r} Λ f).map (locallyConstantToDirectImage Λ M c) ≫
         (etaleModuleDirectImageComp.{u, r} Λ c f π hc.symm).hom.app
-          (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) := by
+          (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) := by
   apply Sheaf.hom_ext
   ext W s
   have hmap := baseChangeComp'_left_fst_eq_pullbackMap f π c hc W.unop

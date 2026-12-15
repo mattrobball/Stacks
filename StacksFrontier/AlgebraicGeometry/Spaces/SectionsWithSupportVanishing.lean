@@ -60,17 +60,19 @@ enough-injectives hypothesis of the vanishing is
 * [Stacks Project, Tag 0A4N](https://stacks.math.columbia.edu/tag/0A4N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- The inverse image of abelian sheaves along a morphism of algebraic spaces with
@@ -116,11 +118,12 @@ theorem isZero_rightDerivedPlus_sectionsWithSupportInClosedSubspace (i : Z ⟶ X
     (hi : IsClosedImmersion B S hS i.hom)
     (G : Sheaf (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}) [Injective G]
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((sectionsWithSupportInClosedSubspace B S hS i hi).rightDerivedPlus p).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (sectionsWithSupportInClosedSubspace B S hS i hi) p)).obj
       ((smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep).obj G)) :=
   have := injective_smallEtaleAbelianPushforward_obj B S hS i hi.rep G
-  Functor.isZero_rightDerivedPlus_obj_injective _ p hp.ne' _
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective _ p hp.ne' _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

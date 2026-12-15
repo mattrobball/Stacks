@@ -75,9 +75,10 @@ Nothing in the argument asks `A`, `W` or `V` to be a scheme, and no hypothesis b
 * [Stacks Project, Tag 0ABS](https://stacks.math.columbia.edu/tag/0ABS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -181,8 +182,9 @@ theorem isFinite_isEtale_of_isPullback_of_denseRange
       (isFinite_of_isClosedImmersion B S hS (inv m)
         (isClosedImmersion_of_isIso B S hS (inv m))) hfin,
     isEtale_comp B S hS
-      (isEtale_of_presheaf_etale B S hS (MorphismProperty.presheaf_of_isIso _ _)) het⟩
+      (isEtale_of_presheaf_etale B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)) het⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -91,7 +91,7 @@ whose fibres at maximal ideals vanish, its support being closed.
 
 namespace Stacks.Etale.PolynomialRingCriterion
 
-open MvPolynomial _root_.TensorProduct _root_.KaehlerDifferential TopologicalSpace
+open MvPolynomial _root_.TensorProduct _root_.KaehlerDifferential _root_.TopologicalSpace
 
 /-! ### Closed points of an affine scheme -/
 
@@ -179,7 +179,7 @@ private theorem injective_of_surjective_of_finrank_residueField_eq
 @[ega "IV 17.15.8" "special case"]
 private theorem localKrullDim_eq_height (k : Type*) [Field k] {A : Type*} [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [hm : m.IsMaximal] :
-    localKrullDim (PrimeSpectrum A) ⟨m, hm.isPrime⟩ = (m.height : WithBot ℕ∞) := by
+    TopologicalSpace.localKrullDim (PrimeSpectrum A) ⟨m, hm.isPrime⟩ = (m.height : WithBot ℕ∞) := by
   rw [(PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k
     (⟨m, hm.isPrime⟩ : PrimeSpectrum A)).2]
   refine le_antisymm (iInf₂_le m ⟨hm, le_rfl⟩) (le_iInf₂ fun 𝔫 h => le_of_eq ?_)
@@ -273,7 +273,7 @@ private theorem range_mapBaseChange_mvPolynomial {n : ℕ} (k A : Type*) [Field 
   rw [LinearMap.range_eq_map,
     ← (Algebra.TensorProduct.basis A (mvPolynomialBasis k (Fin n))).span_eq, Submodule.map_span,
     ← Set.range_comp]
-  exact congrArg _ (congrArg Set.range (funext fun i => by
+  exact congrArg _ (congrArg Set.range (_root_.funext fun i => by
     simp [Algebra.TensorProduct.basis_apply, mvPolynomialBasis_apply, ha]))
 
 /-! ### The criterion -/
@@ -363,10 +363,10 @@ end
 ideals have dimension `n`, and (b) the differentials `d(a₁), …, d(aₙ)` generate `Ω[A⁄k]` as an
 `A`-module. -/
 @[stacks 0G1C, sga "1 II 5.1" "(i) ⟺ (iii)"]
-public theorem MvPolynomial.etale_aeval_iff_height_eq_and_span_range_D_eq_top
+public theorem _root_.Stacks.MvPolynomial.etale_aeval_iff_height_eq_and_span_range_D_eq_top
     {n : ℕ} (k A : Type*) [Field k] [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
     (a : Fin n → A) :
-    (aeval a : MvPolynomial (Fin n) k →ₐ[k] A).toRingHom.Etale ↔
+    (_root_.MvPolynomial.aeval a : MvPolynomial (Fin n) k →ₐ[k] A).toRingHom.Etale ↔
       (∀ m : Ideal A, m.IsMaximal → Ideal.height m = n) ∧
       Submodule.span A (Set.range fun i ↦ KaehlerDifferential.D k A (a i)) = ⊤ :=
   Stacks.Etale.PolynomialRingCriterion.solution k A a

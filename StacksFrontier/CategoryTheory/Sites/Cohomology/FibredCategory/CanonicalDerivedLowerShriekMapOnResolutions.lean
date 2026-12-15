@@ -101,7 +101,7 @@ variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C
 /-- The adjoint of `F₁₂(h)` precomposed with the identification `F₁₂ ∘ F₀₁ ≅ F₀₂` of left
 adjoints, through the adjunction `F₀₂ ⊣ G₂₀`, is the adjoint of `h` followed by the unit of
 `F₁₂ ⊣ G₂₁` and the given isomorphism `G₂₁ ⋙ G₁₀ ≅ G₂₀`. -/
-theorem homEquiv_leftAdjointCompIso_inv_app_comp {X₀ : C₀} {X₁ : C₁} (h : F₀₁.obj X₀ ⟶ X₁) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp {X₀ : C₀} {X₁ : C₁} (h : F₀₁.obj X₀ ⟶ X₁) :
     adj₀₂.homEquiv X₀ (F₁₂.obj X₁)
         ((leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e).inv.app X₀ ≫ F₁₂.map h) =
       adj₀₁.homEquiv X₀ X₁ h ≫ G₁₀.map (adj₁₂.unit.app X₁) ≫ e.hom.app (F₁₂.obj X₁) := by
@@ -136,7 +136,7 @@ variable {G : A' ⥤ A} {R : A ⥤ A'} (adj : G ⊣ R) [G.Additive] [R.Additive]
 def UnitFac : Prop :=
   ∀ M : HomotopyCategory A' (ComplexShape.up ℤ),
     dadj.unit.app (DerivedCategory.Qh.obj M) ≫ R.mapDerivedCategory.map (α.app M) =
-      DerivedCategory.Qh.map ((adj.mapHomotopyCategory (ComplexShape.up ℤ)).unit.app M) ≫
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).unit.app M) ≫
         R.mapDerivedCategoryFactorsh.inv.app ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj M)
 
 variable {adj α dadj}
@@ -147,7 +147,7 @@ theorem homEquiv_app_comp (h : UnitFac adj α dadj) (M : HomotopyCategory A' (Co
     {Y : DerivedCategory A}
     (k : DerivedCategory.Qh.obj ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ⟶ Y) :
     dadj.homEquiv _ _ (α.app M ≫ k) =
-      DerivedCategory.Qh.map ((adj.mapHomotopyCategory (ComplexShape.up ℤ)).unit.app M) ≫
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ))).unit.app M) ≫
         R.mapDerivedCategoryFactorsh.inv.app ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
           R.mapDerivedCategory.map k := by
   rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc, h M, Category.assoc]
@@ -195,7 +195,7 @@ def singleComparison (F' : A') :
       (DerivedCategory.singleFunctor A 0).obj (G.obj F') :=
   LG.map ((DerivedCategory.singleFunctorIsoCompQh A' 0).hom.app F') ≫
     αG.app ((HomotopyCategory.singleFunctor A' 0).obj F') ≫
-    DerivedCategory.Qh.map ((G.mapHomotopyCategorySingleFunctor 0).hom.app F') ≫
+    DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor G 0)).hom.app F') ≫
     (DerivedCategory.singleFunctorIsoCompQh A 0).inv.app (G.obj F')
 
 /-- The canonical map `LP'(F'[0]) ⟶ LP(F[0])` attached to `t : F' ⟶ R F`. -/
@@ -272,10 +272,10 @@ Extending a chain map `ψ : P' ⟶ R(P)` compatible with the augmentations to co
 theorem liftCondition_extendLift (R : A ⥤ A') [R.Additive] {F : A} {F' : A'} (t : F' ⟶ R.obj F)
     (P' : ProjectiveResolution F') (P : ProjectiveResolution F)
     (ψ : P'.complex ⟶ (R.mapHomologicalComplex (ComplexShape.down ℕ)).obj P.complex)
-    (hψ : ψ ≫ R.mapAugmentation P.π = P'.π ≫ (ChainComplex.single₀ A').map t) :
+    (hψ : ψ ≫ (CategoryTheory.Functor.mapAugmentation R P.π) = P'.π ≫ (ChainComplex.single₀ A').map t) :
     LiftCondition R t P'.π' P.π' (extendLift R P' P ψ) := by
   have h0 := congrArg (fun g => HomologicalComplex.Hom.f g 0) hψ
-  simp only [HomologicalComplex.comp_f, Functor.mapAugmentation_f_zero,
+  simp only [HomologicalComplex.comp_f, CategoryTheory.Functor.mapAugmentation_f_zero,
     ChainComplex.single₀_map_f_zero] at h0
   ext n
   by_cases hn : n = 0
@@ -440,7 +440,7 @@ up to the comparison of single complexes. -/
 theorem map_singleQuot (G : A' ⥤ A) [G.Additive] {X : A'} {L : CochainComplex A' ℤ}
     (π' : L ⟶ (HomologicalComplex.single A' (ComplexShape.up ℤ) 0).obj X) :
     (G.mapHomotopyCategory (ComplexShape.up ℤ)).map (singleQuot π') ≫
-        (G.mapHomotopyCategorySingleFunctor 0).hom.app X =
+        ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor G 0)).hom.app X =
       singleQuot ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map π' ≫
         (HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) 0).hom.app X) := by
   have h1 : (HomotopyCategory.singleFunctorPostcompQuotientIso A' 0).hom.app X = 𝟙 _ := rfl
@@ -448,7 +448,7 @@ theorem map_singleQuot (G : A' ⥤ A) [G.Additive] {X : A'} {L : CochainComplex 
       ((CochainComplex.singleFunctor A' 0).obj X) = 𝟙 _ := rfl
   have h3 : (HomotopyCategory.singleFunctorPostcompQuotientIso A 0).inv.app (G.obj X)
       = 𝟙 _ := rfl
-  dsimp only [singleQuot, Functor.mapHomotopyCategorySingleFunctor]
+  dsimp only [singleQuot, CategoryTheory.Functor.mapHomotopyCategorySingleFunctor]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.associator_inv_app, Iso.symm_hom, h1, h2, h3,
@@ -585,7 +585,7 @@ theorem canonicalMap_eq (hG : UnitFac adjG αG dG) (hP : UnitFac adjP αP dP)
             (dG.homEquiv _ _ (singleComparison αG F' ≫ (DerivedCategory.singleFunctor A 0).map tb) ≫
               R.mapDerivedCategory.map (dP.unit.app _) ≫ eD.hom.app _) :=
           congrArg (fun x => _ ≫ x)
-            (Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp _ _ _ _ _)
+            (CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp _ _ _ _ _)
       _ = dG.homEquiv _ _ (LG.map (DerivedCategory.Qh.map (singleQuot π') ≫
             (DerivedCategory.singleFunctorIsoCompQh A' 0).inv.app F') ≫
               singleComparison αG F' ≫ (DerivedCategory.singleFunctor A 0).map tb) ≫
@@ -678,7 +678,7 @@ theorem canonicalMap_eq (hG : UnitFac adjG αG dG) (hP : UnitFac adjP αP dP)
           (T'.mapHomologicalComplex (ComplexShape.up ℤ)).map (resolutionMap adjG adjP adjP' e φ) :=
               by
       ext i
-      have := Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp adjG adjP adjP' e
+      have := CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp adjG adjP adjP' e
         ((adjG.homEquiv _ _).symm (φ.f i))
       rw [Equiv.apply_symm_apply, Adjunction.homEquiv_unit, Adjunction.homEquiv_counit] at this
       simpa [resolutionMap] using this.symm

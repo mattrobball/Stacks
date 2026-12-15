@@ -35,7 +35,7 @@ namespace Stacks.EtaleCohomology
 
 section Differential
 
-open CochainComplex.HomComplex Stacks.AbelianInternalHom
+open _root_.CochainComplex.HomComplex Stacks.AbelianInternalHom
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
@@ -160,10 +160,10 @@ lemma stageCochain_precomp
     (s : (homOpComplexX X.smallEtaleTopology L (zmodForgetComplex K) m).obj.obj (op W)) :
     stageCochain W ψ L' K m (((homOpComplexPrecompX (M := zmodForgetComplex K) f m).hom.app
         (op W)).hom s) =
-      cochainMap (((stageRestrict W ψ).mapHomologicalComplex _).map f) (𝟙 _) m
+      Stacks.CochainComplex.HomComplex.cochainMap (((stageRestrict W ψ).mapHomologicalComplex _).map f) (𝟙 _) m
         (stageCochain W ψ L K m s) := by
   refine Cochain.ext _ _ fun p q hpq => ?_
-  rw [cochainMap_v, stageCochain_v, stageCochain_v, HomologicalComplex.id_f, Category.comp_id]
+  rw [Stacks.CochainComplex.HomComplex.cochainMap_v, stageCochain_v, stageCochain_v, HomologicalComplex.id_f, Category.comp_id]
   have e : homOpComplexStageπ W L' K ⟨(p, q), hpq⟩
       (((homOpComplexPrecompX (M := zmodForgetComplex K) f m).hom.app (op W)).hom s) =
       ((homOpMapLeft X.smallEtaleTopology (f.f (⟨(p, q), hpq⟩ : HomOpIndex m).val.1)
@@ -183,7 +183,7 @@ end Differential
 
 section StageQuasiIso
 
-open CochainComplex.HomComplex Stacks.AbelianInternalHom
+open _root_.CochainComplex.HomComplex Stacks.AbelianInternalHom
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
@@ -241,9 +241,9 @@ theorem exists_homOpComplexPrecomp_stage_eq_add_d (m : ℤ)
   let z' : Cocycle (stageComplex W ψ L') (stageZModComplex W K) (m + 1) :=
     Cocycle.mk _ (m + 1 + 1) rfl hc
   let g := ((stageRestrict W ψ).mapHomologicalComplex (ComplexShape.up ℤ)).map f
-  obtain ⟨c, hc'⟩ := (cohomologyClassMap_bijective g (𝟙 _) (m + 1)).2 (CohomologyClass.mk z')
+  obtain ⟨c, hc'⟩ := (Stacks.CochainComplex.HomComplex.cohomologyClassMap_bijective g (𝟙 _) (m + 1)).2 (CohomologyClass.mk z')
   obtain ⟨z, rfl⟩ := c.mk_surjective
-  have h1 : CohomologyClass.mk (z' - cocycleMap g (𝟙 _) (m + 1) z) = 0 := by
+  have h1 : CohomologyClass.mk (z' - Stacks.CochainComplex.HomComplex.cocycleMap g (𝟙 _) (m + 1) z) = 0 := by
     rw [CohomologyClass.mk_sub, ← hc']
     exact sub_self _
   rw [CohomologyClass.mk_eq_zero_iff] at h1
@@ -259,15 +259,15 @@ theorem exists_homOpComplexPrecomp_stage_eq_add_d (m : ℤ)
     apply (bijective_stageCochain W ψ L' K (m + 1)).1
     have hpx : stageCochain W ψ L' K (m + 1)
         (((homOpComplexPrecompX (M := zmodForgetComplex K) f (m + 1)).hom.app (op W)).hom x) =
-          cochainMap g (𝟙 _) (m + 1) z.val :=
+          Stacks.CochainComplex.HomComplex.cochainMap g (𝟙 _) (m + 1) z.val :=
       (stageCochain_precomp W ψ L K f (m + 1) x).trans (congrArg _ hx)
     have hdw : stageCochain W ψ L' K (m + 1)
         (((homOpComplexD X.smallEtaleTopology L' (zmodForgetComplex K) m).hom.app (op W)).hom w) =
-          (z' : Cochain _ _ (m + 1)) - cochainMap g (𝟙 _) (m + 1) z.val :=
+          (z' : Cochain _ _ (m + 1)) - Stacks.CochainComplex.HomComplex.cochainMap g (𝟙 _) (m + 1) z.val :=
       (stageCochain_d W ψ L' K m w).trans ((congrArg (δ m (m + 1)) hw).trans hβ)
     calc stageCochain W ψ L' K (m + 1) y
-        = cochainMap g (𝟙 _) (m + 1) z.val +
-            ((z' : Cochain _ _ (m + 1)) - cochainMap g (𝟙 _) (m + 1) z.val) :=
+        = Stacks.CochainComplex.HomComplex.cochainMap g (𝟙 _) (m + 1) z.val +
+            ((z' : Cochain _ _ (m + 1)) - Stacks.CochainComplex.HomComplex.cochainMap g (𝟙 _) (m + 1) z.val) :=
           (add_sub_cancel _ _).symm
       _ = _ := (congrArg₂ (· + ·) hpx.symm hdw.symm).trans (map_add _ _ _).symm
 
@@ -298,14 +298,14 @@ theorem exists_homOpComplex_stage_eq_d (m : ℤ)
   let zc : Cocycle (stageComplex W ψ L) (stageZModComplex W K) (m + 1) :=
     Cocycle.mk _ (m + 1 + 1) rfl hc
   let g := ((stageRestrict W ψ).mapHomologicalComplex (ComplexShape.up ℤ)).map f
-  have h1 : cohomologyClassMap g (𝟙 _) (m + 1) (CohomologyClass.mk zc) = 0 := by
-    change CohomologyClass.mk (cocycleMap g (𝟙 _) (m + 1) zc) = 0
+  have h1 : Stacks.CochainComplex.HomComplex.cohomologyClassMap g (𝟙 _) (m + 1) (CohomologyClass.mk zc) = 0 := by
+    change CohomologyClass.mk (Stacks.CochainComplex.HomComplex.cocycleMap g (𝟙 _) (m + 1) zc) = 0
     rw [CohomologyClass.mk_eq_zero_iff, mem_coboundaries_iff _ m rfl]
     exact ⟨stageCochain W ψ L' K m z, ((stageCochain_d W ψ L' K m z).symm.trans
       (congrArg (stageCochain W ψ L' K (m + 1)) hz'.symm)).trans
         (stageCochain_precomp W ψ L K f (m + 1) x)⟩
   have h2 : CohomologyClass.mk zc = 0 :=
-    (cohomologyClassMap_bijective g (𝟙 _) (m + 1)).1 (h1.trans (map_zero _).symm)
+    (Stacks.CochainComplex.HomComplex.cohomologyClassMap_bijective g (𝟙 _) (m + 1)).1 (h1.trans (map_zero _).symm)
   rw [CohomologyClass.mk_eq_zero_iff, mem_coboundaries_iff _ m rfl] at h2
   obtain ⟨α, hα⟩ := h2
   obtain ⟨w, hw⟩ := (bijective_stageCochain W ψ L K m).2 α

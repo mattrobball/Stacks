@@ -34,14 +34,16 @@ bridged to the order-theoretic `Catenary.IsCatenaryOrder` of a prime spectrum.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 open IrreducibleClosedsCodim
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A module with an element whose annihilator in the ring is trivial has full support. -/
 private lemma support_eq_univ_of_smul_eq_zero_imp {R M : Type*} [CommRing R] [AddCommGroup M]
@@ -79,8 +81,8 @@ private lemma isCatenarySpace_of_ring_isCatenary {R : Type*} [CommRing R]
 catenary. -/
 @[stacks 0A21 "catenary"]
 theorem isCatenarySpace_of_locallyOfFiniteType_over_field
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     IrreducibleClosedsCodim.IsCatenarySpace X := by
   have hk : Ring.IsUniversallyCatenary k := by
     apply Ring.IsUniversallyCatenary.of_isCohenMacaulay_of_support_eq_univ (M := k)
@@ -113,17 +115,18 @@ theorem isCatenarySpace_of_locallyOfFiniteType_over_field
   apply CatenaryTopologicalSpace.isCatenary_of_hasOpenCoveringByCatenarySpaces
   refine ⟨X.affineOpens, fun U => U.val, fun U => U.val.isOpen, ?_, fun U => ?_⟩
   · refine Set.eq_univ_of_forall fun x => Set.mem_iUnion.mpr ?_
-    obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
+    obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
     exact ⟨⟨U, hU⟩, hxU⟩
   let : Algebra k Γ(X, U.val) :=
-    ((f.appLE ⊤ U.val (by simp)).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
+    ((f.appLE ⊤ U.val (by simp)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
   have : Algebra.FiniteType k Γ(X, U.val) :=
-    (f.finiteType_appLE (isAffineOpen_top (Spec (.of k))) U.property (by simp)).comp
+    (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of k))) U.property (by simp)).comp
       (RingHom.FiniteType.of_surjective _
-        (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective)
   exact CatenaryTopologicalSpace.isCatenary_of_homeomorph U.property.isoSpec.symm.schemeIsoToHomeo
     (isCatenarySpace_of_ring_isCatenary (hk _))
 
 end AlgebraicGeometry
 
 end
+end Stacks

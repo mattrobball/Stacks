@@ -53,8 +53,8 @@ def conicSituation : RegularProperModelSituation.{u} where
   K := K
   k := IsLocalRing.ResidueField R
   residueEquiv := AlgEquiv.refl
-  C := projectiveSpaceOverRing 1 (.of K)
-  C_to_K := projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)
+  C := AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K)
+  C_to_K := AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)
   X := conicScheme π
   X_to_R := conicToSpec π
   flat := flat_conicToSpec hπ
@@ -66,7 +66,7 @@ def conicSituation : RegularProperModelSituation.{u} where
   π := π
   uniformizer := hπ
   curveProjective := Stacks.HProjective.isHProjective_over 1 _
-  isIso_globalSections := isIso_ΓSpecIso_inv_comp_appTop_projectiveSpaceOverRing K 1
+  isIso_globalSections := AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projectiveSpaceOverRing K 1
 
 end Situation
 
@@ -84,8 +84,8 @@ local notation "κ" => IsLocalRing.ResidueField R
 omit hπ in
 /-- `T₁T₂` is squarefree in `k[T₀, T₁, T₂]`. -/
 theorem squarefree_X_one_mul_X_two (k : Type u) [Field k] :
-    Squarefree (X 1 * X 2 : MvPolynomial (Fin 3) k) := by
-  have hX : ∀ i : Fin 3, Irreducible (X i : MvPolynomial (Fin 3) k) :=
+    Squarefree (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 : MvPolynomial (Fin 3) k) := by
+  have hX : ∀ i : Fin 3, Irreducible (_root_.MvPolynomial.X i : MvPolynomial (Fin 3) k) :=
     fun i => (MvPolynomial.prime_X (σ := Fin 3) (R := k) (i := i)).irreducible
   rw [squarefree_mul_iff]
   refine ⟨(hX 1).isRelPrime_iff_not_dvd.2 ?_, (hX 1).squarefree, (hX 2).squarefree⟩
@@ -95,7 +95,7 @@ theorem squarefree_X_one_mul_X_two (k : Type u) [Field k] :
 omit hπ in
 /-- The homogeneous coordinate ring `k[T₀, T₁, T₂]/(T₁T₂)` of the special fibre is reduced. -/
 theorem isReduced_specialFibreRing (hπ' : π ∈ IsLocalRing.maximalIdeal R) :
-    IsReduced (MvPolynomial (Fin 3) κ ⧸ (PlaneCurveModel.equationIdeal
+    _root_.IsReduced (MvPolynomial (Fin 3) κ ⧸ (PlaneCurveModel.equationIdeal
       (MvPolynomial.map (algebraMap R κ) (conicEquation π))
       ((isHomogeneous_conicEquation π).map _)).toIdeal) := by
   rw [PlaneCurveModel.toIdeal_equationIdeal, map_conicEquation]
@@ -106,11 +106,11 @@ theorem isReduced_specialFibreRing (hπ' : π ∈ IsLocalRing.maximalIdeal R) :
 
 /-- **The special fibre of `X` is reduced**: it is `Proj k[T₀, T₁, T₂]/(T₁T₂)`. -/
 theorem isReduced_specialFibre :
-    IsReduced (pullback (conicToSpec π) (residueSpecMap R)) := by
+    AlgebraicGeometry.IsReduced (Limits.pullback (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
   have h := PlaneCurveModel.isPullback_mapMap (conicEquation π) (isHomogeneous_conicEquation π)
     (algebraMap R κ)
   have := isReduced_specialFibreRing (mem_maximalIdeal_of_irreducible hπ)
-  have hred : IsReduced (PlaneCurveModel.scheme (MvPolynomial.map (algebraMap R κ)
+  have hred : AlgebraicGeometry.IsReduced (PlaneCurveModel.scheme (MvPolynomial.map (algebraMap R κ)
       (conicEquation π)) ((isHomogeneous_conicEquation π).map _)) := by
     have hst : ∀ x : PlaneCurveModel.scheme (MvPolynomial.map (algebraMap R κ)
         (conicEquation π)) ((isHomogeneous_conicEquation π).map _),
@@ -165,9 +165,9 @@ open Stacks.AlgebraicGeometry.ProjBaseChange
 
 /-- The base change morphism `ℙ¹_T ⟶ ℙ¹_S` lies over `T ⟶ S`. -/
 theorem baseChangeLine_comp_structure {S T : Scheme.{u}} (g : T ⟶ S) :
-    baseChangeLine g ≫ (projectiveSpaceOver 1 S ↘ S) = (projectiveSpaceOver 1 T ↘ T) ≫ g := by
+    baseChangeLine g ≫ (AlgebraicGeometry.projectiveSpaceOver 1 S ↘ S) = (AlgebraicGeometry.projectiveSpaceOver 1 T ↘ T) ≫ g := by
   rw [baseChangeLine, Category.assoc, pullback.condition, ← Category.assoc,
-    ← projectiveSpaceOverBaseChangeIso_hom_over, Iso.inv_hom_id_assoc]
+    ← AlgebraicGeometry.projectiveSpaceOverBaseChangeIso_hom_over, Iso.inv_hom_id_assoc]
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
@@ -175,32 +175,32 @@ local notation "κ" => IsLocalRing.ResidueField R
 
 /-- The structure morphism `Proj k[S₀, S₁] ⟶ Spec k`. -/
 abbrev lineToSpec : AlgebraicGeometry.Proj (lineGrading κ) ⟶ Spec (.of κ) :=
-  (polynomialComparison κ 1).iso.inv ≫ (projectiveSpaceOverRing 1 (.of κ) ↘ Spec (.of κ))
+  (polynomialComparison κ 1).iso.inv ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of κ) ↘ Spec (.of κ))
 
 variable {π : R} (hπ : π ∈ IsLocalRing.maximalIdeal R)
 
 /-- The line `C₁` lies over the closed point of `Spec R`. -/
 theorem firstLine_comp_conicToSpec :
-    firstLine hπ ≫ conicToSpec π = lineToSpec ≫ residueSpecMap R := by
+    firstLine hπ ≫ conicToSpec π = lineToSpec ≫ AlgebraicGeometry.residueSpecMap R := by
   rw [← secondProjection_comp_structure π, ← Category.assoc, firstLine_comp_secondProjection,
     Category.assoc, Category.assoc]
-  exact (polynomialComparison κ 1).iso.inv ≫= baseChangeLine_comp_structure (residueSpecMap R)
+  exact (polynomialComparison κ 1).iso.inv ≫= baseChangeLine_comp_structure (AlgebraicGeometry.residueSpecMap R)
 
 /-- The line `C₂` lies over the closed point of `Spec R`. -/
 theorem secondLine_comp_conicToSpec :
-    secondLine hπ ≫ conicToSpec π = lineToSpec ≫ residueSpecMap R := by
+    secondLine hπ ≫ conicToSpec π = lineToSpec ≫ AlgebraicGeometry.residueSpecMap R := by
   rw [← firstProjection_comp_structure π, ← Category.assoc, secondLine_comp_firstProjection,
     Category.assoc, Category.assoc]
-  exact (polynomialComparison κ 1).iso.inv ≫= baseChangeLine_comp_structure (residueSpecMap R)
+  exact (polynomialComparison κ 1).iso.inv ≫= baseChangeLine_comp_structure (AlgebraicGeometry.residueSpecMap R)
 
 /-- The line `C₁` as a closed subscheme of the special fibre. -/
 abbrev firstLineFibre : AlgebraicGeometry.Proj (lineGrading κ) ⟶
-    pullback (conicToSpec π) (residueSpecMap R) :=
+    Limits.pullback (conicToSpec π) (AlgebraicGeometry.residueSpecMap R) :=
   pullback.lift (firstLine hπ) lineToSpec (firstLine_comp_conicToSpec hπ)
 
 /-- The line `C₂` as a closed subscheme of the special fibre. -/
 abbrev secondLineFibre : AlgebraicGeometry.Proj (lineGrading κ) ⟶
-    pullback (conicToSpec π) (residueSpecMap R) :=
+    Limits.pullback (conicToSpec π) (AlgebraicGeometry.residueSpecMap R) :=
   pullback.lift (secondLine hπ) lineToSpec (secondLine_comp_conicToSpec hπ)
 
 /-- The generic point of `Proj k[S₀, S₁]`, the zero ideal. -/
@@ -208,7 +208,7 @@ def lineZeroIdealPoint : ProjectiveSpectrum (lineGrading κ) where
   asHomogeneousIdeal := ⊥
   isPrime := by simpa using (Ideal.isPrime_bot (α := MvPolynomial (Fin (1 + 1)) κ))
   not_irrelevant_le h := by
-    have hX : (X 0 : MvPolynomial (Fin (1 + 1)) κ) ∈ HomogeneousIdeal.irrelevant (lineGrading κ) :=
+    have hX : (_root_.MvPolynomial.X 0 : MvPolynomial (Fin (1 + 1)) κ) ∈ HomogeneousIdeal.irrelevant (lineGrading κ) :=
       by
       rw [HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply,
         DirectSum.decompose_of_mem_ne _ (X_mem κ 0) one_ne_zero]
@@ -258,7 +258,7 @@ local notation "κ" => IsLocalRing.ResidueField R
 
 /-- **The special fibre of `X` is the union of the two lines `C₁` and `C₂`.** -/
 theorem range_specialFibre_eq_union :
-    Set.range (pullback.fst (conicToSpec π) (residueSpecMap R)) =
+    Set.range (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) =
       Set.range (firstLine (mem_maximalIdeal_of_irreducible hπ)) ∪
         Set.range (secondLine (mem_maximalIdeal_of_irreducible hπ)) := by
   ext x
@@ -306,9 +306,9 @@ theorem specialFibre_lines :
     ¬ Set.range (secondLineFibre (mem_maximalIdeal_of_irreducible hπ)) ⊆
       Set.range (firstLineFibre (mem_maximalIdeal_of_irreducible hπ)) := by
   set hπ' := mem_maximalIdeal_of_irreducible hπ
-  have : IsClosedImmersion (residueSpecMap R) :=
+  have : IsClosedImmersion (AlgebraicGeometry.residueSpecMap R) :=
     IsClosedImmersion.spec_of_surjective _ IsLocalRing.residue_surjective
-  set ι := pullback.fst (conicToSpec π) (residueSpecMap R)
+  set ι := pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)
   have hinj : Function.Injective ι := ι.isClosedEmbedding.injective
   obtain ⟨hAc, hAi, hA, hiA⟩ := isClosed_and_isIrreducible_range_of_comp (firstLineFibre hπ') ι
     (firstLine hπ') (pullback.lift_fst _ _ _) hinj
@@ -336,23 +336,23 @@ local notation "κ" => IsLocalRing.ResidueField R
 /-- The reduced ideal of an irreducible component of the special fibre which is the image of a line
 `l : ℙ¹_k ⟶ X_k` is the ideal of the closed immersion `ℙ¹_k ⟶ X`. -/
 theorem specialFiberComponentIdeal_eq_ker
-    (l : AlgebraicGeometry.Proj (lineGrading κ) ⟶ pullback (conicToSpec π) (residueSpecMap R))
-    [IsClosedImmersion (l ≫ pullback.fst (conicToSpec π) (residueSpecMap R))]
+    (l : AlgebraicGeometry.Proj (lineGrading κ) ⟶ Limits.pullback (conicToSpec π) (AlgebraicGeometry.residueSpecMap R))
+    [IsClosedImmersion (l ≫ pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R))]
     (Z : irreducibleComponents (conicSituation K hπ).specialFiber)
     (h : Z.val = Set.range l) :
     (conicSituation K hπ).specialFiberComponentIdeal Z =
-      (l ≫ pullback.fst (conicToSpec π) (residueSpecMap R)).ker := by
-  have hset : (pullback.fst (conicToSpec π) (residueSpecMap R)) '' Z.val =
-      Set.range (l ≫ pullback.fst (conicToSpec π) (residueSpecMap R)) := by
+      (l ≫ pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)).ker := by
+  have hset : (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) '' Z.val =
+      Set.range (l ≫ pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
     rw [h, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   have hcl : TopologicalSpace.Closeds.closure
-      ((pullback.fst (conicToSpec π) (residueSpecMap R)) '' Z.val) =
-      (l ≫ pullback.fst (conicToSpec π) (residueSpecMap R)).ker.support := by
+      ((pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) '' Z.val) =
+      (l ≫ pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)).ker.support := by
     refine SetLike.coe_injective ?_
     rw [Scheme.Hom.support_ker, TopologicalSpace.Closeds.coe_closure, hset]
   refine (congrArg Scheme.IdealSheafData.vanishingIdeal hcl).trans ?_
-  exact (ker_eq_vanishingIdeal_of_reduced_closed_immersion
-    (l ≫ pullback.fst (conicToSpec π) (residueSpecMap R))).symm
+  exact (AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion
+    (l ≫ pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R))).symm
 
 /-- **The special fibre of `X` is the sum `C₁ + C₂` of the two lines**: as sheaves of ideals on
 `X`, `X_k = C₁ + C₂`, where `Cᵢ` is the ideal of the closed immersion `ℙ¹_k ⟶ X` onto the line.
@@ -366,10 +366,10 @@ theorem specialFiberIdeal_eq_mul :
         (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker := by
   set S := conicSituation K hπ
   obtain ⟨hAc, hBc, hA, hB, hcov, hAB, hBA⟩ := specialFibre_lines hπ
-  have : IsReduced S.specialFiber := isReduced_specialFibre hπ
+  have : AlgebraicGeometry.IsReduced S.specialFiber := isReduced_specialFibre hπ
   have hrad : S.specialFiberIdeal.radical = S.specialFiberIdeal := by
     rw [← Scheme.IdealSheafData.vanishingIdeal_support]
-    exact (ker_eq_vanishingIdeal_of_reduced_closed_immersion S.specialFiberι).symm
+    exact (AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion S.specialFiberι).symm
   let Z1 : irreducibleComponents S.specialFiber :=
     ⟨_, mem_irreducibleComponents_of_union hAc hBc hA hB hcov hAB⟩
   let Z2 : irreducibleComponents S.specialFiber :=
@@ -382,10 +382,10 @@ theorem specialFiberIdeal_eq_mul :
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr (Subtype.ext h)
   have h1 : IsClosedImmersion (firstLineFibre (mem_maximalIdeal_of_irreducible hπ) ≫
-      pullback.fst (conicToSpec π) (residueSpecMap R)) := by
+      pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
     rw [pullback.lift_fst]; infer_instance
   have h2 : IsClosedImmersion (secondLineFibre (mem_maximalIdeal_of_irreducible hπ) ≫
-      pullback.fst (conicToSpec π) (residueSpecMap R)) := by
+      pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
     rw [pullback.lift_fst]; infer_instance
   rw [← hrad, S.radical_specialFiberIdeal_eq_prod, huniv, Finset.prod_pair hne,
     specialFiberComponentIdeal_eq_ker K hπ _ Z1 rfl,

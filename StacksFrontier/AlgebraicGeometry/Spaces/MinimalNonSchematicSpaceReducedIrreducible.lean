@@ -62,17 +62,19 @@ source statement with two hypotheses fewer.
 * [Stacks Project, Tag 0EDP](https://stacks.math.columbia.edu/tag/0EDP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The scheme-theoretic union of two schemes -/
 
@@ -167,7 +169,7 @@ private theorem hasEtaleLocalProperty_isReduced_of_forall_ne_top_isRepresentable
     (hproper : ∀ Z : Subfunctor X, IsClosedSubspace B S hS Z → Z ≠ ⊤ →
       Z.toFunctor.IsRepresentable)
     (hXnotScheme : ¬ X.IsRepresentable) :
-    HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsReduced Y) := by
+    HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   have hred := isClosedSubspace_reducedClosedSubspace B S hS X hX Set.univ isClosed_univ
   have htop : reduction B S hS X hX = ⊤ := by
     by_contra htop
@@ -237,7 +239,7 @@ theorem hasEtaleLocalProperty_isReduced_and_irreducibleSpace_of_forall_ne_top_is
     (hproper : ∀ Z : Subfunctor X, IsClosedSubspace B S hS Z → Z ≠ ⊤ →
       Z.toFunctor.IsRepresentable)
     (hXnotScheme : ¬ X.IsRepresentable) :
-    HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsReduced Y) ∧
+    HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
       IrreducibleSpace (points B S hS X) :=
   ⟨hasEtaleLocalProperty_isReduced_of_forall_ne_top_isRepresentable B S hS hX hproper hXnotScheme,
     irreducibleSpace_of_forall_ne_top_isRepresentable B S hS hX hproper hXnotScheme⟩
@@ -245,3 +247,4 @@ theorem hasEtaleLocalProperty_isReduced_and_irreducibleSpace_of_forall_ne_top_is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

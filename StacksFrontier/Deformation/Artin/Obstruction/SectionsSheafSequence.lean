@@ -74,9 +74,10 @@ sequence, and that `𝒪` is `R`-linear.
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe v u
 
@@ -89,7 +90,7 @@ exact sequence `0 → X₁ → X₂ → X₃ → 0` and an element `s` of `F⁰(
 image of an element of `F⁰(X₂)` if and only if its connecting image in `F¹(X₁)` vanishes. -/
 theorem exists_preimage_iff_δ_eq_zero {A : Type v} [Category.{u} A] [Preadditive A]
     {Λ : Type u} [Ring Λ]
-    (Φ : DeltaFunctor A (ModuleCat.{u} Λ)) {S : ShortComplex A} (hS : S.ShortExact)
+    (Φ : CategoryTheory.DeltaFunctor A (ModuleCat.{u} Λ)) {S : ShortComplex A} (hS : S.ShortExact)
     (s : ((Φ.functor 0).obj S.X₃ : Type u)) :
     (∃ t : ((Φ.functor 0).obj S.X₂ : Type u), ((Φ.functor 0).map S.g) t = s) ↔
       (Φ.δ hS 0) s = 0 := by
@@ -210,7 +211,7 @@ instance preservesFiniteLimits_sectionsOverBase :
 /-- **The cohomology δ-functor `Hⁿ(X, -)` with `R`-linear values**: the right derived
 δ-functor of `R`-linear global sections. -/
 def cohomologyDeltaFunctor :
-    DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf) (ModuleCat.{u} R) :=
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf) (ModuleCat.{u} R) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (sectionsOverBase π)
 
 /-- The degree-`n` part of the cohomology δ-functor is the `n`-th right derived functor of
@@ -282,7 +283,7 @@ theorem tildePullback_map_scalarEnd (r : ↑R) (M : ModuleCat.{u} R) :
           ((Stacks.scalarEnd R r).asHom.app M) =
       (baseScalarEnd π r).asHom.app ((AlgebraicGeometry.tilde.functor R ⋙
         RingedSpaceModuleAdjunction.modulePullback π.toLRSHom.toShHom).obj M) :=
-  Adjunction.map_endOfId
+  CategoryTheory.Adjunction.map_endOfId
     (AlgebraicGeometry.tilde.adjunction.comp
       (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction π.toLRSHom.toShHom))
     (sectionsOverBase_map_baseScalarEnd π r) M
@@ -497,18 +498,19 @@ over `Spec A`, lifts across a deformation situation `A' → A`, in the sense of
 restriction of a section over `Spec A'`. -/
 theorem hasLift_iff_exists_section
     (Q : Deformation.Artin.AffineObject B Y hY
-      (PresheafOfCategories.discreteProjection presheaf))
+      (CategoryTheory.PresheafOfCategories.discreteProjection presheaf))
     (t : Deformation.Artin.DeformationSituation B Y hY Q.alg) :
     Deformation.Artin.AffineObject.HasLift
-        (Functor.IsFiberedInSets.isFiberedInGroupoids
-          (PresheafOfCategories.discreteProjection presheaf)) Q t ↔
+        (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids
+          (CategoryTheory.PresheafOfCategories.discreteProjection presheaf)) Q t ↔
       ∃ s' : presheaf.obj (op t.top.over),
         presheaf.map t.hom.specMap.op s' =
-          PresheafOfCategories.discreteFiberEquiv presheaf Q.alg.over Q.obj :=
-  PresheafOfCategories.nonempty_iso_pullbackFunctor_obj_iff presheaf t.hom.specMap Q.obj
+          CategoryTheory.PresheafOfCategories.discreteFiberEquiv presheaf Q.alg.over Q.obj :=
+  CategoryTheory.PresheafOfCategories.nonempty_iso_pullbackFunctor_obj_iff presheaf t.hom.specMap Q.obj
 
 end FibredCategory
 
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

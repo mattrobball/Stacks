@@ -53,7 +53,7 @@ identity functor.  That is the uniqueness `eq_cechSystemBaseChangeMap`.
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules AlgebraicGeometry.RingedSite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules _root_.Stacks.AlgebraicGeometry.RingedSite
 open Stacks.Sheaves.FlatNeighbourhood
 
 universe u
@@ -69,7 +69,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 attribute [local instance] isMulCommutative_underlyingRingSheafOfSite_obj
 
 variable (O : Sheaf J CommRingCat.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
   {O' : Sheaf J CommRingCat.{u}} (φ : O ⟶ O')
 
 /-- The map `O ⟶ O'` of sheaves of `O`-modules underlying `φ`: on sections it is `φ`. -/
@@ -164,9 +164,9 @@ theorem koszulScalar_comp_structureMap (e : Fin r → ℕ) :
     (koszulFamily (ringedSite O) f e)).asHom.naturality (structureMap O φ)).symm
 
 /-- Multiplication by `f_S` followed by division by `f_S^{1}` is the map `𝒪 ⟶ 𝒪_{f_S}`. -/
-private theorem koszulScalar_comp_unit (X : RingedSite.{u, u, u})
+private theorem koszulScalar_comp_unit (X : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasWeakSheafify X.J CommRingCat.{u}]
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (S : Finset (Fin r)) :
     koszulScalar X f (koszulIndicator S 1) ≫
         awayModuleCoconeι X (prodGlobalSection f S) (0 + 1) =
@@ -198,7 +198,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- Restriction of scalars along `φ` carries multiplication by the image of a global section `h`
 to multiplication by `h`. -/
 theorem restrictScalars_map_awaySmul
-    (h : Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite O').O)) :
     (SheafOfModules.restrictScalars (baseChangeRingSheafMap (ringedSite O) O' φ)).map
         ((awaySmul (ringedSite O') (baseChangeGlobalSection (ringedSite O) O' φ h)).asHom.app M) =
@@ -214,7 +214,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- Restriction of scalars along `φ` carries multiplication by a power of the image of a global
 section `h` to multiplication by that power of `h`. -/
 theorem restrictScalars_map_awaySmul_pow
-    (h : Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite O').O))
     (n : ℕ) :
     (SheafOfModules.restrictScalars (baseChangeRingSheafMap (ringedSite O) O' φ)).map
@@ -310,12 +310,12 @@ theorem eq_cechSystemBaseChangeMap
         (unitToAwayModule_comp_cechSystemBaseChangeMap_app O f φ S) (n + 1)).symm)
 
 /-- The map of Čech complexes induced by a composite of maps of systems is the composite. -/
-theorem _root_.CategoryTheory.AlternatingCech.complexMap_comp {𝒜 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.complexMap_comp {𝒜 : Type*} [Category 𝒜]
     [Preadditive 𝒜] [HasFiniteProducts 𝒜] {F F' F'' : Finset (Fin r) ⥤ 𝒜}
     (α : F ⟶ F') (β : F' ⟶ F'') :
-    AlternatingCech.complexMap (α ≫ β) =
-      AlternatingCech.complexMap α ≫ AlternatingCech.complexMap β :=
-  HomologicalComplex.hom_ext _ _ fun p => AlternatingCech.mapTerm_comp α β p
+    CategoryTheory.AlternatingCech.complexMap (α ≫ β) =
+      CategoryTheory.AlternatingCech.complexMap α ≫ CategoryTheory.AlternatingCech.complexMap β :=
+  HomologicalComplex.hom_ext _ _ fun p => CategoryTheory.AlternatingCech.mapTerm_comp α β p
 
 section Flat
 
@@ -329,20 +329,20 @@ on the system `S ↦ O_{f_S}`. -/
 theorem tensorUnitComplexMap_comp_tensorExtendedAlternatingCechIso_hom :
     tensorUnitComplexMap φ (extendedAlternatingCech (ringedSite O) f) ≫
         (tensorExtendedAlternatingCechIso O f φ).hom =
-      AlternatingCech.complexMap (cechSystemTensorUnit O f φ) := by
+      CategoryTheory.AlternatingCech.complexMap (cechSystemTensorUnit O f φ) := by
   let : Functor.Additive (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
       (RestrictedRingModule φ))) :=
     Functor.additive_of_preserves_binary_products _
   refine HomologicalComplex.hom_ext _ _ fun p => ?_
   refine Pi.hom_ext _ _ fun A => ?_
   change ((tensorUnitMap φ
-      (AlternatingCech.term (awayLocalizationFunctor (ringedSite O) f) p)).val ≫
-      (AlternatingCech.mapTermIso
+      (CategoryTheory.AlternatingCech.term (awayLocalizationFunctor (ringedSite O) f) p)).val ≫
+      (CategoryTheory.AlternatingCech.mapTermIso
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
             (RestrictedRingModule φ)))
         (awayLocalizationFunctor (ringedSite O) f) p).hom) ≫ _ =
-    AlternatingCech.mapTerm (cechSystemTensorUnit O f φ) p ≫ _
-  rw [AlternatingCech.mapTerm_comp_pi, Category.assoc, AlternatingCech.mapTermIso_hom_comp_pi,
+    CategoryTheory.AlternatingCech.mapTerm (cechSystemTensorUnit O f φ) p ≫ _
+  rw [CategoryTheory.AlternatingCech.mapTerm_comp_pi, Category.assoc, CategoryTheory.AlternatingCech.mapTermIso_hom_comp_pi,
     ← tensorUnitMap_naturality]
   rfl
 
@@ -354,12 +354,12 @@ theorem extendedAlternatingCechBaseChangeMap_eq :
         (baseChangeRingSheafMap (ringedSite O) O' φ)).Additive :=
       SheafOfModules.instAdditiveRestrictScalars _
     extendedAlternatingCechBaseChangeMap O f φ =
-      AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) ≫
-        (AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
+      CategoryTheory.AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) ≫
+        (CategoryTheory.AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
             (baseChangeRingSheafMap (ringedSite O) O' φ))
           (awayLocalizationFunctor (ringedSite O') (baseChangeFamily O f φ))).inv := by
   rw [extendedAlternatingCechBaseChangeMap, extendedAlternatingCechBaseChangeIso,
-    cechSystemBaseChangeMap, AlternatingCech.complexMap_comp,
+    cechSystemBaseChangeMap, CategoryTheory.AlternatingCech.complexMap_comp,
     ← tensorUnitComplexMap_comp_tensorExtendedAlternatingCechIso_hom]
   simp only [Iso.trans_hom]
   rfl
@@ -407,7 +407,7 @@ The proof is the source's: `quasiIso_extendedAlternatingCechBaseChangeMap`. -/
 theorem quasiIso_complexMap_cechSystemBaseChangeMap (hφ : IsFlatMap φ)
     (hiso : IsIso (Stacks.SheafOfModules.DerivedRestrictScalars.quotientMap φ
       (idealOfGlobalSections (ringedSite O) f))) :
-    QuasiIso (AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ)) := by
+    QuasiIso (CategoryTheory.AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ)) := by
   have : PreservesFiniteLimits
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
         (RestrictedRingModule φ))) := hφ.1
@@ -423,12 +423,12 @@ theorem quasiIso_complexMap_cechSystemBaseChangeMap (hφ : IsFlatMap φ)
     (idealOfGlobalSections (ringedSite O) f).ι e he
     (isLocallyGeneratedBySections_idealOfGlobalSections O f)
   rw [extendedAlternatingCechBaseChangeMap_eq] at hq
-  have hc : AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) =
-      (AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) ≫
-        (AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
+  have hc : CategoryTheory.AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) =
+      (CategoryTheory.AlternatingCech.complexMap (cechSystemBaseChangeMap O f φ) ≫
+        (CategoryTheory.AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
             (baseChangeRingSheafMap (ringedSite O) O' φ))
           (awayLocalizationFunctor (ringedSite O') (baseChangeFamily O f φ))).inv) ≫
-        (AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
+        (CategoryTheory.AlternatingCech.mapComplexIso (SheafOfModules.restrictScalars
             (baseChangeRingSheafMap (ringedSite O) O' φ))
           (awayLocalizationFunctor (ringedSite O') (baseChangeFamily O f φ))).hom := by
     rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -448,7 +448,7 @@ theorem quasiIso_complexMap_of_isFlatMap (hφ : IsFlatMap φ)
         structureMap O φ ≫
           (SheafOfModules.restrictScalars (baseChangeRingSheafMap (ringedSite O) O' φ)).map
             (unitToAwayModule (ringedSite O') (prodGlobalSection (baseChangeFamily O f φ) S))) :
-    QuasiIso (AlternatingCech.complexMap β) := by
+    QuasiIso (CategoryTheory.AlternatingCech.complexMap β) := by
   rw [eq_cechSystemBaseChangeMap O f φ β hβ]
   exact quasiIso_complexMap_cechSystemBaseChangeMap O f φ hφ hiso
 

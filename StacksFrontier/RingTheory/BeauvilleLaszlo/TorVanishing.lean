@@ -15,6 +15,7 @@ public import StacksFrontier.RingTheory.Flat.TorCriterion
 public import StacksFrontier.RingTheory.Tor.Balancing
 public import StacksFrontier.RingTheory.Tor.BaseChange
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -67,7 +68,7 @@ canonical `ULift` copies, which is what the monoidal category defining `Tor` req
 namespace BeauvilleLaszlo
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u
@@ -76,8 +77,8 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 
 universe u
@@ -287,7 +288,7 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 
 universe u
@@ -463,8 +464,8 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 
 universe u v w
@@ -684,3 +685,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

@@ -69,15 +69,17 @@ of Stacks 0H24 — is not proved.
 * [Stacks Project, Tag 0H24](https://stacks.math.columbia.edu/tag/0H24)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A monomorphism of algebraic stacks over `S` (Stacks 04ZW) is stable under base change**
 along the canonical 2-fibre product square of **Stacks 04T2**: if `i : 𝒵 ⟶ 𝒴` is a monomorphism
@@ -96,7 +98,7 @@ theorem AlgebraicStacks.isMonomorphism_fst_twoFibreProductSquareAlgebraicStacks
     AlgebraicStacks.IsMonomorphism B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f i).fst := by
   obtain ⟨hirep, hmono⟩ := hi
-  have hQ := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     f.hom i.hom
   refine ⟨isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
     𝒵.val 𝒴.val 𝒳.val i.hom f.hom _ hQ hirep, ?_⟩
@@ -129,7 +131,7 @@ theorem hasSingletonPointMonomorphism_of_isGerbeOver
     HasSingletonPointMonomorphism B S hS 𝒳 x := by
   obtain ⟨𝒵, i, hi, zpt, hzuniq, hzmap⟩ := hy
   set P := twoFibreProductSquareAlgebraicStacks B S hS f i
-  have hPprod : Bicategory.IsTwoFibreProduct P :=
+  have hPprod : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f i
   have hfst : AlgebraicStacks.IsMonomorphism B S hS P.fst :=
     AlgebraicStacks.isMonomorphism_fst_twoFibreProductSquareAlgebraicStacks B S hS f i hi
@@ -144,3 +146,4 @@ theorem hasSingletonPointMonomorphism_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

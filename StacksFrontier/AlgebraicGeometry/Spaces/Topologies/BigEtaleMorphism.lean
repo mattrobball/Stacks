@@ -62,13 +62,15 @@ functor of the slice is the forgetful functor, which both preserves and reflects
 * [Stacks Project, Tag 0DF5](https://stacks.math.columbia.edu/tag/0DF5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DF5 "cocontinuity of the composition functor"
   map_isCocontinuous
@@ -87,7 +89,7 @@ add_to_stacks 0DF5 "direct-image formula"
 add_to_stacks 0DF5 "existence of lower shriek"
   CategoryTheory.Functor.sheafAdjunctionContinuous
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-- The slice of the category of algebraic spaces over an algebraic space has equalizers: it
 has fibre products by Tag 043C, hence binary products, and those give equalizers. -/
@@ -99,7 +101,7 @@ noncomputable instance bigEtaleOver_hasEqualizers (X : T.Spaces) : HasEqualizers
 the forgetful functor of the slice is the forgetful functor, which preserves and reflects
 them. -/
 noncomputable instance overMap_preservesLimitsOfShape_of_isConnected
-    {I : Type*} [SmallCategory I] [IsConnected I]
+    {I : Type*} [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over Y)] [HasLimitsOfShape I (Over X)] :
     PreservesLimitsOfShape I (Over.map f) :=
   have : PreservesLimitsOfShape I (Over.map f ⋙ Over.forget X) := by
@@ -131,7 +133,7 @@ noncomputable instance bigEtaleLowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan
       ((Over.map f).sheafPullback (Type (u + 1))
         (T.bigEtaleTopology Y) (T.bigEtaleTopology X)) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (T.bigEtaleTopology Y) (T.bigEtaleTopology X) (I := WalkingCospan)
 
 /-- **Stacks 0DF5.** The left adjoint of the inverse image of
@@ -141,9 +143,10 @@ noncomputable instance bigEtaleLowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair
       ((Over.map f).sheafPullback (Type (u + 1))
         (T.bigEtaleTopology Y) (T.bigEtaleTopology X)) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (T.bigEtaleTopology Y) (T.bigEtaleTopology X) (I := WalkingParallelPair)
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

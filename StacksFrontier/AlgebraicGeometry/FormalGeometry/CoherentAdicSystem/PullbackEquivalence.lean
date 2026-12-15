@@ -102,7 +102,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -136,7 +136,7 @@ public theorem isIso_of_flat_of_isIso_pullbackSnd {X Y Z : Scheme.{u}} (f : X �
       S' := Y
       iS := i
       iS_finiteOrder := hi
-      X := pullback f i
+      X := Limits.pullback f i
       X' := X
       iX := pullback.fst f i
       iX_thickening := hiX
@@ -159,14 +159,14 @@ public theorem isIso_of_flat_of_isIso_pullbackSnd {X Y Z : Scheme.{u}} (f : X �
   have hEt : Etale f := D.etale_iff.mp (inferInstance : Etale (pullback.snd f i))
   let φ : Arrow.mk (pullback.fst f i) ⟶ Arrow.mk i :=
     Arrow.homMk (pullback.snd f i) f pullback.condition.symm
-  have hUI : UniversallyInjective f :=
+  have hUI : AlgebraicGeometry.UniversallyInjective f :=
     (Stacks.Thickenings.universallyInjective_left_iff_right hiX hi.isThickening φ).mp
-      (inferInstance : UniversallyInjective (pullback.snd f i))
+      (inferInstance : AlgebraicGeometry.UniversallyInjective (pullback.snd f i))
   have hSurj : Surjective f :=
     (Stacks.Thickenings.surjective_left_iff_right hiX hi.isThickening φ).mp
       (inferInstance : Surjective (pullback.snd f i))
   exact (isIso_iff_isOpenImmersion_and_surjective f).mpr
-    ⟨isOpenImmersion_of_etale_universallyInjective f, hSurj⟩
+    ⟨AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective f, hSurj⟩
 
 /-- The inverse image of the kernel ideal sheaf of a morphism along that same morphism is zero:
 the kernel is the direct image of the zero ideal sheaf, and inverse image is the lower adjoint of
@@ -239,7 +239,7 @@ public theorem isIso_subschemeMap_pow {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
 /-- The coherent sheaves of modules annihilated by `I ^ n`. -/
 public abbrev coherentAnnihilatedBy {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ) :
     ObjectProperty X.Modules :=
-  fun M => M.IsCoherent ∧ idealPowerMultiple I n M = ⊥
+  fun M => (Root.SheafOfModules.IsCoherent M) ∧ idealPowerMultiple I n M = ⊥
 
 /-- Annihilation by the ideal of the subscheme cut out by `I ^ n` is annihilation by `I ^ n`. -/
 public theorem annihilatedByKer_subschemeι_pow_iff {X : Scheme.{u}} (I : X.IdealSheafData)
@@ -252,7 +252,7 @@ public theorem annihilatedByKer_subschemeι_pow_iff {X : Scheme.{u}} (I : X.Idea
 /-- The property `coherentAnnihilatedBy` is 087T's annihilated-coherent property for the ideal
 sheaf `I ^ n`. -/
 public theorem coherentAnnihilatedBy_eq {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ) :
-    (fun M : X.Modules => M.IsCoherent ∧ AnnihilatedByKer (I ^ n).subschemeι M) =
+    (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer (I ^ n).subschemeι M) =
       coherentAnnihilatedBy I n :=
   funext fun M => propext
     (and_congr_right' (annihilatedByKer_subschemeι_pow_iff I n M))
@@ -261,7 +261,7 @@ public theorem coherentAnnihilatedBy_eq {X : Scheme.{u}} (I : X.IdealSheafData) 
 public theorem coherentAnnihilatedBy_of_iso {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     {M N : X.Modules} (e : M ≅ N) (hM : coherentAnnihilatedBy I n M) :
     coherentAnnihilatedBy I n N := by
-  have _ : M.IsCoherent := hM.1
+  have _ : (Root.SheafOfModules.IsCoherent M) := hM.1
   refine ⟨Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e.symm, ?_⟩
   have hM2 := hM.2
   rw [idealPowerMultiple_eq_bot_iff_affine_sections_annihilated] at hM2 ⊢
@@ -286,11 +286,11 @@ isomorphism is zero. -/
 public def coherentPushforwardEquivalenceOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] :
     Σ e : CoherentModulesOn X ≌ CoherentModulesOn Y,
-      e.functor ⋙ ObjectProperty.ι (fun M : Y.Modules => M.IsCoherent) ≅
-        ObjectProperty.ι (fun M : X.Modules => M.IsCoherent) ⋙ Scheme.Modules.pushforward f := by
+      e.functor ⋙ ObjectProperty.ι (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) ≅
+        ObjectProperty.ι (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙ Scheme.Modules.pushforward f := by
   let E := coherentPushforwardEquivalence f
-  have h : (fun M : Y.Modules => M.IsCoherent ∧ AnnihilatedByKer f M) =
-      (fun M : Y.Modules => M.IsCoherent) := by
+  have h : (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer f M) =
+      (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) := by
     funext M
     refine propext ⟨fun hM => hM.1, fun hM => ⟨hM, ?_⟩⟩
     intro U a ha m
@@ -347,12 +347,12 @@ public def pushforwardCoherentAnnihilatedEquivalence {X Y : Scheme.{u}} [IsLocal
         ObjectProperty.ι _ ⋙ Scheme.Modules.pushforward f := by
   have _ := isIso_subschemeMap_pow f J n
   let E := pushforwardAnnihilatedEquivalence f (J ^ (n + 1))
-  have hs : (fun M : X.Modules => M.IsCoherent ∧
+  have hs : (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M) ∧
       AnnihilatedByKer ((J ^ (n + 1)).comap f).subschemeι M) =
       coherentAnnihilatedBy (J.comap f) (n + 1) := by
     rw [Stacks.IdealSheaf.comap_pow]
     exact coherentAnnihilatedBy_eq (J.comap f) (n + 1)
-  have ht : (fun M : Y.Modules => M.IsCoherent ∧
+  have ht : (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M) ∧
       AnnihilatedByKer (J ^ (n + 1)).subschemeι M) =
       coherentAnnihilatedBy J (n + 1) :=
     coherentAnnihilatedBy_eq J (n + 1)
@@ -473,7 +473,7 @@ public theorem coherentAnnihilatedBy_pushforward_iff {X Y : Scheme.{u}} [IsLocal
 /-- Every term of the completion of a coherent sheaf is coherent and annihilated by the
 corresponding power, which is [Stacks, Tag 0880] read at the level of a single term. -/
 public theorem coherentAnnihilatedBy_idealPowerQuotient {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) (hM : M.IsCoherent) :
+    (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
     coherentAnnihilatedBy I (n + 1) (idealPowerQuotient I (n + 1) M) := by
   let F := (completionFunctor X I).obj ⟨M, hM⟩
   have h : coherentAnnihilatedBy I (n + 1) (F.obj.obj (op n)) :=
@@ -491,7 +491,7 @@ public theorem quotientProjection_comp_bijective {X : Scheme.{u}} (I : X.IdealSh
     rw [submodule_ι_comp_eq_zero_iff]
     intro U x hx
     have hann := (idealPowerMultiple_le_iff I n M
-      (Scheme.Modules.kernelSubmodule φ)).mpr ?_
+      (AlgebraicGeometry.Scheme.Modules.kernelSubmodule φ)).mpr ?_
     · exact hann U hx
     · intro V
       refine Submodule.smul_le.mpr fun a ha m _ => ?_
@@ -507,7 +507,7 @@ public theorem quotientProjection_comp_bijective {X : Scheme.{u}} (I : X.IdealSh
 with `M / I ^ (n+1) M`, compatibly with the quotient projection, exactly when precomposition
 with `φ` is bijective on maps into every coherent module annihilated by `I ^ (n+1)`. -/
 public theorem exists_quotientIso_iff_comp_bijective {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (hM : M.IsCoherent)
+    (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (hM : (Root.SheafOfModules.IsCoherent M))
     (hN : coherentAnnihilatedBy I (n + 1) N) (φ : M ⟶ N) :
     (∃ e : idealPowerQuotient I (n + 1) M ≅ N,
       cokernel.π (C := X.Modules) (idealPowerMultiple I (n + 1) M).ι ≫ e.hom = φ) ↔
@@ -734,8 +734,8 @@ of [Stacks, Tag 0887] is an equivalence.
 The functor is left adjoint to the termwise direct image `coherentAdicPushforward`, which is an
 equivalence, and a left adjoint of an equivalence is an equivalence. -/
 @[stacks 0EHQ]
-public theorem coherentAdicPullback_isEquivalence {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
+public theorem coherentAdicPullback_isEquivalence {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
     [IsIso ((J.comapIso f).hom ≫ pullback.snd f J.subschemeι)] :
     (coherentAdicPullback f J).IsEquivalence := by
   let R := coherentAdicPushforward f J

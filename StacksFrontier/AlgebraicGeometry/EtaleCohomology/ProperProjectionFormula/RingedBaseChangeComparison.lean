@@ -192,7 +192,7 @@ read as a sheaf of `Λ`-modules: `(etaleModulesEquivalence Λ X).inverse`, with 
 sheaves of modules of the ringed topos as its source. -/
 abbrev etaleRingedForget (X : Scheme.{u}) :
     SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X)).O) ⥤ EtaleModules.{u, r} Λ X :=
   (etaleModulesEquivalence.{u, r} Λ X).inverse
 
@@ -217,7 +217,7 @@ def etaleRingedPullbackComparison :
         etaleRingedForget.{u, r} Λ X :=
   Stacks.CategoryTheory.TransportedAdjunction.leftComparison
     (etaleModulesEquivalence.{u, r} Λ Y).symm (etaleModulesEquivalence.{u, r} Λ X).symm
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
     (etaleModuleInverseImageAdj.{u, r} Λ f)
     (Stacks.CategoryTheory.TransportedAdjunction.piOfRightComparison _ _
       (etaleRingedPushforwardComparison.{u, r} Λ f))
@@ -225,19 +225,19 @@ def etaleRingedPullbackComparison :
 /-- The pullback comparison is compatible with the units. -/
 theorem unit_etaleRingedPullbackComparison
     (K : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ Y)).O)) :
     (etaleModuleInverseImageAdj.{u, r} Λ f).unit.app ((etaleRingedForget.{u, r} Λ Y).obj K) ≫
         (etaleModuleDirectImage.{u, r} Λ f).map
           ((etaleRingedPullbackComparison.{u, r} Λ f).hom.app K) =
       (etaleRingedForget.{u, r} Λ Y).map
-          ((RingedToposHom.pullbackAdjPushforwardModules
+          ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
             (etaleRingedToposHom.{u, r} Λ f)).unit.app K) ≫
         (etaleRingedPushforwardComparison.{u, r} Λ f).hom.app
           ((etaleRingedToposHom.{u, r} Λ f).toModulesHom.pullbackModules.obj K) := by
   have h := Stacks.CategoryTheory.TransportedAdjunction.unit_leftComparison
     (etaleModulesEquivalence.{u, r} Λ Y).symm (etaleModulesEquivalence.{u, r} Λ X).symm
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
     (etaleModuleInverseImageAdj.{u, r} Λ f)
     (Stacks.CategoryTheory.TransportedAdjunction.piOfRightComparison _ _
       (etaleRingedPushforwardComparison.{u, r} Λ f)) K
@@ -246,7 +246,7 @@ theorem unit_etaleRingedPullbackComparison
 /-- The pullback comparison is compatible with the counits. -/
 theorem etaleRingedPullbackComparison_counit
     (K : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X)).O)) :
     (etaleModuleInverseImage.{u, r} Λ f).map
       ((etaleRingedPushforwardComparison.{u, r} Λ f).hom.app K) ≫
@@ -254,11 +254,11 @@ theorem etaleRingedPullbackComparison_counit
       (etaleRingedPullbackComparison.{u, r} Λ f).hom.app
           ((etaleRingedToposHom.{u, r} Λ f).pushforwardModules.obj K) ≫
         (etaleRingedForget.{u, r} Λ X).map
-          ((RingedToposHom.pullbackAdjPushforwardModules
+          ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
             (etaleRingedToposHom.{u, r} Λ f)).counit.app K) := by
   have h := Stacks.CategoryTheory.TransportedAdjunction.leftComparison_counit
     (etaleModulesEquivalence.{u, r} Λ Y).symm (etaleModulesEquivalence.{u, r} Λ X).symm
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
     (etaleModuleInverseImageAdj.{u, r} Λ f)
     (Stacks.CategoryTheory.TransportedAdjunction.piOfRightComparison _ _
       (etaleRingedPushforwardComparison.{u, r} Λ f)) K
@@ -317,18 +317,18 @@ theorem etaleRingedPushforwardSquare_comparison
       (etaleRingedToposHom.{u, r} Λ f').pushforwardModules ⋙
         (etaleRingedToposHom.{u, r} Λ g).pushforwardModules)
     (hρ : ∀ (M : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X')).O)),
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y)).O)).map
           (ρ.app M) =
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w).e.inv.app
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ X')).O)).obj M))
     (M : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X')).O)) :
     (etaleRingedPushforwardComparison.{u, r} Λ f).hom.app
         ((etaleRingedToposHom.{u, r} Λ g').pushforwardModules.obj M) ≫
@@ -358,18 +358,18 @@ theorem etaleRingedPushforwardSquare_comparison
       ((eqToIso (congrArg (fun m => smallEtaleBaseChange m) w)).inv.app V.unop).op).hom
       ((((etaleRingedForget.{u, r} Λ X').obj M).obj.map
         ((smallEtaleBaseChangeComp g' f).hom.app V.unop).op).hom x)) =
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X')).O)).obj M).obj.map
         ((etaleSmallModelBaseChangeCompIso.{u, r} f' g).hom.app
           ((AsSmall.up : Y.Etale ⥤ AsSmall.{max (u + 1) r} Y.Etale).obj V.unop)).op
-      (((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X')).O)).obj M).obj.map
         ((eqToIso (congrArg (fun m => etaleSmallModelBaseChange.{u, r} m) w.symm)).hom.app
           ((AsSmall.up : Y.Etale ⥤ AsSmall.{max (u + 1) r} Y.Etale).obj V.unop)).op
-        (((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ X')).O)).obj M).obj.map
           ((etaleSmallModelBaseChangeCompIso.{u, r} g' f).inv.app
             ((AsSmall.up : Y.Etale ⥤ AsSmall.{max (u + 1) r} Y.Etale).obj V.unop)).op x))
@@ -392,32 +392,32 @@ theorem etaleRingedSquarePullbackIso_comparison
         (etaleRingedToposHom.{u, r} Λ f).pushforwardModules ⟶
       (etaleRingedToposHom.{u, r} Λ f').pushforwardModules ⋙
         (etaleRingedToposHom.{u, r} Λ g).pushforwardModules)
-    (hunit : ∀ K, (RingedToposHom.pullbackAdjPushforwardModules
+    (hunit : ∀ K, (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (etaleRingedToposHom.{u, r} Λ g)).unit.app K ≫
         (etaleRingedToposHom.{u, r} Λ g).pushforwardModules.map
-          ((RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f')).unit.app
+          ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f')).unit.app
             ((etaleRingedToposHom.{u, r} Λ g).toModulesHom.pullbackModules.obj K)) ≫
         (etaleRingedToposHom.{u, r} Λ g).pushforwardModules.map
           ((etaleRingedToposHom.{u, r} Λ f').pushforwardModules.map
             (SR.hom.app K)) =
-      (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f)).unit.app K ≫
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f)).unit.app K ≫
         (etaleRingedToposHom.{u, r} Λ f).pushforwardModules.map
-          ((RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g')).unit.app
+          ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g')).unit.app
             ((etaleRingedToposHom.{u, r} Λ f).toModulesHom.pullbackModules.obj K)) ≫
         ρ.app ((etaleRingedToposHom.{u, r} Λ g').toModulesHom.pullbackModules.obj
           ((etaleRingedToposHom.{u, r} Λ f).toModulesHom.pullbackModules.obj K)))
     (hρ : ∀ (M : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X')).O)),
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y)).O)).map (ρ.app M) =
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w).e.inv.app
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ X')).O)).obj M))
     (K : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ Y)).O)) :
     ((etaleModuleInverseImageCompIso.{u, r} Λ f' g).symm ≪≫
         ((etaleModuleInverseImageCompIso.{u, r} Λ g' f).symm ≪≫
@@ -434,10 +434,10 @@ theorem etaleRingedSquarePullbackIso_comparison
       (etaleRingedForget.{u, r} Λ X').map
         (SR.hom.app K) := by
   exact Stacks.CategoryTheory.TransportedAdjunction.square_transport
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g))
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g'))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g'))
     (etaleModuleInverseImageAdj.{u, r} Λ f) (etaleModuleInverseImageAdj.{u, r} Λ g)
     (etaleModuleInverseImageAdj.{u, r} Λ f') (etaleModuleInverseImageAdj.{u, r} Λ g')
     (etaleRingedPushforwardComparison.{u, r} Λ f).hom

@@ -72,6 +72,7 @@ them is **not proved here**; it is proved in
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -81,8 +82,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w r a
 
@@ -196,10 +197,10 @@ of the presentation algebra.** -/
 theorem wholeSpaceSystemEnvelopeRingEquiv_presentationMap (n : ℕ)
     (q : MvPolynomial (Fin (n + 1) × wholeSpaceIndex S hp) (affineSituation S hp).A) :
     wholeSpaceSystemEnvelopeRingEquiv hp n
-        ((_root_.Crystalline.tensorPowerEnvelopeThickening (affineSituation S hp)
+        ((Crystalline.tensorPowerEnvelopeThickening (affineSituation S hp)
           (wholeSpacePresentation S hp)
           (wholeSpacePresentation_surjective S hp) n).presentationMap q) =
-      _root_.Crystalline.tensorPowerEnvelopeMap (affineSituation S hp)
+      tensorPowerEnvelopeMap (affineSituation S hp)
         (wholeSpacePresentation S hp)
         (wholeSpacePresentation_surjective S hp) n q :=
   tensorPowerEnvelopeThickeningRingEquiv_presentationMap _ _ _ n q
@@ -227,10 +228,10 @@ theorem wholeSpaceSystemLevelRingEquiv_map {n m : ℕ} (φ : SimplexCategory.mk 
     wholeSpaceSystemLevelRingEquiv hp m e
         (((structureSheaf S).obj.map
           (((wholeSpaceSystem S hp).map φ.op).app e).op).hom x) =
-      (_root_.Crystalline.levelThickeningMap
-          (_root_.Crystalline.isPAdicLevel_uniformLevel_add _ e)
-          (_root_.Crystalline.isPAdicLevel_uniformLevel_add _ e)
-          ((_root_.Crystalline.envelopeCosimplicial (affineSituation S hp)
+      (levelThickeningMap
+          (isPAdicLevel_uniformLevel_add _ e)
+          (isPAdicLevel_uniformLevel_add _ e)
+          ((envelopeCosimplicial (affineSituation S hp)
             (wholeSpacePresentation S hp)
             (wholeSpacePresentation_surjective S hp)).map φ)
           (le_refl _)).hom.hom.toRingHom
@@ -240,3 +241,5 @@ theorem wholeSpaceSystemLevelRingEquiv_map {n m : ℕ} (φ : SimplexCategory.mk 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

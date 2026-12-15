@@ -45,10 +45,10 @@ is `𝓕 ↦ (f^*𝓕 ⊗ ℒ)[0]`, naturally.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
-open AlgebraicGeometry.CoherentModuleFunctors RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -52,12 +52,14 @@ at `x`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 open Stacks.SheafOfModules Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules)
 
@@ -195,3 +197,4 @@ theorem coe_support_idealSheafDataOfHom_evalGlobalHom [Stacks.Ample.IsInvertible
     exact (Stacks.NonvanishingOpen.mem_nonvanishingLocus_iff_isUnit t s hz).mp hx
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

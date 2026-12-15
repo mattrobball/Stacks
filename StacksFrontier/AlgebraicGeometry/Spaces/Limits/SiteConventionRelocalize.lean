@@ -45,17 +45,19 @@ the proof of Stacks 07SQ does.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The convention for a diagram depends only on its underlying schemes.** If two cofiltered
 diagrams of objects of big fppf sites, possibly over different bases, have isomorphic underlying
 diagrams of schemes, then the limit of one lies in the site exactly when the limit of the other
 does: a limit cone of one is carried to a limit cone of the other with the same vertex. -/
-theorem BigFppfOver.LimitInSite.of_iso {B : BigFppfSite.{u}} {S S' : Scheme.{u}}
+theorem BigFppfOver.LimitInSite.of_iso {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {hS' : B.Contains S'} {J : Type u} [Category.{u} J]
     {V : J ⥤ BigFppfOver B S hS} {V' : J ⥤ BigFppfOver B S' hS'}
     (e : underlyingDiagram V ≅ underlyingDiagram V') (hV' : BigFppfOver.LimitInSite V') :
@@ -64,7 +66,7 @@ theorem BigFppfOver.LimitInSite.of_iso {B : BigFppfSite.{u}} {S S' : Scheme.{u}}
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+variable {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
   (k : B.obj hS ⟶ B.obj hS')
 
 section BaseChange
@@ -74,28 +76,28 @@ variable {I : Type u} [Category.{u} I] (i₀ : I) (D : I ⥤ (BigFppfOver B S hS
   (σ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ D.obj i₀)
   (Z' : BigAffineFppf B S' hS')
   (φ : yoneda.obj ((BigAffineFppf.inclusion B S' hS').obj Z') ≅
-    (OverShriek.relocalizePresheafFunctor k).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj
       (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z)))
 
 /-- The relocalization of the base change of a stage over `i₀` along `σ` is a base change of the
 relocalized stage along `φ ≫ Λ σ`: relocalization preserves fibre products. -/
 theorem isPullback_relocalize_stageBaseChange (j : Over i₀) :
     IsPullback
-      ((OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeFst B S hS i₀ D Z σ j))
-      ((OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeSnd B S hS i₀ D Z σ j) ≫
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeFst B S hS i₀ D Z σ j))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeSnd B S hS i₀ D Z σ j) ≫
         φ.inv)
-      ((OverShriek.relocalizePresheafFunctor k).map (D.map j.hom))
-      (φ.hom ≫ (OverShriek.relocalizePresheafFunctor k).map σ) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (D.map j.hom))
+      (φ.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map σ) := by
   refine ((isPullback_stageBaseChange B S hS i₀ D Z σ j).map
-    (OverShriek.relocalizePresheafFunctor k)).of_iso (Iso.refl _) (Iso.refl _) φ.symm
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor k)).of_iso (Iso.refl _) (Iso.refl _) φ.symm
     (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
 
 /-- The comparison of a relocalized base change with the base change of the relocalized stage,
 at one stage over `i₀`. -/
 def relocalizeStageBaseChangeIsoApp (j : Over i₀) :
-    (OverShriek.relocalizePresheafFunctor k).obj ((stageBaseChangeDiagram B S hS i₀ D Z σ).obj j) ≅
-      (stageBaseChangeDiagram B S' hS' i₀ (D ⋙ OverShriek.relocalizePresheafFunctor k) Z'
-        (φ.hom ≫ (OverShriek.relocalizePresheafFunctor k).map σ)).obj j :=
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj ((stageBaseChangeDiagram B S hS i₀ D Z σ).obj j) ≅
+      (stageBaseChangeDiagram B S' hS' i₀ (D ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) Z'
+        (φ.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map σ)).obj j :=
   have h := isPullback_relocalize_stageBaseChange k i₀ D Z σ Z' φ j
   haveI := h.hasPullback
   h.isoPullback
@@ -103,9 +105,9 @@ def relocalizeStageBaseChangeIsoApp (j : Over i₀) :
 /-- The comparison at a stage lies over the relocalized stage. -/
 theorem relocalizeStageBaseChangeIsoApp_hom_fst (j : Over i₀) :
     (relocalizeStageBaseChangeIsoApp k i₀ D Z σ Z' φ j).hom ≫
-        stageBaseChangeFst B S' hS' i₀ (D ⋙ OverShriek.relocalizePresheafFunctor k) Z'
-          (φ.hom ≫ (OverShriek.relocalizePresheafFunctor k).map σ) j =
-      (OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeFst B S hS i₀ D Z σ j) := by
+        stageBaseChangeFst B S' hS' i₀ (D ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) Z'
+          (φ.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map σ) j =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeFst B S hS i₀ D Z σ j) := by
   have h := isPullback_relocalize_stageBaseChange k i₀ D Z σ Z' φ j
   have := h.hasPullback
   exact h.isoPullback_hom_fst
@@ -113,9 +115,9 @@ theorem relocalizeStageBaseChangeIsoApp_hom_fst (j : Over i₀) :
 /-- The comparison at a stage lies over the scheme-valued point. -/
 theorem relocalizeStageBaseChangeIsoApp_hom_snd (j : Over i₀) :
     (relocalizeStageBaseChangeIsoApp k i₀ D Z σ Z' φ j).hom ≫
-        stageBaseChangeSnd B S' hS' i₀ (D ⋙ OverShriek.relocalizePresheafFunctor k) Z'
-          (φ.hom ≫ (OverShriek.relocalizePresheafFunctor k).map σ) j =
-      (OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeSnd B S hS i₀ D Z σ j) ≫
+        stageBaseChangeSnd B S' hS' i₀ (D ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) Z'
+          (φ.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map σ) j =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map (stageBaseChangeSnd B S hS i₀ D Z σ j) ≫
         φ.inv := by
   have h := isPullback_relocalize_stageBaseChange k i₀ D Z σ Z' φ j
   have := h.hasPullback
@@ -125,17 +127,17 @@ theorem relocalizeStageBaseChangeIsoApp_hom_snd (j : Over i₀) :
 diagram of base changes of the stages over `i₀` along `σ` is the diagram of base changes of the
 relocalized stages along `φ ≫ Λ σ`. -/
 def relocalizeStageBaseChangeIso :
-    stageBaseChangeDiagram B S hS i₀ D Z σ ⋙ OverShriek.relocalizePresheafFunctor k ≅
-      stageBaseChangeDiagram B S' hS' i₀ (D ⋙ OverShriek.relocalizePresheafFunctor k) Z'
-        (φ.hom ≫ (OverShriek.relocalizePresheafFunctor k).map σ) :=
+    stageBaseChangeDiagram B S hS i₀ D Z σ ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k ≅
+      stageBaseChangeDiagram B S' hS' i₀ (D ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) Z'
+        (φ.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map σ) :=
   NatIso.ofComponents (relocalizeStageBaseChangeIsoApp k i₀ D Z σ Z' φ)
     (fun {j j'} m => by
       refine (isPullback_stageBaseChange B S' hS' i₀ _ Z' _ j').hom_ext ?_ ?_
       · rw [Category.assoc, Category.assoc, stageBaseChangeDiagram_map_comp_fst,
           relocalizeStageBaseChangeIsoApp_hom_fst, ← Category.assoc,
           relocalizeStageBaseChangeIsoApp_hom_fst]
-        exact ((Functor.map_comp (OverShriek.relocalizePresheafFunctor k) _ _).symm.trans
-          (congrArg (OverShriek.relocalizePresheafFunctor k).map
+        exact ((Functor.map_comp (CategoryTheory.OverShriek.relocalizePresheafFunctor k) _ _).symm.trans
+          (congrArg (CategoryTheory.OverShriek.relocalizePresheafFunctor k).map
             (stageBaseChangeDiagram_map_comp_fst B S hS i₀ D Z σ m))).trans
           (Functor.map_comp _ _ _)
       · rw [Category.assoc, Category.assoc, stageBaseChangeDiagram_map_comp_snd,
@@ -162,21 +164,21 @@ theorem SiteContainsBaseChangeLimits.relocalize {I : Type u} [Category.{u} I] [I
     {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
     (hconv : SiteContainsBaseChangeLimits B S hS D) :
-    SiteContainsBaseChangeLimits B S' hS' (D ⋙ OverShriek.relocalizePresheafFunctor k) := by
+    SiteContainsBaseChangeLimits B S' hS' (D ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor k) := by
   intro i Z' g W iso
-  obtain ⟨ψ, h, σ, hg⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k g
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := Z'.property
+  obtain ⟨ψ, h, σ, hg⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp k g
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk ψ)) := Z'.property
   set Z : BigAffineFppf B S hS := ⟨Over.mk ψ, haff⟩ with hZdef
   set C := affineChartSystem B S hS i D Z σ hAffine with hC
   have hL : BigFppfOver.LimitInSite C.siteDiagram := hconv i Z σ C.diagram C.iso
-  set φ := OverShriek.relocalizeYonedaFactorIso k h with hφ
+  set φ := CategoryTheory.OverShriek.relocalizeYonedaFactorIso k h with hφ
   -- the two diagrams of presheaves over `S'`
   have ey : (W ⋙ BigAffineFppf.inclusion B S' hS') ⋙ yoneda ≅
       (C.siteDiagram ⋙ Over.map k) ⋙ yoneda :=
     iso ≪≫ eqToIso (by rw [hg]) ≪≫
       (relocalizeStageBaseChangeIso k i D Z σ Z' φ).symm ≪≫
-      Functor.isoWhiskerRight C.iso.symm (OverShriek.relocalizePresheafFunctor k) ≪≫
-      Functor.isoWhiskerLeft C.siteDiagram (OverShriek.relocalizeYonedaIso k)
+      Functor.isoWhiskerRight C.iso.symm (CategoryTheory.OverShriek.relocalizePresheafFunctor k) ≪≫
+      Functor.isoWhiskerLeft C.siteDiagram (CategoryTheory.OverShriek.relocalizeYonedaIso k)
   have e : W ⋙ BigAffineFppf.inclusion B S' hS' ≅ C.siteDiagram ⋙ Over.map k :=
     (Functor.FullyFaithful.whiskeringRight (Functor.FullyFaithful.ofFullyFaithful yoneda)
       _).preimageIso ey
@@ -188,9 +190,9 @@ terminal scheme.** The system of the view is the relocalized system, so this is
 `AlgebraicGeometry.Space.SiteContainsBaseChangeLimits.relocalize`. It is the convention-form
 counterpart of `AlgebraicGeometry.Space.DescentSituation.isSiteSmall_viewOverIntegers_system`. -/
 theorem DescentSituation.siteContainsBaseChangeLimits_viewOverIntegers
-    (hZ : B.Contains (⊤_ Scheme.{u})) {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation B S hS hZ I) (hconv : SiteContainsBaseChangeLimits B S hS D.system) :
-    SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ
+    SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (D.viewOverIntegers B S hS hZ).system :=
   have : Nonempty I := ⟨D.base⟩
   SiteContainsBaseChangeLimits.relocalize (integersMap B S hS hZ)
@@ -199,3 +201,4 @@ theorem DescentSituation.siteContainsBaseChangeLimits_viewOverIntegers
 end Space
 
 end AlgebraicGeometry
+end Stacks

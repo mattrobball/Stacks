@@ -318,7 +318,7 @@ private theorem exists_bounded_tensorHom_representatives
         ((((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).tensor.obj K).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N))))) :
     ∃ (E F P : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ),
-      E.IsStrictlyGE a ∧ E.KFlat ∧ (∀ i, Module.Flat R (E.X i)) ∧
+      E.IsStrictlyGE a ∧ (Stacks.CochainComplex.KFlat E) ∧ (∀ i, Module.Flat R (E.X i)) ∧
       F.IsStrictlyGE b ∧ P.IsStrictlyLE d ∧
       (∀ i, Module.Finite R (P.X i) ∧ Module.Free R (P.X i)) ∧
       Nonempty (K ≅ DerivedCategory.Q.obj E) ∧
@@ -334,7 +334,7 @@ private theorem exists_bounded_tensorHom_representatives
 
 /-- A K-flat left factor computes derived tensor product, by symmetry. -/
 private noncomputable abbrev tensorIsoOfKFlatLeft
-    (K L : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) :
+    (K L : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (DerivedInternalHom.Model.tensor R).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
   letI := CochainComplex.Koszul.koszulSymmetric R
@@ -345,7 +345,7 @@ private noncomputable abbrev tensorIsoOfKFlatLeft
 /-- The comparison for a K-flat left factor is natural in both complex variables. -/
 private theorem tensorIsoOfKFlatLeft_naturality
     (K K' L L' : CochainComplex (ModuleCat R) ℤ)
-    (hK : K.KFlat) (hK' : K'.KFlat) (f : K ⟶ K') (g : L ⟶ L') :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (f : K ⟶ K') (g : L ⟶ L') :
     (DerivedInternalHom.Model.tensor R).map
         (DerivedCategory.Q.map f, DerivedCategory.Q.map g) ≫
       (tensorIsoOfKFlatLeft K' L' hK').hom =
@@ -361,7 +361,7 @@ private theorem tensorIsoOfKFlatLeft_naturality
 /-- For a K-flat tensor factor and a bounded-above projective Hom source, both objects of
 the derived diagonal are represented by the ordinary tensor and Hom complexes. -/
 private theorem nonempty_tensorHom_model_isos
-    (K L M : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat)
+    (K L M : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (d : ℤ) [M.IsStrictlyLE d] [∀ i, Projective (M.X i)] :
     Nonempty ((DerivedInternalHom.Model.tensor R).obj
         (DerivedCategory.Q.obj K, (DerivedInternalHom.Model.hom R).obj
@@ -383,8 +383,8 @@ private theorem nonempty_tensorHom_model_isos
 diagonal whenever the canonical representative comparisons apply. -/
 public theorem isIso_diagonal_of_quasiIso_theta
     (K L M : CochainComplex (ModuleCat R) ℤ) [L.IsKInjective]
-    [(K ⊗ L).IsKInjective] (hL : L.KFlat)
-    (h : (CochainComplex.HomComplexR R M L).KFlat)
+    [(K ⊗ L).IsKInjective] (hL : (Stacks.CochainComplex.KFlat L))
+    (h : (Stacks.CochainComplex.KFlat (CochainComplex.HomComplexR R M L)))
     [QuasiIso (Stacks.HomComplex.TensorHomComparison.theta K L M)] :
     IsIso (DerivedInternalHom.Model.diagonal
       (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M)) := by
@@ -397,7 +397,7 @@ public theorem isIso_diagonal_of_quasiIso_theta
     (isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
   infer_instance
 
-open CochainComplex HomComplex HomologicalComplex TensorProduct
+open _root_.CochainComplex HomComplex _root_.HomologicalComplex TensorProduct
 
 /-- Projection onto a homogeneous tensor summand. -/
 private noncomputable def tensorDegreeProjection
@@ -539,7 +539,7 @@ private theorem restrictTheta_tmul_self
     (x : K.X p) (φ : Cochain M L (n - p)) :
     restrictTheta K L M d b n p
       ((Stacks.HomComplex.TensorHomComparison.thetaDeg K L M n)
-        ((ιTensorObj K (HomComplexR R M L) p (n - p) n (by omega)) (x ⊗ₜ[R] φ))) =
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p (n - p) n (by omega)) (x ⊗ₜ[R] φ))) =
       tensorCochainEvaluationEquiv (K.X p) M L d b (n - p) (x ⊗ₜ[R] φ) := by
   ext i m
   rw [restrictTheta_apply, tensorCochainEvaluationEquiv_tmul,
@@ -554,7 +554,7 @@ private theorem restrictTheta_tmul_ne
     (x : K.X r) (φ : Cochain M L (n - r)) :
     restrictTheta K L M d b n p
       ((Stacks.HomComplex.TensorHomComparison.thetaDeg K L M n)
-        ((ιTensorObj K (HomComplexR R M L) r (n - r) n (by omega)) (x ⊗ₜ[R] φ))) = 0 := by
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) r (n - r) n (by omega)) (x ⊗ₜ[R] φ))) = 0 := by
   ext i m
   rw [restrictTheta_apply, Stacks.HomComplex.TensorHomComparison.theta_apply]
   exact ConcreteCategory.congr_hom (tensorDegreeProjection_ne K L (i + n) p
@@ -646,7 +646,7 @@ private theorem thetaDeg_bijective_of_support
   classical
   let F := (Stacks.HomComplex.TensorHomComparison.thetaDeg K L M n).hom
   let E p := tensorCochainEvaluationEquiv (K.X p) M L d b (n - p)
-  let I p := (ιTensorObj K (HomComplexR R M L) p (n - p) n (by omega)).hom
+  let I p := (ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p (n - p) n (by omega)).hom
   let P p := (E p).symm.toLinearMap.comp (restrictTheta K L M d b n p)
   have hself (p : ℤ) (x : K.X p ⊗[R] Cochain M L (n - p)) : P p (F (I p x)) = x := by
     induction x using TensorProduct.inductionOn with
@@ -668,7 +668,7 @@ private theorem thetaDeg_bijective_of_support
     rfl
   have hGF : G.comp F = LinearMap.id := by
     suffices h : ModuleCat.ofHom (G.comp F) = ModuleCat.ofHom
-        (LinearMap.id (R := R) (M := (K ⊗ HomComplexR R M L).X n)) by
+        (LinearMap.id (R := R) (M := (K ⊗ Stacks.CochainComplex.HomComplexR R M L).X n)) by
       exact congrArg ModuleCat.Hom.hom h
     apply mapBifunctor.hom_ext
     intro p q hpq

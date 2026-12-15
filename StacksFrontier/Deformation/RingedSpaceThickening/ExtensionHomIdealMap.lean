@@ -23,7 +23,8 @@ bases, with bijective identifications of their ideals, and let `β : 𝒪'₁ �
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.Sites.Conormal (kernelIdeal presentationScalar)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -135,3 +136,4 @@ theorem hom_idealIncl_idealMapOfHom (U : (Opens X.carrier)ᵒᵖ) (n : G₁.val.
   P₁.hom_idealIncl_eq P₂ hP₁ hP₂ β hβ U n
 
 end AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension
+end Stacks

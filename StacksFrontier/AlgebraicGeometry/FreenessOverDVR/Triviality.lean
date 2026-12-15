@@ -114,7 +114,7 @@ variable (A : Type u) [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 `A ≅ Γ(Spec A, ⊤) ⟶ Γ(X, ⊤)`. This is the module [Stacks, Tag 02O6] asserts to be finite. -/
 abbrev cohomologyOver (i : ℕ) (F : X.Modules) : ModuleCat.{u} A :=
   (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-    (((moduleGlobalSections X).rightDerived i).obj F)
+    (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived i).obj F)
 
 /-- The generic fibre `X_η` of `f`, the fibre over the generic point of `Spec A`. -/
 abbrev genericFibre [IsDomain A] : Scheme.{u} := f.fiber (genericPoint (Spec (.of A)))
@@ -126,7 +126,7 @@ abbrev genericFibreRestrict [IsDomain A] (F : X.Modules) : (genericFibre A f).Mo
 /-- The thickening `X_n`, the closed subscheme of `X` cut out by the `n`-th power of a
 uniformizer, formed as the base change of `f` along `Spec (A ⧸ 𝔪^n) ⟶ Spec A`. -/
 abbrev thickening [IsLocalRing A] (n : ℕ) : Scheme.{u} :=
-  pullback f (Spec.map (CommRingCat.ofHom
+  Limits.pullback f (Spec.map (CommRingCat.ofHom
     (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A ^ n))))
 
 /-- The restriction `ℱ|_{X_n}` of a sheaf of modules to the thickening `X_n`. -/
@@ -172,7 +172,7 @@ No field asserts the conclusion: freeness of `𝓔` is only ever offered in exch
 surjectivity of the evaluation `φ`, and whether `φ` is surjective is what the theorem proves. -/
 structure TrivialityInput (π : A) : Prop where
   /-- [Stacks, Tag 02O6]: `Hⁱ(X, 𝓔)` is a finite `A`-module for `𝓔` finite locally free. -/
-  moduleFinite : ∀ E : X.Modules, E.IsFiniteLocallyFree → ∀ i : ℕ,
+  moduleFinite : ∀ E : X.Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) → ∀ i : ℕ,
     Module.Finite A (cohomologyOver A f i E)
   /-- [Stacks, Tag 02O6] for the structure sheaf. -/
   moduleFiniteUnit : ∀ i : ℕ,
@@ -181,7 +181,7 @@ structure TrivialityInput (π : A) : Prop where
   exponent `m + k` with `k` depending only on `X`. The data produced is the rank `r`, the
   evaluation `φ` of global sections along the section, and the contribution `ψ` of the
   `π^m`-torsion in degree one to the reduction of that evaluation. -/
-  comparison : ∃ k : ℕ, ∀ m : ℕ, 1 ≤ m → ∀ E : X.Modules, E.IsFiniteLocallyFree →
+  comparison : ∃ k : ℕ, ∀ m : ℕ, 1 ≤ m → ∀ E : X.Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
     IsFreeOfFiniteRank (genericFibreRestrict A f E) →
     IsFreeOfFiniteRank (thickeningRestrict A f (m + k) E) →
     ∃ (r : ℕ) (φ : cohomologyOver A f 0 E →ₗ[A] (Fin r → A))
@@ -304,7 +304,7 @@ comparison modulo `π^m`) is not proved in the library, and the statement assume
 `f`, so it cannot be read off from `exists_thickening_exponent_free`, which needs `IsProper f`. -/
 theorem exists_thickening_exponent_free_of_free_generic_and_thickening
     {π : A} (hπ : Irreducible π) (h : TrivialityInput A f π) :
-    ∃ n : ℕ, 0 < n ∧ ∀ E : X.Modules, E.IsFiniteLocallyFree →
+    ∃ n : ℕ, 0 < n ∧ ∀ E : X.Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
       IsFreeOfFiniteRank (genericFibreRestrict A f E) →
       IsFreeOfFiniteRank (thickeningRestrict A f n E) →
       IsFreeOfFiniteRank E := by

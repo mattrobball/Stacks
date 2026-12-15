@@ -30,6 +30,7 @@ below exactly when the derived fibre `RΓ(U, E) ⊗^L_{Γ(O)} κ(p)` is, `p` the
   `T`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -39,15 +40,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS} (f : X ⟶ representedSpace T)
   (s : (BigFppfOver.toScheme B S hS).obj T)
 
@@ -110,7 +112,7 @@ theorem isPullback_residueFibreChart (U : SmallEtale B S hS X.obj) :
       (yoneda.preimage (U.obj.hom ≫ f.hom)) (residueFieldValuedPoint B S hS T s).value := by
   have h := ((relativelyRepresentable_residueFibreι f s).isPullback U.obj.hom).flip.paste_vert
     (IsPullback.of_hasPullback f.hom (yonedaEquiv.symm (residueFieldValuedPoint B S hS T s).value))
-  exact IsPullback.of_map_of_faithful yoneda (IsPullback.of_eq h rfl (Functor.map_preimage _ _).symm
+  exact IsPullback.of_map_of_faithful yoneda (CategoryTheory.IsPullback.of_eq h rfl (Functor.map_preimage _ _).symm
     (Functor.map_preimage _ _).symm (yonedaEquiv_symm_residueFieldValuedPoint_value s))
 
 /-- **The chart of the fibre is `U ×_T Spec κ(s)`**, as schemes. -/
@@ -129,10 +131,10 @@ composite to `T` factors through an affine open `O` of `T`. -/
 structure OpenAffineChartSquare where
   /-- The affine open of the base. -/
   O : ((BigFppfOver.toScheme B S hS).obj T).Opens
-  isAffineOpen_O : IsAffineOpen O
+  isAffineOpen_O : AlgebraicGeometry.IsAffineOpen O
   /-- The chart of `X`. -/
   U : SmallEtale B S hS X.obj
-  isAffine_U : IsAffine (chartScheme U)
+  isAffine_U : AlgebraicGeometry.IsAffine (chartScheme U)
   /-- The factorization through `O`. -/
   g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ chartOpenOver B S hS (idEtaleChart B S hS T) O
   comm : U.obj.hom ≫ f.hom = yoneda.map (g ≫ chartOpenOverι B S hS (idEtaleChart B S hS T) O)
@@ -151,10 +153,10 @@ def toChartDiagram : ChartDiagram B S hS X.obj (yoneda.obj T) f.hom where
     exact (Category.comp_id _).symm.trans (Category.assoc _ _ _)
 
 /-- The chart `U` of the square is affine. -/
-instance isAffine_chartScheme_U : IsAffine (chartScheme c.toChartDiagram.U) := c.isAffine_U
+instance isAffine_chartScheme_U : AlgebraicGeometry.IsAffine (chartScheme c.toChartDiagram.U) := c.isAffine_U
 
 /-- The chart `O` of the base in the square is affine. -/
-instance isAffine_chartScheme_V : IsAffine (chartScheme c.toChartDiagram.V) := c.isAffineOpen_O
+instance isAffine_chartScheme_V : AlgebraicGeometry.IsAffine (chartScheme c.toChartDiagram.V) := c.isAffineOpen_O
 
 /-- The composite `U ⟶ T` is the factorization through `O` followed by the inclusion. -/
 theorem preimage_comp_eq : yoneda.preimage (c.U.obj.hom ≫ f.hom) =
@@ -165,13 +167,13 @@ theorem preimage_comp_eq : yoneda.preimage (c.U.obj.hom ≫ f.hom) =
 def residueLift (hs : s ∈ c.O) :
     (BigFppfOver.toScheme B S hS).obj
         ((residueFieldValuedPoint B S hS T s).siteObject B S hS (yoneda.obj T)) ⟶ c.O.toScheme :=
-  IsOpenImmersion.lift c.O.ι (((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField s)
-    (fun _ ⟨_, hx⟩ => ⟨⟨s, hs⟩, (hx.symm.trans (Scheme.fromSpecResidueField_apply _ _)).symm⟩)
+  AlgebraicGeometry.IsOpenImmersion.lift c.O.ι (((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField s)
+    (fun _ ⟨_, hx⟩ => ⟨⟨s, hs⟩, (hx.symm.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)).symm⟩)
 
 /-- The lift `Spec κ(s) ⟶ O` composed with the inclusion `O ⟶ T` is `Spec κ(s) ⟶ T`. -/
 theorem residueLift_fac (hs : s ∈ c.O) :
     c.residueLift s hs ≫ c.O.ι = ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField s :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- **The chart of the fibre over an affine open is `U ×_O Spec κ(s)`.** -/
 theorem isPullback_residueFibreChart (hs : s ∈ c.O) :
@@ -179,36 +181,36 @@ theorem isPullback_residueFibreChart (hs : s ∈ c.O) :
       ((BigFppfOver.toScheme B S hS).map (residueFibreChartSnd f s c.U))
       ((BigFppfOver.toScheme B S hS).map c.toChartDiagram.g) (c.residueLift s hs) := by
   have hm : Mono c.O.ι := inferInstance
-  refine @IsPullback.of_comp_mono' _ _ _ _ _ _ _ _ _ _ _ c.O.ι hm ?_
-  refine IsPullback.of_eq (isPullback_toScheme_residueFibreChart f s c.U) rfl rfl ?_
+  refine @CategoryTheory.IsPullback.of_comp_mono' _ _ _ _ _ _ _ _ _ _ _ c.O.ι hm ?_
+  refine CategoryTheory.IsPullback.of_eq (isPullback_toScheme_residueFibreChart f s c.U) rfl rfl ?_
     (c.residueLift_fac s hs).symm
   rw [c.preimage_comp_eq]
   exact Functor.map_comp _ _ _
 
 /-- The scheme `Spec κ(s)` underlying the residue field point is affine. -/
 instance isAffine_toScheme_siteObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((residueFieldValuedPoint B S hS T s).siteObject B S hS (yoneda.obj T))) :=
-  (inferInstance : IsAffine (Spec (.of (((BigFppfOver.toScheme B S hS).obj T).residueField s))))
+  (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj T).residueField s))))
 
 /-- The ring of functions on `Spec κ(s)` is a field. -/
 theorem isField_siteObject :
     IsField Γ((BigFppfOver.toScheme B S hS).obj
       ((residueFieldValuedPoint B S hS T s).siteObject B S hS (yoneda.obj T)), ⊤) :=
   MulEquiv.isField (Field.toIsField (((BigFppfOver.toScheme B S hS).obj T).residueField s))
-    (Scheme.ΓSpecIso (.of
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of
       (((BigFppfOver.toScheme B S hS).obj T).residueField s))).commRingCatIsoToRingEquiv.toMulEquiv
 
 /-- The chart `U ×_O Spec κ(s)` of the fibre is affine. -/
 theorem isAffine_residueFibreChart
     (hs : s ∈ c.O) :
-    IsAffine (chartScheme (residueFibreChart f s c.U)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj c.U.obj.left) := c.isAffine_U
-  have : IsAffine c.O.toScheme := c.isAffineOpen_O
-  have := isAffineHom_isStableUnderBaseChange.of_isPullback
+    AlgebraicGeometry.IsAffine (chartScheme (residueFibreChart f s c.U)) := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.U.obj.left) := c.isAffine_U
+  have : AlgebraicGeometry.IsAffine c.O.toScheme := c.isAffineOpen_O
+  have := AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback
     (c.isPullback_residueFibreChart s hs).flip
     (inferInstance : AlgebraicGeometry.IsAffineHom (c.residueLift s hs))
-  exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (residueFibreChartFst f s c.U))
+  exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (residueFibreChartFst f s c.U))
 
 end OpenAffineChartSquare
 
@@ -219,11 +221,11 @@ scheme, whose chart `U ×_X X_s` of the fibre is affine, and `E ∈ D_QCoh(𝒪_
 sheaves of `E` pulled back to `U ×_X X_s` vanish below `a` exactly when the base change
 `RΓ(U, E) ⊗^L_{Γ(U)} Γ(U ×_X X_s)` is bounded below by `a`. -/
 theorem forall_isZero_homology_residueFibreChart_iff (U : SmallEtale B S hS X.obj)
-    [hU : IsAffine (chartScheme U)] [hW : IsAffine (chartScheme (residueFibreChart f s U))]
+    [hU : AlgebraicGeometry.IsAffine (chartScheme U)] [hW : AlgebraicGeometry.IsAffine (chartScheme (residueFibreChart f s U))]
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : QcohDerived B S hS X
         E) (a : ℤ) :
-    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
-    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFibreChart f s U).obj.left) := hW
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFibreChart f s U).obj.left) := hW
     (∀ i < a, IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS
         (chartSpace B S hS (residueFibre f s) (residueFibreChart f s U)).obj
         (chartSpace B S hS (residueFibre f s) (residueFibreChart f s U)).property) i).obj
@@ -233,8 +235,8 @@ theorem forall_isZero_homology_residueFibreChart_iff (U : SmallEtale B S hS X.ob
       ((representedAffineDerivedExtension B S hS (residueFibreChartFst f s U)).functor.obj
         ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).obj
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X U)).obj E))).IsGE a := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFibreChart f s U).obj.left) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFibreChart f s U).obj.left) := hW
   let F := (smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X U)).obj E
   have hF : QcohDerived B S hS (chartSpace B S hS X U) F :=
     derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ (chartToSpace B S hS X U) E hE
@@ -261,8 +263,8 @@ theorem forall_isZero_homology_residueFibreChart_iff (U : SmallEtale B S hS X.ob
         (chartSpace B S hS (residueFibre f s) (residueFibreChart f s U)).obj
         (chartSpace B S hS (residueFibre f s) (residueFibreChart f s U)).property) i).mapIso
     e).isZero_iff.trans ?_
-  exact (((representedAffineAssociated B S hS
-    (residueFibreChart f s U).obj.left).mapDerivedCategoryHomologyIso i).app
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS
+    (residueFibreChart f s U).obj.left) i)).app
       ((representedAffineDerivedExtension B S hS (residueFibreChartFst f s U)).functor.obj
         K)).isZero_iff.trans (isZero_representedAffineAssociated_obj_iff B S hS _ _)
 
@@ -297,7 +299,7 @@ theorem isGE_representedAffineDerivedExtension_residueFibreChartFst_iff
   have := c.isAffine_residueFibreChart s hs
   have := (isField_siteObject s).isDomain
   have := RingHom.ker_isPrime (c.residuePoint s hs).appTop.hom
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj c.U.obj.left) := c.isAffine_U
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.U.obj.left) := c.isAffine_U
   have hsq := c.isPullback_residueFibreChart s hs
   let gR := ((BigFppfOver.toScheme B S hS).map c.toChartDiagram.g).appTop.hom
   let ℓR := (c.residuePoint s hs).appTop.hom
@@ -330,9 +332,9 @@ theorem isGE_representedAffineDerivedExtension_residueFibreChartFst_iff
       Γ((BigFppfOver.toScheme B S hS).obj
         ((residueFieldValuedPoint B S hS T s).siteObject B S hS (yoneda.obj T)), ⊤)
       Γ(chartScheme (residueFibreChart f s c.U), ⊤) :=
-    (CommRingCat.isPushout_iff_isPushout).1 (isPushout_appTop_of_isPullback hsq)
+    (CommRingCat.isPushout_iff_isPushout).1 (AlgebraicGeometry.isPushout_appTop_of_isPullback hsq)
   have : Module.Flat Γ(chartScheme c.toChartDiagram.V, ⊤) Γ(chartScheme c.toChartDiagram.U, ⊤) :=
-    HasRingHomProperty.appTop (P := @Flat) _ (flat_chartDiagram_g f hfl c.toChartDiagram)
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ (flat_chartDiagram_g f hfl c.toChartDiagram)
   exact (CochainComplex.DerivedExtensionScalars.isGE_totalDerivedExtensionScalars_iff_of_isPushout
     (R := Γ(chartScheme c.toChartDiagram.V, ⊤)) (A := Γ(chartScheme c.toChartDiagram.U, ⊤))
     (R' := Γ((BigFppfOver.toScheme B S hS).obj
@@ -356,7 +358,7 @@ theorem pointsToScheme_pointsMap_residueFibreι (x : points B S hS (residueFibre
   rw [Function.comp_apply] at h2
   rw [← h2, h, pointsMap_comp, Function.comp_apply, pointsToScheme_pointsMap_yoneda,
     toScheme_map_residueFieldValuedPoint_value]
-  exact Scheme.fromSpecResidueField_apply _ _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-- A point of the fibre lies on the chart `U ×_X X_s` as soon as its image in `X` lies on `U`. -/
 theorem mem_range_residueFibreChart (U : SmallEtale B S hS X.obj)
@@ -376,7 +378,7 @@ variable {f}
 
 /-- **Affine charts over an affine open pass through every point over it.** -/
 theorem exists_of_mem (x : points B S hS X.obj) (O : ((BigFppfOver.toScheme B S hS).obj T).Opens)
-    (hO : IsAffineOpen O) (hx : pointsToScheme B S hS T (pointsMap B S hS _ f.hom x) ∈ O) :
+    (hO : AlgebraicGeometry.IsAffineOpen O) (hx : pointsToScheme B S hS T (pointsMap B S hS _ f.hom x) ∈ O) :
     ∃ c : OpenAffineChartSquare f, c.O = O ∧
       x ∈ Set.range (pointsMap B S hS _ (chartToSpace B S hS X c.U).hom) := by
   obtain ⟨U₀, a, ha_surj, ha_et⟩ := X.property.exists_atlas
@@ -389,18 +391,18 @@ theorem exists_of_mem (x : points B S hS X.obj) (O : ((BigFppfOver.toScheme B S 
     rw [← pointsToScheme_pointsMap_yoneda, Functor.map_preimage, pointsMap_comp,
       Function.comp_apply, hu]
     exact hx
-  obtain ⟨U', hU', huU', hU'le'⟩ := exists_isAffineOpen_mem_and_subset (x := u₀)
+  obtain ⟨U', hU', huU', hU'le'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := u₀)
     (U := g₀ ⁻¹ᵁ O) hu₀
   have hU'le : U' ≤ g₀ ⁻¹ᵁ O := hU'le'
   let g' : chartOpenOver B S hS C₀ U' ⟶ chartOpenOver B S hS (idEtaleChart B S hS T) O :=
     Over.homMk (ObjectProperty.homMk (g₀.resLE O U' hU'le)) (by
       apply ObjectProperty.hom_ext
       change g₀.resLE O U' hU'le ≫ O.ι ≫ T.hom.hom = U'.ι ≫ U₀.hom.hom
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc]
       exact congrArg (U'.ι ≫ ·) (congrArg (fun φ => φ.hom) (Over.w uT)))
   have hg' : g' ≫ chartOpenOverι B S hS (idEtaleChart B S hS T) O =
       chartOpenOverι B S hS C₀ U' ≫ uT :=
-    Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.Hom.resLE_comp_ι _ _))
+    Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _))
   refine ⟨⟨O, hO, (chartOpens B S hS C₀).obj U', hU', g', ?_⟩, rfl, ?_⟩
   · change (yoneda.map (chartOpenOverι B S hS C₀ U') ≫ a) ≫ f.hom = _
     have h1 : yoneda.map (chartOpenOverι B S hS C₀ U' ≫ uT) =
@@ -424,12 +426,12 @@ end OpenAffineChartSquare
 
 /-- **The kernel of a map to an affine scheme from an affine scheme with a field of functions** is
 the prime of the image point. -/
-theorem ker_appTop_eq_asIdeal_isoSpec {Y Z : Scheme.{u}} [IsAffine Y] [IsAffine Z]
+theorem ker_appTop_eq_asIdeal_isoSpec {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z]
     (hY : IsField Γ(Y, ⊤)) (h : Y ⟶ Z) (y : Y) :
     RingHom.ker h.appTop.hom = (Z.isoSpec.hom (h y)).asIdeal := by
-  have e := congrArg (fun k : Y ⟶ Spec Γ(Z, ⊤) => k y) (Scheme.isoSpec_hom_naturality h)
-  simp only [Scheme.Hom.comp_apply] at e
-  rw [← e, Spec.map_apply]
+  have e := congrArg (fun k : Y ⟶ AlgebraicGeometry.Spec Γ(Z, ⊤) => k y) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality h)
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at e
+  rw [← e, AlgebraicGeometry.Spec.map_apply]
   have := hY.isDomain
   have hbot : (Y.isoSpec.hom y).asIdeal = ⊥ := by
     let := hY.toField
@@ -450,7 +452,7 @@ theorem exists_ker_residuePoint_eq (c : OpenAffineChartSquare f)
   let z : c.O.toScheme := (chartScheme c.toChartDiagram.V).isoSpec.inv p
   have hz : c.O.ι z ∈ c.O := by
     have : c.O.ι z ∈ Set.range c.O.ι := ⟨z, rfl⟩
-    rwa [Scheme.Opens.range_ι] at this
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
   refine ⟨c.O.ι z, hz, ?_⟩
   let y : (BigFppfOver.toScheme B S hS).obj ((residueFieldValuedPoint B S hS T (c.O.ι z)).siteObject
       B S hS (yoneda.obj T)) :=
@@ -460,7 +462,7 @@ theorem exists_ker_residuePoint_eq (c : OpenAffineChartSquare f)
     apply c.O.ι.isOpenEmbedding.injective
     change (c.residueLift (c.O.ι z) hz ≫ c.O.ι) y = c.O.ι z
     rw [c.residueLift_fac]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   rw [hy]
   change (((chartScheme c.toChartDiagram.V).isoSpec.inv ≫
     (chartScheme c.toChartDiagram.V).isoSpec.hom) p).asIdeal = p.asIdeal
@@ -472,3 +474,4 @@ end OpenAffineChartSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

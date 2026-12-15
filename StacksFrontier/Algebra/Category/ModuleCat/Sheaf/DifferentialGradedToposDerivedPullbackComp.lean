@@ -81,11 +81,13 @@ which is how the source composes the data `(f, φ)` and `(g, φ')`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
   {C₃ : Type u₃} [Category.{v₃} C₃] {D₁ : Type u₄} [Category.{v₄} D₁]
@@ -138,6 +140,7 @@ theorem isLeftDerivedFunctor_comp_of_isIso (W₁ : MorphismProperty C₁)
 end CategoryTheory.Functor
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe t a w z s v u
 
@@ -172,6 +175,7 @@ end SheafOfModules
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -191,9 +195,9 @@ variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [Z.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {A' : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
-  {A'' : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {A'' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   {φ : A' ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A} (hφ : φ.IsUnital)
   {φ' : A'' ⟶ toposPushforwardAlgebra (toposDirectImageModules g) A'} (hφ' : φ'.IsUnital)
 
@@ -222,9 +226,9 @@ of `Lg^*` is invertible, and `g^*P` is good (Tag 0FSI (2)), so the comparison of
 is invertible. -/
 theorem isLeftDerivedFunctor_derivedToposPullback_comp :
     (derivedToposPullback g φ' hφ' ⋙ derivedToposPullback f φ hφ).IsLeftDerivedFunctor
-      (Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
+      (CategoryTheory.Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
         (derivedToposPullbackCounit f φ hφ)) (quasiIsomorphisms.{u, u, u} A'') :=
-  Functor.isLeftDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A'') _ _ IsGoodObj
+  CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A'') _ _ IsGoodObj
     (exists_isGoodObj_quasiIso (B := A''))
     (fun P hP => isIso_derivedToposPullbackCounit_app g φ' hφ' (P := P.as) hP)
     (fun P hP => isIso_derivedToposPullbackCounit_app f φ hφ
@@ -243,7 +247,7 @@ def derivedToposPullbackCompIso :
       derivedToposPullback g φ' hφ' ⋙ derivedToposPullback f φ hφ :=
   have := isLeftDerivedFunctor_derivedToposPullback_comp f g hφ hφ'
   Functor.leftDerivedNatIso _ _ (derivedToposPullbackCounit _ _ _)
-    (Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
+    (CategoryTheory.Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
       (derivedToposPullbackCounit f φ hφ)) (quasiIsomorphisms.{u, u, u} A'')
     (Functor.isoWhiskerRight (homotopyToposDGPullbackCompIso f g hφ hφ') (toDerivedCategory A))
 
@@ -252,7 +256,7 @@ it is the unique isomorphism carrying the comparison map of `L(g ∘ f)^*` to th
 `Lg^* ⋙ Lf^*`, read through the comparison of the pullbacks on homotopy categories. -/
 theorem derivedToposPullbackCompIso_hom_fac :
     Functor.whiskerLeft (toDerivedCategory A'') (derivedToposPullbackCompIso f g hφ hφ').hom ≫
-        Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
+        CategoryTheory.Functor.leftDerivedCompCounit (derivedToposPullbackCounit g φ' hφ')
           (derivedToposPullbackCounit f φ hφ) =
       derivedToposPullbackCounit _ _ _ ≫
         Functor.whiskerRight (homotopyToposDGPullbackCompIso f g hφ hφ').hom
@@ -271,8 +275,8 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
-  (f : RingedToposHom X Y) {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+  (f : RingedToposHom X Y) {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
@@ -308,7 +312,7 @@ comparison map of `- ⊗^𝐋_A 𝒩`. -/
 def derivedToposPullbackComposeTensorCounit :
     toDerivedCategory B ⋙ derivedToposPullbackComposeTensor f φ hφ N ⟶
       homotopyToposPullbackTensor f φ hφ N ⋙ toDerivedCategory A' :=
-  Functor.leftDerivedCompCounit (F := homotopyToposDGPullback f φ hφ)
+  CategoryTheory.Functor.leftDerivedCompCounit (F := homotopyToposDGPullback f φ hφ)
       (G := HomotopyCategory.pullbackTensor idPullbackDataHomotopyExtension
         (tensorData (X := X) N))
       (derivedToposPullbackCounit f φ hφ) (derivedTensorProductCounit (X := X) N) ≫
@@ -322,7 +326,7 @@ of the derived tensor product is invertible. -/
 instance isLeftDerivedFunctor_derivedToposPullbackComposeTensorCounit :
     (derivedToposPullbackComposeTensor f φ hφ N).IsLeftDerivedFunctor
       (derivedToposPullbackComposeTensorCounit f φ hφ N) (quasiIsomorphisms.{u, u, u} B) := by
-  have h := Functor.isLeftDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} B)
+  have h := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} B)
     (F := homotopyToposDGPullback f φ hφ)
     (G := HomotopyCategory.pullbackTensor idPullbackDataHomotopyExtension
       (tensorData (X := X) N))
@@ -384,8 +388,8 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 section PullbackTensor
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
   (N : DifferentialGradedBimodule.{u, u, u} A A')
@@ -488,9 +492,9 @@ section Composite
 
 variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {A' : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
-  {A'' : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {A'' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   {φ : A' ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A} (hφ : φ.IsUnital)
   {φ' : A'' ⟶ toposPushforwardAlgebra (Osharp := Y.O) (Psharp := Z.O)
@@ -518,3 +522,4 @@ end Composite
 end Tags
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

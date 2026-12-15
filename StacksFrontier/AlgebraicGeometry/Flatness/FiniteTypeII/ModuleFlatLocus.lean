@@ -71,11 +71,13 @@ applied to the unit `g = 1`, since the flatness hypothesis holds at *every* prim
 
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+namespace Stacks
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -88,14 +90,14 @@ private theorem isOpen_flat_tilde_stalk_of_finite_weakAss
     {A B : CommRingCat.{u}} (φ : A ⟶ B) (M : ModuleCat.{u} B) [Module.Finite B M]
     (hφ : RingHom.FinitePresentation φ.hom) (hA : (weaklyAssociatedPrimes A A).Finite) :
     IsOpen {q : PrimeSpectrum B |
-      letI : Module A ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-      Module.Flat A ((tilde M).presheaf.stalk q)} ∧
+      letI : Module A ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+      Module.Flat A ((AlgebraicGeometry.tilde M).presheaf.stalk q)} ∧
     ∀ q : PrimeSpectrum B, letI : Algebra A B := φ.hom.toAlgebra
       letI : Module A M := Module.compHom M φ.hom
       letI : IsScalarTower A B M := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       letI : q.asIdeal.IsPrime := q.isPrime
-      (letI : Module A ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-       Module.Flat A ((tilde M).presheaf.stalk q)) ↔
+      (letI : Module A ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+       Module.Flat A ((AlgebraicGeometry.tilde M).presheaf.stalk q)) ↔
         Module.Flat A (LocalizedModule.AtPrime q.asIdeal M) := by
   algebraize [φ.hom]
   let _ : Module A M := Module.compHom M φ.hom
@@ -106,16 +108,16 @@ private theorem isOpen_flat_tilde_stalk_of_finite_weakAss
     Stacks.Flatness.isOpen_setOf_flat_localizedModule_atPrime_of_finite_weaklyAssociatedPrimes
       hA
   have hEq (q : PrimeSpectrum B) :
-      (let : Module A ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-       Module.Flat A ((tilde M).presheaf.stalk q)) ↔
+      (let : Module A ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+       Module.Flat A ((AlgebraicGeometry.tilde M).presheaf.stalk q)) ↔
         Module.Flat A (LocalizedModule.AtPrime q.asIdeal M) := by
     let _ : q.asIdeal.IsPrime := q.isPrime
-    let _ : Module A ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-    let _ : IsScalarTower A B ((tilde M).presheaf.stalk q) :=
+    let _ : Module A ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+    let _ : IsScalarTower A B ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    let e : LocalizedModule.AtPrime q.asIdeal M ≃ₗ[B] ((tilde M).presheaf.stalk q) :=
+    let e : LocalizedModule.AtPrime q.asIdeal M ≃ₗ[B] ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
       IsLocalizedModule.linearEquiv q.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap _ M) (tilde.toStalk M q).hom
+        (LocalizedModule.mkLinearMap _ M) (AlgebraicGeometry.tilde.toStalk M q).hom
     exact (Module.Flat.equiv_iff (e.restrictScalars A)).symm
   refine ⟨?_, hEq⟩
   convert hO using 1
@@ -124,48 +126,48 @@ private theorem isOpen_flat_tilde_stalk_of_finite_weakAss
 /-- Relative flatness of `M~` at a point of `Spec B`, over an affine open `V` of the base through
 `φ : Γ(S, V) ⟶ B`, is flatness of its stalk over `Γ(S, V)`. -/
 private theorem isFlatOverAt_tilde_iff_flat_stalk
-    {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V)
+    {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     {B : CommRingCat.{u}} (φ : Γ(S, V) ⟶ B) (M : ModuleCat.{u} B) (q : PrimeSpectrum B) :
-    IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom (tilde M) q ↔
-      (letI : Module Γ(S, V) ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-       Module.Flat Γ(S, V) ((tilde M).presheaf.stalk q)) := by
-  let _ : Module Γ(S, V) ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-  change IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom (tilde M) q ↔
-    Module.Flat Γ(S, V) ((tilde M).presheaf.stalk q)
-  have hx : (Spec.map φ ≫ hV.fromSpec) q ∈ V := by
-    change (Spec.map φ q) ∈ hV.fromSpec ⁻¹ᵁ V
+    IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom (AlgebraicGeometry.tilde M) q ↔
+      (letI : Module Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+       Module.Flat Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q)) := by
+  let _ : Module Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+  change IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom (AlgebraicGeometry.tilde M) q ↔
+    Module.Flat Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q)
+  have hx : (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q ∈ V := by
+    change (AlgebraicGeometry.Spec.map φ q) ∈ hV.fromSpec ⁻¹ᵁ V
     rw [hV.fromSpec_preimage_self]
     trivial
-  rw [flatOverAt_iff_flat_sectionsStalk (Spec.map φ ≫ hV.fromSpec) (tilde M) hV q hx]
-  let N := (tilde M).presheaf.stalk q
-  let _ : Module ((Spec B).presheaf.stalk q) N := Scheme.Modules.moduleStalkPresheaf (tilde M) q
-  let _ : Algebra B ((Spec B).presheaf.stalk q) := StructureSheaf.stalkAlgebra B q
-  let _ : Module B N := Module.compHom N (algebraMap B ((Spec B).presheaf.stalk q))
-  have hB (b : B) (m : N) : (algebraMap B ((Spec B).presheaf.stalk q) b) • m = b • m := rfl
-  have hr : S.presheaf.germ V ((Spec.map φ ≫ hV.fromSpec) q) hx ≫
-      (Spec.map φ ≫ hV.fromSpec).stalkMap q =
-      φ ≫ CommRingCat.ofHom (algebraMap B ((Spec B).presheaf.stalk q)) := by
+  rw [flatOverAt_iff_flat_sectionsStalk (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) (AlgebraicGeometry.tilde M) hV q hx]
+  let N := (AlgebraicGeometry.tilde M).presheaf.stalk q
+  let _ : Module ((AlgebraicGeometry.Spec B).presheaf.stalk q) N := Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde M) q
+  let _ : Algebra B ((AlgebraicGeometry.Spec B).presheaf.stalk q) := AlgebraicGeometry.StructureSheaf.stalkAlgebra B q
+  let _ : Module B N := Module.compHom N (algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q))
+  have hB (b : B) (m : N) : (algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q) b) • m = b • m := rfl
+  have hr : S.presheaf.germ V ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q) hx ≫
+      (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q =
+      φ ≫ CommRingCat.ofHom (algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q)) := by
     calc
-      _ = φ ≫ (Scheme.ΓSpecIso B).inv ≫ (Spec B).presheaf.germ ⊤ q trivial :=
+      _ = φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫ (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q trivial :=
         germ_spec_comp_stalkMap hV φ q hx
       _ = _ := by
         ext a
         rfl
-  let moduleS : Module (S.presheaf.stalk ((Spec.map φ ≫ hV.fromSpec) q)) N :=
-    Module.compHom N ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+  let moduleS : Module (S.presheaf.stalk ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q)) N :=
+    Module.compHom N ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
   let moduleLeft : Module Γ(S, V) N :=
-    let : Module (S.presheaf.stalk ((Spec.map φ ≫ hV.fromSpec) q)) N := moduleS
+    let : Module (S.presheaf.stalk ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q)) N := moduleS
     Module.compHom N (S.presheaf.germ V _ hx).hom
   let moduleRight : Module Γ(S, V) N := Module.compHom N φ.hom
   have hmodule : moduleLeft = moduleRight := by
     apply Module.ext'
     intro a m
-    change ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+    change ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
         ((S.presheaf.germ V _ hx).hom a) • m = (φ.hom a) • m
-    have hval := congrArg (fun t : Γ(S, V) ⟶ (Spec B).presheaf.stalk q => t a) hr
-    change ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+    have hval := congrArg (fun t : Γ(S, V) ⟶ (AlgebraicGeometry.Spec B).presheaf.stalk q => t a) hr
+    change ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
         ((S.presheaf.germ V _ hx).hom a) =
-      algebraMap B ((Spec B).presheaf.stalk q) (φ.hom a) at hval
+      algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q) (φ.hom a) at hval
     rw [hval, hB]
   change @Module.Flat Γ(S, V) N _ _ moduleLeft ↔ @Module.Flat Γ(S, V) N _ _ moduleRight
   rw [hmodule]
@@ -176,33 +178,33 @@ the pointwise comparison of relative flatness and flatness of the localized modu
 sections. -/
 @[ega "IV 11.3.1" "special case"]
 private theorem isOpen_flatOverAt_spec_of_finite_weakAss
-    {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V)
+    {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     {B : CommRingCat.{u}} (φ : Γ(S, V) ⟶ B) (hφ : RingHom.FinitePresentation φ.hom)
-    (F : (Spec B).Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+    (F : (AlgebraicGeometry.Spec B).Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hA : (weaklyAssociatedPrimes Γ(S, V) Γ(S, V)).Finite) :
-    IsOpen {q : Spec B |
-      IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q} ∧
-    ∀ q : Spec B, letI : Algebra Γ(S, V) B := φ.hom.toAlgebra
-      letI : Module Γ(S, V) (moduleSpecΓFunctor.obj F) :=
-        Module.compHom (moduleSpecΓFunctor.obj F) φ.hom
-      letI : IsScalarTower Γ(S, V) B (moduleSpecΓFunctor.obj F) :=
+    IsOpen {q : AlgebraicGeometry.Spec B |
+      IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q} ∧
+    ∀ q : AlgebraicGeometry.Spec B, letI : Algebra Γ(S, V) B := φ.hom.toAlgebra
+      letI : Module Γ(S, V) (AlgebraicGeometry.moduleSpecΓFunctor.obj F) :=
+        Module.compHom (AlgebraicGeometry.moduleSpecΓFunctor.obj F) φ.hom
+      letI : IsScalarTower Γ(S, V) B (AlgebraicGeometry.moduleSpecΓFunctor.obj F) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       letI : q.asIdeal.IsPrime := q.isPrime
-      IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
+      IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
         Module.Flat Γ(S, V)
-          (LocalizedModule.AtPrime q.asIdeal (moduleSpecΓFunctor.obj F)) := by
-  let M := moduleSpecΓFunctor.obj F
+          (LocalizedModule.AtPrime q.asIdeal (AlgebraicGeometry.moduleSpecΓFunctor.obj F)) := by
+  let M := AlgebraicGeometry.moduleSpecΓFunctor.obj F
   have : Module.Finite B M := moduleFinite_of_isFiniteType_qc B F
   let _ : Algebra Γ(S, V) B := φ.hom.toAlgebra
   let _ : Module Γ(S, V) M := Module.compHom M φ.hom
   let _ : IsScalarTower Γ(S, V) B M := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let e : F ≅ tilde M := (asIso F.fromTildeΓ).symm
+  let e : F ≅ AlgebraicGeometry.tilde M := (asIso F.fromTildeΓ).symm
   obtain ⟨hO, hM⟩ := isOpen_flat_tilde_stalk_of_finite_weakAss φ M hφ hA
   have heq : {q : PrimeSpectrum B |
-        IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q} =
+        IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q} =
       {q : PrimeSpectrum B |
-        let : Module Γ(S, V) ((tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
-        Module.Flat Γ(S, V) ((tilde M).presheaf.stalk q)} :=
+        let : Module Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) := Module.compHom _ φ.hom
+        Module.Flat Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q)} :=
     Set.ext fun q =>
       (flatOverAt_iff_of_iso _ e q).trans (isFlatOverAt_tilde_iff_flat_stalk hV φ M q)
   exact ⟨heq ▸ hO, fun q => (Set.ext_iff.mp heq q).trans (hM q)⟩
@@ -210,12 +212,12 @@ private theorem isOpen_flatOverAt_spec_of_finite_weakAss
 /-- Around any point of `Y` there are an affine open `V` lying over an affine open `W` of `S`
 whose ring of sections has finitely many weakly associated primes. -/
 private theorem exists_affine_chart_of_locally_finite_weakAss
-    {Y S : Scheme.{u}} (g : Y ⟶ S)
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) (y : Y) :
-    ∃ (W : S.Opens) (V : Y.Opens), IsAffineOpen W ∧
+    ∃ (W : S.Opens) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen W ∧
       (weaklyAssociatedPrimes (Γ(S, W) : Type u) (Γ(S, W) : Type u)).Finite ∧
-      IsAffineOpen V ∧ V ≤ g ⁻¹ᵁ W ∧ y ∈ V := by
+      AlgebraicGeometry.IsAffineOpen V ∧ V ≤ g ⁻¹ᵁ W ∧ y ∈ V := by
   obtain ⟨W₀, hgyW₀, hW₀fin⟩ := hS (g y)
   obtain ⟨_, ⟨W, hW, rfl⟩, hgyW, hWW₀⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open hgyW₀ W₀.isOpen
@@ -231,7 +233,7 @@ weakly associated points of the target are locally finite. -/
   ega "IV 11.1.6" "case C = B",
   ega "IV 11.3.3" "wk assoc pts loc finite", sga "3 VIB 13.1" "(i) U open"]
 theorem isOpen_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -239,18 +241,18 @@ theorem isOpen_flatLocus
   refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
   obtain ⟨W, V, hW, hWA, hV, hVW, hxV⟩ := exists_affine_chart_of_locally_finite_weakAss f hS x
   let φ : Γ(S, W) ⟶ Γ(X, V) := f.appLE W V hVW
-  let j : Spec Γ(X, V) ⟶ X := hV.fromSpec
-  let _ : IsOpenImmersion j := hV.isOpenImmersion_fromSpec
-  let G : (Spec Γ(X, V)).Modules := F.restrict j
-  have : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j F
+  let j : AlgebraicGeometry.Spec Γ(X, V) ⟶ X := hV.fromSpec
+  let _ : AlgebraicGeometry.IsOpenImmersion j := hV.isOpenImmersion_fromSpec
+  let G : (AlgebraicGeometry.Spec Γ(X, V)).Modules := F.restrict j
+  have : G.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j F
   have : G.IsFiniteType := Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict j F
-  have hjf : Spec.map φ ≫ hW.fromSpec = j ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hW hV hVW
-  have hO : IsOpen {q : Spec Γ(X, V) | IsFlatOverAt (j ≫ f).toLRSHom.toShHom G q} := by
+  have hjf : AlgebraicGeometry.Spec.map φ ≫ hW.fromSpec = j ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hW hV hVW
+  have hO : IsOpen {q : AlgebraicGeometry.Spec Γ(X, V) | IsFlatOverAt (j ≫ f).toLRSHom.toShHom G q} := by
     rw [← hjf]
     exact (isOpen_flatOverAt_spec_of_finite_weakAss hW φ
       (f.finitePresentation_appLE hW hV hVW) G hWA).1
-  have heq : {q : Spec Γ(X, V) | IsFlatOverAt (j ≫ f).toLRSHom.toShHom G q} =
+  have heq : {q : AlgebraicGeometry.Spec Γ(X, V) | IsFlatOverAt (j ≫ f).toLRSHom.toShHom G q} =
       j ⁻¹' flatLocus f F := Set.ext fun q => isFlatOverAt_restrict_iff j f F q
   refine ⟨j '' (j ⁻¹' flatLocus f F), Set.image_preimage_subset j _,
     j.isOpenEmbedding.isOpenMap _ (heq ▸ hO), ?_⟩
@@ -264,21 +266,21 @@ source: the pullback of the module to the spectrum of the sections of an affine 
 source lying over an affine open `W` of the base is of finite presentation, provided `W` sits
 inside an open meeting the weakly associated points of the base in a finite set. -/
 private theorem isFinitePresentation_pullback_of_flat_affine
-    {Y S : Scheme.{u}} (g : Y ⟶ S) [LocallyOfFinitePresentation g]
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (G : Y.Modules) [G.IsQuasicoherent] [G.IsFiniteType]
     (hflat : ∀ y : Y, IsFlatOverAt g.toLRSHom.toShHom G y)
-    {W : S.Opens} (hW : IsAffineOpen W)
+    {W : S.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
     (hWA : (weaklyAssociatedPrimes (Γ(S, W) : Type u) (Γ(S, W) : Type u)).Finite)
-    {V : Y.Opens} (hV : IsAffineOpen V) (hVW : V ≤ g ⁻¹ᵁ W) :
-    ((Scheme.Modules.pullback hV.fromSpec).obj G).IsFinitePresentation := by
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVW : V ≤ g ⁻¹ᵁ W) :
+    ((AlgebraicGeometry.Scheme.Modules.pullback hV.fromSpec).obj G).IsFinitePresentation := by
   let B := Γ(Y, V)
   let φ : Γ(S, W) ⟶ B := g.appLE W V hVW
-  let j : Spec B ⟶ Y := hV.fromSpec
-  let _ : IsOpenImmersion j := hV.isOpenImmersion_fromSpec
-  let H : (Spec B).Modules := G.restrict j
-  have : H.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j G
+  let j : AlgebraicGeometry.Spec B ⟶ Y := hV.fromSpec
+  let _ : AlgebraicGeometry.IsOpenImmersion j := hV.isOpenImmersion_fromSpec
+  let H : (AlgebraicGeometry.Spec B).Modules := G.restrict j
+  have : H.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j G
   have : H.IsFiniteType := Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict j G
-  let M := moduleSpecΓFunctor.obj H
+  let M := AlgebraicGeometry.moduleSpecΓFunctor.obj H
   have : Module.Finite B M := moduleFinite_of_isFiniteType_qc B H
   let _ : Algebra (Γ(S, W) : Type u) B := φ.hom.toAlgebra
   let _ : Module (Γ(S, W) : Type u) M := Module.compHom M φ.hom
@@ -287,8 +289,8 @@ private theorem isFinitePresentation_pullback_of_flat_affine
   have hφ : RingHom.FinitePresentation φ.hom := g.finitePresentation_appLE hW hV hVW
   have : Algebra.FinitePresentation (Γ(S, W) : Type u) B :=
     RingHom.finitePresentation_algebraMap.mpr hφ
-  have hjg : Spec.map φ ≫ hW.fromSpec = j ≫ g :=
-    IsAffineOpen.SpecMap_appLE_fromSpec g hW hV hVW
+  have hjg : AlgebraicGeometry.Spec.map φ ≫ hW.fromSpec = j ≫ g :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hW hV hVW
   have hflatlocalized (q : PrimeSpectrum B) :
       Module.Flat (Γ(S, W) : Type u) (LocalizedModule.AtPrime q.asIdeal M) := by
     refine ((isOpen_flatOverAt_spec_of_finite_weakAss hW φ hφ H hWA).2 q).mp ?_
@@ -300,10 +302,10 @@ private theorem isFinitePresentation_pullback_of_flat_affine
     rw [show a.val = (1 : B) from Set.mem_singleton_iff.mp a.property]
     exact Stacks.Flatness.finitePresentation_localizedModule_away_of_basicOpen_subset_flatLocus
       hWA (1 : B) fun q _ => hflatlocalized q
-  exact (SheafOfModules.isFinitePresentation (Spec B).ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback j).app G)
-    ((SheafOfModules.isFinitePresentation (Spec B).ringCatSheaf).prop_of_iso
-      (@asIso _ _ _ _ H.fromTildeΓ (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent H))
+  exact (SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec B).ringCatSheaf).prop_of_iso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app G)
+    ((SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec B).ringCatSheaf).prop_of_iso
+      (@asIso _ _ _ _ H.fromTildeΓ (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent H))
       ((tilde_isFinitePresentation_iff M).2 hMfp))
 
 /-- **Stacks Project, Tag 05IK (finite presentation on the flat locus).** For a morphism locally
@@ -311,7 +313,7 @@ of finite presentation whose target has locally finite weakly associated points,
 module of finite type is of finite presentation after restriction to any open subscheme contained
 in its relative flat locus. -/
 theorem isFinitePresentation_restrict_of_subset_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite)
@@ -320,7 +322,7 @@ theorem isFinitePresentation_restrict_of_subset_flatLocus
   let Y := U.toScheme
   let g : Y ⟶ S := U.ι ≫ f
   let G : Y.Modules := F.restrict U.ι
-  have : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor U.ι F
+  have : G.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor U.ι F
   have : G.IsFiniteType := Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict U.ι F
   have hflat (y : Y) : IsFlatOverAt g.toLRSHom.toShHom G y :=
     (isFlatOverAt_restrict_iff U.ι f F y).mpr (hU y.property)
@@ -328,21 +330,21 @@ theorem isFinitePresentation_restrict_of_subset_flatLocus
   let I : Type u := Σ W : S.affineOpens, {V : Y.affineOpens //
       (weaklyAssociatedPrimes (Γ(S, W.val) : Type u) (Γ(S, W.val) : Type u)).Finite ∧
         V.val ≤ g ⁻¹ᵁ W.val}
-  let 𝒰open : Y.Cover (Scheme.precoverage @IsOpenImmersion) :=
-    Scheme.Cover.mkOfCovers I (fun i => Spec Γ(Y, i.2.val.val))
+  let 𝒰open : Y.Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers I (fun i => AlgebraicGeometry.Spec Γ(Y, i.2.val.val))
       (fun i => i.2.val.property.fromSpec)
       (fun y => by
         obtain ⟨W, V, hW, hWA, hV, hVW, hyV⟩ :=
           exists_affine_chart_of_locally_finite_weakAss g hS y
-        let _ : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-        have hrange : y ∈ Scheme.Hom.opensRange hV.fromSpec := by
+        let _ : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+        have hrange : y ∈ AlgebraicGeometry.Scheme.Hom.opensRange hV.fromSpec := by
           rwa [hV.opensRange_fromSpec]
-        obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.mp hrange
+        obtain ⟨z, hz⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hrange
         exact ⟨⟨⟨W, hW⟩, ⟨V, hV⟩, hWA, hVW⟩, z, hz⟩)
       (fun i => i.2.val.property.isOpenImmersion_fromSpec)
-  let 𝒰 : Y.Cover Scheme.fpqcPrecoverage :=
+  let 𝒰 : Y.Cover AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     { __ := 𝒰open.toPreZeroHypercover
-      mem₀ := Scheme.zariskiPrecoverage_le_fpqcPrecoverage Y 𝒰open.mem₀ }
+      mem₀ := AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage Y 𝒰open.mem₀ }
   exact isFinitePresentation_of_pullback_fpqcCover G 𝒰 fun i =>
     isFinitePresentation_pullback_of_flat_affine g G hflat i.1.property i.2.property.1
       i.2.val.property i.2.property.2
@@ -353,7 +355,7 @@ module of finite type restricts to a module of finite presentation on the open s
 its relative flat locus. -/
 @[stacks 05IK "finite presentation on the flat locus"]
 theorem isFinitePresentation_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -367,7 +369,7 @@ finite type restricts to a module flat over the base on the open subscheme that 
 flat locus. -/
 @[stacks 05IK "flatness over the base on the flat locus"]
 theorem isFlatOver_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -378,3 +380,4 @@ theorem isFlatOver_flatLocus
 end
 
 end AlgebraicGeometry
+end Stacks

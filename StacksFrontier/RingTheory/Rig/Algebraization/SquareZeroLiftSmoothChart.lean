@@ -20,6 +20,7 @@ file sets up the bookkeeping for those differences.
   the identity of `S_s` differ by a derivation `S → S_s ⊗[R] N`, read through `thetaL`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -621,3 +622,4 @@ theorem sub_eq_sub_of_psi_eq {s : Finset (Fin k)} (L : NilLift R N (Sl f S s)) {
 end Rig.SquareZeroLift
 
 end
+end Stacks

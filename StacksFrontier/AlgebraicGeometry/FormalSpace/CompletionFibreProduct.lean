@@ -51,15 +51,17 @@ point set the complement of `T₁`.
 * [Stacks Project, Tag 03XH](https://stacks.math.columbia.edu/tag/03XH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on the big fppf site times out under
 Lean v4.35.0, so use the shortcut instances declared in `Spaces.Morphisms.Unramified`. -/
@@ -164,7 +166,7 @@ def completionBaseChangeIso {X' X₁ X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
         (Over.mk (completionSheafMap B S hS f T)) :=
   let hCart := isPullback_completionSheafMap_of_isPullback B S hS
     (IsPullback.of_hasPullback f g) T
-  Over.isoMk ((eqToIso (congrArg (completionSheaf B S hS (pullback f g))
+  Over.isoMk ((eqToIso (congrArg (completionSheaf B S hS (Limits.pullback f g))
       (preimage_pointsMap_eq_of_comm B S hS (IsPullback.of_hasPullback f g).w T))).symm ≪≫
     hCart.isoPullback) (by simp [hCart.isoPullback_hom_snd])
 
@@ -276,3 +278,4 @@ def finiteTypeBaseChangePointsFunctorCompιIso {X₁ X : (BigFppfOver B S hS)ᵒ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

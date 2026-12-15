@@ -32,9 +32,10 @@ truncation of the differential graded category of right differential graded `B`-
   elements of `End(x)` is multiplicative and unital.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DGCategory
 
@@ -170,3 +171,4 @@ theorem centralSMulHomogeneous_algebraMap (r : R) (h : IsCentralCocycle (algebra
 end DifferentialGradedModule
 
 end
+end Stacks

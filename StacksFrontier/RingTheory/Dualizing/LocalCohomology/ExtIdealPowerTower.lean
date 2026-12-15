@@ -130,10 +130,10 @@ localization at `S` in the `Shrink`-carrier model exactly when it dies in the
 `LocalizedModule`-carrier model: by
 `Stacks.LocalCohomology.isLocalizedModule_map_eq_zero_iff` both are the elementwise condition
 that every value of the map be annihilated by an element of `S`. -/
-theorem localizedModuleFunctor_map_eq_zero_iff {A : Type u} [CommRing A]
+theorem _root_.Stacks.Dualizing.localizedModuleFunctor_map_eq_zero_iff {A : Type u} [CommRing A]
     (S : Submonoid A) {X Y : ModuleCat.{u} A} (ψ : X ⟶ Y) :
     (ModuleCat.localizedModuleFunctor.{u} S).map ψ = 0 ↔
-      (CochainComplex.DerivedTensor.localizedModuleFunctor.{u, u} S).map ψ = 0 :=
+      (Stacks.CochainComplex.DerivedTensor.localizedModuleFunctor.{u, u} S).map ψ = 0 :=
   (Stacks.LocalCohomology.localizedModuleFunctor_map_eq_zero_iff_forall S ψ).trans
     (Stacks.LocalCohomology.derivedTensorLocalizedModuleFunctor_map_eq_zero_iff_forall S ψ).symm
 
@@ -143,20 +143,20 @@ variable (A : Type u) [CommRing A] [IsNoetherianRing A]
 `n ↦ H^j(RHom_A(IⁿM, ω))` on `ℕ`, whose transition map from `m` to `k ≥ m` is precomposition
 with the inclusion `IᵏM ⊆ IᵐM`. These are the modules `E(n, j)` of the proof of
 [Stacks, Tag 0EFX]. -/
-def extIdealPowerTower (I : Ideal A) (M : ModuleCat.{u} A)
+def _root_.Stacks.Dualizing.extIdealPowerTower (I : Ideal A) (M : ModuleCat.{u} A)
     (ω : DerivedCategory (ModuleCat.{u} A)) (j : ℤ) : ℕ ⥤ ModuleCat.{u} A :=
   (Stacks.LocalCohomology.idealPowerTower.{u, u} I M).rightOp ⋙
     (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).op ⋙
-      dualizingDerivedHomFunctor.{u, u} A ω ⋙
+      Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) j
 
 omit [IsNoetherianRing A] in
 /-- The transition map of `Dualizing.extIdealPowerTower`, written out. -/
-theorem extIdealPowerTower_map (I : Ideal A) (M : ModuleCat.{u} A)
+theorem _root_.Stacks.Dualizing.extIdealPowerTower_map (I : Ideal A) (M : ModuleCat.{u} A)
     (ω : DerivedCategory (ModuleCat.{u} A)) (j : ℤ) {m k : ℕ} (h : m ≤ k) :
-    (extIdealPowerTower A I M ω j).map (homOfLE h) =
+    (Stacks.Dualizing.extIdealPowerTower A I M ω j).map (homOfLE h) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).map
-        ((dualizingDerivedHomFunctor.{u, u} A ω).map
+        ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).map
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).map
             ((Stacks.LocalCohomology.idealPowerTower.{u, u} I M).map
               (homOfLE h).op)).op) :=
@@ -164,14 +164,14 @@ theorem extIdealPowerTower_map (I : Ideal A) (M : ModuleCat.{u} A)
 
 /-- **Each term of the Ext system is a finite module**, by [Stacks, Tag 0A7C]: `IⁿM` is finite
 and `RHom_A(−, ω)` into a dualizing complex preserves finiteness of cohomology. -/
-theorem finite_extIdealPowerTower_obj (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M]
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsDualizingComplex ω) (j : ℤ) (n : ℕ) :
-    Module.Finite A ((extIdealPowerTower A I M ω j).obj n) := by
+theorem _root_.Stacks.Dualizing.finite_extIdealPowerTower_obj (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M]
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsDualizingComplex ω) (j : ℤ) (n : ℕ) :
+    Module.Finite A ((Stacks.Dualizing.extIdealPowerTower A I M ω j).obj n) := by
   have := Stacks.LocalCohomology.finite_idealPowerTower_obj I M (op n)
-  exact dualizingDerivedHom_finiteCohomology.{u, u} A ω hω
+  exact Stacks.Dualizing.dualizingDerivedHom_finiteCohomology.{u, u} A ω hω
     ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
       ((Stacks.LocalCohomology.idealPowerTower.{u, u} I M).obj (op n)))
-    (fun i => finite_homology_single _ i) j
+    (fun i => Stacks.Dualizing.finite_homology_single _ i) j
 
 /-- **The localization of a dualizing complex at a prime, shifted by minus the value of the
 dimension function, is a normalized dualizing complex**, in the spelling
@@ -179,43 +179,43 @@ dimension function, is a normalized dualizing complex**, in the spelling
 `Dualizing.dualizingDimension_spec` carried across
 `Dualizing.pseudoCoherenceLocalizationDerivedObjIso`, which compares the derived extension of
 scalars with the localized-module functor. -/
-theorem isNormalizedDualizingComplex_localizedModuleFunctor_shift_dualizingDimension
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsDualizingComplex ω)
+theorem _root_.Stacks.Dualizing.isNormalizedDualizingComplex_localizedModuleFunctor_shift_dualizingDimension
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsDualizingComplex ω)
     (q : PrimeSpectrum A) :
     letI : IsNoetherianRing (Localization q.asIdeal.primeCompl) :=
       IsLocalization.isNoetherianRing q.asIdeal.primeCompl _ inferInstance
-    IsNormalizedDualizingComplex.{u, u}
+    Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u}
       (((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).mapDerivedCategory.obj ω)⟦
-        -dualizingDimension.{u, u} ω q⟧) := by
+        -Stacks.Dualizing.dualizingDimension.{u, u} ω q⟧) := by
   let : IsNoetherianRing (Localization q.asIdeal.primeCompl) :=
     IsLocalization.isNoetherianRing q.asIdeal.primeCompl _ inferInstance
-  exact (isNormalizedDualizingComplex_congr.{u, u}
+  exact (Stacks.Dualizing.isNormalizedDualizingComplex_congr.{u, u}
     ((shiftFunctor (DerivedCategory (ModuleCat.{u} (Localization q.asIdeal.primeCompl)))
-      (-dualizingDimension.{u, u} ω q)).mapIso
-      (pseudoCoherenceLocalizationDerivedObjIso.{u, u} q.asIdeal ω))).mp
-    (dualizingDimension_spec.{u, u} ω hω q)
+      (-Stacks.Dualizing.dualizingDimension.{u, u} ω q)).mapIso
+      (Stacks.Dualizing.pseudoCoherenceLocalizationDerivedObjIso.{u, u} q.asIdeal ω))).mp
+    (Stacks.Dualizing.dualizingDimension_spec.{u, u} ω hω q)
 
 /-- **Precomposition on `Hom_{D(B)}(single(−), ω⟦j⟧)` read on cohomology.** The map induced on
 `H^j(RHom_B(−, ω))` by a map `f : X ⟶ Y` of `B`-modules vanishes exactly when precomposition
 with `single(f)` kills every morphism `single(Y) ⟶ ω⟦j⟧`. This is
 `Dualizing.extIntoOmegaAtLinearEquiv` with its naturality, read as an equivalence of
 vanishings. -/
-theorem homologyMap_dualizingDerivedHom_eq_zero_iff (B : Type u) [CommRing B]
+theorem _root_.Stacks.Dualizing.homologyMap_dualizingDerivedHom_eq_zero_iff (B : Type u) [CommRing B]
     (ω : DerivedCategory (ModuleCat.{u} B)) (j : ℤ) {X Y : ModuleCat.{u} B} (f : X ⟶ Y) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} B) j).map
-        ((dualizingDerivedHomFunctor.{u, u} B ω).map
+        ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} B ω).map
           ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).map f).op) = 0 ↔
       ∀ u : (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj Y ⟶
           (shiftFunctor (DerivedCategory (ModuleCat.{u} B)) j).obj ω,
         (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).map f ≫ u = 0 := by
   refine ⟨fun hz u => ?_, fun hz => ?_⟩
-  · refine (extIntoOmegaAtLinearEquiv.{u, u} B ω j X).injective ?_
-    rw [extIntoOmegaAtLinearEquiv_naturality.{u, u} B ω j f u, map_zero]
+  · refine (Stacks.Dualizing.extIntoOmegaAtLinearEquiv.{u, u} B ω j X).injective ?_
+    rw [Stacks.Dualizing.extIntoOmegaAtLinearEquiv_naturality.{u, u} B ω j f u, map_zero]
     exact congrArg (fun w => ModuleCat.Hom.hom w
-      (extIntoOmegaAtLinearEquiv.{u, u} B ω j Y u)) hz
+      (Stacks.Dualizing.extIntoOmegaAtLinearEquiv.{u, u} B ω j Y u)) hz
   · refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
-    obtain ⟨u, rfl⟩ := (extIntoOmegaAtLinearEquiv.{u, u} B ω j Y).surjective y
-    rw [← extIntoOmegaAtLinearEquiv_naturality.{u, u} B ω j f u, hz, map_zero]
+    obtain ⟨u, rfl⟩ := (Stacks.Dualizing.extIntoOmegaAtLinearEquiv.{u, u} B ω j Y).surjective y
+    rw [← Stacks.Dualizing.extIntoOmegaAtLinearEquiv_naturality.{u, u} B ω j f u, hz, map_zero]
     rfl
 
 /-- **The localization at `T` of the map induced on `H^j(RHom_A(−, ω))` vanishes exactly when the
@@ -227,26 +227,26 @@ is faithful, so reading the localized side over `A` loses nothing.
 The two localization functors appearing on the left — `ModuleCat.localizedModuleFunctor`, whose
 carrier is a `Shrink`, and the `LocalizedModule`-carrier functor the comparison is stated in —
 are interchanged by `Dualizing.localizedModuleFunctor_map_eq_zero_iff`. -/
-theorem localized_homologyMap_dualizingDerivedHom_eq_zero_iff (T : Submonoid A)
+theorem _root_.Stacks.Dualizing.localized_homologyMap_dualizingDerivedHom_eq_zero_iff (T : Submonoid A)
     (ω : DerivedCategory (ModuleCat.{u} A)) (hωge : ∃ b : ℤ, ω.IsGE b) (j : ℤ)
     {X Y : ModuleCat.{u} A} [Module.Finite A X] [Module.Finite A Y] (f : X ⟶ Y) :
     (ModuleCat.localizedModuleFunctor.{u} T).map
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).map
-          ((dualizingDerivedHomFunctor.{u, u} A ω).map
+          ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).map
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).map f).op)) = 0 ↔
       (DerivedCategory.homologyFunctor (ModuleCat.{u} (Localization T)) j).map
-        ((dualizingDerivedHomFunctor.{u, u} (Localization T)
+        ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} (Localization T)
             ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj ω)).map
           ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).map
             ((ModuleCat.localizedModuleFunctor.{u} T).map f)).op) = 0 := by
-  rw [localizedModuleFunctor_map_eq_zero_iff]
-  have hnat := localizedDerivedHomHomologyIso_naturality.{u} T ω hωge j f
+  rw [Stacks.Dualizing.localizedModuleFunctor_map_eq_zero_iff]
+  have hnat := Stacks.Dualizing.localizedDerivedHomHomologyIso_naturality.{u} T ω hωge j f
   refine ⟨fun hz => ?_, fun hz => ?_⟩
   · refine (Functor.map_eq_zero_iff
       (ModuleCat.restrictScalars (algebraMap A (Localization T)))).1 ?_
-    refine (cancel_epi (localizedDerivedHomHomologyIso.{u} T ω hωge j Y).hom).1 ?_
+    refine (cancel_epi (Stacks.Dualizing.localizedDerivedHomHomologyIso.{u} T ω hωge j Y).hom).1 ?_
     rw [← hnat, hz, Limits.zero_comp, Limits.comp_zero]
-  · refine (cancel_mono (localizedDerivedHomHomologyIso.{u} T ω hωge j X).hom).1 ?_
+  · refine (cancel_mono (Stacks.Dualizing.localizedDerivedHomHomologyIso.{u} T ω hωge j X).hom).1 ?_
     rw [hnat, hz]
     simp
 
@@ -257,11 +257,11 @@ localization at `𝔮` of the transition map
 
 vanishes exactly when precomposition with the localized inclusion `(IᵏM)_𝔮 ⊆ (IᵐM)_𝔮` kills
 every morphism `single((IᵐM)_𝔮) ⟶ ω_𝔮⟦j⟧` in `D(A_𝔮)`. -/
-theorem localized_extIdealPowerTower_map_eq_zero_iff
+theorem _root_.Stacks.Dualizing.localized_extIdealPowerTower_map_eq_zero_iff
     (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M]
     (ω : DerivedCategory (ModuleCat.{u} A)) (hωge : ∃ b : ℤ, ω.IsGE b) (j : ℤ)
     (q : PrimeSpectrum A) {m k : ℕ} (h : m ≤ k) :
-    (extIdealPowerTower A I M ω j ⋙
+    (Stacks.Dualizing.extIdealPowerTower A I M ω j ⋙
         ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).map (homOfLE h) = 0 ↔
       ∀ u : (DerivedCategory.singleFunctor
             (ModuleCat.{u} (Localization q.asIdeal.primeCompl)) 0).obj
@@ -276,10 +276,10 @@ theorem localized_extIdealPowerTower_map_eq_zero_iff
           = 0 := by
   have := Stacks.LocalCohomology.finite_idealPowerTower_obj I M (op m)
   have := Stacks.LocalCohomology.finite_idealPowerTower_obj I M (op k)
-  rw [Functor.comp_map, extIdealPowerTower_map]
-  exact (localized_homologyMap_dualizingDerivedHom_eq_zero_iff A q.asIdeal.primeCompl ω hωge j
+  rw [Functor.comp_map, Stacks.Dualizing.extIdealPowerTower_map]
+  exact (Stacks.Dualizing.localized_homologyMap_dualizingDerivedHom_eq_zero_iff A q.asIdeal.primeCompl ω hωge j
       ((Stacks.LocalCohomology.idealPowerTower.{u, u} I M).map (homOfLE h).op)).trans
-    (homologyMap_dualizingDerivedHom_eq_zero_iff (Localization q.asIdeal.primeCompl)
+    (Stacks.Dualizing.homologyMap_dualizingDerivedHom_eq_zero_iff (Localization q.asIdeal.primeCompl)
       ((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).mapDerivedCategory.obj ω) j
       ((ModuleCat.localizedModuleFunctor.{u} q.asIdeal.primeCompl).map
         ((Stacks.LocalCohomology.idealPowerTower.{u, u} I M).map (homOfLE h).op)))

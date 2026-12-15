@@ -40,9 +40,10 @@ constant with value `M_0 = 𝓜(t - 1)`.
   [Definition 24.33.1 (Tag 0GZ9)](https://stacks.math.columbia.edu/tag/0GZ9).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -193,3 +194,4 @@ theorem isIso_liftedPowSectionTower_map_zero
 end Koszul
 
 end
+end Stacks

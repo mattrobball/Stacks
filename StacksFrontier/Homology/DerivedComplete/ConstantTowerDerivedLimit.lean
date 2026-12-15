@@ -29,9 +29,10 @@ The comparison of defining triangles uses the private lemmas `productMap_delta` 
 `StacksFrontier.Homology.DerivedComplete.NoetherianCompleteIdealPowers`, hence the `import all`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -134,7 +135,7 @@ private theorem constTower_triangle_distinguished (Y : D) :
         · simpa using h₂
         · simpa using h₄
         · simpa using h₃ }
-  refine isomorphic_distinguished _ (binaryBiproductTriangle_distinguished Y P) _ ?_
+  refine Pretriangulated.isomorphic_distinguished _ (binaryBiproductTriangle_distinguished Y P) _ ?_
   refine Triangle.isoMk _ _ (Iso.refl _) e (Iso.refl _) ?_ ?_ ?_
   · apply biprod.hom_ext
     · change (constTowerDiag Y ≫ biprod.lift (constTowerπ Y 0) d) ≫ biprod.fst =
@@ -239,3 +240,4 @@ public theorem hasEventualInverses_of_coneTower {X : D} {C : ℕᵒᵖ ⥤ D}
 end NoetherianAdicCompletion
 
 end
+end Stacks

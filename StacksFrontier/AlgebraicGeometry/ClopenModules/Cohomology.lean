@@ -19,24 +19,26 @@ immersion, and `j_*(ℱ|_U)` is a direct summand of `ℱ`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Vanishing of cohomology passes to an open and closed piece**: if `X = U ⊔ V` with `U`, `V`
 open and disjoint and `H^n(X, ℱ) = 0`, then `H^n(U, ℱ|_U) = 0`, for any structure morphism `f'`
 of `U` equal to `U ⟶ X ⟶ Spec k`. -/
 theorem isZero_cohomologyOverField_restrict_of_isZero {U V : X.Opens} (hdisj : U ⊓ V = ⊥)
-    (hcov : U ⊔ V = ⊤) {f' : U.toScheme ⟶ Spec (.of k)} (hf' : U.ι ≫ f = f') (F : X.Modules)
+    (hcov : U ⊔ V = ⊤) {f' : U.toScheme ⟶ AlgebraicGeometry.Spec (.of k)} (hf' : U.ι ≫ f = f') (F : X.Modules)
     (n : ℕ) (h : IsZero (cohomologyOverField k f F n)) :
     IsZero (cohomologyOverField k f' (F.restrict U.ι) n) := by
   subst hf'
-  have hcl : IsClosedImmersion U.ι := IsClosedImmersion.of_isPreimmersion _ (by
-    rw [Scheme.Opens.range_ι, show (U : Set X) = (V : Set X)ᶜ from Set.ext fun x =>
+  have hcl : AlgebraicGeometry.IsClosedImmersion U.ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, show (U : Set X) = (V : Set X)ᶜ from Set.ext fun x =>
       ⟨fun hx hxV => hdisj.le ⟨hx, hxV⟩, fun hx => (hcov.ge trivial).resolve_right hx⟩]
     exact V.isOpen.isClosed_compl)
   refine IsZero.of_iso ?_ (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k U.ι f _ n)
@@ -45,3 +47,4 @@ theorem isZero_cohomologyOverField_restrict_of_isZero {U V : X.Opens} (hdisj : U
     h.eq_of_tgt (cohomologyOverFieldMap k f s n) 0, zero_comp]
 
 end AlgebraicGeometry
+end Stacks

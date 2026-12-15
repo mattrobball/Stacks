@@ -46,13 +46,15 @@ This is the universal property used by the source to write down the maps `Aᵢ �
 * [Stacks Project, Tag 0FU2](https://stacks.math.columbia.edu/tag/0FU2)
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -205,7 +207,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 homogeneous local section `g(x)` of the degree of `x` for every letter `x`, compatible with
 restriction. This is a map of sheaves of graded sets from `⨿ⱼ 𝒮 j` to the homogeneous local
 sections of `B`. -/
-structure LetterMap (B : GradedAlgebra.{t, t} (toRingCat J Osharp)) where
+structure LetterMap (B : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)) where
   /-- The value of the letter map on a letter. -/
   app (U : Cᵒᵖ) (x : Letter 𝒮 U) : (B.piece (letterDeg x)).val.obj U
   /-- The values are compatible with restriction. -/
@@ -214,7 +216,7 @@ structure LetterMap (B : GradedAlgebra.{t, t} (toRingCat J Osharp)) where
 
 /-- A family of morphisms which is multiplicative in the total degree `m + j` is multiplicative
 with any prescribed degree of the product. -/
-private theorem family_mulAt (B : GradedAlgebra.{t, t} (toRingCat J Osharp))
+private theorem family_mulAt (B : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (φ : ∀ n, algPiece (Osharp := Osharp) 𝒮 n ⟶ B.piece n)
     (hφ : ∀ (m j : ℤ) (U : Cᵒᵖ) (x : (algPiece (Osharp := Osharp) 𝒮 m).val.obj U)
       (y : (algPiece (Osharp := Osharp) 𝒮 j).val.obj U),
@@ -229,7 +231,7 @@ private theorem family_mulAt (B : GradedAlgebra.{t, t} (toRingCat J Osharp))
 
 namespace LetterMap
 
-variable {𝒮} {B : GradedAlgebra.{t, t} (toRingCat J Osharp)} (g : LetterMap 𝒮 B)
+variable {𝒮} {B : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : LetterMap 𝒮 B)
 
 /-- **The value of a letter map on a word**: the product of its values on the letters. -/
 noncomputable def wordEval {U : Cᵒᵖ} : (w : Word 𝒮 U) → (B.piece (wordDeg w)).val.obj U
@@ -320,7 +322,7 @@ theorem liftPres_algOf (n : ℤ) (U : Cᵒᵖ) (w : WordIdx 𝒮 n U) (r : secRi
 /-- **The lift of a letter map**, the morphism `O⟨S⟩ⁿ ⟶ Bⁿ` of sheaves of modules which on a
 word is the product of the values of the letter map on its letters. -/
 noncomputable def liftPiece (n : ℤ) : algPiece (Osharp := Osharp) 𝒮 n ⟶ B.piece n :=
-  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (toRingCat J Osharp).obj)
+  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (algPres (Osharp := Osharp) 𝒮 n).presheaf)
       (B.piece n).isSheaf).symm (g.liftPres n)⟩
 
@@ -331,7 +333,7 @@ theorem liftPiece_toSheaf (n : ℤ) (U : Cᵒᵖ) (a : algSections Osharp 𝒮 n
   congrArg (fun φ : (algPres (Osharp := Osharp) 𝒮 n).presheaf ⟶ (B.piece n).val.presheaf =>
       φ.app U a)
     (PresheafOfModules.comp_toPresheaf_map_sheafifyHomEquiv'_symm_hom
-      (𝟙 (toRingCat J Osharp).obj)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J (algPres (Osharp := Osharp) 𝒮 n).presheaf)
       (B.piece n).isSheaf (g.liftPres n))
 
@@ -451,13 +453,13 @@ end LetterMap
 
 section Uniqueness
 
-variable {B : GradedAlgebra.{t, t} (toRingCat J Osharp)}
+variable {B : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [HasWeakSheafify J (Type t)] [HasWeakSheafify J AddCommGrpCat]
   [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- A family of morphisms of sheaves of modules commutes with transport along an equality of
 degrees. -/
-theorem homFamily_castHom {X Y : ℤ → SheafOfModules.{t} (toRingCat J Osharp)}
+theorem homFamily_castHom {X Y : ℤ → SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (φ : ∀ n, X n ⟶ Y n) {k n : ℤ} (h : k = n) (U : Cᵒᵖ) (z : (X k).val.obj U) :
     (φ n).val.app U (castHom X h U z) = castHom Y h U ((φ k).val.app U z) := by
   subst h; rfl
@@ -509,7 +511,7 @@ end Uniqueness
 section Derivation
 
 variable {𝒮} (δ : DerivationDatum (Osharp := Osharp) 𝒮)
-  {B : GradedAlgebra.{t, t} (toRingCat J Osharp)} (dB : ∀ n, B.piece n ⟶ B.piece (n + 1))
+  {B : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)} (dB : ∀ n, B.piece n ⟶ B.piece (n + 1))
   (hleib : ∀ {m j n : ℤ} (h : m + j = n) (h₁ : m + 1 + j = n + 1) (h₂ : m + (j + 1) = n + 1)
     (U : Cᵒᵖ) (a : (B.piece m).val.obj U) (b : (B.piece j).val.obj U),
     (dB n).val.app U (B.mulAt h U a b) =
@@ -525,7 +527,7 @@ omit [HasWeakSheafify J (Type t)] [HasWeakSheafify J AddCommGrpCat]
   [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- A family of morphisms between the pieces of two graded families commutes with transport
 along an equality of degrees. -/
-theorem homFamilySucc_castHom {X : ℤ → SheafOfModules.{t} (toRingCat J Osharp)}
+theorem homFamilySucc_castHom {X : ℤ → SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (d : ∀ n, X n ⟶ X (n + 1)) {k n : ℤ} (h : k = n) (h' : k + 1 = n + 1) (U : Cᵒᵖ)
     (z : (X k).val.obj U) :
     (d n).val.app U (castHom X h U z) = castHom X h' U ((d k).val.app U z) := by
@@ -578,7 +580,7 @@ end Derivation
 section Differential
 
 variable {𝒮} (δ : DerivationDatum (Osharp := Osharp) 𝒮)
-  {B : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp)}
+  {B : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (g : LetterMap 𝒮 B.toGradedAlgebra)
 
 namespace LetterMap
@@ -669,3 +671,4 @@ end Lift
 end SheafOfModules
 
 end
+end Stacks

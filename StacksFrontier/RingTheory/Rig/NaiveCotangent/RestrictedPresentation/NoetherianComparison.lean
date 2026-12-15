@@ -22,10 +22,11 @@ its independence of the ideal of definition. Part of
 `StacksFrontier.RingTheory.Rig.NaiveCotangent.RestrictedPresentation`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe u v
 
@@ -65,7 +66,7 @@ private theorem denseImageIdealClosure_coe
 
 private def restrictedIdealClosure
     {A : Type*} [CommRing A] [TopologicalSpace A] (σ : Type*) (J : Ideal A) :
-    Ideal (RestrictedPowerSeries A σ) := by
+    Ideal (TopologicalRing.RestrictedPowerSeries A σ) := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   exact denseImageIdealClosure (polynomialToRestrictedPowerSeries A σ)
     UniformSpace.Completion.denseRange_coe (J.map MvPolynomial.C)
@@ -73,7 +74,7 @@ private def restrictedIdealClosure
 private theorem restrictedIdealClosure_mem_nhds
     {A : Type*} [CommRing A] [TopologicalSpace A] (σ : Type*) (J : Ideal A)
     (hJ : IsOpen (J : Set A)) :
-    (restrictedIdealClosure σ J : Set (RestrictedPowerSeries A σ)) ∈ nhds 0 := by
+    (restrictedIdealClosure σ J : Set (TopologicalRing.RestrictedPowerSeries A σ)) ∈ nhds 0 := by
   let : TopologicalSpace (MvPolynomial σ A) := restrictedPolynomialTopology A σ
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   exact UniformSpace.Completion.isDenseInducing_coe.closure_image_mem_nhds
@@ -82,9 +83,9 @@ private theorem restrictedIdealClosure_mem_nhds
 
 private theorem restrictedIdealClosure_basis
     {A : Type*} [CommRing A] [TopologicalSpace A] (σ : Type*) :
-    (nhds (0 : RestrictedPowerSeries A σ)).HasBasis
+    (nhds (0 : TopologicalRing.RestrictedPowerSeries A σ)).HasBasis
       (fun J : Ideal A => IsOpen (J : Set A))
-      (fun J => (restrictedIdealClosure σ J : Set (RestrictedPowerSeries A σ))) := by
+      (fun J => (restrictedIdealClosure σ J : Set (TopologicalRing.RestrictedPowerSeries A σ))) := by
   let : TopologicalSpace (MvPolynomial σ A) := restrictedPolynomialTopology A σ
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   refine ⟨fun U => ⟨fun hU => ?_, fun ⟨J, hJ, hJU⟩ =>
@@ -105,7 +106,7 @@ private theorem restrictedIdealClosure_basis
 /-- Two continuous maps from `A{x_σ}` to a Hausdorff space agree if they agree on polynomials. -/
 private theorem funext_of_polynomialToRestrictedPowerSeries
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ : Type*} {X : Type*} [TopologicalSpace X]
-    [T2Space X] {f g : RestrictedPowerSeries A σ → X} (hf : Continuous f) (hg : Continuous g)
+    [T2Space X] {f g : TopologicalRing.RestrictedPowerSeries A σ → X} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ p, f (polynomialToRestrictedPowerSeries A σ p) =
       g (polynomialToRestrictedPowerSeries A σ p)) : f = g := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
@@ -136,7 +137,7 @@ private theorem continuous_restrictedPolynomialTopology_of_monomial
 
 theorem continuous_restrictedPolynomialLinearMap
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (F : MvPolynomial σ A →ₗ[A] RestrictedPowerSeries A τ) :
+    (F : MvPolynomial σ A →ₗ[A] TopologicalRing.RestrictedPowerSeries A τ) :
     @Continuous _ _ (restrictedPolynomialTopology A σ) _ F := by
   refine continuous_restrictedPolynomialTopology_of_monomial (restrictedIdealClosure_basis τ)
     F.toAddMonoidHom fun J hJ => ⟨J, hJ, fun d a ha => ?_⟩
@@ -265,7 +266,7 @@ theorem exists_taylor_remainder_linearMap
 
 end
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 def doubleMap {C : Type*} [Category C] [Preadditive C] [Limits.HasZeroObject C]
     {X₀ X₁ Y₀ Y₁ : C} (d : X₀ ⟶ X₁) (e : Y₀ ⟶ Y₁)
@@ -286,7 +287,7 @@ end Comparison
 
 /-! ### Comparison with the Noetherian construction of Equation 0AJR -/
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 private def cotangentMapOfAlgHom
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -356,15 +357,15 @@ open RestrictedPowerSeriesPresentation
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem restrictedPowerSeries_isLinearTopology (σ : Type*) :
-    @IsLinearTopology (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)
+    @IsLinearTopology (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)
       _ _ Semiring.toModule _ := by
-  let : Module (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ) := Semiring.toModule
+  let : Module (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ) := Semiring.toModule
   exact @IsLinearTopology.mk_of_hasBasis _ _ _ _ Semiring.toModule
     _ _ _ _ _ _ _ _ (restrictedIdealClosure_basis (A := A) σ)
 
 omit [IsNoetherianRing A] in
 private theorem continuous_restrictedCoefficients (σ : Type*) :
-    Continuous (algebraMap A (RestrictedPowerSeries A σ)) := by
+    Continuous (algebraMap A (TopologicalRing.RestrictedPowerSeries A σ)) := by
   apply continuous_of_tendsto_nhds_zero (coeffToRestrictedPowerSeries A σ).toAddMonoidHom
   apply (IsLinearTopology.hasBasis_open_ideal.tendsto_iff
     (restrictedIdealClosure_basis σ)).mpr
@@ -375,11 +376,11 @@ private theorem continuous_restrictedCoefficients (σ : Type*) :
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem restrictedPowerSeries_isComplete (σ : Type*) :
-    TopologicalRing.IsComplete (RestrictedPowerSeries A σ) := by
+    TopologicalRing.IsComplete (TopologicalRing.RestrictedPowerSeries A σ) := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   let : IsUniformAddGroup (MvPolynomial σ A) :=
     (restrictedPolynomialRingFilterBasis A σ).toAddGroupFilterBasis.isUniformAddGroup
-  let : IsUniformAddGroup (RestrictedPowerSeries A σ) :=
+  let : IsUniformAddGroup (TopologicalRing.RestrictedPowerSeries A σ) :=
     inferInstanceAs (IsUniformAddGroup (UniformSpace.Completion (MvPolynomial σ A)))
   refine ⟨inferInstance, ?_⟩
   rw [IsUniformAddGroup.rightUniformSpace_eq]
@@ -387,44 +388,44 @@ private theorem restrictedPowerSeries_isComplete (σ : Type*) :
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem restrictedLimit_t2 (I : Ideal A) (σ : Type*) :
-    T2Space (_root_.RestrictedPowerSeries I σ) := by
+    T2Space (Stacks.RestrictedPowerSeries I σ) := by
   let : ∀ n : ℕ, TopologicalSpace (MvPolynomial σ (A ⧸ I ^ n)) := fun _ => ⊥
   let : ∀ n : ℕ, DiscreteTopology (MvPolynomial σ (A ⧸ I ^ n)) := fun _ => ⟨rfl⟩
-  exact inferInstanceAs (T2Space (↑(_root_.RestrictedPowerSeries.inverseLimitSubring I σ)))
+  exact inferInstanceAs (T2Space (↑(Stacks.RestrictedPowerSeries.inverseLimitSubring I σ)))
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem restrictedLimit_basis (I : Ideal A) (σ : Type*) (hI : I.FG) :
-    (nhds (0 : _root_.RestrictedPowerSeries I σ)).HasBasis (fun _ : ℕ => True)
+    (nhds (0 : Stacks.RestrictedPowerSeries I σ)).HasBasis (fun _ : ℕ => True)
       (fun n => ((I.map (algebraMap A
           (AdicCompletion (I.map (MvPolynomial.C : A →+* MvPolynomial σ A))
             (MvPolynomial σ A))) ^ n).comap
-        (_root_.RestrictedPowerSeries.adicCompletionEquiv I σ).toRingHom : Set _)) := by
+        (Stacks.RestrictedPowerSeries.adicCompletionEquiv I σ).toRingHom : Set _)) := by
   let T := AdicCompletion (I.map (MvPolynomial.C : A →+* MvPolynomial σ A))
     (MvPolynomial σ A)
   let : TopologicalSpace T :=
-    _root_.RestrictedPowerSeries.polynomialCompletionAdicTopology I σ
-  have hf := _root_.RestrictedPowerSeries.isHomeomorph_adicCompletionEquiv I σ hI
+    Stacks.RestrictedPowerSeries.polynomialCompletionAdicTopology I σ
+  have hf := Stacks.RestrictedPowerSeries.isHomeomorph_adicCompletionEquiv I σ hI
   rw [hf.isInducing.nhds_eq_comap, map_zero]
   exact (I.map (algebraMap A T)).hasBasis_nhds_zero_adic.comap _
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem restrictedLimit_isLinearTopology (I : Ideal A) (σ : Type*) (hI : I.FG) :
-    IsLinearTopology (_root_.RestrictedPowerSeries I σ)
-      (_root_.RestrictedPowerSeries I σ) :=
+    IsLinearTopology (Stacks.RestrictedPowerSeries I σ)
+      (Stacks.RestrictedPowerSeries I σ) :=
   IsLinearTopology.mk_of_hasBasis _ (restrictedLimit_basis I σ hI)
 
 omit [IsLinearTopology A A] [IsNoetherianRing A] in
 private theorem continuous_restrictedLimitCoefficients
     {I : Ideal A} (hI : _root_.IsAdic I) (hIFG : I.FG) (σ : Type*) :
-    Continuous (algebraMap A (_root_.RestrictedPowerSeries I σ)) := by
+    Continuous (algebraMap A (Stacks.RestrictedPowerSeries I σ)) := by
   apply continuous_of_tendsto_nhds_zero (algebraMap A
-    (_root_.RestrictedPowerSeries I σ)).toAddMonoidHom
+    (Stacks.RestrictedPowerSeries I σ)).toAddMonoidHom
   apply (hI.hasBasis_nhds_zero.tendsto_iff
     (restrictedLimit_basis I σ hIFG)).mpr
   intro n hn
   refine ⟨n, trivial, ?_⟩
   intro a ha
-  change _root_.RestrictedPowerSeries.adicCompletionAlgEquiv I σ
+  change Stacks.RestrictedPowerSeries.adicCompletionAlgEquiv I σ
     (algebraMap A _ a) ∈ (I.map (algebraMap A
       (AdicCompletion (I.map (MvPolynomial.C : A →+* MvPolynomial σ A))
         (MvPolynomial σ A)))) ^ n
@@ -450,7 +451,7 @@ private theorem exists_continuous_restrictedExtension
     [IsLinearTopology T T] [Algebra A T]
     (hAT : Continuous (algebraMap A T)) (hT : TopologicalRing.IsComplete T)
     {σ : Type*} (f : MvPolynomial σ A →ₐ[A] T) :
-    ∃ F : RestrictedPowerSeries A σ →ₐ[A] T, Continuous F ∧
+    ∃ F : TopologicalRing.RestrictedPowerSeries A σ →ₐ[A] T, Continuous F ∧
       ∀ p, F (polynomialToRestrictedPowerSeries A σ p) = f p := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   let : IsUniformAddGroup (MvPolynomial σ A) :=
@@ -464,40 +465,40 @@ private theorem exists_continuous_restrictedExtension
   have hp (p : MvPolynomial σ A) :
       E (polynomialToRestrictedPowerSeries A σ p) = f p :=
     UniformSpace.Completion.extensionHom_coe f.toRingHom hf p
-  let F : RestrictedPowerSeries A σ →ₐ[A] T :=
+  let F : TopologicalRing.RestrictedPowerSeries A σ →ₐ[A] T :=
     { E with commutes' := fun a => (hp (MvPolynomial.C a)).trans (f.commutes a) }
   exact ⟨F, UniformSpace.Completion.continuous_extension, hp⟩
 
 omit [IsNoetherianRing A] in
 private theorem exists_restrictedLimitAlgEquiv {I : Ideal A}
     (hI : _root_.IsAdic I) (hIFG : I.FG) (σ : Type*) :
-    ∃ e : RestrictedPowerSeries A σ ≃ₐ[A] _root_.RestrictedPowerSeries I σ,
+    ∃ e : TopologicalRing.RestrictedPowerSeries A σ ≃ₐ[A] Stacks.RestrictedPowerSeries I σ,
       Continuous e ∧ Continuous e.symm ∧ ∀ p : MvPolynomial σ A,
         e (polynomialToRestrictedPowerSeries A σ p) =
-          _root_.RestrictedPowerSeries.polynomialAlgHom I σ p := by
+          Stacks.RestrictedPowerSeries.polynomialAlgHom I σ p := by
   -- The module structure of `A{x_σ}` over itself has to be supplied in the shape that
   -- `IsLinearTopology` asks for: the ring structure is transported from a completion by a
   -- tactic proof, so instance synthesis cannot identify the `AddCommMonoid` obtained through
   -- `Semiring` with the one obtained through `AddCommGroup`.
-  let instAcg : AddCommGroup (RestrictedPowerSeries A σ) := inferInstance
-  let instMod : @Module (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)
+  let instAcg : AddCommGroup (TopologicalRing.RestrictedPowerSeries A σ) := inferInstance
+  let instMod : @Module (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)
       inferInstance instAcg.toAddCommMonoid := Semiring.toModule
-  let instLin : @IsLinearTopology (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)
+  let instLin : @IsLinearTopology (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)
       inferInstance instAcg instMod inferInstance :=
     restrictedPowerSeries_isLinearTopology σ
-  let : IsLinearTopology (_root_.RestrictedPowerSeries I σ)
-      (_root_.RestrictedPowerSeries I σ) := restrictedLimit_isLinearTopology I σ hIFG
-  let : T2Space (_root_.RestrictedPowerSeries I σ) := restrictedLimit_t2 I σ
-  let S := RestrictedPowerSeries A σ
-  let T := _root_.RestrictedPowerSeries I σ
+  let : IsLinearTopology (Stacks.RestrictedPowerSeries I σ)
+      (Stacks.RestrictedPowerSeries I σ) := restrictedLimit_isLinearTopology I σ hIFG
+  let : T2Space (Stacks.RestrictedPowerSeries I σ) := restrictedLimit_t2 I σ
+  let S := TopologicalRing.RestrictedPowerSeries A σ
+  let T := Stacks.RestrictedPowerSeries I σ
   have hT : TopologicalRing.IsComplete T := ⟨inferInstance,
-    _root_.RestrictedPowerSeries.limitCompleteSpace I σ⟩
+    Stacks.RestrictedPowerSeries.limitCompleteSpace I σ⟩
   let pS : MvPolynomial σ A →ₐ[A] S :=
     { toRingHom := polynomialToRestrictedPowerSeries A σ, commutes' := fun _ => rfl }
-  let pT := _root_.RestrictedPowerSeries.polynomialAlgHom I σ
+  let pT := Stacks.RestrictedPowerSeries.polynomialAlgHom I σ
   obtain ⟨F, hFc, hFp⟩ := exists_continuous_restrictedExtension
     (continuous_restrictedLimitCoefficients hI hIFG σ) hT pT
-  obtain ⟨G, ⟨hGc, hGp⟩, hGu⟩ := _root_.RestrictedPowerSeries.existsUnique_continuousAlgHom_extends
+  obtain ⟨G, ⟨hGc, hGp⟩, hGu⟩ := Stacks.RestrictedPowerSeries.existsUnique_continuousAlgHom_extends
     (fun n : ℕ => I ^ n) (fun _ _ h => Ideal.pow_le_pow_right h)
     (isAdic_iff.mp hI).1 (isAdic_iff.mp hI).2
     (continuous_restrictedCoefficients σ) (restrictedPowerSeries_isComplete σ) pS
@@ -507,7 +508,7 @@ private theorem exists_restrictedLimitAlgEquiv {I : Ideal A}
     change G (F (polynomialToRestrictedPowerSeries A σ p)) = _
     rw [hFp]
     exact DFunLike.congr_fun hGp p
-  obtain ⟨H, hH, hHu⟩ := _root_.RestrictedPowerSeries.existsUnique_continuousAlgHom_extends
+  obtain ⟨H, hH, hHu⟩ := Stacks.RestrictedPowerSeries.existsUnique_continuousAlgHom_extends
     (fun n : ℕ => I ^ n) (fun _ _ h => Ideal.pow_le_pow_right h)
     (isAdic_iff.mp hI).1 (isAdic_iff.mp hI).2
     (continuous_restrictedLimitCoefficients hI hIFG σ) hT pT
@@ -579,28 +580,28 @@ public theorem exists_noetherianPresentationComparison
   let T := AdicCompletion (I.map (MvPolynomial.C : A →+*
     MvPolynomial (Fin P.variableCount) A)) (MvPolynomial (Fin P.variableCount) A)
   let : TopologicalSpace T :=
-    _root_.RestrictedPowerSeries.polynomialCompletionLimitTopology I
+    Stacks.RestrictedPowerSeries.polynomialCompletionLimitTopology I
       (Fin P.variableCount)
   let K := restrictedNaiveCotangentComplex P
   obtain ⟨e₀, he₀, he₀', he₀p⟩ := exists_restrictedLimitAlgEquiv hIadic
     (IsNoetherian.noetherian I) (Fin P.variableCount)
   let e : P.ring ≃ₐ[A] T := e₀.trans
-    (_root_.RestrictedPowerSeries.adicCompletionAlgEquiv I (Fin P.variableCount))
+    (Stacks.RestrictedPowerSeries.adicCompletionAlgEquiv I (Fin P.variableCount))
   have hec : Continuous e :=
-    (_root_.RestrictedPowerSeries.adicCompletionHomeomorph I
+    (Stacks.RestrictedPowerSeries.adicCompletionHomeomorph I
       (Fin P.variableCount)).continuous.comp he₀
-  let : T2Space (_root_.RestrictedPowerSeries I (Fin P.variableCount)) :=
+  let : T2Space (Stacks.RestrictedPowerSeries I (Fin P.variableCount)) :=
     restrictedLimit_t2 I (Fin P.variableCount)
   let : T2Space T :=
-    (_root_.RestrictedPowerSeries.adicCompletionHomeomorph I
+    (Stacks.RestrictedPowerSeries.adicCompletionHomeomorph I
       (Fin P.variableCount)).t2Space
   have hep (p : MvPolynomial (Fin P.variableCount) A) :
       e (polynomialToRestrictedPowerSeries A (Fin P.variableCount) p) =
         algebraMap (MvPolynomial (Fin P.variableCount) A) T p := by
-    change _root_.RestrictedPowerSeries.adicCompletionAlgEquiv I
+    change Stacks.RestrictedPowerSeries.adicCompletionAlgEquiv I
       (Fin P.variableCount) (e₀ (polynomialToRestrictedPowerSeries A _ p)) = _
     rw [he₀p]
-    exact _root_.RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I _ p
+    exact Stacks.RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I _ p
   let f : T →ₐ[A] C := P.toAlgHom.comp e.symm.toAlgHom
   have hf : Function.Surjective f := P.toAlgHom_surjective.comp e.symm.surjective
   let Q : CompletedPolynomialPresentation I (AdicFiniteTypeAlgebra.of C hc) :=
@@ -701,3 +702,4 @@ end Noetherian
 end Rig
 
 end
+end Stacks

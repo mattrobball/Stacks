@@ -47,29 +47,31 @@ chain computation of
 * [Stacks Project, Tag 0EP1](https://stacks.math.columbia.edu/tag/0EP1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Integral
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Integrality of an algebraic space is invariant under isomorphism.** -/
 theorem isIntegralSpace_of_iso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (h : IsIntegralSpace B S hS F) : IsIntegralSpace B S hS G := by
   have hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso
   have hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso
   obtain ⟨⟨U, a, ha₁, ha₂, hP⟩, hdec, hirr⟩ := h
@@ -314,3 +316,4 @@ theorem rationallyEquivalentOn_topSegreCycle_of_isHyperplaneChain
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

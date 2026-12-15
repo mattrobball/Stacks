@@ -51,6 +51,7 @@ is a discrete valuation ring.
 * [Stacks Project, Tag 0AP2](https://stacks.math.columbia.edu/tag/0AP2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Noetherian local rings -/
@@ -116,8 +117,8 @@ section
 
 section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- For an étale map, the local rings at primes lying over one another have the same dimension. -/
 private lemma ringKrullDim_localization_eq_of_etale
@@ -326,3 +327,4 @@ end
 end
 
 end
+end Stacks

@@ -117,13 +117,13 @@ theorem residueTrdeg_eq_of_familyCoeff_ne_zero (f : X ⟶ S) [LocallyOfFiniteTyp
 theorem familyCoeff_restrictedFiberMap (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶ S)
     (r : ℕ) (α : FamilyOfCycles f r) (t : S') (x : (pullback.snd f g).fiber t) :
     (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) =
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) =
       familyCoeff f r α (pullback.fst f g ((pullback.snd f g).fiberι t x)) := by
   rw [← familyCoeff_fiberι f r α (g t)]
   apply congrArg (familyCoeff f r α)
-  change (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ≫
+  change (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ≫
       f.fiberι (g t)) x = ((pullback.snd f g).fiberι t ≫ pullback.fst f g) x
-  rw [restrictedFiberMap_fiberι]
+  rw [AlgebraicGeometry.restrictedFiberMap_fiberι]
 
 /-- A base-changed family vanishes at a point whose image in `X` carries a vanishing
 coefficient. -/

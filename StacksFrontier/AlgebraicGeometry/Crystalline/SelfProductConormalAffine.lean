@@ -44,10 +44,11 @@ coprojection of the defining section.
 * [Stacks Project, Tag 01ZT](https://stacks.math.columbia.edu/tag/01ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -118,3 +119,4 @@ theorem smallSelfProductOpen_basicOpen (h : IsLimit (BinaryFan.mk pr₀ pr₁))
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

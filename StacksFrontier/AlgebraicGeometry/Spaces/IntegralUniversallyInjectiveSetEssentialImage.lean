@@ -88,17 +88,19 @@ open subspace.
 * [Stacks Project, Tag 0AEH](https://stacks.math.columbia.edu/tag/0AEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- A geometric point of `X` lying on the image of an open immersion comes from a geometric
@@ -116,7 +118,7 @@ theorem exists_geometricPoint_map_eq_of_mem_range_of_isOpenImmersion {U : Algebr
       ((BigFppfOver.toScheme B S hS).map (hr.snd g)) := hj.property_snd g
   have _ : IsAlgClosed x.val.carrier := x.property
   have _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of x.val.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of x.val.carrier)))
   have hsurj : AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map (hr.snd g)) :=
     ⟨fun _ ↦ ⟨hne.some, Subsingleton.elim _ _⟩⟩
@@ -397,3 +399,4 @@ theorem smallEtalePushforward_essImage_iff_of_integral_universallyInjective (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

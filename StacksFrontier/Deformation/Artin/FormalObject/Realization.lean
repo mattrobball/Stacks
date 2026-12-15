@@ -53,16 +53,17 @@ comparisons between them:
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 namespace FormalObject
 
@@ -73,7 +74,7 @@ fibred in groupoids, let `ξ` and `η` be formal objects with arrows `r_n : ξ_n
 `r'_n : η_n ⟶ x` compatible with the transitions, and let `θ_n` be isomorphisms of the objects of
 the site under the levels, compatible with the transitions, with `θ_n ≫ p(r_n) = p(r'_n)`. Then
 the unique lifts of the `θ_n` through the `r_n` form an isomorphism `η ≅ ξ`. -/
-def isoOfCompatibleMaps (hp : p.IsFiberedInGroupoids) {ξ η : FormalObject B S hS p} {x : F}
+def isoOfCompatibleMaps (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {ξ η : FormalObject B S hS p} {x : F}
     (r : ∀ n, ξ.level n ⟶ x) (r' : ∀ n, η.level n ⟶ x)
     (hr : ∀ n, ξ.transition n ≫ r (n + 1) = r n)
     (hr' : ∀ n, η.transition n ≫ r' (n + 1) = r' n)
@@ -126,7 +127,7 @@ def isoOfCompatibleMaps (hp : p.IsFiberedInGroupoids) {ξ η : FormalObject B S 
 
 /-- The components of `Deformation.Artin.FormalObject.isoOfCompatibleMaps` are compatible with
 the given arrows to `x`. -/
-theorem isoOfCompatibleMaps_hom_app_comp (hp : p.IsFiberedInGroupoids)
+theorem isoOfCompatibleMaps_hom_app_comp (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ξ η : FormalObject B S hS p} {x : F}
     (r : ∀ n, ξ.level n ⟶ x) (r' : ∀ n, η.level n ⟶ x)
     (hr : ∀ n, ξ.transition n ≫ r (n + 1) = r n)
@@ -168,8 +169,8 @@ being a closed immersion. -/
 instance mono_restrictionToBase (A : FormalBase S) (hA : B.Contains (Spec (.of A.R)))
     (c : ∀ n, B.Contains (A.truncation n)) (n : ℕ) :
     Mono (restrictionToBase B S hS A hA c n) := by
-  have : Mono (adicThickeningι A.R (maximalIdeal A.R) n) := by
-    have : IsClosedImmersion (adicThickeningι A.R (maximalIdeal A.R) n) :=
+  have : Mono (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n) := by
+    have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n) :=
       IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   refine ⟨fun {Z} g h hgh => ?_⟩
@@ -177,7 +178,7 @@ instance mono_restrictionToBase (A : FormalBase S) (hA : B.Contains (Spec (.of A
   apply B.inclusion.map_injective
   have := congrArg (fun m => B.inclusion.map m.left) hgh
   simp only [Over.comp_left, Functor.map_comp] at this
-  exact (cancel_mono (adicThickeningι A.R (maximalIdeal A.R) n)).mp this
+  exact (cancel_mono (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n)).mp this
 
 /-- **The isomorphisms of thickenings of two complete local bases with the same object of the
 site commute with the inclusions of the thickenings.** -/
@@ -192,8 +193,8 @@ theorem truncationOverIso_hom_restrictionToBase {A A' : FormalBase S}
   rw [Over.comp_left, Over.comp_left, Functor.map_comp, Functor.map_comp, Over.eqToHom_left,
     eqToHom_map]
   change Spec.map (CommRingCat.ofHom (adicTruncationEquiv (baseRingEquiv B S hS h) n).toRingHom) ≫
-      adicThickeningι A'.R (maximalIdeal A'.R) n =
-    adicThickeningι A.R (maximalIdeal A.R) n ≫ _
+      AlgebraicGeometry.adicThickeningι A'.R (maximalIdeal A'.R) n =
+    AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n ≫ _
   rw [specMap_adicTruncationEquiv_comp_ι, specMap_baseRingEquiv]
   rfl
 
@@ -210,14 +211,14 @@ the inclusion of the thickening as soon as its image in the schemes is that incl
 private theorem map_eq_of_toScheme_map_eq (η : FormalObject B S hS p)
     (hA : B.Contains (Spec (.of η.base.R))) {z : F} (hz : p.obj z = baseOver B S hS η.base hA)
     {n : ℕ} (r : η.level n ⟶ z)
-    (h : (BigFppfOver.toScheme B S hS).map (eqToHom (η.level_eq n).symm ≫ p.map r ≫ eqToHom hz) =
-      adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
+    (h : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom (η.level_eq n).symm ≫ p.map r ≫ eqToHom hz) =
+      AlgebraicGeometry.adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (rfl : η.base = η.base))) :
     p.map r = eqToHom (η.level_eq n) ≫
       restrictionToBase B S hS η.base hA η.contains n ≫ eqToHom hz.symm := by
   have hfaith : eqToHom (η.level_eq n).symm ≫ p.map r ≫ eqToHom hz =
       restrictionToBase B S hS η.base hA η.contains n := by
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [h, restrictionToBase_toScheme]
     simp only [eqToHom_refl, Category.comp_id]
     rfl
@@ -227,15 +228,15 @@ private theorem map_eq_of_toScheme_map_eq (η : FormalObject B S hS p)
 /-- The core of `Deformation.Artin.FormalObject.Realization.approximationIso`, with the chosen
 complete local base of the realizing object replaced by an arbitrary one, so that the equation
 identifying it with the base of the approximation can be substituted. -/
-private theorem nonempty_iso_of_realization_aux (hp : p.IsFiberedInGroupoids)
+private theorem nonempty_iso_of_realization_aux (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ξ : FormalObject B S hS p} {hA : B.Contains (Spec (.of ξ.base.R))}
     {x : F} {hx : p.obj x = baseOver B S hS ξ.base hA} (R : Realization ξ hA x hx)
     (η : FormalObject B S hS p) (A' : FormalBase S) (hA' : B.Contains (Spec (.of A'.R)))
     (hxA' : p.obj x = baseOver B S hS A' hA') (hbase : η.base = A')
     (r' : ∀ n, η.level n ⟶ x) (hr' : ∀ n, η.transition n ≫ r' (n + 1) = r' n)
-    (hsch : ∀ n, (BigFppfOver.toScheme B S hS).map
+    (hsch : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (η.level_eq n).symm ≫ p.map (r' n) ≫ eqToHom hxA') =
-      adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
+      AlgebraicGeometry.adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hbase)) :
     ∃ I : η ≅ ξ, ∀ n, I.hom.app n ≫ R.r n = r' n := by
   subst hbase
@@ -264,7 +265,7 @@ private theorem nonempty_iso_of_realization_aux (hp : p.IsFiberedInGroupoids)
 /-- **The approximation of a realizing object is the realized formal object.** If `x` realizes
 `ξ`, then the formal object that the approximation functor of **Stacks 07X6** attaches to `x` is
 isomorphic to `ξ`. -/
-theorem Realization.nonempty_approximationIso (hp : p.IsFiberedInGroupoids) {x : F}
+theorem Realization.nonempty_approximationIso (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : F}
     {hx : p.obj x = baseOver B S hS ξ.base hA} (R : Realization ξ hA x hx) :
     Nonempty ((approximationFunctor B S hS p hp).obj R.completeLocalObject ≅ ξ) := by
   obtain ⟨r', hbase, -, hr', -, hsch⟩ := (approximationFunctorData B S hS p hp).property
@@ -273,7 +274,7 @@ theorem Realization.nonempty_approximationIso (hp : p.IsFiberedInGroupoids) {x :
   exact ⟨I⟩
 
 /-- **A realized formal object is effective** (**Stacks 07X7**). -/
-theorem isEffective_of_realization (hp : p.IsFiberedInGroupoids) {x : F}
+theorem isEffective_of_realization (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : F}
     {hx : p.obj x = baseOver B S hS ξ.base hA} (R : Realization ξ hA x hx) :
     IsEffective B S hS p hp ξ :=
   ⟨R.completeLocalObject, (R.nonempty_approximationIso hp)⟩
@@ -290,7 +291,7 @@ private theorem inv_app_comp_eq {ξ η : FormalObject B S hS p} {x : F} {a : ∀
 realizing objects**, provided the approximation functor is full (the fullness half of
 **Stacks 07X8**). The morphism `m : x ⟶ x'` is compatible with the realizations, and its image in
 the site is the map of complete local bases of the given morphism of formal objects. -/
-theorem Realization.exists_hom (hp : p.IsFiberedInGroupoids)
+theorem Realization.exists_hom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hfull : (approximationFunctor B S hS p hp).Full)
     {ξ' : FormalObject B S hS p} {hA' : B.Contains (Spec (.of ξ'.base.R))}
     {x x' : F} {hx : p.obj x = baseOver B S hS ξ.base hA}
@@ -298,7 +299,7 @@ theorem Realization.exists_hom (hp : p.IsFiberedInGroupoids)
     (R : Realization ξ hA x hx) (R' : Realization ξ' hA' x' hx') (ψ : ξ ⟶ ξ') :
     ∃ m : x ⟶ x', (∀ n, R.r n ≫ m = ψ.app n ≫ R'.r n) ∧
       ∀ a, ψ.IsBaseMap a →
-        (BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ p.map m ≫ eqToHom hx') = a := by
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ p.map m ≫ eqToHom hx') = a := by
   obtain ⟨r', hbase, -, hr', hnat, hsch⟩ := (approximationFunctorData B S hS p hp).property
   obtain ⟨I, hI⟩ := nonempty_iso_of_realization_aux hp R _ _ _
     (chosenBase_eq B S hS p R.completeLocalObject.obj) (hbase _) (r' _) (hr' _) (hsch _)
@@ -342,22 +343,22 @@ theorem Realization.exists_hom (hp : p.IsFiberedInGroupoids)
             eqToHom hx' :=
           congrArg (fun g => eqToHom (ξ.level_eq n).symm ≫ g ≫ eqToHom hx') h
       _ = _ := by simp
-  have hs := ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
-    ((congrArg (BigFppfOver.toScheme B S hS).map key).trans
-      ((BigFppfOver.toScheme B S hS).map_comp _ _))
+  have hs := ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
+    ((congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map key).trans
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _))
   exact hs.trans (ha.2 n)
 
 /-- The core of `Deformation.Artin.FormalObject.exists_realization_of_isEffective`, with the chosen
 complete local base of the effectivity witness replaced by an arbitrary one, so that the equation
 identifying it with the base of the approximation can be substituted. -/
-private theorem exists_realization_aux (hp : p.IsFiberedInGroupoids)
+private theorem exists_realization_aux (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (η : FormalObject B S hS p) (z : F) (A' : FormalBase S)
     (hA' : B.Contains (Spec (.of A'.R))) (hzA' : p.obj z = baseOver B S hS A' hA')
     (hbase : η.base = A')
     (r' : ∀ n, η.level n ⟶ z) (hr' : ∀ n, η.transition n ≫ r' (n + 1) = r' n)
-    (hsch : ∀ n, (BigFppfOver.toScheme B S hS).map
+    (hsch : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (η.level_eq n).symm ≫ p.map (r' n) ≫ eqToHom hzA') =
-      adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
+      AlgebraicGeometry.adicThickeningι η.base.R (maximalIdeal η.base.R) n ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hbase))
     (e : η ≅ ξ) :
     ∃ (x : F) (hx : p.obj x = baseOver B S hS ξ.base hA), Nonempty (Realization ξ hA x hx) := by
@@ -373,7 +374,7 @@ private theorem exists_realization_aux (hp : p.IsFiberedInGroupoids)
       (eqToHom (ξ.level_eq n).symm ≫ p.map (e.inv.app n) ≫ eqToHom (η.level_eq n)) ≫
         restrictionToBase B S hS η.base hA' η.contains n := by
     intro n
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       restrictionToBase_toScheme, restrictionToBase_toScheme]
     exact (hb.2 n).symm
@@ -411,7 +412,7 @@ own base.** The approximation functor of **Stacks 07X6** produces the restrictio
 over the *chosen* complete local base of that object, which is only isomorphic to the base of the
 given formal object; the realizing object is the pullback of the effectivity witness along that
 isomorphism, the map of complete local bases induced by the isomorphism of formal objects. -/
-theorem exists_realization_of_isEffective (hp : p.IsFiberedInGroupoids)
+theorem exists_realization_of_isEffective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (heff : IsEffective B S hS p hp ξ) :
     ∃ (x : F) (hx : p.obj x = baseOver B S hS ξ.base hA), Nonempty (Realization ξ hA x hx) := by
   obtain ⟨z, ⟨e⟩⟩ := heff
@@ -422,14 +423,14 @@ theorem exists_realization_of_isEffective (hp : p.IsFiberedInGroupoids)
 /-! ### Transport along equalities -/
 
 /-- The ring isomorphism between the rings of two equal complete local bases. -/
-def _root_.Deformation.Artin.FormalBase.ringEquivOfEq {A₁ A₂ : FormalBase S} (h : A₁ = A₂) :
+def _root_.Stacks.Deformation.Artin.FormalBase.ringEquivOfEq {A₁ A₂ : FormalBase S} (h : A₁ = A₂) :
     A₁.R ≃+* A₂.R := by
   subst h
   exact RingEquiv.refl _
 
 /-- The spectrum of `Deformation.Artin.FormalBase.ringEquivOfEq` is the identification of the two
 spectra. -/
-theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq {A₁ A₂ : FormalBase S}
+theorem _root_.Stacks.Deformation.Artin.FormalBase.specMap_ringEquivOfEq {A₁ A₂ : FormalBase S}
     (h : A₁ = A₂) :
     Spec.map (CommRingCat.ofHom (FormalBase.ringEquivOfEq h).toRingHom) =
       eqToHom (congrArg (fun A : FormalBase S => Spec (.of A.R)) h).symm := by
@@ -438,7 +439,7 @@ theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq {A₁ A₂ : F
 
 /-- The spectrum of the inverse of `Deformation.Artin.FormalBase.ringEquivOfEq` is the
 identification of the two spectra. -/
-theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_symm {A₁ A₂ : FormalBase S}
+theorem _root_.Stacks.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_symm {A₁ A₂ : FormalBase S}
     (h : A₁ = A₂) :
     Spec.map (CommRingCat.ofHom (FormalBase.ringEquivOfEq h).symm.toRingHom) =
       eqToHom (congrArg (fun A : FormalBase S => Spec (.of A.R)) h) := by
@@ -446,7 +447,7 @@ theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_symm {A₁ A�
   exact Spec.map_id _
 
 /-- `Deformation.Artin.FormalBase.ringEquivOfEq` is compatible with the structure morphisms. -/
-theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_toS {A₁ A₂ : FormalBase S}
+theorem _root_.Stacks.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_toS {A₁ A₂ : FormalBase S}
     (h : A₁ = A₂) :
     Spec.map (CommRingCat.ofHom (FormalBase.ringEquivOfEq h).toRingHom) ≫ A₁.toS = A₂.toS := by
   subst h
@@ -454,7 +455,7 @@ theorem _root_.Deformation.Artin.FormalBase.specMap_ringEquivOfEq_toS {A₁ A₂
 
 /-- The inverse of `Deformation.Artin.FormalBase.ringEquivOfEq` is the one of the reversed
 equality. -/
-theorem _root_.Deformation.Artin.FormalBase.ringEquivOfEq_symm {A₁ A₂ : FormalBase S}
+theorem _root_.Stacks.Deformation.Artin.FormalBase.ringEquivOfEq_symm {A₁ A₂ : FormalBase S}
     (h : A₁ = A₂) : (FormalBase.ringEquivOfEq h).symm = FormalBase.ringEquivOfEq h.symm := by
   subst h
   rfl
@@ -474,3 +475,4 @@ end FormalObject
 end Deformation.Artin
 
 end
+end Stacks

@@ -53,15 +53,17 @@ containment of the range of `AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap f
 * [Stacks Project, Tag 0H27](https://stacks.math.columbia.edu/tag/0H27)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Factoring through a residual gerbe with closed immersion inclusion.** Let `P` cut out a
 residual gerbe of `𝒳` at `x` whose inclusion `𝒵_x ⟶ 𝒳` is a closed immersion, and let
@@ -139,3 +141,4 @@ theorem factorsThroughSubstack_residualGerbe_of_isClosed_singleton
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

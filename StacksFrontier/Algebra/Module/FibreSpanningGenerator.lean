@@ -28,11 +28,13 @@ one-dimensional fibres, `s` is a free generator.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} [CommRing A] {M : Type u} [AddCommGroup M] [Module A M]
 
@@ -208,3 +210,4 @@ theorem tmul_eq_zero_of_ker {K : Type u} [Field K] (φ : A →+* K) (s : M) (p :
   rwa [LinearMap.rTensor_tmul, map_zero, show ψA 1 = 1 from map_one ψ] at h
 
 end Module
+end Stacks

@@ -77,13 +77,15 @@ Phrasing everything at the spelling that the type of a `SemilinearHom` out of or
 * [Stacks Project, Tag 0FR7](https://stacks.math.columbia.edu/tag/0FR7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a w v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   (A : GradedAlgebra.{t, a} R) [∀ (n : ℤ) (U : Cᵒᵖ), Small.{w} ((A.piece n).val.obj U)]
@@ -206,3 +208,4 @@ theorem smallPresentationHom_app_smallPresentationSymmHom_app (n : ℤ) (U : C�
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

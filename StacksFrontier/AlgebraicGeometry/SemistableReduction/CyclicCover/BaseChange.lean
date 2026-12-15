@@ -68,19 +68,19 @@ theorem specMap_algebraMap_baseChange :
 
 /-- **`X ×_{Spec S} Spec S' ≅ X_{S'}`**, the cyclic cover attached to `S'` and `σ(c)`. -/
 def coverBaseChangeIso :
-    pullback (coverSnd f φ S c) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ≅
+    Limits.pullback (coverSnd f φ S c) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ≅
       cover f φ S' (σ c) :=
   pullbackLeftPullbackSndIso _ _ _ ≪≫ pullback.congrHom rfl (pointMap_baseChange c σ)
 
 /-- **`Z_S ×_{Spec S} Spec S' ≅ Z_{S'}`.** -/
 def baseChangeBaseChangeIso :
-    pullback (baseChangeSnd f S) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ≅ baseChange f S' :=
+    Limits.pullback (baseChangeSnd f S) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ≅ baseChange f S' :=
   pullbackLeftPullbackSndIso _ _ _ ≪≫ pullback.congrHom rfl (specMap_algebraMap_baseChange σ)
 
 /-- The base change `X ×_{Spec S} Spec S' ⟶ Z_S ×_{Spec S} Spec S'` of `p`. -/
 def coverMapBaseChange :
-    pullback (coverSnd f φ S c) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ⟶
-      pullback (baseChangeSnd f S) (Spec.map (CommRingCat.ofHom σ.toRingHom)) :=
+    Limits.pullback (coverSnd f φ S c) (Spec.map (CommRingCat.ofHom σ.toRingHom)) ⟶
+      Limits.pullback (baseChangeSnd f S) (Spec.map (CommRingCat.ofHom σ.toRingHom)) :=
   pullback.map _ _ _ _ (coverMap f φ S c) (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- **The base change of `p` is `p` over `S'`.** -/

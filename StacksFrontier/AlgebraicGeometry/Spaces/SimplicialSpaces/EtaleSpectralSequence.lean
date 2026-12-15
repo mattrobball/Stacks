@@ -53,16 +53,18 @@ model of `U_{p, spaces, étale}` that the simplicial site is built from is compa
 * [Stacks Project, Tag 0DHA](https://stacks.math.columbia.edu/tag/0DHA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 /-- **The étale cohomology spectral sequence of an augmented simplicial algebraic space**
@@ -82,7 +84,7 @@ def etaleSpectralSequence_pageOneIso (p q : ℕ) :
     etaleSpectralSequence A ⋙
         CategoryTheory.SpectralSequence.pageFunctor AddCommGrpCat.{u + 1} _ 1 1 le_rfl ⋙
           HomologicalComplex.eval AddCommGrpCat.{u + 1} _ ((p : ℤ), (q : ℤ)) ≅
-      Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌) ⋙
+      CategoryTheory.Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌) ⋙
         Sheaf.functorH.{u + 1, u + 1} (SpacesEtale.topology B S hS (A.left.obj (op ⦋p⦌))) q :=
   CategoryTheory.SimplicialSiteSituation.Augmentation.descentSpectralSequence_pageOneIso
       (etaleSituation A) _ _ (etaleAugmentation A) p q ≪≫
@@ -90,7 +92,7 @@ def etaleSpectralSequence_pageOneIso (p q : ℕ) :
       ((Sheaf.Γ ((etaleSituation A).componentTopology ⦋p⦌)
         AddCommGrpCat.{u + 1}).rightDerived q) ≪≫
     Functor.isoWhiskerLeft
-      (Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌))
+      (CategoryTheory.Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌))
       (EtaleComponent.realizeCohomologyIso (A := A) ⦋p⦌ q)
 
 /-- The first page of the étale cohomology spectral sequence of an augmented simplicial
@@ -136,7 +138,7 @@ theorem etaleSpectralSequence_abutsTo_of_derivedIso
           AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus)
     (F : Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1})
     [IsIso (φ.app ((DerivedCategory.Plus.singleFunctor _ 0).obj F))] :
-    SpectralSequence.AbutsTo ((etaleSpectralSequence A).obj F)
+    CategoryTheory.SpectralSequence.AbutsTo ((etaleSpectralSequence A).obj F)
       (fun n => if 0 ≤ n then Sheaf.functorH.{u + 1, u + 1}
           (SpacesEtale.topology B S hS A.right) n.toNat |>.obj F
         else AddCommGrpCat.of PUnit) := by
@@ -155,3 +157,4 @@ theorem etaleSpectralSequence_abutsTo_of_derivedIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

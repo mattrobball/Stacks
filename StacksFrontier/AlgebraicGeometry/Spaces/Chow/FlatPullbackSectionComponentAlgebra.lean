@@ -44,6 +44,7 @@ which is the ring-theoretic content of the component sum in Stacks 0EQA and Stac
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped nonZeroDivisors
@@ -51,6 +52,7 @@ open scoped nonZeroDivisors
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {O : Type u} [CommRing O]
 
@@ -206,3 +208,4 @@ theorem ordTotalFracInt_map_of_flatHom_toNat {A A' : Type*} [CommRing A] [CommRi
 end Ring
 
 end
+end Stacks

@@ -60,6 +60,7 @@ underlying space of `S`.
 * [Stacks Project, Tag 03PO](https://stacks.math.columbia.edu/tag/03PO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -67,75 +68,77 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The morphism underlying `AlgebraicGeometry.Scheme.algClosedPoint`: the spectrum of an
 algebraic closure of the residue field at `s`, mapped to `S` through `s`. -/
-noncomputable def algClosedPointHom (S : Scheme.{u}) (s : S) :
-    Spec (.of (AlgebraicClosure (S.residueField s))) ⟶ S :=
-  (SpecToEquivOfField (AlgebraicClosure (S.residueField s)) S).symm
+noncomputable def algClosedPointHom (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
+    AlgebraicGeometry.Spec (.of (AlgebraicClosure (S.residueField s))) ⟶ S :=
+  (AlgebraicGeometry.Scheme.SpecToEquivOfField (AlgebraicClosure (S.residueField s)) S).symm
     ⟨s, CommRingCat.ofHom (algebraMap (S.residueField s) _)⟩
 
 /-- The morphism `AlgebraicGeometry.Scheme.algClosedPointHom S s` sends every point of the
 spectrum of the algebraic closure to `s`. -/
 @[simp]
-theorem algClosedPointHom_apply (S : Scheme.{u}) (s : S)
-    (x : (Spec (.of (AlgebraicClosure (S.residueField s))) : Scheme.{u})) :
-    S.algClosedPointHom s x = s := by
-  simp [algClosedPointHom, SpecToEquivOfField]
+theorem algClosedPointHom_apply (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (x : (AlgebraicGeometry.Spec (.of (AlgebraicClosure (S.residueField s))) : AlgebraicGeometry.Scheme.{u})) :
+    (AlgebraicGeometry.Scheme.algClosedPointHom S s x) = s := by
+  simp [algClosedPointHom, AlgebraicGeometry.Scheme.SpecToEquivOfField]
 
 /-- The geometric point of `S` above `s` whose residue field is an algebraic closure of the
 residue field of `S` at `s`. Every point of `S` carries one, so these geometric points are
 jointly surjective. -/
 @[sga "3 XII 1.3", sga "3 XIX 1.4.0"]
-noncomputable def algClosedPoint (S : Scheme.{u}) (s : S) : GeometricPoint S where
+noncomputable def algClosedPoint (S : AlgebraicGeometry.Scheme.{u}) (s : S) : GeometricPoint S where
   residueField := AlgebraicClosure (S.residueField s)
-  hom := S.algClosedPointHom s
+  hom := (AlgebraicGeometry.Scheme.algClosedPointHom S s)
 
 /-- The morphism of the geometric point `AlgebraicGeometry.Scheme.algClosedPoint S s` is
 `AlgebraicGeometry.Scheme.algClosedPointHom S s`. -/
 @[simp]
-theorem algClosedPoint_hom (S : Scheme.{u}) (s : S) :
-    (S.algClosedPoint s).hom = S.algClosedPointHom s :=
+theorem algClosedPoint_hom (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
+    ((AlgebraicGeometry.Scheme.algClosedPoint S s)).hom = (AlgebraicGeometry.Scheme.algClosedPointHom S s) :=
   rfl
 
 end Scheme
 
 namespace GeometricPoint
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A geometric point of a scheme is a point of its small étale site: the residue field of a
 geometric point is algebraically closed, hence separably closed. -/
 noncomputable abbrev toPoint (s : GeometricPoint S) :
-    (Scheme.smallEtaleTopology S).Point.{u} :=
-  Scheme.pointSmallEtale s.hom
+    (AlgebraicGeometry.Scheme.smallEtaleTopology S).Point.{u} :=
+  AlgebraicGeometry.Scheme.pointSmallEtale s.hom
 
 /-- The stalk of a sheaf of sets on the small étale site of `S` at a geometric point of `S`. -/
 noncomputable abbrev stalkFunctor (s : GeometricPoint S) :
-    Sheaf (Scheme.smallEtaleTopology S) (Type u) ⥤ Type u :=
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) (Type u) ⥤ Type u :=
   s.toPoint.sheafFiber
 
 /-- The geometric points of a scheme form a conservative family of points of its small étale
 site: the family indexed by the points of `S`, taking at each the algebraic closure of the
 residue field, is jointly surjective. -/
 @[sga "4 VIII 3.13" "Case E = X"]
-theorem isConservativeFamilyOfPoints (S : Scheme.{u}) :
+theorem isConservativeFamilyOfPoints (S : AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty.IsConservativeFamilyOfPoints
-      (ObjectProperty.ofObj (fun (s : S) ↦ (S.algClosedPoint s).toPoint)) :=
-  Scheme.isConservative_pointSmallEtale _ (by
+      (ObjectProperty.ofObj (fun (s : S) ↦ ((AlgebraicGeometry.Scheme.algClosedPoint S s)).toPoint)) :=
+  AlgebraicGeometry.Scheme.isConservative_pointSmallEtale _ (by
     ext s
     simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
-    exact ⟨s, default, S.algClosedPointHom_apply s _⟩)
+    exact ⟨s, default, (AlgebraicGeometry.Scheme.algClosedPointHom_apply S s _)⟩)
 
-variable {F G : Sheaf (Scheme.smallEtaleTopology S) (Type u)}
+variable {F G : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) (Type u)}
 
 /-- A property of maps of types that holds for the stalk maps at all geometric points holds for the
 stalk maps at all members of the conservative family of geometric points. -/
 private theorem property_stalk_map_of_forall_geometricPoint (P : MorphismProperty (Type u))
     (φ : F ⟶ G) (h : ∀ s : GeometricPoint S, P (s.stalkFunctor.map φ))
-    (Φ : (ObjectProperty.ofObj (fun (s : S) ↦ (S.algClosedPoint s).toPoint)).FullSubcategory) :
+    (Φ : (ObjectProperty.ofObj (fun (s : S) ↦ ((AlgebraicGeometry.Scheme.algClosedPoint S s)).toPoint)).FullSubcategory) :
     P (Φ.obj.sheafFiber.map φ) := by
   obtain ⟨s, hs⟩ := (ObjectProperty.ofObj_iff _ _).1 Φ.property
   rw [← hs]
@@ -183,3 +186,4 @@ end GeometricPoint
 end AlgebraicGeometry
 
 end
+end Stacks

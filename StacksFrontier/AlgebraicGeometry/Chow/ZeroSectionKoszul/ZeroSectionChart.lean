@@ -181,17 +181,17 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 /-- **On `D₊(f)` the canonical section of `𝒪(1)` attached to `b` is `b / f` times the one attached
 to `f`**, for degree-one elements `b` and `f`. -/
 theorem restrict_degreeSection_eq_smul {f : S} (hf : f ∈ 𝒮 1) (b : 𝒮 1) :
-    ((twistingSheafModule 𝒮 ((1 : ℕ) : ℤ)).presheaf.map
-        (homOfLE (le_top : Proj.basicOpen 𝒮 f ≤ ⊤)).op (degreeSection 𝒮 1 b) :
-        Γ(twistingSheafModule 𝒮 ((1 : ℕ) : ℤ), Proj.basicOpen 𝒮 f)) =
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 ((1 : ℕ) : ℤ)).presheaf.map
+        (homOfLE (le_top : Proj.basicOpen 𝒮 f ≤ ⊤)).op (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 b) :
+        Γ(AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 ((1 : ℕ) : ℤ), Proj.basicOpen 𝒮 f)) =
       degreeOneChartFraction 𝒮 hf b.property •
-        ((twistingSheafModule 𝒮 ((1 : ℕ) : ℤ)).presheaf.map
-          (homOfLE (le_top : Proj.basicOpen 𝒮 f ≤ ⊤)).op (degreeSection 𝒮 1 ⟨f, hf⟩) :
-          Γ(twistingSheafModule 𝒮 ((1 : ℕ) : ℤ), Proj.basicOpen 𝒮 f)) := by
-  have key := fun b' : 𝒮 (1 • 1) => twistTrivialization_restrict_degreeSection 𝒮 hf 1 b'
-  refine (twistTrivialization 𝒮 hf 1).injective ?_
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 ((1 : ℕ) : ℤ)).presheaf.map
+          (homOfLE (le_top : Proj.basicOpen 𝒮 f ≤ ⊤)).op (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨f, hf⟩) :
+          Γ(AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 ((1 : ℕ) : ℤ), Proj.basicOpen 𝒮 f)) := by
+  have key := fun b' : 𝒮 (1 • 1) => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTrivialization_restrict_degreeSection 𝒮 hf 1 b'
+  refine (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTrivialization 𝒮 hf 1).injective ?_
   refine (key b).trans ?_
-  refine Eq.trans ?_ (map_smul (twistTrivialization 𝒮 hf 1) (degreeOneChartFraction 𝒮 hf b.property)
+  refine Eq.trans ?_ (map_smul (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTrivialization 𝒮 hf 1) (degreeOneChartFraction 𝒮 hf b.property)
     _).symm
   refine Eq.trans ?_ (congrArg (degreeOneChartFraction 𝒮 hf b.property • ·) (key ⟨f, hf⟩)).symm
   change degreeOneChartFraction 𝒮 hf b.property = degreeOneChartFraction 𝒮 hf b.property *
@@ -215,7 +215,7 @@ variable {X : Scheme.{u}} (E : X.Modules)
 def completionDegreeOne (U : X.Opens) (n : Γ(completionModule E, U)) :
     (completionAlgebra E).sectionRing U :=
   DirectSum.of ((completionAlgebra E).sectionPieces U) 1
-    ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n)
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n)
 
 /-- The element attached to a section of `ℰ ⊕ 𝒪_X` is homogeneous of degree one. -/
 theorem completionDegreeOne_mem (U : X.Opens) (n : Γ(completionModule E, U)) :
@@ -232,7 +232,7 @@ abbrev bundleTautologicalSection (G : X.Modules)
       (relativeProj (schemeSheafGradedAlgebra G (Stacks.Chow.bundlePieces G))).toBase ⁻¹ᵁ U) :=
   (Stacks.ProjectiveBundleSplitting.tautologicalMap G (Stacks.Chow.bundlePieces G)).val.app
     (op ((relativeProj (schemeSheafGradedAlgebra G (Stacks.Chow.bundlePieces G))).toBase ⁻¹ᵁ U))
-    (unitSection (relativeProj (schemeSheafGradedAlgebra G (Stacks.Chow.bundlePieces G))).toBase
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra G (Stacks.Chow.bundlePieces G))).toBase
       G U n)
 
 /-- The section `τ(π^*n)` of `𝒪_P(1)` over `π⁻¹U` attached to a section `n` of `ℰ ⊕ 𝒪_X` over
@@ -253,7 +253,7 @@ attached to `n`. -/
 theorem tautologicalSection_eq (U : X.Opens) (n : Γ(completionModule E, U)) :
     tautologicalSection E U n = ((projectiveBundleTwistData (completionModule E)
       (Stacks.Chow.bundlePieces (completionModule E))).ψ 1).val.app (op U)
-        ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n) :=
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n) :=
   -- The quasi-coherence proof is left to unification, which reads it off the definiens of
   -- `tautologicalSection`.
   Stacks.Chow.GenuineChern.tautologicalMap_unitSection (completionModule E) _ U n
@@ -280,8 +280,8 @@ theorem chartIso_inv_restrict_degreeSection {U : X.Opens} (hU : IsAffineOpen U)
     ((projectiveBundleTwistData (completionModule E)
         (Stacks.Chow.bundlePieces (completionModule E))).chartData.chartIso U hU
         ((1 : ℕ) : ℤ)).inv.val.app (op V)
-      ((twistingSheaf ((completionAlgebra E).grading U) ((1 : ℕ) : ℤ)).val.map
-        (homOfLE le_top).op (degreeSection ((completionAlgebra E).grading U) 1
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((completionAlgebra E).grading U) ((1 : ℕ) : ℤ)).val.map
+        (homOfLE le_top).op (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((completionAlgebra E).grading U) 1
           ⟨completionDegreeOne E U n, completionDegreeOne_mem E U n⟩)) =
       ((projectiveBundleTwistData (completionModule E)
         (Stacks.Chow.bundlePieces (completionModule E))).algebra.piece ((1 : ℕ) : ℤ)).val.map
@@ -295,11 +295,11 @@ theorem chartIso_inv_restrict_degreeSection {U : X.Opens} (hU : IsAffineOpen U)
     ((projectiveBundleTwistData (completionModule E)
         (Stacks.Chow.bundlePieces (completionModule E))).chartData.chartIso U hU
         ((1 : ℕ) : ℤ)).inv.val (homOfLE (le_top : V ≤ ⊤)).op
-    (degreeSection ((completionAlgebra E).grading U) 1
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((completionAlgebra E).grading U) 1
           ⟨completionDegreeOne E U n, completionDegreeOne_mem E U n⟩)
   refine hnat.trans ?_
   have h2 := Stacks.Chow.GenuineChern.chartIso_inv_degreeSection U hU
-    ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n) hle
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n) hle
   refine (congrArg _ h2).trans ?_
   rw [tautologicalSection_eq]
   refine (Stacks.Chow.GenuineChern.restrict_map_apply'
@@ -375,13 +375,13 @@ theorem bijective_smul_restrict_tautologicalSection {U : X.Opens} (hU : IsAffine
   set V := Proj.basicOpen ((completionAlgebra E).grading U) (completionDegreeOne E U s)
   set g := (projectiveBundleTwistData (completionModule E)
     (Stacks.Chow.bundlePieces (completionModule E))).chartData.chartIso U hU ((1 : ℕ) : ℤ)
-  set triv := twistTrivialization ((completionAlgebra E).grading U)
+  set triv := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTrivialization ((completionAlgebra E).grading U)
     (completionDegreeOne_mem E U s) 1
-  set d := (twistingSheafModule ((completionAlgebra E).grading U) ((1 : ℕ) : ℤ)).presheaf.map
-    (homOfLE (le_top : V ≤ ⊤)).op (degreeSection ((completionAlgebra E).grading U) 1
+  set d := (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule ((completionAlgebra E).grading U) ((1 : ℕ) : ℤ)).presheaf.map
+    (homOfLE (le_top : V ≤ ⊤)).op (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((completionAlgebra E).grading U) 1
       ⟨completionDegreeOne E U s, completionDegreeOne_mem E U s⟩)
   have hd : triv d = 1 := by
-    refine (twistTrivialization_restrict_degreeSection _ (completionDegreeOne_mem E U s) 1
+    refine (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTrivialization_restrict_degreeSection _ (completionDegreeOne_mem E U s) 1
       ⟨completionDegreeOne E U s, completionDegreeOne_mem E U s⟩).trans ?_
     exact Stacks.ProjectiveSpace.degreeOneChartFraction_self _ (completionDegreeOne_mem E U s)
   have K1 := chartIso_inv_restrict_degreeSection hU V s

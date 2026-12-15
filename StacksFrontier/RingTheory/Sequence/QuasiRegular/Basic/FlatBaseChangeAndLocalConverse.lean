@@ -67,7 +67,7 @@ applied to the graded pieces `JⁿM/J^{n+1}M`, as `J^{n+1}M = J · JⁿM`.
 
 namespace Stacks.QuasiregularSequence.FlatBaseChange
 
-open RingTheory.Sequence TensorProduct
+open _root_.RingTheory.Sequence TensorProduct
 
 section Reindex
 
@@ -281,9 +281,9 @@ end Comparison
 change of `M`, then the images of `f_1, …, f_r` in `S` form an `N`-quasi-regular sequence. -/
 public theorem solution {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] [Module.Flat R S]
-    {f : M →ₗ[R] N} (hf : IsBaseChange S f) {rs : List R} (reg : IsQuasiRegular M rs) :
-    IsQuasiRegular N (rs.map (algebraMap R S)) :=
-  (isQuasiRegular_map_iff rs S N).2
+    {f : M →ₗ[R] N} (hf : IsBaseChange S f) {rs : List R} (reg : RingTheory.Sequence.IsQuasiRegular M rs) :
+    RingTheory.Sequence.IsQuasiRegular N (rs.map (algebraMap R S)) :=
+  (RingTheory.Sequence.isQuasiRegular_map_iff rs S N).2
     (bijective_of_isBaseChange S (fun i : Fin rs.length => rs[i]) f hf reg)
 
 end Stacks.QuasiregularSequence.FlatBaseChange
@@ -354,10 +354,10 @@ namespace RingTheory.Sequence
 `M ⊗_R S`-quasi-regular sequence, where the base change is taken abstractly: `N` is any
 `S`-module receiving an `R`-linear `f : M →ₗ[R] N` that exhibits it as the base change of `M`. -/
 @[stacks 065L]
-public theorem IsQuasiRegular.of_flat_of_isBaseChange {R S M N : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.RingTheory.Sequence.IsQuasiRegular.of_flat_of_isBaseChange {R S M N : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N]
     [IsScalarTower R S N] [Module.Flat R S] {f : M →ₗ[R] N} (hf : IsBaseChange S f) {rs : List R}
-    (reg : IsQuasiRegular M rs) : IsQuasiRegular N (rs.map (algebraMap R S)) :=
+    (reg : Stacks.RingTheory.Sequence.IsQuasiRegular M rs) : Stacks.RingTheory.Sequence.IsQuasiRegular N (rs.map (algebraMap R S)) :=
   Stacks.QuasiregularSequence.FlatBaseChange.solution (f := f) (M := M) hf reg
 
 end RingTheory.Sequence
@@ -424,7 +424,7 @@ groups a monomial expansion by fibres and cancels `J^n · J = J^{n+1}`.
 
 namespace Stacks.QuasiregularSequence.LocalRegularity
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 section Bridge
 
@@ -573,7 +573,7 @@ previous lemma applies to the image of the sequence, which consists of nonunits 
 private theorem isSMulRegular_quotient_of_isQuasiRegular [IsLocalRing R] [IsNoetherianRing R]
     [Module.Finite R M] (K : Ideal R) (hK : K ≤ IsLocalRing.maximalIdeal R) {l : List R}
     (hl : ∀ r ∈ l, r ∈ IsLocalRing.maximalIdeal R)
-    (reg : IsQuasiRegular (M ⧸ (K • ⊤ : Submodule R M)) (l.map (Ideal.Quotient.mk K))) (i : ℕ)
+    (reg : RingTheory.Sequence.IsQuasiRegular (M ⧸ (K • ⊤ : Submodule R M)) (l.map (Ideal.Quotient.mk K))) (i : ℕ)
     (hi : i < l.length) : IsSMulRegular (M ⧸ (K • ⊤ : Submodule R M)) l[i] := by
   have hKne : K ≠ ⊤ := fun h =>
     (IsLocalRing.maximalIdeal.isMaximal R).ne_top (top_le_iff.mp (h.ge.trans hK))
@@ -608,8 +608,8 @@ sequence. -/
   ega "IV 19.5.1" "special case"]
 public theorem solution {R M : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [AddCommGroup M] [Module R M] [Nontrivial M] [Module.Finite R M] {rs : List R}
-    (mem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) (reg : IsQuasiRegular M rs) :
-    IsRegular M rs := by
+    (mem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) (reg : RingTheory.Sequence.IsQuasiRegular M rs) :
+    RingTheory.Sequence.IsRegular M rs := by
   rw [IsLocalRing.isRegular_iff_isWeaklyRegular_of_subset_maximalIdeal mem,
     RingTheory.Sequence.isWeaklyRegular_iff_fin]
   intro i
@@ -704,10 +704,10 @@ sequence. -/
   ega "0 15.1.3" "partial",
   ega "IV 16.9.12" "parenthetical",
   ega "IV 19.5.1" "special case"]
-public theorem IsRegular.of_isQuasiRegular_of_mem_maximalIdeal {R M : Type*} [CommRing R]
+public theorem _root_.Stacks.RingTheory.Sequence.IsRegular.of_isQuasiRegular_of_mem_maximalIdeal {R M : Type*} [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Nontrivial M]
     [Module.Finite R M] {rs : List R} (mem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R)
-    (reg : IsQuasiRegular M rs) : IsRegular M rs :=
+    (reg : Stacks.RingTheory.Sequence.IsQuasiRegular M rs) : IsRegular M rs :=
   Stacks.QuasiregularSequence.LocalRegularity.solution (R := R) mem reg
 
 end RingTheory.Sequence

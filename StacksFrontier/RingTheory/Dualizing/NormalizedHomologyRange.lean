@@ -22,9 +22,10 @@ complex. Then `H^i(ω_A^•)` can be nonzero only for `-d ≤ i ≤ 0`.
 * [Stacks Project, Tag 0A7U](https://stacks.math.columbia.edu/tag/0A7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -68,3 +69,4 @@ theorem mem_Icc_of_nontrivial_homology (K : DerivedCategory (ModuleCat.{u} A))
 end Dualizing
 
 end
+end Stacks

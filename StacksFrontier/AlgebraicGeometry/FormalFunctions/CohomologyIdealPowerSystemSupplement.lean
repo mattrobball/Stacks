@@ -42,7 +42,7 @@ theorem idealPowerMultipleMap_comp_idealPowerSmul_refl {k m m' : ℕ} (h : m' �
     idealPowerMultipleMap (baseIdealSheaf A I X.hom) F h ≫
         idealPowerSmul I X F (le_refl (k + m')) a ha =
       idealPowerSmul I X F hm a ha := by
-  refine cancel_sheafSubmodule_ι _ _ _ ?_
+  refine AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ ?_
   have s2 : idealPowerMultipleMap (baseIdealSheaf A I X.hom) F h ≫
         (idealPowerSmul I X F (le_refl (k + m')) a ha ≫ (idealPowerSub I X F (k + m')).ι) =
       idealPowerMultipleMap (baseIdealSheaf A I X.hom) F h ≫

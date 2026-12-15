@@ -48,6 +48,7 @@ these values would have `D (x * y) = x • 1 + MulOpposite.op y • 0 = 1` and
 * [Stacks Project, Tag 09CF](https://stacks.math.columbia.edu/tag/09CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -211,3 +212,4 @@ end Erratum
 end Biderivation
 
 end
+end Stacks

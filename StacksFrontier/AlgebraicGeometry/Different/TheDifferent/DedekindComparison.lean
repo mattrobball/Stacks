@@ -58,7 +58,7 @@ ideal.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-  RingedSpaceModuleAdjunction TopologicalSpace
+  _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open scoped AlgebraicGeometry TensorProduct
 
 universe u v
@@ -297,15 +297,15 @@ def specCokernelIso {R : CommRingCat.{u}} {M N : (Spec R).Modules}
 /-- On an affine open the sections of the annihilator sheaf of a coherent module are the
 annihilator of the module of sections. -/
 theorem annihilatorSheaf_obj_eq_annihilator {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (U : X.affineOpens) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.affineOpens) :
     (show Ideal Γ(X, U.val) from
         (Stacks.SheafOfModules.annihilatorSheaf X.toRingedSpace F).toSubmodule.obj (op U.val)) =
       Module.annihilator Γ(X, U.val) Γ(F, U.val) := by
-  obtain ⟨I, -, hI, hU⟩ := exists_isCoherent_submodule_eq_annihilatorIdeal F
+  obtain ⟨I, -, hI, hU⟩ := AlgebraicGeometry.exists_isCoherent_submodule_eq_annihilatorIdeal F
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   rw [← hI]
-  exact (hU U).symm.trans (annihilatorIdeal_ideal F U)
+  exact (hU U).symm.trans (AlgebraicGeometry.annihilatorIdeal_ideal F U)
 
 end Affine
 
@@ -352,14 +352,14 @@ theorem different_obj_affine_eq_dedekindDifferentIdeal (ω : RelativeDualizingMo
         V.property hVU)
   let φ := traceMorphism ω τ
   have hωq : ω.sheaf.IsQuasicoherent := ω.isQuasicoherent
-  have hωc : ω.sheaf.IsCoherent := ω.isCoherent
-  have hunit : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent :=
+  have hωc : (Root.SheafOfModules.IsCoherent ω.sheaf) := ω.isCoherent
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   have hunitq : (SheafOfModules.unit Y.ringCatSheaf).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (SheafOfModules.unit Y.ringCatSheaf)).1
-  have hcok : (cokernel φ).IsCoherent :=
-    @_root_.SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit hωc φ
+  have hcok : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
+    @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hunit hωc φ
   have hD : (show Ideal Γ(Y, V.val) from (different ω τ).toSubmodule.obj (op V.val)) =
       Module.annihilator Γ(Y, V.val) Γ(cokernel φ, V.val) :=
     @annihilatorSheaf_obj_eq_annihilator Y _ (cokernel φ) hcok V

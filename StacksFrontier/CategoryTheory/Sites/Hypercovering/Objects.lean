@@ -124,13 +124,13 @@ variable {A B D H : Type*} [Category A] [Category B] [Category D] [Category H]
 
 /-- If `L₂` is fully faithful and `Z` is a right Kan extension of `F` along `L₁ ⋙ L₂`, then
 `L₂ ⋙ Z` is a right Kan extension of `F` along `L₁`, with the same structure map. -/
-theorem isRightKanExtension_restrict_comp (L₁ : A ⥤ B) (L₂ : B ⥤ D) [L₂.Full] [L₂.Faithful]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_restrict_comp (L₁ : A ⥤ B) (L₂ : B ⥤ D) [L₂.Full] [L₂.Faithful]
     {F : A ⥤ H} (Z : D ⥤ H) (α : (L₁ ⋙ L₂) ⋙ Z ⟶ F)
     [(L₁ ⋙ L₂).HasPointwiseRightKanExtension F] [Z.IsRightKanExtension α] :
     (L₂ ⋙ Z).IsRightKanExtension (L := L₁) α :=
   Functor.RightExtension.IsPointwiseRightKanExtension.isRightKanExtension
     (E := Functor.RightExtension.mk (L := L₁) (L₂ ⋙ Z) α) fun Y ↦
-      restrictIsPointwiseRightKanExtensionAt (Functor.RightExtension.mk Z α) Y
+      Stacks.CategoryTheory.SimplicialObject.Truncated.restrictIsPointwiseRightKanExtensionAt (Functor.RightExtension.mk Z α) Y
         (Functor.isPointwiseRightKanExtensionOfIsRightKanExtension Z α _)
 
 end Restrict
@@ -142,7 +142,7 @@ variable {C : Type u} [Category.{v} C]
 /-- The inclusion `(Δ_{≤n} ⊆ Δ)ᵒᵖ` is the composite of `(Δ_{≤n} ⊆ Δ_{≤M})ᵒᵖ` and
 `(Δ_{≤M} ⊆ Δ)ᵒᵖ`, so the coskeleton hypothesis at level `n` provides pointwise right Kan
 extensions along that composite. -/
-theorem hasPointwiseRightKanExtension_incl_comp {n M : ℕ} (h : n ≤ M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_incl_comp {n M : ℕ} (h : n ≤ M)
     (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C) :
     ((SimplexCategory.Truncated.incl n M h).op ⋙
       (SimplexCategory.Truncated.inclusion M).op).HasPointwiseRightKanExtension F :=
@@ -151,27 +151,27 @@ theorem hasPointwiseRightKanExtension_incl_comp {n M : ℕ} (h : n ≤ M)
 /-- For `n ≤ M`, the `M`-truncation `sk_M cosk_n U` of the `n`-th coskeleton of an `n`-truncated
 simplicial object `U` is a right Kan extension of `U` along the inclusion of truncated simplex
 categories, with structure map the counit of `cosk_n`. -/
-theorem isRightKanExtension_truncation_cosk {n M : ℕ} (h : n ≤ M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_truncation_cosk {n M : ℕ} (h : n ≤ M)
     (U : SimplicialObject.Truncated C n) :
     ((Truncated.cosk n ⋙ truncation M).obj U).IsRightKanExtension
       (L := (SimplexCategory.Truncated.incl n M h).op) (F := U)
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U) :=
-  have := hasPointwiseRightKanExtension_incl_comp (C := C) h U
+  have := Stacks.CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_incl_comp (C := C) h U
   have : ((Truncated.cosk n).obj U).IsRightKanExtension
       (L := (SimplexCategory.Truncated.incl n M h).op ⋙
         (SimplexCategory.Truncated.inclusion M).op)
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U) :=
     inferInstanceAs ((((SimplexCategory.Truncated.inclusion n).op.ran).obj U).IsRightKanExtension
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U))
-  isRightKanExtension_restrict_comp _ _ ((Truncated.cosk n).obj U) _
+  Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_restrict_comp _ _ ((Truncated.cosk n).obj U) _
 
 /-- For `n ≤ M`, the canonical morphism from an `M`-truncated simplicial object `Y` to the
 `M`-truncation of the `n`-th coskeleton of the `n`-truncation of `Y`: the unique morphism whose
 restriction to the `n`-truncated simplex category is the identity, read through the universal
 property of `sk_M cosk_n` as a right Kan extension. -/
-noncomputable def truncCoskUnit {n M : ℕ} (h : n ≤ M) (Y : SimplicialObject.Truncated C M) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit {n M : ℕ} (h : n ≤ M) (Y : SimplicialObject.Truncated C M) :
     Y ⟶ (Truncated.cosk n ⋙ truncation M).obj ((Truncated.trunc C M n h).obj Y) :=
-  have := isRightKanExtension_truncation_cosk h ((Truncated.trunc C M n h).obj Y)
+  have := Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_truncation_cosk h ((Truncated.trunc C M n h).obj Y)
   Functor.liftOfIsRightKanExtension
     (L := (SimplexCategory.Truncated.incl n M h).op)
     (F := (Truncated.trunc C M n h).obj Y)
@@ -180,9 +180,9 @@ noncomputable def truncCoskUnit {n M : ℕ} (h : n ≤ M) (Y : SimplicialObject.
 
 /-- On the `M`-truncation of a simplicial object `K`, the canonical morphism `truncCoskUnit` is
 the `M`-truncation of the unit `K ⟶ cosk_n sk_n K` of the truncation–coskeleton adjunction. -/
-theorem truncCoskUnit_eq {n M : ℕ} (h : n ≤ M) (K : SimplicialObject C) :
-    truncCoskUnit h ((truncation M).obj K) = (truncation M).map ((coskAdj n).unit.app K) := by
-  have hR := isRightKanExtension_truncation_cosk h
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_eq {n M : ℕ} (h : n ≤ M) (K : SimplicialObject C) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit h ((truncation M).obj K) = (truncation M).map ((coskAdj n).unit.app K) := by
+  have hR := Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_truncation_cosk h
     ((Truncated.trunc C M n h).obj ((truncation M).obj K))
   have h₂ : Functor.whiskerLeft (SimplexCategory.Truncated.incl n M h).op
         ((truncation M).map ((coskAdj n).unit.app K)) ≫
@@ -196,11 +196,11 @@ theorem truncCoskUnit_eq {n M : ℕ} (h : n ≤ M) (K : SimplicialObject C) :
 
 /-- In degree `n + 1`, the canonical morphism `truncCoskUnit` of the `M`-truncation of a
 simplicial object `K` is the degree-`n + 1` component of the unit `K ⟶ cosk_n sk_n K`. -/
-theorem truncCoskUnit_app_eq_coskAdj_unit_app {n M : ℕ} (h : n ≤ M) (hn : n + 1 ≤ M)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_app_eq_coskAdj_unit_app {n M : ℕ} (h : n ≤ M) (hn : n + 1 ≤ M)
     (K : SimplicialObject C) :
-    (truncCoskUnit h ((truncation M).obj K)).app (op ⟨⦋n + 1⦌, hn⟩) =
+    (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit h ((truncation M).obj K)).app (op ⟨⦋n + 1⦌, hn⟩) =
       ((coskAdj n).unit.app K).app (op ⦋n + 1⦌) :=
-  congrArg (fun t ↦ NatTrans.app t (op ⟨⦋n + 1⦌, hn⟩)) (truncCoskUnit_eq h K)
+  congrArg (fun t ↦ NatTrans.app t (op ⟨⦋n + 1⦌, hn⟩)) (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_eq h K)
 
 end CategoryTheory.SimplicialObject.Truncated
 
@@ -331,7 +331,7 @@ def IsTruncatedHypercoveringOver {X : C} (M : ℕ)
     IsCoveringOver J (terminal.from (Y.obj (op ⟨⦋0⦌, Nat.zero_le M⟩))) ∧
       ∀ (n : ℕ) (hn : n + 1 ≤ M),
         IsCoveringOver J
-          ((Truncated.truncCoskUnit (Nat.le_of_succ_le hn) Y).app (op ⟨⦋n + 1⦌, hn⟩))
+          ((CategoryTheory.SimplicialObject.Truncated.truncCoskUnit (Nat.le_of_succ_le hn) Y).app (op ⟨⦋n + 1⦌, hn⟩))
 
 /-- A covering of `X` by objects of `B` is a `0`-truncated hypercovering of `X` by objects of
 `B`: take the constant `0`-truncated simplicial object on the corresponding semi-representable
@@ -366,7 +366,7 @@ theorem exists_hypercovering_of_objects_in_of_step
     (P := IsTruncatedHypercoveringOver.{w} J B) Y₀ hY₀ step
   refine ⟨K, ⟨(hK 0).2.1, fun n ↦ ?_⟩, fun n i ↦ (hK n).1 (op ⟨⦋n⦌, le_rfl⟩) i⟩
   have h := (hK (n + 1)).2.2 n le_rfl
-  rwa [Truncated.truncCoskUnit_app_eq_coskAdj_unit_app] at h
+  rwa [CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_app_eq_coskAdj_unit_app] at h
 
 end Stacks.CategoryTheory.Hypercovering
 

@@ -18,13 +18,15 @@ Frobenius). The relation `F x F⁻¹ = q⁻¹ x` holds because `Frob⁻¹(ζ) = 
 * `AlgebraicGeometry.TameMultiplicativeGroup.deck k m : Γ →* RingAut 𝔽_{m!}[X]_X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial Stacks.TraceFormula
+open _root_.CategoryTheory _root_.Polynomial Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] [Fintype k]
 
@@ -237,3 +239,4 @@ theorem deck_apply (m : ℕ) (γ : Gamma (inverseCharacter (Fintype.card k)))
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

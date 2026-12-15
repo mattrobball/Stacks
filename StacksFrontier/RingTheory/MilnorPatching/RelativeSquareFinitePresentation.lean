@@ -18,9 +18,10 @@ with the rings given up to isomorphism), a `D'`-module `L` flat over `B'` whose 
 * [Stacks Project, Tag 08KR](https://stacks.math.columbia.edu/tag/08KR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 universe u
@@ -158,3 +159,4 @@ theorem IsRelativeSquare.finitePresentation_of_flat
 end MilnorPatching
 
 end
+end Stacks

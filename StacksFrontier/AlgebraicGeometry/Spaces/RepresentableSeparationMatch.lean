@@ -34,15 +34,17 @@ the form the source's sentence has.
 * [Stacks Project, Tag 03KY](https://stacks.math.columbia.edu/tag/03KY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03KY.** Let `S` be a scheme and let `f : X ⟶ Y` be a representable morphism of
 algebraic spaces over `S`.  Then:
@@ -71,11 +73,11 @@ theorem separationProperties_of_relativelyRepresentable
     IsLocallySeparated B S hS f ∧
       (IsSeparated B S hS f ↔
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) f) ∧
       (IsQuasiSeparated B S hS f ↔
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) f) ∧
       ∀ (a b : BigFppfOver B S hS) (m : a ⟶ b),
         (IsSeparated B S hS (yoneda.map m) ↔
@@ -90,3 +92,4 @@ theorem separationProperties_of_relativelyRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

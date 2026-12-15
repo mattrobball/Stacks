@@ -220,7 +220,7 @@ section ModuleHom
 
 universe t w v u
 
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -230,108 +230,108 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- A morphism of sheaves of modules is determined by the induced morphism of the underlying
 sheaves of sets. -/
 lemma hom_ext_moduleSheafFunctor {α β : M ⟶ N}
-    (h : (Sheaf.moduleSheafFunctor R).map α = (Sheaf.moduleSheafFunctor R).map β) : α = β := by
+    (h : (CategoryTheory.Sheaf.moduleSheafFunctor R).map α = (CategoryTheory.Sheaf.moduleSheafFunctor R).map β) : α = β := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun X ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
   exact congrArg
-    (fun m : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N ↦ m.hom.app X x) h
+    (fun m : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N ↦ m.hom.app X x) h
 
 /-- A morphism of the underlying sheaves of sets which is additive and compatible with scalar
 multiplication on sections over every object of the site is a morphism of sheaves of
 modules. -/
-noncomputable def ofSheafHom (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N)
-    (hadd : ∀ (X : Cᵒᵖ) (x y : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)),
-      (Sheaf.sectionsFunctor J X).map s (x + y) =
-        (Sheaf.sectionsFunctor J X).map s x + (Sheaf.sectionsFunctor J X).map s y)
-    (hsmul : ∀ (X : Cᵒᵖ) (r : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf R))
-      (x : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)),
-      (Sheaf.sectionsFunctor J X).map s (r • x) = r • (Sheaf.sectionsFunctor J X).map s x) :
+noncomputable def ofSheafHom (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (hadd : ∀ (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)),
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map s (x + y) =
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map s x + (CategoryTheory.Sheaf.sectionsFunctor J X).map s y)
+    (hsmul : ∀ (X : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+      (x : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)),
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map s (r • x) = r • (CategoryTheory.Sheaf.sectionsFunctor J X).map s x) :
     M ⟶ N where
   val := PresheafOfModules.homMk
     { app := fun X ↦ AddCommGrpCat.ofHom
-        (AddMonoidHom.mk' ((Sheaf.sectionsFunctor J X).map s) (hadd X))
+        (AddMonoidHom.mk' ((CategoryTheory.Sheaf.sectionsFunctor J X).map s) (hadd X))
       naturality := fun {X Y} g ↦ by
         refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x ↦ ?_)
-        exact (natTrans_app_map_apply (Sheaf.sectionsRestrict g) s x).symm } hsmul
+        exact (CategoryTheory.Functor.natTrans_app_map_apply (CategoryTheory.Sheaf.sectionsRestrict g) s x).symm } hsmul
 
 @[simp]
 lemma moduleSheafFunctor_map_ofSheafHom
-    (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N) (hadd) (hsmul) :
-    (Sheaf.moduleSheafFunctor R).map (ofSheafHom s hadd hsmul) = s := rfl
+    (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N) (hadd) (hsmul) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (ofSheafHom s hadd hsmul) = s := rfl
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The left-hand side of the additivity equation, read on a pair of sections. -/
-lemma sectionsFunctor_map_moduleAddHom_comp (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N)
-    (X : Cᵒᵖ) (x y : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)) :
-    (Sheaf.sectionsFunctor J X).map (Sheaf.moduleAddHom R M ≫ s) (prodObjMk x y) =
-      (Sheaf.sectionsFunctor J X).map s (x + y) := by
-  rw [(Sheaf.sectionsFunctor J X).map_comp_apply, Sheaf.sectionsFunctor_map_moduleAddHom]
+lemma sectionsFunctor_map_moduleAddHom_comp (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (CategoryTheory.Sheaf.moduleAddHom R M ≫ s) (CategoryTheory.Functor.prodObjMk x y) =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map s (x + y) := by
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The right-hand side of the additivity equation, read on a pair of sections. -/
 lemma sectionsFunctor_map_prodMap_moduleAddHom
-    (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N)
-    (X : Cᵒᵖ) (x y : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)) :
-    (Sheaf.sectionsFunctor J X).map (prod.map s s ≫ Sheaf.moduleAddHom R N)
-        (prodObjMk x y) =
-      (Sheaf.sectionsFunctor J X).map s x + (Sheaf.sectionsFunctor J X).map s y := by
-  rw [(Sheaf.sectionsFunctor J X).map_comp_apply, map_prodMap_apply, map_fst_prodObjMk,
-    map_snd_prodObjMk, Sheaf.sectionsFunctor_map_moduleAddHom]
+    (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (prod.map s s ≫ CategoryTheory.Sheaf.moduleAddHom R N)
+        (CategoryTheory.Functor.prodObjMk x y) =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map s x + (CategoryTheory.Sheaf.sectionsFunctor J X).map s y := by
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply, CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- A morphism of the underlying sheaves of sets is additive on sections exactly when it
 commutes with the addition maps of the two sheaves of modules. -/
-lemma moduleAddHom_comp_iff (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N) :
-    Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ Sheaf.moduleAddHom R N ↔
-      ∀ (X : Cᵒᵖ) (x y : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)),
-        (Sheaf.sectionsFunctor J X).map s (x + y) =
-          (Sheaf.sectionsFunctor J X).map s x + (Sheaf.sectionsFunctor J X).map s y := by
+lemma moduleAddHom_comp_iff (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N) :
+    CategoryTheory.Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ CategoryTheory.Sheaf.moduleAddHom R N ↔
+      ∀ (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)),
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map s (x + y) =
+          (CategoryTheory.Sheaf.sectionsFunctor J X).map s x + (CategoryTheory.Sheaf.sectionsFunctor J X).map s y := by
   constructor
   · intro h X x y
     rw [← sectionsFunctor_map_moduleAddHom_comp s X x y, h,
       sectionsFunctor_map_prodMap_moduleAddHom]
   · intro h
-    refine Sheaf.hom_ext_sections fun X p ↦ ?_
-    rw [← prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor J X) p,
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X p ↦ ?_
+    rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J X) p,
       sectionsFunctor_map_moduleAddHom_comp, sectionsFunctor_map_prodMap_moduleAddHom]
     exact h X _ _
 
 /-- The left-hand side of the scalar-multiplication equation, read on sections. -/
-lemma sectionsFunctor_map_moduleSMulHom_comp (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N)
-    (X : Cᵒᵖ) (r : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf R))
-    (x : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)) :
-    (Sheaf.sectionsFunctor J X).map (Sheaf.moduleSMulHom R M ≫ s) (prodObjMk r x) =
-      (Sheaf.sectionsFunctor J X).map s (r • x) := by
-  rw [(Sheaf.sectionsFunctor J X).map_comp_apply, Sheaf.sectionsFunctor_map_moduleSMulHom]
+lemma sectionsFunctor_map_moduleSMulHom_comp (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (X : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (CategoryTheory.Sheaf.moduleSMulHom R M ≫ s) (CategoryTheory.Functor.prodObjMk r x) =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map s (r • x) := by
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
 
 /-- The right-hand side of the scalar-multiplication equation, read on sections. -/
 lemma sectionsFunctor_map_prodMap_moduleSMulHom
-    (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N)
-    (X : Cᵒᵖ) (r : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf R))
-    (x : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)) :
-    (Sheaf.sectionsFunctor J X).map
-        (prod.map (𝟙 (Sheaf.ringSheaf R)) s ≫ Sheaf.moduleSMulHom R N) (prodObjMk r x) =
-      r • (Sheaf.sectionsFunctor J X).map s x := by
-  rw [(Sheaf.sectionsFunctor J X).map_comp_apply, map_prodMap_apply, map_fst_prodObjMk,
-    map_snd_prodObjMk, (Sheaf.sectionsFunctor J X).map_id_apply,
-    Sheaf.sectionsFunctor_map_moduleSMulHom]
+    (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (X : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s ≫ CategoryTheory.Sheaf.moduleSMulHom R N) (CategoryTheory.Functor.prodObjMk r x) =
+      r • (CategoryTheory.Sheaf.sectionsFunctor J X).map s x := by
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply, CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, (CategoryTheory.Sheaf.sectionsFunctor J X).map_id_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
 
 /-- A morphism of the underlying sheaves of sets is compatible with scalar multiplication on
 sections exactly when it commutes with the scalar-multiplication maps. -/
-lemma moduleSMulHom_comp_iff (s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N) :
-    Sheaf.moduleSMulHom R M ≫ s =
-        prod.map (𝟙 (Sheaf.ringSheaf R)) s ≫ Sheaf.moduleSMulHom R N ↔
-      ∀ (X : Cᵒᵖ) (r : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf R))
-        (x : (Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf R M)),
-        (Sheaf.sectionsFunctor J X).map s (r • x) =
-          r • (Sheaf.sectionsFunctor J X).map s x := by
+lemma moduleSMulHom_comp_iff (s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N) :
+    CategoryTheory.Sheaf.moduleSMulHom R M ≫ s =
+        prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s ≫ CategoryTheory.Sheaf.moduleSMulHom R N ↔
+      ∀ (X : Cᵒᵖ) (r : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+        (x : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M)),
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map s (r • x) =
+          r • (CategoryTheory.Sheaf.sectionsFunctor J X).map s x := by
   constructor
   · intro h X r x
     rw [← sectionsFunctor_map_moduleSMulHom_comp s X r x, h,
       sectionsFunctor_map_prodMap_moduleSMulHom]
   · intro h
-    refine Sheaf.hom_ext_sections fun X p ↦ ?_
-    rw [← prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor J X) p,
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X p ↦ ?_
+    rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J X) p,
       sectionsFunctor_map_moduleSMulHom_comp, sectionsFunctor_map_prodMap_moduleSMulHom]
     exact h X _ _
 
@@ -339,84 +339,84 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- Restriction of scalars does not change the addition map of the underlying sheaf of sets. -/
 lemma moduleAddHom_restrictScalars {R' : Sheaf J RingCat.{w}} (α : R ⟶ R')
     (N' : SheafOfModules.{w} R') :
-    Sheaf.moduleAddHom R ((SheafOfModules.restrictScalars α).obj N') =
-      Sheaf.moduleAddHom R' N' := rfl
+    CategoryTheory.Sheaf.moduleAddHom R ((SheafOfModules.restrictScalars α).obj N') =
+      CategoryTheory.Sheaf.moduleAddHom R' N' := rfl
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The additivity square for the underlying morphism of sheaves of sets of a morphism of
 sheaves of modules. -/
 lemma moduleAddHom_comp_moduleSheafFunctor_map (α : M ⟶ N) :
-    Sheaf.moduleAddHom R M ≫ (Sheaf.moduleSheafFunctor R).map α =
-      prod.map ((Sheaf.moduleSheafFunctor R).map α) ((Sheaf.moduleSheafFunctor R).map α) ≫
-        Sheaf.moduleAddHom R N :=
+    CategoryTheory.Sheaf.moduleAddHom R M ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map α =
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map α) ((CategoryTheory.Sheaf.moduleSheafFunctor R).map α) ≫
+        CategoryTheory.Sheaf.moduleAddHom R N :=
   (moduleAddHom_comp_iff _).mpr fun X x y ↦
-    Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add R α X x y
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add R α X x y
 
 /-- The scalar-multiplication square for the underlying morphism of sheaves of sets of a
 morphism of sheaves of modules. -/
 lemma moduleSMulHom_comp_moduleSheafFunctor_map (α : M ⟶ N) :
-    Sheaf.moduleSMulHom R M ≫ (Sheaf.moduleSheafFunctor R).map α =
-      prod.map (𝟙 (Sheaf.ringSheaf R)) ((Sheaf.moduleSheafFunctor R).map α) ≫
-        Sheaf.moduleSMulHom R N :=
+    CategoryTheory.Sheaf.moduleSMulHom R M ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map α =
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) ((CategoryTheory.Sheaf.moduleSheafFunctor R).map α) ≫
+        CategoryTheory.Sheaf.moduleSMulHom R N :=
   (moduleSMulHom_comp_iff _).mpr fun X r x ↦
-    Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul R α X r x
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul R α X r x
 
 /-- Scalar multiplication on a sheaf of modules obtained by restriction of scalars is the
 original scalar multiplication, with the scalars carried along the morphism of sheaves of
 rings. This is the form in which the restriction appears in a square for a morphism of
 sheaves of modules. -/
 lemma prodMap_moduleSMulHom_restrictScalars {R' : Sheaf J RingCat.{w}} (α : R ⟶ R')
-    {N' : SheafOfModules.{w} R'} (b : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R' N') :
-    prod.map (𝟙 (Sheaf.ringSheaf R)) b ≫
-        Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N') =
+    {N' : SheafOfModules.{w} R'} (b : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R' N') :
+    prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) b ≫
+        CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N') =
       prod.map ((sheafCompose J (forget RingCat.{w})).map α) b ≫
-        Sheaf.moduleSMulHom R' N' := by
-  refine Sheaf.hom_ext_sections fun X p ↦ ?_
-  change (Sheaf.sectionsFunctor J X).map
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N'))
-      ((Sheaf.sectionsFunctor J X).map (prod.map (𝟙 (Sheaf.ringSheaf R)) b) p) =
-    (Sheaf.sectionsFunctor J X).map (Sheaf.moduleSMulHom R' N')
-      ((Sheaf.sectionsFunctor J X).map
+        CategoryTheory.Sheaf.moduleSMulHom R' N' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X p ↦ ?_
+  change (CategoryTheory.Sheaf.sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N'))
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map (prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) b) p) =
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (CategoryTheory.Sheaf.moduleSMulHom R' N')
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map
         (prod.map ((sheafCompose J (forget RingCat.{w})).map α) b) p)
-  rw [map_prodMap_apply, map_prodMap_apply, (Sheaf.sectionsFunctor J X).map_id_apply,
-    Sheaf.sectionsFunctor_map_moduleSMulHom]
-  exact Sheaf.sectionsFunctor_map_moduleSMulHom R
+  rw [CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_prodMap_apply, (CategoryTheory.Sheaf.sectionsFunctor J X).map_id_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom R
     ((SheafOfModules.restrictScalars α).obj N') X _ _
 
 /-- Scalar multiplication on a sheaf of modules obtained by restriction of scalars is the
 original one, with the scalars carried along the morphism of sheaves of rings. -/
 lemma moduleSMulHom_restrictScalars {R' : Sheaf J RingCat.{w}} (α : R ⟶ R')
     (N' : SheafOfModules.{w} R') :
-    Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N') =
+    CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N') =
       prod.map ((sheafCompose J (forget RingCat.{w})).map α)
-          (𝟙 (Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N'))) ≫
-        Sheaf.moduleSMulHom R' N' := by
-  refine Sheaf.hom_ext_sections fun X p ↦ ?_
-  change (Sheaf.sectionsFunctor J X).map
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N')) p =
-    (Sheaf.sectionsFunctor J X).map (Sheaf.moduleSMulHom R' N')
-      ((Sheaf.sectionsFunctor J X).map
+          (𝟙 (CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N'))) ≫
+        CategoryTheory.Sheaf.moduleSMulHom R' N' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X p ↦ ?_
+  change (CategoryTheory.Sheaf.sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars α).obj N')) p =
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (CategoryTheory.Sheaf.moduleSMulHom R' N')
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map
         (prod.map ((sheafCompose J (forget RingCat.{w})).map α)
-          (𝟙 (Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N')))) p)
-  rw [← prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor J X) p, map_prodMap_apply,
-    map_fst_prodObjMk, map_snd_prodObjMk, (Sheaf.sectionsFunctor J X).map_id_apply,
-    Sheaf.sectionsFunctor_map_moduleSMulHom]
-  exact (Sheaf.sectionsFunctor_map_moduleSMulHom R' N' X _ _).symm
+          (𝟙 (CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N')))) p)
+  rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J X) p, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk, (CategoryTheory.Sheaf.sectionsFunctor J X).map_id_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom R' N' X _ _).symm
 
 /-- Scalar multiplication transported along a finite-product-preserving functor to types,
 for a sheaf of modules obtained by restriction of scalars. -/
 lemma moduleSMulObj_restrictScalars {R' : Sheaf J RingCat.{w}} (α : R ⟶ R')
     (N' : SheafOfModules.{w} R') (P : Sheaf J (Type w) ⥤ Type t) [PreservesFiniteProducts P]
-    (r : P.obj (Sheaf.ringSheaf R))
-    (m : P.obj (Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N'))) :
-    Sheaf.moduleSMulObj R ((SheafOfModules.restrictScalars α).obj N') P r m =
-      Sheaf.moduleSMulObj R' N' P
+    (r : P.obj (CategoryTheory.Sheaf.ringSheaf R))
+    (m : P.obj (CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N'))) :
+    CategoryTheory.Sheaf.moduleSMulObj R ((SheafOfModules.restrictScalars α).obj N') P r m =
+      CategoryTheory.Sheaf.moduleSMulObj R' N' P
         (P.map ((sheafCompose J (forget RingCat.{w})).map α) r) m := by
   have h := (congrArg
-    (fun n ↦ P.map n (prodObjMk (P := P) (A := Sheaf.ringSheaf R)
-      (B := Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N')) r m))
+    (fun n ↦ P.map n (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.ringSheaf R)
+      (B := CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars α).obj N')) r m))
     (moduleSMulHom_restrictScalars α N')).trans (P.map_comp_apply _ _ _)
-  rw [map_prodMap_apply, map_fst_prodObjMk, map_snd_prodObjMk,
+  rw [CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
     CategoryTheory.Functor.map_id_apply] at h
   exact h
 
@@ -424,11 +424,11 @@ lemma moduleSMulObj_restrictScalars {R' : Sheaf J RingCat.{w}} (α : R ⟶ R')
 sheaves of sets which commutes with the addition maps and with the scalar-multiplication
 maps. -/
 noncomputable def homEquivSubtype :
-    (M ⟶ N) ≃ {s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N //
-      Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ Sheaf.moduleAddHom R N ∧
-        Sheaf.moduleSMulHom R M ≫ s =
-          prod.map (𝟙 (Sheaf.ringSheaf R)) s ≫ Sheaf.moduleSMulHom R N} where
-  toFun α := ⟨(Sheaf.moduleSheafFunctor R).map α,
+    (M ⟶ N) ≃ {s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N //
+      CategoryTheory.Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ CategoryTheory.Sheaf.moduleAddHom R N ∧
+        CategoryTheory.Sheaf.moduleSMulHom R M ≫ s =
+          prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s ≫ CategoryTheory.Sheaf.moduleSMulHom R N} where
+  toFun α := ⟨(CategoryTheory.Sheaf.moduleSheafFunctor R).map α,
     moduleAddHom_comp_moduleSheafFunctor_map α, moduleSMulHom_comp_moduleSheafFunctor_map α⟩
   invFun s := ofSheafHom s.val ((moduleAddHom_comp_iff _).mp s.property.1)
     ((moduleSMulHom_comp_iff _).mp s.property.2)
@@ -437,11 +437,11 @@ noncomputable def homEquivSubtype :
 
 @[simp]
 lemma moduleSheafFunctor_map_homEquivSubtype_symm
-    (s : {s : Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R N //
-      Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ Sheaf.moduleAddHom R N ∧
-        Sheaf.moduleSMulHom R M ≫ s =
-          prod.map (𝟙 (Sheaf.ringSheaf R)) s ≫ Sheaf.moduleSMulHom R N}) :
-    (Sheaf.moduleSheafFunctor R).map (homEquivSubtype.symm s) = s.val := rfl
+    (s : {s : CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R N //
+      CategoryTheory.Sheaf.moduleAddHom R M ≫ s = prod.map s s ≫ CategoryTheory.Sheaf.moduleAddHom R N ∧
+        CategoryTheory.Sheaf.moduleSMulHom R M ≫ s =
+          prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s ≫ CategoryTheory.Sheaf.moduleSMulHom R N}) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (homEquivSubtype.symm s) = s.val := rfl
 
 end ModuleHom
 
@@ -452,7 +452,7 @@ section ToposModules
 
 universe w w' v u v' u'
 
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -483,17 +483,17 @@ omit [J.HasSheafCompose (forget AddCommGrpCat.{w})]
 adjunction `f⁻¹ ⊣ f_*` at the underlying sheaf of sets of `O`. -/
 lemma ringSheafMap_ringUnit :
     (sheafCompose K (forget RingCat.{w'})).map (ringUnit f O) =
-      f.adj.unit.app (Sheaf.ringSheaf O) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+      f.adj.unit.app (CategoryTheory.Sheaf.ringSheaf O) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [K.HasSheafCompose (forget AddCommGrpCat.{w'})] in
 /-- The adjunct of the identity of the inverse-image ring is the unit `O ⟶ f_*f⁻¹O`. -/
 lemma homEquiv_id_eq_ringUnit :
-    f.adj.homEquiv (Sheaf.ringSheaf O) (Sheaf.ringSheaf (inverseImageRingSheaf f O))
-        (𝟙 (Sheaf.ringSheaf (inverseImageRingSheaf f O))) =
+    f.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O))
+        (𝟙 (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O))) =
       (sheafCompose K (forget RingCat.{w'})).map (ringUnit f O) :=
-  (f.adj.homEquiv_id (Sheaf.ringSheaf O)).trans (ringSheafMap_ringUnit f O).symm
+  (f.adj.homEquiv_id (CategoryTheory.Sheaf.ringSheaf O)).trans (ringSheafMap_ringUnit f O).symm
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -511,10 +511,10 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The underlying morphism of sheaves of sets of an inverse image of a morphism of sheaves of
 modules is the inverse image of the underlying morphism. -/
 lemma moduleSheafFunctor_map_inverseImageModules_map (φ : G ⟶ G') :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
         ((inverseImageModules f O).map φ) =
-      f.inverseImage.map ((Sheaf.moduleSheafFunctor O).map φ) :=
-  Sheaf.hom_ext_sections fun X x ↦
+      f.inverseImage.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun X x ↦
     pullbackModuleMap_val_app_apply J f.inverseImage O φ X x
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
@@ -525,8 +525,8 @@ the same object and the same morphism of sheaves of sets, by
 morphism of the two spellings, so that a composition crossing from one to the other is
 syntactically well formed and can be rewritten. -/
 noncomputable def inverseImageModuleSheafIso :
-    inverseImageModules f O ⋙ Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O) ≅
-      Sheaf.moduleSheafFunctor O ⋙ f.inverseImage :=
+    inverseImageModules f O ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor O ⋙ f.inverseImage :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun {_ _} φ ↦
     (Category.comp_id _).trans
       ((moduleSheafFunctor_map_inverseImageModules_map f O φ).trans (Category.id_comp _).symm)
@@ -550,25 +550,25 @@ lemma inverseImageModuleSheafIso_inv_app (G : SheafOfModules.{w'} O) :
 /-- The underlying morphism of sheaves of sets of a direct image of a morphism of sheaves of
 modules is the direct image of the underlying morphism. -/
 lemma moduleSheafFunctor_map_directImageModules_map (ψ : F ⟶ F') :
-    (Sheaf.moduleSheafFunctor O).map ((directImageModules f O).map ψ) =
-      f.pushforward.map ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map ψ) :=
-  Sheaf.hom_ext_sections fun X x ↦
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map ((directImageModules f O).map ψ) =
+      f.pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map ψ) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun X x ↦
     pullbackModuleMap_val_app_apply K f.pushforward (inverseImageRingSheaf f O) ψ X x
 
 /-- Additivity of a morphism out of an inverse-image sheaf of modules is equivalent to
 additivity of its adjunct. -/
 lemma homEquiv_moduleAddHom_iff
-    (a : Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-      Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) :
-    Sheaf.moduleAddHom (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ≫ a =
-        prod.map a a ≫ Sheaf.moduleAddHom (inverseImageRingSheaf f O) F ↔
-      Sheaf.moduleAddHom O G ≫ f.adj.homEquiv _ _ a =
+    (a : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) :
+    CategoryTheory.Sheaf.moduleAddHom (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ≫ a =
+        prod.map a a ≫ CategoryTheory.Sheaf.moduleAddHom (inverseImageRingSheaf f O) F ↔
+      CategoryTheory.Sheaf.moduleAddHom O G ≫ f.adj.homEquiv _ _ a =
         prod.map (f.adj.homEquiv _ _ a) (f.adj.homEquiv _ _ a) ≫
-          Sheaf.moduleAddHom O ((directImageModules f O).obj F) := by
-  refine Iff.trans ?_ (homEquiv_binary_iff f.adj a a a (Sheaf.moduleAddHom O G)
-    (Sheaf.moduleAddHom (inverseImageRingSheaf f O) F) _
+          CategoryTheory.Sheaf.moduleAddHom O ((directImageModules f O).obj F) := by
+  refine Iff.trans ?_ (homEquiv_binary_iff f.adj a a a (CategoryTheory.Sheaf.moduleAddHom O G)
+    (CategoryTheory.Sheaf.moduleAddHom (inverseImageRingSheaf f O) F) _
     (moduleAdd_map_aux' K f.pushforward (inverseImageRingSheaf f O) F).symm)
-  have := isIso_prodComparison_inverseImage f (Sheaf.moduleSheaf O G) (Sheaf.moduleSheaf O G)
+  have := isIso_prodComparison_inverseImage f (CategoryTheory.Sheaf.moduleSheaf O G) (CategoryTheory.Sheaf.moduleSheaf O G)
   exact comp_eq_iff_prodComparison_comp (Φ := f.inverseImage) _ _
     (moduleAdd_map_aux' J f.inverseImage O G) a _
 
@@ -576,27 +576,27 @@ lemma homEquiv_moduleAddHom_iff
 modules is equivalent to the same compatibility for its adjunct, the scalars on the target
 side acting through the unit `O ⟶ f_*f⁻¹O`. -/
 lemma homEquiv_moduleSMulHom_iff
-    (a : Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-      Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) :
-    Sheaf.moduleSMulHom (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ≫ a =
-        prod.map (𝟙 (Sheaf.ringSheaf (inverseImageRingSheaf f O))) a ≫
-          Sheaf.moduleSMulHom (inverseImageRingSheaf f O) F ↔
-      Sheaf.moduleSMulHom O G ≫ f.adj.homEquiv _ _ a =
-        prod.map (𝟙 (Sheaf.ringSheaf O)) (f.adj.homEquiv _ _ a) ≫
-          Sheaf.moduleSMulHom O ((directImageModules f O).obj F) := by
-  have key : prod.map (𝟙 (Sheaf.ringSheaf O)) (f.adj.homEquiv _ _ a) ≫
-        Sheaf.moduleSMulHom O ((directImageModules f O).obj F) =
+    (a : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) :
+    CategoryTheory.Sheaf.moduleSMulHom (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ≫ a =
+        prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O))) a ≫
+          CategoryTheory.Sheaf.moduleSMulHom (inverseImageRingSheaf f O) F ↔
+      CategoryTheory.Sheaf.moduleSMulHom O G ≫ f.adj.homEquiv _ _ a =
+        prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf O)) (f.adj.homEquiv _ _ a) ≫
+          CategoryTheory.Sheaf.moduleSMulHom O ((directImageModules f O).obj F) := by
+  have key : prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf O)) (f.adj.homEquiv _ _ a) ≫
+        CategoryTheory.Sheaf.moduleSMulHom O ((directImageModules f O).obj F) =
       prod.map ((sheafCompose K (forget RingCat.{w'})).map (ringUnit f O))
           (f.adj.homEquiv _ _ a) ≫
-        Sheaf.moduleSMulHom (pushforwardRingSheaf f (inverseImageRingSheaf f O))
+        CategoryTheory.Sheaf.moduleSMulHom (pushforwardRingSheaf f (inverseImageRingSheaf f O))
           ((pushforwardModuleFunctor f (inverseImageRingSheaf f O)).obj F) :=
     prodMap_moduleSMulHom_restrictScalars (ringUnit f O) _
   rw [key, ← homEquiv_id_eq_ringUnit]
   refine Iff.trans ?_ (homEquiv_binary_iff f.adj a
-    (𝟙 (Sheaf.ringSheaf (inverseImageRingSheaf f O))) a (Sheaf.moduleSMulHom O G)
-    (Sheaf.moduleSMulHom (inverseImageRingSheaf f O) F) _
+    (𝟙 (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf f O))) a (CategoryTheory.Sheaf.moduleSMulHom O G)
+    (CategoryTheory.Sheaf.moduleSMulHom (inverseImageRingSheaf f O) F) _
     (moduleSMul_map_aux' K f.pushforward (inverseImageRingSheaf f O) F).symm)
-  have := isIso_prodComparison_inverseImage f (Sheaf.ringSheaf O) (Sheaf.moduleSheaf O G)
+  have := isIso_prodComparison_inverseImage f (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O G)
   exact comp_eq_iff_prodComparison_comp (Φ := f.inverseImage) _ _
     (moduleSMul_map_aux' J f.inverseImage O G) a _
 
@@ -609,27 +609,27 @@ noncomputable def toposModulesHomEquiv (G : SheafOfModules.{w'} O)
     ((inverseImageModules f O).obj G ⟶ F) ≃ (G ⟶ (directImageModules f O).obj F) :=
   (homEquivSubtype (R := inverseImageRingSheaf f O)
       (M := (inverseImageModules f O).obj G) (N := F)).trans
-    ((Equiv.subtypeEquiv (f.adj.homEquiv (Sheaf.moduleSheaf O G)
-        (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)) fun a ↦
+    ((Equiv.subtypeEquiv (f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O G)
+        (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)) fun a ↦
           and_congr (homEquiv_moduleAddHom_iff f O a) (homEquiv_moduleSMulHom_iff f O a)).trans
       (homEquivSubtype (R := O) (M := G) (N := (directImageModules f O).obj F)).symm)
 
 @[simp]
 lemma moduleSheafFunctor_map_toposModulesHomEquiv
     (α : (inverseImageModules f O).obj G ⟶ F) :
-    (Sheaf.moduleSheafFunctor O).map (toposModulesHomEquiv f O G F α) =
-      f.adj.homEquiv (Sheaf.moduleSheaf O G)
-        (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)
-          ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map α) := rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (toposModulesHomEquiv f O G F α) =
+      f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O G)
+        (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map α) := rfl
 
 @[simp]
 lemma moduleSheafFunctor_map_toposModulesHomEquiv_symm
     (β : G ⟶ (directImageModules f O).obj F) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map
         ((toposModulesHomEquiv f O G F).symm β) =
-      (f.adj.homEquiv (Sheaf.moduleSheaf O G)
-        (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)).symm
-          ((Sheaf.moduleSheafFunctor O).map β) := rfl
+      (f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O G)
+        (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)).symm
+          ((CategoryTheory.Sheaf.moduleSheafFunctor O).map β) := rfl
 
 /-- **Stacks 03D3** as an adjunction: the inverse image of sheaves of modules along a
 morphism of topoi is left adjoint to the direct image, read as a sheaf of `O`-modules by
@@ -641,8 +641,8 @@ noncomputable def inverseImageAdjDirectImageModules :
     { homEquiv := toposModulesHomEquiv f O
       homEquiv_naturality_left_symm := fun {G' G F} g β ↦ by
         have h := f.adj.homEquiv_naturality_left_symm
-          (Y := Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)
-          ((Sheaf.moduleSheafFunctor O).map g) ((Sheaf.moduleSheafFunctor O).map β)
+          (Y := CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor O).map g) ((CategoryTheory.Sheaf.moduleSheafFunctor O).map β)
         refine hom_ext_moduleSheafFunctor ?_
         rw [moduleSheafFunctor_map_toposModulesHomEquiv_symm, CategoryTheory.Functor.map_comp,
           CategoryTheory.Functor.map_comp, moduleSheafFunctor_map_toposModulesHomEquiv_symm,
@@ -650,8 +650,8 @@ noncomputable def inverseImageAdjDirectImageModules :
         exact h
       homEquiv_naturality_right := fun {G F F'} α k ↦ by
         have h := f.adj.homEquiv_naturality_right
-          ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map α)
-          ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map α)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k)
         refine hom_ext_moduleSheafFunctor ?_
         rw [moduleSheafFunctor_map_toposModulesHomEquiv, CategoryTheory.Functor.map_comp,
           CategoryTheory.Functor.map_comp, moduleSheafFunctor_map_toposModulesHomEquiv,
@@ -665,13 +665,13 @@ what the unit of an adjunction presented by a hom-set bijection is — is the tr
 identity, namely the unit of `f⁻¹ ⊣ f_*`. -/
 theorem moduleSheafFunctor_map_inverseImageAdjDirectImageModules_unit_app'
     (N : SheafOfModules.{w'} O) :
-    (Sheaf.moduleSheafFunctor O).map ((inverseImageAdjDirectImageModules f O).unit.app N) =
-      f.adj.unit.app (Sheaf.moduleSheaf O N) := by
-  change (Sheaf.moduleSheafFunctor O).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map ((inverseImageAdjDirectImageModules f O).unit.app N) =
+      f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf O N) := by
+  change (CategoryTheory.Sheaf.moduleSheafFunctor O).map
       (toposModulesHomEquiv f O N ((inverseImageModules f O).obj N) (𝟙 _)) = _
   rw [moduleSheafFunctor_map_toposModulesHomEquiv]
-  change (f.adj.homEquiv (Sheaf.moduleSheaf O N)
-    (Sheaf.moduleSheaf (inverseImageRingSheaf f O)
+  change (f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O N)
+    (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O)
       ((inverseImageModules f O).obj N))) (𝟙 _) = _
   exact f.adj.homEquiv_id _
 
@@ -941,50 +941,50 @@ section CommutativeTransport
 
 universe t w' v' u'
 
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 
 variable {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
   [K.HasSheafCompose (forget RingCat.{w'})] (O : Sheaf K RingCat.{w'})
-  (hcomm : ∀ (X : Dᵒᵖ) (a b : (Sheaf.sectionsFunctor K X).obj (Sheaf.ringSheaf O)),
+  (hcomm : ∀ (X : Dᵒᵖ) (a b : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (CategoryTheory.Sheaf.ringSheaf O)),
     a * b = b * a)
 
 /- Instance search for this binary product otherwise times out exploring limits in
 `Dᵒᵖ ⥤ RingCat`. -/
 local instance : HasBinaryProducts (Sheaf K (Type w')) := inferInstance
 
-noncomputable local instance : HasBinaryProduct (Sheaf.ringSheaf O) (Sheaf.ringSheaf O) :=
+noncomputable local instance : HasBinaryProduct (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.ringSheaf O) :=
   HasLimitsOfShape.has_limit _
 
 include hcomm in
 /-- If the sections of a sheaf of rings commute, its multiplication map is symmetric. -/
 lemma ringMulHom_comm :
-    prod.lift (prod.snd : Sheaf.ringSheaf O ⨯ Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O) prod.fst ≫
-        Sheaf.ringMulHom O =
-      Sheaf.ringMulHom O := by
-  refine Sheaf.hom_ext_sections fun X p ↦ ?_
-  rw [← prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor K X) p,
-    (Sheaf.sectionsFunctor K X).map_comp_apply, map_lift_apply, map_fst_prodObjMk,
-    map_snd_prodObjMk, Sheaf.sectionsFunctor_map_ringMulHom,
-    Sheaf.sectionsFunctor_map_ringMulHom]
+    prod.lift (prod.snd : CategoryTheory.Sheaf.ringSheaf O ⨯ CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O) prod.fst ≫
+        CategoryTheory.Sheaf.ringMulHom O =
+      CategoryTheory.Sheaf.ringMulHom O := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X p ↦ ?_
+  rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor K X) p,
+    (CategoryTheory.Sheaf.sectionsFunctor K X).map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom]
   exact hcomm X _ _
 
 include hcomm in
 /-- The multiplication transported along a finite-product-preserving functor to types is
 commutative when the original is. -/
 lemma ringMulObj_comm (P : Sheaf K (Type w') ⥤ Type t) [PreservesFiniteProducts P]
-    (x y : P.obj (Sheaf.ringSheaf O)) :
-    Sheaf.ringMulObj O P x y = Sheaf.ringMulObj O P y x := by
+    (x y : P.obj (CategoryTheory.Sheaf.ringSheaf O)) :
+    CategoryTheory.Sheaf.ringMulObj O P x y = CategoryTheory.Sheaf.ringMulObj O P y x := by
   have h : P.map (prod.lift
-        (prod.snd : Sheaf.ringSheaf O ⨯ Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O) prod.fst ≫
-        Sheaf.ringMulHom O)
-      (prodObjMk (P := P) (A := Sheaf.ringSheaf O) (B := Sheaf.ringSheaf O) x y) =
-      P.map (Sheaf.ringMulHom O)
-        (prodObjMk (P := P) (A := Sheaf.ringSheaf O) (B := Sheaf.ringSheaf O) x y) :=
+        (prod.snd : CategoryTheory.Sheaf.ringSheaf O ⨯ CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O) prod.fst ≫
+        CategoryTheory.Sheaf.ringMulHom O)
+      (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.ringSheaf O) x y) =
+      P.map (CategoryTheory.Sheaf.ringMulHom O)
+        (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.ringSheaf O) x y) :=
     congrArg
       (fun m ↦ P.map m
-        (prodObjMk (P := P) (A := Sheaf.ringSheaf O) (B := Sheaf.ringSheaf O) x y))
+        (CategoryTheory.Functor.prodObjMk (P := P) (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.ringSheaf O) x y))
       (ringMulHom_comm O hcomm)
-  rw [P.map_comp_apply, map_lift_apply, map_fst_prodObjMk, map_snd_prodObjMk] at h
+  rw [P.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk] at h
   exact h.symm
 
 end CommutativeTransport
@@ -993,7 +993,7 @@ section InverseImageCommRing
 
 universe w w' v u v' u'
 
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -1001,7 +1001,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   (Φ : Sheaf K (Type w') ⥤ Sheaf J (Type w)) [PreservesFiniteProducts Φ]
   (O : Sheaf K RingCat.{w'})
-  (hcomm : ∀ (X : Dᵒᵖ) (a b : (Sheaf.sectionsFunctor K X).obj (Sheaf.ringSheaf O)),
+  (hcomm : ∀ (X : Dᵒᵖ) (a b : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (CategoryTheory.Sheaf.ringSheaf O)),
     a * b = b * a)
 
 include hcomm in
@@ -1010,10 +1010,10 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 commutative ring. -/
 @[instance_reducible]
 noncomputable def inverseImageSectionsCommRing (X : Cᵒᵖ) :
-    CommRing ((Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf O)) :=
-  { Sheaf.ringObjRing O (Φ ⋙ Sheaf.sectionsFunctor J X) with
+    CommRing ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf O)) :=
+  { CategoryTheory.Sheaf.ringObjRing O (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) with
     mul_comm := fun a b ↦
-      ringMulObj_comm O hcomm (Φ ⋙ Sheaf.sectionsFunctor J X) a b }
+      ringMulObj_comm O hcomm (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) a b }
 
 include hcomm in
 /-- The inverse image of a sheaf of commutative rings along a finite-product-preserving
@@ -1022,21 +1022,21 @@ rings is the inverse-image presheaf of rings of Stacks 03D2. -/
 noncomputable def inverseImageCommRingPresheaf : Cᵒᵖ ⥤ CommRingCat.{w} where
   obj X :=
     letI := inverseImageSectionsCommRing J Φ O hcomm X
-    CommRingCat.of ((Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf O))
+    CommRingCat.of ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf O))
   map {X Y} g :=
     letI := inverseImageSectionsCommRing J Φ O hcomm X
     letI := inverseImageSectionsCommRing J Φ O hcomm Y
     CommRingCat.ofHom
-      (Sheaf.ringObjHom O (Functor.whiskerLeft Φ (Sheaf.sectionsRestrict g)))
+      (CategoryTheory.Sheaf.ringObjHom O (Functor.whiskerLeft Φ (CategoryTheory.Sheaf.sectionsRestrict g)))
   map_id X := by
     refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-    change (Φ.obj (Sheaf.ringSheaf O)).obj.map (𝟙 X) x = x
-    exact (Φ.obj (Sheaf.ringSheaf O)).obj.map_id_apply X x
+    change (Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map (𝟙 X) x = x
+    exact (Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map_id_apply X x
   map_comp {X Y Z} g h := by
     refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-    change (Φ.obj (Sheaf.ringSheaf O)).obj.map (g ≫ h) x =
-      (Φ.obj (Sheaf.ringSheaf O)).obj.map h ((Φ.obj (Sheaf.ringSheaf O)).obj.map g x)
-    exact (Φ.obj (Sheaf.ringSheaf O)).obj.map_comp_apply g h x
+    change (Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map (g ≫ h) x =
+      (Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map h ((Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map g x)
+    exact (Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map_comp_apply g h x
 
 include hcomm in
 omit [J.HasSheafCompose (forget RingCat.{w})] in
@@ -1065,14 +1065,14 @@ section RingedSite
 
 universe w w' v u v' u'
 
-open CategoryTheory.Functor CategoryTheory.Sheaf AlgebraicGeometry
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 /-- The sections of the structure sheaf of a ringed topos commute. -/
 lemma ringSheaf_mul_comm (X : RingedSite.{u, v, w})
     [X.J.HasSheafCompose (forget RingCat.{w})] (Z : X.Cᵒᵖ)
-    (a b : (Sheaf.sectionsFunctor X.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
+    (a b : (CategoryTheory.Sheaf.sectionsFunctor X.J Z).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     a * b = b * a :=
   mul_comm (G := ToType (X.O.obj.obj Z)) a b
 
@@ -1097,8 +1097,8 @@ structure RingedToposHom (X : RingedSite.{u, v, w}) (Y : RingedSite.{u', v', w'}
   /-- The two forms of the structure map are adjunct to one another. -/
   fSharp_adjunct :
     (sheafCompose Y.J (forget RingCat.{w'})).map fSharp =
-      toToposHom.adj.homEquiv (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+      toToposHom.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         ((sheafCompose X.J (forget RingCat.{w})).map fSharpInverseImage)
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
@@ -1155,18 +1155,18 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})] in
 /-- The direct-image form of the structure map, read on sections. -/
 lemma fSharp_sections (Z : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z).map
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
+    (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
         ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage)
-        ((Sheaf.sectionsFunctor Y.J Z).map
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
           ((sheafCompose Y.J (forget RingCat.{w'})).map
             (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) r) =
-      (Sheaf.sectionsFunctor Y.J Z).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
         ((sheafCompose Y.J (forget RingCat.{w'})).map f.fSharp) r :=
-  ((congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J Z).map m r)
+  ((congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map m r)
     (fSharp_underlying f)).trans
-      ((Sheaf.sectionsFunctor Y.J Z).map_comp_apply _ _ _)).symm
+      ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map_comp_apply _ _ _)).symm
 
 /-- **Stacks 03D6, part (1)**: the pushforward of a sheaf of `O_C`-modules along a morphism
 of ringed topoi. As a sheaf of abelian groups it is the direct image `f_*F`
@@ -1184,10 +1184,10 @@ noncomputable def pushforwardModules :
 ringed topoi is the direct image of the underlying sheaf of sets. -/
 lemma moduleSheaf_pushforwardModules
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj F) =
       f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :=
   rfl
 
 /-- The scalar action on the pushforward of a sheaf of modules along a morphism of ringed
@@ -1196,26 +1196,26 @@ map, of the direct-image action `f_*O_C × f_*F ⟶ f_*F` of Stacks 03D1. This i
 structure prescribed by Stacks 03D6, part (1). -/
 lemma pushforwardModules_smul (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (Z : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj F))) :
     r • x =
-      Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
-        (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z)
-        ((Sheaf.sectionsFunctor Y.J Z).map
+      CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
+        (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z)
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
           ((sheafCompose Y.J (forget RingCat.{w'})).map f.fSharp) r) x := by
   have h := moduleSMulObj_restrictScalars f.fSharpInverseImage F
-    (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z)
-    ((Sheaf.sectionsFunctor Y.J Z).map
+    (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z)
+    ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
       ((sheafCompose Y.J (forget RingCat.{w'})).map
         (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) r) x
-  change Sheaf.moduleSMulObj
+  change CategoryTheory.Sheaf.moduleSMulObj
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj F)
-      (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z)
-      ((Sheaf.sectionsFunctor Y.J Z).map
+      (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z)
+      ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
         ((sheafCompose Y.J (forget RingCat.{w'})).map
           (ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) r) x = _
   rw [h, fSharp_sections]
@@ -1290,14 +1290,14 @@ variable {O O₀ : Sheaf J CommRingCat.{u}}
 `Deformation.ComplexLift.ringSheafOf` that the lift statements of Tags 0DIY and 0DIZ are written
 with. This is `Stacks.Sheaves.RingedToposModules.extendScalars` of Stacks 03CZ, whose module
 universe is already independent of the site. -/
-abbrev extensionOfScalars (f : O ⟶ O₀) :
+abbrev _root_.Stacks.Deformation.ComplexLift.extensionOfScalars (f : O ⟶ O₀) :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀) :=
   extendScalars J f.hom (Stacks.SheafOfModules.Tensor.ringSheaf O).property
     (Stacks.SheafOfModules.Tensor.ringSheaf O₀).property
 
 /-- Extension of scalars is additive, being a left adjoint. -/
-instance additive_extensionOfScalars (f : O ⟶ O₀) : (extensionOfScalars f).Additive :=
+instance _root_.Stacks.Deformation.ComplexLift.additive_extensionOfScalars (f : O ⟶ O₀) : (Stacks.Deformation.ComplexLift.extensionOfScalars f).Additive :=
   (extendRestrictScalarsAdjunction J f.hom (Stacks.SheafOfModules.Tensor.ringSheaf O).property
     (Stacks.SheafOfModules.Tensor.ringSheaf O₀).property).left_adjoint_additive
 

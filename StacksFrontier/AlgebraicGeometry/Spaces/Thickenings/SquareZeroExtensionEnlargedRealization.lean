@@ -41,15 +41,17 @@ applies the realization on a site containing the thickened charts
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A realization of a square-zero extension after enlarging the big fppf site**: a big fppf
 site `B'` containing `B` and the base scheme, the transport of `X`, `Y`, `f` and the extension to
@@ -98,7 +100,7 @@ universe of schemes allowed to grow, which is how the Stacks project uses it. -/
 theorem nonempty_enlargedRealization (E : SquareZeroExtension B S hS f) :
     Nonempty (EnlargedRealization B S hS E) := by
   obtain ⟨C⟩ := nonempty_chartedPresentation B S hS f
-  let T : Bool → Scheme.{u} := fun b =>
+  let T : Bool → AlgebraicGeometry.Scheme.{u} := fun b =>
     if b then chartThickening B S hS E (presentationChart C.P)
     else chartThickening B S hS E (presentationRelationChart C.P)
   obtain ⟨B', hB, hS', hT⟩ := BigFppfSite.exists_isContained_contains_base B hS (Set.range T)
@@ -107,10 +109,10 @@ theorem nonempty_enlargedRealization (E : SquareZeroExtension B S hS f) :
     contained := hB
     containsBase := hS'
     transport := siteTransport B S hS E B' hB hS'
-    realization := (nonempty_realization (transportExtension hB hS' E)
-      (transportChartedPresentation hB hS' C)
-      (contains_chartThickening_transportPresentationChart hB hS' E C (hT _ ⟨true, rfl⟩))
-      (contains_chartThickening_transportPresentationRelationChart hB hS' E C
+    realization := (nonempty_realization (SiteEnlargement.transportExtension hB hS' E)
+      (SiteEnlargement.transportChartedPresentation hB hS' C)
+      (SiteEnlargement.contains_chartThickening_transportPresentationChart hB hS' E C (hT _ ⟨true, rfl⟩))
+      (SiteEnlargement.contains_chartThickening_transportPresentationRelationChart hB hS' E C
         (hT _ ⟨false, rfl⟩))).some }⟩
 
 end SquareZeroExtension
@@ -118,3 +120,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

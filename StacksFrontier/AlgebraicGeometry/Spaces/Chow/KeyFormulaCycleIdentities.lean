@@ -137,13 +137,15 @@ whose own carried hypotheses `d` and `hd` — the dimension-function property of
 * [Stacks Project, Section 0EAH](https://stacks.math.columbia.edu/tag/0EAH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -250,7 +252,7 @@ variable [∀ W : PrimeDivisor D.site D.base D.base_mem X,
 dimension-function hypotheses `d` and `hd` are those carried by Stacks 0EPZ. -/
 theorem deltaDimension_toIntegralClosedSubspace
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (Z : PrimeDivisor D.site D.base D.base_mem X) :
@@ -274,7 +276,7 @@ def divisorCycleAt (s : MeromorphicSection.{u, z} D.site D.base D.base_mem X hX.
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     {k : ℤ} (hk : k + 1 = n - 1) :
@@ -292,7 +294,7 @@ theorem divisorCycleAt_coe (s : MeromorphicSection.{u, z} D.site D.base D.base_m
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     {k : ℤ} (hk : k + 1 = n - 1) :
@@ -350,7 +352,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_cycleFamilySum
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1)
@@ -537,7 +539,7 @@ theorem firstChernCap_sub_firstChernCap_eq_cycleFamilySum
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec N t ratioN W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (dim : DimensionFunction (points D.site D.base D.base_mem X))
+    (dim : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, dim x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1)
@@ -575,3 +577,4 @@ end KeyFormulaStatement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

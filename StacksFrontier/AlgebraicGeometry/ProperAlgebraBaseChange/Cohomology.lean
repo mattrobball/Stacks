@@ -146,12 +146,12 @@ properness is the instance `Stacks.ProperAlgebraBaseChange.isProper_toSpec`, whi
 [Stacks, Tag 01W4]. The coherent `F'` and the `B`-linear comparison remain hypotheses; see the
 module docstring for why. -/
 theorem moduleFinite_gradedCohomologySum_baseChange [IsNoetherianRing A]
-    {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+    {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B] [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : F.IsFiniteType) (p : ℕ)
-    (F' : (scheme A B f).Modules) [F'.IsCoherent]
+    (F' : (scheme A B f).Modules) [(Root.SheafOfModules.IsCoherent F')]
     [Module B (gradedCohomologySum F p)]
     (cmp : gradedCohomologySum F p ≃ₗ[B]
       ↥((ModuleCat.restrictScalars (specAlgebraRingHom B (toSpec A B f))).obj

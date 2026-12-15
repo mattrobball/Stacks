@@ -56,9 +56,10 @@ step of this argument with no counterpart in the model file.
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -147,3 +148,4 @@ theorem tensorHomInterchange_quasiIso_of_unit
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

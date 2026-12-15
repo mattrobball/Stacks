@@ -32,11 +32,13 @@ take `Λ₀ := ULift.{u + 1} Λ`, `φ := ULift.ringEquiv`, and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
@@ -74,13 +76,13 @@ private theorem isConstructibleModuleSheaf_functor_obj_of_isFG {R₁ R₂ : Type
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R₁))
     (hF : IsConstructibleModuleSheaf B X R₁ F) :
     IsConstructibleModuleSheaf B X R₂
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
           e).functor.obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i => Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_coefficientEquivalence _
     e _ hfg _ (hs i) _
-    ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+    ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property) e).app F)⟩
 
@@ -90,7 +92,7 @@ theorem isConstructibleModuleSheaf_restrictScalars_ringEquiv (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F) :
     IsConstructibleModuleSheaf B X Λ₀
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         (moduleCatSiteRingEquivalence.{u} Λ φ)).functor.obj F) :=
   isConstructibleModuleSheaf_functor_obj_of_isFG B _ X
     (fun M hM => (ModuleCat.isFG_iff _).2 (by
@@ -102,7 +104,7 @@ theorem isConstructibleModuleSheaf_of_restrictScalars_ringEquiv (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ₀))
     (hF : IsConstructibleModuleSheaf B X Λ₀ F) :
     IsConstructibleModuleSheaf B X Λ
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         (moduleCatSiteRingEquivalence.{u} Λ φ)).inverse.obj F) :=
   isConstructibleModuleSheaf_functor_obj_of_isFG B (moduleCatSiteRingEquivalence.{u} Λ φ).symm X
     (fun M hM => (ModuleCat.isFG_iff _).2 (by
@@ -124,7 +126,7 @@ This is `AlgebraicGeometry.smallEtaleStagesEssSurj_isConstructibleModuleSheaf` a
 `Λ₀`, carried back along restriction of scalars. -/
 theorem smallEtaleStagesEssSurj_isConstructibleModuleSheaf_of_ringEquiv [IsNoetherianRing Λ₀]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -134,18 +136,18 @@ theorem smallEtaleStagesEssSurj_isConstructibleModuleSheaf_of_ringEquiv [IsNoeth
     Λ₀ Dg c hX hc haff hqc hqs _
     (isConstructibleModuleSheaf_restrictScalars_ringEquiv B Λ φ (B.obj c.pt hX) F hF)
   refine ⟨i, _, isConstructibleModuleSheaf_of_restrictScalars_ringEquiv B Λ φ _ Fi hFi, ⟨?_⟩⟩
-  exact ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (coneStageHom B Dg c hX i))
+  exact ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (coneStageHom B Dg c hX i))
       (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
       (SmallEtale.topology B c.pt hX) (moduleCatSiteRingEquivalence.{u} Λ φ).symm).app Fi).symm ≪≫
     (sheafCompose _ (moduleCatSiteRingEquivalence.{u} Λ φ).inverse).mapIso e ≪≫
-    ((Sheaf.coefficientEquivalence (SmallEtale.topology B c.pt hX)
+    ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B c.pt hX)
       (moduleCatSiteRingEquivalence.{u} Λ φ)).unitIso.app F).symm
 
 omit [Nonempty I] in
 /-- **Stacks 09YU, clause (3), the fullness assertion, along a ring isomorphism.** -/
 theorem smallEtaleStagesFull_isConstructibleModuleSheaf_of_ringEquiv [IsNoetherianRing Λ₀]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -158,7 +160,7 @@ omit [Nonempty I] in
 /-- **Stacks 09YU, clause (3), the faithfulness assertion, along a ring isomorphism.** -/
 theorem smallEtaleStagesFaithful_isConstructibleModuleSheaf_of_ringEquiv [IsNoetherianRing Λ₀]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -174,7 +176,7 @@ theorem smallEtaleStagesFaithful_isConstructibleModuleSheaf_of_ringEquiv [IsNoet
 `Type (u + 1)`. -/
 theorem smallEtaleStagesColimit_isConstructibleModuleSheaf_of_ringEquiv [IsNoetherianRing Λ₀]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -186,3 +188,4 @@ theorem smallEtaleStagesColimit_isConstructibleModuleSheaf_of_ringEquiv [IsNoeth
     hqc hqs
 
 end AlgebraicGeometry
+end Stacks

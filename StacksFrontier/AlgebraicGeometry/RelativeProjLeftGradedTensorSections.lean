@@ -128,27 +128,27 @@ namespace SheafOfModules.RelativeTensor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : GradedAlgebra.{t, m} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)}
+  {A : Stacks.SheafOfModules.GradedAlgebra.{t, m} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCommGrpCat.{m}]
-  (P : GradedModule.{t, m, m} A) (N : LeftGradedModule.{t, m, m} A)
+  (P : Stacks.SheafOfModules.GradedModule.{t, m, m} A) (N : Stacks.SheafOfModules.LeftGradedModule.{t, m, m} A)
 
 /-- **The local section `x ⊗ y` of the relative tensor product, as a biadditive map on
 sections.** This is the canonical balanced family read at one index and one object of the
 site. -/
-noncomputable abbrev tmulAddHom (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ) :
-    (P.piece p.val.1).val.obj X →+ (N.piece p.val.2).val.obj X →+ (gradedTensor P N n).val.obj X :=
-  ((tmulBalanced P N n).app p).app X
+noncomputable abbrev _root_.Stacks.SheafOfModules.RelativeTensor.tmulAddHom (n : ℤ) (p : Stacks.SheafOfModules.TensorIndex n) (X : Cᵒᵖ) :
+    (P.piece p.val.1).val.obj X →+ (N.piece p.val.2).val.obj X →+ (Stacks.SheafOfModules.RelativeTensor.gradedTensor P N n).val.obj X :=
+  ((Stacks.SheafOfModules.RelativeTensor.tmulBalanced P N n).app p).app X
 
 /-- **Local sections `x ⊗ y` of the relative tensor product with the same tensor index agree
 heterogeneously as soon as their factors do.** The total degrees are then equal as well, being
 determined by the index, so the conclusion is an equality once the degrees are substituted; but
 neither degree can be substituted before the indices are destructured, which is why the
 statement is heterogeneous. -/
-theorem tmul_heq_congr {n n' : ℤ} (p : TensorIndex n) (p' : TensorIndex n') (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.tmul_heq_congr {n n' : ℤ} (p : Stacks.SheafOfModules.TensorIndex n) (p' : Stacks.SheafOfModules.TensorIndex n') (X : Cᵒᵖ)
     {x : (P.piece p.val.1).val.obj X} {x' : (P.piece p'.val.1).val.obj X}
     {y : (N.piece p.val.2).val.obj X} {y' : (N.piece p'.val.2).val.obj X}
     (h₁ : p.val.1 = p'.val.1) (h₂ : p.val.2 = p'.val.2) (hx : x ≍ x') (hy : y ≍ y') :
-    tmul P N n p X x y ≍ tmul P N n' p' X x' y' := by
+    Stacks.SheafOfModules.RelativeTensor.tmul P N n p X x y ≍ Stacks.SheafOfModules.RelativeTensor.tmul P N n' p' X x' y' := by
   obtain ⟨⟨a, b⟩, hab⟩ := p
   obtain ⟨⟨a', b'⟩, hab'⟩ := p'
   dsimp only at h₁ h₂ hx hy
@@ -162,7 +162,7 @@ end SheafOfModules.RelativeTensor
 
 namespace Stacks.RelativeProj.Situation
 
-open SheafOfModules.RelativeTensor
+open _root_.SheafOfModules.RelativeTensor
 
 attribute [local instance] sectionModuleDecomposition
 
@@ -184,7 +184,7 @@ biadditive map. -/
 noncomputable abbrev sectionTmulHom (p q : ℤ) :
     sectionModulePieces ℳ U p →+ sectionModulePieces 𝒩 U q →+
       sectionModulePieces (s.leftGradedTensor ℳ 𝒩) U (p + q) :=
-  tmulAddHom (ℳ.toGradedModule s.mul_comm) 𝒩 (p + q) ⟨(p, q), rfl⟩ (op U)
+  SheafOfModules.RelativeTensor.tmulAddHom (ℳ.toGradedModule s.mul_comm) 𝒩 (p + q) ⟨(p, q), rfl⟩ (op U)
 
 /-- **The product `x ⊗ y` of a homogeneous section of `ℳ` of degree `p` and a homogeneous
 section of `𝒩` of degree `q`**, a homogeneous section of `ℳ ⊗_𝒜 𝒩` of degree `p + q`. -/
@@ -235,7 +235,7 @@ theorem smul_of_sectionTmul (i : ℕ) (p q : ℤ) (a : s.sectionPieces U i)
   refine of_eq_of_heq (s.leftGradedTensor ℳ 𝒩) U (by ring) _ _ ?_
   refine HEq.trans (ℳ.relativeTensor_smul_tmul 𝒩 s.mul_comm (p + q) (i : ℤ) ⟨(p, q), rfl⟩
     (op U) x y a) ?_
-  exact tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩 _ ⟨(p, (i : ℤ) + q), rfl⟩ (op U)
+  exact SheafOfModules.RelativeTensor.tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩 _ ⟨(p, (i : ℤ) + q), rfl⟩ (op U)
     rfl (add_comm q (i : ℤ)) HEq.rfl
     (𝒩.relativeTensor_tmul_factor_heq s.mul_comm q (i : ℤ) (op U) y a)
 
@@ -251,14 +251,14 @@ theorem of_sectionTmul_smul_left (i : ℕ) (p q : ℤ) (a : s.sectionPieces U i)
               (sectionTmul ℳ 𝒩 U p q x y) := by
   rw [smul_of_sectionTmul]
   refine of_eq_of_heq (s.leftGradedTensor ℳ 𝒩) U (by ring) _ _ ?_
-  refine HEq.trans (tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩 ⟨((i : ℤ) + p, q), rfl⟩
-    (leftIndex (n := p + (i : ℤ) + q) ⟨(p, (i : ℤ), q), rfl⟩) (op U)
+  refine HEq.trans (SheafOfModules.RelativeTensor.tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩 ⟨((i : ℤ) + p, q), rfl⟩
+    (SheafOfModules.RelativeTensor.leftIndex (n := p + (i : ℤ) + q) ⟨(p, (i : ℤ), q), rfl⟩) (op U)
     (add_comm (i : ℤ) p) rfl
     (ℳ.toGradedModule_smul_heq s.mul_comm p (i : ℤ) (op U) x a).symm HEq.rfl) ?_
-  refine HEq.trans (heq_of_eq ((tmulBalanced (ℳ.toGradedModule s.mul_comm) 𝒩
+  refine HEq.trans (heq_of_eq ((SheafOfModules.RelativeTensor.tmulBalanced (ℳ.toGradedModule s.mul_comm) 𝒩
     (p + (i : ℤ) + q)).balanced ⟨(p, (i : ℤ), q), rfl⟩ (op U) x a y)) ?_
-  exact tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩
-    (rightIndex (n := p + (i : ℤ) + q) ⟨(p, (i : ℤ), q), rfl⟩)
+  exact SheafOfModules.RelativeTensor.tmul_heq_congr (ℳ.toGradedModule s.mul_comm) 𝒩
+    (SheafOfModules.RelativeTensor.rightIndex (n := p + (i : ℤ) + q) ⟨(p, (i : ℤ), q), rfl⟩)
     ⟨(p, (i : ℤ) + q), rfl⟩ (op U) rfl rfl HEq.rfl HEq.rfl
 
 /-- The comparison is linear over the section ring in both variables, by induction on the three
@@ -395,7 +395,7 @@ theorem sectionModuleRestrictPiece_sectionTmul (h : V ≤ W) (p q : ℤ)
         (sectionTmul ℳ 𝒩 W p q x y)
       = sectionTmul ℳ 𝒩 V p q (sectionModuleRestrictPiece ℳ h p x)
           (sectionModuleRestrictPiece 𝒩 h q y) :=
-  ((tmulBalanced (ℳ.toGradedModule s.mul_comm) 𝒩 (p + q)).app ⟨(p, q), rfl⟩).naturality
+  ((SheafOfModules.RelativeTensor.tmulBalanced (ℳ.toGradedModule s.mul_comm) 𝒩 (p + q)).app ⟨(p, q), rfl⟩).naturality
     (homOfLE h).op x y
 
 /-- **The comparison of the graded modules of sections commutes with restriction to a smaller

@@ -32,15 +32,17 @@ The module on `T` of the module attached to a quasi-coherent module on `T` is th
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The module on the scheme underlying `U` of the quasi-coherent `𝒪`-module on the small étale
 site of `yoneda.obj U` attached to a quasi-coherent module `M` on that scheme is isomorphic to
@@ -50,18 +52,19 @@ public def representedZariskiModuleQuasicoherentSchemeIso
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     representedZariskiModule B S hS U
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj ≅ M.obj :=
-  haveI := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  haveI := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property M
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS U).unitIso.app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
+        ((SmallEtale.associatedModuleEquivalence'
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
           U.left.property).functor.obj M).obj).symm ≪≫
-    (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    (asIso ((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
       U.left.property).unit.app M.obj)).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

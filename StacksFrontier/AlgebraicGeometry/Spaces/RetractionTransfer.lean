@@ -31,15 +31,17 @@ compatible with the reductions along `i₁` and `i₂`, and with multiplication 
   function to multiplication by its pullback.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transfer
 
@@ -106,11 +108,11 @@ theorem chartDiagramRestrict_transferChartDiagram_smallBaseChangeSharp
     chartDiagramRestrict B S hS h (transferChartDiagram B S hS r₁ hrep₁ r₂ hrep₂ h hr U)
         ((smallBaseChangeSharp B S hS r₁ hrep₁).hom.app (op U) a) =
       (smallBaseChangeSharp B S hS r₂ hrep₂).hom.app (op U) a := by
-  have h' : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep₁.snd U.obj.hom)).op ≫
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have h' : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep₁.snd U.obj.hom)).op ≫
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (transferChartMap B S hS r₁ hrep₁ r₂ hrep₂ h hr U)).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep₂.snd U.obj.hom)).op := by
-    rw [← Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp, transferChartMap_snd]
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep₂.snd U.obj.hom)).op := by
+    rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp, transferChartMap_snd]
   exact congrArg (fun f => f.hom a) h'
 
 variable {F₁ : Modules.{u, u} B S hS X₁.obj X₁.property}
@@ -385,3 +387,4 @@ end Transfer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

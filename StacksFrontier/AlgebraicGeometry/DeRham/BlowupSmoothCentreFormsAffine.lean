@@ -97,7 +97,7 @@ private theorem appTop_spec_map_ΓSpecIso_inv {A B : CommRingCat.{u}} (φ : A �
 `𝔸(σ; T)` back to the global section `X (e k)` of the spectrum of the polynomial ring. -/
 theorem affineSpaceIsoSpecRename_inv_appTop_coord {σ : Type u} {τ : Type} (e : σ ≃ τ) (k : σ) :
     (affineSpaceIsoSpecRename T e).inv.appTop (AffineSpace.coord T k) =
-      (Scheme.ΓSpecIso (.of (MvPolynomial τ Γ(T, ⊤)))).inv (X (e k)) := by
+      (Scheme.ΓSpecIso (.of (MvPolynomial τ Γ(T, ⊤)))).inv (MvPolynomial.X (e k)) := by
   rw [affineSpaceIsoSpecRename_inv, Scheme.Hom.comp_appTop]
   simp only [CommRingCat.comp_apply, AffineSpace.isoOfIsAffine_inv_appTop_coord]
   rw [appTop_spec_map_ΓSpecIso_inv]
@@ -262,7 +262,7 @@ theorem isIso_blowupFormsDirectImage_of_smooth (hint : interior (Set.range i.bas
         V.val.toScheme m n hn a)
     exact isIso_pullback_map_blowupFormsDirectImage_of_isPullback f (f ∣_ V.val)
       (isPullback_restrictCentre i (f ⁻¹ᵁ V.val)) V.val.ι (morphismRestrict_ι f V.val).symm a h
-  refine Scheme.Modules.isIso_of_isIso_pullback_ι (fun V : S.affineOpens => f ⁻¹ᵁ V.val) ?_ _ hcov
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι (fun V : S.affineOpens => f ⁻¹ᵁ V.val) ?_ _ hcov
   rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top, Scheme.Hom.preimage_top]
 
 /-- **[Stacks, Tag 0FUU], clause (2).** Let `f : X ⟶ S` be smooth and let `i : Z ⟶ X` be a closed
@@ -290,7 +290,7 @@ theorem isIso_exceptionalFormsDirectImage_of_smooth (hint : interior (Set.range 
         V.val.toScheme m n hn a)
     exact isIso_pullback_map_exceptionalFormsDirectImage_of_isPullback f (f ∣_ V.val)
       (isPullback_restrictCentre i (f ⁻¹ᵁ V.val)) V.val.ι (morphismRestrict_ι f V.val).symm a h
-  refine Scheme.Modules.isIso_of_isIso_pullback_ι (fun V : S.affineOpens => i ⁻¹ᵁ f ⁻¹ᵁ V.val)
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι (fun V : S.affineOpens => i ⁻¹ᵁ f ⁻¹ᵁ V.val)
     ?_ _ hcov
   rw [← Scheme.Hom.preimage_iSup, ← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top,
     Scheme.Hom.preimage_top, Scheme.Hom.preimage_top]

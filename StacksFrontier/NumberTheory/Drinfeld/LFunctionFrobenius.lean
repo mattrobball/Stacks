@@ -45,7 +45,7 @@ scalars of `σ(F_y)` from `E` to `ℚ_ℓ`: the characteristic polynomial of the
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
   Stacks.Frobenius Matrix Module
 
 universe u
@@ -131,14 +131,14 @@ end RestrictScalars
 section FrobeniusMatrices
 
 variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [ConnectedSpace X]
-  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (base : GeometricPoint X)
+  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (base : AlgebraicGeometry.GeometricPoint X)
   {Λ : Type*} [CommRing Λ] {r : ℕ}
 
 /-- **The Frobenius matrices of a representation** `σ : π₁(X, x̄) → GL_r(Λ)`: at a closed point
 `y` the matrix `σ(F_y)` of the geometric Frobenius element
 `Stacks.EtaleCohomology.geometricFrobeniusFamily`. The local factors do not depend on the choice
 of `F_y` (`Stacks.Drinfeld.localEulerFactor_frobeniusDataOfPath`). -/
-public def representationFrobeniusMatrices (σ : EtaleFundamentalGroup X base →* GL (Fin r) Λ) :
+public def representationFrobeniusMatrices (σ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin r) Λ) :
     FrobeniusMatrices f Λ where
   rank _ := r
   matrix y := (σ (geometricFrobeniusFamily f base y)).val
@@ -147,17 +147,17 @@ public def representationFrobeniusMatrices (σ : EtaleFundamentalGroup X base �
 `y`**, transported along any path `t`: the geometric Frobenius elements at `y` are conjugate and
 the local factor is invariant under conjugation. -/
 public theorem localEulerFactor_frobeniusDataOfPath
-    (σ : EtaleFundamentalGroup X base →* GL (Fin r) Λ) (y : closedPoints X)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin r) Λ) (y : closedPoints X)
     [Finite (X.residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ finiteEtaleFiberFunctor base) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor base) :
     localEulerFactor (σ (frobeniusDataOfPath base y t).element⁻¹).val (residueDegree f y.val) =
       (representationFrobeniusMatrices f base σ).localFactor y := by
   have := finite_residueField f y.val y.property
-  set t' := (nonempty_finiteEtaleFiberFunctorIso X (geometricPointAt X y.val) base).some
-  let g : EtaleFundamentalGroup X base := Aut.of (t.symm ≪≫ t')
+  set t' := (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X (geometricPointAt X y.val) base).some
+  let g : AlgebraicGeometry.EtaleFundamentalGroup X base := Aut.of (t.symm ≪≫ t')
   have hg : (frobeniusDataOfPath base y t').element =
       g * (frobeniusDataOfPath base y t).element * g⁻¹ := by
-    rw [← FrobeniusData.element_path_trans]
+    rw [← AlgebraicGeometry.FrobeniusData.element_path_trans]
     congr 2
     simp only [g, frobeniusDataOfPath]
     exact (Iso.self_symm_id_assoc t t').symm
@@ -173,9 +173,9 @@ public theorem localEulerFactor_frobeniusDataOfPath
 
 /-- The local factor at the centre of a place is that of `σ(F)` for every geometric Frobenius
 element `F` at that place (`Stacks.Adeles.GlobalFunctionField.IsGeometricFrobeniusAt`). -/
-public theorem localEulerFactor_of_isGeometricFrobeniusAt [IsIntegral X]
-    (σ : EtaleFundamentalGroup X base →* GL (Fin r) Λ)
-    {v : Stacks.Adeles.Place X.functionField} {F : EtaleFundamentalGroup X base}
+public theorem localEulerFactor_of_isGeometricFrobeniusAt [AlgebraicGeometry.IsIntegral X]
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin r) Λ)
+    {v : Stacks.Adeles.Place X.functionField} {F : AlgebraicGeometry.EtaleFundamentalGroup X base}
     (hF : Stacks.Adeles.GlobalFunctionField.IsGeometricFrobeniusAt base v F) :
     ∃ y : closedPoints X, Stacks.Adeles.GlobalFunctionField.IsCentreOf v y.val ∧
       localEulerFactor (σ F).val (residueDegree f y.val) =
@@ -197,24 +197,24 @@ end FrobeniusMatrices
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] [Algebra ℤ_[ℓ] E]
   [IsScalarTower ℤ_[ℓ] ℚ_[ℓ] E] {d : ℕ} (b : Basis (Fin d) ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))
-  (σO : EtaleFundamentalGroup X.obj x →* GL (Fin r) (integralClosure ℤ_[ℓ] E))
+  (σO : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) (integralClosure ℤ_[ℓ] E))
   (hσO : Continuous (restrictScalarsRepresentation B X x b σO))
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin r) E) (P : GL (Fin r) E)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) E) (P : GL (Fin r) E)
   (hP : ∀ g, Matrix.GeneralLinearGroup.map (algebraMap (integralClosure ℤ_[ℓ] E) E) (σO g) =
     P * σ g * P⁻¹)
 
@@ -225,18 +225,18 @@ the characteristic polynomial of the restriction of scalars of `σ(F_y)`** from 
 `F_y = (frobeniusDataOfPath x y t).element⁻¹` of any path `t`; here `σ_O = P σ P⁻¹` over `E`. -/
 public theorem charpoly_rationalStalkFrobenius_coefficientRepresentationSheaf
     (y : closedPoints X.obj) [Finite (X.obj.residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     (LAdicSheaf.rationalStalkFrobenius B X ℓ
         (coefficientRepresentationSheaf B X x b σO hσO).toLAdicSheaf y.val inferInstance).charpoly =
       (coefficientMatrixRingHom (rationalBasis b) r
         (σ (frobeniusDataOfPath x y t).element⁻¹).val).charpoly := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have h := charpoly_rationalStalkEnd_representationLAdicSheaf B X x
     (restrictScalarsRepresentation B X x b σO) hσO t (frobeniusPointHom X.obj y.val)
     ((frobeniusDataOfPath x y t).localElement⁻¹) (inv_localElement_hom x y t)
-  have he : etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
+  have he : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
       (frobeniusDataOfPath x y t).element⁻¹ :=
-    MulEquiv.map_inv (etaleFundamentalGroupMulEquiv t) _
+    MulEquiv.map_inv (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t) _
   rw [he, restrictScalarsRepresentation_val] at h
   refine h.trans ?_
   set F := (frobeniusDataOfPath x y t).element⁻¹
@@ -285,31 +285,31 @@ end Sheaf
 
 section Twist
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (ℓ : ℕ) [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] [Algebra ℤ_[ℓ] E]
   [IsScalarTower ℤ_[ℓ] ℚ_[ℓ] E] [TopologicalSpace E] [IsModuleTopology ℚ_[ℓ] E] {d : ℕ}
   (b : Basis (Fin d) ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) E)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) E)
   (hρ : Continuous fun g => (ρ g : Matrix (Fin r) (Fin r) E))
-  (χ : EtaleFundamentalGroup X.obj x →* Eˣ) (hχ : Continuous fun g => (χ g : E))
+  (χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Eˣ) (hχ : Continuous fun g => (χ g : E))
 
 /-- **The `O_E`-sheaf `ℱ_{ρ ⊗ χ}`**: the sheaf of the twist `ρ_O ⊗ χ_O` of the integral model of
 `ρ` (`Stacks.Drinfeld.integralClosureModel`) by the integral character
 (`Stacks.Drinfeld.integralClosureCharacter`), along the basis `b` of `O_E`. -/
 public def twistSheaf : LAdicSheaf.CoefficientSheaf B X ℓ (integralClosure ℤ_[ℓ] E) :=
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   coefficientRepresentationSheaf B X x b
     (characterTwist (integralClosureModel ℓ ρ hρ) (integralClosureCharacter ℓ χ hχ))
     (continuous_restrictScalars_characterTwist_integralClosureModel ρ hρ χ hχ b)
@@ -323,7 +323,7 @@ public theorem localFactor_frobeniusMatrices_twistSheaf (y : closedPoints X.obj)
         y =
       (restrictScalarsFrobeniusMatrices f (rationalBasis b)
         (representationFrobeniusMatrices f x (characterTwist ρ χ))).localFactor y :=
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   localFactor_frobeniusMatrices_coefficientRepresentationSheaf B X x b _ _ (characterTwist ρ χ)
     (integralClosureModelConj ℓ ρ hρ) (map_characterTwist_integralClosureModel ρ hρ χ hχ)
     f y

@@ -129,19 +129,21 @@ the degree-zero cover being empty. It is inherited here through the stack-in-set
 * [Stacks Project, Tag 06CI](https://stacks.math.columbia.edu/tag/06CI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -155,9 +157,9 @@ abbrev RelativeFlatPresentation : Prop :=
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
         F.toFunctor)
-      (presheafOfCategories (G ⋙ typeToCat)).p) →
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
     (let g := (algebraicSpaceMap B S hS V
       ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
      Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
@@ -167,7 +169,7 @@ abbrev RelativeFlatPresentation : Prop :=
 `𝒴 ⟶ 𝒴 × 𝒴` of the target is representable by algebraic spaces: `F` is a flat presentation of
 `𝒴` by an algebraic space. -/
 theorem hasRepresentableDiagonal_targetCFG_of_flatPresentation
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -184,7 +186,7 @@ theorem hasRepresentableDiagonal_targetCFG_of_flatPresentation
 `ℋ_d(𝒳/𝒴) ⟶ ℋ_d(𝒳) × 𝒴` of Equation 05WD is representable by algebraic spaces, the hypothesis
 of Stacks 05YH on the diagonal of `𝒴` being supplied by Stacks 05XW. -/
 theorem isRepresentableByAlgebraicSpacesForgetToProduct_of_flatPresentation
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -199,19 +201,19 @@ theorem isRepresentableByAlgebraicSpacesForgetToProduct_of_flatPresentation
 2-fibre product of `ℋ_d(𝒳)` and `𝒴` over the site, which is itself a stack because it is
 representable by an algebraic space. -/
 theorem isStack_absoluteHilbertTargetProduct
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS)) :
-    Functor.IsStack (absoluteHilbertTargetProductProjection
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS)) :
+    CategoryTheory.Functor.IsStack (absoluteHilbertTargetProductProjection
       (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴))
       (BigFppfOver.topology B S hS) :=
-  TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _ _ hHd h𝒴
+  CategoryTheory.TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _ _ hHd h𝒴
     (isStack_of_isRepresentableByAlgebraicSpace B S hS (terminalCFG B S hS)
       (isRepresentableByAlgebraicSpace_terminalCFG B S hS))
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids Functor.isFiberedInGroupoids_id
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id
       (Functor.comp_id _))
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids Functor.isFiberedInGroupoids_id
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id
       (Functor.comp_id _))
 
 /-- **The relative finite Hilbert category `ℋ_d(𝒳/𝒴)` is a stack** for the fppf topology: the
@@ -219,19 +221,19 @@ theorem isStack_absoluteHilbertTargetProduct
 its target is a stack, so Stacks 05UN applies. This needs no descent datum for `ℋ_d(𝒳/𝒴)` to be
 effective, unlike condition (3) of Stacks 05WB. -/
 theorem isStack_finiteHilbertCategory
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (hrep : IsRepresentableByAlgebraicSpacesForgetToProduct
       (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)) :
-    Functor.IsStack
+    CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS) :=
   isStack_of_isRepresentableByAlgebraicSpaces B S hS
     (Bicategory.InducedBicategory.mkHom
       (X := finiteHilbertFibered B S hS d 𝒳 𝒴 F)
-      (Y := CatFiberedInGroupoids.product.{u, u, u + 1} (absoluteHilbertFibered 𝒳 d)
+      (Y := CategoryTheory.CatFiberedInGroupoids.product.{u, u, u + 1} (absoluteHilbertFibered 𝒳 d)
       (targetCFG (𝒴 := 𝒴)))
       (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)))
     hrep (isStack_absoluteHilbertTargetProduct hHd h𝒴)
@@ -241,32 +243,32 @@ theorem isStack_finiteHilbertCategory
 `ℋ_d(𝒳)` is a stack in setoids: the 1-morphism `ℋ_d(𝒳/𝒴) ⟶ ℋ_d(𝒳)` is faithful by Stacks 05XV
 and a category representable by an algebraic space is a stack in setoids by Stacks 04SZ. -/
 theorem isStackInSetoids_twoFibreProduct_forgetRelativeStructure (hd : 0 < d)
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (hℋ : Functor.IsStack
+    (hℋ : CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS))
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d)
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰) :
-    (TwoFibreProductOver.structureFunctor
+    (CategoryTheory.Functor.IsStackInSetoids (CategoryTheory.TwoFibreProductOver.structureFunctor
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       𝒰.val.p
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)).toFunctor
-      gCat.hom.toFunctor).IsStackInSetoids (BigFppfOver.topology B S hS) := by
+      gCat.hom.toFunctor) (BigFppfOver.topology B S hS)) := by
   have : (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
       (F := F)).toFunctor.Faithful := forgetRelativeStructure_faithful hd
-  exact Functor.isStackInSetoids_twoFibreProduct _ hℋ
+  exact CategoryTheory.Functor.isStackInSetoids_twoFibreProduct _ hℋ
     isFiberedInGroupoids_finiteHilbertProjection
     (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒰 h𝒰) hHd
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
       isFiberedInGroupoids_absoluteHilbertProjection
       (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)).w)
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
       isFiberedInGroupoids_absoluteHilbertProjection gCat.hom.w)
 
 /-- **A flat presentation of `ℋ_d(𝒳/𝒴)` by an algebraic space.** Let `𝒰` be representable by an
@@ -280,11 +282,11 @@ The product `𝒰 × 𝒳` is representable by an algebraic space by Stacks 0300
 1-morphism is representable, surjective, flat and locally of finite presentation by Stacks 045E;
 all four properties pass to the base change by Stacks 0300, Stacks 0302 and Stacks 045C. -/
 theorem exists_flatPresentation_finiteHilbertFibered
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d)
     (hgCat : IsRepresentableByAlgebraicSpaces B S hS gCat.hom)
@@ -292,7 +294,7 @@ theorem exists_flatPresentation_finiteHilbertFibered
       (Space.surjectiveMorphismProperty B S hS) gCat hgCat)
     (hgsmooth : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
       (Space.smoothMorphismProperty B S hS) gCat hgCat) :
-    ∃ (𝒬 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    ∃ (𝒬 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (v : 𝒬 ⟶ finiteHilbertFibered B S hS d 𝒳 𝒴 F)
       (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom),
       IsRepresentableByAlgebraicSpace B S hS 𝒬 ∧
@@ -322,11 +324,11 @@ theorem exists_flatPresentation_finiteHilbertFibered
     (X := targetCFG (𝒴 := 𝒳)) (Y := targetCFG (𝒴 := 𝒴)) F
   have hF' : IsRepresentableByAlgebraicSpaces B S hS F'.hom := hF
   -- the product `𝒰 × 𝒳` and the product 1-morphism `gCat × F`
-  let m := CatFiberedInGroupoids.productMap.{u, u, u + 1} gCat F'
+  let m := CategoryTheory.CatFiberedInGroupoids.productMap.{u, u, u + 1} gCat F'
   have hm : IsRepresentableByAlgebraicSpaces B S hS m.hom :=
     isRepresentableByAlgebraicSpaces_productMap.{u, u, u + 1} B S hS gCat F' hgCat hF'
   have h𝒫 : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.product.{u, u, u + 1} 𝒰 (targetCFG (𝒴 := 𝒳))) :=
+      (CategoryTheory.CatFiberedInGroupoids.product.{u, u, u + 1} 𝒰 (targetCFG (𝒴 := 𝒳))) :=
     isRepresentableByAlgebraicSpace_product B S hS 𝒰 (targetCFG (𝒴 := 𝒳)) h𝒰 h𝒳
   have hmsurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
       (Space.surjectiveMorphismProperty B S hS) m hm :=
@@ -356,17 +358,17 @@ theorem exists_flatPresentation_finiteHilbertFibered
     isRepresentableByAlgebraicSpacesForgetToProduct_of_flatPresentation h𝒴 h𝒳 hF hFprops
   let j := Bicategory.InducedBicategory.mkHom
     (X := finiteHilbertFibered B S hS d 𝒳 𝒴 F)
-    (Y := CatFiberedInGroupoids.product.{u, u, u + 1} (absoluteHilbertFibered 𝒳 d)
+    (Y := CategoryTheory.CatFiberedInGroupoids.product.{u, u, u + 1} (absoluteHilbertFibered 𝒳 d)
       (targetCFG (𝒴 := 𝒴)))
     (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F))
   have hj : IsRepresentableByAlgebraicSpaces B S hS j.hom := hrep
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} m j
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} m j
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} m j
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} m j
   have hQpt : IsRepresentableByAlgebraicSpace B S hS Q.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ j m Q hQ hj h𝒫
   let R := Q.swap
-  have hR : Bicategory.IsTwoFibreProduct R := Bicategory.isTwoFibreProduct_swap hQ
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ
   have hv : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ m j R hR hm
   exact ⟨Q.pt, R.fst, hv, hQpt,
@@ -377,7 +379,7 @@ theorem exists_flatPresentation_finiteHilbertFibered
 /-- `ℋ_d(𝒳)` is a stack with a surjective smooth scheme atlas, for `𝒳` an algebraic space. -/
 private theorem exists_smooth_atlas_absoluteHilbertFibered [NeZero d]
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳))) :
-    Functor.IsStack
+    CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS) ∧
     ∃ (U : BigFppfOver B S hS) (gCat : schemeFibredCategory B S hS U ⟶ absoluteHilbertFibered 𝒳 d)
@@ -397,7 +399,7 @@ clause of Stacks 06CI. The base change along Equation 05WD of the product of a s
 `ℋ_d(𝒳)` with `F` is a presentation of `ℋ_d(𝒳/𝒴)` by an algebraic space which is surjective,
 flat and locally of finite presentation, so Stacks 05XW applies. -/
 theorem hasRepresentableDiagonal_finiteHilbertFibered
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) [NeZero d] :
@@ -424,47 +426,47 @@ noncomputable abbrev forgetRelativeStructureFibered :
 `𝒲 = ℋ_d(𝒳/𝒴) ×_{ℋ_d(𝒳), g} 𝒰` of the relative finite Hilbert category with a category `𝒰`
 over `ℋ_d(𝒳)`, and its first projection is `𝒲 ⟶ ℋ_d(𝒳/𝒴)`. -/
 noncomputable abbrev hilbertAtlasSquare
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d) :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (forgetRelativeStructureFibered (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)) gCat :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat
 
 /-- **`𝒲 = ℋ_d(𝒳/𝒴) ×_{ℋ_d(𝒳)} 𝒰` is a stack** for the fppf topology, by Stacks 026G: all three
 corners of the defining square are, `𝒰` because it is representable by an algebraic space. -/
 theorem isStack_hilbertAtlasSquare
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (hℋ : Functor.IsStack
+    (hℋ : CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS))
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d) :
-    Functor.IsStack (hilbertAtlasSquare (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
+    CategoryTheory.Functor.IsStack (hilbertAtlasSquare (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
       (F := F) gCat).pt.val.p (BigFppfOver.topology B S hS) :=
-  TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _ _ hℋ
+  CategoryTheory.TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _ _ hℋ
     (isStack_of_isRepresentableByAlgebraicSpace B S hS 𝒰 h𝒰) hHd
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
       isFiberedInGroupoids_absoluteHilbertProjection
       (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F)).w)
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
       isFiberedInGroupoids_absoluteHilbertProjection gCat.hom.w)
 
 /-- **The projection `𝒲 ⟶ ℋ_d(𝒳/𝒴)` is representable by algebraic spaces**, being a base change
 of `𝒰 ⟶ ℋ_d(𝒳)` (Stacks 0302). -/
 theorem isRepresentableByAlgebraicSpaces_hilbertAtlasSquare_fst
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d)
     (hgCat : IsRepresentableByAlgebraicSpaces B S hS gCat.hom) :
     IsRepresentableByAlgebraicSpaces B S hS
       (hilbertAtlasSquare (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
         (F := F) gCat).fst.hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ gCat _ _
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
     hgCat
 
 /-- **The fibres of `𝒲 = ℋ_d(𝒳/𝒴) ×_{ℋ_d(𝒳)} 𝒰` are essentially small**, which is the one
@@ -475,17 +477,17 @@ The flat presentation of `ℋ_d(𝒳/𝒴)` of
 `𝒲 ⟶ ℋ_d(𝒳/𝒴)` to a flat presentation of `𝒲` whose source is representable by an algebraic
 space, and essential smallness of the fibres descends along it. -/
 theorem essentiallySmall_fiber_hilbertAtlasSquare
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (hℋ : Functor.IsStack
+    (hℋ : CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS))
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d)
     (hgCat : IsRepresentableByAlgebraicSpaces B S hS gCat.hom)
@@ -509,17 +511,17 @@ theorem essentiallySmall_fiber_hilbertAtlasSquare
 presentation of `ℋ_d(𝒳/𝒴)` base changes to a flat presentation of it, so the engine of
 Stacks 04SZ applies. -/
 theorem isRepresentableByAlgebraicSpace_hilbertAtlasSquare (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    (hHd : Functor.IsStack
+    (hHd : CategoryTheory.Functor.IsStack
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
       (BigFppfOver.topology B S hS))
-    (hℋ : Functor.IsStack
+    (hℋ : CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS))
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (gCat : 𝒰 ⟶ absoluteHilbertFibered 𝒳 d)
     (hgCat : IsRepresentableByAlgebraicSpaces B S hS gCat.hom)
@@ -552,7 +554,7 @@ space, so Stacks 05UL applies to it. -/
 @[stacks 06CI "for positive degree d, the domain on which the source defines the finite Hilbert \
 stack"]
 theorem isAlgebraicStack_finiteHilbertFibered (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -563,7 +565,7 @@ theorem isAlgebraicStack_finiteHilbertFibered (hd : 0 < d)
     exists_smooth_atlas_absoluteHilbertFibered (d := d) h𝒳
   have h𝒰 : IsRepresentableByAlgebraicSpace B S hS (schemeFibredCategory B S hS U) :=
     isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U
-  have hℋ : Functor.IsStack
+  have hℋ : CategoryTheory.Functor.IsStack
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
       (BigFppfOver.topology B S hS) :=
     isStack_finiteHilbertCategory hHd h𝒴
@@ -575,12 +577,13 @@ theorem isAlgebraicStack_finiteHilbertFibered (hd : 0 < d)
       h𝒰 gCat hgCat hgsurj hgsmooth)
     (isRepresentableByAlgebraicSpaces_hilbertAtlasSquare_fst gCat hgCat)
     (hasRelativeProperty_baseChange.{u, u, u + 1, u + 1} B S hS _ _ _ _ gCat _ _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
       hgCat hgsurj)
     (hasRelativeProperty_baseChange.{u, u, u + 1, u + 1} B S hS _ _ _ _ gCat _ _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ gCat)
       hgCat hgsmooth)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

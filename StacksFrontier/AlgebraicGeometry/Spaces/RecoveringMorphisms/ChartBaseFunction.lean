@@ -85,29 +85,31 @@ functions over the affine opens of `S` and the matching of the two morphisms on 
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.uniqueInverseImageTerminal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of schemes into `S` is determined by its ring map on global functions as soon as
 `S ⟶ Spec Γ(S, ⊤)` is a monomorphism.**  This is `AlgebraicGeometry.ext_of_isAffine` with the
 affineness of the target relaxed to the one property of it that proof uses; an affine target
 satisfies it because `S.toSpecΓ` is then an isomorphism, and a quasi-affine one because it is
 then an open immersion. -/
-theorem ext_of_mono_toSpecΓ {W S : Scheme.{u}} (hmono : Mono S.toSpecΓ) {a b : W ⟶ S}
+theorem ext_of_mono_toSpecΓ {W S : AlgebraicGeometry.Scheme.{u}} (hmono : Mono S.toSpecΓ) {a b : W ⟶ S}
     (e : a.appTop = b.appTop) : a = b := by
   have := hmono
-  rw [← cancel_mono S.toSpecΓ, Scheme.toSpecΓ_naturality, Scheme.toSpecΓ_naturality, e]
+  rw [← cancel_mono S.toSpecΓ, AlgebraicGeometry.Scheme.toSpecΓ_naturality, AlgebraicGeometry.Scheme.toSpecΓ_naturality, e]
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
@@ -126,7 +128,7 @@ def baseGlobalFunction (X : AlgebraicSpaces B S hS) (r : Γ(S, ⊤)) :
         (setO X).obj.map i ((chartToBase B S hS X U.unop).appTop.hom r)
       have h := congrArg (fun k : chartScheme U'.unop ⟶ S => k.appTop.hom r)
         (chartToBase_comp_map B S hS X i.unop)
-      simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
       exact h.symm }⟩
 
 /-- Over an étale chart `U`, `baseGlobalFunction X r` is `r` pulled back along the structure
@@ -184,11 +186,11 @@ The hypothesis on the base holds for an affine base scheme and for a quasi-affin
 theorem chartSchemeHom_comp_chartToBase_of_baseFunctionTransport (hSmono : Mono S.toSpecΓ)
     (htr : ∀ (r : Γ(S, ⊤)) (U : SmallEtale B S hS X.obj),
       baseFunctionTransport g r U = (chartToBase B S hS X U).appTop.hom r)
-    (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
+    (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
     (s : (invRep g V).obj.obj (op U)) :
     chartSchemeHom g V U s ≫ chartToBase B S hS Y V = chartToBase B S hS X U := by
   refine ext_of_mono_toSpecΓ hSmono ?_
-  rw [Scheme.Hom.comp_appTop, chartSchemeHom_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop]
   ext r
   have h := chartRingHom_baseGlobalFunction g V U s r
     ((SmallEtale.topology B S hS Y.obj).yonedaEquiv
@@ -200,7 +202,7 @@ structure morphisms of the charts to `S` written through the inclusion of the bi
 theorem chartSchemeHom_comp_inclusion_map_of_baseFunctionTransport (hSmono : Mono S.toSpecΓ)
     (htr : ∀ (r : Γ(S, ⊤)) (U : SmallEtale B S hS X.obj),
       baseFunctionTransport g r U = (chartToBase B S hS X U).appTop.hom r)
-    (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
+    (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
     (s : (invRep g V).obj.obj (op U)) :
     chartSchemeHom g V U s ≫ B.inclusion.map V.obj.left.hom =
       B.inclusion.map U.obj.left.hom := by
@@ -212,3 +214,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,22 +34,24 @@ transfers smoothness of the induced ring map to syntomicity.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A smooth morphism of schemes is syntomic. -/
 @[stacks 01VD]
-theorem syntomic_of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] : Syntomic f := by
+theorem syntomic_of_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f] : Syntomic f := by
   intro x
   obtain ⟨V, hV, hfxV, -⟩ := Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens (Opens.mem_top (f x))
   obtain ⟨U, hU, hxU, hUV⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (show x ∈ f ⁻¹ᵁ V from hfxV)
   refine ⟨⟨U, hU⟩, hxU, ⟨V, hV⟩, hUV, ?_⟩
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-  exact (f.smooth_appLE hV hU hUV).toAlgebra.syntomic _ _
+  exact (letI := (f.smooth_appLE hV hU hUV).toAlgebra; Algebra.Smooth.syntomic _ _)
 
 end AlgebraicGeometry
 
@@ -67,3 +69,4 @@ add_to_ega "IV 17.3.3" "smooth branch of (iii)" AlgebraicGeometry.smooth_isStabl
 add_to_ega "IV 17.7.3" "(ii)" AlgebraicGeometry.smooth_isStableUnderBaseChange
 add_to_ega "IV 6.8.2" "globally smooth f" AlgebraicGeometry.smooth_isStableUnderBaseChange
 add_to_ega "IV 6.8.3" "more general" AlgebraicGeometry.smooth_isStableUnderBaseChange
+end Stacks

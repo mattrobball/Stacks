@@ -49,10 +49,11 @@ a bounded complex of finite projective modules to one of the same kind.
 * [The Stacks Project, Tag 0BZD](https://stacks.math.columbia.edu/tag/0BZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 universe u v w w' w₀ u'
 
@@ -106,8 +107,8 @@ theorem isSeparator_uliftRegularModule {A : Type u} [Ring A] :
 
 /-- `ULift.{v} A` is a compact object of `Mod_{max v u}(A)`. -/
 theorem isCompactObject_uliftRegularModule {A : Type u} [CommRing A] :
-    IsCompactObject.{max v u} (ModuleCat.of A (ULift.{v} A)) := by
-  rw [isCompactObject_iff_isCompactObject_obj
+    CategoryTheory.IsCompactObject.{max v u} (ModuleCat.of A (ULift.{v} A)) := by
+  rw [CategoryTheory.isCompactObject_iff_isCompactObject_obj
     (StacksDraft.TorAmplitude.scalarLift.{u, v} (R := A))]
   exact isCompactObject_regularModule
 
@@ -120,10 +121,10 @@ private instance hasExactLimitsOfShape_discrete_nat_moduleCat {A : Type u} [Comm
 chosen model. -/
 theorem isCompactObject_derived_single_ulift {A : Type u} [CommRing A]
     [HasDerivedCategory.{w} (ModuleCat.{max v u} A)] :
-    IsCompactObject.{max v u}
+    CategoryTheory.IsCompactObject.{max v u}
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (ULift.{v} A))) := by
-  have : IsCompactObject.{max v u} (ModuleCat.of A (ULift.{v} A)) :=
+  have : CategoryTheory.IsCompactObject.{max v u} (ModuleCat.of A (ULift.{v} A)) :=
     isCompactObject_uliftRegularModule.{u, v}
   exact isCompactObject_derived_single _ 0
 
@@ -131,9 +132,9 @@ theorem isCompactObject_derived_single_ulift {A : Type u} [CommRing A]
 chosen model. -/
 theorem isWeakTriangulatedGenerator_uliftRegularModule {A : Type u} [CommRing A]
     [HasDerivedCategory.{w} (ModuleCat.{max v u} A)] :
-    (ObjectProperty.singleton
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
-        (ModuleCat.of A (ULift.{v} A)))).IsWeakTriangulatedGenerator :=
+        (ModuleCat.of A (ULift.{v} A))))) :=
   isWeakTriangulatedGenerator_single_of_projective_separator _ isSeparator_uliftRegularModule.{u, v}
 
 /-- `D(Mod_{max v u}(A))` has coproducts indexed by the module universe, at every chosen model. -/
@@ -181,11 +182,11 @@ theorem preservesColimitsOfShape_discrete_derivedHom_largeUniverse
       (ModuleCat.of A (ULift.{v} A))
   have hperfectUlift : StacksDraft.Perfect.IsPerfectModule (R := R) (ULift.{v} A) :=
     StacksDraft.Perfect.isPerfectModule_ulift.{u, v} A hperfect
-  have hLWc : IsCompactObject.{max v u}
+  have hLWc : CategoryTheory.IsCompactObject.{max v u}
       ((ModuleCat.restrictScalars.{max v u} f).mapDerivedCategory.obj W) :=
-    isCompactObject_of_iso hLW0
+    CategoryTheory.isCompactObject_of_iso hLW0
       ((StacksDraft.Perfect.AnyModel.isPerfect_iff_isCompactObject_max.{u, v} _).mp hperfectUlift)
-  exact Pretriangulated.preservesColimitsOfShape_discrete_of_isCompactObject_map adj W
+  exact CategoryTheory.Pretriangulated.preservesColimitsOfShape_discrete_of_isCompactObject_map adj W
     StacksDraft.Perfect.isWeakTriangulatedGenerator_uliftRegularModule.{u, v}
     StacksDraft.Perfect.isCompactObject_derived_single_ulift.{u, v} hLWc J
 
@@ -208,3 +209,4 @@ theorem preservesColimitsOfShape_discrete_derivedHom_standard
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

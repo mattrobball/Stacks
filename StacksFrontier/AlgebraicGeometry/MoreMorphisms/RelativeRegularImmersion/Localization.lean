@@ -40,7 +40,7 @@ and both act on `M` compatibly, the image in `S` of a sequence `l` of `T` is `M`
 only if `l` is. -/
 theorem isRegular_map_algebraMap_iff {T : Type*} (S : Type*) {M : Type*} [CommRing T]
     [CommRing S] [Algebra T S] [AddCommGroup M] [Module T M] [Module S M] [IsScalarTower T S M]
-    (l : List T) : IsRegular M (l.map (algebraMap T S)) ↔ IsRegular M l :=
+    (l : List T) : RingTheory.Sequence.IsRegular M (l.map (algebraMap T S)) ↔ RingTheory.Sequence.IsRegular M l :=
   (AddEquiv.refl M).isRegular_congr <| List.forall₂_map_left_iff.mpr <|
     List.forall₂_same.mpr fun r _ => algebraMap_smul S r
 
@@ -92,17 +92,17 @@ family, and still regular modulo `P`. -/
 theorem exists_mem_isRegular_fibre_atPrime {r : ℕ} (I : Ideal B) (d : Fin r → O) (P : Ideal O)
     (hP : P = (q.comap (algebraMap A B)).map (algebraMap A O))
     (hd : ∀ i, d i ∈ I.map (algebraMap B O))
-    (hreg : IsRegular (O ⧸ P) (List.ofFn fun i => Ideal.Quotient.mk P (d i)))
+    (hreg : RingTheory.Sequence.IsRegular (O ⧸ P) (List.ofFn fun i => Ideal.Quotient.mk P (d i)))
     (hle : I.map (algebraMap B O) ≤ Ideal.span (Set.range d) ⊔ P) :
     ∃ c : Fin r → B, (∀ i, c i ∈ I) ∧
-      IsRegular (Localization.AtPrime q ⧸ (q.comap (algebraMap A B)).map
+      RingTheory.Sequence.IsRegular (Localization.AtPrime q ⧸ (q.comap (algebraMap A B)).map
           (algebraMap A (Localization.AtPrime q)))
         (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (c i)) ∧
       I.map (algebraMap B (Localization.AtPrime q)) ≤
         (Ideal.span (Set.range c)).map (algebraMap B (Localization.AtPrime q)) ⊔
           (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)) ∧
       Ideal.span (Set.range d) = (Ideal.span (Set.range c)).map (algebraMap B O) ∧
-      IsRegular (O ⧸ P) (List.ofFn fun i => algebraMap B (O ⧸ P) (c i)) := by
+      RingTheory.Sequence.IsRegular (O ⧸ P) (List.ofFn fun i => algebraMap B (O ⧸ P) (c i)) := by
   subst hP
   set p : Ideal A := q.comap (algebraMap A B)
   set L : Type _ := Localization.AtPrime q
@@ -114,7 +114,7 @@ theorem exists_mem_isRegular_fibre_atPrime {r : ℕ} (I : Ideal B) (d : Fin r �
     refine (span_range_eq_of_unit_mul d (fun i => algebraMap B O (c i)) u hcu).trans ?_
     rw [Ideal.map_span, ← Set.range_comp]
     rfl
-  have hregO : IsRegular (O ⧸ P) (List.ofFn fun i => algebraMap B (O ⧸ P) (c i)) := by
+  have hregO : RingTheory.Sequence.IsRegular (O ⧸ P) (List.ofFn fun i => algebraMap B (O ⧸ P) (c i)) := by
     refine isRegular_of_forall₂_unit_mul (forall₂_unit_mul_ofFn
       (fun i => Ideal.Quotient.mk P (d i)) (fun i => algebraMap B (O ⧸ P) (c i))
       (fun i => (Units.map (Ideal.Quotient.mk P).toMonoidHom) (u i)) fun i => ?_) hreg
@@ -124,10 +124,10 @@ theorem exists_mem_isRegular_fibre_atPrime {r : ℕ} (I : Ideal B) (d : Fin r �
   have hKP : P = Ideal.map (IsLocalization.algEquiv q.primeCompl L O).toRingEquiv.toRingHom K :=
     (map_algEquiv_map_algebraMap q L O p).symm
   refine ⟨c, hc, ?_, ?_, hspan, hregO⟩
-  · have h₁ : IsRegular (O ⧸ P) (List.ofFn c) := by
+  · have h₁ : RingTheory.Sequence.IsRegular (O ⧸ P) (List.ofFn c) := by
       refine (isRegular_map_algebraMap_iff (O ⧸ P) (List.ofFn c)).mp ?_
       rwa [List.map_ofFn]
-    have h₂ : IsRegular (L ⧸ K) (List.ofFn c) :=
+    have h₂ : RingTheory.Sequence.IsRegular (L ⧸ K) (List.ofFn c) :=
       (LinearEquiv.isRegular_congr (Ideal.quotientEquivAlg K P
         (IsLocalization.algEquiv q.primeCompl L O) hKP).toLinearEquiv (List.ofFn c)).mpr h₁
     have h₃ := (isRegular_map_algebraMap_iff (M := L ⧸ K) L (List.ofFn c)).mpr h₂

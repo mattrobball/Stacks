@@ -99,13 +99,15 @@ object of a slice sits over plays no part, exactly as in
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The precoverage of jointly surjective families of morphisms with a property stable under
 composition is stable under composition.
@@ -124,30 +126,30 @@ It is named because rewriting with that lemma requires unfolding
 `AlgebraicGeometry.Scheme.etalePrecoverage` first, and the unfolded term is not type-correct at
 the transparency `rw` type-checks at: `AlgebraicGeometry.Etale` is a class, so its reading as a
 morphism property differs from a morphism property in binder information only. -/
-theorem Scheme.ofArrows_mem_etalePrecoverage_iff {T : Scheme.{u}} {I : Type*}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} :
-    Presieve.ofArrows X f ∈ Scheme.etalePrecoverage T ↔
-      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, Etale (f i) :=
-  Scheme.ofArrows_mem_precoverage_iff (P := @Etale)
+theorem Scheme.ofArrows_mem_etalePrecoverage_iff {T : AlgebraicGeometry.Scheme.{u}} {I : Type*}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} :
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.etalePrecoverage T ↔
+      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, AlgebraicGeometry.Etale (f i) :=
+  AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
 
 /-- The étale precoverage of schemes contains the isomorphisms.
 
 An isomorphism is an open immersion, hence étale, and it is surjective; this is the isomorphism
 axiom of the étale pretopology. -/
-theorem Scheme.etalePrecoverage_hasIsos : Scheme.etalePrecoverage.{u}.HasIsos :=
+theorem Scheme.etalePrecoverage_hasIsos : AlgebraicGeometry.Scheme.etalePrecoverage.{u}.HasIsos :=
   ⟨fun {_ T} f _ => by
-    change Presieve.singleton f ∈ Scheme.etalePretopology T
-    exact Scheme.etalePretopology.has_isos f⟩
+    change Presieve.singleton f ∈ AlgebraicGeometry.Scheme.etalePretopology T
+    exact AlgebraicGeometry.Scheme.etalePretopology.has_isos f⟩
 
 /-- The étale precoverage of schemes is stable under refinement by étale covering families:
 étale morphisms compose, and a composite of jointly surjective families is jointly
 surjective. -/
 theorem Scheme.etalePrecoverage_isStableUnderComposition :
-    Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
-  have : MorphismProperty.IsStableUnderComposition (@Etale : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
-  unfold Scheme.etalePrecoverage
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
+  unfold AlgebraicGeometry.Scheme.etalePrecoverage
   exact schemePrecoverage_isStableUnderComposition _
 
 /-- **The chosen étale precoverage of a big fppf site is the étale precoverage of schemes
@@ -156,7 +158,7 @@ imposes nothing on the presieves they generate, because
 `AlgebraicGeometry.BigFppfSite.presieve₀_mem_etalePrecoverage` replaces an arbitrary étale
 covering family by a combinatorially equivalent chosen one. -/
 theorem BigFppfSite.etalePrecoverage_eq_comap (B : BigFppfSite.{u}) :
-    B.etalePrecoverage = Scheme.etalePrecoverage.comap B.inclusion := by
+    B.etalePrecoverage = AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion := by
   ext X R
   rw [BigFppfSite.mem_chosenPrecoverage_iff, Precoverage.mem_comap_iff]
   constructor
@@ -181,6 +183,7 @@ theorem BigFppfSite.isStableUnderComposition_etalePrecoverage (B : BigFppfSite.{
   B.etalePrecoverage_eq_comap ▸ inferInstance
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Quasi-compactness cuts an étale covering family down to a finite subfamily.**  An étale
 morphism is flat and locally of finite presentation, hence an open map, so the images of the
@@ -192,19 +195,19 @@ This is `AlgebraicGeometry.Scheme.exists_finset_ofArrows_mem_fppfPrecoverage` fo
 precoverage.  The étale conclusion is what the small étale site needs: a subfamily of an fppf
 family is fppf but need not be étale, so the fppf statement cannot be used and its conclusion
 relaxed. -/
-theorem exists_finset_ofArrows_mem_etalePrecoverage {T : Scheme.{u}} [CompactSpace T]
-    {I : Type*} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
-    (hf : Presieve.ofArrows X f ∈ Scheme.etalePrecoverage T) :
+theorem exists_finset_ofArrows_mem_etalePrecoverage {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
+    {I : Type*} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.etalePrecoverage T) :
     ∃ s : Finset I, Presieve.ofArrows (fun i : {i // i ∈ s} ↦ X i.val) (fun i ↦ f i.val) ∈
-      Scheme.etalePrecoverage T := by
+      AlgebraicGeometry.Scheme.etalePrecoverage T := by
   classical
   rw [Scheme.ofArrows_mem_etalePrecoverage_iff] at hf
   obtain ⟨hsurj, hprop⟩ := hf
   have hopen : ∀ i, IsOpen (Set.range (f i)) := fun i ↦ by
-    have hfi : Etale (f i) := hprop i
-    have hpr := (Etale.iff_flat_and_formallyUnramified).mp hfi
-    have : Flat (f i) := hpr.1
-    have : LocallyOfFinitePresentation (f i) := hpr.2.2
+    have hfi : AlgebraicGeometry.Etale (f i) := hprop i
+    have hpr := (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified).mp hfi
+    have : AlgebraicGeometry.Flat (f i) := hpr.1
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (f i) := hpr.2.2
     exact (f i).isOpenMap.isOpen_range
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun i ↦ Set.range (f i)) hopen
     (fun x _ ↦ by obtain ⟨i, hi⟩ := hsurj x; exact Set.mem_iUnion.2 ⟨i, hi⟩)
@@ -219,10 +222,10 @@ theorem exists_finset_ofArrows_mem_etalePrecoverage {T : Scheme.{u}} [CompactSpa
 turns the subfamily indexed by a `Finset` which
 `AlgebraicGeometry.Scheme.exists_finset_ofArrows_mem_etalePrecoverage` produces into one indexed
 by `Fin`. -/
-theorem mem_etalePrecoverage_of_equiv {T : Scheme.{u}} {I J : Type*} (e : J ≃ I)
-    {X : I → Scheme.{u}} {g : ∀ i, X i ⟶ T}
-    (hg : Presieve.ofArrows X g ∈ Scheme.etalePrecoverage T) :
-    Presieve.ofArrows (fun j ↦ X (e j)) (fun j ↦ g (e j)) ∈ Scheme.etalePrecoverage T := by
+theorem mem_etalePrecoverage_of_equiv {T : AlgebraicGeometry.Scheme.{u}} {I J : Type*} (e : J ≃ I)
+    {X : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, X i ⟶ T}
+    (hg : Presieve.ofArrows X g ∈ AlgebraicGeometry.Scheme.etalePrecoverage T) :
+    Presieve.ofArrows (fun j ↦ X (e j)) (fun j ↦ g (e j)) ∈ AlgebraicGeometry.Scheme.etalePrecoverage T := by
   rw [Scheme.ofArrows_mem_etalePrecoverage_iff] at hg ⊢
   refine ⟨fun z ↦ ?_, fun j ↦ hg.2 (e j)⟩
   obtain ⟨i, hi⟩ := hg.1 z
@@ -232,7 +235,7 @@ end Scheme
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -276,7 +279,7 @@ theorem ofArrows_mem_topology {W : SmallEtale B S hS F} {ι : Type*}
     (h : Presieve.ofArrows
         (fun j ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y j)))
         (fun j ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (a j))) ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W))) :
     Sieve.ofArrows Y a ∈ SmallEtale.topology B S hS F W := by
   refine Precoverage.generate_mem_toGrothendieck ?_
@@ -298,17 +301,17 @@ theorem etalePrecoverage_openChartInclusion (W : SmallEtale B S hS F) :
             ((SmallEtale.toOver B S hS F).obj (openChart B S hS F W O.val)))
         (fun O ↦ (BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map (openChartInclusion B S hS F W O.val))) ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)) := by
   rw [Scheme.ofArrows_mem_etalePrecoverage_iff]
   refine ⟨fun x ↦ ?_, fun O ↦ etale_toScheme_toOver_map B S hS F
     (openChartInclusion B S hS F W O.val)⟩
   have hx : x ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W)).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hx
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hx
   obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   refine ⟨O, ?_⟩
-  obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
+  obtain ⟨y, hy⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS F).obj W)) (O : _)).ge hO
   refine ⟨y, ?_⟩
   rw [toScheme_map_toOver_map_openChartInclusion B S hS F W (O : _)]
@@ -321,14 +324,14 @@ both as a covering sieve of the small étale site and as an étale covering fami
 which is what a refinement argument consumes. -/
 theorem exists_affine_etale_ofArrows (W : SmallEtale B S hS F) :
     ∃ (I : Type (u + 1)) (Y : I → SmallEtale B S hS F) (a : ∀ j, Y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Y j)))) ∧
         Sieve.ofArrows Y a ∈ SmallEtale.topology B S hS F W ∧
         Presieve.ofArrows
             (fun j ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y j)))
             (fun j ↦ (BigFppfOver.toScheme B S hS).map
               ((SmallEtale.toOver B S hS F).map (a j))) ∈
-          Scheme.etalePrecoverage
+          AlgebraicGeometry.Scheme.etalePrecoverage
             ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)) := by
   have hpre := Scheme.mem_etalePrecoverage_of_equiv
     (Equiv.ulift.{u + 1} (α := ((BigFppfOver.toScheme B S hS).obj
@@ -339,7 +342,7 @@ theorem exists_affine_etale_ofArrows (W : SmallEtale B S hS F) :
     fun O ↦ openChart B S hS F W O.down.val,
     fun O ↦ openChartInclusion B S hS F W O.down.val, fun O ↦ ?_,
     ofArrows_mem_topology B S hS F _ _ hpre, hpre⟩
-  exact inferInstanceAs (IsAffine (O.down : _))
+  exact inferInstanceAs (AlgebraicGeometry.IsAffine (O.down : _))
 
 /-- **Every object of a slice of the small étale site carries a covering family by objects with
 affine underlying scheme.**  The family of
@@ -347,7 +350,7 @@ affine underlying scheme.**  The family of
 member equipped with the composite structure morphism. -/
 theorem exists_affine_ofArrows_over (V : SmallEtale B S hS F) (W : Over V) :
     ∃ (I : Type (u + 1)) (Y : I → Over V) (a : ∀ j, Y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Y j).left))) ∧
         Sieve.ofArrows Y a ∈ ((SmallEtale.topology B S hS F).over V) W := by
   obtain ⟨I, y, φ, hyaff, hcov, -⟩ := exists_affine_etale_ofArrows B S hS F W.left
@@ -367,17 +370,17 @@ precoverage of schemes is stable under refinement; and the underlying scheme of 
 is quasi-compact, so finitely many members of the composite family already cover
 (`AlgebraicGeometry.Scheme.exists_finset_ofArrows_mem_etalePrecoverage`). -/
 theorem exists_finite_affine_etale_ofArrows_le {x : SmallEtale B S hS F}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)))
     {Sv : Sieve x} (hSv : Sv ∈ SmallEtale.topology B S hS F x) :
     ∃ (n : ℕ) (z : Fin n → SmallEtale B S hS F) (φ : ∀ i, z i ⟶ x),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (z i)))) ∧ (∀ i, Sv (φ i)) ∧
         Sieve.ofArrows z φ ∈ SmallEtale.topology B S hS F x ∧
         Presieve.ofArrows
             (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (z i)))
             (fun i ↦ (BigFppfOver.toScheme B S hS).map
               ((SmallEtale.toOver B S hS F).map (φ i))) ∈
-          Scheme.etalePrecoverage
+          AlgebraicGeometry.Scheme.etalePrecoverage
             ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)) := by
   classical
   obtain ⟨R, hR, hRS⟩ := (mem_topology_iff B S hS F).1 hSv
@@ -386,7 +389,7 @@ theorem exists_finite_affine_etale_ofArrows_le {x : SmallEtale B S hS F}
       (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (E.X i)))
       (fun i ↦ (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (E.f i))) ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)) := by
     have h := hE.2
     rwa [IsEtaleCovering, PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀,
@@ -398,11 +401,11 @@ theorem exists_finite_affine_etale_ofArrows_le {x : SmallEtale B S hS F}
         ((SmallEtale.toOver B S hS F).obj (yi k.1 k.2)))
       (fun k : Σ i, Ji i ↦ (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (ψi k.1 k.2 ≫ E.f k.1))) ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)) := by
     have := Scheme.etalePrecoverage_isStableUnderComposition.{u}
     have h := Precoverage.comp_mem_coverings
-      (J := Scheme.etalePrecoverage)
+      (J := AlgebraicGeometry.Scheme.etalePrecoverage)
       (fun i ↦ (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (E.f i))) hEet
       (fun i j ↦ (BigFppfOver.toScheme B S hS).map
@@ -431,11 +434,11 @@ global functions is faithfully flat, because the member is flat and the family i
 surjective, so the Amitsur complex of that ring map computes the sections over the affine
 object. -/
 theorem exists_finite_affine_etale_ofArrows_le_over {x y : SmallEtale B S hS F} (f : y ⟶ x)
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj y)))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj y)))
     (S' : Sieve (Over.mk f))
     (hS' : S' ∈ ((SmallEtale.topology B S hS F).over x) (Over.mk f)) :
     ∃ (n : ℕ) (Y : Fin n → Over x) (a : ∀ i, Y i ⟶ Over.mk f),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Y i).left))) ∧ (∀ i, S' (a i)) ∧
         Sieve.ofArrows Y a ∈ ((SmallEtale.topology B S hS F).over x) (Over.mk f) ∧
         Presieve.ofArrows
@@ -443,7 +446,7 @@ theorem exists_finite_affine_etale_ofArrows_le_over {x y : SmallEtale B S hS F} 
               ((SmallEtale.toOver B S hS F).obj (Y i).left))
             (fun i ↦ (BigFppfOver.toScheme B S hS).map
               ((SmallEtale.toOver B S hS F).map (a i).left)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS F).obj (Over.mk f).left)) := by
   rw [GrothendieckTopology.mem_over_iff] at hS'
@@ -460,8 +463,8 @@ covering sieve contains a covering family of charts, and
 `AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_etale_ofArrows_le` cuts it down to a
 finite one which is still covering. -/
 theorem hasFiniteSubcovering (x : SmallEtale B S hS F)
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x))) :
-    (SmallEtale.topology B S hS F).HasFiniteSubcovering x := by
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x))) :
+    (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering (SmallEtale.topology B S hS F) x) := by
   intro Sv hSv
   obtain ⟨n, z, φ, -, hmem, hcov, -⟩ :=
     exists_finite_affine_etale_ofArrows_le B S hS F hx hSv
@@ -476,11 +479,11 @@ affine.
 The morphism the object sits over plays no part: an object of a slice has the property as soon as
 its own underlying chart does. -/
 theorem hasFiniteSubcovering_over {x : SmallEtale B S hS F} (W : Over x)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
-    ((SmallEtale.topology B S hS F).over x).HasFiniteSubcovering W :=
-  (SmallEtale.topology B S hS F).hasFiniteSubcovering_over W
-    (hasFiniteSubcovering B S hS F W.left hW)
+    (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering ((SmallEtale.topology B S hS F).over x) W) :=
+  (CategoryTheory.GrothendieckTopology.hasFiniteSubcovering_over (SmallEtale.topology B S hS F) W
+    (hasFiniteSubcovering B S hS F W.left hW))
 
 end SmallEtale
 
@@ -489,3 +492,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

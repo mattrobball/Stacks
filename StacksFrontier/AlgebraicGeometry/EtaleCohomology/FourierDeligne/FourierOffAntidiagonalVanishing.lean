@@ -46,9 +46,9 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 /-- `Rf_! N = 0` does not depend on the presentation of `f` or on the compactification, for `N`
 with torsion cohomology sheaves (Tag 0F7I). -/
-theorem isZero_derivedLowerShriek_of_eq (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} [CompactSpace Y]
+theorem isZero_derivedLowerShriek_of_eq (Λ : Type) [_root_.Ring Λ] {X Y : Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] {f f' : X ⟶ Y} (h : f = f') [IsSeparated f'] [LocallyOfFiniteType f']
-    [QuasiCompact f'] (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
+    [QuasiCompact f'] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
     (N : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (hN : isTorsionPlus.{u, 0} Λ X N)
     (H : IsZero ((derivedLowerShriek.{u, 0} f' j' Λ).obj N)) :
     IsZero ((derivedLowerShriek.{u, 0} f j Λ).obj N) := by
@@ -56,8 +56,8 @@ theorem isZero_derivedLowerShriek_of_eq (Λ : Type) [Ring Λ] {X Y : Scheme.{u}}
   exact H.of_iso ((derivedLowerShriekCompactificationIso f j j' Λ).app ⟨N, hN⟩)
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -92,7 +92,7 @@ the relative affine line `Q_U ⟶ W = Spec k[x, u]_{x+u}`, and `q₃` factors th
 theorem isZero_derivedLowerShriek_fourierOffAntidiagonal (hψ : ∑ a : k, ψ a = 0)
     (hq : IsUnit (Fintype.card k : Λ))
     [QuasiCompact (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)]
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (h𝓜 : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ (fourierTripleKernelMap k)).obj
       (affineLineArtinSchreierSheaf k Λ ψ B p₀)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
@@ -102,7 +102,7 @@ theorem isZero_derivedLowerShriek_fourierOffAntidiagonal (hψ : ∑ a : k, ψ a 
     IsZero ((derivedLowerShriek.{u, 0}
         (fourierOffAntidiagonalι k ≫ tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)
         (jQ.restrictOpen (fourierOffAntidiagonalι k)) Λ).obj
-      ((etaleModuleRestriction.{u, 0} Λ (fourierOffAntidiagonalι k)).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ (fourierOffAntidiagonalι k))).obj
         ((etaleModuleDerivedTensorRight Λ _ h𝓜).obj
           ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ
             (tripleProduct₁₂ 𝔸f 𝔸f 𝔸f ≫ pullback.fst 𝔸f 𝔸f)).obj
@@ -118,7 +118,7 @@ theorem isZero_derivedLowerShriek_fourierOffAntidiagonal (hψ : ∑ a : k, ψ a 
   let 𝓜 := (etaleModuleInverseImage.{u, 0} Λ s).obj L
   let I := fun {X Y : Scheme.{u}} (f : X ⟶ Y) => etaleModuleInverseImage.{u, 0} Λ f
   have sqP := isPullback_fourierOffAntidiagonal k
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType a :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sqP inferInstance
   have : IsSeparated a := MorphismProperty.of_isPullback (P := @IsSeparated) sqP inferInstance
@@ -133,11 +133,11 @@ theorem isZero_derivedLowerShriek_fourierOffAntidiagonal (hψ : ∑ a : k, ψ a 
     rw [fourierOffAntidiagonalBaseU_comp_structureMap]
     infer_instance
   have : LocallyOfFiniteType uW :=
-    LocallyOfFiniteType.of_comp (show LocallyOfFiniteType (uW ≫ 𝔸f) from inferInstance)
+    AlgebraicGeometry.LocallyOfFiniteType.of_comp (show LocallyOfFiniteType (uW ≫ 𝔸f) from inferInstance)
   have : QuasiCompact uW := quasiCompact_of_compactSpace uW
-  let j : CompactificationOf (Over.mk 𝔸f) := (IsCofiltered.nonempty).some
-  let ju : CompactificationOf (Over.mk uW) := (IsCofiltered.nonempty).some
-  let jau : CompactificationOf (Over.mk (a ≫ uW)) := (IsCofiltered.nonempty).some
+  let j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f) := (IsCofiltered.nonempty).some
+  let ju : AlgebraicGeometry.CompactificationOf (Over.mk uW) := (IsCofiltered.nonempty).some
+  let jau : AlgebraicGeometry.CompactificationOf (Over.mk (a ≫ uW)) := (IsCofiltered.nonempty).some
   let S := (I a).obj ((I xW).obj F) ⊗ (I (jU ≫ s)).obj L
   have hG : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
       (w : Spec (.of Ω) ⟶ fourierOffAntidiagonalBase k),
@@ -165,7 +165,7 @@ theorem isZero_derivedLowerShriek_fourierOffAntidiagonal (hψ : ∑ a : k, ψ a 
           eqToIso (by rw [fourierOffAntidiagonalι_comp_x]) ≪≫
           (etaleModuleInverseImageCompIso Λ a xW).app F) ⊗ᵢ
         ((etaleModuleInverseImageCompIso Λ jU s).app L).symm)
-  let eN := (etaleModuleRestriction.{u, 0} Λ jU).mapDerivedCategoryPlus.mapIso
+  let eN := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ jU)).mapIso
       ((etaleModuleDerivedTensorRight Λ _ h𝓜).mapIso
         ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle (I q₁) 0).app F) ≪≫
         (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle

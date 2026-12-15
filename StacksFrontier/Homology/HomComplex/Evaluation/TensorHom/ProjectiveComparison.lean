@@ -131,7 +131,7 @@ quasi-isomorphism on Hom complexes through their explicit cohomology classes. -/
 
 private abbrev C (R : Type u) [CommRing R] := CochainComplex (ModuleCat.{u} R) ℤ
 
-open CochainComplex HomComplex
+open _root_.CochainComplex HomComplex
 
 private lemma postcomp_quasiIso_of_isKProjective {R : Type u} [CommRing R]
     {P L L' : C R} [P.IsKProjective] (f : L ⟶ L') [QuasiIso f] :
@@ -181,7 +181,7 @@ private lemma homCxMap_quasiIso {R : Type u} [CommRing R]
   exact postcomp_quasiIso_of_isKProjective i
 
 private def homTargetFunctor {R : Type u} [CommRing R] (P : C R) : C R ⥤ C R where
-  obj L := HomComplexR R P L
+  obj L := Stacks.CochainComplex.HomComplexR R P L
   map {L L'} g := Stacks.HomComplex.TensorHomComparison.HomCxMap P P L L' (𝟙 P) g
   map_id L := Stacks.HomComplex.TensorHomComparison.HomCxMap_id P L
   map_comp f g := by rw [← Stacks.HomComplex.TensorHomComparison.HomCxMap_comp, Category.id_comp]
@@ -229,7 +229,7 @@ private def comparisonIso {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (P L : C R) [P.IsKProjective] :
     (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj
         (Opposite.op (DerivedCategory.Q.obj P), DerivedCategory.Q.obj L) ≅
-      DerivedCategory.Q.obj (HomComplexR R P L) := by
+      DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R P L) := by
   let r := injectiveResolution L
   haveI := homCxMap_quasiIso P r.ι
   exact (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.mapIso
@@ -387,7 +387,7 @@ end ProjectiveComparison
 
 namespace CurryingAux
 
-open CochainComplex HomComplex HomologicalComplex TensorProduct
+open _root_.CochainComplex HomComplex _root_.HomologicalComplex TensorProduct
 
 /-- The cochain `Φ^n(β)` sends `y` to the image of `β ⊗ y` in the total complex. -/
 private lemma Phiv_v_apply (R : Type u) [CommRing R]
@@ -425,34 +425,34 @@ set_option backward.isDefEq.respectTransparency false
 /-- Composition of derived internal Homs, precomposed with the tensor product of `a` and `b`, is
 the transpose of the composite of `a`, precomposition with the transpose of `b`, and the inverse of
 the currying isomorphism. -/
-theorem composition_map {R : Type u} [CommRing R]
+theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.composition_map {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat R)]
     {K L M A B : DerivedCategory (ModuleCat R)}
-    (a : A ⟶ (hom R).obj (Opposite.op L, M))
-    (b : B ⟶ (hom R).obj (Opposite.op K, L)) :
-    (tensor R).map (a, b) ≫ composition K L M =
-      homEquiv A B ((hom R).obj (Opposite.op K, M))
-        (a ≫ (hom R).map ((homEquiv B K L b).op, 𝟙 M) ≫ (curryingIso B K M).inv) := by
-  have hb : (tensor R).map (b, 𝟙 K) ≫ evaluation K L = homEquiv B K L b := by
-    simpa only [evaluation, Category.comp_id] using
-      ((adjunction R).homEquiv_naturality_left b (𝟙 _)).symm
+    (a : A ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op L, M))
+    (b : B ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, L)) :
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).map (a, b) ≫ Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.composition K L M =
+      Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv A B ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, M))
+        (a ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv B K L b).op, 𝟙 M) ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso B K M).inv) := by
+  have hb : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).map (b, 𝟙 K) ≫ Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L = Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv B K L b := by
+    simpa only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation, Category.comp_id] using
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left b (𝟙 _)).symm
   rw [← hb]
-  have hm : (hom R).map (show (Opposite.op L, M) ⟶
-      (Opposite.op ((tensor R).obj (B, K)), M) from
-        (((tensor R).map (b, 𝟙 K) ≫ evaluation K L).op, 𝟙 M)) =
-      (hom R).map (show (Opposite.op L, M) ⟶
-        (Opposite.op ((tensor R).obj ((hom R).obj (Opposite.op K, L), K)), M) from
-          ((evaluation K L).op, 𝟙 M)) ≫
-        (hom R).map (show
-          (Opposite.op ((tensor R).obj ((hom R).obj (Opposite.op K, L), K)), M) ⟶
-          (Opposite.op ((tensor R).obj (B, K)), M) from
-            (((tensor R).map (b, 𝟙 K)).op, 𝟙 M)) := by
+  have hm : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map (show (Opposite.op L, M) ⟶
+      (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj (B, K)), M) from
+        (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).map (b, 𝟙 K) ≫ Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L).op, 𝟙 M)) =
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map (show (Opposite.op L, M) ⟶
+        (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, L), K)), M) from
+          ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L).op, 𝟙 M)) ≫
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).map (show
+          (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, L), K)), M) ⟶
+          (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj (B, K)), M) from
+            (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).map (b, 𝟙 K)).op, 𝟙 M)) := by
     simp only [← Functor.map_comp, prod_comp, ← op_comp, Category.comp_id]
-  rw [hm, Category.assoc, currying_inv_naturality_left,
-    ← Category.assoc, ← Category.assoc, (adjunction R).homEquiv_dinaturality,
-    (adjunction R).homEquiv_naturality_left]
-  rw [composition, (adjunction R).homEquiv_naturality_left]
-  simp only [← Category.assoc, (adjunction R).tensor_map_comp,
+  rw [hm, Category.assoc, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.currying_inv_naturality_left,
+    ← Category.assoc, ← Category.assoc, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left]
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.composition, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left]
+  simp only [← Category.assoc, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor_map_comp,
     Category.id_comp, Category.comp_id]
 
 section Complexes
@@ -463,8 +463,8 @@ variable {R : Type u} [CommRing R]
 
 /-- The morphism of complexes `K ⊗ L ⟶ M` corresponding to a morphism `K ⟶ Hom(L, M)` under
 currying. -/
-def uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
-    (f : K ⟶ HomComplexR R L M) : K ⊗ L ⟶ M :=
+def _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L M) : K ⊗ L ⟶ M :=
   Cocycle.homOf (Cocycle.mk
     (((Stacks.HomComplex.Currying.curryIso K L M).hom.f 0).hom (Cochain.ofHom f))
     1 rfl (by
@@ -478,8 +478,8 @@ def uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
 
 /-- The components of the cochain of a morphism `K ⟶ Hom(L, M)`, evaluated at `x`, are those of
 the image of `x` in degree `n`. -/
-lemma ofHom_apply_v {K L M : CochainComplex (ModuleCat R) ℤ}
-    (f : K ⟶ HomComplexR R L M) (n m : ℤ) (hnm : n + 0 = m)
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.ofHom_apply_v {K L M : CochainComplex (ModuleCat R) ℤ}
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (n m : ℤ) (hnm : n + 0 = m)
     (x : K.X n) (p q : ℤ) (hpq : p + m = q) :
     (((Cochain.ofHom f).v n m hnm).hom x).v p q hpq =
       ((f.f n).hom x).v p q (by omega) := by
@@ -488,20 +488,20 @@ lemma ofHom_apply_v {K L M : CochainComplex (ModuleCat R) ℤ}
   rw [Cochain.ofHom_v]
 
 /-- The uncurried morphism `uncurry f` sends the image of `x ⊗ y` to `f(x)(y)`. -/
-lemma uncurry_apply {K L M : CochainComplex (ModuleCat R) ℤ}
-    (f : K ⟶ HomComplexR R L M) (r s t : ℤ) (h : r + s = t)
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply {K L M : CochainComplex (ModuleCat R) ℤ}
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (r s t : ℤ) (h : r + s = t)
     (x : K.X r) (y : L.X s) :
-    (uncurry f).f t ((HomologicalComplex.ιTensorObj K L r s t h).hom (x ⊗ₜ[R] y)) =
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry f).f t ((HomologicalComplex.ιTensorObj K L r s t h).hom (x ⊗ₜ[R] y)) =
       (((f.f r).hom x).v s t (by omega)).hom y := by
   convert! Stacks.DerivedTensorHomDiagonal.CurryingAux.curryIso_zero_apply K L M f r s t h x y using
     1
   exact congrArg (fun g : L.X s ⟶ M.X t => g.hom y)
-    (ofHom_apply_v f r (r + 0) rfl x s t (by omega)).symm
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.ofHom_apply_v f r (r + 0) rfl x s t (by omega)).symm
 
 
 /-- Postcomposition with `f : M ⟶ M'` sends a cochain `a` to the cochain with components
 `a.v p q ≫ f.f q`. -/
-lemma postcomp_apply {L M M' : CochainComplex (ModuleCat R) ℤ}
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_apply {L M M' : CochainComplex (ModuleCat R) ℤ}
     (f : M ⟶ M') (n : ℤ) (a : Cochain L M n) (p q : ℤ) (hpq : p + n = q) :
     (((Stacks.HomComplex.TensorHomMap.postcomp R L M M' f).f n).hom a).v p q hpq =
       a.v p q hpq ≫ f.f q :=
@@ -509,17 +509,17 @@ lemma postcomp_apply {L M M' : CochainComplex (ModuleCat R) ℤ}
 
 /-- Precomposition with `f : L' ⟶ L` sends a cochain `a` to the cochain with components
 `f.f p ≫ a.v p q`. -/
-lemma precomp_apply {L' L M : CochainComplex (ModuleCat R) ℤ}
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.precomp_apply {L' L M : CochainComplex (ModuleCat R) ℤ}
     (f : L' ⟶ L) (n : ℤ) (a : Cochain L M n) (p q : ℤ) (hpq : p + n = q) :
     (((Stacks.HomComplex.TensorHomMap.precomp R L' L M f).f n).hom a).v p q hpq =
       f.f p ≫ a.v p q hpq :=
   Cochain.zero_cochain_comp_v _ _ _ _ _
 
 /-- The unit `K ⟶ Hom(L, K ⊗ L)` followed by postcomposition with `uncurry f` is `f`. -/
-lemma Phi_postcomp_uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
-    (f : K ⟶ HomComplexR R L M) :
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.Phi_postcomp_uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     Stacks.HomComplex.TensorHomMap.Phi R K L ≫ Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) M
-      (uncurry f) = f := by
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry f) = f := by
   ext n : 1
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -529,47 +529,47 @@ lemma Phi_postcomp_uncurry {K L M : CochainComplex (ModuleCat R) ℤ}
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro y
-  change ((((Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) M (uncurry f)).f n).hom
+  change ((((Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) M (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry f)).f n).hom
     (Stacks.HomComplex.TensorHomMap.Phiv R K L n x)).v p q hpq).hom y = _
-  rw [postcomp_apply]
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_apply]
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply,
     Stacks.DerivedTensorHomDiagonal.CurryingAux.Phiv_v_apply,
-    uncurry_apply]
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply]
 
 /-- The tensor product `f ⊗ₘ g` sends the image of `x ⊗ y` to the image of `f x ⊗ g y`. -/
-lemma tensorHom_apply {K K' L L' : CochainComplex (ModuleCat R) ℤ}
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply {K K' L L' : CochainComplex (ModuleCat R) ℤ}
     (f : K ⟶ K') (g : L ⟶ L') (p q n : ℤ) (h : p + q = n)
     (x : K.X p) (y : L.X q) :
     (f ⊗ₘ g).f n ((HomologicalComplex.ιTensorObj K L p q n h).hom (x ⊗ₜ[R] y)) =
       (HomologicalComplex.ιTensorObj K' L' p q n h).hom
         ((f.f p).hom x ⊗ₜ[R] (g.f q).hom y) :=
   congrArg (fun k => k.hom (x ⊗ₜ[R] y))
-    (CochainComplex.ιTensorObj_tensorHom R f g p q n h)
+    (Stacks.CochainComplex.ιTensorObj_tensorHom R f g p q n h)
 
 /-- The composition map `Hom(L, M) ⊗ Hom(K, L) ⟶ Hom(K, M)` sends the image of `a ⊗ b` to the
 composite cochain `b.comp a`. -/
-lemma compMor_apply (K L M : CochainComplex (ModuleCat R) ℤ)
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_apply (K L M : CochainComplex (ModuleCat R) ℤ)
     (p q n : ℤ) (h : p + q = n) (a : Cochain L M p) (b : Cochain K L q) :
-    (compMor K L M).f n
-        ((HomologicalComplex.ιTensorObj (HomComplexR R L M) (HomComplexR R K L)
+    (Stacks.compMor K L M).f n
+        ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) (Stacks.CochainComplex.HomComplexR R K L)
           p q n h).hom (a ⊗ₜ[R] b)) = b.comp a (by omega) :=
-  compMor_tmul K L M p q n h a b
+  Stacks.compMor_tmul K L M p q n h a b
 
 /-- Postcomposition with the identity of `L` is the identity of `Hom(K, L)`. -/
-lemma postcomp_id (K L : CochainComplex (ModuleCat R) ℤ) :
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_id (K L : CochainComplex (ModuleCat R) ℤ) :
     Stacks.HomComplex.TensorHomMap.postcomp R K L L (𝟙 L) = 𝟙 _ :=
   Stacks.HomComplex.TensorHomMap.postcomp_id R K L
 
 /-- For `f : B ⟶ Hom(K, L)`, the unit `Hom(L, M) ⟶ Hom(B, Hom(L, M) ⊗ B)`, followed by
 postcomposition with `(𝟙 ⊗ₘ f) ≫ compMor K L M` and the currying isomorphism, is precomposition
 with `uncurry f : B ⊗ K ⟶ L`. -/
-lemma Phi_postcomp_compMor_currying
-    (K L M B : CochainComplex (ModuleCat R) ℤ) (f : B ⟶ HomComplexR R K L) :
-    Stacks.HomComplex.TensorHomMap.Phi R (HomComplexR R L M) B ≫
-        Stacks.HomComplex.TensorHomMap.postcomp R B (HomComplexR R L M ⊗ B) (HomComplexR R K M)
-          ((𝟙 (HomComplexR R L M) ⊗ₘ f) ≫ compMor K L M) ≫
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.Phi_postcomp_compMor_currying
+    (K L M B : CochainComplex (ModuleCat R) ℤ) (f : B ⟶ Stacks.CochainComplex.HomComplexR R K L) :
+    Stacks.HomComplex.TensorHomMap.Phi R (Stacks.CochainComplex.HomComplexR R L M) B ≫
+        Stacks.HomComplex.TensorHomMap.postcomp R B (Stacks.CochainComplex.HomComplexR R L M ⊗ B) (Stacks.CochainComplex.HomComplexR R K M)
+          ((𝟙 (Stacks.CochainComplex.HomComplexR R L M) ⊗ₘ f) ≫ Stacks.compMor K L M) ≫
         (Stacks.HomComplex.Currying.curryIso B K M).hom =
-      Stacks.HomComplex.TensorHomMap.precomp R (B ⊗ K) L M (uncurry f) := by
+      Stacks.HomComplex.TensorHomMap.precomp R (B ⊗ K) L M (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry f) := by
   ext n : 1
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -583,50 +583,50 @@ lemma Phi_postcomp_compMor_currying
   apply TensorProduct.ext'
   intro x y
   change ((((Stacks.HomComplex.Currying.curryIso B K M).hom.f n).hom
-    (((Stacks.HomComplex.TensorHomMap.postcomp R B (HomComplexR R L M ⊗ B) (HomComplexR R K M)
-      ((𝟙 (HomComplexR R L M) ⊗ₘ f) ≫ compMor K L M)).f n).hom
-        (Stacks.HomComplex.TensorHomMap.Phiv R (HomComplexR R L M) B n a))).v p q hpq).hom
+    (((Stacks.HomComplex.TensorHomMap.postcomp R B (Stacks.CochainComplex.HomComplexR R L M ⊗ B) (Stacks.CochainComplex.HomComplexR R K M)
+      ((𝟙 (Stacks.CochainComplex.HomComplexR R L M) ⊗ₘ f) ≫ Stacks.compMor K L M)).f n).hom
+        (Stacks.HomComplex.TensorHomMap.Phiv R (Stacks.CochainComplex.HomComplexR R L M) B n a))).v p q hpq).hom
       ((HomologicalComplex.ιTensorObj B K r s p hrs).hom (x ⊗ₜ[R] y)) =
-    ((((Stacks.HomComplex.TensorHomMap.precomp R (B ⊗ K) L M (uncurry f)).f n).hom a).v p q hpq).hom
+    ((((Stacks.HomComplex.TensorHomMap.precomp R (B ⊗ K) L M (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry f)).f n).hom a).v p q hpq).hom
       ((HomologicalComplex.ιTensorObj B K r s p hrs).hom (x ⊗ₜ[R] y))
   erw [Stacks.HomComplex.Currying.curryIso_hom_apply,
-    postcomp_apply, precomp_apply]
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.precomp_apply]
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply,
     Stacks.DerivedTensorHomDiagonal.CurryingAux.Phiv_v_apply,
-    HomologicalComplex.comp_f, tensorHom_apply, HomologicalComplex.id_f,
-    ModuleCat.id_apply, uncurry_apply]
-  erw [compMor_apply, Cochain.comp_v _ _ _ s p q (by omega) hpq]
+    HomologicalComplex.comp_f, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply, HomologicalComplex.id_f,
+    ModuleCat.id_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply]
+  erw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_apply, Cochain.comp_v _ _ _ s p q (by omega) hpq]
   rfl
 
 set_option maxHeartbeats 800000 in
 -- Tensor generators require reducing the total-complex module instances.
-private lemma compMor_precomp (K K' L I : CochainComplex (ModuleCat R) ℤ)
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_precomp (K K' L I : CochainComplex (ModuleCat R) ℤ)
     (f : K' ⟶ K) :
-    (𝟙 (HomComplexR R L I) ⊗ₘ Stacks.HomComplex.TensorHomMap.precomp R K' K L f) ≫ compMor K' L I =
-      compMor K L I ≫ Stacks.HomComplex.TensorHomMap.precomp R K' K I f := by
+    (𝟙 (Stacks.CochainComplex.HomComplexR R L I) ⊗ₘ Stacks.HomComplex.TensorHomMap.precomp R K' K L f) ≫ Stacks.compMor K' L I =
+      Stacks.compMor K L I ≫ Stacks.HomComplex.TensorHomMap.precomp R K' K I f := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj_ext
   intro p q hpq
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
   intro a b
-  change (compMor K' L I).f n
-    ((𝟙 (HomComplexR R L I) ⊗ₘ Stacks.HomComplex.TensorHomMap.precomp R K' K L f).f n
-      ((HomologicalComplex.ιTensorObj (HomComplexR R L I) (HomComplexR R K L)
+  change (Stacks.compMor K' L I).f n
+    ((𝟙 (Stacks.CochainComplex.HomComplexR R L I) ⊗ₘ Stacks.HomComplex.TensorHomMap.precomp R K' K L f).f n
+      ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L I) (Stacks.CochainComplex.HomComplexR R K L)
         p q n hpq).hom (a ⊗ₜ[R] b))) =
     (Stacks.HomComplex.TensorHomMap.precomp R K' K I f).f n
-      ((compMor K L I).f n
-        ((HomologicalComplex.ιTensorObj (HomComplexR R L I) (HomComplexR R K L)
+      ((Stacks.compMor K L I).f n
+        ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L I) (Stacks.CochainComplex.HomComplexR R K L)
           p q n hpq).hom (a ⊗ₜ[R] b)))
-  rw [tensorHom_apply]
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply]
   simp only [HomologicalComplex.id_f, ModuleCat.id_apply]
-  erw [compMor_apply, compMor_apply]
+  erw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_apply]
   exact Cochain.comp_assoc_of_first_is_zero_cochain (Cochain.ofHom f) b a (by omega)
 
 /-- The tensor--Hom chain map `theta` is the unit `K ⟶ Hom(L, K ⊗ L)`, tensored with
 `Hom(M, L)`, followed by composition. -/
-lemma Phi_tensor_compMor (K L M : CochainComplex (ModuleCat R) ℤ) :
-    (Stacks.HomComplex.TensorHomMap.Phi R K L ⊗ₘ 𝟙 (HomComplexR R M L)) ≫ compMor M L (K ⊗ L) =
+lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.Phi_tensor_compMor (K L M : CochainComplex (ModuleCat R) ℤ) :
+    (Stacks.HomComplex.TensorHomMap.Phi R K L ⊗ₘ 𝟙 (Stacks.CochainComplex.HomComplexR R M L)) ≫ Stacks.compMor M L (K ⊗ L) =
       Stacks.HomComplex.TensorHomComparison.theta K L M := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj_ext
@@ -634,16 +634,16 @@ lemma Phi_tensor_compMor (K L M : CochainComplex (ModuleCat R) ℤ) :
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
   intro x a
-  change (compMor M L (K ⊗ L)).f n
-    ((Stacks.HomComplex.TensorHomMap.Phi R K L ⊗ₘ 𝟙 (HomComplexR R M L)).f n
-      ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n hpq).hom
+  change (Stacks.compMor M L (K ⊗ L)).f n
+    ((Stacks.HomComplex.TensorHomMap.Phi R K L ⊗ₘ 𝟙 (Stacks.CochainComplex.HomComplexR R M L)).f n
+      ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n hpq).hom
         (x ⊗ₜ[R] a))) =
     (Stacks.HomComplex.TensorHomComparison.theta K L M).f n
-      ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n hpq).hom
+      ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n hpq).hom
         (x ⊗ₜ[R] a))
-  rw [tensorHom_apply]
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply]
   simp only [HomologicalComplex.id_f, ModuleCat.id_apply]
-  erw [compMor_apply]
+  erw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.compMor_apply]
   apply Cochain.ext
   intro r s hrs
   apply ModuleCat.hom_ext

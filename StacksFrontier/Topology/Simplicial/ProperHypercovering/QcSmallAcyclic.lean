@@ -81,7 +81,7 @@ theorem isZero_rightDerived_qcSmallOpensPushforward_succ
     (hq : 0 < q) :
     IsZero ((((qcSmallOpensFunctor S X).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (Opens.grothendieckTopology X.obj.obj) (S.qcSite.smallOverTopology X)).rightDerived q).obj
-        ((Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X)).obj F)) := by
+        ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X)).obj F)) := by
   let E := S.qcSite.smallOverSheafEquiv X AddCommGrpCat.{u + 1}
   have : HasSheafify (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u + 1} :=
     hasSheafify_opens_succ S X
@@ -91,13 +91,13 @@ theorem isZero_rightDerived_qcSmallOpensPushforward_succ
   have := qcTopologicalAbelianDirectImage_preservesFiniteLimits.{u, w, 0} S X
   have : E.inverse.Additive := Functor.additive_of_preserves_binary_products _
   have hbase := isZero_rightDerived_qcTopologicalAbelianDirectImage.{u, w, 0} S X F q hq
-  have e₁ := (Functor.rightDerivedIsoOfSquare E.inverse
+  have e₁ := (CategoryTheory.Functor.rightDerivedIsoOfSquare E.inverse
     ((qcSmallOpensFunctor S X).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (Opens.grothendieckTopology X.obj.obj) (S.qcSite.smallOverTopology X))
     (qcTopologicalAbelianDirectImage.{u, w, 0} S X) (𝟭 _)
     (Functor.rightUnitor _ ≪≫ (smallOverInverseCompDirectImageIso S X).symm) q).app
-      ((Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X)).obj F)
-  have e₂ : E.inverse.obj ((Sites.abelianInverseImage
+      ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X)).obj F)
+  have e₂ : E.inverse.obj ((CategoryTheory.Sites.abelianInverseImage
       (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X)).obj F) ≅
         (qcTopologicalAbelianInverseImage.{u, w, 0} S X).obj F :=
     E.inverse.mapIso ((smallAbelianInverseImageIsoLarge S X).app F) ≪≫ E.unitIso.symm.app _
@@ -115,7 +115,7 @@ theorem isZero_rightDerived_qcSmallOpensPushforward
     (F : Sheaf (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}) (q : ℕ) (hq : 0 < q) :
     IsZero ((((qcSmallOpensFunctor S X).sheafPushforwardContinuous AddCommGrpCat.{u}
       (Opens.grothendieckTopology X.obj.obj) (S.qcSite.smallOverTopology X)).rightDerived q).obj
-        ((Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)) := by
+        ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)) := by
   -- The lift to `u + 1` sits above the universes of the small model and of the space, where
   -- Mathlib's plus construction does not reach: sheafification and local bijectivity there are
   -- named here.
@@ -130,13 +130,13 @@ theorem isZero_rightDerived_qcSmallOpensPushforward
   have e₁ := (rightDerivedSheafPushforwardContinuousULiftIso.{u + 1, u}
     (Opens.grothendieckTopology X.obj.obj) (S.qcSite.smallOverTopology X)
     (qcSmallOpensFunctor S X) q).app
-      ((Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)
+      ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F)
   have e₂ := ((smallAbelianInverseImageULiftIso S X).app F).symm
   have hbig := isZero_rightDerived_qcSmallOpensPushforward_succ S X (L.obj F) q hq
   have hL : IsZero (L.obj ((((qcSmallOpensFunctor S X).sheafPushforwardContinuous
       AddCommGrpCat.{u} (Opens.grothendieckTopology X.obj.obj)
       (S.qcSite.smallOverTopology X)).rightDerived q).obj
-        ((Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F))) :=
+        ((CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X)).obj F))) :=
     hbig.of_iso (e₁ ≪≫ (((qcSmallOpensFunctor S X).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} (Opens.grothendieckTopology X.obj.obj)
       (S.qcSite.smallOverTopology X)).rightDerived q).mapIso e₂)

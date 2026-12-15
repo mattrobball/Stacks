@@ -83,6 +83,7 @@ discharge it from [Stacks, Tag 07LD].
 * [Stacks Project, Lemma 60.19.3, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -92,9 +93,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -235,7 +236,7 @@ zero-form, which is closed by
 `1`, so `Crystalline.completedTensorUnitEquiv` carries `1 ⊗ ω₀` to the image of `1`. -/
 public theorem adicCompletion_of_one_eq_zero_of_isZero_homology (b : ℕ)
     (h : IsZero (((E.structurePair p).degreeDeRhamComplex b).homology 0)) :
-    AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p) (E.completedRing p b) 1 = 0 := by
+    AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (E.completedRing p b) 1 = 0 := by
   have hz := (E.structurePair p).eq_zero_of_isZero_homology_zero b h (1 : E.completedRing p b)
     (completedUnitZeroForm p A (E.dividedPowers b)) (E.structureNabla_one p b)
     (completedDividedPowerDeRham_completedUnitZeroForm p A (E.dividedPowers b))
@@ -244,7 +245,7 @@ public theorem adicCompletion_of_one_eq_zero_of_isZero_homology (b : ℕ)
     (completedUnitZeroForm p A (E.dividedPowers b))
   rw [hz, map_zero, E.formsZeroEquiv_completedUnitZeroForm p b] at hval
   have hone : (1 : E.completedRing p b) • (1 : E.completedRing p b) = 1 := one_smul _ _
-  exact (congrArg (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+  exact (congrArg (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
     (E.completedRing p b)) hone.symm).trans hval.symm
 
 /-- **The antecedent of `Crystalline.CosimplicialCompletedPair.acyclic_flip_X_of_ne_zero` makes
@@ -258,13 +259,13 @@ public theorem isUnit_natCast_of_isZero_homology (b : ℕ)
     (h : IsZero (((E.structurePair p).degreeDeRhamComplex b).homology 0)) :
     IsUnit (p : E.completedRing p b) := by
   have hzero : (Submodule.Quotient.mk (1 : E.completedRing p b) :
-      E.completedRing p b ⧸ ((pAdicIdeal (A := E.completedRing p b) p) ^ 1 • ⊤ :
+      E.completedRing p b ⧸ ((DividedPowers.pAdicIdeal (A := E.completedRing p b) p) ^ 1 • ⊤ :
         Submodule (E.completedRing p b) (E.completedRing p b))) = 0 :=
-    congrArg (fun z : AdicCompletion (pAdicIdeal (A := E.completedRing p b) p)
+    congrArg (fun z : AdicCompletion (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b) => z.val 1)
       (E.adicCompletion_of_one_eq_zero_of_isZero_homology p b h)
   rw [Submodule.Quotient.mk_eq_zero, pow_one] at hzero
-  have h1 : (1 : E.completedRing p b) ∈ pAdicIdeal (A := E.completedRing p b) p :=
+  have h1 : (1 : E.completedRing p b) ∈ DividedPowers.pAdicIdeal (A := E.completedRing p b) p :=
     Submodule.smul_induction_on hzero (fun c hc _ _ => Ideal.mul_mem_right _ _ hc)
       (fun _ _ ha hb => Submodule.add_mem _ ha hb)
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp h1
@@ -275,3 +276,4 @@ end CosimplicialDPAlgebra
 end Crystalline
 
 end
+end Stacks

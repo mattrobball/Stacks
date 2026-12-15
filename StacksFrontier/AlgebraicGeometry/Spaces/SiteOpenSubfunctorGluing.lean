@@ -29,13 +29,15 @@ glues on all schemes over a base and so produces a representing scheme with no s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (G : Sheaf (BigFppfOver.topology B S hS) (Type u)) {ι : Type u}
   (F : ι → Subfunctor G.obj) (Y : ι → BigFppfOver B S hS)
   (R : ∀ i, (F i).toFunctor.RepresentableBy (Y i))
@@ -54,7 +56,7 @@ theorem map_openSubHom_mem (i : ι) (T : BigFppfOver B S hS) (x : G.obj.obj (op 
       (F i).obj (op (BigFppfOver.openSubObj B S hS T (W i T x))) :=
   (hW i T _ x _).2 fun t => by
     rw [openSubHom_toScheme]
-    exact (Scheme.Opens.range_ι (W i T x) ▸ (⟨t, rfl⟩ : (W i T x).ι t ∈ Set.range (W i T x).ι) :
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι (W i T x) ▸ (⟨t, rfl⟩ : (W i T x).ι t ∈ Set.range (W i T x).ι) :
       (W i T x).ι t ∈ ((W i T x) : Set _))
 
 include hW in
@@ -109,8 +111,9 @@ theorem presheaf_subfunctorOpenChart (i : ι) :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (G : Sheaf (BigFppfOver.topology B S hS) (Type u)) {ι : Type u}
   (F : ι → Subfunctor G.obj) (Yr : ι → BigFppfOver B S hS)
   (R : ∀ i, (F i).toFunctor.RepresentableBy (Yr i))
@@ -125,7 +128,7 @@ include hW hcov in
 /-- The charts of a covering family of open subfunctors are jointly locally surjective. -/
 theorem isLocallySurjective_sigmaDesc_subfunctorOpenChart :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc (subfunctorOpenChart G F Yr R)) := by
+      (Limits.Sigma.desc (subfunctorOpenChart G F Yr R)) := by
   refine ⟨fun {T} x => ?_⟩
   refine GrothendieckTopology.superset_covering _ ?_
     (BigFppfOver.sieve_ofArrows_mem_topology_of_jointlySurjective B S hS
@@ -133,7 +136,7 @@ theorem isLocallySurjective_sigmaDesc_subfunctorOpenChart :
       (fun i => BigFppfOver.openSubHom B S hS T (W i T x))
       (fun i => by rw [openSubHom_toScheme]; infer_instance)
       (fun t => (hcov T x t).imp fun i hi => by
-        rwa [openSubHom_toScheme, Scheme.Opens.range_ι]))
+        rwa [openSubHom_toScheme, AlgebraicGeometry.Scheme.Opens.range_ι]))
   rw [Sieve.ofArrows, Sieve.generate_le_iff]
   rintro Z g ⟨i⟩
   have hmem := map_openSubHom_mem G F W hW i T x
@@ -148,15 +151,15 @@ include hW in
 /-- **The glued scheme lies in the site** when the index type and the representing objects are
 bounded by one cardinal below the cutoff. -/
 theorem contains_glued_subfunctorOpenChart (c : Cardinal.{u}) (hc : c < B.cutoff)
-    (hι : #ι ≤ c) (hY : ∀ i, ((BigFppfOver.toScheme B S hS).obj (Yr i)).size ≤ c) :
+    (hι : #ι ≤ c) (hY : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Yr i))) ≤ c) :
     B.Contains (schemeGlueData (subfunctorOpenChart G F Yr R)
       (presheaf_subfunctorOpenChart G F Yr R W hW)).glued := by
   set D := schemeGlueData (subfunctorOpenChart G F Yr R)
     (presheaf_subfunctorOpenChart G F Yr R W hW)
   rcases isEmpty_or_nonempty D.J with hJe | hJn
   · have : IsEmpty D.glued := ⟨fun x ↦ (D.ι_jointly_surjective x).elim fun i _ ↦ hJe.elim i⟩
-    have e : D.glued ≅ (∅ : Scheme.{u}) :=
-      (isInitialOfIsEmpty (X := D.glued)).uniqueUpToIso emptyIsInitial
+    have e : D.glued ≅ (∅ : AlgebraicGeometry.Scheme.{u}) :=
+      (AlgebraicGeometry.isInitialOfIsEmpty (X := D.glued)).uniqueUpToIso AlgebraicGeometry.emptyIsInitial
     exact lt_of_le_of_lt ((Scheme.size_congr e).trans_le Scheme.size_empty_le_aleph0)
       B.aleph0_lt_cutoff
   · have hcov' : ⨆ i, (D.ι i).opensRange = ⊤ := by
@@ -174,7 +177,7 @@ point `ξ ∈ G(T)` by an open `W i T ξ` of `T`, these opens covering `T`, is r
 object of the site, provided the index type and the representing objects are bounded by one
 cardinal below the cutoff. -/
 theorem isRepresentable_of_openSubfunctors (c : Cardinal.{u}) (hc : c < B.cutoff)
-    (hι : #ι ≤ c) (hY : ∀ i, ((BigFppfOver.toScheme B S hS).obj (Yr i)).size ≤ c) :
+    (hι : #ι ≤ c) (hY : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Yr i))) ≤ c) :
     G.obj.IsRepresentable :=
   isRepresentable_of_openCover_of_contains (subfunctorOpenChart G F Yr R)
     (presheaf_subfunctorOpenChart G F Yr R W hW)
@@ -182,3 +185,4 @@ theorem isRepresentable_of_openSubfunctors (c : Cardinal.{u}) (hc : c < B.cutoff
     (isLocallySurjective_sigmaDesc_subfunctorOpenChart G F Yr R W hW hcov)
 
 end AlgebraicGeometry.Space
+end Stacks

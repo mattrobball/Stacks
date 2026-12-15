@@ -100,17 +100,19 @@ no 06NF attribute is carried.
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The open subspace swept out by an étale morphism -/
 
@@ -127,25 +129,25 @@ of the subspace is by construction the image of `|A|`. -/
 theorem isOpenSubspace_etale_surjective_lift_openSubspaceOfPoints_range
     {A F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hA : IsAlgebraicSpace B S hS A)
     (hF : IsAlgebraicSpace B S hS F) (g : A ⟶ F)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     IsOpenSubspace B S hS
         (openSubspaceOfPoints B S hS F (Set.range (pointsMap B S hS A g))) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
         (Subfunctor.lift g (range_le_openSubspaceOfPoints_range_pointsMap g)) ∧
       Function.Surjective (pointsMap B S hS A
         (Subfunctor.lift g (range_le_openSubspaceOfPoints_range_pointsMap g))) := by
-  have _hE : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _hE : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-  have _hQ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+  have _hQ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine ⟨isOpenSubspace_openSubspaceOfPoints B S hS hF _
       (isOpen_range_pointsMap_of_isEtale B S hS g hA hF
         (isEtale_of_presheaf_etale B S hS hg)),
-    MorphismProperty.presheaf_of_comp_mono _
+    CategoryTheory.MorphismProperty.presheaf_of_comp_mono _
       (m := (openSubspaceOfPoints B S hS F (Set.range (pointsMap B S hS A g))).ι) hg,
     isSurjective_lift_openSubspaceOfPoints_range B S hS g⟩
 
@@ -174,17 +176,17 @@ parts are proved in
 theorem isOpenSubspace_etale_surjective_lift_openSubspaceOfPoints_range_yoneda
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsOpenSubspace B S hS
         (openSubspaceOfPoints B S hS X
           (Set.range (pointsMap B S hS (yoneda.obj U) f))) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
         (Subfunctor.lift f (range_le_openSubspaceOfPoints_range_pointsMap f)) ∧
       Function.Surjective (pointsMap B S hS (yoneda.obj U)
         (Subfunctor.lift f (range_le_openSubspaceOfPoints_range_pointsMap f))) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
         (Subfunctor.lift f (range_le_openSubspaceOfPoints_range_pointsMap f)) :=
   have h := isOpenSubspace_etale_surjective_lift_openSubspaceOfPoints_range B S hS
@@ -222,13 +224,13 @@ theorem exists_zariskiCovering_affine_etale_chart
       (b : ∀ i, yoneda.obj (W i) ⟶ (X i).toFunctor),
       (∀ i, IsOpenSubspace B S hS (X i)) ∧
       (⋃ i, Set.range (pointsMap B S hS (X i).toFunctor (X i).ι)) = Set.univ ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (b i)) ∧
       (∀ i, Function.Surjective (pointsMap B S hS (yoneda.obj (W i)) (b i))) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (b i)) ∧
-      (∀ i, ∃ V : S.Opens, IsAffineOpen V ∧
+      (∀ i, ∃ V : S.Opens, AlgebraicGeometry.IsAffineOpen V ∧
         (∀ y : (BigFppfOver.toScheme B S hS).obj (W i),
           (B.inclusion.map (W i).hom) y ∈ V) ∧
         ∀ (T : BigFppfOver B S hS) (_x : (X i).toFunctor.obj (Opposite.op T))
@@ -263,17 +265,18 @@ theorem exists_zariskiCovering_affine_etale_chart
     have hstr : ∀ {P Q : BigFppfOver B S hS} (φ : P ⟶ Q) (p : (BigFppfOver.toScheme B S hS).obj P),
         (B.inclusion.map P.hom) p =
           (B.inclusion.map Q.hom) ((BigFppfOver.toScheme B S hS).map φ p) := fun φ p ↦ by
-      rw [← Scheme.Hom.comp_apply, _root_.AlgebraicGeometry.toScheme_map_comp_inclusion_hom]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, toScheme_map_comp_inclusion_hom]
     have hWV : ∀ y : (BigFppfOver.toScheme B S hS).obj (W i),
         (B.inclusion.map (W i).hom) y ∈ V := fun y ↦ by
       rw [hstr (j i) y]
       exact hVover y
     refine ⟨V, hV, hWV, fun T x t ↦ ?_⟩
     have hbs := (hkey i).2.2.2
-    obtain ⟨p, rfl⟩ := (hbs.property_snd (yonedaEquiv.symm x) : Surjective _).surj t
+    obtain ⟨p, rfl⟩ := (hbs.property_snd (yonedaEquiv.symm x) : AlgebraicGeometry.Surjective _).surj t
     rw [← hstr (hbs.rep.snd _) p, hstr (yoneda.preimage (hbs.rep.fst _)) p]
     exact hWV _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

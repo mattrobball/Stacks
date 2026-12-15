@@ -25,7 +25,8 @@ of thickenings (Remark 0D1P).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -51,8 +52,9 @@ local instance (priority := high)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The cast `g^*𝒞 = g'^*𝒞` along `g = g'`, on the model, carries the pulled-back section `g^*t`
 to `g'^*t`, on the unit section. -/
@@ -81,7 +83,7 @@ namespace ProperFlatLift
 
 open Deformation.Artin Deformation.ToposThickening
 
-variable {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {A' : Type u} [CommRing A'] (D : SquareZeroThickening A B S hS toS hA A')
@@ -119,3 +121,4 @@ abbrev chartIdealGeneratorSection (k : D.kernel)
 end ProperFlatLift
 
 end AlgebraicGeometry.Space
+end Stacks

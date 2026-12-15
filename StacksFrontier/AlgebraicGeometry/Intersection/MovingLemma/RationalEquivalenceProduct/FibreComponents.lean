@@ -65,7 +65,7 @@ theorem exists_mem_irreducibleComponents_topologicalKrullDim_eq {Q X Y : Scheme.
   have h1 : topologicalKrullDim ↥(e '' c) = topologicalKrullDim ↥c :=
     (IsHomeomorph.topologicalKrullDim_eq _ (e.image c).isHomeomorph).symm
   have h2 : topologicalKrullDim ↥(Subtype.val '' c) = topologicalKrullDim ↥c :=
-    topologicalKrullDim_image_eq_of_isEmbedding Topology.IsEmbedding.subtypeVal c
+    AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding Topology.IsEmbedding.subtypeVal c
   rw [h1, h2]
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S)
@@ -73,7 +73,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation 
 
 /-- **Every irreducible component of an effective Cartier divisor of an integral member of the
 family has dimension one less than the member.** -/
-theorem topologicalKrullDim_component_of_isEffectiveCartierDivisor [IsIntegral W.subscheme]
+theorem topologicalKrullDim_component_of_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral W.subscheme]
     {r : ℤ} (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1)
     (D : W.subscheme.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
@@ -87,7 +87,7 @@ theorem topologicalKrullDim_component_of_isEffectiveCartierDivisor [IsIntegral W
       ⟨c, hc.1, isClosed_of_mem_irreducibleComponents c hc⟩ = r :=
     WithBotTop.coe_injective hdelta
   rw [deltaDimension] at hdelta'
-  have hcl := topologicalKrullDim_closure_eq_toNat_relativeDimension k
+  have hcl := AlgebraicGeometry.topologicalKrullDim_closure_eq_toNat_relativeDimension k
     (D.subschemeι ≫ familyBase p W) hc.1.genericPoint
   rw [hdelta', (hc.1.isGenericPoint_genericPoint
     (isClosed_of_mem_irreducibleComponents c hc)).def] at hcl
@@ -95,7 +95,7 @@ theorem topologicalKrullDim_component_of_isEffectiveCartierDivisor [IsIntegral W
 
 /-- Components of a set `S ⊆ X` whose image under a section `σ` is the support of an effective
 Cartier divisor `D` of `W` have dimension `r`. -/
-private theorem topologicalKrullDim_component_of_image_support_eq [IsIntegral W.subscheme]
+private theorem topologicalKrullDim_component_of_image_support_eq [AlgebraicGeometry.IsIntegral W.subscheme]
     {r : ℤ} (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1)
     (D : W.subscheme.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
@@ -114,7 +114,7 @@ private theorem topologicalKrullDim_component_of_image_support_eq [IsIntegral W.
 
 /-- **Every irreducible component of the zero fibre has dimension `r`.** For `W ⊆ X × ℙ¹`
 integral of relative dimension `r + 1`, not contained in the zero section. -/
-theorem topologicalKrullDim_component_zeroFiber [IsIntegral W.subscheme] {r : ℤ}
+theorem topologicalKrullDim_component_zeroFiber [AlgebraicGeometry.IsIntegral W.subscheme] {r : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p))
@@ -126,7 +126,7 @@ theorem topologicalKrullDim_component_zeroFiber [IsIntegral W.subscheme] {r : �
     (image_support_zeroDivisor_eq_image_support_zeroFiber p W) hc
 
 /-- **Every irreducible component of the infinity fibre has dimension `r`.** -/
-theorem topologicalKrullDim_component_infinityFiber [IsIntegral W.subscheme] {r : ℤ}
+theorem topologicalKrullDim_component_infinityFiber [AlgebraicGeometry.IsIntegral W.subscheme] {r : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1)
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection p))

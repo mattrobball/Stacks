@@ -112,7 +112,7 @@ cannot discharge that hypothesis.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -181,7 +181,7 @@ acyclicity is read off the `ℕ`-indexed right derived functors by
 @[ega "0 12.2.4" "partial"]
 theorem rightAcyclic_modulePushforward_obj_of_injective
     (I : SheafOfModules.{u} (structureSheafRing X)) (hI : Injective I) :
-    (modulePushforward g).rightAcyclic ((modulePushforward f).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward g) ((modulePushforward f).obj I)) := by
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
   refine (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n _).2 ?_
@@ -207,13 +207,13 @@ def derivedPushforwardPlusCompIso :
     (modulePushforward (f ≫ g)).rightDerivedFunctorPlus ≅
       (modulePushforward f).rightDerivedFunctorPlus ⋙
         (modulePushforward g).rightDerivedFunctorPlus :=
-  have _ : IsIso (Functor.rightDerivedFunctorPlusComp
+  have _ : IsIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp
       (modulePushforward f) (modulePushforward g)) :=
     Stacks.Cohomology.AcyclicCollapse.isIso_derivedComposition _ _
       (fun I hI => rightAcyclic_modulePushforward_obj_of_injective f g I hI)
   Stacks.Cohomology.HigherDirectImagePresheaf.rightDerivedFunctorPlusNatIsoOfIso
       (Stacks.Cohomology.RelativeMayerVietoris.pushforwardCompIso f g) ≪≫
-    asIso (Functor.rightDerivedFunctorPlusComp
+    asIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp
       (modulePushforward f) (modulePushforward g))
 
 /-! ### [Stacks, Tag 01F6]: the relative Leray spectral sequence -/
@@ -245,7 +245,7 @@ theorem exists_spectralSequence_relativeLeray
       (∀ n : ℤ, Nonempty (K.X.homology n ≅
         (DerivedCategory.Plus.homologyFunctor _ n).obj
           ((modulePushforward (f ≫ g)).rightDerivedFunctorPlus.obj M))) ∧
-      K.filtration.IsDegreewiseFinite ∧
+      (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) ∧
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (K.X.X n))
         (_ : ∀ p n : ℤ, Fil p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
         (Zc : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
@@ -261,7 +261,7 @@ theorem exists_spectralSequence_relativeLeray
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : Dc r p n ⊓ Zc r p n ≤ Zc r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          ((modulePushforward g).rightDerivedPlus p).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g) p)).obj
             ((DerivedCategory.Plus.homologyFunctor _ q).obj
               ((modulePushforward f).rightDerivedFunctorPlus.obj M)))) ∧
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
@@ -307,8 +307,8 @@ theorem exists_spectralSequence_relativeLeray_obj
     (F : SheafOfModules.{u} (structureSheafRing X)) :
     ∃ K : FilteredObject (CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ) ℤᵒᵖ,
       (∀ n : ℤ, Nonempty (K.X.homology n ≅
-        ((modulePushforward (f ≫ g)).rightDerivedPlus n).obj F)) ∧
-      K.filtration.IsDegreewiseFinite ∧
+        ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward (f ≫ g)) n)).obj F)) ∧
+      (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) ∧
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (K.X.X n))
         (_ : ∀ p n : ℤ, Fil p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
         (Zc : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
@@ -324,8 +324,8 @@ theorem exists_spectralSequence_relativeLeray_obj
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : Dc r p n ⊓ Zc r p n ≤ Zc r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          ((modulePushforward g).rightDerivedPlus p).obj
-            (((modulePushforward f).rightDerivedPlus q).obj F))) ∧
+          ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g) p)).obj
+            (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) q)).obj F))) ∧
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ FH n a = ⊤ ∧ FH n b = ⊥) ∧
         (∀ p q : ℤ, ∃ b : ℤ, ∀ (r : ℤ) (hr : 0 ≤ r), b ≤ r →

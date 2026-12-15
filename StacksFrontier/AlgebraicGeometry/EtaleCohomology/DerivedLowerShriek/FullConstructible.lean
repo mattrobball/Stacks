@@ -40,8 +40,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- The cohomology sheaves of a torsion sheaf placed in degree `0` are torsion. -/
 theorem isTorsionEtaleModule_homology_singleFunctor {Λ : Type} [Ring Λ] {X : Scheme.{u}}
@@ -56,7 +56,7 @@ theorem isTorsionEtaleModule_homology_singleFunctor {Λ : Type} [Ring Λ] {X : S
   · exact isTorsionEtaleModule_of_isZero Λ X
       (DerivedCategory.Plus.isZero_homology_of_isLE _ 0 q hq)
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Stacks 0GL0 for sheaves over a Noetherian ring, from Stacks 0GKV and Stacks 09YU.** Let
 `f : X ⟶ Y` be a separated, locally finitely presented, quasi-compact morphism of schemes of `B`
@@ -70,7 +70,7 @@ applies. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isTorsion_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -78,11 +78,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isTorsion_of_s
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     {X Y : B.Scheme} [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (f : X.obj ⟶ Y.obj)
     [IsSeparated f] [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F)
     (ht : IsTorsionEtaleModule Λ X.obj F) (n : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ n).obj
@@ -100,7 +100,7 @@ sheaf of `Rf_! K` is constructible: the dévissage of Stacks 015J reduces it to 
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_plus_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -108,11 +108,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_plus_of_stages
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     {X Y : B.Scheme} [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (f : X.obj ⟶ Y.obj)
     [IsSeparated f] [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : ∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
         ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧
@@ -135,7 +135,7 @@ torsion. Then every cohomology sheaf of `Rf_! F` is constructible. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -143,11 +143,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_sta
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     (Y : B.Scheme) [IsAffine Y.obj] (X : B.Scheme)
     (ι : X.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) Y.obj) [IsIso ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (F : EtaleModules.{u, 0} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (ht : IsTorsionEtaleModule Λ X.obj F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -166,7 +166,7 @@ immersion, `f = ι ≫ (𝔸¹_Y ⟶ Y)` the structure morphism of `U`, `j` a co
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_openAffineLine_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -174,11 +174,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_openAffineLine_of
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
-    (Y : B.Scheme) [IsNoetherian Y.obj] [IsAffine Y.obj] (U : B.Scheme)
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
+    (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] [IsAffine Y.obj] (U : B.Scheme)
     (ι : U.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) Y.obj) [IsOpenImmersion ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (F : EtaleModules.{u, 0} Λ U.obj)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.obj.smallEtaleTopology F) (k : ℤ) :
@@ -190,9 +190,9 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_openAffineLine_of
   have : IsLocallyNoetherian (AffineSpace (ULift.{u} (Fin 1)) Y.obj) :=
     LocallyOfFiniteType.isLocallyNoetherian π
   have hc : IsBigSiteConstructibleEtaleModule B U Λ F := by
-    let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B U Λ
-    exact isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B U Λ _
-      ((SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B U Λ F).mpr hF)
+    let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B U Λ
+    exact AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B U Λ _
+      ((AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B U Λ F).mpr hF)
   exact isConstructibleEtaleModule_homology_derivedLowerShriek_of_torsion B Λ m hm hΛ h0GKV
     (h09YU Λ) (ι ≫ π) j F hc k
 
@@ -202,7 +202,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_openAffineLine_of
 extension by zero `j_!` is exact on both sides, and the derived direct image on `D⁺` is the
 restriction of the one on `D` (`CategoryTheory.Functor.boundedDerivedIso`). -/
 theorem nonempty_ι_obj_derivedLowerShriek_iso (Λ : Type) [Ring Λ] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+    (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (E : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) :
     Nonempty (DerivedCategory.Plus.ι.obj ((derivedLowerShriek.{u, 0} f j Λ).obj E) ≅
       (derivedLowerShriekUnbounded.{u, 0} f j Λ).obj (DerivedCategory.Plus.ι.obj E)) := by
@@ -211,14 +211,14 @@ theorem nonempty_ι_obj_derivedLowerShriek_iso (Λ : Type) [Ring Λ] {X Y : Sche
   let α := Stacks.Injectives.KInjectiveResolution.homotopyCategoryUnit F RF
     (etaleModuleDerivedDirectImageUnboundedUnit.{u, 0} Λ j.toBase)
   let J := etaleModuleExtensionByZero.{u, 0} Λ j.immersion
-  let e₁ := (Functor.boundedDerivedIso F RF α
+  let e₁ := (CategoryTheory.Functor.boundedDerivedIso F RF α
     (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _)).app
       ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j.immersion).obj E)
   let e₂ : DerivedCategory.Plus.ι.obj
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j.immersion).obj E) ≅
       (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ j.immersion).obj
         (DerivedCategory.Plus.ι.obj E) :=
-    DerivedCategory.Plus.ι.mapIso (J.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.app E) ≪≫
+    DerivedCategory.Plus.ι.mapIso ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus J).app E) ≪≫
       ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, 0} Λ j.immersion).app
         (DerivedCategory.Plus.ι.obj E)).symm
   exact ⟨e₁ ≪≫ RF.mapIso e₂⟩
@@ -234,7 +234,7 @@ constructible. Then every cohomology sheaf of `Rf_! K` is constructible. By Stac
 theorem isConstructibleEtaleModule_homology_derivedLowerShriekUnbounded_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -242,11 +242,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriekUnbounded_of_stage
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     {X Y : B.Scheme} [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (f : X.obj ⟶ Y.obj)
     [IsSeparated f] [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) (K : DerivedCategory (EtaleModules.{u, 0} Λ X.obj))
     (hK : ∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
       ((DerivedCategory.homologyFunctor _ q).obj K))
@@ -254,7 +254,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriekUnbounded_of_stage
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.homologyFunctor _ n).obj
       ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K)) := by
   have : CompactSpace j.space := QuasiCompact.compactSpace_of_compactSpace j.toBase
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_fiber_le j.toBase
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le j.toBase
   let N : ℤ := (2 * d : ℕ)
   let t := DerivedCategory.TStructure.t (C := EtaleModules.{u, 0} Λ X.obj)
   let H := DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ Y.obj) n
@@ -278,7 +278,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriekUnbounded_of_stage
     by_cases hq : q < n - N
     · exact isConstructibleEtaleModule_of_isZero B Λ X
         (DerivedCategory.isZero_of_isGE K₂ (n - N) q hq)
-    have := DerivedCategory.isIso_homologyMap_truncGEπ_app (n - N) q (by omega) K₁
+    have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (n - N) q (by omega) K₁
     refine IsBigSiteConstructibleEtaleModule.of_iso B Λ
       (asIso ((DerivedCategory.homologyFunctor _ q).map ((t.truncGEπ (n - N)).app K₁))) ?_
     by_cases hqn : n < q

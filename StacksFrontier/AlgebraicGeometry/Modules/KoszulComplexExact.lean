@@ -31,8 +31,8 @@ universe u
 namespace Stacks.KoszulStalk
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (φ : M ⟶ SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (φ : M ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 section Dual
 
@@ -55,12 +55,12 @@ theorem stalkDual_germ (x : ↥X) (W : Opens ↥X) (hx : x ∈ W) (t : M.val.obj
 end Dual
 
 variable (A : SheafOfModules.GradedAlgebra.{u, u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
 
 /-- The short complex `⋀ⁿ⁺² 𝒱 ⟶ ⋀ⁿ⁺¹ 𝒱 ⟶ ⋀ⁿ 𝒱` of the Koszul complex of `φ`. -/
 def koszulShortComplex (n : ℕ) :
-    ShortComplex (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+    ShortComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   ShortComplex.mk (SheafOfModules.exteriorContraction M A gen hA φ (n + 1))
     (SheafOfModules.exteriorContraction M A gen hA φ n)
     (SheafOfModules.exteriorContraction_comp_exteriorContraction M A gen hA φ n)
@@ -106,21 +106,21 @@ open Stacks.KoszulStalk
 variable {X : Scheme.{u}} (V : X.Modules) (φ : V ⟶ SheafOfModules.unit X.ringCatSheaf)
 
 /-- **The Koszul complex of `φ` is exact at `⋀ⁿ⁺¹ 𝒱` when it is so at every stalk.** -/
-theorem exactAt_koszulChain_of_stalk (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exactAt_koszulChain_of_stalk (n : ℕ)
     (h : ∀ x : X, ∀ z,
-      exteriorPower.contraction (stalkDual (Osharp := X.sheaf) (M := V) φ x) n z = 0 →
-        ∃ w, exteriorPower.contraction (stalkDual (Osharp := X.sheaf) (M := V) φ x) (n + 1) w = z) :
-    (koszulChain V φ).ExactAt (n + 1) := by
+      Stacks.exteriorPower.contraction (stalkDual (Osharp := X.sheaf) (M := V) φ x) n z = 0 →
+        ∃ w, Stacks.exteriorPower.contraction (stalkDual (Osharp := X.sheaf) (M := V) φ x) (n + 1) w = z) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp)]
-  have hex := exact_exteriorContraction_of_stalk (Osharp := X.sheaf) φ (exteriorAlgebra V)
-    (exteriorGenerator V) (isExteriorAlgebra_exteriorAlgebra V) n h
-  have h1 : (koszulChain V φ).d (n + 2) (n + 1) = koszulContraction V φ (n + 1) :=
-    ChainComplex.of_d (fun n => exteriorPower V ((n : ℕ) : ℤ)) (koszulContraction V φ) (n + 1)
-  have h2 : (koszulChain V φ).d (n + 1) n = koszulContraction V φ n :=
-    ChainComplex.of_d (fun n => exteriorPower V ((n : ℕ) : ℤ)) (koszulContraction V φ) n
-  have hsc : (koszulChain V φ).sc' (n + 2) (n + 1) n =
-      koszulShortComplex (Osharp := X.sheaf) φ (exteriorAlgebra V) (exteriorGenerator V)
-        (isExteriorAlgebra_exteriorAlgebra V) n := by
+  have hex := exact_exteriorContraction_of_stalk (Osharp := X.sheaf) φ (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra V)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator V) (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra V) n h
+  have h1 : (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).d (n + 2) (n + 1) = Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ (n + 1) :=
+    ChainComplex.of_d (fun n => Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ)) (Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ) (n + 1)
+  have h2 : (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).d (n + 1) n = Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ n :=
+    ChainComplex.of_d (fun n => Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ)) (Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ) n
+  have hsc : (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).sc' (n + 2) (n + 1) n =
+      koszulShortComplex (Osharp := X.sheaf) φ (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra V) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator V)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra V) n := by
     change ShortComplex.mk _ _ _ = ShortComplex.mk _ _ _
     congr 1
   rw [hsc]

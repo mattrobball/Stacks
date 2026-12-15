@@ -99,7 +99,7 @@ theorem firstChernComponentCycle_sub_isRationallyEquivalentToZeroWithin_of_iso
     (L N : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (e : L ≅ N) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (e : L ≅ N) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     IsRationallyEquivalentToZeroWithin C sX k
       (firstChernComponentCycle C sX k (firstChernComponentCycleRule C sX k L) W hW hDim -
@@ -131,10 +131,10 @@ transported rule's component cycle is the pushforward of the value at the image 
 `Stacks.Chow.firstChernComponentCycle_pullbackComponentRule`, and the immersion that pushforward
 uses agrees with `g` because the two agree after the mono `j`. -/
 theorem firstChernComponentCycle_sub_properPushforward_isRationallyEquivalentToZeroWithin
-    (V : Z.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : Z.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ sZ) = ((k + 1 : ℤ) : EInt))
     (U : X.IdealSheafData) (hU : V.map j = U) (g : U.subscheme ⟶ Z) [IsClosedImmersion g]
-    (hg : g ≫ j = U.subschemeι) (hUint : IsIntegral U.subscheme)
+    (hg : g ≫ j = U.subschemeι) (hUint : AlgebraicGeometry.IsIntegral U.subscheme)
     (hUdim : schemeDeltaDimension C (U.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     IsRationallyEquivalentToZeroWithin C sZ k
       (firstChernComponentCycle C sZ k

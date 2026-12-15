@@ -51,12 +51,13 @@ of an inverse image is near every point an induced section.
 * [Stacks Project, Tag 08UA](https://stacks.math.columbia.edu/tag/08UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Deformation.ToposThickening
-open AlgebraicGeometry.SheafOfModules (inverseImageModule inverseImageModuleUnit
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageModule inverseImageModuleUnit
   inverseImageRingHom inverseImageAdjunction)
 
 universe u
@@ -70,7 +71,7 @@ variable {A B : TopCat.{u}} {p q : A ⟶ B} (h : p = q)
 
 /-- The transport of a direct image of sheaves of commutative rings along an equality of
 continuous maps. -/
-def pushEq : (ringPushforward p).obj F ⟶ (ringPushforward q).obj F :=
+def pushEq : (Deformation.ToposThickening.ringPushforward p).obj F ⟶ (Deformation.ToposThickening.ringPushforward q).obj F :=
   ObjectProperty.homMk (TopCat.Presheaf.pushforwardEq h F.obj).hom
 
 /-- The transport along an equality of continuous maps is a restriction on sections. -/
@@ -225,11 +226,11 @@ theorem source_comm_base :
 
 /-- The comparison `gB` before transposition: the comorphism of `h` followed by the unit of
 `f₂⁻¹ ⊣ f₂_*`, a morphism `𝒪_{S₁} ⟶ f₁_*g_*f₂⁻¹𝒪_{S₂}`. -/
-def gBTranspose : ringOf D.cube.S₁ ⟶ (ringPushforward D.cube.f₁.hom.base).obj
-    ((ringPushforward D.cube.g.hom.base).obj
+def gBTranspose : ringOf D.cube.S₁ ⟶ (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).obj
+    ((Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).obj
       ((ringPullback D.cube.f₂.hom.base).obj (ringOf D.cube.S₂))) :=
   comorphism D.cube.h ≫
-    (ringPushforward D.cube.h.hom.base).map
+    (Deformation.ToposThickening.ringPushforward D.cube.h.hom.base).map
       ((ringAdjunction D.cube.f₂.hom.base).unit.app (ringOf D.cube.S₂)) ≫
     pushEq D.source_comm_base _
 
@@ -243,13 +244,13 @@ def gB : (ringPullback D.cube.g.hom.base).obj
 /-- The comparison `gB'` before transposition: the comorphism of `h'` read on the reduced
 spaces, followed by the unit of `f₂⁻¹ ⊣ f₂_*`. -/
 def gB'Transpose : thickenedRing D.cube.t₁ D.t₁_firstOrder.isThickening ⟶
-    (ringPushforward D.cube.f₁.hom.base).obj
-      ((ringPushforward D.cube.g.hom.base).obj
+    (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).obj
+      ((Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).obj
         ((ringPullback D.cube.f₂.hom.base).obj
           (thickenedRing D.cube.t₂ D.t₂_firstOrder.isThickening))) :=
   thickeningStructure D.cube.t₂ D.cube.t₁ D.cube.h D.cube.h' D.cube.base_comm.symm
       D.t₂_firstOrder.isThickening D.t₁_firstOrder.isThickening ≫
-    (ringPushforward D.cube.h.hom.base).map
+    (Deformation.ToposThickening.ringPushforward D.cube.h.hom.base).map
       ((ringAdjunction D.cube.f₂.hom.base).unit.app
         (thickenedRing D.cube.t₂ D.t₂_firstOrder.isThickening)) ≫
     pushEq D.source_comm_base _
@@ -605,10 +606,10 @@ theorem base_structure_idealι (V : Opens D.cube.S₁.carrier)
 /-- The comparison `gB'` followed by the structure map of the back layer, before
 transposition. -/
 abbrev frontBaseToBack :
-    thickenedRing D.cube.t₁ D.t₁_firstOrder.isThickening ⟶ (ringPushforward D.cube.f₁.hom.base).obj
-      ((ringPushforward D.cube.g.hom.base).obj
+    thickenedRing D.cube.t₁ D.t₁_firstOrder.isThickening ⟶ (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).obj
+      ((Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).obj
         (thickenedRing D.cube.i₂ D.i₂_firstOrder.isThickening)) :=
-  D.gB'Transpose ≫ (ringPushforward D.cube.f₁.hom.base).map ((ringPushforward D.cube.g.hom.base).map
+  D.gB'Transpose ≫ (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).map ((Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).map
     (thickeningStructureMap D.cube.i₂ D.cube.t₂ D.cube.f₂ D.cube.f₂' D.cube.back_comm
       D.i₂_firstOrder.isThickening D.t₂_firstOrder.isThickening))
 
@@ -710,7 +711,7 @@ theorem nu_base_core (V : Opens D.cube.S₁.carrier)
 `g`. -/
 abbrev frontBaseToBack' :
     (ringPullback D.cube.f₁.hom.base).obj (thickenedRing D.cube.t₁ D.t₁_firstOrder.isThickening) ⟶
-      (ringPushforward D.cube.g.hom.base).obj
+      (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).obj
         (thickenedRing D.cube.i₂ D.i₂_firstOrder.isThickening) :=
   (ringAdjunction D.cube.g.hom.base).homEquiv _ _ (D.gB' ≫
     thickeningStructureMap D.cube.i₂ D.cube.t₂ D.cube.f₂ D.cube.f₂' D.cube.back_comm
@@ -980,3 +981,4 @@ end DeformationIdealDiagram
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

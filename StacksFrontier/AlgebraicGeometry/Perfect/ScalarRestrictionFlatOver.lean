@@ -42,13 +42,15 @@ flatness over `𝒪_{S, f(y)}` transports along the ring isomorphism
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 omit f in
 /-- Flatness over `B`, acting through `φ : B →+* C`, transports to flatness over `A` along a
@@ -113,3 +115,4 @@ theorem isFlat_scalarRestriction_of_isFlatOver (F : OXMod.{u, u} X.toRingedSpace
         (Stacks.SheafifyStalk.stalkInverseImageStructureSheafIso_hom_comp_stalkMap f y)).symm
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

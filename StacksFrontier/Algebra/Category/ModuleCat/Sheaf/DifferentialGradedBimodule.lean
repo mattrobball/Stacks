@@ -50,11 +50,13 @@ composition and `Category` instance below are the evident ones and are recorded 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -195,3 +197,4 @@ theorem comp_f {M N P : DifferentialGradedBimodule.{t, a, m} A B} (f : M ⟶ N) 
 end DifferentialGradedBimodule
 
 end SheafOfModules
+end Stacks

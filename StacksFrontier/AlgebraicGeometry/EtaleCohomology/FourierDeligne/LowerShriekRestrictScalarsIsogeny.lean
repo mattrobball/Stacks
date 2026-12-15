@@ -78,7 +78,7 @@ theorem nsmul_id_eq_etaleModuleSMul (Z : Scheme.{u}) (k : ℕ) (G : EtaleModules
 
 /-- **`R^q f_!` preserves multiplication by `k ∈ ℕ`.** -/
 theorem lowerShriekHomology_map_nsmul_id {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (q : ℕ) (k : ℕ) (G : EtaleModules.{u, 0} A X) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (q : ℕ) (k : ℕ) (G : EtaleModules.{u, 0} A X) :
     (lowerShriekHomology A f j q).map (k • 𝟙 G) = k • 𝟙 _ := by
   rw [nsmul_id_eq_etaleModuleSMul, nsmul_id_eq_etaleModuleSMul,
     lowerShriekHomology_map_etaleModuleSMul]
@@ -88,7 +88,7 @@ end SMul
 section Transport
 
 variable {Λ₀ Λ : Type} [CommRing Λ₀] [CommRing Λ] (π : Λ₀ →+* Λ) {X Y V : Scheme.{u}}
-  (f : X ⟶ Y) (jf : CompactificationOf (Over.mk f)) (jV : V ⟶ Y)
+  (f : X ⟶ Y) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jV : V ⟶ Y)
 
 /-- Multiplication by a scalar commutes with an isomorphism onto `R^q f_! L`, as
 `R^q f_!` of the multiplication on `L`. -/

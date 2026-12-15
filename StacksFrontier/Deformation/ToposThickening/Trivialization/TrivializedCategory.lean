@@ -80,9 +80,10 @@ trivialization provides, through `Module.compHom` along the section.
   trivialized first order thickenings is
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -292,3 +293,4 @@ end TrivializedThickening
 end Deformation.ToposThickening
 
 end
+end Stacks

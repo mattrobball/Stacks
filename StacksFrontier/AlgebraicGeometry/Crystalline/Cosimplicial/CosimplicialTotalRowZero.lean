@@ -57,6 +57,7 @@ of the constant double complex onto its row zero, which is a left inverse of
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
@@ -196,9 +197,9 @@ variable (R : CochainComplex AddCommGrpCat.{u} ℕ)
 the inclusion of the row zero** `Crystalline.cosimplicialRowZeroToTotal`. -/
 theorem cosimplicialRowZeroToTotal_comp_cosimplicialTotalToRowZero :
     cosimplicialRowZeroToTotal R ≫
-        cosimplicialTotalToRowZero (constantCosimplicialCochainComplex.obj R) =
+        cosimplicialTotalToRowZero (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) =
       𝟙 (R.extend ComplexShape.embeddingUpNat) := by
-  let L := constantCosimplicialCochainComplex.obj R
+  let L := AlgebraicTopology.constantCosimplicialCochainComplex.obj R
   ext n : 1
   by_cases hn : 0 ≤ n
   · lift n to ℕ using hn
@@ -227,9 +228,9 @@ theorem cosimplicialRowZeroToTotal_comp_cosimplicialTotalToRowZero :
 quasi-isomorphism**, being a left inverse of the quasi-isomorphism
 `Crystalline.cosimplicialRowZeroToTotal`. -/
 instance quasiIso_cosimplicialTotalToRowZero_const :
-    QuasiIso (cosimplicialTotalToRowZero (constantCosimplicialCochainComplex.obj R)) := by
+    QuasiIso (cosimplicialTotalToRowZero (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)) := by
   have : QuasiIso (cosimplicialRowZeroToTotal R ≫
-      cosimplicialTotalToRowZero (constantCosimplicialCochainComplex.obj R)) := by
+      cosimplicialTotalToRowZero (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)) := by
     rw [cosimplicialRowZeroToTotal_comp_cosimplicialTotalToRowZero]
     exact (inferInstance : QuasiIso (𝟙 (R.extend ComplexShape.embeddingUpNat)))
   exact quasiIso_of_comp_left (cosimplicialRowZeroToTotal R) _
@@ -243,7 +244,7 @@ variable (K : CochainComplex (CosimplicialObject AddCommGrpCat.{u}) ℕ)
 /-- **The codiagonal `K ⟶ Const(K^*(⦋0⦌))`**: in the simplex `m` and the degree `a` it is the map
 `K^a(m) ⟶ K^a(⦋0⦌)` induced by the unique map `m ⟶ ⦋0⦌`. -/
 def cosimplicialCodiagonal :
-    K ⟶ constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0) :=
+    K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0) :=
   CosimplicialDoubleComplex.constHom (K := K) (cosimplicialRowComplex K 0)
     (fun a m => (K.X a).map (SimplexCategory.const m ⦋0⦌ 0))
     (fun a _ n φ => ((K.X a).map_comp φ (SimplexCategory.const n ⦋0⦌ 0)).symm.trans
@@ -306,7 +307,7 @@ theorem cosimplicialTotalToRowZero_eq :
     cosimplicialTotalToRowZero K =
       cosimplicialTotalMap (cosimplicialCodiagonal K) ≫
         cosimplicialTotalToRowZero
-          (constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0)) := by
+          (AlgebraicTopology.constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0)) := by
   have h : HomologicalComplex.extendMap (cosimplicialRowMap (cosimplicialCodiagonal K) 0)
       ComplexShape.embeddingUpNat = 𝟙 _ :=
     (congrArg (fun g => HomologicalComplex.extendMap g ComplexShape.embeddingUpNat)
@@ -324,7 +325,7 @@ theorem quasiIso_cosimplicialTotalToRowZero
     (quasiIso_flipMap_of_quasiIso_row (cosimplicialCodiagonal K) h)
   rw [cosimplicialTotalToRowZero_eq]
   exact quasiIso_comp _ (cosimplicialTotalToRowZero
-    (constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0)))
+    (AlgebraicTopology.constantCosimplicialCochainComplex.obj (cosimplicialRowComplex K 0)))
 
 /-- **The projection of the total complex onto the row zero is a quasi-isomorphism** as soon as
 every coprojection `K^*(⦋0⦌) ⟶ K^*(⦋b⦌)` is one: the form of the hypothesis that
@@ -378,3 +379,5 @@ end Codiagonal
 end Crystalline
 
 end
+end
+end Stacks

@@ -47,6 +47,7 @@ injective.  An injective `g` with `g ∘ f` bijective is itself bijective, and t
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,11 +57,11 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -208,3 +209,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

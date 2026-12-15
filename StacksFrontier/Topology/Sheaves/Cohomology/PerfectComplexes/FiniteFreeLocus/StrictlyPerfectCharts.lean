@@ -52,8 +52,8 @@ finite free on an open neighbourhood of `x`, one ingredient of [Stacks, Tag 0GT1
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-  AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+  _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.PerfectComplexes
 
@@ -68,7 +68,7 @@ local instance : HasColimitsOfSize.{v, v} RingCat.{max u v} :=
 section
 
 universe u₁ v₁ u₂ v₂
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 /-- Pushforward of sheaves of modules along a continuous and cocontinuous functor that is itself
 a left adjoint, taken along an isomorphism of sheaves of rings, is a left adjoint. -/
@@ -83,7 +83,7 @@ lemma pushforward_isLeftAdjoint
   let adj := Adjunction.ofIsLeftAdjoint F
   let shAdj := adj.sheafPushforwardContinuous (E := RingCat.{u}) J K
   let ψ : R ⟶ (F.rightAdjoint.sheafPushforwardContinuous RingCat.{u} K J).obj S :=
-    shAdj.unit.app R ≫ (F.rightAdjoint.sheafPushforwardContinuous _ _ _).map (inv φ)
+    shAdj.unit.app R ≫ (F.rightAdjoint.sheafPushforwardContinuous _ _ _).map (CategoryTheory.inv φ)
   have key₁ : ψ ≫ (F.rightAdjoint.sheafPushforwardContinuous RingCat.{u} K J).map φ =
       shAdj.unit.app R := by
     simp only [ψ, Category.assoc, ← Functor.map_comp, IsIso.inv_hom_id,
@@ -92,8 +92,8 @@ lemma pushforward_isLeftAdjoint
   have key₂ : φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ ≫
       shAdj.counit.app S = 𝟙 S := by
     rw [show ψ = shAdj.unit.app R ≫
-        (F.rightAdjoint.sheafPushforwardContinuous RingCat.{u} K J).map (inv φ) from rfl,
-      Functor.map_comp, Category.assoc, shAdj.counit_naturality (inv φ),
+        (F.rightAdjoint.sheafPushforwardContinuous RingCat.{u} K J).map (CategoryTheory.inv φ) from rfl,
+      Functor.map_comp, Category.assoc, shAdj.counit_naturality (CategoryTheory.inv φ),
       shAdj.left_triangle_components_assoc, IsIso.hom_inv_id]
   have hu : (shAdj.unit.app R).hom = whiskerRight (NatTrans.op adj.counit) R.obj := rfl
   exact (SheafOfModules.pushforwardPushforwardAdj.{v} adj φ ψ
@@ -201,7 +201,7 @@ end
 section
 
 universe w
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 attribute [local instance] liftModulesFunctor_additive
 /-- A homeomorphism carries covering families of opens to covering families. -/
 private lemma homeomorphOpens_coverPreserving {A : TopCat.{u}} {B : TopCat.{v}}

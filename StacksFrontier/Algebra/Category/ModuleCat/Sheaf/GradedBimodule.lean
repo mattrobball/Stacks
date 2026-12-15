@@ -45,11 +45,13 @@ The source does not assert that graded bimodules form a category. The identity, 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -165,3 +167,4 @@ theorem comp_app {M N P : GradedBimodule.{t, a, m} A B} (f : M ⟶ N) (g : N ⟶
 end GradedBimodule
 
 end SheafOfModules
+end Stacks

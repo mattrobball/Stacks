@@ -29,7 +29,7 @@ additivity and total-complex instances of the tensor product on `Y`.
 * `AlgebraicGeometry.Space.modulesEquivModelModules_functor_linear`: `e` is `A`-linear.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
 
 @[expose] public noncomputable section
 
@@ -56,17 +56,17 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **Global sections of `𝒪_X` restrict to global sections of the model ring.** -/
-def modelGlobalSectionRingHom :
+def _root_.Stacks.AlgebraicGeometry.Space.modelGlobalSectionRingHom :
     GlobalSectionRing
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) →+*
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) →+*
       GlobalSectionRing
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) where
-  toFun s := ⟨fun V => s.val (op ((smallEtaleModelEquivalence B S hS F).functor.obj V.unop)),
-    fun {_ _} f => s.property ((smallEtaleModelEquivalence B S hS F).functor.map f.unop).op⟩
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) where
+  toFun s := ⟨fun V => s.val (op ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.obj V.unop)),
+    fun {_ _} f => s.property ((Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.map f.unop).op⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -74,59 +74,59 @@ def modelGlobalSectionRingHom :
 
 /-- **The model equivalence carries multiplication by a global section to multiplication by its
 restriction.** -/
-theorem modulesEquivModelModules_map_globalSmul
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulesEquivModelModules_map_globalSmul
     (s : GlobalSectionRing
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (M : Modules.{u, u} B S hS F hF) :
-    (modulesEquivModelModules B S hS F hF).functor.map (globalSmul _ s M) =
-      globalSmul _ (modelGlobalSectionRingHom B S hS F hF s)
-        ((modulesEquivModelModules B S hS F hF).functor.obj M) := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.map (globalSmul _ s M) =
+      globalSmul _ (Stacks.AlgebraicGeometry.Space.modelGlobalSectionRingHom B S hS F hF s)
+        ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj M) := by
   ext U x
   rfl
 
 variable {A : Type*} [CommRing A]
   (θ : A →+* GlobalSectionRing
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
 
 /-- **The model equivalence is `A`-linear**, for the linear structures induced by `θ` and by its
 restriction to the model. -/
-theorem modulesEquivModelModules_functor_linear :
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulesEquivModelModules_functor_linear :
     letI := Stacks.SheafOfModules.linearOver
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) θ
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) θ
     letI := Stacks.SheafOfModules.linearOver
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)
-      ((modelGlobalSectionRingHom B S hS F hF).comp θ)
-    (modulesEquivModelModules B S hS F hF).functor.Linear A :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)
+      ((Stacks.AlgebraicGeometry.Space.modelGlobalSectionRingHom B S hS F hF).comp θ)
+    (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.Linear A :=
   Stacks.SheafOfModules.linear_of_map_globalSmul _ _ _ fun a M =>
-    modulesEquivModelModules_map_globalSmul B S hS F hF (θ a) M
+    Stacks.AlgebraicGeometry.Space.modulesEquivModelModules_map_globalSmul B S hS F hF (θ a) M
 
 /-- The model equivalence is additive. -/
-instance modulesEquivModelModules_functor_additive :
-    (modulesEquivModelModules B S hS F hF).functor.Additive where
+instance _root_.Stacks.AlgebraicGeometry.Space.modulesEquivModelModules_functor_additive :
+    (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.Additive where
   map_add := by intros; ext; rfl
 
 /-- **The model equivalence carries the structure sheaf to the structure sheaf.** -/
-def modulesEquivModelModulesUnitIso :
-    (modulesEquivModelModules B S hS F hF).functor.obj
+def _root_.Stacks.AlgebraicGeometry.Space.modulesEquivModelModulesUnitIso :
+    (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj
         (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) ≅
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)) ≅
       SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) :=
   haveI := Stacks.SheafOfModules.isIso_unitToPushforwardObjUnit
-    (Fun := (smallEtaleModelEquivalence B S hS F).functor)
-    (𝟙 (Stacks.SheafOfModules.reindexRing (smallEtaleModelTopology B S hS F)
-      (smallEtaleModelEquivalence B S hS F)
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
+    (Fun := (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor)
+    (𝟙 (Stacks.SheafOfModules.reindexRing (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))
   (asIso (SheafOfModules.unitToPushforwardObjUnit.{u}
-    (F := (smallEtaleModelEquivalence B S hS F).functor)
-    (𝟙 (Stacks.SheafOfModules.reindexRing (smallEtaleModelTopology B S hS F)
-      (smallEtaleModelEquivalence B S hS F)
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))))).symm
+    (F := (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor)
+    (𝟙 (Stacks.SheafOfModules.reindexRing (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))))).symm
 
 /-- Modules on the model have colimits indexed by small types. -/
-theorem modelModules_hasColimitsOfSize :
+theorem _root_.Stacks.AlgebraicGeometry.Space.modelModules_hasColimitsOfSize :
     HasColimitsOfSize.{0, 0} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
   hasColimitsOfSizeShrink.{0, 0, u, u} _
 
 end AlgebraicGeometry.Space

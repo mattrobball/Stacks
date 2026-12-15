@@ -55,44 +55,46 @@ invariance of flatness over the base under postcomposing with an isomorphism is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u v w
 
 namespace AlgebraicGeometry.FlatnessSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact scheme is the target of a flat surjective morphism, locally of finite
 presentation, from an affine scheme. -/
-private theorem exists_isAffine_flat_surjective_locallyOfFinitePresentation (Y : Scheme.{u})
-    [CompactSpace Y] : ∃ (X' : Scheme.{u}) (q : X' ⟶ Y), IsAffine X' ∧ Flat q ∧ Surjective q ∧
-      LocallyOfFinitePresentation q := by
+private theorem exists_isAffine_flat_surjective_locallyOfFinitePresentation (Y : AlgebraicGeometry.Scheme.{u})
+    [CompactSpace Y] : ∃ (X' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ Y), AlgebraicGeometry.IsAffine X' ∧ AlgebraicGeometry.Flat q ∧ AlgebraicGeometry.Surjective q ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation q := by
   let 𝒞 := Y.affineCover.finiteSubcover
   have _ : Finite 𝒞.I₀ := by
     dsimp only [𝒞]
     infer_instance
-  have _ (k : 𝒞.I₀) : IsAffine (𝒞.X k) := by
+  have _ (k : 𝒞.I₀) : AlgebraicGeometry.IsAffine (𝒞.X k) := by
     dsimp only [𝒞]
     infer_instance
-  have _ (k : 𝒞.I₀) : LocallyOfFinitePresentation (𝒞.f k) := by
+  have _ (k : 𝒞.I₀) : AlgebraicGeometry.LocallyOfFinitePresentation (𝒞.f k) := by
     dsimp only [𝒞]
     infer_instance
-  have _ : IsZariskiLocalAtSource (@LocallyOfFinitePresentation) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-      (P := @LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
-  let q : (∐ 𝒞.X) ⟶ Y := Sigma.desc 𝒞.f
-  have _ : Flat q := by
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
+  let q : (∐ 𝒞.X) ⟶ Y := Limits.Sigma.desc 𝒞.f
+  have _ : AlgebraicGeometry.Flat q := by
     dsimp only [q]
     infer_instance
-  have _ : Surjective q := by
+  have _ : AlgebraicGeometry.Surjective q := by
     dsimp only [q]
     infer_instance
   exact ⟨∐ 𝒞.X, q, inferInstance, inferInstance, inferInstance,
-    IsZariskiLocalAtSource.sigmaDesc fun k ↦ inferInstance⟩
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun k ↦ inferInstance⟩
 
 /-- For a commuting square of morphisms of schemes, the two ways of pulling a module on the
 target of the square back to its source agree. -/
-private noncomputable def modulePullbackSquareIso {A B C E : Scheme.{u}}
+private noncomputable def modulePullbackSquareIso {A B C E : AlgebraicGeometry.Scheme.{u}}
     (a : A ⟶ B) (b : C ⟶ A) (c : E ⟶ B) (d : C ⟶ E) (h : b ≫ a = d ≫ c)
     (M : SheafOfModules.{u} (structureSheafRing B.toRingedSpace)) :
     (modulePullback b.toLRSHom.toShHom).obj ((modulePullback a.toLRSHom.toShHom).obj M) ≅
@@ -105,7 +107,7 @@ private noncomputable def modulePullbackSquareIso {A B C E : Scheme.{u}}
 
 /-- Pulling a module back along `b` and then along `a` is pulling it back along `a ≫ b`, which
 may be given as any morphism `c` equal to it. -/
-private noncomputable def modulePullbackCompIsoOfEq {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
+private noncomputable def modulePullbackCompIsoOfEq {A B C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
     (c : A ⟶ C) (h : a ≫ b = c) (M : SheafOfModules.{u} (structureSheafRing C.toRingedSpace)) :
     (modulePullback a.toLRSHom.toShHom).obj ((modulePullback b.toLRSHom.toShHom).obj M) ≅
       (modulePullback c.toLRSHom.toShHom).obj M :=
@@ -114,7 +116,7 @@ private noncomputable def modulePullbackCompIsoOfEq {A B C : Scheme.{u}} (a : A 
 /-- Flatness over the base transfers along an isomorphism of the source: if a quasi-coherent
 module on `X'` is flat over `S` and `e : X ≅ X'` is an isomorphism over `S`, then the pullback
 of the module to `X` is flat over `S`. -/
-private theorem isFlatOver_pullback_of_iso {X X' S : Scheme.{u}} (e : X ≅ X') (f : X ⟶ S)
+private theorem isFlatOver_pullback_of_iso {X X' S : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X') (f : X ⟶ S)
     (g : X' ⟶ S) (he : e.hom ≫ g = f)
     (M : SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)) [M.IsQuasicoherent]
     (hM : IsFlatOver g.toLRSHom.toShHom M) :
@@ -126,8 +128,8 @@ private theorem isFlatOver_pullback_of_iso {X X' S : Scheme.{u}} (e : X ≅ X') 
 /-- Flatness over a scheme `U` over `T` of the pullback of a quasi-coherent module on a scheme
 `X` over `T` is detected after a further pullback along a flat surjective morphism
 `q : X' ⟶ X`. -/
-private theorem isFlatOver_pullback_comp_iff {T X X' U : Scheme.{u}} (p : X ⟶ T) (q : X' ⟶ X)
-    [Flat q] [Surjective q] (b : U ⟶ T)
+private theorem isFlatOver_pullback_comp_iff {T X X' U : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ T) (q : X' ⟶ X)
+    [AlgebraicGeometry.Flat q] [AlgebraicGeometry.Surjective q] (b : U ⟶ T)
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [M.IsQuasicoherent] :
     IsFlatOver (pullback.snd (q ≫ p) b).toLRSHom.toShHom
         ((modulePullback (pullback.fst (q ≫ p) b).toLRSHom.toShHom).obj
@@ -139,8 +141,8 @@ private theorem isFlatOver_pullback_comp_iff {T X X' U : Scheme.{u}} (p : X ⟶ 
   set w₁ := pullback.fst z₁ q
   set w₂ := pullback.snd z₁ q
   have hw : w₂ ≫ q = w₁ ≫ z₁ := pullback.condition.symm
-  have _ : Flat w₁ := by dsimp only [w₁]; infer_instance
-  have _ : Surjective w₁ := by dsimp only [w₁]; infer_instance
+  have _ : AlgebraicGeometry.Flat w₁ := by dsimp only [w₁]; infer_instance
+  have _ : AlgebraicGeometry.Surjective w₁ := by dsimp only [w₁]; infer_instance
   have _ : ((modulePullback q.toLRSHom.toShHom).obj M).IsQuasicoherent :=
     SheafOfModules.modulePullback_isQuasicoherent q.toLRSHom.toShHom M
   have _ : ((modulePullback z₁.toLRSHom.toShHom).obj M).IsQuasicoherent :=
@@ -177,7 +179,7 @@ private theorem isFlatOver_pullback_comp_iff {T X X' U : Scheme.{u}} (p : X ⟶ 
 
 /-- Flatness over `T'` of the module pulled back to `X ×_S T'` is flatness over `T'` of the
 module pulled back to `(X ×_S T) ×_T T'`, for a morphism `T' ⟶ T` of schemes over `S`. -/
-private theorem isFlatOver_pullbackAssoc_iff {X S T T' : Scheme.{u}} (f : X ⟶ S) (t : T ⟶ S)
+private theorem isFlatOver_pullbackAssoc_iff {X S T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (t : T ⟶ S)
     (g : T' ⟶ T) (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] :
     IsFlatOver (pullback.snd f (g ≫ t)).toLRSHom.toShHom
         ((modulePullback (pullback.fst f (g ≫ t)).toLRSHom.toShHom).obj F) ↔
@@ -214,8 +216,8 @@ private theorem isFlatOver_pullbackAssoc_iff {X S T T' : Scheme.{u}} (f : X ⟶ 
 /-- Flatness over `U` of the base change of `F` along `U ⟶ T ⟶ S` is flatness over `U` of its
 further pullback along a flat surjective `q : X' ⟶ X ×_S T`, in the form used by the
 approximation of flatness along a cofiltered limit. -/
-private theorem isFlatOver_overPullback_cover_iff {X S T X' U : Scheme.{u}} (f : X ⟶ S)
-    (t : T ⟶ S) (q : X' ⟶ pullback f t) [Flat q] [Surjective q] (b : U ⟶ T)
+private theorem isFlatOver_overPullback_cover_iff {X S T X' U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (t : T ⟶ S) (q : X' ⟶ Limits.pullback f t) [AlgebraicGeometry.Flat q] [AlgebraicGeometry.Surjective q] (b : U ⟶ T)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] :
     IsFlatOver ((Over.pullback b).map (Over.homMk (Over.mk (q ≫ pullback.snd f t)).hom :
           Over.mk (q ≫ pullback.snd f t) ⟶ Over.mk (𝟙 T))).left.toLRSHom.toShHom
@@ -232,25 +234,25 @@ private theorem isFlatOver_overPullback_cover_iff {X S T X' U : Scheme.{u}} (f :
 /-- If the base change to the limit of a cofiltered system of affine schemes over the base is
 flat, then so is the base change to some stage of the system. -/
 private theorem exists_isFlatAfterBaseChange_of_isLimit (D : FlatnessSituation.{max u v w})
-    [QuasiCompact D.f] [LocallyOfFinitePresentation D.f] [D.F.IsFinitePresentation]
+    [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [D.F.IsFinitePresentation]
     {I : Type v} [Category.{w} I] [IsCofiltered I] (E : I ⥤ Over D.S) (c : Cone E)
-    (hc : IsLimit ((Over.forget D.S).mapCone c)) (hE : ∀ k, IsAffine (E.obj k).left)
+    (hc : IsLimit ((Over.forget D.S).mapCone c)) (hE : ∀ k, AlgebraicGeometry.IsAffine (E.obj k).left)
     (h : D.IsFlatAfterBaseChange c.pt) : ∃ j, D.IsFlatAfterBaseChange (E.obj j) := by
-  let Syst : I ⥤ Scheme.{max u v w} := E ⋙ Over.forget D.S
+  let Syst : I ⥤ AlgebraicGeometry.Scheme.{max u v w} := E ⋙ Over.forget D.S
   let cS : Cone Syst := (Over.forget D.S).mapCone c
   have hcS : IsLimit cS := hc
   have _ : Nonempty I := IsCofiltered.nonempty
   let i : I := Classical.choice (IsCofiltered.nonempty : Nonempty I)
-  have _ (k : I) : IsAffine (Syst.obj k) := hE k
-  have _ (k : I) : CompactSpace (Syst.obj k) := Scheme.compactSpace_of_isAffine (Syst.obj k)
+  have _ (k : I) : AlgebraicGeometry.IsAffine (Syst.obj k) := hE k
+  have _ (k : I) : CompactSpace (Syst.obj k) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine (Syst.obj k)
   have _ (k : I) : QuasiSeparatedSpace (Syst.obj k) := by infer_instance
-  have _ {k l : I} (a : k ⟶ l) : IsAffineHom (Syst.map a) := isAffineHom_of_isAffine (Syst.map a)
-  have _ : IsAffine (E.obj i).left := hE i
-  have _ : CompactSpace (pullback D.f (E.obj i).hom : Scheme.{max u v w}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.snd D.f (E.obj i).hom)
+  have _ {k l : I} (a : k ⟶ l) : AlgebraicGeometry.IsAffineHom (Syst.map a) := AlgebraicGeometry.isAffineHom_of_isAffine (Syst.map a)
+  have _ : AlgebraicGeometry.IsAffine (E.obj i).left := hE i
+  have _ : CompactSpace (Limits.pullback D.f (E.obj i).hom : AlgebraicGeometry.Scheme.{max u v w}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd D.f (E.obj i).hom)
   obtain ⟨X', q, _, _, _, _⟩ :=
-    exists_isAffine_flat_surjective_locallyOfFinitePresentation (pullback D.f (E.obj i).hom)
-  have _ : CompactSpace X' := Scheme.compactSpace_of_isAffine X'
+    exists_isAffine_flat_surjective_locallyOfFinitePresentation (Limits.pullback D.f (E.obj i).hom)
+  have _ : CompactSpace X' := AlgebraicGeometry.Scheme.compactSpace_of_isAffine X'
   let X : Over (E.obj i).left := Over.mk (q ≫ pullback.snd D.f (E.obj i).hom)
   let Y : Over (E.obj i).left := Over.mk (𝟙 (E.obj i).left)
   let fXY : X ⟶ Y := Over.homMk X.hom
@@ -286,7 +288,7 @@ limit preserving: it carries a cofiltered inverse limit of affine schemes over t
 filtered colimit of sets. -/
 @[stacks 05MY "flat_functor_limit_preserving"]
 public theorem flatFunctor_limitPreserving (D : FlatnessSituation.{max u v w})
-    [QuasiCompact D.f] [LocallyOfFinitePresentation D.f] [D.F.IsFinitePresentation] :
+    [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [D.F.IsFinitePresentation] :
     LimitPreserving.{max u v w, 0, v, w, max u v w + 1, max u v w}
       (Over.forget D.S) D.flatFunctor := by
   intro I _ _ E c hc hE _
@@ -299,3 +301,4 @@ public theorem flatFunctor_limitPreserving (D : FlatnessSituation.{max u v w})
     exact ⟨m, a, b, @Subsingleton.elim _ (D.flatFunctor_obj_subsingleton _) _ _⟩
 
 end AlgebraicGeometry.FlatnessSituation
+end Stacks

@@ -49,21 +49,23 @@ Tag 05P2).
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite local freeness: zero modules and kernels -/
 
 /-- A zero module is finite locally free of rank `0`: so is the free module on an empty index
 type, and the two are isomorphic. -/
-theorem isFiniteLocallyFreeOfRank_zero_of_isZero {Y : Scheme.{u}} {M : Y.Modules}
+theorem isFiniteLocallyFreeOfRank_zero_of_isZero {Y : AlgebraicGeometry.Scheme.{u}} {M : Y.Modules}
     (hM : IsZero M) : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 0 := by
   have hfree : IsZero (SheafOfModules.free.{u} (R := Y.ringCatSheaf) (ULift.{u} (Fin 0))) := by
     rw [IsZero.iff_id_eq_zero]
@@ -78,7 +80,7 @@ The kernel is of finite presentation by the local splitting of the surjection
 amplitude in `[0, 0]`, and a finitely presented kernel of a surjection from a finite locally free
 module onto a module of Tor amplitude in `[-1, 0]` is finite locally free
 (`AlgebraicGeometry.isFiniteLocallyFree_of_shortExact_hasTorAmplitude`). -/
-theorem isFiniteLocallyFree_kernel_of_epi_of_isFiniteLocallyFree {Y : Scheme.{u}}
+theorem isFiniteLocallyFree_kernel_of_epi_of_isFiniteLocallyFree {Y : AlgebraicGeometry.Scheme.{u}}
     {M N : Y.Modules} (g : M ⟶ N) [Epi g]
     (hM : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M)
     (hN : SheafOfModules.IsFiniteLocallyFree.{u, u, u} N) :
@@ -102,7 +104,7 @@ theorem isFiniteLocallyFree_kernel_of_epi_of_isFiniteLocallyFree {Y : Scheme.{u}
 
 /-- In a short exact sequence `0 ⟶ 𝒜 ⟶ ℬ ⟶ 𝒞 ⟶ 0` of modules on a scheme with `ℬ` and `𝒞`
 finite locally free, `𝒜` is finite locally free: it is the kernel of `ℬ ⟶ 𝒞`. -/
-theorem isFiniteLocallyFree_X₁_of_shortExact {Y : Scheme.{u}} {S : ShortComplex Y.Modules}
+theorem isFiniteLocallyFree_X₁_of_shortExact {Y : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex Y.Modules}
     (hS : S.ShortExact) (h₂ : SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₂)
     (h₃ : SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₃) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₁ := by
@@ -113,7 +115,7 @@ theorem isFiniteLocallyFree_X₁_of_shortExact {Y : Scheme.{u}} {S : ShortComple
 
 /-- A module which is finite locally free of rank `r` in the pointwise sense is finite locally
 free. -/
-theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} {M : Y.Modules}
+theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {Y : AlgebraicGeometry.Scheme.{u}} {M : Y.Modules}
     {r : ℕ} (h : Scheme.Modules.IsFiniteLocallyFreeOfRank M r) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} M := by
   have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M r).1 h
@@ -121,28 +123,28 @@ theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} {M : Y
 
 /-- The restriction of a finite locally free module along an open immersion is finite locally
 free. -/
-private theorem isFiniteLocallyFree_restrictFunctor {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] {M : Y.Modules} (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((Scheme.Modules.restrictFunctor f).obj M) :=
+private theorem isFiniteLocallyFree_restrictFunctor {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] {M : Y.Modules} (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M) :
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M) :=
   (Scheme.Modules.isFiniteLocallyFree_iff _).1
     (((Scheme.Modules.isFiniteLocallyFree_iff _).2 h).restrict f)
 
 /-- Restricting along a composite of open immersions is restricting twice, for finite local
 freeness. -/
-theorem isFiniteLocallyFree_restrictFunctor_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsOpenImmersion f] [IsOpenImmersion g] {M : Z.Modules}
-    (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((Scheme.Modules.restrictFunctor g).obj M)) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((Scheme.Modules.restrictFunctor (f ≫ g)).obj M) :=
+theorem isFiniteLocallyFree_restrictFunctor_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] {M : Z.Modules}
+    (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).obj M)) :
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ≫ g)).obj M) :=
   SheafOfModules.IsFiniteLocallyFree.of_iso (h := isFiniteLocallyFree_restrictFunctor f h)
-    ((Scheme.Modules.restrictFunctorComp f g).app M).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp f g).app M).symm
 
 /-- Restricting along a composite of open immersions is restricting twice, for finite local
 freeness of a fixed rank. -/
-theorem isFiniteLocallyFreeOfRank_restrictFunctor_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ Z) [IsOpenImmersion f] [IsOpenImmersion g] {M : Z.Modules} {r : ℕ}
-    (h : Scheme.Modules.IsFiniteLocallyFreeOfRank ((Scheme.Modules.restrictFunctor g).obj M) r) :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank ((Scheme.Modules.restrictFunctor (f ≫ g)).obj M) r :=
-  (h.restrict f).of_iso ((Scheme.Modules.restrictFunctorComp f g).app M).symm
+theorem isFiniteLocallyFreeOfRank_restrictFunctor_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] {M : Z.Modules} {r : ℕ}
+    (h : Scheme.Modules.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).obj M) r) :
+    Scheme.Modules.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ≫ g)).obj M) r :=
+  (h.restrict f).of_iso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp f g).app M).symm
 
 /-! ### Finite presentation near the generic point -/
 
@@ -150,10 +152,10 @@ open Stacks.AlgebraicGeometry.IrreducibleDevissage in
 /-- **A module of finite presentation on an integral scheme is finite free near the generic
 point**, of some rank `q`. This is [Stacks, Tag 0B8J] at the generic point, whose local ring is
 the function field. -/
-theorem exists_isFiniteLocallyFreeOfRank_restrict_genericPoint {Z : Scheme.{u}} [IsIntegral Z]
+theorem exists_isFiniteLocallyFreeOfRank_restrict_genericPoint {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     (G : Z.Modules) [G.IsFinitePresentation] :
     ∃ (q : ℕ) (V : Z.Opens), genericPoint Z ∈ V ∧
-      Scheme.Modules.IsFiniteLocallyFreeOfRank ((Scheme.Modules.restrictFunctor V.ι).obj G) q := by
+      Scheme.Modules.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj G) q := by
   obtain ⟨q, V, hV, ⟨e⟩⟩ :=
     exists_isIso_restrictFunctor_free_near_genericPoint_of_isFinitePresentation
       G (genericPoint Z) (genericPoint_spec Z)
@@ -165,7 +167,7 @@ theorem exists_isFiniteLocallyFreeOfRank_restrict_genericPoint {Z : Scheme.{u}} 
 
 /-! ### The two short exact sequences of a complex in a degree -/
 
-variable {W : Scheme.{u}} (P : CochainComplex W.Modules ℤ)
+variable {W : AlgebraicGeometry.Scheme.{u}} (P : CochainComplex W.Modules ℤ)
 
 /-- The short complex `Im(Pᵏ → Zᵏ⁺¹) ⟶ Zᵏ⁺¹ ⟶ Hᵏ⁺¹`. -/
 abbrev scImageCyclesHomology (k : ℤ) : ShortComplex W.Modules :=
@@ -207,18 +209,18 @@ theorem shortExact_scCyclesXImage (k : ℤ) : (scCyclesXImage P k).ShortExact :=
 integral scheme along which `Zᵏ⁺¹` and `Pᵏ` restrict to finite locally free modules. Then there is
 a nonempty open `V' ⊆ V` along which `Hᵏ⁺¹` restricts to a finite locally free module of some rank
 and `Zᵏ` to a finite locally free module. -/
-theorem exists_isFiniteLocallyFreeOfRank_homology_step {V : Scheme.{u}} [IsIntegral V]
-    (ι : V ⟶ W) [IsOpenImmersion ι] (k : ℤ)
+theorem exists_isFiniteLocallyFreeOfRank_homology_step {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
+    (ι : V ⟶ W) [AlgebraicGeometry.IsOpenImmersion ι] (k : ℤ)
     (hZ : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.restrictFunctor ι).obj (P.cycles (k + 1))))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj (P.cycles (k + 1))))
     (hX : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.restrictFunctor ι).obj (P.X k))) :
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj (P.X k))) :
     ∃ (V' : V.Opens) (q : ℕ), genericPoint V ∈ V' ∧
       Scheme.Modules.IsFiniteLocallyFreeOfRank
-        ((Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.homology (k + 1))) q ∧
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.homology (k + 1))) q ∧
       SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-        ((Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.cycles k)) := by
-  let F := Scheme.Modules.restrictFunctor ι
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.cycles k)) := by
+  let F := AlgebraicGeometry.Scheme.Modules.restrictFunctor ι
   let t := P.toCycles k (k + 1)
   -- The restricted cohomology is the cokernel of the restricted map `Pᵏ ⟶ Zᵏ⁺¹`.
   let e : F.obj (P.homology (k + 1)) ≅ cokernel (F.map t) :=
@@ -239,10 +241,10 @@ theorem exists_isFiniteLocallyFreeOfRank_homology_step {V : Scheme.{u}} [IsInteg
   obtain ⟨q, V', hV', hq⟩ :=
     exists_isFiniteLocallyFreeOfRank_restrict_genericPoint (F.obj (P.homology (k + 1)))
   have hH : Scheme.Modules.IsFiniteLocallyFreeOfRank
-      ((Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.homology (k + 1))) q :=
-    hq.of_iso ((Scheme.Modules.restrictFunctorComp V'.ι ι).app _).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V'.ι ≫ ι)).obj (P.homology (k + 1))) q :=
+    hq.of_iso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp V'.ι ι).app _).symm
   refine ⟨V', q, hV', hH, ?_⟩
-  let G := Scheme.Modules.restrictFunctor (V'.ι ≫ ι)
+  let G := AlgebraicGeometry.Scheme.Modules.restrictFunctor (V'.ι ≫ ι)
   exact isFiniteLocallyFree_X₁_of_shortExact ((shortExact_scCyclesXImage P k).map_of_exact G)
     (isFiniteLocallyFree_restrictFunctor_comp V'.ι ι hX)
     (isFiniteLocallyFree_X₁_of_shortExact ((shortExact_scImageCyclesHomology P k).map_of_exact G)
@@ -258,25 +260,25 @@ restricts to a finite locally free module of some rank `qₙ`.
 Descending induction on the degree with
 `AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_homology_step`, starting above `b`, where the
 cycles vanish; below `a` the cohomology vanishes and has rank `0` on any open. -/
-theorem exists_isFiniteLocallyFreeOfRank_homology_of_isFiniteLocallyFree [IsIntegral W]
+theorem exists_isFiniteLocallyFreeOfRank_homology_of_isFiniteLocallyFree [AlgebraicGeometry.IsIntegral W]
     (a b : ℤ) (hP : ∀ n : ℤ, (n < a ∨ b < n) → IsZero (P.X n))
     (hterm : ∀ n : ℤ, SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n)) :
-    ∃ (V : Scheme.{u}) (ι : V ⟶ W) (_ : IsOpenImmersion ι), Nonempty V ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (ι : V ⟶ W) (_ : AlgebraicGeometry.IsOpenImmersion ι), Nonempty V ∧
       ∀ n : ℤ, ∃ q : ℕ, Scheme.Modules.IsFiniteLocallyFreeOfRank
-        ((Scheme.Modules.restrictFunctor ι).obj (P.homology n)) q := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj (P.homology n)) q := by
   have hHzero : ∀ n, IsZero (P.X n) → IsZero (P.homology n) := fun n hn => by
     simpa [HomologicalComplex.homology] using
       ShortComplex.isZero_homology_of_isZero_X₂ (P.sc n) hn
-  have hrank0 : ∀ {V : Scheme.{u}} (ι : V ⟶ W) [IsOpenImmersion ι] (M : W.Modules), IsZero M →
-      Scheme.Modules.IsFiniteLocallyFreeOfRank ((Scheme.Modules.restrictFunctor ι).obj M) 0 :=
+  have hrank0 : ∀ {V : AlgebraicGeometry.Scheme.{u}} (ι : V ⟶ W) [AlgebraicGeometry.IsOpenImmersion ι] (M : W.Modules), IsZero M →
+      Scheme.Modules.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj M) 0 :=
     fun ι _ M hM => (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 0).2
       (isFiniteLocallyFreeOfRank_zero_of_isZero
-        (Functor.map_isZero (Scheme.Modules.restrictFunctor ι) hM))
-  have key : ∀ d : ℕ, ∃ (V : Scheme.{u}) (ι : V ⟶ W) (_ : IsOpenImmersion ι), Nonempty V ∧
+        (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor ι) hM))
+  have key : ∀ d : ℕ, ∃ (V : AlgebraicGeometry.Scheme.{u}) (ι : V ⟶ W) (_ : AlgebraicGeometry.IsOpenImmersion ι), Nonempty V ∧
       SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-        ((Scheme.Modules.restrictFunctor ι).obj (P.cycles (b + 1 - d))) ∧
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj (P.cycles (b + 1 - d))) ∧
       ∀ n : ℤ, b + 1 - d < n → ∃ q : ℕ, Scheme.Modules.IsFiniteLocallyFreeOfRank
-        ((Scheme.Modules.restrictFunctor ι).obj (P.homology n)) q := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj (P.homology n)) q := by
     intro d
     induction d with
     | zero =>
@@ -286,7 +288,7 @@ theorem exists_isFiniteLocallyFreeOfRank_homology_of_isFiniteLocallyFree [IsInte
         (hrank0 _ _ (IsZero.of_mono (P.iCycles _) (hP _ (Or.inr (by omega)))))
     | succ d ih =>
       obtain ⟨V, ι, _, hV, hZ, hH⟩ := ih
-      have : IsIntegral V := isIntegral_of_isOpenImmersion ι
+      have : AlgebraicGeometry.IsIntegral V := AlgebraicGeometry.isIntegral_of_isOpenImmersion ι
       obtain ⟨V', q, hV', hHk, hZk⟩ :=
         exists_isFiniteLocallyFreeOfRank_homology_step P ι (b + 1 - ((d + 1 : ℕ) : ℤ))
         (by rwa [show b + 1 - ((d + 1 : ℕ) : ℤ) + 1 = b + 1 - (d : ℤ) by omega])
@@ -306,3 +308,4 @@ theorem exists_isFiniteLocallyFreeOfRank_homology_of_isFiniteLocallyFree [IsInte
 end AlgebraicGeometry
 
 end
+end Stacks

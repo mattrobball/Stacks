@@ -104,9 +104,10 @@ for step, is:
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -275,3 +276,4 @@ theorem tensorHomInterchange_quasiIso_single_of_isFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -31,15 +31,17 @@ description, so "the pullback of `t`" means the component of the adjunction unit
 * [Stacks Project, Tag 02OT](https://stacks.math.columbia.edu/tag/02OT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (hf : PullbacksMeromorphicSections f)
+variable {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y) (hf : PullbacksMeromorphicSections f)
   (F : SheafOfModules.{u} (LocallyRingedSpace.ringCatSheaf Y))
 
 /-- The component of `AlgebraicGeometry.toPushforwardMeromorphicSectionSheaf` on a section:
@@ -74,3 +76,4 @@ theorem meromorphicSectionSheafPullback_val_app_unit (V : Opens Y) (t : F.val.ob
 end AlgebraicGeometry
 
 end
+end Stacks

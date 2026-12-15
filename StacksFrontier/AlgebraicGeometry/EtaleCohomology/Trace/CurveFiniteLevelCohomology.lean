@@ -21,37 +21,37 @@ the algebraically closed `k̄` of the constructible torsion sheaf `Fₙ|_{X_k̄}
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
 
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  hasWeakSheafify_over_moduleCat_ring
+  isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 namespace LAdicSheaf
@@ -65,9 +65,9 @@ theorem finite_geometricCompactSupportPadicCohomology_padicLevel_of_topologicalK
       (LAdicSheaf.padicLevel B X ℓ F n)) := by
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f (specAlgebraMap k kbar))
-  have : QuasiSeparatedSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : QuasiSeparatedSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f (specAlgebraMap k kbar))
   let Λ := ZMod (ℓ ^ (n + 1))
   let G := LAdicSheaf.etaleLevel B X ℓ F n
@@ -84,7 +84,7 @@ theorem finite_geometricCompactSupportPadicCohomology_padicLevel_of_topologicalK
         kbar (LAdicSheaf.levelComplex B X ℓ F n) i).symm
   obtain ⟨B', hY, hc⟩ := exists_isConstructibleEtaleModule_inverseImage Λ B X gX G
     (LAdicSheaf.isConstructibleEtaleModule_etaleLevel B X ℓ F n)
-  have hdimk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
+  have hdimk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
     exact_mod_cast topologicalKrullDim_pullback_le_of_fiber f 1
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans (by exact_mod_cast hdim))
       (specAlgebraMap k kbar)

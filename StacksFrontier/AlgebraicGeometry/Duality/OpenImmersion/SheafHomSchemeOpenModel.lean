@@ -154,8 +154,8 @@ This is Stacks 0E8H for the equivalence of ringed sites underlying `overEquiv`, 
 `Stacks.SheafOfModules.InternalHom.siteEquivInternalHomIsoOfIso`. -/
 def internalHomSchemeOpenIso (F G : _root_.SheafOfModules.{u} (S.ringCatSheaf.over U)) :
     (Scheme.Modules.overEquiv U).functor.obj
-        (RingedSite.internalHomSheaf ((ringedSite S.sheaf).over U) F G) ≅
-      RingedSite.internalHomSheaf (ringedSite U.toScheme.sheaf)
+        (AlgebraicGeometry.RingedSite.internalHomSheaf ((ringedSite S.sheaf).over U) F G) ≅
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite U.toScheme.sheaf)
         ((Scheme.Modules.overEquiv U).functor.obj F)
         ((Scheme.Modules.overEquiv U).functor.obj G) :=
   InternalHom.siteEquivInternalHomIsoOfIso
@@ -170,7 +170,7 @@ theorem internalHomSchemeOpenIso_hom_app
     (F G : _root_.SheafOfModules.{u} (S.ringCatSheaf.over U))
     (W : (ringedSite U.toScheme.sheaf).Cᵒᵖ)
     (α : ((Scheme.Modules.overEquiv U).functor.obj
-      (RingedSite.internalHomSheaf ((ringedSite S.sheaf).over U) F G)).val.obj W)
+      (AlgebraicGeometry.RingedSite.internalHomSheaf ((ringedSite S.sheaf).over U) F G)).val.obj W)
     (T : (Over W.unop)ᵒᵖ)
     (x : ((restrFun (ringedSite U.toScheme.sheaf).O.obj W.unop).obj
       ((Scheme.Modules.overEquiv U).functor.obj F).val).obj T) :

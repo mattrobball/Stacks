@@ -7,6 +7,7 @@ public import StacksFrontier.Homology.KFlat.LargeUniverse
 public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -51,6 +52,7 @@ variant needing to be reconciled with a same-universe one.
 open CategoryTheory
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u v
 
@@ -58,7 +60,7 @@ universe u v
 quasi-isomorphisms in the homotopy category. -/
 @[stacks 06Y0]
 public theorem kFlat_tright_preserves_quasiIso {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (KFlat K)) :
     HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ) ≤
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ)).inverseImage
         (Tright K) := by
@@ -83,3 +85,4 @@ public theorem kFlat_tright_preserves_quasiIso {R : Type u} [CommRing R]
 end CochainComplex.KFlat
 
 end
+end Stacks

@@ -14,26 +14,26 @@ Assembly of the discussion of **Stacks 07DC**.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Stack Opposite
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Stack Opposite
 
 universe u w
 
-attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] Stacks.AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
+attribute [local instance] AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
   enoughInjectives_fppfSiteModules_of_essentiallySmall
   Stacks.Cohomology.AcyclicCover.evaluation_additive
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
 
-variable (𝒞 : BigFppfSite.{u}) {R : CommRingCat.{u}} (hS : 𝒞.Contains (Spec R))
+variable (𝒞 : AlgebraicGeometry.BigFppfSite.{u}) {R : CommRingCat.{u}} (hS : 𝒞.Contains (Spec R))
 
 /-- The ring `𝒪(y)` of sections at an object `y` of `Spec R`, over which sections of fppf modules
 are modules. -/
 abbrev affineRing (y : (affineSchemeStack.{u, w} 𝒞 R hS).val.val.obj) : RingCat.{u} :=
-  (FibredSite.ringStructureSheafCore 𝒞 _ hS (affineSchemeStack.{u, w} 𝒞 R hS).val.val.p
+  (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS (affineSchemeStack.{u, w} 𝒞 R hS).val.val.p
     (affineSchemeStack.{u, w} 𝒞 R hS).val.isFiberedInGroupoids .fppf).obj.obj (op y)
 
 /-- **A product of modules with rank-one retracts is not locally quasi-coherent.** Let `F m`,
@@ -48,10 +48,10 @@ theorem false_of_sections_eq_pi (r : R)
     (hr₀ : affineSchemeStack.terminalElement.{u, w} 𝒞 R hS r ≠ 0)
     (hru : ¬ IsUnit (affineSchemeStack.terminalElement.{u, w} 𝒞 R hS r))
     (F : ℕ → fppfModules 𝒞 (Spec R) hS (affineSchemeStack.{u, w} 𝒞 R hS))
-    (hF : ∀ m, lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS
+    (hF : ∀ m, lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS
       (affineSchemeStack.{u, w} 𝒞 R hS) (F m))
     (H : fppfModules 𝒞 (Spec R) hS (affineSchemeStack.{u, w} 𝒞 R hS))
-    (hH : lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS
+    (hH : lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS
       (affineSchemeStack.{u, w} 𝒞 R hS) H)
     (α₀ : H.val.obj (op (affineSchemeStack.terminalObj.{u, w} 𝒞 R hS)) ≃ₗ[affineRing.{u, w} 𝒞 hS
       (affineSchemeStack.terminalObj.{u, w} 𝒞 R hS)]
@@ -83,7 +83,7 @@ theorem false_of_sections_eq_pi (r : R)
       (affineSchemeStack.basicOpenι.{u, w} 𝒞 R hS r).op).hom.toAddMonoidHom)
     (fun m a v => affineSchemeStack.map_basicOpenι_smul.{u, w} 𝒞 R hS (F m) r a v)
     (fun m v hv => affineSchemeStack.exists_pow_smul_eq_zero_of_map_eq_zero.{u, w} 𝒞
-      (associatedBigEtaleSite 𝒞) rfl R hS (F m) r (hF m) v hv)
+      (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl R hS (F m) r (hF m) v hv)
     e (fun m =>
       { toFun := fun v => ψ m v
         map_add' := fun v v' => map_add (ψ m) v v'
@@ -100,7 +100,7 @@ theorem false_of_sections_eq_pi (r : R)
   · intro h m
     exact hα h m
   · intro h'
-    exact affineSchemeStack.exists_pow_smul_eq_map.{u, w} 𝒞 (associatedBigEtaleSite 𝒞) rfl
+    exact affineSchemeStack.exists_pow_smul_eq_map.{u, w} 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl
       R hS H r hH h'
 
 /-- **The retracts on the sections of `R^m f_* 𝒪_𝒳`.** For a quasi-compact and quasi-separated
@@ -110,25 +110,25 @@ sections `Γ(y, R^m f_* 𝒪_𝒳)`. -/
 theorem exists_retract_sections_of_retracts {𝒳 𝒴 : AlgebraicStacks.{u, w} 𝒞 (Spec R) hS}
     (f : 𝒳 ⟶ 𝒴) (hqc : IsQuasiCompactMorphism 𝒞 _ hS f)
     (hqs : AlgebraicStacks.IsQuasiSeparated 𝒞 _ hS f)
-    (y₀ : 𝒴.val.val.obj) (hy₀' : IsAffineOver 𝒞 _ hS (𝒴.val.val.p.obj y₀))
+    (y₀ : 𝒴.val.val.obj) (hy₀' : AlgebraicGeometry.IsAffineOver 𝒞 _ hS (𝒴.val.val.p.obj y₀))
     (hD : ∀ m : ℕ, ∃ (e : ((fppfModulesPushforward 𝒞 _ hS f ⋙ SheafOfModules.forget _ ⋙
         PresheafOfModules.evaluation _ (op y₀)).rightDerived m).obj (SheafOfModules.unit _))
       (ψ : ((fppfModulesPushforward 𝒞 _ hS f ⋙ SheafOfModules.forget _ ⋙
         PresheafOfModules.evaluation _ (op y₀)).rightDerived m).obj (SheafOfModules.unit _) →ₗ[
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)]
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)), ψ e = 1)
     (m : ℕ) : ∃ (e : (((fppfModulesPushforward 𝒞 _ hS f).rightDerived m).obj
         (SheafOfModules.unit _)).val.obj (op y₀))
       (ψ : (((fppfModulesPushforward 𝒞 _ hS f).rightDerived m).obj
         (SheafOfModules.unit _)).val.obj (op y₀) →ₗ[
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)]
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)), ψ e = 1 := by
   obtain ⟨e, ψ, he⟩ := hD m
-  let i := fppfModulesHigherDirectImageSectionsIsoRightDerived 𝒞 (associatedBigEtaleSite 𝒞)
+  let i := fppfModulesHigherDirectImageSectionsIsoRightDerived 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞)
       rfl _ hS f hqc hqs m y₀ hy₀'
   let L := i.toLinearEquiv
   exact ⟨L.symm e, ψ.comp L.toLinearMap, by
@@ -155,22 +155,22 @@ theorem not_derivedCategoryB_of_retracts (r : R)
         PresheafOfModules.evaluation _ (op y₀)).rightDerived m).obj (SheafOfModules.unit _))
       (ψ : ((fppfModulesPushforward 𝒞 _ hS f ⋙ SheafOfModules.forget _ ⋙
         PresheafOfModules.evaluation _ (op y₀)).rightDerived m).obj (SheafOfModules.unit _) →ₗ[
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)]
-          (FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
             .fppf).obj.obj (op y₀)), ψ e = 1) :
     ¬ DerivedCategoryB.derivedCategoryB
-      (lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS 𝒴)
+      (lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS 𝒴)
       ((fppfModulesDerivedPushforward 𝒞 _ hS f).obj (fppfModulesShiftedUnitSum 𝒞 _ hS 𝒳)) := by
   intro hE
   obtain ⟨hH, α, hα⟩ := lqcohSheafFbcFppfModules_homology_zero_and_exists_linearEquiv_sections
-    𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS f hqc hqs hE
-  have hF : ∀ m, lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS 𝒴
+    𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS f hqc hqs hE
+  have hF : ∀ m, lqcohSheafFbcFppfModules.{u, w, u} 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS 𝒴
       (((fppfModulesPushforward 𝒞 _ hS f).rightDerived m).obj (SheafOfModules.unit _)) :=
     fun m => lqcohSheafFbcFppfModules_fppfModulesHigherDirectImage 𝒞
-      (associatedBigEtaleSite 𝒞) rfl _ hS f hqc hqs (SheafOfModules.unit _)
-      (lqcohSheafFbcFppfModules_unit 𝒞 (associatedBigEtaleSite 𝒞) rfl _ hS _) m
-  have hy₀' : IsAffineOver 𝒞 _ hS (𝒴.val.val.p.obj y₀) := by
+      (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS f hqc hqs (SheafOfModules.unit _)
+      (lqcohSheafFbcFppfModules_unit 𝒞 (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS _) m
+  have hy₀' : AlgebraicGeometry.IsAffineOver 𝒞 _ hS (𝒴.val.val.p.obj y₀) := by
     subst h𝒴
     obtain rfl := eq_of_heq hy₀
     exact inferInstanceAs (IsAffine (Spec R))
@@ -180,7 +180,7 @@ theorem not_derivedCategoryB_of_retracts (r : R)
   clear hD hE
   subst h𝒴
   obtain rfl := eq_of_heq hy₀
-  have hy₁ : IsAffineOver 𝒞 _ hS ((affineSchemeStack.{u, w} 𝒞 R hS).val.val.p.obj
+  have hy₁ : AlgebraicGeometry.IsAffineOver 𝒞 _ hS ((affineSchemeStack.{u, w} 𝒞 R hS).val.val.p.obj
       (affineSchemeStack.basicOpenObj.{u, w} 𝒞 R hS r)) :=
     (isAffineOpen_top (Spec R)).basicOpen (affineSchemeStack.globalElement R r)
   exact false_of_sections_eq_pi (hdom := hdom) 𝒞 hS r hr₀ hru _ hF _ hH (α _ hy₀') (α _ hy₁)

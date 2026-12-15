@@ -56,21 +56,23 @@ The shifted family `P[a, b]` is spelled `⨆ i ∈ Set.Icc a b, P.isoClosure.shi
 * [Stacks Project, Tag 0EWX](https://stacks.math.columbia.edu/tag/0EWX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.SpecFieldDerived
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Modules on a one-point scheme -/
 
 /-- **On a scheme with at most one point, a morphism of modules which is bijective on global
 sections is an isomorphism.** The only other open is the empty one, over which both modules
 vanish, their scalars there being the zero ring. -/
-theorem isIso_of_bijective_app_top_of_subsingleton {X : Scheme.{u}} [Subsingleton X]
+theorem isIso_of_bijective_app_top_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}} [Subsingleton X]
     {M N : X.Modules} (φ : M ⟶ N) (h : Function.Bijective (φ.app ⊤)) : IsIso φ := by
   have hU : ∀ U : X.Opens, Function.Bijective (φ.app U) := by
     intro U
@@ -88,33 +90,33 @@ theorem isIso_of_bijective_app_top_of_subsingleton {X : Scheme.{u}} [Subsingleto
       have : Subsingleton Γ(M, ⊥) := Module.subsingleton Γ(X, ⊥) _
       have : Subsingleton Γ(N, ⊥) := Module.subsingleton Γ(X, ⊥) _
       exact ⟨fun a b _ => Subsingleton.elim a b, fun b => ⟨0, Subsingleton.elim _ _⟩⟩
-  have : IsIso ((Scheme.Modules.toPresheaf X).map φ) := by
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map φ) := by
     rw [NatTrans.isIso_iff_isIso_app]
     intro U
     exact (ConcreteCategory.isIso_iff_bijective _).2 (hU U.unop)
-  exact isIso_of_reflects_iso φ (Scheme.Modules.toPresheaf X)
+  exact isIso_of_reflects_iso φ (AlgebraicGeometry.Scheme.Modules.toPresheaf X)
 
-variable {R : CommRingCat.{u}} [Subsingleton (Spec R)]
+variable {R : CommRingCat.{u}} [Subsingleton (AlgebraicGeometry.Spec R)]
 
 /-- **On a one-point spectrum every module is the module associated to its global sections**:
 the counit `~Γ(M) ⟶ M` of the adjunction `~ ⊣ Γ` is an isomorphism. -/
 instance isIso_tildeAdjunction_counit_of_subsingleton :
-    IsIso (tilde.adjunction (R := R)).counit := by
+    IsIso (AlgebraicGeometry.tilde.adjunction (R := R)).counit := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro M
-  have : IsIso ((tilde.adjunction (R := R)).unit.app (moduleSpecΓFunctor.obj M) ≫
-      (moduleSpecΓFunctor (R := R)).map ((tilde.adjunction (R := R)).counit.app M)) := by
-    rw [(tilde.adjunction (R := R)).right_triangle_components M]
+  have : IsIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app (AlgebraicGeometry.moduleSpecΓFunctor.obj M) ≫
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map ((AlgebraicGeometry.tilde.adjunction (R := R)).counit.app M)) := by
+    rw [(AlgebraicGeometry.tilde.adjunction (R := R)).right_triangle_components M]
     infer_instance
-  have h1 : IsIso ((moduleSpecΓFunctor (R := R)).map ((tilde.adjunction (R := R)).counit.app M)) :=
-    IsIso.of_isIso_comp_left ((tilde.adjunction (R := R)).unit.app _) _
+  have h1 : IsIso ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).map ((AlgebraicGeometry.tilde.adjunction (R := R)).counit.app M)) :=
+    IsIso.of_isIso_comp_left ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app _) _
   have hb := (ConcreteCategory.isIso_iff_bijective _).1 h1
   exact isIso_of_bijective_app_top_of_subsingleton _ hb
 
 /-- **`R`-modules and `𝒪_{Spec R}`-modules are equivalent when `Spec R` is a point**, through the
 module associated to an `R`-module and global sections. -/
-def tildeEquivalenceOfSubsingleton : ModuleCat.{u} R ≌ (Spec R).Modules :=
-  (tilde.adjunction (R := R)).toEquivalence
+def tildeEquivalenceOfSubsingleton : ModuleCat.{u} R ≌ (AlgebraicGeometry.Spec R).Modules :=
+  (AlgebraicGeometry.tilde.adjunction (R := R)).toEquivalence
 
 /-! ### Modules on the spectrum of a field -/
 
@@ -122,11 +124,11 @@ def tildeEquivalenceOfSubsingleton : ModuleCat.{u} R ≌ (Spec R).Modules :=
 variable (k : Type u) [Field k]
 
 /-- The spectrum of a field has at most one point. -/
-instance subsingleton_spec_field : Subsingleton (Spec (.of k)) :=
+instance subsingleton_spec_field : Subsingleton (AlgebraicGeometry.Spec (.of k)) :=
   inferInstanceAs (Subsingleton (PrimeSpectrum k))
 
 /-- **Every `𝒪_{Spec k}`-module is projective.** -/
-theorem projective_of_field (M : (Spec (.of k)).Modules) : Projective M := by
+theorem projective_of_field (M : (AlgebraicGeometry.Spec (.of k)).Modules) : Projective M := by
   let e := tildeEquivalenceOfSubsingleton (R := .of k)
   let : Field (CommRingCat.of k) := inferInstanceAs (Field k)
   exact Projective.of_iso (e.counitIso.app M) ((e.map_projective_iff _).2
@@ -138,12 +140,12 @@ theorem projective_of_field (M : (Spec (.of k)).Modules) : Projective M := by
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **A bounded object of `D(𝒪_{Spec k})` is the direct sum of its shifted cohomology sheaves.** -/
-theorem nonempty_iso_biproduct_homology (V : DerivedCategory (Spec (.of k)).Modules) (a b : ℤ)
+theorem nonempty_iso_biproduct_homology (V : DerivedCategory (AlgebraicGeometry.Spec (.of k)).Modules) (a b : ℤ)
     [V.IsGE a] [V.IsLE b] :
     Nonempty (V ≅ ⨁ fun i : Finset.Icc a b =>
       (DerivedCategory.singleFunctor _ i.val).obj
         ((DerivedCategory.homologyFunctor _ i.val).obj V)) := by
-  let := HasExt.standard (Spec (.of k)).Modules
+  let := HasExt.standard (AlgebraicGeometry.Spec (.of k)).Modules
   exact DerivedCategory.nonempty_iso_biproduct_singleFunctor_obj_homology_of_forall_ext_two_eq_zero
     V a b fun _ B e => by
       have := projective_of_field k B
@@ -152,32 +154,32 @@ theorem nonempty_iso_biproduct_homology (V : DerivedCategory (Spec (.of k)).Modu
 /-- The module associated to `Rⁿ`, placed in degree `i`, is the direct sum of `n` copies of
 `𝒪_{Spec R}[-i]`. -/
 def singleTildeBiproductIso (R : CommRingCat.{u}) (n : ℕ) (i : ℤ) :
-    (tilde.functor R ⋙ DerivedCategory.singleFunctor (Spec R).Modules i).obj
+    (AlgebraicGeometry.tilde.functor R ⋙ DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules i).obj
         (⨁ fun _ : Fin n => ModuleCat.of R R) ≅
-      ⨁ fun _ : Fin n => (DerivedCategory.singleFunctor (Spec R).Modules i).obj
-        (SheafOfModules.unit (Spec R).ringCatSheaf) :=
-  (tilde.functor R ⋙ DerivedCategory.singleFunctor (Spec R).Modules i).mapBiproduct _ ≪≫
-    biproduct.mapIso fun _ => (DerivedCategory.singleFunctor (Spec R).Modules i).mapIso tildeSelf
+      ⨁ fun _ : Fin n => (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules i).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf) :=
+  (AlgebraicGeometry.tilde.functor R ⋙ DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules i).mapBiproduct _ ≪≫
+    biproduct.mapIso fun _ => (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules i).mapIso AlgebraicGeometry.tildeSelf
 
 /-- **A coherent `𝒪_{Spec k}`-module placed in degree `i` is a finite direct sum of copies of
 `𝒪_{Spec k}[-i]`**: its global sections are a finite dimensional `k`-vector space, hence `kⁿ`,
 and the module is the module associated to them. -/
-theorem exists_iso_biproduct_single_unit_of_isCoherent (H : (Spec (.of k)).Modules)
-    (hH : SheafOfModules.IsCoherent H) (i : ℤ) :
+theorem exists_iso_biproduct_single_unit_of_isCoherent (H : (AlgebraicGeometry.Spec (.of k)).Modules)
+    (hH : Root.SheafOfModules.IsCoherent H) (i : ℤ) :
     ∃ n : ℕ, Nonempty ((DerivedCategory.singleFunctor _ i).obj H ≅
-      ⨁ fun _ : Fin n => (DerivedCategory.singleFunctor (Spec (.of k)).Modules i).obj
-        (SheafOfModules.unit (Spec (.of k)).ringCatSheaf)) := by
+      ⨁ fun _ : Fin n => (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec (.of k)).ringCatSheaf)) := by
   let : Field (CommRingCat.of k) := inferInstanceAs (Field k)
-  have hfin : Module.Finite (CommRingCat.of k) (moduleSpecΓFunctor.obj H) :=
+  have hfin : Module.Finite (CommRingCat.of k) (AlgebraicGeometry.moduleSpecΓFunctor.obj H) :=
     Stacks.Algebraization.finite_globalSections_of_isCoherent H hH
-  let bV := Module.finBasis (CommRingCat.of k) (moduleSpecΓFunctor.obj H)
-  let eV : moduleSpecΓFunctor.obj H ≅
+  let bV := Module.finBasis (CommRingCat.of k) (AlgebraicGeometry.moduleSpecΓFunctor.obj H)
+  let eV : AlgebraicGeometry.moduleSpecΓFunctor.obj H ≅
       ⨁ fun _ : Fin _ => ModuleCat.of (CommRingCat.of k) (CommRingCat.of k) :=
     bV.equivFun.toModuleIso ≪≫
       (ModuleCat.biproductIsoPi fun _ => ModuleCat.of (CommRingCat.of k) (CommRingCat.of k)).symm
   exact ⟨_, ⟨(DerivedCategory.singleFunctor _ i).mapIso
-      (asIso ((tilde.adjunction (R := .of k)).counit.app H)).symm ≪≫
-    (tilde.functor _ ⋙ DerivedCategory.singleFunctor _ i).mapIso eV ≪≫
+      (asIso ((AlgebraicGeometry.tilde.adjunction (R := .of k)).counit.app H)).symm ≪≫
+    (AlgebraicGeometry.tilde.functor _ ⋙ DerivedCategory.singleFunctor _ i).mapIso eV ≪≫
       singleTildeBiproductIso _ _ i⟩⟩
 
 /-! ### The window `smd(add(𝒪[a, b]))` -/
@@ -192,7 +194,7 @@ theorem prop_biproduct_retractClosure_binaryProductsClosure {D : Type*} [Categor
     (h : ∀ j, P.binaryProductsClosure.retractClosure (f j)) :
     P.binaryProductsClosure.retractClosure (⨁ f) := by
   have : P.binaryProductsClosure.retractClosure.IsClosedUnderBinaryProducts :=
-    ObjectProperty.isClosedUnderBinaryProducts_retractClosure _
+    CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure _
   have : P.binaryProductsClosure.retractClosure.ContainsZero :=
     ⟨⟨0, isZero_zero D, X₀, ObjectProperty.le_limitsClosure _ _ _ hX₀,
       ⟨⟨0, 0, (isZero_zero D).eq_of_src _ _⟩⟩⟩⟩
@@ -204,31 +206,31 @@ theorem prop_biproduct_retractClosure_binaryProductsClosure {D : Type*} [Categor
 shifted cohomology sheaves `H^i(V)[-i]`, `a ≤ i ≤ b`, and each of these is a finite direct sum of
 copies of `𝒪_{Spec k}[-i]` by `exists_iso_biproduct_single_unit_of_isCoherent`. This is the
 step "each `H^i(X, K)` is finite dimensional" of the proof of [Stacks, Tag 0FZ6]. -/
-theorem mem_window_of_isCoherent_homology (V : DerivedCategory (Spec (.of k)).Modules)
+theorem mem_window_of_isCoherent_homology (V : DerivedCategory (AlgebraicGeometry.Spec (.of k)).Modules)
     (a b : ℤ) (hle : a ≤ b)
     (hcoh : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec (.of k)).Modules i).obj V).IsCoherent)
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj V)))
     (hab : ∀ i : ℤ, i < a ∨ b < i →
-      IsZero ((DerivedCategory.homologyFunctor (Spec (.of k)).Modules i).obj V)) :
+      IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj V)) :
     ((⨆ i ∈ Set.Icc a b, (ObjectProperty.singleton
-        ((DerivedCategory.singleFunctor (Spec (.of k)).Modules 0).obj
-          (SheafOfModules.unit (Spec (.of k)).ringCatSheaf))).isoClosure.shift i
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec (.of k)).ringCatSheaf))).isoClosure.shift i
       ).binaryProductsClosure).retractClosure V := by
   set P := ⨆ i ∈ Set.Icc a b, (ObjectProperty.singleton
-    ((DerivedCategory.singleFunctor (Spec (.of k)).Modules 0).obj
-      (SheafOfModules.unit (Spec (.of k)).ringCatSheaf))).isoClosure.shift i with hP
+    ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj
+      (SheafOfModules.unit (AlgebraicGeometry.Spec (.of k)).ringCatSheaf))).isoClosure.shift i with hP
   have hGE : V.IsGE a := (DerivedCategory.isGE_iff V a).2 fun i hi => hab i (Or.inl hi)
   have hLE : V.IsLE b := (DerivedCategory.isLE_iff V b).2 fun i hi => hab i (Or.inr hi)
-  have hsingle : ∀ i ∈ Set.Icc a b, P ((DerivedCategory.singleFunctor (Spec (.of k)).Modules i).obj
-      (SheafOfModules.unit (Spec (.of k)).ringCatSheaf)) := fun i hi => by
+  have hsingle : ∀ i ∈ Set.Icc a b, P ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj
+      (SheafOfModules.unit (AlgebraicGeometry.Spec (.of k)).ringCatSheaf)) := fun i hi => by
     rw [hP, ObjectProperty.prop_iSup_iff]
     refine ⟨i, ?_⟩
     rw [ObjectProperty.prop_iSup_iff]
     exact ⟨hi, _, (ObjectProperty.singleton_iff _ _).2 rfl,
-      ⟨((DerivedCategory.singleFunctors (Spec (.of k)).Modules).shiftIso i 0 i (by omega)).app _⟩⟩
+      ⟨((DerivedCategory.singleFunctors (AlgebraicGeometry.Spec (.of k)).Modules).shiftIso i 0 i (by omega)).app _⟩⟩
   have hR : ∀ i ∈ Set.Icc a b, P.binaryProductsClosure.retractClosure
-      ((DerivedCategory.singleFunctor (Spec (.of k)).Modules i).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of k)).Modules i).obj V)) := by
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules i).obj V)) := by
     intro i hi
     obtain ⟨n, ⟨e⟩⟩ := exists_iso_biproduct_single_unit_of_isCoherent k _ (hcoh i) i
     exact ObjectProperty.prop_of_iso _ e.symm
@@ -243,3 +245,4 @@ theorem mem_window_of_isCoherent_homology (V : DerivedCategory (Spec (.of k)).Mo
 end AlgebraicGeometry.SpecFieldDerived
 
 end
+end Stacks

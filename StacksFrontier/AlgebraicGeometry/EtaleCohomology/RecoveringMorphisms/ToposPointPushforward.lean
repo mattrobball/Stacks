@@ -66,13 +66,15 @@ are tagged where they are proved.
 * [Stacks Project, Tag 05V2](https://stacks.math.columbia.edu/tag/05V2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u v' u'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{w, w} A]
@@ -81,18 +83,19 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 site induces a natural transformation of stalk functors in the opposite direction
 (`CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber`), functorially, so an isomorphism of
 points gives an isomorphism of stalk functors. -/
-def sheafFiberIsoOfPointIso {Φ₁ Φ₂ : Point.{w} J} (e : Φ₁ ≅ Φ₂) :
+def sheafFiberIsoOfPointIso {Φ₁ Φ₂ : GrothendieckTopology.Point.{w} J} (e : Φ₁ ≅ Φ₂) :
     Φ₁.sheafFiber (A := A) ≅ Φ₂.sheafFiber (A := A) where
-  hom := Hom.sheafFiber e.inv
-  inv := Hom.sheafFiber e.hom
-  hom_inv_id := by rw [← Hom.sheafFiber_comp, e.hom_inv_id, Hom.sheafFiber_id]
-  inv_hom_id := by rw [← Hom.sheafFiber_comp, e.inv_hom_id, Hom.sheafFiber_id]
+  hom := GrothendieckTopology.Point.Hom.sheafFiber e.inv
+  inv := GrothendieckTopology.Point.Hom.sheafFiber e.hom
+  hom_inv_id := by rw [← GrothendieckTopology.Point.Hom.sheafFiber_comp, e.hom_inv_id, GrothendieckTopology.Point.Hom.sheafFiber_id]
+  inv_hom_id := by rw [← GrothendieckTopology.Point.Hom.sheafFiber_comp, e.inv_hom_id, GrothendieckTopology.Point.Hom.sheafFiber_id]
 
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
 
 /-- **The composite of a morphism of small étale topoi with a geometric point is a geometric
 point.**
@@ -117,11 +120,12 @@ theorem exists_geometricPoint_inverseImage_comp_sheafFiberIso
     ∃ y : GeometricPoint Y,
       Nonempty (g.inverseImage ⋙ (geometricPointSitePoint B X hX x).sheafFiber (A := Type u) ≅
         (geometricPointSitePoint B Y hY y).sheafFiber (A := Type u)) := by
-  set q := g.compPoint (geometricPointSitePoint B X hX x).pointOfTopos with hq
+  set q := g.compPoint (CategoryTheory.GrothendieckTopology.Point.pointOfTopos (geometricPointSitePoint B X hX x)) with hq
   obtain ⟨y, ⟨e⟩⟩ := exists_geometricPoint_sitePoint_iso B Y hY q.sitePointOfEssentiallySmall
   exact ⟨y, ⟨q.sheafFiberIsoInverseImageOfEssentiallySmall.symm ≪≫
-    GrothendieckTopology.Point.sheafFiberIsoOfPointIso e⟩⟩
+    CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfPointIso e⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

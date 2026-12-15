@@ -261,56 +261,56 @@ public theorem cechCriterion_of_essentiallySmall
 /-! ### Finite limits in a chosen big site -/
 
 /-- The cutoff of a chosen big site is uncountable, since the base scheme belongs to it. -/
-public theorem BigSite.aleph0_lt_cutoff {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.aleph0_lt_cutoff {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : ℵ₀ < B.cutoff :=
-  lt_of_le_of_lt (Scheme.aleph0_le_size S) B.base_mem
+  lt_of_le_of_lt (AlgebraicGeometry.Scheme.aleph0_le_size S) B.base_mem
 
 /-- The inclusion of the cutoff category of schemes into schemes preserves finite limits. -/
 private theorem schemeBelowInclusion_preservesFiniteLimits (κ : Cardinal.{u}) (hκ : ℵ₀ < κ) :
-    PreservesFiniteLimits (ObjectProperty.ι (schemeSizeBelow κ)) := by
-  have : (schemeSizeBelow κ).IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty) :=
-    schemeSizeBelow_closedUnderTerminal κ hκ
-  have : HasFiniteLimits (SchemeBelow κ) := schemeSizeBelow_hasFiniteLimits κ hκ
+    PreservesFiniteLimits (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow κ)) := by
+  have : (AlgebraicGeometry.schemeSizeBelow κ).IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty) :=
+    AlgebraicGeometry.schemeSizeBelow_closedUnderTerminal κ hκ
+  have : HasFiniteLimits (AlgebraicGeometry.SchemeBelow κ) := AlgebraicGeometry.schemeSizeBelow_hasFiniteLimits κ hκ
   exact preservesFiniteLimits_of_preservesTerminal_and_pullbacks _
 
 /-- The underlying category of a chosen big site has finite limits: it is a slice of the
 cutoff category of schemes, which has a terminal object and fibre products. This is
 [Stacks, Tag 022K] for a chosen big site. -/
-public theorem BigSite.hasFiniteLimits_category {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.hasFiniteLimits_category {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : HasFiniteLimits B.category := by
-  have : HasFiniteLimits (SchemeBelow B.cutoff) :=
-    schemeSizeBelow_hasFiniteLimits B.cutoff B.aleph0_lt_cutoff
+  have : HasFiniteLimits (AlgebraicGeometry.SchemeBelow B.cutoff) :=
+    AlgebraicGeometry.schemeSizeBelow_hasFiniteLimits B.cutoff B.aleph0_lt_cutoff
   exact inferInstanceAs
-    (HasFiniteLimits (Over (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff)))
+    (HasFiniteLimits (Over (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
 
 /-- **The canonical functor from a chosen big site to the schemes over `S` preserves finite
 limits.** It is `Over.post` of the inclusion of the cutoff category of schemes, and that
 inclusion preserves finite limits because the cutoff category is closed under terminal objects
 and fibre products. So a fibre product formed in the site is the fibre product of the underlying
 schemes — which is what makes a Čech construction in the site agree with the geometric one. -/
-public theorem BigSite.preservesFiniteLimits_toOver {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.preservesFiniteLimits_toOver {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : PreservesFiniteLimits B.toOver := by
-  have : HasFiniteLimits (SchemeBelow B.cutoff) :=
-    schemeSizeBelow_hasFiniteLimits B.cutoff B.aleph0_lt_cutoff
-  have : PreservesFiniteLimits (ObjectProperty.ι (schemeSizeBelow B.cutoff)) :=
+  have : HasFiniteLimits (AlgebraicGeometry.SchemeBelow B.cutoff) :=
+    AlgebraicGeometry.schemeSizeBelow_hasFiniteLimits B.cutoff B.aleph0_lt_cutoff
+  have : PreservesFiniteLimits (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
     schemeBelowInclusion_preservesFiniteLimits B.cutoff B.aleph0_lt_cutoff
   exact PreservesFiniteLimits.overPost
 
 /-- A chosen big site is essentially small at the universe of its schemes, by
 [Stacks, Tag 000J] for the cutoff category of schemes. -/
-public theorem BigSite.essentiallySmall_category {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.essentiallySmall_category {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : EssentiallySmall.{u} B.category := by
-  have : EssentiallySmall.{u} (SchemeBelow B.cutoff) := essentiallySmall_schemeBelow B.cutoff
+  have : EssentiallySmall.{u} (AlgebraicGeometry.SchemeBelow B.cutoff) := AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
   exact essentiallySmall_of_fully_faithful
-    (Over.post (X := (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff))
-      (equivSmallModel.{u} (SchemeBelow B.cutoff)).functor)
+    (Over.post (X := (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff))
+      (equivSmallModel.{u} (AlgebraicGeometry.SchemeBelow B.cutoff)).functor)
 
 /-! ### The covering morphism property -/
 
 /-- The covering morphism property of each of the five topologies is stable under
 composition. -/
-private theorem coveringMorphismProperty_isStableUnderComposition (τ : CoveringTopology) :
-    (coveringMorphismProperty.{u} τ).IsStableUnderComposition := by
+private theorem coveringMorphismProperty_isStableUnderComposition (τ : AlgebraicGeometry.CoveringTopology) :
+    (AlgebraicGeometry.coveringMorphismProperty.{u} τ).IsStableUnderComposition := by
   cases τ with
   | fppf =>
       constructor
@@ -321,16 +321,16 @@ private theorem coveringMorphismProperty_isStableUnderComposition (τ : Covering
 
 /-- A morphism of the covering morphism property of `τ` stays in it after composing with an
 open immersion on the left. -/
-private theorem coveringMorphismProperty_comp_isOpenImmersion (τ : CoveringTopology)
+private theorem coveringMorphismProperty_comp_isOpenImmersion (τ : AlgebraicGeometry.CoveringTopology)
     {X Y Z : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g] {f : Y ⟶ Z}
-    (hf : coveringMorphismProperty τ f) : coveringMorphismProperty τ (g ≫ f) :=
+    (hf : AlgebraicGeometry.coveringMorphismProperty τ f) : AlgebraicGeometry.coveringMorphismProperty τ (g ≫ f) :=
   have := coveringMorphismProperty_isStableUnderComposition.{u} τ
-  (coveringMorphismProperty τ).comp_mem _ _
-    (isOpenImmersion_le_coveringMorphismProperty τ g inferInstance) hf
+  (AlgebraicGeometry.coveringMorphismProperty τ).comp_mem _ _
+    (AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ g inferInstance) hf
 
 /-- A morphism of the covering morphism property of `τ` is flat. -/
-private theorem coveringMorphismProperty_flat (τ : CoveringTopology) {X Y : Scheme.{u}}
-    {f : X ⟶ Y} (hf : coveringMorphismProperty τ f) : Flat f := by
+private theorem coveringMorphismProperty_flat (τ : AlgebraicGeometry.CoveringTopology) {X Y : Scheme.{u}}
+    {f : X ⟶ Y} (hf : AlgebraicGeometry.coveringMorphismProperty τ f) : Flat f := by
   cases τ with
   | syntomic => exact AlgebraicGeometry.flat hf
   | fppf => exact hf.1
@@ -339,8 +339,8 @@ private theorem coveringMorphismProperty_flat (τ : CoveringTopology) {X Y : Sch
       infer_instance
 
 /-- A morphism of the covering morphism property of `τ` is locally of finite presentation. -/
-private theorem coveringMorphismProperty_locallyOfFinitePresentation (τ : CoveringTopology)
-    {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : coveringMorphismProperty τ f) :
+private theorem coveringMorphismProperty_locallyOfFinitePresentation (τ : AlgebraicGeometry.CoveringTopology)
+    {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : AlgebraicGeometry.coveringMorphismProperty τ f) :
     LocallyOfFinitePresentation f := by
   cases τ with
   | syntomic => exact AlgebraicGeometry.locallyOfFinitePresentation hf
@@ -355,14 +355,14 @@ private theorem coveringMorphismProperty_locallyOfFinitePresentation (τ : Cover
 coverings of an affine object by affine objects whose underlying morphisms have the covering
 morphism property of `τ` and are jointly surjective. This is the collection `Cov` to which
 [Stacks, Tag 03F9] is applied. -/
-public def BigSite.affineCov {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+public def BigSite.affineCov {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (U : B.category) : Set { E : PreZeroHypercover.{0} U // E.sieve₀ ∈ B.topology U } :=
   { E | U ∈ B.affineObjects ∧ Finite E.val.I₀ ∧ (∀ i, E.val.X i ∈ B.affineObjects) ∧
-      (∀ i, coveringMorphismProperty τ (B.toOver.map (E.val.f i)).left) ∧
+      (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (E.val.f i)).left) ∧
       ∀ x : U.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (E.val.f i)).left }
 
 /-- The affine objects of a chosen big site are closed under isomorphism. -/
-public theorem BigSite.mem_affineObjects_of_iso {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.mem_affineObjects_of_iso {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) {X Y : B.category} (θ : X ≅ Y) (hX : X ∈ B.affineObjects) :
     Y ∈ B.affineObjects := by
   change IsAffine Y.left.obj
@@ -371,7 +371,7 @@ public theorem BigSite.mem_affineObjects_of_iso {τ : CoveringTopology} {S : Sch
   exact IsAffine.of_isIso e.inv
 
 /-- The finite affine coverings of an object are closed under isomorphism of coverings. -/
-public theorem BigSite.mem_affineCov_of_iso {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.mem_affineCov_of_iso {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S)
     {U : B.category} (E E' : { E : PreZeroHypercover.{0} U // E.sieve₀ ∈ B.topology U })
     (θ : E.val ≅ E'.val) (hE : E ∈ B.affineCov U) : E' ∈ B.affineCov U := by
@@ -399,7 +399,7 @@ public theorem BigSite.mem_affineCov_of_iso {τ : CoveringTopology} {S : Scheme.
 
 /-- Every covering sieve of an affine object of the site is refined by a finite affine
 covering. -/
-public abbrev BigSite.AffineCovCofinal {τ : CoveringTopology} {S : Scheme.{u}}
+public abbrev BigSite.AffineCovCofinal {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : Prop :=
   ∀ U ∈ B.affineObjects, ∀ R ∈ B.topology U,
     ∃ E ∈ B.affineCov U,
@@ -412,7 +412,7 @@ of the site over `S` the extended Čech complex
 
 of an adequate `𝒪`-module is exact; in positive degrees this is the vanishing of the Čech
 cohomology of the one-member family `{Spec B' → Spec A}`. -/
-public abbrev BigSite.AffineCechExactness {τ : CoveringTopology} {S : Scheme.{u}}
+public abbrev BigSite.AffineCechExactness {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) : Prop :=
   IsAdequate B F →
     ∀ {X Y : B.category} (f : Y ⟶ X), X ∈ B.affineObjects → Y ∈ B.affineObjects →
@@ -426,12 +426,12 @@ public abbrev BigSite.AffineCechExactness {τ : CoveringTopology} {S : Scheme.{u
 object of the site and a morphism `f` of the site whose image in the schemes over `S` is the
 morphism from the disjoint union of the image of `E`, the Čech cohomology of `E` agrees with
 the Čech cohomology of the one-member family `{f}`. -/
-public abbrev BigSite.CoproductCechComparison {τ : CoveringTopology} {S : Scheme.{u}}
+public abbrev BigSite.CoproductCechComparison {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) : Prop :=
   ∀ {X : B.category} (E : PreZeroHypercover.{0} X), Finite E.I₀ →
     ∀ (Y : B.category) (f : Y ⟶ X),
       (PreZeroHypercover.singleton.{0} f).map B.toOver =
-        PreZeroHypercover.singleton.{0} (Sigma.desc (E.map B.toOver).f) →
+        PreZeroHypercover.singleton.{0} (Limits.Sigma.desc (E.map B.toOver).f) →
         letI : HasFiniteLimits B.category := B.hasFiniteLimits_category
         ∀ n : ℕ,
           Nonempty (Stacks.CechSite.cechCohomology E
@@ -443,7 +443,7 @@ public abbrev BigSite.CoproductCechComparison {τ : CoveringTopology} {S : Schem
 are again affine.** The product in the slice over `U` is a wide pullback of the covering
 morphisms, computed on underlying schemes because the forgetful functor to the schemes over
 `S` preserves finite limits; a wide pullback of a diagram of affine schemes is affine. -/
-public theorem BigSite.isAffine_product_of_mem_affineCov {τ : CoveringTopology}
+public theorem BigSite.isAffine_product_of_mem_affineCov {τ : AlgebraicGeometry.CoveringTopology}
     {S : Scheme.{u}} (B : BigSite τ S) {U : B.category}
     (E : { E : PreZeroHypercover.{0} U // E.sieve₀ ∈ B.topology U })
     (hE : E ∈ B.affineCov U) :
@@ -452,7 +452,7 @@ public theorem BigSite.isAffine_product_of_mem_affineCov {τ : CoveringTopology}
       (∏ᶜ (fun a ↦ Over.mk (E.val.f (i a)))).left ∈ B.affineObjects := by
   have : HasFiniteLimits B.category := B.hasFiniteLimits_category
   intro p i
-  have hincl : PreservesFiniteLimits (ObjectProperty.ι (schemeSizeBelow B.cutoff)) :=
+  have hincl : PreservesFiniteLimits (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
     schemeBelowInclusion_preservesFiniteLimits B.cutoff B.aleph0_lt_cutoff
   let Z : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.val.f (i a))
   let Fd := Discrete.functor Z
@@ -460,8 +460,8 @@ public theorem BigSite.isAffine_product_of_mem_affineCov {τ : CoveringTopology}
   have hW : IsLimit W :=
     (IsLimit.ofConeEquiv (Over.ConstructProducts.conesEquiv U Fd).symm).symm (limit.isLimit Fd)
   let G : B.category ⥤ Scheme.{u} :=
-    Over.forget (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff) ⋙
-      ObjectProperty.ι (schemeSizeBelow B.cutoff)
+    Over.forget (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⋙
+      ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)
   change IsAffine (G.obj (∏ᶜ Z).left)
   have hAff : ∀ j : WidePullbackShape (Fin (p + 1)),
       IsAffine ((Over.ConstructProducts.widePullbackDiagramOfDiagramOver U Fd ⋙ G).obj j) := by
@@ -478,21 +478,21 @@ morphisms have the covering morphism property and are jointly surjective, there 
 from the disjoint union of the image of the covering; it is flat and surjective. The disjoint
 union belongs to the site because a morphism locally of finite type from a quasi-compact
 scheme does not raise the size of its target. -/
-public theorem BigSite.exists_affine_coproduct_morphism {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.exists_affine_coproduct_morphism {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) {X : B.category} (E : PreZeroHypercover.{0} X) [Finite E.I₀]
     (hA : ∀ i, E.X i ∈ B.affineObjects)
-    (hP : ∀ i, coveringMorphismProperty τ (B.toOver.map (E.f i)).left)
+    (hP : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (E.f i)).left)
     (hS : ∀ x : X.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (E.f i)).left) :
     ∃ (Y : B.category) (f : Y ⟶ X), IsAffine Y.left.obj ∧
       Flat (B.toOver.map f).left ∧ Surjective (B.toOver.map f).left ∧
       (PreZeroHypercover.singleton.{0} f).map B.toOver =
-        PreZeroHypercover.singleton.{0} (Sigma.desc (E.map B.toOver).f) := by
+        PreZeroHypercover.singleton.{0} (Limits.Sigma.desc (E.map B.toOver).f) := by
   let E' := E.map B.toOver
   have : Finite E'.I₀ := inferInstanceAs (Finite E.I₀)
   let T : Over S := ∐ E'.X
-  let g : T ⟶ B.toOver.obj X := Sigma.desc E'.f
+  let g : T ⟶ B.toOver.obj X := Limits.Sigma.desc E'.f
   let e : T.left ≅ ∐ (fun i ↦ (E'.X i).left) := PreservesCoproduct.iso (Over.forget S) E'.X
-  have hg : g.left = e.hom ≫ Sigma.desc (fun i ↦ (E'.f i).left) := by
+  have hg : g.left = e.hom ≫ Limits.Sigma.desc (fun i ↦ (E'.f i).left) := by
     rw [← cancel_epi e.inv, Iso.inv_hom_id_assoc]
     exact sigmaComparison_map_desc (Over.forget S) E'.X _ E'.f
   have haff : ∀ i, IsAffine (E'.X i).left := hA
@@ -504,7 +504,7 @@ public theorem BigSite.exists_affine_coproduct_morphism {τ : CoveringTopology} 
   have : IsZariskiLocalAtSource
       (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource
-  have : LocallyOfFinitePresentation (Sigma.desc (fun i ↦ (E'.f i).left)) :=
+  have : LocallyOfFinitePresentation (Limits.Sigma.desc (fun i ↦ (E'.f i).left)) :=
     IsZariskiLocalAtSource.sigmaDesc fun i ↦
       coveringMorphismProperty_locallyOfFinitePresentation τ (hP i)
   have : LocallyOfFinitePresentation g.left := by
@@ -516,10 +516,10 @@ public theorem BigSite.exists_affine_coproduct_morphism {τ : CoveringTopology} 
     refine ⟨(Sigma.ι E'.X i).left y, ?_⟩
     change ((Sigma.ι E'.X i).left ≫ g.left) y = x
     rwa [← Over.comp_left, show Sigma.ι E'.X i ≫ g = E'.f i from Sigma.ι_comp_desc E'.f i]
-  have hT : T.left.size < B.cutoff :=
-    (Scheme.size_le_of_locallyOfFiniteType g.left).trans_lt X.left.property
+  have hT : (AlgebraicGeometry.Scheme.size T.left) < B.cutoff :=
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType g.left).trans_lt X.left.property
   let Y : B.category :=
-    Over.mk (ObjectProperty.homMk T.hom : (⟨T.left, hT⟩ : SchemeBelow B.cutoff) ⟶ _)
+    Over.mk (ObjectProperty.homMk T.hom : (⟨T.left, hT⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⟶ _)
   let f : Y ⟶ X := Over.homMk (ObjectProperty.homMk g.left)
     (by apply ObjectProperty.hom_ext; exact g.w)
   exact ⟨Y, f, inferInstanceAs (IsAffine T.left), inferInstanceAs (Flat g.left), hsurj, rfl⟩

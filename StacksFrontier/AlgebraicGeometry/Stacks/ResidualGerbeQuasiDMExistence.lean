@@ -39,15 +39,17 @@ Stacks 06UI outright.
 * [Stacks Project, Tag 06UI](https://stacks.math.columbia.edu/tag/06UI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06UI.** Let `𝒳` be a quasi-DM algebraic stack over `S`. Then the residual gerbe of
 `𝒳` at `x` exists for every `x ∈ |𝒳|`: some strictly full subcategory `P` of `𝒳` meets the
@@ -66,7 +68,7 @@ over x. Nothing is left open: the source's chart comes from 06MF proved outright
 (hasQuasiDMPresentation_of_isAbsolutelyQuasiDM) and its 06S1 step from \
 isLocallyQuasiFinite_comp_of_mono_to_field"]
 theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ 𝒳)
     (x : AlgebraicStacks.points B S hS 𝒳) :
@@ -77,3 +79,4 @@ theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

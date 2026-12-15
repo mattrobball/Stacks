@@ -45,7 +45,7 @@ boundedness is assumed of `K`, as in the source.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -74,9 +74,9 @@ theorem isBoundedBelow_of_isDualizingComplex {X : Scheme.{u}} [IsLocallyNoetheri
     obtain ⟨n₀, hn₀⟩ := Dualizing.isBoundedBelow_of_bounded.{u, u} ω hω.bounded
     refine ⟨n₀, fun n hn => ?_⟩
     let F := tilde.functor Γ(X, U.val) ⋙ Scheme.Modules.restrictFunctor U.property.isoSpec.hom
-    exact (((F.map_isZero (hn₀ n hn)).of_iso ((F.mapDerivedCategoryHomologyIso n).app ω)).of_iso
+    exact (((F.map_isZero (hn₀ n hn)).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app ω)).of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso e)).of_iso
-        (((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategoryHomologyIso n).app K).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.val.ι) n)).app K).symm
   choose N hN using hloc
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun U : X.affineOpens => (U.val : Set X))
     (fun U => U.val.isOpen) (by
@@ -129,8 +129,8 @@ This is the closed-immersion case of [Stacks, Tag 0AA3], the step "`i^!` transfo
 complexes into dualizing complexes" of its proof: `Y` is Noetherian, being of finite type over
 `S`, and `isDualizingComplex_rightAdjoint_of_compactSpace` applies to the adjunction
 `Ri_* ⊣ i^!`. -/
-theorem isDualizingComplex_upperShriek_of_isClosedImmersion {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (i : X ⟶ Y) [IsClosedImmersion i.left] (K : quasiCoherentDerivedCategory Y.left)
+theorem isDualizingComplex_upperShriek_of_isClosedImmersion {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y) [IsClosedImmersion i.left] (K : quasiCoherentDerivedCategory Y.left)
     (hK : IsDualizingComplex K.obj) :
     IsDualizingComplex ((upperShriek i (properCompactification i)).obj K).obj :=
   isDualizingComplex_rightAdjoint_of_compactSpace i.left _

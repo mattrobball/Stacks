@@ -34,12 +34,14 @@ local ring a regular sequence in the maximal ideal stays regular after any permu
 * [Stacks Project, Tag 07DV](https://stacks.math.columbia.edu/tag/07DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open RingTheory.Sequence IsLocalRing
+open _root_.RingTheory.Sequence IsLocalRing
 open scoped Pointwise
 
 namespace RingTheory.Sequence
+open scoped _root_.RingTheory
 
 variable {R : Type*} [CommRing R]
 
@@ -55,11 +57,11 @@ private theorem zipWith_pow_replicate (rs : List R) (k : ℕ) :
 finite module `M`, then `r` is a nonzerodivisor on `M` modulo the `(e + 1)`-st powers of `rs`. -/
 private theorem isSMulRegular_quot_pow [IsLocalRing R] [IsNoetherianRing R] {M : Type*}
     [AddCommGroup M] [Module R M] [Module.Finite R M] [Nontrivial M] {r : R} {rs : List R}
-    (h : IsRegular M (r :: rs)) (e : ℕ) :
+    (h : RingTheory.Sequence.IsRegular M (r :: rs)) (e : ℕ) :
     IsSMulRegular (M ⧸ (Ideal.ofList (rs.map (· ^ (e + 1))) • ⊤ : Submodule R M)) r := by
-  have hperm : IsRegular M (rs ++ [r]) :=
+  have hperm : RingTheory.Sequence.IsRegular M (rs ++ [r]) :=
     IsLocalRing.isRegular_of_perm h (List.perm_append_singleton r rs).symm
-  have hpow : IsRegular M ((rs ++ [r]).zipWith (· ^ ·)
+  have hpow : RingTheory.Sequence.IsRegular M ((rs ++ [r]).zipWith (· ^ ·)
       (List.replicate rs.length (e + 1) ++ [1])) :=
     (isRegular_zipWith_pow_iff M (by simp) (by
       intro k hk
@@ -87,7 +89,7 @@ theorem IsWeaklyRegular.mem_ofList_smul_top_of_prod_pow_smul_mem [IsLocalRing R]
     rcases subsingleton_or_nontrivial M with hM | hM
     · rw [Subsingleton.elim x 0]; exact Submodule.zero_mem _
     have hmax' : ∀ a ∈ rs, a ∈ maximalIdeal R := fun a ha => hmax a (List.mem_cons_of_mem r ha)
-    have hregS : IsRegular M (r :: rs) :=
+    have hregS : RingTheory.Sequence.IsRegular M (r :: rs) :=
       (isRegular_iff_isWeaklyRegular_of_subset_maximalIdeal hmax).2 hreg
     set N : Submodule R M := Ideal.ofList (rs.map (· ^ (e + 1))) • ⊤ with hN
     have hr : IsSMulRegular (M ⧸ N) r := isSMulRegular_quot_pow hregS e
@@ -146,3 +148,4 @@ theorem IsWeaklyRegular.mem_ofList_smul_top_of_prod_pow_smul_mem [IsLocalRing R]
 end RingTheory.Sequence
 
 end
+end Stacks

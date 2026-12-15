@@ -99,13 +99,15 @@ when one member of the covering is surjective and étale, by
 * [Stacks Project, Tag 0ADV](https://stacks.math.columbia.edu/tag/0ADV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The quotient of a move operation
 
@@ -122,7 +124,7 @@ variable {C : Type*} [Category C] {I : Type*} {A Bb : I → C} {p : ∀ i, A i �
 
 /-- Two local lifts determine the same orbit when the move operation carries one to the
 other. -/
-public def orbitSetoid (t : FamilyTransport A Bb p) (Z : C) : Setoid (Σ i, Z ⟶ A i) where
+public def orbitSetoid (t : CategoryTheory.FamilyTransport A Bb p) (Z : C) : Setoid (Σ i, Z ⟶ A i) where
   r x y := t.move x.2 (y.2 ≫ p y.1) = y.2
   iseqv := by
     refine ⟨fun x ↦ t.move_self x.2, ?_, ?_⟩
@@ -133,15 +135,15 @@ public def orbitSetoid (t : FamilyTransport A Bb p) (Z : C) : Setoid (Σ i, Z �
       exact hyz
 
 /-- An orbit of local lifts, read in the member singled out by a point of the base. -/
-public def orbitProjection (t : FamilyTransport A Bb p) {Z : C} {i : I} (y : Z ⟶ Bb i) :
-    Quotient (orbitSetoid t Z) → (Z ⟶ A i) :=
+public def orbitProjection (t : CategoryTheory.FamilyTransport A Bb p) {Z : C} {i : I} (y : Z ⟶ Bb i) :
+    _root_.Quotient (orbitSetoid t Z) → (Z ⟶ A i) :=
   Quotient.lift (fun x ↦ t.move x.2 y) (by
     intro x x' h
     change t.move x.2 (x'.2 ≫ p x'.1) = x'.2 at h
     rw [← h, t.move_comp])
 
 /-- Reading an orbit in a member of the family loses nothing. -/
-public theorem orbitProjection_injective (t : FamilyTransport A Bb p) {Z : C} {i : I}
+public theorem orbitProjection_injective (t : CategoryTheory.FamilyTransport A Bb p) {Z : C} {i : I}
     (y : Z ⟶ Bb i) : Function.Injective (orbitProjection t y) := by
   intro a b
   refine Quotient.inductionOn₂ a b ?_
@@ -155,20 +157,20 @@ public theorem orbitProjection_injective (t : FamilyTransport A Bb p) {Z : C} {i
 
 /-- The orbits over a test object form a small type even for a large index type, since they
 inject into the maps to a single member. -/
-public theorem small_orbit (t : FamilyTransport A Bb p) (Z : C) [∀ i, Small.{u} (Z ⟶ A i)] :
-    Small.{u} (Quotient (orbitSetoid t Z)) := by
+public theorem small_orbit (t : CategoryTheory.FamilyTransport A Bb p) (Z : C) [∀ i, Small.{u} (Z ⟶ A i)] :
+    Small.{u} (_root_.Quotient (orbitSetoid t Z)) := by
   classical
   by_cases h : Nonempty (Σ i, Z ⟶ A i)
   · obtain ⟨i, x⟩ := h
     exact small_of_injective (orbitProjection_injective t (x ≫ p i))
-  · let : IsEmpty (Quotient (orbitSetoid t Z)) :=
+  · let : IsEmpty (_root_.Quotient (orbitSetoid t Z)) :=
       ⟨fun q ↦ Quotient.inductionOn q fun x ↦ h ⟨x⟩⟩
     infer_instance
 
 /-- The orbits over a test object are the lifts to one member of a prescribed point of its
 base: the member is the fibre product of the orbits with the base. -/
-public def orbitEquivFiber (t : FamilyTransport A Bb p) {Z : C} {i : I} (y : Z ⟶ Bb i) :
-    Quotient (orbitSetoid t Z) ≃ {x : Z ⟶ A i // x ≫ p i = y} where
+public def orbitEquivFiber (t : CategoryTheory.FamilyTransport A Bb p) {Z : C} {i : I} (y : Z ⟶ Bb i) :
+    _root_.Quotient (orbitSetoid t Z) ≃ {x : Z ⟶ A i // x ≫ p i = y} where
   toFun q := ⟨orbitProjection t y q, by
     induction q using Quotient.inductionOn with
     | h x => exact t.move_base x.2 y⟩
@@ -183,8 +185,8 @@ public def orbitEquivFiber (t : FamilyTransport A Bb p) {Z : C} {i : I} (y : Z �
     rw [← hx, t.move_self]
 
 /-- The presheaf of orbits of local lifts of a move operation. -/
-public def orbitPresheaf (t : FamilyTransport A Bb p) : Cᵒᵖ ⥤ Type _ where
-  obj Z := Quotient (orbitSetoid t Z.unop)
+public def orbitPresheaf (t : CategoryTheory.FamilyTransport A Bb p) : Cᵒᵖ ⥤ Type _ where
+  obj Z := _root_.Quotient (orbitSetoid t Z.unop)
   map a := ↾(Quotient.map (fun x ↦ ⟨x.1, a.unop ≫ x.2⟩) (by
     intro x y h
     change t.move (a.unop ≫ x.2) ((a.unop ≫ y.2) ≫ p y.1) = a.unop ≫ y.2
@@ -261,9 +263,9 @@ variable {A Bb : I → Over Tg} {p : ∀ i, A i ⟶ Bb i}
 
 /-- Over a representable the orbits of a move operation on spaces over a presheaf are a small
 type, however large the index type. -/
-public theorem small_restrictedOrbit_obj (t : FamilyTransport A Bb p)
+public theorem small_restrictedOrbit_obj (t : CategoryTheory.FamilyTransport A Bb p)
     (W : CostructuredArrow yoneda Tg) :
-    Small.{u} (Quotient (orbitSetoid t (Over.mk W.hom))) := by
+    Small.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom))) := by
   let : ∀ i, Small.{u} (Over.mk W.hom ⟶ A i) :=
     fun i ↦ small_overYoneda_hom W.left W.hom (A i)
   exact small_orbit t (Over.mk W.hom)
@@ -271,7 +273,7 @@ public theorem small_restrictedOrbit_obj (t : FamilyTransport A Bb p)
 attribute [local instance] small_restrictedOrbit_obj
 
 /-- The orbit presheaf restricted to the representables over the base takes small values. -/
-public theorem small_restrictedOrbit (t : FamilyTransport A Bb p) :
+public theorem small_restrictedOrbit (t : CategoryTheory.FamilyTransport A Bb p) :
     FunctorToTypes.Small.{u} ((CostructuredArrow.toOver yoneda Tg).op ⋙ orbitPresheaf t) :=
   fun W ↦ small_restrictedOrbit_obj t W.unop
 
@@ -279,13 +281,13 @@ attribute [local instance] small_restrictedOrbit
 
 /-- The orbit presheaf, restricted to the representables over the base and shrunk to the
 universe of the sections. -/
-public def restrictedOrbit (t : FamilyTransport A Bb p) :
+public def restrictedOrbit (t : CategoryTheory.FamilyTransport A Bb p) :
     (CostructuredArrow yoneda Tg)ᵒᵖ ⥤ Type u :=
   FunctorToTypes.shrink ((CostructuredArrow.toOver yoneda Tg).op ⋙ orbitPresheaf t)
 
 /-- The map from the `i`-th member of the family to the restricted orbit presheaf, sending a
 point to its orbit. -/
-public def toRestrictedOrbit (t : FamilyTransport A Bb p) (i : I) :
+public def toRestrictedOrbit (t : CategoryTheory.FamilyTransport A Bb p) (i : I) :
     (overEquivPresheafCostructuredArrow Tg).functor.obj (A i) ⟶ restrictedOrbit t where
   app W := ↾fun x ↦ equivShrink.{u} _ (Quotient.mk _ ⟨i, overArrowsEquiv (A i) W.unop x⟩)
   naturality := by
@@ -312,7 +314,7 @@ public def toRestrictedOrbit (t : FamilyTransport A Bb p) (i : I) :
           ⟨i, overArrowsEquiv (A i) W.unop x⟩)).symm
 
 /-- A section of the `i`-th member goes to the orbit of the corresponding local lift. -/
-private lemma toRestrictedOrbit_app (t : FamilyTransport A Bb p) (i : I)
+private lemma toRestrictedOrbit_app (t : CategoryTheory.FamilyTransport A Bb p) (i : I)
     (W : (CostructuredArrow yoneda Tg)ᵒᵖ) (x : OverPresheafAux.OverArrows (A i).hom W.unop.hom) :
     ConcreteCategory.hom ((toRestrictedOrbit t i).app W) x =
       equivShrink.{u} _ (Quotient.mk (orbitSetoid t (Over.mk W.unop.hom))
@@ -321,7 +323,7 @@ private lemma toRestrictedOrbit_app (t : FamilyTransport A Bb p) (i : I)
 
 /-- Sections of the `i`-th member over a representable are an orbit together with a section of
 its base. -/
-public def restrictedOrbitProductEquiv (t : FamilyTransport A Bb p) (i : I)
+public def restrictedOrbitProductEquiv (t : CategoryTheory.FamilyTransport A Bb p) (i : I)
     (W : CostructuredArrow yoneda Tg) :
     OverPresheafAux.OverArrows (A i).hom W.hom ≃
       ((restrictedOrbit t).obj (op W) × OverPresheafAux.OverArrows (Bb i).hom W.hom) where
@@ -329,36 +331,36 @@ public def restrictedOrbitProductEquiv (t : FamilyTransport A Bb p) (i : I)
     ((OverPresheafAux.restrictedYoneda Tg).map (p i)).app (op W) x⟩
   invFun x := (overArrowsEquiv (A i) W).symm
     (orbitProjection t (overArrowsEquiv (Bb i) W x.2)
-      ((equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1))
+      ((equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1))
   left_inv x := by
     apply (overArrowsEquiv (A i) W).injective
     simp only [Equiv.apply_symm_apply]
     change orbitProjection t (overArrowsEquiv (Bb i) W
       (((OverPresheafAux.restrictedYoneda Tg).map (p i)).app (op W) x))
-        ((equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))).symm
-          (equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))
+        ((equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))).symm
+          (equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))
             (Quotient.mk (orbitSetoid t (Over.mk W.hom)) ⟨i, _⟩))) = _
     rw [Equiv.symm_apply_apply, overArrowsEquiv_postcomp]
     exact t.move_self _
   right_inv x := by
     apply Prod.ext
-    · change equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))
+    · change equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))
         (Quotient.mk (orbitSetoid t (Over.mk W.hom))
           ⟨i, overArrowsEquiv (A i) W ((overArrowsEquiv (A i) W).symm _)⟩) = x.1
       rw [Equiv.apply_symm_apply]
       have h := (orbitEquivFiber t (overArrowsEquiv (Bb i) W x.2)).left_inv
-        ((equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1)
+        ((equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1)
       change Quotient.mk (orbitSetoid t (Over.mk W.hom)) ⟨i, orbitProjection t _ _⟩ = _ at h
       rw [h]
-      exact (equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))).apply_symm_apply x.1
+      exact (equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))).apply_symm_apply x.1
     · apply (overArrowsEquiv (Bb i) W).injective
       rw [overArrowsEquiv_postcomp, Equiv.apply_symm_apply]
       exact (orbitEquivFiber t (overArrowsEquiv (Bb i) W x.2)
-        ((equivShrink.{u} (Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1)).property
+        ((equivShrink.{u} (_root_.Quotient (orbitSetoid t (Over.mk W.hom)))).symm x.1)).property
 
 /-- The `i`-th member of the family is the product of the restricted orbit presheaf with its
 base. -/
-public def restrictedOrbitProductIsLimit (t : FamilyTransport A Bb p) (i : I) :
+public def restrictedOrbitProductIsLimit (t : CategoryTheory.FamilyTransport A Bb p) (i : I) :
     IsLimit (BinaryFan.mk (toRestrictedOrbit t i)
       ((overEquivPresheafCostructuredArrow Tg).functor.map (p i))) := by
   apply evaluationJointlyReflectsLimits
@@ -375,24 +377,24 @@ public def restrictedOrbitProductIsLimit (t : FamilyTransport A Bb p) (i : I) :
 /-- **The quotient of a move operation**, as a space over the base: the presheaf of orbits of
 local lifts. This is the coequalizer of the two maps from the pairwise overlaps to the
 disjoint union of the members of the family. -/
-public def orbitOver (t : FamilyTransport A Bb p) : Over Tg :=
+public def orbitOver (t : CategoryTheory.FamilyTransport A Bb p) : Over Tg :=
   (overEquivPresheafCostructuredArrow Tg).inverse.obj (restrictedOrbit t)
 
 /-- The canonical map from the `i`-th member of the family to the quotient. -/
-public def toOrbitOver (t : FamilyTransport A Bb p) (i : I) : A i ⟶ orbitOver t :=
+public def toOrbitOver (t : CategoryTheory.FamilyTransport A Bb p) (i : I) : A i ⟶ orbitOver t :=
   (overEquivPresheafCostructuredArrow Tg).functor.preimage
     (toRestrictedOrbit t i ≫
       ((overEquivPresheafCostructuredArrow Tg).counitIso.app (restrictedOrbit t)).inv)
 
 /-- The canonical map to the quotient is the map to the restricted orbit presheaf. -/
-public lemma map_toOrbitOver (t : FamilyTransport A Bb p) (i : I) :
+public lemma map_toOrbitOver (t : CategoryTheory.FamilyTransport A Bb p) (i : I) :
     (overEquivPresheafCostructuredArrow Tg).functor.map (toOrbitOver t i) =
       toRestrictedOrbit t i ≫
         ((overEquivPresheafCostructuredArrow Tg).counitIso.app (restrictedOrbit t)).inv :=
   Functor.map_preimage _ _
 
 /-- **Each member of the family is the fibre product of the quotient with its own base.** -/
-public def orbitOverProductIsLimit (t : FamilyTransport A Bb p) (i : I) :
+public def orbitOverProductIsLimit (t : CategoryTheory.FamilyTransport A Bb p) (i : I) :
     IsLimit (BinaryFan.mk (toOrbitOver t i) (p i)) := by
   apply isLimitOfReflectsOfMapIsLimit (overEquivPresheafCostructuredArrow Tg).functor
   rw [map_toOrbitOver]
@@ -402,7 +404,7 @@ public def orbitOverProductIsLimit (t : FamilyTransport A Bb p) (i : I) :
 
 /-- The maps to the restricted orbit presheaf identify a point with every point it moves
 to. -/
-public lemma toRestrictedOrbit_move (t : FamilyTransport A Bb p) {i j : I} {Z : Over Tg}
+public lemma toRestrictedOrbit_move (t : CategoryTheory.FamilyTransport A Bb p) {i j : I} {Z : Over Tg}
     (v : Z ⟶ A i) (y : Z ⟶ Bb j) :
     (overEquivPresheafCostructuredArrow Tg).functor.map v ≫ toRestrictedOrbit t i =
       (overEquivPresheafCostructuredArrow Tg).functor.map (t.move v y) ≫
@@ -424,7 +426,7 @@ public lemma toRestrictedOrbit_move (t : FamilyTransport A Bb p) {i j : I} {Z : 
 
 /-- **The canonical maps to the quotient identify a point with every point it moves to.** This
 is the relation the quotient divides by. -/
-public lemma toOrbitOver_move (t : FamilyTransport A Bb p) {i j : I} {Z : Over Tg}
+public lemma toOrbitOver_move (t : CategoryTheory.FamilyTransport A Bb p) {i j : I} {Z : Over Tg}
     (v : Z ⟶ A i) (y : Z ⟶ Bb j) :
     v ≫ toOrbitOver t i = t.move v y ≫ toOrbitOver t j := by
   apply (overEquivPresheafCostructuredArrow Tg).functor.map_injective
@@ -462,7 +464,7 @@ end Sheafify
 
 end Orbit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable (f : ∀ i, X i ⟶ T)
@@ -583,7 +585,7 @@ public lemma descentQuotientComponentIso_move {i j : ι} {Z : Over T}
       change prod.lift _ y ≫
           ((fibreTransport f (descentQuotient f hT hX D).obj).gluing i j).hom.left ≫ prod.snd =
         (fibreTransport f (descentQuotient f hT hX D).obj).move _ y
-      rw [FamilyTransport.gluing_hom, prod.lift_snd, FamilyTransport.comp_move]
+      rw [CategoryTheory.FamilyTransport.gluing_hom, prod.lift_snd, CategoryTheory.FamilyTransport.comp_move]
       exact congrArg₂ (fun a b => (fibreTransport f (descentQuotient f hT hX D).obj).move a b)
         (prod.lift_fst _ _) (prod.lift_snd _ _)
 
@@ -596,7 +598,7 @@ public def descentQuotientIso :
     (DescentData.transport_gluing D i j).symm ▸
       (DescentData.transport_gluing (fibreDescentData f hT hX
         (descentQuotient f hT hX D)) i j).symm ▸
-      FamilyTransport.gluing_comm D.transport
+      CategoryTheory.FamilyTransport.gluing_comm D.transport
         (fibreDescentData f hT hX (descentQuotient f hT hX D)).transport
         (fun k ↦ (Over.map (f k)).map (descentQuotientComponentIso f hT hX D k).hom)
         (fun k ↦ structureMap_naturality (f k)
@@ -693,3 +695,4 @@ end Construct
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

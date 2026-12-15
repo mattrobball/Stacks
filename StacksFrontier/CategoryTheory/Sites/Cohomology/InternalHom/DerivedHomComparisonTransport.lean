@@ -61,11 +61,13 @@ is `isIso_Q_map_homMap_kInjectiveAugmentation`.
 * [Stacks Project, Lemma 20.47.5 (Tag 0A90)](https://stacks.math.columbia.edu/tag/0A90)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -191,3 +193,4 @@ theorem derivedSheafHomObjectsModelIso_comparison_naturality_source
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

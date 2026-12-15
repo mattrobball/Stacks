@@ -55,6 +55,7 @@ Localization of `ker d` and of `coker d` is handled by exactness of localization
 * [Stacks Project, Tag 07ZC](https://stacks.math.columbia.edu/tag/07ZC)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public section
@@ -222,3 +223,4 @@ end Localized
 end Rig
 
 end
+end Stacks

@@ -88,7 +88,7 @@ needed explicitly because the scalar action and the ring multiplication are diff
 
 namespace Stacks.GradedLaurent
 
-open HomogeneousLocalization Stacks.ProjStandardOpenBaseChange
+open _root_.HomogeneousLocalization Stacks.ProjStandardOpenBaseChange
 
 universe u v
 

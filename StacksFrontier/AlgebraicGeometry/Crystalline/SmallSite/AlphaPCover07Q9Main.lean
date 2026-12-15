@@ -44,6 +44,7 @@ choose a polynomial presentation `P → C` with envelope `D` and `P' = P[z_1, �
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,13 +57,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable (T : GlobalCrystallineSituation.{u}) {X' : Scheme.{u}} (f : X' ⟶ T.X)
 
@@ -73,7 +75,7 @@ presentation of `Γ(f⁻¹(W))`, is a quasi-isomorphism ([Stacks, Tag 07LD] thro
 `quasiIso_baseChangePair_rowFromZeroHom`). -/
 theorem quasiIso_chainPairs_rowFromZeroHom07Q9 {V : T.S.scheme.Opens} {W : T.X.Opens}
     (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase T ⁻¹ᵁ V) (hW₂ : IsAffineOpen (f ⁻¹ᵁ W))
-    {n : ℕ} (ch : AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
+    {n : ℕ} (ch : AlgebraicGeometry.AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
     (F : SheafOfModules.{u} (structureSheaf T)) (hF : IsQuasiCoherentCrystal T F)
     [IsAffine (restrict T V W hVW).X] [IsAffine (restrict T V W hVW).S.scheme] :
     (∀ b : ℕ, QuasiIso ((chainTargetPair07Q9 T hW hVW F hF).rowFromZeroHom b)) ∧
@@ -124,7 +126,7 @@ on `X`, which every global crystalline situation carries. -/
 in quasi-coherent modules F on Cris(X/S), with F' = f_cris^* F, the cone E of \
 Ru_{X/S,*}F → f_* Ru_{X'/S,*}F' has all cohomology sheaves annihilated by q"]
 theorem annihilation07Q9_of_isIteratedAlphaPCover
-    {q : ℕ} (hf : IsIteratedAlphaPCover T.p f) (hq : HasConstantDegree f q)
+    {q : ℕ} (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (hq : AlgebraicGeometry.HasConstantDegree f q)
     (F : SheafOfModules.{u} (structureSheaf T)) (hF : IsQuasiCoherentCrystal T F) :
     Annihilation07Q9 T q
       (moduleComparison07Q9 (overSituation T f) T (𝟙 T.S) f (overSituation_compat T f)
@@ -133,3 +135,6 @@ theorem annihilation07Q9_of_isIteratedAlphaPCover
     chainConeAnnihilation_isChainOpen07Q9 T f F hF hW
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

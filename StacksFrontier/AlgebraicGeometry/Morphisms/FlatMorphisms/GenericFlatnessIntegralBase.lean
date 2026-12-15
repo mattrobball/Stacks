@@ -32,13 +32,15 @@ stated together under its existential quantifier.
 * [Stacks Project, Tag 052B](https://stacks.math.columbia.edu/tag/052B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 052A.** For a finite type morphism `f : X ⟶ S` to an integral scheme and a finite
 type quasi-coherent module `F` on `X`, there is a dense open `U ⊆ S` such that `X_U → U` is flat
@@ -50,12 +52,12 @@ supersedes this one, using that an integral scheme is reduced (01ON).",
   ega "IV 8.9.4" "more general",
   ega "IV 6.9.1" "more general"]
 public theorem exists_dense_open_flat_finitePresentation_of_isIntegral
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     ∃ U : S.Opens,
       Dense (U : Set S) ∧
-        Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
+        AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
         AlgebraicGeometry.FinitePresentation (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
         AlgebraicGeometry.IsFlatOver
           (f.resLE U (f ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom
@@ -66,3 +68,4 @@ public theorem exists_dense_open_flat_finitePresentation_of_isIntegral
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,34 +36,36 @@ presentation is recovered by fppf descent.
 * [Stacks Project, Tag 02L5](https://stacks.math.columbia.edu/tag/02L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine morphisms of schemes locally of finite presentation. -/
-abbrev affineLocallyOfFinitePresentation : MorphismProperty Scheme.{u} :=
+abbrev affineLocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   @_root_.AlgebraicGeometry.IsAffineHom.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}
 
 /-- Being an affine morphism of schemes is local on the target in the Zariski topology. -/
 theorem isAffineHom_isZariskiLocalAtTarget' :
-    IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsAffineHom.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsAffineHom.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
 
 /-- Being locally of finite presentation is local on the target in the Zariski topology. -/
 theorem locallyOfFinitePresentation_isZariskiLocalAtTarget' :
-    IsZariskiLocalAtTarget
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtTarget
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
     (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
 
 /-- Being affine and locally of finite presentation is local on the target in the Zariski
 topology. -/
 theorem affineLocallyOfFinitePresentation_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget affineLocallyOfFinitePresentation.{u} :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget affineLocallyOfFinitePresentation.{u} :=
   @MorphismProperty.IsLocalAtTarget.inf _ _ _ _ _ isAffineHom_isZariskiLocalAtTarget'
     locallyOfFinitePresentation_isZariskiLocalAtTarget'
 
@@ -71,14 +73,14 @@ theorem affineLocallyOfFinitePresentation_isZariskiLocalAtTarget :
 locally of finite presentation. -/
 theorem affineLocallyOfFinitePresentation_descendsAlong :
     affineLocallyOfFinitePresentation.{u}.DescendsAlong
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have _ := isAffineHom_isZariskiLocalAtTarget'.{u}
   have _ := locallyOfFinitePresentation_isZariskiLocalAtTarget'.{u}
   have : MorphismProperty.DescendsAlong (@_root_.AlgebraicGeometry.IsAffineHom.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf_of _
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) := descendsAlong_fppf_of _
   have : MorphismProperty.DescendsAlong
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) := descendsAlong_fppf_of _
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) := descendsAlong_fppf_of _
   MorphismProperty.DescendsAlong.inf
 
 /-- Being affine and locally of finite presentation is stable under base change. -/
@@ -91,16 +93,16 @@ theorem affineLocallyOfFinitePresentation_isStableUnderBaseChange :
 presentation with `c` affine. If the base change of `f` along `yoneda.map p ≫ h` is representably
 affine and locally of finite presentation, then so is the base change of `f` along `h`. -/
 theorem coveringSieveBody_affineBase_affineLocallyOfFinitePresentation
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     {a c : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Y) (p : c ⟶ a)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hps : Surjective ((BigFppfOver.toScheme B S hS).map p))
-    (hpf : Flat ((BigFppfOver.toScheme B S hS).map p))
-    (hpp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p))
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hps : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p))
+    (hpf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p))
+    (hpp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p))
     (hbase : (affineLocallyOfFinitePresentation.{u}.inverseImage
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f (yoneda.map p ≫ h))) :
     (affineLocallyOfFinitePresentation.{u}.inverseImage
@@ -135,7 +137,7 @@ theorem coveringSieveBody_affineBase_affineLocallyOfFinitePresentation
 /-- **Effective descent along the covering sieves of the big fppf site of `S` holds for the
 affine morphisms locally of finite presentation**, with no hypothesis. -/
 theorem isEffectiveDescentAlongCoveringSieve_affineLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsEffectiveDescentAlongCoveringSieve B S hS affineLocallyOfFinitePresentation.{u} := by
   have _h1 := affineLocallyOfFinitePresentation_isZariskiLocalAtTarget.{u}
   have _h2 := affineLocallyOfFinitePresentation_descendsAlong.{u}
@@ -153,3 +155,4 @@ theorem isEffectiveDescentAlongCoveringSieve_affineLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

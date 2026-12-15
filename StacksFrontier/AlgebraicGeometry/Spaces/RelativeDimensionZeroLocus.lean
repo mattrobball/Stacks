@@ -48,24 +48,26 @@ at such a point is at least `1`.
 * [Stacks Project, Tag 04NW](https://stacks.math.columbia.edu/tag/04NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A property of scheme morphisms which holds on every étale chart of `f` holds on every
 étale chart of `g ≫ f`, for `g` étale after every representable base change. -/
-theorem holdsOnEveryEtaleChart_etale_comp {P : MorphismProperty Scheme.{u}} (g : E ⟶ F)
+theorem holdsOnEveryEtaleChart_etale_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (g : E ⟶ F)
     (f : F ⟶ G)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hf : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P (g ≫ f) := by
@@ -76,7 +78,7 @@ theorem holdsOnEveryEtaleChart_etale_comp {P : MorphismProperty Scheme.{u}} (g :
 /-- For `g` étale after every representable base change, the relative dimension of `g ≫ f` at
 `x` is the relative dimension of `f` at the image of `x`. -/
 theorem hasRelativeDimensionAt_comp (d : ℕ∞) (g : E ⟶ F) (f : F ⟶ G)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (x : points B S hS E)
     (hd : HasRelativeDimensionAt d B S hS f (pointsMap B S hS E g x)) :
@@ -128,7 +130,7 @@ quasi-finite on the open subspace of its source where its relative dimension is 
 theorem isLocallyQuasiFinite_relativeDimensionZeroLocus (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyQuasiFinite B S hS ((relativeDimensionZeroLocus B S hS f).ι ≫ f) := by
-  have hι : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hι : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (relativeDimensionZeroLocus B S hS f).ι :=
     presheaf_etale_of_isOpenImmersion B S hS
       (isOpenSubspace_relativeDimensionZeroLocus B S hS hF hG f hf).2
@@ -151,3 +153,4 @@ theorem one_le_of_hasRelativeDimensionAt_of_notMem_relativeDimensionZeroLocus (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

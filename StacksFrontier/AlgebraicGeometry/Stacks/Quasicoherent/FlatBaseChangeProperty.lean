@@ -63,9 +63,10 @@ underlying `φ`, the reading also used by
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -87,7 +88,7 @@ here is the stronger demand and implies that one
 (`AlgebraicGeometry.Stack.hasFlatBaseChangePropertySheafUnivLE_of_hasFlatBaseChangePropertyUnivLE`).
 -/
 noncomputable abbrev HasFlatBaseChangeProperty {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ hτ).obj) : Prop :=
   ∀ {x y : 𝒳} (φ : x ⟶ y), Flat (B.inclusion.map (p.map φ).left) →
@@ -96,3 +97,4 @@ noncomputable abbrev HasFlatBaseChangeProperty {𝒳 : Type v} [Category.{w} �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

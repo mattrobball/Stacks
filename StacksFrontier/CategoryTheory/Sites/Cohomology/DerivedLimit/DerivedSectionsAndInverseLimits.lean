@@ -64,7 +64,7 @@ connecting morphism of the triangle.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry Stacks.Cohomology.Localization
+open _root_.Stacks.AlgebraicGeometry Stacks.Cohomology.Localization
 
 namespace Stacks.Cohomology.DerivedSectionsMilnor
 
@@ -173,10 +173,10 @@ theorem isDerivedLimit_map_derivedSectionsOverObject (X : RingedSite.{u, u, u}) 
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct fun n : ℕ ↦ (K ⋙ derivedSectionsOverObject X U).obj ⟨n⟩,
       letI := h
-      IsDerivedLimit (K ⋙ derivedSectionsOverObject X U)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (K ⋙ derivedSectionsOverObject X U)
         ((derivedSectionsOverObject X U).obj L) := by
   have := preservesLimitsOfShape_evaluation_discrete_nat X U
   obtain ⟨p, δ, htri⟩ := hL

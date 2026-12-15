@@ -14,9 +14,10 @@ objects of `V` and whose arrows are the pairs of an object and an arrow of `G` a
 * [Stacks Project, Tag 0APE](https://stacks.math.columbia.edu/tag/0APE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -519,3 +520,4 @@ noncomputable def equivariantActionGroupoid {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

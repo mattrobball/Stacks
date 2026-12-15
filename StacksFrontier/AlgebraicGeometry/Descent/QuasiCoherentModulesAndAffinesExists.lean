@@ -53,13 +53,15 @@ of [Stacks, Tag 0GZX] at `τ = étale`, and they give equivalences of categories
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ v₁ u₂ v₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- The corestriction `P.lift F hF` of a fully faithful functor `F` to a full subcategory `P`
 containing its image is fully faithful. -/
@@ -75,8 +77,9 @@ public noncomputable def fullyFaithfulLift {C : Type u₁} [Category.{v₁} C]
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Limits of the shape indexed by the affine objects over an object of the small étale site
 exist in `AddCommGrpCat`, the small affine étale site being essentially small. -/
@@ -112,9 +115,9 @@ restriction of a preimage of `F` under the restriction functor. -/
 private theorem isQuasicoherentOnSite_restriction_objPreimage
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite) :
-    ((smallAffineEtaleModuleRestriction B S hS).obj
-      ((smallAffineEtaleModuleRestriction B S hS).objPreimage F)).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B S hS).obj
+      ((smallAffineEtaleModuleRestriction B S hS).objPreimage F))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((smallAffineEtaleModuleRestriction B S hS).objObjPreimageIso F).symm hF
 
@@ -125,8 +128,8 @@ site `(S_{affine, étale}, 𝒪_affine)` is the restriction of a quasi-coherent 
 public theorem smallAffineEtale_exists_isQuasicoherentOnSite_restriction_iso
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite) :
-    ∃ N : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS), N.IsQuasicoherentOnSite ∧
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    ∃ N : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS), (SheafOfModules.IsQuasicoherentOnSite N) ∧
       Nonempty ((smallAffineEtaleModuleRestriction B S hS).obj N ≅ F) := by
   refine ⟨(smallAffineEtaleModuleRestriction B S hS).objPreimage F, ?_,
     ⟨(smallAffineEtaleModuleRestriction B S hS).objObjPreimageIso F⟩⟩
@@ -142,7 +145,7 @@ ringed site `(S_{affine, étale}, 𝒪_affine)` lies in the essential image of t
 public theorem smallAffineEtale_essImage_associatedModuleQcoh
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (smallAffineEtaleAssociatedModuleQcoh B S hS).essImage F := by
   have e : (smallAffineEtaleModuleRestriction B S hS).obj
       ((smallAffineEtaleModuleRestriction B S hS).objPreimage F) ≅ F :=
@@ -187,7 +190,7 @@ public noncomputable abbrev smallAffineEtaleModuleRestrictionQcoh :
 /-- The restriction functor on quasi-coherent modules is fully faithful. -/
 public noncomputable def fullyFaithfulSmallAffineEtaleModuleRestrictionQcoh :
     (smallAffineEtaleModuleRestrictionQcoh B S hS).FullyFaithful :=
-  ObjectProperty.fullyFaithfulLift _ _
+  CategoryTheory.ObjectProperty.fullyFaithfulLift _ _
     ((ObjectProperty.fullyFaithfulι _).comp
       (fullyFaithfulSmallAffineEtaleModuleRestriction B S hS))
 
@@ -230,7 +233,7 @@ public noncomputable abbrev smallAffineEtaleAssociatedModuleQcohOnSite :
 fully faithful. -/
 public noncomputable def fullyFaithfulSmallAffineEtaleAssociatedModuleQcohOnSite :
     (smallAffineEtaleAssociatedModuleQcohOnSite B S hS).FullyFaithful :=
-  ObjectProperty.fullyFaithfulLift _ _
+  CategoryTheory.ObjectProperty.fullyFaithfulLift _ _
     (fullyFaithfulSmallAffineEtaleAssociatedModuleQcoh B S hS)
 
 /-- The functor `𝒢 ↦ 𝒢ᵃ|_{S_{affine, étale}}` into quasi-coherent modules on the ringed site is
@@ -268,3 +271,4 @@ public noncomputable def smallAffineEtaleAssociatedModuleQcohEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

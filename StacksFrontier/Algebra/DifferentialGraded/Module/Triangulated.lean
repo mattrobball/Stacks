@@ -33,7 +33,8 @@ produced there are recognised as distinguished through
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -122,3 +123,4 @@ instance instIsTriangulatedHomotopyCategory' (A : DifferentialGradedAlgebra.{u, 
       · exact ⟨⟨a, b, hcomm₁, hcomm₂, hcomm₃, hcomm₄, by rwa [distinguishedTriangles_eq]⟩⟩
 
 end DifferentialGradedModule
+end Stacks

@@ -44,15 +44,17 @@ search, so it is stated in the stronger form which also carries exactness of she
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the small étale site of a scheme have an exact sheafification. -/
 @[instance] public theorem smallEtale_hasSheafify :
@@ -68,3 +70,4 @@ sheafification are exactly the locally bijective ones. -/
 end AlgebraicGeometry
 
 end
+end Stacks

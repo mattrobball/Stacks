@@ -300,7 +300,7 @@ def tensorHomEquiv
     (A B C : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     (A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) ≃
       ((internalHomTensorUncurried Z).obj (A, B) ⟶ C) :=
-  (RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv
+  (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv
 
 /-! ### Tag 079U at the derived tensor product of the internal hom -/
 

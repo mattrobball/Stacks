@@ -29,8 +29,8 @@ of the top de Rham differential and their proofs can be written separately.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -50,7 +50,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Is
 `j' = (id, σ ∘ f)` and `j = (σ ∘ f, id)`. -/
 def DiagonalClaim : Prop :=
   ∀ θ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (Scheme.Hom.relativeDifferentialForms f (e : ℤ)),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ)),
     (diagonalGysin f (e + 1) e (e + 1)).hom θ =
       (sectionSndGysin f (e + 1) σ hσ e (e + 1)).hom θ +
         (sectionFstGysin f (e + 1) σ hσ e (e + 1)).hom θ
@@ -59,7 +59,7 @@ def DiagonalClaim : Prop :=
 `Hⁿ(X, Ωⁿ_{X/A})`, `n = e + 1`. -/
 def TopInjective : Prop :=
   ∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ (e + 1)
-      (Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)),
     (sectionFstGysin f (e + 1) σ hσ (e + 1) (e + 1)).hom x = 0 → x = 0
 
 end Stacks.WeilDeRham

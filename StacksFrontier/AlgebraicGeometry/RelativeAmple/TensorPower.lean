@@ -29,14 +29,16 @@ if and only if any one of its positive tensor powers `L^{⊗ n}`, `n ≥ 1`, is.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 section Pullback
 
@@ -146,3 +148,4 @@ theorem isRelativelyAmple_iff_tensorPower_isRelativelyAmple
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

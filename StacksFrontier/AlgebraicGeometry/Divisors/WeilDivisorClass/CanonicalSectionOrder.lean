@@ -50,17 +50,19 @@ that comparison on the nose.
 * [Stacks Project, Tag 02SF](https://stacks.math.columbia.edu/tag/02SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- A nonzero element of the local ring at the generic point of an integral scheme is a unit. -/
 private theorem isUnit_of_ne_zero_stalk_genericPoint {a : X.presheaf.stalk (genericPoint X)}
@@ -125,7 +127,7 @@ theorem isRegularMeromorphicSection_ofGenericStalk_germ (L : X.Modules)
   exact isRegularMeromorphicSection_meromorphicSectionOfConstantGenericStalk X L
     (isStalkBasis_germ_top_genericPoint L t ht).1
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **The order of vanishing from a coordinate of the generic value.** If a meromorphic section
 `s` is the one determined by `v ∈ L_η` and `a` is a coordinate of `v` at the generic point of a
@@ -224,10 +226,11 @@ theorem weilDivisorClassOfInvertibleSheaf_eq_of_forall_ord (I : X.IdealSheafData
       (Stacks.Divisors.frameSections X (Stacks.Divisors.modulesInvertibleSheaf I) eU) _ rfl
   rw [Stacks.Divisors.zeroScheme_canonicalSections I] at hideal
   rw [hD Z _ (IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := U) hxU hideal),
-    Scheme.algebraMap_germ_eq_germToFunctionField X hxU]
+    AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hxU]
   exact orderOfVanishingMeromorphic_ofGenericStalk_germ
     (Stacks.Divisors.modulesInvertibleSheaf I) _ hs Z eU hxU
 
 end AlgebraicGeometry
 
 end
+end Stacks

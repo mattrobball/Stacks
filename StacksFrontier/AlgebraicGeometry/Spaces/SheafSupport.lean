@@ -83,15 +83,17 @@ of geometric point over a given point is **not** proved here.
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 attribute [local instance] pointTopology
@@ -107,7 +109,7 @@ def ImageInOpen {U : SmallEtale B S hS X}
 
 /-- Every morphism of étale charts of `X` is étale after Yoneda. -/
 theorem presheaf_etale_toOver_map {U V : SmallEtale B S hS X} (f : V ⟶ U) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map ((SmallEtale.toOver B S hS X).map f)) :=
   SmallEtale.presheaf_etale_yoneda_map B S hS ((SmallEtale.toOver B S hS X).map f)
@@ -174,7 +176,7 @@ taken over `S` through the inclusion of the open. -/
 noncomputable def openSub (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) : BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage
-    (show B.inclusion.obj ⟨(O : Scheme),
+    (show B.inclusion.obj ⟨(O : AlgebraicGeometry.Scheme),
         lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
       B.inclusion.obj A.left from O.ι) ≫ A.hom)
 
@@ -183,7 +185,7 @@ variable {B S hS X} in
 noncomputable def openSubHom (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) : openSub A O ⟶ A :=
   Over.homMk (B.inclusion.preimage
-    (show B.inclusion.obj ⟨(O : Scheme),
+    (show B.inclusion.obj ⟨(O : AlgebraicGeometry.Scheme),
         lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
       B.inclusion.obj A.left from O.ι)) rfl
 
@@ -197,9 +199,9 @@ theorem toScheme_map_openSubHom (A : BigFppfOver B S hS)
 /-- The inclusion of an open subscheme of an object of the big fppf site of `S` is étale. -/
 theorem etale_toScheme_map_openSubHom (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) :
-    Etale ((BigFppfOver.toScheme B S hS).map (openSubHom A O)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (openSubHom A O)) := by
   rw [toScheme_map_openSubHom]
-  exact inferInstanceAs (Etale O.ι)
+  exact inferInstanceAs (AlgebraicGeometry.Etale O.ι)
 
 /-- A Zariski open of the scheme underlying an étale chart of `X`, read as an étale chart
 of `X`. -/
@@ -231,9 +233,9 @@ end OpenChart
 
 /-- The underlying morphism of schemes of a morphism of étale charts is étale. -/
 theorem etale_toScheme_toOver_map {U V : SmallEtale B S hS X} (f : V ⟶ U) :
-    Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X).map f)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X).map f)) :=
   MorphismProperty.of_relative_map
-    (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda) (presheaf_etale_toOver_map B S hS X f)
 
 /-- A section restricts to zero along a chart `f : V ⟶ U` whose image lies in the zero images
@@ -273,16 +275,16 @@ theorem eq_zero_of_imageInOpen_zeroImages
       ((SmallEtale.toOver B S hS X).map (pullback.fst f g)) w, hwp]
     exact hqx
   have heta : IsEtaleCovering (⟨T, Ebase⟩ : Covering B.Schemes) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
       (Ebase.map B.inclusion)).2 ⟨hsurj, fun i ↦ ?_⟩
     exact etale_toScheme_toOver_map B S hS X (E₀.f i)
   obtain ⟨⟨T', Rfam⟩, hR, hbase, hcomb⟩ :=
     exists_chosen_etaleCovering B ⟨T, Ebase⟩ heta
   obtain rfl : T = T' := hbase
   obtain ⟨α, hX, hf⟩ :=
-    (hcomb : PreZeroHypercover.CombinatoriallyEquivalent Ebase Rfam).symm.1
-  have hRetale : ∀ j, Etale (B.inclusion.map (Rfam.f j)) := fun j ↦
-    ((Scheme.presieve₀_mem_precoverage_iff (P := @Etale) (Rfam.map B.inclusion)).1 hR.2).2 j
+    (hcomb : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Ebase Rfam).symm.1
+  have hRetale : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (Rfam.f j)) := fun j ↦
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale) (Rfam.map B.inclusion)).1 hR.2).2 j
   let Rsmall : PreZeroHypercover.{u + 1} V :=
     { I₀ := Rfam.I₀
       X j := ⟨CostructuredArrow.mk (yoneda.map
@@ -593,7 +595,7 @@ theorem exists_pointsMap_eq_of_isCovering
       (y : points B S hS (yoneda.obj ((SmallEtale.toOver B S hS X).obj (E.X i)))),
       pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X).obj (E.X i)))
         (yoneda.map ((SmallEtale.toOver B S hS X).map (E.f i))) y = x := by
-  obtain ⟨i, y₀, hy₀⟩ := ((Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+  obtain ⟨i, y₀, hy₀⟩ := ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
     ((E.map (SmallEtale.toSchemes B S hS X)).map B.inclusion)).1 hE.2).1
       (pointsToScheme B S hS ((SmallEtale.toOver B S hS X).obj U) x)
   obtain ⟨y, rfl⟩ := surjective_pointsToScheme B S hS
@@ -660,3 +662,4 @@ theorem supportOfSheaf_subset_of_mono (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

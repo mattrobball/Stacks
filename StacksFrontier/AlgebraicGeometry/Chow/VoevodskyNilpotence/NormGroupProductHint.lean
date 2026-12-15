@@ -80,7 +80,7 @@ theorem appLE_app_of_comp_eq {π : P ⟶ Q} {b : P ⟶ P} (hb : b ≫ π = π) (
 
 /-- Two endomorphisms over a separated morphism `π` from a reduced scheme, which induce the same
 map on functions over an affine dense open `π⁻¹V`, are equal. -/
-theorem eq_of_appLE_eq {π : P ⟶ Q} [IsSeparated π] [IsReduced P] {b c : P ⟶ P}
+theorem eq_of_appLE_eq {π : P ⟶ Q} [IsSeparated π] [AlgebraicGeometry.IsReduced P] {b c : P ⟶ P}
     (hb : b ≫ π = π) (hc : c ≫ π = π) (V : Q.Opens) (hV : IsAffineOpen (π ⁻¹ᵁ V))
     (hdense : Dense (π ⁻¹ᵁ V : Set P))
     (eb : π ⁻¹ᵁ V ≤ b ⁻¹ᵁ (π ⁻¹ᵁ V)) (ec : π ⁻¹ᵁ V ≤ c ⁻¹ᵁ (π ⁻¹ᵁ V))
@@ -97,7 +97,7 @@ variable (π : P ⟶ Q) {d : ℕ} [Morphisms.IsFiniteLocallyFreeOfRank π d]
   {G : Type*} [Group G] [Fintype G] (a : G → (P ⟶ P)) (ha : ∀ σ, a σ ≫ π = π)
 
 /-- The identity on functions over an affine open of the target. -/
-theorem app_finiteLocallyFreeNorm_eq_prod_of_isAffineOpen [IsIntegral P]
+theorem app_finiteLocallyFreeNorm_eq_prod_of_isAffineOpen [AlgebraicGeometry.IsIntegral P]
     (h1 : a 1 = 𝟙 P) (hmul : ∀ σ τ, a (σ * τ) = a σ ≫ a τ) (hinj : Function.Injective a)
     (hd : Fintype.card G = d) (hpos : 0 < d) (V : Q.Opens) (hV : IsAffineOpen V)
     (s : Γ(P, π ⁻¹ᵁ V)) :
@@ -145,7 +145,7 @@ integral, and let `a : G → (P ⟶ P)` be a faithful action over `Q` of a finit
 Tag 0BD2, composed with `π^♯`, is the product of the translates:
 
   `π^♯ (Norm_π s) = ∏_{σ ∈ G} (a σ)^♯ s`   for every `s ∈ Γ(P, π⁻¹V)`. -/
-theorem app_finiteLocallyFreeNorm_eq_prod [IsIntegral P]
+theorem app_finiteLocallyFreeNorm_eq_prod [AlgebraicGeometry.IsIntegral P]
     (h1 : a 1 = 𝟙 P) (hmul : ∀ σ τ, a (σ * τ) = a σ ≫ a τ) (hinj : Function.Injective a)
     (hd : Fintype.card G = d) (hpos : 0 < d) (V : Q.Opens) (s : Γ(P, π ⁻¹ᵁ V)) :
     (π.app V).hom ((finiteLocallyFreeNormOfRank π d hpos).val.app V s) =
@@ -182,7 +182,7 @@ include ha in
   `π^*(Norm_π ℒ) ≅ ⨂_{σ ∈ G} (a σ)^*ℒ`,
 
 with `Norm_π` the canonical norm of Tag 0BD2. -/
-theorem hasNormGroupProductTensor_finiteLocallyFreeNormOfRank [IsIntegral P]
+theorem hasNormGroupProductTensor_finiteLocallyFreeNormOfRank [AlgebraicGeometry.IsIntegral P]
     (h1 : a 1 = 𝟙 P) (hmul : ∀ σ τ, a (σ * τ) = a σ ≫ a τ) (hinj : Function.Injective a)
     (hd : Fintype.card G = d) (hpos : 0 < d) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
@@ -195,7 +195,7 @@ end Stacks.Divisors
 
 namespace Stacks.SheafOfModules
 
-open Stacks.Scheme Nat RingedSpaceModuleAdjunction CategoryTheory.Limits
+open Stacks.Scheme Nat RingedSpaceModuleAdjunction _root_.CategoryTheory.Limits
 
 /-- **The computation `π^*𝒩 = (ℒ₁ ⊗ ⋯ ⊗ ℒₙ)^{⊗(n-1)!}` of Stacks 0FH9, without the hint as a
 hypothesis.** Let `Yⁿ` be the `n`-fold fibre power of `Y` over `S`, integral, and let
@@ -210,19 +210,19 @@ The hint of the source is
 theorem pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_faithful
     {S : Scheme.{u}} (Y : Over S) {n : ℕ} {Q : Scheme.{u}}
     (π : (∏ᶜ fun _ : Fin n => Y).left ⟶ Q) [Morphisms.IsFiniteLocallyFreeOfRank π n !]
-    [IsFinite π] [IsIntegral (∏ᶜ fun _ : Fin n => Y).left]
+    [IsFinite π] [AlgebraicGeometry.IsIntegral (∏ᶜ fun _ : Fin n => Y).left]
     (hinv : ∀ σ : Equiv.Perm (Fin n), (fibrePowerPerm Y n σ).left ≫ π = π)
     (hfaithful : Function.Injective fun σ : Equiv.Perm (Fin n) => (fibrePowerPerm Y n σ).left)
     (i₀ : Fin n)
     (M : SheafOfModules.{u} (structureSheafRing Y.left.toRingedSpace))
-    (hM : IsInvertible Y.left.presheaf Y.left.ringCatIsSheaf M)
+    (hM : IsInvertible Y.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y.left) M)
     (L : Fin n → SheafOfModules.{u}
       (structureSheafRing (∏ᶜ fun _ : Fin n => Y).left.toRingedSpace))
     (hL : ∀ i, IsInvertible (∏ᶜ fun _ : Fin n => Y).left.presheaf
-      (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i))
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i))
     (hpull : ∀ i, pullbackPicardClass (Pi.π (fun _ : Fin n => Y) i).left M hM =
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i)) :
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i)) :
     pullbackPicardClass π (Stacks.Divisors.normInvertible π
         (Stacks.Divisors.finiteLocallyFreeNormOfRank π n ! (factorial_pos n)).val.toMorphismNormMap
         (L i₀))
@@ -230,7 +230,7 @@ theorem pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_
           (Stacks.Divisors.hasTrivializingTargetCover_of_isFinite_of_isInvertible π (L i₀)
             (hL i₀))) =
       (n - 1)! • ∑ i, picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i) :=
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i) :=
   pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_tensor Y π _ i₀ M hM L
     hL hpull
     (Stacks.Divisors.hasNormGroupProductTensor_finiteLocallyFreeNormOfRank π _ hinv

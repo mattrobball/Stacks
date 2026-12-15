@@ -79,10 +79,11 @@ following the encoding of Tag 09JJ used throughout this chapter.
   identification below is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -925,3 +926,4 @@ def absLeftBalanceIso (N : Bimodule A B) :
 end DifferentialGraded
 
 end
+end Stacks

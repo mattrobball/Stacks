@@ -56,6 +56,7 @@ No Stacks tag is attached: Step D is not itself a tag of the source.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -84,6 +85,7 @@ theorem IsFractionRing.of_intermediateField_adjoin_eq_top {K L B : Type*} [Field
   exact ⟨a, b, by rw [halg, halg, ha', hb', hxy]⟩
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- A ring homomorphism out of a quotient is injective as soon as the ideal is the kernel of a
 homomorphism it factors. -/
@@ -105,25 +107,26 @@ theorem isFractionRing_quotient_of_adjoin_eq_top {K : Type u} [Field K] {L : Typ
     [Algebra K L] {ι : Type w} (v : ι → L)
     (hv : IntermediateField.adjoin K (Set.range v) = ⊤) {I : Ideal (MvPolynomial ι K)}
     (φ : (MvPolynomial ι K ⧸ I) →ₐ[K] L) (hφinj : Function.Injective φ)
-    (hφ : φ.comp (Ideal.Quotient.mkₐ K I) = (aeval v : MvPolynomial ι K →ₐ[K] L)) :
+    (hφ : φ.comp (Ideal.Quotient.mkₐ K I) = (_root_.MvPolynomial.aeval v : MvPolynomial ι K →ₐ[K] L)) :
     letI := φ.toRingHom.toAlgebra
     IsFractionRing (MvPolynomial ι K ⧸ I) L := by
   refine IsFractionRing.of_intermediateField_adjoin_eq_top φ hφinj _ hv ?_
   rintro - ⟨i, rfl⟩
-  refine ⟨Ideal.Quotient.mkₐ K I (X i), ?_⟩
-  simpa using congrArg (fun ρ : MvPolynomial ι K →ₐ[K] L => ρ (X i)) hφ
+  refine ⟨Ideal.Quotient.mkₐ K I (_root_.MvPolynomial.X i), ?_⟩
+  simpa using congrArg (fun ρ : MvPolynomial ι K →ₐ[K] L => ρ (_root_.MvPolynomial.X i)) hφ
 
 end MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of `Spec S` over `Spec R`, read on the residue field at a point of
 `Spec S`: it is the ring map `f` followed by the canonical map of `S` into that residue
 field. -/
-theorem Γevaluation_comp_specMap_appTop {R S : CommRingCat.{u}} (f : R ⟶ S) (s : Spec S) :
-    (Scheme.ΓSpecIso R).inv ≫ (Spec.map f).appTop ≫ (Spec S).Γevaluation s =
-      f ≫ (Scheme.ΓSpecIso S).inv ≫ (Spec S).Γevaluation s := by
-  rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+theorem Γevaluation_comp_specMap_appTop {R S : CommRingCat.{u}} (f : R ⟶ S) (s : AlgebraicGeometry.Spec S) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec.map f).appTop ≫ (AlgebraicGeometry.Spec S).Γevaluation s =
+      f ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S).inv ≫ (AlgebraicGeometry.Spec S).Γevaluation s := by
+  rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
 
 /-- **The residue field isomorphism of Step D of Stacks Tag 0559, with its global-sections
 equation.** Let `S` be a domain, let `X` be an integral scheme over `Spec R` and suppose the
@@ -133,34 +136,35 @@ structure morphism of `X`. Then that residue field is isomorphic to the residue 
 required by
 `AlgebraicGeometry.exists_nonempty_open_iso_of_residueFieldIso_of_appTop`. -/
 theorem exists_residueFieldIso_appTop_of_isFractionRing {R S : CommRingCat.{u}} [IsDomain S]
-    (f : R ⟶ S) {X : Scheme.{u}} [IsIntegral X] (sX : X ⟶ Spec R)
+    (f : R ⟶ S) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (sX : X ⟶ AlgebraicGeometry.Spec R)
     [Algebra S (X.residueField (genericPoint X))]
     (hfrac : IsFractionRing S (X.residueField (genericPoint X)))
     (hcompat : f ≫ CommRingCat.ofHom (algebraMap S (X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
-    ∃ e : X.residueField (genericPoint X) ≅ (Spec S).residueField (genericPoint (Spec S)),
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
+    ∃ e : X.residueField (genericPoint X) ≅ (AlgebraicGeometry.Spec S).residueField (genericPoint (AlgebraicGeometry.Spec S)),
       sX.appTop ≫ X.Γevaluation (genericPoint X) ≫ e.hom =
-        (Spec.map f).appTop ≫ (Spec S).Γevaluation (genericPoint (Spec S)) := by
-  let _ := specResidueFieldAlgebra S (genericPoint (Spec S))
+        (AlgebraicGeometry.Spec.map f).appTop ≫ (AlgebraicGeometry.Spec S).Γevaluation (genericPoint (AlgebraicGeometry.Spec S)) := by
+  let _ := specResidueFieldAlgebra S (genericPoint (AlgebraicGeometry.Spec S))
   have _ : IsLocalization (nonZeroDivisors S)
-      ((Spec S).residueField (genericPoint (Spec S))) :=
+      ((AlgebraicGeometry.Spec S).residueField (genericPoint (AlgebraicGeometry.Spec S))) :=
     isFractionRing_specResidueField_genericPoint S
   have _ : IsLocalization (nonZeroDivisors S) (X.residueField (genericPoint X)) := hfrac
   let ε : X.residueField (genericPoint X) ≃ₐ[S]
-      (Spec S).residueField (genericPoint (Spec S)) :=
+      (AlgebraicGeometry.Spec S).residueField (genericPoint (AlgebraicGeometry.Spec S)) :=
     IsLocalization.algEquiv (nonZeroDivisors S) _ _
-  have key : ((Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) ≫
+  have key : ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) ≫
       (ε.toRingEquiv.toCommRingCatIso (R := X.residueField (genericPoint X))
-        (S := (Spec S).residueField (genericPoint (Spec S)))).hom =
-      f ≫ (Scheme.ΓSpecIso S).inv ≫ (Spec S).Γevaluation (genericPoint (Spec S)) := by
+        (S := (AlgebraicGeometry.Spec S).residueField (genericPoint (AlgebraicGeometry.Spec S)))).hom =
+      f ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S).inv ≫ (AlgebraicGeometry.Spec S).Γevaluation (genericPoint (AlgebraicGeometry.Spec S)) := by
     rw [← hcompat, Category.assoc]
     congr 1
     exact CommRingCat.hom_ext (RingHom.ext fun x => ε.commutes x)
   refine ⟨ε.toRingEquiv.toCommRingCatIso (R := X.residueField (genericPoint X))
-    (S := (Spec S).residueField (genericPoint (Spec S))), ?_⟩
-  rw [← Iso.cancel_iso_inv_left (Scheme.ΓSpecIso R), Γevaluation_comp_specMap_appTop]
+    (S := (AlgebraicGeometry.Spec S).residueField (genericPoint (AlgebraicGeometry.Spec S))), ?_⟩
+  rw [← Iso.cancel_iso_inv_left (AlgebraicGeometry.Scheme.ΓSpecIso R), Γevaluation_comp_specMap_appTop]
   simpa using key
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -84,13 +84,15 @@ discharged in `StacksFrontier.AlgebraicGeometry.Spaces.Chow.FlatPullbackSurjecti
 * [Stacks Project, Tag 02TT](https://stacks.math.columbia.edu/tag/02TT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -679,3 +681,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

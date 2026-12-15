@@ -35,15 +35,17 @@ spaces `X`, `Y` it is equivalent to the square and atlas conditions of Stacks 0A
   type, being so on some square and being so on every square are equivalent.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If `p ≫ f = t ≫ q` with `t` locally of finite type and `q` representable étale, then
 `p ≫ f` is locally of finite type. -/
@@ -82,7 +84,7 @@ theorem isLocallyOfFiniteTypeOnFactoredAtlas_of_afterTargetCover' {X Y : FppfShe
       ((hUcover ji.1).2.1 ji.2)
       (isRepresentableEtale_pullback_snd B S hS (v ji.1) f (hVcover.2.1 ji.1)),
     isLocallySurjective_sigmaDesc_comp' B S hS (fun j ↦ pullback.snd (v j) f) w
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2)
       fun j ↦ (hUcover j).2.2⟩, fun ji ↦ ?_⟩
   refine ⟨V ji.1, v ji.1, w ji.1 ji.2 ≫ pullback.fst (v ji.1) f, hVcover.1 ji.1,
     hVcover.2.1 ji.1, ?_, hUfinite ji.1 ji.2⟩
@@ -136,7 +138,7 @@ theorem IsLocallyOfFiniteType.of_comp_of_locallySurjective {X Y U : FppfSheaf B 
     rw [hfac]
     exact Space.holdsOnEveryEtaleChartULift_precomp B S hS
       (@AlgebraicGeometry.LocallyOfFiniteType.{u}) _ _ (hcprop T ξ)
-  have hchart : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hchart : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       ((uliftYoneda.{u + 1}).preimage
         ((β ≫ pullback.fst (pullback.snd ξ f.hom) p.hom) ≫ pullback.fst ξ f.hom))) := by
     refine hlft Z T β (𝟙 _) _ hβE (Space.relative_id_etale.{u + 1} B S hS T) ?_
@@ -191,3 +193,4 @@ theorem isLocallyOfFiniteType_tfae_squares {X Y : FppfSheaf B S hS} (f : X ⟶ Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -79,15 +79,17 @@ Five inputs of the source are explicit hypotheses because the library does not c
 * [Stacks Project, Tag 0GBB](https://stacks.math.columbia.edu/tag/0GBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AKX, condition (2) implies condition (1)**, for a property `P` of fppf sheaves:
 if a sheaf has an atlas as in Definition 0AIM all of whose members satisfy `P`, then every
@@ -103,13 +105,13 @@ space satisfies `P`. -/
 abbrev AffineChartFibreProductStable (P : FppfSheaf B S hS → Prop) : Prop :=
   ∀ {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s : W ⟶ V),
     IsAffineFormalAlgebraicSpace B S hS U → IsAffineFormalAlgebraicSpace B S hS V →
-    IsAffineFormalAlgebraicSpace B S hS W → P U → P W → P (pullback t s)
+    IsAffineFormalAlgebraicSpace B S hS W → P U → P W → P (Limits.pullback t s)
 
 /-- The assertion of **Stacks 0AJ3** used in the proofs of Stacks 0ANG and 0GBB: the fibre
 product of a morphism with an affine étale chart of its target is a formal algebraic space. -/
 abbrev HasFormalChartPullbacks {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-    IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f)
+    IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f)
 
 /-- The surjectivity assertion of **Definition 0AIM** for the chart cover of `X ×_Y Z`: for
 every affine étale covering `{Vⱼ ⟶ Y}` and all affine étale coverings `{Uⱼᵢ ⟶ Vⱼ ×_Y X}` and
@@ -119,10 +121,10 @@ abbrev HasChartPullbackCover {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶
   ∀ {J : Type (u + 1)} {V : J → FppfSheaf B S hS} (v : ∀ j, V j ⟶ Y),
     IsAffineEtaleCover B S hS V v →
     ∀ {I : J → Type (u + 1)} {U : ∀ j, I j → FppfSheaf B S hS}
-      (a : ∀ j i, U j i ⟶ pullback (v j) f), (∀ j, IsAffineEtaleCover B S hS (U j) (a j)) →
+      (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f), (∀ j, IsAffineEtaleCover B S hS (U j) (a j)) →
     ∀ {K : J → Type (u + 1)} {W : ∀ j, K j → FppfSheaf B S hS}
-      (b : ∀ j k, W j k ⟶ pullback (v j) g), (∀ j, IsAffineEtaleCover B S hS (W j) (b j)) →
-      Sheaf.IsLocallySurjective (Sigma.desc fun p : Σ j, I j × K j ↦
+      (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g), (∀ j, IsAffineEtaleCover B S hS (W j) (b j)) →
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun p : Σ j, I j × K j ↦
         chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2))
 
 /-- The hypothesis of clause (5) of Stacks 0GBB: the morphism `X_red ⟶ Y_red` induced by `f` on
@@ -154,13 +156,13 @@ theorem hasAffineEtaleAtlasWithProperty_pullback (P : FppfSheaf B S hS → Prop)
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS P)
     (hcover : HasChartPullbackCover B S hS f g) :
-    HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P := by
+    HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, J, V, v, hVaff, hVet, hVsurj⟩ := hY
   choose I U a hUaff hUet hUsurj using fun j ↦ (h0AJ3f (V j) (v j) (hVaff j) (hVet j)).2
   choose K W b hWaff hWet hWsurj using fun j ↦ (h0AJ3g (V j) (v j) (hVaff j) (hVet j)).2
   refine ⟨Σ j, I j × K j,
-    fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+    fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     fun p ↦ ?_, fun p ↦ ?_, ?_, fun p ↦ ?_⟩
@@ -172,7 +174,7 @@ theorem hasAffineEtaleAtlasWithProperty_pullback (P : FppfSheaf B S hS → Prop)
   · exact hcover v ⟨hVaff, hVet, hVsurj⟩ a (fun j ↦ ⟨hUaff j, hUet j, hUsurj j⟩) b
       fun j ↦ ⟨hWaff j, hWet j, hWsurj j⟩
   · have hP {T A : FppfSheaf B S hS} {t : T ⟶ Y} (hT : HasAffineEtaleAtlasWithProperty B S hS T P)
-        (j : J) {c : A ⟶ pullback (v j) t} (hA : IsAffineFormalAlgebraicSpace B S hS A)
+        (j : J) {c : A ⟶ Limits.pullback (v j) t} (hA : IsAffineFormalAlgebraicSpace B S hS A)
         (hc : IsRepresentableEtale B S hS c) : P A :=
       h0AKX _ hT _ _ hA (.comp B S hS hc
         (isRepresentableEtale_pullback_snd B S hS _ _ (hVet j)))
@@ -183,3 +185,4 @@ theorem hasAffineEtaleAtlasWithProperty_pullback (P : FppfSheaf B S hS → Prop)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

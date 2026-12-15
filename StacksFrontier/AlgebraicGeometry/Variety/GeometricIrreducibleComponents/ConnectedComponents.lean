@@ -39,7 +39,8 @@ subscheme; its underlying subset is the fibre of the connected-components quotie
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -72,13 +73,14 @@ public theorem finite_connectedComponents_of_finite_irreducibleComponents
 end TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A geometrically irreducible morphism is geometrically connected. -/
 theorem geometricallyConnected_of_geometricallyIrreducible
-    {T Y : Scheme} (g : T ⟶ Y) [GeometricallyIrreducible g] :
-    GeometricallyConnected g :=
+    {T Y : AlgebraicGeometry.Scheme} (g : T ⟶ Y) [AlgebraicGeometry.GeometricallyIrreducible g] :
+    AlgebraicGeometry.GeometricallyConnected g :=
   ⟨fun _ _ y Z fst snd h ↦ @IrreducibleSpace.connectedSpace Z _
-    ((inferInstance : GeometricallyIrreducible g).geometrically_irreducibleSpace y fst snd h)⟩
+    ((inferInstance : AlgebraicGeometry.GeometricallyIrreducible g).geometrically_irreducibleSpace y fst snd h)⟩
 
 /-- **A geometrically irreducible morphism is geometrically connected**: every base change of it
 to a field is irreducible, hence connected. -/
@@ -90,16 +92,16 @@ scheme over a field is geometrically irreducible, each connected component has a
 subscheme structure that is geometrically connected over that field. -/
 @[stacks 054S "geometric connectedness of connected components", ega "IV 4.5.13.1" "(ii)"]
 public theorem geometricallyConnected_connectedComponent
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hX : (irreducibleComponents X).Finite)
     (hgeom : ∀ Z : irreducibleComponents X,
-      GeometricallyIrreducible
-        ((Scheme.IdealSheafData.vanishingIdeal (X := X)
+      AlgebraicGeometry.GeometricallyIrreducible
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (X := X)
             ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ f))
     (c : ConnectedComponents X) :
     ∃ U : X.Opens,
       (U : Set X) = (ConnectedComponents.mk : X → ConnectedComponents X) ⁻¹' {c} ∧
-        GeometricallyConnected (U.ι ≫ f) := by
+        AlgebraicGeometry.GeometricallyConnected (U.ι ≫ f) := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
   have : Finite (ConnectedComponents X) :=
     TopologicalSpace.finite_connectedComponents_of_finite_irreducibleComponents hX
@@ -110,18 +112,19 @@ public theorem geometricallyConnected_connectedComponent
     simpa [U] using (connectedComponents_preimage_singleton (x := x)).symm
   have : ConnectedSpace U := isConnected_iff_connectedSpace.mp (by
     simpa [U] using (isConnected_connectedComponent (x := x)))
-  obtain ⟨Z, hZ, hZc⟩ := exists_mem_irreducibleComponents_subset_connectedComponent x
-  let T : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
+  obtain ⟨Z, hZ, hZc⟩ := Stacks.TopologicalSpace.exists_mem_irreducibleComponents_subset_connectedComponent x
+  let T : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩
   have hrange : Set.range T.subschemeι ⊆ Set.range U.ι := by
-    rwa [Scheme.IdealSheafData.range_subschemeι, Scheme.Opens.range_ι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
-  let g : T.subscheme ⟶ U := IsOpenImmersion.lift U.ι T.subschemeι hrange
-  have hfac : g ≫ U.ι = T.subschemeι := IsOpenImmersion.lift_fac ..
-  have : GeometricallyIrreducible (T.subschemeι ≫ f) := hgeom ⟨Z, hZ⟩
-  have : GeometricallyConnected (g ≫ U.ι ≫ f) := by
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Opens.range_ι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  let g : T.subscheme ⟶ U := AlgebraicGeometry.IsOpenImmersion.lift U.ι T.subschemeι hrange
+  have hfac : g ≫ U.ι = T.subschemeι := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
+  have : AlgebraicGeometry.GeometricallyIrreducible (T.subschemeι ≫ f) := hgeom ⟨Z, hZ⟩
+  have : AlgebraicGeometry.GeometricallyConnected (g ≫ U.ι ≫ f) := by
     rw [← Category.assoc, hfac]
     exact geometricallyConnected_of_geometricallyIrreducible _
   exact ⟨U, by simp [hU], geometricallyConnected_of_comp_of_connectedSpace k g (U.ι ≫ f)⟩
 
 end AlgebraicGeometry
+end Stacks

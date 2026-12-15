@@ -36,10 +36,11 @@ stalk of the unit sheaf of modules by `unitStalkLinearEquiv`.
 * [Stacks Project, Tag 0BM8](https://stacks.math.columbia.edu/tag/0BM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -133,26 +134,26 @@ its sections over the inverse image of the punctured spectrum. -/
 @[stacks 0BM8]
 lemma exists_iso_spec_sections_punctured_spectrum
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    {Y : Scheme.{u}} (π : Y ⟶ Spec (.of A)) [IsFinite π]
+    {Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite π]
     (hdepth : ∀ y : Y, IsClosed ({y} : Set Y) →
       2 ≤ Module.depth (Y.presheaf.stalk y)
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y)) :
-    let U : (Spec (.of A)).Opens :=
+    let U : (AlgebraicGeometry.Spec (.of A)).Opens :=
       ⟨({IsLocalRing.closedPoint A} : Set (PrimeSpectrum A))ᶜ,
         IsLocalRing.isClosed_singleton_closedPoint A |>.isOpen_compl⟩
     let V : Y.Opens := π ⁻¹ᵁ U
-    ∃ e : Y ≅ Spec Γ(Y, V),
-      e.hom ≫ Spec.map (Y.presheaf.map (homOfLE le_top).op) = Y.toSpecΓ := by
-  let X := Spec (.of A)
+    ∃ e : Y ≅ AlgebraicGeometry.Spec Γ(Y, V),
+      e.hom ≫ AlgebraicGeometry.Spec.map (Y.presheaf.map (homOfLE le_top).op) = Y.toSpecΓ := by
+  let X := AlgebraicGeometry.Spec (.of A)
   let x₀ : X := IsLocalRing.closedPoint A
   let U : X.Opens :=
     ⟨({IsLocalRing.closedPoint A} : Set (PrimeSpectrum A))ᶜ,
       IsLocalRing.isClosed_singleton_closedPoint A |>.isOpen_compl⟩
   let V : Y.Opens := π ⁻¹ᵁ U
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian π
-  have : IsAffine Y := isAffine_of_isAffineHom π
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian π
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom π
   let F : Y.Modules := SheafOfModules.unit Y.ringCatSheaf
-  have : F.IsCoherent := by dsimp [F]; infer_instance
+  have : (Root.SheafOfModules.IsCoherent F) := by dsimp [F]; infer_instance
   have hdepthV : ∀ y : Y, y ∉ (V : Set Y) →
       let M := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf y
       let : Module (Y.presheaf.stalk y) M :=
@@ -193,9 +194,9 @@ lemma exists_iso_spec_sections_punctured_spectrum
     Y.presheaf.map (homOfLE (show V ≤ (⊤ : Y.Opens) from le_top)).op
   have : IsIso ρ := (ConcreteCategory.isIso_iff_bijective ρ).mpr
     (AlgebraicGeometry.restriction_bijective_of_depth_ge_two Y F V hdepthV)
-  let s : Spec Γ(Y, V) ⟶ Spec Γ(Y, ⊤) := Spec.map ρ
+  let s : AlgebraicGeometry.Spec Γ(Y, V) ⟶ AlgebraicGeometry.Spec Γ(Y, ⊤) := AlgebraicGeometry.Spec.map ρ
   have : IsIso s := by dsimp [s]; infer_instance
-  let e : Y ≅ Spec Γ(Y, V) := asIso Y.toSpecΓ ≪≫ (asIso s).symm
+  let e : Y ≅ AlgebraicGeometry.Spec Γ(Y, V) := asIso Y.toSpecΓ ≪≫ (asIso s).symm
   refine ⟨e, ?_⟩
   dsimp [e, s]
   simp
@@ -203,3 +204,4 @@ lemma exists_iso_spec_sections_punctured_spectrum
 end AlgebraicGeometry
 
 end
+end Stacks

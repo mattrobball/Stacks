@@ -54,7 +54,7 @@ end Stacks.KatzOda
 
 namespace Stacks.KatzOda.Cech
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [HasFiniteProducts C] {ι : Type u} [Fintype ι]
   [DecidableEq ι] {U : ι → C} {R A : CommRingCat.{u}} {gR : R ⟶ A} (D : ChartData (ι := ι) gR)
@@ -94,21 +94,21 @@ namespace AlgebraicGeometry.DeRhamKatzOdaCech
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- **The canonical map `Ω^a_{X/S} ⟶ Ω^a_{X/Y}` on sections over an open.** -/
-abbrev relSections (a : ℕ) (V : X.Opens)
-    (y : Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
-    Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), V) :=
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections (a : ℕ) (V : X.Opens)
+    (y : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ), V) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections (𝟙 X) (f ≫ g) f g
     (Category.id_comp _) a y
 
 /-- The map `relSections f g a V` sends `0` to `0`. -/
-theorem relSections_zero (a : ℕ) (V : X.Opens) : relSections f g a V 0 = 0 :=
-  map_zero (((Scheme.Hom.deRhamFormsPushforwardHom (𝟙 X) (f ≫ g) f g (Category.id_comp _)).app
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections_zero (a : ℕ) (V : X.Opens) : Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V 0 = 0 :=
+  map_zero (((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom (𝟙 X) (f ≫ g) f g (Category.id_comp _)).app
     (a : ℤ)).val.app (op V)).hom
 
 /-- The map `relSections f g a V` is additive. -/
-theorem relSections_add (a : ℕ) (V : X.Opens)
-    (y y' : Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
-    relSections f g a V (y + y') = relSections f g a V y + relSections f g a V y' :=
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections_add (a : ℕ) (V : X.Opens)
+    (y y' : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
+    Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V (y + y') = Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V y + Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V y' :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections_add (𝟙 X) (f ≫ g) f g
     (Category.id_comp _) a y y'
 
@@ -116,97 +116,97 @@ variable [IsAffine Y] [IsAffine S]
 
 /-- **The canonical map `Ω^a_{X/S} ⟶ Ω^a_{X/Y}` on an affine open is the projection of Kähler
 forms** `⋀^a Ω_{Γ(V)/Γ(S)} ⟶ ⋀^a Ω_{Γ(V)/Γ(Y)}`. -/
-theorem formsEquiv_relSections {V : X.Opens} (hV : IsAffineOpen V) (a : ℕ)
-    (y : Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
-    formsEquiv f hV a (relSections f g a V y) =
-      Stacks.KatzOda.formsProj (baseMap g) (chartMap f V) (totalChartMap f g V)
-        (baseMap_comp_chartMap f g V) a (formsEquiv (f ≫ g) hV a y) := by
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_relSections {V : X.Opens} (hV : IsAffineOpen V) (a : ℕ)
+    (y : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), V)) :
+    Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f hV a (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V y) =
+      Stacks.KatzOda.formsProj (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap g) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartMap f V) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.totalChartMap f g V)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap_comp_chartMap f g V) a (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv (f ≫ g) hV a y) := by
   induction y using Stacks.DeRham.FormsGenerators.induction_on_affine (f ≫ g) hV
     (isAffineOpen_top S) (le_preimage_top (f ≫ g) V) with
   | h0 =>
-    rw [relSections_zero, (formsEquiv f hV a).map_zero, (formsEquiv (f ≫ g) hV a).map_zero,
+    rw [Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections_zero, (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f hV a).map_zero, (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv (f ≫ g) hV a).map_zero,
       Stacks.KatzOda.formsProj_zero]
   | hadd x y hx hy =>
-    rw [relSections_add, (formsEquiv f hV a).map_add, hx, hy,
-      (formsEquiv (f ≫ g) hV a).map_add, Stacks.KatzOda.formsProj_add]
+    rw [Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections_add, (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f hV a).map_add, hx, hy,
+      (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv (f ≫ g) hV a).map_add, Stacks.KatzOda.formsProj_add]
   | hgen c b =>
-    have hgen : relSections f g a V (c • Stacks.DeRham.FormsGenerators.gen (f ≫ g) V b) =
+    have hgen : Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V (c • Stacks.DeRham.FormsGenerators.gen (f ≫ g) V b) =
         c • Stacks.DeRham.FormsGenerators.gen f V b :=
       (Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections_smul (𝟙 X)
         (f ≫ g) f g (Category.id_comp _) a c _).trans
-        (congrArg (fun z : Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), V) => c • z)
-          (Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft (𝟙 X) (f ≫ g)
+        (congrArg (fun z : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ), V) => c • z)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft (𝟙 X) (f ≫ g)
           f g (Category.id_comp _) (op V) a b))
     have h3 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen (f ≫ g) hV
       (isAffineOpen_top S) (le_preimage_top (f ≫ g) V) c b
     have h4 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen f hV
       (isAffineOpen_top Y) (le_preimage_top f V) c b
-    refine (congrArg (formsEquiv f hV a) hgen).trans ?_
-    refine (formsEquiv_apply f hV a _).trans (h4.trans ?_)
-    refine Eq.trans ?_ (congrArg (Stacks.KatzOda.formsProj (baseMap g) (chartMap f V)
-      (totalChartMap f g V) (baseMap_comp_chartMap f g V) a)
-        ((formsEquiv_apply (f ≫ g) hV a _).trans h3)).symm
+    refine (congrArg (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f hV a) hgen).trans ?_
+    refine (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_apply f hV a _).trans (h4.trans ?_)
+    refine Eq.trans ?_ (congrArg (Stacks.KatzOda.formsProj (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap g) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartMap f V)
+      (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.totalChartMap f g V) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap_comp_chartMap f g V) a)
+        ((Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_apply (f ≫ g) hV a _).trans h3)).symm
     exact (Stacks.KatzOda.formsProj_smul_ιMulti_d _ _ _ _ a c b).symm
 
 
 /-- The canonical map `Ω^a_{X/S} ⟶ Ω^a_{X/Y}` on an affine open, read through `sectionsEquiv`, is
 the projection of Kähler forms. -/
-theorem formsEquiv_sectionsEquiv_relSections {V : X.Opens} (hV : IsAffineOpen V) (a : ℕ)
-    (y : ↑(((f ≫ g).sectionsDeRhamComplex.X a).obj (op V))) :
-    formsEquiv f hV a (sectionsEquiv f a V ((sectionsEquiv f a V).symm
-        (relSections f g a V (sectionsEquiv (f ≫ g) a V y)))) =
-      Stacks.KatzOda.formsProj (baseMap g) (chartMap f V) (totalChartMap f g V)
-        (baseMap_comp_chartMap f g V) a
-        (formsEquiv (f ≫ g) hV a (sectionsEquiv (f ≫ g) a V y)) := by
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_relSections {V : X.Opens} (hV : IsAffineOpen V) (a : ℕ)
+    (y : ↑(((Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).X a).obj (op V))) :
+    Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f hV a (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv f a V ((Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv f a V).symm
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a V (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv (f ≫ g) a V y)))) =
+      Stacks.KatzOda.formsProj (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap g) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartMap f V) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.totalChartMap f g V)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.baseMap_comp_chartMap f g V) a
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv (f ≫ g) hV a (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv (f ≫ g) a V y)) := by
   rw [LinearEquiv.apply_symm_apply]
-  exact formsEquiv_relSections f g hV a _
+  exact Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_relSections f g hV a _
 
 variable [Smooth f] {ι : Type u} (U : ι → X.Opens)
   (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) [Fintype ι] [DecidableEq ι]
 
 /-- **The forms of `X/S` and of `X/Y` on the Čech intersections, with the canonical map
 `Ω^•_{X/S} ⟶ Ω^•_{X/Y}` between them.** -/
-def formsProjData : Stacks.KatzOda.Cech.FormsProjData (U := U) (chartData f g U haff)
-    (f ≫ g).sectionsDeRhamComplex f.sectionsDeRhamComplex where
+def _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData : Stacks.KatzOda.Cech.FormsProjData (U := U) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f) where
   EP :=
-    { L a _ t := Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), inter U t)
+    { L a _ t := Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), inter U t)
       instAddCommGroup _ _ _ := inferInstance
       instModule a _ t := baseModule (f ≫ g)
-        (Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ)) (inter U t)
-      s a _ t := sectionsEquiv (f ≫ g) a (inter U t)
-      e' a m t := formsEquiv (f ≫ g) (@haff m t) a
-      e'_smul a m t r y := formsEquiv_smul (f ≫ g) (@haff m t) a r y
-      e'_cres a m t j y := formsEquiv_sectionsEquiv_cres U haff (f ≫ g) a m t j y
-      e'_d a m t y := formsEquiv_sectionsEquiv_d (f ≫ g) (@haff m t) a y }
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ)) (inter U t)
+      s a _ t := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv (f ≫ g) a (inter U t)
+      e' a m t := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv (f ≫ g) (@haff m t) a
+      e'_smul a m t r y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_smul (f ≫ g) (@haff m t) a r y
+      e'_cres a m t j y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_cres U haff (f ≫ g) a m t j y
+      e'_d a m t y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_d (f ≫ g) (@haff m t) a y }
   EQ :=
-    { L a _ t := Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), inter U t)
+    { L a _ t := Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ), inter U t)
       instAddCommGroup _ _ _ := inferInstance
-      instModule a _ t := baseModule f (Scheme.Hom.relativeDifferentialForms f (a : ℤ)) (inter U t)
-      s a _ t := sectionsEquiv f a (inter U t)
-      e' a m t := formsEquiv f (@haff m t) a
-      e'_smul a m t r y := formsEquiv_smul f (@haff m t) a r y
-      e'_cres a m t j y := formsEquiv_sectionsEquiv_cres U haff f a m t j y
-      e'_d a m t y := formsEquiv_sectionsEquiv_d f (@haff m t) a y }
-  pr a _ t y := (sectionsEquiv f a (inter U t)).symm
-    (relSections f g a (inter U t) (sectionsEquiv (f ≫ g) a (inter U t) y))
-  e'_pr a m t y := formsEquiv_sectionsEquiv_relSections f g (@haff m t) a y
+      instModule a _ t := baseModule f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ)) (inter U t)
+      s a _ t := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv f a (inter U t)
+      e' a m t := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv f (@haff m t) a
+      e'_smul a m t r y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_smul f (@haff m t) a r y
+      e'_cres a m t j y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_cres U haff f a m t j y
+      e'_d a m t y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_d f (@haff m t) a y }
+  pr a _ t y := (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv f a (inter U t)).symm
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a (inter U t) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv (f ≫ g) a (inter U t) y))
+  e'_pr a m t y := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_sectionsEquiv_relSections f g (@haff m t) a y
 
 /-- The forms data of `X/S` in `formsProjData` is `formsDataTotal`. -/
-theorem formsProjData_EP : (formsProjData f g U haff).EP = formsDataTotal f g U haff := rfl
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData_EP : (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData f g U haff).EP = Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff := rfl
 
 /-- The forms data of `X/Y` in `formsProjData` is `formsDataRel`. -/
-theorem formsProjData_EQ : (formsProjData f g U haff).EQ = formsDataRel f g U haff := rfl
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData_EQ : (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData f g U haff).EQ = Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff := rfl
 
 /-- **The intersection-wise projection of the scheme instantiation is the canonical map
 `Ω^•_{X/S} ⟶ Ω^•_{X/Y}`.** -/
-theorem projAt_eq_relSections (a : ℕ) {m : ℕ} (t : Fin (m + 1) → ι)
-    (y : ↑(((f ≫ g).sectionsDeRhamComplex.X a).obj (op (inter U t)))) :
-    Stacks.KatzOda.Cech.projAt (chartData f g U haff) (formsDataTotal f g U haff)
-        (formsDataRel f g U haff) a t y =
-      (sectionsEquiv f a (inter U t)).symm
-        (relSections f g a (inter U t) (sectionsEquiv (f ≫ g) a (inter U t) y)) := by
-  have h := (formsProjData f g U haff).projAt_eq a t y
-  rwa [formsProjData_EP, formsProjData_EQ] at h
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.projAt_eq_relSections (a : ℕ) {m : ℕ} (t : Fin (m + 1) → ι)
+    (y : ↑(((Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).X a).obj (op (inter U t)))) :
+    Stacks.KatzOda.Cech.projAt (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff) a t y =
+      (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv f a (inter U t)).symm
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relSections f g a (inter U t) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.sectionsEquiv (f ≫ g) a (inter U t) y)) := by
+  have h := (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData f g U haff).projAt_eq a t y
+  rwa [Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData_EP, Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsProjData_EQ] at h
 
 end AlgebraicGeometry.DeRhamKatzOdaCech
 

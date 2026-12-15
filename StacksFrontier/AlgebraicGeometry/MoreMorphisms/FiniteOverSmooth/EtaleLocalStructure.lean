@@ -60,55 +60,57 @@ that make it applicable are instances of `AlgebraicGeometry.residueFieldMap_squa
 * [Stacks Project, Tag 02FY](https://stacks.math.columbia.edu/tag/02FY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IntermediateField TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IntermediateField _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A connected, quasi-compact scheme smooth over a field, whose structure morphism is
 geometrically connected, is geometrically irreducible: each base change is normal because it is
 smooth over a field hence regular, and a connected Noetherian normal scheme is irreducible. -/
-theorem geometricallyIrreducible_of_geometricallyConnected_of_smooth {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Smooth f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hconn : GeometricallyConnected f) : GeometricallyIrreducible f := by
-  rw [GeometricallyIrreducible.eq_geometrically]
+theorem geometricallyIrreducible_of_geometricallyConnected_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (hconn : AlgebraicGeometry.GeometricallyConnected f) : AlgebraicGeometry.GeometricallyIrreducible f := by
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically]
   intro K hK q Z fst snd hpull
-  have : IsLocallyNoetherian (pullback f q : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f q)
-  have : CompactSpace (pullback f q : Scheme.{u}) :=
-    (quasiCompact_iff_compactSpace (pullback.snd f q)).mp inferInstance
-  have : IsNoetherian (pullback f q : Scheme.{u}) := ⟨⟩
-  have hnormalQ : IsNormal (pullback f q : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (pullback f q : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f q)
+  have : CompactSpace (pullback f q : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace (pullback.snd f q)).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian (pullback f q : AlgebraicGeometry.Scheme.{u}) := ⟨⟩
+  have hnormalQ : IsNormal (pullback f q : AlgebraicGeometry.Scheme.{u}) :=
     isNormal_of_isRegular _ (isRegular_of_smooth_over_field (pullback.snd f q))
-  have : ConnectedSpace (pullback f q : Scheme.{u}) :=
+  have : ConnectedSpace (pullback f q : AlgebraicGeometry.Scheme.{u}) :=
     hconn.geometrically_connectedSpace q (pullback.fst f q) (pullback.snd f q)
       (IsPullback.of_hasPullback f q)
-  have : IrreducibleSpace (pullback f q : Scheme.{u}) :=
+  have : IrreducibleSpace (pullback f q : AlgebraicGeometry.Scheme.{u}) :=
     irreducibleSpace_of_isNormal_of_connectedSpace _ hnormalQ
-  exact (Scheme.homeoOfIso hpull.isoPullback).irreducibleSpace_iff.mpr inferInstance
+  exact (AlgebraicGeometry.Scheme.homeoOfIso hpull.isoPullback).irreducibleSpace_iff.mpr inferInstance
 
 /-- **Stacks Project, Tag 057K**, conditional on Tag 057J. Étale-locally near a point, a locally
 finite-type morphism is finite over a smooth family of the fibre's local dimension, with
 geometrically integral fibres. The finite map can be chosen finitely presented when the original
 morphism is locally finitely presented. -/
 theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
-    (h057J : Statement057J.{u}) {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (h057J : Statement057J.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     ∃ (n : ℕ) (_ : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n)
       (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x))
-      (Y : Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
+      (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = π ≫ h ≫ V.toBase) ∧
-        SmoothOfRelativeDimension n h ∧
-        (∀ s' : V.scheme, GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
-        IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
+        AlgebraicGeometry.SmoothOfRelativeDimension n h ∧
+        (∀ s' : V.scheme, AlgebraicGeometry.GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
+        AlgebraicGeometry.IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
         (∃ heq : h (π U.point) = V.point,
           letI : Algebra (V.scheme.residueField V.point) (Y.residueField (π U.point)) :=
             ((V.scheme.residueFieldCongr heq).inv ≫ h.residueFieldMap (π U.point)).hom.toAlgebra
           PurelyTranscendental (V.scheme.residueField V.point)
             (Y.residueField (π U.point))) ∧
-        (LocallyOfFinitePresentation f → FinitePresentation π) := by
+        (AlgebraicGeometry.LocallyOfFinitePresentation f → FinitePresentation π) := by
   classical
   obtain ⟨n, hn⟩ := exists_topologicalKrullDimAt_fiber_eq_nat f x
   obtain ⟨-, ⟨O, hO, rfl⟩, hsO, -⟩ :=
@@ -118,7 +120,7 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
   set xO : XO.toScheme := ⟨x, show f x ∈ A.val from hsO⟩
   set fO : XO.toScheme ⟶ A.val.toScheme := f ∣_ A.val with hfO
   set a : A.val.toScheme := fO xO
-  have hpullO : IsPullback XO.ι fO f A.val.ι := (isPullback_morphismRestrict f A.val).flip
+  have hpullO : IsPullback XO.ι fO f A.val.ι := (AlgebraicGeometry.isPullback_morphismRestrict f A.val).flip
   have hdimO : topologicalKrullDimAt (fO.fiber (fO xO)) (fO.asFiber xO) = n :=
     (topologicalKrullDimAt_fiber_eq_of_isPullback hpullO xO).trans hn
   obtain ⟨Y₀, h₀, U₀, π₀, hsmooth₀, hU₀, hfinite₀, huniq₀, hcomm₀, ⟨hy₀, hpt₀⟩, hfp₀⟩ :=
@@ -141,43 +143,43 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
   have hU₁ : U₁.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_comp UO.ι U₀.toBase u inferInstance (U₀.isElementary_iff.mp hU₀)
-  have hsm : SmoothOfRelativeDimension n h := by
-    have : SmoothOfRelativeDimension n h₀ := hsmooth₀
+  have hsm : AlgebraicGeometry.SmoothOfRelativeDimension n h := by
+    have : AlgebraicGeometry.SmoothOfRelativeDimension n h₀ := hsmooth₀
     simpa [hhdef] using
-      (inferInstance : SmoothOfRelativeDimension (0 + n) (B.val.ι ≫ h₀))
-  have : Smooth h := SmoothOfRelativeDimension.smooth n h
-  have : IsAffine B.val.toScheme := B.property
-  have : IsAffine A.val.toScheme := A.property
-  have : IsAffineHom h := isAffineHom_of_isAffine h
-  have hfinite₁ : IsFinite π₁ := by
-    have : IsFinite π₀ := hfinite₀
-    rw [hπ₁def, Scheme.Hom.resLE_eq_morphismRestrict]
+      (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension (0 + n) (B.val.ι ≫ h₀))
+  have : AlgebraicGeometry.Smooth h := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n h
+  have : AlgebraicGeometry.IsAffine B.val.toScheme := B.property
+  have : AlgebraicGeometry.IsAffine A.val.toScheme := A.property
+  have : AlgebraicGeometry.IsAffineHom h := AlgebraicGeometry.isAffineHom_of_isAffine h
+  have hfinite₁ : AlgebraicGeometry.IsFinite π₁ := by
+    have : AlgebraicGeometry.IsFinite π₀ := hfinite₀
+    rw [hπ₁def, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
   have hfp : FinitePresentation h := ⟨inferInstance, inferInstance, inferInstance⟩
-  have hnormal : Scheme.Hom.IsNormal h := h.isNormal_of_smooth
+  have hnormal : Scheme.Hom.IsNormal h := (AlgebraicGeometry.Scheme.Hom.isNormal_of_smooth h)
   -- The fibre of `h` over `a`, and the connected component of the chosen point in it.
-  set qa : Spec (A.val.toScheme.residueField a) := default
+  set qa : AlgebraicGeometry.Spec (A.val.toScheme.residueField a) := default
   set p : h.fiber a := hb ▸ h.asFiber b
   have hpf : h.fiberι a p = b := Scheme.Hom.fiberι_cast_asFiber h b hb
-  have hfibSmooth : Smooth (h.fiberToSpecResidueField a) :=
-    inferInstanceAs (Smooth (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
-  have hfibLFT : LocallyOfFiniteType (h.fiberToSpecResidueField a) :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
-  have hfibQC : QuasiCompact (h.fiberToSpecResidueField a) :=
-    inferInstanceAs (QuasiCompact (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
-  have : IsLocallyNoetherian (h.fiber a : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField a)
-  have : CompactSpace (h.fiber a : Scheme.{u}) :=
-    (quasiCompact_iff_compactSpace (h.fiberToSpecResidueField a)).mp hfibQC
-  have : IsNoetherian (h.fiber a : Scheme.{u}) := ⟨⟩
-  have : Finite (_root_.ConnectedComponents (h.fiber a : Scheme.{u})) :=
-    NoetherianSpace.finite_connectedComponents _
+  have hfibSmooth : AlgebraicGeometry.Smooth (h.fiberToSpecResidueField a) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
+  have hfibLFT : AlgebraicGeometry.LocallyOfFiniteType (h.fiberToSpecResidueField a) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
+  have hfibQC : AlgebraicGeometry.QuasiCompact (h.fiberToSpecResidueField a) :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd h (A.val.toScheme.fromSpecResidueField a)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (h.fiber a : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField a)
+  have : CompactSpace (h.fiber a : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace (h.fiberToSpecResidueField a)).mp hfibQC
+  have : AlgebraicGeometry.IsNoetherian (h.fiber a : AlgebraicGeometry.Scheme.{u}) := ⟨⟩
+  have : Finite (_root_.ConnectedComponents (h.fiber a : AlgebraicGeometry.Scheme.{u})) :=
+    TopologicalSpace.NoetherianSpace.finite_connectedComponents _
   have hclopen : IsClopen (connectedComponent p) :=
-    isClopen_connectedComponent_of_finite_connectedComponents p
+    TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents p
   set T : (h.fiber a).Opens := ⟨connectedComponent p, hclopen.2⟩
   set pT : T.toScheme := ⟨p, mem_connectedComponent⟩
   have hTp : T.ι pT = p := rfl
-  have hconn : GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField a) := by
+  have hconn : AlgebraicGeometry.GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField a) := by
     have : ConnectedSpace T.toScheme :=
       isConnected_iff_connectedSpace.mp isConnected_connectedComponent
     let k : Type u := A.val.toScheme.residueField a
@@ -192,9 +194,9 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
       change B.val.ι (h.fiberι a (T.ι pT)) = y₀
       rw [hTp, hpf]
       rfl
-    have : IsPreimmersion m := by
+    have : AlgebraicGeometry.IsPreimmersion m := by
       rw [hm]
-      exact IsPreimmersion.comp T.ι (h.fiberι a ≫ B.val.ι)
+      exact AlgebraicGeometry.IsPreimmersion.comp T.ι (h.fiberι a ≫ B.val.ι)
     have hmres : IsIso (m.residueFieldMap pT) := isIso_residueFieldMap_of_isPreimmersion m pT
     set eTopIso : CommRingCat.of K₀ ≅ CommRingCat.of KT :=
       (Y₀.residueFieldCongr hmpt).symm ≪≫ asIso (m.residueFieldMap pT) with heTopIso
@@ -202,11 +204,11 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
     set q := gT pT
     have hqa : A.val.toScheme.fromSpecResidueField a q = a := by
       rw [show q = qa from Subsingleton.elim _ _]
-      exact Scheme.fromSpecResidueField_apply a qa
+      exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply a qa
     have : q.asIdeal.IsPrime := q.isPrime
     set φnew : CommRingCat.of k ⟶ CommRingCat.of KT :=
       CommRingCat.ofHom (algebraMap k q.asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (.of k) q).inv ≫ gT.residueFieldMap pT with hφnew
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) q).inv ≫ gT.residueFieldMap pT with hφnew
     have hfield : φnew = φold ≫ eTopIso.hom := by
       have hbase := algebraMap_residueField_comp_specResidueFieldIso_inv A.val.toScheme a q hqa
       have hcomm : m ≫ h₀ = gT ≫ A.val.toScheme.fromSpecResidueField a := by
@@ -233,19 +235,19 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
     have he : ∀ c : k, algebraMap k KT c = eTop (algebraMap k K₀ c) := fun c ↦
       congrArg (fun j : CommRingCat.of k ⟶ CommRingCat.of KT ↦ j.hom c) hfield
     let : PurelyTranscendental k KT :=
-      (AlgEquiv.ofCommutes eTop fun z ↦ (he z).symm).purelyTranscendental
+      (AlgEquiv.purelyTranscendental (AlgEquiv.ofCommutes eTop fun z ↦ (he z).symm))
     exact geometricallyConnected_of_connectedSpace_of_algebraicClosure_eq_bot gT pT
       (IsAlgClosedIn.of_purelyTranscendental k KT)
-  have hGI : GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField a) := by
+  have hGI : AlgebraicGeometry.GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField a) := by
     have : CompactSpace T.toScheme := isCompact_iff_compactSpace.mp hclopen.1.isCompact
     exact geometricallyIrreducible_of_geometricallyConnected_of_smooth _ hconn
   obtain ⟨V₀, hV₀, hVaff, W, hWqc, hWGI, hWfiber⟩ := h057J h a T hfp hnormal
   -- Assemble the two neighbourhoods and the finite morphism.
-  obtain ⟨wq, hwY, hwV⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨wq, hwY, hwV⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := h) (g := V₀.toBase) b V₀.point (hb.trans V₀.map_point.symm)
   have hwW : wq ∈ W := by
     obtain ⟨wf, hwf⟩ : wq ∈ Set.range ((pullback.snd h V₀.toBase).fiberι V₀.point) := by
-      rw [Scheme.Hom.range_fiberι]
+      rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
       exact hwV
     have hmem := (hWfiber wf).mpr ⟨p, mem_connectedComponent, by
       rw [hwf]
@@ -259,16 +261,16 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
   have hwV' : h' w = V₀.point := hwV
   have hwComm : wY ≫ h = h' ≫ V₀.toBase := by
     rw [hwYdef, hh'def, Category.assoc, Category.assoc, pullback.condition]
-  have : Etale wY := by
+  have : AlgebraicGeometry.Etale wY := by
     rw [hwYdef]
     infer_instance
   have hιπ₁ (t : U₁.scheme) : B.val.ι (π₁ t) = π₀ t.val := by
-    rw [← Scheme.Hom.comp_apply, hπ₁def, Scheme.Hom.resLE_comp_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hπ₁def, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     rfl
   have hπ₁ : π₁ u = b := B.val.ι.isEmbedding.injective ((hιπ₁ u).trans rfl)
   have hcomm₁ : U₁.toBase ≫ fO = π₁ ≫ h := by
     change (UO.ι ≫ U₀.toBase) ≫ fO = π₀.resLE B.val UO le_rfl ≫ B.val.ι ≫ h₀
-    rw [Scheme.Hom.resLE_comp_ι_assoc, Category.assoc, hcomm₀]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, Category.assoc, hcomm₀]
   have huniq₁ (z : U₁.scheme) (hz : π₁ z = b) : z = u := by
     refine Subtype.ext ?_
     have hz₀ : π₀ z.val = y₀ := by
@@ -276,12 +278,12 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
       rfl
     have hmem : z.val ∈ {z' : U₀.scheme | π₀ z' = y₀} := hz₀
     rwa [huniq₀] at hmem
-  set pU : (pullback π₁ wY : Scheme.{u}) ⟶ U₁.scheme := pullback.fst π₁ wY with hpU
-  set π' : (pullback π₁ wY : Scheme.{u}) ⟶ W.toScheme := pullback.snd π₁ wY with hπ'
-  obtain ⟨z, hzU, hzW⟩ := Scheme.Pullback.exists_preimage_pullback
+  set pU : (pullback π₁ wY : AlgebraicGeometry.Scheme.{u}) ⟶ U₁.scheme := pullback.fst π₁ wY with hpU
+  set π' : (pullback π₁ wY : AlgebraicGeometry.Scheme.{u}) ⟶ W.toScheme := pullback.snd π₁ wY with hπ'
+  obtain ⟨z, hzU, hzW⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := π₁) (g := wY) u w (hπ₁.trans hwY'.symm)
   set U : EtaleNeighborhood X x :=
-    { scheme := (pullback π₁ wY : Scheme.{u})
+    { scheme := (pullback π₁ wY : AlgebraicGeometry.Scheme.{u})
       point := z
       toBase := pU ≫ U₁.toBase ≫ XO.ι
       map_point := by
@@ -301,18 +303,18 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
   have hVres : IsIso (V₀.toBase.residueFieldMap V₀.point) := V₀.isElementary_iff.mp hV₀
   have hwqres : IsIso ((pullback.fst h V₀.toBase).residueFieldMap wq) :=
     isIso_residueFieldMap_pullback_fst_of_right h V₀.toBase wq
-      ((V₀.toBase.isIso_residueFieldMap_congr hwV).mpr hVres)
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr V₀.toBase hwV)).mpr hVres)
   have hwres : IsIso (wY.residueFieldMap w) :=
     isIso_residueFieldMap_comp W.ι _ w inferInstance hwqres
   have hzres : IsIso (pU.residueFieldMap z) := by
     rw [hpU]
     exact isIso_residueFieldMap_pullback_fst_of_right π₁ wY z
-      ((wY.isIso_residueFieldMap_congr hzW).mpr hwres)
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr wY hzW)).mpr hwres)
   have hUres : IsIso (U₁.toBase.residueFieldMap u) := U₁.isElementary_iff.mp hU₁
   have hU : U.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_comp pU _ z hzres
-      (isIso_residueFieldMap_comp U₁.toBase XO.ι _ ((U₁.toBase.isIso_residueFieldMap_congr hzU).mpr
+      (isIso_residueFieldMap_comp U₁.toBase XO.ι _ (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr U₁.toBase hzU)).mpr
         hUres) (isIso_residueFieldMap_of_isPreimmersion XO.ι _))
   have hV : V.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
@@ -332,26 +334,26 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
       _ = π' ≫ h' ≫ V₀.toBase ≫ A.val.ι := by
         rw [← Category.assoc wY h, hwComm]
         simp
-  have hsm' : SmoothOfRelativeDimension n h' := by
-    have : SmoothOfRelativeDimension n (pullback.snd h V₀.toBase) :=
-      (smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback
+  have hsm' : AlgebraicGeometry.SmoothOfRelativeDimension n h' := by
+    have : AlgebraicGeometry.SmoothOfRelativeDimension n (pullback.snd h V₀.toBase) :=
+      (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback
         (IsPullback.of_hasPullback h V₀.toBase) hsm
     simpa [hh'def] using (inferInstance :
-      SmoothOfRelativeDimension (0 + n) (W.ι ≫ pullback.snd h V₀.toBase))
-  have : IsFinite π' := by
+      AlgebraicGeometry.SmoothOfRelativeDimension (0 + n) (W.ι ≫ pullback.snd h V₀.toBase))
+  have : AlgebraicGeometry.IsFinite π' := by
     rw [hπ']
     infer_instance
-  have huniq (t : (pullback π₁ wY : Scheme.{u})) : π' t = π' z ↔ t = z := by
+  have huniq (t : (pullback π₁ wY : AlgebraicGeometry.Scheme.{u})) : π' t = π' z ↔ t = z := by
     refine ⟨fun ht ↦ ?_, fun ht ↦ congrArg π' ht⟩
     have htW : π' t = w := ht.trans hzW
     have htπ : π₁ (pU t) = b := by
-      rw [← Scheme.Hom.comp_apply,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply,
         show pU ≫ π₁ = π' ≫ wY from by rw [hpU, hπ']; exact pullback.condition,
-        Scheme.Hom.comp_apply, htW, hwY']
+        AlgebraicGeometry.Scheme.Hom.comp_apply, htW, hwY']
     rw [hpU, hπ'] at *
     exact pullback_point_ext_of_isIso_residueFieldMap π₁ wY t z
       ((huniq₁ (pullback.fst π₁ wY t) htπ).trans hzU.symm) ht
-      ((wY.isIso_residueFieldMap_congr hzW).mpr hwres)
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr wY hzW)).mpr hwres)
   have hPT : ∃ heq : h' (π' z) = V₀.point,
       let : Algebra (V₀.scheme.residueField V₀.point) (W.toScheme.residueField (π' z)) :=
         ((V₀.scheme.residueFieldCongr heq).inv ≫ h'.residueFieldMap (π' z)).hom.toAlgebra
@@ -372,7 +374,7 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
       rw [htY, Category.assoc]
       exact hwComm
     have htres : IsIso (tY.residueFieldMap (π' z)) :=
-      isIso_residueFieldMap_comp wY B.val.ι _ ((wY.isIso_residueFieldMap_congr hzW).mpr hwres)
+      isIso_residueFieldMap_comp wY B.val.ι _ (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr wY hzW)).mpr hwres)
         (isIso_residueFieldMap_of_isPreimmersion B.val.ι _)
     have : IsIso V₀.residueFieldMap := hV₀
     let : Algebra (A.val.toScheme.residueField a) (Y₀.residueField y₀) :=
@@ -387,17 +389,17 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
         V₀.map_point hy₀ heq).symm
   refine ⟨n, hn, U, V, W.toScheme, h', π', hU, hV, hcom, hsm', ?_, inferInstance, huniq,
     hPT, ?_⟩
-  · have : GeometricallyIntegral h' := hWGI
+  · have : AlgebraicGeometry.GeometricallyIntegral h' := hWGI
     exact fun s' ↦ inferInstance
   · intro hflp
-    have hfOfp : LocallyOfFinitePresentation fO := by
+    have hfOfp : AlgebraicGeometry.LocallyOfFinitePresentation fO := by
       rw [hfO]
       infer_instance
-    have : LocallyOfFinitePresentation π₀ := (hfp₀ hfOfp).1
-    have : LocallyOfFinitePresentation π₁ := by
-      rw [hπ₁def, Scheme.Hom.resLE_eq_morphismRestrict]
+    have : AlgebraicGeometry.LocallyOfFinitePresentation π₀ := (hfp₀ hfOfp).1
+    have : AlgebraicGeometry.LocallyOfFinitePresentation π₁ := by
+      rw [hπ₁def, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       infer_instance
-    have : LocallyOfFinitePresentation π' := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation π' := by
       rw [hπ']
       infer_instance
     exact ⟨inferInstance, inferInstance, inferInstance⟩
@@ -405,3 +407,4 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
 end AlgebraicGeometry
 
 end
+end Stacks

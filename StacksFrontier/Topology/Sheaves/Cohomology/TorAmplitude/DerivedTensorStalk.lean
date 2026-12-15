@@ -392,7 +392,7 @@ end Stacks.SheafOfModules.DerivedTensorStalk
 
 namespace AlgebraicGeometry.RingedSpace
 
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
@@ -408,15 +408,15 @@ has Tor amplitude in `[a, b]` over the stalk ring.
 The hypothesis `hstalk` of Stacks 09U9 is supplied by
 `Stacks.SheafOfModules.DerivedTensorStalk.derivedTensorStalkIso`, the derived form of
 Stacks 01CB. -/
-theorem hasTorAmplitudeIn_canonicalCertified_iff_forall_stalk
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasTorAmplitudeIn_canonicalCertified_iff_forall_stalk
     (E : DerivedCategory (OXMod.{u, u} X)) (a b : ℤ) :
-    (canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasTorAmplitudeIn E a b ↔
-      ∀ x : X.carrier, CategoryTheory.DerivedCategory.HasTorAmplitudeIn
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasTorAmplitudeIn E a b ↔
+      ∀ x : X.carrier, Stacks.CategoryTheory.DerivedCategory.HasTorAmplitudeIn
         (Stacks.SheafOfModules.DerivedTensorStalk.stalkDerivedTensor X.sheaf x)
-        ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x
+        ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x
           ).mapDerivedCategory.obj E) a b :=
-  CertifiedDerivedSheafTensoring.hasTorAmplitudeIn_iff_forall_stalk
-    (canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X)
+  Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.hasTorAmplitudeIn_iff_forall_stalk
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X)
     (Stacks.SheafOfModules.DerivedTensorStalk.stalkDerivedTensor X.sheaf)
     (fun y E' F => Stacks.SheafOfModules.DerivedTensorStalk.derivedTensorStalkIso
       X.sheaf y E' F) E a b
@@ -429,7 +429,7 @@ namespace Stacks.Cohomology.TorAmplitude
 
 -- `_root_`-qualified: inside this namespace, `open StrictlyPerfect` would be read as
 -- `Stacks.StrictlyPerfect`, which is a different namespace and does not carry `OXMod`.
-open _root_.StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 

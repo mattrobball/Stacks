@@ -26,6 +26,7 @@ Then:
 * `AlgebraicGeometry.Space.isIso_derivedShriekToPushforwardEtale`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
@@ -35,11 +36,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -48,7 +50,7 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
@@ -102,9 +104,9 @@ theorem isIso_etaleDerivedModuleAdjunction_counit_edsEtale
     (hK : IsZero ((edsDerivedRestrictSnd B S hS hsq).obj K)) :
     IsIso ((etaleDerivedModuleAdjunction B S hS (edsEtaleHom B S hS hsq)
       (isEtale_edsEtaleHom B S hS hsq)).counit.app K) := by
-  refine isIso_counit_of_isIso_unit
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+  refine CategoryTheory.Pretriangulated.isIso_counit_of_isIso_unit
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq)))
     (etaleDerivedModuleAdjunction B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
     (fun N => IsZero ((edsDerivedRestrictSnd B S hS hsq).obj N))
     (fun M hM => isIso_derivedUnit_edsEtale_of_isZero_restrict B S hS hsq M
@@ -127,12 +129,12 @@ theorem isZero_restrictOpen_derivedShriekEtale
   intro n
   exact (isZero_restrict_edsOpen_edsEtale_shriek B S hS hsq _
     ((forall_isZero_restrict_homology_iff B S hS hsq K).2 hK n)).of_iso <|
-    ((etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
-      (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategoryHomologyIso n).app _ ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
+      (isEtale_edsOpenHom B S hS hsq)) n)).app _ ≪≫
     (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq)).mapIso
-      (((etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategoryHomologyIso n).app K)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq)) n)).app K)
 
 /-- The comparison `j_! K ⟶ Rj_* K` for `K` restricting to zero on `P`: the transpose, under
 `j_! ⊣ (-)|_V`, of the inverse of the invertible counit `(Rj_* K)|_V ⟶ K`. -/
@@ -143,8 +145,8 @@ def derivedShriekToPushforwardEtale
     (edsDerivedShriekEtale B S hS hsq).obj K ⟶
       (derivedModulePushforward B S hS (edsEtaleHom B S hS hsq)).obj K :=
   haveI := isIso_etaleDerivedModuleAdjunction_counit_edsEtale B S hS hsq K hK
-  (((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-    (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.homEquiv _ _).symm
+  (((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+    (isEtale_edsEtaleHom B S hS hsq))).homEquiv _ _).symm
       (inv ((etaleDerivedModuleAdjunction B S hS (edsEtaleHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq)).counit.app K)))
 
@@ -157,8 +159,8 @@ theorem isIso_derivedShriekToPushforwardEtale
         (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property))
     (hK : IsZero ((edsDerivedRestrictSnd B S hS hsq).obj K)) :
     IsIso (derivedShriekToPushforwardEtale B S hS hsq K hK) := by
-  let adjS := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-    (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+  let adjS := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+    (isEtale_edsEtaleHom B S hS hsq)))
   let φ := derivedShriekToPushforwardEtale B S hS hsq K hK
   have := isIso_etaleDerivedModuleAdjunction_counit_edsEtale B S hS hsq K hK
   have : IsIso (adjS.unit.app K) := isIso_derivedUnit_edsEtale_of_isZero_restrict B S hS hsq K
@@ -187,3 +189,4 @@ theorem isIso_derivedShriekToPushforwardEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

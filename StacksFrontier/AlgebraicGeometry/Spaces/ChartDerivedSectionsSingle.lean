@@ -20,6 +20,7 @@ the derived sections over the affine represented space `h_U` of the restriction 
 * `AlgebraicGeometry.Space.isZero_homology_derivedSections_single`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullback_representedChartToSpace
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
@@ -33,24 +34,25 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
   (U : SmallEtale B S hS X.obj)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
 
 /-- **`Hⁱ(RΓ(U, M[0])) = 0` for `i ≠ 0`**, for a quasi-coherent `𝒪_X`-module `M` and an affine
 étale chart `U` of `X`. -/
 theorem isZero_homology_derivedSections_single (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (i : ℤ) (hi : i ≠ 0) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i : ℤ) (hi : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedSections
         (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -71,8 +73,8 @@ theorem isZero_homology_derivedSections_single (M : Modules.{u, u} B S hS X.obj 
           ((DerivedCategory.singleFunctor _ 0).obj M))) :=
     IsZero.of_iso (Functor.map_isZero (etaleModulePullback.{u, u} B S hS
         (representedChartToSpace X U) (isEtale_representedChartToSpace X U)) hsingle)
-      (((etaleModulePullback.{u, u} B S hS (representedChartToSpace X U)
-        (isEtale_representedChartToSpace X U)).mapDerivedCategoryHomologyIso i).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (representedChartToSpace X U)
+        (isEtale_representedChartToSpace X U)) i)).app _)
   have h₂ := IsZero.of_iso (Functor.map_isZero (representedAffineSections B S hS T) h₁)
     (representedAffineDerivedSectionsHomologyIso B S hS T _ hE i)
   exact IsZero.of_iso h₂ ((DerivedCategory.homologyFunctor _ i).mapIso
@@ -81,3 +83,4 @@ theorem isZero_homology_derivedSections_single (M : Modules.{u, u} B S hS X.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,16 +51,18 @@ form uses fpqc descent of quasi-coherent modules (Stacks 023R).
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SimplicialScheme
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Pullback of quasi-coherent modules from `S` to the total Zariski site of `(X/S)_•`**: pull
 back along `f` with the canonical descent datum relative to `{f}`, and read the quasi-coherent
@@ -73,14 +75,14 @@ def pullbackToSimplicialScheme :
     (quasicoherentDescentDataEquivZariski f).functor
 
 /-- The functor taking a pair to its module. -/
-def pairModuleFunctor (Y : SimplicialObject Scheme.{u}) :
+def pairModuleFunctor (Y : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     (zariskiModuleFamily Y).Pair ⥤ (Y.obj (op ⦋0⦌)).Modules where
   obj A := A.obj
   map φ := φ.map
 
 /-- The module of the pair of a quasi-coherent module on the total Zariski site is its component
 in degree zero. -/
-def quasicoherentToPairModuleIso (Y : SimplicialObject Scheme.{u}) :
+def quasicoherentToPairModuleIso (Y : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     quasicoherentToPair Y ⋙ ObjectProperty.ι _ ⋙ pairModuleFunctor Y ≅
       ObjectProperty.ι _ ⋙ componentModule Y (op ⦋0⦌) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => by
@@ -92,7 +94,7 @@ def quasicoherentToPairModuleIso (Y : SimplicialObject Scheme.{u}) :
 def canonicalPairModuleIso :
     canonicalDescentFunctor (PreZeroHypercover.singleton.{0} f).f ⋙
         quasicoherentDescentDataToPair f ⋙ ObjectProperty.ι _ ⋙ pairModuleFunctor _ ≅
-      ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback (proj f 0 0) :=
+      ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => by
     simp only [Iso.refl_hom]
     rfl)
@@ -101,7 +103,7 @@ def canonicalPairModuleIso :
 `pr^* f^* M`. -/
 def pullbackToSimplicialSchemeComponentZeroIso :
     pullbackToSimplicialScheme f ⋙ ObjectProperty.ι _ ⋙ componentModule _ (op ⦋0⦌) ≅
-      ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback (proj f 0 0) :=
+      ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0) :=
   Functor.isoWhiskerLeft (canonicalDescentFunctor (PreZeroHypercover.singleton.{0} f).f ⋙
       quasicoherentDescentDataToPair f ⋙
         (quasicoherentEquivQuasicoherentPair (simplicialScheme f)).inverse)
@@ -114,15 +116,15 @@ def pullbackToSimplicialSchemeComponentZeroIso :
     canonicalPairModuleIso f
 
 /-- A quasi-coherent module on the total Zariski site is cartesian. -/
-theorem isCartesianModule_of_quasicoherent {Y : SimplicialObject Scheme.{u}}
+theorem isCartesianModule_of_quasicoherent {Y : SimplicialObject AlgebraicGeometry.Scheme.{u}}
     (N : QuasicoherentZariskiModule Y) : IsCartesianModule Y N.obj :=
   ((isQuasicoherentOnSite_iff_isCartesianModule_and_zero N.obj).1 N.property).1
 
 /-- The transitions from degree zero of a quasi-coherent module on the total Zariski site, as a
 natural isomorphism. -/
-def componentTransitionIso (Y : SimplicialObject Scheme.{u}) (n : ℕ) :
+def componentTransitionIso (Y : SimplicialObject AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     (ObjectProperty.ι _ ⋙ componentModule Y (op ⦋0⦌)) ⋙
-        Scheme.Modules.pullback (Y.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op) ≅
+        AlgebraicGeometry.Scheme.Modules.pullback (Y.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op) ≅
       (ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite
         (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos Y).O))) ⋙
           componentModule Y (op ⦋n⦌) :=
@@ -146,15 +148,15 @@ along the structure morphism `(X/S)_n ⟶ S`, naturally in `M`. -/
 the structure morphism (X/S)_n ⟶ S"]
 def pullbackToSimplicialSchemeComponentIso (n : ℕ) :
     pullbackToSimplicialScheme f ⋙ ObjectProperty.ι _ ⋙ componentModule _ (op ⦋n⦌) ≅
-      ObjectProperty.ι _ ⋙ Scheme.Modules.pullback (baseMap f n) :=
+      ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback (baseMap f n) :=
   Functor.isoWhiskerLeft (pullbackToSimplicialScheme f) (componentTransitionIso _ n).symm ≪≫
     Functor.isoWhiskerRight (pullbackToSimplicialSchemeComponentZeroIso f)
-      (Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op)) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op)) ≪≫
     Functor.isoWhiskerLeft (ObjectProperty.ι _)
-      (Functor.isoWhiskerRight (Scheme.Modules.pullbackComp (proj f 0 0) f)
-          (Scheme.Modules.pullback
+      (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp (proj f 0 0) f)
+          (AlgebraicGeometry.Scheme.Modules.pullback
             ((simplicialScheme f).map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0).op)) ≪≫
-        Scheme.Modules.pullbackComp _ _ ≪≫ Scheme.Modules.pullbackCongr (map_const_proj_comp f n))
+        AlgebraicGeometry.Scheme.Modules.pullbackComp _ _ ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr (map_const_proj_comp f n))
 
 /-- Let `f : X ⟶ S` be a morphism of schemes with a section `σ`, and let `(X/S)_•` be the
 simplicial scheme of Stacks 024A. Then pullback is an equivalence between the quasi-coherent
@@ -174,8 +176,8 @@ modules on `((X/S)_•)_Zar` already when `f` has a section only fpqc locally on
 fpqc covering `{p_i : T_i ⟶ S}` and morphisms `s_i : T_i ⟶ X` with `s_i ≫ f = p_i`. -/
 @[stacks 07TL "the footnote: it is enough that f have a section fpqc locally on S"]
 theorem isEquivalence_pullbackToSimplicialScheme_of_fpqcLocalSection {I : Type*}
-    {T : I → Scheme.{u}} (p : ∀ i, T i ⟶ S)
-    (hp : Presieve.ofArrows T p ∈ Scheme.fpqcPrecoverage.{u} S)
+    {T : I → AlgebraicGeometry.Scheme.{u}} (p : ∀ i, T i ⟶ S)
+    (hp : Presieve.ofArrows T p ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (s : ∀ i, T i ⟶ X) (hs : ∀ i, s i ≫ f = p i) :
     (pullbackToSimplicialScheme f).IsEquivalence := by
   have := isEquivalence_canonicalDescentFunctor_of_sieve_mem_fpqcTopology
@@ -192,3 +194,4 @@ def quasicoherentEquivSimplicialSchemeOfSection (σ : S ⟶ X) (hσ : σ ≫ f =
   (pullbackToSimplicialScheme f).asEquivalence
 
 end AlgebraicGeometry
+end Stacks

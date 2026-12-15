@@ -40,9 +40,10 @@ affine schemes represent.
 * [Stacks Project, Tag 08K4](https://stacks.math.columbia.edu/tag/08K4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +92,7 @@ theorem zariskiSystem_fullnessInto_of_isAffine
 /-- Every quasi-coherent module on the small étale site of a scheme is associated to a
 quasi-coherent module on the Zariski site. -/
 theorem exists_isQuasicoherent_associatedModule_iso (S : Scheme.{u}) (hS : B.Contains S)
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     ∃ M : S.Modules, M.IsQuasicoherent ∧ Nonempty ((associatedModule B S hS).obj M ≅ G) := by
   obtain ⟨M, ⟨e⟩⟩ := quasicoherentIsEssImageAssociatedModule B S hS G hG
   exact ⟨M.obj, M.property, ⟨e⟩⟩
@@ -101,7 +102,7 @@ diagram of affine schemes. -/
 theorem smallEtalePullbackSystem_faithfulnessInto_of_isAffine
     (hX : ∀ i, _root_.AlgebraicGeometry.IsAffine ((X ⋙ B.inclusion).obj i))
     (hc : IsLimit (B.inclusion.mapCone c)) :
-    (smallEtalePullbackSystem B X c).FaithfulnessInto fun _ N ↦ N.IsQuasicoherentOnSite :=
+    (smallEtalePullbackSystem B X c).FaithfulnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   (associatedModuleTransferUp B X c).faithfulnessInto (fun _ _ h ↦ h)
     (fun _ G hG ↦ exists_isQuasicoherent_associatedModule_iso B _ _ G hG)
     (zariskiSystem_faithfulnessInto_of_isAffine B X c hX hc)
@@ -111,7 +112,7 @@ diagram of affine schemes. -/
 theorem smallEtalePullbackSystem_fullnessInto_of_isAffine
     (hX : ∀ i, _root_.AlgebraicGeometry.IsAffine ((X ⋙ B.inclusion).obj i))
     (hc : IsLimit (B.inclusion.mapCone c)) :
-    (smallEtalePullbackSystem B X c).FullnessInto fun _ N ↦ N.IsQuasicoherentOnSite :=
+    (smallEtalePullbackSystem B X c).FullnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   (associatedModuleTransferUp B X c).fullnessInto (fun _ _ h ↦ h)
     (fun _ G hG ↦ exists_isQuasicoherent_associatedModule_iso B _ _ G hG)
     (zariskiSystem_fullnessInto_of_isAffine B X c hX hc)
@@ -129,7 +130,7 @@ include hV hc in
 /-- **Stacks 01ZR (3) into a quasi-coherent module**, on the small étale sites of the schemes
 underlying an inverse system of affine schemes of the site. -/
 theorem etalePullbackSystem_faithfulnessInto :
-    (etalePullbackSystem B S hS V c).FaithfulnessInto fun _ N ↦ N.IsQuasicoherentOnSite  := by
+    (etalePullbackSystem B S hS V c).FaithfulnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N)  := by
   exact SmallEtale.smallEtalePullbackSystem_faithfulnessInto_of_isAffine (associatedBigEtaleSite B)
     (etaleDiagram B S hS V) (etaleCone B S hS V c) hV hc
 
@@ -137,7 +138,7 @@ include hV hc in
 /-- **Stacks 01ZR (2) into a quasi-coherent module**, on the small étale sites of the schemes
 underlying an inverse system of affine schemes of the site. -/
 theorem etalePullbackSystem_fullnessInto :
-    (etalePullbackSystem B S hS V c).FullnessInto fun _ N ↦ N.IsQuasicoherentOnSite  := by
+    (etalePullbackSystem B S hS V c).FullnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N)  := by
   exact SmallEtale.smallEtalePullbackSystem_fullnessInto_of_isAffine (associatedBigEtaleSite B)
     (etaleDiagram B S hS V) (etaleCone B S hS V c) hV hc
 
@@ -147,7 +148,7 @@ their algebraic spaces: two morphisms from a module of finite presentation to a 
 module at a stage whose inverse images to the limit agree have equal inverse images at a later
 stage. -/
 theorem affineSpacePullbackSystem_faithfulnessInto :
-    (affineSpacePullbackSystem B S hS V c).FaithfulnessInto fun _ N ↦ N.IsQuasicoherentOnSite :=
+    (affineSpacePullbackSystem B S hS V c).FaithfulnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   (affineSpaceTransfer B S hS V c).faithfulnessInto
     (fun _ N hN ↦ isQuasicoherentOnSite_representedSmallEtaleModuleInverse N hN)
     (fun _ _ h ↦ h) (etalePullbackSystem_faithfulnessInto B S hS V c hV hc)
@@ -159,7 +160,7 @@ presentation at a stage to that of a quasi-coherent module is, through the compa
 `AlgebraicGeometry.Space.modulePullbackTriangle`, the inverse image of a morphism at a later
 stage. -/
 theorem affineSpacePullbackSystem_fullnessInto :
-    (affineSpacePullbackSystem B S hS V c).FullnessInto fun _ N ↦ N.IsQuasicoherentOnSite :=
+    (affineSpacePullbackSystem B S hS V c).FullnessInto fun _ N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   (affineSpaceTransfer B S hS V c).fullnessInto
     (fun _ N hN ↦ isQuasicoherentOnSite_representedSmallEtaleModuleInverse N hN)
     (fun _ _ h ↦ h) (etalePullbackSystem_fullnessInto B S hS V c hV hc)
@@ -167,3 +168,4 @@ theorem affineSpacePullbackSystem_fullnessInto :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

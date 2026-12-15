@@ -33,23 +33,25 @@ so the two conditions are two readings of regularity of the local rings of a cha
 * [Stacks Project, Tag 06LQ](https://stacks.math.columbia.edu/tag/06LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The spectrum of an algebraic closure of the residue field at a point of a scheme of the
 chosen big fppf site lies in that site again: an algebraic extension does not increase
 cardinality past the cutoff. -/
-private theorem contains_specAlgebraicClosure_residueField {X : Scheme.{u}}
+private theorem contains_specAlgebraicClosure_residueField {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (y : X) :
-    B.Contains (Spec (.of (AlgebraicClosure (X.residueField y)))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure (X.residueField y)))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (B.residueField_spec_contains hX y)
     ((Algebra.IsAlgebraic.cardinalMk_le_max _ _).trans_eq (max_comm _ _))
@@ -58,7 +60,7 @@ private theorem contains_specAlgebraicClosure_residueField {X : Scheme.{u}}
 big étale site attached to that site: the two have the same size cutoff. -/
 private theorem bigEtaleSiteOfFppfSite_contains_chartScheme (U : SmallEtale B S hS F) :
     (bigEtaleSiteOfFppfSite B).Contains (chartScheme U) := by
-  change ((BigFppfOver.toScheme B S hS).obj U.obj.left).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U.obj.left)) < B.cutoff
   exact U.obj.left.left.property
 
 /-- The étale local ring of an algebraic space at a geometric point is a regular local ring exactly
@@ -66,7 +68,7 @@ when the local ring of a small étale chart through that point is regular at the
 selects, provided that chart is locally Noetherian. -/
 theorem isRegularLocalRing_etaleLocalRing_iff_chart (hF : IsAlgebraicSpace B S hS F)
     {x : GeometricPoint B S hS F} (V : SmallEtaleNeighborhood x)
-    (hV : IsLocallyNoetherian (chartScheme V.chart)) :
+    (hV : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart)) :
     IsRegularLocalRing (etaleLocalRing B S hS F x) ↔
       IsRegularLocalRing ((chartScheme V.chart).presheaf.stalk
         ((chartGeometricPoint V).hom
@@ -74,7 +76,7 @@ theorem isRegularLocalRing_etaleLocalRing_iff_chart (hF : IsAlgebraicSpace B S h
   let R := (chartScheme V.chart).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
   let κ := separableClosure (ResidueField R) (chartGeometricPoint V).residueField
-  let T := henselizationTower R κ
+  let T := IsLocalRing.henselizationTower R κ
   let e := strictHenselizationEquivEtaleLocalRing hF V (bigEtaleSiteOfFppfSite B)
     (bigEtaleSiteOfFppfSite_contains_chartScheme V.chart) T
   have : IsNoetherianRing R := inferInstance
@@ -85,15 +87,15 @@ theorem isRegularLocalRing_etaleLocalRing_iff_chart (hF : IsAlgebraicSpace B S h
 /-- A locally Noetherian algebraic space is regular exactly when its étale local rings at all
 geometric points are regular local rings. -/
 @[stacks 06LQ]
-theorem isRegular_iff_etaleLocalRings_regular (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRegular_iff_etaleLocalRings_regular (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
-    (hnoeth : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsLocallyNoetherian X)) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsRegular X) ↔
+    (hnoeth : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X)) :
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsRegular X) ↔
       ∀ x : GeometricPoint B S hS F, IsRegularLocalRing (etaleLocalRing B S hS F x) := by
   have hnoethAll := (exists_atlas_iff_forall_etale B S hS F
-    (fun X : Scheme.{u} ↦ IsLocallyNoetherian X) hF).mp hnoeth
-  have hiff := exists_atlas_iff_forall_etale B S hS F (fun X : Scheme.{u} ↦ IsRegular X) hF
+    (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X) hF).mp hnoeth
+  have hiff := exists_atlas_iff_forall_etale B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsRegular X) hF
   constructor
   · intro hregular x
     obtain ⟨U, f, hSurj, hEtale⟩ := hF.exists_atlas
@@ -109,7 +111,7 @@ theorem isRegular_iff_etaleLocalRings_regular (B : BigFppfSite.{u}) (S : Scheme.
     refine ((isRegular_tfae ((BigFppfOver.toScheme B S hS).obj U)).out 2 1 rfl rfl).mp
       ⟨hXnoeth, fun y ↦ ?_⟩
     let s := GeometricPoint.ofPoint ((BigFppfOver.toScheme B S hS).obj U) y
-    have hΩ : B.Contains (Spec (.of s.residueField)) :=
+    have hΩ : B.Contains (AlgebraicGeometry.Spec (.of s.residueField)) :=
       contains_specAlgebraicClosure_residueField U.left.property y
     let a : B.obj hΩ ⟶ U.left := B.inclusion.preimage s.hom
     let p : FieldValuedPoint B S hS (yoneda.obj U) :=
@@ -136,3 +138,4 @@ theorem isRegular_iff_etaleLocalRings_regular (B : BigFppfSite.{u}) (S : Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

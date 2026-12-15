@@ -72,7 +72,7 @@ public def overMapMorphismOfTopoi {X Y : C} (f : X ⟶ Y) :
     MorphismOfTopoi (Sheaf (J.over X) (Type w)) (Sheaf (J.over Y) (Type w)) where
   inverseImage := J.overMapPullback (Type w) f
   pushforward := (Over.pullback f).sheafPushforwardContinuous (Type w) (J.over Y) (J.over X)
-  adj := (Over.mapPullbackAdj f).sheafPushforwardAdjunction (Type w)
+  adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) (Type w))
   preservesFiniteLimits := inferInstance
 
 /-- **Restriction of a constant sheaf of sets along a morphism of the site is constant**, with the
@@ -120,7 +120,7 @@ public def overMorphismOfTopoi (U : C) :
     MorphismOfTopoi (Sheaf (J.over U) (Type w)) (Sheaf J (Type w)) where
   inverseImage := J.overPullback (Type w) U
   pushforward := (Over.star U).sheafPushforwardContinuous (Type w) J (J.over U)
-  adj := (Over.forgetAdjStar U).sheafPushforwardAdjunction (Type w)
+  adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.forgetAdjStar U)) (Type w))
   preservesFiniteLimits := inferInstance
 
 /-- **Restriction to an object of the site carries a constant sheaf of sets to a constant

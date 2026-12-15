@@ -65,7 +65,7 @@ public theorem exists_chart_factorization (h : T ⟶ relativeProj s) (t : T) :
     ∃ (W : s.base.affineOpens) (V : T.Opens)
       (g : (V : Scheme.{u}) ⟶ AlgebraicGeometry.Proj (s.sectionRingGrading W.val)),
       t ∈ V ∧ V.ι ≫ h = g ≫ relativeProjChart s W :=
-  Scheme.Modules.exists_factorization_of_iSup_opensRange_eq_top (relativeProjChart s)
+  AlgebraicGeometry.Scheme.Modules.exists_factorization_of_iSup_opensRange_eq_top (relativeProjChart s)
     (iSup_opensRange_relativeProjChart s) h t
 
 /-- **The `n`-th twisting sheaf of a relative projective spectrum, pulled back along a morphism

@@ -59,7 +59,7 @@ variable {C : Type u} [CommRing C] {M : Type v} [AddCommGroup M] [Module C M]
 
 /-- Over a Noetherian ring, an element is a zerodivisor on `M` iff it lies in an associated
 prime. -/
-private theorem exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes
+private theorem _root_.Stacks.Module.exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes
     {R : Type*} [CommRing R] [IsNoetherianRing R] {N : Type*} [AddCommGroup N] [Module R N]
     (r : R) : (∃ x : N, x ≠ 0 ∧ r • x = 0) ↔ ∃ P ∈ associatedPrimes R N, r ∈ P := by
   have := congrArg (r ∈ ·) (biUnion_associatedPrimes_eq_zero_divisors R N)
@@ -67,25 +67,25 @@ private theorem exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes
 
 /-- If no element outside the prime `q` is a zerodivisor on `M`, then every associated prime of
 `M` is contained in `q`. -/
-theorem associatedPrimes_le_of_forall_primeCompl_smul_eq_zero [IsNoetherianRing C]
+theorem _root_.Stacks.Module.associatedPrimes_le_of_forall_primeCompl_smul_eq_zero [IsNoetherianRing C]
     (q : Ideal C) [q.IsPrime]
     (h : ∀ r ∈ q.primeCompl, ∀ m : M, r • m = 0 → m = 0) :
     ∀ P ∈ associatedPrimes C M, P ≤ q := by
   intro P hP x hx
   by_contra hxq
   obtain ⟨m, hm0, hmx⟩ :=
-    (exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M) x).2 ⟨P, hP, hx⟩
+    (Stacks.Module.exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M) x).2 ⟨P, hP, hx⟩
   exact hm0 (h x hxq m hmx)
 
 /-- If every associated prime of `M` is contained in the prime `q`, then no element outside `q`
 is a zerodivisor on `M`. -/
-theorem forall_primeCompl_smul_eq_zero_of_associatedPrimes_le [IsNoetherianRing C]
+theorem _root_.Stacks.Module.forall_primeCompl_smul_eq_zero_of_associatedPrimes_le [IsNoetherianRing C]
     (q : Ideal C) [q.IsPrime] (h : ∀ P ∈ associatedPrimes C M, P ≤ q) :
     ∀ r ∈ q.primeCompl, ∀ m : M, r • m = 0 → m = 0 := by
   intro r hr m hm
   by_contra hm0
   obtain ⟨P, hP, hrP⟩ :=
-    (exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M) r).1 ⟨m, hm0, hm⟩
+    (Stacks.Module.exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M) r).1 ⟨m, hm0, hm⟩
   exact hr (h P hP hrP)
 
 /-- **An element outside `q` acts injectively on every localization of a module concentrated at
@@ -95,7 +95,7 @@ multiplicative subset `S`, with `C'` the localization of `C` at `S`.  Then every
 injectively on `M'`.
 
 No relation between `S` and `q` is assumed. -/
-theorem smul_injective_isLocalizedModule_of_associatedPrimes_le [IsNoetherianRing C]
+theorem _root_.Stacks.Module.smul_injective_isLocalizedModule_of_associatedPrimes_le [IsNoetherianRing C]
     (q : Ideal C) [q.IsPrime] (h : ∀ P ∈ associatedPrimes C M, P ≤ q)
     (S : Submonoid C) (C' : Type w) [CommRing C'] [Algebra C C'] [IsLocalization S C']
     {M' : Type*} [AddCommGroup M'] [Module C M'] (f : M →ₗ[C] M') [IsLocalizedModule S f]
@@ -104,7 +104,7 @@ theorem smul_injective_isLocalizedModule_of_associatedPrimes_le [IsNoetherianRin
   by_contra hz0
   have : IsNoetherianRing C' := IsLocalization.isNoetherianRing S C' inferInstance
   obtain ⟨P, hP, hrP⟩ :=
-    (exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M') (algebraMap C C' r)).1
+    (Stacks.Module.exists_ne_zero_smul_eq_zero_iff_exists_mem_associatedPrimes (N := M') (algebraMap C C' r)).1
       ⟨z, hz0, by rwa [← IsScalarTower.algebraMap_smul C' r z] at hz⟩
   have hcomap : P.comap (algebraMap C C') ∈ associatedPrimes C M := by
     have :=
@@ -117,16 +117,16 @@ theorem smul_injective_isLocalizedModule_of_associatedPrimes_le [IsNoetherianRin
 /-- **An element outside `q` acts injectively on the localization away from an arbitrary
 element.** This is the previous statement for `S = Submonoid.powers a`; the element `a` is
 unrestricted, in particular it need not lie outside `q`. -/
-theorem smul_injective_localizedModule_powers_of_associatedPrimes_le [IsNoetherianRing C]
+theorem _root_.Stacks.Module.smul_injective_localizedModule_powers_of_associatedPrimes_le [IsNoetherianRing C]
     (q : Ideal C) [q.IsPrime] (h : ∀ P ∈ associatedPrimes C M, P ≤ q) (a : C)
     {r : C} (hr : r ∈ q.primeCompl)
     {z : LocalizedModule (Submonoid.powers a) M} (hz : r • z = 0) : z = 0 :=
-  smul_injective_isLocalizedModule_of_associatedPrimes_le q h (Submonoid.powers a)
+  Stacks.Module.smul_injective_isLocalizedModule_of_associatedPrimes_le q h (Submonoid.powers a)
     (Localization (Submonoid.powers a)) (LocalizedModule.mkLinearMap (Submonoid.powers a) M)
     hr hz
 
 /-- The same conclusion packaged as injectivity of the multiplication map. -/
-theorem smul_right_injective_localizedModule_powers_of_associatedPrimes_le [IsNoetherianRing C]
+theorem _root_.Stacks.Module.smul_right_injective_localizedModule_powers_of_associatedPrimes_le [IsNoetherianRing C]
     (q : Ideal C) [q.IsPrime] (h : ∀ P ∈ associatedPrimes C M, P ≤ q) (a : C)
     {r : C} (hr : r ∈ q.primeCompl) :
     Function.Injective
@@ -135,7 +135,7 @@ theorem smul_right_injective_localizedModule_powers_of_associatedPrimes_le [IsNo
   have : r • (z₁ - z₂) = 0 := by
     rw [smul_sub]
     simpa [sub_eq_zero] using congrArg (fun t ↦ t) hz
-  have := smul_injective_localizedModule_powers_of_associatedPrimes_le q h a hr this
+  have := Stacks.Module.smul_injective_localizedModule_powers_of_associatedPrimes_le q h a hr this
   exact sub_eq_zero.1 this
 
 end Module

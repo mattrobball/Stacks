@@ -26,7 +26,9 @@ equality there is exactly one such numerical type: the one with `n = 1`,
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The one-component numerical type of genus zero: one component of
 multiplicity one, weight one and component genus zero. -/
@@ -93,3 +95,4 @@ public lemma data_of_isMinimal_of_genus_eq_zero
     exact componentGenus_eq_zero_of_genus_zero hT
 
 end AlgebraicGeometry.NumericalType
+end Stacks

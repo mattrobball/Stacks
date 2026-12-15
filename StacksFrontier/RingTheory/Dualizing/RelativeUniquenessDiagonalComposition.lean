@@ -112,10 +112,11 @@ hypothesis, so it is not independent of the conclusion either.  What is uncondit
 * [Stacks Project, Tag 0BZV](https://stacks.math.columbia.edu/tag/0BZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 -- as in `StacksFrontier.RingTheory.Dualizing.UpperShriek.RelativeDualizingDiagonal`, the import
 -- closure brings further `HasDerivedCategory` instances into scope, so the standard one is given
@@ -288,3 +289,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -69,10 +69,11 @@ complex, exact in the middle and on the right, but neither of those two conclusi
 * [Stacks Project, Lemma 76.44.6 (Tag 09S1)](https://stacks.math.columbia.edu/tag/09S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -129,3 +130,4 @@ theorem isSplitExactConormalSequenceOnEtaleCharts_of_isH1RegularImmersion (i : Z
 end AlgebraicGeometry.Space
 
 end
+end Stacks

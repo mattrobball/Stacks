@@ -35,9 +35,10 @@ finite free right `Λ`-modules is K-flat for the balanced tensor bifunctor in it
   `Tot(R ⊗_Λ -)` carries quasi-isomorphisms to quasi-isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -228,3 +229,4 @@ theorem quasiIso_mapBifunctorMap_balancedTensorFunctor
 end StacksDraft.Perfect
 
 end
+end Stacks

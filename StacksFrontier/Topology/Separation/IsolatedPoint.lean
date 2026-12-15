@@ -14,6 +14,7 @@ public import Mathlib.Topology.Defs.Basic
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 06RM.** A point `x` of a topological space `X` is *isolated* if `{x}` is open in
 `X`. -/
 @[stacks 06RM]
@@ -24,3 +25,4 @@ def IsIsolatedPoint {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
 `IsIsolatedPoint`. -/
 theorem isIsolatedPoint_iff {X : Type*} [TopologicalSpace X] (x : X) :
     IsIsolatedPoint x ↔ IsOpen ({x} : Set X) := Iff.rfl
+end Stacks

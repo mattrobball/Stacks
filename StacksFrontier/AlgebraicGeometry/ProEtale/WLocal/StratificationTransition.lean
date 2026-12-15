@@ -45,6 +45,7 @@ underlying sets.
 * [Stacks Project, Tag 0972](https://stacks.math.columbia.edu/tag/0972)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,6 +53,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -346,8 +348,8 @@ theorem stratificationRingMap_comp (E₁ E₂ E₃ : Finset A)
 /-- The corresponding transition arrow `X_{E₂} → X_{E₁}`. -/
 @[stacks 0972 "the scheme morphism"]
 def stratificationSchemeMap (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
-    Spec (.of (stratificationRing E₂)) ⟶ Spec (.of (stratificationRing E₁)) :=
-  Spec.map (CommRingCat.ofHom (stratificationRingMap E₁ E₂ h))
+    AlgebraicGeometry.Spec (.of (stratificationRing E₂)) ⟶ AlgebraicGeometry.Spec (.of (stratificationRing E₁)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationRingMap E₁ E₂ h))
 
 /-- The transition arrow restricts to a morphism `Z_{E₂} → Z_{E₁}` of
 closed subschemes, commuting with their inclusions into the affine schemes. -/
@@ -356,16 +358,16 @@ def closedStrataTransition (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
     {g : closedStrata E₂ ⟶ closedStrata E₁ //
       g ≫ closedStrataMap E₁ = closedStrataMap E₂ ≫ stratificationSchemeMap E₁ E₂ h} := by
   classical
-  let F₁ : {E' : Finset A // E' ⊆ E₁} → Scheme.{u} := fun j =>
-    Spec (.of (stratumCoordinateRing E₁ j))
-  let F₂ : {E' : Finset A // E' ⊆ E₂} → Scheme.{u} := fun i =>
-    Spec (.of (stratumCoordinateRing E₂ i))
+  let F₁ : {E' : Finset A // E' ⊆ E₁} → AlgebraicGeometry.Scheme.{u} := fun j =>
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E₁ j))
+  let F₂ : {E' : Finset A // E' ⊆ E₂} → AlgebraicGeometry.Scheme.{u} := fun i =>
+    AlgebraicGeometry.Spec (.of (stratumCoordinateRing E₂ i))
   have h₁ : (∐ F₁) = closedStrata E₁ := by rfl
   have h₂ : (∐ F₂) = closedStrata E₂ := by rfl
   let g : closedStrata E₂ ⟶ closedStrata E₁ :=
     eqToHom h₂.symm ≫
       Sigma.desc (fun i =>
-        Spec.map (CommRingCat.ofHom (closedStratumCoordinateMap E₁ E₂ h i)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (closedStratumCoordinateMap E₁ E₂ h i)) ≫
           Sigma.ι F₁ (restrictStratum E₁ E₂ h i)) ≫
       eqToHom h₁
   refine ⟨g, ?_⟩
@@ -376,7 +378,7 @@ def closedStrataTransition (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
     closedStrataMap, Category.assoc, eqToHom_naturality_assoc, colimit.ι_desc_assoc,
     Discrete.functor_obj_eq_as, Cofan.mk_pt, Cofan.mk_ι_app, Sigma.ι_comp_desc, F₂, g]
   rw [stratificationSchemeMap]
-  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 1
   apply CommRingCat.hom_ext
   change (closedStratumCoordinateMap E₁ E₂ h i).comp
@@ -399,3 +401,4 @@ def closedStrataTransition (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -54,11 +54,13 @@ extension by zero is exact, so it is the universe in which the hypotheses below 
 * [Stacks Project, Tag 01DR](https://stacks.math.columbia.edu/tag/01DR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.SemiRepresentable
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w u' v'
 
@@ -117,7 +119,7 @@ theorem isKInjective_overPullback_mapHomologicalComplex_obj (U : C)
   have adj : (J.overPullback AddCommGrpCat.{max u v w} U).leftAdjoint ⊣
       J.overPullback AddCommGrpCat.{max u v w} U := Adjunction.ofIsRightAdjoint _
   have : PreservesFiniteLimits ((J.overPullback AddCommGrpCat.{max u v w} U).leftAdjoint) :=
-    _root_.leftAdjoint_preservesFiniteLimits.{v, u, max u v w} J U
+    leftAdjoint_preservesFiniteLimits.{v, u, max u v w} J U
   have : PreservesColimitsOfSize.{0, 0}
       ((J.overPullback AddCommGrpCat.{max u v w} U).leftAdjoint) :=
     adj.leftAdjoint_preservesColimits
@@ -158,7 +160,7 @@ theorem isKInjective_componentInverseImage_mapHomologicalComplex_obj
     have hlim := preservesFiniteLimits_componentEval J K i
     have hcolim := preservesFiniteColimits_componentEval J K i
     have hMi : (((Pi.eval (fun j : K.I => Sheaf (J.over (K.obj j)) AddCommGrpCat.{max u v w})
-        i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M).Acyclic := hM.map _
+        i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M).Acyclic := (HomologicalComplex.Acyclic.map (hM := hM) _)
     have hI : CochainComplex.IsKInjective
         (((Pi.eval (fun j : K.I => Sheaf (J.over (K.obj j)) AddCommGrpCat.{max u v w})
           i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -196,3 +198,4 @@ end
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

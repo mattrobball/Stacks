@@ -138,7 +138,7 @@ zero, followed by the comparison `b_*(-) ⟶ Rb_*(-)` of the right-derived-funct
 `AlgebraicGeometry.schemeDerivedPushforward`. -/
 def derivedPullbackUnit (E : X.Modules) :
     (DerivedCategory.singleFunctor X.Modules 0).obj E ⟶
-      (schemeDerivedPushforward b).obj
+      (AlgebraicGeometry.schemeDerivedPushforward b).obj
         ((DerivedCategory.singleFunctor L.Modules 0).obj ((Scheme.Modules.pullback b).obj E)) :=
   (DerivedCategory.singleFunctor X.Modules 0).map
       ((Scheme.Modules.pullbackPushforwardAdjunction b).unit.app E) ≫
@@ -151,11 +151,11 @@ followed by `Rb_*` of the inclusion `b^*ℰ ⟶ b^*ℰ ⊗ 𝒪_L(D)`, multiplic
 section of `𝒪_L(D)`. -/
 def twistDerivedMap (E : X.Modules) :
     (DerivedCategory.singleFunctor X.Modules 0).obj E ⟶
-      (schemeDerivedPushforward b).obj
+      (AlgebraicGeometry.schemeDerivedPushforward b).obj
         ((DerivedCategory.singleFunctor L.Modules 0).obj
-          (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+          (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
             (Stacks.Divisors.invertibleSheaf' D))) :=
-  derivedPullbackUnit b E ≫ (schemeDerivedPushforward b).map
+  derivedPullbackUnit b E ≫ (AlgebraicGeometry.schemeDerivedPushforward b).map
     ((DerivedCategory.singleFunctor L.Modules 0).map
       (Stacks.Divisors.tensorCanonicalSection D ((Scheme.Modules.pullback b).obj E)))
 
@@ -164,11 +164,11 @@ theorem pushforwardSingleToDerived_naturality {N N' : L.Modules} (g : N ⟶ N') 
     (DerivedCategory.singleFunctor X.Modules 0).map ((Scheme.Modules.pushforward b).map g) ≫
         pushforwardSingleToDerived b N' =
       pushforwardSingleToDerived b N ≫
-        (schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor L.Modules 0).map g) := by
+        (AlgebraicGeometry.schemeDerivedPushforward b).map ((DerivedCategory.singleFunctor L.Modules 0).map g) := by
   have h1 := (DerivedCategory.singleFunctorIsoCompQh X.Modules 0).hom.naturality
     ((Scheme.Modules.pushforward b).map g)
-  have h2 := ((Scheme.Modules.pushforward b).mapHomotopyCategorySingleFunctor 0).inv.naturality g
-  have h3 := (schemeDerivedPushforwardUnit b).naturality
+  have h2 := ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward b) 0)).inv.naturality g
+  have h3 := (AlgebraicGeometry.schemeDerivedPushforwardUnit b).naturality
     ((HomotopyCategory.singleFunctor L.Modules 0).map g)
   have h4 := (DerivedCategory.singleFunctorIsoCompQh L.Modules 0).inv.naturality g
   simp only [Functor.comp_map] at h1 h2 h3 h4
@@ -192,11 +192,11 @@ theorem tensorCanonicalSection_comp_commIso (F : L.Modules) :
               _ × _) ⟶ (Stacks.Divisors.invertibleSheaf' D, F))) := by
   have hnat := tensorSheafSchemeCommIso_naturality L F (Stacks.Divisors.canonicalSectionHom D)
   have hunit := tensorSheafSchemeCommIso_hom_comp_tensorSheafUnitLeftIso L F
-  have h2 : (Scheme.Modules.tensorRightUnitor F).inv ≫
-      (tensorSheafSchemeCommIso L F L.unitModule).hom =
+  have h2 : (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor F).inv ≫
+      (tensorSheafSchemeCommIso L F (AlgebraicGeometry.Scheme.unitModule L)).hom =
         (Stacks.RingedSpace.tensorSheafUnitLeftIso L.toRingedSpace F).inv :=
     (Iso.inv_comp_eq _).2 ((Iso.eq_comp_inv _).2 hunit)
-  have htl : Scheme.Modules.tensorLeftMap F (Stacks.Divisors.canonicalSectionHom D) =
+  have htl : AlgebraicGeometry.Scheme.Modules.tensorLeftMap F (Stacks.Divisors.canonicalSectionHom D) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨L.toRingedSpace.presheaf, L.toRingedSpace.IsSheaf⟩)).map
         ((𝟙 F ×ₘ Stacks.Divisors.canonicalSectionHom D :
@@ -209,7 +209,7 @@ theorem tensorCanonicalSection_comp_commIso (F : L.Modules) :
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨L.toRingedSpace.presheaf, L.toRingedSpace.IsSheaf⟩).obj F).map
           (Stacks.Divisors.canonicalSectionHom D)) e.symm
-  have hnat' : Scheme.Modules.tensorLeftMap F (Stacks.Divisors.canonicalSectionHom D) ≫
+  have hnat' : AlgebraicGeometry.Scheme.Modules.tensorLeftMap F (Stacks.Divisors.canonicalSectionHom D) ≫
       (tensorSheafSchemeCommIso L F (Stacks.Divisors.invertibleSheaf' D)).hom =
         (tensorSheafSchemeCommIso L F (SheafOfModules.unit L.ringCatSheaf)).hom ≫
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -225,7 +225,7 @@ theorem tensorCanonicalSection_comp_commIso (F : L.Modules) :
 `b_*` of multiplication by the canonical section of `𝒪_L(D)`. -/
 def twistUnderivedMap (E : X.Modules) :
     E ⟶ (Scheme.Modules.pushforward b).obj
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
         (Stacks.Divisors.invertibleSheaf' D)) :=
   (Scheme.Modules.pullbackPushforwardAdjunction b).unit.app E ≫
     (Scheme.Modules.pushforward b).map
@@ -233,7 +233,7 @@ def twistUnderivedMap (E : X.Modules) :
 
 /-- The symmetry `b^*ℰ ⊗ 𝒪_L(D) ≅ 𝒪_L(D) ⊗ b^*ℰ`, read as an isomorphism of `L.Modules`. -/
 def pullbackTwistCommIso (E : X.Modules) :
-    Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
         (Stacks.Divisors.invertibleSheaf' D) ≅
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         L.toRingedSpace.sheaf)).obj
@@ -280,7 +280,7 @@ theorem twistDerivedMap_eq (E : X.Modules) :
 /-- **The comparison `b_*G ⟶ Rb_*G` is an isomorphism at a quasi-coherent `G` right acyclic for
 `b_*`**: [Stacks, Tag 0G9N] at the complex `G[0]`. -/
 theorem isIso_pushforwardSingleToDerived [QuasiCompact b] [QuasiSeparated b] (G : L.Modules)
-    [G.IsQuasicoherent] (hG : (Scheme.Modules.pushforward b).rightAcyclic G) :
+    [G.IsQuasicoherent] (hG : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward b) G)) :
     IsIso (pushforwardSingleToDerived b G) := by
   have hqc : ∀ n, (((CochainComplex.singleFunctor L.Modules 0).obj G).X n).IsQuasicoherent := by
     intro n
@@ -291,20 +291,20 @@ theorem isIso_pushforwardSingleToDerived [QuasiCompact b] [QuasiSeparated b] (G 
     · exact Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero
         (R := L.ringCatSheaf)
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn)
-  have hac : ∀ n, (Scheme.Modules.pushforward b).rightAcyclic
-      (((CochainComplex.singleFunctor L.Modules 0).obj G).X n) := by
+  have hac : ∀ n, (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward b)
+      (((CochainComplex.singleFunctor L.Modules 0).obj G).X n)) := by
     intro n
     by_cases hn : n = 0
     · subst hn
-      exact (Scheme.Modules.pushforward b).rightAcyclic.prop_of_iso
+      exact (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward b)).prop_of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 G).symm hG
     · have : Injective (((CochainComplex.singleFunctor L.Modules 0).obj G).X n) :=
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn).injective
-      exact Functor.rightAcyclic_of_injective (Scheme.Modules.pushforward b)
+      exact CategoryTheory.Functor.rightAcyclic_of_injective (Scheme.Modules.pushforward b)
         (((CochainComplex.singleFunctor L.Modules 0).obj G).X n)
-  have h := isIso_to_rightDerived_of_termwise_acyclic b
-    ((CochainComplex.singleFunctor L.Modules 0).obj G) hqc hac (schemeDerivedPushforward b)
-    (schemeDerivedPushforwardUnit b)
+  have h := AlgebraicGeometry.isIso_to_rightDerived_of_termwise_acyclic b
+    ((CochainComplex.singleFunctor L.Modules 0).obj G) hqc hac (AlgebraicGeometry.schemeDerivedPushforward b)
+    (AlgebraicGeometry.schemeDerivedPushforwardUnit b)
   rw [pushforwardSingleToDerived]
   exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' inferInstance
     (IsIso.comp_isIso' h inferInstance))
@@ -324,7 +324,7 @@ theorem isZero_higherDirectImage_twist [IsAffine X] [QuasiCompact b] [QuasiSepar
     (hq : ∀ q : ℕ, 0 < q → IsZero (((Stacks.Cohomology.sectionsFunctor L ⊤).rightDerived q).obj
       (Stacks.Divisors.invertibleSheaf' D)))
     (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
       (Stacks.Divisors.invertibleSheaf' D)) := by
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = i := ⟨i.toNat, by omega⟩
   refine @isZero_rightDerivedPlus_pushforward_of_isZero_cohomology L X b _ _ _ (q : ℤ)
@@ -339,8 +339,8 @@ theorem isZero_higherDirectImage_pullbackTwist [IsAffine X] [QuasiCompact b] [Qu
       (Stacks.Divisors.invertibleSheaf' D)))
     (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
         (Stacks.Divisors.invertibleSheaf' D))) := by
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = i := ⟨i.toNat, by omega⟩
   have hstd : IsZero (((Scheme.Modules.pushforward b).rightDerived q).obj
@@ -348,14 +348,14 @@ theorem isZero_higherDirectImage_pullbackTwist [IsAffine X] [QuasiCompact b] [Qu
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ q _).2
       (isZero_higherDirectImage_twist b D hq q hi)
   have hsm := (@Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ _ _ _ _ _ _
-    (Scheme.Modules.pushforward b) _ (Scheme.Modules.hasDerivedCategory L)
-    (Scheme.Modules.hasDerivedCategory X) q _).1 hstd
+    (Scheme.Modules.pushforward b) _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory L)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) q _).1 hstd
   have h₁ := (Functor.map_isZero (Stacks.ProjectionFormula.tensorRightInvertible X E) hsm).of_iso
     ((Stacks.ProjectionFormula.higherDirectImageTensorRightFiniteLocallyFreeIso b E q).app
       (Stacks.Divisors.invertibleSheaf' D))
   have h₂ := (@Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ _ _ _ _ _ _
-    (Scheme.Modules.pushforward b) _ (Scheme.Modules.hasDerivedCategory L)
-    (Scheme.Modules.hasDerivedCategory X) q _).2 h₁
+    (Scheme.Modules.pushforward b) _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory L)
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) q _).2 h₁
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ q _).1
     (h₂.of_iso (((Scheme.Modules.pushforward b).rightDerived q).mapIso
       (pullbackTwistCommIso b D E)))
@@ -363,9 +363,9 @@ theorem isZero_higherDirectImage_pullbackTwist [IsAffine X] [QuasiCompact b] [Qu
 /-- `b^*ℰ ⊗ 𝒪_L(D)` is quasi-coherent for a quasi-coherent `ℰ`. -/
 theorem isQuasicoherent_pullbackTwist [Stacks.Divisors.IsEffectiveCartierDivisor D]
     (E : X.Modules) [E.IsQuasicoherent] :
-    (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
       (Stacks.Divisors.invertibleSheaf' D)).IsQuasicoherent :=
-  Scheme.Modules.isQuasicoherent_tensorObj _ _
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorObj _ _
     (@AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _ b.toLRSHom.toShHom E
       ‹E.IsQuasicoherent›)
     (isQuasicoherent_twist D)
@@ -373,18 +373,18 @@ theorem isQuasicoherent_pullbackTwist [Stacks.Divisors.IsEffectiveCartierDivisor
 /-- **The derived map is an isomorphism** as soon as the underived map is and
 `b^*ℰ ⊗ 𝒪_L(D)` is quasi-coherent with vanishing higher direct images. -/
 private theorem isIso_twistDerivedMap_of_isIso_underived [QuasiCompact b] [QuasiSeparated b]
-    (E : X.Modules) [(Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    (E : X.Modules) [(AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
       (Stacks.Divisors.invertibleSheaf' D)).IsQuasicoherent]
     (hu : IsIso (twistUnderivedMap b D E))
-    (hz : ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+    (hz : ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
         (Stacks.Divisors.invertibleSheaf' D)))) :
     IsIso (twistDerivedMap b D E) := by
-  have hac : (Scheme.Modules.pushforward b).rightAcyclic
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
-        (Stacks.Divisors.invertibleSheaf' D)) :=
-    (((Scheme.Modules.pushforward b).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-      _).2 inferInstance).mpr hz
+  have hac : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward b)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback b).obj E)
+        (Stacks.Divisors.invertibleSheaf' D))) :=
+    (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.Modules.pushforward b)
+      _)).2 inferInstance).mpr hz
   have := isIso_pushforwardSingleToDerived b _ hac
   rw [twistDerivedMap_eq]
   infer_instance
@@ -420,17 +420,17 @@ abbrev pullbackTwistFunctor : X.Modules ⥤ L.Modules :=
 theorem tensorCanonicalSection_naturality {M N : L.Modules} (g : M ⟶ N) :
     g ≫ Stacks.Divisors.tensorCanonicalSection D N =
       Stacks.Divisors.tensorCanonicalSection D M ≫
-        Scheme.Modules.tensorRightMap g (Stacks.Divisors.invertibleSheaf' D) := by
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap g (Stacks.Divisors.invertibleSheaf' D) := by
   have hρ := Stacks.RingedSpace.tensorSheafUnitRightIso_naturality L.toRingedSpace g
-  have hρ' : g ≫ (Scheme.Modules.tensorRightUnitor N).inv =
-      (Scheme.Modules.tensorRightUnitor M).inv ≫
-        Scheme.Modules.tensorRightMap g (SheafOfModules.unit L.ringCatSheaf) := by
+  have hρ' : g ≫ (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor N).inv =
+      (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor M).inv ≫
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap g (SheafOfModules.unit L.ringCatSheaf) := by
     have e := ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨L.toRingedSpace.presheaf, L.toRingedSpace.IsSheaf⟩).obj N).map_id
         (SheafOfModules.unit L.ringCatSheaf)
-    have h1 : Scheme.Modules.tensorRightMap g (SheafOfModules.unit L.ringCatSheaf) ≫
-        (Scheme.Modules.tensorRightUnitor N).hom = (Scheme.Modules.tensorRightUnitor M).hom ≫ g :=
-      Eq.trans (congrArg (· ≫ (Scheme.Modules.tensorRightUnitor N).hom)
+    have h1 : AlgebraicGeometry.Scheme.Modules.tensorRightMap g (SheafOfModules.unit L.ringCatSheaf) ≫
+        (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor N).hom = (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor M).hom ≫ g :=
+      Eq.trans (congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor N).hom)
         ((Category.comp_id _).symm.trans (congrArg (_ ≫ ·) e.symm))) hρ
     rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq]
     exact h1.symm
@@ -453,7 +453,7 @@ theorem twistUnderivedMap_naturality {E E' : X.Modules} (k : E ⟶ E') :
 /-- **The derived map is natural in `ℰ`.** -/
 theorem twistDerivedMap_naturality {E E' : X.Modules} (k : E ⟶ E') :
     (DerivedCategory.singleFunctor X.Modules 0).map k ≫ twistDerivedMap b D E' =
-      twistDerivedMap b D E ≫ (schemeDerivedPushforward b).map
+      twistDerivedMap b D E ≫ (AlgebraicGeometry.schemeDerivedPushforward b).map
         ((DerivedCategory.singleFunctor L.Modules 0).map ((pullbackTwistFunctor b D).map k)) := by
   rw [twistDerivedMap_eq, twistDerivedMap_eq, ← Category.assoc, ← Functor.map_comp,
     twistUnderivedMap_naturality, Functor.map_comp, Category.assoc, Category.assoc]
@@ -497,16 +497,16 @@ theorem isIso_twistUnderivedMap_free [QuasiCompact b]
 
 /-- `b^*𝒪_X ⊗ 𝒪_L(D) ≅ 𝒪_L ⊗ 𝒪_L(D)`. -/
 def pullbackTwistUnitIso :
-    (pullbackTwistFunctor b D).obj (Scheme.unitModule X) ≅
-      Scheme.Modules.tensorObj (Scheme.unitModule L) (Stacks.Divisors.invertibleSheaf' D) :=
+    (pullbackTwistFunctor b D).obj (AlgebraicGeometry.Scheme.unitModule X) ≅
+      AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.unitModule L) (Stacks.Divisors.invertibleSheaf' D) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨L.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ L.sheaf.obj (forget₂ CommRingCat RingCat)
-        L.ringCatSheaf.property⟩).mapIso (Scheme.Modules.pullbackUnitIso b)).app
+        L.ringCatSheaf.property⟩).mapIso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso b)).app
     (Stacks.Divisors.invertibleSheaf' D)
 
 /-- `𝒪_L ⊗ 𝒪_L(D) ≅ 𝒪_L(D)`. -/
 def unitTwistIso :
-    Scheme.Modules.tensorObj (SheafOfModules.unit L.ringCatSheaf)
+    AlgebraicGeometry.Scheme.Modules.tensorObj (SheafOfModules.unit L.ringCatSheaf)
         (Stacks.Divisors.invertibleSheaf' D) ≅ (Stacks.Divisors.invertibleSheaf' D : L.Modules) :=
   Stacks.RingedSpace.tensorSheafUnitLeftIso L.toRingedSpace (Stacks.Divisors.invertibleSheaf' D)
 
@@ -520,7 +520,7 @@ theorem isZero_higherDirectImage_pullbackTwist_free [IsAffine X] [QuasiCompact b
     (hq : ∀ q : ℕ, 0 < q → IsZero (((Stacks.Cohomology.sectionsFunctor L ⊤).rightDerived q).obj
       (Stacks.Divisors.invertibleSheaf' D)))
     (I : Type u) (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) i)).obj
       ((pullbackTwistFunctor b D).obj (SheafOfModules.free (R := X.ringCatSheaf) I))) := by
   have : CompactSpace L := QuasiCompact.compactSpace_of_compactSpace b
   have : QuasiSeparatedSpace L := quasiSeparatedSpace_of_quasiSeparated b
@@ -571,7 +571,7 @@ theorem isIso_twistUnitComparison_of_bijective [IsAffine X] [QuasiCompact b]
     @Stacks.AlgebraicGeometry.FlatBaseChange.isQuasicoherent_pushforward_of_qcqs _ _ b _ _ _
       (isQuasicoherent_twist D)
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_app_top
-    (M := Scheme.unitModule X)
+    (M := AlgebraicGeometry.Scheme.unitModule X)
     (N := (Scheme.Modules.pushforward b).obj (Stacks.Divisors.invertibleSheaf' D)) _ ?_
   have hsplit : Stacks.DeRham.BlowupTwist.twistUnitComparison b
       (Stacks.Divisors.invertibleSheaf' D) (Stacks.Divisors.canonicalSectionHom D) =
@@ -622,7 +622,7 @@ theorem isIso_of_isIso_mapDerivedCategory_pullback {Y : Scheme.{u}}
   intro q
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _ V hV fun i => ?_
   have : PreservesFiniteLimits (Scheme.Modules.pullback (V i).ι) :=
-    pullback_preservesFiniteLimits_of_isOpenImmersion (V i).ι
+    AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion (V i).ι
   have hi : IsIso (((Scheme.Modules.pullback (V i).ι).mapDerivedCategory ⋙
       DerivedCategory.homologyFunctor (V i).toScheme.Modules q).map φ) :=
     have := h i
@@ -638,14 +638,14 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (pushforwardToDerivedCate
 of `X`: `Rb_*(-)|_V ≅ R(b|_V)_*((-)|_{b⁻¹V})`.  This is the natural isomorphism out of which
 `AlgebraicGeometry.schemeDerivedPushforwardRestrictOpenIso` is built objectwise. -/
 def derivedPushforwardRestrictNatIso (V : X.Opens) :
-    schemeDerivedPushforward b ⋙ (Scheme.Modules.pullback V.ι).mapDerivedCategory ≅
+    AlgebraicGeometry.schemeDerivedPushforward b ⋙ (Scheme.Modules.pullback V.ι).mapDerivedCategory ≅
       (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategory ⋙
-        schemeDerivedPushforward (b ∣_ V) := by
+        AlgebraicGeometry.schemeDerivedPushforward (b ∣_ V) := by
   have hsq := (isPullback_morphismRestrict b V).flip
   have hli : PreservesFiniteLimits (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι) :=
-    pullback_preservesFiniteLimits_of_isOpenImmersion _
+    AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion _
   have hlj : PreservesFiniteLimits (Scheme.Modules.pullback V.ι) :=
-    pullback_preservesFiniteLimits_of_isOpenImmersion V.ι
+    AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion V.ι
   have hiR : (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategory.IsRightDerivedFunctor
       (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso L.Modules (ComplexShape.up ℤ)) :=
@@ -656,19 +656,19 @@ def derivedPushforwardRestrictNatIso (V : X.Opens) :
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
     Functor.isRightDerivedFunctor_of_inverts _ _
       (Scheme.Modules.pullback V.ι).mapDerivedCategoryFactorsh
-  have hfR : (schemeDerivedPushforward b).IsRightDerivedFunctor (schemeDerivedPushforwardUnit b)
+  have hfR : (AlgebraicGeometry.schemeDerivedPushforward b).IsRightDerivedFunctor (AlgebraicGeometry.schemeDerivedPushforwardUnit b)
       (HomotopyCategory.quasiIso L.Modules (ComplexShape.up ℤ)) := inferInstance
-  have hf'R : (schemeDerivedPushforward (b ∣_ V)).IsRightDerivedFunctor
-      (schemeDerivedPushforwardUnit (b ∣_ V))
+  have hf'R : (AlgebraicGeometry.schemeDerivedPushforward (b ∣_ V)).IsRightDerivedFunctor
+      (AlgebraicGeometry.schemeDerivedPushforwardUnit (b ∣_ V))
       (HomotopyCategory.quasiIso (b ⁻¹ᵁ V).toScheme.Modules (ComplexShape.up ℤ)) :=
     inferInstance
   exact @Stacks.Cohomology.derivedPushforwardRestrictIso _ _ _ _
     (hom b) (hom (b ⁻¹ᵁ V).ι) (hom V.ι) (hom (b ∣_ V)) _ _
-    (isPullback_toShHom _ _ _ _ hsq) _ _ _ _
-    (schemeDerivedPushforward b) (schemeDerivedPushforward (b ∣_ V))
+    (AlgebraicGeometry.isPullback_toShHom _ _ _ _ hsq) _ _ _ _
+    (AlgebraicGeometry.schemeDerivedPushforward b) (AlgebraicGeometry.schemeDerivedPushforward (b ∣_ V))
     (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategory
     (Scheme.Modules.pullback V.ι).mapDerivedCategory
-    (schemeDerivedPushforwardUnit b) (schemeDerivedPushforwardUnit (b ∣_ V))
+    (AlgebraicGeometry.schemeDerivedPushforwardUnit b) (AlgebraicGeometry.schemeDerivedPushforwardUnit (b ∣_ V))
     (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategoryFactorsh.inv
     (Scheme.Modules.pullback V.ι).mapDerivedCategoryFactorsh.inv
     hfR hf'R hiR hjR
@@ -681,7 +681,7 @@ theorem isIso_mapDerivedCategory_pullback_single_map {Y Z : Scheme.{u}} (j : Z �
     IsIso ((Scheme.Modules.pullback j).mapDerivedCategory.map
       ((DerivedCategory.singleFunctor Y.Modules 0).map k)) := by
   have : PreservesFiniteLimits (Scheme.Modules.pullback j) :=
-    pullback_preservesFiniteLimits_of_isOpenImmersion j
+    AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion j
   have h : IsIso ((Scheme.Modules.pullback j ⋙ DerivedCategory.singleFunctor Z.Modules 0).map k) :=
     Functor.map_isIso (DerivedCategory.singleFunctor Z.Modules 0) _
   exact Stacks.AffineProjectionFormula.isIso_functor_map_of_natIso
@@ -692,9 +692,9 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
 pullback tensor comparison of [Stacks, Tag 01CD] is a natural isomorphism. -/
 theorem isIso_pullback_tensorRightMap {Y Z : Scheme.{u}} (j : Z ⟶ Y) {M M' : Y.Modules}
     (m : M ⟶ M') (A : Y.Modules) (hm : IsIso ((Scheme.Modules.pullback j).map m)) :
-    IsIso ((Scheme.Modules.pullback j).map (Scheme.Modules.tensorRightMap m A)) := by
+    IsIso ((Scheme.Modules.pullback j).map (AlgebraicGeometry.Scheme.Modules.tensorRightMap m A)) := by
   have hnat := tensorSheafSchemeCommIso_naturality Y A m
-  have e : Scheme.Modules.tensorRightMap m A =
+  have e : AlgebraicGeometry.Scheme.Modules.tensorRightMap m A =
       (tensorSheafSchemeCommIso Y A M).inv ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩)).map
@@ -719,7 +719,7 @@ theorem isIso_pullback_tensorRightMap {Y Z : Scheme.{u}} (j : Z ⟶ Y) {M M' : Y
 def twistDerivedNatTrans :
     DerivedCategory.singleFunctor X.Modules 0 ⟶
       pullbackTwistFunctor b D ⋙ DerivedCategory.singleFunctor L.Modules 0 ⋙
-        schemeDerivedPushforward b where
+        AlgebraicGeometry.schemeDerivedPushforward b where
   app E := twistDerivedMap b D E
   naturality _ _ k := twistDerivedMap_naturality b D k
 
@@ -736,9 +736,9 @@ theorem isIso_restrict_twistDerivedMap_congr (V : X.Opens) {E E' : X.Modules} (k
   have h3 := isIso_mapDerivedCategory_pullback_single_map (b ⁻¹ᵁ V).ι
     ((pullbackTwistFunctor b D).map k) h2
   have h4 : IsIso (((Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).mapDerivedCategory ⋙
-      schemeDerivedPushforward (b ∣_ V)).map
+      AlgebraicGeometry.schemeDerivedPushforward (b ∣_ V)).map
         ((DerivedCategory.singleFunctor L.Modules 0).map ((pullbackTwistFunctor b D).map k))) :=
-    Functor.map_isIso (schemeDerivedPushforward (b ∣_ V)) _
+    Functor.map_isIso (AlgebraicGeometry.schemeDerivedPushforward (b ∣_ V)) _
   have hG := Stacks.AffineProjectionFormula.isIso_functor_map_of_natIso
     (derivedPushforwardRestrictNatIso b V) _ h4
   exact Stacks.AffineProjectionFormula.isIso_natTrans_app_iff_of_isIso_map

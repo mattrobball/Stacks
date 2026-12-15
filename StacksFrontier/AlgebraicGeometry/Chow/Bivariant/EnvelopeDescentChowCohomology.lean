@@ -210,7 +210,7 @@ private theorem isoCap_transport_restriction_descentInput_heq
     (c' : chowCohomologyComponent C (gysinSystemOfInvertible C) (f ≫ sX) p) {W' B : Scheme.{u}}
     (h : W' ⟶ Y) [LocallyOfFiniteType h] (sB : B ⟶ C.S) [LocallyOfFiniteType sB] (u : B ⟶ W')
     [LocallyOfFiniteType u] [IsIso u] (hu : u ≫ (h ≫ (f ≫ sX)) = sB)
-    (θ : pullback (pullback.snd (𝟙 X) f) h ≅ B) (hθ : θ.hom ≫ u = pullback.snd _ h)
+    (θ : Limits.pullback (pullback.snd (𝟙 X) f) h ≅ B) (hθ : θ.hom ≫ u = pullback.snd _ h)
     {T : Scheme.{u}} (t : T ⟶ W') [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (h ≫ (f ≫ sX))) k) (α' : chowGroup C ((t ≫ h) ≫ (f ≫ sX)) k)
     (hα : α ≍ α') :
@@ -229,7 +229,7 @@ private theorem isoCap_transport_restriction_descentInput_heq
 first restriction: on a test scheme `t : T ⟶ Y ×_X Y`, it operates as `c'` does on `t ≫ pr₁`. -/
 theorem isoCap_envelopeDescentRes₁_heq [IsProper f]
     (c' : chowCohomologyComponent C (gysinSystemOfInvertible C) (f ≫ sX) p) {T : Scheme.{u}}
-    (t : T ⟶ pullback f f) [LocallyOfFiniteType t] (k : ℤ)
+    (t : T ⟶ Limits.pullback f f) [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (pullback.fst f f ≫ (f ≫ sX))) k)
     (α' : chowGroup C ((t ≫ pullback.fst f f) ≫ (f ≫ sX)) k) (hα : α ≍ α') :
     (envelopeDescentRes₁ C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX) f p
@@ -246,7 +246,7 @@ theorem isoCap_envelopeDescentRes₁_heq [IsProper f]
 second restriction: on a test scheme `t : T ⟶ Y ×_X Y`, it operates as `c'` does on `t ≫ pr₂`. -/
 theorem isoCap_envelopeDescentRes₂_heq [IsProper f]
     (c' : chowCohomologyComponent C (gysinSystemOfInvertible C) (f ≫ sX) p) {T : Scheme.{u}}
-    (t : T ⟶ pullback f f) [LocallyOfFiniteType t] (k : ℤ)
+    (t : T ⟶ Limits.pullback f f) [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (pullback.fst f f ≫ (f ≫ sX))) k)
     (α' : chowGroup C ((t ≫ pullback.snd f f) ≫ (f ≫ sX)) k) (hα : α ≍ α') :
     (envelopeDescentRes₂ C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX) f p
@@ -269,9 +269,9 @@ theorem isoCap_envelopeDescentRes₂_heq [IsProper f]
 and let `c' ∈ A^p(Y)` be a class whose operations on `t ≫ pr₁` and `t ≫ pr₂` agree for every
 test scheme `t : T ⟶ Y ×_X Y`. Then there is a unique `c ∈ A^p(X)` whose restriction along `f`
 is `c'`. This is Stacks 0GUC for the identity of `X`. -/
-theorem existsUnique_chowCohomologyRestriction_eq_of_isEnvelope (envelope : IsEnvelope f)
+theorem existsUnique_chowCohomologyRestriction_eq_of_isEnvelope (envelope : AlgebraicGeometry.IsEnvelope f)
     (c' : chowCohomologyComponent C (gysinSystemOfInvertible C) (f ≫ sX) p)
-    (hc' : ∀ {T : Scheme.{u}} (t : T ⟶ pullback f f) [LocallyOfFiniteType t] (k : ℤ)
+    (hc' : ∀ {T : Scheme.{u}} (t : T ⟶ Limits.pullback f f) [LocallyOfFiniteType t] (k : ℤ)
       (α : chowGroup C ((t ≫ pullback.fst f f) ≫ (f ≫ sX)) k)
       (β : chowGroup C ((t ≫ pullback.snd f f) ≫ (f ≫ sX)) k), α ≍ β →
         c'.idRule C (f ≫ sX) (gysinSystemOfInvertible C) (t ≫ pullback.fst f f) k α ≍

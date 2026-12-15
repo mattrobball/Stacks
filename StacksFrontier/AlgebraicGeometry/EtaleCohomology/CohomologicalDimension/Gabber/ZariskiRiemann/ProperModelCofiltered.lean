@@ -45,13 +45,15 @@ models is cofiltered, which is what this file proves.
 * SGA 4, Exposé VI, 8.7.4
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 namespace ProperModel
 
@@ -114,9 +116,9 @@ variable (M₁ M₂ : ProperModel B)
 is proper over `Spec B`: the first projection is a base change of the proper `Y₂ ⟶ Spec B`, and
 `Y₁ ⟶ Spec B` is proper. -/
 def prod : ProperModel B where
-  Y := pullback M₁.f M₂.f
+  Y := Limits.pullback M₁.f M₂.f
   f := pullback.fst M₁.f M₂.f ≫ M₁.f
-  isProper := inferInstanceAs (IsProper (pullback.fst M₁.f M₂.f ≫ M₁.f))
+  isProper := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.fst M₁.f M₂.f ≫ M₁.f))
   j := pullback.lift M₁.j M₂.j (by rw [M₁.fac, M₂.fac])
   fac := by rw [pullback.lift_fst_assoc, M₁.fac]
 
@@ -139,7 +141,7 @@ section Equalizer
 variable {M' M : ProperModel B} (φ ψ : M' ⟶ M)
 
 /-- The morphism `(φ, ψ) : Y' ⟶ Y ×_{Spec B} Y` of two refinements. -/
-def pairToPullback : M'.Y ⟶ pullback M.f M.f :=
+def pairToPullback : M'.Y ⟶ Limits.pullback M.f M.f :=
   pullback.lift φ.π ψ.π (by rw [φ.comm, ψ.comm])
 
 /-- **The equalizer model** of two refinements `φ, ψ : Y' ⟶ Y`: the closed subscheme of `Y'`
@@ -148,10 +150,10 @@ over `Spec B` because the diagonal of the separated morphism `Y ⟶ Spec B` is a
 so its base change `E ⟶ Y'` is a closed immersion, hence proper. The point `j'` factors through
 it since `j' ≫ φ = j = j' ≫ ψ`. -/
 def eqLocus : ProperModel B where
-  Y := pullback (pairToPullback φ ψ) (pullback.diagonal M.f)
+  Y := Limits.pullback (pairToPullback φ ψ) (pullback.diagonal M.f)
   f := pullback.fst (pairToPullback φ ψ) (pullback.diagonal M.f) ≫ M'.f
   isProper := inferInstanceAs
-    (IsProper (pullback.fst (pairToPullback φ ψ) (pullback.diagonal M.f) ≫ M'.f))
+    (AlgebraicGeometry.IsProper (pullback.fst (pairToPullback φ ψ) (pullback.diagonal M.f) ≫ M'.f))
   j := pullback.lift M'.j (M'.j ≫ φ.π) (by
     unfold pairToPullback
     apply pullback.hom_ext
@@ -168,15 +170,15 @@ def eqLocusι : eqLocus φ ψ ⟶ M' where
   fac := pullback.lift_fst _ _ _
 
 /-- The inclusion of the equalizer model is a closed immersion. -/
-instance isClosedImmersion_eqLocusι_π : IsClosedImmersion (eqLocusι φ ψ).π :=
-  IsClosedImmersion.isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _).flip
-    (IsSeparated.isClosedImmersion_diagonal (f := M.f))
+instance isClosedImmersion_eqLocusι_π : AlgebraicGeometry.IsClosedImmersion (eqLocusι φ ψ).π :=
+  AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _).flip
+    (AlgebraicGeometry.IsSeparated.isClosedImmersion_diagonal (f := M.f))
 
 omit [IsDomain B] in
 /-- **The equalizer model equalizes the two refinements.** -/
 theorem eqLocusι_comp : eqLocusι φ ψ ≫ φ = eqLocusι φ ψ ≫ ψ := by
   ext
-  have key (p : pullback M.f M.f ⟶ M.Y) (a : M' ⟶ M) (h₁ : pairToPullback φ ψ ≫ p = a.π)
+  have key (p : Limits.pullback M.f M.f ⟶ M.Y) (a : M' ⟶ M) (h₁ : pairToPullback φ ψ ≫ p = a.π)
       (h₂ : pullback.diagonal M.f ≫ p = 𝟙 _) :
       pullback.fst (pairToPullback φ ψ) (pullback.diagonal M.f) ≫ a.π =
         pullback.snd (pairToPullback φ ψ) (pullback.diagonal M.f) := by
@@ -200,3 +202,4 @@ end ProperModel
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

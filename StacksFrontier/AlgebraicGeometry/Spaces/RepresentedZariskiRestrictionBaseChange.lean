@@ -48,15 +48,17 @@ The module universe is the universe `u` of the structure rings, which is where
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of the modules of a represented algebraic space with the modules of the
 representing scheme is compatible with inverse images.**  For a morphism `α : W ⟶ V` of the big
@@ -68,8 +70,8 @@ This is `AlgebraicGeometry.Space.restrictToChartBaseChangeIso` at the identity c
 two represented algebraic spaces. -/
 def representedZariskiRestrictionBaseChangeIso {W V : BigFppfOver B S hS} (α : W ⟶ V)
     (G : Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
-    (hG : G.IsQuasicoherentOnSite) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map α)).obj
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map α)).obj
         (representedZariskiRestriction B S hS V (isAlgebraicSpace_yoneda B S hS V) G) ≅
       representedZariskiRestriction B S hS W (isAlgebraicSpace_yoneda B S hS W)
         ((modulePullback B S hS (schemeSpaceMap α)).obj G) :=
@@ -83,7 +85,7 @@ quasi-coherent sheaf of modules on the representing scheme.
 This is `AlgebraicGeometry.Space.isQuasicoherent_restrictToChart` at the identity chart. -/
 theorem isQuasicoherent_representedZariskiRestriction (U : BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     SheafOfModules.IsQuasicoherent
       (representedZariskiRestriction B S hS U (isAlgebraicSpace_yoneda B S hS U) M) :=
   isQuasicoherent_restrictToChart B S hS (schemeSpace U) M hM (selfChart B S hS U)
@@ -91,3 +93,4 @@ theorem isQuasicoherent_representedZariskiRestriction (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

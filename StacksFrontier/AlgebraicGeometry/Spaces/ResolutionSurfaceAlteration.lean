@@ -40,18 +40,20 @@ quantified together with the resolution, a modification having integral, hence d
 * [Stacks Project, Tag 0AD9](https://stacks.math.columbia.edu/tag/0AD9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hX : IsAlgebraicSpace B S hS X} {hY : IsAlgebraicSpace B S hS Y}
     {hYnoeth : IsNoetherian B S hS hZ Y} {hYint : IsIntegralSpace B S hS Y}
     {hdecentX : IsDecentSpace B S hS X} {hdecentY : IsDecentSpace B S hS Y} {f : X ⟶ Y}
@@ -84,10 +86,11 @@ theorem exists_regular_alteration_of_exists_resolutionOfSingularities
       IsResolutionOfSingularities B S hS hZ hX hY hYnoeth hYint hdecentX
         (hYint.isDecentSpace B S hS Y) f) :
     ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : X ⟶ Y), IsAlteration B S hS f ∧
-      HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T) := by
+      HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   obtain ⟨X, hX, hdecentX, f, hf⟩ := h
   exact ⟨X, f, hf.isAlteration, hf.2⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

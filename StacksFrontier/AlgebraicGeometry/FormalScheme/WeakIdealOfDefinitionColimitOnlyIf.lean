@@ -36,13 +36,15 @@ system of weak ideals of definition and no condition on its members.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.McQuillanFormalScheme
+open scoped _root_.AlgebraicGeometry
 
 open LocallyTopologicallyRingedSpace
 
@@ -67,3 +69,4 @@ theorem exists_isFundamentalSystemOfWeakIdealsOfDefinitionOn_of_isFppfColimitOfT
 end AlgebraicGeometry.McQuillanFormalScheme
 
 end
+end Stacks

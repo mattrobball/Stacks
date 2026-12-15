@@ -61,13 +61,15 @@ rationally equivalent to zero, `isRationallyEquivalentToZeroCanonical_properCycl
 used here as it stands. Nothing new about the pushforward is proved in this file: it only
 identifies the two readings of rational equivalence and descends to `chowGroup`. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -271,3 +273,4 @@ end PrivateChern
 end AlgebraicGeometry.Space
 
 end
+end Stacks

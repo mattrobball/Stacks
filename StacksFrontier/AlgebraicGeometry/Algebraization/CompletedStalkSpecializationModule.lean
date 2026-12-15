@@ -210,15 +210,15 @@ private theorem completedStalkQuotientEquivStalk_mk [IsLocallyNoetherian X]
 private theorem formalStalkQuotientEquivStalk_factorPow [IsLocallyNoetherian X]
     (G : Stacks.Coherent.CoherentAdicSystems J) (x : X) {k l : ℕ} (hkl : k ≤ l)
     (hmn : k + 1 ≤ l + 1)
-    (z : formalStalk G x ⧸ (IdealSheafData.stalk J x ^ (l + 1) •
+    (z : formalStalk G x ⧸ (AlgebraicGeometry.IdealSheafData.stalk J x ^ (l + 1) •
       (⊤ : Submodule (X.presheaf.stalk x) (formalStalk G x)))) :
     ((modulesStalkFunctor X x).map (G.obj.map (homOfLE hkl).op)).hom
         (formalStalkQuotientEquivStalk G x l z) =
       formalStalkQuotientEquivStalk G x k
-        (AdicCompletion.transitionMap (IdealSheafData.stalk J x) (formalStalk G x) hmn z) := by
+        (AdicCompletion.transitionMap (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x) hmn z) := by
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   rw [formalStalkQuotientEquivStalk_mk,
-    show AdicCompletion.transitionMap (IdealSheafData.stalk J x) (formalStalk G x)
+    show AdicCompletion.transitionMap (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x)
         hmn (Submodule.Quotient.mk m) = Submodule.Quotient.mk m from rfl,
     formalStalkQuotientEquivStalk_mk]
   exact congrArg (fun f => f.hom (formalStalkEquivModuleStalkLimit G x m))
@@ -302,7 +302,7 @@ specialization map of the stalks of `ℱ_k`. -/
 private def specializationLevelMap (k : ℕ) :
     (completedStalk J G y' ⧸ (completedLocalIdeal J y' ^ (k + 1) •
         (⊤ : Submodule (completedLocalRing J y') (completedStalk J G y')))) →ₗ[X.presheaf.stalk y']
-      (formalStalk G y ⧸ (IdealSheafData.stalk J y ^ (k + 1) •
+      (formalStalk G y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J y ^ (k + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) (formalStalk G y)))) :=
   letI := specializesStalkModule G h k
   haveI := specializesStalkTower G h halg k
@@ -326,7 +326,7 @@ towers. -/
 private theorem specializationLevelMap_factorPow {k l : ℕ} (hmn : k + 1 ≤ l + 1)
     (z : completedStalk J G y' ⧸ (completedLocalIdeal J y' ^ (l + 1) •
       (⊤ : Submodule (completedLocalRing J y') (completedStalk J G y')))) :
-    AdicCompletion.transitionMap (IdealSheafData.stalk J y) (formalStalk G y) hmn
+    AdicCompletion.transitionMap (AlgebraicGeometry.IdealSheafData.stalk J y) (formalStalk G y) hmn
         (specializationLevelMap G h halg l z) =
       specializationLevelMap G h halg k
         (AdicCompletion.transitionMap (completedLocalIdeal J y') (completedStalk J G y')
@@ -344,7 +344,7 @@ include halg in
 private theorem isLocalizedModule_specializationLevelMap
     (qq : PrimeSpectrum (X.presheaf.stalk y')) (hqy : X.fromSpecStalk y' qq = y) (k : ℕ) :
     IsLocalizedModule qq.asIdeal.primeCompl (specializationLevelMap G h halg k) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} (G.obj.obj (op k)) := G.property.1 k
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} (G.obj.obj (op k)) := G.property.1 k
   have : (G.obj.obj (op k)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have := isLocalizedModule_stalkSpecializesₗ (G.obj.obj (op k)) h qq hqy
   let := specializesStalkModule G h k
@@ -374,13 +374,13 @@ end Specialization
 section Localization
 
 variable [IsLocallyNoetherian X] {y' : X} (G : Stacks.Coherent.CoherentAdicSystems J)
-  (q : PrimeSpectrum (X.presheaf.stalk y')) (hq : IdealSheafData.stalk J y' ≤ q.asIdeal)
+  (q : PrimeSpectrum (X.presheaf.stalk y')) (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal)
 
 omit [IsLocallyNoetherian X] in
 /-- The `n`-th power of the adic ideal of the localization is the extension of the `n`-th power
 of `ℐ𝒪_{X,y'}^∧`. -/
 private theorem map_stalk_pow_eq (n : ℕ) :
-    ((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+    ((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
         (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n =
       (completedLocalIdeal J y' ^ n).map (algebraMap (completedLocalRing J y')
         (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)) := by
@@ -395,7 +395,7 @@ private theorem localized'_pow_smul_top (n : ℕ) :
         (LocalizedModule.mkLinearMap (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y'))
         (completedLocalIdeal J y' ^ n • ⊤) =
-      ((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+      ((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
           (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n • ⊤ := by
   rw [Submodule.localized'_smul, Submodule.localized'_top, map_stalk_pow_eq q hq n]
   congr 1
@@ -409,7 +409,7 @@ private def localizationLevelMap (n : ℕ) :
         (⊤ : Submodule (completedLocalRing J y') (completedStalk J G y')))) →ₗ[X.presheaf.stalk y']
       (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y') ⧸
-        (((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+        (((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
             (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n •
           (⊤ : Submodule (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)
             (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -439,7 +439,7 @@ private theorem localizationLevelMap_factorPow {m n : ℕ} (hmn : m ≤ n)
     (z : completedStalk J G y' ⧸ (completedLocalIdeal J y' ^ n •
       (⊤ : Submodule (completedLocalRing J y') (completedStalk J G y')))) :
     AdicCompletion.transitionMap
-        ((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+        ((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
           (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)))
         (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y')) hmn (localizationLevelMap G q hq n z) =
@@ -457,7 +457,7 @@ private theorem smul_level_eq_zero {d : completedLocalRing J y'} (n : ℕ)
         (⊤ : Submodule (completedLocalRing J y') (completedStalk J G y'))), d • z = 0) ∧
       (∀ x : LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y') ⧸
-          (((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+          (((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
               (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n •
             (⊤ : Submodule (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)
               (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -467,7 +467,7 @@ private theorem smul_level_eq_zero {d : completedLocalRing J y'} (n : ℕ)
   refine smul_quotient_eq_zero _ (fun m => ?_) x
   have hdc : algebraMap (completedLocalRing J y')
       (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal) d ∈
-      ((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+      ((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
         (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n := by
     rw [map_stalk_pow_eq q hq n]
     exact Ideal.mem_map_of_mem _ hd
@@ -478,15 +478,15 @@ omit [IsLocallyNoetherian X] in
 /-- **The level-`n` quotient of the localized completed stalk is the localization, at the prime
 `𝔭` of `𝒪_{X,y'}`, of the level-`n` quotient of the completed stalk.** -/
 private theorem isLocalizedModule_localizationLevelMap
-    (hfg : (IdealSheafData.stalk J y').FG) (n : ℕ) :
+    (hfg : (AlgebraicGeometry.IdealSheafData.stalk J y').FG) (n : ℕ) :
     IsLocalizedModule q.asIdeal.primeCompl (localizationLevelMap G q hq n) := by
   refine isLocalizedModule_restrictScalars_of_smul_eq (B := completedLocalRing J y')
     q.asIdeal.primeCompl (completedStalkPrime J y' q hq).asIdeal.primeCompl ?_ ?_ _
   · intro a ha hmem
     exact ha (by rw [← comap_completedStalkPrime J y' q hq]; exact hmem)
   · intro t ht
-    obtain ⟨a, ha, hd⟩ := exists_notMem_sub_mem_map_pow (IdealSheafData.stalk J y') hfg hq n ht
-    have he : ((IdealSheafData.stalk J y') ^ n).map
+    obtain ⟨a, ha, hd⟩ := exists_notMem_sub_mem_map_pow (AlgebraicGeometry.IdealSheafData.stalk J y') hfg hq n ht
+    have he : ((AlgebraicGeometry.IdealSheafData.stalk J y') ^ n).map
         (algebraMap (X.presheaf.stalk y') (completedLocalRing J y')) =
         completedLocalIdeal J y' ^ n := Ideal.map_pow _ _ _
     obtain ⟨h1, h2⟩ := smul_level_eq_zero G q hq n (he ▸ hd)
@@ -505,7 +505,7 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
     {X : Scheme.{u}} [IsLocallyNoetherian X] (J : X.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems J) {y y' : X} (h : y ⤳ y')
     (q : PrimeSpectrum (X.presheaf.stalk y')) (hqy : X.fromSpecStalk y' q = y)
-    (hq : IdealSheafData.stalk J y' ≤ q.asIdeal) :
+    (hq : AlgebraicGeometry.IdealSheafData.stalk J y' ≤ q.asIdeal) :
     letI : Algebra (X.presheaf.stalk y') (X.presheaf.stalk y) :=
       (X.presheaf.stalkSpecializes h).hom.toAlgebra
     letI : Module (X.presheaf.stalk y') (formalStalk G y) :=
@@ -514,7 +514,7 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     Nonempty (completedStalk J G y ≃ₗ[X.presheaf.stalk y']
       AdicCompletion
-        ((IdealSheafData.stalk J y').map
+        ((AlgebraicGeometry.IdealSheafData.stalk J y').map
           (algebraMap (X.presheaf.stalk y')
             (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)))
         (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -527,13 +527,13 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have halg : algebraMap (X.presheaf.stalk y') (X.presheaf.stalk y) =
       (X.presheaf.stalkSpecializes h).hom := rfl
-  have hfg : (IdealSheafData.stalk J y').FG := Ideal.fg_of_isNoetherianRing _
-  have : Subsingleton (formalStalk G y ⧸ (IdealSheafData.stalk J y ^ 0 •
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk J y').FG := Ideal.fg_of_isNoetherianRing _
+  have : Subsingleton (formalStalk G y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J y ^ 0 •
       (⊤ : Submodule (X.presheaf.stalk y) (formalStalk G y)))) :=
     subsingleton_quotient_pow_zero _
   have : Subsingleton (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
       (completedStalk J G y') ⧸
-      (((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+      (((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
           (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ 0 •
         (⊤ : Submodule (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)
           (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -543,11 +543,11 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
     isLocalizedModule_specializationLevelMap G h halg q hqy
   have : ∀ k, IsLocalizedModule q.asIdeal.primeCompl (localizationLevelMap G q hq (k + 1)) :=
     fun k => isLocalizedModule_localizationLevelMap G q hq hfg (k + 1)
-  let E : ∀ k : ℕ, (formalStalk G y ⧸ (IdealSheafData.stalk J y ^ (k + 1) •
+  let E : ∀ k : ℕ, (formalStalk G y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J y ^ (k + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) (formalStalk G y)))) ≃ₗ[X.presheaf.stalk y']
       (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y') ⧸
-        (((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+        (((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
             (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ (k + 1) •
           (⊤ : Submodule (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)
             (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -560,11 +560,11 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
     intro k z
     exact IsLocalizedModule.linearEquiv_apply q.asIdeal.primeCompl
       (specializationLevelMap G h halg k) (localizationLevelMap G q hq (k + 1)) z
-  let e : ∀ n : ℕ, (formalStalk G y ⧸ (IdealSheafData.stalk J y ^ n •
+  let e : ∀ n : ℕ, (formalStalk G y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J y ^ n •
         (⊤ : Submodule (X.presheaf.stalk y) (formalStalk G y)))) ≃ₗ[X.presheaf.stalk y']
       (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
           (completedStalk J G y') ⧸
-        (((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+        (((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
             (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal))) ^ n •
           (⊤ : Submodule (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)
             (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
@@ -579,12 +579,12 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
   rw [show e (l + 1) = E l from rfl, show e (k + 1) = E k from rfl]
   have key : (LinearMap.restrictScalars (X.presheaf.stalk y')
           (AdicCompletion.transitionMap
-            ((IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
+            ((AlgebraicGeometry.IdealSheafData.stalk J y').map (algebraMap (X.presheaf.stalk y')
               (Localization.AtPrime (completedStalkPrime J y' q hq).asIdeal)))
             (LocalizedModule (completedStalkPrime J y' q hq).asIdeal.primeCompl
               (completedStalk J G y')) hmn)).comp (E l).toLinearMap =
         (E k).toLinearMap.comp (LinearMap.restrictScalars (X.presheaf.stalk y')
-          (AdicCompletion.transitionMap (IdealSheafData.stalk J y) (formalStalk G y) hmn)) := by
+          (AdicCompletion.transitionMap (AlgebraicGeometry.IdealSheafData.stalk J y) (formalStalk G y) hmn)) := by
     refine IsLocalizedModule.linearMap_ext q.asIdeal.primeCompl
       (specializationLevelMap G h halg l) (localizationLevelMap G q hq (k + 1)) ?_
     refine LinearMap.ext fun z => ?_

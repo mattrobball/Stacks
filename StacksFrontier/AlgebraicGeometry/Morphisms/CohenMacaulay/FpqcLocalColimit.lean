@@ -36,15 +36,17 @@ required overlap cocone.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The cocone obtained by base-changing a cocone of schemes along a morphism to its vertex. -/
 public noncomputable abbrev baseChangeCocone {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c : Cocone F) {W' : Scheme.{u}} (f : W' ⟶ c.pt) :
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}} (f : W' ⟶ c.pt) :
     Cocone (c.toCostructuredArrow ⋙ CostructuredArrow.toOver _ _ ⋙
       Over.pullback f ⋙ Over.forget W') :=
   (Over.pullback f ⋙ Over.forget W').mapCocone c.toOver
@@ -52,7 +54,7 @@ public noncomputable abbrev baseChangeCocone {J : Type v} [Category.{w} J]
 /-- The cocone on the base-changed diagram whose vertex is the vertex of a second cocone `s`:
 its leg at `j` is the first projection of the pullback followed by the leg of `s`. -/
 private noncomputable def pulledTargetCocone {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W' : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) :
     Cocone (c.toCostructuredArrow ⋙ CostructuredArrow.toOver _ _ ⋙
       Over.pullback f ⋙ Over.forget W') where
@@ -79,21 +81,21 @@ private noncomputable def pulledTargetCocone {J : Type v} [Category.{w} J]
 
 /-- The structure map of the vertex of `c.toOver` is an isomorphism. -/
 private instance isIso_toOver_pt_hom {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c : Cocone F) : IsIso c.toOver.pt.hom := by
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone F) : IsIso c.toOver.pt.hom := by
   rw [Cocone.toOver_pt]
   exact inferInstanceAs (IsIso (𝟙 c.pt))
 
 /-- The morphism out of a covering scheme obtained from the colimit property of the
 base-changed cocone there. -/
 private noncomputable def localDesc {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W' : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) (hc : IsColimit (baseChangeCocone c f)) : W' ⟶ s.pt := by
   exact inv (pullback.snd c.toOver.pt.hom f) ≫ hc.desc (pulledTargetCocone c s f)
 
 /-- The legs of a base-changed cocone, expressed through the structure map of the pulled-back
 object over the covering scheme. -/
 private lemma baseChangeCocone_ι_app {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c : Cocone F) {W' : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) (j : J) :
     (baseChangeCocone c f).ι.app j =
       pullback.snd ((c.toCostructuredArrow ⋙ CostructuredArrow.toOver F c.pt).obj j).hom f ≫
@@ -104,7 +106,7 @@ private lemma baseChangeCocone_ι_app {J : Type v} [Category.{w} J]
 
 /-- The local descent morphism factors the legs of the target cocone. -/
 private lemma localDesc_fac {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W' : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) (hc : IsColimit (baseChangeCocone c f)) (j : J) :
     pullback.snd ((c.toCostructuredArrow ⋙ CostructuredArrow.toOver F c.pt).obj j).hom f ≫
         localDesc c s f hc =
@@ -118,7 +120,7 @@ private lemma localDesc_fac {J : Type v} [Category.{w} J]
 /-- Restricting the local descent morphism along a map into the covering scheme recovers the
 legs of the target cocone. -/
 private lemma pullback_snd_comp_localDesc {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W' V : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W' V : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) (hc : IsColimit (baseChangeCocone c f))
     {h : V ⟶ c.pt} (g : V ⟶ W') (hg : g ≫ f = h) (k : J) :
     pullback.snd ((c.toCostructuredArrow ⋙ CostructuredArrow.toOver F c.pt).obj k).hom h ≫
@@ -147,7 +149,7 @@ private lemma pullback_snd_comp_localDesc {J : Type v} [Category.{w} J]
 /-- The local descent morphisms attached to two members of a covering agree on their
 overlap. -/
 private lemma localDesc_compatible {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W₁ W₂ : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W₁ W₂ : AlgebraicGeometry.Scheme.{u}}
     (f₁ : W₁ ⟶ c.pt) (f₂ : W₂ ⟶ c.pt)
     (hc₁ : IsColimit (baseChangeCocone c f₁))
     (hc₂ : IsColimit (baseChangeCocone c f₂))
@@ -175,7 +177,7 @@ private lemma localDesc_compatible {J : Type v} [Category.{w} J]
 /-- Any morphism factoring the legs of the target cocone restricts to the local descent
 morphism on a covering scheme. -/
 private lemma localDesc_eq_of_fac {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c s : Cocone F) {W' : Scheme.{u}}
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c s : Cocone F) {W' : AlgebraicGeometry.Scheme.{u}}
     (f : W' ⟶ c.pt) (hc : IsColimit (baseChangeCocone c f))
     (m : c.pt ⟶ s.pt) (hm : ∀ j, c.ι.app j ≫ m = s.ι.app j) :
     f ≫ m = localDesc c s f hc := by
@@ -193,14 +195,14 @@ private lemma localDesc_eq_of_fac {J : Type v} [Category.{w} J]
 on an fpqc covering of its vertex and on all pairwise overlaps. -/
 @[stacks 0BMP]
 public theorem isColimit_of_fpqc {J : Type v} [Category.{w} J]
-    {F : J ⥤ Scheme.{u}} (c : Cocone F) {I : Type*}
-    (W' : I → Scheme.{u}) (f : ∀ i, W' i ⟶ c.pt)
-    (hfpqc : Presieve.ofArrows W' f ∈ Scheme.fpqcPrecoverage c.pt)
+    {F : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone F) {I : Type*}
+    (W' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, W' i ⟶ c.pt)
+    (hfpqc : Presieve.ofArrows W' f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage c.pt)
     (hlocal : ∀ i, Nonempty (IsColimit (baseChangeCocone c (f i))))
     (hoverlap : ∀ i j, Nonempty (IsColimit
       (baseChangeCocone c (pullback.fst (f i) (f j) ≫ f i)))) :
     Nonempty (IsColimit c) := by
-  let E : Scheme.fpqcPrecoverage.ZeroHypercover c.pt := ⟨⟨I, W', f⟩, hfpqc⟩
+  let E : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover c.pt := ⟨⟨I, W', f⟩, hfpqc⟩
   let localMap (s : Cocone F) (i : I) : W' i ⟶ s.pt :=
     localDesc c s (f i) (Classical.choice (hlocal i))
   let localAgree (s : Cocone F) (i j : I) :
@@ -247,3 +249,4 @@ public theorem isColimit_of_fpqc {J : Type v} [Category.{w} J]
           (localMap s) (localAgree s) i).symm
 
 end AlgebraicGeometry
+end Stacks

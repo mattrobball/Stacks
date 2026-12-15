@@ -58,6 +58,7 @@ the five-lemma step independent of how Mathlib builds `Ext` in module categories
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Abelian
 
 /-- The functor `ModuleCat.restrictScalars f` preserves finite colimits, being a left adjoint
@@ -400,3 +401,4 @@ theorem flat_base_change_ext {R R' : Type} [CommRing R] [CommRing R']
     (f : R →+* R') (hf : f.Flat) (M : ModuleCat.{0} R) (N' : ModuleCat.{0} R') (i : ℕ) :
     Function.Bijective (extFlatBaseChangeComparison f M N' i) :=
   extendScalarsExtComparison_bijective.{0, 0, 0} f hf M N' i
+end Stacks

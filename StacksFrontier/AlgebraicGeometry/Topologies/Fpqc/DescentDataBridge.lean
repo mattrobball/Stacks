@@ -128,17 +128,19 @@ the two objects, so no transport along an equality of objects appears anywhere.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The action of a gluing map whose underlying morphism is `θ`, transported along
 `CategoryTheory.Over.prodLeftIsoPullback`, is read off `θ` on the literal fibre products. -/
-private theorem gluingAction_left_of_left_eq {T₀ X₀ : Scheme.{u}} (g : X₀ ⟶ T₀) (V : Over X₀)
+private theorem gluingAction_left_of_left_eq {T₀ X₀ : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ T₀) (V : Over X₀)
     (φ : (Over.map g).obj V ⨯ Over.mk g ⟶ Over.mk g ⨯ (Over.map g).obj V)
     (θ : pullback (V.hom ≫ g) g ⟶ pullback g (V.hom ≫ g))
     (h : φ.left = (Over.prodLeftIsoPullback ((Over.map g).obj V) (Over.mk g)).hom ≫ θ ≫
@@ -162,7 +164,7 @@ this provides is the dictionary between the `Over S` binary products in which a 
 isomorphism is stated and the literal fibre products, so that the cocycle condition may be
 checked on the latter; the comparison in both directions is
 `CategoryTheory.Over.prodLeftIsoPullback`. -/
-theorem exists_gluingIso_of_pullbackIso {T₀ X₀ V₀ : Scheme.{u}} (g : X₀ ⟶ T₀) (pₛ : V₀ ⟶ X₀)
+theorem exists_gluingIso_of_pullbackIso {T₀ X₀ V₀ : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ T₀) (pₛ : V₀ ⟶ X₀)
     (Θ : pullback (pₛ ≫ g) g ≅ pullback g (pₛ ≫ g))
     (hΘ1 : Θ.hom ≫ pullback.fst g (pₛ ≫ g) = pullback.fst (pₛ ≫ g) g ≫ pₛ)
     (hΘ2 : Θ.hom ≫ pullback.snd g (pₛ ≫ g) ≫ pₛ = pullback.snd (pₛ ≫ g) g) :
@@ -253,17 +255,17 @@ cocycle condition is the only thing that needs an argument, and `hext` is what i
 two morphisms into `V` which agree after `pₛ` and after `b` are equal. Read on generalized
 points the cocycle condition says `(v · x) · y = v · y`, and both sides have the same image
 under `pₛ` — namely `y` — and the same image under `b` — namely that of `v`. -/
-theorem exists_transition_of_pullbackIso {T₀ X₀ V₀ Y : Scheme.{u}} (g : X₀ ⟶ T₀) (pₛ : V₀ ⟶ X₀)
+theorem exists_transition_of_pullbackIso {T₀ X₀ V₀ Y : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ T₀) (pₛ : V₀ ⟶ X₀)
     (b : V₀ ⟶ Y) (Θ : pullback (pₛ ≫ g) g ≅ pullback g (pₛ ≫ g))
     (hΘ1 : Θ.hom ≫ pullback.fst g (pₛ ≫ g) = pullback.fst (pₛ ≫ g) g ≫ pₛ)
     (hΘ2 : Θ.hom ≫ pullback.snd g (pₛ ≫ g) ≫ pₛ = pullback.snd (pₛ ≫ g) g)
     (hΘ3 : Θ.hom ≫ pullback.snd g (pₛ ≫ g) ≫ b = pullback.fst (pₛ ≫ g) g ≫ b)
-    (hext : ∀ {Z : Scheme.{u}} (a₁ a₂ : Z ⟶ V₀), a₁ ≫ b = a₂ ≫ b →
+    (hext : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (a₁ a₂ : Z ⟶ V₀), a₁ ≫ b = a₂ ≫ b →
       a₁ ≫ pₛ = a₂ ≫ pₛ → a₁ = a₂) :
     ∃ φ : Over.mk (prod.map (structureMap g (Over.mk pₛ)) (𝟙 (Over.mk g))) ≅
         Over.mk (prod.map (𝟙 (Over.mk g)) (structureMap g (Over.mk pₛ))),
-      (prod.map φ.hom.left (𝟙 (Over.mk g)) ≫ prodMapLastTwo φ.hom.left =
-        prodMapFirstThird φ.hom.left) ∧
+      (prod.map φ.hom.left (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo φ.hom.left =
+        CategoryTheory.Limits.prodMapFirstThird φ.hom.left) ∧
       ∀ {Z : Over T₀} (v : Z ⟶ (Over.map g).obj (Over.mk pₛ)) (x : Z ⟶ Over.mk g),
         (gluingAction (Over.mk pₛ) φ.hom.left v x).left ≫ b = v.left ≫ b := by
   obtain ⟨φ, h1, h2, hactl⟩ := exists_gluingIso_of_pullbackIso g pₛ Θ hΘ1 hΘ2
@@ -294,8 +296,8 @@ isomorphism read on the literal fibre products is invariant for the action on ge
 points: `(v · x) ≫ β = v ≫ β`. The two forms differ only by the transport
 `CategoryTheory.Over.prodLeftIsoPullback` between the `Over S` products in which the gluing
 isomorphism is stated and the fibre products. -/
-theorem act_left_comp_of_transitionPullbackIso {S X : Scheme.{u}} {g : X ⟶ S}
-    (D : DescentDatum g) {Y : Scheme.{u}} (β : D.over.left ⟶ Y)
+theorem act_left_comp_of_transitionPullbackIso {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S}
+    (D : DescentDatum g) {Y : AlgebraicGeometry.Scheme.{u}} (β : D.over.left ⟶ Y)
     (hβ : D.transitionPullbackIso.hom ≫ pullback.snd g (D.over.hom ≫ g) ≫ β =
       pullback.fst (D.over.hom ≫ g) g ≫ β)
     {Z : Over S} (v : Z ⟶ (Over.map g).obj D.over) (x : Z ⟶ Over.mk g) :
@@ -319,7 +321,7 @@ end DescentDatum
 
 namespace DescentData
 
-variable {S X : Scheme.{u}} (g : X ⟶ S) (W : Over S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (W : Over S)
 
 /-- The scheme of the canonical descent datum of `W` relative to `g`, identified with the base
 change `W ×_S X` of `W`, together with the invariance of the projection to `W` for the action
@@ -354,12 +356,12 @@ canonical-datum functor; the descended scheme is the one it supplies, `α₀` is
 isomorphism composed with the symmetry of the fibre product, and the invariance of `b` comes
 from the equivariance of that comparison together with
 `AlgebraicGeometry.DescentData.exists_iso_canonical_over`. -/
-theorem exists_descent_of_isEffective {S X : Scheme.{u}} {g : X ⟶ S} (D : DescentDatum g)
-    {Y : Scheme.{u}} (b : D.over.left ⟶ Y)
+theorem exists_descent_of_isEffective {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} (D : DescentDatum g)
+    {Y : AlgebraicGeometry.Scheme.{u}} (b : D.over.left ⟶ Y)
     (hb : ∀ {Z : Over S} (v : Z ⟶ (Over.map g).obj D.over) (x : Z ⟶ Over.mk g),
       (D.act v x).left ≫ b = v.left ≫ b)
     (hEff : DescentData.IsEffective D) :
-    ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
+    ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
       α₀.hom ≫ D.over.hom = pullback.fst g w₀ ∧
       pullback.fst (pullback.snd g w₀) (pullback.snd g w₀) ≫ α₀.hom ≫ b =
         pullback.snd (pullback.snd g w₀) (pullback.snd g w₀) ≫ α₀.hom ≫ b := by
@@ -466,7 +468,7 @@ end DescentData
 
 namespace BigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The two components of the chart base change are jointly monic in the site.** If
@@ -498,7 +500,7 @@ site likewise transfers, the product of the slice being a fibre product over `S`
 theorem hom_ext_of_isPullback {U T' V : BigFppfOver B S hS} {u : yoneda.obj U ⟶ F}
     {c : yoneda.obj T' ⟶ F} {q : V ⟶ U} {p : V ⟶ T'}
     (sq : IsPullback (yoneda.map q) (yoneda.map p) u c)
-    {Z : Scheme.{u}} (a b : Z ⟶ (toScheme B S hS).obj V)
+    {Z : AlgebraicGeometry.Scheme.{u}} (a b : Z ⟶ (toScheme B S hS).obj V)
     (hq : a ≫ (toScheme B S hS).map q = b ≫ (toScheme B S hS).map q)
     (hp : a ≫ (toScheme B S hS).map p = b ≫ (toScheme B S hS).map p) : a = b := by
   have hjs : Mono ((toScheme B S hS).map (prod.lift p q)) := by
@@ -569,7 +571,7 @@ theorem exists_gluing_of_isPullback {T T' U V : BigFppfOver B S hS} {f : T' ⟶ 
         Over.mk (prod.map (𝟙 (Over.mk ((toScheme B S hS).map f)))
           (structureMap ((toScheme B S hS).map f) (Over.mk ((toScheme B S hS).map p)))),
       (prod.map φ.hom.left (𝟙 (Over.mk ((toScheme B S hS).map f))) ≫
-          prodMapLastTwo φ.hom.left = prodMapFirstThird φ.hom.left) ∧
+          CategoryTheory.Limits.prodMapLastTwo φ.hom.left = CategoryTheory.Limits.prodMapFirstThird φ.hom.left) ∧
         ∀ {Z : Over ((toScheme B S hS).obj T)}
           (v : Z ⟶ (Over.map ((toScheme B S hS).map f)).obj
             (Over.mk ((toScheme B S hS).map p)))
@@ -627,7 +629,7 @@ theorem exists_gluing_of_isPullback {T T' U V : BigFppfOver B S hS} {f : T' ⟶ 
           (θ.hom ≫ pullback.fst (pullback.snd f f) p ≫ pullback.fst f f) := by
       simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc,
         IsPullback.isoPullback_hom_fst, Functor.map_comp]
-    have hLs : ∀ {Y₀ : Scheme.{u}} (β : (toScheme B S hS).obj V ⟶ Y₀),
+    have hLs : ∀ {Y₀ : AlgebraicGeometry.Scheme.{u}} (β : (toScheme B S hS).obj V ⟶ Y₀),
         (pbB.isoPullback.symm ≪≫ (toScheme B S hS).mapIso θ ≪≫ pbB'.isoPullback).hom ≫
           pullback.snd ((toScheme B S hS).map f)
             ((toScheme B S hS).map p ≫ (toScheme B S hS).map f) ≫ β =
@@ -665,7 +667,7 @@ theorem exists_descent_scheme_of_isEffective_of_isPullback
     (hcc : yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c)
     (hAPK : ∀ D : DescentDatum ((toScheme B S hS).map f),
       D.over = Over.mk ((toScheme B S hS).map p) → DescentData.IsEffective D) :
-    ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ (toScheme B S hS).obj T)
+    ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ (toScheme B S hS).obj T)
       (α₀ : pullback ((toScheme B S hS).map f) w₀ ≅ (toScheme B S hS).obj V),
       α₀.hom ≫ (toScheme B S hS).map p = pullback.fst ((toScheme B S hS).map f) w₀ ∧
       pullback.fst (pullback.snd ((toScheme B S hS).map f) w₀)
@@ -693,20 +695,20 @@ base change of `U ⟶ T` along `g`, through
 statement whose only hypothesis quantifies over an empty family would be vacuous; nothing
 else here depends on this declaration. -/
 theorem exists_isAffine_descentDatum_isIndQuasiAffineHom :
-    ∃ (T T' : Scheme.{u}) (g : T' ⟶ T), IsAffine T ∧ IsAffine T' ∧
-      Surjective g ∧ Flat g ∧ QuasiCompact g ∧
+    ∃ (T T' : AlgebraicGeometry.Scheme.{u}) (g : T' ⟶ T), AlgebraicGeometry.IsAffine T ∧ AlgebraicGeometry.IsAffine T' ∧
+      AlgebraicGeometry.Surjective g ∧ AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.QuasiCompact g ∧
       ∃ D : DescentDatum g, IsIndQuasiAffineHom D.over.hom := by
-  refine ⟨Spec (CommRingCat.of (ULift.{u} ℤ)), Spec (CommRingCat.of (ULift.{u} ℤ)), 𝟙 _,
+  refine ⟨AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)), AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)), 𝟙 _,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     (DescentDatum.canonical (𝟙 _)).obj (Over.mk (𝟙 _)), ?_⟩
-  have : IsIndQuasiAffineHom (Over.mk (𝟙 (Spec (CommRingCat.of (ULift.{u} ℤ))))).hom :=
+  have : IsIndQuasiAffineHom (Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))).hom :=
     inferInstanceAs (IsIndQuasiAffineHom (𝟙 _))
   exact isIndQuasiAffineHom_of_isPullback
     ((DescentData.isPullback_canonicalProj (𝟙 _) (Over.mk (𝟙 _))).flip)
 
 namespace IsAlgebraicSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
 variable {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0APL with Stacks 0APK as its only hypothesis, stated at the canonical notion of
@@ -724,17 +726,17 @@ effectivity in the vocabulary of `AlgebraicGeometry.DescentDatum` and
 either shape of Stacks 0APK closes Stacks 0APL. -/
 theorem isSheaf_fpqc_of_isEffective_descentDatum (hF : IsAlgebraicSpace B S hS F)
     (hAPK : ∀ (T T' : BigFppfOver B S hS) (f : T' ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      Surjective ((BigFppfOver.toScheme B S hS).map f) →
-      Flat ((BigFppfOver.toScheme B S hS).map f) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
       ∀ D : DescentDatum ((BigFppfOver.toScheme B S hS).map f),
-        Surjective D.over.hom → Etale D.over.hom →
+        AlgebraicGeometry.Surjective D.over.hom → AlgebraicGeometry.Etale D.over.hom →
         _root_.AlgebraicGeometry.IsSeparated D.over.hom →
         IsIndQuasiAffineHom D.over.hom → DescentData.IsEffective D) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine hF.isSheaf_fpqc_of_isEffectiveFpqcDescent_scheme ?_
   intro T T' f hTaff hT'aff hfs hff hfqc U V u q p c sq hpsurj hpet hpsep hpiqa hcc
   refine BigFppfOver.exists_descent_scheme_of_isEffective_of_isPullback sq hcc ?_
@@ -775,11 +777,11 @@ which a proof of those obligations reaches both Stacks 0APL and, through
 `AlgebraicGeometry.Space.isAffineHom_isLocalAtTarget_fpqc_of_isEffective_affine_indQuasiAffine`,
 Stacks 041Z. -/
 theorem isSheaf_fpqc_of_isEffective_affine_indQuasiAffine (hF : IsAlgebraicSpace B S hS F)
-    (hAPK : ∀ {T T' : Scheme.{u}} (g : T' ⟶ T), IsAffine T → IsAffine T' →
-      Surjective g → Flat g → QuasiCompact g →
+    (hAPK : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsAffine T' →
+      AlgebraicGeometry.Surjective g → AlgebraicGeometry.Flat g → AlgebraicGeometry.QuasiCompact g →
       ∀ D : DescentDatum g, IsIndQuasiAffineHom D.over.hom → DescentData.IsEffective D) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
   hF.isSheaf_fpqc_of_isEffective_descentDatum fun _ _ f hT hT' hs hfl hqc D _ _ _ hiqa =>
     hAPK ((BigFppfOver.toScheme B S hS).map f) hT hT' hs hfl hqc D hiqa
 
@@ -788,3 +790,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

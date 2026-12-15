@@ -155,22 +155,24 @@ this library lacks.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] structureSheafRing
   StrictlyPerfect.structureSheafOfRings
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-! ### The kernel tensor -/
 
@@ -221,8 +223,8 @@ theorem isPerfect_fourierMukaiTensor (K : DerivedCategory (Limits.pullback f g).
 
 section ClauseOne
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
-  [LocallyOfFiniteType g] [QuasiCompact g]
+variable [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+  [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
 
 /-- **[Stacks, Tag 0FYT], clause (1).** Let `S` be a Noetherian scheme, let `X ⟶ S` and
 `Y ⟶ S` be of finite type and let `K` be an object of `D^b_{Coh}(𝒪_{X ×_S Y})`. Then `Φ_K` sends
@@ -268,14 +270,14 @@ theorem isPerfect_fourierMukai_of_isCoherent_kernel
       (RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base))
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M)
     (d : ℤ) (hGE : (fourierMukaiKernelTensor f g K M).IsGE d)
-    (hsupp : ∀ i : ℤ, ∃ Z : Closeds (Limits.pullback f g : Scheme.{u}),
+    (hsupp : ∀ i : ℤ, ∃ Z : Closeds (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}),
       IsProperOver (Limits.pullback.snd f g) Z ∧
         SheafOfModules.supp ((DerivedCategory.homologyFunctor
             (Limits.pullback f g).Modules i).obj (fourierMukaiKernelTensor f g K M)) ⊆
-          (Z : Set (Limits.pullback f g : Scheme.{u})))
+          (Z : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})))
     (hTor : D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction
       (Limits.pullback.snd f g)).obj (fourierMukaiKernelTensor f g K M)))
     (hpushforwardCoherence : Stacks.Cohomology.PerfectPushforward.PushforwardCoherenceResidue
@@ -284,8 +286,8 @@ theorem isPerfect_fourierMukai_of_isCoherent_kernel
       Stacks.Cohomology.PerfectPushforward.PushforwardTorDimensionResidue
         (Limits.pullback.snd f g) D (derivedPushforwardOX (Limits.pullback.snd f g))) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) := by
-  have hXN : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hXN : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
   obtain ⟨⟨-, b, hKhi⟩, hKc⟩ := hK
   obtain ⟨⟨-, c, hMhi⟩, hMc⟩ :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X M hM
@@ -337,8 +339,8 @@ the fourth clause and which [Stacks, Tag 0DJQ] carries as the `hasFiniteTorDimen
 [Stacks, Tag 08EV] described in the implementation notes of this file. -/
 @[stacks 0FYT "clause (2), routed through the Noetherian form Tag 0DJQ of Tag 0A1H: Y is assumed \
 Noetherian, the terms of the complex coherent (Tag 01XZ), and Tag 08EV's residues carried"]
-theorem isPerfect_fourierMukai_of_flatProperSupportComplex [IsNoetherian Y]
-    [LocallyOfFinitePresentation f]
+theorem isPerfect_fourierMukai_of_flatProperSupportComplex [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base))
     (G : CochainComplex
@@ -399,7 +401,7 @@ That step is the field
 `Stacks.Cohomology.PerfectPushforward.FlatProperPushforwardData.hasFiniteTorDimension`, which
 this library carries rather than derives, and it is carried here as `hTor` for the same reason;
 the two clauses below record flatness in their hypotheses, where the source has it. -/
-theorem isPerfect_fourierMukai_of_isPerfect_kernel [IsNoetherian Y] [IsProper f]
+theorem isPerfect_fourierMukai_of_isPerfect_kernel [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsProper f]
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base))
     (K : DerivedCategory (Limits.pullback f g).Modules)
@@ -434,8 +436,8 @@ taken instead is the Noetherian special case [Stacks, Tag 0B6F] of that tag, whi
 `IsNoetherian Y` appears and `LocallyOfFinitePresentation f` does not enter the proof. -/
 @[stacks 0FYT "clause (3), with Tag 08EV's two residues and its Tor-dimension clause for \
 L pr₁^* M ⊗ᴸ K carried, and with Y assumed Noetherian"]
-theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlat [IsNoetherian Y] [IsProper f]
-    [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlat [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base))
     (K : DerivedCategory (Limits.pullback f g).Modules)
@@ -463,8 +465,8 @@ Noetherian schemes is of finite presentation, [Stacks, Tag 01TX]. That is what i
 `AlgebraicGeometry.isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlat` applies. -/
 @[stacks 0FYT "clause (4), reduced to clause (3) by Tag 01TX; Tag 08EV's two residues and its \
 Tor-dimension clause for L pr₁^* M ⊗ᴸ K are carried, and Y is assumed Noetherian"]
-theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_noetherianBase [IsNoetherian S]
-    [IsNoetherian Y] [IsProper f] [Flat f]
+theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_noetherianBase [AlgebraicGeometry.IsNoetherian S]
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base))
     (K : DerivedCategory (Limits.pullback f g).Modules)
@@ -479,7 +481,7 @@ theorem isPerfect_fourierMukai_of_isPerfect_kernel_of_noetherianBase [IsNoetheri
         (Limits.pullback.snd f g) D (derivedPushforwardOX (Limits.pullback.snd f g))) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) :=
   have hfp : FinitePresentation f := finitePresentation_of_finiteType f
-  have _ : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
   isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlat f g D K hK M hM hTor
     hpushforwardCoherence hpushforwardTorDimension
 
@@ -494,10 +496,10 @@ open Stacks.AlgebraicGeometry.RelativelyPerfectProperPushforward
 `Y` of an object of `D(𝒪_{X ×_S Y})` is measured, as [Stacks, Tag 0DI0] asks. This is
 `AlgebraicGeometry.RingedSpace.inverseImage` at `pr_2`, named here only so that the long types
 the hypotheses of [Stacks, Tag 0DI4] carry are written at one spelling. -/
-abbrev fourierMukaiInverseImage : RingedSpace.{u, u} :=
+abbrev fourierMukaiInverseImage : AlgebraicGeometry.RingedSpace.{u, u} :=
   RingedSpace.inverseImage Y.toRingedSpace (Limits.pullback.snd f g).base
 
-variable [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+variable [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : TensorFamily (Limits.pullback.snd f g))
   (commShift : ∀ (V : Opens (fourierMukaiInverseImage f g).carrier)
       (F : StrictlyPerfect.OXMod.{u, u}
@@ -548,7 +550,7 @@ through unchanged, and each is documented at its source:
   tensor product with restriction to open subspaces, as [Stacks, Tag 0DI4] asks for it here. -/
 @[stacks 0FYT "clause (5): K is Y-perfect; Tag 0DI4's own hypotheses are carried and Y is \
 assumed Noetherian, Tag 0DJT being applied in its Noetherian-base form"]
-theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel [IsNoetherian Y]
+theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel [AlgebraicGeometry.IsNoetherian Y]
     (hD : IsGenuineTensorFamily (Limits.pullback.snd f g) D)
     (hrestricts : RingedSpace.FiniteTorDimensionRestricts (fourierMukaiInverseImage f g) D)
     (hind : Scheme.Hom.StrictlyPerfectInduction.{u + 1, u})
@@ -556,7 +558,7 @@ theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel [IsNoetherian Y]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M)
     (Θ : ∀ (V : Opens (fourierMukaiInverseImage f g).carrier)
-        (W : Opens (Limits.pullback f g : Scheme.{u}).toRingedSpace.carrier),
+        (W : Opens (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).toRingedSpace.carrier),
         (∀ x, x ∈ V → x ∈ W) →
       DerivedCategory (StrictlyPerfect.OXMod.{u, u}
         ((Limits.pullback f g).toRingedSpace.restrict W.isOpenEmbedding)) ⥤
@@ -579,7 +581,7 @@ theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel [IsNoetherian Y]
           ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.snd f g)).obj
             (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
               (Limits.pullback f g).toRingedSpace).tensor.obj A).obj K)))
-    (hK : (Limits.pullback.snd f g).IsPerfectRelativeTo D K) :
+    (hK : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (Limits.pullback.snd f g) D K)) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) :=
   isPerfect_derivedPushforward_of_isPerfectRelativeTo (Limits.pullback.snd f g) D hD
     (fourierMukaiKernelTensor f g K M)
@@ -594,7 +596,7 @@ section RelativelyPerfectNoetherianBase
 open Stacks.AlgebraicGeometry.RelativelyPerfectProperPushforward
   (TensorFamily IsGenuineTensorFamily)
 
-variable [IsNoetherian S] [IsProper f] [Flat f]
+variable [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
   (D : TensorFamily (Limits.pullback.snd f g))
   (commShift : ∀ (V : Opens (fourierMukaiInverseImage f g).carrier)
       (F : StrictlyPerfect.OXMod.{u, u}
@@ -631,7 +633,7 @@ hypothesis changes.
 `Y`. -/
 @[stacks 0FYT "clause (6), reduced to clause (5) by Tag 01TX part (1); Tag 0DI4's own \
 hypotheses are carried and Y is assumed Noetherian"]
-theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel_of_noetherianBase [IsNoetherian Y]
+theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel_of_noetherianBase [AlgebraicGeometry.IsNoetherian Y]
     (hD : IsGenuineTensorFamily (Limits.pullback.snd f g) D)
     (hrestricts : RingedSpace.FiniteTorDimensionRestricts (fourierMukaiInverseImage f g) D)
     (hind : Scheme.Hom.StrictlyPerfectInduction.{u + 1, u})
@@ -639,7 +641,7 @@ theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel_of_noetherianBase [
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (M : DerivedCategory X.Modules) (hM : IsPerfect (X := X.toRingedSpace) M)
     (Θ : ∀ (V : Opens (fourierMukaiInverseImage f g).carrier)
-        (W : Opens (Limits.pullback f g : Scheme.{u}).toRingedSpace.carrier),
+        (W : Opens (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).toRingedSpace.carrier),
         (∀ x, x ∈ V → x ∈ W) →
       DerivedCategory (StrictlyPerfect.OXMod.{u, u}
         ((Limits.pullback f g).toRingedSpace.restrict W.isOpenEmbedding)) ⥤
@@ -662,7 +664,7 @@ theorem isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel_of_noetherianBase [
           ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.snd f g)).obj
             (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
               (Limits.pullback f g).toRingedSpace).tensor.obj A).obj K)))
-    (hK : (Limits.pullback.snd f g).IsPerfectRelativeTo D K) :
+    (hK : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (Limits.pullback.snd f g) D K)) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g K).obj M) :=
   isPerfect_fourierMukai_of_isPerfectRelativeTo_kernel f g D commShift triangulated hD hrestricts
     hind hcl K M hM Θ ΘcommShift Θtriangulated Θunit Θtensor hK
@@ -672,3 +674,4 @@ end RelativelyPerfectNoetherianBase
 end AlgebraicGeometry
 
 end
+end Stacks

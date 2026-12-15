@@ -77,13 +77,15 @@ substack `Curves^{prestable}`), `hopen` and `hR` are arguments.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -134,7 +136,7 @@ theorem exists_mem_genusLocus (X : CurveFamily B hZ)
 
 /-- **The genus loci of a family of curves partition its base.** -/
 theorem disjoint_genusLocus_and_iUnion_genusLocus (X : CurveFamily B hZ) :
-    Pairwise (fun g g' => Disjoint (X.genusLocus g) (X.genusLocus g')) ∧
+    _root_.Pairwise (fun g g' => Disjoint (X.genusLocus g) (X.genusLocus g')) ∧
       ⋃ g, X.genusLocus g = Set.univ :=
   ⟨fun _ _ h => X.disjoint_genusLocus h,
     Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 (exists_mem_genusLocus X x)⟩
@@ -195,7 +197,7 @@ theorem isPrestableCurveFamilyOfFibreGenus_isClosedUnderIsomorphisms (g : ℕ) :
 /-- The category fibred in groupoids `Curves^{prestable}_g` of prestable families of curves of
 genus `g`, a strictly full subcategory of the stack of curves. -/
 noncomputable abbrev curvesPrestableOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsPrestableCurveFamilyOfFibreGenus B hZ g)
     (isPrestableCurveFamilyOfFibreGenus_of_hom B hZ g)
 
@@ -256,7 +258,7 @@ the base of a family of curves `G` such that the family restricted to `V` is pre
 part of each genus locus of `G` lying over `V` is open, given the input `hopen`. -/
 theorem isOpen_inter_genusLocus (hopen : PrestableGenusLociOpen B hZ) (G : CurveFamily B hZ)
     {V : BigFppfOver B integerBase hZ} (j : V ⟶ G.base)
-    (hj : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j))
+    (hj : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j))
     (hpre : ∀ (F : CurveFamily B hZ) (a : F ⟶ G),
       Set.range ((BigFppfOver.toScheme B integerBase hZ).map a.baseMap) ⊆
         Set.range ((BigFppfOver.toScheme B integerBase hZ).map j) → IsPrestableCurveFamily B hZ F)
@@ -266,13 +268,13 @@ theorem isOpen_inter_genusLocus (hopen : PrestableGenusLociOpen B hZ) (G : Curve
   obtain ⟨G₀, φ, h, hφ⟩ := CurveFamily.exists_hom_baseMap_eq G j
   have hφT : T.map φ.baseMap = T.map (eqToHom h) ≫ T.map j := by rw [hφ, T.map_comp]
   have hrange : Set.range (T.map φ.baseMap) = Set.range (T.map j) := by
-    rw [hφT, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    rw [hφT, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       ((ConcreteCategory.bijective_of_isIso (T.map (eqToHom h)).base)).2.range_eq, Set.image_univ]
   have hG₀ : IsPrestableCurveFamily B hZ G₀ := hpre G₀ φ hrange.le
   have himage : T.map φ.baseMap '' G₀.genusLocus g =
       Set.range (T.map j) ∩ G.genusLocus g := by
     rw [genusLocus_eq_preimage φ, Set.image_preimage_eq_range_inter, hrange]
-  have : IsOpenImmersion (T.map φ.baseMap) := by
+  have : AlgebraicGeometry.IsOpenImmersion (T.map φ.baseMap) := by
     rw [hφT]
     infer_instance
   rw [← himage]
@@ -292,7 +294,7 @@ theorem isOpenCurvesLocus_and_hasFibresOfGenus {P : ObjectProperty (CurveFamily 
   set T := BigFppfOver.toScheme B integerBase hZ
   obtain ⟨W, hW, hchar⟩ := hP G
   obtain ⟨V, j, hj, e, he⟩ : ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ G.base),
-      IsOpenImmersion (T.map j) ∧ ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
+      AlgebraicGeometry.IsOpenImmersion (T.map j) ∧ ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
     have h := hW.2.rep.isPullback (𝟙 (yoneda.obj G.base))
     have := h.isIso_fst_of_isIso (inst := IsIso.id _)
     exact ⟨_, hW.2.rep.snd (𝟙 (yoneda.obj G.base)), hW.2.property_snd _,
@@ -333,7 +335,7 @@ subscheme `Ω_g`, and these partition `S`. -/
 theorem prestable_genus_decomposition (hopen : PrestableGenusLociOpen B hZ)
     (G : CurveFamily B hZ) (hG : IsPrestableCurveFamily B hZ G) :
     ∃ Ω : ℕ → Set ((BigFppfOver.toScheme B integerBase hZ).obj G.base),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         ⋃ g, Ω g = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsPrestableCurveFamilyOfFibreGenus B hZ g F ↔
@@ -348,3 +350,4 @@ theorem prestable_genus_decomposition (hopen : PrestableGenusLociOpen B hZ)
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

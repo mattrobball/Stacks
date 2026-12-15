@@ -56,18 +56,20 @@ The functoriality of the assignment is the naturality of that isomorphism, so `m
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on over-categories and full subcategories -/
 
 /-- The property of being of finite presentation, as a property of objects of `Over T`. -/
-def isFinitePresentationOver (T : Scheme.{u}) : ObjectProperty (Over T) :=
+def isFinitePresentationOver (T : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over T) :=
   fun X ↦ FinitePresentation X.hom
 
 /-- Cutting a full subcategory down by a further property is the full subcategory on the
@@ -96,7 +98,7 @@ abbrev IsoComma {A B C : Type (u + 1)} [Category.{u} A] [Category.{u} B] [Catego
     (F : A ⥤ C) (G : B ⥤ C) :=
   (show ObjectProperty (Comma F G) from fun X ↦ IsIso X.hom).FullSubcategory
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- Gluing data for the complement of a finite family of closed points: a scheme of finite
@@ -114,7 +116,7 @@ noncomputable def openComponent :
 
 /-- The projection of a gluing datum to its family of components over the local schemes. -/
 noncomputable def localComponent :
-    glueingData s hs ⥤ ((i : I) → FinitePresentationOver (Spec (S.presheaf.stalk (s i)))) :=
+    glueingData s hs ⥤ ((i : I) → FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk (s i)))) :=
   (show ObjectProperty (Comma (restrictOpenToPuncturedLocals s hs)
       (restrictLocalsToPuncturedLocals s hs)) from fun X ↦ IsIso X.hom).ι ⋙
     Comma.snd _ _
@@ -157,3 +159,4 @@ theorem localComponent_comp_canonicalRestrictionFunctor :
 end AlgebraicGeometry
 
 end
+end Stacks

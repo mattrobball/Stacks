@@ -73,7 +73,7 @@ checking the transports in the coherence proofs and exceeds its heartbeat budget
 
 @[expose] public noncomputable section
 
-open CategoryTheory Bicategory Pseudofunctor PseudoCoherence AlgebraicGeometry
+open CategoryTheory Bicategory Pseudofunctor _root_.Stacks.PseudoCoherence AlgebraicGeometry
 open scoped CategoryTheory.Bicategory
 
 universe u
@@ -256,7 +256,7 @@ of finite étale covers of the corresponding neighbourhood. This is the `stage` 
 `Stacks.FundamentalGroup.FiniteEtaleColimitPresentation`. -/
 def finiteEtaleRestrictionStage (W : Neighborhood X Y) :
     ↑((finiteEtaleRestrictionDiagram X Y).obj W) ≌
-      FiniteEtaleOver (Neighborhood.open X Y W).toScheme :=
+      AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme :=
   PseudoCoherence.Strictification.canonicalStageEquivalence
     (finiteEtaleRestrictionPseudofunctor X Y).val W
 
@@ -288,10 +288,10 @@ the presentation is exactly a cocone on the strict diagram with vertex the finit
 of the closed subscheme, together with its stagewise identification with base change. -/
 def finiteEtaleColimitPresentationOfCocone
     (cocone : Limits.Cocone (finiteEtaleRestrictionDiagram X Y))
-    (coconePointIso : cocone.pt ≅ Cat.of (FiniteEtaleOver Y.subscheme))
+    (coconePointIso : cocone.pt ≅ Cat.of (AlgebraicGeometry.FiniteEtaleOver Y.subscheme))
     (restriction : ∀ W : Neighborhood X Y,
       (finiteEtaleRestrictionStage X Y W).functor ⋙
-          finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
+          AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
         (cocone.ι.app W).toFunctor ⋙ coconePointIso.hom.toFunctor) :
     FiniteEtaleColimitPresentation X Y where
   diagram := finiteEtaleRestrictionDiagram X Y

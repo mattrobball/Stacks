@@ -257,10 +257,11 @@ on `Dualizing.lmul'_comp_includeRight`.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -330,7 +331,7 @@ theorem nonempty_restrictScalars_includeRight_tensor_diagonalObject_iso (R A : T
     (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toRingHom with hp₂
   set Δ : A ⊗[R] A →+* A :=
     (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom
-  have hEP : ((CochainComplex.extendScalars p₂).obj P).KFlat := kFlat_baseChange p₂ P hP
+  have hEP : (Stacks.CochainComplex.KFlat ((CochainComplex.extendScalars p₂).obj P)) := kFlat_baseChange p₂ P hP
   let D := totalDerivedExtensionScalars.{u, u, u} p₂
   have hcomp : IsIso (D.comparison.app P) := D.comparison_isIso_of_kFlat P hP
   let eE : D.functor.obj X ≅
@@ -654,3 +655,4 @@ end
 end Dualizing
 
 end
+end Stacks

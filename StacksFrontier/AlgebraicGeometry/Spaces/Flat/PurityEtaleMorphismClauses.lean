@@ -74,15 +74,17 @@ because a chart square of `f` with target chart postcomposed with `e⁻¹` is a 
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Flatness over the target after an étale morphism of targets -/
 
@@ -130,7 +132,7 @@ transported along the isomorphism; see the implementation notes of this file. -/
 theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre_of_iso
     (V : BigFppfOver B S hS) {X Y : AlgebraicSpaces B S hS} (e : yoneda.obj V ≅ Y.obj)
     (f : X ⟶ Y) (hXdec : IsDecentSpace B S hS X.obj) (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     [SheafOfModules.IsFiniteTypeOnSite F] (s : points B S hS Y.obj)
     (hflat : ∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s →
       IsFlatOverAtPoint B S hS X.property f.hom F t)
@@ -278,3 +280,4 @@ end Clauses
 end AlgebraicGeometry.Space
 
 end
+end Stacks

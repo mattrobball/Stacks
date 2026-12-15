@@ -94,13 +94,15 @@ identification of the representing presheaf with `V` can be used.
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₁ u₁ v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Comparison of two categories over a base -/
 
@@ -116,17 +118,17 @@ comparison isomorphisms fixing the second; and a morphism of first components li
 component being the preimage under the second leg of the conjugate of the first. -/
 noncomputable def fullyFaithfulTwoFibreProductFst (p : A ⥤ C) (q : D ⥤ C) (r : E ⥤ C)
     (G₁ : A ⥤ E) (G₂ : D ⥤ E) (hG₁ : G₁ ⋙ r = p) (hG₂ : G₂ ⋙ r = q)
-    (h₂ : G₂.FullyFaithful) : (TwoFibreProductOver.fst p q r G₁ G₂).FullyFaithful :=
+    (h₂ : G₂.FullyFaithful) : (CategoryTheory.TwoFibreProductOver.fst p q r G₁ G₂).FullyFaithful :=
   haveI := h₂.full
   haveI := h₂.faithful
-  haveI : (TwoFibreProductOver.fst p q r G₁ G₂).Faithful :=
+  haveI : (CategoryTheory.TwoFibreProductOver.fst p q r G₁ G₂).Faithful :=
     ⟨fun {X Y} f g h => by
-      apply TwoFibreProductOver.Hom.ext' h
+      apply CategoryTheory.TwoFibreProductOver.Hom.ext' h
       apply G₂.map_injective
       apply (cancel_epi X.iso.hom).mp
       rw [← f.w, ← g.w]
       exact congrArg (fun a => G₁.map a ≫ Y.iso.hom) h⟩
-  haveI : (TwoFibreProductOver.fst p q r G₁ G₂).Full :=
+  haveI : (CategoryTheory.TwoFibreProductOver.fst p q r G₁ G₂).Full :=
     ⟨fun {X Y} a => by
       subst p q
       change X.x ⟶ Y.x at a
@@ -142,7 +144,7 @@ noncomputable def fullyFaithfulTwoFibreProductFst (p : A ⥤ C) (q : D ⥤ C) (r
         dsimp [b]
         rw [G₂.map_preimage, r.map_comp, r.map_comp, hXm, hYm]
         simp
-      refine ⟨TwoFibreProductOver.Hom.mk' a b hbase ?_, rfl⟩
+      refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b hbase ?_, rfl⟩
       dsimp [b]
       simp⟩
   Functor.FullyFaithful.ofFullyFaithful _
@@ -203,13 +205,13 @@ fully faithful**: a morphism of elements is its base morphism together with a pr
 sections match, and the latter is automatic for a subsingleton-valued presheaf. -/
 noncomputable def fullyFaithfulElementsProjection (P : Cᵒᵖ ⥤ Type*)
     (hP : ∀ X, Subsingleton (P.obj X)) :
-    (presheafOfCategories (P ⋙ typeToCat)).p.FullyFaithful :=
-  haveI : (presheafOfCategories (P ⋙ typeToCat)).p.Faithful :=
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.FullyFaithful :=
+  haveI : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.Faithful :=
     ⟨fun {X Y} f g h => by
       apply Pseudofunctor.CoGrothendieck.Hom.ext _ _ h
       exact @Subsingleton.elim (Discrete.mk X.fiber.as ⟶
         Discrete.mk (P.map f.base.op Y.fiber.as)) inferInstance _ _⟩
-  haveI : (presheafOfCategories (P ⋙ typeToCat)).p.Full :=
+  haveI : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.Full :=
     ⟨fun {X Y} f => by
       refine ⟨⟨f, ?_⟩, rfl⟩
       exact eqToHom (by
@@ -220,7 +222,7 @@ noncomputable def fullyFaithfulElementsProjection (P : Cᵒᵖ ⥤ Type*)
 /-- The objects of the base in the image of the projection from the category of elements of a
 presheaf are those over which the presheaf has a section. -/
 theorem range_elementsProjection_obj (P : Cᵒᵖ ⥤ Type*) :
-    Set.range (presheafOfCategories (P ⋙ typeToCat)).p.obj =
+    Set.range (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.obj =
       {X | Nonempty (P.obj (Opposite.op X))} := by
   ext X
   constructor
@@ -252,7 +254,7 @@ end Comparison
 
 section OpenLocus
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The one geometric input of the open-locus mechanism.**  A 1-morphism `G : 𝒞 ⟶ 𝒟` of
 categories over the big fppf site of `S` *has an open locus* when, for every scheme-valued point
@@ -263,10 +265,10 @@ def HasOpenLocus {𝒞 : BasedCategory.{v₁, u₁} (BigFppfOver B S hS)}
     {𝒟 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)} (G : 𝒞 ⥤ᵇ 𝒟) : Prop :=
   ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒟.obj),
     y ⋙ 𝒟.p = Over.map U.hom →
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Nonempty (T ⟶ V) ↔
-          ∃ a, (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor).obj a = T
+          ∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor).obj a = T
 
 variable {𝒞 : BasedCategory.{v₁, u₁} (BigFppfOver B S hS)}
   {𝒟 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)}
@@ -281,10 +283,10 @@ theorem exists_isOpenImmersion_equivalenceOver_of_hasOpenLocus (G : 𝒞 ⥤ᵇ 
     (hopen : HasOpenLocus B S hS G) (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒟.obj)
     (hy : y ⋙ 𝒟.p = Over.map U.hom) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
-        (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
+        (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
   obtain ⟨V, hV, hVlocus⟩ := hopen U y hy
   refine ⟨V, hV, nonempty_equivalenceOver_of_range_obj_eq _ _
     (fullyFaithfulTwoFibreProductFst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor hy G.w
@@ -319,9 +321,9 @@ theorem exists_iso_yoneda_of_equivalenceOver_of_hasOpenLocus (G : 𝒞 ⥤ᵇ �
     (hy : y ⋙ 𝒟.p = Over.map U.hom)
     (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       Nonempty (P ≅ yoneda.obj V) := by
   obtain ⟨V, hV, hVlocus⟩ := hopen U y hy
   have hfst := (fullyFaithfulTwoFibreProductFst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor hy G.w
@@ -331,9 +333,9 @@ theorem exists_iso_yoneda_of_equivalenceOver_of_hasOpenLocus (G : 𝒞 ⥤ᵇ �
     intro X
     constructor
     intro a b
-    let A' : (presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
-    let D' : (presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
-    obtain ⟨m, hm⟩ := (presheafOfCategories (P ⋙ typeToCat)).p.map_surjective
+    let A' : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
+    let D' : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
+    obtain ⟨m, hm⟩ := (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.map_surjective
       (X := A') (Y := D') (𝟙 X.unop)
     have he : a = P.map m.base.op b := Discrete.eq_of_hom m.fiber
     change m.base = 𝟙 X.unop at hm
@@ -364,8 +366,8 @@ theorem isOpenImmersion_of_hasOpenLocus (G : 𝒞 ⥤ᵇ 𝒟)
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
-          (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒞.p 𝒟.p y G.toFunctor)
+          (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsOpenImmersion B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom := by
@@ -380,7 +382,7 @@ end OpenLocus
 
 section ObjectProperty
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒟 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)) (Q : ObjectProperty 𝒟.obj)
 
 /-- The full subcategory of a category over the big fppf site cut out by a property of its
@@ -412,7 +414,7 @@ theorem image_twoFibreProductFst_objectPropertyInclusion
     (hiso : Q.IsClosedUnderIsomorphisms) (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒟.obj) (hy : y ⋙ 𝒟.p = Over.map U.hom)
     (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom)
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (objectPropertySubcategory B S hS 𝒟 Q).p 𝒟.p y
         (objectPropertyInclusion B S hS 𝒟 Q).toFunctor).obj a = T) ↔ Q (y.obj T) := by
   constructor
@@ -434,7 +436,7 @@ property. -/
 def HasOpenObjectPropertyLocus : Prop :=
   ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒟.obj),
     y ⋙ 𝒟.p = Over.map U.hom →
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T)
 
 /-- An open locus for a property of the objects is an open locus for the inclusion of the full
@@ -465,10 +467,10 @@ theorem isOpenImmersion_objectPropertyInclusion
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (objectPropertySubcategory B S hS 𝒟 Q).p 𝒟.p y
             (objectPropertyInclusion B S hS 𝒟 Q).toFunctor)
-          (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsOpenImmersion B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom :=
@@ -482,3 +484,4 @@ end ObjectProperty
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

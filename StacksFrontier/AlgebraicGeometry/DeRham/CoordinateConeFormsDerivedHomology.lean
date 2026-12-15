@@ -47,7 +47,7 @@ source's proof.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
@@ -61,7 +61,7 @@ open Stacks.AlgebraicGeometry.ProjAndSpec
 open Stacks.AlgebraicGeometry.ProjAndSpecTruncation (truncationConeData)
 
 /-- The cone projection `π : L ⟶ P`. -/
-abbrev coneProjection := pi (truncationConeData (yGrading R m n))
+abbrev coneProjection := AlgebraicGeometry.ProjAndSpec.pi (truncationConeData (yGrading R m n))
 
 /-- The zero section `0 : P ⟶ L`. -/
 abbrev coneZeroSection := zeroSection (truncationConeData (yGrading R m n))
@@ -87,15 +87,15 @@ instance quasiSeparated_coneToAmbient : QuasiSeparated (coneToAmbient R m n) := 
 
 /-- `Ω^a_{L/S}` is quasi-coherent. -/
 instance isQuasicoherent_coneForms (a : ℕ) :
-    (Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)).IsQuasicoherent :=
-  Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)).IsQuasicoherent :=
+  AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
 
 /-- `0_*Ω^a_{P/S}` is quasi-coherent. -/
 instance isQuasicoherent_coneZeroSectionForms (a : ℕ) :
     ((Scheme.Modules.pushforward (coneZeroSection R m n)).obj
-      (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))).IsQuasicoherent :=
   AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward _ _
-    (Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a)
+    (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a)
 
 section Derived
 
@@ -111,7 +111,7 @@ theorem coneFormsDerivedComparison_eq (a : ℤ) :
     coneFormsDerivedComparison R m n a =
       Stacks.DeRham.formsDerivedComparisonOf (coneToAmbient R m n) (coneZeroSection R m n)
         (coneBundleToCentre R m n) (coneCentreToAmbient R m n) (zeroSection_toShHom_comp R m n)
-        (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a)
         (coneFormsRestriction R m n a) :=
   rfl
 
@@ -125,7 +125,7 @@ theorem isIso_homology_coneFormsDerivedComparison_of_isIso (a : ℕ) (q : ℕ)
   have := Stacks.DeRham.isIso_homology_formsDerivedComparisonOf_of_isIso_rightDerived
     (coneToAmbient R m n) (coneZeroSection R m n) (coneBundleToCentre R m n)
     (coneCentreToAmbient R m n) (zeroSection_toShHom_comp R m n)
-    (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))
     (coneFormsRestriction R m n (a : ℤ)) q h
   rw [coneFormsDerivedComparison_eq]
   exact this

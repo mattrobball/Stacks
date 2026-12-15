@@ -56,7 +56,7 @@ sections are available.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span)
 open Stacks.ProjectiveSpace.Cohomology
 open Stacks.RingTheory.HomogeneousQuotient (quotientGrading quotientMk)
@@ -107,7 +107,7 @@ theorem fermatModelIso_hom_toSpec :
       (Proj.toSpecZero (homogeneousSubmodule (Fin 3) k) ≫
         Spec.map (CommRingCat.ofHom ((GradedRing.projZeroRingHom'
           (homogeneousSubmodule (Fin 3) k)).comp (algebraMap k (MvPolynomial (Fin 3) k)))))
-  rw [key, Spec.map_comp, ← Category.assoc, ← Proj.map_toSpecZero, Category.assoc]
+  rw [key, Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Proj.map_toSpecZero, Category.assoc]
 
 /-- The structure morphism of the Fermat cubic through its plane curve model. -/
 theorem fermatModelIso_inv_toSpec :
@@ -118,11 +118,11 @@ theorem fermatModelIso_inv_toSpec :
 
 /-- The Fermat cubic is nonzero. -/
 theorem fermatCubic_ne_zero : fermatCubic k ≠ 0 := fun h =>
-  not_X_dvd_fermat k 0 (show (X 0 : MvPolynomial (Fin 3) k) ∣ fermatCubic k by
+  not_X_dvd_fermat k 0 (show (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 3) k) ∣ fermatCubic k by
     rw [h]; exact dvd_zero _)
 
 /-- The coordinate `T₀` does not divide the Fermat cubic. -/
-theorem not_X_zero_dvd_fermatCubic : ¬ (X 0 : MvPolynomial (Fin 3) k) ∣ fermatCubic k :=
+theorem not_X_zero_dvd_fermatCubic : ¬ (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 3) k) ∣ fermatCubic k :=
   not_X_dvd_fermat k 0
 
 /-- The Fermat cubic lies in the degree-three homogeneous submodule. -/
@@ -136,7 +136,7 @@ theorem ker_embedding_fermatModel :
     (Stacks.Models.PlaneCurveModel.embedding (fermatCubic k)
         (fermatCubic_isHomogeneous k)).ker =
       AlgebraicGeometry.zeroScheme
-        (Proj (homogeneousSubmodule (Fin 3) k))
+        (AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) k))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule
           (homogeneousSubmodule (Fin 3) k) ((3 : ℕ) : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection
@@ -151,7 +151,7 @@ theorem ker_embedding_fermatModel :
 /-- **`dim_k H⁰(E, 𝒪_E) = 1`** for the plane curve model of the Fermat cubic, from the sequence
 `0 → 𝒪(-3) → 𝒪 → 𝒪_E → 0` on `ℙ²_k`. -/
 theorem finrank_structureSheafCohomology_zero_fermatModelToSpec :
-    Module.finrank k (structureSheafCohomology (fermatModelToSpec k) 0) = 1 := by
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology (fermatModelToSpec k) 0) = 1 := by
   obtain ⟨e⟩ := nonempty_structureSheafCohomologyIsoTwistCohomologyZero k 2 0 3
     (Stacks.Models.PlaneCurveModel.embedding (fermatCubic k) (fermatCubic_isHomogeneous k))
     ⟨fermatCubic k, fermatCubic_mem_homogeneousSubmodule k⟩ (fermatCubic_ne_zero k)
@@ -168,7 +168,7 @@ theorem isIso_globalSections_fermatModel (hk : ringChar k ≠ 3) :
   have hne : Nonempty ((⊤ : (fermatModel k).Opens) : Type u) :=
     ⟨⟨(fermatModelIso k).hom z, trivial⟩⟩
   refine Stacks.Models.isIso_constants_of_finrank_globalSections_eq_one (fermatModelToSpec k) ?_
-  rw [← finrank_structureSheafCohomology_zero_eq_finrank_globalSections k (fermatModelToSpec k),
+  rw [← AlgebraicGeometry.finrank_structureSheafCohomology_zero_eq_finrank_globalSections k (fermatModelToSpec k),
     finrank_structureSheafCohomology_zero_fermatModelToSpec k]
 
 /-- **`H⁰(E, 𝒪_E) = k`** for the Fermat cubic, in characteristic not three. -/
@@ -185,12 +185,12 @@ theorem isIso_globalSections_fermatCurve (hk : ringChar k ≠ 3) :
 /-- **The Fermat cubic is geometrically integral over `k`** (Stacks 0E81) when the characteristic
 of `k` is not three: it is smooth and proper of dimension one with `H⁰(E, 𝒪_E) = k`. -/
 theorem geometricallyIntegral_fermatCurveToSpec (hk : ringChar k ≠ 3) :
-    GeometricallyIntegral (fermatCurveToSpec k) := by
+    AlgebraicGeometry.GeometricallyIntegral (fermatCurveToSpec k) := by
   have h : (Smooth (fermatCurveToSpec k) ∧ topologicalKrullDim (fermatCurve k) = 1 ∧
         IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (fermatCurveToSpec k).appTop)) ↔
       (Smooth (fermatCurveToSpec k) ∧ topologicalKrullDim (fermatCurve k) = 1 ∧
-        GeometricallyIntegral (fermatCurveToSpec k)) :=
-    (smooth_dimOne_tfae_geometricallyConnected_isCurve_algebraicClosure k
+        AlgebraicGeometry.GeometricallyIntegral (fermatCurveToSpec k)) :=
+    (AlgebraicGeometry.smooth_dimOne_tfae_geometricallyConnected_isCurve_algebraicClosure k
       (fermatCurveToSpec k)).out 1 3
   exact (h.mp ⟨smooth_fermatCurveToSpec_of_three_ne_zero (three_ne_zero_of_ringChar_ne_three hk),
     topologicalKrullDim_fermatCurve k, isIso_globalSections_fermatCurve k hk⟩).2.2

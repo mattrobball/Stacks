@@ -61,36 +61,36 @@ variable {X : Scheme.{u}} (V : X.Modules) (φ : V ⟶ SheafOfModules.unit X.ring
 
 /-- **The Koszul contraction `⋀ⁿ⁺¹ 𝒱 ⟶ ⋀ⁿ 𝒱`** against `φ : 𝒱 ⟶ 𝒪_X`, on the scheme-level exterior
 powers. -/
-def koszulContraction (n : ℕ) :
-    exteriorPower V ((n + 1 : ℕ) : ℤ) ⟶ exteriorPower V ((n : ℕ) : ℤ) :=
-  SheafOfModules.exteriorContraction (Osharp := X.sheaf) V (exteriorAlgebra V)
-    (exteriorGenerator V) (isExteriorAlgebra_exteriorAlgebra V) φ n
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction (n : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n + 1 : ℕ) : ℤ) ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ) :=
+  Stacks.SheafOfModules.exteriorContraction (Osharp := X.sheaf) V (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra V)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator V) (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra V) φ n
 
 /-- Two successive Koszul contractions compose to zero. -/
-theorem koszulContraction_comp (n : ℕ) :
-    koszulContraction V φ (n + 1) ≫ koszulContraction V φ n = 0 :=
-  SheafOfModules.exteriorContraction_comp_exteriorContraction (Osharp := X.sheaf) V
-    (exteriorAlgebra V) (exteriorGenerator V) (isExteriorAlgebra_exteriorAlgebra V) φ n
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction_comp (n : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ (n + 1) ≫ Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ n = 0 :=
+  Stacks.SheafOfModules.exteriorContraction_comp_exteriorContraction (Osharp := X.sheaf) V
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra V) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator V) (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra V) φ n
 
 /-- **The Koszul complex of `φ : 𝒱 ⟶ 𝒪_X`**, indexed homologically: `⋀ⁿ 𝒱` in degree `n`, with
 the contraction against `φ` as differential (Stacks 062K). -/
-def koszulChain : ChainComplex X.Modules ℕ :=
-  ChainComplex.of (fun n => exteriorPower V ((n : ℕ) : ℤ)) (koszulContraction V φ)
-    (koszulContraction_comp V φ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain : ChainComplex X.Modules ℕ :=
+  ChainComplex.of (fun n => Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ)) (Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction V φ)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.koszulContraction_comp V φ)
 
 /-- **The Koszul complex of `φ : 𝒱 ⟶ 𝒪_X` in cohomological degrees `≤ 0`**: `⋀ⁿ 𝒱` sits in
 degree `-n`, and the terms in positive degrees are zero. -/
-def koszulComplex : CochainComplex X.Modules ℤ :=
-  (koszulChain V φ).extend ComplexShape.embeddingDownNat
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.koszulComplex : CochainComplex X.Modules ℤ :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).extend ComplexShape.embeddingDownNat
 
 /-- The term of the Koszul complex in degree `-n` is `⋀ⁿ 𝒱`. -/
-def koszulComplexXIso (n : ℕ) {m : ℤ} (hm : -(n : ℤ) = m) :
-    (koszulComplex V φ).X m ≅ exteriorPower V ((n : ℕ) : ℤ) :=
-  (koszulChain V φ).extendXIso ComplexShape.embeddingDownNat hm
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.koszulComplexXIso (n : ℕ) {m : ℤ} (hm : -(n : ℤ) = m) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.koszulComplex V φ).X m ≅ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ) :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).extendXIso ComplexShape.embeddingDownNat hm
 
 /-- The terms of the Koszul complex in positive degrees are zero. -/
-theorem isZero_koszulComplex_X {m : ℤ} (hm : 0 < m) : IsZero ((koszulComplex V φ).X m) :=
-  (koszulChain V φ).isZero_extend_X ComplexShape.embeddingDownNat m fun n h => by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isZero_koszulComplex_X {m : ℤ} (hm : 0 < m) : IsZero ((Stacks.AlgebraicGeometry.Scheme.Modules.koszulComplex V φ).X m) :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.koszulChain V φ).isZero_extend_X ComplexShape.embeddingDownNat m fun n h => by
     simp only [ComplexShape.embeddingDownNat_f] at h
     omega
 
@@ -158,26 +158,26 @@ theorem koszulRank_of_pos {m : ℤ} (hm : 0 < m) : koszulRank r m = 0 := by
 /-- The terms of the Koszul complex are finite locally free of the ranks `koszulRank`. -/
 theorem isFiniteLocallyFreeOfRank_koszulComplex (m : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.koszulComplex V φ).X m) (koszulRank r m) := by
+      ((AlgebraicGeometry.Scheme.Modules.koszulComplex V φ).X m) (koszulRank r m) := by
   by_cases hm : m ≤ 0
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, -(n : ℤ) = m := ⟨(-m).toNat, by omega⟩
     rw [koszulRank_neg]
-    have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
     exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (Scheme.Modules.koszulComplexXIso V φ n rfl).symm inferInstance
+      (AlgebraicGeometry.Scheme.Modules.koszulComplexXIso V φ n rfl).symm inferInstance
   · rw [koszulRank_of_pos r (by omega)]
     exact AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero
-      (Scheme.Modules.isZero_koszulComplex_X V φ (by omega))
+      (AlgebraicGeometry.Scheme.Modules.isZero_koszulComplex_X V φ (by omega))
 
 /-- The total Chern class of a term of the Koszul complex is that of the exterior power. -/
 theorem totalChern_koszulComplex_X (n : ℕ) (_hn : n ≤ r) :
     letI := isFiniteLocallyFreeOfRank_koszulComplex V φ r (-(n : ℤ))
-    letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    totalChern C sY ((Scheme.Modules.koszulComplex V φ).X (-(n : ℤ))) (koszulRank r (-(n : ℤ))) =
-      totalChern C sY (Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ)) (r.choose n) := by
+    letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+    totalChern C sY ((AlgebraicGeometry.Scheme.Modules.koszulComplex V φ).X (-(n : ℤ))) (koszulRank r (-(n : ℤ))) =
+      totalChern C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V ((n : ℕ) : ℤ)) (r.choose n) := by
   let := isFiniteLocallyFreeOfRank_koszulComplex V φ r (-(n : ℤ))
-  let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-  exact totalChern_congr C sY (Scheme.Modules.koszulComplexXIso V φ n rfl) (koszulRank_neg r n)
+  let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
+  exact totalChern_congr C sY (AlgebraicGeometry.Scheme.Modules.koszulComplexXIso V φ n rfl) (koszulRank_neg r n)
 
 /-- `[-r, 0] ⊆ ℤ` is the image of `range (r + 1)` under `m ↦ -m`. -/
 private theorem Icc_neg_natCast_zero_eq_map_range (r : ℕ) :
@@ -193,12 +193,12 @@ open scoped IsMulCommutative in
 Chern class of Stacks 0ESZ of the Koszul complex, multiplied by the product of the `c(⋀ⁿ 𝒱)` over
 odd `n`, is the product over even `n`. -/
 theorem complexChernBounded_koszulComplex_mul :
-    complexChernBounded C sY (Scheme.Modules.koszulComplex V φ) (koszulRank r)
+    complexChernBounded C sY (AlgebraicGeometry.Scheme.Modules.koszulComplex V φ) (koszulRank r)
         (isFiniteLocallyFreeOfRank_koszulComplex V φ r) *
       ((altChernOdd C sY V r : chernTotalSubring C sY) : TotalChowClass C sY) =
     ((altChernEven C sY V r : chernTotalSubring C sY) : TotalChowClass C sY) := by
   classical
-  set K := Scheme.Modules.koszulComplex V φ
+  set K := AlgebraicGeometry.Scheme.Modules.koszulComplex V φ
   have hK := isFiniteLocallyFreeOfRank_koszulComplex V φ r
   let u : ℤ → (TotalChowClass C sY)ˣ := fun n =>
     (let := hK n; totalChernUnit C sY (K.X n) (koszulRank r n))
@@ -243,8 +243,8 @@ theorem complexChernBounded_koszulComplex_mul :
       rw [Int.negOnePow_neg, Int.negOnePow_odd _ ho,
         Units.val_neg, Units.val_one, zpow_neg_one]
   have hsub : ∀ S : Finset ℕ, S ⊆ range (r + 1) →
-      ((∏ m ∈ S, (let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
-          chernTotal C sY (Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
+      ((∏ m ∈ S, (let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
+          chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
           chernTotalSubring C sY) : TotalChowClass C sY) =
         (((∏ m ∈ S, c' m : G) : (TotalChowClass C sY)ˣ) : TotalChowClass C sY) := by
     intro S
@@ -263,22 +263,22 @@ theorem complexChernBounded_koszulComplex_mul :
 open scoped IsMulCommutative in
 /-- The degree-`0` component of a product of total Chern classes is `1`. -/
 theorem apply_zero_prod_chernTotal (S : Finset ℕ) :
-    ((∏ m ∈ S, (letI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
-        chernTotal C sY (Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
+    ((∏ m ∈ S, (letI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r m
+        chernTotal C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (m : ℤ)) (r.choose m)) :
         chernTotalSubring C sY) : TotalChowClass C sY) 0 = (1 : TotalChowClass C sY) 0 := by
   classical
   induction S using Finset.induction_on with
   | empty => rw [prod_empty, Subring.coe_one]
   | insert a S ha ih =>
       rw [prod_insert ha, Subring.coe_mul]
-      let := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r a
+      let := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r a
       exact TotalChowClass.mul_apply_zero_eq_one
-        (totalChern_apply_zero C sY (Scheme.Modules.exteriorPower V (a : ℤ)) (r.choose a)) ih
+        (totalChern_apply_zero C sY (AlgebraicGeometry.Scheme.Modules.exteriorPower V (a : ℤ)) (r.choose a)) ih
 
 /-- The components of `c(K) - 1` in the degrees `≤ r` are those of `c_+ - c_-`. -/
 theorem homComponent_complexChernBounded_koszulComplex_sub_one {t : ℕ} (ht : t ≤ r) :
     TotalChowClass.homComponent t
-        (complexChernBounded C sY (Scheme.Modules.koszulComplex V φ) (koszulRank r)
+        (complexChernBounded C sY (AlgebraicGeometry.Scheme.Modules.koszulComplex V φ) (koszulRank r)
           (isFiniteLocallyFreeOfRank_koszulComplex V φ r) - 1) =
       TotalChowClass.homComponent t
         ((altChernEven C sY V r - altChernOdd C sY V r : chernTotalSubring C sY) :
@@ -297,7 +297,7 @@ vanishes. -/
 theorem homComponent_complexChernBounded_koszulComplex_of_lt {t : ℕ} (ht0 : 0 < t)
     (ht : t < r) :
     TotalChowClass.homComponent t
-        (complexChernBounded C sY (Scheme.Modules.koszulComplex V φ) (koszulRank r)
+        (complexChernBounded C sY (AlgebraicGeometry.Scheme.Modules.koszulComplex V φ) (koszulRank r)
           (isFiniteLocallyFreeOfRank_koszulComplex V φ r)) = 0 := by
   have h := homComponent_complexChernBounded_koszulComplex_sub_one C sY V φ r ht.le
   rw [map_sub, TotalChowClass.homComponent_one, ite_eq_right (by omega), sub_zero] at h
@@ -308,7 +308,7 @@ component of the total Chern class of the Koszul complex of `φ : 𝒱 ⟶ 𝒪_
 is `-(r - 1)! c_r(𝒱)`. -/
 theorem homComponent_complexChernBounded_koszulComplex_rank (hr : r ≠ 0) :
     TotalChowClass.homComponent r
-        (complexChernBounded C sY (Scheme.Modules.koszulComplex V φ) (koszulRank r)
+        (complexChernBounded C sY (AlgebraicGeometry.Scheme.Modules.koszulComplex V φ) (koszulRank r)
           (isFiniteLocallyFreeOfRank_koszulComplex V φ r)) =
       -((r - 1).factorial • TotalChowClass.homComponent r (totalChern C sY V r)) := by
   have h := homComponent_complexChernBounded_koszulComplex_sub_one C sY V φ r le_rfl

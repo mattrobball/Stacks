@@ -42,22 +42,22 @@ universe u
 
 namespace Stacks.EtaleCohomology.ConstantSections
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y) (M : AddCommGrpCat.{u + 1})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y) (M : AddCommGrpCat.{u + 1})
 
 /-- The constant abelian presheaf on the size-bounded small étale site of `Y` is the restriction
 of the constant abelian sheaf on the one-universe model of the small étale site of `Y`. -/
 def boundedIsoRestriction :
-    ((constantSheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M).obj ≅
-      (SmallEtale.toEtaleSite B Y hY ⋙ AsSmall.up).op ⋙
+    ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M).obj ≅
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY ⋙ AsSmall.up).op ⋙
         ((constantSheaf (MayerVietoris.topology Y) AddCommGrpCat.{u + 1}).obj M).obj :=
-  (sheafToPresheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).mapIso
-      ((equivCommuteConstant' (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}
-        Y.smallEtaleTopology (SmallEtale.toEtaleSite B Y hY)
-        (SmallEtale.finalIsTerminal B Y hY)
+  (sheafToPresheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).mapIso
+      ((equivCommuteConstant' (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}
+        Y.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY)
         (have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
           ⟨fun _ => inferInstance⟩
         MorphismProperty.Over.mkIdTerminal _ _)).app M) ≪≫
-    Functor.isoWhiskerLeft (SmallEtale.toEtaleSite B Y hY).op
+    Functor.isoWhiskerLeft (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).op
       ((sheafToPresheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).mapIso
         ((equivCommuteConstant' Y.smallEtaleTopology AddCommGrpCat.{u + 1}
           (MayerVietoris.topology Y) (AsSmall.up : Y.Etale ⥤ MayerVietoris.Site Y)
@@ -71,10 +71,10 @@ def boundedIsoRestriction :
 are the locally constant maps**, over the objects coming from the size-bounded small étale site
 of Stacks 021B. -/
 def boundedIsoLocallyConstant :
-    (SmallEtale.toScheme B Y hY).op ⋙ locallyConstantMapsAb.{u, u + 1} (ToType M) ≅
-      (SmallEtale.toEtaleSite B Y hY ⋙ AsSmall.up).op ⋙
+    (AlgebraicGeometry.SmallEtale.toScheme B Y hY).op ⋙ AlgebraicGeometry.locallyConstantMapsAb.{u, u + 1} (ToType M) ≅
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY ⋙ AsSmall.up).op ⋙
         ((constantSheaf (MayerVietoris.topology Y) AddCommGrpCat.{u + 1}).obj M).obj :=
-  (constantSheafIsoLocallyConstantMapsAb_smallEtale_presheaf.{u, u + 1} B Y hY
+  (AlgebraicGeometry.constantSheafIsoLocallyConstantMapsAb_smallEtale_presheaf.{u, u + 1} B Y hY
     (ToType M)).symm ≪≫ boundedIsoRestriction B Y hY M
 
 /-! ### Open subschemes -/
@@ -88,7 +88,7 @@ def opensIsoLocallyConstant (U : Y.Opens) :
       ((constantSheaf (MayerVietoris.topology Y) AddCommGrpCat.{u + 1}).obj M).obj.obj
         (op ((MayerVietoris.opensToSite Y).obj U)) :=
   (boundedIsoLocallyConstant B Y hY M).app
-    (op ((SmallEtale.opensToSmallEtale B Y hY).obj U))
+    (op ((AlgebraicGeometry.SmallEtale.opensToSmallEtale B Y hY).obj U))
 
 /-- **The identifications of sections with locally constant maps are compatible with
 restriction**: restricting the section attached to a locally constant map on `V` along an
@@ -103,7 +103,7 @@ theorem opensIsoLocallyConstant_naturality {U V : Y.Opens} (hUV : U ≤ V)
         (LocallyConstant.comap ⟨fun p ↦ ⟨p.val, hUV p.property⟩,
           Continuous.subtype_mk continuous_subtypeVal _⟩ z) := by
   have h := (boundedIsoLocallyConstant B Y hY M).hom.naturality_apply
-    (Quiver.Hom.op ((SmallEtale.opensToSmallEtale B Y hY).map (homOfLE hUV))) z
+    (Quiver.Hom.op ((AlgebraicGeometry.SmallEtale.opensToSmallEtale B Y hY).map (homOfLE hUV))) z
   refine Eq.trans h.symm ?_
   congr 1
   exact LocallyConstant.ext fun p ↦ congrArg z (Scheme.homOfLE_apply' hUV p.val p.property)

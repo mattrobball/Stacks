@@ -57,17 +57,19 @@ surjectivity of the relations over an affine chart, which is what fills the kern
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The algebra step, with the comparison constructed -/
 
@@ -125,7 +127,7 @@ theorem nonempty_linearEquiv_baseChange_of_rightExact
 
 /-! ### The sections of a presented module over an affine chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The generating sections of a global presentation are surjective on the sections over an
@@ -133,8 +135,8 @@ affine étale chart.**  A free module is cartesian on affine charts and so is a 
 module, and an epimorphism between two such is surjective on the sections over an affine
 chart. -/
 theorem surjective_generators_app_of_isAffine {M : Modules.{u, u} B S hS F hF}
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (P.generators.π.val.app (op W)) :=
   surjective_val_app_of_epi_of_isCartesianOnAffineCharts P.generators.π inferInstance
     (isCartesianOnAffineCharts_free _)
@@ -145,8 +147,8 @@ generators, over an affine étale chart.**  The kernel of the generating map is 
 affine charts by the kernel clause, which is unconditional, and the relations are an
 epimorphism onto it from a free module. -/
 theorem surjective_relations_app_of_isAffine {M : Modules.{u, u} B S hS F hF}
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (P.relations.π.val.app (op W)) :=
   surjective_val_app_of_epi_of_isCartesianOnAffineCharts P.relations.π inferInstance
     (isCartesianOnAffineCharts_free _)
@@ -162,8 +164,8 @@ Exactness of that inclusion with the generators holds over every object of the s
 the kernel, which is
 `AlgebraicGeometry.Space.surjective_relations_app_of_isAffine`. -/
 theorem exact_app_of_presentation {M : Modules.{u, u} B S hS F hF}
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Exact ((P.relations.π ≫ kernel.ι P.generators.π).val.app (op W))
       (P.generators.π.val.app (op W)) := by
   have h0 := SheafOfModules.exact_kernel_ι_val_app P.generators.π (op W)
@@ -183,3 +185,4 @@ theorem exact_app_of_presentation {M : Modules.{u, u} B S hS F hF}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,6 +32,7 @@ every chart lies in `D^{≤ n}` lies itself in `D^{≤ n}`.
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -40,9 +41,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,7 +52,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The derived dual of a perfect object commutes with derived pullback.** For a morphism
 `f : X ⟶ Y` of algebraic spaces and `E ∈ D(𝒪_Y)` perfect, `Lf^*(E^∨) ≅ (Lf^*E)^∨`: the map of
@@ -92,3 +94,4 @@ theorem isLE_of_forall_covering_isLE_smallEtaleDerivedModulePullback_chartToSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -26,35 +26,37 @@ height-one primes of `A` over `ξ`, and along each branch the identity is
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing Stacks.Chow
+open _root_.CategoryTheory _root_.Opposite _root_.IsLocalRing Stacks.Chow
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X)
 
 /-- The scheme of the base change `V ×_X Z` of an affine chart is affine, the projection to `V`
 being a closed immersion. -/
-theorem PrimeDivisor.isAffine_chartScheme_baseChangeChart (hV : IsAffine (chartScheme V)) :
-    IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)) := by
+theorem PrimeDivisor.isAffine_chartScheme_baseChangeChart (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
+    AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)) := by
   have := Z.isClosedImmersion_baseChangeChartProj B S hS hX V
-  exact isAffine_of_isAffineHom (Z.baseChangeChartProj B S hS hX V)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (Z.baseChangeChartProj B S hS hX V)
 
 /-- The scheme of `V ×_X Z` is locally Noetherian when `Z` is. -/
 theorem PrimeDivisor.isLocallyNoetherian_chartScheme_baseChangeChart
     (hNZ : HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :
-    IsLocallyNoetherian (chartScheme (Z.baseChangeChart B S hS hX V)) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :
+    AlgebraicGeometry.IsLocallyNoetherian (chartScheme (Z.baseChangeChart B S hS hX V)) :=
   (exists_atlas_iff_forall_etale B S hS Z.subspace.toFunctor
-    (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y) Z.closed.1).mp hNZ
+    (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y) Z.closed.1).mp hNZ
     (Z.baseChangeChart B S hS hX V).obj.left (Z.baseChangeChart B S hS hX V).obj.hom
     (Z.baseChangeChart B S hS hX V).property
 
@@ -70,11 +72,11 @@ theorem finsum_mul_sub_mul_sub {ι : Type*} [Finite ι] (o₁ o₂ : ℤ) (x y z
 section Orders
 
 variable (hdec : IsDecentSpace B S hS X)
-    (hNX : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hNX : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hdecZ : IsDecentSpace B S hS Z.subspace.toFunctor)
     (hNZ : HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (hV : IsAffine (chartScheme V))
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
@@ -158,9 +160,9 @@ theorem PrimeDivisor.orderOfVanishingSection_henselianUnitRestriction_eq_finsum
 /-- **The order of a rational function of `Z` along a prime divisor `P` of `Z`, as a sum over the
 branches of `V ×_X Z` at a point `y` over the generic point of `P`.** -/
 theorem PrimeDivisor.ordRationalFunction_eq_finsum_branch
-    [IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
     (P : PrimeDivisor B S hS Z.subspace.toFunctor)
     (y : (Z.baseChangeChart B S hS hX V).obj.left.left.obj)
     (hy : chartSchemeToPoints B S hS Z.subspace.toFunctor (Z.baseChangeChart B S hS hX V) y =
@@ -256,11 +258,11 @@ end Orders
 section Member
 
 variable (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hNX : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hNX : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hdecZ : IsDecentSpace B S hS Z.subspace.toFunctor)
     (hNZ : HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (hV : IsAffine (chartScheme V))
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
@@ -391,15 +393,15 @@ theorem PrimeDivisor.keyFormula_member_eq_neg_finsum
                 (heightOneFractionMap (heightOnePrimeOfIdeal B S hS V _ 𝔮.val)).toMonoidHom a)
             (Units.map (heightOneFractionMap (heightOnePrimeOfIdeal B S hS V _ 𝔮.val)).toMonoidHom
               b)) := by
-  have : IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
     Z.isAffine_chartScheme_baseChangeChart B S hS hX V hV
-  have : IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
     Z.isReduced_chartScheme_baseChangeChart B S hS hX V
-  have : IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj :=
     Z.isLocallyNoetherian_chartScheme_baseChangeChart B S hS hX V hNZ
-  have : IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)) :=
     Z.isAffine_chartScheme_baseChangeChart B S hS hX V hV
-  have : IsLocallyNoetherian (chartScheme (Z.baseChangeChart B S hS hX V)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme (Z.baseChangeChart B S hS hX V)) :=
     Z.isLocallyNoetherian_chartScheme_baseChangeChart B S hS hX V hNZ
   have := henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
   have := Z.isNoetherianRing_genericHenselianLocalRing B S hS hX hdec hInt hNX
@@ -532,3 +534,4 @@ end Member
 end AlgebraicGeometry.Space
 
 end
+end Stacks

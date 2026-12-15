@@ -32,9 +32,10 @@ shape in which the point test of **Stacks 03YK** reads a property of morphisms o
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -101,3 +102,4 @@ theorem formallyUnramifiedCharts_iff_of_cartesianSquareOfThickeningHoms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

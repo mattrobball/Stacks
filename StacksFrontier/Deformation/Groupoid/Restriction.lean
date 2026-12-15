@@ -28,12 +28,13 @@ object `T` of `C` by the source, target and composition of `(U, R, s, t, c)` at 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Restriction of a groupoid in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w x y
 
 namespace GroupoidInFunctors
@@ -87,3 +88,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

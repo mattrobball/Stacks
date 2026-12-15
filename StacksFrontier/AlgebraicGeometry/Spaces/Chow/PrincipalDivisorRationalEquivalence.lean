@@ -53,15 +53,17 @@ Stacks 0ENK, therefore compares the ingredients of the order of vanishing along 
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe v u
 
 /-! ### The order of vanishing along a ring isomorphism -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **The order of vanishing is invariant under ring isomorphism.** For a ring isomorphism
 `φ : A ≃ B` of Noetherian local rings of dimension at most one, the order of vanishing of the
@@ -112,6 +114,7 @@ theorem ordTotalFracInt_ringEquivOfRingEquiv {A B : Type*} [CommRing A] [CommRin
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -119,7 +122,7 @@ attribute [local instance] pointTopology
 
 section Top
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hint : IsIntegralSpace B S hS X)
 
@@ -156,7 +159,7 @@ end Top
 
 section FunctionField
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y)
@@ -383,3 +386,4 @@ end RationallyTrivial
 end AlgebraicGeometry.Space
 
 end
+end Stacks

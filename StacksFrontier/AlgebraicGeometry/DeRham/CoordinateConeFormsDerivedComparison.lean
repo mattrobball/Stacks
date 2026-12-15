@@ -37,7 +37,7 @@ the projective bundle and its inclusion by the zero section, as in the source.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle (unit compIso)
 
 universe u
@@ -60,13 +60,13 @@ theorem zeroSection_comp_coneToAmbient :
 /-- **The restriction of forms to the zero section** `Ω^a_{L/S} ⟶ 0_*Ω^a_{P/S}`: the
 comparison map on direct images of forms along `0 : P ⟶ L`. -/
 def coneFormsRestriction (a : ℤ) :
-    Scheme.Hom.relativeDifferentialForms (coneToBase R m n) a ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) a ⟶
       (Scheme.Modules.pushforward (zeroSection (truncationConeData (yGrading R m n)))).obj
-        (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a) :=
-  Scheme.Hom.formsDirectImageComparison (zeroSection (truncationConeData (yGrading R m n)))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a) :=
+  AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (zeroSection (truncationConeData (yGrading R m n)))
       (coneToBase R m n) a ≫
     (Scheme.Modules.pushforward (zeroSection (truncationConeData (yGrading R m n)))).map
-      (eqToHom (congrArg (fun π => Scheme.Hom.relativeDifferentialForms π a)
+      (eqToHom (congrArg (fun π => AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π a)
         (by simp only [coneToBase, coneBundleToBase, coneCentreToBase, ← Category.assoc,
           zeroSection_comp_coneToAmbient])))
 
@@ -83,7 +83,7 @@ abbrev coneFormsDerivedObj (a : ℤ) :
     DerivedCategory (ModuleSheaves (Stacks.DeRham.coordinateAmbient R m n).toRingedSpace) :=
   (derivedPushforward (coneToAmbient R m n).toLRSHom.toShHom).obj
     (DerivedCategory.Q.obj (Stacks.DeRham.singleComplex
-      (Scheme.Hom.relativeDifferentialForms (coneToBase R m n) a)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) a)))
 
 /-- `i_*Rp_*Ω^a_{P/S}`, in `D(𝒪_X)`. -/
 abbrev coneBundleFormsDerivedObj (a : ℤ) :
@@ -91,7 +91,7 @@ abbrev coneBundleFormsDerivedObj (a : ℤ) :
   (derivedPushforward (coneCentreToAmbient R m n).toLRSHom.toShHom).obj
     ((derivedPushforward (coneBundleToCentre R m n).toLRSHom.toShHom).obj
       (DerivedCategory.Q.obj (Stacks.DeRham.singleComplex
-        (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a))))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a))))
 
 omit
   [HasDerivedCategory (ModuleSheaves (Stacks.DeRham.coordinateAmbient R m n).toRingedSpace)]
@@ -115,7 +115,7 @@ def coneFormsDerivedComparison (a : ℤ) :
   Stacks.DeRham.formsDerivedComparisonOf (coneToAmbient R m n)
     (zeroSection (truncationConeData (yGrading R m n))) (coneBundleToCentre R m n)
     (coneCentreToAmbient R m n) (zeroSection_toShHom_comp R m n)
-    (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a) (coneFormsRestriction R m n a)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) a) (coneFormsRestriction R m n a)
 
 end Derived
 

@@ -64,9 +64,10 @@ distinguishes the two cases.
 * [Stacks Project, Tag 056B](https://stacks.math.columbia.edu/tag/056B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -97,29 +98,31 @@ theorem isNormalRing_integralClosure_of_isUnit_or_eq_zero (A K : Type u) [CommRi
     exact isNormalRing_integralClosure_of_field A K
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The kernel ideal sheaf of a relative normalization -/
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Precomposing with a morphism whose kernel ideal sheaf is trivial does not change the kernel
 ideal sheaf: such a morphism is injective on sections. -/
-theorem ker_comp_of_ker_eq_bot {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [QuasiCompact f]
-    [QuasiCompact g] (hf : f.ker = ⊥) : (f ≫ g).ker = g.ker := by
-  have : IsSchemeTheoreticallyDominant f := ⟨hf⟩
-  refine le_antisymm (Scheme.IdealSheafData.le_def.mpr fun U ↦ ?_) (f.le_ker_comp g)
+theorem ker_comp_of_ker_eq_bot {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiCompact g] (hf : f.ker = ⊥) : (f ≫ g).ker = g.ker := by
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant f := ⟨hf⟩
+  refine le_antisymm (AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun U ↦ ?_) (f.le_ker_comp g)
   intro s hs
-  rw [Scheme.Hom.ker_apply, RingHom.mem_ker] at hs ⊢
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply, RingHom.mem_ker] at hs ⊢
   refine f.app_injective (g ⁻¹ᵁ U.val) ?_
-  rw [map_zero, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_app]
+  rw [map_zero, ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_app]
   exact hs
 
 /-- **The scheme-theoretic image of a relative normalization.** For a qcqs morphism `f : X ⟶ Y`
 the structural morphism `f.normalization ⟶ Y` has the same kernel ideal sheaf as `f`: on an
 affine open the first is the inclusion of `Γ(Y, U)` into an integral closure inside
 `Γ(X, f⁻¹U)`, and `X ⟶ f.normalization` is injective on sections. -/
-theorem ker_fromNormalization {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
-    [QuasiSeparated f] : f.fromNormalization.ker = f.ker := by
+theorem ker_fromNormalization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] : f.fromNormalization.ker = f.ker := by
   have h := ker_comp_of_ker_eq_bot f.toNormalization f.fromNormalization f.ker_toNormalization
   rw [f.toNormalization_fromNormalization] at h
   exact h.symm
@@ -129,82 +132,83 @@ end Scheme.Hom
 /-! ### The reduced closure of a point -/
 
 /-- The reduced closure of a point is an integral scheme. -/
-instance isIntegral_subscheme_vanishingIdeal_closure_singleton {X : Scheme.{u}} (p : X) :
-    IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+instance isIntegral_subscheme_vanishingIdeal_closure_singleton {X : AlgebraicGeometry.Scheme.{u}} (p : X) :
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({p} : Set X))).subscheme :=
-  have : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal
+  have : IrreducibleSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({p} : Set X))).subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
       rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       exact isIrreducible_singleton.closure)
-  isIntegral_of_irreducibleSpace_of_isReduced _
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Transport of a closed subscheme along an equality of its ideal sheaf. -/
-theorem eqToHom_comp_subschemeι {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I = J) :
-    eqToHom (congrArg Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
+theorem eqToHom_comp_subschemeι {X : AlgebraicGeometry.Scheme.{u}} {I J : X.IdealSheafData} (h : I = J) :
+    eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
   subst h
   simp
 
 /-- **The scheme-theoretic image of the normalization of `X` in `Spec κ(p)` is the reduced
 closure of `{p}`.** The kernel ideal sheaf of the structural morphism is that of
 `Spec κ(p) ⟶ X`, whose source is reduced with image `{p}`. -/
-theorem ker_fromNormalization_fromSpecResidueField {X : Scheme.{u}} (p : X) :
+theorem ker_fromNormalization_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}} (p : X) :
     (X.fromSpecResidueField p).fromNormalization.ker =
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X)) := by
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X)) := by
   rw [Scheme.Hom.ker_fromNormalization, Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
-    Scheme.range_fromSpecResidueField]
+    AlgebraicGeometry.Scheme.range_fromSpecResidueField]
 
 /-- **The factorization of the normalization of `X` in `Spec κ(p)` through the reduced closure of
 `{p}`.** -/
-noncomputable def residueFieldNormalizationToPointClosure (X : Scheme.{u}) (p : X) :
+noncomputable def residueFieldNormalizationToPointClosure (X : AlgebraicGeometry.Scheme.{u}) (p : X) :
     (X.fromSpecResidueField p).normalization ⟶
-      (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subscheme :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subscheme :=
   (X.fromSpecResidueField p).fromNormalization.toImage ≫
-    eqToHom (congrArg Scheme.IdealSheafData.subscheme
+    eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme
       (ker_fromNormalization_fromSpecResidueField p))
 
 /-- The factorization of the normalization of `X` in `Spec κ(p)` through the reduced closure of
 `{p}`, followed by the closed immersion of that closure, is the structure morphism to `X`. -/
 @[reassoc (attr := simp)]
-theorem residueFieldNormalizationToPointClosure_subschemeι (X : Scheme.{u}) (p : X) :
-    residueFieldNormalizationToPointClosure X p ≫ (Scheme.IdealSheafData.vanishingIdeal
+theorem residueFieldNormalizationToPointClosure_subschemeι (X : AlgebraicGeometry.Scheme.{u}) (p : X) :
+    residueFieldNormalizationToPointClosure X p ≫ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({p} : Set X))).subschemeι =
       (X.fromSpecResidueField p).fromNormalization := by
   rw [residueFieldNormalizationToPointClosure, Category.assoc,
     eqToHom_comp_subschemeι (ker_fromNormalization_fromSpecResidueField p),
-    Scheme.Hom.toImage_imageι]
+    AlgebraicGeometry.Scheme.Hom.toImage_imageι]
 
 /-- The normalization of `X` in `Spec κ(p)` is dominant over the reduced closure of `{p}`. -/
-instance isDominant_residueFieldNormalizationToPointClosure (X : Scheme.{u}) (p : X) :
-    IsDominant (residueFieldNormalizationToPointClosure X p) := by
+instance isDominant_residueFieldNormalizationToPointClosure (X : AlgebraicGeometry.Scheme.{u}) (p : X) :
+    AlgebraicGeometry.IsDominant (residueFieldNormalizationToPointClosure X p) := by
   rw [residueFieldNormalizationToPointClosure]
   infer_instance
 
 /-- The normalization of `X` in `Spec κ(p)` is dominant over the reduced closure of `{p}` in the
 scheme-theoretic sense: the kernel ideal sheaf of the factorization is trivial, so the
 factorization is injective on sections over every open. -/
-instance isSchemeTheoreticallyDominant_residueFieldNormalizationToPointClosure (X : Scheme.{u})
-    (p : X) : IsSchemeTheoreticallyDominant (residueFieldNormalizationToPointClosure X p) :=
-  IsSchemeTheoreticallyDominant.of_isDominant _
+instance isSchemeTheoreticallyDominant_residueFieldNormalizationToPointClosure (X : AlgebraicGeometry.Scheme.{u})
+    (p : X) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (residueFieldNormalizationToPointClosure X p) :=
+  AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant _
 
 /-- The normalization of `X` in `Spec κ(p)` is integral over the reduced closure of `{p}`. -/
-instance isIntegralHom_residueFieldNormalizationToPointClosure (X : Scheme.{u}) (p : X) :
-    IsIntegralHom (residueFieldNormalizationToPointClosure X p) := by
-  refine MorphismProperty.of_postcomp (W := @IsIntegralHom) (W' := @IsSeparated) _
-    (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
+instance isIntegralHom_residueFieldNormalizationToPointClosure (X : AlgebraicGeometry.Scheme.{u}) (p : X) :
+    AlgebraicGeometry.IsIntegralHom (residueFieldNormalizationToPointClosure X p) := by
+  refine MorphismProperty.of_postcomp (W := @AlgebraicGeometry.IsIntegralHom) (W' := @AlgebraicGeometry.IsSeparated) _
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
     inferInstance ?_
   rw [residueFieldNormalizationToPointClosure_subschemeι]
   infer_instance
 
 /-- If the normalization of `X` in `Spec κ(p)` is finite over `X` then it is finite over the
 reduced closure of `{p}`. -/
-theorem isFinite_residueFieldNormalizationToPointClosure {X : Scheme.{u}} (p : X)
-    (h : IsFinite (X.fromSpecResidueField p).fromNormalization) :
-    IsFinite (residueFieldNormalizationToPointClosure X p) := by
-  refine MorphismProperty.of_postcomp (W := @IsFinite) (W' := @IsSeparated) _
-    (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
+theorem isFinite_residueFieldNormalizationToPointClosure {X : AlgebraicGeometry.Scheme.{u}} (p : X)
+    (h : AlgebraicGeometry.IsFinite (X.fromSpecResidueField p).fromNormalization) :
+    AlgebraicGeometry.IsFinite (residueFieldNormalizationToPointClosure X p) := by
+  refine MorphismProperty.of_postcomp (W := @AlgebraicGeometry.IsFinite) (W' := @AlgebraicGeometry.IsSeparated) _
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
     inferInstance ?_
   rw [residueFieldNormalizationToPointClosure_subschemeι]
   exact h
@@ -216,17 +220,17 @@ end Scheme
 /-- Every section of the structure sheaf of the spectrum of a field, over any open, is zero or a
 unit: the space has one point, so the open is empty — in which case the sections vanish — or
 everything, in which case the sections are the field. -/
-private theorem isUnit_or_eq_zero_of_sections_residueField {X : Scheme.{u}} (p : X)
-    (V : (Spec (X.residueField p)).Opens) (x : Γ(Spec (X.residueField p), V)) :
+private theorem isUnit_or_eq_zero_of_sections_residueField {X : AlgebraicGeometry.Scheme.{u}} (p : X)
+    (V : (AlgebraicGeometry.Spec (X.residueField p)).Opens) (x : Γ(AlgebraicGeometry.Spec (X.residueField p), V)) :
     x = 0 ∨ IsUnit x := by
   rcases eq_or_ne V ⊥ with rfl | hV
   · exact Or.inl (Subsingleton.elim _ _)
-  · obtain ⟨z, hz⟩ : (V : Set (Spec (X.residueField p))).Nonempty :=
+  · obtain ⟨z, hz⟩ : (V : Set (AlgebraicGeometry.Spec (X.residueField p))).Nonempty :=
       Set.ne_empty_iff_nonempty.mp fun h ↦ hV (Opens.coe_eq_empty.mp h)
     have hVtop : V = ⊤ :=
       Opens.ext (Set.eq_univ_of_forall fun y ↦ Subsingleton.elim y z ▸ hz)
     subst hVtop
-    let e := (Scheme.ΓSpecIso (X.residueField p)).commRingCatIsoToRingEquiv
+    let e := (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField p)).commRingCatIsoToRingEquiv
     rcases eq_or_ne (e x) 0 with h | h
     · exact Or.inl (e.injective (by rw [h, map_zero]))
     · refine Or.inr ?_
@@ -237,7 +241,7 @@ private theorem isUnit_or_eq_zero_of_sections_residueField {X : Scheme.{u}} (p :
 affine open `U` of `X` it is the spectrum of the integral closure of `Γ(X, U)` in
 `Γ(Spec κ(p), π⁻¹U)`, a ring whose elements are all zero or units, so that integral closure is a
 normal ring. -/
-theorem isNormal_normalization_fromSpecResidueField {X : Scheme.{u}} (p : X) :
+theorem isNormal_normalization_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}} (p : X) :
     IsNormal (X.fromSpecResidueField p).normalization := by
   set f := X.fromSpecResidueField p with hf
   have h : IsNormal f.normalization ↔
@@ -250,13 +254,14 @@ theorem isNormal_normalization_fromSpecResidueField {X : Scheme.{u}} (p : X) :
       X.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (f.fromNormalization z)) isOpen_univ
     exact Opens.mem_iSup.2 ⟨⟨U, hU⟩, hzU⟩
-  · let : Algebra Γ(X, U.val) Γ(Spec (X.residueField p), f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
+  · let : Algebra Γ(X, U.val) Γ(AlgebraicGeometry.Spec (X.residueField p), f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
     let := isNormal_spec_of_isNormalRing
       (isNormalRing_integralClosure_of_isUnit_or_eq_zero Γ(X, U.val)
-        Γ(Spec (X.residueField p), f ⁻¹ᵁ U.val)
+        Γ(AlgebraicGeometry.Spec (X.residueField p), f ⁻¹ᵁ U.val)
         (isUnit_or_eq_zero_of_sections_residueField p _))
     exact isNormal_of_iso (relativeNormalizationPreimageIso f U.val U.property)
 
 end AlgebraicGeometry
 
 end
+end Stacks

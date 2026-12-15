@@ -42,6 +42,7 @@ structure map of Stacks 03G8 (`AlgebraicGeometry.Space.stalkStructureMap`).
 * [Stacks Project, Lemma 76.54.5 (0DL5)](https://stacks.math.columbia.edu/tag/0DL5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_additive
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits
@@ -49,11 +50,12 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w₁ w₂
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (β : R →+* R') (hβ : Function.Bijective β)
 
@@ -61,17 +63,17 @@ include hβ in
 /-- Along a bijective ring map, the unit `M ⟶ R' ⊗_R M` of extension and restriction of scalars
 is bijective. -/
 theorem bijective_extendRestrictScalarsAdj_unit_app (M : ModuleCat.{u} R) :
-    Function.Bijective ((extendRestrictScalarsAdj.{u, u, u} β).unit.app M) := by
-  let βₗ : R →ₗ[R] (restrictScalars β).obj (ModuleCat.of R' R') :=
+    Function.Bijective ((_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} β).unit.app M) := by
+  let βₗ : R →ₗ[R] (_root_.ModuleCat.restrictScalars β).obj (ModuleCat.of R' R') :=
     { toFun := β
       map_add' := β.map_add
       map_smul' := fun r x => show β (r * x) = β r * β x from map_mul β r x }
   let c := (TensorProduct.congr (LinearEquiv.ofBijective βₗ hβ).symm (LinearEquiv.refl R M)).trans
     (TensorProduct.lid R M)
-  have hc : ∀ m : M, c ((extendRestrictScalarsAdj.{u, u, u} β).unit.app M m) = m := fun m => by
+  have hc : ∀ m : M, c ((_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} β).unit.app M m) = m := fun m => by
     have h1 : (LinearEquiv.ofBijective βₗ hβ).symm (1 : R') = 1 :=
       (LinearEquiv.ofBijective βₗ hβ).symm_apply_eq.2 (map_one β).symm
-    refine (congrArg c (extendRestrictScalarsAdj_unit_app_apply β M m)).trans ?_
+    refine (congrArg c (_root_.ModuleCat.extendRestrictScalarsAdj_unit_app_apply β M m)).trans ?_
     change TensorProduct.lid R M ((LinearEquiv.ofBijective βₗ hβ).symm (1 : R') ⊗ₜ m) = m
     rw [h1, TensorProduct.lid_tmul, one_smul]
   exact ⟨Function.LeftInverse.injective hc, fun t => ⟨c t, c.injective (hc (c t))⟩⟩
@@ -80,34 +82,35 @@ theorem bijective_extendRestrictScalarsAdj_unit_app (M : ModuleCat.{u} R) :
 identity of the derived category, for any models of the two derived categories. -/
 def restrictScalarsExtendScalarsMapDerivedIso
     [HasDerivedCategory.{w₁} (ModuleCat.{u} R)] [HasDerivedCategory.{w₂} (ModuleCat.{u} R')]
-    [Limits.PreservesFiniteLimits (extendScalars.{u, u, u} β)]
+    [Limits.PreservesFiniteLimits (_root_.ModuleCat.extendScalars.{u, u, u} β)]
     (K : DerivedCategory (ModuleCat.{u} R)) :
-    (restrictScalars.{u} β).mapDerivedCategory.obj
-        ((extendScalars.{u, u, u} β).mapDerivedCategory.obj K) ≅ K :=
+    (_root_.ModuleCat.restrictScalars.{u} β).mapDerivedCategory.obj
+        ((_root_.ModuleCat.extendScalars.{u, u, u} β).mapDerivedCategory.obj K) ≅ K :=
   let L := DerivedCategory.Q.objPreimage K
   let eL : DerivedCategory.Q.obj L ≅ K := DerivedCategory.Q.objObjPreimageIso K
-  haveI : ∀ M, IsIso ((extendRestrictScalarsAdj.{u, u, u} β).unit.app M) := fun M =>
+  haveI : ∀ M, IsIso ((_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} β).unit.app M) := fun M =>
     (ConcreteCategory.isIso_iff_bijective _).2 (bijective_extendRestrictScalarsAdj_unit_app β hβ M)
-  let c : ((restrictScalars.{u} β).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (((extendScalars.{u, u, u} β).mapHomologicalComplex (ComplexShape.up ℤ)).obj L) ≅ L :=
+  let c : ((_root_.ModuleCat.restrictScalars.{u} β).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+        (((_root_.ModuleCat.extendScalars.{u, u, u} β).mapHomologicalComplex (ComplexShape.up ℤ)).obj L) ≅ L :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun i => (asIso ((extendRestrictScalarsAdj.{u, u, u} β).unit.app (L.X i))).symm)
+      (fun i => (asIso ((_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} β).unit.app (L.X i))).symm)
       (fun i j _ => by
         change inv _ ≫ _ = _ ≫ inv _
         rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv]
-        exact (extendRestrictScalarsAdj.{u, u, u} β).unit.naturality (L.d i j))
-  (restrictScalars.{u} β).mapDerivedCategory.mapIso
-      ((extendScalars.{u, u, u} β).mapDerivedCategory.mapIso eL.symm ≪≫
-        (extendScalars.{u, u, u} β).mapDerivedCategoryFactors.app L) ≪≫
-    (restrictScalars.{u} β).mapDerivedCategoryFactors.app _ ≪≫ DerivedCategory.Q.mapIso c ≪≫ eL
+        exact (_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} β).unit.naturality (L.d i j))
+  (_root_.ModuleCat.restrictScalars.{u} β).mapDerivedCategory.mapIso
+      ((_root_.ModuleCat.extendScalars.{u, u, u} β).mapDerivedCategory.mapIso eL.symm ≪≫
+        (_root_.ModuleCat.extendScalars.{u, u, u} β).mapDerivedCategoryFactors.app L) ≪≫
+    (_root_.ModuleCat.restrictScalars.{u} β).mapDerivedCategoryFactors.app _ ≪≫ DerivedCategory.Q.mapIso c ≪≫ eL
 
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The map of stalks of `f⁻¹𝒪_Y ⟶ 𝒪_X` at a geometric point is the fibre of the inverse-image
@@ -140,7 +143,7 @@ theorem inverseImageStalkRingHom_fiberRingIso (x : GeometricPoint B S hS X.obj)
 
 section ChartPoint
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (g : B.obj hA ⟶ B.obj hS) (ū : GeometricPoint B S hS (yoneda.obj (specFppfOver B S hS hA g)))
 
 /-- The point of `Spec A` under a geometric point of the algebraic space represented by `Spec A`,
@@ -152,8 +155,8 @@ abbrev identityChartPrime : PrimeSpectrum A :=
 /-- The germ at a point of `Spec A` of the global function `a` is the image of `a` in the
 stalk. -/
 theorem germ_ΓSpecIso_inv (x : PrimeSpectrum A) (a : A) :
-    (Spec (CommRingCat.of A)).presheaf.germ ⊤ x trivial
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a) = StructureSheaf.toStalk A x a :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.germ ⊤ x trivial
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a) = AlgebraicGeometry.StructureSheaf.toStalk A x a :=
   rfl
 
 /-- The local ring of the identity chart at the point under `ū`, as an `A`-algebra through the
@@ -161,7 +164,7 @@ germs of global functions. -/
 instance algebraChartLocalRing :
     Algebra A (chartLocalRing B S hS (yoneda.obj (specFppfOver B S hS hA g))
     (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū)) :=
-  (StructureSheaf.toStalk A (identityChartPrime B S hS hA g ū)).hom.toAlgebra
+  (AlgebraicGeometry.StructureSheaf.toStalk A (identityChartPrime B S hS hA g ū)).hom.toAlgebra
 
 /-- The local ring of the identity chart at the point under `ū` is the localization of `A` at
 that point. -/
@@ -169,7 +172,7 @@ instance isLocalization_chartLocalRing :
     IsLocalization.AtPrime (chartLocalRing B S hS (yoneda.obj (specFppfOver B S hS hA g))
       (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū))
       (identityChartPrime B S hS hA g ū).asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk A (identityChartPrime B S hS hA g ū)
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (identityChartPrime B S hS hA g ū)
 
 /-- The localization of `A` at the point under `ū` is the local ring of the identity chart. -/
 def chartLocalRingEquiv :
@@ -200,15 +203,15 @@ theorem chartLocalRingToEtaleLocalRing_algebraMap (a : A) :
         (algebraMap A _ a) =
       etaleLocalRingGerm B S hS (yoneda.obj (specFppfOver B S hS hA g)) ū
         (op (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū))
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a : (Γ(chartScheme
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a : (Γ(chartScheme
           (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū).chart, ⊤))) := by
   change chartLocalRingToEtaleLocalRing B S hS (yoneda.obj (specFppfOver B S hS hA g))
       (isAlgebraicSpace_yoneda B S hS _) (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū)
-      ((StructureSheaf.toStalk A (identityChartPrime B S hS hA g ū)).hom a) = _
+      ((AlgebraicGeometry.StructureSheaf.toStalk A (identityChartPrime B S hS hA g ū)).hom a) = _
   rw [← germ_ΓSpecIso_inv]
   exact chartLocalRingToEtaleLocalRing_germ B S hS (yoneda.obj (specFppfOver B S hS hA g))
     (isAlgebraicSpace_yoneda B S hS _) (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū)
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a)
 
 /-- The map from the localization to the geometric stalk ring sends the image of an element of `A`
 to its germ, read in the étale local ring. -/
@@ -218,7 +221,7 @@ theorem pointStalkRingEquiv_chartLocalizationRingHom_algebraMap (a : A) :
         (chartLocalizationRingHom B S hS hA g ū (algebraMap A _ a)) =
       etaleLocalRingGerm B S hS (yoneda.obj (specFppfOver B S hS hA g)) ū
         (op (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū))
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a : (Γ(chartScheme
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a : (Γ(chartScheme
           (yonedaIdentityNeighborhood (specFppfOver B S hS hA g) ū).chart, ⊤))) := by
   refine (RingEquiv.apply_symm_apply _ _).trans ?_
   refine (congrArg (chartLocalRingToEtaleLocalRing B S hS (yoneda.obj (specFppfOver B S hS hA g))
@@ -317,15 +320,15 @@ attribute [-instance] Stacks.hasSheafCompose_forget₂_commRingCat
 -- are stated at the standard model of the derived categories they involve.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] (hR : B.Contains (Spec (CommRingCat.of R)))
+variable {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
   (gR : B.obj hR ⟶ B.obj hS) {A : Type u} [CommRing A] [Algebra R A]
-  (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+  (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
 
 variable {X : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj (specFppfOver B S hS hR gR), isAlgebraicSpace_yoneda B S hS _⟩)
   (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
     AlgebraicSpaces B S hS) ⟶ X)
-  (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+  (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     B.obj hA ⟶ B.obj hR) ≫ gR = gA)
   (hφf : yoneda.map (specFppfOverMap B S hS hR gR hA gA w) = φ.hom ≫ f.hom)
   (ū : GeometricPoint B S hS (yoneda.obj (specFppfOver B S hS hA gA)))
@@ -352,12 +355,12 @@ theorem etaleLocalRingMap_comp_etaleLocalRingGerm (r : R) :
           (geometricPointMap (φ.hom ≫ f.hom) ū)
           (op (yonedaIdentityNeighborhood (specFppfOver B S hS hR gR)
             (geometricPointMap (φ.hom ≫ f.hom) ū)))
-          ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r : (Γ(chartScheme
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r : (Γ(chartScheme
             (yonedaIdentityNeighborhood (specFppfOver B S hS hR gR)
               (geometricPointMap (φ.hom ≫ f.hom) ū)).chart, ⊤)))) =
       etaleLocalRingGerm B S hS (yoneda.obj (specFppfOver B S hS hA gA)) ū
         (op (yonedaIdentityNeighborhood (specFppfOver B S hS hA gA) ū))
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv (algebraMap R A r) : (Γ(chartScheme
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv (algebraMap R A r) : (Γ(chartScheme
           (yonedaIdentityNeighborhood (specFppfOver B S hS hA gA) ū).chart, ⊤))) := by
   rw [← hφf]
   have key := RingHom.congr_fun (etaleLocalRingMap_comp_chartLocalRingToEtaleLocalRing_yoneda B S hS
@@ -538,7 +541,7 @@ variable (hφ : IsEtale B S hS φ.hom) (E : DerivedCategory (Modules.{u, u} B S 
     letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
     (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
       (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-        ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj
             (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj (DerivedCategory.Q.obj P)))
 
@@ -555,7 +558,7 @@ theorem nonempty_geometricDerivedStalk_chartModel_iso :
     Nonempty ((geometricDerivedStalk B S hS
         (X := ⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩) ū).obj
         ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
             ).mapDerivedCategory.obj (DerivedCategory.Q.obj P))) ≅
       DerivedCategory.Q.obj (chartStalkComplex B S hS hA gA ū P)) := by
@@ -595,7 +598,7 @@ theorem nonempty_extendScalars_geometricDerivedStalk_iso :
       (geometricDerivedStalk B S hS
         (X := ⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩) ū).obj
         ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
             ).mapDerivedCategory.obj (DerivedCategory.Q.obj P)))) := by
   let := etaleModulePullback_additive.{u, u} B S hS φ hφ
@@ -673,3 +676,4 @@ end ChartTorAmplitude
 end AlgebraicGeometry.Space
 
 end
+end Stacks

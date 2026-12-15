@@ -66,7 +66,7 @@ hypothesis discharged.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.GradedLocalization (gradedPiece)

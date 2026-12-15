@@ -72,12 +72,12 @@ def etaleModuleDerivedTensorRightUnitIso {X : Scheme.{u}} {N : EtaleModules.{u, 
   haveI := hN.1; haveI := hN.2.1; haveI := hN.2.2
   Stacks.DerivedFunctor.mapDerivedCategoryPlusNatIso
       ((tensoringRight _).mapIso e ≪≫ rightUnitorNatIso _) ≪≫
-    Functor.mapDerivedCategoryPlusIdIso
+    CategoryTheory.Functor.mapDerivedCategoryPlusIdIso
 
 section Support
 
 variable {Q T X : Scheme.{u}} (q₁ : Q ⟶ X) {q₃ : Q ⟶ T} [QuasiCompact q₃]
-  (jQ : CompactificationOf (Over.mk q₃)) {QU QΔ : Scheme.{u}} (jU : QU ⟶ Q) [IsOpenImmersion jU]
+  (jQ : AlgebraicGeometry.CompactificationOf (Over.mk q₃)) {QU QΔ : Scheme.{u}} (jU : QU ⟶ Q) [IsOpenImmersion jU]
   (iΔ : QΔ ⟶ Q) [IsClosedImmersion iΔ] (hij : Set.range jU.base = (Set.range iΔ.base)ᶜ)
   (𝓜 : EtaleModules.{u, 0} Λ Q) (h𝓜 : IsExactTensorRight Λ 𝓜)
   (eΔ : (etaleModuleInverseImage.{u, 0} Λ iΔ).obj 𝓜 ≅ 𝟙_ _)
@@ -90,7 +90,7 @@ triangle of [Stacks, Tag 0GKP] is invertible, its first vertex being zero. -/
 theorem nonempty_derivedLowerShriek_tensor_iso_closed_of_isZero_open
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
     (hU : IsZero ((derivedLowerShriek.{u, 0} (jU ≫ q₃) (jQ.restrictOpen jU) Λ).obj
-      ((etaleModuleRestriction.{u, 0} Λ jU).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ jU)).obj
         ((etaleModuleDerivedTensorRight Λ 𝓜 h𝓜).obj
           ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ q₁).obj K))))) :
     Nonempty ((derivedLowerShriek.{u, 0} q₃ jQ Λ).obj ((etaleModuleDerivedTensorRight Λ 𝓜 h𝓜).obj

@@ -28,13 +28,15 @@ Tools for the descent of smooth lifts along a covering family in the proof of St
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Points of a fibre product in the spaces-étale site** (Stacks 03H4): two points with the
 same image amalgamate to a point of a cartesian square. -/
@@ -58,8 +60,9 @@ theorem exists_pointsMap_eqToHom_comp {A A' T : SpacesEtale B S hS X} (h : A' = 
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -150,7 +153,7 @@ theorem hom_eq_of_comp_eq_of_isHomLift {ξ η ω : EtaleSmoothLift B S hS ι hι
     (h₂ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift g χ₂)
     (h : χ₁ ≫ φ = χ₂ ≫ φ) : χ₁ = χ₂ :=
   @Functor.IsStronglyCartesian.ext _ _ _ _ proj _ _ _ _ fφ φ
-    (@Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
+    (@CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
       isFiberedInGroupoids_proj _ _ _ _ fφ φ hφ) _ _ g χ₁ χ₂ h₁ h₂ h
 
 /-- **A morphism factors through a morphism lying over `fφ` over any factorization of its
@@ -161,7 +164,7 @@ theorem exists_lift_of_isHomLift {ξ η ω : EtaleSmoothLift B S hS ι hι W x h
     {V : Space.SpacesEtale B S hS W} (g : V ⟶ Vη) (ψ : ω ⟶ ξ)
     (hψ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (g ≫ fφ) ψ) :
     ∃ χ : ω ⟶ η, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift g χ ∧ χ ≫ φ = ψ :=
-  have hs := @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
+  have hs := @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
     isFiberedInGroupoids_proj _ _ _ _ fφ φ hφ
   ⟨@Functor.IsStronglyCartesian.map _ _ _ _ proj _ _ _ _ fφ φ hs _ _ g (g ≫ fφ) rfl ψ hψ,
     @Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ proj _ _ _ _ fφ φ hs _ _ g (g ≫ fφ) rfl
@@ -214,3 +217,4 @@ theorem hom_eq_of_forall_comp_eq {ω η : EtaleSmoothLift B S hS ι hι W x hx} 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

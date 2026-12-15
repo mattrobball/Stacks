@@ -60,17 +60,17 @@ namespace Stacks.Chow
 
 /-- On a locally Noetherian scheme a coherent module is of finite presentation. -/
 private theorem finitePresentation_of_coherent {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] :
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsFinitePresentation := by
   have hq : F.IsQuasicoherent ∧ F.IsFiniteType :=
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 2 1).symm.mp
-      (show F.IsCoherent from inferInstance)
+      (show (Root.SheafOfModules.IsCoherent F) from inferInstance)
   exact ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 3 2).symm.mp hq
 
 /-- On a locally Noetherian scheme a module of finite presentation is coherent. -/
 private theorem coherent_of_finitePresentation {X : Scheme.{u}}
     [IsLocallyNoetherian X] (F : X.Modules) [F.IsFinitePresentation] :
-    F.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent F) := by
   have hq : F.IsQuasicoherent ∧ F.IsFiniteType :=
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 3 2).mp
       (show F.IsFinitePresentation from inferInstance)
@@ -81,45 +81,44 @@ again coherent. -/
 theorem homology_isCoherent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (i : ZMod 2) :
-    (K.homology i).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (K.homology i)) := by
   let : IsLocallyNoetherian X := by
     let : IsLocallyNoetherian C.S := C.isLocallyNoetherian
     exact LocallyOfFiniteType.isLocallyNoetherian f
   let hfp : F.IsFinitePresentation := finitePresentation_of_coherent F
-  have hterm (j : ZMod 2) : (K.X j).IsCoherent := by
+  have hterm (j : ZMod 2) : (Root.SheafOfModules.IsCoherent (K.X j)) := by
     let : F.IsFinitePresentation := hfp
     have hfpj : (K.X j).IsFinitePresentation :=
       (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso (e j).symm hfp
     let : (K.X j).IsFinitePresentation := hfpj
     exact coherent_of_finitePresentation (K.X j)
   let S := K.sc i
-  have h₃ : S.X₃.IsCoherent := by
-    change (K.X ((ComplexShape.up (ZMod 2)).next i)).IsCoherent
+  have h₃ : (Root.SheafOfModules.IsCoherent S.X₃) := by
+    change (Root.SheafOfModules.IsCoherent (K.X ((ComplexShape.up (ZMod 2)).next i)))
     simpa only [CochainComplex.next] using hterm (i + 1)
-  have h₂ : S.X₂.IsCoherent := hterm i
-  have h₁ : S.X₁.IsCoherent := by
-    change (K.X ((ComplexShape.up (ZMod 2)).prev i)).IsCoherent
+  have h₂ : (Root.SheafOfModules.IsCoherent S.X₂) := hterm i
+  have h₁ : (Root.SheafOfModules.IsCoherent S.X₁) := by
+    change (Root.SheafOfModules.IsCoherent (K.X ((ComplexShape.up (ZMod 2)).prev i)))
     simpa only [CochainComplex.prev] using hterm (i - 1)
-  let : S.X₁.IsCoherent := h₁
-  let : S.X₂.IsCoherent := h₂
-  let : S.X₃.IsCoherent := h₃
-  have hk : (kernel S.g).IsCoherent :=
-    SheafOfModules.kernel_isCoherent S.g
-  let : (kernel S.g).IsCoherent := hk
+  let : (Root.SheafOfModules.IsCoherent S.X₁) := h₁
+  let : (Root.SheafOfModules.IsCoherent S.X₂) := h₂
+  let : (Root.SheafOfModules.IsCoherent S.X₃) := h₃
+  have hk : (Root.SheafOfModules.IsCoherent (kernel S.g)) :=
+    Stacks.SheafOfModules.kernel_isCoherent S.g
   let m := kernel.lift S.g S.f S.zero
-  let : (cokernel m).IsCoherent :=
-    SheafOfModules.cokernel_isCoherent m
+  have hm : Root.SheafOfModules.IsCoherent (cokernel m) :=
+    @Stacks.SheafOfModules.cokernel_isCoherent _ _ _ _ _ h₁ hk m
   have hFP : (cokernel m).IsFinitePresentation :=
-    finitePresentation_of_coherent (cokernel m)
+    @finitePresentation_of_coherent X inferInstance (cokernel m) hm
   let : (cokernel m).IsFinitePresentation := hFP
   let H : S.homology ≅ cokernel m := S.homologyIsoCokernelLift
   have hFPH : S.homology.IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso H.symm hFP
   let : S.homology.IsFinitePresentation := hFPH
-  change S.homology.IsCoherent
+  change (Root.SheafOfModules.IsCoherent S.homology)
   exact coherent_of_finitePresentation S.homology
 
 /-- The abelian-group-valued stalk functor on sheaves of modules preserves finite limits. -/
@@ -333,7 +332,7 @@ private noncomputable def moduleStalkIso {X : Scheme.{u}} (F : X.Modules) (x : X
 private theorem isFiniteLength_stalk_of_not_mem_top_components
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     [QuasiSober (SheafOfModules.supp F)]
     (hbound : ∀ y ∈ SheafOfModules.supp F,
       relativeDimension C.dimensionFunction f y ≤ k + 1)
@@ -443,7 +442,7 @@ length. -/
 private theorem moduleStalkComplex_homology_isFiniteLength
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -452,7 +451,7 @@ private theorem moduleStalkComplex_homology_isFiniteLength
     (x : X) (hx : relativeDimension C.dimensionFunction f x = k)
     (i : ZMod 2) :
     IsFiniteLength (X.presheaf.stalk x) ((moduleStalkComplex K x).homology i) := by
-  let : (K.homology i).IsCoherent := homology_isCoherent C f F K e i
+  let : (Root.SheafOfModules.IsCoherent (K.homology i)) := homology_isCoherent C f F K e i
   have dHi := schemeDeltaDimension_reducedSupport_le_of_pointwise C f
     (K.homology i) k (hHk i)
   have hfin := isFiniteLength_stalk_of_relativeDimension_eq C f

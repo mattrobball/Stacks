@@ -182,8 +182,8 @@ def ringedPointSituation : RingedPointSituation.{v, u, w, vₚ, uₚ} X p := by
       fSharp_adjunct := by
         change (sheafCompose X.J (forget RingCat.{w})).map
             (ringUnit f (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
-          f.adj.homEquiv (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-              (Sheaf.ringSheaf
+          f.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+              (CategoryTheory.Sheaf.ringSheaf
                 (inverseImageRingSheaf f (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
             ((sheafCompose (⊥ : GrothendieckTopology (PointSite.{vₚ, uₚ}))
               (forget RingCat.{w})).map
@@ -325,7 +325,7 @@ lemma moduleSheafFunctor_map_restrictScalarsAdjunctionOfEq_counit_app {T : Type 
     [Category.{v} T] {J : GrothendieckTopology T} [J.HasSheafCompose (forget AddCommGrpCat.{w})]
     {R S : Sheaf J RingCat.{w}} (e : R ≅ S) (α : R ⟶ S) (h : α = e.hom)
     (M : SheafOfModules.{w} S) :
-    (Sheaf.moduleSheafFunctor S).map ((restrictScalarsAdjunctionOfEq e α h).counit.app M) =
+    (CategoryTheory.Sheaf.moduleSheafFunctor S).map ((restrictScalarsAdjunctionOfEq e α h).counit.app M) =
       𝟙 _ := by
   subst h
   apply (sheafToPresheaf J (Type w)).map_injective
@@ -407,8 +407,8 @@ def pointPushforwardIso :
 underlying sheaf the skyscraper sheaf of the point, naturally in the module. -/
 def pushforwardUnderlyingStalkIso :
     pushforwardModules s.toRingedToposHom ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
         s.pointEquiv.functor ⋙ p.pushforward :=
   let f := s.toRingedToposHom.toToposHom
   let hPush : f.pushforward ≅ s.pointEquiv.functor ⋙ p.pushforward :=
@@ -418,13 +418,13 @@ def pushforwardUnderlyingStalkIso :
       Functor.isoWhiskerLeft s.pointEquiv.functor s.pushforwardIso
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ by simp) ≪≫
     Functor.isoWhiskerLeft
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) hPush
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) hPush
 
 /-- The underlying sheaf of the module-valued stalk is the inverse image of the underlying sheaf,
 naturally in the module. -/
 def stalkModulesUnderlyingImageIso :
-    s.stalkModules ⋙ Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
+    s.stalkModules ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
         s.toRingedToposHom.toToposHom.inverseImage :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft
@@ -439,13 +439,13 @@ def stalkModulesUnderlyingImageIso :
 /-- The module-valued stalk has underlying sheaf the stalk of the underlying sheaf, naturally in
 the module. -/
 def stalkModulesUnderlyingIso :
-    s.stalkModules ⋙ Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+    s.stalkModules ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
         s.pointEquiv.functor ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerRight s.stalkModulesUnderlyingImageIso s.pointEquiv.functor ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerLeft (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    Functor.isoWhiskerLeft (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       s.inverseImageIso
 
 section Pullback
@@ -471,7 +471,7 @@ omit [HasWeakSheafify s.point.J AddCommGrpCat.{w}]
 sets. -/
 lemma moduleSheafFunctor_map_ringIsoRestrictScalarsAdjunction_counit_app
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
         (s.ringIsoRestrictScalarsAdjunction.counit.app M) = 𝟙 _ :=
   moduleSheafFunctor_map_restrictScalarsAdjunctionOfEq_counit_app _ _ _ M
 
@@ -507,11 +507,11 @@ lemma pullbackStalkIso_hom_app
 its underlying sheaf, naturally in the module. -/
 def pullbackUnderlyingImageIso :
     s.toRingedToposHom.pullbackModules ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
         s.toRingedToposHom.toToposHom.inverseImage :=
   Functor.isoWhiskerRight s.pullbackStalkIso
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) ≪≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)) ≪≫
     s.stalkModulesUnderlyingImageIso
 
 /-- The component of `pullbackUnderlyingImageIso` is the underlying map of the component of
@@ -519,18 +519,18 @@ def pullbackUnderlyingImageIso :
 lemma pullbackUnderlyingImageIso_hom_app
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     s.pullbackUnderlyingImageIso.hom.app N =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O)).map
         (s.pullbackStalkIso.hom.app N) := rfl
 
 /-- The pullback of modules to a ringed point has, naturally, the underlying stalk of the original
 module. -/
 def pullbackUnderlyingIso :
     s.toRingedToposHom.pullbackModules ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
           s.pointEquiv.functor ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
   Functor.isoWhiskerRight s.pullbackStalkIso
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
         s.pointEquiv.functor) ≪≫
     s.stalkModulesUnderlyingIso
 

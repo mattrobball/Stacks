@@ -24,22 +24,24 @@ These are the hypotheses `hEff` (over `Λᵐᵒᵖ`) and `hcoeff` of
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (Λ : Type) [Ring Λ] [Finite Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (j : CompactificationOf (Over.mk f))
   (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-  (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-    e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+  (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+    e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
       pullback.snd (Over.mk f).hom (specAlgebraMap k K))
 
 include hΛ hP in
@@ -53,22 +55,22 @@ theorem elementwiseEffaceable_geometricRepresentationCohomology_of_not_iso_proje
       Λ f K).ElementwiseEffaceable := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
   have hcurve : IsCurve k f := inferInstance
   have := isCurve_fieldBaseChange_of_smooth B X f K
   rcases isAffine_or_isProjectiveMorphism K
       (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) with h | h
-  · have : IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) := h
+  · have : AlgebraicGeometry.IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) := h
     exact elementwiseEffaceable_geometricRepresentationCohomology_of_isAffine B X _ Λ f K hcurve
-  · have : IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+  · have : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
       isProper_of_isProjectiveMorphism _ h
-    have : Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
-      MorphismProperty.of_isPullback (P := @Smooth)
+    have : AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
         (IsPullback.of_hasPullback (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))
-        (‹Smooth f› : Smooth (Over.mk f).hom)
+        (‹AlgebraicGeometry.Smooth f› : AlgebraicGeometry.Smooth (Over.mk f).hom)
     exact elementwiseEffaceable_geometricRepresentationCohomology_of_genus B X _ Λ f K hcurve
       (contains_fieldBaseChange_of_isCurve B X f K)
       (one_le_genus_fieldBaseChange_of_not_iso B X f K hP inferInstance)
@@ -84,8 +86,8 @@ theorem coeffaceable_compactSupportRepresentationHomology_of_not_iso_projectiveL
       Λ f j K).Coeffaceable := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
   let : Fintype Λ := Fintype.ofFinite Λ
@@ -99,3 +101,4 @@ theorem coeffaceable_compactSupportRepresentationHomology_of_not_iso_projectiveL
 end AlgebraicGeometry
 
 end
+end Stacks

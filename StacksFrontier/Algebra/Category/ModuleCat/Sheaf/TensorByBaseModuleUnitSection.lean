@@ -111,7 +111,7 @@ universe u u' v' w₂ u₂ v₂
 
 namespace Stacks.PresheafOfModules.ChangeOfRings
 
-open _root_.PresheafOfModules
+open _root_.PresheafOfModules _root_.Stacks.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {R R' : Cᵒᵖ ⥤ RingCat.{u}} (α : R ⟶ R')
   {L : _root_.PresheafOfModules.{u} R ⥤ _root_.PresheafOfModules.{u} R'}
@@ -140,7 +140,7 @@ end Stacks.PresheafOfModules.ChangeOfRings
 
 namespace Stacks.TensorByBaseModule
 
-open _root_.PresheafOfModules
+open _root_.PresheafOfModules _root_.Stacks.PresheafOfModules
 open Stacks.PresheafOfModules.ChangeOfRings
 
 variable {C : Type u₂} [Category.{v₂} C] (R : Type w₂) [CommRing R]

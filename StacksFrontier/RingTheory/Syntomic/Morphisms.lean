@@ -76,11 +76,12 @@ not used: Lemma 00S6 does not need it.
 * [Stacks 00QI](https://stacks.math.columbia.edu/tag/00QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-! ### Dimension of fibres -/
 
@@ -191,7 +192,7 @@ private theorem nontrivial_fiber_under {R S : Type*} [CommRing R] [CommRing S] [
 `n - c`, with `c ≤ n`. -/
 private theorem le_and_ringKrullDim_fiber_eq {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {n c : ℕ} (P : Algebra.Presentation R S (Fin n) (Fin c))
-    [hP : P.IsRelativeGlobalCompleteIntersection] (p : Ideal R) [p.IsPrime]
+    [hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] (p : Ideal R) [p.IsPrime]
     [Nontrivial (p.Fiber S)] :
     c ≤ n ∧ ringKrullDim (p.Fiber S) = ((n - c : ℕ) : WithBot ℕ∞) :=
   WithBot.le_and_eq_tsub_of_add_natCast_eq
@@ -225,9 +226,9 @@ private theorem isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ)
     (h : ∀ (q : Ideal S) [q.IsPrime], Algebra.relativeDimensionAt R q + Nat.card σ ≤ Nat.card ι) :
-    P.IsRelativeGlobalCompleteIntersection := by
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := by
   refine ⟨fun p _ hnt => le_antisymm ?_
-    (P.baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard⟩
+    (Stacks.Algebra.Presentation.natCard_le_ringKrullDim_add_natCard (P.baseChange p.ResidueField))⟩
   obtain ⟨x⟩ : Nonempty (PrimeSpectrum (p.Fiber S)) := inferInstance
   set q := x.asIdeal.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
   have hcn : Nat.card σ ≤ Nat.card ι := by
@@ -400,7 +401,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 invariant under base change (Lemma 00QI). -/
 private theorem ringKrullDim_fiber_tensorProduct_le {S S' A : Type*} [CommRing S] [CommRing S']
     [CommRing A] [Algebra S S'] [Algebra S A] {m d : ℕ}
-    (Q : Algebra.Presentation S S' (Fin m) (Fin d)) [Q.IsRelativeGlobalCompleteIntersection]
+    (Q : Algebra.Presentation S S' (Fin m) (Fin d)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q)]
     (𝔮 : Ideal A) [𝔮.IsPrime] :
     ringKrullDim (𝔮.Fiber (A ⊗[S] S')) ≤ ((m - d : ℕ) : WithBot ℕ∞) := by
   have := Q.finitePresentation_of_isFinite
@@ -420,8 +421,8 @@ ring of dimension `n - c` whose fibres in `A ⊗_S S'` have dimension at most `m
 private theorem ringKrullDim_fiber_le_of_presentation {R S S' : Type*} [CommRing R] [CommRing S]
     [CommRing S'] [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
     {n c m d : ℕ} (P : Algebra.Presentation R S (Fin n) (Fin c))
-    [P.IsRelativeGlobalCompleteIntersection] (Q : Algebra.Presentation S S' (Fin m) (Fin d))
-    [Q.IsRelativeGlobalCompleteIntersection] (p : Ideal R) [p.IsPrime]
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] (Q : Algebra.Presentation S S' (Fin m) (Fin d))
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q)] (p : Ideal R) [p.IsPrime]
     [Nontrivial (p.Fiber S')] :
     c ≤ n ∧ ringKrullDim (p.Fiber S') ≤ ((n - c + (m - d) : ℕ) : WithBot ℕ∞) := by
   have := P.finitePresentation_of_isFinite
@@ -452,9 +453,9 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_comp {R S S' :
     [CommRing R] [CommRing S]
     [CommRing S'] [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
     {n c m d : ℕ} (P : Algebra.Presentation R S (Fin n) (Fin c))
-    [P.IsRelativeGlobalCompleteIntersection] (Q : Algebra.Presentation S S' (Fin m) (Fin d))
-    [Q.IsRelativeGlobalCompleteIntersection] :
-    (Q.comp P).IsRelativeGlobalCompleteIntersection := by
+    [(IsRelativeGlobalCompleteIntersection P)] (Q : Algebra.Presentation S S' (Fin m) (Fin d))
+    [(IsRelativeGlobalCompleteIntersection Q)] :
+    (IsRelativeGlobalCompleteIntersection (Q.comp P)) := by
   refine ⟨fun p _ hnt => le_antisymm ?_ ?_⟩
   · obtain ⟨hcn, hle⟩ := ringKrullDim_fiber_le_of_presentation P Q p
     have hdm : d ≤ m := by
@@ -466,7 +467,7 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_comp {R S S' :
     calc ringKrullDim (p.Fiber S') + ((d + c : ℕ) : WithBot ℕ∞)
         ≤ ((n - c + (m - d) : ℕ) : WithBot ℕ∞) + ((d + c : ℕ) : WithBot ℕ∞) := by gcongr
       _ = ((m + n : ℕ) : WithBot ℕ∞) := by norm_cast; omega
-  · exact ((Q.comp P).baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard
+  · exact (natCard_le_ringKrullDim_add_natCard ((Q.comp P).baseChange p.ResidueField))
 
 /-- **Stacks 00SZ (2).** If `R → S` and `S → S'` are relative global complete intersections,
 then so is `R → S'`. -/
@@ -606,7 +607,7 @@ locus `U ⊆ Spec(T₁)` where `dim(T₁/R₁) + c ≤ n` is open (Lemma 00QH) a
 an equation `1 = ∑ a_t x_t`, `x_t ∈ J`, to `R[x]` gives `∑ A_t X_t - 1 = ∑ B_j f_j`. -/
 private theorem exists_forall_of_isRelativeGlobalCompleteIntersection {R₁ R S ι σ : Type*}
     [CommRing R₁] [CommRing R] [CommRing S] [Algebra R₁ R] [Algebra R S] [Finite ι] [Fintype σ]
-    (P : Algebra.Presentation R S ι σ) [P.IsRelativeGlobalCompleteIntersection]
+    (P : Algebra.Presentation R S ι σ) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
     (f₁ : σ → MvPolynomial ι R₁)
     (hf₁ : ∀ j, MvPolynomial.map (algebraMap R₁ R) (f₁ j) = P.relation j) :
     ∃ (k : ℕ) (A : Fin k → MvPolynomial ι R) (X : Fin k → MvPolynomial ι R₁)
@@ -624,7 +625,7 @@ private theorem exists_forall_of_isRelativeGlobalCompleteIntersection {R₁ R S 
       Algebra.relativeDimensionAt R q + Nat.card σ ≤ Nat.card ι := by
     calc _ ≤ ringKrullDim ((q.under R).Fiber S) + Nat.card σ := by
           gcongr; exact Algebra.relativeDimensionAt_le_ringKrullDim_fiber q
-      _ = Nat.card ι := ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card
+      _ = Nat.card ι := ‹(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card
           (q.under R) (nontrivial_fiber_under q)
   set T₁ := MvPolynomial ι R₁ ⧸ Ideal.span (Set.range f₁)
   let φ₁ : T₁ →+* S := Ideal.Quotient.lift _ (MvPolynomial.eval₂Hom (algebraMap R₁ S) P.val) (by
@@ -696,10 +697,10 @@ are `f₀` with `MvPolynomial.map (algebraMap R₀ R) (f₀ k) = f_k`, and `S₀
 `Algebra.Presentation.naive`. Stated for arbitrary finite index types."]
 theorem Algebra.Presentation.exists_fg_isRelativeGlobalCompleteIntersection_naive
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
-    (P : Algebra.Presentation R S ι σ) [P.IsRelativeGlobalCompleteIntersection] :
+    (P : Algebra.Presentation R S ι σ) [(IsRelativeGlobalCompleteIntersection P)] :
     ∃ (R₀ : Subalgebra ℤ R) (_ : R₀.FG) (f₀ : σ → MvPolynomial ι R₀),
       (∀ j, MvPolynomial.map (algebraMap R₀ R) (f₀ j) = P.relation j) ∧
-        (Algebra.Presentation.naive (v := f₀)).IsRelativeGlobalCompleteIntersection := by
+        (IsRelativeGlobalCompleteIntersection (Algebra.Presentation.naive (v := f₀))) := by
   classical
   have := Fintype.ofFinite σ
   -- the subring generated by the coefficients of the relations
@@ -811,7 +812,7 @@ private theorem Algebra.ringKrullDim_fiber_add_le_of_isPushout_quotient {R A S :
     [Algebra (R ⧸ I) S] [IsScalarTower R A S] [IsScalarTower R (R ⧸ I) S]
     [Algebra.IsPushout R A (R ⧸ I) S] [Algebra.FiniteType R A] {n c : ℕ}
     (P : Algebra.Presentation (R ⧸ I) S (Fin n) (Fin c))
-    [hP : P.IsRelativeGlobalCompleteIntersection] (hsurj : Function.Surjective (algebraMap A S))
+    [hP : (Presentation.IsRelativeGlobalCompleteIntersection P)] (hsurj : Function.Surjective (algebraMap A S))
     (hker : RingHom.ker (algebraMap A S) = I.map (algebraMap R A)) (p : Ideal R) [p.IsPrime]
     (hIp : I ≤ p) [Nontrivial (p.Fiber A)] :
     ringKrullDim (p.Fiber A) + (c : WithBot ℕ∞) ≤ n := by
@@ -895,14 +896,14 @@ theorem Algebra.Syntomic.exists_span_eq_top_algEquiv_quotient {R : Type u} [Comm
       ringKrullDim (p.Fiber A) + ((Nat.card (Fin c) : ℕ) : WithBot ℕ∞) =
         ((Nat.card (Fin n) : ℕ) : WithBot ℕ∞) := by
     intro p _ hIp hnt
-    refine le_antisymm ?_ (Pn.baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard
+    refine le_antisymm ?_ (Presentation.natCard_le_ringKrullDim_add_natCard (Pn.baseChange p.ResidueField))
     simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using
       Algebra.ringKrullDim_fiber_add_le_of_isPushout_quotient I P hsurj hker p hIp
-  obtain ⟨h, hh1, hRG⟩ := Pn.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection I hI
+  obtain ⟨h, hh1, hRG⟩ := (Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection Pn I hI)
   set a := algebraMap Pn.Ring A h
   set T := Localization.Away a
   have hφa : φ a = 1 := by simpa [sub_eq_zero] using hker.ge hh1
-  exact ⟨T, inferInstance, inferInstance, .of_presentation (Pn.localizationAwayComp h T),
+  exact ⟨T, inferInstance, inferInstance, .of_presentation ((Presentation.localizationAwayComp Pn h T)),
     Localization.Away.nonempty_algEquiv_quotient_of_ker_eq_map
       (IsScalarTower.toAlgHom R A Sg) hsurj hker hφa⟩
 
@@ -938,7 +939,7 @@ theorem Algebra.Generators.finite_and_projective_tensor_cotangent_of_syntomic {R
     obtain ⟨e⟩ :=
       Algebra.Generators.nonempty_cotangent_baseChange_prod_linearEquiv_of_isLocalizationAway
       (T := Tf) (g * (IsLocalization.Away.sec g f).1) P Q.toGenerators
-    obtain ⟨b, -⟩ := Q.exists_basis_cotangent_relation
+    obtain ⟨b, -⟩ := (Presentation.exists_basis_cotangent_relation Q)
     have : Module.Free Tf Q.toGenerators.toExtension.Cotangent := .of_basis b
     have : Module.Finite Tf Q.toGenerators.toExtension.Cotangent := .of_basis b
     have hproj : Module.Projective Tf (Tf ⊗[S] P.toExtension.Cotangent) :=
@@ -964,3 +965,4 @@ theorem Algebra.Generators.finite_and_projective_tensor_cotangent_of_syntomic {R
   exact ⟨inferInstance, Module.Flat.projective_of_finitePresentation⟩
 
 end
+end Stacks

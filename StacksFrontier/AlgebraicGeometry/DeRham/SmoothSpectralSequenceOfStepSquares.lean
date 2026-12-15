@@ -37,14 +37,14 @@ there is a bounded spectral sequence from the first page converging to `R^{p+q}f
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex (higherDirectImage)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
-  Stacks.SheafOfModules.Tensor.ringSheaf StrictlyPerfect.structureSheafOfRings
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  Stacks.SheafOfModules.Tensor.ringSheaf Stacks.StrictlyPerfect.structureSheafOfRings
 
 namespace Stacks.DeRhamSmooth
 
@@ -95,16 +95,16 @@ def StepSquares [Smooth f] : Prop :=
               (gradedTargetXIso f g k (0 + 1) (k + 1 + 0) (by omega)).inv =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + 0 : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k 0).hom) ∧
-    ∀ j : ℕ, (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    ∀ j : ℕ, (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ) ≫
         ((gradedPieceXIsoGradedTargetX f g k j).hom ≫
           (gradedTargetComplex f g k).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ)) =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom
 
@@ -133,9 +133,9 @@ theorem exists_boundedDeRhamSpectralSequence_of_stepSquares
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] (hsq : StepSquares f g) :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) 1,
-      _root_.IsBounded E ∧
+      IsBounded E ∧
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ deRhamFirstPage f g p q)) ∧
-      SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
   exists_boundedDeRhamSpectralSequence_of_pullback f g
     (exists_higherDirectImage_deRhamSmoothFiltration_isZero f g)
     (higherDirectImageGradedPieceIsoFirstPage f g hsq)

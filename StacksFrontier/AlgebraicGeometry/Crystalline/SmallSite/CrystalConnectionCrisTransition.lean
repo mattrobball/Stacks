@@ -29,6 +29,7 @@ connection commutes with the transition maps:
 * [Stacks Project, Section 60.15, Tag 07J5](https://stacks.math.columbia.edu/tag/07J5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,9 +41,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory Opposite
+open _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -454,3 +455,5 @@ end Transition
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

@@ -33,17 +33,19 @@ descent of the sheaf condition along the affine one-hypercover of the base.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An effective epimorphic family can be recognised from its base changes to affine
 schemes. -/
 private theorem isEffectiveEpiFamily_of_affine_baseChanges
-    {I : Type w} {Y : Scheme.{u}} (A : I → Scheme.{u}) (q : ∀ i, A i ⟶ Y)
-    (h : ∀ (Z : Scheme.{u}) [IsAffine Z] (g : Z ⟶ Y),
+    {I : Type w} {Y : AlgebraicGeometry.Scheme.{u}} (A : I → AlgebraicGeometry.Scheme.{u}) (q : ∀ i, A i ⟶ Y)
+    (h : ∀ (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] (g : Z ⟶ Y),
       StacksEffectiveEpi.IsEffectiveEpiFamily
         (fun i => pullback (q i) g) (fun i => pullback.snd (q i) g)) :
     StacksEffectiveEpi.IsEffectiveEpiFamily A q := by
@@ -53,12 +55,12 @@ private theorem isEffectiveEpiFamily_of_affine_baseChanges
   let E := Y.affineOneHypercover
   let R : Presieve Y := Presieve.ofArrows A q
   intro T
-  have hF : Presieve.IsSheaf Scheme.zariskiTopology (yoneda.obj T) := by
-    let _ : Scheme.zariskiTopology.Subcanonical := Scheme.subcanonical_zariskiTopology
+  have hF : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (yoneda.obj T) := by
+    let _ : AlgebraicGeometry.Scheme.zariskiTopology.Subcanonical := AlgebraicGeometry.Scheme.subcanonical_zariskiTopology
     exact Presieve.isSheaf_of_le (yoneda.obj T)
-      (GrothendieckTopology.Subcanonical.le_canonical (J := Scheme.zariskiTopology))
+      (GrothendieckTopology.Subcanonical.le_canonical (J := AlgebraicGeometry.Scheme.zariskiTopology))
       (Sheaf.isSheaf_yoneda_obj T)
-  have hlocal (Z : Scheme.{u}) [IsAffine Z] (g : Z ⟶ Y) :
+  have hlocal (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] (g : Z ⟶ Y) :
       Presieve.IsSheafFor (yoneda.obj T) (Sieve.pullback g (Sieve.generate R)).arrows := by
     have hrep' : StacksEffectiveEpi.IsRepresentableFamily
         (fun i => pullback (q i) g) (fun i => pullback.snd (q i) g) := fun _ => inferInstance
@@ -68,22 +70,22 @@ private theorem isEffectiveEpiFamily_of_affine_baseChanges
       ((Sieve.effectiveEpimorphic_family _ _).2
         (hrep'.isEffectiveEpiFamily_iff.mp (h Z g)))) T
   refine E.isSheafFor_of_pullback hF (fun i => ?_) (fun i j k => ?_)
-  · have : IsAffine (E.X i) := inferInstanceAs (IsAffine (Spec _))
+  · have : AlgebraicGeometry.IsAffine (E.X i) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
     exact hlocal _ _
-  · have : IsAffine (E.Y k) := inferInstanceAs (IsAffine (Spec _))
+  · have : AlgebraicGeometry.IsAffine (E.Y k) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
     exact (hlocal _ _).isSeparatedFor
 
 /-- Being an effective epimorphic family is invariant under replacing the members of the
 family by isomorphic schemes over the common target. -/
 private theorem isEffectiveEpiFamily_of_iso
-    {I : Type w} {Y : Scheme.{u}} {A B : I → Scheme.{u}}
+    {I : Type w} {Y : AlgebraicGeometry.Scheme.{u}} {A B : I → AlgebraicGeometry.Scheme.{u}}
     (p : ∀ i, A i ⟶ Y) (q : ∀ i, B i ⟶ Y)
     (e : ∀ i, A i ≅ B i) (he : ∀ i, (e i).hom ≫ q i = p i)
     (h : StacksEffectiveEpi.IsEffectiveEpiFamily A p) :
     StacksEffectiveEpi.IsEffectiveEpiFamily B q := by
   refine ⟨fun _ => inferInstance, fun T g hg => ?_⟩
   let gA i := (e i).hom ≫ g i
-  have hgA : ∀ (i j : I) (Z : Scheme.{u}) (a : Z ⟶ A i) (b : Z ⟶ A j),
+  have hgA : ∀ (i j : I) (Z : AlgebraicGeometry.Scheme.{u}) (a : Z ⟶ A i) (b : Z ⟶ A j),
       IsPullback a b (p i) (p j) → a ≫ gA i = b ≫ gA j := by
     intro i j Z a b hab
     have hab' : IsPullback (a ≫ (e i).hom) (b ≫ (e j).hom) (q i) (q j) := by
@@ -98,8 +100,8 @@ private theorem isEffectiveEpiFamily_of_iso
 base changes to affine schemes are effective epimorphic families. -/
 @[stacks 0EUC]
 theorem isUniversalEffectiveEpiFamily_of_affine_baseChange
-    {I : Type w} {X : Scheme.{u}} (X' : I → Scheme.{u}) (f : ∀ i, X' i ⟶ X)
-    (h : ∀ (Y : Scheme.{u}) [IsAffine Y] (g : Y ⟶ X),
+    {I : Type w} {X : AlgebraicGeometry.Scheme.{u}} (X' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X' i ⟶ X)
+    (h : ∀ (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (g : Y ⟶ X),
       StacksEffectiveEpi.IsEffectiveEpiFamily
         (fun i => pullback (f i) g) (fun i => pullback.snd (f i) g)) :
     StacksEffectiveEpi.IsUniversalEffectiveEpiFamily X' f := by
@@ -121,3 +123,4 @@ theorem isUniversalEffectiveEpiFamily_of_affine_baseChange
   exact isEffectiveEpiFamily_of_iso π q e he hcan
 
 end AlgebraicGeometry
+end Stacks

@@ -101,14 +101,16 @@ beyond that, which is why the argument never looks inside
 * [Stacks Project, Tag 04J8](https://stacks.math.columbia.edu/tag/04J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
   AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
@@ -193,3 +195,4 @@ theorem isLocallyRinged_relocalized {X Y : RingedSite.{u, v, v}} [EssentiallySma
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

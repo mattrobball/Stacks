@@ -49,7 +49,7 @@ completion map is one on `Hⁱ` of the complexes by
 open CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -97,16 +97,16 @@ theorem nonempty_derivedCompletion_iso_extendedCechComplex_X [IsNoetherianRing A
       (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
         (ModuleCat.of A (AdicCompletion I ((extendedCechComplex.{0} g M).X (p : ℤ))))) := by
   have hp : ComplexShape.embeddingUpNat.f p = (p : ℤ) := by simp
-  have hflat : Module.Flat A (_root_.Cech.cechTerm g A p) := by
-    unfold _root_.Cech.cechTerm _root_.Cech.cechMod
+  have hflat : Module.Flat A (Root.Cech.cechTerm g A p) := by
+    unfold Root.Cech.cechTerm Cech.cechMod
     infer_instance
   let l : ((extendedCechComplex.{0} g M).X (p : ℤ)) ≃ₗ[A]
-      TensorProduct A M (_root_.Cech.cechTerm g A p) :=
-    (HomologicalComplex.extendXIso (_root_.Cech.cechComplex g M) ComplexShape.embeddingUpNat
+      TensorProduct A M (Root.Cech.cechTerm g A p) :=
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex g M) ComplexShape.embeddingUpNat
       hp).toLinearEquiv ≪≫ₗ ExtendedCech.termTensorEquiv g M p
   exact Dualizing.nonempty_derivedCompletion_iso_adicCompletion_of_linearEquiv I hI l
     (Dualizing.nonempty_derivedCompletion_iso_adicCompletion_of_tensor_flat I hI M
-      (_root_.Cech.cechTerm g A p))
+      (Root.Cech.cechTerm g A p))
 
 /-- **Derived completion inverts the termwise completion map of the Čech complex.** For `A`
 Noetherian and `M` finite, derived `I`-adic completion inverts the image in `D(A)` of

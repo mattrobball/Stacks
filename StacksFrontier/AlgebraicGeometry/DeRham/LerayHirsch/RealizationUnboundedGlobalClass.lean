@@ -44,8 +44,8 @@ cocycle of the underlying complex of abelian sheaves to the class of the same se
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -80,14 +80,14 @@ private theorem ι_map_qcq_comp_mapDerivedCategoryFactors_inv [EnoughInjectives 
     DerivedCategory.Plus.ι.map ((DerivedCategory.Plus.quotientCompQhIso B).hom.app
         (T.mapCochainComplexPlus.obj P)) ≫ T.mapDerivedCategoryFactors.inv.app P.obj =
       DerivedCategory.Plus.ι.map
-        (T.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj P) ≫
-          T.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).inv.app ((HomotopyCategory.Plus.quotient A).obj P) ≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlus T).map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P)) := by
   have hz : DerivedCategory.Plus.ι.map
-      (T.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P)) =
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus T).map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P)) =
       T.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso A).hom.app P.obj) :=
     congrArg T.mapDerivedCategory.map (Stacks.DerivedIndexing.ι_map_quotientCompQhIso_hom_app P)
   have hf : DerivedCategory.Plus.ι.map
-      (T.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj P)) =
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).inv.app ((HomotopyCategory.Plus.quotient A).obj P)) =
       T.mapDerivedCategoryFactorsh.inv.app
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P.obj) := rfl
   have hk := hom_comp_inv_eq (T.mapDerivedCategoryFactorsh.app
@@ -106,19 +106,19 @@ localization of `N`, compatible with the factorizations, followed by the compari
 functor with the right derived functor, is the unit of the right derived functor. -/
 private theorem qcq_comp_comp_rdIso_inv [EnoughInjectives A] (N : CochainComplex.Plus A)
     (e : DerivedCategory.Plus.Q.obj (T.mapCochainComplexPlus.obj N) ⟶
-      T.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Q.obj N))
+      (CategoryTheory.Functor.mapDerivedCategoryPlus T).obj (DerivedCategory.Plus.Q.obj N))
     (he : (DerivedCategory.Plus.quotientCompQhIso B).hom.app (T.mapCochainComplexPlus.obj N) ≫ e =
-      T.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj N) ≫
-        T.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app N)) :
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).inv.app ((HomotopyCategory.Plus.quotient A).obj N) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus T).map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app N)) :
     (DerivedCategory.Plus.quotientCompQhIso B).hom.app (T.mapCochainComplexPlus.obj N) ≫ e ≫
-        T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app (DerivedCategory.Plus.Q.obj N) =
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).inv.app (DerivedCategory.Plus.Q.obj N) =
       T.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj N) ≫
         T.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app N) := by
-  have h₂ := Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app T
+  have h₂ := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app T
     ((HomotopyCategory.Plus.quotient A).obj N)
-  have h₂' := (Iso.eq_comp_inv (T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.app
+  have h₂' := (Iso.eq_comp_inv ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).app
     (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient A).obj N)))).2 h₂
-  have h₁ := T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.naturality
+  have h₁ := (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).inv.naturality
     ((DerivedCategory.Plus.quotientCompQhIso A).hom.app N)
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) he).trans ((Category.assoc _ _ _).trans
     ((congrArg (_ ≫ ·) h₁).trans ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) h₂'.symm)))))
@@ -127,18 +127,18 @@ private theorem qcq_comp_comp_rdIso_inv [EnoughInjectives A] (N : CochainComplex
 comparison of the right derived functor with the induced functor, it is the inverse of the
 factorization of the induced functor through the localization. -/
 private theorem ι_map_unit_comp_rdIso_hom [EnoughInjectives A] (P : CochainComplex.Plus A) :
-    DerivedCategory.Plus.ι.map ((Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
-        T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app (DerivedCategory.Plus.Q.obj P)) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).hom.app (DerivedCategory.Plus.Q.obj P)) =
       T.mapDerivedCategoryFactors.inv.app P.obj := by
-  have h₁ := T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.naturality
+  have h₁ := (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).hom.naturality
     ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P)
-  have h₂ := Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app T
+  have h₂ := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app T
     ((HomotopyCategory.Plus.quotient A).obj P)
-  have e : (Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
-        T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app (DerivedCategory.Plus.Q.obj P) =
+  have e : (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).hom.app (DerivedCategory.Plus.Q.obj P) =
       (DerivedCategory.Plus.quotientCompQhIso B).inv.app (T.mapCochainComplexPlus.obj P) ≫
-        T.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj P) ≫
-        T.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P) :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).inv.app ((HomotopyCategory.Plus.quotient A).obj P) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus T).map ((DerivedCategory.Plus.quotientCompQhIso A).hom.app P) :=
     (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans
       ((congrArg (_ ≫ ·) h₁).trans ((Category.assoc _ _ _).symm.trans
         (congrArg (· ≫ _) h₂)))))
@@ -155,24 +155,24 @@ private theorem homologyπ_comp_unit_comp_mapHomologyIso [EnoughInjectives A]
     (T.mapCochainComplexPlus.obj P).obj.homologyπ n ≫
         (DerivedCategory.homologyFunctorFactors B n).inv.app (T.mapCochainComplexPlus.obj P).obj ≫
         (DerivedCategory.Plus.homologyFunctor B n).map
-          ((Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
-            T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
+            (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).hom.app
               (DerivedCategory.Plus.Q.obj P)) ≫
-        (T.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj P.obj) =
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso T n)).hom.app (DerivedCategory.Q.obj P.obj) =
       ((P.obj.sc n).mapCyclesIso T).hom ≫
         T.map (P.obj.homologyπ n ≫ (DerivedCategory.homologyFunctorFactors A n).inv.app P.obj) := by
   have h₁ : (DerivedCategory.Plus.homologyFunctor B n).map
-      ((Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
-        T.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app P ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus T).hom.app
           (DerivedCategory.Plus.Q.obj P)) =
       (DerivedCategory.homologyFunctor B n).map (T.mapDerivedCategoryFactors.inv.app P.obj) :=
     congrArg (DerivedCategory.homologyFunctor B n).map (ι_map_unit_comp_rdIso_hom T P)
-  have h₂ := T.mapDerivedCategoryHomologyIso_hom_app_Q n P.obj
+  have h₂ := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q T n P.obj)
   have h₃ : (DerivedCategory.homologyFunctor B n).map (T.mapDerivedCategoryFactors.inv.app P.obj) ≫
-      (T.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj P.obj) =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso T n)).hom.app (DerivedCategory.Q.obj P.obj) =
       (DerivedCategory.homologyFunctorFactors B n).hom.app
           ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj P.obj) ≫
-        (T.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app P.obj ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso T (ComplexShape.up ℤ) n)).hom.app P.obj ≫
           T.map ((DerivedCategory.homologyFunctorFactors A n).inv.app P.obj) := by
     rw [h₂, ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
@@ -234,9 +234,9 @@ private theorem qcq_comp_toSheafQIso_hom_app
     (DerivedCategory.Plus.quotientCompQhIso (AbelianSheaf V.carrier)).hom.app
         ((SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapCochainComplexPlus.obj N) ≫
       (toSheafQIso V).hom.app N =
-    (SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapDerivedCategoryPlusFactorsh.inv.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (SheafOfModules.toSheaf.{u} (structureSheafRing V))).inv.app
         ((HomotopyCategory.Plus.quotient _).obj N) ≫
-      (SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapDerivedCategoryPlus.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (SheafOfModules.toSheaf.{u} (structureSheafRing V))).map
         ((DerivedCategory.Plus.quotientCompQhIso _).hom.app N) := by
   apply DerivedCategory.Plus.ι.map_injective
   rw [DerivedCategory.Plus.ι.map_comp, ι_map_toSheafQIso_hom_app]
@@ -248,18 +248,18 @@ induced functor with the right derived functor. -/
 private theorem unit_toSheaf_eq
     (N : CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing V))) :
     ((toSheafQIso V).hom.app N ≫
-        (SheafOfModules.toSheaf.{u}
-          (structureSheafRing V)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (SheafOfModules.toSheaf.{u}
+          (structureSheafRing V))).inv.app
           (DerivedCategory.Plus.Q.obj N) :
         ((SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapCochainComplexPlus ⋙
           DerivedCategory.Plus.Q).obj N ⟶ (DerivedCategory.Plus.Q ⋙
             (SheafOfModules.toSheaf.{u} (structureSheafRing V)).rightDerivedFunctorPlus).obj N) =
-      (Functor.mapCochainComplexPlusDerivedUnit
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (SheafOfModules.toSheaf.{u} (structureSheafRing V))).app N := by
   have h := qcq_comp_comp_rdIso_inv (SheafOfModules.toSheaf.{u} (structureSheafRing V)) N _
     (qcq_comp_toSheafQIso_hom_app N)
   exact ((Iso.eq_inv_comp ((DerivedCategory.Plus.quotientCompQhIso _).app _)).2 h).trans
-    (Functor.mapCochainComplexPlusDerivedUnit_app _ N).symm
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app _ N).symm
 
 open Stacks.Cohomology.ModuleComparison in
 /-- **The unit across the realization comparison, in `D⁺(Ab)`.** The abelian unit of global
@@ -268,33 +268,33 @@ is the unit of `forget` at `Γ(V, N)` followed by `forget` of the module unit of
 sections. -/
 theorem unit_comp_realization
     (N : CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing V))) :
-    (Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
         ((SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapCochainComplexPlus.obj N) ≫
       (sectionsFunctor V.carrier ⊤).rightDerivedFunctorPlus.map ((toSheafQIso V).hom.app N) ≫
       (sectionsFunctor V.carrier ⊤).rightDerivedFunctorPlus.map
-        ((SheafOfModules.toSheaf.{u}
-          (structureSheafRing V)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (SheafOfModules.toSheaf.{u}
+          (structureSheafRing V))).inv.app
           (DerivedCategory.Plus.Q.obj N)) ≫
       (rightDerivedFunctorPlus_sections_forget_iso V ⊤).inv.app (DerivedCategory.Plus.Q.obj N) =
-    (Functor.mapCochainComplexPlusDerivedUnit
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤))) AddCommGrpCat.{u})).app
         ((_root_.SheafOfModules.evaluation.{u} (structureSheafRing V)
           (op ⊤)).mapCochainComplexPlus.obj N) ≫
       (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
         AddCommGrpCat.{u}).rightDerivedFunctorPlus.map
-        ((Functor.mapCochainComplexPlusDerivedUnit
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
           (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))).app N) := by
-  have c₁ := Functor.mapCochainComplexPlusDerivedUnit_comp
+  have c₁ := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp
     (SheafOfModules.toSheaf.{u} (structureSheafRing V)) (sectionsFunctor V.carrier ⊤)
     (abelianSectionsComparison V ⊤) (abelianSectionsComparison_fac V ⊤) N
-  have c₂ := Functor.mapCochainComplexPlusDerivedUnit_comp
+  have c₂ := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp
     (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))
     (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤))) AddCommGrpCat.{u})
     (moduleSectionsComparison V ⊤) (moduleSectionsComparison_fac V ⊤) N
   have hm := (Functor.map_comp_assoc (sectionsFunctor V.carrier ⊤).rightDerivedFunctorPlus
     ((toSheafQIso V).hom.app N)
-    ((SheafOfModules.toSheaf.{u}
-      (structureSheafRing V)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (SheafOfModules.toSheaf.{u}
+      (structureSheafRing V))).inv.app
       (DerivedCategory.Plus.Q.obj N))
     ((rightDerivedFunctorPlus_sections_forget_iso V ⊤).inv.app
       (DerivedCategory.Plus.Q.obj N))).symm.trans
@@ -314,12 +314,12 @@ derived category and followed by the comparison of the bounded below and the unb
 global sections, it is the unit `Γ(V, N) ⟶ RΓ(V, N)` of the unbounded model. -/
 private theorem ι_map_unit_comp_boundedDerivedSectionsIso
     (N : CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing V))) :
-    DerivedCategory.Plus.ι.map ((Functor.mapCochainComplexPlusDerivedUnit
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))).app N) ≫
       (Stacks.Cohomology.DerivedSectionsModels.boundedDerivedSectionsIso V ⊤).hom.app
         (DerivedCategory.Plus.Q.obj N) =
     sectionsUnitQ V ⊤ N.obj := by
-  have e₁ : DerivedCategory.Plus.ι.map ((Functor.mapCochainComplexPlusDerivedUnit
+  have e₁ : DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))).app N) =
       (DerivedCategory.quotientCompQhIso _).inv.app
           ((_root_.SheafOfModules.evaluation.{u} (structureSheafRing V)
@@ -351,7 +351,7 @@ def abelianGlobalClass {Y : TopCat.{u}} (L : CochainComplex.Plus (AbelianSheaf Y
   (((sectionsFunctor Y ⊤).mapCochainComplexPlus.obj L).obj.homologyπ n ≫
     (DerivedCategory.homologyFunctorFactors _ n).inv.app _ ≫
       (DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)).hom s
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)).hom s
 
 open Stacks.Cohomology.ModuleComparison in
 /-- `realizationIso` written out as a composite. -/
@@ -362,15 +362,15 @@ private theorem realizationIso_hom_eq
           ((sectionsFunctor V.carrier ⊤).rightDerivedFunctorPlus.map ((toSheafQIso V).hom.app N)) ≫
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
           ((sectionsFunctor V.carrier ⊤).rightDerivedFunctorPlus.map
-            ((SheafOfModules.toSheaf.{u}
-              (structureSheafRing V)).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.inv.app
+            ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (SheafOfModules.toSheaf.{u}
+              (structureSheafRing V))).inv.app
               (DerivedCategory.Plus.Q.obj N))) ≫
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
           ((rightDerivedFunctorPlus_sections_forget_iso V ⊤).inv.app
             (DerivedCategory.Plus.Q.obj N)) ≫
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
-          ((forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
-            AddCommGrpCat.{u}).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
+            AddCommGrpCat.{u})).hom.app
             ((_root_.SheafOfModules.evaluation.{u} (structureSheafRing V)
               (op ⊤)).rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj N))) ≫
         (forgetPlusHomologyIso V n).hom.app
@@ -389,7 +389,7 @@ theorem homologyπ_comp_realizationUnbounded
             N)).obj.homologyπ n ≫
         (DerivedCategory.homologyFunctorFactors _ n).inv.app _ ≫
         (DerivedCategory.Plus.homologyFunctor _ n).map
-          ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
             ((SheafOfModules.toSheaf.{u} (structureSheafRing V)).mapCochainComplexPlus.obj N)) ≫
         (realizationUnbounded V N n).hom =
       (((sectionsComplex V N.obj).sc n).mapCyclesIso
@@ -402,14 +402,14 @@ theorem homologyπ_comp_realizationUnbounded
     (unit_comp_realization N)
   simp only [Functor.map_comp] at hA
   have hD := congrArg (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
-    ((forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.naturality
-      ((Functor.mapCochainComplexPlusDerivedUnit
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
+      AddCommGrpCat.{u})).hom.naturality
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))).app N))
   simp only [Functor.map_comp] at hD
-  have hE := ((forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).hom.naturality
-    (DerivedCategory.Plus.ι.map ((Functor.mapCochainComplexPlusDerivedUnit
+  have hE := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}) n)).hom.naturality
+    (DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (_root_.SheafOfModules.evaluation.{u} (structureSheafRing V) (op ⊤))).app N))
   have hB := homologyπ_comp_unit_comp_mapHomologyIso
     (forget₂ (ModuleCat.{u} ((structureSheafRing V).obj.obj (op ⊤))) AddCommGrpCat.{u})

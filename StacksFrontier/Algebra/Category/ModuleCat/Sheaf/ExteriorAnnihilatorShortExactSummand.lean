@@ -164,7 +164,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 
 section TensorStalk
 
-variable (F G : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (F G : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (x : ↥X)
 
 /-- **The stalk of a tensor product of sheaves of modules vanishes as soon as the stalk of the
@@ -198,8 +198,8 @@ end TensorStalk
 
 section AnnihilatorStalk
 
-variable {E' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
 
 /-- **The stalk of the degree-`n` summand of the determinant vanishes at a point where the stalk
@@ -213,11 +213,11 @@ theorem subsingleton_stalk_exteriorAnnihilator_of_stalkLinearEquiv (x : ↥X) (r
     Subsingleton (ToType (TopCat.Presheaf.stalk
       (A'.exteriorAnnihilator n).toSheafOfModules.val.presheaf x)) := by
   refine subsingleton_of_forall_eq 0 fun a => ?_
-  refine _root_.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x ?_
+  refine TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x ?_
   rw [map_zero]
   obtain ⟨U, hx, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq
     (A'.exteriorAnnihilator n).toSheafOfModules.val.presheaf a
-  rw [_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx s]
+  rw [TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx s]
   exact germ_eq_zero_of_isExteriorAnnihilated A' x r e n hn hx _ (Subtype.property s)
 
 end AnnihilatorStalk
@@ -226,7 +226,7 @@ end AnnihilatorStalk
 
 section MiddleBasis
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **An ordered basis of the middle stalk of a short exact sequence of sheaves of modules whose
 two ends have free stalks**, of the sum of the two ranks. The exactness of the stalk sequence is
@@ -255,10 +255,10 @@ end MiddleBasis
 
 section Dichotomy
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  {S : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {S : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- A value of a morphism out of `S` has vanishing germ at a point where the stalk of `S`
 vanishes. -/
@@ -283,8 +283,8 @@ theorem germ_wedgeGen_eq_zero_of_germ_eq_zero {d : ℕ} (x : ↥X) {V : Opens �
     hres.trans (Stacks.SheafOfModules.res_zero (A.exteriorPower d) fW)
   have hzero : Stacks.SheafOfModules.res (A.exteriorPower (d + 1)) fW
       (A.wedgeGen d (op V) a t) = 0 := by
-    rw [_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_res d fW a t, ht0,
-      _root_.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_zero_right]
+    rw [TensorExteriorSymmetricAlgebras.wedgeGen_res d fW a t, ht0,
+      TensorExteriorSymmetricAlgebras.wedgeGen_zero_right]
   refine Eq.trans (Stacks.SheafOfModules.germ_res x fW hxW _).symm ?_
   exact Eq.trans (congrArg (Stacks.SheafOfModules.germ (A.exteriorPower (d + 1)) x hxW) hzero)
     (Stacks.SheafOfModules.germ_zero x hxW)
@@ -338,7 +338,7 @@ theorem isExteriorAnnihilated_of_subsingleton_dichotomy {d : ℕ} (ψ : S ⟶ A.
     PresheafOfModules.naturality_apply ψ.val h ξ
   refine Eq.trans (congrArg (fun z => (A.exterior.mul 1 (d : ℤ)).app W
     (A.exteriorGenerator.val.app W a) z) hnat.symm) ?_
-  exact (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff d W a _).mp
+  exact (TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff d W a _).mp
     (wedgeGen_apply_eq_zero_of_dichotomy A ψ hdich W.unop (S.val.map h ξ) a)
 
 end Dichotomy
@@ -347,13 +347,13 @@ end Dichotomy
 
 section Summand
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'')
 
@@ -443,9 +443,9 @@ noncomputable def annTensorAnnHom
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj ((A'.exteriorAnnihilator
         n).toSheafOfModules)).obj ((A''.exteriorAnnihilator (k + 1)).toSheafOfModules) ⟶
       (A.exteriorAnnihilator (n + (k + 1))).toSheafOfModules :=
-  (A.exteriorAnnihilator (n + (k + 1))).factorThru
+  (Submodule.factorThru (A.exteriorAnnihilator (n + (k + 1)))
     (annTensorExteriorHom A' A A'' f g hfg hS n k)
-    (isExteriorAnnihilated_annTensorExteriorHom A' A A'' f g hfg hS n k)
+    (isExteriorAnnihilated_annTensorExteriorHom A' A A'' f g hfg hS n k))
 
 /-- **The comparison between summands, composed with the inclusion of the summand**, is the
 comparison into the exterior power. -/
@@ -456,7 +456,7 @@ theorem annTensorAnnHom_ι
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] (n k : ℕ) :
     annTensorAnnHom A' A A'' f g hfg hS n k ≫ (A.exteriorAnnihilator (n + (k + 1))).ι =
       annTensorExteriorHom A' A A'' f g hfg hS n k :=
-  _root_.SheafOfModules.Submodule.factorThru_ι _ _ _
+  Submodule.factorThru_ι _ _ _
 
 /-! ### The degree-zero case of the second factor -/
 
@@ -507,8 +507,8 @@ noncomputable def annTensorAnnHomZero
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj ((A'.exteriorAnnihilator
         n).toSheafOfModules)).obj ((A''.exteriorAnnihilator 0).toSheafOfModules) ⟶
       (A.exteriorAnnihilator (n + 0)).toSheafOfModules :=
-  (A.exteriorAnnihilator (n + 0)).factorThru (annTensorExteriorHomZero A' A A'' f n)
-    (isExteriorAnnihilated_annTensorExteriorHomZero A' A A'' f g hfg hS n)
+  (Submodule.factorThru (A.exteriorAnnihilator (n + 0)) (annTensorExteriorHomZero A' A A'' f n)
+    (isExteriorAnnihilated_annTensorExteriorHomZero A' A A'' f g hfg hS n))
 
 /-- The degree-zero comparison between summands, composed with the inclusion of the summand, is
 the degree-zero comparison into the exterior power. -/
@@ -519,7 +519,7 @@ theorem annTensorAnnHomZero_ι
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] (n : ℕ) :
     annTensorAnnHomZero A' A A'' f g hfg hS n ≫ (A.exteriorAnnihilator (n + 0)).ι =
       annTensorExteriorHomZero A' A A'' f n :=
-  _root_.SheafOfModules.Submodule.factorThru_ι _ _ _
+  Submodule.factorThru_ι _ _ _
 
 /-! ### The comparison in every pair of degrees -/
 
@@ -551,14 +551,14 @@ end Summand
 
 section Assembly
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- Tensoring on the left with a fixed factor preserves colimits of the smallest size, hence
 in particular an `ℕ`-indexed coproduct. The generic instance is instantiated by hand, as in
 `Stacks.SheafOfModules.TopWedge.preservesColimit_parallelPair_tensorLeftFunctorFrom`: at the
 concrete site the search for it no longer succeeds in this import closure. -/
 instance preservesSmallestColimits_tensorSheafRight
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     Limits.PreservesColimitsOfSize.{0, 0}
       (Stacks.SheafOfModules.TensorLocalProperties.tensorSheafRight
         (Opens.grothendieckTopology ↥X) Osharp F) :=
@@ -568,7 +568,7 @@ instance preservesSmallestColimits_tensorSheafRight
 
 /-- Tensoring on the right with a fixed factor preserves colimits of the smallest size. -/
 instance preservesSmallestColimits_tensorSheafLeft
-    (G : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (G : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     Limits.PreservesColimitsOfSize.{0, 0}
       (Stacks.SheafOfModules.TensorLocalProperties.tensorSheafLeft
         (Opens.grothendieckTopology ↥X) Osharp G) :=
@@ -580,7 +580,7 @@ instance preservesSmallestColimits_tensorSheafLeft
 coproduct. The shape universes of `CategoryTheory.Limits.PreservesColimitsOfSize` are output
 parameters, so they are pinned here by naming the shape rather than left to instance search. -/
 theorem preservesColimitsOfShape_discrete_tensorSheafRight
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     Limits.PreservesColimitsOfShape (Discrete ℕ)
       (Stacks.SheafOfModules.TensorLocalProperties.tensorSheafRight
         (Opens.grothendieckTopology ↥X) Osharp F) :=
@@ -589,7 +589,7 @@ theorem preservesColimitsOfShape_discrete_tensorSheafRight
 /-- Tensoring on the right with a fixed factor preserves colimits of the shape of an `ℕ`-indexed
 coproduct. -/
 theorem preservesColimitsOfShape_discrete_tensorSheafLeft
-    (G : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (G : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     Limits.PreservesColimitsOfShape (Discrete ℕ)
       (Stacks.SheafOfModules.TensorLocalProperties.tensorSheafLeft
         (Opens.grothendieckTopology ↥X) Osharp G) :=
@@ -599,7 +599,7 @@ theorem preservesColimitsOfShape_discrete_tensorSheafLeft
 written over `Stacks.SheafOfModules.Tensor.ringSheaf`, which is the spelling
 of the sheaf of rings that applying the functor produces; see the implementation notes. -/
 instance preservesColimit_discrete_tensorSheafRight
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (Q : ℕ → _root_.SheafOfModules.{u, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology ↥X) Osharp)) :
@@ -610,7 +610,7 @@ instance preservesColimit_discrete_tensorSheafRight
 
 /-- Tensoring on the right with a fixed factor preserves an `ℕ`-indexed coproduct. -/
 instance preservesColimit_discrete_tensorSheafLeft
-    (G : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (G : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (Q : ℕ → _root_.SheafOfModules.{u, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology ↥X) Osharp)) :
@@ -619,11 +619,11 @@ instance preservesColimit_discrete_tensorSheafLeft
         (Opens.grothendieckTopology ↥X) Osharp G) :=
   (preservesColimitsOfShape_discrete_tensorSheafLeft G).preservesColimit
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
   (hS : (ShortComplex.mk f g hfg).Exact)

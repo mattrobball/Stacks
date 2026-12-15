@@ -41,15 +41,17 @@ All names are in the namespace `AlgebraicGeometry.Stack`.
 * [Stacks Project, Tag 084N](https://stacks.math.columbia.edu/tag/084N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Open subspaces covering an algebraic space on points cover it fppf locally.** Every section
 `z` of `Z` over `T` lies in some `U i` after restriction along each arrow of a covering sieve of
@@ -72,17 +74,17 @@ theorem exists_covering_sieve_of_points_cover {Z : (BigFppfOver B S hS)ᵒᵖ �
     obtain ⟨i, hi⟩ := hcov y
     exact Set.mem_iUnion.2 ⟨⟨i⟩, hi⟩
   have := hZar.2
-  refine ⟨Presheaf.imageSieve (Sigma.desc fun i => (U' i).ι) z,
-    Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) (Sigma.desc fun i => (U' i).ι)
+  refine ⟨Presheaf.imageSieve (Limits.Sigma.desc fun i => (U' i).ι) z,
+    Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) (Limits.Sigma.desc fun i => (U' i).ι)
       (U := op T) z, ?_⟩
   rintro V f ⟨t, ht⟩
-  have hfac : (Sigma.desc fun i => (U' i).ι) =
-      Sigma.desc (fun i => Subfunctor.homOfLe (le_iSup U' i)) ≫ (⨆ i, U' i).ι := by
+  have hfac : (Limits.Sigma.desc fun i => (U' i).ι) =
+      Limits.Sigma.desc (fun i => Subfunctor.homOfLe (le_iSup U' i)) ≫ (⨆ i, U' i).ι := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc, Subfunctor.homOfLe_ι]
   have hmem : Z.map f.op z ∈ (⨆ i, U' i).obj (op V) := by
     rw [← ht, hfac]
-    exact ((Sigma.desc fun i => Subfunctor.homOfLe (le_iSup U' i)).app (op V) t).property
+    exact ((Limits.Sigma.desc fun i => Subfunctor.homOfLe (le_iSup U' i)).app (op V) t).property
   rw [Subfunctor.iSup_obj, Set.mem_iUnion] at hmem
   obtain ⟨i, hi⟩ := hmem
   exact ⟨_, hi⟩
@@ -90,7 +92,7 @@ theorem exists_covering_sieve_of_points_cover {Z : (BigFppfOver B S hS)ᵒᵖ �
 /-- **Two families of isomorphisms agreeing on a scheme-theoretically dense open agree**, when
 the projection of the isomorphism space is proper: their sections over the identity agree on the
 open, the projection is separated, and Stacks 084N applies. -/
-theorem _root_.AlgebraicGeometry.Stack.IsomFamily.eq_of_eq_on_dense
+theorem _root_.Stacks.AlgebraicGeometry.Stack.IsomFamily.eq_of_eq_on_dense
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hZ : IsAlgebraicSpace B S hS Z}
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {a b : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳}
     (hprop : Space.IsProper B S hS (isomSpaceOverSpaceProj B S hS Z hZ a b))
@@ -351,3 +353,4 @@ end SectionFamily
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

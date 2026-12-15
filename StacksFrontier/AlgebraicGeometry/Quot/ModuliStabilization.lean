@@ -55,13 +55,15 @@ restated here.
 * [Stacks Project, Tag 04XA](https://stacks.math.columbia.edu/tag/04XA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open C1590Private
 
@@ -125,3 +127,4 @@ theorem stabilizationMorphism_obj (g : ℕ) (hg : 2 ≤ g)
 end AlgebraicGeometry
 
 end
+end Stacks

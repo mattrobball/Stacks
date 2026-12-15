@@ -49,11 +49,13 @@ description directly.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 
@@ -316,3 +318,4 @@ abbrev DescentData.IsEffective (R : Type u) (A : Type v) [CommRing R] [CommRing 
 end ModuleCat
 
 end
+end Stacks

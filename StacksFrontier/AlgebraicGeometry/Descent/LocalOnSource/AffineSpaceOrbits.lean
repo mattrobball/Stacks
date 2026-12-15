@@ -41,9 +41,11 @@ algebraic over the prime field is expressed by integrality over `ZMod (ringChar 
 * [Stacks Project, Tag 0CF0](https://stacks.math.columbia.edu/tag/0CF0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- The pullback on the coordinate ring of the transformation which replaces
 the `i`-th coordinate by that coordinate plus the `d`-th power of the `j`-th
@@ -510,3 +512,4 @@ lemma eq_univ_or_finite_compl_of_invariant_coordinateShear
 end MvPolynomial
 
 end
+end Stacks

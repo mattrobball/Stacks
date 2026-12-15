@@ -67,7 +67,7 @@ of `B'`. Everything it carries is produced here from the preparations:
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v w
 
@@ -299,9 +299,9 @@ open Stacks.Chow
 /-- **Every member of a prepared family is a nonzerodivisor of the extension.** At each maximal
 ideal of `B` the member is a unit times a power of the local parameter, which is regular; and an
 element of `B` killing it would be killed in every localization, hence zero. -/
-theorem algebraMap_mem_nonZeroDivisors
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.algebraMap_mem_nonZeroDivisors
     {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Algebra A B]
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i : Fin r) :
+    {r : ℕ} {a : Fin r → A} (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (i : Fin r) :
     algebraMap A B (a i) ∈ nonZeroDivisors B := by
   have key : ∀ y : B, algebraMap A B (a i) * y = 0 → y = 0 := by
     intro y hy
@@ -322,9 +322,9 @@ theorem algebraMap_mem_nonZeroDivisors
 /-! ### Stacks 0EAR -/
 
 /-- **Every member of a prepared family is a nonzerodivisor of the base.** -/
-theorem mem_nonZeroDivisors
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.mem_nonZeroDivisors
     {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Algebra A B]
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i : Fin r) :
+    {r : ℕ} {a : Fin r → A} (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (i : Fin r) :
     a i ∈ nonZeroDivisors A := by
   have key : ∀ y : A, a i * y = 0 → y = 0 := by
     intro y hy
@@ -381,9 +381,9 @@ own: A Noetherian local of Krull dimension at most one, and the family not all u
 the standing context of Stacks 0EAG in which the formula is written.  The factorization clause \
 alone, at a single maximal ideal, is \
 Stacks.Chow.factorizationValue_eq_of_factorizations"]
-theorem symbolValue_eq_of_preparations (hunit : ¬ ∀ i, IsUnit (a i))
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_preparations (hunit : ¬ ∀ i, IsUnit (a i))
     {B : Type v} [CommRing B] [Algebra A B] {B' : Type w} [CommRing B'] [Algebra A B']
-    (P : TameSymbolPreparation a B) (P' : TameSymbolPreparation a B') (i j : Fin r) :
+    (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (P' : Stacks.AlgebraicGeometry.TameSymbolPreparation a B') (i j : Fin r) :
     letI : Fintype (MaximalSpectrum B) := @Fintype.ofFinite _ P.finite_maximalSpectrum
     letI : ∀ q : MaximalSpectrum B,
       IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal)) := P.isLocalHom
@@ -443,12 +443,12 @@ theorem symbolValue_eq_of_preparations (hunit : ¬ ∀ i, IsUnit (a i))
       (v : MaximalSpectrum
         (Localization (Algebra.algebraMapSubmonoid R.carrier q.asIdeal.primeCompl))),
       (v.asIdeal.under R.carrier).LiesOver q.asIdeal := fun q v =>
-    ⟨(IsLocalization.under_under_eq_of_isMaximal q.asIdeal v.asIdeal).symm⟩
+    ⟨(Stacks.IsLocalization.under_under_eq_of_isMaximal q.asIdeal v.asIdeal).symm⟩
   let : ∀ (q : MaximalSpectrum B')
       (v : MaximalSpectrum
         (Localization (Algebra.algebraMapSubmonoid R.carrier q.asIdeal.primeCompl))),
       (v.asIdeal.under R.carrier).LiesOver q.asIdeal := fun q v =>
-    ⟨(IsLocalization.under_under_eq_of_isMaximal q.asIdeal v.asIdeal).symm⟩
+    ⟨(Stacks.IsLocalization.under_under_eq_of_isMaximal q.asIdeal v.asIdeal).symm⟩
   let : ∀ (q : MaximalSpectrum B)
       (v : MaximalSpectrum
         (Localization (Algebra.algebraMapSubmonoid R.carrier q.asIdeal.primeCompl))),
@@ -461,7 +461,7 @@ theorem symbolValue_eq_of_preparations (hunit : ¬ ∀ i, IsUnit (a i))
       Algebra (Localization.AtPrime q.asIdeal)
         (Localization.AtPrime (v.asIdeal.under R.carrier)) := fun q v =>
     Localization.AtPrime.algebraOfLiesOver q.asIdeal (v.asIdeal.under R.carrier)
-  refine symbolValue_eq_of_common_refinement
+  refine Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_common_refinement
     (not_isAssociatedPrime_maximalIdeal_of_mem_nonZeroDivisors hsm hsB)
     (not_isAssociatedPrime_maximalIdeal_of_mem_nonZeroDivisors hsm hsB')
     (not_isAssociatedPrime_maximalIdeal_of_mem_nonZeroDivisors hsm R.param_mem_nonZeroDivisors)

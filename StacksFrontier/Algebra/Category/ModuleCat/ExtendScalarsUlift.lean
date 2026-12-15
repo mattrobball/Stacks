@@ -41,6 +41,7 @@ The naturality statement is phrased with `LinearMap.baseChange`, the honest base
 `R`-linear map, on the right-hand side.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TensorProduct
@@ -49,6 +50,7 @@ open scoped ChangeOfRings
 universe u₁ u₂ v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -116,3 +118,4 @@ lemma extendScalarsUliftIso_naturality {M N : ModuleCat.{w} R} (g : M ⟶ N) :
 end ModuleCat
 
 end
+end Stacks

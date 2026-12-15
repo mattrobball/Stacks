@@ -28,8 +28,8 @@ compute the cohomology of the locally constant sheaf.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -51,8 +51,8 @@ sections.** -/
 theorem rightAcyclic_etaleModuleGlobalSections_of_ext (G : EtaleModules.{u, r} Λ Y)
     (h : ∀ n : ℕ, Subsingleton (Ext.{w} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((Stacks.EtaleResolution.sheafForget Λ Y).obj G) (n + 1))) :
-    (etaleModuleGlobalSections.{u, r} Λ Y).rightAcyclic G := by
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ G).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, r} Λ Y) G) := by
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ G).2 inferInstance]
   intro i hi
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) + 1 := ⟨(i - 1).toNat, by omega⟩
   let Γ := etaleModuleGlobalSections.{u, r} Λ Y
@@ -63,9 +63,9 @@ theorem rightAcyclic_etaleModuleGlobalSections_of_ext (G : EtaleModules.{u, r} �
       (ComplexShape.up ℤ)).obj J.cochainComplex).homology ((n : ℤ) + 1)) :=
     hf.subsingleton
   let K := (Γ.mapHomologicalComplex (ComplexShape.up ℤ)).obj J.cochainComplex
-  have e1 : (Γ.rightDerivedPlus ((n : ℤ) + 1)).obj G ≅ K.homology ((n : ℤ) + 1) :=
+  have e1 : ((CategoryTheory.Functor.rightDerivedPlus Γ ((n : ℤ) + 1))).obj G ≅ K.homology ((n : ℤ) + 1) :=
     (DerivedCategory.homologyFunctor _ ((n : ℤ) + 1)).mapIso
-        (InjectiveResolution.toRightDerivedIso Γ J).symm ≪≫
+        (CategoryTheory.InjectiveResolution.toRightDerivedIso Γ J).symm ≪≫
       (DerivedCategory.homologyFunctorFactors _ ((n : ℤ) + 1)).app K
   have e2 : (Stacks.EtaleResolution.forgetAb.{u + 1} Λ).obj (K.homology ((n : ℤ) + 1)) ≅
       (((Γ ⋙ Stacks.EtaleResolution.forgetAb.{u + 1} Λ).mapHomologicalComplex
@@ -117,8 +117,8 @@ theorem rightAcyclic_bimoduleHom_of_injective {R S : Type r} [Ring R] [Ring S]
     [Module R N] [Module Sᵐᵒᵖ N] [SMulCommClass Sᵐᵒᵖ R N] (I : EtaleModules.{u, r} R Y)
     [Injective I]
     [HasInjectiveResolutions (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r})] :
-    (etaleModuleGlobalSections.{u, r} S Y).rightAcyclic
-      ((sheafCompose Y.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, r} S Y)
+      ((sheafCompose Y.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I)) := by
   refine rightAcyclic_etaleModuleGlobalSections_of_ext S _ fun n => ?_
   have := Stacks.HomAcyclic.subsingleton_H_homSheaf.{u, u + 1, u + 1, r, w} Y.smallEtaleTopology
     (ModuleCat.of R N) I n

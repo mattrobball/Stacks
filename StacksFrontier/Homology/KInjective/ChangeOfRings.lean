@@ -76,9 +76,10 @@ results. The flat case is stated with `R` and `S` in a single universe because i
 * [Stacks Project, Tag 0917](https://stacks.math.columbia.edu/tag/0917)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ u₂ v w
 
@@ -238,3 +239,4 @@ theorem coextend_isKInjective {R : Type u₁} {S : Type u₂} [Ring R] [Ring S] 
 end Coextend
 
 end
+end Stacks

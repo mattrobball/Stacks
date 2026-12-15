@@ -47,13 +47,15 @@ in the `AlgebraicGeometry` namespace because that is where
 * [Stacks Project, Lemma 56.2.2 (Tag 0GPG)](https://stacks.math.columbia.edu/tag/0GPG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type (u + 1)} [Category.{u} C] {D : Type (u + 1)} [Category.{u} D]
 
@@ -130,3 +132,4 @@ end Equivalence
 end AlgebraicGeometry
 
 end
+end Stacks

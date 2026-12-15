@@ -348,8 +348,8 @@ theorem chernSeriesOfModule_eq_one_of_not (X : C) (M : (S.obj X).Modules)
 /-- The class in `K₀(Vect(X))` of a module which is not finite locally free is `0`. -/
 private theorem classOf_eq_zero_of_not_agFiniteLocallyFree {X : C} (M : (S.obj X).Modules)
     (hM : ¬ AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := (S.obj X).ringCatSheaf) M) : VectorBundleKZero.classOf (S.obj X) M = 0 :=
-  VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M
+      (R := (S.obj X).ringCatSheaf) M) : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M = 0 :=
+  AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M
     fun h => hM ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp h)
 
 /-- For an exact sequence `0 ⟶ ℰ ⟶ ℱ ⟶ 𝒢 ⟶ 0` of finite locally free modules,
@@ -374,20 +374,20 @@ theorem chernSeriesOfModule_mul (X : C) {E F G : (S.obj X).Modules} (f : E ⟶ F
 components. On a generator it is the total Chern class of the module; the extension is the
 universal property of the Grothendieck group, which applies because the target is a group and
 `ℰ ↦ c^A(ℰ)` is multiplicative in short exact sequences. -/
-def totalChernClass (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) : 𝔖.A X :=
+def totalChernClass (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) : 𝔖.A X :=
   (kZeroSeries (𝔖.chernSeriesOfModule X) (𝔖.chernSeriesOfModule_eq_one_of_not X)
     (fun f g w hE hF hG hmono hepi hex =>
       𝔖.chernSeriesOfModule_mul X f g w hE hF hG hmono hepi hex) α).coeff n
 
 /-- On the class of a module `ℰ`, the rule is the total Chern class of `ℰ`. -/
 theorem totalChernClass_classOf (X : C) (E : (S.obj X).Modules) (n : ℕ) :
-    𝔖.totalChernClass X (VectorBundleKZero.classOf (S.obj X) E) n =
+    𝔖.totalChernClass X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n =
       (𝔖.chernSeriesOfModule X E).coeff n := by
   rw [totalChernClass, kZeroSeries_classOf]
 
 /-- The rule is multiplicative: the `n`-th component of `c^A(α + β)` is
 `∑_{p + q = n} c^A_p(α) c^A_q(β)`. -/
-theorem totalChernClass_add (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ) :
+theorem totalChernClass_add (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     𝔖.totalChernClass X (α + β) n =
       ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,
         𝔖.totalChernClass X α p.1 * 𝔖.totalChernClass X β p.2 := by
@@ -400,7 +400,7 @@ theorem totalChernClass_zero (X : C) (n : ℕ) :
   rw [totalChernClass, kZeroSeries_zero, UnitalCentralSeries.coeff_one]
 
 /-- The `n`-th component of the rule lies in `A^n(X)`. -/
-theorem totalChernClass_mem_grade (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
+theorem totalChernClass_mem_grade (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     𝔖.totalChernClass X α n ∈ 𝔖.grade X n := by
   have hmulG : ∀ (i j : ℕ) {x y : 𝔖.A X}, x ∈ 𝔖.grade X i → y ∈ 𝔖.grade X j →
       x * y ∈ 𝔖.grade X (i + j) := fun i j {_ _} hx hy => 𝔖.mul_mem X i j hx hy
@@ -463,8 +463,8 @@ reduce it further to a module of constant rank, property (2) carrying both rules
 it is `Stacks.WeilCohomology.eq_of_isTotalChernClassOnLocallyFree`, which the splitting principle
 proves. -/
 theorem eq_totalChernClass_of_isTotalChernClass
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X}
-    (hc : IsTotalChernClassOnLocallyFree 𝔖.toChernSetup c) (X : C) (α : VectorBundleKZero (S.obj X))
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X}
+    (hc : IsTotalChernClassOnLocallyFree 𝔖.toChernSetup c) (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X))
     (n : ℕ) : c X α n = 𝔖.totalChernClass X α n := by
   refine eq_of_convolutive_of_eq_classOf (hc.map_add X) (hc.map_zero X)
     (𝔖.totalChernClass_add X) (𝔖.totalChernClass_zero X) (fun M k => ?_) α n
@@ -490,7 +490,7 @@ The tag sits on `Stacks.WeilCohomology.existsUnique_isTotalChernClass_of_source`
 statement with the three conditions of `Stacks.WeilCohomology.ChernSituation` spelled out as
 hypotheses and the structure built inside the proof. -/
 theorem existsUnique_isTotalChernClass :
-    ∃! c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X,
+    ∃! c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X,
       IsTotalChernClassOnLocallyFree 𝔖.toChernSetup c :=
   ⟨𝔖.totalChernClass, 𝔖.isTotalChernClass_totalChernClass, fun _c hc =>
     funext fun X => funext fun α => funext fun n =>
@@ -598,7 +598,7 @@ twists along the two induced morphisms
 theorem existsUnique_isTotalChernClass_of_source (𝔄 : SourceChernSetup.{u, v, v₁, w} C S)
     (hpull : PullbackFirstChernCondition 𝔄) (hcompare : BundleCompareClause 𝔄)
     (hdivisor : DivisorDatumClause 𝔄) :
-    ∃! c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
+    ∃! c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
     IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c :=
   ChernSituation.existsUnique_isTotalChernClass (chernSituationOfSource 𝔄 hpull hcompare hdivisor)
 

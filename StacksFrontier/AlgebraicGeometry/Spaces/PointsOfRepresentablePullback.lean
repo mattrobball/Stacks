@@ -47,17 +47,19 @@ made a local instance here.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {U₁ U₂ U₃ : BigFppfOver B S hS}
 
 /-- The points of the fibre product of two represented presheaves on the big fppf site of `S`,
@@ -65,10 +67,10 @@ with the point topology, are homeomorphic to the fibre product of the underlying
 noncomputable def pullbackPointsHomeomorph (f : U₁ ⟶ U₃) (g : U₂ ⟶ U₃) :
     points B S hS (pullback (yoneda.map f) (yoneda.map g)) ≃ₜ
       (pullback ((BigFppfOver.toScheme B S hS).map f)
-        ((BigFppfOver.toScheme B S hS).map g) : Scheme.{u}) :=
+        ((BigFppfOver.toScheme B S hS).map g) : AlgebraicGeometry.Scheme.{u}) :=
   ((pointsHomeomorphOfIso B S hS (PreservesPullback.iso yoneda f g)).symm.trans
     (schemePointsHomeomorph B S hS (pullback f g))).trans
-      (Scheme.homeoOfIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) f g))
+      (AlgebraicGeometry.Scheme.homeoOfIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) f g))
 
 /-- `AlgebraicGeometry.Space.pullbackPointsHomeomorph` sends a point to the image under the
 scheme comparison isomorphism of the scheme point of its transport to `pullback f g`. -/
@@ -88,7 +90,7 @@ theorem pointsToScheme_pointsMap_pullback_fst (f : U₁ ⟶ U₃) (g : U₂ ⟶ 
         (pointsMap B S hS _ (pullback.fst (yoneda.map f) (yoneda.map g)) x) =
       pullback.fst ((BigFppfOver.toScheme B S hS).map f)
         ((BigFppfOver.toScheme B S hS).map g) (pullbackPointsHomeomorph B S hS f g x) := by
-  rw [pullbackPointsHomeomorph_apply, ← Scheme.Hom.comp_apply,
+  rw [pullbackPointsHomeomorph_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     PreservesPullback.iso_hom_fst, ← pointsToScheme_pointsMap_yoneda,
     ← pointsMap_comp_apply, PreservesPullback.iso_inv_fst]
 
@@ -100,7 +102,7 @@ theorem pointsToScheme_pointsMap_pullback_snd (f : U₁ ⟶ U₃) (g : U₂ ⟶ 
         (pointsMap B S hS _ (pullback.snd (yoneda.map f) (yoneda.map g)) x) =
       pullback.snd ((BigFppfOver.toScheme B S hS).map f)
         ((BigFppfOver.toScheme B S hS).map g) (pullbackPointsHomeomorph B S hS f g x) := by
-  rw [pullbackPointsHomeomorph_apply, ← Scheme.Hom.comp_apply,
+  rw [pullbackPointsHomeomorph_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     PreservesPullback.iso_hom_snd, ← pointsToScheme_pointsMap_yoneda,
     ← pointsMap_comp_apply, PreservesPullback.iso_inv_snd]
 
@@ -132,3 +134,4 @@ theorem notMem_image_pointsMap_pullback_snd_iff (f : U₁ ⟶ U₃) (g : U₂ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

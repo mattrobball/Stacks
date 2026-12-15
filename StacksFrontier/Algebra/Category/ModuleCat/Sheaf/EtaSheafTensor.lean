@@ -465,7 +465,7 @@ private lemma tensorRightCommuteIso_multiply (I L M : SheafOfModules.{w} Osh)
 end TensorCommute
 
 open Opposite MonoidalCategory
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open scoped ZeroObject
 
 section
@@ -630,7 +630,7 @@ private lemma torsionFree_tensor (I : SheafOfModules.{u} Oₓ) (i : I ⟶ 𝒪)
       X.sheaf).flip.obj L).obj M) := by
   let G := (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).flip.obj L
   have : G.EssSurj := Functor.IsEquivalence.essSurj (F := G)
-  have : G.Additive := Functor.flip_obj_additive
+  have : G.Additive := CategoryTheory.Functor.flip_obj_additive
     (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf) L
   have : G.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_additive G
   let idealTensor := (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}

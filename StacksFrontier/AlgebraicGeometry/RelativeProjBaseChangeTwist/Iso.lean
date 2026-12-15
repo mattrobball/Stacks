@@ -91,7 +91,7 @@ theorem isPullback_baseChangeHom :
 /-- **The canonical isomorphism `r : Proj_{S'}(g^*A) ≅ S' ×_S Proj_S(A)`.** -/
 def baseChangeIso :
     (Stacks.AlgebraicGeometry.RelativeProj.relativeProj (A.pullback g)).scheme ≅
-      pullback g (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A).toBase :=
+      Limits.pullback g (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A).toBase :=
   (isPullback_baseChangeHom A g).flip.isoPullback
 
 /-- The isomorphism `baseChangeIso A g` followed by the first projection to `S'` is the structure

@@ -48,13 +48,15 @@ Only part (1) is proved here; see the section below on part (2).
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A local ring whose strict henselization is reduced is itself reduced: the strict
 henselization is faithfully flat over it, hence the structure map is injective. -/
@@ -62,10 +64,10 @@ henselization is faithfully flat over it, hence the structure map is injective. 
 theorem isReduced_of_isReduced_strictHenselization
     (A : Type u) [CommRing A] [IsLocalRing A] (κsep : Type u) [Field κsep]
     [Algebra (ResidueField A) κsep] [IsSepClosure (ResidueField A) κsep]
-    (T : HenselizationTower A κsep) [_root_.IsReduced T.strictHenselization] :
+    (T : Stacks.IsLocalRing.HenselizationTower A κsep) [_root_.IsReduced T.strictHenselization] :
     _root_.IsReduced A := by
   let : Module.FaithfullyFlat A T.strictHenselization :=
-    IsHenselization.faithfullyFlat (R := A) (L := κsep)
+    Stacks.IsLocalRing.IsHenselization.faithfullyFlat (R := A) (L := κsep)
   let : FaithfulSMul A T.strictHenselization := Module.FaithfullyFlat.faithfulSMul
   exact isReduced_of_injective (algebraMap A T.strictHenselization)
     (FaithfulSMul.algebraMap_injective A T.strictHenselization)
@@ -74,7 +76,7 @@ theorem isReduced_of_isReduced_strictHenselization
 the ordinary local ring of a scheme chart carrying that point: by Stacks 04KF the former is the
 strict henselization of the latter. -/
 theorem isReduced_chartStalk_of_isReduced_etaleLocalRing
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {x : GeometricPoint B S hS F} (V : SmallEtaleNeighborhood x)
     (hred : _root_.IsReduced (etaleLocalRing B S hS F x)) :
@@ -83,9 +85,9 @@ theorem isReduced_chartStalk_of_isReduced_etaleLocalRing
   have hV : (bigEtaleSiteOfFppfSite B).Contains (neighborhoodChartScheme V) :=
     V.chart.obj.left.left.property
   have e := strictHenselizationEquivEtaleLocalRing hF V (bigEtaleSiteOfFppfSite B) hV
-    (henselizationTower _ _)
+    (Stacks.IsLocalRing.henselizationTower _ _)
   have hsh : _root_.IsReduced
-      (henselizationTower
+      (Stacks.IsLocalRing.henselizationTower
         ((neighborhoodChartScheme V).presheaf.stalk
           ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField)))
         (separableClosure (ResidueField ((neighborhoodChartScheme V).presheaf.stalk
@@ -99,38 +101,38 @@ theorem isReduced_chartStalk_of_isReduced_etaleLocalRing
     (separableClosure (ResidueField ((neighborhoodChartScheme V).presheaf.stalk
         ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))))
       (chartGeometricPoint V).residueField)
-    (henselizationTower _ _)
+    (Stacks.IsLocalRing.henselizationTower _ _)
 
 variable (k : Type u) [Field k] [PerfectField k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (.of k)))
-  (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0E02, part (1).** Let `X` be an algebraic space over a perfect field `k`, for
 example a field of characteristic zero. If the étale local ring `𝒪_{X, x̄}` at a geometric
 point `x̄` above `x` is reduced, then `X` is geometrically reduced at `x`. -/
 @[stacks 0E02 "part (1)"]
 theorem isGeometricallyReducedAt_of_isReduced_etaleLocalRing
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (x : points B (Spec (.of k)) hk X)
-    (xbar : GeometricPoint B (Spec (.of k)) hk X) (hxbar : xbar.LiesOver x)
-    (hred : _root_.IsReduced (etaleLocalRing B (Spec (.of k)) hk X xbar)) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (x : points B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (xbar : GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X) (hxbar : xbar.LiesOver x)
+    (hred : _root_.IsReduced (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X xbar)) :
     IsGeometricallyReducedAt k B hk X hX x := by
   obtain ⟨V, -⟩ := EtaleNeighborhood.exists_smallEtaleNeighborhood_refinement
     (EtaleNeighborhood.self hX xbar)
   rw [isGeometricallyReducedAt_iff_exists_etaleChart]
   refine ⟨V.chart.obj.left, V.chart.obj.hom,
-    (isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk V.chart.obj.hom).mpr V.chart.property,
+    (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk V.chart.obj.hom).mpr V.chart.property,
     { carrier := xbar.val.carrier, contained := xbar.val.contained,
       toBase := xbar.val.toBase, value := V.point }, ?_, ?_⟩
   · refine Eq.trans ?_ hxbar
     exact congrArg (fun v => (⟨xbar.val.carrier, xbar.val.contained, xbar.val.toBase, v⟩ :
-      FieldValuedPoint B (Spec (.of k)) hk X).class B (Spec (.of k)) hk X) V.point_comp
+      FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk X).class B (AlgebraicGeometry.Spec (.of k)) hk X) V.point_comp
   · let : _root_.IsReduced ((B.inclusion.obj (Over.left V.chart.obj.left)).presheaf.stalk
-        (schemePoint B (Spec (.of k)) hk V.chart.obj.left
+        (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk V.chart.obj.left
           { carrier := xbar.val.carrier, contained := xbar.val.contained,
             toBase := xbar.val.toBase, value := V.point })) :=
       isReduced_chartStalk_of_isReduced_etaleLocalRing hX V hred
-    exact _root_.AlgebraicGeometry.isGeometricallyReducedAt_of_isReduced
+    exact isGeometricallyReducedAt_of_isReduced
       (B.inclusion.map V.chart.obj.left.hom) _
 
 /-! ### Part (2)
@@ -145,3 +147,4 @@ statement identical to the one this module would have given. That declaration ca
 end AlgebraicGeometry.Space
 
 end
+end Stacks

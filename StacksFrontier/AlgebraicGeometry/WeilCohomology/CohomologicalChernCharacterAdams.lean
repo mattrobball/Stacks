@@ -65,19 +65,19 @@ properties of `Stacks.WeilCohomology.FirstChernClassData.existsUnique_cohomologi
 verbatim. -/
 def IsCohomologicalChernCharacter
     (ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n) : Prop :=
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n) : Prop :=
   (∀ X α (n : ℕ), ch X α n ∈
       LinearMap.range (tateTwistMap (L := 𝔇.tate) (𝔇.grade X (2 * (n : ℤ))).subtype n)) ∧
     (∀ X α β, ch X (α + β) = ch X α + ch X β) ∧
     (∀ X α β, ch X (α * β) = 𝔇.cupConv X (ch X α) (ch X β)) ∧
     (∀ X, ch X 1 = 𝔇.oneConv X) ∧
     (∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) α (n : ℕ),
-      ch X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) n =
+      ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) n =
         𝔇.pullTw f n (ch Y α n)) ∧
       ∀ X (L : ((toScheme k).obj X).Modules)
         (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
           ((toScheme k).obj X).ringCatSheaf.property L),
-        ch X (VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL))
+        ch X (AlgebraicGeometry.VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL))
 
 variable [CharZero F]
 
@@ -90,7 +90,7 @@ theorem existsUnique_isCohomologicalChernCharacter (hA1 : 𝔇.CoproductAxiom)
 
 variable {𝔇}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
 
 namespace IsCohomologicalChernCharacter
 
@@ -103,7 +103,7 @@ theorem apply_zero (h : 𝔇.IsCohomologicalChernCharacter ch) (X) : ch X 0 = 0 
 `A(X) = ⨁_{i ≥ 0} H^{2i}(X)`, the coordinate of `ch X α n ∈ H^{2n}(X)(n)` in `H^{2n}(X)` being the
 `n`-th coefficient. -/
 def lift (h : 𝔇.IsCohomologicalChernCharacter ch) (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) :=
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) :=
   have hlift : ∀ α, 𝔇.twistRule (PowerSeries.mk fun n => (⟨𝔇.κ X n (ch X α n),
       mem_evenPart_of_mem _ ((𝔇.mem_range_tateTwistMap_iff _ _ _).mp (h.1 X α n))⟩ :
         𝔇.A X)) = ch X α := fun α => funext fun n => by
@@ -143,7 +143,7 @@ omit [CharZero F] in
 /-- The rule in coordinates is compatible with pullbacks. -/
 theorem map_lift (h : 𝔇.IsCohomologicalChernCharacter ch) {X Y} (f : X ⟶ Y) (α) :
     PowerSeries.map (𝔇.pullA f).toRingHom (h.lift Y α) =
-      h.lift X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) :=
+      h.lift X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) :=
   𝔇.twistRule_injective _ (funext fun n => by
     rw [twistRule_map, twistRule_lift, twistRule_lift, h.2.2.2.2.1])
 
@@ -152,15 +152,15 @@ theorem lift_classOf (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.Cop
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X) (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
       ((toScheme k).obj X).ringCatSheaf.property L) :
-    h.lift X (VectorBundleKZero.classOf _ L) =
+    h.lift X (AlgebraicGeometry.VectorBundleKZero.classOf _ L) =
       Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :=
   𝔇.twistRule_injective _ (by rw [twistRule_lift, h.2.2.2.2.2 X L hL, twistRule_exp])
 
 /-- **Tag 0FIA for the rule in coordinates**: `ch^A_n(ψ²(α)) = 2^n ch^A_n(α)`. -/
 theorem coeff_lift_secondAdams (h : 𝔇.IsCohomologicalChernCharacter ch)
     (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (X) (α) (n : ℕ) :
-    PowerSeries.coeff n (h.lift X (VectorBundleKZero.secondAdamsRingHom
-        (VectorBundleKZero.squarePowersData ((toScheme k).obj X)) α)) =
+    PowerSeries.coeff n (h.lift X (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom
+        (AlgebraicGeometry.VectorBundleKZero.squarePowersData ((toScheme k).obj X)) α)) =
       (2 ^ n : ℕ) • PowerSeries.coeff n (h.lift X α) :=
   Weak.coeff_secondAdams (𝔚 := 𝔇.toChernSetup hA1 hA3) (ch := h.lift) (fun f α => h.map_lift f α)
     (fun X L hL => h.lift_classOf hA1 hA3 X L hL) X α n
@@ -170,9 +170,9 @@ Tag 0FIE satisfies `ch^H_n(ψ²(α)) = 2^n ch^H_n(α)` for every `α ∈ K₀(Ve
 second Adams operator `AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom` of Tag 0FEJ. -/
 theorem secondAdams (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (α : VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
-    ch X (VectorBundleKZero.secondAdamsRingHom
-        (VectorBundleKZero.squarePowersData ((toScheme k).obj X)) α) n =
+    (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
+    ch X (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom
+        (AlgebraicGeometry.VectorBundleKZero.squarePowersData ((toScheme k).obj X)) α) n =
       (2 ^ n : ℕ) • ch X α n := by
   apply (𝔇.κ X n).injective
   rw [← coeff_lift h, map_nsmul, ← coeff_lift h, h.coeff_lift_secondAdams hA1 hA3]

@@ -19,7 +19,8 @@ morphism `g` factors as `ι : (Y, 𝒪_Y) ⟶ (Y, g⁻¹𝒪_X)` followed by `π
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.FreeAlgebra
@@ -525,3 +526,4 @@ theorem naiveCotangentPushMap_comp :
     (structureRingMap f) i h₁ h₀).eq_of_src _ _
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

@@ -190,12 +190,12 @@ theorem pieceSegre_compat_res (a : (alg H).grading U 1) (b : (alg G).grading U 1
     ← Category.assoc, ← Category.assoc]
   congr 1
   rw [comp_fromOfGlobalSections_segre, Category.assoc, ← Category.assoc s',
-    comp_fromOfGlobalSections_segre, Proj.fromOfGlobalSections_comp_map _ _ _ _ (by
+    comp_fromOfGlobalSections_segre, AlgebraicGeometry.Proj.fromOfGlobalSections_comp_map _ _ _ _ (by
       rw [← Ideal.map_map]
       refine eq_top_iff.mpr ((map_irrelevant_fn_segre H G hW _ _ s').symm.le.trans
         (Ideal.map_mono ?_))
       exact irrelevant_le_map_res (tens H G) hU hW hWU)]
-  refine Proj.fromOfGlobalSections_congr (ringHom_ext_sectionRing (tens H G) hU
+  refine AlgebraicGeometry.Proj.fromOfGlobalSections_congr (ringHom_ext_sectionRing (tens H G) hU
     (fun r => ?_) (fun m => ?_)) _ _
   · simp only [RingHom.comp_apply, GradedRingHom.coe_toRingHom, segreRingHom_strHom]
     rw [show (alg (tens H G)).res hWU ((alg (tens H G)).strHom U r) =

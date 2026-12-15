@@ -123,7 +123,7 @@ namespace Stacks.Smooth
 locally quasi-finite and of finite type at every point. -/
 private theorem fiberDimensionAt_eq_zero_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
     (x : X) : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 0 := by
-  refine (quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mp ⟨?_, f.quasiFiniteAt x⟩
+  refine (AlgebraicGeometry.quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mp ⟨?_, f.quasiFiniteAt x⟩
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
@@ -163,10 +163,10 @@ theorem smoothOfRelativeDimension_of_fiberDimensionAt_eq {X S : Scheme.{u}} (f :
   have hcomp : j ≫ f = g ≫ i := (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU).symm
   let q : Spec (.of B) := hV.primeIdealOf ⟨x, hxV⟩
   have hq : j q = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
-  let : P.toPresentation.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection
-  have hdimChart := fiberDimensionAt_eq_card_sub_card P.toPresentation q
-  have hchart := fiberDimensionAt_eq_of_open_square j f g i hcomp q
+  let : (Algebra.Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) :=
+    (Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P)
+  have hdimChart := AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card P.toPresentation q
+  have hchart := AlgebraicGeometry.fiberDimensionAt_eq_of_open_square j f g i hcomp q
   have hPn : (P.dimension : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
     change _ = ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) at hdimChart
     rw [show ((P.dimension : ℕ) : WithBot ℕ∞) = ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) from
@@ -198,9 +198,9 @@ theorem isFiniteLocallyFreeOfRank_zero_of_isEmpty_source {Z T : Scheme.{u}} (g :
     funext a
     exact a.elim
   exact .mk (toIsAffineHom := inferInstance)
-    (toIsFiniteLocallyFreeOfRank := SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    (toIsFiniteLocallyFreeOfRank := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (hfree.iso hpush)
-      (SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv PEmpty.{u + 1} 0
+      (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv PEmpty.{u + 1} 0
         (Equiv.equivOfIsEmpty _ _)))
 
 /-- **The source of a degree-`0` finite locally free morphism is empty.** Its rank function is
@@ -396,9 +396,9 @@ theorem smoothOfRelativeDimension_of_isPointAddition (H : ℕ → Over S)
       let : Smooth q := hsmooth
       refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq q (d + 1) fun y => ?_
       obtain ⟨x, rfl⟩ := p.surjective y
-      have hformula := topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt p q x
+      have hformula := AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt p q x
         (Flat.stalkMap p x)
-      rw [fiberDimensionAt_eq_of_smoothOfRelativeDimension (p ≫ q) (d + 1) x,
+      rw [AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension (p ≫ q) (d + 1) x,
         Stacks.Smooth.fiberDimensionAt_eq_zero_of_isFinite p x, zero_add] at hformula
       exact hformula.symm
 

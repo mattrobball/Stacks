@@ -120,17 +120,17 @@ This is Stacks 03I2 at the class of integral morphisms of schemes.
 It follows from the affine case,
 `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isAffineHom`, because an integral
 morphism is affine and integrality satisfies fppf descent. -/
-theorem isEffectiveDescentAlongSurjectiveEtale_isIntegralHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    IsEffectiveDescentAlongSurjectiveEtale B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isIntegralHom
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
       (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u}) :=
   have _hri := Stacks.Descent.isIntegralHom_respectsIso.{u}
   have _hfppf : MorphismProperty.DescendsAlong
       (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-    _root_.AlgebraicGeometry.isIntegralHom_descendsAlong_fppf.{u}
-  isEffectiveDescentAlongSurjectiveEtale_of_le
-    (isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS)
+    Stacks.AlgebraicGeometry.isIntegralHom_descendsAlong_fppf.{u}
+  Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_of_le
+    (Stacks.AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS)
     fun _ _ f hf =>
       have : _root_.AlgebraicGeometry.IsIntegralHom f := hf
       inferInstanceAs (_root_.AlgebraicGeometry.IsAffineHom f)

@@ -170,8 +170,8 @@ theorem isLE_derivedSheafHomSlice_of_hasInjectiveAmplitude {K : DerivedCategory 
         ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K) ≅
       (tilde.functor Γ(X, W)).mapDerivedCategory.obj ω)
     (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W))) (q : ℤ)
-    (hAcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj A)).IsCoherent)
+    (hAcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj A))))
     (hAq : A.IsGE q) :
     ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
       W).derivedSheafHomBifunctor.obj (op A)).obj
@@ -186,7 +186,7 @@ theorem isLE_derivedSheafHomSlice_of_hasInjectiveAmplitude {K : DerivedCategory 
   have hMq : M.IsGE q := by
     rw [DerivedCategory.isGE_iff]
     intro i hi
-    refine (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 ?_
+    refine (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 ?_
     exact IsZero.of_iso ((DerivedCategory.isGE_iff _ q).1 hΦA i hi)
       ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).mapIso eA)
   have h :=
@@ -209,8 +209,8 @@ theorem isGE_derivedSheafHomSlice_of_hasInjectiveAmplitude {K : DerivedCategory 
         ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K) ≅
       (tilde.functor Γ(X, W)).mapDerivedCategory.obj ω)
     (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W))) (q : ℤ)
-    (hAcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj A)).IsCoherent)
+    (hAcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj A))))
     (hAq : A.IsLE q) :
     ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
       W).derivedSheafHomBifunctor.obj (op A)).obj
@@ -226,21 +226,21 @@ theorem isGE_derivedSheafHomSlice_of_hasInjectiveAmplitude {K : DerivedCategory 
   have hMq : M.IsLE q := by
     rw [DerivedCategory.isLE_iff]
     intro i hi
-    refine (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 ?_
+    refine (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 ?_
     exact IsZero.of_iso (DerivedCategory.isZero_of_isLE _ q i hi)
       ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).mapIso eA)
   have hRHom : ((StacksDraft.DerivedHom.derivedHomAdjunction
       (R := (Γ(X, W) : Type u))).hom.obj (op M, ω)).IsGE (a - q) :=
     StacksDraft.DerivedHom.derivedHom_isGE_of_isLE_of_injectiveAmplitude _ M ω q a b hMq hab
-  have hiso : IsIso (affineDerivedTildeHomComparison Γ(X, W) M ω) :=
-    isIso_affineDerivedTildeHomComparison_of_finite_homology Γ(X, W) M ω hM ⟨a, b, hab⟩
+  have hiso : IsIso (AlgebraicGeometry.affineDerivedTildeHomComparison Γ(X, W) M ω) :=
+    AlgebraicGeometry.isIso_affineDerivedTildeHomComparison_of_finite_homology Γ(X, W) M ω hM ⟨a, b, hab⟩
   have hspec := CategoryTheory.Functor.isGE_obj_mapDerivedCategory
     (tilde.functor Γ(X, W)) _ (a - q) hRHom
   have h : (((Stacks.SheafOfModules.derivedSheafHom (Spec Γ(X, W)).sheaf).obj
       (op ((tilde.functor Γ(X, W)).mapDerivedCategory.obj M))).obj
         ((tilde.functor Γ(X, W)).mapDerivedCategory.obj ω)).IsGE (a - q) :=
     DerivedCategory.TStructure.t.isGE_of_iso
-      (asIso (affineDerivedTildeHomComparison Γ(X, W) M ω)) (a - q)
+      (asIso (AlgebraicGeometry.affineDerivedTildeHomComparison Γ(X, W) M ω)) (a - q)
   refine isGE_of_isGE_sliceSpecFunctor_obj W hW _ (a - q) ?_
   refine DerivedCategory.TStructure.t.isGE_of_iso
     (sliceDerivedSheafHomTildeIso W hW e eA).symm (a - q)
@@ -271,8 +271,8 @@ theorem exists_forall_basicOpen_isLE_derivedSheafHomSlice (V : X.affineOpens)
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) :
     ∃ b : ℤ, ∀ (f : Γ(X, V.val))
       (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over (X.basicOpen f)))) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, X.basicOpen f)).Modules i).obj
-        ((sliceSpecFunctor (X.basicOpen f) (V.property.basicOpen f)).obj A)).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, X.basicOpen f)).Modules i).obj
+        ((sliceSpecFunctor (X.basicOpen f) (V.property.basicOpen f)).obj A)))) →
       A.IsGE q →
       ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
         (X.basicOpen f)).derivedSheafHomBifunctor.obj (op A)).obj
@@ -298,8 +298,8 @@ theorem exists_forall_basicOpen_isGE_derivedSheafHomSlice (V : X.affineOpens)
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) :
     ∃ a : ℤ, ∀ (f : Γ(X, V.val))
       (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over (X.basicOpen f)))) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, X.basicOpen f)).Modules i).obj
-        ((sliceSpecFunctor (X.basicOpen f) (V.property.basicOpen f)).obj A)).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, X.basicOpen f)).Modules i).obj
+        ((sliceSpecFunctor (X.basicOpen f) (V.property.basicOpen f)).obj A)))) →
       A.IsLE q →
       ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
         (X.basicOpen f)).derivedSheafHomBifunctor.obj (op A)).obj

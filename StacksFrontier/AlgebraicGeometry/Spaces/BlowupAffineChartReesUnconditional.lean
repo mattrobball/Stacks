@@ -46,9 +46,10 @@ specific to the blowup. Neither statement carries a `HasSheafify` instance: shea
 * [Stacks Project, Tag 085R](https://stacks.math.columbia.edu/tag/085R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -215,3 +216,4 @@ theorem exists_iSup_opensRange_specAffineBlowupι_affineChart_unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,11 +31,13 @@ cohomology theory, axiom (B)(a) of Stacks Section 0FHA.
 * [Stacks Project, Section 0FHA](https://stacks.math.columbia.edu/tag/0FHA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.GradedObject.Monoidal
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
 
-open CategoryTheory Category Limits MonoidalCategory DirectSum
+open CategoryTheory _root_.CategoryTheory Category Limits MonoidalCategory DirectSum
 open scoped TensorProduct
 
 universe w
@@ -72,16 +74,16 @@ def kunnethBlock (p q n : ℤ) (h : p + q = n) :
 
 /-- The degree-`n` part `(𝒜 ⊗ ℬ)ⁿ ⟶ 𝒞 n` of the map induced by `κ`. -/
 def kunnethHom (n : ℤ) : (gradedModule 𝒜 ⊗ gradedModule ℬ) n ⟶ gradedModule 𝒞 n :=
-  tensorObjDesc fun p q h ↦ kunnethBlock 𝒜 ℬ 𝒞 κ hκ p q n h
+  GradedObject.Monoidal.tensorObjDesc fun p q h ↦ kunnethBlock 𝒜 ℬ 𝒞 κ hκ p q n h
 
 omit [Decomposition 𝒜] [Decomposition ℬ] [Decomposition 𝒞] in
 /-- On the summand `𝒜 p ⊗ ℬ q`, `kunnethHom` is `a ⊗ b ↦ κ (a ⊗ b)`. -/
 theorem kunnethHom_apply (p q n : ℤ) (h : p + q = n) (a : 𝒜 p) (b : ℬ q) :
     (kunnethHom 𝒜 ℬ 𝒞 κ hκ n).hom
-        ((ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b)) =
+        ((GradedObject.Monoidal.ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b)) =
       ⟨κ ((a : M) ⊗ₜ (b : N)), h ▸ hκ p q a b a.property b.property⟩ :=
   congrArg (fun φ ↦ φ.hom (a ⊗ₜ[R] b))
-    (ι_tensorObjDesc (X₁ := gradedModule 𝒜) (X₂ := gradedModule ℬ)
+    (GradedObject.Monoidal.ι_tensorObjDesc (X₁ := gradedModule 𝒜) (X₂ := gradedModule ℬ)
       (fun p q h ↦ kunnethBlock 𝒜 ℬ 𝒞 κ hκ p q n h) p q h)
 
 /-- The degree-`n` components `M ⊗ N ⟶ (𝒜 ⊗ ℬ)ⁿ`,
@@ -90,7 +92,7 @@ def kunnethSplitPiece (n p : ℤ) : 𝒜 p →ₗ[R] N →ₗ[R] (gradedModule �
   ((TensorProduct.mk R (𝒜 p) (ℬ (n - p))).compl₂
       ((DirectSum.component R ℤ (fun q ↦ ℬ q) (n - p)).comp
         (DirectSum.decomposeLinearEquiv ℬ).toLinearMap)).compr₂
-    (ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p (n - p) n (add_sub_cancel p n)).hom
+    (GradedObject.Monoidal.ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p (n - p) n (add_sub_cancel p n)).hom
 
 /-- The splitting `M ⊗ N ⟶ (𝒜 ⊗ ℬ)ⁿ`, `a ⊗ b ↦ ∑ₚ aₚ ⊗ b_{n-p}`. -/
 def kunnethSplit (n : ℤ) : M ⊗[R] N →ₗ[R] (gradedModule 𝒜 ⊗ gradedModule ℬ) n :=
@@ -101,7 +103,7 @@ def kunnethSplit (n : ℤ) : M ⊗[R] N →ₗ[R] (gradedModule 𝒜 ⊗ gradedM
 `𝒜 p ⊗ ℬ (n - p)`. -/
 theorem kunnethSplit_tmul_of_mem {p : ℤ} (a : M) (ha : a ∈ 𝒜 p) (b : N) (n : ℤ) :
     kunnethSplit 𝒜 ℬ n (a ⊗ₜ b) =
-      (ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p (n - p) n (add_sub_cancel p n)).hom
+      (GradedObject.Monoidal.ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p (n - p) n (add_sub_cancel p n)).hom
         (⟨a, ha⟩ ⊗ₜ DirectSum.decompose ℬ b (n - p)) := by
   simp only [kunnethSplit, TensorProduct.lift.tmul, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, DirectSum.decomposeLinearEquiv_apply]
@@ -111,7 +113,7 @@ theorem kunnethSplit_tmul_of_mem {p : ℤ} (a : M) (ha : a ∈ 𝒜 p) (b : N) (
 /-- The splitting is a section of the inclusions of the summands. -/
 theorem kunnethSplit_tmul (p q n : ℤ) (h : p + q = n) (a : 𝒜 p) (b : ℬ q) :
     kunnethSplit 𝒜 ℬ n ((a : M) ⊗ₜ (b : N)) =
-      (ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b) := by
+      (GradedObject.Monoidal.ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b) := by
   obtain rfl : q = n - p := by omega
   rw [kunnethSplit_tmul_of_mem 𝒜 ℬ (a : M) a.property, DirectSum.decompose_coe]
   simp
@@ -197,10 +199,11 @@ def kunnethIso : gradedModule 𝒜 ⊗ gradedModule ℬ ≅ gradedModule 𝒞 :=
 /-- On the summand `𝒜 p ⊗ ℬ q`, `kunnethIso` is `a ⊗ b ↦ κ (a ⊗ b)`. -/
 theorem kunnethIso_hom_apply (p q n : ℤ) (h : p + q = n) (a : 𝒜 p) (b : ℬ q) :
     ((kunnethIso 𝒜 ℬ 𝒞 κ hκ hbij).hom n).hom
-        ((ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b)) =
+        ((GradedObject.Monoidal.ιTensorObj (gradedModule 𝒜) (gradedModule ℬ) p q n h).hom (a ⊗ₜ b)) =
       ⟨κ ((a : M) ⊗ₜ (b : N)), h ▸ hκ p q a b a.property b.property⟩ :=
   kunnethHom_apply 𝒜 ℬ 𝒞 κ hκ p q n h a b
 
 end CategoryTheory.GradedObject.Monoidal
 
 end
+end Stacks

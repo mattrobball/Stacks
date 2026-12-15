@@ -25,7 +25,8 @@ In the namespace `CategoryTheory.CocontinuousSimplicialSite.CartesianSlice`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -40,8 +41,8 @@ over some `Q` receiving `u_φ W`.** -/
 theorem isIso_transitionB_over (F : SheafOfModules.{u} ((situation C).totalRingSheaf P))
     {W : (situation C).component m} {Q : (situation C).component n}
     (b : (transitionFunctorB C φ).obj W ⟶ Q)
-    (hQ : (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
-      Q)).HasGlobalPresentation) :
+    (hQ : (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
+      Q)))) :
     IsIso ((Stacks.SheafOfModules.inverseImage.{u} (((situation C).componentTopology m).over W)
       ((situation C).componentTopology m) (Over.forget W) (ringSheafB C P m)).map
         (transitionB C P φ F)) := by
@@ -64,13 +65,13 @@ theorem isIso_transitionB_over (F : SheafOfModules.{u} ((situation C).totalRingS
 
 /-- **The forward direction of Stacks 0D7M in case (B), cartesian half.** -/
 theorem isIso_transitionB_of_isQuasicoherentOnSite
-    (F : SheafOfModules.{u} ((situation C).totalRingSheaf P)) (hF : F.IsQuasicoherentOnSite) :
+    (F : SheafOfModules.{u} ((situation C).totalRingSheaf P)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso (transitionB C P φ F) := by
   refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over
     (X := fun i : {W : (situation C).component m // ∃ (Q : (situation C).component n)
       (_ : (transitionFunctorB C φ).obj W ⟶ Q),
-        (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
-          Q)).HasGlobalPresentation} => i.val) ?_ _ fun i => ?_
+        (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
+          Q)))} => i.val) ?_ _ fun i => ?_
   · intro V
     have h := (transitionFunctorB C φ).cover_lift ((situation C).componentTopology m)
       ((situation C).componentTopology n)
@@ -99,10 +100,10 @@ theorem hasGlobalPresentation_over_of_isIso_transitionB
     (F : SheafOfModules.{u} ((situation C).totalRingSheaf P))
     (hcart : ∀ (k : SimplexCategory) (ψ : n ⟶ k), IsIso (transitionB C P ψ F))
     {Q : (situation C).component n}
-    (hQ : ((((situation C).componentModuleRestriction (totalRing C P) n).obj F).over
-      Q).HasGlobalPresentation) :
-    (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
-      Q)).HasGlobalPresentation := by
+    (hQ : (Stacks.SheafOfModules.HasGlobalPresentation ((((situation C).componentModuleRestriction (totalRing C P) n).obj F).over
+      Q))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
+      Q))) := by
   refine SimplicialSiteSituation.CartesianSlice.hasGlobalPresentation_of_sliceTransition
     (situation C) (totalRing C P) _ hQ fun Z => ?_
   obtain ⟨⟨⟨k⟩, x⟩, ⟨⟨⟩⟩, ⟨⟨ψ⟩, g⟩⟩ := Z
@@ -110,7 +111,7 @@ theorem hasGlobalPresentation_over_of_isIso_transitionB
   · have e : (Grothendieck.ι C.underlying (op k)).map (𝟙 x) ≫
         (Grothendieck.ιNatTrans (F := C.underlying) ψ.op).app x ≫
           (Grothendieck.ι C.underlying (op n)).map g = ⟨ψ.op, g⟩ :=
-      (congrArg (· ≫ _) (Functor.map_id _ _)).trans ((Category.id_comp _).trans
+      (congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans ((Category.id_comp _).trans
         (Grothendieck.ιNatTrans_app_comp_ι_map ψ.op g))
     exact congrArg Over.mk e
   · exact isIso_sliceTransitionModules_app_over_of_isIso C P ψ F g (hcart k ψ)
@@ -118,11 +119,11 @@ theorem hasGlobalPresentation_over_of_isIso_transitionB
 /-- **Stacks 0D7M in case (B), with the cocontinuous pullback along the transitions.** -/
 theorem isQuasicoherentOnSite_iff_isIso_transitionB
     (F : SheafOfModules.{u} ((situation C).totalRingSheaf P)) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       (∀ (n m : SimplexCategory) (ψ : n ⟶ m), IsIso (transitionB C P ψ F)) ∧
         ∀ n : SimplexCategory,
-          (((situation C).componentModuleRestriction (totalRing C P) n).obj
-            F).IsQuasicoherentOnSite :=
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite (((situation C).componentModuleRestriction (totalRing C P) n).obj
+            F)) :=
   ⟨fun hF => ⟨fun _ _ ψ => isIso_transitionB_of_isQuasicoherentOnSite C P ψ F hF,
       SimplicialSiteSituation.CartesianSlice.isQuasicoherentOnSite_componentModuleRestriction
         (situation C) (totalRing C P) F hF⟩,
@@ -150,10 +151,11 @@ theorem isCartesianModule_iff_isIso_transitionB
 /-- **Stacks 0D7M in case (B).** -/
 theorem isQuasicoherentOnSite_iff_isCartesianModule_caseB
     (F : SheafOfModules.{u} ((situation C).totalRingSheaf P)) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       (situation C).IsCartesianModule P F ∧
-        ∀ n : SimplexCategory, ((situation C).componentModule P F n).IsQuasicoherentOnSite :=
+        ∀ n : SimplexCategory, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((situation C).componentModule P F n)) :=
   (isQuasicoherentOnSite_iff_isIso_transitionB C P F).trans
     (and_congr_left' (isCartesianModule_iff_isIso_transitionB C P F).symm)
 
 end CategoryTheory.CocontinuousSimplicialSite.CartesianSlice
+end Stacks

@@ -70,7 +70,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -82,7 +82,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 adjunction for sheaves of *commutative* rings has, as its underlying morphism of sheaves of
 rings, the inverse-image form taken through the adjunction for sheaves of rings. Both are the
 adjunct of the same morphism of sheaves of sets under `f⁻¹ ⊣ f_*`. -/
-theorem forgetCommRingSheaf_map_fSharpInverseImage (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forgetCommRingSheaf_map_fSharpInverseImage (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     (Stacks.forgetCommRingSheaf X.J).map f.fSharpInverseImage = f.fSharpInverseImageRing := by
   refine (sheafCompose X.J (forget RingCat.{w})).map_injective
     (((f.toToposHom.adj.homEquiv _ _).eq_symm_apply.2 (Eq.symm ?_)).trans
@@ -96,8 +96,8 @@ theorem forgetCommRingSheaf_map_fSharpInverseImage (f : RingedToposHom X Y) :
 /-- If the structure map of a morphism of ringed topoi is an isomorphism of sheaves of
 commutative rings, then the morphism of sheaves of *rings* along which scalars are extended to
 form the pullback of modules is an isomorphism too. -/
-instance isIso_fSharpInverseImageRing_of_hasSheafCompose_forgetCommRingCat
-    (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage] :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImageRing_of_hasSheafCompose_forgetCommRingCat
+    (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage] :
     IsIso f.fSharpInverseImageRing :=
   f.forgetCommRingSheaf_map_fSharpInverseImage ▸
     ((Stacks.forgetCommRingSheaf X.J).mapIso (asIso f.fSharpInverseImage)).isIso_hom
@@ -195,7 +195,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})] [J.HasSheafCompose (forget AddCom
 /-- **The inverse image of sheaves of modules of Stacks 03D2 along a morphism of topoi whose
 inverse image is restriction along a continuous functor of sites has a left adjoint.** -/
 lemma inverseImageModules_isRightAdjoint_of_eq
-    (f : _root_.MorphismOfTopoi (Sheaf J (Type ww)) (Sheaf K (Type ww)))
+    (f : MorphismOfTopoi (Sheaf J (Type ww)) (Sheaf K (Type ww)))
     (hf : f.inverseImage = G.sheafPushforwardContinuous (Type ww) J K) :
     (Stacks.Sheaves.RingedToposModules.inverseImageModules f O).IsRightAdjoint :=
   pullbackModuleFunctor_isRightAdjoint_of_eq J K G O hf
@@ -208,7 +208,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -219,12 +219,12 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
 
 /-- The structure map along which the pullback of modules extends scalars is an isomorphism,
 stated for the morphism `AlgebraicGeometry.RingedToposHom.toModulesHom` of ringed topoi of the
 modules development. -/
-instance isIso_toModulesHom_fSharpInverseImage :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_toModulesHom_fSharpInverseImage :
     IsIso f.toModulesHom.fSharpInverseImage :=
   inferInstanceAs (IsIso f.fSharpInverseImageRing)
 
@@ -232,7 +232,7 @@ instance isIso_toModulesHom_fSharpInverseImage :
 invertible has a left adjoint as soon as its geometric factor does.** The pullback is the inverse
 image of Stacks 03D2 followed by extension of scalars along the structure map, and an invertible
 structure map makes the second factor an equivalence. -/
-instance pullbackModules_isRightAdjoint
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_isRightAdjoint
     [(Stacks.Sheaves.RingedToposModules.inverseImageModules f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).IsRightAdjoint] :
     (f.toModulesHom.pullbackModules).IsRightAdjoint :=

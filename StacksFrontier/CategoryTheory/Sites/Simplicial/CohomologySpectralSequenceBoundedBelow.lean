@@ -44,9 +44,10 @@ terms, and are reused unchanged.
 * [Stacks Project, Tag 012W](https://stacks.math.columbia.edu/tag/012W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -93,8 +94,8 @@ theorem sectionsSpectralSequence_abutsTo_total_of_isZero
     SpectralSequence.AbutsTo (S.sectionsSpectralSequence Z)
       (fun n => ((S.sectionsDoubleComplex Z).total (ComplexShape.up ℤ)).homology n) :=
   CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite
-    (S.sectionsDoubleComplex Z).totalFiltration₂
-    (fun p n => (S.sectionsDoubleComplex Z).stepSubobject (fun (_ : ℤ) j => j) p n)
+    (HomologicalComplex₂.totalFiltration₂ (S.sectionsDoubleComplex Z))
+    (fun p n => (HomologicalComplex₂.stepSubobject (S.sectionsDoubleComplex Z) (fun (_ : ℤ) j => j) p n))
     (fun _ _ => (Subobject.mk_arrow _).symm) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) _
     (HomologicalComplex₂.pageIso₂ _)
     (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ _
@@ -135,3 +136,4 @@ def sectionsComparisonHomologyIso_of_isZero (hZ : ∀ q : ℤ, q < n₀ → IsZe
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

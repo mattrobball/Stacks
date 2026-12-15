@@ -31,21 +31,23 @@ conditions on a subsite in the degree-zero clause of Stacks 07AK.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object of `(Sch/U)` given by the identity of `U` is a smooth object. -/
 theorem smoothObject_schemeStack_id (U : BigFppfOver B S hS) :
     smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U) (Over.mk (𝟙 U)) := by
   rw [smoothObject_schemeStack_iff]
-  change Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 U))
+  change AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (𝟙 U))
   rw [CategoryTheory.Functor.map_id]
   infer_instance
 
@@ -60,7 +62,7 @@ of the terminal object of `(Sch/U)` under that 1-morphism. -/
 theorem smoothObject_atlas_obj {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
     (a : schemeStack.{u, w} B S hS U ⟶ 𝒳) (ha : AlgebraicStacks.IsSmooth B S hS a) :
     smoothObject.{u, w} B S hS 𝒳
-      ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))) :=
   LisseEtale.smoothObject_map.{u, w} B S hS a ha
     ⟨Over.mk (𝟙 U), smoothObject_schemeStack_id.{u, w} B S hS U⟩
 
@@ -75,7 +77,7 @@ private theorem exists_etale_covering_factoring_smoothObject (𝒳 : AlgebraicSt
   obtain ⟨U, a, hsmooth, hsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
   obtain ⟨x, α, hα⟩ := exists_etaleLocalLift B S hS a hsurj hsmooth y
   exact ⟨_, α, hα, _, smoothObject_atlas_obj.{u, w} B S hS a hsmooth,
-    ⟨(CatFiberedInGroupoids.homFunctor a.hom).map (Over.homMk x.hom (by simp))⟩⟩
+    ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map (Over.homMk x.hom (by simp))⟩⟩
 
 namespace LisseEtale
 
@@ -108,3 +110,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

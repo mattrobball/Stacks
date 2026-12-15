@@ -70,12 +70,12 @@ variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 /-- The inclusion of the bounded below subcategory carries the bounded below factorization of
 the degreewise action through the homotopy category to the unbounded one. -/
 theorem ι_map_mapDerivedCategoryPlusFactorsh_hom_app (N : HomotopyCategory.Plus A) :
-    DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlusFactorsh.hom.app N) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app N) =
       F.mapDerivedCategoryFactorsh.hom.app N.obj := rfl
 
 /-- The inverse half of `ι_map_mapDerivedCategoryPlusFactorsh_hom_app`. -/
 theorem ι_map_mapDerivedCategoryPlusFactorsh_inv_app (N : HomotopyCategory.Plus A) :
-    DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlusFactorsh.inv.app N) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app N) =
       F.mapDerivedCategoryFactorsh.inv.app N.obj := rfl
 
 end Transfer
@@ -97,7 +97,7 @@ variable {C₀ : Type u₀} {C₁ : Type u₁} {C₂ : Type u₂}
 comparison of the degreewise actions, followed by the degreewise action of `c`. Nothing about
 right derivation enters. -/
 def mapDerivedCategoryPlusCompNatTrans :
-    U₁.mapDerivedCategoryPlus ⋙ U₂.mapDerivedCategoryPlus ⟶ U.mapDerivedCategoryPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus U₁) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus U₂) ⟶ (CategoryTheory.Functor.mapDerivedCategoryPlus U) :=
   (mapDerivedCategoryPlusCompIso U₁ U₂).hom ≫ mapDerivedCategoryPlusNatTrans c.hom
 
 /-- **The degreewise comparison `U₂ ∘ U₁ ⟶ U` on bounded below derived categories**, on an
@@ -105,14 +105,14 @@ object coming from the bounded below homotopy category: the two degreewise facto
 degreewise comparison `c` on bounded below homotopy categories, and the third factorization
 backwards. Nothing about right derivation enters. -/
 def mapDerivedCategoryPlusGlue (N : HomotopyCategory.Plus C₀) :
-    U₂.mapDerivedCategoryPlus.obj
-        (U₁.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj N)) ⟶
-      U.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj N) :=
-  U₂.mapDerivedCategoryPlus.map (U₁.mapDerivedCategoryPlusFactorsh.hom.app N) ≫
-    U₂.mapDerivedCategoryPlusFactorsh.hom.app (U₁.mapHomotopyCategoryPlus.obj N) ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlus U₂).obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj (DerivedCategory.Plus.Qh.obj N)) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U).obj (DerivedCategory.Plus.Qh.obj N) :=
+  (CategoryTheory.Functor.mapDerivedCategoryPlus U₂).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₁).hom.app N) ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₂).hom.app (U₁.mapHomotopyCategoryPlus.obj N) ≫
       DerivedCategory.Plus.Qh.map
         ((Functor.mapHomotopyCategoryPlusCompIso c).hom.app N) ≫
-        U.mapDerivedCategoryPlusFactorsh.inv.app N
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).inv.app N
 
 omit [HasDerivedCategory C₁] in
 /-- The degreewise action of `c`, on an object coming from the bounded below homotopy category:
@@ -120,8 +120,8 @@ the two factorizations of the degreewise actions of `U₁ ⋙ U₂` and of `U`, 
 degreewise in between. -/
 theorem Qh_map_mapHomotopyCategoryPlusCompIso_hom_app_comp (N : HomotopyCategory.Plus C₀) :
     DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso c).hom.app N) ≫
-        U.mapDerivedCategoryPlusFactorsh.inv.app N =
-      (U₁ ⋙ U₂).mapDerivedCategoryPlusFactorsh.inv.app N ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).inv.app N =
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (U₁ ⋙ U₂)).inv.app N ≫
         (mapDerivedCategoryPlusNatTrans c.hom).app (DerivedCategory.Plus.Qh.obj N) :=
   DerivedCategory.Plus.ι.map_injective (Qh_map_comp_mapDerivedCategoryFactorsh_inv_app c.hom N.obj)
 
@@ -166,44 +166,44 @@ determined on an object coming from the bounded below homotopy category, the der
 `CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac`, and there the two agree. -/
 theorem mapDerivedCategoryPlusGlue_fac (N : HomotopyCategory.Plus C₀) :
     (exactMapDerivedCategoryPlusIso U₂).hom.app
-          (U₁.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj N)) ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj (DerivedCategory.Plus.Qh.obj N)) ≫
         U₂.rightDerivedFunctorPlus.map
             ((exactMapDerivedCategoryPlusIso U₁).hom.app
               (DerivedCategory.Plus.Qh.obj N)) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
             (DerivedCategory.Plus.Qh.obj N) =
       mapDerivedCategoryPlusGlue U₁ U₂ U c N ≫
         (exactMapDerivedCategoryPlusIso U).hom.app (DerivedCategory.Plus.Qh.obj N) := by
   have hΦ₂ : (exactMapDerivedCategoryPlusIso U₂).hom.app
         (DerivedCategory.Plus.Qh.obj (U₁.mapHomotopyCategoryPlus.obj N)) =
-      U₂.mapDerivedCategoryPlusFactorsh.hom.app (U₁.mapHomotopyCategoryPlus.obj N) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₂).hom.app (U₁.mapHomotopyCategoryPlus.obj N) ≫
         U₂.rightDerivedFunctorPlusUnith.app (U₁.mapHomotopyCategoryPlus.obj N) :=
     exactMapDerivedCategoryPlusIso_hom_app_Qh U₂ (U₁.mapHomotopyCategoryPlus.obj N)
   have hΦ₁ : (exactMapDerivedCategoryPlusIso U₁).hom.app (DerivedCategory.Plus.Qh.obj N) =
-      U₁.mapDerivedCategoryPlusFactorsh.hom.app N ≫ U₁.rightDerivedFunctorPlusUnith.app N :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₁).hom.app N ≫ U₁.rightDerivedFunctorPlusUnith.app N :=
     exactMapDerivedCategoryPlusIso_hom_app_Qh U₁ N
   have hΦU : (exactMapDerivedCategoryPlusIso U).hom.app (DerivedCategory.Plus.Qh.obj N) =
-      U.mapDerivedCategoryPlusFactorsh.hom.app N ≫ U.rightDerivedFunctorPlusUnith.app N :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).hom.app N ≫ U.rightDerivedFunctorPlusUnith.app N :=
     exactMapDerivedCategoryPlusIso_hom_app_Qh U N
   rw [mapDerivedCategoryPlusGlue, hΦU, hΦ₁, Functor.map_comp]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  rw [← Functor.rightDerivedFunctorPlusCompIsoOfExact_fac U₁ U₂ U c N, reassoc_of% hΦ₂.symm,
+  rw [← CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac U₁ U₂ U c N, reassoc_of% hΦ₂.symm,
     reassoc_of% ((exactMapDerivedCategoryPlusIso U₂).hom.naturality
-      (U₁.mapDerivedCategoryPlusFactorsh.hom.app N))]
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₁).hom.app N))]
 
 /-- **The derived comparison `RU₁ ⋙ RU₂ ≅ RU` is the degreewise comparison**, on every object of
 the bounded below derived category. -/
 theorem exactMapDerivedCategoryPlusIso_compNatTrans (K : DerivedCategory.Plus C₀) :
-    (exactMapDerivedCategoryPlusIso U₂).hom.app (U₁.mapDerivedCategoryPlus.obj K) ≫
+    (exactMapDerivedCategoryPlusIso U₂).hom.app ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj K) ≫
         U₂.rightDerivedFunctorPlus.map ((exactMapDerivedCategoryPlusIso U₁).hom.app K) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K =
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K =
       (mapDerivedCategoryPlusCompNatTrans U₁ U₂ U c).app K ≫
         (exactMapDerivedCategoryPlusIso U).hom.app K := by
-  have key : Functor.whiskerLeft U₁.mapDerivedCategoryPlus
+  have key : Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus U₁)
           (exactMapDerivedCategoryPlusIso U₂).hom ≫
         Functor.whiskerRight (exactMapDerivedCategoryPlusIso U₁).hom
             U₂.rightDerivedFunctorPlus ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom =
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom =
       mapDerivedCategoryPlusCompNatTrans U₁ U₂ U c ≫
         (exactMapDerivedCategoryPlusIso U).hom := by
     refine Localization.natTrans_ext DerivedCategory.Plus.Qh

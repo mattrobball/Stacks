@@ -50,15 +50,17 @@ the presieve comparison hold on the nose.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace SmallEtale
 
@@ -66,21 +68,21 @@ namespace SmallEtale
 schemes of the ambient big étale site, through which the underlying scheme of an object is
 reached: composing it with `AlgebraicGeometry.BigEtaleSite.inclusion` is
 `AlgebraicGeometry.SmallEtale.toScheme`. -/
-public abbrev toBigScheme (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+public abbrev toBigScheme (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     SmallEtale B S hS ⥤ B.Scheme :=
   inclusion B S hS ⋙ CategoryTheory.Over.forget (B.obj S hS)
 
 /-- Every morphism of the small étale category of `S` is étale on underlying schemes: it is a
 morphism over `S` between two schemes étale over `S`, so étaleness descends by cancellation. -/
 public instance etale_toScheme_map {X Y : SmallEtale B S hS} (g : X ⟶ Y) :
-    Etale ((toScheme B S hS).map g) := by
+    AlgebraicGeometry.Etale ((toScheme B S hS).map g) := by
   have hw : (toScheme B S hS).map g ≫ B.inclusion.map Y.obj.hom =
       B.inclusion.map X.obj.hom :=
     (B.inclusion.map_comp _ _).symm.trans
       (congrArg B.inclusion.map (CategoryTheory.Over.w ((inclusion B S hS).map g)))
-  have : Etale ((toScheme B S hS).map g ≫ B.inclusion.map Y.obj.hom) := by
+  have : AlgebraicGeometry.Etale ((toScheme B S hS).map g ≫ B.inclusion.map Y.obj.hom) := by
     rw [hw]; infer_instance
-  exact Etale.of_comp ((toScheme B S hS).map g) (B.inclusion.map Y.obj.hom)
+  exact AlgebraicGeometry.Etale.of_comp ((toScheme B S hS).map g) (B.inclusion.map Y.obj.hom)
 
 /-- A family in the small étale category of `S` whose underlying morphisms are jointly
 surjective is an étale covering family of the ambient big étale site, before the covering bound
@@ -89,7 +91,7 @@ public theorem isEtaleCovering_map_toBigScheme {X : SmallEtale B S hS}
     (E : PreZeroHypercover.{u + 1} X)
     (hE : ∀ x : (toScheme B S hS).obj X, ∃ i, x ∈ Set.range ((toScheme B S hS).map (E.f i))) :
     IsEtaleCovering ⟨(toBigScheme B S hS).obj X, E.map (toBigScheme B S hS)⟩ :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2
     ⟨hE, fun i ↦ etale_toScheme_map (E.f i)⟩
 
 /-- **The covering bound is no restriction.**  A jointly surjective family in the small étale
@@ -108,19 +110,19 @@ public theorem exists_isCovering_le {X : SmallEtale B S hS} (E : PreZeroHypercov
     (isEtaleCovering_map_toBigScheme E hE)
   dsimp only at hV hce
   subst hV
-  replace hce : PreZeroHypercover.CombinatoriallyEquivalent
+  replace hce : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent
     (E.map (toBigScheme B S hS)) F := hce
   obtain ⟨β, hX, hf⟩ := hce.2
   refine ⟨⟨F.I₀, fun j ↦ E.X (β j), fun j ↦ E.f (β j)⟩, ⟨?_, hF.2⟩, fun _ _ ⟨j⟩ ↦ ⟨β j⟩⟩
-  refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2 ⟨fun x ↦ ?_, fun j ↦ ?_⟩
-  · obtain ⟨j, hj⟩ := ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).1 hF.1).1 x
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2 ⟨fun x ↦ ?_, fun j ↦ ?_⟩
+  · obtain ⟨j, hj⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).1 hF.1).1 x
     have hrange : Set.range (B.inclusion.map (F.f j)) ⊆
         Set.range ((toScheme B S hS).map (E.f (β j))) := by
       rw [hf j, B.inclusion.map_comp]
       rintro _ ⟨y, rfl⟩
       exact ⟨(B.inclusion.map (eqToHom (hX j))).base y, rfl⟩
     exact ⟨j, hrange hj⟩
-  · exact inferInstanceAs (Etale ((toScheme B S hS).map (E.f (β j))))
+  · exact inferInstanceAs (AlgebraicGeometry.Etale ((toScheme B S hS).map (E.f (β j))))
 
 /-- **A sieve of the small étale category of `S` whose arrows are jointly surjective on
 underlying spaces is a covering sieve.**  Only the selected covering families of the ambient
@@ -147,3 +149,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

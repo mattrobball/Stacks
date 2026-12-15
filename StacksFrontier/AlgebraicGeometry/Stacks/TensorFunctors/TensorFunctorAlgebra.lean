@@ -28,11 +28,13 @@ proof of Stacks 0GRK — then `F κ` is multiplication by the element `F κ (1)`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory MonObj
 
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open ModuleCat.MonModuleEquivalenceAlgebra
 
@@ -60,12 +62,12 @@ noncomputable def tensorFunctorAlgebraStr :
 /-- The product of `x y : F G` is `F(μ) (μ_F (x ⊗ y))`. -/
 lemma tensorFunctor_mul_def (x y : F.obj G) :
     letI := tensorFunctorRing F G
-    x * y = (F.map μ[G]).hom ((LaxMonoidal.μ F G G).hom (x ⊗ₜ y)) := rfl
+    x * y = (F.map μ[G]).hom ((Functor.LaxMonoidal.μ F G G).hom (x ⊗ₜ y)) := rfl
 
 /-- The unit of `F G` is `F(η) (ε_F 1)`. -/
 lemma tensorFunctor_one_def :
     letI := tensorFunctorRing F G
-    (1 : F.obj G) = (F.map η[G]).hom ((LaxMonoidal.ε F).hom (1 : R)) := rfl
+    (1 : F.obj G) = (F.map η[G]).hom ((Functor.LaxMonoidal.ε F).hom (1 : R)) := rfl
 
 /-- **An endomorphism commuting with the multiplication is linear over `F G`**: if
 `(κ ⊗ 1) ≫ μ = μ ≫ κ` then `F κ (x * y) = F κ x * y`. -/
@@ -74,8 +76,8 @@ theorem tensorFunctor_map_mul (κ : G ⟶ G) (hκ : κ ▷ G ≫ μ[G] = μ[G] �
     (F.map κ).hom (x * y) = (F.map κ).hom x * y := by
   let := tensorFunctorRing F G
   rw [tensorFunctor_mul_def, tensorFunctor_mul_def]
-  have h1 := congrArg (fun φ => (F.map φ).hom ((LaxMonoidal.μ F G G).hom (x ⊗ₜ y))) hκ
-  have h2 := congrArg (fun φ => φ.hom (x ⊗ₜ y)) (LaxMonoidal.μ_natural_left F κ G)
+  have h1 := congrArg (fun φ => (F.map φ).hom ((Functor.LaxMonoidal.μ F G G).hom (x ⊗ₜ y))) hκ
+  have h2 := congrArg (fun φ => φ.hom (x ⊗ₜ y)) (Functor.LaxMonoidal.μ_natural_left F κ G)
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at h1 h2
   rw [← h1, ← h2]
   rfl
@@ -99,8 +101,8 @@ lemma tensorFunctor_mul_comm (x y : F.obj G) :
     letI := tensorFunctorRing F G
     x * y = y * x := by
   have hb := congrArg (fun φ : F.obj G ⊗ F.obj G ⟶ F.obj (G ⊗ G) => φ.hom (x ⊗ₜ y))
-    (LaxBraided.braided (F := F) G G)
-  have hc := congrArg (fun φ => (F.map φ).hom ((LaxMonoidal.μ F G G).hom (x ⊗ₜ y)))
+    (Functor.LaxBraided.braided (F := F) G G)
+  have hc := congrArg (fun φ => (F.map φ).hom ((Functor.LaxMonoidal.μ F G G).hom (x ⊗ₜ y)))
     (IsCommMonObj.mul_comm G)
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, Functor.map_comp,
     ModuleCat.MonoidalCategory.braiding_hom_apply] at hb hc
@@ -114,3 +116,4 @@ noncomputable def tensorFunctorCommRing : CommRing (F.obj G) :=
 end LaxBraided
 
 end CategoryTheory.Functor
+end Stacks

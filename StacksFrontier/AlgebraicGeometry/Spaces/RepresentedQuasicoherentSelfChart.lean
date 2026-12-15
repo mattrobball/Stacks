@@ -48,15 +48,17 @@ The composite is the inverse of that unit, transported across the unit isomorphi
 comparison equivalence of the two small étale sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The restriction of an `𝒪`-module on `yoneda.obj U` to the self chart is the right adjoint
 of the associated-module functor of Stacks 03DU**, applied to the module read on the small étale
@@ -71,7 +73,7 @@ noncomputable def restrictToChartSelfChartIsoRestrictModule
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
     restrictToChart B S hS (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) N
         (selfChart B S hS U) ≅
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N) :=
   restrictToChartIsoRestrictToChartScheme B S hS
@@ -86,7 +88,7 @@ theorem representedQuasicoherentSchemeEquivalence_functor_obj_obj
     (hM : SheafOfModules.IsQuasicoherent M) :
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).obj =
       (representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M) :=
   rfl
 
@@ -111,15 +113,15 @@ noncomputable def restrictToChart_selfChart_representedQuasicoherentIso
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).obj
         (selfChart B S hS U)
       ≅ M :=
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  have := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨M, hM⟩
   restrictToChartSelfChartIsoRestrictModule B S hS U _ ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS U).unitIso.app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)).symm ≪≫
-    (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    (asIso ((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
       U.left.property).unit.app M)).symm
 
@@ -140,3 +142,4 @@ noncomputable def representedZariskiRestriction_representedQuasicoherentIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,12 +82,13 @@ therefore about the inverse image of `G` and not about a neighbouring functor.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 -- Internal algebraic objects in sheaves of sets are taken for the `⨯` products.
 open scoped Stacks.SheafLimitsProd
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.Sites CategoryTheory.Sites.RingSheaf Opposite
 open Stacks.ConstantSheaf Stacks.Sites.RingPullback
 
@@ -117,7 +118,7 @@ again, and the result is read back sectionwise. -/
 public def ringSectionRelocalization :
     Sheaf (K.over Y) RingCat.{w} ⥤ Sheaf (J.over V) RingCat.{w} :=
   letI : (sectionRelocalization J K f σ).Braided := .ofChosenFiniteProducts _
-  internalSheaf (K.over Y) ⋙ (sectionRelocalization J K f σ).mapRing ⋙
+  internalSheaf (K.over Y) ⋙ (CategoryTheory.Functor.mapRing (sectionRelocalization J K f σ)) ⋙
     externalSheaf (J.over V)
 
 /-- **The relocalization carries the restriction of a sheaf of rings to `Y` to the restriction of
@@ -135,18 +136,18 @@ public def ringSectionRelocalizationOverPullbackIso :
   letI : (K.overPullback (Type w) Y).Braided := .ofChosenFiniteProducts _
   letI : (J.overPullback (Type w) V).Braided := .ofChosenFiniteProducts _
   exact Functor.isoWhiskerRight (overPullbackInternalIso K Y)
-      ((sectionRelocalization J K f σ).mapRing ⋙ externalSheaf (J.over V)) ≪≫
+      ((CategoryTheory.Functor.mapRing (sectionRelocalization J K f σ)) ⋙ externalSheaf (J.over V)) ≪≫
     Functor.isoWhiskerLeft (internalSheaf K)
-      (Functor.isoWhiskerRight (Functor.mapRingCompIso
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.mapRingCompIso
         (F := K.overPullback (Type w) Y) (G := sectionRelocalization J K f σ)).symm
           (externalSheaf (J.over V))) ≪≫
     Functor.isoWhiskerLeft (internalSheaf K)
-      (Functor.isoWhiskerRight (Functor.mapRingNatIso
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.mapRingNatIso
         (sectionRelocalizationOverPullbackIso J K f σ)) (externalSheaf (J.over V))) ≪≫
     Functor.isoWhiskerLeft (internalSheaf K)
-      (Functor.isoWhiskerRight (Functor.mapRingCompIso
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.mapRingCompIso
         (F := f.inverseImage) (G := J.overPullback (Type w) V)) (externalSheaf (J.over V))) ≪≫
-    Functor.isoWhiskerLeft (internalSheaf K ⋙ f.inverseImage.mapRing)
+    Functor.isoWhiskerLeft (internalSheaf K ⋙ (CategoryTheory.Functor.mapRing f.inverseImage))
       (overPullbackExternalIso J V).symm
 
 /-- **The relocalization carries the constant sheaf of rings on a ring to the constant sheaf of
@@ -163,13 +164,13 @@ public def ringSectionRelocalizationConstantSheafIso :
   letI : (constantSheaf (K.over Y) (Type w)).Braided := .ofChosenFiniteProducts _
   letI : (constantSheaf (J.over V) (Type w)).Braided := .ofChosenFiniteProducts _
   exact Functor.isoWhiskerRight (constantSheafInternalIso (K.over Y))
-      ((sectionRelocalization J K f σ).mapRing ⋙ externalSheaf (J.over V)) ≪≫
-    Functor.isoWhiskerLeft ringTypeEquivalenceRing.inverse
-      (Functor.isoWhiskerRight (Functor.mapRingCompIso
+      ((CategoryTheory.Functor.mapRing (sectionRelocalization J K f σ)) ⋙ externalSheaf (J.over V)) ≪≫
+    Functor.isoWhiskerLeft CategoryTheory.ringTypeEquivalenceRing.inverse
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.mapRingCompIso
         (F := constantSheaf (K.over Y) (Type w)) (G := sectionRelocalization J K f σ)).symm
           (externalSheaf (J.over V))) ≪≫
-    Functor.isoWhiskerLeft ringTypeEquivalenceRing.inverse
-      (Functor.isoWhiskerRight (Functor.mapRingNatIso
+    Functor.isoWhiskerLeft CategoryTheory.ringTypeEquivalenceRing.inverse
+      (Functor.isoWhiskerRight (CategoryTheory.Functor.mapRingNatIso
         (sectionRelocalizationConstantSheafIso J K f σ)) (externalSheaf (J.over V))) ≪≫
     constantSheafExternalIso (J.over V)
 
@@ -207,8 +208,8 @@ ring, by `MorphismOfTopoi.ringConstantIsoOverPullbackInverseImageOfSection`. -/
 @[stacks 093R "locally constant sheaves of rings, for an arbitrary morphism of topoi between \
   the topoi of sheaves of sets on two small sites"]
 public lemma isLocallyConstant_ringInverseImage_of_smallSites
-    (G : Sheaf K RingCat.{w}) [hG : IsLocallyConstant K G] :
-    IsLocallyConstant J ((CategoryTheory.Sites.ringInverseImage f).obj G) where
+    (G : Sheaf K RingCat.{w}) [hG : ConstantSheaf.IsLocallyConstant K G] :
+    ConstantSheaf.IsLocallyConstant J ((CategoryTheory.Sites.ringInverseImage f).obj G) where
   exists_cover U := by
     obtain ⟨T, hT⟩ := Stacks.Topos.exists_cover_inverseImage_sections f
       (Stacks.Topos.representedFamily K
@@ -230,3 +231,4 @@ public lemma isLocallyConstant_ringInverseImage_of_smallSites
 end MorphismOfTopoi
 
 end
+end Stacks

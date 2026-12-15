@@ -78,32 +78,32 @@ namespace AlgebraicGeometry
 /-- The spectrum of a finite product of rings is the coproduct of the spectra of the factors.
 This is Mathlib's comparison morphism `AlgebraicGeometry.sigmaSpec`, which is an isomorphism
 for a finite index type. -/
-public noncomputable def specPiIso {ι : Type u} [Finite ι] (A : ι → CommRingCat.{u}) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.specPiIso {ι : Type u} [Finite ι] (A : ι → CommRingCat.{u}) :
     (∐ fun i => Spec (A i)) ≅ Spec (CommRingCat.of (∀ i, A i)) :=
   asIso (sigmaSpec A)
 
 /-- The spectrum of a finite product of rings has size below `κ` as soon as the spectrum of
 each factor does, for `κ` uncountable of uncountable cofinality. This is the coproduct bound
 of [Stacks, Tag 000R] (2) read through `AlgebraicGeometry.specPiIso`. -/
-public theorem size_Spec_pi_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (hcof : ℵ₀ < κ.ord.cof)
+public theorem _root_.Stacks.AlgebraicGeometry.size_Spec_pi_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (hcof : ℵ₀ < κ.ord.cof)
     {ι : Type u} [Finite ι] (A : ι → CommRingCat.{u})
-    (hA : ∀ i, (Spec (A i)).size < κ) :
-    (Spec (CommRingCat.of (∀ i, A i))).size < κ := by
-  rw [← Scheme.size_congr (specPiIso A)]
-  exact Scheme.size_sigmaObj_lt hκ hcof Cardinal.mk_le_aleph0 _ hA
+    (hA : ∀ i, (Stacks.AlgebraicGeometry.Scheme.size (Spec (A i))) < κ) :
+    (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (∀ i, A i)))) < κ := by
+  rw [← Stacks.AlgebraicGeometry.Scheme.size_congr (Stacks.AlgebraicGeometry.specPiIso A)]
+  exact Stacks.AlgebraicGeometry.Scheme.size_sigmaObj_lt hκ hcof Cardinal.mk_le_aleph0 _ hA
 
 /-- The ring map to a finite product of rings determined by a family of morphisms of affine
 spectra over a common base: its `i`-th component is the ring map of the `i`-th morphism, which
 exists and is unique because `Spec` is fully faithful. -/
-public noncomputable def piDesc {A : CommRingCat.{u}} {ι : Type u} (A' : ι → CommRingCat.{u})
+public noncomputable def _root_.Stacks.AlgebraicGeometry.piDesc {A : CommRingCat.{u}} {ι : Type u} (A' : ι → CommRingCat.{u})
     (g : ∀ i, Spec (A' i) ⟶ Spec A) : A ⟶ CommRingCat.of (∀ i, A' i) :=
   CommRingCat.ofHom (RingHom.pi fun i => (Spec.preimage (g i)).hom)
 
 /-- The `i`-th component of `AlgebraicGeometry.piDesc` is the ring map of the `i`-th morphism
 of the family. -/
-@[simp] public theorem piDesc_comp_eval {A : CommRingCat.{u}} {ι : Type u}
+@[simp] public theorem _root_.Stacks.AlgebraicGeometry.piDesc_comp_eval {A : CommRingCat.{u}} {ι : Type u}
     (A' : ι → CommRingCat.{u}) (g : ∀ i, Spec (A' i) ⟶ Spec A) (i : ι) :
-    piDesc A' g ≫ CommRingCat.ofHom (Pi.evalRingHom (fun i => (A' i : Type u)) i) =
+    Stacks.AlgebraicGeometry.piDesc A' g ≫ CommRingCat.ofHom (Pi.evalRingHom (fun i => (A' i : Type u)) i) =
       Spec.preimage (g i) :=
   rfl
 
@@ -111,12 +111,12 @@ of the family. -/
 by the family: this identifies the coproduct morphism `∐ Spec(A'ᵢ) → Spec(A)`, in whose terms
 the standard-covering results of the draft are stated, with `Spec` of a single ring map out of
 `A`, which is the shape the descent of [Stacks, Tag 06VH] consumes. -/
-public theorem sigmaSpec_comp_specMap_piDesc {A : CommRingCat.{u}} {ι : Type u} [Finite ι]
+public theorem _root_.Stacks.AlgebraicGeometry.sigmaSpec_comp_specMap_piDesc {A : CommRingCat.{u}} {ι : Type u} [Finite ι]
     (A' : ι → CommRingCat.{u}) (g : ∀ i, Spec (A' i) ⟶ Spec A) :
-    sigmaSpec A' ≫ Spec.map (piDesc A' g) = Sigma.desc g := by
+    sigmaSpec A' ≫ Spec.map (Stacks.AlgebraicGeometry.piDesc A' g) = Limits.Sigma.desc g := by
   apply Sigma.hom_ext
   intro i
-  rw [← Category.assoc, ι_sigmaSpec, Sigma.ι_comp_desc, ← Spec.map_comp, piDesc_comp_eval,
+  rw [← Category.assoc, ι_sigmaSpec, Sigma.ι_comp_desc, ← Spec.map_comp, Stacks.AlgebraicGeometry.piDesc_comp_eval,
     Spec.map_preimage]
 
 /-- **The ring map to the product algebra of a finite standard affine `τ`-covering is faithfully
@@ -130,31 +130,31 @@ Together with `Stacks.Adequate.schemeSizeBelow_Spec_pi` this is the "passage thr
 `A' = A'₁ × … × A'ₘ`" of the source's proof of [Stacks, Tag 06VI]: it produces exactly the single
 faithfully flat ring map out of `A` which the descent of [Stacks, Tag 06VH] consumes. -/
 @[sga "3 VIB 11.9.1" "partial"]
-public theorem faithfullyFlat_piDesc (τ : CoveringTopology) {A : CommRingCat.{u}} {ι : Type u}
+public theorem _root_.Stacks.AlgebraicGeometry.faithfullyFlat_piDesc (τ : Stacks.AlgebraicGeometry.CoveringTopology) {A : CommRingCat.{u}} {ι : Type u}
     (A' : ι → CommRingCat.{u}) (g : ∀ i, Spec (A' i) ⟶ Spec A)
-    (h : IsStandardCovering τ (fun i => Spec (A' i)) g) :
-    (piDesc A' g).hom.FaithfullyFlat := by
+    (h : Stacks.AlgebraicGeometry.IsStandardCovering τ (fun i => Spec (A' i)) g) :
+    (Stacks.AlgebraicGeometry.piDesc A' g).hom.FaithfullyFlat := by
   have hfin : Finite ι := h.finite_index
-  have hFF : (Sigma.desc g).appTop.hom.FaithfullyFlat :=
-    IsStandardCovering.faithfullyFlat_appTop_sigmaDesc τ _ g h
+  have hFF : (Limits.Sigma.desc g).appTop.hom.FaithfullyFlat :=
+    Stacks.AlgebraicGeometry.IsStandardCovering.faithfullyFlat_appTop_sigmaDesc τ _ g h
   have hiso : IsIso ((sigmaSpec A').appTop) := by
     refine ⟨(inv (sigmaSpec A')).appTop, ?_, ?_⟩
     · rw [← Scheme.Hom.comp_appTop, IsIso.inv_hom_id, Scheme.Hom.id_appTop]
     · rw [← Scheme.Hom.comp_appTop, IsIso.hom_inv_id, Scheme.Hom.id_appTop]
-  have key : ((Spec.map (piDesc A' g)).appTop ≫ (sigmaSpec A').appTop).hom.FaithfullyFlat := by
-    rw [← Scheme.Hom.comp_appTop, sigmaSpec_comp_specMap_piDesc]
+  have key : ((Spec.map (Stacks.AlgebraicGeometry.piDesc A' g)).appTop ≫ (sigmaSpec A').appTop).hom.FaithfullyFlat := by
+    rw [← Scheme.Hom.comp_appTop, Stacks.AlgebraicGeometry.sigmaSpec_comp_specMap_piDesc]
     exact hFF
-  have hstep : ((Spec.map (piDesc A' g)).appTop).hom.FaithfullyFlat :=
+  have hstep : ((Spec.map (Stacks.AlgebraicGeometry.piDesc A' g)).appTop).hom.FaithfullyFlat :=
     (RingHom.FaithfullyFlat.respectsIso.cancel_right_isIso
-      ((Spec.map (piDesc A' g)).appTop) ((sigmaSpec A').appTop)).mp
+      ((Spec.map (Stacks.AlgebraicGeometry.piDesc A' g)).appTop) ((sigmaSpec A').appTop)).mp
       (by rw [← CommRingCat.hom_comp]; exact key)
-  have hpost : ((Spec.map (piDesc A' g)).appTop ≫
+  have hpost : ((Spec.map (Stacks.AlgebraicGeometry.piDesc A' g)).appTop ≫
       (Scheme.ΓSpecIso (CommRingCat.of (∀ i, A' i))).hom).hom.FaithfullyFlat := by
     rw [CommRingCat.hom_comp]
     exact (RingHom.FaithfullyFlat.respectsIso.cancel_right_isIso _ _).mpr hstep
   rw [Scheme.ΓSpecIso_naturality] at hpost
   exact (RingHom.FaithfullyFlat.respectsIso.cancel_left_isIso
-    (Scheme.ΓSpecIso A).hom (piDesc A' g)).mp
+    (Scheme.ΓSpecIso A).hom (Stacks.AlgebraicGeometry.piDesc A' g)).mp
     (by rw [← CommRingCat.hom_comp]; exact hpost)
 
 end AlgebraicGeometry
@@ -163,7 +163,7 @@ namespace Stacks.Adequate
 
 /-- The cutoff of a chosen big site has uncountable cofinality. Each of the five accepted
 big-site constructions of `Stacks.Adequate.BigSite.chosen` carries this as a field. -/
-public theorem BigSite.aleph0_lt_cutoff_cof {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.aleph0_lt_cutoff_cof {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : ℵ₀ < B.cutoff.ord.cof := by
   obtain ⟨cut, base_mem, J, isSheaf, chosen⟩ := B
   rcases chosen with ⟨hτ, C, hC, he, hJ⟩ | ⟨hτ, C, hC, he, hJ⟩ | ⟨hτ, C, hC, he, hJ⟩ |
@@ -177,13 +177,13 @@ public theorem BigSite.aleph0_lt_cutoff_cof {τ : CoveringTopology} {S : Scheme.
 /-- The product of a finite family of algebras whose spectra belong to a chosen big site is
 again an algebra whose spectrum belongs to that site: its spectrum is the coproduct of the
 spectra of the factors, and the cutoff is uncountable of uncountable cofinality. -/
-public theorem schemeSizeBelow_Spec_pi {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem schemeSizeBelow_Spec_pi {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) {n : ℕ} (A : Fin n → CommRingCat.{u})
-    (hA : ∀ j, schemeSizeBelow B.cutoff (Spec (A j))) :
-    schemeSizeBelow B.cutoff (Spec (CommRingCat.of (∀ j, A j))) := by
-  have key : (Spec (CommRingCat.of
-      (∀ i : ULift.{u} (Fin n), A (Equiv.ulift i)))).size < B.cutoff :=
-    size_Spec_pi_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
+    (hA : ∀ j, AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (A j))) :
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (∀ j, A j))) := by
+  have key : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of
+      (∀ i : ULift.{u} (Fin n), A (Equiv.ulift i))))) < B.cutoff :=
+    AlgebraicGeometry.size_Spec_pi_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       (fun i => A (Equiv.ulift i)) fun i => hA _
   have e : CommRingCat.of (∀ j, A j) ≅
       CommRingCat.of (∀ i : ULift.{u} (Fin n), A (Equiv.ulift i)) :=
@@ -195,8 +195,8 @@ public theorem schemeSizeBelow_Spec_pi {τ : CoveringTopology} {S : Scheme.{u}}
       inv := Spec.map e.hom
       hom_inv_id := by rw [← Spec.map_comp, e.hom_inv_id, Spec.map_id]
       inv_hom_id := by rw [← Spec.map_comp, e.inv_hom_id, Spec.map_id] }
-  change (Spec (CommRingCat.of (∀ j, A j))).size < B.cutoff
-  rw [Scheme.size_congr hiso]
+  change (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (∀ j, A j)))) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_congr hiso]
   exact key
 
 end Stacks.Adequate

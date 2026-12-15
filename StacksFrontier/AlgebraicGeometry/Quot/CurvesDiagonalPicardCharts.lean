@@ -30,13 +30,15 @@ locally of finite presentation (Stacks 0DSS).
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -53,14 +55,14 @@ theorem isSeparated_isRelativelyFinitePresentation_diagonal_curves_of_picardChar
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
       (curvesFiberedCategory B hZ))
     (hchart : ∀ (X : CurveFamily B hZ) (K : Type u) (_ : Field K)
-      (hK : B.Contains (Spec (.of K)))
+      (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
       (x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base)
       (A₀ : Space.PicardObject X.picardSituation), A₀.T = X.picardTestScheme x →
         A₀.IsInAmpleLocus →
         ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-          Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
           ∃ (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-            (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+            (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
             (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T')
             (e : (schemeOverIntegers B).obj (B.obj hK') ⟶ (schemeOverIntegers B).obj (B.obj hK)),
             y ≫ π = e ≫ x ∧
@@ -68,8 +70,8 @@ theorem isSeparated_isRelativelyFinitePresentation_diagonal_curves_of_picardChar
               (X.picardTestSchemeMap y π ≫ eqToHom hA.symm)).IsInAmpleLocus)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -100,14 +102,14 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_picardCharts
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
       (curvesFiberedCategory B hZ))
     (hchart : ∀ (X : CurveFamily B hZ) (K : Type u) (_ : Field K)
-      (hK : B.Contains (Spec (.of K)))
+      (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
       (x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base)
       (A₀ : Space.PicardObject X.picardSituation), A₀.T = X.picardTestScheme x →
         A₀.IsInAmpleLocus →
         ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-          Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
           ∃ (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-            (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+            (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
             (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T')
             (e : (schemeOverIntegers B).obj (B.obj hK') ⟶ (schemeOverIntegers B).obj (B.obj hK)),
             y ≫ π = e ≫ x ∧
@@ -115,8 +117,8 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_picardCharts
               (X.picardTestSchemeMap y π ≫ eqToHom hA.symm)).IsInAmpleLocus)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -136,3 +138,4 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curves_of_picardCharts
 end AlgebraicGeometry
 
 end
+end Stacks

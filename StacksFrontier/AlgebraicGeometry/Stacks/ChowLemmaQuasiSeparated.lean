@@ -47,15 +47,17 @@ the inertia projection with a base change of that diagonal.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inertia projection of an algebraic stack quasi-separated over a quasi-separated
 algebraic space is quasi-compact.** Let `Y` be an algebraic space over `S` which is
@@ -83,3 +85,4 @@ theorem isQuasiCompactMorphism_inertiaProjectionAlgebraicStacks_of_isQuasiSepara
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

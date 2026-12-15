@@ -52,8 +52,8 @@ agree locally are isomorphic (`Stacks.Chow.GenuineChern.existsUnique_iso_of_pull
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -108,7 +108,7 @@ section RightTensor
 variable {Q : Scheme.{u}} (M K : Q.Modules) (s₀ : Γ(K, ⊤))
 
 /-- **Tensoring with a global section**: `a ↦ a ⊗ s₀ : M ⟶ M ⊗ K`. -/
-def rightTensorSection : M ⟶ Scheme.Modules.tensorObj M K :=
+def rightTensorSection : M ⟶ AlgebraicGeometry.Scheme.Modules.tensorObj M K :=
   (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor Q.sheaf.obj Q.ringCatSheaf.property
       M).inv ≫
     Stacks.AlgebraicGeometry.GradedAlgebraTwist.tensorMap Q.sheaf.obj Q.ringCatSheaf.property (𝟙 M)
@@ -267,15 +267,15 @@ theorem chart_pullback_hom_ext {F : X.Modules} [F.IsQuasicoherent] {U : X.Opens}
       resTop N (top_le_chart_preimage _ hqc U hU)
           (f.val.app (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ⁻¹ᵁ
             ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ (𝟙 X ⁻¹ᵁ U))))
-            (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
-              (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
-                (unitSection (𝟙 X) F U y)))) =
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 X) F U y)))) =
         resTop N (top_le_chart_preimage _ hqc U hU)
           (g.val.app (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ⁻¹ᵁ
             ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ (𝟙 X ⁻¹ᵁ U))))
-            (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
-              (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
-                (unitSection (𝟙 X) F U y))))) :
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 X) F U y))))) :
     f = g := by
   have hFU : ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ≫
       (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ≫ 𝟙 X) ⁻¹ᵁ U = ⊤ :=
@@ -300,10 +300,10 @@ theorem chart_pullback_hom_ext {F : X.Modules} [F.IsQuasicoherent] {U : X.Opens}
   refine pullback_hom_ext_of_isAffineOpen _ hU hFU F fun y => ?_
   have hk : κ.val.app (op (((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ≫
       (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ≫ 𝟙 X) ⁻¹ᵁ U))
-        (unitSection _ F U y) =
-      unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
-        (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
-          (unitSection (𝟙 X) F U y)) :=
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection _ F U y) =
+      AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 X) F U y)) :=
     (congrArg (((Scheme.Modules.pullback ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U
         hU)).map
           ((Scheme.Modules.pullbackComp (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase
@@ -320,8 +320,8 @@ omit [E.IsQuasicoherent] in
 theorem tensorTwistQuotient_unitSection {U : X.Opens} (m : Γ(E, U)) (ℓ : Γ(L, U)) :
     (tensorTwistQuotient (L := L) hqc).val.app
       (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ (𝟙 X ⁻¹ᵁ U)))
-      (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
-        (unitSection (𝟙 X) (Stacks.SymTwistChart.tensorObj E L) U
+      (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 X) (Stacks.SymTwistChart.tensorObj E L) U
           (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
             E L m ℓ))) =
       Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
@@ -330,8 +330,8 @@ theorem tensorTwistQuotient_unitSection {U : X.Opens} (m : Γ(E, U)) (ℓ : Γ(L
         ((Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).obj L)
         (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))
         ((((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m)) ⊗ₜ
-          unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ) := by
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m)) ⊗ₜ
+          AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ) := by
   refine (comp_app_apply _ _ _ _).trans ?_
   refine (congrArg _ ((unitSection_pullback_map _ _ _ _).trans
     (congrArg _ (pullbackId_hom_unitSection X _ U _)))).trans ?_
@@ -354,9 +354,9 @@ theorem tensorTwistQuotient_chart_apply {U : X.Opens} (hU : IsAffineOpen U) (m :
           (tensorTwistQuotient (L := L) hqc)).val.app
           (op ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ⁻¹ᵁ
             ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ (𝟙 X ⁻¹ᵁ U))))
-          (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
-            (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
-              (unitSection (𝟙 X) (Stacks.SymTwistChart.tensorObj E L) U
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU) _ _
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase _ _
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 X) (Stacks.SymTwistChart.tensorObj E L) U
                 (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
                   E L m ℓ))))) =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso
@@ -370,17 +370,17 @@ theorem tensorTwistQuotient_chart_apply {U : X.Opens} (hU : IsAffineOpen U) (m :
             ((schemeSheafGradedAlgebra E hqc).grading U)).ringCatSheaf.property
           (op ⊤) _ _
           (resTop _ (top_le_chart_preimage _ hqc U hU)
-            (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
               (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
               ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
               (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-                ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))))
+                ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))))
           (resTop _ (top_le_chart_preimage _ hqc U hU)
-            (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
               ((Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).obj
                 L)
               ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
-              (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ)))) := by
+              (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ)))) := by
   have hq := tensorTwistQuotient_unitSection hqc m ℓ
   refine (congrArg (resTop _ _) ((unitSection_pullback_map _ _ _ _).trans
     (congrArg _ hq))).trans ?_
@@ -390,8 +390,8 @@ theorem tensorTwistQuotient_chart_apply {U : X.Opens} (hU : IsAffineOpen U) (m :
     ((Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).obj L)
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
     (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-      ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))
-    (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ)
   have hc' := (congrArg ((Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
     (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
@@ -424,11 +424,11 @@ variable [(Stacks.SymTwistChart.tensorObj E L).IsQuasicoherent]
   (hdeg : ∀ m : Γ(E, U),
     φ (DirectSum.of ((schemeSheafGradedAlgebra (Stacks.SymTwistChart.tensorObj E L)
         hqc').sectionPieces U) 1
-      ((Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app (op U)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app (op U)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U) E L m
           ℓ))) =
       DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m))
 
 omit [E.IsQuasicoherent] in
 include hc hsurj hdeg in
@@ -454,10 +454,10 @@ theorem exists_chart_tensorFactorization :
   obtain ⟨Λ, hΛ⟩ := exists_chartTwistComparison hqc' hqc hU hU φ hφ
   have hT := top_le_chart_preimage _ hqc U hU
   -- the section `ℓ`, pulled back to the chart
-  let s₀ := resTop _ hT (unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
+  let s₀ := resTop _ hT (AlgebraicGeometry.RelativeProjDegreeOne.unitSection ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
     ((Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).obj L)
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
-    (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ))
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase L U ℓ))
   let ti := (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
     (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
@@ -537,14 +537,14 @@ theorem chart_inv_bundleTensorHom (W : Site L) :
     (relativeProj (schemeSheafGradedAlgebra E (bundlePieces E))).chart W.val.val W.val.property ≫
         (asIso (bundleTensorHom E L)).inv =
       AlgebraicGeometry.Proj.map
-          (chartGradedInv E L (bundlePieces E)
+          (SymTwistChart.chartGradedInv E L (bundlePieces E)
             (bundlePieces (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L))
             W.property.some W.val.property)
           (Stacks.AlgebraicGeometry.ProjPolynomialSections.irrelevant_le_map_of_graded_section _ _
-            (chartGradedInv E L (bundlePieces E)
+            (SymTwistChart.chartGradedInv E L (bundlePieces E)
               (bundlePieces (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L))
               W.property.some W.val.property)
-            (chartGradedHom E L (bundlePieces E)
+            (SymTwistChart.chartGradedHom E L (bundlePieces E)
               (bundlePieces (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L))
               W.property.some W.val.property)
             (chartGradedInv_hom E L (bundlePieces E)
@@ -581,19 +581,19 @@ theorem chartGradedInv_symmetricAlgebraGen {E L : X.Modules} [E.IsQuasicoherent]
     (hqcEL : IsQuasicoherentPieces (Stacks.SymTwistChart.tensorObj E L))
     {U : X.Opens} (e : L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U))
     (hUaff : IsAffineOpen U) (m : Γ(E, U)) :
-    chartGradedInv E L hqcE hqcEL e hUaff
+    SymTwistChart.chartGradedInv E L hqcE hqcEL e hUaff
         (DirectSum.of ((schemeSheafGradedAlgebra (Stacks.SymTwistChart.tensorObj E L)
           hqcEL).sectionPieces U) 1
-          ((Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app
             (op U) (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property
               (op U) E L m (generator L e)))) =
       DirectSum.of ((schemeSheafGradedAlgebra E hqcE).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m) := by
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m) := by
   have h1 := chartRingEquiv_of_symOne E L hqcE hqcEL e hUaff m
-  have h2 : symOne E hqcE m = (Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m :=
+  have h2 : symOne E hqcE m = (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m :=
     (Stacks.SymGraded.AffinePieces.symmetricAlgebraGen_app_eq E U m).symm
   have h3 : symOne (Stacks.SymTwistChart.tensorObj E L) hqcEL (sectionsEquiv E L e m) =
-      (Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app (op U)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (Stacks.SymTwistChart.tensorObj E L)).val.app (op U)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property
           (op U) E L m (generator L e)) :=
     ((Stacks.SymGraded.AffinePieces.symmetricAlgebraGen_app_eq _ U _).symm).trans
@@ -657,7 +657,7 @@ theorem nonempty_pullback_inv_bundleTensorHom_iso :
     (fun W ↦ exists_chart_tensorFactorization (bundlePieces E)
       (isQuasicoherentPieces_of_isQuasicoherent _) (asIso (bundleTensorHom E L)).inv hh
       W.val.property
-      (chartGradedInv E L (bundlePieces E) (isQuasicoherentPieces_of_isQuasicoherent _)
+      (SymTwistChart.chartGradedInv E L (bundlePieces E) (isQuasicoherentPieces_of_isQuasicoherent _)
         W.property.some W.val.property) _ (chart_inv_bundleTensorHom E L W)
       (generator L W.property.some)
       (fun y ↦ ⟨(sectionsEquiv E L W.property.some).symm y,
@@ -673,7 +673,7 @@ theorem exists_bundleTensorIso :
       IsIso g ∧ g ≫ bundleProj E =
           bundleProj (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L) ∧
         Nonempty (bundleTwist (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L) ≅
-          Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj (bundleTwist E))
+          AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj (bundleTwist E))
             ((Scheme.Modules.pullback
               (bundleProj (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj E).obj L))).obj
                 L)) := by

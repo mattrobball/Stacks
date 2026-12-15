@@ -124,13 +124,15 @@ bimodule between them.
 * [Stacks Project, Tag 0FS1](https://stacks.math.columbia.edu/tag/0FS1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Degrees
 
@@ -146,7 +148,7 @@ theorem map_add_sections (X : SheafOfModules.{s} R) {U V : Cᵒᵖ} (g : U ⟶ V
 `eqToHom`. -/
 theorem castHom_eq_homSections_eqToHom (X : ℤ → SheafOfModules.{s} R) {i j : ℤ} (h : i = j)
     (U : Cᵒᵖ) (x : (X i).val.obj U) :
-    castHom X h U x = homSections (eqToHom (congrArg X h)) U x := by
+    castHom X h U x = Root.SheafOfModules.homSections (eqToHom (congrArg X h)) U x := by
   subst h; rfl
 
 /-- The differential of a cochain complex of sheaves of modules commutes with transport of
@@ -174,10 +176,10 @@ def LocalHom.diffCommutator {K : DifferentialGradedModule.{t, a, m} A}
     {L : DifferentialGradedModule.{t, a, s} A} {U : C} (H : LocalHom K L (-1) U) :
     LocalHom K L 0 U where
   app i j hij V :=
-    (homSections (L.complex.d (i - 1) j) (Opposite.op V.left)).comp
+    (Root.SheafOfModules.homSections (L.complex.d (i - 1) j) (Opposite.op V.left)).comp
         (H.app i (i - 1) (by omega) V) +
       (H.app (i + 1) j (by omega) V).comp
-        (homSections (K.complex.d i (i + 1)) (Opposite.op V.left))
+        (Root.SheafOfModules.homSections (K.complex.d i (i + 1)) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply,
       homSections_smul, H.map_smul, smul_add]
@@ -214,11 +216,11 @@ def LocalHom.diffCommutator {K : DifferentialGradedModule.{t, a, m} A}
 
 /-- Subtraction of morphisms of sheaves of modules is sectionwise. -/
 theorem homSections_sub {X Y : SheafOfModules.{s} R} (ψ χ : X ⟶ Y) (U : Cᵒᵖ)
-    (x : X.val.obj U) : homSections (ψ - χ) U x = homSections ψ U x - homSections χ U x := rfl
+    (x : X.val.obj U) : Root.SheafOfModules.homSections (ψ - χ) U x = Root.SheafOfModules.homSections ψ U x - Root.SheafOfModules.homSections χ U x := rfl
 
 /-- Two morphisms of sheaves of modules which agree on local sections are equal. -/
 theorem hom_ext_sections {X Y : SheafOfModules.{s} R} {ψ χ : X ⟶ Y}
-    (hψχ : ∀ (U : Cᵒᵖ) (x : X.val.obj U), homSections ψ U x = homSections χ U x) : ψ = χ :=
+    (hψχ : ∀ (U : Cᵒᵖ) (x : X.val.obj U), Root.SheafOfModules.homSections ψ U x = Root.SheafOfModules.homSections χ U x) : ψ = χ :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext (hψχ U)))
 
@@ -227,8 +229,8 @@ local homomorphism over an object of the site. -/
 def LocalHom.ofHomSub {K L : DifferentialGradedModule.{t, a, m} A} (ψ χ : K ⟶ L) (U : C) :
     LocalHom K L 0 U where
   app i j hij V := (castHom L.complex.X ((add_zero i).symm.trans hij) (Opposite.op V.left)).comp
-    (homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left) -
-      homSections (χ.toHomologicalComplex.f i) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left) -
+      Root.SheafOfModules.homSections (χ.toHomologicalComplex.f i) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.sub_apply,
       homSections_smul, ← smul_sub, castHom_smul]
@@ -250,8 +252,8 @@ theorem LocalHom.ofHomSub_app {K L : DifferentialGradedModule.{t, a, m} A} (ψ �
     (x : (K.complex.X i).val.obj (Opposite.op V.left)) :
     (LocalHom.ofHomSub ψ χ U).app i j hij V x =
       castHom L.complex.X ((add_zero i).symm.trans hij) (Opposite.op V.left)
-        (homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left) x -
-          homSections (χ.toHomologicalComplex.f i) (Opposite.op V.left) x) :=
+        (Root.SheafOfModules.homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left) x -
+          Root.SheafOfModules.homSections (χ.toHomologicalComplex.f i) (Opposite.op V.left) x) :=
   rfl
 
 /-- The commutator of a degree `-1` local homomorphism with the differentials acts on a local
@@ -326,7 +328,7 @@ theorem homotopyBilinear_app (h : Homotopy f g) (U : C) (i j k : ℤ) (hijk : i 
     (D.homotopyBilinear h U).app i j k hijk V x y =
       castHom (D.functor.obj M₂).complex.X (show i - 1 + j = k by omega) (Opposite.op V.left)
         ((D.isTensorProduct M₂).tmul (i - 1) j (Opposite.op V.left)
-          (homSections (h.app i) (Opposite.op V.left) x) y) :=
+          (Root.SheafOfModules.homSections (h.app i) (Opposite.op V.left) x) y) :=
   D.shiftBilinear_app (-1) h.toGradedShift U i j k hijk V x y
 
 /-- The degree `-1` local homomorphism `ℳ ⊗_𝒜 𝒩 → ℳ₂ ⊗_𝒜 𝒩` determined by `x ⊗ y ↦ h x ⊗ y`
@@ -351,7 +353,7 @@ theorem homotopyLocalHom_tmul (h : Homotopy f g) (U : C) (i j k : ℤ)
         ((D.isTensorProduct M).tmul i j (Opposite.op V.left) x y) =
       castHom (D.functor.obj M₂).complex.X (show i - 1 + j = k by omega) (Opposite.op V.left)
         ((D.isTensorProduct M₂).tmul (i - 1) j (Opposite.op V.left)
-          (homSections (h.app i) (Opposite.op V.left) x) y) :=
+          (Root.SheafOfModules.homSections (h.app i) (Opposite.op V.left) x) y) :=
   D.shiftLocalHom_tmul (-1) h.toGradedShift U i j k hijk V x y
 
 /-- The tensor product of a homotopy is compatible with restriction along a morphism of the
@@ -609,3 +611,4 @@ end PullbackTensor
 end SheafOfModules
 
 end
+end Stacks

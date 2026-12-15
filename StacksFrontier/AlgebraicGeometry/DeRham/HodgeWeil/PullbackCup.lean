@@ -100,11 +100,11 @@ structure map `f⁻¹𝒪_S ⟶ 𝒪_X`, wherever the Hodge cohomology groups ar
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open ComplexShape
+open ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap totalCupPairing)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent underlyingRingSheaf
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent underlyingRingSheaf
   singleNat singleMultiplication multiplicationInt hodgeComponentCup hodgeComponentIso
   toHodgeComponentBase ofHodgeComponentBase baseRingedSpace FormsMultiplication
   moduleOfDifferentials deRhamTerm reindexHodgeDeg hodgeCohomologyCup)
@@ -185,11 +185,11 @@ def singleIntMultiplication
     HomologicalComplex.mapBifunctor (singleInt F) (singleInt G) (sheafTensor.{u, u, u, u, u} A)
         (up ℤ) ⟶ singleInt H :=
   HomologicalComplex.mapBifunctorMap
-      (HomologicalComplex.extendSingleIso embeddingUpNat F 0 0 embeddingUpNat_f_zero).inv
-      (HomologicalComplex.extendSingleIso embeddingUpNat G 0 0 embeddingUpNat_f_zero).inv
+      (HomologicalComplex.extendSingleIso embeddingUpNat F 0 0 ComplexShape.embeddingUpNat_f_zero).inv
+      (HomologicalComplex.extendSingleIso embeddingUpNat G 0 0 ComplexShape.embeddingUpNat_f_zero).inv
       (sheafTensor.{u, u, u, u, u} A) (up ℤ) ≫
     multiplicationInt (singleMultiplication m) ≫
-    (HomologicalComplex.extendSingleIso embeddingUpNat H 0 0 embeddingUpNat_f_zero).hom
+    (HomologicalComplex.extendSingleIso embeddingUpNat H 0 0 ComplexShape.embeddingUpNat_f_zero).hom
 
 /-- In degree `0`, on the summand `F ⊗_A G`, the multiplication of complexes concentrated in
 degree `0` is the underlying morphism. -/
@@ -229,12 +229,12 @@ theorem ι_singleIntMultiplication_f
   change HomologicalComplex.ιMapBifunctor (singleInt F) (singleInt G)
       (sheafTensor.{u, u, u, u, u} A) (up ℤ) 0 0 0 (add_zero 0) ≫
       (HomologicalComplex.mapBifunctorMap
-        (HomologicalComplex.extendSingleIso embeddingUpNat F 0 0 embeddingUpNat_f_zero).inv
-        (HomologicalComplex.extendSingleIso embeddingUpNat G 0 0 embeddingUpNat_f_zero).inv
+        (HomologicalComplex.extendSingleIso embeddingUpNat F 0 0 ComplexShape.embeddingUpNat_f_zero).inv
+        (HomologicalComplex.extendSingleIso embeddingUpNat G 0 0 ComplexShape.embeddingUpNat_f_zero).inv
         (sheafTensor.{u, u, u, u, u} A) (up ℤ) ≫
       (HomologicalComplex.mapBifunctorExtendHom (sheafTensor.{u, u, u, u, u} A) (singleNat F)
         (singleNat G) ≫ HomologicalComplex.extendMap m' embeddingUpNat) ≫
-      (HomologicalComplex.extendSingleIso embeddingUpNat H 0 0 embeddingUpNat_f_zero).hom).f 0 = _
+      (HomologicalComplex.extendSingleIso embeddingUpNat H 0 0 ComplexShape.embeddingUpNat_f_zero).hom).f 0 = _
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, HomologicalComplex.comp_f,
     HomologicalComplex.ι_mapBifunctorMap_assoc, Category.assoc, key,
     HomologicalComplex.extendMap_f m' embeddingUpNat (i := 0) (i' := 0) rfl, hm',
@@ -280,7 +280,7 @@ theorem singleIntMultiplication_val_app
       (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply A _ U _)
 
 variable {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- **The cup product along a multiplication of forms, through the `ℤ`-indexed complexes
@@ -295,14 +295,14 @@ theorem hodgeComponentCup_eq_totalCupPairing {p p' r : ℕ} (m : FormsMultiplica
           (toHodgeComponentBase B ξ ⊗ₜ toHodgeComponentBase B ζ)) := by
   have e := totalCupPairing_naturality_apply (S := baseRingedSpace A)
     (HomologicalComplex.extendSingleIso embeddingUpNat (deRhamTerm B p) 0 0
-      embeddingUpNat_f_zero).inv
+      ComplexShape.embeddingUpNat_f_zero).inv
     (HomologicalComplex.extendSingleIso embeddingUpNat (deRhamTerm B p') 0 0
-      embeddingUpNat_f_zero).inv q q'
+      ComplexShape.embeddingUpNat_f_zero).inv q q'
     (toHodgeComponentBase B ξ) (toHodgeComponentBase B ζ)
   rw [hodgeComponentCup, AlgebraicGeometry.SheafOfModules.canonicalPairingModule_eq]
   refine (congrArg (fun t => (cohomologyMap (S := baseRingedSpace A)
     (HomologicalComplex.extendSingleIso embeddingUpNat (deRhamTerm B r) 0 0
-      embeddingUpNat_f_zero).hom (q + q')).hom
+      ComplexShape.embeddingUpNat_f_zero).hom (q + q')).hom
     ((AlgebraicGeometry.SheafOfModules.cohomologyModuleMap (q + q')
       (multiplicationInt (singleMultiplication m))).hom t)) e).trans ?_
   simp only [singleIntMultiplication, cohomologyMap, Functor.map_comp, ModuleCat.hom_comp]
@@ -317,7 +317,7 @@ def formsOneCycle :
     (((Stacks.Cohomology.DerivedGlobalCupProduct.globalSections
         (baseRingedSpace A)).mapHomologicalComplex
       (up ℤ)).map (HomologicalComplex.extendSingleIso embeddingUpNat (@deRhamTerm X A φ B 0) 0 0
-        embeddingUpNat_f_zero).hom) 0).hom
+        ComplexShape.embeddingUpNat_f_zero).hom) 0).hom
     ((HomologicalComplex.cyclesMap
       (((Stacks.Cohomology.DerivedGlobalCupProduct.globalSections
           (baseRingedSpace A)).mapHomologicalComplex
@@ -332,7 +332,7 @@ theorem hodgeOne_eq_globalClass :
   (congrArg (fun t => ((DerivedCategory.homologyFunctor _ 0).map
     ((baseSections (baseRingedSpace A)).map (DerivedCategory.Q.map
       (HomologicalComplex.extendSingleIso embeddingUpNat (@deRhamTerm X A φ B 0) 0 0
-        embeddingUpNat_f_zero).hom))).hom t)
+        ComplexShape.embeddingUpNat_f_zero).hom))).hom t)
     (Stacks.Cohomology.DerivedGlobalCupProduct.globalClass_map (baseRingedSpace A)
       (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A)
         (@deRhamTerm X A φ B 0) (formsOne B)) 0 _)).trans
@@ -350,7 +350,7 @@ theorem iCycles_formsOneCycle :
   let u := (@deRhamTerm X A φ B 0).unitHomEquiv.symm (formsOne B)
   have hm : Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A)
       (@deRhamTerm X A φ B 0) (formsOne B) ≫ (HomologicalComplex.extendSingleIso embeddingUpNat
-        (@deRhamTerm X A φ B 0) 0 0 embeddingUpNat_f_zero).hom =
+        (@deRhamTerm X A φ B 0) 0 0 ComplexShape.embeddingUpNat_f_zero).hom =
       (HomologicalComplex.single _ (up ℤ) 0).map u :=
     (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id _)).trans
       (Category.comp_id _))
@@ -366,7 +366,7 @@ theorem iCycles_formsOneCycle :
       (Stacks.Cohomology.DerivedGlobalCupProduct.iCycles_unitCycle _ 0)
   have c1 := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
     (Γc.map (HomologicalComplex.extendSingleIso embeddingUpNat (@deRhamTerm X A φ B 0) 0 0
-      embeddingUpNat_f_zero).hom) 0)
+      ComplexShape.embeddingUpNat_f_zero).hom) 0)
     ((HomologicalComplex.cyclesMap (Γc.map (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap
       (X := baseRingedSpace A) (@deRhamTerm X A φ B 0) (formsOne B))) 0).hom
       ((Stacks.Cohomology.DerivedGlobalCupProduct.unitCycleHom (baseRingedSpace A)).hom 1))
@@ -376,10 +376,10 @@ theorem iCycles_formsOneCycle :
     ((Stacks.Cohomology.DerivedGlobalCupProduct.unitCycleHom (baseRingedSpace A)).hom 1)
   refine c1.trans ((congrArg (fun t => ConcreteCategory.hom
     ((Γc.map (HomologicalComplex.extendSingleIso embeddingUpNat (@deRhamTerm X A φ B 0) 0 0
-      embeddingUpNat_f_zero).hom).f 0) t) c2).trans ?_)
+      ComplexShape.embeddingUpNat_f_zero).hom).f 0) t) c2).trans ?_)
   refine (congrArg (fun t => ConcreteCategory.hom
     ((Γc.map (HomologicalComplex.extendSingleIso embeddingUpNat (@deRhamTerm X A φ B 0) 0 0
-      embeddingUpNat_f_zero).hom).f 0) (ConcreteCategory.hom
+      ComplexShape.embeddingUpNat_f_zero).hom).f 0) (ConcreteCategory.hom
         ((Γc.map (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A)
           (@deRhamTerm X A φ B 0) (formsOne B))).f 0) t)) hz).trans ?_
   have hv := congrArg (fun t => (t.f 0).val.app (op ⊤)
@@ -432,7 +432,7 @@ local notation "g₀" => inverseImageBaseMap g' f' f g w
 `f⁻¹𝒪_S ⟶ 𝒪_X`, the form in which the Hodge cohomology groups and their cup product are
 stated. -/
 abbrev formsAlgebras {X S : Scheme.{u}} (f : X ⟶ S) :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier)
+    SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier)
       (moduleOfDifferentials.{u, u, u} (AlgebraicGeometry.inverseImageStructureMap f)) :=
   AlgebraicGeometry.SheafOfModules.differentialAlgebras
     (AlgebraicGeometry.inverseImageStructureMap f)
@@ -458,7 +458,7 @@ abbrev formsSingleWedge (f : X ⟶ S) (p p' : ℕ) :
         (formsSingleModules f p, formsSingleModules f p') ⟶
       formsSingleModules f (p + p') :=
   singleIntMultiplication
-    (AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras f) p p')
+    (AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p p')
 
 /-- On a local pure tensor in degree `0`, the wedge product of complexes concentrated in degree
 `0` is the wedge product of forms. -/
@@ -473,12 +473,12 @@ theorem formsSingleWedge_val_app (f : X ⟶ S) (p p' : ℕ) (U : (Opens X.carrie
             ((formsSingleModules f p').X 0).val)).app U
             (x ⊗ₜ[(inverseImageBase f).sheaf.obj.obj U] y)) =
       (HomologicalComplex.singleObjXSelf (up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f).X (p + p'))).inv.val.app U
-        (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f) p p' U
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X (p + p'))).inv.val.app U
+        (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p p' U
           ((HomologicalComplex.singleObjXSelf (up ℤ) 0
-            ((Scheme.Hom.deRhamComplex f).X p)).hom.val.app U x)
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).hom.val.app U x)
           ((HomologicalComplex.singleObjXSelf (up ℤ) 0
-            ((Scheme.Hom.deRhamComplex f).X p')).hom.val.app U y)) :=
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p')).hom.val.app U y)) :=
   (singleIntMultiplication_val_app _ U x y).trans (congrArg _
     (AlgebraicGeometry.SheafOfModules.exteriorProductComponent_unit_apply _ p p' U _ _))
 
@@ -489,7 +489,7 @@ abbrev tensorSectionClass (Z : RingedSpace.{u, u})
     (U : (Opens Z.carrier)ᵒᵖ) (x : F.val.obj U) (y : G.val.obj U) :
     (((sheafTensor.{u, u, u, u, u} Z.sheaf).obj F).obj G).val.obj U :=
   ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
-      (F.val.tensorObj G.val)).app U (x ⊗ₜ[Z.sheaf.obj.obj U] y)
+      ((PresheafOfModules.tensorObj F.val G.val))).app U (x ⊗ₜ[Z.sheaf.obj.obj U] y)
 
 /-- The total tensor complex of two canonical maps of forms, on a local pure tensor in degree
 `0`. -/
@@ -533,13 +533,13 @@ theorem ι_naiveCupProduct_formsSingleWedge_val_app (p p' : ℕ) (U : (Opens X.c
         ((pushforwardComplex g₀).map (formsSingleWedge f' p p')).f 0).val.app U
         (tensorSectionClass (inverseImageBase f) U u v) =
       (HomologicalComplex.singleObjXSelf (up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f').X (p + p'))).inv.val.app ((Opens.map g'.base).op.obj U)
-        (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f') p p'
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X (p + p'))).inv.val.app ((Opens.map g'.base).op.obj U)
+        (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p p'
           ((Opens.map g'.base).op.obj U)
           ((HomologicalComplex.singleObjXSelf (up ℤ) 0
-            ((Scheme.Hom.deRhamComplex f').X p)).hom.val.app _ u)
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).hom.val.app _ u)
           ((HomologicalComplex.singleObjXSelf (up ℤ) 0
-            ((Scheme.Hom.deRhamComplex f').X p')).hom.val.app _ v)) := by
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p')).hom.val.app _ v)) := by
   have r2 := congrArg (fun t =>
       (((pushforwardComplex g₀).map (formsSingleWedge f' p p')).f 0).val.app U
         (t.val.app U (tensorSectionClass (inverseImageBase f) U u v)))
@@ -585,7 +585,7 @@ theorem formsSingleWedge_comp_formsSinglePushforward (p p' : ℕ) :
     refine (congrArg (fun t => ((formsSinglePushforwardModules g' f' f g w (p + p')).f 0).val.app
       U t) (formsSingleWedge_val_app f p p' U x y)).trans ?_
     refine (formsSinglePushforward_f_zero_val_app g' f' f g w (p + p') U _).trans ?_
-    refine (Scheme.Hom.relativeDifferentialFormsPullback_mul g' f f' g w p p' U.unop x y).trans ?_
+    refine (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul g' f f' g w p p' U.unop x y).trans ?_
     refine Eq.trans ?_ (congrArg (fun t => ((naiveCupProduct g₀ (formsSingleModules f' p)
         (formsSingleModules f' p')).f 0 ≫ ((pushforwardComplex g₀).map
           (formsSingleWedge f' p p')).f 0).val.app U t)
@@ -812,7 +812,7 @@ theorem hodgePullback_hodgeOne :
     (iCycles_formsOneCycle (formsAlgebras f))).trans ?_
   refine Eq.trans ?_ (iCycles_formsOneCycle (formsAlgebras f')).symm
   exact (formsSinglePushforward_f_zero_val_app g' f' f g w 0 (op ⊤) _).trans
-    (Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w ⊤)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w ⊤)
 
 end Hodge
 
@@ -1056,7 +1056,7 @@ and `τ` the inverse of `Γ(Spec k, 𝒪) ≅ k` this is the `k`-structure of Ho
 `k`. -/
 abbrev hodgeScalars (p : X ⟶ S) :
     k →+* hodgeBaseRing p :=
-  (Scheme.Hom.inverseImageGlobalSections p).hom.comp τ
+  (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections p).hom.comp τ
 
 /-- For a morphism of `S`-schemes the ring map of its square is compatible with the scalars. -/
 theorem hodgeBaseRingHom_comp_hodgeScalars (fX : X ⟶ S) (fX' : X' ⟶ S)

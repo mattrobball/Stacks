@@ -34,8 +34,8 @@ holds. The tensor product `i_*𝒢 ⊗ ℒ` is annihilated by the ideal `ℐ` cu
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -130,60 +130,60 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z X : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The ideal of a closed subspace annihilates `i_*𝒢 ⊗ ℒ`**: a section of the ideal kills
 `i_*𝒢` over every chart, hence the tensor product
 (`Stacks.SheafOfModules.smul_tensorSheafBifunctor_eq_zero_of_left`). -/
-theorem annihilatedByKerIdeal_sheafTensor_modulePushforward (i : Z ⟶ X)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (L : Modules.{u, u} B S hS X.obj X.property) :
-    AnnihilatedByKerIdeal B S hS i
+theorem _root_.Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_sheafTensor_modulePushforward (i : Z ⟶ X)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS X.obj X.property).O).obj
-            ((modulePushforward B S hS i).obj G)).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj G)).obj
           L) := by
-  have : HasWeakSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u} :=
-    inferInstanceAs (HasWeakSheafify (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u})
-  have : (smallEtaleRingedSite B S hS X.obj
+  have : HasWeakSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u} :=
+    inferInstanceAs (HasWeakSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u})
+  have : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj
       X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-    inferInstanceAs ((SmallEtale.topology B S hS X.obj).WEqualsLocallyBijective AddCommGrpCat.{u})
+    inferInstanceAs ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).WEqualsLocallyBijective AddCommGrpCat.{u})
   intro U a ha m
   refine Stacks.SheafOfModules.smul_tensorSheafBifunctor_eq_zero_of_left
-    (smallEtaleRingedSite B S hS X.obj X.property).J _ _ U a (fun {V} g y => ?_) m
-  refine annihilatedByKerIdeal_modulePushforward B S hS i G V _
-    ((SheafOfModules.mem_kerIdeal (structureSharp B S hS i) V _).2 ?_) y
-  rw [SheafOfModules.mem_kerIdeal, RingHom.mem_ker] at ha
-  change ((structureRingSheaf B S hS X).obj.map g ≫ (structureSharp B S hS i).hom.app V).hom a = 0
-  rw [(structureSharp B S hS i).hom.naturality g]
-  change ((structureRingSheafDirectImage B S hS i).obj.map g).hom
-    (((structureSharp B S hS i).hom.app U).hom a) = 0
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J _ _ U a (fun {V} g y => ?_) m
+  refine Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward B S hS i G V _
+    ((Stacks.SheafOfModules.mem_kerIdeal (Stacks.AlgebraicGeometry.Space.structureSharp B S hS i) V _).2 ?_) y
+  rw [Stacks.SheafOfModules.mem_kerIdeal, RingHom.mem_ker] at ha
+  change ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.map g ≫ (Stacks.AlgebraicGeometry.Space.structureSharp B S hS i).hom.app V).hom a = 0
+  rw [(Stacks.AlgebraicGeometry.Space.structureSharp B S hS i).hom.naturality g]
+  change ((Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS i).obj.map g).hom
+    (((Stacks.AlgebraicGeometry.Space.structureSharp B S hS i).hom.app U).hom a) = 0
   rw [ha, map_zero]
 
 /-- **The projection formula for a closed immersion of algebraic spaces**:
 `i_*𝒢 ⊗ ℒ ≅ i_*(𝒢 ⊗ i^*ℒ)` for an `𝒪_Z`-module `𝒢` and an `𝒪_X`-module `ℒ`. -/
-def sheafTensorModulePushforwardIso (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (L : Modules.{u, u} B S hS X.obj X.property) :
+def _root_.Stacks.AlgebraicGeometry.Space.sheafTensorModulePushforwardIso (i : Z ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS X.obj X.property).O).obj
-            ((modulePushforward B S hS i).obj G)).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj G)).obj
           L ≅
-      (modulePushforward B S hS i).obj
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (smallEtaleRingedSite B S hS Z.obj Z.property).O).obj G).obj
-            ((modulePullback B S hS i).obj L)) :=
-  @asIso _ _ _ _ ((modulePullbackAdjunction B S hS i).unit.app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj Z.property).O).obj G).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj L)) :=
+  @asIso _ _ _ _ ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS X.obj X.property).O).obj
-            ((modulePushforward B S hS i).obj G)).obj L))
-    ((essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS i hi _).1
-      (essImage_modulePushforward_of_annihilatedByKerIdeal B S hS i hi _
-        (annihilatedByKerIdeal_sheafTensor_modulePushforward B S hS i G L))) ≪≫
-    (modulePushforward B S hS i).mapIso
-      (modulePullbackSheafTensorIso B S hS i _ L ≪≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj G)).obj L))
+    ((Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS i hi _).1
+      (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_of_annihilatedByKerIdeal B S hS i hi _
+        (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_sheafTensor_modulePushforward B S hS i G L))) ≪≫
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).mapIso
+      (Stacks.AlgebraicGeometry.Space.modulePullbackSheafTensorIso B S hS i _ L ≪≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (smallEtaleRingedSite B S hS Z.obj Z.property).O).mapIso
-            ((modulePullbackCounitIso B S hS i hi).app G)).app _)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj Z.property).O).mapIso
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackCounitIso B S hS i hi).app G)).app _)
 
 end AlgebraicGeometry.Space
 

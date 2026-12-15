@@ -22,6 +22,7 @@ quasi-coherent `𝒪_Y`-module `ℱ`. By the projection formula (Stacks 08IN) th
 * `AlgebraicGeometry.Space.exists_isGE_smallEtaleDerivedTensor_pushforward_tensor`
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.instIsClosedUnderExtensionsQuasicoherentSheavesSchemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
@@ -38,18 +39,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **A uniform lower bound for `Rf_*(E ⊗^L 𝒢^•) ⊗^L ℱ`** over the quasi-coherent
 `𝒪_Y`-modules `ℱ`, for `f` quasi-compact and quasi-separated, `X` quasi-compact, `E` perfect and
@@ -64,7 +66,7 @@ theorem exists_isGE_smallEtaleDerivedTensor_pushforward_tensor (f : X ⟶ Y)
     (hG : ∀ n x, IsFlatOverAtGeometricPoint B S hS f (G.X n) x)
     (hM : QcohDerived B S hS X
       (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G))) :
-    ∃ m : ℤ, ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
+    ∃ m : ℤ, ∀ F : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite F) →
       (((smallEtaleDerivedTensor B S hS Y).obj ((derivedModulePushforward B S hS f).obj
         (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G)))).obj
           ((DerivedCategory.singleFunctor _ 0).obj F)).IsGE m := by
@@ -86,7 +88,7 @@ theorem exists_isGE_smallEtaleDerivedTensor_pushforward_tensor (f : X ⟶ Y)
 /-- **`Rf_*(E ⊗^L 𝒢^•)` has finite Tor amplitude** when `Y` is quasi-separated, `f` quasi-compact
 and quasi-separated, `X` quasi-compact, `E` perfect, `𝒢^•` a bounded complex of modules flat over
 `Y` with `E ⊗^L 𝒢^•` in `D_QCoh(𝒪_X)`, and `Rf_*(E ⊗^L 𝒢^•)` has no cohomology above `b`. -/
-theorem exists_hasTorAmplitude_derivedModulePushforward_tensor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_hasTorAmplitude_derivedModulePushforward_tensor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hX : IsQuasiCompactSpace B S hS X.obj)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
@@ -128,3 +130,4 @@ theorem exists_hasTorAmplitude_derivedModulePushforward_tensor (hZ : B.Contains 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

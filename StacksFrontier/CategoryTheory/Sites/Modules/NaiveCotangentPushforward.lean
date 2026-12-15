@@ -366,7 +366,7 @@ theorem pushforwardConormalMap_comm :
         (_root_.SheafOfModules.pushforward.{max w u₀ v₀ u v z}
           (pushforwardRingSheafHom J₀ J F B)).map
           (canonicalConormalSequence.{v, u, w, max u₀ v₀ z} J A B a).f := by
-  apply sheafify_hom_ext.{v₀, u₀, w, max u v z} J₀ _ _ _ (conormalPresheaf _)
+  apply Sites.Conormal.sheafify_hom_ext.{v₀, u₀, w, max u v z} J₀ _ _ _ (conormalPresheaf _)
   intro X c
   obtain ⟨c, rfl⟩ := (kernelIdeal _ X).toCotangent_surjective c
   refine Eq.trans
@@ -441,7 +441,7 @@ end ComplexMap
 
 section Square
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable [HasWeakSheafify J₀ CommRingCat.{w}] [HasWeakSheafify J CommRingCat.{w}]
   [J₀.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

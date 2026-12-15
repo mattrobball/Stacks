@@ -100,7 +100,7 @@ theorem pointwiseChowClass_surjective (k : ℤ) :
 /-- A locally finite family of integral closed subschemes has finite fibres over the points of
 `X`: only finitely many members have a prescribed generic point. -/
 theorem finite_genericPointOf_eq {ι : Type*} (W : ι → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (x : X) :
     {j | genericPointOf (W j) (hW j) = x}.Finite := by
   refine finite_fiber_of_locallyFinite (σ := fun j ↦ genericPointOf (W j) (hW j)) ?_ x
@@ -139,7 +139,7 @@ theorem algebraicCycle_sum_apply {ι : Type*} (c : ι → AlgebraicCycle X ℤ) 
 /-- **Stacks 02RP after pushforward.** The pushforward of the principal divisor of a finite
 product of nonzero rational functions is the sum of the pushforwards of the principal divisors
 of the factors. -/
-theorem principalDivisorPushforward_prod (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+theorem principalDivisorPushforward_prod (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     {ι : Type*} (q : ι → (rationalFunctions V.subscheme)ˣ) (s : Finset ι) :
     principalDivisorPushforward C p V hV (∏ j ∈ s, q j) =
       ∑ j ∈ s, principalDivisorPushforward C p V hV (q j) := by
@@ -155,7 +155,7 @@ nonzero rational function on it is determined by its value there; so two nonzero
 functions on integral closed subschemes with the same generic point and the same value there
 have the same pushed-forward principal divisor. -/
 theorem principalDivisorPushforward_eq_of_value_eq {V V' : X.IdealSheafData}
-    (hV : IsIntegral V.subscheme) (hV' : IsIntegral V'.subscheme) {x : X}
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (hV' : AlgebraicGeometry.IsIntegral V'.subscheme) {x : X}
     (hx : genericPointOf V hV = x) (hx' : genericPointOf V' hV' = x)
     (g : (rationalFunctions V.subscheme)ˣ) (g' : (rationalFunctions V'.subscheme)ˣ)
     (hval : rationalFunctionUnitsEquivOfGenericPoint V hV hx g =
@@ -176,7 +176,7 @@ The divisor of a nonzero rational function `g` on an integral closed subscheme w
 point `x` is the divisor of the rational function on `closure {x}` whose value at `x` is the
 value of `g` there. -/
 theorem principalDivisorPushforward_eq_integralComponentAt (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) {x : X} (hx : genericPointOf V hV = x)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) {x : X} (hx : genericPointOf V hV = x)
     (g : (rationalFunctions V.subscheme)ˣ) :
     principalDivisorPushforward C p V hV g =
       principalDivisorPushforward C p (integralComponentAt x)
@@ -192,7 +192,7 @@ theorem principalDivisorPushforward_eq_integralComponentAt (V : X.IdealSheafData
 point is `x`, of the values at `x` of their rational functions: a unit of the residue field of
 `X` at `x`. For a locally finite family only finitely many members contribute. -/
 def familyResidueFieldUnit {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : X) : (X.residueField x)ˣ :=
   ∏ᶠ j : {j : J // genericPointOf (W j) (hW j) = x},
     rationalFunctionUnitsEquivOfGenericPoint (W j.val) (hW j.val) j.property (g j.val)
@@ -200,7 +200,7 @@ def familyResidueFieldUnit {J : Type u} (W : J → X.IdealSheafData)
 /-- Some member of the family has `x` as its generic point as soon as the product of the values
 at `x` of the rational functions of the family is not `1`. -/
 theorem exists_genericPointOf_eq_of_familyResidueFieldUnit_ne_one {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) {x : X}
     (hx : familyResidueFieldUnit W hW g x ≠ 1) :
     ∃ j, genericPointOf (W j) (hW j) = x := by
@@ -212,7 +212,7 @@ theorem exists_genericPointOf_eq_of_familyResidueFieldUnit_ne_one {J : Type u}
 /-- On a finite fibre the defining product of `Stacks.Chow.familyResidueFieldUnit` is an honest
 finite product. -/
 theorem familyResidueFieldUnit_eq_prod {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : X)
     [Fintype {j : J // genericPointOf (W j) (hW j) = x}] :
     familyResidueFieldUnit W hW g x =
@@ -225,7 +225,7 @@ subschemes carrying nonzero rational functions: its class at a point `x` of rela
 `k + 1` is the product of the values at `x` of the rational functions of those members of the
 family whose generic point is `x`. -/
 def pointwiseChainOfFamily (k : ℤ) {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) : PointwiseKOneGroup C p k :=
   ⟨fun x ↦ (milnorKTheoryOneAddEquiv (X.residueField x.val)).symm
@@ -248,7 +248,7 @@ omit [LocallyOfFiniteType p] in
 field. -/
 @[simp]
 theorem toMul_milnorKTheoryOneAddEquiv_pointwiseChainOfFamily (k : ℤ) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : pointsOfDimension C p (k + 1)) :
     Additive.toMul (milnorKTheoryOneAddEquiv (X.residueField x.val)
@@ -260,7 +260,7 @@ omit [LocallyOfFiniteType p] in
 /-- The chain attached to a family vanishes at a point exactly when the product of the values
 there of the rational functions of the family is `1`. -/
 theorem pointwiseChainOfFamily_eq_zero_iff (k : ℤ) {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : pointsOfDimension C p (k + 1)) :
     (pointwiseChainOfFamily C p k W hW hLocal g).val x = 0 ↔
@@ -270,7 +270,7 @@ theorem pointwiseChainOfFamily_eq_zero_iff (k : ℤ) {J : Type u} (W : J → X.I
 /-- The contribution of a point `x` to the divisor of the chain attached to a family is the sum
 of the contributions of those members of the family whose generic point is `x`. -/
 theorem pointwiseDivisorTerm_pointwiseChainOfFamily (k : ℤ) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : pointsOfDimension C p (k + 1))
     [Fintype {j : J // genericPointOf (W j) (hW j) = x.val}] (y : X) :
@@ -288,7 +288,7 @@ theorem pointwiseDivisorTerm_pointwiseChainOfFamily (k : ℤ) {J : Type u}
 /-- A point lies in the support of an integral closed subscheme exactly when it lies in the
 closure of its generic point. -/
 private theorem mem_support_iff_mem_closure_of_genericPointOf_eq {W : X.IdealSheafData}
-    (hW : IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) (y : X) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) (y : X) :
     y ∈ (W.support : Set X) ↔ y ∈ closure ({x} : Set X) := by
   rw [support_eq_closure_genericPointOf W hW, hx]
 
@@ -296,7 +296,7 @@ private theorem mem_support_iff_mem_closure_of_genericPointOf_eq {W : X.IdealShe
 indexed by `s`, the contribution of `x` at `y` to the divisor of the chain attached to the family
 is the sum over the indices in `s` whose generic point is `x`. -/
 private theorem pointwiseDivisorTerm_pointwiseChainOfFamily_eq_sum_filter (k : ℤ) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : pointsOfDimension C p (k + 1))
     [DecidablePred fun j ↦ genericPointOf (W j) (hW j) = x.val] {y : X}
@@ -319,7 +319,7 @@ family.** Both sides are locally finite sums of the pushed-forward principal div
 same rational functions, grouped on the left by the generic points of the members of the
 family. -/
 theorem pointwiseDivisorSum_pointwiseChainOfFamily (k : ℤ) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (y : X) :

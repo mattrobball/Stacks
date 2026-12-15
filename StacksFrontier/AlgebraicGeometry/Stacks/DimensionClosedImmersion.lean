@@ -49,15 +49,17 @@ Let `𝒵 ↪ 𝒳` be a closed immersion of locally Noetherian algebraic stacks
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An inequality of extended integers may be cancelled by a finite summand: if `A + c ≤ B + c`
 for an integer `c`, then `A ≤ B`. -/
@@ -153,9 +155,9 @@ theorem dimensionAtPoint_le_of_isClosedImmersion
       (algebraicSpaceStack.{u, w} B S hS U hU) :=
     AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS a hfta h𝒳
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS i a
-  have hQc : Bicategory.IsTwoFibreProduct
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       i.hom a.hom
   have hsmfst : AlgebraicStacks.IsSmooth B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS i a).fst :=
@@ -168,7 +170,7 @@ theorem dimensionAtPoint_le_of_isClosedImmersion
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
     B S hS 𝒵.val 𝒳.val (algebraicSpaceStack.{u, w} B S hS U hU).val i.hom a.hom
     (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying.swap
-    (Bicategory.isTwoFibreProduct_swap hQc) hi.1
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) hi.1
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU)
   obtain ⟨ζ, hζ₁, hζ₂⟩ := exists_point_of_isTwoFibreProduct B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying hQc z
@@ -198,7 +200,7 @@ theorem dimensionAtPoint_le_of_isClosedImmersion
           Space.isImmersion_of_isClosedImmersion B S hS (hi.2 U' y hy F hF he)))
       (algebraicSpaceStack.{u, w} B S hS U hU).val a.hom
       (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying.swap
-      (Bicategory.isTwoFibreProduct_swap hQc) V U hV hU eV
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) V U hV hU eV
       (StacksRepresentableCFG.EquivalenceOver.refl _)
   have hnat := spacePointMap_representing_naturality B S hS V U
     (twoFibreProductSquareAlgebraicStacks B S hS i a).pt.val
@@ -252,3 +254,4 @@ theorem dimension_le_of_isClosedImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

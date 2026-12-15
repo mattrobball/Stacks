@@ -91,7 +91,7 @@ rather than abbreviated, so that a single spelling reaches every instance.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -243,7 +243,7 @@ public lemma derivedUnit_isIso_of_isKInjective
       (HomotopyCategory.quasiIso (SheafOfModules.{u} O) (ComplexShape.up ℤ))]
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective] :
     IsIso (a.app ((HomotopyCategory.quotient _ _).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F (exists_quasiIso_kInjective (SheafOfModules.{u} O))).2
     DerivedCategory.Qh R a I inferInstance
 

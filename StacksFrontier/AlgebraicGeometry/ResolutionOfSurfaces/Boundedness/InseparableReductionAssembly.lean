@@ -29,11 +29,13 @@ required by `AlgebraicGeometry.SeparableGoUp.isDominatedByFiniteOverBase`.
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B4U.** Let `p` be a prime number, `A` a complete regular local ring of
 dimension two and characteristic `p`, `L/K` an inseparable extension of degree `p` of the
@@ -71,3 +73,4 @@ theorem isReductionToRationalSingularitiesPossible_integralClosure (p : ℕ)
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

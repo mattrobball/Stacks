@@ -34,14 +34,16 @@ As a consequence every chart square has a transition isomorphism
 (`AlgebraicGeometry.Scheme.Hom.ChartSquare.hasRelDualizingTransition`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Duality.TwistedInverseImageDuality
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
@@ -56,15 +58,15 @@ local macro "stdOpens[" T:term "]" : term =>
 
 /-- The map `X' ⟶ Y` of the diagonal open of a composite built from the diagonal open
 `Stacks.Duality.etaleDiagonalOpen e` of an étale morphism is `e`. -/
-theorem etaleDiagonalOpen_compBaseMap {X' Y : Scheme.{u}} (e : X' ⟶ Y) [Etale e] :
+theorem etaleDiagonalOpen_compBaseMap {X' Y : AlgebraicGeometry.Scheme.{u}} (e : X' ⟶ Y) [AlgebraicGeometry.Etale e] :
     (Stacks.Duality.etaleDiagonalOpen e).compBaseMap = e := by
   change pullback.diagonal e ≫ pullback.fst e e ≫ e = e
   rw [pullback.diagonal_fst_assoc]
 
 section Etale
 
-variable {Y T X' : Scheme.{u}} (f : Y ⟶ T) [Flat f] [LocallyOfFinitePresentation f]
-  (e : X' ⟶ Y) [Etale e] [Flat (e ≫ f)] [LocallyOfFinitePresentation (e ≫ f)]
+variable {Y T X' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ T) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+  (e : X' ⟶ Y) [AlgebraicGeometry.Etale e] [AlgebraicGeometry.Flat (e ≫ f)] [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)]
 
 /-- The open of the coborder diagonal open of `e ≫ f` traced by the diagonal open of the
 composite built from the coborder diagonal open of `f` and
@@ -75,13 +77,13 @@ def etaleOpen : (DiagonalOpen.coborder (e ≫ f)).W.Opens :=
 
 /-- The diagonal of a diagonal open of `e ≫ f`, followed by its inclusion, is the diagonal of `e`
 followed by `compMap`. -/
-private theorem diag_ι_eq_diagonalOpen_ι_comp_compMap {Y T X' : Scheme.{u}} (f : Y ⟶ T)
-    (e : X' ⟶ Y) [Etale e] (D : DiagonalOpen (e ≫ f)) :
+private theorem diag_ι_eq_diagonalOpen_ι_comp_compMap {Y T X' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ T)
+    (e : X' ⟶ Y) [AlgebraicGeometry.Etale e] (D : DiagonalOpen (e ≫ f)) :
     D.diag ≫ D.ι = (Stacks.Duality.etaleDiagonalOpen e).ι ≫ DiagonalOpen.compMap f e := by
   rw [D.fac, ← DiagonalOpen.diagonal_comp_compMap]
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat (e ≫ f)]
-  [LocallyOfFinitePresentation (e ≫ f)] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (e ≫ f)]
+  [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)] in
 /-- `etaleOpen` contains the diagonal. -/
 theorem range_diag_subset_etaleOpen :
     Set.range (DiagonalOpen.coborder (e ≫ f)).diag ⊆ etaleOpen f e := by
@@ -93,7 +95,7 @@ theorem range_diag_subset_etaleOpen :
         (DiagonalOpen.coborder f).compOpen (Stacks.Duality.etaleDiagonalOpen e) := by
     rw [DiagonalOpen.compMap_preimage_compOpen]
     exact ⟨x, rfl⟩
-  rw [← Scheme.Hom.comp_apply, diag_ι_eq_diagonalOpen_ι_comp_compMap, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, diag_ι_eq_diagonalOpen_ι_comp_compMap, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact h₂
 
 /-- The diagonal open of `e ≫ f` on which the transition is checked. -/
@@ -104,24 +106,24 @@ abbrev etaleTransitionOpen : DiagonalOpen (e ≫ f) :=
 def etaleOpenInclusion :
     (etaleTransitionOpen f e).W ⟶
       ((DiagonalOpen.coborder f).compOpen (Stacks.Duality.etaleDiagonalOpen e)).toScheme :=
-  IsOpenImmersion.lift ((DiagonalOpen.coborder f).compOpen (Stacks.Duality.etaleDiagonalOpen e)).ι
+  AlgebraicGeometry.IsOpenImmersion.lift ((DiagonalOpen.coborder f).compOpen (Stacks.Duality.etaleDiagonalOpen e)).ι
     (etaleTransitionOpen f e).ι (by
       rintro _ ⟨z, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact z.property)
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat (e ≫ f)]
-  [LocallyOfFinitePresentation (e ≫ f)] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (e ≫ f)]
+  [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)] in
 /-- `etaleOpenInclusion` followed by the inclusion of the diagonal open of the composite is the
 inclusion of `etaleTransitionOpen`. -/
 theorem etaleOpenInclusion_ι :
     etaleOpenInclusion f e ≫
         ((DiagonalOpen.coborder f).compOpen (Stacks.Duality.etaleDiagonalOpen e)).ι =
       (etaleTransitionOpen f e).ι :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- `etaleOpenInclusion` is an open immersion. -/
-instance : IsOpenImmersion (etaleOpenInclusion f e) := by
+instance : AlgebraicGeometry.IsOpenImmersion (etaleOpenInclusion f e) := by
   unfold etaleOpenInclusion
   infer_instance
 
@@ -129,8 +131,8 @@ instance : IsOpenImmersion (etaleOpenInclusion f e) := by
 def etaleW : (etaleTransitionOpen f e).W ⟶ (DiagonalOpen.coborder f).W :=
   etaleOpenInclusion f e ≫ (DiagonalOpen.coborder f).compProd (Stacks.Duality.etaleDiagonalOpen e)
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat (e ≫ f)]
-  [LocallyOfFinitePresentation (e ≫ f)] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (e ≫ f)]
+  [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)] in
 /-- `etaleW` followed by the inclusion of the coborder diagonal open of `f` is the inclusion of
 `etaleTransitionOpen` followed by the product map `squareProd`. -/
 theorem etaleW_ι (comm : e ≫ f = (e ≫ f) ≫ 𝟙 T) :
@@ -138,8 +140,8 @@ theorem etaleW_ι (comm : e ≫ f = (e ≫ f) ≫ 𝟙 T) :
       (etaleTransitionOpen f e).ι ≫ squareProd f (e ≫ f) e (𝟙 T) comm := by
   rw [etaleW, Category.assoc, DiagonalOpen.compProd_ι, ← Category.assoc, etaleOpenInclusion_ι]
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat (e ≫ f)]
-  [LocallyOfFinitePresentation (e ≫ f)] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (e ≫ f)]
+  [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)] in
 /-- The diagonal of `etaleTransitionOpen` followed by the inclusion is the closed immersion
 `δ` of the diagonal open of the composite. -/
 theorem diag_etaleOpenInclusion :
@@ -149,8 +151,8 @@ theorem diag_etaleOpenInclusion :
     Category.assoc, etaleOpenInclusion_ι, DiagonalOpen.compδ_ι,
     diag_ι_eq_diagonalOpen_ι_comp_compMap]
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat (e ≫ f)]
-  [LocallyOfFinitePresentation (e ≫ f)] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat (e ≫ f)]
+  [AlgebraicGeometry.LocallyOfFinitePresentation (e ≫ f)] in
 /-- **The diagonal square of `e` is cartesian** on `etaleTransitionOpen`. -/
 theorem isPullback_etaleW :
     IsPullback (etaleTransitionOpen f e).diag e (etaleW f e) (DiagonalOpen.coborder f).diag := by
@@ -158,14 +160,14 @@ theorem isPullback_etaleW :
       Set.range (etaleOpenInclusion f e) := by
     rintro _ ⟨x, rfl⟩
     refine ⟨(etaleTransitionOpen f e).diag x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, diag_etaleOpenInclusion]
-  have h₁ := IsOpenImmersion.isPullback_lift_id
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, diag_etaleOpenInclusion]
+  have h₁ := AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id
     ((DiagonalOpen.coborder f).compδ (Stacks.Duality.etaleDiagonalOpen e))
     (etaleOpenInclusion f e) hH
-  have hl : IsOpenImmersion.lift (etaleOpenInclusion f e)
+  have hl : AlgebraicGeometry.IsOpenImmersion.lift (etaleOpenInclusion f e)
       ((DiagonalOpen.coborder f).compδ (Stacks.Duality.etaleDiagonalOpen e)) hH =
         (etaleTransitionOpen f e).diag := by
-    rw [← cancel_mono (etaleOpenInclusion f e), IsOpenImmersion.lift_fac,
+    rw [← cancel_mono (etaleOpenInclusion f e), AlgebraicGeometry.IsOpenImmersion.lift_fac,
       diag_etaleOpenInclusion]
   rw [hl] at h₁
   have h₂ := ((DiagonalOpen.coborder f).isPullback_compδ (Stacks.Duality.etaleDiagonalOpen e)).flip
@@ -175,7 +177,7 @@ theorem isPullback_etaleW :
   exact h₃
 
 /-- The morphism `etaleW` is flat. -/
-instance : Flat (etaleW f e) := by
+instance : AlgebraicGeometry.Flat (etaleW f e) := by
   have := (DiagonalOpen.coborder f).flat_compProd (Stacks.Duality.etaleDiagonalOpen e)
   unfold etaleW
   infer_instance
@@ -220,21 +222,22 @@ locally of finite presentation and `e : X' ⟶ Y` étale with `e ≫ f = f'`, th
 has a transition isomorphism `Le^*ω^•_{Y/T} ≅ ω^•_{X'/T}`: the pullback of the chosen relative
 dualizing complex of `f`, with the transported map `ξ`, is a relative dualizing complex for `f'`
 on an open of the coborder diagonal open of `f'` containing the diagonal. -/
-theorem hasRelDualizingTransition_of_etale {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T}
-    [Flat fY] [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f']
-    (e : X' ⟶ Y) [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T) :
+theorem hasRelDualizingTransition_of_etale {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T}
+    [AlgebraicGeometry.Flat fY] [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
+    (e : X' ⟶ Y) [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T) :
     HasRelDualizingTransition e (𝟙 T) comm := by
   have hf : e ≫ fY = f' := comm.trans (Category.comp_id _)
   subst hf
   exact hasRelDualizingTransition_of_etale_comp fY e comm
 
 /-- **Every chart square has a transition isomorphism**: its étale gap square has one. -/
-theorem ChartSquare.hasRelDualizingTransition {X S X' S' : Scheme.{u}} {f : X ⟶ S}
-    {f' : X' ⟶ S'} [Flat f] [LocallyOfFinitePresentation f] [Flat f']
-    [LocallyOfFinitePresentation f'] (sq : ChartSquare f f') :
+theorem ChartSquare.hasRelDualizingTransition {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {f' : X' ⟶ S'} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f']
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] (sq : ChartSquare f f') :
     HasRelDualizingTransition sq.g' sq.g sq.comm :=
   sq.hasRelDualizingTransition_of_gap (hasRelDualizingTransition_of_etale sq.gap sq.gap_comm)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

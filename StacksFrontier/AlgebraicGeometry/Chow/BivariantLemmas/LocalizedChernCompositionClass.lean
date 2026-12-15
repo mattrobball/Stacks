@@ -72,7 +72,7 @@ theorem compositionCartierCase (C : ChowSituation.{u}) : CompositionCartierCase 
       normalConeChangeOfCentreMap (i ≫ j) j (Scheme.Hom.le_ker_comp i j) :=
     normalConeEmbedding_comp_normalConeCompMap j hreg i (D.excessKernelBundle hreg)
       (D.excessReductionDualLeft hreg) ha (Scheme.Hom.le_ker_comp i j)
-  have hν : IsPullback (Scheme.Modules.vectorBundleMap Z
+  have hν : IsPullback (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
       (F := Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf (D.excessKernelBundle hreg).bundle)
       (G := Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf D.bundleZY.bundle)
       (D.excessRight hreg)).left (D.bundleZY.projection ≫ i)

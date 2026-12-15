@@ -43,16 +43,18 @@ All names below are in the namespace `AlgebraicGeometry.Space.SimplicialSpacesEt
 * [Stacks Project, Tag 0D6R](https://stacks.math.columbia.edu/tag/0D6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 attribute [local instance] enoughInjectives_ringedToposModules
@@ -72,7 +74,7 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_of_preservesFiniteLimits
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
       (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((derivedPullbackPushforwardAdjunctionOfToposHom (augmentationRingedToposHom a)).unit.app
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard
         (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -102,8 +104,8 @@ def derivedQuasicoherentDescentEquivalenceOfPreservesFiniteLimits :
     (augmentationRingedToposHom a)
   haveI := Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback_isTriangulated_general
     (augmentationRingedToposHom a)
-  haveI : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos U).O)).IsWeakSerreClass :=
+  haveI : (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos U).O))) :=
     isWeakSerreClass_isQuasicoherentOnSite_ringedSite_of_preservesFiniteLimits h
   Stacks.Cohomology.CohomologicalDescent.equivalenceUnboundedAdjunctionUnboundedEquivalence
     (augmentationRingedToposHom a).toModulesHom.pullbackModules
@@ -195,3 +197,4 @@ end Exact
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

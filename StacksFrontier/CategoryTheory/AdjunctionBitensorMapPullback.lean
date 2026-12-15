@@ -139,7 +139,7 @@ theorem legs_adjunctionBitensorMap
       (τa.app (Ra.obj U, Ra.obj V) ≫ BX.map (adja.counit.app U ×ₘ adja.counit.app V))
     rw [Adjunction.homEquiv_counit] at h
     exact h.symm
-  have hnat := bifunctor_comparison_naturality BX BW τp (adja.counit.app U)
+  have hnat := CategoryTheory.bifunctor_comparison_naturality BX BW τp (adja.counit.app U)
     (adja.counit.app V)
   dsimp only [Functor.comp_obj, Functor.prod_obj] at hnat
   have hc := c.inv.naturality (adjunctionBitensorMap adja AS BX τa U V)
@@ -187,7 +187,7 @@ theorem sections_comp_cup {K : CX} {M : CY} {K' M' N : CW} (x : Ga.obj K ⟶ Gf.
   simp only [Category.assoc, Iso.hom_inv_id_app]
   dsimp only [Functor.comp_obj]
   simp only [Category.comp_id]
-  rw [bifunctor_map_comp_both, Category.assoc, reassoc_of% hμ, RS.map_comp_assoc]
+  rw [CategoryTheory.bifunctor_map_comp_both, Category.assoc, reassoc_of% hμ, RS.map_comp_assoc]
 
 /-- **Compatibility of the cup products with the maps on global sections**, from its relative
 form `hrel`: the maps `π` induced by `x` are compatible with the cup products on the source and

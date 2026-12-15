@@ -178,23 +178,25 @@ condition at every geometric point `e(ū)` above it, by
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-  (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : Bicategory.TwoCommSq f f)
+  (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : CategoryTheory.Bicategory.TwoCommSq f f)
   (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eU : StacksRepresentableCFG.EquivalenceOver
     (schemeStack.{u, w} B S hS U).val.val.p
-    (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
-    sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+    sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
 
 /-- The **source morphism** `s : R ⟶ U` of a presented self-intersection `R = U ×_𝒳 U`: the
 morphism of representing presheaves of Stacks 04SW induced by the second leg `pr₁` of the
@@ -222,7 +224,7 @@ noncomputable abbrev sourceFibreEtaleLocalRing (hR : IsAlgebraicSpace B S hS R)
 smooth morphism of algebraic spaces: the second leg of the 2-fibre product square is a base
 change of `f` by Stacks 075W, and Stacks 06FM reads that off on representing presheaves. -/
 theorem isSmooth_selfIntersectionSourceMap
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (hR : IsAlgebraicSpace B S hS R) :
     Space.IsSmooth B S hS (selfIntersectionSourceMap B S hS U f sq R eU eR) :=
   (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS
@@ -231,7 +233,7 @@ theorem isSmooth_selfIntersectionSourceMap
       (schemeStack.{u, w} B S hS U).property R (yoneda.obj U) hR
       (isAlgebraicSpace_yoneda B S hS U) eR eU sq.snd.hom).mp
     (AlgebraicStacks.isSmooth_baseChange B S hS f f sq.swap
-      (Bicategory.isTwoFibreProduct_swap hsq) hf)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hsq) hf)
 
 /-- The chart of a smooth 1-morphism to a locally Noetherian algebraic stack has the étale-local
 property of local Noetherianity, by the scheme criterion of Stacks 04YF. -/
@@ -239,20 +241,20 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_chart
     (hf : AlgebraicStacks.IsSmooth B S hS f)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) :
     Space.HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
-  have hUloc : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := by
-    let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-        (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
+  have hUloc : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := by
+    let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+        (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
       ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
     exact (exists_scheme_atlas_iff_forall_scheme.{u, w} B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳).mp h𝒳 U f hf
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳).mp h𝒳 U f hf
   exact (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj U)
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) U (Iso.refl _)).2 hUloc
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) U (Iso.refl _)).2 hUloc
 
 /-- The étale local rings of the chart at `s(r)` and of the relation at `r` are Noetherian local
 rings. -/
 private theorem isLocalRing_and_isNoetherianRing_etaleLocalRings
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R)
     (r : Space.GeometricPoint B S hS R) :
     IsLocalRing (chartEtaleLocalRing B S hS U f sq R eU eR r) ∧
@@ -263,10 +265,10 @@ private theorem isLocalRing_and_isNoetherianRing_etaleLocalRings
   have hs : Space.IsSmooth B S hS (selfIntersectionSourceMap B S hS U f sq R eU eR) :=
     isSmooth_selfIntersectionSourceMap B S hS U f sq R eU eR hf hsq hR
   have hUetale : Space.HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_chart B S hS U f hf h𝒳
   have hRetale : Space.HasEtaleLocalProperty B S hS R
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hR hUy _
       (Space.isLocallyOfFiniteType_of_isSmooth B S hS hs) hUetale
   exact ⟨Space.isLocalRing_etaleLocalRing B S hS (yoneda.obj U) hUy _,
@@ -284,7 +286,7 @@ The morphism `s` is smooth, hence flat, so `𝒪_{U, s(r)} ⟶ 𝒪_{R, r}` is a
 homomorphism of Noetherian local rings and Stacks 00ON applies. -/
 @[stacks 0DS8 "the dimension formula for the source projection"]
 theorem ringKrullDim_relation_eq_add_ringKrullDim_sourceFibre
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R)
     (r : Space.GeometricPoint B S hS R) :
     ringKrullDim (Space.etaleLocalRing B S hS R r) =
@@ -327,7 +329,7 @@ The invariant `2 dim(𝒪_{U,s(r)}) - dim(𝒪_{R,r})` of Stacks 0DSA is thus co
 fibre. -/
 @[stacks 0DS8 "the dimension-difference identity"]
 theorem ringKrullDim_chart_add_relation_eq
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R)
     (r : Space.GeometricPoint B S hS R) :
     ringKrullDim (chartEtaleLocalRing B S hS U f sq R eU eR r) +
@@ -417,7 +419,7 @@ This is what lets the conditions of Stacks 0DS9 be read at a `d ∈ ℤ`; the in
 `AlgebraicGeometry.Stack.hasChartLocalRingDimension_unique`. -/
 @[stacks 0DS9 "the invariant of the two conditions is a well-defined integer at a smooth chart"]
 theorem exists_hasChartLocalRingDimension
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R)
     (r : Space.GeometricPoint B S hS R) :
     ∃ d : ℤ, HasChartLocalRingDimension B S hS U f sq R eU eR r d := by
@@ -449,7 +451,7 @@ theorem hasChartLocalRingDimension_unique (r : Space.GeometricPoint B S hS R) {d
 /-- The **tautological 2-commutative square** over the cospan `(f, f)`: its apex is the source of
 `f` and both its projections are the identity, filled by the identity 2-morphism. A mediating
 1-morphism from it into a 2-fibre product `R = U ×_𝒳 U` is the diagonal `e : U ⟶ R`. -/
-def selfIntersectionDiagonalSquare : Bicategory.TwoCommSq f f where
+def selfIntersectionDiagonalSquare : CategoryTheory.Bicategory.TwoCommSq f f where
   pt := schemeStack.{u, w} B S hS U
   fst := 𝟙 _
   snd := 𝟙 _
@@ -460,7 +462,7 @@ of representing presheaves of Stacks 04SW induced by a morphism `δ` of 2-commut
 the tautological square of `AlgebraicGeometry.Stack.selfIntersectionDiagonalSquare` into `sq`.
 Terminality of a 2-fibre product makes any two such `δ` 2-cell equivalent. -/
 noncomputable abbrev selfIntersectionDiagonalMap
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
     yoneda.obj U ⟶ R :=
   representingMap B S hS (schemeStack.{u, w} B S hS U).val sq.pt.val (yoneda.obj U) R eU eR
     δ.hom.hom
@@ -480,14 +482,14 @@ def HasLocalRingDimension (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
     (_hx : IsFiniteTypePoint.{u, w} B S hS 𝒳 x) (d : ℤ) : Prop :=
   ∃ (V : BigFppfOver B S hS) (g : schemeStack.{u, w} B S hS V ⟶ 𝒳)
-      (T : Bicategory.TwoCommSq g g) (_hT : Bicategory.IsTwoFibreProduct T)
+      (T : CategoryTheory.Bicategory.TwoCommSq g g) (_hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
       (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hQ : IsAlgebraicSpace B S hS Q)
       (eV : StacksRepresentableCFG.EquivalenceOver
         (schemeStack.{u, w} B S hS V).val.val.p
-        (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
       (eQ : StacksRepresentableCFG.EquivalenceOver
-        T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-      (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+        T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+      (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
       (ν : Space.points B S hS (yoneda.obj V)),
     AlgebraicStacks.IsSmooth B S hS g ∧
       AlgebraicGeometry.IsFiniteTypePoint (Space.pointsToScheme B S hS V ν) ∧
@@ -504,9 +506,9 @@ point has a smooth chart with a finite type point above it: both local rings ent
 invariant are Noetherian local rings, so Krull's height theorem makes the two dimensions
 finite. -/
 theorem exists_hasLocalRingDimension (hf : AlgebraicStacks.IsSmooth B S hS f)
-    (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq)
     (ν : Space.points B S hS (yoneda.obj U))
     (hν : AlgebraicGeometry.IsFiniteTypePoint (Space.pointsToScheme B S hS U ν))
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
@@ -526,3 +528,4 @@ theorem exists_hasLocalRingDimension (hf : AlgebraicStacks.IsSmooth B S hS f)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

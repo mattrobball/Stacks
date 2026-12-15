@@ -50,14 +50,16 @@ component is free.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Free modules over the Frobenius colimit -/
 
@@ -66,7 +68,7 @@ section Free
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **Every sheaf of modules over `colim_F 𝒪_X` on an empty scheme is a zero object.** -/
-theorem isZero_sheafOfModules_frobeniusColimitRingSheaf_of_isEmpty {X : Scheme.{u}} [IsEmpty X]
+theorem isZero_sheafOfModules_frobeniusColimitRingSheaf_of_isEmpty {X : AlgebraicGeometry.Scheme.{u}} [IsEmpty X]
     (hX : IsInCharacteristic X p)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) : IsZero M := by
   refine Stacks.SheafOfModules.isZero_of_subsingleton_sections (fun V => ?_) M
@@ -82,7 +84,7 @@ theorem isZero_sheafOfModules_frobeniusColimitRingSheaf_of_isEmpty {X : Scheme.{
 
 /-- **Every finite locally free `colim_F 𝒪_X`-module on an empty scheme is free**, on any finite
 index type. -/
-noncomputable def frobeniusColimitVectorBundlesIsoFreeOfIsEmpty {X : Scheme.{u}} [IsEmpty X]
+noncomputable def frobeniusColimitVectorBundlesIsoFreeOfIsEmpty {X : AlgebraicGeometry.Scheme.{u}} [IsEmpty X]
     (hX : IsInCharacteristic X p) (M : frobeniusColimitVectorBundles X p hX) (I : Type u)
     [Finite I] :
     M ≅ ⟨_root_.SheafOfModules.free I, isFiniteLocallyFreeFrobeniusColimitFree p hX I⟩ :=
@@ -91,7 +93,7 @@ noncomputable def frobeniusColimitVectorBundlesIsoFreeOfIsEmpty {X : Scheme.{u}}
 
 /-- **A module made free by the transition functor along `g` is made free by the transition
 functor along every morphism factoring through `g`.** -/
-noncomputable def frobeniusColimitVectorBundlesPullbackFreeOfFactor {X V Y : Scheme.{u}}
+noncomputable def frobeniusColimitVectorBundlesPullbackFreeOfFactor {X V Y : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ X) (j : Y ⟶ X) (θ : Y ⟶ V) (hθ : θ ≫ g = j)
     (hX : IsInCharacteristic X p) (hV : IsInCharacteristic V p) (hY : IsInCharacteristic Y p)
     (M : frobeniusColimitVectorBundles X p hX) (I : Type u) [Finite I]
@@ -156,22 +158,22 @@ theorem exists_cover_free_center_twoGeneratorFrobeniusColimitLoc
       IsUnit (algebraMap A (Localization.Away a) f₂)) → Good a := by
     intro a ha
     have := subsingleton_centerRing_of_isUnit _ _ _ ha
-    have : IsEmpty (Spec (.of (centerRing (Localization.Away a)
+    have : IsEmpty (AlgebraicGeometry.Spec (.of (centerRing (Localization.Away a)
         (algebraMap A (Localization.Away a) f₁) (algebraMap A (Localization.Away a) f₂)))) :=
       inferInstanceAs (IsEmpty (PrimeSpectrum _))
     exact ⟨PEmpty, inferInstance,
       ⟨frobeniusColimitVectorBundlesIsoFreeOfIsEmpty p _ _ PEmpty⟩⟩
   obtain ⟨J, W, K, hKfin, hcov, hfree⟩ :=
     exists_cover_free_frobeniusColimitVectorBundlesPullback p
-      (Spec (.of (centerRing A f₁ f₂))) hZ T.fst
+      (AlgebraicGeometry.Spec (.of (centerRing A f₁ f₂))) hZ T.fst
   have hgood_W : ∀ (a : A) (i : J),
       ((PrimeSpectrum.basicOpen (Ideal.Quotient.mk (centerIdeal A f₁ f₂) a) :
         Set (PrimeSpectrum (centerRing A f₁ f₂))) ⊆
-        (W i : Set (Spec (.of (centerRing A f₁ f₂))))) → Good a := by
+        (W i : Set (AlgebraicGeometry.Spec (.of (centerRing A f₁ f₂))))) → Good a := by
     intro a i hle
-    let j := Spec.map (CommRingCat.ofHom (centerCoeffHom A (Localization.Away a) f₁ f₂))
+    let j := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (centerCoeffHom A (Localization.Away a) f₁ f₂))
     have hr : Set.range j ⊆ Set.range (W i).ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro _ ⟨q, rfl⟩
       apply hle
       intro hmem
@@ -181,7 +183,7 @@ theorem exists_cover_free_center_twoGeneratorFrobeniusColimitLoc
         ((IsLocalization.Away.algebraMap_isUnit a).map _))
     have := hKfin i
     exact ⟨K i, hKfin i, ⟨frobeniusColimitVectorBundlesPullbackFreeOfFactor p (W i).ι j
-      (IsOpenImmersion.lift (W i).ι j hr) (IsOpenImmersion.lift_fac _ _ _) hZ _ _ T.fst (K i)
+      (AlgebraicGeometry.IsOpenImmersion.lift (W i).ι j hr) (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _) hZ _ _ T.fst (K i)
       (hfree i).some⟩⟩
   by_contra hne
   obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne
@@ -206,3 +208,4 @@ end TwoGenerator
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -203,7 +203,7 @@ public lemma not_epi_of_isQuasicoherent (M : Plane.Modules)
     [SheafOfModules.IsQuasicoherent M] (f : M ⟶ Fmod) : ¬ Epi f := by
   intro hepi
   have hepi' : @Epi (SheafOfModules.{0} Plane.ringCatSheaf) (inferInstance) M Fmod f :=
-    Scheme.Modules.epi_sheafOfModules f
+    AlgebraicGeometry.Scheme.Modules.epi_sheafOfModules f
   obtain ⟨w, hw⟩ := (AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap
     (O := Plane.ringCatSheaf) f).1 hepi' pt1 (germF pt1_mem_basicOpen_y oneSec)
   have hspan := Stacks.AffineGermSpan.span_range_germ_sections_eq_top (X := Plane) M

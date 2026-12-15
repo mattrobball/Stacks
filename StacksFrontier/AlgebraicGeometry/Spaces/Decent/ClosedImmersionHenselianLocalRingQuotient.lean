@@ -52,15 +52,17 @@ that ring.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The Zariski stalk map of the projection `V ×_X X' ⟶ V` at a point over `V.point`, read from
 the stalk at `V.point`, is surjective. -/
@@ -117,11 +119,11 @@ theorem exists_ringEquiv_henselianLocalRing_quotient_stalkToHenselianLocalRing
   let : Algebra (U.scheme.left.obj.presheaf.stalk U.point)
       (henselianLocalRing B S hS X' hX' ξ hX'd : Type (u + 1)) :=
     stalkAlgebra B S hS X' hX' ξ hX'd U
-  let : IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
+  let : Stacks.IsLocalRing.IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
       (ResidueField (V.scheme.left.obj.presheaf.stalk V.point))
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS X hX x hXd V
-  let : IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
+  let : Stacks.IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
       (ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
       (henselianLocalRing B S hS X' hX' ξ hX'd : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS X' hX' ξ hX'd U
@@ -129,7 +131,7 @@ theorem exists_ringEquiv_henselianLocalRing_quotient_stalkToHenselianLocalRing
       (U.scheme.left.obj.presheaf.stalk U.point) :=
     ((V.scheme.left.obj.presheaf.stalkCongr (.of_eq hj.symm)).hom ≫
       j.left.hom.stalkMap U.point).hom.toAlgebra
-  exact IsHenselization.exists_ringEquiv_quotient_algebraMap_of_isHenselization
+  exact Stacks.IsLocalRing.IsHenselization.exists_ringEquiv_quotient_algebraMap_of_isHenselization
     (R := V.scheme.left.obj.presheaf.stalk V.point) hsurj
     (henselianLocalRing B S hS X' hX' ξ hX'd : Type (u + 1))
 
@@ -256,3 +258,4 @@ theorem exists_ringEquiv_henselianLocalRing_quotient_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,16 +38,18 @@ With that datum in hand the invertibility of `𝒪_{X'}(n)` and the relative amp
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.RelativeProj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **The `n`-th twisting sheaf `𝒪_{X'}(n)` of a blowup**: the `n`-th twisting sheaf of the
 relative projective spectrum of the Rees algebra of the centre. -/
@@ -69,7 +71,7 @@ public instance isInvertibleModule_blowUpTwist (n : ℤ) :
 
 /-- **`𝒪_{X'}(1)` is a relatively ample invertible sheaf for the blowup morphism** when the
 centre is a quasi-coherent sheaf of ideals of finite type. -/
-public theorem isRelativelyAmple_blowUpTwist (hI : I.IsFiniteType) :
+public theorem isRelativelyAmple_blowUpTwist (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
     Stacks.RelativeAmple.IsRelativelyAmple (blowUpToBase I) (blowUpTwist I 1) :=
   isRelativelyAmple_twist_reesSituation I hI ((reesSituation I).twistTransition 1)
 
@@ -85,7 +87,7 @@ the twisting sheaf of the relative `Proj` of the Rees algebra glued along the tr
 @[stacks 02NS "part (2): `𝒪_{X'}(1)` is a `b`-relatively ample invertible sheaf",
   ega "II 4.6.18" "special case",
   ega "III 2.3.4" "(i), special case"]
-public theorem exists_isInvertibleModule_isRelativelyAmple_blowUpTwist (hI : I.IsFiniteType) :
+public theorem exists_isInvertibleModule_isRelativelyAmple_blowUpTwist (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
     ∃ _ : Stacks.Ample.IsInvertibleModule (blowUp I) (blowUpTwist I 1),
       Stacks.RelativeAmple.IsRelativelyAmple (blowUpToBase I) (blowUpTwist I 1) :=
   ⟨isInvertibleModule_blowUpTwist I 1, isRelativelyAmple_blowUpTwist I hI⟩
@@ -93,3 +95,4 @@ public theorem exists_isInvertibleModule_isRelativelyAmple_blowUpTwist (hI : I.I
 end AlgebraicGeometry
 
 end
+end Stacks

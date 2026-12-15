@@ -98,11 +98,13 @@ successive quotients of the filtration on cohomology.
 * [The Stacks Project, Tag 0H80](https://stacks.math.columbia.edu/tag/0H80)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 universe u v w u'
 
@@ -115,12 +117,12 @@ private noncomputable def kunnethReindex
     (E : CohomologicalSpectralSequence C 0) : E₂CohomologicalSpectralSequence C := by
   refine
     { page := fun r hr ↦ (E.page (r - 1) (by omega)).restriction
-        (SpectralSequence.truncationRenumberingEmbedding r)
+        (CategoryTheory.SpectralSequence.truncationRenumberingEmbedding r)
       iso := fun r r' pq hrr' hr ↦ ?_ }
   refine (E.page (r - 1) (by omega)).restrictionHomologyIso
-    (SpectralSequence.truncationRenumberingEmbedding r)
+    (CategoryTheory.SpectralSequence.truncationRenumberingEmbedding r)
     (pq - (r, 1 - r)) pq (pq + (r, 1 - r)) ?_ ?_ rfl rfl rfl ?_ ?_ ≪≫
-      E.iso (r - 1) (r' - 1) (SpectralSequence.truncationRenumberingEquiv pq)
+      E.iso (r - 1) (r' - 1) (CategoryTheory.SpectralSequence.truncationRenumberingEquiv pq)
         (by omega) (by omega)
   · apply ComplexShape.prev_eq'
     change pq - (r, 1 - r) + (r, 1 - r) = pq
@@ -128,11 +130,11 @@ private noncomputable def kunnethReindex
   · apply ComplexShape.next_eq'
     rfl
   · apply ComplexShape.prev_eq'
-    apply (SpectralSequence.truncationRenumberingEmbedding r).rel
+    apply (CategoryTheory.SpectralSequence.truncationRenumberingEmbedding r).rel
     change pq - (r, 1 - r) + (r, 1 - r) = pq
     exact sub_add_cancel _ _
   · apply ComplexShape.next_eq'
-    apply (SpectralSequence.truncationRenumberingEmbedding r).rel
+    apply (CategoryTheory.SpectralSequence.truncationRenumberingEmbedding r).rel
     rfl
 
 /-- The terms of the reindexed spectral sequence are the terms of the original at shifted
@@ -141,7 +143,7 @@ private lemma kunnethReindex_page_X
     {C : Type*} [Category* C] [Abelian C]
     (E : CohomologicalSpectralSequence C 0) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) :
     ((kunnethReindex E).page r hr).X pq =
-      (E.page (r - 1) (by omega)).X (SpectralSequence.truncationRenumberingEquiv pq) := rfl
+      (E.page (r - 1) (by omega)).X (CategoryTheory.SpectralSequence.truncationRenumberingEquiv pq) := rfl
 
 /-- Finiteness of the support of a diagonal of the first page transfers to the second page of the
 reindexed sequence. -/
@@ -159,8 +161,8 @@ private lemma kunnethReindex_finite_diagonal
   convert h using 1
   ext p
   simp only [Set.mem_ofPred_eq, Set.mem_preimage, kunnethReindex_page_X]
-  have hi : SpectralSequence.truncationRenumberingEquiv (p, n - p) = (p - n, n - (p - n)) := by
-    ext <;> dsimp [SpectralSequence.truncationRenumberingEquiv] <;> omega
+  have hi : CategoryTheory.SpectralSequence.truncationRenumberingEquiv (p, n - p) = (p - n, n - (p - n)) := by
+    ext <;> dsimp [CategoryTheory.SpectralSequence.truncationRenumberingEquiv] <;> omega
   rw [hi]
   rfl
 
@@ -176,11 +178,11 @@ private lemma kunnethReindex_eventually_d_eq_zero
   obtain ⟨b, hb⟩ := hE (-q) (p + 2 * q)
   refine ⟨b + 1, fun r hr hbr ↦ ?_⟩
   change (E.page (r - 1) (by omega)).d
-    (SpectralSequence.truncationRenumberingEquiv (p, q))
-    (SpectralSequence.truncationRenumberingEquiv (p + r, q - r + 1)) = 0
-  have hi : SpectralSequence.truncationRenumberingEquiv (p + r, q - r + 1) =
+    (CategoryTheory.SpectralSequence.truncationRenumberingEquiv (p, q))
+    (CategoryTheory.SpectralSequence.truncationRenumberingEquiv (p + r, q - r + 1)) = 0
+  have hi : CategoryTheory.SpectralSequence.truncationRenumberingEquiv (p + r, q - r + 1) =
       (-q + (r - 1), p + 2 * q - (r - 1) + 1) := by
-    ext <;> dsimp [SpectralSequence.truncationRenumberingEquiv] <;> omega
+    ext <;> dsimp [CategoryTheory.SpectralSequence.truncationRenumberingEquiv] <;> omega
   rw [hi]
   exact hb (r - 1) (by omega) (by omega)
 
@@ -265,12 +267,12 @@ private lemma quasiIso_iff_acyclic_mappingCone
 private lemma quasiIso_tensorHom_id_of_kFlat
     {R : Type*} [CommRing R]
     {K L : CochainComplex (ModuleCat R) ℤ} (f : K ⟶ L) [QuasiIso f]
-    (P : CochainComplex (ModuleCat R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat R) ℤ) (hP : (KFlat P)) :
     QuasiIso (f ⊗ₘ 𝟙 P) := by
   rw [quasiIso_iff_acyclic_mappingCone]
-  exact (hP (CochainComplex.mappingCone f)
-    ((quasiIso_iff_acyclic_mappingCone f).1 inferInstance)).of_iso
-      (TrightCochain_mappingCone_iso P f)
+  exact (HomologicalComplex.Acyclic.of_iso (h := (hP (CochainComplex.mappingCone f)
+    ((quasiIso_iff_acyclic_mappingCone f).1 inferInstance)))
+      (TrightCochain_mappingCone_iso P f))
 
 /-- The cohomology of `P ⊗ T` for `T` K-flat depends only on the quasi-isomorphism class of `P`,
 provided one of the two complexes compared is K-projective. -/
@@ -278,7 +280,7 @@ private lemma nonempty_homology_tensor_iso_of_isKProjective
     {R : Type*} [CommRing R]
     {P Q K : CochainComplex (ModuleCat R) ℤ} [P.IsKProjective]
     (f : P ⟶ K) (g : Q ⟶ K) [QuasiIso f] [QuasiIso g]
-    (T : CochainComplex (ModuleCat R) ℤ) (hT : T.KFlat) (n : ℤ) :
+    (T : CochainComplex (ModuleCat R) ℤ) (hT : (KFlat T)) (n : ℤ) :
     Nonempty ((P ⊗ T).homology n ≅ (Q ⊗ T).homology n) := by
   obtain ⟨h, hh⟩ := exists_quasiIso_of_isKProjective f g
   let := hh
@@ -710,7 +712,7 @@ private lemma nonempty_homology_tensor_iso_projectiveResolution
     (M N : ModuleCat R) (i j n : ℤ)
     (f : P ⟶ (CochainComplex.singleFunctor (ModuleCat R) i).obj M)
     (g : Q ⟶ (CochainComplex.singleFunctor (ModuleCat R) j).obj N)
-    [QuasiIso f] [QuasiIso g] (hQ : Q.KFlat) :
+    [QuasiIso f] [QuasiIso g] (hQ : (KFlat Q)) :
     Nonempty ((P ⊗ Q).homology n ≅
       ((ProjectiveResolution.of M).cochainComplex ⊗
         (CochainComplex.singleFunctor (ModuleCat R) 0).obj N).homology (n - i - j)) := by
@@ -724,7 +726,7 @@ private lemma nonempty_homology_tensor_iso_projectiveResolution
   have hflat : ∀ m : ℤ, Module.Flat R (A'.X m) := fun m => by
     have : Module.Projective R (A'.X m) := inferInstance
     infer_instance
-  have hA' : A'.KFlat := CochainComplex.KFlat.kFlat_of_flat A' i
+  have hA' : (KFlat A') := CochainComplex.KFlat.kFlat_of_flat A' i
   let ei := ((CochainComplex.singleFunctors (ModuleCat R)).shiftIso (-i) i 0 (by omega)).app M
   let ej := ((CochainComplex.singleFunctors (ModuleCat R)).shiftIso (-j) j 0 (by omega)).app N
   let fA : A' ⟶ (CochainComplex.singleFunctor (ModuleCat R) i).obj M :=
@@ -738,7 +740,7 @@ private lemma nonempty_homology_tensor_iso_projectiveResolution
     (tensorLeft A').mapIso ej.symm ≪≫
     CochainComplex.mapBifunctorShift₁Iso A
       (((CochainComplex.singleFunctor _ 0).obj N)⟦-j⟧) (curriedTensor (ModuleCat R)) (-i) ≪≫
-    (shiftFunctor _ (-i)).mapIso
+    (_root_.CochainComplex.shiftFunctor _ (-i)).mapIso
       (CochainComplex.mapBifunctorShift₂Iso A ((CochainComplex.singleFunctor _ 0).obj N)
         (curriedTensor (ModuleCat R)) (-j))
   refine ⟨e₁.symm ≪≫ e₂ ≪≫ e₃ ≪≫
@@ -805,12 +807,12 @@ private lemma nonempty_gradedPiece_tensor_homology_iso_projectiveResolution
     (K L : CochainComplex (ModuleCat R) ℤ)
     (P Q : FilteredObject (CochainComplex (ModuleCat R) ℤ) ℤᵒᵖ)
     (f : P ⟶ canonicalTruncationFiltration K) (g : Q ⟶ canonicalTruncationFiltration L)
-    (hfgr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))
-    (hggr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))
-    (hQgr : ∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat)
+    (hfgr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))
+    (hggr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))
+    (hQgr : ∀ i : ℤ, (KFlat ((CategoryTheory.FilteredObject.gr i).obj Q)))
     (i j n : ℤ) :
-    Nonempty ((((FilteredObject.gr i).obj P) ⊗
-      ((FilteredObject.gr j).obj Q)).homology n ≅
+    Nonempty ((((CategoryTheory.FilteredObject.gr i).obj P) ⊗
+      ((CategoryTheory.FilteredObject.gr j).obj Q)).homology n ≅
       ((ProjectiveResolution.of (K.homology (-i))).cochainComplex ⊗
         (CochainComplex.singleFunctor (ModuleCat R) 0).obj (L.homology (-j))).homology
           (n + i + j)) := by
@@ -819,10 +821,10 @@ private lemma nonempty_gradedPiece_tensor_homology_iso_projectiveResolution
   have := quasiIso_truncationGradedPieceToSingle K i
   have := quasiIso_truncationGradedPieceToSingle L j
   obtain ⟨e₁⟩ := nonempty_homology_tensor_iso_projectiveResolution
-    ((FilteredObject.gr i).obj P) ((FilteredObject.gr j).obj Q)
+    ((CategoryTheory.FilteredObject.gr i).obj P) ((CategoryTheory.FilteredObject.gr j).obj Q)
     (K.homology (-i)) (L.homology (-j)) (-i) (-j) n
-    ((FilteredObject.gr i).map f ≫ truncationGradedPieceToSingle K i)
-    ((FilteredObject.gr j).map g ≫ truncationGradedPieceToSingle L j)
+    ((CategoryTheory.FilteredObject.gr i).map f ≫ truncationGradedPieceToSingle K i)
+    ((CategoryTheory.FilteredObject.gr j).map g ≫ truncationGradedPieceToSingle L j)
     (hQgr j)
   rw [show n - -i - -j = n + i + j by omega] at e₁
   exact ⟨e₁⟩
@@ -836,12 +838,12 @@ private lemma nonempty_gradedPiece_tensor_homology_iso_tor
     (K L : CochainComplex (ModuleCat R) ℤ)
     (P Q : FilteredObject (CochainComplex (ModuleCat R) ℤ) ℤᵒᵖ)
     (f : P ⟶ canonicalTruncationFiltration K) (g : Q ⟶ canonicalTruncationFiltration L)
-    (hfgr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))
-    (hggr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))
-    (hQgr : ∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat)
+    (hfgr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))
+    (hggr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))
+    (hQgr : ∀ i : ℤ, (KFlat ((CategoryTheory.FilteredObject.gr i).obj Q)))
     (i j n : ℤ) (hn : n + i + j ≤ 0) :
-    Nonempty ((((FilteredObject.gr i).obj P) ⊗
-      ((FilteredObject.gr j).obj Q)).homology n ≅
+    Nonempty ((((CategoryTheory.FilteredObject.gr i).obj P) ⊗
+      ((CategoryTheory.FilteredObject.gr j).obj Q)).homology n ≅
       ((Tor' (ModuleCat R) (-(n + i + j)).toNat).obj (K.homology (-i))).obj
         (L.homology (-j))) := by
   obtain ⟨e₁⟩ := nonempty_gradedPiece_tensor_homology_iso_projectiveResolution
@@ -858,12 +860,12 @@ private lemma isZero_gradedPiece_tensor_homology
     (K L : CochainComplex (ModuleCat R) ℤ)
     (P Q : FilteredObject (CochainComplex (ModuleCat R) ℤ) ℤᵒᵖ)
     (f : P ⟶ canonicalTruncationFiltration K) (g : Q ⟶ canonicalTruncationFiltration L)
-    (hfgr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))
-    (hggr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))
-    (hQgr : ∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat)
+    (hfgr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))
+    (hggr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))
+    (hQgr : ∀ i : ℤ, (KFlat ((CategoryTheory.FilteredObject.gr i).obj Q)))
     (i j n : ℤ) (hn : 0 < n + i + j) :
-    IsZero ((((FilteredObject.gr i).obj P) ⊗
-      ((FilteredObject.gr j).obj Q)).homology n) := by
+    IsZero ((((CategoryTheory.FilteredObject.gr i).obj P) ⊗
+      ((CategoryTheory.FilteredObject.gr j).obj Q)).homology n) := by
   obtain ⟨e₁⟩ := nonempty_gradedPiece_tensor_homology_iso_projectiveResolution
     K L P Q f g hfgr hggr hQgr i j n
   exact (isZero_projectiveResolutionTensorSingle_homology _ _ _ (by omega)).of_iso e₁
@@ -932,14 +934,14 @@ private lemma nonempty_kunnethReindex_page_two_iso_tor
     (K L : CochainComplex (ModuleCat R) ℤ)
     (P Q : FilteredObject (CochainComplex (ModuleCat R) ℤ) ℤᵒᵖ)
     (f : P ⟶ canonicalTruncationFiltration K) (g : Q ⟶ canonicalTruncationFiltration L)
-    (hfgr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))
-    (hggr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))
-    (hQgr : ∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat)
+    (hfgr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))
+    (hggr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))
+    (hQgr : ∀ i : ℤ, (KFlat ((CategoryTheory.FilteredObject.gr i).obj Q)))
     (E : CohomologicalSpectralSequence (ModuleCat R) 0)
     (hE1 : ∀ p q : ℤ, Nonempty ((E.page 1 (by omega)).X (p, q) ≅
       ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p} ↦
-        (((FilteredObject.gr ij.val.1).obj P) ⊗
-          ((FilteredObject.gr ij.val.2).obj Q)).homology (p + q)))
+        (((CategoryTheory.FilteredObject.gr ij.val.1).obj P) ⊗
+          ((CategoryTheory.FilteredObject.gr ij.val.2).obj Q)).homology (p + q)))
     (p q : ℤ) (hp : p ≤ 0) :
     Nonempty (((kunnethReindex E).page 2).X (p, q) ≅
       ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = q} ↦
@@ -960,14 +962,14 @@ private lemma isZero_kunnethReindex_page_two
     (K L : CochainComplex (ModuleCat R) ℤ)
     (P Q : FilteredObject (CochainComplex (ModuleCat R) ℤ) ℤᵒᵖ)
     (f : P ⟶ canonicalTruncationFiltration K) (g : Q ⟶ canonicalTruncationFiltration L)
-    (hfgr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))
-    (hggr : ∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))
-    (hQgr : ∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat)
+    (hfgr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))
+    (hggr : ∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))
+    (hQgr : ∀ i : ℤ, (KFlat ((CategoryTheory.FilteredObject.gr i).obj Q)))
     (E : CohomologicalSpectralSequence (ModuleCat R) 0)
     (hE1 : ∀ p q : ℤ, Nonempty ((E.page 1 (by omega)).X (p, q) ≅
       ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p} ↦
-        (((FilteredObject.gr ij.val.1).obj P) ⊗
-          ((FilteredObject.gr ij.val.2).obj Q)).homology (p + q)))
+        (((CategoryTheory.FilteredObject.gr ij.val.1).obj P) ⊗
+          ((CategoryTheory.FilteredObject.gr ij.val.2).obj Q)).homology (p + q)))
     (p q : ℤ) (hp : 0 < p) :
     IsZero (((kunnethReindex E).page 2).X (p, q)) := by
   obtain ⟨e₁⟩ := hE1 (-q) (p + 2 * q)
@@ -999,7 +1001,7 @@ public theorem exists_kunneth_spectral_sequence
     let K' := (U.mapHomologicalComplex (ComplexShape.up ℤ)).obj K
     let L' := (V.mapHomologicalComplex (ComplexShape.up ℤ)).obj L
     ∃ (P Q : CochainComplex (ModuleCat S) ℤ) (f : P ⟶ K') (g : Q ⟶ L')
-      (_ : QuasiIso f) (_ : QuasiIso g) (_ : P.KFlat) (_ : Q.KFlat)
+      (_ : QuasiIso f) (_ : QuasiIso g) (_ : (KFlat P)) (_ : (KFlat Q))
       (T : FilteredObject (CochainComplex (ModuleCat S) ℤ) ℤᵒᵖ)
       (eT : P ⊗ Q ≅ T.X)
       (E : E₂CohomologicalSpectralSequence (ModuleCat S))
@@ -1158,10 +1160,10 @@ private lemma nonempty_cokernel_sup_iso {X : C} (A B F : Subobject X)
   have hjmk : A ≤ Subobject.mk (j ≫ (A ⊔ F).arrow) :=
     Subobject.le_mk_of_comm (𝟙 _) (by simpa using hj)
   have : Epi (j ≫ cokernel.π m') :=
-    Subobject.epi_comp_cokernel_π (Y := F) m' (Subobject.ofLE_arrow _) j
+    CategoryTheory.Subobject.epi_comp_cokernel_π (Y := F) m' (Subobject.ofLE_arrow _) j
       (sup_le_sup_right hjmk F) le_sup_right
   have : Epi ((𝟙 (A : C)) ≫ cokernel.π m) := by simpa using inferInstanceAs (Epi (cokernel.π m))
-  obtain ⟨e, -⟩ := Subobject.exists_iso_cokernel_of_factors_iff m (Subobject.ofLE_arrow _)
+  obtain ⟨e, -⟩ := CategoryTheory.Subobject.exists_iso_cokernel_of_factors_iff m (Subobject.ofLE_arrow _)
     m' (Subobject.ofLE_arrow _) (𝟙 (A : C)) j (by
       intro T g
       simp only [Category.id_comp, hj]
@@ -1338,7 +1340,7 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
       let K' := (U.mapHomologicalComplex (ComplexShape.up ℤ)).obj K
       let L' := (V.mapHomologicalComplex (ComplexShape.up ℤ)).obj L
       ∃ (P Q : CochainComplex (ModuleCat S) ℤ) (f : P ⟶ K') (g : Q ⟶ L')
-        (_ : QuasiIso f) (_ : QuasiIso g) (_ : P.KFlat) (_ : Q.KFlat)
+        (_ : QuasiIso f) (_ : QuasiIso g) (_ : (KFlat P)) (_ : (KFlat Q))
         (T : FilteredObject (CochainComplex (ModuleCat S) ℤ) ℤᵒᵖ)
         (eT : P ⊗ Q ≅ T.X)
         (E : E₂CohomologicalSpectralSequence (ModuleCat S))
@@ -1481,7 +1483,7 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
     have esup' : Nonempty (cokernel (Subobject.ofLE _ _
         (inf_le_right : D (r - 1) p n ⊓ Z (r - 1) p n ≤ Z (r - 1) p n)) ≅
         cokernel (Subobject.ofLE (B ⊓ N) N inf_le_right)) :=
-      ⟨esup ≪≫ Subobject.cokernelOfLEIsoOfEq _ _ hb hn⟩
+      ⟨esup ≪≫ CategoryTheory.Subobject.cokernelOfLEIsoOfEq _ _ hb hn⟩
     obtain ⟨a, b, ec, _⟩ := hcomp p n
     let fH := HomologicalComplex.homologyMap (T.filtration.diagram.map
       (homOfLE (Int.le_add_one le_rfl) : p ⟶ p + 1).op) n
@@ -1494,7 +1496,7 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
     have eim : Nonempty (cokernel (image.preComp fH gH) ≅
         cokernel (Subobject.ofLE (FH n (p + 1)) (FH n p) (hantiH n (by omega)))) := by
       refine ⟨(cokernel_image_preComp_iso fH gH).some ≪≫
-        Subobject.cokernelOfLEIsoOfEq _ _ ?_ ?_⟩
+        CategoryTheory.Subobject.cokernelOfLEIsoOfEq _ _ ?_ ?_⟩
       · rw [heq, hFH]
       · exact (hFH n p).symm
     obtain ⟨er⟩ := nonempty_page_iso_of_two_columns E hsupport r hr (n + p, -p)
@@ -1511,7 +1513,7 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
   intro n
   have hstep : ∀ p : ℤ, p ≠ -n - 1 → p ≠ -n → FH n (p + 1) = FH n p := by
     intro p hp hp'
-    exact Subobject.eq_of_isZero_cokernel_ofLE (hantiH n (by omega))
+    exact CategoryTheory.Subobject.eq_of_isZero_cokernel_ofLE (hantiH n (by omega))
       ((hsupport (n + p) (-p) (by omega) (by omega)).of_iso (egr p n).some.symm)
   obtain ⟨a, b, hab, ha, hb⟩ := hbound n
   have hlo : FH n (-n - 1) = ⊤ := by
@@ -1548,7 +1550,7 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
     have hh := egr (-n - 1) n
     have hn₃ : -n - 1 + 1 = -n := by omega
     rw [show n + (-n - 1) = -1 by omega, show -(-n - 1) = n + 1 by omega] at hh
-    exact ⟨hh.some ≪≫ Subobject.cokernelOfLEIsoOfEq _ _
+    exact ⟨hh.some ≪≫ CategoryTheory.Subobject.cokernelOfLEIsoOfEq _ _
       (congrArg (FH n) hn₃) rfl⟩
   let e₁ := e₁'.some ≪≫ (cokernel_top_iso (hantiH n (by omega)) hlo).some
   let eH : (P ⊗ Q).homology n ≅ T.X.homology n :=
@@ -1576,3 +1578,4 @@ public theorem tor_isZero_and_exists_kunneth_shortExact
 end CochainComplex.Kunneth
 
 end
+end Stacks

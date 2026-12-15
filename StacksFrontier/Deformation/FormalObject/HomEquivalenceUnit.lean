@@ -39,6 +39,7 @@ the single object involved.
 * [Stacks Project, Tag 06SJ](https://stacks.math.columbia.edu/tag/06SJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -48,7 +49,7 @@ namespace HomEquivalenceUnit
 /-! ### Adic quotient maps on an Artinian base -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -106,7 +107,7 @@ public theorem artinianAdicQuotient_transition
   subst h
   subst e₂
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-  exact _root_.Deformation.artinianAdicQuotient_transition A n
+  exact Deformation.artinianAdicQuotient_transition A n
 
 /-- Transported along identifications of the complete bases, the Artinian adic quotient
 maps are natural. -/
@@ -128,7 +129,7 @@ public theorem artinianAdicQuotient_naturality
   subst e₂
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hc ⊢
   subst hc
-  exact _root_.Deformation.artinianAdicQuotient_naturality a n
+  exact Deformation.artinianAdicQuotient_naturality a n
 
 /-- The maximal-adic filtration vanishes at every level beyond `vanishingIndex`. -/
 public theorem maximalIdeal_pow_succ_eq_bot_of_vanishingIndex_le
@@ -154,7 +155,7 @@ end
 /-! ### Isomorphisms of the restricted category -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uG vG
 
@@ -199,7 +200,7 @@ end
 /-! ### The unit on an Artinian base -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uG vG
 
@@ -388,7 +389,7 @@ end
 /-! ### Composite transition maps -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uA vA uB vB
 
@@ -426,7 +427,7 @@ public theorem formalLevelTransition_completionMap
 end
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -492,7 +493,7 @@ end
 /-! ### The legs of the unit -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF uG vG
 
@@ -572,7 +573,7 @@ end
 /-! ### The components of the unit -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF uG vG
 
@@ -788,7 +789,7 @@ end HomEquivalenceUnit
 /-! ### The unit of the hom equivalence of Tag 06HA -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing HomEquivalenceUnit
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing HomEquivalenceUnit
 
 universe u v w uF vF uG vG
 
@@ -855,3 +856,4 @@ end
 end Deformation
 
 end
+end Stacks

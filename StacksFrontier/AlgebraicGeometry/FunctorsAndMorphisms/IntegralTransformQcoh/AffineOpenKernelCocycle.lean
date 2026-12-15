@@ -66,10 +66,11 @@ expensive, so it is done once, with the kernels variables.
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,9 +87,9 @@ variable (R : Type u) [CommRing R] (Y : Over (Spec (.of R)))
 /-- **The comparison of the two iterated inverse images of a quasi-coherent kernel, read on the
 underlying sheaves of modules.** -/
 theorem map_sourceChangeKernelCompIso_hom {W V V' : Over (Spec (.of R))} (j : V ⟶ W)
-    (j' : V' ⟶ V) (K : Scheme.QuasicoherentModules (pullback W.hom Y.hom)) :
+    (j' : V' ⟶ V) (K : Scheme.QuasicoherentModules (Limits.pullback W.hom Y.hom)) :
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-          (pullback V'.hom Y.hom).ringCatSheaf)).map
+          (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map
         (sourceChangeKernelCompIso R W V V' Y j j' K).hom =
       (pullbackCompIsoOfEq (sourceChangeMap R V V' Y j') (sourceChangeMap R W V Y j)
         (sourceChangeMap_comp R W V V' Y j j') K.obj).inv := rfl
@@ -96,12 +97,12 @@ theorem map_sourceChangeKernelCompIso_hom {W V V' : Over (Spec (.of R))} (j : V 
 /-- **The inverse image of a morphism of quasi-coherent kernels, read on the underlying sheaves
 of modules.** -/
 theorem map_sourceChangeKernelMap_ι {Z Z' : Over (Spec (.of R))} (a : Z' ⟶ Z)
-    {K L : Scheme.QuasicoherentModules (pullback Z.hom Y.hom)} (φ : K ⟶ L) :
+    {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom Y.hom)} (φ : K ⟶ L) :
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-          (pullback Z'.hom Y.hom).ringCatSheaf)).map (sourceChangeKernelMap R Z Z' Y a φ) =
+          (Limits.pullback Z'.hom Y.hom).ringCatSheaf)).map (sourceChangeKernelMap R Z Z' Y a φ) =
       (Scheme.Modules.pullback (sourceChangeMap R Z Z' Y a)).map
         ((ObjectProperty.ι (SheafOfModules.isQuasicoherent
-          (pullback Z.hom Y.hom).ringCatSheaf)).map φ) := rfl
+          (Limits.pullback Z.hom Y.hom).ringCatSheaf)).map φ) := rfl
 
 /-- **The cocycle condition of a family of identifications of inverse images of quasi-coherent
 kernels, read on the underlying sheaves of modules.**  The identifications are given twice --
@@ -110,20 +111,20 @@ sheaves, with `hσ` saying that the second family is the image of the first; if 
 the cocycle condition `hc`, then the `σ` satisfy the cocycle condition on the inverse images. -/
 theorem pullbackCompIsoOfEq_sourceChangeKernel {W V V' : Over (Spec (.of R))} (j : V ⟶ W)
     (j' : V' ⟶ V) {m : V' ⟶ W} (hm : j' ≫ j = m)
-    {K : Scheme.QuasicoherentModules (pullback W.hom Y.hom)}
-    {L : Scheme.QuasicoherentModules (pullback V.hom Y.hom)}
-    {N : Scheme.QuasicoherentModules (pullback V'.hom Y.hom)}
+    {K : Scheme.QuasicoherentModules (Limits.pullback W.hom Y.hom)}
+    {L : Scheme.QuasicoherentModules (Limits.pullback V.hom Y.hom)}
+    {N : Scheme.QuasicoherentModules (Limits.pullback V'.hom Y.hom)}
     (ρ : sourceChangeKernel R W V Y j K ≅ L) (ρ' : sourceChangeKernel R V V' Y j' L ≅ N)
     (ρ'' : sourceChangeKernel R W V' Y m K ≅ N)
     (σ : (Scheme.Modules.pullback (sourceChangeMap R W V Y j)).obj K.obj ≅ L.obj)
     (σ' : (Scheme.Modules.pullback (sourceChangeMap R V V' Y j')).obj L.obj ≅ N.obj)
     (σ'' : (Scheme.Modules.pullback (sourceChangeMap R W V' Y m)).obj K.obj ≅ N.obj)
     (hσ : σ.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V.hom Y.hom).ringCatSheaf)).map ρ.hom)
+      (Limits.pullback V.hom Y.hom).ringCatSheaf)).map ρ.hom)
     (hσ' : σ'.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V'.hom Y.hom).ringCatSheaf)).map ρ'.hom)
+      (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map ρ'.hom)
     (hσ'' : σ''.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V'.hom Y.hom).ringCatSheaf)).map ρ''.hom)
+      (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map ρ''.hom)
     (hk : sourceChangeMap R V V' Y j' ≫ sourceChangeMap R W V Y j =
       sourceChangeMap R W V' Y m)
     (hc : eqToHom (congrArg (fun q : V' ⟶ W ↦ sourceChangeKernel R W V' Y q K) hm.symm) ≫
@@ -136,7 +137,7 @@ theorem pullbackCompIsoOfEq_sourceChangeKernel {W V V' : Over (Spec (.of R))} (j
   rw [eqToHom_refl, Category.id_comp] at hc
   have key := congrArg (fun φ : sourceChangeKernel R W V' Y (j' ≫ j) K ⟶ N ↦
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-        (pullback V'.hom Y.hom).ringCatSheaf)).map φ) hc
+        (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map φ) hc
   simp only [CategoryTheory.Functor.map_comp, map_sourceChangeKernelCompIso_hom,
     map_sourceChangeKernelMap_ι, ← hσ, ← hσ', ← hσ''] at key
   rw [hσ'', ← hσ'', ← key]
@@ -221,7 +222,7 @@ def openKernelRestrictRho {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsA
     (Scheme.Modules.pullback (openSubChartMap R X Y hle)).obj
         (openKernel R X Y F hF hU).obj ≅ (openKernel R X Y F hF hU').obj :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso
+      (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso
     (openKernelRestrictIso R X Y F hF hU hU' hle)
 
 /-- The forward map of `AlgebraicGeometry.openKernelRestrictRho` is the forward map of
@@ -230,7 +231,7 @@ theorem openKernelRestrictRho_hom {U U' : X.left.Opens} (hU : IsAffineOpen U)
     (hU' : IsAffineOpen U') (hle : U' ≤ U) :
     (openKernelRestrictRho R X Y F hF hU hU' hle).hom =
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-        (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).map
+        (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).map
           (openKernelRestrictIso R X Y F hF hU hU' hle).hom := rfl
 
 /-- **`AlgebraicGeometry.openKernelRestrictSigma` is the comparison of the restriction with the
@@ -247,3 +248,4 @@ end AffineSourceRestrict
 end AlgebraicGeometry
 
 end
+end Stacks

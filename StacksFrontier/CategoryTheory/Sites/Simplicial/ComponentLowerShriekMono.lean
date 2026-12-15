@@ -111,7 +111,7 @@ end General
 
 section Simplicial
 
-variable (Cs : SimplicialSite.{u}) (n : SimplexCategory)
+variable (Cs : CategoryTheory.SimplicialSite.{u}) (n : SimplexCategory)
 
 /-- **Stacks 09WG(7) in case (A), deduced from 09WG(6).** Let `Θ` be the sum decomposition of
 Stacks 09WG(6) at the level of presheaves: for each degree `m` a morphism of functors from the
@@ -131,22 +131,22 @@ theorem preservesMonomorphisms_sheafPullback_componentFunctor_of_lanSum
             (CoGrothendieck.ι Cs.totalPseudofunctor (op m)).op)
     (hΘ : ∀ (m : SimplexCategory) (P : (Cs.underlying.obj n)ᵒᵖ ⥤ AddCommGrpCat.{u}),
       IsIso (Limits.Sigma.desc fun ψ : n ⟶ m => (Θ m ψ).app P)) :
-    ((SimplicialSiteSituation.componentFunctor
-        (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}) n).sheafPullback AddCommGrpCat.{u}
-      ((⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-      (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms := by
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor
+        (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n).sheafPullback AddCommGrpCat.{u}
+      ((⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+      (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms := by
   rw [Functor.PreservesMonomorphisms.iso_iff
     (Functor.sheafPullbackConstruction.sheafPullbackIso
-      (SimplicialSiteSituation.componentFunctor
-        (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}) n) AddCommGrpCat.{u}
-      ((⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-      (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).totalTopology)]
+      (CategoryTheory.SimplicialSiteSituation.componentFunctor
+        (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n) AddCommGrpCat.{u}
+      ((⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+      (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology)]
   constructor
   intro G G' α hα
   have hαi : @Mono (Sheaf (Cs.coverage n).toGrothendieck AddCommGrpCat.{u}) _ G G' α := hα
   set h₀ := (sheafToPresheaf (Cs.coverage n).toGrothendieck AddCommGrpCat.{u}).map α with hh₀
   refine mono_presheafToSheaf_map_totalTopology_of_forall_degree AddCommGrpCat.{u}
-    (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}) _ fun m => ?_
+    (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) _ fun m => ?_
   set L := presheafToSheaf (Cs.coverage m).toGrothendieck AddCommGrpCat.{u} with hLdef
   change Mono (L.map
     (Functor.whiskerLeft (CoGrothendieck.ι Cs.totalPseudofunctor (op m)).op

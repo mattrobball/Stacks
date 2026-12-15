@@ -26,10 +26,11 @@ has `P`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Triangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Triangulated Opposite
 
 universe v u u'
 
@@ -49,6 +50,7 @@ variable {𝒟 : Type u} [Category.{v} 𝒟] [Preadditive 𝒟] [HasZeroObject �
   [∀ n : ℤ, (shiftFunctor 𝒞 n).Additive] [Pretriangulated 𝒞]
 
 namespace Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated.TStructure
 
 /-- Let `P` be a property of inverse sequences that is invariant under isomorphism and satisfies
 two out of three on inverse systems of distinguished triangles. If the terms of `(K_n)` lie in
@@ -64,16 +66,16 @@ public lemma prop_of_truncGELE_aux (t : TStructure 𝒟) (P : (ℕᵒᵖ ⥤ �
   | zero =>
     intro a b hb K hGE hLE H
     obtain rfl : b = a := by simpa using hb
-    exact hiso (t.truncGELESelfIso K b hGE hLE) (H b le_rfl le_rfl)
+    exact hiso ((truncGELESelfIso t K b hGE hLE)) (H b le_rfl le_rfl)
   | succ k ih =>
     intro a b hb K hGE hLE H
     have hab : a + 1 ≤ b := by omega
     have h₁ : P (K ⋙ t.truncLE a) := by
-      refine hiso (t.truncGELESelfIso (K ⋙ t.truncLE a) a (fun n => ?_) (fun n => ?_)) ?_
+      refine hiso ((truncGELESelfIso t (K ⋙ t.truncLE a) a (fun n => ?_) (fun n => ?_))) ?_
       · have := hGE n
         exact inferInstanceAs (t.IsGE ((t.truncLE a).obj (K.obj n)) a)
       · exact inferInstanceAs (t.IsLE ((t.truncLE a).obj (K.obj n)) a)
-      · exact hiso (Functor.isoWhiskerLeft K (t.truncLECompTruncGELEIso a))
+      · exact hiso (Functor.isoWhiskerLeft K ((truncLECompTruncGELEIso t a)))
           (H a le_rfl (by omega))
     have h₃ : P (K ⋙ t.truncGE (a + 1)) := by
       refine ih (a + 1) b (by omega) (K ⋙ t.truncGE (a + 1))
@@ -81,7 +83,7 @@ public lemma prop_of_truncGELE_aux (t : TStructure 𝒟) (P : (ℕᵒᵖ ⥤ �
       · exact inferInstanceAs (t.IsGE ((t.truncGE (a + 1)).obj (K.obj n)) (a + 1))
       · have := hLE n
         exact inferInstanceAs (t.IsLE ((t.truncGE (a + 1)).obj (K.obj n)) b)
-      · exact hiso (Functor.isoWhiskerLeft K (t.truncGECompTruncGELEIso hp))
+      · exact hiso (Functor.isoWhiskerLeft K ((truncGECompTruncGELEIso t hp)))
           (H p (by omega) hp')
     exact htri (K ⋙ t.triangleLEGE a (a + 1) rfl)
       (fun n => t.triangleLEGE_distinguished a (a + 1) rfl (K.obj n)) h₁ h₃
@@ -98,7 +100,7 @@ public lemma prop_of_truncGELE (t : TStructure 𝒟) (P : (ℕᵒᵖ ⥤ 𝒟) �
     {a b : ℤ} (hab : a ≤ b) (K : ℕᵒᵖ ⥤ 𝒟)
     (hGE : ∀ n, t.IsGE (K.obj n) a) (hLE : ∀ n, t.IsLE (K.obj n) b)
     (H : ∀ p : ℤ, a ≤ p → p ≤ b → P (K ⋙ t.truncGELE p p)) : P K :=
-  t.prop_of_truncGELE_aux P hiso htri (b - a).toNat a b (by omega) K hGE hLE H
+  (Triangulated.TStructure.prop_of_truncGELE_aux t P hiso htri (b - a).toNat a b (by omega) K hGE hLE H)
 
 end Triangulated.TStructure
 
@@ -107,3 +109,4 @@ end Truncation
 end CategoryTheory
 
 end
+end Stacks

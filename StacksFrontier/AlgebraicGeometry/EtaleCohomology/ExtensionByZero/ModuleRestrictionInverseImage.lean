@@ -37,7 +37,7 @@ image formed from base change: both functors are precomposition along a functor 
 sites, and composition with `j` is left adjoint to base change along `j`. -/
 def etaleModuleRestrictionDirectImageAdj :
     etaleModuleRestriction.{u, r} Λ j ⊣ etaleModuleDirectImage.{u, r} Λ j :=
-  ((smallEtaleComposeBaseChangeAdj j).op.whiskerLeft
+  ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).op.whiskerLeft
       (ModuleCat.{max (u + 1) r} Λ)).restrictFullyFaithful
     (fullyFaithfulSheafToPresheaf _ _) (fullyFaithfulSheafToPresheaf _ _)
     (Iso.refl _) (Iso.refl _)
@@ -54,7 +54,7 @@ def etaleModuleInverseImageRestrictionIso :
 small étale sites: the right Kan extension along composition with `j`. -/
 abbrev etaleModuleEtaleDirectImage :
     EtaleModules.{u, r} Λ U ⥤ EtaleModules.{u, r} Λ X :=
-  (smallEtaleCompose j).sheafPushforwardCocontinuous
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardCocontinuous
     (ModuleCat.{max (u + 1) r} Λ) U.smallEtaleTopology X.smallEtaleTopology
 
 /-- Restriction of sheaves of modules along an étale morphism is left adjoint to the direct
@@ -69,11 +69,11 @@ sites, and `sheafToPresheaf` reflects isomorphisms. -/
 instance etaleModuleEtaleDirectImageAdj_counit_app_isIso [Mono j] (F : EtaleModules.{u, r} Λ U) :
     IsIso ((etaleModuleEtaleDirectImageAdj.{u, r} Λ j).counit.app F) := by
   have hcounit : ((etaleModuleEtaleDirectImageAdj.{u, r} Λ j).counit.app F).hom =
-      ((smallEtaleCompose j).op.ranAdjunction (ModuleCat.{max (u + 1) r} Λ)).counit.app F.obj :=
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.ranAdjunction (ModuleCat.{max (u + 1) r} Λ)).counit.app F.obj :=
     Functor.sheafAdjunctionCocontinuous_counit_app_hom _ _ _ _ F
-  have happ : ∀ V, IsIso (((smallEtaleCompose j).op.ranCounit.app F.obj).app V) := fun V =>
-    (Functor.isPointwiseRightKanExtensionRanCounit (smallEtaleCompose j).op F.obj
-      ((smallEtaleCompose j).op.obj V)).isIso_hom_app
+  have happ : ∀ V, IsIso (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.ranCounit.app F.obj).app V) := fun V =>
+    (Functor.isPointwiseRightKanExtensionRanCounit (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op F.obj
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.obj V)).isIso_hom_app
   have : IsIso ((sheafToPresheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).map
       ((etaleModuleEtaleDirectImageAdj.{u, r} Λ j).counit.app F)) := by
     change IsIso ((etaleModuleEtaleDirectImageAdj.{u, r} Λ j).counit.app F).hom
@@ -117,21 +117,21 @@ point `s ≫ f`, naturally in the sheaf. -/
 def etaleModuleInverseImageSheafFiberIso {Y X : Scheme.{u}} (f : Y ⟶ X)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y) :
     etaleModuleInverseImage.{u, r} Λ f ⋙
-        ((pointSmallEtale s).ulift.{max (u + 1) r}).sheafFiber ≅
-      ((pointSmallEtale (s ≫ f)).ulift.{max (u + 1) r}).sheafFiber :=
+        ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale s))).sheafFiber ≅
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (s ≫ f)))).sheafFiber :=
   let G := smallEtaleBaseChange f
-  let Φ := (pointSmallEtale s).ulift.{max (u + 1) r}
+  let Φ := (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale s))
   have hG : CoverPreserving X.smallEtaleTopology Y.smallEtaleTopology G :=
     CoverPreserving.of_isContinuous _ _ _
   let _ : InitiallySmall.{max (u + 1) r} (G ⋙ Φ.fiber).Elements :=
     initiallySmall_of_essentiallySmall _
-  let e : ((pointSmallEtale (s ≫ f)).ulift.{max (u + 1) r}).fiber ≅ (Φ.comap G hG).fiber :=
+  let e : ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (s ≫ f)))).fiber ≅ (Φ.comap G hG).fiber :=
     Functor.isoWhiskerRight (pointSmallEtaleBaseChangeFiberIso f s)
         uliftFunctor.{max (u + 1) r, u} ≪≫
       Functor.associator _ _ _
   (Φ.sheafFiberComapIso G hG (ModuleCat.{max (u + 1) r} Λ)).symm ≪≫
-    (GrothendieckTopology.Point.sheafFiberIso
-      (GrothendieckTopology.Point.isoOfFiberIso e) (ModuleCat.{max (u + 1) r} Λ)).symm
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIso
+      (CategoryTheory.GrothendieckTopology.Point.isoOfFiberIso e) (ModuleCat.{max (u + 1) r} Λ)).symm
 
 end Stacks.EtaleCohomology
 

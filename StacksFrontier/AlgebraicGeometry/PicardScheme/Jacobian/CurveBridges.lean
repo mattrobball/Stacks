@@ -37,12 +37,12 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **[Stacks, Tag 0B9U], at the hypotheses its proof uses**: for `X` integral and universally
 closed over `k` with a `k`-rational point, `𝒪_T ⟶ (X_T ⟶ T)_*𝒪_{X_T}` is an isomorphism for every
 `k`-scheme `T`. -/
-theorem isIso_bcProj_c [IsIntegral X] [UniversallyClosed f] [QuasiSeparated f]
+theorem isIso_bcProj_c [AlgebraicGeometry.IsIntegral X] [UniversallyClosed f] [QuasiSeparated f]
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (T : Over (Spec (.of k))) :
     IsIso (bcProj f T).toLRSHom.toHom.c := by
-  have hf : IsIso (Scheme.Modules.unitToPushforwardUnit f) :=
+  have hf : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f) :=
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
-      f).1 (isIso_c_of_section_of_universallyClosed f σ hσ)
+      f).1 (AlgebraicGeometry.isIso_c_of_section_of_universallyClosed f σ hσ)
   exact (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
     (pullback.snd f T.hom)).2
     (Stacks.AlgebraicGeometry.AffinePushforward.isIso_unitToPushforwardUnit_of_isPullback
@@ -67,7 +67,7 @@ theorem topologicalKrullDim_fiber_spec [LocallyOfFiniteType f] (s : Spec (.of k)
   let := specResidueAlgebra s
   have h := IsPullback.of_hasPullback f
     (Spec.map (CommRingCat.ofHom (algebraMap k ((Spec (.of k)).residueField s))))
-  have e := topologicalKrullDim_baseChange k ((Spec (.of k)).residueField s) _ _ f h
+  have e := AlgebraicGeometry.topologicalKrullDim_baseChange k ((Spec (.of k)).residueField s) _ _ f h
   rw [spec_map_specResidueAlgebra] at e
   exact e
 
@@ -76,26 +76,26 @@ theorem relativeInvertibleDegreeHomAt_spec [IsProper f] [LocallyOfFiniteType f]
     (hdimX : topologicalKrullDim X ≤ 1)
     (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
     (s : Spec (.of k)) (θ : Stacks.Picard.ofScheme X) :
-    relativeInvertibleDegreeHomAt f hdim s θ = invertibleCurveDegreeHom k f hdimX θ := by
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX θ := by
   let := specResidueAlgebra s
   have key : ∀ (ι : Spec ((Spec (.of k)).residueField s) ⟶ Spec (.of k))
       (hι : ι = Spec.map (CommRingCat.ofHom (algebraMap k ((Spec (.of k)).residueField s))))
-      (hd : topologicalKrullDim ↥(pullback f ι) ≤ 1) [IsProper (pullback.snd f ι)],
-      invertibleCurveDegreeHom ((Spec (.of k)).residueField s) (pullback.snd f ι) hd
+      (hd : topologicalKrullDim ↥(Limits.pullback f ι) ≤ 1) [IsProper (pullback.snd f ι)],
+      AlgebraicGeometry.invertibleCurveDegreeHom ((Spec (.of k)).residueField s) (pullback.snd f ι) hd
         (Stacks.Picard.schemePullbackClass (pullback.fst f ι) θ) =
-        invertibleCurveDegreeHom k f hdimX θ := by
+        AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX θ := by
     intro ι hι hd _
     subst hι
-    exact invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k
+    exact AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k
       ((Spec (.of k)).residueField s) (IsPullback.of_hasPullback _ _) hdimX hd θ
-  rw [relativeInvertibleDegreeHomAt_apply]
+  rw [AlgebraicGeometry.relativeInvertibleDegreeHomAt_apply]
   exact key _ (spec_map_specResidueAlgebra s).symm (hdim s)
 
 /-- A proper smooth geometrically irreducible scheme over a field is integral. -/
-theorem isIntegral_of_smooth_geometricallyIrreducible [Smooth f] [GeometricallyIrreducible f] :
-    IsIntegral X := by
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  have : GeometricallyIntegral f :=
+theorem isIntegral_of_smooth_geometricallyIrreducible [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.IsIntegral X := by
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   have : Subsingleton (Spec (CommRingCat.of k)) := by
     change Subsingleton (PrimeSpectrum k); infer_instance
@@ -103,18 +103,18 @@ theorem isIntegral_of_smooth_geometricallyIrreducible [Smooth f] [GeometricallyI
 
 /-- **A rigidified class of degree `g` on every fibre**: `g` times the class of the rational
 point. -/
-theorem exists_degree_eq [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+theorem exists_degree_eq [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     [SmoothOfRelativeDimension 1 f] (hdimX : topologicalKrullDim X ≤ 1)
     (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (g : ℕ) :
-    ∃ θ : Stacks.Picard.ofScheme X, ∀ s, relativeInvertibleDegreeHomAt f hdim s θ = g := by
+    ∃ θ : Stacks.Picard.ofScheme X, ∀ s, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = g := by
   have h0 := Stacks.WeilCohomology.curveHasOneDimensionalSections k f
-  have := GenusOne.isEffectiveCartierDivisor f h0 σ hσ
+  have := AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor f h0 σ hσ
   refine ⟨g • Stacks.Divisors.picardClass (Scheme.IdealSheafData.vanishingIdeal
-    (⟨{GenusOne.point σ}, GenusOne.isClosed_point f σ hσ⟩ : TopologicalSpace.Closeds X)),
+    (⟨{AlgebraicGeometry.GenusOne.point σ}, AlgebraicGeometry.GenusOne.isClosed_point f σ hσ⟩ : TopologicalSpace.Closeds X)),
     fun s => ?_⟩
   rw [relativeInvertibleDegreeHomAt_spec f hdimX hdim s, map_nsmul,
-    invertibleCurveDegreeHom_divisorPicardClass_point k f hdimX h0 σ hσ, nsmul_eq_mul, mul_one]
+    AlgebraicGeometry.invertibleCurveDegreeHom_divisorPicardClass_point k f hdimX h0 σ hσ, nsmul_eq_mul, mul_one]
 
 /-- The Hilbert schemes of points of a smooth separated relative curve are smooth. -/
 theorem smooth_of_represents [IsSeparated f] [SmoothOfRelativeDimension 1 f]

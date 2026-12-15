@@ -46,11 +46,13 @@ that `g` meets the range of `jA` in `A` and the range of `jB` in `B`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Glueing a morphism along two opens covering the source -/
 
@@ -58,7 +60,7 @@ namespace AlgebraicGeometry
 glue to a morphism out of the whole scheme.
 
 This is `AlgebraicGeometry.Scheme.Cover.glueMorphisms` for the two-element cover `{A, B}`. -/
-private lemma exists_hom_of_sup_eq_top {X Y : Scheme.{u}} {A B : X.Opens} (hAB : A ⊔ B = ⊤)
+private lemma exists_hom_of_sup_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} {A B : X.Opens} (hAB : A ⊔ B = ⊤)
     (a : A.toScheme ⟶ Y) (b : B.toScheme ⟶ Y)
     (h : pullback.fst A.ι B.ι ≫ a = pullback.snd A.ι B.ι ≫ b) :
     ∃ g : X ⟶ Y, A.ι ≫ g = a ∧ B.ι ≫ g = b := by
@@ -90,9 +92,9 @@ is a pullback square as soon as its two restrictions along `jA` and `jB` are.
 
 This is `AlgebraicGeometry.Scheme.isPullback_of_openCover` for the two-element cover
 `{jA, jB}`. -/
-private lemma isPullback_of_pair_openCover {W Y S T ZA ZB : Scheme.{u}}
+private lemma isPullback_of_pair_openCover {W Y S T ZA ZB : AlgebraicGeometry.Scheme.{u}}
     (gW : W ⟶ Y) (fW : W ⟶ S) (qY : Y ⟶ T) (π : S ⟶ T)
-    (jA : ZA ⟶ Y) (jB : ZB ⟶ Y) [IsOpenImmersion jA] [IsOpenImmersion jB]
+    (jA : ZA ⟶ Y) (jB : ZB ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jA] [AlgebraicGeometry.IsOpenImmersion jB]
     (hcov : jA.opensRange ⊔ jB.opensRange = ⊤)
     (HA : IsPullback (pullback.snd gW jA) (pullback.fst gW jA ≫ fW) (jA ≫ qY) π)
     (HB : IsPullback (pullback.snd gW jB) (pullback.fst gW jB ≫ fW) (jB ≫ qY) π) :
@@ -102,14 +104,14 @@ private lemma isPullback_of_pair_openCover {W Y S T ZA ZB : Scheme.{u}}
       X := fun c => bif c then ZA else ZB
       f := fun c => Bool.rec (motive := fun c => (bif c then ZA else ZB) ⟶ Y) jB jA c
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun y ↦ ?_, ?_⟩
         · have hy : y ∈ jA.opensRange ⊔ jB.opensRange := hcov ▸ trivial
           rcases hy with hy | hy
           · exact ⟨true, hy⟩
           · exact ⟨false, hy⟩
         · rintro (_ | _) <;> infer_instance }
-  refine Scheme.isPullback_of_openCover gW fW qY π 𝒰 ?_
+  refine AlgebraicGeometry.Scheme.isPullback_of_openCover gW fW qY π 𝒰 ?_
   rintro (_ | _)
   · exact HB
   · exact HA
@@ -118,14 +120,14 @@ private lemma isPullback_of_pair_openCover {W Y S T ZA ZB : Scheme.{u}}
 
 /-- If a morphism `g : X ⟶ Y` factors as `h ≫ j` on an open `U` of `X`, then `U` is contained in
 the part of `X` lying over the range of `j`. -/
-private lemma le_preimage_opensRange {X Y Z : Scheme.{u}} {U : X.Opens} {h : U.toScheme ⟶ Z}
-    {j : Z ⟶ Y} [IsOpenImmersion j] {g : X ⟶ Y} (hg : U.ι ≫ g = h ≫ j) :
+private lemma le_preimage_opensRange {X Y Z : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {h : U.toScheme ⟶ Z}
+    {j : Z ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j] {g : X ⟶ Y} (hg : U.ι ≫ g = h ≫ j) :
     U ≤ g ⁻¹ᵁ j.opensRange := by
   rintro x hxU
   obtain ⟨y, rfl⟩ : ∃ y : U.toScheme, U.ι y = x := ⟨⟨x, hxU⟩, rfl⟩
   change g (U.ι y) ∈ j.opensRange
-  rw [← Scheme.Hom.comp_apply, hg, Scheme.Hom.comp_apply]
-  exact Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩
 
 /-- The converse inclusion to `AlgebraicGeometry.le_preimage_opensRange`, restricted to `U`.
 
@@ -133,8 +135,8 @@ Suppose `g : X ⟶ Y` factors as `h ≫ j` on an open `U` of `X`, that `j` and a
 `j'` meet exactly in the image of an open `W ⊆ Z`, and that `h` pulls `W` back to the part of `U`
 lying in a second open `V ⊆ X`.  Then a point of `U` whose image under `g` lies in the range of
 `j'` already lies in `V`. -/
-private lemma preimage_opensRange_inf_le {X Y Z Z' : Scheme.{u}} {U V : X.Opens}
-    {h : U.toScheme ⟶ Z} {j : Z ⟶ Y} {j' : Z' ⟶ Y} [IsOpenImmersion j] [IsOpenImmersion j']
+private lemma preimage_opensRange_inf_le {X Y Z Z' : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens}
+    {h : U.toScheme ⟶ Z} {j : Z ⟶ Y} {j' : Z' ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion j']
     {W : Z.Opens} (hW : h ⁻¹ᵁ W = U.ι ⁻¹ᵁ V)
     (hint : j.opensRange ⊓ j'.opensRange = (W.ι ≫ j).opensRange)
     {g : X ⟶ Y} (hg : U.ι ≫ g = h ≫ j) :
@@ -142,12 +144,12 @@ private lemma preimage_opensRange_inf_le {X Y Z Z' : Scheme.{u}} {U V : X.Opens}
   rintro x ⟨hxg, hxU⟩
   obtain ⟨y, rfl⟩ : ∃ y : U.toScheme, U.ι y = x := ⟨⟨x, hxU⟩, rfl⟩
   have egx : g (U.ι y) = j (h y) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hg]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hg]
   have hmem : g (U.ι y) ∈ j.opensRange ⊓ j'.opensRange :=
-    ⟨Scheme.Hom.mem_opensRange.2 ⟨_, egx.symm⟩, hxg⟩
+    ⟨AlgebraicGeometry.Scheme.Hom.mem_opensRange.2 ⟨_, egx.symm⟩, hxg⟩
   rw [hint] at hmem
-  obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.1 hmem
-  rw [Scheme.Hom.comp_apply, egx] at hz
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.1 hmem
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, egx] at hz
   have key : y ∈ h ⁻¹ᵁ W := by
     change h y ∈ W
     rw [← j.isOpenEmbedding.injective hz]
@@ -158,8 +160,8 @@ private lemma preimage_opensRange_inf_le {X Y Z Z' : Scheme.{u}} {U V : X.Opens}
 /-- Combination of the two previous lemmas: if `A ⊔ B = ⊤`, if `g` factors as `h ≫ j` on `A`, if
 `j` and `j'` meet exactly in the image of `W ⊆ Z`, and if `h` pulls `W` back to the part of `A`
 lying in `B`, then `A` is exactly the part of `X` lying over the range of `j`. -/
-private lemma preimage_opensRange_eq {X Y Z Z' : Scheme.{u}} {A B : X.Opens} (hAB : A ⊔ B = ⊤)
-    {h : A.toScheme ⟶ Z} {j : Z ⟶ Y} {j' : Z' ⟶ Y} [IsOpenImmersion j] [IsOpenImmersion j']
+private lemma preimage_opensRange_eq {X Y Z Z' : AlgebraicGeometry.Scheme.{u}} {A B : X.Opens} (hAB : A ⊔ B = ⊤)
+    {h : A.toScheme ⟶ Z} {j : Z ⟶ Y} {j' : Z' ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion j']
     {W : Z'.Opens} {h' : B.toScheme ⟶ Z'} (hW : h' ⁻¹ᵁ W = B.ι ⁻¹ᵁ A)
     (hint : j'.opensRange ⊓ j.opensRange = (W.ι ≫ j').opensRange)
     {g : X ⟶ Y} (hg : A.ι ≫ g = h ≫ j) (hg' : B.ι ≫ g = h' ≫ j') :
@@ -173,14 +175,14 @@ private lemma preimage_opensRange_eq {X Y Z Z' : Scheme.{u}} {A B : X.Opens} (hA
 /-! ### The glueing lemma -/
 
 /-- **Glueing two models of a scheme over a base change along a common open.** -/
-public lemma isPullback_of_glueData {X S T Y ZA ZB : Scheme.{u}} (π : S ⟶ T) (f : X ⟶ S)
+public lemma isPullback_of_glueData {X S T Y ZA ZB : AlgebraicGeometry.Scheme.{u}} (π : S ⟶ T) (f : X ⟶ S)
     {A B : X.Opens} (hAB : A ⊔ B = ⊤)
     {qA : ZA ⟶ T} {qB : ZB ⟶ T} {hA : A.toScheme ⟶ ZA} {hB : B.toScheme ⟶ ZB}
     (hmA : IsPullback hA (A.ι ≫ f) qA π) (hmB : IsPullback hB (B.ι ≫ f) qB π)
     {VA : ZA.Opens} {VB : ZB.Opens}
     (hVA : hA ⁻¹ᵁ VA = A.ι ⁻¹ᵁ B) (hVB : hB ⁻¹ᵁ VB = B.ι ⁻¹ᵁ A)
     (φ : VA.toScheme ≅ VB.toScheme)
-    (qY : Y ⟶ T) (jA : ZA ⟶ Y) (jB : ZB ⟶ Y) [IsOpenImmersion jA] [IsOpenImmersion jB]
+    (qY : Y ⟶ T) (jA : ZA ⟶ Y) (jB : ZB ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jA] [AlgebraicGeometry.IsOpenImmersion jB]
     (hjA : jA ≫ qY = qA) (hjB : jB ≫ qY = qB)
     (hpo : VA.ι ≫ jA = φ.hom ≫ VB.ι ≫ jB)
     (hcov : jA.opensRange ⊔ jB.opensRange = ⊤)
@@ -192,8 +194,8 @@ public lemma isPullback_of_glueData {X S T Y ZA ZB : Scheme.{u}} (π : S ⟶ T) 
   -- The intersection `A ⊓ B` is a pullback of `A.ι` and `B.ι`.
   have hsq : IsPullback (X.homOfLE (inf_le_left : A ⊓ B ≤ A))
       (X.homOfLE (inf_le_right : A ⊓ B ≤ B)) A.ι B.ι :=
-    IsOpenImmersion.isPullback _ _ _ _ (by simp)
-      (by simp [Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self])
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp)
+      (by simp [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self])
   -- On `A ⊓ B` the two prospective pieces of the glued morphism agree, by `hwA`, `hpo` and `hwB`.
   have key : X.homOfLE (inf_le_left : A ⊓ B ≤ A) ≫ hA ≫ jA
       = X.homOfLE (inf_le_right : A ⊓ B ≤ B) ≫ hB ≫ jB := by
@@ -208,16 +210,16 @@ public lemma isPullback_of_glueData {X S T Y ZA ZB : Scheme.{u}} (π : S ⟶ T) 
   have hint' : jB.opensRange ⊓ jA.opensRange = (VB.ι ≫ jB).opensRange := by
     rw [inf_comm, hint]
     simp only [hpo]
-    exact Scheme.Hom.opensRange_comp_of_isIso _ _
+    exact AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso _ _
   -- `A` and `B` are exactly the parts of `X` lying over `ZA` and `ZB`.
   have hrA : g ⁻¹ᵁ jA.opensRange = A := preimage_opensRange_eq hAB hVB hint' hgA hgB
   have hrB : g ⁻¹ᵁ jB.opensRange = B :=
     preimage_opensRange_eq (by rw [sup_comm]; exact hAB) hVA hint hgB hgA
   -- So each piece sits in a pullback square over `g`.
   have hpA : IsPullback hA A.ι jA g :=
-    IsOpenImmersion.isPullback hA A.ι jA g hgA (by simpa using hrA)
+    AlgebraicGeometry.IsOpenImmersion.isPullback hA A.ι jA g hgA (by simpa using hrA)
   have hpB : IsPullback hB B.ι jB g :=
-    IsOpenImmersion.isPullback hB B.ι jB g hgB (by simpa using hrB)
+    AlgebraicGeometry.IsOpenImmersion.isPullback hB B.ι jB g hgB (by simpa using hrB)
   -- Transporting `hmA` and `hmB` along those squares and glueing them gives the pullback square.
   refine ⟨g, isPullback_of_pair_openCover g f qY π jA jB hcov ?_ ?_, hgA, hgB⟩
   · exact hmA.of_iso' hpA.flip.isoPullback.symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
@@ -226,3 +228,4 @@ public lemma isPullback_of_glueData {X S T Y ZA ZB : Scheme.{u}} (π : S ⟶ T) 
       (by simp) (by simp) (by simp [hjB]) (by simp)
 
 end AlgebraicGeometry
+end Stacks

@@ -91,7 +91,7 @@ variable {k : Type u} [Field k] [DecidableEq k]
 
 omit [DecidableEq k] in
 /-- The coordinate of the affine line is a nonzero rational function. -/
-theorem algebraMap_X_ne_zero : (algebraMap k[X] (RatFunc k)) X ≠ 0 :=
+theorem algebraMap_X_ne_zero : (algebraMap k[X] (RatFunc k)) _root_.Polynomial.X ≠ 0 :=
   RatFunc.algebraMap_ne_zero Polynomial.X_ne_zero
 
 omit [DecidableEq k] in
@@ -101,28 +101,28 @@ by `x ^ deg p`: evaluating the reverse at `x⁻¹` and multiplying by `x ^ deg p
 of `p` at `x`. -/
 theorem map_algebraMap_mul_pow_eq_reverse (σ : RatFunc k →+* RatFunc k)
     (hC : ∀ c : k, σ (algebraMap k[X] (RatFunc k) (C c)) = algebraMap k[X] (RatFunc k) (C c))
-    (hX : σ (algebraMap k[X] (RatFunc k) X) = (algebraMap k[X] (RatFunc k) X)⁻¹) (p : k[X]) :
-    σ (algebraMap k[X] (RatFunc k) p) * (algebraMap k[X] (RatFunc k) X) ^ p.natDegree =
+    (hX : σ (algebraMap k[X] (RatFunc k) _root_.Polynomial.X) = (algebraMap k[X] (RatFunc k) _root_.Polynomial.X)⁻¹) (p : k[X]) :
+    σ (algebraMap k[X] (RatFunc k) p) * (algebraMap k[X] (RatFunc k) _root_.Polynomial.X) ^ p.natDegree =
       algebraMap k[X] (RatFunc k) p.reverse := by
-  have hX0 : (algebraMap k[X] (RatFunc k)) X ≠ 0 := algebraMap_X_ne_zero
-  let inv : Invertible (((algebraMap k[X] (RatFunc k)) X)⁻¹ : RatFunc k) :=
-    ⟨algebraMap k[X] (RatFunc k) X, mul_inv_cancel₀ hX0, inv_mul_cancel₀ hX0⟩
-  have hinvOf : (⅟ (((algebraMap k[X] (RatFunc k)) X)⁻¹) : RatFunc k) =
-      algebraMap k[X] (RatFunc k) X := rfl
+  have hX0 : (algebraMap k[X] (RatFunc k)) _root_.Polynomial.X ≠ 0 := algebraMap_X_ne_zero
+  let inv : Invertible (((algebraMap k[X] (RatFunc k)) _root_.Polynomial.X)⁻¹ : RatFunc k) :=
+    ⟨algebraMap k[X] (RatFunc k) _root_.Polynomial.X, mul_inv_cancel₀ hX0, inv_mul_cancel₀ hX0⟩
+  have hinvOf : (⅟ (((algebraMap k[X] (RatFunc k)) _root_.Polynomial.X)⁻¹) : RatFunc k) =
+      algebraMap k[X] (RatFunc k) _root_.Polynomial.X := rfl
   set i : k →+* RatFunc k := (algebraMap k[X] (RatFunc k) : k[X] →+* RatFunc k).comp
     (Polynomial.C (R := k))
   have hbase : ∀ q : k[X], algebraMap k[X] (RatFunc k) q =
-      Polynomial.eval₂ i (algebraMap k[X] (RatFunc k) X) q := by
+      Polynomial.eval₂ i (algebraMap k[X] (RatFunc k) _root_.Polynomial.X) q := by
     intro q
     conv_lhs => rw [← Polynomial.eval₂_C_X (p := q)]
-    exact Polynomial.hom_eval₂ q Polynomial.C (algebraMap k[X] (RatFunc k) : k[X] →+* RatFunc k) X
+    exact Polynomial.hom_eval₂ q Polynomial.C (algebraMap k[X] (RatFunc k) : k[X] →+* RatFunc k) _root_.Polynomial.X
   have hsig : σ (algebraMap k[X] (RatFunc k) p) =
-      Polynomial.eval₂ i ((algebraMap k[X] (RatFunc k) X)⁻¹) p := by
-    rw [hbase p, Polynomial.hom_eval₂ p i σ (algebraMap k[X] (RatFunc k) X), hX]
+      Polynomial.eval₂ i ((algebraMap k[X] (RatFunc k) _root_.Polynomial.X)⁻¹) p := by
+    rw [hbase p, Polynomial.hom_eval₂ p i σ (algebraMap k[X] (RatFunc k) _root_.Polynomial.X), hX]
     congr 1
     ext c
     exact hC c
-  have hrev := Polynomial.eval₂_reverse_mul_pow i ((algebraMap k[X] (RatFunc k) X)⁻¹) p
+  have hrev := Polynomial.eval₂_reverse_mul_pow i ((algebraMap k[X] (RatFunc k) _root_.Polynomial.X)⁻¹) p
   rw [hinvOf] at hrev
   rw [hsig, ← hrev, ← hbase p.reverse, mul_assoc, inv_pow,
     inv_mul_cancel₀ (pow_ne_zero _ hX0), mul_one]
@@ -130,22 +130,22 @@ theorem map_algebraMap_mul_pow_eq_reverse (σ : RatFunc k →+* RatFunc k)
 /-- The coordinate does not divide a reverse polynomial, so its multiplicity there is zero: the
 constant term of `p.reverse` is the leading coefficient of `p`. -/
 theorem count_normalizedFactors_reverse_eq_zero {q : k[X]} (hq : q ≠ 0) :
-    (normalizedFactors q.reverse).count X = 0 := by
+    (normalizedFactors q.reverse).count _root_.Polynomial.X = 0 := by
   refine Multiset.count_eq_zero_of_notMem fun hmem => ?_
-  have hdvd : (X : k[X]) ∣ q.reverse := dvd_of_mem_normalizedFactors hmem
+  have hdvd : (_root_.Polynomial.X : k[X]) ∣ q.reverse := dvd_of_mem_normalizedFactors hmem
   rw [Polynomial.X_dvd_iff, Polynomial.coeff_zero_reverse] at hdvd
   exact hq (Polynomial.leadingCoeff_eq_zero.mp hdvd)
 
 /-- The multiplicity of the coordinate in one of its powers is the exponent. -/
 theorem count_normalizedFactors_X_pow (m : ℕ) :
-    (normalizedFactors ((X : k[X]) ^ m)).count X = m := by
+    (normalizedFactors ((_root_.Polynomial.X : k[X]) ^ m)).count _root_.Polynomial.X = m := by
   rw [normalizedFactors_pow, normalizedFactors_irreducible Polynomial.irreducible_X,
     Polynomial.monic_X.normalize_eq_self, Multiset.count_nsmul]
   simp
 
 /-- The multiplicity of the coordinate in `p.reverse * X ^ m` is `m`. -/
 theorem count_normalizedFactors_reverse_mul_X_pow {q : k[X]} (hq : q ≠ 0) (m : ℕ) :
-    (normalizedFactors (q.reverse * (X : k[X]) ^ m)).count X = m := by
+    (normalizedFactors (q.reverse * (_root_.Polynomial.X : k[X]) ^ m)).count _root_.Polynomial.X = m := by
   rw [normalizedFactors_mul (mt Polynomial.reverse_eq_zero.mp hq)
       (pow_ne_zero m Polynomial.X_ne_zero), Multiset.count_add,
     count_normalizedFactors_reverse_eq_zero hq, count_normalizedFactors_X_pow, zero_add]
@@ -160,13 +160,13 @@ Writing `g = a / b` with `a, b ∈ k[X]`, the function `σ g` is
 so the order is `deg b - deg a`. -/
 theorem ordAt_X_map_eq_ordAtInfty (σ : RatFunc k →+* RatFunc k)
     (hC : ∀ c : k, σ (algebraMap k[X] (RatFunc k) (C c)) = algebraMap k[X] (RatFunc k) (C c))
-    (hX : σ (algebraMap k[X] (RatFunc k) X) = (algebraMap k[X] (RatFunc k) X)⁻¹)
+    (hX : σ (algebraMap k[X] (RatFunc k) _root_.Polynomial.X) = (algebraMap k[X] (RatFunc k) _root_.Polynomial.X)⁻¹)
     (h : RatFunc k) :
-    ordAt X (σ h) = ordAtInfty h := by
+    ordAt _root_.Polynomial.X (σ h) = ordAtInfty h := by
   by_cases hh : h = 0
   · subst hh
     simp
-  have hX0 : (algebraMap k[X] (RatFunc k)) X ≠ 0 := algebraMap_X_ne_zero
+  have hX0 : (algebraMap k[X] (RatFunc k)) _root_.Polynomial.X ≠ 0 := algebraMap_X_ne_zero
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective (A := k[X]) h
   have hb0 : b ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hb
   have ha0 : a ≠ 0 := by
@@ -183,11 +183,11 @@ theorem ordAt_X_map_eq_ordAtInfty (σ : RatFunc k →+* RatFunc k)
     intro hz
     rw [hz, zero_mul] at hb'
     exact hrb0 hb'.symm
-  have hform : σ h = algebraMap k[X] (RatFunc k) (a.reverse * X ^ b.natDegree) /
-      algebraMap k[X] (RatFunc k) (b.reverse * X ^ a.natDegree) := by
+  have hform : σ h = algebraMap k[X] (RatFunc k) (a.reverse * _root_.Polynomial.X ^ b.natDegree) /
+      algebraMap k[X] (RatFunc k) (b.reverse * _root_.Polynomial.X ^ a.natDegree) := by
     rw [← hab, map_div₀, map_mul, map_mul, map_pow, map_pow, ← ha', ← hb']
     field_simp
-  rw [hform, ordAt_div X (mul_ne_zero hra (pow_ne_zero _ Polynomial.X_ne_zero))
+  rw [hform, ordAt_div _root_.Polynomial.X (mul_ne_zero hra (pow_ne_zero _ Polynomial.X_ne_zero))
       (mul_ne_zero hrb (pow_ne_zero _ Polynomial.X_ne_zero)),
     count_normalizedFactors_reverse_mul_X_pow ha0,
     count_normalizedFactors_reverse_mul_X_pow hb0, ordAtInfty, ← hab,
@@ -215,9 +215,9 @@ theorem isDominant_of_isOpenImmersion' {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenI
 
 /-- The extension of function fields induced by a dominant morphism depends only on the
 morphism, not on the proof that it is dominant. -/
-theorem dominantFunctionFieldMap_congr {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+theorem dominantFunctionFieldMap_congr {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f g : X ⟶ Y) [IsDominant f] [IsDominant g] (h : f = g) :
-    dominantFunctionFieldMap f = dominantFunctionFieldMap g := by
+    AlgebraicGeometry.dominantFunctionFieldMap f = AlgebraicGeometry.dominantFunctionFieldMap g := by
   subst h
   rfl
 
@@ -235,10 +235,10 @@ map.** This is the `⊤`-to-`⊤` compatibility of
 function field of `Spec R` with a fraction field of `R`. -/
 theorem dominantFunctionFieldMap_algebraMap_spec {R S : CommRingCat.{u}} (φ : R ⟶ S)
     [IsDomain R] [IsDomain S] [IsDominant (Spec.map φ)] (r : R) :
-    dominantFunctionFieldMap (Spec.map φ) (algebraMap R (Spec R).functionField r) =
+    AlgebraicGeometry.dominantFunctionFieldMap (Spec.map φ) (algebraMap R (Spec R).functionField r) =
       algebraMap S (Spec S).functionField (φ r) := by
   have hgen : (Spec.map φ).base (genericPoint (Spec S)) = genericPoint (Spec R) :=
-    ((tfae_isDominant_of_isIntegral (Spec.map φ)).out 1 2).mp
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral (Spec.map φ)).out 1 2).mp
       (inferInstance : IsDominant (Spec.map φ))
   rw [algebraMap_functionField_spec_eq_germ R r, algebraMap_functionField_spec_eq_germ S (φ r)]
   change (hgen ▸ (Spec.map φ).stalkMap (genericPoint (Spec S))).hom _ = _
@@ -261,37 +261,37 @@ variable (k : Type u) [Field k]
 /-- Mathlib's algebra structure on the function field of the punctured affine line, re-registered
 at the spelling used here; compare
 `AlgebraicGeometry.algebra_polynomial_affineLine_functionField`. -/
-instance algebra_laurentPolynomial_functionField :
+instance _root_.Stacks.AlgebraicGeometry.algebra_laurentPolynomial_functionField :
     Algebra (LaurentPolynomial k) ((Spec (.of (LaurentPolynomial k))).functionField) :=
   AlgebraicGeometry.instAlgebraCarrierFunctionFieldSpec (CommRingCat.of (LaurentPolynomial k))
 
 /-- The second chart of the projective line is dominant. -/
-instance projectiveLineYChart_isDominant : IsDominant (projectiveLineYChart k) :=
+instance _root_.Stacks.AlgebraicGeometry.projectiveLineYChart_isDominant : IsDominant (Stacks.AlgebraicGeometry.projectiveLineYChart k) :=
   Stacks.Chow.isDominant_of_isOpenImmersion' _
 
 /-- The overlap of the two charts is dominant in the first chart. -/
-instance projectiveLinePuncturedChart_isDominant : IsDominant (projectiveLinePuncturedChart k) :=
+instance _root_.Stacks.AlgebraicGeometry.projectiveLinePuncturedChart_isDominant : IsDominant (Stacks.AlgebraicGeometry.projectiveLinePuncturedChart k) :=
   Stacks.Chow.isDominant_of_isOpenImmersion' _
 
 /-- The overlap of the two charts is dominant in the second chart. -/
-instance projectiveLineOverlapYInclusion_isDominant :
-    IsDominant (projectiveLineOverlapYInclusion k) :=
+instance _root_.Stacks.AlgebraicGeometry.projectiveLineOverlapYInclusion_isDominant :
+    IsDominant (Stacks.AlgebraicGeometry.projectiveLineOverlapYInclusion k) :=
   Stacks.Chow.isDominant_of_isOpenImmersion' _
 
 /-- The function field of the second chart, read on the overlap, sends a polynomial to the
 corresponding Laurent polynomial in `T⁻¹`. -/
-theorem dominantFunctionFieldMap_overlapYInclusion_algebraMap (a : Polynomial k) :
-    dominantFunctionFieldMap (projectiveLineOverlapYInclusion k)
+theorem _root_.Stacks.AlgebraicGeometry.dominantFunctionFieldMap_overlapYInclusion_algebraMap (a : Polynomial k) :
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineOverlapYInclusion k)
         (algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) a) =
       algebraMap (LaurentPolynomial k) ((Spec (.of (LaurentPolynomial k))).functionField)
-        (projectiveLineOverlapInverseCoordinate k a) :=
+        (Stacks.AlgebraicGeometry.projectiveLineOverlapInverseCoordinate k a) :=
   Stacks.Chow.dominantFunctionFieldMap_algebraMap_spec
-    (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) a
+    (CommRingCat.ofHom (Stacks.AlgebraicGeometry.projectiveLineOverlapInverseCoordinate k).toRingHom) a
 
 /-- The function field of the first chart, read on the overlap, sends a polynomial to the
 corresponding Laurent polynomial in `T`. -/
-theorem dominantFunctionFieldMap_puncturedChart_algebraMap (a : Polynomial k) :
-    dominantFunctionFieldMap (projectiveLinePuncturedChart k)
+theorem _root_.Stacks.AlgebraicGeometry.dominantFunctionFieldMap_puncturedChart_algebraMap (a : Polynomial k) :
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLinePuncturedChart k)
         (algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) a) =
       algebraMap (LaurentPolynomial k) ((Spec (.of (LaurentPolynomial k))).functionField)
         (Polynomial.toLaurent a) :=
@@ -302,40 +302,40 @@ theorem dominantFunctionFieldMap_puncturedChart_algebraMap (a : Polynomial k) :
 projective line to the function field of the overlap `Spec k[T, T⁻¹]` coincide, because the
 square `AlgebraicGeometry.isPullback_projectiveLineCharts` commutes and
 `AlgebraicGeometry.dominantFunctionFieldMap` is contravariantly functorial. -/
-theorem dominantFunctionFieldMap_chart_overlap_eq (w : (projectiveLine k).functionField) :
-    dominantFunctionFieldMap (projectiveLinePuncturedChart k)
-        (dominantFunctionFieldMap (projectiveLineXChart k) w) =
-      dominantFunctionFieldMap (projectiveLineOverlapYInclusion k)
-        (dominantFunctionFieldMap (projectiveLineYChart k) w) := by
-  have h := Stacks.Chow.dominantFunctionFieldMap_congr _ _ (isPullback_projectiveLineCharts k).w
+theorem _root_.Stacks.AlgebraicGeometry.dominantFunctionFieldMap_chart_overlap_eq (w : (Stacks.AlgebraicGeometry.projectiveLine k).functionField) :
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLinePuncturedChart k)
+        (Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineXChart k) w) =
+      Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineOverlapYInclusion k)
+        (Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineYChart k) w) := by
+  have h := Stacks.Chow.dominantFunctionFieldMap_congr _ _ (Stacks.AlgebraicGeometry.isPullback_projectiveLineCharts k).w
   rw [Stacks.Chow.dominantFunctionFieldMap_comp, Stacks.Chow.dominantFunctionFieldMap_comp] at h
   exact RingHom.congr_fun h w
 
-private theorem overlapYInclusion_functionField_injective :
-    Function.Injective (dominantFunctionFieldMap (projectiveLineOverlapYInclusion k)) :=
+private theorem _root_.Stacks.AlgebraicGeometry.overlapYInclusion_functionField_injective :
+    Function.Injective (Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineOverlapYInclusion k)) :=
   RingHom.injective _
 
 /-- The second chart reads a constant rational function as the same constant. -/
-theorem dominantFunctionFieldMap_yChart_C (c : k) (w : (projectiveLine k).functionField)
-    (hw : dominantFunctionFieldMap (projectiveLineXChart k) w =
+theorem _root_.Stacks.AlgebraicGeometry.dominantFunctionFieldMap_yChart_C (c : k) (w : (Stacks.AlgebraicGeometry.projectiveLine k).functionField)
+    (hw : Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineXChart k) w =
       algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) (Polynomial.C c)) :
-    dominantFunctionFieldMap (projectiveLineYChart k) w =
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineYChart k) w =
       algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) (Polynomial.C c) := by
-  refine overlapYInclusion_functionField_injective k ?_
-  rw [dominantFunctionFieldMap_overlapYInclusion_algebraMap,
-    ← dominantFunctionFieldMap_chart_overlap_eq, hw,
-    dominantFunctionFieldMap_puncturedChart_algebraMap]
+  refine Stacks.AlgebraicGeometry.overlapYInclusion_functionField_injective k ?_
+  rw [Stacks.AlgebraicGeometry.dominantFunctionFieldMap_overlapYInclusion_algebraMap,
+    ← Stacks.AlgebraicGeometry.dominantFunctionFieldMap_chart_overlap_eq, hw,
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap_puncturedChart_algebraMap]
   congr 1
-  simp [projectiveLineOverlapInverseCoordinate]
+  simp [Stacks.AlgebraicGeometry.projectiveLineOverlapInverseCoordinate]
 
 /-- **The transition inverts the coordinate.** The second chart reads the coordinate of the first
 as its inverse, which is the substitution `x ↦ x⁻¹` gluing the two charts. -/
-theorem dominantFunctionFieldMap_yChart_X (w : (projectiveLine k).functionField)
-    (hw : dominantFunctionFieldMap (projectiveLineXChart k) w =
+theorem _root_.Stacks.AlgebraicGeometry.dominantFunctionFieldMap_yChart_X (w : (Stacks.AlgebraicGeometry.projectiveLine k).functionField)
+    (hw : Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineXChart k) w =
       algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) Polynomial.X) :
-    dominantFunctionFieldMap (projectiveLineYChart k) w =
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineYChart k) w =
       (algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) Polynomial.X)⁻¹ := by
-  refine overlapYInclusion_functionField_injective k ?_
+  refine Stacks.AlgebraicGeometry.overlapYInclusion_functionField_injective k ?_
   have hT : (algebraMap (LaurentPolynomial k) ((Spec (.of (LaurentPolynomial k))).functionField)
         (LaurentPolynomial.T (-1 : ℤ)))⁻¹ =
       algebraMap (LaurentPolynomial k) ((Spec (.of (LaurentPolynomial k))).functionField)
@@ -343,11 +343,11 @@ theorem dominantFunctionFieldMap_yChart_X (w : (projectiveLine k).functionField)
     refine inv_eq_of_mul_eq_one_right ?_
     rw [← map_mul, ← LaurentPolynomial.T_add]
     simp
-  rw [map_inv₀, dominantFunctionFieldMap_overlapYInclusion_algebraMap,
-    ← dominantFunctionFieldMap_chart_overlap_eq, hw,
-    dominantFunctionFieldMap_puncturedChart_algebraMap,
-    show projectiveLineOverlapInverseCoordinate k Polynomial.X = LaurentPolynomial.T (-1 : ℤ) by
-      simp [projectiveLineOverlapInverseCoordinate],
+  rw [map_inv₀, Stacks.AlgebraicGeometry.dominantFunctionFieldMap_overlapYInclusion_algebraMap,
+    ← Stacks.AlgebraicGeometry.dominantFunctionFieldMap_chart_overlap_eq, hw,
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap_puncturedChart_algebraMap,
+    show Stacks.AlgebraicGeometry.projectiveLineOverlapInverseCoordinate k Polynomial.X = LaurentPolynomial.T (-1 : ℤ) by
+      simp [Stacks.AlgebraicGeometry.projectiveLineOverlapInverseCoordinate],
     hT]
   congr 1
   simp
@@ -355,69 +355,69 @@ theorem dominantFunctionFieldMap_yChart_X (w : (projectiveLine k).functionField)
 /-! ### The inversion on the rational function field -/
 
 /-- The function field of the projective line, identified with that of the second chart. -/
-def projectiveLineFunctionFieldEquivY :
-    (projectiveLine k).functionField ≃+* (Spec (.of (Polynomial k))).functionField :=
-  Stacks.Chow.functionFieldEquiv_openImmersion (projectiveLineYChart k)
+def _root_.Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquivY :
+    (Stacks.AlgebraicGeometry.projectiveLine k).functionField ≃+* (Spec (.of (Polynomial k))).functionField :=
+  Stacks.Chow.functionFieldEquiv_openImmersion (Stacks.AlgebraicGeometry.projectiveLineYChart k)
 
 /-- **The inversion gluing the two charts of the projective line**, read on `RatFunc k` through
 the identification coming from the first chart: the automorphism sending a rational function to
 the same function written in the coordinate of the second chart. -/
-def projectiveLineChartInversion : RatFunc k ≃+* RatFunc k :=
-  ((projectiveLineFunctionFieldEquiv k).symm.trans (projectiveLineFunctionFieldEquivY k)).trans
-    (affineLineFunctionFieldEquiv k).toRingEquiv
+def _root_.Stacks.AlgebraicGeometry.projectiveLineChartInversion : RatFunc k ≃+* RatFunc k :=
+  ((Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k).symm.trans (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquivY k)).trans
+    (Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k).toRingEquiv
 
 /-- The inversion is the comparison of the two chart identifications of the function field. -/
-theorem projectiveLineChartInversion_apply (g : (projectiveLine k).functionField) :
-    projectiveLineChartInversion k (projectiveLineFunctionFieldEquiv k g) =
-      affineLineFunctionFieldEquiv k (projectiveLineFunctionFieldEquivY k g) := by
-  simp [projectiveLineChartInversion]
+theorem _root_.Stacks.AlgebraicGeometry.projectiveLineChartInversion_apply (g : (Stacks.AlgebraicGeometry.projectiveLine k).functionField) :
+    Stacks.AlgebraicGeometry.projectiveLineChartInversion k (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k g) =
+      Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquivY k g) := by
+  simp [Stacks.AlgebraicGeometry.projectiveLineChartInversion]
 
-private theorem xChart_eq_of_equiv (a : Polynomial k) (w : (projectiveLine k).functionField)
-    (hw : projectiveLineFunctionFieldEquiv k w = algebraMap (Polynomial k) (RatFunc k) a) :
-    dominantFunctionFieldMap (projectiveLineXChart k) w =
+private theorem _root_.Stacks.AlgebraicGeometry.xChart_eq_of_equiv (a : Polynomial k) (w : (Stacks.AlgebraicGeometry.projectiveLine k).functionField)
+    (hw : Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k w = algebraMap (Polynomial k) (RatFunc k) a) :
+    Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineXChart k) w =
       algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) a := by
-  refine (affineLineFunctionFieldEquiv k).injective ?_
+  refine (Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k).injective ?_
   rwa [AlgEquiv.commutes]
 
-private theorem chartInversion_algebraMap_eq (a : Polynomial k)
+private theorem _root_.Stacks.AlgebraicGeometry.chartInversion_algebraMap_eq (a : Polynomial k)
     (y : (Spec (.of (Polynomial k))).functionField)
-    (h : ∀ w : (projectiveLine k).functionField,
-      dominantFunctionFieldMap (projectiveLineXChart k) w =
+    (h : ∀ w : (Stacks.AlgebraicGeometry.projectiveLine k).functionField,
+      Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineXChart k) w =
         algebraMap (Polynomial k) ((Spec (.of (Polynomial k))).functionField) a →
-      dominantFunctionFieldMap (projectiveLineYChart k) w = y) :
-    projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) a) =
-      affineLineFunctionFieldEquiv k y := by
-  obtain ⟨w, hw⟩ := (projectiveLineFunctionFieldEquiv k).surjective
+      Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineYChart k) w = y) :
+    Stacks.AlgebraicGeometry.projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) a) =
+      Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k y := by
+  obtain ⟨w, hw⟩ := (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k).surjective
     (algebraMap (Polynomial k) (RatFunc k) a)
-  rw [← hw, projectiveLineChartInversion_apply, ← h w (xChart_eq_of_equiv k a w hw)]
+  rw [← hw, Stacks.AlgebraicGeometry.projectiveLineChartInversion_apply, ← h w (Stacks.AlgebraicGeometry.xChart_eq_of_equiv k a w hw)]
   rfl
 
 /-- The inversion fixes the constants. -/
-theorem projectiveLineChartInversion_C (c : k) :
-    projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) (Polynomial.C c)) =
+theorem _root_.Stacks.AlgebraicGeometry.projectiveLineChartInversion_C (c : k) :
+    Stacks.AlgebraicGeometry.projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) (Polynomial.C c)) =
       algebraMap (Polynomial k) (RatFunc k) (Polynomial.C c) := by
-  rw [chartInversion_algebraMap_eq k _ _ (dominantFunctionFieldMap_yChart_C k c),
+  rw [Stacks.AlgebraicGeometry.chartInversion_algebraMap_eq k _ _ (Stacks.AlgebraicGeometry.dominantFunctionFieldMap_yChart_C k c),
     AlgEquiv.commutes]
 
 /-- The inversion sends the coordinate to its inverse. -/
-theorem projectiveLineChartInversion_X :
-    projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) Polynomial.X) =
+theorem _root_.Stacks.AlgebraicGeometry.projectiveLineChartInversion_X :
+    Stacks.AlgebraicGeometry.projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) Polynomial.X) =
       (algebraMap (Polynomial k) (RatFunc k) Polynomial.X)⁻¹ := by
-  rw [chartInversion_algebraMap_eq k _ _ (dominantFunctionFieldMap_yChart_X k), map_inv₀,
+  rw [Stacks.AlgebraicGeometry.chartInversion_algebraMap_eq k _ _ (Stacks.AlgebraicGeometry.dominantFunctionFieldMap_yChart_X k), map_inv₀,
     AlgEquiv.commutes]
 
 /-! ### The point at infinity -/
 
 /-- **The residue degree at the point at infinity is one.** Infinity is the origin of the second
 chart, cut out by the polynomial `X` of degree one. -/
-theorem residueDegree_projectiveLine_infinity :
-    (projectiveLine k ↘ Spec (.of k)).residueDegree (projectiveLineInfinity k) = 1 := by
-  rw [projectiveLineInfinity,
-    ← Stacks.Chow.residueDegree_isOpenImmersion_comp (projectiveLineYChart k)
-      (projectiveLine k ↘ Spec (.of k)) (affineLineOrigin k),
-    projectiveLineYChart_comp_structureMorphism,
-    residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree k Polynomial.irreducible_X
-      (affineLineOrigin k) rfl]
+theorem _root_.Stacks.AlgebraicGeometry.residueDegree_projectiveLine_infinity :
+    (Stacks.AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)).residueDegree (Stacks.AlgebraicGeometry.projectiveLineInfinity k) = 1 := by
+  rw [Stacks.AlgebraicGeometry.projectiveLineInfinity,
+    ← Stacks.Chow.residueDegree_isOpenImmersion_comp (Stacks.AlgebraicGeometry.projectiveLineYChart k)
+      (Stacks.AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)) (Stacks.AlgebraicGeometry.affineLineOrigin k),
+    Stacks.AlgebraicGeometry.projectiveLineYChart_comp_structureMorphism,
+    Stacks.AlgebraicGeometry.residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree k Polynomial.irreducible_X
+      (Stacks.AlgebraicGeometry.affineLineOrigin k) rfl]
   simp
 
 /-- **The order of vanishing at the point at infinity of the projective line** is
@@ -427,21 +427,21 @@ Infinity is the origin of the second chart, so the order there is the order at t
 `(X)` of the affine line of the function written in the coordinate of the second chart; and that
 coordinate is the inverse of the coordinate of the first chart, by
 `AlgebraicGeometry.projectiveLineChartInversion_X`. -/
-theorem ord_projectiveLine_infinity (g : (projectiveLine k).functionField) :
-    (projectiveLine k).ord g (projectiveLineInfinity k) =
-      Stacks.Chow.ordAtInfty (projectiveLineFunctionFieldEquiv k g) := by
+theorem _root_.Stacks.AlgebraicGeometry.ord_projectiveLine_infinity (g : (Stacks.AlgebraicGeometry.projectiveLine k).functionField) :
+    (Stacks.AlgebraicGeometry.projectiveLine k).ord g (Stacks.AlgebraicGeometry.projectiveLineInfinity k) =
+      Stacks.Chow.ordAtInfty (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k g) := by
   classical
-  rw [projectiveLineInfinity,
-    ← Stacks.Chow.ord_dominantFunctionFieldMap_of_isOpenImmersion (projectiveLineYChart k) g
-      (affineLineOrigin k),
-    ord_spec_polynomial_eq_ordAt k Polynomial.irreducible_X Polynomial.monic_X
-      (affineLineOrigin k) rfl,
-    show (affineLineFunctionFieldEquiv k
-          (dominantFunctionFieldMap (projectiveLineYChart k) g) : RatFunc k) =
-        projectiveLineChartInversion k (projectiveLineFunctionFieldEquiv k g) from
-      (projectiveLineChartInversion_apply k g).symm]
-  exact Stacks.Chow.ordAt_X_map_eq_ordAtInfty (projectiveLineChartInversion k).toRingHom
-    (projectiveLineChartInversion_C k) (projectiveLineChartInversion_X k) _
+  rw [Stacks.AlgebraicGeometry.projectiveLineInfinity,
+    ← Stacks.Chow.ord_dominantFunctionFieldMap_of_isOpenImmersion (Stacks.AlgebraicGeometry.projectiveLineYChart k) g
+      (Stacks.AlgebraicGeometry.affineLineOrigin k),
+    Stacks.AlgebraicGeometry.ord_spec_polynomial_eq_ordAt k Polynomial.irreducible_X Polynomial.monic_X
+      (Stacks.AlgebraicGeometry.affineLineOrigin k) rfl,
+    show (Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k
+          (Stacks.AlgebraicGeometry.dominantFunctionFieldMap (Stacks.AlgebraicGeometry.projectiveLineYChart k) g) : RatFunc k) =
+        Stacks.AlgebraicGeometry.projectiveLineChartInversion k (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k g) from
+      (Stacks.AlgebraicGeometry.projectiveLineChartInversion_apply k g).symm]
+  exact Stacks.Chow.ordAt_X_map_eq_ordAtInfty (Stacks.AlgebraicGeometry.projectiveLineChartInversion k).toRingHom
+    (Stacks.AlgebraicGeometry.projectiveLineChartInversion_C k) (Stacks.AlgebraicGeometry.projectiveLineChartInversion_X k) _
 
 end AlgebraicGeometry
 

@@ -40,7 +40,7 @@ namespace Stacks.Divisors
 
 /-- On an integral scheme, the generic value of a regular meromorphic section of a quasi-coherent
 module is nonzero. -/
-theorem genericValue_ne_zero_of_isRegularMeromorphicSection {X : Scheme.{u}} [IsIntegral X]
+theorem genericValue_ne_zero_of_isRegularMeromorphicSection {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent]
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf F)
     (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf F s) :

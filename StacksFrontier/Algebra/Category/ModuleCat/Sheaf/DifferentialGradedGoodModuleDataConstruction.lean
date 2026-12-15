@@ -63,13 +63,15 @@ parameter here.
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u m₁ v₁ u₁
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section General
 
@@ -124,7 +126,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The flat-resolution theory of `(A, d)`, carried on the derived category
 `derivedCategory A` and built from the development's own objects: the tensor product is
@@ -151,3 +153,4 @@ noncomputable def GoodModuleData.ofExistsGood
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -39,15 +39,17 @@ the two direct images exist: the two sites have their objects there and their mo
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 attribute [local instance] hasPointwiseRightKanExtension_homFunctor
@@ -65,10 +67,10 @@ theorem bijective_subsiteRanBaseChange (ℱ : (𝒳.val.val.obj)ᵒᵖ ⥤ Type 
     (hℱ : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale) ℱ)
     (y : LisseEtale.{u, w} B S hS 𝒴) :
     Function.Bijective
-      (((SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+      (((CategoryTheory.SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)).app ℱ).app
           (op y)) :=
-  SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u + 1}
+  CategoryTheory.SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u + 1}
     𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴)
     (smoothObject_map.{u, w} B S hS f hf) 𝒴.val.isFiberedInGroupoids f.hom.hom.w y ℱ
@@ -83,7 +85,7 @@ covering families. The same property for the topology each subsite inherits from
 is `AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor`; the two topologies are
 equal by `AlgebraicGeometry.Stack.LisseEtale.inclusionTopology_eq_topology`. -/
 theorem isCocontinuous_subsiteFunctor_topology :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
       (smoothObject_map.{u, w} B S hS f hf)).IsCocontinuous
         (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) := by
   have h := siteFunctor_isCocontinuous.{u, w} B S hS f hf
@@ -101,7 +103,7 @@ Sites, Section 06UM, which is \
 `f'` and the two inclusions, is invertible. The site functor and its continuity and cocontinuity \
 are registered in `StacksFrontier/AlgebraicGeometry/Stacks/LisseEtaleSiteFunctor.lean`"]
 theorem isIso_sheafBaseChange :
-    IsIso (SubsitePushforward.subsiteSheafBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+    IsIso (CategoryTheory.SubsitePushforward.subsiteSheafBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
       (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
       (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
@@ -111,7 +113,7 @@ theorem isIso_sheafBaseChange :
       (isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf)
       (isContinuous_inclusion_topology'.{u, w} B S hS 𝒳)
       (isContinuous_inclusion_topology'.{u, w} B S hS 𝒴)) :=
-  SubsitePushforward.isIso_subsiteSheafBaseChange _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.SubsitePushforward.isIso_subsiteSheafBaseChange _ _ _ _ _ _ _ _ _ _ _
     (fun G y => bijective_subsiteRanBaseChange B S hS f hf G.obj
       ((isSheaf_iff_isSheaf_of_type _ _).mp G.property) y)
 
@@ -121,7 +123,7 @@ covering families. The same property for the topology each subsite inherits from
 is `AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor`; the two topologies are equal
 by `AlgebraicGeometry.Stack.LisseEtale.inclusionTopology_eq_topology`. -/
 theorem isContinuous_subsiteFunctor_topology :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
       (smoothObject_map.{u, w} B S hS f hf)).IsContinuous
         (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) := by
   have h := siteFunctor_isContinuous.{u, w} B S hS f hf
@@ -140,14 +142,14 @@ noncomputable def shriekBaseChangeIso :
       (etaleTopology B)).2
     letI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
     letI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardContinuous (Type (u + 1))
           (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) ⋙
         setsShriek B S hS 𝒳 ≅
       setsShriek B S hS 𝒴 ⋙ f.hom.hom.toFunctor.sheafPushforwardContinuous (Type (u + 1))
         (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
         (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)) :=
-  SubsitePushforward.subsiteShriekBaseChangeIso.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.subsiteShriekBaseChangeIso.{_, _, _, _, u + 1} f.hom.hom.toFunctor
     (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
     (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
@@ -177,9 +179,9 @@ theorem bijective_subsiteRanBaseChange (ℱ : (𝒳.val.val.obj)ᵒᵖ ⥤ Type 
     (hℱ : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf) ℱ)
     (y : FlatFppf B S hS 𝒴) :
     Function.Bijective
-      (((SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+      (((CategoryTheory.SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
         (objectProperty B S hS 𝒳) (flatObject_map B S hS f hf)).app ℱ).app (op y)) :=
-  SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u + 1}
+  CategoryTheory.SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u + 1}
     𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (objectProperty B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴)
     (flatObject_map B S hS f hf) 𝒴.val.isFiberedInGroupoids f.hom.hom.w y ℱ
@@ -194,7 +196,7 @@ covering families. The same property for the topology each subsite inherits from
 is `AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_subsiteFunctor`; the two topologies are equal
 by `AlgebraicGeometry.Stack.FlatFppf.inclusionTopology_eq_topology`. -/
 theorem isCocontinuous_subsiteFunctor_topology :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
       (flatObject_map B S hS f hf)).IsCocontinuous
         (topology B S hS 𝒳) (topology B S hS 𝒴) := by
   have h := siteFunctor_isCocontinuous B S hS f hf
@@ -212,7 +214,7 @@ Sites, Section 06UM, which is \
 `f'` and the two inclusions, is invertible. The site functor and its continuity and cocontinuity \
 are registered in `StacksFrontier/AlgebraicGeometry/Stacks/FlatFppfSiteFunctor.lean`"]
 theorem isIso_sheafBaseChange :
-    IsIso (SubsitePushforward.subsiteSheafBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+    IsIso (CategoryTheory.SubsitePushforward.subsiteSheafBaseChange.{_, _, _, _, u + 1} f.hom.hom.toFunctor
       (objectProperty B S hS 𝒳) (flatObject_map B S hS f hf)
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)
@@ -221,7 +223,7 @@ theorem isIso_sheafBaseChange :
       (isCocontinuous_subsiteFunctor_topology B S hS f hf)
       (isContinuous_inclusion_topology B S hS 𝒳)
       (isContinuous_inclusion_topology B S hS 𝒴)) :=
-  SubsitePushforward.isIso_subsiteSheafBaseChange _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.SubsitePushforward.isIso_subsiteSheafBaseChange _ _ _ _ _ _ _ _ _ _ _
     (fun G y => bijective_subsiteRanBaseChange B S hS f hf G.obj
       ((isSheaf_iff_isSheaf_of_type _ _).mp G.property) y)
 
@@ -231,7 +233,7 @@ covering families. The same property for the topology each subsite inherits from
 is `AlgebraicGeometry.Stack.FlatFppf.isContinuous_subsiteFunctor`; the two topologies are equal
 by `AlgebraicGeometry.Stack.FlatFppf.inclusionTopology_eq_topology`. -/
 theorem isContinuous_subsiteFunctor_topology :
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
       (flatObject_map B S hS f hf)).IsContinuous
         (topology B S hS 𝒳) (topology B S hS 𝒴) := by
   have h := siteFunctor_isContinuous B S hS f hf
@@ -251,14 +253,14 @@ noncomputable def shriekBaseChangeIso :
       B.topology).2
     letI := isContinuous_subsiteFunctor_topology B S hS f hf
     letI := isCocontinuous_subsiteFunctor_topology B S hS f hf
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
           (flatObject_map B S hS f hf)).sheafPushforwardContinuous (Type (u + 1))
           (topology B S hS 𝒳) (topology B S hS 𝒴) ⋙
         setsShriek B S hS 𝒳 ≅
       setsShriek B S hS 𝒴 ⋙ f.hom.hom.toFunctor.sheafPushforwardContinuous (Type (u + 1))
         (associatedTopology B S hS 𝒳.val.val.p B.topology)
         (associatedTopology B S hS 𝒴.val.val.p B.topology) :=
-  SubsitePushforward.subsiteShriekBaseChangeIso.{_, _, _, _, u + 1} f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.subsiteShriekBaseChangeIso.{_, _, _, _, u + 1} f.hom.hom.toFunctor
     (objectProperty B S hS 𝒳) (flatObject_map B S hS f hf)
     (associatedTopology B S hS 𝒳.val.val.p B.topology)
     (associatedTopology B S hS 𝒴.val.val.p B.topology)
@@ -278,3 +280,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

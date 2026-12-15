@@ -30,9 +30,11 @@ zero and one express precisely `S = H₀(A)` and `H₁(A) = 0`.
 * [Stacks Project, Tag 09PT](https://stacks.math.columbia.edu/tag/09PT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open scoped BigOperators
 
@@ -213,3 +215,4 @@ public theorem squareZeroExtensionDerivation_liftedRelation
 end DividedPowers.TateResolution
 
 end
+end Stacks

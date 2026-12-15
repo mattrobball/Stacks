@@ -111,13 +111,15 @@ identification of `K'₀(Y)` with `K₀(D^b_Coh(𝒪_Y))` of [Stacks, Tag 0FDF].
 * [Stacks Project, Tag 0FDF](https://stacks.math.columbia.edu/tag/0FDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperPushforwardKZero
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -193,9 +195,9 @@ theorem ExactHexagon.mk_add_eq (A : Type*) [Category A] [Abelian A]
 monomorphism. -/
 theorem mono_sigmaDesc_ι_succ {C : Type*} [Category C] [HasZeroMorphisms C] (F : ℕ → C)
     [HasCoproduct F] [HasCoproduct fun i => F (i + 1)] :
-    Mono (Sigma.desc fun i => Sigma.ι F (i + 1) : (∐ fun i => F (i + 1)) ⟶ ∐ F) :=
+    Mono (Limits.Sigma.desc fun i => Sigma.ι F (i + 1) : (∐ fun i => F (i + 1)) ⟶ ∐ F) :=
   SplitMono.mono
-    { retraction := Sigma.desc fun j => match j with
+    { retraction := Limits.Sigma.desc fun j => match j with
         | 0 => 0
         | k + 1 => Sigma.ι (fun i => F (i + 1)) k
       id := Sigma.hom_ext _ _ fun i => by
@@ -206,9 +208,9 @@ theorem mono_sigmaDesc_ι_succ {C : Type*} [Category C] [HasZeroMorphisms C] (F 
 positive degree into its coproduct is a split epimorphism. -/
 theorem epi_sigmaDesc_ι_succ {C : Type*} [Category C] [HasZeroMorphisms C] (G : ℕ → C)
     [HasCoproduct G] [HasCoproduct fun i => G (i + 1)] (hG : IsZero (G 0)) :
-    Epi (Sigma.desc fun i => Sigma.ι G (i + 1) : (∐ fun i => G (i + 1)) ⟶ ∐ G) :=
+    Epi (Limits.Sigma.desc fun i => Sigma.ι G (i + 1) : (∐ fun i => G (i + 1)) ⟶ ∐ G) :=
   SplitEpi.epi
-    { section_ := Sigma.desc fun j => match j with
+    { section_ := Limits.Sigma.desc fun j => match j with
         | 0 => 0
         | k + 1 => Sigma.ι (fun i => G (i + 1)) k
       id := Sigma.hom_ext _ _ fun j => by
@@ -234,13 +236,13 @@ theorem exact_sigmaMap_sigmaDesc_succ {C : Type*} [Category C] [Abelian C]
     [HasCoproductsOfShape ℕ C] [HasExactColimitsOfShape (Discrete ℕ) C]
     {X Y F : ℕ → C} (a : ∀ i, X i ⟶ Y i) (c : ∀ i, Y i ⟶ F (i + 1))
     (hac : ∀ i, a i ≫ c i = 0) (he : ∀ i, (ShortComplex.mk (a i) (c i) (hac i)).Exact) :
-    (ShortComplex.mk (Limits.Sigma.map a) (Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1))
+    (ShortComplex.mk (Limits.Sigma.map a) (Limits.Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1))
       (Sigma.hom_ext _ _ fun i => by simp [reassoc_of% hac i])).Exact := by
-  have hz : Limits.Sigma.map a ≫ Sigma.desc (fun i => c i ≫ Sigma.ι F (i + 1)) = 0 :=
+  have hz : Limits.Sigma.map a ≫ Limits.Sigma.desc (fun i => c i ≫ Sigma.ι F (i + 1)) = 0 :=
     Sigma.hom_ext _ _ fun i => by simp [reassoc_of% hac i]
   have hz' := sigmaMap_comp_sigmaMap_eq_zero a c hac
   let φ : ShortComplex.mk _ _ hz' ⟶ ShortComplex.mk _ _ hz :=
-    ShortComplex.homMk (𝟙 _) (𝟙 _) (Sigma.desc fun i => Sigma.ι F (i + 1)) (by simp)
+    ShortComplex.homMk (𝟙 _) (𝟙 _) (Limits.Sigma.desc fun i => Sigma.ι F (i + 1)) (by simp)
       (Sigma.hom_ext _ _ fun i => by simp)
   have : Epi φ.τ₁ := inferInstanceAs (Epi (𝟙 _))
   have : IsIso φ.τ₂ := inferInstanceAs (IsIso (𝟙 _))
@@ -257,7 +259,7 @@ theorem exact_sigmaDesc_succ_sigmaMap {C : Type*} [Category C] [Abelian C]
     {X F G : ℕ → C} (c : ∀ i, X i ⟶ F (i + 1)) (b : ∀ i, F i ⟶ G i)
     (hcb : ∀ i, c i ≫ b (i + 1) = 0)
     (he : ∀ i, (ShortComplex.mk (c i) (b (i + 1)) (hcb i)).Exact) (hb : Mono (b 0)) :
-    (ShortComplex.mk (Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1)) (Limits.Sigma.map b)
+    (ShortComplex.mk (Limits.Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1)) (Limits.Sigma.map b)
       (Sigma.hom_ext _ _ fun i => by simp [reassoc_of% hcb i])).Exact := by
   let X' : ℕ → C := Stacks.SigmaExactness.shiftZero X
   let d : ∀ i, X' i ⟶ F i := fun i => match i with | 0 => 0 | j + 1 => c j
@@ -269,16 +271,16 @@ theorem exact_sigmaDesc_succ_sigmaMap {C : Type*} [Category C] [Abelian C]
     cases i with
     | zero => exact (ShortComplex.exact_iff_mono _ (by simp [d])).2 hb
     | succ j => exact he j
-  have hz : Sigma.desc (fun i => c i ≫ Sigma.ι F (i + 1)) ≫ Limits.Sigma.map b = 0 :=
+  have hz : Limits.Sigma.desc (fun i => c i ≫ Sigma.ι F (i + 1)) ≫ Limits.Sigma.map b = 0 :=
     Sigma.hom_ext _ _ fun i => by simp [reassoc_of% hcb i]
-  have hs : (Sigma.desc fun i => Sigma.ι X' (i + 1) : ∐ X ⟶ ∐ X') ≫ Limits.Sigma.map d =
-      Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1) :=
+  have hs : (Limits.Sigma.desc fun i => Sigma.ι X' (i + 1) : ∐ X ⟶ ∐ X') ≫ Limits.Sigma.map d =
+      Limits.Sigma.desc fun i => c i ≫ Sigma.ι F (i + 1) :=
     Sigma.hom_ext _ _ fun i =>
       (Sigma.ι_comp_desc_assoc (f := X) (fun i => Sigma.ι X' (i + 1)) i _).trans <|
         (Sigma.ι_map d (i + 1)).trans (Sigma.ι_comp_desc (fun i => c i ≫ Sigma.ι F (i + 1)) i).symm
   have hz' := sigmaMap_comp_sigmaMap_eq_zero d b hd
   let ψ : ShortComplex.mk _ _ hz ⟶ ShortComplex.mk _ _ hz' :=
-    ShortComplex.homMk (Sigma.desc fun i => Sigma.ι X' (i + 1)) (𝟙 _) (𝟙 _)
+    ShortComplex.homMk (Limits.Sigma.desc fun i => Sigma.ι X' (i + 1)) (𝟙 _) (𝟙 _)
       (by simp [hs]) (by simp)
   have : Epi ψ.τ₁ := epi_sigmaDesc_ι_succ X' (isZero_zero C)
   have : IsIso ψ.τ₂ := inferInstanceAs (IsIso (𝟙 _))
@@ -348,13 +350,13 @@ def sigmaFinIsoOfIsZeroTail {C : Type*} [Category C] [HasZeroMorphisms C]
   let c : Cofan F := Cofan.mk _ fun i =>
     if hi : i < N then Sigma.ι (fun j : Fin N => F j.val) ⟨i, hi⟩ else 0
   have hc : IsColimit c := by
-    refine Cofan.IsColimit.mk c (fun t => Sigma.desc fun j : Fin N => t.inj j.val) ?_ ?_
+    refine Cofan.IsColimit.mk c (fun t => Limits.Sigma.desc fun j : Fin N => t.inj j.val) ?_ ?_
     · intro t i
       by_cases hi : i < N
       · simp [c, hi]
       · exact (hzero i (by lia)).eq_of_src _ _
     · intro t m hm
-      refine Sigma.hom_ext m (Sigma.desc fun j : Fin N => t.inj j.val) fun j => ?_
+      refine Sigma.hom_ext m (Limits.Sigma.desc fun j : Fin N => t.inj j.val) fun j => ?_
       simpa [c, j.isLt] using hm j.val
   exact hc.coconePointUniqueUpToIso (colimit.isColimit (Discrete.functor F))
 
@@ -363,40 +365,40 @@ coherent `𝒪_Y`-modules indexed by `ℕ` such that over every affine open of `
 many of them vanish. Then `⨁ A` is coherent: its restriction to an affine open is a finite
 coproduct of coherent modules, and coherence is local on `Y` by
 `AlgebraicGeometry.Modules.isCoherent_of_restrict`. -/
-theorem isCoherent_sigma_of_locally_eventually_isZero {Y : Scheme.{u}} (A : ℕ → Y.Modules)
-    (hA : ∀ i, (A i).IsCoherent)
-    (hzero : ∀ V : Y.Opens, IsAffineOpen V → ∃ N : ℕ, ∀ i, N ≤ i →
-      IsZero ((Scheme.Modules.restrictFunctor V.ι).obj (A i))) :
-    (∐ A).IsCoherent := by
+theorem isCoherent_sigma_of_locally_eventually_isZero {Y : AlgebraicGeometry.Scheme.{u}} (A : ℕ → Y.Modules)
+    (hA : ∀ i, (Root.SheafOfModules.IsCoherent (A i)))
+    (hzero : ∀ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V → ∃ N : ℕ, ∀ i, N ≤ i →
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (A i))) :
+    (Root.SheafOfModules.IsCoherent (∐ A)) := by
   refine Modules.isCoherent_of_restrict (∐ A) (fun V : Y.affineOpens => (V : Y.Opens))
-    (iSup_affineOpens_eq_top Y) fun V => ?_
+    (AlgebraicGeometry.iSup_affineOpens_eq_top Y) fun V => ?_
   obtain ⟨N, hN⟩ := hzero (V : Y.Opens) V.property
-  let R := Scheme.Modules.restrictFunctor (V : Y.Opens).ι
+  let R := AlgebraicGeometry.Scheme.Modules.restrictFunctor (V : Y.Opens).ι
   have hiso : R.obj (∐ A) ≅ ∐ fun i => R.obj (A i) :=
     preservesColimitIso R (Discrete.functor A) ≪≫
       HasColimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _)
-  have hfin : (∐ fun i : Fin N => R.obj (A i.val)).IsCoherent :=
+  have hfin : (Root.SheafOfModules.IsCoherent (∐ fun i : Fin N => R.obj (A i.val))) :=
     CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.SheafOfModules.isCoherent_sigma _ fun j =>
         CoherentAbelian.stacksIsCoherent_of_isCoherent
           (Modules.isCoherent_restrict (hM := hA j.val) (A j.val) _))
-  exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M)
+  exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M)
     ((sigmaFinIsoOfIsZeroTail (fun i => R.obj (A i)) N hN).trans hiso.symm) hfin
 
 /-! ### The higher direct images and their sums by parity -/
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The `i`-th higher direct image `R ⁱ f_* F` of a sheaf of modules, as the `i`-th right derived
 functor of the direct image on the bounded below derived category. -/
 def higherDirectImage (f : X ⟶ Y) (F : X.Modules) (i : ℕ) : Y.Modules :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F
+  ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (i : ℤ))).obj F
 
 /-- **[Stacks, Tag 02O5].** Every higher direct image of a coherent module along a proper
 morphism to a locally Noetherian scheme is coherent. This is
 `AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherent`. -/
-theorem isCoherent_higherDirectImage (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
-    (F : X.Modules) [F.IsCoherent] (i : ℕ) : (higherDirectImage f F i).IsCoherent :=
+theorem isCoherent_higherDirectImage (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) : (Root.SheafOfModules.IsCoherent (higherDirectImage f F i)) :=
   ProperCoherenceWitness.higherDirectImageIsCoherent X Y f ‹_› ‹_› F ‹_› i
 
 /-- **The higher direct images of a coherent module vanish locally in all large degrees.** Over
@@ -405,24 +407,24 @@ quasi-compact and quasi-separated with quasi-compact target, so [Stacks, Tag 01X
 degree beyond which every higher direct image along `f ∣_ V` of a quasi-coherent module vanishes;
 [Stacks, Tag 01E5] identifies those with the restrictions to `V` of the higher direct images
 along `f`. -/
-theorem exists_isZero_restrict_higherDirectImage (f : X ⟶ Y) [IsProper f] (F : X.Modules)
-    [F.IsCoherent] (V : Y.Opens) (hV : IsAffineOpen V) :
+theorem exists_isZero_restrict_higherDirectImage (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-      IsZero ((Scheme.Modules.restrictFunctor V.ι).obj (higherDirectImage f F i)) := by
-  have : IsAffine V.toScheme := hV
-  have : IsProper (f ∣_ V) := inferInstance
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (higherDirectImage f F i)) := by
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsProper (f ∣_ V) := inferInstance
   obtain ⟨N, hN⟩ :=
     Stacks.AlgebraicGeometry.HigherDirectImageQcoh.exists_isZero_rightDerived_of_isAffine_target
       (f ∣_ V)
   refine ⟨N, fun i hi => ?_⟩
-  have : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) :=
     Modules.isCoherent_restrict F _
-  have hqc : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   exact (ProjectiveCoherentImage.higherDirectImageRestrictObjIso f V F i).symm.isZero_iff.mpr
     ((Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
-      (Scheme.Modules.pushforward (f ∣_ V)) i
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).1 (hN _ hqc i hi))
+      (AlgebraicGeometry.Scheme.Modules.pushforward (f ∣_ V)) i
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).1 (hN _ hqc i hi))
 
 /-- The sum `⨁_{i ≥ 0} R ^(2i+r) f_* F` of the higher direct images of `F` in the degrees
 congruent to `r` modulo `2`; the even sum for `r = 0` and the odd sum for `r = 1`. -/
@@ -432,8 +434,8 @@ def parityDirectImageSum (f : X ⟶ Y) (F : X.Modules) (r : ℕ) : Y.Modules :=
 /-- **The even and odd sums of higher direct images are coherent.** Each summand is coherent by
 [Stacks, Tag 02O5] and, over an affine open of the target, all but finitely many vanish by
 [Stacks, Tag 01XJ]; `isCoherent_sigma_of_locally_eventually_isZero` concludes. -/
-theorem isCoherent_parityDirectImageSum (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
-    (F : X.Modules) [F.IsCoherent] (r : ℕ) : (parityDirectImageSum f F r).IsCoherent := by
+theorem isCoherent_parityDirectImageSum (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (r : ℕ) : (Root.SheafOfModules.IsCoherent (parityDirectImageSum f F r)) := by
   refine isCoherent_sigma_of_locally_eventually_isZero _
     (fun i => isCoherent_higherDirectImage f F (2 * i + r)) fun V hV => ?_
   obtain ⟨N, hN⟩ := exists_isZero_restrict_higherDirectImage f F V hV
@@ -441,33 +443,33 @@ theorem isCoherent_parityDirectImageSum (f : X ⟶ Y) [IsLocallyNoetherian Y] [I
 
 /-- The `i`-th higher direct image of a coherent module along a proper morphism, as an object of
 the category of coherent `𝒪_Y`-modules. -/
-def coherentHigherDirectImage (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
+def coherentHigherDirectImage (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) (i : ℕ) :
     Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf :=
   ⟨higherDirectImage f F.obj i,
-    have : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+    have : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
     CoherentAbelian.stacksIsCoherent_of_isCoherent (isCoherent_higherDirectImage f F.obj i)⟩
 
 /-- The sum `⨁_{i ≥ 0} R ^(2i+r) f_* F` as an object of the category of coherent
 `𝒪_Y`-modules. -/
-def parityObject (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
+def parityObject (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) (r : ℕ) :
     Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf :=
   ⟨parityDirectImageSum f F.obj r,
-    have : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+    have : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
     CoherentAbelian.stacksIsCoherent_of_isCoherent
       (isCoherent_parityDirectImageSum f F.obj r)⟩
 
 /-- The underlying sheaf of modules of `parityObject f F r` is `parityDirectImageSum f F.obj r`. -/
 @[simp]
-theorem parityObject_obj (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
+theorem parityObject_obj (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) (r : ℕ) :
     (parityObject f F r).obj = parityDirectImageSum f F.obj r :=
   rfl
 
 /-- The class `[⨁ R ²ⁱ f_* ℱ] − [⨁ R ²ⁱ⁺¹ f_* ℱ]` in `K'₀(Y)`, the value the source prescribes
 for `f_*[ℱ]`. -/
-def parityClass (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
+def parityClass (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) : CoherentKZero Y :=
   KZero.mk _ (parityObject f F 0) - KZero.mk _ (parityObject f F 1)
 
@@ -481,8 +483,8 @@ def parityClass (f : X ⟶ Y) [IsLocallyNoetherian Y] [IsProper f]
 of even and odd sums of higher direct images. This is the source's third reason for well
 definedness — the long exact sequence of the `R ⁱ f_*` — with its terms collected by the parity
 of the degree. It holds: see `hasParityHexagons`. -/
-def HasParityHexagons (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsProper f] : Prop :=
+def HasParityHexagons (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsProper f] : Prop :=
   ∀ S : ShortComplex (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf), S.ShortExact →
     Nonempty (ExactHexagon (parityObject f S.X₁ 0) (parityObject f S.X₂ 0)
       (parityObject f S.X₃ 0) (parityObject f S.X₁ 1) (parityObject f S.X₂ 1)
@@ -491,15 +493,15 @@ def HasParityHexagons (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian
 /-- **An exact hexagon of coherent modules from one of the underlying sheaves of modules.** The
 inclusion of the coherent modules is fully faithful and exact, so it reflects both the vanishing
 of a composite and the exactness of a short complex. -/
-theorem nonempty_exactHexagon_of_obj [IsLocallyNoetherian Y]
+theorem nonempty_exactHexagon_of_obj [AlgebraicGeometry.IsLocallyNoetherian Y]
     (M₀ M₁ M₂ M₃ M₄ M₅ : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
     (H : ExactHexagon M₀.obj M₁.obj M₂.obj M₃.obj M₄.obj M₅.obj) :
     Nonempty (ExactHexagon M₀ M₁ M₂ M₃ M₄ M₅) := by
   let P : ObjectProperty (SheafOfModules.{u} Y.ringCatSheaf) :=
     Stacks.SheafOfModules.coherentModules Y.ringCatSheaf
-  have : PreservesFiniteLimits P.ι := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  have : PreservesFiniteLimits P.ι := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
   have : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   have hzero : ∀ {A B C : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf}
       (a : A ⟶ B) (b : B ⟶ C), P.ι.map a ≫ P.ι.map b = 0 → a ≫ b = 0 := fun a b hab =>
     P.ι.map_injective (by rw [P.ι.map_comp, hab, P.ι.map_zero])
@@ -520,8 +522,8 @@ theorem nonempty_exactHexagon_of_obj [IsLocallyNoetherian Y]
 /-- **The higher direct images along `f` as a cohomological `δ`-functor**: the long exact
 sequence of [Stacks, Tag 05TE] for the right derived functors of the direct image, whose
 `n`-th functor is `R ⁿ f_*` on the nose. -/
-def higherDirectImageDeltaFunctor (f : X ⟶ Y) : DeltaFunctor X.Modules Y.Modules :=
-  Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (Scheme.Modules.pushforward f)
+def higherDirectImageDeltaFunctor (f : X ⟶ Y) : CategoryTheory.DeltaFunctor X.Modules Y.Modules :=
+  Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (AlgebraicGeometry.Scheme.Modules.pushforward f)
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure _)
     (Stacks.DerivedIndexing.canonicalδ _) fun _ _ => rfl
 
@@ -568,14 +570,14 @@ The image of the sequence under the inclusion is named only by being the subject
 category of coherent modules carries two descriptions of its zero morphisms, so a second,
 independent elaboration of that image can be formed over the other one, for which the inclusion
 then preserves no zero morphisms. -/
-theorem hasParityHexagons (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsProper f] : HasParityHexagons f := by
+theorem hasParityHexagons (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsProper f] : HasParityHexagons f := by
   intro S hS
   let P : ObjectProperty (SheafOfModules.{u} X.ringCatSheaf) :=
     Stacks.SheafOfModules.coherentModules X.ringCatSheaf
-  have : PreservesFiniteLimits P.ι := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  have : PreservesFiniteLimits P.ι := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
   have : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   obtain ⟨H⟩ := nonempty_exactHexagon_higherDirectImage f _ (hS.map_of_exact P.ι)
   exact nonempty_exactHexagon_of_obj (parityObject f S.X₁ 0) (parityObject f S.X₂ 0)
     (parityObject f S.X₃ 0) (parityObject f S.X₁ 1) (parityObject f S.X₂ 1)
@@ -583,8 +585,8 @@ theorem hasParityHexagons (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoethe
 
 /-- **`ℱ ↦ [E(ℱ)] − [O(ℱ)]` is additive along short exact sequences.** This is the
 exact-hexagon identity `ExactHexagon.mk_add_eq` rearranged. -/
-theorem parityClass_add_of_shortExact (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f]
+theorem parityClass_add_of_shortExact (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (S : ShortComplex (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf))
     (hS : S.ShortExact) :
     parityClass f S.X₂ = parityClass f S.X₁ + parityClass f S.X₃ := by
@@ -608,7 +610,7 @@ f_*[ℱ] = ∑ (-1)ⁱ [R ⁱ f_* ℱ] = [Rf_* ℱ] is \
 `AlgebraicGeometry.ProperPushforwardKZero.properPushforward_mk_eq_derivedClass`",
   sga "6 0 3.1",
   sga "6 X 1.1.8"]
-def properPushforward (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsProper f] :
+def properPushforward (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] :
     CoherentKZero X →+ CoherentKZero Y :=
   KZero.lift (parityClass f) (parityClass_add_of_shortExact f)
 
@@ -618,8 +620,8 @@ def properPushforward (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian
   `f_*[ℱ] = [E] − [O]`. -/
 @[stacks 0FDL "the value f_*[ℱ] = [⨁ R ²ⁱ f_* ℱ] - [⨁ R ²ⁱ⁺¹ f_* ℱ] of f_* on the class of a \
 coherent sheaf, the first assertion of the remark"]
-theorem properPushforward_mk (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsProper f]
+theorem properPushforward_mk (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
     (E O : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
     (hE : E.obj ≅ parityDirectImageSum f F.obj 0)
@@ -642,8 +644,8 @@ for every coherent `𝒪_X`-module `ℱ`, the two sums being read at any coheren
 isomorphic to them. -/
 @[stacks 0FDL "the existence and uniqueness of the map f_* : K'₀(X) ⟶ K'₀(Y) with the value the \
 remark prescribes on the class of a coherent sheaf"]
-theorem existsUnique_properPushforward (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f] :
+theorem existsUnique_properPushforward (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] :
     ∃! φ : CoherentKZero X →+ CoherentKZero Y,
       ∀ (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
         (E O : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf),
@@ -660,16 +662,17 @@ theorem existsUnique_properPushforward (f : X ⟶ Y) [IsLocallyNoetherian X]
 [Stacks, Tag 01XJ] bounds the degrees in which the higher direct images along `f` are nonzero,
 uniformly in the coherent module, so each of `⨁_{i ≥ 0} R ²ⁱ f_* ℱ` and
 `⨁_{i ≥ 0} R ²ⁱ⁺¹ f_* ℱ` has only finitely many nonzero summands. -/
-theorem exists_isZero_higherDirectImage_of_compactSpace (f : X ⟶ Y) [IsProper f]
-    [CompactSpace Y] : ∃ N : ℕ, ∀ (F : X.Modules), F.IsCoherent → ∀ i : ℕ, N ≤ i →
+theorem exists_isZero_higherDirectImage_of_compactSpace (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
+    [CompactSpace Y] : ∃ N : ℕ, ∀ (F : X.Modules), (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ, N ≤ i →
       IsZero (higherDirectImage f F i) := by
   obtain ⟨N, hN⟩ :=
     Stacks.AlgebraicGeometry.HigherDirectImageQcoh.exists_isZero_rightDerivedNat_pushforward f
   refine ⟨N, fun F hF i hi => ?_⟩
-  have : F.IsCoherent := hF
+  have : (Root.SheafOfModules.IsCoherent F) := hF
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
-    (Scheme.Modules.pushforward f) i F).1 (hN F (isQuasicoherent_of_isCoherent F) i hi)
+    (AlgebraicGeometry.Scheme.Modules.pushforward f) i F).1 (hN F (isQuasicoherent_of_isCoherent F) i hi)
 
 end AlgebraicGeometry.ProperPushforwardKZero
 
 end
+end Stacks

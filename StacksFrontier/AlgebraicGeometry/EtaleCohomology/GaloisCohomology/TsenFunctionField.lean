@@ -51,27 +51,29 @@ the function field.
 * S. Lang, *On quasi algebraic closure*, Ann. of Math. 55 (1952), 373–390.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field at the generic point of an irreducible scheme of dimension `r`, locally
 of finite type over a field `k`, has transcendence degree `r` over `k`. This is the dimension
 formula of Tag 0A21 read at the generic point. -/
 @[ega "IV 4.1.1" "special case", ega "IV 5.2.1" "special case"]
-theorem trdeg_residueField_genericPoint_eq (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IrreducibleSpace X] [LocallyOfFiniteType f] {r : ℕ}
+theorem trdeg_residueField_genericPoint_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IrreducibleSpace X] [AlgebraicGeometry.LocallyOfFiniteType f] {r : ℕ}
     (hr : topologicalKrullDim X = r) :
     letI : Algebra k (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     Algebra.trdeg k (X.residueField (genericPoint X)) = r := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   have h := topologicalKrullDim_eq_trdeg_residueField k X f (genericPoint X)
     (genericPoint_spec X)
@@ -83,11 +85,11 @@ theorem trdeg_residueField_genericPoint_eq (k : Type u) [Field k] {X : Scheme.{u
 /-- **Stacks Project, Tag 03RD (Tsen's theorem).** The function field of a variety of dimension
 `r` over an algebraically closed field `k` is a \(C_r\) field. -/
 @[stacks 03RD]
-theorem isCField_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] {r : ℕ} (hr : topologicalKrullDim X = r) :
+theorem isCField_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] {r : ℕ} (hr : topologicalKrullDim X = r) :
     IsCField X.functionField r := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   have : Algebra.EssFiniteType k (X.residueField (genericPoint X)) :=
     residueField_essFiniteType k f (genericPoint X)
@@ -97,3 +99,4 @@ theorem isCField_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

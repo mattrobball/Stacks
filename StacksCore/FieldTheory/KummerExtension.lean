@@ -12,9 +12,10 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09DX exists_root_adjoin_eq_top_of_isCyclic
 
-open IntermediateField Polynomial
+open _root_.IntermediateField _root_.Polynomial
 
 /-- Degree formula in a Kummer extension: if `L = K⟮z⟯` with `z^n ∈ K` (where `n = [L:K]`)
 and `K` contains a primitive `n`-th root of unity, then for any `d ∣ n` we have
@@ -31,7 +32,7 @@ theorem IntermediateField.finrank_pow_of_kummer
   obtain ⟨f, hf⟩ := hd
   have he0 : 0 < Module.finrank K L := Module.finrank_pos
   have hirr := irreducible_X_pow_sub_C_of_root_adjoin_eq_top ha.symm hgen
-    |>.X_pow_sub_C_of_dvd he0.ne' ⟨d, hf.trans <| mul_comm _ _⟩
+    |>(Irreducible.X_pow_sub_C_of_dvd (hez := ·) he0.ne' ⟨d, hf.trans <| mul_comm _ _⟩)
   have hmin : minpoly K (z ^ d) = X ^ f - C a := .symm <|
     minpoly.eq_of_irreducible_of_monic hirr (by simp [← pow_mul, ← hf, ← ha])
       (monic_X_pow_sub_C _ <| by grind)
@@ -102,3 +103,4 @@ theorem IntermediateField.adjoin_pow_finrank_eq_of_forall_pow_eq_one
   have hp : aeval z (X ^ d - C (⟨z ^ d, mem_adjoin_simple_self K _⟩ : F')) = 0 := by simp
   exact (natDegree_le_of_dvd (minpoly.dvd F' z hp) (X_pow_sub_C_ne_zero hd _)).trans
     (natDegree_X_pow_sub_C _).le
+end Stacks

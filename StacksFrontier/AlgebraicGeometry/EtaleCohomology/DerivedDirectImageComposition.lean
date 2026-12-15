@@ -103,7 +103,7 @@ injective objects, transported along the induced isomorphism of right derived fu
 def rightDerivedFunctorPlusCompIsoOfIso (e : F ⋙ G ≅ H) :
     H.rightDerivedFunctorPlus ≅ F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus :=
   (rightDerivedFunctorPlusIsoOfCompIso F G H e).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIso F G
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G
 
 end General
 

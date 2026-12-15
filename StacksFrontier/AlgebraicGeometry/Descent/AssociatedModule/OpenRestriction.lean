@@ -79,13 +79,15 @@ statement names the associated-module functor.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u u₁ u₂ v₁ v₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [HasBinaryProducts C] [HasBinaryProducts D]
@@ -111,10 +113,10 @@ product comparison map, whose composite with the projection is the image of the 
 public theorem comparisonComp_overComparison
     (e : Over.star X ⋙ Over.post F ≅ F ⋙ Over.star (F.obj X))
     (hleft : ∀ Y : C, (e.hom.app Y).left = prodComparison F X Y) :
-    comparisonComp φ (pushforwardOver (F.obj X)) ≫
+    comparisonComp φ (SheafOfModules.pushforwardOver (F.obj X)) ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J
           (K.over (F.obj X))).app (R'.over (F.obj X)) =
-      comparisonComp (pushforwardOver X) (overComparison φ X) := by
+      comparisonComp (SheafOfModules.pushforwardOver X) (overComparison φ X) := by
   ext : 2
   funext Y
   change φ.hom.app Y ≫ R'.obj.map (prod.snd).op ≫
@@ -130,17 +132,17 @@ public theorem comparisonComp_overComparison
 /-- Pushforward along the comparison `SheafOfModules.pushforwardOver` has a left adjoint:
 restriction to the slice is that adjoint. -/
 public instance isRightAdjoint_pushforward_pushforwardOver (Y : C) :
-    (pushforward.{v} (pushforwardOver (R := R) Y)).IsRightAdjoint :=
-  (overPushforwardOverAdj.{v} Y).isRightAdjoint
+    (SheafOfModules.pushforward.{v} (SheafOfModules.pushforwardOver (R := R) Y)).IsRightAdjoint :=
+  (SheafOfModules.overPushforwardOverAdj.{v} Y).isRightAdjoint
 
 /-- Pullback along `SheafOfModules.pushforwardOver` is restriction to the slice: the two are left
 adjoints of the same pushforward. -/
 public noncomputable def pullbackPushforwardOverIso (Y : C) :
-    pullback.{v} (pushforwardOver (R := R) Y) ≅ overFunctor.{v} R Y :=
-  Adjunction.leftAdjointUniq (pullbackPushforwardAdjunction.{v} _) (overPushforwardOverAdj.{v} Y)
+    SheafOfModules.pullback.{v} (SheafOfModules.pushforwardOver (R := R) Y) ≅ SheafOfModules.overFunctor.{v} R Y :=
+  Adjunction.leftAdjointUniq (SheafOfModules.pullbackPushforwardAdjunction.{v} _) (SheafOfModules.overPushforwardOverAdj.{v} Y)
 
-variable [(pushforward.{v} φ).IsRightAdjoint]
-  [(pushforward.{v} (overComparison φ X)).IsRightAdjoint]
+variable [(SheafOfModules.pushforward.{v} φ).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{v} (overComparison φ X)).IsRightAdjoint]
 
 /-- **Stacks 03FH (2) for a localization.**  Pullback of sheaves of modules along a morphism of
 ringed sites commutes with restriction to the slice over an object `X` of the source and the
@@ -148,18 +150,19 @@ slice over its image, provided the continuous functor preserves the binary produ
 public noncomputable def overFunctorPullbackIso
     (e : Over.star X ⋙ Over.post F ≅ F ⋙ Over.star (F.obj X))
     (hleft : ∀ Y : C, (e.hom.app Y).left = prodComparison F X Y) :
-    overFunctor.{v} R X ⋙ pullback.{v} (overComparison φ X) ≅
-      pullback.{v} φ ⋙ overFunctor.{v} R' (F.obj X) :=
+    SheafOfModules.overFunctor.{v} R X ⋙ SheafOfModules.pullback.{v} (overComparison φ X) ≅
+      SheafOfModules.pullback.{v} φ ⋙ SheafOfModules.overFunctor.{v} R' (F.obj X) :=
   Functor.isoWhiskerRight (pullbackPushforwardOverIso.{v} X).symm _ ≪≫
-    pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
-      (pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft) ≪≫
+    pullbackSquareIso.{v} (SheafOfModules.pushforwardOver X) (overComparison φ X) φ
+      (SheafOfModules.pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft) ≪≫
     Functor.isoWhiskerLeft _ (pullbackPushforwardOverIso.{v} (F.obj X))
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the small Zariski site of `S` into the big fppf category over `S` preserves
 finite limits, being representably flat. -/
@@ -276,3 +279,4 @@ public noncomputable def associatedModuleOverObjIso (V : S.Opens) (𝓕 : S.Modu
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

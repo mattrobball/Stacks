@@ -42,13 +42,15 @@ subscheme.
 * [Stacks Project, Tag 04L4](https://stacks.math.columbia.edu/tag/04L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `g : W ⟶ Spec k` be a scheme over a field and let `h : V ⟶ W` be a morphism which is
 injective on global sections.  If the invertible functions on `V` modulo the constants form a
@@ -56,21 +58,21 @@ finitely generated group, then so do the invertible functions on `W`.
 
 The induced map of quotients is injective, and a commutative group embedding in a finitely
 generated commutative group is finitely generated. -/
-theorem fg_units_quotient_of_injective_appTop (k : Type u) [Field k] {V W : Scheme.{u}}
-    (g : W ⟶ Spec (.of k)) (h : V ⟶ W) (hinj : Function.Injective h.appTop.hom)
+theorem fg_units_quotient_of_injective_appTop (k : Type u) [Field k] {V W : AlgebraicGeometry.Scheme.{u}}
+    (g : W ⟶ AlgebraicGeometry.Spec (.of k)) (h : V ⟶ W) (hinj : Function.Injective h.appTop.hom)
     (hFG : Group.FG (Γ(V, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ (h ≫ g).appTop).hom).toMonoidHom).range)) :
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (h ≫ g).appTop).hom).toMonoidHom).range)) :
     Group.FG (Γ(W, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
   have := hFG
-  set φW : k →+* Γ(W, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom with hφW
+  set φW : k →+* Γ(W, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom with hφW
   set φV : k →+* Γ(V, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (h ≫ g).appTop).hom with hφV
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (h ≫ g).appTop).hom with hφV
   set m : Γ(W, ⊤)ˣ →* Γ(V, ⊤)ˣ := Units.map h.appTop.hom.toMonoidHom with hm
   have hminj : Function.Injective m := Units.map_injective hinj
   have h1 (c : kˣ) : m (Units.map φW.toMonoidHom c) = Units.map φV.toMonoidHom c := by
     refine Units.ext ?_
-    rw [hφV, hφW, Scheme.Hom.comp_appTop, ← Category.assoc]
+    rw [hφV, hφW, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc]
     rfl
   have hle : (Units.map φW.toMonoidHom).range ≤
       ((Units.map φV.toMonoidHom).range).comap m := by
@@ -94,28 +96,28 @@ field; the scheme-theoretic image of that immersion is a closed subscheme of the
 space, hence proper over the field, and it is integral because its source is integral and maps
 onto a dense subset.  A reduced immersion is an open immersion onto its scheme-theoretic
 image. -/
-theorem exists_properVariety_model_of_isAffine (k : Type u) [Field k] {Y : Scheme.{u}}
-    [IsAffine Y] [IsIntegral Y] (g : Y ⟶ Spec (.of k)) [LocallyOfFiniteType g] :
-    ∃ (Ybar : Scheme.{u}) (p : Ybar ⟶ Spec (.of k)) (_ : IsProperVariety k p) (j : Y ⟶ Ybar)
-      (_ : IsOpenImmersion j), j ≫ p = g := by
+theorem exists_properVariety_model_of_isAffine (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g] :
+    ∃ (Ybar : AlgebraicGeometry.Scheme.{u}) (p : Ybar ⟶ AlgebraicGeometry.Spec (.of k)) (_ : IsProperVariety k p) (j : Y ⟶ Ybar)
+      (_ : AlgebraicGeometry.IsOpenImmersion j), j ≫ p = g := by
   obtain ⟨n, i, hi, hig⟩ := AlgebraicGeometry.exists_immersion_projectiveSpace g
   have := hi
-  have : QuasiSeparatedSpace (ProjectiveSpace n (Spec (.of k))) :=
-    quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n (Spec (.of k)) ↘ Spec (.of k))
-  have : IsOpenImmersion i.toImage := isOpenImmersion_toImage i (.inr inferInstance)
+  have : QuasiSeparatedSpace (ProjectiveSpace n (AlgebraicGeometry.Spec (.of k))) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsOpenImmersion i.toImage := isOpenImmersion_toImage i (.inr inferInstance)
   have : IrreducibleSpace i.image := by
     refine (irreducibleSpace_def _).mpr ?_
     rw [Set.top_eq_univ, ← i.toImage.denseRange.closure_range]
     have himg := ((IrreducibleSpace.isIrreducible_univ Y).image _
       i.toImage.continuous.continuousOn).closure
     rwa [Set.image_univ] at himg
-  have : IsIntegral i.image := isIntegral_of_irreducibleSpace_of_isReduced _
-  set q : i.image ⟶ Spec (.of k) :=
-    i.imageι ≫ (ProjectiveSpace n (Spec (.of k)) ↘ Spec (.of k)) with hq
-  have : IsProper q := by rw [hq]; infer_instance
+  have : AlgebraicGeometry.IsIntegral i.image := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
+  set q : i.image ⟶ AlgebraicGeometry.Spec (.of k) :=
+    i.imageι ≫ (ProjectiveSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) with hq
+  have : AlgebraicGeometry.IsProper q := by rw [hq]; infer_instance
   have : IsVariety k q := IsVariety.mk
   refine ⟨i.image, q, IsProperVariety.mk, i.toImage, inferInstance, ?_⟩
-  rw [hq, ← Category.assoc, Scheme.Hom.toImage_imageι]
+  rw [hq, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   exact hig
 
 /-- **Stacks Tag 04L5 for an affine normal scheme.** Let `k` be an algebraically closed field and
@@ -125,15 +127,15 @@ global functions on `Y` modulo the constants form a finitely generated group.
 The scheme `Y` is an open subscheme of a proper variety over `k` and is normal, so this is
 Tag 04L4. -/
 theorem fg_units_quotient_of_isAffine_isNormal (k : Type u) [Field k] [IsAlgClosed k]
-    {Y : Scheme.{u}} [IsAffine Y] [IsIntegral Y] [IsNormal Y] (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType g] :
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType g] :
     Group.FG (Γ(Y, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
   obtain ⟨Ybar, p, hp, j, hj, hjp⟩ := exists_properVariety_model_of_isAffine k g
   have := hp
   have := hj
   have hFG : Group.FG (Γ(Y, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ p).appTop).hom).toMonoidHom).range) :=
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ p).appTop).hom).toMonoidHom).range) :=
     fg_units_quotient_of_isOpenImmersion_into_properVariety k p j
   rw [hjp] at hFG
   exact hFG
@@ -145,22 +147,22 @@ on `X` modulo the constants form a finitely generated group.
 Restriction to a nonempty affine open is injective on global sections, because a nonempty open of
 an integral scheme is scheme-theoretically dense, and such an open is again normal, integral and
 locally of finite type over `k`. -/
-theorem fg_units_quotient_of_isNormal (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    [IsIntegral X] [IsNormal X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+theorem fg_units_quotient_of_isNormal (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨y, -⟩ := X.affineCover.covers x
   have : Nonempty (X.affineCover.X (X.affineCover.idx x)) := ⟨y⟩
-  have : IsIntegral (X.affineCover.X (X.affineCover.idx x)) :=
-    isIntegral_of_isOpenImmersion (X.affineCover.f (X.affineCover.idx x))
+  have : AlgebraicGeometry.IsIntegral (X.affineCover.X (X.affineCover.idx x)) :=
+    AlgebraicGeometry.isIntegral_of_isOpenImmersion (X.affineCover.f (X.affineCover.idx x))
   have : IsNormal (X.affineCover.X (X.affineCover.idx x)) :=
     isNormal_of_iso (X.affineCover.f (X.affineCover.idx x)).isoOpensRange
-  have : IsDominant (X.affineCover.f (X.affineCover.idx x)) :=
+  have : AlgebraicGeometry.IsDominant (X.affineCover.f (X.affineCover.idx x)) :=
     ⟨IsOpenMap.denseRange_of_isPreirreducibleSpace _
       (X.affineCover.f (X.affineCover.idx x)).isOpenEmbedding.isOpenMap⟩
-  have := IsSchemeTheoreticallyDominant.of_isDominant
+  have := AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant
     (X.affineCover.f (X.affineCover.idx x))
   refine fg_units_quotient_of_injective_appTop k f (X.affineCover.f (X.affineCover.idx x))
     (fun a b hab => (X.affineCover.f (X.affineCover.idx x)).app_injective ⊤ hab) ?_
@@ -176,22 +178,23 @@ type over `k`, and `ν` is dominant, hence injective on global sections; so the 
 from the normal case. -/
 @[stacks 04L5]
 theorem fg_units_quotient_of_locallyOfFiniteType (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    let φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    let φ : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map φ.toMonoidHom).range) := by
   intro φ
   have hfin := finite_irreducibleComponents_of_isIntegral X
   have := Scheme.quasiCompactFromGenericPointResidueFields X hfin
   have := Scheme.quasiSeparatedFromGenericPointResidueFields X
-  have : IsFinite (X.normalization hfin) :=
+  have : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization X hfin)) :=
     normalization_isFinite X (isJapaneseScheme_of_isNagataScheme X
       (isNagataScheme_of_locallyOfFiniteType_over_field k f))
-  have : IsNormal (X.normalizationScheme hfin) := Scheme.isNormal_normalizationScheme X hfin
-  refine fg_units_quotient_of_injective_appTop k f (X.normalization hfin)
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) := Scheme.isNormal_normalizationScheme X hfin
+  refine fg_units_quotient_of_injective_appTop k f ((AlgebraicGeometry.Scheme.normalization X hfin))
     (fun a b hab => Stacks.AlgebraicGeometry.Normalization.injective_fromNormalization_app
       (Scheme.fromGenericPointResidueFields X) ⊤ hab) ?_
-  exact fg_units_quotient_of_isNormal k (X.normalization hfin ≫ f)
+  exact fg_units_quotient_of_isNormal k ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

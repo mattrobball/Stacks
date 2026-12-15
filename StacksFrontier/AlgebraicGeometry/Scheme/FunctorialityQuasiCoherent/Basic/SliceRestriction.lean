@@ -37,6 +37,7 @@ presentations transport along this identification.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open AlgebraicGeometry
 
@@ -517,6 +518,7 @@ section OverRestrictBridge
 open TopologicalSpace Topology
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (U : X.Opens)
 
@@ -561,7 +563,7 @@ two ring-sheaf comparison morphisms agree, so the identification is `pushforward
 `pushforwardCongr`. -/
 private noncomputable abbrev overRestrictFunctorIso :
     (SheafOfModules.pushforward (S := X.ringCatSheaf.over U) (𝟙 _)) ⋙
-        (overRestrictEquiv U).functor ≅ restrictFunctor U.ι :=
+        (overRestrictEquiv U).functor ≅ AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι :=
   Scheme.Modules.overFunctorEquiv U
 
 /-- **The slice-to-geometric isomorphism on an object** (step 4): for a sheaf of modules
@@ -572,7 +574,7 @@ restriction `(restrictFunctor U.ι).obj M`. This is the object-level form of
 restriction as the pullback `U.ι^* M`. the load-bearing slice-touching ingredient of
 the the affine case transport that statement. -/
 private noncomputable def overRestrictIso (M : X.Modules) :
-    (overRestrictFunctor U).obj (M.over U) ≅ (restrictFunctor U.ι).obj M :=
+    (overRestrictFunctor U).obj (M.over U) ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M :=
   (overRestrictFunctorIso U).app M
 
 /-- **The slice-to-geometric isomorphism in pullback form** (the affine case, C, step 4'): the
@@ -584,7 +586,7 @@ presentation of `M.over U` transports into a presentation of the geometric pullb
 private noncomputable def overRestrictPullbackIso (M : X.Modules) :
     @Iso (SheafOfModules.{u} U.toScheme.ringCatSheaf) _
       ((overRestrictFunctor U).obj (M.over U)) ((Scheme.Modules.pullback U.ι).obj M) :=
-  overRestrictIso U M ≪≫ (restrictFunctorIsoPullback U.ι).app M
+  overRestrictIso U M ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M
 
 end Scheme.Modules
 
@@ -651,6 +653,7 @@ private theorem isIso_unitToPushforwardObjUnit_of_isIso' {C : Type u} [Category.
   exact this
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -718,3 +721,4 @@ end Scheme.Modules
 end SliceGeometricPresentation
 
 end AlgebraicGeometry
+end Stacks

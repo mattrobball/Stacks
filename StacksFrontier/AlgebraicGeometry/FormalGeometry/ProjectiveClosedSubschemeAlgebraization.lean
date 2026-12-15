@@ -63,14 +63,16 @@ projective by `AlgebraicGeometry.IsProjectiveMorphism.isProjective`. The source'
 * [Stacks Project, Tag 0896](https://stacks.math.columbia.edu/tag/0896)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0899, for a projective morphism.** Let `A` be a Noetherian ring complete
 with respect to an ideal `I`, let `f : X ⟶ Spec A` be projective and write
@@ -86,25 +88,25 @@ No hypothesis beyond the source's is made; the existence theorem the source invo
 properness of `Z₀` over the base, which the source assumes, holds automatically. -/
 public theorem exists_closedImmersion_algebraization_of_isProjective
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsProjective f)
-    (Z : ℕ → Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : AlgebraicGeometry.IsProjective f)
+    (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n))
-    (hclosed : IsClosedImmersion (j 0)) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
-      IsClosedImmersion g ∧
+    (hclosed : AlgebraicGeometry.IsClosedImmersion (j 0)) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
+      AlgebraicGeometry.IsClosedImmersion g ∧
       (∀ n, IsPullback (k n) (j n ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
         (adicThickeningι A I n)) ∧
       (∀ n, k n ≫ g = j n ≫ pullback.fst f (adicThickeningι A I n)) ∧
       ∀ n, t n ≫ k (n + 1) = k n := by
-  have hclosed_all : ∀ n, IsClosedImmersion (j n) :=
+  have hclosed_all : ∀ n, AlgebraicGeometry.IsClosedImmersion (j n) :=
     isClosedImmersion_of_isPullback_adicBaseChangeSucc A I f j t hcart hclosed
-  let : IsProper f := hf.isProper
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsProper f := hf.isProper
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : (Stacks.Algebraization.completionFunctor X (baseIdealSheaf A I f)).IsEquivalence :=
     Stacks.Algebraization.isEquivalence_completionFunctor_of_isProjective_of_vanishing A I f hf
   let p (n : ℕ) := pullback.fst f (adicThickeningι A I n)
   let c (n : ℕ) : Z n ⟶ X := j n ≫ p n
-  have hc (n : ℕ) : IsClosedImmersion (c n) := by
+  have hc (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (c n) := by
     have := hclosed_all n
     infer_instance
   have hJ (n : ℕ) : (c n).ker = baseIdealSheaf A I f ^ (n + 1) ⊔ (c (n + 1)).ker := by
@@ -114,14 +116,14 @@ public theorem exists_closedImmersion_algebraization_of_isProjective
     (baseIdealSheaf A I f) (fun n => (c n).ker) hJ
   let g := K.subschemeι
   have hKle (n : ℕ) : g.ker ≤ (c n).ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, hK n]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, hK n]
     exact le_sup_left
-  let k (n : ℕ) : Z n ⟶ K.subscheme := IsClosedImmersion.lift g (c n) (hKle n)
-  have hkg (n : ℕ) : k n ≫ g = c n := IsClosedImmersion.lift_fac _ _ _
+  let k (n : ℕ) : Z n ⟶ K.subscheme := AlgebraicGeometry.IsClosedImmersion.lift g (c n) (hKle n)
+  have hkg (n : ℕ) : k n ≫ g = c n := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hsq (n : ℕ) : IsPullback (k n) (j n) g (p n) := by
     have := hc n
     refine isPullback_of_ker_eq_sup (c n) g (p n) (k n) (j n) (hkg n) rfl ?_
-    rw [Scheme.IdealSheafData.ker_subschemeι, ker_pullback_fst_adicThickeningι, ← hK n]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ker_pullback_fst_adicThickeningι, ← hK n]
   refine ⟨K.subscheme, g, k, inferInstance,
     fun n => (hsq n).paste_vert (IsPullback.of_hasPullback f (adicThickeningι A I n)), hkg,
     fun n => ?_⟩
@@ -133,3 +135,4 @@ public theorem exists_closedImmersion_algebraization_of_isProjective
 end AlgebraicGeometry
 
 end
+end Stacks

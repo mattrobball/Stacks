@@ -43,18 +43,20 @@ No covering condition is needed for either statement; it enters only when proper
 glued submodule are deduced from properties of its restrictions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Restrict
 
@@ -237,8 +239,8 @@ theorem etaleSubmoduleAlong_restrict {Z : AlgebraicSpaces B S hS} (k : Y ⟶ Z)
 theorem isQuasicoherentOnSite_etaleSubmoduleCongr_iff {a b : Y ⟶ X} (hab : a = b)
     (ha : IsEtale B S hS a.hom) (hb : IsEtale B S hS b.hom)
     (N : ((etaleModulePullback.{u, u} B S hS a ha).obj M).Submodule) :
-    (etaleSubmoduleCongr B S hS hab ha hb N).toSheafOfModules.IsQuasicoherentOnSite ↔
-      N.toSheafOfModules.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (etaleSubmoduleCongr B S hS hab ha hb N).toSheafOfModules) ↔
+      (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) := by
   subst hab
   exact Iff.rfl
 
@@ -365,3 +367,4 @@ end Glue
 end AlgebraicGeometry.Space
 
 end
+end Stacks

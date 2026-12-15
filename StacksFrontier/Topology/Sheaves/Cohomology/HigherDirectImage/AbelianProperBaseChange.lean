@@ -214,7 +214,7 @@ theorem isClosedMap_baseChange (hcart : IsPullback g' f' f g)
     IsClosedMap (f'.hom : X' → Y') := by
   have hclosed : IsClosedMap
       (Function.Pullback.fst : Function.Pullback (g.hom : Y' → Y) (f.hom : X → Y) → Y') :=
-    hf.2.isUniversallyClosedMap Y' (g.hom : Y' → Y) g.hom.continuous
+    (Stacks.IsProperMap.isUniversallyClosedMap hf.2 Y' (g.hom : Y' → Y) g.hom.continuous)
   have hcomp : (f'.hom : X' → Y')
       = Function.Pullback.fst ∘ (pullbackHomeo f f' g g' hcart) := by
     funext q
@@ -281,8 +281,8 @@ separated fibres. -/
 theorem rightAcyclic_pushforward_pullback_of_injective (hcart : IsPullback g' f' f g)
     (hf : IsSeparatedMap (f.hom : X → Y) ∧ IsProperMap (f.hom : X → Y))
     (I : TopCat.Sheaf AddCommGrpCat.{u} X) (hI : Injective I) :
-    (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f').rightAcyclic
-      ((TopCat.Sheaf.pullback AddCommGrpCat.{u} g').obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f')
+      ((TopCat.Sheaf.pullback AddCommGrpCat.{u} g').obj I)) := by
   have _hinj := hI
   have _hei : EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{u} X') :=
     Stacks.Topology.enoughInjectives_sheafOpens.{u, u} X'

@@ -125,7 +125,7 @@ theorem bijective_productMap (U : X.Opens) (V : Y.Opens) (W : P.Opens) (hU : IsA
     have := congrArg CommRingCat.Hom.hom (baseRingHom_comp_appLE q g V W (hWUV ▸ inf_le_right))
     rw [CommRingCat.hom_comp, ← H.w] at this
     exact this.symm)
-  have hpush := isPushout_appLE_of_isPullback_of_isAffineOpen H ⊤ (isAffineOpen_top _) V hV
+  have hpush := AlgebraicGeometry.isPushout_appLE_of_isPullback_of_isAffineOpen H ⊤ (isAffineOpen_top _) V hV
     (by simp) U hU (by simp) W hWUV hW
   have hps : Algebra.IsPushout A Γ(X, U) Γ(Y, V) Γ(P, W) := by
     refine (CommRingCat.isPushout_iff_isPushout (R := A) (R' := Γ(X, U)) (S := Γ(Y, V))
@@ -923,7 +923,7 @@ private theorem appLE_appLE_apply_of_comp_eq_id {S P : Scheme.{u}} (j : S ⟶ P)
     (hj : j ≫ p = 𝟙 S) (O : S.Opens) (W : P.Opens) (h : W ≤ p ⁻¹ᵁ O) (hle : O ≤ j ⁻¹ᵁ W)
     (x : Γ(S, O)) : (j.appLE W O hle).hom ((p.appLE O W h).hom x) = x := by
   have e := Scheme.Hom.appLE_comp_appLE j p O W O h hle
-  rw [Scheme.Hom.appLE_congr_hom hj O O _ le_rfl] at e
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_congr_hom hj O O _ le_rfl] at e
   exact (congrArg (fun φ => φ.hom x) e).trans (id_appLE_apply _ _ x)
 
 /-- If `j ≫ p = s ≫ y` with `y` a rational point, restricting along `p` and then along `j` factors
@@ -937,7 +937,7 @@ private theorem appLE_appLE_apply_of_comp_eq {S P T : Scheme.{u}} (s : S ⟶ Spe
         ((y.appLE V ⊤ hy).hom x)) := by
   have e := Scheme.Hom.appLE_comp_appLE j p V W O h hle
   have e' := Scheme.Hom.appLE_comp_appLE s y V ⊤ O hy le_top
-  rw [Scheme.Hom.appLE_congr_hom hj V O _
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_congr_hom hj V O _
     (by rw [← hj]; exact hle.trans (j.preimage_mono h))] at e
   exact (congrArg (fun φ => φ.hom x) (e.trans e'.symm)).trans (appLE_eq_baseRingHom s _ le_top _)
 

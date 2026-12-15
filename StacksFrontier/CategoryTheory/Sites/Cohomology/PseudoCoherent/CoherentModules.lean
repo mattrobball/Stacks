@@ -76,13 +76,15 @@ used for the small étale site of an algebraic space.
 * [Stacks Project, Tag 09V8](https://stacks.math.columbia.edu/tag/09V8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Free
 
@@ -210,3 +212,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -68,6 +68,7 @@ a unit changes nothing about divisibility, so `a ∣ b` in `A` already gives
 `a / m ∣ b / n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {A : Type*} [CommRing A] [IsDomain A] [ValuationRing A]
@@ -227,3 +228,4 @@ theorem mem_residueValuationSubring' {A' : ValuationSubring L}
   Iff.rfl
 
 end
+end Stacks

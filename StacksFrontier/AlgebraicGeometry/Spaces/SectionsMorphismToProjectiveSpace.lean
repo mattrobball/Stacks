@@ -48,17 +48,19 @@ checks below rely on not unfolding them.
 * [Stacks Project, Tag 0D3A](https://stacks.math.columbia.edu/tag/0D3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Projective `r`-space over an object `Y` of the site, as an object of the site.** -/
 def projectiveSpaceOverSiteObject (Y : BigFppfOver B S hS) (r : ℕ) : BigFppfOver B S hS :=
@@ -105,19 +107,19 @@ theorem comp_projectiveSpaceOverSiteHom {Y T T' : BigFppfOver B S hS} (r : ℕ) 
     Category.assoc, Stacks.AmpleProjectiveImmersion.liftOver_snd]
 
 /-- The sections map of a morphism of modules on a scheme is its value on sections. -/
-theorem scheme_modules_hom_app_apply {Z : Scheme.{u}} {P Q : Z.Modules} (φ : P ⟶ Q)
-    (U : Z.Opens) (x : Γ(P, U)) : Scheme.Modules.Hom.app φ U x = φ.val.app (op U) x :=
+theorem scheme_modules_hom_app_apply {Z : AlgebraicGeometry.Scheme.{u}} {P Q : Z.Modules} (φ : P ⟶ Q)
+    (U : Z.Opens) (x : Γ(P, U)) : AlgebraicGeometry.Scheme.Modules.Hom.app φ U x = φ.val.app (op U) x :=
   rfl
 
 /-- A value of a morphism out of a pullback on a pulled back section, read on its sections map. -/
-theorem hom_app_pullbackGlobalSections_of_val {Z Z' : Scheme.{u}} (f : Z' ⟶ Z) (F : Z.Modules)
-    (G : Z'.Modules) (c : (Scheme.Modules.pullback f).obj F ⟶ G) (x : Γ(F, ⊤)) (y : Γ(G, ⊤))
+theorem hom_app_pullbackGlobalSections_of_val {Z Z' : AlgebraicGeometry.Scheme.{u}} (f : Z' ⟶ Z) (F : Z.Modules)
+    (G : Z'.Modules) (c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj F ⟶ G) (x : Γ(F, ⊤)) (y : Γ(G, ⊤))
     (h : c.val.app (op ⊤) (pullbackGlobalSections f F x) = y) :
-    Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections f F x) = y :=
+    AlgebraicGeometry.Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections f F x) = y :=
   h
 
 /-- The coordinates of the pullback of a generating pair. -/
-theorem pullbackTuple_coord_eq {Z Z' : Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
+theorem pullbackTuple_coord_eq {Z Z' : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
     (t : Stacks.ProjectiveSpaceModuli.GeneratingTuple Z r) (i : Fin (r + 1)) :
     (Stacks.ProjectiveSpaceModuli.pullbackTuple h t).coord i =
       pullbackGlobalSections h t.bundle (t.coord i) :=
@@ -125,50 +127,50 @@ theorem pullbackTuple_coord_eq {Z Z' : Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
 
 /-- **A comparison carrying pulled back coordinates to coordinates identifies two generating
 pairs**, the pullback of the first and the second, in the sense of Stacks 01NE. -/
-theorem isomorphic_pullbackTuple_of_comparison {Z Z' : Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
+theorem isomorphic_pullbackTuple_of_comparison {Z Z' : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
     (t : Stacks.ProjectiveSpaceModuli.GeneratingTuple Z r)
     (t' : Stacks.ProjectiveSpaceModuli.GeneratingTuple Z' r)
-    (c : (Scheme.Modules.pullback h).obj t.bundle ⟶ t'.bundle) (hc : IsIso c)
-    (hcoord : ∀ i, Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections h t.bundle (t.coord i)) =
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback h).obj t.bundle ⟶ t'.bundle) (hc : IsIso c)
+    (hcoord : ∀ i, AlgebraicGeometry.Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections h t.bundle (t.coord i)) =
       t'.coord i) :
     Stacks.ProjectiveSpaceModuli.Isomorphic (Stacks.ProjectiveSpaceModuli.pullbackTuple h t) t' :=
   ⟨@asIso _ _ _ _ c hc, hcoord⟩
 
 /-- `AlgebraicGeometry.Space.isomorphic_pullbackTuple_of_comparison` for pairs given by their
 components. -/
-theorem isomorphic_pullbackTuple_mk_of_comparison {Z Z' : Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
+theorem isomorphic_pullbackTuple_mk_of_comparison {Z Z' : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (h : Z' ⟶ Z)
     (P : Z.Modules) (hP : Stacks.Ample.IsInvertibleModule Z P) (σ : Fin (r + 1) → Γ(P, ⊤))
     (hσ : Stacks.ProjectiveFromSections.GeneratesStalks σ)
     (P' : Z'.Modules) (hP' : Stacks.Ample.IsInvertibleModule Z' P') (σ' : Fin (r + 1) → Γ(P', ⊤))
     (hσ' : Stacks.ProjectiveFromSections.GeneratesStalks σ')
-    (c : (Scheme.Modules.pullback h).obj P ⟶ P') (hc : IsIso c)
-    (hcoord : ∀ i, Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections h P (σ i)) = σ' i) :
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback h).obj P ⟶ P') (hc : IsIso c)
+    (hcoord : ∀ i, AlgebraicGeometry.Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections h P (σ i)) = σ' i) :
     Stacks.ProjectiveSpaceModuli.Isomorphic
       (Stacks.ProjectiveSpaceModuli.pullbackTuple h ⟨P, hP, σ, hσ⟩) ⟨P', hP', σ', hσ'⟩ :=
   isomorphic_pullbackTuple_of_comparison h _ _ c hc hcoord
 
 /-- **Moving a pulled back section across identifications of the two modules.** -/
-theorem hom_app_comp_pullbackGlobalSections {Z Z' : Scheme.{u}} (f : Z' ⟶ Z)
+theorem hom_app_comp_pullbackGlobalSections {Z Z' : AlgebraicGeometry.Scheme.{u}} (f : Z' ⟶ Z)
     {A A₀ : Z.Modules} {A' A₀' : Z'.Modules} (e : A ≅ A₀) (e' : A' ≅ A₀')
-    (c : (Scheme.Modules.pullback f).obj A₀ ⟶ A₀') (σ : Γ(A₀, ⊤)) (σ' : Γ(A₀', ⊤))
-    (hc : Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections f A₀ σ) = σ') :
-    Scheme.Modules.Hom.app ((Scheme.Modules.pullback f).map e.hom ≫ c ≫ e'.inv) ⊤
-        (pullbackGlobalSections f A (Scheme.Modules.Hom.app e.inv ⊤ σ)) =
-      Scheme.Modules.Hom.app e'.inv ⊤ σ' := by
-  have h1 := congrArg (fun φ ↦ φ (Scheme.Modules.Hom.app e.inv ⊤ σ))
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A₀ ⟶ A₀') (σ : Γ(A₀, ⊤)) (σ' : Γ(A₀', ⊤))
+    (hc : AlgebraicGeometry.Scheme.Modules.Hom.app c ⊤ (pullbackGlobalSections f A₀ σ) = σ') :
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullback f).map e.hom ≫ c ≫ e'.inv) ⊤
+        (pullbackGlobalSections f A (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤ σ)) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app e'.inv ⊤ σ' := by
+  have h1 := congrArg (fun φ ↦ φ (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤ σ))
     (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality_app f e.hom)
   simp only [ConcreteCategory.comp_apply] at h1
-  have h2 : Scheme.Modules.Hom.app e.hom ⊤ (Scheme.Modules.Hom.app e.inv ⊤ σ) = σ := by
-    rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.inv_hom_id]
+  have h2 : AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤ σ) = σ := by
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.inv_hom_id]
     rfl
-  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
     ConcreteCategory.comp_apply, h1, h2, hc]
 
 /-- An isomorphism of modules preserves the nonvanishing locus of a global section, on the sections
 map of the isomorphism. -/
-theorem nonvanishingLocus_hom_app_iso {Z : Scheme.{u}} {A A' : Z.Modules} (e : A ≅ A')
+theorem nonvanishingLocus_hom_app_iso {Z : AlgebraicGeometry.Scheme.{u}} {A A' : Z.Modules} (e : A ≅ A')
     (t : Γ(A, ⊤)) :
-    Stacks.Ample.nonvanishingLocus A' (Scheme.Modules.Hom.app e.hom ⊤ t) =
+    Stacks.Ample.nonvanishingLocus A' (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ t) =
       Stacks.Ample.nonvanishingLocus A t :=
   AlgebraicGeometry.Cube.nonvanishingLocus_hom_app_top_of_iso e t
 
@@ -190,7 +192,7 @@ theorem nonvanishingLocus_pointBundleSection (T : BigFppfOver B S hS)
   exact nonvanishingLocus_hom_app_iso (pointBundleIso B S hS M T k).symm _
 
 /-- For `M` quasi-coherent the comparison of the opaque readings is an isomorphism. -/
-theorem isIso_pointBundleComparison (hM : M.IsQuasicoherentOnSite) {T T' : BigFppfOver B S hS}
+theorem isIso_pointBundleComparison (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {T T' : BigFppfOver B S hS}
     (h : T' ⟶ T) (k : representedAlgebraicSpace B S hS T ⟶ X)
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k') :
     IsIso (pointBundleComparison B S hS M h k k' e) := by
@@ -205,7 +207,7 @@ theorem pointModuleComparison_app_pullbackGlobalSections
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k')
     (σ : (globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj M) :
-    Scheme.Modules.Hom.app (pointModuleComparison B S hS M h k k' e) ⊤
+    AlgebraicGeometry.Scheme.Modules.Hom.app (pointModuleComparison B S hS M h k k' e) ⊤
         (pullbackGlobalSections ((BigFppfOver.toScheme B S hS).map h)
           (pointModule B S hS M T k) (pointGlobalSection B S hS M T k σ)) =
       pointGlobalSection B S hS M T' k' σ :=
@@ -219,7 +221,7 @@ theorem pointBundleComparison_app_pullbackGlobalSections
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k')
     (σ : (globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj M) :
-    Scheme.Modules.Hom.app (pointBundleComparison B S hS M h k k' e) ⊤
+    AlgebraicGeometry.Scheme.Modules.Hom.app (pointBundleComparison B S hS M h k k' e) ⊤
         (pullbackGlobalSections ((BigFppfOver.toScheme B S hS).map h) (pointBundle B S hS M T k)
           (pointBundleSection B S hS M T k σ)) =
       pointBundleSection B S hS M T' k' σ := by
@@ -236,7 +238,7 @@ variable (hinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.
 
 include hinv in
 /-- An invertible module on an algebraic space is quasi-coherent on the site. -/
-theorem isQuasicoherentOnSite_of_isInvertible' : M.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_of_isInvertible' : (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_isInvertible B S hS X M hinv.toAlgebraicGeometry
 
 include hinv in
@@ -388,3 +390,4 @@ end Tuple
 end AlgebraicGeometry.Space
 
 end
+end Stacks

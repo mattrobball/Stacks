@@ -77,10 +77,10 @@ Two lemmas about the square-zero extension are restated here fully applied, as
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.SheafOfModules (sqZeroPresheaf sqZeroSheaf sqZeroProj sqZeroInl
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sqZeroPresheaf sqZeroSheaf sqZeroProj sqZeroInl
   moduleSections)
-open AlgebraicGeometry.RingedSpaceThickening
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening
 
 universe u
 

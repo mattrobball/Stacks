@@ -97,15 +97,17 @@ Crossing between the two needs two things, of which only one is here.
   associated-module functor of the small étale site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section ChartMono
 
@@ -231,3 +233,4 @@ end ChartMono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

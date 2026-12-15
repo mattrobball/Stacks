@@ -44,15 +44,17 @@ affine open in the zero locus of the ideal of sections there.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace Opposite Stacks.RelativeProj
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The graded ring of local sections of the Rees algebra
 
@@ -117,11 +119,11 @@ section attached to the unit, since every homogeneous element of positive degree
 it. -/
 private lemma basicOpen_degreeOne_eq_top (I : X.IdealSheafData) (U : X.affineOpens)
     (a : ↥(I.ideal U)) (ha : (a : X.presheaf.obj (op U.val)) = 1) :
-    Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+    AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
       ((reesDegreeOne I U a) : (reesSituation I).sectionRing U.val) = ⊤ := by
   ext x
   refine iff_of_true ?_ (by simp)
-  rw [SetLike.mem_coe, Proj.mem_basicOpen]
+  rw [SetLike.mem_coe, AlgebraicGeometry.Proj.mem_basicOpen]
   intro ht
   refine x.not_irrelevant_le ?_
   rw [HomogeneousIdeal.irrelevant_le]
@@ -166,7 +168,7 @@ public theorem isIso_projInclusionToOpen_of_ideal_eq_top (I : X.IdealSheafData)
         (Localization.Away (a : X.presheaf.obj (op U.val)))))) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (bijective_algebraMap_affineBlowupAlgebra _ _ ha _)
-  have hchart : IsIso ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+  have hchart : IsIso ((AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
       ((reesDegreeOne I U a) : (reesSituation I).sectionRing U.val)).ι ≫
       (reesSituation I).projInclusionToOpen U.val U.property) := by
     refine (isIso_comp_left_iff (affineBlowupStandardOpenIso I U a).hom _).mp ?_
@@ -175,7 +177,7 @@ public theorem isIso_projInclusionToOpen_of_ideal_eq_top (I : X.IdealSheafData)
   rw [basicOpen_degreeOne_eq_top I U a ha] at hchart
   have htop : IsIso ((⊤ : (AlgebraicGeometry.Proj
       ((reesSituation I).sectionRingGrading U.val)).Opens).ι) := by
-    change IsIso (Scheme.topIso _).hom
+    change IsIso (AlgebraicGeometry.Scheme.topIso _).hom
     infer_instance
   exact (isIso_comp_left_iff _ _).mp hchart
 
@@ -188,7 +190,7 @@ private lemma isIso_blowUpToBase_restrict_affine (I : X.IdealSheafData) (U : X.a
   have hp : IsIso ((reesSituation I).projInclusionToOpen U.val U.property) :=
     isIso_projInclusionToOpen_of_ideal_eq_top I U hI
   have hC := Situation.relativeProjChart_isPullback (reesSituation I) U
-  have hR := isPullback_morphismRestrict (blowUpToBase I) U.val
+  have hR := AlgebraicGeometry.isPullback_morphismRestrict (blowUpToBase I) U.val
   rw [← hC.flip.isoIsPullback_inv_fst _ _ hR]
   exact IsIso.comp_isIso' (Iso.isIso_inv _) hp
 
@@ -198,7 +200,7 @@ sections there, so that zero locus is empty. -/
 private lemma ideal_eq_top_of_subset_compl_support (I : X.IdealSheafData) (U : X.affineOpens)
     (h : (U.val : Set X) ⊆ (I.support : Set X)ᶜ) : I.ideal U = ⊤ := by
   have hzl : X.zeroLocus (U := U.val) (I.ideal U : Set _) ∩ (U.val : Set X) = ∅ := by
-    rw [← Scheme.IdealSheafData.coe_support_inter I U, Set.eq_empty_iff_forall_notMem]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.coe_support_inter I U, Set.eq_empty_iff_forall_notMem]
     rintro z ⟨hz1, hz2⟩
     exact h hz2 hz1
   exact PrimeSpectrum.zeroLocus_empty_iff_eq_top.mp (Set.image_eq_empty.mp
@@ -207,13 +209,13 @@ private lemma ideal_eq_top_of_subset_compl_support (I : X.IdealSheafData) (U : X
 /-- Being an isomorphism over an open of the target is local on that open: if a family of opens of
 `W` covers it and the morphism is an isomorphism over the image in the target of each member, then
 it is an isomorphism over `W`. -/
-public lemma isIso_morphismRestrict_of_iSup {Y Z : Scheme.{u}} (f : Y ⟶ Z) (W : Z.Opens)
+public lemma isIso_morphismRestrict_of_iSup {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) (W : Z.Opens)
     {ι : Type u} (V : ι → W.toScheme.Opens) (hV : iSup V = ⊤)
     (h : ∀ i, IsIso (f ∣_ (W.ι ''ᵁ V i))) : IsIso (f ∣_ W) := by
-  have hiso : MorphismProperty.isomorphisms Scheme (f ∣_ W) := by
-    refine IsZariskiLocalAtTarget.of_iSup_eq_top V hV fun i => ?_
-    exact ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (morphismRestrictRestrict f W (V i))).mpr (h i)
+  have hiso : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme (f ∣_ W) := by
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top V hV fun i => ?_
+    exact ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.morphismRestrictRestrict f W (V i))).mpr (h i)
   exact hiso
 
 /-- **The blowup morphism is an isomorphism over any open disjoint from the center.** The affine
@@ -222,11 +224,11 @@ public theorem isIso_blowUpToBase_restrict_of_subset_compl_support (I : X.IdealS
     (W : X.Opens) (hW : (W : Set X) ⊆ (I.support : Set X)ᶜ) :
     IsIso (blowUpToBase I ∣_ W) := by
   refine isIso_morphismRestrict_of_iSup _ W (fun V : W.toScheme.affineOpens => V.val)
-    (iSup_affineOpens_eq_top _) fun V => ?_
-  have haff : IsAffineOpen (W.ι ''ᵁ V.val) := V.property.image_of_isOpenImmersion _
+    (AlgebraicGeometry.iSup_affineOpens_eq_top _) fun V => ?_
+  have haff : AlgebraicGeometry.IsAffineOpen (W.ι ''ᵁ V.val) := V.property.image_of_isOpenImmersion _
   exact isIso_blowUpToBase_restrict_affine I ⟨_, haff⟩
     (ideal_eq_top_of_subset_compl_support I ⟨_, haff⟩
-      fun z hz => hW (Scheme.Opens.ι_image_le W V.val hz))
+      fun z hz => hW (AlgebraicGeometry.Scheme.Opens.ι_image_le W V.val hz))
 
 /-- **Stacks Project, Tag 02OS.** The blowup of a scheme in a quasi-coherent ideal sheaf is an
 isomorphism over the open complement of the closed subscheme the ideal cuts out. -/
@@ -238,3 +240,4 @@ public theorem isIso_blowUp_restrict_compl_support (I : X.IdealSheafData) :
 end AlgebraicGeometry
 
 end
+end Stacks

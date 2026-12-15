@@ -62,12 +62,12 @@ noncomputable section
 /-- The fibre of a morphism of ringed spaces at a point, carrying the inverse image of the
 structure sheaf of the source. -/
 abbrev fiberRingedSpace {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (y : Y) : RingedSpace.{u, u} :=
-  RingedSpace.inverseImage X
+  AlgebraicGeometry.RingedSpace.inverseImage X
     (Stacks.subsetInclusion X.carrier ((f.hom : X → Y) ⁻¹' {y}))
 
 /-- The inclusion of the fibre of a morphism of ringed spaces at a point. -/
 abbrev fiberι {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (y : Y) : fiberRingedSpace f y ⟶ X :=
-  RingedSpace.inverseImageProjection X
+  AlgebraicGeometry.RingedSpace.inverseImageProjection X
     (Stacks.subsetInclusion X.carrier ((f.hom : X → Y) ⁻¹' {y}))
 
 /-- A neighbourhood of the value of a constant map pulls back to the whole space. -/

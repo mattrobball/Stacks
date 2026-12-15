@@ -57,13 +57,15 @@ by writing `y = a / r` with `a ∈ A` and `r ∈ R`.
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.PuncturedRestriction
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Algebra -/
 
@@ -185,9 +187,9 @@ variable {R : Type u} [CommRing R]
 /-- The function field maps of a commutative square over `Spec A ⟶ Spec R` are compatible with
 the maps from `R` and `A`. -/
 theorem dominantFunctionFieldMap_algebraMap {A : Type u} [CommRing A] [Algebra R A]
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (f : X ⟶ Spec (.of R))
-    (g : Y ⟶ Spec (.of A)) (π : Y ⟶ X) [IsDominant π]
-    (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap R A))) (r : R) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X) [AlgebraicGeometry.IsDominant π]
+    (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) (r : R) :
     letI := SeparableGoUp.baseFunctionFieldAlgebra f
     letI := SeparableGoUp.baseFunctionFieldAlgebra g
     dominantFunctionFieldMap π (algebraMap R X.functionField r) =
@@ -200,8 +202,8 @@ theorem dominantFunctionFieldMap_algebraMap {A : Type u} [CommRing A] [Algebra R
 /-- Over the punctured spectrum, an additive map `θK` of the function field of a modification with
 `θK (r / s) = θ (r sᵖ⁻¹) / s` sends every rational function into the local rings of `X`. -/
 theorem exists_algebraMap_stalk_eq_of_ne_closedPoint [IsLocalRing R] [IsNoetherianRing R]
-    [IsNormalDomain R] (hR : ringKrullDim R = 2) {X : Scheme.{u}} [IsIntegral X]
-    (f : X ⟶ Spec (.of R)) (hf : IsModification f) {p : ℕ} (θ : R →+ R)
+    [IsNormalDomain R] (hR : ringKrullDim R = 2) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (hf : IsModification f) {p : ℕ} (θ : R →+ R)
     (θK : X.functionField →+ X.functionField)
     (hθK : letI := SeparableGoUp.baseFunctionFieldAlgebra f
       ∀ z s : R, s ≠ 0 → θK (algebraMap R X.functionField z / algebraMap R X.functionField s) =
@@ -224,16 +226,16 @@ theorem exists_algebraMap_stalk_eq_of_ne_closedPoint [IsLocalRing R] [IsNoetheri
     intro t
     have : Nonempty (⊤ : X.Opens) := ⟨⟨x, trivial⟩⟩
     have h1 : baseRingToStalk f x t = X.presheaf.germ ⊤ x trivial (baseSection X f t) :=
-      Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial ((Scheme.ΓSpecIso (.of R)).inv t)
+      AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv t)
     rw [h1]
-    exact Scheme.algebraMap_germ_eq_germToFunctionField X (U := ⊤) trivial _
+    exact AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X (U := ⊤) trivial _
   have hs' : s ≠ 0 := fun h => hs (h ▸ Ideal.zero_mem _)
   have hs0 : algebraMap R X.functionField s ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective R _)).2 hs'
   have hga : X.presheaf.germ U (genericPoint X) hU a =
       algebraMap R X.functionField r / algebraMap R X.functionField s := by
     rw [eq_div_iff hs0, ← halg, ← halg, ← hrs, map_mul,
-      Scheme.algebraMap_germ_eq_germToFunctionField X hxU]
+      AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hxU]
   refine ⟨baseRingToStalk f x (θ (r * s ^ (p - 1))) * ↑(hu.unit⁻¹), ?_⟩
   rw [hga, hθK r s hs', eq_div_iff hs0, map_mul,
     halg, mul_assoc, ← halg s, ← map_mul, IsUnit.val_inv_mul, map_one, mul_one]
@@ -256,10 +258,10 @@ theorem exists_frobeniusData (p : ℕ) [Fact p.Prime] (R A : Type u) [CommRing R
       Module.finrank (FractionRing R) (FractionRing A) = p ∧
         ¬ Algebra.IsSeparable (FractionRing R) (FractionRing A)) :
     letI := IsRegularLocalRing.isDomain R
-    ∃ c₀ : R, c₀ ≠ 0 ∧ ∀ (X Y : Scheme.{u}) [IsIntegral X] [IsIntegral Y]
-      (f : X ⟶ Spec (.of R)) (g : Y ⟶ Spec (.of A)) (π : Y ⟶ X) [IsDominant π],
+    ∃ c₀ : R, c₀ ≠ 0 ∧ ∀ (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+      (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X) [AlgebraicGeometry.IsDominant π],
       IsModification f → IsModification g →
-      π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) →
+      π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) →
       CharP X.functionField p ∧
       (∀ y : Y.functionField, ∃ k : X.functionField, dominantFunctionFieldMap π k = y ^ p) ∧
       ∃ (n : ℕ) (b : Fin n → Γ(X, ⊤)) (β : Fin n → Γ(Y, ⊤))
@@ -271,7 +273,7 @@ theorem exists_frobeniusData (p : ℕ) [Fact p.Prime] (R A : Type u) [CommRing R
             θ (X.presheaf.germ U (genericPoint X) hU a)) ∧
         (∀ (k : X.functionField) (y : Y.functionField), dominantFunctionFieldMap π k = y ^ p →
           dominantFunctionFieldMap π (X.presheaf.germ ⊤ (genericPoint X) trivial
-              (f.appTop ((Scheme.ΓSpecIso (.of R)).inv c₀))) * y =
+              (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv c₀))) * y =
             ∑ i, Y.presheaf.germ ⊤ (genericPoint Y) trivial (β i) *
               dominantFunctionFieldMap π
                 (θ (X.presheaf.germ ⊤ (genericPoint X) trivial (b i) * k))) := by
@@ -331,3 +333,4 @@ theorem exists_frobeniusData (p : ℕ) [Fact p.Prime] (R A : Type u) [CommRing R
 end AlgebraicGeometry.PuncturedRestriction
 
 end
+end Stacks

@@ -82,12 +82,12 @@ of one bundle, and covers no tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.ExtendScalars
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.ExtendScalars
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 universe uR uA uM
 
@@ -132,8 +132,8 @@ theorem derivedHomChangeOfRingsModelIso_hom_scalarLift_overRing
         (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
     letI := quasiIso_homComplexChangeOfRingsMap_of_kFlat f' K₀ J I q T.B T.alphaB
       (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
@@ -281,8 +281,8 @@ theorem derivedHomChangeOfRingsModelIso_hom_scalarLift_overRing'
         (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
     letI := quasiIso_homComplexChangeOfRingsMap_of_kFlat f' K₀ J I q T.B T.alphaB
       (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
@@ -355,7 +355,7 @@ written as the inverse of
 The two functors are equal on the nose. -/
 theorem derivedHomModelIso_inv_comp_inv_homEquiv_symm_scalarEquivalence
     (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I)
+    (hL : (CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I)
     [IsIso (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).homEquiv
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)).symm
       (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).tensorIso K L hL).hom ≫

@@ -61,13 +61,15 @@ Goodness of each piece over the base is part of the datum, not derived from good
 * [Stacks Project, Tag 0EP9](https://stacks.math.columbia.edu/tag/0EP9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -415,3 +417,4 @@ end Pieces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

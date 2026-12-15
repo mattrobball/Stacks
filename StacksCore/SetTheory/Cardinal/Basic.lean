@@ -6,7 +6,9 @@ public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 
+namespace Stacks
 namespace Cardinal
+open scoped _root_.Cardinal
 
 @[simp] theorem one_le_iff_nonempty (α : Type*) : 1 ≤ #α ↔ Nonempty α := by
   rw [← Cardinal.mk_ne_zero_iff, ← pos_iff_ne_zero, ← Order.succ_le_iff, Cardinal.succ_zero]
@@ -14,3 +16,4 @@ namespace Cardinal
 theorem one_le (α : Type*) [Nonempty α] : 1 ≤ #α := by simpa
 
 end Cardinal
+end Stacks

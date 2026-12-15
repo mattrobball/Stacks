@@ -89,7 +89,7 @@ variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 def etaleModuleDerivedExtensionByZeroUnboundedAdj :
     etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j ⊣
       etaleModuleDerivedInverseImageGeneral.{u, r} Λ j :=
-  ((Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroAdj.{u, r} Λ j)).ofNatIsoRight
+  ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroAdj.{u, r} Λ j)).ofNatIsoRight
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (etaleModuleInverseImageRestrictionIso.{u, r} Λ j).symm)).ofNatIsoLeft
     (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j).symm
@@ -98,19 +98,19 @@ def etaleModuleDerivedExtensionByZeroUnboundedAdj :
 monomorphism. -/
 instance isIso_etaleModuleDerivedExtensionByZeroUnboundedAdj_unit [IsOpenImmersion j] :
     IsIso (etaleModuleDerivedExtensionByZeroUnboundedAdj.{u, r} Λ j).unit := by
-  have := Adjunction.isIso_mapDerivedCategory_unit (etaleModuleExtensionByZeroAdj.{u, r} Λ j)
+  have := CategoryTheory.Adjunction.isIso_mapDerivedCategory_unit (etaleModuleExtensionByZeroAdj.{u, r} Λ j)
   rw [etaleModuleDerivedExtensionByZeroUnboundedAdj, Adjunction.ofNatIsoLeft_unit,
     Adjunction.ofNatIsoRight_unit]
   infer_instance
 
 /-- **Forgetting the module structure commutes with `Rj_!`.** -/
 def etaleModuleDerivedExtensionByZeroUnboundedForgetIso :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} U
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} U
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
     etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j ⋙ etaleModuleForgetDerived.{u, r} Λ X ≅
       etaleModuleForgetDerived.{u, r} Λ U ⋙ (extensionByZero.{u, r} j).mapDerivedCategory :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} U
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} U
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
   Functor.isoWhiskerRight (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j) _ ≪≫
     etaleModuleExtensionByZeroMapDerivedCategoryForgetIso.{u, r} Λ j
 
@@ -132,8 +132,8 @@ theorem isIso_of_isIso_etaleModuleDerivedInverseImage_of_range_eq_compl
     (hj : IsIso ((etaleModuleDerivedInverseImageGeneral.{u, r} Λ j).map γ)) : IsIso γ := by
   rw [DerivedCategory.isIso_iff]
   intro n
-  have := ((etaleModuleInverseImage.{u, r} Λ i).isIso_mapDerivedCategory_map_iff γ).1 hi n
-  have := ((etaleModuleInverseImage.{u, r} Λ j).isIso_mapDerivedCategory_map_iff γ).1 hj n
+  have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleModuleInverseImage.{u, r} Λ i) γ)).1 hi n
+  have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleModuleInverseImage.{u, r} Λ j) γ)).1 hj n
   exact isIso_of_isIso_etaleModuleInverseImage Λ i j hij _
 
 /-- **The derived inverse image to the closed complement of an extension by zero vanishes**:
@@ -147,10 +147,10 @@ theorem isZero_etaleModuleDerivedInverseImage_extensionByZero_general
     ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j).app M))
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   intro n
-  refine IsZero.of_iso ?_ (((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryHomologyIso
-    n).app _)
+  refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, r} Λ i)
+    n)).app _)
   refine IsZero.of_iso ?_ ((etaleModuleInverseImage.{u, r} Λ i).mapIso
-    (((etaleModuleExtensionByZero.{u, r} Λ j).mapDerivedCategoryHomologyIso n).app M))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleExtensionByZero.{u, r} Λ j) n)).app M))
   exact isZero_etaleModuleInverseImage_extensionByZero Λ i j hij _
 
 end Complementary
@@ -190,14 +190,14 @@ theorem isIso_etaleModuleDerivedBaseChange_of_cohomologyCommutesWithBaseChange
     {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} (hf : CohomologyCommutesWithBaseChange.{u, r} f)
     {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
     (E : DerivedCategory (EtaleModules.{u, r} Λ X)) (n : ℤ) [E.IsGE n]
-    (hT : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    (hT : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
       Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, r} Λ X).obj E)) :
     IsIso ((etaleModuleDerivedBaseChangeGeneral.{u, r} Λ f g g' f' sq.w).app E) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
   isIso_etaleModuleDerivedBaseChange_app_of_isIso.{u, r} Λ f g g' f' sq.w E
     (isIso_etaleAbelianDerivedBaseChange_of_cohomologyCommutesWithBaseChange.{u, r} hf sq _ n
-      (Functor.isGE_obj_mapDerivedCategory _ E n inferInstance) hT)
+      (CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ E n inferInstance) hT)
 
 end Stacks.EtaleCohomology
 

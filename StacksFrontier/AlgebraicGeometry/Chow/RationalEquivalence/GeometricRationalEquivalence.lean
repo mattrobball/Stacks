@@ -100,7 +100,7 @@ theorem finite_of_locallyFinite_of_nonempty {J : Type*} {T : Type*} [Topological
 /-- The support of an integral closed subscheme is nonempty: it is the image of the closed
 immersion, which contains the image of the generic point. -/
 theorem nonempty_support_of_isIntegral {T : Scheme.{u}} (W : T.IdealSheafData)
-    [IsIntegral W.subscheme] : (W.support : Set T).Nonempty := by
+    [AlgebraicGeometry.IsIntegral W.subscheme] : (W.support : Set T).Nonempty := by
   refine ⟨W.subschemeι (genericPoint W.subscheme), ?_⟩
   rw [← W.range_subschemeι]
   exact Set.mem_range_self _
@@ -116,7 +116,7 @@ the differences at an arbitrary pair of distinct closed points of `𝐏¹` are
 def fibreDifferences (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) : Set (CycleGroup C p k) :=
   {γ | ∃ W : (projectiveLineProduct p).IdealSheafData,
-    IsIntegral W.subscheme ∧
+    AlgebraicGeometry.IsIntegral W.subscheme ∧
     (∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) ∧
     (¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p)) ∧
@@ -140,7 +140,7 @@ integral closed subscheme of relative dimension `k + 1` contained in neither dis
 section lies in the geometric rational equivalence group. -/
 theorem sub_cycleAssociatedToFibres_mem_rationalEquivalencesByFibres (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-    (W : (projectiveLineProduct p).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct p).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p))
@@ -203,7 +203,7 @@ theorem principalDivisorPushforward_mem_rationalEquivalencesByFibres (K : Type u
     (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of K)) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p]
     [AlgebraicGeometry.IsVariety K (p ≫ eqToHom hC)] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (f : (rationalFunctions V.subscheme)ˣ) :
     (⟨principalDivisorPushforward C p V hV f,

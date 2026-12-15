@@ -26,9 +26,10 @@ transcendental element.
   `F[s] → F`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
 
@@ -86,3 +87,4 @@ end Adjoin
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

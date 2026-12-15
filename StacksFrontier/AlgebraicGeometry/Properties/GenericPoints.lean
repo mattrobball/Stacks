@@ -37,6 +37,7 @@ subsets.
 * [Stacks Project, Tag 01ZX](https://stacks.math.columbia.edu/tag/01ZX)
 -/
 
+namespace Stacks
 public section
 
 open Function Topology TopologicalSpace
@@ -44,14 +45,15 @@ open Function Topology TopologicalSpace
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The prime of an affine open corresponding to the generic point of an irreducible component
 is a minimal prime of the ring of sections. -/
-private lemma primeIdealOf_mem_minimalPrimes {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffineOpen U) (Z : Set X) (hZ : Z ∈ irreducibleComponents X)
+private lemma primeIdealOf_mem_minimalPrimes {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (Z : Set X) (hZ : Z ∈ irreducibleComponents X)
     (η : X) (hη : IsGenericPoint η Z) (hηU : η ∈ U) :
     (hU.primeIdealOf ⟨η, hηU⟩).asIdeal ∈ minimalPrimes Γ(X, U) := by
-  let p : Spec Γ(X, U) := hU.primeIdealOf ⟨η, hηU⟩
+  let p : AlgebraicGeometry.Spec Γ(X, U) := hU.primeIdealOf ⟨η, hηU⟩
   have hpη : hU.fromSpec p = η := hU.fromSpec_primeIdealOf ⟨η, hηU⟩
   have hpgen : IsGenericPoint p (hU.fromSpec ⁻¹' Z) := by
     rw [isGenericPoint_iff_specializes]
@@ -62,17 +64,17 @@ private lemma primeIdealOf_mem_minimalPrimes {X : Scheme.{u}} (U : X.Opens)
   change p.asIdeal ∈ minimalPrimes Γ(X, U)
   rw [← PrimeSpectrum.vanishingIdeal_singleton p,
     PrimeSpectrum.vanishingIdeal_mem_minimalPrimes]
-  change closure ({p} : Set (Spec Γ(X, U))) ∈ irreducibleComponents (Spec Γ(X, U))
+  change closure ({p} : Set (AlgebraicGeometry.Spec Γ(X, U))) ∈ irreducibleComponents (AlgebraicGeometry.Spec Γ(X, U))
   rw [hpgen.def]
   exact preimage_mem_irreducibleComponents hZ hU.fromSpec.isOpenEmbedding ⟨η, hη.mem, p, hpη⟩
 
 /-- Inside an affine open containing the generic point of an irreducible component, there is a
 smaller affine open neighbourhood disjoint from a given compact open avoiding that point. -/
-private lemma exists_affineOpen_le_disjoint {X : Scheme.{u}} [QuasiSeparatedSpace X]
-    (W U : X.Opens) (hW : IsCompact (W : Set X)) (hU : IsAffineOpen U)
+private lemma exists_affineOpen_le_disjoint {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
+    (W U : X.Opens) (hW : IsCompact (W : Set X)) (hU : AlgebraicGeometry.IsAffineOpen U)
     (Z : Set X) (hZ : Z ∈ irreducibleComponents X)
     (η : X) (hη : IsGenericPoint η Z) (hηU : η ∈ U) (hηW : η ∉ W) :
-    ∃ V : X.Opens, IsAffineOpen V ∧ η ∈ V ∧ V ≤ U ∧ Disjoint V W := by
+    ∃ V : X.Opens, AlgebraicGeometry.IsAffineOpen V ∧ η ∈ V ∧ V ≤ U ∧ Disjoint V W := by
   let T : TopologicalSpace.Opens (PrimeSpectrum Γ(X, U)) := hU.fromSpec ⁻¹ᵁ (U ⊓ W)
   have hTcompact : IsCompact (T : Set (PrimeSpectrum Γ(X, U))) :=
     hU.fromSpec.isOpenEmbedding.isInducing.isCompact_preimage'
@@ -156,7 +158,7 @@ theorem exists_pairwise_disjoint_affine_opens_of_generic_points
   have hU_disj : Pairwise (Disjoint on U) := fun i j hij =>
     (hUW i).mono_right <| (hUV j).trans <|
       le_iSup (fun k : {k // k ≠ i} => V k) ⟨j, Ne.symm hij⟩
-  exact ⟨U, hU_aff, hηU, hU_disj, IsAffineOpen.iSup_of_disjoint hU_aff hU_disj⟩
+  exact ⟨U, hU_aff, hηU, hU_disj, AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint hU_aff hU_disj⟩
 
 /-- **Stacks Project, Tag 01ZV.** The generic points of a finite family of distinct
 irreducible components of a quasi-separated scheme lie in a single affine open. -/
@@ -177,11 +179,11 @@ the generic points of finitely many pairwise distinct irreducible components
 are contained in a common affine open. -/
 @[stacks 01ZX]
 theorem exists_affineOpen_mem_of_genericPoints_irreducibleComponents
-    (X : Scheme.{u}) [QuasiSeparatedSpace X] {n : ℕ}
+    (X : AlgebraicGeometry.Scheme.{u}) [QuasiSeparatedSpace X] {n : ℕ}
     (Z : Fin n → Set X) (hZ : ∀ i, Z i ∈ irreducibleComponents X)
     (hZ_injective : Function.Injective Z)
     (η : Fin n → X) (hη : ∀ i, IsGenericPoint (η i) (Z i)) (x : X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ i, η i ∈ U := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ ∀ i, η i ∈ U := by
   classical
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -194,7 +196,7 @@ theorem exists_affineOpen_mem_of_genericPoints_irreducibleComponents
     exists_affineOpen_le_disjoint W (U i) hW.isCompact (hUaff i) (Z i) (hZ i)
       (η i) (hη i) (hηU i) i.property
   let V' : X.Opens := ⨆ i : S, V i
-  have hV'aff : IsAffineOpen V' := IsAffineOpen.iSup_of_disjoint hVaff fun i j hij ↦
+  have hV'aff : AlgebraicGeometry.IsAffineOpen V' := AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint hVaff fun i j hij ↦
     Disjoint.mono (hVU i) (hVU j) (hUdisj hij)
   have hWV' : Disjoint W V' := (iSup_disjoint_iff.mpr hVW).symm
   refine ⟨W ⊔ V', hW.sup_of_disjoint hV'aff hWV', (le_sup_left : W ≤ W ⊔ V') hxW, ?_⟩
@@ -207,3 +209,4 @@ theorem exists_affineOpen_mem_of_genericPoints_irreducibleComponents
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -109,10 +109,10 @@ one, is a monoidal functor.** This is the direction
 of the re-seated structure and into the given one. The identity functor is an equivalence and the
 inverse of a monoidal equivalence is monoidal, so the other direction follows. -/
 @[instance_reducible]
-def reseatMonoidalInv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) :
-    @Functor.Monoidal C _ _ C _ (reseat e ε) (𝟭 C) :=
-  @CategoryTheory.Equivalence.inverseMonoidal C _ (reseat e ε) C _ _
-    (Equivalence.refl) (reseatMonoidal e ε)
+def _root_.Stacks.CategoryTheory.MonoidalCategory.reseatMonoidalInv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) :
+    @Functor.Monoidal C _ _ C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε) (𝟭 C) :=
+  @CategoryTheory.Equivalence.inverseMonoidal C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε) C _ _
+    (Equivalence.refl) (Stacks.CategoryTheory.MonoidalCategory.reseatMonoidal e ε)
 
 end CategoryTheory.MonoidalCategory
 
@@ -121,7 +121,7 @@ namespace Stacks.Cohomology.SliceDerivedSheafHom
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -160,20 +160,20 @@ derived restriction itself. -/
 def restrictDMonoidal :
     @Functor.Monoidal
         (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) _
-        (RingedSite.derivedTensorMonoidal X)
+        (AlgebraicGeometry.RingedSite.derivedTensorMonoidal X)
         (DerivedCategory
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) _
-        (RingedSite.derivedTensorMonoidal (X.over U))
+        (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U))
         (restrictD X U) :=
   @Functor.Monoidal.instComp
     (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) _
-      (RingedSite.derivedTensorMonoidal X)
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal X)
     (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O)
     (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) _
-      (RingedSite.derivedTensorMonoidal (X.over U))
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U))
     (𝟭 _) (restrictD X U ⋙ 𝟭 _)
-    (@reseatMonoidal _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O) _ _
+    (@CategoryTheory.MonoidalCategory.reseatMonoidal _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O) _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
         (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct
           (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)))
@@ -184,10 +184,10 @@ def restrictDMonoidal :
       (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) _
         (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (X.O.over U))
       (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) _
-        (RingedSite.derivedTensorMonoidal (X.over U))
+        (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U))
       (restrictD X U) (𝟭 _)
       (Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal X U)
-      (@reseatMonoidalInv _ _
+      (@CategoryTheory.MonoidalCategory.reseatMonoidalInv _ _
         (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (X.over U).O) _ _
         (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso (X.over U).O
           (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct
@@ -207,15 +207,15 @@ tensorator's analogue of
 `Stacks.Cohomology.SliceDerivedSheafHom.derivedSheafHomRestrictionDatum`. -/
 def restrictDHomDatum :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).obj
-          ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))).obj
+          ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))).obj
         ((restrictD X U).obj L) ⟶
       (restrictD X U).obj M :=
-  letI := RingedSite.derivedTensorMonoidal X
-  letI := RingedSite.derivedTensorMonoidal (X.over U)
+  letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U)
   letI := restrictDMonoidal X U
   Functor.LaxMonoidal.μ (restrictD X U)
-      (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L ≫
-    (restrictD X U).map (RingedSite.derivedSheafHomCounit X L M)
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L ≫
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)
 
 /-- **The comparison `R𝓗om_O(L, M)|_U ⟶ R𝓗om_{O|_U}(L|_U, M|_U)` attached to the tensorator of
 `Stacks.Cohomology.SliceDerivedSheafHom.restrictDMonoidal`**: the unique morphism whose transpose
@@ -231,11 +231,11 @@ budget. Read through the substituted bijection the defining equation is
 `Stacks.Cohomology.SliceDerivedSheafHom.map_restrictDHomMap_comp_derivedSheafHomCounit`, with no
 bijection left in it. -/
 def restrictDHomMap :
-    (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
           (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M) :=
   (Equiv.ofBijective _ (bijective_derivedSheafHomCounit (X.over U)
-      ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+      ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
       ((restrictD X U).obj L) ((restrictD X U).obj M))).symm (restrictDHomDatum X U L M)
 
 /-- **The defining equation of `Stacks.Cohomology.SliceDerivedSheafHom.restrictDHomMap`**: the
@@ -244,7 +244,7 @@ comparison tensored with the identity of `L|_U`, followed by the evaluation morp
 theorem map_restrictDHomMap_comp_derivedSheafHomCounit :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).map
           (restrictDHomMap X U L M)).app ((restrictD X U).obj L) ≫
-        RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+        AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
           ((restrictD X U).obj M) =
       restrictDHomDatum X U L M :=
   Equiv.ofBijective_apply_symm_apply _ (bijective_derivedSheafHomCounit (X.over U) _ _ _) _
@@ -256,13 +256,13 @@ theorem map_restrictDHomMap_comp_derivedSheafHomCounit :
 transpose datum. The companion of
 `Stacks.Cohomology.SliceDerivedSheafHom.eq_derivedSheafHomRestrictionTranspose_iff`. -/
 theorem eq_restrictDHomMap_iff
-    (g : (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (g : (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
         (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M)) :
     g = restrictDHomMap X U L M ↔
       ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).map g).app
           ((restrictD X U).obj L) ≫
-        RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+        AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
           ((restrictD X U).obj M) =
       restrictDHomDatum X U L M :=
   ⟨fun h => h ▸ map_restrictDHomMap_comp_derivedSheafHomCounit X U L M,
@@ -278,8 +278,8 @@ tensorator of `Stacks.Cohomology.SliceDerivedSheafHom.restrictDMonoidal` in plac
 `Stacks.Cohomology.SliceDerivedSheafHom.sliceTensorRestrictionObjIso`; that statement takes the
 comparison of tensor products as a parameter, so the two readings cost the same. -/
 theorem isIso_restrictDHomMap : IsIso (restrictDHomMap X U L M) := by
-  let := RingedSite.derivedTensorMonoidal X
-  let := RingedSite.derivedTensorMonoidal (X.over U)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U)
   let := restrictDMonoidal X U
   have := Stacks.DerivedTensor.ExtensionByZero.isIso_derivedAdjunction_unit X U
   exact CategoryTheory.InternalHomTransfer.isIso_of_tensorHomBijective
@@ -289,9 +289,9 @@ theorem isIso_restrictDHomMap : IsIso (restrictDHomMap X U L M) := by
     (fun A B => (Functor.Monoidal.μIso (restrictD X U) A B).symm)
     (fun f B => (Functor.OplaxMonoidal.δ_natural_left (restrictD X U) f B).symm)
     (projectionIso X U)
-    (RingedSite.derivedSheafHomCounit X L M)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)
     (fun Z => bijective_derivedSheafHomCounit X Z L M)
-    (RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
       ((restrictD X U).obj M))
     (fun Z => bijective_derivedSheafHomCounit (X.over U) Z _ _)
     (restrictDHomMap X U L M) (map_restrictDHomMap_comp_derivedSheafHomCounit X U L M)
@@ -312,30 +312,30 @@ them is that structure's own left unitality axiom
 (`CategoryTheory.Functor.LaxMonoidal.left_unitality`) and is not a parameter. -/
 theorem isIso_map_of_whiskerRight_comp_derivedSheafHomCounit
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (a : letI := RingedSite.derivedTensorMonoidal X
+    (a : letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
       𝟙_ (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⟶
-        ((RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
-    (ha : letI := RingedSite.derivedTensorMonoidal X
-      a ▷ K ≫ RingedSite.derivedSheafHomCounit X K K = (λ_ K).hom)
-    (ψ : letI := RingedSite.derivedTensorMonoidal (X.over U)
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
+    (ha : letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+      a ▷ K ≫ AlgebraicGeometry.RingedSite.derivedSheafHomCounit X K K = (λ_ K).hom)
+    (ψ : letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U)
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
             (op ((restrictD X U).obj K))).obj ((restrictD X U).obj K) ≅
         𝟙_ (DerivedCategory
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)))) :
     IsIso ((restrictD X U).map a) := by
-  let := RingedSite.derivedTensorMonoidal X
-  let := RingedSite.derivedTensorMonoidal (X.over U)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over U)
   let := restrictDMonoidal X U
   have := isIso_restrictDHomMap X U K K
-  exact isIso_map_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
+  exact CategoryTheory.MonoidalCategory.isIso_map_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
     (R := restrictD X U)
     (c := fun A B => (Functor.Monoidal.μIso (restrictD X U) A B).symm)
     (u := (Functor.Monoidal.εIso (restrictD X U)).symm)
     (hc := fun f B => (Functor.OplaxMonoidal.δ_natural_left (restrictD X U) f B).symm)
     (K := K) (hu := (Functor.LaxMonoidal.left_unitality (restrictD X U) K).symm)
-    (A := ((RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
-    (e := RingedSite.derivedSheafHomCounit X K K) (a := a) (ha := ha)
-    (e' := RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj K)
+    (A := ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
+    (e := AlgebraicGeometry.RingedSite.derivedSheafHomCounit X K K) (a := a) (ha := ha)
+    (e' := AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj K)
       ((restrictD X U).obj K))
     (he' := fun Z => bijective_derivedSheafHomCounit (X.over U) Z _ _)
     (t := restrictDHomMap X U K K)
@@ -389,8 +389,8 @@ theorem isIso_map_derivedSheafHomothety_of_iso_derivedSheafHom (U : Opens X)
         (Tensor.sheafTensor.{u, u, u, u, u} ((ringedSite Rc).over U).O) (ComplexShape.up ℤ)]
     [IsIso (Over.forgetAdjStar U).unit]
     (K : DerivedCategory (StructureSheafModules Rc))
-    (ψ : letI := RingedSite.derivedTensorMonoidal ((ringedSite Rc).over U)
-      ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
+    (ψ : letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite Rc).over U)
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
             (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
               (ringedSite Rc) U).obj K))).obj
           ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) U).obj K) ≅
@@ -398,13 +398,13 @@ theorem isIso_map_derivedSheafHomothety_of_iso_derivedSheafHom (U : Opens X)
           (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite Rc).over U).O)))) :
     IsIso ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) U).map
       (derivedSheafHomothety Rc K)) := by
-  let := RingedSite.derivedTensorMonoidal (ringedSite Rc)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (ringedSite Rc)
   -- `ha` whiskers the homothety, which is written over `structureSheaf Rc`; the monoidal
   -- structure on that spelling of `D(𝒪_X)` is the ringed space's, and instance search does
   -- not reach it from the ringed site's.
   let := derivedMonoidalStructure Rc
   have ha : derivedSheafHomothety Rc K ▷ K ≫
-      RingedSite.derivedSheafHomCounit (ringedSite Rc) K K = (λ_ K).hom := by
+      AlgebraicGeometry.RingedSite.derivedSheafHomCounit (ringedSite Rc) K K = (λ_ K).hom := by
     rw [← derivedSheafHomCounit_eq_ringedSite Rc K K]
     exact whiskerRight_derivedSheafHomothety_comp Rc K
   exact Stacks.Cohomology.SliceDerivedSheafHom.isIso_map_of_whiskerRight_comp_derivedSheafHomCounit
@@ -431,8 +431,8 @@ theorem isIso_derivedSheafHomothety_of_iso_derivedSheafHom_of_coversTop
         (Tensor.sheafTensor.{u, u, u, u, u} ((ringedSite Rc).over (Y i)).O) (ComplexShape.up ℤ)]
     [∀ i, IsIso (Over.forgetAdjStar (Y i)).unit]
     (K : DerivedCategory (StructureSheafModules Rc))
-    (ψ : ∀ i, letI := RingedSite.derivedTensorMonoidal ((ringedSite Rc).over (Y i))
-      ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over (Y i))).obj
+    (ψ : ∀ i, letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite Rc).over (Y i))
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over (Y i))).obj
             (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
               (ringedSite Rc) (Y i)).obj K))).obj
           ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) (Y i)).obj K) ≅

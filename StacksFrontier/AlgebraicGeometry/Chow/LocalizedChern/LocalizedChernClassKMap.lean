@@ -70,13 +70,13 @@ the negative degrees `n`; the components of every `c(Z ⟶ X, E)` there vanish
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -126,7 +126,7 @@ variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFi
 /-- **A perfect object supported on `Z` is, on `X ∖ Z`, a finite locally free module of rank
 `< 1` placed in degree `0`**: it is zero there, and the zero module has rank `0`. -/
 theorem exists_isFiniteLocallyFreeOfRankLT_one_of_supportedPerfect
-    (E : supportedPerfectDerivedCategory i) :
+    (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     ∃ M : OXMod.{u, u, u} (X.toRingedSpace.restrict (⟨(Set.range i.base)ᶜ,
       i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : X.Opens).isOpenEmbedding),
       IsFiniteLocallyFreeOfRankLT M 1 ∧
@@ -136,12 +136,12 @@ theorem exists_isFiniteLocallyFreeOfRankLT_one_of_supportedPerfect
               X.Opens).isOpenEmbedding)).obj E.obj ≅
             (DerivedCategory.singleFunctor _ 0).obj M) :=
   exists_isFiniteLocallyFreeOfRankLT_of_isZero (Scheme.Opens.ι _)
-    (supportedPerfect_isZero_derivedPullback_compl i E) one_pos
+    (AlgebraicGeometry.supportedPerfect_isZero_derivedPullback_compl i E) one_pos
 
 /-- The data of a localized Chern class at the cutoff `1` for a supported perfect object `E`:
 the closed immersion `i : Z ⟶ X`, the object `E`, and the cutoff `1`, `E|_{X ∖ Z}` being the zero
 module, of rank `< 1`. -/
-abbrev supportedPerfectDataOne (E : supportedPerfectDerivedCategory i) : LocalizedChernData.{u} :=
+abbrev supportedPerfectDataOne (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) : LocalizedChernData.{u} :=
   (supportedPerfectData C a i E).withObject E.obj 1 E.property.1
     (exists_isFiniteLocallyFreeOfRankLT_one_of_supportedPerfect E)
 
@@ -154,7 +154,7 @@ the total localized Chern class `c⁽¹⁾(Z ⟶ X, E) ∈ A⁽¹⁾(Z ⟶ X)` o
 (`Stacks.Chow.supportedTotalLocalizedChern_fst`) and the localized Chern classes
 `cₙ(Z ⟶ X, E) ∈ Aⁿ(Z ⟶ X)` in the degrees `n ≥ 1`
 (`Stacks.Chow.supportedTotalLocalizedChern_snd`). -/
-def supportedTotalLocalizedChern (E : supportedPerfectDerivedCategory i) :
+def supportedTotalLocalizedChern (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     localizedBivariantGrading C (gysinSystemOfInvertible C) (i ≫ a) a i rfl 1 :=
   LocalizedChernData.totalLocalizedChern (D := supportedPerfectDataOne C a E)
     (hasDefinedChernClasses_of_isCompact_irreducibleComponents C a hX E.obj E.property.1)
@@ -163,7 +163,7 @@ def supportedTotalLocalizedChern (E : supportedPerfectDerivedCategory i) :
 
 /-- The components of `c(Z ⟶ X, E)` below the cutoff `1` are those of `1`: the class `c₀(E) = 1`
 in degree `0`, and zero in the negative degrees. -/
-theorem supportedTotalLocalizedChern_fst (E : supportedPerfectDerivedCategory i) :
+theorem supportedTotalLocalizedChern_fst (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     (supportedTotalLocalizedChern C a hX E).1 =
       (1 : localizedBivariantGrading C (gysinSystemOfInvertible C) (i ≫ a) a i rfl 1).1 := by
   have key : ∀ (c : TotalChowClass C a), c 0 = (1 : TotalChowClass C a) 0 →
@@ -183,13 +183,13 @@ theorem supportedTotalLocalizedChern_fst (E : supportedPerfectDerivedCategory i)
 
 /-- **`c(Z ⟶ X, E)` is a unit** of `A⁽¹⁾(Z ⟶ X)`, its degree-`0` component being `1`
 (`Stacks.Chow.localizedGrading_isUnit_of_fst_zero`). -/
-theorem isUnit_supportedTotalLocalizedChern (E : supportedPerfectDerivedCategory i) :
+theorem isUnit_supportedTotalLocalizedChern (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
     IsUnit (supportedTotalLocalizedChern C a hX E) :=
   localizedGrading_isUnit_of_fst_zero (congrFun (supportedTotalLocalizedChern_fst C a hX E) _)
 
 /-- The components of `c(Z ⟶ X, E)` in the degrees `n ≥ 1` are the localized Chern classes
 `cₙ(Z ⟶ X, E)` of Remark 0GUK. -/
-theorem supportedTotalLocalizedChern_snd (E : supportedPerfectDerivedCategory i)
+theorem supportedTotalLocalizedChern_snd (E : AlgebraicGeometry.supportedPerfectDerivedCategory i)
     (n : {n : ℤ // ((1 : ℕ) : ℤ) ≤ n}) :
     (supportedTotalLocalizedChern C a hX E).2 n =
       LocalizedChernData.localizedChernOfLe (D := supportedPerfectDataOne C a E)
@@ -203,8 +203,8 @@ theorem supportedTotalLocalizedChern_snd (E : supportedPerfectDerivedCategory i)
 components, `c(Z ⟶ X, E₂) = c(Z ⟶ X, E₁) c(Z ⟶ X, E₃)` in the ring `A⁽¹⁾(Z ⟶ X)`: this is
 `Stacks.Chow.LocalizedChernData.totalLocalizedChern_triangle_eq_cutoffMul` with `p₁ = p₃ = 1` and
 output cutoff `1`, under condition (b). -/
-theorem supportedTotalLocalizedChern_triangle (T : Triangle (supportedPerfectDerivedCategory i))
-    (hT : T ∈ distTriang (supportedPerfectDerivedCategory i)) :
+theorem supportedTotalLocalizedChern_triangle (T : Triangle (AlgebraicGeometry.supportedPerfectDerivedCategory i))
+    (hT : T ∈ distTriang (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     supportedTotalLocalizedChern C a hX T.obj₂ =
       supportedTotalLocalizedChern C a hX T.obj₁ * supportedTotalLocalizedChern C a hX T.obj₃ := by
   obtain ⟨E₁, E₂, E₃, f, g, h⟩ := T
@@ -235,35 +235,35 @@ the ring `A⁽¹⁾(Z ⟶ X)` with the product of Remark 0FA0, sending `[E]` to
 (`Stacks.Chow.supportedTotalLocalizedChern_triangle`). -/
 @[stacks 0FES]
 def localizedChernClassKMap :
-    Multiplicative (K0 (supportedPerfectDerivedCategory i)) →*
+    Multiplicative (CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i)) →*
       localizedBivariantGrading C (gysinSystemOfInvertible C) (i ≫ a) a i rfl 1 :=
-  K0.monoidHomOfMulTriangle (supportedTotalLocalizedChern_triangle C a hX)
+  CategoryTheory.Pretriangulated.K0.monoidHomOfMulTriangle (supportedTotalLocalizedChern_triangle C a hX)
     (isUnit_supportedTotalLocalizedChern C a hX)
 
 /-- **Stacks 0FES, the value on a generator**: `c(Z ⟶ X, [E]) = c(Z ⟶ X, E)`. -/
 @[stacks 0FES "the value `c(Z → X, E) = 1 + c_1(Z → X, E) + ⋯` on a generator `[E]`"]
-theorem localizedChernClassKMap_cls (E : supportedPerfectDerivedCategory i) :
-    localizedChernClassKMap C a hX (Multiplicative.ofAdd (K0.cls E)) =
+theorem localizedChernClassKMap_cls (E : AlgebraicGeometry.supportedPerfectDerivedCategory i) :
+    localizedChernClassKMap C a hX (Multiplicative.ofAdd (CategoryTheory.Pretriangulated.K0.cls E)) =
       supportedTotalLocalizedChern C a hX E :=
-  K0.monoidHomOfMulTriangle_cls _ _ E
+  CategoryTheory.Pretriangulated.K0.monoidHomOfMulTriangle_cls _ _ E
 
 /-- **Stacks 0FES, multiplicativity**: `c(Z ⟶ X, α + β) = c(Z ⟶ X, α) c(Z ⟶ X, β)` in
 `A⁽¹⁾(Z ⟶ X)`. -/
 @[stacks 0FES "the map is extended multiplicatively: `c(Z → X, α + β) = c(Z → X, α) c(Z → X, β)`"]
-theorem localizedChernClassKMap_add (α β : K0 (supportedPerfectDerivedCategory i)) :
+theorem localizedChernClassKMap_add (α β : CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i)) :
     localizedChernClassKMap C a hX (Multiplicative.ofAdd (α + β)) =
       localizedChernClassKMap C a hX (Multiplicative.ofAdd α) *
         localizedChernClassKMap C a hX (Multiplicative.ofAdd β) :=
-  K0.monoidHomOfMulTriangle_add _ _ α β
+  CategoryTheory.Pretriangulated.K0.monoidHomOfMulTriangle_add _ _ α β
 
 /-- **Uniqueness**: `Stacks.Chow.localizedChernClassKMap` is the only homomorphism from
 `K₀(D_{Z,perf}(𝒪_X))`, written multiplicatively, with `[E] ↦ c(Z ⟶ X, E)`. -/
 theorem localizedChernClassKMap_unique
-    (φ : Multiplicative (K0 (supportedPerfectDerivedCategory i)) →*
+    (φ : Multiplicative (CategoryTheory.Pretriangulated.K0 (AlgebraicGeometry.supportedPerfectDerivedCategory i)) →*
       localizedBivariantGrading C (gysinSystemOfInvertible C) (i ≫ a) a i rfl 1)
-    (hφ : ∀ E, φ (Multiplicative.ofAdd (K0.cls E)) = supportedTotalLocalizedChern C a hX E) :
+    (hφ : ∀ E, φ (Multiplicative.ofAdd (CategoryTheory.Pretriangulated.K0.cls E)) = supportedTotalLocalizedChern C a hX E) :
     φ = localizedChernClassKMap C a hX :=
-  K0.monoidHom_ext fun E ↦ by rw [hφ, localizedChernClassKMap_cls]
+  CategoryTheory.Pretriangulated.K0.monoidHom_ext fun E ↦ by rw [hφ, localizedChernClassKMap_cls]
 
 end KMap
 

@@ -103,19 +103,21 @@ to Stacks 0DJ8 rather than clauses of it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X)
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X)
 
 /-- **Derived extension of scalars along an invertible ring homomorphism is derived restriction of
 scalars along its inverse.** Both are left adjoint to derived restriction of scalars along `ε`:
@@ -136,7 +138,7 @@ public def totalDerivedExtensionScalarsIsoRestrict {R R₂ : Type u} [CommRing R
       (totalDerivedExtensionScalars.{u, u, u} ε).functor
       (totalDerivedExtensionScalars.{u, u, u} ε).comparison
       (totalDerivedExtensionScalars.{u, u, u} ε).isLeftDerived)
-    (Adjunction.mapDerivedCategory
+    (CategoryTheory.Adjunction.mapDerivedCategory
       (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂))
 
 /-- **The localization of the derived sections over an affine open is the derived stalk.** For
@@ -147,9 +149,9 @@ in `D(𝒪_X)` with quasi-coherent cohomology sheaves,
 
 the right-hand side read over `𝒪_{Spec A, y}` along the given inverse `ε'` of the germ
 comparison. -/
-public def derivedStalkAffineSectionsRestrictIso (y : Spec A) (K : DerivedCategory X.Modules)
+public def derivedStalkAffineSectionsRestrictIso (y : AlgebraicGeometry.Spec A) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (ε' : (Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
+    (ε' : (AlgebraicGeometry.Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
     (h₁ : ∀ x, ε' ((i.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (i.stalkMap y).hom (ε' z) = z) :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A y)).functor.obj
@@ -250,12 +252,12 @@ public theorem unit_mapDerivedCategory_app_Q {C D : Type*} [Category* C] [Catego
     [F.Additive] [G.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G] (adj : F ⊣ G)
     (P : CochainComplex C ℤ) :
-    (Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj P) =
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) ≫
+    (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj P) =
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app P) ≫
         G.mapDerivedCategoryFactors.inv.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
           G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.inv.app P) := by
-  rw [Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
+  rw [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
   rfl
 
 variable {R R₂ : Type u} [CommRing R] [CommRing R₂]
@@ -270,8 +272,8 @@ restrictions, is the canonical identification of the identity functor with restr
 to compute. -/
 public theorem unit_mapHomologicalComplex_comp_mapHomologicalComplexCompIso
     (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    ((StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P ≫
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)
+            (ComplexShape.up ℤ))).unit.app P ≫
         (Functor.mapHomologicalComplexCompIso
             (ModuleCat.restrictScalarsComp'.{u} ε ε' (ε'.comp ε) rfl).symm
             (ComplexShape.up ℤ)).hom.app P =
@@ -314,12 +316,12 @@ public theorem unit_mapDerivedCategory_adjRestrictScalarsOfInv_app
       (ModuleCat.restrictScalars.{u} (ε'.comp ε))
       (ModuleCat.restrictScalarsComp'.{u} ε ε' (ε'.comp ε) rfl).symm)
     (M : DerivedCategory (ModuleCat.{u} R)) :
-    (Adjunction.mapDerivedCategory
+    (CategoryTheory.Adjunction.mapDerivedCategory
           (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit.app M =
       (restrictScalarsIdDerivedIso.{u, w} (ε'.comp ε) (RingHom.ext h₁)).hom.app M ≫
         Ψ.inv.app M := by
   have hmain : ∀ P : CochainComplex (ModuleCat.{u} R) ℤ,
-      (Adjunction.mapDerivedCategory
+      (CategoryTheory.Adjunction.mapDerivedCategory
             (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit.app
           (DerivedCategory.Q.obj P) ≫ Ψ.hom.app (DerivedCategory.Q.obj P) =
         (restrictScalarsIdDerivedIso.{u, w} (ε'.comp ε) (RingHom.ext h₁)).hom.app
@@ -336,7 +338,7 @@ public theorem unit_mapDerivedCategory_adjRestrictScalarsOfInv_app
       (Iso.inv_hom_id_app (ModuleCat.restrictScalars.{u} ε).mapDerivedCategoryFactors _),
       ← CategoryTheory.Functor.map_comp_assoc,
       unit_mapHomologicalComplex_comp_mapHomologicalComplexCompIso ε ε' h₁ h₂ P]
-  have key : (Adjunction.mapDerivedCategory
+  have key : (CategoryTheory.Adjunction.mapDerivedCategory
         (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit =
       (restrictScalarsIdDerivedIso.{u, w} (ε'.comp ε) (RingHom.ext h₁)).hom ≫ Ψ.inv := by
     refine CategoryTheory.Localization.natTrans_ext DerivedCategory.Q
@@ -387,8 +389,8 @@ public theorem map_restrictScalarsIdComplexIso_inv_comp_counit
     ((ModuleCat.extendScalars.{u, u, u} (RingHom.id R)).mapHomologicalComplex
               (ComplexShape.up ℤ)).map
           ((restrictScalarsIdComplexIso.{u} (RingHom.id R) rfl).inv.app P) ≫
-        ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (RingHom.id R)).mapHomologicalComplex
-              (ComplexShape.up ℤ)).counit.app P ≫
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (RingHom.id R))
+              (ComplexShape.up ℤ))).counit.app P ≫
           (NatIso.mapHomologicalComplex (ModuleCat.extendScalarsId.{u, u} R)
             (ComplexShape.up ℤ)).inv.app P =
       𝟙 _ := by
@@ -486,9 +488,9 @@ public theorem map_restrictScalarsIdDerivedIso_hom_comp_counit_id
                   (ComplexShape.up ℤ)).map
                 ((restrictScalarsIdComplexIso.{u} (RingHom.id R) rfl).inv.app P)) ≫
             DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-                    (RingHom.id R)).mapHomologicalComplex
-                  (ComplexShape.up ℤ)).counit.app P) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+                    (RingHom.id R))
+                  (ComplexShape.up ℤ))).counit.app P) ≫
               DerivedCategory.Q.map
                 ((NatIso.mapHomologicalComplex (ModuleCat.extendScalarsId.{u, u} R)
                   (ComplexShape.up ℤ)).inv.app P) =
@@ -574,3 +576,4 @@ end Adjunct
 end AlgebraicGeometry
 
 end
+end Stacks

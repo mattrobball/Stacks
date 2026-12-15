@@ -50,9 +50,10 @@ the fibre product is an algebraic space by Stacks 02X2.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w u₁ u₂ v₁ v₂
 
@@ -72,42 +73,43 @@ def Functor.RepresentableBy.ofFullyFaithful {C : Type u₁} [Category.{v₁} C] 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite sets of points in a disjoint union of affine schemes -/
 
-open scoped Function in
+open scoped _root_.Function in
 /-- **A finite set of points of a disjoint union of affine schemes lies in an affine open**: the
 union of the finitely many summands it meets is affine, being a finite disjoint union of affine
 opens. -/
-theorem exists_isAffineOpen_finite_sigma {σ : Type u} (g : σ → Scheme.{u})
-    [∀ i, IsAffine (g i)] (t : Set (∐ g : Scheme.{u})) (ht : t.Finite) :
-    ∃ O : (∐ g : Scheme.{u}).Opens, IsAffineOpen O ∧ t ⊆ O := by
+theorem exists_isAffineOpen_finite_sigma {σ : Type u} (g : σ → AlgebraicGeometry.Scheme.{u})
+    [∀ i, AlgebraicGeometry.IsAffine (g i)] (t : Set (∐ g : AlgebraicGeometry.Scheme.{u})) (ht : t.Finite) :
+    ∃ O : (∐ g : AlgebraicGeometry.Scheme.{u}).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O := by
   classical
-  have hidx : ∀ x : (∐ g : Scheme.{u}), ∃ i, x ∈ (Sigma.ι g i).opensRange := fun x ↦ by
-    obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk g).surjective x
-    exact ⟨i, y, by rw [sigmaMk_mk]⟩
+  have hidx : ∀ x : (∐ g : AlgebraicGeometry.Scheme.{u}), ∃ i, x ∈ (Sigma.ι g i).opensRange := fun x ↦ by
+    obtain ⟨⟨i, y⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk g).surjective x
+    exact ⟨i, y, by rw [AlgebraicGeometry.sigmaMk_mk]⟩
   choose idx hidx using hidx
   let E : Set σ := idx '' t
   have : Finite E := (ht.image idx).to_subtype
-  let O : E → (∐ g : Scheme.{u}).Opens := fun i ↦ (Sigma.ι g i.val).opensRange
-  exact ⟨iSup O, IsAffineOpen.iSup_of_disjoint (fun i ↦ isAffineOpen_opensRange _)
-    (fun i j hij ↦ disjoint_opensRange_sigmaι g i.val j.val (fun h ↦ hij (Subtype.ext h))),
+  let O : E → (∐ g : AlgebraicGeometry.Scheme.{u}).Opens := fun i ↦ (Sigma.ι g i.val).opensRange
+  exact ⟨iSup O, AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint (fun i ↦ AlgebraicGeometry.isAffineOpen_opensRange _)
+    (fun i j hij ↦ AlgebraicGeometry.disjoint_opensRange_sigmaι g i.val j.val (fun h ↦ hij (Subtype.ext h))),
     fun x hx ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨⟨idx x, x, hx, rfl⟩, hidx x⟩⟩
 
 /-- A scheme isomorphic to one in which every finite set of points lies in an affine open has
 the same property. -/
-theorem exists_isAffineOpen_finite_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
-    (hX : ∀ t : Set X, t.Finite → ∃ O : X.Opens, IsAffineOpen O ∧ t ⊆ O)
-    (t : Set Y) (ht : t.Finite) : ∃ O : Y.Opens, IsAffineOpen O ∧ t ⊆ O := by
+theorem exists_isAffineOpen_finite_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
+    (hX : ∀ t : Set X, t.Finite → ∃ O : X.Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O)
+    (t : Set Y) (ht : t.Finite) : ∃ O : Y.Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O := by
   obtain ⟨O, hO, htO⟩ := hX (e.inv '' t) (ht.image _)
   exact ⟨e.hom ''ᵁ O, hO.image_of_isOpenImmersion e.hom,
     fun y hy ↦ ⟨e.inv y, htO ⟨y, hy, rfl⟩, by simp⟩⟩
 
 /-- **Over an affine morphism, every finite set of points of a fibre lies in an affine open**:
 the preimage of an affine neighbourhood of the image point is affine. -/
-theorem exists_isAffineOpen_fibre_of_isAffineHom {X S : Scheme.{u}} (g : X ⟶ S) [IsAffineHom g]
+theorem exists_isAffineOpen_fibre_of_isAffineHom {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) [AlgebraicGeometry.IsAffineHom g]
     (s : S) (t : Set X) (_ : t.Finite) (hts : ∀ x ∈ t, g.base x = s) :
-    ∃ O : X.Opens, IsAffineOpen O ∧ t ⊆ O := by
+    ∃ O : X.Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O := by
   obtain ⟨-, ⟨W, hW, rfl⟩, hsW, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   refine ⟨g ⁻¹ᵁ W, hW.preimage g, fun x hx ↦ ?_⟩
@@ -116,7 +118,7 @@ theorem exists_isAffineOpen_fibre_of_isAffineHom {X S : Scheme.{u}} (g : X ⟶ S
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
 
 /-! ### Morphisms out of a finite locally free object of the site -/
 
@@ -183,7 +185,7 @@ theorem isRepresentable_prod_yoneda_of_isFiniteLocallyFree (Z X : BigFppfOver B 
     [Stacks.Morphisms.IsFiniteLocallyFree (B.inclusion.map Z.hom)]
     (hX : ∀ (s : U) (t : Set ((BigFppfOver.toScheme B U hU).obj X)), t.Finite →
       (∀ x ∈ t, (B.inclusion.map X.hom).base x = s) →
-      ∃ O : ((BigFppfOver.toScheme B U hU).obj X).Opens, IsAffineOpen O ∧ t ⊆ O) :
+      ∃ O : ((BigFppfOver.toScheme B U hU).obj X).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O) :
     ((prod.functor.obj Z).op ⋙ yoneda.obj X).IsRepresentable := by
   let P := overPostInclusion (B := B) (U := U) (hU := hU)
   obtain ⟨M, hMs, ⟨R⟩⟩ := Stacks.Morphisms.homFromFiniteLocallyFree_representableBy_size_le
@@ -196,7 +198,7 @@ theorem isRepresentable_prod_yoneda_of_isFiniteLocallyFree (Z X : BigFppfOver B 
     change 𝟙 _ ≫ M.hom = B.inclusion.map (B.inclusion.preimage (X := B.obj hM) (Y := B.obj hU)
       M.hom)
     rw [Functor.map_preimage, Category.id_comp])
-  exact ((Functor.RepresentableBy.ofFullyFaithful (.ofFullyFaithful P) R eM).ofIso
+  exact ((CategoryTheory.Functor.RepresentableBy.ofFullyFaithful (.ofFullyFaithful P) R eM).ofIso
     (prodYonedaOverPostIso Z X)).isRepresentable
 
 /-- `T ↦ Hom(Z × T, X)` is an algebraic space over `U`, under the hypotheses of
@@ -205,7 +207,7 @@ theorem isAlgebraicSpace_prod_yoneda_of_isFiniteLocallyFree (Z X : BigFppfOver B
     [Stacks.Morphisms.IsFiniteLocallyFree (B.inclusion.map Z.hom)]
     (hX : ∀ (s : U) (t : Set ((BigFppfOver.toScheme B U hU).obj X)), t.Finite →
       (∀ x ∈ t, (B.inclusion.map X.hom).base x = s) →
-      ∃ O : ((BigFppfOver.toScheme B U hU).obj X).Opens, IsAffineOpen O ∧ t ⊆ O) :
+      ∃ O : ((BigFppfOver.toScheme B U hU).obj X).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O) :
     IsAlgebraicSpace B U hU ((prod.functor.obj Z).op ⋙ yoneda.obj X) := by
   have := isRepresentable_prod_yoneda_of_isFiniteLocallyFree Z X hX
   exact AlgebraicGeometry.isAlgebraicSpace_of_iso B U hU
@@ -263,7 +265,7 @@ satisfying the hypothesis on finite sets because it is affine over `U`. -/
 theorem isAlgebraicSpace_sectionSpace_yoneda {Z V : BigFppfOver B U hU} (v : V ⟶ Z)
     [Stacks.Morphisms.IsFiniteLocallyFree (B.inclusion.map Z.hom)]
     (hV : ∀ t : Set ((BigFppfOver.toScheme B U hU).obj V), t.Finite →
-      ∃ O : ((BigFppfOver.toScheme B U hU).obj V).Opens, IsAffineOpen O ∧ t ⊆ O) :
+      ∃ O : ((BigFppfOver.toScheme B U hU).obj V).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O) :
     IsAlgebraicSpace B U hU (sectionSpace B U hU Z (yoneda.obj V) (yoneda.map v)) := by
   have hZ : _root_.AlgebraicGeometry.IsAffineHom (B.inclusion.map Z.hom) := inferInstance
   exact AlgebraicGeometry.isAlgebraicSpace_of_iso B U hU
@@ -280,3 +282,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

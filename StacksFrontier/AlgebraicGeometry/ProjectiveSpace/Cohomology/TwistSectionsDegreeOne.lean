@@ -90,12 +90,12 @@ the subgroup form: for `e + d ≥ 0` every global section of `𝒪(e)(1 + d)` is
 global sections of `𝒪(e)(d)` with linear forms as coefficients. -/
 theorem mem_degreeOneSections_twistingSheaf (e d : ℤ) (hed : 0 ≤ e + d)
     (s : twistedSectionsComponent (polyGrading R n)
-      (twistingSheaf (polyGrading R n) e) ((1 : ℤ) + d)) :
-    s ∈ degreeOneSections (polyGrading R n) (twistingSheaf (polyGrading R n) e) d := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) ((1 : ℤ) + d)) :
+    s ∈ degreeOneSections (polyGrading R n) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) d := by
   obtain ⟨r, a, t, hs⟩ := exists_sum_homogeneousScalar_twistingSheaf R n e d hed s
   rw [hs]
   exact mem_degreeOneSections_of_sum (polyGrading R n)
-    (twistingSheaf (polyGrading R n) e) d a t
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) d a t
 
 /-! ### Surjectivity on twisted global sections -/
 
@@ -107,10 +107,10 @@ exact sequence of sections then has nothing to obstruct the lift. -/
 theorem surjective_twistedSectionsAddHom_of_isZero_firstCohomology
     {F G : SheafOfModules.{u} (projRingSheaf R n)} (φ : G ⟶ F) [Epi φ] (d : ℤ)
     (hz : IsZero (Hgroup (projRingSheaf R n) ⊤ 1
-      (twistSheafOfModules (polyGrading R n) (kernel φ) d))) :
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) (kernel φ) d))) :
     Function.Surjective (twistedSectionsAddHom (polyGrading R n) φ d) := by
   have hse : (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι φ
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι φ
   have hseT : ((ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).map
       (twistFunctor (polyGrading R n) d)).ShortExact :=
     Stacks.AlgebraicGeometry.TwistFlatness.shortExact_map_twistFunctor_of_adjoin_degree_one
@@ -122,7 +122,7 @@ theorem surjective_twistedSectionsAddHom_of_isZero_firstCohomology
           (twistFunctor (polyGrading R n) d)).X₁) :=
     (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
       (projRingSheaf R n) ⊤ 1
-      (twistSheafOfModules (polyGrading R n) (kernel φ) d)).mpr hz
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) (kernel φ) d)).mpr hz
   have hepi := Stacks.Cohomology.epi_map_of_isZero_rightDerived_one
     (_root_.SheafOfModules.evaluation.{u} (projRingSheaf R n)
       (op (⊤ : Opens (ProjectiveSpectrum.top (polyGrading R n))))) hseT hzero
@@ -139,7 +139,7 @@ eventual vanishing of `H¹` of the twists of the coherent kernel (clause (4)), t
 generation of each `𝒪(dⱼ)` above `-dⱼ`, and additivity over the finite direct sum. -/
 theorem exists_forall_mem_degreeOneSections_of_isCoherent [IsNoetherianRing R]
     (F : SheafOfModules.{u} (projRingSheaf R n))
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ B : ℤ, ∀ d : ℤ, B ≤ d →
       ∀ s : twistedSectionsComponent (polyGrading R n) F ((1 : ℤ) + d),
         s ∈ degreeOneSections (polyGrading R n) F d := by
@@ -147,11 +147,11 @@ theorem exists_forall_mem_degreeOneSections_of_isCoherent [IsNoetherianRing R]
   obtain ⟨r, dj, b, hb, φ, hφ⟩ :=
     Stacks.ProjectiveSpace.SerreVanishing.hasTwistQuotients_polyGrading R n F hF
   have : Epi φ := hφ
-  have hpt : _root_.SheafOfModules.IsCoherent b.pt :=
+  have hpt : Root.SheafOfModules.IsCoherent b.pt :=
     isCoherent_of_isBilimit (polyGrading R n) hb
-      fun j => isCoherent_twistingSheaf_polyGrading R n (dj j)
-  have hFc : _root_.SheafOfModules.IsCoherent F := hF
-  have hker : _root_.SheafOfModules.IsCoherent (kernel φ) :=
+      fun j => AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf_polyGrading R n (dj j)
+  have hFc : Root.SheafOfModules.IsCoherent F := hF
+  have hker : Root.SheafOfModules.IsCoherent (kernel φ) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel φ
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.ProjectiveSpace.SerreVanishing.exists_isZero_Hgroup_twist_of_isCoherent R n 1
@@ -198,25 +198,25 @@ theorem mem_span_grading_of_mem_degreeOneSections
     (hs : s ∈ degreeOneSections 𝒮 F d) :
     letI := D.moduleInst
     (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m)
-        ((1 : ℤ) + d) s : twistedGlobalSections 𝒮 F) ∈
+        ((1 : ℤ) + d) s : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) ∈
       Submodule.span S (twistedGlobalSectionsGrading 𝒮 F d :
-        Set (twistedGlobalSections 𝒮 F)) := by
+        Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) := by
   let := D.moduleInst
   refine (AddSubgroup.closure_le (AddSubgroup.comap
     (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((1 : ℤ) + d))
     (Submodule.span S (twistedGlobalSectionsGrading 𝒮 F d :
-      Set (twistedGlobalSections 𝒮 F))).toAddSubgroup)).mpr ?_ hs
+      Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F))).toAddSubgroup)).mpr ?_ hs
   rintro x ⟨a, t, rfl⟩
   refine AddSubgroup.mem_comap.mpr ?_
   change (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) ((1 : ℤ) + d)
       (homogeneousScalarTwistedSections 𝒮 F 1 d a t)) ∈
     Submodule.span S (twistedGlobalSectionsGrading 𝒮 F d :
-      Set (twistedGlobalSections 𝒮 F))
+      Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F))
   have hmem : (a : S) •
       (DirectSum.of (fun m : ℤ => twistedSectionsComponent 𝒮 F m) d t :
-        twistedGlobalSections 𝒮 F) ∈
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) ∈
       Submodule.span S (twistedGlobalSectionsGrading 𝒮 F d :
-        Set (twistedGlobalSections 𝒮 F)) :=
+        Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) :=
     Submodule.smul_mem _ _ (Submodule.subset_span ((DirectSum.mem_rangeGrading ℤ
       (fun m : ℤ => twistedSectionsComponent 𝒮 F m) d _).mpr ⟨t, rfl⟩))
   rw [D.smul_homogeneous 1 d a t] at hmem
@@ -242,9 +242,9 @@ theorem subset_span_grading_of_forall_mem_degreeOneSections
       s ∈ degreeOneSections 𝒮 F d) :
     letI := D.moduleInst
     ∀ d : ℤ, B < d →
-      (twistedGlobalSectionsGrading 𝒮 F d : Set (twistedGlobalSections 𝒮 F)) ⊆
+      (twistedGlobalSectionsGrading 𝒮 F d : Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) ⊆
         Submodule.span S (twistedGlobalSectionsGrading 𝒮 F (d - 1) :
-          Set (twistedGlobalSections 𝒮 F)) := by
+          Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F)) := by
   let := D.moduleInst
   intro d hd
   obtain ⟨e, rfl⟩ : ∃ e : ℤ, d = 1 + e := ⟨d - 1, by ring⟩
@@ -264,15 +264,15 @@ piece of `⨁_{m ∈ ℤ} Γ(ℙⁿ_R, ℱ(m))` lies in the `R[T₀, …, Tₙ]`
 below. -/
 theorem exists_forall_subset_span_twistedGlobalSectionsGrading [IsNoetherianRing R]
     (F : SheafOfModules.{u} (projRingSheaf R n))
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule (polyGrading R n) F) :
     ∃ B : ℤ, letI := D.moduleInst
       ∀ d : ℤ, B < d →
         (twistedGlobalSectionsGrading (polyGrading R n) F d :
-            Set (twistedGlobalSections (polyGrading R n) F)) ⊆
+            Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections (polyGrading R n) F)) ⊆
           Submodule.span (MvPolynomial (Fin (n + 1)) R)
             (twistedGlobalSectionsGrading (polyGrading R n) F (d - 1) :
-              Set (twistedGlobalSections (polyGrading R n) F)) := by
+              Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections (polyGrading R n) F)) := by
   obtain ⟨B, hB⟩ := exists_forall_mem_degreeOneSections_of_isCoherent R n F hF
   exact ⟨B, subset_span_grading_of_forall_mem_degreeOneSections (polyGrading R n) F D B hB⟩
 
@@ -288,7 +288,7 @@ piece lies in the span of the piece one degree below
   sga "2 XII 5.3" "clause (a), case i = 0"]
 theorem moduleFinite_truncation_of_isCoherent [IsNoetherianRing R]
     (F : SheafOfModules.{u} (projRingSheaf R n))
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule (polyGrading R n) F) (k : ℤ) :
     letI := D.moduleInst
     Module.Finite (MvPolynomial (Fin (n + 1)) R)
@@ -302,7 +302,7 @@ theorem moduleFinite_truncation_of_isCoherent [IsNoetherianRing R]
 [Stacks, Tag 03GK] constructs. -/
 theorem moduleFinite_truncation_twistedGlobalSectionsModule [IsNoetherianRing R]
     (F : SheafOfModules.{u} (projRingSheaf R n))
-    (hF : _root_.SheafOfModules.IsCoherent F) (k : ℤ) :
+    (hF : Root.SheafOfModules.IsCoherent F) (k : ℤ) :
     letI := (Stacks.AlgebraicGeometry.ProjTwistedSections.twistedGlobalSectionsModule
       (polyGrading R n) F).moduleInst
     Module.Finite (MvPolynomial (Fin (n + 1)) R)

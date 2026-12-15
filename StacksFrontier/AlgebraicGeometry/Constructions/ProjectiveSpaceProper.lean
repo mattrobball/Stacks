@@ -43,6 +43,7 @@ stable under base change.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,10 +51,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The integral model of projective `n`-space is proper over the terminal scheme. -/
 theorem isProper_terminalFrom_projectiveSpaceAtUniverse (n : ℕ) :
-    IsProper (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+    AlgebraicGeometry.IsProper (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
   let R := ULift.{u} ℤ
   let A := MvPolynomial (Fin (n + 1)) R
   let 𝒜 : ℕ → Submodule R A := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R
@@ -71,14 +73,14 @@ theorem isProper_terminalFrom_projectiveSpaceAtUniverse (n : ℕ) :
     IsScalarTower.of_algebraMap_eq (R := R) (S := A₀) (A := A) fun _ ↦ rfl
   let : Algebra.FiniteType A₀ A :=
     Algebra.FiniteType.of_restrictScalars_finiteType R A₀ A
-  let eSpec : Spec (.of A₀) ≅ ⊤_ Scheme :=
-    Scheme.Spec.mapIso e.toCommRingCatIso.op ≪≫
-      (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal)
+  let eSpec : AlgebraicGeometry.Spec (.of A₀) ≅ ⊤_ AlgebraicGeometry.Scheme :=
+    AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op ≪≫
+      (AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal)
   have hbase : AlgebraicGeometry.Proj.toSpecZero 𝒜 ≫ eSpec.hom =
       terminal.from (projectiveSpaceAtUniverse.{u} n) :=
     terminalIsTerminal.hom_ext _ _
   rw [← hbase]
-  exact MorphismProperty.comp_mem @IsProper (AlgebraicGeometry.Proj.toSpecZero 𝒜) eSpec.hom
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsProper (AlgebraicGeometry.Proj.toSpecZero 𝒜) eSpec.hom
     inferInstance inferInstance
 
 namespace projectiveSpaceOver
@@ -86,8 +88,8 @@ namespace projectiveSpaceOver
 /-- Projective `n`-space over a scheme `S` is proper over `S`. In particular the structure
 morphism `ℙⁿ_S ⟶ S` is universally closed, assertion (4) of Stacks 01NH. -/
 @[stacks 01NH "universally closed"]
-instance isProper (n : ℕ) (S : Scheme.{u}) : IsProper ((projectiveSpaceOver n S) ↘ S) :=
-  IsProper.isStableUnderBaseChange.of_isPullback
+instance isProper (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.IsProper ((projectiveSpaceOver n S) ↘ S) :=
+  AlgebraicGeometry.IsProper.isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (terminal.from S)
       (terminal.from (projectiveSpaceAtUniverse.{u} n))).flip
     (isProper_terminalFrom_projectiveSpaceAtUniverse n)
@@ -95,8 +97,8 @@ instance isProper (n : ℕ) (S : Scheme.{u}) : IsProper ((projectiveSpaceOver n 
 /-- Projective `n`-space over a separated scheme is separated. The structure morphism to the
 terminal scheme factors through `S`, and both factors are separated: the first because it is
 proper, the second by hypothesis. -/
-instance isSeparated (n : ℕ) (S : Scheme.{u}) [Scheme.IsSeparated S] :
-    Scheme.IsSeparated (projectiveSpaceOver n S) := by
+instance isSeparated (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.IsSeparated S] :
+    AlgebraicGeometry.Scheme.IsSeparated (projectiveSpaceOver n S) := by
   refine ⟨?_⟩
   rw [show terminal.from (projectiveSpaceOver n S) =
       (projectiveSpaceOver n S ↘ S) ≫ terminal.from S from terminal.hom_ext _ _]
@@ -107,3 +109,4 @@ end projectiveSpaceOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,7 +21,8 @@ import StacksFrontier.AlgebraicGeometry.FlatBaseChange.Descent
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.AlgebraicGeometry.FlatBaseChange (overPost_isContinuous_of_equivalence)
 
 universe u
@@ -138,7 +139,7 @@ private theorem finitePresentation_pushforward
   -- every such argument left to unification reads them off the goal, instead of re-synthesizing
   -- them for the slice site `K.over i.1`; only the colimit-preservation witness is supplied.
   dsimp [SheafOfModules.QuasicoherentData.pushforward]
-  exact @_root_.Presentation.IsFinite.map _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact @Presentation.IsFinite.map _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (h i.1 (P.X i.2.1) i.2.2) _ _
 
 private noncomputable def bindLocalGeneratorsData {C : Type u} [Category.{u} C]
@@ -365,7 +366,7 @@ on a locally Noetherian scheme. -/
 theorem coherent_tfae (X : Scheme.{u}) [IsLocallyNoetherian X]
     (F : X.Modules) :
     List.TFAE [
-      F.IsCoherent,
+      (Root.SheafOfModules.IsCoherent F),
       F.IsQuasicoherent ∧ F.IsFiniteType,
       F.IsFinitePresentation,
       ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU,
@@ -430,13 +431,14 @@ alias structureSheaf_isCoherent := Stacks.AlgebraicGeometry.CoherentTFAE.isCoher
 theorem isCoherent_of_isFiniteLocallyFree (X : Scheme.{u}) [IsLocallyNoetherian X]
     (F : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (C := Opens X) (J := Opens.grothendieckTopology X) F] :
-    F.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent F) := by
   obtain ⟨q, hlocal, hfinite⟩ :=
     (inferInstance : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (C := Opens X) (J := Opens.grothendieckTopology X) F).exists_isFiniteLocallyFreeData
-  have hcoh : (F.IsQuasicoherent ∧ F.IsFiniteType) ↔ F.IsCoherent :=
+  have hcoh : (F.IsQuasicoherent ∧ F.IsFiniteType) ↔ (Root.SheafOfModules.IsCoherent F) :=
     (coherent_tfae X F).out 2 1
   exact hcoh.mp
     ⟨q.quasiCoherentData.isQuasicoherent, SheafOfModules.IsFiniteType.mk.{u, u, u} ⟨q, hfinite⟩⟩
 
 end StacksDraft.AlgebraicGeometry.CoherenceCriteria.FiniteTildeTFAE
+end Stacks

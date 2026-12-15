@@ -62,7 +62,7 @@ namespace Stacks.CategoryTheory.Hypercovering
 
 section Abutment
 
-open CochainComplex FilteredComplexSpectralSequence Stacks.Cohomology.Leray
+open _root_.CochainComplex FilteredComplexSpectralSequence Stacks.Cohomology.Leray
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 variable (J : Pretopology C) (X : C) (K : SimplicialObject (FormalCoproduct.{w} (Over X)))
@@ -87,7 +87,7 @@ the filtered complex whose spectral sequence is the hypercovering spectral seque
 cohomology with its induced filtration is the abutment. -/
 abbrev hypercoverFiltered (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) :
     CochainComplex.Filtered AddCommGrpCat.{max u v w} :=
-  (hypercoverDouble.{w} J X K F).totalFiltration₂
+  (HomologicalComplex₂.totalFiltration₂ (hypercoverDouble.{w} J X K F))
 
 /-- **`htop` for the hypercovering filtered complex**: the zeroth step of the filtration by the
 hypercovering degree is the whole total complex. -/
@@ -117,7 +117,7 @@ lemma isFirstQuadrant_hypercoverSpectralSequence₂
       (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)) :=
   CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration
     (hypercoverFiltered.{w} J X K F)
-    ((hypercoverDouble.{w} J X K F).stepSubobject fun (_ : ℤ) j => j)
+    ((HomologicalComplex₂.stepSubobject (hypercoverDouble.{w} J X K F)) fun (_ : ℤ) j => j)
     (fun p n => HomologicalComplex₂.stepSubobject_eq _ _ (fun _ _ => le_rfl)
       (fun _ _ => by omega) p n)
     (HomologicalComplex₂.cycles₂ (hypercoverDouble.{w} J X K F)) (fun _ _ _ => rfl)
@@ -131,63 +131,63 @@ open CochainComplex.Filtered in
 `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_hypercoverSpectralSequence₂
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (x : ℤ × ℤ) :
-    (HomologicalComplex₂.spectralSequence₂
-      (hypercoverDouble.{w} J X K F)).HasPageInfinityAt x :=
+    (SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (hypercoverDouble.{w} J X K F)) x) :=
   CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the double complex. -/
 lemma hasEdgeMonoAtFrom_hypercoverSpectralSequence₂
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂
-      (hypercoverDouble.{w} J X K F)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).HasEdgeMonoAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (hypercoverDouble.{w} J X K F)) (ComplexShape.natEmb (p, q)))] :
+    (SpectralSequence.HasEdgeMonoAtFrom (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the double complex. -/
 lemma hasEdgeEpiAtFrom_hypercoverSpectralSequence₂
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂
-      (hypercoverDouble.{w} J X K F)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).HasEdgeEpiAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (hypercoverDouble.{w} J X K F)) (ComplexShape.natEmb (p, q)))] :
+    (SpectralSequence.HasEdgeEpiAtFrom (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (natEmb_snd_add_one_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeMonoAtFrom_hypercoverSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeMonoAtFrom_hypercoverShiftStart
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasEdgeMonoAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
-    (shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
+    [(SpectralSequence.HasPageInfinityAt ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (show (0 : ℤ) ≤ 2 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (SpectralSequence.HasEdgeMonoAtFrom ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (show (0 : ℤ) ≤ 2 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
       (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F)) (ComplexShape.natEmb (p, q))
     (stablePage p q) (two_le_stablePage p q) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeEpiAtFrom_hypercoverSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeEpiAtFrom_hypercoverShiftStart
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasEdgeEpiAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
-    (shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
+    [(SpectralSequence.HasPageInfinityAt ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (show (0 : ℤ) ≤ 2 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (SpectralSequence.HasEdgeEpiAtFrom ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+      (show (0 : ℤ) ≤ 2 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
       (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F)) (ComplexShape.natEmb (p, q))
     (stablePage p q) (two_le_stablePage p q) (natEmb_snd_add_one_lt_stablePage p q)
 
@@ -201,10 +201,10 @@ definition, but instance search is keyed on the head symbol and would not look t
 `hypercoverSpectralSequenceFunctor`. -/
 lemma hasEdgeMonoAtFrom_hypercoverNatRestrict
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-        (show (0 : ℤ) ≤ 2 by omega)).natRestrict
+    (SpectralSequence.HasEdgeMonoAtFrom ((SpectralSequence.natRestrict ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+        (show (0 : ℤ) ≤ 2 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
-        (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F))).HasEdgeMonoAtFrom (p, q)
+        (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ (p, q)
     (stablePage p q) (add_one_le_stablePage p q) (two_le_stablePage p q)
@@ -214,23 +214,23 @@ open CochainComplex.Filtered in
 same reason. -/
 lemma hasEdgeEpiAtFrom_hypercoverNatRestrict
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).shiftStart
-        (show (0 : ℤ) ≤ 2 by omega)).natRestrict
+    (SpectralSequence.HasEdgeEpiAtFrom ((SpectralSequence.natRestrict ((SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+        (show (0 : ℤ) ≤ 2 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
-        (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F))).HasEdgeEpiAtFrom (p, q)
+        (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ (p, q)
     (stablePage p q) (add_two_le_stablePage p q) (two_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The infinity page of the hypercovering spectral sequence at `(p, q)` is the infinity page of
 the second spectral sequence of the double complex at `ComplexShape.natEmb (p, q)`**, read at the
 uniform stable page `CochainComplex.Filtered.stablePage p q`.  This is
 `CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt`. -/
 def hypercoverPageInfinityIso (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    ((hypercoverSpectralSequenceFunctor.{w} J X K).obj F).pageInfinity (p, q) ≅
-      (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) :=
+    (SpectralSequence.pageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).obj F) (p, q)) ≅
+      (SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+        (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_hypercoverSpectralSequence₂.{w} J X K F
     (ComplexShape.natEmb (p, q))
   haveI := hasEdgeMonoAtFrom_hypercoverSpectralSequence₂.{w} J X K F p q
@@ -239,21 +239,21 @@ def hypercoverPageInfinityIso (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v
   haveI := hasEdgeEpiAtFrom_hypercoverShiftStart.{w} J X K F p q
   haveI := hasEdgeMonoAtFrom_hypercoverNatRestrict.{w} J X K F p q
   haveI := hasEdgeEpiAtFrom_hypercoverNatRestrict.{w} J X K F p q
-  shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 2 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  SpectralSequence.shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 2 by omega)
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F)) (p, q) (stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`hypercoverPageInfinityIso` is natural in the sheaf.**  Both transports -- the start-page
 shift and the first-quadrant reindexing -- are read at the page
 `CochainComplex.Filtered.stablePage p q`, which is admissible for every sheaf at once, and there
 the two induced maps on the infinity pages are the *same* morphism of pages. -/
 theorem hypercoverPageInfinityIso_naturality
     {F G : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).map f) (p, q) ≫
+    SpectralSequence.Hom.mapPageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).map f) (p, q) ≫
         (hypercoverPageInfinityIso.{w} J X K G p q).hom =
       (hypercoverPageInfinityIso.{w} J X K F p q).hom ≫
-        Hom.mapPageInfinity
+        SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (hypercoverDoubleMap.{w} J X K f))
           (ComplexShape.natEmb (p, q)) := by
   have := fun H => hasPageInfinityAt_hypercoverSpectralSequence₂.{w} J X K H
@@ -264,69 +264,69 @@ theorem hypercoverPageInfinityIso_naturality
   have := fun H => hasEdgeEpiAtFrom_hypercoverShiftStart.{w} J X K H p q
   have := fun H => hasEdgeMonoAtFrom_hypercoverNatRestrict.{w} J X K H p q
   have := fun H => hasEdgeEpiAtFrom_hypercoverNatRestrict.{w} J X K H p q
-  exact shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  exact SpectralSequence.shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K F))
-    (shiftStart_isFirstQuadrant _ (by omega)
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_hypercoverSpectralSequence₂.{w} J X K G))
     (HomologicalComplex₂.spectralSequenceMap₂ (hypercoverDoubleMap.{w} J X K f)) (p, q)
     (stablePage p q) (two_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The canonical spectral sequence of the hypercovering filtered complex vanishes outside the
 first quadrant.**  The same statement as `isFirstQuadrant_hypercoverSpectralSequence₂` for the
 other presentation of the same filtration, the one `CochainComplex.filteredSpectralSequence` is
 built on. -/
 lemma isFirstQuadrant_hypercoverFilteredSpectralSequence
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) :
-    IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
+    SpectralSequence.IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
       (CochainComplex.filteredSpectralSequence (hypercoverFiltered.{w} J X K F)) :=
   isFirstQuadrant_of_firstQuadrantFiltration (hypercoverFiltered.{w} J X K F)
-    (filtrationSubobject (hypercoverFiltered.{w} J X K F)) (fun _ _ => rfl)
+    (Stacks.CochainComplex.filtrationSubobject (hypercoverFiltered.{w} J X K F)) (fun _ _ => rfl)
     (cycles (hypercoverFiltered.{w} J X K F).X
-      (filtrationSubobject (hypercoverFiltered.{w} J X K F))) (fun _ _ _ => rfl)
+      (Stacks.CochainComplex.filtrationSubobject (hypercoverFiltered.{w} J X K F))) (fun _ _ _ => rfl)
     (boundaries (hypercoverFiltered.{w} J X K F).X
-      (filtrationSubobject (hypercoverFiltered.{w} J X K F))) (fun _ _ _ => rfl)
+      (Stacks.CochainComplex.filtrationSubobject (hypercoverFiltered.{w} J X K F))) (fun _ _ _ => rfl)
     _ (fun rr p' q' n' hr hn' => by
         subst hn'; exact pageIso (hypercoverFiltered.{w} J X K F) rr p' q' hr)
     (isIso_hypercoverFiltered_ι_f.{w} J X K F)
     (isZero_hypercoverFiltered_obj_X.{w} J X K F)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- The canonical spectral sequence of the hypercovering filtered complex has an infinity page at
 every bidegree of `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_hypercoverFiltered
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (x : ℤ × ℤ) :
-    (CochainComplex.filteredSpectralSequence
-      (hypercoverFiltered.{w} J X K F)).HasPageInfinityAt x :=
-  hasPageInfinityAt_of_isFirstQuadrant _
+    (SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (hypercoverFiltered.{w} J X K F)) x) :=
+  SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverFilteredSpectralSequence.{w} J X K F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the hypercovering filtered complex. -/
 lemma hasEdgeMonoAtFrom_hypercoverFiltered
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (hypercoverFiltered.{w} J X K F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (hypercoverFiltered.{w} J X K F)).HasEdgeMonoAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (hypercoverFiltered.{w} J X K F)) ((p : ℤ), (q : ℤ)))] :
+    (SpectralSequence.HasEdgeMonoAtFrom (CochainComplex.filteredSpectralSequence
+      (hypercoverFiltered.{w} J X K F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverFilteredSpectralSequence.{w} J X K F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (add_one_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the hypercovering filtered complex. -/
 lemma hasEdgeEpiAtFrom_hypercoverFiltered
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (hypercoverFiltered.{w} J X K F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (hypercoverFiltered.{w} J X K F)).HasEdgeEpiAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (hypercoverFiltered.{w} J X K F)) ((p : ℤ), (q : ℤ)))] :
+    (SpectralSequence.HasEdgeEpiAtFrom (CochainComplex.filteredSpectralSequence
+      (hypercoverFiltered.{w} J X K F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_hypercoverFilteredSpectralSequence.{w} J X K F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (by have := add_two_le_stablePage p q; omega)
@@ -336,7 +336,7 @@ open CochainComplex.Filtered in
 convergence identification of [Stacks, Tag 012W] applies to it. -/
 lemma isDegreewiseFinite_hypercoverFiltered
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) :
-    (hypercoverFiltered.{w} J X K F).filtration.IsDegreewiseFinite :=
+    (Filtration.IsDegreewiseFinite (hypercoverFiltered.{w} J X K F).filtration) :=
   isDegreewiseFinite_of_firstQuadrant (hypercoverFiltered.{w} J X K F)
     (isIso_hypercoverFiltered_ι_f.{w} J X K F)
     (isZero_hypercoverFiltered_obj_X.{w} J X K F)
@@ -348,7 +348,7 @@ identification needs. -/
 lemma isStableFrom_hypercoverFiltered
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
     IsStableFrom (hypercoverFiltered.{w} J X K F)
-      (filtrationSubobject (hypercoverFiltered.{w} J X K F)) (p : ℤ) (q : ℤ)
+      (Stacks.CochainComplex.filtrationSubobject (hypercoverFiltered.{w} J X K F)) (p : ℤ) (q : ℤ)
       (stablePage p q) :=
   isStableFrom_of_firstQuadrant (hypercoverFiltered.{w} J X K F)
     (isIso_hypercoverFiltered_ι_f.{w} J X K F)
@@ -408,53 +408,53 @@ def hypercoverFiltrationFunctor (n : ℤ) :
   map_comp f g :=
     FilteredObject.hom_ext (homologyMap_hypercoverFilteredMap_comp.{w} J X K f g n)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport of the infinity page across the two presentations of the filtration of the
 total complex by the hypercovering degree**: `HomologicalComplex₂.stepSubobject`, which
 `HomologicalComplex₂.spectralSequence₂` uses, and `CochainComplex.filtrationSubobject` of
 `HomologicalComplex₂.totalFiltration₂`, which `CochainComplex.filteredSpectralSequence` uses. -/
 def hypercoverPageInfinityTransportIso
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) ≅
-      (CochainComplex.filteredSpectralSequence
-        (hypercoverFiltered.{w} J X K F)).pageInfinity (ComplexShape.natEmb (p, q)) :=
+    (SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (hypercoverDouble.{w} J X K F))
+        (ComplexShape.natEmb (p, q))) ≅
+      (SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence
+        (hypercoverFiltered.{w} J X K F)) (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_hypercoverSpectralSequence₂.{w} J X K F
     (ComplexShape.natEmb (p, q))
   haveI := hasPageInfinityAt_hypercoverFiltered.{w} J X K F (ComplexShape.natEmb (p, q))
-  pageInfinityEqToIso
+  SpectralSequence.pageInfinityEqToIso
     (HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence
       (hypercoverDouble.{w} J X K F)) (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport is natural in the sheaf.**  This is
 `CategoryTheory.SpectralSequence.mapPageInfinity_pageInfinityEqToIso` at the conjugation square
 `HomologicalComplex₂.spectralSequenceMap₂_eqToHom`. -/
 theorem hypercoverPageInfinityTransportIso_naturality
     {F G : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity
+    SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (hypercoverDoubleMap.{w} J X K f))
           (ComplexShape.natEmb (p, q)) ≫
         (hypercoverPageInfinityTransportIso.{w} J X K G p q).hom =
       (hypercoverPageInfinityTransportIso.{w} J X K F p q).hom ≫
-        Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+        SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (hypercoverFilteredMap.{w} J X K f)) (ComplexShape.natEmb (p, q)) := by
   have := fun H => hasPageInfinityAt_hypercoverSpectralSequence₂.{w} J X K H
     (ComplexShape.natEmb (p, q))
   have := fun H => hasPageInfinityAt_hypercoverFiltered.{w} J X K H (ComplexShape.natEmb (p, q))
-  exact mapPageInfinity_pageInfinityEqToIso _ _ _ _
+  exact SpectralSequence.mapPageInfinity_pageInfinityEqToIso _ _ _ _
     (HomologicalComplex₂.spectralSequenceMap₂_eqToHom (hypercoverDoubleMap.{w} J X K f))
     (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}(Tot(A^{•,•}(F)))` for the canonical spectral sequence of the
 hypercovering filtered complex**, with the stable page supplied uniformly by
 `CochainComplex.Filtered.stablePage`.  This is
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr`. -/
 def hypercoverCanonicalGradedIso
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    (CochainComplex.filteredSpectralSequence
-        (hypercoverFiltered.{w} J X K F)).pageInfinity (ComplexShape.natEmb (p, q)) ≅
+    (SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence
+        (hypercoverFiltered.{w} J X K F)) (ComplexShape.natEmb (p, q))) ≅
       (FilteredObject.gr (p : ℤ)).obj
         ((hypercoverFiltrationFunctor.{w} J X K ((p + q : ℕ) : ℤ)).obj F) :=
   haveI := hasPageInfinityAt_hypercoverFiltered.{w} J X K F ((p : ℤ), (q : ℤ))
@@ -464,14 +464,14 @@ def hypercoverCanonicalGradedIso
     (isDegreewiseFinite_hypercoverFiltered.{w} J X K F) (p : ℤ) (q : ℤ) (stablePage p q)
     (isStableFrom_hypercoverFiltered.{w} J X K F p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`hypercoverCanonicalGradedIso` is natural in the sheaf.**  This is
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr_naturality` at the page
 `CochainComplex.Filtered.stablePage p q`, which `isStableFrom_hypercoverFiltered` makes stable for
 every sheaf at once. -/
 theorem hypercoverCanonicalGradedIso_naturality
     {F G : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+    SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (hypercoverFilteredMap.{w} J X K f)) (ComplexShape.natEmb (p, q)) ≫
         (hypercoverCanonicalGradedIso.{w} J X K G p q).hom =
       (hypercoverCanonicalGradedIso.{w} J X K F p q).hom ≫
@@ -487,21 +487,21 @@ theorem hypercoverCanonicalGradedIso_naturality
     (isStableFrom_hypercoverFiltered.{w} J X K G p q)
     (inducedFilteredObjectMap (hypercoverFilteredMap.{w} J X K f) ((p + q : ℕ) : ℤ)) rfl
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The `gradedIso` field**: `E_∞^{p,q} ≅ gr^pH^{p+q}`. -/
 def hypercoverGradedIso (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) (p q : ℕ) :
-    ((hypercoverSpectralSequenceFunctor.{w} J X K).obj F).pageInfinity (p, q) ≅
+    (SpectralSequence.pageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).obj F) (p, q)) ≅
       (FilteredObject.gr (p : ℤ)).obj
         ((hypercoverFiltrationFunctor.{w} J X K ((p + q : ℕ) : ℤ)).obj F) :=
   hypercoverPageInfinityIso.{w} J X K F p q ≪≫
     hypercoverPageInfinityTransportIso.{w} J X K F p q ≪≫
       hypercoverCanonicalGradedIso.{w} J X K F p q
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The `gradedIso_naturality` field**: the three squares, pasted. -/
 theorem hypercoverGradedIso_naturality
     {F G : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).map f) (p, q) ≫
+    SpectralSequence.Hom.mapPageInfinity ((hypercoverSpectralSequenceFunctor.{w} J X K).map f) (p, q) ≫
         (hypercoverGradedIso.{w} J X K G p q).hom =
       (hypercoverGradedIso.{w} J X K F p q).hom ≫
         (FilteredObject.gr (p : ℤ)).map
@@ -512,7 +512,7 @@ theorem hypercoverGradedIso_naturality
     reassoc_of% hypercoverPageInfinityTransportIso_naturality.{w} J X K f p q,
     hypercoverCanonicalGradedIso_naturality.{w} J X K f p q]
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The functorial filtered abutment of the hypercovering spectral sequence, abutting to the
 cohomology of the total complex.** -/
 def hypercoverFunctorialAbutment :
@@ -539,7 +539,7 @@ end Abutment
 
 section AbutmentIsCohomology
 
-open CochainComplex StacksDraft.DerivedSectionsComparison Stacks.Cohomology.Leray
+open _root_.CochainComplex StacksDraft.DerivedSectionsComparison Stacks.Cohomology.Leray
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 variable (J : Pretopology C) (X : C) (K : SimplicialObject (FormalCoproduct.{w} (Over X)))

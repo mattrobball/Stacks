@@ -80,8 +80,8 @@ noncomputable def restrictionModuleHom (F : SheafOfModules.{ww} O) (X : Cᵒᵖ)
         ((restrictionModules J K G O).obj F)).val.obj X :=
   letI : Module ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O).obj.obj X)
       ((pullbackModuleAb J (G.sheafPushforwardContinuous (Type ww) J K) O F).obj X) :=
-    moduleObjModule O F
-      (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule O F
+      (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (X := ModuleCat.of
       ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O).obj.obj X)
@@ -89,8 +89,8 @@ noncomputable def restrictionModuleHom (F : SheafOfModules.{ww} O) (X : Cᵒᵖ)
     (Y := (ModuleCat.restrictScalars ((restrictionRingIso J K G O).hom.hom.app X).hom).obj
       (((restrictionModules J K G O).obj F).val.obj X))
     { toFun := id
-      map_add' := fun x y ↦ sectionsFunctor_map_moduleAddHom O F (G.op.obj X) x y
-      map_smul' := fun r x ↦ sectionsFunctor_map_moduleSMulHom O F (G.op.obj X) r x }
+      map_add' := fun x y ↦ CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom O F (G.op.obj X) x y
+      map_smul' := fun r x ↦ CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom O F (G.op.obj X) r x }
 
 /-- The same identity, read as a linear map in the other direction. -/
 noncomputable def restrictionModuleHomInv (F : SheafOfModules.{ww} O) (X : Cᵒᵖ) :
@@ -99,8 +99,8 @@ noncomputable def restrictionModuleHomInv (F : SheafOfModules.{ww} O) (X : Cᵒ�
       (pullbackModuleObj J (G.sheafPushforwardContinuous (Type ww) J K) O F).val.obj X :=
   letI : Module ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O).obj.obj X)
       ((pullbackModuleAb J (G.sheafPushforwardContinuous (Type ww) J K) O F).obj X) :=
-    moduleObjModule O F
-      (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule O F
+      (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (Y := ModuleCat.of
       ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O).obj.obj X)
@@ -108,8 +108,8 @@ noncomputable def restrictionModuleHomInv (F : SheafOfModules.{ww} O) (X : Cᵒ�
     (X := (ModuleCat.restrictScalars ((restrictionRingIso J K G O).hom.hom.app X).hom).obj
       (((restrictionModules J K G O).obj F).val.obj X))
     { toFun := id
-      map_add' := fun x y ↦ (sectionsFunctor_map_moduleAddHom O F (G.op.obj X) x y).symm
-      map_smul' := fun r x ↦ (sectionsFunctor_map_moduleSMulHom O F (G.op.obj X) r x).symm }
+      map_add' := fun x y ↦ (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom O F (G.op.obj X) x y).symm
+      map_smul' := fun r x ↦ (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom O F (G.op.obj X) r x).symm }
 
 /-- The comparison of the inverse image with restriction, on the sections over one object. -/
 noncomputable def restrictionModuleObjIso (F : SheafOfModules.{ww} O) (X : Cᵒᵖ) :

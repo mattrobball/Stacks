@@ -42,25 +42,28 @@ arbitrary universes.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Every Zariski covering is a smooth covering. -/
 @[stacks 0220 "Zariski coverings"]
 public theorem zariskiPrecoverage_le_smoothPrecoverage :
-    zariskiPrecoverage.{u} ≤ smoothPrecoverage :=
-  precoverage_mono fun _ _ _ _ ↦ inferInstance
+    AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} ≤ smoothPrecoverage :=
+  AlgebraicGeometry.Scheme.precoverage_mono fun _ _ _ _ ↦ inferInstance
 
 /-- The singleton family of an isomorphism `T' ⟶ T` is a smooth covering of `T`. -/
 @[stacks 0221 "part (1)"]
-public theorem singleton_mem_smoothPrecoverage_of_isIso {T' T : Scheme.{u}} (f : T' ⟶ T)
+public theorem singleton_mem_smoothPrecoverage_of_isIso {T' T : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T)
     [IsIso f] : Presieve.singleton f ∈ smoothPrecoverage T :=
-  (singleton_mem_precoverage_iff @Smooth f).2 ⟨f.homeomorph.surjective, inferInstance⟩
+  (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff @AlgebraicGeometry.Smooth f).2 ⟨f.homeomorph.surjective, inferInstance⟩
 
 /-- Smooth coverings contain the singleton families of isomorphisms. -/
 public instance : smoothPrecoverage.{u}.HasIsos where
@@ -69,10 +72,10 @@ public instance : smoothPrecoverage.{u}.HasIsos where
 /-- If `{fᵢ : Tᵢ ⟶ T}` is a smooth covering and `{gᵢⱼ : Tᵢⱼ ⟶ Tᵢ}` is a smooth covering of each
 `Tᵢ`, then the composite family `{gᵢⱼ ≫ fᵢ : Tᵢⱼ ⟶ T}` is a smooth covering. -/
 @[stacks 0221 "part (2)"]
-public theorem ofArrows_comp_mem_smoothPrecoverage {I : Type w} {T : Scheme.{u}}
-    {T' : I → Scheme.{u}} (f : ∀ i, T' i ⟶ T)
+public theorem ofArrows_comp_mem_smoothPrecoverage {I : Type w} {T : AlgebraicGeometry.Scheme.{u}}
+    {T' : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, T' i ⟶ T)
     (hf : Presieve.ofArrows T' f ∈ smoothPrecoverage T) {J : I → Type w'}
-    {T'' : ∀ i, J i → Scheme.{u}} (g : ∀ i j, T'' i j ⟶ T' i)
+    {T'' : ∀ i, J i → AlgebraicGeometry.Scheme.{u}} (g : ∀ i j, T'' i j ⟶ T' i)
     (hg : ∀ i, Presieve.ofArrows (T'' i) (g i) ∈ smoothPrecoverage (T' i)) :
     Presieve.ofArrows (fun p : Σ i, J i ↦ T'' p.1 p.2) (fun p ↦ g p.1 p.2 ≫ f p.1) ∈
       smoothPrecoverage T :=
@@ -81,8 +84,8 @@ public theorem ofArrows_comp_mem_smoothPrecoverage {I : Type w} {T : Scheme.{u}}
 /-- If `{fᵢ : Tᵢ ⟶ T}` is a smooth covering and `g : T' ⟶ T` is a morphism of schemes, then the
 family of first projections `{T' ×_T Tᵢ ⟶ T'}` is a smooth covering. -/
 @[stacks 0221 "part (3)"]
-public theorem ofArrows_pullback_mem_smoothPrecoverage {I : Type w} {T T' : Scheme.{u}}
-    {Tᵢ : I → Scheme.{u}} (f : ∀ i, Tᵢ i ⟶ T)
+public theorem ofArrows_pullback_mem_smoothPrecoverage {I : Type w} {T T' : AlgebraicGeometry.Scheme.{u}}
+    {Tᵢ : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Tᵢ i ⟶ T)
     (hf : Presieve.ofArrows Tᵢ f ∈ smoothPrecoverage T) (g : T' ⟶ T) :
     Presieve.ofArrows (fun i ↦ pullback g (f i)) (fun i ↦ pullback.fst g (f i)) ∈
       smoothPrecoverage T' :=
@@ -97,3 +100,4 @@ end Scheme
 add_to_stacks 0220 "étale coverings" AlgebraicGeometry.Scheme.etalePrecoverage_le_smoothPrecoverage
 
 end AlgebraicGeometry
+end Stacks

@@ -36,15 +36,17 @@ preservation (Stacks 0DLJ).
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z t
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] complexesCategory
 
@@ -55,13 +57,13 @@ by algebraic spaces (Stacks 0DLG) and limit preserving (Stacks 0DLJ), and the re
 `𝒴 ×_{(Sch/S)_fppf} (Sch/U_i)_fppf` to the members of an open covering `{U_i ⟶ S}` are algebraic
 stacks, then `𝒳` is an algebraic stack. -/
 theorem isAlgebraicStack_of_restrictSquare_openCover (D : ComplexesSituation B S hS)
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLH : (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS))
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLH : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)))
     (h0DLG : Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) h0DLF))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) h0DLF))
     (h0DLJ : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) h0DLF))
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) h0DLF))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p (complexesBasedCategory D).p)
     {ι : Type u} (U : ι → BigFppfOver B S hS)
     (hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (U i).hom))
@@ -71,9 +73,10 @@ theorem isAlgebraicStack_of_restrictSquare_openCover (D : ComplexesSituation B S
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (complexesBasedCategory D) := by
   let : (complexesFunctor D).IsFibered := h0DLF.isFibered
   exact Stack.isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover_largeHoms B S hS h0DLF
-    (Functor.isStack_of_isStackInGroupoids h0DLH) h0DLG h0DLJ 𝒴 e U hopen hcover halg
+    (CategoryTheory.Functor.isStack_of_isStackInGroupoids h0DLH) h0DLG h0DLJ 𝒴 e U hopen hcover halg
     (exists_bound_mk_quotient_fiber D)
 
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

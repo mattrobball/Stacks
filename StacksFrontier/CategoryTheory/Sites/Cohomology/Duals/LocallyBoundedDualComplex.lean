@@ -104,12 +104,12 @@ theorem isLocallyBounded_of_exactPairing (K L : CochainComplex (Mod R) ℤ)
     exists_finset_eq_zero_of_ι (Stacks.SheafOfModules.Tensor.ringSheaf R)
       ((((mapBifunctor (curriedTensor (Mod R)) ℤ ℤ).obj (CochainComplex.toGradedObject K)).obj
         (CochainComplex.toGradedObject L)).mapObjFun (fun x : ℤ × ℤ => x.1 + x.2) (0 : ℤ))
-      (fun idx => GradedObject.Monoidal.πTensorObj (CochainComplex.toGradedObject K)
+      (fun idx => CategoryTheory.GradedObject.Monoidal.πTensorObj (CochainComplex.toGradedObject K)
         (CochainComplex.toGradedObject L) idx.val.1 idx.val.2 0 idx.property)
-      (fun idx => GradedObject.Monoidal.ιTensorObj_πTensorObj_self
+      (fun idx => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self
         (CochainComplex.toGradedObject K) (CochainComplex.toGradedObject L)
         idx.val.1 idx.val.2 0 idx.property)
-      (fun idx jdx hne => GradedObject.Monoidal.ιTensorObj_πTensorObj_ne
+      (fun idx jdx hne => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne
         (CochainComplex.toGradedObject K) (CochainComplex.toGradedObject L)
         idx.val.1 idx.val.2 jdx.val.1 jdx.val.2 0 jdx.property idx.property
         (fun hcon => hne (Subtype.ext (show (jdx : ℤ × ℤ) = (idx : ℤ × ℤ) from
@@ -123,12 +123,12 @@ theorem isLocallyBounded_of_exactPairing (K L : CochainComplex (Mod R) ℤ)
       ((fun x : ℤ × ℤ => x.1 + x.2) ⁻¹' {(0 : ℤ)} : Set (ℤ × ℤ))) ∉ S' :=
     fun hm => hn (Finset.mem_image.2 ⟨_, hm, rfl⟩)
   have h0 := hS' _ hidx
-  have h1 : ((GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
+  have h1 : ((CategoryTheory.GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
         (CochainComplex.toGradedObject L) n).val.app (op W)).hom
       (1 : (Stacks.SheafOfModules.Tensor.ringSheaf R).obj.obj (op W)) = 0 := by
-    have e1 : GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
+    have e1 : CategoryTheory.GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
         (CochainComplex.toGradedObject L) n =
-        θ ≫ GradedObject.Monoidal.πTensorObj (CochainComplex.toGradedObject K)
+        θ ≫ CategoryTheory.GradedObject.Monoidal.πTensorObj (CochainComplex.toGradedObject K)
           (CochainComplex.toGradedObject L) n (-n) 0 (add_neg_cancel n) := by
       rw [hθdef]
       exact (Category.assoc _ _ _).symm
@@ -136,13 +136,13 @@ theorem isLocallyBounded_of_exactPairing (K L : CochainComplex (Mod R) ℤ)
         (CochainComplex.toGradedObject K) n ⊗ (CochainComplex.toGradedObject L) (-n) =>
       (f.val.app (op W)).hom
         (1 : (Stacks.SheafOfModules.Tensor.ringSheaf R).obj.obj (op W))) e1).trans ?_
-    exact (congrArg (fun y => ((GradedObject.Monoidal.πTensorObj
+    exact (congrArg (fun y => ((CategoryTheory.GradedObject.Monoidal.πTensorObj
       (CochainComplex.toGradedObject K) (CochainComplex.toGradedObject L) n (-n) 0
         (add_neg_cancel n)).val.app (op W)).hom y) (hone θ g)).trans h0
   -- the vanishing propagates to every object over `W`, by naturality: one member of the
   -- covering with its one finite set suffices
   have hres : ∀ (W' : C) (f : W' ⟶ W),
-      ((GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
+      ((CategoryTheory.GradedObject.Monoidal.coevApply (CochainComplex.toGradedObject K)
         (CochainComplex.toGradedObject L) n).val.app (op W')).hom
           (1 : (Stacks.SheafOfModules.Tensor.ringSheaf R).obj.obj (op W')) = 0 := by
     intro W' f
@@ -171,7 +171,7 @@ theorem isLocallyBounded_of_exactPairing (K L : CochainComplex (Mod R) ℤ)
     monoidalPreadditiveRingSheaf (R.over W)
   let instPair : @ExactPairing _ _ instSrc (K.X n) (L.X (-n)) :=
     CochainComplex.exactPairingXApply K L n
-  let instMapped := @ExactPairing.map _ _ _ _ instSrc instTgt
+  let instMapped := @CategoryTheory.ExactPairing.map _ _ _ _ instSrc instTgt
     (Stacks.SheafOfModules.SliceRestriction.overFunctor R.obj (isSheaf_ringSheaf R) W)
     instMon (K.X n) (L.X (-n)) instPair
   have h2 : (Stacks.SheafOfModules.SliceRestriction.overFunctor R.obj
@@ -186,11 +186,11 @@ theorem isLocallyBounded_of_exactPairing (K L : CochainComplex (Mod R) ℤ)
         (isSheaf_ringSheaf R) W).obj (K.X n))
       ((Stacks.SheafOfModules.SliceRestriction.overFunctor R.obj
         (isSheaf_ringSheaf R) W).obj (L.X (-n))) instMapped = 0 := by
-    refine (ExactPairing.map_coevaluation (Stacks.SheafOfModules.SliceRestriction.overFunctor
+    refine (CategoryTheory.ExactPairing.map_coevaluation (Stacks.SheafOfModules.SliceRestriction.overFunctor
       R.obj (isSheaf_ringSheaf R) W) (K.X n) (L.X (-n))).trans ?_
     rw [h2]
     simp
-  exact @GradedObject.Monoidal.isZero_of_coevaluation_eq_zero _ _ instTgt _ instPre _ _
+  exact @CategoryTheory.GradedObject.Monoidal.isZero_of_coevaluation_eq_zero _ _ instTgt _ instPre _ _
     instMapped h3
 
 end Stacks.SheafOfModules.Strict

@@ -107,7 +107,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -185,7 +185,7 @@ public theorem affine_exists_module_algebraization_dual
           completedModuleMap X I (ObjectProperty.homMk α)
               (completionModuleEquiv X I G (AdicCompletion.of I Γ(G.obj, ⊤) s)) =
             e ((1 : AdicCompletion I Γ(X, ⊤)) ⊗ₜ[Γ(X, ⊤)] ψ s) := by
-  have hGcoh : G.obj.IsCoherent := G.property
+  have hGcoh : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have hNfin : Module.Finite Γ(X, ⊤) Γ(G.obj, ⊤) :=
     Stacks.Coherent.coherentAdicTerm_finiteSections X G.obj
   set N := ModuleCat.of Γ(X, ⊤) Γ(G.obj, ⊤) with hN
@@ -262,13 +262,13 @@ public theorem exists_coherent_realization_dual (X : Scheme.{u}) [IsAffine X]
             (kernel (C := X.Modules) a.hom) ∧
           IsPowerAnnihilated (Scheme.IdealSheafData.ofIdealTop I)
             (cokernel (C := X.Modules) a.hom) := by
-  have hGcoh : G.obj.IsCoherent := G.property
+  have hGcoh : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have hGq : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   have hGfin : Module.Finite Γ(X, ⊤) Γ(G.obj, ⊤) :=
     Stacks.Coherent.coherentAdicTerm_finiteSections X G.obj
   have hTq : ((Stacks.Coherent.affineTilde X).obj M₀).IsQuasicoherent :=
     Stacks.Coherent.affineTilde_quasicoherent X M₀
-  have hTcoh : ((Stacks.Coherent.affineTilde X).obj M₀).IsCoherent :=
+  have hTcoh : (Root.SheafOfModules.IsCoherent ((Stacks.Coherent.affineTilde X).obj M₀)) :=
     Stacks.Coherent.affineTilde_coherent X M₀
   set δ : M₀ ≃ₗ[Γ(X, ⊤)] Γ((Stacks.Coherent.affineTilde X).obj M₀, ⊤) :=
     (Stacks.Coherent.affineTildeSectionsIso X M₀).toLinearEquiv.trans
@@ -482,7 +482,7 @@ public theorem affine_exists_algebraization_dual (X : Scheme.{u}) [IsAffine X]
             (kernel (C := X.Modules) a.hom) ∧
           IsPowerAnnihilated (Scheme.IdealSheafData.ofIdealTop I)
             (cokernel (C := X.Modules) a.hom) := by
-  have hGcoh : G.obj.IsCoherent := G.property
+  have hGcoh : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have hNfin : Module.Finite Γ(X, ⊤) Γ(G.obj, ⊤) :=
     Stacks.Coherent.coherentAdicTerm_finiteSections X G.obj
   obtain ⟨M₀, ψ, e, hM₀, hKψ, hCψ, hcompat⟩ :=
@@ -661,8 +661,8 @@ public theorem isIPowerTorsion_cokernel_topSectionsMap
     (hC : IsPowerAnnihilated (Scheme.IdealSheafData.ofIdealTop I)
       (cokernel (C := X.Modules) a.hom)) :
     IsIPowerTorsion Γ(X, ⊤) (Γ(G.obj, ⊤) ⧸ LinearMap.range (topSectionsMap a)) I := by
-  have hFc : F.obj.IsCoherent := F.property
-  have hGc : G.obj.IsCoherent := G.property
+  have hFc : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have hGc : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have hFq : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   have hGq : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   have h := isIPowerTorsion_cokernel_affineSectionMap (Scheme.IdealSheafData.ofIdealTop I) a.hom
@@ -675,8 +675,8 @@ isomorphism of the modules. -/
 public noncomputable def affineSectionsIsoLift {X : Scheme.{u}} [IsAffine X]
     (F F' : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (d : Γ(F.obj, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(F'.obj, ⊤)) : F ≅ F' := by
-  have hFc : F.obj.IsCoherent := F.property
-  have hF'c : F'.obj.IsCoherent := F'.property
+  have hFc : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have hF'c : (Root.SheafOfModules.IsCoherent F'.obj) := F'.property
   have hFq : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   have hF'q : F'.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F'.obj
   have h1 : affineSectionsHomLift d.toLinearMap ≫ affineSectionsHomLift d.symm.toLinearMap =
@@ -718,8 +718,8 @@ public theorem affineSectionsIsoLift_topSectionsMap {X : Scheme.{u}} [IsAffine X
     (F F' : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (d : Γ(F.obj, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(F'.obj, ⊤)) (m : Γ(F.obj, ⊤)) :
     topSectionsMap (affineSectionsIsoLift F F' d).hom m = d m := by
-  have hFc : F.obj.IsCoherent := F.property
-  have hF'c : F'.obj.IsCoherent := F'.property
+  have hFc : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have hF'c : (Root.SheafOfModules.IsCoherent F'.obj) := F'.property
   have hFq : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   have hF'q : F'.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F'.obj
   exact affineSectionsHomLift_app d.toLinearMap m
@@ -871,9 +871,9 @@ public theorem affine_unique_algebraization_dual (X : Scheme.{u}) [IsAffine X]
       a ≫ d.hom = a' ∧
         ((completionFunctor X (Scheme.IdealSheafData.ofIdealTop I)).map d.hom).hom ≫ β'.hom =
           β.hom := by
-  have hGc : G.obj.IsCoherent := G.property
-  have hFc : F.obj.IsCoherent := F.property
-  have hF'c : F'.obj.IsCoherent := F'.property
+  have hGc : (Root.SheafOfModules.IsCoherent G.obj) := G.property
+  have hFc : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have hF'c : (Root.SheafOfModules.IsCoherent F'.obj) := F'.property
   have hGq : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
   have hFq : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   have hF'q : F'.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F'.obj

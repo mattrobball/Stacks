@@ -47,19 +47,21 @@ that is the symmetric counterpart of
 * [Stacks Project, Tag 01CB](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace
 open scoped DirectSum TensorProduct
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Split
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
@@ -111,7 +113,7 @@ end Split
 section Biprod
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **The Künneth decomposition of a symmetric power of a biproduct, at a stalk.** For sheaves of
 modules `F` and `G` on `X` with chosen symmetric algebras, and a symmetric algebra of their
@@ -135,3 +137,4 @@ end Biprod
 end SheafOfModules
 
 end
+end Stacks

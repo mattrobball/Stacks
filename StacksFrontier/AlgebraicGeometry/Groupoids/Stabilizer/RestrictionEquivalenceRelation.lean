@@ -33,6 +33,7 @@ restriction of the groupoid along `g` again has `(t, s)` an equivalence relation
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -41,8 +42,9 @@ open Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The pre-relation criterion, read off a pair of parallel maps -/
 
@@ -106,3 +108,4 @@ theorem restriction_isEquivalenceRelation (R : GroupoidScheme.Restriction G g)
 end AlgebraicGeometry
 
 end
+end Stacks

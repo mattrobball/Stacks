@@ -37,19 +37,21 @@ the input of the algebraization of closed subspaces, Stacks 08BG.
 * [Stacks Project, Tag 087X](https://stacks.math.columbia.edu/tag/087X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A section dies in the cokernel of a morphism exactly when it lies in the image subsheaf.** -/
@@ -76,8 +78,8 @@ theorem cokernel_π_app_eq_zero_iff_mem_imageSubmodule {M N : Modules.{u, u} B S
 
 section BaseIdeal
 
-variable {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B _ hA X}
+variable {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B _ hA X}
 
 /-- **`(I 𝒪_X)^k 𝒪_X = I^k 𝒪_X`.** Both are the kernel of the projection of `𝒪_X` onto
 `𝒪_X / I^k 𝒪_X`, the two quotients being identified by
@@ -210,9 +212,9 @@ theorem exists_iso_idealPowerQuotient_idealQuotient
 /-- **The quotients by a tower of ideals with `𝒥_n = 𝒥_{n+1} + I^{n+1} 𝒪_X` form a coherent
 `I 𝒪_X`-adic system.** -/
 theorem isCoherentAdicSystem_structureQuotientTower
-    [Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hq : ∀ n, (𝒥 n).toSheafOfModules.IsQuasicoherentOnSite)
+    [Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (𝒥 n).toSheafOfModules))
     (h : ∀ n, 𝒥 n = 𝒥 (n + 1) ⊔ C1573.baseIdealSubmodule X hX (I ^ (n + 1))) :
     IsCoherentAdicSystem B _ hA X hX (C1573.baseIdealSubmodule X hX I)
       (structureQuotientTower 𝒥 (fun n => (h n).symm ▸ le_sup_left)) := by
@@ -237,3 +239,4 @@ end BaseIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

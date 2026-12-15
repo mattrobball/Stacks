@@ -65,7 +65,7 @@ the latter spelling and proved with its two-variable functoriality lemmas `tenso
 public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 
 universe u
 
@@ -114,13 +114,13 @@ variable {C : Type u} [SmallCategory C] {O : Cᵒᵖ ⥤ CommRingCat.{u}}
 
 /-- **The objectwise tensor product transports an isomorphism in its second variable.** By
 `Stacks.tensorObj_eq` this is equally an isomorphism of `Stacks.tensorObj`s. -/
-def tensorObjIsoRight (G : _root_.PresheafOfModules.{u} (Stacks.ringPresheaf O))
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObjIsoRight (G : _root_.PresheafOfModules.{u} (Stacks.ringPresheaf O))
     {F F' : _root_.PresheafOfModules.{u} (Stacks.ringPresheaf O)} (e : F ≅ F') :
-    tensorObj G F ≅ tensorObj G F' where
-  hom := tensorHom (𝟙 G) e.hom
-  inv := tensorHom (𝟙 G) e.inv
-  hom_inv_id := by rw [tensorHom_comp, Category.comp_id, e.hom_inv_id, tensorHom_id]
-  inv_hom_id := by rw [tensorHom_comp, Category.comp_id, e.inv_hom_id, tensorHom_id]
+    Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObj G F ≅ Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObj G F' where
+  hom := Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom (𝟙 G) e.hom
+  inv := Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom (𝟙 G) e.inv
+  hom_inv_id := by rw [Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom_comp, Category.comp_id, e.hom_inv_id, Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom_id]
+  inv_hom_id := by rw [Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom_comp, Category.comp_id, e.inv_hom_id, Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorHom_id]
 
 end AlgebraicGeometry.SheafOfModules.PresheafOfModules
 
@@ -139,20 +139,20 @@ derivations and sheafify. The sealed sheafification is first identified with Mat
 `CommAlgCat.smallAtiyahDerivationsCoreprXIso`; what is left is
 `(Stacks.tensorRight Ω_{𝒪/A}).obj M̲`, which is the source of
 `CommAlgCat.smallAtiyahFirstVertexRestrictionIso`. -/
-def smallAtiyahFirstVertexTensorIso :
+def _root_.Stacks.CommAlgCat.smallAtiyahFirstVertexTensorIso :
     Stacks.Atiyah.chaoticModel.obj
-        (((Stacks.SheafOfModules.Tensor.sheafTensor (smallAtiyahStructureSheaf A B κ)).flip.obj
-          (AlgebraicGeometry.SheafOfModules.derivationsFunctor.{u} (smallAtiyahBaseSheaf A B κ)
-            (smallAtiyahStructureSheaf A B κ)
-            (smallAtiyahBaseHom A B κ)).coreprX).obj (smallAtiyahModuleSheaf A B κ M)) ≅
-      (Stacks.tensorRight (O := (smallAtiyahStructureSheaf A B κ).obj)
-            (smallAtiyahRelativeDifferentialsPresheaf A B κ)).obj
-        ((PresheafOfModules.restrictScalars (smallPolynomialAugmentation A B κ)).obj
-          (smallAtiyahModuleOverConstant A B M κ)) :=
+        (((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.CommAlgCat.smallAtiyahStructureSheaf A B κ)).flip.obj
+          (Stacks.AlgebraicGeometry.SheafOfModules.derivationsFunctor.{u} (Stacks.CommAlgCat.smallAtiyahBaseSheaf A B κ)
+            (Stacks.CommAlgCat.smallAtiyahStructureSheaf A B κ)
+            (Stacks.CommAlgCat.smallAtiyahBaseHom A B κ)).coreprX).obj (Stacks.CommAlgCat.smallAtiyahModuleSheaf A B κ M)) ≅
+      (Stacks.tensorRight (O := (Stacks.CommAlgCat.smallAtiyahStructureSheaf A B κ).obj)
+            (Stacks.CommAlgCat.smallAtiyahRelativeDifferentialsPresheaf A B κ)).obj
+        ((PresheafOfModules.restrictScalars (Stacks.CommAlgCat.smallPolynomialAugmentation A B κ)).obj
+          (Stacks.CommAlgCat.smallAtiyahModuleOverConstant A B M κ)) :=
   (SheafOfModules.forget _).mapIso (Stacks.SheafOfModules.Tensor.sheafTensorObjIso _ _ _) ≪≫
     Stacks.ChaoticSite.sheafificationValIso _ _ ≪≫
-    AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObjIsoRight _
-      (Stacks.Atiyah.chaoticModel.mapIso (smallAtiyahDerivationsCoreprXIso A B κ))
+    Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObjIsoRight _
+      (Stacks.Atiyah.chaoticModel.mapIso (Stacks.CommAlgCat.smallAtiyahDerivationsCoreprXIso A B κ))
 
 end CommAlgCat
 

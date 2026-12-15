@@ -21,15 +21,17 @@ simplicial object `U`, the unit `U ⟶ sk_m i_{m!} U` of this adjunction is an i
 * [Stacks, Tag 018N](https://stacks.math.columbia.edu/tag/018N)
 -/
 
+namespace Stacks
 public section
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasFiniteColimits C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasFiniteColimits C]
 
 /-- Let `C` be a category with finite colimits and let `U` be an `m`-truncated simplicial object
 of `C`. The unit `U ⟶ sk_m i_{m!} U` of the adjunction `i_{m!} ⊣ sk_m`, where
@@ -37,11 +39,12 @@ of `C`. The unit `U ⟶ sk_m i_{m!} U` of the adjunction `i_{m!} ⊣ sk_m`, wher
 inclusion `Δ_{≤ m} ⊆ Δ` and `sk_m = CategoryTheory.SimplicialObject.truncation m` is restriction
 along it, is an isomorphism. -/
 @[stacks 018N]
-theorem isIso_lanAdjunction_unit_app (m : ℕ) (U : SimplicialObject.Truncated C m) :
-    IsIso (X := U) (Y := (truncation m).obj ((Truncated.sk m).obj U))
+theorem isIso_lanAdjunction_unit_app (m : ℕ) (U : CategoryTheory.SimplicialObject.Truncated C m) :
+    CategoryTheory.IsIso (X := U) (Y := (CategoryTheory.SimplicialObject.truncation m).obj ((CategoryTheory.SimplicialObject.Truncated.sk m).obj U))
       (((SimplexCategory.Truncated.inclusion m).op.lanAdjunction C).unit.app U) :=
-  inferInstanceAs (IsIso (((SimplexCategory.Truncated.inclusion m).op.lanAdjunction C).unit.app U))
+  inferInstanceAs (CategoryTheory.IsIso (((SimplexCategory.Truncated.inclusion m).op.lanAdjunction C).unit.app U))
 
 end CategoryTheory.SimplicialObject.Truncated
 
 end
+end Stacks

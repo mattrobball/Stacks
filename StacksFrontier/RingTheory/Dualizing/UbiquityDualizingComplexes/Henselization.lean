@@ -79,7 +79,8 @@ The statement conjoining all three parts of [Stacks, Tag 0DWD] — these three t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Dualizing.extendScalars_additive
@@ -122,16 +123,16 @@ because `𝔪_A A^h = 𝔪_{A^h}`, and the residue field condition identifies it
 private theorem bijective_quotientMap_maximalIdeal_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A]
     {Ah : Type w} [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah] :
+    [IsLocalRing.IsHenselization A (ResidueField A) Ah] :
     Function.Bijective (Ideal.quotientMap
       ((maximalIdeal A).map (algebraMap A Ah)) (algebraMap A Ah) Ideal.le_comap_map) := by
   obtain ⟨e, he⟩ :=
-    IsHenselization.exists_residueFieldEquiv (R := A) (L := ResidueField A) (Rh := Ah)
+    IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := A) (L := ResidueField A) (Rh := Ah)
   simp only [Algebra.algebraMap_self, RingHom.id_apply] at he
   let q := Ideal.quotientMap ((maximalIdeal A).map (algebraMap A Ah))
     (algebraMap A Ah) Ideal.le_comap_map
   let g : (Ah ⧸ (maximalIdeal A).map (algebraMap A Ah)) ≃+* ResidueField Ah :=
-    Ideal.quotEquivOfEq (IsHenselization.map_maximalIdeal (L := ResidueField A))
+    Ideal.quotEquivOfEq (IsLocalRing.IsHenselization.map_maximalIdeal (L := ResidueField A))
   have hc : ∀ x : ResidueField A, g (q x) = e x := by
     intro x
     obtain ⟨a, rfl⟩ := residue_surjective (R := A) x
@@ -147,19 +148,19 @@ complex. -/
 public theorem isDualizingComplex_henselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ah : Type w} [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [IsLocalRing.IsHenselization A (ResidueField A) Ah]
     (K : DerivedCategory (ModuleCat.{v} A)) (hK : IsDualizingComplex K) :
-    haveI : Module.Flat A Ah := IsHenselization.flat (L := ResidueField A)
+    haveI : Module.Flat A Ah := IsLocalRing.IsHenselization.flat (L := ResidueField A)
     haveI : IsNoetherianRing Ah :=
-      isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
+      IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
     IsDualizingComplex
       ((ModuleCat.extendScalars.{u, w, v} (algebraMap A Ah)).mapDerivedCategory.obj K) := by
-  have : Module.Flat A Ah := IsHenselization.flat (L := ResidueField A)
+  have : Module.Flat A Ah := IsLocalRing.IsHenselization.flat (L := ResidueField A)
   have : IsNoetherianRing Ah :=
-    isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
+    IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
   exact isDualizingComplex_extendScalars_of_flat (maximalIdeal A)
     bijective_quotientMap_maximalIdeal_of_isHenselization
-    (by rw [IsHenselization.map_maximalIdeal (L := ResidueField A), ← Ideal.jacobson_bot,
+    (by rw [IsLocalRing.IsHenselization.map_maximalIdeal (L := ResidueField A), ← Ideal.jacobson_bot,
       jacobson_eq_maximalIdeal (⊥ : Ideal Ah) bot_ne_top]) K hK
 
 /-- **Stacks Project, Tag 0DWD, part (3), the strict henselization.** The derived base change of
@@ -171,20 +172,20 @@ public theorem isDualizingComplex_strictHenselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (L : Type t) [Field L] [Algebra (ResidueField A) L]
     {Ash : Type w} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
-    [IsHenselization A L Ash]
+    [IsLocalRing.IsHenselization A L Ash]
     (K : DerivedCategory (ModuleCat.{max u v w} A)) (hK : IsDualizingComplex K) :
-    haveI : Module.Flat A Ash := IsHenselization.flat (L := L)
+    haveI : Module.Flat A Ash := IsLocalRing.IsHenselization.flat (L := L)
     haveI : IsNoetherianRing Ash :=
-      isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
+      IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
     IsDualizingComplex
       ((ModuleCat.extendScalars.{u, w, max u v w}
         (algebraMap A Ash)).mapDerivedCategory.obj K) := by
-  have : Module.Flat A Ash := IsHenselization.flat (L := L)
+  have : Module.Flat A Ash := IsLocalRing.IsHenselization.flat (L := L)
   have : IsNoetherianRing Ash :=
-    isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := L)
+    IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := L)
   have hmax : (maximalIdeal A).map (algebraMap A Ash) = maximalIdeal Ash :=
-    IsHenselization.map_maximalIdeal (L := L)
+    IsLocalRing.IsHenselization.map_maximalIdeal (L := L)
   let F := ModuleCat.extendScalars.{u, w, max u v w} (algebraMap A Ash)
   obtain ⟨m, hm⟩ := exists_isNormalizedDualizingComplex_shift.{u, max v w} K hK
   have hshift : IsDualizingComplex ((F.mapDerivedCategory.obj (K⟦-m⟧))⟦m⟧) :=
@@ -198,3 +199,4 @@ public theorem isDualizingComplex_strictHenselization
     hshift
 
 end Dualizing
+end Stacks

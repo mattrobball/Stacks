@@ -39,21 +39,22 @@ restriction of triples.
 * [Stacks Project, Tag 07WN](https://stacks.math.columbia.edu/tag/07WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
 
 universe a
 
 variable {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*} [Category 𝒳] (p : 𝒳 ⥤ 𝒞)
-  (hp : p.IsFiberedInGroupoids) {U₀ : 𝒞} (f₀ : Over U₀ ⥤ 𝒳)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U₀ : 𝒞} (f₀ : Over U₀ ⥤ 𝒳)
   {A : 𝒞} (P : Over A ⥤ 𝒳)
 
 /-- The 2-fibre product of the point named by `w` and of `f₀`. -/
 abbrev ChartProduct :=
-  TwoFibreProductOver (Over.forget A) (Over.forget U₀) p P f₀
+  CategoryTheory.TwoFibreProductOver (Over.forget A) (Over.forget U₀) p P f₀
 
 /-- A triple over `T`: morphisms `t : T ⟶ A`, `s : T ⟶ U₀` and a vertical isomorphism
 `t^* w ≅ f₀(s)`. -/
@@ -93,7 +94,7 @@ private lemma isHomLift_P_homMk_comp (hP : P ⋙ p = Over.forget A) {T T' : 𝒞
       (Over.homMk g rfl : Over.mk (g ≫ τ.1) ⟶ Over.mk τ.1) ≫ τ.2.2.val.hom) :=
   have : (Over.forget A).IsHomLift g (Over.homMk g rfl : Over.mk (g ≫ τ.1) ⟶ Over.mk τ.1) :=
     IsHomLift.of_fac' _ g _ rfl rfl (by simp)
-  have := isHomLift_map_of_comp_eq hP g (Over.homMk g rfl : Over.mk (g ≫ τ.1) ⟶ Over.mk τ.1)
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hP g (Over.homMk g rfl : Over.mk (g ≫ τ.1) ⟶ Over.mk τ.1)
   have : p.IsHomLift (𝟙 T) τ.2.2.val.hom := τ.2.2.property
   IsHomLift.comp_lift_id_right' p g _ T _
 
@@ -106,8 +107,8 @@ omit hp hP in
 /-- `f₀` carries a morphism of the slice over `U₀` to a morphism lying over its underlying
 morphism. -/
 lemma isHomLift_f₀_map {a b : Over U₀} (m : a ⟶ b) : p.IsHomLift m.left (f₀.map m) :=
-  have : (Over.forget U₀).IsHomLift m.left m := IsHomLift.map (Over.forget U₀) m
-  isHomLift_map_of_comp_eq hf₀ m.left m
+  have : (Over.forget U₀).IsHomLift m.left m := CategoryTheory.IsHomLift.map (Over.forget U₀) m
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq hf₀ m.left m
 
 omit hP in
 /-- `f₀` carries a morphism of the slice over `U₀` to a strongly cartesian morphism. -/
@@ -127,7 +128,7 @@ omit hp hP in
 lemma isHomLift_f₀_homMk {T T' : 𝒞} (g : T' ⟶ T) (s : T ⟶ U₀) :
     p.IsHomLift g (f₀.map (Over.homMk g rfl : Over.mk (g ≫ s) ⟶ Over.mk s)) :=
   have := isHomLift_forget_homMk g s
-  isHomLift_map_of_comp_eq hf₀ g _
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq hf₀ g _
 
 omit hP in
 /-- `f₀` carries `Over.homMk g : Over.mk (g ≫ s) ⟶ Over.mk s` to a strongly cartesian morphism
@@ -143,7 +144,7 @@ lemma isHomLift_P_homMk {T T' : 𝒞} (g : T' ⟶ T) (t : T ⟶ A) :
     p.IsHomLift g (P.map
       (Over.homMk g rfl : Over.mk (g ≫ t) ⟶ Over.mk t)) :=
   have := isHomLift_forget_homMk g t
-  isHomLift_map_of_comp_eq (hP) g _
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq (hP) g _
 
 /-- The comparison of a triple, restricted along `g`: the unique vertical morphism compatible
 with the images of `g` under the point and under `f₀`. -/
@@ -224,20 +225,20 @@ section Sections
 
 variable (hf₀ : f₀ ⋙ p = Over.forget U₀) (hP : P ⋙ p = Over.forget A) {F : 𝒞ᵒᵖ ⥤ Type a}
   (e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.structureFunctor (Over.forget A) (Over.forget U₀) p
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget A) (Over.forget U₀) p
       P f₀)
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- The section of the representing presheaf named by a triple. -/
 noncomputable def tripSection {T : 𝒞} (τ : Trip p f₀ P T) : F.obj (op T) :=
-  PresheafOfCategories.sectionOfObj e τ.obj rfl
+  CategoryTheory.PresheafOfCategories.sectionOfObj e τ.obj rfl
 
 /-- Restricting the section named by a triple is naming the restricted triple. -/
 lemma map_tripSection {T T' : 𝒞} (g : T' ⟶ T) (τ : Trip p f₀ P T) :
     F.map g.op (tripSection e τ) = tripSection e (Trip.restrict hp hf₀ hP g τ) :=
-  (PresheafOfCategories.sectionOfObj_map e (z := τ.obj)
+  (CategoryTheory.PresheafOfCategories.sectionOfObj_map e (z := τ.obj)
     (z' := (Trip.restrict hp hf₀ hP g τ).obj) (W := T) (W' := T') rfl rfl g _
-    (IsHomLift.map _ (Trip.objHom hp hf₀ hP g τ))).symm
+    (CategoryTheory.IsHomLift.map _ (Trip.objHom hp hf₀ hP g τ))).symm
 
 /-- **Equal sections come from triples related by a vertical compatibility.** The converse of
 `AlgebraicGeometry.Stack.ThickeningPushout.tripSection_eq_of_hom`. -/
@@ -247,13 +248,13 @@ lemma exists_hom_of_tripSection_eq {T : 𝒞} (τ τ' : Trip p f₀ P T)
       P.map (Over.homMk (𝟙 T) (by simp [ht]) : Over.mk τ'.1 ⟶ Over.mk τ.1) ≫ τ.2.2.val.hom =
         τ'.2.2.val.hom ≫ f₀.map (Over.homMk (𝟙 T) (by simp [hs]) :
           Over.mk τ'.2.1 ⟶ Over.mk τ.2.1) := by
-  obtain ⟨φ, hφ⟩ := PresheafOfCategories.exists_hom_of_sectionOfObj_map e (z := τ.obj)
+  obtain ⟨φ, hφ⟩ := CategoryTheory.PresheafOfCategories.exists_hom_of_sectionOfObj_map e (z := τ.obj)
     (z' := τ'.obj) (W := T) (W' := T) rfl rfl (𝟙 T) (by
       change tripSection e τ' = F.map (𝟙 T).op (tripSection e τ)
       rw [hs, op_id, F.map_id]
       rfl)
   have hb : φ.hbase = 𝟙 T :=
-    (IsHomLift.fac' (TwoFibreProductOver.structureFunctor (Over.forget A) (Over.forget U₀) p
+    (IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget A) (Over.forget U₀) p
       P f₀) (𝟙 T) φ).trans
       (by rw [Category.id_comp, eqToHom_trans]; exact eqToHom_refl _ _)
   have ha : (Over.forget A).IsHomLift (𝟙 T) φ.a := hb ▸ φ.ha
@@ -291,7 +292,7 @@ lemma tripSection_injective (T : 𝒞) :
 lemma tripSection_surjective (T : 𝒞) :
     Function.Surjective (tripSection (T := T) e) := by
   intro σ
-  obtain ⟨z, hz, rfl⟩ := PresheafOfCategories.exists_sectionOfObj e σ
+  obtain ⟨z, hz, rfl⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj e σ
   obtain ⟨base, ⟨xl, xr, xh⟩, ⟨yl, yr, yh⟩, hx, hy, iso, vert⟩ := z
   change base = T at hz
   change xl = base at hx
@@ -345,8 +346,8 @@ lemma tripSection_eq_map_of_hom {T T' : 𝒞} (g : T' ⟶ T) (τ : Trip p f₀ P
       ha := IsHomLift.of_fac' _ g _ rfl rfl (by simp)
       hb := IsHomLift.of_fac' _ g _ rfl rfl (by simp)
       w := hw }
-  exact PresheafOfCategories.sectionOfObj_map e (z := τ.obj) (z' := τ'.obj) (W := T) (W' := T')
-    rfl rfl g φ (IsHomLift.map _ φ)
+  exact CategoryTheory.PresheafOfCategories.sectionOfObj_map e (z := τ.obj) (z' := τ'.obj) (W := T) (W' := T')
+    rfl rfl g φ (CategoryTheory.IsHomLift.map _ φ)
 
 /-- Two triples over `T` related by a vertical compatibility name the same section. -/
 lemma tripSection_eq_of_hom {T : 𝒞} (τ τ' : Trip p f₀ P T) (ht : τ.1 = τ'.1)
@@ -363,3 +364,4 @@ end Sections
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

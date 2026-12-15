@@ -205,7 +205,7 @@ theorem homEquiv_comp_baseChangeHom_val {T : Scheme.{u}}
 /-! ### The isomorphism of relative homogeneous spectra induced by an isomorphism of algebras -/
 
 /-- **The extension over the quasi-compact test schemes of an isomorphism of functors.** -/
-def _root_.AlgebraicGeometry.Scheme.QcExtension.mapIso {Φ Ψ : Scheme.{u}ᵒᵖ ⥤ Type (u + 1)}
+def _root_.Stacks.AlgebraicGeometry.Scheme.QcExtension.mapIso {Φ Ψ : Scheme.{u}ᵒᵖ ⥤ Type (u + 1)}
     (e : Φ ≅ Ψ) : Scheme.QcExtension.functor Φ ≅ Scheme.QcExtension.functor Ψ :=
   NatIso.ofComponents (fun T => Equiv.toIso
     { toFun := fun s =>
@@ -226,7 +226,7 @@ def _root_.AlgebraicGeometry.Scheme.QcExtension.mapIso {Φ Ψ : Scheme.{u}ᵒᵖ
 
 /-- The value of `Scheme.QcExtension.mapIso e` at a quasi-compact test scheme `W` is given by the
 component of `e.hom` at `W`. -/
-theorem _root_.AlgebraicGeometry.Scheme.QcExtension.mapIso_hom_app_val
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.QcExtension.mapIso_hom_app_val
     {Φ Ψ : Scheme.{u}ᵒᵖ ⥤ Type (u + 1)} (e : Φ ≅ Ψ) (T : Scheme.{u}ᵒᵖ)
     (s : Scheme.QcExtension Φ T.unop) (W : Scheme.{u}) (hW : CompactSpace W) (w : W ⟶ T.unop) :
     ((Scheme.QcExtension.mapIso e).hom.app T s).val W hW w = e.hom.app (op W) (s.val W hW w) :=

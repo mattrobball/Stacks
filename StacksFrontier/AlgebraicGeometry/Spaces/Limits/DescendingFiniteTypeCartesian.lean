@@ -71,16 +71,18 @@ The size hypothesis `small` on the index set is the one of the library's form of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-- A morphism whose composite with a monomorphism is a closed immersion is a closed immersion:
 it is the base change of the composite along the monomorphism. -/
-theorem isClosedImmersion_of_comp_mono (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isClosedImmersion_of_comp_mono (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Y ⟶ Z)
     [Mono g] (hfg : IsClosedImmersion B S hS (f ≫ g)) : IsClosedImmersion B S hS f :=
   (isClosedImmersion_isStableUnderBaseChange B S hS).of_isPullback
@@ -89,8 +91,8 @@ theorem isClosedImmersion_of_comp_mono (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
     {pY : Y ⟶ D.limitCone.pt} {pZ : Z ⟶ D.limitCone.pt}
@@ -268,7 +270,7 @@ end SystemMorphism
 /-- The base change `B ×_{B_i} X_i` of the member `X_i` of the image system to the limit. -/
 noncomputable abbrev stageBaseChange (G : GoodDiagram B S hS hZ D pX) (i : I)
     (h : G.index ≤ i) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (D.limitCone.π.app (op i))
+  Limits.pullback (D.limitCone.π.app (op i))
     ((stageImage G (Over.mk (homOfLE h).op)).ι ≫ pullback.fst _ _)
 
 /-- The projection `X ⟶ X_i` lies over the projection `B ⟶ B_i`. -/
@@ -331,7 +333,7 @@ lemma toStageBaseChange_snd (G : GoodDiagram B S hS hZ D pX) (i : I) (h : G.inde
 /-- The comparison `B ×_{B_i} X_i ⟶ B ×_{B_{i₀}} W`, a monomorphism. -/
 noncomputable def stageBaseChangeToModel (G : GoodDiagram B S hS hZ D pX) (i : I)
     (h : G.index ≤ i) :
-    stageBaseChange G i h ⟶ pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
+    stageBaseChange G i h ⟶ Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
   pullback.lift (pullback.fst _ _)
     (pullback.snd _ _ ≫ (stageImage G (Over.mk (homOfLE h).op)).ι ≫ pullback.snd _ _) (by
       have hw := D.limitCone.w (homOfLE h).op
@@ -458,7 +460,7 @@ theorem isClosedImmersion_lift_toStageBaseChange (hcart : IsPullback p q a b)
           rw [Category.assoc, Category.assoc, Fb.toStageBaseChange_baseChangeMap hb,
             Fa.toStageBaseChange_baseChangeMap ha, ← Category.assoc, ← Category.assoc,
             hcart.w]) :
-        X₁ ⟶ pullback (Fb.baseChangeMap k h₆) (Fa.baseChangeMap k h₅)) := by
+        X₁ ⟶ Limits.pullback (Fb.baseChangeMap k h₆) (Fa.baseChangeMap k h₅)) := by
   set c₂ := toStageBaseChange G₂ k (h₂₆.trans h₆)
   set c₃ := toStageBaseChange G₃ k (h₃₅.trans h₅)
   set c₄ := toStageBaseChange G₄ k (h₄₅.trans h₅)
@@ -469,19 +471,19 @@ theorem isClosedImmersion_lift_toStageBaseChange (hcart : IsPullback p q a b)
   have e₂ : c₂ ≫ r₂ = b ≫ c₄ := Fb.toStageBaseChange_baseChangeMap hb k h₆
   have e₃ : c₃ ≫ r₃ = a ≫ c₄ := Fa.toStageBaseChange_baseChangeMap ha k h₅
   -- `X₁ ⟶ Y₂ ×_{Y₄} X₃` is the base change of `c₂`.
-  let α : X₁ ⟶ pullback r₂ (a ≫ c₄) :=
+  let α : X₁ ⟶ Limits.pullback r₂ (a ≫ c₄) :=
     pullback.lift (q ≫ c₂) p (by rw [Category.assoc, e₂, ← Category.assoc, ← hcart.w,
       Category.assoc])
   have hα : IsClosedImmersion B S hS α := by
     have s : IsPullback (α ≫ pullback.snd _ _) q (a ≫ c₄) (c₂ ≫ r₂) := by
       rw [pullback.lift_snd, e₂]
-      exact hcart.comp_mono c₄
+      exact (CategoryTheory.IsPullback.comp_mono hcart c₄)
     have sq := IsPullback.of_right s (pullback.lift_fst _ _ _)
       (IsPullback.of_hasPullback r₂ (a ≫ c₄)).flip
     exact (isClosedImmersion_isStableUnderBaseChange B S hS).of_isPullback sq.flip
       (isClosedImmersion_toStageBaseChange G₂ k _)
   -- `Y₂ ×_{Y₄} X₃ ⟶ Y₂ ×_{Y₄} Y₃` is the base change of `c₃`.
-  let β : pullback r₂ (a ≫ c₄) ⟶ pullback r₂ r₃ :=
+  let β : Limits.pullback r₂ (a ≫ c₄) ⟶ Limits.pullback r₂ r₃ :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ c₃) (by
       rw [Category.assoc, e₃, pullback.condition])
   have hβ : IsClosedImmersion B S hS β := by
@@ -531,7 +533,7 @@ theorem isFiniteType_cartesianModelMap (alg₄ : IsAlgebraicSpace B S hS X₄)
   constructor
   · exact isLocallyOfFiniteType_comp B S hS algT alg₂ algB _ _
       (isLocallyOfFiniteType_pullback_fst' B S hS alg₃ alg₄k alg₂ _ _ lftA) (lft _ _ G₂ k _)
-  · have qcT : IsQuasiCompactSpace B S hS (pullback (Fb.app k h₆) (Fa.app k h₅)) :=
+  · have qcT : IsQuasiCompactSpace B S hS (Limits.pullback (Fb.app k h₆) (Fa.app k h₅)) :=
       isQuasiCompactSpace_pullback B S hS hZ _ _ alg₂ alg₄k
         (imageSystem_isQuasiCompactSpace G₂ _) (imageSystem_isQuasiCompactSpace G₃ _)
         (imageSystem_isAbsolutelyQuasiSeparated_of_isQuasiSeparated G₄ small alg₄ qs₄ _)
@@ -551,7 +553,7 @@ lemma cartesian_fst_ι_fst (Fa : SystemMorphism G₃ G₄ a i₅ h₃₅ h₄₅
 noncomputable abbrev cartesianModel (Fa : SystemMorphism G₃ G₄ a i₅ h₃₅ h₄₅)
     (Fb : SystemMorphism G₂ G₄ b i₆ h₂₆ h₄₆) (k : I) (h₅ : i₅ ≤ k) (h₆ : i₆ ≤ k) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (Fb.app k h₆) (Fa.app k h₅)
+  Limits.pullback (Fb.app k h₆) (Fa.app k h₅)
 
 /-- The structure morphism `X²_k ×_{X⁴_k} X³_k ⟶ B_k`. -/
 noncomputable abbrev cartesianModelMap (Fa : SystemMorphism G₃ G₄ a i₅ h₃₅ h₄₅)
@@ -564,8 +566,8 @@ noncomputable abbrev cartesianModelMap (Fa : SystemMorphism G₃ G₄ a i₅ h�
 changes `B ×_{B_k} X^j_k`. -/
 noncomputable def cartesianComparison (Fa : SystemMorphism G₃ G₄ a i₅ h₃₅ h₄₅)
     (Fb : SystemMorphism G₂ G₄ b i₆ h₂₆ h₄₆) (k : I) (h₅ : i₅ ≤ k) (h₆ : i₆ ≤ k) :
-    pullback (D.limitCone.π.app (op k)) (cartesianModelMap Fa Fb k h₅ h₆) ⟶
-      pullback (Fb.baseChangeMap k h₆) (Fa.baseChangeMap k h₅) :=
+    Limits.pullback (D.limitCone.π.app (op k)) (cartesianModelMap Fa Fb k h₅ h₆) ⟶
+      Limits.pullback (Fb.baseChangeMap k h₆) (Fa.baseChangeMap k h₅) :=
   pullback.lift
     (pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ pullback.fst _ _) (by
       rw [pullback.condition, Category.assoc]))
@@ -710,8 +712,8 @@ theorem exists_isClosedImmersion_cartesianDiagram (alg₄ : IsAlgebraicSpace B S
         Category.assoc, Category.assoc, pullback.condition]
   refine ⟨Q, P, comm, fun i h => ?_⟩
   -- the comparison of `X²_i ×_{X⁴_i} X³_i` with the base change of the model
-  let κ : pullback (Fb.app i (h₆.trans h)) (Fa.app i (h₅.trans h)) ⟶
-      pullback (D.system.map (Over.mk (homOfLE (le_refl k |>.trans h)).op).hom) G.modelMap :=
+  let κ : Limits.pullback (Fb.app i (h₆.trans h)) (Fa.app i (h₅.trans h)) ⟶
+      Limits.pullback (D.system.map (Over.mk (homOfLE (le_refl k |>.trans h)).op).hom) G.modelMap :=
     pullback.lift
       (pullback.fst _ _ ≫ (stageImage G₂ (Over.mk (homOfLE ((h₂₆.trans h₆).trans h)).op)).ι ≫
         pullback.fst _ _)
@@ -851,7 +853,7 @@ theorem isIso_lift_of_isFlat (alg₂ : IsAlgebraicSpace B S hS X₂)
   have alg₄i := imageSystem_isAlgebraicSpace G₄ (Over.mk (homOfLE (h₄₅.trans h₅)).op)
   have algT := isAlgebraicSpace_pullback B S hS (Fb.app i h₆) (Fa.app i h₅) alg₂i alg₃i alg₄i
   -- the composite `X¹ ⟶ X²_i ×_{X⁴_i} X³_i`
-  let χ : X₁ ⟶ pullback (Fb.app i h₆) (Fa.app i h₅) := stageπ G₁ i (h₁₈.trans h₈) ≫ φ
+  let χ : X₁ ⟶ Limits.pullback (Fb.app i h₆) (Fa.app i h₅) := stageπ G₁ i (h₁₈.trans h₈) ≫ φ
   have χ_fst : χ ≫ pullback.fst _ _ = q ≫ stageπ G₂ i (h₂₆.trans h₆) := by
     rw [Category.assoc, pullback.lift_fst, Fq.stageπ_app]
   have χ_snd : χ ≫ pullback.snd _ _ = p ≫ stageπ G₃ i (h₃₅.trans h₅) := by
@@ -935,3 +937,4 @@ end Main
 end GoodDiagram
 
 end AlgebraicGeometry.Space
+end Stacks

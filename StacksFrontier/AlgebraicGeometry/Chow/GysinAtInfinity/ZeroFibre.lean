@@ -200,7 +200,7 @@ variable (C : ChowSituation.{u}) {X W : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFi
   {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t]
 
 /-- The map `U ×_X T ⟶ W`. -/
-abbrev openToW : pullback (chartInclusion f b ≫ modificationProjection f b) t ⟶ W :=
+abbrev openToW : Limits.pullback (chartInclusion f b ≫ modificationProjection f b) t ⟶ W :=
   openBaseChange (modificationProjection f b) (chartInclusion f b) t ≫
     pullback.fst (modificationProjection f b) t
 
@@ -244,11 +244,11 @@ theorem isEffectiveCartierDivisor_openZeroDivisor :
   have hsq := (isPullback_openTest f b t).flip
   rw [← hsq.isoPullback_hom_snd, Scheme.IdealSheafData.comap_comp]
   exact Stacks.Divisors.isPullbackDefined_of_flat _ _
-    (isEffectiveCartierDivisor_comap_pullback _ _ _ (isEffectiveCartierDivisor_chartZeroDivisor _))
+    (AlgebraicGeometry.isEffectiveCartierDivisor_comap_pullback _ _ _ (isEffectiveCartierDivisor_chartZeroDivisor _))
 
 /-- The section at zero `T ⟶ W ×_X T`: the inverse of the projection of the fibre at zero,
 followed by its inclusion. -/
-def zeroFibreSection : T ⟶ pullback (modificationProjection f b) t :=
+def zeroFibreSection : T ⟶ Limits.pullback (modificationProjection f b) t :=
   inv ((openZeroDivisor C f b t).subschemeι ≫
       pullback.snd (chartInclusion f b ≫ modificationProjection f b) t) ≫
     (openZeroDivisor C f b t).subschemeι ≫
@@ -298,7 +298,7 @@ theorem gysinHomomorphismOfInvertible_flatPullback_divisor_section {Y Y' : Schem
     (Stacks.Divisors.sectionsOfTop L σ) hD hq hcast α
 
 /-- The module of the fibre at zero on `U ×_X T`. -/
-abbrev openZeroModule : (pullback (chartInclusion f b ≫ modificationProjection f b) t).Modules :=
+abbrev openZeroModule : (Limits.pullback (chartInclusion f b ≫ modificationProjection f b) t).Modules :=
   (Scheme.Modules.pullback (openToW C f b t)).obj (zeroModule f b)
 
 /-- The section of the fibre at zero on `U ×_X T`. -/
@@ -306,7 +306,7 @@ abbrev openZeroSection : Γ(openZeroModule C f b t, ⊤) :=
   AlgebraicGeometry.pullbackGlobalSections (openToW C f b t) _ (zeroSectionOnW f b)
 
 /-- The projection `U ×_X T ⟶ T`. -/
-abbrev openSnd : pullback (chartInclusion f b ≫ modificationProjection f b) t ⟶ T :=
+abbrev openSnd : Limits.pullback (chartInclusion f b ≫ modificationProjection f b) t ⟶ T :=
   pullback.snd (chartInclusion f b ≫ modificationProjection f b) t
 
 /-- Two cycles of possibly different dimensions, with equal underlying cycles, are heterogeneously

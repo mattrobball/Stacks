@@ -80,39 +80,42 @@ first spelling, which is the one Stacks 09VC, 09VD and 09VE are stated in.
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MvPolynomial TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits MvPolynomial TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
 /-- The structure morphism of an affine space, written as the projection of the `CanonicallyOver`
 instance, is the structure morphism written with the `↘` notation. The two are definitionally but
 not syntactically equal, so this is the bridge that lets Mathlib's rewrite rules apply to the
 former spelling. -/
-public theorem over_hom_eq {ι : Type u} (S : Scheme.{u}) :
-    (AffineSpace.over ι S).hom = AffineSpace ι S ↘ S :=
+public theorem over_hom_eq {ι : Type u} (S : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.AffineSpace.over ι S).hom = AlgebraicGeometry.AffineSpace ι S ↘ S :=
   rfl
 
 /-- Evaluating a polynomial over `Γ(S, ⊤)` at the coordinates of `𝔸(ι; S)` is surjective onto
 `Γ(𝔸(ι; S), ⊤)` when `S` is affine: it is the map on global sections of the isomorphism
 `𝔸(ι; S) ≅ Spec Γ(S, ⊤)[ι]`, up to `Γ(Spec R, ⊤) ≅ R`. -/
-public theorem surjective_eval₂Hom_coord {ι : Type u} (S : Scheme.{u}) [IsAffine S] :
+public theorem surjective_eval₂Hom_coord {ι : Type u} (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     Function.Surjective
-      (eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom (AffineSpace.coord S)) := by
-  have hbij : Function.Bijective ((AffineSpace.isoOfIsAffine ι S).hom.app ⊤) :=
+      (eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom (AlgebraicGeometry.AffineSpace.coord S)) := by
+  have hbij : Function.Bijective ((AlgebraicGeometry.AffineSpace.isoOfIsAffine ι S).hom.app ⊤) :=
     ConcreteCategory.bijective_of_isIso _
-  rw [show ((AffineSpace.isoOfIsAffine ι S).hom.app ⊤) =
-      (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom
-        (eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom (AffineSpace.coord S)) from
-      AffineSpace.isoOfIsAffine_hom_appTop ..] at hbij
+  rw [show ((AlgebraicGeometry.AffineSpace.isoOfIsAffine ι S).hom.app ⊤) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom
+        (eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom (AlgebraicGeometry.AffineSpace.coord S)) from
+      AlgebraicGeometry.AffineSpace.isoOfIsAffine_hom_appTop ..] at hbij
   exact (show Function.Surjective
-      ((eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom (AffineSpace.coord S)) ∘
-        (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial ι Γ(S, ⊤)))).hom) from
+      ((eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom (AlgebraicGeometry.AffineSpace.coord S)) ∘
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial ι Γ(S, ⊤)))).hom) from
     fun y => hbij.2 y).of_comp
 
 /-- Evaluation of polynomials at a family `w` is surjective as soon as evaluation at a family `u`
@@ -132,22 +135,22 @@ private theorem surjective_eval₂Hom_of_comp_eq {R A n ι : Type*} [CommSemirin
 sections of `𝔸(ι; S)` is surjective as soon as `w` reproduces the coordinates of `𝔸(ι; S)` along
 some map `e : ι → n`: a polynomial in the coordinates is the renaming along `e` of a polynomial
 in the variables it indexes. -/
-public theorem surjective_eval₂Hom_of_coord_eq {ι n : Type u} (S : Scheme.{u}) [IsAffine S]
-    (w : n → Γ(AffineSpace ι S, ⊤)) (e : ι → n)
-    (he : ∀ a, w (e a) = AffineSpace.coord S a) :
-    Function.Surjective (eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom w) :=
+public theorem surjective_eval₂Hom_of_coord_eq {ι n : Type u} (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
+    (w : n → Γ(AlgebraicGeometry.AffineSpace ι S, ⊤)) (e : ι → n)
+    (he : ∀ a, w (e a) = AlgebraicGeometry.AffineSpace.coord S a) :
+    Function.Surjective (eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom w) :=
   surjective_eval₂Hom_of_comp_eq _ w _ e he (surjective_eval₂Hom_coord (ι := ι) S)
 
 /-- Precomposing the global sections map of a morphism `h : T ⟶ 𝔸(ι; S)` over `S` with the
 evaluation map of `𝔸(ι; S)` is evaluation at the pulled back coordinates. -/
-private theorem appTop_comp_eval₂Hom_coord {T S : Scheme.{u}} {ι : Type u}
-    (h : T ⟶ AffineSpace ι S) (g : T ⟶ S) (hg : h ≫ (AffineSpace.over ι S).hom = g) :
+private theorem appTop_comp_eval₂Hom_coord {T S : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
+    (h : T ⟶ AlgebraicGeometry.AffineSpace ι S) (g : T ⟶ S) (hg : h ≫ (AlgebraicGeometry.AffineSpace.over ι S).hom = g) :
     (h.appTop).hom.comp
-      (eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom (AffineSpace.coord S)) =
-      eval₂Hom (g.appTop).hom fun a => h.appTop (AffineSpace.coord S a) := by
+      (eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom (AlgebraicGeometry.AffineSpace.coord S)) =
+      eval₂Hom (g.appTop).hom fun a => h.appTop (AlgebraicGeometry.AffineSpace.coord S a) := by
   refine MvPolynomial.ringHom_ext (fun a => ?_) (fun i => ?_)
   · simp only [RingHom.comp_apply, eval₂Hom_C]
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hg]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hg]
   · simp only [RingHom.comp_apply, eval₂Hom_X']
 
 /-- A morphism `T ⟶ 𝔸(ι; S)` over `S` given by a family `v` of global sections of an affine `T`
@@ -156,16 +159,16 @@ is a closed immersion whenever evaluation of polynomials at `v` is surjective on
 Being a closed immersion is checked on global sections; precomposing with the evaluation map of
 `𝔸(ι; S)` turns the map on global sections into evaluation at `v`, and surjectivity of a
 composite gives surjectivity of its second factor. -/
-public theorem isClosedImmersion_homOfVector {T S : Scheme.{u}} [IsAffine T] [IsAffine S]
+public theorem isClosedImmersion_homOfVector {T S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine S]
     {ι : Type u} (g : T ⟶ S) (v : ι → Γ(T, ⊤))
     (hv : Function.Surjective (eval₂Hom (g.appTop).hom v)) :
-    IsClosedImmersion (AffineSpace.homOfVector g v) := by
-  have key := appTop_comp_eval₂Hom_coord (AffineSpace.homOfVector g v) g
-    (AffineSpace.homOfVector_over g v)
-  simp only [AffineSpace.homOfVector_appTop_coord] at key
-  exact IsClosedImmersion.of_surjective_of_isAffine _
-    (Function.Surjective.of_comp (g := ⇑(eval₂Hom ((AffineSpace.over ι S).hom.appTop).hom
-      (AffineSpace.coord S))) (by rw [← RingHom.coe_comp, key]; exact hv))
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.AffineSpace.homOfVector g v) := by
+  have key := appTop_comp_eval₂Hom_coord (AlgebraicGeometry.AffineSpace.homOfVector g v) g
+    (AlgebraicGeometry.AffineSpace.homOfVector_over g v)
+  simp only [AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord] at key
+  exact AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine _
+    (Function.Surjective.of_comp (g := ⇑(eval₂Hom ((AlgebraicGeometry.AffineSpace.over ι S).hom.appTop).hom
+      (AlgebraicGeometry.AffineSpace.coord S))) (by rw [← RingHom.coe_comp, key]; exact hv))
 
 /-- **A presentation adapted to a prescribed family of functions.** A morphism of affine schemes
 locally of finite type admits a closed immersion into an affine space over the target, factoring
@@ -175,35 +178,35 @@ the index type is `ULift (Fin k) ⊕ ι` and the coordinates indexed by `ι` pul
 This is the shape of presentation the proofs of Stacks 09VD and 09VE use — they need the
 coordinates to include the functions cutting out the opens of the cover, and a family inverting
 them. -/
-public theorem exists_isClosedImmersion_containing {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
-    (f : X ⟶ S) [LocallyOfFiniteType f] {ι : Type u} (w : ι → Γ(X, ⊤)) :
-    ∃ (k : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin k) ⊕ ι) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin k) ⊕ ι) S).hom = f ∧
-          ∀ a, i.appTop (AffineSpace.coord S (Sum.inr a)) = w a := by
+public theorem exists_isClosedImmersion_containing {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {ι : Type u} (w : ι → Γ(X, ⊤)) :
+    ∃ (k : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k) ⊕ ι) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k) ⊕ ι) S).hom = f ∧
+          ∀ a, i.appTop (AlgebraicGeometry.AffineSpace.coord S (Sum.inr a)) = w a := by
   obtain ⟨k, i₀, hi₀, hover₀⟩ := exists_isClosedImmersion_affineSpace f
-  have hi₀s : Function.Surjective i₀.appTop := i₀.app_surjective ⊤ (isAffineOpen_top _)
+  have hi₀s : Function.Surjective i₀.appTop := i₀.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have hbase : Function.Surjective
-      (eval₂Hom (f.appTop).hom fun a => i₀.appTop (AffineSpace.coord S a)) := by
+      (eval₂Hom (f.appTop).hom fun a => i₀.appTop (AlgebraicGeometry.AffineSpace.coord S a)) := by
     rw [← appTop_comp_eval₂Hom_coord i₀ f hover₀]
     exact hi₀s.comp (surjective_eval₂Hom_coord S)
-  exact ⟨k, AffineSpace.homOfVector f
-      (Sum.elim (fun a => i₀.appTop (AffineSpace.coord S a)) w),
+  exact ⟨k, AlgebraicGeometry.AffineSpace.homOfVector f
+      (Sum.elim (fun a => i₀.appTop (AlgebraicGeometry.AffineSpace.coord S a)) w),
     isClosedImmersion_homOfVector _ _
       (surjective_eval₂Hom_of_comp_eq _ _ _ Sum.inl (fun _ => rfl) hbase),
-    AffineSpace.homOfVector_over _ _, fun a => AffineSpace.homOfVector_appTop_coord _ _ _⟩
+    AlgebraicGeometry.AffineSpace.homOfVector_over _ _, fun a => AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _⟩
 
 /-- Reindexing an affine space along an equivalence of index types is an isomorphism, the inverse
 being reindexing along the inverse equivalence. -/
-public instance isIso_reindex {ι κ : Type u} (S : Scheme.{u}) (e : ι ≃ κ) :
-    IsIso (AffineSpace.reindex (e : ι → κ) S) := by
-  refine ⟨AffineSpace.reindex (e.symm : κ → ι) S, AffineSpace.hom_ext (by simp) fun a => ?_,
-    AffineSpace.hom_ext (by simp) fun a => ?_⟩
-  · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.reindex_appTop_coord,
-      AffineSpace.reindex_appTop_coord, Scheme.Hom.id_appTop, CommRingCat.id_apply,
+public instance isIso_reindex {ι κ : Type u} (S : AlgebraicGeometry.Scheme.{u}) (e : ι ≃ κ) :
+    IsIso (AlgebraicGeometry.AffineSpace.reindex (e : ι → κ) S) := by
+  refine ⟨AlgebraicGeometry.AffineSpace.reindex (e.symm : κ → ι) S, AlgebraicGeometry.AffineSpace.hom_ext (by simp) fun a => ?_,
+    AlgebraicGeometry.AffineSpace.hom_ext (by simp) fun a => ?_⟩
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.reindex_appTop_coord,
+      AlgebraicGeometry.AffineSpace.reindex_appTop_coord, AlgebraicGeometry.Scheme.Hom.id_appTop, CommRingCat.id_apply,
       Equiv.apply_symm_apply]
-  · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.reindex_appTop_coord,
-      AffineSpace.reindex_appTop_coord, Scheme.Hom.id_appTop, CommRingCat.id_apply,
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.reindex_appTop_coord,
+      AlgebraicGeometry.AffineSpace.reindex_appTop_coord, AlgebraicGeometry.Scheme.Hom.id_appTop, CommRingCat.id_apply,
       Equiv.symm_apply_apply]
 
 /-- **The comparison diagram in the proof of Stacks 09VC.** Let `X` and `S` be affine, and let
@@ -213,79 +216,79 @@ morphism `f : X ⟶ S`. Then there are closed immersions `k : 𝔸(ι; S) ⟶ �
 
 This reduces the comparison of `i` and `j` to transporting `m`-pseudo-coherence along the single
 closed immersion `k`, and back along the single closed immersion `l`. -/
-public theorem exists_isClosedImmersion_sum {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+public theorem exists_isClosedImmersion_sum {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     {ι κ : Type u} {f : X ⟶ S}
-    (i : X ⟶ AffineSpace ι S) [IsClosedImmersion i]
-    (hi : i ≫ (AffineSpace.over ι S).hom = f)
-    (j : X ⟶ AffineSpace κ S) [IsClosedImmersion j]
-    (hj : j ≫ (AffineSpace.over κ S).hom = f) :
-    ∃ (k : AffineSpace ι S ⟶ AffineSpace (ι ⊕ κ) S)
-      (l : AffineSpace κ S ⟶ AffineSpace (ι ⊕ κ) S),
-      IsClosedImmersion k ∧ IsClosedImmersion l ∧
-        k ≫ (AffineSpace.over (ι ⊕ κ) S).hom = (AffineSpace.over ι S).hom ∧
-        l ≫ (AffineSpace.over (ι ⊕ κ) S).hom = (AffineSpace.over κ S).hom ∧
+    (i : X ⟶ AlgebraicGeometry.AffineSpace ι S) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : i ≫ (AlgebraicGeometry.AffineSpace.over ι S).hom = f)
+    (j : X ⟶ AlgebraicGeometry.AffineSpace κ S) [AlgebraicGeometry.IsClosedImmersion j]
+    (hj : j ≫ (AlgebraicGeometry.AffineSpace.over κ S).hom = f) :
+    ∃ (k : AlgebraicGeometry.AffineSpace ι S ⟶ AlgebraicGeometry.AffineSpace (ι ⊕ κ) S)
+      (l : AlgebraicGeometry.AffineSpace κ S ⟶ AlgebraicGeometry.AffineSpace (ι ⊕ κ) S),
+      AlgebraicGeometry.IsClosedImmersion k ∧ AlgebraicGeometry.IsClosedImmersion l ∧
+        k ≫ (AlgebraicGeometry.AffineSpace.over (ι ⊕ κ) S).hom = (AlgebraicGeometry.AffineSpace.over ι S).hom ∧
+        l ≫ (AlgebraicGeometry.AffineSpace.over (ι ⊕ κ) S).hom = (AlgebraicGeometry.AffineSpace.over κ S).hom ∧
         i ≫ k = j ≫ l := by
   classical
-  have hisurj : Function.Surjective i.appTop := i.app_surjective ⊤ (isAffineOpen_top _)
-  have hjsurj : Function.Surjective j.appTop := j.app_surjective ⊤ (isAffineOpen_top _)
-  choose F hF using fun b : κ => hisurj (j.appTop (AffineSpace.coord S b))
-  choose G hG using fun a : ι => hjsurj (i.appTop (AffineSpace.coord S a))
-  refine ⟨AffineSpace.homOfVector (AffineSpace.over ι S).hom (Sum.elim (AffineSpace.coord S) F),
-    AffineSpace.homOfVector (AffineSpace.over κ S).hom (Sum.elim G (AffineSpace.coord S)),
+  have hisurj : Function.Surjective i.appTop := i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top _)
+  have hjsurj : Function.Surjective j.appTop := j.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top _)
+  choose F hF using fun b : κ => hisurj (j.appTop (AlgebraicGeometry.AffineSpace.coord S b))
+  choose G hG using fun a : ι => hjsurj (i.appTop (AlgebraicGeometry.AffineSpace.coord S a))
+  refine ⟨AlgebraicGeometry.AffineSpace.homOfVector (AlgebraicGeometry.AffineSpace.over ι S).hom (Sum.elim (AlgebraicGeometry.AffineSpace.coord S) F),
+    AlgebraicGeometry.AffineSpace.homOfVector (AlgebraicGeometry.AffineSpace.over κ S).hom (Sum.elim G (AlgebraicGeometry.AffineSpace.coord S)),
     isClosedImmersion_homOfVector _ _
       (surjective_eval₂Hom_of_coord_eq S _ Sum.inl fun _ => rfl),
     isClosedImmersion_homOfVector _ _
       (surjective_eval₂Hom_of_coord_eq S _ Sum.inr fun _ => rfl),
-    AffineSpace.homOfVector_over _ _, AffineSpace.homOfVector_over _ _, ?_⟩
-  refine AffineSpace.hom_ext ?_ fun s => ?_
+    AlgebraicGeometry.AffineSpace.homOfVector_over _ _, AlgebraicGeometry.AffineSpace.homOfVector_over _ _, ?_⟩
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ fun s => ?_
   · simp only [Category.assoc]
-    rw [over_hom_eq, AffineSpace.homOfVector_over, AffineSpace.homOfVector_over]
+    rw [over_hom_eq, AlgebraicGeometry.AffineSpace.homOfVector_over, AlgebraicGeometry.AffineSpace.homOfVector_over]
     exact hi.trans hj.symm
-  · rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-      CommRingCat.comp_apply, AffineSpace.homOfVector_appTop_coord,
-      AffineSpace.homOfVector_appTop_coord]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+      CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord,
+      AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
     cases s with
     | inl a => exact (hG a).symm
     | inr b => exact hF b
 
 /-- The comparison diagram of Stacks 09VC with the index type of the dominating affine space
 transported along an equivalence `ν ≃ ι ⊕ κ`, reindexing being an isomorphism of affine spaces. -/
-public theorem exists_isClosedImmersion_sum_of_equiv {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+public theorem exists_isClosedImmersion_sum_of_equiv {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     {ι κ ν : Type u} (e : ν ≃ ι ⊕ κ) {f : X ⟶ S}
-    (i : X ⟶ AffineSpace ι S) [IsClosedImmersion i]
-    (hi : i ≫ (AffineSpace.over ι S).hom = f)
-    (j : X ⟶ AffineSpace κ S) [IsClosedImmersion j]
-    (hj : j ≫ (AffineSpace.over κ S).hom = f) :
-    ∃ (k : AffineSpace ι S ⟶ AffineSpace ν S) (l : AffineSpace κ S ⟶ AffineSpace ν S),
-      IsClosedImmersion k ∧ IsClosedImmersion l ∧
-        k ≫ (AffineSpace.over ν S).hom = (AffineSpace.over ι S).hom ∧
-        l ≫ (AffineSpace.over ν S).hom = (AffineSpace.over κ S).hom ∧
+    (i : X ⟶ AlgebraicGeometry.AffineSpace ι S) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : i ≫ (AlgebraicGeometry.AffineSpace.over ι S).hom = f)
+    (j : X ⟶ AlgebraicGeometry.AffineSpace κ S) [AlgebraicGeometry.IsClosedImmersion j]
+    (hj : j ≫ (AlgebraicGeometry.AffineSpace.over κ S).hom = f) :
+    ∃ (k : AlgebraicGeometry.AffineSpace ι S ⟶ AlgebraicGeometry.AffineSpace ν S) (l : AlgebraicGeometry.AffineSpace κ S ⟶ AlgebraicGeometry.AffineSpace ν S),
+      AlgebraicGeometry.IsClosedImmersion k ∧ AlgebraicGeometry.IsClosedImmersion l ∧
+        k ≫ (AlgebraicGeometry.AffineSpace.over ν S).hom = (AlgebraicGeometry.AffineSpace.over ι S).hom ∧
+        l ≫ (AlgebraicGeometry.AffineSpace.over ν S).hom = (AlgebraicGeometry.AffineSpace.over κ S).hom ∧
         i ≫ k = j ≫ l := by
   obtain ⟨k, l, hk, hl, hko, hlo, hkl⟩ := exists_isClosedImmersion_sum i hi j hj
-  have hk' : IsClosedImmersion k := hk
-  have hl' : IsClosedImmersion l := hl
-  refine ⟨k ≫ AffineSpace.reindex (e : ν → ι ⊕ κ) S,
-    l ≫ AffineSpace.reindex (e : ν → ι ⊕ κ) S, inferInstance, inferInstance, ?_, ?_, ?_⟩
-  · rw [Category.assoc, over_hom_eq, AffineSpace.reindex_over, ← over_hom_eq, hko]
-  · rw [Category.assoc, over_hom_eq, AffineSpace.reindex_over, ← over_hom_eq, hlo]
+  have hk' : AlgebraicGeometry.IsClosedImmersion k := hk
+  have hl' : AlgebraicGeometry.IsClosedImmersion l := hl
+  refine ⟨k ≫ AlgebraicGeometry.AffineSpace.reindex (e : ν → ι ⊕ κ) S,
+    l ≫ AlgebraicGeometry.AffineSpace.reindex (e : ν → ι ⊕ κ) S, inferInstance, inferInstance, ?_, ?_, ?_⟩
+  · rw [Category.assoc, over_hom_eq, AlgebraicGeometry.AffineSpace.reindex_over, ← over_hom_eq, hko]
+  · rw [Category.assoc, over_hom_eq, AlgebraicGeometry.AffineSpace.reindex_over, ← over_hom_eq, hlo]
   · rw [← Category.assoc, ← Category.assoc, hkl]
 
 /-- The comparison diagram of Stacks 09VC in the indexing the source uses: two closed immersions
 of an affine scheme into `𝔸ⁿ_S` and `𝔸ᵐ_S` over an affine `S`, factoring the same morphism, are
 dominated over `S` by closed immersions into `𝔸ⁿ⁺ᵐ_S`, compatibly. -/
-public theorem exists_isClosedImmersion_fin_add {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+public theorem exists_isClosedImmersion_fin_add {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     {n m : ℕ} {f : X ⟶ S}
-    (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S) [IsClosedImmersion i]
-    (hi : i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f)
-    (j : X ⟶ AffineSpace (ULift.{u} (Fin m)) S) [IsClosedImmersion j]
-    (hj : j ≫ (AffineSpace.over (ULift.{u} (Fin m)) S).hom = f) :
-    ∃ (k : AffineSpace (ULift.{u} (Fin n)) S ⟶ AffineSpace (ULift.{u} (Fin (n + m))) S)
-      (l : AffineSpace (ULift.{u} (Fin m)) S ⟶ AffineSpace (ULift.{u} (Fin (n + m))) S),
-      IsClosedImmersion k ∧ IsClosedImmersion l ∧
-        k ≫ (AffineSpace.over (ULift.{u} (Fin (n + m))) S).hom =
-          (AffineSpace.over (ULift.{u} (Fin n)) S).hom ∧
-        l ≫ (AffineSpace.over (ULift.{u} (Fin (n + m))) S).hom =
-          (AffineSpace.over (ULift.{u} (Fin m)) S).hom ∧
+    (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f)
+    (j : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) S) [AlgebraicGeometry.IsClosedImmersion j]
+    (hj : j ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin m)) S).hom = f) :
+    ∃ (k : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin (n + m))) S)
+      (l : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin m)) S ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin (n + m))) S),
+      AlgebraicGeometry.IsClosedImmersion k ∧ AlgebraicGeometry.IsClosedImmersion l ∧
+        k ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin (n + m))) S).hom =
+          (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom ∧
+        l ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin (n + m))) S).hom =
+          (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin m)) S).hom ∧
         i ≫ k = j ≫ l :=
   exists_isClosedImmersion_sum_of_equiv
     (Equiv.ulift.trans
@@ -295,6 +298,7 @@ public theorem exists_isClosedImmersion_fin_add {X S : Scheme.{u}} [IsAffine X] 
 end AffineSpace
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -305,15 +309,15 @@ preceding Stacks 09UI.
 
 The converse implication is the content of Stacks 09VC and is not proved here; see the
 implementation notes of this file. -/
-public theorem exists_isPseudoCoherentFromAfterPushforward_of_forall {X S : Scheme.{u}}
-    [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem exists_isPseudoCoherentFromAfterPushforward_of_forall {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ)
-    (h : ∀ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S), IsClosedImmersion i →
-      i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
+    (h : ∀ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S), AlgebraicGeometry.IsClosedImmersion i →
+      i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
         IsPseudoCoherentFromAfterPushforward i E m) :
-    ∃ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
+    ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
           IsPseudoCoherentFromAfterPushforward i E m :=
   let ⟨n, i, hi, hover⟩ := exists_isClosedImmersion_affineSpace f
   ⟨n, i, hi, hover, h n i hi hover⟩
@@ -323,3 +327,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

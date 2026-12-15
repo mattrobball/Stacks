@@ -29,8 +29,8 @@ inclusion of the punctured affine line. For `F = j⁻¹ μ_ℓ`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -44,7 +44,7 @@ namespace Stacks.EtaleCohomology.Purity
 orders invertible on the target: smooth base change along `j` itself. -/
 theorem isZero_restriction_rightDerived_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] [QuasiCompact j] (F : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hF : ∀ (t : GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj F),
+    (hF : ∀ (t : AlgebraicGeometry.GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj F),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(X, ⊤)) ∧ n • a = 0) (q : ℕ) (hq : 0 < q) :
     IsZero ((etaleRestriction.{u, 0} j).obj
       (((smallEtalePushforwardAb j).rightDerived q).obj F)) := by
@@ -60,7 +60,7 @@ theorem isZero_restriction_rightDerived_of_isOpenImmersion {U X : Scheme.{u}} (j
       ((smallEtalePullbackAb (𝟙 U)).obj F)) := by
     obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_lt hq
     exact (CategoryTheory.isZero_rightDerived_id_obj _ (0 + q')).of_iso
-      ((Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbIdOf (𝟙 U) rfl) _).app _)
+      ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbIdOf (𝟙 U) rfl) _).app _)
   exact (hz.of_iso (asIso ((higherBaseChangeMapAb j j (𝟙 U) (𝟙 U) sq.w q).app F))).of_iso
     ((smallEtalePullbackAbIsoEtaleRestriction j).app _).symm
 
@@ -109,7 +109,7 @@ theorem natCard_sections_rightDerived_one_rootsOfUnity :
       (Sheaf.functorH.{u + 1} (punctured k).toScheme.smallEtaleTopology 1).obj
         (rootsOfUnityPunctured k (ℓ := ℓ)) :=
     (asIso ((Stacks.Cohomology.RightDerivedCoEdge.secondEdge P Q 1).app _)).symm ≪≫
-      (Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageGammaIso.{u, 0} (punctured k).ι)
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageGammaIso.{u, 0} (punctured k).ι)
         1).app _ ≪≫
       (Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{u + 1} _ 1).app _
   rw [Nat.card_congr E.addCommGroupIsoToAddEquiv.toEquiv]
@@ -168,7 +168,7 @@ def sectionsRightDerivedOneRootsOfUnityEquiv :
       (Sheaf.functorH.{u + 1} (punctured k).toScheme.smallEtaleTopology 1).obj
         (rootsOfUnityPunctured k (ℓ := ℓ)) :=
     (asIso ((Stacks.Cohomology.RightDerivedCoEdge.secondEdge P Q 1).app _)).symm ≪≫
-      (Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageGammaIso.{u, 0} (punctured k).ι)
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageGammaIso.{u, 0} (punctured k).ι)
         1).app _ ≪≫
       (Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{u + 1} _ 1).app _
   exact E.addCommGroupIsoToAddEquiv.trans

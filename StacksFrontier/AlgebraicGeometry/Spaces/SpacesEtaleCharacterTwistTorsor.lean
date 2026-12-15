@@ -49,15 +49,17 @@ recorded in this directory, where that tensor product lives.
 * [Stacks Project, Tag 0722](https://stacks.math.columbia.edu/tag/0722)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 open CategoryTheory.Enriched.FunctorCategory
 
 universe w v₁ u₁ u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **Tensoring with a fixed presheaf of abelian groups preserves the morphisms inverted by
 sheafification.** This is the monoidality of the class of local isomorphisms, read through the
@@ -571,3 +573,4 @@ end IsTorsorObject
 end CategoryTheory
 
 end
+end Stacks

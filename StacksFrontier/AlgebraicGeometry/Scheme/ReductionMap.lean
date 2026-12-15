@@ -34,17 +34,19 @@ immediately available to the lemmas about closed subschemes they are used with.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism out of a reduced scheme kills the nilradical of its target: a nilpotent section
 of the target is carried to a nilpotent section of a reduced scheme, hence to zero. -/
-theorem nilradical_le_ker_of_isReduced {X Y : Scheme.{u}}
-    [IsReduced X] (f : X ⟶ Y) : Y.nilradical ≤ f.ker := by
-  rw [Scheme.Hom.ker, Scheme.IdealSheafData.le_ofIdeals_iff]
+theorem nilradical_le_ker_of_isReduced {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] (f : X ⟶ Y) : Y.nilradical ≤ f.ker := by
+  rw [AlgebraicGeometry.Scheme.Hom.ker, AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff]
   intro U x hx
   change x ∈ nilradical Γ(Y, U) at hx
   exact (IsNilpotent.map (mem_nilradical.mp hx) (f.app U).hom).eq_zero
@@ -53,36 +55,36 @@ theorem nilradical_le_ker_of_isReduced {X Y : Scheme.{u}}
 `X_red ⟶ X ⟶ Y` has reduced source, so it kills `Y.nilradical` and factors through the closed
 subscheme that the nilradical cuts out. -/
 @[ega "I 5.1.5"]
-def reductionMap {X Y : Scheme.{u}} (f : X ⟶ Y) :
+def reductionMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     X.nilradical.subscheme ⟶ Y.nilradical.subscheme :=
-  have : IsReduced X.nilradical.subscheme := by
-    rw [Scheme.nilradical]; infer_instance
-  IsClosedImmersion.lift Y.nilradical.subschemeι (X.nilradical.subschemeι ≫ f)
-    (by rw [Scheme.IdealSheafData.ker_subschemeι]; exact nilradical_le_ker_of_isReduced _)
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    rw [AlgebraicGeometry.Scheme.nilradical]; infer_instance
+  AlgebraicGeometry.IsClosedImmersion.lift Y.nilradical.subschemeι (X.nilradical.subschemeι ≫ f)
+    (by rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]; exact nilradical_le_ker_of_isReduced _)
 
 /-- The defining square of `AlgebraicGeometry.reductionMap`. Since `Y_red ⟶ Y` is a
 monomorphism, this determines the morphism of reductions. -/
-theorem reductionMap_comp_subschemeι {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem reductionMap_comp_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     reductionMap f ≫ Y.nilradical.subschemeι = X.nilradical.subschemeι ≫ f :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- Taking reductions is functorial. -/
-theorem reductionMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem reductionMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     reductionMap f ≫ reductionMap g = reductionMap (f ≫ g) := by
   apply (cancel_mono Z.nilradical.subschemeι).mp
   simp only [Category.assoc, reductionMap_comp_subschemeι]
   rw [← Category.assoc, reductionMap_comp_subschemeι, Category.assoc]
 
 /-- The reduction of a closed immersion is a closed immersion. -/
-theorem isClosedImmersion_reductionMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsClosedImmersion f] : IsClosedImmersion (reductionMap f) := by
-  have : IsClosedImmersion (reductionMap f ≫ Y.nilradical.subschemeι) := by
+theorem isClosedImmersion_reductionMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] : AlgebraicGeometry.IsClosedImmersion (reductionMap f) := by
+  have : AlgebraicGeometry.IsClosedImmersion (reductionMap f ≫ Y.nilradical.subschemeι) := by
     rw [reductionMap_comp_subschemeι]
     infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion _ Y.nilradical.subschemeι
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ Y.nilradical.subschemeι
 
 /-- A section of `f` induces a section of the morphism of reductions. -/
-theorem reductionMap_section {X Y : Scheme.{u}}
+theorem reductionMap_section {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
     reductionMap s ≫ reductionMap f = 𝟙 Y.nilradical.subscheme := by
   rw [reductionMap_comp, hs]
@@ -91,7 +93,7 @@ theorem reductionMap_section {X Y : Scheme.{u}}
 
 /-- Isomorphic schemes have isomorphic reductions: the morphisms of reductions induced by an
 isomorphism and by its inverse are mutually inverse. -/
-def reductionIso {X Y : Scheme.{u}} (e : X ≅ Y) :
+def reductionIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     X.nilradical.subscheme ≅ Y.nilradical.subscheme where
   hom := reductionMap e.hom
   inv := reductionMap e.inv
@@ -100,21 +102,22 @@ def reductionIso {X Y : Scheme.{u}} (e : X ≅ Y) :
 
 /-- The forward map of `AlgebraicGeometry.reductionIso` is the morphism of reductions induced
 by the forward map of the isomorphism. -/
-theorem reductionIso_hom {X Y : Scheme.{u}} (e : X ≅ Y) :
+theorem reductionIso_hom {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (reductionIso e).hom = reductionMap e.hom :=
   rfl
 
 /-- The inverse map of `AlgebraicGeometry.reductionIso` is the morphism of reductions induced
 by the inverse of the isomorphism. -/
-theorem reductionIso_inv {X Y : Scheme.{u}} (e : X ≅ Y) :
+theorem reductionIso_inv {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (reductionIso e).inv = reductionMap e.inv :=
   rfl
 
 /-- The defining square of `AlgebraicGeometry.reductionIso`: it is compatible with the closed
 immersions of the two reductions into the two schemes. -/
-theorem reductionIso_hom_comp_subschemeι {X Y : Scheme.{u}} (e : X ≅ Y) :
+theorem reductionIso_hom_comp_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (reductionIso e).hom ≫ Y.nilradical.subschemeι =
       X.nilradical.subschemeι ≫ e.hom :=
   reductionMap_comp_subschemeι e.hom
 
 end AlgebraicGeometry
+end Stacks

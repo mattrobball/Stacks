@@ -34,13 +34,15 @@ the bound `2a` is the support form of `cd(X) ≤ 2 dim X` consumed by its induct
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -55,17 +57,17 @@ of finite type over `K` with `dim Z ≤ a` (`hV`). If `𝓕` is a torsion abelia
 whose support is contained in the set `E_a` of points `x` with `trdeg_K κ(x) ≤ a`, then
 `H^b(X, 𝓕) = 0` for `b > c`. -/
 theorem subsingleton_H_of_smallEtaleSupport_subset_of_separatedBound (K : Type u) [Field K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] [IsSeparated f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f]
     [CompactSpace X] (a : ℕ) (c : ℕ∞)
-    (hV : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of K)) [LocallyOfFiniteType g] [IsSeparated g]
+    (hV : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsSeparated g]
       [CompactSpace Z], topologicalKrullDim Z ≤ a → Scheme.IsEtaleCohomologyBound Z c)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : Stacks.EtaleCohomology.smallEtaleSupport F ⊆ Scheme.trdegLESet K f a)
     (b : ℕ) (hb : c < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F b) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   let E : Set X := Scheme.trdegLESet K f a
   have hE : StableUnderSpecialization E := Scheme.stableUnderSpecialization_trdegLESet K f a
   have hG := (smallEtaleSupport_subset_iff F E).1 hsupp
@@ -77,10 +79,10 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_separatedBound (K : Type u
     intro i
     obtain ⟨W, hW, hWE, hWsupp⟩ := hD i
     have hmono : Mono (ι.app i) := hmonos i
-    let J := Scheme.IdealSheafData.vanishingIdeal (⟨W, hW⟩ : TopologicalSpace.Closeds X)
+    let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨W, hW⟩ : TopologicalSpace.Closeds X)
     let i₀ : J.subscheme ⟶ X := J.subschemeι
     have hrange : Set.range i₀ = W := by
-      rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
       rfl
     have hunit := isIso_smallEtaleAdjunctionAb_unit_app_of_isZero_stalk i₀ (D.obj i)
       (fun s hs => hWsupp s (by rwa [hrange] at hs))
@@ -92,7 +94,7 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_separatedBound (K : Type u
         ((smallEtalePullbackAbIsoEtaleAbelianInverseImage i₀).app (D.obj i)).symm
         (torsionSheafProperty_etaleAbelianInverseImage.{u, u + 1} i₀ (D.obj i) hDtors)
     have : CompactSpace J.subscheme :=
-      (IsClosedImmersion.isClosedEmbedding i₀).compactSpace
+      (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i₀).compactSpace
     -- the closed subscheme has dimension at most `a`
     have hdim : topologicalKrullDim J.subscheme ≤ a := by
       rw [topologicalKrullDim_eq_iSup_trdeg_residueField K J.subscheme (i₀ ≫ f)]
@@ -129,3 +131,4 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_separatedBound (K : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

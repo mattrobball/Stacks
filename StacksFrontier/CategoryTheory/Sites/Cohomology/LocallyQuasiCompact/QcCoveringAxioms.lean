@@ -38,6 +38,7 @@ quasi-compact* means that every point has a quasi-compact neighbourhood, which i
 
 @[expose] public section
 
+namespace Stacks
 /-- A family `{f i : X i → Y}ᵢ` of continuous maps with common target `Y` is a *qc covering* when
 for every `y : Y` there is a finite set `s` of indices and quasi-compact sets `E i ⊆ X i` whose
 images' union is a neighbourhood of `y`. This is the definition of Stacks 09X0. -/
@@ -198,3 +199,4 @@ theorem isQcCovering_base_change {ι : Type*} {X : ι → Type*} {Y X' : Type*}
     · simp only; rw [hea]
     · exact ⟨ha, he⟩
     · rfl
+end Stacks

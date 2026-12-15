@@ -76,12 +76,12 @@ on `D⁺_QCoh(𝒪_Y)`. The independence of `f^!` of the compactification is the
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -157,7 +157,7 @@ pseudo-coherence of `i` — hold in Situation 48.16.1. -/
 right adjoint of Ri_* are built; i^! is constructed here",
   stacks 0AU3 "clause (5): for a closed immersion f^! = RHom(O_X, -), at the locally small \
   derived categories"]
-theorem upperShriek_closedImmersion_of_fts {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S}
+theorem upperShriek_closedImmersion_of_fts {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
     (i : X ⟶ Y) [IsClosedImmersion i.left] :
     (affineHomQuasiCoherentDerivedPushforward i.left).IsLeftAdjoint ∧
       IsDerivedSheafHomRightAdjoint i.left
@@ -169,7 +169,7 @@ theorem upperShriek_closedImmersion_of_fts {S : Scheme.{u}} [IsNoetherian S] {X 
           (isQuasicoherent_homology_derivedPushforward_of_isAffineHom i.left) a adj).app
             K.obj) := by
   refine ⟨inferInstance, ?_, fun a adj K => isIso_rightAdjointToDerivedSheafHom_app i.left _ a adj
-    (FTS.pseudoCoherent_left_of_isClosedImmersion i) K⟩
+    (AlgebraicGeometry.FTS.pseudoCoherent_left_of_isClosedImmersion i) K⟩
   exact isDerivedSheafHomRightAdjoint_of_fts_closedImmersion i _
     ((twistedInverseImageAdjunction i.left
         (isQuasicoherent_homology_derivedPushforward_of_isAffineHom i.left)).ofNatIsoRight
@@ -180,8 +180,8 @@ theorem upperShriek_closedImmersion_of_fts {S : Scheme.{u}} [IsNoetherian S] {X 
 `FTS S` whose underlying morphism of schemes is a closed immersion, `Ri_*` has a right adjoint
 `i^!`, and `i^!(-) = R𝓗om(𝒪_X, -)` on `D⁺_QCoh(𝒪_Y)`. This is
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts`, which says more. -/
-theorem exists_isDerivedSheafHomRightAdjoint_of_fts {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (i : X ⟶ Y) [IsClosedImmersion i.left] :
+theorem exists_isDerivedSheafHomRightAdjoint_of_fts {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y) [IsClosedImmersion i.left] :
     ∃ (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left)
       (_ : affineHomQuasiCoherentDerivedPushforward i.left ⊣ a),
       IsDerivedSheafHomRightAdjoint i.left a :=

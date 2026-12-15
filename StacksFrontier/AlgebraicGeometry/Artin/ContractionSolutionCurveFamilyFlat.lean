@@ -36,17 +36,19 @@ At a point over `T`, the local ring is torsion free over `Γ(S)`
 * [Stacks Project, Tag 0GH8](https://stacks.math.columbia.edu/tag/0GH8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An algebraic space over `S` is flat over `S` as soon as the structure morphism of every étale
 chart of it is flat: by Stacks 03MJ it suffices to test one surjective étale chart of the source
@@ -54,12 +56,12 @@ against the identity chart of the terminal object `S`. -/
 theorem isFlat_terminal_from_of_forall_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (h : ∀ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf a → Flat (B.inclusion.map V.hom)) :
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B S hS)).presheaf a → AlgebraicGeometry.Flat (B.inclusion.map V.hom)) :
     IsFlat B S hS (terminal.from X) := by
   obtain ⟨V, q, hqs, hqe⟩ := hX.exists_atlas
   have hterm := isTerminal_yoneda_obj_terminal B S hS
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map (terminal.from V)) := by
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (terminal.from V)) := by
     have := h V q hqe
     have e : (BigFppfOver.toScheme B S hS).map (terminal.from V) =
         B.inclusion.map V.hom ≫ (toSchemeTerminalIso B S hS).inv := by
@@ -67,7 +69,7 @@ theorem isFlat_terminal_from_of_forall_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤
         Category.comp_id]
     rw [e]
     infer_instance
-  have h1 : HoldsOnEveryEtaleChart B S hS (@Flat.{u} : MorphismProperty Scheme.{u})
+  have h1 : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (hterm.from X) :=
     (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS _ Flat.isEtaleLocalOnSourceAndTarget hX
       (isAlgebraicSpace_yoneda B S hS _) (hterm.from X)).2
@@ -81,7 +83,7 @@ namespace Artin.ContractionSituation.Solution
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Solution c X)
 
@@ -90,9 +92,9 @@ point not over `T`. The points of `V` not over `T` form an open neighbourhood `O
 chart factors through `U ≅ U' ⊆ X' ≅ Z`, étale; so `O` is flat over `S` since `Z` is. -/
 theorem flat_stalkMap_of_not_mem_T
     (hU : Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ)
-    {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo) (hZ : Flat (B.inclusion.map Zo.hom))
+    {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo) (hZ : AlgebraicGeometry.Flat (B.inclusion.map Zo.hom))
     {V : BigFppfOver B S hS} (a : yoneda.obj V ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (hv : Space.pointsMap B S hS (yoneda.obj V) a
@@ -111,8 +113,8 @@ theorem flat_stalkMap_of_not_mem_T
     Over.mk (Y := B.obj (Scheme.size_lt_of_isOpenImmersion O.ι V.left.property))
       (ObjectProperty.homMk (O.ι ≫ V.hom.hom))
   let i : V' ⟶ V := Over.homMk (ObjectProperty.homMk O.ι)
-  have hiE : Etale ((BigFppfOver.toScheme B S hS).map i) := by
-    change Etale O.ι
+  have hiE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map i) := by
+    change AlgebraicGeometry.Etale O.ι
     infer_instance
   have ha'E : Space.IsEtale B S hS (yoneda.map i ≫ a) :=
     Space.isEtale_comp B S hS ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
@@ -137,25 +139,25 @@ theorem flat_stalkMap_of_not_mem_T
         (Space.isEtale_comp B S hS (Space.isEtale_of_isOpenImmersion B S hS
           c.isOpenSubspace_U'.2) (Space.isEtale_of_isIso B S hS _)))
   let k : V' ⟶ Zo := yoneda.preimage k'
-  have hkE : Etale ((BigFppfOver.toScheme B S hS).map k) :=
+  have hkE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k) :=
     (Space.presheaf_yoneda_map_etale_iff B S hS k).1 (by
       rw [Functor.map_preimage]
       exact (Space.isEtale_iff_presheaf_of_yoneda B S hS k').1 hk'E)
   have := hZ
-  have hflat' : Flat (O.ι ≫ B.inclusion.map V.hom) := by
+  have hflat' : AlgebraicGeometry.Flat (O.ι ≫ B.inclusion.map V.hom) := by
     have hw : O.ι ≫ B.inclusion.map V.hom =
         (BigFppfOver.toScheme B S hS).map k ≫ B.inclusion.map Zo.hom :=
       (congrArg (fun m => m.hom) (Over.w k)).symm
     rw [hw]
     infer_instance
   let x : O.toScheme := ⟨v, hvO⟩
-  have hfl := Flat.stalkMap (O.ι ≫ B.inclusion.map V.hom) x
-  rw [Scheme.Hom.stalkMap_comp O.ι (B.inclusion.map V.hom) x] at hfl
+  have hfl := AlgebraicGeometry.Flat.stalkMap (O.ι ≫ B.inclusion.map V.hom) x
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp O.ι (B.inclusion.map V.hom) x] at hfl
   have : IsIso (O.ι.stalkMap x) := inferInstance
   exact (RingHom.Flat.comp_iff_of_bijective_left (g := (O.ι.stalkMap x).hom)
     (ConcreteCategory.bijective_of_isIso _)).1 hfl
 
-variable [IsAffine S]
+variable [AlgebraicGeometry.IsAffine S]
 
 /-- **Flatness of the contraction over a Dedekind base (Stacks 0D5E).** Let `S` be affine with
 `Γ(S)` a Dedekind domain, and let `s` be a solution of the contraction problem with target `X`,
@@ -165,12 +167,12 @@ locally of finite type over `S`, such that `U` has point set `|X| ∖ T`, `X'` i
 a zero divisor. Then `X` is flat over `S`. -/
 theorem isFlat_terminal_from [IsDomain Γ(S, ⊤)] [IsDedekindDomain Γ(S, ⊤)]
     (hU : Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ)
-    {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo) (hZ : Flat (B.inclusion.map Zo.hom))
+    {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo) (hZ : AlgebraicGeometry.Flat (B.inclusion.map Zo.hom))
     {A : Type u} [CommRing A] [IsLocalRing A] [Algebra Γ(S, ⊤) A]
     (hAc : IsAdicComplete (IsLocalRing.maximalIdeal A) A)
     [IsAlgClosed (IsLocalRing.ResidueField A)]
     (hAt : ∀ r : Γ(S, ⊤), r ≠ 0 → IsSMulRegular A r)
-    (hA : B.Contains (Spec (.of A)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (eW : c.W ≅ Space.completionSheaf B S hS
       (yoneda.obj (Space.specOver B S hS S.isoSpec.inv A hA))
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
@@ -178,7 +180,7 @@ theorem isFlat_terminal_from [IsDomain Γ(S, ⊤)] [IsDedekindDomain Γ(S, ⊤)]
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
     Space.IsFlat B S hS (terminal.from X) := by
   refine Space.isFlat_terminal_from_of_forall_chart s.isAlgebraicSpace_X fun V a ha => ?_
-  refine Flat.of_stalkMap _ fun v => ?_
+  refine AlgebraicGeometry.Flat.of_stalkMap _ fun v => ?_
   by_cases hv : Space.pointsMap B S hS (yoneda.obj V) a
       ((Space.schemePointsHomeomorph B S hS V).symm v) ∈ s.T
   · have := c.isLocallyNoetherian_base
@@ -193,3 +195,4 @@ end Artin.ContractionSituation.Solution
 end AlgebraicGeometry
 
 end
+end Stacks

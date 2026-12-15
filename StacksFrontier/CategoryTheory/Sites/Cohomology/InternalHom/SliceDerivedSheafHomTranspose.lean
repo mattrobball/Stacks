@@ -130,7 +130,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.DerivedTensor.RingedSite (Modules)
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
-open CochainComplex.KFlatBifunctor (derivedBifunctor)
+open _root_.Stacks.CochainComplex.KFlatBifunctor (derivedBifunctor)
 
 universe u
 
@@ -148,7 +148,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
 
 section Bridge
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -172,7 +172,7 @@ end Bridge
 
 section Slice
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -246,12 +246,12 @@ def derivedSheafHomRestrictionDatum :
         HomologicalComplex.HasMapBifunctor K L
           (sheafTensor.{u, u, u, u, u} (X.O.over U)) (ComplexShape.up ℤ))
       (inferInstance : HasDerivedCategory (Modules (X.O.over U)))).obj
-          ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))).obj
+          ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))).obj
         ((restrictD X U).obj L) ⟶
       (restrictD X U).obj M :=
   (sliceTensorRestrictionObjIso X U
-        (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).inv ≫
-    (restrictD X U).map (RingedSite.derivedSheafHomCounit X L M)
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).inv ≫
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)
 
 /-- The tensor–internal-hom bijection of Stacks 08J8 on the slice site `C/U`, at the three
 objects the mate lives between:
@@ -262,7 +262,7 @@ Naming it is not cosmetic: a statement that writes it out and applies it to the 
 elaborator with a term whose implicit arguments it cannot finish checking. See the
 implementation notes. -/
 abbrev sliceCurryEquiv :=
-  @RingedSite.derivedCurryHomEquiv (X.over U)
+  @AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
       (inferInstance : (sheafTensor.{u, u, u, u, u} (X.O.over U)).Additive)
@@ -270,7 +270,7 @@ abbrev sliceCurryEquiv :=
       (inferInstance : ∀ K L : CochainComplex (Modules (X.O.over U)) ℤ,
         HomologicalComplex.HasMapBifunctor K L
           (sheafTensor.{u, u, u, u, u} (X.O.over U)) (ComplexShape.up ℤ))
-    ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+    ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
     ((restrictD X U).obj L) ((restrictD X U).obj M)
 
 /-- **The mate of the slice tensor comparison**, `R𝓗om_O(L, M)|_U ⟶ R𝓗om_{O|_U}(L|_U, M|_U)`.
@@ -282,8 +282,8 @@ construction of Stacks 08I3 read at the localization morphism `C/U ⟶ C`; wheth
 Stacks 08DL asserts to be an isomorphism is this morphism is the mate statement, which is not
 proved here — see the module documentation. -/
 def derivedSheafHomRestrictionTranspose :
-    (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
           (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M) :=
   (sliceCurryEquiv X U L M).symm (derivedSheafHomRestrictionDatum X U L M)
 
@@ -302,8 +302,8 @@ Stacks 08J8 is a bijection, so a morphism `R𝓗om_O(L, M)|_U ⟶ R𝓗om_{O|_U}
 mate exactly when its transpose is the slice tensor comparison followed by the restricted
 evaluation. -/
 theorem eq_derivedSheafHomRestrictionTranspose_iff
-    (g : (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (g : (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
         (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M)) :
     g = derivedSheafHomRestrictionTranspose X U L M ↔
       derivedSheafHomRestrictionDatum X U L M = sliceCurryEquiv X U L M g :=
@@ -319,9 +319,9 @@ This is the factorization that the affine-local hypotheses of Stacks 0ATP are to
 the restricted evaluation is invertible as soon as the transpose of the mate is, the tensor
 comparison being an isomorphism. -/
 theorem map_derivedSheafHomCounit_eq :
-    (restrictD X U).map (RingedSite.derivedSheafHomCounit X L M) =
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M) =
       (sliceTensorRestrictionObjIso X U
-            (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) L).hom ≫
         derivedSheafHomRestrictionDatum X U L M := by
   rw [derivedSheafHomRestrictionDatum, Iso.hom_inv_id_assoc]
 
@@ -335,7 +335,7 @@ that Stacks 0ATP asks for turns into a statement about the member of the coverin
 is where the affine case of Stacks 0A7F lives. -/
 theorem isIso_map_derivedSheafHomCounit
     (h : IsIso (derivedSheafHomRestrictionDatum X U L M)) :
-    IsIso ((restrictD X U).map (RingedSite.derivedSheafHomCounit X L M)) := by
+    IsIso ((restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)) := by
   have := h
   rw [map_derivedSheafHomCounit_eq]
   infer_instance
@@ -346,7 +346,7 @@ end Slice
 
 section MateStatement
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -387,10 +387,10 @@ Neither side is proved: the right-hand identity is exactly the 2-cell identity m
 development, and nothing in this file asserts it. What this statement does is make the mate
 statement a single equation between existing morphisms. -/
 theorem derivedSheafHomRestrictionTranspose_eq_iso_iff :
-    ((RingedSite.derivedHomRestriction X U).iso L M).hom =
+    ((AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso L M).hom =
         derivedSheafHomRestrictionTranspose X U L M ↔
       derivedSheafHomRestrictionDatum X U L M =
-        sliceCurryEquiv X U L M ((RingedSite.derivedHomRestriction X U).iso L M).hom :=
+        sliceCurryEquiv X U L M ((AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso L M).hom :=
   eq_derivedSheafHomRestrictionTranspose_iff X U L M _
 
 end MateStatement

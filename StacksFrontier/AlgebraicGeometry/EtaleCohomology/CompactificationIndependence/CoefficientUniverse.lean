@@ -41,9 +41,9 @@ coefficients in `AddCommGrpCat.{max (u + 1) v}` for every universe `v`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -130,8 +130,8 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_ulift_mono (q : ℕ)
       (ι : (etaleUlift.{v} A).obj G ⟶ N), Mono ι →
         IsZero (((etaleAbelianDirectImage.{u, 0} g).rightDerived q).obj G)) :
     IsZero (((etaleAbelianDirectImage.{u, v} g).rightDerived q).obj N) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
   have := quasiCompact_of_isProper g
   have := quasiSeparated_of_isProper g
   refine isZero_obj_of_etaleUlift_mono.{v} N _
@@ -150,8 +150,8 @@ theorem isZero_inverseImage_directImage_of_ulift_mono {T : Scheme.{u}} (t : T �
           ((etaleAbelianDirectImage.{u, 0} g).obj G))) :
     IsZero ((etaleAbelianInverseImage.{u, v} t).obj
       ((etaleAbelianDirectImage.{u, v} g).obj N)) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
   have := quasiCompact_of_isProper g
   have := quasiSeparated_of_isProper g
   have : ∀ (I : Type (max (u + 1) v)) [SmallCategory I] [IsFiltered I],
@@ -178,8 +178,8 @@ theorem isZero_inverseImage_rightDerived_of_ulift_mono {T : Scheme.{u}} (t : T �
           (((etaleAbelianDirectImage.{u, 0} g).rightDerived q).obj G))) :
     IsZero ((etaleAbelianInverseImage.{u, v} t).obj
       (((etaleAbelianDirectImage.{u, v} g).rightDerived q).obj N)) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} A
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} B
   have := quasiCompact_of_isProper g
   have := quasiSeparated_of_isProper g
   have : ∀ (I : Type (max (u + 1) v)) [SmallCategory I] [IsFiltered I],
@@ -255,8 +255,8 @@ theorem isZero_etaleAbelianInverseImage_rightDerived_directImage_of_isProper
     (pullback.snd g c) sq N hT
   refine IsZero.of_iso ?_ ((etaleAbelianInverseImage.{u, 0} c).mapIso
     (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} g q N))
-  refine IsZero.of_iso ?_ (((etaleAbelianInverseImage.{u, 0} c).mapDerivedCategoryHomologyIso
-    q).app _).symm
+  refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} c)
+    q)).app _).symm
   refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ q).mapIso
     (asIso (etaleAbelianSheafDerivedBaseChange.{u, 0} g c (pullback.fst g c)
       (pullback.snd g c) sq.w N)))
@@ -350,7 +350,7 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_refinement_ulift [IsPrope
     HasDerivedCategory.standard _
   let : HasDerivedCategory (Sheaf B.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     HasDerivedCategory.standard _
-  have hac : (etaleAbelianDirectImage.{u, 0} g).rightAcyclic G :=
+  have hac : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} g) G) :=
     (rightAcyclic_etaleAbelianDirectImage_iff.{u, 0} g G).2 fun p hp =>
       isZero_homology_etaleAbelianDerivedDirectImage_of_refinement hjk G
         (fun _ t ht => isZero_etaleAbelianInverseImage_of_etaleUlift_mono ι t (hN t ht))

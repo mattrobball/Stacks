@@ -69,7 +69,7 @@ universe v u w
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {S : Type u} [Category.{v} S] (J : GrothendieckTopology S)
   [HasWeakSheafify J CommRingCat.{max u v w}]

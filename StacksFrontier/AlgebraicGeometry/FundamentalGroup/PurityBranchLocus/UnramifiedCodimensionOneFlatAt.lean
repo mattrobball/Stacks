@@ -35,13 +35,15 @@ which is therefore imported with `import all`.
 * [Stacks Project, Tag 0BJH](https://stacks.math.columbia.edu/tag/0BJH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Étaleness from flatness at the point and unramifiedness in codimension one.** A morphism
 of locally Noetherian schemes which is quasi-finite and flat at a point that is not the generic
@@ -55,31 +57,31 @@ restriction is open by [Stacks, Tag 0399] and contains an affine open neighbourh
 point. Every generization of a point lies in each of its open neighbourhoods, so the
 codimension-one hypothesis survives the passage to `W`, over which the morphism is flat. -/
 public theorem etaleAt_of_isFlatAt_of_unramifiedAt_codimensionOne
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (x : X) (hqf : quasiFiniteAt f x) (hflat : (f.stalkMap x).hom.Flat)
     (hgen : x ∉ genericPoints X)
     (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
     EtaleAt f x := by
   classical
   obtain ⟨U, V, hxV, hVU, hft⟩ := hqf.1
-  have _ : IsAffine V.val.toScheme := V.property
-  have _ : IsAffine U.val.toScheme := U.property
-  have _ : LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+  have _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have _ : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
       ((RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-        (arrowResLEAppIso f U.val V.val hVU)).mpr hft)
+        (AlgebraicGeometry.arrowResLEAppIso f U.val V.val hVU)).mpr hft)
   set f₀ := f.resLE U.val V.val hVU with hf₀
   set x₀ : V.val.toScheme := ⟨x, hxV⟩ with hx₀
   -- Replace the assertion by the corresponding one for the restriction to the affine opens.
   refine etaleAt_of_etaleAt_comp V.val.ι f x₀ ?_
-  rw [← Scheme.Hom.resLE_comp_ι f hVU]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU]
   refine etaleAt_comp_of_etaleAt f₀ U.val.ι x₀ ?_
   -- The restriction is of finite presentation, so its flat locus is open; choose an affine open
   -- neighbourhood of the point inside it.
   have hflat₀ : (f₀.stalkMap x₀).hom.Flat :=
     (RingHom.Flat.respectsIso.arrow_mk_iso_iff (f.resLEStalkMap hVU x₀)).mpr hflat
   obtain ⟨W, hx₀W, hflatW⟩ := exists_isOpen_flat_of_isFlatAt f₀ x₀ hflat₀
-  have _ : Flat (W.ι ≫ f₀) := hflatW
+  have _ : AlgebraicGeometry.Flat (W.ι ≫ f₀) := hflatW
   set x₁ : W.toScheme := ⟨x₀, hx₀W⟩ with hx₁
   refine etaleAt_of_etaleAt_comp W.ι f₀ x₁ ?_
   -- Dimensions of local rings are unchanged by the two open immersions.
@@ -88,7 +90,7 @@ public theorem etaleAt_of_isFlatAt_of_unramifiedAt_codimensionOne
     (ringKrullDim_stalk_eq_of_etale W.ι z).trans (ringKrullDim_stalk_eq_of_etale V.val.ι (W.ι z))
   refine etaleAt_of_flat_of_unramifiedAt_codimensionOne (W.ι ≫ f₀) x₁ ⟨?_, ?_⟩ ?_ ?_
   · exact finiteTypeAt_of_locallyOfFiniteType (W.ι ≫ f₀) x₁
-  · refine Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion.mpr ?_
+  · refine AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion.mpr ?_
     exact (RingHom.QuasiFinite.respectsIso.arrow_mk_iso_iff (f.resLEStalkMap hVU x₀)).mpr hqf.2
   · intro hmem
     refine hgen ((ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mp ?_)
@@ -104,3 +106,4 @@ public theorem etaleAt_of_isFlatAt_of_unramifiedAt_codimensionOne
 end AlgebraicGeometry
 
 end
+end Stacks

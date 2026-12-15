@@ -158,7 +158,7 @@ the Fitting and effective-Cartier material is phrased against `AlgebraicGeometry
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect AlgebraicGeometry
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.FittingComplex
@@ -202,7 +202,7 @@ variable {X : Scheme.{u}} (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (
 /-- **The conclusion of Stacks tag 0ESQ in one degree.** For a morphism `b : Y ⟶ X` and a degree
 `i`, the `i`-th cohomology module of the derived pullback of `E` along `b` is a perfect
 `𝒪_Y`-module of Tor dimension at most one. -/
-def HomologyIsPerfectTorLEOne {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HomologyIsPerfectTorLEOne {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
   IsPerfect.{u, u, u + 1}
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) i).obj
@@ -223,8 +223,8 @@ written as a predicate of `b` and `i`, like
 `AlgebraicGeometry.HomologyIsPerfectTorLEOne` above, so that the hypothesis of the tag can name
 the single morphism the theorem produces without spelling the centre of the blowup out three
 times. -/
-def HasHomologyTwoTermResolution {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
-  HasTwoTermFiniteLocallyFreeResolution
+def _root_.Stacks.AlgebraicGeometry.HasHomologyTwoTermResolution {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
+  Stacks.AlgebraicGeometry.HasTwoTermFiniteLocallyFreeResolution
     ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) i).obj
       ((derivedPullback b.toLRSHom.toShHom).obj E))
 
@@ -236,13 +236,13 @@ This is
 `AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution` read
 through the two predicates above, which are its hypothesis and its conclusion at the cohomology
 of a derived pullback. -/
-theorem isHomologyPerfectTorLEOne_of_hasHomologyTwoTermResolution {Y : Scheme.{u}} (b : Y ⟶ X)
-    (i : ℤ) (h : HasHomologyTwoTermResolution E b i) : HomologyIsPerfectTorLEOne E b i :=
-  isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution _ h
+theorem _root_.Stacks.AlgebraicGeometry.isHomologyPerfectTorLEOne_of_hasHomologyTwoTermResolution {Y : Scheme.{u}} (b : Y ⟶ X)
+    (i : ℤ) (h : Stacks.AlgebraicGeometry.HasHomologyTwoTermResolution E b i) : Stacks.AlgebraicGeometry.HomologyIsPerfectTorLEOne E b i :=
+  Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution _ h
 
 /-- Perfectness of an object of the derived category of `𝒪_X`-modules is invariant under
 isomorphism: a perfect complex representing one object represents the other. -/
-theorem isPerfect_of_iso_derived {Z : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_of_iso_derived {Z : RingedSpace.{u, u}}
     {K L : DerivedCategory (OXMod.{u, u} Z)} (e : K ≅ L)
     (h : IsPerfect.{u, u, u + 1} K) : IsPerfect.{u, u, u + 1} L := by
   obtain ⟨C, hC, ⟨eC⟩⟩ := h
@@ -269,10 +269,10 @@ Restriction of modules to an open subscheme appears in two spellings, as
 results are stated in different ones; both crossings are made here, on derived categories by
 `AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor` and for the degree-zero
 single functor by `CategoryTheory.Functor.mapDerivedCategorySingleFunctor`. -/
-theorem isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeResolution
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeResolution
     {Y : Scheme.{u}} (M : Y.Modules)
     (h : ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧
-      HasTwoTermFiniteLocallyFreeResolution ((Scheme.Modules.restrictFunctor V.ι).obj M)) :
+      Stacks.AlgebraicGeometry.HasTwoTermFiniteLocallyFreeResolution ((Scheme.Modules.restrictFunctor V.ι).obj M)) :
     IsPerfect.{u, u, u + 1}
         ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj M) ∧
       HasTorAmplitude Y.toRingedSpace
@@ -285,7 +285,7 @@ theorem isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeReso
         HasTorAmplitude (V y).toScheme.toRingedSpace
           ((DerivedCategory.singleFunctor (OXMod.{u, u} (V y).toScheme.toRingedSpace) 0).obj
             ((Scheme.Modules.restrictFunctor (V y).ι).obj M)) (-1) 0 := fun y =>
-    isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution _ (hloc y)
+    Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution _ (hloc y)
   have hcross : ∀ y : Y,
       (Scheme.Modules.restrictFunctor (V y).ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj M) ≅
@@ -295,8 +295,8 @@ theorem isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeReso
   refine ⟨?_, ?_⟩
   · refine Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_local_isPerfect.{u, u + 1}
       (X := Y.toRingedSpace) _ fun y => ?_
-    exact ⟨V y, hV y, isPerfect_of_iso_derived
-      (((RingedSpace.derivedRestrictModulesIsoRestrictFunctor Y (V y)).app _).trans
+    exact ⟨V y, hV y, Stacks.AlgebraicGeometry.isPerfect_of_iso_derived
+      (((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor Y (V y)).app _).trans
         (hcross y)).symm (hlocal y).1⟩
   · refine hasTorAmplitude_of_iSup_eq_top_restrictFunctor Y _ (-1) 0 V ?_ fun y => ?_
     · exact le_antisymm le_top fun x _ =>
@@ -314,9 +314,9 @@ The source's argument is affine-local — it reads
 `0 ⟶ Im(d_{i-1}) ⟶ Ker(d_i) ⟶ H^i(Lb^*E) ⟶ 0` off a finite free model of the complex on an
 affine open — so this is what it delivers, and it is enough, by
 `AlgebraicGeometry.isHomologyPerfectTorLEOne_of_hasHomologyTwoTermResolutionLocally`. -/
-def HasHomologyTwoTermResolutionLocally {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasHomologyTwoTermResolutionLocally {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
   ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧
-    HasTwoTermFiniteLocallyFreeResolution
+    Stacks.AlgebraicGeometry.HasTwoTermFiniteLocallyFreeResolution
       ((Scheme.Modules.restrictFunctor V.ι).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) i).obj
           ((derivedPullback b.toLRSHom.toShHom).obj E)))
@@ -331,15 +331,15 @@ Its hypothesis is strictly weaker than that of
 open subscheme is exact and carries finite locally free modules to finite locally free modules,
 so a global resolution restricts to a resolution on every open, while the converse fails for a
 module admitting no global surjection from a finite locally free module. -/
-theorem isHomologyPerfectTorLEOne_of_hasHomologyTwoTermResolutionLocally {Y : Scheme.{u}}
-    (b : Y ⟶ X) (i : ℤ) (h : HasHomologyTwoTermResolutionLocally E b i) :
-    HomologyIsPerfectTorLEOne E b i :=
-  isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeResolution _ h
+theorem _root_.Stacks.AlgebraicGeometry.isHomologyPerfectTorLEOne_of_hasHomologyTwoTermResolutionLocally {Y : Scheme.{u}}
+    (b : Y ⟶ X) (i : ℤ) (h : Stacks.AlgebraicGeometry.HasHomologyTwoTermResolutionLocally E b i) :
+    Stacks.AlgebraicGeometry.HomologyIsPerfectTorLEOne E b i :=
+  Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_locally_hasTwoTermFiniteLocallyFreeResolution _ h
 
 /-- **The centre of the blowup of Stacks tag 0ESQ.** The product of the Fitting ideal sheaves
 `Fit_{i, k_i}(E)` of tag 0ESP over a finite set `s` of degrees. -/
-abbrev fittingIdealSheafProd (s : Finset ℤ) : X.IdealSheafData :=
-  ∏ i ∈ s, fittingIdealSheaf.{u, u + 1} E i (k i)
+abbrev _root_.Stacks.AlgebraicGeometry.fittingIdealSheafProd (s : Finset ℤ) : X.IdealSheafData :=
+  ∏ i ∈ s, Stacks.AlgebraicGeometry.fittingIdealSheaf.{u, u + 1} E i (k i)
 
 /-- **The blowup of Stacks tag 0ESQ for the `fittingIdealSheaf` encoding.** The blowup of `X` in
 the product of the Fitting ideal sheaves of `E` over a finite set of degrees is a `U`-admissible
@@ -355,14 +355,14 @@ degree. The tag's registration for this clause is therefore on
 `AlgebraicGeometry.ComplexAndDivisorSituation.isAdmissibleBlowup_fittingIdealProdOfRanks` of
 `StacksFrontier/AlgebraicGeometry/Blowup/Transform/PerfectComplexAdmissibleBlowup.lean`, which
 proves both and takes the source's centre. -/
-theorem isAdmissibleBlowup_blowUpToBase_fittingIdealSheafProd (U : X.Opens) (s : Finset ℤ)
-    (hft : ∀ i : ℤ, (fittingIdealSheaf.{u, u + 1} E i (k i)).IsFiniteType)
+theorem _root_.Stacks.AlgebraicGeometry.isAdmissibleBlowup_blowUpToBase_fittingIdealSheafProd (U : X.Opens) (s : Finset ℤ)
+    (hft : ∀ i : ℤ, (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (Stacks.AlgebraicGeometry.fittingIdealSheaf.{u, u + 1} E i (k i))))
     (hdisj : ∀ i : ℤ,
-      Disjoint (U : Set X) ((fittingIdealSheaf.{u, u + 1} E i (k i)).support : Set X)) :
-    Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase (fittingIdealSheafProd E k s)) := by
+      Disjoint (U : Set X) ((Stacks.AlgebraicGeometry.fittingIdealSheaf.{u, u + 1} E i (k i)).support : Set X)) :
+    Stacks.Blowup.IsAdmissibleBlowup U (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.fittingIdealSheafProd E k s)) := by
   refine (Stacks.Blowup.isAdmissibleBlowup_iff U _).mpr
-    ⟨fittingIdealSheafProd E k s, ?_, ?_, Iso.refl _, Category.id_comp _⟩
-  · rw [finitePresentation_subschemeι_iff_isFiniteType]
+    ⟨Stacks.AlgebraicGeometry.fittingIdealSheafProd E k s, ?_, ?_, Iso.refl _, Category.id_comp _⟩
+  · rw [Stacks.AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType]
     exact Stacks.Blowup.isFiniteType_prod s _ hft
   · exact Stacks.Blowup.disjoint_support_prod U s _ fun i _ => hdisj i
 
@@ -379,13 +379,13 @@ clause is therefore on
 `AlgebraicGeometry.ComplexAndDivisorSituation.isEffectiveCartierDivisor_comap_fittingIdealOfRanks`
 of `StacksFrontier/AlgebraicGeometry/Blowup/Transform/PerfectComplexAdmissibleBlowup.lean`, which
 holds at every degree with no membership hypothesis and on the source's centre. -/
-theorem isEffectiveCartierDivisor_comap_fittingIdealSheafProd (s : Finset ℤ) {i : ℤ}
+theorem _root_.Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_comap_fittingIdealSheafProd (s : Finset ℤ) {i : ℤ}
     (hi : i ∈ s) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      ((fittingIdealSheaf.{u, u + 1} E i (k i)).comap
-        (blowUpToBase (fittingIdealSheafProd E k s))) :=
-  isEffectiveCartierDivisor_comap_of_mem_prod _ s _
-    (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal (fittingIdealSheafProd E k s)) hi
+      ((Stacks.AlgebraicGeometry.fittingIdealSheaf.{u, u + 1} E i (k i)).comap
+        (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.fittingIdealSheafProd E k s))) :=
+  Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_comap_of_mem_prod _ s _
+    (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal (Stacks.AlgebraicGeometry.fittingIdealSheafProd E k s)) hi
 
 end AlgebraicGeometry
 

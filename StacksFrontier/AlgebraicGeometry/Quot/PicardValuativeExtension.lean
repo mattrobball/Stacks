@@ -36,13 +36,15 @@ image of `𝒪(D - D')` is `𝒪(D_K - D'_K)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The sheaf `𝒪_X(D - D')` only depends on the two closed subspaces. -/
 theorem differenceDivisorSheaf_congr (X : AlgebraicSpaces B S hS)
@@ -63,10 +65,10 @@ theorem exists_isInvertibleModule_modulePullback_iso_of_valuationRing
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K]
     {TK TR : s.SchemesOver} (g : TK ⟶ TR)
-    (hTK : (BigFppfOver.toScheme B S hS).obj TK.left = Spec (.of K))
-    (hTR : (BigFppfOver.toScheme B S hS).obj TR.left = Spec (.of R))
+    (hTK : (BigFppfOver.toScheme B S hS).obj TK.left = AlgebraicGeometry.Spec (.of K))
+    (hTR : (BigFppfOver.toScheme B S hS).obj TR.left = AlgebraicGeometry.Spec (.of R))
     (hg : (BigFppfOver.toScheme B S hS).map g.left =
-      eqToHom hTK ≫ Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ eqToHom hTR.symm)
+      eqToHom hTK ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ eqToHom hTR.symm)
     (L : Modules.{u, u} B S hS (s.baseChange TK).obj (s.baseChange TK).property)
     (hL : IsInvertibleModule (s.baseChange TK) L) :
     ∃ M : Modules.{u, u} B S hS (s.baseChange TR).obj (s.baseChange TR).property,
@@ -87,10 +89,10 @@ theorem exists_isInvertibleModule_modulePullback_iso_of_valuationRing
     (baseChangeMap s.f g) sq hπ
   obtain ⟨D, cD, hD⟩ := lift DK cDK
   obtain ⟨D', cD', hD'⟩ := lift DK' cDK'
-  have hflatg : Flat ((BigFppfOver.toScheme B S hS).map g.left) := by
+  have hflatg : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g.left) := by
     rw [hg]
-    have : Flat (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
-      Flat.SpecMap_iff.mpr
+    have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+      AlgebraicGeometry.Flat.SpecMap_iff.mpr
         (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat K (nonZeroDivisors R)))
     infer_instance
   have hflat := isFlat_baseChangeMap s.f g hflatg
@@ -101,3 +103,4 @@ theorem exists_isInvertibleModule_modulePullback_iso_of_valuationRing
   exact differenceDivisorSheaf_congr _ (Subtype.ext hD) (Subtype.ext hD') _ _ _ _
 
 end AlgebraicGeometry.Space
+end Stacks

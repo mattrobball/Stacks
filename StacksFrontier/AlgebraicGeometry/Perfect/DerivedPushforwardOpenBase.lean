@@ -54,15 +54,17 @@ presentation and flatness that the identification does not use.
 * [Stacks Project, Tag 08FE](https://stacks.math.columbia.edu/tag/08FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SchemeCohomology (hom)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -81,51 +83,51 @@ Restriction along an open immersion is exact, so both restriction edges are the 
 on derived categories and carry no derivation. -/
 @[stacks 08FE "for schemes, at the derived direct image of Tag 079W, with restriction to an \
 open subscheme on the restriction edges"]
-def schemeDerivedPushforwardRestrictOpenIso {X S X' T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
-    [IsOpenImmersion g] (f' : X' ⟶ T) (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
+def schemeDerivedPushforwardRestrictOpenIso {X S X' T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion g] (f' : X' ⟶ T) (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
     (E : DerivedCategory X.Modules) :
-    letI : IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-    (Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
+    letI : AlgebraicGeometry.IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
         ((schemeDerivedPushforward f).obj E) ≅
       (schemeDerivedPushforward f').obj
-        ((Scheme.Modules.restrictFunctor g').mapDerivedCategory.obj E) := by
-  letI hg' : IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-  have hli : PreservesFiniteLimits (Scheme.Modules.pullback g') :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g').mapDerivedCategory.obj E) := by
+  letI hg' : AlgebraicGeometry.IsOpenImmersion g' := MorphismProperty.of_isPullback hsq.flip inferInstance
+  have hli : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback g') :=
     pullback_preservesFiniteLimits_of_isOpenImmersion g'
-  have hlj : PreservesFiniteLimits (Scheme.Modules.pullback g) :=
+  have hlj : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback g) :=
     pullback_preservesFiniteLimits_of_isOpenImmersion g
-  have hiR : (Scheme.Modules.pullback g').mapDerivedCategory.IsRightDerivedFunctor
-      (Scheme.Modules.pullback g').mapDerivedCategoryFactorsh.inv
+  have hiR : (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategory.IsRightDerivedFunctor
+      (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
     Functor.isRightDerivedFunctor_of_inverts _ _
-      (Scheme.Modules.pullback g').mapDerivedCategoryFactorsh
-  have hjR : (Scheme.Modules.pullback g).mapDerivedCategory.IsRightDerivedFunctor
-      (Scheme.Modules.pullback g).mapDerivedCategoryFactorsh.inv
+      (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategoryFactorsh
+  have hjR : (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategory.IsRightDerivedFunctor
+      (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso S.Modules (ComplexShape.up ℤ)) :=
     Functor.isRightDerivedFunctor_of_inverts _ _
-      (Scheme.Modules.pullback g).mapDerivedCategoryFactorsh
+      (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategoryFactorsh
   have hfR : (schemeDerivedPushforward f).IsRightDerivedFunctor (schemeDerivedPushforwardUnit f)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) := inferInstance
   have hf'R : (schemeDerivedPushforward f').IsRightDerivedFunctor (schemeDerivedPushforwardUnit f')
       (HomotopyCategory.quasiIso X'.Modules (ComplexShape.up ℤ)) := inferInstance
-  let e : schemeDerivedPushforward f ⋙ (Scheme.Modules.pullback g).mapDerivedCategory ≅
-      (Scheme.Modules.pullback g').mapDerivedCategory ⋙ schemeDerivedPushforward f' :=
+  let e : schemeDerivedPushforward f ⋙ (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategory ⋙ schemeDerivedPushforward f' :=
     @Stacks.Cohomology.derivedPushforwardRestrictIso _ _ _ _
       (hom f) (hom g') (hom g) (hom f') _ _
       (isPullback_toShHom g' f' f g hsq) _ _ _ _
       (schemeDerivedPushforward f) (schemeDerivedPushforward f')
-      (Scheme.Modules.pullback g').mapDerivedCategory
-      (Scheme.Modules.pullback g).mapDerivedCategory
+      (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategory
+      (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategory
       (schemeDerivedPushforwardUnit f) (schemeDerivedPushforwardUnit f')
-      (Scheme.Modules.pullback g').mapDerivedCategoryFactorsh.inv
-      (Scheme.Modules.pullback g).mapDerivedCategoryFactorsh.inv
+      (AlgebraicGeometry.Scheme.Modules.pullback g').mapDerivedCategoryFactorsh.inv
+      (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategoryFactorsh.inv
       hfR hf'R hiR hjR
-  exact (mapDerivedCategoryIsoOfNatIso (Scheme.Modules.restrictFunctor g)
-        (Scheme.Modules.pullback g) (Scheme.Modules.restrictFunctorIsoPullback g)).app _ ≪≫
+  exact (mapDerivedCategoryIsoOfNatIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor g)
+        (AlgebraicGeometry.Scheme.Modules.pullback g) (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g)).app _ ≪≫
     e.app E ≪≫
     (schemeDerivedPushforward f').mapIso
-      ((mapDerivedCategoryIsoOfNatIso (Scheme.Modules.restrictFunctor g')
-        (Scheme.Modules.pullback g') (Scheme.Modules.restrictFunctorIsoPullback g')).app E).symm
+      ((mapDerivedCategoryIsoOfNatIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor g')
+        (AlgebraicGeometry.Scheme.Modules.pullback g') (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g')).app E).symm
 
 /-- **[Stacks, Tag 08FE] for schemes, at an open of the base.** The restriction to an open
 `U ⊆ S` of `Rf_*E` is the derived direct image along `f ∣_ U : f ⁻¹ᵁ U ⟶ U` of the restriction of
@@ -134,15 +136,16 @@ def schemeDerivedPushforwardRestrictOpenIso {X S X' T : Scheme.{u}} (f : X ⟶ S
 This is `AlgebraicGeometry.schemeDerivedPushforwardRestrictOpenIso` at the Cartesian square of
 `AlgebraicGeometry.isPullback_morphismRestrict`. -/
 @[stacks 08FE "for schemes, at the restriction of f to the preimage of an open of the base"]
-def schemeDerivedPushforwardRestrictOpensIso {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+def schemeDerivedPushforwardRestrictOpensIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     (E : DerivedCategory X.Modules) :
-    (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
         ((schemeDerivedPushforward f).obj E) ≅
       (schemeDerivedPushforward (f ∣_ U)).obj
-        ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).mapDerivedCategory.obj E) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).mapDerivedCategory.obj E) :=
   schemeDerivedPushforwardRestrictOpenIso f U.ι (f ∣_ U) (f ⁻¹ᵁ U).ι
-    (isPullback_morphismRestrict f U).flip E
+    (AlgebraicGeometry.isPullback_morphismRestrict f U).flip E
 
 end AlgebraicGeometry
 
 end
+end Stacks

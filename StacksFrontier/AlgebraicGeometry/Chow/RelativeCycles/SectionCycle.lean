@@ -58,9 +58,9 @@ namespace Stacks.Chow
 /-- A morphism locally of finite type and locally quasi-finite has relative dimension at most
 zero. -/
 theorem relativeDimensionLE_zero_of_locallyQuasiFinite {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] : RelativeDimensionLE f 0 := fun x =>
-  le_of_eq ((quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mp
-    ((forall_quasiFiniteAt_iff f).mpr ⟨inferInstance, inferInstance⟩ x))
+    [LocallyOfFiniteType f] [LocallyQuasiFinite f] : AlgebraicGeometry.RelativeDimensionLE f 0 := fun x =>
+  le_of_eq ((AlgebraicGeometry.quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mp
+    ((AlgebraicGeometry.forall_quasiFiniteAt_iff f).mpr ⟨inferInstance, inferInstance⟩ x))
 
 /-! ### The cycle of a section -/
 
@@ -168,7 +168,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The graph `S' ⟶ X ×_S S'` of a morphism `e : S' ⟶ X` over `S`, a section of the second
 projection. -/
-abbrev graphSection {O : Over S} (e : O ⟶ Over.mk f) : O.left ⟶ pullback f O.hom :=
+abbrev graphSection {O : Over S} (e : O ⟶ Over.mk f) : O.left ⟶ Limits.pullback f O.hom :=
   pullback.lift e.left (𝟙 _) (by rw [Category.id_comp]; exact Over.w e)
 
 /-- The graph of `e` is a section of the second projection `X ×_S S' ⟶ S'`. -/

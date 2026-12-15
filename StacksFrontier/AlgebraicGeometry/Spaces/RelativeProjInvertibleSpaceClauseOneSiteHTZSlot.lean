@@ -38,9 +38,10 @@ the arguments of the slot, every equation `rfl`, and the statement is that insta
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -49,10 +50,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section PsiPointSlot
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Y))
   (L : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
@@ -75,10 +77,10 @@ inverse image along `x` of `ψ_d` followed by `θ`: the shape of the hypothesis 
 `AlgebraicGeometry.Space.comp_comp_eq_map_of_target_squares` at `Φ = modulePullback` and
 `κ = modulePullbackCompIso`. -/
 theorem compIso_hom_app_comp_eqToHom_comp_map_pointPsi_app_of_eq
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite)
+        T x).piece n)))
     {v : yonedaSpace B S hS T ⟶ Y} (hv : v = pointHom (x ≫ f.hom))
     (hxv : pointHom x ≫ f = v)
     {M : Modules.{u, u} B S hS Y.obj Y.property} (hM : M = A.piece n)
@@ -120,6 +122,7 @@ end PsiPointSlot
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -207,3 +210,4 @@ theorem targetSquareSite_hTZ_slot :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

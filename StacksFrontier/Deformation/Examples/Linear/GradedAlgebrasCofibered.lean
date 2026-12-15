@@ -44,7 +44,8 @@ scalars needs.
 
 @[expose] public section
 
-open CategoryTheory TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.TensorProduct
 
 namespace Deformation.Examples.ProjectiveGradedAlgebra
 
@@ -495,8 +496,8 @@ public theorem projection_isCofiberedInGroupoids :
     IsCofiberedInGroupoids
       (ProjectiveGradedAlgebra.projection.{u, v, w, max v m} (Λ := Λ) (k := k)) := by
   change
-    (ProjectiveGradedAlgebra.projection.{u, v, w, max v m}
-      (Λ := Λ) (k := k)).op.IsFiberedInGroupoids
+    (CategoryTheory.Functor.IsFiberedInGroupoids (ProjectiveGradedAlgebra.projection.{u, v, w, max v m}
+      (Λ := Λ) (k := k)).op)
   refine { exists_lift := ?_, unique_lift := ?_ }
   · intro V U f X hX
     subst U
@@ -534,3 +535,4 @@ public theorem projection_isCofiberedInGroupoids :
       · exact congrArg Quiver.Hom.unop hχ.2
 
 end Deformation.Examples.ProjectiveGradedAlgebra
+end Stacks

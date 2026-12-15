@@ -27,15 +27,17 @@ span `Γ(f^*F, V)` as well, and in particular a single generator pulls back to a
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens} {V : Y.Opens}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens} {V : Y.Opens}
 
 /-- **The pullback of a section lies in the span of the pullbacks of a generating family.** If a
 family `s` of sections of `F` over `U` spans `Γ(F, U)` over the functions on `U`, then the
@@ -66,8 +68,8 @@ pullbacks of the members of `s`.
 
 This weakens the hypothesis of `AlgebraicGeometry.span_pullbackSection_eq_top`, which is the
 case `s = Set.univ`. -/
-public theorem span_pullbackSectionHom_image_eq_top [F.IsQuasicoherent] (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (s : Set Γ(F, U))
+public theorem span_pullbackSectionHom_image_eq_top [F.IsQuasicoherent] (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (s : Set Γ(F, U))
     (hs : Submodule.span Γ(X, U) s = ⊤) :
     Submodule.span Γ(Y, V) (pullbackSectionHom f F U V hVU '' s) = ⊤ := by
   refine le_antisymm le_top ?_
@@ -79,8 +81,8 @@ public theorem span_pullbackSectionHom_image_eq_top [F.IsQuasicoherent] (hU : Is
 /-- **A single generator pulls back to a single generator.** If one section of `F` over the
 affine open `U` spans `Γ(F, U)` over the functions on `U`, then its pullback spans the sections
 of `f^*F` over the affine open `V` over the functions on `V`. -/
-public theorem span_pullbackSectionHom_singleton_eq_top [F.IsQuasicoherent] (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (a : Γ(F, U))
+public theorem span_pullbackSectionHom_singleton_eq_top [F.IsQuasicoherent] (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (a : Γ(F, U))
     (ha : Submodule.span Γ(X, U) {a} = ⊤) :
     Submodule.span Γ(Y, V) {pullbackSectionHom f F U V hVU a} = ⊤ := by
   have h := span_pullbackSectionHom_image_eq_top f F hU hV hVU {a} ha
@@ -89,3 +91,4 @@ public theorem span_pullbackSectionHom_singleton_eq_top [F.IsQuasicoherent] (hU 
 end AlgebraicGeometry
 
 end
+end Stacks

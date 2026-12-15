@@ -54,36 +54,38 @@ is itself an fppf local condition.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The property of Tag 0392.** All fibres of a morphism of schemes are locally Noetherian. -/
-public abbrev locallyNoetherianFibers : MorphismProperty Scheme.{u} :=
-  fun _ Y f => ∀ y : Y, IsLocallyNoetherian (f.fiber y)
+public abbrev locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  fun _ Y f => ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)
 
 /-- Having locally Noetherian fibres is invariant under isomorphism of arrows. -/
 public theorem locallyNoetherianFibers_respectsIso :
-    MorphismProperty.RespectsIso (locallyNoetherianFibers : MorphismProperty Scheme.{u}) := by
+    MorphismProperty.RespectsIso (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   refine MorphismProperty.RespectsIso.of_respects_arrow_iso locallyNoetherianFibers ?_
   intro a b e h y
-  have _ : IsLocallyNoetherian (a.hom.fiber (e.symm.hom.right.base y)) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (a.hom.fiber (e.symm.hom.right.base y)) :=
     h (e.symm.hom.right.base y)
-  exact isLocallyNoetherian_of_isOpenImmersion (fiberIsoOfArrowIso b.hom a.hom e.symm y).hom
+  exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (fiberIsoOfArrowIso b.hom a.hom e.symm y).hom
 
 /-- Base changing `f` along `φ` and then restricting to `g` is the same as base changing the
 composition `g ≫ f` along `φ`. Taking `φ` to be the canonical morphism from the spectrum of a
 residue field, this says that the fibre of `g ≫ f` is the base change along `g` of the fibre
 of `f`. -/
-public noncomputable def compPullbackIso {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (φ : W ⟶ Y)
+public noncomputable def compPullbackIso {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (φ : W ⟶ Y)
     (g : Z ⟶ X) : pullback (pullback.fst f φ) g ≅ pullback (g ≫ f) φ :=
   pullbackSymmetry (pullback.fst f φ) g ≪≫ pullbackRightPullbackFstIso f φ g
 
 /-- The comparison `AlgebraicGeometry.compPullbackIso` is compatible with the projections
 to `W`. -/
-public theorem compPullbackIso_hom_snd {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (φ : W ⟶ Y)
+public theorem compPullbackIso_hom_snd {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (φ : W ⟶ Y)
     (g : Z ⟶ X) :
     (compPullbackIso f φ g).hom ≫ pullback.snd (g ≫ f) φ =
       pullback.fst (pullback.fst f φ) g ≫ pullback.snd f φ := by
@@ -92,8 +94,8 @@ public theorem compPullbackIso_hom_snd {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (φ 
 
 /-- Having locally Noetherian fibres can be tested on an fppf covering family of the source,
 one fibre at a time. -/
-private theorem locallyNoetherianFibers_iff_zeroHypercover {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (𝒰 : Scheme.fppfPrecoverage.ZeroHypercover X) :
+private theorem locallyNoetherianFibers_iff_zeroHypercover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (𝒰 : AlgebraicGeometry.Scheme.fppfPrecoverage.ZeroHypercover X) :
     locallyNoetherianFibers f ↔ ∀ i, locallyNoetherianFibers (𝒰.f i ≫ f) := by
   constructor
   · intro hf i y
@@ -102,7 +104,7 @@ private theorem locallyNoetherianFibers_iff_zeroHypercover {X Y : Scheme.{u}} (f
       (ObjectProperty.IsLocal.component (𝒰.pullback₁ (f.fiberι y)).mem₀ _ ⟨i⟩ (hf y))
   · intro hf y
     exact (ObjectProperty.iff_of_zeroHypercover
-      (P := fun Z : Scheme.{u} => IsLocallyNoetherian Z)
+      (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z)
       (𝒰.pullback₁ (f.fiberι y))).mpr fun i => ObjectProperty.IsClosedUnderIsomorphisms.of_iso
         (compPullbackIso f (Y.fromSpecResidueField y) (𝒰.f i)).symm (hf i y)
 
@@ -110,10 +112,10 @@ private theorem locallyNoetherianFibers_iff_zeroHypercover {X Y : Scheme.{u}} (f
 fppf topology. -/
 @[stacks 0392 "fppf local on the source"]
 public instance locallyNoetherianFibers_isLocalAtSource_fppf :
-    (locallyNoetherianFibers : MorphismProperty Scheme.{u}).IsLocalAtSource
-      Scheme.fppfPrecoverage := by
+    (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsLocalAtSource
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
   have _ : MorphismProperty.RespectsIso
-      (locallyNoetherianFibers : MorphismProperty Scheme.{u}) :=
+      (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     locallyNoetherianFibers_respectsIso
   exact MorphismProperty.IsLocalAtSource.mk_of_iff_of_zeroHypercover
     locallyNoetherianFibers_iff_zeroHypercover
@@ -122,27 +124,28 @@ public instance locallyNoetherianFibers_isLocalAtSource_fppf :
 fppf topology. -/
 @[stacks 0392 "fppf local on the target"]
 public instance locallyNoetherianFibers_isLocalAtTarget_fppf :
-    (locallyNoetherianFibers : MorphismProperty Scheme.{u}).IsLocalAtTarget
-      Scheme.fppfPrecoverage := by
+    (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsLocalAtTarget
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
   have _ : MorphismProperty.RespectsIso
-      (locallyNoetherianFibers : MorphismProperty Scheme.{u}) :=
+      (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     locallyNoetherianFibers_respectsIso
   refine MorphismProperty.IsLocalAtTarget.mk_of_iff ?_
   intro X Y f R hR
-  obtain ⟨hcover, hprops⟩ : R ∈ Scheme.jointlySurjectivePrecoverage Y ∧
+  obtain ⟨hcover, hprops⟩ : R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage Y ∧
       R ∈ MorphismProperty.precoverage
-        (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) Y := hR
+        (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) Y := hR
   constructor
   · intro hf U g _ hRg y
-    have : LocallyOfFinitePresentation g := (hprops hRg).2
+    have : AlgebraicGeometry.LocallyOfFinitePresentation g := (hprops hRg).2
     exact isLocallyNoetherian_fiber_pullback f g hf y
   · intro hlocal y
     obtain ⟨Z, g, hg, ⟨z, hz⟩⟩ :=
       (Presieve.mem_comap_jointlySurjectivePrecoverage_iff
-        (F := Scheme.forget)).mp hcover y
-    have : LocallyOfFinitePresentation g := (hprops hg).2
+        (F := AlgebraicGeometry.Scheme.forget)).mp hcover y
+    have : AlgebraicGeometry.LocallyOfFinitePresentation g := (hprops hg).2
     obtain rfl : g.base z = y := hz
     rw [isLocallyNoetherian_fiber_pullback_iff f g z]
     exact hlocal g hg z
 
 end AlgebraicGeometry
+end Stacks

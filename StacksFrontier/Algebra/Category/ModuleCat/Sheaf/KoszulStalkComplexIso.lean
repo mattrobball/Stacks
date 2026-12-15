@@ -130,20 +130,20 @@ variable {X : TopCat.{u}}
 
 /-- The stalk functor on sheaves of modules preserves zero morphisms. It preserves all colimits
 (Stacks Tag 01AH), hence the initial object, hence the zero object. -/
-instance stalkFunctor_preservesZeroMorphisms
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesZeroMorphisms
     (O : Sheaf (Opens.grothendieckTopology ↥X) RingCat.{u}) (x : ↥X) :
-    (stalkFunctor O x).PreservesZeroMorphisms :=
-  have := stalkFunctor_preservesColimits O x
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).PreservesZeroMorphisms :=
+  have := Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits O x
   inferInstance
 
 /-- The previous instance, respelled with the sheaf of rings written as the `RingCat`-valued
 image of a sheaf of commutative rings. The respelling is necessary and not duplication: see the
 implementation notes of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/KoszulStalkComplexIso.lean`. -/
-instance stalkFunctor_toRingCat_preservesZeroMorphisms
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_toRingCat_preservesZeroMorphisms
     (Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}) (x : ↥X) :
-    (stalkFunctor (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).PreservesZeroMorphisms :=
-  stalkFunctor_preservesZeroMorphisms _ x
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).PreservesZeroMorphisms :=
+  Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesZeroMorphisms _ x
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -174,11 +174,11 @@ rings on a stalk — that of the `RingCat`-valued presheaf and that of the `Comm
 one — irrelevant. -/
 noncomputable abbrev stalkAbFunctor
     (Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}) (x : ↥X) :
-    SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤ AddCommGrpCat.{u} :=
+    SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤ AddCommGrpCat.{u} :=
   AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x ⋙
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x ⋙
     forget₂ (ModuleCat.{u} ↑(TopCat.Presheaf.stalk (C := RingCat.{u})
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)) AddCommGrpCat.{u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)) AddCommGrpCat.{u}
 
 /-- The underlying abelian group of a stalk module of the ring-level Koszul complex. -/
 noncomputable abbrev koszulAbFunctor
@@ -211,7 +211,7 @@ variable {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieck
     (koszulFreeSheaf Osharp r)}
 
 variable {φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 namespace KoszulChainData
 
@@ -249,7 +249,7 @@ noncomputable def stalkChainXIso (x : ↥X)
 
 variable (f : Fin r → ↑(Osharp.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in

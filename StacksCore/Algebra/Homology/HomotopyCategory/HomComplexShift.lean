@@ -29,11 +29,13 @@ and `Homotopy.equivHomShift` is taken by this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
 
 universe v u
 
 namespace Homotopy
+open scoped _root_.Homotopy
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   {A B : CochainComplex C ℤ} {a b : A ⟶ B}
@@ -89,3 +91,4 @@ theorem equivHomShift_self (h₀ : Homotopy a b) : equivHomShift h₀ h₀ = 0 :
   simp [equivHomShift_f]
 
 end Homotopy
+end Stacks

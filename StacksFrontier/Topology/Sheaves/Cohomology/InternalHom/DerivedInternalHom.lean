@@ -91,7 +91,7 @@ abbrev derivedSheafHom :
     (DerivedCategory (StructureSheafModules Rc))ᵒᵖ ⥤
       DerivedCategory (StructureSheafModules Rc) ⥤
         DerivedCategory (StructureSheafModules Rc) :=
-  RingedSite.derivedSheafHomBifunctor (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)
 
 /-- `- ⊗^L_{O_X} -`, the derived tensor product of modules on a ringed space, computed by the
 total tensor complex on K-flat representatives. -/
@@ -107,30 +107,30 @@ def derivedSheafHomComparison (A I : CochainComplex (StructureSheafModules Rc) �
     [hI : I.IsKInjective] :
     ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj A))).obj (DerivedCategory.Q.obj I) ≅
       DerivedCategory.Q.obj (sheafHomComplex Rc A I).obj :=
-  @RingedSite.derivedSheafHomComparison (ringedSite Rc) _ A I hI
+  @AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) _ A I hI
 
 /-- The derived internal hom of a ringed space, together with its comparison on K-injective
 representatives and the naturality of that comparison in both arguments. -/
-def derivedInternalHom : RingedSite.DerivedInternalHom (ringedSite Rc) where
+def derivedInternalHom : AlgebraicGeometry.RingedSite.DerivedInternalHom (ringedSite Rc) where
   hom := derivedSheafHom Rc
   homComparison A I hI :=
-    @RingedSite.derivedSheafHomComparison (ringedSite Rc) _ A I hI
+    @AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) _ A I hI
   homComparison_natural f g :=
-    RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc) f g
+    AlgebraicGeometry.RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc) f g
 
 /-- The map of derived internal homs `RSheafHom(A, B) ⟶ RSheafHom(A', B')` induced
 contravariantly by `a : A' ⟶ A` and covariantly by `b : B ⟶ B'`. -/
 abbrev derivedSheafHomMap {A A' B B' : DerivedCategory (StructureSheafModules Rc)}
     (a : A' ⟶ A) (b : B ⟶ B') :
     ((derivedSheafHom Rc).obj (op A)).obj B ⟶ ((derivedSheafHom Rc).obj (op A')).obj B' :=
-  RingedSite.derivedSheafHomMap (ringedSite Rc) (derivedInternalHom Rc) a b
+  AlgebraicGeometry.RingedSite.derivedSheafHomMap (ringedSite Rc) (derivedInternalHom Rc) a b
 
 /-- The map of derived tensor products `A ⊗^L_{O_X} B ⟶ A' ⊗^L_{O_X} B'` induced by
 `a : A ⟶ A'` and `b : B ⟶ B'`. -/
 abbrev derivedTensorMap {A A' B B' : DerivedCategory (StructureSheafModules Rc)}
     (a : A ⟶ A') (b : B ⟶ B') :
     ((derivedTensor Rc).obj A).obj B ⟶ ((derivedTensor Rc).obj A').obj B' :=
-  RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc)) a b
+  AlgebraicGeometry.RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc)) a b
 
 /-- **Stacks 08DI.** For objects `K`, `L`, `M` of `D(O_X)` on a ringed space, morphisms into the
 derived internal hom are canonically identified with morphisms out of the derived tensor
@@ -143,7 +143,7 @@ as an isomorphism of abelian groups. -/
 def derivedSheafHomTensorEquiv (K L M : DerivedCategory (StructureSheafModules Rc)) :
     (K ⟶ ((derivedSheafHom Rc).obj (op L)).obj M) ≃+
       (((derivedTensor Rc).obj K).obj L ⟶ M) :=
-  RingedSite.derivedCurryHomEquiv (ringedSite Rc) K L M
+  AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) K L M
 
 end Stacks.SheafOfModules
 

@@ -121,14 +121,14 @@ variable (F : SheafOfModules.{u}
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)))
 
 /-- The group `⨁_{m ∈ ℤ} Γ(Proj 𝒮, ℱ(m))` of global sections of all twists of `ℱ`. -/
-public abbrev twistedGlobalSections : Type u :=
-  ⨁ m : ℤ, (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)
+public abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections : Type u :=
+  ⨁ m : ℤ, (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)
 
 /-- The tensor of a global section of `𝒪(n)` and one of `ℱ(m)`, as a global section of the
 sheafified tensor product `𝒪(n) ⊗ ℱ(m)`. -/
-public noncomputable def twistTensorSections (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
     let O := (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
     let J := Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮)
     let hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf O)
@@ -137,149 +137,149 @@ public noncomputable def twistTensorSections (n : ℕ) (m : ℤ)
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ (O) (forget₂ CommRingCat RingCat) (hO)⟩).obj
-          ((twistingSheaf 𝒮 (n : ℤ)))).obj ((twistSheafOfModules 𝒮 F m)))).val.obj (op ⊤) := by
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)))).obj ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)))).val.obj (op ⊤) := by
   let O := (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
   let J := Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮)
   let hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf O)
     := by
     exact ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property
-  exact Stacks.SheafOfModules.tensorSectionsAt O hO (op ⊤) (twistingSheaf 𝒮 (n : ℤ))
-    (twistSheafOfModules 𝒮 F m) s t
+  exact Stacks.SheafOfModules.tensorSectionsAt O hO (op ⊤) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) s t
 
-private theorem twistTensorSections_add_left (n : ℕ) (m : ℤ)
-    (s₁ s₂ : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    twistTensorSections 𝒮 F n m (s₁ + s₂) t =
-      twistTensorSections 𝒮 F n m s₁ t + twistTensorSections 𝒮 F n m s₂ t := by
-  simp only [twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.add_tmul]
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_add_left (n : ℕ) (m : ℤ)
+    (s₁ s₂ : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m (s₁ + s₂) t =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s₁ t + Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s₂ t := by
+  simp only [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.add_tmul]
   exact map_add _ _ _
 
-private theorem twistTensorSections_add_right (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n)
-    (t₁ t₂ : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    twistTensorSections 𝒮 F n m s (t₁ + t₂) =
-      twistTensorSections 𝒮 F n m s t₁ + twistTensorSections 𝒮 F n m s t₂ := by
-  simp only [twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.tmul_add]
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_add_right (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t₁ t₂ : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s (t₁ + t₂) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s t₁ + Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s t₂ := by
+  simp only [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.tmul_add]
   exact map_add _ _ _
 
-private theorem twistTensorSections_zero_left (n : ℕ) (m : ℤ)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    twistTensorSections 𝒮 F n m 0 t = 0 := by
-  simp only [twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.zero_tmul]
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_zero_left (n : ℕ) (m : ℤ)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m 0 t = 0 := by
+  simp only [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.zero_tmul]
   exact map_zero _
 
-private theorem twistTensorSections_zero_right (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n) :
-    twistTensorSections 𝒮 F n m s 0 = 0 := by
-  simp only [twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.tmul_zero]
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_zero_right (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s 0 = 0 := by
+  simp only [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections, Stacks.SheafOfModules.tensorSectionsAt, TensorProduct.tmul_zero]
   exact map_zero _
 
 /-- The product of a global section of `𝒪(n)` and a global section of `ℱ(m)`, a global section of
 `ℱ(n + m)`, formed by the canonical multiplication morphism `𝒪(n) ⊗ ℱ(m) ⟶ ℱ(n + m)`. -/
-public noncomputable def multiplyHomogeneousSections (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    (twistSheafOfModules 𝒮 F ((n : ℤ) + m)).val.obj (op ⊤) :=
-  ((twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
-    (twistTensorSections 𝒮 F n m s t)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) + m)).val.obj (op ⊤) :=
+  ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections 𝒮 F n m s t)
 
 /-- The product of homogeneous sections is additive in the section of `𝒪(n)`. -/
-public theorem multiplyHomogeneousSections_add_left (n : ℕ) (m : ℤ)
-    (s₁ s₂ : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    multiplyHomogeneousSections 𝒮 F n m (s₁ + s₂) t =
-      multiplyHomogeneousSections 𝒮 F n m s₁ t + multiplyHomogeneousSections 𝒮 F n m s₂ t := by
-  unfold multiplyHomogeneousSections
-  rw [twistTensorSections_add_left]
-  exact map_add ((twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom _ _
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_left (n : ℕ) (m : ℤ)
+    (s₁ s₂ : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m (s₁ + s₂) t =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s₁ t + Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s₂ t := by
+  unfold Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_add_left]
+  exact map_add ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom _ _
 
 /-- The product of homogeneous sections is additive in the section of `ℱ(m)`. -/
-public theorem multiplyHomogeneousSections_add_right (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n)
-    (t₁ t₂ : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    multiplyHomogeneousSections 𝒮 F n m s (t₁ + t₂) =
-      multiplyHomogeneousSections 𝒮 F n m s t₁ + multiplyHomogeneousSections 𝒮 F n m s t₂ := by
-  unfold multiplyHomogeneousSections
-  rw [twistTensorSections_add_right]
-  exact map_add ((twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom _ _
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_right (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t₁ t₂ : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s (t₁ + t₂) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t₁ + Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t₂ := by
+  unfold Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_add_right]
+  exact map_add ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom _ _
 
 /-- The zero section of `𝒪(n)` multiplies every section of `ℱ(m)` to zero. -/
-public theorem multiplyHomogeneousSections_zero_left (n : ℕ) (m : ℤ)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    multiplyHomogeneousSections 𝒮 F n m 0 t = 0 := by
-  unfold multiplyHomogeneousSections
-  rw [twistTensorSections_zero_left]
-  exact map_zero ((twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_left (n : ℕ) (m : ℤ)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m 0 t = 0 := by
+  unfold Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_zero_left]
+  exact map_zero ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
 
 /-- Every section of `𝒪(n)` multiplies the zero section of `ℱ(m)` to zero. -/
-public theorem multiplyHomogeneousSections_zero_right (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n) :
-    multiplyHomogeneousSections 𝒮 F n m s 0 = 0 := by
-  unfold multiplyHomogeneousSections
-  rw [twistTensorSections_zero_right]
-  exact map_zero ((twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_right (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s 0 = 0 := by
+  unfold Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorSections_zero_right]
+  exact map_zero ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F (n : ℤ) m).val.app (op ⊤)).hom
 
 /-- Multiplication by a fixed global section of `𝒪(n)`, as an additive map on the global
 sections of `ℱ(m)`. -/
-public noncomputable def multiplyHomogeneousSectionsRight (n : ℕ) (m : ℤ)
-    (s : twistGlobalSections 𝒮 n) :
-    (twistSheafOfModules 𝒮 F m).val.obj (op ⊤) →+
-      (twistSheafOfModules 𝒮 F ((n : ℤ) + m)).val.obj (op ⊤) where
-  toFun := multiplyHomogeneousSections 𝒮 F n m s
-  map_zero' := multiplyHomogeneousSections_zero_right 𝒮 F n m s
-  map_add' := multiplyHomogeneousSections_add_right 𝒮 F n m s
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSectionsRight (n : ℕ) (m : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤) →+
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) + m)).val.obj (op ⊤) where
+  toFun := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s
+  map_zero' := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_right 𝒮 F n m s
+  map_add' := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_right 𝒮 F n m s
 
 /-- Multiplication by a fixed global section of `𝒪(n)`, as an additive map on the twisted global
 sections of `ℱ`; it shifts the degree of a homogeneous section by `n`. -/
-public noncomputable def multiplyDegree (n : ℕ) (s : twistGlobalSections 𝒮 n) :
-    twistedGlobalSections 𝒮 F →+ twistedGlobalSections 𝒮 F :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree (n : ℕ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F →+ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F :=
   DirectSum.toAddMonoid fun m =>
-    (DirectSum.of (fun k : ℤ => (twistSheafOfModules 𝒮 F k).val.obj (op ⊤)) ((n : ℤ) + m)).comp
-      (multiplyHomogeneousSectionsRight 𝒮 F n m s)
+    (DirectSum.of (fun k : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op ⊤)) ((n : ℤ) + m)).comp
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSectionsRight 𝒮 F n m s)
 
 /-- Multiplication by a global section `s` of `𝒪(n)` sends the homogeneous section `t` of degree
 `m` to the homogeneous section `s * t` of degree `n + m`. -/
-public theorem multiplyDegree_of (n : ℕ) (m : ℤ) (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    multiplyDegree 𝒮 F n s (DirectSum.of _ m t) =
-      DirectSum.of _ ((n : ℤ) + m) (multiplyHomogeneousSections 𝒮 F n m s t) :=
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree_of (n : ℕ) (m : ℤ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree 𝒮 F n s (DirectSum.of _ m t) =
+      DirectSum.of _ ((n : ℤ) + m) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t) :=
   DirectSum.toAddMonoid_of
-    (fun k => (DirectSum.of (fun j : ℤ => (twistSheafOfModules 𝒮 F j).val.obj (op ⊤))
-      ((n : ℤ) + k)).comp (multiplyHomogeneousSectionsRight 𝒮 F n k s)) m t
+    (fun k => (DirectSum.of (fun j : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F j).val.obj (op ⊤))
+      ((n : ℤ) + k)).comp (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSectionsRight 𝒮 F n k s)) m t
 
 /-- Multiplication of twisted global sections of `ℱ` by the global sections of `𝒪(n)`, additive
 in the section of `𝒪(n)`. -/
-public noncomputable def multiplyDegreeAddHom (n : ℕ) :
-    twistGlobalSections 𝒮 n →+ (twistedGlobalSections 𝒮 F →+ twistedGlobalSections 𝒮 F) where
-  toFun := multiplyDegree 𝒮 F n
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegreeAddHom (n : ℕ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n →+ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F →+ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) where
+  toFun := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree 𝒮 F n
   map_zero' := DirectSum.addHom_ext fun m t => by
-    simp only [AddMonoidHom.zero_apply, multiplyDegree_of,
-      multiplyHomogeneousSections_zero_left]
+    simp only [AddMonoidHom.zero_apply, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree_of,
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_left]
     exact map_zero _
   map_add' := fun s₁ s₂ => DirectSum.addHom_ext fun m t => by
-    simp only [AddMonoidHom.add_apply, multiplyDegree_of,
-      multiplyHomogeneousSections_add_left]
+    simp only [AddMonoidHom.add_apply, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree_of,
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_left]
     exact map_add _ _ _
 
 /-- **The pairing `(⨁_{n ≥ 0} Γ(X, 𝒪_X(n))) × (⨁_{m ∈ ℤ} Γ(X, ℱ(m))) ⟶ ⨁_{m ∈ ℤ} Γ(X, ℱ(m))`**
 on `X = Proj 𝒮`: the biadditive extension of the canonical multiplication of a global section of
 `𝒪_X(n)` with a global section of `ℱ(m)`. -/
 @[stacks 03GK]
-public noncomputable def globalSectionsPairing :
-    (⨁ n : ℕ, twistGlobalSections 𝒮 n) →+
-      (twistedGlobalSections 𝒮 F →+ twistedGlobalSections 𝒮 F) :=
-  DirectSum.toAddMonoid (multiplyDegreeAddHom 𝒮 F)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing :
+    (⨁ n : ℕ, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) →+
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F →+ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) :=
+  DirectSum.toAddMonoid (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegreeAddHom 𝒮 F)
 
 /-- The pairing of a global section of `𝒪(n)` with a global section of `ℱ(m)` is their canonical
 product, a global section of `ℱ(n + m)`. -/
 @[simp, stacks 03GK]
-public theorem globalSectionsPairing_of_of (n : ℕ) (m : ℤ) (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    globalSectionsPairing 𝒮 F (DirectSum.of _ n s) (DirectSum.of _ m t) =
-      DirectSum.of _ ((n : ℤ) + m) (multiplyHomogeneousSections 𝒮 F n m s t) := by
-  rw [globalSectionsPairing, DirectSum.toAddMonoid_of]
-  exact multiplyDegree_of 𝒮 F n m s t
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing_of_of (n : ℕ) (m : ℤ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing 𝒮 F (DirectSum.of _ n s) (DirectSum.of _ m t) =
+      DirectSum.of _ ((n : ℤ) + m) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t) := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing, DirectSum.toAddMonoid_of]
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyDegree_of 𝒮 F n m s t
 
 /-! ### The product of two sections of twisting sheaves over an open
 
@@ -289,78 +289,78 @@ their local fractions pointwise. The same product is computed by the canonical s
 
 /-- The product of a section of `𝒪(n)` and a section of `𝒪(m)` over an open `U`, a section of
 `𝒪(n + m)` over `U`: the canonical multiplication morphism applied to their pure tensor. -/
-noncomputable def multiplyTwistSections (n m : ℤ)
+noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections (n m : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (s : (twistingSheaf 𝒮 n).val.obj (op U)) (t : (twistingSheaf 𝒮 m).val.obj (op U)) :
-    (twistingSheaf 𝒮 (n + m)).val.obj (op U) :=
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op U)) (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.obj (op U)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + m)).val.obj (op U) :=
   ((twistMultiplicationMap 𝒮 n m).val.app (op U)).hom
     (toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-      (twistingSheaf 𝒮 n) (twistingSheaf 𝒮 m) (op U) (s ⊗ₜ t))
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) (op U) (s ⊗ₜ t))
 
 /-- The product of two sections of twisting sheaves has as local values the products of their
 local values. -/
-theorem multiplyTwistSections_apply (n m : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_apply (n m : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (s : (twistingSheaf 𝒮 n).val.obj (op U)) (t : (twistingSheaf 𝒮 m).val.obj (op U)) (x : U) :
-    (multiplyTwistSections 𝒮 n m U s t).val x = s.val x * t.val x :=
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op U)) (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.obj (op U)) (x : U) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 n m U s t).val x = s.val x * t.val x :=
   Stacks.AlgebraicGeometry.TwistTensor.twistMultiplicationMap_tmul 𝒮 n m U s t x
 
-private theorem twistSectionsOn_ext {n : ℤ} {U : Opens (ProjectiveSpectrum.top 𝒮)}
-    {s t : (twistingSheaf 𝒮 n).val.obj (op U)} (h : ∀ x : U, s.val x = t.val x) : s = t :=
-  (associatedModuleSheafSectionsEquiv 𝒮 (twistGrading (S := S) 𝒮 n) U).injective
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_ext {n : ℤ} {U : Opens (ProjectiveSpectrum.top 𝒮)}
+    {s t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op U)} (h : ∀ x : U, s.val x = t.val x) : s = t :=
+  (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) U).injective
     (Subtype.ext (funext h))
 
-private theorem twistSectionsOn_cast_apply {n m : ℤ} (h : n = m)
-    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (twistingSheaf 𝒮 n).val.obj (op U)) (x : U) :
-    (cast (congrArg (fun i => ↥((twistingSheaf 𝒮 i).val.obj (op U))) h) s).val x = s.val x := by
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_cast_apply {n m : ℤ} (h : n = m)
+    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op U)) (x : U) :
+    (cast (congrArg (fun i => ↥((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 i).val.obj (op U))) h) s).val x = s.val x := by
   cases h
   rfl
 
-private theorem twistSections_restrict_top_apply {k : ℤ}
-    (v : (twistingSheaf 𝒮 k).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : U) :
-    ((twistingSheaf 𝒮 k).val.map (homOfLE le_top).op v).val x =
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSections_restrict_top_apply {k : ℤ}
+    (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : U) :
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.map (homOfLE le_top).op v).val x =
       v.val ⟨x.val, show x.val ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from trivial⟩ := rfl
 
 /-- Associativity of the product of sections of twisting sheaves, with the first product given
 by any section of the right degree whose local values are the pointwise products. -/
-private theorem multiplyTwistSections_assoc (a b c : ℤ) {k : ℤ} (hk : k = a + b)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_assoc (a b c : ℤ) {k : ℤ} (hk : k = a + b)
     (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (s : (twistingSheaf 𝒮 a).val.obj (op U)) (t : (twistingSheaf 𝒮 b).val.obj (op U))
-    (u : (twistingSheaf 𝒮 c).val.obj (op U)) (v : (twistingSheaf 𝒮 k).val.obj (op U))
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val.obj (op U)) (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val.obj (op U))
+    (u : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val.obj (op U)) (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op U))
     (hv : ∀ x : U, v.val x = s.val x * t.val x) :
-    HEq (multiplyTwistSections 𝒮 k c U v u)
-      (multiplyTwistSections 𝒮 a (b + c) U s (multiplyTwistSections 𝒮 b c U t u)) := by
+    HEq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 k c U v u)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 a (b + c) U s (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 b c U t u)) := by
   have hdeg : k + c = a + (b + c) := by rw [hk]; ring
-  refine heq_of_cast_eq (congrArg (fun i => ↥((twistingSheaf 𝒮 i).val.obj (op U))) hdeg) ?_
-  refine twistSectionsOn_ext 𝒮 fun x => ?_
-  rw [twistSectionsOn_cast_apply 𝒮 hdeg, multiplyTwistSections_apply,
-    multiplyTwistSections_apply, multiplyTwistSections_apply, hv]
+  refine heq_of_cast_eq (congrArg (fun i => ↥((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 i).val.obj (op U))) hdeg) ?_
+  refine Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_ext 𝒮 fun x => ?_
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_cast_apply 𝒮 hdeg, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_apply,
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_apply, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_apply, hv]
   exact mul_assoc _ _ _
 
 /-- A section of `𝒪(0)` whose local values are all `1` acts as the identity on the sections of
 every twisting sheaf. -/
-private theorem multiplyTwistSections_one (b : ℤ) {k : ℤ} (hk : k = 0)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_one (b : ℤ) {k : ℤ} (hk : k = 0)
     (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (v : (twistingSheaf 𝒮 k).val.obj (op U)) (hv : ∀ x : U, v.val x = 1)
-    (u : (twistingSheaf 𝒮 b).val.obj (op U)) :
-    HEq (multiplyTwistSections 𝒮 k b U v u) u := by
+    (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op U)) (hv : ∀ x : U, v.val x = 1)
+    (u : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val.obj (op U)) :
+    HEq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 k b U v u) u := by
   have hdeg : k + b = b := by rw [hk]; ring
-  refine heq_of_cast_eq (congrArg (fun i => ↥((twistingSheaf 𝒮 i).val.obj (op U))) hdeg) ?_
-  refine twistSectionsOn_ext 𝒮 fun x => ?_
-  rw [twistSectionsOn_cast_apply 𝒮 hdeg, multiplyTwistSections_apply, hv, one_mul]
+  refine heq_of_cast_eq (congrArg (fun i => ↥((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 i).val.obj (op U))) hdeg) ?_
+  refine Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_ext 𝒮 fun x => ?_
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSectionsOn_cast_apply 𝒮 hdeg, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_apply, hv, one_mul]
 
 /-! ### The sheaf multiplication map on pure tensors -/
 
 /-- The presheaf of rings underlying the structure sheaf of `Proj 𝒮`. -/
-noncomputable abbrev projStructureRing :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing :
     (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ ⥤ CommRingCat.{u} :=
   (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
 
 /-- The structure sheaf of `Proj 𝒮` is a sheaf of rings in the form the sheafified tensor
 product consumes. -/
-theorem projStructureRingIsSheaf :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf :
     Presheaf.IsSheaf (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
-      (structureRingPresheaf (projStructureRing 𝒮)) :=
+      (structureRingPresheaf (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) :=
   ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
     (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property
@@ -373,68 +373,68 @@ variable (M N P M' N' : SheafOfModules.{u}
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮)))
 
 /-- The section of `M ⊗ N` over `U` determined by a section of `M` and a section of `N`. -/
-noncomputable abbrev pureTensorSection (U : Opens (ProjectiveSpectrum.top 𝒮))
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : M.val.obj (op U)) (y : N.val.obj (op U)) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-        Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-        ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N))).val.obj (op U) :=
-  tensorSectionsAt (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) (op U) M N x y
+    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N))).val.obj (op U) :=
+  tensorSectionsAt (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (op U) M N x y
 
 /-- The tensor product `f ⊗ g` of two morphisms sends the section determined by `x` and `y` to
 the section determined by `f x` and `g y`. -/
-theorem tensorSheafMap_pureTensorSection (f : M ⟶ M') (g : N ⟶ N')
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorSheafMap_pureTensorSection (f : M ⟶ M') (g : N ⟶ N')
     (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : M.val.obj (op U)) (y : N.val.obj (op U)) :
     (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((AlgebraicGeometry.Proj 𝒮).toRingedSpace).presheaf,
           ((AlgebraicGeometry.Proj 𝒮).toRingedSpace).IsSheaf⟩)).map
         ((f, g) : (_, _) ⟶ (_, _)))).val.app (op U)
-        (pureTensorSection 𝒮 M N U x y) =
-      pureTensorSection 𝒮 M' N' U (f.val.app (op U) x) (g.val.app (op U) y) :=
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M' N' U (f.val.app (op U) x) (g.val.app (op U) y) :=
   tensorSheafMap_app_toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace M N M' N'
     f g U x y
 
 /-- The associator sends the section determined by `(x ⊗ y) ⊗ z` to the section determined by
 `x ⊗ (y ⊗ z)`. -/
-theorem tensorProductAssociator_pureTensorSection
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductAssociator_pureTensorSection
     (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : M.val.obj (op U)) (y : N.val.obj (op U)) (z : P.val.obj (op U)) :
-    (tensorProductAssociator (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)
+    (tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)
         M N P).hom.val.app (op U)
-        (pureTensorSection 𝒮 ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-            Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-            ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)))
-          P U (pureTensorSection 𝒮 M N U x y) z) =
-      pureTensorSection 𝒮 M
-        ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-            Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-            ((projStructureRingIsSheaf 𝒮))⟩).obj (N)).obj (P))) U x
-        (pureTensorSection 𝒮 N P U y z) :=
-  tensorSections_associatorAt (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+            ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)))
+          P U (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) z) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M
+        ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+            ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (N)).obj (P))) U x
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 N P U y z) :=
+  tensorSections_associatorAt (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)
     (op U) M N P x y z
 
 /-- The braiding sends the section determined by `x ⊗ y` to the section determined by
 `y ⊗ x`. -/
-theorem tensorProductBraiding_pureTensorSection
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductBraiding_pureTensorSection
     (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : M.val.obj (op U)) (y : N.val.obj (op U)) :
-    (tensorProductBraiding (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)
-        M N).hom.val.app (op U) (pureTensorSection 𝒮 M N U x y) =
-      pureTensorSection 𝒮 N M U y x :=
-  tensorSections_braidingAt (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) (op U) M N x y
+    (tensorProductBraiding (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)
+        M N).hom.val.app (op U) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 N M U y x :=
+  tensorSections_braidingAt (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (op U) M N x y
 
 /-- Two morphisms out of a sheafified tensor product that agree on the sections determined by
 pairs of sections of the factors are equal. -/
-theorem pureTensorSection_hom_ext
-    {f g : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-        Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-        ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)) ⟶ P}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_hom_ext
+    {f g : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)) ⟶ P}
     (h : ∀ (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : M.val.obj (op U)) (y : N.val.obj (op U)),
-      f.val.app (op U) (pureTensorSection 𝒮 M N U x y) =
-        g.val.app (op U) (pureTensorSection 𝒮 M N U x y)) :
+      f.val.app (op U) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) =
+        g.val.app (op U) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y)) :
     f = g := by
   apply ((Stacks.SheafOfModules.Invertible.structureSheafificationAdjunction
-    (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)).homEquiv _ P).injective
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)).homEquiv _ P).injective
   apply PresheafOfModules.hom_ext
   intro U
   apply ModuleCat.hom_ext
@@ -447,30 +447,30 @@ theorem pureTensorSection_hom_ext
 
 /-- The inverse associator sends the section determined by `x ⊗ (y ⊗ z)` to the section
 determined by `(x ⊗ y) ⊗ z`. -/
-theorem tensorProductAssociator_inv_pureTensorSection
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductAssociator_inv_pureTensorSection
     (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : M.val.obj (op U)) (y : N.val.obj (op U)) (z : P.val.obj (op U)) :
-    (tensorProductAssociator (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)
+    (tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)
         M N P).inv.val.app (op U)
-        (pureTensorSection 𝒮 M
-          ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-              Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮))
-              (forget₂ CommRingCat RingCat) ((projStructureRingIsSheaf 𝒮))⟩).obj (N)).obj (P))) U x
-          (pureTensorSection 𝒮 N P U y z)) =
-      pureTensorSection 𝒮 ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-          Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-          ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)))
-        P U (pureTensorSection 𝒮 M N U x y) z :=
-  (congrArg (fun w => (tensorProductAssociator (projStructureRing 𝒮)
-        (projStructureRingIsSheaf 𝒮) M N P).inv.val.app (op U) w)
-      (tensorProductAssociator_pureTensorSection 𝒮 M N P U x y z)).symm.trans
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M
+          ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+              Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮))
+              (forget₂ CommRingCat RingCat) ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (N)).obj (P))) U x
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 N P U y z)) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+          Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)))
+        P U (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) z :=
+  (congrArg (fun w => (tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) M N P).inv.val.app (op U) w)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductAssociator_pureTensorSection 𝒮 M N P U x y z)).symm.trans
     (congrArg (fun g => g.val.app (op U)
-        (pureTensorSection 𝒮
-          ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-              Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮))
-              (forget₂ CommRingCat RingCat) ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N))) P U
-          (pureTensorSection 𝒮 M N U x y) z))
-      (tensorProductAssociator (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮
+          ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+              Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮))
+              (forget₂ CommRingCat RingCat) ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N))) P U
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U x y) z))
+      (tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)
         M N P).hom_inv_id)
 
 end PureTensors
@@ -478,59 +478,59 @@ end PureTensors
 /-- **The multiplication map `𝒪(n) ⊗ ℱ(m) ⟶ ℱ(n + m)` on a pure tensor**: a section of `𝒪(n)`
 tensored with a section of `ℱ` tensored with a section of `𝒪(m)` goes to that section of `ℱ`
 tensored with the product of the two sections of twisting sheaves. -/
-theorem twistSheafMultiplicationMap_pureTensorSection (n m : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap_pureTensorSection (n m : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (a : (twistingSheaf 𝒮 n).val.obj (op U)) (b : F.val.obj (op U))
-    (c : (twistingSheaf 𝒮 m).val.obj (op U)) :
-    (twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
-        (pureTensorSection 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m) U a
-          (pureTensorSection 𝒮 F (twistingSheaf 𝒮 m) U b c)) =
-      pureTensorSection 𝒮 F (twistingSheaf 𝒮 (n + m)) U b
-        (multiplyTwistSections 𝒮 n m U a c) := by
+    (a : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op U)) (b : F.val.obj (op U))
+    (c : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.obj (op U)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) U a
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) U b c)) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + m)) U b
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 n m U a c) := by
   let L : ℤ → SheafOfModules.{u}
     ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
       (forget₂ CommRingCat.{u} RingCat.{u})).obj
-      (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) := fun k => twistingSheaf 𝒮 k
+      (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) := fun k => Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k
   let f₂ := (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((AlgebraicGeometry.Proj 𝒮).toRingedSpace).presheaf,
         ((AlgebraicGeometry.Proj 𝒮).toRingedSpace).IsSheaf⟩)).map
-      (((tensorProductBraiding (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) (L n) F).hom,
+      (((tensorProductBraiding (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (L n) F).hom,
         (𝟙 (L m))) : (_, _) ⟶ (_, _)))).val.app (op U)
-  let f₃ := (tensorProductAssociator (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) F (L n)
+  let f₃ := (tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) F (L n)
     (L m)).hom.val.app (op U)
   let f₄ := (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((AlgebraicGeometry.Proj 𝒮).toRingedSpace).presheaf,
         ((AlgebraicGeometry.Proj 𝒮).toRingedSpace).IsSheaf⟩)).map
       (((𝟙 F), (twistMultiplicationMap 𝒮 n m)) : (_, _) ⟶ (_, _)))).val.app (op U)
-  change f₄ (f₃ (f₂ ((tensorProductAssociator (projStructureRing 𝒮)
-    (projStructureRingIsSheaf 𝒮) (L n) F (L m)).inv.val.app (op U)
-    (pureTensorSection 𝒮 (L n) (twistSheafOfModules 𝒮 F m) U a
-      (pureTensorSection 𝒮 F (L m) U b c))))) = _
+  change f₄ (f₃ (f₂ ((tensorProductAssociator (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (L n) F (L m)).inv.val.app (op U)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (L n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) U a
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (L m) U b c))))) = _
   refine Eq.trans (congrArg (fun z => f₄ (f₃ (f₂ z)))
-    (tensorProductAssociator_inv_pureTensorSection 𝒮 (L n) F (L m) U a b c)) ?_
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductAssociator_inv_pureTensorSection 𝒮 (L n) F (L m) U a b c)) ?_
   refine Eq.trans (congrArg (fun z => f₄ (f₃ z))
-    (tensorSheafMap_pureTensorSection 𝒮
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-          Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-          ((projStructureRingIsSheaf 𝒮))⟩).obj ((L n))).obj (F))) (L m)
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-          Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-          ((projStructureRingIsSheaf 𝒮))⟩).obj (F)).obj ((L n)))) (L m)
-      (tensorProductBraiding (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) (L n) F).hom
-      (𝟙 (L m)) U (pureTensorSection 𝒮 (L n) F U a b) c)) ?_
-  refine Eq.trans (congrArg (fun z => f₄ (f₃ (pureTensorSection 𝒮
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-          Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-          ((projStructureRingIsSheaf 𝒮))⟩).obj (F)).obj ((L n)))) (L m) U z c)))
-    (tensorProductBraiding_pureTensorSection 𝒮 (L n) F U a b)) ?_
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorSheafMap_pureTensorSection 𝒮
+      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+          Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj ((L n))).obj (F))) (L m)
+      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+          Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (F)).obj ((L n)))) (L m)
+      (tensorProductBraiding (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (L n) F).hom
+      (𝟙 (L m)) U (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (L n) F U a b) c)) ?_
+  refine Eq.trans (congrArg (fun z => f₄ (f₃ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮
+      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+          Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (F)).obj ((L n)))) (L m) U z c)))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductBraiding_pureTensorSection 𝒮 (L n) F U a b)) ?_
   refine Eq.trans (congrArg f₄
-    (tensorProductAssociator_pureTensorSection 𝒮 F (L n) (L m) U b a c)) ?_
-  exact tensorSheafMap_pureTensorSection 𝒮 F
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-        Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-        ((projStructureRingIsSheaf 𝒮))⟩).obj ((L n))).obj ((L m))))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorProductAssociator_pureTensorSection 𝒮 F (L n) (L m) U b a c)) ?_
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorSheafMap_pureTensorSection 𝒮 F
+    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj ((L n))).obj ((L m))))
     F (L (n + m)) (𝟙 F) (twistMultiplicationMap 𝒮 n m) U b
-    (pureTensorSection 𝒮 (L n) (L m) U a c)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (L n) (L m) U a c)
 
 /-! ### Multiplication by a global section, as a morphism of sheaves -/
 
@@ -542,7 +542,7 @@ variable (M N : SheafOfModules.{u}
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮)))
 
 /-- A global section of `M`, as a morphism from the unit sheaf of modules to `M`. -/
-private noncomputable def globalSectionHom (s : M.val.obj (op ⊤)) :
+private noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom (s : M.val.obj (op ⊤)) :
     SheafOfModules.unit ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
       (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) ⟶ M :=
@@ -553,60 +553,60 @@ private noncomputable def globalSectionHom (s : M.val.obj (op ⊤)) :
       rw [show (homOfLE (le_top : U.unop ≤ ⊤)).op ≫ f =
         (homOfLE (le_top : V.unop ≤ ⊤)).op from Subsingleton.elim _ _]))
 
-private theorem globalSectionHom_app (s : M.val.obj (op ⊤))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom_app (s : M.val.obj (op ⊤))
     (U : Opens (ProjectiveSpectrum.top 𝒮)) :
-    (globalSectionHom 𝒮 M s).val.app (op U) (1 : (projStructureRing 𝒮).obj (op U)) =
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 M s).val.app (op U) (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U)) =
       M.val.map (homOfLE le_top).op s :=
   congrArg (fun x : M.sections => x.val (op U))
     (M.unitHomEquiv.apply_symm_apply _)
 
 /-- Tensoring on the left with a global section of `M`, as a morphism `N ⟶ M ⊗ N`. -/
-private noncomputable def tensorInsertHom
+private noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom
     (s : SheafOfModules.unit ((sheafCompose (Opens.grothendieckTopology
       (ProjectiveSpectrum.top 𝒮)) (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) ⟶ M) :
-    N ⟶ (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(projStructureRing 𝒮),
-        Presheaf.isSheaf_of_isSheaf_comp _ ((projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
-        ((projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)) :=
-  (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (projStructureRing 𝒮)
-      (projStructureRingIsSheaf 𝒮) N).inv ≫
-    (Stacks.SheafOfModules.Invertible.tensorProductBifunctor (projStructureRing 𝒮)
-      (projStructureRingIsSheaf 𝒮)).map
+    N ⟶ (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮),
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)) (forget₂ CommRingCat RingCat)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮))⟩).obj (M)).obj (N)) :=
+  (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) N).inv ≫
+    (Stacks.SheafOfModules.Invertible.tensorProductBifunctor (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)).map
       (X := (SheafOfModules.unit _, N)) (Y := (M, N)) (s, 𝟙 N)
 
-private theorem tensorInsertHom_apply
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom_apply
     (s : SheafOfModules.unit ((sheafCompose (Opens.grothendieckTopology
       (ProjectiveSpectrum.top 𝒮)) (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) ⟶ M)
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : N.val.obj (op U)) :
-    (tensorInsertHom 𝒮 M N s).val.app (op U) x =
-      pureTensorSection 𝒮 M N U
-        (s.val.app (op U) (1 : (projStructureRing 𝒮).obj (op U))) x := by
-  have h := Stacks.SheafOfModules.tensorSections_leftUnitorAt (projStructureRing 𝒮)
-    (projStructureRingIsSheaf 𝒮) (op U) N x
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom 𝒮 M N s).val.app (op U) x =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 M N U
+        (s.val.app (op U) (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U))) x := by
+  have h := Stacks.SheafOfModules.tensorSections_leftUnitorAt (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (op U) N x
   have hi := congrArg (fun y => (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor
-    (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮) N).inv.val.app (op U) y) h
-  have hc : (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (projStructureRing 𝒮)
-        (projStructureRingIsSheaf 𝒮) N).inv.val.app (op U)
-      ((Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (projStructureRing 𝒮)
-        (projStructureRingIsSheaf 𝒮) N).hom.val.app (op U)
-        (pureTensorSection 𝒮 (SheafOfModules.unit _) N U
-          (1 : (projStructureRing 𝒮).obj (op U)) x)) =
-      pureTensorSection 𝒮 (SheafOfModules.unit _) N U
-        (1 : (projStructureRing 𝒮).obj (op U)) x :=
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) N).inv.val.app (op U) y) h
+  have hc : (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) N).inv.val.app (op U)
+      ((Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) N).hom.val.app (op U)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (SheafOfModules.unit _) N U
+          (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U)) x)) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (SheafOfModules.unit _) N U
+        (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U)) x :=
     congrArg (fun g => g.val.app (op U)
-        (pureTensorSection 𝒮 (SheafOfModules.unit _) N U
-          (1 : (projStructureRing 𝒮).obj (op U)) x))
-      (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (projStructureRing 𝒮)
-        (projStructureRingIsSheaf 𝒮) N).hom_inv_id
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (SheafOfModules.unit _) N U
+          (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U)) x))
+      (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) N).hom_inv_id
   refine Eq.trans (congrArg (fun y =>
       ((Stacks.SheafOfModules.Invertible.tensorProductBifunctor
-        (projStructureRing 𝒮) (projStructureRingIsSheaf 𝒮)).map
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮)).map
         (X := (SheafOfModules.unit _, N)) (Y := (M, N)) (s, 𝟙 N)).val.app (op U) y)
     (hi.symm.trans hc)) ?_
-  exact Stacks.SheafOfModules.tensorSections_tensorMapAt (projStructureRing 𝒮)
-    (projStructureRingIsSheaf 𝒮) (op U) (SheafOfModules.unit _) M N N s (𝟙 N)
-    (1 : (projStructureRing 𝒮).obj (op U)) x
+  exact Stacks.SheafOfModules.tensorSections_tensorMapAt (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRingIsSheaf 𝒮) (op U) (SheafOfModules.unit _) M N N s (𝟙 N)
+    (1 : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projStructureRing 𝒮).obj (op U)) x
 
 end GlobalSectionHom
 
@@ -619,16 +619,16 @@ variable {A B C : SheafOfModules.{u}
     (forget₂ CommRingCat.{u} RingCat.{u})).obj
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮))}
 
-private theorem sheafHom_comp_app_apply (f : A ⟶ B) (g : B ⟶ C)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_comp_app_apply (f : A ⟶ B) (g : B ⟶ C)
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : A.val.obj (op U)) :
     (f ≫ g).val.app (op U) x = g.val.app (op U) (f.val.app (op U) x) := rfl
 
-private theorem sheafHom_id_app_apply (U : Opens (ProjectiveSpectrum.top 𝒮))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_id_app_apply (U : Opens (ProjectiveSpectrum.top 𝒮))
     (x : A.val.obj (op U)) : (𝟙 A : A ⟶ A).val.app (op U) x = x := rfl
 
 /-- A morphism that becomes another one after transporting its target along an equality of
 sheaves agrees with it on sections, up to the induced equality of section modules. -/
-private theorem heq_app_of_comp_eqToHom (f : A ⟶ B) (e : B = C) (g : A ⟶ C)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_app_of_comp_eqToHom (f : A ⟶ B) (e : B = C) (g : A ⟶ C)
     (h : f ≫ eqToHom e = g) (U : Opens (ProjectiveSpectrum.top 𝒮)) (x : A.val.obj (op U)) :
     HEq (f.val.app (op U) x) (g.val.app (op U) x) := by
   cases e
@@ -638,291 +638,291 @@ private theorem heq_app_of_comp_eqToHom (f : A ⟶ B) (e : B = C) (g : A ⟶ C)
 
 end Transport
 
-private theorem pureTensorSection_heq
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_heq
     {G G' : SheafOfModules.{u}
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))}
     (e : G = G') (U : Opens (ProjectiveSpectrum.top 𝒮)) (b : F.val.obj (op U))
     {c : G.val.obj (op U)} {c' : G'.val.obj (op U)} (h : HEq c c') :
-    HEq (pureTensorSection 𝒮 F G U b c) (pureTensorSection 𝒮 F G' U b c') := by
+    HEq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F G U b c) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F G' U b c') := by
   cases e
-  exact heq_of_eq (congrArg (fun z => pureTensorSection 𝒮 F G U b z) (eq_of_heq h))
+  exact heq_of_eq (congrArg (fun z => Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F G U b z) (eq_of_heq h))
 
 /-! ### Multiplication by a global section of a twisting sheaf -/
 
 /-- **Multiplication by a global section of `𝒪(n)`, as a morphism `ℱ(m) ⟶ ℱ(n + m)`**: tensor
 with the global section and apply the canonical multiplication morphism. -/
-private noncomputable def multiplyByGlobalSection (n m : ℤ)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤)) :
-    twistSheafOfModules 𝒮 F m ⟶ twistSheafOfModules 𝒮 F (n + m) :=
-  tensorInsertHom 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m)
-      (globalSectionHom 𝒮 (twistingSheaf 𝒮 n) s) ≫
-    twistSheafMultiplicationMap 𝒮 F n m
+private noncomputable def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection (n m : ℤ)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m ⟶ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (n + m) :=
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s) ≫
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m
 
-private theorem multiplyByGlobalSection_pure (n m : ℤ)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (b : F.val.obj (op U)) (c : (twistingSheaf 𝒮 m).val.obj (op U)) :
-    (multiplyByGlobalSection 𝒮 F n m s).val.app (op U)
-        (pureTensorSection 𝒮 F (twistingSheaf 𝒮 m) U b c) =
-      pureTensorSection 𝒮 F (twistingSheaf 𝒮 (n + m)) U b
-        (multiplyTwistSections 𝒮 n m U
-          ((twistingSheaf 𝒮 n).val.map (homOfLE le_top).op s) c) := by
-  change (twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
-    ((tensorInsertHom 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m)
-      (globalSectionHom 𝒮 (twistingSheaf 𝒮 n) s)).val.app (op U)
-      (pureTensorSection 𝒮 F (twistingSheaf 𝒮 m) U b c)) = _
-  refine Eq.trans (congrArg (fun z => (twistSheafMultiplicationMap 𝒮 F n m).val.app (op U) z)
-    (tensorInsertHom_apply 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m)
-      (globalSectionHom 𝒮 (twistingSheaf 𝒮 n) s) U
-      (pureTensorSection 𝒮 F (twistingSheaf 𝒮 m) U b c))) ?_
-  refine Eq.trans (congrArg (fun z => (twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
-      (pureTensorSection 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m) U z
-        (pureTensorSection 𝒮 F (twistingSheaf 𝒮 m) U b c)))
-    (globalSectionHom_app 𝒮 (twistingSheaf 𝒮 n) s U)) ?_
-  exact twistSheafMultiplicationMap_pureTensorSection 𝒮 F n m U _ b c
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure (n m : ℤ)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮))
+    (b : F.val.obj (op U)) (c : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.obj (op U)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F n m s).val.app (op U)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) U b c) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + m)) U b
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 n m U
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.map (homOfLE le_top).op s) c) := by
+  change (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s)).val.app (op U)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) U b c)) = _
+  refine Eq.trans (congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op U) z)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom_apply 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s) U
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) U b c))) ?_
+  refine Eq.trans (congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op U)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) U z
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) U b c)))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom_app 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s U)) ?_
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap_pureTensorSection 𝒮 F n m U _ b c
 
-private theorem multiplyByGlobalSection_top (n m : ℤ)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤))
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    (multiplyByGlobalSection 𝒮 F n m s).val.app (op ⊤) t =
-      (twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
-        (pureTensorSection 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m) ⊤ s t) := by
-  change (twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
-    ((tensorInsertHom 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m)
-      (globalSectionHom 𝒮 (twistingSheaf 𝒮 n) s)).val.app (op ⊤) t) = _
-  refine Eq.trans (congrArg (fun z => (twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤) z)
-    (tensorInsertHom_apply 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m)
-      (globalSectionHom 𝒮 (twistingSheaf 𝒮 n) s) ⊤ t)) ?_
-  refine congrArg (fun z => (twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
-      (pureTensorSection 𝒮 (twistingSheaf 𝒮 n) (twistSheafOfModules 𝒮 F m) ⊤ z t)) ?_
-  refine Eq.trans (globalSectionHom_app 𝒮 (twistingSheaf 𝒮 n) s ⊤) ?_
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_top (n m : ℤ)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤))
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F n m s).val.app (op ⊤) t =
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) ⊤ s t) := by
+  change (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s)).val.app (op ⊤) t) = _
+  refine Eq.trans (congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤) z)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.tensorInsertHom_apply 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s) ⊤ t)) ?_
+  refine congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m).val.app (op ⊤)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) ⊤ z t)) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionHom_app 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) s ⊤) ?_
   rw [show (homOfLE (le_top : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) ≤ ⊤)) = 𝟙 _ from
     Subsingleton.elim _ _, op_id, PresheafOfModules.map_id]
   rfl
 
-private theorem multiplyHomogeneousSections_eq (n : ℕ) (m : ℤ) (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    multiplyHomogeneousSections 𝒮 F n m s t =
-      (multiplyByGlobalSection 𝒮 F (n : ℤ) m s).val.app (op ⊤) t :=
-  (multiplyByGlobalSection_top 𝒮 F (n : ℤ) m s t).symm
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_eq (n : ℕ) (m : ℤ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t =
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F (n : ℤ) m s).val.app (op ⊤) t :=
+  (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_top 𝒮 F (n : ℤ) m s t).symm
 
 /-- Multiplying by a global section of `𝒪(k)` on a pure tensor, followed by a transport of the
 degree, is the pure tensor with the product of twisting sections, up to the degree equality. -/
-private theorem heq_multiplyByGlobalSection_pure (k b : ℤ) {l : ℤ} (hdeg : k + b = l)
-    (v : (twistingSheaf 𝒮 k).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮))
-    (p : F.val.obj (op U)) (c : (twistingSheaf 𝒮 b).val.obj (op U)) :
-    HEq ((multiplyByGlobalSection 𝒮 F k b v ≫ eqToHom (congrArg (twistSheafOfModules 𝒮 F) hdeg)
-        ).val.app (op U) (pureTensorSection 𝒮 F (twistingSheaf 𝒮 b) U p c))
-      (pureTensorSection 𝒮 F (twistingSheaf 𝒮 (k + b)) U p
-        (multiplyTwistSections 𝒮 k b U ((twistingSheaf 𝒮 k).val.map (homOfLE le_top).op v) c)) :=
-  (heq_app_of_comp_eqToHom 𝒮 _ _ _ rfl U _).symm.trans
-    (heq_of_eq (multiplyByGlobalSection_pure 𝒮 F k b v U p c))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_multiplyByGlobalSection_pure (k b : ℤ) {l : ℤ} (hdeg : k + b = l)
+    (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op ⊤)) (U : Opens (ProjectiveSpectrum.top 𝒮))
+    (p : F.val.obj (op U)) (c : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val.obj (op U)) :
+    HEq ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F k b v ≫ eqToHom (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F) hdeg)
+        ).val.app (op U) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) U p c))
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k + b)) U p
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 k b U ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.map (homOfLE le_top).op v) c)) :=
+  (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_app_of_comp_eqToHom 𝒮 _ _ _ rfl U _).symm.trans
+    (heq_of_eq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure 𝒮 F k b v U p c))
 
 /-- Multiplying by a global section of `𝒪(0)` whose local values are all `1` is the identity. -/
-private theorem multiplyByGlobalSection_one (b : ℤ) {k : ℤ} (hk : k = 0)
-    (v : (twistingSheaf 𝒮 k).val.obj (op ⊤))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_one (b : ℤ) {k : ℤ} (hk : k = 0)
+    (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op ⊤))
     (hv : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), v.val x = 1)
     (hdeg : k + b = b) :
-    multiplyByGlobalSection 𝒮 F k b v ≫ eqToHom (congrArg (twistSheafOfModules 𝒮 F) hdeg) =
-      𝟙 (twistSheafOfModules 𝒮 F b) := by
-  refine pureTensorSection_hom_ext 𝒮 F (twistingSheaf 𝒮 b) _ ?_
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F k b v ≫ eqToHom (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F) hdeg) =
+      𝟙 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F b) := by
+  refine Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_hom_ext 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) _ ?_
   intro U p c
-  refine (sheafHom_comp_app_apply 𝒮 _ _ U _).trans
-    (Eq.trans ?_ (sheafHom_id_app_apply 𝒮 U _).symm)
-  refine eq_of_heq ((heq_multiplyByGlobalSection_pure 𝒮 F k b hdeg v U p c).trans ?_)
-  exact pureTensorSection_heq 𝒮 F (congrArg (twistingSheaf 𝒮) hdeg) U p
-    (multiplyTwistSections_one 𝒮 b hk U _
-      (fun x => (twistSections_restrict_top_apply 𝒮 v U x).trans (hv _)) c)
+  refine (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_comp_app_apply 𝒮 _ _ U _).trans
+    (Eq.trans ?_ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_id_app_apply 𝒮 U _).symm)
+  refine eq_of_heq ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_multiplyByGlobalSection_pure 𝒮 F k b hdeg v U p c).trans ?_)
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_heq 𝒮 F (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮) hdeg) U p
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_one 𝒮 b hk U _
+      (fun x => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSections_restrict_top_apply 𝒮 v U x).trans (hv _)) c)
 
-private theorem multiplyByGlobalSection_pure_comp (n m j : ℤ)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤)) (t : (twistingSheaf 𝒮 m).val.obj (op ⊤))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure_comp (n m j : ℤ)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤)) (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.obj (op ⊤))
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (b : F.val.obj (op U))
-    (c : (twistingSheaf 𝒮 j).val.obj (op U)) :
-    (multiplyByGlobalSection 𝒮 F n (m + j) s).val.app (op U)
-        ((multiplyByGlobalSection 𝒮 F m j t).val.app (op U)
-          (pureTensorSection 𝒮 F (twistingSheaf 𝒮 j) U b c)) =
-      pureTensorSection 𝒮 F (twistingSheaf 𝒮 (n + (m + j))) U b
-        (multiplyTwistSections 𝒮 n (m + j) U
-          ((twistingSheaf 𝒮 n).val.map (homOfLE le_top).op s)
-          (multiplyTwistSections 𝒮 m j U
-            ((twistingSheaf 𝒮 m).val.map (homOfLE le_top).op t) c)) :=
-  (congrArg (fun z => (multiplyByGlobalSection 𝒮 F n (m + j) s).val.app (op U) z)
-    (multiplyByGlobalSection_pure 𝒮 F m j t U b c)).trans
-    (multiplyByGlobalSection_pure 𝒮 F n (m + j) s U b _)
+    (c : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 j).val.obj (op U)) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F n (m + j) s).val.app (op U)
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F m j t).val.app (op U)
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 j) U b c)) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n + (m + j))) U b
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 n (m + j) U
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.map (homOfLE le_top).op s)
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections 𝒮 m j U
+            ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).val.map (homOfLE le_top).op t) c)) :=
+  (congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F n (m + j) s).val.app (op U) z)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure 𝒮 F m j t U b c)).trans
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure 𝒮 F n (m + j) s U b _)
 
 /-- Multiplying by a product of global sections of twisting sheaves is multiplying by each in
 turn, the product being any global section of the right degree whose local values are the
 pointwise products. -/
-private theorem multiplyByGlobalSection_assoc (a b j : ℤ) {k : ℤ} (hk : k = a + b)
-    (s : (twistingSheaf 𝒮 a).val.obj (op ⊤)) (t : (twistingSheaf 𝒮 b).val.obj (op ⊤))
-    (v : (twistingSheaf 𝒮 k).val.obj (op ⊤))
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_assoc (a b j : ℤ) {k : ℤ} (hk : k = a + b)
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val.obj (op ⊤)) (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val.obj (op ⊤))
+    (v : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.obj (op ⊤))
     (hv : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), v.val x = s.val x * t.val x)
     (hdeg : k + j = a + (b + j)) :
-    multiplyByGlobalSection 𝒮 F k j v ≫ eqToHom (congrArg (twistSheafOfModules 𝒮 F) hdeg) =
-      multiplyByGlobalSection 𝒮 F b j t ≫ multiplyByGlobalSection 𝒮 F a (b + j) s := by
-  refine pureTensorSection_hom_ext 𝒮 F (twistingSheaf 𝒮 j) _ ?_
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F k j v ≫ eqToHom (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F) hdeg) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F b j t ≫ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F a (b + j) s := by
+  refine Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_hom_ext 𝒮 F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 j) _ ?_
   intro U p c
-  refine (sheafHom_comp_app_apply 𝒮 _ _ U _).trans
-    (Eq.trans ?_ (sheafHom_comp_app_apply 𝒮 _ _ U _).symm)
-  refine eq_of_heq ((heq_multiplyByGlobalSection_pure 𝒮 F k j hdeg v U p c).trans ?_)
+  refine (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_comp_app_apply 𝒮 _ _ U _).trans
+    (Eq.trans ?_ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_comp_app_apply 𝒮 _ _ U _).symm)
+  refine eq_of_heq ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_multiplyByGlobalSection_pure 𝒮 F k j hdeg v U p c).trans ?_)
   refine HEq.trans ?_
-    (heq_of_eq (multiplyByGlobalSection_pure_comp 𝒮 F a b j s t U p c).symm)
-  exact pureTensorSection_heq 𝒮 F (congrArg (twistingSheaf 𝒮) hdeg) U p
-    (multiplyTwistSections_assoc 𝒮 a b j hk U _ _ c _
-      (fun x => (twistSections_restrict_top_apply 𝒮 v U x).trans
-        ((hv _).trans (congrArg₂ (· * ·) (twistSections_restrict_top_apply 𝒮 s U x).symm
-          (twistSections_restrict_top_apply 𝒮 t U x).symm))))
+    (heq_of_eq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_pure_comp 𝒮 F a b j s t U p c).symm)
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.pureTensorSection_heq 𝒮 F (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮) hdeg) U p
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyTwistSections_assoc 𝒮 a b j hk U _ _ c _
+      (fun x => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSections_restrict_top_apply 𝒮 v U x).trans
+        ((hv _).trans (congrArg₂ (· * ·) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSections_restrict_top_apply 𝒮 s U x).symm
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSections_restrict_top_apply 𝒮 t U x).symm))))
 
 /-! ### The graded module structure -/
 
 /-- The graded ring `⨁_{n ≥ 0} Γ(Proj 𝒮, 𝒪(n))` of twisted global sections, with the
 multiplication of Tag 01MP: the pointwise product of local fractions. -/
-public noncomputable instance twistGlobalSectionsGCommRing :
-    DirectSum.GCommRing (twistGlobalSections 𝒮) :=
-  (globalSectionsRingMap 𝒮).gradedRing
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSectionsGCommRing :
+    DirectSum.GCommRing (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) :=
+  (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).gradedRing
 
 /-- The unit of the graded ring of twisted global sections is the section attached to
 `1 ∈ 𝒮 0`. -/
-public theorem twistGlobalSections_one_eq_degreeSection :
-    (GradedMonoid.GOne.one : twistGlobalSections 𝒮 0) =
-      degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩ := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_one_eq_degreeSection :
+    (GradedMonoid.GOne.one : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 0) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩ := by
   apply DirectSum.of_injective 0
   calc
-    DirectSum.of (twistGlobalSections 𝒮) 0
-        (GradedMonoid.GOne.one : twistGlobalSections 𝒮 0) = 1 := (DirectSum.one_def _).symm
-    _ = (globalSectionsRingMap 𝒮).hom 1 := (map_one _).symm
-    _ = DirectSum.of (twistGlobalSections 𝒮) 0
-        (degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩) :=
-      (globalSectionsRingMap 𝒮).map_homogeneous 0 ⟨1, SetLike.one_mem_graded 𝒮⟩
+    DirectSum.of (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) 0
+        (GradedMonoid.GOne.one : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 0) = 1 := (DirectSum.one_def _).symm
+    _ = (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).hom 1 := (map_one _).symm
+    _ = DirectSum.of (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) 0
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩) :=
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).map_homogeneous 0 ⟨1, SetLike.one_mem_graded 𝒮⟩
 
 /-- The unit of the graded ring of twisted global sections has local value `1` at every
 point. -/
-public theorem twistGlobalSections_one_apply (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
-    (GradedMonoid.GOne.one : twistGlobalSections 𝒮 0).val x = 1 := by
-  rw [twistGlobalSections_one_eq_degreeSection]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_one_apply (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
+    (GradedMonoid.GOne.one : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 0).val x = 1 := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_one_eq_degreeSection]
   refine Eq.trans
-    (degreeZeroToGlobalSections_apply 𝒮 (twistGrading (S := S) 𝒮 (0 : ℤ)) _ x) ?_
+    (degreeZeroToGlobalSections_apply 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (0 : ℤ)) _ x) ?_
   simp [LocalizedModule.mk, OreLocalization.one_def]
 
 /-- The product in the graded ring of twisted global sections has as local values the pointwise
 products of the local values. -/
-public theorem twistGlobalSections_mul_apply (n m : ℕ) (s : twistGlobalSections 𝒮 n)
-    (t : twistGlobalSections 𝒮 m) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
-    (GradedMonoid.GMul.mul s t : twistGlobalSections 𝒮 (n + m)).val x = s.val x * t.val x :=
-  (globalSectionsRingMap 𝒮).mul_sections n m s t x
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_mul_apply (n m : ℕ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
+    (GradedMonoid.GMul.mul s t : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 (n + m)).val x = s.val x * t.val x :=
+  (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsRingMap 𝒮).mul_sections n m s t x
 
 /-- The unit of the graded section ring acts as the identity on the twisted global sections of
 `ℱ`, up to the shift of the degree by `0`. -/
-public theorem multiplyHomogeneousSections_one (m : ℤ) (v : twistGlobalSections 𝒮 0)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_one (m : ℤ) (v : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 0)
     (hv : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), v.val x = 1)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    HEq (multiplyHomogeneousSections 𝒮 F 0 m v t) t :=
-  (heq_of_eq (multiplyHomogeneousSections_eq 𝒮 F 0 m v t)).trans
-    ((heq_app_of_comp_eqToHom 𝒮 _ _ _
-      (multiplyByGlobalSection_one 𝒮 F m (k := ((0 : ℕ) : ℤ)) rfl v hv
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    HEq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F 0 m v t) t :=
+  (heq_of_eq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_eq 𝒮 F 0 m v t)).trans
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_app_of_comp_eqToHom 𝒮 _ _ _
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_one 𝒮 F m (k := ((0 : ℕ) : ℤ)) rfl v hv
         (Int.zero_add m)) ⊤ t).trans
-      (heq_of_eq (sheafHom_id_app_apply 𝒮 ⊤ t)))
+      (heq_of_eq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_id_app_apply 𝒮 ⊤ t)))
 
 /-- **Associativity of the pairing**: multiplying a twisted global section of `ℱ` by a product
 of global sections of twisting sheaves is multiplying by each factor in turn, up to the
 identification of the degrees. -/
-public theorem multiplyHomogeneousSections_assoc (n m : ℕ) (j : ℤ)
-    (s : twistGlobalSections 𝒮 n) (t : twistGlobalSections 𝒮 m)
-    (v : twistGlobalSections 𝒮 (n + m))
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_assoc (n m : ℕ) (j : ℤ)
+    (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) (t : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m)
+    (v : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 (n + m))
     (hv : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), v.val x = s.val x * t.val x)
-    (z : (twistSheafOfModules 𝒮 F j).val.obj (op ⊤)) :
-    HEq (multiplyHomogeneousSections 𝒮 F (n + m) j v z)
-      (multiplyHomogeneousSections 𝒮 F n ((m : ℤ) + j) s
-        (multiplyHomogeneousSections 𝒮 F m j t z)) :=
-  (heq_of_eq (multiplyHomogeneousSections_eq 𝒮 F (n + m) j v z)).trans
-    ((heq_app_of_comp_eqToHom 𝒮 _ _ _
-      (multiplyByGlobalSection_assoc 𝒮 F (n : ℤ) (m : ℤ) j (k := ((n + m : ℕ) : ℤ))
+    (z : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F j).val.obj (op ⊤)) :
+    HEq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F (n + m) j v z)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n ((m : ℤ) + j) s
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F m j t z)) :=
+  (heq_of_eq (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_eq 𝒮 F (n + m) j v z)).trans
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.heq_app_of_comp_eqToHom 𝒮 _ _ _
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection_assoc 𝒮 F (n : ℤ) (m : ℤ) j (k := ((n + m : ℕ) : ℤ))
         (by push_cast; ring) s t v hv (by push_cast; ring)) ⊤ z).trans
-      (heq_of_eq ((sheafHom_comp_app_apply 𝒮 (multiplyByGlobalSection 𝒮 F (m : ℤ) j t)
-        (multiplyByGlobalSection 𝒮 F (n : ℤ) ((m : ℤ) + j) s) ⊤ z).trans
-        ((congrArg (fun y => (multiplyByGlobalSection 𝒮 F (n : ℤ) ((m : ℤ) + j) s).val.app
+      (heq_of_eq ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.sheafHom_comp_app_apply 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F (m : ℤ) j t)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F (n : ℤ) ((m : ℤ) + j) s) ⊤ z).trans
+        ((congrArg (fun y => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyByGlobalSection 𝒮 F (n : ℤ) ((m : ℤ) + j) s).val.app
               (op ⊤) y)
-            (multiplyHomogeneousSections_eq 𝒮 F m j t z).symm).trans
-          (multiplyHomogeneousSections_eq 𝒮 F n ((m : ℤ) + j) s
-            (multiplyHomogeneousSections 𝒮 F m j t z)).symm))))
+            (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_eq 𝒮 F m j t z).symm).trans
+          (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_eq 𝒮 F n ((m : ℤ) + j) s
+            (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F m j t z)).symm))))
 
 /-- The homogeneous action of the graded section ring on the twisted global sections of `ℱ`,
 in the form a graded module asks for. -/
-public noncomputable instance twistedGlobalSectionsGSMul :
-    GradedMonoid.GSMul (twistGlobalSections 𝒮)
-      (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) where
-  smul {n m} s t := multiplyHomogeneousSections 𝒮 F n m s t
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSectionsGSMul :
+    GradedMonoid.GSMul (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+      (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) where
+  smul {n m} s t := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t
 
 /-- The unit of the graded section ring acts as the identity, as an equality in the graded
 monoid of twisted global sections. -/
-public theorem gradedOne_smul
-    (b : GradedMonoid (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤))) :
-    (1 : GradedMonoid (twistGlobalSections 𝒮)) • b = b := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.gradedOne_smul
+    (b : GradedMonoid (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤))) :
+    (1 : GradedMonoid (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)) • b = b := by
   obtain ⟨m, t⟩ := b
   refine Sigma.ext (Int.zero_add m) ?_
-  exact multiplyHomogeneousSections_one 𝒮 F m _ (twistGlobalSections_one_apply 𝒮) t
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_one 𝒮 F m _ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_one_apply 𝒮) t
 
 /-- The action of the graded section ring on the twisted global sections is associative, as an
 equality in the graded monoid of twisted global sections. -/
-public theorem gradedMul_smul (a a' : GradedMonoid (twistGlobalSections 𝒮))
-    (b : GradedMonoid (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤))) :
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.gradedMul_smul (a a' : GradedMonoid (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮))
+    (b : GradedMonoid (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤))) :
     (a * a') • b = a • a' • b := by
   obtain ⟨n, s⟩ := a
   obtain ⟨m, t⟩ := a'
   obtain ⟨j, z⟩ := b
   refine Sigma.ext (show ((n + m : ℕ) : ℤ) + j = (n : ℤ) + ((m : ℤ) + j) by push_cast; ring) ?_
-  exact multiplyHomogeneousSections_assoc 𝒮 F n m j s t _
-    (twistGlobalSections_mul_apply 𝒮 n m s t) z
+  exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_assoc 𝒮 F n m j s t _
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections_mul_apply 𝒮 n m s t) z
 
 /-- The twisted global sections of `ℱ` form a graded module over the graded ring of twisted
 global sections of the structure sheaf. -/
-public noncomputable instance twistedGlobalSectionsGmodule :
-    DirectSum.Gmodule (twistGlobalSections 𝒮)
-      (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) where
-  one_smul := gradedOne_smul 𝒮 F
-  mul_smul := gradedMul_smul 𝒮 F
-  smul_add {n m} s t u := multiplyHomogeneousSections_add_right 𝒮 F n m s t u
-  smul_zero {n m} s := multiplyHomogeneousSections_zero_right 𝒮 F n m s
-  add_smul {n m} s t u := multiplyHomogeneousSections_add_left 𝒮 F n m s t u
-  zero_smul {n m} t := multiplyHomogeneousSections_zero_left 𝒮 F n m t
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSectionsGmodule :
+    DirectSum.Gmodule (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+      (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) where
+  one_smul := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.gradedOne_smul 𝒮 F
+  mul_smul := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.gradedMul_smul 𝒮 F
+  smul_add {n m} s t u := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_right 𝒮 F n m s t u
+  smul_zero {n m} s := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_right 𝒮 F n m s
+  add_smul {n m} s t u := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_add_left 𝒮 F n m s t u
+  zero_smul {n m} t := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections_zero_left 𝒮 F n m t
 
 /-- **The module `⨁_{m ∈ ℤ} Γ(X, ℱ(m))` over the graded ring `⨁_{n ≥ 0} Γ(X, 𝒪_X(n))`** on
 `X = Proj 𝒮`, for the pairing that multiplies a global section of `𝒪_X(n)` with a global
 section of `ℱ(m)` through the canonical morphism `𝒪_X(n) ⊗ ℱ(m) ⟶ ℱ(n + m)`. -/
 @[stacks 03GK "the module structure on the twisted global sections"]
-public noncomputable instance twistedGlobalSectionsModule :
-    Module (⨁ n : ℕ, twistGlobalSections 𝒮 n) (twistedGlobalSections 𝒮 F) :=
-  DirectSum.Gmodule.module (twistGlobalSections 𝒮)
-    (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤))
+public noncomputable instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSectionsModule :
+    Module (⨁ n : ℕ, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) :=
+  DirectSum.Gmodule.module (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+    (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤))
 
 /-- A global section of `𝒪(n)` acts on a global section of `ℱ(m)` by their canonical product,
 a global section of `ℱ(n + m)`. -/
 @[simp]
-public theorem twistedGlobalSections_of_smul_of (n : ℕ) (m : ℤ) (s : twistGlobalSections 𝒮 n)
-    (t : (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
-    (DirectSum.of _ n s : ⨁ i : ℕ, twistGlobalSections 𝒮 i) •
-        (DirectSum.of _ m t : twistedGlobalSections 𝒮 F) =
-      DirectSum.of _ ((n : ℤ) + m) (multiplyHomogeneousSections 𝒮 F n m s t) :=
-  DirectSum.Gmodule.of_smul_of (twistGlobalSections 𝒮)
-    (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) s t
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections_of_smul_of (n : ℕ) (m : ℤ) (s : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) :
+    (DirectSum.of _ n s : ⨁ i : ℕ, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 i) •
+        (DirectSum.of _ m t : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) =
+      DirectSum.of _ ((n : ℤ) + m) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.multiplyHomogeneousSections 𝒮 F n m s t) :=
+  DirectSum.Gmodule.of_smul_of (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+    (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) s t
 
-private theorem globalSectionsPairing_eq_smulAddMonoidHom :
-    globalSectionsPairing 𝒮 F =
-      DirectSum.Gmodule.smulAddMonoidHom (twistGlobalSections 𝒮)
-        (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) := by
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing_eq_smulAddMonoidHom :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing 𝒮 F =
+      DirectSum.Gmodule.smulAddMonoidHom (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+        (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) := by
   refine DirectSum.addHom_ext fun n s => ?_
   refine DirectSum.addHom_ext fun m t => ?_
-  rw [globalSectionsPairing_of_of]
-  exact (DirectSum.Gmodule.smulAddMonoidHom_apply_of_of (twistGlobalSections 𝒮)
-    (fun m : ℤ => (twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) s t).symm
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing_of_of]
+  exact (DirectSum.Gmodule.smulAddMonoidHom_apply_of_of (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
+    (fun m : ℤ => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m).val.obj (op ⊤)) s t).symm
 
 /-- The module structure is the one given by the pairing: scalar multiplication by an element
 of the graded section ring is the value of `globalSectionsPairing` at it. -/
-public theorem smul_eq_globalSectionsPairing (r : ⨁ n : ℕ, twistGlobalSections 𝒮 n)
-    (x : twistedGlobalSections 𝒮 F) : r • x = globalSectionsPairing 𝒮 F r x :=
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.smul_eq_globalSectionsPairing (r : ⨁ n : ℕ, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (x : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) : r • x = Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing 𝒮 F r x :=
   (DFunLike.congr_fun
-    (DFunLike.congr_fun (globalSectionsPairing_eq_smulAddMonoidHom 𝒮 F) r) x).symm
+    (DFunLike.congr_fun (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.globalSectionsPairing_eq_smulAddMonoidHom 𝒮 F) r) x).symm
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

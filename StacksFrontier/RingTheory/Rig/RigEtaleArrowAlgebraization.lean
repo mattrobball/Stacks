@@ -78,11 +78,13 @@ of either source.
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [IsNoetherianRing A]
@@ -145,3 +147,4 @@ theorem isRigEtale_of_isEtaleOutside_of_ringEquiv
 end RingHom
 
 end
+end Stacks

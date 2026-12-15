@@ -134,7 +134,7 @@ was built to avoid.
   of étale scheme charts.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
 
 @[expose] public noncomputable section
 
@@ -167,7 +167,7 @@ them.
 The invertibility hypothesis is an explicit argument rather than an instance: at a geometric
 instantiation instance resolution does not find a term of this type even when one is in
 context. -/
-theorem bijective_postcomp (f : M ⟶ N) (hf : IsIso f) (φ : S ⟶ F.op ⋙ R) :
+theorem _root_.Stacks.PresheafOfModules.Derivation.bijective_postcomp (f : M ⟶ N) (hf : IsIso f) (φ : S ⟶ F.op ⋙ R) :
     Function.Bijective (fun d : PresheafOfModulesOfCommRing.Derivation M φ ↦ d.postcomp f) := by
   let := hf
   have hleft : ∀ d : PresheafOfModulesOfCommRing.Derivation M φ,
@@ -191,7 +191,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-- **The underlying morphism of presheaves of modules of an invertible morphism of sheaves of
 modules is invertible.**  The forgetful functor carries it. -/
-theorem isIso_val {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u} R} (f : M ⟶ N)
+theorem _root_.Stacks.SheafOfModules.isIso_val {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u} R} (f : M ⟶ N)
     (hf : IsIso f) : IsIso f.val := by
   let := hf
   rw [← SheafOfModules.forget_map R f]
@@ -207,7 +207,7 @@ comparison names.
 
 Stated with every site, structure map and comparison a variable, and with the invertibility an
 explicit argument: that is the only form that is cheap to instantiate at a geometric square. -/
-theorem isIso_pushforwardNatTrans
+theorem _root_.Stacks.SheafOfModules.isIso_pushforwardNatTrans
     (φ : T ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj S) (α : F ⟶ G) (hα : IsIso α) :
     IsIso (SheafOfModules.pushforwardNatTrans.{u} φ α) :=
   let := hα
@@ -244,115 +244,115 @@ end Stacks.IsIsoComponents
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] BigFppfSite.hasPullbacks_schemes
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U' U : BigFppfOver B S hS} (k : U' ⟶ U)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : U' ⟶ U)
   (hk : yoneda.relativelyRepresentable (yoneda.map k))
 
 /-- The comparison of the two routes round the square of small étale sites is invertible: it is
 the inverse of `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso`. -/
-theorem isIso_representedSquareInverseNat :
-    IsIso (representedSquareInverseNat B S hS k hk) := by
-  rw [representedSquareInverseNat_eq]
-  exact (representedSmallEtaleBaseChangeInverseIso B S hS k hk).isIso_inv
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareInverseNat :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk) := by
+  rw [Stacks.AlgebraicGeometry.Space.representedSquareInverseNat_eq]
+  exact (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).isIso_inv
 
 /-- **The middle factor of the comparison is invertible.**  It is
 `SheafOfModules.pushforwardNatTrans` at the comparison of the two routes round the square —
 invertible by `AlgebraicGeometry.Space.isIso_representedSquareInverseNat` and
 `SheafOfModules.isIso_pushforwardNatTrans` — followed by a `SheafOfModules.pushforwardCongr`,
 which is an isomorphism by construction. -/
-theorem isIso_representedSquareMiddle :
-    IsIso (representedSquareMiddle B S hS k hk) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddle :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareMiddle B S hS k hk) :=
   IsIso.comp_isIso'
-    (SheafOfModules.isIso_pushforwardNatTrans (representedSquareSharpInverse B S hS k hk)
-      (representedSquareInverseNat B S hS k hk)
-      (isIso_representedSquareInverseNat B S hS k hk))
+    (Stacks.SheafOfModules.isIso_pushforwardNatTrans (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk)
+      (Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk)
+      (Stacks.AlgebraicGeometry.Space.isIso_representedSquareInverseNat B S hS k hk))
     (SheafOfModules.pushforwardCongr.{u}
-      (representedSquareSharpInverse_natTrans B S hS k hk)).isIso_hom
+      (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse_natTrans B S hS k hk)).isIso_hom
 
 /-- **The middle factor, before the inverse route is expanded, is invertible.**  The contraction
 of the forward route is an isomorphism by construction and the middle factor is
 `AlgebraicGeometry.Space.isIso_representedSquareMiddle`. -/
-theorem isIso_representedSquareMiddleScheme :
-    IsIso (representedSquareMiddleScheme B S hS k hk) :=
-  IsIso.comp_isIso' (isIso_representedSquareMiddle B S hS k hk)
-    (representedSquarePushforwardSchemeIso B S hS k).isIso_inv
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddleScheme :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareMiddleScheme B S hS k hk) :=
+  IsIso.comp_isIso' (Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddle B S hS k hk)
+    (Stacks.AlgebraicGeometry.Space.representedSquarePushforwardSchemeIso B S hS k).isIso_inv
 
 /-- **The middle factor of the comparison, with the inverse route expanded, is invertible.**  The
 contraction of the iterated direct image at its source is an isomorphism by construction and the
 rest is `AlgebraicGeometry.Space.isIso_representedSquareMiddleScheme`. -/
-theorem isIso_representedSquareMiddleNat :
-    IsIso (representedSquareMiddleNat B S hS k hk) :=
-  IsIso.comp_isIso' (representedSquarePushforwardInverseIso B S hS k hk).isIso_hom
-    (isIso_representedSquareMiddleScheme B S hS k hk)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddleNat :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareMiddleNat B S hS k hk) :=
+  IsIso.comp_isIso' (Stacks.AlgebraicGeometry.Space.representedSquarePushforwardInverseIso B S hS k hk).isIso_hom
+    (Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddleScheme B S hS k hk)
 
 /-- **The first factor of the comparison at a module is invertible.**  By
 `AlgebraicGeometry.Space.representedSquareChartComparison_eq` it is a component of the chart
 comparison `AlgebraicGeometry.Space.modulePushforwardChartIso` of Stacks 03G2 (4), which is an
 isomorphism of functors. -/
-theorem isIso_representedSquareChartComparison
-    (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U')) :
-    IsIso (representedSquareChartComparison B S hS k hk C) := by
-  rw [representedSquareChartComparison_eq]
-  exact ((modulePushforwardChartIso B S hS (representedSpaceMap B S hS k) hk).app C).isIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareChartComparison
+    (C : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U')) :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareChartComparison B S hS k hk C) := by
+  rw [Stacks.AlgebraicGeometry.Space.representedSquareChartComparison_eq]
+  exact ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk).app C).isIso_hom
 
 /-- **The first factor of the comparison `Φ` is invertible**: the chart comparison of
 Stacks 03G2 (4) at `C`, carried by the direct image along the structure map of the
 identification of the two small étale sites and then by restriction to the small Zariski site
 of `U`. -/
-theorem isIso_representedSquareComparison_chart
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
-      ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
-        (representedSquareChartComparison B S hS k hk C))) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_chart
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).map
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)).map
+        (Stacks.AlgebraicGeometry.Space.representedSquareChartComparison B S hS k hk C))) :=
   Stacks.IsIsoComponents.isIso_map
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property) _
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) _
     (Stacks.IsIsoComponents.isIso_map
-      (SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)) _
-      (isIso_representedSquareChartComparison B S hS k hk C))
+      (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)) _
+      (Stacks.AlgebraicGeometry.Space.isIso_representedSquareChartComparison B S hS k hk C))
 
 /-- **The second factor of the comparison `Φ` is invertible**: the comparison of the two
 iterated direct images round the square at `C`, carried by restriction to the small Zariski site
 of `U`. -/
-theorem isIso_representedSquareComparison_middle
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
-      ((representedSquareMiddleNat B S hS k hk).app C)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_middle
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).map
+      ((Stacks.AlgebraicGeometry.Space.representedSquareMiddleNat B S hS k hk).app C)) :=
   Stacks.IsIsoComponents.isIso_map
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property) _
-    (Stacks.IsIsoComponents.isIso_app (representedSquareMiddleNat B S hS k hk)
-      (isIso_representedSquareMiddleNat B S hS k hk) C)
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) _
+    (Stacks.IsIsoComponents.isIso_app (Stacks.AlgebraicGeometry.Space.representedSquareMiddleNat B S hS k hk)
+      (Stacks.AlgebraicGeometry.Space.isIso_representedSquareMiddleNat B S hS k hk) C)
 
 /-- **The third factor of the comparison `Φ` is invertible**: it is a component of
 `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso`, the comparison of the two composite
 restrictions, which is an isomorphism of functors. -/
-theorem isIso_representedSquareComparison_baseChange
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
-        (associatedBigEtaleSite B) k.left).hom.app
-      ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)) :=
-  ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
-    (associatedBigEtaleSite B) k.left).app
-      ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)).isIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_baseChange
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
+        (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) k.left).hom.app
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')).obj C)) :=
+  ((Stacks.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) k.left).app
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')).obj C)).isIso_hom
 
 section Composition
 
-attribute [local irreducible] representedSmallEtaleEquivalence smallBaseChange
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence Stacks.AlgebraicGeometry.Space.smallBaseChange
+  Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale
 
 /-- **The comparison `Φ` of Stacks 05ZC and Stacks 05ZD is an isomorphism.**  All three of its
 factors are, and this is what the derivation square of the two tags needs of it. -/
-theorem isIso_representedSquareComparison
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    IsIso (representedSquareComparison B S hS k hk C) :=
-  IsIso.comp_isIso' (isIso_representedSquareComparison_chart B S hS k hk C)
-    (IsIso.comp_isIso' (isIso_representedSquareComparison_middle B S hS k hk C)
-      (isIso_representedSquareComparison_baseChange B S hS k C))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    IsIso (Stacks.AlgebraicGeometry.Space.representedSquareComparison B S hS k hk C) :=
+  IsIso.comp_isIso' (Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_chart B S hS k hk C)
+    (IsIso.comp_isIso' (Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_middle B S hS k hk C)
+      (Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison_baseChange B S hS k C))
 
 end Composition
 
@@ -360,38 +360,38 @@ end Composition
 `PresheafOfModules.Derivation.bijective_postcomp` at
 `AlgebraicGeometry.Space.isIso_representedSquareComparison`, through
 `SheafOfModules.isIso_val`. -/
-theorem bijective_postcomp_representedSquareComparison {V : BigFppfOver B S hS} (r : U ⟶ V)
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_postcomp_representedSquareComparison {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (r : U ⟶ V)
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
     Function.Bijective (fun D : PresheafOfModulesOfCommRing.Derivation'
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule
-            (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
-            U.left.property).obj ((representedModuleRestriction B S hS U).obj
-          ((modulePushforward B S hS (schemeSpaceMap k)).obj C))).val
-        (inverseImageStructureMap (_root_.AlgebraicGeometry.SmallEtale.schemeHom
-          (associatedBigEtaleSite B) r.left)).hom ↦
-      D.postcomp (representedSquareComparison B S hS k
-        (relativelyRepresentable_yoneda_map B S hS k) C).val) :=
-  PresheafOfModules.Derivation.bijective_postcomp
-    (representedSquareComparison B S hS k (relativelyRepresentable_yoneda_map B S hS k) C).val
-    (SheafOfModules.isIso_val
-      (representedSquareComparison B S hS k (relativelyRepresentable_yoneda_map B S hS k) C)
-      (isIso_representedSquareComparison B S hS k
-        (relativelyRepresentable_yoneda_map B S hS k) C)) _
+        ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule
+            (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)
+            U.left.property).obj ((Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U).obj
+          ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap k)).obj C))).val
+        (Stacks.AlgebraicGeometry.inverseImageStructureMap (Stacks.AlgebraicGeometry.SmallEtale.schemeHom
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) r.left)).hom ↦
+      D.postcomp (Stacks.AlgebraicGeometry.Space.representedSquareComparison B S hS k
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS k) C).val) :=
+  Stacks.PresheafOfModules.Derivation.bijective_postcomp
+    (Stacks.AlgebraicGeometry.Space.representedSquareComparison B S hS k (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS k) C).val
+    (Stacks.SheafOfModules.isIso_val
+      (Stacks.AlgebraicGeometry.Space.representedSquareComparison B S hS k (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS k) C)
+      (Stacks.AlgebraicGeometry.Space.isIso_representedSquareComparison B S hS k
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS k) C)) _
 
 /-- **The top horizontal of the square of Stacks 05ZC and Stacks 05ZD is a bijection.**  It is
 the universal property of `Ω_{yU'/yV'}` — Stacks 04CT,
 `AlgebraicGeometry.Space.universalDerivation_isUniversal` — followed by the identification
 `AlgebraicGeometry.Space.schemeZariskiHomEquiv` of the derivations of the small étale site of
 `yoneda.obj U'` with the morphisms out of `Ω_{U'/V'}`. -/
-theorem bijective_schemeZariskiHomEquiv_universalDerivation_postcomp
-    {V' : BigFppfOver B S hS} (r' : U' ⟶ V')
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    Function.Bijective (⇑(schemeZariskiHomEquiv B S hS r' C) ∘
-      fun g : sheafOfDifferentials B S hS (schemeSpaceMap r') ⟶ C ↦
-        (universalDerivation B S hS (schemeSpaceMap r')).postcomp g.val) :=
-  (schemeZariskiHomEquiv B S hS r' C).bijective.comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_schemeZariskiHomEquiv_universalDerivation_postcomp
+    {V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (r' : U' ⟶ V')
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    Function.Bijective (⇑(Stacks.AlgebraicGeometry.Space.schemeZariskiHomEquiv B S hS r' C) ∘
+      fun g : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap r') ⟶ C ↦
+        (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap r')).postcomp g.val) :=
+  (Stacks.AlgebraicGeometry.Space.schemeZariskiHomEquiv B S hS r' C).bijective.comp
     ((Function.bijective_iff_existsUnique _).2
-      (universalDerivation_isUniversal B S hS (schemeSpaceMap r') C))
+      (Stacks.AlgebraicGeometry.Space.universalDerivation_isUniversal B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap r') C))
 
 /-- **Restriction of derivations along the top edge of a cartesian square of schemes of the
 site, read as represented algebraic spaces, is a bijection.**
@@ -406,30 +406,30 @@ right-hand vertical is Morphisms, Lemma 01V0 in derivation form
 matching of the two targets, postcomposition with `Φ`, is a bijection by
 `AlgebraicGeometry.Space.bijective_postcomp_representedSquareComparison`.  The square commutes,
 so the left-hand vertical is a bijection too. -/
-theorem bijective_restrictDerivation_schemeSquare {V V' : BigFppfOver B S hS} (r : U ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_restrictDerivation_schemeSquare {V V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (r : U ⟶ V)
     (r' : U' ⟶ V') (l : V' ⟶ V)
-    (hkr : schemeSpaceMap k ≫ schemeSpaceMap r = schemeSpaceMap r' ≫ schemeSpaceMap l)
-    (hcart : IsPullback ((BigFppfOver.toScheme B S hS).map k)
-      ((BigFppfOver.toScheme B S hS).map r') ((BigFppfOver.toScheme B S hS).map r)
-      ((BigFppfOver.toScheme B S hS).map l))
-    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    Function.Bijective (restrictDerivation B S hS (schemeSpaceMap k) (schemeSpaceMap r)
-      (schemeSpaceMap r') (schemeSpaceMap l) hkr C) := by
+    (hkr : Stacks.AlgebraicGeometry.schemeSpaceMap k ≫ Stacks.AlgebraicGeometry.schemeSpaceMap r = Stacks.AlgebraicGeometry.schemeSpaceMap r' ≫ Stacks.AlgebraicGeometry.schemeSpaceMap l)
+    (hcart : IsPullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r') ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map r)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map l))
+    (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.schemeSpace U').obj (Stacks.AlgebraicGeometry.schemeSpace U').property) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.restrictDerivation B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap k) (Stacks.AlgebraicGeometry.schemeSpaceMap r)
+      (Stacks.AlgebraicGeometry.schemeSpaceMap r') (Stacks.AlgebraicGeometry.schemeSpaceMap l) hkr C) := by
   have hcart' : IsPullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) r'.left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) r.left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) l.left) := hcart
-  exact ((schemeZariskiDerivationEquiv B S hS r
-        ((modulePushforward B S hS (schemeSpaceMap k)).obj C)).bijective.of_comp_iff' _).1
-    (((bijective_postcomp_representedSquareComparison B S hS k r C).of_comp_iff' _).1
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) k.left)
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) r'.left)
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) r.left)
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) l.left) := hcart
+  exact ((Stacks.AlgebraicGeometry.Space.schemeZariskiDerivationEquiv B S hS r
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.schemeSpaceMap k)).obj C)).bijective.of_comp_iff' _).1
+    (((Stacks.AlgebraicGeometry.Space.bijective_postcomp_representedSquareComparison B S hS k r C).of_comp_iff' _).1
       (Stacks.IsIsoComponents.bijective_congr
-        ((Scheme.Hom.bijective_restrictRelativeDerivation_of_isPullback _ _ _ _ hcart'
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
-          ((representedModuleRestriction B S hS U').obj C))).comp
-          (bijective_schemeZariskiHomEquiv_universalDerivation_postcomp B S hS r' C))
-        fun g ↦ (representedSquareDerivation_restrictRelativeDerivation_schemeSpace B S hS k r
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.bijective_restrictRelativeDerivation_of_isPullback _ _ _ _ hcart'
+          ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
+          ((Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U').obj C))).comp
+          (Stacks.AlgebraicGeometry.Space.bijective_schemeZariskiHomEquiv_universalDerivation_postcomp B S hS r' C))
+        fun g ↦ (Stacks.AlgebraicGeometry.Space.representedSquareDerivation_restrictRelativeDerivation_schemeSpace B S hS k r
           r' l hkr hcart'.w C g).symm))
 
 /-- **The one input of Stacks 05ZC and Stacks 05ZD holds.**  For every cartesian square of
@@ -437,11 +437,11 @@ schemes of the big fppf site over `S`, read as a square of represented algebraic
 restriction of derivations along the top edge is a bijection on every `𝒪`-module of the small
 étale site of the source.  Each instance is
 `AlgebraicGeometry.Space.bijective_restrictDerivation_schemeSquare`. -/
-theorem schemeSquareDerivationRestriction : IsSchemeSquareDerivationRestriction B S hS :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.schemeSquareDerivationRestriction : Stacks.AlgebraicGeometry.Space.IsSchemeSquareDerivationRestriction B S hS :=
   fun _ _ _ _ k r r' l hkr hcart C ↦
-    bijective_restrictDerivation_schemeSquare B S hS k r r' l hkr hcart C
+    Stacks.AlgebraicGeometry.Space.bijective_restrictDerivation_schemeSquare B S hS k r r' l hkr hcart C
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZC.**  Let `X ⟶ Y` be a morphism of algebraic spaces over `S` and let
 `g : Y' ⟶ Y` be a morphism of algebraic spaces over `S`.  Let `X' = X_{Y'}` be the base change
@@ -464,13 +464,13 @@ with the étale localization of Stacks 04CU.  The scheme case enters as
 @[stacks 05ZC "the map of 04CX for the base change of X along g is an isomorphism, with the base
   change presented as a cartesian square and the map by the property characterizing it.  The
   étale localization of 04CU and the scheme case 01V0 are both applied as proved"]
-theorem isIso_sheafOfDifferentialsMap_of_isPullback (g' : X' ⟶ X) (p' : X' ⟶ Y') (p : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_sheafOfDifferentialsMap_of_isPullback (g' : X' ⟶ X) (p' : X' ⟶ Y') (p : X ⟶ Y)
     (g : Y' ⟶ Y) (h : IsPullback g' p' p g)
-    {c : (modulePullback B S hS g').obj (sheafOfDifferentials B S hS p) ⟶
-      sheafOfDifferentials B S hS p'}
-    (hc : IsSheafOfDifferentialsMap B S hS g' p p' c) : IsIso c :=
-  isIso_of_isSheafOfDifferentialsMap_of_isPullback_of_derivationRestriction B S hS
-    (schemeSquareDerivationRestriction B S hS) g' p' p g h hc
+    {c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p'}
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS g' p p' c) : IsIso c :=
+  Stacks.AlgebraicGeometry.Space.isIso_of_isSheafOfDifferentialsMap_of_isPullback_of_derivationRestriction B S hS
+    (Stacks.AlgebraicGeometry.Space.schemeSquareDerivationRestriction B S hS) g' p' p g h hc
 
 /-- **Stacks 05ZD.**  Let `f : X ⟶ T` and `g : Y ⟶ T` be morphisms of algebraic spaces over `S`
 with the same target and let `p : W ⟶ X`, `q : W ⟶ Y` be the projections of the fibre product
@@ -491,17 +491,17 @@ The proof is the source's own: the case of schemes, Morphisms, Lemma 01V1, toget
   isomorphism onto Omega_{X x_T Y/T}, with the fibre product presented as a cartesian square and
   each summand by the property characterizing it.  The étale localization of 04CU and the scheme
   case 01V1 are both applied as proved"]
-theorem isIso_biprodDesc_sheafOfDifferentialsMap_of_isPullback {W T : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_sheafOfDifferentialsMap_of_isPullback {W T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T) (g : Y ⟶ T) (h : IsPullback p q f g)
-    (a : (modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (b : (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (ha : IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
-    (hb : IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b) :
+    (a : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (b : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (ha : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
+    (hb : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b) :
     IsIso (biprod.desc a b) :=
-  isIso_biprodDesc_of_isPullback_of_derivationRestriction B S hS
-    (schemeSquareDerivationRestriction B S hS) p q f g h a b ha hb
+  Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_of_isPullback_of_derivationRestriction B S hS
+    (Stacks.AlgebraicGeometry.Space.schemeSquareDerivationRestriction B S hS) p q f g h a b ha hb
 
 end AlgebraicGeometry.Space
 

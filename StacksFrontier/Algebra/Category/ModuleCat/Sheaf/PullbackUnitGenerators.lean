@@ -104,7 +104,7 @@ here.
 @[expose] public section
 
 open CategoryTheory Opposite Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v₁ v₂ u₁ u₂ v u
 

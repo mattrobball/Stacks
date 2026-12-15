@@ -116,10 +116,10 @@ dimension at most one, and `S` a nonempty open subscheme not containing `z`. The
 @[ega "IV 5.10.10" "(ii), special case",
   ega "IV 5.11.1" "b) ⇒ c), for Z closed",
   ega "IV 7.8.3" "(ix), partial"]
-theorem not_isCoherent_pushforward_structureSheaf_of_dim_le_one {X : Scheme.{u}} [IsIntegral X]
+theorem not_isCoherent_pushforward_structureSheaf_of_dim_le_one {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {z : X} (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1)
     {S : X.Opens} [Nonempty S.toScheme] (hzS : z ∉ S) :
-    ¬ ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _))) := by
   intro hcoh
   obtain ⟨V₀, hV₀, hz, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := z) trivial

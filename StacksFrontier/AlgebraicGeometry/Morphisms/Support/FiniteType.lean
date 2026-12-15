@@ -32,7 +32,9 @@ only if its fibre over the residue field at that point is nonzero.
 
 @[expose] public section
 
+namespace Stacks
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open CategoryTheory Limits Opposite TopologicalSpace
 
@@ -207,6 +209,7 @@ end
 end SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open CategoryTheory Limits Opposite TopologicalSpace
 
@@ -216,7 +219,7 @@ universe u
 the residue field at `x` is nonzero. -/
 @[stacks 056J "support_by_fibre"]
 lemma nontrivial_stalk_iff_nontrivial_fibre
-    {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         F.val x
@@ -238,3 +241,4 @@ lemma nontrivial_stalk_iff_nontrivial_fibre
       IsLocalRing.subsingleton_tensorProduct).symm
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

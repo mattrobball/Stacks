@@ -66,19 +66,21 @@ Cartesian square of an inverse image of a subfunctor is transported into that ca
 * [Stacks Project, Tag 0EP6](https://stacks.math.columbia.edu/tag/0EP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 add_to_stacks 0CZF "closedness" AlgebraicGeometry.Space.isClosed_preimage_pointsMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point set of the inverse image of a subspace -/
 
@@ -93,7 +95,7 @@ theorem range_pointsMap_ι_preimage {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     Set.range (pointsMap B S hS (Z.preimage f).toFunctor (Z.preimage f).ι) =
       pointsMap B S hS X f ⁻¹' Set.range (pointsMap B S hS Z.toFunctor Z.ι) := by
   have hsqZ : IsPullback (Z.fromPreimage f) (Z.preimage f).ι Z.ι f :=
-    Subfunctor.isPullback_preimage f Z
+    CategoryTheory.Subfunctor.isPullback_preimage f Z
   have hP : IsAlgebraicSpace B S hS (Z.preimage f).toFunctor :=
     isAlgebraicSpace_of_isPullback hZ hX hY.isSheaf hY.diagonal_representable hsqZ
   have hpull : IsPullback
@@ -124,7 +126,7 @@ theorem range_pointsMap_ι_preimage' {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
       pointsMap B S hS X f ⁻¹' Set.range (pointsMap B S hS Z.toFunctor Z.ι) := by
   simpa only [Set.image_univ, Set.preimage_univ] using
     (preimage_image_pointsMap_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage f Z) Set.univ).symm
+      (CategoryTheory.Subfunctor.isPullback_preimage f Z) Set.univ).symm
 
 /-! ### Stacks 0CZF -/
 
@@ -146,7 +148,7 @@ theorem isProperOver_preimage {X' X Y' Y : AlgebraicSpaces B S hS}
     isAlgebraicSpace_reducedClosedSubspace B S hS X.obj X.property T hT
   set Q := Z.preimage g'.hom with hQdef
   have hsqQ : IsPullback (Z.fromPreimage g'.hom) Q.ι Z.ι g'.hom :=
-    Subfunctor.isPullback_preimage g'.hom Z
+    CategoryTheory.Subfunctor.isPullback_preimage g'.hom Z
   have hQalg : IsAlgebraicSpace B S hS Q.toFunctor :=
     isAlgebraicSpace_of_isPullback hZalg X'.property X.property.isSheaf
       X.property.diagonal_representable hsqQ
@@ -184,3 +186,4 @@ theorem isProperOver_preimage {X' X Y' Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

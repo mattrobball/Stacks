@@ -111,7 +111,7 @@ quasi-coherent module supported there form a quasi-coherent submodule. -/
 public instance isQuasicoherent_supportedSectionsObj
     [QuasiCompact (exceptionalComplement f b E).ι] (G : (baseChange f b).Modules)
     [G.IsQuasicoherent] :
-    (Scheme.Modules.supportedSectionsObj (exceptionalPreimage f b E) G).IsQuasicoherent :=
+    (AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (exceptionalPreimage f b E) G).IsQuasicoherent :=
   AlgebraicGeometry.supportedSectionsSubmodule_isQuasicoherent _
     (isClosed_exceptionalPreimage f b E) (isRetrocompact_compl_exceptionalPreimage f b E) G
 
@@ -119,7 +119,7 @@ public instance isQuasicoherent_supportedSectionsObj
 public instance isQuasicoherent_sheaf [QuasiCompact (exceptionalComplement f b E).ι]
     (F : X.Modules) [F.IsQuasicoherent] : (sheaf f b E F).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
-    (Scheme.Modules.supportedSectionsι (exceptionalPreimage f b E)
+    (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (exceptionalPreimage f b E)
       ((Scheme.Modules.pullback (pullback.fst f b)).obj F))
 
 section Blowup

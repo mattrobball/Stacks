@@ -53,17 +53,19 @@ structures through different object properties.
 * [Stacks Project, Tag 0FEU](https://stacks.math.columbia.edu/tag/0FEU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory StrictlyPerfect Stacks.Perfect.BoundedLocallyFreeComplexes
+open _root_.CategoryTheory StrictlyPerfect Stacks.Perfect.BoundedLocallyFreeComplexes
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For the identity closed immersion the supported-perfect object condition is perfectness: the
 support of every cohomology sheaf is contained in the whole space. -/
-theorem supportedPerfectProperty_id_eq_isPerfect (X : Scheme.{u})
+theorem supportedPerfectProperty_id_eq_isPerfect (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
     (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
       fun K => RingedSpace.IsPerfect K ∧
@@ -79,7 +81,7 @@ theorem supportedPerfectProperty_id_eq_isPerfect (X : Scheme.{u})
 /-- Perfect complexes supported on the whole scheme form a triangulated subcategory of the
 derived category, because they are exactly the perfect complexes. -/
 @[sga "6 I 5.8.4" "5.8.4 a)"]
-instance isTriangulated_supportedPerfect_id (X : Scheme.{u})
+instance isTriangulated_supportedPerfect_id (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
     ObjectProperty.IsTriangulated
       (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
@@ -97,7 +99,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **Stacks 0FEU.** Perfect objects of the derived category supported on the whole scheme are
 exactly the perfect objects: `D_{X, perf}(O_X) = D_perf(O_X)`. -/
 @[stacks 0FEU "supported_perfect"]
-theorem supportedPerfectDerivedCategory_id (X : Scheme.{u}) :
+theorem supportedPerfectDerivedCategory_id (X : AlgebraicGeometry.Scheme.{u}) :
     supportedPerfectDerivedCategory (𝟙 X) = PerfectDerivedCategory X := by
   change ObjectProperty.FullSubcategory _ = _
   congr 1
@@ -108,9 +110,9 @@ theorem supportedPerfectDerivedCategory_id (X : Scheme.{u}) :
 /-- **Stacks 0FEU.** The `K`-group of perfect complexes supported on the whole scheme is the
 Grothendieck group `K_0(X) = K_0(D_perf(O_X))` of the scheme. -/
 @[stacks 0FEU "k_group"]
-noncomputable def supportedPerfectKZeroEquiv (X : Scheme.{u}) :
-    Pretriangulated.K0 (supportedPerfectDerivedCategory (𝟙 X)) ≃+
-      Pretriangulated.K0 (PerfectDerivedCategory X) := by
+noncomputable def supportedPerfectKZeroEquiv (X : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory (𝟙 X)) ≃+
+      CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) := by
   let P : ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :=
     fun K => RingedSpace.IsPerfect K ∧ ∀ n : ℤ,
       SheafOfModules.supp
@@ -139,17 +141,17 @@ noncomputable def supportedPerfectKZeroEquiv (X : Scheme.{u}) :
   have : NatTrans.CommShift eG.hom ℤ := Functor.CommShift.ofComp_compatibility eG ℤ
   let : F.IsTriangulated := (Functor.isTriangulated_iff_comp_right eF).2 inferInstance
   let : G.IsTriangulated := (Functor.isTriangulated_iff_comp_right eG).2 inferInstance
-  let f := Pretriangulated.K0.map F
-  let g := Pretriangulated.K0.map G
+  let f := CategoryTheory.Pretriangulated.K0.map F
+  let g := CategoryTheory.Pretriangulated.K0.map G
   have hfg : g.comp f = AddMonoidHom.id _ := by
-    apply Pretriangulated.K0.hom_ext
+    apply CategoryTheory.Pretriangulated.K0.hom_ext
     intro K
-    simp only [f, g, AddMonoidHom.comp_apply, Pretriangulated.K0.map_cls]
+    simp only [f, g, AddMonoidHom.comp_apply, CategoryTheory.Pretriangulated.K0.map_cls]
     congr 1
   have hgf : f.comp g = AddMonoidHom.id _ := by
-    apply Pretriangulated.K0.hom_ext
+    apply CategoryTheory.Pretriangulated.K0.hom_ext
     intro K
-    simp only [f, g, AddMonoidHom.comp_apply, Pretriangulated.K0.map_cls]
+    simp only [f, g, AddMonoidHom.comp_apply, CategoryTheory.Pretriangulated.K0.map_cls]
     congr 1
   have hleft : Function.LeftInverse g f := fun x ↦ by
     simpa [AddMonoidHom.comp_apply] using DFunLike.congr_fun hfg x
@@ -160,10 +162,10 @@ noncomputable def supportedPerfectKZeroEquiv (X : Scheme.{u}) :
 /-- **Stacks 0FEU.** The identification of `K`-groups takes the class of a perfect complex
 supported on the whole scheme to the class of the same complex in `K_0(D_perf(O_X))`. -/
 @[stacks 0FEU "k_group"]
-theorem supportedPerfectKZeroEquiv_cls (X : Scheme.{u})
+theorem supportedPerfectKZeroEquiv_cls (X : AlgebraicGeometry.Scheme.{u})
     (K : supportedPerfectDerivedCategory (𝟙 X)) :
-    supportedPerfectKZeroEquiv X (Pretriangulated.K0.cls K) =
-      Pretriangulated.K0.cls (⟨K.obj, K.property.1⟩ : PerfectDerivedCategory X) :=
+    supportedPerfectKZeroEquiv X (CategoryTheory.Pretriangulated.K0.cls K) =
+      CategoryTheory.Pretriangulated.K0.cls (⟨K.obj, K.property.1⟩ : PerfectDerivedCategory X) :=
   rfl
 
 end
@@ -171,3 +173,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

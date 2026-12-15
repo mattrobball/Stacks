@@ -91,21 +91,21 @@ in a common affine open would make it separated by
 
 Its hypothesis for `d ≤ 1` holds for this morphism, as it does for every morphism of schemes, by
 `Stacks.Hilbert.exists_isAffineOpen_forall_mem_of_le_one`. -/
-theorem not_exists_isAffineOpen_pair_coordinateMorphism (k : Type u) [Field k] (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.not_exists_isAffineOpen_pair_coordinateMorphism (k : Type u) [Field k] (n : ℕ)
     (hn : 0 < n) :
-    ¬ ∀ (s : Spec (.of (MvPolynomial (Fin n) k))) (x y : affineSpaceWithDoubledZero k n),
-        (coordinateMorphism k n).base x = s → (coordinateMorphism k n).base y = s →
-          ∃ U : (affineSpaceWithDoubledZero k n).Opens, IsAffineOpen U ∧ x ∈ U ∧ y ∈ U :=
-  fun h => not_isSeparated_coordinateMorphism k n hn
-    (isSeparated_of_exists_isAffineOpen_pair (coordinateMorphism k n) h)
+    ¬ ∀ (s : Spec (.of (MvPolynomial (Fin n) k))) (x y : Stacks.AlgebraicGeometry.affineSpaceWithDoubledZero k n),
+        (Stacks.AlgebraicGeometry.coordinateMorphism k n).base x = s → (Stacks.AlgebraicGeometry.coordinateMorphism k n).base y = s →
+          ∃ U : (Stacks.AlgebraicGeometry.affineSpaceWithDoubledZero k n).Opens, IsAffineOpen U ∧ x ∈ U ∧ y ∈ U :=
+  fun h => Stacks.AlgebraicGeometry.not_isSeparated_coordinateMorphism k n hn
+    (Stacks.AlgebraicGeometry.isSeparated_of_exists_isAffineOpen_pair (Stacks.AlgebraicGeometry.coordinateMorphism k n) h)
 
 /-- **The set form of the fibrewise affineness hypothesis fails for the doubled origin.** It
 implies the two-point case, which
 `AlgebraicGeometry.not_exists_isAffineOpen_pair_coordinateMorphism` refutes. -/
-theorem not_hasAffineFinitePointsInFibres_coordinateMorphism (k : Type u) [Field k] (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.not_hasAffineFinitePointsInFibres_coordinateMorphism (k : Type u) [Field k] (n : ℕ)
     (hn : 0 < n) :
-    ¬ HasAffineFinitePointsInFibres (coordinateMorphism k n) := by
-  refine fun h => not_exists_isAffineOpen_pair_coordinateMorphism k n hn fun s x y hx hy => ?_
+    ¬ Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres (Stacks.AlgebraicGeometry.coordinateMorphism k n) := by
+  refine fun h => Stacks.AlgebraicGeometry.not_exists_isAffineOpen_pair_coordinateMorphism k n hn fun s x y hx hy => ?_
   obtain ⟨U, hU, hmem⟩ := h s {x, y} (Set.toFinite _) (by
     rintro z (rfl | rfl)
     · exact hx

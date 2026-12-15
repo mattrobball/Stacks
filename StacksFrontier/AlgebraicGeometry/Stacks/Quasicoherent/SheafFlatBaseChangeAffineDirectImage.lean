@@ -53,17 +53,19 @@ No `@[stacks]` attribute is claimed: this is an input of the proof of Stacks 077
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section BaseChangeChart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {V : BigFppfOver B S hS} (q : 𝒵 ⥤ Over V)
-  (hP : (q ⋙ Over.forget V).IsFiberedInGroupoids) {t : 𝒵} (ht : IsTerminal t)
+  (hP : (CategoryTheory.Functor.IsFiberedInGroupoids (q ⋙ Over.forget V))) {t : 𝒵} (ht : IsTerminal t)
 
 /-- **The chart of a base change is initial.** Let `q : 𝒵 ⥤ Sch/V` be a 1-morphism from a category
 fibred in groupoids with a terminal object `t`. For an arrow `c : x ⟶ t` and an arrow
@@ -120,7 +122,7 @@ theorem exists_isPullback_baseChangeChart (w : Over V) :
   have : (q ⋙ Over.forget V).IsFibered := hP.isFibered
   obtain ⟨x, c, hc⟩ := Functor.IsPreFibered.exists_isCartesian' (p := q ⋙ Over.forget V) (a := t)
     (pullback.fst (q.obj t).hom w.hom)
-  have e : (q ⋙ Over.forget V).obj x = pullback (q.obj t).hom w.hom :=
+  have e : (q ⋙ Over.forget V).obj x = Limits.pullback (q.obj t).hom w.hom :=
     IsHomLift.domain_eq (q ⋙ Over.forget V) (pullback.fst (q.obj t).hom w.hom) c
   have hfac : (q ⋙ Over.forget V).map c = eqToHom e ≫ pullback.fst (q.obj t).hom w.hom := by
     rw [IsHomLift.fac' (q ⋙ Over.forget V) (pullback.fst (q.obj t).hom w.hom) c]
@@ -138,10 +140,10 @@ end BaseChangeChart
 
 section EvaluationRestriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {𝒲 : Type (u + 1)} [Category.{u} 𝒲]
   (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒲 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (F : 𝒵 ⥤ 𝒲) (hF : F ⋙ q = p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒵 ⥤ 𝒲) (hF : F ⋙ q = p)
 
 attribute [local irreducible] ringStructureSheafCore moduleSheafPushforward
 
@@ -194,10 +196,10 @@ end EvaluationRestriction
 
 section EvaluationSmul
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {𝒲 : Type (u + 1)} [Category.{u} 𝒲]
   (q : 𝒲 ⥤ BigFppfOver B S hS) (F : 𝒵 ⥤ 𝒲)
-  (hp : (F ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- **The evaluation of the direct image at a structured arrow is semilinear** along the
 restriction of functions along the arrow. -/
@@ -228,9 +230,9 @@ end EvaluationSmul
 
 section DirectImageCartesian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {V : BigFppfOver B S hS} (q : 𝒵 ⥤ Over V)
-  (hP : (q ⋙ Over.forget V).IsFiberedInGroupoids) (hV : (Over.forget V).IsFiberedInGroupoids)
+  (hP : (CategoryTheory.Functor.IsFiberedInGroupoids (q ⋙ Over.forget V))) (hV : (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget V)))
 
 /-- **The direct image to `Sch/V` from a category with a terminal object over an affine scheme
 is cartesian on flat arrows between affine objects.** Let `q : 𝒵 ⥤ Sch/V` be a 1-morphism of
@@ -240,8 +242,8 @@ schemes, so is its direct image `q_* G`: its sections over `w` are those of `G` 
 change of `t` to `w`, the base change of a flat arrow `w₁ ⟶ w₂` is flat, and the rings of the
 base changes are the tensor products (Stacks 01I6 for affine schemes). -/
 theorem isCartesianOnFlatAffineArrows_moduleSheafPushforward {t : 𝒵} (ht : IsTerminal t)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj t)))
-    (hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj t)))
+    (hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (G : SheafOfModules.{u + 1}
       (ringStructureSheafCore B S hS (q ⋙ Over.forget V) hP B.topology le_rfl))
     (hG : IsCartesianOnFlatAffineArrows.{u, u + 1, u, u} B S hS (q ⋙ Over.forget V) hP
@@ -270,20 +272,20 @@ theorem isCartesianOnFlatAffineArrows_moduleSheafPushforward {t : 𝒵} (ht : Is
   have hsqS := hsq.map (BigFppfOver.toScheme B S hS)
   have h₁S := h₁.map (BigFppfOver.toScheme B S hS)
   have h₂S := h₂.map (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj w₁.left) := hw₁
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj w₂.left) := hw₂
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj t).left) := hT
-  have hx₁ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj x₁)) :=
-    IsAffine.of_isPullback h₁S
-  have hx₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj x₂)) :=
-    IsAffine.of_isPullback h₂S
-  have hψflat : Flat ((BigFppfOver.toScheme B S hS).map ((q ⋙ Over.forget V).map ψ)) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hsqS.flip
-      (show Flat ((BigFppfOver.toScheme B S hS).map φ.left) from hφ)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj w₁.left) := hw₁
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj w₂.left) := hw₂
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj t).left) := hT
+  have hx₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj x₁)) :=
+    AlgebraicGeometry.IsAffine.of_isPullback h₁S
+  have hx₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((q ⋙ Over.forget V).obj x₂)) :=
+    AlgebraicGeometry.IsAffine.of_isPullback h₂S
+  have hψflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ((q ⋙ Over.forget V).map ψ)) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hsqS.flip
+      (show AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map φ.left) from hφ)
   have hGψ := hG ψ hψflat hx₁ hx₂
   have := hx₁
   have := hx₂
-  have hpo := isPushout_appTop_of_isPullback hsqS.flip
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback hsqS.flip
   let R := (structureSheaf B S hS (Over.forget V) hV (etaleTopology B)
     (etaleTopology_le_topology B)).obj
   let R' := (structureSheaf B S hS (q ⋙ Over.forget V) hP (etaleTopology B)
@@ -311,9 +313,9 @@ theorem isCartesianOnFlatAffineArrows_moduleSheafPushforward {t : 𝒵} (ht : Is
 /-- `AlgebraicGeometry.Stack.isCartesianOnFlatAffineArrows_moduleSheafPushforward` for a source
 whose structure functor is only propositionally `q ⋙ Over.forget V`. -/
 theorem isCartesianOnFlatAffineArrows_moduleSheafPushforward_of_comp_eq
-    (p : 𝒵 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (hqp : q ⋙ Over.forget V = p)
-    {t : 𝒵} (ht : IsTerminal t) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t)))
-    (hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (p : 𝒵 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hqp : q ⋙ Over.forget V = p)
+    {t : 𝒵} (ht : IsTerminal t) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t)))
+    (hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (G : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hG : IsCartesianOnFlatAffineArrows.{u, u + 1, u, u} B S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B) G.val) :
@@ -346,13 +348,14 @@ end Transfer
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology
   wEqualsLocallyBijective_fppfAssociatedTopology
@@ -384,15 +387,15 @@ theorem sheafFlatBaseChangeModuleRule_fppfHigherDirectImage_zero
     fun _ _ φ hφ hx hy' => bijective_restrictionBaseChange_of_flat_freeModuleUniverse.{u, u + 1,
       u, u} B E h S hS Psq.pt.val.val.p Psq.pt.val.isFiberedInGroupoids G.val hG φ hφ hx hy'
   have hcart := isCartesianOnFlatAffineArrows_moduleSheafPushforward_of_comp_eq B S hS
-    (CatFiberedInGroupoids.homFunctor Psq.snd.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor Psq.snd.hom)
     (schemeStack.{u, w} B S hS V).val.isFiberedInGroupoids Psq.pt.val.val.p
-    Psq.pt.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor_comp_p Psq.snd.hom) ht
+    Psq.pt.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Psq.snd.hom) ht
     htaff hy G hGc
   let e₀ := (moduleSheafHigherDirectImageZeroIso.{u, u + 1, u, u + 1, u} B S hS Psq.pt.val.val.p
       (schemeStack.{u, w} B S hS V).val.val.p Psq.pt.val.isFiberedInGroupoids
       (schemeStack.{u, w} B S hS V).val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor Psq.snd.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p Psq.snd.hom) B.topology le_rfl).app G
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor Psq.snd.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Psq.snd.hom) B.topology le_rfl).app G
   have h₀ := fun {a b} (φ : a ⟶ b) hφ ha hb =>
     AlgebraicGeometry.Stack.bijective_restrictionBaseChange_of_iso.{u, u + 1}
       ((SheafOfModules.forget _).mapIso e₀.symm) φ.op (hcart φ hφ ha hb)
@@ -405,3 +408,4 @@ theorem sheafFlatBaseChangeModuleRule_fppfHigherDirectImage_zero
       ((SheafOfModules.forget _).mapIso e₁.symm) φ.op (h₀ φ hφ ha hb))
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

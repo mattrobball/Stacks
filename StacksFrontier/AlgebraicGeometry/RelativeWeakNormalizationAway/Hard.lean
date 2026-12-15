@@ -50,6 +50,7 @@ away from `r`, which is where `IsLocalization.Away.of_subalgebra` is used.
 * [Stacks Project, Tag 0H3K](https://stacks.math.columbia.edu/tag/0H3K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,6 +58,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B Af Bf : Type u} [CommRing A] [CommRing B] [CommRing Af] [CommRing Bf]
   [Algebra A B] [Algebra A Af] [Algebra Af Bf] [Algebra A Bf] [Algebra B Bf]
@@ -132,7 +134,7 @@ theorem mul_mem_relativeWeakNormalization (r : A) [IsLocalization.Away r Af]
     (hker : RingHom.ker (algebraMap A B) ≤ nilradical A) (C₀ : Subalgebra A B)
     (hCint : ∀ c ∈ C₀, _root_.IsIntegral A c) (D : Subalgebra Af Bf)
     (hD : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af D)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af D)).op))
     (hCD : ∀ c ∈ C₀, algebraMap B Bf c ∈ D)
     (hfrac : ∀ d : D, ∃ (n : ℕ) (c : B), c ∈ C₀ ∧
       (d : Bf) * algebraMap A Bf r ^ n = algebraMap B Bf c)
@@ -243,7 +245,7 @@ theorem mul_mem_relativeWeakNormalization (r : A) [IsLocalization.Away r Af]
         exact fun a => congrArg (fun q : Af →+* K => q a)
           (IsLocalization.ringHom_ext (Submonoid.powers r) key)
       rw [← hΦ, ← hΨ, ringHom_eq_of_universalHomeomorphism (algebraMap Af D) hD _ _ hAf]
-  have hC₁ : UniversalHomeomorphism (Scheme.Spec.map
+  have hC₁ : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (Algebra.adjoin A s))).op) :=
     universalHomeomorphism_specMap_of_isIntegral
       (ker_algebraMap_subalgebra_le_nilradical _ hker) huniq
@@ -257,17 +259,17 @@ power of `r` as denominator and a numerator in the relative weak normalization. 
 inclusion of Stacks 0H3K. -/
 theorem exists_pow_mul_mem_relativeWeakNormalization (r : A) [IsLocalization.Away r Af]
     [IsLocalization.Away (algebraMap A B r) Bf]
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (d : relativeWeakNormalization Af Bf) :
     ∃ (n : ℕ) (b : relativeWeakNormalization A B),
       (d : Bf) * algebraMap A Bf r ^ n = algebraMap B Bf (b : B) := by
   have hker := isDominant_specMap_iff_ker_le_nilradical.mp hdom
-  have hdomf : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af Bf)).op) :=
+  have hdomf : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Af Bf)).op) :=
     isDominant_specMap_iff_ker_le_nilradical.mpr
       (ker_algebraMap_localization_le_nilradical (B := B) r hker)
   have hD := relativeWeakNormalization_isUniversalHomeomorphism Af Bf hdomf
   have hintD : Algebra.IsIntegral Af (relativeWeakNormalization Af Bf) :=
-    algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp
+    algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp
       ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp hD).1)
   obtain ⟨n, c, hc, hd⟩ :=
     exists_pow_mul_mem_integralPreimage (A := A) (B := B) r (relativeWeakNormalization Af Bf) d
@@ -283,3 +285,4 @@ theorem exists_pow_mul_mem_relativeWeakNormalization (r : A) [IsLocalization.Awa
 end AlgebraicGeometry
 
 end
+end Stacks

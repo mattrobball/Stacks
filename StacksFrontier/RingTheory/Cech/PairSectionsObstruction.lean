@@ -85,7 +85,7 @@ differential.** If `ι` is a quasi-isomorphism in degree `j` from the complex wi
 `j` and the degree-`j` component of `ι` factors through a differential arriving in degree `j`,
 then `M` is a zero object: the homology of the target in degree `j` is at the same time an
 isomorphic image of `M` and killed by `ι`. -/
-theorem isZero_of_quasiIsoAt_single_of_eq_comp_d {C : Type*} [Category C] [Abelian C] {M : C}
+theorem _root_.Stacks.CochainComplex.isZero_of_quasiIsoAt_single_of_eq_comp_d {C : Type*} [Category C] [Abelian C] {M : C}
     {Y : CochainComplex C ℤ} {i j : ℤ}
     (ι : (HomologicalComplex.single C (ComplexShape.up ℤ) j).obj M ⟶ Y) [QuasiIsoAt ι j]
     (g : M ⟶ Y.X i)
@@ -111,7 +111,7 @@ theorem isZero_of_quasiIsoAt_single_of_eq_comp_d {C : Type*} [Category C] [Abeli
 
 /-- **The module form of the obstruction.** If the image of `1` under a quasi-isomorphism from
 `R[0]` to a complex of `R`-modules is a boundary, the ring `R` is the zero ring. -/
-theorem subsingleton_of_quasiIsoAt_single_self_of_boundary {R : Type u} [CommRing R]
+theorem _root_.Stacks.CochainComplex.subsingleton_of_quasiIsoAt_single_self_of_boundary {R : Type u} [CommRing R]
     {Y : CochainComplex (ModuleCat.{u} R) ℤ} {i : ℤ}
     (ι : (HomologicalComplex.single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of R R) ⟶ Y) [QuasiIsoAt ι 0] (y : Y.X i)
@@ -139,7 +139,7 @@ theorem subsingleton_of_quasiIsoAt_single_self_of_boundary {R : Type u} [CommRin
           rw [ModuleCat.comp_apply]
           rfl
   exact ModuleCat.isZero_iff_subsingleton.1
-    (isZero_of_quasiIsoAt_single_of_eq_comp_d ι _ key)
+    (Stacks.CochainComplex.isZero_of_quasiIsoAt_single_of_eq_comp_d ι _ key)
 
 end CochainComplex
 

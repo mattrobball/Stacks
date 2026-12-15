@@ -72,56 +72,56 @@ theorem symSectionsRingEquiv_ι (t : Γ(F, V)) :
   rw [h1]
   have h2 : ((Stacks.SymAlgSections.symPowersRingEquiv F hV).trans
       (Stacks.RelativeSpec.totalSectionsRingEquiv X _
-        (Scheme.Modules.symmetricAlgebra_mul_comm X F) hV)) (DirectSum.of _ 1 ⟨_, hmem⟩) =
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) hV)) (DirectSum.of _ 1 ⟨_, hmem⟩) =
       Stacks.RelativeSpec.totalSectionsRingEquiv X _
-        (Scheme.Modules.symmetricAlgebra_mul_comm X F) hV
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) hV
         (Stacks.SymAlgSections.symPowerIncl F hV 1 ⟨_, hmem⟩) :=
     congrArg (Stacks.RelativeSpec.totalSectionsRingEquiv X _
-      (Scheme.Modules.symmetricAlgebra_mul_comm X F) hV)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) hV)
       (Stacks.SymAlgSections.ofSymPowers_of F hV 1 _)
   refine h2.trans ?_
   have hg := Stacks.SymGraded.AffinePieces.symmetricAlgebraGen_app_eq F V t
   have h3 : Scheme.Modules.Hom.app (symGen F) V t =
       Stacks.RelativeSpec.totalSectionsRingEquiv X _
-        (Scheme.Modules.symmetricAlgebra_mul_comm X F) hV
-        (DirectSum.of (fun m : ℤ => (((Scheme.Modules.symmetricAlgebra X F).piece m).val.obj
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) hV
+        (DirectSum.of (fun m : ℤ => (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece m).val.obj
           (op V) : Type u)) (1 : ℤ)
-          ((Scheme.Modules.symmetricAlgebraGen X F).val.app (op V) t)) := rfl
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op V) t)) := rfl
   refine Eq.trans ?_ h3.symm
   refine congrArg (Stacks.RelativeSpec.totalSectionsRingEquiv X _
-    (Scheme.Modules.symmetricAlgebra_mul_comm X F) hV) ?_
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X F) hV) ?_
   refine (Stacks.SymAlgSections.symPowerIncl_apply F hV 1 _).trans ?_
   exact congrArg (DirectSum.of (fun m : ℤ =>
-    (((Scheme.Modules.symmetricAlgebra X F).piece m).val.obj (op V) : Type u)) (1 : ℤ)) hg.symm
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece m).val.obj (op V) : Type u)) (1 : ℤ)) hg.symm
 
 
 omit [F.IsQuasicoherent] in
 /-- The degree-one section of `t`, under `Sym(f)`. -/
 theorem symmetricAlgebraSheafMap_symGen {G : X.Modules} (f : F ⟶ G) (W : X.Opens)
     (t : Γ(F, W)) :
-    ((Scheme.Modules.symmetricAlgebraSheafMap X f).right.hom.app (op W)).hom
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f).right.hom.app (op W)).hom
         (Scheme.Modules.Hom.app (symGen F) W t) =
       Scheme.Modules.Hom.app (symGen G) W (Scheme.Modules.Hom.app f W t) := by
   have h := symGen_comp_symmetricAlgebraSheafMap f
   have h2 := congrArg (fun φ : F ⟶ Stacks.RelativeSpec.AlgebraSheaf.underlyingModule
-    (Scheme.Modules.symmetricAlgebraSheaf X G) => Scheme.Modules.Hom.app φ W t) h
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X G) => Scheme.Modules.Hom.app φ W t) h
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at h2
   exact h2
 
 /-- **`Sym_{Γ(X, V)}(Γ(ℱ, V)) ≅ Γ(V, Sym ℱ)` is natural in `ℱ`.** -/
 theorem symmetricAlgebraSheafMap_symSectionsRingEquiv {G : X.Modules} [G.IsQuasicoherent]
     (f : F ⟶ G) (x : SymmetricAlgebra Γ(X, V) Γ(F, V)) :
-    ((Scheme.Modules.symmetricAlgebraSheafMap X f).right.hom.app (op V)).hom
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f).right.hom.app (op V)).hom
         (Stacks.SymAlgSections.symSectionsRingEquiv F hV x) =
       Stacks.SymAlgSections.symSectionsRingEquiv G hV
         (SymmetricAlgebra.lift (SymmetricAlgebra.ι Γ(X, V) Γ(G, V) ∘ₗ
-          Scheme.Modules.sectionsLinearMap f V) x) := by
+          AlgebraicGeometry.Scheme.Modules.sectionsLinearMap f V) x) := by
   induction x using SymmetricAlgebra.induction with
   | algebraMap r =>
     rw [AlgHom.commutes, Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap,
       Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap]
     exact congrArg (fun φ => (φ.hom.app (op V)).hom r)
-      (Under.w (Scheme.Modules.symmetricAlgebraSheafMap X f))
+      (Under.w (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f))
   | ι t =>
     rw [symSectionsRingEquiv_ι, SymmetricAlgebra.lift_ι_apply, LinearMap.comp_apply,
       symSectionsRingEquiv_ι]
@@ -187,7 +187,7 @@ variable (N' N : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFre
 /-- The preimage of `V` in the vector bundle `N`, an affine open. -/
 def bundlePreimage : (dualVectorBundle N).affineOpens :=
   ⟨dualVectorBundleToBase N ⁻¹ᵁ V,
-    Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase X (dualSheaf N) ⟨V, hV⟩⟩
+    AlgebraicGeometry.Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase X (dualSheaf N) ⟨V, hV⟩⟩
 
 omit [F.IsQuasicoherent] in
 /-- **The ideal of `N'` in `N` over an affine open `V`** is generated, in the chart
@@ -198,21 +198,21 @@ theorem mem_ker_subbundleEmbedding_iff (inc : N' ⟶ N) [Epi (dualMap inc)]
     (y : Γ(dualVectorBundle N, (bundlePreimage hV N : (dualVectorBundle N).Opens))) :
     y ∈ (subbundleEmbedding N' N inc).ker.ideal (bundlePreimage hV N) ↔
       dualBundleChartEquiv hV N y ∈ Ideal.span (SymmetricAlgebra.ι Γ(X, V) Γ(dualSheaf N, V) ''
-        (LinearMap.ker (Scheme.Modules.sectionsLinearMap (dualMap inc) V) : Set _)) := by
+        (LinearMap.ker (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap inc) V) : Set _)) := by
   rw [Scheme.Hom.ker_apply, RingHom.mem_ker,
     ← Stacks.Chow.GenuineChern.ker_symAlgMap_eq_span
-      (Scheme.Modules.sectionsLinearMap (dualMap inc) V)
-      (surjective_app_of_epi_of_isAffineOpen (dualMap inc) hV), RingHom.mem_ker]
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap inc) V)
+      (AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen (dualMap inc) hV), RingHom.mem_ker]
   have h1 : ((pushforwardAlgebraMap (bundleMapOver (dualMap inc))).right.hom.app (op V)).hom y =
       ((bundleAlgebraIso (dualSheaf N')).inv.right.hom.app (op V)).hom
-        (((Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc)).right.hom.app (op V)).hom
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc)).right.hom.app (op V)).hom
           (((bundleAlgebraIso (dualSheaf N)).hom.right.hom.app (op V)).hom y)) := by
     rw [pushforwardAlgebraMap_bundleMapOver]
     rfl
   rw [pushforwardAlgebraMap_app _ V (preimage_le_preimage_preimage _ V)] at h1
   have hW : (bundleMapOver (dualMap inc)).left ⁻¹ᵁ
-      ((Scheme.Modules.vectorBundleOver X (F := dualSheaf N)).hom ⁻¹ᵁ V) =
-      (Scheme.Modules.vectorBundleOver X (F := dualSheaf N')).hom ⁻¹ᵁ V :=
+      ((AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N)).hom ⁻¹ᵁ V) =
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N')).hom ⁻¹ᵁ V :=
     congrArg (fun q => q ⁻¹ᵁ V) (Over.w (bundleMapOver (dualMap inc)))
   have hsec : (bundleAlgebraIso (dualSheaf N)).hom.right.hom.app (op V) y =
       Stacks.SymAlgSections.symSectionsRingEquiv (dualSheaf N) hV
@@ -234,7 +234,7 @@ theorem mem_ker_subbundleEmbedding_iff (inc : N' ⟶ N) [Epi (dualMap inc)]
     change (algebraSheafIsoRingEquiv (bundleAlgebraIso (dualSheaf N')) V).symm
       (Stacks.SymAlgSections.symSectionsRingEquiv (dualSheaf N') hV _) = 0
     have h0' : (SymmetricAlgebra.lift (SymmetricAlgebra.ι Γ(X, V) Γ(dualSheaf N', V) ∘ₗ
-        Scheme.Modules.sectionsLinearMap (dualMap inc) V)) (bundleChartEquiv (dualSheaf N) hV y)
+        AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap inc) V)) (bundleChartEquiv (dualSheaf N) hV y)
         = 0 := h0
     rw [h0', map_zero, map_zero]
 
@@ -285,8 +285,8 @@ omit [F.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{
 include hS in
 /-- The dual sequence is short exact on the sections over an affine open. -/
 theorem exact_sections_dual :
-    Function.Exact (Scheme.Modules.sectionsLinearMap (dualMap pr) V)
-      (Scheme.Modules.sectionsLinearMap (dualMap inc) V) := by
+    Function.Exact (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap pr) V)
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap inc) V) := by
   intro y
   constructor
   · exact SheafOfModules.exists_of_shortExact_sections hS (op V) y
@@ -341,7 +341,7 @@ private theorem dualBundleChartEquiv_cosectionFn {N E : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] (pr : N ⟶ E)
     (m : Γ(dualSheaf E, V)) :
     dualBundleChartEquiv hV N (subbundleCosectionFn N E pr m) =
-      SymmetricAlgebra.ι _ _ (Scheme.Modules.sectionsLinearMap (dualMap pr) V m) :=
+      SymmetricAlgebra.ι _ _ (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap pr) V m) :=
   ((dualBundleChartEquiv hV N).eq_symm_apply).mp
     (bundleChartEquiv_symm_ι (dualSheaf N) hV _).symm
 
@@ -359,7 +359,7 @@ theorem ker_subbundleEmbedding_ideal_eq_span [Epi (dualMap inc)]
     (exact_sections_dual N' N E inc pr w hS).linearMap_ker_eq,
     span_image_range_eq_span_range_basis _ _ bK]
   have hspan : Ideal.span (Set.range fun j => SymmetricAlgebra.ι Γ(X, V) Γ(dualSheaf N, V)
-      (Scheme.Modules.sectionsLinearMap (dualMap pr) V (bK j))) =
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap pr) V (bK j))) =
       (Ideal.span (Set.range fun j => subbundleCosectionFn N E pr (bK j))).map
         ((dualBundleChartEquiv hV N) : _ →+* _) := by
     rw [Ideal.map_span, ← Set.range_comp]
@@ -399,7 +399,7 @@ omit [F.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{
 element `ι` of the image of `m` under `dualMap pr`. -/
 theorem dualBundleChartEquiv_subbundleCosectionFn (m : Γ(dualSheaf E, V)) :
     dualBundleChartEquiv hV N (subbundleCosectionFn N E pr m) =
-      SymmetricAlgebra.ι _ _ (Scheme.Modules.sectionsLinearMap (dualMap pr) V m) :=
+      SymmetricAlgebra.ι _ _ (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap pr) V m) :=
   dualBundleChartEquiv_cosectionFn hV pr m
 
 omit [F.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] in
@@ -415,10 +415,10 @@ theorem exists_polyEquiv {e r' : ℕ} (bK : Module.Basis (Fin e) Γ(X, V) Γ(dua
       ∀ a, χ ((dualVectorBundleToBase N).app V a) = MvPolynomial.C a := by
   have := hS.epi_g
   have := hS.mono_f
-  have hf : Function.Injective (Scheme.Modules.sectionsLinearMap (dualMap pr) V) :=
+  have hf : Function.Injective (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap pr) V) :=
     SheafOfModules.injective_of_mono_sections (dualMap pr) hS.mono_f (op V)
-  have hg : Function.Surjective (Scheme.Modules.sectionsLinearMap (dualMap inc) V) :=
-    surjective_app_of_epi_of_isAffineOpen (dualMap inc) hV
+  have hg : Function.Surjective (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (dualMap inc) V) :=
+    AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen (dualMap inc) hV
   let b := basisOfExact _ _ hf hg (exact_sections_dual N' N E inc pr w hS) bK bP
   refine ⟨(dualBundleChartEquiv hV N).trans (SymmetricAlgebra.equivMvPolynomial b).toRingEquiv,
     fun j => ?_, fun a => ?_⟩
@@ -445,7 +445,7 @@ theorem exists_isRegular_stalk_comap_subbundle (e r' : ℕ)
       rs.length = e ∧
       RingTheory.Sequence.IsRegular
         ((I.comap (dualVectorBundleToBase N)).subscheme.presheaf.stalk t) rs ∧
-      Ideal.ofList rs = (IdealSheafData.stalk (subbundleEmbedding N' N inc).ker
+      Ideal.ofList rs = (AlgebraicGeometry.IdealSheafData.stalk (subbundleEmbedding N' N inc).ker
         ((I.comap (dualVectorBundleToBase N)).subschemeι t)).map
           ((I.comap (dualVectorBundleToBase N)).subschemeι.stalkMap t).hom := by
   have := hS.epi_g
@@ -472,7 +472,7 @@ theorem exists_isRegular_stalk_comap_subbundle (e r' : ℕ)
       (algebraMap Γ(dualVectorBundle N, p ⁻¹ᵁ V) ((dualVectorBundle N).presheaf.stalk x)) =
       RingHom.ker (T.subschemeι.stalkMap t).hom := by
     rw [ker_stalkMap_subschemeι_eq_stalk, AlgebraicGeometry.stalk_comap,
-      IdealSheafData.stalk_eq_map_germ I (p x) ⟨V, hV⟩ hxV, Ideal.map_map, Ideal.map_map]
+      AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I (p x) ⟨V, hV⟩ hxV, Ideal.map_map, Ideal.map_map]
     congr 1
     exact (congrArg CommRingCat.Hom.hom (Scheme.Hom.germ_stalkMap p V x hxV)).symm
   let e1 := (Ideal.quotEquivOfEq hK).trans
@@ -485,14 +485,14 @@ theorem exists_isRegular_stalk_comap_subbundle (e r' : ℕ)
   set gs : Fin e → T.subscheme.presheaf.stalk t := fun j => (T.subschemeι.stalkMap t).hom
     ((dualVectorBundle N).presheaf.germ (p ⁻¹ᵁ V) x hxV' (subbundleCosectionFn N E pr (bK j)))
     with hgs
-  have hstalk : IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x =
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x =
       Ideal.span (Set.range fun j => (dualVectorBundle N).presheaf.germ (p ⁻¹ᵁ V) x hxV'
         (subbundleCosectionFn N E pr (bK j))) := by
-    rw [IdealSheafData.stalk_eq_map_germ _ x (bundlePreimage hV N) hxV',
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x (bundlePreimage hV N) hxV',
       ker_subbundleEmbedding_ideal_eq_span hV N' N E inc pr w hS bK]
     exact (Ideal.map_span _ _).trans (congrArg Ideal.span (Set.range_comp _ _).symm)
   have hofList : Ideal.ofList (List.ofFn gs) =
-      (IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x).map
+      (AlgebraicGeometry.IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x).map
         (T.subschemeι.stalkMap t).hom := by
     rw [hstalk, Ideal.map_span, ← Set.range_comp]
     change Ideal.span {r | r ∈ List.ofFn gs} = _
@@ -510,8 +510,8 @@ theorem exists_isRegular_stalk_comap_subbundle (e r' : ℕ)
   rw [← hgs'] at hr
   have hr' : r ∈ Ideal.ofList (List.ofFn gs) := Ideal.subset_span hr
   rw [hofList] at hr'
-  have hne : IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x ≠ ⊤ :=
-    fun h => ((IdealSheafData.stalk_eq_top_iff_not_mem_support _ x).mp h) ht
+  have hne : AlgebraicGeometry.IdealSheafData.stalk (subbundleEmbedding N' N inc).ker x ≠ ⊤ :=
+    fun h => ((AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support _ x).mp h) ht
   refine (Ideal.map_le_of_le_comap ?_) hr'
   refine (IsLocalRing.le_maximalIdeal hne).trans ?_
   intro z hz

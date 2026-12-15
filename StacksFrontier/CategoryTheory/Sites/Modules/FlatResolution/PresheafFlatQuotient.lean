@@ -78,7 +78,6 @@ universe v u w z
 
 namespace Stacks.SheafOfModules.FlatResolution
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
 open Stacks.Sites.OverModules (overRingPresheaf presheafModuleAdjunctionsOver
   extensionObjLinearEquivDirectSum extensionFormula)
 

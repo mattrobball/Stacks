@@ -97,15 +97,17 @@ introduced.
 * [Stacks Project, Tag 0AY6](https://stacks.math.columbia.edu/tag/0AY6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive ReflexiveCoherentModules
   reflexiveCoherentEquivalence)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] schemePicardGroupAddCommGroup
 
@@ -115,9 +117,9 @@ attribute [local instance] schemePicardGroupAddCommGroup
 [Stacks, Tag 0EBJ]**, on a locally Noetherian normal scheme: the codimension of the closure of a
 point is its coheight, which is the Krull dimension of its local ring, and a normal local ring of
 dimension at least two has depth at least two. -/
-theorem two_le_depth_stalk_of_notMem_of_two_le_codimension {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsNormal X] (U : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+theorem two_le_depth_stalk_of_notMem_of_two_le_codimension {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (U : X.Opens)
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) := fun x hx =>
@@ -129,22 +131,22 @@ theorem two_le_depth_stalk_of_notMem_of_two_le_codimension {X : Scheme.{u}}
 /-- **Two coherent reflexive modules isomorphic over an open whose complement has depth at least
 two are isomorphic.**  Restriction to such an open is an equivalence of the categories of coherent
 reflexive modules by [Stacks, Tag 0EBJ], and an equivalence reflects isomorphisms. -/
-theorem nonempty_iso_of_nonempty_restrict_iso {X : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X] (U : X.Opens)
+theorem nonempty_iso_of_nonempty_restrict_iso {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (M N : X.Modules) (hM : _root_.SheafOfModules.IsCoherent M) (hMr : IsReflexive M)
-    (hN : _root_.SheafOfModules.IsCoherent N) (hNr : IsReflexive N)
+    (M N : X.Modules) (hM : Root.SheafOfModules.IsCoherent M) (hMr : IsReflexive M)
+    (hN : Root.SheafOfModules.IsCoherent N) (hNr : IsReflexive N)
     (h : Nonempty (M.restrict U.ι ≅ N.restrict U.ι)) :
     Nonempty (M ≅ N) := by
   obtain ⟨e, n, -⟩ := reflexiveCoherentEquivalence X U hdepth
   obtain ⟨φ⟩ := h
   let a : ReflexiveCoherentModules X := ⟨M, ⟨hM, hMr⟩⟩
   let b : ReflexiveCoherentModules X := ⟨N, ⟨hN, hNr⟩⟩
-  have pU : (Scheme.Modules.pullback U.ι).obj M ≅ (Scheme.Modules.pullback U.ι).obj N :=
-    ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ φ ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback U.ι).app N
+  have pU : (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj N :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ φ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app N
   exact ⟨(ObjectProperty.ι _).mapIso (e.unitIso.app a ≪≫
     e.inverse.mapIso (ObjectProperty.isoMk _ (n.app a ≪≫ pU ≪≫ (n.app b).symm)) ≪≫
     (e.unitIso.app b).symm)⟩
@@ -164,22 +166,22 @@ itself asserts — between `Cl(X)` and the group of isomorphism classes of rank 
 reflexive `𝒪_X`-modules — is **not** proved here and no declaration claims it; see the
 implementation notes for what is missing. -/
 @[stacks 0EBM "the injectivity clause, with the two modules compared directly"]
-theorem nonempty_iso_of_weilDivisorClassOfInvertibleSheaf_restrict_eq {X : Scheme.{u}}
-    [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (U : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
-    (M N : X.Modules) (hM : _root_.SheafOfModules.IsCoherent M) (hMr : IsReflexive M)
-    (hN : _root_.SheafOfModules.IsCoherent N) (hNr : IsReflexive N)
+theorem nonempty_iso_of_weilDivisorClassOfInvertibleSheaf_restrict_eq {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (U : X.Opens)
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
+    (M N : X.Modules) (hM : Root.SheafOfModules.IsCoherent M) (hMr : IsReflexive M)
+    (hN : Root.SheafOfModules.IsCoherent N) (hNr : IsReflexive N)
     [hMU : SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
       (M.restrict U.ι)]
     [hNU : SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
       (N.restrict U.ι)]
-    (hc : haveI : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-      haveI : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+    (hc : haveI : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+      haveI : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
       weilDivisorClassOfInvertibleSheaf U.toScheme (M.restrict U.ι) =
         weilDivisorClassOfInvertibleSheaf U.toScheme (N.restrict U.ι)) :
     Nonempty (M ≅ N) := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   have : IsNormal U.toScheme := isNormal_of_isOpenImmersion U.ι
   have hMU' : Stacks.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property (M.restrict U.ι) :=
@@ -199,3 +201,4 @@ theorem nonempty_iso_of_weilDivisorClassOfInvertibleSheaf_restrict_eq {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

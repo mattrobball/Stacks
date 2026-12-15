@@ -53,13 +53,15 @@ families.
 * [Stacks Project, Tag 00VX](https://stacks.math.columbia.edu/tag/00VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The presieve-level form of **Stacks Project, Tag 055V**: a jointly surjective family of
 smooth morphisms to `X`, presented as a covering presieve, is refined by a jointly surjective
@@ -67,25 +69,26 @@ family of étale morphisms to `X`.
 
 This is `AlgebraicGeometry.exists_etale_cover_refining_smooth_cover` with the indexing of the
 families forgotten, which is the form the comparison of generated topologies needs. -/
-theorem exists_etale_refinement_of_mem_smoothPrecoverage {X : Scheme.{u}} (R : Presieve X)
-    (hR : R ∈ Scheme.precoverage (@Smooth.{u}) X) :
-    ∃ R' ∈ Scheme.etalePrecoverage.{u} X, Presieve.FactorsThru R' R := by
-  let 𝒰 : X.Cover.{u + 1} (Scheme.precoverage (@Smooth.{u})) :=
+theorem exists_etale_refinement_of_mem_smoothPrecoverage {X : AlgebraicGeometry.Scheme.{u}} (R : Presieve X)
+    (hR : R ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) X) :
+    ∃ R' ∈ AlgebraicGeometry.Scheme.etalePrecoverage.{u} X, Presieve.FactorsThru R' R := by
+  let 𝒰 : X.Cover.{u + 1} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) :=
     { toPreZeroHypercover := R.preZeroHypercover
       mem₀ := by rwa [Presieve.presieve₀_preZeroHypercover] }
   obtain ⟨𝒱, ⟨φ⟩⟩ := exists_etale_cover_refining_smooth_cover 𝒰
   refine ⟨𝒱.toPreZeroHypercover.presieve₀, 𝒱.mem₀, ?_⟩
-  have h := φ.factorsThru_presieve₀
+  have h := (CategoryTheory.PreZeroHypercover.Hom.factorsThru_presieve₀ φ)
   rwa [show 𝒰.toPreZeroHypercover.presieve₀ = R from
     Presieve.presieve₀_preZeroHypercover R] at h
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- An étale morphism of schemes is smooth, so an étale covering family is a smooth covering
 family. -/
 theorem etalePrecoverage_le_smoothPrecoverage :
-    etalePrecoverage.{u} ≤ precoverage (@Smooth.{u}) :=
-  precoverage_mono fun _ _ f hf => by let : Etale f := hf; infer_instance
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u} ≤ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) :=
+  AlgebraicGeometry.Scheme.precoverage_mono fun _ _ f hf => by let : AlgebraicGeometry.Etale f := hf; infer_instance
 
 /-- **The smooth and étale topologies on the category of schemes are equal.**
 
@@ -94,8 +97,8 @@ The inclusion `étale ≤ smooth` holds because an étale morphism is smooth; th
 mutual refinement of precoverages gives equality of the generated topologies
 (`CategoryTheory.Precoverage.toGrothendieck_eq_of_refines`), no descent argument is needed. -/
 theorem grothendieckTopology_smooth_eq_etaleTopology :
-    grothendieckTopology (@Smooth.{u}) = etaleTopology.{u} :=
-  Precoverage.toGrothendieck_eq_of_refines _ _
+    AlgebraicGeometry.Scheme.grothendieckTopology (@AlgebraicGeometry.Smooth.{u}) = AlgebraicGeometry.Scheme.etaleTopology.{u} :=
+  CategoryTheory.Precoverage.toGrothendieck_eq_of_refines _ _
     (fun _ R hR => exists_etale_refinement_of_mem_smoothPrecoverage R hR)
     fun _ R hR => ⟨R, etalePrecoverage_le_smoothPrecoverage _ hR,
       Presieve.factorsThru_of_le _ _ le_rfl⟩
@@ -103,16 +106,16 @@ theorem grothendieckTopology_smooth_eq_etaleTopology :
 /-- The étale topology on schemes is the smooth one, stated in the direction in which the
 rewrite is usually wanted. -/
 theorem etaleTopology_eq_grothendieckTopology_smooth :
-    etaleTopology.{u} = grothendieckTopology (@Smooth.{u}) :=
+    AlgebraicGeometry.Scheme.etaleTopology.{u} = AlgebraicGeometry.Scheme.grothendieckTopology (@AlgebraicGeometry.Smooth.{u}) :=
   grothendieckTopology_smooth_eq_etaleTopology.symm
 
 /-- A presheaf on schemes is a sheaf for the smooth topology exactly when it is a sheaf for the
 étale topology. Unlike the corresponding statement obtained from Stacks 00VX alone, this is a
 consequence of an equality of topologies, so it holds for sheaves valued in any category. -/
 theorem isSheaf_smooth_iff_isSheaf_etale {A : Type*} [Category A]
-    (P : Scheme.{u}ᵒᵖ ⥤ A) :
-    Presheaf.IsSheaf (grothendieckTopology (@Smooth.{u})) P ↔
-      Presheaf.IsSheaf etaleTopology.{u} P := by
+    (P : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ A) :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.grothendieckTopology (@AlgebraicGeometry.Smooth.{u})) P ↔
+      Presheaf.IsSheaf AlgebraicGeometry.Scheme.etaleTopology.{u} P := by
   rw [grothendieckTopology_smooth_eq_etaleTopology]
 
 end Scheme
@@ -120,3 +123,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

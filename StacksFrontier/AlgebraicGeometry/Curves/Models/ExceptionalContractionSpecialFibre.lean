@@ -66,28 +66,28 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 /-- The target of a contraction of an exceptional curve over `Spec R` is at-worst-nodal. -/
 private theorem isAtWorstNodal_of_contraction {X X' : Scheme.{u}} {p : X ⟶ Spec (.of R)}
     {p' : X' ⟶ Spec (.of R)} (D : X.IdealSheafData) (k : Type u) [Field k]
-    (eE : projectiveLineProj k ≅ D.subscheme) (hE : D.IsExceptionalCurveOfFirstKind k eE)
-    (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (hp : IsAtWorstNodalOfRelativeDimensionOne p) (hbp : b ≫ p' = p) :
-    IsAtWorstNodalOfRelativeDimensionOne p' := by
+    (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k eE))
+    (b : X ⟶ X') (hb : AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
+    (hp : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) (hbp : b ≫ p' = p) :
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p' := by
   obtain ⟨f', hf', hn⟩ :=
-    isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptionalCurve D k eE hE b hb _ hp
-  obtain ⟨_, -, huniq⟩ := exists_factor_of_contraction D k eE b hb (A := R) _
+    AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptionalCurve D k eE hE b hb _ hp
+  obtain ⟨_, -, huniq⟩ := AlgebraicGeometry.exists_factor_of_contraction D k eE b hb (A := R) _
   rw [← (huniq _ hf').trans (huniq _ hbp).symm]
   exact hn
 
 /-- The centre of a contraction of an exceptional curve lies over the closed point of `Spec R`. -/
 private theorem image_eq_closedPoint_of_contraction {X X' : Scheme.{u}} {p : X ⟶ Spec (.of R)}
     {p' : X' ⟶ Spec (.of R)} (D : X.IdealSheafData) (k : Type u) [Field k]
-    (eE : projectiveLineProj k ≅ D.subscheme) (hE : D.IsExceptionalCurveOfFirstKind k eE)
+    (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k eE))
     (b : X ⟶ X') (z : X') (hz : IsClosed ({z} : Set X'))
     (hD : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
-    (hp : IsAtWorstNodalOfRelativeDimensionOne p) (hbp : b ≫ p' = p) :
+    (hp : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) (hbp : b ≫ p' = p) :
     p' z = closedPoint R := by
-  have := isIntegral_subscheme_of_iso_projectiveLineProj D k eE
+  have := AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D k eE
   obtain ⟨x₀⟩ : Nonempty D.subscheme := inferInstance
-  exact eq_closedPoint_of_isEffectiveCartierDivisor D hE.1 b z hz hD p hp p' hbp x₀
-    (topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj D k eE x₀)
+  exact AlgebraicGeometry.eq_closedPoint_of_isEffectiveCartierDivisor D hE.1 b z hz hD p hp p' hbp x₀
+    (AlgebraicGeometry.topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj D k eE x₀)
 
 omit [IsFractionRing R K] in
 /-- **The contractions of [Stacks, Tag 0CD9] on special fibres.** Let `g : X ⟶ Y` be a sequence
@@ -98,7 +98,7 @@ special fibres `Xₛ`, `Yₛ` (cartesian squares over `Spec κ ⟶ Spec R`) and 
 `i > 0`. -/
 theorem ExceptionalContractionSequence.specialFibre {C : Scheme.{u}} {c : C ⟶ Spec (.of K)}
     {X Y : Scheme.{u}} {p : X ⟶ Spec (.of R)} {q : Y ⟶ Spec (.of R)} {g : X ⟶ Y}
-    (hs : ExceptionalContractionSequence c p q g) (hp : IsAtWorstNodalOfRelativeDimensionOne p) :
+    (hs : ExceptionalContractionSequence c p q g) (hp : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom) ∧
     ∀ {Xs : Scheme.{u}} {jX : Xs ⟶ X}
       {gX : Xs ⟶ Spec ((Spec (.of R)).residueField (closedPoint R))},
@@ -130,18 +130,18 @@ theorem ExceptionalContractionSequence.specialFibre {C : Scheme.{u}} {c : C ⟶ 
     have : IsProper p' := hproper
     have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace p'
     have hpz := image_eq_closedPoint_of_contraction D k eE hE b z hz hD hp hbp
-    have : Flat p' := flat hp'.1.1
-    have : Flat p := flat hp.1.1
-    have hblp : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) ≫ p' =
+    have : Flat p' := AlgebraicGeometry.flat hp'.1.1
+    have : Flat p := AlgebraicGeometry.flat hp.1.1
+    have hblp : AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) ≫ p' =
         ε.inv ≫ p := by
       rw [← hbp, ← hε, Category.assoc, Iso.inv_hom_id_assoc]
-    have : Flat (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) ≫
+    have : Flat (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) ≫
         p') := by rw [hblp]; infer_instance
     have := Stacks.SemistableReduction.isReduced_fiber_of_isAtWorstNodal p' hp' (closedPoint R)
     have hObl := isIso_unitToPushforwardObjUnit_blowUpToBase_point p' z hz hpz
     have := surjective_blowUpToBase_point p' z hz hpz
-    have : CompactSpace (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X'))) :=
-      QuasiCompact.compactSpace_of_compactSpace (blowUpToBase _)
+    have : CompactSpace (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X'))) :=
+      QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.blowUpToBase _)
     have hOb : IsIso (SheafOfModules.unitToPushforwardObjUnit b.toRingCatSheafHom) := by
       rw [← hε]
       exact Stacks.SemistableReduction.isIso_unitToPushforwardObjUnit_comp_of_acyclic _ _
@@ -151,7 +151,7 @@ theorem ExceptionalContractionSequence.specialFibre {C : Scheme.{u}} {c : C ⟶ 
         b) := by
       rw [← hε]
       exact isZero_firstDirectImageStructureSheaf_isoHom_comp ε.hom _
-        (isZero_rightDerivedPlus_one_pushforward_blowUp_pointIdeal z hz hdim2)
+        (AlgebraicGeometry.isZero_rightDerivedPlus_one_pushforward_blowUp_pointIdeal z hz hdim2)
     have : Surjective b := by rw [← hε]; infer_instance
     have : IsProper b := by rw [← hε]; infer_instance
     have hdim : ∀ y, topologicalKrullDim (b.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := fun y =>
@@ -164,14 +164,14 @@ theorem ExceptionalContractionSequence.specialFibre {C : Scheme.{u}} {c : C ⟶ 
       fun {Xs jX gX} hXs {Ys jY gY} hYs {gs} h1 h2 => ?_⟩
     let t' := IsPullback.of_hasPullback p'
       ((Spec (.of R)).fromSpecResidueField (closedPoint R))
-    let bs : Xs ⟶ pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) :=
+    let bs : Xs ⟶ Limits.pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) :=
       pullback.lift (jX ≫ b) gX (by rw [Category.assoc, hbp, hXs.w])
     have hbs₁ : bs ≫ pullback.fst _ _ = jX ≫ b := pullback.lift_fst _ _ _
     have hbs₂ : bs ≫ pullback.snd _ _ = gX := pullback.lift_snd _ _ _
     have sqb : IsPullback jX bs b (pullback.fst _ _) :=
       IsPullback.of_bot (by rw [hbs₂, hbp]; exact hXs) hbs₁.symm t'
     have hg'q : g' ≫ q = p' := comp_eq_of_exceptionalContractionSequence rest
-    let rs : pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) ⟶ Ys :=
+    let rs : Limits.pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) ⟶ Ys :=
       hYs.lift (pullback.fst _ _ ≫ g') (pullback.snd _ _) (by
         rw [Category.assoc, hg'q, t'.w])
     obtain ⟨hOr, hRr⟩ := hs' t' hYs (hYs.lift_fst _ _ _) (hYs.lift_snd _ _ _)
@@ -179,19 +179,19 @@ theorem ExceptionalContractionSequence.specialFibre {C : Scheme.{u}} {c : C ⟶ 
       (by rw [h1, Category.assoc, hYs.lift_fst, ← Category.assoc bs, hbs₁, Category.assoc])
       (by rw [h2, Category.assoc, hYs.lift_snd, hbs₂])
     subst hgs
-    have : IsReduced (pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R))) :=
+    have : AlgebraicGeometry.IsReduced (Limits.pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R))) :=
       Stacks.SemistableReduction.isReduced_fiber_of_isAtWorstNodal p' hp' (closedPoint R)
     have : Surjective bs := MorphismProperty.of_isPullback sqb inferInstance
     have : IsProper bs := MorphismProperty.of_isPullback sqb inferInstance
     have : IsProper (pullback.snd p' ((Spec (.of R)).fromSpecResidueField (closedPoint R))) :=
       MorphismProperty.of_isPullback t' inferInstance
     have : CompactSpace
-        (pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) : Scheme.{u}) :=
+        (Limits.pullback p' ((Spec (.of R)).fromSpecResidueField (closedPoint R)) : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.snd p' _)
     have hOs :=
       Stacks.AlgebraicGeometry.TopDegreeBaseChange.isIso_unitToPushforwardObjUnit_of_isPullback
         b sqb hdim hR1b (h0 := by
-          have : IsIso (Scheme.Modules.unitToPushforwardUnit b) := hOb
+          have : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit b) := hOb
           infer_instance)
     have hRs :=
       Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerived_of_isPullback b sqb hdim hR1b
@@ -203,7 +203,7 @@ each blowup lying over the closed point of `Spec R`. -/
 theorem ExceptionalContractionSequence.isIso_genericFiberMapOfHomOver {C : Scheme.{u}}
     {c : C ⟶ Spec (.of K)} {X Y : Scheme.{u}} {p : X ⟶ Spec (.of R)} {q : Y ⟶ Spec (.of R)}
     {g : X ⟶ Y} (hs : ExceptionalContractionSequence c p q g)
-    (hp : IsAtWorstNodalOfRelativeDimensionOne p) :
+    (hp : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
     IsIso (genericFiberMapOfHomOver (K := K) p q g
       (comp_eq_of_exceptionalContractionSequence hs)) := by
   induction hs with
@@ -227,8 +227,8 @@ theorem ExceptionalContractionSequence.isIso_genericFiberMapOfHomOver {C : Schem
       exact closedPoint_notMem_range_genericPointInclusion (K := K) hx'
     have hres : IsIso (b ∣_ (p' ⁻¹ᵁ (genericPointInclusion R K).opensRange)) := by
       rw [← hε, morphismRestrict_comp]
-      have h₂ := isIso_blowUpToBase_restrict_of_subset_compl_support _ _ hU
-      have h₁ : IsIso (ε.hom ∣_ (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      have h₂ := AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support _ _ hU
+      have h₁ : IsIso (ε.hom ∣_ (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
           (⟨{z}, hz⟩ : Closeds X')) ⁻¹ᵁ p' ⁻¹ᵁ (genericPointInclusion R K).opensRange)) :=
         IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms Scheme)
           (inferInstanceAs (IsIso ε.hom)) _

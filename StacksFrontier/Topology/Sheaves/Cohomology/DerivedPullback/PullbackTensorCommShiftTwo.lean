@@ -104,7 +104,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 /-! ### The two data that have to be seated before the spellings are bridged
 
@@ -174,7 +174,7 @@ def curriedPullbackOfTensor_commShift₂Int : (curriedPullbackOfTensor f).CommSh
   haveI := Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift f
   haveI := derivedPullbackAdditive f
   haveI := derivedTensorCommShift₂Int Y
-  Functor.CommShift₂.postcompInt
+  CategoryTheory.Functor.CommShift₂.postcompInt
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f)
 
@@ -194,7 +194,7 @@ def curryPullbackOfTensorIso :
 def curryPullbackOfTensor_commShift₂Int :
     (Functor.curry.obj (pullbackOfTensor f)).CommShift₂Int :=
   haveI := curriedPullbackOfTensor_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryPullbackOfTensorIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryPullbackOfTensorIso f)
 
 /-! ### `Lf^*(-) ⊗^L Lf^*(-)`, curried -/
 
@@ -237,7 +237,7 @@ variables. -/
 def curryTensorOfPullbacks_commShift₂Int :
     (Functor.curry.obj (tensorOfPullbacks f)).CommShift₂Int :=
   haveI := curriedTensorOfPullbacks_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryTensorOfPullbacksIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryTensorOfPullbacksIso f)
 
 /-! ### The same two bifunctors over the K-flat models
 
@@ -318,7 +318,7 @@ variables.** -/
 def curryModelsPullbackOfTensor_commShift₂Int :
     (Functor.curry.obj (kFlatQPair (Y := Y) ⋙ pullbackOfTensor f)).CommShift₂Int :=
   haveI := curriedModelsPullbackOfTensor_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryModelsPullbackOfTensorIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryModelsPullbackOfTensorIso f)
 
 /-- **The target bifunctor of `modelsComparison`, curried, commutes with the shifts in both
 variables.** -/
@@ -326,7 +326,7 @@ variables.** -/
 def curryModelsTensorOfPullbacks_commShift₂Int :
     (Functor.curry.obj (kFlatQPair (Y := Y) ⋙ tensorOfPullbacks f)).CommShift₂Int :=
   haveI := curriedModelsTensorOfPullbacks_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryModelsTensorOfPullbacksIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryModelsTensorOfPullbacksIso f)
 
 /-! ### What the proof of the statement below still needs
 

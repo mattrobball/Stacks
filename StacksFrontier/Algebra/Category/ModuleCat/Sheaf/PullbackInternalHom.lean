@@ -20,7 +20,7 @@ For a morphism of ringed spaces `f : X ⟶ Y` and a sheaf of `𝒪_Y`-modules `F
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.InternalHom Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.InternalHom Stacks.RingedSpace
 
 universe u
 

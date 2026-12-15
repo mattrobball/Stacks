@@ -43,17 +43,19 @@ false without additional hypotheses in the inseparable, nonexcellent case.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 universe uA uB uK uL uK₁ uK₂ uR uC uS uR' uS' uT uX
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace ReducedTensorTower
 
 end ReducedTensorTower
 
-open _root_.ReducedTensorTower in
+open _root_.Stacks.ReducedTensorTower in
 private theorem reductionMap_bijective_of_surjective_of_ker_le
     {R : Type uR} {A : Type uA} {B : Type uB}
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
@@ -75,7 +77,7 @@ private theorem reductionMap_bijective_of_surjective_of_ker_le
     obtain ⟨x, rfl⟩ := hf y
     exact ⟨Ideal.Quotient.mk _ x, rfl⟩
 
-open _root_.ReducedTensorTower in
+open _root_.Stacks.ReducedTensorTower in
 private theorem ker_rTensor_mk_nilradical_le
     {R : Type uR} {A : Type uA} {C : Type uC}
     [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C] :
@@ -88,7 +90,7 @@ private theorem ker_rTensor_mk_nilradical_le
   rw [RingHom.mem_ker, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem] at hx
   exact (mem_nilradical.mp hx).map _
 
-open _root_.ReducedTensorTower in
+open _root_.Stacks.ReducedTensorTower in
 /-- Reducing before or after a base change gives the same reduced ring. -/
 private noncomputable def reductionTensorReductionEquiv
     (R : Type uR) (A : Type uA) (C : Type uC)
@@ -99,7 +101,7 @@ private noncomputable def reductionTensorReductionEquiv
       (Algebra.TensorProduct.map_surjective _ _ (Ideal.Quotient.mkₐ_surjective R _)
         (fun c => ⟨c, rfl⟩)) ker_rTensor_mk_nilradical_le)
 
-open _root_.ReducedTensorTower
+open _root_.Stacks.ReducedTensorTower
 
 section Tower
 variable (R : Type uR) (S : Type uS) (A : Type uA) (T : Type uT) (X : Type uX)
@@ -790,3 +792,4 @@ theorem exists_isSolution_of_tower
   exact formallySmooth_integralClosure_localRingHom R S K₁ F K₂ T M hM eT heF heC
     f₂ (fun _ => rfl) q₂ q rfl p rfl hφinj (hD₁ q inferInstance)
 end IsDiscreteValuationRing
+end Stacks

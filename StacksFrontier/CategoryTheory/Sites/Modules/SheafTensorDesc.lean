@@ -37,11 +37,13 @@ which is why the large-universe structure is needed.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory Limits
 
 universe w v₁ u₁ u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open MonoidalClosed Enriched.FunctorCategory in
 /-- **The morphisms of presheaves of `R`-modules inverted by sheafification form a monoidal
@@ -68,6 +70,7 @@ theorem isMonoidal_W_lifted {C : Type u₁} [Category.{v₁} C] (R : Type u) [Co
 end ModuleCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Type u} [CommRing R]
 
@@ -94,7 +97,7 @@ theorem presheafTensorDesc_app_tmul {F G H : Cᵒᵖ ⥤ ModuleCat.{max w u} R}
     ((presheafTensorDesc β hβ).app U).hom (a ⊗ₜ b) = β U a b :=
   rfl
 
-attribute [local instance] monoidalCategory
+attribute [local instance] CategoryTheory.Sheaf.monoidalCategory
 
 variable [(J.W (A := ModuleCat.{max w u} R)).IsMonoidal] [HasWeakSheafify J (ModuleCat.{max w u} R)]
 
@@ -141,9 +144,10 @@ theorem preservesColimitsOfSize_tensorRight_moduleCat [UnivLE.{max u₁ v₁, ma
     [HasSheafify J (ModuleCat.{max w u} R)] (G : Sheaf J (ModuleCat.{max w u} R)) :
     PreservesColimitsOfSize.{v₁, u₁} (tensorRight G) := by
   let := monoidalClosedLifted J R
-  let := symmetricCategory J (ModuleCat.{max w u} R)
+  let := CategoryTheory.Sheaf.symmetricCategory J (ModuleCat.{max w u} R)
   have : PreservesColimitsOfSize.{v₁, u₁} (tensorLeft G) :=
     (ihom.adjunction G).leftAdjoint_preservesColimits
   exact preservesColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight G)
 
 end CategoryTheory.Sheaf
+end Stacks

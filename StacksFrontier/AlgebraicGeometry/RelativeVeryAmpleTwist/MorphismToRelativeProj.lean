@@ -234,7 +234,7 @@ theorem isRelativelyVeryAmple_of_hasImmersionToRelativeProj (L : X.Modules)
     intro x
     obtain ⟨V, hV, b, hx⟩ := exists_mem_nonvanishingOpenAt_of_epi P x
     refine ⟨V, hV, Scheme.Modules.Hom.app
-      (Scheme.Modules.symmetricAlgebraGen S (A.piece 1)) V b, ?_⟩
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1)) V b, ?_⟩
     change x ∈ Stacks.SectionPowerOpen.nonvanishingOpenOn _ _
       (P.value 1 V ((φ.app 1).app V _))
     rwa [Stacks.Tag01VMRelativeVeryAmple.canonicalSymHom_app_one_apply]
@@ -290,14 +290,14 @@ read in `L^{⊗ 1}`. -/
 theorem directImageSymPowerMap_value_gen (V : S.Opens)
     (b : Γ((Scheme.Modules.pushforward f).obj L, V)) :
     (directImageSymPowerMap f L).value 1 V
-        (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S
+        (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S
           ((Scheme.Modules.pushforward f).obj L)) V b) =
       (Stacks.AlgebraicGeometry.MorphismToProjUniversal.unitorPow L).inv.app (f ⁻¹ᵁ V) b := by
   change (Stacks.RelativeAmple.directImagePowerMap f L).value 1 V
       (((symLift ((Scheme.Modules.pushforward f).obj L)
         (Stacks.RelativeAmple.directImageAlgebra f L)
         ((Scheme.Modules.pushforward f).map (tensorPowerOneIso L).hom)).app 1).app V
-        (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S
+        (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S
           ((Scheme.Modules.pushforward f).obj L)) V b)) = _
   refine (congrArg (fun z => (Stacks.RelativeAmple.directImagePowerMap f L).value 1 V z)
     (symLift_app_one_symmetricAlgebraGen _ _ _ V b)).trans ?_
@@ -312,7 +312,7 @@ does not vanish where it does not vanish in `L`. -/
 theorem mem_nonvanishingOpenAt_directImageSymPowerMap_iff (V : S.Opens)
     (b : Γ((Scheme.Modules.pushforward f).obj L, V)) (x : X) :
     x ∈ (directImageSymPowerMap f L).nonvanishingOpenAt 1 V
-        (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S
+        (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S
           ((Scheme.Modules.pushforward f).obj L)) V b) ↔
       x ∈ nonvanishingLocusOn L (f ⁻¹ᵁ V) b := by
   change x ∈ nonvanishingLocusOn _ (f ⁻¹ᵁ V) ((directImageSymPowerMap f L).value 1 V _) ↔ _

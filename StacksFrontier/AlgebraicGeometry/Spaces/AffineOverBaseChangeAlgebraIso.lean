@@ -37,16 +37,18 @@ comparisons into a natural isomorphism of functors on the algebraic spaces affin
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Detecting isomorphisms of algebra sheaves on affine chart diagrams -/
 
@@ -66,8 +68,8 @@ every affine chart diagram over `g` is an isomorphism. -/
 theorem isIso_of_bijective_affineChartDiagram (g : Y ⟶ X)
     {A C : AlgebraSheaf.{u, u} B S hS Y.obj Y.property} (φ : A ⟶ C)
     (h : ∀ d : ChartDiagram B S hS Y.obj X.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
         Function.Bijective (φ.right.hom.app (op d.U)).hom) :
     IsIso φ := by
   have hmod : IsIso (underlyingModuleMap φ) :=
@@ -199,8 +201,8 @@ theorem moduleChartProjection_app_map_apply (g : Y ⟶ X) (V : SmallEtale B S hS
       β.hom.app j.right ((moduleChartProjection B S hS g V j).app P x) := by
   have h := NatTrans.naturality_apply (moduleChartProjection B S hS g V j) β x
   refine (congrArg ((moduleChartProjection B S hS g V j).app Q)
-    (Sheaf.sectionsFunctor_map_apply ((smallEtaleDirectImage B S hS g).map β) x).symm).trans ?_
-  exact h.trans (Sheaf.sectionsFunctor_map_apply β _)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_apply ((smallEtaleDirectImage B S hS g).map β) x).symm).trans ?_
+  exact h.trans (CategoryTheory.Sheaf.sectionsFunctor_map_apply β _)
 
 /-- The comparison carries the chart section of the inverse image to the chart projection of the
 square comparison. Let `d` be a chart diagram over `g` and `s` a section of `f_* 𝒪_Z` over the
@@ -254,7 +256,7 @@ section ChartBijective
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- An isomorphism of sheaves of modules is bijective on sections. -/
-theorem _root_.SheafOfModules.bijective_hom_val_app_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.bijective_hom_val_app_of_iso {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u} R}
     (e : M ≅ N) (V : Cᵒᵖ) : Function.Bijective (e.hom.val.app V).hom :=
   bijective_hom_val_app_of_isIso e.hom V
@@ -263,7 +265,7 @@ theorem _root_.SheafOfModules.bijective_hom_val_app_of_iso {C : Type*} [Category
 `S`-linear map. If the
 `S`-linear extension of an `R`-linear map `τ : M ⟶ T` agreeing with `f ∘ ι ∘ Φ` on the `1 ⊗ s`
 is bijective, then so is `f`. -/
-theorem _root_.Function.Bijective.of_liftBaseChange {R S M N P T : Type*} [CommRing R]
+theorem _root_.Stacks.Function.Bijective.of_liftBaseChange {R S M N P T : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N]
     [AddCommGroup P] [Module S P] [AddCommGroup T] [Module S T] [hRT : Module R T]
     [hT : IsScalarTower R S T] (Φ : TensorProduct R S M →ₗ[S] N) (hΦ : Function.Bijective Φ)
@@ -313,8 +315,8 @@ theorem bijective_app_of_bijective_liftBaseChange (g : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
     {C : AlgebraSheaf.{u, u} B S hS Y.obj Y.property} (φ : (algebraPullback B S hS g).obj A ⟶ C)
     (d : ChartDiagram B S hS Y.obj X.obj g.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (τ : letI := chartDiagramSectionModule B S hS g d C.underlyingModule
       A.underlyingModule.val.obj (op d.V) →ₗ[chartRing B S hS X.obj X.property d.V]
         C.underlyingModule.val.obj (op d.U))
@@ -348,7 +350,7 @@ theorem bijective_app_of_bijective_liftBaseChange (g : Y ⟶ X)
 
 /-- The chart-section linear map underlying a morphism of algebra sheaves is that morphism on
 sections. -/
-theorem _root_.AlgebraicGeometry.Space.AlgebraSheaf.underlyingModuleLinear_apply
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.underlyingModuleLinear_apply
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {A C : AlgebraSheaf.{u, u} B S hS F hF} (f : A ⟶ C) (U : (SmallEtale B S hS F)ᵒᵖ)
     (x : (AlgebraSheaf.underlyingModule A).val.obj U) :
@@ -393,8 +395,8 @@ theorem isIso_affineOverBaseChangeAlgebraHom_of_chart (g : Y ⟶ X) (Z : AffineO
           (affineOverBaseChangeProjection B S hS g Z)
           (affineOverBaseChange_isPullback B S hS g Z).w).hom.app (op d.V) s))
     (hsq : ∀ d : ChartDiagram B S hS Y.obj X.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       IsPushout (CommRingCat.ofHom ((pushforwardAlgebra B S hS Z.obj).algebraMap (op d.V)))
         (CommRingCat.ofHom (chartDiagramRestrict B S hS g d)) (CommRingCat.ofHom (γ d))
         (CommRingCat.ofHom
@@ -457,3 +459,4 @@ end ChartReduction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

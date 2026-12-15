@@ -54,7 +54,7 @@ every `α`-indexed system all of whose transition morphisms belong to `I`. -/
 @[stacks 05NS]
 abbrev IsSmallWithRespectTo {C : Type u} [Category.{v} C] (A : C)
     (I : MorphismProperty C) (α : Ordinal.{w}) : Prop :=
-  ∀ B : System α.ToType C, (∀ {i j : α.ToType} (f : i ⟶ j), I (B.map f)) →
+  ∀ B : CategoryTheory.System α.ToType C, (∀ {i j : α.ToType} (f : i ⟶ j), I (B.map f)) →
     Limits.PreservesColimit B (coyoneda.obj (.op A))
 
 end Stacks.Injectives

@@ -46,11 +46,13 @@ first, and the second is carried by transporting the generating family itself.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 open StacksDraft.PseudoCoherence
 
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u
 
@@ -151,3 +153,4 @@ end Main
 end DividedPowers.TateResolution
 
 end
+end Stacks

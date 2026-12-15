@@ -60,14 +60,14 @@ variable {X : Scheme.{u}}
 
 /-- The reduced closed subscheme carried by the support of a coherent module has that support as
 its range. -/
-private theorem range_subschemeι_reducedSupport (F : X.Modules) [F.IsCoherent] :
+private theorem range_subschemeι_reducedSupport (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Set.range (reducedSupport F).subschemeι.base = SheafOfModules.supp F := by
   rw [Scheme.IdealSheafData.range_subschemeι, coe_support_reducedSupport]
 
 /-- If the support of a coherent module has delta-dimension at most `k`, then every point of the
 support has relative dimension at most `k`. -/
 theorem relativeDimension_le_of_mem_supp (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hF : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) {x : X}
     (hx : x ∈ SheafOfModules.supp F) :
     relativeDimension C.dimensionFunction f x ≤ k := by
@@ -78,7 +78,7 @@ theorem relativeDimension_le_of_mem_supp (C : ChowSituation.{u}) (f : X ⟶ C.S)
 /-- If every point of the support of a coherent module has relative dimension at most `k`, then
 the support has delta-dimension at most `k`. -/
 theorem schemeDeltaDimension_reducedSupport_le (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hF : ∀ x ∈ SheafOfModules.supp F, relativeDimension C.dimensionFunction f x ≤ k) :
     schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt) := by
   refine iSup_le fun W => WithBotTop.coe_le_coe.mpr ?_
@@ -93,7 +93,7 @@ theorem schemeDeltaDimension_reducedSupport_le (C : ChowSituation.{u}) (f : X �
 /-- The support of a coherent module has delta-dimension at most `k` exactly when every point of
 the support has relative dimension at most `k`. -/
 theorem schemeDeltaDimension_reducedSupport_le_iff (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ) :
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ) :
     schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt) ↔
       ∀ x ∈ SheafOfModules.supp F, relativeDimension C.dimensionFunction f x ≤ k :=
   ⟨fun hF _ hx => relativeDimension_le_of_mem_supp C f F hF hx,
@@ -117,7 +117,7 @@ private theorem exists_supp_subset [IsLocallyNoetherian X] (T : Set X) :
     ∃ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
       SheafOfModules.supp F.obj ⊆ T := by
   obtain ⟨Z, -, hZ⟩ := ObjectProperty.exists_prop_of_containsZero
-    (supportedCoherentProperty (reducedClosed (∅ : Set X) isClosed_empty).subschemeι)
+    (AlgebraicGeometry.supportedCoherentProperty (reducedClosed (∅ : Set X) isClosed_empty).subschemeι)
   exact ⟨Z, (hZ.trans (range_subschemeι_reducedClosed (∅ : Set X) isClosed_empty).subset).trans
     (Set.empty_subset T)⟩
 
@@ -131,8 +131,8 @@ private theorem supp_subset_union_supp_of_exact [IsLocallyNoetherian X]
   have hcl : IsClosed T :=
     (SheafOfModules.isClosed_supp S.X₁.obj).union (SheafOfModules.isClosed_supp S.X₃.obj)
   have hrange := range_subschemeι_reducedClosed T hcl
-  have key := ((ObjectProperty.isSerreClass_iff_prop_X₂_of_exact
-    (supportedCoherentProperty (reducedClosed T hcl).subschemeι)).1 inferInstance).2 S hS
+  have key := ((CategoryTheory.ObjectProperty.isSerreClass_iff_prop_X₂_of_exact
+    (AlgebraicGeometry.supportedCoherentProperty (reducedClosed T hcl).subschemeι)).1 inferInstance).2 S hS
   have h₁ : SheafOfModules.supp S.X₁.obj ⊆
       Set.range (reducedClosed T hcl).subschemeι.base := by
     rw [hrange, hT]; exact Set.subset_union_left
@@ -150,7 +150,7 @@ noncomputable abbrev coherentModulesDimLE (C : ChowSituation.{u}) (f : X ⟶ C.S
     [LocallyOfFiniteType f] (k : ℤ) :
     ObjectProperty (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :=
   fun F =>
-    haveI : _root_.SheafOfModules.IsCoherent F.obj :=
+    haveI : Root.SheafOfModules.IsCoherent F.obj :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
     schemeDeltaDimension C ((reducedSupport F.obj).subschemeι ≫ f) ≤ (k : EInt)
 
@@ -169,10 +169,10 @@ noncomputable instance coherentModulesDimLE_isSerreClass (C : ChowSituation.{u})
   set T : Set X := {x | relativeDimension C.dimensionFunction f x ≤ k} with hT
   have hiff : ∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
       coherentModulesDimLE C f k F ↔ SheafOfModules.supp F.obj ⊆ T := fun F =>
-    haveI : _root_.SheafOfModules.IsCoherent F.obj :=
+    haveI : Root.SheafOfModules.IsCoherent F.obj :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
     schemeDeltaDimension_reducedSupport_le_iff C f F.obj k
-  refine (ObjectProperty.isSerreClass_iff_prop_X₂_of_exact _).2 ⟨?_, fun S hS h₁ h₃ => ?_⟩
+  refine (CategoryTheory.ObjectProperty.isSerreClass_iff_prop_X₂_of_exact _).2 ⟨?_, fun S hS h₁ h₃ => ?_⟩
   · obtain ⟨F, hF⟩ := exists_supp_subset T
     exact ⟨F, (hiff F).2 hF⟩
   · exact (hiff _).2 (((supp_subset_union_supp_of_exact S hS).trans
@@ -189,14 +189,14 @@ coherent `𝒪_X`-modules is left exact. -/
 noncomputable instance preservesFiniteLimits_ι_coherentModulesDimLE (C : ChowSituation.{u})
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) :
     PreservesFiniteLimits (coherentModulesDimLE C f k).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of coherent `𝒪_X`-modules with support of delta-dimension at most `k` into all
 coherent `𝒪_X`-modules is right exact. -/
 noncomputable instance preservesFiniteColimits_ι_coherentModulesDimLE (C : ChowSituation.{u})
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) :
     PreservesFiniteColimits (coherentModulesDimLE C f k).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- An isomorphism of the underlying `𝒪_X`-modules of two objects of `Coh_{≤k}(X)` lifts to an
 isomorphism in `Coh_{≤k}(X)`. -/

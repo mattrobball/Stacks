@@ -40,13 +40,15 @@ annihilated by `n`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_addCommGrpCat
 
@@ -60,7 +62,7 @@ omit [Nonempty I] in
 /-- **Stacks 09YU, clause (2), the fullness assertion.** -/
 @[stacks 09YU "clause (2), the fullness assertion"]
 theorem smallEtaleStagesFull_isConstructibleAbelianSheaf_unconditional (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B AddCommGrpCat.{u + 1} Dg c hX
@@ -75,20 +77,20 @@ sheaf on `X_étale` is isomorphic to the inverse image of a constructible abelia
 `(X_i)_étale`. -/
 @[stacks 09YU "clause (2), the essential surjectivity assertion"]
 theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf_unconditional (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B AddCommGrpCat.{u + 1} Dg c hX
       (fun Y => IsConstructibleAbelianSheaf B Y) := by
   intro F hF
-  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) := haff
+  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) := haff
   have : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hXc : CompactSpace (B.obj c.pt hX).obj :=
-    Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
+    AlgebraicGeometry.Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
   have hXq : QuasiSeparatedSpace (B.obj c.pt hX).obj := by
-    have := isAffineHom_π_app (Dg ⋙ B.inclusion) c hc (op (Classical.arbitrary I))
+    have := AlgebraicGeometry.isAffineHom_π_app (Dg ⋙ B.inclusion) c hc (op (Classical.arbitrary I))
     have : QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj (op (Classical.arbitrary I))) := hqs _
-    exact quasiSeparatedSpace_of_quasiSeparated (c.π.app (op (Classical.arbitrary I)))
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app (op (Classical.arbitrary I)))
   obtain ⟨n, hn, hFn⟩ :=
     exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf B (B.obj c.pt hX) hXc hXq F hF
   let E := uliftIntSheafEquivalence B (B.obj c.pt hX)
@@ -108,7 +110,7 @@ theorem smallEtaleStagesEssSurj_isConstructibleAbelianSheaf_unconditional (hc : 
   have hw : (n • 𝟙 (PiM.obj M)) ≫ eM.hom = eM.hom ≫ (n • 𝟙 (E.functor.obj F)) := by
     simp only [Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp]
     exact congrArg (n • ·) (Category.comp_id _).symm
-  exact ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (coneStageHom B Dg c hX i))
+  exact ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (coneStageHom B Dg c hX i))
       (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
       (SmallEtale.topology B c.pt hX)
       AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}.symm).app _).symm ≪≫
@@ -124,7 +126,7 @@ constructible abelian sheaves on the `(X_i)_étale`: the comparison is faithful,
 essentially surjective. -/
 @[stacks 09YU "clause (2)"]
 theorem smallEtaleStagesColimit_isConstructibleAbelianSheaf_unconditional (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B AddCommGrpCat.{u + 1} Dg c hX
@@ -135,3 +137,4 @@ theorem smallEtaleStagesColimit_isConstructibleAbelianSheaf_unconditional (hc : 
     smallEtaleStagesEssSurj_isConstructibleAbelianSheaf_unconditional B Dg c hX hc haff hqc hqs
 
 end AlgebraicGeometry
+end Stacks

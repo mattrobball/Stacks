@@ -35,7 +35,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 section Generic
 
@@ -57,13 +57,13 @@ theorem toEtaleSiteBaseChangeIso_hom_app_comp_idOf (B' : AlgebraicGeometry.BigEt
         (Stacks.EtaleCohomology.smallEtaleBaseChangeIdOf (B'.inclusion.map f) h).hom.app
           ((AlgebraicGeometry.SmallEtale.toEtaleSite B' S.obj S.property).obj X) =
       (AlgebraicGeometry.SmallEtale.toEtaleSite B' S.obj S.property).map
-        ((smallEtaleBaseChange_factoredIdIso B' f hf).hom.app X) := by
+        ((AlgebraicGeometry.smallEtaleBaseChange_factoredIdIso B' f hf).hom.app X) := by
   apply MorphismProperty.Over.Hom.ext
   change (PreservesPullback.iso B'.inclusion X.obj.hom f).hom ≫
       ((Stacks.EtaleCohomology.smallEtaleBaseChangeIdOf (B'.inclusion.map f) h).hom.app
         ((AlgebraicGeometry.SmallEtale.toEtaleSite B' S.obj S.property).obj X)).left =
-    B'.inclusion.map ((smallEtaleBaseChange_factoredIdIso B' f hf).hom.app X).hom.left
-  rw [smallEtaleBaseChangeIdOf_hom_app_left', smallEtaleBaseChange_factoredIdIso_hom_app_left]
+    B'.inclusion.map ((AlgebraicGeometry.smallEtaleBaseChange_factoredIdIso B' f hf).hom.app X).hom.left
+  rw [smallEtaleBaseChangeIdOf_hom_app_left', AlgebraicGeometry.smallEtaleBaseChange_factoredIdIso_hom_app_left]
   exact PreservesPullback.iso_hom_fst B'.inclusion X.obj.hom f
 
 /-- Composition in Mathlib's small étale site, on underlying morphisms of schemes. -/

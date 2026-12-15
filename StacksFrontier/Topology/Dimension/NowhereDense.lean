@@ -65,7 +65,8 @@ one a descending induction has in hand in its inductive step.
 
 @[expose] public section
 
-open Order Set Topology TopologicalSpace
+namespace Stacks
+open Order Set _root_.Topology TopologicalSpace
 
 universe u
 
@@ -100,7 +101,7 @@ theorem IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset [Noe
     {S : Set X} (hclosed : IsClosed S) :
     IsNowhereDense S ↔ ∀ Z ∈ irreducibleComponents X, ¬ Z ⊆ S := by
   constructor
-  · exact fun hnd Z hZ hZS => hnd.false_of_subset_irreducibleComponent hclosed hZ hZS
+  · exact fun hnd Z hZ hZS => (Stacks.IsNowhereDense.false_of_subset_irreducibleComponent hnd hclosed hZ hZS)
   · intro h
     rw [IsNowhereDense, hclosed.closure_eq]
     by_contra hne
@@ -125,7 +126,7 @@ theorem IsNowhereDense.not_isMax_of_subset [NoetherianSpace X] {S : Set X}
   have hle : A ≤ (⟨u, hu.1, isClosed_of_mem_irreducibleComponents u hu⟩ : IrreducibleCloseds X) :=
     hAu
   have heq : u = (A : Set X) := Set.Subset.antisymm (hmax hle) hAu
-  exact hnd.false_of_subset_irreducibleComponent hclosed hu (heq ▸ hA)
+  exact (false_of_subset_irreducibleComponent hnd hclosed hu (heq ▸ hA))
 
 /-- **A nowhere dense closed subset of a Noetherian space has dimension at least one less.**
 No finiteness or nonemptiness hypothesis is needed: when `S` is empty both `dim S` and
@@ -150,7 +151,7 @@ theorem IsNowhereDense.topologicalKrullDim_add_one_le [NoetherianSpace X] {S : S
   have hlast : (F p.last : Set X) ⊆ S := by
     rw [hFdef, IrreducibleCloseds.coe_map]
     exact hclosed.closure_subset_iff.mpr (by rintro x ⟨y, -, rfl⟩; exact y.property)
-  obtain ⟨Z, hZ⟩ := not_isMax_iff.mp (hnd.not_isMax_of_subset hclosed (F p.last) hlast)
+  obtain ⟨Z, hZ⟩ := not_isMax_iff.mp ((not_isMax_of_subset hnd hclosed (F p.last) hlast))
   have hheight : (n : ℕ∞) ≤ height (F p.last) := by
     have hq := length_le_height_last (p := p.map F hstrict)
     rw [LTSeries.last_map] at hq
@@ -168,7 +169,7 @@ private theorem IsNowhereDense.exists_natCast_topologicalKrullDim_lt [Noetherian
     ∃ m : ℕ, topologicalKrullDim X = m ∧ topologicalKrullDim S < m := by
   obtain ⟨m, hm⟩ := exists_natCast_of_ne_bot_of_ne_top hbot hfin
   exact ⟨m, hm, ENat.WithBot.add_one_le_natCast_iff.mp
-    (hm ▸ hnd.topologicalKrullDim_add_one_le hclosed)⟩
+    (hm ▸ (topologicalKrullDim_add_one_le hnd hclosed))⟩
 
 /-- **A nowhere dense closed subset of a nonempty finite-dimensional Noetherian space has
 strictly smaller dimension.** Both side conditions are needed: an empty `X` has an empty
@@ -180,7 +181,7 @@ theorem IsNowhereDense.topologicalKrullDim_lt [NoetherianSpace X] {S : Set X}
     topologicalKrullDim S < topologicalKrullDim X := by
   have hbot : topologicalKrullDim X ≠ ⊥ := fun h =>
     (not_isEmpty_iff.mpr hne) ((topologicalKrullDim_eq_bot_iff_isEmpty X).mp h)
-  obtain ⟨m, hm, hlt⟩ := hnd.exists_natCast_topologicalKrullDim_lt hclosed hbot hfin
+  obtain ⟨m, hm, hlt⟩ := (exists_natCast_topologicalKrullDim_lt hnd hclosed hbot hfin)
   rwa [hm]
 
 /-- **A nowhere dense closed subset of a Noetherian space of dimension at most `n + 1` has
@@ -191,7 +192,7 @@ theorem IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ [NoetherianSpac
     (hnd : IsNowhereDense S) (hclosed : IsClosed S) (n : ℕ)
     (hX : topologicalKrullDim X ≤ ((n + 1 : ℕ) : WithBot ℕ∞)) :
     topologicalKrullDim S ≤ (n : WithBot ℕ∞) := by
-  have h := le_trans (hnd.topologicalKrullDim_add_one_le hclosed) hX
+  have h := le_trans ((topologicalKrullDim_add_one_le hnd hclosed)) hX
   have h2 : topologicalKrullDim S < ((n + 1 : ℕ) : WithBot ℕ∞) :=
     ENat.WithBot.add_one_le_natCast_iff.mp h
   rw [show ((n + 1 : ℕ) : WithBot ℕ∞) = ((n : ℕ) : WithBot ℕ∞) + 1 by push_cast; rfl] at h2
@@ -203,7 +204,7 @@ the theory of curves uses. -/
 theorem IsNowhereDense.topologicalKrullDim_nonpos_of_le_one [NoetherianSpace X] {S : Set X}
     (hnd : IsNowhereDense S) (hclosed : IsClosed S) (hX : topologicalKrullDim X ≤ 1) :
     topologicalKrullDim S ≤ 0 := by
-  have h := hnd.topologicalKrullDim_le_of_le_natCast_succ hclosed 0 (by simpa using hX)
+  have h := (topologicalKrullDim_le_of_le_natCast_succ hnd hclosed 0 (by simpa using hX))
   simpa using h
 
 /-- **The strict dimension drop, read as natural numbers.** `fun x => (x.unbotD 0).toNat` is how
@@ -218,7 +219,7 @@ theorem IsNowhereDense.toNat_unbotD_topologicalKrullDim_lt [NoetherianSpace X] {
     intro h
     rw [h] at hpos
     exact hpos (by simp)
-  obtain ⟨m, hm, hlt⟩ := hnd.exists_natCast_topologicalKrullDim_lt hclosed hbot hfin
+  obtain ⟨m, hm, hlt⟩ := (exists_natCast_topologicalKrullDim_lt hnd hclosed hbot hfin)
   have hX : ((topologicalKrullDim X).unbotD 0).toNat = m := by rw [hm]; simp
   rw [hX]
   rcases eq_or_ne (topologicalKrullDim S) ⊥ with h | hSbot
@@ -242,7 +243,7 @@ theorem toNat_unbotD_topologicalKrullDim_lt_of_isNowhereDense_subspace {Y A : Se
     (hpos : ((topologicalKrullDim Y).unbotD 0).toNat ≠ 0) :
     ((topologicalKrullDim A).unbotD 0).toNat < ((topologicalKrullDim Y).unbotD 0).toNat := by
   rw [← topologicalKrullDim_preimage_val Y A hA]
-  exact hnd.toNat_unbotD_topologicalKrullDim_lt (hclosed.preimage continuous_subtypeVal) hfin hpos
+  exact (Stacks.IsNowhereDense.toNat_unbotD_topologicalKrullDim_lt hnd (hclosed.preimage continuous_subtypeVal) hfin hpos)
 
 /-- **Nowhere density inside a subspace, as a condition on that subspace's irreducible
 components.** A nowhere-density hypothesis has an ambient space, and this is where the choice of
@@ -257,7 +258,7 @@ theorem isNowhereDense_preimage_val_iff_forall_irreducibleComponents [Noetherian
       ∀ Z ∈ irreducibleComponents Y, ¬ (Subtype.val '' Z ⊆ A) := by
   have hpre : IsClosed ((Subtype.val : Y → X) ⁻¹' A) :=
     hA.preimage (continuous_subtypeVal (p := fun x => x ∈ Y))
-  rw [hpre.isNowhereDense_iff_forall_irreducibleComponents_not_subset]
+  rw [(Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hpre)]
   simp only [Set.image_subset_iff]
 
 /-- **The subspace `Set.univ` has the dimension of the whole space.** With
@@ -267,3 +268,4 @@ homeomorphic to the ambient space, so the two notions, and the two dimensions, a
 theorem topologicalKrullDim_univ :
     topologicalKrullDim (Set.univ : Set X) = topologicalKrullDim X :=
   (Homeomorph.Set.univ X).isHomeomorph.topologicalKrullDim_eq
+end Stacks

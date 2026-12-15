@@ -34,6 +34,7 @@ commutative group modules. The base, index type and modules may lie in independe
 
 @[expose] public section
 
+namespace Stacks
 section TensorMap
 
 variable {R : Type*} [CommSemiring R]
@@ -435,3 +436,4 @@ theorem ExteriorAlgebra.ofDirectLimit_bijective :
   exact (ExteriorAlgebra.equivDirectLimit f).symm.bijective
 
 end ExteriorSystem
+end Stacks

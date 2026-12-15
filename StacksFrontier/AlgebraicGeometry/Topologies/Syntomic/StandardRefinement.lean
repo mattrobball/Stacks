@@ -53,21 +53,23 @@ base change of a relative global complete intersection along a ring isomorphism.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A standard syntomic morphism of affine schemes is syntomic. -/
-public lemma syntomic_of_standardSyntomic {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+public lemma syntomic_of_standardSyntomic {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
     {f : X ⟶ S} (hf : IsStandardSyntomic f) : Syntomic f := by
   intro x
   rw [syntomicAt_iff]
-  refine ⟨⟨⊤, isAffineOpen_top X⟩, by simp, ⟨⊤, isAffineOpen_top S⟩, by simp, ?_⟩
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, by simp, ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩, by simp, ?_⟩
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
   have hmap : f.appTop = f.appLE (⊤ : S.Opens) (⊤ : X.Opens) le_top := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     congr 1
   let : Algebra.IsRelativeGlobalCompleteIntersection Γ(S, ⊤) Γ(X, ⊤) := hf
   rw [← hmap]
@@ -75,8 +77,8 @@ public lemma syntomic_of_standardSyntomic {X S : Scheme.{u}} [IsAffine X] [IsAff
 
 /-- Standard syntomicity is transported along an isomorphism of the source commuting with the
 two structure morphisms. -/
-public lemma standardSyntomic_of_sourceIso {X X' S : Scheme.{u}} [IsAffine X]
-    [IsAffine X'] [IsAffine S] (f : X ⟶ S) (g : X' ⟶ S) (e : X ≅ X')
+public lemma standardSyntomic_of_sourceIso {X X' S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) (g : X' ⟶ S) (e : X ≅ X')
     (heq : e.hom ≫ g = f) (hf : IsStandardSyntomic f) :
     IsStandardSyntomic g := by
   have : IsIso e.hom.appTop := by
@@ -87,8 +89,8 @@ public lemma standardSyntomic_of_sourceIso {X X' S : Scheme.{u}} [IsAffine X]
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
   let : Algebra Γ(S, ⊤) Γ(X', ⊤) := g.appTop.hom.toAlgebra
   have hmap : e.hom.appTop.hom.comp g.appTop.hom = f.appTop.hom := by
-    have h := congrArg Scheme.Hom.appTop heq
-    rw [Scheme.Hom.comp_appTop] at h
+    have h := congrArg AlgebraicGeometry.Scheme.Hom.appTop heq
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
     exact congrArg (fun k : CommRingCat.Hom _ _ => k.hom) h
   let ea : Γ(X, ⊤) ≃ₐ[Γ(S, ⊤)] Γ(X', ⊤) :=
     AlgEquiv.ofCommutes α.symm fun r => by
@@ -123,9 +125,9 @@ public lemma relativeGCI_of_baseRingEquiv {R₀ R A : Type u} [CommRing R₀]
 /-- A restriction of `f` to an affine open of the source over the whole of an affine target is
 standard syntomic exactly when the corresponding morphism out of the spectrum of that open's
 sections is. -/
-private lemma standardSyntomic_from_resLE {X T : Scheme.{u}} [IsAffine T]
-    (f : X ⟶ T) (W : X.Opens) (hW : IsAffineOpen W)
-    [IsAffine W.toScheme] [IsAffine (⊤ : T.Opens).toScheme]
+private lemma standardSyntomic_from_resLE {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (f : X ⟶ T) (W : X.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
+    [AlgebraicGeometry.IsAffine W.toScheme] [AlgebraicGeometry.IsAffine (⊤ : T.Opens).toScheme]
     (hWT : W ≤ f ⁻¹ᵁ (⊤ : T.Opens))
     (hstd : IsStandardSyntomic (f.resLE (⊤ : T.Opens) W hWT)) :
     IsStandardSyntomic (hW.fromSpec ≫ f) := by
@@ -136,7 +138,7 @@ private lemma standardSyntomic_from_resLE {X T : Scheme.{u}} [IsAffine T]
   have hbase : f₀.appTop.hom = f'.appTop.hom.comp β.toRingHom := by
     have hcomp : f'.appTop.hom = f₀.appTop.hom.comp T.topIso.hom.appTop.hom := by
       change (f₀ ≫ T.topIso.hom).appTop.hom = _
-      rw [Scheme.Hom.comp_appTop]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl
     have htop : T.topIso.hom.appTop = (⊤ : T.Opens).topIso.inv := rfl
     have hT : T.topIso.hom.appTop.hom.comp β.toRingHom = RingHom.id _ := by
@@ -151,8 +153,8 @@ private lemma standardSyntomic_from_resLE {X T : Scheme.{u}} [IsAffine T]
     exact relativeGCI_of_baseRingEquiv β f₀.appTop.hom f'.appTop.hom hbase hstd
   have heq : hW.isoSpec.hom ≫ (hW.fromSpec ≫ f) = f' := by
     dsimp [f₀, f']
-    rw [← Category.assoc, IsAffineOpen.isoSpec_hom_fromSpec]
-    exact (Scheme.Hom.resLE_comp_ι f hWT).symm
+    rw [← Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec]
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hWT).symm
   exact standardSyntomic_of_sourceIso f' (hW.fromSpec ≫ f) hW.isoSpec heq hfstd
 
 /-- **Stacks Project, Tag 0228.** A syntomic covering of an affine scheme has a finite
@@ -160,13 +162,13 @@ refinement by affine schemes which are standard syntomic over the target; each m
 refinement is an open subscheme of a member of the original covering. -/
 @[stacks 0228]
 public theorem exists_finite_affine_standardSyntomic_refinement
-    {T : Scheme.{u}} [IsAffine T] (U : PreZeroHypercover.{v} T)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (U : PreZeroHypercover.{v} T)
     (hU : IsSyntomicCovering U.X U.f) :
     ∃ (V : T.AffineCover.{u} (@Syntomic.{u}))
         (refinement : V.cover.toPreZeroHypercover.Hom U),
       Finite V.I₀ ∧
         (∀ j, IsStandardSyntomic (V.f j)) ∧
-          ∀ j, IsOpenImmersion (refinement.h₀ j) := by
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (refinement.h₀ j) := by
   have hcov : ∀ t : T, ∃ i y, U.f i y = t := fun t => by
     simpa only [Set.mem_iUnion, Set.mem_range] using Set.eq_univ_iff_forall.mp hU.2 t
   let i (t : T) : U.I₀ := (hcov t).choose
@@ -174,25 +176,25 @@ public theorem exists_finite_affine_standardSyntomic_refinement
   have hy (t : T) : U.f (i t) (y t) = t := (hcov t).choose_spec.choose_spec
   let data (t : T) :=
     ((syntomicAt_tfae (U.f (i t)) (y t)
-      ⟨⊤, isAffineOpen_top T⟩ (by simp)).out 1 2).mp (hU.1 (i t) (y t))
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩ (by simp)).out 1 2).mp (hU.1 (i t) (y t))
   let W (t : T) : (U.X (i t)).Opens := (data t).choose.val
-  let hW (t : T) : IsAffineOpen (W t) := (data t).choose.property
+  let hW (t : T) : AlgebraicGeometry.IsAffineOpen (W t) := (data t).choose.property
   let hxW (t : T) : y t ∈ W t := (data t).choose_spec.1
   let hWT (t : T) : W t ≤ (U.f (i t)) ⁻¹ᵁ (⊤ : T.Opens) := (data t).choose_spec.2.1
-  let : ∀ t : T, IsAffine (W t).toScheme := hW
-  let : IsAffine (⊤ : T.Opens).toScheme := isAffineOpen_top T
+  let : ∀ t : T, AlgebraicGeometry.IsAffine (W t).toScheme := hW
+  let : AlgebraicGeometry.IsAffine (⊤ : T.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top T
   let hstd (t : T) : IsStandardSyntomic
       ((U.f (i t)).resLE (⊤ : T.Opens) (W t) (hWT t)) :=
     (data t).choose_spec.2.2
-  let g (t : T) : Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
+  let g (t : T) : AlgebraicGeometry.Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
   have hrange (t : T) : Set.range (g t) = U.f (i t) '' (W t : Set (U.X (i t))) := by
     rw [← (hW t).range_fromSpec, ← Set.range_comp]
     rfl
   have hopen (t : T) : IsOpen (Set.range (g t)) := by
-    let : UniversallyOpen (U.f (i t)) :=
+    let : AlgebraicGeometry.UniversallyOpen (U.f (i t)) :=
       universallyOpen_of_syntomic (hU.1 (i t))
     rw [hrange]
-    exact (Scheme.Hom.isOpenMap (U.f (i t))) _ (W t).isOpen
+    exact (AlgebraicGeometry.Scheme.Hom.isOpenMap (U.f (i t))) _ (W t).isOpen
   have hmem (t : T) : t ∈ Set.range (g t) := by
     rw [hrange]
     exact ⟨y t, hxW t, hy t⟩
@@ -222,6 +224,7 @@ public theorem exists_finite_affine_standardSyntomic_refinement
     infer_instance
   · exact hstdg
   · intro q
-    exact (inferInstance : IsOpenImmersion (hW q.val).fromSpec)
+    exact (inferInstance : AlgebraicGeometry.IsOpenImmersion (hW q.val).fromSpec)
 
 end AlgebraicGeometry
+end Stacks

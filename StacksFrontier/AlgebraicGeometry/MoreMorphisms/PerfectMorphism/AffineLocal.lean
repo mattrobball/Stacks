@@ -93,13 +93,14 @@ local instance, so it is re-declared here.
 * [The Stacks Project, Lemma 15.66.12 (066N)](https://stacks.math.columbia.edu/tag/066N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 open CochainComplex.DerivedTensor
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -151,7 +152,7 @@ private lemma projResComplexProjective {R : Type u} [CommRing R]
 K-flat and termwise flat: it is termwise projective, and a bounded-above complex of projectives is
 K-flat. -/
 public theorem projResComplex_kFlat (R : Type u) [CommRing R] (M : ModuleCat.{u} R) :
-    (FaithfullyFlat.projResComplex M).KFlat ∧
+    Stacks.CochainComplex.KFlat.{u, u} (FaithfullyFlat.projResComplex M) ∧
       ∀ i : ℤ, Module.Flat R ((FaithfullyFlat.projResComplex M).X i) :=
   ⟨FaithfullyFlat.projResComplex_kFlat M, FaithfullyFlat.projResComplex_flat_X M⟩
 
@@ -370,7 +371,7 @@ private theorem hasTorAmplitudeCanonical_single_of_0DJF
       ((CategoryTheory.ProjectiveResolution.of M).complex.extend
         ComplexShape.embeddingDownNat) 0
     infer_instance
-  have hPKF : P.KFlat := (projResComplex_kFlat R M).1
+  have hPKF : (Stacks.CochainComplex.KFlat P) := (projResComplex_kFlat R M).1
   have hPproj : ∀ i : ℤ, Projective (P.X i) := projResComplexProjective M
   have hPflat : ∀ i : ℤ, Module.Flat R (P.X i) := fun _ => inferInstance
   have hPbound : ∃ n : ℤ, ∀ i : ℤ, n < i → IsZero (P.X i) :=
@@ -574,20 +575,20 @@ of the target and affine open coverings of its preimages is equivalent to perfec
 pair of affine opens for which the source open maps into the target open. -/
 @[stacks 0686]
 theorem exists_affine_openCover_perfect_iff_forall
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
     (∃ (J : Type u) (V : J → S.Opens),
       IsOpenCover V ∧
-        (∀ j, IsAffineOpen (V j)) ∧
+        (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
         ∀ j, ∃ (I : Type u) (U : I → X.Opens)
           (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-          (∀ i, IsAffineOpen (U i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
             ∀ i,
               let g := (f.appLE (V j) (U i) ((le_iSup U i).trans hU.le)).hom
               letI := g.toAlgebra
               ∀ D : CertifiedDerivedTensoring Γ(S, V j),
                 RingHom.IsPerfectRingMap Γ(S, V j) Γ(X, U i)
                   D.tensor D.comparison D.isLeftDerived) ↔
-      ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+      ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
         (hUV : U ≤ f ⁻¹ᵁ V),
           let g := (f.appLE V U hUV).hom
           letI := g.toAlgebra
@@ -599,10 +600,10 @@ theorem exists_affine_openCover_perfect_iff_forall
     have hpcCover :
         ∃ (J : Type u) (V : J → S.Opens),
           IsOpenCover V ∧
-            (∀ j, IsAffineOpen (V j)) ∧
+            (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
               ∀ j, ∃ (I : Type u) (U : I → X.Opens)
                 (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-                (∀ i, IsAffineOpen (U i)) ∧
+                (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
                   ∀ i,
                     let g := (f.appLE (V j) (U i) ((le_iSup U i).trans hU.le)).hom
                     let := g.toAlgebra
@@ -611,17 +612,17 @@ theorem exists_affine_openCover_perfect_iff_forall
       obtain ⟨I, U, hU, hUaff, hperf⟩ := hVpre j
       exact ⟨I, U, hU, hUaff, fun i => (hperf i (canonicalCertifiedDerivedTensoring _)).1⟩
     have hpcAll := (pseudoCoherent_tfae f).out 1 2 |>.mp hpcCover
-    have htorAll : ∀ (U : X.Opens) (_ : IsAffineOpen U) (W : S.Opens) (_ : IsAffineOpen W)
+    have htorAll : ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (W : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen W)
         (hUW : U ≤ f ⁻¹ᵁ W), HasFiniteTorDimensionRingHom (f.appLE W U hUW).hom := by
-      let Pm : MorphismProperty Scheme.{u} := affineLocally HasFiniteTorDimensionRingHom
-      let : HasRingHomProperty Pm HasFiniteTorDimensionRingHom :=
+      let Pm : MorphismProperty AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.affineLocally HasFiniteTorDimensionRingHom
+      let : AlgebraicGeometry.HasRingHomProperty Pm HasFiniteTorDimensionRingHom :=
         ⟨finiteTorDimensionRingHom_propertyIsLocal, rfl⟩
       have hSourceStable : RingHom.StableUnderCompositionWithLocalizationAwaySource
           HasFiniteTorDimensionRingHom := by
         intro R Rloc T _ _ _ _ r _ g hg
         exact finiteTorDimensionRingHom_comp_localizationSource r g hg
       have hPm : Pm f := by
-        refine (HasRingHomProperty.iff_exists_appLE (P := Pm) (f := f) hSourceStable).2
+        refine (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := Pm) (f := f) hSourceStable).2
           fun x => ?_
         obtain ⟨j, hxj⟩ := hVcover.exists_mem (f x)
         obtain ⟨I, Uj, hUj, hUjaff, hperf⟩ := hVpre j
@@ -629,7 +630,7 @@ theorem exists_affine_openCover_perfect_iff_forall
         exact ⟨⟨V j, hVaff j⟩, ⟨Uj i, hUjaff i⟩, hxi, (le_iSup Uj i).trans hUj.le,
           (hasFiniteTorDimensionRingHom_iff_forall _).mpr fun D => (hperf i D).2⟩
       intro U hU W hW hUW
-      exact (HasRingHomProperty.iff_appLE (P := Pm) (f := f)).mp hPm ⟨W, hW⟩ ⟨U, hU⟩ hUW
+      exact (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := Pm) (f := f)).mp hPm ⟨W, hW⟩ ⟨U, hU⟩ hUW
     intro U hU V hV hUV _ D
     exact ⟨hpcAll U hU V hV hUV,
       (hasFiniteTorDimensionRingHom_iff_forall _).mp (htorAll U hU V hV hUV) D⟩
@@ -641,7 +642,7 @@ theorem exists_affine_openCover_perfect_iff_forall
         X.isBasis_affineOpens.exists_subset_of_mem_open hx W.is_open'
       exact Opens.mem_iSup.mpr ⟨⟨⟨A₀, hA₀⟩, hAsub⟩, hxA⟩
     refine ⟨S.affineOpens, fun j => j.val, ?_, fun j => j.property, fun j => ?_⟩
-    · exact IsOpenCover.mk (iSup_affineOpens_eq_top S)
+    · exact IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S)
     · exact ⟨_, _, hU _, fun i => i.val.property, fun i => hAll _ i.val.property _ j.property _⟩
 
 /-- **Stacks 0686, read against `AlgebraicGeometry.Perfect`.** A morphism of schemes locally of
@@ -651,15 +652,15 @@ ring map.
 
 Stacks 0687 defines perfectness by condition (2) of Stacks 0686, so this is condition (1) of that
 lemma restated for the resulting class. -/
-theorem perfect_iff_exists_affine_openCover {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] :
+theorem perfect_iff_exists_affine_openCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     Perfect f ↔
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i,
                 let g := (f.appLE (V j) (U i) ((le_iSup U i).trans hU.le)).hom
                 letI := g.toAlgebra
@@ -676,7 +677,7 @@ theorem perfect_iff_exists_affine_openCover {X S : Scheme.{u}} (f : X ⟶ S)
 Stacks 01SR: it is pseudo-coherence together with finite Tor dimension of the target, and each is
 local (`RingHom.pseudoCoherent_isLocal`,
 `AlgebraicGeometry.finiteTorDimensionRingHom_propertyIsLocal`). -/
-public theorem _root_.RingHom.Perfect.propertyIsLocal :
+public theorem _root_.Stacks.RingHom.Perfect.propertyIsLocal :
     RingHom.PropertyIsLocal @RingHom.Perfect.{u, u} := by
   convert RingHom.pseudoCoherent_isLocal.and finiteTorDimensionRingHom_propertyIsLocal using 1
   funext A B _ _ f
@@ -691,17 +692,17 @@ public theorem _root_.RingHom.Perfect.propertyIsLocal :
 /-- Perfectness of a morphism of schemes is the affine-local property attached to perfectness of
 ring homomorphisms. -/
 public theorem perfect_eq_affineLocally :
-    (@Perfect.{u} : MorphismProperty Scheme.{u}) = affineLocally @RingHom.Perfect.{u, u} := by
+    (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) = AlgebraicGeometry.affineLocally @RingHom.Perfect.{u, u} := by
   ext X S f
-  rw [affineLocally_iff_forall_isAffineOpen]
+  rw [AlgebraicGeometry.affineLocally_iff_forall_isAffineOpen]
   refine ⟨fun hf U hU V hV e => ?_, fun h => ?_⟩
   · algebraize [(f.appLE U V e).hom]
     let D := canonicalCertifiedDerivedTensoring Γ(S, U)
     exact (Algebra.perfect_iff_pseudoCoherent_and_moduleHasFiniteTorDimension D.comparison
       D.isLeftDerived).mpr (Perfect.perfect_appLE f V hV U hU e D)
-  · have hft : LocallyOfFiniteType f := by
-      rw [HasRingHomProperty.eq_affineLocally (P := @LocallyOfFiniteType),
-        affineLocally_iff_forall_isAffineOpen]
+  · have hft : AlgebraicGeometry.LocallyOfFiniteType f := by
+      rw [AlgebraicGeometry.HasRingHomProperty.eq_affineLocally (P := @AlgebraicGeometry.LocallyOfFiniteType),
+        AlgebraicGeometry.affineLocally_iff_forall_isAffineOpen]
       intro U hU V hV e
       have := h hU hV e
       algebraize [(f.appLE U V e).hom]
@@ -714,19 +715,19 @@ public theorem perfect_eq_affineLocally :
 /-- Perfectness of a morphism of schemes is the affine-local property attached to perfectness of
 ring homomorphisms, in the form `AlgebraicGeometry.HasRingHomProperty`. -/
 public instance hasRingHomProperty_perfect :
-    HasRingHomProperty (@Perfect.{u}) @RingHom.Perfect.{u, u} where
+    AlgebraicGeometry.HasRingHomProperty (@Perfect.{u}) @RingHom.Perfect.{u, u} where
   isLocal_ringHomProperty := RingHom.Perfect.propertyIsLocal
   eq_affineLocally' := perfect_eq_affineLocally
 
 /-- Perfectness of a morphism of schemes is Zariski local on the source. -/
 public instance perfect_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@Perfect.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Perfect.{u, u})
+    AlgebraicGeometry.IsZariskiLocalAtSource (@Perfect.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Perfect.{u, u})
 
 /-- Perfectness of a morphism of schemes is Zariski local on the target. -/
 public instance perfect_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget (@Perfect.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := @RingHom.Perfect.{u, u})
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@Perfect.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := @RingHom.Perfect.{u, u})
 
 /-- Perfectness of a morphism of schemes is invariant under isomorphisms of the source and of the
 target. -/
@@ -737,3 +738,4 @@ public instance perfect_respectsIso :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -119,7 +119,7 @@ public lemma isLocallySurjective_prod_map_right {C : Type u} [SmallCategory C]
   have hy : Presheaf.imageSieve g.hom y ∈ J U := hg.imageSieve_mem y
   apply J.superset_covering (fun V f hf => ?_) hy
   obtain ⟨y', hy'⟩ := hf
-  obtain ⟨z', hz₁, hz₂⟩ := Sheaf.exists_section_of_prod X Z (Opposite.op V)
+  obtain ⟨z', hz₁, hz₂⟩ := CategoryTheory.Sheaf.exists_section_of_prod X Z (Opposite.op V)
     (X.obj.map f.op x) y'
   refine ⟨z', ?_⟩
   apply prod_section_ext J X W (Opposite.op V)
@@ -146,12 +146,12 @@ public lemma isLocallySurjective_of_exists_lift {C : Type u} [SmallCategory C]
   apply J.superset_covering (fun V f hf => ?_) (he.imageSieve_mem (g.hom.app (op U) y))
   obtain ⟨x, hx⟩ := hf
   rw [← g.hom.naturality_apply f.op y] at hx
-  have heq : (Sheaf.sectionEquiv J).symm x ≫ e =
-      (Sheaf.sectionEquiv J).symm (Y.obj.map f.op y) ≫ g := by
-    rw [← Sheaf.sectionEquiv_symm_comp, ← Sheaf.sectionEquiv_symm_comp, hx]
+  have heq : (CategoryTheory.Sheaf.sectionEquiv J).symm x ≫ e =
+      (CategoryTheory.Sheaf.sectionEquiv J).symm (Y.obj.map f.op y) ≫ g := by
+    rw [← CategoryTheory.Sheaf.sectionEquiv_symm_comp, ← CategoryTheory.Sheaf.sectionEquiv_symm_comp, hx]
   obtain ⟨c, hc⟩ := h _ _ _ heq
-  refine ⟨Sheaf.sectionEquiv J c, ?_⟩
-  rw [← Sheaf.sectionEquiv_comp, hc, Equiv.apply_symm_apply]
+  refine ⟨CategoryTheory.Sheaf.sectionEquiv J c, ?_⟩
+  rw [← CategoryTheory.Sheaf.sectionEquiv_comp, hc, Equiv.apply_symm_apply]
 
 /-- If equalizers of pairs of maps from members of `S` into `X` and into `Y` are covered by
 members of `S`, then so are equalizers of pairs of maps into `X ⨯ Y`. -/
@@ -396,8 +396,8 @@ public lemma isQuasiCompact_of_preserves_coproducts {C D : Type u}
     (L : Sheaf K (Type u) ⥤ Sheaf J (Type u))
     [∀ I : Type u, PreservesColimitsOfShape (Discrete I) L]
     [L.PreservesEpimorphisms] [L.ReflectsEpimorphisms]
-    (X : Sheaf K (Type u)) (hX : Sheaf.IsQuasiCompact (L.obj X)) :
-    Sheaf.IsQuasiCompact X := by
+    (X : Sheaf K (Type u)) (hX : CategoryTheory.Sheaf.IsQuasiCompact (L.obj X)) :
+    CategoryTheory.Sheaf.IsQuasiCompact X := by
   have : HasColimitsOfSize.{u, u} (Sheaf J (Type u)) := Sheaf.instHasColimitsOfSize
   have : HasColimitsOfSize.{u, u} (Sheaf K (Type u)) := Sheaf.instHasColimitsOfSize
   intro I G f hf
@@ -422,8 +422,8 @@ public lemma isQuasiCompact_of_slice_equivalence {C D : Type u}
     [SmallCategory C] [SmallCategory D]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (T : Sheaf J (Type u)) (E : Sheaf K (Type u) ≌ Over T)
-    (X : Sheaf K (Type u)) (hX : Sheaf.IsQuasiCompact (E.functor.obj X).left) :
-    Sheaf.IsQuasiCompact X := by
+    (X : Sheaf K (Type u)) (hX : CategoryTheory.Sheaf.IsQuasiCompact (E.functor.obj X).left) :
+    CategoryTheory.Sheaf.IsQuasiCompact X := by
   have : (Over.forget T).PreservesEpimorphisms :=
     ⟨fun f => (Over.epi_iff_epi_left f).1 inferInstance⟩
   exact isQuasiCompact_of_preserves_coproducts J K (E.functor ⋙ Over.forget T) X hX
@@ -496,7 +496,7 @@ public lemma exists_localized_coveringSet {C : Type u} [SmallCategory C]
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
     (h_equalizer : ∀ {K K' : Sheaf J (Type u)} (a b : K ⟶ K'), K ∈ S → K' ∈ S →
       ∃ K'' ∈ S, ∃ f : K'' ⟶ equalizer a b, Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     {K : Sheaf J (Type u)} (hK : K ∈ S) (n : ℕ) :
     let J' := (CostructuredArrow.proj yoneda (sheafPower J K n).obj).restrictedTopology J
     ∃ S' : Set (Sheaf J' (Type u)),
@@ -508,11 +508,11 @@ public lemma exists_localized_coveringSet {C : Type u} [SmallCategory C]
         Sheaf.IsLocallySurjective f) ∧
       (∀ {X Y : Sheaf J' (Type u)} (f g : X ⟶ Y), X ∈ S' → Y ∈ S' →
         ∃ Z ∈ S', ∃ h : Z ⟶ equalizer f g, Sheaf.IsLocallySurjective h) ∧
-      (∀ X ∈ S', Sheaf.IsQuasiCompact X) := by
+      (∀ X ∈ S', CategoryTheory.Sheaf.IsQuasiCompact X) := by
   let T := sheafPower J K n
   let J' := (CostructuredArrow.proj yoneda T.obj).restrictedTopology J
   obtain ⟨_, _, E, _, _⟩ :=
-    T.property.exists_sheafEquivalence_costructuredArrow_yoneda.2.2
+    (CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda T.property).2.2
   let S₀ : Set (Over T) := {Q | Q.left ∈ S}
   have ht : ∃ Q ∈ S₀, Epi (terminal.from Q) :=
     exists_S_over_cover_terminal J S
@@ -542,7 +542,7 @@ public lemma exists_localized_coveringSet {C : Type u} [SmallCategory C]
     exact ⟨Z, hZ, h, (Sheaf.isLocallySurjective_iff_epi _).2 hh⟩
   · rintro _ ⟨Q, hQ, rfl⟩
     apply isQuasiCompact_of_slice_equivalence J J' T E
-    exact Sheaf.isQuasiCompact_of_isLocallySurjective (E.counitIso.app Q).inv.left
+    exact CategoryTheory.Sheaf.isQuasiCompact_of_isLocallySurjective (E.counitIso.app Q).inv.left
       ((Sheaf.isLocallySurjective_iff_epi _).2
         ((Over.epi_iff_epi_left _).1 inferInstance)) (h_quasiCompact Q.left hQ)
 

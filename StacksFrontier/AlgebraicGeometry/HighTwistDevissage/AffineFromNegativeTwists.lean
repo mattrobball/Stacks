@@ -184,7 +184,7 @@ theorem isZero_hgroup_directSum_tensorPowModule {n₀ : ℤ}
     (hvan : ∀ (n : ℤ) (p : ℕ), n₀ ≤ n → 0 < p →
       IsZero (Hgroup X.ringCatSheaf ⊤ p (Stacks.Ample.tensorPowModule X L (-n))))
     {r : ℕ} (d : Fin r → ℤ) (hd : ∀ j, n₀ ≤ d j)
-    {b : Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j))} (hb : b.IsBilimit)
+    {b : Limits.Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j))} (hb : b.IsBilimit)
     (p : ℕ) (hp : 0 < p) : IsZero ((Hfunctor X.ringCatSheaf ⊤ p).obj b.pt) :=
   have _hadd : (Hfunctor X.ringCatSheaf ⊤ p).Additive := additive_hfunctor X ⊤ p
   isZero_obj_of_isBilimit (Hfunctor X.ringCatSheaf ⊤ p) hb
@@ -213,7 +213,7 @@ theorem isZero_hgroup_of_isAmple_of_isZero_negative_tensorPower {n₀ : ℤ}
       IsZero (Hgroup X.ringCatSheaf ⊤ p F))
     (hgen : ∀ F : X.Modules, F.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} F →
       ∃ (S : ShortComplex X.Modules) (r : ℕ) (d : Fin r → ℤ)
-        (b : Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
+        (b : Limits.Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
         (_ : b.IsBilimit) (_ : S.X₂ ≅ b.pt),
         S.ShortExact ∧ S.X₃ = F ∧ S.X₁.IsQuasicoherent ∧ ∀ j, n₀ ≤ d j)
     (hcolim : ∀ p : ℕ, 0 < p → ∀ F : X.Modules, F.IsQuasicoherent →
@@ -261,7 +261,7 @@ theorem isAffine_of_isZero_cohomology_negative_tensorPower (hL : Stacks.Ample.Is
       IsZero (Hgroup X.ringCatSheaf ⊤ p F))
     (hgen : ∀ F : X.Modules, F.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} F →
       ∃ (S : ShortComplex X.Modules) (r : ℕ) (d : Fin r → ℤ)
-        (b : Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
+        (b : Limits.Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
         (_ : b.IsBilimit) (_ : S.X₂ ≅ b.pt),
         S.ShortExact ∧ S.X₃ = F ∧ S.X₁.IsQuasicoherent ∧ ∀ j, n₀ ≤ d j)
     (hcolim : ∀ p : ℕ, 0 < p → ∀ F : X.Modules, F.IsQuasicoherent →

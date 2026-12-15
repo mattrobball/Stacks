@@ -202,7 +202,7 @@ theorem isQuasicoherent_X₂_of_shortExact {X : Scheme.{u}} (S : ShortComplex X.
   obtain ⟨U, hU'⟩ := V
   have hU : IsAffineOpen U := hU'
   have hexact : PreservesFiniteLimits (Scheme.Modules.restrictFunctor hU.fromSpec) :=
-    _root_.AlgebraicGeometry.Modules.preservesFiniteLimits_restrictFunctor hU.fromSpec
+    Modules.preservesFiniteLimits_restrictFunctor hU.fromSpec
   have hadd : (Scheme.Modules.restrictFunctor hU.fromSpec).Additive :=
     Functor.additive_of_preservesBinaryBiproducts _
   have := hS.epi_g

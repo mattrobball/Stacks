@@ -49,8 +49,8 @@ theorem twistOneBaseChange_tmul (τ : F' ⊗[F] L ≃ₗ[F'] L') (ψ : F' ⊗[F]
 
 /-- The comparison of first twists is injective on `V(1)` when `ψ` is an isomorphism. -/
 theorem injective_twistOneBaseChange (τ : F' ⊗[F] L ≃ₗ[F'] L') (ψ : F' ⊗[F] V ≃ₗ[F'] V') :
-    Injective fun x : tateTwist F L V 1 => twistOneBaseChange τ ψ.toLinearMap (1 ⊗ₜ x) := by
-  have : Injective (twistOneBaseChange τ ψ.toLinearMap) :=
+    Function.Injective fun x : tateTwist F L V 1 => twistOneBaseChange τ ψ.toLinearMap (1 ⊗ₜ x) := by
+  have : Function.Injective (twistOneBaseChange τ ψ.toLinearMap) :=
     ((TensorProduct.congr ψ (tensorPowerOneBaseChange τ)).injective.comp
       (TensorProduct.AlgebraTensorModule.distribBaseChange F F' V (TensorPower F 1 L)).injective :)
   exact this.comp (injective_one_tmul (F := F) (V := tateTwist F L V 1) F')
@@ -67,18 +67,18 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 
 /-- The comparison of first twists of `H^*(X)`, as a map `H^*(X)(1) → (H')^*(X_{k'})(1)`. -/
 def twistOne (X : (SmoothProjectiveScheme k).FullSubcategory) (x : tateTwist F 𝔇.tate (𝔇.H X) 1) :
-    tateTwist F' 𝔇'.tate (𝔇'.H ((baseChange k k').obj X)) 1 :=
+    tateTwist F' 𝔇'.tate (𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) 1 :=
   twistOneBaseChange Φ.tateEquiv (Φ.iso X).toLinearMap (1 ⊗ₜ x)
 
 /-- The comparison of first twists `H^*(X)(1) → (H')^*(X_{k'})(1)` is injective. -/
 theorem twistOne_injective (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    Injective (Φ.twistOne X) :=
+    Function.Injective (Φ.twistOne X) :=
   injective_twistOneBaseChange Φ.tateEquiv (Φ.iso X).toLinearEquiv
 
 /-- The comparison of first twists commutes with pullbacks. -/
 theorem twistOne_pullTw {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y)
     (x : tateTwist F 𝔇.tate (𝔇.H Y) 1) :
-    Φ.twistOne X (𝔇.pullTw f 1 x) = 𝔇'.pullTw ((baseChange k k').map f) 1 (Φ.twistOne Y x) := by
+    Φ.twistOne X (𝔇.pullTw f 1 x) = 𝔇'.pullTw ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f) 1 (Φ.twistOne Y x) := by
   induction x using TensorProduct.inductionOn with
   | tmul v t =>
     simp only [twistOne, FirstChernClassData.pullTw, tateTwistMap, TensorProduct.map_tmul,
@@ -93,11 +93,11 @@ theorem twistOne_pullTw {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : 
 /-- Pulling back to `X_{k'}` commutes with pulling back along `f`, up to isomorphism. -/
 def pullbackBaseChangeIso {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y)
     (L : ((toScheme k).obj Y).Modules) :
-    (Scheme.Modules.pullback ((toScheme k').map ((baseChange k k').map f))).obj
+    (Scheme.Modules.pullback ((toScheme k').map ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f))).obj
         ((Scheme.Modules.pullback (baseChangeProj Y)).obj L) ≅
       (Scheme.Modules.pullback (baseChangeProj X)).obj
         ((Scheme.Modules.pullback ((toScheme k).map f)).obj L) :=
-  (Scheme.Modules.pullbackComp ((toScheme k').map ((baseChange k k').map f))
+  (Scheme.Modules.pullbackComp ((toScheme k').map ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f))
       (baseChangeProj Y)).app L ≪≫
     (Scheme.Modules.pullbackCongr (baseChangeProj_naturality f)).app L ≪≫
       ((Scheme.Modules.pullbackComp (baseChangeProj X) ((toScheme k).map f)).app L).symm

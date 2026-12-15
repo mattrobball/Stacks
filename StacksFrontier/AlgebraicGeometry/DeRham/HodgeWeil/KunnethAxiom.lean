@@ -68,7 +68,7 @@ of the source, multiplication by `(-1)^{b c}` on each summand, which is its own 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm hodgeCohomologyCup
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm hodgeCohomologyCup
   reindexHodgeDeg)
 open Stacks.Cohomology.CechSheaf (abSections)
 open Stacks.CechKunneth (Cochain H Hmk prodCover boxOpen FiniteAffineCover finiteAffineCover
@@ -112,18 +112,18 @@ theorem basisRes_refCochain_pullbackCochain (n : ℕ) {m : ℕ}
     Stacks.Cohomology.Basis.res (abSections (deRhamTerm (formsAlgebras f') n)) h
         (refCochain (hodgeSectionsK f' φ n) (fun i => g' ⁻¹ᵁ U i) V r hr m
           (pullbackCochain g' f' f g w U n c) t) =
-      (Scheme.Hom.relativeDifferentialForms f' (n : ℤ)).presheaf.map (homOfLE h').op
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (n : ℤ)).presheaf.map (homOfLE h').op
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
           (CechCochains.inter U (r ∘ t)) (c (r ∘ t))) := by
   change CechCochains.restr (abSections (deRhamTerm (formsAlgebras f') n)) h
       (CechCochains.restr (abSections (deRhamTerm (formsAlgebras f') n))
         (Stacks.CechKunneth.inter_le_inter_refine (fun i => g' ⁻¹ᵁ U i) V r hr t)
         (CechCochains.restr (abSections (deRhamTerm (formsAlgebras f') n))
           (cechInter_map_le g'.base U (r ∘ t))
-          (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
             (CechCochains.inter U (r ∘ t)) (c (r ∘ t))))) =
     CechCochains.restr (abSections (deRhamTerm (formsAlgebras f') n)) h'
-      (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ)
         (CechCochains.inter U (r ∘ t)) (c (r ∘ t)))
   exact (congrArg _ (CechCochains.restr_restr _ _ _ _)).trans (CechCochains.restr_restr _ _ _ _)
 
@@ -213,9 +213,9 @@ theorem hodgeSchemeKunnethMap_lof_hodgeCechMap {a b c d : ℕ}
           (fun x => H (hodgeSectionsK f (hodgeScalarsOverField f) x.val.1.1) CX.U x.val.1.2 ⊗[k]
             H (hodgeSectionsK g (hodgeScalarsOverField g) x.val.2.1) CY.U x.val.2.2)
           ⟨((a, b), (c, d)), rfl⟩ (Hmk _ _ γ hγ ⊗ₜ Hmk _ _ ε hε)) := by
-  have hU' : (⊤ : (pullback f g).Opens) = ⨆ i, pullback.fst f g ⁻¹ᵁ CX.U i := by
+  have hU' : (⊤ : (Limits.pullback f g).Opens) = ⨆ i, pullback.fst f g ⁻¹ᵁ CX.U i := by
     rw [← Scheme.Hom.preimage_iSup, ← CX.iSup_eq, Scheme.Hom.preimage_top]
-  have hV' : (⊤ : (pullback f g).Opens) = ⨆ j, pullback.snd f g ⁻¹ᵁ CY.U j := by
+  have hV' : (⊤ : (Limits.pullback f g).Opens) = ⨆ j, pullback.snd f g ⁻¹ᵁ CY.U j := by
     rw [← Scheme.Hom.preimage_iSup, ← CY.iSup_eq, Scheme.Hom.preimage_top]
   have hW := Stacks.CechKunneth.iSup_boxOpen_prodCover f g CX.U CY.U CX.iSup_eq CY.iSup_eq
   have hγ' := (d_hodgeSectionsK f a CX.U _ γ).symm.trans hγ

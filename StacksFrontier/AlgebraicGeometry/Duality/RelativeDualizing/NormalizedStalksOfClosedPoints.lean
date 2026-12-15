@@ -99,7 +99,7 @@ def standardHomologyDerivedStalkIso {X : Scheme.{u}} (x : X) (E : CochainComplex
 
 section
 
-variable {X : Scheme.{u}} [IsNoetherian X] [HasDerivedCategory.{w} X.Modules]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [HasDerivedCategory.{w} X.Modules]
   {K : DerivedCategory X.Modules}
 
 /-- The associated dimension function of a dualizing complex normalized at the closed points
@@ -209,16 +209,16 @@ at most `-i`; for `i > 0` it is empty. -/
 theorem topologicalKrullDim_supp_homology_le_of_associatedShiftFunction_eq_zero
     (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) (i : ℤ) :
-    topologicalKrullDim (_root_.SheafOfModules.supp
+    topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj K)) ≤
       if i ≤ 0 then (((-i).toNat : ℕ) : WithBot ℕ∞) else ⊥ := by
   by_cases hzero : IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)
-  · have hsupp : _root_.SheafOfModules.supp
+  · have hsupp : SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj K) = ∅ := by
       refine Set.eq_empty_iff_forall_notMem.mpr fun x hx => ?_
       have hnt : Nontrivial (moduleStalkAtPoint
           ((DerivedCategory.homologyFunctor X.Modules i).obj K) x) :=
-        (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx
+        (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx
       have hsub : Subsingleton (moduleStalkAtPoint
           ((DerivedCategory.homologyFunctor X.Modules i).obj K) x) :=
         (stalkLinearEquivSchemeStalk _ x).toEquiv.subsingleton_congr.mpr
@@ -240,10 +240,10 @@ property `(S₂)`, and its support is the union of the irreducible components of
 `dim(X)`. -/
 theorem homology_natDim_of_associatedShiftFunction_eq_zero (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
-    ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K).IsCoherent ∧
-      SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K)
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K)) ∧
+      AlgebraicGeometry.SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K)
         2 ∧
-      _root_.SheafOfModules.supp
+      SheafOfModules.supp
           ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K) =
         ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} := by
   refine ⟨isCoherent_homology_of_isDualizingComplex hK _, ?_⟩
@@ -360,7 +360,7 @@ description `Stacks.Duality.HasNormalizedStalks` and let `x` be a closed point. 
 stalks `H^i(K)_x, …, H^0(K)_x` is nonzero exactly when `depth(𝒪_{X,x}) ≤ -i`. At a closed point
 the stalk itself is a normalized dualizing complex, and [Stacks, Tag 0AWR] identifies the depth
 with the first nonvanishing degree. -/
-theorem exists_nontrivial_stalk_homology_iff_depth_le {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_nontrivial_stalk_homology_iff_depth_le {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     [HasDerivedCategory.{w} X.Modules] {K : DerivedCategory X.Modules} {n : ℕ}
     (hloc : HasNormalizedStalks K n) {x : X} (hx : IsClosed ({x} : Set X)) (i : ℤ) :
     (∃ j : ℤ, i ≤ j ∧ j ≤ 0 ∧
@@ -371,7 +371,7 @@ theorem exists_nontrivial_stalk_homology_iff_depth_le {X : Scheme.{u}} [IsNoethe
   have he0 : e = 0 := by
     rw [hx.closure_eq] at he
     have : Nonempty ({x} : Set X) := ⟨⟨x, rfl⟩⟩
-    rw [topologicalKrullDim_eq_zero_of_subsingleton] at he
+    rw [AlgebraicGeometry.topologicalKrullDim_eq_zero_of_subsingleton] at he
     exact_mod_cast he.symm
   subst he0
   obtain ⟨δ, hleast, hdepth⟩ := Dualizing.depth_eq_least_nonzero_negative_ext.{u, u}

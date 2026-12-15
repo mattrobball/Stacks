@@ -105,9 +105,10 @@ universes being equal.
   quasi-isomorphisms are [Tag 09KW](https://stacks.math.columbia.edu/tag/09KW).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -251,3 +252,4 @@ end DerivedHomData
 end DifferentialGradedModule
 
 end
+end Stacks

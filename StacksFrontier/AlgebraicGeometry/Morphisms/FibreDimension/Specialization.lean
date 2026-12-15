@@ -37,16 +37,18 @@ Mathlib's `Specializes`, written `⤳`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Local dimension in a fibre is monotone along a specialization of points with a common
 image in the base. -/
 @[stacks 06RU "fiber_dimension_monotone"]
-public theorem topologicalKrullDimAt_fiber_le_of_specialization {X S : Scheme.{u}}
+public theorem topologicalKrullDimAt_fiber_le_of_specialization {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) {x x' : X} (hxx' : x ⤳ x') {s : S}
     (hx : f x = s) (hx' : f x' = s) :
     topologicalKrullDimAt (f.fiber s) ((f.fiberHomeo s).symm ⟨x, hx⟩) ≤
@@ -59,7 +61,7 @@ public theorem topologicalKrullDimAt_fiber_le_of_specialization {X S : Scheme.{u
 increases the dimension of the fibre's local ring. -/
 @[stacks 06RU "fiber_local_dimension_strict"]
 public theorem ringKrullDim_fiber_stalk_lt_of_specialization
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     {x x' : X} (hxx' : x ⤳ x') (hne : x ≠ x')
     {s : S} (hx : f x = s) (hx' : f x' = s) :
     ringKrullDim ((f.fiber s).presheaf.stalk ((f.fiberHomeo s).symm ⟨x, hx⟩)) <
@@ -71,9 +73,10 @@ public theorem ringKrullDim_fiber_stalk_lt_of_specialization
     (f.fiberHomeo (f x)).isInducing.specializes_iff.mp
       (Topology.IsInducing.subtypeVal.specializes_iff.mp (by simpa [y, y'] using hxx'))
   have hyne : y ≠ y' := fun he => hne (by simpa [y, y'] using congrArg (f.fiberι (f x)) he)
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x))))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x))))
   exact krullDimOfRing_stalk_lt_of_specialization
     (S.residueField (f x)) (f.fiber (f x)) (f.fiberToSpecResidueField (f x)) hyy' hyne
 
 end AlgebraicGeometry
+end Stacks

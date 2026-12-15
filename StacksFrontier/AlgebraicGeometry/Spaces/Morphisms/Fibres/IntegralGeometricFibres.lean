@@ -59,15 +59,17 @@ the fact that the spectrum of a field has a single point.
 * [Stacks Project, Tag 06MI](https://stacks.math.columbia.edu/tag/06MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -100,8 +102,8 @@ theorem isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres
     IsIntegralSpace B S hS (fieldFibre B S hS f p) := by
   let k := p.carrier
   let K := AlgebraicClosure k
-  have hK : B.Contains (Spec (.of K)) := contains_specAlgebraicClosure B k p.contained
-  let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := contains_specAlgebraicClosure B k p.contained
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let U : BigFppfOver B S hS := Over.mk (⟨g ≫ p.toBase⟩ : B.obj hK ⟶ B.obj hS)
   let e : U ⟶ p.siteObject := Over.homMk (ObjectProperty.homMk g)
   -- the geometric point `Spec(k̄) ⟶ Spec(k) ⟶ Y`
@@ -116,7 +118,7 @@ theorem isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres
   let gq := yonedaEquiv.symm q.value
   have hcomp : yoneda.map e ≫ gp = gq := (yonedaEquiv_symm_map e.op p.value).symm
   -- the comparison `X ×_Y Spec(k̄) ⟶ X ×_Y Spec(k)` and its cartesian square
-  let m : pullback f gq ⟶ pullback f gp :=
+  let m : Limits.pullback f gq ⟶ Limits.pullback f gp :=
     pullback.lift (pullback.fst f gq) (pullback.snd f gq ≫ yoneda.map e)
       (by rw [Category.assoc, hcomp, pullback.condition])
   have sq : IsPullback m (pullback.snd f gq) (pullback.snd f gp) (yoneda.map e) := by
@@ -125,17 +127,17 @@ theorem isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres
     exact IsPullback.of_hasPullback f gq
   have hyp := isAlgebraicSpace_yoneda B S hS p.siteObject
   have hyq := isAlgebraicSpace_yoneda B S hS U
-  have hPp : IsAlgebraicSpace B S hS (pullback f gp) :=
+  have hPp : IsAlgebraicSpace B S hS (Limits.pullback f gp) :=
     isAlgebraicSpace_pullback B S hS f gp hX hyp hY
-  have hPq : IsAlgebraicSpace B S hS (pullback f gq) :=
+  have hPq : IsAlgebraicSpace B S hS (Limits.pullback f gq) :=
     isAlgebraicSpace_pullback B S hS f gq hX hyq hY
   -- `Spec(k̄) ⟶ Spec(k)` is flat and quasi-compact, hence so is its base change `m`
   have hflat_e : IsFlat B S hS (yoneda.map e) :=
     isFlat_yoneda_map B S hS e
-      (inferInstanceAs (Flat (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+      (inferInstanceAs (AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
   have hqc_e : IsQuasiCompact B S hS (yoneda.map e) :=
     quasiCompact_schemeMap_isQuasiCompact B S hS e
-      (inferInstanceAs (QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
   have hflat : IsFlat B S hS m :=
     (isFlat_isStableUnderBaseChange B S hS).of_isPullback
       (isPullback_homMk B S hS hyq hPp hyp hPq sq.flip) hflat_e
@@ -152,3 +154,4 @@ theorem isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

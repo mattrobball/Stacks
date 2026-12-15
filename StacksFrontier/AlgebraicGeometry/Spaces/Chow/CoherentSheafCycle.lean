@@ -151,8 +151,8 @@ finite by Stacks 0EE4. Finiteness for the two outer terms then follows from addi
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -190,27 +190,27 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-! ### The support of a module, and the multiplicity of an integral closed subspace -/
 
 section Multiplicity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The support of an `𝒪_X`-module on an algebraic space `X` over `S`, as a set of points of `X`:
 the support of Stacks 04KA of the underlying sheaf of abelian groups. -/
-abbrev moduleSupport (hX : IsAlgebraicSpace B S hS X) (F : Modules.{u, u} B S hS X hX) :
-    Set (points B S hS X) :=
-  supportOfSheaf B S hS X ((SheafOfModules.toSheaf _).obj F)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.moduleSupport (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :
+    Set (Stacks.AlgebraicGeometry.Space.points B S hS X) :=
+  Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X ((SheafOfModules.toSheaf _).obj F)
 
 /-- The support of a coherent module is closed: a coherent module is of finite type, and the
 support of a module of finite type is closed by Stacks 07TZ. -/
-theorem isClosed_moduleSupport (hX : IsAlgebraicSpace B S hS X)
-    (F : Modules.{u, u} B S hS X hX) [SheafOfModules.IsCoherentOnSite F] :
-    IsClosed (moduleSupport B S hS hX F) :=
-  isClosed_supportOfSheaf_of_isCoherentOnSite B S hS ⟨X, hX⟩ F
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [Stacks.SheafOfModules.IsCoherentOnSite F] :
+    IsClosed (Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F) :=
+  Stacks.AlgebraicGeometry.Space.isClosed_supportOfSheaf_of_isCoherentOnSite B S hS ⟨X, hX⟩ F
 
 /-- **Stacks 0EEB, part (1).** The *multiplicity of an integral closed subspace `Z ⊆ X` in an
 `𝒪_X`-module `F`*: the length of `F` at the generic point `ξ` of `Z`, in the sense of Stacks 0EE2,
@@ -224,47 +224,47 @@ positivity on a component is
   geometric representative of its generic point and valued in ℕ∞; the reading at a point of |X|
   additionally needs the equivalence of Lemma 0EE1, and the finiteness asserted by Lemma 0EE4,
   neither of which is proved in this library"]
-def moduleMultiplicity (hX : IsAlgebraicSpace B S hS X) (F : Modules.{u, u} B S hS X hX)
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (Z : IntegralClosedSubspace B S hS X) : ℕ∞ :=
-  geometricLength B S hS ⟨X, hX⟩ (γ (Z.ambientGenericPoint B S hS)) F
+def _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X) : ℕ∞ :=
+  Stacks.AlgebraicGeometry.Space.geometricLength B S hS ⟨X, hX⟩ (γ (Z.ambientGenericPoint B S hS)) F
 
 /-- The multiplicity of an integral closed subspace whose generic point lies outside the support
 vanishes: the stalk of a quasi-coherent module at a geometric point over a point off the support is
 zero, by Stacks 07TZ, so its length is zero. -/
-theorem moduleMultiplicity_eq_zero_of_notMem_moduleSupport (hX : IsAlgebraicSpace B S hS X)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (hγ : ∀ x, (γ x).LiesOver x) (Z : IntegralClosedSubspace B S hS X)
-    (hZ : Z.ambientGenericPoint B S hS ∉ moduleSupport B S hS hX F) :
-    moduleMultiplicity B S hS hX F γ Z = 0 := by
-  rw [moduleMultiplicity, geometricLength, Module.length_eq_zero_iff,
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_eq_zero_of_notMem_moduleSupport (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (hγ : ∀ x, (γ x).LiesOver x) (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : Z.ambientGenericPoint B S hS ∉ Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F) :
+    Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX F γ Z = 0 := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleMultiplicity, Stacks.AlgebraicGeometry.Space.geometricLength, Module.length_eq_zero_iff,
     ← not_nontrivial_iff_subsingleton]
-  exact fun h => hZ ((mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver B S hS
+  exact fun h => hZ ((Stacks.AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver B S hS
     ⟨X, hX⟩ F _ _ (hγ (Z.ambientGenericPoint B S hS))).2 h)
 
 /-- The multiplicity of an integral closed subspace whose generic point lies in the support is
 positive: the stalk of a quasi-coherent module at a geometric point over a point of the support is
 nonzero, by Stacks 07TZ, so its length is positive. -/
-theorem moduleMultiplicity_pos_of_mem_moduleSupport (hX : IsAlgebraicSpace B S hS X)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (hγ : ∀ x, (γ x).LiesOver x) (Z : IntegralClosedSubspace B S hS X)
-    (hZ : Z.ambientGenericPoint B S hS ∈ moduleSupport B S hS hX F) :
-    0 < moduleMultiplicity B S hS hX F γ Z := by
-  rw [moduleMultiplicity, geometricLength, Module.length_pos_iff]
-  exact (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver B S hS ⟨X, hX⟩ F _ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_pos_of_mem_moduleSupport (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (hγ : ∀ x, (γ x).LiesOver x) (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : Z.ambientGenericPoint B S hS ∈ Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F) :
+    0 < Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX F γ Z := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleMultiplicity, Stacks.AlgebraicGeometry.Space.geometricLength, Module.length_pos_iff]
+  exact (Stacks.AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver B S hS ⟨X, hX⟩ F _ _
     (hγ (Z.ambientGenericPoint B S hS))).1 hZ
 
 /-- The multiplicity of an integral closed subspace contained in the support is positive: its
 generic point is one of its own points, hence lies in the support. -/
-theorem moduleMultiplicity_pos_of_subspacePointSet_subset (hX : IsAlgebraicSpace B S hS X)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (hγ : ∀ x, (γ x).LiesOver x) (Z : IntegralClosedSubspace B S hS X)
-    (hZ : subspacePointSet B S hS X Z.subspace ⊆ moduleSupport B S hS hX F) :
-    0 < moduleMultiplicity B S hS hX F γ Z := by
-  refine moduleMultiplicity_pos_of_mem_moduleSupport B S hS hX F γ hγ Z (hZ ?_)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_pos_of_subspacePointSet_subset (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (hγ : ∀ x, (γ x).LiesOver x) (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X Z.subspace ⊆ Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F) :
+    0 < Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX F γ Z := by
+  refine Stacks.AlgebraicGeometry.Space.moduleMultiplicity_pos_of_mem_moduleSupport B S hS hX F γ hγ Z (hZ ?_)
   rw [← Z.isGenericPoint_ambientGenericPoint B S hS hX]
   exact subset_closure rfl
 
@@ -277,16 +277,16 @@ A component of the support is contained in the support, so this is
 finiteness included, is
 `AlgebraicGeometry.Space.geometricLength_ne_top_and_pos_of_isGenericPoint_supportOfSheaf`, which
 carries the tag; this declaration does not. -/
-theorem moduleMultiplicity_pos_of_isIrreducibleComponent_moduleSupport
-    (hX : IsAlgebraicSpace B S hS X) (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (hγ : ∀ x, (γ x).LiesOver x) (Z : IntegralClosedSubspace B S hS X)
-    (hZ : ∃ C : irreducibleComponents (moduleSupport B S hS hX F),
-      subspacePointSet B S hS X Z.subspace =
-        Subtype.val '' (C : Set (moduleSupport B S hS hX F))) :
-    0 < moduleMultiplicity B S hS hX F γ Z := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_pos_of_isIrreducibleComponent_moduleSupport
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (hγ : ∀ x, (γ x).LiesOver x) (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : ∃ C : irreducibleComponents (Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F),
+      Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X Z.subspace =
+        Subtype.val '' (C : Set (Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F))) :
+    0 < Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX F γ Z := by
   obtain ⟨C, hC⟩ := hZ
-  refine moduleMultiplicity_pos_of_subspacePointSet_subset B S hS hX F γ hγ Z ?_
+  refine Stacks.AlgebraicGeometry.Space.moduleMultiplicity_pos_of_subspacePointSet_subset B S hS hX F γ hγ Z ?_
   rw [hC]
   exact Set.image_subset_iff.2 fun p _ => p.property
 
@@ -296,157 +296,157 @@ end Multiplicity
 
 section StalkSequence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
 
 /-- The induced map of geometric stalks, read on a stalk element written through the extension of
 scalars which defines the geometric stalk. -/
-theorem geometricModuleStalkMap_addEquiv {F G : Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G)
-    (w : Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F) :
-    geometricModuleStalkMap B S hS X x φ (geometricModuleStalkAddEquiv B S hS X x F w) =
-      geometricModuleStalkAddEquiv B S hS X x G
-        (Stacks.moduleStalkLargeAddMap (etaleSitePoint B S hS X.obj x X.property)
-          (smallEtaleRingedTopos B S hS X).O φ w) :=
-  congrArg (fun z => geometricModuleStalkAddEquiv B S hS X x G
-      (Stacks.moduleStalkLargeAddMap (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O φ z))
-    ((geometricModuleStalkAddEquiv B S hS X x F).symm_apply_apply w)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_addEquiv {F G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G)
+    (w : Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F w) =
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+        (Stacks.moduleStalkLargeAddMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ w) :=
+  congrArg (fun z => Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+      (Stacks.moduleStalkLargeAddMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ z))
+    ((Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).symm_apply_apply w)
 
 /-- The induced map of geometric stalks is linear over the étale local ring: it is the map of
 stalks of Stacks 05VQ, which is linear over the stalk of the structure sheaf, read through the
 extension of scalars along the comparison of that stalk with the étale local ring. -/
-theorem geometricModuleStalkMap_smul {F G : Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G)
-    (r : etaleLocalRing B S hS X.obj x) (z : geometricModuleStalk B S hS X x F) :
-    geometricModuleStalkMap B S hS X x φ (r • z) =
-      r • geometricModuleStalkMap B S hS X x φ z := by
-  obtain ⟨w, rfl⟩ := (geometricModuleStalkAddEquiv B S hS X x F).surjective z
-  obtain ⟨c, rfl⟩ := (pointStalkRingEquiv B S hS X x).surjective r
-  calc geometricModuleStalkMap B S hS X x φ
-        (pointStalkRingEquiv B S hS X x c • geometricModuleStalkAddEquiv B S hS X x F w)
-      = geometricModuleStalkMap B S hS X x φ
-          (geometricModuleStalkAddEquiv B S hS X x F (c • w)) :=
-        congrArg (geometricModuleStalkMap B S hS X x φ)
-          (geometricModuleStalkAddEquiv_smul B S hS X x F c w).symm
-    _ = geometricModuleStalkAddEquiv B S hS X x G
-          (Stacks.moduleStalkLargeAddMap (etaleSitePoint B S hS X.obj x X.property)
-            (smallEtaleRingedTopos B S hS X).O φ (c • w)) :=
-        geometricModuleStalkMap_addEquiv B S hS X x φ (c • w)
-    _ = geometricModuleStalkAddEquiv B S hS X x G
-          (c • Stacks.moduleStalkLargeAddMap (etaleSitePoint B S hS X.obj x X.property)
-            (smallEtaleRingedTopos B S hS X).O φ w) :=
-        congrArg (geometricModuleStalkAddEquiv B S hS X x G)
-          (Stacks.moduleStalkLargeAddMap_smul (etaleSitePoint B S hS X.obj x X.property)
-            (smallEtaleRingedTopos B S hS X).O φ c w)
-    _ = pointStalkRingEquiv B S hS X x c •
-          geometricModuleStalkAddEquiv B S hS X x G
-            (Stacks.moduleStalkLargeAddMap (etaleSitePoint B S hS X.obj x X.property)
-              (smallEtaleRingedTopos B S hS X).O φ w) :=
-        geometricModuleStalkAddEquiv_smul B S hS X x G c _
-    _ = pointStalkRingEquiv B S hS X x c •
-          geometricModuleStalkMap B S hS X x φ (geometricModuleStalkAddEquiv B S hS X x F w) :=
-        congrArg (fun y => pointStalkRingEquiv B S hS X x c • y)
-          (geometricModuleStalkMap_addEquiv B S hS X x φ w).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_smul {F G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G)
+    (r : Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) (z : Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ (r • z) =
+      r • Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ z := by
+  obtain ⟨w, rfl⟩ := (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).surjective z
+  obtain ⟨c, rfl⟩ := (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).surjective r
+  calc Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ
+        (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x c • Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F w)
+      = Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ
+          (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F (c • w)) :=
+        congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ)
+          (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv_smul B S hS X x F c w).symm
+    _ = Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+          (Stacks.moduleStalkLargeAddMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ (c • w)) :=
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_addEquiv B S hS X x φ (c • w)
+    _ = Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+          (c • Stacks.moduleStalkLargeAddMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ w) :=
+        congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G)
+          (Stacks.moduleStalkLargeAddMap_smul (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ c w)
+    _ = Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x c •
+          Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+            (Stacks.moduleStalkLargeAddMap (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O φ w) :=
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv_smul B S hS X x G c _
+    _ = Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x c •
+          Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F w) :=
+        congrArg (fun y => Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x c • y)
+          (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_addEquiv B S hS X x φ w).symm
 
 /-- The map `F_x̄ → G_x̄` of geometric stalks induced by a morphism `φ : F ⟶ G` of `𝒪_X`-modules,
 as a map of modules over the étale local ring `𝒪_{X, x̄}`. -/
-def geometricModuleStalkLinearMap {F G : Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G) :
-    geometricModuleStalk B S hS X x F →ₗ[etaleLocalRing B S hS X.obj x]
-      geometricModuleStalk B S hS X x G where
-  toFun z := geometricModuleStalkMap B S hS X x φ z
-  map_add' := map_add (geometricModuleStalkMap B S hS X x φ)
-  map_smul' := geometricModuleStalkMap_smul B S hS X x φ
+def _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkLinearMap {F G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : F ⟶ G) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F →ₗ[Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x]
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G where
+  toFun z := Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ z
+  map_add' := map_add (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ)
+  map_smul' := Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_smul B S hS X x φ
 
 /-- The `𝒪_X`-modules with sections in the universe of the schemes form a balanced category: they
 are abelian, the ambient site admitting sheafification in that universe and its local
 equivalences being the local bijections. -/
-theorem balanced_modules : Balanced (Modules.{u, u} B S hS X.obj X.property) := by
-  let : Abelian (Modules.{u, u} B S hS X.obj X.property) :=
-    @SheafOfModules.instAbelian _ _ _ _ (smallEtaleRingedSite_hasSheafify B S hS X.obj X.property)
-      (smallEtaleRingedSite_wEqualsLocallyBijective B S hS X.obj X.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.balanced_modules : CategoryTheory.Balanced (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) := by
+  let : Abelian (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :=
+    @SheafOfModules.instAbelian _ _ _ _ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify B S hS X.obj X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective B S hS X.obj X.property)
   exact Stacks.SheafOfModules.ImageSubsheaf.balanced_of_abelian
 
 /-- The left-hand map of a short exact sequence of `𝒪_X`-modules is injective on geometric
 stalks: a germ it kills dies on a smaller neighbourhood, where the map is injective on
 sections. -/
-theorem injective_geometricModuleStalkMap_f_of_shortExact
-    (σ : ShortComplex (Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
-    Function.Injective (geometricModuleStalkMap B S hS X x σ.f) := by
-  have := balanced_modules B S hS X
+theorem _root_.Stacks.AlgebraicGeometry.Space.injective_geometricModuleStalkMap_f_of_shortExact
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
+    Function.Injective (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x σ.f) := by
+  have := Stacks.AlgebraicGeometry.Space.balanced_modules B S hS X
   rw [injective_iff_map_eq_zero]
   intro z hz
-  obtain ⟨N, s, rfl⟩ := geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₁ z
-  rw [geometricModuleStalkMap_germ] at hz
-  obtain ⟨M, g, hg⟩ := (geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₂ N _).mp hz
-  refine (geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₁ N s).mpr ⟨M, g, ?_⟩
-  refine SheafOfModules.injective_f_val_app_of_shortExact hσ (Opposite.op M.chart) ?_
+  obtain ⟨N, s, rfl⟩ := Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₁ z
+  rw [Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ] at hz
+  obtain ⟨M, g, hg⟩ := (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₂ N _).mp hz
+  refine (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₁ N s).mpr ⟨M, g, ?_⟩
+  refine Stacks.SheafOfModules.injective_f_val_app_of_shortExact hσ (Opposite.op M.chart) ?_
   refine Eq.trans ((PresheafOfModules.naturality_apply σ.f.val g.hom.op s).trans hg) ?_
   exact (map_zero (ConcreteCategory.hom (σ.f.val.app (Opposite.op M.chart)))).symm
 
 /-- The two maps of a short exact sequence of `𝒪_X`-modules induce an exact pair on geometric
 stalks: a germ killed by the second map dies on a smaller neighbourhood, where the sections of
 the sequence are left exact. -/
-theorem exact_geometricModuleStalkMap_of_shortExact
-    (σ : ShortComplex (Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
-    Function.Exact (geometricModuleStalkMap B S hS X x σ.f)
-      (geometricModuleStalkMap B S hS X x σ.g) := by
-  have := balanced_modules B S hS X
+theorem _root_.Stacks.AlgebraicGeometry.Space.exact_geometricModuleStalkMap_of_shortExact
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
+    Function.Exact (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x σ.f)
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x σ.g) := by
+  have := Stacks.AlgebraicGeometry.Space.balanced_modules B S hS X
   refine fun z => ⟨fun hz => ?_, ?_⟩
-  · obtain ⟨N, s, rfl⟩ := geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₂ z
-    rw [geometricModuleStalkMap_germ] at hz
-    obtain ⟨M, g, hg⟩ := (geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₃ N _).mp hz
-    obtain ⟨b, hb⟩ := (SheafOfModules.exact_val_app_of_shortExact hσ (Opposite.op M.chart) _).mp
+  · obtain ⟨N, s, rfl⟩ := Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₂ z
+    rw [Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ] at hz
+    obtain ⟨M, g, hg⟩ := (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_zero_iff B S hS X x σ.X₃ N _).mp hz
+    obtain ⟨b, hb⟩ := (Stacks.SheafOfModules.exact_val_app_of_shortExact hσ (Opposite.op M.chart) _).mp
       ((PresheafOfModules.naturality_apply σ.g.val g.hom.op s).trans hg)
-    refine ⟨geometricModuleStalkGerm B S hS X x σ.X₁ M b, ?_⟩
-    refine Eq.trans (geometricModuleStalkMap_germ B S hS X x σ.f M b) ?_
-    exact Eq.trans (congrArg (geometricModuleStalkGerm B S hS X x σ.X₂ M) hb)
-      (geometricModuleStalkGerm_map B S hS X x σ.X₂ g s)
+    refine ⟨Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x σ.X₁ M b, ?_⟩
+    refine Eq.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ B S hS X x σ.f M b) ?_
+    exact Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x σ.X₂ M) hb)
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_map B S hS X x σ.X₂ g s)
   · rintro ⟨y, rfl⟩
-    obtain ⟨N, s, rfl⟩ := geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₁ y
-    refine Eq.trans (congrArg (geometricModuleStalkMap B S hS X x σ.g)
-      (geometricModuleStalkMap_germ B S hS X x σ.f N s)) ?_
-    refine Eq.trans (geometricModuleStalkMap_germ B S hS X x σ.g N _) ?_
-    refine Eq.trans (congrArg (geometricModuleStalkGerm B S hS X x σ.X₃ N) ?_)
-      (map_zero (geometricModuleStalkGerm B S hS X x σ.X₃ N))
+    obtain ⟨N, s, rfl⟩ := Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective B S hS X x σ.X₁ y
+    refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x σ.g)
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ B S hS X x σ.f N s)) ?_
+    refine Eq.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ B S hS X x σ.g N _) ?_
+    refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x σ.X₃ N) ?_)
+      (map_zero (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x σ.X₃ N))
     simpa using congrArg (fun (ψ : σ.X₁.val ⟶ σ.X₃.val) => (ψ.app (Opposite.op N.chart)).hom s)
       (congrArg (fun ψ => ψ.val) σ.zero : σ.f.val ≫ σ.g.val = 0)
 
 /-- An epimorphism of `𝒪_X`-modules is surjective on geometric stalks: an epimorphism of sheaves
 of modules is locally surjective, and a covering sieve of a neighbourhood of a geometric point
 contains an arrow through which the point lifts. -/
-theorem surjective_geometricModuleStalkMap_of_epi {F G : Modules.{u, u} B S hS X.obj X.property}
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_geometricModuleStalkMap_of_epi {F G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property}
     (φ : F ⟶ G) [Epi φ] :
-    Function.Surjective (geometricModuleStalkMap B S hS X x φ) := by
+    Function.Surjective (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap B S hS X x φ) := by
   intro z
-  obtain ⟨N, t, rfl⟩ := geometricModuleStalkGerm_jointly_surjective B S hS X x G z
+  obtain ⟨N, t, rfl⟩ := Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective B S hS X x G z
   have hmem : Presheaf.imageSieve ((PresheafOfModules.toPresheaf
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O)).obj).map φ.val) t ∈
-      SmallEtale.topology B S hS X.obj N.chart :=
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).obj).map φ.val) t ∈
+      Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj N.chart :=
     Stacks.SheafOfModules.EpiMono.imageSieve_mem_of_epi φ t
-  obtain ⟨V, g, ⟨s, hs⟩, y, hy⟩ := (etaleSitePoint B S hS X.obj x
+  obtain ⟨V, g, ⟨s, hs⟩, y, hy⟩ := (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x
       X.property).jointly_surjective _ hmem
     ⟨N.point, N.point_comp⟩
-  refine ⟨geometricModuleStalkGerm B S hS X x F ⟨V, y.val, y.property⟩ s, ?_⟩
-  refine Eq.trans (geometricModuleStalkMap_germ B S hS X x φ ⟨V, y.val, y.property⟩ s) ?_
-  refine Eq.trans (congrArg (geometricModuleStalkGerm B S hS X x G ⟨V, y.val, y.property⟩) hs) ?_
-  exact geometricModuleStalkGerm_map B S hS X x G
-    (⟨g, congrArg Subtype.val hy⟩ : (⟨V, y.val, y.property⟩ : SmallEtaleNeighborhood x) ⟶ N) t
+  refine ⟨Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F ⟨V, y.val, y.property⟩ s, ?_⟩
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkMap_germ B S hS X x φ ⟨V, y.val, y.property⟩ s) ?_
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x G ⟨V, y.val, y.property⟩) hs) ?_
+  exact Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_map B S hS X x G
+    (⟨g, congrArg Subtype.val hy⟩ : (⟨V, y.val, y.property⟩ : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) ⟶ N) t
 
 /-- **Additivity of the length at a geometric point.** The length at a geometric point of the
 middle term of a short exact sequence of `𝒪_X`-modules is the sum of the lengths of the two outer
 terms: the geometric stalks form a short exact sequence of modules over the étale local ring, and
 length is additive in a short exact sequence by Stacks 00IV. -/
-theorem geometricLength_add_of_shortExact
-    (σ : ShortComplex (Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
-    geometricLength B S hS X x σ.X₂ =
-      geometricLength B S hS X x σ.X₁ + geometricLength B S hS X x σ.X₃ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricLength_add_of_shortExact
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
+    Stacks.AlgebraicGeometry.Space.geometricLength B S hS X x σ.X₂ =
+      Stacks.AlgebraicGeometry.Space.geometricLength B S hS X x σ.X₁ + Stacks.AlgebraicGeometry.Space.geometricLength B S hS X x σ.X₃ := by
   have := hσ.epi_g
-  exact Module.length_eq_add_of_exact (geometricModuleStalkLinearMap B S hS X x σ.f)
-    (geometricModuleStalkLinearMap B S hS X x σ.g)
-    (injective_geometricModuleStalkMap_f_of_shortExact B S hS X x σ hσ)
-    (surjective_geometricModuleStalkMap_of_epi B S hS X x σ.g)
-    (exact_geometricModuleStalkMap_of_shortExact B S hS X x σ hσ)
+  exact Module.length_eq_add_of_exact (Stacks.AlgebraicGeometry.Space.geometricModuleStalkLinearMap B S hS X x σ.f)
+    (Stacks.AlgebraicGeometry.Space.geometricModuleStalkLinearMap B S hS X x σ.g)
+    (Stacks.AlgebraicGeometry.Space.injective_geometricModuleStalkMap_f_of_shortExact B S hS X x σ hσ)
+    (Stacks.AlgebraicGeometry.Space.surjective_geometricModuleStalkMap_of_epi B S hS X x σ.g)
+    (Stacks.AlgebraicGeometry.Space.exact_geometricModuleStalkMap_of_shortExact B S hS X x σ hσ)
 
 end StalkSequence
 
@@ -454,29 +454,29 @@ end StalkSequence
 
 section MultiplicityAdditivity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Additivity of the multiplicity.** The multiplicity of an integral closed subspace in the
 middle term of a short exact sequence of `𝒪_X`-modules is the sum of its multiplicities in the two
 outer terms: the multiplicity is a length at a geometric point. -/
-theorem moduleMultiplicity_add_of_shortExact (hX : IsAlgebraicSpace B S hS X)
-    (σ : ShortComplex (Modules.{u, u} B S hS X hX)) (hσ : σ.ShortExact)
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (Z : IntegralClosedSubspace B S hS X) :
-    moduleMultiplicity B S hS hX σ.X₂ γ Z =
-      moduleMultiplicity B S hS hX σ.X₁ γ Z + moduleMultiplicity B S hS hX σ.X₃ γ Z :=
-  geometricLength_add_of_shortExact B S hS ⟨X, hX⟩ _ σ hσ
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_add_of_shortExact (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (hσ : σ.ShortExact)
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X) :
+    Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX σ.X₂ γ Z =
+      Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX σ.X₁ γ Z + Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX σ.X₃ γ Z :=
+  Stacks.AlgebraicGeometry.Space.geometricLength_add_of_shortExact B S hS ⟨X, hX⟩ _ σ hσ
 
 /-- The multiplicity of an integral closed subspace whose generic point lies outside the support
 of a quasi-coherent module is finite, being zero. -/
-theorem moduleMultiplicity_ne_top_of_notMem_moduleSupport (hX : IsAlgebraicSpace B S hS X)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
-    (γ : points B S hS X → GeometricPoint B S hS X)
-    (hγ : ∀ x, (γ x).LiesOver x) (Z : IntegralClosedSubspace B S hS X)
-    (hZ : Z.ambientGenericPoint B S hS ∉ moduleSupport B S hS hX F) :
-    moduleMultiplicity B S hS hX F γ Z ≠ ⊤ := by
-  rw [moduleMultiplicity_eq_zero_of_notMem_moduleSupport B S hS hX F γ hγ Z hZ]
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleMultiplicity_ne_top_of_notMem_moduleSupport (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+    (γ : Stacks.AlgebraicGeometry.Space.points B S hS X → Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X)
+    (hγ : ∀ x, (γ x).LiesOver x) (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : Z.ambientGenericPoint B S hS ∉ Stacks.AlgebraicGeometry.Space.moduleSupport B S hS hX F) :
+    Stacks.AlgebraicGeometry.Space.moduleMultiplicity B S hS hX F γ Z ≠ ⊤ := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleMultiplicity_eq_zero_of_notMem_moduleSupport B S hS hX F γ hγ Z hZ]
   exact ENat.zero_ne_top
 
 end MultiplicityAdditivity
@@ -485,14 +485,14 @@ end MultiplicityAdditivity
 
 section Components
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An irreducible component of a closed set of points of an algebraic space, as an irreducible
 closed subset of `|X|`: a component is irreducible and closed in the set, and the inclusion of a
 closed set is a closed embedding. -/
-def closedSetComponentPoints (T : Set (points B S hS X)) (hT : IsClosed T)
-    (C : irreducibleComponents T) : IrreducibleCloseds (points B S hS X) where
+def _root_.Stacks.AlgebraicGeometry.Space.closedSetComponentPoints (T : Set (Stacks.AlgebraicGeometry.Space.points B S hS X)) (hT : IsClosed T)
+    (C : irreducibleComponents T) : IrreducibleCloseds (Stacks.AlgebraicGeometry.Space.points B S hS X) where
   carrier := Subtype.val '' (C : Set T)
   isIrreducible' := C.property.1.image _ continuous_subtypeVal.continuousOn
   isClosed' := hT.isClosedEmbedding_subtypeVal.isClosedMap _
@@ -500,30 +500,30 @@ def closedSetComponentPoints (T : Set (points B S hS X)) (hT : IsClosed T)
 
 /-- The integral closed subspace of a decent algebraic space supported on an irreducible component
 of a closed set of points: the reduced closed subspace of Stacks 03IQ on that component. -/
-def closedSetComponent (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (T : Set (points B S hS X)) (hT : IsClosed T) (C : irreducibleComponents T) :
-    IntegralClosedSubspace B S hS X :=
-  integralClosedSubspaceOfPoints B S hS hX hXdec (closedSetComponentPoints B S hS T hT C)
+def _root_.Stacks.AlgebraicGeometry.Space.closedSetComponent (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hXdec : Stacks.AlgebraicGeometry.Space.IsDecentSpace B S hS X)
+    (T : Set (Stacks.AlgebraicGeometry.Space.points B S hS X)) (hT : IsClosed T) (C : irreducibleComponents T) :
+    Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X :=
+  Stacks.AlgebraicGeometry.Space.integralClosedSubspaceOfPoints B S hS hX hXdec (Stacks.AlgebraicGeometry.Space.closedSetComponentPoints B S hS T hT C)
 
 /-- The set of points of the integral closed subspace attached to an irreducible component of a
 closed set of points is that component. -/
 @[simp]
-theorem subspacePointSet_closedSetComponent (hX : IsAlgebraicSpace B S hS X)
-    (hXdec : IsDecentSpace B S hS X) (T : Set (points B S hS X)) (hT : IsClosed T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.subspacePointSet_closedSetComponent (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hXdec : Stacks.AlgebraicGeometry.Space.IsDecentSpace B S hS X) (T : Set (Stacks.AlgebraicGeometry.Space.points B S hS X)) (hT : IsClosed T)
     (C : irreducibleComponents T) :
-    subspacePointSet B S hS X (closedSetComponent B S hS hX hXdec T hT C).subspace =
+    Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X (Stacks.AlgebraicGeometry.Space.closedSetComponent B S hS hX hXdec T hT C).subspace =
       Subtype.val '' (C : Set T) :=
-  subspacePointSet_integralClosedSubspaceOfPoints B S hS hX hXdec _
+  Stacks.AlgebraicGeometry.Space.subspacePointSet_integralClosedSubspaceOfPoints B S hS hX hXdec _
 
 /-- An integral closed subspace whose set of points is an irreducible component of a closed set of
 points is the subspace attached to that component. -/
-theorem eq_closedSetComponent (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (T : Set (points B S hS X)) (hT : IsClosed T) (C : irreducibleComponents T)
-    (Z : IntegralClosedSubspace B S hS X)
-    (hZ : subspacePointSet B S hS X Z.subspace = Subtype.val '' (C : Set T)) :
-    closedSetComponent B S hS hX hXdec T hT C = Z :=
-  (eq_integralClosedSubspaceOfPoints B S hS hX hXdec Z
-    (closedSetComponentPoints B S hS T hT C) hZ).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_closedSetComponent (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hXdec : Stacks.AlgebraicGeometry.Space.IsDecentSpace B S hS X)
+    (T : Set (Stacks.AlgebraicGeometry.Space.points B S hS X)) (hT : IsClosed T) (C : irreducibleComponents T)
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace B S hS X)
+    (hZ : Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X Z.subspace = Subtype.val '' (C : Set T)) :
+    Stacks.AlgebraicGeometry.Space.closedSetComponent B S hS hX hXdec T hT C = Z :=
+  (Stacks.AlgebraicGeometry.Space.eq_integralClosedSubspaceOfPoints B S hS hX hXdec Z
+    (Stacks.AlgebraicGeometry.Space.closedSetComponentPoints B S hS T hT C) hZ).symm
 
 end Components
 
@@ -531,40 +531,40 @@ end Components
 
 section Cycle
 
-variable (D : BaseSpaceDimensionSituation.{u})
-    {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
+variable (D : Stacks.AlgebraicGeometry.Space.BaseSpaceDimensionSituation.{u})
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
 
 /-- The coefficient of an integral closed subspace in `[F]_k` is its multiplicity in `F` when it
 has δ-dimension `k`, and zero otherwise. -/
-theorem cycleCoeffOfModule_eq_moduleMultiplicity (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1) (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
-    (Z : IntegralClosedSubspace D.site D.base D.base_mem X) :
-    cycleCoeffOfModule D sX hX F k γ Z =
-      if deltaDimension D sX Z = k then
-        ((moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z).toNat : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule_eq_moduleMultiplicity (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1) (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X) :
+    Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ Z =
+      if Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k then
+        ((Stacks.AlgebraicGeometry.Space.moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z).toNat : ℤ)
       else 0 :=
   rfl
 
 /-- A nonzero coefficient in `[F]_k` forces the δ-dimension of the subspace to be `k`. -/
-private theorem deltaDimension_eq_of_cycleCoeffOfModule_ne_zero (sX : X ⟶ D.space)
-    (hX : D.IsGood sX) (F : Modules.{u, u} D.site D.base D.base_mem X hX.1) (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
-    {Z : IntegralClosedSubspace D.site D.base D.base_mem X}
-    (hZ : cycleCoeffOfModule D sX hX F k γ Z ≠ 0) : deltaDimension D sX Z = k := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.deltaDimension_eq_of_cycleCoeffOfModule_ne_zero (sX : X ⟶ D.space)
+    (hX : D.IsGood sX) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1) (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
+    {Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X}
+    (hZ : Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ Z ≠ 0) : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k := by
   by_contra h
-  exact hZ (by rw [cycleCoeffOfModule_eq_moduleMultiplicity, ite_eq_right h])
+  exact hZ (by rw [Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule_eq_moduleMultiplicity, ite_eq_right h])
 
 /-- A point of δ-dimension `k` in a closed set of δ-dimension at most `k` is a generic point of an
 irreducible component of that set. -/
-private theorem exists_isGenericPoint_of_deltaDimension_eq (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (T : Set (points D.site D.base D.base_mem X)) (hT : IsClosed T) (k : ℤ)
-    (hdim : deltaDimensionClosed D sX hX T hT ≤ (k : EInt))
-    {Z : IntegralClosedSubspace D.site D.base D.base_mem X} (hk : deltaDimension D sX Z = k)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isGenericPoint_of_deltaDimension_eq (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (T : Set (Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X)) (hT : IsClosed T) (k : ℤ)
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX T hT ≤ (k : EInt))
+    {Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X} (hk : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k)
     (hmem : Z.ambientGenericPoint D.site D.base D.base_mem ∈ T) :
     ∃ C : irreducibleComponents T,
       IsGenericPoint (⟨Z.ambientGenericPoint D.site D.base D.base_mem, hmem⟩ : T) C.val :=
-  isGenericPoint_of_deltaDimensionClosed_le D sX hX T hT _ hmem k hdim hk
+  Stacks.AlgebraicGeometry.Space.isGenericPoint_of_deltaDimensionClosed_le D sX hX T hT _ hmem k hdim hk
 
 /-- **The step at which Stacks 0EE6 enters.** Let `F` be a coherent `𝒪_X`-module on a good
 algebraic space `X/B` whose support has δ-dimension at most `k`. An integral closed subspace whose
@@ -576,37 +576,37 @@ be nonzero; the latter puts the generic point `ξ` of the subspace in `Supp(F)`,
 the former makes the induced dimension function attain the bound at `ξ`, so Stacks 0EE6 makes `ξ`
 a generic point of an irreducible component of `Supp(F)`. That component is then the closure of
 `ξ`, which is the set of points of the subspace. -/
-theorem exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero
     (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
-    (hZ : cycleCoeffOfModule D sX hX F k γ Z ≠ 0) :
-    ∃ C : irreducibleComponents (moduleSupport D.site D.base D.base_mem hX.1 F),
-      subspacePointSet D.site D.base D.base_mem X Z.subspace =
-        Subtype.val '' (C : Set (moduleSupport D.site D.base D.base_mem hX.1 F)) := by
-  have hTcl : IsClosed (moduleSupport D.site D.base D.base_mem hX.1 F) :=
-    isClosed_moduleSupport D.site D.base D.base_mem hX.1 F
-  have hdk := deltaDimension_eq_of_cycleCoeffOfModule_ne_zero D sX hX F k γ hZ
-  have hmult : moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z ≠ 0 := by
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X)
+    (hZ : Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ Z ≠ 0) :
+    ∃ C : irreducibleComponents (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F),
+      Stacks.AlgebraicGeometry.Space.subspacePointSet D.site D.base D.base_mem X Z.subspace =
+        Subtype.val '' (C : Set (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)) := by
+  have hTcl : IsClosed (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F) :=
+    Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F
+  have hdk := Stacks.AlgebraicGeometry.Space.deltaDimension_eq_of_cycleCoeffOfModule_ne_zero D sX hX F k γ hZ
+  have hmult : Stacks.AlgebraicGeometry.Space.moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z ≠ 0 := by
     intro h
-    rw [cycleCoeffOfModule_eq_moduleMultiplicity, ite_eq_left hdk, h] at hZ
+    rw [Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule_eq_moduleMultiplicity, ite_eq_left hdk, h] at hZ
     simp at hZ
   have hmem : Z.ambientGenericPoint D.site D.base D.base_mem ∈
-      moduleSupport D.site D.base D.base_mem hX.1 F := by
+      Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F := by
     by_contra h
-    exact hmult (moduleMultiplicity_eq_zero_of_notMem_moduleSupport D.site D.base D.base_mem
+    exact hmult (Stacks.AlgebraicGeometry.Space.moduleMultiplicity_eq_zero_of_notMem_moduleSupport D.site D.base D.base_mem
       hX.1 F γ hγ Z h)
-  obtain ⟨C, hC⟩ := exists_isGenericPoint_of_deltaDimension_eq D sX hX
-    (moduleSupport D.site D.base D.base_mem hX.1 F) hTcl k hdim hdk hmem
+  obtain ⟨C, hC⟩ := Stacks.AlgebraicGeometry.Space.exists_isGenericPoint_of_deltaDimension_eq D sX hX
+    (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F) hTcl k hdim hdk hmem
   refine ⟨C, ?_⟩
   have himg := hTcl.isClosedEmbedding_subtypeVal.closure_image_eq
     ({⟨Z.ambientGenericPoint D.site D.base D.base_mem, hmem⟩} :
-      Set (moduleSupport D.site D.base D.base_mem hX.1 F))
+      Set (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F))
   rw [Set.image_singleton, hC] at himg
   exact (Z.isGenericPoint_ambientGenericPoint D.site D.base D.base_mem hX.1).symm.trans himg
 
@@ -620,48 +620,48 @@ and an integral closed subspace is determined by its set of points, by Stacks 0E
 collection injects into the collection of all components of `Supp(F)`, which is locally finite by
 Stacks 0EE5 — the point space of `X` being locally Noetherian, since the structure morphism of a
 good algebraic space is locally of finite type over the locally Noetherian base. -/
-theorem locallyFinite_cycleCoeffOfModule (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyFinite_cycleCoeffOfModule (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
-    LocallyFinite fun Z : IntegralClosedSubspace D.site D.base D.base_mem X =>
-      if cycleCoeffOfModule D sX hX F k γ Z = 0 then
-        (∅ : Set (points D.site D.base D.base_mem X))
-      else subspacePointSet D.site D.base D.base_mem X Z.subspace := by
-  have hN := isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hX.1
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
+    LocallyFinite fun Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X =>
+      if Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ Z = 0 then
+        (∅ : Set (Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X))
+      else Stacks.AlgebraicGeometry.Space.subspacePointSet D.site D.base D.base_mem X Z.subspace := by
+  have hN := Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hX.1
     D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian
   intro p
-  obtain ⟨t, htp, hfin⟩ := locallyFinite_irreducibleComponents_of_isClosed D.site D.base
-    D.base_mem X hX.1 hN (moduleSupport D.site D.base D.base_mem hX.1 F)
-    (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) p
-  refine ⟨t, htp, (hfin.image (closedSetComponent D.site D.base D.base_mem hX.1
-    (D.isDecentSpace_of_isGood sX hX) (moduleSupport D.site D.base D.base_mem hX.1 F)
-    (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F))).subset ?_⟩
+  obtain ⟨t, htp, hfin⟩ := Stacks.AlgebraicGeometry.Space.locallyFinite_irreducibleComponents_of_isClosed D.site D.base
+    D.base_mem X hX.1 hN (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+    (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) p
+  refine ⟨t, htp, (hfin.image (Stacks.AlgebraicGeometry.Space.closedSetComponent D.site D.base D.base_mem hX.1
+    (D.isDecentSpace_of_isGood sX hX) (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+    (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F))).subset ?_⟩
   rintro Z ⟨q, hq, hqt⟩
   rw [Set.mem_ite_empty_left] at hq
-  obtain ⟨C, hC⟩ := exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero D sX
+  obtain ⟨C, hC⟩ := Stacks.AlgebraicGeometry.Space.exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero D sX
     hX F k γ hγ hdim Z hq.1
   exact ⟨C, ⟨q, hC.subset hq.2, hqt⟩,
-    eq_closedSetComponent D.site D.base D.base_mem hX.1 (D.isDecentSpace_of_isGood sX hX)
-      (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) C Z hC⟩
+    Stacks.AlgebraicGeometry.Space.eq_closedSetComponent D.site D.base D.base_mem hX.1 (D.isDecentSpace_of_isGood sX hX)
+      (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) C Z hC⟩
 
 /-- The coefficient family of `[F]_k` is a `k`-cycle: its support is locally finite by
 `AlgebraicGeometry.Space.locallyFinite_cycleCoeffOfModule`, and a subspace with nonzero coefficient
 has δ-dimension `k` by construction. -/
-theorem cycleCoeffOfModule_mem_cyclesOfDimension (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule_mem_cyclesOfDimension (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
-    cycleCoeffOfModule D sX hX F k γ ∈ cyclesOfDimension D sX k := by
-  refine ⟨locallyFinite_cycleCoeffOfModule D sX hX F k γ hγ hdim, fun Z hZ => ?_⟩
-  exact deltaDimension_eq_of_cycleCoeffOfModule_ne_zero D sX hX F k γ hZ
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
+    Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ ∈ Stacks.AlgebraicGeometry.Space.cyclesOfDimension D sX k := by
+  refine ⟨Stacks.AlgebraicGeometry.Space.locallyFinite_cycleCoeffOfModule D sX hX F k γ hγ hdim, fun Z hZ => ?_⟩
+  exact Stacks.AlgebraicGeometry.Space.deltaDimension_eq_of_cycleCoeffOfModule_ne_zero D sX hX F k γ hZ
 
 /-- **Stacks 0EEB, part (2).** In Situation 0EDT let `X/B` be good, let `F` be a coherent
 `𝒪_X`-module and assume `dim_δ(Supp(F)) ≤ k`. The *`k`-cycle associated to `F`* is
@@ -681,45 +681,45 @@ Stacks 0EE5, by `AlgebraicGeometry.Space.cycleCoeffOfModule_mem_cyclesOfDimensio
 @[stacks 0EEB "part (2): the k-cycle [F]_k of a coherent module, for a chosen geometric
   representative of each point; the reading at a point of |X| additionally needs the equivalence of
   Lemma 0EE1, which is not proved in this library"]
-def associatedCycle (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+def _root_.Stacks.AlgebraicGeometry.Space.associatedCycle (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
-    CycleGroup D sX k :=
-  ⟨cycleCoeffOfModule D sX hX F k γ,
-    cycleCoeffOfModule_mem_cyclesOfDimension D sX hX F k γ hγ hdim⟩
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt)) :
+    Stacks.AlgebraicGeometry.Space.CycleGroup D sX k :=
+  ⟨Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule D sX hX F k γ,
+    Stacks.AlgebraicGeometry.Space.cycleCoeffOfModule_mem_cyclesOfDimension D sX hX F k γ hγ hdim⟩
 
 /-- The coefficient of an integral closed subspace in `[F]_k` is its multiplicity in `F` when it
 has δ-dimension `k`, and zero otherwise. -/
-theorem associatedCycle_apply (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_apply (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    (Z : IntegralClosedSubspace D.site D.base D.base_mem X) :
-    (associatedCycle D sX hX F k γ hγ hdim).val Z =
-      if deltaDimension D sX Z = k then
-        ((moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z).toNat : ℤ)
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X) :
+    (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX F k γ hγ hdim).val Z =
+      if Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k then
+        ((Stacks.AlgebraicGeometry.Space.moduleMultiplicity D.site D.base D.base_mem hX.1 F γ Z).toNat : ℤ)
       else 0 :=
   rfl
 
 /-- An integral closed subspace of δ-dimension other than `k` has coefficient zero in `[F]_k`. -/
-theorem associatedCycle_apply_eq_zero_of_deltaDimension_ne (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_zero_of_deltaDimension_ne (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    {Z : IntegralClosedSubspace D.site D.base D.base_mem X}
-    (hZ : deltaDimension D sX Z ≠ k) :
-    (associatedCycle D sX hX F k γ hγ hdim).val Z = 0 := by
-  rw [associatedCycle_apply, ite_eq_right hZ]
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    {Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X}
+    (hZ : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z ≠ k) :
+    (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX F k γ hγ hdim).val Z = 0 := by
+  rw [Stacks.AlgebraicGeometry.Space.associatedCycle_apply, ite_eq_right hZ]
 
 /-- **The coefficient of `Z` in `[F]_k` at the chosen geometric point.** In Situation 0EDT let
 `X/B` be good, let `F` be a coherent `𝒪_X`-module with `dim_δ(Supp(F)) ≤ k`, and let `Z` be an
@@ -737,54 +737,54 @@ from the dichotomy that `|Z|` is such a component exactly when `ξ` lies in `Sup
 length vanishes, and both halves of it are already recorded here, as
 `AlgebraicGeometry.Space.exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero` and
 `AlgebraicGeometry.Space.moduleMultiplicity_eq_zero_of_notMem_moduleSupport`. -/
-theorem associatedCycle_apply_eq_geometricLength (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_geometricLength (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    {Z : IntegralClosedSubspace D.site D.base D.base_mem X}
-    (hZ : deltaDimension D sX Z = k) :
-    (associatedCycle D sX hX F k γ hγ hdim).val Z =
-      ((geometricLength D.site D.base D.base_mem ⟨X, hX.1⟩
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    {Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X}
+    (hZ : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k) :
+    (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX F k γ hγ hdim).val Z =
+      ((Stacks.AlgebraicGeometry.Space.geometricLength D.site D.base D.base_mem ⟨X, hX.1⟩
         (γ (Z.ambientGenericPoint D.site D.base D.base_mem)) F).toNat : ℤ) := by
-  rw [associatedCycle_apply, ite_eq_left hZ, moduleMultiplicity]
+  rw [Stacks.AlgebraicGeometry.Space.associatedCycle_apply, ite_eq_left hZ, Stacks.AlgebraicGeometry.Space.moduleMultiplicity]
 
 /-- An integral closed subspace whose set of points is *not* an irreducible component of `Supp(F)`
 has coefficient zero in `[F]_k`: this is the contrapositive of
 `AlgebraicGeometry.Space.exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero`,
 and together with `AlgebraicGeometry.Space.associatedCycle_apply` it says that `[F]_k` is the sum
 of Stacks 0EEB part (2). -/
-theorem associatedCycle_apply_eq_zero_of_not_isIrreducibleComponent (sX : X ⟶ D.space)
-    (hX : D.IsGood sX) (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_zero_of_not_isIrreducibleComponent (sX : X ⟶ D.space)
+    (hX : D.IsGood sX) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    {Z : IntegralClosedSubspace D.site D.base D.base_mem X}
-    (hZ : ¬ ∃ C : irreducibleComponents (moduleSupport D.site D.base D.base_mem hX.1 F),
-      subspacePointSet D.site D.base D.base_mem X Z.subspace =
-        Subtype.val '' (C : Set (moduleSupport D.site D.base D.base_mem hX.1 F))) :
-    (associatedCycle D sX hX F k γ hγ hdim).val Z = 0 := by
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    {Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X}
+    (hZ : ¬ ∃ C : irreducibleComponents (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F),
+      Stacks.AlgebraicGeometry.Space.subspacePointSet D.site D.base D.base_mem X Z.subspace =
+        Subtype.val '' (C : Set (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F))) :
+    (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX F k γ hγ hdim).val Z = 0 := by
   by_contra h
-  exact hZ (exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero D sX hX F k
+  exact hZ (Stacks.AlgebraicGeometry.Space.exists_irreducibleComponents_of_cycleCoeffOfModule_ne_zero D sX hX F k
     γ hγ hdim Z h)
 
 /-- A coherent module with empty support has associated `k`-cycle `0`: every multiplicity vanishes,
 the generic point of every integral closed subspace lying outside the support. -/
-theorem associatedCycle_eq_zero_of_moduleSupport_eq_empty (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (F : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_eq_zero_of_moduleSupport_eq_empty (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 F] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim : deltaDimensionClosed D sX hX (moduleSupport D.site D.base D.base_mem hX.1 F)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
-    (hempty : moduleSupport D.site D.base D.base_mem hX.1 F = ∅) :
-    associatedCycle D sX hX F k γ hγ hdim = 0 := by
+    (hdim : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
+    (hempty : Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 F = ∅) :
+    Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX F k γ hγ hdim = 0 := by
   refine Subtype.ext (funext fun Z => ?_)
-  rw [associatedCycle_apply, moduleMultiplicity_eq_zero_of_notMem_moduleSupport D.site D.base
+  rw [Stacks.AlgebraicGeometry.Space.associatedCycle_apply, Stacks.AlgebraicGeometry.Space.moduleMultiplicity_eq_zero_of_notMem_moduleSupport D.site D.base
     D.base_mem hX.1 F γ hγ Z (by simp [hempty])]
   simp
 
@@ -811,57 +811,57 @@ The cycles are read at the geometric points `γ` chooses above the points of `|X
 `AlgebraicGeometry.Space.geometricLength_eq_of_image_eq`, the lengths, hence the cycles, do not
 depend on that choice. -/
 @[stacks 0EEE]
-theorem associatedCycle_add_of_shortExact (sX : X ⟶ D.space) (hX : D.IsGood sX)
-    (σ : ShortComplex (Modules.{u, u} D.site D.base D.base_mem X hX.1)) (hσ : σ.ShortExact)
-    [IsCoherent D.site D.base D.base_mem X hX.1 σ.X₁]
-    [IsCoherent D.site D.base D.base_mem X hX.1 σ.X₂]
-    [IsCoherent D.site D.base D.base_mem X hX.1 σ.X₃] (k : ℤ)
-    (γ : points D.site D.base D.base_mem X → GeometricPoint D.site D.base D.base_mem X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.associatedCycle_add_of_shortExact (sX : X ⟶ D.space) (hX : D.IsGood sX)
+    (σ : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} D.site D.base D.base_mem X hX.1)) (hσ : σ.ShortExact)
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 σ.X₁]
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 σ.X₂]
+    [Stacks.AlgebraicGeometry.Space.IsCoherent D.site D.base D.base_mem X hX.1 σ.X₃] (k : ℤ)
+    (γ : Stacks.AlgebraicGeometry.Space.points D.site D.base D.base_mem X → Stacks.AlgebraicGeometry.Space.GeometricPoint D.site D.base D.base_mem X)
     (hγ : ∀ x, (γ x).LiesOver x)
-    (hdim₁ : deltaDimensionClosed D sX hX
-      (moduleSupport D.site D.base D.base_mem hX.1 σ.X₁)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₁) ≤ (k : EInt))
-    (hdim₂ : deltaDimensionClosed D sX hX
-      (moduleSupport D.site D.base D.base_mem hX.1 σ.X₂)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₂) ≤ (k : EInt))
-    (hdim₃ : deltaDimensionClosed D sX hX
-      (moduleSupport D.site D.base D.base_mem hX.1 σ.X₃)
-      (isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₃) ≤ (k : EInt)) :
-    associatedCycle D sX hX σ.X₂ k γ hγ hdim₂ =
-      associatedCycle D sX hX σ.X₁ k γ hγ hdim₁ +
-        associatedCycle D sX hX σ.X₃ k γ hγ hdim₃ := by
-  have hco : ∀ Z : IntegralClosedSubspace D.site D.base D.base_mem X,
-      (associatedCycle D sX hX σ.X₂ k γ hγ hdim₂).val Z =
-        (associatedCycle D sX hX σ.X₁ k γ hγ hdim₁).val Z +
-          (associatedCycle D sX hX σ.X₃ k γ hγ hdim₃).val Z := by
+    (hdim₁ : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX
+      (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 σ.X₁)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₁) ≤ (k : EInt))
+    (hdim₂ : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX
+      (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 σ.X₂)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₂) ≤ (k : EInt))
+    (hdim₃ : Stacks.AlgebraicGeometry.Space.deltaDimensionClosed D sX hX
+      (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 σ.X₃)
+      (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₃) ≤ (k : EInt)) :
+    Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₂ k γ hγ hdim₂ =
+      Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₁ k γ hγ hdim₁ +
+        Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₃ k γ hγ hdim₃ := by
+  have hco : ∀ Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X,
+      (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₂ k γ hγ hdim₂).val Z =
+        (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₁ k γ hγ hdim₁).val Z +
+          (Stacks.AlgebraicGeometry.Space.associatedCycle D sX hX σ.X₃ k γ hγ hdim₃).val Z := by
     intro Z
-    by_cases hk : deltaDimension D sX Z = k
-    · have hadd := moduleMultiplicity_add_of_shortExact D.site D.base D.base_mem hX.1 σ hσ γ Z
-      have htop : moduleMultiplicity D.site D.base D.base_mem hX.1 σ.X₁ γ Z +
-          moduleMultiplicity D.site D.base D.base_mem hX.1 σ.X₃ γ Z ≠ ⊤ := by
+    by_cases hk : Stacks.AlgebraicGeometry.Space.deltaDimension D sX Z = k
+    · have hadd := Stacks.AlgebraicGeometry.Space.moduleMultiplicity_add_of_shortExact D.site D.base D.base_mem hX.1 σ hσ γ Z
+      have htop : Stacks.AlgebraicGeometry.Space.moduleMultiplicity D.site D.base D.base_mem hX.1 σ.X₁ γ Z +
+          Stacks.AlgebraicGeometry.Space.moduleMultiplicity D.site D.base D.base_mem hX.1 σ.X₃ γ Z ≠ ⊤ := by
         rw [← hadd]
         by_cases hmem : Z.ambientGenericPoint D.site D.base D.base_mem ∈
-            moduleSupport D.site D.base D.base_mem hX.1 σ.X₂
-        · obtain ⟨C, hC⟩ := exists_isGenericPoint_of_deltaDimension_eq D sX hX
-            (moduleSupport D.site D.base D.base_mem hX.1 σ.X₂)
-            (isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₂) k hdim₂ hk hmem
-          exact (geometricLength_ne_top_and_pos_of_isGenericPoint_supportOfSheaf D.site D.base
+            Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 σ.X₂
+        · obtain ⟨C, hC⟩ := Stacks.AlgebraicGeometry.Space.exists_isGenericPoint_of_deltaDimension_eq D sX hX
+            (Stacks.AlgebraicGeometry.Space.moduleSupport D.site D.base D.base_mem hX.1 σ.X₂)
+            (Stacks.AlgebraicGeometry.Space.isClosed_moduleSupport D.site D.base D.base_mem hX.1 σ.X₂) k hdim₂ hk hmem
+          exact (Stacks.AlgebraicGeometry.Space.geometricLength_ne_top_and_pos_of_isGenericPoint_supportOfSheaf D.site D.base
             D.base_mem ⟨X, hX.1⟩
-            (isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hX.1
+            (Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hX.1
               D.isAlgebraicSpace sX hX.2.2 D.locallyNoetherian)
             (D.isDecentSpace_of_isGood sX hX) σ.X₂ hmem C hC _
             (hγ (Z.ambientGenericPoint D.site D.base D.base_mem))).1
-        · exact moduleMultiplicity_ne_top_of_notMem_moduleSupport D.site D.base D.base_mem
+        · exact Stacks.AlgebraicGeometry.Space.moduleMultiplicity_ne_top_of_notMem_moduleSupport D.site D.base D.base_mem
             hX.1 σ.X₂ γ hγ Z hmem
-      rw [associatedCycle_apply, associatedCycle_apply, associatedCycle_apply, ite_eq_left hk,
+      rw [Stacks.AlgebraicGeometry.Space.associatedCycle_apply, Stacks.AlgebraicGeometry.Space.associatedCycle_apply, Stacks.AlgebraicGeometry.Space.associatedCycle_apply, ite_eq_left hk,
         ite_eq_left hk, ite_eq_left hk, hadd,
         ENat.toNat_add (fun h => htop (by rw [h, top_add]))
           (fun h => htop (by rw [h, add_top]))]
       push_cast
       rfl
-    · rw [associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₂ k γ hγ hdim₂ hk,
-        associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₁ k γ hγ hdim₁ hk,
-        associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₃ k γ hγ hdim₃ hk,
+    · rw [Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₂ k γ hγ hdim₂ hk,
+        Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₁ k γ hγ hdim₁ hk,
+        Stacks.AlgebraicGeometry.Space.associatedCycle_apply_eq_zero_of_deltaDimension_ne D sX hX σ.X₃ k γ hγ hdim₃ hk,
         add_zero]
   exact Subtype.ext (funext hco)
 

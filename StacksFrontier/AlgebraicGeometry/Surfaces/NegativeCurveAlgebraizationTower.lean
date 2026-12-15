@@ -37,24 +37,26 @@ normal bundle needed for Stacks 0D5E.
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- The inclusion `Cᵢ ⟶ Cⱼ` of infinitesimal thickenings, for `i ≤ j`. -/
 def thickeningInclusion {i j : ℕ} (h : i ≤ j) : thickening D i ⟶ thickening D j :=
-  inclusion (pow_succ_le_pow_succ D h)
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_pow_succ D h)
 
 /-- The morphism from the `(n + 1)`-st infinitesimal thickening to the spectrum of the ring of
 formal functions: `Cₙ ⟶ Spec Γ(Cₙ, 𝒪) ⟶ Spec A`. -/
-def thickeningToSpec (n : ℕ) : thickening D n ⟶ Spec (.of (formalNeighborhoodRing D)) :=
-  (thickening D n).toSpecΓ ≫ Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D n))
+def thickeningToSpec (n : ℕ) : thickening D n ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D)) :=
+  (thickening D n).toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D n))
 
 /-- The maps of the thickenings to `Spec A` are compatible with the inclusions. -/
 @[reassoc]
@@ -65,12 +67,12 @@ theorem thickeningInclusion_thickeningToSpec {i j : ℕ} (h : i ≤ j) :
     ext a
     exact (thickeningRestrictionLE_formalNeighborhoodProjection D h a).symm
   have h1 : thickeningInclusion D h ≫ (thickening D j).toSpecΓ =
-      (thickening D i).toSpecΓ ≫ Spec.map (thickeningInclusion D h).appTop :=
-    Scheme.toSpecΓ_naturality _
-  have h2 : Spec.map (thickeningInclusion D h).appTop ≫
-      Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D j)) =
-        Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D i)) :=
-    (Spec.map_comp _ _).symm.trans (congrArg Spec.map e.symm)
+      (thickening D i).toSpecΓ ≫ AlgebraicGeometry.Spec.map (thickeningInclusion D h).appTop :=
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality _
+  have h2 : AlgebraicGeometry.Spec.map (thickeningInclusion D h).appTop ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D j)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (formalNeighborhoodProjection D i)) :=
+    (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map e.symm)
   simp only [thickeningToSpec]
   rw [reassoc_of% h1, h2]
   rfl
@@ -79,8 +81,8 @@ variable (I : Ideal (formalNeighborhoodRing D)) {M : ℕ → ℕ} (hM : Monotone
 
 /-- The `n`-th member `Cₘ₍ₙ₎ ×_{Spec A} Spec (A ⧸ Iⁿ⁺¹)` of the adic tower of the formal
 neighbourhood. -/
-abbrev adicTower (M : ℕ → ℕ) (n : ℕ) : Scheme.{u} :=
-  pullback (thickeningToSpec D (M n)) (adicThickeningι (formalNeighborhoodRing D) I n)
+abbrev adicTower (M : ℕ → ℕ) (n : ℕ) : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (thickeningToSpec D (M n)) (adicThickeningι (formalNeighborhoodRing D) I n)
 
 /-- The projection of the adic tower to the adic thickening `Spec (A ⧸ Iⁿ⁺¹)`. -/
 abbrev adicTowerToThickening (M : ℕ → ℕ) (n : ℕ) :
@@ -117,3 +119,4 @@ theorem adicTowerSucc_adicTowerToThickeningOfD (n : ℕ) :
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

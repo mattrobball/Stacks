@@ -39,11 +39,13 @@ the 2-Yoneda lemma: composing its value on an arrow with the chosen lift at the 
 the chosen lift at the source.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 -- The fibre of a functor is a plain `def`, so goals mentioning an object of a fibre are not
 -- type-correct at `implicit` transparency unless it is unfolded.
@@ -52,7 +54,7 @@ attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {C : Type u₁} [Category.{v₁} C] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+  {𝒴 : Type u₃} [Category.{v₃} 𝒴] (p : 𝒮 ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C)
   (x : p.Fiber U) (q : 𝒴 ⥤ C) (G : 𝒴 ⥤ 𝒮)
 
 /-- The morphism to `x` attached to an object `(V, a, y, φ)` of the 2-fibre product of the
@@ -78,10 +80,11 @@ theorem map_b_comp_twoFibreProductToObj
 end CategoryTheory.Functor.TwoYoneda
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Extension of lifts across finite-order thickenings, along a smooth surjective
 1-morphism of algebraic stacks.** -/
@@ -89,40 +92,40 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
     {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
     (hsurj : IsSurjective B S hS f) (hsm : AlgebraicStacks.IsSmooth B S hS f)
     {T T' : BigFppfOver B S hS} (i : T ⟶ T') (x' : 𝒳.val.val.obj) (u : 𝒰.val.val.obj)
-    (α : (CatFiberedInGroupoids.homFunctor f.hom).obj u ⟶ x')
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj u ⟶ x')
     (hα : 𝒳.val.val.p.IsHomLift i α) :
     ∃ (Tc : BigFppfOver B S hS) (m : Tc ⟶ T),
-      Smooth ((BigFppfOver.toScheme B S hS).map m) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
       ∀ {V V' : BigFppfOver B S hS} (j : V ⟶ V') (r : V ⟶ Tc) (r' : V' ⟶ T'),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V') →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V') →
         Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map j) →
         r ≫ m ≫ i = j ≫ r' →
         ∃ (z u' : 𝒰.val.val.obj) (μ : z ⟶ u') (ν : z ⟶ u)
-          (ψ : (CatFiberedInGroupoids.homFunctor f.hom).obj u' ⟶ x'),
+          (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj u' ⟶ x'),
           𝒰.val.val.p.IsHomLift j μ ∧ 𝒰.val.val.p.IsHomLift (r ≫ m) ν ∧
           𝒳.val.val.p.IsHomLift r' ψ ∧
-          (CatFiberedInGroupoids.homFunctor f.hom).map μ ≫ ψ =
-            (CatFiberedInGroupoids.homFunctor f.hom).map ν ≫ α := by
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map μ ≫ ψ =
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ν ≫ α := by
   classical
-  let F := CatFiberedInGroupoids.homFunctor f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   have hX := 𝒳.val.isFiberedInGroupoids
   have hx'T : 𝒳.val.val.p.obj x' = T' := IsHomLift.codomain_eq _ i α
   have huT : 𝒰.val.val.p.obj u = T := by
     have h1 : 𝒳.val.val.p.obj (F.obj u) = T := IsHomLift.domain_eq _ i α
     rw [← h1]
-    exact (congrArg (fun G => G.obj u) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm
+    exact (congrArg (fun G => G.obj u) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm
   let y : 𝒳.val.val.p.Fiber T' := Functor.Fiber.mk hx'T
-  let L := Functor.TwoYoneda.liftBased 𝒳.val.val.p hX T' y
+  let L := CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.val.p hX T' y
   let Y : schemeFibredCategory B S hS T' ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom L
   let b : schemeStack.{u, w} B S hS T' ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom Y
-  let P : Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  let P : CategoryTheory.Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b f
   have hPsurj : IsSurjective B S hS P.fst :=
     isSurjective_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsurj
   have hPsm : AlgebraicStacks.IsSmooth B S hS P.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS f b P hP hsm
   obtain ⟨V₀, c, hcsm, hcsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
@@ -134,18 +137,18 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
     exists_schemeMap_of_isSurjective_isSmooth B S hS (c ≫ P.fst) hwsurj hwsm
   -- the section of the 2-fibre product over `T` given by `(i, u, α)`
   let ai : Over T' := Over.mk i
-  let li := Functor.TwoYoneda.chosenLift 𝒳.val.val.p hX T' y ai
+  let li := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p hX T' y ai
   let α' : F.obj u ⟶ x' := α
   have hα' : 𝒳.val.val.p.IsHomLift i α' := hα
   have hli : 𝒳.val.val.p.IsHomLift i li.φ := li.isStronglyCartesian.toIsHomLift
   have hii : i = 𝟙 T ≫ i := (Category.id_comp i).symm
   let γ : F.obj u ⟶ li.y :=
-    @Functor.IsFiberedInGroupoids.fill _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli α' hα'
+    @CategoryTheory.Functor.IsFiberedInGroupoids.fill _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli α' hα'
   have hγ : 𝒳.val.val.p.IsHomLift (𝟙 T) γ :=
-    @Functor.IsFiberedInGroupoids.fill_isHomLift _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli
+    @CategoryTheory.Functor.IsFiberedInGroupoids.fill_isHomLift _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli
       α' hα'
   have : IsIso γ := hX.isIso_of_isHomLift_isIso (𝟙 T) γ
-  let s : TwoFibreProductOver (BasedCategory.ofFunctor (Over.forget T')).p 𝒰.val.val.p
+  let s : CategoryTheory.TwoFibreProductOver (BasedCategory.ofFunctor (Over.forget T')).p 𝒰.val.val.p
       𝒳.val.val.p L.toFunctor F :=
     { base := T, x := ai, y := u, hx := rfl, hy := huT, iso := (asIso γ).symm,
       vertical := by
@@ -156,12 +159,12 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
     exists_scheme_lift_of_isSurjective_isSmooth B S hS c hcsurj hcsm T sF
   let Tc : BigFppfOver B S hS := Over.mk (m₀ ≫ T.hom)
   let m : Tc ⟶ T := Over.homMk m₀ rfl
-  let cF := CatFiberedInGroupoids.homFunctor c.hom
+  let cF := CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom
   let fstF := P.fst.hom.hom
   let sndF := P.snd.hom.hom
   -- the chart point and its morphism to `V₀`
   have hcobj : ∀ z, P.pt.val.val.p.obj (cF.obj z) = z.left := fun z =>
-    congrArg (fun G => G.obj z) (CatFiberedInGroupoids.homFunctor_comp_p c.hom)
+    congrArg (fun G => G.obj z) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p c.hom)
   have hxc : xc.left = Tc := by
     rw [← hcobj xc]
     exact IsHomLift.domain_eq _ m αc
@@ -206,12 +209,12 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ hjg')
   -- the morphism to `x'` attached to an object of the 2-fibre product, and its naturality
   let ψ : ∀ w : P.pt.val.val.obj, F.obj (sndF.obj w) ⟶ x' := fun w =>
-    Functor.TwoYoneda.twoFibreProductToObj 𝒳.val.val.p hX T' y 𝒰.val.val.p F w
+    CategoryTheory.Functor.TwoYoneda.twoFibreProductToObj 𝒳.val.val.p hX T' y 𝒰.val.val.p F w
   have hψ : ∀ {w₁ w₂ : P.pt.val.val.obj} (h : w₁ ⟶ w₂), F.map (sndF.map h) ≫ ψ w₂ = ψ w₁ :=
-    fun h => Functor.TwoYoneda.map_b_comp_twoFibreProductToObj 𝒳.val.val.p hX T' y
+    fun h => CategoryTheory.Functor.TwoYoneda.map_b_comp_twoFibreProductToObj 𝒳.val.val.p hX T' y
       𝒰.val.val.p F h
   have hψs : ψ s = α :=
-    @Functor.IsFiberedInGroupoids.fill_fac _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli α' hα'
+    @CategoryTheory.Functor.IsFiberedInGroupoids.fill_fac _ _ _ _ _ hX _ _ _ i (𝟙 T) i hii _ _ _ li.φ hli α' hα'
   -- the extended chart point and the two restriction maps
   let μc : (Over.mk (j ≫ v') : Over V₀) ⟶ Over.mk v' := Over.homMk j rfl
   let νc : (Over.mk (j ≫ v') : Over V₀) ⟶ xc := Over.homMk (r ≫ eqToHom hxc.symm) (by
@@ -255,10 +258,10 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
   obtain ⟨hw'l, hw'h⟩ := hw'x
   have hψw' : 𝒳.val.val.p.IsHomLift r' (ψ w') := by
     have hc : 𝒳.val.val.p.IsHomLift (w'.x : Over T').hom
-        (TwoFibreProductOver.TwoYonedaPair.chosenHom hX y w'.x) :=
-      (Functor.TwoYoneda.chosenLift 𝒳.val.val.p hX T' y w'.x).isStronglyCartesian.toIsHomLift
+        (CategoryTheory.TwoFibreProductOver.TwoYonedaPair.chosenHom hX y w'.x) :=
+      (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p hX T' y w'.x).isStronglyCartesian.toIsHomLift
     have hc' : 𝒳.val.val.p.IsHomLift r'
-        (TwoFibreProductOver.TwoYonedaPair.chosenHom hX y w'.x) := by
+        (CategoryTheory.TwoFibreProductOver.TwoYonedaPair.chosenHom hX y w'.x) := by
       rw [hw'h] at hc
       exact (IsHomLift.lift_eqToHom_comp_iff _ _ _ _).1 hc
     have hv : 𝒳.val.val.p.IsHomLift (𝟙 w'.base) w'.iso.hom := w'.vertical
@@ -274,3 +277,4 @@ theorem exists_smooth_extension_of_isFiniteOrderThickening
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

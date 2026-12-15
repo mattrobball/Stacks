@@ -45,9 +45,10 @@ a derived category breaks instance search.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -98,7 +99,7 @@ shifted copy of the ring.** -/
 public theorem isInvertible_iff_exists_iso_single {B : Type u} [CommRing B] [IsLocalRing B]
     (M : DerivedCategory (ModuleCat.{u} B)) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-    MonoidalCategory.IsInvertible M ↔
+    CategoryTheory.MonoidalCategory.IsInvertible M ↔
       ∃ n : ℤ, Nonempty (M ≅
         (DerivedCategory.singleFunctor (ModuleCat.{u} B) n).obj (ModuleCat.of B B)) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
@@ -144,7 +145,7 @@ is the ring itself in that degree. -/
 public theorem isInvertible_iff_homology_concentrated_free {B : Type u} [CommRing B]
     [IsLocalRing B] (M : DerivedCategory (ModuleCat.{u} B)) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-    MonoidalCategory.IsInvertible M ↔
+    CategoryTheory.MonoidalCategory.IsInvertible M ↔
       ∃ n : ℤ,
         (∀ i : ℤ, i ≠ n →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj M)) ∧
@@ -157,3 +158,4 @@ public theorem isInvertible_iff_homology_concentrated_free {B : Type u} [CommRin
 end Dualizing
 
 end
+end Stacks

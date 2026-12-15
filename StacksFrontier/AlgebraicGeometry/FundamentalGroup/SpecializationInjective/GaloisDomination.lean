@@ -37,29 +37,32 @@ the cover.
 * [Stacks Project, Section 03SF](https://stacks.math.columbia.edu/tag/03SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A connected finite étale cover is dominated by a finite étale Galois cover.** Let `X` be a
 connected scheme and let `Y` be a finite étale cover of `X` with connected total space. Then there
 is a finite group `G`, a finite étale Galois cover `Z` of `X` with group `G`, and a morphism
 `p : Z ⟶ Y` of finite étale covers of `X`; on underlying schemes `p.left` is a morphism
 `Z.obj.left ⟶ Y.left` over `X`, which is the triangle recorded by the conclusion. -/
-theorem exists_finiteEtaleGaloisCover_hom_of_connectedSpace {X : Scheme.{u}} [ConnectedSpace X]
+theorem exists_finiteEtaleGaloisCover_hom_of_connectedSpace {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     (Y : FiniteEtaleOver X) [ConnectedSpace Y.left] :
     ∃ (G : Type u) (_ : Group G) (_ : Finite G) (Z : FiniteEtaleGaloisCover X G)
       (p : Z.obj ⟶ Y), p.left ≫ Y.hom = Z.obj.hom := by
   have : PreGaloisCategory.IsConnected Y := isConnected_of_connectedSpace_left Y
   obtain ⟨Y', p, hY'⟩ := exists_hom_from_galois_of_connected
-    (finiteEtaleFiberFintypeFunctor X (X.algClosedPoint (Classical.arbitrary X))) Y
+    (finiteEtaleFiberFintypeFunctor X ((Scheme.algClosedPoint X (Classical.arbitrary X)))) Y
   exact ⟨Aut Y', inferInstance, inferInstance, FiniteEtaleGaloisCover.ofIsGalois Y', p,
     MorphismProperty.Over.w p⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,7 +89,7 @@ the K-injective criterion itself — is proved. The two definitions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.UnboundedComplexes
 
@@ -162,15 +162,15 @@ derived category of the target. A right derived functor of this is `Rf_*`.
 This is `Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy` with the derived category
 of the target left as an instance argument instead of being pinned to
 `CategoryTheory.HasDerivedCategory.standard`. -/
-abbrev pushforwardToDerivedCategory (f : RingedToposHom X Y) :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory (f : RingedToposHom X Y) :
     HomotopyCategory X.Modules (ComplexShape.up ℤ) ⥤ DerivedCategory Y.Modules :=
-  (pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+  (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 variable (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
-  (αf : pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
-  (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
+  (αf : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
+  (αg : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
 
 /-- The transformation from degreewise `(g ∘ f)_*` to the composite `Rf_* ⋙ Rg_*` of two
 right derived direct images: the underived composition isomorphism
@@ -179,14 +179,14 @@ unit of `Rg_*` at the direct image under `f`, then `Rg_*` applied to the unit of
 
 This is the unit with respect to which `Rf_* ⋙ Rg_*` is a right derived functor of degreewise
 `(g ∘ f)_*`, and hence the one the comparison of Stacks 0D6E is induced by. -/
-def derivedPushforwardCompUnit :
-    pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ (Rf ⋙ Rg) :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit :
+    Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ (Rf ⋙ Rg) :=
   Functor.whiskerRight
       (Functor.mapHomotopyCategoryCompIso
-        (pushforwardModulesCompIso f g).symm (ComplexShape.up ℤ)).inv
+        (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g).symm (ComplexShape.up ℤ)).inv
       DerivedCategory.Qh ≫
     Functor.whiskerLeft
-      ((pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ)) αg ≫
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomotopyCategory (ComplexShape.up ℤ)) αg ≫
     Functor.whiskerRight αf Rg
 
 variable [UnivLE.{u, w}] [UnivLE.{v, w}] [UnivLE.{u', w'}] [UnivLE.{v', w'}]
@@ -202,23 +202,23 @@ By `Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKI
 suffices that the unit be invertible at each K-injective `I`, where it is the composite of the
 underived composition isomorphism, the unit of `Rg_*` at the K-injective complex `f_*I`, and
 `Rg_*` applied to the unit of `Rf_*` at `I`. -/
-theorem isRightDerivedFunctor_derivedPushforwardCompUnit
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_derivedPushforwardCompUnit
     (hf : ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
       CochainComplex.IsKInjective
-        (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    (Rf ⋙ Rg).IsRightDerivedFunctor (derivedPushforwardCompUnit f g Rf Rg αf αg)
+        (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
+    (Rf ⋙ Rg).IsRightDerivedFunctor (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) := by
   refine Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKInjective
     _ _ _ _ fun I hI ↦ ?_
-  have h₂ : IsIso (αg.app (((pushforwardModules f).mapHomotopyCategory
+  have h₂ : IsIso (αg.app (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomotopyCategory
       (ComplexShape.up ℤ)).obj
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) :=
     Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective
-      (pushforwardToDerivedCategory g) DerivedCategory.Qh Rg αg _ (hf I hI)
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g) DerivedCategory.Qh Rg αg _ (hf I hI)
   have h₃ : IsIso (αf.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) :=
     Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective
-      (pushforwardToDerivedCategory f) DerivedCategory.Qh Rf αf I hI
-  simp only [derivedPushforwardCompUnit, NatTrans.comp_app, Functor.whiskerRight_app,
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f) DerivedCategory.Qh Rf αf I hI
+  simp only [Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app]
   infer_instance
 
@@ -232,17 +232,17 @@ variable [HasDerivedCategory.{dX} X.Modules] [HasDerivedCategory.{dY} Y.Modules]
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
   (Rh : DerivedCategory X.Modules ⥤ DerivedCategory Z.Modules)
-  (αf : pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
-  (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
-  (αh : pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ Rh)
+  (αf : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory f ⟶ DerivedCategory.Qh ⋙ Rf)
+  (αg : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
+  (αh : Stacks.AlgebraicGeometry.RingedToposHom.pushforwardToDerivedCategory (g.comp f) ⟶ DerivedCategory.Qh ⋙ Rh)
   [Rh.IsRightDerivedFunctor αh (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
 
 /-- The canonical comparison `R(g ∘ f)_* ⟶ Rf_* ⋙ Rg_*`, induced by the universal property of
 the right derived functor `Rh = R(g ∘ f)_*`: it is the unique map whose composite with the
 unit `αh` is `derivedPushforwardCompUnit`. -/
-def derivedPushforwardComparison : Rh ⟶ Rf ⋙ Rg :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardComparison : Rh ⟶ Rf ⋙ Rg :=
   Rh.rightDerivedDesc αh (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) _
-    (derivedPushforwardCompUnit f g Rf Rg αf αg)
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)
 
 /-- **Stacks 0D6E.** The canonical comparison `R(g ∘ f)_* ⟶ Rf_* ⋙ Rg_*` is a natural
 isomorphism, so that `Rg_* ∘ Rf_* = R(g ∘ f)_*` as functors `D(O_C) ⟶ D(O_E)`.
@@ -259,18 +259,18 @@ a morphism of sites they are, and the statement is then unconditional:
 `isIso_derivedPushforwardComparison_unconditional` in
 `Stacks.Cohomology.DerivedPushforwardCompositionOnTopoi`.
 Stacks 093Y supplies `hf` for a flat morphism. -/
-theorem derivedPushforwardComparison_isIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardComparison_isIso
     [UnivLE.{u, w}] [UnivLE.{v, w}] [UnivLE.{u', w'}] [UnivLE.{v', w'}]
     [Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     [Rg.IsRightDerivedFunctor αg (HomotopyCategory.quasiIso Y.Modules (ComplexShape.up ℤ))]
     (hf : ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
       CochainComplex.IsKInjective
-        (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    IsIso (derivedPushforwardComparison f g Rf Rg Rh αf αg αh) :=
+        (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardComparison f g Rf Rg Rh αf αg αh) :=
   (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc Rh αh
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) (Rf ⋙ Rg)
-    (derivedPushforwardCompUnit f g Rf Rg αf αg)).mp
-    (isRightDerivedFunctor_derivedPushforwardCompUnit f g Rf Rg αf αg hf)
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardCompUnit f g Rf Rg αf αg)).mp
+    (Stacks.AlgebraicGeometry.RingedToposHom.isRightDerivedFunctor_derivedPushforwardCompUnit f g Rf Rg αf αg hf)
 
 end Comparison
 

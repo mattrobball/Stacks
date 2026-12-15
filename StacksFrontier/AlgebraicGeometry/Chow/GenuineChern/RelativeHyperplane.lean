@@ -81,13 +81,13 @@ variable {ι : Type*} (U : ι → S.Opens) (hU : ∀ i, IsAffineOpen (U i)) (hco
     (relativeProj A).scheme.ringCatSheaf.property L]
   (s : Γ(L, ⊤))
   (hZ : ∀ i,
-    haveI := algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
+    haveI := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
     letI := Stacks.AlgebraicGeometry.RelativeProjTwistGlue.isOpenImmersion_chart
       (relativeProj A) (U i) (hU i)
     (Stacks.Divisors.zeroScheme _ L s).comap ((relativeProj A).chart (U i) (hU i)) =
-      Stacks.Divisors.zeroScheme (Proj (A.grading (U i)))
-        (twistingSheafModule (A.grading (U i)) ((1 : ℕ) : ℤ))
-        (degreeSection (A.grading (U i)) 1 (t i)))
+      Stacks.Divisors.zeroScheme (AlgebraicGeometry.Proj (A.grading (U i)))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (A.grading (U i)) ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading (U i)) 1 (t i)))
 
 include hcov hZ in
 /-- **The zero scheme of `s` is the closed subscheme `Proj_S(B)`**: if on the chart of each
@@ -102,7 +102,7 @@ theorem zeroScheme_eq_ker_map_of_charts
     (relativeProj A) (U i) (hU i)
   refine eq_of_comap_eq_of_iSup_opensRange_eq_top (fun i => (relativeProj A).chart (U i) (hU i))
     (iSup_opensRange_chart_eq_top U hU hcov) fun i => ?_
-  have := algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
   refine (hZ i).trans ?_
   rw [comap_chart_ker_map hψ (U i) (hU i), chartMap_eq_map hψ (U i) (hU i)]
   exact zeroScheme_degreeSection_eq_ker_projMap (A.grading (U i)) (B.grading (U i)) (hgen i)
@@ -119,7 +119,7 @@ theorem isEffectiveCartierDivisor_zeroScheme_of_charts
     (relativeProj A) (U i) (hU i)
   refine isEffectiveCartierDivisor_of_comap (fun i => (relativeProj A).chart (U i) (hU i))
     (iSup_opensRange_chart_eq_top U hU hcov) _ fun i => ?_
-  have := algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf (A.grading (U i)) (hgen i) ((1 : ℕ) : ℤ)
   rw [hZ i]
   exact isEffectiveCartierDivisor_zeroScheme_degreeSection (A.grading (U i)) (hgen i) (t i) (ht i)
 

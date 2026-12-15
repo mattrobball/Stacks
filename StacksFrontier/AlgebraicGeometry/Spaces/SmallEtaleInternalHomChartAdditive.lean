@@ -32,7 +32,7 @@ module of linear maps — and this file proves that the identification is additi
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_representedAssociatedModule
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -73,7 +73,7 @@ end Stacks.CategoryTheory.Iso
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open CategoryTheory _root_.AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X : Scheme.{u}} [IsAffine X]
 
@@ -88,124 +88,124 @@ end Stacks.AlgebraicGeometry.ModuleLimits
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- Reading a chart-level section of the internal Hom as a morphism on the slice at the chart is
 additive. -/
-theorem smallEtaleInternalHomChartHomEquiv_add
-    (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj)
-    (α β : (smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
-    smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A (α + β) =
-      smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A α +
-        smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A β :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartHomEquiv_add
+    (G G' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (α β : (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A (α + β) =
+      Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A α +
+        Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartHomEquiv B S hS X.obj X.property G G' A β :=
   rfl
 
 /-- The functor of the comparison of [Stacks Project, Tag 04M0] at a chart, read on module
 categories, is additive. -/
-theorem additive_chartModuleReindexEquivalence_functor (A : SmallEtale B S hS X.obj) :
-    (chartModuleReindexEquivalence B S hS X A).functor.Additive where
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_chartModuleReindexEquivalence_functor (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence B S hS X A).functor.Additive where
   map_add := rfl
 
-attribute [local instance] AlgebraicGeometry.Space.additive_chartModuleReindexEquivalence_functor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_chartModuleReindexEquivalence_functor
 
 /-- Transporting a morphism on the slice at a chart to the small étale site of the chart space is
 additive. -/
-theorem chartSmallEtaleRestrictionHomEquiv_add
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv_add
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
     (f g : M.over A ⟶ N.over A) :
-    chartSmallEtaleRestrictionHomEquiv B S hS X M N A (f + g) =
-      chartSmallEtaleRestrictionHomEquiv B S hS X M N A f +
-        chartSmallEtaleRestrictionHomEquiv B S hS X M N A g :=
-  (chartModuleReindexEquivalence B S hS X A).functor.map_add
+    Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv B S hS X M N A (f + g) =
+      Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv B S hS X M N A f +
+        Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv B S hS X M N A g :=
+  (Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence B S hS X A).functor.map_add
 
 /-- **Reading a chart-level section of the internal Hom as a morphism of the inverse images to
 the small étale site of the chart space is additive.** -/
-theorem smallEtaleInternalHomChartPullbackHomEquiv_add
-    (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj)
-    (α β : (smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
-    smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A (α + β) =
-      smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A α +
-        smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A β :=
-  Stacks.add_equiv_trans (smallEtaleInternalHomChartHomEquiv_add B S hS X G G' A)
-    (Stacks.add_equiv_trans (chartSmallEtaleRestrictionHomEquiv_add B S hS X G G' A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv_add
+    (G G' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (α β : (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A (α + β) =
+      Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A α +
+        Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A β :=
+  Stacks.add_equiv_trans (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartHomEquiv_add B S hS X G G' A)
+    (Stacks.add_equiv_trans (Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv_add B S hS X G G' A)
       (fun f g => Stacks.CategoryTheory.Iso.homCongr_add _ _ f g)) α β
 
 /-- **The inverse of `β ↦ βᵃ` is additive.**  For the associated-module functor on the small étale
 site of a represented algebraic space, bijective on morphisms into a quasi-coherent target, the
 morphism of Zariski modules that a morphism of associated modules comes from depends additively
 on it. -/
-theorem representedAssociatedModule_symm_add (U : BigFppfOver B S hS)
-    (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M N : ((BigFppfOver.toScheme B S hS).obj U).Modules) [N.IsQuasicoherent]
-    (χ₁ χ₂ : (representedAssociatedModule B S hS U hF).obj M ⟶
-      (representedAssociatedModule B S hS U hF).obj N) :
-    (Equiv.ofBijective _ (bijective_representedAssociatedModule_map B S hS U hF M N)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedModule_symm_add (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj U))
+    (M N : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules) [N.IsQuasicoherent]
+    (χ₁ χ₂ : (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj M ⟶
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj N) :
+    (Equiv.ofBijective _ (Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map B S hS U hF M N)).symm
         (χ₁ + χ₂) =
-      (Equiv.ofBijective _ (bijective_representedAssociatedModule_map B S hS U hF M N)).symm χ₁ +
+      (Equiv.ofBijective _ (Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map B S hS U hF M N)).symm χ₁ +
         (Equiv.ofBijective _
-          (bijective_representedAssociatedModule_map B S hS U hF M N)).symm χ₂ := by
-  refine (bijective_representedAssociatedModule_map B S hS U hF M N).1 ?_
+          (Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map B S hS U hF M N)).symm χ₂ := by
+  refine (Stacks.AlgebraicGeometry.Space.bijective_representedAssociatedModule_map B S hS U hF M N).1 ?_
   simp only [Functor.map_add, Equiv.ofBijective_apply_symm_apply]
 
 /-- **Reading a morphism of associated modules as a linear map of Zariski global sections is
 additive.** -/
-theorem representedAssociatedModuleHomEquivLinearMap_add (U : BigFppfOver B S hS)
-    (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    (M N : ((BigFppfOver.toScheme B S hS).obj U).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap_add (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj U))
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    (M N : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent]
-    (χ₁ χ₂ : (representedAssociatedModule B S hS U hF).obj M ⟶
-      (representedAssociatedModule B S hS U hF).obj N) :
-    representedAssociatedModuleHomEquivLinearMap B S hS U hF M N (χ₁ + χ₂) =
-      representedAssociatedModuleHomEquivLinearMap B S hS U hF M N χ₁ +
-        representedAssociatedModuleHomEquivLinearMap B S hS U hF M N χ₂ :=
-  Stacks.add_equiv_trans (representedAssociatedModule_symm_add B S hS U hF M N)
+    (χ₁ χ₂ : (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj M ⟶
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj N) :
+    Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M N (χ₁ + χ₂) =
+      Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M N χ₁ +
+        Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M N χ₂ :=
+  Stacks.add_equiv_trans (Stacks.AlgebraicGeometry.Space.representedAssociatedModule_symm_add B S hS U hF M N)
     (fun β₁ β₂ => Stacks.AlgebraicGeometry.ModuleLimits.appTopₗ_add β₁ β₂) χ₁ χ₂
 
 /-- **Conjugating by two presentations as associated modules and reading on global sections is
 additive**, for an arbitrary object of the site, algebraic-space witness and pair of Zariski
 modules. -/
-theorem homCongr_representedAssociatedModuleHomEquivLinearMap_add (U : BigFppfOver B S hS)
-    (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    (M₀ N₀ : ((BigFppfOver.toScheme B S hS).obj U).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.homCongr_representedAssociatedModuleHomEquivLinearMap_add (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj U))
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    (M₀ N₀ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Modules)
     [M₀.IsQuasicoherent] [N₀.IsQuasicoherent]
-    (G G' : Modules.{u, u} B S hS (yoneda.obj U) hF)
-    (eG : G ≅ (representedAssociatedModule B S hS U hF).obj M₀)
-    (eG' : G' ≅ (representedAssociatedModule B S hS U hF).obj N₀)
+    (G G' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U) hF)
+    (eG : G ≅ (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj M₀)
+    (eG' : G' ≅ (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS U hF).obj N₀)
     (χ₁ χ₂ : G ⟶ G') :
-    representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
+    Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
         ((CategoryTheory.Iso.homCongr eG eG') (χ₁ + χ₂)) =
-      representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
+      Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
           ((CategoryTheory.Iso.homCongr eG eG') χ₁) +
-        representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
+        Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS U hF M₀ N₀
           ((CategoryTheory.Iso.homCongr eG eG') χ₂) := by
-  rw [Stacks.CategoryTheory.Iso.homCongr_add, representedAssociatedModuleHomEquivLinearMap_add]
+  rw [Stacks.CategoryTheory.Iso.homCongr_add, Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap_add]
 
 /-- **The identification of a chart-level section of an internal Hom with a linear map of Zariski
 global sections is additive.** -/
-theorem smallEtaleInternalHomChartAssociatedLinearEquiv_add
-    (G G' : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj)
-    [IsAffine (chartScheme A)]
-    (M₀ N₀ : (chartScheme A).Modules) [M₀.IsQuasicoherent] [N₀.IsQuasicoherent]
-    (eG : (modulePullback B S hS (chartToSpace B S hS X A)).obj G ≅
-      (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS X.obj).obj A)
-        (chartSpace B S hS X A).property).obj M₀)
-    (eG' : (modulePullback B S hS (chartToSpace B S hS X A)).obj G' ≅
-      (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS X.obj).obj A)
-        (chartSpace B S hS X A).property).obj N₀)
-    (α β : (smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
-    smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' (α + β) =
-      smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' α +
-        smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' β := by
-  change representedAssociatedModuleHomEquivLinearMap B S hS
-      ((SmallEtale.toOver B S hS X.obj).obj A) (chartSpace B S hS X A).property M₀ N₀
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv_add
+    (G G' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme A)]
+    (M₀ N₀ : (Stacks.AlgebraicGeometry.Space.chartScheme A).Modules) [M₀.IsQuasicoherent] [N₀.IsQuasicoherent]
+    (eG : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)).obj G ≅
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A)
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).obj M₀)
+    (eG' : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS X A)).obj G' ≅
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModule B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A)
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property).obj N₀)
+    (α β : (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS X.obj X.property G G').val.obj (op A)) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' (α + β) =
+      Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' α +
+        Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv B S hS X G G' A M₀ N₀ eG eG' β := by
+  change Stacks.AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap B S hS
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A) (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property M₀ N₀
       ((CategoryTheory.Iso.homCongr eG eG')
-        (smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A (α + β))) = _
-  rw [smallEtaleInternalHomChartPullbackHomEquiv_add]
-  exact homCongr_representedAssociatedModuleHomEquivLinearMap_add B S hS
-    ((SmallEtale.toOver B S hS X.obj).obj A) (chartSpace B S hS X A).property M₀ N₀ _ _ eG eG' _ _
+        (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv B S hS X G G' A (α + β))) = _
+  rw [Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartPullbackHomEquiv_add]
+  exact Stacks.AlgebraicGeometry.Space.homCongr_representedAssociatedModuleHomEquivLinearMap_add B S hS
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A) (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).property M₀ N₀ _ _ eG eG' _ _
 
 end AlgebraicGeometry.Space
 

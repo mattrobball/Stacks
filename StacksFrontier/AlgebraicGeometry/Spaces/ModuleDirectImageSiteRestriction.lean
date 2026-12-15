@@ -33,14 +33,16 @@ of modules the direct image of Stacks 03D1 *is* restriction along base change
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
 
 attribute [local instance] isContinuous_smallBaseChange
@@ -111,3 +113,4 @@ def moduleDirectImageIsoSiteDirectImage :
     Functor.associator _ _ _
 
 end AlgebraicGeometry.Space
+end Stacks

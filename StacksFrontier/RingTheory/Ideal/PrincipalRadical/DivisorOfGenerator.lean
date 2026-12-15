@@ -27,7 +27,9 @@ proof of [Stacks, Tag 0AXA].
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- **A multiple of a generator by a factor from the maximal ideal.** In a Noetherian local domain
 let `p ≠ 0` be a prime ideal with `p ⊆ √(h)`, and let `g ∈ 𝔪` with `g ∉ p`. Every `τ ∈ (h)`
@@ -39,18 +41,18 @@ so `Q` has height at least two, contradicting Krull's principal ideal theorem
 (`Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes`). Hence `u ∈ 𝔪`. -/
 theorem mem_maximalIdeal_mul_span_of_dvd {R : Type*} [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [IsLocalRing R] {p : Ideal R} [p.IsPrime] (hp : p ≠ ⊥) {h g τ : R}
-    (hpK : p ≤ (Ideal.span {h}).radical) (hg : g ∈ maximalIdeal R) (hgp : g ∉ p)
+    (hpK : p ≤ (Ideal.span {h}).radical) (hg : g ∈ _root_.IsLocalRing.maximalIdeal R) (hgp : g ∉ p)
     (hτ : τ ∈ Ideal.span {h}) (hgτ : g ∣ τ) :
-    τ ∈ maximalIdeal R * Ideal.span {h} := by
+    τ ∈ _root_.IsLocalRing.maximalIdeal R * Ideal.span {h} := by
   obtain ⟨u, rfl⟩ := Ideal.mem_span_singleton'.mp hτ
-  by_cases hu : u ∈ maximalIdeal R
+  by_cases hu : u ∈ _root_.IsLocalRing.maximalIdeal R
   · exact Ideal.mul_mem_mul hu (Ideal.mem_span_singleton_self h)
   exfalso
-  have hunit : IsUnit u := of_not_not fun hnu => hu ((mem_maximalIdeal u).mpr hnu)
+  have hunit : IsUnit u := of_not_not fun hnu => hu ((_root_.IsLocalRing.mem_maximalIdeal u).mpr hnu)
   have hgh : g ∣ h := hunit.dvd_mul_left.mp hgτ
   have hspan : Ideal.span {g} ≠ ⊤ := by
     rw [Ne, Ideal.span_singleton_eq_top]
-    exact (mem_maximalIdeal g).mp hg
+    exact (_root_.IsLocalRing.mem_maximalIdeal g).mp hg
   obtain ⟨Q, hQ⟩ := Ideal.nonempty_minimalPrimes hspan
   have := hQ.isPrime
   have hgQ : g ∈ Q := hQ.1.2 (Ideal.mem_span_singleton_self g)
@@ -71,3 +73,4 @@ theorem mem_maximalIdeal_mul_span_of_dvd {R : Type*} [CommRing R] [IsDomain R]
   exact absurd (h₄.trans h₃) (by decide)
 
 end IsLocalRing
+end Stacks

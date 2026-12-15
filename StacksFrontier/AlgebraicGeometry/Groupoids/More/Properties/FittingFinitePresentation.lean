@@ -50,23 +50,23 @@ namespace Stacks.Groupoids
 the arrow scheme is a finitely presented module on the object scheme. -/
 theorem isFinitePresentation_pushforwardStructureSheaf_source {S : Scheme.{u}}
     (G : GroupoidScheme S) [IsFinite G.source.left]
-    (hG : FinitePresentation G.source.left) :
+    (hG : AlgebraicGeometry.FinitePresentation G.source.left) :
     (Morphisms.pushforwardStructureSheaf G.source.left).IsFinitePresentation :=
-  (isFinitePresentation_iff_pushforward_isFinitePresentation G.source.left hG
+  (AlgebraicGeometry.isFinitePresentation_iff_pushforward_isFinitePresentation G.source.left hG
     (SheafOfModules.unit G.arrows.left.ringCatSheaf)).mp inferInstance
 
 /-- Each closed subscheme of the Fitting stratification of a groupoid scheme with finite source
 map of finite presentation is of finite presentation over the object scheme. -/
 theorem finitePresentation_finiteStratification_subschemeι {S : Scheme.{u}}
     (G : GroupoidScheme S) [IsFinite G.source.left]
-    (hG : FinitePresentation G.source.left) (r : ℕ) :
-    FinitePresentation (finiteStratification G r).subschemeι := by
+    (hG : AlgebraicGeometry.FinitePresentation G.source.left) (r : ℕ) :
+    AlgebraicGeometry.FinitePresentation (finiteStratification G r).subschemeι := by
   have hF : (Morphisms.pushforwardStructureSheaf G.source.left).IsFinitePresentation :=
     isFinitePresentation_pushforwardStructureSheaf_source G hG
   refine (Stacks.Flatness.finitePresentation_subschemeι_iff _).mpr fun U ↦ ?_
   have hfp : Module.FinitePresentation Γ(G.objects.left, U.val)
       Γ(Morphisms.pushforwardStructureSheaf G.source.left, U.val) :=
-    finitePresentation_sections_on_affine _ U
+    AlgebraicGeometry.finitePresentation_sections_on_affine _ U
   rw [finiteStratification, Fitting.ideal_idealSheaf_pushforward]
   exact (fittingIdeal_basic_properties.{u, u, u, u}
     (R := Γ(G.objects.left, U.val))

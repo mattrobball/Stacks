@@ -90,6 +90,7 @@ identifies its total complex with that of the unflipped double complex.
 * [Stacks Project, Tag 070E](https://stacks.math.columbia.edu/tag/070E)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -99,7 +100,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
@@ -793,3 +794,6 @@ theorem cechComparison_naturality (hT : HasAffineMonoLevels T)
 end Comparison
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

@@ -49,9 +49,10 @@ the conclusion be stated for every element of `𝒪^∧_{Y, y}`, as the source's
 local rings asserts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -88,23 +89,23 @@ lemma along_toBase {X Y : Scheme.{u}} {x : X} (U : EtaleNeighborhood X x) {y : Y
 
 /-- The map of local rings induced by a morphism carrying `u` to `y`, read as a map out of the
 local ring at `y`. This is the spelling in which Tag 0CAU states its congruence. -/
-abbrev _root_.AlgebraicGeometry.Scheme.Hom.stalkHomAt {U Y : Scheme.{u}} {u : U} {y : Y}
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.stalkHomAt {U Y : Scheme.{u}} {u : U} {y : Y}
     (q : U ⟶ Y) (hq : q u = y) : Y.presheaf.stalk y →+* U.presheaf.stalk u :=
   ((Y.presheaf.stalkCongr (.of_eq hq.symm)).hom ≫ q.stalkMap u).hom
 
 /-- The induced map on completed local rings of a morphism carrying `u` to `y`. -/
-def _root_.AlgebraicGeometry.Scheme.Hom.completionMapAt {U Y : Scheme.{u}} {u : U} {y : Y}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.completionMapAt {U Y : Scheme.{u}} {u : U} {y : Y}
     (q : U ⟶ Y) (hq : q u = y) :
     AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y) →+*
       AdicCompletion (maximalIdeal (U.presheaf.stalk u)) (U.presheaf.stalk u) :=
-  adicCompletionMap (q.stalkHomAt hq) (maximalIdeal (Y.presheaf.stalk y))
+  adicCompletionMap ((AlgebraicGeometry.Scheme.Hom.stalkHomAt q hq)) (maximalIdeal (Y.presheaf.stalk y))
     (maximalIdeal (U.presheaf.stalk u)) (IsLocalRing.map_maximalIdeal_le _)
 
 /-- The induced map of local rings of a composite factors through the intermediate point. This
 is what transports a congruence in the completed local ring along a restriction. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp {Z U Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp {Z U Y : Scheme.{u}}
     {z : Z} {u : U} {y : Y} (a : Z ⟶ U) (b : U ⟶ Y) (ha : a z = u) (hb : b u = y) :
-    (a ≫ b).stalkHomAt (by subst ha; exact hb) = (a.stalkHomAt ha).comp (b.stalkHomAt hb) := by
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt (a ≫ b) (by subst ha; exact hb)) = ((AlgebraicGeometry.Scheme.Hom.stalkHomAt a ha)).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt b hb)) := by
   subst ha
   subst hb
   rw [← CommRingCat.hom_comp]
@@ -118,7 +119,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp {Z U Y : Scheme.{u}}
 /-- The map of local rings induced by the structure morphism of an étale neighbourhood. -/
 abbrev stalkHom {X : Scheme.{u}} {x : X} (U : EtaleNeighborhood X x) :
     X.presheaf.stalk x →+* U.scheme.presheaf.stalk U.point :=
-  U.toBase.stalkHomAt U.map_point
+  (AlgebraicGeometry.Scheme.Hom.stalkHomAt U.toBase U.map_point)
 
 /-- Restricting an étale neighbourhood along a further étale neighbourhood of its point
 composes the induced maps of local rings. A corollary of
@@ -134,7 +135,7 @@ abbrev completionMap {X : Scheme.{u}} {x : X} (U : EtaleNeighborhood X x) :
     AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) →+*
       AdicCompletion (maximalIdeal (U.scheme.presheaf.stalk U.point))
         (U.scheme.presheaf.stalk U.point) :=
-  U.toBase.completionMapAt U.map_point
+  (AlgebraicGeometry.Scheme.Hom.completionMapAt U.toBase U.map_point)
 
 end AlgebraicGeometry.EtaleNeighborhood
 
@@ -155,7 +156,7 @@ private theorem bijective_residueFieldMap_of_bijective {A B : Type u} [CommRing 
 along an equality of points. -/
 theorem isEtaleLocalHom_stalkCongr_comp {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     [LocallyOfFiniteType f] [IsLocallyNoetherian Y] {y : Y} (hy : f x = y)
-    (hEt : IsEtaleAt f x) :
+    (hEt : AlgebraicGeometry.IsEtaleAt f x) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     RingHom.IsEtaleLocalHom
       (((Y.presheaf.stalkCongr (.of_eq hy.symm)).hom ≫ f.stalkMap x).hom) := by
@@ -308,10 +309,10 @@ private theorem congr_and_bijective_adicCompletionMap {A B C : Type u}
 an equality of points, is isomorphy of the residue field map of the morphism. -/
 theorem bijective_residueField_map_stalkHomAt_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
     (x : X) {y : Y} (hy : f x = y) :
-    Function.Bijective (ResidueField.map (f.stalkHomAt hy)) ↔
+    Function.Bijective (ResidueField.map ((AlgebraicGeometry.Scheme.Hom.stalkHomAt f hy))) ↔
       IsIso (f.residueFieldMap x) := by
   subst hy
-  simp only [Scheme.Hom.stalkHomAt, TopCat.Presheaf.stalkCongr_hom,
+  simp only [AlgebraicGeometry.Scheme.Hom.stalkHomAt, TopCat.Presheaf.stalkCongr_hom,
     TopCat.Presheaf.stalkSpecializes_refl, Category.id_comp]
   rw [ConcreteCategory.isIso_iff_bijective]
   rfl
@@ -332,7 +333,7 @@ private theorem isEtaleAt_of_isEtaleLocalHom_stalkCongr_comp {X Y : Scheme.{u}} 
     (h : letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
       RingHom.IsEtaleLocalHom
         (((Y.presheaf.stalkCongr (.of_eq hy.symm)).hom ≫ f.stalkMap x).hom)) :
-    IsEtaleAt f x := by
+    AlgebraicGeometry.IsEtaleAt f x := by
   subst hy
   simpa using h
 
@@ -341,7 +342,7 @@ composes the induced maps of local rings. This is
 `AlgebraicGeometry.EtaleNeighborhood.stalkHom_comp` for a morphism that is not assumed étale,
 which is the form needed before `F` is known to be étale. -/
 private theorem stalkHom_comp_of_eq {Y Z : Scheme.{u}} (f : Z ⟶ Y) {p : Z} {y : Y}
-    (hy : f p = y) (V : EtaleNeighborhood Z p) (hc : (V.toBase ≫ f) V.point = y) :
+    (hy : f p = y) (V : AlgebraicGeometry.EtaleNeighborhood Z p) (hc : (V.toBase ≫ f) V.point = y) :
     ((Y.presheaf.stalkCongr (.of_eq hc.symm)).hom ≫ (V.toBase ≫ f).stalkMap V.point).hom =
       V.stalkHom.comp (((Y.presheaf.stalkCongr (.of_eq hy.symm)).hom ≫ f.stalkMap p).hom) := by
   subst hy
@@ -353,13 +354,13 @@ private theorem stalkHom_comp_of_eq {Y Z : Scheme.{u}} (f : Z ⟶ Y) {p : Z} {y 
 
 /-- The completion of the structure map of a composite étale neighbourhood factors as the
 completion of the second stage after the completion of the first. -/
-private theorem completionMap_comp {X : Scheme.{u}} {x : X} (U : EtaleNeighborhood X x)
-    (V : EtaleNeighborhood U.scheme U.point) :
+private theorem completionMap_comp {X : Scheme.{u}} {x : X} (U : AlgebraicGeometry.EtaleNeighborhood X x)
+    (V : AlgebraicGeometry.EtaleNeighborhood U.scheme U.point) :
     (U.comp V).completionMap =
       (adicCompletionMap V.stalkHom (maximalIdeal (U.scheme.presheaf.stalk U.point))
         (maximalIdeal (V.scheme.presheaf.stalk V.point)) (map_maximalIdeal_le _)).comp
         U.completionMap := by
-  exact adicCompletionMap_eq_comp_of_eq_comp _ _ _ _ _ _ (EtaleNeighborhood.stalkHom_comp U V)
+  exact adicCompletionMap_eq_comp_of_eq_comp _ _ _ _ _ _ (AlgebraicGeometry.EtaleNeighborhood.stalkHom_comp U V)
 
 /-- **Stacks Project, Tag 0CAV (More on Morphisms, Lemma 37.39.2).** Let `S` be a locally
 Noetherian scheme, let `f : X ⟶ S` and `g : Y ⟶ S` be locally of finite type, and let `x ∈ X`
@@ -402,7 +403,7 @@ theorem exists_common_elementaryEtaleNeighborhood_of_adicCompletion_ringEquiv
       (algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
           (f.stalkMap x).hom) :
-    ∃ (U : EtaleNeighborhood X x) (q : U.scheme ⟶ Y) (hqEt : Etale q) (hq : q U.point = y),
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood X x) (q : U.scheme ⟶ Y) (hqEt : Etale q) (hq : q U.point = y),
       U.IsElementary ∧ (U.along q hqEt hq).IsElementary ∧ q ≫ g = U.toBase ≫ f ∧
         ∀ z : AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y),
           @HSub.hSub _ _ _ instHSub (U.completionMap (Φ z))
@@ -432,18 +433,18 @@ theorem exists_common_elementaryEtaleNeighborhood_of_adicCompletion_ringEquiv
   let : IsLocallyNoetherian U₀.scheme := LocallyOfFiniteType.isLocallyNoetherian U₀.toBase
   have hpκ : Function.Bijective (ResidueField.map U₀.stalkHom) :=
     (bijective_residueField_map_stalkHomAt_iff U₀.toBase U₀.point U₀.map_point).mpr
-      ((EtaleNeighborhood.isElementary_iff U₀).mp hU₀)
+      ((AlgebraicGeometry.EtaleNeighborhood.isElementary_iff U₀).mp hU₀)
   have hpEt : RingHom.IsEtaleLocalHom U₀.stalkHom :=
     isEtaleLocalHom_stalkCongr_comp U₀.toBase U₀.point U₀.map_point
-      ((etale_iff_forall_isEtaleAt U₀.toBase).mp inferInstance U₀.point)
+      ((AlgebraicGeometry.etale_iff_forall_isEtaleAt U₀.toBase).mp inferInstance U₀.point)
   have hpCbij := RingHom.bijective_adicCompletionMap_of_isEtaleLocalHom U₀.stalkHom hpEt hpκ
   obtain ⟨hcong, hqCbij⟩ := congr_and_bijective_adicCompletionMap U₀.stalkHom
     (((Y.presheaf.stalkCongr (.of_eq hF.symm)).hom ≫ F.stalkMap U₀.point).hom) Φ hpCbij
     (max N 2) h2M happrox
   have hFcomp : LocallyOfFiniteType (F ≫ g) := by rw [hover]; infer_instance
   have hFft : LocallyOfFiniteType F := locallyOfFiniteType_of_comp F g
-  have hFat : EtaleAt F U₀.point :=
-    (isEtaleAt_iff_etaleAt F U₀.point).mp
+  have hFat : AlgebraicGeometry.EtaleAt F U₀.point :=
+    (AlgebraicGeometry.isEtaleAt_iff_etaleAt F U₀.point).mp
       (isEtaleAt_of_isEtaleLocalHom_stalkCongr_comp F U₀.point hF
         (RingHom.isEtaleLocalHom_of_bijective_adicCompletionMap _
           (essFiniteType_stalkCongr_comp F U₀.point hF) hqCbij))
@@ -463,24 +464,24 @@ theorem exists_common_elementaryEtaleNeighborhood_of_adicCompletion_ringEquiv
     exact hκC.comp (AdicCompletion.residueField_map_bijective (Y.presheaf.stalk y))
   have hFres : IsIso (F.residueFieldMap U₀.point) :=
     (bijective_residueField_map_stalkHomAt_iff F U₀.point hF).mp hqSκ
-  obtain ⟨W, hWaff, hWmem, hWet⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt F U₀.point hFat
+  obtain ⟨W, hWaff, hWmem, hWet⟩ := AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt F U₀.point hFat
   obtain ⟨w, hw⟩ : ∃ w : W.toScheme, W.ι w = U₀.point := ⟨⟨U₀.point, hWmem⟩, rfl⟩
-  let V : EtaleNeighborhood U₀.scheme U₀.point :=
+  let V : AlgebraicGeometry.EtaleNeighborhood U₀.scheme U₀.point :=
     { scheme := W.toScheme
       point := w
       toBase := W.ι
       map_point := hw }
   have hVel : V.IsElementary := by
-    rw [EtaleNeighborhood.isElementary_iff]
+    rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff]
     exact inferInstanceAs (IsIso (W.ι.residueFieldMap w))
   have hq : (W.ι ≫ F) (U₀.comp V).point = y := by
     change F (W.ι w) = y
     rwa [hw]
-  refine ⟨U₀.comp V, W.ι ≫ F, hWet, hq, EtaleNeighborhood.IsElementary.comp hU₀ hVel, ?_, ?_, ?_⟩
-  · rw [EtaleNeighborhood.isElementary_iff]
+  refine ⟨U₀.comp V, W.ι ≫ F, hWet, hq, AlgebraicGeometry.EtaleNeighborhood.IsElementary.comp hU₀ hVel, ?_, ?_, ?_⟩
+  · rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff]
     change IsIso ((W.ι ≫ F).residueFieldMap w)
     rw [Scheme.residueFieldMap_comp]
-    exact IsIso.comp_isIso' ((F.isIso_residueFieldMap_congr hw).mpr hFres) inferInstance
+    exact IsIso.comp_isIso' (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr F hw)).mpr hFres) inferInstance
   · change (W.ι ≫ F) ≫ g = (W.ι ≫ U₀.toBase) ≫ f
     rw [Category.assoc, Category.assoc, hover]
   · intro z
@@ -513,3 +514,4 @@ theorem exists_common_elementaryEtaleNeighborhood_of_adicCompletion_ringEquiv
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

@@ -68,15 +68,17 @@ immersion is an open immersion is itself one.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Open subobjects of an object of `Sch/S` -/
 
@@ -116,7 +118,7 @@ lemma overOpenLE_left (X : Over S) {V W : X.left.Opens} (h : V ≤ W) :
 lemma overOpenLE_comp_overOpenι (X : Over S) {V W : X.left.Opens} (h : V ≤ W) :
     overOpenLE X h ≫ overOpenι X W = overOpenι X V := by
   apply Over.OverMorphism.ext
-  rw [Over.comp_left, overOpenLE_left, overOpenι_left, overOpenι_left, Scheme.homOfLE_ι]
+  rw [Over.comp_left, overOpenLE_left, overOpenι_left, overOpenι_left, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- Application of an equality of maps of types to an element. -/
 private lemma hom_apply_eq {A B : Type w} {f g : A ⟶ B} (h : f = g) (a : A) : f a = g a := by
@@ -133,7 +135,7 @@ def HasAffineOpens (P : ObjectProperty (Over S)) : Prop :=
 /-- **Condition (2) of Stacks 0EUW.** Every affine scheme of finite presentation over an affine
 open of `S` is, as a scheme over `S`, isomorphic to an object of the full subcategory. -/
 def HasFinitePresentationAffines (P : ObjectProperty (Over S)) : Prop :=
-  ∀ (U : S.affineOpens) (V : Scheme.{u}) (g : V ⟶ U.val.toScheme), IsAffine V →
+  ∀ (U : S.affineOpens) (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ U.val.toScheme), AlgebraicGeometry.IsAffine V →
     FinitePresentation g → ∃ Y : Over S, P Y ∧ Nonempty (Over.mk (g ≫ U.val.ι) ≅ Y)
 
 /-- **Condition (a) of Stacks 0EUW**, in the reading forced by the footnote of the source.
@@ -148,11 +150,11 @@ the subcategory. The condition is that `F X` is the equalizer of the two maps
 def IsZariskiSheafOnSubcategory (P : ObjectProperty (Over S))
     (F : P.FullSubcategoryᵒᵖ ⥤ Type w) : Prop :=
   ∀ (X : P.FullSubcategory) (ι : Type u) (Y : ι → P.FullSubcategory) (f : ∀ i, Y i ⟶ X)
-    (_ : ∀ i, IsOpenImmersion (P.ι.map (f i)).left)
+    (_ : ∀ i, AlgebraicGeometry.IsOpenImmersion (P.ι.map (f i)).left)
     (_ : ⨆ i, (P.ι.map (f i)).left.opensRange = ⊤)
     (K : ι → ι → Type u) (U : ∀ i j, K i j → P.FullSubcategory)
     (a : ∀ i j k, U i j k ⟶ Y i) (b : ∀ i j k, U i j k ⟶ Y j)
-    (_ : ∀ i j k, IsOpenImmersion (P.ι.map (a i j k)).left)
+    (_ : ∀ i j k, AlgebraicGeometry.IsOpenImmersion (P.ι.map (a i j k)).left)
     (_ : ∀ i j k, a i j k ≫ f i = b i j k ≫ f j)
     (_ : ∀ i j, ⨆ k, (P.ι.map (a i j k)).left.opensRange
       = (P.ι.map (f i)).left ⁻¹ᵁ (P.ι.map (f j)).left.opensRange)
@@ -175,14 +177,14 @@ subcategory whose limit again lies in the full subcategory is carried to a filte
 def PreservesAffineLimitsOnSubcategory (P : ObjectProperty (Over S))
     (F : P.FullSubcategoryᵒᵖ ⥤ Type w) : Prop :=
   ∀ (Λ : Type u) [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
-    (D : Λᵒᵖ ⥤ P.FullSubcategory) (_ : ∀ l, IsAffine (D.obj l).obj.left)
+    (D : Λᵒᵖ ⥤ P.FullSubcategory) (_ : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left)
     (c : Cone D) (_ : IsLimit (P.ι.mapCone c)), Nonempty (IsColimit (F.mapCocone c.op))
 
 /-- The analogue of condition (b) of Stacks 0EUW for a functor on all of `Sch/S`: a directed
 inverse limit of affine schemes over `S` is carried to a filtered colimit. -/
 def PreservesAffineLimits (F : (Over S)ᵒᵖ ⥤ Type w) : Prop :=
   ∀ (Λ : Type u) [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
-    (D : Λᵒᵖ ⥤ Over S) (_ : ∀ l, IsAffine (D.obj l).left)
+    (D : Λᵒᵖ ⥤ Over S) (_ : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).left)
     (c : Cone D) (_ : IsLimit c), Nonempty (IsColimit (F.mapCocone c.op))
 
 /-! ### Approximation by objects of the full subcategory -/
@@ -192,13 +194,13 @@ the limit of an inverse system, indexed by the opposite of a nonempty directed p
 affine objects of `Sch/S`; if the full subcategory satisfies condition (2), every member of the
 system is isomorphic to an object of the full subcategory. -/
 theorem exists_limit_of_isAffine_over_affineOpen {P : ObjectProperty (Over S)}
-    (hP : HasFinitePresentationAffines P) (X : Over S) [IsAffine X.left] (U : S.affineOpens)
+    (hP : HasFinitePresentationAffines P) (X : Over S) [AlgebraicGeometry.IsAffine X.left] (U : S.affineOpens)
     (g : X.left ⟶ U.val.toScheme) (hg : g ≫ U.val.ι = X.hom) :
     ∃ (Λ : Type u) (_ : PartialOrder Λ) (_ : Nonempty Λ) (_ : IsDirectedOrder Λ)
       (D : Λᵒᵖ ⥤ Over S) (c : Cone D) (_ : IsLimit c) (_ : c.pt ≅ X),
-      (∀ l, IsAffine (D.obj l).left) ∧
+      (∀ l, AlgebraicGeometry.IsAffine (D.obj l).left) ∧
         ∀ l, ∃ Y : Over S, P Y ∧ Nonempty (D.obj l ≅ Y) := by
-  have hUaff : IsAffine U.val.toScheme := U.property
+  have hUaff : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   obtain ⟨Λ, _, _, _, D₀, c₀, hc₀, e, b, hDaff, hbfp, hfac⟩ :=
     Stacks.AlgebraicGeometry.Tag05JXGeneral.exists_directedOrder_affine_limit_presentation g
   let t : D₀ ⟶ (Functor.const Λᵒᵖ).obj S :=
@@ -218,9 +220,9 @@ theorem exists_limit_of_isAffine_over_affineOpen {P : ObjectProperty (Over S)}
   refine ⟨Λ, inferInstance, inferInstance, inferInstance, Over.lift D₀ t,
     Over.liftCone D₀ t c₀ p hp, Over.isLimitLiftCone D₀ t c₀ p hp hc₀,
     Over.isoMk e.symm rfl, hDaff, fun l => ?_⟩
-  have : IsAffine (D₀.obj l) := hDaff l
+  have : AlgebraicGeometry.IsAffine (D₀.obj l) := hDaff l
   let gl : D₀.obj l ⟶ U.val.toScheme := b.app l
-  have : IsAffineHom gl := isAffineHom_of_isAffine gl
+  have : AlgebraicGeometry.IsAffineHom gl := AlgebraicGeometry.isAffineHom_of_isAffine gl
   exact hP U (D₀.obj l) gl (hDaff l) ⟨hbfp l, inferInstance, inferInstance⟩
 
 /-! ### Uniqueness of the extension -/
@@ -246,7 +248,7 @@ theorem app_eq_of_isAffine_over_affineOpen {P : ObjectProperty (Over S)}
     (hP : HasFinitePresentationAffines P) {F G : (Over S)ᵒᵖ ⥤ Type w}
     (hbF : PreservesAffineLimits F) {θ θ' : F ⟶ G}
     (hagree : ∀ Y : Over S, P Y → θ.app (op Y) = θ'.app (op Y))
-    (X : Over S) [IsAffine X.left] (U : S.affineOpens)
+    (X : Over S) [AlgebraicGeometry.IsAffine X.left] (U : S.affineOpens)
     (g : X.left ⟶ U.val.toScheme) (hg : g ≫ U.val.ι = X.hom) :
     θ.app (op X) = θ'.app (op X) := by
   obtain ⟨Λ, _, _, _, D, c, hc, ci, hDaff, hDmem⟩ :=
@@ -276,7 +278,7 @@ theorem hom_ext_of_app_eq_on_subcategory {P : ObjectProperty (Over S)}
     have hopen : ∀ x : X.left, θ.app (op (overOpen X (V₀ x).val))
         = θ'.app (op (overOpen X (V₀ x).val)) := by
       intro x
-      have : IsAffine (overOpen X (V₀ x).val).left := (V₀ x).property
+      have : AlgebraicGeometry.IsAffine (overOpen X (V₀ x).val).left := (V₀ x).property
       exact app_eq_of_isAffine_over_affineOpen hP hbF hagree _ (U₀ x) (gV x) (hgV x)
     ext u
     have hcompat : ∀ x y : X.left,
@@ -341,3 +343,4 @@ theorem extension_iso_unique {P : ObjectProperty (Over S)}
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

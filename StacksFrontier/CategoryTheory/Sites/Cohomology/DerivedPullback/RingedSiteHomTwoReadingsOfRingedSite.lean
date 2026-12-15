@@ -39,7 +39,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section RingedSite
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
@@ -47,7 +47,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (h : RingedSite.Hom X Y)
+  (h : AlgebraicGeometry.RingedSite.Hom X Y)
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
     [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})] [HasSheafify X.J (Type u)]
@@ -75,7 +75,7 @@ theorem modulesHomOfSiteHom_eq :
     Stacks.Sheaves.DerivedPullback.modulesHomOfSiteHom h.toRingedToposSiteHom
         h.isMorphismOfSites_toRingedToposSiteHom =
       h.ringedToposHom.toModulesHom :=
-  RingedToposHom.toRingedToposModulesHom_eq_toModulesHom h.ringedToposHom
+  AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom_eq_toModulesHom h.ringedToposHom
 
 /-- **The two degreewise pullbacks of sheaves of modules along `h` agree.** -/
 abbrev pullbackToposIso :

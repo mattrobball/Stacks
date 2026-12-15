@@ -48,8 +48,8 @@ being fully faithful. Clause (4) of [Stacks, Tag 0BS2] in degree zero
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -119,7 +119,7 @@ theorem homDualizingSheafShiftAddEquiv_naturality
 comparison of hypercohomology of a module placed in degree zero with its sheaf cohomology. -/
 def derivedCohomologyShiftOneIsoCohomology (F : X.Modules) :
     derivedCohomologyOverField f (((DerivedCategory.singleFunctor X.Modules 0).obj F)⟦(1 : ℤ)⟧) 0 ≅
-      cohomologyOverField k f F 1 :=
+      AlgebraicGeometry.cohomologyOverField k f F 1 :=
   derivedCohomologyShiftIso f _ 1 ≪≫ (cohomologyOverFieldIsoDerivedCohomologyOverField k f F 1).symm
 
 /-- **[Stacks, Tag 0BS2], clause (5).** For a proper `f : X ⟶ Spec k` with `X` of dimension at
@@ -132,7 +132,7 @@ where `ω_X = H^{-1}(ω_X^•)` is the dualizing sheaf. It is natural in `ℱ` b
 @[stacks 0BS2 "clause (5)"]
 def homDualizingSheafAddEquiv (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (F : X.Modules)
     (hF : F.IsQuasicoherent) :
-    (F ⟶ dualizingSheafOverField f) ≃+ (cohomologyOverField k f F 1 ⟶ ModuleCat.of k k) :=
+    (F ⟶ dualizingSheafOverField f) ≃+ (AlgebraicGeometry.cohomologyOverField k f F 1 ⟶ ModuleCat.of k k) :=
   (homDualizingSheafShiftAddEquiv f hdim F).trans <|
     (dualityAddEquivZero f (shiftQuasiCoherent (singleQuasiCoherent F hF 0) 1)).trans <|
     precompAddEquiv (derivedCohomologyShiftOneIsoCohomology f F)
@@ -153,9 +153,9 @@ omit [IsProper f] in
 theorem derivedCohomologyShiftOneIsoCohomology_inv_naturality {G F : X.Modules} (g : G ⟶ F) :
     (derivedCohomologyShiftOneIsoCohomology f G).inv ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-          ((derivedGlobalSectionsOver f).map
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             (((DerivedCategory.singleFunctor X.Modules 0).map g)⟦(1 : ℤ)⟧')) =
-      cohomologyOverFieldMap k f g 1 ≫ (derivedCohomologyShiftOneIsoCohomology f F).inv := by
+      AlgebraicGeometry.cohomologyOverFieldMap k f g 1 ≫ (derivedCohomologyShiftOneIsoCohomology f F).inv := by
   have h1 := cohomologyOverFieldIsoDerivedCohomologyOverField_cohomologyOverFieldMap k f 1 g
   have h2 := (derivedCohomologyShiftNatIso f (1 : ℤ)).inv.naturality
     ((DerivedCategory.singleFunctor X.Modules 0).map g)
@@ -173,7 +173,7 @@ theorem homDualizingSheafAddEquiv_naturality (hdim : topologicalKrullDim X ≤ (
     {G F : X.Modules} (hG : G.IsQuasicoherent) (hF : F.IsQuasicoherent) (g : G ⟶ F)
     (α : F ⟶ dualizingSheafOverField f) :
     homDualizingSheafAddEquiv f hdim G hG (g ≫ α) =
-      cohomologyOverFieldMap k f g 1 ≫ homDualizingSheafAddEquiv f hdim F hF α := by
+      AlgebraicGeometry.cohomologyOverFieldMap k f g 1 ≫ homDualizingSheafAddEquiv f hdim F hF α := by
   rw [homDualizingSheafAddEquiv_apply, homDualizingSheafAddEquiv_apply,
     homDualizingSheafShiftAddEquiv_naturality]
   have h := dualityAddEquivZero_naturality f (shiftQuasiCoherent (singleQuasiCoherent G hG 0) 1)
@@ -194,14 +194,14 @@ theorem homDualizingSheafAddEquiv_naturality (hdim : topologicalKrullDim X ≤ (
 consequence of naturality: `c • α = (c • 𝟙) ≫ α`, and `H^1(X, c • 𝟙) = c • 𝟙`. -/
 def homDualizingSheafLinearEquiv (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞))
     (F : X.Modules) (hF : F.IsQuasicoherent) :
-    letI := modulesLinearOverField k f
-    (F ⟶ dualizingSheafOverField f) ≃ₗ[k] (cohomologyOverField k f F 1 →ₗ[k] k) :=
-  letI := modulesLinearOverField k f
+    letI := AlgebraicGeometry.modulesLinearOverField k f
+    (F ⟶ dualizingSheafOverField f) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k) :=
+  letI := AlgebraicGeometry.modulesLinearOverField k f
   { (homDualizingSheafAddEquiv f hdim F hF).trans ModuleCat.homAddEquiv with
     map_smul' := fun c α => by
       have h := homDualizingSheafAddEquiv_naturality f hdim hF hF (c • 𝟙 F) α
-      rw [Linear.smul_comp, Category.id_comp, cohomologyOverFieldMap_smul,
-        cohomologyOverFieldMap_id, Linear.smul_comp, Category.id_comp] at h
+      rw [Linear.smul_comp, Category.id_comp, AlgebraicGeometry.cohomologyOverFieldMap_smul,
+        AlgebraicGeometry.cohomologyOverFieldMap_id, Linear.smul_comp, Category.id_comp] at h
       change (homDualizingSheafAddEquiv f hdim F hF (c • α)).hom =
         c • (homDualizingSheafAddEquiv f hdim F hF α).hom
       rw [h]
@@ -218,12 +218,12 @@ theorem homDualizingSheafLinearEquiv_apply (hdim : topologicalKrullDim X ≤ (1 
 is detected by a linear form, which clause (5) of [Stacks, Tag 0BS2] turns into a map into the
 dualizing sheaf. -/
 theorem exists_ne_zero_hom_dualizingSheaf (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞))
-    (F : X.Modules) (hF : F.IsQuasicoherent) (h : ¬ IsZero (cohomologyOverField k f F 1)) :
+    (F : X.Modules) (hF : F.IsQuasicoherent) (h : ¬ IsZero (AlgebraicGeometry.cohomologyOverField k f F 1)) :
     ∃ φ : F ⟶ dualizingSheafOverField f, φ ≠ 0 := by
-  let := modulesLinearOverField k f
+  let := AlgebraicGeometry.modulesLinearOverField k f
   rw [ModuleCat.isZero_iff_subsingleton, not_subsingleton_iff_nontrivial] at h
-  obtain ⟨v, hv⟩ := exists_ne (0 : cohomologyOverField k f F 1)
-  obtain ⟨l, hl⟩ : ∃ l : Module.Dual k (cohomologyOverField k f F 1), l v ≠ 0 := by
+  obtain ⟨v, hv⟩ := exists_ne (0 : AlgebraicGeometry.cohomologyOverField k f F 1)
+  obtain ⟨l, hl⟩ : ∃ l : Module.Dual k (AlgebraicGeometry.cohomologyOverField k f F 1), l v ≠ 0 := by
     by_contra hcon
     push Not at hcon
     exact hv ((Module.forall_dual_apply_eq_zero_iff k v).mp hcon)
@@ -237,29 +237,29 @@ theorem exists_ne_zero_hom_dualizingSheaf (hdim : topologicalKrullDim X ≤ (1 :
 the dual of `H^1(X, 𝒪_X)`, whose dimension is the genus. -/
 theorem finrank_cohomologyOverField_zero_dualizingSheafOverField
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
-    Module.finrank k (cohomologyOverField k f (dualizingSheafOverField f) 0) = genus f := by
-  let := modulesLinearOverField k f
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (dualizingSheafOverField f) 0) = AlgebraicGeometry.genus f := by
+  let := AlgebraicGeometry.modulesLinearOverField k f
   have := _root_.Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  have := finiteDimensional_cohomologyOverField_of_isProper k f
+  have := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
     (SheafOfModules.unit X.ringCatSheaf) 1
-  rw [← (unitHomLinearEquivCohomologyZero k f (dualizingSheafOverField f)).finrank_eq,
-    (homDualizingSheafLinearEquiv f hdim (structureSheafModule X)
+  rw [← (AlgebraicGeometry.unitHomLinearEquivCohomologyZero k f (dualizingSheafOverField f)).finrank_eq,
+    (homDualizingSheafLinearEquiv f hdim (AlgebraicGeometry.structureSheafModule X)
       (isQuasicoherent_of_isCoherent _)).finrank_eq,
-    Subspace.dual_finrank_eq, finrank_cohomologyOverField_one_unit_eq_genus]
+    Subspace.dual_finrank_eq, AlgebraicGeometry.finrank_cohomologyOverField_one_unit_eq_genus]
 
 /-- **`H^0(X, ω_X)` is finite dimensional**: it is the dual of `H^1(X, 𝒪_X)` by clause (5) of
 [Stacks, Tag 0BS2]. -/
 theorem finiteDimensional_cohomologyOverField_zero_dualizingSheafOverField
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
-    FiniteDimensional k (cohomologyOverField k f (dualizingSheafOverField f) 0) := by
-  let := modulesLinearOverField k f
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (dualizingSheafOverField f) 0) := by
+  let := AlgebraicGeometry.modulesLinearOverField k f
   have := _root_.Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  have := finiteDimensional_cohomologyOverField_of_isProper k f
+  have := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
     (SheafOfModules.unit X.ringCatSheaf) 1
   exact LinearEquiv.finiteDimensional
-    ((homDualizingSheafLinearEquiv f hdim (structureSheafModule X)
+    ((homDualizingSheafLinearEquiv f hdim (AlgebraicGeometry.structureSheafModule X)
       (isQuasicoherent_of_isCoherent _)).symm.trans
-      (unitHomLinearEquivCohomologyZero k f (dualizingSheafOverField f)))
+      (AlgebraicGeometry.unitHomLinearEquivCohomologyZero k f (dualizingSheafOverField f)))
 
 end Stacks.Duality
 

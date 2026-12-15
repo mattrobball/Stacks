@@ -121,8 +121,8 @@ theorem isPointResolution_asSmall {U : CosimplicialObject C} (hU : IsPointResolu
   exact ⟨(asSmallYonedaIso C U W).hom ≫
     ((SimplicialObject.whiskering (Type v) (Type (max v u))).obj
       uliftFunctor.{max v u, v}).map f ≫ uliftConstPUnitIso.{v, u}.hom,
-    SimplicialObject.homotopyEquivalences_iso_comp_iso _ _ _
-      (SimplicialObject.homotopyEquivalences_whiskering_map uliftFunctor.{max v u, v} hf)⟩
+    CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso _ _ _
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map uliftFunctor.{max v u, v} hf)⟩
 
 end Stacks.ChaoticSite
 

@@ -102,7 +102,7 @@ public theorem degreeZeroToGlobalSections_pullbackDegreeZero (a : 𝒮 0) (m am 
     degreeZeroToGlobalSections 𝒮 𝒨 am =
       Stacks.AlgebraicGeometry.ProjShiftedSections.pullbackDegreeZero 𝒮 a •
         degreeZeroToGlobalSections 𝒮 𝒨 m := by
-  refine (associatedModuleSheafSectionsEquiv 𝒮 𝒨 ⊤).injective ?_
+  refine (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 𝒨 ⊤).injective ?_
   refine Subtype.ext (funext fun x => ?_)
   have hscalar : HomogeneousLocalization.val
       ((Stacks.AlgebraicGeometry.ProjShiftedSections.pullbackDegreeZero 𝒮 a).val x) =

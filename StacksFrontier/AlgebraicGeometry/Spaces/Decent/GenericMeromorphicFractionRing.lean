@@ -32,17 +32,19 @@ ring of fractions of `R`.
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (Z : PrimeDivisor B S hS X)
@@ -52,7 +54,7 @@ section Generic
 variable (R : Type u) [CommRing R]
   [Algebra ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
     (Z.genericChart B S hS hX hdec).point) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 include hX hdec Z in
 /-- The ring of meromorphic functions of `Spec(𝒪^h_{X, ξ})` over the identity étale chart is a
@@ -67,7 +69,7 @@ theorem PrimeDivisor.isFractionRing_genericMeromorphicFunctions
       (((toMeromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
             (Z.genericHenselianSpace B S hS hX hdec R hR).property).hom.app
           (op (Z.genericHenselianChart B S hS hX hdec R hR))).hom.comp
-        (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
     IsFractionRing R ((meromorphicFunctionSheaf B S hS
       (Z.genericHenselianSpace B S hS hX hdec R hR).obj
       (Z.genericHenselianSpace B S hS hX hdec R hR).property).obj.obj
@@ -79,15 +81,15 @@ theorem PrimeDivisor.isFractionRing_genericMeromorphicFunctions
     (((toMeromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
           (Z.genericHenselianSpace B S hS hX hdec R hR).property).hom.app
         (op (Z.genericHenselianChart B S hS hX hdec R hR))).hom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
-  let : Algebra (Γ(Spec (CommRingCat.of R), ⊤))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
+  let : Algebra (Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤))
       ((meromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
         (Z.genericHenselianSpace B S hS hX hdec R hR).property).obj.obj
         (op (Z.genericHenselianChart B S hS hX hdec R hR))) :=
     ((toMeromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
       (Z.genericHenselianSpace B S hS hX hdec R hR).property).hom.app
       (op (Z.genericHenselianChart B S hS hX hdec R hR))).hom.toAlgebra
-  have : IsFractionRing (Γ(Spec (CommRingCat.of R), ⊤))
+  have : IsFractionRing (Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤))
       ((meromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
         (Z.genericHenselianSpace B S hS hX hdec R hR).property).obj.obj
         (op (Z.genericHenselianChart B S hS hX hdec R hR))) :=
@@ -96,9 +98,9 @@ theorem PrimeDivisor.isFractionRing_genericMeromorphicFunctions
       (Z.forall_localRingDimension_genericHenselianSpace_eq_zero B S hS hX hdec R hR hred)
       (Z.hasLocallyFiniteIrreducibleComponents_genericHenselianSpace B S hS hX hdec R hR hnoeth)
       (Z.genericHenselianChart B S hS hX hdec R hR)
-      (inferInstanceAs (IsAffine (Spec (CommRingCat.of R))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R))))
   exact IsFractionRing.of_ringEquiv_left
-    (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv fun _ => rfl
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv fun _ => rfl
 
 include hX hdec Z in
 /-- `AlgebraicGeometry.Space.PrimeDivisor.isFractionRing_genericMeromorphicFunctions` over
@@ -122,3 +124,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

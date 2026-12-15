@@ -33,22 +33,24 @@ sum of the 0BYF geometric genera of the one-dimensional geometric components.
 * [Stacks Project, Tag 0CE0](https://stacks.math.columbia.edu/tag/0CE0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **For a proper curve over an algebraically closed field, `geometricGenus` is the geometric
 genus of [Stacks, Tag 0BYF].** Let `K` be algebraically closed, `C` a proper curve over `K`,
 `L/K` a field extension and `M` a nonsingular projective model of `(C_L)_red` over `L`. Then
 `geometricGenus K c = geometricGenusOfModel K L c M`. -/
 theorem geometricGenus_eq_geometricGenusOfModel (K : Type u) [Field K] [IsAlgClosed K]
-    {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [IsProper c]
+    {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K c] [AlgebraicGeometry.IsProper c]
     (L : Type u) [Field L] [Algebra K L] :
-    haveI : GeometricallyIrreducible c :=
+    haveI : AlgebraicGeometry.GeometricallyIrreducible c :=
       geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed K C c
     ∀ M : NonsingularProjectiveModel L (reducedBaseChange K L c)
         (reducedBaseChangeStructureMap K L c),
@@ -63,15 +65,15 @@ curve.** Let `q : Y ⟶ Spec K` be proper and `Z` an irreducible component of `Y
 one, with its reduced closed subscheme structure. Then `Z` is a curve over `K`: it is integral
 (reduced and irreducible), separated, of finite type and of dimension one. -/
 theorem isCurve_irreducibleComponentIdeal_subschemeι_comp (K : Type u) [Field K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [IsProper q] (Z : irreducibleComponents Y)
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q] (Z : irreducibleComponents Y)
     (h : topologicalKrullDim (irreducibleComponentIdeal Z).subscheme = 1) :
     IsCurve K ((irreducibleComponentIdeal Z).subschemeι ≫ q) := by
   have : IrreducibleSpace (irreducibleComponentIdeal Z).subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ <| by
       rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; exact Z.property.1
-  have : IsIntegral (irreducibleComponentIdeal Z).subscheme :=
-    isIntegral_of_irreducibleSpace_of_isReduced _
-  have hP : IsProper ((irreducibleComponentIdeal Z).subschemeι ≫ q) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (irreducibleComponentIdeal Z).subscheme :=
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
+  have hP : AlgebraicGeometry.IsProper ((irreducibleComponentIdeal Z).subschemeι ≫ q) := inferInstance
   exact { toLocallyOfFiniteType := hP.toLocallyOfFiniteType, toIsSeparated := hP.toIsSeparated,
           topologicalKrullDim_eq_one := h }
 
@@ -82,32 +84,32 @@ reduced structure (a proper curve over `k̄`, geometrically irreducible as `k̄`
 closed), let `M Z` be a nonsingular projective model of `(Z_L)_red` over a fixed extension
 `L/k̄`. Then `geometricGenus k g` is the sum over these components of
 `geometricGenusOfModel k̄ L Z (M Z)`. -/
-theorem geometricGenus_eq_sum_geometricGenusOfModel (k : Type u) [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] (L : Type u) [Field L] [Algebra (AlgebraicClosure k) L]
+theorem geometricGenus_eq_sum_geometricGenusOfModel (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (L : Type u) [Field L] [Algebra (AlgebraicClosure k) L]
     [Fintype (irreducibleComponents
-      (pullback (C := Scheme.{u}) g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))]
+      (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))]
     (M : ∀ (Z : irreducibleComponents
-        (pullback (C := Scheme.{u}) g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+        (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
       (h : topologicalKrullDim (irreducibleComponentIdeal Z).subscheme = 1),
       haveI := isCurve_irreducibleComponentIdeal_subschemeι_comp (AlgebraicClosure k)
-        (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
-      haveI : GeometricallyIrreducible ((irreducibleComponentIdeal Z).subschemeι ≫
-          pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
+        (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
+      haveI : AlgebraicGeometry.GeometricallyIrreducible ((irreducibleComponentIdeal Z).subschemeι ≫
+          pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
         geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed (AlgebraicClosure k) _ _
       NonsingularProjectiveModel L
         (reducedBaseChange (AlgebraicClosure k) L ((irreducibleComponentIdeal Z).subschemeι ≫
-          pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+          pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
         (reducedBaseChangeStructureMap (AlgebraicClosure k) L
           ((irreducibleComponentIdeal Z).subschemeι ≫
-            pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))) :
+            pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))) :
     geometricGenus k g =
       ∑ Z, if h : topologicalKrullDim (irreducibleComponentIdeal Z).subscheme = 1 then
         haveI := isCurve_irreducibleComponentIdeal_subschemeι_comp (AlgebraicClosure k)
-          (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
-        haveI : GeometricallyIrreducible ((irreducibleComponentIdeal Z).subschemeι ≫
-            pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
+          (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
+        haveI : AlgebraicGeometry.GeometricallyIrreducible ((irreducibleComponentIdeal Z).subschemeι ≫
+            pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
           geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed (AlgebraicClosure k) _ _
         geometricGenusOfModel (AlgebraicClosure k) L _ (M Z h)
       else 0 := by
@@ -118,10 +120,11 @@ theorem geometricGenus_eq_sum_geometricGenusOfModel (k : Type u) [Field k] {X : 
   by_cases h : topologicalKrullDim (irreducibleComponentIdeal Z).subscheme = 1
   · rw [ite_eq_left h, dite_eq_left h]
     have := isCurve_irreducibleComponentIdeal_subschemeι_comp (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) Z h
     exact genus_normalizationOverField_eq_geometricGenusOfModel (AlgebraicClosure k) _ L (M Z h)
   · rw [ite_eq_right h, dite_eq_right h]
 
 end AlgebraicGeometry
 
 end
+end Stacks

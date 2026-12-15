@@ -57,9 +57,10 @@ with a second ring map at all.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -336,3 +337,4 @@ end SelfPullbackThickening
 end Deformation.Artin
 
 end
+end Stacks

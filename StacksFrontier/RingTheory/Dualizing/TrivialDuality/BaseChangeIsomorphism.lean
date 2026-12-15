@@ -92,9 +92,10 @@ restriction of the lift of `A` as a module over itself.
 * [Stacks Project, Tag 0ATK](https://stacks.math.columbia.edu/tag/0ATK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 universe uR uA uRp v w
@@ -249,3 +250,4 @@ theorem isIso_derivedHomBaseChange_of_isPerfect
 end Dualizing
 
 end
+end Stacks

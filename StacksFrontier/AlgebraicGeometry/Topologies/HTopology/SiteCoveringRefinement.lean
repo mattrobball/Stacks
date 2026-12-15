@@ -53,9 +53,10 @@ here, exactly as in the ph analogue `AlgebraicGeometry.exists_isCovering_refinem
 * [Stacks Project, Tag 0ETU](https://stacks.math.columbia.edu/tag/0ETU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -65,10 +66,10 @@ namespace AlgebraicGeometry
 the site is tautologically equivalent to a covering belonging to the site. -/
 private theorem exists_isCovering_tautologicallyEquivalent_of_size_lt
     (B : BigHSite.{u}) (T : B.Schemes) (𝒰 : PreZeroHypercover.{u + 1} (B.inclusion.obj T))
-    (h𝒰 : IsHCovering 𝒰.X 𝒰.f) (hsmall : ∀ i, (𝒰.X i).size < B.cutoff) :
+    (h𝒰 : IsHCovering 𝒰.X 𝒰.f) (hsmall : ∀ i, (Scheme.size (𝒰.X i)) < B.cutoff) :
     ∃ 𝒱 : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, 𝒱⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
   let W : PreZeroHypercover.{u + 1} T :=
     { I₀ := 𝒰.I₀
       X i := B.obj (𝒰.X i) (hsmall i)
@@ -76,11 +77,11 @@ private theorem exists_isCovering_tautologicallyEquivalent_of_size_lt
   have hW : IsHCoveringInCutoff (κ := B.cutoff) ⟨T, W⟩ := h𝒰
   obtain ⟨⟨T', 𝒱⟩, h𝒱, hT, hcomb⟩ := B.covering_representative ⟨T, W⟩ hW
   cases hT
-  refine ⟨𝒱, h𝒱, PreZeroHypercover.tautologicallyEquivalent_trans 𝒰 (W.map B.inclusion)
-    (𝒱.map B.inclusion) (PreZeroHypercover.tautologicallyEquivalent_refl _) ?_⟩
-  apply PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent
+  refine ⟨𝒱, h𝒱, CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans 𝒰 (W.map B.inclusion)
+    (𝒱.map B.inclusion) (CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_refl _) ?_⟩
+  apply CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent
   obtain ⟨⟨α, hX, hf⟩, ⟨β, hY, hg⟩⟩ :
-    PreZeroHypercover.CombinatoriallyEquivalent W 𝒱 := hcomb
+    CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent W 𝒱 := hcomb
   refine ⟨⟨α, fun i ↦ congrArg B.inclusion.obj (hX i), fun i ↦ ?_⟩,
     ⟨β, fun j ↦ congrArg B.inclusion.obj (hY j), fun j ↦ ?_⟩⟩
   · simpa [PreZeroHypercover.map] using congrArg B.inclusion.map (hf i)
@@ -93,7 +94,7 @@ public theorem BigHSite.exists_isCovering_tautologicallyEquivalent_openCover
     (B : BigHSite.{u}) (T : B.Schemes) (𝒰 : (B.inclusion.obj T).OpenCover.{v}) :
     ∃ 𝒱 : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, 𝒱⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
           (𝒱.map B.inclusion) := by
   classical
   let S := B.inclusion.obj T
@@ -124,11 +125,11 @@ public theorem BigHSite.exists_isCovering_tautologicallyEquivalent_openCover
   -- `E` is tautologically equivalent to its deduplication: the two canonical refinements
   -- between them are built from identities and from the equalities of sources recorded by
   -- `CategoryTheory.PreZeroHypercover.fromShrink`.
-  have hshrink : PreZeroHypercover.TautologicallyEquivalent E E.shrink :=
+  have hshrink : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E E.shrink :=
     ⟨⟨E.toShrink.s₀, fun i ↦ ⟨Iso.refl _, E.toShrink.w₀ i⟩⟩,
       ⟨E.fromShrink.s₀, fun i ↦
         ⟨eqToIso (Presieve.ofArrows_surj E.f _ i.property).choose_spec.1.symm, E.fromShrink.w₀ i⟩⟩⟩
-  exact ⟨𝒱, h𝒱, PreZeroHypercover.tautologicallyEquivalent_trans E V.toPreZeroHypercover
+  exact ⟨𝒱, h𝒱, CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans E V.toPreZeroHypercover
     (𝒱.map B.inclusion) hshrink htaut⟩
 
 /-- **Stacks 0EU0, part (1).** An arbitrary h covering of an object of a big h site is refined
@@ -172,7 +173,7 @@ public theorem exists_isCovering_refinement_of_isHCovering
     rw [← hfac]
     exact (Scheme.Hom.comp_apply _ _ y).symm
   have hpb (j : G.I₀) : IsHCovering
-      (fun i ↦ pullback (𝒰.f i) (B.inclusion.map (G.f j)))
+      (fun i ↦ Limits.pullback (𝒰.f i) (B.inclusion.map (G.f j)))
       (fun i ↦ pullback.snd (𝒰.f i) (B.inclusion.map (G.f j))) := by
     refine isHCovering_pullback_of_forall_exists_isAffineOpen h𝒰 _ fun U' _ ↦
       ⟨(β j).down.val, (β j).down.property, ?_⟩
@@ -186,7 +187,7 @@ public theorem exists_isCovering_refinement_of_isHCovering
     have : IsAffine (B.inclusion.obj (G.X j)) := hGaffine j
     obtain ⟨K, V, q, hstd, ⟨φ⟩⟩ :=
       exists_isStandardHCovering_refinement.{u, v, u + 1}
-        (fun i ↦ pullback (𝒰.f i) (B.inclusion.map (G.f j)))
+        (fun i ↦ Limits.pullback (𝒰.f i) (B.inclusion.map (G.f j)))
         (fun i ↦ pullback.snd (𝒰.f i) (B.inclusion.map (G.f j))) (hpb j)
     refine ⟨⟨K, V, q⟩, hstd, fun k ↦
       ⟨φ.s₀ k, φ.h₀ k ≫ pullback.fst (𝒰.f (φ.s₀ k)) (B.inclusion.map (G.f j)), ?_⟩⟩
@@ -195,7 +196,7 @@ public theorem exists_isCovering_refinement_of_isHCovering
   choose idx hom hcomm using fun j ↦ hPref j
   have hreal (j : G.I₀) : ∃ H : PreZeroHypercover.{u + 1} (G.X j),
       B.IsCovering ⟨G.X j, H⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent (P j) (H.map B.inclusion) :=
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent (P j) (H.map B.inclusion) :=
     have := hGaffine j
     exists_isCovering_tautologicallyEquivalent_standardHCovering B (G.X j) (P j) (hP j)
   choose H hH htautH using hreal
@@ -218,3 +219,4 @@ public theorem exists_isCovering_refinement_of_isHCovering
 end AlgebraicGeometry
 
 end
+end Stacks

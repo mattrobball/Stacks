@@ -30,6 +30,7 @@ degree two, so no element of the Steinberg ideal has a nonzero degree-one part.
 
 public section
 
+namespace Stacks
 universe u
 
 /-- Products of the degree-two Steinberg generators cannot contribute to degree one. -/
@@ -182,3 +183,4 @@ public theorem milnorKTheoryOneAddEquiv_milnorKTransport {k₁ k₂ : Type u} [F
   obtain ⟨a, rfl⟩ := milnorKTheoryOneMap_surjective k₁ y
   rw [milnorKTransport_milnorKTheoryOneMap, milnorKTheoryOneAddEquiv_milnorKTheoryOneMap,
     milnorKTheoryOneAddEquiv_milnorKTheoryOneMap]
+end Stacks

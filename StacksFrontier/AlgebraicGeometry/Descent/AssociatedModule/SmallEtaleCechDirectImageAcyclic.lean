@@ -44,13 +44,15 @@ for `(ε_a)_*` as soon as `V` is affine over `X` and over `Y`.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A functor isomorphic to one that carries injective objects to injective objects does so
 too. -/
@@ -59,7 +61,7 @@ public theorem preservesInjectiveObjects_of_natIso {C D : Type*} [Category* C] [
     G.PreservesInjectiveObjects where
   injective_obj h := Injective.of_iso (e.app _) (F.injective_obj_of_injective h)
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- The direct image along `CategoryTheory.Over.star U` carries injective modules to injective
@@ -97,8 +99,8 @@ public instance preservesInjectiveObjects_pushforward_smallEtaleStructureMapRing
 /-- The crossover to the small étale site of the scheme of `U` preserves quasi-coherence on the
 site. -/
 public theorem isQuasicoherentOnSite_objRestrict
-    (G : SheafOfModules.{u} (structureSheaf B X hX)) (h : G.IsQuasicoherentOnSite) :
-    ((objRestrict B X hX U).obj G).IsQuasicoherentOnSite :=
+    (G : SheafOfModules.{u} (structureSheaf B X hX)) (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrict B X hX U).obj G)) :=
   (isQuasicoherentOnSite_objRestrict_iff B X hX U G).2
     (Stacks.SheafOfModules.isQuasicoherentOnSite_over G h U)
 
@@ -110,15 +112,15 @@ variable {X' Y' : B.Scheme} (a : X' ⟶ Y')
 whose structure morphism to `Y` are both affine, and `𝓖` an `𝒪_{X_étale}`-module quasi-coherent on
 the site, the module `j_{V,*} j_V^{-1} 𝓖` is acyclic for the direct image along `ε_a`. -/
 public theorem acyclic_pushforward_directImage (V : SmallEtale B X'.obj X'.property)
-    [IsAffineHom (schemeHom B V.obj.hom)]
-    [IsAffineHom (schemeHom B (V.obj.hom ≫ a))]
+    [AlgebraicGeometry.IsAffineHom (schemeHom B V.obj.hom)]
+    [AlgebraicGeometry.IsAffineHom (schemeHom B (V.obj.hom ≫ a))]
     (G : SheafOfModules.{u} (structureSheaf B X'.obj X'.property))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       ((Stacks.CechSite.SheafLevel.directImage (structureSheaf B X'.obj X'.property) V).obj G) := by
   intro n hn
-  have hAq : ((objRestrict B X'.obj X'.property V).obj G).IsQuasicoherentOnSite :=
+  have hAq : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrict B X'.obj X'.property V).obj G)) :=
     isQuasicoherentOnSite_objRestrict B X'.obj X'.property V G hG
   have hGacyc : Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B V.obj.hom))
@@ -135,7 +137,7 @@ public theorem acyclic_pushforward_directImage (V : SmallEtale B X'.obj X'.prope
       (smallEtaleStructureMapRing B a)).rightDerived n).obj
         ((objRestrict B X'.obj X'.property V).obj G)) :=
     (isZero_rightDerived_pushforward_of_isAffineHom B (V.obj.hom ≫ a) _ hAq n hn).of_iso
-      ((Functor.rightDerivedIsoOfNatIso hcompIso n).app _)
+      ((CategoryTheory.Functor.rightDerivedIsoOfNatIso hcompIso n).app _)
   have hcol := Stacks.RightDerivedComp.objIso
     (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B V.obj.hom))
     (injectiveResolution ((objRestrict B X'.obj X'.property V).obj G)) hGacyc
@@ -150,11 +152,11 @@ family whose members are affine over `Y` — that is, at the object of `X_étale
 of a term of the sheaf-level Čech complex — the direct image `j_{V,*} j_V^{-1} 𝓖` of a module
 quasi-coherent on the site is acyclic for the direct image along `ε_a`. -/
 public theorem acyclic_pushforward_directImage_piObj_of_isSeparatedHom
-    [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (E : PreZeroHypercover.{u} (final B X'.obj X'.property))
-    (hE : ∀ j, IsAffineHom (toBaseHom B a (E.X j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j)))
     (G : SheafOfModules.{u} (structureSheaf B X'.obj X'.property))
-    (hG : G.IsQuasicoherentOnSite) (p : ℕ) (i : Fin (p + 1) → E.I₀) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (p : ℕ) (i : Fin (p + 1) → E.I₀) :
     letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
         HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
       Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
@@ -162,12 +164,12 @@ public theorem acyclic_pushforward_directImage_piObj_of_isSeparatedHom
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       ((Stacks.CechSite.SheafLevel.directImage (structureSheaf B X'.obj X'.property)
         (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left).obj G) := by
-  have hstruct : ∀ j, IsAffineHom (B.inclusion.map (E.X j).obj.hom) := fun j ↦
+  have hstruct : ∀ j, AlgebraicGeometry.IsAffineHom (B.inclusion.map (E.X j).obj.hom) := fun j ↦
     isAffineHom_structureHom_of_isAffineHom_toBaseHom B a _ (hE j)
-  have h1 : IsAffineHom (schemeHom B
+  have h1 : AlgebraicGeometry.IsAffineHom (schemeHom B
       (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left.obj.hom) :=
     isAffineHom_structureHom_piObj B X'.obj X'.property E hstruct p i
-  have h2 : IsAffineHom (schemeHom B
+  have h2 : AlgebraicGeometry.IsAffineHom (schemeHom B
       ((∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left.obj.hom ≫ a)) := by
     rw [schemeHom, B.inclusion.map_comp]
     exact isAffineHom_toBaseHom_piObj_of_isSeparatedHom B a E hE p i
@@ -178,3 +180,4 @@ end Base
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

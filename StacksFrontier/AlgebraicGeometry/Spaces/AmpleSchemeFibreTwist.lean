@@ -74,18 +74,20 @@ this development.  The twist `𝒢_d = ℱ ⊗ ℒ^{⊗ d}` is the tensor produc
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
@@ -93,12 +95,12 @@ attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjec
 /-- Injective resolutions of the `𝒪`-modules of an algebraic space, at the universe of the
 structure rings: `AlgebraicGeometry.Space.hasInjectiveResolutions_modules`, restated so that
 instance search finds it with the universes fixed. -/
-local instance ampleSchemeFibreHasInjectiveResolutions (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance ampleSchemeFibreHasInjectiveResolutions (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasInjectiveResolutions (Modules.{u, u} B S hS F hF) :=
   hasInjectiveResolutions_modules B S hS F hF
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The residue field of a point, as an object of the site -/
 
@@ -230,7 +232,7 @@ fibre `X_y` is a scheme — a cartesian square `h_U ⟶ X` over `Spec κ(y) ⟶ 
 restriction of `ℒ` is invertible and ample.  Then there is a `d₀` such that for every `d ≥ d₀`
 the twist `ℱ ⊗ ℒ^{⊗ d}` (`AlgebraicGeometry.Space.tensorPow`) satisfies
 `AlgebraicGeometry.Space.AmpleSchemeFibreTwistConclusion`. -/
-def AmpleSchemeFibreTwistStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def AmpleSchemeFibreTwistStatement (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (Y : BigFppfOver B S hS)
     [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
@@ -252,3 +254,4 @@ def AmpleSchemeFibreTwistStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,6 +36,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 
@@ -126,6 +127,7 @@ open TensorProduct
 
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A `k`-algebra `R` over a field `k` is *geometrically regular over `k`* if `K ⊗[k] R` is a
 regular ring (Definition 00OD) for every finitely generated field extension `K/k`. By Lemma 0381
@@ -148,3 +150,4 @@ attribute [instance] IsGeometricallyRegular.isRegularRing_tensorProduct
 end Algebra
 
 end
+end Stacks

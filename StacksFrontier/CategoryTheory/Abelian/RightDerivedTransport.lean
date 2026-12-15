@@ -51,13 +51,15 @@ The image of an injective resolution is the library's
 instance search; it is used here rather than redefined.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] [Abelian C] [HasInjectiveResolutions C]
   {D : Type*} [Category* D] [Abelian D]
@@ -68,10 +70,10 @@ omit [HasInjectiveResolutions C'] in
 /-- The image under `G` of the descent of `f : X ⟶ Y` to the chosen injective resolutions is a
 descent of `G.map f` to their images. -/
 lemma mapInjectiveResolution_desc_comm {X Y : C} (f : X ⟶ Y) :
-    (G.mapInjectiveResolution (injectiveResolution X)).ι.f 0 ≫
+    ((mapInjectiveResolution G (injectiveResolution X))).ι.f 0 ≫
         ((G.mapHomologicalComplex (ComplexShape.up ℕ)).map
           (InjectiveResolution.desc f (injectiveResolution Y) (injectiveResolution X))).f 0 =
-      G.map f ≫ (G.mapInjectiveResolution (injectiveResolution Y)).ι.f 0 := by
+      G.map f ≫ ((mapInjectiveResolution G (injectiveResolution Y))).ι.f 0 := by
   have key : ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℕ) 0).inv.app X ≫
         (G.mapHomologicalComplex _).map (injectiveResolution X).ι) ≫
       (G.mapHomologicalComplex (ComplexShape.up ℕ)).map
@@ -101,7 +103,7 @@ def mapInjectiveResolutionIso (X : C) :
       (G.mapHomologicalComplex (ComplexShape.up ℕ) ⋙
         HomotopyCategory.quotient C' (ComplexShape.up ℕ)).obj
           (injectiveResolution X).cocomplex :=
-  (G.mapInjectiveResolution (injectiveResolution X)).iso
+  ((mapInjectiveResolution G (injectiveResolution X))).iso
 
 /-- The comparison `CategoryTheory.Functor.mapInjectiveResolutionIso` against the functoriality
 of the chosen injective resolutions: the image of the descent of `f` to the chosen resolutions is
@@ -113,8 +115,8 @@ lemma mapInjectiveResolutionIso_inv_naturality {X Y : C} (f : X ⟶ Y) :
         (InjectiveResolution.desc f (injectiveResolution Y) (injectiveResolution X)) ≫
       (mapInjectiveResolutionIso G Y).inv :=
   InjectiveResolution.iso_inv_naturality (G.map f)
-    (G.mapInjectiveResolution (injectiveResolution X))
-    (G.mapInjectiveResolution (injectiveResolution Y)) _
+    ((mapInjectiveResolution G (injectiveResolution X)))
+    ((mapInjectiveResolution G (injectiveResolution Y))) _
     (mapInjectiveResolution_desc_comm G f)
 
 /-- **A functor preserving injectives and homology carries the chosen injective resolutions to
@@ -157,6 +159,7 @@ def compRightDerivedIso (F : C' ⥤ D) [F.Additive] (n : ℕ) :
 end Functor
 
 namespace Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C : Type*} [Category* C] [Abelian C] [HasInjectiveResolutions C]
   {D : Type*} [Category* D] [Abelian D]
@@ -167,10 +170,11 @@ it may be pulled out of a right derived functor on the left. -/
 def compRightDerivedIso {C' : Type*} [Category* C'] [Abelian C'] [HasInjectiveResolutions C']
     (e : C ≌ C') [e.functor.Additive] (F : C' ⥤ D) [F.Additive] (n : ℕ) :
     (e.functor ⋙ F).rightDerived n ≅ e.functor ⋙ F.rightDerived n :=
-  e.functor.compRightDerivedIso F n
+  (Functor.compRightDerivedIso e.functor F n)
 
 end Equivalence
 
 end CategoryTheory
 
 end
+end Stacks

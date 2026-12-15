@@ -30,10 +30,12 @@ modules, and its image under the determinant functor is read off through the fun
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v
 
 /-- The sequence obtained by scaling every entry by a unit of the base ring. -/
@@ -178,3 +180,4 @@ public theorem determinantFunctor_map_unit_smul
 end Module.FiniteLength
 
 end
+end Stacks

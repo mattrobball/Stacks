@@ -35,14 +35,14 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
-  [Fintype k] (f : U.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f)) (kbar : Type u)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+  [Fintype k] (f : U.obj ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [LocallyOfFiniteType f]
+  [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime]
-  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
-  (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
-  (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
+  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : AlgebraicGeometry.GeometricPoint U.obj)
+  (hs : Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap f x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup U.obj x))
+  (hQ : ∀ g, AlgebraicGeometry.etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 /-- Inverse image along equal morphisms commutes with the induced maps. -/
 theorem etaleModuleInverseImage_map_comp_eqToHom (Λ : Type) [CommRing Λ] {Y Z : Scheme.{u}}
@@ -71,16 +71,16 @@ geometric monodromy, given the identification over `k̄` of the descended sheaf 
 `Spec k` with the constant sheaf `Q`, carrying its Frobenius twist to the action of `φ` followed
 by the twist of `Q`. -/
 theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twist_natural
-    (hm : IsUnit (m : kbar)) (hgi : GeometricallyIrreducible f) (φ : EtaleFundamentalGroup U.obj x)
+    (hm : IsUnit (m : kbar)) (hgi : AlgebraicGeometry.GeometricallyIrreducible f) (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
     (u₀ : (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj
           (etaleModuleConstantSheaf (ZMod m) Q.obj.obj.obj.V (Spec (.of k))) ⟶
       (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj
-        ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
+        ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
           (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ))) [IsIso u₀]
     (h₀ : u₀ ≫ (frobeniusBaseChangeTwist.{u, 0} (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar p q
-          hcard).app ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
+          hcard).app ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
             (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ)) =
       (frobeniusBaseChangeTwist.{u, 0} (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar p q hcard).app
           (etaleModuleConstantSheaf (ZMod m) Q.obj.obj.obj.V (Spec (.of k))) ≫
@@ -99,7 +99,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
             g.hom.hom.hom.hom) ≫ u₀ =
         u₀ ≫ (etaleModuleInverseImage.{u, 0} (ZMod m)
           (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).map
-          ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
+          ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
             (lisseBaseFieldModuleMap B U f m x hs Q hQ g))) :
     ∃ θ : (compactSupportSheafCohomology (ZMod m) f j kbar 2).obj
         ((lisseEtaleSheaf B U x (ZMod m)).obj Q) ≃+ Q.obj.obj.obj.V,
@@ -109,25 +109,25 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
       ∀ (g : Q ⟶ Q) t, θ (((compactSupportSheafCohomology (ZMod m) f j kbar 2).map
           ((lisseEtaleSheaf B U x (ZMod m)).map g)).hom t) = g.hom.hom.hom.hom.hom (θ t) := by
   have : Finite Q.obj.obj.obj.V := (moduleCat_isFG_iff_finite (ZMod m) _).1 Q.property
-  let F₀ := (lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
+  let F₀ := (lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
     (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ)
   let T := compactSupportSheafCohomology (ZMod m) f j kbar 2
   let π := compactSupportSheafFrobenius (ZMod m) f j kbar p q hcard 2
-  have := compactSpace_etaleFundamentalGroup U.obj x
-  have := t2Space_etaleFundamentalGroup (Spec (.of k)) (x.map f)
-  obtain ⟨αN⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso B
-    (BigEtaleSite.specFieldHom B U k f) (ZMod m) x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup U.obj x
+  have := AlgebraicGeometry.t2Space_etaleFundamentalGroup (Spec (.of k)) (x.map f)
+  obtain ⟨αN⟩ := AlgebraicGeometry.nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso B
+    (AlgebraicGeometry.BigEtaleSite.specFieldHom B U k f) (ZMod m) x
   let α₁ : (etaleModuleInverseImage.{u, 0} (ZMod m) f).obj F₀ ≅
       (lisseEtaleSheaf B U x (ZMod m)).obj Q :=
-    etaleModuleInverseImageLisseEtaleSheafIso B (BigEtaleSite.specFieldHom B U k f) x (ZMod m) αN
+    etaleModuleInverseImageLisseEtaleSheafIso B (AlgebraicGeometry.BigEtaleSite.specFieldHom B U k f) x (ZMod m) αN
         (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ) ≪≫
       (lisseEtaleSheaf B U x (ZMod m)).mapIso
-        (finiteTypeContinuousModuleDescentResIso (ZMod m) (etaleFundamentalGroupMap f x) hs Q hQ)
-  obtain ⟨C⟩ := nonempty_coverCompactification k f j.toBase j.immersion
-    (CompactificationOf.immersion_toBase j) (𝟙 U.obj)
+        (finiteTypeContinuousModuleDescentResIso (ZMod m) (AlgebraicGeometry.etaleFundamentalGroupMap f x) hs Q hQ)
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k f j.toBase j.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j) (𝟙 U.obj)
   have hjq : C.j ≫ C.q = f :=
-    (C.j_comp_q f (CompactificationOf.immersion_toBase j)).trans (Category.id_comp f)
-  have : GeometricallyIrreducible (C.j ≫ C.q) := by rw [hjq]; exact hgi
+    (C.j_comp_q f (AlgebraicGeometry.CompactificationOf.immersion_toBase j)).trans (Category.id_comp f)
+  have : AlgebraicGeometry.GeometricallyIrreducible (C.j ≫ C.q) := by rw [hjq]; exact hgi
   have := C.isCurve_fieldBaseChange kbar inferInstance
   have := C.smooth_fieldBaseChange kbar
   have := C.isProper_fieldBaseChange kbar
@@ -150,7 +150,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
     (T.mapIso ι).symm.toLinearEquiv.toAddEquiv
   refine ⟨(e₁.trans e₃.toAddEquiv).trans e₄, fun t => ?_, fun g t => ?_⟩
   swap
-  · let s₀ := (lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
+  · let s₀ := (lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
       (lisseBaseFieldModuleMap B U f m x hs Q hQ g)
     let R := (etaleModuleRestriction.{u, 0} (ZMod m) C.j).map
       ((etaleModuleInverseImage.{u, 0} (ZMod m) C.q).map s₀)
@@ -170,13 +170,13 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
       simp only [α₂, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, eqToIso.hom, Category.assoc]
       rw [← n3, ← reassoc_of% n2, ← reassoc_of% n1]
     have p1 := etaleModuleInverseImageLisseEtaleSheafIso_hom_naturality B
-      (BigEtaleSite.specFieldHom B U k f) x (ZMod m) αN
+      (AlgebraicGeometry.BigEtaleSite.specFieldHom B U k f) x (ZMod m) αN
       (lisseBaseFieldModuleMap B U f m x hs Q hQ g)
-    have p2 : (finiteTypeContinuousModuleRes (ZMod m) (etaleFundamentalGroupMap f x)).map
+    have p2 : (finiteTypeContinuousModuleRes (ZMod m) (AlgebraicGeometry.etaleFundamentalGroupMap f x)).map
           (lisseBaseFieldModuleMap B U f m x hs Q hQ g) ≫
-        (finiteTypeContinuousModuleDescentResIso (ZMod m) (etaleFundamentalGroupMap f x) hs Q
+        (finiteTypeContinuousModuleDescentResIso (ZMod m) (AlgebraicGeometry.etaleFundamentalGroupMap f x) hs Q
           hQ).hom =
-        (finiteTypeContinuousModuleDescentResIso (ZMod m) (etaleFundamentalGroupMap f x) hs Q
+        (finiteTypeContinuousModuleDescentResIso (ZMod m) (AlgebraicGeometry.etaleFundamentalGroupMap f x) hs Q
           hQ).hom ≫ g := by
       ext
       rfl

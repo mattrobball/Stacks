@@ -83,7 +83,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -228,16 +228,18 @@ public theorem isIso_of_isIso_restrictFunctor_map {Y : Scheme.{u}} (V : Y.OpenCo
 /-- **The image of a morphism of coherent modules is coherent.** The image is the kernel of the
 projection onto the cokernel, and coherent modules are closed under both. -/
 public instance isCoherent_image {Y : Scheme.{u}} {M N : Y.Modules}
-    [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N) : (image f).IsCoherent := by
+    [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N) :
+    Root.SheafOfModules.IsCoherent (image f : Y.Modules) := by
   have hclosed : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun P : SheafOfModules.{u} Y.ringCatSheaf => P.IsCoherent) :=
+      (fun P : SheafOfModules.{u} Y.ringCatSheaf => (Root.SheafOfModules.IsCoherent P)) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms
-  have hcokernel : (cokernel f).IsCoherent :=
+  have hcokernel : (Root.SheafOfModules.IsCoherent (cokernel f)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel f
-  have hkernel : (kernel (cokernel.π f)).IsCoherent :=
-    AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (cokernel.π f)
+  have hkernel : (Root.SheafOfModules.IsCoherent (kernel (cokernel.π f))) :=
+    @AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _ _ _ _ _ inferInstance
+      hcokernel (cokernel.π f)
   exact ObjectProperty.prop_of_iso
-    (P := fun P : SheafOfModules.{u} Y.ringCatSheaf => P.IsCoherent)
+    (P := fun P : SheafOfModules.{u} Y.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))
     (Abelian.imageIsoImage f) hkernel
 
 /-- An additive functor to modules which preserves the kernel of a map carries the kernel
@@ -262,12 +264,13 @@ public theorem range_map_kernel_ι
 sections.** The morphism factors through its image by an epimorphism, which is surjective on the
 sections over an affine open. -/
 public theorem range_image_ι_app_top {Y : Scheme.{u}} [IsAffine Y]
-    {M N : Y.Modules} [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N) :
+    {M N : Y.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N) :
     LinearMap.range ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).map (image.ι f)).hom =
       LinearMap.range ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).map f).hom := by
   let E := SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)
   have hM : M.IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have himg : (image f).IsQuasicoherent := isQuasicoherent_of_isCoherent _
+  have himg : (image f).IsQuasicoherent :=
+    @isQuasicoherent_of_isCoherent _ _ _ (image f : Y.Modules) (isCoherent_image f)
   have hsurj : Function.Surjective (E.map (factorThruImage f)).hom :=
     Stacks.Algebraization.surjective_app_of_epi_of_isAffineOpen (factorThruImage f)
       ⟨⊤, isAffineOpen_top Y⟩
@@ -282,17 +285,18 @@ of a morphism of coherent modules restricts to a module with the same range on g
 the restriction of the morphism. -/
 public theorem range_image_ι_restrict_app_top {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     {Z : Scheme.{u}} [IsAffine Z] (r : Z ⟶ Y) [IsOpenImmersion r]
-    {M N : Y.Modules} [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N) :
+    {M N : Y.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N) :
     LinearMap.range ((Scheme.Modules.restrictFunctor r ⋙
         SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).map (image.ι f)).hom =
       LinearMap.range ((Scheme.Modules.restrictFunctor r ⋙
         SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).map f).hom := by
   let T := Scheme.Modules.restrictFunctor r
   let E := T ⋙ SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)
-  have hM : (T.obj M).IsCoherent :=
+  have hM : (Root.SheafOfModules.IsCoherent (T.obj M)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion r M
-  have himg : (T.obj (image f)).IsCoherent :=
-    Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion r (image f)
+  have himg : (Root.SheafOfModules.IsCoherent (T.obj (image f))) :=
+    @Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion _ _ r
+      inferInstance inferInstance (image f) (isCoherent_image f)
   have hMq : (T.obj M).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have himgq : (T.obj (image f)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : Epi (T.map (factorThruImage f)) :=

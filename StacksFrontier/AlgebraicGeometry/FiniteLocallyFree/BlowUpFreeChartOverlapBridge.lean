@@ -135,9 +135,9 @@ overlap through the inclusion of the member given by the universal property of a
 and `AlgebraicGeometry.Scheme.homOfLE` is the inclusion of opens; both composed with the inclusion
 of the member are the inclusion of the overlap, and `AlgebraicGeometry.eq_openLift` says the
 factorisation is the only morphism with that property. -/
-theorem mid_eq_homOfLE {S : Scheme.{u}} (U₁ U₂ : S.Opens) (i : ULift.{u} Bool) :
-    mid U₁ U₂ i = S.homOfLE (inf_le_opn U₁ U₂ i) :=
-  (eq_openLift _ _ _ (Scheme.homOfLE_ι S _)).symm
+theorem _root_.Stacks.AlgebraicGeometry.TwoOpensGlue.mid_eq_homOfLE {S : Scheme.{u}} (U₁ U₂ : S.Opens) (i : ULift.{u} Bool) :
+    Stacks.AlgebraicGeometry.TwoOpensGlue.mid U₁ U₂ i = S.homOfLE (Stacks.AlgebraicGeometry.TwoOpensGlue.inf_le_opn U₁ U₂ i) :=
+  (Stacks.AlgebraicGeometry.eq_openLift _ _ _ (Scheme.homOfLE_ι S _)).symm
 
 end TwoOpensGlue
 

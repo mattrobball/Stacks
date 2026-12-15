@@ -32,7 +32,7 @@ absolute value `q ^ (w / 2)` of an eigenvalue, is the weight of a nonzero number
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u r
@@ -53,12 +53,12 @@ public instance isIso_frobeniusRestrictionDerivedMap
     IsIso (frobeniusRestrictionDerivedMap.{u, r} Λ Y kbar p q hcard C) := by
   have := etaleModuleDirectImage_isEquivalence_of_universalHomeomorphism Λ
     (geometricFrobeniusBaseChange Y kbar p q hcard)
-  have h₁ : IsIso ((Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, r} Λ
+  have h₁ : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChange Y kbar p q hcard))).app
       ((etaleModuleInverseImage.{u, r} Λ
         (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj C)) :=
     Stacks.EtaleCohomology.isIso_mapCochainComplexPlusDerivedUnit_app _ _
-      fun _ => Functor.rightAcyclic_of_exact _ _
+      fun _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _
   let e := (NatIso.mapHomologicalComplex
     (asIso (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard)) (ComplexShape.up ℤ)).app C.obj
   unfold frobeniusRestrictionDerivedMap
@@ -89,7 +89,7 @@ end Endo
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -120,21 +120,21 @@ section LAdic
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   (F : LAdicSheaf B X ℓ) (i : ℤ)
 

@@ -128,14 +128,16 @@ same declaration.
 * [The Stacks Project, Lemma 26.21.1 (02N4)](https://stacks.math.columbia.edu/tag/02N4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.AffineTilde (tildeOf)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPullback)
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -205,17 +207,17 @@ private theorem isLE_of_isLE_mapDerivedCategory {C : Type*} [Category C] [Abelia
 /-- Relative `m`-pseudo-coherence depends on the morphism only through its value, so it may be
 transported along an equality of morphisms. This cannot be a `rw` lemma: the two morphisms carry
 separate local finite-type instances, which the substitution has to eliminate. -/
-public theorem Scheme.Hom.isPseudoCoherentFrom_congr_hom {X S : Scheme.{u}} {q q' : X ⟶ S}
-    (h : q = q') [LocallyOfFiniteType q] [LocallyOfFiniteType q']
+public theorem Scheme.Hom.isPseudoCoherentFrom_congr_hom {X S : AlgebraicGeometry.Scheme.{u}} {q q' : X ⟶ S}
+    (h : q = q') [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.LocallyOfFiniteType q']
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    q.IsPseudoCoherentFrom E m ↔ q'.IsPseudoCoherentFrom E m := by
+    (Hom.IsPseudoCoherentFrom q E m) ↔ (Hom.IsPseudoCoherentFrom q' E m) := by
   subst h
   exact Iff.rfl
 
 /-- The local condition of Stacks 09UI at a closed immersion, read as absolute
 `m`-pseudo-coherence of the unbounded derived pushforward. -/
-private theorem isPseudoCoherentFromAfterPushforward_iff_derivedPushforward {X Y : Scheme.{u}}
-    (i : X ⟶ Y) [IsClosedImmersion i] (E : DerivedCategory X.Modules) (m : ℤ) :
+private theorem isPseudoCoherentFromAfterPushforward_iff_derivedPushforward {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X.Modules) (m : ℤ) :
     Scheme.Modules.IsPseudoCoherentFromAfterPushforward i E m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
         ((derivedPushforward i.toLRSHom.toShHom).obj E) m := by
@@ -228,12 +230,12 @@ private theorem isPseudoCoherentFromAfterPushforward_iff_derivedPushforward {X Y
 /-- **The chart bridge of Stacks 09UU.** For a closed immersion `e : U ⟶ 𝔸ⁿ_W` factoring
 `q : U ⟶ W`, the local condition of Stacks 09UI at `e` is relative `m`-pseudo-coherence for `q`:
 affine `n`-space is flat and locally of finite presentation over its base. -/
-private theorem isPseudoCoherentFromAfterPushforward_iff_isPseudoCoherentFrom {U W : Scheme.{u}}
-    (q : U ⟶ W) [LocallyOfFiniteType q] (n : ℕ) (e : U ⟶ 𝔸(ULift.{u} (Fin n); W))
-    [IsClosedImmersion e] (he : e ≫ 𝔸(ULift.{u} (Fin n); W) ↘ W = q)
+private theorem isPseudoCoherentFromAfterPushforward_iff_isPseudoCoherentFrom {U W : AlgebraicGeometry.Scheme.{u}}
+    (q : U ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType q] (n : ℕ) (e : U ⟶ 𝔸(ULift.{u} (Fin n); W))
+    [AlgebraicGeometry.IsClosedImmersion e] (he : e ≫ 𝔸(ULift.{u} (Fin n); W) ↘ W = q)
     (G : DerivedCategory U.Modules) (m : ℤ) :
-    Scheme.Modules.IsPseudoCoherentFromAfterPushforward e G m ↔ q.IsPseudoCoherentFrom G m :=
-  let : Flat (𝔸(ULift.{u} (Fin n); W) ↘ W) := flat_affineSpace (ULift.{u} (Fin n)) W
+    Scheme.Modules.IsPseudoCoherentFromAfterPushforward e G m ↔ (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q G m) :=
+  let : AlgebraicGeometry.Flat (𝔸(ULift.{u} (Fin n); W) ↘ W) := flat_affineSpace (ULift.{u} (Fin n)) W
   (isPseudoCoherentFromAfterPushforward_iff_derivedPushforward e G m).trans
     ((Scheme.Hom.derivedPushforwardRelative_iff_pseudoCoherentFrom e
         (𝔸(ULift.{u} (Fin n); W) ↘ W) G m).symm.trans
@@ -244,14 +246,14 @@ private theorem isPseudoCoherentFromAfterPushforward_iff_isPseudoCoherentFrom {U
 /-- The pair condition of Stacks 09UJ at a compatible pair of affine opens follows from relative
 `m`-pseudo-coherence of the restriction for the restricted morphism: a closed immersion into an
 affine space exists over the pair, and the chart bridge identifies the two conditions along it. -/
-private theorem isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom_resLE {X S : Scheme.{u}}
-    (q : X ⟶ S) [LocallyOfFiniteType q] (F : DerivedCategory X.Modules) (m : ℤ)
+private theorem isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom_resLE {X S : AlgebraicGeometry.Scheme.{u}}
+    (q : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType q] (F : DerivedCategory X.Modules) (m : ℤ)
     (U : X.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ q ⁻¹ᵁ V.val)
-    (h : (q.resLE V.val U.val hUV).IsPseudoCoherentFrom
-      ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj F) m) :
-    q.IsPseudoCoherentFromOnAffinePair F m U V hUV := by
-  have : IsAffine (U.val : Scheme.{u}) := U.property
-  have : IsAffine (V.val : Scheme.{u}) := V.property
+    (h : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (q.resLE V.val U.val hUV)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj F) m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair q F m U V hUV) := by
+  have : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  have : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
   have := locallyOfFiniteType_resLE q V.val U.val hUV
   obtain ⟨n, e, hclosed, hbase⟩ := exists_isClosedImmersion_affineSpace_resLE q V U hUV
   have := hclosed
@@ -265,15 +267,15 @@ above.** A closed immersion of `Z` into an affine space over the base makes the 
 `m`-pseudo-coherent after pushforward, and affine space over an affine scheme is quasi-compact, so
 `AlgebraicGeometry.exists_isLE_of_isPseudoCoherentFrom` gives a bound there; the pushforward is
 faithful and exact, so the bound comes back. -/
-public theorem Scheme.Hom.IsPseudoCoherentFrom.exists_isLE {Z W : Scheme.{u}} [IsAffine Z]
-    [IsAffine W] (q : Z ⟶ W) [LocallyOfFiniteType q] (G : DerivedCategory Z.Modules) (m : ℤ)
-    (hG : q.IsPseudoCoherentFrom G m) : ∃ a : ℤ, G.IsLE a := by
+public theorem Scheme.Hom.IsPseudoCoherentFrom.exists_isLE {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    [AlgebraicGeometry.IsAffine W] (q : Z ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType q] (G : DerivedCategory Z.Modules) (m : ℤ)
+    (hG : (Hom.IsPseudoCoherentFrom q G m)) : ∃ a : ℤ, G.IsLE a := by
   obtain ⟨n, e, hclosed, hbase⟩ := exists_isClosedImmersion_affineSpace q
   have := hclosed
   have habs := (isPseudoCoherentFromAfterPushforward_iff_derivedPushforward e G m).mp
     ((isPseudoCoherentFromAfterPushforward_iff_isPseudoCoherentFrom q n e hbase G m).mpr hG)
   obtain ⟨b, hb⟩ := AlgebraicGeometry.exists_isLE_of_isPseudoCoherentFrom _ m habs
-  refine ⟨b, isLE_of_isLE_mapDerivedCategory (Scheme.Modules.pushforward e) G b ?_⟩
+  refine ⟨b, isLE_of_isLE_mapDerivedCategory (AlgebraicGeometry.Scheme.Modules.pushforward e) G b ?_⟩
   exact isLE_of_iso
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes e).app G) b hb
 
@@ -282,26 +284,26 @@ public theorem Scheme.Hom.IsPseudoCoherentFrom.exists_isLE {Z W : Scheme.{u}} [I
 /-- **Cancelling a flat, finitely presented chart.** If `i ≫ p` is pseudo-coherent for `p` flat
 and locally of finite presentation between affine schemes, then the map on global sections induced
 by `i` is a pseudo-coherent ring map, by Stacks 0683. -/
-private theorem pseudoCoherent_appTop_of_comp {U Z V : Scheme.{u}} [IsAffine U] [IsAffine Z]
-    [IsAffine V] (i : U ⟶ Z) (p : Z ⟶ V) [Flat p] [LocallyOfFinitePresentation p]
-    (h : PseudoCoherent (i ≫ p)) : (i.appTop).hom.PseudoCoherent := by
+private theorem pseudoCoherent_appTop_of_comp {U Z V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z]
+    [AlgebraicGeometry.IsAffine V] (i : U ⟶ Z) (p : Z ⟶ V) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    (h : PseudoCoherent (i ≫ p)) : (RingHom.PseudoCoherent (i.appTop).hom) := by
   algebraize [(p.appTop).hom, (i.appTop).hom, ((i ≫ p).appTop).hom]
   let : IsScalarTower Γ(V, ⊤) Γ(Z, ⊤) Γ(U, ⊤) := IsScalarTower.of_algebraMap_eq' rfl
   have hpZ : p.appLE (⊤ : V.Opens) (⊤ : Z.Opens) le_top = p.appTop :=
-    Scheme.Hom.appLE_eq_app p
+    AlgebraicGeometry.Scheme.Hom.appLE_eq_app p
   have hpU : (i ≫ p).appLE (⊤ : V.Opens) (⊤ : U.Opens) le_top = (i ≫ p).appTop :=
-    Scheme.Hom.appLE_eq_app (i ≫ p)
-  have hVZ : (p.appTop).hom.PseudoCoherent := by
+    AlgebraicGeometry.Scheme.Hom.appLE_eq_app (i ≫ p)
+  have hVZ : (RingHom.PseudoCoherent (p.appTop).hom) := by
     rw [← hpZ]
-    exact PseudoCoherent.pseudoCoherent_appLE p (isAffineOpen_top V) (isAffineOpen_top Z) le_top
-  have hVU : ((i ≫ p).appTop).hom.PseudoCoherent := by
+    exact PseudoCoherent.pseudoCoherent_appLE p (AlgebraicGeometry.isAffineOpen_top V) (AlgebraicGeometry.isAffineOpen_top Z) le_top
+  have hVU : (RingHom.PseudoCoherent ((i ≫ p).appTop).hom) := by
     rw [← hpU]
-    exact h.pseudoCoherent_appLE (isAffineOpen_top V) (isAffineOpen_top U) le_top
+    exact h.pseudoCoherent_appLE (AlgebraicGeometry.isAffineOpen_top V) (AlgebraicGeometry.isAffineOpen_top U) le_top
   exact Algebra.PseudoCoherent.of_restrictScalars hVZ hVU
 
 section
 
-open _root_.PseudoCoherence
+open _root_.Stacks.PseudoCoherence
 
 /-- **The global sections of a closed subscheme are a pseudo-coherent module.** For a closed
 immersion `i : U ⟶ Z` of affine schemes whose map on global sections is a pseudo-coherent ring
@@ -311,13 +313,13 @@ Pseudo-coherence of the ring map is relative pseudo-coherence of `Γ(U, ⊤)` ov
 module over itself; Stacks 0673 restricts that along the finite surjection
 `Γ(Z, ⊤) ⟶ Γ(U, ⊤)`, and Stacks 0DHQ at the identity of `Γ(Z, ⊤)` makes it absolute. -/
 public theorem Scheme.Hom.isModulePseudoCoherentFrom_sections_of_isClosedImmersion
-    {U Z : Scheme.{u}} [IsAffine U] [IsAffine Z] (i : U ⟶ Z) [IsClosedImmersion i]
-    (hO : (i.appTop).hom.PseudoCoherent) (k : ℤ) :
+    {U Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z] (i : U ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i]
+    (hO : (RingHom.PseudoCoherent (i.appTop).hom)) (k : ℤ) :
     StacksDraft.PseudoCoherence.IsModulePseudoCoherentFrom (R := Γ(Z, ⊤))
       ((ModuleCat.restrictScalars (i.appTop).hom).obj (ModuleCat.of Γ(U, ⊤) Γ(U, ⊤))) k := by
   let : Algebra Γ(Z, ⊤) Γ(U, ⊤) := (i.appTop).hom.toAlgebra
   have hsurj : Function.Surjective ((i.appTop).hom) :=
-    Scheme.Hom.app_surjective i ⊤ (isAffineOpen_top Z)
+    AlgebraicGeometry.Scheme.Hom.app_surjective i ⊤ (AlgebraicGeometry.isAffineOpen_top Z)
   let : Module.Finite Γ(Z, ⊤) Γ(U, ⊤) :=
     Module.Finite.of_surjective (Algebra.linearMap Γ(Z, ⊤) Γ(U, ⊤)) hsurj
   have hZZ : Algebra.PseudoCoherent Γ(Z, ⊤) Γ(Z, ⊤) :=
@@ -345,96 +347,96 @@ end
 
 /-- Along an isomorphism of schemes, the pushforward of the structure sheaf is the structure
 sheaf. -/
-private def pushforwardUnitIsoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) :
-    (Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit X.ringCatSheaf) ≅
+private def pushforwardUnitIsoOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit X.ringCatSheaf) ≅
       SheafOfModules.unit Y.ringCatSheaf :=
-  letI : (Scheme.Modules.restrictFunctor e.hom).IsEquivalence :=
-    Functor.isEquivalence_of_iso (Scheme.Modules.restrictFunctorIsoPullback e.hom).symm
+  letI : (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).IsEquivalence :=
+    Functor.isEquivalence_of_iso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.hom).symm
   (Functor.FullyFaithful.ofFullyFaithful
-      (Scheme.Modules.restrictFunctor e.hom)).preimageIso
-    ((Scheme.Modules.restrictFunctorAdjCounitIso e.hom).app
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom)).preimageIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso e.hom).app
         (SheafOfModules.unit X.ringCatSheaf) ≪≫
-      (Scheme.Modules.restrictUnitIso e.hom).symm)
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso e.hom).symm)
 
 /-- The global sections over `Spec A` of the pushforward of the structure sheaf of `Spec B` are
 `B`, as an `A`-module through `φ : A ⟶ B`. -/
 private def pushforwardSectionsIso {A B : CommRingCat.{u}} (φ : A ⟶ B) :
     (ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B) ≅
-      (moduleSpecΓFunctor (R := A)).obj
-        ((Scheme.Modules.pushforward (Spec.map φ)).obj
-          (SheafOfModules.unit (Spec B).ringCatSheaf)) := by
-  let ρ : A →+* Γ(Spec B, ⊤) :=
-    (Spec.map φ).appTop.hom.comp (Scheme.ΓSpecIso A).inv.hom
-  letI : Algebra A Γ(Spec B, ⊤) := ρ.toAlgebra
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec B).ringCatSheaf)) := by
+  let ρ : A →+* Γ(AlgebraicGeometry.Spec B, ⊤) :=
+    (AlgebraicGeometry.Spec.map φ).appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso A).inv.hom
+  letI : Algebra A Γ(AlgebraicGeometry.Spec B, ⊤) := ρ.toAlgebra
   letI : Algebra A B := φ.hom.toAlgebra
-  change ModuleCat.of A B ≅ ModuleCat.of A Γ(Spec B, ⊤)
-  have hnat : ∀ a : A, (Scheme.ΓSpecIso B).inv.hom (φ.hom a) = ρ a := by
+  change ModuleCat.of A B ≅ ModuleCat.of A Γ(AlgebraicGeometry.Spec B, ⊤)
+  have hnat : ∀ a : A, (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom (φ.hom a) = ρ a := by
     intro a
-    have h := congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality φ)
+    have h := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ)
     rw [CommRingCat.hom_comp, CommRingCat.hom_comp] at h
-    exact congrArg (fun g : A →+* Γ(Spec B, ⊤) => g a) h
-  let l : B ≃ₗ[A] Γ(Spec B, ⊤) :=
-    { toFun := (Scheme.ΓSpecIso B).inv.hom
-      invFun := (Scheme.ΓSpecIso B).hom.hom
+    exact congrArg (fun g : A →+* Γ(AlgebraicGeometry.Spec B, ⊤) => g a) h
+  let l : B ≃ₗ[A] Γ(AlgebraicGeometry.Spec B, ⊤) :=
+    { toFun := (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom
+      invFun := (AlgebraicGeometry.Scheme.ΓSpecIso B).hom.hom
       left_inv _ := by simp
       right_inv _ := by simp
-      map_add' := map_add (Scheme.ΓSpecIso B).inv.hom
+      map_add' := map_add (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom
       map_smul' a x := by
-        change (Scheme.ΓSpecIso B).inv.hom (φ.hom a * x) = ρ a * (Scheme.ΓSpecIso B).inv.hom x
+        change (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom (φ.hom a * x) = ρ a * (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom x
         rw [map_mul, hnat] }
   exact l.toModuleIso
 
 /-- For a ring map `φ : A ⟶ B`, the sheaf on `Spec A` associated with `B` viewed as an `A`-module
 is the pushforward of the structure sheaf of `Spec B`. -/
 private def tildePushforwardUnitIso {A B : CommRingCat.{u}} (φ : A ⟶ B) :
-    (tilde.functor A).obj ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≅
-      (Scheme.Modules.pushforward (Spec.map φ)).obj
-        (SheafOfModules.unit (Spec B).ringCatSheaf) :=
-  have hG : IsIso ((Scheme.Modules.pushforward (Spec.map φ)).obj
-      (SheafOfModules.unit (Spec B).ringCatSheaf)).fromTildeΓ :=
-    AlgebraicGeometry.isIso_fromTildeΓ_pushforward φ (SheafOfModules.unit (Spec B).ringCatSheaf)
-  (tilde.functor A).mapIso (pushforwardSectionsIso φ) ≪≫
+    (AlgebraicGeometry.tilde.functor A).obj ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec B).ringCatSheaf) :=
+  have hG : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj
+      (SheafOfModules.unit (AlgebraicGeometry.Spec B).ringCatSheaf)).fromTildeΓ :=
+    AlgebraicGeometry.isIso_fromTildeΓ_pushforward φ (SheafOfModules.unit (AlgebraicGeometry.Spec B).ringCatSheaf)
+  (AlgebraicGeometry.tilde.functor A).mapIso (pushforwardSectionsIso φ) ≪≫
     @asIso _ _ _ _ _ hG
 
 /-- Pushing `i_*𝒪_U` forward to `Spec Γ(Z, ⊤)` gives the sheaf associated with `Γ(U, ⊤)` as a
 `Γ(Z, ⊤)`-module: the naturality of `AlgebraicGeometry.Scheme.isoSpec` and the functoriality of
 pushforward. -/
-private def pushforwardIsoSpecUnit {U Z : Scheme.{u}} [IsAffine U] [IsAffine Z] (i : U ⟶ Z) :
-    (Scheme.Modules.pushforward Z.isoSpec.hom).obj
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit U.ringCatSheaf)) ≅
-      (tilde.functor Γ(Z, ⊤)).obj
+private def pushforwardIsoSpecUnit {U Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z] (i : U ⟶ Z) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward Z.isoSpec.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit U.ringCatSheaf)) ≅
+      (AlgebraicGeometry.tilde.functor Γ(Z, ⊤)).obj
         ((ModuleCat.restrictScalars (i.appTop).hom).obj (ModuleCat.of Γ(U, ⊤) Γ(U, ⊤))) :=
-  (Scheme.Modules.pushforwardComp i Z.isoSpec.hom).app _ ≪≫
-    (Scheme.Modules.pushforwardCongr (Scheme.isoSpec_hom_naturality i).symm).app _ ≪≫
-    (Scheme.Modules.pushforwardComp U.isoSpec.hom (Spec.map (i.appTop))).symm.app _ ≪≫
-    (Scheme.Modules.pushforward (Spec.map (i.appTop))).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pushforwardComp i Z.isoSpec.hom).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (AlgebraicGeometry.Scheme.isoSpec_hom_naturality i).symm).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp U.isoSpec.hom (AlgebraicGeometry.Spec.map (i.appTop))).symm.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map (i.appTop))).mapIso
       (pushforwardUnitIsoOfIso U.isoSpec) ≪≫
     (tildePushforwardUnitIso (i.appTop)).symm
 
 /-- **`i_*𝒪_U` is the sheafification of `Γ(U, ⊤)`.** The comparison functor of an affine scheme
 takes `Γ(U, ⊤)`, viewed as a `Γ(Z, ⊤)`-module, to the pushforward of the structure sheaf of `U`
 along a morphism `i : U ⟶ Z` of affine schemes. -/
-private def tildeOfIsoPushforwardUnit {U Z : Scheme.{u}} [IsAffine U] [IsAffine Z] (i : U ⟶ Z) :
+private def tildeOfIsoPushforwardUnit {U Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z] (i : U ⟶ Z) :
     (tildeOf Z).obj
         ((ModuleCat.restrictScalars (i.appTop).hom).obj (ModuleCat.of Γ(U, ⊤) Γ(U, ⊤))) ≅
-      (Scheme.Modules.pushforward i).obj (SheafOfModules.unit U.ringCatSheaf) :=
-  ((Scheme.Modules.restrictFunctorIsoPullback Z.isoSpec.hom).app _).symm ≪≫
-    (Scheme.Modules.restrictFunctor Z.isoSpec.hom).mapIso (pushforwardIsoSpecUnit i).symm ≪≫
-    (Scheme.Modules.restrictFunctorAdjCounitIso Z.isoSpec.hom).app _
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit U.ringCatSheaf) :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback Z.isoSpec.hom).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.hom).mapIso (pushforwardIsoSpecUnit i).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso Z.isoSpec.hom).app _
 
 /-- **The sheafification of the rank-one free module is the structure sheaf**, in the `ULift`
 spelling that the finite free dévissage consumes. -/
-private def tildeOfULiftUnitIso (Z : Scheme.{u}) [IsAffine Z] :
+private def tildeOfULiftUnitIso (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] :
     (tildeOf Z).obj (ModuleCat.of Γ(Z, ⊤) (ULift.{u} Γ(Z, ⊤))) ≅
       SheafOfModules.unit Z.ringCatSheaf :=
   (tildeOf Z).mapIso
       (ULift.moduleEquiv : ULift.{u} Γ(Z, ⊤) ≃ₗ[Γ(Z, ⊤)] Γ(Z, ⊤)).toModuleIso ≪≫
-    ((Scheme.Modules.restrictFunctorIsoPullback Z.isoSpec.hom).app _).symm ≪≫
-    (Scheme.Modules.restrictFunctor Z.isoSpec.hom).mapIso tildeSelf ≪≫
-    Scheme.Modules.restrictUnitIso Z.isoSpec.hom
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback Z.isoSpec.hom).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.hom).mapIso AlgebraicGeometry.tildeSelf ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictUnitIso Z.isoSpec.hom
 
 /-- The degree-zero sheafification of the rank-one free module is `𝒪_Z`. -/
-private def derivedTildeOfULiftUnitIso (Z : Scheme.{u}) [IsAffine Z] :
+private def derivedTildeOfULiftUnitIso (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] :
     (tildeOf Z).mapDerivedCategory.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Z, ⊤)) 0).obj
           (ModuleCat.of Γ(Z, ⊤) (ULift.{u} Γ(Z, ⊤)))) ≅
@@ -445,8 +447,8 @@ private def derivedTildeOfULiftUnitIso (Z : Scheme.{u}) [IsAffine Z] :
 /-- **`Ri_*𝒪_U` is the derived sheafification of `Γ(U, ⊤)` in degree zero.** This is the input of
 the dévissage: the module is pseudo-coherent, so it is quasi-isomorphic to a bounded-above complex
 of finite free modules, whose sheafification has terms a finite sum of copies of `𝒪_Z`. -/
-private def derivedPushforwardUnitIsoTildeOf {U Z : Scheme.{u}} [IsAffine U] [IsAffine Z]
-    (i : U ⟶ Z) [IsClosedImmersion i] :
+private def derivedPushforwardUnitIsoTildeOf {U Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z]
+    (i : U ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] :
     (tildeOf Z).mapDerivedCategory.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Z, ⊤)) 0).obj
           ((ModuleCat.restrictScalars (i.appTop).hom).obj
@@ -455,14 +457,14 @@ private def derivedPushforwardUnitIsoTildeOf {U Z : Scheme.{u}} [IsAffine U] [Is
         ((DerivedCategory.singleFunctor U.Modules 0).obj (SheafOfModules.unit U.ringCatSheaf)) :=
   ((tildeOf Z).mapDerivedCategorySingleFunctor 0).app _ ≪≫
     (DerivedCategory.singleFunctor Z.Modules 0).mapIso (tildeOfIsoPushforwardUnit i) ≪≫
-    (((Scheme.Modules.pushforward i).mapDerivedCategorySingleFunctor 0).app
+    (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategorySingleFunctor 0).app
       (SheafOfModules.unit U.ringCatSheaf)).symm ≪≫
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i).app _).symm
 
 /-! ### The dévissage of the affine core -/
 
 /-- Tensoring on the left with a fixed derived object, as an endofunctor of `D(𝒪_Z)`. -/
-private def derivedTensorRight (Z : Scheme.{u}) (G : DerivedCategory Z.Modules) :
+private def derivedTensorRight (Z : AlgebraicGeometry.Scheme.{u}) (G : DerivedCategory Z.Modules) :
     DerivedCategory Z.Modules ⥤ DerivedCategory Z.Modules :=
   (canonicalDerivedTensorProduct Z.sheaf).tensor.flip.obj G
 
@@ -474,14 +476,14 @@ The dévissage runs over a bounded-above finite free resolution of `M`; the deri
 adds cohomological bounds with no hypothesis on the terms, so the auxiliary property carried on
 them is trivial, and on the rank-one free module the claim is `𝒪_Z ⊗^𝐋 G = G`. -/
 @[sga "6 III 1.11" "Part (a), special case"]
-private theorem isPseudoCoherentFrom_derivedTensor_tildeOf {Z W : Scheme.{u}} [IsAffine Z]
-    (q : Z ⟶ W) [LocallyOfFiniteType q] (G : DerivedCategory Z.Modules) (a : ℤ) (hGa : G.IsLE a)
+private theorem isPseudoCoherentFrom_derivedTensor_tildeOf {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    (q : Z ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType q] (G : DerivedCategory Z.Modules) (a : ℤ) (hGa : G.IsLE a)
     (m : ℤ) (M : ModuleCat.{u} Γ(Z, ⊤))
     (hM : ∀ k : ℤ, StacksDraft.PseudoCoherence.IsModulePseudoCoherentFrom (R := Γ(Z, ⊤)) M k)
-    (hG : q.IsPseudoCoherentFrom G m) :
-    q.IsPseudoCoherentFrom
+    (hG : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q G m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q
       ((derivedTensorRight Z G).obj ((tildeOf Z).mapDerivedCategory.obj
-        ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Z, ⊤)) 0).obj M))) m := by
+        ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Z, ⊤)) 0).obj M))) m) := by
   let : (derivedTensorRight Z G).CommShift ℤ :=
     (canonicalDerivedTensorProduct Z.sheaf).commShift_left G
   let : (derivedTensorRight Z G).IsTriangulated :=
@@ -494,7 +496,7 @@ private theorem isPseudoCoherentFrom_derivedTensor_tildeOf {Z W : Scheme.{u}} [I
   · intro L n _ hLn
     have := hLn
     have h1 : ((tildeOf Z).mapDerivedCategory.obj (DerivedCategory.Q.obj L)).IsLE n :=
-      DerivedCategory.isLE_mapDerivedCategory (tildeOf Z) _ n inferInstance
+      CategoryTheory.DerivedCategory.isLE_mapDerivedCategory (tildeOf Z) _ n inferInstance
     exact Scheme.Modules.isLE_derivedTensorProduct Z _ G n a h1 hGa
   · refine Scheme.Hom.IsPseudoCoherentFrom.of_iso q hG ?_
     exact ((derivedTensorRight Z G).mapIso (derivedTildeOfULiftUnitIso Z) ≪≫
@@ -507,12 +509,12 @@ whose map on global sections is pseudo-coherent, let `q : Z ⟶ W` be locally of
 The projection formula identifies `Ri_*Li^*G` with `Ri_*𝒪_U ⊗^𝐋 G`, the sheaf `Ri_*𝒪_U` is the
 degree-zero sheafification of the pseudo-coherent `Γ(Z, ⊤)`-module `Γ(U, ⊤)`, and the dévissage
 over a finite free resolution of that module finishes. -/
-private theorem isPseudoCoherentFrom_derivedPushforward_derivedPullback {U Z W : Scheme.{u}}
-    [IsAffine U] [IsAffine Z] [IsAffine W] (i : U ⟶ Z) [IsClosedImmersion i] (q : Z ⟶ W)
-    [LocallyOfFiniteType q] (hO : (i.appTop).hom.PseudoCoherent)
-    (G : DerivedCategory Z.Modules) (m : ℤ) (hG : q.IsPseudoCoherentFrom G m) :
-    q.IsPseudoCoherentFrom ((derivedPushforward i.toLRSHom.toShHom).obj
-      ((derivedPullback i.toLRSHom.toShHom).obj G)) m := by
+private theorem isPseudoCoherentFrom_derivedPushforward_derivedPullback {U Z W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (i : U ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] (q : Z ⟶ W)
+    [AlgebraicGeometry.LocallyOfFiniteType q] (hO : (RingHom.PseudoCoherent (i.appTop).hom))
+    (G : DerivedCategory Z.Modules) (m : ℤ) (hG : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q G m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q ((derivedPushforward i.toLRSHom.toShHom).obj
+      ((derivedPullback i.toLRSHom.toShHom).obj G)) m) := by
   obtain ⟨a, hGa⟩ := Scheme.Hom.IsPseudoCoherentFrom.exists_isLE q G m hG
   obtain ⟨e⟩ := Stacks.ClosedImmersion.nonempty_derivedPushforwardDerivedPullbackIsoTensor i G
   refine Scheme.Hom.IsPseudoCoherentFrom.of_iso q ?_ e.symm
@@ -544,16 +546,16 @@ Geometrically this is the statement that the closed subscheme `Z'` of `X'` is cu
 pullback of the ideal of `Z` in `X`: a section of `ker(i'^♯)` is locally a combination of
 `f^♯` of sections of `ker(i^♯)`, and those annihilate `i_*M` by Stacks 08KS. Under it the two
 constructions below give Stacks 0E23 for a flat `f`. -/
-public abbrev KernelAnnihilatesPullbackPushforward {Z' X' Z X : Scheme.{u}} (i' : Z' ⟶ X')
+public abbrev KernelAnnihilatesPullbackPushforward {Z' X' Z X : AlgebraicGeometry.Scheme.{u}} (i' : Z' ⟶ X')
     (f : X' ⟶ X) (i : Z ⟶ X) : Prop :=
   ∀ (M : Z.Modules) (U : X'.Opens) (a : Γ(X', U)), (i'.app U).hom a = 0 →
-    ∀ n : Γ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj M), U), a • n = 0
+    ∀ n : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M), U), a • n = 0
 
 /-- Degreewise pushforward along a closed immersion of schemes is right exact: Stacks 08KS,
 crossed to the scheme spelling of the two categories in term position. -/
-public theorem preservesFiniteColimits_pushforward_of_isClosedImmersion {X Y : Scheme.{u}}
-    (i : X ⟶ Y) [IsClosedImmersion i] :
-    PreservesFiniteColimits (Scheme.Modules.pushforward i) :=
+public theorem preservesFiniteColimits_pushforward_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] :
+    PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
   have h : PreservesFiniteColimits (modulePushforward i.toLRSHom.toShHom) :=
     Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward _
       (Stacks.ClosedImmersion.isClosedEmbedding_base_toShHom i)
@@ -561,10 +563,10 @@ public theorem preservesFiniteColimits_pushforward_of_isClosedImmersion {X Y : S
 
 /-- Degreewise pushforward of sheaves of modules is left exact for every morphism of schemes: it
 is the right adjoint of the pullback. -/
-public theorem preservesFiniteLimits_pushforward {X Y : Scheme.{u}} (i : X ⟶ Y) :
-    PreservesFiniteLimits (Scheme.Modules.pushforward i) :=
-  have : PreservesLimitsOfSize.{0, 0} (Scheme.Modules.pushforward i) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction i).rightAdjoint_preservesLimits
+public theorem preservesFiniteLimits_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) :
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
+  have : PreservesLimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).rightAdjoint_preservesLimits
   inferInstance
 
 /-- Degreewise pullback along a flat morphism of schemes is left exact: flatness of a morphism of
@@ -572,17 +574,17 @@ schemes is flatness of its germ maps, which is the hypothesis of Stacks 02N4. -/
 public alias preservesFiniteLimits_pullback_of_flat :=
   preservesFiniteLimits_modulesPullback_of_flat
 
-variable {Z' X' Z X : Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
+variable {Z' X' Z X : AlgebraicGeometry.Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
 
 /-- **The two iterated degreewise pullbacks around a commutative square agree.** Both are
 pullback along the common composite, by the composition law of Stacks 0096. -/
 public def pullbackCompSquareIso (hw : i' ≫ f = g ≫ i) :
-    Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback i' ≅
-      Scheme.Modules.pullback i ⋙ Scheme.Modules.pullback g :=
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pullback i' ≅
+      AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pullback g :=
   (modulePullbackComp i'.toLRSHom.toShHom f.toLRSHom.toShHom).symm ≪≫
     modulePullbackCongr (show i'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       g.toLRSHom.toShHom ≫ i.toLRSHom.toShHom by
-        simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
           congrArg (fun h : Z' ⟶ X => h.toLRSHom.toShHom) hw) ≪≫
     modulePullbackComp g.toLRSHom.toShHom i.toLRSHom.toShHom
 
@@ -596,24 +598,24 @@ because of the annihilation hypothesis
 (`Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero`); the iterated pullback
 `i'^* ∘ f^*` is `g^* ∘ i^*` by `pullbackCompSquareIso`; and `i^* ∘ i_*` is the identity because
 `i_*` is fully faithful, again Stacks 08KS, so the counit of `i^* ⊣ i_*` is invertible. -/
-public def baseChangeIsoOfKernelAnnihilates (hw : i' ≫ f = g ≫ i) [IsClosedImmersion i]
-    [IsClosedImmersion i'] (hann : KernelAnnihilatesPullbackPushforward i' f i) :
-    Scheme.Modules.pushforward i ⋙ Scheme.Modules.pullback f ≅
-      Scheme.Modules.pullback g ⋙ Scheme.Modules.pushforward i' :=
+public def baseChangeIsoOfKernelAnnihilates (hw : i' ≫ f = g ≫ i) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion i'] (hann : KernelAnnihilatesPullbackPushforward i' f i) :
+    AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ≅
+      AlgebraicGeometry.Scheme.Modules.pullback g ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i' :=
   have := Stacks.ClosedImmersion.full_pushforward i
   have := Stacks.ClosedImmersion.faithful_pushforward i
-  have hcounit : IsIso (Scheme.Modules.pullbackPushforwardAdjunction i).counit := inferInstance
-  let F := Scheme.Modules.pushforward i ⋙ Scheme.Modules.pullback f
-  let e1 : F ≅ F ⋙ (Scheme.Modules.pullback i' ⋙ Scheme.Modules.pushforward i') :=
+  have hcounit : IsIso (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).counit := inferInstance
+  let F := AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ AlgebraicGeometry.Scheme.Modules.pullback f
+  let e1 : F ≅ F ⋙ (AlgebraicGeometry.Scheme.Modules.pullback i' ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i') :=
     NatIso.ofComponents
       (fun M => @asIso _ _ _ _ _
         (Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero i' (F.obj M) (hann M)))
-      (fun φ => (Scheme.Modules.pullbackPushforwardAdjunction i').unit.naturality (F.map φ))
-  let e2 : F ⋙ Scheme.Modules.pullback i' ≅ Scheme.Modules.pullback g :=
-    Functor.isoWhiskerLeft (Scheme.Modules.pushforward i) (pullbackCompSquareIso hw) ≪≫
-      Functor.isoWhiskerRight (@asIso _ _ _ _ _ hcounit) (Scheme.Modules.pullback g) ≪≫
+      (fun φ => (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i').unit.naturality (F.map φ))
+  let e2 : F ⋙ AlgebraicGeometry.Scheme.Modules.pullback i' ≅ AlgebraicGeometry.Scheme.Modules.pullback g :=
+    Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pushforward i) (pullbackCompSquareIso hw) ≪≫
+      Functor.isoWhiskerRight (@asIso _ _ _ _ _ hcounit) (AlgebraicGeometry.Scheme.Modules.pullback g) ≪≫
       Functor.leftUnitor _
-  e1 ≪≫ Functor.isoWhiskerRight e2 (Scheme.Modules.pushforward i')
+  e1 ≪≫ Functor.isoWhiskerRight e2 (AlgebraicGeometry.Scheme.Modules.pushforward i')
 
 /-- **The derived form of a flat base change along a closed immersion.** If the two horizontal
 morphisms of the square are flat and the two vertical ones are closed immersions, then every
@@ -628,9 +630,9 @@ is exact by Stacks 08KS and pullback along a flat morphism by Stacks 02N4, so
 exact functor. No base change map is involved and no Tor independence is needed: flatness of
 `f` makes the Tor independence of Stacks 0E23 automatic, and is what collapses the derived
 statement onto the underived one. -/
-public def derivedBaseChangeIsoOfIso [IsClosedImmersion i] [IsClosedImmersion i'] [Flat f]
-    [Flat g] (e : Scheme.Modules.pushforward i ⋙ Scheme.Modules.pullback f ≅
-      Scheme.Modules.pullback g ⋙ Scheme.Modules.pushforward i') :
+public def derivedBaseChangeIsoOfIso [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.Flat g] (e : AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ≅
+      AlgebraicGeometry.Scheme.Modules.pullback g ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i') :
     derivedPushforward i.toLRSHom.toShHom ⋙ derivedPullback f.toLRSHom.toShHom ≅
       derivedPullback g.toLRSHom.toShHom ⋙ derivedPushforward i'.toLRSHom.toShHom := by
   letI : PreservesFiniteColimits (modulePushforward i.toLRSHom.toShHom) :=
@@ -694,63 +696,63 @@ The kernel of the germ map is the ideal generated by germs of sections of the ke
 over an affine open (`Stacks.Flatness.ker_stalkMap_eq_map_germ`), and those annihilate `i_* M`
 section by section because `i_* M` is a direct image (Stacks 08KS,
 `Stacks.ClosedImmersion.pushforward_essImage_iff`). -/
-public theorem smul_stalk_pushforward_eq_zero {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (M : Z.Modules) (z : Z) (y : X) (hy : i.base z = y)
+public theorem smul_stalk_pushforward_eq_zero {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (M : Z.Modules) (z : Z) (y : X) (hy : i.base z = y)
     (b : X.presheaf.stalk y)
     (hb : (i.stalkMap z).hom
       ((X.presheaf.stalkCongr (Inseparable.of_eq hy)).inv.hom b) = 0)
     (p : (Stacks.ModuleSkyscraper.modulesStalkFunctor X y).obj
-      ((Scheme.Modules.pushforward i).obj M)) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M)) :
     b • p = 0 := by
   subst hy
   simp only [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl,
     CommRingCat.id_apply] at hb
   obtain ⟨U, hUaff, hzU, -⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (Opens.mem_top (i.base z))
-  have hUa : IsAffineOpen U := hUaff
-  have hVa : IsAffineOpen (i ⁻¹ᵁ U) := hUa.preimage i
+  have hUa : AlgebraicGeometry.IsAffineOpen U := hUaff
+  have hVa : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ U) := hUa.preimage i
   have hzV : z ∈ i ⁻¹ᵁ U := hzU
   have hsurj : Function.Surjective (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom := by
-    rw [Scheme.Hom.appLE_eq_app]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     exact i.app_surjective U hUa
   have hker := Stacks.Flatness.ker_stalkMap_eq_map_germ i hUa hVa le_rfl hzV hzU hsurj
   have hbker : b ∈ RingHom.ker (i.stalkMap z).hom := hb
   rw [hker] at hbker
   have hT : ∀ (V : X.Opens) (c : Γ(X, V)), (i.app V).hom c = 0 →
-      ∀ n : Γ((Scheme.Modules.pushforward i).obj M, V), c • n = 0 :=
+      ∀ n : Γ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M, V), c • n = 0 :=
     (Stacks.ClosedImmersion.pushforward_essImage_iff i _).mp
-      ((Scheme.Modules.pushforward i).obj_mem_essImage M)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj_mem_essImage M)
   refine Module.mem_annihilator.mp
     ((Submodule.span_le (p := Module.annihilator _ _)).mpr ?_ hbker) p
   rintro - ⟨b₀, hb₀, rfl⟩
   refine Module.mem_annihilator.mpr fun p => ?_
   obtain ⟨W, hzW, m, hm⟩ := TopCat.Presheaf.exists_germ_eq
-    ((Scheme.Modules.pushforward i).obj M).val.presheaf p
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf p
   have hzV₁ : i.base z ∈ U ⊓ W := ⟨hzU, hzW⟩
   set b₁ := (X.presheaf.map (homOfLE (inf_le_left : U ⊓ W ≤ U)).op).hom b₀ with hb₁
-  set m₁ := (((Scheme.Modules.pushforward i).obj M).val.presheaf.map
+  set m₁ := (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf.map
     (homOfLE (inf_le_right : U ⊓ W ≤ W)).op).hom m with hm₁
   have hgb : (X.presheaf.germ (U ⊓ W) (i.base z) hzV₁).hom b₁ =
       (X.presheaf.germ U (i.base z) hzU).hom b₀ :=
     TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE inf_le_left) (i.base z) hzV₁ b₀
-  have hgm : (TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj M).val.presheaf
+  have hgm : (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf
       (U ⊓ W) (i.base z) hzV₁).hom m₁ = p := by
     rw [hm₁, TopCat.Presheaf.germ_res_apply]
     exact hm
   have hzero : (i.app (U ⊓ W)).hom b₁ = 0 := by
-    rw [hb₁, Scheme.Hom.app_eq_appLE, ← CommRingCat.comp_apply,
-      Scheme.Hom.map_appLE i le_rfl (homOfLE (inf_le_left : U ⊓ W ≤ U)).op,
-      ← Scheme.Hom.appLE_map i le_rfl
-        (homOfLE (Scheme.Hom.preimage_mono i (inf_le_left : U ⊓ W ≤ U))).op,
+    rw [hb₁, AlgebraicGeometry.Scheme.Hom.app_eq_appLE, ← CommRingCat.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.map_appLE i le_rfl (homOfLE (inf_le_left : U ⊓ W ≤ U)).op,
+      ← AlgebraicGeometry.Scheme.Hom.appLE_map i le_rfl
+        (homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono i (inf_le_left : U ⊓ W ≤ U))).op,
       CommRingCat.comp_apply, RingHom.mem_ker.mp hb₀, map_zero]
-  have hsm : b₁ • (show Γ((Scheme.Modules.pushforward i).obj M, U ⊓ W) from m₁) = 0 :=
+  have hsm : b₁ • (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M, U ⊓ W) from m₁) = 0 :=
     hT (U ⊓ W) b₁ hzero _
   have hz1 : (X.presheaf.germ (U ⊓ W) (i.base z) hzV₁).hom b₁ •
-      (TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj M).val.presheaf
+      (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf
         (U ⊓ W) (i.base z) hzV₁).hom m₁ = 0 :=
     (Stacks.ModuleSkyscraper.germ_smul' (R := X.presheaf)
-        ((Scheme.Modules.pushforward i).obj M).val (i.base z) (U ⊓ W) hzV₁ b₁ m₁).symm.trans
-      ((congrArg (TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj M).val.presheaf
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val (i.base z) (U ⊓ W) hzV₁ b₁ m₁).symm.trans
+      ((congrArg (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf
           (U ⊓ W) (i.base z) hzV₁).hom hsm).trans (map_zero _))
   rw [← hgb, ← hgm]
   exact hz1
@@ -826,12 +828,12 @@ image the hypothesis says `t` lies in `ker(𝒪_{X',i'w} ⟶ 𝒪_{Z',w})`, whic
 `AlgebraicGeometry.smul_extendScalars_eq_zero_of_smul_eq_zero`, whose hypothesis is
 `AlgebraicGeometry.smul_stalk_pushforward_eq_zero`. -/
 public theorem smul_extendScalars_stalk_pushforward_eq_zero (sq : IsPullback i' g f i)
-    [IsClosedImmersion i] (M : Z.Modules) (x' : X') (t : X'.presheaf.stalk x')
+    [AlgebraicGeometry.IsClosedImmersion i] (M : Z.Modules) (x' : X') (t : X'.presheaf.stalk x')
     (ht : ∀ (w : Z') (h : i'.base w = x'),
       (i'.stalkMap w).hom ((X'.presheaf.stalkCongr (Inseparable.of_eq h)).inv.hom t) = 0)
     (z : (ModuleCat.extendScalars (f.stalkMap x').hom).obj
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X (f.base x')).obj
-        ((Scheme.Modules.pushforward i).obj M))) :
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M))) :
     t • z = 0 := by
   by_cases hmem : x' ∈ Set.range (⇑i')
   · obtain ⟨w, hw⟩ := hmem
@@ -848,7 +850,7 @@ public theorem smul_extendScalars_stalk_pushforward_eq_zero (sq : IsPullback i' 
     rintro - ⟨c₀, hc₀, rfl⟩
     refine Module.mem_annihilator.mpr fun z' => ?_
     have hcp : ∀ p : (Stacks.ModuleSkyscraper.modulesStalkFunctor X
-        (f.base (i'.base w))).obj ((Scheme.Modules.pushforward i).obj M),
+        (f.base (i'.base w))).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M),
         ((X.presheaf.stalkCongr (Inseparable.of_eq hpt)).hom.hom c₀) • p = 0 := by
       intro p
       refine smul_stalk_pushforward_eq_zero i M (g w) (f.base (i'.base w)) hpt _ ?_ p
@@ -866,10 +868,10 @@ public theorem smul_extendScalars_stalk_pushforward_eq_zero (sq : IsPullback i' 
         i.toLRSHom.toShHom (Stacks.ClosedImmersion.isClosedEmbedding_base_toShHom i) M
         (f.base x') hfx
     have hzeroAb : IsZero (AddCommGrpCat.of (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pushforward i).obj M).val.presheaf (f.base x'))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M).val.presheaf (f.base x'))) :=
       (AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff _ _ _).mp hzero
     have hp : ∀ q : (Stacks.ModuleSkyscraper.modulesStalkFunctor X (f.base x')).obj
-        ((Scheme.Modules.pushforward i).obj M), q = 0 := fun q =>
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M), q = 0 := fun q =>
       eq_zero_of_isZero_addCommGrp hzeroAb q
     exact smul_extendScalars_eq_zero_of_forall_eq_zero (f.stalkMap x').hom _ hp t z
 
@@ -884,11 +886,11 @@ germ of `n` (`Stacks.ModuleSkyscraper.germ_smul'`), so it is enough to annihilat
 stalk as `𝒪_{X',x'} ⊗_{𝒪_{X,f x'}} (i_*M)_{f x'}` and
 `AlgebraicGeometry.smul_extendScalars_stalk_pushforward_eq_zero` annihilates it. -/
 public theorem kernelAnnihilatesPullbackPushforward_of_isPullback (sq : IsPullback i' g f i)
-    [IsClosedImmersion i] : KernelAnnihilatesPullbackPushforward i' f i := by
+    [AlgebraicGeometry.IsClosedImmersion i] : KernelAnnihilatesPullbackPushforward i' f i := by
   intro M U a ha n
   refine TopCat.Presheaf.section_ext
     ((SheafOfModules.toSheaf X'.ringCatSheaf).obj
-      ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj M))) U _ _ ?_
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M))) U _ _ ?_
   intro x' hx'
   have ht : ∀ (w : Z') (h : i'.base w = x'),
       (i'.stalkMap w).hom ((X'.presheaf.stalkCongr (Inseparable.of_eq h)).inv.hom
@@ -902,11 +904,11 @@ public theorem kernelAnnihilatesPullbackPushforward_of_isPullback (sq : IsPullba
     simp only [CommRingCat.comp_apply] at h2
     exact h2.trans (by rw [ha]; exact map_zero _)
   have key : ∀ y : (Stacks.ModuleSkyscraper.modulesStalkFunctor X' x').obj
-      ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj M)),
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M)),
       (X'.presheaf.germ U x' hx').hom a • y = 0 := by
     intro y
     set e := (Stacks.ModuleSkyscraper.pullbackStalkIso f x').app
-      ((Scheme.Modules.pushforward i).obj M) with he
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) with he
     obtain ⟨z, rfl⟩ : ∃ z, (ConcreteCategory.hom e.hom) z = y :=
       ⟨(ConcreteCategory.hom e.inv) y, CategoryTheory.Iso.inv_hom_id_apply e y⟩
     have hcore := smul_extendScalars_stalk_pushforward_eq_zero sq M x'
@@ -916,7 +918,7 @@ public theorem kernelAnnihilatesPullbackPushforward_of_isPullback (sq : IsPullba
       ((congrArg (fun q => (ConcreteCategory.hom e.hom) q) hcore).trans (map_zero _))
   refine Eq.trans ?_ (map_zero _).symm
   exact (Stacks.ModuleSkyscraper.germ_smul' (R := X'.presheaf)
-    ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pushforward i).obj M)).val x' U hx'
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M)).val x' U hx'
     a n).trans (key _)
 
 /-- **The flat case of Stacks 0E23.** For a cartesian square
@@ -940,14 +942,14 @@ map of Stacks 08HY, because
 `AlgebraicGeometry.isPseudoCoherentFromAfterPushforward_baseChange_of_iso` uses 0E23 only
 through its isomorphism class. -/
 public theorem nonempty_derivedPullbackPushforwardIso (sq : IsPullback i' g f i)
-    [IsClosedImmersion i] [Flat f] (K : DerivedCategory Z.Modules) :
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Flat f] (K : DerivedCategory Z.Modules) :
     Nonempty ((derivedPullback f.toLRSHom.toShHom).obj
         ((derivedPushforward i.toLRSHom.toShHom).obj K) ≅
       (derivedPushforward i'.toLRSHom.toShHom).obj
         ((derivedPullback g.toLRSHom.toShHom).obj K)) :=
-  have : IsClosedImmersion i' :=
-    MorphismProperty.of_isPullback sq.flip ‹IsClosedImmersion i›
-  have : Flat g := MorphismProperty.of_isPullback sq ‹Flat f›
+  have : AlgebraicGeometry.IsClosedImmersion i' :=
+    MorphismProperty.of_isPullback sq.flip ‹AlgebraicGeometry.IsClosedImmersion i›
+  have : AlgebraicGeometry.Flat g := MorphismProperty.of_isPullback sq ‹AlgebraicGeometry.Flat f›
   ⟨(derivedBaseChangeIsoOfIso (baseChangeIsoOfKernelAnnihilates sq.w
     (kernelAnnihilatesPullbackPushforward_of_isPullback sq))).app K⟩
 
@@ -956,9 +958,9 @@ two sides are isomorphic.** This is
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_baseChange` with the
 invertibility of the canonical base change map of Stacks 08HY replaced by the isomorphism it
 produces, which is all the proof uses. -/
-public theorem isPseudoCoherentFromAfterPushforward_baseChange_of_iso {U W P P' : Scheme.{u}}
+public theorem isPseudoCoherentFromAfterPushforward_baseChange_of_iso {U W P P' : AlgebraicGeometry.Scheme.{u}}
     (i₀ : U ⟶ P) (e : W ⟶ P') (wU : W ⟶ U) (q : P' ⟶ P)
-    [IsClosedImmersion i₀] [IsClosedImmersion e] (F : DerivedCategory U.Modules) (m : ℤ)
+    [AlgebraicGeometry.IsClosedImmersion i₀] [AlgebraicGeometry.IsClosedImmersion e] (F : DerivedCategory U.Modules) (m : ℤ)
     (hF : Scheme.Modules.IsPseudoCoherentFromAfterPushforward i₀ F m)
     (eBC : (derivedPullback q.toLRSHom.toShHom).obj
         ((derivedPushforward i₀.toLRSHom.toShHom).obj F) ≅
@@ -975,11 +977,11 @@ public theorem isPseudoCoherentFromAfterPushforward_baseChange_of_iso {U W P P' 
   exact (isPseudoCoherentFromAfterPushforward_iff_derivedPushforward e _ m).mpr (h3.of_iso eBC)
 
 /-- The base change of a flat morphism to affine space is flat. -/
-private theorem flat_affineSpace_map_resLE {S S' : Scheme.{u}} (g : S' ⟶ S) [Flat g]
+private theorem flat_affineSpace_map_resLE {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.Flat g]
     (V : S.Opens) (V' : S'.Opens) (hV' : V' ≤ g ⁻¹ᵁ V) (ι : Type u) :
-    Flat (AffineSpace.map ι (g.resLE V V' hV')) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat)
-    (AffineSpace.isPullback_map (n := ι) (g.resLE V V' hV')).flip inferInstance
+    AlgebraicGeometry.Flat (AlgebraicGeometry.AffineSpace.map ι (g.resLE V V' hV')) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat)
+    (AlgebraicGeometry.AffineSpace.isPullback_map (n := ι) (g.resLE V V' hV')).flip inferInstance
 
 /-- **Base change of relative pseudo-coherence along a flat morphism.** Let `f : X ⟶ S` be
 locally of finite type, let `E` be an object of `D(𝒪_X)` which is `m`-pseudo-coherent relative to
@@ -998,54 +1000,54 @@ The covers, the chart geometry and the identification of the restricted derived 
 ones of Stacks 09UR. -/
 @[sga "6 III 1.10" "partial", sga "6 III 1.8" "special case"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_derivedPullback_of_flat
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f] [Flat g]
-    (E : DerivedCategory X.Modules) (m : ℤ) (hE : f.IsPseudoCoherentFrom E m) :
-    (pullback.snd f g).IsPseudoCoherentFrom
-      ((derivedPullback (pullback.fst f g).toLRSHom.toShHom).obj E) m := by
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat g]
+    (E : DerivedCategory X.Modules) (m : ℤ) (hE : (Hom.IsPseudoCoherentFrom f E m)) :
+    (Hom.IsPseudoCoherentFrom (pullback.snd f g)
+      ((derivedPullback (pullback.fst f g).toLRSHom.toShHom).obj E) m) := by
   classical
   refine ⟨Σ V : S.affineOpens, {V' : S'.affineOpens // V'.val ≤ g ⁻¹ᵁ V.val}, fun a => a.2.val,
     ?_, fun a => ?_⟩
   · refine le_antisymm le_top fun y _ => ?_
     obtain ⟨V₀, hV₀, hyV₀, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := (⊤ : S.Opens)) trivial
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := (⊤ : S.Opens)) trivial
     obtain ⟨V'₀, hV'₀, hyV'₀, hV'sub⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := S') (x := y) (U := g ⁻¹ᵁ V₀) hyV₀
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S') (x := y) (U := g ⁻¹ᵁ V₀) hyV₀
     exact Opens.mem_iSup.mpr ⟨⟨⟨V₀, hV₀⟩, ⟨⟨V'₀, hV'₀⟩, hV'sub⟩⟩, hyV'₀⟩
   · set V : S.affineOpens := a.1 with hV
     set V' : S'.affineOpens := a.2.val with hV'def
     have hV' : V'.val ≤ g ⁻¹ᵁ V.val := a.2.property
-    have : IsAffine (V.val : Scheme.{u}) := V.property
-    have : IsAffine (V'.val : Scheme.{u}) := V'.property
+    have : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+    have : AlgebraicGeometry.IsAffine (V'.val : AlgebraicGeometry.Scheme.{u}) := V'.property
     refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val},
       fun p => ⟨pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val,
-        have : IsAffine (p.val.val : Scheme.{u}) := p.val.property
+        have : AlgebraicGeometry.IsAffine (p.val.val : AlgebraicGeometry.Scheme.{u}) := p.val.property
         isAffineOpen_inf_preimage f g p.property hV'⟩, ?_, fun p => ?_⟩
     · refine le_antisymm (iSup_le fun p => inf_le_right) fun z hz => ?_
       have hxy : f.base ((pullback.fst f g).base z) = g.base ((pullback.snd f g).base z) := by
-        simpa [Scheme.Hom.comp_base] using
-          congrArg (fun k : pullback f g ⟶ S => k.base z) (pullback.condition (f := f) (g := g))
+        simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using
+          congrArg (fun k : Limits.pullback f g ⟶ S => k.base z) (pullback.condition (f := f) (g := g))
       have hfxV : f.base ((pullback.fst f g).base z) ∈ V.val := hxy ▸ hV' hz
       obtain ⟨U₀, hU₀, hzU₀, hU₀sub⟩ :=
-        exists_isAffineOpen_mem_and_subset (X := X) (x := (pullback.fst f g).base z)
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := (pullback.fst f g).base z)
           (U := f ⁻¹ᵁ V.val) hfxV
       exact Opens.mem_iSup.mpr ⟨⟨⟨U₀, hU₀⟩, hU₀sub⟩, ⟨hzU₀, hz⟩⟩
     · obtain ⟨n, i₀, hi, hio, hafter⟩ :=
         Scheme.Hom.isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom f hE p.val V p.property
-      have : IsClosedImmersion i₀ := hi
+      have : AlgebraicGeometry.IsClosedImmersion i₀ := hi
       obtain ⟨e, he, hebase, hSq⟩ :=
         exists_isClosedImmersion_baseChange_affineSpace f g p.property hV' (ULift.{u}
             (Fin n)) i₀ hio
-      have : IsClosedImmersion e := he
+      have : AlgebraicGeometry.IsClosedImmersion e := he
       have := flat_affineSpace_map_resLE g V.val V'.val hV' (ULift.{u} (Fin n))
       have hbase := isPseudoCoherentFromAfterPushforward_baseChange_of_iso i₀ e
-        ((pullback.fst f g).resLE p.val.val _ inf_le_left) (AffineSpace.map (ULift.{u} (Fin n))
+        ((pullback.fst f g).resLE p.val.val _ inf_le_left) (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))
           (g.resLE V.val V'.val hV')) _ m hafter
         (Classical.choice (nonempty_derivedPullbackPushforwardIso hSq.flip _))
       refine ⟨inf_le_right, n, e, he, hebase, hbase.of_iso e ?_⟩
       exact (Scheme.Modules.openRestrictionDerivedPullbackIso
-        (pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val : (pullback f g).Opens).ι
+        (pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val : (Limits.pullback f g).Opens).ι
         (pullback.fst f g) p.val.val.ι ((pullback.fst f g).resLE p.val.val _ inf_le_left)
-        (Scheme.Hom.resLE_comp_ι (pullback.fst f g) inf_le_left).symm E).symm
+        (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (pullback.fst f g) inf_le_left).symm E).symm
 
 end FlatBaseChange
 
@@ -1054,18 +1056,18 @@ end FlatBaseChange
 /-- **The affine case of Stacks 09US, with the morphism factored through a flat chart.**
 Stacks 09UU moves the conclusion along the closed immersion `i`, the composition isomorphism
 splits `L(i ≫ p)^*` as `Li^* ∘ Lp^*`, and what is left is the affine core. -/
-private theorem isPseudoCoherentFrom_derivedPullback_of_flatChart {U V W Z : Scheme.{u}}
-    [IsAffine U] [IsAffine V] [IsAffine W] [IsAffine Z] (g₀ : V ⟶ W) [LocallyOfFiniteType g₀]
-    (i : U ⟶ Z) [IsClosedImmersion i] (p : Z ⟶ V) [Flat p] [LocallyOfFinitePresentation p]
+private theorem isPseudoCoherentFrom_derivedPullback_of_flatChart {U V W Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine Z] (g₀ : V ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType g₀]
+    (i : U ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] (p : Z ⟶ V) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p]
     (E₀ : DerivedCategory V.Modules) (m : ℤ) (hO : PseudoCoherent (i ≫ p))
-    (hG : (p ≫ g₀).IsPseudoCoherentFrom ((derivedPullback p.toLRSHom.toShHom).obj E₀) m) :
-    ((i ≫ p) ≫ g₀).IsPseudoCoherentFrom
-      ((derivedPullback (i ≫ p).toLRSHom.toShHom).obj E₀) m := by
+    (hG : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (p ≫ g₀) ((derivedPullback p.toLRSHom.toShHom).obj E₀) m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom ((i ≫ p) ≫ g₀)
+      ((derivedPullback (i ≫ p).toLRSHom.toShHom).obj E₀) m) := by
   have := hO
   refine (Scheme.Hom.isPseudoCoherentFrom_congr_hom (Category.assoc i p g₀) _ m).mp ?_
   refine (Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforwardRelative i (p ≫ g₀) _ m).mpr ?_
   have hs : i.toLRSHom.toShHom ≫ p.toLRSHom.toShHom = (i ≫ p).toLRSHom.toShHom := by
-    simp only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom]
   refine Scheme.Hom.IsPseudoCoherentFrom.of_iso _
     (isPseudoCoherentFrom_derivedPushforward_derivedPullback i (p ≫ g₀)
       (pseudoCoherent_appTop_of_comp i p hO) _ m hG) ?_
@@ -1078,8 +1080,8 @@ private theorem isPseudoCoherentFrom_derivedPullback_of_flatChart {U V W Z : Sch
 /-- **Tor independence at an affine-space chart over a flat morphism.** The base change of a flat
 morphism to affine space is flat, so every closed immersion of a chart is Tor independent from
 it. -/
-private theorem chartTorIndependence_of_flat {V W A : Scheme.{u}} (g₀ : V ⟶ W) (r : A ⟶ W)
-    [Flat r] : g₀.ChartTorIndependence r := by
+private theorem chartTorIndependence_of_flat {V W A : AlgebraicGeometry.Scheme.{u}} (g₀ : V ⟶ W) (r : A ⟶ W)
+    [AlgebraicGeometry.Flat r] : (AlgebraicGeometry.Scheme.Hom.ChartTorIndependence g₀ r) := by
   intro T T' hT' U hUT n j _ _
   have := flat_affineSpace_map_resLE r T.val T'.val hT' (ULift.{u} (Fin n))
   exact torIndependent_of_flat_right j _
@@ -1087,13 +1089,13 @@ private theorem chartTorIndependence_of_flat {V W A : Scheme.{u}} (g₀ : V ⟶ 
 /-- **The affine case of Stacks 09US, given a flat, locally finitely presented chart.**
 Stacks 09UR transports the hypothesis on `E₀` to the base change `V ×_W A`, and Stacks 09UT turns
 relative `m`-pseudo-coherence over `A` into relative `m`-pseudo-coherence over `W`. -/
-private theorem isPseudoCoherentFrom_derivedPullback_of_chart {U V W A : Scheme.{u}} [IsAffine U]
-    [IsAffine V] [IsAffine W] (g₀ : V ⟶ W) [LocallyOfFiniteType g₀] (r : A ⟶ W) [Flat r]
-    [LocallyOfFinitePresentation r] [IsAffine (pullback g₀ r)] (i : U ⟶ pullback g₀ r)
-    [IsClosedImmersion i] (E₀ : DerivedCategory V.Modules) (m : ℤ)
-    (hO : PseudoCoherent (i ≫ pullback.fst g₀ r)) (hE₀ : g₀.IsPseudoCoherentFrom E₀ m) :
-    ((i ≫ pullback.fst g₀ r) ≫ g₀).IsPseudoCoherentFrom
-      ((derivedPullback (i ≫ pullback.fst g₀ r).toLRSHom.toShHom).obj E₀) m := by
+private theorem isPseudoCoherentFrom_derivedPullback_of_chart {U V W A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] (g₀ : V ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType g₀] (r : A ⟶ W) [AlgebraicGeometry.Flat r]
+    [AlgebraicGeometry.LocallyOfFinitePresentation r] [AlgebraicGeometry.IsAffine (Limits.pullback g₀ r)] (i : U ⟶ Limits.pullback g₀ r)
+    [AlgebraicGeometry.IsClosedImmersion i] (E₀ : DerivedCategory V.Modules) (m : ℤ)
+    (hO : PseudoCoherent (i ≫ pullback.fst g₀ r)) (hE₀ : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom g₀ E₀ m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom ((i ≫ pullback.fst g₀ r) ≫ g₀)
+      ((derivedPullback (i ≫ pullback.fst g₀ r).toLRSHom.toShHom).obj E₀) m) := by
   refine isPseudoCoherentFrom_derivedPullback_of_flatChart g₀ i (pullback.fst g₀ r) E₀ m hO ?_
   refine (Scheme.Hom.isPseudoCoherentFrom_congr_hom
     (pullback.condition (f := g₀) (g := r)) _ m).mpr ?_
@@ -1102,18 +1104,18 @@ private theorem isPseudoCoherentFrom_derivedPullback_of_chart {U V W A : Scheme.
 
 /-- **The affine case of Stacks 09US.** Affine `d`-space over `V` is the base change of affine
 `d`-space over `W` along `g₀`, which supplies the chart. -/
-private theorem isPseudoCoherentFrom_derivedPullback_affine {U V W : Scheme.{u}} [IsAffine U]
-    [IsAffine V] [IsAffine W] (f₀ : U ⟶ V) (g₀ : V ⟶ W) [LocallyOfFiniteType g₀]
+private theorem isPseudoCoherentFrom_derivedPullback_affine {U V W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] (f₀ : U ⟶ V) (g₀ : V ⟶ W) [AlgebraicGeometry.LocallyOfFiniteType g₀]
     (E₀ : DerivedCategory V.Modules) (m : ℤ)
-    (hO : PseudoCoherent f₀) (hE₀ : g₀.IsPseudoCoherentFrom E₀ m) :
-    (f₀ ≫ g₀).IsPseudoCoherentFrom ((derivedPullback f₀.toLRSHom.toShHom).obj E₀) m := by
+    (hO : PseudoCoherent f₀) (hE₀ : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom g₀ E₀ m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (f₀ ≫ g₀) ((derivedPullback f₀.toLRSHom.toShHom).obj E₀) m) := by
   have := hO
   obtain ⟨d, i₀, hclosed, hbase⟩ := exists_isClosedImmersion_affineSpace f₀
   have := hclosed
-  have : Flat (𝔸(ULift.{u} (Fin d); W) ↘ W) := flat_affineSpace (ULift.{u} (Fin d)) W
-  have hpb := (AffineSpace.isPullback_map (n := ULift.{u} (Fin d)) g₀).flip
-  have : IsAffine (pullback g₀ (𝔸(ULift.{u} (Fin d); W) ↘ W)) :=
-    IsAffine.of_isIso hpb.isoPullback.symm.hom
+  have : AlgebraicGeometry.Flat (𝔸(ULift.{u} (Fin d); W) ↘ W) := flat_affineSpace (ULift.{u} (Fin d)) W
+  have hpb := (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin d)) g₀).flip
+  have : AlgebraicGeometry.IsAffine (Limits.pullback g₀ (𝔸(ULift.{u} (Fin d); W) ↘ W)) :=
+    AlgebraicGeometry.IsAffine.of_isIso hpb.isoPullback.symm.hom
   have hbase' : (i₀ ≫ hpb.isoPullback.hom) ≫
       pullback.fst g₀ (𝔸(ULift.{u} (Fin d); W) ↘ W) = f₀ := by
     rw [Category.assoc, hpb.isoPullback_hom_fst]
@@ -1127,63 +1129,63 @@ private theorem isPseudoCoherentFrom_derivedPullback_affine {U V W : Scheme.{u}}
 /-- Relative `m`-pseudo-coherence may be checked on affine charts chosen near each point: the
 affine opens of the base cover the base, and for a fixed base chart the affine opens carrying the
 pair condition cover its inverse image. -/
-private theorem isPseudoCoherentFrom_of_exists_affinePair {X S : Scheme.{u}} (q : X ⟶ S)
-    [LocallyOfFiniteType q] (F : DerivedCategory X.Modules) (m : ℤ)
+private theorem isPseudoCoherentFrom_of_exists_affinePair {X S : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType q] (F : DerivedCategory X.Modules) (m : ℤ)
     (h : ∀ (W : S.affineOpens) (x : X), q.base x ∈ W.val →
       ∃ U : X.affineOpens, x ∈ U.val ∧ ∃ hUW : U.val ≤ q ⁻¹ᵁ W.val,
-        q.IsPseudoCoherentFromOnAffinePair F m U W hUW) :
-    q.IsPseudoCoherentFrom F m := by
-  refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun W => ?_⟩
+        (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair q F m U W hUW)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom q F m) := by
+  refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun W => ?_⟩
   refine ⟨{U : X.affineOpens // ∃ hUW : U.val ≤ q ⁻¹ᵁ W.val,
-    q.IsPseudoCoherentFromOnAffinePair F m U W hUW}, fun U => U.val, ?_, fun U => U.property⟩
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair q F m U W hUW)}, fun U => U.val, ?_, fun U => U.property⟩
   refine le_antisymm (iSup_le fun U => U.property.choose) fun x hx => ?_
   obtain ⟨U, hxU, hU⟩ := h W x hx
   exact Opens.mem_iSup.mpr ⟨⟨U, hU⟩, hxU⟩
 
 /-- Restricting a derived pullback to a chart `U ≤ f ⁻¹ᵁ V` is the derived pullback of the
 restriction to `V` along the restricted morphism. -/
-private def restrictDerivedPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens)
+private def restrictDerivedPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) (E : DerivedCategory Y.Modules) :
-    (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
         ((derivedPullback f.toLRSHom.toShHom).obj E) ≅
       (derivedPullback (f.resLE V U hUV).toLRSHom.toShHom).obj
-        ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj E) :=
   Scheme.Modules.openRestrictionDerivedPullbackIso U.ι f V.ι (f.resLE V U hUV)
-    (Scheme.Hom.resLE_comp_ι f hUV).symm E
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm E
 
 /-- **Stacks 09US is affine-local.** It suffices to know the statement for a chain `U ⟶ V ⟶ W` of
 affine schemes: the covers, the chart geometry and Stacks 09UJ are discharged here. -/
-private theorem isPseudoCoherentFrom_derivedPullback_of_affine {X Y S : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ S) [PseudoCoherent f] [LocallyOfFiniteType g] (E : DerivedCategory Y.Modules)
-    (m : ℤ) (hE : g.IsPseudoCoherentFrom E m)
-    (haffine : ∀ (U V W : Scheme.{u}) [IsAffine U] [IsAffine V] [IsAffine W] (f₀ : U ⟶ V)
-      (g₀ : V ⟶ W) [PseudoCoherent f₀] [LocallyOfFiniteType g₀]
-      (E₀ : DerivedCategory V.Modules), g₀.IsPseudoCoherentFrom E₀ m →
-      (f₀ ≫ g₀).IsPseudoCoherentFrom ((derivedPullback f₀.toLRSHom.toShHom).obj E₀) m) :
-    (f ≫ g).IsPseudoCoherentFrom ((derivedPullback f.toLRSHom.toShHom).obj E) m := by
+private theorem isPseudoCoherentFrom_derivedPullback_of_affine {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ S) [PseudoCoherent f] [AlgebraicGeometry.LocallyOfFiniteType g] (E : DerivedCategory Y.Modules)
+    (m : ℤ) (hE : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom g E m))
+    (haffine : ∀ (U V W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] (f₀ : U ⟶ V)
+      (g₀ : V ⟶ W) [PseudoCoherent f₀] [AlgebraicGeometry.LocallyOfFiniteType g₀]
+      (E₀ : DerivedCategory V.Modules), (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom g₀ E₀ m) →
+      (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (f₀ ≫ g₀) ((derivedPullback f₀.toLRSHom.toShHom).obj E₀) m)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (f ≫ g) ((derivedPullback f.toLRSHom.toShHom).obj E) m) := by
   refine isPseudoCoherentFrom_of_exists_affinePair (f ≫ g) _ m fun W x hx => ?_
   have hfx : f.base x ∈ g ⁻¹ᵁ W.val := hx
-  obtain ⟨V, hV, hfxV, hVW⟩ := exists_isAffineOpen_mem_and_subset (X := Y) (x := f.base x)
+  obtain ⟨V, hV, hfxV, hVW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := f.base x)
     (U := g ⁻¹ᵁ W.val) hfx
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := x)
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x)
     (U := f ⁻¹ᵁ V) hfxV
   have hVW' : V ≤ g ⁻¹ᵁ W.val := hVW
   have hUV' : U ≤ f ⁻¹ᵁ V := hUV
   have hUW : U ≤ (f ≫ g) ⁻¹ᵁ W.val := by
-    rw [Scheme.Hom.comp_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
     exact hUV'.trans (f.preimage_mono hVW')
-  have hUa : IsAffine (U : Scheme.{u}) := hU
-  have hVa : IsAffine (V : Scheme.{u}) := hV
-  have hWa : IsAffine (W.val : Scheme.{u}) := W.property
+  have hUa : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
+  have hVa : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  have hWa : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
   have hgr := locallyOfFiniteType_resLE g W.val V hVW'
   refine ⟨⟨U, hU⟩, hxU, hUW, ?_⟩
   refine isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom_resLE (f ≫ g) _ m
     ⟨U, hU⟩ W hUW ?_
   have hmor : f.resLE V U hUV' ≫ g.resLE W.val V hVW' = (f ≫ g).resLE W.val U hUW := by
-    rw [Scheme.Hom.resLE_comp_resLE]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
   refine (Scheme.Hom.isPseudoCoherentFrom_congr_hom hmor _ m).mp ?_
   refine Scheme.Hom.IsPseudoCoherentFrom.of_iso _
-    (haffine (U : Scheme.{u}) (V : Scheme.{u}) (W.val : Scheme.{u}) (f.resLE V U hUV')
+    (haffine (U : AlgebraicGeometry.Scheme.{u}) (V : AlgebraicGeometry.Scheme.{u}) (W.val : AlgebraicGeometry.Scheme.{u}) (f.resLE V U hUV')
       (g.resLE W.val V hVW') _
       (Scheme.Hom.IsPseudoCoherentFrom.resLE g E m V W.val hVW' hE))
     (restrictDerivedPullbackIso f U V hUV' E).symm
@@ -1203,10 +1205,10 @@ through Stacks 09UR, is at a square whose horizontal morphism is flat — it is
 `AlgebraicGeometry.AffineSpace.map` of a restriction of the flat projection `𝔸ᵈ_W ⟶ W` — and that
 case of 0E23 is `AlgebraicGeometry.nonempty_derivedPullbackPushforwardIso`, proved in this file. -/
 @[stacks 09US]
-public theorem Scheme.Hom.isPseudoCoherentFrom_comp_derivedPullback {X Y S : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ S) [PseudoCoherent f] [LocallyOfFiniteType g] (E : DerivedCategory Y.Modules)
-    (m : ℤ) (hE : g.IsPseudoCoherentFrom E m) :
-    (f ≫ g).IsPseudoCoherentFrom ((derivedPullback f.toLRSHom.toShHom).obj E) m := by
+public theorem Scheme.Hom.isPseudoCoherentFrom_comp_derivedPullback {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ S) [PseudoCoherent f] [AlgebraicGeometry.LocallyOfFiniteType g] (E : DerivedCategory Y.Modules)
+    (m : ℤ) (hE : (Hom.IsPseudoCoherentFrom g E m)) :
+    (Hom.IsPseudoCoherentFrom (f ≫ g) ((derivedPullback f.toLRSHom.toShHom).obj E) m) := by
   refine isPseudoCoherentFrom_derivedPullback_of_affine f g E m hE ?_
   intro U V W _ _ _ f₀ g₀ hf₀ _ E₀ hE₀
   exact isPseudoCoherentFrom_derivedPullback_affine f₀ g₀ E₀ m hf₀ hE₀
@@ -1214,3 +1216,4 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_comp_derivedPullback {X Y S : Sch
 end AlgebraicGeometry
 
 end
+end Stacks

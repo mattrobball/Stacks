@@ -91,7 +91,7 @@ radical is a unit.
 
 namespace Stacks.AdicCompletion.QuotientDescent
 
-open Submodule _root_.AdicCompletion
+open Submodule _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 section
 
@@ -275,7 +275,7 @@ adic completeness, Noetherian ring, quotient ring
 complete and `A/I` is `J`-adically complete, then `A` is `J`-adically complete. -/
 @[stacks 0DYC "The hypothesis on `A/I` is stated along the ideal `J` of the base ring `A`,
 Mathlib's normal form via `IsAdicComplete.map_algebraMap_iff`. See the module docstring."]
-public theorem IsAdicComplete.of_quotient {A : Type*} [CommRing A] [IsNoetherianRing A]
+public theorem _root_.Stacks.IsAdicComplete.of_quotient {A : Type*} [CommRing A] [IsNoetherianRing A]
     (I J : Ideal A) [IsAdicComplete I A] (hJ : IsAdicComplete J (A ⧸ I)) :
     IsAdicComplete J A :=
   Stacks.AdicCompletion.QuotientDescent.solution I J hJ

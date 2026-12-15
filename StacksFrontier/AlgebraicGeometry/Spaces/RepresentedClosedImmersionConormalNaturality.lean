@@ -23,15 +23,17 @@ isomorphism of Stacks 09RR.
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
@@ -120,7 +122,7 @@ theorem zariskiReadingPullbackHom_square_yonedaSpaceMap (w : j' ≫ b = a ≫ j)
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackHom j).app N) ≫
         (zariskiReadingPullbackHom a).app ((modulePullback B S hS (yonedaSpaceMap j)).obj N) ≫
         (zariskiReadingFunctor Z').map
@@ -128,7 +130,7 @@ theorem zariskiReadingPullbackHom_square_yonedaSpaceMap (w : j' ≫ b = a ≫ j)
             (yonedaSpaceMap j) (yonedaSpaceMap b) hsq).hom.app N) =
       (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj N)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
             ((zariskiReadingPullbackHom b).app N) ≫
         (zariskiReadingPullbackHom j').app ((modulePullback B S hS (yonedaSpaceMap b)).obj N) :=
   (congrArg (fun k => _ ≫ k ≫ _)
@@ -232,7 +234,7 @@ private theorem conormalSquare_step0
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
       (zariskiReadingPullbackHom a).app ((conormalAlgebra B S hS (yonedaSpaceMap j)).piece 1) ≫
           ((zariskiReadingFunctor Z').map
@@ -248,7 +250,7 @@ private theorem conormalSquare_step0
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   have hA : (zariskiReadingFunctor Z').map
       (conormalAlgebraPieceSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
@@ -289,7 +291,7 @@ private theorem conormalSquare_step1
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
       ((zariskiReadingPullbackHom a).app ((conormalAlgebra B S hS (yonedaSpaceMap j)).piece 1) ≫
           (zariskiReadingFunctor Z').map
@@ -305,7 +307,7 @@ private theorem conormalSquare_step1
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   refine (congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) (Category.assoc _ _ _)))).trans ?_
@@ -328,9 +330,9 @@ private theorem conormalSquare_step2
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
           (zariskiReadingPullbackHom a).app
           ((modulePullback B S hS (yonedaSpaceMap j)).obj
@@ -346,7 +348,7 @@ private theorem conormalSquare_step2
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   have hn := zariskiReadingPullbackHom_naturality_yonedaSpaceMap a
     (conormalAlgebraPieceOneIso j).hom
@@ -355,7 +357,7 @@ private theorem conormalSquare_step2
 omit [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)] in
 private theorem conormalSquare_step3
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j)) :
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
         (zariskiReadingPullbackHom a).app
         ((modulePullback B S hS (yonedaSpaceMap j)).obj
@@ -371,9 +373,9 @@ private theorem conormalSquare_step3
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
           ((zariskiReadingPullbackHom a).app
           ((modulePullback B S hS (yonedaSpaceMap j)).obj
@@ -389,7 +391,7 @@ private theorem conormalSquare_step3
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   refine (Category.assoc _ _ _).trans ?_
   exact congrArg (_ ≫ ·) (Category.assoc _ _ _).symm
@@ -398,7 +400,7 @@ private theorem conormalSquare_step4
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
         ((zariskiReadingPullbackHom a).app
         ((modulePullback B S hS (yonedaSpaceMap j)).obj
@@ -414,18 +416,18 @@ private theorem conormalSquare_step4
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
           (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingPullbackHom b).app
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
           (zariskiReadingPullbackHom j').app
@@ -438,22 +440,22 @@ private theorem conormalSquare_step4
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   have hM := zariskiReadingPullbackHom_square_yonedaSpaceMap j j' a b
     (yoneda.map_injective (congrArg (fun f => f.hom) hsq)) hsq hsq comm
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
-  have hz : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+  have hz : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
       ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
       (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
       ((zariskiReadingPullbackHom j).app
       (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) = 𝟙 _ :=
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).symm.trans
-      ((congrArg (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).symm.trans
+      ((congrArg (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         (zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
             (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv_hom_id).trans
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_id _))
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_id _))
   have h5 : (zariskiReadingPullbackHom a).app
       ((modulePullback B S hS (yonedaSpaceMap j)).obj
       (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
@@ -461,13 +463,13 @@ private theorem conormalSquare_step4
       ((modulePullbackSquareCompIso B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
       (yonedaSpaceMap j) (yonedaSpaceMap b) hsq).hom.app
       (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
       ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
       (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
       (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
       ((zariskiReadingFunctor T).obj
       (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
       ((zariskiReadingPullbackHom b).app
       (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
       (zariskiReadingPullbackHom j').app
@@ -481,15 +483,15 @@ private theorem conormalSquare_step5
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
         ((zariskiReadingFunctor T).obj
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingPullbackHom b).app
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
         (zariskiReadingPullbackHom j').app
@@ -502,18 +504,18 @@ private theorem conormalSquare_step5
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
           (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingPullbackHom b).app
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
           ((zariskiReadingPullbackHom j').app
@@ -526,7 +528,7 @@ private theorem conormalSquare_step5
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   refine congrArg (_ ≫ ·) ?_
   refine (Category.assoc _ _ _).trans ?_
@@ -538,15 +540,15 @@ private theorem conormalSquare_step6
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
         ((zariskiReadingFunctor T).obj
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingPullbackHom b).app
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
         ((zariskiReadingPullbackHom j').app
@@ -559,21 +561,21 @@ private theorem conormalSquare_step6
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
           (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingPullbackHom b).app
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingFunctor T').map
           (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
           (yonedaSpaceMap j) (yonedaSpaceMap b) hsq)) ≫
@@ -582,7 +584,7 @@ private theorem conormalSquare_step6
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   have hn := zariskiReadingPullbackHom_naturality_yonedaSpaceMap j'
       (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j)
@@ -593,18 +595,18 @@ private theorem conormalSquare_step7
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
         ((zariskiReadingFunctor T).obj
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingPullbackHom b).app
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingFunctor T').map
         (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j)
         (yonedaSpaceMap b) hsq)) ≫
@@ -613,33 +615,33 @@ private theorem conormalSquare_step7
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
           (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           ((zariskiReadingFunctor T).obj
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingPullbackHom b).app
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingFunctor T').map
           (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
           (yonedaSpaceMap j) (yonedaSpaceMap b) hsq)) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) := by
   have hz : (zariskiReadingPullbackHom j').app
       (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules ≫
       (zariskiReadingPullbackIso j' (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
       (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
       ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
       ((zariskiReadingKernelIdealIso j').hom) :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _)
       (zariskiReadingPullbackIso j' (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
@@ -653,26 +655,26 @@ private theorem conormalSquare_step8
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
         ((zariskiReadingFunctor T).obj
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules)).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingPullbackHom b).app
         (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingFunctor T').map
         (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j)
         (yonedaSpaceMap b) hsq)) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -688,17 +690,17 @@ private theorem conormalSquare_step8
           (yonedaSpaceMap j) (yonedaSpaceMap b) hsq) ≫ (zariskiReadingKernelIdealIso j').hom) := by
   refine congrArg (fun k => _ ≫ _ ≫ _ ≫ k) ?_
   exact (congrArg (_ ≫ ·)
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map_comp _ _).symm).trans
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map_comp _ _).symm
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map_comp _ _).symm).trans
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map_comp _ _).symm
 
 omit [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j')] in
 private theorem conormalSquare_step9
     (hsq : (yonedaSpaceMap j') ≫ (yonedaSpaceMap b) = (yonedaSpaceMap a) ≫ (yonedaSpaceMap j))
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
@@ -711,9 +713,9 @@ private theorem conormalSquare_step9
         (zariskiReadingFunctor T').map
         (kernelIdealSheafSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j') (yonedaSpaceMap j)
         (yonedaSpaceMap b) hsq) ≫ (zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -736,9 +738,9 @@ omit [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j')
 private theorem conormalSquare_step10
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
@@ -750,9 +752,9 @@ private theorem conormalSquare_step10
         (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map b))).map
         ((zariskiReadingKernelIdealIso j).hom) ≫
         (Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -777,9 +779,9 @@ omit [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j')
 private theorem conormalSquare_step11
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         ((Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
@@ -793,9 +795,9 @@ private theorem conormalSquare_step11
         (Stacks.RingedSpace.pullbackFunctor
         (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map j'))).map
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -828,11 +830,11 @@ theorem zariskiReadingConormalIso_square_core
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -861,15 +863,15 @@ theorem zariskiReadingConormalIso_square_core
 
 /-- The inverse images of modules on schemes in the spellings of Mathlib and of ringed spaces
 agree on morphisms. -/
-theorem scheme_modules_pullback_map_eq_modulePullback_map {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem scheme_modules_pullback_map_eq_modulePullback_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {M N : Y.Modules} (g : M ⟶ N) :
-    (Scheme.Modules.pullback f).map g =
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map g =
       (RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).map g :=
   rfl
 
 /-- The inverse image of modules on ringed spaces, along a morphism of schemes, in the two
 spellings of the morphism. -/
-theorem modulePullback_map_eq_pullbackFunctor_map {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem modulePullback_map_eq_pullbackFunctor_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {M N : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)} (g : M ⟶ N) :
     (RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).map g =
       (Stacks.RingedSpace.pullbackFunctor (ringedSpaceHom f)).map g :=
@@ -882,7 +884,7 @@ theorem zariskiReadingConormalIso_hom_eq {Z₀ T₀ : BigFppfOver B S hS} (i : Z
       (zariskiReadingFunctor Z₀).map (conormalAlgebraPieceOneIso i).hom ≫
         (zariskiReadingPullbackIso i (kernelIdealSheaf B S hS (yonedaSpaceMap i)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap i)).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map i)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map i)).map
             (zariskiReadingKernelIdealIso i).hom ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
             ((BigFppfOver.toScheme B S hS).map i)).inv :=
@@ -903,7 +905,7 @@ private theorem conormalSquare_g0
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv) :=
@@ -924,7 +926,7 @@ private theorem conormalSquare_g1
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv) =
@@ -936,7 +938,7 @@ private theorem conormalSquare_g1
           (zariskiReadingPullbackIso j'
           (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
           ((zariskiReadingKernelIdealIso j').hom)) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv :=
@@ -956,13 +958,13 @@ private theorem conormalSquare_g2
         (zariskiReadingPullbackIso j'
         (kernelIdealSheaf B S hS (yonedaSpaceMap j')).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j')).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j')).map
         ((zariskiReadingKernelIdealIso j').hom)) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv =
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -987,14 +989,14 @@ private theorem conormalSquare_g2
 private theorem conormalSquare_h0
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingConormalIso j).hom) ≫ (Stacks.Conormal.conormalBaseChangeMap comm) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom ≫
           (zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
           ((zariskiReadingKernelIdealIso j).hom) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j)).inv) ≫
@@ -1010,13 +1012,13 @@ private theorem conormalSquare_h0
           ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv) :=
-  (congrArg (fun k => (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map (k) ≫
+  (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map (k) ≫
       (Stacks.Conormal.conormalBaseChangeMap comm)) (zariskiReadingConormalIso_hom_eq j)).trans
-    (congrArg ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (congrArg ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom ≫
         (zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
         ((zariskiReadingKernelIdealIso j).hom) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j)).inv) ≫ ·)
@@ -1025,11 +1027,11 @@ private theorem conormalSquare_h0
 private theorem conormalSquare_h1
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom ≫
         (zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
         ((zariskiReadingKernelIdealIso j).hom) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j)).inv) ≫
@@ -1045,16 +1047,16 @@ private theorem conormalSquare_h1
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv) =
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
           ((zariskiReadingKernelIdealIso j).hom)) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j)).inv)) ≫
           ((RingedSpaceModuleAdjunction.modulePullback
@@ -1070,24 +1072,24 @@ private theorem conormalSquare_h1
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv) :=
   congrArg (· ≫ _)
-      (((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).trans
+      (((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).trans
     (congrArg (_ ≫ ·)
-        (((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).trans
+        (((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _).trans
       (congrArg (_ ≫ ·)
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _)))))
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map_comp _ _)))))
 
 private theorem conormalSquare_h2
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
         ((zariskiReadingKernelIdealIso j).hom)) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j)).inv)) ≫
         ((RingedSpaceModuleAdjunction.modulePullback
@@ -1102,16 +1104,16 @@ private theorem conormalSquare_h2
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv) =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
           ((zariskiReadingKernelIdealIso j).hom)) ≫
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j)).inv) ≫
           (RingedSpaceModuleAdjunction.modulePullback
@@ -1133,15 +1135,15 @@ private theorem conormalSquare_h2
 private theorem conormalSquare_h3
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
         ((zariskiReadingKernelIdealIso j).hom)) ≫
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j)).inv) ≫
         (RingedSpaceModuleAdjunction.modulePullback
@@ -1156,14 +1158,14 @@ private theorem conormalSquare_h3
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
           ((zariskiReadingKernelIdealIso j).hom)) ≫
           (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
           (Stacks.ClosedImmersion.idealSheaf
@@ -1173,7 +1175,7 @@ private theorem conormalSquare_h3
           ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv := by
-  have e : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
       ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf
       ((BigFppfOver.toScheme B S hS).map j)).inv) ≫
       (RingedSpaceModuleAdjunction.modulePullback
@@ -1197,13 +1199,13 @@ private theorem conormalSquare_h3
 private theorem conormalSquare_h4
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
         ((zariskiReadingKernelIdealIso j).hom)) ≫
         (Stacks.ClosedImmersion.pullbackCompIso (Stacks.Conormal.comm_toShHom comm)
         (Stacks.ClosedImmersion.idealSheaf
@@ -1213,9 +1215,9 @@ private theorem conormalSquare_h4
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -1232,8 +1234,8 @@ private theorem conormalSquare_h4
           ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map j')).inv := by
-  have e₁ : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
+  have e₁ : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).map
       ((zariskiReadingKernelIdealIso j).hom)) =
       (Stacks.RingedSpace.pullbackFunctor
       (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map a))).map
@@ -1261,9 +1263,9 @@ private theorem conormalSquare_h4
 private theorem conormalSquare_h5
     (comm : (BigFppfOver.toScheme B S hS).map j' ≫ (BigFppfOver.toScheme B S hS).map b =
         (BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map j) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
         ((zariskiReadingPullbackIso j (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
         (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
         ((Stacks.RingedSpace.pullbackFunctor
@@ -1279,9 +1281,9 @@ private theorem conormalSquare_h5
         ((Stacks.ClosedImmersion.idealSheafMap (Stacks.Conormal.comm_toShHom comm))) ≫
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
         ((BigFppfOver.toScheme B S hS).map j')).inv =
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingFunctor Z).map (conormalAlgebraPieceOneIso j).hom) ≫
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingPullbackIso j
           (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules
           (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).inv) ≫
@@ -1316,7 +1318,7 @@ theorem zariskiReadingConormalIso_naturality_of_comm
         (zariskiReadingFunctor Z').map
         (conormalAlgebraPieceSquareMap B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
         (yonedaSpaceMap j) (yonedaSpaceMap b) hsq 1) ≫ (zariskiReadingConormalIso j').hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingConormalIso j).hom) ≫ (Stacks.Conormal.conormalBaseChangeMap comm) :=
   ((conormalSquare_g0 j j' a b hsq).trans
       ((conormalSquare_g1 j j' a b hsq).trans (conormalSquare_g2 j j' a b hsq comm))).trans
@@ -1339,7 +1341,7 @@ theorem zariskiReadingConormalIso_naturality
         (zariskiReadingFunctor Z').map
         ((conormalAlgebraEtaleRestrictionPieceIso B S hS (yonedaSpaceMap a) (yonedaSpaceMap j')
         (yonedaSpaceMap j) (yonedaSpaceMap b) sq hb 1).hom) ≫ (zariskiReadingConormalIso j').hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map a)).map
           ((zariskiReadingConormalIso j).hom) ≫ (Stacks.Conormal.conormalBaseChangeMap comm) :=
   (congrArg (fun k => (zariskiReadingPullbackHom a).app
       ((conormalAlgebra B S hS (yonedaSpaceMap j)).piece 1) ≫ (zariskiReadingFunctor Z').map k ≫
@@ -1354,3 +1356,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

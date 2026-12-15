@@ -49,7 +49,7 @@ namespace Stacks.Cohomology.CohomologicalDescent.OfRingedToposHom
 
 universe w
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -57,7 +57,7 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 section Exact
 
@@ -74,7 +74,7 @@ theorem isIso_derivedPullbackComparison_app
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   let := HasDerivedCategory.standard
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  let := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  let := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   have : f.toModulesHom.pullbackModules.mapDerivedCategory.IsLeftDerivedFunctor
       f.toModulesHom.pullbackModules.mapDerivedCategoryFactorsh.hom
       (DerivedPullbackOfToposHom.quasiIsoTarget (Y := Y)) :=
@@ -104,9 +104,9 @@ variable [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.rin
 `N[0] ⟶ Rf_*Lf^*(N[0])` of the derived adjunction is invertible. -/
 theorem isIso_derivedUnit_app_singleFunctor_obj_of_isZero_rightDerived
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hN : IsIso ((RingedToposHom.pullbackAdjPushforwardModules f).unit.app N))
-    (hvan : haveI := RingedToposHom.pushforwardModules_additive f
-      ∀ n : ℕ, 0 < n → IsZero (((RingedToposHom.pushforwardModules f).rightDerived n).obj
+    (hN : IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit.app N))
+    (hvan : haveI := AlgebraicGeometry.RingedToposHom.pushforwardModules_additive f
+      ∀ n : ℕ, 0 < n → IsZero (((AlgebraicGeometry.RingedToposHom.pushforwardModules f).rightDerived n).obj
         (f.toModulesHom.pullbackModules.obj N))) :
     IsIso ((derivedPullbackPushforwardAdjunctionOfToposHom f).unit.app
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard
@@ -115,26 +115,26 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_of_isZero_rightDerived
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   let := HasDerivedCategory.standard
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  have := RingedToposHom.pushforwardModules_additive f
-  have : PreservesFiniteLimits (RingedToposHom.pushforwardModules f) :=
-    have : PreservesLimitsOfSize.{0, 0} (RingedToposHom.pushforwardModules f) :=
-      (RingedToposHom.pullbackAdjPushforwardModules f).rightAdjoint_preservesLimits
+  have := AlgebraicGeometry.RingedToposHom.pushforwardModules_additive f
+  have : PreservesFiniteLimits (AlgebraicGeometry.RingedToposHom.pushforwardModules f) :=
+    have : PreservesLimitsOfSize.{0, 0} (AlgebraicGeometry.RingedToposHom.pushforwardModules f) :=
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).rightAdjoint_preservesLimits
     inferInstance
   have hM := (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic
-    (RingedToposHom.pushforwardModules f) (f.toModulesHom.pullbackModules.obj N)).2 hvan
+    (AlgebraicGeometry.RingedToposHom.pushforwardModules f) (f.toModulesHom.pullbackModules.obj N)).2 hvan
   have := SheafOfModules.isGrothendieckAbelianU (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let M := (HomotopyCategory.singleFunctor
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N
   -- the degreewise unit at `N[0]` is invertible
-  have hu : IsIso ((Adjunction.mapHomologicalComplexAdjunction
-      (RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
+  have hu : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
         ((CochainComplex.singleFunctor
           (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)) := by
-    have (n : ℤ) : IsIso (((Adjunction.mapHomologicalComplexAdjunction
-        (RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
+    have (n : ℤ) : IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
           ((CochainComplex.singleFunctor
             (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)).f n) := by
-      change IsIso ((RingedToposHom.pullbackAdjPushforwardModules f).unit.app
+      change IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit.app
         (((CochainComplex.singleFunctor
           (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N).X n))
       by_cases hn : n = 0
@@ -142,7 +142,7 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_of_isZero_rightDerived
         exact (NatTrans.isIso_app_iff_of_iso _
           (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).symm).1 hN
       · have hz := HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 N n hn
-        exact hz.isIso ((RingedToposHom.pushforwardModules f).map_isZero
+        exact hz.isIso ((AlgebraicGeometry.RingedToposHom.pushforwardModules f).map_isZero
           (f.toModulesHom.pullbackModules.map_isZero hz)) _
     exact HomologicalComplex.Hom.isIso_of_components _
   have hkappa : IsIso (DerivedCategory.Qh.map
@@ -150,8 +150,8 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_of_isZero_rightDerived
     Functor.map_isIso (HomotopyCategory.quotient
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-      ((Adjunction.mapHomologicalComplexAdjunction
-        (RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).unit.app
           ((CochainComplex.singleFunctor
             (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N))
   -- the comparison map of `Rf_*` at `f^*(N[0]) ≅ (f^*N)[0]` is invertible
@@ -166,8 +166,8 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_of_isZero_rightDerived
         ((f.toModulesHom.pullbackModules.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).app
           ((CochainComplex.singleFunctor
             (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)).symm)).1 ?_
-    exact Functor.isIso_app_single_of_rightAcyclic
-      (RingedToposHom.pushforwardModules f) (derivedPushforward (X := X) (Y := Y) f)
+    exact CategoryTheory.Functor.isIso_app_single_of_rightAcyclic
+      (AlgebraicGeometry.RingedToposHom.pushforwardModules f) (derivedPushforward (X := X) (Y := Y) f)
       ((pushforwardOnHomotopy (X := X) (Y := Y) f).totalRightDerivedUnit
         DerivedCategory.Qh (sourceQuasiIso X))
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective X)

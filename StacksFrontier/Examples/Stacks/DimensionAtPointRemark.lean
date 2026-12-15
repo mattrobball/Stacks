@@ -47,7 +47,7 @@ namespace Stacks.Examples
 
 open AffineLineQuotient
 
-attribute [local instance] Stack.pointTopology
+attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
 /-- **Stacks 0DRK.** The comparison of the dimension of an algebraic stack at a point (Stacks
 0AFN) with the local Krull dimension of its space of points.
@@ -67,64 +67,64 @@ quasi-separated) locally Noetherian Deligne-Mumford stacks; for [A¹/Gₘ] over 
 points, one a specialisation of the other, |𝒳| has dimension 1 and dim_x(𝒳) = 0 at both points, \
 so the equality fails; [Spec k/Gₘ] has dimension -1 at its unique point"]
 theorem remark_0DRK :
-    (∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-      (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-      (h𝒳 : Stack.IsLocallyNoetherianStack.{u, w} B S hS 𝒳),
-      Stack.IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val → Stack.IsDecent B S hS 𝒳.val →
-      ∀ x : Stack.points B S hS 𝒳.val.val 𝒳.val.property,
-        Stack.dimensionAtPoint B S hS 𝒳 h𝒳 x =
-          Stack.dimensionSubNat
-            (topologicalKrullDimAt (Stack.points B S hS 𝒳.val.val 𝒳.val.property) x) 0) ∧
-    (∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+      (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+      (h𝒳 : AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} B S hS 𝒳),
+      AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val → AlgebraicGeometry.Stack.IsDecent B S hS 𝒳.val →
+      ∀ x : AlgebraicGeometry.Stack.points B S hS 𝒳.val.val 𝒳.val.property,
+        AlgebraicGeometry.Stack.dimensionAtPoint B S hS 𝒳 h𝒳 x =
+          AlgebraicGeometry.Stack.dimensionSubNat
+            (topologicalKrullDimAt (AlgebraicGeometry.Stack.points B S hS 𝒳.val.val 𝒳.val.property) x) 0) ∧
+    (∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (hZ : B.Contains (⊤_ Scheme.{u}))
-      (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-      (h𝒳 : Stack.IsLocallyNoetherianStack.{u, w} B S hS 𝒳),
-      Stack.IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val →
-      Stack.AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳 →
-      ∀ x : Stack.points B S hS 𝒳.val.val 𝒳.val.property,
-        Stack.dimensionAtPoint B S hS 𝒳 h𝒳 x =
-          Stack.dimensionSubNat
-            (topologicalKrullDimAt (Stack.points B S hS 𝒳.val.val 𝒳.val.property) x) 0) ∧
-    (∀ (C : BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k))),
-      (∃ 𝒳 : Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk,
+      (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+      (h𝒳 : AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} B S hS 𝒳),
+      AlgebraicGeometry.Stack.IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val →
+      AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳 →
+      ∀ x : AlgebraicGeometry.Stack.points B S hS 𝒳.val.val 𝒳.val.property,
+        AlgebraicGeometry.Stack.dimensionAtPoint B S hS 𝒳 h𝒳 x =
+          AlgebraicGeometry.Stack.dimensionSubNat
+            (topologicalKrullDimAt (AlgebraicGeometry.Stack.points B S hS 𝒳.val.val 𝒳.val.property) x) 0) ∧
+    (∀ (C : AlgebraicGeometry.BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k))),
+      (∃ 𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk,
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (affineLineQuotientStack C (Spec (.of k)) hk).p 𝒳.val.val.p)) ∧
-      ∀ (𝒳 : Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+      ∀ (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
         (_e : StacksRepresentableCFG.EquivalenceOver
           (affineLineQuotientStack C (Spec (.of k)) hk).p 𝒳.val.val.p),
-        (∃ x₀ x₁ : Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
+        (∃ x₀ x₁ : AlgebraicGeometry.Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
           x₀ ≠ x₁ ∧ (∀ x, x = x₀ ∨ x = x₁) ∧ x₁ ⤳ x₀) ∧
-        topologicalKrullDim (Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property) = 1 ∧
-        Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳 ∧
-        ∀ (h𝒳 : Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳) x,
-          Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x = 0) ∧
-    (∀ (C : BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k)))
-      (𝒳 : Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+        topologicalKrullDim (AlgebraicGeometry.Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property) = 1 ∧
+        AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳 ∧
+        ∀ (h𝒳 : AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳) x,
+          AlgebraicGeometry.Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x = 0) ∧
+    (∀ (C : AlgebraicGeometry.BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k)))
+      (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
       (_e : StacksRepresentableCFG.EquivalenceOver
         (affineLineQuotientStack C (Spec (.of k)) hk).p 𝒳.val.val.p)
-      (h𝒳 : Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳),
-      ∃ x : Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
-        Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x ≠
-          Stack.dimensionSubNat
-            (topologicalKrullDimAt (Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property)
+      (h𝒳 : AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳),
+      ∃ x : AlgebraicGeometry.Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
+        AlgebraicGeometry.Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x ≠
+          AlgebraicGeometry.Stack.dimensionSubNat
+            (topologicalKrullDimAt (AlgebraicGeometry.Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property)
               x) 0) ∧
-    (∀ (C : BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k))),
-      (∃ 𝒳 : Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk,
+    (∀ (C : AlgebraicGeometry.BigFppfSite.{u}) (k : Type u) [Field k] (hk : C.Contains (Spec (.of k))),
+      (∃ 𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk,
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (Stack.classifyingStack C hk (multiplicativeGroupOverField C hk)).val.p 𝒳.val.val.p)) ∧
-      ∀ (𝒳 : Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+          (AlgebraicGeometry.Stack.classifyingStack C hk (multiplicativeGroupOverField C hk)).val.p 𝒳.val.val.p)) ∧
+      ∀ (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
         (_e : StacksRepresentableCFG.EquivalenceOver
-          (Stack.classifyingStack C hk (multiplicativeGroupOverField C hk)).val.p 𝒳.val.val.p),
-        Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳 ∧
-        ∃ x : Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
+          (AlgebraicGeometry.Stack.classifyingStack C hk (multiplicativeGroupOverField C hk)).val.p 𝒳.val.val.p),
+        AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳 ∧
+        ∃ x : AlgebraicGeometry.Stack.points C (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property,
           (∀ y, y = x) ∧
-          ∀ h𝒳 : Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳,
-            Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x = ((-1 : ℤ) : EInt)) := by
+          ∀ h𝒳 : AlgebraicGeometry.Stack.IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒳,
+            AlgebraicGeometry.Stack.dimensionAtPoint C (Spec (.of k)) hk 𝒳 h𝒳 x = ((-1 : ℤ) : EInt)) := by
   refine ⟨fun B S hS 𝒳 h𝒳 hDM hdec x =>
-      Stack.dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack B S hS 𝒳 h𝒳 hDM
+      AlgebraicGeometry.Stack.dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack B S hS 𝒳 h𝒳 hDM
         hdec x,
     fun B S hS hZ 𝒳 h𝒳 hDM hqs x =>
-      Stack.dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack_of_quasiSeparated
+      AlgebraicGeometry.Stack.dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack_of_quasiSeparated
         B S hS hZ 𝒳 h𝒳 hDM hqs x,
     fun C k _ hk => affineLineQuotientStack_points_dimension C hk,
     fun C k _ hk 𝒳 e h𝒳 => ?_,

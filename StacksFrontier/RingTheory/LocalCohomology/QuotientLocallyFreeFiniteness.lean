@@ -80,7 +80,7 @@ theorem finite_restrictScalars_quotient_iff {A : Type u} [CommRing A] (J : Ideal
     Module.Finite A ((ModuleCat.restrictScalars (Ideal.Quotient.mk J)).obj N) ↔
       Module.Finite (A ⧸ J) N := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · exact _root_.Dualizing.finite_of_restrictScalars_finite (Ideal.Quotient.mk J) N
+  · exact Dualizing.finite_of_restrictScalars_finite (Ideal.Quotient.mk J) N
   · let : Module A (N : Type u) := Module.compHom _ (Ideal.Quotient.mk J)
     have : IsScalarTower A (A ⧸ J) (N : Type u) := ⟨fun r s x ↦ by
       change (Ideal.Quotient.mk J r * s) • x = Ideal.Quotient.mk J r • s • x

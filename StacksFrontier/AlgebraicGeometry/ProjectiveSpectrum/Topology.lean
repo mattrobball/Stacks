@@ -109,7 +109,9 @@ has `V₊(I) = {(x)}` nonempty and `y ∉ √I`.
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -118,16 +120,16 @@ variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A]
 @[stacks 00JP "Assertion (1): the sets `D₊(f)`, `f` homogeneous of positive degree, are open \
   (Mathlib's `ProjectiveSpectrum.isOpen_basicOpen`)."]
 theorem isOpen_basicOpen_of_mem {f : A} {d : ℕ} (_hf : f ∈ 𝒜 d) (_hd : 0 < d) :
-    IsOpen (basicOpen 𝒜 f : Set (ProjectiveSpectrum 𝒜)) :=
-  isOpen_basicOpen 𝒜
+    IsOpen (ProjectiveSpectrum.basicOpen 𝒜 f : Set (ProjectiveSpectrum 𝒜)) :=
+  ProjectiveSpectrum.isOpen_basicOpen 𝒜
 
 /-- For `f`, `f'` homogeneous of positive degree, `D₊(ff') = D₊(f) ∩ D₊(f')`. -/
 @[stacks 00JP "Assertion (2): `D₊(ff') = D₊(f) ∩ D₊(f')` (Mathlib's \
   `ProjectiveSpectrum.basicOpen_mul`)."]
 theorem basicOpen_mul_of_mem {f f' : A} {d d' : ℕ} (_hf : f ∈ 𝒜 d) (_hd : 0 < d)
     (_hf' : f' ∈ 𝒜 d') (_hd' : 0 < d') :
-    basicOpen 𝒜 (f * f') = basicOpen 𝒜 f ⊓ basicOpen 𝒜 f' :=
-  basicOpen_mul 𝒜 f f'
+    ProjectiveSpectrum.basicOpen 𝒜 (f * f') = ProjectiveSpectrum.basicOpen 𝒜 f ⊓ ProjectiveSpectrum.basicOpen 𝒜 f' :=
+  ProjectiveSpectrum.basicOpen_mul 𝒜 f f'
 
 /-- For `g ∈ A` with homogeneous components `gᵢ = proj i g`, the set `D(g) ∩ Proj 𝒜` of relevant
 homogeneous primes not containing `g` is `(D(g₀) ∩ Proj 𝒜) ∪ ⋃_{i ≥ 1} D₊(gᵢ)`. -/
@@ -135,13 +137,13 @@ homogeneous primes not containing `g` is `(D(g₀) ∩ Proj 𝒜) ∪ ⋃_{i ≥
   `g = ∑ gᵢ` with `gᵢ ∈ Sᵢ`; derived from Mathlib's \
   `ProjectiveSpectrum.basicOpen_eq_union_of_projection`."]
 theorem basicOpen_eq_basicOpen_proj_zero_sup_iSup (g : A) :
-    basicOpen 𝒜 g = basicOpen 𝒜 (GradedRing.proj 𝒜 0 g) ⊔
-      ⨆ (i : ℕ) (_ : 0 < i), basicOpen 𝒜 (GradedRing.proj 𝒜 i g) := by
-  have hle : ∀ i, basicOpen 𝒜 (GradedRing.proj 𝒜 i g) ≤ basicOpen 𝒜 g := fun i => by
-    rw [basicOpen_eq_union_of_projection 𝒜 g]
-    exact le_iSup (fun i => basicOpen 𝒜 (GradedRing.proj 𝒜 i g)) i
+    ProjectiveSpectrum.basicOpen 𝒜 g = ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 0 g) ⊔
+      ⨆ (i : ℕ) (_ : 0 < i), ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 i g) := by
+  have hle : ∀ i, ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 i g) ≤ ProjectiveSpectrum.basicOpen 𝒜 g := fun i => by
+    rw [ProjectiveSpectrum.basicOpen_eq_union_of_projection 𝒜 g]
+    exact le_iSup (fun i => ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 i g)) i
   refine le_antisymm ?_ (sup_le (hle 0) (iSup₂_le fun i _ => hle i))
-  rw [basicOpen_eq_union_of_projection 𝒜 g]
+  rw [ProjectiveSpectrum.basicOpen_eq_union_of_projection 𝒜 g]
   refine iSup_le fun i => ?_
   rcases Nat.eq_zero_or_pos i with rfl | hi
   · exact le_sup_left
@@ -150,10 +152,10 @@ theorem basicOpen_eq_basicOpen_proj_zero_sup_iSup (g : A) :
 /-- For `g₀` homogeneous of degree `0`, `D(g₀) ∩ Proj 𝒜 = ⋃_{f ∈ 𝒜 d, d ≥ 1} D₊(g₀ f)`. -/
 @[stacks 00JP "Assertion (4): `D(g₀) ∩ Proj(S) = ⋃_{f ∈ S_d, d ≥ 1} D₊(g₀ f)` for `g₀ ∈ S₀`."]
 theorem basicOpen_eq_iSup_basicOpen_mul_of_mem_zero {g₀ : A} (_hg₀ : g₀ ∈ 𝒜 0) :
-    basicOpen 𝒜 g₀ = ⨆ (d : ℕ) (_ : 0 < d) (f : A) (_ : f ∈ 𝒜 d), basicOpen 𝒜 (g₀ * f) := by
+    ProjectiveSpectrum.basicOpen 𝒜 g₀ = ⨆ (d : ℕ) (_ : 0 < d) (f : A) (_ : f ∈ 𝒜 d), ProjectiveSpectrum.basicOpen 𝒜 (g₀ * f) := by
   refine le_antisymm (fun x hx => ?_)
     (iSup_le fun d => iSup_le fun _ => iSup_le fun f => iSup_le fun _ =>
-      basicOpen_mul_le_left 𝒜 g₀ f)
+      ProjectiveSpectrum.basicOpen_mul_le_left 𝒜 g₀ f)
   have hirr := x.not_irrelevant_le
   rw [HomogeneousIdeal.irrelevant_le] at hirr
   push Not at hirr
@@ -169,19 +171,19 @@ topology of `Proj 𝒜`. -/
 theorem isTopologicalBasis_basicOpen_of_pos :
     TopologicalSpace.IsTopologicalBasis
       {U : Set (ProjectiveSpectrum 𝒜) |
-        ∃ (d : ℕ) (f : A), 0 < d ∧ f ∈ 𝒜 d ∧ U = basicOpen 𝒜 f} := by
+        ∃ (d : ℕ) (f : A), 0 < d ∧ f ∈ 𝒜 d ∧ U = ProjectiveSpectrum.basicOpen 𝒜 f} := by
   refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds ?_ fun x U hx hU => ?_
   · rintro _ ⟨d, f, -, -, rfl⟩
-    exact isOpen_basicOpen 𝒜
+    exact ProjectiveSpectrum.isOpen_basicOpen 𝒜
   obtain ⟨_, ⟨g, rfl⟩, hxg, hgU⟩ :=
-    (isTopologicalBasis_basic_opens 𝒜).exists_subset_of_mem_open hx hU
-  have hxg' : x ∈ basicOpen 𝒜 g := hxg
-  replace hgU : (basicOpen 𝒜 g : Set (ProjectiveSpectrum 𝒜)) ⊆ U := hgU
+    (ProjectiveSpectrum.isTopologicalBasis_basic_opens 𝒜).exists_subset_of_mem_open hx hU
+  have hxg' : x ∈ ProjectiveSpectrum.basicOpen 𝒜 g := hxg
+  replace hgU : (ProjectiveSpectrum.basicOpen 𝒜 g : Set (ProjectiveSpectrum 𝒜)) ⊆ U := hgU
   rw [basicOpen_eq_basicOpen_proj_zero_sup_iSup 𝒜 g] at hxg'
-  have hle : ∀ i, (basicOpen 𝒜 (GradedRing.proj 𝒜 i g) : Set (ProjectiveSpectrum 𝒜)) ⊆
-      basicOpen 𝒜 g := fun i => by
-    rw [basicOpen_eq_union_of_projection 𝒜 g]
-    exact le_iSup (fun i => basicOpen 𝒜 (GradedRing.proj 𝒜 i g)) i
+  have hle : ∀ i, (ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 i g) : Set (ProjectiveSpectrum 𝒜)) ⊆
+      ProjectiveSpectrum.basicOpen 𝒜 g := fun i => by
+    rw [ProjectiveSpectrum.basicOpen_eq_union_of_projection 𝒜 g]
+    exact le_iSup (fun i => ProjectiveSpectrum.basicOpen 𝒜 (GradedRing.proj 𝒜 i g)) i
   have hproj : ∀ i, GradedRing.proj 𝒜 i g ∈ 𝒜 i := fun i => by
     rw [GradedRing.proj_apply]
     exact SetLike.coe_mem _
@@ -191,7 +193,7 @@ theorem isTopologicalBasis_basicOpen_of_pos :
     obtain ⟨d, hd, f, hf, hxf⟩ := h0
     refine ⟨_, ⟨d, _, hd, ?_, rfl⟩, hxf, ?_⟩
     · simpa using SetLike.mul_mem_graded (hproj 0) hf
-    · exact ((SetLike.coe_subset_coe.mpr (basicOpen_mul_le_left 𝒜 _ f)).trans (hle 0)).trans hgU
+    · exact ((SetLike.coe_subset_coe.mpr (ProjectiveSpectrum.basicOpen_mul_le_left 𝒜 _ f)).trans (hle 0)).trans hgU
   · simp only [TopologicalSpace.Opens.mem_iSup] at hpos
     obtain ⟨i, hi, hxi⟩ := hpos
     exact ⟨_, ⟨i, _, hi, hproj i, rfl⟩, hxi, (hle i).trans hgU⟩
@@ -200,23 +202,23 @@ theorem isTopologicalBasis_basicOpen_of_pos :
 @[stacks 00JP "Assertion (8): the sets `V₊(I)`, `I` homogeneous, are closed (Mathlib's \
   `ProjectiveSpectrum.isClosed_zeroLocus`)."]
 theorem isClosed_zeroLocus_homogeneousIdeal (I : HomogeneousIdeal 𝒜) :
-    IsClosed (zeroLocus 𝒜 (I : Set A)) :=
-  isClosed_zeroLocus 𝒜 _
+    IsClosed (ProjectiveSpectrum.zeroLocus 𝒜 (I : Set A)) :=
+  ProjectiveSpectrum.isClosed_zeroLocus 𝒜 _
 
 /-- Every closed subset of `Proj 𝒜` is `V₊(I)` for some homogeneous ideal `I`. -/
 @[stacks 00JP "Assertion (9): every closed `T ⊆ Proj(S)` is `V₊(I)` for a homogeneous ideal `I`, \
   namely `I = ProjectiveSpectrum.vanishingIdeal T` (Mathlib's \
   `ProjectiveSpectrum.zeroLocus_vanishingIdeal_eq_closure`)."]
 theorem exists_homogeneousIdeal_eq_zeroLocus_of_isClosed {T : Set (ProjectiveSpectrum 𝒜)}
-    (hT : IsClosed T) : ∃ I : HomogeneousIdeal 𝒜, T = zeroLocus 𝒜 (I : Set A) :=
-  ⟨vanishingIdeal T, by rw [zeroLocus_vanishingIdeal_eq_closure, hT.closure_eq]⟩
+    (hT : IsClosed T) : ∃ I : HomogeneousIdeal 𝒜, T = ProjectiveSpectrum.zeroLocus 𝒜 (I : Set A) :=
+  ⟨ProjectiveSpectrum.vanishingIdeal T, by rw [ProjectiveSpectrum.zeroLocus_vanishingIdeal_eq_closure, hT.closure_eq]⟩
 
 /-- The projective zero locus of an ideal `I` of a graded ring `A` is empty exactly when every
 homogeneous prime of `A` containing `I` contains the irrelevant ideal: a homogeneous prime that
 does not is a point of `Proj 𝒜`, hence a point of `V₊(I)`. The ideal `I` need not be
 homogeneous. -/
 private theorem zeroLocus_eq_empty_iff_forall_isPrime (I : Ideal A) :
-    zeroLocus 𝒜 (I : Set A) = ∅ ↔
+    ProjectiveSpectrum.zeroLocus 𝒜 (I : Set A) = ∅ ↔
       ∀ J : Ideal A, J.IsHomogeneous 𝒜 → I ≤ J → J.IsPrime →
         (HomogeneousIdeal.irrelevant 𝒜).toIdeal ≤ J := by
   rw [Set.eq_empty_iff_forall_notMem]
@@ -241,8 +243,9 @@ and only if the irrelevant ideal `𝒜₊` is contained in the radical of `I`. -
   ega "II 2.3.2" "V₊(S₊)=∅",
   ega "II 8.3.4" "partial"]
 theorem zeroLocus_empty_iff_irrelevant_le_radical (I : HomogeneousIdeal 𝒜) :
-    zeroLocus 𝒜 (I : Set A) = ∅ ↔ HomogeneousIdeal.irrelevant 𝒜 ≤ I.radical := by
+    ProjectiveSpectrum.zeroLocus 𝒜 (I : Set A) = ∅ ↔ HomogeneousIdeal.irrelevant 𝒜 ≤ I.radical := by
   rw [← coe_toIdeal, zeroLocus_eq_empty_iff_forall_isPrime, ← toIdeal_le_toIdeal_iff,
     HomogeneousIdeal.coe_radical, le_radical_iff_of_isHomogeneous 𝒜 I.isHomogeneous]
 
 end ProjectiveSpectrum
+end Stacks

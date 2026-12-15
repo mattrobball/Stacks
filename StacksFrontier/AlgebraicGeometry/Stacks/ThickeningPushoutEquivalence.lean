@@ -18,15 +18,17 @@ Rim–Schlessinger condition (RS) (Stacks 07WQ).
 * [Stacks Project, Tag 07WQ](https://stacks.math.columbia.edu/tag/07WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Stacks 07WN, from the representability of the ambient space of a thickening of a scheme. -/
 theorem fiberSquareComparison_isEquivalence_of_thickeningRepresentable.{w'}
@@ -36,12 +38,12 @@ theorem fiberSquareComparison_isEquivalence_of_thickeningRepresentable.{w'}
     {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-    (Deformation.Artin.fiberSquareComparison 𝒵.p 𝒵.p.chosenPullbacks f i b a
+    (Deformation.Artin.fiberSquareComparison 𝒵.p (CategoryTheory.Functor.chosenPullbacks 𝒵.p) f i b a
       w.symm).IsEquivalence :=
   fiberSquareComparison_isEquivalence_of_schemeChartLift
     (Space.C1573.schemeChartLiftProperty_of_thickeningRepresentable B S hS hrep) 𝒵 h𝒵 i f a b w hi
@@ -69,12 +71,12 @@ theorem fiberSquareComparison_isEquivalence.{w'}
     {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-    (Deformation.Artin.fiberSquareComparison 𝒵.p 𝒵.p.chosenPullbacks f i b a
+    (Deformation.Artin.fiberSquareComparison 𝒵.p (CategoryTheory.Functor.chosenPullbacks 𝒵.p) f i b a
       w.symm).IsEquivalence :=
   fiberSquareComparison_isEquivalence_of_thickeningRepresentable
     (fun i hi hX => Space.isRepresentable_of_isThickeningHom_of_isRepresentable B S hS i hi hX)
@@ -94,3 +96,4 @@ theorem satisfiesRS.{w'} (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

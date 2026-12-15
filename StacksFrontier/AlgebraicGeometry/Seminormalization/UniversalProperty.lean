@@ -90,6 +90,7 @@ is still unproved after this file.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -97,6 +98,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v u' v'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A C : Type u) [CommRing A] [CommRing C] [Algebra A C]
 
@@ -137,9 +139,9 @@ theorem hom_seminormalization_eq_of_algEquiv (hfp : Algebra.FinitePresentation A
 /-- **Stacks 0EUR.** There is at most one `A`-algebra map from a finitely presented
 seminormalization candidate to `Algebra.seminormalization A`. -/
 theorem subsingleton_hom_seminormalization (hfp : Algebra.FinitePresentation A C)
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
     Subsingleton (CommAlgCat.of A C ⟶ Algebra.seminormalization A) := by
   obtain ⟨P, e⟩ := exists_seminormalizationIndex_algEquiv A C hfp huh hres
   exact ⟨fun f₁ f₂ => (hom_seminormalization_eq_of_algEquiv A C hfp P e f₁).trans
@@ -148,9 +150,9 @@ theorem subsingleton_hom_seminormalization (hfp : Algebra.FinitePresentation A C
 /-- **Stacks 0EUR.** The canonical `A`-algebra map from a finitely presented seminormalization
 candidate to `Algebra.seminormalization A`. -/
 def canonicalHomToSeminormalization (hfp : Algebra.FinitePresentation A C)
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
     CommAlgCat.of A C ⟶ Algebra.seminormalization A :=
   let P := Classical.choice (exists_seminormalizationIndex_algEquiv A C hfp huh hres)
   (CommAlgCat.isoMk P.2).inv ≫ colimit.ι (Algebra.seminormalizationDiagram A) P.1
@@ -160,9 +162,9 @@ universal homeomorphism inducing isomorphisms on all residue fields admits exact
 `A`-algebra map to `Algebra.seminormalization A`. -/
 @[instance_reducible]
 def uniqueHomToSeminormalization (hfp : Algebra.FinitePresentation A C)
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
     Unique (CommAlgCat.of A C ⟶ Algebra.seminormalization A) :=
   let := subsingleton_hom_seminormalization A C hfp huh hres
   uniqueOfSubsingleton (canonicalHomToSeminormalization A C hfp huh hres)
@@ -187,8 +189,8 @@ of giving a universal homeomorphism on spectra which induces isomorphisms on all
 fields.  This is the property whose filtered colimits Tag 0EUJ is about. -/
 def IsFinitelyPresentedCandidateUnder : ObjectProperty (Under (CommRingCat.of A)) :=
   fun C => C.hom.hom.FinitePresentation ∧
-    UniversalHomeomorphism (Spec.map C.hom) ∧
-    Scheme.Hom.InducesResidueFieldIsomorphisms (Spec.map C.hom)
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map C.hom) ∧
+    Scheme.Hom.InducesResidueFieldIsomorphisms (AlgebraicGeometry.Spec.map C.hom)
 
 variable {A}
 
@@ -217,3 +219,4 @@ end Under
 end AlgebraicGeometry
 
 end
+end Stacks

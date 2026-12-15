@@ -23,7 +23,9 @@ only that `M` and `N` do.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {I J C : Type*} [Category* I] [Category* J] [Category* C]
 
@@ -32,29 +34,30 @@ natural transformation `t : H ⋙ N ⟶ M`, there is a unique morphism
 `θ : limit N ⟶ limit M` such that `limit.π N (H.obj i) ≫ t.app i = θ ≫ limit.π M i` for
 every `i`. -/
 @[stacks 002L]
-lemma limit.existsUnique_comp_π_eq (M : I ⥤ C) (N : J ⥤ C) [HasLimit M] [HasLimit N]
+lemma limit.existsUnique_comp_π_eq (M : I ⥤ C) (N : J ⥤ C) [CategoryTheory.Limits.HasLimit M] [CategoryTheory.Limits.HasLimit N]
     (H : I ⥤ J) (t : H ⋙ N ⟶ M) :
-    ∃! θ : limit N ⟶ limit M, ∀ i, limit.π N (H.obj i) ≫ t.app i = θ ≫ limit.π M i :=
-  ⟨limit.lift M
-      { pt := limit N
+    ∃! θ : CategoryTheory.Limits.limit N ⟶ CategoryTheory.Limits.limit M, ∀ i, CategoryTheory.Limits.limit.π N (H.obj i) ≫ t.app i = θ ≫ CategoryTheory.Limits.limit.π M i :=
+  ⟨CategoryTheory.Limits.limit.lift M
+      { pt := CategoryTheory.Limits.limit N
         π :=
-          { app i := limit.π N (H.obj i) ≫ t.app i
+          { app i := CategoryTheory.Limits.limit.π N (H.obj i) ≫ t.app i
             naturality i i' f := by simp [← t.naturality f] } },
-    fun i ↦ by rw [limit.lift_π], fun θ hθ ↦ limit.hom_ext fun i ↦ by rw [← hθ i, limit.lift_π]⟩
+    fun i ↦ by rw [CategoryTheory.Limits.limit.lift_π], fun θ hθ ↦ CategoryTheory.Limits.limit.hom_ext fun i ↦ by rw [← hθ i, CategoryTheory.Limits.limit.lift_π]⟩
 
 /-- Given diagrams `M : I ⥤ C` and `N : J ⥤ C` with colimits, a functor `H : I ⥤ J` and a
 natural transformation `t : M ⟶ H ⋙ N`, there is a unique morphism
 `θ : colimit M ⟶ colimit N` such that `colimit.ι M i ≫ θ = t.app i ≫ colimit.ι N (H.obj i)` for
 every `i`. -/
 @[stacks 002K]
-lemma colimit.existsUnique_ι_comp_eq (M : I ⥤ C) (N : J ⥤ C) [HasColimit M] [HasColimit N]
+lemma colimit.existsUnique_ι_comp_eq (M : I ⥤ C) (N : J ⥤ C) [CategoryTheory.Limits.HasColimit M] [CategoryTheory.Limits.HasColimit N]
     (H : I ⥤ J) (t : M ⟶ H ⋙ N) :
-    ∃! θ : colimit M ⟶ colimit N, ∀ i, colimit.ι M i ≫ θ = t.app i ≫ colimit.ι N (H.obj i) :=
-  ⟨colimit.desc M
-      { pt := colimit N
+    ∃! θ : CategoryTheory.Limits.colimit M ⟶ CategoryTheory.Limits.colimit N, ∀ i, CategoryTheory.Limits.colimit.ι M i ≫ θ = t.app i ≫ CategoryTheory.Limits.colimit.ι N (H.obj i) :=
+  ⟨CategoryTheory.Limits.colimit.desc M
+      { pt := CategoryTheory.Limits.colimit N
         ι :=
-          { app i := t.app i ≫ colimit.ι N (H.obj i)
-            naturality i i' f := by rw [← Category.assoc, t.naturality f]; simp } },
-    fun i ↦ colimit.ι_desc _ i, fun θ hθ ↦ colimit.hom_ext fun i ↦ by rw [hθ i, colimit.ι_desc]⟩
+          { app i := t.app i ≫ CategoryTheory.Limits.colimit.ι N (H.obj i)
+            naturality i i' f := by rw [← CategoryTheory.Category.assoc, t.naturality f]; simp } },
+    fun i ↦ CategoryTheory.Limits.colimit.ι_desc _ i, fun θ hθ ↦ CategoryTheory.Limits.colimit.hom_ext fun i ↦ by rw [hθ i, CategoryTheory.Limits.colimit.ι_desc]⟩
 
 end CategoryTheory.Limits
+end Stacks

@@ -74,11 +74,13 @@ property hands back over the test object `U ⨯ V` represents it.
 * [Stacks Project, Tag 025W](https://stacks.math.columbia.edu/tag/025W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 universe v₁ v₂ u₁ u₂
 
@@ -435,10 +437,11 @@ theorem exists_isPullback_of_relative_diag (F : C ⥤ D)
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CB7** for the sheafified Yoneda embedding of the big fppf site over `S`: if
 every pair of scheme-valued points of an fppf sheaf `X` of `Type (u + 1)` has a fibre product
@@ -450,31 +453,32 @@ theorem sheaf_diagonal (Q : MorphismProperty (BigFppfOver B S hS))
     [Q.IsStableUnderBaseChange]
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (h : ∀ (U V : BigFppfOver B S hS)
-      (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
-      (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X),
+      (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+      (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X),
       ∃ (W : BigFppfOver B S hS)
-        (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
+        (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
         (f : W ⟶ U ⨯ V),
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
           i.hom ≫ pullback.fst α β ∧
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
           i.hom ≫ pullback.snd α β ∧
         Q f) :
-    Q.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) := by
+    Q.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : HasBinaryProducts (BigFppfOver B S hS) :=
     Over.ConstructProducts.over_binaryProduct_of_pullback
-  let _ : (Sheaf.sheafifiedYoneda J).Full :=
-    Functor.Full.of_iso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
-  let _ : (Sheaf.sheafifiedYoneda J).Faithful :=
-    Functor.Faithful.of_iso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
-  let _ : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) :=
-    preservesLimitsOfShape_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
-  let _ : PreservesLimitsOfShape (Discrete WalkingPair) (Sheaf.sheafifiedYoneda J) :=
-    preservesLimitsOfShape_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
-  exact MorphismProperty.relative_diag_of_forall_isPullback _ Q h
+  let _ : (CategoryTheory.Sheaf.sheafifiedYoneda J).Full :=
+    Functor.Full.of_iso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  let _ : (CategoryTheory.Sheaf.sheafifiedYoneda J).Faithful :=
+    Functor.Faithful.of_iso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  let _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
+    preservesLimitsOfShape_of_natIso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  let _ : PreservesLimitsOfShape (Discrete WalkingPair) (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
+    preservesLimitsOfShape_of_natIso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  exact CategoryTheory.MorphismProperty.relative_diag_of_forall_isPullback _ Q h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

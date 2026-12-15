@@ -33,9 +33,11 @@ uses to compare its two Postnikov systems.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Linear
+open scoped _root_.CategoryTheory.Linear
 
 variable (R : Type*) [CommRing R] {𝒜 𝒞 : Type*} [Category* 𝒜] [Category* 𝒞]
   [Preadditive 𝒜] [Preadditive 𝒞] [CategoryTheory.Linear R 𝒜] [CategoryTheory.Linear R 𝒞]
@@ -181,3 +183,4 @@ theorem scalarBiproductIso_comm {W W' : 𝒜} {n m : ℕ} (e : W ≅ ⨁ fun _ :
   rw [reassoc_of% key]
 
 end CategoryTheory.Linear
+end Stacks

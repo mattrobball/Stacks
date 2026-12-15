@@ -28,15 +28,17 @@ point of `Y` with image `x̄`. The proof of Stacks 0AEU uses that the stalk `I_�
 * [Stacks Project, Tag 0AET](https://stacks.math.columbia.edu/tag/0AET)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`I_x̄ 𝒪_{Y,ȳ} ⊆ I_ȳ`.** The image under `𝒪_{X,x̄} ⟶ 𝒪_{Y,ȳ}` of the stalk of the ideal of a
 closed subspace `Z ⊆ X` lies in the stalk of the ideal of `f^{-1}Z`. -/
@@ -62,3 +64,4 @@ theorem map_closedSubspaceStalkIdeal_le {X Y : AlgebraicSpaces B S hS} (f : Y �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

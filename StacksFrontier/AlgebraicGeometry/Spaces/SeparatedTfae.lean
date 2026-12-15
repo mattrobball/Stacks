@@ -75,7 +75,7 @@ variable {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Type u}
 
 /-- A section of the coproduct of a family of subfunctors maps, under the canonical morphism to the
 ambient presheaf, into one of the members. -/
-theorem exists_mem_obj_of_sigmaDesc {I : Type*} (U : I → Subfunctor F)
+theorem _root_.Stacks.CategoryTheory.Subfunctor.exists_mem_obj_of_sigmaDesc {I : Type*} (U : I → Subfunctor F)
     [Limits.HasCoproduct fun i => (U i).toFunctor] (c : Cᵒᵖ)
     (t : (∐ fun i => (U i).toFunctor).obj c) :
     ∃ i, (Limits.Sigma.desc fun i => (U i).ι).app c t ∈ (U i).obj c := by
@@ -91,7 +91,7 @@ theorem exists_mem_obj_of_sigmaDesc {I : Type*} (U : I → Subfunctor F)
 
 /-- A section `s` of `F` over `c` lying in a subfunctor `G` factors the morphism `h_c ⟶ F` it
 determines through the inclusion of `G`. -/
-theorem exists_comp_ι_eq (G : Subfunctor F) {c : C} (s : F.obj (Opposite.op c))
+theorem _root_.Stacks.CategoryTheory.Subfunctor.exists_comp_ι_eq (G : Subfunctor F) {c : C} (s : F.obj (Opposite.op c))
     (hs : s ∈ G.obj (Opposite.op c)) :
     ∃ m : yoneda.obj c ⟶ G.toFunctor, m ≫ G.ι = yonedaEquiv.symm s :=
   ⟨yonedaEquiv.symm ⟨s, hs⟩, yonedaEquiv_symm_naturality_right c G.ι _⟩
@@ -105,25 +105,25 @@ open Opposite
 /-- Let `U` be a Zariski covering of a presheaf `Y` on the big fppf site of `S` by representable
 relative open immersions, and let `g₀ : h_a ⟶ Y`. Then the open subschemes of `a` representing the
 base changes of the members along `g₀` cover the scheme underlying `a`. -/
-theorem Space.exists_mem_range_of_isZariskiCover (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {I : Type u}
-    {U : I → Subfunctor Y} (hU : Space.IsZariskiCover B S hS I U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mem_range_of_isZariskiCover (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {I : Type u}
+    {U : I → Subfunctor Y} (hU : Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U)
     (hg : ∀ i, yoneda.relativelyRepresentable (U i).ι)
-    (a : BigFppfOver B S hS) (g₀ : yoneda.obj a ⟶ Y)
-    (x : (BigFppfOver.toScheme B S hS).obj a) :
-    ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map ((hg i).snd g₀)) := by
-  have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
+    (a : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g₀ : yoneda.obj a ⟶ Y)
+    (x : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj a) :
+    ∃ i, x ∈ Set.range ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((hg i).snd g₀)) := by
+  have hls : Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Limits.Sigma.desc fun i => (U i).ι) := hU.2
-  have hR := Presheaf.imageSieve_mem (BigFppfOver.topology B S hS)
+  have hR := Presheaf.imageSieve_mem (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Limits.Sigma.desc fun i => (U i).ι) (U := op a) (yonedaEquiv g₀)
-  obtain ⟨c, h, ⟨t, ht⟩, y, hy⟩ := BigFppfOver.exists_mem_arrows_mem_range B S hS hR x
-  obtain ⟨i, hi⟩ := Subfunctor.exists_mem_obj_of_sigmaDesc U (op c) t
+  obtain ⟨c, h, ⟨t, ht⟩, y, hy⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_mem_arrows_mem_range B S hS hR x
+  obtain ⟨i, hi⟩ := Stacks.CategoryTheory.Subfunctor.exists_mem_obj_of_sigmaDesc U (op c) t
   rw [ht] at hi
-  obtain ⟨m, hm⟩ := Subfunctor.exists_comp_ι_eq (U i) _ hi
+  obtain ⟨m, hm⟩ := Stacks.CategoryTheory.Subfunctor.exists_comp_ι_eq (U i) _ hi
   have hsq : m ≫ (U i).ι = yoneda.map h ≫ g₀ := by
     rw [hm, yonedaEquiv_naturality]
     exact yonedaEquiv.symm_apply_apply _
-  refine ⟨i, (BigFppfOver.toScheme B S hS).map ((hg i).lift m h hsq) y, ?_⟩
+  refine ⟨i, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((hg i).lift m h hsq) y, ?_⟩
   rw [← Scheme.Hom.comp_apply, ← Functor.map_comp,
     Functor.relativelyRepresentable.lift_snd]
   exact hy
@@ -134,7 +134,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Descent
 
-open AlgebraicGeometry CategoryTheory.MorphismProperty
+open _root_.AlgebraicGeometry _root_.CategoryTheory.MorphismProperty
 
 /-- Closed immersions satisfy fppf descent: if the base change of `g` along a surjective flat
 morphism locally of finite presentation is a closed immersion, then so is `g`. -/
@@ -351,7 +351,7 @@ theorem map_pullback_diagonal {D : Type*} [Category D] [HasPullbacks D] (F : C �
 
 section Site
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- A morphism which fits into a pullback square over `f` and `iY` has the same properties as
 the chosen pullback projection `pullback.snd f iY`. -/
@@ -627,137 +627,137 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.SeparationLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism `f : X ⟶ Y` with algebraic source is separated if and only if its base change along
 every object of the site with affine underlying scheme is separated. -/
-theorem isSeparated_iff_affine (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
-    IsSeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-        ∀ (g : yoneda.obj T ⟶ Y), IsSeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_iff_affine (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f ↔
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS), IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+        ∀ (g : yoneda.obj T ⟶ Y), Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) :=
   diagonalProp_iff_affine B S hS hX f
 
 /-- A morphism with algebraic source is separated if and only if its base change along every object
 of the site is separated. -/
-theorem isSeparated_iff_forall_pullback (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
-    IsSeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsSeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_iff_forall_pullback (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f ↔
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) :=
   diagonalProp_iff_all B S hS hX f
 
 /-- A morphism `f : X ⟶ Y` with algebraic source is locally separated if and only if its base
 change along every object of the site with affine underlying scheme is locally separated. -/
-theorem isLocallySeparated_iff_affine (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
-    IsLocallySeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-        ∀ (g : yoneda.obj T ⟶ Y), IsLocallySeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_iff_affine (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f ↔
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS), IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+        ∀ (g : yoneda.obj T ⟶ Y), Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) :=
   diagonalProp_iff_affine B S hS hX f
 
 /-- A morphism with algebraic source is locally separated if and only if its base change along
 every object of the site is locally separated. -/
-theorem isLocallySeparated_iff_forall_pullback (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
-    IsLocallySeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsLocallySeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_iff_forall_pullback (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f ↔
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) :=
   diagonalProp_iff_all B S hS hX f
 
 /-- A separated morphism stays separated after any base change. -/
 @[stacks 03KL "separated_base_change"]
-theorem isSeparated_pullbackSnd {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} (g : Z ⟶ Y)
-    (h : IsSeparated B S hS f) : IsSeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} (g : Z ⟶ Y)
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f) : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) :=
   DiagonalProp.pullbackSnd B S hS g h
 
 /-- A locally separated morphism stays locally separated after any base change. -/
-theorem isLocallySeparated_pullbackSnd {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (g : Z ⟶ Y) (h : IsLocallySeparated B S hS f) :
-    IsLocallySeparated B S hS (pullback.snd f g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (g : Z ⟶ Y) (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) :=
   DiagonalProp.pullbackSnd B S hS g h
 
 /-! ### The surjective étale chart and the Zariski covering -/
 
 /-- A separated morphism whose target is an algebraic space stays separated after base change along
 some surjective étale scheme chart of its target. -/
-theorem isSeparated_exists_etaleChart (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsSeparated B S hS f) :
-    ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_exists_etaleChart (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f) :
+    ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
-      IsSeparated B S hS (pullback.snd f g) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+      Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) :=
   let ⟨V, g, h₁, h₂⟩ := hY.exists_atlas
-  ⟨V, g, h₁, h₂, isSeparated_pullbackSnd B S hS g h⟩
+  ⟨V, g, h₁, h₂, Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd B S hS g h⟩
 
 /-- A locally separated morphism whose target is an algebraic space stays locally separated after
 base change along some surjective étale scheme chart of its target. -/
-theorem isLocallySeparated_exists_etaleChart (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsLocallySeparated B S hS f) :
-    ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_etaleChart (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f) :
+    ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
-      IsLocallySeparated B S hS (pullback.snd f g) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+      Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) :=
   let ⟨V, g, h₁, h₂⟩ := hY.exists_atlas
-  ⟨V, g, h₁, h₂, isLocallySeparated_pullbackSnd B S hS g h⟩
+  ⟨V, g, h₁, h₂, Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd B S hS g h⟩
 
 /-- A separated morphism whose target is an algebraic space stays separated over the members of
 some Zariski covering of its target. -/
-theorem isSeparated_exists_zariskiCover (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsSeparated B S hS f) :
-    ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
-      ∀ i, IsSeparated B S hS (pullback.snd f (U i).ι) :=
-  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, isZariskiCover_top hY,
-    fun _ ↦ isSeparated_pullbackSnd B S hS _ h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_exists_zariskiCover (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f) :
+    ∃ (I : Type u) (U : I → Subfunctor Y), Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+      ∀ i, Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f (U i).ι) :=
+  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, Stacks.AlgebraicGeometry.Space.isZariskiCover_top hY,
+    fun _ ↦ Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd B S hS _ h⟩
 
 /-- A locally separated morphism whose target is an algebraic space stays locally separated over
 the members of some Zariski covering of its target. -/
-theorem isLocallySeparated_exists_zariskiCover (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsLocallySeparated B S hS f) :
-    ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
-      ∀ i, IsLocallySeparated B S hS (pullback.snd f (U i).ι) :=
-  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, isZariskiCover_top hY,
-    fun _ ↦ isLocallySeparated_pullbackSnd B S hS _ h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_zariskiCover (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f) :
+    ∃ (I : Type u) (U : I → Subfunctor Y), Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+      ∀ i, Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f (U i).ι) :=
+  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, Stacks.AlgebraicGeometry.Space.isZariskiCover_top hY,
+    fun _ ↦ Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd B S hS _ h⟩
 
 /-- If the base change of `f` along a surjective étale morphism from a representable presheaf is
 separated, then so is `f`. -/
-theorem isSeparated_of_etaleChart (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_of_etaleChart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
+    {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) g)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) g)
-    (h : IsSeparated B S hS (pullback.snd f g)) :
-    IsSeparated B S hS f :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g)
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g)) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f :=
   have := Stacks.Descent.isLocalAtTarget_fppfPrecoverage
     (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})
   DiagonalProp.of_etaleChart B S hS hX hsurj hetale h
 
 /-- A morphism with algebraic source and algebraic target is separated if and only if there is a
 surjective étale scheme chart of the target along which its base change is separated. -/
-theorem isSeparated_iff_exists_etaleChart (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsSeparated B S hS f ↔
-      ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_iff_exists_etaleChart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f ↔
+      ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
-        IsSeparated B S hS (pullback.snd f g) :=
-  ⟨isSeparated_exists_etaleChart B S hS hY,
-    fun ⟨_, _, hsurj, hetale, h⟩ => isSeparated_of_etaleChart B S hS hX hsurj hetale h⟩
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+        Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isSeparated_exists_etaleChart B S hS hY,
+    fun ⟨_, _, hsurj, hetale, h⟩ => Stacks.AlgebraicGeometry.Space.isSeparated_of_etaleChart B S hS hX hsurj hetale h⟩
 
 /-- Immersions of schemes respect isomorphisms. -/
-private instance respectsIso_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.respectsIso_isImmersion :
     MorphismProperty.RespectsIso
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.RespectsIso.mk _
@@ -766,78 +766,78 @@ private instance respectsIso_isImmersion :
 
 /-- If the base change of `f` along a surjective étale morphism from a representable presheaf is
 locally separated, then so is `f`. -/
-theorem isLocallySeparated_of_etaleChart (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_etaleChart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
+    {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) g)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) g)
-    (h : IsLocallySeparated B S hS (pullback.snd f g)) :
-    IsLocallySeparated B S hS f :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g)
+    (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g)) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f :=
   have := Stacks.Descent.isImmersion_descendsAlong_fppf.{u}
   DiagonalProp.of_etaleChart_of_descendsAlong B S hS hX hsurj hetale h
 
 /-- A morphism with algebraic source and algebraic target is locally separated if and only if there
 is a surjective étale scheme chart of the target along which its base change is locally
 separated. -/
-theorem isLocallySeparated_iff_exists_etaleChart (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsLocallySeparated B S hS f ↔
-      ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_iff_exists_etaleChart (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f ↔
+      ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
-        IsLocallySeparated B S hS (pullback.snd f g) :=
-  ⟨isLocallySeparated_exists_etaleChart B S hS hY,
-    fun ⟨_, _, hsurj, hetale, h⟩ => isLocallySeparated_of_etaleChart B S hS hX hsurj hetale h⟩
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+        Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_etaleChart B S hS hY,
+    fun ⟨_, _, hsurj, hetale, h⟩ => Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_etaleChart B S hS hX hsurj hetale h⟩
 
 /-- If the base change of `f` along every member of a Zariski covering of its target is separated,
 then so is `f`. -/
-theorem isSeparated_of_zariskiCover (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    {I : Type u} {U : I → Subfunctor Y} (hU : IsZariskiCover B S hS I U)
-    (h : ∀ i, IsSeparated B S hS (pullback.snd f (U i).ι)) :
-    IsSeparated B S hS f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_of_zariskiCover (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
+    {I : Type u} {U : I → Subfunctor Y} (hU : Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U)
+    (h : ∀ i, Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f (U i).ι)) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f :=
   DiagonalProp.of_zariskiCover B S hS hX hU h
 
 /-- If the base change of `f` along every member of a Zariski covering of its target is locally
 separated, then so is `f`. -/
-theorem isLocallySeparated_of_zariskiCover (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    {I : Type u} {U : I → Subfunctor Y} (hU : IsZariskiCover B S hS I U)
-    (h : ∀ i, IsLocallySeparated B S hS (pullback.snd f (U i).ι)) :
-    IsLocallySeparated B S hS f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_zariskiCover (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
+    {I : Type u} {U : I → Subfunctor Y} (hU : Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U)
+    (h : ∀ i, Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f (U i).ι)) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f :=
   DiagonalProp.of_zariskiCover B S hS hX hU h
 
 /-- A morphism with algebraic source and algebraic target is separated if and only if there is a
 Zariski covering of the target over whose members its base changes are separated. -/
-theorem isSeparated_iff_exists_zariskiCover (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsSeparated B S hS f ↔
-      ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
-        ∀ i, IsSeparated B S hS (pullback.snd f (U i).ι) :=
-  ⟨isSeparated_exists_zariskiCover B S hS hY,
-    fun ⟨_, _, hU, h⟩ => isSeparated_of_zariskiCover B S hS hX hU h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_iff_exists_zariskiCover (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f ↔
+      ∃ (I : Type u) (U : I → Subfunctor Y), Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+        ∀ i, Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f (U i).ι) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isSeparated_exists_zariskiCover B S hS hY,
+    fun ⟨_, _, hU, h⟩ => Stacks.AlgebraicGeometry.Space.isSeparated_of_zariskiCover B S hS hX hU h⟩
 
 /-- A morphism with algebraic source and algebraic target is locally separated if and only if there
 is a Zariski covering of the target over whose members its base changes are locally separated. -/
-theorem isLocallySeparated_iff_exists_zariskiCover (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsLocallySeparated B S hS f ↔
-      ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
-        ∀ i, IsLocallySeparated B S hS (pullback.snd f (U i).ι) :=
-  ⟨isLocallySeparated_exists_zariskiCover B S hS hY,
-    fun ⟨_, _, hU, h⟩ => isLocallySeparated_of_zariskiCover B S hS hX hU h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_iff_exists_zariskiCover (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f ↔
+      ∃ (I : Type u) (U : I → Subfunctor Y), Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+        ∀ i, Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f (U i).ι) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_zariskiCover B S hS hY,
+    fun ⟨_, _, hU, h⟩ => Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_zariskiCover B S hS hX hU h⟩
 
 /-! ### Quasi-separatedness -/
 
 /-- Quasi-compactness of an algebraic space over `S` transfers along an isomorphism of
 presheaves. -/
-theorem IsQuasiCompactSpace.of_iso {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (h : IsQuasiCompactSpace B S hS F) (e : F ≅ F') : IsQuasiCompactSpace B S hS F' := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace.of_iso {F F' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (h : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F) (e : F ≅ F') : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F' := by
   obtain ⟨U, a, hU, hs, he⟩ := h
   refine ⟨U, a ≫ e.hom, hU, MorphismProperty.RespectsIso.postcomp _ e.hom a hs,
     fun V φ hφ => ?_⟩
@@ -846,27 +846,27 @@ theorem IsQuasiCompactSpace.of_iso {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 
 /-- Quasi-compactness of a morphism of presheaves on the big fppf site is stable under base change:
 if `d'` is a base change of `d` and `d` is quasi-compact, then so is `d'`. -/
-theorem IsQuasiCompact.of_isPullback {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsQuasiCompact.of_isPullback {F G F' G' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {d : F ⟶ G} {d' : F' ⟶ G'} {t : F' ⟶ F} {m : G' ⟶ G} (sq : IsPullback t d' d m)
-    (h : IsQuasiCompact B S hS d) : IsQuasiCompact B S hS d' := by
+    (h : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS d) : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS d' := by
   intro Z hZ hqc g
   have hpb : IsPullback (pullback.fst g d') (pullback.snd g d' ≫ t) (g ≫ m) d :=
     (((IsPullback.of_hasPullback g d').flip).paste_horiz sq).flip
   exact (h Z hZ hqc (g ≫ m)).of_iso B S hS hpb.isoPullback.symm
 
 /-- A quasi-separated morphism stays quasi-separated after any base change. -/
-theorem isQuasiSeparated_pullbackSnd {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (g : Z ⟶ Y) (h : IsQuasiSeparated B S hS f) :
-    IsQuasiSeparated B S hS (pullback.snd f g) :=
-  IsQuasiCompact.of_isPullback B S hS (isPullback_diagonal_pullbackSnd f g) h
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiSeparated_pullbackSnd {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (g : Z ⟶ Y) (h : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS (pullback.snd f g) :=
+  Stacks.AlgebraicGeometry.Space.IsQuasiCompact.of_isPullback B S hS (isPullback_diagonal_pullbackSnd f g) h
 
 /-- Surjectivity of scheme morphisms, tested after every representable base change, contains
 the identities and is stable under composition. -/
-theorem isMultiplicative_presheaf_surjective :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_surjective :
     MorphismProperty.IsMultiplicative
       ((MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf) := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf) := by
   have h₁ : MorphismProperty.ContainsIdentities
       (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
@@ -876,47 +876,47 @@ theorem isMultiplicative_presheaf_surjective :
   have hI₁ : MorphismProperty.ContainsIdentities
       (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)) :=
-    MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+    MorphismProperty.ContainsIdentities.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   have hI₂ : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)) :=
-    MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+    MorphismProperty.IsStableUnderComposition.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   have hI₃ : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)) :=
-    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+    MorphismProperty.RespectsIso.inverseImage _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   have hI₄ : MorphismProperty.IsMultiplicative
       (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)) := ⟨⟩
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) := ⟨⟩
   exact ⟨⟩
 
 /-- A representable presheaf whose underlying scheme is quasi-compact is a quasi-compact algebraic
 space over `S`. -/
-theorem isQuasiCompactSpace_yoneda_obj {U : BigFppfOver B S hS}
-    (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) :
-    IsQuasiCompactSpace B S hS (yoneda.obj U) := by
-  have := isMultiplicative_presheaf_surjective B S hS
-  have := isMultiplicative_presheaf_etale B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hU : CompactSpace ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (yoneda.obj U) := by
+  have := Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_surjective B S hS
+  have := Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_etale B S hS
   exact ⟨U, 𝟙 (yoneda.obj U), hU, MorphismProperty.id_mem _ _,
-    isEtale_of_presheaf_etale B S hS (MorphismProperty.id_mem _ _)⟩
+    Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS (MorphismProperty.id_mem _ _)⟩
 
 /-- If `p : F ⟶ G` is surjective and étale after every representable base change and `F` is a
 quasi-compact algebraic space over `S`, then so is `G`. -/
-theorem IsQuasiCompactSpace.of_surjective_etale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace.of_surjective_etale {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {p : F ⟶ G}
     (hs : (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf p)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (he : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf p)
-    (h : IsQuasiCompactSpace B S hS F) : IsQuasiCompactSpace B S hS G := by
-  have := isMultiplicative_presheaf_surjective B S hS
-  have hmul := isMultiplicative_presheaf_etale B S hS
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
+    (h : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F) : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS G := by
+  have := Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_surjective B S hS
+  have hmul := Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_etale B S hS
   obtain ⟨U, a, hU, has, hae⟩ := h
   refine ⟨U, a ≫ p, hU, MorphismProperty.comp_mem _ a p has hs, fun V φ hφ => ?_⟩
   rw [← Category.assoc]
@@ -924,179 +924,179 @@ theorem IsQuasiCompactSpace.of_surjective_etale {F G : (BigFppfOver B S hS)ᵒ�
 
 /-- If every base change of `f` along a morphism from a representable presheaf is quasi-separated,
 then `f` is quasi-separated. -/
-theorem isQuasiSeparated_of_forall_pullback {f : X ⟶ Y}
-    (H : ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-      IsQuasiSeparated B S hS (pullback.snd f g)) :
-    IsQuasiSeparated B S hS f := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_forall_pullback {f : X ⟶ Y}
+    (H : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+      Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS (pullback.snd f g)) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f := by
   intro Z _ hqc g₀
   obtain ⟨U, a, hU, hasurj, haetale⟩ := hqc
-  have hU' : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hU' : CompactSpace ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) := hU
   obtain ⟨h', hfac⟩ := exists_lift_diagonalObjMap f
     ((a ≫ g₀) ≫ pullback.fst f f ≫ f) (a ≫ g₀) (𝟙 (yoneda.obj U))
     (Category.id_comp _).symm
   have key := H U ((a ≫ g₀) ≫ pullback.fst f f ≫ f) (yoneda.obj U)
-    (isAlgebraicSpace_yoneda B S hS U) (isQuasiCompactSpace_yoneda_obj B S hS hU') h'
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj B S hS hU') h'
   have hqc1 := key.of_iso B S hS
     (isPullback_of_lift_diagonalObjMap f
       ((a ≫ g₀) ≫ pullback.fst f f ≫ f) hfac).isoPullback
   have sqA := IsPullback.of_right'
     (IsPullback.of_hasPullback (a ≫ g₀) (pullback.diagonal f)).flip
     (IsPullback.of_hasPullback g₀ (pullback.diagonal f)).flip
-  exact IsQuasiCompactSpace.of_surjective_etale B S hS
+  exact Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace.of_surjective_etale B S hS
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqA.flip hasurj)
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqA.flip
-      (presheaf_etale_of_isEtale B S hS haetale)) hqc1
+      (Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isEtale B S hS haetale)) hqc1
 
 /-- A morphism of presheaves on the big fppf site of `S` is quasi-separated if and only if its base
 change along every morphism from a representable presheaf is quasi-separated. -/
-theorem isQuasiSeparated_iff_forall_pullback (f : X ⟶ Y) :
-    IsQuasiSeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsQuasiSeparated B S hS (pullback.snd f g) :=
-  ⟨fun h _ g => isQuasiSeparated_pullbackSnd B S hS g h,
-    isQuasiSeparated_of_forall_pullback B S hS⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiSeparated_iff_forall_pullback (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f ↔
+      ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS (pullback.snd f g) :=
+  ⟨fun h _ g => Stacks.AlgebraicGeometry.Space.isQuasiSeparated_pullbackSnd B S hS g h,
+    Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_forall_pullback B S hS⟩
 
 /-- A quasi-separated morphism whose target is an algebraic space stays quasi-separated after base
 change along some surjective étale scheme chart of its target. -/
-theorem isQuasiSeparated_exists_etaleChart (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsQuasiSeparated B S hS f) :
-    ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiSeparated_exists_etaleChart (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f) :
+    ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) g ∧
-      IsQuasiSeparated B S hS (pullback.snd f g) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+      Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS (pullback.snd f g) :=
   let ⟨V, g, h₁, h₂⟩ := hY.exists_atlas
-  ⟨V, g, h₁, h₂, isQuasiSeparated_pullbackSnd B S hS g h⟩
+  ⟨V, g, h₁, h₂, Stacks.AlgebraicGeometry.Space.isQuasiSeparated_pullbackSnd B S hS g h⟩
 
 /-- A quasi-separated morphism whose target is an algebraic space stays quasi-separated over the
 members of some Zariski covering of its target. -/
-theorem isQuasiSeparated_exists_zariskiCover (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (h : IsQuasiSeparated B S hS f) :
-    ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
-      ∀ i, IsQuasiSeparated B S hS (pullback.snd f (U i).ι) :=
-  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, isZariskiCover_top hY,
-    fun _ ↦ isQuasiSeparated_pullbackSnd B S hS _ h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiSeparated_exists_zariskiCover (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (h : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f) :
+    ∃ (I : Type u) (U : I → Subfunctor Y), Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+      ∀ i, Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS (pullback.snd f (U i).ι) :=
+  ⟨PUnit.{u + 1}, fun _ ↦ ⊤, Stacks.AlgebraicGeometry.Space.isZariskiCover_top hY,
+    fun _ ↦ Stacks.AlgebraicGeometry.Space.isQuasiSeparated_pullbackSnd B S hS _ h⟩
 
 /-! ### Separatedness over the terminal scheme -/
 
 /-- Closed immersions of schemes are stable under composition. -/
-private instance isStableUnderComposition_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderComposition_isClosedImmersion :
     MorphismProperty.IsStableUnderComposition
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Isomorphisms of schemes are closed immersions. -/
-private instance containsIdentities_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.containsIdentities_isClosedImmersion :
     MorphismProperty.ContainsIdentities
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toContainsIdentities
 
 /-- The closed-immersion property of a morphism of the site is stable under base change. -/
-private instance isStableUnderBaseChange_inverseImage_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_inverseImage_isClosedImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-  BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
+  Stacks.AlgebraicGeometry.BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
 
 /-- The closed-immersion property of a morphism of the site contains the identities. -/
-private instance containsIdentities_inverseImage_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.containsIdentities_inverseImage_isClosedImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).ContainsIdentities :=
   MorphismProperty.ContainsIdentities.inverseImage _
 
 /-- The closed-immersion property of a morphism of the site is stable under composition. -/
-private instance isStableUnderComposition_inverseImage_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderComposition_inverseImage_isClosedImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
 /-- The closed-immersion property of a morphism of the site is multiplicative. -/
-private instance isMultiplicative_inverseImage_isClosedImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isMultiplicative_inverseImage_isClosedImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsMultiplicative := ⟨⟩
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsMultiplicative := ⟨⟩
 
 /-- The representable closed-immersion property is stable under base change. -/
-private instance isStableUnderBaseChange_closedImmersionPresheafProperty :
-    (closedImmersionPresheafProperty B S hS).IsStableUnderBaseChange :=
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_closedImmersionPresheafProperty :
+    (Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S hS).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
 /-- Immersions of schemes are stable under composition. -/
-private instance isStableUnderComposition_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderComposition_isImmersion :
     MorphismProperty.IsStableUnderComposition
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Isomorphisms of schemes are immersions. -/
-private instance containsIdentities_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.containsIdentities_isImmersion :
     MorphismProperty.ContainsIdentities
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toContainsIdentities
 
 /-- The immersion property of a morphism of the site is stable under base change. -/
-private instance isStableUnderBaseChange_inverseImage_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_inverseImage_isImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-  BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
+  Stacks.AlgebraicGeometry.BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
 
 /-- The immersion property of a morphism of the site contains the identities. -/
-private instance containsIdentities_inverseImage_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.containsIdentities_inverseImage_isImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).ContainsIdentities :=
   MorphismProperty.ContainsIdentities.inverseImage _
 
 /-- The immersion property of a morphism of the site is stable under composition. -/
-private instance isStableUnderComposition_inverseImage_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderComposition_inverseImage_isImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
 /-- The immersion property of a morphism of the site is multiplicative. -/
-private instance isMultiplicative_inverseImage_isImmersion :
+private instance _root_.Stacks.AlgebraicGeometry.Space.isMultiplicative_inverseImage_isImmersion :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsMultiplicative := ⟨⟩
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsMultiplicative := ⟨⟩
 
 /-- The representable immersion property is stable under base change. -/
-private instance isStableUnderBaseChange_immersionPresheafProperty :
-    (immersionPresheafProperty B S hS).IsStableUnderBaseChange :=
+private instance _root_.Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_immersionPresheafProperty :
+    (Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S hS).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
 /-- Separatedness of morphisms of algebraic spaces is stable under composition. -/
 @[stacks 03KQ "separated"]
-theorem isSeparated_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H)
-    (hp : IsSeparated B S hS p) (hq : IsSeparated B S hS q) :
-    IsSeparated B S hS (p ≫ q) :=
-  MorphismProperty.comp_mem (closedImmersionPresheafProperty B S hS).diagonal p q hp hq
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_comp {F G H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H)
+    (hp : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS p) (hq : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS q) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (p ≫ q) :=
+  MorphismProperty.comp_mem (Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S hS).diagonal p q hp hq
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is a separated morphism: its
 relative diagonal is an isomorphism. -/
-theorem isSeparated_of_isIso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G) [IsIso e] :
-    IsSeparated B S hS e := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_of_isIso {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G) [IsIso e] :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS e := by
   have : IsIso (pullback.diagonal e) := (pullback.isIso_diagonal_iff e).2 inferInstance
-  exact MorphismProperty.of_isIso (closedImmersionPresheafProperty B S hS) (pullback.diagonal e)
+  exact MorphismProperty.of_isIso (Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S hS) (pullback.diagonal e)
 
 /-- Every morphism out of an algebraic space which is separated over `S` is separated. -/
 @[stacks 04ZI "part (4)"]
-theorem isSeparated_of_isSeparatedOver {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsSeparatedOver B S hS F) (p : F ⟶ G) : IsSeparated B S hS p :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_of_isSeparatedOver {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Stacks.AlgebraicGeometry.Space.IsSeparatedOver B S hS F) (p : F ⟶ G) : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS p :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := closedImmersionPresheafProperty B S hS)
+    (P := Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S hS)
     (Stacks.SeparationLocal.isPullback_diagonal_diag p).flip hF
 
 /-- If the relative diagonal of a morphism `t` to a terminal presheaf has `P`, then so does the
 diagonal of its source. -/
-private theorem diag_of_diagonal_of_isTerminal
-    {P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)} [P.RespectsIso]
-    {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.diag_of_diagonal_of_isTerminal
+    {P : MorphismProperty ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)} [P.RespectsIso]
+    {F H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H)
     (h : P.diagonal t) : P (diag F) := by
   have hd : diag F = pullback.diagonal (terminal.from F) ≫ (prodIsoPullback F F).inv := by
     refine prod.hom_ext ?_ ?_ <;> simp
@@ -1110,85 +1110,85 @@ private theorem diag_of_diagonal_of_isTerminal
 
 /-- An algebraic space is separated over `S` if and only if its morphism to a terminal presheaf is
 separated. -/
-theorem isSeparatedOver_iff_isSeparated_of_isTerminal
-    {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H) :
-    IsSeparatedOver B S hS F ↔ IsSeparated B S hS t := by
-  refine ⟨fun h => isSeparated_of_isSeparatedOver B S hS h t, fun h => ?_⟩
-  exact diag_of_diagonal_of_isTerminal B S hS hH t h
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparatedOver_iff_isSeparated_of_isTerminal
+    {F H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H) :
+    Stacks.AlgebraicGeometry.Space.IsSeparatedOver B S hS F ↔ Stacks.AlgebraicGeometry.Space.IsSeparated B S hS t := by
+  refine ⟨fun h => Stacks.AlgebraicGeometry.Space.isSeparated_of_isSeparatedOver B S hS h t, fun h => ?_⟩
+  exact Stacks.AlgebraicGeometry.Space.diag_of_diagonal_of_isTerminal B S hS hH t h
 
 /-- The morphism of presheaves represented by a morphism `m` of the site is separated if and only
 if the underlying morphism of schemes is separated. -/
-theorem isSeparated_yoneda_map_iff {a b : BigFppfOver B S hS} (m : a ⟶ b) :
-    IsSeparated B S hS (yoneda.map m) ↔
-      _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map m) := by
-  have hyoneda : IsSeparated B S hS (yoneda.map m) ↔
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_iff {a b : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : a ⟶ b) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (yoneda.map m) ↔
+      _root_.AlgebraicGeometry.IsSeparated ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m) := by
+  have hyoneda : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (yoneda.map m) ↔
       (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (pullback.diagonal m)) := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (pullback.diagonal m)) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
       (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf _
-      (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) m m).hom,
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf _
+      (PreservesPullback.iso (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS)) m m).hom,
       map_pullback_diagonal]
   have hscheme : _root_.AlgebraicGeometry.IsClosedImmersion
-        ((BigFppfOver.toScheme B S hS).map (pullback.diagonal m)) ↔
-      _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map m) := by
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.diagonal m)) ↔
+      _root_.AlgebraicGeometry.IsSeparated ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) _
-      (PreservesPullback.iso (BigFppfOver.toScheme B S hS) m m).hom,
+      (PreservesPullback.iso (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) m m).hom,
       map_pullback_diagonal, _root_.AlgebraicGeometry.isSeparated_iff]
-  exact hyoneda.trans ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+  exact hyoneda.trans ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
     (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
     (pullback.diagonal m)).trans hscheme)
 
 /-- A morphism of the site between objects with affine underlying schemes is separated. -/
-theorem isSeparated_yoneda_map_of_isAffine {a b : BigFppfOver B S hS} (m : a ⟶ b)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hb : IsAffine ((BigFppfOver.toScheme B S hS).obj b)) :
-    IsSeparated B S hS (yoneda.map m) :=
-  (isSeparated_yoneda_map_iff B S hS m).2 <|
-    have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map m) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_of_isAffine {a b : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : a ⟶ b)
+    (ha : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj a))
+    (hb : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj b)) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (yoneda.map m) :=
+  (Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_iff B S hS m).2 <|
+    have : _root_.AlgebraicGeometry.IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m) :=
       @_root_.AlgebraicGeometry.isAffineHom_of_isAffine _ _ _ ha hb
     _root_.AlgebraicGeometry.IsSeparated.of_isAffineHom _
 
 /-- Local separatedness of morphisms of algebraic spaces is stable under composition. -/
 @[stacks 03KQ "locally separated"]
-theorem isLocallySeparated_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H)
-    (hp : IsLocallySeparated B S hS p) (hq : IsLocallySeparated B S hS q) :
-    IsLocallySeparated B S hS (p ≫ q) :=
-  MorphismProperty.comp_mem (immersionPresheafProperty B S hS).diagonal p q hp hq
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_comp {F G H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H)
+    (hp : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS p) (hq : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS q) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (p ≫ q) :=
+  MorphismProperty.comp_mem (Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S hS).diagonal p q hp hq
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is a locally separated morphism:
 its relative diagonal is an isomorphism. -/
-theorem isLocallySeparated_of_isIso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G)
-    [IsIso e] : IsLocallySeparated B S hS e := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isIso {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G)
+    [IsIso e] : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS e := by
   have : IsIso (pullback.diagonal e) := (pullback.isIso_diagonal_iff e).2 inferInstance
-  exact MorphismProperty.of_isIso (immersionPresheafProperty B S hS) (pullback.diagonal e)
+  exact MorphismProperty.of_isIso (Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S hS) (pullback.diagonal e)
 
 /-- Every morphism out of an algebraic space which is locally separated over `S` is locally
 separated. -/
 @[stacks 04ZI "part (5)"]
-theorem isLocallySeparated_of_isLocallySeparatedOver {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsLocallySeparatedOver B S hS F) (p : F ⟶ G) : IsLocallySeparated B S hS p :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isLocallySeparatedOver {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Stacks.AlgebraicGeometry.Space.IsLocallySeparatedOver B S hS F) (p : F ⟶ G) : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS p :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := immersionPresheafProperty B S hS)
+    (P := Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S hS)
     (Stacks.SeparationLocal.isPullback_diagonal_diag p).flip hF
 
 /-- An algebraic space is locally separated over `S` if and only if its morphism to a terminal
 presheaf is locally separated. -/
-theorem isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal
-    {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H) :
-    IsLocallySeparatedOver B S hS F ↔ IsLocallySeparated B S hS t := by
-  refine ⟨fun h => isLocallySeparated_of_isLocallySeparatedOver B S hS h t, fun h => ?_⟩
-  exact diag_of_diagonal_of_isTerminal B S hS hH t h
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal
+    {F H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hH : IsTerminal H) (t : F ⟶ H) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparatedOver B S hS F ↔ Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS t := by
+  refine ⟨fun h => Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isLocallySeparatedOver B S hS h t, fun h => ?_⟩
+  exact Stacks.AlgebraicGeometry.Space.diag_of_diagonal_of_isTerminal B S hS hH t h
 
 /-- A morphism of the site between objects with affine underlying schemes is locally separated. -/
-theorem isLocallySeparated_yoneda_map_of_isAffine {a b : BigFppfOver B S hS} (m : a ⟶ b)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hb : IsAffine ((BigFppfOver.toScheme B S hS).obj b)) :
-    IsLocallySeparated B S hS (yoneda.map m) :=
-  isLocallySeparated_of_isSeparated B S hS (isSeparated_yoneda_map_of_isAffine B S hS m ha hb)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_yoneda_map_of_isAffine {a b : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : a ⟶ b)
+    (ha : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj a))
+    (hb : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj b)) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (yoneda.map m) :=
+  Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isSeparated B S hS (Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_of_isAffine B S hS m ha hb)
 
 /-! #### Relocalization to a larger base -/
 
@@ -1197,78 +1197,78 @@ section Relocalize
 variable {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- A closed immersion stays a closed immersion after relocalization to a larger base. -/
-theorem isClosedImmersion_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
-    (h : IsClosedImmersion B S hS p) :
-    IsClosedImmersion B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) :=
-  OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+    (h : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS p) :
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) :=
+  Stacks.CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h
 
 /-- A representable morphism which becomes a closed immersion after relocalization to a larger base
 is a closed immersion. -/
-theorem isClosedImmersion_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_of_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable p)
-    (h : IsClosedImmersion B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p)) :
-    IsClosedImmersion B S hS p :=
-  OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk => hk) hrep h
+    (h : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS p :=
+  Stacks.CategoryTheory.OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk => hk) hrep h
 
 /-- A separated morphism stays separated after relocalization to a larger base. -/
-theorem isSeparated_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
-    (h : IsSeparated B S hS p) :
-    IsSeparated B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) := by
-  have h1 := isClosedImmersion_relocalize B S hS hS' k (p := pullback.diagonal p) h
-  change IsClosedImmersion B S' hS'
-    (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p))
-  rw [← OverShriek.relocalize_map_diagonal]
-  exact MorphismProperty.RespectsIso.postcomp (closedImmersionPresheafProperty B S' hS') _ _ h1
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS p) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) := by
+  have h1 := Stacks.AlgebraicGeometry.Space.isClosedImmersion_relocalize B S hS hS' k (p := pullback.diagonal p) h
+  change Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S' hS'
+    (pullback.diagonal ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p))
+  rw [← Stacks.CategoryTheory.OverShriek.relocalize_map_diagonal]
+  exact MorphismProperty.RespectsIso.postcomp (Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S' hS') _ _ h1
 
 /-- A morphism with representable relative diagonal which becomes separated after relocalization to
 a larger base is separated. -/
-theorem isSeparated_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_of_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable (pullback.diagonal p))
-    (h : IsSeparated B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p)) :
-    IsSeparated B S hS p := by
-  have h1 : IsClosedImmersion B S' hS'
-      (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p)) := h
-  rw [← OverShriek.relocalize_map_diagonal] at h1
-  exact isClosedImmersion_of_relocalize B S hS hS' k hrep
+    (h : Stacks.AlgebraicGeometry.Space.IsSeparated B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS p := by
+  have h1 : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S' hS'
+      (pullback.diagonal ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) := h
+  rw [← Stacks.CategoryTheory.OverShriek.relocalize_map_diagonal] at h1
+  exact Stacks.AlgebraicGeometry.Space.isClosedImmersion_of_relocalize B S hS hS' k hrep
     ((MorphismProperty.cancel_right_of_respectsIso
-      (closedImmersionPresheafProperty B S' hS') _ _).1 h1)
+      (Stacks.AlgebraicGeometry.Space.closedImmersionPresheafProperty B S' hS') _ _).1 h1)
 
 /-- An immersion stays an immersion after relocalization to a larger base. -/
-theorem isImmersion_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
-    (h : IsImmersion B S hS p) :
-    IsImmersion B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) :=
-  OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h
+theorem _root_.Stacks.AlgebraicGeometry.Space.isImmersion_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+    (h : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS p) :
+    Stacks.AlgebraicGeometry.Space.IsImmersion B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) :=
+  Stacks.CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h
 
 /-- A representable morphism which becomes an immersion after relocalization to a larger base is an
 immersion. -/
-theorem isImmersion_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isImmersion_of_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable p)
-    (h : IsImmersion B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p)) :
-    IsImmersion B S hS p :=
-  OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk => hk) hrep h
+    (h : Stacks.AlgebraicGeometry.Space.IsImmersion B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
+    Stacks.AlgebraicGeometry.Space.IsImmersion B S hS p :=
+  Stacks.CategoryTheory.OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk => hk) hrep h
 
 /-- A locally separated morphism stays locally separated after relocalization to a larger base. -/
-theorem isLocallySeparated_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
-    (h : IsLocallySeparated B S hS p) :
-    IsLocallySeparated B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) := by
-  have h1 := isImmersion_relocalize B S hS hS' k (p := pullback.diagonal p) h
-  change IsImmersion B S' hS'
-    (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p))
-  rw [← OverShriek.relocalize_map_diagonal]
-  exact MorphismProperty.RespectsIso.postcomp (immersionPresheafProperty B S' hS') _ _ h1
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+    (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS p) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) := by
+  have h1 := Stacks.AlgebraicGeometry.Space.isImmersion_relocalize B S hS hS' k (p := pullback.diagonal p) h
+  change Stacks.AlgebraicGeometry.Space.IsImmersion B S' hS'
+    (pullback.diagonal ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p))
+  rw [← Stacks.CategoryTheory.OverShriek.relocalize_map_diagonal]
+  exact MorphismProperty.RespectsIso.postcomp (Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S' hS') _ _ h1
 
 /-- A morphism with representable relative diagonal which becomes locally separated after
 relocalization to a larger base is locally separated. -/
-theorem isLocallySeparated_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_relocalize {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable (pullback.diagonal p))
-    (h : IsLocallySeparated B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p)) :
-    IsLocallySeparated B S hS p := by
-  have h1 : IsImmersion B S' hS'
-      (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p)) := h
-  rw [← OverShriek.relocalize_map_diagonal] at h1
-  exact isImmersion_of_relocalize B S hS hS' k hrep
+    (h : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S' hS' ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS p := by
+  have h1 : Stacks.AlgebraicGeometry.Space.IsImmersion B S' hS'
+      (pullback.diagonal ((Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) := h
+  rw [← Stacks.CategoryTheory.OverShriek.relocalize_map_diagonal] at h1
+  exact Stacks.AlgebraicGeometry.Space.isImmersion_of_relocalize B S hS hS' k hrep
     ((MorphismProperty.cancel_right_of_respectsIso
-      (immersionPresheafProperty B S' hS') _ _).1 h1)
+      (Stacks.AlgebraicGeometry.Space.immersionPresheafProperty B S' hS') _ _).1 h1)
 
 end Relocalize
 
@@ -1278,77 +1278,77 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- If the source of `f` is an algebraic space, the relative diagonal of each base change
 `pullback.snd f g` is representable. -/
-private theorem relativelyRepresentable_diagonal_pullbackSnd
-    (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.relativelyRepresentable_diagonal_pullbackSnd
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : Z ⟶ Y) : yoneda.relativelyRepresentable (pullback.diagonal (pullback.snd f g)) :=
   (Functor.relativelyRepresentable.isStableUnderBaseChange
-    (yoneda (C := BigFppfOver B S hS))).of_isPullback
+    (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B S hS))).of_isPullback
       (isPullback_diagonal_pullbackSnd f g) (relativelyRepresentable_diagonal B S hS hX f)
 
 /-- For an affine test object `T` of the big fppf site of `S` and `g : h_T ⟶ Y`, the base change
 `X ×_Y h_T ⟶ h_T` of `f` is separated if and only if the algebraic space `X ×_Y h_T`, viewed over
 the terminal scheme, is separated. -/
-theorem isSeparated_pullbackSnd_iff_isAbsolutelySeparated
-    (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
-    IsSeparated B S hS (pullback.snd f g) ↔
-      IsAbsolutelySeparated B S hS hZ (pullback f g) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd_iff_isAbsolutelySeparated
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g) ↔
+      Stacks.AlgebraicGeometry.Space.IsAbsolutelySeparated B S hS hZ (pullback f g) := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ))) := Over.mkIdTerminal
-  have haffT : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haffT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T)) := hT
-  have haff0 : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haff0 : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
       (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
-  have hm : IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
+  have hm : Stacks.AlgebraicGeometry.Space.IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T))) :=
-    isSeparated_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT haff0
-  have hiso := (OverShriek.relocalizeYonedaIso
+    Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT haff0
+  have hiso := (Stacks.CategoryTheory.OverShriek.relocalizeYonedaIso
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).app T
   have hterm' :=
-    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
+    IsTerminal.isTerminalObj (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have h1 := isSeparated_relocalize B S hS hZ
+  · have h1 := Stacks.AlgebraicGeometry.Space.isSeparated_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) h
-    have h2 := isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h1
-      (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)
-    have h3 := isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h2 hm
-    exact (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ hterm' _).2 h3
-  · exact isSeparated_of_relocalize B S hS hZ
+    have h2 := Stacks.AlgebraicGeometry.Space.isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h1
+      (Stacks.AlgebraicGeometry.Space.isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)
+    have h3 := Stacks.AlgebraicGeometry.Space.isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h2 hm
+    exact (Stacks.AlgebraicGeometry.Space.isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ hterm' _).2 h3
+  · exact Stacks.AlgebraicGeometry.Space.isSeparated_of_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
-      (relativelyRepresentable_diagonal_pullbackSnd B S hS hX f g)
-      (isSeparated_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ h _)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_diagonal_pullbackSnd B S hS hX f g)
+      (Stacks.AlgebraicGeometry.Space.isSeparated_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ h _)
 
 /-- For an affine test object `T` of the big fppf site of `S` and `g : h_T ⟶ Y`, the base change
 `X ×_Y h_T ⟶ h_T` of `f` is locally separated if and only if the algebraic space `X ×_Y h_T`,
 viewed over the terminal scheme, is locally separated. -/
-theorem isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
-    (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
-    IsLocallySeparated B S hS (pullback.snd f g) ↔
-      IsAbsolutelyLocallySeparated B S hS hZ (pullback f g) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (f : X ⟶ Y) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g) ↔
+      Stacks.AlgebraicGeometry.Space.IsAbsolutelyLocallySeparated B S hS hZ (pullback f g) := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ))) := Over.mkIdTerminal
-  have haffT : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haffT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T)) := hT
-  have haff0 : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haff0 : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
       (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
-  have hm : IsLocallySeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
+  have hm : Stacks.AlgebraicGeometry.Space.IsLocallySeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T))) :=
-    isLocallySeparated_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT haff0
-  have hiso := (OverShriek.relocalizeYonedaIso
+    Stacks.AlgebraicGeometry.Space.isLocallySeparated_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT haff0
+  have hiso := (Stacks.CategoryTheory.OverShriek.relocalizeYonedaIso
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).app T
   have hterm' :=
-    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
+    IsTerminal.isTerminalObj (yoneda (C := Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have h1 := isLocallySeparated_relocalize B S hS hZ
+  · have h1 := Stacks.AlgebraicGeometry.Space.isLocallySeparated_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) h
-    have h2 := isLocallySeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h1
-      (isLocallySeparated_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)
-    have h3 := isLocallySeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h2 hm
-    exact (isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal
+    have h2 := Stacks.AlgebraicGeometry.Space.isLocallySeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h1
+      (Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)
+    have h3 := Stacks.AlgebraicGeometry.Space.isLocallySeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h2 hm
+    exact (Stacks.AlgebraicGeometry.Space.isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal
       B (⊤_ Scheme.{u}) hZ hterm' _).2 h3
-  · exact isLocallySeparated_of_relocalize B S hS hZ
+  · exact Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
-      (relativelyRepresentable_diagonal_pullbackSnd B S hS hX f g)
-      (isLocallySeparated_of_isLocallySeparatedOver B (⊤_ Scheme.{u}) hZ h _)
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_diagonal_pullbackSnd B S hS hX f g)
+      (Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_isLocallySeparatedOver B (⊤_ Scheme.{u}) hZ h _)
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` the following are equivalent:
 `f` is separated; the base change of `f` along every morphism from a representable presheaf is
@@ -1358,43 +1358,43 @@ surjective étale scheme chart of the target along which the base change of `f` 
 there is a Zariski covering of the target over whose members the base changes of `f` are
 separated. -/
 @[stacks 03KM "separated"]
-theorem isSeparated_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_tfae (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) :
     List.TFAE [
-      IsSeparated B S hS f,
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsSeparated B S hS (pullback.snd f g)),
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-          IsSeparated B S hS (pullback.snd f g)),
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-          IsAbsolutelySeparated B S hS hZ (pullback f g)),
-      (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+      Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f,
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g)),
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+          Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g)),
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+          Stacks.AlgebraicGeometry.Space.IsAbsolutelySeparated B S hS hZ (pullback f g)),
+      (∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
-        IsSeparated B S hS (pullback.snd f g)),
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+        Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor Y),
-        IsZariskiCover B S hS I U ∧
-        ∀ i, IsSeparated B S hS (pullback.snd f (U i).ι))
+        Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+        ∀ i, Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (pullback.snd f (U i).ι))
     ] := by
-  tfae_have 1 → 2 := fun h T g => isSeparated_pullbackSnd B S hS g h
+  tfae_have 1 → 2 := fun h T g => Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd B S hS g h
   tfae_have 2 → 3 := fun h T g _ => h T g
   tfae_have 3 → 4 := fun h T g hT =>
-    (isSeparated_pullbackSnd_iff_isAbsolutelySeparated B S hS hZ hX f T hT g).1 (h T g hT)
+    (Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd_iff_isAbsolutelySeparated B S hS hZ hX f T hT g).1 (h T g hT)
   tfae_have 4 → 3 := fun h T g hT =>
-    (isSeparated_pullbackSnd_iff_isAbsolutelySeparated B S hS hZ hX f T hT g).2 (h T g hT)
+    (Stacks.AlgebraicGeometry.Space.isSeparated_pullbackSnd_iff_isAbsolutelySeparated B S hS hZ hX f T hT g).2 (h T g hT)
   tfae_have 3 → 1 := fun h =>
-    (isSeparated_iff_affine B S hS hX f).2 fun T hT g => h T g hT
-  tfae_have 1 → 5 := isSeparated_exists_etaleChart B S hS hY
+    (Stacks.AlgebraicGeometry.Space.isSeparated_iff_affine B S hS hX f).2 fun T hT g => h T g hT
+  tfae_have 1 → 5 := Stacks.AlgebraicGeometry.Space.isSeparated_exists_etaleChart B S hS hY
   tfae_have 5 → 1 := fun ⟨_, _, hsurj, hetale, h⟩ =>
-    isSeparated_of_etaleChart B S hS hX hsurj hetale h
-  tfae_have 1 → 6 := isSeparated_exists_zariskiCover B S hS hY
-  tfae_have 6 → 1 := fun ⟨_, _, hU, h⟩ => isSeparated_of_zariskiCover B S hS hX hU h
+    Stacks.AlgebraicGeometry.Space.isSeparated_of_etaleChart B S hS hX hsurj hetale h
+  tfae_have 1 → 6 := Stacks.AlgebraicGeometry.Space.isSeparated_exists_zariskiCover B S hS hY
+  tfae_have 6 → 1 := fun ⟨_, _, hU, h⟩ => Stacks.AlgebraicGeometry.Space.isSeparated_of_zariskiCover B S hS hX hU h
   tfae_finish
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` the following are equivalent:
@@ -1405,45 +1405,45 @@ there is a surjective étale scheme chart of the target along which the base cha
 locally separated; and there is a Zariski covering of the target over whose members the base
 changes of `f` are locally separated. -/
 @[stacks 03KM "locally separated"]
-theorem isLocallySeparated_tfae (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallySeparated_tfae (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
-      IsLocallySeparated B S hS f,
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsLocallySeparated B S hS (pullback.snd f g)),
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-          IsLocallySeparated B S hS (pullback.snd f g)),
-      (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-          IsAbsolutelyLocallySeparated B S hS hZ (pullback f g)),
-      (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
+      Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS f,
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g)),
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+          Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g)),
+      (∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) →
+          Stacks.AlgebraicGeometry.Space.IsAbsolutelyLocallySeparated B S hS hZ (pullback f g)),
+      (∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) g ∧
-        IsLocallySeparated B S hS (pullback.snd f g)),
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) g ∧
+        Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor Y),
-        IsZariskiCover B S hS I U ∧
-        ∀ i, IsLocallySeparated B S hS (pullback.snd f (U i).ι))
+        Stacks.AlgebraicGeometry.Space.IsZariskiCover B S hS I U ∧
+        ∀ i, Stacks.AlgebraicGeometry.Space.IsLocallySeparated B S hS (pullback.snd f (U i).ι))
     ] := by
-  tfae_have 1 → 2 := fun h T g => isLocallySeparated_pullbackSnd B S hS g h
+  tfae_have 1 → 2 := fun h T g => Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd B S hS g h
   tfae_have 2 → 3 := fun h T g _ => h T g
   tfae_have 3 → 4 := fun h T g hT =>
-    (isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
+    (Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
       B S hS hZ hX f T hT g).1 (h T g hT)
   tfae_have 4 → 3 := fun h T g hT =>
-    (isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
+    (Stacks.AlgebraicGeometry.Space.isLocallySeparated_pullbackSnd_iff_isAbsolutelyLocallySeparated
       B S hS hZ hX f T hT g).2 (h T g hT)
   tfae_have 3 → 1 := fun h =>
-    (isLocallySeparated_iff_affine B S hS hX f).2 fun T hT g => h T g hT
-  tfae_have 1 → 5 := isLocallySeparated_exists_etaleChart B S hS hY
+    (Stacks.AlgebraicGeometry.Space.isLocallySeparated_iff_affine B S hS hX f).2 fun T hT g => h T g hT
+  tfae_have 1 → 5 := Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_etaleChart B S hS hY
   tfae_have 5 → 1 := fun ⟨_, _, hsurj, hetale, h⟩ =>
-    isLocallySeparated_of_etaleChart B S hS hX hsurj hetale h
-  tfae_have 1 → 6 := isLocallySeparated_exists_zariskiCover B S hS hY
-  tfae_have 6 → 1 := fun ⟨_, _, hU, h⟩ => isLocallySeparated_of_zariskiCover B S hS hX hU h
+    Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_etaleChart B S hS hX hsurj hetale h
+  tfae_have 1 → 6 := Stacks.AlgebraicGeometry.Space.isLocallySeparated_exists_zariskiCover B S hS hY
+  tfae_have 6 → 1 := fun ⟨_, _, hU, h⟩ => Stacks.AlgebraicGeometry.Space.isLocallySeparated_of_zariskiCover B S hS hX hU h
   tfae_finish
 
 end Absolute

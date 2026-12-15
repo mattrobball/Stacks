@@ -31,6 +31,7 @@ homomorphisms out of `j_{Y!}Lj_Y^*E` are homomorphisms out of `Lj_Y^*E` by
   Mayer–Vietoris triangle on the spaces-étale models.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance]
@@ -44,7 +45,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 universe u
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -65,6 +66,7 @@ theorem exists_mem_distTriang_of_iso (T : Triangle C) (hT : T ∈ distTriang C) 
 end CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
@@ -72,7 +74,7 @@ attribute [local instance high] HasDerivedCategory.standard
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transport
 
@@ -110,9 +112,9 @@ def spacesEtaleModelDerivedLowerShriekPullbackTransportIso
   haveI := etaleModulePullback_additive B S hS j hj
   haveI := preservesFiniteLimits_etaleModulePullback B S hS j hj
   haveI := preservesFiniteColimits_etaleModulePullback B S hS j hj
-  (Functor.mapDerivedCategoryComp _ _).app _ ≪≫
+  (CategoryTheory.Functor.mapDerivedCategoryComp _ _).app _ ≪≫
     (spacesEtaleModelModulesEquiv B S hS W).inverse.mapDerivedCategory.mapIso
-      ((Functor.mapDerivedCategoryComp _ _).app _ ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryComp _ _).app _ ≪≫
         (etaleModuleLowerShriek B S hS j hj).mapDerivedCategory.mapIso
           ((spacesEtaleModelDerivedPullbackOfEtaleTransportIso B S hS j hj).app E))
 
@@ -164,14 +166,14 @@ theorem exists_mem_distTriang_spacesEtaleModelMayerVietoris
     inferInstance
   have := preservesBinaryBiproducts_of_preservesBiproducts
     (spacesEtaleModelModulesEquiv B S hS W).inverse.mapDerivedCategory
-  refine exists_mem_distTriang_of_iso _ hT
+  refine CategoryTheory.Pretriangulated.exists_mem_distTriang_of_iso _ hT
     (spacesEtaleModelDerivedLowerShriekPullbackTransportIso B S hS _ _ E)
     (biprod.mapIso (spacesEtaleModelDerivedLowerShriekPullbackTransportIso B S hS _ _ E)
         (spacesEtaleModelDerivedLowerShriekPullbackTransportIso B S hS _ _ E) ≪≫ ?_)
     (((Functor.mapDerivedCategoryIdIso _).app E).symm ≪≫
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
         (spacesEtaleModelModulesEquiv B S hS W).unitIso).app E ≪≫
-      (Functor.mapDerivedCategoryComp _ _).app E)
+      (CategoryTheory.Functor.mapDerivedCategoryComp _ _).app E)
   exact ((spacesEtaleModelModulesEquiv B S hS W).inverse.mapDerivedCategory.mapBiprod
     ((etaleModuleLowerShriek B S hS (edsOpenHom B S hS hsq)
         (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategory.obj
@@ -189,3 +191,4 @@ end MayerVietoris
 end AlgebraicGeometry.Space
 
 end
+end Stacks

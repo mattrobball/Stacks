@@ -106,17 +106,17 @@ variable {X : Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] 
 attached to the ratio family `s_k / s_i`, and
 `Stacks.SectionsToProjectiveSpace.preimage_basicOpen_homogeneous` computes the inverse image
 there. -/
-theorem preimage_basicOpen_chart (s : Fin (n + 1) → Γ(L, ⊤)) (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+theorem preimage_basicOpen_chart (s : Fin (n + 1) → Γ(L, ⊤)) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     (i : Fin (n + 1)) {D : ℕ} (hD : 0 < D) {F : coordRing.{u} n}
     (hF : F ∈ coordGrading.{u} n D) :
-    (nvCover s i).ι ⁻¹ᵁ (p ⁻¹ᵁ (projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
+    (nvCover s i).ι ⁻¹ᵁ (p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
           Proj.basicOpen (coordGrading.{u} n) F)) =
       (nvCover s i).toScheme.basicOpen (sectionsHom (chartRatio s i) F) := by
-  have hc : (nvCover s i).ι ⁻¹ᵁ (p ⁻¹ᵁ (projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
+  have hc : (nvCover s i).ι ⁻¹ᵁ (p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
         Proj.basicOpen (coordGrading.{u} n) F)) =
-      ((nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
+      ((nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
         Proj.basicOpen (coordGrading.{u} n) F := rfl
   rw [hc, hchart i]
   exact preimage_basicOpen_homogeneous (chartRatio s i) (span_range_chartRatio s i) hD hF
@@ -131,17 +131,17 @@ The containment `D₊(F) ≤ D₊(T_i)` puts the inverse image inside the chart 
 `Stacks.ChartPolynomialOpen.preimage_basicOpen_chart` along the inclusion of the chart loses
 nothing. -/
 theorem preimage_basicOpen_eq_basicOpen (s : Fin (n + 1) → Γ(L, ⊤)) (hgen : GeneratesStalks s)
-    (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     (i : Fin (n + 1)) {D : ℕ} (hD : 0 < D) {F : coordRing.{u} n}
     (hF : F ∈ coordGrading.{u} n D)
     (hFi : Proj.basicOpen (coordGrading.{u} n) F ≤
       Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) :
-    p ⁻¹ᵁ (projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
+    p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
         Proj.basicOpen (coordGrading.{u} n) F) =
       X.basicOpen ((nvCover s i).topIso.hom (sectionsHom (chartRatio s i) F)) := by
-  set Z : X.Opens := p ⁻¹ᵁ (projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
+  set Z : X.Opens := p ⁻¹ᵁ (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ
     Proj.basicOpen (coordGrading.{u} n) F) with hZ
   -- The inverse image lies inside the chart, because `D₊(F)` lies inside `D₊(T_i)`.
   have hZle : Z ≤ nvCover s i := by

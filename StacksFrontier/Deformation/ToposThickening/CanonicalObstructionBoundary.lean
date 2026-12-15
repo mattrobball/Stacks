@@ -39,15 +39,16 @@ space-level form of [Stacks, Tag 08VY], with the cotangent complex.
 * [Stacks Project, Tag 08VY](https://stacks.math.columbia.edu/tag/08VY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe t u v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -57,7 +58,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   (S : RingedToposExtensionProblem X B)
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The obstruction class of Tag 08V5 is the boundary of a tangent class.** Let
@@ -67,27 +68,28 @@ triangle to the class `γ` of `S` pushed into `G₂`. Suppose `e₁ : L_{O/f⁻�
 along the second map to `e₂` pushed into `G₁`. Then `o(S)` is the image of `e₁` under the
 connecting map of the short exact sequence. -/
 public theorem canonicalObstructionClass_eq_comp_singleδ
-    {G₂ G₁ : Sheaf.targetModules.{u, u, u} X.J X.O} (i : targetG.{u, u, u} S ⟶ G₂)
+    {G₂ G₁ : CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O} (i : targetG.{u, u, u} S ⟶ G₂)
     (π : G₂ ⟶ G₁) (hzero : i ≫ π = 0) (hSq : (ShortComplex.mk i π hzero).ShortExact)
-    (e₂ : DerivedCategory.Q.obj (Sheaf.cotangentComplex.{u, u, u} X.J
+    (e₂ : DerivedCategory.Q.obj (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J
         (S.baseReductionInverseImage ≫ S.f.fSharpInverseImage)) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj G₂)⟦(1 : ℤ)⟧)
-    (e₁ : Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
+    (e₁ : CategoryTheory.Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
       ((DerivedCategory.singleFunctor _ 0).obj G₁)⟦(1 : ℤ)⟧)
-    (h₁ : DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+    (h₁ : DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage) ≫ e₂ =
         S.obstructionBaseClass ≫ ((DerivedCategory.singleFunctor _ 0).map i)⟦(1 : ℤ)⟧')
-    (h₂ : DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
+    (h₂ : DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage) ≫ e₁ =
         e₂ ≫ ((DerivedCategory.singleFunctor _ 0).map π)⟦(1 : ℤ)⟧') :
     S.canonicalObstructionClass =
       ShiftedHom.comp (a := (1 : ℤ)) e₁ hSq.singleδ (show (1 : ℤ) + 1 = 2 by norm_num) :=
   DerivedCategory.neg_shiftedHom_comp_eq_comp_singleδ _
     S.canonicalTowerConnecting_distinguished hSq
-    (hP := Sheaf.isLE_Q_obj_baseChangedCotangentComplex.{u, u, u} X.J
+    (hP := CategoryTheory.Sheaf.isLE_Q_obj_baseChangedCotangentComplex.{u, u, u} X.J
       S.baseReductionInverseImage S.f.fSharpInverseImage)
     S.obstructionBaseClass e₂ e₁ h₁ h₂
 
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

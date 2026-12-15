@@ -50,11 +50,13 @@ quasi-compact by the case of schemes, Stacks 07ZY
 * [Stacks Project, Tag 07ZY](https://stacks.math.columbia.edu/tag/07ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -86,3 +88,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

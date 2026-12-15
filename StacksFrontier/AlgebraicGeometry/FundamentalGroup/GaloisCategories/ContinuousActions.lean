@@ -43,12 +43,14 @@ makes all the closure properties elementary.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
 open scoped FintypeCatDiscrete
 
 universe u v
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- A map into a space that injects continuously into a discrete space is continuous as soon as
 the composite is. -/
@@ -176,3 +178,4 @@ public instance : PreGaloisCategory.FiberFunctor
   infer_instance
 
 end CategoryTheory
+end Stacks

@@ -79,13 +79,15 @@ the generator it delivers to `Z_i` is the honest restriction `σ|_{Z_i}`
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -495,3 +497,4 @@ end Statement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

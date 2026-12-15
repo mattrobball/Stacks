@@ -41,11 +41,13 @@ This is the relation `∼` of the first stage of the proof of Stacks 02ZN.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -60,28 +62,28 @@ def LocallyEqual (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) {x y : 𝒳
 variable {p : 𝒳 ⥤ 𝒮} {J : GrothendieckTopology 𝒮}
 
 /-- Locally equal morphisms lie over the same morphism of the base. -/
-theorem LocallyEqual.base_eq {x y : 𝒳} {a b : x ⟶ y} (h : p.LocallyEqual J a b) :
+theorem LocallyEqual.base_eq {x y : 𝒳} {a b : x ⟶ y} (h : (Functor.LocallyEqual p J a b)) :
     p.map a = p.map b :=
   h.1
 
 /-- Equal morphisms are locally equal. -/
-theorem locallyEqual_of_eq {x y : 𝒳} {a b : x ⟶ y} (h : a = b) : p.LocallyEqual J a b :=
+theorem locallyEqual_of_eq {x y : 𝒳} {a b : x ⟶ y} (h : a = b) : (Functor.LocallyEqual p J a b) :=
   ⟨by rw [h], ⊤, J.top_mem _, fun _ _ _ ↦ by rw [h]⟩
 
 /-- Local equality is reflexive. -/
 @[refl]
-theorem LocallyEqual.refl {x y : 𝒳} (a : x ⟶ y) : p.LocallyEqual J a a :=
+theorem LocallyEqual.refl {x y : 𝒳} (a : x ⟶ y) : (Functor.LocallyEqual p J a a) :=
   locallyEqual_of_eq rfl
 
 /-- Local equality is symmetric, the same covering sieve witnessing both directions. -/
-theorem LocallyEqual.symm {x y : 𝒳} {a b : x ⟶ y} (h : p.LocallyEqual J a b) :
-    p.LocallyEqual J b a := by
+theorem LocallyEqual.symm {x y : 𝒳} {a b : x ⟶ y} (h : (Functor.LocallyEqual p J a b)) :
+    (Functor.LocallyEqual p J b a) := by
   obtain ⟨hbase, R, hR, hagree⟩ := h
   exact ⟨hbase.symm, R, hR, fun _ φ hφ ↦ (hagree φ hφ).symm⟩
 
 /-- Local equality is transitive, witnessed by the intersection of the two covering sieves. -/
-theorem LocallyEqual.trans {x y : 𝒳} {a b c : x ⟶ y} (hab : p.LocallyEqual J a b)
-    (hbc : p.LocallyEqual J b c) : p.LocallyEqual J a c := by
+theorem LocallyEqual.trans {x y : 𝒳} {a b c : x ⟶ y} (hab : (Functor.LocallyEqual p J a b))
+    (hbc : (Functor.LocallyEqual p J b c)) : (Functor.LocallyEqual p J a c) := by
   obtain ⟨hbase₁, R, hR, hagree₁⟩ := hab
   obtain ⟨hbase₂, S, hS, hagree₂⟩ := hbc
   refine ⟨hbase₁.trans hbase₂, R ⊓ S, J.intersection_covering hR hS, fun _ φ hφ ↦ ?_⟩
@@ -89,7 +91,7 @@ theorem LocallyEqual.trans {x y : 𝒳} {a b c : x ⟶ y} (hab : p.LocallyEqual 
 
 /-- Local equality is an equivalence relation on each set of morphisms `x ⟶ y`. -/
 theorem equivalence_locallyEqual (x y : 𝒳) :
-    _root_.Equivalence (fun a b : x ⟶ y ↦ p.LocallyEqual J a b) where
+    _root_.Equivalence (fun a b : x ⟶ y ↦ (Functor.LocallyEqual p J a b)) where
   refl := LocallyEqual.refl
   symm := LocallyEqual.symm
   trans := LocallyEqual.trans
@@ -97,17 +99,17 @@ theorem equivalence_locallyEqual (x y : 𝒳) :
 /-- Local equality of morphisms, packaged as a `HomRel` on `𝒳` so that the quotient
 category by it can be formed. -/
 def locallyEqualRel (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : HomRel 𝒳 :=
-  fun _ _ a b ↦ p.LocallyEqual J a b
+  fun _ _ a b ↦ (Functor.LocallyEqual p J a b)
 
 /-- The `HomRel` `locallyEqualRel` relates `a` and `b` exactly when they are locally equal. -/
 theorem locallyEqualRel_iff {x y : 𝒳} (a b : x ⟶ y) :
-    p.locallyEqualRel J a b ↔ p.LocallyEqual J a b :=
+    (Functor.locallyEqualRel p J a b) ↔ (Functor.LocallyEqual p J a b) :=
   Iff.rfl
 
 /-- Local equality is stable under precomposition. If `g` and `g'` are locally equal, then
 so are `f ≫ g` and `f ≫ g'`: pull the witnessing covering sieve back along `p.map f`. -/
 instance isStableUnderPrecomp_locallyEqualRel :
-    HomRel.IsStableUnderPrecomp (p.locallyEqualRel J) where
+    HomRel.IsStableUnderPrecomp ((Functor.locallyEqualRel p J)) where
   comp_left := by
     intro x y z f g g' h
     obtain ⟨hbase, R, hR, hagree⟩ := h
@@ -117,7 +119,7 @@ instance isStableUnderPrecomp_locallyEqualRel :
 
 /-- Local equality is stable under postcomposition: the same covering sieve works. -/
 instance isStableUnderPostcomp_locallyEqualRel :
-    HomRel.IsStableUnderPostcomp (p.locallyEqualRel J) where
+    HomRel.IsStableUnderPostcomp ((Functor.locallyEqualRel p J)) where
   comp_right := by
     intro x y z f f' g h
     obtain ⟨hbase, R, hR, hagree⟩ := h
@@ -129,14 +131,14 @@ morphisms is a category, and `CategoryTheory.Quotient.functor_map_eq_iff` applie
 the quotient makes no identifications beyond local equality.
 
 Note that no fibredness hypothesis on `p` is needed. -/
-instance congruence_locallyEqualRel : Congruence (p.locallyEqualRel J) where
+instance congruence_locallyEqualRel : Congruence ((Functor.locallyEqualRel p J)) where
   equivalence := equivalence_locallyEqual _ _
 
 /-- **The relation is non-degenerate.** For the trivial topology, in which only the maximal
 sieve is covering, local equality is equality. So the first stage of the construction of the
 stackification does nothing when the topology is trivial, as it must not. -/
 theorem locallyEqual_bot_iff {x y : 𝒳} (a b : x ⟶ y) :
-    p.LocallyEqual ⊥ a b ↔ a = b := by
+    (Functor.LocallyEqual p) ⊥ a b ↔ a = b := by
   refine ⟨fun h ↦ ?_, locallyEqual_of_eq⟩
   obtain ⟨-, R, hR, hagree⟩ := h
   rw [GrothendieckTopology.bot_covering] at hR
@@ -151,13 +153,14 @@ theorem LocallyEqual.of_isStronglyCartesian [p.IsFibered] {x y : 𝒳} {a b : x 
     (hbase : p.map a = p.map b) {R : Sieve (p.obj x)} (hR : R ∈ J (p.obj x))
     (h : ∀ ⦃V : 𝒮⦄ (f : V ⟶ p.obj x), R.arrows f → ∀ {w : 𝒳} (φ : w ⟶ x),
       p.IsStronglyCartesian f φ → φ ≫ a = φ ≫ b) :
-    p.LocallyEqual J a b := by
+    (Functor.LocallyEqual p J a b) := by
   refine ⟨hbase, R, hR, fun w φ hφ ↦ ?_⟩
   -- The chosen strongly cartesian morphism over `p.map φ`.
-  set ψ := IsPreFibered.pullbackMap (rfl : p.obj x = p.obj x) (p.map φ) with hψdef
+  set ψ := Functor.IsPreFibered.pullbackMap (rfl : p.obj x = p.obj x) (p.map φ) with hψdef
   have hcart : p.IsStronglyCartesian (p.map φ) ψ := inferInstance
-  have hfac : IsStronglyCartesian.map p (p.map φ) ψ (id_comp (p.map φ)).symm φ ≫ ψ = φ :=
-    IsStronglyCartesian.fac ..
+  have hfac : Functor.IsStronglyCartesian.map p (p.map φ) ψ (id_comp (p.map φ)).symm φ ≫ ψ = φ :=
+    Functor.IsStronglyCartesian.fac ..
   rw [← hfac, assoc, assoc, h (p.map φ) hφ ψ hcart]
 
 end CategoryTheory.Functor
+end Stacks

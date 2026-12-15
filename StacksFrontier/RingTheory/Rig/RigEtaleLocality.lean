@@ -58,10 +58,11 @@ records the resulting translation.
 * [Stacks Project, Tag 0GAY](https://stacks.math.columbia.edu/tag/0GAY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Filter
-open scoped Topology
+open _root_.CategoryTheory Filter
+open scoped _root_.Topology
 
 namespace Rig
 
@@ -202,3 +203,4 @@ public theorem rigEtale_isLocalNoetherian
 end Rig
 
 end
+end Stacks

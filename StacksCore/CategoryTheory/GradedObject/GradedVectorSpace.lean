@@ -37,9 +37,11 @@ Mathlib file it comes from. What is tagged here is the tag's own degreewise form
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedObject.Monoidal
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
 
-open CategoryTheory Category Limits MonoidalCategory GradedObject ModuleCat
+open CategoryTheory _root_.CategoryTheory Category Limits MonoidalCategory GradedObject _root_.ModuleCat
 open scoped TensorProduct
 
 universe uF
@@ -66,7 +68,7 @@ noncomputable def comps (n : ℤ) (x : (V ⊗ W) n) :
 open scoped Classical in
 lemma sum_ι_comps (n : ℤ) (x : (V ⊗ W) n) :
     ∑ a ∈ (comps V W n x).support,
-        (ιTensorObj V W a.val.1 a.val.2 n a.property).hom (comps V W n x a) = x := by
+        (Monoidal.ιTensorObj V W a.val.1 a.val.2 n a.property).hom (comps V W n x a) = x := by
   have hx : (tensorDegreeIso V W n).inv.hom (comps V W n x) = x :=
     (tensorDegreeIso V W n).hom_inv_id_apply x
   conv_rhs => rw [← hx, ← DirectSum.sum_support_of (comps V W n x), map_sum]
@@ -76,7 +78,7 @@ variable [ExactPairing V W]
 
 /-- The coevaluation as an element of the degree-0 part. -/
 noncomputable def coevElt : (V ⊗ W) 0 :=
-  ((η_ V W) 0).hom ((tensorUnit₀ (I := ℤ) (C := ModuleCat.{uF} F)).inv.hom 1)
+  ((η_ V W) 0).hom ((Monoidal.tensorUnit₀ (I := ℤ) (C := ModuleCat.{uF} F)).inv.hom 1)
 
 open scoped Classical in
 /-- If the `(n, -n)` component of the coevaluation vanishes then so does `coevApply`. -/
@@ -111,7 +113,7 @@ theorem support_finite (V W : GradedObject ℤ (ModuleCat.{uF} F)) [ExactPairing
 @[stacks 0FFV "the finite-dimensionality clause"]
 theorem finiteDimensional_apply (V W : GradedObject ℤ (ModuleCat.{uF} F)) [ExactPairing V W]
     (n : ℤ) : FiniteDimensional F (V n) :=
-  letI := exactPairingApply V W n; finite_of_exactPairing (V n) (W (-n))
+  letI := exactPairingApply V W n; Stacks.ModuleCat.finite_of_exactPairing (V n) (W (-n))
 
 /-- The pairing `W^{-n} × V^n → F` induced by the evaluation. -/
 noncomputable def gradedPairing (n : ℤ) : W (-n) →ₗ[F] V n →ₗ[F] F :=
@@ -126,6 +128,7 @@ theorem finiteDimensional_and_isPerfPair_of_exactPairing :
     (∀ n, FiniteDimensional F (V n)) ∧ {n : ℤ | ¬ Limits.IsZero (V n)}.Finite ∧
       ∀ n, (gradedPairing V W n).IsPerfPair :=
   ⟨finiteDimensional_apply V W, support_finite V W, fun n =>
-    letI := exactPairingApply V W n; pairingU_isPerfPair (V n) (W (-n))⟩
+    letI := exactPairingApply V W n; Stacks.ModuleCat.pairingU_isPerfPair (V n) (W (-n))⟩
 
 end CategoryTheory.GradedObject.Monoidal
+end Stacks

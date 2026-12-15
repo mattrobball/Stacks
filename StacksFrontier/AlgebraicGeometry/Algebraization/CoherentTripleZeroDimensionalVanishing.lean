@@ -68,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- A section lies in the prime of a point of an affine open exactly when the point is outside
 its nonvanishing locus. -/
-public theorem IsAffineOpen.mem_primeIdealOf_iff_notMem_basicOpen {X : Scheme.{u}} {U : X.Opens}
+public theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.mem_primeIdealOf_iff_notMem_basicOpen {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (x : U) (s : Γ(X, U)) :
     s ∈ (hU.primeIdealOf x).asIdeal ↔ (x : X) ∉ X.basicOpen s := by
   have key : (x : X) ∈ X.basicOpen s ↔ s ∉ (hU.primeIdealOf x).asIdeal := by
@@ -129,14 +129,14 @@ public theorem CoherentTriple.notMem_asIdeal_of_mem_supp_of_topologicalKrullDim_
         (Topology.IsInducing.subtypeVal.specializes_iff.1 hyx)
     exact congrArg Subtype.val heq
   have hass : Stacks.Divisors.IsAssociatedPoint T.F x :=
-    mem_associatedPoints_of_mem_supp_of_specialization _ T.F x hx hmin
+    AlgebraicGeometry.mem_associatedPoints_of_mem_supp_of_specialization _ T.F x hx hmin
   obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset
     (X := (Stacks.Divisors.puncturedSpectrum A).toScheme) (U := (⊤ : _)) (x := x) trivial
   have : IsNoetherianRing Γ((Stacks.Divisors.puncturedSpectrum A).toScheme, W) :=
     IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have hprime := (divisorsIsAssociatedPoint_iff_mem_associatedPrimes T.F hW hxW).1 hass
   have hnot := (isSMulRegular_iff_forall_notMem_associatedPrimes _).1 (T.torsionFree W) _ hprime
-  rw [hW.mem_primeIdealOf_iff_notMem_basicOpen ⟨x, hxW⟩, not_not] at hnot
+  rw [(AlgebraicGeometry.IsAffineOpen.mem_primeIdealOf_iff_notMem_basicOpen hW ⟨x, hxW⟩), not_not] at hnot
   have hglob : scalarOnOpen A f W =
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf.map
         (homOfLE (le_top : W ≤ ⊤)).op (puncturedScalars A f) := rfl
@@ -154,7 +154,7 @@ public theorem CoherentTriple.supp_pullback_eq_empty_of_topologicalKrullDim_le
     SheafOfModules.supp ((Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
       (Stacks.Divisors.puncturedSpectrum A))).obj T.F) = ∅ := by
   have := T.coherent_F
-  have := _root_.SheafOfModules.IsCoherent.isFiniteType (M := T.F)
+  have := Root.SheafOfModules.IsCoherent.isFiniteType (M := T.F)
   rw [SheafOfModules.supp_pullback]
   refine Set.eq_empty_iff_forall_notMem.2 fun y hy => ?_
   exact T.notMem_asIdeal_of_mem_supp_of_topologicalKrullDim_le hdim hy

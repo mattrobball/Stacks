@@ -57,6 +57,7 @@ independent.
 * [Stacks Project, Tag 05FQ](https://stacks.math.columbia.edu/tag/05FQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w w'
@@ -76,7 +77,7 @@ private theorem Module.Basis.repr_mem_of_mem_ideal_smul_top {R : Type u} [CommRi
 private theorem Module.Basis.mem_ideal_smul_top_iff {R : Type u} [CommRing R] {M : Type v}
     [AddCommGroup M] [Module R M] {ι : Type w} (b : Module.Basis ι R M) (I : Ideal R) (x : M) :
     x ∈ I • (⊤ : Submodule R M) ↔ ∀ i, b.repr x i ∈ I := by
-  refine ⟨b.repr_mem_of_mem_ideal_smul_top I, fun hx ↦ ?_⟩
+  refine ⟨(repr_mem_of_mem_ideal_smul_top b I), fun hx ↦ ?_⟩
   rw [← b.linearCombination_repr x, Finsupp.linearCombination_apply]
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem_smul (hx i) Submodule.mem_top
 
@@ -86,7 +87,7 @@ private theorem Module.Basis.mem_maximalIdeal_smul_top_iff {R : Type u} [CommRin
     [IsLocalRing R] {M : Type v} [AddCommGroup M] [Module R M] {ι : Type w}
     (b : Module.Basis ι R M) (x : M) :
     x ∈ maximalIdeal R • (⊤ : Submodule R M) ↔ ∀ i, residue R (b.repr x i) = 0 := by
-  simp only [b.mem_ideal_smul_top_iff, residue_eq_zero_iff]
+  simp only [(mem_ideal_smul_top_iff b), residue_eq_zero_iff]
 
 /-- Injectivity of the reduction `M/IM → N/IN` of a linear map is the statement that `f x ∈ I • ⊤`
 forces `x ∈ I • ⊤`. This is the form of the hypothesis used throughout. -/
@@ -115,7 +116,7 @@ private theorem isUnit_of_sub_id_mem_maximalIdeal_smul_top {R : Type u} [CommRin
   set b := Module.Free.chooseBasis R M
   have hmap : (LinearMap.toMatrix b b γ).map (residue R) = 1 := by
     ext i j
-    have := (b.mem_maximalIdeal_smul_top_iff _).1 (hγ (b j)) i
+    have := ((Stacks.Module.Basis.mem_maximalIdeal_smul_top_iff b _)).1 (hγ (b j)) i
     rw [map_sub, Finsupp.sub_apply, map_sub, sub_eq_zero] at this
     simpa [Matrix.map_apply, LinearMap.toMatrix_apply, Matrix.one_apply, Matrix.diagonal_apply,
       b.repr_self, Finsupp.single_apply, eq_comm] using this
@@ -156,7 +157,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
       rw [hx, LinearEquiv.apply_symm_apply]
       simp
     have hmem : β x ∈ maximalIdeal R • (⊤ : Submodule R P) := by
-      rw [bP.mem_maximalIdeal_smul_top_iff]
+      rw [(Stacks.Module.Basis.mem_maximalIdeal_smul_top_iff bP)]
       intro j
       have hBx : ∀ j, Matrix.mulVec B d j = bP.repr (β x) j := by
         intro j
@@ -173,7 +174,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
       congr 1
       funext i
       exact hd i
-    have hall := (bM.mem_maximalIdeal_smul_top_iff _).1 (hβ x hmem)
+    have hall := ((Stacks.Module.Basis.mem_maximalIdeal_smul_top_iff bM _)).1 (hβ x hmem)
     funext i
     rw [← hd i]
     simpa [hrepr i] using hall i
@@ -194,7 +195,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
   set γ := Matrix.toLin bM bM (A' * B) with hγ
   have hγid : ∀ x : M, γ x - x ∈ maximalIdeal R • (⊤ : Submodule R M) := by
     intro x
-    rw [bM.mem_maximalIdeal_smul_top_iff]
+    rw [(Stacks.Module.Basis.mem_maximalIdeal_smul_top_iff bM)]
     intro i
     rw [← hq, map_sub, Finsupp.sub_apply, map_sub, sub_eq_zero]
     have h1 : bM.repr (γ x) = Matrix.mulVec (A' * B) (bM.repr x) := by
@@ -264,7 +265,7 @@ private theorem mem_ideal_smul_top_of_free_of_finite {R : Type u} [CommRing R] [
   obtain ⟨ρ, hρ⟩ := exists_comp_eq_id_of_mem_maximalIdeal_smul_top β hβ
   -- The factorization kills the combination, so `β x` lies in `I • ⊤`.
   have hcI : c ∈ I • (⊤ : Submodule R ({t // t ∈ T} → R)) := by
-    rw [(Pi.basisFun R {t // t ∈ T}).mem_ideal_smul_top_iff]
+    rw [(Stacks.Module.Basis.mem_ideal_smul_top_iff (Pi.basisFun R {t // t ∈ T}))]
     intro t
     simpa [hc] using ha t
   have hβx : β x ∈ I • (⊤ : Submodule R (Fin k →₀ R)) := by
@@ -357,3 +358,4 @@ public theorem Module.Flat.rTensor_injective_of_projective_of_injective_mapQ_max
     ((Submodule.injective_mapQ_smul_top_iff u (maximalIdeal R)).mp hu)
 
 end
+end Stacks

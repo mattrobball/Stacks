@@ -52,10 +52,11 @@ open into relative affine space over `X`.  Also: being an algebraic space is inv
 isomorphism of presheaves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Opposite TopologicalSpace TopCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Opposite _root_.TopologicalSpace _root_.TopCat
 
 universe u v
 
@@ -776,3 +777,4 @@ private theorem exists_immersion_affineSpaceOver_of_scheme_immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

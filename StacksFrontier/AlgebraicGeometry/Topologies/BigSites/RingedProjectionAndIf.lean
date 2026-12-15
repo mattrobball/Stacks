@@ -87,13 +87,15 @@ its structure sheaf — and supplying it there is the cocontinuous-functor analo
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The small Zariski site -/
 
@@ -248,3 +250,4 @@ end Etale
 end AlgebraicGeometry
 
 end
+end Stacks

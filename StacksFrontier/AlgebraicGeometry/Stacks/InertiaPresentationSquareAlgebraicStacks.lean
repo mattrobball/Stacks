@@ -63,11 +63,13 @@ algebraic stacks over `S`, the lower horizontal arrow being the composite `𝒮_
 * [Stacks Project, Tag 06PR](https://stacks.math.columbia.edu/tag/06PR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₀ v₁ v₂ v₃ v₄ v₅ u₀ u₁ u₂ u₃ u₄ u₅
 
@@ -141,10 +143,11 @@ theorem isEquivalence_functoriality (p : S ⥤ C) (p' : S' ⥤ C) (F : S ⥤ S')
 end CategoryTheory.RelativeInertia
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (P : GroupoidPresentation B S hS 𝒳.val.val)
 
 /-- The functoriality `ℐ_{[U/R]} ⟶ ℐ_𝒳`, `(x, α) ↦ (f x, f α)`, of the inertia along the
@@ -152,9 +155,9 @@ presenting 1-morphism `f : [U/R] ⟶ 𝒳` of a presentation, as a functor over 
 noncomputable def inertiaPresentationFunctoriality :
     (inertia.{u, u + 1, u + 1} B S hS (quotientStackCFG B S hS P.groupoid)).val ⥤ᵇ
       (inertia.{u, u, u + 1} B S hS 𝒳.val).val where
-  toFunctor := RelativeInertia.functoriality (quotientStack P.groupoid).p 𝒳.val.val.p
+  toFunctor := CategoryTheory.RelativeInertia.functoriality (quotientStack P.groupoid).p 𝒳.val.val.p
     P.basedFunctor.toFunctor P.basedFunctor.w
-  w := RelativeInertia.functoriality_comp_toBase _ _ _ _
+  w := CategoryTheory.RelativeInertia.functoriality_comp_toBase _ _ _ _
 
 /-- The stabilizer group algebraic space `G/U` of Stacks 0448 of the presenting groupoid of a
 presentation, read as an algebraic stack over `S`. -/
@@ -211,7 +214,7 @@ whose stabilizer group algebraic space is `G/U` (Stacks 0448), the 2-commutative
 of algebraic stacks over `S`, whose 2-cell is that of the diagram of Stacks 06PC read through the
 presenting 1-morphism. -/
 noncomputable def inertiaPresentationSquareAlgebraicStacks :
-    Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳)
+    CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳)
       (presentationObjectMorphismAlgebraicStacks B S hS P) where
   pt := presentationStabilizerAlgebraicStack B S hS P
   fst := presentationStabilizerToInertiaAlgebraicStacks B S hS P
@@ -222,17 +225,17 @@ noncomputable def inertiaPresentationSquareAlgebraicStacks :
           (liftedFibredCategoryUp
             (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid)).toFunctor
         (Functor.isoWhiskerRight
-          (CatFiberedInGroupoids.underlyingIso (quotientStackInertiaSquare P.groupoid).iso)
+          (CategoryTheory.CatFiberedInGroupoids.underlyingIso (quotientStackInertiaSquare P.groupoid).iso)
           P.basedFunctor.toFunctor))
       (fun a ↦ by
         have : (quotientStack P.groupoid).p.IsHomLift
             (𝟙 ((presentationStabilizerAlgebraicStack B S hS P).val.val.p.obj a))
-            ((CatFiberedInGroupoids.underlyingIso
+            ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
               (quotientStackInertiaSquare P.groupoid).iso).hom.app
                 ((liftedFibredCategoryUp
                   (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid)).toFunctor.obj a)) :=
           (quotientStackInertiaSquare P.groupoid).iso.hom.hom.isHomLift' _
-        exact Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _)))
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _)))
 
 /-- The apex of `AlgebraicGeometry.Stack.inertiaPresentationSquareAlgebraicStacks` is the algebraic
 stack of the stabilizer group algebraic space `G/U` of Stacks 0448. -/
@@ -257,65 +260,65 @@ theorem inertiaPresentationSquareAlgebraicStacks_snd :
 its cospan is an equivalence of categories. -/
 theorem isEquivalence_lift_inertiaPresentationSquareAlgebraicStacks :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
         (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom
         (presentationObjectMorphismAlgebraicStacks B S hS P).hom
         (inertiaPresentationSquareAlgebraicStacks B S hS P).underlying).hom.toFunctor :=
-  @Functor.isEquivalence_of_comp_eq_comp₄ _ _ _ TwoFibreProductOver.instCategory
-    _ TwoFibreProductOver.instCategory _ _ _ TwoFibreProductOver.instCategory
-    _ TwoFibreProductOver.instCategory
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+  @CategoryTheory.Functor.isEquivalence_of_comp_eq_comp₄ _ _ _ CategoryTheory.TwoFibreProductOver.instCategory
+    _ CategoryTheory.TwoFibreProductOver.instCategory _ _ _ CategoryTheory.TwoFibreProductOver.instCategory
+    _ CategoryTheory.TwoFibreProductOver.instCategory
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom
       (presentationObjectMorphismAlgebraicStacks B S hS P).hom
       (inertiaPresentationSquareAlgebraicStacks B S hS P).underlying).hom.toFunctor
-    (TwoFibreProductOver.precomposeSnd
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd
       (pT := (inertia.{u, u, u + 1} B S hS 𝒳.val).val.p) (pℬ := 𝒳.val.val.p)
       (p𝒜' := (fibredCategory B S hS P.groupoid.objects.obj).val.p)
       (p𝒜 := (liftedSpaceStack P.groupoid.objects).val.p)
-      (RelativeInertia.π 𝒳.val.val.p)
+      (CategoryTheory.RelativeInertia.π 𝒳.val.val.p)
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       (liftedFibredCategoryUp P.groupoid.objects).toFunctor rfl)
     (liftedFibredCategoryUp
       (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid)).toFunctor
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1}
       (inertiaCatProjection B S hS (quotientStackCFG B S hS P.groupoid))
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection P.groupoid) :
         liftedSpaceStack P.groupoid.objects ⟶ quotientStackCFG B S hS P.groupoid)
       (quotientStackInertiaSquare P.groupoid)).hom.toFunctor
-    (TwoFibreProductOver.mapBase
+    (CategoryTheory.TwoFibreProductOver.mapBase
       (pT := (inertia.{u, u + 1, u + 1} B S hS
         (quotientStackCFG B S hS P.groupoid)).val.p)
       (p𝒜 := (liftedSpaceStack P.groupoid.objects).val.p)
-      (RelativeInertia.π (quotientStack P.groupoid).p)
+      (CategoryTheory.RelativeInertia.π (quotientStack P.groupoid).p)
       (liftedQuotientStackProjection P.groupoid).toFunctor
       P.basedFunctor.toFunctor P.basedFunctor.w)
-    (TwoFibreProductOver.precomposeFst
+    (CategoryTheory.TwoFibreProductOver.precomposeFst
       (inertia.{u, u + 1, u + 1} B S hS (quotientStackCFG B S hS P.groupoid)).val.p
       (inertia.{u, u, u + 1} B S hS 𝒳.val).val.p
       (liftedSpaceStack P.groupoid.objects).val.p 𝒳.val.val.p
-      (RelativeInertia.π 𝒳.val.val.p)
+      (CategoryTheory.RelativeInertia.π 𝒳.val.val.p)
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
-      (RelativeInertia.functoriality (quotientStack P.groupoid).p 𝒳.val.val.p
+      (CategoryTheory.RelativeInertia.functoriality (quotientStack P.groupoid).p 𝒳.val.val.p
         P.basedFunctor.toFunctor P.basedFunctor.w)
-      (RelativeInertia.functoriality_comp_toBase _ _ _ _))
-    (TwoFibreProductOver.isEquivalence_precomposeSnd
+      (CategoryTheory.RelativeInertia.functoriality_comp_toBase _ _ _ _))
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd
       (inertia.{u, u, u + 1} B S hS 𝒳.val).isFiberedInGroupoids
       (fibredCategory B S hS P.groupoid.objects.obj).isFiberedInGroupoids
       (liftedSpaceStack P.groupoid.objects).isFiberedInGroupoids rfl
       (BasedFunctor.comp (liftedQuotientStackProjection P.groupoid) P.basedFunctor).w)
     (isEquivalence_liftedFibredCategoryUp _)
-    (Bicategory.isEquivalence_of_isTwoFibreProduct
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
       (isTwoFibreProduct_quotientStackInertiaSquare P.groupoid)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
         (quotientStackInertiaSquare P.groupoid)))
-    (TwoFibreProductOver.isEquivalence_mapBase P.basedFunctor.w)
-    (TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase P.basedFunctor.w)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _
       (liftedSpaceStack P.groupoid.objects).isFiberedInGroupoids
       (inertia.{u, u + 1, u + 1} B S hS
         (quotientStackCFG B S hS P.groupoid)).isFiberedInGroupoids
       (inertia.{u, u, u + 1} B S hS 𝒳.val).isFiberedInGroupoids
-      (RelativeInertia.isEquivalence_functoriality _ _ _ _) rfl)
+      (CategoryTheory.RelativeInertia.isEquivalence_functoriality _ _ _ _) rfl)
     rfl
 
 /-- Let `𝒳` be an algebraic stack over `S` and let `[U/R] ⟶ 𝒳` be a presentation. Let `G/U` be
@@ -332,11 +335,11 @@ Then
 is a 2-fibre product diagram in the 2-category of algebraic stacks over `S`. -/
 @[stacks 06PR "the diagram is 2-cartesian in the 2-category of algebraic stacks"]
 noncomputable def isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks :
-    Bicategory.IsTwoFibreProduct (inertiaPresentationSquareAlgebraicStacks B S hS P) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaPresentationSquareAlgebraicStacks B S hS P) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
         (inertiaPresentationSquareAlgebraicStacks B S hS P).underlying)
       (isEquivalence_lift_inertiaPresentationSquareAlgebraicStacks B S hS P))
 
@@ -346,10 +349,11 @@ stack of the object space, the inertia of `𝒳` and `𝒳` is a fibre product d
 2-category of algebraic stacks over `S`. -/
 @[stacks 06PR "the diagram is a fibre product diagram of algebraic stacks"]
 theorem nonempty_isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks :
-    Nonempty (Bicategory.IsTwoFibreProduct
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
       (inertiaPresentationSquareAlgebraicStacks B S hS P)) :=
   ⟨isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks B S hS P⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

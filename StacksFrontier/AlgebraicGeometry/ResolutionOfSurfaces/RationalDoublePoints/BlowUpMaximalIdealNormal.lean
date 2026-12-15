@@ -20,11 +20,13 @@ local normal Nagata domain `B` of dimension two defining a rational singularity,
 * [Stacks Project, Tag 0B4Z](https://stacks.math.columbia.edu/tag/0B4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The blowup of the spectrum of a two-dimensional local normal Nagata domain defining a rational
 singularity in its maximal ideal is a normal scheme ([Stacks, Tag 0B4Z]). -/
@@ -36,3 +38,4 @@ theorem blowUpMaximalIdealIsNormal : BlowUpMaximalIdealIsNormal.{u} :=
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,13 +42,15 @@ locally quasi-coherent modules.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- A family of maps between the sections of two presheaves of modules over one presheaf of
 rings which is additive and compatible with the scalar action, and which realizes an
@@ -83,8 +85,8 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
 
 /-- The structure presheaf of the source of a 1-morphism is the restriction along it of the
 structure presheaf of the target, for the étale topology. -/
@@ -119,7 +121,7 @@ noncomputable def etaleSheafOfSections :
     Sheaf (associatedTopology B S hS q (etaleTopology B)) (Type m) :=
   ⟨G.presheaf ⋙ forget AddCommGrpCat, Presheaf.isSheaf_comp_of_isSheaf _ _ _ hG⟩
 
-variable (hf : (f ⋙ q).IsFibredOneMorphism q f) (x : 𝒳)
+variable (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f)) (x : 𝒳)
 
 /-- The identification of the restriction at `x` of the inverse image of an étale sheaf of
 modules with the restriction of that sheaf at `f x`, as an isomorphism of the underlying
@@ -285,8 +287,8 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids) (hf : (f ⋙ q).IsFibredOneMorphism q f)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
 
 include hf
 
@@ -326,3 +328,4 @@ theorem isLocallyQuasicoherent_modulePullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -67,7 +67,7 @@ is a two-sided inverse (`map_op_map_op_eq_self`). No `eqToHom` is written by han
 @[expose] public noncomputable section
 
 open AlgebraicGeometry TopologicalSpace CategoryTheory Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 namespace Stacks.AlgebraicGeometry.ProjMapCard
@@ -103,14 +103,14 @@ public theorem tensorSheafUnit_map_tmul {W W' : Y.Opens} (h : op W ⟶ op W')
         ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).unit.app
         (PresheafOfModules.tensorObj (O := (Y.toRingedSpace).presheaf) (M).val (N).val)) (op W')
         (M.val.presheaf.map h x ⊗ₜ N.val.presheaf.map h y) :=
-  Eq.trans (restrictₛₗ_naturality_apply ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
+  Eq.trans (PresheafOfModules.restrictₛₗ_naturality_apply ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
     ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).unit.app
     (PresheafOfModules.tensorObj (O := (Y.toRingedSpace).presheaf) (M).val
     (N).val)) h (x ⊗ₜ y)).symm
     (congrArg (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).unit.app
       (PresheafOfModules.tensorObj (O := (Y.toRingedSpace).presheaf) (M).val (N).val)) (op W'))
-      (tensorObj_restrictₛₗ_tmul h x y))
+      (PresheafOfModules.tensorObj_restrictₛₗ_tmul h x y))
 
 /-! ### The pullback unit along an open immersion -/
 

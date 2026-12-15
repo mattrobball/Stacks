@@ -17,6 +17,7 @@ concludes only `IsCyclic G`); it is left unchanged there because `StacksCore/` i
 
 @[expose] public section
 
+namespace Stacks
 /-- A group of exponent dividing `n` in which, for every `d ∣ n`, at most `d` elements satisfy
 `x ^ d = 1` is cyclic of order dividing `n`. The cardinality bound is stated with `Set.encard`,
 so finiteness of `G` is deduced rather than assumed. -/
@@ -39,3 +40,4 @@ theorem isCyclic_and_card_dvd_of_encard_pow_eq_one_le_of_dvd
   refine ⟨hcyc, ?_⟩
   rw [← IsCyclic.exponent_eq_card]
   exact Monoid.exponent_dvd_of_forall_pow_eq_one hpow
+end Stacks

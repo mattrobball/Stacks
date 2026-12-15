@@ -40,11 +40,13 @@ isomorphism invariance of the property.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a tower of flat local homomorphisms of local rings, flatness of the first map is
 equivalent to flatness of the composite: compositions of flat maps are flat, and conversely a
@@ -72,49 +74,49 @@ private theorem flat_iff_flat_comp_of_local_homs
 /-- Flatness of scheme morphisms is fpqc-local on the source. -/
 @[stacks 036K]
 public instance flat_isLocalAtSource_fpqc :
-    MorphismProperty.IsLocalAtSource (@Flat : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
-    (HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat) (Q := RingHom.Flat)).toRespects
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat) (Q := RingHom.Flat)).toRespects
   refine MorphismProperty.IsLocalAtSource.mk_of_iff fun {X Y} f R hR ↦ ?_
-  change R ∈ (Scheme.qcPrecoverage ⊓
-    Scheme.precoverage (@Flat : MorphismProperty Scheme.{u})) X at hR
+  change R ∈ (AlgebraicGeometry.Scheme.qcPrecoverage ⊓
+    AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) X at hR
   constructor
   · intro hf U g hg
-    exact MorphismProperty.comp_mem (@Flat : MorphismProperty Scheme.{u}) g f
+    exact MorphismProperty.comp_mem (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) g f
       (hR.2.2 hg) hf
   · intro h
-    refine Flat.of_stalkMap f fun x ↦ ?_
+    refine AlgebraicGeometry.Flat.of_stalkMap f fun x ↦ ?_
     obtain ⟨U, g, hg, ⟨y, hy⟩⟩ :=
       (Presieve.mem_comap_jointlySurjectivePrecoverage_iff
-        (F := Scheme.forget)).mp hR.2.1 x
-    obtain rfl : g y = x := by simpa only [Scheme.forget_map'] using hy
-    have : Flat (g ≫ f) := h hg
-    have hgf' := Flat.stalkMap (g ≫ f) y
-    rw [Scheme.Hom.stalkMap_comp] at hgf'
+        (F := AlgebraicGeometry.Scheme.forget)).mp hR.2.1 x
+    obtain rfl : g y = x := by simpa only [AlgebraicGeometry.Scheme.forget_map'] using hy
+    have : AlgebraicGeometry.Flat (g ≫ f) := h hg
+    have hgf' := AlgebraicGeometry.Flat.stalkMap (g ≫ f) y
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hgf'
     change ((g.stalkMap y).hom.comp (f.stalkMap (g y)).hom).Flat at hgf'
-    have : Flat g := hR.2.2 hg
+    have : AlgebraicGeometry.Flat g := hR.2.2 hg
     exact (flat_iff_flat_comp_of_local_homs
-      (f.stalkMap (g y)).hom (g.stalkMap y).hom (Flat.stalkMap g y)).2 hgf'
+      (f.stalkMap (g y)).hom (g.stalkMap y).hom (AlgebraicGeometry.Flat.stalkMap g y)).2 hgf'
 
 /-- Injectivity of all the local-ring maps of a scheme morphism is fpqc-local on its source. -/
 @[stacks 036L]
 public instance stalkwiseInjective_isLocalAtSource_fpqc :
     MorphismProperty.IsLocalAtSource
-      (stalkwise (fun f => Function.Injective f) : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := by
-  have : (stalkwise (fun f => Function.Injective f) : MorphismProperty Scheme.{u}).RespectsIso :=
-    stalkwise_respectsIso RingHom.injective_respectsIso
+      (AlgebraicGeometry.stalkwise (fun f => Function.Injective f) : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  have : (AlgebraicGeometry.stalkwise (fun f => Function.Injective f) : MorphismProperty AlgebraicGeometry.Scheme.{u}).RespectsIso :=
+    AlgebraicGeometry.stalkwise_respectsIso RingHom.injective_respectsIso
   refine MorphismProperty.IsLocalAtSource.mk_of_iff fun {X Y} f R hR ↦ ?_
-  change R ∈ (Scheme.qcPrecoverage ⊓ Scheme.precoverage
-    (@Flat : MorphismProperty Scheme.{u})) X at hR
+  change R ∈ (AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage
+    (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) X at hR
   constructor
   · intro hf U g hg y
-    have : Flat g := hR.2.2 hg
-    rw [Scheme.Hom.stalkMap_comp]
+    have : AlgebraicGeometry.Flat g := hR.2.2 hg
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     change Function.Injective ((g.stalkMap y).hom.comp (f.stalkMap (g y)).hom)
     have hinj : Function.Injective (g.stalkMap y).hom := by
-      have hgy : (g.stalkMap y).hom.Flat := Flat.stalkMap g y
+      have hgy : (g.stalkMap y).hom.Flat := AlgebraicGeometry.Flat.stalkMap g y
       let := (g.stalkMap y).hom.toAlgebra
       have : IsLocalHom
           (algebraMap ↑(X.presheaf.stalk (g.base y)) ↑(U.presheaf.stalk y)) := by
@@ -126,10 +128,11 @@ public instance stalkwiseInjective_isLocalAtSource_fpqc :
   · intro h x
     obtain ⟨U, g, hg, ⟨y, hy⟩⟩ :=
       (Presieve.mem_comap_jointlySurjectivePrecoverage_iff
-        (F := Scheme.forget)).mp hR.2.1 x
-    obtain rfl : g y = x := by simpa only [Scheme.forget_map'] using hy
+        (F := AlgebraicGeometry.Scheme.forget)).mp hR.2.1 x
+    obtain rfl : g y = x := by simpa only [AlgebraicGeometry.Scheme.forget_map'] using hy
     have hcomp := h hg y
-    rw [Scheme.Hom.stalkMap_comp] at hcomp
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hcomp
     exact fun a b hab ↦ hcomp (congrArg (g.stalkMap y).hom hab)
 
 end AlgebraicGeometry
+end Stacks

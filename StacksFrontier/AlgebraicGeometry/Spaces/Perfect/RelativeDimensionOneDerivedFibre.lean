@@ -40,6 +40,7 @@ No declaration here carries a `stacks` attribute: these are steps of the proof o
 The derived categories are those of the standard model, fixed by `letI` inside the statements.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -52,7 +53,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -88,20 +89,21 @@ theorem isZero_homologyFunctor_obj_totalDerivedExtensionScalars_comp_ringEquiv
       ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp φ ψ).app K).symm ≪≫
     (DerivedCategory.homologyFunctor _ n).mapIso
       ((Dualizing.totalDerivedExtensionScalarsIsoExtendScalars ψ).app (Dφ.obj K)) ≪≫
-    (G.mapDerivedCategoryHomologyIso n).app (Dφ.obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).app (Dφ.obj K)
 
 end StacksDraft.Perfect
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The derived fibres of `RΓ(U, Rf_*𝒪_X)` vanish outside `[0, 1]`.** Let `U` be an affine
 object of the big fppf site with ring of functions `A`, and `f : X ⟶ U` proper, flat, of finite
 presentation and of relative dimension at most one. Then for every prime `𝔭` of `A` and every
 `n ∉ [0, 1]`, `Hⁿ(RΓ(U, Rf_*𝒪_X) ⊗^L_A κ(𝔭)) = 0`. -/
 theorem isZero_homology_residueField_derivedSections_of_hasRelativeDimensionLE_one
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (hd : HasRelativeDimensionLE 1 B S hS f.hom)
@@ -129,7 +131,7 @@ theorem isZero_homology_residueField_derivedSections_of_hasRelativeDimensionLE_o
   let := HasDerivedCategory.standard (Modules.{u, u} B S hS (yoneda.obj U')
     (isAlgebraicSpace_yoneda B S hS U'))
   let gY := representedSpaceMap B S hS g
-  let X' := pullback f gY
+  let X' := Limits.pullback f gY
   let := HasDerivedCategory.standard (Modules.{u, u} B S hS X'.obj X'.property)
   let := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
   let := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))
@@ -143,11 +145,11 @@ theorem isZero_homology_residueField_derivedSections_of_hasRelativeDimensionLE_o
   obtain ⟨-, hf', -, hd'⟩ := curveFamilyConditions_of_isPullback B S hS (m := g)
     (AlgebraicSpaces.isPullback_hom B S hS sq) X.property X'.property hfl hf hfp hd
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj U') :=
-    inferInstanceAs (Subsingleton (Spec ((specGlobalSectionsOver B S hS U).left.residueField
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec ((specGlobalSectionsOver B S hS U).left.residueField
       (specGlobalSectionsPoint B S hS U p))))
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U') :=
     inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian
-      (Spec ((specGlobalSectionsOver B S hS U).left.residueField
+      (AlgebraicGeometry.Spec ((specGlobalSectionsOver B S hS U).left.residueField
         (specGlobalSectionsPoint B S hS U p))))
   -- `Rf'_*𝒪_{X'}` lies in `D^{[0, 1]}`
   let F' := (derivedModulePushforward B S hS f').obj
@@ -195,3 +197,4 @@ theorem isZero_homology_residueField_derivedSections_of_hasRelativeDimensionLE_o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

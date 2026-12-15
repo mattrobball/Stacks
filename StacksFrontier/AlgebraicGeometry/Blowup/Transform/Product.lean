@@ -45,15 +45,17 @@ latter is an effective Cartier divisor by Stacks tag 0809
 * [Stacks Project, Tag 080A](https://stacks.math.columbia.edu/tag/080A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I J : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
 
 /-- The two-step blowup of `X`: first in `I`, then in the inverse image of `J`, viewed as an
 object of the category of `X`-schemes. -/
@@ -67,7 +69,7 @@ theorem isCartierOver_sequentialBlowUpOver :
     Stacks.Blowup.IsCartierOver (I * J) (sequentialBlowUpOver I J) := by
   change Stacks.Divisors.IsEffectiveCartierDivisor
     ((I * J).comap (blowUpToBase (J.comap (blowUpToBase I)) ≫ blowUpToBase I))
-  rw [comap_mul, Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp]
+  rw [comap_mul, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   refine isEffectiveCartierDivisor_mul _ _ ?_ ?_
   · exact isPullbackDefined_blowUpToBase (J.comap (blowUpToBase I)) (I.comap (blowUpToBase I))
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
@@ -99,7 +101,7 @@ theorem isTerminal_sequentialBlowUpOver :
         ((J.comap (blowUpToBase I)).comap f₁.hom.left) := by
     intro Z f₁
     have hw : f₁.hom.left ≫ blowUpToBase I = Z.obj.hom := Over.w f₁.hom
-    rw [← Scheme.IdealSheafData.comap_comp, hw]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hw]
     exact (hsplit Z).2
   refine ⟨IsTerminal.ofUniqueHom (fun Z ↦ ?_) ?_⟩
   · set g := terminalI.from ⟨Z.obj, (hsplit Z).1⟩ with hg
@@ -165,3 +167,4 @@ theorem blowUpMulIso_unique
 end AlgebraicGeometry
 
 end
+end Stacks

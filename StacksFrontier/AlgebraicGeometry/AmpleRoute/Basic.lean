@@ -192,7 +192,7 @@ theorem immersionIntoProjective_iff :
       (exists_isOpenImmersion_isHProjective h f hf)
   · intro h X S f hqc hqs hf
     obtain ⟨n, i, hi, -, hif⟩ := h X S f hqc hqs hf
-    exact ⟨projectiveSpaceOver n S, i, _, hi, Stacks.HProjective.isHProjective_over n S, hif⟩
+    exact ⟨AlgebraicGeometry.projectiveSpaceOver n S, i, _, hi, Stacks.HProjective.isHProjective_over n S, hif⟩
 
 /-- **Part (2) over quasi-compact quasi-separated bases implies part (2) of the tag**, because a
 scheme carrying an ample invertible module is quasi-compact (clause (1) of [Stacks, Tag 01PS])

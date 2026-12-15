@@ -53,16 +53,18 @@ of the realization. "Quasi-DM" is the absolute notion of Stacks 050D and the sep
 parenthetical refers to.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 namespace ChartGroupoid
@@ -79,7 +81,7 @@ theorem contains_arrows : B.Contains K.groupoid.arrows.left :=
 
 /-- The fibre product of the source and target of the groupoid of a quotient chart lies in the
 site. -/
-theorem contains_pullback : B.Contains (pullback K.groupoid.source K.groupoid.target).left :=
+theorem contains_pullback : B.Contains (Limits.pullback K.groupoid.source K.groupoid.target).left :=
   Space.contains_representedGroupoidScheme_pullback K.s K.t K.c K.hG
 
 end ChartGroupoid
@@ -87,40 +89,40 @@ end ChartGroupoid
 section Chain
 
 variable (K : ChartGroupoid B S hS 𝒳) {U'' : Over S} (g : U'' ⟶ K.groupoid.objects)
-  [Etale g.left] (hU'' : B.Contains U''.left)
+  [AlgebraicGeometry.Etale g.left] (hU'' : B.Contains U''.left)
   (R : AlgebraicGeometry.GroupoidScheme.Restriction K.groupoid g)
   (P : GroupoidScheme.OpenFiniteSubgroupoid R.groupoid)
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The object scheme of a restriction of the chart groupoid lies in the site. -/
 theorem contains_restriction_objects : B.Contains R.groupoid.objects.left := by
   rwa [R.objects_eq]
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The arrow scheme of a restriction of the chart groupoid lies in the site. -/
 theorem contains_restriction_arrows : B.Contains R.groupoid.arrows.left := by
   rw [R.arrows_eq]
   exact GroupoidScheme.contains_restrictionArrows_left K.groupoid B K.contains_arrows hU'' g
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The fibre product of the source and target of a restriction of the chart groupoid lies in the
 site. -/
 theorem contains_restriction_pullback :
-    B.Contains (pullback R.groupoid.source R.groupoid.target).left :=
+    B.Contains (Limits.pullback R.groupoid.source R.groupoid.target).left :=
   BigFppfSite.contains_pullback_left B _ _ (contains_restriction_arrows K g hU'' R)
     (contains_restriction_arrows K g hU'' R)
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The object scheme of an open finite subgroupoid of a restriction lies in the site. -/
 theorem contains_subgroupoid_objects : B.Contains P.subgroupoid.objects.left := by
   rw [P.objects_eq]
   exact contains_restriction_objects K g hU'' R
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The arrow scheme of an open finite subgroupoid of a restriction lies in the site. -/
 theorem contains_subgroupoid_arrows : B.Contains P.subgroupoid.arrows.left := by
@@ -128,20 +130,20 @@ theorem contains_subgroupoid_arrows : B.Contains P.subgroupoid.arrows.left := by
   exact BigFppfSite.contains_of_isOpenImmersion B P.inclusion.mapArrows.left
     (contains_restriction_arrows K g hU'' R)
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 include hU'' in
 /-- The fibre product of the source and target of an open finite subgroupoid of a restriction lies
 in the site. -/
 theorem contains_subgroupoid_pullback :
-    B.Contains (pullback P.subgroupoid.source P.subgroupoid.target).left :=
+    B.Contains (Limits.pullback P.subgroupoid.source P.subgroupoid.target).left :=
   BigFppfSite.contains_pullback_left B _ _ (contains_subgroupoid_arrows K g hU'' R P)
     (contains_subgroupoid_arrows K g hU'' R P)
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 /-- A property of morphisms of schemes stable under base change and composition, held by the
 source of the chart groupoid and by the restricting morphism, is held by the source and the target
 of the restriction. -/
-theorem restriction_source_target_mem (Q : MorphismProperty Scheme.{u})
+theorem restriction_source_target_mem (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.IsStableUnderBaseChange] [Q.IsStableUnderComposition]
     (hs : Q K.groupoid.source.left) (hg : Q g.left) :
     Q R.groupoid.source.left ∧ Q R.groupoid.target.left := by
@@ -150,7 +152,7 @@ theorem restriction_source_target_mem (Q : MorphismProperty Scheme.{u})
   exact ⟨AlgebraicGeometry.restriction_source_mem K.groupoid g R Q h,
     AlgebraicGeometry.restriction_target_mem K.groupoid g R Q h⟩
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 /-- The source of an open finite subgroupoid is the ambient source restricted along the open
 immersion of arrow schemes, transported along the equality of object schemes. -/
 theorem subgroupoid_source_left :
@@ -159,7 +161,7 @@ theorem subgroupoid_source_left :
   rw [← Over.comp_left, ← Over.comp_left, ← Category.assoc, P.inclusion.map_source,
     P.mapObjects_eq, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 /-- The target of an open finite subgroupoid is the ambient target restricted along the open
 immersion of arrow schemes, transported along the equality of object schemes. -/
 theorem subgroupoid_target_left :
@@ -168,13 +170,13 @@ theorem subgroupoid_target_left :
   rw [← Over.comp_left, ← Over.comp_left, ← Category.assoc, P.inclusion.map_target,
     P.mapObjects_eq, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 /-- A property of morphisms of schemes respecting isomorphisms, stable under composition and held
 by open immersions, held by the source and the target of the ambient groupoid, is held by those of
 an open finite subgroupoid. -/
-theorem subgroupoid_source_target_mem (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+theorem subgroupoid_source_target_mem (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     [Q.IsStableUnderComposition]
-    (hopen : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), _root_.AlgebraicGeometry.IsOpenImmersion f → Q f)
+    (hopen : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), _root_.AlgebraicGeometry.IsOpenImmersion f → Q f)
     (hs : Q R.groupoid.source.left) (ht : Q R.groupoid.target.left) :
     Q P.subgroupoid.source.left ∧ Q P.subgroupoid.target.left := by
   have : IsIso (eqToHom P.objects_eq.symm).left :=
@@ -198,18 +200,18 @@ algebraic spaces and étale, the composite of the last two is fully faithful, an
 object scheme of `P` is sent to the image of its image in `U`. The groupoid scheme `P` has affine
 object and arrow schemes, and its source and target are finite, flat and locally of finite
 presentation. -/
-theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [IsAffine U''.left] :
+theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [AlgebraicGeometry.IsAffine U''.left] :
     ∃ (hPU : B.Contains P.subgroupoid.objects.left) (hPR : B.Contains P.subgroupoid.arrows.left)
-      (hPP : B.Contains (pullback P.subgroupoid.source P.subgroupoid.target).left)
+      (hPP : B.Contains (Limits.pullback P.subgroupoid.source P.subgroupoid.target).left)
       (hRU : B.Contains R.groupoid.objects.left) (hRR : B.Contains R.groupoid.arrows.left)
-      (hRP : B.Contains (pullback R.groupoid.source R.groupoid.target).left)
+      (hRP : B.Contains (Limits.pullback R.groupoid.source R.groupoid.target).left)
       (algP : IsAlgebraicStack.{u, w} B S hS
         (quotientStack (P.subgroupoid.realization B hS hPU hPR hPP)))
       (algR : IsAlgebraicStack.{u, w} B S hS
         (quotientStack (R.groupoid.realization B hS hRU hRR hRP)))
       (Ψ : smallAlgebraicQuotientStack.{u, w} (R.groupoid.realization B hS hRU hRR hRP) algR ⟶ 𝒳),
-      IsRelativelyEtale B S hS Ψ.hom ∧ (CatFiberedInGroupoids.homFunctor Ψ.hom).Full ∧
-        (CatFiberedInGroupoids.homFunctor Ψ.hom).Faithful ∧
+      IsRelativelyEtale B S hS Ψ.hom ∧ (CategoryTheory.CatFiberedInGroupoids.homFunctor Ψ.hom).Full ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor Ψ.hom).Faithful ∧
         IsRelativelyEtale B S hS
           (smallQuotientStackMap.{u, w} (GroupoidScheme.Hom.realization B hS P.inclusion hPU hPR hPP
             hRU hRR hRP) algP algR ≫ Ψ).hom ∧
@@ -223,31 +225,31 @@ theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [IsAffine U''.left] 
                 R.hom.mapObjects))
                 (Space.pointsMap B S hS _ (yoneda.map (Space.schemeSiteMap B hS hPU hRU
                   P.inclusion.mapObjects)) z)))) ∧
-        IsAffine P.subgroupoid.objects.left ∧ IsAffine P.subgroupoid.arrows.left ∧
-        IsFinite P.subgroupoid.source.left ∧ Flat P.subgroupoid.source.left ∧
-        LocallyOfFinitePresentation P.subgroupoid.source.left ∧
-        IsFinite P.subgroupoid.target.left ∧ Flat P.subgroupoid.target.left ∧
-        LocallyOfFinitePresentation P.subgroupoid.target.left := by
+        AlgebraicGeometry.IsAffine P.subgroupoid.objects.left ∧ AlgebraicGeometry.IsAffine P.subgroupoid.arrows.left ∧
+        AlgebraicGeometry.IsFinite P.subgroupoid.source.left ∧ AlgebraicGeometry.Flat P.subgroupoid.source.left ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation P.subgroupoid.source.left ∧
+        AlgebraicGeometry.IsFinite P.subgroupoid.target.left ∧ AlgebraicGeometry.Flat P.subgroupoid.target.left ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation P.subgroupoid.target.left := by
   have hRU := contains_restriction_objects K g hU'' R
   have hRR := contains_restriction_arrows K g hU'' R
   have hRP := contains_restriction_pullback K g hU'' R
   have hPU := contains_subgroupoid_objects K g hU'' R P
   have hPR := contains_subgroupoid_arrows K g hU'' R P
   have hPP := contains_subgroupoid_pullback K g hU'' R P
-  have : Flat K.groupoid.source.left := K.flat_s
-  have : Flat K.groupoid.target.left := K.flat_t
-  have : LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
-  have : LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
-  obtain ⟨hRs, hRt⟩ := restriction_source_target_mem K g R @Flat K.flat_s inferInstance
+  have : AlgebraicGeometry.Flat K.groupoid.source.left := K.flat_s
+  have : AlgebraicGeometry.Flat K.groupoid.target.left := K.flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
+  obtain ⟨hRs, hRt⟩ := restriction_source_target_mem K g R @AlgebraicGeometry.Flat K.flat_s inferInstance
   obtain ⟨hRs', hRt'⟩ :=
-    restriction_source_target_mem K g R @LocallyOfFinitePresentation K.lfp_s inferInstance
-  have : MorphismProperty.RespectsIso @Flat.{u} :=
+    restriction_source_target_mem K g R @AlgebraicGeometry.LocallyOfFinitePresentation K.lfp_s inferInstance
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : MorphismProperty.RespectsIso @LocallyOfFinitePresentation.{u} :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨hPs, hPt⟩ :=
-    subgroupoid_source_target_mem K g R P @Flat (fun _ _ => inferInstance) hRs hRt
-  obtain ⟨hPs', hPt'⟩ := subgroupoid_source_target_mem K g R P @LocallyOfFinitePresentation
+    subgroupoid_source_target_mem K g R P @AlgebraicGeometry.Flat (fun _ _ => inferInstance) hRs hRt
+  obtain ⟨hPs', hPt'⟩ := subgroupoid_source_target_mem K g R P @AlgebraicGeometry.LocallyOfFinitePresentation
     (fun _ _ => inferInstance) hRs' hRt'
   have algR := GroupoidScheme.isAlgebraicStack_quotientStack_realization.{u, w} B hS hRU hRR hRP
   have algP := GroupoidScheme.isAlgebraicStack_quotientStack_realization.{u, w} B hS hPU hPR hPP
@@ -271,8 +273,8 @@ theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [IsAffine U''.left] 
     (nonempty_fullyFaithful_quotientStackMap B S hS φR hfull hfaith)
   have := K.full
   have := K.faithful
-  have hFFΨ : (CatFiberedInGroupoids.homFunctor (q₂ ≫ K.map).hom).FullyFaithful :=
-    hFF₂.comp (Functor.FullyFaithful.ofFullyFaithful (CatFiberedInGroupoids.homFunctor K.map.hom))
+  have hFFΨ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (q₂ ≫ K.map).hom).FullyFaithful :=
+    hFF₂.comp (Functor.FullyFaithful.ofFullyFaithful (CategoryTheory.CatFiberedInGroupoids.homFunctor K.map.hom))
   have hΨ : IsRelativelyEtale B S hS (q₂ ≫ K.map).hom :=
     isRelativelyEtale_comp B S hS _ _ hq₂ K.etale
   -- the open finite subgroupoid step
@@ -280,13 +282,13 @@ theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [IsAffine U''.left] 
   have hq₁ : IsRelativelyEtale B S hS (smallQuotientStackMap.{u, w} φP algP algR).hom :=
     GroupoidScheme.isRelativelyEtale_smallQuotientStackMap_inclusion.{u, w} B hS hRU hRR hRP P
       hPU hPR hPP
-  have : IsAffine P.subgroupoid.objects.left := by
+  have : AlgebraicGeometry.IsAffine P.subgroupoid.objects.left := by
     rw [P.objects_eq, R.objects_eq]
     infer_instance
   have := P.source_finite
   refine ⟨hPU, hPR, hPP, hRU, hRR, hRP, algP, algR, q₂ ≫ K.map, hΨ, hFFΨ.full,
     hFFΨ.faithful, isRelativelyEtale_comp B S hS _ _ hq₁ hΨ, fun z => ?_, inferInstance,
-    isAffine_of_isAffineHom P.subgroupoid.source.left, P.source_finite, hPs, hPs',
+    AlgebraicGeometry.isAffine_of_isAffineHom P.subgroupoid.source.left, P.source_finite, hPs, hPs',
     P.target_finite, hPt, hPt'⟩
   refine (congrFun (AlgebraicStacks.pointsMap_comp B S hS
     (smallQuotientStackMap.{u, w} φP algP algR) (q₂ ≫ K.map)) _).trans ?_
@@ -295,7 +297,7 @@ theorem exists_etale_quotientStack_of_openFiniteSubgroupoid [IsAffine U''.left] 
   rw [Function.comp_apply, pointsMap_smallQuotientStackMap_point.{u, w} φR algR K.alg]
   rfl
 
-omit [Etale g.left] in
+omit [AlgebraicGeometry.Etale g.left] in
 /-- The point of the object scheme of an open finite subgroupoid of a restriction over a point
 `u''` of the restricting scheme is sent to the image of `u''`. -/
 theorem pointsToScheme_pointsMap_subgroupoid (_hU'' : B.Contains U''.left)
@@ -311,7 +313,7 @@ theorem pointsToScheme_pointsMap_subgroupoid (_hU'' : B.Contains U''.left)
   rw [Space.pointsToScheme_pointsMap_yoneda, Space.pointsToScheme_pointsMap_yoneda, hz]
   change (R.hom.mapObjects.left.base (P.inclusion.mapObjects.left.base
     ((eqToHom (P.objects_eq.trans R.objects_eq).symm).left.base u''))) = _
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Over.comp_left, ← Over.comp_left,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, ← Over.comp_left,
     P.mapObjects_eq, R.mapObjects_eq, eqToHom_trans_assoc, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp]
 
@@ -320,10 +322,11 @@ end Chain
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open EtaleLocalStructure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DU3.** Let `𝒳` be an algebraic stack over `S` which is quasi-DM (Stacks 050D) with
 separated diagonal `Δ_{𝒳/S}` (Stacks 04XB), and let `x ∈ |𝒳|`. Then there is a 1-morphism of
@@ -349,22 +352,22 @@ theorem exists_etale_quotientStack_of_isQuasiDM (𝒳 : AlgebraicStacks.{u, w} B
       (∃ v, AlgebraicStacks.pointsMap B S hS g v = x) ∧
       (IsRepresentableByAlgebraicSpaces B S hS g.hom.hom ∧ IsEtale B S hS g) ∧
       ∃ (G : GroupoidScheme S) (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-        (hP : B.Contains (pullback G.source G.target).left),
-        IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
-        IsFinite G.source.left ∧ Flat G.source.left ∧ LocallyOfFinitePresentation G.source.left ∧
-        IsFinite G.target.left ∧ Flat G.target.left ∧ LocallyOfFinitePresentation G.target.left ∧
+        (hP : B.Contains (Limits.pullback G.source G.target).left),
+        AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
+        AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧
+        AlgebraicGeometry.IsFinite G.target.left ∧ AlgebraicGeometry.Flat G.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   obtain ⟨K, z, hz⟩ := exists_chartGroupoid 𝒳 hQ hΔ x
-  have : IsAffine K.groupoid.objects.left := K.isAffine_U
-  have : Flat K.groupoid.source.left := K.flat_s
-  have : Flat K.groupoid.target.left := K.flat_t
-  have : LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
-  have : LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
+  have : AlgebraicGeometry.IsAffine K.groupoid.objects.left := K.isAffine_U
+  have : AlgebraicGeometry.Flat K.groupoid.source.left := K.flat_s
+  have : AlgebraicGeometry.Flat K.groupoid.target.left := K.flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.source.left := K.separated_s
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.target.left := K.separated_t
-  have : LocallyOfFiniteType K.groupoid.source.left := K.lft_s
-  have : LocallyOfFiniteType K.groupoid.target.left := K.lft_t
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.source.left := K.lft_s
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.target.left := K.lft_t
   let D : Space.QuasiSplittingSituation.{u} :=
     { S := S
       groupoid := K.groupoid
@@ -372,18 +375,18 @@ theorem exists_etale_quotientStack_of_isQuasiDM (𝒳 : AlgebraicStacks.{u, w} B
       sourceQuasiFiniteAtIdentity :=
         (AlgebraicGeometry.forall_quasiFiniteAt_iff K.groupoid.source.left).mpr
           ⟨K.lft_s, K.lqf_s⟩ _ }
-  have : IsAffine D.groupoid.objects.left := K.isAffine_U
-  have : Flat D.groupoid.source.left := K.flat_s
-  have : Flat D.groupoid.target.left := K.flat_t
-  have : LocallyOfFinitePresentation D.groupoid.source.left := K.lfp_s
-  have : LocallyOfFinitePresentation D.groupoid.target.left := K.lfp_t
+  have : AlgebraicGeometry.IsAffine D.groupoid.objects.left := K.isAffine_U
+  have : AlgebraicGeometry.Flat D.groupoid.source.left := K.flat_s
+  have : AlgebraicGeometry.Flat D.groupoid.target.left := K.flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left := K.lfp_s
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.target.left := K.lfp_t
   obtain ⟨U', gp, R', U'', j, u'', -, -, haff, -, het, hbase, -, -, hqs'⟩ :=
     GroupoidScheme.exists_isAffine_isQuasiSplitAt_of_quasiSplittingSituation D B hS
       K.contains_objects K.contains_arrows K.contains_pullback
       (BigFppfSite.residueField_spec_contains B K.contains_objects D.u)
   let g : U'' ⟶ K.groupoid.objects := j ≫ R'.hom.mapObjects
-  have : Etale g.left := het
-  have : IsAffine U''.left := haff
+  have : AlgebraicGeometry.Etale g.left := het
+  have : AlgebraicGeometry.IsAffine U''.left := haff
   have hU'' : B.Contains U''.left :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B g.left K.contains_objects
   let R := AlgebraicGeometry.GroupoidScheme.restrict K.groupoid g
@@ -406,3 +409,4 @@ theorem exists_etale_quotientStack_of_isQuasiDM (𝒳 : AlgebraicStacks.{u, w} B
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

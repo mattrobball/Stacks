@@ -99,13 +99,15 @@ this chapter is stated against the primed one, and that is the one given priorit
   [Tag 0A8D](https://stacks.math.columbia.edu/tag/0A8D) for the exactness of a right adjoint.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- If every morphism `E' ⟶ X` vanishes and `E ≅ E'`, then every morphism `E ⟶ X` vanishes. -/
 private theorem eq_zero_of_iso_of_forall_eq_zero {C : Type*} [Category C] [HasZeroMorphisms C]
@@ -122,7 +124,7 @@ This is the contrapositive of `CategoryTheory.ObjectProperty.isWeakTriangulatedG
 which states weak generation as "every nonzero `K` admits an integer `n` and a nonzero map
 `E ⟶ K[n]`". -/
 theorem isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero (E : C) :
-    (ObjectProperty.singleton E).IsWeakTriangulatedGenerator ↔
+    (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) ↔
       ∀ K : C, (∀ (n : ℤ) (f : E ⟶ K⟦n⟧), f = 0) → IsZero K := by
   rw [isWeakTriangulatedGenerator_iff]
   refine ⟨fun h K hK => ?_, fun h K hK => ?_⟩
@@ -142,8 +144,8 @@ conditions of
 `CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero`
 are equivalent. -/
 theorem isWeakTriangulatedGenerator_singleton_of_iso {E E' : C} (e : E ≅ E')
-    (h : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton E').IsWeakTriangulatedGenerator := by
+    (h : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E')) := by
   rw [isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero] at h ⊢
   intro K hK
   exact h K fun n => eq_zero_of_iso_of_forall_eq_zero e (hK n)
@@ -152,7 +154,7 @@ end CategoryTheory.ObjectProperty
 
 namespace DifferentialGraded.Bimodule
 
-open DifferentialGradedModule CategoryTheory.ObjectProperty
+open DifferentialGradedModule CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 universe u
 
@@ -202,9 +204,9 @@ adjoint `RHom(N, -)`, which is exact by Tag 0A8D; its kernel is zero by hypothes
 `DifferentialGraded.Bimodule.rightOrthogonal_shiftClosure_of_isZero_derivedHom`; and Tag 09J1
 turns that into the equivalence. -/
 theorem isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
-    (h2 : (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
-      N.rightModule)).IsWeakTriangulatedGenerator)
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    (h2 : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
+      N.rightModule))))
     (h3 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     (derivedTensorFunctor N).IsEquivalence := by
   have hff := derivedTensorFunctor_fullyFaithful N h3
@@ -242,7 +244,7 @@ This is
 hypothesis (2) being weak generation of `D(B, d)` by the class of `N` ([Stacks, Tag 09SJ](3)). -/
 @[stacks 09S7 "the equivalence of triangulated categories, not the R-linearity of the functor"]
 theorem isEquivalence_derivedTensorFunctor (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -265,7 +267,7 @@ essentially surjective, so every object of `D(B, d)` lies in its essential image
 equivalence is claimed, not its `R`-linearity. -/
 @[stacks 09S7 "the equivalence, with RHom(N, -) as quasi-inverse; not the R-linearity"]
 def derivedTensorEquivalence (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -284,3 +286,4 @@ def derivedTensorEquivalence (N : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

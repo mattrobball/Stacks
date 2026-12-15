@@ -111,23 +111,25 @@ coherence instance appears.
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **A scheme proper and of finite type over a field is Noetherian.** Finite type gives local
 Noetherianness and properness gives a compact space. -/
-public theorem isNoetherian_of_isProper_of_locallyOfFiniteType [IsProper f] : IsNoetherian X :=
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+public theorem isNoetherian_of_isProper_of_locallyOfFiniteType [AlgebraicGeometry.IsProper f] : AlgebraicGeometry.IsNoetherian X :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   AlgebraicGeometry.IsNoetherian.mk
 
 /-- **The dévissage of [Stacks, Tag 01YH] on a proper curve.** Let `P` be a property of coherent
@@ -140,17 +142,17 @@ scheme this is `Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoheren
 
 This is the `hdev` of `AlgebraicGeometry.isAmple_iff_degree_pos`, written at that statement's
 shape. -/
-public theorem coherentDevissage_of_isCurve [IsCurve k f] [IsProper f] :
+public theorem coherentDevissage_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f] :
     ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G :=
-  have _ : IsNoetherian X := isNoetherian_of_isProper_of_locallyOfFiniteType k f
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G :=
+  have _ : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_locallyOfFiniteType k f
   fun P hexact hproper hunit =>
     Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent_of_isIntegral X P hexact
       hproper hunit
@@ -159,9 +161,9 @@ public theorem coherentDevissage_of_isCurve [IsCurve k f] [IsProper f] :
 field the finite dimensionality holds for every coherent module, so the condition on the support
 is not used; it is present because this is the `hclosed` of
 `AlgebraicGeometry.isAmple_iff_degree_pos`, written at that statement's shape. -/
-public theorem finiteDimensional_cohomologyOverField_of_closed_supp [IsProper f] :
+public theorem finiteDimensional_cohomologyOverField_of_closed_supp [AlgebraicGeometry.IsProper f] :
     ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m) :=
   fun G _ _ _ _ hG m => forall_finiteDimensional_cohomologyOverField_of_isProper k f G hG m
 
@@ -171,10 +173,10 @@ applies.
 
 This is the `hunit` of `AlgebraicGeometry.isAmple_iff_degree_pos`. -/
 @[sga "4½ Fonctions_L 3.7" "special case"]
-public theorem forall_finiteDimensional_cohomologyOverField_unit_of_isProper [IsProper f] :
+public theorem forall_finiteDimensional_cohomologyOverField_unit_of_isProper [AlgebraicGeometry.IsProper f] :
     ∀ m, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m) :=
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   fun m => forall_finiteDimensional_cohomologyOverField_of_isProper k f _
     (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X) m
 
@@ -188,7 +190,7 @@ whole space.
 
 This is the `hpos` of `AlgebraicGeometry.isAmple_iff_degree_pos`. -/
 public theorem invertibleCurveDegree_tensorPower_pos_of_nonvanishingLocus_ne_univ [IsCurve k f]
-    [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     ∀ n : ℕ, 1 ≤ n → ∀ s : (tensorPower X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
@@ -215,7 +217,7 @@ public theorem invertibleCurveDegree_tensorPower_pos_of_nonvanishingLocus_ne_uni
 This is `AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul_of_devissage` with its three
 inputs supplied by the theorems above, so the invertible case of [Stacks, Tag 0AYX] holds here
 with nothing assumed. -/
-public theorem invertibleCurveDegree_tensorPower_eq_mul_of_isCurve [IsCurve k f] [IsProper f]
+public theorem invertibleCurveDegree_tensorPower_eq_mul_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ) :
     @invertibleCurveDegree k _ X f _ hdim
@@ -238,7 +240,7 @@ The converse implication is `AlgebraicGeometry.isAmple_iff_invertibleCurveDegree
 `CurveAmple.lean`, which states both directions. -/
 @[stacks 0B5X "the implication: `L` ample ⟹ `deg(L) > 0`, with no hypothesis beyond the tag's \
 own; both directions are registered on `isAmple_iff_invertibleCurveDegree_pos`"]
-public theorem invertibleCurveDegree_pos_of_isAmple_of_isCurve [IsCurve k f] [IsProper f]
+public theorem invertibleCurveDegree_pos_of_isAmple_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
@@ -251,8 +253,8 @@ public theorem invertibleCurveDegree_pos_of_isAmple_of_isCurve [IsCurve k f] [Is
 /-- **The four inputs of the forward direction, in their bundled form.** This inhabits
 `AlgebraicGeometry.HasCurveDegreePositivityInputs` on every proper curve over a field, so the
 statements of `./Components.lean` that take it as a hypothesis hold outright. -/
-public theorem hasCurveDegreePositivityInputs_of_isCurve {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
-    [IsCurve k g] [IsProper g] (hdim : topologicalKrullDim C ≤ 1) (M : C.Modules)
+public theorem hasCurveDegreePositivityInputs_of_isCurve {C : AlgebraicGeometry.Scheme.{u}} (g : C ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k g] [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim C ≤ 1) (M : C.Modules)
     [SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property M] :
     HasCurveDegreePositivityInputs k g hdim M :=
   ⟨coherentDevissage_of_isCurve k g, finiteDimensional_cohomologyOverField_of_closed_supp k g,
@@ -264,11 +266,11 @@ statement of `AlgebraicGeometry.isAmple_iff_degree_pos` with its other four inpu
 on a proper curve over a field an invertible module is ample exactly when its degree is
 positive, given that positivity of the degree yields, for every closed subscheme, a positive
 power of `𝓛` killing `H¹` of that subscheme's ideal sheaf twisted by the same power. -/
-public theorem isAmple_iff_degree_pos_of_vanishing [IsCurve k f] [IsProper f]
+public theorem isAmple_iff_degree_pos_of_vanishing [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hvan : 0 < invertibleCurveDegree k f hdim L →
-      ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
+      ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
         IsZero (((moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -286,7 +288,7 @@ public theorem isAmple_iff_degree_pos_of_vanishing [IsCurve k f] [IsProper f]
 /-- **Grothendieck vanishing on a proper curve, at the shape the Euler characteristic uses.**
 The cohomology of every module on a proper scheme of dimension at most one over a field
 vanishes in every degree above the first. -/
-public theorem isZero_cohomologyOverField_two_le [IsProper f]
+public theorem isZero_cohomologyOverField_two_le [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (F : X.Modules) (m : ℕ) (hm : 2 ≤ m) :
     IsZero (cohomologyOverField k f F m) :=
   isZero_cohomologyOverField_of_topologicalKrullDim_le k f F (d := 1)
@@ -304,7 +306,7 @@ side is `χ(X, 𝒪_X)` written out, so when `deg(𝓛) > 0` the left-hand side 
 and `𝓛^{⊗ n}` has a nonzero global section for every large `n`.
 
 Nothing is assumed. -/
-public theorem le_finrank_cohomologyOverField_zero_tensorPower [IsCurve k f] [IsProper f]
+public theorem le_finrank_cohomologyOverField_zero_tensorPower [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ) :
     n * invertibleCurveDegree k f hdim L +
@@ -329,3 +331,4 @@ public theorem le_finrank_cohomologyOverField_zero_tensorPower [IsCurve k f] [Is
 end AlgebraicGeometry
 
 end
+end Stacks

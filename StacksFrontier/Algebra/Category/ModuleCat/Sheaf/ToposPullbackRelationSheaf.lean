@@ -91,30 +91,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 of the sheaf of rings and `n` sections of the sheaf of modules.  An `n`-term relation is such a
 pair satisfying one equation. -/
 abbrev relationAmbient : Sheaf J (Type w) :=
-  (∏ᶜ fun _ : Fin n => ringSheaf R) ⨯ (∏ᶜ fun _ : Fin n => moduleSheaf R M)
+  (∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) ⨯ (∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.moduleSheaf R M)
 
 /-- The `i`-th coefficient of a section of `Rⁿ ⨯ Mⁿ`. -/
-def relationCoeff (i : Fin n) : relationAmbient R M n ⟶ ringSheaf R :=
+def relationCoeff (i : Fin n) : relationAmbient R M n ⟶ CategoryTheory.Sheaf.ringSheaf R :=
   Limits.prod.fst ≫ Limits.Pi.π _ i
 
 /-- The `i`-th element of a section of `Rⁿ ⨯ Mⁿ`. -/
-def relationElt (i : Fin n) : relationAmbient R M n ⟶ moduleSheaf R M :=
+def relationElt (i : Fin n) : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M :=
   Limits.prod.snd ≫ Limits.Pi.π _ i
 
 /-- The contraction `∑ᵢ aᵢ • sᵢ` of a section of `Rⁿ ⨯ Mⁿ`, as a morphism of sheaves of sets.
 A relation is a section on which this vanishes. -/
-def relationContract : relationAmbient R M n ⟶ moduleSheaf R M :=
+def relationContract : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M :=
   ∑ i : Fin n, relationCoeff R M n i • relationElt R M n i
 
 /-- On sections, the contraction is the contraction: the value of `relationContract` at a section
 of `Rⁿ ⨯ Mⁿ` over `X` is `∑ᵢ aᵢ • sᵢ` for the coefficients and elements of that section. -/
 lemma sections_relationContract (X : Cᵒᵖ)
-    (p : (sectionsFunctor J X).obj (relationAmbient R M n)) :
-    (sectionsFunctor J X).map (relationContract R M n) p =
-      ∑ i : Fin n, (sectionsFunctor J X).map (relationCoeff R M n i) p •
-        (sectionsFunctor J X).map (relationElt R M n i) p := by
-  rw [relationContract, sectionsFunctor_map_hom_sum]
-  exact Finset.sum_congr rfl fun i _ => sectionsFunctor_map_hom_smul X _ _ p
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (relationAmbient R M n)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (relationContract R M n) p =
+      ∑ i : Fin n, (CategoryTheory.Sheaf.sectionsFunctor J X).map (relationCoeff R M n i) p •
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (relationElt R M n i) p := by
+  rw [relationContract, CategoryTheory.Sheaf.sectionsFunctor_map_hom_sum]
+  exact Finset.sum_congr rfl fun i _ => CategoryTheory.Sheaf.sectionsFunctor_map_hom_smul X _ _ p
 
 /-- The sheaf of `n`-term relations among sections of `M`: the equalizer of the contraction and
 the zero morphism out of `Rⁿ ⨯ Mⁿ`. -/
@@ -133,7 +133,7 @@ instance mono_relationIota : Mono (relationIota R M n) :=
 relations. -/
 def relationLift {Z : Sheaf J (Type w)} (g : Z ⟶ relationAmbient R M n)
     (hg : g ≫ relationContract R M n = 0) : Z ⟶ relationSheaf R M n :=
-  Limits.equalizer.lift g (by rw [hg, comp_hom_moduleZero])
+  Limits.equalizer.lift g (by rw [hg, CategoryTheory.Sheaf.comp_hom_moduleZero])
 
 /-- The lift of `g` through the sheaf of relations, composed with its inclusion, is `g`. -/
 @[simp]
@@ -146,7 +146,7 @@ lemma relationLift_comp_relationIota {Z : Sheaf J (Type w)} (g : Z ⟶ relationA
 @[simp]
 lemma relationIota_comp_relationContract :
     relationIota R M n ≫ relationContract R M n = 0 :=
-  (Limits.equalizer.condition (relationContract R M n) 0).trans (comp_hom_moduleZero _)
+  (Limits.equalizer.condition (relationContract R M n) 0).trans (CategoryTheory.Sheaf.comp_hom_moduleZero _)
 
 end Stacks.Sheaves.RelationSheaf
 
@@ -176,10 +176,10 @@ equal by `rfl`, and the consumer-facing statements below are at the second spell
 transparency and does not cross the two. -/
 def relationAmbientComparison :
     Φ.obj (relationAmbient R M n) ≅
-      (∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R)) ⨯ (∏ᶜ fun _ : Fin n => Φ.obj (moduleSheaf R M)) :=
+      (∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) ⨯ (∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) :=
   Limits.PreservesLimitPair.iso Φ _ _ ≪≫
-    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin n => ringSheaf R))
-      (Limits.PreservesProduct.iso Φ (fun _ : Fin n => moduleSheaf R M))
+    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R))
+      (Limits.PreservesProduct.iso Φ (fun _ : Fin n => CategoryTheory.Sheaf.moduleSheaf R M))
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] [K.HasSheafCompose (forget RingCat.{ww'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{ww})]
@@ -196,7 +196,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 /-- The comparison undoes the inverse image of the `i`-th coefficient projection. -/
 lemma relationAmbientComparison_inv_comp_map_relationCoeff (i : Fin n) :
     (relationAmbientComparison J Φ R M n).inv ≫ Φ.map (relationCoeff R M n i) =
-      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (ringSheaf R)) i := by
+      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) i := by
   rw [relationCoeff, Φ.map_comp, relationAmbientComparison, Iso.trans_inv, Category.assoc,
     ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_fst, Limits.prod.mapIso_inv,
@@ -208,7 +208,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 /-- The comparison undoes the inverse image of the `i`-th element projection. -/
 lemma relationAmbientComparison_inv_comp_map_relationElt (i : Fin n) :
     (relationAmbientComparison J Φ R M n).inv ≫ Φ.map (relationElt R M n i) =
-      Limits.prod.snd ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (moduleSheaf R M)) i := by
+      Limits.prod.snd ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) i := by
   rw [relationElt, Φ.map_comp, relationAmbientComparison, Iso.trans_inv, Category.assoc,
     ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_snd, Limits.prod.mapIso_inv,
@@ -221,7 +221,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 written at the `Φ.obj` spelling so that `rw` can use it. -/
 lemma hom_comp_fstπ (i : Fin n) :
     (relationAmbientComparison J Φ R M n).hom ≫
-        Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (ringSheaf R)) i =
+        Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) i =
       Φ.map (relationCoeff R M n i) :=
   ((Iso.inv_comp_eq _).1
     (relationAmbientComparison_inv_comp_map_relationCoeff J Φ R M n i)).symm
@@ -232,7 +232,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 written at the `Φ.obj` spelling. -/
 lemma hom_comp_sndπ (i : Fin n) :
     (relationAmbientComparison J Φ R M n).hom ≫
-        Limits.prod.snd ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (moduleSheaf R M)) i =
+        Limits.prod.snd ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) i =
       Φ.map (relationElt R M n i) :=
   ((Iso.inv_comp_eq _).1
     (relationAmbientComparison_inv_comp_map_relationElt J Φ R M n i)).symm
@@ -304,9 +304,9 @@ theorem inv_comp_map_relationContract :
 /-- The inverse image of the zero morphism out of `Rⁿ ⨯ Mⁿ` is the zero morphism. -/
 lemma inv_comp_map_zero :
     (relationAmbientComparison J Φ R M n).inv ≫
-        Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M) =
+        Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M) =
       (0 : relationAmbient (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ⟶
-        moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) :=
+        CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) :=
   inverseImageModuleElt_zero J Φ (relationAmbientComparison J Φ R M n).inv
 
 /-- The generalized element of `Rⁿ ⨯ Mⁿ` underlying a relation of the inverse images equalizes
@@ -318,7 +318,7 @@ lemma relationIota_comp_inv_comp_map_relationContract :
         (relationAmbientComparison J Φ R M n).inv) ≫ Φ.map (relationContract R M n) =
       (relationIota (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ≫
         (relationAmbientComparison J Φ R M n).inv) ≫
-          Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M) := by
+          Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M) := by
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
   refine (congrArg
     (fun m => relationIota (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ≫ m)
@@ -328,7 +328,7 @@ lemma relationIota_comp_inv_comp_map_relationContract :
     (inv_comp_map_zero J Φ R M n).symm)
   exact (relationIota_comp_relationContract (pullbackRingSheaf J Φ R)
     (pullbackModuleObj J Φ R M) n).trans
-      (comp_hom_moduleZero (relationIota (pullbackRingSheaf J Φ R)
+      (CategoryTheory.Sheaf.comp_hom_moduleZero (relationIota (pullbackRingSheaf J Φ R)
         (pullbackModuleObj J Φ R M) n)).symm
 
 /-- The morphism of sheaves of sets comparing the sheaf of `n`-term relations of the
@@ -370,8 +370,8 @@ lemma hom_comp_relationContract :
 lemma hom_comp_zero :
     (relationAmbientComparison J Φ R M n).hom ≫
         (0 : relationAmbient (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ⟶
-          moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) =
-      Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M) :=
+          CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) =
+      Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M) :=
   ((Iso.inv_comp_eq _).1 (inv_comp_map_zero J Φ R M n)).symm
 
 /-- The generalized element of `(f⁻¹R)ⁿ ⨯ (f⁻¹M)ⁿ` underlying a point of the equalizer of the
@@ -379,32 +379,32 @@ inverse images is a relation.  This is the hypothesis needed for the morphism in
 `relationSheafComparison`. -/
 lemma equalizerι_comp_hom_comp_relationContract :
     (Limits.equalizer.ι (Φ.map (relationContract R M n))
-          (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫
+          (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫
         (relationAmbientComparison J Φ R M n).hom) ≫
       relationContract (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n =
     (Limits.equalizer.ι (Φ.map (relationContract R M n))
-          (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫
+          (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫
         (relationAmbientComparison J Φ R M n).hom) ≫
       (0 : relationAmbient (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ⟶
-        moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) := by
+        CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M)) := by
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
   refine (congrArg (fun m => Limits.equalizer.ι (Φ.map (relationContract R M n))
-      (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫ m)
+      (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫ m)
     (hom_comp_relationContract J Φ R M n)).trans ?_
   refine (Limits.equalizer.condition _ _).trans ?_
   exact (congrArg (fun m => Limits.equalizer.ι (Φ.map (relationContract R M n))
-      (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫ m)
+      (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫ m)
     (hom_comp_zero J Φ R M n)).symm
 
 /-- The morphism of sheaves of relations inverse to the one `relationSheafComparison` is built
 from. -/
 def relationEqualizerInv :
     Limits.equalizer (Φ.map (relationContract R M n))
-        (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ⟶
+        (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ⟶
       relationSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n :=
   Limits.equalizer.lift
     (Limits.equalizer.ι (Φ.map (relationContract R M n))
-        (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫
+        (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫
       (relationAmbientComparison J Φ R M n).hom)
     (equalizerι_comp_hom_comp_relationContract J Φ R M n)
 
@@ -412,7 +412,7 @@ def relationEqualizerInv :
 def relationEqualizerHom :
     relationSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ⟶
       Limits.equalizer (Φ.map (relationContract R M n))
-        (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) :=
+        (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) :=
   Limits.equalizer.lift
     (relationIota (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ≫
       (relationAmbientComparison J Φ R M n).inv)
@@ -422,7 +422,7 @@ def relationEqualizerHom :
 lemma relationEqualizerHom_comp_ι :
     relationEqualizerHom J Φ R M n ≫
         Limits.equalizer.ι (Φ.map (relationContract R M n))
-          (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) =
+          (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) =
       relationIota (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ≫
         (relationAmbientComparison J Φ R M n).inv :=
   Limits.equalizer.lift_ι _ _
@@ -432,7 +432,7 @@ lemma relationEqualizerInv_comp_relationIota :
     relationEqualizerInv J Φ R M n ≫
         relationIota (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n =
       Limits.equalizer.ι (Φ.map (relationContract R M n))
-          (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫
+          (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫
         (relationAmbientComparison J Φ R M n).hom :=
   Limits.equalizer.lift_ι _ _
 
@@ -441,7 +441,7 @@ contraction and of zero. -/
 def relationEqualizerIso :
     relationSheaf (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n ≅
       Limits.equalizer (Φ.map (relationContract R M n))
-        (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) where
+        (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) where
   hom := relationEqualizerHom J Φ R M n
   inv := relationEqualizerInv J Φ R M n
   hom_inv_id := by
@@ -468,7 +468,7 @@ def relationEqualizerIso :
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (congrArg
       (fun m => Limits.equalizer.ι (Φ.map (relationContract R M n))
-        (Φ.map (0 : relationAmbient R M n ⟶ moduleSheaf R M)) ≫ m)
+        (Φ.map (0 : relationAmbient R M n ⟶ CategoryTheory.Sheaf.moduleSheaf R M)) ≫ m)
       (relationAmbientComparison J Φ R M n).hom_inv_id) ?_
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 

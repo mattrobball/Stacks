@@ -48,17 +48,19 @@ is formed; it is identified with the topos-theoretic inverse image `π⁻¹𝒪_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] hasSheafify_addCommGrpCat_topology wEqualsLocallyBijective_topology
 
@@ -109,9 +111,9 @@ functor of the chart site, as a sheaf of rings. This is `π⁻¹𝒪_X` in the p
 category situation of Tag 08VL. -/
 abbrev chartStructureRing : Sheaf (topology Λ B hS X hX) RingCat.{u + 1} :=
   Stacks.Cohomology.DerivedLowerShriek.inverseImageRing (topology Λ B hS X hX)
-    (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX))
-    (ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
+    (ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩))
 
 /-- The two presentations of `π⁻¹𝒪_X` on the chart site agree as sheaves of rings: the
 topos-theoretic inverse image of Tag 08VK and the restriction `𝒪̲_X`. -/
@@ -267,3 +269,4 @@ theorem W_chartBaseChangePresheafMap :
 
 
 end AlgebraicGeometry.Space.PolynomialChart
+end Stacks

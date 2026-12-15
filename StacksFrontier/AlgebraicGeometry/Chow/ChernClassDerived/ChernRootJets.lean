@@ -303,7 +303,7 @@ theorem rootSumTwo_rootTensor (l l' : List (ℤˣ × K)) :
 /-- **The formal computation of Stacks 0FAG for the power sums**: for the tensor product of two
 lists of signed roots, `P_p = ∑_{p₁ + p₂ = p} C(p, p₁) P_{p₁} P'_{p₂}`. -/
 theorem rootPow_rootTensor (l l' : List (ℤˣ × K)) (p : ℕ) :
-    rootPow (rootTensor l l') p = ∑ q ∈ antidiagonal p,
+    rootPow (rootTensor l l') p = ∑ q ∈ HasAntidiagonal.antidiagonal p,
       (p.choose q.1 : K) * (rootPow l q.1 * rootPow l' q.2) := by
   induction l with
   | nil => simp
@@ -311,7 +311,7 @@ theorem rootPow_rootTensor (l l' : List (ℤˣ × K)) (p : ℕ) :
     rw [rootTensor_cons, rootPow_append, ih]
     simp only [rootPow_cons]
     have hmap : rootPow (l'.map fun t' ↦ (t.1 * t'.1, t.2 + t'.2)) p =
-        ∑ q ∈ antidiagonal p, (p.choose q.1 : K) *
+        ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : K) *
           ((((t.1 : ℤ) : K) * t.2 ^ q.1) * rootPow l' q.2) := by
       clear ih
       induction l' with
@@ -392,7 +392,7 @@ theorem rootSum_rootTensor_of_commute :
 include hcomm in
 /-- **The power-sum computation of Stacks 0FAG for pairwise commuting signed roots.** -/
 theorem rootPow_rootTensor_of_commute (p : ℕ) :
-    rootPow (rootTensor l l') p = ∑ q ∈ antidiagonal p,
+    rootPow (rootTensor l l') p = ∑ q ∈ HasAntidiagonal.antidiagonal p,
       (p.choose q.1 : A) * (rootPow l q.1 * rootPow l' q.2) := by
   obtain ⟨R, _, f, lR, lR', rfl, rfl⟩ := exists_commRing_rootMap_eq_of_commute hcomm
   have h := congrArg f (rootPow_rootTensor lR lR' p)

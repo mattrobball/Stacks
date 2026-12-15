@@ -47,15 +47,17 @@ cohomology of such a square (Stacks 0EW5, 0EW3, 0EW6) need about it:
 * [Stacks Project, Tag 0A3U](https://stacks.math.columbia.edu/tag/0A3U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The morphism `π : E ⟶ Z` from the exceptional divisor of the blowup of `X` in `I` to the
 closed subscheme `Z` cut out by `I`: the exceptional divisor is the inverse image of `Z`, hence
@@ -77,16 +79,16 @@ public theorem isPullback_exceptionalDivisor :
     IsPullback (exceptionalIdeal I).subschemeι (exceptionalDivisorToCenter I) (blowUpToBase I)
       I.subschemeι := by
   refine IsPullback.of_iso_pullback ⟨?_⟩ (I.comapIso (blowUpToBase I))
-    (Scheme.IdealSheafData.comapIso_hom_fst _ _) rfl
+    (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst _ _) rfl
   change _ = ((I.comapIso (blowUpToBase I)).hom ≫
     pullback.snd (blowUpToBase I) I.subschemeι) ≫ I.subschemeι
   rw [Category.assoc, ← pullback.condition, ← Category.assoc,
-    Scheme.IdealSheafData.comapIso_hom_fst]
+    AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
 
 /-- The open complement of the centre is the image of its open immersion. -/
 public theorem range_subschemeι_compl_eq :
-    Set.range (Scheme.Opens.ι I.support.compl).base = (Set.range I.subschemeι.base)ᶜ := by
-  rw [Scheme.Opens.range_ι, Scheme.IdealSheafData.range_subschemeι]
+    Set.range (AlgebraicGeometry.Scheme.Opens.ι I.support.compl).base = (Set.range I.subschemeι.base)ᶜ := by
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   rfl
 
 /-- **The blowup morphism over the complement of the centre.** The restriction of the blowup
@@ -95,8 +97,8 @@ immersions; by Stacks 02OS its top arrow is an isomorphism
 (`AlgebraicGeometry.isIso_blowUpToBase_restrict_compl_support`). -/
 public theorem isPullback_blowUpToBase_restrict_compl_support :
     IsPullback (blowUpToBase I ⁻¹ᵁ I.support.compl).ι (blowUpToBase I ∣_ I.support.compl)
-      (blowUpToBase I) (Scheme.Opens.ι I.support.compl) :=
-  (isPullback_morphismRestrict (blowUpToBase I) I.support.compl).flip
+      (blowUpToBase I) (AlgebraicGeometry.Scheme.Opens.ι I.support.compl) :=
+  (AlgebraicGeometry.isPullback_morphismRestrict (blowUpToBase I) I.support.compl).flip
 
 /-- **Proper base change for the blowup in an ideal of finite type.** If `I` is finitely
 generated on every affine open, the blowup morphism is proper, so higher direct images of torsion
@@ -110,3 +112,4 @@ public theorem cohomologyCommutesWithBaseChange_blowUpToBase_of_fg
 end AlgebraicGeometry
 
 end
+end Stacks

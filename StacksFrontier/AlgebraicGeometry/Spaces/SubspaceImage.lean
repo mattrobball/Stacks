@@ -44,6 +44,7 @@ isomorphism from an existence statement, and `CategoryTheory.Subfunctor.toImage_
 definition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,6 +52,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u w
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F F' : C ⥤ Type w}
 
@@ -58,7 +60,7 @@ variable {C : Type u} [Category.{v} C] {F F' : C ⥤ Type w}
 with that morphism. -/
 theorem image_eq_range (Z : Subfunctor F) (f : F ⟶ F') :
     Z.image f = Subfunctor.range (Z.ι ≫ f) := by
-  rw [range_comp, range_ι]
+  rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι]
 
 /-- The comparison morphism from a subfunctor to its image along a morphism: the factorization
 of `Z.ι ≫ f` through the image, which contains its range. -/
@@ -69,14 +71,14 @@ def toImage (Z : Subfunctor F) (f : F ⟶ F') : Z.toFunctor ⟶ (Z.image f).toFu
 of the subfunctor followed by the morphism. -/
 @[reassoc (attr := simp)]
 theorem toImage_ι (Z : Subfunctor F) (f : F ⟶ F') :
-    Z.toImage f ≫ (Z.image f).ι = Z.ι ≫ f := rfl
+    (CategoryTheory.Subfunctor.toImage Z f) ≫ (Z.image f).ι = Z.ι ≫ f := rfl
 
 /-- The comparison morphism from a subfunctor to its image along a monomorphism is an
 isomorphism. -/
-instance isIso_toImage (Z : Subfunctor F) (f : F ⟶ F') [Mono f] : IsIso (Z.toImage f) := by
-  have hm : Mono (Z.toImage f) := by
+instance isIso_toImage (Z : Subfunctor F) (f : F ⟶ F') [Mono f] : IsIso ((CategoryTheory.Subfunctor.toImage Z f)) := by
+  have hm : Mono ((CategoryTheory.Subfunctor.toImage Z f)) := by
     have : Mono (Z.ι ≫ f) := mono_comp _ _
-    exact mono_of_mono_fac (Z.toImage_ι f)
+    exact mono_of_mono_fac ((CategoryTheory.Subfunctor.toImage_ι Z f))
   rw [NatTrans.isIso_iff_isIso_app]
   intro i
   rw [isIso_iff_bijective]
@@ -164,3 +166,4 @@ theorem mem_yoneda_iff {T T' : C} (W : Subfunctor (yoneda.obj T)) (g : T' ⟶ T)
 end CategoryTheory.Subfunctor
 
 end
+end Stacks

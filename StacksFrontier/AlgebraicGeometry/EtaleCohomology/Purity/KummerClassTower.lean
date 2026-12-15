@@ -37,7 +37,7 @@ proves to be an isomorphism ([Tag 03VH](https://stacks.math.columbia.edu/tag/03V
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale Stacks.InverseSystem CategoryTheory.LAdicTower
+open _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.InverseSystem _root_.Stacks.CategoryTheory.LAdicTower
 
 universe w u
 
@@ -45,18 +45,18 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {U : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {U : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian U.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime]
 
 /-- A diagram chase: the coherence of the comparisons of restriction of scalars with reading
 sheaves on Mathlib's site, on variables. -/
@@ -87,16 +87,16 @@ theorem LAdicSheaf.restrictScalars_etaleTransition_comp_sheafEquivRestrictScalar
     (PadicInt.toZModPow (p := ℓ) (n + 1 + 1)) (levelCast ℓ n) (PadicInt.toZModPow (p := ℓ) (n + 1))
     (toZModPow_succ_comp ℓ n) (G.level n)
   have hB : (etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1 + 1)) U.obj).map
-        ((SmallEtale.sheafEquiv B U.obj U.property
+        ((sheafEquiv B U.obj U.property
           (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor.map (G.transition n)) ≫
       (sheafEquivRestrictScalarsIso B U.obj U.property
         (PadicInt.toZModPow (p := ℓ) (n + 1 + 1))).hom.app
-        ((sheafCompose (SmallEtale.topology B U.obj U.property)
+        ((sheafCompose (topology B U.obj U.property)
           (ModuleCat.restrictScalars.{u + 1} (levelCast ℓ n))).obj (G.level n)) =
       (sheafEquivRestrictScalarsIso B U.obj U.property
         (PadicInt.toZModPow (p := ℓ) (n + 1 + 1))).hom.app (G.level (n + 1)) ≫
-      (SmallEtale.sheafEquiv B U.obj U.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
-        ((sheafCompose (SmallEtale.topology B U.obj U.property)
+      (sheafEquiv B U.obj U.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+        ((sheafCompose (topology B U.obj U.property)
           (ModuleCat.restrictScalars.{u + 1} (PadicInt.toZModPow (p := ℓ) (n + 2)))).map
           (G.transition n)) :=
     (sheafEquivRestrictScalarsIso B U.obj U.property
@@ -130,7 +130,7 @@ abbrev purityTowerTarget : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] U.obj :=
 theorem purityTowerTarget_annihilated (n : ℕ) :
     ℓ ^ (n + 1) • 𝟙 ((purityTowerTarget j G).obj (op n)) = 0 := by
   change ℓ ^ (n + 1) • 𝟙 (((etaleModuleDirectImage.{u, 0} ℤ_[ℓ] j).rightDerived 1).obj
-    ((etaleModuleRestriction.{u, 0} ℤ_[ℓ] j).obj (towerObj (LAdicSheaf.padicTower B U ℓ G) n))) = 0
+    ((etaleModuleRestriction.{u, 0} ℤ_[ℓ] j).obj (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ G) n))) = 0
   rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul, ← CategoryTheory.Functor.map_id,
     ← Functor.map_nsmul, LAdicSheaf.padicTower_annihilated, Functor.map_zero, Functor.map_zero]
 

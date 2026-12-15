@@ -36,20 +36,22 @@ along that point with `familyOf C`. The field case itself is
 * [Stacks Project, Tag 072T](https://stacks.math.columbia.edu/tag/072T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 /-- **An elliptic curve over a field has a Weierstrass equation**: a pointed family over a field
 `k` which is proper and smooth of relative dimension one, with one-dimensional `H⁰` and genus one,
 is isomorphic to the plane cubic of a Weierstrass curve over `k` with invertible discriminant, its
 section going to the point at infinity. -/
-theorem exists_familyIso_familyOf {k : Type u} [Field k] (E : PointedFamily (Spec (.of k)))
-    [IsProper E.map] [SmoothOfRelativeDimension 1 E.map]
+theorem exists_familyIso_familyOf {k : Type u} [Field k] (E : PointedFamily (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map]
     (h0 : Module.finrank k (structureSheafCohomology E.map 0) = 1) (hg : genus E.map = 1) :
     ∃ (C : WeierstrassCurve k) (_ : C.IsElliptic), Nonempty (FamilyIso (familyOf C) E) := by
   obtain ⟨C, hC, e, hover, hzero⟩ :=
@@ -63,24 +65,25 @@ theorem exists_familyIso_familyOf {k : Type u} [Field k] (E : PointedFamily (Spe
 /-- **The fibre of an elliptic curve at a point has a Weierstrass equation**, as a triple
 `(a, a', α)` over the residue field: for an elliptic curve `(E', f', 0')` over `S'` and a point
 `s'` of `S'`, there is a triple over `Spec κ(s')` whose morphism to `S'` is the canonical one. -/
-theorem exists_comparison_fromSpecResidueField {S' : Scheme.{u}} (E' : PointedFamily S')
+theorem exists_comparison_fromSpecResidueField {S' : AlgebraicGeometry.Scheme.{u}} (E' : PointedFamily S')
     (hE' : E'.IsElliptic) (s' : S') :
-    ∃ x : Comparison family.{u} E' (Spec (S'.residueField s')),
+    ∃ x : Comparison family.{u} E' (AlgebraicGeometry.Spec (S'.residueField s')),
       x.snd = S'.fromSpecResidueField s' := by
   obtain ⟨hprop, hsmooth, hfib⟩ := hE'
-  have hprop' : IsProper (pullback.snd E'.map (S'.fromSpecResidueField s')) := inferInstance
-  have hsmooth' : SmoothOfRelativeDimension 1 (pullback.snd E'.map (S'.fromSpecResidueField s')) :=
-    have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have hprop' : AlgebraicGeometry.IsProper (pullback.snd E'.map (S'.fromSpecResidueField s')) := inferInstance
+  have hsmooth' : AlgebraicGeometry.SmoothOfRelativeDimension 1 (pullback.snd E'.map (S'.fromSpecResidueField s')) :=
+    have := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback E'.map _) hsmooth
   obtain ⟨C, hC, ⟨φ⟩⟩ := @exists_familyIso_familyOf _ _ (E'.pullback (S'.fromSpecResidueField s'))
     hprop' hsmooth' (hfib s').1 (hfib s').2
   have hcurve : FamilyIso (familyOf (curve.{u}.map (baseRingHom C))) (familyOf C) := by
     rw [curve_map_baseRingHom C]
     exact FamilyIso.refl _
-  exact ⟨Comparison.ofFamilyIso (Spec.map (CommRingCat.ofHom (baseRingHom C)))
+  exact ⟨Comparison.ofFamilyIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseRingHom C)))
     (S'.fromSpecResidueField s')
     (((familyOfMapIso curve.{u} (baseRingHom C)).trans hcurve).trans φ), rfl⟩
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

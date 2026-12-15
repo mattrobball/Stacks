@@ -219,7 +219,7 @@ Let `R` be a commutative ring and let `0 → M → N → P → 0` be a short exa
 The source assumes `R` Noetherian and the three modules finite; neither hypothesis is needed
 for this formulation of the dimension of the support. -/
 @[stacks 0B51]
-public theorem supportDim_of_exact {R M N P : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+public theorem _root_.Stacks.Module.supportDim_of_exact {R M N P : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}
     (h : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) :
     supportDim R N = max (supportDim R M) (supportDim R P) :=

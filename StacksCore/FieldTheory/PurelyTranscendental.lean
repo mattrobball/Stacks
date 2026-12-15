@@ -13,7 +13,8 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
-open IntermediateField
+namespace Stacks
+open _root_.IntermediateField
 
 /-- **Stacks 030E** (part 3).
 A field extension `K/k` is *purely transcendental* if there exists a set `s ⊆ K`
@@ -70,8 +71,8 @@ theorem AlgEquiv.purelyTranscendental {k F E : Type*}
     [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E]
     (e : F ≃ₐ[k] E) [PurelyTranscendental k F] : PurelyTranscendental k E := by
   obtain ⟨s, hsi, hsa⟩ := PurelyTranscendental.exists_basis k F
-  refine ⟨e '' s, .image hsi (f := e.toAlgHom) e.injective, ?_⟩
-  rw [← AlgHom.coe_ofClass, ← adjoin_map, hsa, map_top_of_surjective e.surjective]
+  refine ⟨e '' s, Stacks.AlgebraicIndepOn.image hsi (f := e.toAlgHom) e.injective, ?_⟩
+  rw [← AlgHom.coe_ofClass, ← adjoin_map, hsa, IntermediateField.map_top_of_surjective e.surjective]
 
 /-- **Stacks 030E** (part 3, a part of the correctness).
 The reverse-direction transport: if `F ≃ₐ[k] E` and `E/k` is purely transcendental,
@@ -80,12 +81,12 @@ then so is `F/k`. -/
 theorem AlgEquiv.purelyTranscendental' {k F E : Type*}
     [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E]
     (e : F ≃ₐ[k] E) [PurelyTranscendental k E] : PurelyTranscendental k F :=
-  e.symm.purelyTranscendental
+  (purelyTranscendental e.symm)
 
 /-- The single-variable field of rational functions `RatFunc k` is purely transcendental
 over `k`. -/
 instance PurelyTranscendental.ratFunc (k : Type*) [Field k] : PurelyTranscendental k (RatFunc k) :=
-  MvRatFunc.ofRatFunc k |>.purelyTranscendental'
+  MvRatFunc.ofRatFunc k |>(AlgEquiv.purelyTranscendental' (e := ·))
 
 /-- **Stacks 09I8** (immediate generalization).
 If `x ∈ K` is transcendental over `k`, then the simple extension `k⟮x⟯` is purely
@@ -94,7 +95,7 @@ transcendental over `k`. The Stacks tag records the special case `Q(π)/Q`. -/
 theorem Transcendental.purelyTranscendental_adjoin
     {k K : Type*} [Field k] [Field K] [Algebra k K] {x : K} (hx : Transcendental k x) :
     PurelyTranscendental k k⟮x⟯ :=
-  RatFunc.algEquivOfTranscendental _ hx |>.purelyTranscendental
+  RatFunc.algEquivOfTranscendental _ hx |>(AlgEquiv.purelyTranscendental (e := ·))
 
 /-- The intermediate field generated over `k` by an algebraically independent family
 `x : ι → K` is purely transcendental over `k`. -/
@@ -102,7 +103,7 @@ theorem AlgebraicIndependent.purelyTranscendental_adjoin_range
     {k K ι : Type*} [Field k] [Field K] [Algebra k K]
     {x : ι → K} (hx : AlgebraicIndependent k x) :
     PurelyTranscendental k (adjoin k (Set.range x)) :=
-  hx.aevalEquivField.purelyTranscendental
+  (AlgEquiv.purelyTranscendental hx.aevalEquivField)
 
 /-- The intermediate field generated over `k` by an algebraically independent set
 `s ⊆ K` is purely transcendental over `k`. -/
@@ -110,7 +111,7 @@ theorem AlgebraicIndepOn.purelyTranscendental_adjoin
     {k K : Type*} [Field k] [Field K] [Algebra k K]
     {s : Set K} (hx : AlgebraicIndepOn k id s) :
     PurelyTranscendental k (adjoin k s) := by
-  convert hx.purelyTranscendental_adjoin_range <;> simp
+  convert (Stacks.AlgebraicIndependent.purelyTranscendental_adjoin_range hx) <;> simp
 
 /-- **Stacks 09IA**.
 Every field extension `E/F` admits an intermediate field `F'` such that `F'/F` is
@@ -125,5 +126,6 @@ theorem exists_intermediateField_purelyTranscendental_and_algebraic
   rw [isTranscendenceBasis_iff_algebraicIndependent_isAlgebraic,
     algebraicIndependent_subtypeVal_iff, show Set.range _ = s by simp] at hs
   obtain ⟨hs, _⟩ := hs
-  exact ⟨adjoin F s, hs.purelyTranscendental_adjoin, open algebraAdjoinAdjoin in
+  exact ⟨adjoin F s, (Stacks.AlgebraicIndepOn.purelyTranscendental_adjoin hs), open algebraAdjoinAdjoin in
     Algebra.IsAlgebraic.extendScalars (R := Algebra.adjoin F s) (IsFractionRing.injective _ _)⟩
+end Stacks

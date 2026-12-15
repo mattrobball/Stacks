@@ -57,7 +57,7 @@ attached here for that reason.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules PresheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules PresheafOfModules
 
 universe u
 

@@ -110,27 +110,27 @@ private theorem colon_singleton_smul {q : Ideal S} (hq : q.IsPrime) {w : Y}
 
 /-- Membership in `assStacks`, with the annihilator of an element written as a colon ideal
 against a singleton set. -/
-theorem _root_.mem_assStacks_iff_colon_singleton {q : Ideal S} :
-    q ∈ _root_.assStacks S X ↔ q.IsPrime ∧ ∃ w : X, (⊥ : Submodule S X).colon {w} = q := by
+theorem _root_.Stacks.mem_assStacks_iff_colon_singleton {q : Ideal S} :
+    q ∈ Stacks.assStacks S X ↔ q.IsPrime ∧ ∃ w : X, (⊥ : Submodule S X).colon {w} = q := by
   simp only [mem_assStacks_iff, Submodule.colon_span]
 
 /-- The local spelling `assStacks` of this file is the set `_root_.assStacks` of Stacks 00LA. -/
-private theorem assStacks_eq_assStacks : assStacks S X = _root_.assStacks S X :=
+private theorem assStacks_eq_assStacks : assStacks S X = Stacks.assStacks S X :=
   Set.ext fun _ => mem_assStacks_iff_colon_singleton.symm
 
 /-- An injective linear map `X → Y` gives `Ass(X) ⊆ Ass(Y)`, for `Ass` in the sense of Stacks 00LA
 over an arbitrary commutative ring. -/
-theorem _root_.assStacks_subset_of_injective {f : X →ₗ[S] Y} (hf : Function.Injective f) :
-    _root_.assStacks S X ⊆ _root_.assStacks S Y := by
+theorem _root_.Stacks.assStacks_subset_of_injective {f : X →ₗ[S] Y} (hf : Function.Injective f) :
+    Stacks.assStacks S X ⊆ Stacks.assStacks S Y := by
   intro q hq
   obtain ⟨hq, w, hw⟩ := mem_assStacks_iff_colon_singleton.mp hq
   exact mem_assStacks_iff_colon_singleton.mpr ⟨hq, f w, (colon_singleton_apply hf w).trans hw⟩
 
 /-- Associated primes, in the sense of Stacks 00LA over an arbitrary commutative ring, of the
 middle term of a left exact sequence `0 → X → Y → Z` are associated primes of one of the ends. -/
-theorem _root_.assStacks_subset_union_of_exact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
+theorem _root_.Stacks.assStacks_subset_union_of_exact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
     (hf : Function.Injective f) (h : Function.Exact f g) :
-    _root_.assStacks S Y ⊆ _root_.assStacks S X ∪ _root_.assStacks S Z := by
+    Stacks.assStacks S Y ⊆ Stacks.assStacks S X ∪ Stacks.assStacks S Z := by
   intro q hq
   obtain ⟨hq, w, hw⟩ := mem_assStacks_iff_colon_singleton.mp hq
   rw [Set.mem_union, mem_assStacks_iff_colon_singleton, mem_assStacks_iff_colon_singleton]
@@ -156,10 +156,10 @@ a prime be the radical of such an annihilator, which is the same notion over a N
 the statement here is for `assStacks` and for an arbitrary ring. -/
 @[stacks 02M3 "(1) Ass(M') ⊆ Ass(M) for a short exact sequence 0 → M' → M → M'' → 0 over any \
   commutative ring, with Ass the set of primes equal to the annihilator of an element (00LA)"]
-theorem _root_.assStacks_subset_of_shortExact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
+theorem _root_.Stacks.assStacks_subset_of_shortExact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
     (hf : Function.Injective f) (_hg : Function.Surjective g) (_h : Function.Exact f g) :
-    _root_.assStacks S X ⊆ _root_.assStacks S Y :=
-  _root_.assStacks_subset_of_injective hf
+    Stacks.assStacks S X ⊆ Stacks.assStacks S Y :=
+  Stacks.assStacks_subset_of_injective hf
 
 /-- **Stacks 02M3, second inclusion.** Let `0 → X → Y → Z → 0` be a short exact sequence of
 modules over a commutative ring `S`. Then `Ass(Y) ⊆ Ass(X) ∪ Ass(Z)`, where `Ass = assStacks` is
@@ -170,10 +170,10 @@ ring. -/
 @[stacks 02M3 "(2) Ass(M) ⊆ Ass(M') ∪ Ass(M'') for a short exact sequence 0 → M' → M → M'' → 0 \
   over any commutative ring, with Ass the set of primes equal to the annihilator of an element \
   (00LA)"]
-theorem _root_.assStacks_subset_union_of_shortExact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
+theorem _root_.Stacks.assStacks_subset_union_of_shortExact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
     (hf : Function.Injective f) (_hg : Function.Surjective g) (h : Function.Exact f g) :
-    _root_.assStacks S Y ⊆ _root_.assStacks S X ∪ _root_.assStacks S Z :=
-  _root_.assStacks_subset_union_of_exact hf h
+    Stacks.assStacks S Y ⊆ Stacks.assStacks S X ∪ Stacks.assStacks S Z :=
+  Stacks.assStacks_subset_union_of_exact hf h
 
 /-- **Stacks 02M3, direct sum.** For modules `X` and `Z` over a commutative ring `S`,
 `Ass(X ⊕ Z) = Ass(X) ∪ Ass(Z)`, where `Ass = assStacks` is the set of primes that are the
@@ -184,16 +184,16 @@ ring. -/
 @[stacks 02M3 "(3) Ass(M' ⊕ M'') = Ass(M') ∪ Ass(M'') over any commutative ring, the direct sum \
   being the product M' × M'' and Ass the set of primes equal to the annihilator of an element \
   (00LA)"]
-theorem _root_.assStacks_prod :
-    _root_.assStacks S (X × Z) = _root_.assStacks S X ∪ _root_.assStacks S Z :=
-  (_root_.assStacks_subset_union_of_exact (g := LinearMap.snd S X Z) LinearMap.inl_injective
+theorem _root_.Stacks.assStacks_prod :
+    Stacks.assStacks S (X × Z) = Stacks.assStacks S X ∪ Stacks.assStacks S Z :=
+  (Stacks.assStacks_subset_union_of_exact (g := LinearMap.snd S X Z) LinearMap.inl_injective
       fun y => ⟨fun hy => ⟨y.1, Prod.ext rfl hy.symm⟩, by rintro ⟨x, rfl⟩; rfl⟩).antisymm
-    (Set.union_subset (_root_.assStacks_subset_of_injective LinearMap.inl_injective)
-      (_root_.assStacks_subset_of_injective LinearMap.inr_injective))
+    (Set.union_subset (Stacks.assStacks_subset_of_injective LinearMap.inl_injective)
+      (Stacks.assStacks_subset_of_injective LinearMap.inr_injective))
 
 private theorem assStacks_subset_of_injective {f : X →ₗ[S] Y} (hf : Function.Injective f) :
     assStacks S X ⊆ assStacks S Y := by
-  simpa only [assStacks_eq_assStacks] using _root_.assStacks_subset_of_injective hf
+  simpa only [assStacks_eq_assStacks] using Stacks.assStacks_subset_of_injective hf
 
 private theorem assStacks_congr (e : X ≃ₗ[S] Y) : assStacks S X = assStacks S Y :=
   (assStacks_subset_of_injective e.injective).antisymm
@@ -208,7 +208,7 @@ the ends. -/
 private theorem assStacks_subset_union_of_exact {f : X →ₗ[S] Y} {g : Y →ₗ[S] Z}
     (hf : Function.Injective f) (h : Function.Exact f g) :
     assStacks S Y ⊆ assStacks S X ∪ assStacks S Z := by
-  simpa only [assStacks_eq_assStacks] using _root_.assStacks_subset_union_of_exact hf h
+  simpa only [assStacks_eq_assStacks] using Stacks.assStacks_subset_union_of_exact hf h
 
 end AssStacks
 
@@ -562,7 +562,7 @@ Noetherian this inclusion is an equality. Here `Ass` is the set of primes that *
 annihilator of an element, written out as such, and the index set of the equality is
 `associatedPrimes R M`. -/
 @[stacks 0312]
-public theorem associatedPrimes.tensorProduct_of_flat {R S M N : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.associatedPrimes.tensorProduct_of_flat {R S M N : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N] [Module R N]
     [IsScalarTower R S N] [Module.Flat R N] :
     (⋃ p ∈ {p : Ideal R | p.IsPrime ∧ ∃ m : M, (⊥ : Submodule R M).colon {m} = p},

@@ -71,7 +71,7 @@ abbrev restrictedPow : (openComplement I).toScheme.Modules :=
 /-- The restriction to `X ∖ Z` of a global section of `ℒ ^⊗ n`. -/
 abbrev restrictSection (s : Γ(tensorPowModule X L m, ⊤)) :
     Γ(restrictedPow I (L := L) (m := m), ⊤) :=
-  pullbackGlobalSections (openComplement I).ι (tensorPowModule X L m) s
+  AlgebraicGeometry.pullbackGlobalSections (openComplement I).ι (tensorPowModule X L m) s
 
 /-- **The nonvanishing open of a restricted section is the part of the nonvanishing open inside
 `X ∖ Z`.** -/
@@ -243,18 +243,18 @@ the morphism of the pulled-back family. This is
 unchanged. -/
 theorem comp_toProjectiveSpaceOver_self {Y : Scheme.{u}} (g : Y ⟶ X)
     (s : Fin (n + 1) → Γ(M, ⊤)) (hs : GeneratesStalks s) (f : X ⟶ S)
-    (hs' : GeneratesStalks fun i => pullbackGlobalSections g M (s i)) :
+    (hs' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections g M (s i)) :
     g ≫ toProjectiveSpaceOver s hs f =
-      toProjectiveSpaceOver (fun i => pullbackGlobalSections g M (s i)) hs' (g ≫ f) := by
+      toProjectiveSpaceOver (fun i => AlgebraicGeometry.pullbackGlobalSections g M (s i)) hs' (g ≫ f) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, toProjectiveSpaceOver_fst, toProjectiveSpaceOver_fst]
   · rw [Category.assoc,
       show toProjectiveSpaceOver s hs f ≫ pullback.snd (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
         toProjectiveSpaceAtUniverse s hs from toProjectiveSpaceOver_snd s hs f,
-      show toProjectiveSpaceOver (fun i => pullbackGlobalSections g M (s i)) hs' (g ≫ f) ≫
+      show toProjectiveSpaceOver (fun i => AlgebraicGeometry.pullbackGlobalSections g M (s i)) hs' (g ≫ f) ≫
           pullback.snd (terminal.from S)
-            (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
         toProjectiveSpaceAtUniverse _ hs' from toProjectiveSpaceOver_snd _ hs' _,
       comp_toProjectiveSpaceAtUniverse s hs g hs']
 
@@ -346,9 +346,9 @@ module. -/
 theorem pullbackGlobalSections_prodWith_eq_zero (I : X.IdealSheafData) {a b c : ℤ}
     (hc : a + b = c) {mm : ℕ} (t : Fin (mm + 1) → Γ(tensorPowModule X L a, ⊤))
     (v : Γ(tensorPowModule X L b, ⊤))
-    (hv : pullbackGlobalSections I.subschemeι (tensorPowModule X L b) v = 0)
+    (hv : AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L b) v = 0)
     (α : Fin (mm + 1)) :
-    pullbackGlobalSections I.subschemeι (tensorPowModule X L c) (prodWith hc t v α) = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L c) (prodWith hc t v α) = 0 := by
   rw [prodWith_eq_mulLeft_app,
     Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality
       I.subschemeι _ v, hv, map_zero]
@@ -400,17 +400,17 @@ variable (N : ℕ) (k : Type u) [CommRing k]
 
 /-- The structure morphism over `Spec k` of the `i`-th standard chart of `ℙᴺ_{Spec k}`. -/
 abbrev chartToBase (i : Fin (N + 1)) :
-    (projectiveSpaceOver.standardChart N (Spec (.of k)) i).toScheme ⟶ Spec (.of k) :=
-  (projectiveSpaceOver.standardChart N (Spec (.of k)) i).ι ≫
+    (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i).toScheme ⟶ Spec (.of k) :=
+  (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i).ι ≫
     pullback.fst (terminal.from (Spec (.of k)))
-      (terminal.from (projectiveSpaceAtUniverse.{u} N))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N))
 
 /-- **A linear form in the chart coordinates of the `i`-th standard chart of `ℙᴺ_k`**: the
 `k`-combination `∑ₗ cₗ (Tₗ/Tᵢ)`, a regular function on the chart. These are the members of the
 projection family that the source's `s = s₁ ⊗ s'` produces: a product of a section vanishing on
 `Z` with a section of a high power is a *vector* of `V_n` and not a basis vector of it. -/
 def chartLinearForm (i : Fin (N + 1)) (c : Fin (N + 1) → k) :
-    Γ((projectiveSpaceOver.standardChart N (Spec (.of k)) i).toScheme, ⊤) :=
+    Γ((AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i).toScheme, ⊤) :=
   ∑ l, baseRingHom (chartToBase N k i) (c l) *
     Stacks.ProductFamilyRatio.chartCoordScheme N (Spec (.of k)) i l
 
@@ -423,33 +423,33 @@ trivialization `Pᵢ` (`Stacks.ProjectiveSpaceChartRatio.sum_mul_resO_ratio_smul
 the chart dictionary (`Stacks.ChartDictionary.appLE_chartCoordOver`, in the `appTop` spelling of
 `Stacks.ProductFamilyRatio.appTop_resLE_chartCoordScheme`). -/
 theorem appTop_resLE_chartLinearForm (P : Fin (N + 1) → Γ(M, ⊤)) (g : Y ⟶ Spec (.of k))
-    (q : Y ⟶ projectiveSpaceOver N (Spec (.of k)))
+    (q : Y ⟶ AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)))
     (hqf : q ≫ pullback.fst (terminal.from (Spec (.of k)))
-      (terminal.from (projectiveSpaceAtUniverse.{u} N)) = g)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = g)
     (i : Fin (N + 1))
     (hchart : (nvCover P i).ι ≫ q ≫
-        projectiveSpaceOver.toIntegralAtUniverse N (Spec (.of k)) =
+        AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N (Spec (.of k)) =
       Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio P i)
         (span_range_chartRatio P i))
-    (e : nvCover P i ≤ q ⁻¹ᵁ projectiveSpaceOver.standardChart N (Spec (.of k)) i)
+    (e : nvCover P i ≤ q ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i)
     (c : Fin (N + 1) → k) :
-    (q.resLE (projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
+    (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
         (chartLinearForm N k i c) =
       (nvCover P i).topIso.inv
         (div (P i) le_rfl
           (resT (nvCover P i) (∑ l, baseRingHom g (c l) • P l))) := by
-  have hbase : q.resLE (projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e ≫
+  have hbase : q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e ≫
       chartToBase N k i = (nvCover P i).ι ≫ g := by
     rw [chartToBase, ← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hqf]
   have hcoeff : ∀ l : Fin (N + 1),
-      (q.resLE (projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
           (baseRingHom (chartToBase N k i) (c l)) =
         (nvCover P i).topIso.inv (resO (le_top : nvCover P i ≤ ⊤) (baseRingHom g (c l))) := by
     intro l
     rw [← baseRingHom_ι (nvCover P i) g (c l), ← hbase, ← baseRingHom_comp]
     rfl
   have hcoord : ∀ l : Fin (N + 1),
-      (q.resLE (projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) i) (nvCover P i) e).appTop
           (Stacks.ProductFamilyRatio.chartCoordScheme N (Spec (.of k)) i l) =
         (nvCover P i).topIso.inv (ratio P i l) := by
     intro l
@@ -483,19 +483,19 @@ variable {k f I L m}
 
 /-- A member of `V_n` restricts to zero on the closed subscheme, by definition of `V_n`. -/
 theorem pullbackGlobalSections_vanishingFamily (s : vanishingSections k f I L m) :
-    pullbackGlobalSections I.subschemeι (tensorPowModule X L m)
+    AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L m)
       (vanishingFamily k f I L m s) = 0 := s.property
 
 /-- A global section of `ℒ ^⊗ n` restricting to zero on the closed subscheme, as a member of
 `V_n`. -/
 def toVanishing (s : Γ(tensorPowModule X L m, ⊤))
-    (hs : pullbackGlobalSections I.subschemeι (tensorPowModule X L m) s = 0) :
+    (hs : AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L m) s = 0) :
     vanishingSections k f I L m :=
   ⟨(s : Stacks.Bertini.globalSections k f (tensorPowModule X L m)), hs⟩
 
 /-- The section underlying `toVanishing s hs` is `s`. -/
 @[simp] theorem vanishingFamily_toVanishing (s : Γ(tensorPowModule X L m, ⊤))
-    (hs : pullbackGlobalSections I.subschemeι (tensorPowModule X L m) s = 0) :
+    (hs : AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L m) s = 0) :
     vanishingFamily k f I L m (toVanishing (k := k) (f := f) s hs) = s := rfl
 
 /-- The sections of a basis of `V_n` are the members of `V_n` read as sections. -/
@@ -656,7 +656,7 @@ theorem isImmersion_toProjectiveSpaceOfVanishingSections
     rw [h0]
     rfl
   obtain ⟨b', hb'0⟩ := exists_basis_zero_eq b hune
-  set Θ : projectiveSpaceOver N (Spec (.of k)) ⟶ projectiveSpaceOver N (Spec (.of k)) :=
+  set Θ : AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)) ⟶ AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)) :=
     (polynomialComparison k N).iso.hom ≫
       AlgebraicGeometry.Proj.map (AlgebraicGeometry.basisChangeGradedHom b b')
         (AlgebraicGeometry.irrelevant_le_map_basisChangeGradedHom b b') ≫
@@ -690,7 +690,7 @@ theorem isImmersion_toProjectiveSpaceOfVanishingSections
   -- the chart of the adapted basis, and its preimage
   have hq'pre : toProjectiveSpaceOver (restrictedBasisSection k f I b')
         (generatesStalks_restrictedBasisSection k f I b' h) ((openComplement I).ι ≫ f) ⁻¹ᵁ
-      projectiveSpaceOver.standardChart N (Spec (.of k)) 0 =
+      AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) 0 =
       nvCover (restrictedBasisSection k f I b') 0 :=
     Stacks.AmpleImmersionReduction.preimage_standardChart _
       (generatesStalks_restrictedBasisSection k f I b' h) _
@@ -720,11 +720,11 @@ theorem isImmersion_toProjectiveSpaceOfVanishingSections
     exact Scheme.Hom.preimage_mono _ inf_le_left
   have hqV : toProjectiveSpaceOver (restrictedBasisSection k f I b)
         (generatesStalks_restrictedBasisSection k f I b h) ((openComplement I).ι ≫ f) ⁻¹ᵁ
-      (Θ ⁻¹ᵁ projectiveSpaceOver.standardChart N (Spec (.of k)) 0) =
+      (Θ ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) 0) =
       nvCover (restrictedBasisSection k f I b') 0 := by
     rw [← Scheme.Hom.comp_preimage, hqΘ, hq'pre]
-  refine ⟨projectiveSpaceOver N (Spec (.of k)), Θ,
-    Θ ⁻¹ᵁ projectiveSpaceOver.standardChart N (Spec (.of k)) 0,
+  refine ⟨AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)), Θ,
+    Θ ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart N (Spec (.of k)) 0,
     hqV.ge (hnv0.ge ⟨hα', hvv⟩), ?_⟩
   rw [hqV, hqΘ]
   refine isImmersion_ι_comp_of_chart (restrictedBasisSection k f I b')
@@ -793,7 +793,7 @@ theorem exists_bound_generatesOffSupport_and_isImmersion [IsProper f]
       ∀ (N : ℕ) (b : Module.Basis (Fin (N + 1)) k (vanishingSections k f I L n)),
         IsImmersion (toProjectiveSpaceOfVanishingSections k f b h) ∧
         toProjectiveSpaceOfVanishingSections k f b h ≫
-            projectiveSpaceOfModuleToSpec k (vanishingSections k f I L n) =
+            AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (vanishingSections k f I L n) =
           (openComplement I).ι ≫ f := by
   have hft : LocallyOfFiniteType f := inferInstance
   obtain ⟨N₁, mm, t, hN₁, ht, hchimm⟩ := Stacks.ChartImmersionFinish.chartImmersion f L hL hft

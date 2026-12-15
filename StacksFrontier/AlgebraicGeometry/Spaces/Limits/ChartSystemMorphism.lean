@@ -60,26 +60,28 @@ it gives maps compatible with the transition morphisms and with the projections 
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections of a morphism of inverse systems of schemes -/
 
 section AppTop
 
 /-- Global sections of a commuting square of schemes agree along the two composites. -/
-private theorem appTop_hom_apply_eq_of_comp_eq {X Y Z W : Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ W}
+private theorem appTop_hom_apply_eq_of_comp_eq {X Y Z W : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ W}
     {c : X ⟶ Z} {d : Z ⟶ W} (h : a ≫ b = c ≫ d) (x : Γ(W, ⊤)) :
     a.appTop.hom (b.appTop.hom x) = c.appTop.hom (d.appTop.hom x) := by
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
     congrArg (fun f : X ⟶ W => f.appTop.hom x) h
 
-variable {J : Type v} [Preorder J] {EU ER : Jᵒᵖ ⥤ Scheme.{u}} (α : ER ⟶ EU)
+variable {J : Type v} [Preorder J] {EU ER : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}} (α : ER ⟶ EU)
 
 /-- The map `Γ(EUᵢ, ⊤) → Γ(ERᵢ, ⊤)` on rings of global sections induced at a stage `i` by a
 morphism `α : ER ⟶ EU` of inverse systems of schemes indexed by `Jᵒᵖ`. -/
@@ -116,7 +118,7 @@ namespace Space
 
 section Naturality
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] {i₀ : I}
   {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
@@ -158,7 +160,7 @@ end Naturality
 
 section Induced
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] {i₀ : I}
   {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
@@ -258,8 +260,8 @@ end Induced
 
 namespace LimitSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   {g₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj R₀) ⟶ A.system.obj (op A.base)}
@@ -297,13 +299,13 @@ variable (V : BigAffineFppf B S hS)
 chosen stage, as a diagram of schemes indexed by the stages:
 `AlgebraicGeometry.Space.LimitSituation.chartSystem` read through
 `AlgebraicGeometry.Space.LimitSituation.stagesSchemeDiagram`. -/
-noncomputable abbrev chartStagesDiagram : (A.Stages)ᵒᵖ ⥤ Scheme.{u} :=
+noncomputable abbrev chartStagesDiagram : (A.Stages)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   stagesSchemeDiagram A (A.chartSystem V g)
 
 /-- Every member of the system `AlgebraicGeometry.Space.LimitSituation.chartStagesDiagram` is
 affine. -/
 theorem isAffine_chartStagesDiagram_obj (a : (A.Stages)ᵒᵖ) :
-    IsAffine ((A.chartStagesDiagram V g).obj a) :=
+    AlgebraicGeometry.IsAffine ((A.chartStagesDiagram V g).obj a) :=
   isAffine_stagesSchemeDiagram_obj A (A.chartSystem V g) a
 
 /-- A cone over `AlgebraicGeometry.Space.LimitSituation.chartStagesDiagram`, from the limit of the
@@ -426,9 +428,9 @@ theorem isSectionsColimit_of_equalizerPresentation_of_relationChart
       (eT (A.stageProjection F₀ hX i σ)).val
         = ((A.chartStagesCone U₀ f₀' hI).π.app (op i)).appTop.hom (e i σ).val) :
     A.IsSectionsColimit F₀ hX :=
-  have : ∀ a, IsAffine ((A.chartStagesDiagram U₀ f₀').obj a) :=
+  have : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram U₀ f₀').obj a) :=
     A.isAffine_chartStagesDiagram_obj U₀ f₀'
-  have : ∀ a, IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀')).obj a) :=
+  have : ∀ a, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram R₀ (t ≫ f₀')).obj a) :=
     A.isAffine_chartStagesDiagram_obj R₀ (t ≫ f₀')
   A.isSectionsColimit_of_equalizerPresentation_of_isAffine F₀ hX _ _
     (A.isLimit_chartStagesCone U₀ f₀' hI) (A.isLimit_chartStagesCone R₀ (t ≫ f₀') hI)
@@ -446,3 +448,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

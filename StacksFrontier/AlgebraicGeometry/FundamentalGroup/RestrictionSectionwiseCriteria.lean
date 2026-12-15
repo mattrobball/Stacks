@@ -207,11 +207,11 @@ public def AlgebraMultiplicativityHypothesis : Prop :=
     (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (AlgebraSheaf.underlyingModule B) →
-    _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+    Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
     (∀ n : ℕ, ∃ ψ : B ⟶ D n,
       AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
     (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-      _root_.SheafOfModules.IsCoherent P →
+      Root.SheafOfModules.IsCoherent P →
       ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
         (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
           b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -238,9 +238,9 @@ multiplicativity criterion as a hypothesis in a form that is false as stated, an
 would change its interface. The hypothesis about duals is
 `Stacks.FundamentalGroup.dualSectionsHypothesis`. -/
 public theorem fullyFaithful_finiteEtaleBaseChange_of_completionEquivalence
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful :=
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful :=
   fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful_of_dualSections i hcompletion
     dualSectionsHypothesis.{u}
 

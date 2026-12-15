@@ -52,15 +52,17 @@ conclusion are stated with it, containment of open substacks being containment o
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering an open substack -/
 
@@ -73,7 +75,7 @@ def IsOpenSubstackCoverOn (𝒳 : AlgebraicStacks.{u, w} B S hS) (𝒳' : OpenSu
   haveI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   ∀ (T : BigFppfOver B S hS) (x : 𝒳.val.val.p.Fiber T), 𝒳'.property x.val →
     ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ T), R.arrows f →
-      ∃ i, (𝒰 i).property (Functor.pullbackFiber 𝒳.val.val.p x f).val
+      ∃ i, (𝒰 i).property (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x f).val
 
 /-! ### Points of an open substack -/
 
@@ -125,7 +127,7 @@ theorem exists_mem_pointSet_of_isOpenSubstackCoverOn {𝒳 : AlgebraicStacks.{u,
         field := hk
         base := V
         isSpec := e
-        obj := (Functor.pullbackFiber 𝒳.val.val.p ⟨q.obj, q.over⟩ g).val
+        obj := (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p ⟨q.obj, q.over⟩ g).val
         «over» := Functor.IsPreFibered.pullbackObj_proj q.over g } =
       pointClass B S hS 𝒳.val.val 𝒳.val.property q :=
     (class_eq_class_iff_hasCommonExtension B S hS 𝒳.val.val _ _ q).2
@@ -181,3 +183,4 @@ theorem exists_finset_le_of_isQuasiCompactStack {𝒳 : AlgebraicStacks.{u, w} B
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

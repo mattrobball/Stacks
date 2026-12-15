@@ -114,7 +114,7 @@ opens, which is what smoothness and Koszul regularity give; its companion `..._o
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.DeRham.CohomologicalGysin
 
@@ -122,7 +122,7 @@ namespace Stacks.DeRham.GysinProjection
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -230,7 +230,7 @@ end ForgetSupport
 section Projection
 
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open scoped AlgebraicGeometry
 
 variable {Z X S : Scheme.{u}}
@@ -241,7 +241,7 @@ abbrev EquationSupportVanishes (π : X ⟶ S) {n : ℕ} (f : Fin (n + 1) → Γ(
   ∀ j : ℤ, j < ((n + 1 : ℕ) : ℤ) →
     IsZero (localCohomologySheafOfComplex X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) j ((singleFunctor _ (0 : ℤ)).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ)))))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ)))))
 
 /-- **The cohomological projection formula for the Gysin map of a family of equations.**  Let
 `π : X ⟶ S`, let `f₁, …, f_c ∈ Γ(X, 𝒪_X)` with `c = n + 1` and let `i : Z ⟶ X` be the closed
@@ -266,30 +266,30 @@ proof of Tag 0G8C, not its statement, which is
 `Stacks.DeRham.GysinCupHodge.gysinHodgeFormsMapOfConormalRank_hodgeRestriction`. -/
 theorem equationGysinCohomologyMap_comp_eq (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {n : ℕ}
     (f : Fin (n + 1) → Γ(X, ⊤)) (p : ℕ)
-    [(relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))).IsQuasicoherent]
-    (hker : FormKernelGeneratedByEquations i π f (p : ℤ))
+    [(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))).IsQuasicoherent]
+    (hker : AlgebraicGeometry.Scheme.Hom.FormKernelGeneratedByEquations i π f (p : ℤ))
     (hvan : EquationSupportVanishes π f p) (q : ℕ) :
-    cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (formRestriction i π (p : ℤ)) ≫
+    cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
         equationGysinCohomologyMap i π f p hker hvan q =
-      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (gysinFormulaHom π f (p : ℤ)) ≫
+      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ)) ≫
         forgetSupportCohomology (equationsClosedSet f) (isClosed_equationsClosedSet f) (n + 1)
-          (relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))) hvan q := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))) hvan q := by
   have hfac : equationGysinCohomologyMap i π f p hker hvan q =
-      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (gysinMapOfFormKernel i π f p hker) ≫
+      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p hker) ≫
         forgetSupportCohomology (equationsClosedSet f) (isClosed_equationsClosedSet f) (n + 1)
-          (relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))) hvan q :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ))) hvan q :=
     gysinCohomologyMap_eq (equationsClosedSet f) (isClosed_equationsClosedSet f) (n + 1) _ _ hvan
-      (gysinMapOfFormKernel i π f p hker) q
+      (AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p hker) q
   have hsplit : cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q
-        (gysinFormulaHom π f (p : ℤ)) =
-      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (formRestriction i π (p : ℤ)) ≫
+        (AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ)) =
+      cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
         cohomologyMapOfModuleHom X.toRingedSpace _ _ (n + 1) q
-          (gysinMapOfFormKernel i π f p hker) :=
+          (AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p hker) :=
     (congrArg
-        (cohomologyMapOfModuleHom X.toRingedSpace (relativeDifferentialForms π (p : ℤ))
-          (pushforwardLocalCohomology f
-            (relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ)))) (n + 1) q)
-        (formRestriction_comp_gysinMapOfFormKernel i π f p hker).symm).trans
+        (cohomologyMapOfModuleHom X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
+          (AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((n + 1 : ℕ) : ℤ)))) (n + 1) q)
+        (AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMapOfFormKernel i π f p hker).symm).trans
       (cohomologyMapOfModuleHom_comp X.toRingedSpace _ _ _ (n + 1) q _ _)
   rw [hfac, hsplit]
   exact (Category.assoc _ _ _).symm
@@ -304,10 +304,10 @@ comparison `Ω^0_{X/S} ≅ 𝒪_X` of
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso`, an identification not used
 below. -/
 def oneFormCohomologyClass (π : X ⟶ S) :
-    Hgroup X.ringCatSheaf ⊤ 0 (relativeDifferentialForms π ((0 : ℕ) : ℤ)) :=
+    Hgroup X.ringCatSheaf ⊤ 0 (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℕ) : ℤ)) :=
   ((secF X.ringCatSheaf (⊤ : X.Opens)).toRightDerivedZero.app
-      (relativeDifferentialForms π ((0 : ℕ) : ℤ))).hom
-    ((relativeDifferentialFormsAlgebra π).one.eval (Opposite.op (⊤ : X.Opens)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℕ) : ℤ))).hom
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (Opposite.op (⊤ : X.Opens)))
 
 /-- **The Gysin class of `1`**, `γ^{0, 0}(1) ∈ H^c(X, Ω^c_{X/S})`.  It is `γ^{0, 0}` applied to
 the restriction to `Z` of the unit class of `oneFormCohomologyClass`; that is the source's `1` in
@@ -315,14 +315,14 @@ the restriction to `Z` of the unit class of `oneFormCohomologyClass`; that is th
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one`. -/
 def gysinOneClass (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {n : ℕ}
     (f : Fin (n + 1) → Γ(X, ⊤))
-    [(relativeDifferentialForms π ((0 : ℤ) + ((n + 1 : ℕ) : ℤ))).IsQuasicoherent]
-    (hker₀ : FormKernelGeneratedByEquations i π f ((0 : ℕ) : ℤ))
+    [(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℤ) + ((n + 1 : ℕ) : ℤ))).IsQuasicoherent]
+    (hker₀ : AlgebraicGeometry.Scheme.Hom.FormKernelGeneratedByEquations i π f ((0 : ℕ) : ℤ))
     (hvan₀ : EquationSupportVanishes π f 0) :
     Hgroup X.ringCatSheaf ⊤ (0 + (n + 1))
-      (relativeDifferentialForms π ((0 : ℤ) + ((n + 1 : ℕ) : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℤ) + ((n + 1 : ℕ) : ℤ))) :=
   (equationGysinCohomologyMap i π f 0 hker₀ hvan₀ 0).hom
     (((Hfunctor (structureSheafRing X.toRingedSpace) ⊤ 0).map
-        (formRestriction i π ((0 : ℕ) : ℤ))).hom (oneFormCohomologyClass π))
+        (AlgebraicGeometry.Scheme.Hom.formRestriction i π ((0 : ℕ) : ℤ))).hom (oneFormCohomologyClass π))
 
 end Projection
 

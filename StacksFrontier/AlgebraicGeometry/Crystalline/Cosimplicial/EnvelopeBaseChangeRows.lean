@@ -43,6 +43,7 @@ compared with the form `M ⊗^∧_D Ω^*_{D'}` in which the library proves 07LD 
 * [Stacks Project, Lemma 60.17.5, Tag 07L2](https://stacks.math.columbia.edu/tag/07L2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,8 +55,8 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -70,7 +71,7 @@ variable {A : Type u} [CommRing A] {E : CosimplicialDPAlgebra.{u, u} A} {p : ℕ
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
   (hδ : ∀ x : V.carrier 0,
@@ -177,3 +178,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

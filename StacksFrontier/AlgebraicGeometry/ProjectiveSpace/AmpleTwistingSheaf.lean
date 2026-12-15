@@ -84,8 +84,8 @@ ample.** -/
 theorem isAmple_twistingSheaf_of_commonDegreeCover
     (C : AlgebraicGeometry.Proj.CommonDegreeCover 𝒜 ⊤) {c : ℤ} (hc : c = (C.degree : ℤ))
     [CompactSpace (AlgebraicGeometry.Proj 𝒜)]
-    [IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 c)] :
-    IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 c) := by
+    [IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 c)] :
+    IsAmple (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 c) := by
   subst hc
   have : IsInvertibleModule ((⊤ : (AlgebraicGeometry.Proj 𝒜).Opens) : Scheme.{u})
       (restrictedTwist 𝒜 ⊤ (C.degree : ℤ)) :=
@@ -148,7 +148,7 @@ theorem commonDegreeCoverTop_degree : (commonDegreeCoverTop R n).degree = 1 := r
 instance isInvertibleModule_twistingSheaf_homogeneousSubmodule (d : ℤ) :
     IsInvertibleModule (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d) :=
   Stacks.AlgebraicGeometry.TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin _
     (by
       rw [← Stacks.AlgebraicGeometry.ProjTwistMono.range_coe_degree_one
@@ -159,7 +159,7 @@ instance isInvertibleModule_twistingSheaf_homogeneousSubmodule (d : ℤ) :
 /-- **`𝒪(1)` is ample on `Proj R[T₀, …, Tₙ]`.** -/
 theorem isAmple_twistingSheaf_one :
     IsAmple (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) 1) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) 1) :=
   isAmple_twistingSheaf_of_commonDegreeCover _ (commonDegreeCoverTop R n) (by norm_num)
 
 end Polynomial
@@ -176,25 +176,25 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- **The projection `ℙⁿ_S ⟶ ℙⁿ_ℤ` is an affine morphism when `S` is affine.** -/
 instance isAffineHom_toIntegralAtUniverse [IsAffine S] :
-    IsAffineHom (projectiveSpaceOver.toIntegralAtUniverse n S) :=
+    IsAffineHom (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) :=
   AlgebraicGeometry.ProjectiveSpace.isAffineHom_toIntegralAtUniverse n S
 
 /-- **`𝒪(1)` on the integral model `ℙⁿ_ℤ` is invertible.** -/
 instance isInvertibleModule_twistingSheafAtUniverse :
-    IsInvertibleModule (projectiveSpaceAtUniverse.{u} n) (twistingSheafAtUniverse.{u} n) :=
+    IsInvertibleModule (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (twistingSheafAtUniverse.{u} n) :=
   isInvertibleModule_twistingSheaf_homogeneousSubmodule (ULift.{u} ℤ) n 1
 
 /-- **`𝒪(1)` on `ℙⁿ_S` is invertible**, with no hypothesis on `S`. -/
 instance isInvertibleModule_projectiveSpaceTwistingSheaf :
-    IsInvertibleModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) :=
+    IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) :=
   Stacks.InvertiblePullback.isInvertibleModule_pullback
-    (projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
 
 /-- **`𝒪(1)` is ample on `ℙⁿ_S` for an affine base `S`.** -/
 theorem isAmple_projectiveSpaceTwistingSheaf [IsAffine S] :
-    IsAmple (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) :=
+    IsAmple (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) :=
   Stacks.AmplePullback.isAmple_modulePullback_of_isAffineHom
-    (projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
     (isAmple_twistingSheaf_one (ULift.{u} ℤ) n)
 
 /-- **The named hypothesis `Stacks.Tag01VT.TwistAmpleOverAffine` is a theorem**: over an affine

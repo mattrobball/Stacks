@@ -78,11 +78,13 @@ functor built here is literally the target of that comparison functor.
 * [Stacks Project, Tag 0H01](https://stacks.math.columbia.edu/tag/0H01)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalRing
+open _root_.CategoryTheory TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -95,7 +97,7 @@ namespace EtaleCompletion
 /-- The quotient stage `B ⧸ JB` of an object `B^∧` of the category of Stacks 0DEF at a weak
 ideal of definition `J` of `A`. -/
 abbrev stage (Y : EtaleCompletion A) (J : WeakIdealOfDefinitionIndex A) : Type u :=
-  Y.carrier ⧸ extendedIdeal Y.str J
+  Y.carrier ⧸ TopologicalRing.extendedIdeal Y.str J
 
 /-- The projection `B^∧ → B ⧸ JB` of the completion onto one of its quotient stages. -/
 abbrev projection (Y : EtaleCompletion A) (J : WeakIdealOfDefinitionIndex A) :
@@ -105,7 +107,7 @@ abbrev projection (Y : EtaleCompletion A) (J : WeakIdealOfDefinitionIndex A) :
 /-- The structure map `A ⧸ J → B ⧸ JB` of a quotient stage. -/
 abbrev stageStr (Y : EtaleCompletion A) (J : WeakIdealOfDefinitionIndex A) :
     A ⧸ J.val →+* Y.stage J :=
-  Ideal.quotientMap (extendedIdeal Y.str J) Y.str Ideal.le_comap_map
+  Ideal.quotientMap (TopologicalRing.extendedIdeal Y.str J) Y.str Ideal.le_comap_map
 
 /-- The structure map of a quotient stage is étale. This is Stacks 0AN8 for the étale ring map
 underlying an object of the category of Stacks 0DEF. -/
@@ -203,27 +205,27 @@ theorem stageHom_homOfAlgebraHom {Y Z : EtaleCompletion A} (φ : Y.carrier →+*
 
 /-- The spectrum of the structure map of a quotient stage is an étale morphism of schemes. -/
 theorem etale_spec_stageStr (J : WeakIdealOfDefinitionIndex A) (Y : EtaleCompletion A) :
-    Etale (Spec.map (CommRingCat.ofHom (Y.stageStr J))) :=
-  HasRingHomProperty.Spec_iff.mpr (Y.etale_stageStr J)
+    AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Y.stageStr J))) :=
+  AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (Y.etale_stageStr J)
 
 /-- On spectra, the induced map of quotient stages sits over `Spec (A ⧸ J)`. -/
 theorem spec_stageHom_comp {Y Z : EtaleCompletion A} (g : Y ⟶ Z)
     (J : WeakIdealOfDefinitionIndex A) :
-    Spec.map (CommRingCat.ofHom (stageHom g J)) ≫
-        Spec.map (CommRingCat.ofHom (Y.stageStr J)) =
-      Spec.map (CommRingCat.ofHom (Z.stageStr J)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, stageHom_comp_stageStr]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stageHom g J)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Y.stageStr J)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Z.stageStr J)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, stageHom_comp_stageStr]
 
 section Geometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The spectrum of a quotient stage satisfies the size cutoff of the big fppf site, so it is an
 object of it: it is the spectrum of a finite type algebra over `A ⧸ J`, whose spectrum is an
 object of the site, and Stacks 000R (9)(b) bounds the size of such a spectrum. -/
 theorem contains_spec_stage (D : QuotientSystem B S hS A)
     (J : WeakIdealOfDefinitionIndex A) (Y : EtaleCompletion A) :
-    B.Contains (Spec (.of (Y.stage J))) := by
+    B.Contains (AlgebraicGeometry.Spec (.of (Y.stage J))) := by
   let _ : Algebra (A ⧸ J.val) (Y.stage J) := (Y.stageStr J).toAlgebra
   have _ : Algebra.Etale (A ⧸ J.val) (Y.stage J) := Y.etale_stageStr J
   exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
@@ -234,20 +236,20 @@ it inherits from the stage `Spec (A ⧸ J)` of the quotient system. -/
 noncomputable def stageObj (D : QuotientSystem B S hS A) (J : WeakIdealOfDefinitionIndex A)
     (Y : EtaleCompletion A) : BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (Y.stageStr J)) ≫ D.overS J) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Y.stageStr J)) ≫ D.overS J) :
       B.obj (contains_spec_stage B S hS D J Y) ⟶ B.obj hS)
 
 /-- The projection `Spec (B ⧸ JB) ⟶ Spec (A ⧸ J)` in the big fppf site of `S`. -/
 noncomputable def stageProj (D : QuotientSystem B S hS A) (J : WeakIdealOfDefinitionIndex A)
     (Y : EtaleCompletion A) :
     stageObj B S hS D J Y ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (Y.stageStr J))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Y.stageStr J))))
     (by apply ObjectProperty.hom_ext; rfl)
 
 /-- The projection of a quotient stage to `Spec (A ⧸ J)` is étale. -/
 theorem etale_toScheme_stageProj (D : QuotientSystem B S hS A)
     (J : WeakIdealOfDefinitionIndex A) (Y : EtaleCompletion A) :
-    Etale ((BigFppfOver.toScheme B S hS).map (stageProj B S hS D J Y)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (stageProj B S hS D J Y)) :=
   etale_spec_stageStr J Y
 
 /-- The morphism of the big fppf site of `S` induced on the objects `Spec (B ⧸ JB)` by a
@@ -255,12 +257,12 @@ morphism of the category of Stacks 0DEF. -/
 noncomputable def stageObjMap (D : QuotientSystem B S hS A) (J : WeakIdealOfDefinitionIndex A)
     {Y Z : EtaleCompletion A} (g : Y ⟶ Z) :
     stageObj B S hS D J Z ⟶ stageObj B S hS D J Y :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (stageHom g J))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stageHom g J))))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (stageHom g J)) ≫
-          (Spec.map (CommRingCat.ofHom (Y.stageStr J)) ≫ D.overS J) =
-        Spec.map (CommRingCat.ofHom (Z.stageStr J)) ≫ D.overS J
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stageHom g J)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Y.stageStr J)) ≫ D.overS J) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Z.stageStr J)) ≫ D.overS J
       rw [← Category.assoc, spec_stageHom_comp])
 
 /-- The induced morphism of objects of the site lies over `Spec (A ⧸ J)`. -/
@@ -291,7 +293,7 @@ end EtaleCompletion
 
 /-! ### Stacks 0DEF: the functor to the affine étale site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DEF**, the functor from the opposite of the category of the completions `B^∧` to
 the affine étale site of the stage `Spec (A ⧸ J)`. On objects it is `B^∧ ↦ Spec (B ⧸ JB)`, which
@@ -306,7 +308,7 @@ noncomputable def completionAffineEtaleFunctor (D : QuotientSystem B S hS A)
     ⟨⟨CostructuredArrow.mk (yoneda.map (EtaleCompletion.stageProj B S hS D J Y.unop)),
       isEtaleChart_yoneda_map B S hS _
         (EtaleCompletion.etale_toScheme_stageProj B S hS D J Y.unop)⟩,
-      inferInstanceAs (IsAffine (Spec (.of (Y.unop.stage J))))⟩
+      inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Y.unop.stage J))))⟩
   map {Y Z} g :=
     ObjectProperty.homMk (ObjectProperty.homMk (CostructuredArrow.homMk
       (EtaleCompletion.stageObjMap B S hS D J g.unop)
@@ -352,3 +354,4 @@ noncomputable def completionAffineEtale (D : QuotientSystem B S hS A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

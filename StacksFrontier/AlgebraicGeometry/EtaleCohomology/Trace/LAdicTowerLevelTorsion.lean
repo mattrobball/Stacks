@@ -25,7 +25,7 @@ independence of `RΓ_c` from the compactification ([Stacks, Tag 0F7I]) applies.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -33,23 +33,23 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) {X : B.Scheme} (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : B.Scheme} (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime] (F : LAdicSheaf B X ℓ)
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] (F : LAdicSheaf B X ℓ)
 
 /-- **The `n`-th level of the tower of an ℓ-adic sheaf is killed by `ℓⁿ⁺¹`.** -/
 public theorem LAdicSheaf.pow_nsmul_id_padicTower_obj (n : ℕ) :
     (ℓ ^ (n + 1)) • 𝟙 ((LAdicSheaf.padicTower B X ℓ F).obj (op n)) = 0 := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])
   have : e.functor.IsLeftAdjoint := e.toAdjunction.isLeftAdjoint
   have : e.functor.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint _
   have := preservesBinaryBiproducts_of_preservesBinaryCoproducts e.functor

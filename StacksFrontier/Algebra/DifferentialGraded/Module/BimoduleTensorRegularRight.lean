@@ -62,9 +62,10 @@ derived restriction of scalars through the localizations.
   tensor functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -311,3 +312,4 @@ def derivedTensorRegularRightIso (ψ : C.Hom B) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

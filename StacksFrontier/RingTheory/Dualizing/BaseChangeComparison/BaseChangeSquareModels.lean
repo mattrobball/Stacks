@@ -48,9 +48,10 @@ The four rings occupy four independent universes: `R` in `uR`, `A` in `uA`, `R'`
 equal ring universes and only at the chosen models, so neither applies here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars
 
 namespace Dualizing
@@ -214,3 +215,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

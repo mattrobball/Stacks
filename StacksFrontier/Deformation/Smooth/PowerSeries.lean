@@ -29,11 +29,12 @@ many variables over `R`, that is, `IsPowerSeriesOver f`: there is an `R`-algebra
 * [Stacks Project, Tag 06HL](https://stacks.math.columbia.edu/tag/06HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
-open scoped Topology
+open _root_.CategoryTheory
+open _root_.IsLocalRing
+open scoped _root_.Topology
 
 universe u v w
 
@@ -1119,3 +1120,4 @@ public theorem restrictedRepresentableMap_isSmooth_iff_isPowerSeriesOver
 end Deformation
 
 end
+end Stacks

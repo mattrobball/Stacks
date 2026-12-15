@@ -99,6 +99,7 @@ convention, `AlgebraicGeometry.Space.isAlgebraicSpace_limit_of_siteContainsBaseC
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -107,16 +108,17 @@ universe u v w
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **The situation of Stacks 0CN4, under the chapter's convention**: a directed inverse system
 of quasi-compact, quasi-separated algebraic spaces over `S` with affine transition morphisms
 satisfying the convention of Section 70.2 (tag 07SD), with no bound on the index. -/
-structure ConventionalStackDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure ConventionalStackDescentSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] where
   /-- The inverse system `(X_i)` of presheaves on the big fppf site over `S`, carried as a
   covariant diagram on the cofiltered category `Iᵒᵖ`. -/
@@ -134,8 +136,8 @@ structure ConventionalStackDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 namespace ConventionalStackDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
     (C : ConventionalStackDescentSystem B S hS hZ I)
 
@@ -160,7 +162,7 @@ theorem limit_quasiCompact (C : ConventionalStackDescentSystem B S hS hZ I) :
   have hqc : Space.IsQuasiCompact B S hS (limit.π C.diagram i) :=
     Space.isQuasiCompact_of_isAffineHom' B S hS (limit.π C.diagram i)
       C.limit_isAlgebraicSpace (C.stage_isAlgebraicSpace i) (C.limitπ_isAffineHom i)
-  let e : pullback (𝟙 (C.diagram.obj i)) (limit.π C.diagram i) ≅ limit C.diagram :=
+  let e : Limits.pullback (𝟙 (C.diagram.obj i)) (limit.π C.diagram i) ≅ limit C.diagram :=
     asIso (pullback.snd (𝟙 (C.diagram.obj i)) (limit.π C.diagram i))
   exact Space.isQuasiCompactSpace_of_iso B S hS e
     (hqc (C.diagram.obj i) (C.stage_isAlgebraicSpace i) (C.stage_quasiCompact i)
@@ -327,7 +329,7 @@ abbrev SmoothGroupoidDescendsToStage : Prop :=
       GroupoidInAlgebraicSpaces.IsSmooth B S hS Gᵢ ∧
         Space.IsFinitePresentation B S hS Gᵢ.objectsToBase.hom ∧
         Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom ∧
-        Nonempty (BasedCategory.EquivalenceOver (quotientStackToBase G)
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G)
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid))
 
 /-- **Stacks 07SK and Stacks 0CN2 for a groupoid object with descended object and arrow
@@ -347,7 +349,7 @@ abbrev GroupoidStructureDescendsToStage : Prop :=
       GroupoidInAlgebraicSpaces.IsSmooth B S hS Gᵢ ∧
         Space.IsFinitePresentation B S hS Gᵢ.objectsToBase.hom ∧
         Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom ∧
-        Nonempty (BasedCategory.EquivalenceOver (quotientStackToBase G)
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G)
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid))
 
 /-- **Stacks 07SK and Stacks 0CN2 for a groupoid object.** If the groupoid structure of a smooth
@@ -377,7 +379,7 @@ structure QuotientStackModel (i : Iᵒᵖ)
   /-- Its structure 1-morphism to the stage. -/
   structureMorphism : stack ⟶ C.stageStack.{u, w} i
   /-- The identification with the quotient stack, over the stage. -/
-  equivOver : BasedCategory.EquivalenceOver (quotientStackToBase Gᵢ)
+  equivOver : CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase Gᵢ)
     structureMorphism.hom.hom
 
 /-- **The universe-lifting datum for a quotient stack.** Every algebraic quotient stack of a
@@ -408,7 +410,7 @@ with `X` over `X_i`. -/
 abbrev ModelBaseChangeComparison : Prop :=
   ∀ (i : Iᵒᵖ) (Gᵢ : GroupoidInAlgebraicSpaces B S hS (C.stageSpace i))
     (M : C.QuotientStackModel.{u, w} i Gᵢ),
-    Nonempty (BasedCategory.EquivalenceOver
+    Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
       (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid)
       (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS M.structureMorphism
         (C.limitStackProjection.{u, w} i)).snd.hom.hom)
@@ -425,7 +427,7 @@ abbrev StageModelOfSmoothGroupoid : Prop :=
     Space.IsFinitePresentation B S hS Gᵢ.arrowsToBase.hom →
     ∃ (𝒳ᵢ : AlgebraicStacks.{u, w} B S hS) (fᵢ : 𝒳ᵢ ⟶ C.stageStack.{u, w} i),
       AlgebraicStacks.IsFinitePresentation B S hS fᵢ ∧
-        Nonempty (BasedCategory.EquivalenceOver
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
           (quotientStackToBase (Space.baseChange Gᵢ (C.limitProjection i)).groupoid)
           (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS fᵢ
             (C.limitStackProjection.{u, w} i)).snd.hom.hom)
@@ -490,9 +492,10 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [HasPullbacks 𝒜]
@@ -696,3 +699,4 @@ end CategoryTheory.Over
 end
 
 end
+end Stacks

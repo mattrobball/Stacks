@@ -19,19 +19,21 @@ one isomorphism of sheaves of modules.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {Y : Scheme.{u}} {M N : Y.Modules} {κ : Type v} (W : κ → Y.Opens)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} {κ : Type v} (W : κ → Y.Opens)
 
 /-- Two morphisms of sheaves of modules agreeing on the sections over the members of a basis are
 equal. -/
 theorem hom_ext_of_basis (hb : ∀ V : Y.Opens, ∀ x ∈ V, ∃ k, x ∈ W k ∧ W k ≤ V)
     (φ ψ : M ⟶ N) (h : ∀ k (s : Γ(M, W k)), φ.app (W k) s = ψ.app (W k) s) : φ = ψ := by
-  refine Scheme.Modules.hom_ext _ _ fun V ↦ ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun V ↦ ?_
   ext s
   exact Stacks.Modules.sectionsMap_eq_of_basis (T := ⊤) (W := W) M N
     (fun V _ x hx ↦ hb V x hx) (fun V _ s ↦ φ.app V s) (fun V _ s ↦ ψ.app V s)
@@ -66,10 +68,10 @@ theorem exists_iso_of_basis (hb : ∀ V : Y.Opens, ∀ x ∈ V, ∃ k, x ∈ W k
     (fun _ _ _ _ _ ↦ rfl)
   refine ⟨{ hom := φ, inv := ψ, hom_inv_id := ?_, inv_hom_id := ?_ },
     fun k s ↦ (congr($(hφ PUnit.unit (W k) le_top) s)).trans (hchart k le_top s)⟩ <;>
-  · refine Scheme.Modules.hom_ext _ _ fun V ↦ ?_
+  · refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun V ↦ ?_
     ext s
-    simp only [Scheme.Modules.Hom.comp_app, hφ PUnit.unit V le_top, hψ PUnit.unit V le_top,
-      Scheme.Modules.Hom.id_app]
+    simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, hφ PUnit.unit V le_top, hψ PUnit.unit V le_top,
+      AlgebraicGeometry.Scheme.Modules.Hom.id_app]
     first
       | exact (E V le_top).symm_apply_apply s
       | exact (E V le_top).apply_symm_apply s
@@ -77,10 +79,11 @@ theorem exists_iso_of_basis (hb : ∀ V : Y.Opens, ∀ x ∈ V, ∃ k, x ∈ W k
 end AlgebraicGeometry.TateMap
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The linear isomorphism of sections over an open induced by an isomorphism of sheaves of
 modules. -/
-noncomputable def sectionsLinearEquiv_of_iso {Y : Scheme.{u}} {M N : Y.Modules}
+noncomputable def sectionsLinearEquiv_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules}
     (e : M ≅ N) (U : Y.Opens) : Γ(M, U) ≃ₗ[Γ(Y, U)] Γ(N, U) := by
   have h₁ : e.hom.val.app (Opposite.op U) ≫ e.inv.val.app (Opposite.op U) = 𝟙 _ :=
     congrArg (fun g : M ⟶ M => g.val.app (Opposite.op U)) e.hom_inv_id
@@ -93,15 +96,16 @@ noncomputable def sectionsLinearEquiv_of_iso {Y : Scheme.{u}} {M N : Y.Modules}
 
 /-- `sectionsLinearEquiv_of_iso e U` acts on sections as the component of `e.hom` over `U`. -/
 @[simp]
-theorem sectionsLinearEquiv_of_iso_apply {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+theorem sectionsLinearEquiv_of_iso_apply {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (U : Y.Opens) (s : Γ(M, U)) : sectionsLinearEquiv_of_iso e U s = e.hom.app U s :=
   rfl
 
 /-- The inverse of `sectionsLinearEquiv_of_iso e U` acts on sections as the component of `e.inv`
 over `U`. -/
 @[simp]
-theorem sectionsLinearEquiv_of_iso_symm_apply {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+theorem sectionsLinearEquiv_of_iso_symm_apply {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (U : Y.Opens) (s : Γ(N, U)) : (sectionsLinearEquiv_of_iso e U).symm s = e.inv.app U s :=
   rfl
 
 end AlgebraicGeometry
+end Stacks

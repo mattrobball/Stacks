@@ -17,6 +17,7 @@ kept in a module of their own, so that that module stays as it is on the base.
   projection to `R j` followed by the transition map `t`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -42,3 +43,4 @@ end DirectedLimit
 end TopologicalRing
 
 end
+end Stacks

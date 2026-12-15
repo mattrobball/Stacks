@@ -120,11 +120,11 @@ theorem free_completedStalk_of_hasFiniteFreeStalks
     (y : S.U.toScheme) (z : S.Y) (hyz : S.U.ι.base y = S.Yι.base z) :
     Module.Free (completedLocalRing (idealOnOpen S) y) (completedStalk (idealOnOpen S) F y) := by
   have _ : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
-  have hle : IdealSheafData.stalk (idealOnOpen S) y ≤
+  have hle : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤
       maximalIdeal (S.U.toScheme.presheaf.stalk y) := stalk_idealOnOpen_le_maximalIdeal S y z hyz
-  have hI : IdealSheafData.stalk (idealOnOpen S) y ≠ ⊤ := fun h =>
+  have hI : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≠ ⊤ := fun h =>
     (maximalIdeal.isMaximal _).ne_top (top_le_iff.mp (h ▸ hle))
-  have hfg : (IdealSheafData.stalk (idealOnOpen S) y).FG := Ideal.fg_of_isNoetherianRing _
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y).FG := Ideal.fg_of_isNoetherianRing _
   have : IsNoetherianRing (completedLocalRing (idealOnOpen S) y) :=
     AdicCompletion.isNoetherianRing _
   have : IsLocalRing (completedLocalRing (idealOnOpen S) y) :=
@@ -134,10 +134,10 @@ theorem free_completedStalk_of_hasFiniteFreeStalks
     finite_completedStalk (idealOnOpen S) F y
   have hK : completedLocalIdeal (idealOnOpen S) y ≠ ⊤ := by
     intro htop
-    have hker := AdicCompletion.ker_evalOneₐ_eq_map (IdealSheafData.stalk (idealOnOpen S) y) hfg
+    have hker := AdicCompletion.ker_evalOneₐ_eq_map (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y) hfg
     have h1 : (1 : completedLocalRing (idealOnOpen S) y) ∈
         RingHom.ker (AdicCompletion.evalOneₐ
-          (IdealSheafData.stalk (idealOnOpen S) y)).toRingHom := by
+          (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)).toRingHom := by
       rw [hker]
       change (1 : completedLocalRing (idealOnOpen S) y) ∈ completedLocalIdeal (idealOnOpen S) y
       rw [htop]
@@ -176,10 +176,10 @@ theorem free_stalk_of_hasFiniteFreeStalks_completion_of_germ_mem_maximalIdeal {f
       ((modulesStalkFunctor V.toScheme y).obj G.obj) := by
   have _ : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   have _ : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have : G.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have : G.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have : Module.Finite (V.toScheme.presheaf.stalk y)
       ((modulesStalkFunctor V.toScheme y).obj G.obj) :=
-    _root_.SheafOfModules.finite_stalk V.toScheme.sheaf G.obj y
+    SheafOfModules.finite_stalk V.toScheme.sheaf G.obj y
   refine Stacks.FreeOfAdicQuotients.free_of_forall_free_quotient_pow_smul_top_of_le_maximalIdeal
     (I := Ideal.span {germOfBaseOpen S V y f})
     ((Ideal.span_singleton_le_iff_mem _).2 (germOfBaseOpen_mem_maximalIdeal S V y hy))
@@ -380,7 +380,7 @@ theorem completionFullyFaithful_finiteLocallyFree_of_isLocalRing_of_eq_span_sing
             ringKrullDim (S.A ⧸ p.asIdeal))) :
     ∀ (V : OpensNearVanishing S.A S.I S.a)
       (G F : AlgebraicGeometry.SheafOfModules.CoherentModules V.openSet.toScheme.ringCatSheaf),
-      Scheme.Modules.IsFiniteLocallyFree G.obj → Scheme.Modules.IsFiniteLocallyFree F.obj →
+      AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj → AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F.obj →
         Function.Bijective (nbhdHomComparisonOn V G F) := by
   replace hdual := (Dualizing.exists_isDualizingComplex_iff_of_models (A := S.A) inferInstance
     (HasDerivedCategory.standard (ModuleCat.{u} S.A))).mp hdual
@@ -408,7 +408,7 @@ theorem completionFullyFaithful_finiteLocallyFree_of_isLocalRing_of_eq_span_sing
       let e : Localization.AtPrime m ≃+* Localization.AtPrime p.asIdeal :=
         (IsLocalization.atUnits (Localization.AtPrime p.asIdeal) m.primeCompl
           (S := Localization.AtPrime m) fun x hx => notMem_maximalIdeal.mp hx).symm.toRingEquiv
-      rw [e.ringKrullDim, _root_.ringDepth_eq_of_ringEquiv e, ringDepth_eq_depth_maximalIdeal,
+      rw [e.ringKrullDim, ringDepth_eq_of_ringEquiv e, ringDepth_eq_depth_maximalIdeal,
         hdepth0, IsLocalization.AtPrime.ringKrullDim_eq_height p.asIdeal, WithBot.unbotD_coe]
         at hm
       have hh : p.asIdeal.height = 0 := by
@@ -516,7 +516,7 @@ theorem completionEquivalence_local_principal_finiteLocallyFree
           HasFiniteFreeStalks S ((completionFunctor S.U.toScheme (idealOnOpen S)).obj G)) ∧
       (∀ (V : OpensNearVanishing S.A S.I S.a)
         (G F : AlgebraicGeometry.SheafOfModules.CoherentModules V.openSet.toScheme.ringCatSheaf),
-        Scheme.Modules.IsFiniteLocallyFree G.obj → Scheme.Modules.IsFiniteLocallyFree F.obj →
+        AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj → AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F.obj →
           Function.Bijective (nbhdHomComparisonOn V G F)) ∧
       (∀ F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S),
         HasFiniteFreeStalks S F → IsCompletionNearClosedFiniteLocallyFree S F) :=

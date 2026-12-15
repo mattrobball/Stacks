@@ -38,14 +38,15 @@ sheaf.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.LocalFlattening
 
-open Opposite TopologicalSpace
+open Opposite _root_.TopologicalSpace
 
 private alias isIso_appTop_of_isIso := Stacks.AlgebraicGeometry.isIso_appTop_of_isIso
 
@@ -145,8 +146,8 @@ private theorem exists_local_flattening_ideal
       (∀ (R : LocalAlgCat.{u, u} (S.presheaf.stalk s)),
         (localFlatSituation f F x s hxs).Condition R ↔
           Ideal.map (algebraMap (S.presheaf.stalk s) R) I = ⊥) ∧
-      ((algebraMap (localFlatSituation f F x s hxs).A
-          (localFlatSituation f F x s hxs).B).EssentiallyOfFinitePresentation →
+      ((RingHom.EssentiallyOfFinitePresentation (algebraMap (localFlatSituation f F x s hxs).A
+          (localFlatSituation f F x s hxs).B)) →
         Module.FinitePresentation (localFlatSituation f F x s hxs).B
           (localFlatSituation f F x s hxs).M → I.FG) := by
   let : Algebra (S.presheaf.stalk s) (X.presheaf.stalk x) :=
@@ -168,10 +169,10 @@ private theorem exists_ideal_factorStalk_iff
     (x : X) (s : S) (hxs : f x = s)
     [HenselianLocalRing (S.presheaf.stalk s)] [IsIso (S.fromSpecStalk s)] :
     ∃ J : Ideal (S.presheaf.stalk s),
-      ((pointedStalkMap f x s hxs).hom.EssentiallyOfFinitePresentation →
+      ((RingHom.EssentiallyOfFinitePresentation (pointedStalkMap f x s hxs).hom) →
         Module.FinitePresentation (X.presheaf.stalk x) (modulesStalk F x) → J.FG) ∧
       ∀ {T : Scheme.{u}} (g : T ⟶ S) (t : T) (_ht : g t = s),
-        (∀ y : pullback (C := Scheme.{u}) f g,
+        (∀ y : Limits.pullback (C := Scheme.{u}) f g,
             (pullback.snd f g y = t) →
             (pullback.fst f g y = x) →
               AlgebraicGeometry.IsFlatOverAt
@@ -201,7 +202,7 @@ public theorem exists_closedSubscheme_flatOverAt_iff_factorStalk
     [IsIso (S.fromSpecStalk s)] :
     ∃ I : S.IdealSheafData,
       ∀ {T : Scheme.{u}} (g : T ⟶ S) (t : T) (_ht : g t = s),
-        (∀ y : pullback (C := Scheme.{u}) f g,
+        (∀ y : Limits.pullback (C := Scheme.{u}) f g,
             (pullback.snd f g y = t) →
             (pullback.fst f g y = x) →
               AlgebraicGeometry.IsFlatOverAt
@@ -216,7 +217,7 @@ private lemma essentiallyOfFinitePresentation_stalkMap_of_finitePresentationAt
     {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
     [IsIso (S.fromSpecStalk (f x))]
     (hfp : AlgebraicGeometry.FinitePresentationAt f x) :
-    (f.stalkMap x).hom.EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (f.stalkMap x).hom) := by
   obtain ⟨⟨V, hV⟩, ⟨U, hU⟩, hx, hUV, hfp⟩ := hfp
   -- every open containing the closed point `f x` of the local scheme `S` is all of `S`
   have hVtop : V = ⊤ := by
@@ -307,7 +308,7 @@ public theorem exists_finitePresentation_closedSubscheme_flatOverAt_iff_factorSt
     ∃ I : S.IdealSheafData,
       AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       ∀ {T : Scheme.{u}} (g : T ⟶ S) (t : T) (_ht : g t = s),
-        (∀ y : pullback (C := Scheme.{u}) f g,
+        (∀ y : Limits.pullback (C := Scheme.{u}) f g,
             (pullback.snd f g y = t) →
             (pullback.fst f g y = x) →
               AlgebraicGeometry.IsFlatOverAt
@@ -319,11 +320,12 @@ public theorem exists_finitePresentation_closedSubscheme_flatOverAt_iff_factorSt
   let : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     (pointedStalkMap f x (f x) rfl).hom.toAlgebra
   let L := localFlatSituation f F x (f x) rfl
-  have hB : (algebraMap L.A L.B).EssentiallyOfFinitePresentation := by
-    change ((pointedStalkMap f x (f x) rfl).hom).EssentiallyOfFinitePresentation
+  have hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap L.A L.B)) := by
+    change (RingHom.EssentiallyOfFinitePresentation ((pointedStalkMap f x (f x) rfl).hom))
     simp only [pointedStalkMap, eqToHom_refl, Category.id_comp]
     exact essentiallyOfFinitePresentation_stalkMap_of_finitePresentationAt f x hfp
   obtain ⟨J, hJfg, hJ⟩ := exists_ideal_factorStalk_iff f F x (f x) rfl
   exact ⟨_, finitePresentation_closedSubschemeOfStalkIdeal (f x) J (hJfg hB hFfp), hJ⟩
 
 end AlgebraicGeometry.LocalFlattening
+end Stacks

@@ -39,15 +39,17 @@ isomorphism
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.CechSite.SheafLevel (directImage)
 
@@ -104,21 +106,21 @@ def rightDerivedDirectImageCompObjIso (n : ℕ)
       ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B (U.obj.hom ≫ a))).rightDerived
         n).obj ((objRestrict B X.obj X.property U).obj M) :=
   haveI hacyc : Stacks.RightDerivedComp.acyclic (objRestrict B X.obj X.property U) M := fun q hq ↦
-    Functor.isZero_rightDerived_of_exactFunctor _
+    CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _
       ((exactFunctor_iff _).2 ⟨inferInstance, inferInstance⟩) M q hq
-  (Functor.rightDerivedIsoOfNatIso (directImageCompPushforwardIso B a U) n).app M ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (directImageCompPushforwardIso B a U) n).app M ≪≫
     Stacks.RightDerivedComp.objIso (objRestrict B X.obj X.property U) (injectiveResolution M) hacyc
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B (U.obj.hom ≫ a))) n
 
 /-- **The right derived functors of `j_{U,*} j_U^{-1} ⋙ (ε_a)_*` preserve quasi-coherence on the
 site when `U ⟶ X ⟶ Y` is quasi-compact and separated.** -/
 theorem isQuasicoherentOnSite_rightDerived_directImageComp_of_isSeparatedHom
-    [QuasiCompact (schemeHom B (U.obj.hom ≫ a))] [IsSeparated (schemeHom B (U.obj.hom ≫ a))]
-    (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (hM : M.IsQuasicoherentOnSite)
+    [AlgebraicGeometry.QuasiCompact (schemeHom B (U.obj.hom ≫ a))] [AlgebraicGeometry.IsSeparated (schemeHom B (U.obj.hom ≫ a))]
+    (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (n : ℕ) :
-    (((directImage (structureSheaf B X.obj X.property) U ⋙
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((directImage (structureSheaf B X.obj X.property) U ⋙
         SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived n).obj
-          M).IsQuasicoherentOnSite :=
+          M)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (rightDerivedDirectImageCompObjIso B a U n M).symm
     (isQuasicoherentOnSite_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom B
       (U.obj.hom ≫ a) _ (isQuasicoherentOnSite_objRestrict B X.obj X.property U M hM) n)
@@ -201,36 +203,36 @@ section AffineBase
 quasi-coherent on the site**, for a module quasi-coherent on the site. -/
 theorem isQuasicoherentOnSite_rightDerived_pushforward_of_isAffine_of_qcqs
     [AlgebraicGeometry.IsAffine Y.obj]
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
-    (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (hM : M.IsQuasicoherentOnSite)
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
+    (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (n : ℕ) :
-    (((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived n).obj
-      M).IsQuasicoherentOnSite := by
-  have : CompactSpace X.obj := (quasiCompact_iff_compactSpace (schemeHom B a)).1 inferInstance
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived n).obj
+      M)) := by
+  have : CompactSpace X.obj := (AlgebraicGeometry.quasiCompact_iff_compactSpace (schemeHom B a)).1 inferInstance
   have : QuasiSeparatedSpace X.obj :=
-    (quasiSeparated_iff_quasiSeparatedSpace (schemeHom B a)).1 inferInstance
+    (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace (schemeHom B a)).1 inferInstance
   let π := SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)
   let o := opensToSmallEtale B X.obj X.property
   have hsep : ∀ W : X.obj.Opens, IsCompact (W : Set X.obj) →
-      IsSeparated (W.ι ≫ schemeHom B a) → ∀ m, (((directImage (structureSheaf B X.obj X.property)
-        (o.obj W) ⋙ π).rightDerived m).obj M).IsQuasicoherentOnSite := fun W hW hs m ↦ by
-    have : QuasiCompact (schemeHom B ((o.obj W).obj.hom ≫ a)) :=
-      (quasiCompact_iff_compactSpace (W.ι ≫ schemeHom B a)).2 (isCompact_iff_compactSpace.1 hW)
-    have : IsSeparated (schemeHom B ((o.obj W).obj.hom ≫ a)) := hs
+      AlgebraicGeometry.IsSeparated (W.ι ≫ schemeHom B a) → ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (((directImage (structureSheaf B X.obj X.property)
+        (o.obj W) ⋙ π).rightDerived m).obj M)) := fun W hW hs m ↦ by
+    have : AlgebraicGeometry.QuasiCompact (schemeHom B ((o.obj W).obj.hom ≫ a)) :=
+      (AlgebraicGeometry.quasiCompact_iff_compactSpace (W.ι ≫ schemeHom B a)).2 (isCompact_iff_compactSpace.1 hW)
+    have : AlgebraicGeometry.IsSeparated (schemeHom B ((o.obj W).obj.hom ≫ a)) := hs
     exact isQuasicoherentOnSite_rightDerived_directImageComp_of_isSeparatedHom B a (o.obj W) M hM m
-  have haff : ∀ U : X.obj.affineOpens, ∀ m, (((directImage (structureSheaf B X.obj X.property)
-      (o.obj U) ⋙ π).rightDerived m).obj M).IsQuasicoherentOnSite := fun U ↦ by
+  have haff : ∀ U : X.obj.affineOpens, ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (((directImage (structureSheaf B X.obj X.property)
+      (o.obj U) ⋙ π).rightDerived m).obj M)) := fun U ↦ by
     have : AlgebraicGeometry.IsAffine (U : X.obj.Opens).toScheme := U.property
     exact hsep U U.property.isCompact inferInstance
-  have hP : ∀ m, (((directImage (structureSheaf B X.obj X.property) (o.obj ⊤) ⋙ π).rightDerived
-      m).obj M).IsQuasicoherentOnSite := by
-    refine compact_open_induction_on (P := fun S ↦ ∀ m, (((directImage
+  have hP : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (((directImage (structureSheaf B X.obj X.property) (o.obj ⊤) ⋙ π).rightDerived
+      m).obj M)) := by
+    refine AlgebraicGeometry.compact_open_induction_on (P := fun S ↦ ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (((directImage
       (structureSheaf B X.obj X.property) (o.obj S) ⋙ π).rightDerived m).obj
-        M).IsQuasicoherentOnSite) ⊤ isCompact_univ (haff ⟨⊥, isAffineOpen_bot _⟩)
+        M))) ⊤ isCompact_univ (haff ⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩)
       fun S hS U hPS m ↦ ?_
     have : AlgebraicGeometry.IsAffine (U : X.obj.Opens).toScheme := U.property
-    have hSU : IsSeparated ((S ⊓ (U : X.obj.Opens)).ι ≫ schemeHom B a) := by
-      rw [← Scheme.homOfLE_ι X.obj (inf_le_right : S ⊓ (U : X.obj.Opens) ≤ U), Category.assoc]
+    have hSU : AlgebraicGeometry.IsSeparated ((S ⊓ (U : X.obj.Opens)).ι ≫ schemeHom B a) := by
+      rw [← AlgebraicGeometry.Scheme.homOfLE_ι X.obj (inf_le_right : S ⊓ (U : X.obj.Opens) ≤ U), Category.assoc]
       infer_instance
     exact Stacks.CechSite.SheafLevel.prop_rightDerived_directImage_comp_of_isPullback
       (structureSheaf B X.obj X.property) π (isPullback_opensSquare B S U)
@@ -239,7 +241,7 @@ theorem isQuasicoherentOnSite_rightDerived_pushforward_of_isAffine_of_qcqs
           U.property.isCompact) hSU)
       hPS (haff U) m
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.rightDerivedIsoOfNatIso
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Functor.isoWhiskerRight (Stacks.CechSite.SheafLevel.directImageIsoOfIsTerminal
         (structureSheaf B X.obj X.property) (isTerminalOpensObjTop B X.obj X.property)).symm π ≪≫
           Functor.leftUnitor π) n).app M) (hP n)
@@ -254,34 +256,34 @@ section GeneralBase
 slice at an object with affine scheme is quasi-coherent on the site, for a module quasi-coherent
 on the site. -/
 theorem isQuasicoherentOnSite_over_rightDerived_pushforward_of_isAffine_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (V : SmallEtale B Y.obj Y.property)
     (hV : AlgebraicGeometry.IsAffine (objScheme B Y.obj Y.property V))
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
-    ((((SheafOfModules.pushforward.{u}
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-      V).IsQuasicoherentOnSite := by
+      V)) := by
   have := hV
-  have : QuasiCompact (schemeHom B (objBaseChangeHom B a V)) :=
+  have : AlgebraicGeometry.QuasiCompact (schemeHom B (objBaseChangeHom B a V)) :=
     quasiCompact_smallEtaleBaseChange_proj B a V
-  have : QuasiSeparated (schemeHom B (objBaseChangeHom B a V)) :=
+  have : AlgebraicGeometry.QuasiSeparated (schemeHom B (objBaseChangeHom B a V)) :=
     quasiSeparated_smallEtaleBaseChange_proj B a V
-  have hqcW : ((objRestrictFunctor B X.obj X.property
+  have hqcW : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrictFunctor B X.obj X.property
       ((smallEtaleBaseChange B a).obj V)).obj
-        (𝓕.over ((smallEtaleBaseChange B a).obj V))).IsQuasicoherentOnSite :=
+        (𝓕.over ((smallEtaleBaseChange B a).obj V)))) :=
     (isQuasicoherentOnSite_objRestrict_iff B X.obj X.property
       ((smallEtaleBaseChange B a).obj V) 𝓕).2
       (Stacks.SheafOfModules.isQuasicoherent_over 𝓕 h𝓕 _)
   have hqc := isQuasicoherentOnSite_rightDerived_pushforward_of_isAffine_of_qcqs
       B (objBaseChangeHom B a V) _ hqcW n
-  have hiff : ((objRestrictFunctor B Y.obj Y.property V).obj
+  have hiff : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((objRestrictFunctor B Y.obj Y.property V).obj
         ((((SheafOfModules.pushforward.{u}
           (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-            V)).IsQuasicoherentOnSite ↔
-      ((((SheafOfModules.pushforward.{u}
+            V))) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-          V).IsQuasicoherentOnSite :=
+          V)) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff
       (localizationEquivalence B Y.obj Y.property V)
       ((structureSheaf B Y.obj Y.property).over V) _
@@ -294,11 +296,11 @@ theorem isQuasicoherentOnSite_over_rightDerived_pushforward_of_isAffine_of_qcqs
 /-- **The higher direct images along a quasi-compact quasi-separated morphism of a module
 quasi-coherent on the site are quasi-coherent on the site**, over an arbitrary base. -/
 theorem isQuasicoherentOnSite_rightDerived_pushforward_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
-    (((SheafOfModules.pushforward.{u}
-      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).IsQuasicoherentOnSite :=
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u}
+      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕)) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffines B Y.obj Y.property _).2
     (isCartesianOnAffines_rightDerived_pushforward_of_forall_affineOpens B a 𝓕 n fun U ↦
       isQuasicoherentOnSite_over_rightDerived_pushforward_of_isAffine_of_qcqs
@@ -310,7 +312,7 @@ end GeneralBase
 
 section Comparison
 
-variable [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+variable [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
 
 /-- For a morphism `f : T ⟶ S` of schemes of a big étale site whose underlying morphism of
 schemes is quasi-compact and quasi-separated, and every degree `i`, there is a canonical
@@ -330,7 +332,7 @@ def higherDirectImageAssociatedModuleIso (i : ℕ) :
     associatedModuleOnQuasicoherent B (X := X) ⋙
         (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived i ≅
       Stacks.Cohomology.AffineBase.quasicoherentInclusion X.obj ⋙
-        (Scheme.Modules.pushforward (schemeHom B a)).rightDerived i ⋙
+        (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived i ⋙
           associatedModule B Y.obj Y.property :=
   higherDirectImageAssociatedModuleIsoOfIsQuasicoherentOnSite B a
     (fun 𝓕 q ↦ isQuasicoherentOnSite_rightDerived_pushforward_of_qcqs B a _
@@ -343,7 +345,7 @@ def higherDirectImageAssociatedModuleObjIso (𝓕 : X.obj.Modules) [𝓕.IsQuasi
     ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).rightDerived i).obj
         ((associatedModule B X.obj X.property).obj 𝓕) ≅
       (associatedModule B Y.obj Y.property).obj
-        (((Scheme.Modules.pushforward (schemeHom B a)).rightDerived i).obj 𝓕) :=
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived i).obj 𝓕) :=
   (higherDirectImageAssociatedModuleIso B a i).app ⟨𝓕, inferInstance⟩
 
 /-- **Naturality of `higherDirectImageAssociatedModuleObjIso` in the module.** -/
@@ -354,7 +356,7 @@ theorem higherDirectImageAssociatedModuleObjIso_naturality {𝓕 𝓖 : X.obj.Mo
         (higherDirectImageAssociatedModuleObjIso B a 𝓖 i).hom =
       (higherDirectImageAssociatedModuleObjIso B a 𝓕 i).hom ≫
         (associatedModule B Y.obj Y.property).map
-          (((Scheme.Modules.pushforward (schemeHom B a)).rightDerived i).map α) :=
+          (((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived i).map α) :=
   (higherDirectImageAssociatedModuleIso B a i).hom.naturality (X := ⟨𝓕, inferInstance⟩)
     (Y := ⟨𝓖, inferInstance⟩) (ObjectProperty.homMk α)
 
@@ -363,3 +365,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

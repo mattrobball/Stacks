@@ -75,10 +75,10 @@ variable (F G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
 `Stacks.SheafOfModules.TensorSheafification.sheafify` of the sectionwise tensor product
 `F.val ⊗ G.val` and the monoidal product `F ⊗ G` of `Stacks.SheafInternalHom.monoidalCategory`. -/
 def sheafifyIsoTensorObj :
-    (sheafify 𝒪 h𝒪).obj (F.val ⊗ G.val) ≅
+    (SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj (F.val ⊗ G.val) ≅
       @MonoidalCategoryStruct.tensorObj _ _
         (Stacks.SheafInternalHom.monoidalCategory 𝒪 h𝒪).toMonoidalCategoryStruct F G :=
-  (Functor.Monoidal.μIso (sheafify 𝒪 h𝒪) F.val G.val).symm ≪≫
+  (Functor.Monoidal.μIso (SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val).symm ≪≫
     @tensorIso _ _ (Stacks.SheafInternalHom.monoidalCategory 𝒪 h𝒪) _ _ _ _
       ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F)
       ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app G)
@@ -118,27 +118,27 @@ lemma tensorPresheafIsoTensorObj_hom :
 `sheafifyIsoTensorObj`. Over an object `U` it is a map
 `F.val.obj U ⊗ G.val.obj U ⟶ (F ⊗ G).val.obj U`. -/
 def toTensorSection : F.val ⊗ G.val ⟶ (F ⊗ G).val :=
-  toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val
+  SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val
 
 /-- `toTensorSection` sends a section of the sectionwise tensor product to the image under
 `sheafifyIsoTensorObj` of its image under the sheafification unit. -/
 lemma toTensorSection_app_apply (U : Cᵒᵖ) (t : (F.val ⊗ G.val).obj U) :
     (toTensorSection 𝒪 h𝒪 F G).app U t =
       (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val.app U
-        ((toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)).app U t) :=
+        ((SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)).app U t) :=
   rfl
 
 /-- The sheafification unit of `F.val ⊗ G.val` composed with `sheafifyIsoTensorObj` is
 `toTensorSection`. -/
 lemma toSheafify_comp_eq_toTensorSection :
-    toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val =
+    SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val) ≫ (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val =
       toTensorSection 𝒪 h𝒪 F G :=
   rfl
 
 /-- The sheafification unit `Stacks.SheafOfModules.TensorSheafification.toSheafify` at a presheaf
 of modules `P` is `PresheafOfModules.toSheafify` applied to `CategoryTheory.toSheafify`. -/
 lemma toSheafify_eq (P : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :
-    toSheafify 𝒪 h𝒪 P =
+    SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P =
       PresheafOfModules.toSheafify (𝟙 (structureSheaf 𝒪 h𝒪).obj)
         (CategoryTheory.toSheafify J P.presheaf) :=
   rfl
@@ -147,14 +147,14 @@ lemma toSheafify_eq (P : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) 
 
 /-- The sheafification unit of the sectionwise tensor product is locally surjective. -/
 instance isLocallySurjective_toSheafify_tensor :
-    PresheafOfModules.IsLocallySurjective J (toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) :=
+    PresheafOfModules.IsLocallySurjective J (SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) :=
   inferInstanceAs (PresheafOfModules.IsLocallySurjective J
     (PresheafOfModules.toSheafify (𝟙 (structureSheaf 𝒪 h𝒪).obj)
       (CategoryTheory.toSheafify J (F.val ⊗ G.val).presheaf)))
 
 /-- The sheafification unit of the sectionwise tensor product is locally injective. -/
 instance isLocallyInjective_toSheafify_tensor :
-    PresheafOfModules.IsLocallyInjective J (toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) :=
+    PresheafOfModules.IsLocallyInjective J (SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) :=
   inferInstanceAs (PresheafOfModules.IsLocallyInjective J
     (PresheafOfModules.toSheafify (𝟙 (structureSheaf 𝒪 h𝒪).obj)
       (CategoryTheory.toSheafify J (F.val ⊗ G.val).presheaf)))

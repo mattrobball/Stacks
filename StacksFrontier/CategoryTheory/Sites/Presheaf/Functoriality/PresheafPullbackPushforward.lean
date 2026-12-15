@@ -24,6 +24,7 @@ Tags covered: 04D2.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v u₁ u₂
@@ -99,3 +100,4 @@ noncomputable def presheafPushforward_yoneda_iso (U : C) :
     (presheafPushforward04D2 u).obj (yoneda.obj U) ≅ yoneda.obj (u.obj U) :=
   Functor.leftKanExtensionUniqueOfIso _ (u.op.lanUnit.app (yoneda.obj U))
     (Iso.refl (yoneda.obj U)) (yoneda.obj (u.obj U)) (yonedaPushforwardUnit u U)
+end Stacks

@@ -67,9 +67,10 @@ and this file treats the third.
 * [Stacks Project, Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 open Dualizing
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -159,3 +160,4 @@ noncomputable def derivedTensorBundleRingEquivIso
 end StacksDraft.DerivedRingEquivIso
 
 end
+end Stacks

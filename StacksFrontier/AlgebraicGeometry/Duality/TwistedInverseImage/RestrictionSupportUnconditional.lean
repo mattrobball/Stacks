@@ -27,7 +27,7 @@ stated.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -65,7 +65,7 @@ theorem qcqs_twistedInverseImageRestrictionMap_isIso_iff (sq : IsPullback j' f' 
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f')
         (isQuasicoherent_homology_derivedPushforward_of_qcqs j) sq) :=
       isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-        (torIndependent_of_flat_right f j)
+        (AlgebraicGeometry.torIndependent_of_flat_right f j)
     let a := twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
     let φ := twistedInverseImageRestrictionMap j' f' f j
       (isQuasicoherent_homology_derivedPushforward_of_qcqs j')
@@ -88,7 +88,7 @@ theorem qcqs_twistedInverseImageRestrictionMap_isIso_iff (sq : IsPullback j' f' 
   have : QuasiSeparatedSpace U := j'.isOpenEmbedding.quasiSeparatedSpace
   have : CompactSpace U := compactSpace_of_isPullback sq
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_right f j)
+    (AlgebraicGeometry.torIndependent_of_flat_right f j)
   exact twistedInverseImageRestrictionMap_isIso_iff j' f' f j sq
 
 end Stacks.Duality

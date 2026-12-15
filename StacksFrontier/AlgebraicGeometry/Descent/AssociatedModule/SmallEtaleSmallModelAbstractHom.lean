@@ -173,19 +173,21 @@ instance is therefore not found at the generic spelling.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER), part (3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison as a morphism of topoi -/
 
@@ -292,7 +294,7 @@ of `ε`.  Both of its ringed topoi are `AlgebraicGeometry.RingedSite.{u, u, u}`,
 universe shape Stacks 05VD is available at. -/
 public noncomputable abbrev toZariskiSmallModelAbstractHom :=
   AlgebraicGeometry.RingedToposHom.comp (X := smallModelRingedTopos B S hS)
-    (Y := ringedTopos B S hS) (Z := S.zariskiRingedTopos)
+    (Y := ringedTopos B S hS) (Z := (AlgebraicGeometry.Scheme.zariskiRingedTopos S))
     (toZariskiAbstractRingedToposHom B S hS) (toEtaleAbstractRingedToposHom B S hS)
 
 /-! ### The three pullbacks of sheaves of modules -/
@@ -307,7 +309,7 @@ public noncomputable abbrev pullbackModulesToEtale :=
 /-- `ε^*` on sheaves of modules, for the abstract form of `ε`, `Mod(𝒪_S) ⥤ Mod(𝒪)`. -/
 public noncomputable abbrev pullbackModulesToZariskiAbstract :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules (X := ringedTopos B S hS)
-    (Y := S.zariskiRingedTopos) (toZariskiAbstractRingedToposHom B S hS).toModulesHom
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos S)) (toZariskiAbstractRingedToposHom B S hS).toModulesHom
 
 /-- `ε_model^*` on sheaves of modules, `Mod(𝒪_S) ⥤ Mod(𝒪_model)`.  The result type is ascribed
 with the underlying sheaves of rings written as
@@ -315,12 +317,12 @@ with the underlying sheaves of rings written as
 that the flatness statements below elaborate without further universe annotations. -/
 public noncomputable abbrev pullbackModulesSmallModelAbstract :
     _root_.SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf
-        (J := Opens.grothendieckTopology ↥S) S.zariskiCommRingSheaf) ⥤
+        (J := Opens.grothendieckTopology ↥S) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) ⥤
       _root_.SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf
         (J := smallModelTopology B S hS) (smallModelStructureSheaf B S hS)) :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
     (X := smallModelRingedTopos B S hS)
-    (Y := S.zariskiRingedTopos) (toZariskiSmallModelAbstractHom B S hS).toModulesHom
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos S)) (toZariskiSmallModelAbstractHom B S hS).toModulesHom
 
 /-- **Stacks 03D8 for the factorization of `ε` through the model.**  The pullback of sheaves of
 modules along `ε_model` is `ε^*` followed by the pullback along the comparison. -/
@@ -351,9 +353,9 @@ unfold at instance transparency.  It is introduced with `have`, so no new global
 registered. -/
 public theorem isFlat_pullbackModulesToZariskiAbstract
     (G : _root_.SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf
-      (J := Opens.grothendieckTopology ↥S) S.zariskiCommRingSheaf))
+      (J := Opens.grothendieckTopology ↥S) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)))
     (hG : Stacks.SheafOfModules.IsFlat (J := Opens.grothendieckTopology ↥S)
-      (O := S.zariskiCommRingSheaf) G) :
+      (O := (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) G) :
     Stacks.SheafOfModules.IsFlat (J := topology B S hS)
       (O := commRingStructureSheaf B S hS)
       ((pullbackModulesToZariskiAbstract B S hS).obj G) := by
@@ -370,9 +372,9 @@ This is the general Stacks 05VD,
 model and the small Zariski ringed topos of `S` both being `RingedSite.{u, u, u}`. -/
 public theorem isFlat_pullbackModulesSmallModelAbstract
     (G : _root_.SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf
-      (J := Opens.grothendieckTopology ↥S) S.zariskiCommRingSheaf))
+      (J := Opens.grothendieckTopology ↥S) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)))
     (hG : Stacks.SheafOfModules.IsFlat (J := Opens.grothendieckTopology ↥S)
-      (O := S.zariskiCommRingSheaf) G) :
+      (O := (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) G) :
     Stacks.SheafOfModules.IsFlat (J := smallModelTopology B S hS)
       (O := smallModelStructureSheaf B S hS)
       ((pullbackModulesSmallModelAbstract B S hS).obj G) :=
@@ -392,9 +394,9 @@ It is Stacks 05VD for `ε` up to one identification: with
 flatness of `ε^*G` as a sheaf of `𝒪`-modules on the small étale site itself. -/
 public theorem isFlat_pullbackModulesToEtale_obj
     (G : _root_.SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf
-      (J := Opens.grothendieckTopology ↥S) S.zariskiCommRingSheaf))
+      (J := Opens.grothendieckTopology ↥S) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)))
     (hG : Stacks.SheafOfModules.IsFlat (J := Opens.grothendieckTopology ↥S)
-      (O := S.zariskiCommRingSheaf) G) :
+      (O := (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) G) :
     Stacks.SheafOfModules.IsFlat (J := smallModelTopology B S hS)
       (O := smallModelStructureSheaf B S hS)
       ((pullbackModulesToEtale B S hS).obj
@@ -407,3 +409,4 @@ public theorem isFlat_pullbackModulesToEtale_obj
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

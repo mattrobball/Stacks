@@ -79,14 +79,16 @@ This is the source's `(Sch/B)` and is the index category of Stacks 08KB and 0CZY
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -96,7 +98,7 @@ universe u
 together with a quasi-coherent `𝒪_X`-module `F`: the data whose quotients, flat over the test
 scheme, the functor of quotients of `F/X/Y` classifies. -/
 @[stacks 082M "the standing data"]
-structure QuotientSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure QuotientSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The source of the morphism, the space the module lives on. -/
   X : AlgebraicSpaces B S hS
   /-- The target of the morphism, the base over which the quotients are taken. -/
@@ -106,9 +108,9 @@ structure QuotientSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
   /-- The module on the source. -/
   F : Modules.{u, u} B S hS X.obj X.property
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -179,7 +181,7 @@ being `F_T / K`; this is exactly the source's identification of two quotients of
 have the same kernel. -/
 @[stacks 082M "the set of quotients"]
 def quotients (T : SchemesOver D.Y) : Set (Subobject (D.baseChangeModule T)) :=
-  {K | (D.quotientModule T K).IsQuasicoherentOnSite ∧
+  {K | (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)) ∧
     IsFlatOver B S hS (D.space T).property (D.projection T).hom (D.quotientModule T K)}
 
 /-- **Stacks 082M.**  The subset `Q^{fp}_{F/X/Y}(T)` of `Q_{F/X/Y}(T)` consisting of those
@@ -187,7 +189,7 @@ quotients `F_T ⟶ Q` for which `Q` is of finite presentation as an `𝒪_{X_T}`
 @[stacks 082M "the finite-presentation subfunctor"]
 def finitePresentationQuotients (T : SchemesOver D.Y) :
     Set (Subobject (D.baseChangeModule T)) :=
-  {K | K ∈ D.quotients T ∧ (D.quotientModule T K).IsFinitePresentationOnSite}
+  {K | K ∈ D.quotients T ∧ (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule T K))}
 
 /-- The finitely presented quotients of `F_T` form a subset of all its quotients which are
 quasi-coherent and flat over `T`. -/
@@ -200,3 +202,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

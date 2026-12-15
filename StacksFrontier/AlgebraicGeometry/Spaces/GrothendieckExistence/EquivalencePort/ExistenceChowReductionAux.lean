@@ -9,7 +9,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentAdicSystem
 public import StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionStructureSheafCoherent
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.KernelIdealSheaf
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -25,16 +27,17 @@ end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The open complement of a closed subspace, built from its points, is the open complement
 subfunctor. -/
@@ -143,3 +146,4 @@ theorem C1573.range_pointsMap_ι_subset_of_definingIdealSheaf_eq_idealPowerMulti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

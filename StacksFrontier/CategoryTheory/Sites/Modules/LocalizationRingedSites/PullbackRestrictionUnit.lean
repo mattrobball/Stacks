@@ -36,7 +36,7 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -51,21 +51,21 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [(X.J.over U).HasSheafCompose (forget AddCommGrpCat.{u})] in
 /-- The retyping formula for the localization unit, read on underlying sheaves. -/
-theorem map_localizationExtendRestrictAdjunction_unit_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.map_localizationExtendRestrictAdjunction_unit_app
     (M : SheafOfModules.{u} (commRingSheaf (X.over U).ringedTopos.J
       (inverseImageStructureCommRing (X.localizationMorphism U))
       (Stacks.SheafOfModules.isSheaf_inverseImageStructureCommRing
         (X.localizationMorphism U)))) :
-    (localizationModuleForgetInverse X U).map
+    (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
       ((X.localizationExtendRestrictAdjunction U).unit.app M) =
-    (localizationModuleForgetInverse X U).map
+    (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
       ((Stacks.SheafOfModules.pullbackExtendAdj (X.localizationMorphism U)).unit.app M) ≫
-    (localizationModuleForgetInverse X U).map
+    (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
       ((eqToIso (X.localizationRestrictScalars_eq U)).hom.app
         ((X.localizationExtendScalars U).obj M)) :=
-  (congrArg (localizationModuleForgetInverse X U).map
+  (congrArg (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
     (X.localizationExtendRestrictAdjunction_unit_app U M)).trans
-      ((localizationModuleForgetInverse X U).map_comp _ _)
+      ((Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map_comp _ _)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The unit of Stacks 03CZ for the localization morphism of the modules development, on
@@ -78,9 +78,9 @@ This is the assembly of
 `localizationExtendRestrictAdjunction_unit_app`,
 `moduleSheafFunctor_map_localizationRestrictScalars_eq_hom_app` and
 `moduleSheafFunctor_map_restrictionModuleIso_hom_app`. -/
-theorem map_unit_comp_localizationPullbackIsoRestriction
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.map_unit_comp_localizationPullbackIsoRestriction
     (Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (localizationModuleForgetInverse X U).map
+    (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
         ((Stacks.SheafOfModules.pullbackExtendAdj (X.localizationMorphism U)).unit.app
           ((inverseImageModules (X.localizationMorphism U).toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf X.ringedTopos.O)).obj Z)) ≫
@@ -88,11 +88,11 @@ theorem map_unit_comp_localizationPullbackIsoRestriction
       -- solved for from the unit's target, through the sealed sections of the extension of
       -- scalars.  A named source argument alone does not help: the map is then still elaborated
       -- against the unit's target, which costs as much as solving for the source.
-      ((localizationModuleForgetTarget X U).map
+      ((Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetTarget X U).map
           ((X.localizationPullbackIsoRestriction U).hom.app Z) :
-        (localizationModuleForgetTarget X U).obj
+        (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetTarget X U).obj
             ((X.localizationMorphism U).pullbackModules.obj Z) ⟶
-          (localizationModuleForgetTarget X U).obj
+          (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetTarget X U).obj
             ((SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).obj Z)) =
       𝟙 _ := by
   have hret := X.moduleSheafFunctor_map_localizationRestrictScalars_eq_hom_app U
@@ -102,8 +102,8 @@ theorem map_unit_comp_localizationPullbackIsoRestriction
   have hu := X.map_localizationExtendRestrictAdjunction_unit_app U
     ((inverseImageModules (X.localizationMorphism U).toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.ringedTopos.O)).obj Z)
-  have hm := ((localizationModuleForgetInverse X U).map_comp _ _).symm.trans
-    (congrArg (localizationModuleForgetInverse X U).map
+  have hm := ((Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map_comp _ _).symm.trans
+    (congrArg (Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse X U).map
       (X.unit_comp_restrictScalars_map_localizationPullbackIsoRestriction U Z))
   have hv := moduleSheafFunctor_map_restrictScalars_map (X.overInverseImageRingIso U).hom
     ((X.localizationPullbackIsoRestriction U).hom.app Z)

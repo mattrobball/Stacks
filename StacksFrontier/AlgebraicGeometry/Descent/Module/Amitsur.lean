@@ -58,23 +58,25 @@ arbitrary abelian category; it used to be four private lemmas here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Arrow
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Arrow
 
 universe u v w
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 private lemma augmentation_condition {C : Type u} [Category.{v} C] [Preadditive C]
     (X : CosimplicialObject.Augmented C) :
-    X.hom.app (.mk 0) ≫ ((alternatingCofaceMapComplex C).obj X.right).d 0 1 = 0 := by
-  rw [show ((alternatingCofaceMapComplex C).obj X.right).d 0 1 =
-      AlternatingCofaceMapComplex.objD X.right 0 by
-    change (CochainComplex.of _ _ (AlternatingCofaceMapComplex.d_squared X.right)).d
+    X.hom.app (.mk 0) ≫ ((AlgebraicTopology.alternatingCofaceMapComplex C).obj X.right).d 0 1 = 0 := by
+  rw [show ((AlgebraicTopology.alternatingCofaceMapComplex C).obj X.right).d 0 1 =
+      AlgebraicTopology.AlternatingCofaceMapComplex.objD X.right 0 by
+    change (CochainComplex.of _ _ (AlgebraicTopology.AlternatingCofaceMapComplex.d_squared X.right)).d
       0 (0 + 1) = _
     exact CochainComplex.of_d (fun n : ℕ ↦ X.right.obj (.mk n))
-      (AlternatingCofaceMapComplex.objD X.right) 0]
-  simp only [AlternatingCofaceMapComplex.objD]
+      (AlgebraicTopology.AlternatingCofaceMapComplex.objD X.right) 0]
+  simp only [AlgebraicTopology.AlternatingCofaceMapComplex.objD]
   rw [Fin.sum_univ_two]
   simp only [Fin.val_zero, pow_zero, one_zsmul, Fin.val_one, pow_one, neg_zsmul]
   dsimp only [CosimplicialObject.δ]
@@ -95,7 +97,7 @@ the left along a morphism to its augmentation object. -/
 def extendedAlternatingCofaceMapComplex {C : Type u} [Category.{v} C] [Preadditive C]
     (X : CosimplicialObject.Augmented C) (Y : C) (e : Y ⟶ X.left) :
     CochainComplex C ℕ :=
-  CochainComplex.augment ((alternatingCofaceMapComplex C).obj X.right)
+  CochainComplex.augment ((AlgebraicTopology.alternatingCofaceMapComplex C).obj X.right)
     (e ≫ X.hom.app (.mk 0)) (by
       calc
         (e ≫ X.hom.app (.mk 0)) ≫ _ =
@@ -173,19 +175,19 @@ theorem amitsurExtendedCochainComplex_acyclic_of_section
   let pAlg : XconstRight ⟶ f.cechConerve := f.augmentedCechConerve.hom
   let p : XconstRight ⋙ F ⟶ f.cechConerve ⋙ F := Functor.whiskerRight pAlg F
   let q : f.cechConerve ⋙ F ⟶ XconstRight ⋙ F :=
-    Functor.whiskerRight (Arrow.cechSectionMap s hsf) F
+    Functor.whiskerRight (CategoryTheory.Arrow.cechSectionMap s hsf) F
   have hpq : p ≫ q = 𝟙 _ := by
     calc
-      p ≫ q = Functor.whiskerRight (pAlg ≫ Arrow.cechSectionMap s hsf) F := by simp [p, q]
+      p ≫ q = Functor.whiskerRight (pAlg ≫ CategoryTheory.Arrow.cechSectionMap s hsf) F := by simp [p, q]
       _ = Functor.whiskerRight (𝟙 XconstRight) F :=
         congrArg (fun t => Functor.whiskerRight t F)
-          (Arrow.cechAugmentation_section_comp (f := f) s hsf)
+          (CategoryTheory.Arrow.cechAugmentation_section_comp (f := f) s hsf)
       _ = 𝟙 (XconstRight ⋙ F) := Functor.whiskerRight_id' F
-  let 𝒜 := alternatingCofaceMapComplex (ModuleCat.{max u v w} R)
+  let 𝒜 := AlgebraicTopology.alternatingCofaceMapComplex (ModuleCat.{max u v w} R)
   have hH : Homotopy (𝒜.map q ≫ 𝒜.map p) (𝟙 (𝒜.obj (f.cechConerve ⋙ F))) := by
     refine Nonempty.some ?_
-    obtain ⟨H, Hnat, Hzero, Hone⟩ := Arrow.exists_homotopy_mapCechConerve_id
-      (Arrow.cechRetractionEndomorphism s hsf) (by simp [Arrow.cechRetractionEndomorphism])
+    obtain ⟨H, Hnat, Hzero, Hone⟩ := CategoryTheory.Arrow.exists_homotopy_mapCechConerve_id
+      (CategoryTheory.Arrow.cechRetractionEndomorphism s hsf) (by simp [CategoryTheory.Arrow.cechRetractionEndomorphism])
     rw [← 𝒜.map_comp, ← 𝒜.map_id]
     refine homotopic_alternatingCofaceMapComplex_map (Relation.EqvGen.rel _ _
       ⟨fun n α => F.map (H n α), fun ⦃n m⦄ g α => ?_, fun n => ?_, fun n => ?_⟩)
@@ -196,7 +198,7 @@ theorem amitsurExtendedCochainComplex_acyclic_of_section
     · dsimp [p, q]
       rw [Hzero n, ← F.map_comp, ← NatTrans.comp_app]
       exact congrArg (fun t => F.map (NatTrans.app t n))
-        (Arrow.cechSection_augmentation_comp s hsf).symm
+        (CategoryTheory.Arrow.cechSection_augmentation_comp s hsf).symm
     · dsimp
       rw [Hone n]
       simp
@@ -255,3 +257,4 @@ theorem amitsurExtendedCochainComplex_acyclic_of_section
         (congrArg (e ≫ ·) (augmentation_condition (amitsurAugmentation R A M))).trans comp_zero
 
 end AlgebraicTopology
+end Stacks

@@ -314,17 +314,17 @@ theorem picardClass_normInvertible_tensorSheaf (f : X ⟶ Y) [IsFinite f] {d : �
       (normInvertible f N.toMorphismNormMap L))
     (hNM : IsInvertible Y.presheaf (structureSheaf Y.sheaf).property
       (normInvertible f N.toMorphismNormMap M)) :
-    Y.picardClass
+    (AlgebraicGeometry.Scheme.picardClass Y
         (normInvertible f N.toMorphismNormMap ((((Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (L)).obj (M)))) hNLM =
-      Y.picardClass (normInvertible f N.toMorphismNormMap L) hNL +
-        Y.picardClass (normInvertible f N.toMorphismNormMap M) hNM := by
-  have hNLNM := isInvertible_tensorSheaf Y.presheaf Y.ringCatIsSheaf
+          ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (L)).obj (M)))) hNLM) =
+      (AlgebraicGeometry.Scheme.picardClass Y (normInvertible f N.toMorphismNormMap L) hNL) +
+        (AlgebraicGeometry.Scheme.picardClass Y (normInvertible f N.toMorphismNormMap M) hNM) := by
+  have hNLNM := isInvertible_tensorSheaf Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
     (normInvertible f N.toMorphismNormMap L) (normInvertible f N.toMorphismNormMap M)
   have hLM := isInvertible_tensorSheaf X.presheaf (structureSheaf X.sheaf).property L M
-  refine Eq.trans ?_ (Y.picardClass_tensorSheaf (normInvertible f N.toMorphismNormMap L)
-    (normInvertible f N.toMorphismNormMap M) hNL hNM hNLNM).symm
-  refine (Y.picardClass_eq_iff _ _ hNLM hNLNM).mpr ⟨?_⟩
+  refine Eq.trans ?_ ((AlgebraicGeometry.Scheme.picardClass_tensorSheaf Y (normInvertible f N.toMorphismNormMap L)
+    (normInvertible f N.toMorphismNormMap M) hNL hNM hNLNM)).symm
+  refine ((AlgebraicGeometry.Scheme.picardClass_eq_iff Y _ _ hNLM hNLNM)).mpr ⟨?_⟩
   exact normInvertibleTensorIso f N
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL)
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible f M hM)
@@ -334,7 +334,7 @@ theorem picardClass_normInvertible_tensorSheaf (f : X ⟶ Y) [IsFinite f] {d : �
 @[stacks 0BCY "the homomorphism of abelian groups"]
 theorem exists_normPicardAddMonoidHom (f : X ⟶ Y) [IsFinite f] {d : ℕ}
     (N : MorphismNorm f d) :
-    ∃ F : X.picardGroup →+ Y.picardGroup,
+    ∃ F : (AlgebraicGeometry.Scheme.picardGroup X) →+ (AlgebraicGeometry.Scheme.picardGroup Y),
       ∀ (L : X.Modules) (hL : IsInvertible X.presheaf (structureSheaf X.sheaf).property L),
         F (picardClass X.presheaf (structureSheaf X.sheaf).property L hL) =
           picardClass Y.presheaf (structureSheaf Y.sheaf).property
@@ -347,9 +347,9 @@ theorem exists_normPicardAddMonoidHom (f : X ⟶ Y) [IsFinite f] {d : ℕ}
   obtain ⟨L, hL, rfl⟩ := exists_picardClass_eq X.presheaf (structureSheaf X.sheaf).property x
   obtain ⟨M, hM, rfl⟩ := exists_picardClass_eq X.presheaf (structureSheaf X.sheaf).property y
   have hLM := isInvertible_tensorSheaf X.presheaf (structureSheaf X.sheaf).property L M
-  refine Eq.trans (congrArg F (X.picardClass_tensorSheaf L M hL hM hLM)) ?_
+  refine Eq.trans (congrArg F ((AlgebraicGeometry.Scheme.picardClass_tensorSheaf X L M hL hM hLM))) ?_
   refine (hF _ hLM).trans ?_
-  refine Eq.trans ?_ (congrArg₂ (fun a b : Y.picardGroup => a + b)
+  refine Eq.trans ?_ (congrArg₂ (fun a b : (AlgebraicGeometry.Scheme.picardGroup Y) => a + b)
     (hF L hL).symm (hF M hM).symm)
   exact picardClass_normInvertible_tensorSheaf f N L M hL hM _ _ _
 

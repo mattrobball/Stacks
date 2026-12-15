@@ -33,15 +33,17 @@ given subfunctor `V₀ ⊆ Y₀` on points.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A 1-morphism `x : g⁻¹(W) ⟶ 𝒳` whose composite with `f` is the inclusion of `g⁻¹(W)` followed
 by `g`. -/
@@ -137,7 +139,7 @@ theorem HasSectionCoverOver.hasProperCompactifiableCover {Y : (BigFppfOver B S h
 
 /-- **Two 2-isomorphic 1-morphisms into the algebraic stack of an algebraic space are equal**:
 the category attached to a presheaf of sets has no non-identity vertical morphisms. -/
-theorem _root_.AlgebraicGeometry.Stack.eq_of_iso_algebraicSpaceStack
+theorem _root_.Stacks.AlgebraicGeometry.Stack.eq_of_iso_algebraicSpaceStack
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hT : IsAlgebraicSpace B S hS T}
     {a b : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS T hT} (e : a ≅ b) : a = b :=
@@ -146,3 +148,4 @@ theorem _root_.AlgebraicGeometry.Stack.eq_of_iso_algebraicSpaceStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

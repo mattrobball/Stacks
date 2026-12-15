@@ -37,24 +37,26 @@ a contradiction.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Essential surjectivity of the functor of Tag 0BTI along a surjective integral morphism,
 from the single step of the Noetherian induction.** The step is: over an affine Noetherian base,
 along a finite surjective morphism, a quasi-compact separated étale descent datum effective over
 a proper open of the base is effective over some open not contained in it. -/
 theorem essSurj_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
-    (H : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-        IsSeparated D.over.hom → ∀ U₀ : T.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
+    (H : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+        AlgebraicGeometry.IsSeparated D.over.hom → ∀ U₀ : T.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
           ∃ U : T.Opens, (D.baseDatum U).IsEtaleEffective ∧ ¬ U ≤ U₀)
-    {S X : Scheme.{u}} (f : X ⟶ S) [Surjective f] [IsIntegralHom f] :
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] :
     (quasiCompactSeparatedEtaleDescentFunctor f).EssSurj :=
   essSurj_quasiCompactSeparatedEtaleDescentFunctor f <|
     qcSepEtaleEffective_of_forall_isNoetherian_isFinite f fun T Y g hT hTN hg hgs ↦
@@ -64,11 +66,11 @@ theorem essSurj_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
 `essSurj_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le`, the functor of Tag 0BTI
 along a surjective integral morphism is an equivalence. -/
 theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
-    (H : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-        IsSeparated D.over.hom → ∀ U₀ : T.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
+    (H : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+        AlgebraicGeometry.IsSeparated D.over.hom → ∀ U₀ : T.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
           ∃ U : T.Opens, (D.baseDatum U).IsEtaleEffective ∧ ¬ U ≤ U₀)
-    {S X : Scheme.{u}} (f : X ⟶ S) [Surjective f] [IsIntegralHom f] :
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] :
     (quasiCompactSeparatedEtaleDescentFunctor f).IsEquivalence :=
   have := essSurj_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le H f
   isEquivalence_quasiCompactSeparatedEtaleDescentFunctor f
@@ -76,3 +78,4 @@ theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
 end AlgebraicGeometry
 
 end
+end Stacks

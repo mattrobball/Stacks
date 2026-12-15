@@ -68,7 +68,8 @@ unavailable at this size.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -202,7 +203,7 @@ variable {C : Type*} [Category C] [HasPullbacks C] {J : Type*} [Category J]
 /-- The transition morphism between relative squares induced by a morphism of the index
 category. -/
 @[reducible] noncomputable def squareMap {i j : J} (α : i ⟶ j) :
-    pullback (t.app i) (t.app i) ⟶ pullback (t.app j) (t.app j) :=
+    Limits.pullback (t.app i) (t.app i) ⟶ Limits.pullback (t.app j) (t.app j) :=
   pullback.lift (pullback.fst (t.app i) (t.app i) ≫ D.map α)
     (pullback.snd (t.app i) (t.app i) ≫ D.map α) (by
       rw [Category.assoc, Category.assoc, show D.map α ≫ t.app j = t.app i by simp]
@@ -225,7 +226,7 @@ lemma squareMap_snd {i j : J} (α : i ⟶ j) :
 /-- The inverse system of relative squares of a system over a fixed base: at `i` it is the
 fibre product of the structure morphism at `i` with itself. -/
 @[reducible] noncomputable def squareDiagram : J ⥤ C where
-  obj i := pullback (t.app i) (t.app i)
+  obj i := Limits.pullback (t.app i) (t.app i)
   map α := squareMap t α
   map_id i := by apply pullback.hom_ext <;> simp
   map_comp α β := by apply pullback.hom_ext <;> simp
@@ -244,7 +245,7 @@ fibre product of the structure morphism at `i` with itself. -/
 stage of the system. -/
 @[reducible] noncomputable def squareLift (c : Cone D) (f : c.pt ⟶ B)
     (hf : ∀ i, c.π.app i ≫ t.app i = f) (i : J) :
-    pullback f f ⟶ pullback (t.app i) (t.app i) :=
+    Limits.pullback f f ⟶ Limits.pullback (t.app i) (t.app i) :=
   pullback.lift (pullback.fst f f ≫ c.π.app i) (pullback.snd f f ≫ c.π.app i)
     (by rw [Category.assoc, Category.assoc, hf i]; exact pullback.condition)
 
@@ -270,7 +271,7 @@ lemma squareLift_snd (c : Cone D) (f : c.pt ⟶ B)
 squares. -/
 @[reducible] noncomputable def squareCone (c : Cone D) (f : c.pt ⟶ B)
     (hf : ∀ i, c.π.app i ≫ t.app i = f) : Cone (squareDiagram t) where
-  pt := pullback f f
+  pt := Limits.pullback f f
   π :=
     { app := fun i => squareLift t c f hf i
       naturality := fun i j α => by
@@ -514,7 +515,7 @@ theorem isVSheaf_of_isSheafFor_vCovering_of_isLimitPreserving (F : Scheme.{u}ᵒ
     have h := hH Y (ULift.{max u v} Unit) (fun _ ↦ D.obj i) (fun _ ↦ t.app i)
       (fun _ ↦ hlfp i) (isVCovering_const_of_isVCovering (t.app i) (hV i) _)
     rwa [ofArrows_const_eq_singleton] at h
-  have hsqaff : ∀ i, IsAffine (pullback (t.app i) (t.app i)) := by
+  have hsqaff : ∀ i, IsAffine (Limits.pullback (t.app i) (t.app i)) := by
     intro i
     have hYa : IsAffine (((Functor.const J).obj Y).obj i) := hY
     infer_instance
@@ -538,3 +539,4 @@ theorem isVSheaf_of_isSheafFor_vCovering_of_isLimitPreserving (F : Scheme.{u}ᵒ
 end Criterion
 
 end AlgebraicGeometry
+end Stacks

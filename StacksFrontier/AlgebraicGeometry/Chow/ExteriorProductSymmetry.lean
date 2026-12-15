@@ -71,7 +71,7 @@ a point `z` of `X ×_S Y` is the coefficient of `β × α` at the image of `z` u
 `X ×_S Y ≅ Y ×_S X` exchanging the two factors. -/
 theorem exteriorProductCoeff_pullbackSymmetry_hom (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n m : ℤ)
-    (α : CycleGroup C sX n) (β : CycleGroup C sY m) (z : (pullback sX sY : Scheme.{u})) :
+    (α : CycleGroup C sX n) (β : CycleGroup C sY m) (z : (Limits.pullback sX sY : Scheme.{u})) :
     exteriorProductCoeff C sY sX m n β α ((pullbackSymmetry sX sY).hom.base z) =
       exteriorProductCoeff C sX sY n m α β z := by
   have h := exteriorProductCoeff_pullbackSymmetry C sX sY n m α β
@@ -116,7 +116,7 @@ theorem val_properPushforward_pullbackSymmetry_exteriorProduct (C : ChowSituatio
 pushforward of the exterior product `α × β` along the isomorphism `X ×_S Y ≅ Y ×_S X` exchanging
 the two factors is the exterior product `β × α`, read in degree `n + m`. -/
 theorem chowPushforwardOfIso_pullbackSymmetry_chowExteriorProduct_tmul (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (n m : ℤ) (α : chowGroup C sX n) (β : chowGroup C sY m) :
@@ -140,7 +140,7 @@ pushforward of its exterior product along the isomorphism `X ×_S Y ≅ Y ×_S X
 factors is the exterior product of its image in `CH_m(Y) ⊗ CH_n(X)` under the exchange of the
 tensor factors, read in degree `n + m`. -/
 theorem chowPushforwardOfIso_pullbackSymmetry_chowExteriorProduct (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (n m : ℤ) (t : chowGroup C sX n ⊗[ℤ] chowGroup C sY m) :
@@ -161,7 +161,7 @@ isomorphism `X ×_S Y ≅ Y ×_S X` exchanging the two factors is the exchange o
 followed by the exterior product `CH_m(Y) ⊗ CH_n(X) ⟶ CH_{m+n}(Y ×_S X)` and the identification of
 degrees `m + n = n + m`. -/
 theorem chowPushforwardOfIso_pullbackSymmetry_comp_chowExteriorProduct (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (n m : ℤ) :

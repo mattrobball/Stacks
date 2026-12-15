@@ -42,7 +42,8 @@ quasi-separated algebraic space does ([Stacks, Tag 073E]) — so
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 open Stacks.Cohomology.SiteModules
 
 attribute [local instance] HasDerivedCategory.standard
@@ -70,8 +71,9 @@ theorem presheafToSheaf_map_comp_counit_of_comp_eq {P P' : Cᵒᵖ ⥤ A} {G G' 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {A : Type u} [CommRing A]
   (φ : A →+* RingCat.sectionsSubring
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
@@ -172,7 +174,7 @@ abbrev cohomologySectionsTensor (F : Modules.{u, u} B S hS X.obj X.property) (p 
 
 /-- On a quasi-compact and quasi-separated algebraic space, `N ↦ H^p(X, ℱ ⊗_A N)` commutes with
 filtered colimits: `ℱ ⊗_A N` does, and so does cohomology ([Stacks, Tag 073E]). -/
-theorem preservesFilteredColimits_cohomologySectionsTensor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesFilteredColimits_cohomologySectionsTensor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (p : ℕ) :
     PreservesFilteredColimitsOfSize.{u, u} (cohomologySectionsTensor B S hS X φ F p) := by
@@ -190,15 +192,16 @@ tensor products**: for a flat `A`-module `N` the comparison
 `N ⊗_A H^p(X, ℱ ⊗_A A) ⟶ H^p(X, ℱ ⊗_A N)` is bijective.  Here `A` acts on `H^p(X, ℱ ⊗_A A)` by
 functoriality, and `ℱ ⊗_A A` is `ℱ` (`sectionsTensorSheafUnitIso`). -/
 theorem bijective_tensorUnitComparison_cohomologySectionsTensor
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (p : ℕ) (N : ModuleCat.{u} A) [Module.Flat A N] :
-    letI := Functor.unitObjModule.{u + 1, u} (cohomologySectionsTensor B S hS X φ F p)
-    Function.Bijective (Functor.tensorUnitComparison.{u + 1, u}
+    letI := CategoryTheory.Functor.unitObjModule.{u + 1, u} (cohomologySectionsTensor B S hS X φ F p)
+    Function.Bijective (CategoryTheory.Functor.tensorUnitComparison.{u + 1, u}
       (cohomologySectionsTensor B S hS X φ F p)
-      (fun a x => (Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) N) := by
+      (fun a x => (CategoryTheory.Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) N) := by
   have := preservesFilteredColimits_cohomologySectionsTensor B S hS X φ hZ hqc hqs F p
-  let := Functor.unitObjModule.{u + 1, u} (cohomologySectionsTensor B S hS X φ F p)
-  exact Functor.bijective_tensorUnitComparison_of_flat.{u + 1, u} _ _ N
+  let := CategoryTheory.Functor.unitObjModule.{u + 1, u} (cohomologySectionsTensor B S hS X φ F p)
+  exact CategoryTheory.Functor.bijective_tensorUnitComparison_of_flat.{u + 1, u} _ _ N
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -65,17 +65,19 @@ canonical; at `n = 1` it is `IsLocalRing.CotangentSpace`, which carries one.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Ample Stacks.RelativeVeryAmple
-open IsLocalRing (CotangentSpace ResidueField maximalIdeal residue)
+open _root_.IsLocalRing (CotangentSpace ResidueField maximalIdeal residue)
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -104,25 +106,25 @@ theorem finrank_cohomologyOverField_curveTwistSheaf_one (n : ℕ) :
 private theorem appTop_exceptionalDivisorToCentre_eq_appLE :
     (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appTop =
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤ (by simp) := by
-  simpa [Scheme.Hom.appTop] using
-    (Scheme.Hom.app_eq_appLE
+  simpa [AlgebraicGeometry.Scheme.Hom.appTop] using
+    (AlgebraicGeometry.Scheme.Hom.app_eq_appLE
       (f := exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-      (U := (⊤ : (Spec (.of (ResidueField S.A))).Opens)))
+      (U := (⊤ : (AlgebraicGeometry.Spec (.of (ResidueField S.A))).Opens)))
 
 /-- **The two scalar maps `A ⟶ Γ(E, 𝒪_E)` and `κ ⟶ Γ(E, 𝒪_E)` are compatible with the residue
 map.** -/
 theorem globalFunctionsCurve_eq_comp_residue :
-    ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
         (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop).hom =
-      (((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
           (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤
             (by simp)).hom).comp (residue S.A) := by
-  have hsq : (Scheme.ΓSpecIso (.of S.A)).inv ≫
+  have hsq : (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
         (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop =
       CommRingCat.ofHom (residue S.A) ≫
-        ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
           (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appTop) := by
-    rw [Scheme.Hom.comp_appTop, ← Category.assoc,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc,
       residue_comp_globalSections_exceptionalDivisorToCentre S]
   rw [← appTop_exceptionalDivisorToCentre_eq_appLE S]
   exact congrArg CommRingCat.Hom.hom hsq
@@ -140,17 +142,17 @@ theorem finrank_cohomologyOverField_curveTwistSheaf_zero (n : ℕ)
         (curveTwistSheaf S.A (n : ℤ)) 0) =
       Module.finrank (ResidueField S.A) Q := by
   let : Module S.A Γ(curveTwistSheaf S.A (n : ℤ), ⊤) :=
-    Module.compHom _ ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+    Module.compHom _ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
       (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop).hom
   let : Module (ResidueField S.A) Γ(curveTwistSheaf S.A (n : ℤ), ⊤) :=
-    Module.compHom _ ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+    Module.compHom _ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤ (by simp)).hom
   let : IsScalarTower S.A (ResidueField S.A) Γ(curveTwistSheaf S.A (n : ℤ), ⊤) :=
     IsScalarTower.of_algebraMap_smul fun a x => by
-      change ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
           (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤
             (by simp)).hom (residue S.A a) • x =
-        ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
           (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop).hom a • x
       exact congrArg (fun z => z • x)
         (DFunLike.congr_fun (globalFunctionsCurve_eq_comp_residue S) a).symm
@@ -184,7 +186,7 @@ private theorem finrank_restrictScalars_eq_one {k R : Type u} [Field k] [CommRin
 /-- The exceptional curve is proper over the residue field, by clause (1) of
 [Stacks, Tag 0B63]. -/
 local instance isProper_exceptionalCurveToCentre (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint A)) :=
+    [IsNoetherianRing A] : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint A)) :=
   isProper_exceptionalDivisorToCentre_residuePoint A
 
 /-- `𝒪_E(n)` is invertible, in the spelling `AlgebraicGeometry.invertibleCurveDegree` takes:
@@ -206,7 +208,7 @@ theorem finrank_cohomologyOverField_unit_zero :
       (SheafOfModules.unit (exceptionalCurve S.A).ringCatSheaf) 0) = 1 := by
   have := isIso_globalSections_exceptionalDivisorToCentre_residuePoint S
   have hbij : Function.Bijective
-      ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤ (by simp)).hom := by
     rw [← appTop_exceptionalDivisorToCentre_eq_appLE S]
     exact ConcreteCategory.bijective_of_isIso _
@@ -360,3 +362,4 @@ theorem two_le_invertibleCurveDegree_curveTwistSheaf_one
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

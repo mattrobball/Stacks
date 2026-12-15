@@ -48,7 +48,8 @@ halves of `familyPlusEquiv`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory
 
@@ -195,7 +196,7 @@ private lemma familyMatchingFamily_apply_of_eq
   exact familyMatchingFamily_factor J F U E s i a
 
 def coverHomOfHomOver {E G : J.toPrecoverage.ZeroHypercover.{u} U}
-    (φ : E.toPreZeroHypercover.HomOver G.toPreZeroHypercover (𝟙 U)) :
+    (φ : (PreZeroHypercover.HomOver E.toPreZeroHypercover G.toPreZeroHypercover (𝟙 U))) :
     familyCover J U E ⟶ familyCover J U G :=
   homOfLE (fun V f hf ↦ by
     obtain ⟨i, a, rfl⟩ :=
@@ -209,7 +210,7 @@ def coverHomOfHomOver {E G : J.toPrecoverage.ZeroHypercover.{u} U}
 
 lemma familyMatchingFamily_refine
     {E G : J.toPrecoverage.ZeroHypercover.{u} U}
-    (φ : E.toPreZeroHypercover.HomOver G.toPreZeroHypercover (𝟙 U))
+    (φ : (PreZeroHypercover.HomOver E.toPreZeroHypercover G.toPreZeroHypercover (𝟙 U)))
     (s : PreZeroHypercover.H0 F G.toPreZeroHypercover) :
     (familyMatchingFamily (J := J) (F := F) (U := U) G s).refine
         (coverHomOfHomOver J U φ) =
@@ -250,7 +251,7 @@ lemma familyMatchingFamily_meqToH0
 
 noncomputable def homOverOfCoverHom {E G : J.toPrecoverage.ZeroHypercover.{u} U}
     (e : familyCover J U E ⟶ familyCover J U G) :
-    E.toPreZeroHypercover.HomOver G.toPreZeroHypercover (𝟙 U) := by
+    (PreZeroHypercover.HomOver E.toPreZeroHypercover G.toPreZeroHypercover (𝟙 U)) := by
   let witnesses (i : E.toPreZeroHypercover.I₀) :=
     (Sieve.mem_ofArrows_iff G.toPreZeroHypercover.X G.toPreZeroHypercover.f _).1
       ((leOfHom e) _ (PreZeroHypercover.sieve₀_f E.toPreZeroHypercover i))
@@ -280,7 +281,7 @@ private lemma familyPlusRelated_toPlusEq
 def coverHomOfHomOverBase {V : C} (f : V ⟶ U)
     {E : J.toPrecoverage.ZeroHypercover.{u} U}
     {G : J.toPrecoverage.ZeroHypercover.{u} V}
-    (φ : G.toPreZeroHypercover.HomOver E.toPreZeroHypercover f) :
+    (φ : (PreZeroHypercover.HomOver G.toPreZeroHypercover E.toPreZeroHypercover f)) :
     familyCover J V G ⟶ (J.pullback f).obj (familyCover J U E) :=
   homOfLE (fun T g hg => by
     obtain ⟨i, a, hgf⟩ :=
@@ -293,7 +294,7 @@ def coverHomOfHomOverBase {V : C} (f : V ⟶ U)
 lemma familyMatchingFamily_pullback_refine {V : C} (f : V ⟶ U)
     {E : J.toPrecoverage.ZeroHypercover.{u} U}
     {G : J.toPrecoverage.ZeroHypercover.{u} V}
-    (φ : G.toPreZeroHypercover.HomOver E.toPreZeroHypercover f)
+    (φ : (PreZeroHypercover.HomOver G.toPreZeroHypercover E.toPreZeroHypercover f))
     (s : PreZeroHypercover.H0 F E.toPreZeroHypercover) :
     ((familyMatchingFamily J F U E s).pullback f).refine
         (coverHomOfHomOverBase (J := J) (U := U) f φ) =
@@ -332,7 +333,7 @@ private lemma familyPlusRelated_of_refine_eq (a b : FamilyPlusRepresentative J F
   let φ := homOverOfCoverHom (J := J) (U := U) h₁'
   let ψ := homOverOfCoverHom (J := J) (U := U) h₂'
   have key : ∀ (c : FamilyPlusRepresentative J F U) (h : W ⟶ familyCover J U c.1)
-      (χ : H.toPreZeroHypercover.HomOver c.1.toPreZeroHypercover (𝟙 U)) (i : H.I₀),
+      (χ : (PreZeroHypercover.HomOver H.toPreZeroHypercover c.1.toPreZeroHypercover (𝟙 U))) (i : H.I₀),
       (familyMatchingFamily J F U c.1 c.2).refine h
         ⟨_, H.toPreZeroHypercover.f i, hW ▸ PreZeroHypercover.sieve₀_f H.toPreZeroHypercover i⟩ =
       familyMatchingFamily J F U H (PreZeroHypercover.H0.mapOver F χ c.2)
@@ -410,3 +411,4 @@ noncomputable instance familyPlusValueSmall : Small.{u} (FamilyPlusValue J F U) 
   Small.mk' (familyPlusEquiv J F U)
 
 end CategoryTheory
+end Stacks

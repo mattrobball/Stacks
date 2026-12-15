@@ -65,7 +65,7 @@ is compatible with the identifications `H⁰(P[0]) ≅ P` and `F(P)[0] ≅ F(P[0
 lemma homologyMap_mapCochainComplexSingleFunctor_hom_app (P : A) :
     HomologicalComplex.homologyMap ((F.mapCochainComplexSingleFunctor 0).hom.app P) 0 ≫
         (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 (F.obj P)).hom =
-      (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) 0).hom.app
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) 0)).hom.app
           ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj P) ≫
         F.map (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 P).hom := by
   refine (cancel_epi (((CochainComplex.singleFunctor A 0 ⋙
@@ -90,7 +90,7 @@ lemma homologyMap_mapCochainComplexSingleFunctor_hom_app (P : A) :
         F.map (singleObjHomologySelfIso (ComplexShape.up ℤ) 0 P).hom) =
       ((((single A (ComplexShape.up ℤ) 0).obj P).sc 0).map F).iCycles ≫
         F.map (singleObjXSelf (ComplexShape.up ℤ) 0 P).hom := by
-    rw [ShortComplex.homologyπ_comp_mapHomologyIso_hom_assoc]
+    rw [CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom_assoc]
     exact (congrArg (_ ≫ ·) ((F.map_comp _ _).symm.trans
       ((congrArg F.map (homologyπ_single_hom_self P)).trans
         (F.map_comp _ _)))).trans (ShortComplex.mapCyclesIso_hom_iCycles_assoc _ _ _)
@@ -111,7 +111,7 @@ compatible with `F(P)[0] ≅ F(P[0])` and the identifications `H⁰(Q[0]) ≅ Q`
 lemma homology_map_mapDerivedCategorySingleFunctor_hom_app (P : A) :
     (DerivedCategory.homologyFunctor B 0).map ((F.mapDerivedCategorySingleFunctor 0).hom.app P) ≫
         (DerivedCategory.singleFunctorCompHomologyFunctorIso B 0).hom.app (F.obj P) =
-      (F.mapDerivedCategoryHomologyIso 0).hom.app ((DerivedCategory.singleFunctor A 0).obj P) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F 0)).hom.app ((DerivedCategory.singleFunctor A 0).obj P) ≫
         F.map ((DerivedCategory.singleFunctorCompHomologyFunctorIso A 0).hom.app P) := by
   have h5 := homologyMap_mapCochainComplexSingleFunctor_hom_app F P
   have h6 := DerivedCategory.homologyFunctorFactors_hom_naturality
@@ -124,7 +124,7 @@ lemma homology_map_mapDerivedCategorySingleFunctor_hom_app (P : A) :
       Iso.hom_inv_id_app_assoc]
   rw [hκ, Stacks.TopSingleProjection.singleFunctorCompHomologyFunctorIso_hom_app (F.obj P) 0,
     Stacks.TopSingleProjection.singleFunctorCompHomologyFunctorIso_hom_app P 0]
-  change _ = (F.mapDerivedCategoryHomologyIso 0).hom.app (DerivedCategory.Q.obj
+  change _ = ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F 0)).hom.app (DerivedCategory.Q.obj
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj P)) ≫
     F.map ((DerivedCategory.homologyFunctorFactors A 0).hom.app
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj P) ≫

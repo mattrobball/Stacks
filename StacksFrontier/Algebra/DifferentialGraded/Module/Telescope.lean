@@ -34,10 +34,11 @@ is `DifferentialGradedModule.PropertyPFiltration`.
   sequences
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Stacks.DifferentialGraded
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -413,3 +414,4 @@ theorem exists_telescope_of_propertyPFiltration {P : DifferentialGradedModule.{u
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -21,13 +21,15 @@ out by `I ⊔ J`, and as the closed subscheme of `D₁` cut out by the inverse i
   `J.comap I.subschemeι` forward along the closed immersion of `I` gives `I ⊔ J`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}}
 
@@ -38,13 +40,13 @@ isomorphic over `D₁`. -/
 def supComapSubschemeIso (I J : X.IdealSheafData) :
     (I ⊔ J).subscheme ≅ (J.comap I.subschemeι).subscheme :=
   haveI : IsIso (IsClosedImmersion.lift (J.comap I.subschemeι).subschemeι
-      (inclusion (le_sup_left : I ≤ I ⊔ J))
+      (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J))
       (((J.comap I.subschemeι).ker_subschemeι.trans
         (ker_inclusion_le_sup_left I J).symm).le)) :=
     IsClosedImmersion.isIso_lift _ _
       ((J.comap I.subschemeι).ker_subschemeι.trans (ker_inclusion_le_sup_left I J).symm)
   asIso (IsClosedImmersion.lift (J.comap I.subschemeι).subschemeι
-    (inclusion (le_sup_left : I ≤ I ⊔ J))
+    (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J))
     (((J.comap I.subschemeι).ker_subschemeι.trans
       (ker_inclusion_le_sup_left I J).symm).le))
 
@@ -54,7 +56,7 @@ of the first. -/
 @[reassoc]
 theorem supComapSubschemeIso_hom_subschemeι (I J : X.IdealSheafData) :
     (supComapSubschemeIso I J).hom ≫ (J.comap I.subschemeι).subschemeι =
-      inclusion (le_sup_left : I ≤ I ⊔ J) :=
+      Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) :=
   IsClosedImmersion.lift_fac _ _ _
 
 /-- **Restricting an ideal to a closed subscheme and pushing the result back out gives the
@@ -69,9 +71,10 @@ theorem map_comap_subschemeι (I J : X.IdealSheafData) :
           (J.comap I.subschemeι).subschemeι ≫ I.subschemeι).ker :=
         (Scheme.Hom.ker_comp_of_isIso _ _).symm
     _ = (I ⊔ J).subschemeι.ker := by
-        rw [← Category.assoc, supComapSubschemeIso_hom_subschemeι, inclusion_subschemeι]
+        rw [← Category.assoc, supComapSubschemeIso_hom_subschemeι, Scheme.IdealSheafData.inclusion_subschemeι]
     _ = I ⊔ J := (I ⊔ J).ker_subschemeι
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

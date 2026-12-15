@@ -74,15 +74,17 @@ No `@[stacks]` attribute is claimed.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation.Restriction
@@ -203,10 +205,10 @@ four compatibilities, of which exactly one is proved in the tree:
   So what still blocks the assembly here is only the assembly itself, not this step. -/
 def IsActionSectionRestrictionNatural
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) : Prop :=
   ∀ g : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart),
     actionSectionEquiv C S hS R.presentation hw hv
@@ -227,10 +229,10 @@ one thing this needs beyond what is proved is
 `AlgebraicGeometry.Space.ChartLiftPresentation.Restriction.IsActionSectionRestrictionNatural`. -/
 theorem map_translateActionSection_actionSectionEquiv
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (hnat : R.IsActionSectionRestrictionNatural (Z := Z) (a := a) hw hv)
     (g : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart)) :
@@ -248,3 +250,4 @@ end ChartLiftPresentation.Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

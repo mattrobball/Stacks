@@ -33,7 +33,7 @@ universe u
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 
@@ -68,7 +68,7 @@ end Stacks.ModuleSkyscraper
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable {X : Scheme.{u}} (x : X)
 

@@ -50,6 +50,7 @@ to the counit of that equivalence.
 * [Stacks Project, Tag 09TP](https://stacks.math.columbia.edu/tag/09TP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance]
@@ -57,13 +58,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Represented
 
@@ -102,7 +104,7 @@ end Represented
 section Chart
 
 variable {X : AlgebraicSpaces B S hS} {𝓖 𝓕 : Modules.{u, u} B S hS X.obj X.property} (u : 𝓖 ⟶ 𝓕)
-  [h𝓖 : 𝓖.IsQuasicoherentOnSite] [h𝓕 : 𝓕.IsQuasicoherentOnSite]
+  [h𝓖 : (SheafOfModules.IsQuasicoherentOnSite 𝓖)] [h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)]
   {U : BigFppfOver B S hS} (w : yoneda.obj U ⟶ X.obj)
 
 /-- The scheme point `w`, as a morphism of algebraic spaces. -/
@@ -111,7 +113,7 @@ abbrev chartSpaceMap :
   ObjectProperty.homMk w
 
 /-- The pullback of a quasi-coherent module along `w`, as a quasi-coherent module on `h_U`. -/
-def chartPullbackQcoh (𝓜 : Modules.{u, u} B S hS X.obj X.property) [𝓜.IsQuasicoherentOnSite] :
+def chartPullbackQcoh (𝓜 : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite 𝓜)] :
     QuasicoherentSheaves.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
   ⟨(modulePullback B S hS (chartSpaceMap w)).obj 𝓜,
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ 𝓜 ‹_›⟩
@@ -171,7 +173,7 @@ theorem exists_factor_surjectivityLocus_iff_range_subset
     (∃ k : yoneda.obj U' ⟶ (surjectivityLocus u).toFunctor,
         k ≫ (surjectivityLocus u).ι = yoneda.map r ≫ w) ↔
       Set.range ((BigFppfOver.toScheme B S hS).map r) ⊆
-        (_root_.SheafOfModules.supp (cokernel (chartPullbackSchemeMap u w)))ᶜ := by
+        (SheafOfModules.supp (cokernel (chartPullbackSchemeMap u w)))ᶜ := by
   /- The factorization is surjectivity of `(r ≫ w)^*u` (Stacks 09TP at the scheme point), which
   is surjectivity of `h_r^*(w^*u)`, hence of `h_r^*(ε^*φ)`, hence — `ε^*` commuting with pullback
   naturally — of `ε^*(r^*φ)`, hence of `r^*φ`; and `r^*φ` is surjective exactly off the inverse
@@ -214,7 +216,7 @@ theorem exists_factor_surjectivityLocus_iff_range_subset
       ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).map
         (chartPullbackSchemeMap u w)))
     ((representedAssociatedModule B S hS U' (isAlgebraicSpace_yoneda B S hS U')).map
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
           (chartPullbackSchemeMap u w)))
     ((representedAssociatedModulePullbackFunctorIso B S hS r).app _)
     ((representedAssociatedModulePullbackFunctorIso B S hS r).app _)
@@ -225,7 +227,7 @@ theorem exists_factor_surjectivityLocus_iff_range_subset
   have h₄ := epi_representedAssociatedModule_map_iff U'
     (Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _)
     (Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _)
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
         (chartPullbackSchemeMap u w))
   have h₅ := Scheme.Modules.epi_pullback_map_iff_range_subset (chartPullbackSchemeMap u w)
     ((BigFppfOver.toScheme B S hS).map r)
@@ -236,3 +238,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

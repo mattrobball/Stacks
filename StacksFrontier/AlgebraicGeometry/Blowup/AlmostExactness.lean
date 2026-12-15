@@ -59,10 +59,11 @@ module, `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_natural`.
 * [Stacks Project, Tag 0GA8](https://stacks.math.columbia.edu/tag/0GA8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct ChangeOfRings
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct ChangeOfRings
 
 namespace AlgebraicGeometry
 
@@ -477,3 +478,4 @@ public theorem exceptionalIdeal_pow_le_annihilator_kernel
 end AlgebraicGeometry
 
 end
+end Stacks

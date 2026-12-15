@@ -41,9 +41,10 @@ For `H` the terminal presheaf this is
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -214,3 +215,4 @@ structure morphism of the base of `Z` together with the section `Z` names. -/
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

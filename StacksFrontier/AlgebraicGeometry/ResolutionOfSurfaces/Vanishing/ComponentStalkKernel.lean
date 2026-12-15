@@ -37,13 +37,15 @@ No `@[stacks]` attribute is placed here: these are steps of the proof of [Stacks
 * [Stacks Project, Tag 0AXA](https://stacks.math.columbia.edu/tag/0AXA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.VanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (V : VanishingSituation.{u})
 
@@ -63,7 +65,7 @@ component. -/
 theorem mem_support_componentι (i : Fin V.numberOfComponents) (y : componentScheme V i) :
     componentι V i y ∈ (componentIdeal V i).support := by
   have h : componentι V i y ∈ Set.range (componentIdeal V i).subschemeι := ⟨y, rfl⟩
-  rwa [Scheme.IdealSheafData.range_subschemeι] at h
+  rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at h
 
 /-- **Near a point of `C_i` on no other component, a closed subscheme contained in the special
 fibre lies inside `C_i`**: there is an affine open around the point meeting the support only in
@@ -90,13 +92,13 @@ radical of the ideal of `I`. -/
 theorem ideal_componentIdeal_le_radical (I : V.X.IdealSheafData) (i : Fin V.numberOfComponents)
     (U : V.X.affineOpens) (hU : (I.support : Set V.X) ∩ U.val ⊆ componentInSource V i) :
     (componentIdeal V i).ideal U ≤ (I.ideal U).radical := by
-  rw [Scheme.IdealSheafData.vanishingIdeal_ideal,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal,
     ← PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical]
   refine PrimeSpectrum.vanishingIdeal_anti_mono fun p hp => ?_
   have h1 : U.property.fromSpec p ∈ V.X.zeroLocus (U := U.val) (I.ideal U) ∩ U.val := by
     rw [← U.property.fromSpec_image_zeroLocus]
     exact ⟨p, hp, rfl⟩
-  rw [← Scheme.IdealSheafData.coe_support_inter] at h1
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.coe_support_inter] at h1
   change U.property.fromSpec p ∈ (componentClosed V i : Set V.X)
   rw [coe_componentClosed]
   exact hU h1
@@ -126,13 +128,13 @@ ideal. -/
 theorem ker_stalkMap_componentι_le_radical_stalkIdeal (I : V.X.IdealSheafData)
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) (i : Fin V.numberOfComponents)
     (y : componentScheme V i) (hy : ∀ j, j ≠ i → componentι V i y ∉ componentInSource V j) :
-    RingHom.ker ((componentι V i).stalkMap y).hom ≤ (I.stalkIdeal (componentι V i y)).radical := by
+    RingHom.ker ((componentι V i).stalkMap y).hom ≤ ((Scheme.IdealSheafData.stalkIdeal I (componentι V i y))).radical := by
   by_cases hx : componentι V i y ∈ I.support
   · have he : Stacks.AlgebraicGeometry.stalkIdeal I (componentι V i y) hx =
-        I.stalkIdeal (componentι V i y) :=
-      I.ker_stalkMap_subschemeι (⟨componentι V i y, hx⟩ : I.subscheme)
+        (Scheme.IdealSheafData.stalkIdeal I (componentι V i y)) :=
+      (Scheme.IdealSheafData.ker_stalkMap_subschemeι I (⟨componentι V i y, hx⟩ : I.subscheme))
     exact he ▸ ker_stalkMap_componentι_le_radical V I hZs i y hy hx
-  · rw [I.stalkIdeal_eq_top_of_notMem_support hx, Ideal.radical_top]
+  · rw [(Scheme.IdealSheafData.stalkIdeal_eq_top_of_notMem_support I hx), Ideal.radical_top]
     exact le_top
 
 /-- **The ideal of `C_i` in a local ring of `X` at a point of `C_i` is nonzero**: otherwise the
@@ -153,22 +155,22 @@ theorem ker_stalkMap_componentι_ne_bot (i : Fin V.numberOfComponents) (y : comp
     refine eq_bot_iff.mpr fun a ha => ?_
     have hmem : (V.X.presheaf.germ U _ hxU).hom a ∈ (⊥ : Ideal _) :=
       h0 ▸ Ideal.mem_map_of_mem _ ha
-    exact (map_eq_zero_iff _ (germ_injective_of_isIntegral V.X _ hxU)).mp hmem
+    exact (map_eq_zero_iff _ (AlgebraicGeometry.germ_injective_of_isIntegral V.X _ hxU)).mp hmem
   have hgen : genericPoint V.X ∈ U :=
     ((genericPoint_spec V.X).mem_open_set_iff U.is_open').mpr ⟨_, Set.mem_univ _, hxU⟩
   have hsupp : genericPoint V.X ∈ (componentIdeal V i).support := by
-    refine (Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hgen).mpr ?_
-    rw [Scheme.mem_zeroLocus_iff]
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hgen).mpr ?_
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
     intro a ha
     rw [hbot] at ha
-    rw [show a = 0 from ha, Scheme.basicOpen_zero]
+    rw [show a = 0 from ha, AlgebraicGeometry.Scheme.basicOpen_zero]
     exact fun h => h
   have hsupp' : genericPoint V.X ∈ ((componentIdeal V i).support : Set V.X) := hsupp
   rw [coe_support_componentIdeal] at hsupp'
   obtain ⟨p, -, hp⟩ := hsupp'
   have hfp : V.f (genericPoint V.X) = V.closedPoint := by
     have h : genericPoint V.X ∈ Set.range (V.f.fiberι V.closedPoint) := ⟨p, hp⟩
-    rwa [Scheme.Hom.range_fiberι] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at h
   rw [IsBirational.genericPoint_eq V.f V.modification.isBirational] at hfp
   exact V.genericPoint_base_ne_closedPoint hfp
 
@@ -181,3 +183,4 @@ instance isPrime_ker_stalkMap_componentι (i : Fin V.numberOfComponents)
 end AlgebraicGeometry.VanishingSituation
 
 end
+end Stacks

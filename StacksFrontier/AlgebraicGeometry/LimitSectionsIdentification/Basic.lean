@@ -151,7 +151,7 @@ theorem schemesOverBase_map {T T' : Idx.{u}} (f : T ⟶ T') :
 def transSections {T T' : Idx.{u}} (f : T ⟶ T') :
     Γ((Scheme.Modules.pullback (Spec.map (stageHom T))).obj (structSheaf baseRing.{u}), ⊤) ⟶
       Γ((Scheme.Modules.pullback (Spec.map (stageHom T'))).obj (structSheaf baseRing.{u}), ⊤) :=
-  pullbackSectionsMap (structSheaf baseRing.{u})
+  AlgebraicGeometry.pullbackSectionsMap (structSheaf baseRing.{u})
     (X := Over.mk (Spec.map (stageHom T'))) (Y := Over.mk (Spec.map (stageHom T)))
     (overHom (Spec.map (stageHom T)) (transHom f) (Spec.map (stageHom T')) (trans_w f))
 
@@ -186,8 +186,8 @@ instance isQuasicoherent_structSheaf_collapse :
   inferInstanceAs ((structSheaf baseRing.{u}).IsQuasicoherent)
 
 /-- The presheaf of Tag 03DS for the structure sheaf of the base stage. -/
-abbrev cardPresheaf : PullbackSectionsPresheaf (Spec baseRing.{u}) (structSheaf baseRing.{u}) :=
-  quasiCoherentPresheaf (Spec baseRing.{u}) (structSheaf baseRing.{u})
+abbrev cardPresheaf : AlgebraicGeometry.PullbackSectionsPresheaf (Spec baseRing.{u}) (structSheaf baseRing.{u}) :=
+  AlgebraicGeometry.quasiCoherentPresheaf (Spec baseRing.{u}) (structSheaf baseRing.{u})
 
 /-- The identification of the value of the presheaf at the stage `T` with the global
 sections there. -/
@@ -198,7 +198,7 @@ abbrev cardObjIso (T : Idx.{u}) :
 
 /-- The diagram map of Tag 01Z0, read through `cardObjIso`.  This is `map_objIso`. -/
 theorem cardMap_eq {T T' : Idx.{u}} (f : T ⟶ T') :
-    (quasiCoherentPresheafFunctor (Spec baseRing.{u}) (structSheaf baseRing.{u})).map
+    (AlgebraicGeometry.quasiCoherentPresheafFunctor (Spec baseRing.{u}) (structSheaf baseRing.{u})).map
         ((schemesOverBase collapse.{u}).map f)
       = (cardObjIso T).hom ≫ transSections f ≫ (cardObjIso T').inv := by
   rw [schemesOverBase_map f, transSections,
@@ -212,7 +212,7 @@ universe lift. -/
 def groupDiagIso :
     stageGroupDiagram bigField.{u} ≅
       schemesOverBase collapse.{u} ⋙
-        quasiCoherentPresheafFunctor (Spec baseRing.{u}) (structSheaf baseRing.{u}) :=
+        AlgebraicGeometry.quasiCoherentPresheafFunctor (Spec baseRing.{u}) (structSheaf baseRing.{u}) :=
   NatIso.ofComponents (fun T => asIso (compHom T) ≪≫ (cardObjIso T).symm) (by
     intro T T' f
     refine Eq.trans ?_ (congrArg (fun m => (compHom T ≫ (cardObjIso T).inv) ≫ m)

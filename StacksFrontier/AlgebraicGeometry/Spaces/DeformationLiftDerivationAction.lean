@@ -116,18 +116,20 @@ the shape followed here.
 * [Stacks Project, Tag 06JI](https://stacks.math.columbia.edu/tag/06JI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Setup
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {X' Y' T : AlgebraicSpaces C S hS} {G : Subfunctor X'.obj} {H : Subfunctor Y'.obj}
   (hG : IsThickening C S hS X' G) (hH : IsThickening C S hS Y' H)
   (pX' : X' ⟶ T) (pY' : Y' ⟶ T)
@@ -187,7 +189,7 @@ end Setup
 
 namespace LiftDerivationAction
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {X' Y' T : AlgebraicSpaces C S hS} {G : Subfunctor X'.obj} {H : Subfunctor Y'.obj}
   {hG : IsThickening C S hS X' G} {hH : IsThickening C S hS Y' H}
   {pX' : X' ⟶ T} {pY' : Y' ⟶ T}
@@ -239,3 +241,4 @@ end LiftDerivationAction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

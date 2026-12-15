@@ -73,17 +73,17 @@ public lemma isomorphic_transportTuple {X : Scheme.{u}} {N : ℕ} (T : Generatin
 
 /-- **An immersion into `ℙᴺ_S` lying over a proper morphism is a closed immersion.** -/
 public lemma isClosedImmersion_of_isImmersion_over {X S : Scheme.{u}} {f : X ⟶ S} [IsProper f]
-    {N : ℕ} (ψ : X ⟶ projectiveSpaceOver N S) (hψ : IsImmersion ψ)
+    {N : ℕ} (ψ : X ⟶ AlgebraicGeometry.projectiveSpaceOver N S) (hψ : IsImmersion ψ)
     (hover : ψ ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} N)) = f) :
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = f) :
     IsClosedImmersion ψ := by
   have := hψ
-  have hover' : ψ ≫ (projectiveSpaceOver N S ↘ S) = f := hover
-  have : IsProper (projectiveSpaceOver N S ↘ S) := isProper_projectiveSpaceOver N S
-  have : UniversallyClosed (ψ ≫ (projectiveSpaceOver N S ↘ S)) := by
+  have hover' : ψ ≫ (AlgebraicGeometry.projectiveSpaceOver N S ↘ S) = f := hover
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOver N S ↘ S) := AlgebraicGeometry.isProper_projectiveSpaceOver N S
+  have : UniversallyClosed (ψ ≫ (AlgebraicGeometry.projectiveSpaceOver N S ↘ S)) := by
     rw [hover']; infer_instance
   have : UniversallyClosed ψ :=
-    UniversallyClosed.of_comp_of_isSeparated ψ (projectiveSpaceOver N S ↘ S)
+    UniversallyClosed.of_comp_of_isSeparated ψ (AlgebraicGeometry.projectiveSpaceOver N S ↘ S)
   exact IsClosedImmersion.of_isPreimmersion ψ ψ.isClosedMap.isClosed_range
 
 /-! ### The embedding step with its sections -/
@@ -103,11 +103,11 @@ public theorem exists_generatingTuple_isClosedImmersion_of_isAmple {X S : Scheme
     Stacks.StalkwiseGeneration.exists_immersion_projectiveSpaceOver_of_isAmple f L hL
   refine ⟨d₀, hd₀, fun d hdd => ?_⟩
   obtain ⟨N, ψ, hψ, hover, ⟨e⟩⟩ := hd d hdd
-  set g : X ⟶ projectiveSpaceAtUniverse.{u} N :=
-    ψ ≫ projectiveSpaceOver.toIntegralAtUniverse N S with hg
+  set g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N :=
+    ψ ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N S with hg
   set β : tensorPowModule X L (d : ℤ) ≅ (tautological g).bundle :=
     e ≪≫ (Scheme.Modules.pullbackComp ψ
-      (projectiveSpaceOver.toIntegralAtUniverse N S)).app (twistingSheafAtUniverse.{u} N)
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N S)).app (twistingSheafAtUniverse.{u} N)
   refine ⟨N, (transportTuple (tautological g) β).coord,
     (transportTuple (tautological g) β).generates, ?_⟩
   change IsClosedImmersion (liftOver f (tupleHom (transportTuple (tautological g) β)))

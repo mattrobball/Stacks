@@ -103,9 +103,10 @@ read through the two coefficient equivalences.
 * [Stacks Project, Tag 0BCE](https://stacks.math.columbia.edu/tag/0BCE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v w
 
@@ -307,7 +308,7 @@ K-flat, and compute the derived tensor product through the K-flat comparison of 
 What is left is the total tensor product `E ⊗ P`, which is strictly bounded above by `b`. -/
 private theorem isZero_derivedTensor_single_of_isStrictlyLE {S : Type w} [CommRing S]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct S)
-    (E : CochainComplex (ModuleCat.{w} S) ℤ) (b : ℤ) (hb : E.IsStrictlyLE b) (hE : E.KFlat)
+    (E : CochainComplex (ModuleCat.{w} S) ℤ) (b : ℤ) (hb : E.IsStrictlyLE b) (hE : (Stacks.CochainComplex.KFlat E))
     (M : ModuleCat.{w} S) (i : ℤ) (hi : b < i) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{w} S) i).obj
       ((T.tensor.obj (DerivedCategory.Q.obj E)).obj
@@ -317,7 +318,7 @@ private theorem isZero_derivedTensor_single_of_isStrictlyLE {S : Type w} [CommRi
       ((DerivedCategory.singleFunctor (ModuleCat.{w} S) 0).obj M) 0
       ((DerivedCategory.isLE_iff _ 0).1 inferInstance)
   have := hPLE
-  have hPKF : P.KFlat := TorAmplitude.kFlat_of_isStrictlyLE_projective P 0 hPproj
+  have hPKF : (Stacks.CochainComplex.KFlat P) := TorAmplitude.kFlat_of_isStrictlyLE_projective P 0 hPproj
   have : CochainComplex.IsStrictlyLE (MonoidalCategory.tensorObj E P) b := by
     have h : CochainComplex.IsStrictlyLE (MonoidalCategory.tensorObj E P) (b + 0) :=
       TotalTensorComplex.tensor_isStrictlyLE E P b 0
@@ -349,7 +350,7 @@ private theorem isLE_of_nilpotent_reduction {S : Type w} [CommRing S] (I : Ideal
   have hEproj : ∀ i : ℤ, Projective (E.X i) := fun i => by
     have := hEprojective i
     infer_instance
-  have hEKF : E.KFlat := TorAmplitude.kFlat_of_isStrictlyLE_projective E b hEproj
+  have hEKF : (Stacks.CochainComplex.KFlat E) := TorAmplitude.kFlat_of_isStrictlyLE_projective E b hEproj
   -- The comparison carried by `D` has its target spelled as `extensionOfScalarsComplexGeneral`,
   -- which is not reducibly the composite the citation asks for, so the derived-functor
   -- certificate is re-registered at the spelling instance search will look for.
@@ -929,3 +930,4 @@ end PerfectModNilpotent
 end StacksDraft.Perfect
 
 end
+end Stacks

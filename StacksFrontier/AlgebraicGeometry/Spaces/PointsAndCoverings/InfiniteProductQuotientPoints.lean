@@ -52,13 +52,15 @@ representable base change, which is Stacks 02WW, through Stacks 03MD in the form
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.InfiniteProduct
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
@@ -161,3 +163,4 @@ end Quotient
 end AlgebraicGeometry.Space.InfiniteProduct
 
 end
+end Stacks

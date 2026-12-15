@@ -42,11 +42,13 @@ at the structure sheaf, so every statement about one applies to the other.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -80,28 +82,28 @@ lemma toTotalQuotientSheaf_hom (O : TopCat.Sheaf CommRingCat.{u} X) :
 which, on each open set, localizes the ring of regular functions at the sections whose germs
 are nonzerodivisors everywhere on that open set. -/
 @[stacks 02AR "total_quotient_sheaf", ega "IV 20.1.3"]
-noncomputable abbrev Scheme.totalQuotientSheaf (Y : Scheme.{u}) :
+noncomputable abbrev Scheme.totalQuotientSheaf (Y : AlgebraicGeometry.Scheme.{u}) :
     TopCat.Sheaf CommRingCat.{u} Y :=
-  _root_.AlgebraicGeometry.totalQuotientSheaf Y.sheaf
+  AlgebraicGeometry.totalQuotientSheaf Y.sheaf
 
 /-- The canonical morphism from the structure sheaf to the sheaf of total quotient rings,
 giving the latter its structure as a sheaf of `𝒪_X`-algebras. -/
 @[stacks 02AR "total_quotient_sheaf"]
-noncomputable def Scheme.toTotalQuotientSheaf (Y : Scheme.{u}) :
-    Y.sheaf ⟶ Y.totalQuotientSheaf :=
-  _root_.AlgebraicGeometry.toTotalQuotientSheaf Y.sheaf
+noncomputable def Scheme.toTotalQuotientSheaf (Y : AlgebraicGeometry.Scheme.{u}) :
+    Y.sheaf ⟶ (AlgebraicGeometry.Scheme.totalQuotientSheaf Y) :=
+  AlgebraicGeometry.toTotalQuotientSheaf Y.sheaf
 
 /-- The underlying morphism of presheaves of `AlgebraicGeometry.Scheme.toTotalQuotientSheaf` is
 the objectwise localization map followed by the sheafification unit. -/
-lemma Scheme.toTotalQuotientSheaf_hom (Y : Scheme.{u}) :
-    Y.toTotalQuotientSheaf.hom = Y.presheaf.toTotalQuotientPresheaf ≫
+lemma Scheme.toTotalQuotientSheaf_hom (Y : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom = Y.presheaf.toTotalQuotientPresheaf ≫
       toSheafify (Opens.grothendieckTopology Y) Y.presheaf.totalQuotientPresheaf := rfl
 
 /-- On an affine open of a scheme, the sections whose germ at every point is a nonzerodivisor
 are exactly the nonzerodivisors of the ring of sections. In other words, the denominator
 submonoid of the total quotient presheaf is `nonZeroDivisors Γ(X, U)` there. -/
 theorem submonoidPresheafOfStalk_obj_eq_nonZeroDivisors
-    (Y : Scheme.{u}) (U : Y.Opens) (hU : IsAffineOpen U) :
+    (Y : AlgebraicGeometry.Scheme.{u}) (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     (Y.presheaf.submonoidPresheafOfStalk
       (fun x ↦ nonZeroDivisors (Y.presheaf.stalk x))).obj (Opposite.op U) =
         nonZeroDivisors Γ(Y, U) := by
@@ -140,3 +142,4 @@ add_to_ega "IV 20.1.3" "M_X" AlgebraicGeometry.totalQuotientSheaf
 add_to_ega "I 7.3.2" AlgebraicGeometry.totalQuotientSheaf
 
 end AlgebraicGeometry
+end Stacks

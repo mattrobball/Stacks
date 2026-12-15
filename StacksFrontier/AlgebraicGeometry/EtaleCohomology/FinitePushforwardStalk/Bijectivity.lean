@@ -14,9 +14,10 @@ give, and the bijectivity of the comparison map for a finite morphism (Tag 03QP,
 sheaves of sets), with the resulting product decomposition of the stalk.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -68,7 +69,7 @@ private theorem residueFieldMap_purelyInseparable_of_congr
   subst y
   simpa using hf
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_etale_partition_subsingleton_geometric_fibers
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
     (y : GeometricPoint Y) :
@@ -132,7 +133,7 @@ private theorem exists_etale_partition_subsingleton_geometric_fibers
     · rw [h₁]
       exact hpure'
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_etale_coprod_lift
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
     {K : Type u} [Field K] [IsAlgClosed K]
@@ -170,7 +171,7 @@ private theorem exists_section_of_disjoint_cover
     (hE : (E.map (SmallEtale.toScheme B S hS)).presieve₀ ∈
       Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj U))
     [∀ i, Mono (E.f i)]
-    (hdis : Pairwise (fun i j => Disjoint
+    (hdis : _root_.Pairwise (fun i j => Disjoint
       (Set.range ((SmallEtale.toScheme B S hS).map (E.f i)))
       (Set.range ((SmallEtale.toScheme B S hS).map (E.f j)))))
     (t : ∀ i, F.obj.obj (op (E.X i))) :
@@ -232,7 +233,7 @@ private theorem exists_lift_to_pullback_of_etale
           ((congrArg (fun m => m ≫ β)
             (liftedEtaleNeighborhood_point_fst B f y x V)).trans hv)))
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_open_neighborhood_lift
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsIntegralHom (B.inclusion.map f)] (y : GeometricPoint Y.obj)
@@ -314,7 +315,7 @@ private theorem exists_open_neighborhood_lift
   rw [← Category.assoc, hz']
   exact liftedEtaleNeighborhood_point_fst B f y x V
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem liftedEtaleNeighborhood_map_point
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     (y : GeometricPoint Y.obj)
@@ -363,7 +364,7 @@ private theorem exists_common_neighborhood
   obtain ⟨V, hV⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image U)
   exact ⟨V, fun i => hV (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩)⟩
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_disjoint_opens_over_geometric_lifts
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y.obj) :
@@ -372,7 +373,7 @@ private theorem exists_disjoint_opens_over_geometric_lifts
         ((SmallEtale.toScheme B X.obj X.property).obj
           ((smallEtaleBaseChange B f).obj V.obj)).Opens),
       (∀ x, (liftedEtaleNeighborhood B f y x V).val.val default ∈ O x) ∧
-      Pairwise (fun x x' => Disjoint (O x).carrier (O x').carrier) := by
+      _root_.Pairwise (fun x x' => Disjoint (O x).carrier (O x').carrier) := by
   classical
   let f₀ := B.inclusion.map f
   obtain ⟨S₀, g₀, hg₀, q₀, hq₀, I, hI, D, hdis, hcov, hopen, hsingle⟩ :=
@@ -444,7 +445,7 @@ private theorem point_comp_map_eq_liftedEtaleNeighborhood
       ((congrArg (fun m => W.val.val ≫ m) (smallEtale_map_structure B X.obj X.property a)).trans
         (W.val.property.trans (liftedEtaleNeighborhood B f y x V).val.property.symm))
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private structure EtaleNeighborhoodPartition
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     (y : GeometricPoint Y.obj)
@@ -463,11 +464,11 @@ private structure EtaleNeighborhoodPartition
   covers : ∀ p : (SmallEtale.toScheme B X.obj X.property).obj
       ((smallEtaleBaseChange B f).obj base.obj),
     ∃ x, p ∈ Set.range ((SmallEtale.toScheme B X.obj X.property).map (toBase x))
-  disjoint : Pairwise (fun x x' => Disjoint
+  disjoint : _root_.Pairwise (fun x x' => Disjoint
     (Set.range ((SmallEtale.toScheme B X.obj X.property).map (toBase x)))
     (Set.range ((SmallEtale.toScheme B X.obj X.property).map (toBase x'))))
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_partition_of_disjoint_neighborhoods
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y.obj)
@@ -482,7 +483,7 @@ private theorem exists_partition_of_disjoint_neighborhoods
     (ha : ∀ x, (W x).val.val ≫ (SmallEtale.toScheme B X.obj X.property).map (a x) ≫
       B.inclusion.map (pullback.fst V.obj.obj.hom f) = V.val.val)
     [∀ x, Mono (a x)]
-    (hdis : Pairwise (fun x x' => Disjoint
+    (hdis : _root_.Pairwise (fun x x' => Disjoint
       (Set.range ((SmallEtale.toScheme B X.obj X.property).map (a x)))
       (Set.range ((SmallEtale.toScheme B X.obj X.property).map (a x'))))) :
     Nonempty (EtaleNeighborhoodPartition B f y U) := by
@@ -540,7 +541,7 @@ private theorem exists_partition_of_disjoint_neighborhoods
     simp only [Functor.map_comp, Scheme.Hom.comp_apply] at h₁ h₂
     exact h₂.trans ((congrArg (T.map d) hw').trans h₁.symm)
 
-open CategoryTheory.Limits Opposite in
+open _root_.CategoryTheory.Limits Opposite in
 private theorem finitePushforwardStalkComponent_surjective_of_partitions
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     (y : GeometricPoint Y.obj)
@@ -583,7 +584,7 @@ private theorem finitePushforwardStalkComponent_surjective_of_partitions
   rw [← ConcreteCategory.comp_apply, colimit.w]
   exact hs x
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem exists_etaleNeighborhoodPartition
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y.obj)
@@ -762,3 +763,4 @@ end Bijectivity
 end AlgebraicGeometry
 
 end
+end Stacks

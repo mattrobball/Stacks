@@ -141,19 +141,21 @@ instance making a right derived functor additive.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Transporting the hypotheses between a closed subscheme and a smaller one -/
 
@@ -163,9 +165,9 @@ subscheme cut out by `J` is a closed subscheme of the one cut out by `I`, the in
 so the structure morphism of the smaller subscheme is proper as soon as that of the larger one
 is. -/
 theorem isProper_subschemeι_comp_of_le {I J : X.IdealSheafData} (h : I ≤ J)
-    [IsProper (I.subschemeι ≫ f)] : IsProper (J.subschemeι ≫ f) := by
-  have hfac : J.subschemeι ≫ f = Scheme.IdealSheafData.inclusion h ≫ (I.subschemeι ≫ f) := by
-    rw [← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
+    [AlgebraicGeometry.IsProper (I.subschemeι ≫ f)] : AlgebraicGeometry.IsProper (J.subschemeι ≫ f) := by
+  have hfac : J.subschemeι ≫ f = AlgebraicGeometry.Scheme.IdealSheafData.inclusion h ≫ (I.subschemeι ≫ f) := by
+    rw [← Category.assoc, inclusion_subschemeι]
   rw [hfac]
   infer_instance
 
@@ -178,7 +180,7 @@ identification of the two spellings of the cohomology of a structure sheaf,
 @[ega "III 4.1.3" "special case"]
 noncomputable def cohomologyOverFieldClosedSubschemeStructureSheafIso (I : X.IdealSheafData)
     (n : ℕ) :
-    cohomologyOverField k f (closedSubschemeStructureSheaf I) n ≅
+    cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) n ≅
       structureSheafCohomology (I.subschemeι ≫ f) n :=
   (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k I.subschemeι f
       (SheafOfModules.unit I.subscheme.ringCatSheaf) n).symm ≪≫
@@ -189,7 +191,7 @@ of a closed subscheme is the dimension of the cohomology of the structure sheaf 
 subscheme. -/
 theorem finrank_cohomologyOverField_closedSubschemeStructureSheaf (I : X.IdealSheafData)
     (n : ℕ) :
-    Module.finrank k (cohomologyOverField k f (closedSubschemeStructureSheaf I) n) =
+    Module.finrank k (cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) n) =
       Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) n) :=
   (cohomologyOverFieldClosedSubschemeStructureSheafIso k f I n).toLinearEquiv.finrank_eq
 
@@ -197,8 +199,8 @@ theorem finrank_cohomologyOverField_closedSubschemeStructureSheaf (I : X.IdealSh
 subscheme proper over the base field is finite-dimensional.  This is [Stacks, Tag 02O6] on the
 subscheme, carried across the closed immersion. -/
 theorem finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf
-    (I : X.IdealSheafData) [IsProper (I.subschemeι ≫ f)] (n : ℕ) :
-    FiniteDimensional k (cohomologyOverField k f (closedSubschemeStructureSheaf I) n) :=
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsProper (I.subschemeι ≫ f)] (n : ℕ) :
+    FiniteDimensional k (cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) n) :=
   have := isCoherent_unit k (I.subschemeι ≫ f)
   finiteDimensional_cohomologyOverField_pushforward_of_isClosedImmersion k I.subschemeι f _ n
     (finiteDimensional_cohomologyOverField_of_isProper k (I.subschemeι ≫ f) _ n)
@@ -207,8 +209,8 @@ theorem finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf
 vanishes.**  This is Serre vanishing, [Stacks, Tag 01XB], in the spelling
 `AlgebraicGeometry.structureSheafCohomology` that the genus is defined from. -/
 @[sga "1 XI 6.9" "partial", sga "3 XXII 5.9.6" "special case"]
-theorem isZero_structureSheafCohomology_of_isAffine {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
-    [IsAffine Z] (n : ℕ) (hn : 0 < n) : IsZero (structureSheafCohomology g n) :=
+theorem isZero_structureSheafCohomology_of_isAffine {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsAffine Z] (n : ℕ) (hn : 0 < n) : IsZero (structureSheafCohomology g n) :=
   (isZero_cohomologyOverField_pos_of_isAffine k g (SheafOfModules.unit Z.ringCatSheaf) n
     hn).of_iso (structureSheafCohomologyIsoCohomologyOverField k g n)
 
@@ -324,9 +326,9 @@ theorem finrank_cohomologyOverField_zero_le_of_shortExact {A B C : X.Modules}
 
 /-- A union of closed subschemes proper over `k` has proper pieces and proper intersection. -/
 private theorem isProper_pieces_of_isProper_inf (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ f)] :
-    IsProper (I.subschemeι ≫ f) ∧ IsProper (J.subschemeι ≫ f) ∧
-      IsProper ((I ⊔ J).subschemeι ≫ f) :=
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)] :
+    AlgebraicGeometry.IsProper (I.subschemeι ≫ f) ∧ AlgebraicGeometry.IsProper (J.subschemeι ≫ f) ∧
+      AlgebraicGeometry.IsProper ((I ⊔ J).subschemeι ≫ f) :=
   ⟨isProper_subschemeι_comp_of_le k f (inf_le_left : I ⊓ J ≤ I),
     isProper_subschemeι_comp_of_le k f (inf_le_right : I ⊓ J ≤ J),
     isProper_subschemeι_comp_of_le k f (inf_le_left.trans le_sup_left : I ⊓ J ≤ I ⊔ J)⟩
@@ -334,11 +336,11 @@ private theorem isProper_pieces_of_isProper_inf (I J : X.IdealSheafData)
 /-- The cohomology of the biproduct of the structure sheaves of two proper closed subschemes is
 finite-dimensional, of dimension the sum of the dimensions of their cohomologies. -/
 private theorem finiteDimensional_and_finrank_cohomologyOverField_biprod (I J : X.IdealSheafData)
-    [IsProper (I.subschemeι ≫ f)] [IsProper (J.subschemeι ≫ f)] (n : ℕ) :
+    [AlgebraicGeometry.IsProper (I.subschemeι ≫ f)] [AlgebraicGeometry.IsProper (J.subschemeι ≫ f)] (n : ℕ) :
     FiniteDimensional k (cohomologyOverField k f
-      (closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J) n) ∧
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I ⊞ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J) n) ∧
     Module.finrank k (cohomologyOverField k f
-      (closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J) n) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I ⊞ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J) n) =
       Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) n) +
         Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) n) := by
   have hI := finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f I n
@@ -371,7 +373,7 @@ The classical form `genus W = genus Z₁ + genus Z₂ + m - 1` is the case
 subtraction because `AlgebraicGeometry.genus` is `ℕ`-valued: in `ℕ` the subtraction is truncated
 and the formula would be false at `m = 0`, which is exactly the disjoint case, where `h⁰(W)` is
 `2` rather than `1`. -/
-theorem genus_union (I J : X.IdealSheafData) [IsProper ((I ⊓ J).subschemeι ≫ f)]
+theorem genus_union (I J : X.IdealSheafData) [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
     (hint : IsZero (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 1)) :
     Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0)
         + Module.finrank k (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 0)
@@ -380,13 +382,13 @@ theorem genus_union (I J : X.IdealSheafData) [IsProper ((I ⊓ J).subschemeι �
         + Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0)
         + genus ((I ⊓ J).subschemeι ≫ f) := by
   obtain ⟨_, _, _⟩ := isProper_pieces_of_isProper_inf k f I J
-  obtain ⟨hw, hSE⟩ := unionIntersection_shortExact I J
+  obtain ⟨hw, hSE⟩ := AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact I J
   obtain ⟨hfin₀, hrank₀⟩ := finiteDimensional_and_finrank_cohomologyOverField_biprod k f I J 0
   obtain ⟨hfin₁, hrank₁⟩ := finiteDimensional_and_finrank_cohomologyOverField_biprod k f I J 1
-  have hzeroC : IsZero (cohomologyOverField k f (closedSubschemeStructureSheaf (I ⊔ J)) 1) :=
+  have hzeroC : IsZero (cohomologyOverField k f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (I ⊔ J)) 1) :=
     hint.of_iso (cohomologyOverFieldClosedSubschemeStructureSheafIso k f (I ⊔ J) 1)
   have key := finrank_cohomologyOverField_add_eq_of_shortExact_of_isZero k f
-    (unionToBiprod I J) (biprodToIntersection I J) hw hSE
+    (AlgebraicGeometry.Scheme.IdealSheafData.unionToBiprod I J) (AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection I J) hw hSE
     (finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f (I ⊓ J) 0)
     (finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f (I ⊓ J) 1)
     hfin₀ hfin₁
@@ -415,8 +417,8 @@ Two known special cases are the specialisations `m = 1`, `genus Z₂ = 0`, givin
 `Stacks.Curves.genus_complementaryCurve` — and `genus Z₁ = genus Z₂ = 0` with `m = 1`, giving
 `genus (Z₁ ∪ Z₂) = 0`.  The hypothesis `h⁰ = 1` is what excludes the disjoint case: see
 `AlgebraicGeometry.genus_union_eq_add_of_finrank_sections_add`. -/
-theorem genus_union_add_one (I J : X.IdealSheafData) [IsProper ((I ⊓ J).subschemeι ≫ f)]
-    [IsAffine (I ⊔ J).subscheme]
+theorem genus_union_add_one (I J : X.IdealSheafData) [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsAffine (I ⊔ J).subscheme]
     (hW : Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) = 1)
     (hI : Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0) = 1)
     (hJ : Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0) = 1) :
@@ -433,8 +435,8 @@ theorem genus_union_add_one (I J : X.IdealSheafData) [IsProper ((I ⊓ J).subsch
 in `ℕ` it would be truncated and the statement false at `m = 0`, which is why the hypothesis
 `h⁰ = 1` on the union — failing exactly in the disjoint case — is what makes the formula
 true. -/
-theorem genus_union_cast (I J : X.IdealSheafData) [IsProper ((I ⊓ J).subschemeι ≫ f)]
-    [IsAffine (I ⊔ J).subscheme]
+theorem genus_union_cast (I J : X.IdealSheafData) [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsAffine (I ⊔ J).subscheme]
     (hW : Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) = 1)
     (hI : Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0) = 1)
     (hJ : Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0) = 1) :
@@ -454,7 +456,7 @@ This is the same conclusion as `AlgebraicGeometry.genus_sigma`, and it is what s
 differ only in the value of `h⁰` on the union, which is `1` for pieces that meet and
 `h⁰(Z₁) + h⁰(Z₂)` for pieces that do not. -/
 theorem genus_union_eq_add_of_finrank_sections_add (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
     (hint : IsZero (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 1))
     (hdeg : Module.finrank k (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 0) = 0)
     (hsplit : Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) =
@@ -475,16 +477,16 @@ restricts to a pair of global functions on the pieces agreeing on the intersecti
 all the sequence says in degree zero.  Unlike
 `AlgebraicGeometry.genus_union` it needs no hypothesis on the cohomology of the intersection. -/
 theorem finrank_structureSheafCohomology_zero_add_le_union (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ f)] :
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)] :
     Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0)
         + Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0)
       ≤ Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0)
         + Module.finrank k (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 0) := by
   obtain ⟨_, _, _⟩ := isProper_pieces_of_isProper_inf k f I J
-  obtain ⟨hw, hSE⟩ := unionIntersection_shortExact I J
+  obtain ⟨hw, hSE⟩ := AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact I J
   obtain ⟨hfin, hrank⟩ := finiteDimensional_and_finrank_cohomologyOverField_biprod k f I J 0
   have key := finrank_cohomologyOverField_zero_le_of_shortExact k f
-    (unionToBiprod I J) (biprodToIntersection I J) hw hSE hfin
+    (AlgebraicGeometry.Scheme.IdealSheafData.unionToBiprod I J) (AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection I J) hw hSE hfin
     (finiteDimensional_cohomologyOverField_closedSubschemeStructureSheaf k f (I ⊔ J) 0)
   simp only [hrank, finrank_cohomologyOverField_closedSubschemeStructureSheaf] at key
   omega
@@ -503,7 +505,7 @@ genus zero**: at `genus (Z₁ ∪ Z₂) = 0` the inequality forces `genus Z₁ =
 the genus clause of `AlgebraicGeometry.IsRationalBridge` for the pieces of a decomposition of a
 genus-zero curve, which is how [Stacks, Tag 0E65] uses it. -/
 theorem genus_add_le_genus_union (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
     (hint : IsZero (structureSheafCohomology ((I ⊔ J).subschemeι ≫ f) 1)) :
     genus (I.subschemeι ≫ f) + genus (J.subschemeι ≫ f)
       ≤ genus ((I ⊓ J).subschemeι ≫ f) := by
@@ -520,7 +522,7 @@ the `h⁰ = 1` hypothesis of `AlgebraicGeometry.genus_union_add_one` already exc
 no separate `0 < m` has to be carried, and `AlgebraicGeometry.genus_union_cast` is the formula
 `g = g₁ + g₂ + m - 1` in a range where the subtraction does not truncate. -/
 theorem zero_lt_finrank_structureSheafCohomology_zero_sup (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ f)]
     (hW : Module.finrank k (structureSheafCohomology ((I ⊓ J).subschemeι ≫ f) 0) = 1)
     (hI : Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0) = 1)
     (hJ : Module.finrank k (structureSheafCohomology (J.subschemeι ≫ f) 0) = 1) :
@@ -531,3 +533,4 @@ theorem zero_lt_finrank_structureSheafCohomology_zero_sup (I J : X.IdealSheafDat
 end AlgebraicGeometry
 
 end
+end Stacks

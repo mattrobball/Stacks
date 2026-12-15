@@ -150,7 +150,7 @@ def FirstChernCapCompatibleWithFlatPullback : Prop :=
 `X` instead of on points: the two are the same datum, by
 `Stacks.Chow.integralComponentAt_genericPointOf`. -/
 theorem firstChernCapCompatibleWithFlatPullback_of_components
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (y' : X'),
       ∑ᶠ x' ∈ f.base ⁻¹' {genericPointOf W hW},
           flatPullbackWeight C (f ≫ p) f (k + 1 + (r : ℤ)) x' *
@@ -159,7 +159,7 @@ theorem firstChernCapCompatibleWithFlatPullback_of_components
           (firstChernComponentCycle C p k chern W hW hDim)).val y') :
     FirstChernCapCompatibleWithFlatPullback C p f r hf k chern chern' := by
   intro x hdim y'
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
       ((k + 1 : ℤ) : EInt) := by
     rw [schemeDeltaDimension_integralComponentAt C p x, hdim]

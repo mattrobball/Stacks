@@ -25,6 +25,7 @@ Stacks 0AL4.
 * [Stacks Project, Lemma 88.3.2 (Tag 0AJQ)](https://stacks.math.columbia.edu/tag/0AJQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -75,3 +76,4 @@ public theorem adicCompletion_finiteType_quotient
 end Rig
 
 end
+end Stacks

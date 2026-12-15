@@ -31,9 +31,9 @@ sides of `Stacks.EtaleCohomology.etaleModulesEquivalence` by
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
 
@@ -102,11 +102,11 @@ theorem isTorsionEtaleModule_homology_etaleDerivedTensor
       ((DerivedCategory.homologyFunctor _ n).obj
         (((etaleDerivedTensor.{u, 0} ℤ X).obj E).obj K)) := by
   let : HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u + 1, u, u + 1}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u + 1, u, u + 1}
       X.smallEtaleTopology
   let eM := etaleModulesEquivalence.{u, 0} ℤ X
   let eD := etaleDerivedEquivalence.{u, 0} ℤ X
-  let Φ := Sheaf.coefficientEquivalence X.smallEtaleTopology
+  let Φ := CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
     (forget₂ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}).asEquivalence
   let G := eM.symm.trans Φ
   have : G.functor.Additive := Functor.additive_of_preserves_binary_products _

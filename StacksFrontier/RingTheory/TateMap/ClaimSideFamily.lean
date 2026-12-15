@@ -92,20 +92,20 @@ variable (n d : ℕ) (k : MvPolynomial (Fin n) (univBase.{u} n d)) (e₁ m e₂ 
 
 /-- The parameters: the coefficients of `E`, those of `ψ_1, …, ψ_m`, and further parameters
 `τ`. -/
-abbrev sideσ : Type := (Unit × MultiIndex n e₁) ⊕ ((Fin m × MultiIndex (n + 1) e₂) ⊕ τ)
+abbrev sideσ : Type := (Unit × AlgebraicGeometry.MultiIndex n e₁) ⊕ ((Fin m × AlgebraicGeometry.MultiIndex (n + 1) e₂) ⊕ τ)
 
 /-- The parameter ring `univBase n d [σ]`. -/
 abbrev sideBase : Type u := MvPolynomial (sideσ n e₁ m e₂ τ) (univBase.{u} n d)
 
 /-- The generic localization element `E(x)` of degree at most `e₁`. -/
 noncomputable def sideE : MvPolynomial (Fin n) (sideBase.{u} n d e₁ m e₂ τ) :=
-  MvPolynomial.map (rename Sum.inl : MvPolynomial (Unit × MultiIndex n e₁) (univBase.{u} n d) →ₐ[_]
+  MvPolynomial.map (rename Sum.inl : MvPolynomial (Unit × AlgebraicGeometry.MultiIndex n e₁) (univBase.{u} n d) →ₐ[_]
     sideBase.{u} n d e₁ m e₂ τ).toRingHom (genPoly (univBase.{u} n d) Unit n e₁ ())
 
 /-- The generic graph polynomials `ψ_j(x, t)` of degree at most `e₂`. -/
 noncomputable def sideψ (j : Fin m) : MvPolynomial (Fin (n + 1)) (sideBase.{u} n d e₁ m e₂ τ) :=
   MvPolynomial.map (rename (Sum.inr ∘ Sum.inl) :
-    MvPolynomial (Fin m × MultiIndex (n + 1) e₂) (univBase.{u} n d) →ₐ[_]
+    MvPolynomial (Fin m × AlgebraicGeometry.MultiIndex (n + 1) e₂) (univBase.{u} n d) →ₐ[_]
       sideBase.{u} n d e₁ m e₂ τ).toRingHom (genPoly (univBase.{u} n d) (Fin m) (n + 1) e₂ j)
 
 /-- The localization element `k E` of the family. -/
@@ -148,8 +148,8 @@ variable {A : Type u} [CommRing A] (φ : univBase.{u} n d →+* A) (p : MvPolyno
 /-- The specialization of the parameters to the coefficients of `p`, of the `ψ_j`, and to
 `t`. -/
 noncomputable def sideSpec : sideBase.{u} n d e₁ m e₂ τ →+* A :=
-  eval₂Hom φ (Sum.elim (fun iα ↦ p.coeff (multiIndexExponent n e₁ iα.2))
-    (Sum.elim (fun jα ↦ (ψ jα.1).coeff (multiIndexExponent (n + 1) e₂ jα.2)) t))
+  eval₂Hom φ (Sum.elim (fun iα ↦ p.coeff (AlgebraicGeometry.multiIndexExponent n e₁ iα.2))
+    (Sum.elim (fun jα ↦ (ψ jα.1).coeff (AlgebraicGeometry.multiIndexExponent (n + 1) e₂ jα.2)) t))
 
 /-- The specialization of the parameters is `φ` on the constants. -/
 theorem sideSpec_C (c : univBase.{u} n d) :
@@ -178,19 +178,19 @@ theorem map_sideSpec_paramH :
 /-- Specializing the parameters in a generic polynomial whose coefficient variables are sent into
 the parameters by `g` gives the polynomial whose coefficients they specialize to. -/
 private theorem map_sideSpec_map_rename_genPoly {ι : Type} {w ε : ℕ}
-    (g : ι × MultiIndex w ε → sideσ n e₁ m e₂ τ) (P : ι → MvPolynomial (Fin w) A)
-    (hg : ∀ iα, sideSpec n d e₁ m e₂ τ φ p ψ t (X (g iα)) =
-      (P iα.1).coeff (multiIndexExponent w ε iα.2))
+    (g : ι × AlgebraicGeometry.MultiIndex w ε → sideσ n e₁ m e₂ τ) (P : ι → MvPolynomial (Fin w) A)
+    (hg : ∀ iα, sideSpec n d e₁ m e₂ τ φ p ψ t (_root_.MvPolynomial.X (g iα)) =
+      (P iα.1).coeff (AlgebraicGeometry.multiIndexExponent w ε iα.2))
     (hP : ∀ j, (P j).totalDegree ≤ ε) (j : ι) :
     MvPolynomial.map (sideSpec n d e₁ m e₂ τ φ p ψ t)
-      (MvPolynomial.map (rename g : MvPolynomial (ι × MultiIndex w ε) (univBase.{u} n d) →ₐ[_]
+      (MvPolynomial.map (rename g : MvPolynomial (ι × AlgebraicGeometry.MultiIndex w ε) (univBase.{u} n d) →ₐ[_]
         sideBase.{u} n d e₁ m e₂ τ).toRingHom (genPoly (univBase.{u} n d) ι w ε j)) = P j := by
   let := φ.toAlgebra
   have : (sideSpec n d e₁ m e₂ τ φ p ψ t).comp
-      (rename g : MvPolynomial (ι × MultiIndex w ε) (univBase.{u} n d) →ₐ[_]
+      (rename g : MvPolynomial (ι × AlgebraicGeometry.MultiIndex w ε) (univBase.{u} n d) →ₐ[_]
         sideBase.{u} n d e₁ m e₂ τ).toRingHom =
       (genSpec (e := ε) (R := univBase.{u} n d) P :
-        MvPolynomial (ι × MultiIndex w ε) (univBase.{u} n d) →+* A) := by
+        MvPolynomial (ι × AlgebraicGeometry.MultiIndex w ε) (univBase.{u} n d) →+* A) := by
     refine MvPolynomial.ringHom_ext (fun c ↦ ?_) (fun iα ↦ ?_)
     · simp [sideSpec, genSpec, RingHom.algebraMap_toAlgebra]
     · simpa [genSpec] using hg iα
@@ -227,7 +227,7 @@ theorem paramImage_sideE_ne_zero [Nontrivial (univChart n d k)] :
     paramImage k (univPoly n d) (sideσ n e₁ m e₂ τ) (sideE n d e₁ m e₂ τ) ≠ 0 := by
   set π₀ := sideUnit.{u} n d e₁ m e₂ τ
   let π : MvPolynomial (sideσ n e₁ m e₂ τ) (univChart n d k) →+* univChart n d k :=
-    eval₂Hom (RingHom.id _) fun s ↦ algebraMap (univBase.{u} n d) _ (π₀ (X s))
+    eval₂Hom (RingHom.id _) fun s ↦ algebraMap (univBase.{u} n d) _ (π₀ (_root_.MvPolynomial.X s))
   have hc : ∀ c : sideBase.{u} n d e₁ m e₂ τ,
       π (MvPolynomial.map (algebraMap (univBase.{u} n d) (univChart n d k)) c) =
         algebraMap _ _ (π₀ c) := by

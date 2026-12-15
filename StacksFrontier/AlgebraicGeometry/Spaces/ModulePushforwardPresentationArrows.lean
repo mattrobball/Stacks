@@ -193,15 +193,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction along a composite -/
 
@@ -255,10 +257,10 @@ charts and restricts the scalars along an identity, and restriction of scalars d
 the sections; so the two sides are the same sheaf of sets. -/
 theorem moduleSheaf_etaleModulePullback (h : U ⟶ V) (hh : IsEtale B S hS h.hom)
     (M : Modules.{u, u} B S hS V.obj V.property) :
-    Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS U)
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS U)
         ((etaleModulePullback.{u, u} B S hS h hh).obj M) =
       (smallEtaleSetRestriction B S hS h hh).obj
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS V) M) := rfl
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS V) M) := rfl
 
 end ModuleSheaf
 
@@ -275,11 +277,11 @@ direct image and `AlgebraicGeometry.Space.moduleSheaf_etaleModulePullback` for t
 restriction. -/
 theorem moduleSheaf_modulePushforward_etaleModulePullback (a : U ⟶ Y) (τ : U ⟶ X)
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
-    Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)
         ((modulePushforward B S hS a).obj ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) =
       (smallEtaleDirectImage B S hS a).obj
         ((smallEtaleSetRestriction B S hS τ hτ).obj
-          (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F)) := rfl
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F)) := rfl
 
 end MiddleTerm
 
@@ -495,7 +497,7 @@ This is the step by which the exactness assertion of Stacks 03M8 for `𝒪`-modu
 reduced to the corresponding assertion for sheaves of sets. -/
 noncomputable def isLimitOfIsLimitModuleSheaf {M N : Modules.{u, u} B S hS X.obj X.property}
     {φ ψ : M ⟶ N} (c : Fork φ ψ)
-    (hc : IsLimit ((Sheaf.moduleSheafFunctor.{u, u, u + 1}
+    (hc : IsLimit ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
       (structureRingSheaf B S hS X)).mapCone c)) :
     IsLimit c := by
   have hrefl := Stacks.Sheaves.RingedPoint.reflectsFiniteLimits_moduleSheafFunctor
@@ -507,3 +509,4 @@ end Reflect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

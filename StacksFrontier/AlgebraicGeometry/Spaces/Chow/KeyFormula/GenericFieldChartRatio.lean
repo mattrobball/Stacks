@@ -37,20 +37,22 @@ for a function `w` on `P`, and the pullback of `c` times `w` is the value of `σ
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory _root_.Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -194,7 +196,7 @@ theorem PrimeDivisor.chartDiagramRestrict_mul_genericFieldChartRatio
         ((structurePresheaf B S hS (Z.genericFieldSpace B S hS hX hdec).obj).map
           (chartToIdEtaleChart B S hS
             P).op).hom
-          ((Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
             (Z.genericFieldValue B S hS hX hdec L hL σ))) *
         chartDiagramRestrict B S hS (Z.genericFieldMorphism B S hS hX hdec)
           (Z.genericFieldChartDiagram B S hS hX hdec V P g hg) c₂ := by
@@ -207,7 +209,7 @@ theorem PrimeDivisor.chartDiagramRestrict_mul_genericFieldChartRatio
   have hnat := chartToMeromorphic_naturality (X := Z.genericFieldSpace B S hS hX hdec)
     (chartToIdEtaleChart B S hS
       P)
-    ((Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
       (Z.genericFieldValue B S hS hX hdec L hL σ))
   apply injective_toMeromorphicFunctionSheaf B S hS (Z.genericFieldSpace B S hS hX hdec).obj
     (Z.genericFieldSpace B S hS hX hdec).property
@@ -231,3 +233,4 @@ theorem PrimeDivisor.chartDiagramRestrict_mul_genericFieldChartRatio
 end AlgebraicGeometry.Space
 
 end
+end Stacks

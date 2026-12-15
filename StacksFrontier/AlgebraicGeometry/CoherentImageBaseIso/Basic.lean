@@ -102,16 +102,16 @@ being its own spectrum only up to `AlgebraicGeometry.Scheme.isoSpec`. -/
 theorem isCoherent_rightDerived_comp_isIso_iff [IsLocallyNoetherian T] [IsLocallyNoetherian T']
     (h : Y ⟶ T) (e : T ≅ T') [AlgebraicGeometry.QuasiCompact h]
     [AlgebraicGeometry.QuasiSeparated h] (M : Y.Modules) [M.IsQuasicoherent] (q : ℕ) :
-    (((Scheme.Modules.pushforward (h ≫ e.hom)).rightDerived q).obj M).IsCoherent ↔
-      (((Scheme.Modules.pushforward h).rightDerived q).obj M).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (h ≫ e.hom)).rightDerived q).obj M)) ↔
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward h).rightDerived q).obj M)) := by
   refine Iff.trans ?_ (Stacks.AlgebraicGeometry.ClosedImmersionCoherence.isCoherent_pushforward_iff
     e.hom (((Scheme.Modules.pushforward h).rightDerived q).obj M))
   constructor
   · intro _
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       ((rightDerivedPushforwardCompIsoHom h e q).app M)
-  · intro (_ : (((Scheme.Modules.pushforward h).rightDerived q ⋙
-        Scheme.Modules.pushforward e.hom).obj M).IsCoherent)
+  · intro (_ : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward h).rightDerived q ⋙
+        Scheme.Modules.pushforward e.hom).obj M)))
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       ((rightDerivedPushforwardCompIsoHom h e q).app M).symm
 

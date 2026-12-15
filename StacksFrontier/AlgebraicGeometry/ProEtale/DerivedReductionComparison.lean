@@ -49,11 +49,12 @@ universe in which the derived extension of scalars of sheaves of modules is cons
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -131,15 +132,16 @@ theorem isIso_comparison_app_of_resolving (P : CochainComplex A ℤ → Prop)
 end CategoryTheory.LeftDerivedByResolutions
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (𝔞 : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (𝔞 : Ideal Λ)
 
 /-- Reduction modulo `𝔞` carries the image of a coefficient in the sections of the constant
 coefficient ring sheaf over an object `U` to the image of its residue class. -/
@@ -157,7 +159,7 @@ theorem constantCoefficientRingReduction_app_toCoefficientSections (U : X.ProEt�
     ((constantCoefficientRingReduction.{u, max (u + 1) w, w} X Λ 𝔞).hom.naturality
       ((terminalIsTerminal (C := X.ProEt)).op.to U))
     (toCoefficientSections.{u, max (u + 1) w, w} X Λ c)
-  have h2 := toSheafify_naturality (Scheme.ProEt.topology X) ((Functor.const X.ProEtᵒᵖ).map
+  have h2 := toSheafify_naturality (AlgebraicGeometry.Scheme.ProEt.topology X) ((Functor.const X.ProEtᵒᵖ).map
     (CommRingCat.ofHom
       ((ULift.ringEquiv.{max (u + 1) w, max (u + 1) w} (R := Λ ⧸ 𝔞)).symm.toRingHom.comp
         ((Ideal.Quotient.mk 𝔞).comp
@@ -179,14 +181,14 @@ def restrictScalarsCompToCoefficientModuleSheafIso :
     SheafOfModules.restrictScalars (constantCoefficientRingReduction.{u, max (u + 1) w, w} X Λ 𝔞) ⋙
         toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ ≅
       toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞) ⋙
-        Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) :=
+        Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) :=
   NatIso.ofComponents (fun M => ObjectProperty.isoMk _ (NatIso.ofComponents (fun U =>
     { hom := ModuleCat.ofHom
         (X := ((SheafOfModules.restrictScalars
           (constantCoefficientRingReduction.{u, max (u + 1) w, w} X Λ 𝔞) ⋙
             toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ).obj M).obj.obj U)
         (Y := ((toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞) ⋙
-          Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X)
+          Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
             (Ideal.Quotient.mk 𝔞)).obj M).obj.obj U)
         { toFun := fun x => x
           map_add' := fun _ _ => rfl
@@ -197,7 +199,7 @@ def restrictScalarsCompToCoefficientModuleSheafIso :
             (constantCoefficientRingReduction_app_toCoefficientSections X Λ 𝔞 U c) }
       inv := ModuleCat.ofHom
         (X := ((toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞) ⋙
-          Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X)
+          Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
             (Ideal.Quotient.mk 𝔞)).obj M).obj.obj U)
         (Y := ((SheafOfModules.restrictScalars
           (constantCoefficientRingReduction.{u, max (u + 1) w, w} X Λ 𝔞) ⋙
@@ -220,7 +222,7 @@ abbrev constantCoefficientExtendScalars :
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ) ⥤
       RingedSite.Modules.{u + 1, u, max (u + 1) w}
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)) :=
-  Stacks.Sheaves.RingedToposModules.extendScalars (Scheme.ProEt.topology X)
+  Stacks.Sheaves.RingedToposModules.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
     (constantCoefficientReduction.{u, max (u + 1) w, w} X Λ 𝔞).hom
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O).property
@@ -247,28 +249,28 @@ def extendScalarsCompToCoefficientModuleSheafIso :
     constantCoefficientExtendScalars.{u, w} X Λ 𝔞 ⋙
         toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞) ≅
       toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ ⋙
-        Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) :=
+        Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) :=
   let ea := (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ).asEquivalence
   let eb := (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).asEquivalence
   let ρ : eb.inverse ⋙ SheafOfModules.restrictScalars
         (constantCoefficientRingReduction.{u, max (u + 1) w, w} X Λ 𝔞) ≅
-      Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) ⋙
+      Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) ⋙
         ea.inverse :=
     Iso.isoCompInverse (H := ea)
       (Functor.isoWhiskerLeft eb.inverse (restrictScalarsCompToCoefficientModuleSheafIso X Λ 𝔞) ≪≫
         (Functor.isoWhiskerRight eb.counitIso
-          (Stacks.ModuleSheaf.restrictScalars (Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞)) :
+          (Stacks.ModuleSheaf.restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞)) :
             (eb.inverse ⋙ eb.functor) ⋙ Stacks.ModuleSheaf.restrictScalars
-              (Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) ≅ _) ≪≫ Functor.leftUnitor _)
+              (AlgebraicGeometry.Scheme.ProEt.topology X) (Ideal.Quotient.mk 𝔞) ≅ _) ≪≫ Functor.leftUnitor _)
   Adjunction.leftAdjointUniq
-    ((Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction (Scheme.ProEt.topology X)
+    ((Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction (AlgebraicGeometry.Scheme.ProEt.topology X)
       (constantCoefficientReduction.{u, max (u + 1) w, w} X Λ 𝔞).hom
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O).property
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).O).property).comp
       eb.toAdjunction)
-    ((ea.toAdjunction.comp (Stacks.ModuleSheaf.extendRestrictScalarsAdj (Scheme.ProEt.topology X)
+    ((ea.toAdjunction.comp (Stacks.ModuleSheaf.extendRestrictScalarsAdj (AlgebraicGeometry.Scheme.ProEt.topology X)
       (Ideal.Quotient.mk 𝔞))).ofNatIsoRight ρ.symm)
 
 section Comparison
@@ -284,7 +286,7 @@ def extensionOfScalarsCochainComplexCompIso :
           (ComplexShape.up ℤ) ≅
       (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
-        (Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+        (Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
           (Ideal.Quotient.mk 𝔞)).mapHomologicalComplex (ComplexShape.up ℤ) :=
   Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ) ≪≫
     NatIso.mapHomologicalComplex (extendScalarsCompToCoefficientModuleSheafIso X Λ 𝔞)
@@ -296,7 +298,7 @@ complex of sheaves of `Λ`-modules is K-flat. -/
 abbrev IsKFlatCoefficientComplex (L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)) ℤ) : Prop :=
   CochainComplex.KFlatBifunctor.KFlat
-    (MonoidalCategory.curriedTensor (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (MonoidalCategory.curriedTensor (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (((toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj L)
 
@@ -332,7 +334,7 @@ theorem quasiIso_extendScalars_map_of_isKFlatCoefficientComplex
     (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞))]
   refine (quasiIso_iff_of_arrow_mk_iso _ _
     (Arrow.isoOfNatIso (extensionOfScalarsCochainComplexCompIso X Λ 𝔞) f)).2 ?_
-  exact Stacks.ModuleSheaf.quasiIso_extendScalars_map_of_kFlat (Scheme.ProEt.topology X) _
+  exact Stacks.ModuleSheaf.quasiIso_extendScalars_map_of_kFlat (AlgebraicGeometry.Scheme.ProEt.topology X) _
     (((toCoefficientModuleSheaf.{u, max (u + 1) w, w} X Λ).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f) hL hL' inferInstance
 
@@ -342,7 +344,7 @@ theorem isIso_comparison_app_of_isKFlatCoefficientComplex
     (L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)) ℤ)
     (hL : IsKFlatCoefficientComplex X Λ L) : IsIso (T.comparison.app L) :=
-  LeftDerivedByResolutions.isIso_comparison_app_of_resolving
+  CategoryTheory.LeftDerivedByResolutions.isIso_comparison_app_of_resolving
     (constantCoefficientExtendScalars.{u, w} X Λ 𝔞) (IsKFlatCoefficientComplex X Λ)
     (exists_quasiIso_isKFlatCoefficientComplex X Λ)
     (quasiIso_extendScalars_map_of_isKFlatCoefficientComplex X Λ 𝔞)
@@ -363,7 +365,7 @@ theorem nonempty_derivedCoefficientModuleSheafEquivalence_baseChange_iso
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ) :
     Nonempty ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).functor.obj
         (T.baseChange.obj K) ≅
-      (Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+      (Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
         (Ideal.Quotient.mk 𝔞)).obj
           ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj
             K)) := by
@@ -377,9 +379,9 @@ theorem nonempty_derivedCoefficientModuleSheafEquivalence_baseChange_iso
   exact ⟨b.mapDerivedCategory.mapIso (T.baseChange.mapIso eK.symm ≪≫ asIso (T.comparison.app L)) ≪≫
     b.mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso ((extensionOfScalarsCochainComplexCompIso X Λ 𝔞).app L) ≪≫
-    (Stacks.ModuleSheaf.derivedExtendScalarsObjIso (Scheme.ProEt.topology X)
+    (Stacks.ModuleSheaf.derivedExtendScalarsObjIso (AlgebraicGeometry.Scheme.ProEt.topology X)
       (Ideal.Quotient.mk 𝔞) hL).symm ≪≫
-    (Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+    (Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
       (Ideal.Quotient.mk 𝔞)).mapIso
       ((a.mapDerivedCategoryFactors.app L).symm ≪≫ a.mapDerivedCategory.mapIso eK)⟩
 
@@ -388,3 +390,4 @@ end Comparison
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

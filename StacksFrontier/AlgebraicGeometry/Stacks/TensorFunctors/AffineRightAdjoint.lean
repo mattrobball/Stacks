@@ -53,12 +53,14 @@ functor), so restriction along it is the direct image of sheaves of modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre of `yoneda.map P` over the tautological section, read on the big fppf site of `T`,
 is the presheaf represented by `P` there. -/
@@ -86,7 +88,8 @@ noncomputable def fiberYonedaMapIso (T : BigFppfOver B S hS) {Y : BigFppfOver B 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space over `T` which is affine over `T` when read over `S` is representable on
 the big fppf site of `T`**, by an object whose structure morphism is an affine morphism of
@@ -110,14 +113,15 @@ theorem exists_iso_yoneda_of_isAffineHom_algebraicSpaceMap (T : BigFppfOver B S 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 2-fibre product of an affine 1-morphism of algebraic stacks with a scheme-valued point
 has a terminal object, lying over an affine morphism to the point's scheme.** -/
 theorem exists_isTerminal_twoFibreProductOver_of_isAffineHom {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
     (g : 𝒰 ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
     (T : BigFppfOver B S hS) (G : Over T ⥤ 𝒳.val.val.obj) (hG : G ⋙ 𝒳.val.val.p = Over.forget T) :
-    ∃ Q : TwoFibreProductOver (Over.forget T) 𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor,
+    ∃ Q : CategoryTheory.TwoFibreProductOver (Over.forget T) 𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor,
       Nonempty (IsTerminal Q) ∧
         _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map Q.x.hom) := by
   have hy : (Over.iteratedSliceBackward T ⋙ G) ⋙ 𝒳.val.val.p = Over.map T.hom := by
@@ -126,17 +130,17 @@ theorem exists_isTerminal_twoFibreProductOver_of_isAffineHom {𝒰 𝒳 : Algebr
   obtain ⟨Y, P, ⟨iA⟩, hPaff⟩ :=
     exists_iso_yoneda_of_isAffineHom_algebraicSpaceMap B S hS T A hA (hg.2 T _ hy A hA ⟨e⟩)
   let V0 := (Over.iteratedSliceForward (Over.mk T.hom)).obj (Over.mk P)
-  let e' := (e.trans (PresheafOfCategories.equivalenceOverOfIso iA)).trans
-    (PresheafOfCategories.sliceElementsEquivalenceOver V0).symm
+  let e' := (e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iA)).trans
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V0).symm
   let Q0 := e'.toEquivalence.inverse.obj (Over.mk (𝟙 V0))
   have hQ0 : IsTerminal Q0 := IsTerminal.isTerminalObj _ _ Over.mkIdTerminal
   have hx0 : Q0.x = V0 := Functor.congr_obj e'.inv.w (Over.mk (𝟙 V0))
-  have hΦ := TwoFibreProductOver.isEquivalence_precomposeFst (Over.map T.hom) (Over.forget T)
+  have hΦ := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst (Over.map T.hom) (Over.forget T)
     𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor (Over.iteratedSliceBackward T) rfl
-    𝒰.val.isFiberedInGroupoids (Functor.IsFiberedInGroupoids.over_map T.hom)
-    (Functor.IsFiberedInGroupoids.over_forget T)
+    𝒰.val.isFiberedInGroupoids (CategoryTheory.Functor.IsFiberedInGroupoids.over_map T.hom)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T)
     (Over.iteratedSliceEquiv T).isEquivalence_inverse hG
-  refine ⟨(TwoFibreProductOver.precomposeFst (Over.map T.hom) (Over.forget T)
+  refine ⟨(CategoryTheory.TwoFibreProductOver.precomposeFst (Over.map T.hom) (Over.forget T)
     𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor (Over.iteratedSliceBackward T) rfl).obj Q0,
     ⟨IsTerminal.isTerminalObj _ _ hQ0⟩, ?_⟩
   have key : ∀ (Z : Over T.left) (_ : Z = V0), _root_.AlgebraicGeometry.IsAffineHom
@@ -147,9 +151,10 @@ theorem exists_isTerminal_twoFibreProductOver_of_isAffineHom {𝒰 𝒳 : Algebr
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.BigFppfOver
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-open Functor.ChoiceOfPullbacks in
+open _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks in
 /-- **An affine 1-morphism of algebraic stacks has, at every object of its target, a terminal
 costructured arrow, and that arrow lies over an affine morphism of schemes.** -/
 theorem exists_isTerminal_costructuredArrow_of_isAffineHom
@@ -177,7 +182,7 @@ theorem exists_isTerminal_costructuredArrow_of_isAffineHom
           pairMorphism (pairOfMorphism hF hG h𝒳 c.left (c.hom ≫ ξ.inv)) := by
         rw [pairMorphism_pairOfMorphism, ← hw]; simp
       ext
-      exact congrArg TwoFibreProductOver.Hom.b
+      exact congrArg CategoryTheory.TwoFibreProductOver.Hom.b
         (hQ.hom_ext (homOfPairMorphism hF hG h𝒳
           (P := pairOfMorphism hF hG h𝒳 c.left (c.hom ≫ ξ.inv)) (Q := Q) m.left hm) _)
   · have hmap := map_over hG (toTerminal Q.x)
@@ -191,8 +196,9 @@ theorem exists_isTerminal_costructuredArrow_of_isAffineHom
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Lying over an affine morphism of schemes is invariant under isomorphism of costructured
 arrows. -/
@@ -389,3 +395,4 @@ noncomputable def affinePullbackPushforwardAdjunction :
       (structureSheaf_obj_eq_homFunctor g)).2
 
 end AlgebraicGeometry.Stack
+end Stacks

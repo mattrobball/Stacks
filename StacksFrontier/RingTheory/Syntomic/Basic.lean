@@ -42,6 +42,7 @@ tensor factor (`Algebra.TensorProduct.rightAlgebra`), exactly as in `IsSyntomic`
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 /-- Composing an algebra map with an isomorphism does not change its kernel. -/
@@ -181,3 +182,4 @@ theorem IsRelativeGlobalCompleteIntersection.isSyntomic_of_flat
     (h : IsRelativeGlobalCompleteIntersection R S) (hflat : Module.Flat R S) :
     IsSyntomic R S :=
   ⟨hflat, h.finitePresentation, fun p _ ↦ h.isLocalCompleteIntersectionOver_fibre p⟩
+end Stacks

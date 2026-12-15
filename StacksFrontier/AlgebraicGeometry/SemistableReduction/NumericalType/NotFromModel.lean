@@ -45,7 +45,9 @@ numerical half of each assertion.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A numerical type of negative genus -/
 
@@ -156,3 +158,4 @@ public theorem exists_isMinimal_genus_seven_weight_six :
     isMinimal_doubleSixType, genus_doubleSixType⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

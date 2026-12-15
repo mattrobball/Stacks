@@ -59,7 +59,8 @@ it into the dimension of the cotangent space.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
@@ -154,3 +155,4 @@ theorem isGorensteinLocalRing_of_span_range_eq_maximalIdeal
   simpa [← Set.image_univ] using Set.ncard_image_le (f := x) Set.finite_univ
 
 end Dualizing
+end Stacks

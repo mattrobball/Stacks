@@ -25,8 +25,8 @@ This is the sixth part of `StacksFrontier.RingTheory.Smoothing.InseparableResidu
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -121,7 +121,7 @@ theorem exists_mvPolynomial_factorization_mem_isEssentiallySmooth_flat
       (∀ z, (a z : primePowerQuotient 𝔮 n) = u z) ∧
       (∀ e ∈ E, e ∈ D) ∧
       ∃ (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   obtain ⟨m, φ, g, u, hmap, hg, hgflat, hu, hess⟩ :=
     exists_mvPolynomial_isEssentiallySmooth_primePowerQuotient (k := k) 𝔮 p hn
   have hlocQ : IsLocalRing (primePowerQuotient 𝔮 n) := isLocalRing_primePowerQuotient 𝔮 hn
@@ -216,8 +216,8 @@ private theorem exists_quotient_flat_injective {A L : Type u} [CommRing A] [IsLo
 
 /-- A bijective ring homomorphism is essentially smooth. -/
 private theorem isEssentiallySmooth_of_bijective {R S : Type u} [CommRing R] [CommRing S]
-    {f : R →+* S} (hf : Function.Bijective f) : f.IsEssentiallySmooth := by
-  have hid : (algebraMap R R).IsEssentiallySmooth := RingHom.IsEssentiallySmooth.of_etale
+    {f : R →+* S} (hf : Function.Bijective f) : (RingHom.IsEssentiallySmooth f) := by
+  have hid : (RingHom.IsEssentiallySmooth (algebraMap R R)) := RingHom.IsEssentiallySmooth.of_etale
   have h := hid.comp_ringEquiv (RingEquiv.ofBijective f hf)
   have hcoe : ((RingEquiv.ofBijective f hf : R ≃+* S) : R →+* S).comp (algebraMap R R) = f :=
     RingHom.ext fun _ => rfl
@@ -277,7 +277,7 @@ theorem exists_mvPolynomial_factorization_isEssentiallySmooth_flat
             (g y)) ∧
       (∀ z, (a z : primePowerQuotient 𝔮 n) = u z) ∧
       ∃ (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   classical
   obtain ⟨m, φ, g, hmapeq, hg, hgflat⟩ := exists_mvPolynomial_flat_localization (k := k) 𝔮
   set P := MvPolynomial (Fin m) k with hPdef

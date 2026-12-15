@@ -48,11 +48,13 @@ then regular (Tag 00OF).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -94,7 +96,7 @@ private lemma exists_essFiniteType_extension_into
 
 /-- The comparison morphism between two base changes along legs of one composite is compatible
 with the projections to the second leg. -/
-private lemma iteratedBaseChangeComparison_snd {S T U V W : Scheme.{u}}
+private lemma iteratedBaseChangeComparison_snd {S T U V W : AlgebraicGeometry.Scheme.{u}}
     (f : S ⟶ T) (φ : U ⟶ T) (ψ : V ⟶ T)
     (χU : W ⟶ U) (χV : W ⟶ V) (μ : W ⟶ T)
     (hU : χU ≫ φ = μ) (hV : χV ≫ ψ = μ) :
@@ -111,18 +113,18 @@ private lemma iteratedBaseChangeComparison_snd {S T U V W : Scheme.{u}}
 base change, for an arbitrary scheme. -/
 private lemma isGeometricallyRegularAt_baseChange_of_isGeometricallyRegularAt'
     (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : X)
-    (x' : (pullback f (Spec.map (ofHom (algebraMap k k'))) : Scheme.{u}))
-    (hx' : pullback.fst f (Spec.map (ofHom (algebraMap k k'))) x' = x)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) : AlgebraicGeometry.Scheme.{u}))
+    (hx' : pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) x' = x)
     (h : IsGeometricallyRegularAt f x) :
     IsGeometricallyRegularAt
-      (pullback.snd f (Spec.map (ofHom (algebraMap k k')))) x' := by
-  let φ : Spec (.of k') ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k k'))
+      (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) x' := by
+  let φ : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))
   intro L _ _ _ ψ z hz
   let : Algebra k L := RingHom.toAlgebra ((algebraMap k' L).comp (algebraMap k k'))
   let : IsScalarTower k k' L := .of_algebraMap_eq' rfl
   let : Algebra.EssFiniteType k L := Algebra.EssFiniteType.comp k k' L
-  let μ : Spec (.of L) ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k L))
+  let μ : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k L))
   have hcomp : ψ ≫ φ = μ := specMap_algebraMap_comp k k' L
   let e := iteratedBaseChangeIso f φ ψ μ hcomp
   have he : e.hom ≫ pullback.fst f μ =
@@ -146,76 +148,76 @@ private lemma isGeometricallyRegularAt_baseChange_of_isGeometricallyRegularAt'
 below it, for an arbitrary scheme. -/
 private lemma isGeometricallyRegularAt_of_baseChange'
     (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : X)
-    (x' : (pullback f (Spec.map (ofHom (algebraMap k k'))) : Scheme.{u}))
-    (hx' : pullback.fst f (Spec.map (ofHom (algebraMap k k'))) x' = x)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) : AlgebraicGeometry.Scheme.{u}))
+    (hx' : pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) x' = x)
     (h : IsGeometricallyRegularAt
-      (pullback.snd f (Spec.map (ofHom (algebraMap k k')))) x') :
+      (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) x') :
     IsGeometricallyRegularAt f x := by
-  let φ : Spec (.of k') ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k k'))
+  let φ : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))
   intro K _ _ _ ψ z hz
   -- A point of `X_{k'} ×_X X_K` above `x'` and `z`, and its residue field `Ω`.
-  obtain ⟨p, hp₁, hp₂⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨p, hp₁, hp₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := pullback.fst f φ) (g := pullback.fst f ψ) x' z (hx'.trans hz.symm)
   let P := pullback (pullback.fst f φ) (pullback.fst f ψ)
   let Ω := P.residueField p
-  let ω' : Spec Ω ⟶ pullback f φ := P.fromSpecResidueField p ≫ pullback.fst _ _
-  let ωK : Spec Ω ⟶ pullback f ψ := P.fromSpecResidueField p ≫ pullback.snd _ _
+  let ω' : AlgebraicGeometry.Spec Ω ⟶ pullback f φ := P.fromSpecResidueField p ≫ pullback.fst _ _
+  let ωK : AlgebraicGeometry.Spec Ω ⟶ pullback f ψ := P.fromSpecResidueField p ≫ pullback.snd _ _
   have hω : ω' ≫ pullback.fst f φ = ωK ≫ pullback.fst f ψ := by
     simp only [ω', ωK, Category.assoc, pullback.condition]
-  let α : k' →+* Ω := (Spec.preimage (ω' ≫ pullback.snd f φ)).hom
-  let β : K →+* Ω := (Spec.preimage (ωK ≫ pullback.snd f ψ)).hom
-  have hα : Spec.map (ofHom α) = ω' ≫ pullback.snd f φ := by simp [α]
-  have hβ : Spec.map (ofHom β) = ωK ≫ pullback.snd f ψ := by simp [β]
+  let α : k' →+* Ω := (AlgebraicGeometry.Spec.preimage (ω' ≫ pullback.snd f φ)).hom
+  let β : K →+* Ω := (AlgebraicGeometry.Spec.preimage (ωK ≫ pullback.snd f ψ)).hom
+  have hα : AlgebraicGeometry.Spec.map (ofHom α) = ω' ≫ pullback.snd f φ := by simp [α]
+  have hβ : AlgebraicGeometry.Spec.map (ofHom β) = ωK ≫ pullback.snd f ψ := by simp [β]
   have hαβ : α.comp (algebraMap k k') = β.comp (algebraMap k K) := by
-    have hspec : Spec.map (ofHom (α.comp (algebraMap k k'))) =
-        Spec.map (ofHom (β.comp (algebraMap k K))) := by
-      rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp, hα, hβ,
+    have hspec : AlgebraicGeometry.Spec.map (ofHom (α.comp (algebraMap k k'))) =
+        AlgebraicGeometry.Spec.map (ofHom (β.comp (algebraMap k K))) := by
+      rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, hα, hβ,
         Category.assoc, Category.assoc]
       change ω' ≫ pullback.snd f φ ≫ φ = ωK ≫ pullback.snd f ψ ≫ ψ
       rw [← pullback.condition, ← pullback.condition, ← Category.assoc, hω, Category.assoc]
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective hspec)
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective hspec)
   -- A common extension `M` of `k'` and `K` inside `Ω`, finitely generated over `k'`.
   obtain ⟨M, _, _, _, _, _, _, γ, _, hγα, hγβ⟩ := exists_essFiniteType_extension_into α β hαβ
-  let χK : Spec (.of M) ⟶ Spec (.of k') := Spec.map (ofHom (algebraMap k' M))
-  let χE : Spec (.of M) ⟶ Spec (.of K) := Spec.map (ofHom (algebraMap K M))
-  let μ : Spec (.of M) ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k M))
+  let χK : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of k') := AlgebraicGeometry.Spec.map (ofHom (algebraMap k' M))
+  let χE : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (ofHom (algebraMap K M))
+  let μ : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k M))
   have hcompK : χK ≫ φ = μ := specMap_algebraMap_comp k k' M
   have hcompE : χE ≫ ψ = μ := specMap_algebraMap_comp k K M
-  let ι : Spec Ω ⟶ Spec (.of M) := Spec.map (ofHom γ)
+  let ι : AlgebraicGeometry.Spec Ω ⟶ AlgebraicGeometry.Spec (.of M) := AlgebraicGeometry.Spec.map (ofHom γ)
   have hιK : ι ≫ χK = ω' ≫ pullback.snd f φ := by
-    rw [← hα, ← hγα, CommRingCat.ofHom_comp, Spec.map_comp]
+    rw [← hα, ← hγα, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
     rfl
   have hιE : ι ≫ χE = ωK ≫ pullback.snd f ψ := by
-    rw [← hβ, ← hγβ, CommRingCat.ofHom_comp, Spec.map_comp]
+    rw [← hβ, ← hγβ, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
     rfl
   -- The point `w` of `(X_{k'})_M` above `x'` and above `z`.
-  let A : Scheme.{u} := pullback (pullback.snd f φ) χK
-  let l : Spec Ω ⟶ A := pullback.lift ω' ι hιK.symm
+  let A : AlgebraicGeometry.Scheme.{u} := pullback (pullback.snd f φ) χK
+  let l : AlgebraicGeometry.Spec Ω ⟶ A := pullback.lift ω' ι hιK.symm
   let r : A ⟶ pullback f ψ := iteratedBaseChangeComparison f φ ψ χK χE μ hcompK hcompE
   have hlr : l ≫ r = ωK := by
     apply pullback.hom_ext
     · rw [Category.assoc, iteratedBaseChangeComparison_fst, pullback.lift_fst_assoc, hω]
     · rw [Category.assoc, iteratedBaseChangeComparison_snd, pullback.lift_snd_assoc, hιE]
-  let s : Spec Ω := IsLocalRing.closedPoint Ω
+  let s : AlgebraicGeometry.Spec Ω := IsLocalRing.closedPoint Ω
   let w : A := l s
   have hw : pullback.fst (pullback.snd f φ) χK w = x' := by
     rw [← hp₁]
     change (l ≫ pullback.fst _ _) s = _
-    rw [pullback.lift_fst, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+    rw [pullback.lift_fst, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
   have hrw : r w = z := by
     rw [← hp₂]
     change (l ≫ r) s = _
-    rw [hlr, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+    rw [hlr, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
   -- Regularity descends along the flat local map of stalks.
   have hregA : IsRegularLocalRing (A.presheaf.stalk w) := h M w hw
-  have hrflat : Flat r := by
+  have hrflat : AlgebraicGeometry.Flat r := by
     dsimp [r, iteratedBaseChangeComparison]
     infer_instance
   let R := (pullback f ψ).presheaf.stalk (r w)
   let S := A.presheaf.stalk w
   let : Algebra R S := (r.stalkMap w).hom.toAlgebra
-  let : Module.Flat R S := Flat.stalkMap r w
+  let : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap r w
   let : IsLocalHom (algebraMap R S) := r.toLRSHom.prop w
   have : IsRegularLocalRing S := hregA
   let : Module.FaithfullyFlat R S := Module.FaithfullyFlat.of_flat_of_isLocalHom
@@ -232,11 +234,11 @@ regular at `x'` over `k'`. -/
 @[stacks 038W "the equivalence of (1) and (2), for any scheme over k", ega "IV 6.7.8" "clause (iv)"]
 public theorem isGeometricallyRegularAt_baseChange_iff
     (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : X)
-    (x' : (pullback f (Spec.map (ofHom (algebraMap k k'))) : Scheme.{u}))
-    (hx' : pullback.fst f (Spec.map (ofHom (algebraMap k k'))) x' = x) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) : AlgebraicGeometry.Scheme.{u}))
+    (hx' : pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))) x' = x) :
     IsGeometricallyRegularAt f x ↔
-      IsGeometricallyRegularAt (pullback.snd f (Spec.map (ofHom (algebraMap k k')))) x' :=
+      IsGeometricallyRegularAt (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) x' :=
   ⟨isGeometricallyRegularAt_baseChange_of_isGeometricallyRegularAt' k k' X f x x' hx',
     isGeometricallyRegularAt_of_baseChange' k k' X f x x' hx'⟩
 
@@ -248,12 +250,13 @@ over `k` if and only if `X_{k'}` is geometrically regular over `k'`. -/
   ega "IV 7.3.8" "partial"]
 public theorem isGeometricallyRegular_baseChange_iff
     (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsGeometricallyRegular f ↔
-      IsGeometricallyRegular (pullback.snd f (Spec.map (ofHom (algebraMap k k')))) := by
+      IsGeometricallyRegular (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) := by
   refine ⟨fun h x' ↦ (isGeometricallyRegularAt_baseChange_iff k k' X f _ x' rfl).mp (h _),
     fun h x ↦ ?_⟩
-  obtain ⟨x', hx'⟩ := (pullback.fst f (Spec.map (ofHom (algebraMap k k')))).surjective x
+  obtain ⟨x', hx'⟩ := (pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))).surjective x
   exact (isGeometricallyRegularAt_baseChange_iff k k' X f x x' hx').mpr (h x')
 
 end AlgebraicGeometry
+end Stacks

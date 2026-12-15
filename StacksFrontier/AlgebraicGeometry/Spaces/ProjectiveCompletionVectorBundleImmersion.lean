@@ -31,17 +31,19 @@ of `U` is then an open immersion `j : E ⟶ P` over `X` whose image is `|P| ∖ 
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     (hs : IsIso ((modulePullback B S hS (projectiveCompletionAffinePartHom E hr)).map
@@ -82,7 +84,7 @@ such that each square `U ×_X V_k ⟶ U ⟶ E` over `V_k ⟶ X` is cartesian. -/
 theorem isIso_projectiveCompletionAffinePartToVectorBundle_of_isPullback {ι : Type*}
     (V : ι → SmallEtale B S hS X.obj) (m : ∀ k, V k ⟶ bundleBaseChart X)
     (hcover : ∀ (T : BigFppfOver B S hS) (x : X.obj.obj (Opposite.op T)),
-      Presheaf.familyImageSieve (fun k => (V k).obj.hom) x ∈ BigFppfOver.topology B S hS T)
+      CategoryTheory.Presheaf.familyImageSieve (fun k => (V k).obj.hom) x ∈ BigFppfOver.topology B S hS T)
     (hpb : ∀ k, IsPullback
       (@splitEpiComplementChartToComplement B S hS X (addUnit X.property E) E
         (isQuasicoherentOnSite_addUnit hr)
@@ -101,7 +103,7 @@ theorem isIso_projectiveCompletionAffinePartToVectorBundle_of_isPullback {ι : T
       (vectorBundleProjection B S hS X E).hom (V k).obj.hom) :
     IsIso (projectiveCompletionAffinePartToVectorBundle E hr hs) := by
   have hiso : IsIso (projectiveCompletionAffinePartToVectorBundle E hr hs).hom :=
-    Presheaf.isIso_of_isPullback_family (BigFppfOver.topology B S hS)
+    CategoryTheory.Presheaf.isIso_of_isPullback_family (BigFppfOver.topology B S hS)
       (projectiveCompletionAffinePart E hr).property.isSheaf
       (vectorBundle B S hS X E).obj.left.property.isSheaf (projectiveCompletionAffinePartProj
           E hr).hom
@@ -136,11 +138,11 @@ theorem projectiveCompletionVectorBundleImmersionOfIsIso_comp_projectiveCompleti
 theorem isOpenImmersion_projectiveCompletionVectorBundleImmersionOfIsIso :
     IsOpenImmersion B S hS (projectiveCompletionVectorBundleImmersionOfIsIso E hr hs).hom := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have : MorphismProperty.RespectsIso (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : IsIso (inv (projectiveCompletionAffinePartToVectorBundle E hr hs)).hom :=
@@ -179,3 +181,4 @@ theorem range_pointsMap_projectiveCompletionVectorBundleImmersionOfIsIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

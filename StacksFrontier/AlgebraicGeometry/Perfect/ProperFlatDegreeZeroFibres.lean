@@ -43,60 +43,62 @@ identification of these with the cohomology of the fibres ([Stacks, Tag 0BDN]). 
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Betti numbers of a flat family are the dimensions of the cohomology of its fibres**,
 computed on any cartesian square over `Spec κ(t) ⟶ T`. -/
-theorem fibreBetti_eq_finrank_cohomologyOverField {Y T : Scheme.{u}} {π : Y ⟶ T} {F : Y.Modules}
-    (h : FibreBetti.IsFlatFamily π F) (t : T) {Yt : Scheme.{u}}
-    (πt : Yt ⟶ Spec (T.residueField t)) (ιt : Yt ⟶ Y)
+theorem fibreBetti_eq_finrank_cohomologyOverField {Y T : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ T} {F : Y.Modules}
+    (h : FibreBetti.IsFlatFamily π F) (t : T) {Yt : AlgebraicGeometry.Scheme.{u}}
+    (πt : Yt ⟶ AlgebraicGeometry.Spec (T.residueField t)) (ιt : Yt ⟶ Y)
     (hsq : IsPullback ιt πt π (T.fromSpecResidueField t)) (j : ℕ) :
     FibreBetti.fibreBetti π F j t =
       Module.finrank (T.residueField t)
-        (cohomologyOverField (T.residueField t) πt ((Scheme.Modules.pullback ιt).obj F) j) := by
-  let pt : Spec (T.residueField t) := IsLocalRing.closedPoint _
+        (cohomologyOverField (T.residueField t) πt ((AlgebraicGeometry.Scheme.Modules.pullback ιt).obj F) j) := by
+  let pt : AlgebraicGeometry.Spec (T.residueField t) := IsLocalRing.closedPoint _
   have hpb := congrFun (FibreBetti.fibreBetti_pullback hsq h (j : ℤ)) pt
-  simp only [Function.comp_apply, Scheme.fromSpecResidueField_apply] at hpb
+  simp only [Function.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hpb
   rw [← hpb, FibreBetti.fibreBetti_eq_derivedFiberBetti (FibreBetti.isFlatFamily_pullback hsq h)]
   exact DerivedFibreOverField.derivedFiberBetti_derivedPushforwardModule (T.residueField t) πt
-    ((Scheme.Modules.pullback ιt).obj F) _ j pt
+    ((AlgebraicGeometry.Scheme.Modules.pullback ιt).obj F) _ j pt
 
 /-- **The Betti numbers of a flat family vanish in negative degrees.** -/
-theorem fibreBetti_eq_zero_of_neg {Y T : Scheme.{u}} {π : Y ⟶ T} {F : Y.Modules}
-    (h : FibreBetti.IsFlatFamily π F) (t : T) {Yt : Scheme.{u}}
-    (πt : Yt ⟶ Spec (T.residueField t)) (ιt : Yt ⟶ Y)
+theorem fibreBetti_eq_zero_of_neg {Y T : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ T} {F : Y.Modules}
+    (h : FibreBetti.IsFlatFamily π F) (t : T) {Yt : AlgebraicGeometry.Scheme.{u}}
+    (πt : Yt ⟶ AlgebraicGeometry.Spec (T.residueField t)) (ιt : Yt ⟶ Y)
     (hsq : IsPullback ιt πt π (T.fromSpecResidueField t)) {j : ℤ} (hj : j < 0) :
     FibreBetti.fibreBetti π F j t = 0 := by
-  let pt : Spec (T.residueField t) := IsLocalRing.closedPoint _
+  let pt : AlgebraicGeometry.Spec (T.residueField t) := IsLocalRing.closedPoint _
   have hpb := congrFun (FibreBetti.fibreBetti_pullback hsq h j) pt
-  simp only [Function.comp_apply, Scheme.fromSpecResidueField_apply] at hpb
+  simp only [Function.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hpb
   rw [← hpb, FibreBetti.fibreBetti_eq_derivedFiberBetti (FibreBetti.isFlatFamily_pullback hsq h)]
   exact DerivedFibreOverField.derivedFiberBetti_derivedPushforwardModule_of_neg (T.residueField t)
-    πt ((Scheme.Modules.pullback ιt).obj F) _ hj pt
+    πt ((AlgebraicGeometry.Scheme.Modules.pullback ιt).obj F) _ hj pt
 
 /-- **Cohomology and base change in degree zero.** Let `π : Y ⟶ T` be proper and of finite
 presentation and `ℱ` of finite presentation and flat over `T`. If on the fibre over every point
 `t ∈ T` the cohomology of `ℱ_t` has dimension `d` in degree `0` and vanishes in positive degrees,
 then for every base change `π' : Y' ⟶ T'` of `π` along any `h : T' ⟶ T`, `Rπ'_* ℱ'` is a finite
 locally free `𝒪_{T'}`-module of rank `d` placed in degree `0`. -/
-theorem hasDerivedPushforwardRank_zero_of_fibres {Y T : Scheme.{u}} (π : Y ⟶ T)
-    (hfp : FinitePresentation π) [IsProper π] (F : Y.Modules) (hF : F.IsFinitePresentation)
+theorem hasDerivedPushforwardRank_zero_of_fibres {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T)
+    (hfp : FinitePresentation π) [AlgebraicGeometry.IsProper π] (F : Y.Modules) (hF : F.IsFinitePresentation)
     (hflat : IsFlatOver π.toLRSHom.toShHom F) (d : ℕ)
-    (hfib : ∀ t : T, ∃ (Yt : Scheme.{u}) (πt : Yt ⟶ Spec (T.residueField t)) (ιt : Yt ⟶ Y),
+    (hfib : ∀ t : T, ∃ (Yt : AlgebraicGeometry.Scheme.{u}) (πt : Yt ⟶ AlgebraicGeometry.Spec (T.residueField t)) (ιt : Yt ⟶ Y),
       IsPullback ιt πt π (T.fromSpecResidueField t) ∧
         Module.finrank (T.residueField t)
-          (cohomologyOverField (T.residueField t) πt ((Scheme.Modules.pullback ιt).obj F) 0) = d ∧
+          (cohomologyOverField (T.residueField t) πt ((AlgebraicGeometry.Scheme.Modules.pullback ιt).obj F) 0) = d ∧
         ∀ j : ℕ, 0 < j → Module.finrank (T.residueField t)
-          (cohomologyOverField (T.residueField t) πt ((Scheme.Modules.pullback ιt).obj F) j) = 0)
-    {Y' T' : Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y)
+          (cohomologyOverField (T.residueField t) πt ((AlgebraicGeometry.Scheme.Modules.pullback ιt).obj F) j) = 0)
+    {Y' T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y)
     (hsq : IsPullback h' π' π h) :
-    HasDerivedPushforwardRank π' ((Scheme.Modules.pullback h').obj F) 0 d := by
+    HasDerivedPushforwardRank π' ((AlgebraicGeometry.Scheme.Modules.pullback h').obj F) 0 d := by
   have hfam : FibreBetti.IsFlatFamily π F := ⟨hfp, inferInstance, hF, hflat⟩
   have hperf := perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward π hfp
     inferInstance F hF hflat
@@ -118,13 +120,14 @@ theorem hasDerivedPushforwardRank_zero_of_fibres {Y T : Scheme.{u}} (π : Y ⟶ 
   have hrange : Set.range h.base ⊆
       Set.range
         (Scheme.Modules.singleDegreeRankOpen (derivedPushforwardModule π F) 0 d).ι.base := by
-    rw [Scheme.Opens.range_ι, htop]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, htop]
     exact fun _ _ => trivial
   obtain ⟨M, hM, ⟨e⟩⟩ := (Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback
-    _ 0 d hperf h).mp ⟨IsOpenImmersion.lift _ h hrange, IsOpenImmersion.lift_fac _ _ _⟩
+    _ 0 d hperf h).mp ⟨AlgebraicGeometry.IsOpenImmersion.lift _ h hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨e'⟩ := baseChangeDerivedPushforward π h π' h' hsq hfp inferInstance F hF hflat
   exact ⟨M, hM, ⟨e'.symm ≪≫ e⟩⟩
 
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

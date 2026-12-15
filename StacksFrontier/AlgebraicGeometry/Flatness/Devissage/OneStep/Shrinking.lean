@@ -64,13 +64,15 @@ immersion `U.ι` rather than by the subtype coercion. `resLE_apply_eq_iff` is
 * [Stacks Project, Tag 05HA](https://stacks.math.columbia.edu/tag/05HA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological dimension along an open embedding -/
 
@@ -81,7 +83,7 @@ private lemma topologicalKrullDim_eq_of_isOpenEmbedding {A : Type v} {B : Type w
     (a : A) (hd : topologicalKrullDimAt B (j a) = topologicalKrullDim B) :
     topologicalKrullDim A = topologicalKrullDim B :=
   le_antisymm hj.isEmbedding.isInducing.topologicalKrullDim_le
-    ((hd.symm.trans (hj.topologicalKrullDimAt_eq a)).le.trans
+    ((hd.symm.trans ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hj a))).le.trans
       ((topologicalKrullDimAt_isLeast A a).2
         ⟨Set.univ, Set.mem_univ _, isOpen_univ,
           (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ A).isHomeomorph).symm⟩))
@@ -92,22 +94,22 @@ private lemma topologicalKrullDimAt_eq_of_isOpenEmbedding {A : Type v} {B : Type
     [TopologicalSpace A] [TopologicalSpace B] {j : A → B} (hj : Topology.IsOpenEmbedding j)
     (a : A) (hd : topologicalKrullDimAt B (j a) = topologicalKrullDim B) :
     topologicalKrullDimAt A a = topologicalKrullDim A :=
-  (hj.topologicalKrullDimAt_eq a).symm.trans
+  ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hj a)).symm.trans
     (hd.trans (topologicalKrullDim_eq_of_isOpenEmbedding hj a hd).symm)
 
 /-! ### Restriction of a morphism and of a module to opens -/
 
 /-- Points of an open subscheme are determined by their images in the ambient scheme. -/
-lemma ι_eq_iff {X : Scheme.{u}} {U : X.Opens} {p q : U.toScheme} :
+lemma ι_eq_iff {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {p q : U.toScheme} :
     U.ι p = U.ι q ↔ p = q :=
   ⟨fun h => U.ι.isOpenEmbedding.injective h, fun h => h ▸ rfl⟩
 
 /-- A point of an open subscheme lies over a prescribed point of an open of the target exactly
 when it does so after mapping both into the ambient schemes. -/
-lemma resLE_apply_eq_iff {X S : Scheme.{u}} (f : X ⟶ S) {V : S.Opens} {U : X.Opens}
+lemma resLE_apply_eq_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {V : S.Opens} {U : X.Opens}
     (hUV : U ≤ f ⁻¹ᵁ V) (p : U.toScheme) (s : V.toScheme) :
     f.resLE V U hUV p = s ↔ f (U.ι p) = V.ι s := by
-  rw [← show V.ι (f.resLE V U hUV p) = f (U.ι p) from Scheme.Hom.coe_resLE_apply f hUV p]
+  rw [← show V.ι (f.resLE V U hUV p) = f (U.ι p) from AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV p]
   exact ι_eq_iff.symm
 
 /-- The support of the restriction of a finite-type module along an open immersion is the inverse
@@ -115,59 +117,59 @@ image of its support.
 
 `AlgebraicGeometry.supp_restrict` is the special case of the inclusion of an open; this is the
 form with an arbitrary open immersion. -/
-lemma supp_restrict' {X Z : Scheme.{u}} (j : Z ⟶ X) [IsOpenImmersion j] (F : X.Modules)
+lemma supp_restrict' {X Z : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (F : X.Modules)
     [F.IsFiniteType] :
     SheafOfModules.supp (F.restrict j) = j ⁻¹' SheafOfModules.supp F := by
   rw [SheafOfModules.supp_eq_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback j).app F), Stacks.Modules.supp_pullback]
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app F), Stacks.Modules.supp_pullback]
 
 /-- The inverse image along an open immersion of a direct image is the direct image along the
 induced morphism of opens. This is the object-level form of
 `Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso`, with the restriction
 functors replaced by inverse images and the restricted morphism written as a `resLE`. -/
-def pullbackPushforwardResLEIso {X Z : Scheme.{u}} (i : Z ⟶ X) (G : Z.Modules)
+def pullbackPushforwardResLEIso {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (G : Z.Modules)
     (X' : X.Opens) (Z' : Z.Opens) (hZ : Z' = i ⁻¹ᵁ X') :
-    (Scheme.Modules.pullback X'.ι).obj ((Scheme.Modules.pushforward i).obj G) ≅
-      (Scheme.Modules.pushforward (i.resLE X' Z' hZ.le)).obj (G.restrict Z'.ι) := by
+    (AlgebraicGeometry.Scheme.Modules.pullback X'.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (i.resLE X' Z' hZ.le)).obj (G.restrict Z'.ι) := by
   subst hZ
-  rw [Scheme.Hom.resLE_eq_morphismRestrict]
-  exact ((Scheme.Modules.restrictFunctorIsoPullback X'.ι).app _).symm ≪≫
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback X'.ι).app _).symm ≪≫
     (Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i X').app G
 
 /-- A morphism of schemes and its restriction to an open of the target and the full inverse image
 of that open form a cartesian square with the two open immersions. -/
-lemma isPullback_ι_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
+lemma isPullback_ι_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
     (hU : U = f ⁻¹ᵁ V) :
     IsPullback U.ι (f.resLE V U hU.le) f V.ι := by
   subst hU
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using (isPullback_morphismRestrict f V).flip
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
 
 /-! ### Transport of the fibre dimension -/
 
 /-- Restricting the source and the target of `f` to opens containing `x` and its image changes
 neither the dimension of the support of the fibre module nor the maximality of its local
 dimension at `x`. -/
-lemma topologicalKrullDim_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+lemma topologicalKrullDim_supp_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsFiniteType] (V : S.Opens) (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V)
     [(F.restrict U.ι).IsFiniteType] (x : X) (hx : x ∈ U)
-    (hm : f.asFiber x ∈ SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+    (hm : f.asFiber x ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (hd : topologicalKrullDimAt
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
         ⟨f.asFiber x, hm⟩ =
-      topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)))
+      topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)))
     (hm' : (f.resLE V U hUV).asFiber ⟨x, hx⟩ ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         ((f.resLE V U hUV).fiberι (f.resLE V U hUV ⟨x, hx⟩))).obj (F.restrict U.ι))) :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((f.resLE V U hUV).fiberι (f.resLE V U hUV ⟨x, hx⟩))).obj (F.restrict U.ι))) =
         topologicalKrullDim
-          (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ∧
-      topologicalKrullDimAt (SheafOfModules.supp ((Scheme.Modules.pullback
+          (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ∧
+      topologicalKrullDimAt (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((f.resLE V U hUV).fiberι (f.resLE V U hUV ⟨x, hx⟩))).obj (F.restrict U.ι)))
           ⟨(f.resLE V U hUV).asFiber ⟨x, hx⟩, hm'⟩ =
-        topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback
+        topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((f.resLE V U hUV).fiberι (f.resLE V U hUV ⟨x, hx⟩))).obj (F.restrict U.ι))) := by
-  have hs : V.ι (f.resLE V U hUV ⟨x, hx⟩) = f x := Scheme.Hom.coe_resLE_apply f hUV ⟨x, hx⟩
+  have hs : V.ι (f.resLE V U hUV ⟨x, hx⟩) = f x := AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV ⟨x, hx⟩
   let P : Set X := {p | f p = f x ∧ p ∈ SheafOfModules.supp F}
   let e := fiberSupportHomeo f F (f x)
   let e' := (fiberSupportHomeo (f.resLE V U hUV) (F.restrict U.ι)
@@ -186,18 +188,18 @@ lemma topologicalKrullDim_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mod
   have hpoint : j ⟨(f.resLE V U hUV).asFiber ⟨x, hx⟩, hm'⟩ = ⟨f.asFiber x, hm⟩ := by
     apply Subtype.ext
     apply (f.fiberι (f x)).isEmbedding.injective
-    have hfi := Scheme.Hom.fiberι_asFiber (f.resLE V U hUV) ⟨x, hx⟩
+    have hfi := AlgebraicGeometry.Scheme.Hom.fiberι_asFiber (f.resLE V U hUV) ⟨x, hx⟩
     change f.fiberι (f x) ((f.fiberHomeo (f x)).symm _) = f.fiberι (f x) (f.asFiber x)
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm, Scheme.Hom.fiberι_asFiber]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     change U.ι ((f.resLE V U hUV).fiberι (f.resLE V U hUV ⟨x, hx⟩)
       ((f.resLE V U hUV).asFiber ⟨x, hx⟩)) = x
     rw [hfi]
     rfl
   have hdj : topologicalKrullDimAt
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
         (j ⟨(f.resLE V U hUV).asFiber ⟨x, hx⟩, hm'⟩) =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) := by
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) := by
     rwa [hpoint]
   exact ⟨topologicalKrullDim_eq_of_isOpenEmbedding hj _ hdj,
     topologicalKrullDimAt_eq_of_isOpenEmbedding hj _ hdj⟩
@@ -207,13 +209,13 @@ lemma topologicalKrullDim_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mod
 /-- Restricting a morphism with geometrically irreducible fibres to opens does not change the
 dimension of a fibre, as long as the restriction is still surjective: the restricted fibre is a
 nonempty open subspace of the original one. -/
-lemma topologicalKrullDim_fiber_resLE {X S : Scheme.{u}} (g : X ⟶ S)
-    [LocallyOfFiniteType g] [GeometricallyIrreducible g] (V : S.Opens) (U : X.Opens)
-    (hUV : U ≤ g ⁻¹ᵁ V) [Surjective (g.resLE V U hUV)] (s : V.toScheme) :
+lemma topologicalKrullDim_fiber_resLE {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.GeometricallyIrreducible g] (V : S.Opens) (U : X.Opens)
+    (hUV : U ≤ g ⁻¹ᵁ V) [AlgebraicGeometry.Surjective (g.resLE V U hUV)] (s : V.toScheme) :
     topologicalKrullDim ((g.resLE V U hUV).fiber s) =
       topologicalKrullDim (g.fiber (V.ι s)) := by
-  have : LocallyOfFiniteType (g.fiberToSpecResidueField (V.ι s)) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd _ _))
+  have : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField (V.ι s)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd _ _))
   let e := restrictedFiberHomeo g V U hUV s
   have : Nonempty ((g.resLE V U hUV).fiber s) := by
     rw [((g.resLE V U hUV).fiberHomeo s).nonempty_congr]
@@ -229,7 +231,7 @@ lemma topologicalKrullDim_fiber_resLE {X S : Scheme.{u}} (g : X ⟶ S)
 
 /-- Pure transcendence of the residue field extension at a point survives restriction of the
 source and the target to opens. -/
-lemma purelyTranscendental_resLE {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+lemma purelyTranscendental_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
     (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (x : U.toScheme) (s : S) (hs : f (U.ι x) = s)
     (s' : V.toScheme) (hs' : f.resLE V U hUV x = s')
     (H : letI := ((S.residueFieldCongr hs).inv ≫ f.residueFieldMap (U.ι x)).hom.toAlgebra
@@ -244,15 +246,15 @@ lemma purelyTranscendental_resLE {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
   let _ := (f'.residueFieldMap x).hom.toAlgebra
   have hH : PurelyTranscendental (S.residueField (f (U.ι x))) (X.residueField (U.ι x)) := H
   change PurelyTranscendental (V.toScheme.residueField (f' x)) (U.toScheme.residueField x)
-  have hfx : V.ι (f' x) = f (U.ι x) := Scheme.Hom.coe_resLE_apply f hUV x
+  have hfx : V.ι (f' x) = f (U.ι x) := AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV x
   let e : S.residueField (f (U.ι x)) ≅ V.toScheme.residueField (f' x) :=
     (S.residueFieldCongr hfx).symm ≪≫ asIso (V.ι.residueFieldMap (f' x))
   let E : X.residueField (U.ι x) ≅ U.toScheme.residueField x := asIso (U.ι.residueFieldMap x)
   have h : V.ι.residueFieldMap (f' x) ≫ f'.residueFieldMap x =
       (S.residueFieldCongr hfx).hom ≫
         f.residueFieldMap (U.ι x) ≫ U.ι.residueFieldMap x := by
-    have h₀ := Scheme.Hom.residueFieldMap_congr (Scheme.Hom.resLE_comp_ι f hUV) x
-    rwa [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp] at h₀
+    have h₀ := AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) x
+    rwa [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp] at h₀
   have he : e.hom = (S.residueFieldCongr hfx).inv ≫
     V.ι.residueFieldMap (f' x) := rfl
   have h' : e.hom ≫ f'.residueFieldMap x = f.residueFieldMap (U.ι x) ≫ E.hom := by
@@ -268,15 +270,15 @@ lemma purelyTranscendental_resLE {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
 /-! ### Assembling a standard shrinking from four principal opens -/
 
 /-- A point mapping to a point of an open of the target lies in the inverse image of that open. -/
-private theorem mem_preimage_of_apply_eq {X Y : Scheme.{u}} {g : X ⟶ Y} {U : Y.Opens} {p : X}
+private theorem mem_preimage_of_apply_eq {X Y : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ Y} {U : Y.Opens} {p : X}
     {q : Y} (h : g p = q) (hq : q ∈ U) : p ∈ g ⁻¹ᵁ U :=
   (g.mem_preimage).2 (h ▸ hq)
 
 /-- Four principal opens of the four schemes of a one-step dévissage at `x`, containing the four
 distinguished points and compatible with the three morphisms, assemble into a standard
 shrinking. -/
-def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
+def standardShrinkingOfOpens {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
     (V : S.Opens) (U : X.Opens) (T : D.toOneStepDevissage.Z.Opens)
     (W : D.toOneStepDevissage.Y.Opens) (a : Γ(S, ⊤)) (b : Γ(X, ⊤))
     (c : Γ(D.toOneStepDevissage.Z, ⊤)) (d : Γ(D.toOneStepDevissage.Y, ⊤))
@@ -285,27 +287,27 @@ def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x
     (hs : f x ∈ V) (hx : x ∈ U) (hz : D.z ∈ T) (hy : D.y ∈ W) (hUV : U ≤ f ⁻¹ᵁ V)
     (hTU : T = D.toOneStepDevissage.i ⁻¹ᵁ U) (hTW : T = D.toOneStepDevissage.π ⁻¹ᵁ W)
     (hWV : W ≤ D.toOneStepDevissage.g ⁻¹ᵁ V)
-    [Surjective (D.toOneStepDevissage.g.resLE V W hWV)] :
+    [AlgebraicGeometry.Surjective (D.toOneStepDevissage.g.resLE V W hWV)] :
     D.StandardShrinking := by
   let A := D.toOneStepDevissage
-  have : IsAffine X := A.affine_X
-  have : IsAffine S := A.affine_S
-  have : IsAffine A.Z := A.affine_Z
-  have : IsAffine A.Y := A.affine_Y
-  have : IsAffine U.toScheme := hU ▸ inferInstance
-  have : IsAffine V.toScheme := hV ▸ inferInstance
-  have : IsAffine T.toScheme := hT ▸ inferInstance
-  have : IsAffine W.toScheme := hW ▸ inferInstance
-  have : IsClosedImmersion A.i := A.closed_immersion
-  have : Smooth A.g := A.smooth
-  have : GeometricallyIrreducible A.g := A.geometrically_irreducible
+  have : AlgebraicGeometry.IsAffine X := A.affine_X
+  have : AlgebraicGeometry.IsAffine S := A.affine_S
+  have : AlgebraicGeometry.IsAffine A.Z := A.affine_Z
+  have : AlgebraicGeometry.IsAffine A.Y := A.affine_Y
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU ▸ inferInstance
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV ▸ inferInstance
+  have : AlgebraicGeometry.IsAffine T.toScheme := hT ▸ inferInstance
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW ▸ inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion A.i := A.closed_immersion
+  have : AlgebraicGeometry.Smooth A.g := A.smooth
+  have : AlgebraicGeometry.GeometricallyIrreducible A.g := A.geometrically_irreducible
   have : A.G.IsQuasicoherent := A.quasi_coherent_G
   have : A.G.IsFiniteType := A.finite_type_G
   let f' := f.resLE V U hUV
   let i' := A.i.resLE U T hTU.le
   let π' := A.π.resLE W T hTW.le
   let g' := A.g.resLE V W hWV
-  have : LocallyOfFiniteType f' := locallyOfFiniteType_resLE f V U hUV
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := locallyOfFiniteType_resLE f V U hUV
   have : (F.restrict U.ι).IsQuasicoherent := inferInstance
   have : (F.restrict U.ι).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict U.ι F
@@ -319,16 +321,16 @@ def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x
   let y' : W.toScheme := ⟨D.y, hy⟩
   have hgy : g' y' = f' x' := by
     rw [resLE_apply_eq_iff,
-      show V.ι (f' x') = f (U.ι x') from Scheme.Hom.coe_resLE_apply f hUV x']
+      show V.ι (f' x') = f (U.ι x') from AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV x']
     exact D.g_y
   have hm : f'.asFiber x' ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj (F.restrict U.ι)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj (F.restrict U.ι)) := by
     rw [Stacks.Modules.supp_pullback, supp_restrict']
-    simp only [Set.mem_preimage, Scheme.Hom.fiberι_asFiber]
+    simp only [Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     have h := D.mem_fiber_support
     rw [Stacks.Modules.supp_pullback] at h
     change x ∈ SheafOfModules.supp F
-    simpa only [Set.mem_preimage, Scheme.Hom.fiberι_asFiber] using h
+    simpa only [Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using h
   have hdim := topologicalKrullDim_supp_resLE f F V U hUV x hx D.mem_fiber_support D.dimension hm
   let C : OneStepDevissageAt f' (F.restrict U.ι) x' :=
     { toOneStepDevissage :=
@@ -345,13 +347,13 @@ def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x
             change i' ≫ f' ≫ V.ι = π' ≫ g' ≫ V.ι
             calc
               i' ≫ f' ≫ V.ι = i' ≫ U.ι ≫ f := by
-                rw [show f' ≫ V.ι = U.ι ≫ f from Scheme.Hom.resLE_comp_ι f hUV]
+                rw [show f' ≫ V.ι = U.ι ≫ f from AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV]
               _ = T.ι ≫ A.i ≫ f := by
                 simpa only [Category.assoc, i'] using congrArg (fun k => k ≫ f) hi.w.symm
               _ = T.ι ≫ A.π ≫ A.g := by rw [A.over_base]
               _ = π' ≫ W.ι ≫ A.g := by
                 simpa only [Category.assoc, π'] using congrArg (fun k => k ≫ A.g) hπ.w
-              _ = π' ≫ g' ≫ V.ι := by rw [Scheme.Hom.resLE_comp_ι]
+              _ = π' ≫ g' ≫ V.ι := by rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
           affine_X := inferInstance
           affine_S := inferInstance
           affine_Z := inferInstance
@@ -364,11 +366,11 @@ def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x
                 A.finite_presentation.2.1,
               MorphismProperty.IsStableUnderBaseChange.of_isPullback hi
                 A.finite_presentation.2.2⟩
-          module_iso := (Scheme.Modules.restrictFunctorIsoPullback U.ι).app F ≪≫
-            (Scheme.Modules.pullback U.ι).mapIso A.module_iso ≪≫
+          module_iso := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullback U.ι).mapIso A.module_iso ≪≫
             pullbackPushforwardResLEIso A.i A.G U T hTU
           finite := MorphismProperty.IsStableUnderBaseChange.of_isPullback hπ A.finite
-          smooth := by dsimp only [g', Scheme.Hom.resLE]; infer_instance
+          smooth := by dsimp only [g', AlgebraicGeometry.Scheme.Hom.resLE]; infer_instance
           geometrically_irreducible := geometricallyIrreducible_resLE A.g V W hWV
           fiber_dimension := fun t => (topologicalKrullDim_fiber_resLE A.g V W hWV t).trans
             ((A.fiber_dimension (V.ι t)).trans hdim.1.symm) }
@@ -407,8 +409,8 @@ def standardShrinkingOfOpens {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x
 prescribed principal open neighbourhood `W` of `y` cut down to the new base, and whose source
 open lies inside a prescribed principal open neighbourhood `U₀` of `x`, provided that the inverse
 image of `W` in the closed subscheme already lies over `U₀`. -/
-private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (x : X) [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+private lemma exists_standardShrinking_smooth_inside {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (F : X.Modules) (x : X) [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x) (W : D.toOneStepDevissage.Y.Opens)
     (a : Γ(D.toOneStepDevissage.Y, ⊤)) (hW : W = D.toOneStepDevissage.Y.basicOpen a)
     (hy : D.y ∈ W) (U₀ : X.Opens) (b : Γ(X, ⊤)) (hU₀ : U₀ = X.basicOpen b) (hx : x ∈ U₀)
@@ -416,17 +418,17 @@ private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X �
     ∃ E : D.StandardShrinking,
       E.Y' = W ⊓ (D.toOneStepDevissage.g ⁻¹ᵁ E.S') ∧ E.X' ≤ U₀ := by
   let A := D.toOneStepDevissage
-  have : IsAffine X := A.affine_X
-  have : IsAffine S := A.affine_S
-  have : IsClosedImmersion A.i := A.closed_immersion
-  have : Smooth A.g := A.smooth
+  have : AlgebraicGeometry.IsAffine X := A.affine_X
+  have : AlgebraicGeometry.IsAffine S := A.affine_S
+  have : AlgebraicGeometry.IsClosedImmersion A.i := A.closed_immersion
+  have : AlgebraicGeometry.Smooth A.g := A.smooth
   let O : S.Opens := ⟨A.g '' (W : Set A.Y), A.g.isOpenMap _ W.isOpen⟩
   have hsO : f x ∈ O := ⟨D.y, hy, D.g_y⟩
-  obtain ⟨c, hcO, hc⟩ := (isAffineOpen_top S).exists_basicOpen_le (⟨f x, hsO⟩ : O) trivial
+  obtain ⟨c, hcO, hc⟩ := (AlgebraicGeometry.isAffineOpen_top S).exists_basicOpen_le (⟨f x, hsO⟩ : O) trivial
   let V := S.basicOpen c
-  obtain ⟨h, hh⟩ := A.i.app_surjective ⊤ (isAffineOpen_top X) (A.π.appTop a)
+  obtain ⟨h, hh⟩ := A.i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X) (A.π.appTop a)
   have hpre : A.i ⁻¹ᵁ X.basicOpen h = A.π ⁻¹ᵁ W := by
-    rw [hW, Scheme.preimage_basicOpen_top, Scheme.preimage_basicOpen_top]
+    rw [hW, AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     exact congrArg A.Z.basicOpen hh
   let U := X.basicOpen h ⊓ U₀ ⊓ f ⁻¹ᵁ V
   let W' := W ⊓ A.g ⁻¹ᵁ V
@@ -435,8 +437,8 @@ private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X �
   have hz : D.z ∈ T := mem_preimage_of_apply_eq D.π_z hy'
   have hTU : T = A.i ⁻¹ᵁ U := by
     dsimp only [T, W', U]
-    rw [Scheme.Hom.preimage_inf, Scheme.Hom.preimage_inf, Scheme.Hom.preimage_inf, hpre,
-      ← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, A.over_base, inf_eq_left.mpr hWU]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Hom.preimage_inf, hpre,
+      ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, A.over_base, inf_eq_left.mpr hWU]
   have hxU : x ∈ U := by
     have hzh : D.z ∈ A.i ⁻¹ᵁ X.basicOpen h := by
       rw [hpre]
@@ -444,7 +446,7 @@ private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X �
     exact ⟨⟨D.i_z ▸ hzh, hx⟩, hc⟩
   have hUV : U ≤ f ⁻¹ᵁ V := inf_le_right
   have hWV : W' ≤ A.g ⁻¹ᵁ V := inf_le_right
-  have : Surjective (A.g.resLE V W' hWV) := ⟨by
+  have : AlgebraicGeometry.Surjective (A.g.resLE V W' hWV) := ⟨by
     intro t
     obtain ⟨y, hyW, hyt⟩ := hcO t.property
     refine ⟨⟨y, hyW, ?_⟩, ?_⟩
@@ -455,10 +457,10 @@ private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X �
   let d := a * A.g.appTop c
   have hd : W' = A.Y.basicOpen d := by
     change W ⊓ A.g ⁻¹ᵁ V = A.Y.basicOpen (a * A.g.appTop c)
-    rw [hW, Scheme.basicOpen_mul, ← Scheme.preimage_basicOpen_top]
+    rw [hW, AlgebraicGeometry.Scheme.basicOpen_mul, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   let E := standardShrinkingOfOpens f F x D V U T W' c (h * b * f.appTop c) (A.π.appTop d) d rfl
-    (by simp only [U, hU₀, Scheme.basicOpen_mul, ← Scheme.preimage_basicOpen_top]; rfl)
-    (by rw [show T = A.π ⁻¹ᵁ W' from rfl, hd, Scheme.preimage_basicOpen_top]) hd hc hxU hz hy'
+    (by simp only [U, hU₀, AlgebraicGeometry.Scheme.basicOpen_mul, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]; rfl)
+    (by rw [show T = A.π ⁻¹ᵁ W' from rfl, hd, AlgebraicGeometry.Scheme.preimage_basicOpen_top]) hd hc hxU hz hy'
     hUV hTU rfl hWV
   exact ⟨E, rfl, inf_le_left.trans inf_le_right⟩
 
@@ -466,23 +468,23 @@ private lemma exists_standardShrinking_smooth_inside {X S : Scheme.{u}} (f : X �
 neighbourhood `V` of `f x` in the base is a standard shrinking, whose other three opens are the
 inverse images of `V`. -/
 @[stacks 05HA "part (1)"]
-theorem exists_standardShrinking_base {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
+theorem exists_standardShrinking_base {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
     (V : S.Opens) (a : Γ(S, ⊤)) (hV : V = S.basicOpen a) (hs : f x ∈ V) :
     ∃ E : D.StandardShrinking, E.S' = V ∧ E.X' = f ⁻¹ᵁ V ∧
       E.Z' = (D.toOneStepDevissage.i ≫ f) ⁻¹ᵁ V ∧ E.Y' = D.toOneStepDevissage.g ⁻¹ᵁ V := by
   let A := D.toOneStepDevissage
-  have : GeometricallyIrreducible A.g := A.geometrically_irreducible
-  have : Surjective (A.g.resLE V (A.g ⁻¹ᵁ V) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+  have : AlgebraicGeometry.GeometricallyIrreducible A.g := A.geometrically_irreducible
+  have : AlgebraicGeometry.Surjective (A.g.resLE V (A.g ⁻¹ᵁ V) le_rfl) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
-  have hTU : (A.i ≫ f) ⁻¹ᵁ V = A.i ⁻¹ᵁ (f ⁻¹ᵁ V) := Scheme.Hom.comp_preimage _ _ _
+  have hTU : (A.i ≫ f) ⁻¹ᵁ V = A.i ⁻¹ᵁ (f ⁻¹ᵁ V) := AlgebraicGeometry.Scheme.Hom.comp_preimage _ _ _
   have hTW : (A.i ≫ f) ⁻¹ᵁ V = A.π ⁻¹ᵁ (A.g ⁻¹ᵁ V) := by
-    rw [A.over_base, Scheme.Hom.comp_preimage]
+    rw [A.over_base, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   let E := standardShrinkingOfOpens f F x D V (f ⁻¹ᵁ V) ((A.i ≫ f) ⁻¹ᵁ V) (A.g ⁻¹ᵁ V) a
     (f.appTop a) ((A.i ≫ f).appTop a) (A.g.appTop a) hV
-    (by rw [hV, Scheme.preimage_basicOpen_top]) (by rw [hV, Scheme.preimage_basicOpen_top])
-    (by rw [hV, Scheme.preimage_basicOpen_top]) hs hs
+    (by rw [hV, AlgebraicGeometry.Scheme.preimage_basicOpen_top]) (by rw [hV, AlgebraicGeometry.Scheme.preimage_basicOpen_top])
+    (by rw [hV, AlgebraicGeometry.Scheme.preimage_basicOpen_top]) hs hs
     (mem_preimage_of_apply_eq (congrArg f D.i_z) hs) (mem_preimage_of_apply_eq D.g_y hs)
     le_rfl hTU hTW le_rfl
   exact ⟨E, rfl, rfl, rfl, rfl⟩
@@ -491,8 +493,8 @@ theorem exists_standardShrinking_base {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
 point `y` of the smooth scheme, there is a standard shrinking whose smooth open is `W` cut down
 to the inverse image of the new base. -/
 @[stacks 05HA "part (2)"]
-theorem exists_standardShrinking_smooth {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
+theorem exists_standardShrinking_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
     (W : D.toOneStepDevissage.Y.Opens) (a : Γ(D.toOneStepDevissage.Y, ⊤))
     (hW : W = D.toOneStepDevissage.Y.basicOpen a) (hy : D.y ∈ W) :
     ∃ E : D.StandardShrinking, E.Y' = W ⊓ (D.toOneStepDevissage.g ⁻¹ᵁ E.S') := by
@@ -503,18 +505,18 @@ theorem exists_standardShrinking_smooth {X S : Scheme.{u}} (f : X ⟶ S) (F : X.
 /-- **Stacks Tag 05HA, part (3).** Given any open neighbourhood `U` of `x`, there is a standard
 shrinking whose source open lies inside `U`. -/
 @[stacks 05HA "part (3)"]
-theorem exists_standardShrinking_source {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
+theorem exists_standardShrinking_source {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] (D : OneStepDevissageAt f F x)
     (U : X.Opens) (hx : x ∈ U) : ∃ E : D.StandardShrinking, E.X' ≤ U := by
   let A := D.toOneStepDevissage
-  have : IsAffine X := A.affine_X
-  have : IsAffine A.Y := A.affine_Y
-  have : IsFinite A.π := A.finite
-  obtain ⟨b, hbU, hb⟩ := (isAffineOpen_top X).exists_basicOpen_le (⟨x, hx⟩ : U) trivial
+  have : AlgebraicGeometry.IsAffine X := A.affine_X
+  have : AlgebraicGeometry.IsAffine A.Y := A.affine_Y
+  have : AlgebraicGeometry.IsFinite A.π := A.finite
+  obtain ⟨b, hbU, hb⟩ := (AlgebraicGeometry.isAffineOpen_top X).exists_basicOpen_le (⟨x, hx⟩ : U) trivial
   have hz : D.z ∈ A.i ⁻¹ᵁ X.basicOpen b := mem_preimage_of_apply_eq D.i_z hb
   obtain ⟨W, hy, hW⟩ :=
     exists_open_preimage_le A.π D.z D.y D.π_z D.fiber_eq_singleton (A.i ⁻¹ᵁ X.basicOpen b) hz
-  obtain ⟨a, haW, ha⟩ := (isAffineOpen_top A.Y).exists_basicOpen_le (⟨D.y, hy⟩ : W) trivial
+  obtain ⟨a, haW, ha⟩ := (AlgebraicGeometry.isAffineOpen_top A.Y).exists_basicOpen_le (⟨D.y, hy⟩ : W) trivial
   obtain ⟨E, -, hE⟩ := exists_standardShrinking_smooth_inside f F x D (A.Y.basicOpen a) a rfl ha
     (X.basicOpen b) b rfl hb ((A.π.preimage_mono haW).trans hW)
   exact ⟨E, hE.trans hbU⟩
@@ -522,3 +524,4 @@ theorem exists_standardShrinking_source {X S : Scheme.{u}} (f : X ⟶ S) (F : X.
 end AlgebraicGeometry
 
 end
+end Stacks

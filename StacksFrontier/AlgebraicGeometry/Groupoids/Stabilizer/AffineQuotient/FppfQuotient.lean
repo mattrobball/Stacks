@@ -56,10 +56,11 @@ faithfully flat base change.
 * [Stacks Project, Tag 03BM](https://stacks.math.columbia.edu/tag/03BM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -709,3 +710,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

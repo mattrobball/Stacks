@@ -45,16 +45,18 @@ scheme chart of `X'`; the generic fibre is the case of interest.
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A chart projection of the direct image is semilinear over the pullback of functions.**
 For an étale scheme chart `V` of `Y` and an étale scheme chart of `X` above `X ×_Y V`, the
@@ -74,22 +76,22 @@ theorem moduleChartProjection_app_smul {X Y : AlgebraicSpaces B S hS} (f : X ⟶
         (show F.val.obj idx.right from
           (moduleChartProjection B S hS f V idx).app (moduleSetSheaf B S hS X F) x) := by
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
-  have hQ : PreservesFiniteProducts (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+  have hQ : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
       idx.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget RingCat.{u}) := inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget AddCommGrpCat.{u}) := inferInstance
-  refine Eq.trans (@moduleSMulObj_naturality _ _ _ hR hA
+  refine Eq.trans (@CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) F _ hP _ hQ
     (moduleChartProjection B S hS f V idx)
     (show ((smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
       (structureSetSheaf B S hS X)) from
       ((structureSharp B S hS f).hom.app (op V)).hom r) x) ?_
   rw [moduleChartProjection_app_structureSharp]
-  exact sectionsFunctor_map_moduleSMulHom
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
     (structureRingSheaf B S hS X) F idx.right
     (chartPullback B S hS f V idx r)
     ((moduleChartProjection B S hS f V idx).app (moduleSetSheaf B S hS X F) x)
@@ -126,7 +128,7 @@ theorem chartPullback_appTop {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X)
     (t : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) :
     chartPullback B S hS j V idx (((BigFppfOver.toScheme B S hS).map β).appTop t) =
       ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS j V idx ≫ β)).appTop t := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
   rfl
 
 /-- The composite of the structure morphism of an étale scheme chart of `X'` above `X' ×_X V`
@@ -181,10 +183,10 @@ hypothesis on `j` holds because every chart of `X_K` maps to `Spec K`; this is t
 freeness of `j_*F_K` used in the proof of Stacks 0DM0. -/
 theorem isTorsionFreeOver_modulePushforward_of_valuationRing {R : Type u} [CommRing R]
     [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X) (g : X ⟶ schemeSpace W)
     (F' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hqc : ((modulePushforward B S hS j).obj F').IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj F')))
     (hunit : ∀ (U' : SmallEtale B S hS X'.obj) (γ : (SmallEtale.toOver B S hS X'.obj).obj U' ⟶ W),
       U'.obj.hom ≫ (j ≫ g).hom = yoneda.map γ → ∀ t : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤),
         t ≠ 0 → IsUnit (((BigFppfOver.toScheme B S hS).map γ).appTop t)) :
@@ -198,10 +200,10 @@ theorem isTorsionFreeOver_modulePushforward_of_valuationRing {R : Type u} [CommR
 of `j_*F'` is torsion free over `h_W`. -/
 theorem isTorsionFreeOver_subobject_modulePushforward_of_valuationRing {R : Type u}
     [CommRing R] [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X) (g : X ⟶ schemeSpace W)
     (F' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hqc : ((modulePushforward B S hS j).obj F').IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj F')))
     (hunit : ∀ (U' : SmallEtale B S hS X'.obj) (γ : (SmallEtale.toOver B S hS X'.obj).obj U' ⟶ W),
       U'.obj.hom ≫ (j ≫ g).hom = yoneda.map γ → ∀ t : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤),
         t ≠ 0 → IsUnit (((BigFppfOver.toScheme B S hS).map γ).appTop t))
@@ -212,3 +214,4 @@ theorem isTorsionFreeOver_subobject_modulePushforward_of_valuationRing {R : Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

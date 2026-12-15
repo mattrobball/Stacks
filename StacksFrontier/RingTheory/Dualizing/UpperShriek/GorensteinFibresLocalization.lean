@@ -20,11 +20,12 @@ For a flat homomorphism of finite type `R → A` of Noetherian rings, the relati
   `ω^•_{A/R}` has nonzero localization at `q`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -78,7 +79,7 @@ theorem isGorensteinLocalRing_fiber_of_isInvertible_localization
     (hQ : Q.comap (Algebra.TensorProduct.includeRight : A →ₐ[R] P.Fiber A).toRingHom = q)
     (hInv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         B).choose
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((totalDerivedExtensionScalars.{u, u, u}
           (algebraMap A B)).functor.obj
           (p.upperShriekFunctor.{u, 0}.obj
@@ -99,19 +100,19 @@ theorem isGorensteinLocalRing_fiber_of_isInvertible_localization
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     B).choose
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory L).choose
-  have hInvL : MonoidalCategory.IsInvertible
+  have hInvL : CategoryTheory.MonoidalCategory.IsInvertible
       ((totalDerivedExtensionScalars.{u, u, u} (algebraMap F L)).functor.obj D) :=
     isInvertible_of_iso e.symm
       (DerivedCategory.Invertible.isInvertible_derivedExtensionScalars φ _ hInv)
   let Dloc := (StacksDraft.PseudoCoherence.derivedExtensionScalars (algebraMap F L)).obj D
-  have hDloc : MonoidalCategory.IsInvertible Dloc :=
+  have hDloc : CategoryTheory.MonoidalCategory.IsInvertible Dloc :=
     isInvertible_of_iso
       ((totalDerivedExtensionScalars.{u, u, u} (algebraMap F L)).functor.mapIso
         ((uliftDerivedSelfIso F).app D).symm) hInvL
   have hLift :
       let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         (ULift.{u} L)).choose
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((StacksDraft.TorAmplitude.scalarLift.{u, u} (R := L)).mapDerivedCategory.obj Dloc) := by
     let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       (ULift.{u} L)).choose
@@ -187,3 +188,4 @@ end Dualizing
 
 
 end
+end Stacks

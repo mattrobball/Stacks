@@ -94,9 +94,10 @@ second statement of the source's result.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe m s u v w
 
@@ -921,3 +922,4 @@ end BothShifts
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -38,18 +38,20 @@ presentation `Algebra.SubmersivePresentation.mvPolynomial` (the variables and no
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02G2 for affine space.** The projection from affine `n`-space over `Spec A` to
 `Spec A` is smooth of relative dimension `n`. -/
 theorem smoothOfRelativeDimension_specMap_C (A : Type u) [CommRing A] (n : ℕ) :
-    SmoothOfRelativeDimension n
-      (Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin n) (R := A)))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension n)]
+    AlgebraicGeometry.SmoothOfRelativeDimension n
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin n) (R := A)))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension n)]
   refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
   change (algebraMap A (MvPolynomial (Fin n) A)).IsStandardSmoothOfRelativeDimension n
   rw [RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
@@ -57,18 +59,19 @@ theorem smoothOfRelativeDimension_specMap_C (A : Type u) [CommRing A] (n : ℕ) 
 
 /-- Postcomposing a morphism smooth of relative dimension `n` with one smooth of relative
 dimension `0` keeps the relative dimension `n`. -/
-theorem SmoothOfRelativeDimension.comp_relativeDimension_zero {X Y Z : Scheme.{u}} (n : ℕ)
-    (f : X ⟶ Y) (g : Y ⟶ Z) [SmoothOfRelativeDimension n f]
-    [SmoothOfRelativeDimension 0 g] :
-    SmoothOfRelativeDimension n (f ≫ g) :=
-  inferInstanceAs (SmoothOfRelativeDimension (n + 0) (f ≫ g))
+theorem SmoothOfRelativeDimension.comp_relativeDimension_zero {X Y Z : AlgebraicGeometry.Scheme.{u}} (n : ℕ)
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.SmoothOfRelativeDimension n f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 0 g] :
+    AlgebraicGeometry.SmoothOfRelativeDimension n (f ≫ g) :=
+  inferInstanceAs (AlgebraicGeometry.SmoothOfRelativeDimension (n + 0) (f ≫ g))
 
 /-- Precomposing a morphism smooth of relative dimension `n` with an étale morphism — in
 particular an open immersion — keeps the relative dimension `n`. -/
-theorem SmoothOfRelativeDimension.etale_comp {X Y Z : Scheme.{u}} (n : ℕ)
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Etale f] [SmoothOfRelativeDimension n g] :
-    SmoothOfRelativeDimension n (f ≫ g) := by
-  have h : SmoothOfRelativeDimension (0 + n) (f ≫ g) := inferInstance
+theorem SmoothOfRelativeDimension.etale_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (n : ℕ)
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.SmoothOfRelativeDimension n g] :
+    AlgebraicGeometry.SmoothOfRelativeDimension n (f ≫ g) := by
+  have h : AlgebraicGeometry.SmoothOfRelativeDimension (0 + n) (f ≫ g) := inferInstance
   rwa [zero_add] at h
 
 end AlgebraicGeometry
+end Stacks

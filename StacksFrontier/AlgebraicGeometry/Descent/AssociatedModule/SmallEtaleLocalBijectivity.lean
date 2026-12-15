@@ -96,15 +96,17 @@ the same, so each statement here is a proper part of its clause.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Opens of an object as objects of the site -/
 
@@ -114,11 +116,11 @@ the object. -/
 @[implicit_reducible]
 public def openSubObj (T : SmallEtale B S hS) (V : T.obj.left.obj.Opens) : SmallEtale B S hS :=
   ⟨Over.mk (ObjectProperty.homMk
-      (X := B.obj (V : Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V))
+      (X := B.obj (V : AlgebraicGeometry.Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V))
       (Y := B.obj S hS) (V.ι ≫ T.obj.hom.hom)),
     (by
-      have : Etale T.obj.hom.hom := T.property
-      exact inferInstanceAs (Etale (V.ι ≫ T.obj.hom.hom)))⟩
+      have : AlgebraicGeometry.Etale T.obj.hom.hom := T.property
+      exact inferInstanceAs (AlgebraicGeometry.Etale (V.ι ≫ T.obj.hom.hom)))⟩
 
 /-- The structure morphism of `openSubObj B S hS T V` is the open immersion `V.ι` followed by the
 structure morphism of `T`. -/
@@ -132,7 +134,7 @@ of `S`, as a morphism of that site. -/
 public noncomputable def openSubHom (T : SmallEtale B S hS) (V : T.obj.left.obj.Opens) :
     openSubObj B S hS T V ⟶ T :=
   ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk
-    (X := B.obj (V : Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V)) V.ι)
+    (X := B.obj (V : AlgebraicGeometry.Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V)) V.ι)
     (by apply ObjectProperty.hom_ext; rw [ObjectProperty.FullSubcategory.comp_hom]; rfl))
 
 /-- The underlying morphism of schemes of `openSubHom B S hS T V` is the open immersion `V.ι`. -/
@@ -159,10 +161,10 @@ public theorem mem_topology_sieve₀_affineSubordinateCover (T : SmallEtale B S 
     (affineSubordinateCover B S hS T).sieve₀ ∈ topology B S hS T := by
   refine Precoverage.generate_mem_toGrothendieck
     (presieve₀_mem_precoverage_of_isOpenImmersion B S hS _ (fun x => ?_)
-      (fun i => inferInstanceAs (IsOpenImmersion (i.down.1.val.ι))))
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+      (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.val.ι))))
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := T.obj.hom.hom.base x) (U := (⊤ : S.Opens)) trivial
-  obtain ⟨V, hV, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := T.obj.left.obj) (x := x) (U := T.obj.hom.hom ⁻¹ᵁ U) hxU
   exact ⟨⟨⟨⟨V, hV⟩, ⟨U, hU⟩, hVU⟩⟩, ⟨⟨x, hxV⟩, rfl⟩⟩
 
@@ -203,7 +205,7 @@ public theorem sectionsComparison_app_map_unit (F : S.Modules) [F.IsQuasicoheren
               (structureMap B S hS).hom).unit.app
                 ((SheafOfModules.forget S.ringCatSheaf).obj F)).app (op U) a)) =
       (pullbackSectionHom T.obj.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) := by
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) := by
   refine Eq.trans
     (PresheafOfModules.naturality_apply (sectionsComparison B S hS F) j.op _) ?_
   refine Eq.trans (congrArg (fun z => (sectionsPresheafOfModules B S hS F).map j.op z)
@@ -217,8 +219,8 @@ morphism of `T` factors through an affine open `U` of `S`, then the component of
 `AlgebraicGeometry.SmallEtale.sectionsComparison` at `T` is surjective: its image is a submodule
 containing the pullback to `T` of every section of `F` over `U`, and those pullbacks span. -/
 public theorem surjective_app_sectionsComparison (F : S.Modules) [F.IsQuasicoherent]
-    {T : SmallEtale B S hS} {U : S.Opens} (hU : IsAffineOpen U)
-    (hT : IsAffineOpen (⊤ : ((toScheme B S hS).obj T).Opens))
+    {T : SmallEtale B S hS} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hT : AlgebraicGeometry.IsAffineOpen (⊤ : ((toScheme B S hS).obj T).Opens))
     (j : T ⟶ (opensToSmallEtale B S hS).obj U) :
     Function.Surjective (ModuleCat.Hom.hom ((sectionsComparison B S hS F).app (op T))) := by
   have hX : (⊤ : ((toScheme B S hS).obj T).Opens) ≤ T.obj.hom.hom ⁻¹ᵁ U :=
@@ -226,10 +228,10 @@ public theorem surjective_app_sectionsComparison (F : S.Modules) [F.IsQuasicoher
   have hmem : ∀ a : Γ(F, U), ∃ x, ModuleCat.Hom.hom
       ((sectionsComparison B S hS F).app (op T)) x =
       (pullbackSectionHom T.obj.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :=
     fun a => ⟨_, sectionsComparison_app_map_unit B S hS F j hX a⟩
   let Q : Submodule Γ((toScheme B S hS).obj T, ⊤)
-      Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
     { carrier := {y | ∃ x, ModuleCat.Hom.hom
         ((sectionsComparison B S hS F).app (op T)) x = y}
       add_mem' := by
@@ -252,12 +254,12 @@ case of `AlgebraicGeometry.SmallEtale.surjective_app_sectionsComparison` which t
 `AlgebraicGeometry.SmallEtale.affineSubordinateCover` fall under. -/
 public theorem surjective_app_sectionsComparison_openSubObj (F : S.Modules)
     [F.IsQuasicoherent] (T : SmallEtale B S hS) {V : T.obj.left.obj.Opens}
-    (hV : IsAffineOpen V) {U : S.Opens} (hU : IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hVU : V ≤ T.obj.hom.hom ⁻¹ᵁ U) :
     Function.Surjective (ModuleCat.Hom.hom
       ((sectionsComparison B S hS F).app (op (openSubObj B S hS T V)))) := by
   have : _root_.AlgebraicGeometry.IsAffine V.toScheme := hV
-  refine surjective_app_sectionsComparison B S hS F hU (isAffineOpen_top V.toScheme)
+  refine surjective_app_sectionsComparison B S hS F hU (AlgebraicGeometry.isAffineOpen_top V.toScheme)
     (homOfRangeLe B S hS U ?_)
   rintro x ⟨y, rfl⟩
   exact hVU y.property
@@ -325,8 +327,8 @@ public theorem structureSheaf_map_structureMap_app {T : SmallEtale B S hS} {U : 
     (hX : (⊤ : ((toScheme B S hS).obj T).Opens) ≤ T.obj.hom.hom ⁻¹ᵁ U) (r : Γ(S, U)) :
     (structureSheaf B S hS).obj.map j.op ((structureMap B S hS).hom.app (op U) r) =
       T.obj.hom.hom.appLE U ⊤ hX r := by
-  have hLE : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (_ : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : Y.Opens)),
-      f.appLE ⊤ ⊤ ‹_› = f.appTop := fun f _ => Scheme.Hom.appLE_eq_app f
+  have hLE : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (_ : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : Y.Opens)),
+      f.appLE ⊤ ⊤ ‹_› = f.appTop := fun f _ => AlgebraicGeometry.Scheme.Hom.appLE_eq_app f
   have e₁ : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U := Scheme.Opens.top_le_ι_preimage le_rfl
   have e₂ : (⊤ : ((toScheme B S hS).obj T).Opens) ≤ j.hom.left.hom ⁻¹ᵁ ⊤ := le_rfl
   have hgen : ∀ (f : ((toScheme B S hS).obj T) ⟶ S) (_ : T.obj.hom.hom = f)
@@ -334,10 +336,10 @@ public theorem structureSheaf_map_structureMap_app {T : SmallEtale B S hS} {U : 
       f.appLE U ⊤ h = T.obj.hom.hom.appLE U ⊤ hX := by
     rintro f rfl h
     rfl
-  have key : (Scheme.Opens.topIso U).inv ≫ (j.hom.left.hom).appTop =
+  have key : (AlgebraicGeometry.Scheme.Opens.topIso U).inv ≫ (j.hom.left.hom).appTop =
       T.obj.hom.hom.appLE U ⊤ hX := by
     rw [← Scheme.Opens.ι_appLE_top U e₁, ← hLE (j.hom.left.hom) e₂]
-    exact (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).trans
+    exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).trans
       (hgen _ (BigEtaleOver.hom_hom_eq B S hS j.hom) _)
   exact (CommRingCat.comp_apply _ _ r).symm.trans (ConcreteCategory.congr_hom key r)
 
@@ -374,7 +376,7 @@ public noncomputable def sectionsComparisonGamma (F : S.Modules) [F.IsQuasicoher
     (T : SmallEtale B S hS) :
     ModuleCat.of Γ(T.obj.left.obj, ⊤) ((pullbackPresheaf B S hS F).obj (op T)) ⟶
       ModuleCat.of Γ(T.obj.left.obj, ⊤)
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
   ModuleCat.homEquiv.symm
     { toFun := fun x => (sectionsComparison B S hS F).app (op T) x
       map_add' := fun x y => map_add ((sectionsComparison B S hS F).app (op T)).hom x y
@@ -400,8 +402,8 @@ an affine open.**  If the underlying scheme of `T` is affine and `T` factors thr
 open `U` of `S`, then an element of the span of the generators indexed by `U` which the component
 of `AlgebraicGeometry.SmallEtale.sectionsComparison` at `T` sends to `0` is itself `0`. -/
 public theorem eq_zero_of_mem_span_pullbackUnitSection (F : S.Modules) [F.IsQuasicoherent]
-    {T : SmallEtale B S hS} {U : S.Opens} (hU : IsAffineOpen U)
-    (hT : IsAffineOpen (⊤ : ((toScheme B S hS).obj T).Opens))
+    {T : SmallEtale B S hS} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hT : AlgebraicGeometry.IsAffineOpen (⊤ : ((toScheme B S hS).obj T).Opens))
     (j : T ⟶ (opensToSmallEtale B S hS).obj U)
     {x : (pullbackPresheaf B S hS F).obj (op T)}
     (hx : x ∈ Submodule.span ((structureSheaf B S hS).obj.obj (op T))
@@ -555,10 +557,10 @@ public theorem mem_topology_sieve₀_affineSubordinateCoverOver (T : SmallEtale 
     (affineSubordinateCoverOver B S hS T W).sieve₀ ∈ topology B S hS T := by
   refine Precoverage.generate_mem_toGrothendieck
     (presieve₀_mem_precoverage_of_isOpenImmersion B S hS _ (fun x => ?_)
-      (fun i => inferInstanceAs (IsOpenImmersion (i.down.1.val.ι))))
-  obtain ⟨U, hU, hxU, hUW⟩ := exists_isAffineOpen_mem_and_subset
+      (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.val.ι))))
+  obtain ⟨U, hU, hxU, hUW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := T.obj.hom.hom.base x) (U := W) (hW ⟨x, rfl⟩)
-  obtain ⟨V, hV, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := T.obj.left.obj) (x := x) (U := T.obj.hom.hom ⁻¹ᵁ U) hxU
   exact ⟨⟨⟨⟨V, hV⟩, ⟨U, hU⟩, hUW, hVU⟩⟩, ⟨⟨x, hxV⟩, rfl⟩⟩
 
@@ -597,7 +599,7 @@ public instance isLocallyInjective_sectionsComparison (F : S.Modules) [F.IsQuasi
         (openSubHom B S hS (unop Zop) V).op
           ((x : (pullbackPresheaf B S hS F).obj Zop) - y) = 0 := by
       refine eq_zero_of_mem_span_pullbackUnitSection B S hS F hU
-        (isAffineOpen_top V.toScheme) (homOfRangeLe B S hS U hr) ?_ ?_
+        (AlgebraicGeometry.isAffineOpen_top V.toScheme) (homOfRangeLe B S hS U hr) ?_ ?_
       · refine span_pullbackUnitSection_mono B S hS F hUW
           (openSubHom B S hS (unop Zop) V ≫ g) _ ?_
         exact map_mem_span_pullbackUnitSection B S hS F
@@ -698,3 +700,4 @@ public noncomputable def associatedModuleObjIsoSections (F : S.Modules) [F.IsQua
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

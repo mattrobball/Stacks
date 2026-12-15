@@ -34,16 +34,18 @@ Pulling a line bundle back along a nonconstant `φ` multiplies its degree by `de
   for every `φ` over `k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PicardCurve
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PicardCurve
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.CurveGraph
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k))
 
 open Classical in
 /-- **The degree `deg φ`** of a morphism `φ : C ⟶ C` over `k` of a curve: the degree of the
@@ -67,7 +69,7 @@ theorem curveMapDegree_of_constant [IsCurve k f] (φ : C ⟶ C) (w : φ ≫ f = 
   rw [curveMapDegree, dite_eq_right (not_not.mpr hc)]
 
 /-- **The degree of a Picard class is the degree of its chosen representative.** -/
-theorem picardDegree_eq_invertibleCurveDegree_rep [IsCurve k f] [IsProper f]
+theorem picardDegree_eq_invertibleCurveDegree_rep [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (y : Stacks.Picard.ofScheme C) :
     picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace y) =
       letI := isInvertible_of_stacks_isInvertible C (rep y)
@@ -84,7 +86,7 @@ theorem picardDegree_eq_invertibleCurveDegree_rep [IsCurve k f] [IsProper f]
 
 /-- **Pulling back along a nonconstant endomorphism multiplies degrees by `deg φ`**
 ([Stacks, Tag 0AYZ] in rank one): `deg(φ^* L) = deg φ · deg L`. -/
-theorem picardDegree_schemePullbackClass_of_not_constant [IsCurve k f] [IsProper f]
+theorem picardDegree_schemePullbackClass_of_not_constant [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
     (hnc : ¬ ∃ y : C, ∀ x : C, φ.base x = y) (y : Stacks.Picard.ofScheme C) :
     picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace
@@ -98,7 +100,7 @@ theorem picardDegree_schemePullbackClass_of_not_constant [IsCurve k f] [IsProper
     (Stacks.Picard.picardRepresentative C.toRingedSpace
       (Stacks.Picard.schemePullbackClass φ y)).property
   let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-      ((Scheme.Modules.pullback φ).obj (rep y)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (rep y)) :=
     isInvertible_of_stacks_isInvertible C _
       (Stacks.Picard.isInvertible_of_iso e
         (Stacks.Picard.picardRepresentative C.toRingedSpace
@@ -109,21 +111,21 @@ theorem picardDegree_schemePullbackClass_of_not_constant [IsCurve k f] [IsProper
   exact curveDegree_pullback_eq_degreeOver_mul k f f φ w hnc (rep y) 1
 
 /-- **Pulling back along a constant morphism kills every Picard class.** -/
-theorem schemePullbackClass_eq_zero_of_constant {Y : Scheme.{u}} (φ : Y ⟶ C)
+theorem schemePullbackClass_eq_zero_of_constant {Y : AlgebraicGeometry.Scheme.{u}} (φ : Y ⟶ C)
     (hc : ∃ y : C, ∀ x : Y, φ.base x = y) (L : Stacks.Picard.ofScheme C) :
     Stacks.Picard.schemePullbackClass φ L = 0 := by
   obtain ⟨y, hy⟩ := hc
   obtain ⟨U, hyU, hU⟩ := Stacks.Picard.exists_mem_schemePullbackClass_eq_zero L y
   have hrange : Set.range φ.base ⊆ Set.range U.ι.base := by
     rintro _ ⟨x, rfl⟩
-    rwa [Scheme.Opens.range_ι, hy x]
-  have hfac : IsOpenImmersion.lift U.ι φ hrange ≫ U.ι = φ := IsOpenImmersion.lift_fac _ _ _
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι, hy x]
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift U.ι φ hrange ≫ U.ι = φ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   rw [← hfac, ← Stacks.Picard.schemePullbackClass_comp, hU,
     Stacks.PicardFunctor.schemePullbackClass_zero]
 
 /-- **Pulling back along any endomorphism over `k` multiplies degrees by `deg φ`**:
 `deg(φ^* L) = deg φ · deg L`, including a constant `φ`, for which both sides vanish. -/
-theorem picardDegree_schemePullbackClass [IsCurve k f] [IsProper f]
+theorem picardDegree_schemePullbackClass [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
     (y : Stacks.Picard.ofScheme C) :
     picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace
@@ -139,3 +141,4 @@ theorem picardDegree_schemePullbackClass [IsCurve k f] [IsProper f]
 end AlgebraicGeometry.CurveGraph
 
 end
+end Stacks

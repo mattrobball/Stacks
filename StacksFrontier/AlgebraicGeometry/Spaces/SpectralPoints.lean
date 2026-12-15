@@ -80,17 +80,19 @@ functoriality of the map on points for the other.
 * [Stacks Project, Tag 0AHR](https://stacks.math.columbia.edu/tag/0AHR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point space of an algebraic space over `S` is prespectral: an étale chart from a
 scheme is continuous, open and surjective on points by Tags 03BX, 03IR and 03H5, the point
@@ -154,7 +156,7 @@ theorem quasiSeparatedSpace_points_of_isAbsolutelyQuasiSeparated
   -- a quasi-compact open of the point space is the image of an affine chart of `X`
   have chart (T : Set (points B S hS X)) (hTo : IsOpen T) (hTc : IsCompact T) :
       ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
           Set.range (pointsMap B S hS (yoneda.obj U) f) = T := by
     let Tsub : Subfunctor X := (eOpen.symm ⟨T, hTo⟩).val
     have hTsub : IsOpenSubspace B S hS Tsub := (eOpen.symm ⟨T, hTo⟩).property
@@ -229,3 +231,4 @@ theorem spectralSpace_points_of_isQuasiCompactSpace_isAbsolutelyQuasiSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,39 +24,41 @@ lying over `U` under which the zero section `t = 0` is the section `σ`.
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The power series chart along a section.** Let `f : X ⟶ S` be smooth with `S` locally
 Noetherian, `σ` a section of `f` and `s ∈ S`. There are an affine open `U ∋ s`, an integer `d`
 and a flat morphism `φ : Spec Γ(S, U)[[t_1, …, t_d]] ⟶ X` with `f ∘ φ` the structure map to
 `U ⊆ S`, and with `φ` restricted to the zero section `t = 0` equal to `σ` on `U`. -/
-theorem exists_flat_powerSeries_chart_of_section {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
-    [IsLocallyNoetherian S] (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (s : S) :
-    ∃ (U : S.Opens) (hU : IsAffineOpen U) (_ : s ∈ U) (d : ℕ)
-      (φ : Spec (.of (MvPowerSeries (Fin d) Γ(S, U))) ⟶ X),
-      Flat φ ∧ φ ≫ f = Spec.map (CommRingCat.ofHom MvPowerSeries.C) ≫ hU.fromSpec ∧
-        Spec.map (CommRingCat.ofHom MvPowerSeries.constantCoeff) ≫ φ = hU.fromSpec ≫ σ := by
+theorem exists_flat_powerSeries_chart_of_section {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (s : S) :
+    ∃ (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (_ : s ∈ U) (d : ℕ)
+      (φ : AlgebraicGeometry.Spec (.of (MvPowerSeries (Fin d) Γ(S, U))) ⟶ X),
+      AlgebraicGeometry.Flat φ ∧ φ ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPowerSeries.C) ≫ hU.fromSpec ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPowerSeries.constantCoeff) ≫ φ = hU.fromSpec ≫ σ := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨U, V, hU, hV, hsU, -, hVU, hUV, sectionHom, hsec, hfree, -⟩ :=
     exists_affineOpens_free_conormal_powerSeries f σ hσ s
       (InfinitesimalLifting.smoothAt_of_smooth f _)
   let : Algebra Γ(S, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
   have hsm : Algebra.Smooth Γ(S, U) Γ(X, V) := RingHom.smooth_algebraMap.mp
-    (HasRingHomProperty.appLE (P := @Smooth) f inferInstance ⟨U, hU⟩ ⟨V, hV⟩ hVU)
+    (AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.Smooth) f inferInstance ⟨U, hU⟩ ⟨V, hV⟩ hVU)
   let : Algebra Γ(X, V) Γ(S, U) := sectionHom.toAlgebra
   obtain ⟨eAdic, heAdic⟩ :=
     exists_adicCompletion_algEquiv_mvPowerSeries_constantCoeff sectionHom hsm hfree
-  have : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
-  have hflat : Flat (Spec.map (CommRingCat.ofHom
+  have : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V))))) := by
-    refine Flat.SpecMap_iff.mpr ?_
+    refine AlgebraicGeometry.Flat.SpecMap_iff.mpr ?_
     rw [CommRingCat.hom_ofHom]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
   have hC : f.appLE U V hVU ≫ CommRingCat.ofHom
@@ -77,16 +79,17 @@ theorem exists_flat_powerSeries_chart_of_section {X S : Scheme.{u}} (f : X ⟶ S
     rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, heAdic,
       ← hsec]
     rfl
-  refine ⟨U, hU, hsU, _, Spec.map eAdic.toRingEquiv.toCommRingCatIso.hom ≫
-    Spec.map (CommRingCat.ofHom
+  refine ⟨U, hU, hsU, _, AlgebraicGeometry.Spec.map eAdic.toRingEquiv.toCommRingCatIso.hom ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, V) (AdicCompletion (RingHom.ker sectionHom) Γ(X, V)))) ≫ hV.fromSpec,
     inferInstance, ?_, ?_⟩
   · rw [← hC, Category.assoc, Category.assoc,
-      ← IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU]
-    simp only [Spec.map_comp, Category.assoc]
-  · rw [← IsAffineOpen.SpecMap_appLE_fromSpec σ hV hU hUV, ← hcc]
-    simp only [Spec.map_comp, Category.assoc]
+      ← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU]
+    simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+  · rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec σ hV hU hUV, ← hcc]
+    simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 end AlgebraicGeometry
 
 end
+end Stacks

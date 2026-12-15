@@ -50,7 +50,7 @@ open IsLocalRing
 /-- **Flatness over a base ring at a prime passes to smaller primes.** For a ring map `A → B`,
 a `B`-module `M` and ideals `q ≤ p` of `B`, the localization `M_q` is a further localization of
 `M_p` over `B`, so it is flat over `A` as soon as `M_p` is. -/
-theorem Module.Flat.localizedModule_primeCompl_of_le {A B M : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.Module.Flat.localizedModule_primeCompl_of_le {A B M : Type*} [CommRing A] [CommRing B]
     [Algebra A B] [AddCommGroup M] [Module B M] [Module A M] [IsScalarTower A B M]
     {q p : Ideal B} [q.IsPrime] [p.IsPrime] (hqp : q ≤ p)
     (h : Module.Flat A (LocalizedModule p.primeCompl M)) :
@@ -58,7 +58,7 @@ theorem Module.Flat.localizedModule_primeCompl_of_le {A B M : Type*} [CommRing A
   have hle : p.primeCompl ≤ q.primeCompl := fun _ hx =>
     Ideal.mem_primeCompl_iff.mpr fun hxq => Ideal.mem_primeCompl_iff.mp hx (hqp hxq)
   have : Module.Flat A (LocalizedModule p.primeCompl M) := h
-  exact Module.Flat.of_isLocalizedModule_of_tower q.primeCompl
+  exact Stacks.Module.Flat.of_isLocalizedModule_of_tower q.primeCompl
     (IsLocalizedModule.liftOfLE p.primeCompl q.primeCompl hle
       (LocalizedModule.mkLinearMap p.primeCompl M)
       (LocalizedModule.mkLinearMap q.primeCompl M))

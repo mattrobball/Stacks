@@ -56,11 +56,13 @@ the two lemmas about it take their argument there and ascribe it to `Γ(X, V)` o
 * [Stacks Project, Tag 0G5W](https://stacks.math.columbia.edu/tag/0G5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite DirectSum
 
 universe u
 
@@ -148,7 +150,7 @@ section OneVar
 variable {A : Type u} [CommRing A]
 
 /-- On the whole spectrum every function is an admissible coefficient. -/
-private theorem openProjIdeal_top : openProjIdeal (⊤ : (Spec (.of A)).Opens) = ⊤ := by
+private theorem openProjIdeal_top : openProjIdeal (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) = ⊤ := by
   ext a
   rw [openProjIdeal, PrimeSpectrum.mem_vanishingIdeal]
   change (∀ x ∈ (Set.univ : Set (PrimeSpectrum A))ᶜ, a ∈ x.asIdeal) ↔ a ∈ (⊤ : Ideal A)
@@ -202,7 +204,7 @@ section ReesChart
 
 open Stacks.RelativeProj
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) (V : X.affineOpens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (V : X.affineOpens)
   (hI : I.ideal V = ⊤)
 
 include hI
@@ -318,10 +320,11 @@ This is `AlgebraicGeometry.isIso_blowUp_restrict_compl_support` of
 it with the complement written out; the tag is registered there.  The instance is kept so that
 `IsIso (blowUpToBase I ∣_ I.support.compl)` is found by synthesis at the `.compl` spelling. -/
 @[sga "7 XVIII 2.1" "more general"]
-public instance isIso_blowUpToBase_restrict_compl_support {X : Scheme.{u}}
+public instance isIso_blowUpToBase_restrict_compl_support {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) : IsIso (blowUpToBase I ∣_ I.support.compl) :=
   isIso_blowUp_restrict_compl_support I
 
 end AlgebraicGeometry
 
 end
+end Stacks

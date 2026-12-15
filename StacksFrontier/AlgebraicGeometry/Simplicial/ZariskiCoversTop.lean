@@ -141,18 +141,18 @@ variable {V U : SimplicialObject Scheme.{u}}
 /-- Every object of the total Zariski site admits an arrow into the image of the degreewise
 inverse-image functor of a morphism of simplicial schemes: the object `(m, V')` maps to
 `(m, ⊤)`, which is the inverse image of `(m, ⊤)`. -/
-public theorem exists_hom_zariskiPullback (f : V ⟶ U) (A : ZariskiOpen V) :
-    ∃ T : ZariskiOpen U, Nonempty (A ⟶ (zariskiPullback f).obj T) :=
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.exists_hom_zariskiPullback (f : V ⟶ U) (A : Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen V) :
+    ∃ T : Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen U, Nonempty (A ⟶ (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiPullback f).obj T) :=
   ⟨⟨A.degree, ⊤⟩, ⟨{ base := 𝟙 _, le := fun _ _ => trivial }⟩⟩
 
 /-- **A family covering the top of the total Zariski site pulls back to one.** If `{W_i}` covers
 the top of the total Zariski site of `U`, then the degreewise inverse images `{f⁻¹W_i}` cover
 the top of the total Zariski site of `V`. -/
-public theorem coversTop_zariskiPullback (f : V ⟶ U) {I : Type*} {W : I → ZariskiOpen U}
-    (hW : (zariskiTopology U).CoversTop W) :
-    (zariskiTopology V).CoversTop fun i ↦ (zariskiPullback f).obj (W i) :=
-  Stacks.CategoryTheory.coversTop_map_of_forall_exists_hom (zariskiPullback f)
-    (exists_hom_zariskiPullback f) hW
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.coversTop_zariskiPullback (f : V ⟶ U) {I : Type*} {W : I → Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen U}
+    (hW : (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology U).CoversTop W) :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology V).CoversTop fun i ↦ (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiPullback f).obj (W i) :=
+  Stacks.CategoryTheory.coversTop_map_of_forall_exists_hom (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiPullback f)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.exists_hom_zariskiPullback f) hW
 
 end AlgebraicGeometry.SimplicialScheme
 

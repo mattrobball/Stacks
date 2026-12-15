@@ -31,18 +31,20 @@ and the sheafification of a parasitic presheaf is parasitic, which is part (2)(a
 * [Stacks Project, Tag 0775](https://stacks.math.columbia.edu/tag/0775)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒴 : AlgebraicStacks.{u, w} B S hS)
   {A : Type*} [Category* A] [Abelian A] [HasInjectiveResolutions A]
   (π : A ⥤ fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴) [π.Additive]
@@ -61,7 +63,7 @@ theorem isParasitic_rightDerived_of_isZero_sections (M : A) (q : ℕ)
     ModuleCat.isZero_iff_subsingleton.1
       (((Stacks.SheafOfModules.rightDerivedForgetObjObjIso R π q M y).isZero_iff).2 (h y hy))
   exact fun y hy => ModuleCat.isZero_iff_subsingleton.1
-    (((SheafOfModules.evaluation R (op y)).mapIso
+    (((_root_.SheafOfModules.evaluation R (op y)).mapIso
       ((Stacks.SheafOfModules.rightDerivedIsoSheafificationForget R π q).app M)).isZero_iff.2
       (ModuleCat.isZero_iff_subsingleton.2
         (isParasitic_sheafification.{u, w, u + 1} B S hS 𝒴 .fppf Pq hP y hy)))
@@ -69,3 +71,4 @@ theorem isParasitic_rightDerived_of_isZero_sections (M : A) (q : ℕ)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -38,86 +38,88 @@ restriction maps of the two determinant sheaves on both sides.
   charts lying over charts form a morphism of chart module systems.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
   (w : b ≫ f = f' ≫ a) (hf : Syntomic f) (hf' : Syntomic f')
 
 /-- **The base change map `det(NL_{Γ(V)/Γ(U)}) → det(NL_{Γ(V')/Γ(U')})`** along a good square of
 charts over the commutative square `b ≫ f = f' ≫ a`, semilinear along `Γ(Y, V) → Γ(Y', V')`. -/
-def detNLSquareMap (c : f.chartIndex.ι) (c' : f'.chartIndex.ι) (hU : c'.val.1.val ≤
+def detNLSquareMap (c : (chartIndex f).ι) (c' : (chartIndex f').ι) (hU : c'.val.1.val ≤
     a ⁻¹ᵁ c.val.1.val)
     (hV : c'.val.2.val ≤
-        b ⁻¹ᵁ c.val.2.val) (hsq : f.IsGoodChartSquare w c.property c'.property hU hV) :
-    f.detNLChart hf c →ₛₗ[(b.appLE c.val.2.val c'.val.2.val hV).hom] f'.detNLChart hf' c' :=
-  letI := f.chartAlgebra c.property
-  letI := f'.chartAlgebra c'.property
-  letI := a.chartAlgebra hU
-  letI := b.chartAlgebra hV
+        b ⁻¹ᵁ c.val.2.val) (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV) :
+    (detNLChart f hf c) →ₛₗ[(b.appLE c.val.2.val c'.val.2.val hV).hom] (detNLChart f') hf' c' :=
+  letI := (chartAlgebra f c.property)
+  letI := (chartAlgebra f' c'.property)
+  letI := (chartAlgebra a hU)
+  letI := (chartAlgebra b hV)
   letI := squareAlgebra f' a hU c'.property
   haveI := isScalarTower_squareAlgebra_left hU c'.property
-  haveI := f.isScalarTower_squareAlgebra_right w c.property hU hV c'.property
-  haveI := f.syntomic_chartAlgebra hf c.val.1 c.val.2 c.property
-  haveI := f'.syntomic_chartAlgebra hf' c'.val.1 c'.val.2 c'.property
+  haveI := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property hU hV c'.property
+  haveI := (syntomic_chartAlgebra f hf c.val.1 c.val.2 c.property)
+  haveI := (syntomic_chartAlgebra f' hf' c'.val.1 c'.val.2 c'.property)
   NaiveCotangent.detNLMap hsq
 
 section Refine
 
-variable (c c₁ : f.chartIndex.ι) (c₁' : f'.chartIndex.ι) (hc : f.chartIndex.Refines c₁ c)
+variable (c c₁ : (chartIndex f).ι) (c₁' : (chartIndex f').ι) (hc : (chartIndex f).Refines c₁ c)
   (hU₁ : c₁'.val.1.val ≤ a ⁻¹ᵁ c₁.val.1.val) (hV₁ : c₁'.val.2.val ≤ b ⁻¹ᵁ c₁.val.2.val)
 
 /-- Restricting to a refinement on the source and then base changing along a good square is base
 changing along a good composite square. -/
 private theorem exists_isGoodChartSquare_detNLSquareMap_detNLChartRestrict
-    (hsq₁ : f.IsGoodChartSquare w c₁.property c₁'.property hU₁ hV₁) :
-    ∃ hsq₃ : f.IsGoodChartSquare w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
+    (hsq₁ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c₁.property c₁'.property hU₁ hV₁) :
+    ∃ hsq₃ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
       (hV₁.trans (b.preimage_mono hc.2.le)),
-      ∀ x : f.detNLChart hf c,
-        detNLSquareMap w hf hf' c₁ c₁' hU₁ hV₁ hsq₁ (f.detNLChartRestrict hf hc x) =
+      ∀ x : (detNLChart f hf c),
+        detNLSquareMap w hf hf' c₁ c₁' hU₁ hV₁ hsq₁ ((detNLChartRestrict f hf hc x)) =
           detNLSquareMap w hf hf' c c₁' _ _ hsq₃ x := by
-  let := f.chartAlgebra c.property
-  let := f.chartAlgebra c₁.property
-  let := f'.chartAlgebra c₁'.property
-  let := X.restrictAlgebra hc.1.le
-  let := Y.restrictAlgebra hc.2.le
-  let := f.chartAlgebra (hc.2.le.trans c.property)
-  let := a.chartAlgebra hU₁
-  let := b.chartAlgebra hV₁
+  let := (chartAlgebra f c.property)
+  let := (chartAlgebra f c₁.property)
+  let := (chartAlgebra f' c₁'.property)
+  let := (restrictAlgebra X hc.1.le)
+  let := (restrictAlgebra Y hc.2.le)
+  let := (chartAlgebra f (hc.2.le.trans c.property))
+  let := (chartAlgebra a hU₁)
+  let := (chartAlgebra b hV₁)
   let := squareAlgebra f' a hU₁ c₁'.property
-  let := a.chartAlgebra (hU₁.trans (a.preimage_mono hc.1.le))
-  let := b.chartAlgebra (hV₁.trans (b.preimage_mono hc.2.le))
+  let := (chartAlgebra a (hU₁.trans (a.preimage_mono hc.1.le)))
+  let := (chartAlgebra b (hV₁.trans (b.preimage_mono hc.2.le)))
   let := squareAlgebra f' a (hU₁.trans (a.preimage_mono hc.1.le)) c₁'.property
-  have := f.isScalarTower_chartAlgebra_restrict c.property c₁.property hc.1.le hc.2.le
-  have := f.isScalarTower_restrict_chartAlgebra c.property hc.2.le
+  have := (isScalarTower_chartAlgebra_restrict f c.property c₁.property hc.1.le hc.2.le)
+  have := (isScalarTower_restrict_chartAlgebra f c.property hc.2.le)
   have := isScalarTower_squareAlgebra_left hU₁ c₁'.property
-  have := f.isScalarTower_squareAlgebra_right w c₁.property hU₁ hV₁ c₁'.property
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c₁.property hU₁ hV₁ c₁'.property
   have := isScalarTower_squareAlgebra_left (hU₁.trans (a.preimage_mono hc.1.le)) c₁'.property
-  have := f.isScalarTower_squareAlgebra_right w c.property (hU₁.trans (a.preimage_mono hc.1.le))
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property (hU₁.trans (a.preimage_mono hc.1.le))
     (hV₁.trans (b.preimage_mono hc.2.le)) c₁'.property
   have : IsScalarTower Γ(X, c.val.1.val) Γ(X, c₁.val.1.val) Γ(X', c₁'.val.1.val) :=
     .of_algebraMap_eq fun x => by
-      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
+      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
   have : IsScalarTower Γ(Y, c.val.2.val) Γ(Y, c₁.val.2.val) Γ(Y', c₁'.val.2.val) :=
     .of_algebraMap_eq fun x => by
-      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
-  have := f.syntomic_chartAlgebra hf c.val.1 c.val.2 c.property
-  have := f.syntomic_chartAlgebra hf c₁.val.1 c₁.val.2 c₁.property
-  have := f'.syntomic_chartAlgebra hf' c₁'.val.1 c₁'.val.2 c₁'.property
-  have hsq₂ := f.isGoodSquare_of_isBasicOpenOf c.property c₁.property hc.1 hc.2
+      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
+  have := (syntomic_chartAlgebra f hf c.val.1 c.val.2 c.property)
+  have := (syntomic_chartAlgebra f hf c₁.val.1 c₁.val.2 c₁.property)
+  have := (syntomic_chartAlgebra f' hf' c₁'.val.1 c₁'.val.2 c₁'.property)
+  have hsq₂ := (isGoodSquare_of_isBasicOpenOf f c.property c₁.property hc.1 hc.2)
   have hsq₃ := NaiveCotangent.IsGoodSquare.trans hsq₂ hsq₁
   exact ⟨hsq₃, fun x => NaiveCotangent.detNLMap_detNLMap hsq₂ hsq₁ hsq₃ x⟩
 
 include hf hf' in
 /-- A good square of charts preceded by a refinement on the source is good. -/
-theorem isGoodChartSquare_of_refines_left (hsq₁ : f.IsGoodChartSquare w c₁.property c₁'.property
+theorem isGoodChartSquare_of_refines_left (hsq₁ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c₁.property c₁'.property
     hU₁ hV₁) :
-    f.IsGoodChartSquare w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
+    (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
       (hV₁.trans (b.preimage_mono hc.2.le)) :=
   (exists_isGoodChartSquare_detNLSquareMap_detNLChartRestrict w hf hf' c c₁ c₁' hc hU₁ hV₁
     hsq₁).1
@@ -125,11 +127,11 @@ theorem isGoodChartSquare_of_refines_left (hsq₁ : f.IsGoodChartSquare w c₁.p
 /-- **The base change maps are compatible with the restriction maps of `det(NL_{Y/X})`**:
 restricting to a refinement `c₁` of `c` and then base changing along a good square from `c₁` to
 `c₁'` is base changing along the composite square. -/
-theorem detNLSquareMap_detNLChartRestrict (hsq₁ : f.IsGoodChartSquare w c₁.property
+theorem detNLSquareMap_detNLChartRestrict (hsq₁ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c₁.property
     c₁'.property hU₁ hV₁)
-    (hsq₃ : f.IsGoodChartSquare w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
-      (hV₁.trans (b.preimage_mono hc.2.le))) (x : f.detNLChart hf c) :
-    detNLSquareMap w hf hf' c₁ c₁' hU₁ hV₁ hsq₁ (f.detNLChartRestrict hf hc x) =
+    (hsq₃ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hU₁.trans (a.preimage_mono hc.1.le))
+      (hV₁.trans (b.preimage_mono hc.2.le))) (x : (detNLChart f hf c)) :
+    detNLSquareMap w hf hf' c₁ c₁' hU₁ hV₁ hsq₁ ((detNLChartRestrict f hf hc x)) =
       detNLSquareMap w hf hf' c c₁' _ _ hsq₃ x :=
   (exists_isGoodChartSquare_detNLSquareMap_detNLChartRestrict w hf hf' c c₁ c₁' hc hU₁ hV₁
     hsq₁).2 x
@@ -138,63 +140,63 @@ end Refine
 
 section RefineTarget
 
-variable (c : f.chartIndex.ι) (c' c₁' : f'.chartIndex.ι) (hc' : f'.chartIndex.Refines c₁' c')
+variable (c : (chartIndex f).ι) (c' c₁' : (chartIndex f').ι) (hc' : (chartIndex f').Refines c₁' c')
   (hU : c'.val.1.val ≤ a ⁻¹ᵁ c.val.1.val) (hV : c'.val.2.val ≤ b ⁻¹ᵁ c.val.2.val)
 
 /-- Base changing along a good square and then restricting to a refinement on the target is base
 changing along a good composite square. -/
 private theorem exists_isGoodChartSquare_detNLChartRestrict_detNLSquareMap
-    (hsq : f.IsGoodChartSquare w c.property c'.property hU hV) :
-    ∃ hsq₃ : f.IsGoodChartSquare w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV),
-      ∀ x : f.detNLChart hf c,
-        f'.detNLChartRestrict hf' hc' (detNLSquareMap w hf hf' c c' hU hV hsq x) =
+    (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV) :
+    ∃ hsq₃ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV),
+      ∀ x : (detNLChart f hf c),
+        (detNLChartRestrict f' hf' hc' (detNLSquareMap w hf hf' c c' hU hV hsq x)) =
           detNLSquareMap w hf hf' c c₁' _ _ hsq₃ x := by
-  let := f.chartAlgebra c.property
-  let := f'.chartAlgebra c'.property
-  let := f'.chartAlgebra c₁'.property
-  let := a.chartAlgebra hU
-  let := b.chartAlgebra hV
+  let := (chartAlgebra f c.property)
+  let := (chartAlgebra f' c'.property)
+  let := (chartAlgebra f' c₁'.property)
+  let := (chartAlgebra a hU)
+  let := (chartAlgebra b hV)
   let := squareAlgebra f' a hU c'.property
-  let := X'.restrictAlgebra hc'.1.le
-  let := Y'.restrictAlgebra hc'.2.le
-  let := f'.chartAlgebra (hc'.2.le.trans c'.property)
-  let := a.chartAlgebra (hc'.1.le.trans hU)
-  let := b.chartAlgebra (hc'.2.le.trans hV)
+  let := (restrictAlgebra X' hc'.1.le)
+  let := (restrictAlgebra Y' hc'.2.le)
+  let := (chartAlgebra f' (hc'.2.le.trans c'.property))
+  let := (chartAlgebra a (hc'.1.le.trans hU))
+  let := (chartAlgebra b (hc'.2.le.trans hV))
   let := squareAlgebra f' a (hc'.1.le.trans hU) c₁'.property
   have := isScalarTower_squareAlgebra_left hU c'.property
-  have := f.isScalarTower_squareAlgebra_right w c.property hU hV c'.property
-  have := f'.isScalarTower_chartAlgebra_restrict c'.property c₁'.property hc'.1.le hc'.2.le
-  have := f'.isScalarTower_restrict_chartAlgebra c'.property hc'.2.le
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property hU hV c'.property
+  have := (isScalarTower_chartAlgebra_restrict f' c'.property c₁'.property hc'.1.le hc'.2.le)
+  have := (isScalarTower_restrict_chartAlgebra f' c'.property hc'.2.le)
   have := isScalarTower_squareAlgebra_left (hc'.1.le.trans hU) c₁'.property
-  have := f.isScalarTower_squareAlgebra_right w c.property (hc'.1.le.trans hU) (hc'.2.le.trans hV)
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property (hc'.1.le.trans hU) (hc'.2.le.trans hV)
     c₁'.property
   have : IsScalarTower Γ(X, c.val.1.val) Γ(X', c'.val.1.val) Γ(X', c₁'.val.1.val) :=
     .of_algebraMap_eq fun x => by
-      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   have : IsScalarTower Γ(Y, c.val.2.val) Γ(Y', c'.val.2.val) Γ(Y', c₁'.val.2.val) :=
     .of_algebraMap_eq fun x => by
-      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-  have := f.syntomic_chartAlgebra hf c.val.1 c.val.2 c.property
-  have := f'.syntomic_chartAlgebra hf' c'.val.1 c'.val.2 c'.property
-  have := f'.syntomic_chartAlgebra hf' c₁'.val.1 c₁'.val.2 c₁'.property
-  have hsq₂ := f'.isGoodSquare_of_isBasicOpenOf c'.property c₁'.property hc'.1 hc'.2
+      simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
+  have := (syntomic_chartAlgebra f hf c.val.1 c.val.2 c.property)
+  have := (syntomic_chartAlgebra f' hf' c'.val.1 c'.val.2 c'.property)
+  have := (syntomic_chartAlgebra f' hf' c₁'.val.1 c₁'.val.2 c₁'.property)
+  have hsq₂ := (isGoodSquare_of_isBasicOpenOf f' c'.property c₁'.property hc'.1 hc'.2)
   have hsq₃ := NaiveCotangent.IsGoodSquare.trans hsq hsq₂
   exact ⟨hsq₃, fun x => NaiveCotangent.detNLMap_detNLMap hsq hsq₂ hsq₃ x⟩
 
 include hf hf' in
 /-- A good square of charts followed by a refinement on the target is good. -/
-theorem isGoodChartSquare_of_refines_right (hsq : f.IsGoodChartSquare w c.property
+theorem isGoodChartSquare_of_refines_right (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property
     c'.property hU hV) :
-    f.IsGoodChartSquare w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV) :=
+    (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV) :=
   (exists_isGoodChartSquare_detNLChartRestrict_detNLSquareMap w hf hf' c c' c₁' hc' hU hV hsq).1
 
 /-- **The base change maps are compatible with the restriction maps of `det(NL_{Y'/X'})`**:
 base changing along a good square from `c` to `c'` and then restricting to a refinement `c₁'` of
 `c'` is base changing along the composite square. -/
-theorem detNLChartRestrict_detNLSquareMap (hsq : f.IsGoodChartSquare w c.property c'.property hU hV)
-    (hsq₃ : f.IsGoodChartSquare w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV))
-    (x : f.detNLChart hf c) :
-    f'.detNLChartRestrict hf' hc' (detNLSquareMap w hf hf' c c' hU hV hsq x) =
+theorem detNLChartRestrict_detNLSquareMap (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV)
+    (hsq₃ : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c₁'.property (hc'.1.le.trans hU) (hc'.2.le.trans hV))
+    (x : (detNLChart f hf c)) :
+    (detNLChartRestrict f' hf' hc' (detNLSquareMap w hf hf' c c' hU hV hsq x)) =
       detNLSquareMap w hf hf' c c₁' _ _ hsq₃ x :=
   (exists_isGoodChartSquare_detNLChartRestrict_detNLSquareMap w hf hf' c c' c₁' hc' hU hV
     hsq).2 x
@@ -204,71 +206,71 @@ end RefineTarget
 
 /-- The base change map along a good square of charts exhibits `det(NL_{Γ(V')/Γ(U')})` as the
 base change `Γ(Y', V') ⊗_{Γ(Y, V)} det(NL_{Γ(V)/Γ(U)})`. -/
-theorem isBaseChangeAlong_detNLSquareMap (c : f.chartIndex.ι) (c' : f'.chartIndex.ι)
+theorem isBaseChangeAlong_detNLSquareMap (c : (chartIndex f).ι) (c' : (chartIndex f').ι)
     (hU : c'.val.1.val ≤ a ⁻¹ᵁ c.val.1.val) (hV : c'.val.2.val ≤ b ⁻¹ᵁ c.val.2.val)
-    (hsq : f.IsGoodChartSquare w c.property c'.property hU hV) :
-    (detNLSquareMap w hf hf' c c' hU hV hsq).IsBaseChangeAlong := by
-  let := f.chartAlgebra c.property
-  let := f'.chartAlgebra c'.property
-  let := a.chartAlgebra hU
-  let := b.chartAlgebra hV
+    (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV) :
+    (LinearMap.IsBaseChangeAlong (detNLSquareMap w hf hf' c c' hU hV hsq)) := by
+  let := (chartAlgebra f c.property)
+  let := (chartAlgebra f' c'.property)
+  let := (chartAlgebra a hU)
+  let := (chartAlgebra b hV)
   let := squareAlgebra f' a hU c'.property
   have := isScalarTower_squareAlgebra_left hU c'.property
-  have := f.isScalarTower_squareAlgebra_right w c.property hU hV c'.property
-  have := f.syntomic_chartAlgebra hf c.val.1 c.val.2 c.property
-  have := f'.syntomic_chartAlgebra hf' c'.val.1 c'.val.2 c'.property
-  let : Module Γ(Y, c.val.2.val) (f'.detNLChart hf' c') :=
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property hU hV c'.property
+  have := (syntomic_chartAlgebra f hf c.val.1 c.val.2 c.property)
+  have := (syntomic_chartAlgebra f' hf' c'.val.1 c'.val.2 c'.property)
+  let : Module Γ(Y, c.val.2.val) ((detNLChart f' hf' c')) :=
     Module.compHom _ (b.appLE c.val.2.val c'.val.2.val hV).hom
-  have : IsScalarTower Γ(Y, c.val.2.val) Γ(Y', c'.val.2.val) (f'.detNLChart hf' c') :=
+  have : IsScalarTower Γ(Y, c.val.2.val) Γ(Y', c'.val.2.val) ((detNLChart f' hf' c')) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   exact IsBaseChange.of_equiv (NaiveCotangent.detNLBaseChangeLinearEquiv hsq)
     (NaiveCotangent.detNLBaseChangeLinearEquiv_one_tmul _)
 
 /-- The base change map along a good square of charts of locally quasi-finite syntomic morphisms
 carries `δ(NL_{Γ(V)/Γ(U)})` to `δ(NL_{Γ(V')/Γ(U')})`. -/
-theorem detNLSquareMap_deltaNLChart [LocallyQuasiFinite f] [LocallyQuasiFinite f']
-    (c : f.chartIndex.ι) (c' : f'.chartIndex.ι) (hU : c'.val.1.val ≤ a ⁻¹ᵁ c.val.1.val)
+theorem detNLSquareMap_deltaNLChart [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyQuasiFinite f']
+    (c : (chartIndex f).ι) (c' : (chartIndex f').ι) (hU : c'.val.1.val ≤ a ⁻¹ᵁ c.val.1.val)
     (hV : c'.val.2.val ≤
-        b ⁻¹ᵁ c.val.2.val) (hsq : f.IsGoodChartSquare w c.property c'.property hU hV) :
-    detNLSquareMap w hf hf' c c' hU hV hsq (f.deltaNLChart hf c) = f'.deltaNLChart hf' c' := by
-  let := f.chartAlgebra c.property
-  let := f'.chartAlgebra c'.property
-  let := a.chartAlgebra hU
-  let := b.chartAlgebra hV
+        b ⁻¹ᵁ c.val.2.val) (hsq : (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV) :
+    detNLSquareMap w hf hf' c c' hU hV hsq ((deltaNLChart f hf c)) = (deltaNLChart f' hf' c') := by
+  let := (chartAlgebra f c.property)
+  let := (chartAlgebra f' c'.property)
+  let := (chartAlgebra a hU)
+  let := (chartAlgebra b hV)
   let := squareAlgebra f' a hU c'.property
   have := isScalarTower_squareAlgebra_left hU c'.property
-  have := f.isScalarTower_squareAlgebra_right w c.property hU hV c'.property
-  have := f.syntomic_chartAlgebra hf c.val.1 c.val.2 c.property
-  have := f'.syntomic_chartAlgebra hf' c'.val.1 c'.val.2 c'.property
-  have := f.quasiFinite_chartAlgebra inferInstance c.val.1 c.val.2 c.property
-  have := f'.quasiFinite_chartAlgebra inferInstance c'.val.1 c'.val.2 c'.property
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w c.property hU hV c'.property
+  have := (syntomic_chartAlgebra f hf c.val.1 c.val.2 c.property)
+  have := (syntomic_chartAlgebra f' hf' c'.val.1 c'.val.2 c'.property)
+  have := (quasiFinite_chartAlgebra f inferInstance c.val.1 c.val.2 c.property)
+  have := (quasiFinite_chartAlgebra f' inferInstance c'.val.1 c'.val.2 c'.property)
   exact NaiveCotangent.detNLMap_deltaNL hsq
 
 /-! ### Charts lying over charts -/
 
 /-- A chart `c'` of `f'` *lies over* a chart `c` of `f` along the square `b ≫ f = f' ≫ a` when
 `U' ⊆ a⁻¹U`, `V' ⊆ b⁻¹V` and the square of rings of the two charts is good. -/
-def ChartOver (c' : f'.chartIndex.ι) (c : f.chartIndex.ι) : Prop :=
+def ChartOver (c' : (chartIndex f').ι) (c : (chartIndex f).ι) : Prop :=
   ∃ (hU : c'.val.1.val ≤ a ⁻¹ᵁ c.val.1.val) (hV : c'.val.2.val ≤ b ⁻¹ᵁ c.val.2.val),
-    f.IsGoodChartSquare w c.property c'.property hU hV
+    (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsGoodChartSquare f) w c.property c'.property hU hV
 
 /-- The base change map along a chart lying over a chart. -/
-abbrev ChartOver.map {c' : f'.chartIndex.ι} {c : f.chartIndex.ι} (h : ChartOver w c' c) :
-    f.detNLChart hf c →ₛₗ[(b.appLE c.val.2.val c'.val.2.val h.snd.fst).hom] f'.detNLChart hf' c' :=
+abbrev ChartOver.map {c' : (chartIndex f').ι} {c : (chartIndex f).ι} (h : ChartOver w c' c) :
+    (detNLChart f hf c) →ₛₗ[(b.appLE c.val.2.val c'.val.2.val h.snd.fst).hom] (detNLChart f') hf' c' :=
   detNLSquareMap w hf hf' c c' h.fst h.snd.fst h.snd.snd
 
 include hf hf' in
 /-- A refinement of a chart lying over `c` lies over `c`. -/
-theorem ChartOver.of_refines {c'' c' : f'.chartIndex.ι} {c : f.chartIndex.ι}
-    (h : ChartOver w c' c) (h' : f'.chartIndex.Refines c'' c') : ChartOver w c'' c :=
+theorem ChartOver.of_refines {c'' c' : (chartIndex f').ι} {c : (chartIndex f).ι}
+    (h : ChartOver w c' c) (h' : (chartIndex f').Refines c'' c') : ChartOver w c'' c :=
   ⟨_, _, isGoodChartSquare_of_refines_right w hf hf' c c' c'' h' h.fst h.snd.fst h.snd.snd⟩
 
 /-- The base change maps along charts lying over charts commute with the restriction maps. -/
-theorem ChartOver.map_detNLChartRestrict {c₁' c' : f'.chartIndex.ι} {c₁ c : f.chartIndex.ι}
-    (h : ChartOver w c' c) (h₁ : ChartOver w c₁' c₁) (hc : f.chartIndex.Refines c₁ c)
-    (hc' : f'.chartIndex.Refines c₁' c') (x : f.detNLChart hf c) :
-    h₁.map w hf hf' (f.detNLChartRestrict hf hc x) =
-      f'.detNLChartRestrict hf' hc' (h.map w hf hf' x) := by
+theorem ChartOver.map_detNLChartRestrict {c₁' c' : (chartIndex f').ι} {c₁ c : (chartIndex f).ι}
+    (h : ChartOver w c' c) (h₁ : ChartOver w c₁' c₁) (hc : (chartIndex f).Refines c₁ c)
+    (hc' : (chartIndex f').Refines c₁' c') (x : (detNLChart f hf c)) :
+    h₁.map w hf hf' ((detNLChartRestrict f hf hc x)) =
+      (detNLChartRestrict f' hf' hc' (h.map w hf hf' x)) := by
   have hsq₃ := isGoodChartSquare_of_refines_right w hf hf' c c' c₁' hc' h.fst h.snd.fst
     h.snd.snd
   exact (detNLSquareMap_detNLChartRestrict w hf hf' c c₁ c₁' hc h₁.fst h₁.snd.fst h₁.snd.snd
@@ -278,3 +280,4 @@ theorem ChartOver.map_detNLChartRestrict {c₁' c' : f'.chartIndex.ι} {c₁ c :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

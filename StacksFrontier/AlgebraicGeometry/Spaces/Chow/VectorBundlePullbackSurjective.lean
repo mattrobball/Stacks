@@ -31,13 +31,15 @@ dimension `r`. Its fibres over the residue fields are affine `r`-spaces
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section VectorBundle
 
@@ -66,3 +68,4 @@ end VectorBundle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

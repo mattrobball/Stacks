@@ -36,10 +36,11 @@ unit, of the map of Tag 0GIX and of the map of Tag 0GJN through the units of the
 * [Stacks Project, Tag 0GJU](https://stacks.math.columbia.edu/tag/0GJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -150,7 +151,7 @@ unit of the adjunction on homotopy categories. -/
 theorem mapHomotopyCategory_map_unit
     (J : HomotopyCategory (Sheaf (smallEtaleTopology W) Ab.{u + 1}) (.up ℤ)) :
     ((smallEtaleStalkAb y.hom).mapHomotopyCategory (.up ℤ)).map
-        ((Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app
           J) =
       (Stacks.DerivedFunctor.mapHomotopyCategoryOfComp (smallEtaleStalkAb y.hom)
         (smallEtalePullbackAb h) (smallEtalePushforwardAb h ⋙ smallEtaleStalkAb y.hom)
@@ -158,8 +159,8 @@ theorem mapHomotopyCategory_map_unit
   rw [Stacks.DerivedFunctor.mapHomotopyCategoryOfComp_app]
   change ((smallEtaleStalkAb y.hom).mapHomotopyCategory (ComplexShape.up ℤ)).map
       ((HomotopyCategory.quotient _ _).map
-        (((smallEtaleAdjunctionAb h).mapHomologicalComplexAdjunction
-          (ComplexShape.up ℤ)).unit.app J.as)) = _
+        (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (smallEtaleAdjunctionAb h)
+          (ComplexShape.up ℤ))).unit.app J.as)) = _
   rw [Functor.mapHomotopyCategory_map]
   congr 1
 
@@ -269,7 +270,7 @@ theorem derivedStalk_unit_comp_derivedPushforwardStalk_Qh
           (DerivedCategory.Qh.obj J) := by
   let u : J ⟶ ((smallEtalePushforwardAb h).mapHomotopyCategory (.up ℤ)).obj
       (((smallEtalePullbackAb h).mapHomotopyCategory (.up ℤ)).obj J) :=
-    (Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app J
+    (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app J
   have hunit : (smallEtaleDerivedAdjunctionAb h).unit.app (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map u ≫
         (smallEtaleDerivedPushforwardAbUnit h).app
@@ -424,3 +425,4 @@ theorem derivedStalk_unit_comp_derivedPushforwardStalkToStrictHenselizationSecti
 end AlgebraicGeometry
 
 end
+end Stacks

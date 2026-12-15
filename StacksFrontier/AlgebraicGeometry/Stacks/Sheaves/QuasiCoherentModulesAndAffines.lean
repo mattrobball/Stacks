@@ -69,17 +69,19 @@ version is condition (7), as in the source's proof.
 * [Stacks Project, Tag 0H0C](https://stacks.math.columbia.edu/tag/0H0C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
   (J : GrothendieckTopology (BigAffineFppf B S hS))
 
 section
@@ -109,7 +111,7 @@ map `𝓕(x') ⊗_{𝒪(x')} 𝒪(x) ⟶ 𝓕(x)` is an isomorphism. -/
 theorem isQuasicoherentOnSite_chaotic_iff_canonicalMap_isIso
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite B S hS p hp τ J).chaotic.O)) :
-    F.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite F) ↔
       ∀ ⦃x y : AffineCategory B S hS p⦄ (f : x ⟶ y),
         IsIso (Stacks.SheafOfModules.canonicalMap
           (ringedSite B S hS p hp τ J).chaotic F f) :=
@@ -123,7 +125,7 @@ theorem isQuasicoherentOnSite_of_canonicalMap_isIso
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite B S hS p hp τ J).O))
     (h : ∀ ⦃x y : AffineCategory B S hS p⦄ (f : x ⟶ y),
       IsIso (Stacks.SheafOfModules.canonicalMap (ringedSite B S hS p hp τ J) F f)) :
-    F.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 end
@@ -138,13 +140,13 @@ theorem isQuasicoherentOnSite_restriction
     (hbase : (BigAffineFppf.inclusion B S hS).IsDenseSubsite J
       (BigFppfOver.baseOverTopology B S hS τ))
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp τ))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     letI := (inclusion_isSpecialCocontinuous B S hS p hp J
       (BigFppfOver.baseOverTopology B S hS τ) hbase).2
-    ((SheafOfModules.pushforward.{u} (F := inclusion B S hS p)
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := inclusion B S hS p)
       (R := FibredSite.ringStructureSheafCore B S hS p hp τ)
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite B S hS p hp τ J).O)) (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   let := (inclusion_isSpecialCocontinuous B S hS p hp J
     (BigFppfOver.baseOverTopology B S hS τ) hbase).2
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
@@ -154,7 +156,7 @@ theorem isQuasicoherentOnSite_restriction
 /-- **Stacks 0H0B, in the indexed form.** For each of the five topologies, the inclusion of the
 affine subcategory of a category fibred in groupoids is a dense subsite inclusion of the
 associated affine site of Stacks 0H0A into the associated site of Stacks 06TP. -/
-theorem isDenseSubsite_inclusion_siteKind (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+theorem isDenseSubsite_inclusion_siteKind (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     (inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
       (BigFppfOver.associatedTopology B S hS p τ) := by
@@ -168,21 +170,21 @@ theorem isDenseSubsite_inclusion_siteKind (hp : p.IsFiberedInGroupoids) (τ : Si
 /-- **The ringed site `(𝒳_{affine, τ}, 𝒪)` of Stacks 0H0D**, for each of the five topologies of
 Stacks 0H0A: the associated affine site carrying the restriction of the structure sheaf of
 Stacks 06TV. -/
-noncomputable abbrev siteKindRingedSite (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+noncomputable abbrev siteKindRingedSite (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     RingedSite.{v, w, u} :=
   haveI := isDenseSubsite_inclusion_siteKind B S hS p hp τ
   ringedSite B S hS p hp τ (BigAffineFppf.siteKindTopology B S hS τ)
 
 /-- The chaotic reading of `siteKindRingedSite` carries exactly the associated affine chaotic
 topology of Stacks 0H09. -/
-theorem siteKindRingedSite_chaotic_J (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+theorem siteKindRingedSite_chaotic_J (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     (siteKindRingedSite B S hS p hp τ).chaotic.J = associatedAffineChaoticTopology B S hS p :=
   rfl
 
 /-- The ring of sections of `𝒪` at an object of `𝒳_{affine}` is the ring of global functions on
 the affine scheme it lies over. -/
-theorem siteKindRingedSite_O_obj (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
-    (siteKindRingedSite B S hS p hp τ).O.obj = (toScheme B S hS p).op ⋙ Scheme.Γ :=
+theorem siteKindRingedSite_O_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
+    (siteKindRingedSite B S hS p hp τ).O.obj = (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ :=
   rfl
 
 /-- **Stacks 0H0E.** Let `p : 𝒳 ⥤ (Sch/S)_{fppf}` be a category fibred in groupoids and let `𝓕`
@@ -207,37 +209,37 @@ modules with sections in the universe of the schemes is an equivalence by
 `AlgebraicGeometry.Stack.AffineCategory.isEquivalence_moduleRestriction`; condition (8) asks
 that `𝓕` lie in its image of the quasi-coherent modules. -/
 @[stacks 0H0E]
-theorem tfae_isQuasicoherent (hp : p.IsFiberedInGroupoids)
+theorem tfae_isQuasicoherent (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (siteKindRingedSite B S hS p hp .fppf).chaotic.O)) :
     [∀ ⦃x x' : AffineCategory B S hS p⦄ (f : x ⟶ x'),
         IsIso (Stacks.SheafOfModules.canonicalMap
           (siteKindRingedSite B S hS p hp .fppf).chaotic F f),
-      F.IsQuasicoherentOnSite,
+      (SheafOfModules.IsQuasicoherentOnSite F),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .zariski).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp .zariski).O)).IsQuasicoherentOnSite,
+            (siteKindRingedSite B S hS p hp .zariski).O))),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .etale).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp .etale).O)).IsQuasicoherentOnSite,
+            (siteKindRingedSite B S hS p hp .etale).O))),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .smooth).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp .smooth).O)).IsQuasicoherentOnSite,
+            (siteKindRingedSite B S hS p hp .smooth).O))),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .syntomic).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp .syntomic).O)).IsQuasicoherentOnSite,
+            (siteKindRingedSite B S hS p hp .syntomic).O))),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .fppf).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp .fppf).O)).IsQuasicoherentOnSite,
+            (siteKindRingedSite B S hS p hp .fppf).O))),
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp .fppf).J F.val.presheaf,
         letI := isDenseSubsite_inclusion_siteKind B S hS p hp .fppf
         ∃ G : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf),
-          G.IsQuasicoherentOnSite ∧
+          (SheafOfModules.IsQuasicoherentOnSite G) ∧
             Nonempty ((Stacks.DenseSubsiteModules.moduleRestriction
               (siteKindRingedSite B S hS p hp .fppf).J
               (BigFppfOver.associatedTopology B S hS p .fppf) (inclusion B S hS p)
@@ -245,7 +247,7 @@ theorem tfae_isQuasicoherent (hp : p.IsFiberedInGroupoids)
               (⟨F.val, h⟩ : SheafOfModules.{u}
                 (Stacks.SheafOfModules.Tensor.ringSheaf
                   (siteKindRingedSite B S hS p hp .fppf).O)))].TFAE := by
-  let R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u} := (toScheme B S hS p).op ⋙ Scheme.Γ
+  let R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u} := (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ
   -- condition (1) is the cartesian condition on the underlying presheaf of modules
   have hcan : (∀ ⦃x x' : AffineCategory B S hS p⦄ (f : x ⟶ x'),
       IsIso (Stacks.SheafOfModules.canonicalMap
@@ -258,9 +260,9 @@ theorem tfae_isQuasicoherent (hp : p.IsFiberedInGroupoids)
       IsIso (Stacks.SheafOfModules.canonicalMap
         (siteKindRingedSite B S hS p hp .fppf).chaotic F f)) ↔
       ∃ h : Presheaf.IsSheaf (siteKindRingedSite B S hS p hp τ).J F.val.presheaf,
-        (⟨F.val, h⟩ : SheafOfModules.{u}
+        (SheafOfModules.IsQuasicoherentOnSite (⟨F.val, h⟩ : SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (siteKindRingedSite B S hS p hp τ).O)).IsQuasicoherentOnSite := by
+            (siteKindRingedSite B S hS p hp τ).O))) := by
     intro τ
     constructor
     · intro h
@@ -308,3 +310,4 @@ theorem tfae_isQuasicoherent (hp : p.IsFiberedInGroupoids)
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

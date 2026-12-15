@@ -37,18 +37,20 @@ the structure sheaf of `V × W`.
 * [Stacks Project, Tag 0B0R](https://stacks.math.columbia.edu/tag/0B0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Tor independence is invariant under replacing the source of the first morphism by an
 isomorphic scheme: the local rings correspond under the isomorphism, compatibly with the maps
 from the local rings of the base. -/
-theorem TorIndependent.iso_left {S X X' Y : Scheme.{u}} (e : X' ≅ X) {f : X ⟶ S} {g : Y ⟶ S}
+theorem TorIndependent.iso_left {S X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X' ≅ X) {f : X ⟶ S} {g : Y ⟶ S}
     (H : TorIndependent f g) : TorIndependent (e.hom ≫ f) g := by
   intro x y h
   let R := S.presheaf.stalk (f.base (e.hom.base x))
@@ -62,7 +64,7 @@ theorem TorIndependent.iso_left {S X X' Y : Scheme.{u}} (e : X' ≅ X) {f : X �
         intro r m
         change (e.hom.stalkMap x).hom ((f.stalkMap (e.hom.base x)).hom r * m) =
           ((e.hom ≫ f).stalkMap x).hom r * (e.hom.stalkMap x).hom m
-        rw [map_mul, Scheme.Hom.stalkMap_comp]
+        rw [map_mul, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         rfl }
   let aIso := (LinearEquiv.ofBijective a
     (ConcreteCategory.bijective_of_isIso (e.hom.stalkMap x))).toModuleIso
@@ -72,18 +74,18 @@ theorem TorIndependent.iso_left {S X X' Y : Scheme.{u}} (e : X' ≅ X) {f : X �
 
 /-- Transporting a map of local rings along an equality of points of the base and then along the
 map on stalks of a morphism of bases. -/
-private theorem stalkMap_transport_comp {S S' X : Scheme.{u}} (e : S ⟶ S') (f : X ⟶ S) (x : X)
+private theorem stalkMap_transport_comp {S S' X : AlgebraicGeometry.Scheme.{u}} (e : S ⟶ S') (f : X ⟶ S) (x : X)
     (s : S) (h : s = f.base x) :
     eqToHom (congrArg (fun t => S'.presheaf.stalk t) (congrArg e.base h)) ≫
       (f ≫ e).stalkMap x =
     e.stalkMap s ≫ eqToHom (congrArg (fun t => S.presheaf.stalk t) h) ≫ f.stalkMap x := by
   subst s
-  simp [Scheme.Hom.stalkMap_comp]
+  simp [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
 
 /-- Tor independence is invariant under an isomorphism of the base: the local rings of the two
 bases correspond under the isomorphism, and restriction of scalars along a ring isomorphism
 reflects and preserves the vanishing of Tor. -/
-theorem torIndependent_postcomp_iso_iff {S S' X Y : Scheme.{u}} (e : S ≅ S') (f : X ⟶ S)
+theorem torIndependent_postcomp_iso_iff {S S' X Y : AlgebraicGeometry.Scheme.{u}} (e : S ≅ S') (f : X ⟶ S)
     (g : Y ⟶ S) :
     TorIndependent (f ≫ e.hom) (g ≫ e.hom) ↔ TorIndependent f g := by
   have heq (x : X) (y : Y) (h : f.base x = g.base y) :
@@ -114,7 +116,7 @@ theorem torIndependent_postcomp_iso_iff {S S' X Y : Scheme.{u}} (e : S ≅ S') (
       funext a b
       change (f.stalkMap x).hom ((e.hom.stalkMap (f.base x)).hom a) * b =
         ((f ≫ e.hom).stalkMap x).hom a * b
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
     have hB : (ModuleCat.restrictScalars eR.toRingHom).obj
         (ModuleCat.of R' (Y.presheaf.stalk y)) =
@@ -140,16 +142,16 @@ theorem torIndependent_postcomp_iso_iff {S S' X Y : Scheme.{u}} (e : S ≅ S') (
 /-- **Stacks 0CTA for an identity morphism.** For `p : P ⟶ X` flat and `j : W ⟶ P` with
 `j ≫ p` flat, the base change `P ×_X V ⟶ P` of any morphism `i : V ⟶ X` along `p` is Tor
 independent from `j` over `P`. -/
-theorem torIndependent_pullback_fst_of_flat {X P V W : Scheme.{u}} (i : V ⟶ X) (p : P ⟶ X)
-    (j : W ⟶ P) [Flat p] [Flat (j ≫ p)] :
+theorem torIndependent_pullback_fst_of_flat {X P V W : AlgebraicGeometry.Scheme.{u}} (i : V ⟶ X) (p : P ⟶ X)
+    (j : W ⟶ P) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat (j ≫ p)] :
     TorIndependent (pullback.fst p i) j := by
   have H := torIndependent_pullback_product_of_flat i (𝟙 X) p (j ≫ p) j (by simp)
   let a := pullback.snd (𝟙 X) i
   let b := pullback.snd p i
-  let e : pullback (𝟙 X) p ≅ P := asIso (pullback.snd (𝟙 X) p)
+  let e : Limits.pullback (𝟙 X) p ≅ P := asIso (pullback.snd (𝟙 X) p)
   have H' := (torIndependent_postcomp_iso_iff e _ _).mpr H
   simp only [e, asIso_hom, pullback.lift_snd] at H'
-  let e' : pullback p i ≅ pullback a b := (asIso (pullback.snd a b)).symm
+  let e' : Limits.pullback p i ≅ Limits.pullback a b := (asIso (pullback.snd a b)).symm
   simpa only [e', a, b, Iso.symm_hom, asIso_inv, Category.assoc,
     IsIso.inv_hom_id_assoc] using TorIndependent.iso_left e' H'
 
@@ -157,8 +159,8 @@ theorem torIndependent_pullback_fst_of_flat {X P V W : Scheme.{u}} (i : V ⟶ X)
 independent.** The second is flat over `X`, being the base change of `V(J) ⟶ Spec k`, and the
 first is the base change along the flat projection `pr_X` of the closed immersion `V(I) ⟶ X`;
 Stacks 0CTA then gives the Tor independence. -/
-theorem torIndependent_comap_fst_comap_snd (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (I : X.IdealSheafData)
+theorem torIndependent_comap_fst_comap_snd (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
     (J : Y.IdealSheafData) :
     TorIndependent (I.comap (pullback.fst f g)).subschemeι
       (J.comap (pullback.snd f g)).subschemeι := by
@@ -167,10 +169,10 @@ theorem torIndependent_comap_fst_comap_snd (k : Type u) [Field k] {X Y : Scheme.
   let e := (J.comapIso (pullback.snd f g)).trans (pullbackLeftPullbackSndIso f g J.subschemeι)
   have he : e.hom ≫ pullback.fst f (J.subschemeι ≫ g) = B.subschemeι ≫ p := by
     simp [e, B, p, Category.assoc]
-  have : Flat (B.subschemeι ≫ p) := by
+  have : AlgebraicGeometry.Flat (B.subschemeι ≫ p) := by
     rw [← he]
     infer_instance
-  simpa only [Scheme.IdealSheafData.comapIso_hom_fst] using
+  simpa only [AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst] using
     TorIndependent.iso_left (I.comapIso p)
       (torIndependent_pullback_fst_of_flat I.subschemeι p B.subschemeι)
 
@@ -178,7 +180,7 @@ theorem torIndependent_comap_fst_comap_snd (k : Type u) [Field k] {X Y : Scheme.
 ring.** If the closed subschemes cut out by `I` and `J` are Tor independent, then at every point
 `z` of both, `Tor_i^{𝒪_{X, z}}(𝒪_{X, z} ⧸ I_z, 𝒪_{X, z} ⧸ J_z) = 0` for `i > 0`: the two
 quotients are the local rings of the two closed subschemes. -/
-theorem tor_subsingleton_stalk_of_torIndependent {X : Scheme.{u}} (I J : X.IdealSheafData)
+theorem tor_subsingleton_stalk_of_torIndependent {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
     (H : TorIndependent I.subschemeι J.subschemeι) (z : X) (hzI : z ∈ I.support)
     (hzJ : z ∈ J.support) (i : ℕ) (hi : 0 < i) :
     Subsingleton (((Tor (ModuleCat.{u} (X.presheaf.stalk z)) i).obj
@@ -207,17 +209,17 @@ theorem tor_subsingleton_stalk_of_torIndependent {X : Scheme.{u}} (I J : X.Ideal
 product.** At a point `z` of `X ×_k Y` lying on both closed subschemes,
 `Tor_i^{𝒪_{X ×_k Y, z}}(𝒪_{X ×_k Y, z} ⧸ (pr_X⁻¹ I)_z, 𝒪_{X ×_k Y, z} ⧸ (pr_Y⁻¹ J)_z) = 0`
 for every `i > 0`. -/
-theorem tor_subsingleton_stalk_comap_fst_comap_snd (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (I : X.IdealSheafData)
-    (J : Y.IdealSheafData) (z : (pullback f g : Scheme.{u}))
+theorem tor_subsingleton_stalk_comap_fst_comap_snd (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
+    (J : Y.IdealSheafData) (z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}))
     (hzI : z ∈ (I.comap (pullback.fst f g)).support)
     (hzJ : z ∈ (J.comap (pullback.snd f g)).support) (i : ℕ) (hi : 0 < i) :
-    Subsingleton (((Tor (ModuleCat.{u} ((pullback f g : Scheme.{u}).presheaf.stalk z)) i).obj
-        (ModuleCat.of ((pullback f g : Scheme.{u}).presheaf.stalk z)
-          ((pullback f g : Scheme.{u}).presheaf.stalk z ⧸
+    Subsingleton (((Tor (ModuleCat.{u} ((Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z)) i).obj
+        (ModuleCat.of ((Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z)
+          ((Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z ⧸
             IdealSheafData.stalk (I.comap (pullback.fst f g)) z))).obj
-      (ModuleCat.of ((pullback f g : Scheme.{u}).presheaf.stalk z)
-        ((pullback f g : Scheme.{u}).presheaf.stalk z ⧸
+      (ModuleCat.of ((Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z)
+        ((Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z ⧸
           IdealSheafData.stalk (J.comap (pullback.snd f g)) z))) :=
   tor_subsingleton_stalk_of_torIndependent _ _
     (torIndependent_comap_fst_comap_snd k f g I J) z hzI hzJ i hi
@@ -225,3 +227,4 @@ theorem tor_subsingleton_stalk_comap_fst_comap_snd (k : Type u) [Field k] {X Y :
 end AlgebraicGeometry
 
 end
+end Stacks

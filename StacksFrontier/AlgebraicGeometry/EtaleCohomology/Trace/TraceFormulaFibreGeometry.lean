@@ -33,7 +33,7 @@ variable {k : Type u} [Field k] {U W P : Scheme.{u}} (j' : U ⟶ W) (gb : W ⟶ 
   (y : Spec (.of k) ⟶ P) (hy : y ≫ πP = 𝟙 _)
 
 /-- The fibre `U_y = U ×_W (W ×_P Spec k)` of `j' ≫ ḡ` over `y`. -/
-abbrev fibreScheme : Scheme.{u} := pullback j' (pullback.fst gb y)
+abbrev fibreScheme : Scheme.{u} := Limits.pullback j' (pullback.fst gb y)
 
 /-- The structure morphism `U_y ⟶ Spec k`. -/
 abbrev fibreStructure : fibreScheme j' gb y ⟶ Spec (.of k) :=
@@ -92,14 +92,14 @@ theorem topologicalKrullDim_fibreScheme_le_one {S : Scheme.{u}} (g : U ⟶ S) (�
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     rw [← Scheme.Hom.comp_apply, h1, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
     exact congrArg y.base (Subsingleton.elim _ _)
-  refine (topologicalKrullDim_le_of_range_subset _ _ hsub).trans ?_
+  refine (AlgebraicGeometry.topologicalKrullDim_le_of_range_subset _ _ hsub).trans ?_
   rw [← IsHomeomorph.topologicalKrullDim_eq _ ((g ≫ ι).fiberHomeo t).isHomeomorph]
   exact topologicalKrullDim_comp_fiber_le_one g ι hι hfib t
 
 /-- **The compactification of the fibre**: `U_y ⟶ W_y` is an open immersion and `W_y` is proper
 over `k` when `W` is proper over `P`. -/
 def fibreCompactification [IsOpenImmersion j'] [IsProper gb] :
-    CompactificationOf (Over.mk (fibreStructure j' gb y)) :=
+    AlgebraicGeometry.CompactificationOf (Over.mk (fibreStructure j' gb y)) :=
   ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd gb y))
       (Over.homMk (U := Over.mk (fibreStructure j' gb y))
         (pullback.snd j' (pullback.fst gb y)) rfl),

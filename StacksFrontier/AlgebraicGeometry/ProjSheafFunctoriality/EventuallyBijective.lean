@@ -140,7 +140,7 @@ private theorem injective_localizedModule_map_of_eventually_injective
     (x : ProjectiveSpectrum.top 𝒮) :
     Function.Injective
       (LocalizedModule.map x.asHomogeneousIdeal.toIdeal.primeCompl φ :
-        ModuleFiber (M := M) 𝒮 x → ModuleFiber (M := N) 𝒮 x) := by
+        ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x → ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒮 x) := by
   classical
   set T := x.asHomogeneousIdeal.toIdeal.primeCompl
   obtain ⟨d, hd, g, hg, hgx⟩ := exists_homogeneous_pos_degree_notMem 𝒮 x
@@ -184,7 +184,7 @@ private theorem surjective_localizedModule_map_of_eventually_surjective
     (x : ProjectiveSpectrum.top 𝒮) :
     Function.Surjective
       (LocalizedModule.map x.asHomogeneousIdeal.toIdeal.primeCompl φ :
-        ModuleFiber (M := M) 𝒮 x → ModuleFiber (M := N) 𝒮 x) := by
+        ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x → ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒮 x) := by
   classical
   set T := x.asHomogeneousIdeal.toIdeal.primeCompl
   obtain ⟨d, hd, g, hg, hgx⟩ := exists_homogeneous_pos_degree_notMem 𝒮 x
@@ -220,7 +220,7 @@ theorem bijective_localizedModule_map_of_eventually_bijective
     (x : ProjectiveSpectrum.top 𝒮) :
     Function.Bijective
       (LocalizedModule.map x.asHomogeneousIdeal.toIdeal.primeCompl φ :
-        ModuleFiber (M := M) 𝒮 x → ModuleFiber (M := N) 𝒮 x) :=
+        ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x → ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒮 x) :=
   ⟨injective_localizedModule_map_of_eventually_injective 𝒮 𝒨 𝒩 φ hφ hinj x,
     surjective_localizedModule_map_of_eventually_surjective 𝒮 𝒨 𝒩 φ hsurj x⟩
 

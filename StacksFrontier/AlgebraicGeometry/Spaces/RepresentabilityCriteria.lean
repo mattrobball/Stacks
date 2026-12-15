@@ -55,17 +55,19 @@ quasi-affine morphisms along finite fpqc coverings of affine objects of the site
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms representable by algebraic spaces -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of presheaves on the big fppf site of `S` which is representable by objects of
 the site is representable by algebraic spaces. -/
@@ -151,18 +153,18 @@ underlying scheme, then so is the base change of `f` along `k`. -/
 def IsEffectiveQuasiAffineDescentAlongFpqc : Prop :=
   ∀ (Z : BigAffineFppf B S hS) (𝒰 : PreZeroHypercover.{u + 1} Z), Finite 𝒰.I₀ →
     Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj Z) →
     ∀ ⦃F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄, IsAlgebraicSpace B S hS F →
       IsAlgebraicSpace B S hS G → ∀ (f : F ⟶ G)
         (k : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ G),
         (∀ j : 𝒰.I₀, ∃ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ F)
             (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj (𝒰.X j)),
-            Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+            AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
               IsPullback p (yoneda.map q) f
                 (yoneda.map ((BigAffineFppf.inclusion B S hS).map (𝒰.f j)) ≫ k)) →
         ∃ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ F)
           (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj Z),
-          Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
             IsPullback p (yoneda.map q) f k
 
 /-! ### Quasi-affineness is fpqc local on the base -/
@@ -172,7 +174,7 @@ objects of the site, quasi-affineness of morphisms of algebraic spaces over `S` 
 the base: a morphism of algebraic spaces is quasi-affine exactly when its base change to every
 member of some fpqc covering of its target is quasi-affine. -/
 theorem isQuasiAffineHom_isLocalAtTarget_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hdesc : IsEffectiveQuasiAffineDescentAlongFpqc B S hS) :
     MorphismProperty.IsLocalAtTarget
       (fun {X Y} (f : X ⟶ Y) => IsQuasiAffineHom B S hS f.hom :
@@ -185,7 +187,7 @@ theorem isQuasiAffineHom_isLocalAtTarget_fpqc
     obtain ⟨𝒰, hfin, hmem, href⟩ := hfpqc Z k
     have hloc : ∀ j : 𝒰.I₀, ∃ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ A.obj)
         (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj (𝒰.X j)),
-        Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
           IsPullback p (yoneda.map q) f.hom
             (yoneda.map ((BigAffineFppf.inclusion B S hS).map (𝒰.f j)) ≫ k) := by
       intro j
@@ -205,3 +207,4 @@ theorem isQuasiAffineHom_isLocalAtTarget_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

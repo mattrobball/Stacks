@@ -45,15 +45,18 @@ all low degrees; that is the form in which the finiteness results for `Rf_*` con
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **On a quasi-compact ringed space a locally bounded below object is bounded below.** If every
 point of `X` has a neighbourhood on which the cohomology sheaves of `E` vanish in all
@@ -63,7 +66,7 @@ them vanish.
 Finitely many of the neighbourhoods cover `X`; the minimum of the finitely many associated bounds
 works globally, because a sheaf of modules whose restrictions to the members of an open covering
 all vanish is zero. -/
-public theorem exists_isGE_of_isLocallyBoundedBelow (X : RingedSpace.{u, u})
+public theorem exists_isGE_of_isLocallyBoundedBelow (X : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] [CompactSpace X.carrier]
     (E : DerivedCategory (OXMod.{u, u} X)) (hE : IsLocallyBoundedBelow X E) :
     ∃ N : ℤ, E.IsGE N := by
@@ -94,8 +97,8 @@ The derived tensor product on the inverse-image ringed space is a family of cert
 each open subspace, pinned by the hypothesis `hD` that its underived tensor product is the
 genuine `- ⊗_{f⁻¹𝒪_S} -` of Stacks 06YU; without that pinning the Tor clause of relative
 perfectness carries no information about the cohomology of `E`. -/
-public theorem exists_isGE_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [CompactSpace X]
+public theorem exists_isGE_of_isPerfectRelativeTo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [CompactSpace X]
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
     [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
     [∀ U : Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
@@ -109,7 +112,7 @@ public theorem exists_isGE_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X ⟶ 
       (D U).tensor = Stacks.SheafOfModules.Tensor.sheafTensor
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding).sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo D E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) :
     ∃ N : ℤ, E.IsGE N :=
   RingedSpace.exists_isGE_of_isLocallyBoundedBelow X.toRingedSpace E
     (isLocallyBoundedBelow_of_isPerfectRelativeTo f D hD E hE)
@@ -117,3 +120,4 @@ public theorem exists_isGE_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

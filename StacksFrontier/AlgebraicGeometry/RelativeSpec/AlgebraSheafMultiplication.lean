@@ -517,9 +517,9 @@ theorem isFiniteLocallyFree_tensorSquare {X : Scheme.{u}} (M : X.Modules)
 is coherent: coherence of the structure sheaf turns coherence of `M` into finite presentation,
 and the tensor product of a finitely presented module with a coherent one is coherent. -/
 theorem isCoherent_tensorSquare {X : Scheme.{u}} (M : X.Modules)
-    (hunit : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
-    (hM : _root_.SheafOfModules.IsCoherent M) :
-    _root_.SheafOfModules.IsCoherent
+    (hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hM : Root.SheafOfModules.IsCoherent M) :
+    Root.SheafOfModules.IsCoherent
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(X).presheaf, (X).IsSheaf⟩).obj M).obj M) := by
   have hu : Stacks.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
@@ -548,15 +548,15 @@ of this file for what fails without it. -/
 theorem exists_hom_of_jointlyInjective {Z : Scheme.{u}} (B C : AlgebraSheaf Z)
     (D : ℕ → AlgebraSheaf Z) (r : ∀ n : ℕ, C ⟶ D n)
     (φ : underlyingModule B ⟶ underlyingModule C)
-    (hunit : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
+    (hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
     (hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (underlyingModule B))
-    (hcoh : _root_.SheafOfModules.IsCoherent (underlyingModule B))
+    (hcoh : Root.SheafOfModules.IsCoherent (underlyingModule B))
     (hlift : ∀ n : ℕ, ∃ ψ : B ⟶ D n,
       underlyingModuleMap ψ = φ ≫ underlyingModuleMap (r n))
     (hjoint : ∀ P : Z.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-      _root_.SheafOfModules.IsCoherent P →
+      Root.SheafOfModules.IsCoherent P →
       ∀ a b : P ⟶ underlyingModule C,
         (∀ n : ℕ, a ≫ underlyingModuleMap (r n) = b ≫ underlyingModuleMap (r n)) → a = b) :
     ∃ ψ : B ⟶ C, underlyingModuleMap ψ = φ := by
@@ -607,12 +607,12 @@ theorem exists_hom_of_jointlyInjective_of_isLocallyNoetherian {Z : Scheme.{u}}
     (r : ∀ n : ℕ, C ⟶ D n) (φ : underlyingModule B ⟶ underlyingModule C)
     (hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (underlyingModule B))
-    (hcoh : _root_.SheafOfModules.IsCoherent (underlyingModule B))
+    (hcoh : Root.SheafOfModules.IsCoherent (underlyingModule B))
     (hlift : ∀ n : ℕ, ∃ ψ : B ⟶ D n,
       underlyingModuleMap ψ = φ ≫ underlyingModuleMap (r n))
     (hjoint : ∀ P : Z.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-      _root_.SheafOfModules.IsCoherent P →
+      Root.SheafOfModules.IsCoherent P →
       ∀ a b : P ⟶ underlyingModule C,
         (∀ n : ℕ, a ≫ underlyingModuleMap (r n) = b ≫ underlyingModuleMap (r n)) → a = b) :
     ∃ ψ : B ⟶ C, underlyingModuleMap ψ = φ :=

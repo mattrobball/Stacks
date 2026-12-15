@@ -38,23 +38,25 @@ compact in the subcategory.
 * [Stacks Project, Tag 0A8G](https://stacks.math.columbia.edu/tag/0A8G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] (P : CategoryTheory.ObjectProperty C)
 
 /-- The additive functor corepresented by an object `K` of `P.FullSubcategory` is the
 restriction along the inclusion `P.ι` of the additive functor corepresented by the underlying
 object `K.obj` of `C`: the inclusion is fully faithful, hence bijective on morphism groups, and
 additive, hence that bijection is an isomorphism of abelian groups. -/
 noncomputable def preadditiveCoyonedaObjιIso (K : P.FullSubcategory) :
-    preadditiveCoyoneda.obj (op K) ≅ P.ι ⋙ preadditiveCoyoneda.obj (op K.obj) :=
-  NatIso.ofComponents
+    CategoryTheory.preadditiveCoyoneda.obj (op K) ≅ P.ι ⋙ CategoryTheory.preadditiveCoyoneda.obj (op K.obj) :=
+  CategoryTheory.NatIso.ofComponents
     (fun M ↦ (AddEquiv.ofBijective (P.ι.mapAddHom (X := K) (Y := M))
       ⟨P.ι.map_injective, P.ι.map_surjective⟩).toAddCommGrpIso)
     (fun f ↦ by ext g; exact P.ι.map_comp g f)
@@ -65,13 +67,14 @@ creates, hence preserves, those coproducts; so if the underlying object of `K` c
 functor on `C` preserving them, then `K` corepresents a functor on `P.FullSubcategory`
 preserving them. -/
 lemma preservesColimitsOfShape_discrete_preadditiveCoyoneda_op (K : P.FullSubcategory)
-    (α : Type w) [HasColimitsOfShape (Discrete α) C]
-    [P.IsClosedUnderColimitsOfShape (Discrete α)]
-    [PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op K.obj))] :
-    PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op K)) :=
-  have : PreservesColimitsOfShape (Discrete α) P.ι := inferInstance
-  preservesColimitsOfShape_of_natIso (P.preadditiveCoyonedaObjιIso K).symm
+    (α : Type w) [HasColimitsOfShape (CategoryTheory.Discrete α) C]
+    [P.IsClosedUnderColimitsOfShape (CategoryTheory.Discrete α)]
+    [PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op K.obj))] :
+    PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op K)) :=
+  have : PreservesColimitsOfShape (CategoryTheory.Discrete α) P.ι := inferInstance
+  preservesColimitsOfShape_of_natIso ((ObjectProperty.preadditiveCoyonedaObjιIso P K)).symm
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

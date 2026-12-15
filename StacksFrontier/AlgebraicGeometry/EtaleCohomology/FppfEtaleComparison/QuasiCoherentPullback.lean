@@ -100,15 +100,17 @@ structure-sheaf comparisons is the structure-sheaf comparison of the big site: b
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The small étale site in the fppf presentation -/
 
@@ -290,3 +292,4 @@ public def baseAssociatedSheafIsoAPullback :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

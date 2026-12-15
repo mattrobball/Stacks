@@ -50,9 +50,10 @@ crosses it.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -167,3 +168,4 @@ theorem copowerStdSimplexIso_hom_app_single (U : S.totalCategoryᵒᵖ)
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

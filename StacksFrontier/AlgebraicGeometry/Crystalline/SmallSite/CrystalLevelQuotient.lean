@@ -82,6 +82,7 @@ nothing here proves it.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -91,7 +92,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -192,7 +193,7 @@ variable [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, �
 system is `D(n) / (p)^{N + e}`, by
 `...SmallSite.wholeSpaceSystem_obj_obj`. -/
 public def wholeSpaceLevelExponent (e : ℕ) : ℕ :=
-  _root_.Crystalline.uniformLevel (affineSituation S hp) + e
+  uniformLevel (affineSituation S hp) + e
 
 /-- **The surjectivity half of the crystal property, for the system of [Stacks, Tag 07JN] and the
 abelian sheaf of a coefficient sheaf satisfying that proposition's two hypotheses.**
@@ -233,3 +234,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

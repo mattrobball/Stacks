@@ -71,7 +71,7 @@ by a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (exactPostcomposeUnit)
 open Stacks.Cohomology.DerivedSectionsLeray
   (sectionsOverOpen derivedPreimageSections lerayComparison_ext)

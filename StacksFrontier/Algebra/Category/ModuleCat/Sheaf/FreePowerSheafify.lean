@@ -89,14 +89,14 @@ from the coproduct being a product.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
 
 universe w'
 
 namespace Finsupp
 
 /-- The degree-`n` multidegrees in finitely many variables form a finite type. -/
-instance instFiniteDegreeEq {κ : Type*} [Finite κ] (n : ℕ) :
+instance _root_.Stacks.Finsupp.instFiniteDegreeEq {κ : Type*} [Finite κ] (n : ℕ) :
     Finite {d : κ →₀ ℕ | d.degree = n} :=
   (Finsupp.finite_of_degree_eq n).to_subtype
 
@@ -104,7 +104,7 @@ instance instFiniteDegreeEq {κ : Type*} [Finite κ] (n : ℕ) :
 being multiplied.** The enumeration is the list underlying `Finsupp.toMultiset d`, in which each
 index occurs with its multiplicity; because the tuple `σ` is produced before any family `v` is
 given, the same tuple computes the monomial `∏ i, v i ^ d i` for every `v` at once. -/
-theorem exists_prod_fin_eq_prod {κ : Type*} (n : ℕ) (d : {d : κ →₀ ℕ | d.degree = n}) :
+theorem _root_.Stacks.Finsupp.exists_prod_fin_eq_prod {κ : Type*} (n : ℕ) (d : {d : κ →₀ ℕ | d.degree = n}) :
     ∃ σ : Fin n → κ, ∀ {A : Type w'} [CommMonoid A] (v : κ → A),
       ∏ i : Fin n, v (σ i) = (d : κ →₀ ℕ).prod fun i e => v i ^ e := by
   have hlen : (d : κ →₀ ℕ).toMultiset.toList.length = n := by
@@ -116,7 +116,7 @@ theorem exists_prod_fin_eq_prod {κ : Type*} (n : ℕ) (d : {d : κ →₀ ℕ |
   rw [Fin.prod_congr' (fun i : Fin (d : κ →₀ ℕ).toMultiset.toList.length =>
       v (d : κ →₀ ℕ).toMultiset.toList[i.val]) hlen.symm, ← Fin.prod_ofFn,
     List.ofFn_getElem_eq_map, ← Multiset.prod_coe, ← Multiset.map_coe, Multiset.coe_toList,
-    Finsupp.prod_map_toMultiset]
+    Stacks.Finsupp.prod_map_toMultiset]
 
 end Finsupp
 
@@ -125,15 +125,15 @@ namespace SymPow
 /-- **The monomial formula for the basis of a symmetric power, with the enumeration of the
 multidegree chosen before the module.** One tuple of indices `σ` computes the basis vector at `d`
 for every ring, module and basis. -/
-theorem exists_prod_ι_eq_coe_basisSymmetricPower_uniform {κ : Type*} (n : ℕ)
+theorem _root_.Stacks.SymPow.exists_prod_ι_eq_coe_basisSymmetricPower_uniform {κ : Type*} (n : ℕ)
     (d : {d : κ →₀ ℕ | d.degree = n}) :
     ∃ σ : Fin n → κ, ∀ {R : Type w'} [CommRing R] {M : Type w'} [AddCommGroup M] [Module R M]
       (b : Module.Basis κ R M), ∏ i : Fin n, SymmetricAlgebra.ι R M (b (σ i)) =
-        ((basisSymmetricPower b n d : symmetricPower n R M) : SymmetricAlgebra R M) := by
-  obtain ⟨σ, hσ⟩ := Finsupp.exists_prod_fin_eq_prod n d
+        ((Stacks.SymPow.basisSymmetricPower b n d : Stacks.SymPow.symmetricPower n R M) : SymmetricAlgebra R M) := by
+  obtain ⟨σ, hσ⟩ := Stacks.Finsupp.exists_prod_fin_eq_prod n d
   refine ⟨σ, ?_⟩
   intro R _ M _ _ b
-  rw [hσ fun k => SymmetricAlgebra.ι R M (b k), coe_basisSymmetricPower_apply]
+  rw [hσ fun k => SymmetricAlgebra.ι R M (b k), Stacks.SymPow.coe_basisSymmetricPower_apply]
   rfl
 
 end SymPow
@@ -288,51 +288,51 @@ variable {C : Type u₁} [Category.{v} C] (J : GrothendieckTopology C)
 /-- **The degree-`n` symmetric power of a finite free sheaf of modules is free on the degree-`n`
 multidegrees.** -/
 noncomputable def symmetricPowerFreeIso {ι : Type u} [DecidableEq ι] [Finite ι] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
+    (A : TensorExteriorSymmetricAlgebras J
       (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)) :
     A.symmetricPower n ≅ _root_.SheafOfModules.free
       (R := CategoryTheory.Sheaf.toRingCat J Osharp) {d : ι →₀ ℕ | d.degree = n} :=
-  (_root_.SheafOfModules.symmetricPowerSheafifyIso J A n).trans
+  (symmetricPowerSheafifyIso J A n).trans
     (((PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).mapIso
         (symPowFreeIso (CategoryTheory.Sheaf.toRingCat J Osharp).property n)).trans
-      (_root_.SheafOfModules.sheafifyValIso J _))
+      (Root.SheafOfModules.sheafifyValIso J _))
 
 /-- **The degree-`n` exterior power of a finite free sheaf of modules is free on the `n`-element
 subsets of the index type.** -/
 noncomputable def exteriorPowerFreeIso {ι : Type u} [LinearOrder ι] [Finite ι] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
+    (A : TensorExteriorSymmetricAlgebras J
       (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)) :
     A.exteriorPower n ≅ _root_.SheafOfModules.free
       (R := CategoryTheory.Sheaf.toRingCat J Osharp) (Set.powersetCard ι n) :=
-  (_root_.SheafOfModules.exteriorPowerSheafifyIso J A n).trans
+  (exteriorPowerSheafifyIso J A n).trans
     (((PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).mapIso
         (extPowFreeIso (CategoryTheory.Sheaf.toRingCat J Osharp).property n)).trans
-      (_root_.SheafOfModules.sheafifyValIso J _))
+      (Root.SheafOfModules.sheafifyValIso J _))
 
 variable {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- `Stacks.SheafOfModules.symmetricPowerFreeIso` for a sheaf of modules merely *isomorphic* to a
 finite free one. -/
 noncomputable def symmetricPowerFreeIsoOfIso {ι : Type u} [DecidableEq ι] [Finite ι] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+    (A : TensorExteriorSymmetricAlgebras J F)
     (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι) :
     A.symmetricPower n ≅ _root_.SheafOfModules.free
       (R := CategoryTheory.Sheaf.toRingCat J Osharp) {d : ι →₀ ℕ | d.degree = n} :=
-  symmetricPowerFreeIso J n (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J e A)
+  symmetricPowerFreeIso J n (TensorExteriorSymmetricAlgebras.ofIso J e A)
 
 /-- `Stacks.SheafOfModules.exteriorPowerFreeIso` for a sheaf of modules merely *isomorphic* to a
 finite free one. -/
 noncomputable def exteriorPowerFreeIsoOfIso {ι : Type u} [LinearOrder ι] [Finite ι] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+    (A : TensorExteriorSymmetricAlgebras J F)
     (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι) :
     A.exteriorPower n ≅ _root_.SheafOfModules.free
       (R := CategoryTheory.Sheaf.toRingCat J Osharp) (Set.powersetCard ι n) :=
-  exteriorPowerFreeIso J n (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J e A)
+  exteriorPowerFreeIso J n (TensorExteriorSymmetricAlgebras.ofIso J e A)
 
 /-- **Every symmetric power of a sheaf of modules isomorphic to a finite free one is free of
 finite rank.** -/
 theorem exists_finite_nonempty_iso_free_symmetricPower (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (ι : Type u) [Finite ι]
+    (A : TensorExteriorSymmetricAlgebras J F) (ι : Type u) [Finite ι]
     (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι) :
     ∃ K : Type u, Finite K ∧ Nonempty (A.symmetricPower n ≅
       _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K) := by
@@ -343,7 +343,7 @@ theorem exists_finite_nonempty_iso_free_symmetricPower (n : ℕ)
 /-- **Every exterior power of a sheaf of modules isomorphic to a finite free one is free of
 finite rank.** -/
 theorem exists_finite_nonempty_iso_free_exteriorPower (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (ι : Type u) [Finite ι]
+    (A : TensorExteriorSymmetricAlgebras J F) (ι : Type u) [Finite ι]
     (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι) :
     ∃ K : Type u, Finite K ∧ Nonempty (A.exteriorPower n ≅
       _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K) := by

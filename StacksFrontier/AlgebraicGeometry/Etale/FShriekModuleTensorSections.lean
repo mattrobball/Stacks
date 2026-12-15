@@ -198,88 +198,88 @@ universe u v
 
 section OpenObject
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Including a Zariski open in a bigger one and then including that in the ambient object is
 including the smaller one in the ambient object. -/
-public theorem openObjectHomOfLE_comp_openObjectι (W : SmallEtale B S hS)
-    {U U' : ((SmallEtale.toScheme B S hS).obj W).Opens} (h : U' ≤ U) :
-    openObjectHomOfLE B S hS W h ≫ openObjectι B S hS W U = openObjectι B S hS W U' := by
-  apply (SmallEtale.inclusion B S hS).map_injective
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE_comp_openObjectι (W : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    {U U' : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W).Opens} (h : U' ≤ U) :
+    Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B S hS W h ≫ Stacks.AlgebraicGeometry.SmallEtale.openObjectι B S hS W U = Stacks.AlgebraicGeometry.SmallEtale.openObjectι B S hS W U' := by
+  apply (Stacks.AlgebraicGeometry.SmallEtale.inclusion B S hS).map_injective
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  change (SmallEtale.toScheme B S hS).map
-      (openObjectHomOfLE B S hS W h ≫ openObjectι B S hS W U) =
-    (SmallEtale.toScheme B S hS).map (openObjectι B S hS W U')
-  rw [Functor.map_comp, openObjectHomOfLE_map, openObjectι_map, openObjectι_map,
+  change (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).map
+      (Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B S hS W h ≫ Stacks.AlgebraicGeometry.SmallEtale.openObjectι B S hS W U) =
+    (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B S hS W U')
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE_map, Stacks.AlgebraicGeometry.SmallEtale.openObjectι_map, Stacks.AlgebraicGeometry.SmallEtale.openObjectι_map,
     Scheme.homOfLE_ι]
 
 end OpenObject
 
 section TensorSection
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
 
-attribute [local instance] moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
 
 /-- Tensoring a section of `F` over a Zariski open of `W` with the restriction there of a fixed
 section `h` of `H` over `W`, as a `Λ`-linear map into the sections of `F ⊗_Λ H`. -/
-public def tensorSectionHom (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
-    (U : ((SmallEtale.toScheme B X.obj X.property).obj W).Opens) :
-    F.obj.obj (op (openObject B X.obj X.property W U)) ⟶
-      (F ⊗ H).obj.obj (op (openObject B X.obj X.property W U)) :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
+    (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W).Opens) :
+    F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U)) ⟶
+      (F ⊗ H).obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U)) :=
   ModuleCat.ofHom
-      (((TensorProduct.mk Λ (F.obj.obj (op (openObject B X.obj X.property W U)))
-        (H.obj.obj (op (openObject B X.obj X.property W U)))).flip)
-          (H.obj.map (openObjectι B X.obj X.property W U).op h)) ≫
+      (((TensorProduct.mk Λ (F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U)))
+        (H.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U)))).flip)
+          (H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property W U).op h)) ≫
     (Stacks.ModuleSheafTensorSection.moduleToTensorSection
-      (SmallEtale.topology B X.obj X.property) Λ F H).app
-        (op (openObject B X.obj X.property W U))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F H).app
+        (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))
 
 /-- `tensorSectionHom` sends a section `s` to the image of `s ⊗ₜ h|_U` under the comparison map
 into the sections of `F ⊗_Λ H`, where `h|_U` is the restriction of `h` to `U`. -/
 @[simp]
-public lemma tensorSectionHom_apply (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
-    (U : ((SmallEtale.toScheme B X.obj X.property).obj W).Opens)
-    (s : F.obj.obj (op (openObject B X.obj X.property W U))) :
-    tensorSectionHom B Λ F H W h U s =
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
+    (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W).Opens)
+    (s : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))) :
+    Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U s =
       (Stacks.ModuleSheafTensorSection.moduleToTensorSection
-        (SmallEtale.topology B X.obj X.property) Λ F H).app
-          (op (openObject B X.obj X.property W U))
-        (s ⊗ₜ[Λ] H.obj.map (openObjectι B X.obj X.property W U).op h) :=
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F H).app
+          (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))
+        (s ⊗ₜ[Λ] H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property W U).op h) :=
   rfl
 
 /-- Tensoring with a fixed section is additive in that section. -/
-public lemma tensorSectionHom_add (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h h' : H.obj.obj (op W))
-    (U : ((SmallEtale.toScheme B X.obj X.property).obj W).Opens)
-    (s : F.obj.obj (op (openObject B X.obj X.property W U))) :
-    tensorSectionHom B Λ F H W (h + h') U s =
-      tensorSectionHom B Λ F H W h U s + tensorSectionHom B Λ F H W h' U s := by
-  rw [tensorSectionHom_apply, tensorSectionHom_apply, tensorSectionHom_apply, map_add,
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_add (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h h' : H.obj.obj (op W))
+    (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W).Opens)
+    (s : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))) :
+    Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W (h + h') U s =
+      Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U s + Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h' U s := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, map_add,
     TensorProduct.tmul_add]
   exact map_add _ _ _
 
 /-- Tensoring with the zero section is zero. -/
-public lemma tensorSectionHom_zero (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property)
-    (U : ((SmallEtale.toScheme B X.obj X.property).obj W).Opens)
-    (s : F.obj.obj (op (openObject B X.obj X.property W U))) :
-    tensorSectionHom B Λ F H W 0 U s = 0 := by
-  rw [tensorSectionHom_apply, map_zero, TensorProduct.tmul_zero]
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_zero (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W).Opens)
+    (s : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))) :
+    Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W 0 U s = 0 := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, map_zero, TensorProduct.tmul_zero]
   exact map_zero _
 
 /-- Tensoring is `Λ`-balanced: scaling the fixed section is scaling the varying one. This is
 where commutativity of `Λ` is used. -/
-public lemma tensorSectionHom_smul (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (a : Λ) (h : H.obj.obj (op W))
-    (U : ((SmallEtale.toScheme B X.obj X.property).obj W).Opens)
-    (s : F.obj.obj (op (openObject B X.obj X.property W U))) :
-    tensorSectionHom B Λ F H W (a • h) U s =
-      tensorSectionHom B Λ F H W h U (a • s) := by
-  rw [tensorSectionHom_apply, tensorSectionHom_apply, map_smul, TensorProduct.tmul_smul,
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_smul (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (a : Λ) (h : H.obj.obj (op W))
+    (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W).Opens)
+    (s : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U))) :
+    Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W (a • h) U s =
+      Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U (a • s) := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, map_smul, TensorProduct.tmul_smul,
     TensorProduct.smul_tmul']
 
 /-- **Tensoring with a fixed section, as an `AlgebraicGeometry.SmallEtale.OpenSectionMap`.**
@@ -288,152 +288,152 @@ For a section `h` of `H` over an object `W` of the small étale site of `X`, the
 restriction between those opens, because the comparison
 `Stacks.ModuleSheafTensorSection.moduleToTensorSection` is a morphism of presheaves and
 restricting `h` is functorial. -/
-public def tensorOpenSectionMap (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h : H.obj.obj (op W)) :
-    OpenSectionMap.{u, max (u + 1) v} B ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F)
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj (F ⊗ H)) W where
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorOpenSectionMap (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h : H.obj.obj (op W)) :
+    Stacks.AlgebraicGeometry.SmallEtale.OpenSectionMap.{u, max (u + 1) v} B ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F)
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj (F ⊗ H)) W where
   app U := ((forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}).map
-    (tensorSectionHom B Λ F H W h U)).hom
+    (Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U)).hom
   naturality {U U'} hle s := by
-    have hc : H.obj.map (openObjectι B X.obj X.property W U').op h =
-        H.obj.map (openObjectHomOfLE B X.obj X.property W hle).op
-          (H.obj.map (openObjectι B X.obj X.property W U).op h) := by
+    have hc : H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property W U').op h =
+        H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B X.obj X.property W hle).op
+          (H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property W U).op h) := by
       rw [← CategoryTheory.comp_apply, ← H.obj.map_comp, ← op_comp,
-        openObjectHomOfLE_comp_openObjectι]
-    let t : F.obj.obj (op (openObject B X.obj X.property W U)) := s
-    change (tensorSectionHom B Λ F H W h U')
-        (F.obj.map (openObjectHomOfLE B X.obj X.property W hle).op t) =
-      (F ⊗ H).obj.map (openObjectHomOfLE B X.obj X.property W hle).op
-        (tensorSectionHom B Λ F H W h U t)
-    rw [tensorSectionHom_apply, tensorSectionHom_apply, hc]
+        Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE_comp_openObjectι]
+    let t : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property W U)) := s
+    change (Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U')
+        (F.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B X.obj X.property W hle).op t) =
+      (F ⊗ H).obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B X.obj X.property W hle).op
+        (Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h U t)
+    rw [Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_apply, hc]
     exact Stacks.ModuleSheafTensorSection.moduleToTensorSection_naturality_tmul
-      (SmallEtale.topology B X.obj X.property) Λ F H
-      (openObjectHomOfLE B X.obj X.property W hle).op t
-      (H.obj.map (openObjectι B X.obj X.property W U).op h)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F H
+      (Stacks.AlgebraicGeometry.SmallEtale.openObjectHomOfLE B X.obj X.property W hle).op t
+      (H.obj.map (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property W U).op h)
 
 /-- **Tensoring with a fixed section preserves the support condition.** A section of `F` on the
 canonical open of a locally closed `Z` which is supported on `Z` has `s ⊗ h` supported on `Z`,
 because `s ⊗ h` restricts to `0 ⊗ h = 0` off `Z`. -/
-public def tensorSupportedSectionsHom (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
-    (Z : Set ((SmallEtale.toScheme B X.obj X.property).obj W)) (hZ : IsLocallyClosed Z) :
-    supportedSections B X.obj X.property
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) W Z hZ →+
-      supportedSections B X.obj X.property
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj (F ⊗ H)) W Z hZ :=
-  (tensorOpenSectionMap B Λ F H W h).supportedSectionsHom Z hZ
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
+    (Z : Set ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W)) (hZ : IsLocallyClosed Z) :
+    Stacks.AlgebraicGeometry.SmallEtale.supportedSections B X.obj X.property
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) W Z hZ →+
+      Stacks.AlgebraicGeometry.SmallEtale.supportedSections B X.obj X.property
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj (F ⊗ H)) W Z hZ :=
+  (Stacks.AlgebraicGeometry.SmallEtale.tensorOpenSectionMap B Λ F H W h).supportedSectionsHom Z hZ
 
 /-- The underlying section of the image of a supported section `s` under
 `tensorSupportedSectionsHom` is `tensorSectionHom` applied to the underlying section of `s` on
 the canonical open of `Z`. -/
 @[simp]
-public lemma tensorSupportedSectionsHom_val (F H : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (W : SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
-    (Z : Set ((SmallEtale.toScheme B X.obj X.property).obj W)) (hZ : IsLocallyClosed Z)
-    (s : supportedSections B X.obj X.property
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) W Z hZ) :
-    (tensorSupportedSectionsHom B Λ F H W h Z hZ s).val =
-      tensorSectionHom B Λ F H W h (supportOpen B X.obj X.property W Z hZ) s.val :=
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom_val (F H : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (W : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) (h : H.obj.obj (op W))
+    (Z : Set ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj W)) (hZ : IsLocallyClosed Z)
+    (s : Stacks.AlgebraicGeometry.SmallEtale.supportedSections B X.obj X.property
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) W Z hZ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom B Λ F H W h Z hZ s).val =
+      Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F H W h (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property W Z hZ) s.val :=
   rfl
 
 end TensorSection
 
 section PullbackUnit
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- **The inverse image on sections.** A section `t` of `G` over an object `V` of the small étale
 site of `Y` has an inverse image `f^{-1}t`, a section of `f^{-1}G` over the base change `X_V`.
 This is the unit of the adjunction `AlgebraicGeometry.SmallEtale.modPullbackAdjunction` read on
 sections; the abstract `Functor.sheafPullback` supplies no formula for `f^{-1}G`, but the unit is
 all the source's construction uses. -/
-public def modPullbackUnitSection (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
-    (V : SmallEtale B Y.obj Y.property) :
-    G.obj.obj (op V) ⟶ ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.obj
-      (op (baseChange B f V)) :=
-  ((modPullbackAdjunction.{u, v, max (u + 1) v} B Λ f).unit.app G).hom.app (op V)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
+    G.obj.obj (op V) ⟶ ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.obj
+      (op (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)) :=
+  ((Stacks.AlgebraicGeometry.SmallEtale.modPullbackAdjunction.{u, v, max (u + 1) v} B Λ f).unit.app G).hom.app (op V)
 
 /-- Taking the inverse image of a section commutes with restriction along an arrow of the small
 étale site of `Y`. -/
-public lemma modPullbackUnitSection_naturality (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
-    {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V)) :
-    modPullbackUnitSection B Λ f G V' (G.obj.map g.op t) =
-      ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-        ((smallEtaleBaseChange B f).map g).op (modPullbackUnitSection B Λ f G V t) :=
-  ((modPullbackAdjunction.{u, v, max (u + 1) v} B Λ f).unit.app G).hom.naturality_apply g.op t
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection_naturality (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
+    {V V' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V)) :
+    Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' (G.obj.map g.op t) =
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+        ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g).op (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t) :=
+  ((Stacks.AlgebraicGeometry.SmallEtale.modPullbackAdjunction.{u, v, max (u + 1) v} B Λ f).unit.app G).hom.naturality_apply g.op t
 
 end PullbackUnit
 
 section FiniteSupport
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- **The source's formula for the projection map, on the finite-support direct image over one
 test object.** For a section `t` of `G` over `V`, the recipe `(Z, s) ↦ (Z, s ⊗ f^{-1}t)` of
 [Stacks, Tag 0GKF] is a map `f_{p!}F(V) ⟶ f_{p!}(F ⊗_Λ f^{-1}G)(V)`: tensoring with the inverse
 image of `t` does not enlarge the support, so it acts on each stage `H_Z` of the colimit, and it
 commutes with the transition maps. -/
-public def finiteSupportTensorSectionsHom (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : SmallEtale B Y.obj Y.property)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
     (t : G.obj.obj (op V)) :
-    finiteSupportSections B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V ⟶
-      finiteSupportSections B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V :=
-  (tensorOpenSectionMap B Λ F ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-    (baseChange B f V) (modPullbackUnitSection B Λ f G V t)).finiteSupportSectionsHom B f
+    Stacks.AlgebraicGeometry.SmallEtale.finiteSupportSections B f ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V ⟶
+      Stacks.AlgebraicGeometry.SmallEtale.finiteSupportSections B f ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V :=
+  (Stacks.AlgebraicGeometry.SmallEtale.tensorOpenSectionMap B Λ F ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+    (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t)).finiteSupportSectionsHom B f
 
 /-- **The pure-tensor formula.** On the colimit generator of a support `Z` carrying a section `s`
 supported on `Z`, the map of `AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom` is the
 source's `(Z, s) ⊗ t ↦ (Z, s ⊗ f^{-1}t)`: the same support `Z`, and the section tensored with the
 inverse image of `t`. -/
-public lemma finiteSupportTensorSectionsHom_ι (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : SmallEtale B Y.obj Y.property)
-    (t : G.obj.obj (op V)) (E : FiniteSupport B f V) :
-    colimit.ι (finiteSupportDiagram B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V) E ≫
-        finiteSupportTensorSectionsHom B Λ f F G V t =
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_ι (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+    (t : G.obj.obj (op V)) (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    colimit.ι (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportDiagram B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V) E ≫
+        Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V t =
       AddCommGrpCat.ofHom
-          (tensorSupportedSectionsHom B Λ F
-            ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (baseChange B f V)
-            (modPullbackUnitSection B Λ f G V t) E.val
-            (finiteSupport_isLocallyClosed B f V E)) ≫
-        colimit.ι (finiteSupportDiagram B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-          (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V) E :=
-  (tensorOpenSectionMap B Λ F ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-    (baseChange B f V) (modPullbackUnitSection B Λ f G V t)).finiteSupportSectionsHom_ι B f E
+          (Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom B Λ F
+            ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+            (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t) E.val
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) ≫
+        colimit.ι (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportDiagram B f ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+          (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V) E :=
+  (Stacks.AlgebraicGeometry.SmallEtale.tensorOpenSectionMap B Λ F ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+    (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t)).finiteSupportSectionsHom_ι B f E
 
 end FiniteSupport
 
 section Additive
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  {F G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}}
-  {V : SmallEtale B Y.obj Y.property}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
+  {F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}}
+  {V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property}
 
 /-- The map induced on finite-support sections is additive in the family of section maps: if a
 third family is the pointwise sum of two others, the maps it induces on the colimits add. -/
-public lemma OpenSectionMap.finiteSupportSectionsHom_add [Small.{v} (FiniteSupport B f V)]
-    (θ θ' θ'' : OpenSectionMap B F G (baseChange B f V))
-    (hadd : ∀ (U : ((SmallEtale.toScheme B X.obj X.property).obj
-        (baseChange B f V)).Opens)
-      (s : F.obj.obj (op (openObject B X.obj X.property (baseChange B f V) U))),
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.OpenSectionMap.finiteSupportSectionsHom_add [Small.{v} (Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V)]
+    (θ θ' θ'' : Stacks.AlgebraicGeometry.SmallEtale.OpenSectionMap B F G (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V))
+    (hadd : ∀ (U : ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj
+        (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)).Opens)
+      (s : F.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) U))),
       θ''.app U s = θ.app U s + θ'.app U s) :
     θ''.finiteSupportSectionsHom B f =
       θ.finiteSupportSectionsHom B f + θ'.finiteSupportSectionsHom B f := by
   refine colimit.hom_ext fun E => ?_
   have h : AddCommGrpCat.ofHom (θ''.supportedSectionsHom E.val
-        (finiteSupport_isLocallyClosed B f V E)) =
+        (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) =
       AddCommGrpCat.ofHom (θ.supportedSectionsHom E.val
-          (finiteSupport_isLocallyClosed B f V E)) +
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) +
         AddCommGrpCat.ofHom (θ'.supportedSectionsHom E.val
-          (finiteSupport_isLocallyClosed B f V E)) :=
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) :=
     AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => Subtype.ext (hadd _ s.val))
   rw [θ''.finiteSupportSectionsHom_ι B f E, Preadditive.comp_add,
     θ.finiteSupportSectionsHom_ι B f E, θ'.finiteSupportSectionsHom_ι B f E, h]
@@ -443,92 +443,92 @@ end Additive
 
 section FiniteSupportAdditive
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- **The pure-tensor formula is additive in the section of `G`.** This is the additivity in `t`
 of `(Z, s) ⊗ t ↦ (Z, s ⊗ f^{-1}t)` which, together with
 `AlgebraicGeometry.SmallEtale.tensorSectionHom_smul`, is what extends the formula `Λ`-linearly
 over the tensor product `f_{p!}F(V) ⊗_Λ G(V)`. -/
-public lemma finiteSupportTensorSectionsHom_add (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : SmallEtale B Y.obj Y.property)
+public lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_add (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
     (t t' : G.obj.obj (op V)) :
-    finiteSupportTensorSectionsHom B Λ f F G V (t + t') =
-      finiteSupportTensorSectionsHom B Λ f F G V t +
-        finiteSupportTensorSectionsHom B Λ f F G V t' := by
-  refine OpenSectionMap.finiteSupportSectionsHom_add.{u, max (u + 1) v} B f _ _ _ fun U s => ?_
-  change tensorSectionHom B Λ F ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-      (baseChange B f V) (modPullbackUnitSection B Λ f G V (t + t')) U s = _
+    Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V (t + t') =
+      Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V t +
+        Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V t' := by
+  refine Stacks.AlgebraicGeometry.SmallEtale.OpenSectionMap.finiteSupportSectionsHom_add.{u, max (u + 1) v} B f _ _ _ fun U s => ?_
+  change Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom B Λ F ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+      (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V (t + t')) U s = _
   rw [map_add]
-  exact tensorSectionHom_add B Λ F ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-    (baseChange B f V) (modPullbackUnitSection B Λ f G V t)
-    (modPullbackUnitSection B Λ f G V t') U s
+  exact Stacks.AlgebraicGeometry.SmallEtale.tensorSectionHom_add B Λ F ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+    (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t)
+    (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t') U s
 
 end FiniteSupportAdditive
 
 section Pushforward
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- The direct image of sheaves of `Λ`-modules along `f`, the right adjoint of
 `AlgebraicGeometry.SmallEtale.modPullback`. -/
-public abbrev modPushforward :
-    ModuleSheaf.{u, v, max (u + 1) v} B X Λ ⥤ ModuleSheaf.{u, v, max (u + 1) v} B Y Λ :=
-  (smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v} Λ)
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.modPushforward :
+    Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ ⥤ Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ :=
+  (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- **The projection formula map for the direct image, on sections.** Over a test object `V` it
 is `a ⊗ t ↦ a ⊗ f^{-1}t`, from `A(X_V) ⊗_Λ G(V)` to `(A ⊗_Λ f^{-1}G)(X_V)`. -/
-public def modPushforwardProjectionPresheaf (A : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    ((modPushforward B Λ f).obj A).obj ⊗ G.obj ⟶
-      ((modPushforward B Λ f).obj (A ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).obj where
-  app V := (A.obj.obj (op (baseChange B f V.unop)) ◁
-      modPullbackUnitSection B Λ f G V.unop) ≫
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPushforwardProjectionPresheaf (A : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj A).obj ⊗ G.obj ⟶
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj (A ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).obj where
+  app V := (A.obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V.unop)) ◁
+      Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V.unop) ≫
     (Stacks.ModuleSheafTensorSection.moduleToTensorSection
-      (SmallEtale.topology B X.obj X.property) Λ A
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
-      (op (baseChange B f V.unop))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ A
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
+      (op (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V.unop))
   naturality V V' g := by
     apply ModuleCat.hom_ext
     refine TensorProduct.ext' fun a t => ?_
     change (Stacks.ModuleSheafTensorSection.moduleToTensorSection
-          (SmallEtale.topology B X.obj X.property) Λ A
-            ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
-        (op (baseChange B f V'.unop))
-        (A.obj.map ((smallEtaleBaseChange B f).map g.unop).op a ⊗ₜ[Λ]
-          modPullbackUnitSection B Λ f G V'.unop (G.obj.map g.unop.op t)) = _
-    rw [modPullbackUnitSection_naturality]
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ A
+            ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
+        (op (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V'.unop))
+        (A.obj.map ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g.unop).op a ⊗ₜ[Λ]
+          Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V'.unop (G.obj.map g.unop.op t)) = _
+    rw [Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection_naturality]
     exact Stacks.ModuleSheafTensorSection.moduleToTensorSection_naturality_tmul
-      (SmallEtale.topology B X.obj X.property) Λ A
-      ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-      ((smallEtaleBaseChange B f).map g.unop).op a
-      (modPullbackUnitSection B Λ f G V.unop t)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ A
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g.unop).op a
+      (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V.unop t)
 
 /-- **The projection formula map for the direct image of sheaves of `Λ`-modules**,
 `f_*A ⊗_Λ G ⟶ f_*(A ⊗_Λ f^{-1}G)`: the sheafification of `a ⊗ t ↦ a ⊗ f^{-1}t`. -/
-public def modPushforwardProjection (A : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (modPushforward B Λ f).obj A ⊗ G ⟶
-      (modPushforward B Λ f).obj (A ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
-  (inv ((sheafificationAdjunction (SmallEtale.topology B Y.obj Y.property)
-          (ModuleCat.{max (u + 1) v} Λ)).counit.app ((modPushforward B Λ f).obj A)) ⊗ₘ
-      inv ((sheafificationAdjunction (SmallEtale.topology B Y.obj Y.property)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPushforwardProjection (A : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj A ⊗ G ⟶
+      (Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj (A ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
+  (inv ((sheafificationAdjunction (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+          (ModuleCat.{max (u + 1) v} Λ)).counit.app ((Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj A)) ⊗ₘ
+      inv ((sheafificationAdjunction (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
         (ModuleCat.{max (u + 1) v} Λ)).counit.app G)) ≫
     (Functor.Monoidal.μIso
-      (presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
+      (presheafToSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
         (ModuleCat.{max (u + 1) v} Λ))
-      ((modPushforward B Λ f).obj A).obj G.obj).hom ≫
-    ((sheafificationAdjunction (SmallEtale.topology B Y.obj Y.property)
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPushforward B Λ f).obj A).obj G.obj).hom ≫
+    ((sheafificationAdjunction (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       (ModuleCat.{max (u + 1) v} Λ)).homEquiv _ _).symm
-        (modPushforwardProjectionPresheaf B Λ f A G)
+        (Stacks.AlgebraicGeometry.SmallEtale.modPushforwardProjectionPresheaf B Λ f A G)
 
 end Pushforward
 

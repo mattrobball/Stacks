@@ -46,15 +46,17 @@ hypothesis of part (2).
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf site of a scheme has equalizers. -/
 instance hasEqualizers_bigFppfOver : HasEqualizers (BigFppfOver B S hS) :=
@@ -66,31 +68,31 @@ instance hasEqualizers_bigFppfOver : HasEqualizers (BigFppfOver B S hS) :=
 whose isomorphism presheaves `Isom(x, y)` are algebraic spaces. Then `𝒳` has equalizers. -/
 @[stacks 06WY "part (2)"]
 theorem hasEqualizers_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (h : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) : HasEqualizers 𝒳.val.obj := by
   have hp := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
   refine hp.hasEqualizers_of_morPresheaf fun U x => ?_
   obtain ⟨F, hF, ⟨e⟩⟩ := h U x x
-  have hF' := Presheaf.hasRepresentableEqualizerLoci_of_relativelyRepresentable_diag F
+  have hF' := CategoryTheory.Presheaf.hasRepresentableEqualizerLoci_of_relativelyRepresentable_diag F
     hF.diagonal_representable
-  have h₁ : Presheaf.HasRepresentableEqualizerLoci
-      ((Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.morPresheaf x x) :=
-    Presheaf.HasRepresentableEqualizerLoci.of_iso
+  have h₁ : CategoryTheory.Presheaf.HasRepresentableEqualizerLoci
+      ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.morPresheaf 𝒳.val.p x x)) :=
+    CategoryTheory.Presheaf.HasRepresentableEqualizerLoci.of_iso
       (Functor.isoWhiskerRight (Functor.isoWhiskerLeft (Over.iteratedSliceBackward U).op
         (isomPresheafIsoMorPresheaf 𝒳.val.p hp x x).symm) uliftFunctor ≪≫ e.symm) hF'
-  have h₂ := Presheaf.HasRepresentableEqualizerLoci.comp_equivalence
+  have h₂ := CategoryTheory.Presheaf.HasRepresentableEqualizerLoci.comp_equivalence
     (Over.iteratedSliceEquiv U) h₁
-  exact Presheaf.HasRepresentableEqualizerLoci.of_iso'
-    (P := 𝒳.val.p.morPresheaf x x)
+  exact CategoryTheory.Presheaf.HasRepresentableEqualizerLoci.of_iso'
+    (P := (CategoryTheory.Functor.morPresheaf 𝒳.val.p x x))
     (Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv U).unitIso)
-      (𝒳.val.p.morPresheaf x x)).symm h₂
+      ((CategoryTheory.Functor.morPresheaf 𝒳.val.p x x))).symm h₂
 
 /-- **Stacks 06WY, part (3).** An algebraic stack over `S` has equalizers, its isomorphism
 presheaves being algebraic spaces. -/
 @[stacks 06WY "part (3)"]
 theorem hasEqualizers_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) : HasEqualizers 𝒳.val.obj :=
   hasEqualizers_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒳
     (isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_univ B S hS 𝒳 h𝒳)
@@ -111,10 +113,11 @@ theorem hasEqualizers_quotientStack {A : AlgebraicSpaces B S hS}
     (G : GroupoidInAlgebraicSpaces B S hS A) :
     HasEqualizers (quotientStack G).obj :=
   hasEqualizers_of_isAlgebraicSpaceIsomPresheaf B S hS
-    (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (isAlgebraicSpaceIsomPresheaf_of_pointwiseEquiv B S hS _
       fun T x y => isAlgebraicSpace_isomPresheaf B S hS A G T x y)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

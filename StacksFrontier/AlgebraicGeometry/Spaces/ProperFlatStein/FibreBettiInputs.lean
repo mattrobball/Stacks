@@ -44,6 +44,7 @@ degree-zero cohomology of `Rq_* 𝒪` over an affine object `T` is `Γ(T, 𝒪)`
 * [Stacks Project, Tag 0E0S](https://stacks.math.columbia.edu/tag/0E0S)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -51,26 +52,27 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The spectrum of a residue field is affine. -/
 instance isAffine_residueFieldSiteObj (U : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj U) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The degree-`i` cohomology `Hⁱ(RΓ(T, R(f_T)_* 𝓕_T))` of the base change of `𝓕` to
 `X ×_U T`, for an affine object `T` over `U`; the derived categories are taken at
 `HasDerivedCategory.standard`. -/
 abbrev baseChangeSectionsHomology {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
     (f : X ⟶ schemeSpace U) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
     (F : Modules.{u, u} B S hS X.obj X.property) (i : ℤ) :
     ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
   (@DerivedCategory.homologyFunctor (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
@@ -122,14 +124,16 @@ def StructureSharpOfGeometricFibresInput : Prop :=
   ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsProper B S hS f.hom → IsFlat B S hS f.hom → IsFinitePresentation B S hS f.hom →
     (∀ y : GeometricPoint B S hS Y.obj,
-      HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS f.hom y.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) →
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) →
     (∀ y : GeometricPoint B S hS Y.obj,
-      ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS f.hom y.val)) →
     IsIso (structureSharp B S hS f) ∧
       ∀ (Y' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y),
         IsIso (structureSharp B S hS (pullback.snd f g))
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

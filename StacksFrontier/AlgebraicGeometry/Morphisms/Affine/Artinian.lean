@@ -27,19 +27,22 @@ any open is finite and hence affine.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01SI.** Every morphism from the spectrum of an
 Artinian ring to a scheme is affine. -/
 @[stacks 01SI]
 lemma isAffineHom_of_isArtinianRing {A : CommRingCat.{u}} [IsArtinianRing A]
-    {S : Scheme.{u}} (f : Spec A ⟶ S) : IsAffineHom f := by
+    {S : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec A ⟶ S) : AlgebraicGeometry.IsAffineHom f := by
   refine ⟨fun U _ ↦ ?_⟩
   have : Finite (f ⁻¹ᵁ U) := .of_injective Subtype.val Subtype.val_injective
-  exact (inferInstance : IsAffine (f ⁻¹ᵁ U))
+  exact (inferInstance : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ U))
 
 end AlgebraicGeometry
+end Stacks

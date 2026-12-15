@@ -43,7 +43,7 @@ of complexes out of the colimit.  The colimit of the whole system represents the
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 
@@ -59,7 +59,7 @@ variable {X : RingedSpace.{u, u}}
 `Stacks.DerivedGlueing.jShriekJStarIso`. -/
 theorem jShriekComplexAdjunction_unit_app (U : Opens X.carrier)
     (M : CochainComplex (SheafOfModules.{u} (restrictedRingSheaf X U)) ℤ) :
-    (Adjunction.mapHomologicalComplexAdjunction (jShriekAdjunction U (underlyingRingSheaf X))
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X))
       (ComplexShape.up ℤ)).unit.app M = (jShriekJStarIso X U).hom.app M := by
   ext n
   rw [jShriekJStarIso_hom_app_f]
@@ -118,15 +118,15 @@ theorem jStar_map_eq_restriction_map_homEquiv (B V U : Opens X.carrier) (hBV : B
       ((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj J) :
     ((jStar B (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map s =
       ((openModuleRestriction X B V hBV).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction
-            (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ s) ≫
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+            (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ s) ≫
         (NatTrans.mapHomologicalComplex (openModuleRestrictionComparison X B V U hBV hVU)
           (ComplexShape.up ℤ)).app J := by
   ext n : 1
   calc _ = (jStar B (underlyingRingSheaf X)).map (s.f n) := rfl
     _ = (jStar B (underlyingRingSheaf X)).map
-          (((jShriekAdjunction V (underlyingRingSheaf X)).homEquiv _ _).symm
-            ((jShriekAdjunction V (underlyingRingSheaf X)).homEquiv _ _ (s.f n))) := by
+          (((ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)).homEquiv _ _).symm
+            ((ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)).homEquiv _ _ (s.f n))) := by
         rw [Equiv.symm_apply_apply]
     _ = _ := by
         rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_unit, Functor.map_comp]
@@ -406,7 +406,7 @@ abbrev restrictionComparisonC (B V U : Opens X.carrier)
       ((jStar B (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj J) :=
   ((jStar B (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map
-    ((Adjunction.mapHomologicalComplexAdjunction (jShriekAdjunction V (underlyingRingSheaf X))
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X))
       (ComplexShape.up ℤ)).counit.app
         (((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj J))
 
@@ -435,8 +435,8 @@ theorem jStar_map_eq_jStar_map_homEquiv (B V U : Opens X.carrier)
     ((jStar B (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map s =
       ((jStar B (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (((jShriek V (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
-              (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ s)) ≫
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+              (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ s)) ≫
         restrictionComparisonC B V U J := by
   rw [restrictionComparisonC, ← Functor.map_comp, ← Adjunction.homEquiv_counit,
     Equiv.symm_apply_apply]
@@ -473,8 +473,8 @@ def glueingLegIso (α : E) :
 by zero and restriction, followed by the restriction of the colimit leg at `α`. -/
 theorem glueingLegIso_inv (α : E) :
     (glueingLegIso V W F I hsupp sIso hqi hWV α).inv =
-      DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-          (jShriekAdjunction (W α) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app (I α) ≫
+      DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+          (ExtensionByZeroModules.jShriekAdjunction (W α) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app (I α) ≫
         ((jStar (W α) (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((hsupp α).inv ≫ colimit.ι F α ≫ sIso.inv)) := by
   rw [jShriekComplexAdjunction_unit_app]
@@ -490,14 +490,14 @@ theorem Q_map_homEquiv_colimit_ι_comp (S : LocallyGiven X)
         (glueingComplexOver V F) ⟶
       ((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)
     (β : E) :
-    DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-        (jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
+    DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (ExtensionByZeroModules.jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
           (((hsupp β).inv ≫ colimit.ι F β ≫ sIso.inv) ≫ s)) =
       (glueingLegIso V W F I hsupp sIso hqi hWV β).inv ≫
         (restrictionFactorsIso S (W β) V (hWV β) (glueingComplexOver V F)).inv ≫
         (S.restriction (W β) V (hWV β)).map
-          (DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-              (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv _ _ s) ≫
+          (DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+              (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv _ _ s) ≫
             (restrictionFactorsIso S V U hVU J).inv) ≫
         (S.restrictionComp (W β) V U (hWV β) hVU).inv.app (DerivedCategory.Q.obj J) ≫
         (restrictionFactorsIso S (W β) U ((hWV β).trans hVU) J).hom := by
@@ -505,8 +505,8 @@ theorem Q_map_homEquiv_colimit_ι_comp (S : LocallyGiven X)
   have hB := jStar_map_eq_jStar_map_homEquiv (W β) V U (glueingComplexOver V F) J s
   have hC := restrictionFactorsIso_comp S (W β) V U (hWV β) hVU J
   have hN := restrictionFactorsIso_naturality S (W β) V (hWV β)
-    ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv _ _ s)
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv _ _ s)
   have hD : (restrictionFactorsIso S (W β) V (hWV β)
         (((jStar V (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           (((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex
@@ -518,11 +518,11 @@ theorem Q_map_homEquiv_colimit_ι_comp (S : LocallyGiven X)
     rw [← hC]
     simp only [Iso.inv_hom_id_app_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
-  have e1 : (Adjunction.mapHomologicalComplexAdjunction
-        (jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
+  have e1 : (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (ExtensionByZeroModules.jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
           (((hsupp β).inv ≫ colimit.ι F β ≫ sIso.inv) ≫ s) =
-      ((Adjunction.mapHomologicalComplexAdjunction
-          (jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app (I β) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+          (ExtensionByZeroModules.jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app (I β) ≫
         ((jStar (W β) (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((hsupp β).inv ≫ colimit.ι F β ≫ sIso.inv)) ≫
         ((jStar (W β) (underlyingRingSheaf X)).mapHomologicalComplex
@@ -534,7 +534,7 @@ theorem Q_map_homEquiv_colimit_ι_comp (S : LocallyGiven X)
     (restrictionFactorsIso S (W β) V (hWV β) (glueingComplexOver V F)) _).symm.trans ?_).trans
     (congrArg (fun k => (restrictionFactorsIso S (W β) V (hWV β) (glueingComplexOver V F)).inv ≫
       (S.restriction (W β) V (hWV β)).map (DerivedCategory.Q.map
-        ((Adjunction.mapHomologicalComplexAdjunction (jShriekAdjunction V (underlyingRingSheaf X))
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X))
           (ComplexShape.up ℤ)).homEquiv _ _ s)) ≫ k) hD)
   exact congrArg (fun k => (restrictionFactorsIso S (W β) V (hWV β)
     (glueingComplexOver V F)).inv ≫ k) ((reassoc_of% hN) _).symm
@@ -553,8 +553,8 @@ omit [Nonempty E] in
 of the transition map `F.map h.hom` of the system. -/
 theorem transitionLegIso_inv {β α : E} (hβα : W β ≤ W α) (h : β ≤ α) :
     (transitionLegIso W F I hsupp hqi hβα h).inv =
-      DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-          (jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
+      DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+          (ExtensionByZeroModules.jShriekAdjunction (W β) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv (I β) _
         ((hsupp β).inv ≫ F.map h.hom ≫ (hsupp α).hom)) := by
   have hc := Q_map_comp_glueingComplexTransitionIso W F I hsupp hqi hβα h
   have hinv := inv_eq_of_comp_comp_hom_eq (DerivedCategory.Q.mapIso
@@ -586,15 +586,15 @@ theorem quasiIso_jStar_map_of_isIso (V : Opens X.carrier)
     (C : CochainComplex (SheafOfModules.{u} (restrictedRingSheaf X V)) ℤ)
     (M : CochainComplex (SheafOfModules.{u} (underlyingRingSheaf X)) ℤ)
     (t : ((jShriek V (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj C ⟶ M)
-    (ht : IsIso (DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C M t))) :
+    (ht : IsIso (DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C M t))) :
     QuasiIso (((jStar V (underlyingRingSheaf X)).mapHomologicalComplex
       (ComplexShape.up ℤ)).map t) := by
   rw [Adjunction.homEquiv_unit, Functor.map_comp] at ht
   rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
   exact IsIso.of_isIso_comp_left (DerivedCategory.Q.map
-    ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C)) _
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C)) _
 
 
 /-! ### The recursion -/
@@ -617,7 +617,7 @@ abbrev stageComplex (α : E) : CochainComplex (SheafOfModules.{u} (underlyingRin
 abbrev stageTranspose {β α : E} (t : stageComplex W I β ⟶ stageComplex W I α) :
     I β ⟶ ((jStar (W β) (underlyingRingSheaf X)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (stageComplex W I α) :=
-  (Adjunction.mapHomologicalComplexAdjunction (jShriekAdjunction (W β) (underlyingRingSheaf X))
+  (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ExtensionByZeroModules.jShriekAdjunction (W β) (underlyingRingSheaf X))
     (ComplexShape.up ℤ)).homEquiv (I β) _ t
 
 /-- The morphism of the derived category on `W β` which the transpose of the transition from `β`
@@ -839,8 +839,8 @@ theorem stageTranspose_below_eq (α : E) [Nonempty (Set.Iio α)]
         (belowLegIso S W hmono K rho I hK α r hr b hb).hom)
     (s : ((jShriek (stageSup W α) (underlyingRingSheaf X)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (belowComplex S W hmono K rho I hK α r hr) ⟶ stageComplex W I α)
-    (hs : DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-        (jShriekAdjunction (stageSup W α) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv
+    (hs : DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (ExtensionByZeroModules.jShriekAdjunction (stageSup W α) (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv
           _ _ s) =
       φ.hom ≫ (S.restriction (stageSup W α) (W α)
           (iSup₂_le fun β hβ => hmono β α hβ.le)).map (hK α).inv ≫

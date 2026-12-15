@@ -102,9 +102,10 @@ implication from the source's conclusion to itself and establishes none of it.
 * [Stacks Project, Tag 07AP](https://stacks.math.columbia.edu/tag/07AP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m t
 
@@ -114,7 +115,7 @@ section Naturality
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) {x y : 𝒳} (φ : x ⟶ y)
 
 /-- **Stacks 06WC.** The comparison map `c_φ` of
@@ -163,7 +164,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   [HasWeakSheafify (associatedTopology B S hS p τ) AddCommGrpCat.{max u v w v' w'}]
@@ -228,19 +229,19 @@ theorem hasFlatBaseChangePropertyUnivLE_higherDirectImage_zero_iff
         (etaleTopology B) (etaleTopology_le_topology B)
         (((moduleSheafHigherDirectImage B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
           (etaleTopology_le_topology B) 0).obj ℱ).val) ↔
       HasFlatBaseChangePropertyUnivLE B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
         (etaleTopology B) (etaleTopology_le_topology B)
         (((moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
           (etaleTopology_le_topology B)).obj ℱ).val) :=
   hasFlatBaseChangePropertyUnivLE_moduleSheafHigherDirectImage_zero_iff
     B E h S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (etaleTopology B) (etaleTopology_le_topology B) ℱ
 
 /-- **The flat base change property of the direct images along a 1-morphism of algebraic
@@ -265,15 +266,15 @@ abbrev HasFlatBaseChangePropertyDirectImages : Prop :=
         (etaleTopology B) (etaleTopology_le_topology B)
         (((moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
           (etaleTopology_le_topology B)).obj G).val) ∧
       ∀ i : ℕ, HasFlatBaseChangePropertyUnivLE B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)
         (((moduleSheafHigherDirectImage B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
           (etaleTopology_le_topology B) (i + 1)).obj G).val)
 
 /-- **The statement of Stacks 0765 at general degree.** Let `f : 𝒳 ⟶ 𝒴` be a quasi-compact and
@@ -299,8 +300,8 @@ theorem hasFlatBaseChangePropertyUnivLE_higherDirectImage
       (etaleTopology B) (etaleTopology_le_topology B)
       (((moduleSheafHigherDirectImage B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
         (etaleTopology_le_topology B) i).obj ℱ).val) := by
   obtain ⟨hzero, hsucc⟩ := hbc ℱ hqc hqs hlqc hfbc
   intro a b ψ hflat
@@ -315,3 +316,4 @@ end AlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

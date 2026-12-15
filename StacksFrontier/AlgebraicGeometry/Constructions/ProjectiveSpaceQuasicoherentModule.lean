@@ -231,20 +231,20 @@ theorem mulLinearMap_zero : mulLinearMap (0 : S) = 0 :=
 /-- Multiplication by a homogeneous element of degree `e` carries the degree-`i` piece of the
 twist `S(d)` into the degree-`i` piece of the twist `S(e + d)`. -/
 theorem mul_mem_twistGrading {e : ℕ} {a : S} (ha : a ∈ 𝒮 e) (d k : ℤ) (hk : k = (e : ℤ) + d) :
-    ∀ (i : ℤ) (m : S), m ∈ twistGrading (S := S) 𝒮 d i →
-      mulLinearMap a m ∈ twistGrading (S := S) 𝒮 k i := by
+    ∀ (i : ℤ) (m : S), m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d i →
+      mulLinearMap a m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k i := by
   subst hk
   intro i m hm
-  simp only [twistGrading_apply, mulLinearMap_apply] at hm ⊢
+  simp only [ProjectiveSpectrum.Proj.twistGrading_apply, mulLinearMap_apply] at hm ⊢
   rcases lt_or_ge (i + d) 0 with h | h
-  · rw [integerGrading_neg _ _ h] at hm
+  · rw [ProjectiveSpectrum.Proj.integerGrading_neg _ _ h] at hm
     rw [(Submodule.mem_bot ℤ).mp hm, mul_zero]
     exact zero_mem _
   · obtain ⟨j, hj⟩ : ∃ j : ℕ, (j : ℤ) = i + d := ⟨(i + d).toNat, by omega⟩
-    rw [← hj, integerGrading_natCast, mem_homogeneousSubmodule] at hm
+    rw [← hj, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hm
     have hmul : a * m ∈ 𝒮 (e + j) := SetLike.mul_mem_graded ha hm
     have hdeg : i + ((e : ℤ) + d) = ((e + j : ℕ) : ℤ) := by push_cast; omega
-    rw [hdeg, integerGrading_natCast, mem_homogeneousSubmodule]
+    rw [hdeg, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     exact hmul
 
 /-! ### Multiplication on the twisting sheaves -/
@@ -253,21 +253,21 @@ theorem mul_mem_twistGrading {e : ℕ} {a : S} (ha : a ∈ 𝒮 e) (d k : ℤ) (
 sheaves** `𝒪_X(d) ⟶ 𝒪_X(e + d)` on `X = Proj 𝒮`: in every fibre it multiplies the local
 fraction by `a`. The target degree is a parameter, pinned down by `hk`. -/
 def homogeneousMul {e : ℕ} {a : S} (ha : a ∈ 𝒮 e) (d k : ℤ) (hk : k = (e : ℤ) + d) :
-    twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 k :=
-  associatedModuleSheafMap 𝒮 (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 k)
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k :=
+  associatedModuleSheafMap 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k)
     (mulLinearMap a) (mul_mem_twistGrading 𝒮 ha d k hk)
 
 /-- Two morphisms of associated sheaves induced by equal degree-preserving maps of the twists
 agree: the degree-preservation hypothesis is a proposition, so it does not enter the
 morphism. -/
 theorem twistSheafMap_congr (d k : ℤ) (φ ψ : S →ₗ[S] S)
-    (hφ : ∀ (i : ℤ) (m : S), m ∈ twistGrading (S := S) 𝒮 d i →
-      φ m ∈ twistGrading (S := S) 𝒮 k i)
-    (hψ : ∀ (i : ℤ) (m : S), m ∈ twistGrading (S := S) 𝒮 d i →
-      ψ m ∈ twistGrading (S := S) 𝒮 k i)
+    (hφ : ∀ (i : ℤ) (m : S), m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d i →
+      φ m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k i)
+    (hψ : ∀ (i : ℤ) (m : S), m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d i →
+      ψ m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k i)
     (h : φ = ψ) :
-    associatedModuleSheafMap 𝒮 (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 k) φ hφ =
-      associatedModuleSheafMap 𝒮 (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 k) ψ hψ := by
+    associatedModuleSheafMap 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k) φ hφ =
+      associatedModuleSheafMap 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k) ψ hψ := by
   subst h
   rfl
 
@@ -280,10 +280,10 @@ theorem homogeneousMul_congr {e f : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b �
 
 /-- Multiplication by `1` is the identity morphism of the twisting sheaf. -/
 theorem homogeneousMul_one (d : ℤ) (hk : d = ((0 : ℕ) : ℤ) + d) :
-    homogeneousMul 𝒮 (SetLike.GradedOne.one_mem (A := 𝒮)) d d hk = 𝟙 (twistingSheaf 𝒮 d) :=
+    homogeneousMul 𝒮 (SetLike.GradedOne.one_mem (A := 𝒮)) d d hk = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) :=
   (twistSheafMap_congr 𝒮 d d _ LinearMap.id _
       (fun _ _ hm => hm) mulLinearMap_one).trans
-    (associatedModuleSheafMap_id 𝒮 (twistGrading (S := S) 𝒮 d))
+    (associatedModuleSheafMap_id 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d))
 
 /-- Multiplication by a product is the composite of the two multiplications. -/
 theorem homogeneousMul_mul {e f : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈ 𝒮 f)
@@ -295,15 +295,15 @@ theorem homogeneousMul_mul {e f : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈
       (fun i m hm => mul_mem_twistGrading 𝒮 ha k l hl i _
         (mul_mem_twistGrading 𝒮 hb d k hk i m hm))
       (mulLinearMap_mul a b)).trans
-    (associatedModuleSheafMap_comp 𝒮 (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 k)
-      (twistGrading (S := S) 𝒮 l) (mulLinearMap b) (mul_mem_twistGrading 𝒮 hb d k hk)
+    (associatedModuleSheafMap_comp 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 k)
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 l) (mulLinearMap b) (mul_mem_twistGrading 𝒮 hb d k hk)
       (mulLinearMap a) (mul_mem_twistGrading 𝒮 ha k l hl))
 
 /-- Multiplication by a sum of two homogeneous elements of the same degree is, on sections, the
 sum of the two multiplications. -/
 theorem homogeneousMul_add_app {e : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈ 𝒮 e)
     (hab : a + b ∈ 𝒮 e) (d k : ℤ) (hk : k = (e : ℤ) + d)
-    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (twistingSheaf 𝒮 d).val.obj (op U)) :
+    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj (op U)) :
     ((homogeneousMul 𝒮 hab d k hk).val.app (op U)).hom s =
       ((homogeneousMul 𝒮 ha d k hk).val.app (op U)).hom s +
         ((homogeneousMul 𝒮 hb d k hk).val.app (op U)).hom s := by
@@ -316,7 +316,7 @@ theorem homogeneousMul_add_app {e : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b �
 
 /-- Multiplication by `0` is, on sections, the zero map. -/
 theorem homogeneousMul_zero_app {e : ℕ} (h0 : (0 : S) ∈ 𝒮 e) (d k : ℤ) (hk : k = (e : ℤ) + d)
-    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (twistingSheaf 𝒮 d).val.obj (op U)) :
+    (U : Opens (ProjectiveSpectrum.top 𝒮)) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj (op U)) :
     ((homogeneousMul 𝒮 h0 d k hk).val.app (op U)).hom s = 0 := by
   apply Subtype.ext
   funext x
@@ -333,7 +333,7 @@ variable (F : SheafOfModules.{u}
 morphism `ℱ(d) ⟶ ℱ(e + d)`: the multiplication morphism of the twisting sheaves, tensored
 with `ℱ`. -/
 def twistMul {e : ℕ} {a : S} (ha : a ∈ 𝒮 e) (d j : ℕ) (hj : j = e + d) :
-    twistSheafOfModules 𝒮 F (d : ℤ) ⟶ twistSheafOfModules 𝒮 F (j : ℤ) :=
+    ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (d : ℤ) ⟶ ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (j : ℤ) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map
       (homogeneousMul 𝒮 ha (d : ℤ) (j : ℤ) (by rw [hj]; push_cast; ring))
@@ -357,12 +357,12 @@ theorem twistMul_one (d : ℕ) (hj : d = 0 + d) :
   refine Eq.trans (congrArg
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map
-      (X := twistingSheaf 𝒮 (d : ℤ)) (Y := twistingSheaf 𝒮 (d : ℤ)))
+      (X := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ)) (Y := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ)))
     (homogeneousMul_one 𝒮 (d : ℤ) ?_)) ?_
   · push_cast
     ring
   · exact ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map_id (twistingSheaf 𝒮 (d : ℤ))
+      (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map_id (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ))
 
 /-- Multiplication by a product is the composite of the two multiplications. -/
 theorem twistMul_mul {e f : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈ 𝒮 f)
@@ -372,7 +372,7 @@ theorem twistMul_mul {e f : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈ 𝒮 
   refine Eq.trans (congrArg
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map
-      (X := twistingSheaf 𝒮 (d : ℤ)) (Y := twistingSheaf 𝒮 (l : ℤ)))
+      (X := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ)) (Y := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (l : ℤ)))
     (homogeneousMul_mul 𝒮 ha hb hab (d : ℤ) (j : ℤ) (l : ℤ) ?_ ?_ ?_)) ?_
   · rw [hj]; push_cast; ring
   · rw [hl]; push_cast; ring
@@ -408,7 +408,7 @@ theorem twistMul_add {e : ℕ} {a b : S} (ha : a ∈ 𝒮 e) (hb : b ∈ 𝒮 e)
   exact (congrArg
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map
-      (X := twistingSheaf 𝒮 (d : ℤ)) (Y := twistingSheaf 𝒮 (j : ℤ))) hadd).trans
+      (X := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ)) (Y := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (j : ℤ))) hadd).trans
     (Functor.map_add _)
 
 /-- Multiplication by `0` is the zero morphism. -/
@@ -423,14 +423,14 @@ theorem twistMul_zero {e : ℕ} (h0 : (0 : S) ∈ 𝒮 e) (d j : ℕ) (hj : j = 
   exact (congrArg
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj F).map
-      (X := twistingSheaf 𝒮 (d : ℤ)) (Y := twistingSheaf 𝒮 (j : ℤ))) hz).trans
+      (X := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ)) (Y := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (j : ℤ))) hz).trans
     (Functor.map_zero _ _ _)
 
 /-! ### The action on global sections -/
 
 /-- **The degree-`d` piece of the graded module**: the global sections `Γ(X, ℱ(d))` of the
 `d`-th twist of `ℱ`. -/
-abbrev twistSections (d : ℕ) : Type u := (twistSheafOfModules 𝒮 F (d : ℤ)).val.obj (op ⊤)
+abbrev twistSections (d : ℕ) : Type u := (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (d : ℤ)).val.obj (op ⊤)
 
 /-- Reindexing a twisted global section along an equality of degrees. -/
 def sectionCongr {d j : ℕ} (h : d = j) (s : twistSections 𝒮 F d) : twistSections 𝒮 F j := h ▸ s
@@ -457,7 +457,7 @@ theorem sectionCongr_gsmul {e : ℕ} {a : S} (ha : a ∈ 𝒮 e) (d j j' : ℕ) 
 
 /-- Equal morphisms of twists have equal effect on global sections. -/
 private theorem app_top_hom_congr {d j : ℕ}
-    {α β : twistSheafOfModules 𝒮 F (d : ℤ) ⟶ twistSheafOfModules 𝒮 F (j : ℤ)} (h : α = β)
+    {α β : ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (d : ℤ) ⟶ ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (j : ℤ)} (h : α = β)
     (s : twistSections 𝒮 F d) : (α.val.app (op ⊤)).hom s = (β.val.app (op ⊤)).hom s :=
   congrArg (fun α => (α.val.app (op ⊤)).hom s) h
 
@@ -664,7 +664,7 @@ This is the sheaf that the second assertion of Tag 03GM compares with `ℱ`. -/
 def associatedTwistSectionSheaf : SheafOfModules.{u}
     ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) :=
-  associatedModuleSheaf 𝒮 (moduleGrading 𝒮 F)
+  ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (moduleGrading 𝒮 F)
 
 /-- **A morphism `M̃ ⟶ ℱ` glued from comparison maps on the standard opens, and its
 uniqueness.** The second assertion of Tag 03GM compares `ℱ` with `M̃`, and this is the

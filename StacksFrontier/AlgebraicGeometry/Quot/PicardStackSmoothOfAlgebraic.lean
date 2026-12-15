@@ -68,17 +68,19 @@ The lifting, the vanishing of the obstruction groups and Stacks 0DP0 are in
 * [Stacks Project, Tag 0D04](https://stacks.math.columbia.edu/tag/0D04)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The test schemes over an algebraic space and its category of elements -/
 
@@ -99,7 +101,7 @@ def testSchemesToElementsComparison (Y : AlgebraicSpaces B S hS) :
 /-! ### The small model of the Picard stack -/
 
 /-- **The comparison of a small model with the category it models.** -/
-def shrinkHomsComparison (𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
+def shrinkHomsComparison (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
       (BigFppfOver B S hS))
     (h : Stack.IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     Stack.FibredComparison (Stack.AlgebraicStacks.smallModel B S hS 𝒳.val h).val 𝒳 :=
@@ -169,8 +171,8 @@ theorem isLocallyOfFinitePresentation_picardStructureMorphism (D : CoherentSitua
 from lifts of invertible modules.** -/
 theorem hasThickeningLifts_picardToBase_of_exists_lift (s : PicardSituation B S hS)
     (h : ∀ ⦃T T' : s.SchemesOver⦄ (g : T ⟶ T'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) →
       Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map g.left) →
       ∀ L : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property,
         IsInvertibleModule (s.baseChange T) L →
@@ -188,8 +190,8 @@ theorem hasThickeningLifts_picardToBase_of_exists_lift (s : PicardSituation B S 
   subst hTx hT'
   have hgl : gm.left = i :=
     (@IsHomLift.eq_of_isHomLift _ _ _ _ (baseCFG s.base).val.p _ _ i ψ hψ).symm
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := hU
-  have hA' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) := hU'
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := hU
+  have hA' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left) := hU'
   obtain ⟨L', hL', ⟨e⟩⟩ := h gm hA hA' (by rw [hgl]; exact hi) x.lineBundle x.invertible
   let x' : PicardObject s := ⟨T', L', hL'⟩
   let m : x ⟶ x' := (⟨gm, e.hom, inferInstance⟩ : PicardHom x x')
@@ -203,3 +205,4 @@ theorem hasThickeningLifts_picardToBase_of_exists_lift (s : PicardSituation B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

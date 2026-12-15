@@ -48,13 +48,13 @@ The triangle making the stage inclusion a morphism *over the base* is definition
 
 namespace Stacks.Coherent
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.FormalSpace
 
 universe u
 
 variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
-variable (B : BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
 
 /-- The ring map including a target stage ring into the source stage ring as the ring component
 of the dual numbers. -/
@@ -103,27 +103,27 @@ colimit of the stage inclusions. -/
 def sourceToTarget (hcnt : ∀ a : I, (Set.Iio a).Countable) :
     sourceSpace B hcard hcnt ⟶ targetSpace B hcard :=
   colimMap (Functor.whiskerRight (stageInclusionNatTrans B hcard hcnt)
-    (BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-      Sheaf.sheafifiedYoneda
-        (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))))
+    (AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+      CategoryTheory.Sheaf.sheafifiedYoneda
+        (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))))
 
 include hcard in
 /-- The morphism restricted to a stage of the source is the stage inclusion followed by the
 corresponding stage of the target. This is the form the cartesian stage squares need. -/
 theorem colimitι_comp_sourceToTarget (hcnt : ∀ a : I, (Set.Iio a).Countable) (s : Index I) :
     colimit.ι (sourceBigAffineDiagram B hcard hcnt ⋙
-        BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-        Sheaf.sheafifiedYoneda
-          (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))) s ≫
+        AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda
+          (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))) s ≫
       sourceToTarget B hcard hcnt
-    = (BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-        Sheaf.sheafifiedYoneda
-          (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))).map
+    = (AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda
+          (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))).map
           ((stageInclusionNatTrans B hcard hcnt).app s) ≫
       colimit.ι (targetBigAffineDiagram B hcard ⋙
-        BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
-        Sheaf.sheafifiedYoneda
-          (BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))) s :=
+        AlgebraicGeometry.BigAffineFppf.inclusion B (baseScheme I) (contains_baseScheme B hcard) ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda
+          (AlgebraicGeometry.BigFppfOver.topology B (baseScheme I) (contains_baseScheme B hcard))) s :=
   ι_colimMap _ s
 
 end Stacks.Coherent

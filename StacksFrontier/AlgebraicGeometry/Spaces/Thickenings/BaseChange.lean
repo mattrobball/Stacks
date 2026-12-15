@@ -62,13 +62,15 @@ Stacks 03LW comparison with composition,
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **The projections out of iterated inverse images compose.**  For a subfunctor `G` of `F` and
 morphisms `f : F'' ⟶ F'` and `g : F' ⟶ F`, the projection of the inverse image of `G.preimage g`
@@ -88,8 +90,9 @@ theorem fromPreimage_comp {C : Type*} [Category C] {F F' F'' : C ⥤ Type u}
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of a closed subspace along a composite is the iterated inverse image.**
 For morphisms `ψ : V ⟶ U` and `φ : U ⟶ X` of algebraic spaces and a closed subspace `Z ⊆ X`, the
@@ -162,7 +165,7 @@ theorem isThickening_preimage {Y' X' : AlgebraicSpaces B S hS} (Y : Subfunctor Y
   let g : Y₀ ⟶ Y' := ObjectProperty.homMk Y.ι
   have hpull : IsPullback q p g f :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _)
-      (Subfunctor.isPullback_preimage f.hom Y)
+      (CategoryTheory.Subfunctor.isPullback_preimage f.hom Y)
   exact isSurjective_of_isPullback B S hS hpull hY.2
 
 add_to_stacks 09ZX "cartesian square" CategoryTheory.Subfunctor.isPullback_preimage
@@ -170,3 +173,4 @@ add_to_stacks 09ZX "cartesian square" CategoryTheory.Subfunctor.isPullback_preim
 end AlgebraicGeometry.Space
 
 end
+end Stacks

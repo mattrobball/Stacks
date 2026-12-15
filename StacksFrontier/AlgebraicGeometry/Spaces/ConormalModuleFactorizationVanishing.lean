@@ -52,15 +52,17 @@ ambient morphism of the outer rectangle factors through its lower subspace.
   images of modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' X'' : AlgebraicSpaces B S hS}
 
 /-! ### The comorphism of a morphism factoring through a closed subspace -/
@@ -103,7 +105,7 @@ theorem modulePullback_definingIdealSheaf_ι_comp_structureModulePullbackMap_eq_
     ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
   refine Eq.trans ?_
     (modulePullbackAdjunction_homEquiv_zero_val_app_apply B S hS g _ _ U x).symm
-  refine Eq.trans (Sheaf.hom_congr_app_apply
+  refine Eq.trans (CategoryTheory.Sheaf.hom_congr_app_apply
     (moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS g) U
     ((definingIdealSheaf B S hS X' Z').ι.val.app U x)) ?_
   exact structureSharp_app_eq_zero_of_mem_definingIdealAt B S hS g Z' u hu U _ x.property
@@ -190,3 +192,4 @@ theorem comp_conormalMap_eq_zero_of_factors (g : X ⟶ X') (g' : X' ⟶ X'')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

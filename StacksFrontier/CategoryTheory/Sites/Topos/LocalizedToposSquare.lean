@@ -29,7 +29,8 @@ direct image `gStar`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t
 
@@ -70,16 +71,16 @@ noncomputable def gInvOverSquareIso :
         gInv (Over U) (Over (u.obj U)) (J.over U) (K.over (u.obj U)) (Over.post (X := U) u) :=
   haveI := Stacks.Sites.overPost_isDenseSubsite (J := J) (K := K) u U
   (Functor.isoWhiskerRight
-      (u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type t) J K) _ ≪≫
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous u (Type t) J K)) _ ≪≫
     Functor.isoWhiskerLeft _
-      ((Over.forget U).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type t) (J.over U) J)) ≪≫
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.forget U)
+        (Type t) (J.over U) J))) ≪≫
   (Functor.isoWhiskerRight
-      ((Over.forget (u.obj U)).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type t) (K.over (u.obj U)) K) _ ≪≫
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.forget (u.obj U))
+        (Type t) (K.over (u.obj U)) K)) _ ≪≫
     Functor.isoWhiskerLeft _
-      ((Over.post (X := U) u).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type t) (J.over U) (K.over (u.obj U)))).symm
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.post (X := U) u)
+        (Type t) (J.over U) (K.over (u.obj U))))).symm
 
 /-- The square of topoi of Stacks 03CH commutes, on direct images:
 `u_* ∘ j_{U,*} ≅ j_{u(U),*} ∘ u'_*`.  Both sides are right adjoint to the two composite inverse
@@ -138,3 +139,4 @@ theorem isSpecialCocontinuous_overPost_and_isEquivalence :
     gStar_isEquivalence_of_isDenseSubsite _ _ _ _ _⟩
 
 end CategoryTheory.Sites.LocalizedToposSquare
+end Stacks

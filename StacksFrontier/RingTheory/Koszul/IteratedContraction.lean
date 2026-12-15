@@ -62,6 +62,7 @@ would need `Equiv.swap` and a reindexing in place of that induction.
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped ExteriorAlgebra
@@ -141,3 +142,4 @@ theorem listContraction_eq_zero_of_adjacent_eq (l₁ : List (Module.Dual R E))
 end Koszul
 
 end
+end Stacks

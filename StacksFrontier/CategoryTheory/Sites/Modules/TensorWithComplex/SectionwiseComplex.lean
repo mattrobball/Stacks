@@ -15,7 +15,8 @@ evaluation map from the tensor product of the regular module `E = Hom(K, K)` wit
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -967,3 +968,4 @@ private noncomputable def regularSectionwiseEvalHom
 end
 
 end AlgebraicGeometry.RingedSite
+end Stacks

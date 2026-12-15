@@ -65,7 +65,7 @@ end Stacks.Algebraization
 
 namespace Stacks.FundamentalGroup
 
-open Stacks.Algebraization Stacks.Thickenings CategoryTheory.Limits
+open Stacks.Algebraization Stacks.Thickenings _root_.CategoryTheory.Limits
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
@@ -76,14 +76,14 @@ closed immersion factors as `r ≫ j`, and `P` is a finite étale cover of `T` w
 neighbourhood over which `A` extends. -/
 public theorem exists_neighbourhood_of_isPullback {X : Scheme.{u}} (Y : X.IdealSheafData)
     {T : Scheme.{u}} (j : T ⟶ X) [IsOpenImmersion j] (r : Y.subscheme ⟶ T)
-    (hr : r ≫ j = Y.subschemeι) (P : FiniteEtaleOver T) (A : FiniteEtaleOver Y.subscheme)
+    (hr : r ≫ j = Y.subschemeι) (P : AlgebraicGeometry.FiniteEtaleOver T) (A : AlgebraicGeometry.FiniteEtaleOver Y.subscheme)
     (a : A.left ⟶ P.left) (h : IsPullback a A.hom P.hom r) :
-    ∃ (W : Neighborhood X Y) (U : FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
-      Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
+    ∃ (W : Neighborhood X Y) (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
   let E := j.isoOpensRange
   have hP : IsFinite P.hom := P.prop.1
   have hP' : Etale P.hom := P.prop.2
-  let U : FiniteEtaleOver j.opensRange.toScheme :=
+  let U : AlgebraicGeometry.FiniteEtaleOver j.opensRange.toScheme :=
     MorphismProperty.Over.mk ⊤ (P.hom ≫ E.hom) ⟨inferInstance, inferInstance⟩
   have hrE : (r ≫ E.hom) ≫ j.opensRange.ι = Y.subschemeι := by
     rw [Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, hr]
@@ -97,7 +97,7 @@ public theorem exists_neighbourhood_of_isPullback {X : Scheme.{u}} (Y : X.IdealS
     have := h.paste_horiz hsq
     rwa [Category.comp_id] at this
   exact ⟨W, U, ⟨(MorphismProperty.Over.isoMk (A := A)
-    (B := (finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U)
+    (B := (AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U)
     H.isoPullback H.isoPullback_hom_snd).symm⟩⟩
 
 /-- A cartesian square over `S` restricts to a cartesian square over any open of `S` containing
@@ -126,19 +126,19 @@ private theorem exists_isPullback_morphismRestrict {C N P S : Scheme.{u}} {g : C
 /-- The cover `C₀` of the zeroth infinitesimal neighbourhood restricts to `A` by a cartesian
 square. -/
 private theorem InfinitesimalLift.isPullback_coverZero {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (A : FiniteEtaleOver Z) :
+    [IsClosedImmersion i] (A : AlgebraicGeometry.FiniteEtaleOver Z) :
     IsPullback ((InfinitesimalLift.coverZeroIso i A).inv.left ≫
-      finiteEtaleBaseChangeProj (nthOrderInclusion i 0) (InfinitesimalLift.cover i A 0)) A.hom
+      AlgebraicGeometry.finiteEtaleBaseChangeProj (nthOrderInclusion i 0) (InfinitesimalLift.cover i A 0)) A.hom
       (InfinitesimalLift.cover i A 0).hom (nthOrderInclusion i 0) := by
   let e₀ := InfinitesimalLift.coverZeroIso i A
-  let e' : A.left ≅ pullback (InfinitesimalLift.cover i A 0).hom (nthOrderInclusion i 0) :=
+  let e' : A.left ≅ Limits.pullback (InfinitesimalLift.cover i A 0).hom (nthOrderInclusion i 0) :=
     { hom := e₀.inv.left
       inv := e₀.hom.left
       hom_inv_id := congrArg (fun f => f.left) e₀.inv_hom_id
       inv_hom_id := congrArg (fun f => f.left) e₀.hom_inv_id }
   refine IsPullback.of_iso_pullback ⟨?_⟩ e' rfl ?_
   · exact (Category.assoc _ _ _).trans ((congrArg (e₀.inv.left ≫ ·)
-      (finiteEtaleBaseChangeProj_comp_hom _ (InfinitesimalLift.cover i A 0))).trans
+      (AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom _ (InfinitesimalLift.cover i A 0))).trans
       ((Category.assoc _ _ _).symm.trans
         (congrArg (· ≫ nthOrderInclusion i 0) (MorphismProperty.Over.w e₀.inv))))
   · exact MorphismProperty.Over.w e₀.inv
@@ -152,16 +152,16 @@ private theorem exists_neighbourhood_of_isPullback_isFiniteLocallyFree {X : Sche
     (Y : X.IdealSheafData) {S N C P : Scheme.{u}} (k : S ⟶ X) [IsOpenImmersion k]
     (z : N ⟶ S) (j₀ : Y.subscheme ⟶ N) (hj₀ : j₀ ≫ z ≫ k = Y.subschemeι) (π : P ⟶ S)
     [Stacks.Morphisms.IsFiniteLocallyFree π] {g : C ⟶ P} {c : C ⟶ N} [Etale c]
-    (hpb : IsPullback g c π z) (A : FiniteEtaleOver Y.subscheme) {a : A.left ⟶ C}
+    (hpb : IsPullback g c π z) (A : AlgebraicGeometry.FiniteEtaleOver Y.subscheme) {a : A.left ⟶ C}
     (ha : IsPullback a A.hom c j₀) :
-    ∃ (W : Neighborhood X Y) (U : FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
-      Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
-  obtain ⟨W, hW, hEt⟩ := exists_etale_morphismRestrict_of_isPullback π hpb
+    ∃ (W : Neighborhood X Y) (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
+  obtain ⟨W, hW, hEt⟩ := AlgebraicGeometry.exists_etale_morphismRestrict_of_isPullback π hpb
   obtain ⟨g', z', -, hz', hsq⟩ := exists_isPullback_morphismRestrict hpb W hW
   have : IsFinite π :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation π).mp
       inferInstance).1
-  let P' : FiniteEtaleOver W.toScheme :=
+  let P' : AlgebraicGeometry.FiniteEtaleOver W.toScheme :=
     MorphismProperty.Over.mk ⊤ (π ∣_ W) ⟨inferInstance, hEt⟩
   refine exists_neighbourhood_of_isPullback Y (W.ι ≫ k) (j₀ ≫ z') ?_ P' A (a ≫ g')
     (ha.paste_horiz hsq)
@@ -173,13 +173,13 @@ the completion functor `colim_𝒱 Coh(𝒪_V) ⟶ Coh(X, I)` is an equivalence 
 objects: fully faithful (`hff`, condition (4) of [Stacks, Tag 0EK2]) and essentially surjective
 (`hess`). This is the essential-image half of [Stacks, Tag 0EK1]. -/
 public theorem exists_finiteEtale_neighbourhood_extension_of_completion {X : Scheme.{u}}
-    [IsNoetherian X] (Y : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (Y : X.IdealSheafData)
     (hff : NeighbourhoodCompletion.CompletionFullyFaithfulComplete Y.subschemeι)
     (hess : ∀ F : Stacks.Coherent.CoherentAdicSystems Y, IsFiniteLocallyFreeAdic Y F →
       IsNeighbourhoodCompletionFiniteLocallyFree Y F)
-    (A : FiniteEtaleOver Y.subscheme) :
-    ∃ (W : Neighborhood X Y) (U : FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
-      Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
+    (A : AlgebraicGeometry.FiniteEtaleOver Y.subscheme) :
+    ∃ (W : Neighborhood X Y) (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+      Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W)).obj U ≅ A) := by
   classical
   set i := Y.subschemeι with hi
   have : IsClosedImmersion i := by
@@ -192,8 +192,8 @@ public theorem exists_finiteEtale_neighbourhood_extension_of_completion {X : Sch
   have : G.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G.obj).1
   let D := InfinitesimalLift.formalDatumOfCompletion i A V hV Y hY G e
-  have hG : SheafOfModules.IsFiniteLocallyFree.{u, u, u} G.obj :=
-    (Scheme.Modules.isFiniteLocallyFree_iff _).mp hGflf
+  have hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G.obj :=
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp hGflf
   obtain ⟨W, hW, d, hunit, hmul⟩ :=
     D.exists_algebraData (fun E F hE hF => hff V hV E F hE hF) hG
   let T := nbhdTower i V hV
@@ -223,7 +223,7 @@ public theorem exists_finiteEtale_neighbourhood_extension_of_completion {X : Sch
     hunit hmul
   have : Stacks.Morphisms.IsFiniteLocallyFree π :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff π).mpr
-      ⟨hπ, @SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _ eπ.symm
+      ⟨hπ, @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _ eπ.symm
         (Stacks.Chow.isFiniteLocallyFree_pullback W.ι G.obj hG)⟩
   refine exists_neighbourhood_of_isPullback_isFiniteLocallyFree Y (W.ι ≫ V.ι) z
     (nthOrderInclusion i 0) ?_ π hpb A (InfinitesimalLift.isPullback_coverZero i A)

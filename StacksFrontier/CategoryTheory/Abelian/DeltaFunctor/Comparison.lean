@@ -39,9 +39,10 @@ degree induction in the proof of Stacks 0A37.
 * [Stacks Project, Tag 0A37](https://stacks.math.columbia.edu/tag/0A37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂
 
@@ -110,3 +111,4 @@ theorem isIso_app_of_isIso_app_zero' (η : F ⟶ G)
 end CategoryTheory.DeltaFunctor
 
 end
+end Stacks

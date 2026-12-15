@@ -103,6 +103,7 @@ the complex concentrated there.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t w' w v' v u' u
@@ -129,6 +130,7 @@ noncomputable def isLimitMapWidePullbackCone (F : C ⥤ D) {ι : Type t} {X : C}
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type u} [Category.{v} C] [HasFiniteWidePullbacks C]
   {D : Type u'} [Category.{v'} D] [HasFiniteWidePullbacks D]
@@ -139,7 +141,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteWidePullbacks C]
 an arrow `a` and the Čech nerve of the image arrow. -/
 noncomputable def cechNerveCompIsoApp (n : SimplexCategoryᵒᵖ) :
     F.obj (a.cechNerve.obj n) ≅ (Arrow.mk (F.map a.hom)).cechNerve.obj n :=
-  (isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)).conePointUniqueUpToIso
+  (Limits.isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)).conePointUniqueUpToIso
     (limit.isLimit _)
 
 /-- The comparison isomorphism `cechNerveCompIsoApp` followed by the `i`-th projection is the
@@ -149,7 +151,7 @@ lemma cechNerveCompIsoApp_hom_comp_π (n : SimplexCategoryᵒᵖ) (i : Fin (n.un
     (cechNerveCompIsoApp F a n).hom ≫ WidePullback.π (fun _ ↦ F.map a.hom) i =
       F.map (WidePullback.π (fun _ : Fin (n.unop.len + 1) ↦ a.hom) i) :=
   IsLimit.conePointUniqueUpToIso_hom_comp
-    (isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)) (limit.isLimit _) (some i)
+    (Limits.isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)) (limit.isLimit _) (some i)
 
 /-- The comparison isomorphism `cechNerveCompIsoApp` followed by the base projection is the
 image under `F` of the base projection. -/
@@ -159,7 +161,7 @@ lemma cechNerveCompIsoApp_hom_comp_base (n : SimplexCategoryᵒᵖ) :
         F.map a.hom) =
       F.map (WidePullback.base (fun _ : Fin (n.unop.len + 1) ↦ a.hom)) :=
   IsLimit.conePointUniqueUpToIso_hom_comp
-    (isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)) (limit.isLimit _) none
+    (Limits.isLimitMapWidePullbackCone F (fun _ : Fin (n.unop.len + 1) ↦ a.hom)) (limit.isLimit _) none
 
 /-- The Čech nerve construction commutes with a functor preserving the relevant wide
 pullbacks. -/
@@ -190,6 +192,7 @@ noncomputable def augmentedCechNerveComp :
 end CategoryTheory.Arrow
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -227,7 +230,7 @@ isomorphisms after sheafification. -/
 lemma isIso_freeAbelianSheaf_map_of_W {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G) (hf : J.W f) :
     IsIso ((freeAbelianSheaf J).map f) := by
   refine isIso_of_coyoneda_map_bijective _ (fun S ↦ ?_)
-  have hS : IsSheaf J ((sheafToPresheaf J AddCommGrpCat.{w} ⋙ forgetAbelian).obj S) :=
+  have hS : CategoryTheory.Presheaf.IsSheaf J ((sheafToPresheaf J AddCommGrpCat.{w} ⋙ forgetAbelian).obj S) :=
     ((sheafCompose J (forget AddCommGrpCat.{w})).obj S).property
   have key : (fun (g : (freeAbelianSheaf J).obj G ⟶ S) ↦ (freeAbelianSheaf J).map f ≫ g) =
       ((freeAbelianSheafAdj J).homEquiv F S).symm ∘ (fun h ↦ f ≫ h) ∘
@@ -243,9 +246,9 @@ omit [HasSheafify J AddCommGrpCat.{w}] in
 /-- If `f` is locally surjective, the inclusion of its image subpresheaf becomes an
 isomorphism after sheafification. -/
 lemma W_range_ι_of_isLocallySurjective {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G)
-    [IsLocallySurjective J f] : J.W (Subfunctor.range f).ι := by
+    [CategoryTheory.Presheaf.IsLocallySurjective J f] : J.W (Subfunctor.range f).ι := by
   have htop : (Subfunctor.range f).sheafify J = ⊤ :=
-    (isLocallySurjective_iff_range_sheafify_eq_top' J f).1 inferInstance
+    (CategoryTheory.Presheaf.isLocallySurjective_iff_range_sheafify_eq_top' J f).1 inferInstance
   have hiso : IsIso ((Subfunctor.range f).sheafify J).ι :=
     (Subfunctor.eq_top_iff_isIso _).1 htop
   intro Z hZ
@@ -269,6 +272,7 @@ lemma W_range_ι_of_isLocallySurjective {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G)
 end CategoryTheory.Presheaf
 
 namespace AlgebraicTopology.AlternatingFaceMapComplex
+open scoped _root_.AlgebraicTopology _root_.AlgebraicTopology.AlternatingFaceMapComplex
 
 open SimplicialObject SimplicialObject.Augmented
 
@@ -278,9 +282,9 @@ variable {A : Type u} [Category.{v} A] [Preadditive A] [HasZeroObject A]
 /-- The augmentation of the alternating face map complex, transported along an isomorphism
 of augmented simplicial objects. -/
 noncomputable def arrowMkεIsoOfIso {Z₁ Z₂ : SimplicialObject.Augmented A} (φ : Z₁ ≅ Z₂) :
-    Arrow.mk (ε.app Z₁) ≅ Arrow.mk (ε.app Z₂) :=
-  Arrow.isoMk ((Augmented.drop ⋙ alternatingFaceMapComplex A).mapIso φ)
-    ((Augmented.point ⋙ ChainComplex.single₀ A).mapIso φ) (ε.naturality φ.hom)
+    Arrow.mk (AlgebraicTopology.AlternatingFaceMapComplex.ε.app Z₁) ≅ Arrow.mk (AlgebraicTopology.AlternatingFaceMapComplex.ε.app Z₂) :=
+  Arrow.isoMk ((Augmented.drop ⋙ AlgebraicTopology.alternatingFaceMapComplex A).mapIso φ)
+    ((Augmented.point ⋙ ChainComplex.single₀ A).mapIso φ) (AlgebraicTopology.AlternatingFaceMapComplex.ε.naturality φ.hom)
 
 variable (E : A ⥤ B) [E.Additive]
 
@@ -288,21 +292,21 @@ variable (E : A ⥤ B) [E.Additive]
 complexes intertwine the image under `E` of the augmentation of `Z` with the augmentation of
 the image of `Z` under `E`. -/
 lemma arrowMkεMapIso_w (Z : SimplicialObject.Augmented A) :
-    ((alternatingFaceMapComplexCompMapHomologicalComplexIso E).app Z.left).hom ≫
-        ε.app (((Augmented.whiskering A B).obj E).obj Z) =
-      (E.mapHomologicalComplex (ComplexShape.down ℕ)).map (ε.app Z) ≫
+    ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso E).app Z.left).hom ≫
+        AlgebraicTopology.AlternatingFaceMapComplex.ε.app (((Augmented.whiskering A B).obj E).obj Z) =
+      (E.mapHomologicalComplex (ComplexShape.down ℕ)).map (AlgebraicTopology.AlternatingFaceMapComplex.ε.app Z) ≫
         ((HomologicalComplex.singleMapHomologicalComplex E (ComplexShape.down ℕ) 0).app
           Z.right).hom := by
   apply HomologicalComplex.to_single_hom_ext
-  simp [alternatingFaceMapComplexCompMapHomologicalComplexIso,
+  simp [AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso,
     SimplicialObject.Augmented.whiskering, SimplicialObject.Augmented.whiskeringObj]
 
 /-- The augmentation of the alternating face map complex is compatible with applying an
 additive functor degreewise. -/
 noncomputable def arrowMkεMapIso (Z : SimplicialObject.Augmented A) :
-    Arrow.mk ((E.mapHomologicalComplex (ComplexShape.down ℕ)).map (ε.app Z)) ≅
-      Arrow.mk (ε.app (((Augmented.whiskering A B).obj E).obj Z)) :=
-  Arrow.isoMk ((alternatingFaceMapComplexCompMapHomologicalComplexIso E).app Z.left)
+    Arrow.mk ((E.mapHomologicalComplex (ComplexShape.down ℕ)).map (AlgebraicTopology.AlternatingFaceMapComplex.ε.app Z)) ≅
+      Arrow.mk (AlgebraicTopology.AlternatingFaceMapComplex.ε.app (((Augmented.whiskering A B).obj E).obj Z)) :=
+  Arrow.isoMk ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso E).app Z.left)
     ((HomologicalComplex.singleMapHomologicalComplex E (ComplexShape.down ℕ) 0).app Z.right)
     (arrowMkεMapIso_w E Z)
 
@@ -310,7 +314,7 @@ noncomputable def arrowMkεMapIso (Z : SimplicialObject.Augmented A) :
 degreewise free abelian group on the augmented Čech nerve is a quasi-isomorphism. -/
 lemma quasiIso_ε_app_free_augmentedCechNerve {X Y : Type w} (p : X ⟶ Y)
     (hp : Function.Surjective p) :
-    QuasiIso (ε.app (((Augmented.whiskering (Type w) AddCommGrpCat.{w}).obj
+    QuasiIso (AlgebraicTopology.AlternatingFaceMapComplex.ε.app (((Augmented.whiskering (Type w) AddCommGrpCat.{w}).obj
       AddCommGrpCat.free).obj (Arrow.mk p).augmentedCechNerve)) := by
   have S : SplitEpi p := ⟨↾Function.surjInv hp, by ext y; exact Function.surjInv_eq hp y⟩
   exact inferInstanceAs (QuasiIso
@@ -320,6 +324,7 @@ lemma quasiIso_ε_app_free_augmentedCechNerve {X Y : Type w} (p : X ⟶ Y)
 end AlgebraicTopology.AlternatingFaceMapComplex
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type u} [Category.{v} C] [HasFiniteWidePullbacks C]
   {X Y' Y : C} (g : X ⟶ Y') (m : Y' ⟶ Y) [Mono m]
@@ -405,7 +410,7 @@ end CategoryTheory.Arrow
 
 namespace CategoryTheory
 
-open AlgebraicTopology _root_.CategoryTheory.SimplicialObject
+open AlgebraicTopology _root_.AlgebraicTopology _root_.CategoryTheory.SimplicialObject
   _root_.CategoryTheory.SimplicialObject.Augmented
 
 namespace SimplicialObject
@@ -434,6 +439,7 @@ noncomputable abbrev sheafHomology (K : SimplicialObject (Cᵒᵖ ⥤ Type w)) (
 end SimplicialObject
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasSheafify J AddCommGrpCat.{w}] {F G : Cᵒᵖ ⥤ Type w}
@@ -486,7 +492,7 @@ noncomputable def cechNerveSheafAugmentation :
 
 /-- **Stacks Project, Tag 01GC.** If `f` is locally surjective, the augmentation of the free
 abelian sheaf complex of its Čech nerve is a quasi-isomorphism. -/
-lemma quasiIso_cechNerveSheafAugmentation (hf : IsLocallySurjective J f) :
+lemma quasiIso_cechNerveSheafAugmentation (hf : CategoryTheory.Presheaf.IsLocallySurjective J f) :
     QuasiIso (cechNerveSheafAugmentation J f) := by
   have := hf
   have hsurj : ∀ U, Function.Surjective ((Subfunctor.toRange f).app U) := by
@@ -517,7 +523,7 @@ lemma quasiIso_cechNerveSheafAugmentation (hf : IsLocallySurjective J f) :
     (quasiIso_ε_freeAbelianSheaf_augmentedCechNerve J (Subfunctor.toRange f) hsurj)
 
 /-- For a locally surjective `f`, the augmentation induces isomorphisms on homology. -/
-private lemma isIso_homologyMap_cechNerveSheafAugmentation (hf : IsLocallySurjective J f)
+private lemma isIso_homologyMap_cechNerveSheafAugmentation (hf : CategoryTheory.Presheaf.IsLocallySurjective J f)
     (n : ℕ) : IsIso (HomologicalComplex.homologyMap (cechNerveSheafAugmentation J f) n) :=
   (quasiIsoAt_iff_isIso_homologyMap _ _).1
     ((quasiIso_cechNerveSheafAugmentation J f hf).quasiIsoAt n)
@@ -525,7 +531,7 @@ private lemma isIso_homologyMap_cechNerveSheafAugmentation (hf : IsLocallySurjec
 /-- The positive homology sheaves of the Čech nerve of a locally surjective morphism of
 presheaves of sets vanish. -/
 @[stacks 01GC "positive degrees"]
-lemma isZero_sheafHomology_cechNerve_of_isLocallySurjective (hf : IsLocallySurjective J f)
+lemma isZero_sheafHomology_cechNerve_of_isLocallySurjective (hf : CategoryTheory.Presheaf.IsLocallySurjective J f)
     (n : ℕ) (hn : 0 < n) :
     IsZero (SimplicialObject.sheafHomology J (Arrow.mk f).cechNerve n) := by
   have hn' := isIso_homologyMap_cechNerveSheafAugmentation J f hf n
@@ -542,7 +548,7 @@ noncomputable def cechNerveSheafHomologyZeroAugmentation :
 /-- The augmentation of the Čech nerve of a locally surjective morphism induces an isomorphism
 from its degree-zero homology sheaf to the free abelian sheaf on the target. -/
 @[stacks 01GC "degree zero"]
-lemma isIso_cechNerveSheafHomologyZeroAugmentation (hf : IsLocallySurjective J f) :
+lemma isIso_cechNerveSheafHomologyZeroAugmentation (hf : CategoryTheory.Presheaf.IsLocallySurjective J f) :
     IsIso (cechNerveSheafHomologyZeroAugmentation J f) := by
   have h0 := isIso_homologyMap_cechNerveSheafAugmentation J f hf 0
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h0 (Iso.isIso_hom _)
@@ -611,7 +617,7 @@ lemma cechNerveSheafHomologyZeroAugmentation_eq_homologyι_descOpcycles
 the degree-zero augmentation through `opcycles`, restricted along `homologyι`, is an
 isomorphism from the degree-zero homology sheaf of the Čech nerve onto `**Z**_G^♯`. -/
 lemma isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective
-    (hf : IsLocallySurjective J f)
+    (hf : CategoryTheory.Presheaf.IsLocallySurjective J f)
     {k : ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f).cechNerve).X 0 ⟶
       (freeAbelianSheaf J).obj G}
     (hk : (cechNerveSheafAugmentation J f).f 0 ≫
@@ -630,3 +636,4 @@ lemma isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective
 end Presheaf
 
 end CategoryTheory
+end Stacks

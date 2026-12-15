@@ -24,9 +24,10 @@ for the place at `∞` of `𝔸¹_{k'}`, used in [Tag 03VH](https://stacks.math.
 * `Polynomial.adjoin_range_eq_top_of_liftInvX`: `K' = K(k')`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 namespace Polynomial
 
@@ -200,3 +201,4 @@ end Adjoin
 end Polynomial
 
 end
+end Stacks

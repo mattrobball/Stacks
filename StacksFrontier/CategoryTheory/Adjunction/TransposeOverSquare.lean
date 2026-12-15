@@ -30,11 +30,13 @@ Stacks 0AF0 sees that it becomes invertible after inverting the generators of th
 * [Stacks Project, Tag 0AF0](https://stacks.math.columbia.edu/tag/0AF0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -56,12 +58,12 @@ theorem map_homEquiv_symm_comp_counit (γL : Lf ⋙ Lw ⟶ Lj ⋙ Lv) (H : D₁)
         adjw.counit.app B =
       γL.app (Rj.obj H) ≫ Lv.map (adjj.counit.app H) ≫ Lv.map m ≫ adjv.counit.app B := by
   have h1 := conjugateEquiv_counit (adjj.comp adjv) (adjf.comp adjw) γL B
-  simp only [comp_counit_app, Functor.comp_map] at h1
+  simp only [Adjunction.comp_counit_app, Functor.comp_map] at h1
   have hnat := γL.naturality (Rj.map m)
   simp only [Functor.comp_map] at hnat
   have hcounit : Lj.map (Rj.map m) ≫ adjj.counit.app (Rv.obj B) = adjj.counit.app H ≫ m :=
     adjj.counit.naturality m
-  rw [homEquiv_counit, Functor.map_comp, Functor.map_comp, Functor.map_comp, Category.assoc,
+  rw [Adjunction.homEquiv_counit, Functor.map_comp, Functor.map_comp, Functor.map_comp, Category.assoc,
     Category.assoc, h1, ← Category.assoc]
   change (Lw.map (Lf.map (Rj.map m)) ≫ γL.app (Rj.obj (Rv.obj B))) ≫ _ = _
   rw [hnat, Category.assoc, ← Functor.map_comp_assoc, hcounit, Functor.map_comp_assoc]
@@ -100,7 +102,7 @@ theorem map_unit_comp_squareTranspose (γL : Lf ⋙ Lw ⟶ Lj ⋙ Lv) (X : C)
     Lf.map (adjj.unit.app X) ≫ squareTranspose adjj adjv adjf adjw γL (Lj.obj X) δ =
       adjw.unit.app (Lf.obj X) := by
   apply (adjw.homEquiv _ _).symm.injective
-  rw [homEquiv_counit, homEquiv_counit, Functor.map_comp, Category.assoc,
+  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
     map_squareTranspose_comp_counit]
   rw [show Lw.map (adjw.unit.app (Lf.obj X)) ≫ adjw.counit.app (Lw.obj (Lf.obj X)) = 𝟙 _ from
     adjw.left_triangle_components _]
@@ -113,3 +115,4 @@ theorem map_unit_comp_squareTranspose (γL : Lf ⋙ Lw ⟶ Lj ⋙ Lv) (X : C)
 end CategoryTheory.Adjunction
 
 end
+end Stacks

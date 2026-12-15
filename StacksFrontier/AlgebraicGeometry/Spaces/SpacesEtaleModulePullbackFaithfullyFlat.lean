@@ -42,17 +42,19 @@ of a nonzero module is nonzero. Nothing here is registered.
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open SimplicialSpacesEtaleSite ExtensionByZeroStalk
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **The homomorphism of structure-sheaf stalks of a flat morphism is faithfully flat**:
@@ -71,8 +73,8 @@ theorem faithfullyFlat_spacesEtaleStalkPullbackRingMap (hf : IsFlat B S hS f.hom
   have hsrm : φ = eX.symm.toRingHom.comp (((eX.toRingHom.comp φ).comp eY.symm.toRingHom).comp
       eY.toRingHom) := RingHom.ext fun _ => by simp
   rw [hsrm]
-  exact ((RingHom.FaithfullyFlat.of_bijective eY.bijective).comp hcomp).comp
-    (RingHom.FaithfullyFlat.of_bijective eX.symm.bijective)
+  exact (RingHom.FaithfullyFlat.comp ((RingHom.FaithfullyFlat.comp (RingHom.FaithfullyFlat.of_bijective eY.bijective) hcomp))
+    (RingHom.FaithfullyFlat.of_bijective eX.symm.bijective))
 
 /-- **The images of the geometric points of `X` are a conservative family of points of the
 spaces-étale site of `Y`** when `f : X ⟶ Y` is surjective. A point of an object `V` étale over
@@ -120,7 +122,7 @@ theorem isConservativeFamilyOfPoints_sitePoint_geometricPointMap
 /-- A composite `A ⋙ F` with `F` preserving zero morphisms carries an object which `A` sends to
 zero to zero. Stated for the composite, so that it applies to a composite functor appearing in
 the type of a natural isomorphism without restating its factors. -/
-theorem _root_.CategoryTheory.Functor.isZero_comp_obj_of_isZero {C D E : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_comp_obj_of_isZero {C D E : Type*} [Category* C]
     [Category* D] [Category* E] [HasZeroMorphisms D] [HasZeroMorphisms E] (A : C ⥤ D) (F : D ⥤ E)
     (hF : F.PreservesZeroMorphisms) {G : C} (h : IsZero (A.obj G)) : IsZero ((A ⋙ F).obj G) :=
   F.map_isZero h
@@ -171,7 +173,7 @@ theorem isZero_of_isZero_spacesEtalePullbackModules_obj (hf : IsFlat B S hS f.ho
     refine ShortComplex.exact_of_isZero_X₂ _ ?_
     dsimp only [ShortComplex.map]
     exact isZero_sheafModuleFiberOfCommRing_geometricPointMap f hf G x
-      (Functor.isZero_comp_obj_of_isZero _ _
+      (CategoryTheory.Functor.isZero_comp_obj_of_isZero _ _
         (Stacks.preservesZeroMorphisms_sheafModuleFiberOfCommRing
           (spacesEtaleRingedTopos B S hS X).O (sitePoint x)) hG)
   have : Mono (0 : G ⟶ G) := (ShortComplex.exact_iff_mono _ rfl).1 hT
@@ -185,7 +187,7 @@ theorem reflectsMonomorphisms_spacesEtalePullbackModules (hf : IsFlat B S hS f.h
   have := (
   preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     f hf)
-  exact Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects _
+  exact CategoryTheory.Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects _
     (isZero_of_isZero_spacesEtalePullbackModules_obj f hf hs)
 
 /-- **The unit `G ⟶ f_*f^*G` is a monomorphism** for a flat surjective morphism `f` on the
@@ -204,3 +206,4 @@ theorem mono_spacesEtalePullbackAdjunction_unit_app (hf : IsFlat B S hS f.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

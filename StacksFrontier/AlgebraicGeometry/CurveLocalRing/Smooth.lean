@@ -28,15 +28,17 @@ equivalently `x` is an effective Cartier divisor on `X`.
 * [Stacks Project, Tag 00TV](https://stacks.math.columbia.edu/tag/00TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Smoothness at a closed point of a curve, for a separable residue field.** Let `k` be a field,
 let `X` be a curve over `k` and let `x` be a closed point of `X` whose residue field is separable
@@ -49,12 +51,12 @@ invertible `𝒪_X`-module, which is to say that `x` is an effective Cartier div
 public theorem smoothAt_closedPoint_tfae_of_isCurve_of_isSeparable [IsCurve k f] {x : X}
     (hx : IsClosed ({x} : Set X))
     (hsep : letI : Algebra k (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsTranscendentalSeparable k (X.residueField x)) :
     List.TFAE [IsRegularLocalRing (X.presheaf.stalk x), IsNormalRing (X.presheaf.stalk x),
       IsDiscreteValuationRing (X.presheaf.stalk x),
       Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
       InfinitesimalLifting.SmoothAt f x] := by
   have H := isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hx
   tfae_have 1 ↔ 2 := H.out 1 2
@@ -75,7 +77,7 @@ public theorem smoothAt_closedPoint_tfae_of_isCurve_of_perfectField [PerfectFiel
     List.TFAE [IsRegularLocalRing (X.presheaf.stalk x), IsNormalRing (X.presheaf.stalk x),
       IsDiscreteValuationRing (X.presheaf.stalk x),
       Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)),
       InfinitesimalLifting.SmoothAt f x] := by
   have H := isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hx
   have h6 : InfinitesimalLifting.SmoothAt f x ↔ IsRegularLocalRing (X.presheaf.stalk x) :=
@@ -89,3 +91,4 @@ public theorem smoothAt_closedPoint_tfae_of_isCurve_of_perfectField [PerfectFiel
 end AlgebraicGeometry
 
 end
+end Stacks

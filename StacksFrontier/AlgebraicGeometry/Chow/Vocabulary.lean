@@ -91,7 +91,7 @@ namespace Stacks.Chow
 
 /-- The relative dimension attached to a dimension function `δ` on the base: at `x` it is the
 base value at `f x` plus the transcendence degree of `κ(x)` over `κ(f x)`. -/
-def relativeDimension {X S : Scheme.{u}} (δ : DimensionFunction S) (f : X ⟶ S) (x : X) : ℤ :=
+def relativeDimension {X S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S) (f : X ⟶ S) (x : X) : ℤ :=
   letI := (f.residueFieldMap x).hom.toAlgebra
   δ (f x) + (Cardinal.toNat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) : ℤ)
 
@@ -106,9 +106,9 @@ structure ChowSituation where
   /-- The base scheme is locally Noetherian. -/
   [isLocallyNoetherian : IsLocallyNoetherian S]
   /-- The base scheme is universally catenary. -/
-  isUniversallyCatenary : Scheme.IsUniversallyCatenary S
+  isUniversallyCatenary : AlgebraicGeometry.Scheme.IsUniversallyCatenary S
   /-- The chosen dimension function on the underlying topological space of the base scheme. -/
-  dimensionFunction : DimensionFunction S
+  dimensionFunction : TopologicalSpace.DimensionFunction S
 
 attribute [instance] ChowSituation.isLocallyNoetherian
 
@@ -226,8 +226,8 @@ theorem schemeDeltaDimension_eq_genericPoint (C : ChowSituation.{u}) {X : Scheme
 codimension one has delta-dimension `n - 1`, given a dimension function `d` on `X` with
 underlying function `relativeDimension`. -/
 theorem deltaDimension_closure_singleton_of_coheight_one (C : ChowSituation.{u})
-    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) {d : DimensionFunction X}
+    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) {d : TopologicalSpace.DimensionFunction X}
     (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y) {x : X}
     (hx : Order.coheight x = 1) :
     deltaDimension C p
@@ -237,7 +237,7 @@ theorem deltaDimension_closure_singleton_of_coheight_one (C : ChowSituation.{u})
   have hηmax : Order.coheight (genericPoint X) = 0 :=
     Order.IsMax.coheight_eq_zero fun b _ ↦ genericPoint_specializes b
   have hxη : x ≠ genericPoint X := fun h ↦ by rw [h, hηmax] at hx; exact absurd hx (by decide)
-  have himm : IsImmediateSpecialization (genericPoint X) x := by
+  have himm : TopologicalSpace.IsImmediateSpecialization (genericPoint X) x := by
     refine ⟨genericPoint_specializes x, Ne.symm hxη, fun z _ hzx ↦ ?_⟩
     by_cases hz : z = x
     · exact Or.inr hz

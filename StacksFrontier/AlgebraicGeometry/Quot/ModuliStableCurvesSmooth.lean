@@ -22,13 +22,15 @@ being at-worst-nodal of relative dimension one. Smoothness of `Curves^{nodal}` o
 * [Stacks Project, Tag 0E00](https://stacks.math.columbia.edu/tag/0E00)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -53,3 +55,4 @@ theorem isSmoothOverIntegers_stableOfGenus_of_nodal (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

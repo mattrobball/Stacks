@@ -28,7 +28,7 @@ whose correspondence is `1 ⊗ α` for an integral class `α ∈ CH_e(X × Y)` i
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-  CategoryTheory.GradedCategory
+  _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u
 
@@ -52,7 +52,7 @@ theorem MonoidalCategory.coevaluation_whiskerLeft_rightUnitor {C : Type*} [Categ
 
 /-- The underlying morphism of the inverse of `T(n) ⊗ T(m) ≅ T(p)` is `ρ⁻¹ : 𝟙 ⟶ 𝟙 ⊗ 𝟙`. -/
 theorem TwistedKaroubi.unitTwistTensorIsoOfEq_inv_val {R : Type*} [Ring R] {C : Type*}
-    [Category C] [Preadditive C] [GradedCategory R C] [MonoidalCategory C]
+    [Category C] [Preadditive C] [CategoryTheory.GradedCategory R C] [MonoidalCategory C]
     [IsGradedMonoidal R C] (n m p : ℤ) (h : n + m = p) :
     (TwistedKaroubi.unitTwistTensorIsoOfEq (R := R) (C := C) n m p h).inv.val =
       (ρ_ (𝟙_ C)).inv := by
@@ -68,7 +68,7 @@ section Generic
 
 open TwistedKaroubi
 
-variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [GradedCategory R C]
+variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [CategoryTheory.GradedCategory R C]
   [MonoidalCategory C] [IsGradedMonoidal R C]
 
 attribute [-instance] TwistedKaroubi.monoidalCategoryStruct
@@ -101,7 +101,7 @@ theorem unitTwistNegTensorHom_eq_inv (d : ℤ) :
 `Q : T(-d) ⟶ (X, 𝟙, 0) ⊗ (Y, 𝟙, 0)`, then
 `η ≫ (X, 𝟙, 0) ◁ (f ▷ T(d)) = (T(-d) ⊗ T(d) ≅ T(0))⁻¹ ≫ (Q ▷ T(d)) ≫ α`. -/
 theorem coevaluationOfObjTensorTwist_comp_whiskerLeft (X Y : C) [ExactPairing X X] {d : ℤ}
-    (hη : η_ X X ∈ grade (R := R) _ _ d) (hε : ε_ X X ∈ grade (R := R) _ _ (-d))
+    (hη : η_ X X ∈ CategoryTheory.GradedCategory.grade (R := R) _ _ d) (hε : ε_ X X ∈ CategoryTheory.GradedCategory.grade (R := R) _ _ (-d))
     (f : ofObj (R := R) X ⟶ ofObj (R := R) Y)
     (Q : tateTriple R C (-d) ⟶ ofObj (R := R) X ⊗ ofObj (R := R) Y)
     (hQ : η_ X X ≫ X ◁ f.val = Q.val) :
@@ -122,10 +122,10 @@ theorem coevaluationOfObjTensorTwist_comp_whiskerLeft (X Y : C) [ExactPairing X 
 /-- `η ≫ X ◁ f = P ≫ c` in `C` gives `η ≫ X ◁ f = (P ≫ κ⁻¹).val` for an isomorphism `κ` of
 triples equal to `(a ⊗ b) ≫ μ` with `((a ⊗ b) ≫ μ) ≫ c = 1`. -/
 theorem coevaluation_whiskerLeft_eq_comp_inv_val_of_hom_eq {X Y P : C} [ExactPairing X X]
-    [MonObj P] (hη : (MonObj.one : 𝟙_ C ⟶ P) ∈ grade (R := R) (𝟙_ C) P 0)
-    (hμ : (MonObj.mul : P ⊗ P ⟶ P) ∈ grade (R := R) (P ⊗ P) P 0)
-    (a : X ⟶ P) (ha : a ∈ grade (R := R) X P 0) (b : Y ⟶ P) (hb : b ∈ grade (R := R) Y P 0)
-    (c : P ⟶ X ⊗ Y) (hc : c ∈ grade (R := R) P (X ⊗ Y) 0)
+    [MonObj P] (hη : (MonObj.one : 𝟙_ C ⟶ P) ∈ CategoryTheory.GradedCategory.grade (R := R) (𝟙_ C) P 0)
+    (hμ : (MonObj.mul : P ⊗ P ⟶ P) ∈ CategoryTheory.GradedCategory.grade (R := R) (P ⊗ P) P 0)
+    (a : X ⟶ P) (ha : a ∈ CategoryTheory.GradedCategory.grade (R := R) X P 0) (b : Y ⟶ P) (hb : b ∈ CategoryTheory.GradedCategory.grade (R := R) Y P 0)
+    (c : P ⟶ X ⊗ Y) (hc : c ∈ CategoryTheory.GradedCategory.grade (R := R) P (X ⊗ Y) 0)
     (e₁ : ((a ⊗ₘ b) ≫ (MonObj.mul : P ⊗ P ⟶ P)) ≫ c = 𝟙 (X ⊗ Y))
     (f : ofObj (R := R) X ⟶ ofObj (R := R) Y)
     (κ : ofObj (R := R) X ⊗ ofObj (R := R) Y ≅ ofObj (R := R) P)
@@ -166,8 +166,8 @@ theorem of_pointCorrEquiv_codimensionToCodimChow_congr
 section Correspondences
 
 variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d)
-  (hY : RelativeDimension Y.obj.hom e)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+  (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
 
 /-- **The name of the correspondence of an integral class is its point class**, in the category
 of correspondences: for `α ∈ CH_e(X × Y)` and `c = 1 ⊗ α ∈ Corr⁰(X, Y)`,
@@ -199,8 +199,8 @@ local notation "𝐎" => (GradedCompositionData.Obj.mk :
     CorrespondenceCategory _)
 
 variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d)
-  (hY : RelativeDimension Y.obj.hom e)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+  (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
 
 variable (X Y) in
 /-- The morphism of motives `a_α : 𝟏(-d) ⟶ h(X × Y)` of the class of `α ∈ CH_e(X × Y)` read
@@ -352,7 +352,7 @@ theorem coevaluation_whiskerLeft_whiskerRight_eq
       (graphHom (CorrespondenceCategory.tensorFst X Y))
       (CorrespondenceCategory.graphHom_mem_grade' _)
       (graphHom (CorrespondenceCategory.tensorSnd X Y))
-      (CorrespondenceCategory.graphHom_mem_grade' _) (𝟙 (𝐎 X ⊗ 𝐎 Y)) (GradedCategory.id_mem _)
+      (CorrespondenceCategory.graphHom_mem_grade' _) (𝟙 (𝐎 X ⊗ 𝐎 Y)) (id_mem _)
       ?_
       f (tensorMotiveIso X Y) rfl (namePointHom X Y d α)
       (coevaluation_whiskerLeft_comp_id_of_val hX hY α f hf))).trans ?_

@@ -41,10 +41,11 @@ whose unit is the class of `𝒪_X`.
 * [Stacks Project, Tag 0FEU](https://stacks.math.columbia.edu/tag/0FEU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry StrictlyPerfect
 
 namespace AlgebraicGeometry
 
@@ -65,25 +66,26 @@ instance isClosedImmersion_specTwo : IsClosedImmersion specTwo :=
 `AlgebraicGeometry.exists_supportedPerfect_nonUnitalCommRing` for `Z = Spec(ℤ/2)` inside
 `X = Spec ℤ`, with every binder of that statement instantiated by a closed term. -/
 theorem exists_supportedPerfect_nonUnitalCommRing_specTwo :
-    ∃ r : NonUnitalCommRing (K0 (supportedPerfectDerivedCategory specTwo)),
+    ∃ r : NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory specTwo)),
       r.toAddCommGroup =
-          (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory specTwo))) ∧
+          (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory specTwo))) ∧
         ∀ K L : supportedPerfectDerivedCategory specTwo,
-          r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj specTwo K L) :=
+          r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj specTwo K L) :=
   exists_supportedPerfect_nonUnitalCommRing specTwo
 
 /-- **Tag 0FDN's multiplication, at the identity closed immersion of `Spec ℤ`**, where
 `D_{Z, perf}(𝒪_X)` is `D_perf(𝒪_X)` by Tag 0FEU. -/
 theorem exists_supportedPerfect_nonUnitalCommRing_specZ :
     ∃ r : NonUnitalCommRing
-        (K0 (supportedPerfectDerivedCategory (𝟙 (Spec (CommRingCat.of ℤ))))),
+        (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory (𝟙 (Spec (CommRingCat.of ℤ))))),
       r.toAddCommGroup = (inferInstance : AddCommGroup
-          (K0 (supportedPerfectDerivedCategory (𝟙 (Spec (CommRingCat.of ℤ)))))) ∧
+          (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory (𝟙 (Spec (CommRingCat.of ℤ)))))) ∧
         ∀ K L : supportedPerfectDerivedCategory (𝟙 (Spec (CommRingCat.of ℤ))),
-          r.mul (K0.cls K) (K0.cls L) =
-            K0.cls (supportedPerfectTensorObj (𝟙 (Spec (CommRingCat.of ℤ))) K L) :=
+          r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) =
+            CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj (𝟙 (Spec (CommRingCat.of ℤ))) K L) :=
   exists_supportedPerfect_nonUnitalCommRing _
 
 end AlgebraicGeometry
 
 end
+end Stacks

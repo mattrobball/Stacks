@@ -36,13 +36,15 @@ finite field and `K` a complex of sheaves acyclic for it, this compares the Frob
 * [Stacks Project, Tag 0F7I](https://stacks.math.columbia.edu/tag/0F7I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -193,9 +195,9 @@ lemma twistComparison_comp_acyclicTwistTransportIso_hom (K : CochainComplex.Plus
         (mapCochainComplexPlusDerivedUnit F₁).app (Φ.mapCochainComplexPlus.obj K) := by
     rw [← Category.assoc, ← cancel_mono (F₁.rightDerivedFunctorPlus.map
         ((mapCochainComplexPlusDerivedUnit Φ).app K)), Category.assoc, ← Functor.map_comp,
-      IsIso.inv_hom_id, Functor.map_id]
+      IsIso.inv_hom_id, CategoryTheory.Functor.map_id]
     refine (Category.comp_id _).trans ?_
-    rw [Category.assoc, h, ← Category.assoc, ← Functor.map_comp, hmm, Functor.map_id]
+    rw [Category.assoc, h, ← Category.assoc, ← Functor.map_comp, hmm, CategoryTheory.Functor.map_id]
     exact (Category.id_comp _).symm
   have hn := (mapCochainComplexPlusDerivedUnit F₂).naturality m'
   dsimp only [Functor.comp_map, Functor.comp_obj] at hn
@@ -368,3 +370,4 @@ theorem derivedTwistEndo_acyclicTransport
 end CategoryTheory.Functor
 
 end
+end Stacks

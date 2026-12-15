@@ -37,17 +37,19 @@ absolute finite presentation.
 * [Stacks Project, Tag 09T9](https://stacks.math.columbia.edu/tag/09T9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private theorem modulePushforward_toLRSHom_toShHom_eq {X Y : Scheme.{u}} (π : X ⟶ Y) :
-    modulePushforward π.toLRSHom.toShHom = Scheme.Modules.pushforward π := by
-  unfold modulePushforward Scheme.Modules.pushforward
+private theorem modulePushforward_toLRSHom_toShHom_eq {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) :
+    modulePushforward π.toLRSHom.toShHom = AlgebraicGeometry.Scheme.Modules.pushforward π := by
+  unfold modulePushforward AlgebraicGeometry.Scheme.Modules.pushforward
   congr 1
 
 /-- For a finite morphism `π : X ⟶ Y` of schemes locally of finite type over `S`, a
@@ -55,9 +57,9 @@ quasi-coherent module on `X` is finitely presented relative to `S` if and only i
 is, the direct image being the pushforward of modules along the underlying morphism of ringed
 spaces. -/
 public theorem isFinitelyPresentedRelative_modulePushforward_iff
-    {X Y S : Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
-    (hπ : π ≫ g = f) [IsFinite π] [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] (M : X.Modules) [M.IsQuasicoherent] :
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    (hπ : π ≫ g = f) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] (M : X.Modules) [M.IsQuasicoherent] :
     IsFinitelyPresentedRelative g ((modulePushforward π.toLRSHom.toShHom).obj M) ↔
       IsFinitelyPresentedRelative f M := by
   rw [modulePushforward_toLRSHom_toShHom_eq]
@@ -67,24 +69,25 @@ public theorem isFinitelyPresentedRelative_modulePushforward_iff
 finitely presented if and only if its direct image is finitely presented. -/
 @[stacks 05B4]
 public theorem isFinitePresentation_iff_pushforward_isFinitePresentation
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (hf : FinitePresentation f) (F : X.Modules) [F.IsQuasicoherent] :
     F.IsFinitePresentation ↔
-      ((Scheme.Modules.pushforward f).obj F).IsFinitePresentation := by
-  let : LocallyOfFinitePresentation f := hf.1
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsFinitePresentation := by
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   have hP :
       IsFinitelyPresentedRelative (CategoryStruct.id Y)
-        ((Scheme.Modules.pushforward f).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ↔
       IsFinitelyPresentedRelative f F := by
     simpa [modulePushforward_toLRSHom_toShHom_eq] using
       isFinitelyPresentedRelative_modulePushforward_iff f f (CategoryStruct.id Y) (by simp) F
-  let : ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
+  let : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.QcohLimits.affine_isQuasicoherent_restrictScalars_iff f _).2
       (Stacks.AlgebraicGeometry.QcohLimits.affinePushforward_isQuasicoherent f F inferInstance)
   exact (isFinitelyPresentedRelative_iff_isFinitePresentation f F).symm.trans
     (hP.symm.trans (isFinitelyPresentedRelative_iff_isFinitePresentation
-      (CategoryStruct.id Y) ((Scheme.Modules.pushforward f).obj F)))
+      (CategoryStruct.id Y) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

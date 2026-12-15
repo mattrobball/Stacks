@@ -70,7 +70,7 @@ universe u
 
 namespace Stacks.Smooth
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X S T T' : Scheme.{u}} (f : X ⟶ S) (r : T ⟶ X) (s : T' ⟶ T) (rr : T' ⟶ X)
   (hrr : s ≫ r = rr)
@@ -82,7 +82,7 @@ followed by a restriction of sections, so there is nothing to prove. -/
 theorem pullbackD_eq_pullbackSection (hUW : (⊤ : T.Opens) ≤ r ⁻¹ᵁ (⊤ : X.Opens))
     (x : Γ(X, (⊤ : X.Opens))) :
     pullbackD f r ⊤ hUW x =
-      Scheme.Modules.pullbackSection r (cotangentSheaf f) ⊤ ⊤ hUW (universalD f ⊤ x) :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection r (cotangentSheaf f) ⊤ ⊤ hUW (universalD f ⊤ x) :=
   rfl
 
 /-- **The comparison of the global sections of two pullback cotangent sheaves along a
@@ -94,7 +94,7 @@ noncomputable def pullbackCotangentCompSection :
   fun y =>
     ((Scheme.Modules.pullbackCongr hrr).hom.app (cotangentSheaf f)).val.app (op ⊤)
       (((Scheme.Modules.pullbackComp s r).hom.app (cotangentSheaf f)).val.app (op ⊤)
-        (Scheme.Modules.pullbackSection s (pullbackCotangentSheaf f r) ⊤ ⊤ le_top y))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection s (pullbackCotangentSheaf f r) ⊤ ⊤ le_top y))
 
 /-- **The comparison of global sections carries the universal differential along `r` to the
 universal differential along `rr`.** -/
@@ -103,9 +103,9 @@ theorem pullbackCotangentCompSection_pullbackD (x : Γ(X, (⊤ : X.Opens))) :
       pullbackD f rr ⊤ le_top x :=
   (congrArg (fun z => (((Scheme.Modules.pullbackCongr hrr).hom.app
         (cotangentSheaf f)).val.app (op (⊤ : T'.Opens))) z)
-      (Scheme.Modules.pullbackSection_comp s r (cotangentSheaf f) ⊤ ⊤ ⊤ le_top le_top le_top
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp s r (cotangentSheaf f) ⊤ ⊤ ⊤ le_top le_top le_top
         (universalD f ⊤ x))).trans
-    (Scheme.Modules.pullbackSection_congr hrr (cotangentSheaf f) ⊤ ⊤ le_top le_top
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hrr (cotangentSheaf f) ⊤ ⊤ le_top le_top
       (universalD f ⊤ x))
 
 end Stacks.Smooth

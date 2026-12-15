@@ -30,15 +30,17 @@ finite type half of the characterization of unramifiedness is automatic for a Ko
 * [Stacks Project, Tag 06B9](https://stacks.math.columbia.edu/tag/06B9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A local complete intersection morphism of algebraic spaces is locally of finite type. -/
@@ -62,3 +64,4 @@ public theorem isUnramified_iff_formallyUnramified_of_isLocalCompleteIntersectio
 end AlgebraicGeometry.Space
 
 end
+end Stacks

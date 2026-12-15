@@ -66,20 +66,20 @@ variable (X : Scheme.{u}) [IsLocallyNoetherian X] {K : DerivedCategory X.Modules
 
 /-- `D = R𝓗om(-, K)` on `D_Coh(𝒪_X)`, for a dualizing complex `K`. -/
 def coherentDuality : (CoherentDerivedCategory X)ᵒᵖ ⥤ CoherentDerivedCategory X where
-  obj L := ⟨RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.unop.obj,
+  obj L := ⟨AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.unop.obj,
     isCoherent_homology_derivedSheafHom_of_isDualizingComplex hK L.unop.property⟩
   map f := ObjectProperty.homMk
-    (((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map
       f.unop.hom.op).app K)
   map_id L := by
     ext
     exact congrArg (fun φ => NatTrans.app φ K)
-      ((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_id
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_id
         (op L.unop.obj))
   map_comp f g := by
     ext
     exact congrArg (fun φ => NatTrans.app φ K)
-      ((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_comp
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_comp
         f.unop.hom.op g.unop.hom.op)
 
 /-- The canonical morphism `id ⟶ D ∘ D` on `D_Coh(𝒪_X)`, with components the biduality
@@ -88,17 +88,17 @@ def coherentBiduality :
     𝟭 (CoherentDerivedCategory X) ⟶
       opOp (CoherentDerivedCategory X) ⋙ (coherentDuality X hK).op ⋙ coherentDuality X hK where
   app L := ObjectProperty.homMk
-    (RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)
+    (AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)
   naturality L L' f := by
     ext
     simp only [Functor.id_map, Functor.comp_map, Functor.op_map, opOp_map,
       ObjectProperty.FullSubcategory.comp_hom]
     dsimp only [coherentDuality, ObjectProperty.homMk, Quiver.Hom.unop_op]
-    exact RingedSite.derivedBiduality_naturality (Stacks.SheafOfModules.ringedSite X.sheaf) K f.hom
+    exact AlgebraicGeometry.RingedSite.derivedBiduality_naturality (Stacks.SheafOfModules.ringedSite X.sheaf) K f.hom
 
 example (L : CoherentDerivedCategory X) :
-    (L.obj ⟶ RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K
-      (RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)) =
+    (L.obj ⟶ AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K
+      (AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)) =
     (L.obj ⟶ ((opOp _ ⋙ (coherentDuality X hK).op ⋙ coherentDuality X hK).obj L).obj) := rfl
 
 example (L : CoherentDerivedCategory X) :
@@ -132,7 +132,7 @@ def derivedBidualityIso (L : DerivedCategory X.Modules)
     (hL : DerivedCategoryB.derivedCategoryB (A := X.Modules) (isCoherentSheaf X) L) :
     L ≅ ((derivedSheafHom X.sheaf).obj (op (((derivedSheafHom X.sheaf).obj (op L)).obj K))).obj K :=
   @asIso (DerivedCategory X.Modules) _ _ _
-    (RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L)
+    (AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L)
     (isIso_derivedBiduality_of_isDualizingComplex K L hK hL)
 
 include hK in
@@ -146,8 +146,8 @@ theorem isBoundedBelow_iff_isBoundedAbove_derivedSheafHom [CompactSpace X]
       DerivedCategoryB.IsBoundedAbove (((derivedSheafHom X.sheaf).obj (op L)).obj K)) ∧
     (DerivedCategoryB.IsBoundedAbove L ↔
       DerivedCategoryB.IsBoundedBelow (((derivedSheafHom X.sheaf).obj (op L)).obj K)) := by
-  have hD : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj
-      (((derivedSheafHom X.sheaf).obj (op L)).obj K)).IsCoherent := fun i =>
+  have hD : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj
+      (((derivedSheafHom X.sheaf).obj (op L)).obj K))) := fun i =>
     isCoherent_homology_derivedSheafHom_of_isDualizingComplex hK hL i
   let e := derivedBidualityIso X hK L hL
   refine ⟨⟨isBoundedAbove_derivedSheafHom_of_isDualizingComplex hK hL, fun h => ?_⟩,
@@ -173,20 +173,20 @@ include hK in
 /-- `D = R𝓗om(-, K)` on `D^b_Coh(𝒪_X)`, for `X` quasi-compact. -/
 def boundedCoherentDuality [CompactSpace X] :
     (BoundedCoherentDerivedCategory X)ᵒᵖ ⥤ BoundedCoherentDerivedCategory X where
-  obj L := ⟨RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.unop.obj,
+  obj L := ⟨AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) K L.unop.obj,
     derivedCategoryBBounded_derivedSheafHom X hK L.unop.obj L.unop.property⟩
   map f := ObjectProperty.homMk
-    (((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map
       f.unop.hom.op).app K)
   map_id L := by
     ext
     exact congrArg (fun φ => NatTrans.app φ K)
-      ((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_id
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_id
         (op L.unop.obj))
   map_comp f g := by
     ext
     exact congrArg (fun φ => NatTrans.app φ K)
-      ((RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_comp
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)).map_comp
         f.unop.hom.op g.unop.hom.op)
 
 /-- The canonical morphism `id ⟶ D ∘ D` on `D^b_Coh(𝒪_X)`. -/
@@ -195,13 +195,13 @@ def boundedCoherentBiduality [CompactSpace X] :
       opOp (BoundedCoherentDerivedCategory X) ⋙ (boundedCoherentDuality X hK).op ⋙
         boundedCoherentDuality X hK where
   app L := ObjectProperty.homMk
-    (RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)
+    (AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite X.sheaf) K L.obj)
   naturality L L' f := by
     ext
     simp only [Functor.id_map, Functor.comp_map, Functor.op_map, opOp_map,
       ObjectProperty.FullSubcategory.comp_hom]
     dsimp only [coherentDuality, ObjectProperty.homMk, Quiver.Hom.unop_op]
-    exact RingedSite.derivedBiduality_naturality (Stacks.SheafOfModules.ringedSite X.sheaf) K f.hom
+    exact AlgebraicGeometry.RingedSite.derivedBiduality_naturality (Stacks.SheafOfModules.ringedSite X.sheaf) K f.hom
 
 /-- The biduality morphisms on `D^b_Coh(𝒪_X)` are isomorphisms. -/
 theorem isIso_boundedCoherentBiduality [CompactSpace X] :

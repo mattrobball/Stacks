@@ -66,12 +66,12 @@ namespace Stacks.Cohomology.NaiveCupProduct
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ## Pushforward of complexes and the adjunction on complexes -/
 
@@ -93,7 +93,7 @@ attribute [-instance] instHasWeakSheafifyOfHasSheafify
 /-- Weak sheafification of abelian presheaves, from the global instance
 `Stacks.SheafOfModules.coefficientSheafification`, made a local instance of high priority so
 that `complexAdjunction` finds it rather than the section variable. -/
-private abbrev hasWeakSheafifyAddCommGrpCatNaiveCup (X : RingedSite.{u, u, u}) :
+private abbrev hasWeakSheafifyAddCommGrpCatNaiveCup (X : AlgebraicGeometry.RingedSite.{u, u, u}) :
     HasWeakSheafify X.J AddCommGrpCat.{u} :=
   inferInstance
 
@@ -102,7 +102,7 @@ attribute [local instance high] hasWeakSheafifyAddCommGrpCatNaiveCup
 /-- The adjunction `f^* ⊣ f_*` on cochain complexes of modules, induced degreewise by the
 adjunction of Stacks 03D7.  Its unit and counit are those of Stacks 03D7 in each degree. -/
 def complexAdjunction : pullbackComplex f ⊣ pushforwardComplex f :=
-  Adjunction.mapHomologicalComplexAdjunction f.pullbackPushforwardAdjunctionTopos
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction f.pullbackPushforwardAdjunctionTopos
     (ComplexShape.up ℤ)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -132,7 +132,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor X.O).Additive]
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   (K M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
 
 /-- The map `f^*Tot(f_*K ⊗_{O_D} f_*M) ⟶ Tot(K ⊗_{O_C} M)` of which the naive cup product is

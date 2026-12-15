@@ -49,12 +49,13 @@ a global section, and hence that `𝒥` is a flasque sheaf of `𝒪_X`-modules.
 * [Stacks Project, Tag 09T2](https://stacks.math.columbia.edu/tag/09T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.Scheme.Modules
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerSmul
 
@@ -165,7 +166,7 @@ public def pushforwardRestrictUnit (U : X.Opens) (M : X.Modules) :
 
 /-- On a Noetherian scheme, the direct image of the restriction of a quasi-coherent module to an
 open is quasi-coherent. -/
-public instance isQuasicoherent_pushforwardRestrict [IsNoetherian X] (U : X.Opens)
+public instance isQuasicoherent_pushforwardRestrict [AlgebraicGeometry.IsNoetherian X] (U : X.Opens)
     (M : X.Modules) [M.IsQuasicoherent] : (pushforwardRestrict U M).IsQuasicoherent :=
   AlgebraicGeometry.pushforward_isQuasicoherent U.ι _
 
@@ -206,7 +207,7 @@ public def vanishingOnOpen (U : X.Opens) (M : X.Modules) : M.Submodule :=
 
 /-- On a Noetherian scheme, the subsheaf of sections of a quasi-coherent module vanishing on an
 open is quasi-coherent. -/
-public lemma isQuasicoherent_vanishingOnOpen [IsNoetherian X] (U : X.Opens) (M : X.Modules)
+public lemma isQuasicoherent_vanishingOnOpen [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (M : X.Modules)
     [M.IsQuasicoherent] : (vanishingOnOpen U M).toSheafOfModules.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     (Scheme.Modules.kernelSubmoduleIso (pushforwardRestrictUnit U M)).symm
@@ -218,7 +219,7 @@ public lemma obj_vanishingOnOpen_eq_bot (U : X.Opens) (M : X.Modules) {V : X.Ope
   (Submodule.eq_bot_iff _).2 fun y hy => eq_zero_of_pushforwardRestrictUnit_val_app_eq_zero hV y hy
 
 /-- The subsheaf of sections vanishing on `U` is supported in the complement of `U`. -/
-public lemma supp_vanishingOnOpen_subset [IsNoetherian X] (U : X.Opens) (M : X.Modules)
+public lemma supp_vanishingOnOpen_subset [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (M : X.Modules)
     [M.IsQuasicoherent] :
     SheafOfModules.supp (vanishingOnOpen U M).toSheafOfModules ⊆ ((U : Set X))ᶜ := by
   intro x hx
@@ -235,9 +236,9 @@ public lemma supp_vanishingOnOpen_subset [IsNoetherian X] (U : X.Opens) (M : X.M
 
 /-- On a Noetherian scheme, a section of a quasi-coherent module over an open comes from a
 coherent submodule. -/
-public theorem exists_coherentSubsheaf_of_section [IsNoetherian X] (F : X.Modules)
+public theorem exists_coherentSubsheaf_of_section [AlgebraicGeometry.IsNoetherian X] (F : X.Modules)
     [F.IsQuasicoherent] (U : X.Opens) (s : Γ(F, U)) :
-    ∃ (G : X.Modules) (_ : G.IsQuasicoherent) (_ : G.IsCoherent) (j : G ⟶ F) (t : Γ(G, U)),
+    ∃ (G : X.Modules) (_ : G.IsQuasicoherent) (_ : (Root.SheafOfModules.IsCoherent G)) (j : G ⟶ F) (t : Γ(G, U)),
       j.val.app (op U) t = s := by
   have hext : ∀ G : Subobject (F.restrict U.ι),
       (G : U.toScheme.Modules).IsQuasicoherent → (G : U.toScheme.Modules).IsFiniteType →
@@ -256,7 +257,7 @@ public theorem exists_coherentSubsheaf_of_section [IsNoetherian X] (F : X.Module
 /-- On a Noetherian scheme, a section of a quasi-coherent module over an open `U` comes from a
 quasi-coherent submodule `ℋ` for which the adjunction unit `ℋ ⟶ j_* (ℋ|_U)` is a
 monomorphism. -/
-public theorem exists_separatedSubsheaf_of_section [IsNoetherian X] (F : X.Modules)
+public theorem exists_separatedSubsheaf_of_section [AlgebraicGeometry.IsNoetherian X] (F : X.Modules)
     [F.IsQuasicoherent] (U : X.Opens) (s : Γ(F, U)) :
     ∃ (H : X.Modules) (_ : H.IsQuasicoherent) (j : H ⟶ F) (t : Γ(H, U)),
       Mono (pushforwardRestrictUnit U H) ∧ j.val.app (op U) t = s := by
@@ -266,7 +267,7 @@ public theorem exists_separatedSubsheaf_of_section [IsNoetherian X] (F : X.Modul
   set I : X.IdealSheafData := Scheme.IdealSheafData.complementIdeal U with hIdef
   set T : G.Submodule := vanishingOnOpen U G
   have hTqc : T.toSheafOfModules.IsQuasicoherent := isQuasicoherent_vanishingOnOpen U G
-  have hTco : T.toSheafOfModules.IsCoherent :=
+  have hTco : (Root.SheafOfModules.IsCoherent T.toSheafOfModules) :=
     Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule G T hTqc
   obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.IrreducibleDevissage.exists_isZero_idealPowSmul
     T.toSheafOfModules ⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩
@@ -337,7 +338,7 @@ public theorem isFlasque_of_forall_exists_sectionOverTop (M : X.Modules)
 
 /-- On a Noetherian scheme, every section over an open of an injective object of the category of
 quasi-coherent modules extends to a global section. -/
-public theorem exists_sectionOverTop_of_injective_quasicoherent [IsNoetherian X]
+public theorem exists_sectionOverTop_of_injective_quasicoherent [AlgebraicGeometry.IsNoetherian X]
     (J : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) [Injective J]
     (U : X.Opens) (s : Γ(J.obj, U)) :
     ∃ t : Γ(J.obj, ⊤), (J.obj.val.map (homOfLE (le_top : U ≤ ⊤)).op).hom t = s := by
@@ -370,7 +371,7 @@ end
 object of the category of quasi-coherent `𝒪_X`-modules. Then `𝒥` is a flasque sheaf of
 `𝒪_X`-modules. -/
 @[stacks 09T2]
-public theorem isFlasque_of_injective_quasicoherent (X : Scheme.{u}) [IsNoetherian X]
+public theorem isFlasque_of_injective_quasicoherent (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (J : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) [Injective J] :
     TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf X.ringCatSheaf).obj J.obj) :=
   isFlasque_of_forall_exists_sectionOverTop (show X.Modules from J.obj)
@@ -381,3 +382,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

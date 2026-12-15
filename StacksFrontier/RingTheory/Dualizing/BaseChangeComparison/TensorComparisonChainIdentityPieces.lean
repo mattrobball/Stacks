@@ -18,7 +18,8 @@ algebra resolution.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -599,3 +600,4 @@ theorem chainIdentity_rhs (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) �
         (bcTmulC.{uR, uRp, max v uR uA uRp} (algebraMap R R') K a 1 k ⊗ₜ[R'] w)) hCH
 
 end Dualizing
+end Stacks

@@ -69,18 +69,18 @@ lemma map_constModuleSection {T T' : Y.Etale} (g : T' ⟶ T) (m : M) :
 
 /-- The comparison with locally constant maps sends a constant section to a constant map. -/
 lemma lc_constModuleSection (T : Y.Etale) (m : M) :
-    ((constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T)).hom
+    ((AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T)).hom
       (constModuleSection Λ M T m) = LocallyConstant.const T.left m :=
-  constantSheafToSmallEtaleLocallyConstantMapsModule_unit.{u, 0} Λ Y M (op T) m
+  AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule_unit.{u, 0} Λ Y M (op T) m
 
 /-- A section whose locally constant map is constant is the constant section. -/
 lemma eq_constModuleSection_of_lc_eq (T : Y.Etale) (m : M)
     (s : ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M).obj.obj (op T))
-    (hs : ((constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T)).hom s =
+    (hs : ((AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T)).hom s =
       LocallyConstant.const T.left m) :
     s = constModuleSection Λ M T m :=
   (ConcreteCategory.bijective_of_isIso
-    ((constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T))).1
+    ((AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M).hom.app (op T))).1
       (hs.trans (lc_constModuleSection Λ M T m).symm)
 
 /-- A nonzero constant section over a nonempty étale scheme is nonzero. -/
@@ -166,7 +166,7 @@ theorem injective_unit_app_constantSheaf_smallEtaleIdObject
     Function.Injective (((etaleModuleInverseImageAdj.{u, 0} Λ i).unit.app
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)).hom.app
         (op (smallEtaleIdObject Y))).hom := by
-  let e := constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M
+  let e := AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule.{u, 0} Λ Y M
   rw [injective_iff_map_eq_zero]
   intro s hs
   refine (ConcreteCategory.bijective_of_isIso (e.hom.app (op (smallEtaleIdObject Y)))).1 ?_

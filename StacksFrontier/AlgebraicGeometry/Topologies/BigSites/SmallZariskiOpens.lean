@@ -42,7 +42,8 @@ sheaves on the space of `S`, with values in any category.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u v w v₁ w₁
 
@@ -319,7 +320,7 @@ private theorem smallZariskiToOpens_coverPreserving (B : BigZariskiSite.{u})
     CoverPreserving (SmallZariski.topology B S hS)
       (Opens.grothendieckTopology S.carrier) (smallZariskiToOpens B S hS) := by
   have : (smallZariskiToOpens B S hS).IsEquivalence := ⟨inferInstance, inferInstance, inferInstance⟩
-  refine coverPreserving_of_generators (smallZariskiToOpens B S hS)
+  refine CategoryTheory.coverPreserving_of_generators (smallZariskiToOpens B S hS)
     (SmallZariski.precoverage B S hS) (Opens.grothendieckTopology S.carrier) ?_
   intro X R hR
   rw [← Sieve.generate_map_eq_functorPushforward]
@@ -496,3 +497,4 @@ public lemma openImmersion_ΓIsoTop_naturality {X Y T : Scheme.{u}} (f : X ⟶ Y
   exact (Scheme.Hom.appLE_comp_appLE f jY jY.opensRange ⊤ ⊤ (by simp) (by simp)).symm
 
 end AlgebraicGeometry
+end Stacks

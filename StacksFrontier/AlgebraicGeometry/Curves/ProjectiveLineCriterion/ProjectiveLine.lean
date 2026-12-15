@@ -36,9 +36,10 @@ is that the zero scheme of `sᵢ` has degree `d`.
 * [Stacks Project, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.ProjectiveFromSections
 
 universe u
@@ -46,13 +47,14 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A member of an independent family of global sections is nonzero. -/
 theorem ne_zero_of_independent {n : ℕ} (L : X.Modules) (s : Fin (n + 1) → Γ(L, ⊤))
     (hind : ∀ c : Fin (n + 1) → k,
-      ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0)
+      ∑ j, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0)
     (i : Fin (n + 1)) : s i ≠ 0 := by
   intro h0
   have := hind (Pi.single i 1) (by
@@ -81,14 +83,14 @@ integral scheme of dimension at most one over `k` with `H⁰(X, 𝒪_X) = k` and
 `Γ(X_{sᵢ}, 𝒪_X)` is generated over `k` by the ratios `sⱼ / sᵢ`, for every `i`: a section `t`
 without common zero with `sᵢ` has affine chart `X_t` (a chart of the finite morphism of the
 family `(t, s₀, …, s_d)`), and the zero scheme of `sᵢ` read on `X_t` has dimension `d`. -/
-theorem adjoin_ratio_eq_top_of_basis [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem adjoin_ratio_eq_top_of_basis [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] {d : ℕ}
     (hdeg : invertibleCurveDegree k f hdim L = d) (hd : 0 < d) (s : Fin (d + 1) → Γ(L, ⊤))
     (hind : ∀ c : Fin (d + 1) → k,
-      ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0)
+      ∑ j, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0)
     (hspan : ∀ σ : Γ(L, ⊤), ∃ c : Fin (d + 1) → k,
-      σ = ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j)
+      σ = ∑ j, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j)
     (i : Fin (d + 1)) :
     letI := (chartConstants f (nvCover s i)).toAlgebra
     Algebra.adjoin k (Set.range (ratio s i)) = ⊤ := by
@@ -104,7 +106,7 @@ theorem adjoin_ratio_eq_top_of_basis [IsProper f] [IsIntegral X]
     refine eq_top_iff.mpr (ht ▸ sup_le ?_ ?_)
     · exact le_iSup (nvCover s') i.succ
     · exact le_iSup (nvCover s') 0
-  have hV : IsAffineOpen (nvOpen L t) :=
+  have hV : AlgebraicGeometry.IsAffineOpen (nvOpen L t) :=
     AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_isOpenCover f s' hdim hs'
       (fun j => hvan _) 0
   have hne : ((nvCover s i : Set X) ∩ nvOpen L t).Nonempty :=
@@ -121,14 +123,14 @@ Let `X` be a proper integral scheme of dimension at most one over a field `k` wi
 `H⁰(X, 𝒪_X) = k` and genus `0`, and let `ℒ` be invertible of degree `d > 0`. For every basis
 `s₀, …, s_d` of `H⁰(X, ℒ)` the sections generate `ℒ`, and their morphism to `ℙ^d_k` is a closed
 immersion. -/
-theorem isClosedImmersion_toPolynomialModel_of_basis [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem isClosedImmersion_toPolynomialModel_of_basis [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] {d : ℕ}
     (hdeg : invertibleCurveDegree k f hdim L = d) (hd : 0 < d)
     (b : Module.Basis (Fin (d + 1)) k ((restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L))) :
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L))) :
     ∃ hs : GeneratesStalks (fun j => (show Γ(L, ⊤) from b j)),
-      IsClosedImmersion (Stacks.ProjectiveSpaceChartRatio.toPolynomialModel
+      AlgebraicGeometry.IsClosedImmersion (Stacks.ProjectiveSpaceChartRatio.toPolynomialModel
         (fun j => (show Γ(L, ⊤) from b j)) hs f) := by
   set s : Fin (d + 1) → Γ(L, ⊤) := fun j => (show Γ(L, ⊤) from b j) with hsdef
   obtain ⟨hind, hspan⟩ := independent_and_spanning_of_basis f L b
@@ -153,8 +155,8 @@ theorem isClosedImmersion_toPolynomialModel_of_basis [IsProper f] [IsIntegral X]
 /-- **A positive-degree invertible module on a genus-zero curve forces dimension one.** A nonzero
 section `s` (which exists by Riemann-Roch) and a section `t` without common zero with it, neither
 of them nowhere vanishing, give a zero of `s` that is not the generic point. -/
-theorem topologicalKrullDim_eq_one_of_degree_pos [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem topologicalKrullDim_eq_one_of_degree_pos [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hpos : 0 < invertibleCurveDegree k f hdim L) :
@@ -173,12 +175,12 @@ isomorphism onto `ℙ¹_k`.** It is a closed immersion
 (`isClosedImmersion_toPolynomialModel_of_basis`); its image is closed and of dimension one in the
 irreducible one-dimensional `ℙ¹_k`, hence everything, and a surjective closed immersion into a
 reduced scheme is an isomorphism. -/
-theorem isIso_toPolynomialModel_of_degree_eq_one [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem isIso_toPolynomialModel_of_degree_eq_one [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hdeg : invertibleCurveDegree k f hdim L = 1)
     (b : Module.Basis (Fin (1 + 1)) k ((restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)))
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)))
     (hs : GeneratesStalks (fun j => (show Γ(L, ⊤) from b j))) :
     IsIso (Stacks.ProjectiveSpaceChartRatio.toPolynomialModel
       (fun j => (show Γ(L, ⊤) from b j)) hs f) := by
@@ -188,7 +190,7 @@ theorem isIso_toPolynomialModel_of_degree_eq_one [IsProper f] [IsIntegral X]
     (d := 1) (by exact_mod_cast hdeg) one_pos b
   set φ := Stacks.ProjectiveSpaceChartRatio.toPolynomialModel
     (fun j => (show Γ(L, ⊤) from b j)) hs f with hφ
-  have : IsClosedImmersion φ := himm
+  have : AlgebraicGeometry.IsClosedImmersion φ := himm
   have := Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj k 1
   have hsurj : Function.Surjective φ := by
     have hclosed : IsClosed (Set.range φ) := φ.isClosedEmbedding.isClosed_range
@@ -205,21 +207,21 @@ theorem isIso_toPolynomialModel_of_degree_eq_one [IsProper f] [IsIntegral X]
       apply hne
       have := hdense.closure_eq
       exact Set.eq_univ_of_univ_subset (this ▸ (closure_minimal interior_subset hclosed))
-    have hlt := hnd.topologicalKrullDim_lt hclosed inferInstance (by rw [hP]; decide)
+    have hlt := (IsNowhereDense.topologicalKrullDim_lt hnd hclosed inferInstance (by rw [hP]; decide))
     have hX : topologicalKrullDim X = topologicalKrullDim (Set.range φ) :=
       IsHomeomorph.topologicalKrullDim_eq _
         φ.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph
     rw [hP, ← hX, hdim1] at hlt
     exact lt_irrefl _ hlt
-  have : Surjective φ := ⟨hsurj⟩
-  exact isIso_of_isClosedImmersion_of_surjective φ
+  have : AlgebraicGeometry.Surjective φ := ⟨hsurj⟩
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective φ
 
 /-- **A genus-zero curve with an invertible module of degree one is the projective line**, in the
 polynomial model `Proj k[T₀, T₁]`: let `X` be a proper integral scheme of dimension at most one
 over a field `k` with `H⁰(X, 𝒪_X) = k` and genus `0`, carrying an invertible module of degree
 `1`. Then `X ≅ Proj k[T₀, T₁]` over `k`, by the morphism of a basis of `H⁰(X, ℒ)`. -/
-theorem exists_iso_proj_of_invertibleCurveDegree_eq_one [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem exists_iso_proj_of_invertibleCurveDegree_eq_one [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : invertibleCurveDegree k f hdim L = 1) :
@@ -227,7 +229,7 @@ theorem exists_iso_proj_of_invertibleCurveDegree_eq_one [IsProper f] [IsIntegral
       e.hom ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1 = f := by
   have : Stacks.Ample.IsInvertibleModule X L := ‹_›
   let M := (restrictScalarsOverBase k f).obj
-    ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)
   have hfin : Module.finrank k M = 2 := by
     have := AlgebraicGeometry.finrank_globalSections_eq_invertibleCurveDegree_add_one k f hdim L
       hgenus (by rw [hdeg]; norm_num)
@@ -249,12 +251,12 @@ theorem exists_iso_proj_of_invertibleCurveDegree_eq_one [IsProper f] [IsIntegral
 `ℙ¹_k = Spec k ×_{Spec ℤ} ℙ¹_ℤ` through
 `Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison`. -/
 @[stacks 0C6U "condition (6) implies condition (1)"]
-theorem exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one [IsProper f] [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hgenus : genus f = 0) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : invertibleCurveDegree k f hdim L = 1) :
-    Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) := by
+    Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) := by
   obtain ⟨e, he⟩ := exists_iso_proj_of_invertibleCurveDegree_eq_one f hdim hgenus L hdeg
   let c := (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison k 1).iso
   refine ⟨Over.isoMk (e ≪≫ c.symm) ?_⟩
@@ -266,3 +268,4 @@ theorem exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one [IsProper f] [
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks
